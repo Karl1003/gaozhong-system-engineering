@@ -125,15 +125,31 @@ if (Test-Path -LiteralPath $shadowDir) {
   Copy-Item -LiteralPath $shadowDir -Destination (Join-Path $webRoot 'shadow') -Recurse -Force
 }
 
-# 旧地址过渡页：旧书签不直接 404
-$legacyDir = Join-Path $webRoot 'legacy'
-New-Item -ItemType Directory -Path $legacyDir -Force | Out-Null
-$redirect = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../zones/knowledge/index.html"><title>入口已迁移</title></head><body><p>入口已迁移到 <a href="../zones/knowledge/index.html">知识库新入口</a>。</p></body></html>'
-Write-Utf8 (Join-Path $legacyDir '解行相应.html') $redirect
-Write-Utf8 (Join-Path $legacyDir '学业知识库.html') $redirect
-$oldKnowledgeDir = Join-Path $webRoot '知识库'
-New-Item -ItemType Directory -Path $oldKnowledgeDir -Force | Out-Null
-Write-Utf8 (Join-Path $oldKnowledgeDir '解行相应.html') $redirect
+# 旧地址过渡页：M5D16 之前的外部书签不直接 404，逐个指回现行入口
+$oldPaths = [ordered]@{
+  'legacy/解行相应.html'    = '../zones/knowledge/index.html'
+  'legacy/学业知识库.html'   = '../zones/knowledge/index.html'
+  '知识库/解行相应.html'     = '../zones/knowledge/index.html'
+  '知识库/index.html'        = '../zones/knowledge/index.html'
+  '总档案/index.html'        = '../index.html'
+  '总档案/解行相应.html'     = '../legacy/解行相应.html'
+  '总档案/学业知识库.html'   = '../legacy/学业知识库.html'
+  '应用/index.html'          = '../index.html'
+  '工具箱/index.html'        = '../index.html#toolbox'
+  '巧传成范/index.html'      = '../index.html#toolbox'
+  '建设区/建设区.html'       = '../index.html#build'
+  '建设区/index.html'        = '../index.html#build'
+}
+Get-ChildItem -LiteralPath (Join-Path $webRoot 'zones\子台') -Filter '*.html' -File | ForEach-Object {
+  $oldPaths['子台/' + $_.Name] = '../zones/子台/' + $_.Name
+}
+foreach ($rel in $oldPaths.Keys) {
+  $to = $oldPaths[$rel]
+  $dir = Split-Path -Parent $rel
+  if ($dir) { New-Item -ItemType Directory -Path (Join-Path $webRoot ($dir -replace '/', '\')) -Force | Out-Null }
+  $page = "<!doctype html><html lang=""zh-CN""><head><meta charset=""utf-8""><meta name=""robots"" content=""noindex""><meta http-equiv=""refresh"" content=""0;url=$to""><title>入口已迁移</title></head><body><p>该地址已迁移到 <a href=""$to"">现行入口</a>。</p></body></html>"
+  Write-Utf8 (Join-Path $webRoot ($rel -replace '/', '\')) $page
+}
 
 # M1：入口静态资源查询参数按构建产物内容哈希生成，避免手抬 ?v=
 $webIndex = Join-Path $webRoot 'index.html'
@@ -181,8 +197,33 @@ foreach ($rel in @('zones\build\index.html','zones\build\AI主题全景.html','z
     $x = $x.Replace('../../子台/', '../子台/')
     $x = $x.Replace('../应用/index.html', '../../index.html')
     $x = $x.Replace('../应用/styles/', '../../styles/')
+    $x = [regex]::Replace($x, '<br>生成命令：[^<]*', '')
+    $x = [regex]::Replace($x, '可运行\s+[^<，。；]{2,140}?重新生', '可运行本地工程脚本重新生')
+    $x = $x.Replace('产出物/台/_体检/', '本地工程/')
+    $x = $x.Replace('产出物/台/学业工作台/', '本地工程/')
+    $x = $x.Replace('（在 产出物/台/学业工作台 下）', '（在本地工程下）')
+    $x = [regex]::Replace($x, '\.workbuddy/[A-Za-z0-9_./\-]*', '本地工程')
     [System.IO.File]::WriteAllText($fp, $x, (New-Object System.Text.UTF8Encoding($false)))
   }
+}
+
+$liveStubs = [ordered]@{
+  '体检-实时.js' = 'AUDIT_LIVE = null'
+  '全局索引-实时.js' = 'GSEARCH = { entries: [], generatedAt: null }'
+  '卡片调整-实时.js' = 'CARD_PATCH = null'
+  '回填登记-实时.js' = 'BACKFILL_LIVE = null'
+  '待办-实时.js' = 'TODO_LIVE = null'
+  '救护队列-实时.js' = 'RESCUE_LIVE = null'
+  '教材正文-实时.js' = 'TEXTBOOK_LIVE = null'
+  '数据自检-实时.js' = 'HYGIENE_LIVE = null'
+  '正文质检-实时.js' = 'QUALITY_LIVE = null'
+  '溯源审计-实时.js' = 'TRACE_LIVE = null'
+  '缺口总账-实时.js' = 'GAPS_LIVE = null'
+  '覆盖核对-实时.js' = 'COVERAGE_LIVE = null'
+  '趋势-实时.js' = 'TREND_LIVE = null'
+}
+foreach ($k in $liveStubs.Keys) {
+  Write-Utf8 (Join-Path $webRoot ('zones\knowledge\' + $k)) ("window." + $liveStubs[$k] + ";")
 }
 
 # 发布包隐私硬门禁：本机绝对路径必须为 0
@@ -310,6 +351,10 @@ foreach ($f in (Get-ChildItem -LiteralPath $webRoot -Recurse -File | Sort-Object
   $sums += ((Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash.ToLower() + '  ' + $rel)
 }
 Write-Utf8 (Join-Path $webRoot 'SHA256SUMS.txt') (($sums -join "`n") + "`n")
+
+$hygiene = Join-Path $PSScriptRoot 'check-release-hygiene.py'
+& python $hygiene $webRoot
+if ($LASTEXITCODE -ne 0) { throw "发布卫生门禁失败：$webRoot 存在隐私残留、临时文件、0 字节文件或本地引用断链" }
 
 if ($WithHandoff) {
 $handoff = @"

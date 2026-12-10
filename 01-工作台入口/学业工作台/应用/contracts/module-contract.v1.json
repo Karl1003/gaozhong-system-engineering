@@ -70,121 +70,121 @@
     {
       "id": "subtab.vocab",
       "kind": "subtab",
-      "name": "词汇台",
+      "name": "词汇视图",
       "role": "英语词汇",
-      "source": "子台/词汇台.html",
-      "data": "子台数据/vocab.json",
-      "entry": "子台/词汇台.html",
-      "style": "页面自含令牌；接受 dshTheme",
+      "source": "应用/src/subview.js",
+      "data": "应用/data/subview/vocab.js",
+      "entry": "index.html#/subject/YY/vocab",
+      "style": "工作台内 .sv-* 令牌；不再有独立页面令牌",
       "acceptance": [
-        "页面可直接打开且内嵌 iframe 不空白",
-        "数据文件存在且 JSON 可解析",
-        "不引用 总档案/可视化模型/legacy"
+        "在 #/subject/YY/vocab 内页渲染，不开新窗口、不嵌子台 iframe",
+        "数据文件存在且可被 script 标签加载",
+        "不引用 子台/、子台数据/、shadow/"
       ]
     },
     {
       "id": "subtab.grammar",
       "kind": "subtab",
-      "name": "语法台",
+      "name": "语法视图",
       "role": "英语语法",
-      "source": "子台/语法台.html",
-      "data": "子台数据/grammar.json",
-      "entry": "子台/语法台.html",
-      "style": "页面自含令牌；接受 dshTheme",
+      "source": "应用/src/subview.js",
+      "data": "应用/data/subview/grammar.js",
+      "entry": "index.html#/subject/YY/grammar",
+      "style": "工作台内 .sv-* 令牌；不再有独立页面令牌",
       "acceptance": [
-        "页面可直接打开且内嵌 iframe 不空白",
-        "数据文件存在且 JSON 可解析",
-        "不引用 总档案/可视化模型/legacy"
+        "在 #/subject/YY/grammar 内页渲染，不开新窗口、不嵌子台 iframe",
+        "数据文件存在且可被 script 标签加载",
+        "不引用 子台/、子台数据/、shadow/"
       ]
     },
     {
       "id": "subtab.method",
       "kind": "subtab",
-      "name": "方法台",
+      "name": "方法视图",
       "role": "方法与推导",
-      "source": "子台/方法台.html",
-      "data": "子台数据/method.json",
-      "entry": "子台/方法台.html",
-      "style": "页面自含令牌；接受 dshTheme",
+      "source": "应用/src/subview.js",
+      "data": "应用/data/subview/method.js",
+      "entry": "index.html#/subject/SX/method",
+      "style": "工作台内 .sv-* 令牌；不再有独立页面令牌",
       "acceptance": [
-        "页面可直接打开且内嵌 iframe 不空白",
-        "数据文件存在且 JSON 可解析",
-        "不引用 总档案/可视化模型/legacy"
+        "在 #/subject/SX/method 内页渲染，不开新窗口、不嵌子台 iframe",
+        "数据文件存在且可被 script 标签加载",
+        "不引用 子台/、子台数据/、shadow/"
       ]
     },
     {
       "id": "subtab.experiment",
       "kind": "subtab",
-      "name": "实验台",
+      "name": "实验视图",
       "role": "实验与规范",
-      "source": "子台/实验台.html",
-      "data": "子台数据/experiment.json",
-      "entry": "子台/实验台.html",
-      "style": "页面自含令牌；接受 dshTheme",
+      "source": "应用/src/subview.js",
+      "data": "应用/data/subview/experiment.js",
+      "entry": "index.html#/subject/WL/experiment",
+      "style": "工作台内 .sv-* 令牌；不再有独立页面令牌",
       "acceptance": [
-        "页面可直接打开且内嵌 iframe 不空白",
-        "数据文件存在且 JSON 可解析",
-        "不引用 总档案/可视化模型/legacy"
+        "在 #/subject/WL/experiment 内页渲染，不开新窗口、不嵌子台 iframe",
+        "数据文件存在且可被 script 标签加载",
+        "不引用 子台/、子台数据/、shadow/"
       ]
     },
     {
       "id": "subtab.model",
       "kind": "subtab",
-      "name": "模型台",
+      "name": "模型视图",
       "role": "模型与图示",
-      "source": "子台/模型台.html",
-      "data": "子台数据/model.json",
-      "entry": "子台/模型台.html",
-      "style": "页面自含令牌；接受 dshTheme",
+      "source": "应用/src/subview.js",
+      "data": "应用/data/subview/model.js",
+      "entry": "index.html#/subject/SX/model",
+      "style": "工作台内 .sv-* 令牌；不再有独立页面令牌",
       "acceptance": [
-        "页面可直接打开且内嵌 iframe 不空白",
-        "数据文件存在且 JSON 可解析",
-        "不引用 总档案/可视化模型/legacy"
+        "在 #/subject/SX/model 内页渲染，不开新窗口、不嵌子台 iframe",
+        "数据文件存在且可被 script 标签加载",
+        "不引用 子台/、子台数据/、shadow/"
       ]
     },
     {
       "id": "subtab.concept",
       "kind": "subtab",
-      "name": "概念台",
+      "name": "概念视图",
       "role": "概念与定义",
-      "source": "子台/概念台.html",
-      "data": "子台数据/concept.json",
-      "entry": "子台/概念台.html",
-      "style": "页面自含令牌；接受 dshTheme",
+      "source": "应用/src/subview.js",
+      "data": "应用/src/data.js",
+      "entry": "index.html#/subject/SX/concept",
+      "style": "工作台内 .sv-* 令牌；不再有独立页面令牌",
       "acceptance": [
-        "页面可直接打开且内嵌 iframe 不空白",
-        "数据文件存在且 JSON 可解析",
-        "不引用 总档案/可视化模型/legacy"
+        "在 #/subject/SX/concept 内页渲染，不开新窗口、不嵌子台 iframe",
+        "数据文件存在且可被 script 标签加载",
+        "不引用 子台/、子台数据/、shadow/"
       ]
     },
     {
       "id": "subtab.writing",
       "kind": "subtab",
-      "name": "写作台",
+      "name": "写作视图",
       "role": "写作与论证",
-      "source": "子台/写作台.html",
-      "data": "子台数据/writing.json",
-      "entry": "子台/写作台.html",
-      "style": "页面自含令牌；接受 dshTheme",
+      "source": "应用/src/subview.js",
+      "data": "应用/data/subview/writing.js",
+      "entry": "index.html#/subject/YW/writing",
+      "style": "工作台内 .sv-* 令牌；不再有独立页面令牌",
       "acceptance": [
-        "页面可直接打开且内嵌 iframe 不空白",
-        "数据文件存在且 JSON 可解析",
-        "不引用 总档案/可视化模型/legacy"
+        "在 #/subject/YW/writing 内页渲染，不开新窗口、不嵌子台 iframe",
+        "数据文件存在且可被 script 标签加载",
+        "不引用 子台/、子台数据/、shadow/"
       ]
     },
     {
       "id": "subtab.guwen",
       "kind": "subtab",
-      "name": "古文台",
+      "name": "古文视图",
       "role": "文言与古诗",
-      "source": "子台/古文台.html",
-      "data": "子台数据/guwen.json",
-      "entry": "子台/古文台.html",
-      "style": "页面自含令牌；接受 dshTheme",
+      "source": "应用/src/subview.js",
+      "data": "应用/data/subview/guwen.js",
+      "entry": "index.html#/subject/YW/guwen",
+      "style": "工作台内 .sv-* 令牌；不再有独立页面令牌",
       "acceptance": [
-        "页面可直接打开且内嵌 iframe 不空白",
-        "数据文件存在且 JSON 可解析",
-        "不引用 总档案/可视化模型/legacy"
+        "在 #/subject/YW/guwen 内页渲染，不开新窗口、不嵌子台 iframe",
+        "数据文件存在且可被 script 标签加载",
+        "不引用 子台/、子台数据/、shadow/"
       ]
     },
     {

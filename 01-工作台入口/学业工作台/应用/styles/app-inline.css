@@ -1897,7 +1897,7 @@ body.wp .app{position:relative;z-index:1;background:transparent}
 .cf-reset:hover{border-color:var(--rose);color:var(--rose)}
 
 
-/* —— 学科双分类：课本目录 / 知识板块 / 本科子台 —— */
+/* —— 学科双分类：课本目录 / 知识板块 / 本科视图 —— */
 .taxonomy-switch{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
 .taxonomy-switch .btn.on{background:var(--clay);color:#fff;border-color:var(--clay)}
 .taxonomy-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:2px 0 10px}

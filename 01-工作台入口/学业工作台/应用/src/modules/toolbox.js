@@ -108,8 +108,8 @@
     return `
   <section class="page">
     <div class="page-head">
-      <div><div class="kicker">巧传成范</div><h1>巧传成范</h1><div class="sub">${toolCount} 个工具按业务组折叠，先看组，再展开工具。工具卡右上角「☆」固定到总览、「⧉」悬浮在当前页面，需要独立窗口时点「新窗口」；逻辑与思维属于知识，已从本页移出，只在解行相应。</div></div>
-      <div class="actions"><span class="pill teal">${toolCount} 工具</span><span class="pill blue">${groupDefs.length} 业务组</span><span class="pill amber">6 本科子台</span><button class="pill" data-action="toggle-tool-groups" data-open="1">展开全部</button><button class="pill" data-action="toggle-tool-groups" data-open="0">收起全部</button></div>
+      <div><div class="kicker">巧传成范</div><h1>巧传成范</h1><div class="sub">${toolCount} 个工具按业务组折叠，先看组，再展开工具。工具卡右上角「☆」固定到总览、「⧉」悬浮在当前页面，点「打开 →」在本页内直接展开，不跳独立站；逻辑与思维属于知识，已从本页移出，只在解行相应。</div></div>
+      <div class="actions"><span class="pill teal">${toolCount} 工具</span><span class="pill blue">${groupDefs.length} 业务组</span><span class="pill amber">页内嵌工具</span><button class="pill" data-action="toggle-tool-groups" data-open="1">展开全部</button><button class="pill" data-action="toggle-tool-groups" data-open="0">收起全部</button></div>
     </div>
     ${activeTool ? toolEmbedHtml(activeTool, esc, tools) : ''}
     <div class="card">
@@ -120,7 +120,7 @@
     </div>
     <div class="card" style="border-color:var(--teal-line)">
       <div class="top"><span class="pill teal">知识入口</span><span class="pill">六科 + 逻辑目录归解行相应</span></div>
-      <p class="footnote" style="margin:8px 0 0">六科本科子台与逻辑与思维四级目录，统一放在「解行相应」；本页只保留可操作工具。</p>
+      <p class="footnote" style="margin:8px 0 0">六科本科视图与逻辑与思维四级目录，统一放在「解行相应」；本页只保留可操作工具。</p>
       <div class="hero-actions" style="margin-top:10px"><button class="btn small" data-nav="knowledge">去解行相应</button></div>
     </div>
     <div class="card">

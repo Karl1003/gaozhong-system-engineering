@@ -65,7 +65,7 @@
     <div class="grid g3">
       <div class="card"><div class="section-title"><h2>内容入口</h2><p>已完成</p></div><p class="footnote">24 SVG + 5 个练习入口本地化；解行相应备份保留（20261206-subtabs）。</p></div>
       <div class="card"><div class="section-title"><h2>表索引</h2><p>完成，内容债已分级</p></div><p class="footnote">64 表标题/ID/decisionKey 已完成；64 项计数已归一；内容债已按字段拆到板块。</p></div>
-      <div class="card"><div class="section-title"><h2>预检 / DOM</h2><p>已通过，已切换</p></div><p class="footnote">43 个板块可切换新版/原版；源仓 1,891，可见 1,871，隐藏 20。解行相应为总台 + 六科；本科子台由六科归口，每科保留知识板块与课本目录两套分类；43 板块保留；逻辑与思维归知识，只在解行相应；巧传成范 17 工具并支持悬浮窗。</p></div>
+      <div class="card"><div class="section-title"><h2>预检 / DOM</h2><p>已通过，已切换</p></div><p class="footnote">43 个板块可切换新版/原版；源仓 1,891，可见 1,871，隐藏 20。解行相应为总台 + 六科；本科视图由六科归口，每科保留知识板块与课本目录两套分类；43 板块保留；逻辑与思维归知识，只在解行相应；巧传成范 17 工具并支持悬浮窗。</p></div>
     </div>
     <div class="card"><div class="section-title"><h2>下一步</h2><p>不跳步</p></div><p class="footnote">当前版本把工具箱源、知识库源、建设区源收回学业工作台；后续新产物先投「收件箱」，由三位一体统一接入。线上部署只在用户明确要求时出包，不自动部署；手机版只在用户明确要求时更新。下一步：内容债 122 条等源题/教材或裁决。</p></div>
   </section>`;

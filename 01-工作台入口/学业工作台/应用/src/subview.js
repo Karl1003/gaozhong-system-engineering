@@ -1,4 +1,4 @@
-/* 本科视图：把原子台的台内内容拆进工作台内容区，一个外壳、一套路由 */
+/* 本科视图：把原各台的内容拆进工作台内容区，一个外壳、一套路由 */
 const SUBVIEW_DEFS = {
   concept: { name: '概念', kind: 'concept', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '概念卡已并入板块与卡片体系：按知识板块或课本目录直达，不再单设一台。' },
   method: { name: '方法', kind: 'data', file: 'method', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '方法卡按学科归口，只保留可迁移动作与失效条件。' },

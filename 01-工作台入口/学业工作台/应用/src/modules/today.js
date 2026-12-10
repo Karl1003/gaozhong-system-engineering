@@ -89,7 +89,7 @@ function render(ctx){
       <div class="stack">
         <div class="card shortcut-dock">
           <div class="section-title">
-            <div><h2>总览快捷</h2><p>常用工具、子台与板块，固定后出现在最前面</p></div>
+            <div><h2>总览快捷</h2><p>常用工具、本科视图与板块，固定后出现在最前面</p></div>
             <div class="section-actions"><span id="pinCountInline">${ctx.data.pins.length} 项</span><button class="btn ghost small" data-action="manage-pins">管理快捷</button></div>
           </div>
           <div class="pin-grid" id="pinDockInner">${ctx.helpers.pinGridHtml()}</div>

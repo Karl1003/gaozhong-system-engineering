@@ -44,7 +44,7 @@
       <div><div class="kicker">解行相应</div><h1>解行相应</h1><div class="sub">六科为一级；每科固定两套分类：课本目录（人教A版 / 人教版 / 统编版）与知识板块（无机/有机、力学/电磁学等）。先选学科，再进板块；${boardCount} 个知识板块按现行教材口径保留。</div></div>
       <div class="actions"><span class="pill blue">${subjectCount} 学科</span><span class="pill teal">${boardCount} 板块</span><span class="pill amber">${visibleCards.toLocaleString('zh-CN')} 可见卡</span><span class="pill violet">${quizCount} 题</span></div>
     </div>
-    <div class="section-title"><h2>六科</h2><p>一级学科 · 点进去看两套分类与本科子台；元素周期表归化学</p></div>
+    <div class="section-title"><h2>六科</h2><p>一级学科 · 点进去看两套分类与本科视图；元素周期表归化学</p></div>
     <div class="grid g4">${subjectOrder.slice(1).map(s => ctx.helpers.subjectCard(s)).join('')}</div>
     ${ctx.helpers.logicFourLevelHtml('full')}
     <div class="section-title"><h2>全部知识板块</h2><p>${boardCount} 板块保留，作为跨科索引；每科页内还有课本目录 · 右上角 ☆ 固定到总览</p></div>
@@ -56,7 +56,7 @@
     </div>
     <div class="card" style="border-color:var(--teal-line)">
       <div class="top"><span class="pill teal">练习分工</span><span class="pill">判分归守中致通 · 六科归解行相应</span></div>
-      <p class="footnote" style="margin:8px 0 0">知识页负责数据与知识呈现：六科、两套分类、卡、术语、题库。${quizCount} 道题的判分、错题本、进度回写由「练习」视图负责；本科子台由六科归口，不再作为一级目录。</p>
+      <p class="footnote" style="margin:8px 0 0">知识页负责数据与知识呈现：六科、两套分类、卡、术语、题库。${quizCount} 道题的判分、错题本、进度回写由「练习」视图负责；本科视图由六科归口，不再作为一级目录。</p>
     </div>
   </section>`;
   }

@@ -1,6 +1,6 @@
 /* 守中致通 · 学业工作台 · 自动生成，勿手改
    源：config/workbench.json + VERSION
-   生成：2026-12-10 16:54:16
+   生成：2026-12-10 17:39:06
 */
 window.WORKBENCH =
 {
@@ -37,11 +37,11 @@ window.WORKBENCH =
       "form": "单文件",
       "entry": "../源/知识库/index.html",
       "path": "../源/知识库/index.html",
-      "description": "陈述性内容：总台 43 板块 + 六科本科子台；每科保留知识板块与课本目录两套分类。",
+      "description": "陈述性内容：在工作台内呈现 43 板块 + 六科本科视图（概念/方法/词汇/语法/古文/写作/实验/模型）；每科保留知识板块与课本目录两套分类。",
       "openLabel": "打开解行相应",
       "stats": [
         {
-          "label": "本科子台",
+          "label": "本科视图",
           "value": "6"
         },
         {
@@ -57,7 +57,7 @@ window.WORKBENCH =
           "value": "616"
         }
       ],
-      "statsNote": "总台 16 个区内视图、43 个概念板块；六科本科子台各管一类知识；工作台 4 模块是学习闭环，不是产品导航。",
+      "statsNote": "总台 16 个区内视图、43 个概念板块；六科本科视图各管一类知识，全部在工作台内路由；工作台 4 模块是学习闭环，不是产品导航。",
       "modules": [
         {
           "name": "学",
@@ -102,7 +102,7 @@ window.WORKBENCH =
       "path": "../工具链/墨矩器集/site/index.html",
       "desktopEntry": "",
       "desktopEntryType": "",
-      "description": "程序性操作：输入、处理、输出、可导出。源在 工具链/墨矩器集，静态副本进三位一体。",
+      "description": "程序性操作：输入、处理、输出、可导出。源在 工具链/墨矩器集，外壳在工作台内页，内核同源嵌入。",
       "openLabel": "打开巧传成范",
       "stats": [
         {

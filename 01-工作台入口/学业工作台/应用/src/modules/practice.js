@@ -80,7 +80,7 @@
           <button class="btn ghost" data-action="practice-start" data-limit="10" data-wrong="1">错题重练</button>
           <button class="btn ghost" data-action="practice-start" data-limit="5" data-subjective="1">主观专项</button>
         </div>
-        <div class="section-title" style="margin-top:18px"><h2>按学科</h2><p>没有语文/英语客观题，语言类走原子台</p></div>
+        <div class="section-title" style="margin-top:18px"><h2>按学科</h2><p>没有语文/英语客观题，语言类走本科视图</p></div>
         <div class="quiz-actions">
           ${['化学', '生物', '数学', '物理'].map(x => `<button class="btn ghost small" data-action="practice-start" data-subject="${x}" data-limit="10">${x}</button>`).join('')}
         </div>

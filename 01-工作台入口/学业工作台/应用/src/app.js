@@ -190,7 +190,7 @@ function practiceSetupHtml(){
         <button class="btn ghost" data-action="practice-start" data-limit="10" data-wrong="1">错题重练</button>
         <button class="btn ghost" data-action="practice-start" data-limit="5" data-subjective="1">主观专项</button>
       </div>
-      <div class="section-title" style="margin-top:18px"><h2>按学科</h2><p>没有语文/英语客观题，语言类走原子台</p></div>
+      <div class="section-title" style="margin-top:18px"><h2>按学科</h2><p>没有语文/英语客观题，语言类走本科视图</p></div>
       <div class="quiz-actions">
         ${['化学','生物','数学','物理'].map(s => `<button class="btn ghost small" data-action="practice-start" data-subject="${s}" data-limit="10">${s}</button>`).join('')}
       </div>
@@ -488,7 +488,7 @@ function pinMeta(key){
   if (kind === 'p') {
     const products = {
       knowledge: { label:'产品入口', title:'解行相应', meta:`${DATA.boards.boards.length} 板块 · ${(DATA.cards||[]).length.toLocaleString('zh-CN')} 张知识卡`, action:'open-knowledge' },
-      toolbox: { label:'产品入口', title:'巧传成范', meta:'17 工具 · 六科本科子台归解行相应', action:'open-toolbox' },
+      toolbox: { label:'产品入口', title:'巧传成范', meta:'17 工具 · 六科本科视图归解行相应', action:'open-toolbox' },
       build: { label:'产品入口', title:'法依程式', meta:'9 面板 · 64 表 · 12 决策表', action:'open-build' }
     };
     return products[id] ? { ...products[id], kind, id, key } : null;
@@ -532,7 +532,7 @@ function pinTileHtml(key){
   </div>`;
 }
 function pinGridHtml(){
-  if (!state.pins.length) return `<div class="pin-empty"><b>总览快捷为空</b><span>从产品、子台、板块或工具里固定入口，只显示你常用的。</span><button class="btn ghost small" data-action="manage-pins">选择入口</button></div>`;
+  if (!state.pins.length) return `<div class="pin-empty"><b>总览快捷为空</b><span>从产品、本科视图、板块或工具里固定入口，只显示你常用的。</span><button class="btn ghost small" data-action="manage-pins">选择入口</button></div>`;
   return state.pins.map(pinTileHtml).join('');
 }
 function refreshPinDock(){
@@ -779,7 +779,7 @@ function viewSubject(){
     </div>
     <div class="subject-tabs">${Object.entries(SUBJECT_CODE).map(([c,n]) => `<button class="${c===code?'on':''}" data-action="open-subject" data-subject="${c}">${n}</button>`).join('')}</div>
 
-    <div class="section-title"><h2>本科视图</h2><p>原六个原子台已拆进本页，同一外壳、同一套路由；点开只加载本科这一组数据</p></div>
+    <div class="section-title"><h2>本科视图</h2><p>原六个独立台已拆进本页，同一外壳、同一套路由；点开只加载本科这一组数据</p></div>
     ${svEntryCards(code)}
 
     <div class="taxonomy-switch">
@@ -1128,7 +1128,7 @@ function viewToolbox(){
     </div>
     <div class="card" style="border-color:var(--teal-line)">
       <div class="top"><span class="pill teal">知识入口</span><span class="pill">六科 + 逻辑目录归解行相应</span></div>
-      <p class="footnote" style="margin:8px 0 0">六科本科子台与逻辑与思维四级目录，统一放在「解行相应」；本页只保留可操作工具。</p>
+      <p class="footnote" style="margin:8px 0 0">六科本科视图与逻辑与思维四级目录，统一放在「解行相应」；本页只保留可操作工具。</p>
       <div class="hero-actions" style="margin-top:10px"><button class="btn small" data-nav="knowledge">去解行相应</button></div>
     </div>
     <div class="card">
@@ -1219,7 +1219,7 @@ function viewStatus(){
     <div class="grid g3">
       <div class="card"><div class="section-title"><h2>内容入口</h2><p>已完成</p></div><p class="footnote">24 SVG + 5 个练习入口本地化；解行相应备份保留（20261206-subtabs）。</p></div>
       <div class="card"><div class="section-title"><h2>表索引</h2><p>完成，内容债已分级</p></div><p class="footnote">64 表标题/ID/decisionKey 已完成；64 项计数已归一；内容债已按字段拆到板块。</p></div>
-      <div class="card"><div class="section-title"><h2>预检 / DOM</h2><p>已通过，已切换</p></div><p class="footnote">43 个板块可切换新版/原版；源仓 1,891，可见 1,871，隐藏 20。解行相应为总台 + 六科；本科子台由六科归口，每科保留知识板块与课本目录两套分类；43 板块保留；逻辑与思维归知识，只在解行相应；巧传成范 17 工具并支持悬浮窗。</p></div>
+      <div class="card"><div class="section-title"><h2>预检 / DOM</h2><p>已通过，已切换</p></div><p class="footnote">43 个板块可切换新版/原版；源仓 1,891，可见 1,871，隐藏 20。解行相应为总台 + 六科；本科视图由六科归口，每科保留知识板块与课本目录两套分类；43 板块保留；逻辑与思维归知识，只在解行相应；巧传成范 17 工具并支持悬浮窗。</p></div>
     </div>
     <div class="card"><div class="section-title"><h2>下一步</h2><p>不跳步</p></div><p class="footnote">当前版本把工具箱源、知识库源、建设区源收回学业工作台；后续新产物先投「收件箱」，由三位一体统一接入。线上部署只在用户明确要求时出包，不自动部署；手机版只在用户明确要求时更新。下一步：内容债 122 条等源题/教材或裁决。</p></div>
   </section>`;
@@ -1232,11 +1232,11 @@ function renderRight(){
     today: `<div class="card"><h3>今日</h3><div class="mini"><div class="mini-row"><span>任务进度</span><b>${p.pct}%</b></div><div class="mini-row"><span>练习</span><b>${p.practice.answered ? p.practice.pct + '% · ' + p.practice.answered + ' 题' : '待开始'}</b></div><div class="mini-row"><span>下一件</span><b>${esc((state.tasks.find(t=>!t.done)||{}).title||(state.tasks.length?'已收口':'先加一项'))}</b></div></div></div>`,
     methods: `<div class="card"><h3>三动作</h3><div class="mini"><div class="mini-row"><span>想全</span><b>6 条</b></div><div class="mini-row"><span>拆清</span><b>6 条</b></div><div class="mini-row"><span>验收</span><b>6 条</b></div></div></div>`,
     practice: `<div class="card"><h3>练习</h3><div class="mini"><div class="mini-row"><span>题库</span><b>${QUIZ.length} 题</b></div><div class="mini-row"><span>正确率</span><b>${p.practice.answered ? p.practice.pct + '%' : '—'}</b></div><div class="mini-row"><span>错题本</span><b>${p.practice.wrong} 道</b></div></div></div>`,
-    knowledge: `<div class="card"><h3>解行相应</h3><div class="mini"><div class="mini-row"><span>子台</span><b>8</b></div><div class="mini-row"><span>板块</span><b>43</b></div><div class="mini-row"><span>化学工具</span><b>元素周期 · 118</b></div><div class="mini-row"><span>本机练习</span><b>970 题 · 归守中致通</b></div><div class="mini-row"><span>断链</span><b><span class="status-dot"></span> 0</b></div></div></div>`,
+    knowledge: `<div class="card"><h3>解行相应</h3><div class="mini"><div class="mini-row"><span>本科视图</span><b>8</b></div><div class="mini-row"><span>板块</span><b>43</b></div><div class="mini-row"><span>化学工具</span><b>元素周期 · 118</b></div><div class="mini-row"><span>本机练习</span><b>970 题 · 归守中致通</b></div><div class="mini-row"><span>断链</span><b><span class="status-dot"></span> 0</b></div></div></div>`,
     subject: `<div class="card"><h3>${esc(SUBJECT_CODE[state.subjectPage]||'学科')}</h3><div class="mini"><div class="mini-row"><span>板块</span><b>${subjectBoards(state.subjectPage).length}</b></div><div class="mini-row"><span>卡片</span><b>${subjectBoards(state.subjectPage).reduce((n,b)=>n+(b.count||0),0)}</b></div><div class="mini-row"><span>题目</span><b>${subjectQuestionCount(SUBJECT_CODE[state.subjectPage]||'')}</b></div></div></div>`,
     card: `<div class="card"><h3>${esc((cardById(state.cardPage)||{}).title||'卡片')}</h3><div class="mini"><div class="mini-row"><span>编号</span><b>${esc((cardById(state.cardPage)||{}).id||'—')}</b></div><div class="mini-row"><span>板块</span><b>${esc((cardById(state.cardPage)||{}).board||'—')}</b></div><div class="mini-row"><span>学科</span><b>${esc((cardById(state.cardPage)||{}).subject||'—')}</b></div></div></div>`,
     board: `<div class="card"><h3>${esc((boardById(state.boardPage)||{}).title||'板块')}</h3><div class="mini"><div class="mini-row"><span>卡片</span><b>${boardPageCards(state.boardPage).length}</b></div><div class="mini-row"><span>题目</span><b>${boardPageQuestions(state.boardPage).length}</b></div><div class="mini-row"><span>学科</span><b>${esc((boardById(state.boardPage)||{}).subject||'—')}</b></div></div></div>`,
-    toolbox: `<div class="card"><h3>巧传成范</h3><div class="mini"><div class="mini-row"><span>工具</span><b>17 · 可悬浮</b></div><div class="mini-row"><span>组</span><b>6 业务组（含入口）</b></div><div class="mini-row"><span>知识</span><b>8 子台归解行相应</b></div><div class="mini-row"><span>原则</span><b>只读调用</b></div></div></div>`,
+    toolbox: `<div class="card"><h3>巧传成范</h3><div class="mini"><div class="mini-row"><span>工具</span><b>17 · 可悬浮</b></div><div class="mini-row"><span>组</span><b>6 业务组（含入口）</b></div><div class="mini-row"><span>知识</span><b>8 本科视图归解行相应</b></div><div class="mini-row"><span>原则</span><b>只读调用</b></div></div></div>`,
     build: `<div class="card"><h3>法依程式</h3><div class="mini"><div class="mini-row"><span>面板</span><b>9</b></div><div class="mini-row"><span>tab</span><b>3</b></div><div class="mini-row"><span>表</span><b>64</b></div></div></div>`,
     status: `<div class="card"><h3>健康</h3><div class="mini"><div class="mini-row"><span>断链</span><b><span class="status-dot"></span> 0</b></div><div class="mini-row"><span>计数</span><b>64</b></div><div class="mini-row"><span>内容债</span><b style="color:var(--amber)">剩余 ${DATA.contentDebt?.totals?.noProv ?? 122} 条</b></div></div></div>`,
     periodic: `<div class="card"><h3>元素周期</h3><div class="mini"><div class="mini-row"><span>元素</span><b>118</b></div><div class="mini-row"><span>高中重点</span><b>${PERIODIC.elements.filter(e=>e.focus).length}</b></div><div class="mini-row"><span>快速打开</span><b>H · C · O · Fe · Cu</b></div></div></div>`

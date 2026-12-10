@@ -1,0 +1,183 @@
+/* 本科视图：把原子台的台内内容拆进工作台内容区，一个外壳、一套路由 */
+const SUBVIEW_DEFS = {
+  concept: { name: '概念', kind: 'concept', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '概念卡已并入板块与卡片体系：按知识板块或课本目录直达，不再单设一台。' },
+  method: { name: '方法', kind: 'data', file: 'method', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '方法卡按学科归口，只保留可迁移动作与失效条件。' },
+  model: { name: '模型', kind: 'rows', file: 'model', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '80 个可视化模型按 A/B/C 三线归档；A 线离线可看，B/C 线为外部交互页。' },
+  vocab: { name: '词汇', kind: 'data', file: 'vocab', scope: ['YY'], note: '高频词义项优先，底表全量可查。' },
+  grammar: { name: '语法', kind: 'data', file: 'grammar', scope: ['YY'], note: '高考填空逐空、考点复现、结构锚点与语料计量同页可查。' },
+  guwen: { name: '古文', kind: 'data', file: 'guwen', scope: ['YW'], note: '十八虚词、翻译规律、意象、词类活用与默写自查。' },
+  writing: { name: '写作', kind: 'data', file: 'writing', scope: ['YW'], note: '写作逻辑六工序、七方法、素材、论证骨架与自查。' },
+  experiment: { name: '实验', kind: 'data', file: 'experiment', scope: ['WL', 'HX', 'SW'], note: '标准用语、误差规则、必做实验目录与安全口径。' }
+};
+const SUBVIEW_BY_SUBJECT = {
+  YW: ['concept', 'guwen', 'writing', 'model'],
+  SX: ['concept', 'method', 'model'],
+  YY: ['concept', 'vocab', 'grammar', 'model'],
+  WL: ['concept', 'method', 'experiment', 'model'],
+  HX: ['concept', 'method', 'experiment', 'model'],
+  SW: ['concept', 'method', 'experiment', 'model']
+};
+const SUBVIEW_DATA = {};
+const SUBVIEW_LOADING = {};
+const SV_LIMIT = {};
+const SV_QUERY = {};
+
+function subviewIds(code) {
+  return SUBVIEW_BY_SUBJECT[code] || ['concept'];
+}
+function loadSubview(id) {
+  if (SUBVIEW_DATA[id] || SUBVIEW_LOADING[id]) return;
+  SUBVIEW_LOADING[id] = true;
+  const s = document.createElement('script');
+  s.src = 'data/subview/' + encodeURIComponent(id) + '.js';
+  s.onload = () => {
+    SUBVIEW_DATA[id] = (window.__SUBVIEW__ && window.__SUBVIEW__[id]) || null;
+    SUBVIEW_LOADING[id] = false;
+    if (state.view === 'subview') render();
+  };
+  s.onerror = () => {
+    SUBVIEW_DATA[id] = null;
+    SUBVIEW_LOADING[id] = false;
+    if (state.view === 'subview') render();
+  };
+  document.head.appendChild(s);
+}
+function openSubjectView(code, id) {
+  const list = subviewIds(code);
+  state.subjectPage = code;
+  state.subject = SUBJECT_CODE[code] || state.subject;
+  state.subView = list.includes(id) ? id : list[0];
+  state.view = 'subview';
+  location.hash = '#/subject/' + code + '/' + state.subView;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function svRows(g, q, limit) {
+  const cols = g.cols || [];
+  const all = g.rows || [];
+  const key = String(q || '').trim().toLowerCase();
+  const hit = key ? all.filter((r) => r.join(' ').toLowerCase().includes(key)) : all;
+  const shown = hit.slice(0, limit);
+  return { cols, hit: hit.length, total: all.length, shown };
+}
+function svRowHtml(cols, r) {
+  const text = r.join(' ').toLowerCase();
+  return `<tr data-sv-row data-text="${esc(text)}">${cols.map((c, i) => `<td>${esc(r[i] == null ? '' : r[i])}</td>`).join('')}</tr>`;
+}
+function svBodyHtml(g, q, limit) {
+  if (Array.isArray(g.rows)) {
+    const { cols, shown } = svRows(g, q, limit);
+    if (!shown.length) return '<tr><td class="sv-empty">没有匹配条目</td></tr>';
+    return shown.map((r) => svRowHtml(cols, r)).join('');
+  }
+  const items = g.items || [];
+  const key = String(q || '').trim().toLowerCase();
+  const hit = key ? items.filter((x) => [x.title, x.text, x.ans, x.meta].join(' ').toLowerCase().includes(key)) : items;
+  const shown = hit.slice(0, limit);
+  if (!shown.length) return '<div class="sv-empty">没有匹配条目</div>';
+  return shown.map((x) => svItemHtml(x)).join('');
+}
+function svItemHtml(x) {
+  const isModel = !!(x.svg || x.url);
+  const svg = x.svg ? `<img class="sv-model-svg" src="zones/model-svg/${encodeURIComponent(String(x.svg).split('/').pop())}" alt="${esc(x.title)}" loading="lazy">` : '';
+  const link = x.url ? `<a class="btn ghost small" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">外部交互页</a>` : '';
+  return `<div class="sv-item" data-sv-row data-text="${esc([x.title, x.text, x.ans, x.meta].join(' ').toLowerCase())}">
+    ${svg}
+    <div class="sv-item-body">
+      <b>${esc(x.title)}</b>
+      ${x.text ? `<p>${esc(x.text)}</p>` : ''}
+      ${x.ans ? `<p class="sv-ans">${esc(x.ans)}</p>` : ''}
+      ${x.inter ? `<p class="sv-inter">交互：${esc(x.inter)}</p>` : ''}
+      ${x.meta ? `<div class="meta">${esc(x.meta)}</div>` : ''}
+      ${link}
+    </div>
+  </div>`;
+}
+function svMoreHtml(groupId, total, limit, shown, q) {
+  if (q) return `<span class="footnote">${shown} 命中 / 共 ${total} 条；清空筛选看全部</span>`;
+  if (total > limit) return `<button class="btn ghost small" data-action="sv-more" data-group="${esc(groupId)}">再显示 120 条</button><span class="footnote">已显示 ${shown} / ${total}</span>`;
+  return `<span class="footnote">共 ${total} 条</span>`;
+}
+function svGroupHtml(g) {
+  const limit = SV_LIMIT[g.id] || 60;
+  const q = SV_QUERY[g.id] || '';
+  const total = Array.isArray(g.rows) ? g.rows.length : (g.items || []).length;
+  const body = svBodyHtml(g, q, limit);
+  const isTable = Array.isArray(g.rows);
+  const shown = Math.min(limit, total);
+  const more = svMoreHtml(g.id, total, limit, shown, q);
+  return `<details class="sv-group" open data-sv-group="${esc(g.id)}" data-sv-total="${total}">
+    <summary><b>${esc(g.title)}</b><em>${esc(g.note || '')}</em><span class="fold-hint" aria-hidden="true"></span></summary>
+    <div class="sv-filter"><input data-sv-search="${esc(g.id)}" placeholder="在本组内筛关键词" value="${esc(q)}" autocomplete="off"></div>
+    <div class="sv-body" data-sv-body="${esc(g.id)}">
+      ${isTable ? `<div class="sv-scroll"><table class="sv-table"><thead><tr>${(g.cols || []).map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>` : `<div class="sv-list">${body}</div>`}
+    </div>
+    <div class="sv-more">${more}</div>
+  </details>`;
+}
+function svConceptHtml(code) {
+  const name = SUBJECT_CODE[code] || '';
+  const boards = subjectBoards(code).length;
+  const cards = subjectBoards(code).reduce((n, b) => n + (b.count || 0), 0);
+  return `<div class="card">
+    <div class="section-title"><h2>概念卡已并入板块与卡片</h2><p>${esc(name)} ${boards} 个板块 · ${cards} 张卡；不再单设概念台。</p></div>
+    <p class="footnote">概念卡的字段（定义、内涵外延、判定、关系、反例）在卡片页与板块页里逐张看；按课本目录或知识板块两种方式都能进。</p>
+    <div class="actions"><button class="btn small" data-action="taxonomy-mode" data-mode="knowledge">按知识板块</button><button class="btn ghost small" data-action="taxonomy-mode" data-mode="textbook">按课本目录</button><button class="btn ghost small" data-nav="knowledge">回解行相应</button></div>
+  </div>`;
+}
+function viewSubView() {
+  const code = state.subjectPage || 'SX';
+  const name = SUBJECT_CODE[code] || '数学';
+  const ids = subviewIds(code);
+  const id = ids.includes(state.subView) ? state.subView : ids[0];
+  const def = SUBVIEW_DEFS[id] || SUBVIEW_DEFS.concept;
+  if (def.file) loadSubview(def.file);
+  const data = def.file ? SUBVIEW_DATA[def.file] : null;
+  const tabs = ids.map((x) => `<button class="${x === id ? 'on' : ''}" data-action="open-subview" data-code="${code}" data-view="${x}">${esc((SUBVIEW_DEFS[x] || {}).name || x)}</button>`).join('');
+  const pills = data && Array.isArray(data.stats) && data.stats.length
+    ? data.stats.slice(0, 5).map((s, i) => `<span class="pill ${['teal', 'blue', 'amber', 'violet', ''][i % 5]}">${esc(s[0])} ${esc(s[1])}</span>`).join('')
+    : '';
+  let body = '';
+  if (def.kind === 'concept') body = svConceptHtml(code);
+  else if (!data) body = `<div class="card"><h3>正在读取${esc(def.name)}视图</h3><p class="footnote">只加载本视图数据，不搬整包；读完自动出现。</p></div>`;
+  else body = (data.groups || []).map(svGroupHtml).join('') || `<div class="card"><h3>本视图暂无条目</h3><p class="footnote">数据源为空或尚未回填；不伪造内容。</p></div>`;
+  return `<section class="page" data-sv-view="${esc(id)}">
+    <div class="page-head">
+      <div><div class="kicker">知识库 · ${esc(name)} · 本科视图</div><h1>${esc(def.name)}</h1><div class="sub">${esc((data && data.note) || def.note || '')}</div></div>
+      <div class="actions">${pills}<button class="btn ghost small" data-action="open-subject" data-subject="${code}">← ${esc(name)}</button></div>
+    </div>
+    <div class="subject-tabs sv-tabs">${tabs}</div>
+    ${body}
+  </section>`;
+}
+function svRefresh(groupId) {
+  const def = SUBVIEW_DEFS[state.subView] || {};
+  const data = def.file ? SUBVIEW_DATA[def.file] : null;
+  if (!data) return;
+  const g = (data.groups || []).find((x) => x.id === groupId);
+  const host = document.querySelector(`[data-sv-body="${groupId}"]`);
+  if (!g || !host) return;
+  const limit = SV_LIMIT[groupId] || 60;
+  host.innerHTML = Array.isArray(g.rows)
+    ? `<div class="sv-scroll"><table class="sv-table"><thead><tr>${(g.cols || []).map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${svBodyHtml(g, SV_QUERY[groupId] || '', limit)}</tbody></table></div>`
+    : `<div class="sv-list">${svBodyHtml(g, SV_QUERY[groupId] || '', limit)}</div>`;
+  const total = Array.isArray(g.rows) ? g.rows.length : (g.items || []).length;
+  const more = host.parentElement && host.parentElement.querySelector('.sv-more');
+  if (more) {
+    const shown = host.querySelectorAll('[data-sv-row]').length;
+    more.innerHTML = svMoreHtml(groupId, total, limit, shown, SV_QUERY[groupId] || '');
+  }
+}
+function svSearch(groupId, value) {
+  SV_QUERY[groupId] = value;
+  SV_LIMIT[groupId] = 60;
+  svRefresh(groupId);
+}
+function svMore(groupId) {
+  SV_LIMIT[groupId] = (SV_LIMIT[groupId] || 60) + 120;
+  svRefresh(groupId);
+}
+document.addEventListener('input', (e) => {
+  const gid = e.target && e.target.getAttribute && e.target.getAttribute('data-sv-search');
+  if (gid) svSearch(gid, e.target.value);
+});

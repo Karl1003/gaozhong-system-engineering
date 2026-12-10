@@ -6,12 +6,7 @@ if (brandVer) brandVer.textContent = APP_DISPLAY_VERSION;
 const URLS = {
   knowledge: '../源/知识库/index.html',
   build: '../源/建设区/建设区.html',
-  toolbox: '../工具链/墨矩器集/site/index.html',
-  subtabs: {
-    vocab: '../子台/词汇台.html', grammar: '../子台/语法台.html', method: '../子台/方法台.html',
-    experiment: '../子台/实验台.html', model: '../子台/模型台.html', concept: '../子台/概念台.html',
-    writing: '../子台/写作台.html', guwen: '../子台/古文台.html'
-  }
+  toolbox: '../工具链/墨矩器集/site/index.html'
 };
 const TASK_KEY = 'xy-v2-tasks-v1';
 const METHOD_KEY = 'xy-method-usage-v1';
@@ -81,7 +76,7 @@ const TEMPLATE_LABEL = {concept:'概念板',method:'方法板',problem:'题型�
 const SUBTABLES = (DATA.subtables && DATA.subtables.subtables) || [];
 const SUBTABLE_MASTER = (DATA.subtables && DATA.subtables.master) || {stats:[]};
 const STATUS_LABEL = {active:'在用',reference:'参考',draft:'草稿',archived:'归档'};
-const SHADOW = {"HX-B01":"shadow/index.html#HX-B01","HX-B02":"shadow/index.html#HX-B02","HX-B03":"shadow/index.html#HX-B03","HX-B04":"shadow/index.html#HX-B04","HX-B05":"shadow/index.html#HX-B05","HX-B06":"shadow/index.html#HX-B06","HX-B07":"shadow/index.html#HX-B07","SW-B01":"shadow/index.html#SW-B01","SW-B02":"shadow/index.html#SW-B02","SW-B03":"shadow/index.html#SW-B03","SW-B04":"shadow/index.html#SW-B04","SW-B05":"shadow/index.html#SW-B05","SW-B06":"shadow/index.html#SW-B06","SW-B07":"shadow/index.html#SW-B07","SX-B01":"shadow/index.html#SX-B01","SX-B02":"shadow/index.html#SX-B02","SX-B03":"shadow/index.html#SX-B03","SX-B04":"shadow/index.html#SX-B04","SX-B05":"shadow/index.html#SX-B05","SX-B06":"shadow/index.html#SX-B06","SX-B07":"shadow/index.html#SX-B07","SX-B08":"shadow/index.html#SX-B08","SX-B09":"shadow/index.html#SX-B09","WL-B01":"shadow/index.html#WL-B01","WL-B02":"shadow/index.html#WL-B02","WL-B03":"shadow/index.html#WL-B03","WL-B04":"shadow/index.html#WL-B04","WL-B05":"shadow/index.html#WL-B05","WL-B06":"shadow/index.html#WL-B06","YW-B01":"shadow/index.html#YW-B01","YW-B02":"shadow/index.html#YW-B02","YW-B03":"shadow/index.html#YW-B03","YW-B04":"shadow/index.html#YW-B04","YW-B05":"shadow/index.html#YW-B05","YW-B06":"shadow/index.html#YW-B06","YY-B01":"shadow/index.html#YY-B01","YY-B02":"shadow/index.html#YY-B02","YY-B03":"shadow/index.html#YY-B03","YY-B04":"shadow/index.html#YY-B04","YY-B05":"shadow/index.html#YY-B05","YY-B06":"shadow/index.html#YY-B06","YY-B07":"shadow/index.html#YY-B07","YY-B08":"shadow/index.html#YY-B08"};
+const SHADOW = {};
 const ROUTE_KEY = 'xy-knowledge-routes-v2';
 const LEGACY_ROUTE_KEY = 'xy-knowledge-route-v1';
 const PILOT_IDS = Object.keys(SHADOW);
@@ -117,7 +112,7 @@ let practiceRun = null;
 const state = {
   view: 'today', subject: '全部', toolGroup: '全部', methodKind: '全部',
   q: '', searchIndex: -1, searchHits: [], boardFocus: '', tasks: loadTasks(), methodCursor: 0, routes: loadRoutes(), pins: loadPins(), quiz: null, review: loadReview(),
-  periodic: {category:'all', focus:false, q:''}, knowledgeSub: null, subjectPage: null, boardPage: null, cardPage: null, floatTool: null, toolInline: null, subjectMode: 'knowledge', subjectSubtable: ''
+  periodic: {category:'all', focus:false, q:''}, knowledgeSub: null, subjectPage: null, boardPage: null, cardPage: null, floatTool: null, toolInline: null, subjectMode: 'knowledge', subView: null
 };
 
 function safeParse(raw, fallback){ try { const v = JSON.parse(raw); return v == null ? fallback : v; } catch(e){ return fallback; } }
@@ -499,8 +494,8 @@ function pinMeta(key){
     return products[id] ? { ...products[id], kind, id, key } : null;
   }
   if (kind === 's') {
-    const s = SUBTABLES.find(x => x.id === id); if (!s) return null;
-    return { label:'解行相应 · 子台', title:s.name, meta:`${(s.views || []).length} 视图 · ${s.role || s.head || ''}`, action:'open-subtable', kind, id, key };
+    const def = SUBVIEW_DEFS[id]; if (!def) return null;
+    return { label:'知识库 · 本科视图', title:def.name, meta:`${def.scope.length} 科可用 · 页内路由`, action:'open-subview', kind, id, key, code:SUBVIEW_HOME[id] || 'SX' };
   }
   if (kind === 'g' && id === 'periodic') {
     return null;
@@ -530,7 +525,7 @@ function loadPins(){
 function savePins(){ try { localStorage.setItem(PIN_KEY, JSON.stringify(state.pins)); } catch(e){} }
 function pinTileHtml(key){
   const p = pinMeta(key); if (!p) return '';
-  return `<div class="pin-tile" data-action="${p.action}" ${p.kind === 'p' || p.kind === 'g' ? '' : p.kind === 's' ? `data-subtable="${esc(p.id)}"` : `data-id="${esc(p.id)}"`} role="button" tabindex="0">
+  return `<div class="pin-tile" data-action="${p.action}" ${p.kind === 'p' || p.kind === 'g' ? '' : p.kind === 's' ? `data-code="${esc(p.code || 'SX')}" data-view="${esc(p.id)}"` : `data-id="${esc(p.id)}"`} role="button" tabindex="0">
     <div class="pin-top"><span>${esc(p.label)}</span><button class="pin-x" data-action="unpin" data-pin="${esc(key)}" title="从总览移除">×</button></div>
     <b>${esc(p.title)}</b>
     <small>${esc(p.meta)}</small>
@@ -588,22 +583,35 @@ function toast(msg){
   el.textContent = msg; el.classList.add('show');
   clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2600);
 }
+function openPreview(url, label){
+  openDrawer(`
+    <button class="close" data-action="close-drawer">关闭</button>
+    <div class="kicker">工作台内预览 · ${esc(label || '')}</div>
+    <div class="card" style="padding:0;overflow:hidden"><iframe src="${esc(url)}" title="${esc(label || '页内预览')}" style="width:100%;height:70vh;border:0;background:var(--card)" loading="eager"></iframe></div>
+    <p class="footnote">同一外壳内呈现；需要单独窗口时用下方按钮。</p>
+    <div class="actions"><button class="btn ghost small" data-action="open-url-raw" data-url="${esc(url)}">单独打开</button></div>
+  `);
+}
+const SUBTAB_FILE = { '词汇台':'vocab', '语法台':'grammar', '方法台':'method', '实验台':'experiment', '模型台':'model', '概念台':'concept', '写作台':'writing', '古文台':'guwen', '实验模型台-v1.0':'model' };
+const SUBVIEW_HOME = { vocab:'YY', grammar:'YY', guwen:'YW', writing:'YW', experiment:'WL', model:'SX', method:'SX', concept:'SX' };
+function routeInternal(url){
+  const u = String(url || '');
+  if (/建设区\/建设区\.html/.test(u)) { if (state.view !== 'build') navigate('build'); return true; }
+  if (/墨矩器集\/site\/index\.html/.test(u)) { if (state.view !== 'toolbox') navigate('toolbox'); return true; }
+  if (/知识库\/index\.html/.test(u)) { if (state.view !== 'knowledge') navigate('knowledge'); return true; }
+  const m = u.match(/子台\/([^\/]+?)\.html/);
+  if (m) {
+    const id = SUBTAB_FILE[m[1]];
+    if (id) { openSubjectView(SUBVIEW_HOME[id] || 'SX', id); return true; }
+  }
+  return false;
+}
 function external(url, label){
   if (!url) return toast('该入口暂未配置');
-  if (location.protocol === 'http:' && url.indexOf('../../..') === 0) {
-    toast('该入口是本地文件路径；请用本地文件模式打开守中致通。');
-    return;
-  }
-  let target = url;
-  if (url === URLS.toolbox) {
-    try {
-      const u = new URL(url, location.href);
-      u.searchParams.set('return', location.href.split('#')[0] + '#today');
-      target = u.href;
-    } catch(e){}
-  }
-  try { localStorage.setItem('xy-last-context', JSON.stringify({route:target, title:label || '', view:state.view, at:Date.now()})); } catch(e){}
-  window.open(target, '_blank', 'noopener');
+  if (/^(https?:)?\/\//i.test(url)) { window.open(url, '_blank', 'noopener'); return; }
+  if (routeInternal(url)) return;
+  try { localStorage.setItem('xy-last-context', JSON.stringify({route:url, title:label || '', view:state.view, at:Date.now()})); } catch(e){}
+  openPreview(url, label);
 }
 function openStyleSettings(){
   if (window.WBSettings && typeof window.WBSettings.open === 'function') { window.WBSettings.open(); return; }
@@ -626,14 +634,14 @@ function navigate(view, opts = {}){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 function setActiveNav(){
-  const navView = (state.view === 'periodic' || state.view === 'subject' || state.view === 'board' || state.view === 'card') ? 'knowledge' : state.view;
+  const navView = (state.view === 'periodic' || state.view === 'subject' || state.view === 'subview' || state.view === 'board' || state.view === 'card') ? 'knowledge' : state.view;
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.nav === navView));
   document.querySelectorAll('#nav .rail-group').forEach(g => {
     const on = !!g.querySelector('button.active');
     g.classList.toggle('has-active', on);
     if (on) g.open = true;
   });
-  const titles = {today:['一体 · 总览','总览'],methods:['方法层','方法'],practice:['练习','练习'],periodic:['化学 · 本科工具','元素周期表'],subject:['知识库 · 学科','学科'],board:['知识库 · 板块','板块'],card:['知识库 · 卡片','卡片'],knowledge:['解行相应','解行相应'],toolbox:['巧传成范','巧传成范'],build:['法依程式','法依程式'],status:['状态','状态']};
+  const titles = {today:['一体 · 总览','总览'],methods:['方法层','方法'],practice:['练习','练习'],periodic:['化学 · 本科工具','元素周期表'],subject:['知识库 · 学科','学科'],subview:['知识库 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['知识库 · 板块','板块'],card:['知识库 · 卡片','卡片'],knowledge:['解行相应','解行相应'],toolbox:['巧传成范','巧传成范'],build:['法依程式','法依程式'],status:['状态','状态']};
   const t = titles[state.view] || titles.today;
   document.getElementById('crumbKicker').textContent = t[0];
   document.getElementById('crumbTitle').textContent = t[1];
@@ -735,6 +743,25 @@ function subjectCard(name){
 function chemistryPeriodicCard(){
   return `<button class="subject-subtable-card" data-nav="periodic"><i>118 元素</i><b>元素周期表</b><span>36 个高中重点 · 原子结构 / 化合价 / 反应</span></button>`;
 }
+function svEntryCards(code){
+  const idx = window.__SUBJECT_SUBTABLE_INDEX__;
+  const items = (idx && idx.subjects && idx.subjects[code] && idx.subjects[code].items) || [];
+  const periodic = code === 'HX' ? chemistryPeriodicCard() : '';
+  const countOf = id => {
+    const it = items.find(x => x.id === id);
+    return it ? it.count : 0;
+  };
+  return `<div class="sv-entry-grid">${periodic}${subviewIds(code).map(id => {
+    const def = SUBVIEW_DEFS[id];
+    const n = countOf(id);
+    const meta = id === 'model' ? '80 模型' : (n ? n + ' 条' : '并入板块');
+    return `<button class="sv-entry" data-action="open-subview" data-code="${code}" data-view="${esc(id)}">
+      <b>${esc(def.name)}</b>
+      <span>${esc(def.note)}</span>
+      <em>${esc(meta)} · 进入 →</em>
+    </button>`;
+  }).join('')}</div>`;
+}
 function viewSubject(){
   const code = state.subjectPage || 'SX';
   const name = SUBJECT_CODE[code] || '数学';
@@ -742,20 +769,18 @@ function viewSubject(){
   const cards = boards.reduce((n, b) => n + (b.count || 0), 0);
   const questions = subjectQuestionCount(name);
   if (!TAXONOMY[code]) loadTaxonomy(code);
-  const idx = window.__SUBJECT_SUBTABLE_INDEX__;
-  if (!idx) loadSubjectSubtablesIndex();
+  if (!window.__SUBJECT_SUBTABLE_INDEX__) loadSubjectSubtablesIndex();
   const mode = state.subjectMode === 'textbook' ? 'textbook' : 'knowledge';
   return `
   <section class="page">
     <div class="page-head">
-      <div><div class="kicker">知识库 · 学科</div><h1>${esc(name)}</h1><div class="sub">${boards.length} 个知识板块 · ${cards} 张卡 · ${questions} 道题；本科固定两套分类：${code==='YY'?'文章类型':'课本目录'}与知识板块，另有本科子台。</div></div>
+      <div><div class="kicker">知识库 · 学科</div><h1>${esc(name)}</h1><div class="sub">${boards.length} 个知识板块 · ${cards} 张卡 · ${questions} 道题；本科固定两套分类：${code==='YY'?'文章类型':'课本目录'}与知识板块，本科内容在本页视图内展开，不再另开台。</div></div>
       <div class="actions"><span class="pill blue">${code}</span><span class="pill teal">${boards.length} 板块</span><span class="pill amber">${questions} 题</span><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
     </div>
     <div class="subject-tabs">${Object.entries(SUBJECT_CODE).map(([c,n]) => `<button class="${c===code?'on':''}" data-action="open-subject" data-subject="${c}">${n}</button>`).join('')}</div>
 
-    <div class="section-title"><h2>本科子台</h2><p>本科子台按六科归口；点开只加载本科这一台</p></div>
-    ${subjectSubtableCards(code)}
-    ${subjectSubtableHtml(code)}
+    <div class="section-title"><h2>本科视图</h2><p>原六个原子台已拆进本页，同一外壳、同一套路由；点开只加载本科这一组数据</p></div>
+    ${svEntryCards(code)}
 
     <div class="taxonomy-switch">
       <button class="btn small ${mode==='knowledge'?'on':'ghost'}" data-action="taxonomy-mode" data-mode="knowledge">按知识板块</button>
@@ -818,16 +843,6 @@ const CARD_CONTENT = {};
 const CARD_CONTENT_LOADING = {};
 const TAXONOMY = {};
 const TAXONOMY_LOADING = {};
-const SUBJECT_SUBTABLES = {};
-const SUBJECT_SUBTABLES_LOADING = {};
-const SUBJECT_SUBTABLE_CONFIG = {
-  YW: [['concept','概念'],['guwen','古文'],['writing','写作']],
-  SX: [['concept','概念'],['method','方法']],
-  YY: [['concept','概念'],['vocab','词汇'],['grammar','语法']],
-  WL: [['concept','概念'],['method','方法'],['experiment','实验']],
-  HX: [['concept','概念'],['method','方法'],['experiment','实验']],
-  SW: [['concept','概念'],['method','方法'],['experiment','实验']]
-};
 function loadTaxonomy(code){
   if (TAXONOMY[code]) return;
   if (TAXONOMY_LOADING[code]) return;
@@ -841,25 +856,6 @@ function loadTaxonomy(code){
   };
   s.onerror = () => { TAXONOMY[code] = null; TAXONOMY_LOADING[code] = false; if (state.view === 'subject') render(); };
   document.head.appendChild(s);
-}
-function loadSubjectSubtables(code){
-  if (SUBJECT_SUBTABLES[code]) return;
-  if (SUBJECT_SUBTABLES_LOADING[code]) return;
-  SUBJECT_SUBTABLES_LOADING[code] = true;
-  const s = document.createElement('script');
-  s.src = 'data/subject-subtables/' + encodeURIComponent(code) + '.js';
-  s.onload = () => {
-    SUBJECT_SUBTABLES[code] = (window.__SUBJECT_SUBTABLES__ && window.__SUBJECT_SUBTABLES__[code]) || null;
-    SUBJECT_SUBTABLES_LOADING[code] = false;
-    if (state.view === 'subject') render();
-  };
-  s.onerror = () => { SUBJECT_SUBTABLES[code] = null; SUBJECT_SUBTABLES_LOADING[code] = false; if (state.view === 'subject') render(); };
-  document.head.appendChild(s);
-}
-function subjectSubtableItems(code){
-  const idx = (window.__SUBJECT_SUBTABLE_INDEX__ && window.__SUBJECT_SUBTABLE_INDEX__.subjects && window.__SUBJECT_SUBTABLE_INDEX__.subjects[code]) || null;
-  const config = SUBJECT_SUBTABLE_CONFIG[code] || [];
-  return (idx ? idx.items : config.map(x => ({id:x[0], name:x[1], count:null, desc:''}))).map(x => ({...x, code}));
 }
 function taxStatusLabel(status){
   return ({'pending':'教材映射待建','chapter-mapped':'章级映射','source-mapped':'教材定位拆分','catalog-ready':'篇目卡已立','mapped':'文章类型映射'})[status] || '待核';
@@ -883,34 +879,6 @@ function textbookTreeHtml(code){
       </details>`).join('') : `<p class="footnote">教材册次尚未建立。</p>`}</div>
     ${unmapped.length ? `<p class="footnote" style="margin-top:10px">另有 ${unmapped.length} 张卡未归入教材目录；不伪造归属，先用板块视图。</p>` : ''}
   </div>`;
-}
-function subjectSubtableCards(code){
-  const items = subjectSubtableItems(code);
-  const periodic = code === 'HX' ? chemistryPeriodicCard() : '';
-  return `<div class="subject-subtables">${periodic}${items.map(x => `<button class="subject-subtable-card" data-action="open-subject-subtable" data-code="${esc(code)}" data-id="${esc(x.id)}"><i>${x.count == null ? '待读取' : x.count + ' 条'}</i><b>${esc(x.name)}</b><span>${esc(x.desc || '')}</span></button>`).join('')}</div>`;
-}
-function subjectSubtableHtml(code){
-  const id = state.subjectSubtable;
-  if (!id) return '';
-  const pack = SUBJECT_SUBTABLES[code];
-  if (!pack) return `<div class="card subject-subtable-panel"><h3>正在读取本科子台</h3><p class="footnote">只加载本科数据，不搬整包。</p></div>`;
-  const item = (pack.items || []).find(x => x.id === id);
-  if (!item) return '';
-  if (item.id === 'concept') {
-    return `<div class="card subject-subtable-panel"><div class="section-title"><h2>${esc(item.name)}</h2><p>${esc(item.desc || '')} · ${item.count || 0} 条</p><button class="btn ghost small" data-action="close-subject-subtable">收起</button></div><p class="footnote">概念卡已经在本页两套分类里：按知识板块或按课本目录都能进卡片页。这里不再重复铺一遍。</p><div class="actions"><button class="btn small" data-action="taxonomy-mode" data-mode="knowledge">看知识板块</button><button class="btn ghost small" data-action="taxonomy-mode" data-mode="textbook">看课本目录</button></div></div>`;
-  }
-  const recs = (item.records || []).slice(0, 120);
-  return `<div class="card subject-subtable-panel">
-    <div class="section-title"><h2>${esc(item.name)}</h2><p>${esc(item.desc || '')} · 共 ${item.count || recs.length} 条${item.count > recs.length ? `，先列前 ${recs.length} 条` : ''}</p><button class="btn ghost small" data-action="close-subject-subtable">收起</button></div>
-    ${recs.length ? `<input id="subjectRecordFilter" placeholder="在本科${esc(item.name)}中筛关键词" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--tx);margin:4px 0 8px" oninput="filterSubjectRecords(this.value)">` : ''}
-    <div>${recs.length ? recs.map(r => `<div class="subject-record" data-subject-record data-text="${esc((r.type||'')+' '+(r.title||'')+' '+(r.text||'')+' '+(r.meta||''))}"><span class="type">${esc(r.type || '条目')}</span><div class="body"><b>${esc(r.title || '')}</b><p>${esc(r.text || '')}</p>${r.meta ? `<div class="meta">${esc(r.meta)}</div>` : ''}</div></div>`).join('') : `<p class="footnote">这一台在本科暂无已拆条目。</p>`}</div>
-  </div>`;
-}
-function filterSubjectRecords(q){
-  const key = String(q || '').trim().toLowerCase();
-  document.querySelectorAll('[data-subject-record]').forEach(el => {
-    el.style.display = !key || (el.dataset.text || '').toLowerCase().includes(key) ? '' : 'none';
-  });
 }
 function openTaxonCards(code, bookId, chId, secId){
   const tx = TAXONOMY[code]; if (!tx) return;
@@ -1110,47 +1078,6 @@ function openLogicFull(){
     }
   }, 120);
 }
-function subtableCard(s){
-  const color = s.color || 'blue';
-  const stats = (s.stats || []).map(x => `<span>${esc(x[0])} ${esc(x[1])}</span>`).join('');
-  const views = (s.views || []).map(v => `<span>${esc(v)}</span>`).join('');
-  const pinned = state.pins.includes('s:'+s.id);
-  return `<div class="card hover subtable-card" data-subtable-card="${esc(s.id)}">
-    <div class="subtable-head"><span class="pill ${esc(color)}">${esc(s.head)}</span><span class="pill">${esc(s.role)}</span><span class="pill teal">${esc(s.status || 'ready')}</span></div>
-    <h3>${esc(s.name)}<small>${esc(s.en)}</small></h3>
-    <p>${esc(s.summary)}</p>
-    <div class="subtable-stats">${stats}</div>
-    <div class="subtable-views">${views}</div>
-    <div class="hero-actions"><button class="btn small" data-action="open-subtable" data-subtable="${esc(s.id)}">进入此台</button><button class="btn ghost small pin-inline ${pinned?'on':''}" data-action="toggle-pin" data-pin="s:${esc(s.id)}" data-pin-icon="1" aria-pressed="${pinned?'true':'false'}" title="${pinned?'取消总览固定':'固定到总览'}">${pinned?'★':'☆'}</button><button class="btn ghost small" data-action="open-url" data-url="${esc(s.src)}">新窗口</button></div>
-  </div>`;
-}
-function subTableView(s){
-  if (!s) return '';
-  const stats = (s.stats || []).map(x => `<span>${esc(x[0])} ${esc(x[1])}</span>`).join('');
-  const views = (s.views || []).map(v => `<span>${esc(v)}</span>`).join('');
-  return `<section class="card subtable-detail" id="subtableDetail">
-    <div class="subtable-detail-head">
-      <div class="s-title"><span class="pill ${esc(s.color || 'blue')}">${esc(s.head)}</span><h2>${esc(s.name)}</h2><span class="s-en">${esc(s.en)}</span><span class="pill">${esc(s.role)}</span></div>
-      <div class="hero-actions"><button class="btn ghost small" data-action="toggle-pin" data-pin="s:${esc(s.id)}" data-pin-short="1">${state.pins.includes('s:'+s.id)?'取消总览':'固定总览'}</button><button class="btn small" data-action="open-url" data-url="${esc(s.src)}">新窗口打开</button><button class="btn ghost small" data-action="close-subtable">收起</button></div>
-    </div>
-    <div class="subtable-detail-body">
-      <p>${esc(s.summary)}</p>
-      <div class="subtable-stats">${stats}</div>
-      <div class="subtable-views" style="margin-top:7px">${views}</div>
-      <div class="subtable-frame"><iframe src="${esc(s.src)}?embed=1" title="${esc(s.name)}" loading="eager"></iframe></div>
-      <p class="footnote" style="margin:9px 0 0">本机加载 · ${(s.views || []).length} 个视图 · 数据 ${esc(s.data || '壳内联')}</p>
-    </div>
-  </section>`;
-}
-function knowledgeSpine(){
-  const stats = (SUBTABLE_MASTER.stats || []).map(x => `<span class="pill">${esc(x[0])} ${esc(x[1])}</span>`).join('');
-  return `<div class="card knowledge-spine">
-    <div class="spine-master"><b>${esc(SUBTABLE_MASTER.name || '知识总台')}</b><span>${esc(SUBTABLE_MASTER.summary || '')}</span></div>
-    <div class="spine-arrow">→</div>
-    <div class="spine-nodes">${SUBTABLES.map(s => `<button data-action="open-subtable" data-subtable="${esc(s.id)}">${esc(s.name)}</button>`).join('')}</div>
-    <div class="hero-actions" style="margin:0">${stats}</div>
-  </div>`;
-}
 function toolCard(t){
   return `<div class="card hover tool-card" style="position:relative">
     <button class="tool-open" data-action="open-tool" data-id="${esc(t.id)}">
@@ -1181,13 +1108,13 @@ function viewToolbox(){
   <section class="page">
     <div class="page-head">
       <div><div class="kicker">巧传成范</div><h1>巧传成范</h1><div class="sub">${toolCount} 个工具按业务组折叠，先看组，再展开工具。工具卡右上角「☆」固定到总览、「⧉」悬浮在当前页面，需要独立窗口时点「新窗口」；逻辑与思维属于知识，已从本页移出，只在解行相应。</div></div>
-      <div class="actions"><span class="pill teal">${toolCount} 工具</span><span class="pill blue">${groupDefs.length} 业务组</span><span class="pill amber">6 本科子台</span><button class="pill" data-action="toggle-tool-groups" data-open="1">展开全部</button><button class="pill" data-action="toggle-tool-groups" data-open="0">收起全部</button></div>
+      <div class="actions"><span class="pill teal">${toolCount} 工具</span><span class="pill blue">${groupDefs.length} 业务组</span><span class="pill amber">页内嵌工具</span><button class="pill" data-action="toggle-tool-groups" data-open="1">展开全部</button><button class="pill" data-action="toggle-tool-groups" data-open="0">收起全部</button></div>
     </div>
     ${activeTool ? `<div class="tool-embed" id="toolEmbed">
       <div class="tool-embed-head">
         <div class="tool-embed-title"><b>${esc(activeTool.title)}</b><span>正在工作台内使用 · ${esc(activeTool.id)}</span></div>
         <div class="actions">
-          <button class="btn ghost small" data-action="open-tool-window" data-id="${esc(activeTool.id)}">独立窗口</button>
+          
           <button class="btn ghost small" data-action="close-tool-embed">收起</button>
         </div>
       </div>
@@ -1458,7 +1385,7 @@ function moduleCtx(){
 }
 function render(){
   setActiveNav();
-  const views = {methods:viewMethods, practice:viewPractice, subject:viewSubject, board:viewBoard, toolbox:viewToolbox, build:viewBuild, status:viewStatus};
+  const views = {methods:viewMethods, practice:viewPractice, subject:viewSubject, subview:viewSubView, board:viewBoard, toolbox:viewToolbox, build:viewBuild, status:viewStatus};
   document.querySelector('.app').classList.toggle('overview-mode', state.view === 'today');
   const host = document.getElementById('view');
   const mod = (window.WB && WB.registry && WB.registry.has(state.view)) ? WB.registry.get(state.view) : null;
@@ -1469,7 +1396,7 @@ function render(){
     mountedModuleId = state.view;
   } else {
     if (mountedModuleId) unmountCurrentModule(host);
-    if (state.view === 'today') host.innerHTML = missingModuleHtml('今天');
+    if (state.view === 'today') host.innerHTML = missingModuleHtml('总览');
     else host.innerHTML = (views[state.view] || (() => missingModuleHtml(state.view)))();
   }
   if (lastRenderedView !== state.view) {
@@ -1611,8 +1538,7 @@ function openBoard(id, hitCardId, taskId){
     <div class="actions">${primary}<button class="btn ghost" data-action="practice-board" data-board="${esc(id)}" data-task="${esc(taskId || '')}">开始本机练习</button><button class="btn ghost" data-action="method-from-board" data-id="${esc(b.id)}">用方法拆这个板块</button>${pinToggleHtml('b:'+b.id)}</div>
     <details class="board-advanced">
       <summary>高级 · 内容版本</summary>
-      <p class="footnote">只影响本机预览，不改变已发布页面；默认原版，需要对照新版时再切。</p>
-      <button class="btn ghost small" data-action="toggle-route">内容版本：${routeSummary()==='影子'?'新版':routeSummary()==='混合'?'混合':'原版'}</button>
+      <p class="footnote">内容版本已统一：同一份板块与卡片只有本页这一处，不再有影子副本可切。</p>
     </details>
   `);
 }
@@ -1698,8 +1624,14 @@ function bindFloatDrag(){
   head.addEventListener('pointercancel', () => { drag = false; });
 }
 function openBuildTable(dom){
-  if (!dom) return external(URLS.build, '法依程式');
-  external(URLS.build + '#' + encodeURIComponent(dom), '法依程式');
+  closeDrawer();
+  if (state.view !== 'build') navigate('build');
+  if (!dom) return toast('法依程式');
+  setTimeout(() => {
+    const node = document.getElementById(dom);
+    if (node) { node.scrollIntoView({behavior:'smooth', block:'center'}); node.classList.add('focus'); }
+    else toast('该表在法依程式页内，按板块名查');
+  }, 90);
 }
 
                     
@@ -1709,7 +1641,7 @@ const VIEW_SEARCH = [
   {type:'视图', title:'方法', meta:'18 条方法', view:'methods'},
   {type:'视图', title:'练习', meta:'970 题 · 判分 / 错题 / 进度', view:'practice'},
   {type:'视图', title:'元素周期表', meta:'化学本科工具 · 118 元素 · 原子结构 / 化合价 / 反应', view:'periodic'},
-  {type:'视图', title:'解行相应', meta:'解行相应 · 总台 + 8 子台 · 43 板块', view:'knowledge'},
+  {type:'视图', title:'解行相应', meta:'解行相应 · 六科本科视图 · 43 板块', view:'knowledge'},
   {type:'视图', title:'巧传成范', meta:'巧传成范 · 17 工具 + 悬浮窗', view:'toolbox'},
   {type:'视图', title:'法依程式', meta:'法依程式 · 7 板块 · 64 表', view:'build'},
   {type:'视图', title:'状态', meta:'健康与内容债', view:'status'}
@@ -1914,7 +1846,10 @@ function handleAction(el){
   }
   if (action === 'open-build-board') {
     const b = buildBoardList().find(x => x.id === el.dataset.id);
-    return external(URLS.build + '#' + encodeURIComponent(el.dataset.id), b ? '法依程式 · ' + b.name : '法依程式');
+    closeDrawer();
+    navigate('build');
+    toast(b ? '法依程式 · ' + b.name : '法依程式');
+    return;
   }
   if (action === 'save-task') {
     const title = (document.getElementById('taskTitle')?.value || '').trim();
@@ -1985,7 +1920,7 @@ function handleAction(el){
     const next = allCanonical ? 'legacy' : 'canonical';
     PILOT_IDS.forEach(id => { state.routes[id] = next; });
     saveRoutes(); render();
-    toast('全部板块内容版本：' + (next === 'canonical' ? '新版' : '原版'));
+    toast('全部板块内容版本：统一（无影子副本）' + (next === 'canonical' ? '新版' : '原版'));
     return;
   }
   if (action === 'route-board') {
@@ -1994,7 +1929,7 @@ function handleAction(el){
     if (SHADOW[id] && (route === 'legacy' || route === 'canonical')) {
       state.routes[id] = route;
       saveRoutes(); render(); openBoard(id);
-      toast('本板块内容版本：' + (route === 'canonical' ? '新版' : '原版'));
+      toast('本板块内容版本：统一（无影子副本）' + (route === 'canonical' ? '新版' : '原版'));
     }
     return;
   }
@@ -2037,9 +1972,12 @@ function handleAction(el){
     return;
   }
   if (action === 'open-knowledge') { closeDrawer(); navigate('knowledge', {subject:'全部'}); return; }
-  if (action === 'open-build') return external(URLS.build, '法依程式');
+  if (action === 'open-build') { closeDrawer(); return navigate('build'); }
   if (action === 'open-toolbox') { closeDrawer(); return navigate('toolbox'); }
-  if (action === 'open-tool-window') { const id = el.dataset.id || ''; return external(id ? URLS.toolbox + '#' + encodeURIComponent(id) : URLS.toolbox, '巧传成范'); }
+  if (action === 'open-tool-window') { const id = el.dataset.id || ''; if (id) openTool(id); toast('巧传成范在页内工作区使用，不再跳独立窗口'); return; }
+  if (action === 'open-url-raw') { const u = el.dataset.url || ''; if (u) window.open(u, '_blank', 'noopener'); return; }
+  if (action === 'open-subview') { openSubjectView(el.dataset.code || 'SX', el.dataset.view || 'concept'); return; }
+  if (action === 'sv-more') { svMore(el.dataset.group || ''); return; }
   if (action === 'close-tool-embed') { state.toolInline = null; render(); return; }
   if (action === 'copy-toolbox') {
     const p = '../工具链/墨矩器集/site/index.html';
@@ -2052,20 +1990,15 @@ function handleAction(el){
   if (action === 'open-taxon-cards') { openTaxonCards(el.dataset.code, el.dataset.book, el.dataset.ch, el.dataset.sec || ''); return; }
   if (action === 'open-taxon-entries') { openTaxonEntries(el.dataset.code, el.dataset.book, el.dataset.ch, el.dataset.sec || ''); return; }
   if (action === 'taxon-card') { closeDrawer(); openCardPage(el.dataset.id); return; }
-  if (action === 'open-subject-subtable') { state.subjectSubtable = el.dataset.id || ''; loadSubjectSubtables(el.dataset.code || state.subjectPage); render(); return; }
-  if (action === 'close-subject-subtable') { state.subjectSubtable = ''; render(); return; }
+  if (action === 'open-subject-subtable') { openSubjectView(el.dataset.code || 'SX', el.dataset.id || 'concept'); return; }
+  if (action === 'close-subject-subtable') { render(); return; }
   if (action === 'open-subtable') {
     const sid = el.dataset.subtable || '';
-    const s = SUBTABLES.find(x => x.id === sid);
-    if (!s) return;
-    state.knowledgeSub = sid;
-    state.view = 'knowledge';
-    location.hash = 'knowledge';
-    render();
-    setTimeout(() => { const node = document.getElementById('subtableDetail'); if (node) node.scrollIntoView({behavior:'smooth', block:'start'}); }, 70);
+    if (!SUBVIEW_DEFS[sid]) return;
+    openSubjectView(SUBVIEW_HOME[sid] || 'SX', sid);
     return;
   }
-  if (action === 'close-subtable') { state.knowledgeSub = null; render(); return; }
+  if (action === 'close-subtable') { navigate('knowledge'); return; }
   if (action === 'float-tool') return openFloatTool(el.dataset.id);
   if (action === 'close-float') return closeFloatTool();
   if (action === 'open-url') return external(el.dataset.url, '练习入口');
@@ -2112,8 +2045,14 @@ document.addEventListener('change', e => {
   setPin(box.dataset.pin, box.checked);
 });
 function hashSubject(hash){
-  const m = String(hash || '').match(/^#?\/?subject\/([A-Z]{2})$/);
+  const m = String(hash || '').match(/^#?\/?subject\/([A-Z]{2})\/?$/);
   return m && SUBJECT_CODE[m[1]] ? m[1] : null;
+}
+function hashSubview(hash){
+  const m = String(hash || '').match(/^#?\/?subject\/([A-Z]{2})\/([a-z]+)\/?$/);
+  if (!m || !SUBJECT_CODE[m[1]] || !SUBVIEW_DEFS[m[2]]) return null;
+  if (!subviewIds(m[1]).includes(m[2])) return null;
+  return { code: m[1], view: m[2] };
 }
 function hashBoard(hash){
   const m = String(hash || '').match(/^#?\/?board\/([A-Z]{2}-B\d{2})$/);
@@ -2124,6 +2063,8 @@ function hashCard(hash){
   return m && cardById(m[1]) ? m[1] : null;
 }
 window.addEventListener('hashchange', () => {
+  const sv = hashSubview(location.hash);
+  if (sv) { state.subjectPage = sv.code; state.subject = SUBJECT_CODE[sv.code]; state.subView = sv.view; if (state.view !== 'subview') { state.view = 'subview'; render(); } else render(); return; }
   const code = hashSubject(location.hash);
   if (code) { state.subjectPage = code; state.subject = SUBJECT_CODE[code]; if (state.view !== 'subject') { state.view = 'subject'; render(); } return; }
   const bid = hashBoard(location.hash);
@@ -2135,10 +2076,12 @@ window.addEventListener('hashchange', () => {
 });
 applyTheme();
 const initial = (window.WB && WB.router) ? WB.router.idFromHash(location.hash) : 'today';
+const initialSubview = hashSubview(location.hash);
 const initialSubject = hashSubject(location.hash);
 const initialBoard = hashBoard(location.hash);
 const initialCard = hashCard(location.hash);
-if (initialSubject) { state.subjectPage = initialSubject; state.subject = SUBJECT_CODE[initialSubject]; state.view = 'subject'; }
+if (initialSubview) { state.subjectPage = initialSubview.code; state.subject = SUBJECT_CODE[initialSubview.code]; state.subView = initialSubview.view; state.view = 'subview'; }
+else if (initialSubject) { state.subjectPage = initialSubject; state.subject = SUBJECT_CODE[initialSubject]; state.view = 'subject'; }
 else if (initialBoard) { state.boardPage = initialBoard; state.view = 'board'; }
 else if (initialCard) { state.cardPage = initialCard; state.view = 'card'; }
 else if (['today','methods','practice','periodic','knowledge','toolbox','build','status'].includes(initial)) state.view = initial;

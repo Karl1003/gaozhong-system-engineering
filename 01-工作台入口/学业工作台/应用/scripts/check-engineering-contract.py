@@ -13,6 +13,15 @@ FAILS: list[str] = []
 PASSES: list[str] = []
 
 
+
+def web_runtime_plus_subview(web):
+    parts = []
+    for rel in ("index.html", "src/app.js"):
+        f = web / rel
+        if f.exists():
+            parts.append(read(f))
+    return "\n".join(parts)
+
 def ok(cond: bool, label: str, detail: str = "") -> None:
     if cond:
         PASSES.append(label)
@@ -64,7 +73,7 @@ def main() -> int:
     ok(":root{" not in index, "主应用不再内联 :root 令牌")
     ok("syncToolFrame" in index_all and "?embed=1" in index_all, "工具箱内嵌与主题桥接代码存在")
     ok("../可视化模型/" not in index_all, "主应用无 可视化模型 死引用")
-    ok("../子台数据/" in index_all, "主应用仍声明子台数据源（构建时重写）")
+    ok("../子台数据/" not in index_all, "主应用不再声明子台数据源")
 
     theme = read(APP / "config" / "theme.css")
     ok(":root" in theme and 'body[data-theme="dark"]' in theme and 'body[data-theme="light"]' in theme, "theme.css 含日/夜令牌")
@@ -83,9 +92,8 @@ def main() -> int:
     ok(contrast.returncode == 0 and "20/20 PASS" in contrast.stdout, "P0-2 静态 token 对比度 20 组", contrast_summary)
 
     build = read(APP / "scripts" / "build-web.ps1")
-    ok("$subtabDir" in build and "子台数据" in build, "构建脚本复制子台与子台数据")
-    ok("../../子台/" in build and "../子台/" in build, "构建脚本重写子台相对路径")
-    ok("$t.Replace('\"../子台/" in build, "构建脚本重写主应用双引号子台路径")
+    ok("$subtabDir" not in build and "$subtabDataDir" not in build, "构建脚本不再复制子台单体与子台数据")
+    ok("$subtabRedirects" in build and "$oldPaths['子台/'" in build, "构建脚本为旧子台书签写过渡页")
     ok(
         "$srcDir" in build
         and "src\\data.js" in build
@@ -106,17 +114,21 @@ def main() -> int:
     web = ROOT / "网页版"
     ok((web / "index.html").exists(), "网页版已生成")
     ok((web / "config" / "theme.css").exists(), "网页版含 theme.css")
-    ok((web / "zones" / "子台" / "模型台.html").exists(), "网页版含 子台/模型台")
-    ok((web / "zones" / "子台数据" / "model.json").exists(), "网页版含 子台数据/model.json")
-    sub_html = list((web / "zones" / "子台").glob("*.html")) if (web / "zones" / "子台").exists() else []
-    sub_json = list((web / "zones" / "子台数据").glob("*.json")) if (web / "zones" / "子台数据").exists() else []
-    ok(len(sub_html) >= 8, "网页版八台页面齐全", f"当前 {len(sub_html)}")
-    ok(len(sub_json) >= 8, "网页版八台数据齐全", f"当前 {len(sub_json)}")
+    ok(not (web / "zones" / "子台").exists(), "网页版无子台单体目录")
+    ok(not (web / "zones" / "子台数据").exists(), "网页版无子台数据整包")
+    ok(not (web / "shadow").exists(), "网页版无影子副本")
+    subview_files = list((web / "data" / "subview").glob("*.js")) if (web / "data" / "subview").exists() else []
+    ok(len(subview_files) >= 6, "本科视图数据齐全", f"当前 {len(subview_files)}")
+    legacy_tabs = [web / "子台" / n for n in ("词汇台.html", "概念台.html", "实验模型台-v1.0.html")]
+    ok(all(x.exists() and "index.html#/subject/" in read(x) for x in legacy_tabs), "旧子台地址均有页内过渡页")
+    ok(len(list((web / "zones" / "model-svg").glob("*.svg"))) >= 20, "模型 SVG 随包")
     web_index = read(web / "index.html") if (web / "index.html").exists() else ""
     web_src_data = read(web / "src" / "data.js") if (web / "src" / "data.js").exists() else ""
     web_src_app = read(web / "src" / "app.js") if (web / "src" / "app.js").exists() else ""
     web_runtime = web_index + "\n" + web_src_data + "\n" + web_src_app
-    ok("zones/子台/" in web_runtime and "zones/子台数据/" in web_runtime, "网页版主应用与 src 子台路径已重写")
+    ok("zones/子台/" not in web_runtime and "zones/子台数据/" not in web_runtime, "网页版主应用不再指向子台单体")
+    subview_js = read(web / "src" / "subview.js") if (web / "src" / "subview.js").exists() else ""
+    ok("src/subview.js" in web_index and "data/subview/" in subview_js, "网页版主应用按需加载本科视图数据")
 
     modules = json.loads(read(APP / "contracts" / "module-contract.v1.json"))["modules"]
     missing = []

@@ -5,7 +5,7 @@
 window.WORKBENCH_HEALTH = {
   "ok": true,
   "checkedAt": "2026-12-09 22:16:49",
-  "appVersion": "3.7.4-M5D17",
+  "appVersion": "3.8.0-M5D18",
   "total": 3,
   "connected": 3,
   "zones": [

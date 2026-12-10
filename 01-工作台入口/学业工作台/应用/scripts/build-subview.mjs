@@ -1,0 +1,322 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import url from 'node:url';
+
+const here = path.dirname(url.fileURLToPath(import.meta.url));
+const app = path.join(here, '..');
+const product = path.join(app, '..');
+const src = path.join(product, '子台数据');
+const out = path.join(app, 'data', 'subview');
+
+const read = (name) => JSON.parse(fs.readFileSync(path.join(src, name), 'utf8'));
+
+const trim = (v) => (v == null ? '' : String(v).trim());
+const uniq = (arr) => [...new Set(arr.filter(Boolean))];
+
+function writeMod(id, payload) {
+  const body = `window.__SUBVIEW__ = window.__SUBVIEW__ || {};\nwindow.__SUBVIEW__[${JSON.stringify(id)}] = ${JSON.stringify(payload)};\n`;
+  fs.writeFileSync(path.join(out, `${id}.js`), body, 'utf8');
+  return body.length;
+}
+
+function colsOf(obj, fallback) {
+  return Array.isArray(obj && obj.cols) && obj.cols.length ? obj.cols : fallback;
+}
+
+function rowsOf(obj) {
+  return Array.isArray(obj && obj.rows) ? obj.rows : [];
+}
+
+function vocabView() {
+  const d = read('vocab.json').data || {};
+  const high = d['TB-英053'] || {};
+  const all = d['L0'] || {};
+  const groups = [];
+  groups.push({
+    id: 'high',
+    title: '高频词义项（' + rowsOf(high).length + ' 条）',
+    note: '按高考频次排义项优先级；含必背、必懂、易扣分与失效边界。',
+    cols: colsOf(high, ['序号', '词条', '音标', '释义', '义项优先级', '必背', '必懂', '易扣分', '常见搭配', '失效边界', '册别']),
+    rows: rowsOf(high),
+  });
+  groups.push({
+    id: 'all',
+    title: '3500 词表（' + rowsOf(all).length + ' 条）',
+    note: 'L0 底表逐条，含词形、音标、释义、词条类型与命中词根族。',
+    cols: colsOf(all, ['词条', '规范化词形', '音标', '释义', '词条类型', '命中词根', '命中册名', '所属词根族']),
+    rows: rowsOf(all),
+  });
+  const cover = d['TB-英052'];
+  return {
+    id: 'vocab',
+    title: '词汇',
+    subject: ['YY'],
+    note: '英语词汇视图：高频词义项优先，底表全量可查；数据源为词汇台底表，已核 9 键行数。',
+    stats: [['高频词义项', rowsOf(high).length], ['底表词条', rowsOf(all).length], ['词根族表', rowsOf(cover).length]],
+    groups,
+  };
+}
+
+function grammarView() {
+  const d = read('grammar.json').data || {};
+  const groups = [];
+  const push = (id, title, note, obj, fallbackCols) => {
+    const items = Array.isArray(obj && obj.items) ? obj.items : [];
+    if (!items.length) return;
+    const cols = colsOf(obj, fallbackCols);
+    const rows = items.map((it) => cols.map((c) => trim(it[c])));
+    groups.push({ id, title: title + '（' + items.length + ' 条）', note, cols, rows });
+  };
+  push('blanks', '高考语法填空逐空', '2021–2026 六套卷逐空回填；答案与考点均带出处与可信度。', d.gaokaoFillBlanks, ['no', 'year', 'paper', 'q', 'answer', 'point', 'answerSrc', 'pointSrc']);
+  push('recur', '高考考点复现', '按考点聚类的高考复现线索，附来源与完整度。', d.examRecurrence, ['id', 'point', 'exams', 'frequency', 'cred', 'takeaway']);
+  push('recur94', '考点复现补充表', 'TB94 批次逐条线索。', d.examRecurrence94, ['id', 'cat', 'point', 'exams', 'cred', 'takeaway']);
+  push('recur97', '考点复现第三批', 'TB97 批次逐条线索。', d.examRecurrence97, ['id', 'cat', 'point', 'exams', 'cred', 'takeaway']);
+  push('anchors', 'G5 结构锚点', '只作题量结构校验，不含维度主张。', d.g5Anchors, ['anchorId', 'range', 'chapter', 'nature', 'quote', 'verdict']);
+  push('samples', '学术写作样例', '名词化与书面语样例，仅登记不入壳。', d.academicWritingSamples, ['no', 'point', 'category', 'example', 'genre', 'cre', 'status']);
+  push('corpus', '语料特征', '六卷合计语料池计量，含名词化与关系词密度。', d.corpusFeatures, ['序号', '语料池', '来源件', '英文词数', '有效句数(>=8词)', '平均句长(>=8词)', '名词化/千词', '关系词/千词']);
+  const dim = d.dimensionArea || {};
+  if (Array.isArray(dim.candidates) && dim.candidates.length) {
+    groups.push({
+      id: 'dim',
+      title: '语法维度候选（' + dim.candidates.length + ' 条）',
+      note: trim(dim.definition) || '维度区候选，待用户裁定后才升底表。',
+      cols: ['id', 'name', 'source', 'note'],
+      rows: dim.candidates.map((x) => [trim(x.id), trim(x.name), trim(x.source), trim(x.note)]),
+    });
+  }
+  const g1 = Array.isArray(d.g1Candidates) ? d.g1Candidates : [];
+  if (g1.length) {
+    groups.push({
+      id: 'g1',
+      title: '三维语法候选（' + g1.length + ' 条）',
+      note: '只登记不采用，待用户裁定。',
+      cols: ['name', 'source', 'note'],
+      rows: g1.map((x) => [trim(x.name), trim(x.source), trim(x.note)]),
+    });
+  }
+  const g2 = Array.isArray(d.g2Evidence) ? d.g2Evidence : [];
+  if (g2.length) {
+    groups.push({
+      id: 'g2',
+      title: '语料证据（' + g2.length + ' 条）',
+      note: 'L2 学术语料证据，不可外推高考。',
+      cols: ['dim', 'source', 'note'],
+      rows: g2.map((x) => [trim(x.dim), trim(x.source), trim(x.note)]),
+    });
+  }
+  const conflicts = Array.isArray(d.conflicts) ? d.conflicts : [];
+  if (conflicts.length) {
+    groups.push({
+      id: 'conflicts',
+      title: '冲突登记（' + conflicts.length + ' 条）',
+      note: '两表不一致处逐条登记，不覆盖、不裁决。',
+      cols: ['year', 'q', '核验表答案', '补充表答案', '核验表考点', '补充表考点', '处理'],
+      rows: conflicts.map((x) => [trim(x.year), trim(x.q), trim(x['核验表答案']), trim(x['补充表答案']), trim(x['核验表考点']), trim(x['补充表考点']), trim(x['处理'])]),
+    });
+  }
+  const mounts = Array.isArray(d.knowledgeTableMounts && d.knowledgeTableMounts.items) ? d.knowledgeTableMounts.items : [];
+  if (mounts.length) {
+    groups.push({
+      id: 'mounts',
+      title: '知识表挂接（' + mounts.length + ' 张）',
+      note: '已挂到本视图的知识表，行数与可信度随表登记。',
+      cols: ['tableId', 'name', 'mountZone', 'topic', 'rowCount', 'srcCredibility'],
+      rows: mounts.map((x) => [trim(x.tableId), trim(x.name), trim(x.mountZone), trim(x.topic), trim(x.rowCount), trim(x.srcCredibility)]),
+    });
+  }
+  const stats = d.stats || {};
+  return {
+    id: 'grammar',
+    title: '语法',
+    subject: ['YY'],
+    note: '英语语法视图：高考填空逐空、考点复现、结构锚点、语料计量与冲突登记同页可查。',
+    stats: [['语法填空', stats.gaokaoBlanks || 0], ['结构锚点', stats.g5Anchors || 0], ['写作样例', stats.academicWritingSamples || 0], ['冲突', stats.conflicts || 0]],
+    groups,
+  };
+}
+
+function listView(id, file, title, subject, note, spec) {
+  const d = read(file).data || {};
+  const groups = [];
+  for (const g of spec) {
+    const items = Array.isArray(d[g.key]) ? d[g.key] : [];
+    if (!items.length) continue;
+    groups.push({
+      id: g.key,
+      title: g.title + '（' + items.length + ' 条）',
+      note: g.note || '',
+      items: items.map((x) => ({
+        title: trim(x.title || x.name || x.point || x.no || ''),
+        text: trim(x.text || x.quote || x.conclusion || x.example || x.do || ''),
+        ans: trim(x.ans || x.answer || ''),
+        meta: uniq([trim(x.note), trim(x.src || x.source || ''), trim(x.cred || x.grade || '')]).join(' · '),
+      })),
+    });
+  }
+  return {
+    id,
+    title,
+    subject,
+    note,
+    stats: groups.map((g) => [g.title.replace(/（.*$/, ''), g.items.length]),
+    groups,
+  };
+}
+
+function experimentView() {
+  const d = read('experiment.json').data || {};
+  const groups = [];
+  const terms = Array.isArray(d.terms) ? d.terms : [];
+  if (terms.length) {
+    groups.push({
+      id: 'terms',
+      title: '标准用语（' + terms.length + ' 条）',
+      note: '仪器名、操作名、现象名与标准表述；反向记录常见错答。',
+      items: terms.map((x) => ({ title: trim(x.text), text: trim(x.counter) ? '错答：' + trim(x.counter) : '', ans: '', meta: uniq([trim(x.cat), trim(x.subject), trim(x.grade), trim(x.status)]).join(' · ') })),
+    });
+  }
+  const errors = Array.isArray(d.errors) ? d.errors : [];
+  if (errors.length) {
+    groups.push({
+      id: 'errors',
+      title: '误差规则（' + errors.length + ' 条）',
+      note: '误差与有效数字的规范表述。',
+      items: errors.map((x) => ({ title: trim(x.text), text: trim(x.counter) ? '错答：' + trim(x.counter) : '', ans: '', meta: uniq([trim(x.subject), trim(x.grade), trim(x.status)]).join(' · ') })),
+    });
+  }
+  const chem = Array.isArray(d.chemExperiments) ? d.chemExperiments : [];
+  if (chem.length) {
+    groups.push({
+      id: 'chem',
+      title: '化学必做实验（' + chem.length + ' 个）',
+      note: '按教材册次与页码定位，含关键变量与考法。',
+      items: chem.map((x) => ({ title: trim(x.name), text: uniq([trim(x.book), trim(x.cat), trim(x.keyVar)]).join(' · '), ans: '', meta: uniq([trim(x.page) ? 'p.' + trim(x.page) : '', trim(x.grade), trim(x.status)]).join(' · ') })),
+    });
+  }
+  const bio = Array.isArray(d.bioExperiments) ? d.bioExperiments : [];
+  if (bio.length) {
+    groups.push({
+      id: 'bio',
+      title: '生物必做实验（' + bio.length + ' 个）',
+      note: '按教材册次与页码定位，含目的与考法。',
+      items: bio.map((x) => ({ title: trim(x.name), text: uniq([trim(x.book), trim(x.cat), trim(x.purpose)]).join(' · '), ans: '', meta: uniq([trim(x.page) ? 'p.' + trim(x.page) : '', trim(x.grade), trim(x.status)]).join(' · ') })),
+    });
+  }
+  const safety = Array.isArray(d.safety) ? d.safety : [];
+  if (safety.length) {
+    groups.push({
+      id: 'safety',
+      title: '实验安全（' + safety.length + ' 条）',
+      note: '事故处置与急救口径，按试卷作答标准写。',
+      items: safety.map((x) => ({ title: trim(x.text), text: trim(x.counter) ? '错答：' + trim(x.counter) : '', ans: '', meta: uniq([trim(x.sub), trim(x.subject), trim(x.grade), trim(x.status)]).join(' · ') })),
+    });
+  }
+  const stats = d.stats || {};
+  return {
+    id: 'experiment',
+    title: '实验',
+    subject: ['WL', 'HX', 'SW'],
+    note: '理化生实验视图：标准用语、误差规则、必做实验目录与安全口径同页可查。',
+    stats: [['标准用语', stats.terms || terms.length], ['误差规则', stats.errors || errors.length], ['化学实验', stats.chemExperiments || chem.length], ['生物实验', stats.bioExperiments || bio.length], ['安全', stats.safety || safety.length]],
+    groups,
+  };
+}
+
+function readModelData() {
+  const html = fs.readFileSync(path.join(product, '子台', '实验模型台-v1.0.html'), 'utf8');
+  const head = 'const DATA = ';
+  const start = html.indexOf(head) + head.length;
+  let depth = 0, inStr = false, esc = false, end = -1;
+  for (let i = start; i < html.length; i++) {
+    const c = html[i];
+    if (inStr) {
+      if (esc) esc = false;
+      else if (c === '\\') esc = true;
+      else if (c === '"') inStr = false;
+      continue;
+    }
+    if (c === '"') inStr = true;
+    else if (c === '{') depth++;
+    else if (c === '}') { depth--; if (depth === 0) { end = i + 1; break; } }
+  }
+  return JSON.parse(html.slice(start, end));
+}
+
+function modelView() {
+  const data = readModelData();
+  const lines = [
+    { id: 'a', title: 'A 线 · 自建矢量（离线可用）', note: '参数化程序自绘 SVG，离线可看。' },
+    { id: 'b', title: 'B 线 · GeoGebra 官方嵌入', note: '外部交互，联网可用；许可已核。' },
+    { id: 'c', title: 'C 线 · 外部交互页', note: '外部页面，联网可用；许可逐条待核。' },
+  ];
+  const groups = lines.map((ln) => {
+    const items = (data[ln.id] || []).map((x) => ({
+      title: trim(x.name),
+      text: trim(x.desc),
+      inter: trim(x.inter),
+      subject: trim(x.subject),
+      kind: trim(x.kind),
+      svg: trim(x.svg),
+      url: trim(x.url || x.page || ''),
+      cred: trim(x.cred),
+      concepts: Array.isArray(x.concepts) ? x.concepts : [],
+    }));
+    return { id: ln.id, title: ln.title + '（' + items.length + ' 个）', note: ln.note, items };
+  });
+  return {
+    id: 'model',
+    title: '模型',
+    subject: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'],
+    note: '80 个可视化模型按 A/B/C 三线归档：A 线自建 SVG 离线可用，B/C 线为外部交互页。',
+    stats: [['A 线', (data.a || []).length], ['B 线', (data.b || []).length], ['C 线', (data.c || []).length]],
+    groups,
+  };
+}
+
+function methodView() {
+  const d = read('method.json').data || {};
+  const items = (Array.isArray(d.methods) ? d.methods : []).map((x) => ({
+    title: trim(x.name),
+    text: trim(x.when),
+    ans: trim(x.fail),
+    meta: uniq([trim(x.id), trim(x.s), trim(x.grade)]).join(' · '),
+  }));
+  const bySubject = new Map();
+  (Array.isArray(d.methods) ? d.methods : []).forEach((x) => {
+    const k = trim(x.s) || '通用';
+    bySubject.set(k, (bySubject.get(k) || 0) + 1);
+  });
+  return {
+    id: 'method',
+    title: '方法',
+    subject: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'],
+    note: '方法卡按学科归口：什么时候用、失效条件、出处逐条保留；不再单设方法台。',
+    stats: [...bySubject.entries()].map(([k, n]) => [k, n]),
+    groups: [{ id: 'methods', title: '方法卡（' + items.length + ' 张）', note: '每条给适用场景与失效条件；说不出什么时候不能用，就还不是方法。', items }],
+  };
+}
+
+fs.mkdirSync(out, { recursive: true });
+const wrote = [];
+wrote.push(['vocab', writeMod('vocab', vocabView())]);
+wrote.push(['grammar', writeMod('grammar', grammarView())]);
+wrote.push(['guwen', writeMod('guwen', listView('guwen', 'guwen.json', '古文', ['YW'], '语文古文视图：十八虚词、翻译规律、意象、词类活用与默写自查。', [
+  { key: 'words', title: '虚实词与固定结构', note: '十八虚词为主，逐条给用法、例句与易混。' },
+  { key: 'trans', title: '翻译规律', note: '同语历时翻译的定点识别与定点转换。' },
+  { key: 'poem', title: '意象与情感', note: '常见意象的义项与典型诗句。' },
+  { key: 'device', title: '词类活用与句式', note: '按判定条件识别，不按词表硬背。' },
+  { key: 'quizexp', title: '自查', note: '逐条可判是/否，未过不得进入下一步。' },
+  { key: 'moxie', title: '默写情境', note: '情境给上句或语义，写出指定句；含易错字与出处。' },
+]))]);
+wrote.push(['writing', writeMod('writing', listView('writing', 'writing.json', '写作', ['YW'], '语文写作视图：写作逻辑六工序、七方法、素材、论证骨架与自查。', [
+  { key: 'logic', title: '写作逻辑', note: '选择—位体—布局—脉注—举要—验效。' },
+  { key: 'skill', title: '写作方法', note: '每条方法给依据与操作。' },
+  { key: 'mat', title: '素材', note: '分论点、证据、适用面与出处。' },
+  { key: 'arg', title: '论证骨架', note: '四段式与六段式的选型判据。' },
+  { key: 'skel', title: '整篇骨架', note: '按主题给开头、分论点与结尾。' },
+  { key: 'quizexp', title: '自查', note: '逐条可判是/否。' },
+]))]);
+wrote.push(['experiment', writeMod('experiment', experimentView())]);
+wrote.push(['model', writeMod('model', modelView())]);
+wrote.push(['method', writeMod('method', methodView())]);
+console.log(wrote.map(([k, n]) => `${k}: ${(n / 1024).toFixed(0)} KB`).join(' | '));

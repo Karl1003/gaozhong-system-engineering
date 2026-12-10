@@ -47,7 +47,7 @@ Skill 源在 `本地AGENTS\.skills\`，并已链接到 `C:\Users\21724\.agents\s
 - 唯一台账是 `本地AGENTS\决策台账.md`；新长期决定先查重，再追加，不删旧条目。
 - 旧决策被推翻时，在原条目标 `已撤销`，再写新条目。
 - 追加命令：`python 本地AGENTS\.skills\project-memory-keeper\scripts\append_decision.py --title "..." --decision "..." --reason "..." --files "..."`。
-- 当前工程状态以 `本地AGENTS\工程现状-v3.7.4.md` 为准；同目录旧版本只作历史，不作为入口。
+- 当前工程状态以 `本地AGENTS\工程现状-v3.8.0.md` 为准；同目录旧版本只作历史，不作为入口。
 
 ## 新产物
 

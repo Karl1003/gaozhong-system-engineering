@@ -4,7 +4,7 @@
 
   const manifest = {
     id: 'today',
-    title: '今天',
+    title: '总览',
     route: '#today',
     kind: 'view',
     styleSlot: 'K1',

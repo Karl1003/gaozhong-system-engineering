@@ -1,0 +1,152 @@
+{
+  "id": "chem-species",
+  "version": "v1.0",
+  "updated": "2026-12-10",
+  "subject": "化学",
+  "scope": "格物层：物质的『性质条目』。一条性质 = 类型 + 能发生的反应 + 判据（怎么看出来）。这是词典，不是积木：性质条目才被装配引用。",
+  "keyRule": "主键 = 化学式 + 价态 + 形态（固/液/气/溶液），不能只用化学式：Fe2+ 与 Fe3+、Cl2 与 Cl- 与 ClO- 性质完全不同。",
+  "species": [
+    {
+      "id": "S-MNO2",
+      "formula": "MnO2",
+      "name": "二氧化锰",
+      "key": "MnO2｜Mn +4｜固",
+      "phase": "固",
+      "color": "黑色粉末",
+      "solubility": "难溶于水",
+      "props": [
+        { "type": "氧化性（可作氧化剂）", "reactionRef": "RC-014", "evidence": "与浓盐酸共热被还原为 Mn2+，自身黑粉消失、溶液转黄绿并放出黄绿色气体" },
+        { "type": "催化性", "reactionRef": null, "evidence": "催化 H2O2 分解：加 MnO2 后立即产生大量气泡，余烬木条复燃" },
+        { "type": "不溶于水、不与稀盐酸反应", "reactionRef": null, "evidence": "常温加稀盐酸无现象——故制 Cl2 必须用浓盐酸并加热" }
+      ]
+    },
+    {
+      "id": "S-HCL-CONC",
+      "formula": "HCl(浓)",
+      "name": "浓盐酸",
+      "key": "HCl｜Cl -1｜溶液（浓）",
+      "phase": "液",
+      "color": "无色液体，有刺激性气味、易挥发",
+      "solubility": "与水任意比互溶",
+      "props": [
+        { "type": "还原性（可被氧化为 Cl2）", "reactionRef": "RC-014", "evidence": "与 MnO2 共热，Cl- 由 -1 升至 0，生成 Cl2" },
+        { "type": "酸性（提供 H+ 与成盐的 Cl-）", "reactionRef": "RC-020", "evidence": "与 Fe 反应放出 H2；在 RC-014 中 4 mol HCl 只有 2 mol 被氧化，另 2 mol 以 MnCl2 形式存在" },
+        { "type": "挥发性（易逸出 HCl 气体）", "reactionRef": "RC-035", "evidence": "敞口瓶口出现白雾（HCl 遇水蒸气）——这是制得的 Cl2 中混有 HCl 杂质的来源" }
+      ]
+    },
+    {
+      "id": "S-CL2",
+      "formula": "Cl2",
+      "name": "氯气",
+      "key": "Cl2｜Cl 0｜气",
+      "phase": "气",
+      "color": "黄绿色气体，有强烈刺激性气味",
+      "solubility": "1 体积水约溶 2 体积 Cl2（可溶）；在饱和食盐水中溶解度显著减小",
+      "props": [
+        { "type": "强氧化性（与金属、非金属化合）", "reactionRef": "RC-036", "evidence": "与 Na 点燃生成白烟 NaCl；与 Cu 点燃生成棕黄色烟 CuCl2" },
+        { "type": "强氧化性（把变价金属氧化到高价）", "reactionRef": "RC-022", "evidence": "与 Fe 点燃生成 FeCl3（棕黄色烟），而不是 FeCl2" },
+        { "type": "与水歧化（自身氧化还原、可逆）", "reactionRef": "RC-015", "evidence": "溶于水得黄绿色氯水，含 Cl2、HClO、H+、Cl-；加入 AgNO3 有白色沉淀" },
+        { "type": "与碱歧化（制漂白液、漂白粉）", "reactionRef": "RC-017", "evidence": "通入 NaOH 溶液黄绿色褪去，得漂白液（NaClO）" },
+        { "type": "氧化性（置换卤素单质）", "reactionRef": "RC-031", "evidence": "通入 NaBr 溶液变橙黄、通入 KI 溶液变棕黄（淀粉变蓝）" },
+        { "type": "毒性", "reactionRef": null, "evidence": "吸入刺激呼吸道——尾气必须用 NaOH 吸收，不可直排" }
+      ]
+    },
+    {
+      "id": "S-H2O",
+      "formula": "H2O",
+      "name": "水",
+      "key": "H2O｜H +1 / O -2｜液",
+      "phase": "液",
+      "color": "无色液体",
+      "solubility": "—",
+      "props": [
+        { "type": "氧化性（被活泼金属还原放出 H2）", "reactionRef": "RC-001", "evidence": "Na 投入水中熔成小球、浮游、发出嘶嘶声、滴酚酞变红" },
+        { "type": "氧化性（与更强的还原剂反应）", "reactionRef": "RC-003", "evidence": "Na2O2 投入水中放出 O2，带火星木条复燃" },
+        { "type": "与 Cl2 反应生成 HClO", "reactionRef": "RC-015", "evidence": "氯水中含 HClO，能使有色布条褪色（干燥 Cl2 不能）" }
+      ]
+    },
+    {
+      "id": "S-HCL-GAS",
+      "formula": "HCl(g)",
+      "name": "氯化氢",
+      "key": "HCl｜Cl -1｜气",
+      "phase": "气",
+      "color": "无色气体，有刺激性气味",
+      "solubility": "极易溶于水（1 体积水约溶 500 体积 HCl）",
+      "props": [
+        { "type": "酸性（溶于水成盐酸）", "reactionRef": "RC-020", "evidence": "溶于水后与 Fe 反应放出 H2、与 CaCO3 反应放出 CO2" },
+        { "type": "极易溶于水（吸收须防倒吸）", "reactionRef": null, "evidence": "导管直接插入水中会倒吸——故尾气吸收用倒置漏斗" },
+        { "type": "与 NH3 化合生成白烟", "reactionRef": "RC-035", "evidence": "两瓶气体接近产生白烟 NH4Cl（此条为推导，教材以 H2 在 Cl2 中燃烧为例）" }
+      ]
+    },
+    {
+      "id": "S-NACL-AQ",
+      "formula": "NaCl(aq)",
+      "name": "饱和食盐水",
+      "key": "NaCl｜Na+ / Cl-｜溶液（饱和）",
+      "phase": "液",
+      "color": "无色液体",
+      "solubility": "—",
+      "props": [
+        { "type": "同离子效应（抑制 Cl2 与水反应）", "reactionRef": "RC-015", "evidence": "c(Cl-) 很大使 Cl2 + H2O ⇌ H+ + Cl- + HClO 左移，Cl2 溶解量显著减小——所以能用它洗掉 HCl 而不损失 Cl2" },
+        { "type": "提供 Cl-（可与 Ag+ 生成沉淀）", "reactionRef": "RC-018", "evidence": "加 AgNO3 与稀硝酸，生成白色沉淀" }
+      ]
+    },
+    {
+      "id": "S-H2SO4-CONC",
+      "formula": "H2SO4(浓)",
+      "name": "浓硫酸",
+      "key": "H2SO4｜S +6｜液（浓）",
+      "phase": "液",
+      "color": "无色黏稠液体",
+      "solubility": "与水任意比互溶，溶解放热",
+      "props": [
+        { "type": "吸水性（作干燥剂）", "reactionRef": null, "evidence": "敞口放置质量增大、体积增大——故可干燥不与它反应的酸性或中性气体" },
+        { "type": "酸性", "reactionRef": "RC-020", "evidence": "稀硫酸与 Fe 反应放出 H2（浓硫酸则发生氧化还原，不放出 H2）" },
+        { "type": "强氧化性", "reactionRef": null, "evidence": "与 Cu 共热生成 SO2、溶液变蓝——故不能干燥 H2S、HI 等还原性气体" },
+        { "type": "脱水性", "reactionRef": null, "evidence": "使蔗糖变黑并膨胀（炭化）" }
+      ]
+    },
+    {
+      "id": "S-NAOH-AQ",
+      "formula": "NaOH(aq)",
+      "name": "氢氧化钠溶液",
+      "key": "NaOH｜—｜溶液",
+      "phase": "液",
+      "color": "无色液体",
+      "solubility": "易溶，溶解放热",
+      "props": [
+        { "type": "碱性（吸收酸性气体）", "reactionRef": "RC-017", "evidence": "通入 Cl2 黄绿色迅速褪去，得 NaClO 与 NaCl——用于尾气吸收" },
+        { "type": "强碱性（与 Al 反应放出 H2）", "reactionRef": "RC-028", "evidence": "铝片投入 NaOH 溶液产生气泡，点燃有爆鸣声" },
+        { "type": "与酸中和", "reactionRef": "RC-009", "evidence": "滴酚酞后加盐酸红色褪去，温度上升" }
+      ]
+    },
+    {
+      "id": "S-NACLO-AQ",
+      "formula": "NaClO(aq)",
+      "name": "次氯酸钠溶液",
+      "key": "NaClO｜Cl +1｜溶液",
+      "phase": "液",
+      "color": "无色液体（漂白液有效成分）",
+      "solubility": "—",
+      "props": [
+        { "type": "氧化性与漂白性", "reactionRef": "RC-017", "evidence": "使有色布条褪色，加盐酸后放出黄绿色 Cl2" },
+        { "type": "碱性（水解显碱性）", "reactionRef": null, "evidence": "滴酚酞变红——久置漂白液会因吸收 CO2 失效：NaClO + CO2 + H2O = NaHCO3 + HClO" },
+        { "type": "遇酸歧化放出 Cl2", "reactionRef": "RC-017", "evidence": "漂白粉加稀盐酸产生黄绿色气体（ClO- + Cl- + 2H+ = Cl2↑ + H2O）" }
+      ]
+    },
+    {
+      "id": "S-NACL-S",
+      "formula": "NaCl(s)",
+      "name": "氯化钠",
+      "key": "NaCl｜Na+ / Cl-｜固",
+      "phase": "固",
+      "color": "白色晶体",
+      "solubility": "易溶于水",
+      "props": [
+        { "type": "离子化合物（溶于水或熔融导电）", "reactionRef": "RC-008", "evidence": "水溶液导电、熔融态导电，固体不导电——说明由离子构成" },
+        { "type": "提供 Cl-", "reactionRef": "RC-018", "evidence": "溶液加 AgNO3 与稀硝酸生成白色沉淀，不溶于稀硝酸" }
+      ]
+    }
+  ]
+}

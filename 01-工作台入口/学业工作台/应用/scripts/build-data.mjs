@@ -32,9 +32,9 @@ import { fileURLToPath } from 'node:url';
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 const SCRIPT_DIR = path.dirname(SCRIPT_PATH);
 
-/** DATA 的 13 个顶层键，顺序即输出顺序 */
+/** DATA 的 12 个顶层键，顺序即输出顺序；subtables 已并入 data/subview/ */
 const DATA_KEYS = [
-  'manifest', 'methods', 'boards', 'tools', 'subtables', 'sections',
+  'manifest', 'methods', 'boards', 'tools', 'sections',
   'tables', 'cards', 'quiz', 'periodic', 'logic', 'logicMethods', 'contentDebt'
 ];
 
@@ -44,7 +44,6 @@ const KEY_ORDER = {
   methods: ['schemaVersion', 'kind', 'source', 'schema', 'updated', 'routeScheme', 'actions', 'methods'],
   boards: ['schema', 'generatedFrom', 'updated', 'total', 'boards'],
   tools: ['schema', 'generatedFrom', 'updated', 'total', 'groups', 'tools'],
-  subtables: ['schemaVersion', 'generatedAt', 'source', 'master', 'subtables'],
   sections: ['schema', 'generatedFrom', 'updated', 'total', 'quicklook', 'sections'],
   tables: ['schema', 'generatedFrom', 'updated', 'total', 'note', 'tables'],
   quiz: ['schemaVersion', 'kind', 'source', 'count', 'questions', 'answerPolicy'],
@@ -496,7 +495,7 @@ function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsD
     answerPolicy: 'ans 为旧库答案；28 道主观题为 ref-derived 参考答法，官方答案待核对（见 content/README.md）'
   };
 
-  core.subtables = pick(subtablesDoc, ['schemaVersion', 'generatedAt', 'source', 'master', 'subtables']);
+  /* subtables 已并入本科视图（data/subview/）：不再把八台索引打进主数据 */
 
   core.sections = {
     schema: 'build-section-index/v1',

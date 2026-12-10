@@ -94,7 +94,11 @@ if (Test-Path -LiteralPath $dataDir) {
 
 Copy-Item -LiteralPath (Join-Path $app 'docs\三位合一体与逆熵系统观-v1.0.md') -Destination (Join-Path $webRoot 'docs\三位合一体与逆熵系统观-v1.0.md') -Force
 
-Copy-Item -LiteralPath $knowledgeSource -Destination (Join-Path $webRoot 'zones\knowledge\index.html') -Force
+# 统一外壳：知识库不再作为独立单体进包，旧地址一律回工作台内 #knowledge
+$knowledgeShim = @'
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../../index.html#knowledge"><title>解行相应已并入学业工作台</title></head><body style="font-family:system-ui,sans-serif;padding:32px;line-height:1.8"><p>解行相应已收进学业工作台内部视图，正在回到 <a href="../../index.html#knowledge">工作台 · 解行相应</a>。</p></body></html>
+'@
+Write-Utf8 (Join-Path $webRoot 'zones\knowledge\index.html') $knowledgeShim
 Copy-Item -LiteralPath $buildSource -Destination (Join-Path $webRoot 'zones\build\index.html') -Force
 $buildCompanion = Join-Path (Split-Path -Parent $buildSource) 'model-landscape.html'
 Check-File $buildCompanion '建设区底层模型全景页' | Out-Null
@@ -102,53 +106,73 @@ Copy-Item -LiteralPath $buildCompanion -Destination (Join-Path $webRoot 'zones\b
 
 Copy-Item -LiteralPath (Join-Path (Split-Path -Parent $buildSource) 'AI主题全景.html') -Destination (Join-Path $webRoot 'zones\build\AI主题全景.html') -Force
 
-# 八台与子台数据：知识库与主应用的活引用，必须随包进入 zones/
-$subtabDir = Join-Path $productRoot '子台'
-$subtabDataDir = Join-Path $productRoot '子台数据'
-Check-File (Join-Path $subtabDir '模型台.html') '子台模型台' | Out-Null
-Check-File (Join-Path $subtabDataDir 'model.json') '子台模型数据' | Out-Null
-Copy-Item -LiteralPath $subtabDir -Destination (Join-Path $webRoot 'zones\子台') -Recurse -Force
-Copy-Item -LiteralPath $subtabDataDir -Destination (Join-Path $webRoot 'zones\子台数据') -Recurse -Force
-Get-ChildItem -LiteralPath (Join-Path $webRoot 'zones\子台') -Filter '*.html' -File | ForEach-Object {
-  $x = Get-Content -LiteralPath $_.FullName -Raw -Encoding UTF8
-  $x = $x.Replace('../应用/index.html','../../index.html')
-  [System.IO.File]::WriteAllText($_.FullName, $x, (New-Object System.Text.UTF8Encoding($false)))
+# 本科视图的模型图：只带 24 个 SVG，不再整包搬九个子台
+$modelSvgDir = Join-Path $app 'zones\model-svg'
+if (Test-Path -LiteralPath $modelSvgDir) {
+  Copy-Item -LiteralPath $modelSvgDir -Destination (Join-Path $webRoot 'zones\model-svg') -Recurse -Force
 }
 
 Get-ChildItem -LiteralPath $toolboxSite -Force | Where-Object { $_.Name -notmatch '\.bak' -and $_.Name -notmatch '~$' } | ForEach-Object {
   Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $webRoot 'zones\toolbox') -Recurse -Force
 }
 
-# 知识库影子视图：主应用内的“影子”入口依赖此目录，不能漏包
-$shadowDir = Join-Path $app 'shadow'
-if (Test-Path -LiteralPath $shadowDir) {
-  Copy-Item -LiteralPath $shadowDir -Destination (Join-Path $webRoot 'shadow') -Recurse -Force
-}
+# 影子视图已并入主应用：不再复制 shadow/，避免同一内容两份
 
-# 旧地址过渡页：旧书签不直接 404
-$legacyDir = Join-Path $webRoot 'legacy'
-New-Item -ItemType Directory -Path $legacyDir -Force | Out-Null
-$redirect = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../zones/knowledge/index.html"><title>入口已迁移</title></head><body><p>入口已迁移到 <a href="../zones/knowledge/index.html">知识库新入口</a>。</p></body></html>'
-Write-Utf8 (Join-Path $legacyDir '解行相应.html') $redirect
-Write-Utf8 (Join-Path $legacyDir '学业知识库.html') $redirect
-$oldKnowledgeDir = Join-Path $webRoot '知识库'
-New-Item -ItemType Directory -Path $oldKnowledgeDir -Force | Out-Null
-Write-Utf8 (Join-Path $oldKnowledgeDir '解行相应.html') $redirect
+# 旧地址过渡页：M5D16 之前的外部书签不直接 404，逐个指回现行入口
+$oldPaths = [ordered]@{
+  'legacy/解行相应.html'    = '../zones/knowledge/index.html'
+  'legacy/学业知识库.html'   = '../index.html#knowledge'
+  '知识库/解行相应.html'     = '../index.html#knowledge'
+  '知识库/index.html'        = '../index.html#knowledge'
+  '总档案/index.html'        = '../index.html'
+  '总档案/解行相应.html'     = '../index.html#knowledge'
+  '总档案/学业知识库.html'   = '../index.html#knowledge'
+  '应用/index.html'          = '../index.html'
+  '工具箱/index.html'        = '../index.html#toolbox'
+  '巧传成范/index.html'      = '../index.html#toolbox'
+  '建设区/建设区.html'       = '../index.html#build'
+  '建设区/index.html'        = '../index.html#build'
+}
+# 九个子台的旧书签：一律回工作台对应本科视图，不再保留独立页
+$subtabRedirects = [ordered]@{
+  '词汇台.html' = '../index.html#/subject/YY/vocab'
+  '语法台.html' = '../index.html#/subject/YY/grammar'
+  '古文台.html' = '../index.html#/subject/YW/guwen'
+  '写作台.html' = '../index.html#/subject/YW/writing'
+  '概念台.html' = '../index.html#/subject/SX/concept'
+  '方法台.html' = '../index.html#/subject/SX/method'
+  '实验台.html' = '../index.html#/subject/WL/experiment'
+  '模型台.html' = '../index.html#/subject/SX/model'
+  '实验模型台-v1.0.html' = '../index.html#/subject/SX/model'
+}
+foreach ($k in $subtabRedirects.Keys) {
+  $oldPaths['子台/' + $k] = $subtabRedirects[$k]
+}
+foreach ($rel in $oldPaths.Keys) {
+  $to = $oldPaths[$rel]
+  $dir = Split-Path -Parent $rel
+  if ($dir) { New-Item -ItemType Directory -Path (Join-Path $webRoot ($dir -replace '/', '\')) -Force | Out-Null }
+  $page = "<!doctype html><html lang=""zh-CN""><head><meta charset=""utf-8""><meta name=""robots"" content=""noindex""><meta http-equiv=""refresh"" content=""0;url=$to""><title>入口已迁移</title></head><body><p>该地址已迁移到 <a href=""$to"">现行入口</a>。</p></body></html>"
+  Write-Utf8 (Join-Path $webRoot ($rel -replace '/', '\')) $page
+}
 
 # M1：入口静态资源查询参数按构建产物内容哈希生成，避免手抬 ?v=
 $webIndex = Join-Path $webRoot 'index.html'
-$html = Read-Utf8 $webIndex
-$stamp = [System.Text.RegularExpressions.MatchEvaluator]{
-  param($m)
-  $rel = $m.Groups['path'].Value
-  if ($rel -match '^(?:https?:)?//' -or $rel.StartsWith('data:')) { return $m.Value }
-  $assetPath = Join-Path $webRoot ($rel -replace '/', '\')
-  if (-not (Test-Path -LiteralPath $assetPath)) { return $m.Value }
-  $hash = (Get-FileHash -LiteralPath $assetPath -Algorithm SHA256).Hash.Substring(0, 8).ToLowerInvariant()
-  return $m.Groups['pre'].Value + $rel + '?v=' + $hash + $m.Groups['suf'].Value
+function Update-AssetStamps {
+  $html = Read-Utf8 $webIndex
+  $stamp = [System.Text.RegularExpressions.MatchEvaluator]{
+    param($m)
+    $rel = $m.Groups['path'].Value
+    if ($rel -match '^(?:https?:)?//' -or $rel.StartsWith('data:')) { return $m.Value }
+    $assetPath = Join-Path $webRoot ($rel -replace '/', '\')
+    if (-not (Test-Path -LiteralPath $assetPath)) { return $m.Value }
+    $hash = (Get-FileHash -LiteralPath $assetPath -Algorithm SHA256).Hash.Substring(0, 8).ToLowerInvariant()
+    return $m.Groups['pre'].Value + $rel + '?v=' + $hash + $m.Groups['suf'].Value
+  }
+  $html = [regex]::Replace($html, '(?<pre>(?<![\w-])(?:href|src)=")(?<path>[^"?]+)\?v=[^"]+(?<suf>")', $stamp)
+  Write-Utf8 $webIndex $html
 }
-$html = [regex]::Replace($html, '(?<pre>(?<![\w-])(?:href|src)=")(?<path>[^"?]+)\?v=[^"]+(?<suf>")', $stamp)
-Write-Utf8 $webIndex $html
+Update-AssetStamps
 
 # 旧根路径 / 主题页路径改写。P0-1 后 DATA 与主逻辑已迁到 src/，必须等严处理同一组引用。
 $mainRuntimeFiles = @($webIndex)
@@ -181,14 +205,24 @@ foreach ($rel in @('zones\build\index.html','zones\build\AI主题全景.html','z
     $x = $x.Replace('../../子台/', '../子台/')
     $x = $x.Replace('../应用/index.html', '../../index.html')
     $x = $x.Replace('../应用/styles/', '../../styles/')
+    $x = [regex]::Replace($x, '<br>生成命令：[^<]*', '')
+    $x = [regex]::Replace($x, '可运行\s+[^<，。；]{2,140}?重新生', '可运行本地工程脚本重新生')
+    $x = $x.Replace('产出物/台/_体检/', '本地工程/')
+    $x = $x.Replace('产出物/台/学业工作台/', '本地工程/')
+    $x = $x.Replace('（在 产出物/台/学业工作台 下）', '（在本地工程下）')
+    $x = [regex]::Replace($x, '\.workbuddy/[A-Za-z0-9_./\-]*', '本地工程')
     [System.IO.File]::WriteAllText($fp, $x, (New-Object System.Text.UTF8Encoding($false)))
   }
 }
 
+# 知识库已改页内视图：旧单体的实时件空壳不再进包。
 # 发布包隐私硬门禁：本机绝对路径必须为 0
 $sanitizer = Join-Path $PSScriptRoot 'sanitize_release.py'
 & python $sanitizer $webRoot
 if ($LASTEXITCODE -ne 0) { throw "发布包隐私门禁失败：$webRoot 仍含本机绝对路径" }
+
+# 脱敏会改写文件内容：戳必须在脱敏后重算，否则缓存键与文件内容对不上
+Update-AssetStamps
 
 $webCfg = [ordered]@{
   schema = 'workbench/v1'
@@ -290,9 +324,9 @@ $publicReadme = @'
 网页版状态是打包时校验，不是运行时探测。
 
 ## 地址变更与兼容
-- 知识库新入口：`zones/knowledge/index.html`
-- 旧地址 `legacy/解行相应.html`、`legacy/学业知识库.html`、`知识库/解行相应.html` 已放过渡页，自动跳到新入口。
-- 影子视图：`shadow/index.html`，主应用内的“影子”入口依赖此目录。
+- 解行相应地址：`zones/knowledge/index.html` 只放过渡页，正文在工作台 `index.html#knowledge`
+- 旧地址 `legacy/`、`知识库/`、`子台/` 一律放过渡页，自动跳回工作台对应视图。
+- 影子视图已取消：同一份板块与卡片只保留工作台内一处，不再打 `shadow/`。
 - 体检点：以 `runtime/health.js` 为准；`runtime/health.json` 为兼容别名。
 
 ## 隐私
@@ -311,6 +345,10 @@ foreach ($f in (Get-ChildItem -LiteralPath $webRoot -Recurse -File | Sort-Object
 }
 Write-Utf8 (Join-Path $webRoot 'SHA256SUMS.txt') (($sums -join "`n") + "`n")
 
+$hygiene = Join-Path $PSScriptRoot 'check-release-hygiene.py'
+& python $hygiene $webRoot
+if ($LASTEXITCODE -ne 0) { throw "发布卫生门禁失败：$webRoot 存在隐私残留、临时文件、0 字节文件或本地引用断链" }
+
 if ($WithHandoff) {
 $handoff = @"
 # 守中致通 · 学业工作台 网页版交接
@@ -320,7 +358,7 @@ $handoff = @"
 - 线上地址：https://centeredflow.traesite.cn/（TRAE 托管）
 - 可上传目录：$webRoot
 - 入口：index.html
-- 三位路由：zones/knowledge/index.html、zones/toolbox/index.html、zones/build/index.html
+- 三位路由：zones/toolbox/index.html、zones/build/index.html 为页内核；知识库回 index.html#knowledge
 - 建设区扩展：zones/build/model-landscape.html（由 AI 主题全景顶栏与模型对照节进入）
 - 三位：复制到网页版；建设区仅新增扩展页入口，原有正文未改
 - 网页版状态：打包时校验 3/3；不是运行时探测

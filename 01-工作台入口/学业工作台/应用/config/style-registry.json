@@ -1,7 +1,7 @@
 {
   "schema": "workbench/style-registry/v1",
   "styleVersion": "A1.0",
-  "appVersion": "3.7.4-M5D17",
+  "appVersion": "3.8.0-M5D18",
   "updated": "2026-12-09",
   "note": "设计基底目录（A1.0）：记录可选风格族、参数与禁令，不是运行时令牌。运行时主应用令牌只认 config/theme.css；工具箱内嵌由 syncToolFrame() 映射。",
   "bases": {

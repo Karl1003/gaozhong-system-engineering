@@ -1,0 +1,371 @@
+{
+  "schemaVersion": "content/v1",
+  "generatedAt": "2026-12-06T12:20:17.534Z",
+  "source": {
+    "file": "学业工作台-数据-v3.8.11.json",
+    "version": "V5.1.4",
+    "dataRev": "r68-V5.1.4-20261202",
+    "generated": "2026-12-02 15:50",
+    "sha256": "88aa8ac1fd984a17913a3aa55d34c21e43e5a707bc586696b5d2e9c409491eca"
+  },
+  "counts": {
+    "boards": 43,
+    "cards": 1901,
+    "unassigned": 10,
+    "quiz": 970,
+    "terms": 616,
+    "models": 80
+  },
+  "boards": [
+    {
+      "id": "HX-B01",
+      "subject": "化学",
+      "title": "无机化学",
+      "declared": 117,
+      "actual": 117,
+      "contentHash": "sha256:20f5f067fda92108aee29a1906d20776c29b255a43b0604abc8de08db1e07548"
+    },
+    {
+      "id": "HX-B02",
+      "subject": "化学",
+      "title": "结构化学",
+      "declared": 73,
+      "actual": 73,
+      "contentHash": "sha256:4d9622662371f2e5fd7291a1f5a2b5cc29ad76bf7acbf3ed7ac997d8381170f7"
+    },
+    {
+      "id": "HX-B03",
+      "subject": "化学",
+      "title": "物理化学",
+      "declared": 38,
+      "actual": 38,
+      "contentHash": "sha256:d05097cecbc14749d2478699161694b4f0493f4672be187005c31e1f23345e26"
+    },
+    {
+      "id": "HX-B04",
+      "subject": "化学",
+      "title": "电化学",
+      "declared": 19,
+      "actual": 19,
+      "contentHash": "sha256:960c4560ed0773cb2f4a18d91de53e4ed9b52f82355f99d191fe42aeb6dce5e5"
+    },
+    {
+      "id": "HX-B05",
+      "subject": "化学",
+      "title": "有机化学",
+      "declared": 58,
+      "actual": 58,
+      "contentHash": "sha256:3a2f449cdf579b0dbd5e4431fad195c5c0eba8bc4cea7ad50c5f960eaa934e36"
+    },
+    {
+      "id": "HX-B06",
+      "subject": "化学",
+      "title": "生物有机与高分子",
+      "declared": 24,
+      "actual": 24,
+      "contentHash": "sha256:a43c20a233f8d0c258faeb307115a0991d36f9f2209836db8f68906d84a5cab3"
+    },
+    {
+      "id": "SX-B01",
+      "subject": "数学",
+      "title": "集合、逻辑与数系",
+      "declared": 74,
+      "actual": 74,
+      "contentHash": "sha256:63acba94942ee5be6edf7ce3156a5fcac360780371d3b1a7f0317a21003482d3"
+    },
+    {
+      "id": "SX-B02",
+      "subject": "数学",
+      "title": "函数与分析",
+      "declared": 77,
+      "actual": 77,
+      "contentHash": "sha256:5bf5c479c6862b8b9635ef15d840df9bb825764864e1c4496f49bec818536752"
+    },
+    {
+      "id": "SX-B03",
+      "subject": "数学",
+      "title": "数列与离散结构",
+      "declared": 20,
+      "actual": 20,
+      "contentHash": "sha256:54ceaf53a6865f27d79c2470e621e4013771824ee9393348fb8d06666eaec2f2"
+    },
+    {
+      "id": "SX-B04",
+      "subject": "数学",
+      "title": "三角与向量",
+      "declared": 87,
+      "actual": 87,
+      "contentHash": "sha256:e4dd0bc453e82f9b5d5556539f7360d8bca97dd4c1df3e04165b5c89f9456f56"
+    },
+    {
+      "id": "SX-B05",
+      "subject": "数学",
+      "title": "立体几何",
+      "declared": 42,
+      "actual": 42,
+      "contentHash": "sha256:66e4f9a631047c8fb49a819681df20461bbe1bd3f960097e17b1970e6e931421"
+    },
+    {
+      "id": "SX-B06",
+      "subject": "数学",
+      "title": "解析几何",
+      "declared": 50,
+      "actual": 50,
+      "contentHash": "sha256:5367900f2ab9a9c10b02c11d35b1e7cf9a89167497051a829a600353a2e896a6"
+    },
+    {
+      "id": "SX-B07",
+      "subject": "数学",
+      "title": "概率与统计",
+      "declared": 57,
+      "actual": 57,
+      "contentHash": "sha256:0ef92d4fd4a5b89de7031877a8bf52684f3eaba80c4834800d76c1e60e3cf408"
+    },
+    {
+      "id": "WL-B01",
+      "subject": "物理",
+      "title": "力学",
+      "declared": 157,
+      "actual": 157,
+      "contentHash": "sha256:9eb1dc14a511c21ef254498618c1f5dbd5bdc77ca19ceacf843539afb3a7fefc"
+    },
+    {
+      "id": "WL-B02",
+      "subject": "物理",
+      "title": "振动与波",
+      "declared": 63,
+      "actual": 63,
+      "contentHash": "sha256:26f9b5382c270255eb109ea17e2dd60f42a432f6193ac40143f2d48ae3e04d8a"
+    },
+    {
+      "id": "WL-B03",
+      "subject": "物理",
+      "title": "热学",
+      "declared": 56,
+      "actual": 56,
+      "contentHash": "sha256:090a44612473144751824dcd653af2bbe41034ffa221ac59eeb09e901320f0ec"
+    },
+    {
+      "id": "WL-B04",
+      "subject": "物理",
+      "title": "电磁学",
+      "declared": 153,
+      "actual": 153,
+      "contentHash": "sha256:c9b9ce57cadb10fda0f18b77ad177221546102cae4a41af820635af0b602e3cf"
+    },
+    {
+      "id": "WL-B05",
+      "subject": "物理",
+      "title": "光学",
+      "declared": 17,
+      "actual": 17,
+      "contentHash": "sha256:8629f88338f6428701d06227d2fe4a4ee90b689ca565f7f737b7c0e29a612d3b"
+    },
+    {
+      "id": "WL-B06",
+      "subject": "物理",
+      "title": "近代物理",
+      "declared": 91,
+      "actual": 91,
+      "contentHash": "sha256:9277a605fb6c299cd7ad96d514b5237858bf299697864bf260ad3e641d33d7bc"
+    },
+    {
+      "id": "SW-B01",
+      "subject": "生物",
+      "title": "细胞生物学",
+      "declared": 122,
+      "actual": 122,
+      "contentHash": "sha256:a98cecf775630ddfb101f8aecb642bf18b3debd4730d114c963dbff5dd2ab2f0"
+    },
+    {
+      "id": "SW-B02",
+      "subject": "生物",
+      "title": "遗传学",
+      "declared": 37,
+      "actual": 37,
+      "contentHash": "sha256:a86acfdb9e134b0ad8ce294cbfd0c1201b05db86a166a09a72d5ba9c7b5a2d90"
+    },
+    {
+      "id": "SW-B03",
+      "subject": "生物",
+      "title": "进化生物学",
+      "declared": 58,
+      "actual": 58,
+      "contentHash": "sha256:ff9ee78e20a504c231c6eaaa2aa545f40a4668e0aa4c8f85704b201a78c70ec3"
+    },
+    {
+      "id": "SW-B04",
+      "subject": "生物",
+      "title": "生理学",
+      "declared": 82,
+      "actual": 82,
+      "contentHash": "sha256:3701ab3e618384c22d7b6b732bc4eef1df82e6b8b658558f243b9f45fb788f71"
+    },
+    {
+      "id": "SW-B05",
+      "subject": "生物",
+      "title": "生态学",
+      "declared": 37,
+      "actual": 37,
+      "contentHash": "sha256:ad62e3eee1fb050c7005e2067eb7db7cc24a65a179ab8c951eff1913d3d96fb5"
+    },
+    {
+      "id": "SW-B06",
+      "subject": "生物",
+      "title": "生物技术与工程",
+      "declared": 52,
+      "actual": 52,
+      "contentHash": "sha256:6aeec5913a34fff498f63b9ca4b0b86fc823a16bb48efc6c03422e3a33a82bf0"
+    },
+    {
+      "id": "YY-B01",
+      "subject": "英语",
+      "title": "听力",
+      "declared": 8,
+      "actual": 8,
+      "contentHash": "sha256:c9f329d3fe6774a88e712eb51ef035d225840dc738e7453ea447075d95b25b35"
+    },
+    {
+      "id": "YY-B02",
+      "subject": "英语",
+      "title": "阅读理解",
+      "declared": 12,
+      "actual": 12,
+      "contentHash": "sha256:2908c802b15e92cdc65a0153a67e7b4ef6fd7214dd668220275ede988e1989bd"
+    },
+    {
+      "id": "YY-B03",
+      "subject": "英语",
+      "title": "七选五",
+      "declared": 6,
+      "actual": 6,
+      "contentHash": "sha256:6da4dde8525df2b7b4cd89dc70734d1256c345db760ae5b07fabb64101ee5d1d"
+    },
+    {
+      "id": "YY-B04",
+      "subject": "英语",
+      "title": "完形填空",
+      "declared": 6,
+      "actual": 6,
+      "contentHash": "sha256:b324eb9b02cc93f617080a5d6873f8d3dcfcfb67a40e1c33c02a56a18392de7c"
+    },
+    {
+      "id": "YY-B05",
+      "subject": "英语",
+      "title": "语法填空",
+      "declared": 10,
+      "actual": 10,
+      "contentHash": "sha256:617396d5989472de411adf4b21c21414527c24cae824825a93144ca869d420ad"
+    },
+    {
+      "id": "YY-B06",
+      "subject": "英语",
+      "title": "应用文写作",
+      "declared": 9,
+      "actual": 9,
+      "contentHash": "sha256:dd4c763dccb23db679b0aaec69413b693fa0c9beb11fb9778ef2de997733c43f"
+    },
+    {
+      "id": "YY-B07",
+      "subject": "英语",
+      "title": "读后续写",
+      "declared": 9,
+      "actual": 9,
+      "contentHash": "sha256:79a7f9c5033acdc5a2227adc4ac724ad3f2e17c38d752be474389091e6c8c7a7"
+    },
+    {
+      "id": "YY-B08",
+      "subject": "英语",
+      "title": "语言基础",
+      "declared": 15,
+      "actual": 15,
+      "contentHash": "sha256:f26c23253986073fe9c2d8356d26d2756901acea26fb83d4209d29c01198baf7"
+    },
+    {
+      "id": "YW-B01",
+      "subject": "语文",
+      "title": "信息类文本阅读",
+      "declared": 5,
+      "actual": 5,
+      "contentHash": "sha256:ac33404f00deba141c905e646e79757a0ce70e7b6a044c899d996a597eaf16f0"
+    },
+    {
+      "id": "YW-B02",
+      "subject": "语文",
+      "title": "文学类文本阅读",
+      "declared": 10,
+      "actual": 10,
+      "contentHash": "sha256:34d0bec3a8f5faaddb9386e1f17fa9bb158dd5994022c239295d1c1ab660cd5b"
+    },
+    {
+      "id": "YW-B03",
+      "subject": "语文",
+      "title": "文言文阅读",
+      "declared": 8,
+      "actual": 8,
+      "contentHash": "sha256:cd53fe235a026052fad2ac2d3bff93a7b47b35e8fe589bc0a334f6f0f3990f94"
+    },
+    {
+      "id": "YW-B04",
+      "subject": "语文",
+      "title": "古代诗歌阅读与默写",
+      "declared": 9,
+      "actual": 9,
+      "contentHash": "sha256:9c2b7af50c016393609f1aa8d85067adb023b91a8434b04bdbb5a4c311ecf02f"
+    },
+    {
+      "id": "YW-B05",
+      "subject": "语文",
+      "title": "语言文字运用",
+      "declared": 7,
+      "actual": 7,
+      "contentHash": "sha256:2a628d58cdf8ca0d596fbaf941e5e0bde80381c2edcb9f756c064d996a62c56c"
+    },
+    {
+      "id": "YW-B06",
+      "subject": "语文",
+      "title": "写作",
+      "declared": 7,
+      "actual": 7,
+      "contentHash": "sha256:efb4cb0680f93e0b8db68e2d853caf10a41666ac71447ade966a8627b28cd20f"
+    },
+    {
+      "id": "HX-B07",
+      "subject": "化学",
+      "title": "实验与方法",
+      "declared": 13,
+      "actual": 13,
+      "contentHash": "sha256:b38e369977ef60717c2b0b23671f24a289bd4007be0b5a950988ca5ff8639655"
+    },
+    {
+      "id": "SW-B07",
+      "subject": "生物",
+      "title": "代谢与能量",
+      "declared": 36,
+      "actual": 36,
+      "contentHash": "sha256:9dbf2826fb4f5065713dd1cb41c6fa34c77d73cced1823a9ab5b6d1ec2feab85"
+    },
+    {
+      "id": "SX-B08",
+      "subject": "数学",
+      "title": "不等式",
+      "declared": 34,
+      "actual": 34,
+      "contentHash": "sha256:38a2165c3b3f6be61b45ff3d1e97381b54bf59bff33efbbe7e03e61027181731"
+    },
+    {
+      "id": "SX-B09",
+      "subject": "数学",
+      "title": "计数与复数",
+      "declared": 26,
+      "actual": 26,
+      "contentHash": "sha256:2b329f02fd73d9de81d689241e371941374dfe613dde40398b935daac147f73f"
+    }
+  ],
+  "unassigned": 10,
+  "notes": [
+    "本步只抽源，不切换 UI；正文未改写。",
+    "10 张 bid 为空的卡进入 knowledge/unassigned.json，避免静默丢失。",
+    "quiz/terms/models 保留原始结构；未在此步重建。"
+  ]
+}

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>理科四科交互实验室 · 数学 / 物理 / 化学 / 生物</title>
+<style>
+  :root{
+    --math:#4C6EF5; --phy:#E8590C; --chem:#0CA678; --bio:#7048E8;
+    --ink:#212529; --sub:#495057; --line:#DEE2E6; --bg:#F8F9FA;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif}
+  header{padding:22px 26px 12px}
+  h1{margin:0 0 6px;font-size:23px}
+  .lead{color:var(--sub);font-size:13px;line-height:1.8;max-width:1080px}
+  nav{display:flex;gap:8px;padding:0 26px 14px;flex-wrap:wrap}
+  nav button{border:1px solid var(--line);background:#fff;color:var(--ink);
+       padding:9px 18px;border-radius:8px;font-size:14px;cursor:pointer;font-family:inherit}
+  nav button.on{color:#fff;border-color:transparent}
+  nav button[data-t="math"].on{background:var(--math)}
+  nav button[data-t="phy"].on{background:var(--phy)}
+  nav button[data-t="chem"].on{background:var(--chem)}
+  nav button[data-t="bio"].on{background:var(--bio)}
+  main{padding:0 26px 40px;max-width:1180px}
+  .panel{display:none}
+  .panel.on{display:block}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+  .card h2{margin:0 0 4px;font-size:16px}
+  .card h3{margin:14px 0 6px;font-size:13.5px;color:var(--sub);font-weight:600}
+  .hint{font-size:12.5px;color:var(--sub);line-height:1.7}
+  .row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+  .col{flex:1 1 320px;min-width:300px}
+  .tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:6px;background:#F1F3F5;color:var(--sub);margin-left:6px}
+  svg{display:block;width:100%;height:auto}
+  .node{cursor:pointer}
+  .node rect{fill:#EDF2FF;stroke:var(--math);stroke-width:1.4;transition:fill .15s}
+  .node:hover rect{fill:#DBE4FF}
+  .node.sel rect{fill:var(--math)}
+  .node.sel text{fill:#fff}
+  .node text{font-size:12px;fill:#1B2559;font-family:inherit}
+  .node.dim rect{opacity:.35}
+  .node.dim text{opacity:.4}
+  .edge{stroke:#91A7FF;stroke-width:1.5;fill:none;marker-end:url(#arw)}
+  .edge.dim{opacity:.25}
+  .edgelbl{font-size:10.5px;fill:#4C6EF5}
+  .pillar rect{fill:#F1F3F5;stroke:#ADB5BD;stroke-dasharray:4 3}
+  .pillar text{fill:#495057;font-size:11px}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 2px}
+  .btns button{font-family:inherit;font-size:13px;padding:7px 13px;border-radius:8px;
+       border:1px solid var(--line);background:#fff;cursor:pointer}
+  .btns button.on{background:#343A40;color:#fff;border-color:#343A40}
+  .detail{font-size:13px;line-height:1.85}
+  .detail b{color:#1B2559}
+  .kv{display:grid;grid-template-columns:88px 1fr;gap:6px 10px;font-size:13px;line-height:1.75}
+  .kv .k{color:var(--sub)}
+  .slider{display:flex;align-items:center;gap:12px;margin:9px 0;font-size:13px}
+  .slider input[type=range]{flex:1;accent-color:#343A40}
+  .slider output{min-width:88px;font-variant-numeric:tabular-nums;color:#1B2559;font-weight:600}
+  .readout{display:flex;gap:22px;flex-wrap:wrap;margin-top:8px;font-size:13px}
+  .readout div{background:#F1F3F5;border-radius:8px;padding:8px 12px}
+  .readout b{font-size:16px}
+  .warn{background:#FFF4E6;border:1px solid #E8590C;color:#D9480F;border-radius:8px;padding:10px 12px;font-size:13px;margin-top:10px}
+  .ok{background:#EBFBEE;border:1px solid #2B8A3E;color:#1F7A33;border-radius:8px;padding:10px 12px;font-size:13px;margin-top:10px}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{border-bottom:1px solid #E9ECEF;padding:7px 8px;text-align:left}
+  th{background:#F1F3F5;font-size:12.5px}
+  tr.hl td{background:#F3F0FF;font-weight:600}
+  footer{padding:0 26px 40px;color:var(--sub);font-size:12px;line-height:1.9;max-width:1080px}
+  code{background:#F1F3F5;padding:1px 5px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>理科四科交互实验室</h1>
+  <div class="lead">
+    每一科一个可操作模型：数学点节点看依赖，物理拖滑块算运动，化学选约束判判据，生物调参数看群体演化。
+    全部离线运行，无外部依赖。知识内容取自 <code>数据收集/学科知识采集/导出包</code> 四份自足包（KJ-20261120-94/98/99/100）。
+  </div>
+</header>
+
+<nav>
+  <button data-t="math" class="on">数学 · 微积分依赖链</button>
+  <button data-t="phy">物理 · 四次加工与 v-t</button>
+  <button data-t="chem">化学 · 约束决定判据</button>
+  <button data-t="bio">生物 · HWP 与选择演化</button>
+</nav>
+
+<main>
+
+<!-- ================= 数学 ================= -->
+<section class="panel on" id="math">
+  <div class="card">
+    <h2>微积分推导链与定理依赖拓扑 <span class="tag">点击任一节点</span></h2>
+    <div class="hint">主干：完备性 → 闭区间连续 → 费马 → 罗尔 → 拉格朗日 → 柯西 → {泰勒, 洛必达}；右侧为不经中值定理族的独立支柱。</div>
+    <div class="row">
+      <div class="col" style="flex:1 1 520px">
+        <svg viewBox="0 0 780 560" role="img" aria-label="微积分依赖拓扑">
+          <defs>
+            <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#91A7FF"/>
+            </marker>
+          </defs>
+
+          <!-- 主链 -->
+          <g class="node" data-n="completeness"><rect x="60" y="18" width="380" height="46" rx="8"/>
+            <text x="250" y="47" text-anchor="middle">实数完备性（确界原理）</text></g>
+          <line class="edge" x1="250" y1="64" x2="250" y2="92"/>
+          <text class="edgelbl" x="262" y="84">起点</text>
+
+          <g class="node" data-n="cont"><rect x="60" y="94" width="380" height="46" rx="8"/>
+            <text x="250" y="123" text-anchor="middle">闭区间连续：有界 · 最值 · 介值</text></g>
+          <line class="edge" x1="250" y1="140" x2="250" y2="168"/>
+          <text class="edgelbl" x="262" y="160">连续函数三性质</text>
+
+          <g class="node" data-n="fermat"><rect x="60" y="170" width="380" height="46" rx="8"/>
+            <text x="250" y="199" text-anchor="middle">费马引理：内点极值 → f′(ξ)=0</text></g>
+          <line class="edge" x1="250" y1="216" x2="250" y2="244"/>
+          <text class="edgelbl" x="262" y="236">内点 ＋ 可导</text>
+
+          <g class="node" data-n="rolle"><rect x="60" y="246" width="380" height="46" rx="8"/>
+            <text x="250" y="275" text-anchor="middle">罗尔定理：f(a)=f(b) → 存在 ξ 使 f′(ξ)=0</text></g>
+          <line class="edge" x1="250" y1="292" x2="250" y2="320"/>
+          <text class="edgelbl" x="262" y="312">造对称：先证极值点存在</text>
+
+          <g class="node" data-n="lagrange"><rect x="60" y="322" width="380" height="46" rx="8"/>
+            <text x="250" y="351" text-anchor="middle">拉格朗日：f′(ξ) = [f(b)−f(a)]/(b−a)</text></g>
+          <line class="edge" x1="250" y1="368" x2="250" y2="396"/>
+          <text class="edgelbl" x="262" y="388">削条件：去掉两端等值</text>
+
+          <g class="node" data-n="cauchy"><rect x="60" y="398" width="380" height="46" rx="8"/>
+            <text x="250" y="427" text-anchor="middle">柯西：f′(ξ)/g′(ξ) = Δf/Δg［g′≠0］</text></g>
+          <path class="edge" d="M180,444 L120,486"/>
+          <path class="edge" d="M320,444 L380,486"/>
+          <text class="edgelbl" x="250" y="466" text-anchor="middle">迭代 n 次 ＋ 直接推论</text>
+
+          <g class="node" data-n="taylor"><rect x="70" y="488" width="190" height="46" rx="8"/>
+            <text x="165" y="517" text-anchor="middle">泰勒公式（柯西迭代 n 次）</text></g>
+          <g class="node" data-n="lhopital"><rect x="280" y="488" width="160" height="46" rx="8"/>
+            <text x="360" y="517" text-anchor="middle">洛必达法则（直接推论）</text></g>
+
+          <!-- 独立支柱 -->
+          <g class="pillar">
+            <rect x="530" y="60" width="220" height="336" rx="10"/>
+            <text x="640" y="84" text-anchor="middle">独立支柱（不经中值定理族）</text>
+          </g>
+          <g class="node" data-n="ftc"><rect x="556" y="98" width="168" height="44" rx="8"/>
+            <text x="640" y="125" text-anchor="middle">微积分基本定理</text></g>
+          <line class="edge" x1="640" y1="142" x2="640" y2="166" style="marker-end:none;stroke-dasharray:4 3"/>
+          <g class="node" data-n="newton"><rect x="556" y="168" width="168" height="44" rx="8"/>
+            <text x="640" y="195" text-anchor="middle">牛顿-莱布尼茨</text></g>
+          <line class="edge" x1="640" y1="212" x2="640" y2="236" style="marker-end:none;stroke-dasharray:4 3"/>
+          <g class="node" data-n="green"><rect x="556" y="238" width="168" height="58" rx="8"/>
+            <text x="640" y="262" text-anchor="middle">格林(2维) · 高斯(3维)</text>
+            <text x="640" y="280" text-anchor="middle">斯托克斯(n维)</text></g>
+          <text x="640" y="330" text-anchor="middle" class="edgelbl" style="fill:#495057">边界—内部转换 · 同一模式</text>
+          <text x="640" y="352" text-anchor="middle" class="edgelbl" style="fill:#495057">4 个维数的实例</text>
+        </svg>
+      </div>
+
+      <div class="col" style="flex:1 1 300px">
+        <div class="btns">
+          <button id="mDegrade">看退化关系</button>
+          <button id="mReset">复位</button>
+        </div>
+        <div class="card" style="margin:0;background:#FBFCFF">
+          <div class="detail" id="mathDetail">
+            <b>点击左侧任一定理</b><br>
+            这里会显示：它相对上游的<b>增量</b>、<b>不可削的条件</b>、以及对应的<b>典型判错</b>。
+          </div>
+        </div>
+        <div class="hint" id="mathNote" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 物理 ================= -->
+<section class="panel" id="phy">
+  <div class="card">
+    <h2>从 F = ma 到运动学公式的四次加工 <span class="tag">选加工看公式族</span></h2>
+    <div class="row">
+      <div class="col" style="flex:0 1 240px">
+        <div class="btns" style="flex-direction:column">
+          <button class="pbtn on" data-p="1">加工一 · 对时间积分一次</button>
+          <button class="pbtn" data-p="2">加工二 · 对时间积分两次</button>
+          <button class="pbtn" data-p="3">加工三 · 对空间积分</button>
+          <button class="pbtn" data-p="4">加工四 · 代入具体力</button>
+        </div>
+      </div>
+      <div class="col" style="flex:1 1 420px">
+        <div class="card" style="margin:0;background:#FFF9F5" id="phyCard"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>v-t 求解器 <span class="tag">拖滑块，实时算 v 与 s</span></h2>
+    <div class="row">
+      <div class="col" style="flex:1 1 460px">
+        <svg viewBox="0 0 560 320" id="vtSvg" role="img" aria-label="速度-时间图"></svg>
+      </div>
+      <div class="col" style="flex:1 1 320px">
+        <div class="slider"><span>初速 v₀</span><input id="sV0" type="range" min="0" max="25" step="1" value="10"><output id="oV0">10 m/s</output></div>
+        <div class="slider"><span>加速度 a</span><input id="sA" type="range" min="-6" max="6" step="0.5" value="2"><output id="oA">2.0 m/s²</output></div>
+        <div class="slider"><span>时刻 t</span><input id="sT" type="range" min="0" max="8" step="0.1" value="4"><output id="oT">4.0 s</output></div>
+        <div class="readout">
+          <div>v = v₀ + at<br><b id="rV">18.0</b> m/s</div>
+          <div>s = v₀t + ½at²<br><b id="rS">56.0</b> m</div>
+          <div>位移几何<br><b id="rArea">v-t 面积</b></div>
+        </div>
+        <div class="hint" id="phyHint" style="margin-top:10px"></div>
+        <div class="ok" id="phyOk" style="margin-top:8px">a 为常数 → 加工二的三个公式可用：v=v₀+at、s=v₀t+½at²、v²=v₀²+2as。</div>
+        <div class="warn" id="phyWarn" style="display:none;margin-top:8px">
+          a = 0：此时三个运动学公式退化为匀速，v²=v₀²+2as 仍然成立但无信息量；直接用 s = vt 更清楚。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 化学 ================= -->
+<section class="panel" id="chem">
+  <div class="card">
+    <h2>约束决定势，势决定判据 <span class="tag">选约束 + 选 W′</span></h2>
+    <div class="hint">同一套克劳修斯不等式，在四种约束下投影出四条判据。选错约束，判据就作废——不是近似失效，是无定义。</div>
+    <div class="btns" style="margin-top:12px">
+      <button class="cbtn" data-c="UV">U、V 固定</button>
+      <button class="cbtn on" data-c="TV">T、V 固定</button>
+      <button class="cbtn" data-c="TP">T、p 固定</button>
+      <button class="cbtn" data-c="SV">S、V 固定</button>
+    </div>
+    <div class="btns" style="margin-top:6px">
+      <button class="wbtn on" data-w="0">无非体积功 W′ = 0</button>
+      <button class="wbtn" data-w="1">有非体积功 W′ ≠ 0（如电功）</button>
+    </div>
+
+    <div class="row" style="margin-top:14px">
+      <div class="col" style="flex:1 1 420px">
+        <div class="card" style="margin:0;background:#F7FFFB" id="chemCard"></div>
+      </div>
+      <div class="col" style="flex:1 1 380px">
+        <table>
+          <thead><tr><th>约束</th><th>极值原理</th><th>势</th><th>自然变量</th></tr></thead>
+          <tbody id="chemTable">
+            <tr data-c="UV"><td>U、V 固定</td><td>S 极大 → dS|U,V ≥ 0</td><td>−S</td><td>S(U,V)</td></tr>
+            <tr data-c="SV"><td>S、V 固定</td><td>U 极小 → dU|S,V ≤ 0</td><td>U</td><td>U(S,V)</td></tr>
+            <tr data-c="TV"><td>T、V 固定</td><td>A 极小 → dA|T,V ≤ 0</td><td>A = U − TS</td><td>A(T,V)</td></tr>
+            <tr data-c="TP"><td>T、p 固定</td><td>G 极小 → dG|T,p ≤ 0</td><td>G = H − TS</td><td>G(T,p)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 生物 ================= -->
+<section class="panel" id="bio">
+  <div class="card">
+    <h2>哈代-温伯格平衡：比例与频率的两种偏离 <span class="tag">拖滑块看计算</span></h2>
+    <div class="row">
+      <div class="col" style="flex:1 1 340px">
+        <div class="slider"><span>等位基因 A 频率 p</span><input id="sP" type="range" min="0.05" max="0.95" step="0.01" value="0.7"><output id="oP">0.70</output></div>
+        <div class="readout" style="margin-bottom:8px">
+          <div>AA = p²<br><b id="rAA">0.490</b></div>
+          <div>Aa = 2pq<br><b id="rAa">0.420</b></div>
+          <div>aa = q²<br><b id="rAa2">0.090</b></div>
+        </div>
+        <div class="hint">随机交配 + 无突变/迁移/选择 + 群体无限大时，一代即达上述比例，且此后频率不再变。</div>
+      </div>
+      <div class="col" style="flex:1 1 380px">
+        <svg viewBox="0 0 420 150" id="bioBar" role="img" aria-label="基因型比例条"></svg>
+      </div>
+    </div>
+
+    <h3>加入选择：隐性纯合（aa）适合度 1 − s</h3>
+    <div class="row">
+      <div class="col" style="flex:1 1 460px">
+        <svg viewBox="0 0 520 300" id="bioCurve" role="img" aria-label="等位频率随代数变化"></svg>
+      </div>
+      <div class="col" style="flex:1 1 300px">
+        <div class="slider"><span>选择系数 s</span><input id="sS" type="range" min="0" max="0.6" step="0.02" value="0.2"><output id="oS">0.20</output></div>
+        <div class="readout">
+          <div>q₀ = 1 − p<br><b id="rQ0">0.300</b></div>
+          <div>20 代后 q<br><b id="rQ20">—</b></div>
+        </div>
+        <div class="hint" id="bioHint" style="margin-top:10px"></div>
+        <div class="ok" style="margin-top:10px">迭代式：q′ = q(1 − s·q) / (1 − s·q²)。s = 0 时曲线是水平线——这正是「无选择」假设成立的样子。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  数据来源：<code>E:\高中系统工程\数据收集\学科知识采集\导出包</code> 下 KJ-20261120-94（数学）、98（物理）、99（化学）、100（生物）四份自足包；公式与判据照录原文，未改写结论。<br>
+  口径说明：生物曲线为「隐性纯合淘汰」标准迭代式在给定 s 下的模拟值，用于演示假设被违反后的方向，不代表真实群体数据；物理 v-t 为常加速度模型。<br>
+  生成：数据仓库周巡检 · 2026-11-26 基线期。
+</footer>
+
+<script>
+/* ---------------- 通用 tab ---------------- */
+document.querySelectorAll('nav button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    document.getElementById(b.dataset.t).classList.add('on');
+  });
+});
+
+/* ---------------- 数学 ---------------- */
+const mathData = {
+  completeness:{t:'实数完备性（确界原理）',inc:'起点：有上界的非空数集必有上确界。整条链的地基。',cond:'—',err:'无（作为公理/定理起点）'},
+  cont:{t:'闭区间连续：有界 · 最值 · 介值',inc:'从「完备」到「连续函数三性质」：把确界用在函数值集上。',cond:'闭区间 ＋ 连续',err:'忽略闭区间（开区间无最值）'},
+  fermat:{t:'费马引理',inc:'从「已知极值点」到「该点导数为零」。极值点导数必为零。',cond:'内点 ＋ 可导',err:'把端点当内点用；不可导点（尖点）处误用'},
+  rolle:{t:'罗尔定理',inc:'从「已知极值点」到「证明极值点存在」：造对称。',cond:'闭区间连续、开区间可导、两端等值',err:'只验可导不验端点连续；三条件当作可互推'},
+  lagrange:{t:'拉格朗日',inc:'去掉「两端等值」：减线性项把斜弦拉平，再套罗尔。',cond:'闭区间连续、开区间可导',err:'与柯西当并列关系；忘掉 ξ 只是存在量'},
+  cauchy:{t:'柯西',inc:'从单函数差商到两函数增量比：参数化 ＋ 构造辅助函数。',cond:'加 g′(x) ≠ 0',err:'漏写 g′≠0；把 Δg=0 的情形直接代入'},
+  taylor:{t:'泰勒公式',inc:'从一阶中值到 n 阶展开：反复施加柯西 n 次。',cond:'n+1 阶可导（拉氏余项）',err:'佩亚诺余项拿去估误差；余项与条件错配'},
+  lhopital:{t:'洛必达法则',inc:'把待定型比化为导数比：用 f(a)=g(a)=0 改写后套柯西。',cond:'0/0 或 ∞/∞；g′≠0',err:'0·∞ 直接套用；把「导数比存在」当成等价（单向蕴含）'},
+  ftc:{t:'微积分基本定理',inc:'独立支柱起点：积分与微分互逆。',cond:'f 在 [a,b] 连续',err:'把变上限积分当常数'},
+  newton:{t:'牛顿-莱布尼茨',inc:'把定积分化为原函数端点差。',cond:'F′=f 且 f 连续',err:'原函数不连续处直接代端点'},
+  green:{t:'格林 / 高斯 / 斯托克斯',inc:'边界积分 = 内部积分：同一模式在 2/3/n 维的实例。',cond:'边界分段光滑、方向一致',err:'定向取反；奇点未剔除即用'}
+};
+const nodes = document.querySelectorAll('.node');
+const detail = document.getElementById('mathDetail');
+const mathNote = document.getElementById('mathNote');
+function showMath(id){
+  nodes.forEach(n=>n.classList.toggle('sel', n.dataset.n===id));
+  const d = mathData[id]; if(!d) return;
+  detail.innerHTML = `<b>${d.t}</b><div class="kv" style="margin-top:8px">
+    <div class="k">相对上游增量</div><div>${d.inc}</div>
+    <div class="k">不可削条件</div><div>${d.cond}</div>
+    <div class="k">典型判错</div><div>${d.err}</div></div>`;
+}
+nodes.forEach(n=>n.addEventListener('click',()=>showMath(n.dataset.n)));
+
+document.getElementById('mDegrade').addEventListener('click',()=>{
+  const order = ['rolle','lagrange','cauchy'];
+  nodes.forEach(n=>{
+    const inSet = order.includes(n.dataset.n);
+    n.classList.toggle('dim', !inSet);
+  });
+  mathNote.innerHTML = '<b>退化关系</b>：罗尔是拉格朗日的特例，拉格朗日是柯西的特例——<br>取 f(a)=f(b) 罗尔⇐拉格朗日；取 g(x)=x 拉格朗日⇐柯西。<br>条件逐层放宽、结论逐层变弱。再点「复位」恢复全链。';
+});
+document.getElementById('mReset').addEventListener('click',()=>{
+  nodes.forEach(n=>{n.classList.remove('dim','sel')});
+  mathNote.textContent='';
+  detail.innerHTML='<b>点击左侧任一定理</b><br>这里会显示：它相对上游的<b>增量</b>、<b>不可削的条件</b>、以及对应的<b>典型判错</b>。';
+});
+
+/* ---------------- 物理 ---------------- */
+const phyData = {
+  1:{name:'加工一 · 对时间积分一次',out:'∫F dt = Δp（动量定理）',cond:'普适，含变力',why:'F 仍在积分号内，不需要 F 为常数。',fail:'动量定理限定「质量不变系统」；变质量问题需改写。'},
+  2:{name:'加工二 · 对时间积分两次',out:'v = v₀ + at ； s = v₀t + ½at² ； v² = v₀² + 2as',cond:'仅 a 恒定',why:'必须把 a 提出积分号两次，前提是 a 为常数。',fail:'非匀变速时三式全废；此时只能用 v-t 面积或积分。'},
+  3:{name:'加工三 · 对空间积分',out:'W = ∫F dx = ΔK（动能定理）',cond:'普适，含变力',why:'F 留在积分号内，含变力仍成立。',fail:'W 必须含所有力（含摩擦）；机械能守恒另需只有保守力做功。'},
+  4:{name:'加工四 · 代入具体力',out:'振动 / 轨道 / 圆周 / 阻尼等具体解',cond:'逐案',why:'代入 F 后解微分方程，形式随力律而变。',fail:'a_c = v²/r 仅速率不变时成立；F=ma 仅限 v 远小于 c。'}
+};
+const phyCard = document.getElementById('phyCard');
+function showPhy(k){
+  document.querySelectorAll('.pbtn').forEach(b=>b.classList.toggle('on', b.dataset.p===String(k)));
+  const d = phyData[k];
+  phyCard.innerHTML = `<b style="font-size:14.5px">${d.name}</b>
+    <div class="kv" style="margin-top:8px">
+      <div class="k">产出</div><div>${d.out}</div>
+      <div class="k">成立条件</div><div>${d.cond}</div>
+      <div class="k">为什么</div><div>${d.why}</div>
+      <div class="k">失效边界</div><div>${d.fail}</div>
+    </div>`;
+}
+document.querySelectorAll('.pbtn').forEach(b=>b.addEventListener('click',()=>showPhy(b.dataset.p)));
+showPhy(1);
+
+const vtSvg = document.getElementById('vtSvg');
+const sV0=document.getElementById('sV0'), sA=document.getElementById('sA'), sT=document.getElementById('sT');
+function fmt(x,n=1){return x.toFixed(n)}
+function drawVT(){
+  const v0=+sV0.value, a=+sA.value, t=+sT.value;
+  document.getElementById('oV0').textContent = fmt(v0,0)+' m/s';
+  document.getElementById('oA').textContent = fmt(a,1)+' m/s²';
+  document.getElementById('oT').textContent = fmt(t,1)+' s';
+  const v = v0 + a*t;
+  const s = v0*t + 0.5*a*t*t;
+  document.getElementById('rV').textContent = fmt(v,1);
+  document.getElementById('rS').textContent = fmt(s,1);
+  document.getElementById('rArea').textContent = a===0 ? '矩形 v·t' : '梯形面积';
+
+  const W=560,H=320,L=54,R=18,T=18,B=42;
+  const tMax=8;
+  const vEnd=v0+a*tMax;
+  let lo=Math.min(0,v0,vEnd), hi=Math.max(0,v0,vEnd);
+  if(hi-lo<10){hi+=5;lo-=5}
+  const pad=(hi-lo)*0.12; hi+=pad; lo-=pad;
+  const X=x=>L+(x/tMax)*(W-L-R);
+  const Y=y=>H-B-((y-lo)/(hi-lo))*(H-T-B);
+
+  let g='';
+  // 网格与轴
+  g+=`<rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>`;
+  for(let i=0;i<=4;i++){
+    const y=lo+(hi-lo)*i/4;
+    g+=`<line x1="${L}" y1="${Y(y)}" x2="${W-R}" y2="${Y(y)}" stroke="#E9ECEF" stroke-width="1"/>`;
+    g+=`<text x="${L-8}" y="${Y(y)+4}" text-anchor="end" font-size="10" fill="#868E96">${y.toFixed(0)}</text>`;
+  }
+  for(let i=0;i<=8;i++){
+    const x=X(i);
+    g+=`<line x1="${x}" y1="${T}" x2="${x}" y2="${H-B}" stroke="#F1F3F5"/>`;
+    g+=`<text x="${x}" y="${H-B+16}" text-anchor="middle" font-size="10" fill="#868E96">${i}</text>`;
+  }
+  g+=`<line x1="${L}" y1="${Y(0)}" x2="${W-R}" y2="${Y(0)}" stroke="#495057" stroke-width="1.2"/>`;
+  g+=`<line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#495057" stroke-width="1.2"/>`;
+  g+=`<text x="${W-R}" y="${Y(0)-6}" text-anchor="end" font-size="10.5" fill="#495057">t / s</text>`;
+  g+=`<text x="${L+6}" y="${T+10}" font-size="10.5" fill="#495057">v / (m·s⁻¹)</text>`;
+  // 面积
+  const xT=X(t), y0=Y(0), yT=Y(v);
+  g+=`<polygon points="${X(0)},${y0} ${xT},${y0} ${xT},${yT} ${X(0)},${Y(v0)}" fill="#FFE8D6" opacity="0.85"/>`;
+  // 直线
+  g+=`<polyline points="${X(0)},${Y(v0)} ${X(tMax)},${Y(vEnd)}" fill="none" stroke="#E8590C" stroke-width="2.4"/>`;
+  // 当前点
+  g+=`<line x1="${xT}" y1="${y0}" x2="${xT}" y2="${yT}" stroke="#E8590C" stroke-dasharray="4 3"/>`;
+  g+=`<circle cx="${xT}" cy="${yT}" r="5" fill="#E8590C"/>`;
+  g+=`<text x="${xT+8}" y="${yT-8}" font-size="11.5" fill="#D9480F" font-weight="600">(${fmt(t,1)} s, ${fmt(v,1)} m/s)</text>`;
+  g+=`<text x="${(X(0)+xT)/2}" y="${(y0+Math.min(Y(v0),yT))/2 - 6}" font-size="11" fill="#D9480F">s = ${fmt(s,1)} m</text>`;
+  vtSvg.innerHTML = g;
+
+  document.getElementById('phyWarn').style.display = (a===0) ? 'block':'none';
+  document.getElementById('phyOk').style.display = (a===0) ? 'none':'block';
+  document.getElementById('phyHint').innerHTML =
+    `当前：v₀=${fmt(v0,0)} m/s，a=${fmt(a,1)} m/s²，t=${fmt(t,1)} s → 阴影面积就是位移 s=${fmt(s,1)} m。<br>
+     取任意三个量即可解出其余两个（五量知三求二），不是五个公式要背，而是一个约束。`;
+}
+[sV0,sA,sT].forEach(el=>el.addEventListener('input',drawVT));
+drawVT();
+
+/* ---------------- 化学 ---------------- */
+const chemData = {
+  UV:{cons:'U、V 固定',judge:'S 极大 → dS|U,V ≥ 0',pot:'−S',nat:'S(U,V)',mean:'总熵产；无条件成立，是母不等式',wok:true},
+  SV:{cons:'S、V 固定',judge:'U 极小 → dU|S,V ≤ 0',pot:'U',nat:'U(S,V)',mean:'与熵判据同信息的不同写法',wok:true},
+  TV:{cons:'T、V 固定',judge:'A 极小 → dA|T,V ≤ 0',pot:'A = U − TS',nat:'A(T,V)',mean:'−ΔA ＝ 最大功；要求 T 恒定',wok:true},
+  TP:{cons:'T、p 固定',judge:'G 极小 → dG|T,p ≤ 0',pot:'G = H − TS',nat:'G(T,p)',mean:'−ΔG ＝ 最大非体积功；要求 T、p 恒定',wok:true}
+};
+let chemC='TV', chemW='0';
+const chemCard=document.getElementById('chemCard');
+function showChem(){
+  const d=chemData[chemC];
+  const bad = (chemW==='1') && (chemC==='TV'||chemC==='TP');
+  let html = `<b style="font-size:14.5px">${d.cons}</b>
+    <div class="kv" style="margin-top:8px">
+      <div class="k">极值原理</div><div>${d.judge}</div>
+      <div class="k">势</div><div>${d.pot}</div>
+      <div class="k">自然变量</div><div>${d.nat}</div>
+      <div class="k">释义</div><div>${d.mean}</div>
+    </div>`;
+  if(bad){
+    html += `<div class="warn" style="margin-top:12px"><b>判据作废</b>：A、G 判据都要求 W′ = 0。有电功/其他非体积功时，须回到 dS_univ 或改用含 W′ 的完整不等式。</div>`;
+  }else{
+    html += `<div class="ok" style="margin-top:12px">约束与势的自然变量一致，判据可用。${chemW==='0'?'（W′ = 0 条件已满足）':'（本行判据本身不依赖 W′ = 0）'}</div>`;
+  }
+  chemCard.innerHTML=html;
+  document.querySelectorAll('.cbtn').forEach(b=>b.classList.toggle('on', b.dataset.c===chemC));
+  document.querySelectorAll('.wbtn').forEach(b=>b.classList.toggle('on', b.dataset.w===chemW));
+  document.querySelectorAll('#chemTable tr').forEach(tr=>tr.classList.toggle('hl', tr.dataset.c===chemC));
+}
+document.querySelectorAll('.cbtn').forEach(b=>b.addEventListener('click',()=>{chemC=b.dataset.c;showChem()}));
+document.querySelectorAll('.wbtn').forEach(b=>b.addEventListener('click',()=>{chemW=b.dataset.w;showChem()}));
+showChem();
+
+/* ---------------- 生物 ---------------- */
+const sP=document.getElementById('sP'), sS=document.getElementById('sS');
+const bioBar=document.getElementById('bioBar'), bioCurve=document.getElementById('bioCurve');
+
+function drawHWP(){
+  const p=+sP.value, q=1-p;
+  document.getElementById('oP').textContent=p.toFixed(2);
+  document.getElementById('rAA').textContent=(p*p).toFixed(3);
+  document.getElementById('rAa').textContent=(2*p*q).toFixed(3);
+  document.getElementById('rAa2').textContent=(q*q).toFixed(3);
+  // 比例条
+  const W=420,H=150,L=10,R=10,T=10,B=30;
+  const segs=[[p*p,'AA', '#4C6EF5'],[2*p*q,'Aa','#7048E8'],[q*q,'aa','#B197FC']];
+  let x=L, g=`<rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>`;
+  segs.forEach(([v,name,c])=>{
+    const w=v*(W-L-R);
+    g+=`<rect x="${x}" y="${T}" width="${w}" height="${H-T-B}" fill="${c}" opacity="0.9"/>`;
+    if(w>46) g+=`<text x="${x+w/2}" y="${T+(H-T-B)/2+4}" text-anchor="middle" font-size="11.5" fill="#fff">${name}</text>`;
+    x+=w;
+  });
+  g+=`<rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="none" stroke="#DEE2E6"/>`;
+  g+=`<text x="${L}" y="${H-10}" font-size="10.5" fill="#868E96">AA 深 → Aa → aa（宽度＝比例）</text>`;
+  bioBar.innerHTML=g;
+}
+
+function drawSelect(){
+  const p=+sP.value; let q=1-p;
+  const s=+sS.value;
+  document.getElementById('oS').textContent=s.toFixed(2);
+  document.getElementById('rQ0').textContent=q.toFixed(3);
+  const qs=[q];
+  for(let i=0;i<20;i++){
+    q = q*(1-s*q)/(1-s*q*q);
+    qs.push(q);
+  }
+  document.getElementById('rQ20').textContent=qs[qs.length-1].toFixed(3);
+
+  const W=520,H=300,L=48,R=16,T=16,B=38;
+  const q0=1-p, qmax=Math.max(q0,0.05);
+  const X=i=>L+(i/20)*(W-L-R);
+  const Y=v=>H-B-(v/qmax)*(H-T-B);
+  let g=`<rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>`;
+  for(let i=0;i<=4;i++){
+    const v=qmax*i/4;
+    g+=`<line x1="${L}" y1="${Y(v)}" x2="${W-R}" y2="${Y(v)}" stroke="#E9ECEF"/>`;
+    g+=`<text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="#868E96">${v.toFixed(2)}</text>`;
+  }
+  for(let i=0;i<=20;i+=5){
+    g+=`<line x1="${X(i)}" y1="${T}" x2="${X(i)}" y2="${H-B}" stroke="#F1F3F5"/>`;
+    g+=`<text x="${X(i)}" y="${H-B+16}" text-anchor="middle" font-size="10" fill="#868E96">${i}</text>`;
+  }
+  g+=`<line x1="${L}" y1="${Y(0)}" x2="${W-R}" y2="${Y(0)}" stroke="#495057"/>`;
+  g+=`<line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#495057"/>`;
+  g+=`<text x="${W-R}" y="${H-B+16}" text-anchor="end" font-size="10.5" fill="#495057">代 / 代</text>`;
+  g+=`<text x="${L+6}" y="${T+10}" font-size="10.5" fill="#495057">q（a 的频率）</text>`;
+  const pts=qs.map((v,i)=>`${X(i)},${Y(v)}`).join(' ');
+  g+=`<polyline points="${pts}" fill="none" stroke="#7048E8" stroke-width="2.4"/>`;
+  qs.forEach((v,i)=>{ if(i%5===0||i===20) g+=`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="#7048E8"/>`; });
+  g+=`<text x="${X(20)-6}" y="${Y(qs[20])-10}" text-anchor="end" font-size="11.5" fill="#5F3DC4" font-weight="600">q₂₀ = ${qs[20].toFixed(3)}</text>`;
+  bioCurve.innerHTML=g;
+
+  let txt='';
+  if(s===0){ txt='s = 0：无选择，q 保持不变——比例与频率都稳定，这就是 HWP 假设全部成立的样子。'; }
+  else if(s<0.1){ txt='s 很小：q 缓慢下降。突变-选择平衡下，q 会停在由突变率与 s 共同决定的水平。'; }
+  else if(s<0.3){ txt='中等选择压力：隐性纯合被逐步淘汰，q 明显下降但不会一代归零。'; }
+  else { txt='强选择压力：q 快速下降接近 0。注意 q 再小也可能因突变重新输入。'; }
+  document.getElementById('bioHint').innerHTML = txt + '<br>这只违反「无选择」一条假设；比例仍可能合 HWP（平衡选择下多态可维持），所以「假设被违反」不等于「偏离 HWP」。';
+}
+
+[sP].forEach(el=>el.addEventListener('input',()=>{drawHWP();drawSelect()}));
+sS.addEventListener('input',drawSelect);
+drawHWP();drawSelect();
+</script>
+</body>
+</html>

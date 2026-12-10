@@ -1,0 +1,55 @@
+{
+ "id": "TB-英043",
+ "name": "音变：失爆、省音与连读（听力辨音）",
+ "sub": "英语",
+ "board": "YY-B08",
+ "grade": "全册",
+ "kind": "规律",
+ "cols": [
+  "序号",
+  "规则",
+  "说明",
+  "例"
+ ],
+ "rows": [
+  [
+   "1",
+   "失去爆破",
+   "/p b t d k g/ 后接爆破音/鼻音时，前一个只摆口型不送气",
+   "goo(d) morning；bla(ck)board；hot dog；si(t) down；picture"
+  ],
+  [
+   "2",
+   "叠音合一",
+   "两个相同辅音相遇只读一个",
+   "this Sunday；bad dog；that time"
+  ],
+  [
+   "3",
+   "辅元连读",
+   "词尾辅音与词首元音连读",
+   "not_at all；an_apple；look_at_it；turn_on"
+  ],
+  [
+   "4",
+   "元音间加滑音",
+   "两个元音相接加 /j/ 或 /w/",
+   "go(w)out；I(j)am；see(j)it"
+  ],
+  [
+   "5",
+   "缩读",
+   "虚词弱读连读",
+   "going to→gonna；did you→/ˈdɪdʒu/；want to→wanna（口语）"
+  ]
+ ],
+ "src": [
+  {
+   "type": "local-asset",
+   "title": "00_词汇规律总库.md Y6",
+   "path": "信息库存/接收信息/英语学术-结构化待审包/00_总纲与规律/00_词汇规律总库.md",
+   "trust": "B"
+  }
+ ],
+ "_note": "Y6 明细表"
+}

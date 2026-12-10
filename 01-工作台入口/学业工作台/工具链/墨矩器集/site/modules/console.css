@@ -1,0 +1,648 @@
+/* 墨矩器集 · 控制台模块样式
+ * 控制台不再使用深色 hero，回到与其他面板相同的浅色卡片、左对齐标题和同一套圆角。
+ */
+#panel-console {
+  --console-gap: 18px;
+}
+
+#panel-console > .console-card {
+  padding: clamp(20px, 2.6vw, 30px);
+  border-radius: var(--radius-card, 18px);
+  border-top: 1px solid var(--border);
+  background: var(--card);
+  overflow: visible;
+}
+
+#panel-console .console-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 0 var(--console-gap);
+  padding: 0;
+  border: 0;
+}
+
+#panel-console .console-head h2 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+#panel-console .console-head p {
+  max-width: 660px;
+  margin: 5px 0 0;
+  color: var(--text-soft);
+  font-size: 0.7813rem;
+  line-height: 1.7;
+}
+
+#panel-console .console-head-meta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+/* 日期只在需要时由控制台逻辑使用，不在前端占位显示 */
+#panel-console #consoleDate { display: none; }
+
+#panel-console .console-head-meta .pill {
+  color: var(--text-soft);
+  background: var(--bg-soft);
+  border-color: var(--border);
+}
+
+#panel-console .console-kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  white-space: nowrap;
+}
+
+#panel-console .console-kbd kbd {
+  display: inline-block;
+  min-width: 20px;
+  padding: 2px 5px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: 0.5938rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+}
+
+#panel-console .console-capture {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin: 0 0 var(--console-gap);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+#panel-console .console-capture input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control, 9px);
+  background: var(--bg-soft);
+  color: var(--text);
+  font: 0.8125rem/1.4 var(--font-ui);
+}
+
+#panel-console .console-capture input::placeholder { color: var(--text-soft); }
+
+#panel-console .console-capture input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-soft);
+  outline: none;
+}
+
+#panel-console .console-capture .btn {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0 16px;
+}
+
+#panel-console .console-focus-row {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin: 0 0 var(--console-gap);
+  padding: 9px 0 9px 12px;
+  border: 0;
+  border-left: 2px solid var(--primary);
+  border-radius: 0;
+  background: transparent;
+}
+
+#panel-console .console-focus-mark {
+  flex: 0 0 auto;
+  color: var(--primary);
+  font-size: 0.6563rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+#panel-console .console-focus-row p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.7813rem;
+  line-height: 1.65;
+}
+
+#panel-console .console-today-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+#panel-console .console-today-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px 13px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel, 12px);
+  background: var(--bg-soft);
+}
+
+#panel-console .console-today-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#panel-console .console-today-head h3 {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+#panel-console .console-today-head .pill { font-size: 0.5938rem; }
+
+#panel-console .console-task-list {
+  display: grid;
+  gap: 5px;
+  min-height: 34px;
+  margin: 7px 0 6px;
+  padding: 0;
+  list-style: none;
+}
+
+#panel-console .console-task-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+  color: var(--text);
+  font-size: 0.7188rem;
+  line-height: 1.55;
+}
+
+#panel-console .console-task-list li.is-empty { color: var(--text-soft); }
+#panel-console .console-task-list li .dot { flex: 0 0 auto; width: 5px; height: 5px; border-radius: 50%; background: var(--primary); }
+#panel-console .console-task-list li .dot.done { background: var(--text-soft); }
+#panel-console .console-task-list li span.text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#panel-console .console-task-list li .time { flex: 0 0 auto; color: var(--text-soft); font-family: var(--font-mono); font-size: 0.625rem; }
+#panel-console .console-task-list li.done span.text { color: var(--text-soft); text-decoration: line-through; }
+
+#panel-console .console-inline-link {
+  align-self: flex-start;
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font: 600 0.65625rem/1.6 var(--font-ui);
+  cursor: pointer;
+}
+
+#panel-console .console-inline-link:hover { text-decoration: underline; }
+
+#panel-console .console-status-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 var(--console-gap);
+  padding: 0;
+  border: 0;
+}
+
+#panel-console .console-stat {
+  display: flex;
+  flex: 1 1 160px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 0;
+  padding: 11px 13px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel, 12px);
+  background: var(--bg-soft);
+  text-align: left;
+}
+
+#panel-console .console-stat:hover,
+#panel-console .console-stat:focus-visible {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: none;
+  transform: none;
+}
+
+#panel-console .console-stat-label {
+  color: var(--text-soft);
+  font-size: 0.625rem;
+  letter-spacing: 0;
+}
+
+#panel-console .console-stat b {
+  margin: 2px 0 0;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 1.3125rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+#panel-console .console-stat-link {
+  margin-top: 2px;
+  color: var(--primary);
+  font-size: 0.5938rem;
+  letter-spacing: 0;
+}
+
+#panel-console .console-quick { margin: 0 0 var(--console-gap); }
+
+#panel-console .console-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 9px;
+  padding: 0;
+}
+
+#panel-console .console-section-head h3 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+#panel-console .console-section-head p {
+  max-width: 620px;
+  margin: 3px 0 0;
+  color: var(--text-soft);
+  font-size: 0.7188rem;
+  line-height: 1.65;
+}
+
+#panel-console .console-chain-caption {
+  flex: 0 0 auto;
+  padding: 0;
+  color: var(--text-soft);
+  font-family: var(--font-ui);
+  font-size: 0.625rem;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+#panel-console .console-quick-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+#panel-console .console-quick-btn {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control, 9px);
+  background: var(--bg-soft);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+#panel-console .console-quick-btn:hover,
+#panel-console .console-quick-btn:focus-visible {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+#panel-console .console-quick-btn b {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+#panel-console .console-quick-btn span {
+  color: var(--text-soft);
+  font-size: 0.625rem;
+  line-height: 1.4;
+}
+
+#panel-console .console-chain-section {
+  margin: 0;
+  padding: 8px 0 0;
+  border-top: 0;
+}
+
+#panel-console .console-chains { gap: 9px; margin-top: 2px; }
+
+#panel-console .console-chain-foot {
+  margin: 9px 0 0;
+  color: var(--text-soft);
+  font-size: 0.6563rem;
+}
+
+#panel-console .console-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+#panel-console .console-mini-card {
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel, 12px);
+  background: var(--bg-soft);
+}
+
+#panel-console .console-mini-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+#panel-console .console-mini-head h3 { margin: 0; font-size: 0.875rem; font-weight: 600; }
+#panel-console .console-mini-head .pill { font-size: 0.5625rem; }
+#panel-console .console-recent { gap: 5px; min-height: 26px; }
+#panel-console .console-tool-chips { gap: 5px; }
+#panel-console .console-res-card { max-height: 220px; overflow: auto; }
+
+#panel-console .console-recent-chip,
+#panel-console .console-tool-chip {
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 0.625rem;
+}
+
+#panel-console .console-footnote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 18px 0 0;
+  padding: 13px 0 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-soft);
+  font-size: 0.6563rem;
+}
+
+#panel-console .console-footnote .btn { font-size: 0.6875rem; }
+
+/* 模块编排 */
+#panel-console .console-modules {
+  margin: 0;
+  padding: 8px 0 0;
+  border-top: 0;
+}
+
+#panel-console .console-module-note {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 10px;
+}
+
+#panel-console .console-module-note p {
+  max-width: 680px;
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.7188rem;
+  line-height: 1.65;
+}
+
+#panel-console .console-module-note .console-chain-caption { flex: 0 0 auto; }
+
+#panel-console .module-bundles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0 10px;
+}
+
+#panel-console .module-bundle {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control, 9px);
+  background: var(--card);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+#panel-console .module-bundle b { font-size: 0.7188rem; font-weight: 600; }
+#panel-console .module-bundle span { color: var(--text-soft); font-size: 0.5938rem; }
+
+#panel-console .module-bundle:hover { border-color: var(--primary); background: var(--primary-soft); }
+#panel-console .module-bundle.is-active { border-color: var(--primary); background: var(--primary-soft); color: var(--text); }
+#panel-console .module-bundle.is-active span { color: var(--primary); }
+
+#panel-console .module-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+#panel-console .module-toggle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control, 9px);
+  background: var(--bg-soft);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+#panel-console .module-toggle:hover { border-color: var(--primary); background: var(--primary-soft); }
+#panel-console .module-toggle.is-on { background: var(--card); }
+#panel-console .module-toggle.is-core { cursor: default; }
+#panel-console .module-toggle.is-core:hover { border-color: var(--border); background: var(--card); }
+
+#panel-console .module-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+#panel-console .module-copy b {
+  overflow: hidden;
+  font-size: 0.7188rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#panel-console .module-copy small {
+  overflow: hidden;
+  color: var(--text-soft);
+  font-size: 0.5938rem;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#panel-console .module-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 24px;
+  height: 14px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-soft);
+}
+
+#panel-console .module-switch i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-soft);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+#panel-console .module-toggle.is-on .module-switch { border-color: var(--primary); background: var(--primary-soft); }
+#panel-console .module-toggle.is-on .module-switch i { transform: translateX(10px); background: var(--primary); }
+#panel-console .module-toggle.is-core .module-switch { opacity: 0.75; }
+
+[data-module-hidden="1"] { display: none !important; }
+
+@media (max-width: 900px) {
+  #panel-console .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #panel-console .console-bottom-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #panel-console .console-res-card { grid-column: 1 / -1; }
+}
+
+@media (max-width: 720px) {
+  #panel-console .console-head { flex-direction: column; gap: 8px; }
+  #panel-console .console-head-meta { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; }
+  #panel-console .console-kbd { display: none; }
+  #panel-console .console-capture { flex-wrap: nowrap; }
+  #panel-console .console-capture .btn { flex: 0 0 auto; padding: 0 14px; }
+  #panel-console .console-quick-btn { flex: 1 1 135px; }
+  #panel-console .console-today-grid { grid-template-columns: 1fr; }
+  #panel-console .console-status-grid { flex-wrap: wrap; }
+  #panel-console .console-section-head { align-items: flex-start; flex-direction: column; gap: 4px; }
+  #panel-console .console-section-head .console-chain-caption { display: none; }
+  #panel-console .console-module-note { align-items: flex-start; flex-direction: column; gap: 4px; }
+  #panel-console .console-bottom-grid { grid-template-columns: 1fr; }
+  #panel-console .console-res-card { grid-column: auto; }
+  #panel-console .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 420px) {
+  #panel-console > .console-card { padding: 17px 14px; }
+  #panel-console .console-stat { flex: 1 1 calc(50% - 4px); padding: 10px 11px; }
+  #panel-console .console-quick-grid { gap: 7px; }
+  #panel-console .module-grid { grid-template-columns: 1fr; }
+  #panel-console .module-bundles { gap: 6px; }
+}
+
+/* 六科推理链的补色：语文偏朱砂，英语偏靛蓝，生物偏橄榄；沿用同一套 lane 变量 */
+#panel-console .logic-lane.tone-chinese {
+  --lane: #b85c46;
+  --lane-soft: rgba(184, 92, 70, 0.12);
+}
+#panel-console .logic-lane.tone-english {
+  --lane: #596fa8;
+  --lane-soft: rgba(89, 111, 168, 0.12);
+}
+#panel-console .logic-lane.tone-bio {
+  --lane: #6f8f3c;
+  --lane-soft: rgba(111, 143, 60, 0.12);
+}
+html[data-theme="dark"] #panel-console .logic-lane.tone-chinese {
+  --lane: #e59a7e;
+  --lane-soft: rgba(229, 154, 126, 0.12);
+}
+html[data-theme="dark"] #panel-console .logic-lane.tone-english {
+  --lane: #9fb4e6;
+  --lane-soft: rgba(159, 180, 230, 0.12);
+}
+html[data-theme="dark"] #panel-console .logic-lane.tone-bio {
+  --lane: #b8cf7a;
+  --lane-soft: rgba(184, 207, 122, 0.12);
+}
+
+/* ---------- 我的资料 · 当前设备上传 ---------- */
+#panel-console .lib-drop {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 9px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line-strong, var(--line));
+  border-radius: var(--radius-md, 10px);
+  background: var(--bg-soft);
+  cursor: pointer;
+}
+#panel-console .lib-drop:hover,
+#panel-console .lib-drop:focus-visible {
+  border-color: var(--primary);
+  background: var(--card);
+}
+#panel-console .lib-drop.is-drag {
+  border-color: var(--primary);
+  background: var(--primary-soft, var(--bg-soft));
+}
+#panel-console .lib-drop b {
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+#panel-console .lib-drop span {
+  color: var(--text-soft);
+  font-size: 0.6563rem;
+  line-height: 1.5;
+}
+#panel-console .lib-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+#panel-console .lib-empty {
+  padding: 8px 2px;
+  color: var(--text-soft);
+  font-size: 0.6875rem;
+  line-height: 1.55;
+}
+#panel-console .lib-actions .btn { min-height: 28px; }
+

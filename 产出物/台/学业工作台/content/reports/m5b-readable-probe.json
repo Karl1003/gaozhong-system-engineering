@@ -1,0 +1,28 @@
+{
+  "schema": "readable-ui-probe/v1",
+  "generatedAt": "2026-12-07T04:44:47.225Z",
+  "viewport": "1440x1100",
+  "knowledge": {
+    "boards": 43,
+    "boundaryNote": true,
+    "gridColumns": 3,
+    "bodyFont": "15px",
+    "footnoteFont": "12.5px",
+    "boardTitleFont": "19px",
+    "hasFiveSubtabs": false
+  },
+  "toolbox": {
+    "tools": 18,
+    "practiceCards": 5,
+    "gridColumns": 3,
+    "subtitle": "文件在原子台目录，入口归巧传成范",
+    "subtitleClipped": false
+  },
+  "status": {
+    "domCard": true,
+    "statusColumns": 2,
+    "preflightCard": true
+  },
+  "exceptions": [],
+  "pass": true
+}

@@ -1,0 +1,272 @@
+/* ============================================================
+   soviet.css — 苏维埃波（构成主义）局部皮肤
+   只作用于带 .wb-soviet 的今日任务 / 今日方法，不改全站基底。
+   设计：厚黑边、纸面、红色强调、直角、mono 编号；不使用倾斜叠压。
+   ============================================================ */
+
+.wb-soviet {
+  --sv-paper: #efe6d2;
+  --sv-ink: #241f1a;
+  --sv-cream: #f7f0dd;
+  --sv-red: #b23a2b;
+  --sv-blue: #2b4a6f;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--sv-ink) !important;
+  border-radius: 0 !important;
+  background: var(--sv-paper) !important;
+  color: var(--sv-ink) !important;
+  box-shadow: none !important;
+}
+
+/* 纸面卡片在昼夜都保持同一张“海报纸”，文字颜色跟随 --sv-ink，避免夜间主题令牌把字洗白 */
+/* 顶部红色横杠 + 右下红色切角；都在卡片内部，不越界 */
+.wb-soviet::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 84px;
+  height: 6px;
+  border: 0;
+  border-radius: 0;
+  background: var(--sv-red);
+  box-shadow: none;
+  pointer-events: none;
+}
+.wb-soviet::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, transparent 49%, var(--sv-red) 50%);
+  opacity: .88;
+  pointer-events: none;
+}
+
+/* ---------- 今日任务：纸面构成 ---------- */
+.wb-soviet.today-panel {
+  padding: 16px 18px 18px;
+}
+.wb-soviet .section-title {
+  border-bottom: 2px solid var(--sv-ink);
+  padding-bottom: 9px;
+  margin-bottom: 11px;
+}
+.wb-soviet .section-title h2 {
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+.wb-soviet .section-title p {
+  color: color-mix(in srgb, var(--sv-ink) 64%, transparent) !important;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  letter-spacing: .08em;
+}
+.wb-soviet.today-panel .section-title p,
+.wb-soviet.today-panel .progress-meta {
+  color: color-mix(in srgb, var(--sv-ink) 68%, transparent) !important;
+}
+.wb-soviet.today-panel .task-main b,
+.wb-soviet.today-panel .empty b {
+  color: var(--sv-ink) !important;
+}
+.wb-soviet.today-panel .task-main span,
+.wb-soviet.today-panel .empty,
+.wb-soviet.today-panel .empty span,
+.wb-soviet.today-panel .task-add .footnote {
+  color: color-mix(in srgb, var(--sv-ink) 66%, transparent) !important;
+}
+.wb-soviet.today-panel .task .del {
+  color: color-mix(in srgb, var(--sv-ink) 52%, transparent);
+}
+.wb-soviet .progress {
+  height: 7px;
+  margin-top: 9px;
+  border: 2px solid var(--sv-ink);
+  border-radius: 0;
+  background: transparent;
+  overflow: hidden;
+}
+.wb-soviet .progress i {
+  display: block;
+  height: 100%;
+  border-radius: 0;
+  background: var(--sv-red) !important;
+}
+.wb-soviet .progress-meta {
+  color: color-mix(in srgb, var(--sv-ink) 72%, transparent);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  letter-spacing: .06em;
+}
+.wb-soviet .task {
+  border: 1px solid color-mix(in srgb, var(--sv-ink) 72%, transparent);
+  border-radius: 0;
+  background: transparent;
+}
+.wb-soviet .task:hover {
+  border-color: var(--sv-red);
+  background: color-mix(in srgb, var(--sv-red) 8%, transparent) !important;
+}
+.wb-soviet .task .check {
+  border: 2px solid var(--sv-ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--sv-ink);
+}
+.wb-soviet .task.done .check {
+  border-color: var(--sv-red);
+  background: var(--sv-red);
+  color: #fff;
+}
+.wb-soviet .task .tag {
+  border: 1px solid color-mix(in srgb, var(--sv-ink) 58%, transparent);
+  border-radius: 0;
+  color: color-mix(in srgb, var(--sv-ink) 78%, transparent);
+  font-family: var(--mono, ui-monospace, monospace);
+  letter-spacing: .04em;
+}
+.wb-soviet .task-main b {
+  letter-spacing: .02em;
+}
+.wb-soviet .empty {
+  border: 1px dashed color-mix(in srgb, var(--sv-ink) 58%, transparent);
+  border-radius: 0;
+  background: transparent;
+}
+.wb-soviet .task-add {
+  border-top: 2px solid var(--sv-ink);
+  margin-top: 10px;
+  padding-top: 9px;
+}
+.wb-soviet .task-add .footnote {
+  color: color-mix(in srgb, var(--sv-ink) 58%, transparent);
+  font-family: var(--mono, ui-monospace, monospace);
+}
+
+/* ---------- 今日方法：黑场构成 ---------- */
+.wb-soviet.method-of-day {
+  background: #171410 !important;
+  border-color: #171410 !important;
+  color: #f7f0dd !important;
+  padding: 15px 17px 18px;
+}
+body[data-theme="dark"] .wb-soviet.method-of-day {
+  background: #0d0b09 !important;
+  border-color: #3a332a !important;
+}
+.wb-soviet.method-of-day::before {
+  width: 100%;
+  height: 5px;
+  background: var(--sv-red);
+}
+.wb-soviet.method-of-day::after {
+  width: 78px;
+  height: 78px;
+  opacity: .95;
+}
+.wb-soviet.method-of-day .top {
+  padding-top: 4px;
+}
+.wb-soviet.method-of-day .pill {
+  border: 1px solid rgba(247, 240, 221, .32);
+  border-radius: 0;
+  background: transparent;
+  color: rgba(247, 240, 221, .76);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9px;
+  letter-spacing: .08em;
+}
+.wb-soviet.method-of-day .pill:first-child {
+  border-color: var(--sv-red);
+  background: var(--sv-red);
+  color: #fff;
+}
+.wb-soviet.method-of-day .big {
+  color: #fffdf8 !important;
+  border-left: 7px solid var(--sv-red);
+  padding-left: 10px;
+  line-height: 1.25;
+  letter-spacing: .03em;
+}
+.wb-soviet.method-of-day .footnote {
+  color: rgba(247, 240, 221, .62) !important;
+}
+.wb-soviet.method-of-day .steps {
+  color: rgba(247, 240, 221, .78) !important;
+}
+.wb-soviet.method-of-day .steps div {
+  border-top-color: rgba(247, 240, 221, .16);
+}
+.wb-soviet.method-of-day .steps i {
+  color: var(--sv-red) !important;
+  font-size: 9px;
+  letter-spacing: .04em;
+}
+.wb-soviet.method-of-day .btn {
+  border: 1px solid var(--sv-red);
+  border-radius: 0;
+  background: var(--sv-red);
+  color: #fff;
+  box-shadow: none;
+}
+.wb-soviet.method-of-day .btn:hover {
+  background: #d34b39;
+  border-color: #d34b39;
+  color: #fff;
+}
+.wb-soviet.method-of-day .btn.ghost {
+  border-color: rgba(247, 240, 221, .28);
+  background: transparent;
+  color: rgba(247, 240, 221, .78);
+}
+.wb-soviet.method-of-day .btn.ghost:hover {
+  border-color: rgba(247, 240, 221, .5);
+  background: rgba(247, 240, 221, .08);
+  color: #fff;
+}
+
+/* ---------- 通用按钮与编号 ---------- */
+.wb-soviet.today-panel .btn {
+  border: 2px solid var(--sv-ink);
+  border-radius: 0;
+  background: var(--sv-ink);
+  color: var(--sv-cream);
+  box-shadow: none;
+}
+.wb-soviet.today-panel .btn:hover {
+  border-color: var(--sv-red);
+  background: var(--sv-red);
+  color: #fff;
+}
+.wb-soviet.today-panel .btn.ghost {
+  background: transparent;
+  color: var(--sv-ink);
+}
+.wb-soviet.today-panel .btn.ghost:hover {
+  border-color: var(--sv-red);
+  background: var(--sv-red);
+  color: #fff;
+}
+.page.overview .today-panel.wb-soviet .section-title h2::before,
+.page.overview .method-of-day.wb-soviet .big::before {
+  color: var(--sv-red) !important;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+/* ---------- 今日页顺序：任务/方法提到快捷总览之前 ---------- */
+/* DOM 已按“今日任务/今日方法 → 总览快捷”排列，这里不再用 order 改视觉顺序 */
+/* 三位一体链回路暂不在前端展示；保留注入代码，便于以后恢复 */
+.page.overview > .chain-view { display: none !important; }
+
+/* 移动端保持直角与厚边，不另起一套 */
+@media (max-width: 760px) {
+  .wb-soviet.today-panel,
+  .wb-soviet.method-of-day { padding: 12px 14px 16px; }
+  .wb-soviet::after { width: 48px; height: 48px; }
+  .wb-soviet.method-of-day .big { font-size: 21px; }
+}

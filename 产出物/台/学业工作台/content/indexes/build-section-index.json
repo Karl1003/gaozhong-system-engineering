@@ -1,0 +1,533 @@
+{
+  "schema": "build-section-index/v1",
+  "generatedFrom": "content/build/sections.json",
+  "updated": "2026-12-06",
+  "total": 52,
+  "quicklook": {
+    "title": "★一屏速览：先看结论校订 2026-12-03",
+    "tables": 2,
+    "textLen": 856
+  },
+  "sections": [
+    {
+      "id": "B1-S01",
+      "boardId": "B1",
+      "boardName": "平台与生态",
+      "title": "1全景分类地图",
+      "tables": 1,
+      "textLen": 537,
+      "status": "active",
+      "route": "build://B1/S01"
+    },
+    {
+      "id": "B1-S02",
+      "boardId": "B1",
+      "boardName": "平台与生态",
+      "title": "2先纠正三个命名（这决定后面查什么）",
+      "tables": 0,
+      "textLen": 385,
+      "status": "active",
+      "route": "build://B1/S02"
+    },
+    {
+      "id": "B1-S03",
+      "boardId": "B1",
+      "boardName": "平台与生态",
+      "title": "3Buddy 家族全景（你只提了 3 个，实际 7+ 款）",
+      "tables": 1,
+      "textLen": 682,
+      "status": "active",
+      "route": "build://B1/S03"
+    },
+    {
+      "id": "B1-S04",
+      "boardId": "B1",
+      "boardName": "平台与生态",
+      "title": "4共享技术底座：为什么它们能\"连接同一批东西\"",
+      "tables": 0,
+      "textLen": 460,
+      "status": "active",
+      "route": "build://B1/S04"
+    },
+    {
+      "id": "B1-S05",
+      "boardId": "B1",
+      "boardName": "平台与生态",
+      "title": "5云平台 AI 产品与服务",
+      "tables": 2,
+      "textLen": 1689,
+      "status": "active",
+      "route": "build://B1/S05"
+    },
+    {
+      "id": "B1-S06",
+      "boardId": "B1",
+      "boardName": "平台与生态",
+      "title": "6AI 厂商 / 模型提供方",
+      "tables": 2,
+      "textLen": 1993,
+      "status": "active",
+      "route": "build://B1/S06"
+    },
+    {
+      "id": "B1-S07",
+      "boardId": "B1",
+      "boardName": "平台与生态",
+      "title": "7Agent 平台（重点）",
+      "tables": 5,
+      "textLen": 3137,
+      "status": "active",
+      "route": "build://B1/S07"
+    },
+    {
+      "id": "B1-S08",
+      "boardId": "B1",
+      "boardName": "平台与生态",
+      "title": "8WorkBuddy 连接矩阵（信息最全）",
+      "tables": 2,
+      "textLen": 719,
+      "status": "active",
+      "route": "build://B1/S08"
+    },
+    {
+      "id": "B1-S09",
+      "boardId": "B1",
+      "boardName": "平台与生态",
+      "title": "9CodeBuddy 连接矩阵",
+      "tables": 1,
+      "textLen": 650,
+      "status": "active",
+      "route": "build://B1/S09"
+    },
+    {
+      "id": "B1-S10",
+      "boardId": "B1",
+      "boardName": "平台与生态",
+      "title": "10LearnBuddy（你说的 LingBuddy）连接矩阵",
+      "tables": 1,
+      "textLen": 501,
+      "status": "active",
+      "route": "build://B1/S10"
+    },
+    {
+      "id": "B1-S11",
+      "boardId": "B1",
+      "boardName": "平台与生态",
+      "title": "11千问办公 / Trae / Qoder / Kimi Work 连接矩阵（其他厂商同类对照）",
+      "tables": 4,
+      "textLen": 948,
+      "status": "active",
+      "route": "build://B1/S11"
+    },
+    {
+      "id": "B1-S12",
+      "boardId": "B1",
+      "boardName": "平台与生态",
+      "title": "12生态对象如何接入（你点名的腾讯文档 / ima 等）",
+      "tables": 1,
+      "textLen": 997,
+      "status": "active",
+      "route": "build://B1/S12"
+    },
+    {
+      "id": "B2-S01",
+      "boardId": "B2",
+      "boardName": "对比与融合",
+      "title": "1集成协议与能力对照（API / MCP / 插件 / Skill）",
+      "tables": 2,
+      "textLen": 1031,
+      "status": "active",
+      "route": "build://B2/S01"
+    },
+    {
+      "id": "B2-S02",
+      "boardId": "B2",
+      "boardName": "对比与融合",
+      "title": "2平台间集成与能力互补",
+      "tables": 1,
+      "textLen": 784,
+      "status": "active",
+      "route": "build://B2/S02"
+    },
+    {
+      "id": "B2-S03",
+      "boardId": "B2",
+      "boardName": "对比与融合",
+      "title": "3典型组合使用场景",
+      "tables": 0,
+      "textLen": 743,
+      "status": "active",
+      "route": "build://B2/S03"
+    },
+    {
+      "id": "B2-S04",
+      "boardId": "B2",
+      "boardName": "对比与融合",
+      "title": "4差异对比与选型决策",
+      "tables": 2,
+      "textLen": 821,
+      "status": "active",
+      "route": "build://B2/S04"
+    },
+    {
+      "id": "B2-S05",
+      "boardId": "B2",
+      "boardName": "对比与融合",
+      "title": "5一张总图（生态全景）",
+      "tables": 0,
+      "textLen": 973,
+      "status": "active",
+      "route": "build://B2/S05"
+    },
+    {
+      "id": "B2-S06",
+      "boardId": "B2",
+      "boardName": "对比与融合",
+      "title": "62026-11 最新动态与校正整理 11-21 · 数据核于 11-25 · 易变",
+      "tables": 2,
+      "textLen": 2611,
+      "status": "active",
+      "route": "build://B2/S06"
+    },
+    {
+      "id": "B2-S07",
+      "boardId": "B2",
+      "boardName": "对比与融合",
+      "title": "7来源与核实清单 · 平台生态与命名",
+      "tables": 1,
+      "textLen": 1155,
+      "status": "active",
+      "route": "build://B2/S07"
+    },
+    {
+      "id": "B3-S01",
+      "boardId": "B3",
+      "boardName": "术语词典",
+      "title": "WorkBuddy",
+      "tables": 0,
+      "textLen": 25509,
+      "status": "active",
+      "route": "build://B3/S01"
+    },
+    {
+      "id": "B4-S01",
+      "boardId": "B4",
+      "boardName": "工具与模型接入",
+      "title": "1结论总览：先看这五条",
+      "tables": 0,
+      "textLen": 1055,
+      "status": "active",
+      "route": "build://B4/S01"
+    },
+    {
+      "id": "B4-S02",
+      "boardId": "B4",
+      "boardName": "工具与模型接入",
+      "title": "2Skill / Agent 能力增强",
+      "tables": 1,
+      "textLen": 2539,
+      "status": "active",
+      "route": "build://B4/S02"
+    },
+    {
+      "id": "B4-S03",
+      "boardId": "B4",
+      "boardName": "工具与模型接入",
+      "title": "3编码辅助 / Agent（自带 Key 与本地模型优先）",
+      "tables": 1,
+      "textLen": 2162,
+      "status": "active",
+      "route": "build://B4/S03"
+    },
+    {
+      "id": "B4-S04",
+      "boardId": "B4",
+      "boardName": "工具与模型接入",
+      "title": "4模型接入网关与聚合（合法、可审计）",
+      "tables": 1,
+      "textLen": 1431,
+      "status": "active",
+      "route": "build://B4/S04"
+    },
+    {
+      "id": "B4-S05",
+      "boardId": "B4",
+      "boardName": "工具与模型接入",
+      "title": "5正规免费额度渠道（零成本起步）",
+      "tables": 1,
+      "textLen": 2053,
+      "status": "active",
+      "route": "build://B4/S05"
+    },
+    {
+      "id": "B4-S06",
+      "boardId": "B4",
+      "boardName": "工具与模型接入",
+      "title": "6⚠ API 中转站：风险专章",
+      "tables": 1,
+      "textLen": 1461,
+      "status": "active",
+      "route": "build://B4/S06"
+    },
+    {
+      "id": "B4-S07",
+      "boardId": "B4",
+      "boardName": "工具与模型接入",
+      "title": "7自动化工作流与 MCP 生态",
+      "tables": 2,
+      "textLen": 2034,
+      "status": "active",
+      "route": "build://B4/S07"
+    },
+    {
+      "id": "B4-S08",
+      "boardId": "B4",
+      "boardName": "工具与模型接入",
+      "title": "8DSH 专章：DeepSeek Harness",
+      "tables": 2,
+      "textLen": 3286,
+      "status": "active",
+      "route": "build://B4/S08"
+    },
+    {
+      "id": "B4-S09",
+      "boardId": "B4",
+      "boardName": "工具与模型接入",
+      "title": "9学习生产力专章：高中生零成本组合",
+      "tables": 3,
+      "textLen": 2891,
+      "status": "active",
+      "route": "build://B4/S09"
+    },
+    {
+      "id": "B4-S10",
+      "boardId": "B4",
+      "boardName": "工具与模型接入",
+      "title": "10来源与核实清单 · 工具接入风险",
+      "tables": 1,
+      "textLen": 1051,
+      "status": "active",
+      "route": "build://B4/S10"
+    },
+    {
+      "id": "B5-S01",
+      "boardId": "B5",
+      "boardName": "模型对照分析",
+      "title": "1先说结论：三句话选模型",
+      "tables": 0,
+      "textLen": 694,
+      "status": "active",
+      "route": "build://B5/S01"
+    },
+    {
+      "id": "B5-S02",
+      "boardId": "B5",
+      "boardName": "模型对照分析",
+      "title": "2场景 A：办公交付（PPT + 预算表 + 手机网页）",
+      "tables": 1,
+      "textLen": 625,
+      "status": "active",
+      "route": "build://B5/S02"
+    },
+    {
+      "id": "B5-S03",
+      "boardId": "B5",
+      "boardName": "模型对照分析",
+      "title": "3场景 B：知识可靠性与引用（长文档 / 查资料 / 写作）",
+      "tables": 1,
+      "textLen": 576,
+      "status": "active",
+      "route": "build://B5/S03"
+    },
+    {
+      "id": "B5-S04",
+      "boardId": "B5",
+      "boardName": "模型对照分析",
+      "title": "4场景 C：编码与命令行（SWE / Terminal）",
+      "tables": 1,
+      "textLen": 709,
+      "status": "active",
+      "route": "build://B5/S04"
+    },
+    {
+      "id": "B5-S05",
+      "boardId": "B5",
+      "boardName": "模型对照分析",
+      "title": "5质量八维度横向对照",
+      "tables": 1,
+      "textLen": 783,
+      "status": "active",
+      "route": "build://B5/S05"
+    },
+    {
+      "id": "B5-S06",
+      "boardId": "B5",
+      "boardName": "模型对照分析",
+      "title": "6资源消耗 · 性能 · 价格（同口径对照）",
+      "tables": 1,
+      "textLen": 1013,
+      "status": "active",
+      "route": "build://B5/S06"
+    },
+    {
+      "id": "B5-S07",
+      "boardId": "B5",
+      "boardName": "模型对照分析",
+      "title": "7主要优势 · 不足 · 适用场景",
+      "tables": 1,
+      "textLen": 1183,
+      "status": "active",
+      "route": "build://B5/S07"
+    },
+    {
+      "id": "B5-S08",
+      "boardId": "B5",
+      "boardName": "模型对照分析",
+      "title": "8来源与核实清单 · 模型对照数据",
+      "tables": 1,
+      "textLen": 907,
+      "status": "active",
+      "route": "build://B5/S08"
+    },
+    {
+      "id": "B6-S01",
+      "boardId": "B6",
+      "boardName": "决策与执行工具箱",
+      "title": "1交互式成本估算器",
+      "tables": 0,
+      "textLen": 536,
+      "status": "active",
+      "route": "build://B6/S01"
+    },
+    {
+      "id": "B6-S02",
+      "boardId": "B6",
+      "boardName": "决策与执行工具箱",
+      "title": "2交互式场景选型器",
+      "tables": 0,
+      "textLen": 389,
+      "status": "active",
+      "route": "build://B6/S02"
+    },
+    {
+      "id": "B6-S03",
+      "boardId": "B6",
+      "boardName": "决策与执行工具箱",
+      "title": "32026-11-25 最新补充（本次检索新增）",
+      "tables": 1,
+      "textLen": 1529,
+      "status": "active",
+      "route": "build://B6/S03"
+    },
+    {
+      "id": "B6-S04",
+      "boardId": "B6",
+      "boardName": "决策与执行工具箱",
+      "title": "4面向高中生的可执行学习工作流",
+      "tables": 1,
+      "textLen": 703,
+      "status": "active",
+      "route": "build://B6/S04"
+    },
+    {
+      "id": "B6-S05",
+      "boardId": "B6",
+      "boardName": "决策与执行工具箱",
+      "title": "5执行清单与风险边界",
+      "tables": 1,
+      "textLen": 530,
+      "status": "active",
+      "route": "build://B6/S05"
+    },
+    {
+      "id": "B6-S06",
+      "boardId": "B6",
+      "boardName": "决策与执行工具箱",
+      "title": "6来源与核实清单 · 11-25 新增数据",
+      "tables": 1,
+      "textLen": 543,
+      "status": "active",
+      "route": "build://B6/S06"
+    },
+    {
+      "id": "B7-S01",
+      "boardId": "B7",
+      "boardName": "用户洞察与平台改进",
+      "title": "1调研来源与样本",
+      "tables": 1,
+      "textLen": 1099,
+      "status": "active",
+      "route": "build://B7/S01"
+    },
+    {
+      "id": "B7-S02",
+      "boardId": "B7",
+      "boardName": "用户洞察与平台改进",
+      "title": "2六大共性痛点",
+      "tables": 1,
+      "textLen": 816,
+      "status": "active",
+      "route": "build://B7/S02"
+    },
+    {
+      "id": "B7-S03",
+      "boardId": "B7",
+      "boardName": "用户洞察与平台改进",
+      "title": "3痛点 → 改进映射（依据与预期效果）",
+      "tables": 1,
+      "textLen": 740,
+      "status": "active",
+      "route": "build://B7/S03"
+    },
+    {
+      "id": "B7-S04",
+      "boardId": "B7",
+      "boardName": "用户洞察与平台改进",
+      "title": "4交互式痛点自检器",
+      "tables": 0,
+      "textLen": 184,
+      "status": "active",
+      "route": "build://B7/S04"
+    },
+    {
+      "id": "B7-S05",
+      "boardId": "B7",
+      "boardName": "用户洞察与平台改进",
+      "title": "550 问自测法与学习防外包协议",
+      "tables": 0,
+      "textLen": 409,
+      "status": "active",
+      "route": "build://B7/S05"
+    },
+    {
+      "id": "B7-S06",
+      "boardId": "B7",
+      "boardName": "用户洞察与平台改进",
+      "title": "6本轮已落地改进清单",
+      "tables": 1,
+      "textLen": 387,
+      "status": "active",
+      "route": "build://B7/S06"
+    },
+    {
+      "id": "B7-S07",
+      "boardId": "B7",
+      "boardName": "用户洞察与平台改进",
+      "title": "7来源与核实说明",
+      "tables": 1,
+      "textLen": 820,
+      "status": "active",
+      "route": "build://B7/S07"
+    },
+    {
+      "id": "B7-S08",
+      "boardId": "B7",
+      "boardName": "用户洞察与平台改进",
+      "title": "8GitHub / Hugging Face 一手核验（12-03）",
+      "tables": 5,
+      "textLen": 3738,
+      "status": "active",
+      "route": "build://B7/S08"
+    }
+  ]
+}

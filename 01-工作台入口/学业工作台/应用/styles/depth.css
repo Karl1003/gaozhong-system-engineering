@@ -1,0 +1,424 @@
+/* ============================================================
+   depth.css — Z 轴落位系统（一层底板，浮件在其上，正面不重叠）
+   版本：A1.4 / 2026-12-09
+   结构：画布(body) → 内容底板(.page) → 卡片/按钮 → 吸顶顶栏 → 弹层
+   约束：只靠间距和明度分层；禁止负 margin、伪元素越界、倾斜叠压。
+   ============================================================ */
+
+/* ---------- 1. 层级刻度（只许用这几档） ---------- */
+:root {
+  --z-below: -1;
+  --z-base: 0;
+  --z-board: 1;
+  --z-hair: 1;
+  --z-raised: 2;
+  --z-sticky: 30;
+  --z-pop: 50;
+  --z-drawer: 80;
+  --z-modal: 96;
+  --z-toast: 120;
+
+  /* 阴影阶梯：1=贴面 2=抬起 3=浮层 4=模态 */
+  --elev-1: 0 1px 0 rgba(255,255,255,.045) inset, 0 2px 5px rgba(0,0,0,.16);
+  --elev-2: 0 1px 0 rgba(255,255,255,.06) inset, 0 6px 16px rgba(0,0,0,.20), 0 14px 30px rgba(0,0,0,.12);
+  --elev-3: 0 1px 0 rgba(255,255,255,.06) inset, 0 14px 34px rgba(0,0,0,.30), 0 2px 6px rgba(0,0,0,.18);
+  --elev-4: 0 1px 0 rgba(255,255,255,.08) inset, 0 36px 90px rgba(0,0,0,.46), 0 8px 20px rgba(0,0,0,.26);
+  --scrim: rgba(3, 7, 12, .58);
+}
+
+body[data-theme="light"] {
+  --elev-1: 0 1px 0 rgba(255,255,255,.9) inset, 0 1px 3px rgba(40,38,32,.07);
+  --elev-2: 0 1px 0 rgba(255,255,255,.95) inset, 0 6px 16px rgba(40,38,32,.09), 0 16px 34px rgba(40,38,32,.06);
+  --elev-3: 0 1px 0 rgba(255,255,255,.95) inset, 0 14px 34px rgba(40,38,32,.13), 0 2px 6px rgba(40,38,32,.06);
+  --elev-4: 0 1px 0 rgba(255,255,255,.95) inset, 0 32px 80px rgba(30,28,24,.20), 0 8px 20px rgba(30,28,24,.08);
+  --scrim: rgba(28, 26, 22, .42);
+}
+
+/* ---------- 2. 令牌桥：基底只换值，组件只读语义令牌 ---------- */
+html[data-base],
+body[data-wb-base],
+.app[data-base] {
+  --clay: var(--acc);
+  --clay-strong: color-mix(in srgb, var(--acc) 84%, var(--tx));
+  --clay-weak: color-mix(in srgb, var(--acc) 10%, transparent);
+  --clay-ink: var(--on, #fff);
+  --accent: var(--acc);
+  --accent-ink: var(--on, #fff);
+  --blue: var(--acc);
+  --blue-weak: color-mix(in srgb, var(--acc) 10%, transparent);
+  --blue-line: color-mix(in srgb, var(--acc) 26%, transparent);
+  --teal: var(--acc2);
+  --radius: var(--r);
+}
+
+/* 基底氛围层只铺在页面根，不在 .app 上叠第二层 */
+html[data-base] .app[data-base]::before,
+html[data-base] .app[data-base]::after { display: none; }
+.app[data-base] { background: var(--bg); color: var(--tx); }
+html[data-base] body { background: var(--bg); }
+[data-wb-scope] { background: transparent; }
+
+/* 旧外观浮钮由设置中心接管，避免两个入口 */
+#cf-fab, #cf-panel { display: none !important; }
+
+/* ---------- 3. 统一底板：内容区是一块板，卡片浮在板上 ---------- */
+.page {
+  position: relative;
+  z-index: var(--z-board);
+  isolation: isolate;
+  background: color-mix(in srgb, var(--panel) 62%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--line) 88%, transparent);
+  border-radius: calc(var(--radius, 12px) + 6px);
+  padding: 16px;
+  margin-top: 8px;
+  box-shadow: var(--elev-1);
+}
+body[data-theme="light"] .page {
+  background: color-mix(in srgb, var(--panel) 58%, var(--bg));
+  border-color: color-mix(in srgb, var(--line) 82%, transparent);
+}
+.page.overview { gap: 16px; }
+@media (max-width: 760px) {
+  .page { border-radius: calc(var(--radius, 12px) + 4px); padding: 12px; }
+}
+/* 320–430：门厅眉标允许折行，禁止被 overflow 裁掉 */
+@media (max-width: 430px) {
+  .overview-copy .kicker { display: block; line-height: 1.6; word-break: break-word; }
+  .overview-copy .kicker::before { display: none; }
+}
+
+/* ---------- 3. 贴面：卡片默认只到第 1 档 */
+.card,
+.stat,
+.pin-tile,
+.overview-stat,
+.method-card,
+.tool-card,
+.board-card,
+.section-card,
+.shortcut-dock,
+.today-panel,
+.method-of-day,
+.overview-hero {
+  position: relative;
+  z-index: var(--z-raised);
+  box-shadow: var(--elev-1);
+  transition: box-shadow .22s cubic-bezier(.16,1,.3,1), transform .22s cubic-bezier(.16,1,.3,1), border-color .22s linear;
+}
+.card.hover:hover,
+.pin-tile:hover,
+.tool-card:hover,
+.board-card:hover {
+  box-shadow: var(--elev-2);
+  transform: translateY(-2px);
+}
+
+/* ---------- 3. 吸顶：滚动后抬到第 2 档 ---------- */
+.topbar { transition: box-shadow .24s ease, border-color .24s ease, background .24s ease; border-bottom: 1px solid transparent; }
+body.is-scrolled .topbar {
+  box-shadow: var(--elev-2);
+  border-bottom-color: var(--line);
+}
+
+/* ---------- 4. 浮层：搜索、面板、抽屉、吐司 ---------- */
+.search-pop { box-shadow: var(--elev-3); z-index: var(--z-pop); }
+#cf-panel { box-shadow: var(--elev-3); z-index: 81; }
+.float-window { box-shadow: var(--elev-3); z-index: 90; }
+.drawer { background: var(--scrim); backdrop-filter: blur(2px); z-index: var(--z-drawer); }
+.drawer-panel { box-shadow: var(--elev-4); }
+.toast { box-shadow: var(--elev-3); z-index: var(--z-toast); }
+
+/* ---------- 5. 视差平面：一层底纹、一层辉光、一层刻度 ---------- */
+.wb-depth {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  border-radius: inherit; z-index: var(--z-base);
+}
+.wb-plane {
+  position: absolute; inset: -8%;
+  transition: transform .18s ease-out;
+}
+.wb-plane--grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--tx) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--tx) 9%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: .22;
+}
+.wb-plane--bloom {
+  background:
+    radial-gradient(42% 38% at 28% 18%, color-mix(in srgb, var(--blue) 26%, transparent), transparent 70%),
+    radial-gradient(36% 32% at 82% 72%, color-mix(in srgb, var(--amber) 20%, transparent), transparent 72%);
+  opacity: .55;
+}
+.wb-plane--ticks {
+  background-image:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--tx) 14%, transparent) 0 1px, transparent 1px 120px);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 62%);
+  mask-image: linear-gradient(to bottom, #000, transparent 62%);
+  opacity: .28;
+}
+
+/* 指针视差只在「视差」开启时接管；默认静止，不再白送运动 */
+body.wb-parallax .wb-plane--grid { transform: translate3d(calc(var(--px, 0) * 12px), calc(var(--py, 0) * 12px), 0); }
+body.wb-parallax .wb-plane--bloom { transform: translate3d(calc(var(--px, 0) * 24px), calc(var(--py, 0) * 24px), 0); }
+body.wb-parallax .wb-plane--ticks { transform: translate3d(calc(var(--px, 0) * 38px), calc(var(--py, 0) * 38px), 0); }
+body.wb-parallax .wb-plane { translate: 0 calc((var(--sy, 0) - .5) * -22px); }
+body.wb-parallax .overview-hero { translate: 0 calc((var(--sy, 0) - .5) * -14px); }
+body.wb-parallax .overview-grid > * { translate: 0 calc((var(--sy, 0) - .5) * -7px); }
+body.wb-parallax .overview-grid > *:nth-child(2) { translate: 0 calc((var(--sy, 0) - .5) * -15px); }
+body.wb-parallax .shortcut-dock { translate: 0 calc((var(--sy, 0) - .5) * -9px); }
+body.wb-parallax .today-panel,
+body.wb-parallax .method-of-day { translate: 0 calc((var(--sy, 0) - .5) * -12px); }
+/* 门厅内再分一层：文字与统计反向轻移，形成前后景 */
+body.wb-parallax .overview-copy { translate: calc(var(--px, 0) * 4px) calc(var(--py, 0) * 4px); }
+body.wb-parallax .overview-stats { translate: calc(var(--px, 0) * -5px) calc(var(--py, 0) * -5px); }
+.overview-hero > .overview-copy,
+.overview-hero > .overview-stats { z-index: var(--z-raised); }
+
+/* 卡片抬起时给一道「上沿受光」，让层叠有方向 */
+.card::before,
+.overview-stat::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--tx) 7%, transparent);
+  opacity: .9;
+}
+.card { position: relative; }
+
+/* ---------- 6. 降级 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .wb-plane { transform: none !important; transition: none !important; }
+  .card, .topbar { transition: none !important; }
+  .card.hover:hover, .pin-tile:hover, .task:hover, .method-card:hover,
+  .tool-card:hover, .board-card:hover, .chain-node:hover, .quiz-opt:hover,
+  .periodic-cell:hover, .btn:hover { transform: none !important; }
+  .btn:hover { filter: none !important; }
+}
+html.fx-off .wb-plane { transform: none !important; }
+html.fx-off .card.hover:hover,
+html.fx-off .pin-tile:hover,
+html.fx-off .task:hover,
+html.fx-off .method-card:hover,
+html.fx-off .tool-card:hover,
+html.fx-off .board-card:hover { transform: none !important; }
+
+/* 全高用 svh，保留 vh 兜底（R17） */
+.app { min-height: 100vh; min-height: 100svh; }
+
+/* ---------- 7. 内容宽度与阅读行高（设置项落点） ---------- */
+.page { max-width: var(--wb-content-max, none); margin-inline: auto; }
+body.wb-reading p,
+body.wb-reading li,
+body.wb-reading td,
+body.wb-reading .footnote,
+body.wb-reading .sub,
+body.wb-reading .desc { line-height: var(--reading-lh, 1.72); }
+
+body.wb-compact .page { gap: 10px; }
+body.wb-compact .card { padding-top: 12px; padding-bottom: 12px; }
+body.wb-loose .page { gap: 24px; }
+body.wb-loose .card { padding-top: 22px; padding-bottom: 22px; }
+
+/* ---------- 8. 侧栏与右栏（布局设置落点） ---------- */
+body.rail-compact .app { grid-template-columns: 176px minmax(0,1fr) 286px; }
+body.rail-compact .app.overview-mode { grid-template-columns: 176px minmax(0,1fr); }
+body.rail-compact .brand span,
+body.rail-compact .nav .count,
+body.rail-compact .rail-foot { display: none; }
+body.rail-compact .brand b { font-size: 16px; letter-spacing: .04em; white-space: nowrap; }
+body.rail-compact .brand-mark { width: 34px; height: 34px; border-radius: 11px; }
+body.rail-compact .nav button { padding: 9px 8px; font-size: 12.5px; }
+body.rail-compact .rail { padding-left: 10px; padding-right: 10px; }
+
+body.no-right .right { display: none; }
+body.no-right .overview-grid { grid-template-columns: 1fr; }
+body.hide-dock .shortcut-dock { display: none; }
+body.hide-method .method-of-day { display: none; }
+body.hide-status .status-mini { display: none; }
+body.no-right .app { grid-template-columns: 232px minmax(0,1fr); }
+body.no-right .app.overview-mode { grid-template-columns: 232px minmax(0,1fr); }
+body.rail-compact.no-right .app { grid-template-columns: 176px minmax(0,1fr); }
+
+@media (max-width: 1280px) {
+  body.rail-compact .app { grid-template-columns: 176px minmax(0,1fr); }
+  body.no-right .app { grid-template-columns: 210px minmax(0,1fr); }
+}
+@media (max-width: 760px) {
+  body.rail-compact .app,
+  body.no-right .app,
+  body.rail-compact.no-right .app { grid-template-columns: 1fr; }
+  body.rail-compact .brand span,
+  body.rail-compact .nav .count { display: block; }
+  body.rail-compact .rail-foot { display: block; }
+  body .rail-foot { display: block !important; }
+  body.mobile-edition .nav button[data-nav="status"] { grid-column: auto; }
+  body.mobile-edition .nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  body .nav { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  body .nav button[data-nav="status"],
+  body .nav button[data-nav="settings"] { grid-column: auto !important; }
+}
+
+/* ---------- 8. 纵深落位：一块底板，浮件只靠间距和明度分层 ---------- */
+.rail { box-shadow: var(--elev-2); z-index: var(--z-raised); }
+.right { position: relative; }
+.right > .card, .right .card { box-shadow: var(--elev-1); }
+.overview-hero { box-shadow: var(--elev-1); }
+.shortcut-dock { box-shadow: var(--elev-1); }
+.today-panel, .method-of-day { box-shadow: var(--elev-1); }
+.overview-stat { box-shadow: var(--elev-1); }
+
+/* 卡片只在自身格子里抬起 2px；父级 gap ≥16px，正面投影不接触 */
+.overview-grid, .stack, .pin-grid { position: relative; }
+
+/* 任务行：悬停时整行抬 1px，不越出卡片内边距 */
+.task { transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+.task:hover { transform: translateY(-1px); box-shadow: var(--elev-1); }
+
+/* ---------- 11. 聚焦可见性：浮层里也要看得见 ---------- */
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--blue) 72%, #fff);
+  outline-offset: 2px;
+}
+
+/* ---------- 12. 强调色落点：仅在用户显式选色时接管（跟随基底则不动） ---------- */
+body.wb-accent .btn:not(.ghost) {
+  background: var(--accent, var(--clay)) !important;
+  border-color: var(--accent, var(--clay)) !important;
+  color: var(--accent-ink, #0b1411) !important;
+}
+body.wb-accent .btn:not(.ghost):hover { filter: brightness(1.07); }
+body.wb-accent .btn.ghost {
+  background: transparent !important;
+  border-color: color-mix(in srgb, var(--accent, var(--clay)) 34%, var(--line)) !important;
+  color: var(--tx2) !important;
+}
+body.wb-accent .btn.ghost:hover {
+  background: color-mix(in srgb, var(--accent, var(--clay)) 10%, transparent) !important;
+  color: var(--tx) !important;
+}
+body.wb-accent .nav button.active,
+body.wb-accent[data-theme="dark"] .nav button.active {
+  background: var(--accent, var(--clay)) !important;
+  color: var(--accent-ink, #0b1411) !important;
+}
+body.wb-accent .nav button.active .ico { color: var(--accent-ink, #0b1411) !important; }
+body.wb-accent .overview-copy .kicker,
+body.wb-accent .section-title .kicker { color: var(--accent, var(--clay)) !important; }
+
+/* ---------- 12b. 让「圆角 / 右栏」真的落到组件 ---------- */
+body .card,
+body .rail { border-radius: var(--radius, 12px); }
+body .overview-hero { border-radius: calc(var(--radius, 12px) + 6px); }
+body .btn,
+body .pin-tile { border-radius: calc(var(--radius, 12px) * .72); }
+
+@media (min-width: 1281px) {
+  body:not(.no-right) .app.overview-mode {
+    grid-template-columns: 232px minmax(0, 1fr) 286px;
+  }
+  body:not(.no-right) .app.overview-mode .right { display: grid; }
+  body:not(.no-right).rail-compact .app.overview-mode {
+    grid-template-columns: 176px minmax(0, 1fr) 286px;
+  }
+}
+
+/* ---------- 13. 真实动效：进场 / 微交互 / 视差 ---------- */@keyframes wbBlockIn {
+  from { opacity: 0; transform: translate3d(0, 26px, 0) scale(.978); }
+  60%  { opacity: 1; }
+  to   { opacity: 1; transform: none; }
+}
+
+/* 进场编排：JS 只给真实页面块加 .wb-reveal，设置面板不参与 */
+body.wb-kinetic .wb-reveal {
+  opacity: 0;
+  transform-origin: 50% 12%;
+}
+body.wb-kinetic .wb-reveal.in {
+  animation: wbBlockIn .62s cubic-bezier(.16, 1, .3, 1) both;
+  animation-delay: calc(var(--wb-i, 0) * 46ms);
+}
+body:not(.wb-kinetic) .page { animation: none !important; }
+
+/* 微交互：卡片抬 6px 并轻微放大；父级 gap ≥16px，正面仍不接触 */
+body.wb-micro .card:hover,
+body.wb-micro .card.hover:hover,
+body.wb-micro .pin-tile:hover,
+body.wb-micro .method-card:hover,
+body.wb-micro .tool-card:hover,
+body.wb-micro .board-card:hover {
+  transform: translateY(-6px) scale(1.006);
+  border-color: color-mix(in srgb, var(--clay) 38%, var(--line));
+  box-shadow: var(--elev-2);
+}
+body.wb-micro .task:hover { transform: translateY(-2px); box-shadow: var(--elev-1); }
+body.wb-micro .btn:hover { transform: translateY(-2px); }
+body.wb-micro .nav button:hover .ico { transform: translateX(1px); }
+
+/* 关掉微交互：只留颜色/焦点，不再位移 */
+body:not(.wb-micro) .card:hover,
+body:not(.wb-micro) .card.hover:hover,
+body:not(.wb-micro) .pin-tile:hover,
+body:not(.wb-micro) .method-card:hover,
+body:not(.wb-micro) .tool-card:hover,
+body:not(.wb-micro) .board-card:hover,
+body:not(.wb-micro) .task:hover,
+body:not(.wb-micro) .btn:hover {
+  transform: none !important;
+}
+body:not(.wb-micro) .card:hover,
+body:not(.wb-micro) .card.hover:hover,
+body:not(.wb-micro) .pin-tile:hover,
+body:not(.wb-micro) .method-card:hover,
+body:not(.wb-micro) .tool-card:hover,
+body:not(.wb-micro) .board-card:hover {
+  box-shadow: var(--elev-1) !important;
+}
+
+/* 总开关：所有位移动画一起停 */
+body.no-motion .wb-reveal,
+body.no-motion .wb-reveal.in {
+  opacity: 1 !important; transform: none !important; animation: none !important;
+}
+body.no-motion .wb-plane,
+body.no-motion .overview-hero,
+body.no-motion .overview-grid > *,
+body.no-motion .overview-copy,
+body.no-motion .overview-stats,
+body.no-motion .shortcut-dock,
+body.no-motion .today-panel,
+body.no-motion .method-of-day { translate: none !important; }
+body.no-motion .card,
+body.no-motion .task,
+body.no-motion .btn,
+body.no-motion .topbar,
+body.no-motion .page { transition: none !important; animation: none !important; }
+body.no-motion .wb-set__scrim,
+body.no-motion .wb-set__sheet,
+body.no-motion .wb-pane.on { animation: none !important; }
+body.no-motion .card.hover:hover,
+body.no-motion .card:hover,
+body.no-motion .pin-tile:hover,
+body.no-motion .task:hover,
+body.no-motion .method-card:hover,
+body.no-motion .tool-card:hover,
+body.no-motion .board-card:hover,
+body.no-motion .btn:hover { transform: none !important; }
+body.no-motion .btn:hover { filter: none !important; }
+body.no-motion #view.view-enter .page > *,
+body.no-motion .search-pop.show { animation: none !important; }
+html.fx-off .wb-reveal,
+html.fx-off .wb-reveal.in { opacity: 1 !important; transform: none !important; animation: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.wb-kinetic .wb-reveal { opacity: 1 !important; }
+  body.wb-kinetic .wb-reveal.in { animation: none !important; }
+  body.wb-parallax .wb-plane,
+  body.wb-parallax .overview-hero,
+  body.wb-parallax .overview-grid > *,
+  body.wb-parallax .overview-copy,
+  body.wb-parallax .overview-stats,
+  body.wb-parallax .shortcut-dock,
+  body.wb-parallax .today-panel,
+  body.wb-parallax .method-of-day { translate: none !important; }
+  .page { animation: none !important; }
+}
+

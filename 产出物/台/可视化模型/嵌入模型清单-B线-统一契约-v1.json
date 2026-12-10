@@ -1,0 +1,721 @@
+{
+  "id": "VIS-LIST-EMB-UNIFIED-v1",
+  "name": "B线GeoGebra统一契约（对齐A线14字段）",
+  "generated": "2026-11-24 19:56 总台本地同步B线concepts（主数据为真源）",
+  "source": "TB-84 本地字段对齐（不占Tabbit额度）",
+  "count": 17,
+  "fieldMapping": {
+    "id": "EMB-NN → VIS-EMB-NN（统一前缀）",
+    "name": "name ← name",
+    "subject": "subject ← subject",
+    "boards": "boards=[]（B线无板块归属，待概念映射时补）",
+    "concepts": "concepts=[]（B线无概念锚点，待TB-85概念映射补）",
+    "type": "type ← 固定值 GeoGebra官方嵌入模型（iframe）",
+    "source": "source ← {package:TB-31R,origin:GeoGebra,url,credibility}",
+    "asset": "asset ← {path:embedUrl,embedMode:iframe,viewBox:null,verified}",
+    "description": "description ← desc",
+    "interaction": "interaction ← 固定描述（原生交互由作品提供）",
+    "steps": "steps=[]（B线无分步引导）",
+    "see_also": "see_also=[]",
+    "status": "status ← 许可核查中状态（TB-83回稿后更新）",
+    "validated": "validated ← 总台验收状态（PASS-PENDING-LICENSE）"
+  },
+  "items": [
+    {
+      "id": "VIS-EMB-01",
+      "name": "展示二次函数y=ax²+bx+c在a、b、c三滑块联动下",
+      "subject": "数学",
+      "boards": [],
+      "concepts": [
+        "SX-C-1219"
+      ],
+      "type": "GeoGebra官方嵌入模型（iframe）",
+      "source": {
+        "package": "TB-31R",
+        "origin": "GeoGebra",
+        "url": "https://mat.geogebra.org/m/RVF4GYcX",
+        "credibility": "B"
+      },
+      "asset": {
+        "path": "https://www.geogebra.org/m/RVF4GYcX?embed",
+        "embedMode": "iframe",
+        "viewBox": null,
+        "verified": "17/17全量web_fetch 200可达（本条200）；?embed格式抽验200；iframe实际渲染待浏览器环境确认"
+      },
+      "description": "展示二次函数y=ax²+bx+c在a、b、c三滑块联动下抛物线形状与顶点V坐标的实时变化，对应函数图像与参数关系",
+      "interaction": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
+      "steps": [],
+      "see_also": [],
+      "status": "许可核查完成（TB-83·2026-11-22）：非商业免费须署名·大陆可达性待真实环境测·待用户终判接入",
+      "validated": {
+        "date": "2026-11-22",
+        "by": "总台独立全量web_fetch",
+        "result": "PASS-LICENSE-CLEARED",
+        "checks": [
+          "作品页17/17 200",
+          "?embed格式3条抽验200",
+          "iframe实际渲染待浏览器确认",
+          "TB-83作品页17/17 Y·embed 17/17 Y·官方许可条款已核"
+        ]
+      },
+      "_nativeId": "EMB-01",
+      "_note": "可嵌入（GeoGebra 作品页提供嵌入代码）/无需登录/语言：英（未逐字核）"
+    },
+    {
+      "id": "VIS-EMB-02",
+      "name": "以a、b、c滑块控制二次多项式并自动标出顶点、与坐标轴交",
+      "subject": "数学",
+      "boards": [],
+      "concepts": [
+        "SX-C-1219"
+      ],
+      "type": "GeoGebra官方嵌入模型（iframe）",
+      "source": {
+        "package": "TB-31R",
+        "origin": "GeoGebra",
+        "url": "https://www.geogebra.org/m/afcvv73b",
+        "credibility": "B"
+      },
+      "asset": {
+        "path": "https://www.geogebra.org/m/afcvv73b?embed",
+        "embedMode": "iframe",
+        "viewBox": null,
+        "verified": "17/17全量web_fetch 200可达（本条200）；?embed格式抽验200；iframe实际渲染待浏览器环境确认"
+      },
+      "description": "以a、b、c滑块控制二次多项式并自动标出顶点、与坐标轴交点等特殊点，对应二次函数图像特征",
+      "interaction": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
+      "steps": [],
+      "see_also": [],
+      "status": "许可核查完成（TB-83·2026-11-22）：非商业免费须署名·大陆可达性待真实环境测·待用户终判接入",
+      "validated": {
+        "date": "2026-11-22",
+        "by": "总台独立全量web_fetch",
+        "result": "PASS-LICENSE-CLEARED",
+        "checks": [
+          "作品页17/17 200",
+          "?embed格式3条抽验200",
+          "iframe实际渲染待浏览器确认",
+          "TB-83作品页17/17 Y·embed 17/17 Y·官方许可条款已核"
+        ]
+      },
+      "_nativeId": "EMB-02",
+      "_note": "可嵌入/无需登录/语言：英（未逐字核）"
+    },
+    {
+      "id": "VIS-EMB-03",
+      "name": "拖动系数b的滑块时抛物线顶点沿一条特定路径平移，专解“b",
+      "subject": "数学",
+      "boards": [],
+      "concepts": [
+        "SX-GN-192"
+      ],
+      "type": "GeoGebra官方嵌入模型（iframe）",
+      "source": {
+        "package": "TB-31R",
+        "origin": "GeoGebra",
+        "url": "https://www.geogebra.org/m/sa32XMUk",
+        "credibility": "B"
+      },
+      "asset": {
+        "path": "https://www.geogebra.org/m/sa32XMUk?embed",
+        "embedMode": "iframe",
+        "viewBox": null,
+        "verified": "17/17全量web_fetch 200可达（本条200）；?embed格式抽验200；iframe实际渲染待浏览器环境确认"
+      },
+      "description": "拖动系数b的滑块时抛物线顶点沿一条特定路径平移，专解“b变化为何让图象整体左移右移”的困惑，对应二次函数系数几何意义",
+      "interaction": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
+      "steps": [],
+      "see_also": [],
+      "status": "许可核查完成（TB-83·2026-11-22）：非商业免费须署名·大陆可达性待真实环境测·待用户终判接入",
+      "validated": {
+        "date": "2026-11-22",
+        "by": "总台独立全量web_fetch",
+        "result": "PASS-LICENSE-CLEARED",
+        "checks": [
+          "作品页17/17 200",
+          "?embed格式3条抽验200",
+          "iframe实际渲染待浏览器确认",
+          "TB-83作品页17/17 Y·embed 17/17 Y·官方许可条款已核"
+        ]
+      },
+      "_nativeId": "EMB-03",
+      "_note": "可嵌入/无需登录/语言：英（未逐字核）"
+    },
+    {
+      "id": "VIS-EMB-04",
+      "name": "拖蓝色点切换正方体不同展开图案、拖红色点控制立方体开合过",
+      "subject": "数学",
+      "boards": [],
+      "concepts": [
+        "SX-GN-130",
+        "SX-C-1286"
+      ],
+      "type": "GeoGebra官方嵌入模型（iframe）",
+      "source": {
+        "package": "TB-31R",
+        "origin": "GeoGebra",
+        "url": "https://geogebra.org/m/kVpX4fsS",
+        "credibility": "B"
+      },
+      "asset": {
+        "path": "https://www.geogebra.org/m/kVpX4fsS?embed",
+        "embedMode": "iframe",
+        "viewBox": null,
+        "verified": "17/17全量web_fetch 200可达（本条200）；?embed格式抽验200；iframe实际渲染待浏览器环境确认"
+      },
+      "description": "拖蓝色点切换正方体不同展开图案、拖红色点控制立方体开合过程，对应立体几何展开图",
+      "interaction": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
+      "steps": [],
+      "see_also": [],
+      "status": "许可核查完成（TB-83·2026-11-22）：非商业免费须署名·大陆可达性待真实环境测·待用户终判接入",
+      "validated": {
+        "date": "2026-11-22",
+        "by": "总台独立全量web_fetch",
+        "result": "PASS-LICENSE-CLEARED",
+        "checks": [
+          "作品页17/17 200",
+          "?embed格式3条抽验200",
+          "iframe实际渲染待浏览器确认",
+          "TB-83作品页17/17 Y·embed 17/17 Y·官方许可条款已核"
+        ]
+      },
+      "_nativeId": "EMB-04",
+      "_note": "可嵌入/无需登录/语言：英（未逐字核）"
+    },
+    {
+      "id": "VIS-EMB-05",
+      "name": "用滑块合拢/打开正方体的前8种及9-11种展开图，并用紫",
+      "subject": "数学",
+      "boards": [],
+      "concepts": [
+        "SX-GN-130",
+        "SX-C-1286"
+      ],
+      "type": "GeoGebra官方嵌入模型（iframe）",
+      "source": {
+        "package": "TB-31R",
+        "origin": "GeoGebra",
+        "url": "https://geogebra.org/m/gseRgjxp",
+        "credibility": "B"
+      },
+      "asset": {
+        "path": "https://www.geogebra.org/m/gseRgjxp?embed",
+        "embedMode": "iframe",
+        "viewBox": null,
+        "verified": "17/17全量web_fetch 200可达（本条200）；?embed格式抽验200；iframe实际渲染待浏览器环境确认"
+      },
+      "description": "用滑块合拢/打开正方体的前8种及9-11种展开图，并用紫绿面色块标出上下底与四个侧面，对应展开图判定",
+      "interaction": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
+      "steps": [],
+      "see_also": [],
+      "status": "许可核查完成（TB-83·2026-11-22）：非商业免费须署名·大陆可达性待真实环境测·待用户终判接入",
+      "validated": {
+        "date": "2026-11-22",
+        "by": "总台独立全量web_fetch",
+        "result": "PASS-LICENSE-CLEARED",
+        "checks": [
+          "作品页17/17 200",
+          "?embed格式3条抽验200",
+          "iframe实际渲染待浏览器确认",
+          "TB-83作品页17/17 Y·embed 17/17 Y·官方许可条款已核"
+        ]
+      },
+      "_nativeId": "EMB-05",
+      "_note": "可嵌入/无需登录/语言：英（未逐字核）"
+    },
+    {
+      "id": "VIS-EMB-06",
+      "name": "中文作品页演示正方体展开图（含11种展开的切棱方式），对",
+      "subject": "数学",
+      "boards": [],
+      "concepts": [
+        "SX-GN-130",
+        "SX-C-1286"
+      ],
+      "type": "GeoGebra官方嵌入模型（iframe）",
+      "source": {
+        "package": "TB-31R",
+        "origin": "GeoGebra",
+        "url": "https://geogebra.org/m/neuwbhtn",
+        "credibility": "B"
+      },
+      "asset": {
+        "path": "https://www.geogebra.org/m/neuwbhtn?embed",
+        "embedMode": "iframe",
+        "viewBox": null,
+        "verified": "17/17全量web_fetch 200可达（本条200）；?embed格式抽验200；iframe实际渲染待浏览器环境确认"
+      },
+      "description": "中文作品页演示正方体展开图（含11种展开的切棱方式），对应立体几何展开图作图",
+      "interaction": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
+      "steps": [],
+      "see_also": [],
+      "status": "许可核查完成（TB-83·2026-11-22）：非商业免费须署名·大陆可达性待真实环境测·待用户终判接入",
+      "validated": {
+        "date": "2026-11-22",
+        "by": "总台独立全量web_fetch",
+        "result": "PASS-LICENSE-CLEARED",
+        "checks": [
+          "作品页17/17 200",
+          "?embed格式3条抽验200",
+          "iframe实际渲染待浏览器确认",
+          "TB-83作品页17/17 Y·embed 17/17 Y·官方许可条款已核"
+        ]
+      },
+      "_nativeId": "EMB-06",
+      "_note": "可嵌入/无需登录/语言：中（未逐字核）"
+    },
+    {
+      "id": "VIS-EMB-07",
+      "name": "以目录式合集把正方体展开、六连方展开与棱柱圆柱圆锥体积归",
+      "subject": "数学",
+      "boards": [],
+      "concepts": [
+        "SX-GN-130",
+        "SX-C-1286"
+      ],
+      "type": "GeoGebra官方嵌入模型（iframe）",
+      "source": {
+        "package": "TB-31R",
+        "origin": "GeoGebra",
+        "url": "https://geogebra.org/m/s4a2jwud",
+        "credibility": "B"
+      },
+      "asset": {
+        "path": "https://www.geogebra.org/m/s4a2jwud?embed",
+        "embedMode": "iframe",
+        "viewBox": null,
+        "verified": "17/17全量web_fetch 200可达（本条200）；?embed格式抽验200；iframe实际渲染待浏览器环境确认"
+      },
+      "description": "以目录式合集把正方体展开、六连方展开与棱柱圆柱圆锥体积归在一页，对应展开图与体积计算",
+      "interaction": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
+      "steps": [],
+      "see_also": [],
+      "status": "许可核查完成（TB-83·2026-11-22）：非商业免费须署名·大陆可达性待真实环境测·待用户终判接入",
+      "validated": {
+        "date": "2026-11-22",
+        "by": "总台独立全量web_fetch",
+        "result": "PASS-LICENSE-CLEARED",
+        "checks": [
+          "作品页17/17 200",
+          "?embed格式3条抽验200",
+          "iframe实际渲染待浏览器确认",
+          "TB-83作品页17/17 Y·embed 17/17 Y·官方许可条款已核"
+        ]
+      },
+      "_nativeId": "EMB-07",
+      "_note": "可嵌入/无需登录/语言：英（未逐字核）"
+    },
+    {
+      "id": "VIS-EMB-08",
+      "name": "固定两焦点、用定长绳拉紧笔尖拖动描点，逐点描出到两焦点距",
+      "subject": "数学",
+      "boards": [],
+      "concepts": [
+        "SX-GN-197"
+      ],
+      "type": "GeoGebra官方嵌入模型（iframe）",
+      "source": {
+        "package": "TB-31R",
+        "origin": "GeoGebra",
+        "url": "https://geogebra.org/m/musnygnp",
+        "credibility": "B"
+      },
+      "asset": {
+        "path": "https://www.geogebra.org/m/musnygnp?embed",
+        "embedMode": "iframe",
+        "viewBox": null,
+        "verified": "17/17全量web_fetch 200可达（本条200）；?embed格式抽验200；iframe实际渲染待浏览器环境确认"
+      },
+      "description": "固定两焦点、用定长绳拉紧笔尖拖动描点，逐点描出到两焦点距离之和为定值的曲线，对应椭圆定义与轨迹生成",
+      "interaction": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
+      "steps": [],
+      "see_also": [],
+      "status": "许可核查完成（TB-83·2026-11-22）：非商业免费须署名·大陆可达性待真实环境测·待用户终判接入",
+      "validated": {
+        "date": "2026-11-22",
+        "by": "总台独立全量web_fetch",
+        "result": "PASS-LICENSE-CLEARED",
+        "checks": [
+          "作品页17/17 200",
+          "?embed格式3条抽验200",
+          "iframe实际渲染待浏览器确认",
+          "TB-83作品页17/17 Y·embed 17/17 Y·官方许可条款已核"
+        ]
+      },
+      "_nativeId": "EMB-08",
+      "_note": "可嵌入/无需登录/语言：英（未逐字核）"
+    },
+    {
+      "id": "VIS-EMB-09",
+      "name": "调焦点位置、准线与离心率，e<1得椭圆、e=1得抛物线、",
+      "subject": "数学",
+      "boards": [],
+      "concepts": [
+        "SX-GN-188"
+      ],
+      "type": "GeoGebra官方嵌入模型（iframe）",
+      "source": {
+        "package": "TB-31R",
+        "origin": "GeoGebra",
+        "url": "https://mat.geogebra.org/m/kb5bzsjZ",
+        "credibility": "B"
+      },
+      "asset": {
+        "path": "https://www.geogebra.org/m/kb5bzsjZ?embed",
+        "embedMode": "iframe",
+        "viewBox": null,
+        "verified": "17/17全量web_fetch 200可达（本条200）；?embed格式抽验200；iframe实际渲染待浏览器环境确认"
+      },
+      "description": "调焦点位置、准线与离心率，e<1得椭圆、e=1得抛物线、e>1得双曲线，对应圆锥曲线统一定义与轨迹",
+      "interaction": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
+      "steps": [],
+      "see_also": [],
+      "status": "许可核查完成（TB-83·2026-11-22）：非商业免费须署名·大陆可达性待真实环境测·待用户终判接入",
+      "validated": {
+        "date": "2026-11-22",
+        "by": "总台独立全量web_fetch",
+        "result": "PASS-LICENSE-CLEARED",
+        "checks": [
+          "作品页17/17 200",
+          "?embed格式3条抽验200",
+          "iframe实际渲染待浏览器确认",
+          "TB-83作品页17/17 Y·embed 17/17 Y·官方许可条款已核"
+        ]
+      },
+      "_nativeId": "EMB-09",
+      "_note": "可嵌入/无需登录/语言：英（未逐字核）"
+    },
+    {
+      "id": "VIS-EMB-10",
+      "name": "以“园丁画椭圆”方式演示行星轨道为以太阳为一焦点的椭圆，",
+      "subject": "数学",
+      "boards": [],
+      "concepts": [
+        "SX-GN-197"
+      ],
+      "type": "GeoGebra官方嵌入模型（iframe）",
+      "source": {
+        "package": "TB-31R",
+        "origin": "GeoGebra",
+        "url": "https://geogebra.org/m/TUR5kTkA",
+        "credibility": "B"
+      },
+      "asset": {
+        "path": "https://www.geogebra.org/m/TUR5kTkA?embed",
+        "embedMode": "iframe",
+        "viewBox": null,
+        "verified": "17/17全量web_fetch 200可达（本条200）；?embed格式抽验200；iframe实际渲染待浏览器环境确认"
+      },
+      "description": "以“园丁画椭圆”方式演示行星轨道为以太阳为一焦点的椭圆，对应椭圆轨迹与开普勒第一定律",
+      "interaction": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
+      "steps": [],
+      "see_also": [],
+      "status": "许可核查完成（TB-83·2026-11-22）：非商业免费须署名·大陆可达性待真实环境测·待用户终判接入",
+      "validated": {
+        "date": "2026-11-22",
+        "by": "总台独立全量web_fetch",
+        "result": "PASS-LICENSE-CLEARED",
+        "checks": [
+          "作品页17/17 200",
+          "?embed格式3条抽验200",
+          "iframe实际渲染待浏览器确认",
+          "TB-83作品页17/17 Y·embed 17/17 Y·官方许可条款已核"
+        ]
+      },
+      "_nativeId": "EMB-10",
+      "_note": "可嵌入/无需登录/语言：英（未逐字核）"
+    },
+    {
+      "id": "VIS-EMB-11",
+      "name": "斜面上物体受力分解：重力Fg拆为沿斜面Fgx与垂直Fgy",
+      "subject": "物理",
+      "boards": [],
+      "concepts": [
+        "WL-GN-002",
+        "WL-C-1141"
+      ],
+      "type": "GeoGebra官方嵌入模型（iframe）",
+      "source": {
+        "package": "TB-31R",
+        "origin": "GeoGebra",
+        "url": "https://www.geogebra.org/m/vggfzsq2",
+        "credibility": "A"
+      },
+      "asset": {
+        "path": "https://www.geogebra.org/m/vggfzsq2?embed",
+        "embedMode": "iframe",
+        "viewBox": null,
+        "verified": "17/17全量web_fetch 200可达（本条200）；?embed格式抽验200；iframe实际渲染待浏览器环境确认"
+      },
+      "description": "斜面上物体受力分解：重力Fg拆为沿斜面Fgx与垂直Fgy，Fgy产生支持力N与摩擦力Ff，可改倾角、质量、动摩擦因数，对应受力分析",
+      "interaction": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
+      "steps": [],
+      "see_also": [],
+      "status": "许可核查完成（TB-83·2026-11-22）：非商业免费须署名·大陆可达性待真实环境测·待用户终判接入",
+      "validated": {
+        "date": "2026-11-22",
+        "by": "总台独立全量web_fetch",
+        "result": "PASS-LICENSE-CLEARED",
+        "checks": [
+          "作品页17/17 200",
+          "?embed格式3条抽验200",
+          "iframe实际渲染待浏览器确认",
+          "TB-83作品页17/17 Y·embed 17/17 Y·官方许可条款已核"
+        ]
+      },
+      "_nativeId": "EMB-11",
+      "_note": "可嵌入/无需登录/语言：英"
+    },
+    {
+      "id": "VIS-EMB-12",
+      "name": "逐渐抬高斜面直至最大静摩擦FsMAX与下滑分力Fgx相等",
+      "subject": "物理",
+      "boards": [],
+      "concepts": [
+        "WL-C-1135",
+        "WL-GN-054"
+      ],
+      "type": "GeoGebra官方嵌入模型（iframe）",
+      "source": {
+        "package": "TB-31R",
+        "origin": "GeoGebra",
+        "url": "https://www.geogebra.org/m/LJ5oOuuM",
+        "credibility": "B"
+      },
+      "asset": {
+        "path": "https://www.geogebra.org/m/LJ5oOuuM?embed",
+        "embedMode": "iframe",
+        "viewBox": null,
+        "verified": "17/17全量web_fetch 200可达（本条200）；?embed格式抽验200；iframe实际渲染待浏览器环境确认"
+      },
+      "description": "逐渐抬高斜面直至最大静摩擦FsMAX与下滑分力Fgx相等，标出物体“即将滑动”的临界角，对应临界与摩擦状态分析",
+      "interaction": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
+      "steps": [],
+      "see_also": [],
+      "status": "许可核查完成（TB-83·2026-11-22）：非商业免费须署名·大陆可达性待真实环境测·待用户终判接入",
+      "validated": {
+        "date": "2026-11-22",
+        "by": "总台独立全量web_fetch",
+        "result": "PASS-LICENSE-CLEARED",
+        "checks": [
+          "作品页17/17 200",
+          "?embed格式3条抽验200",
+          "iframe实际渲染待浏览器确认",
+          "TB-83作品页17/17 Y·embed 17/17 Y·官方许可条款已核"
+        ]
+      },
+      "_nativeId": "EMB-12",
+      "_note": "可嵌入/无需登录/语言：英（未逐字核）"
+    },
+    {
+      "id": "VIS-EMB-13",
+      "name": "在斜面物体重心画出重力、支持力、摩擦力矢量，可调比例尺与",
+      "subject": "物理",
+      "boards": [],
+      "concepts": [
+        "WL-C-1142"
+      ],
+      "type": "GeoGebra官方嵌入模型（iframe）",
+      "source": {
+        "package": "TB-31R",
+        "origin": "GeoGebra",
+        "url": "https://geogebra.org/m/myxfH8tW",
+        "credibility": "B"
+      },
+      "asset": {
+        "path": "https://www.geogebra.org/m/myxfH8tW?embed",
+        "embedMode": "iframe",
+        "viewBox": null,
+        "verified": "17/17全量web_fetch 200可达（本条200）；?embed格式抽验200；iframe实际渲染待浏览器环境确认"
+      },
+      "description": "在斜面物体重心画出重力、支持力、摩擦力矢量，可调比例尺与倾角，并说明力只随倾角变化、不随位置变化，对应受力图绘制",
+      "interaction": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
+      "steps": [],
+      "see_also": [],
+      "status": "许可核查完成（TB-83·2026-11-22）：非商业免费须署名·大陆可达性待真实环境测·待用户终判接入",
+      "validated": {
+        "date": "2026-11-22",
+        "by": "总台独立全量web_fetch",
+        "result": "PASS-LICENSE-CLEARED",
+        "checks": [
+          "作品页17/17 200",
+          "?embed格式3条抽验200",
+          "iframe实际渲染待浏览器确认",
+          "TB-83作品页17/17 Y·embed 17/17 Y·官方许可条款已核"
+        ]
+      },
+      "_nativeId": "EMB-13",
+      "_note": "可嵌入/无需登录/语言：英（未逐字核）"
+    },
+    {
+      "id": "VIS-EMB-14",
+      "name": "中文作品分讲滑动摩擦与静摩擦方向判定，用“假设接触面光滑",
+      "subject": "物理",
+      "boards": [],
+      "concepts": [
+        "WL-GN-056",
+        "WL-GN-054"
+      ],
+      "type": "GeoGebra官方嵌入模型（iframe）",
+      "source": {
+        "package": "TB-31R",
+        "origin": "GeoGebra",
+        "url": "https://www.geogebra.org/m/ujbsu4zr",
+        "credibility": "B"
+      },
+      "asset": {
+        "path": "https://www.geogebra.org/m/ujbsu4zr?embed",
+        "embedMode": "iframe",
+        "viewBox": null,
+        "verified": "17/17全量web_fetch 200可达（本条200）；?embed格式抽验200；iframe实际渲染待浏览器环境确认"
+      },
+      "description": "中文作品分讲滑动摩擦与静摩擦方向判定，用“假设接触面光滑”假设法推出相对运动趋势，并配原木支撑例题，对应摩擦力方向分析",
+      "interaction": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
+      "steps": [],
+      "see_also": [],
+      "status": "许可核查完成（TB-83·2026-11-22）：非商业免费须署名·大陆可达性待真实环境测·待用户终判接入",
+      "validated": {
+        "date": "2026-11-22",
+        "by": "总台独立全量web_fetch",
+        "result": "PASS-LICENSE-CLEARED",
+        "checks": [
+          "作品页17/17 200",
+          "?embed格式3条抽验200",
+          "iframe实际渲染待浏览器确认",
+          "TB-83作品页17/17 Y·embed 17/17 Y·官方许可条款已核"
+        ]
+      },
+      "_nativeId": "EMB-14",
+      "_note": "可嵌入/无需登录/语言：中（未逐字核）"
+    },
+    {
+      "id": "VIS-EMB-15",
+      "name": "含三档开关的直流电路模拟，切换两电阻串联/并联状态并计算",
+      "subject": "物理",
+      "boards": [],
+      "concepts": [
+        "WL-GN-137",
+        "WL-GN-138"
+      ],
+      "type": "GeoGebra官方嵌入模型（iframe）",
+      "source": {
+        "package": "TB-31R",
+        "origin": "GeoGebra",
+        "url": "https://www.geogebra.org/m/jkckp9pr",
+        "credibility": "B"
+      },
+      "asset": {
+        "path": "https://www.geogebra.org/m/jkckp9pr?embed",
+        "embedMode": "iframe",
+        "viewBox": null,
+        "verified": "17/17全量web_fetch 200可达（本条200）；?embed格式抽验200；iframe实际渲染待浏览器环境确认"
+      },
+      "description": "含三档开关的直流电路模拟，切换两电阻串联/并联状态并计算电压与电流，对应串并联与欧姆定律",
+      "interaction": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
+      "steps": [],
+      "see_also": [],
+      "status": "许可核查完成（TB-83·2026-11-22）：非商业免费须署名·大陆可达性待真实环境测·待用户终判接入",
+      "validated": {
+        "date": "2026-11-22",
+        "by": "总台独立全量web_fetch",
+        "result": "PASS-LICENSE-CLEARED",
+        "checks": [
+          "作品页17/17 200",
+          "?embed格式3条抽验200",
+          "iframe实际渲染待浏览器确认",
+          "TB-83作品页17/17 Y·embed 17/17 Y·官方许可条款已核"
+        ]
+      },
+      "_nativeId": "EMB-15",
+      "_note": "可嵌入/无需登录/语言：英（未逐字核）"
+    },
+    {
+      "id": "VIS-EMB-16",
+      "name": "用1至5个等值电阻逐次串联/并联接线，测电流并按R=V/",
+      "subject": "物理",
+      "boards": [],
+      "concepts": [
+        "WL-GN-137",
+        "WL-GN-138"
+      ],
+      "type": "GeoGebra官方嵌入模型（iframe）",
+      "source": {
+        "package": "TB-31R",
+        "origin": "GeoGebra",
+        "url": "https://www.geogebra.org/m/jx3upqzd",
+        "credibility": "B"
+      },
+      "asset": {
+        "path": "https://www.geogebra.org/m/jx3upqzd?embed",
+        "embedMode": "iframe",
+        "viewBox": null,
+        "verified": "17/17全量web_fetch 200可达（本条200）；?embed格式抽验200；iframe实际渲染待浏览器环境确认"
+      },
+      "description": "用1至5个等值电阻逐次串联/并联接线，测电流并按R=V/I求等效电阻，对应串并联等效电阻实验",
+      "interaction": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
+      "steps": [],
+      "see_also": [],
+      "status": "许可核查完成（TB-83·2026-11-22）：非商业免费须署名·大陆可达性待真实环境测·待用户终判接入",
+      "validated": {
+        "date": "2026-11-22",
+        "by": "总台独立全量web_fetch",
+        "result": "PASS-LICENSE-CLEARED",
+        "checks": [
+          "作品页17/17 200",
+          "?embed格式3条抽验200",
+          "iframe实际渲染待浏览器确认",
+          "TB-83作品页17/17 Y·embed 17/17 Y·官方许可条款已核"
+        ]
+      },
+      "_nativeId": "EMB-16",
+      "_note": "可嵌入/无需登录/语言：英（未逐字核）"
+    },
+    {
+      "id": "VIS-EMB-17",
+      "name": "滑条改变电源电压与串联电阻大小，用蓝红色条表示电势差分布",
+      "subject": "物理",
+      "boards": [],
+      "concepts": [
+        "WL-GN-107"
+      ],
+      "type": "GeoGebra官方嵌入模型（iframe）",
+      "source": {
+        "package": "TB-31R",
+        "origin": "GeoGebra",
+        "url": "https://www.geogebra.org/m/xykzg5ue",
+        "credibility": "B"
+      },
+      "asset": {
+        "path": "https://www.geogebra.org/m/xykzg5ue?embed",
+        "embedMode": "iframe",
+        "viewBox": null,
+        "verified": "17/17全量web_fetch 200可达（本条200）；?embed格式抽验200；iframe实际渲染待浏览器环境确认"
+      },
+      "description": "滑条改变电源电压与串联电阻大小，用蓝红色条表示电势差分布，对应电压是电势差与串联分压",
+      "interaction": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
+      "steps": [],
+      "see_also": [],
+      "status": "许可核查完成（TB-83·2026-11-22）：非商业免费须署名·大陆可达性待真实环境测·待用户终判接入",
+      "validated": {
+        "date": "2026-11-22",
+        "by": "总台独立全量web_fetch",
+        "result": "PASS-LICENSE-CLEARED",
+        "checks": [
+          "作品页17/17 200",
+          "?embed格式3条抽验200",
+          "iframe实际渲染待浏览器确认",
+          "TB-83作品页17/17 Y·embed 17/17 Y·官方许可条款已核"
+        ]
+      },
+      "_nativeId": "EMB-17",
+      "_note": "可嵌入/无需登录/语言：英（未逐字核）"
+    }
+  ],
+  "licenseCleared": {
+    "date": "2026-11-22",
+    "source": "TB-83",
+    "terms": "非商业免费·须署名GeoGebra®+作者及作品链接·商业用途须单独签约",
+    "url": "https://www.geogebra.org/license",
+    "caveat": "中国大陆可达性本环境无法判定·iframe代码17件未逐条复制(分享入口受阻)·真实学生浏览器渲染待实测"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "id": "TB-英030",
+  "name": "十六时态对照表",
+  "sub": "英语",
+  "board": "YY-B08",
+  "grade": "全册",
+  "kind": "对照",
+  "cols": [
+    "时态",
+    "构成",
+    "用法",
+    "时间标志词",
+    "常见错误",
+    "例句"
+  ],
+  "rows": [
+    [
+      "一般现在时",
+      "动词原形；第三人称单数加 -s/-es（如 works、watches）；be 动词用 am/is/are",
+      "表经常性习惯动作、客观真理与现阶段状态",
+      "always、usually、every day、once a week",
+      "第三人称单数漏加 s，或将客观真理误用过去时",
+      "Water boils at 100 degrees Celsius."
+    ],
+    [
+      "一般过去时",
+      "动词过去式；be 动词用 was/were",
+      "表过去某一时间发生并已结束的动作或存在的状态",
+      "yesterday、last week、in 2019、ago",
+      "与现在完成时混用，出现明确过去时间却用 have done",
+      "He visited the museum last Friday."
+    ],
+    [
+      "一般将来时",
+      "will do；或用 be going to do 表计划与迹象",
+      "表将来发生的动作、预测或将来的意愿",
+      "tomorrow、next month、in the future、soon",
+      "will 与 be going to 的选择失当，已有明显迹象时仍用 will",
+      "The train will arrive at six tomorrow morning."
+    ],
+    [
+      "一般过去将来时",
+      "would do；或用 was/were going to do",
+      "以过去某时为起点看将来，多用于宾语从句与间接引语",
+      "the next day、the following week、soon after",
+      "主句为过去时态时仍用 will，造成时态呼应错误",
+      "She said she would come back the next day."
+    ],
+    [
+      "现在进行时",
+      "am/is/are doing",
+      "表此刻正在进行、现阶段持续或按计划即将发生的动作",
+      "now、at the moment、look、listen",
+      "状态动词误用进行时，如 I am knowing the answer",
+      "They are preparing for the final exam now."
+    ],
+    [
+      "过去进行时",
+      "was/were doing",
+      "表过去某一时刻或某一时段正在进行的动作，常作背景描写",
+      "at that time、at eight last night、when 引导的从句",
+      "与一般过去时混淆，忽略正在进行的持续性含义",
+      "I was reading when the phone rang."
+    ],
+    [
+      "将来进行时",
+      "will be doing",
+      "表将来某一时刻正在进行的动作，语气客观不带意愿",
+      "this time tomorrow、at nine next Monday",
+      "与一般将来时混用，体现不出正在进行的画面感",
+      "This time tomorrow I will be flying to Shanghai."
+    ],
+    [
+      "过去将来进行时",
+      "would be doing",
+      "以过去某时为起点，表将来某一时刻正在进行的动作",
+      "the next morning、at that moment in the future",
+      "时间基点设在过去时仍误用将来进行时，忽略参照点在过去的将来",
+      "He told me he would be working at ten the next morning."
+    ],
+    [
+      "现在完成时",
+      "have/has done",
+      "表过去动作对现在造成的影响，或从过去持续到现在的动作",
+      "already、yet、since、for three years、so far",
+      "与明确过去时间状语连用，如 yesterday 加 have done",
+      "I have finished the report, so we can discuss it now."
+    ],
+    [
+      "过去完成时",
+      "had done",
+      "表在过去某时或某动作之前已完成的动作，即过去的过去",
+      "by the end of last term、before he came、by then",
+      "缺少过去参照点而滥用，导致与现在完成时混淆",
+      "The film had started when we arrived at the cinema."
+    ],
+    [
+      "将来完成时",
+      "will have done",
+      "表到将来某一时间为止已完成的动作",
+      "by the end of next month、by then、by 2030",
+      "把 by 加将来时间误判为一般将来时",
+      "By the end of this term we will have learned 3000 words."
+    ],
+    [
+      "过去将来完成时",
+      "would have done",
+      "以过去某时为起点，表到将来某一时间为止已完成的动作",
+      "by the end of that year、by the following month",
+      "与过去完成时混用，忽略时间基点在过去的将来",
+      "He said he would have finished the project by May."
+    ],
+    [
+      "现在完成进行时",
+      "have/has been doing",
+      "表从过去开始、持续到现在并仍将继续的动作，强调过程与持续性",
+      "for two hours、since morning、all day",
+      "与现在完成时混用，弱化不了动作仍在继续这一含义",
+      "She has been studying English for six years."
+    ],
+    [
+      "过去完成进行时",
+      "had been doing",
+      "表从过去更早开始、持续到过去某时并可能继续的动作",
+      "before he left、for hours by then",
+      "与过去完成时混用，表达不出持续过程",
+      "They had been waiting for two hours when the bus finally came."
+    ],
+    [
+      "将来完成进行时",
+      "will have been doing",
+      "表到将来某时为止已持续一段时间的动作，强调持续长度",
+      "by next June、for ten years by then",
+      "与将来完成时混用，忽视动作的持续性与未完成性",
+      "By next month he will have been teaching here for twenty years."
+    ],
+    [
+      "过去将来完成进行时",
+      "would have been doing",
+      "以过去某时为起点，表到将来某时为止已持续的动作",
+      "by the end of that year、for years by then",
+      "属高阶时态，考频极低，但易与过去将来完成时混用",
+      "He said that by June he would have been working there for a decade."
+    ]
+  ],
+  "src": [
+    {
+      "type": "textbook",
+      "title": "人教版 普通高中教科书·英语 必修第一册至选择性必修第四册（时态体系）",
+      "book": "人教版 英语 必修第一册",
+      "page": "必修第一册 Unit 1（一般现在时与现在进行时）、必修第二册 Unit 3（现在完成时）、选择性必修第三册（完成进行时体系）"
+    }
+  ],
+  "_note": "16 时态按时间基点（现在/过去/将来/过去将来）× 状态（一般/进行/完成/完成进行）四乘四铺满，便于系统记忆"
+}

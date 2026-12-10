@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" font-size="13" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+<rect width="560" height="400" fill="#ffffff"/>
+<text x="280" y="22" font-size="14" fill="#2b2b2b" font-weight="bold">机械能守恒 · 单摆 Ek+Ep 不变</text>
+<line x1="280" y1="80" x2="152.172" y2="259.053" stroke="#2b2b2b" stroke-width="1.6" />
+<circle cx="152.172" cy="259.053" r="15" fill="#dbe7f3" stroke="#3b6ea5" stroke-width="2" />
+<line x1="152.172" y1="241.053" x2="152.172" y2="215.053" stroke="#b0553f" stroke-width="1.8" />
+<polygon points="152.172,215.053 155.027,221.445 149.318,221.445" fill="#b0553f"/>
+<text x="144.172" y="211.053" fill="#b0553f" font-size="11" text-anchor="end">v=0·Ep最大</text>
+<line x1="280" y1="80" x2="280" y2="300" stroke="#2b2b2b" stroke-width="1.6" />
+<circle cx="280" cy="300" r="15" fill="#dbe7f3" stroke="#3b6ea5" stroke-width="2" />
+<line x1="280" y1="282" x2="280" y2="236" stroke="#2f8f6b" stroke-width="2" />
+<polygon points="280,236 282.854,242.392 277.146,242.392" fill="#2f8f6b"/>
+<text x="288" y="240" fill="#2f8f6b" font-size="11" text-anchor="start">v最大·Ek最大 Ep最小</text>
+<line x1="280" y1="80" x2="407.828" y2="259.053" stroke="#2b2b2b" stroke-width="1.6" />
+<circle cx="407.828" cy="259.053" r="15" fill="#dbe7f3" stroke="#3b6ea5" stroke-width="2" />
+<line x1="407.828" y1="241.053" x2="407.828" y2="215.053" stroke="#b0553f" stroke-width="1.8" />
+<polygon points="407.828,215.053 410.682,221.445 404.973,221.445" fill="#b0553f"/>
+<text x="415.828" y="211.053" fill="#b0553f" font-size="11" text-anchor="start">v=0·Ep最大</text>
+<line x1="190" y1="80" x2="370" y2="80" stroke="#e2ddd3" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="280" y="368" fill="#2b2b2b" font-size="13" text-anchor="middle">只有重力做功 → Ek 与 Ep 相互转化、总量不变</text>
+<text x="556" y="392" font-size="10" fill="#9a9a9a" text-anchor="end">VF-01 自绘素材 · #22 · 浏览器直接打开·可缩放</text>
+</svg>

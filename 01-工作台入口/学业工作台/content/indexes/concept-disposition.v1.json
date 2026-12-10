@@ -1,0 +1,564 @@
+{
+  "schemaVersion": "concept-disposition/v1",
+  "generatedAt": "2026-12-08",
+  "source": {
+    "concept": "子台数据/concept.json",
+    "cardIndex": "content/knowledge/card-index.json",
+    "method": "只读分拣，不改底表；所有处置可回滚"
+  },
+  "totals": {
+    "conceptRecords": 1913,
+    "cardIndexRecords": 1901,
+    "uniqueIds": 1956,
+    "overlap": 1858,
+    "conceptOnly": 55,
+    "indexOnly": 43,
+    "netDifference": 12,
+    "realDivergence": 98,
+    "conceptOnlyTitleInIndex": 2,
+    "indexOnlyTitleInConcept": 0,
+    "bodyOnlyDispositions": {
+      "core": 31,
+      "repair": 12
+    }
+  },
+  "dispositions": {
+    "core": 989,
+    "triage": 101,
+    "repair": 22,
+    "outline": 532,
+    "move": 121,
+    "fragment": 191
+  },
+  "targets": {
+    "concept-core": 989,
+    "concept-triage": 101,
+    "concept-repair": 22,
+    "concept-outline": 532,
+    "method": 86,
+    "writing": 25,
+    "grammar": 10,
+    "concept-fragment": 191
+  },
+  "languageRoutes": {
+    "method": 86,
+    "writing": 25,
+    "grammar": 10
+  },
+  "repairCandidates": [
+    {
+      "id": "HX-GN-161",
+      "oldTitle": "基因",
+      "newTitle": "基因"
+    },
+    {
+      "id": "HX-GN-172",
+      "oldTitle": "高能磷酸键",
+      "newTitle": "高能磷酸键"
+    },
+    {
+      "id": "SW-GN-050",
+      "oldTitle": "细胞在氧的参与下",
+      "newTitle": "有氧呼吸"
+    },
+    {
+      "id": "SW-GN-227",
+      "oldTitle": "人们利用微生物",
+      "newTitle": "发酵"
+    },
+    {
+      "id": "WL-GN-045",
+      "oldTitle": "物体在时刻",
+      "newTitle": "瞬时速度"
+    },
+    {
+      "id": "WL-GN-278",
+      "oldTitle": "它的临界体积",
+      "newTitle": "临界体积"
+    },
+    {
+      "id": "WL-GN-289",
+      "oldTitle": "必然事件",
+      "newTitle": "必然事件"
+    },
+    {
+      "id": "WL-GN-348",
+      "oldTitle": "随机事件",
+      "newTitle": "随机事件"
+    },
+    {
+      "id": "WL-GN-365",
+      "oldTitle": "它的周期",
+      "newTitle": "周期"
+    },
+    {
+      "id": "WL-GN-366",
+      "oldTitle": "它的频率",
+      "newTitle": "频率"
+    },
+    {
+      "id": "HX-GN-232",
+      "oldTitle": "化学反应限度",
+      "newTitle": "",
+      "note": "总台独有，教学主题卡待补单句定义"
+    },
+    {
+      "id": "HX-GN-237",
+      "oldTitle": "乙炔",
+      "newTitle": "",
+      "note": "总台独有，教学主题卡待补单句定义"
+    },
+    {
+      "id": "HX-GN-238",
+      "oldTitle": "乙醛",
+      "newTitle": "",
+      "note": "总台独有，教学主题卡待补单句定义"
+    },
+    {
+      "id": "HX-GN-239",
+      "oldTitle": "葡萄糖",
+      "newTitle": "",
+      "note": "总台独有，教学主题卡待补单句定义"
+    },
+    {
+      "id": "HX-GN-240",
+      "oldTitle": "淀粉",
+      "newTitle": "",
+      "note": "总台独有，教学主题卡待补单句定义"
+    },
+    {
+      "id": "HX-GN-241",
+      "oldTitle": "催化剂",
+      "newTitle": "",
+      "note": "总台独有，教学主题卡待补单句定义"
+    },
+    {
+      "id": "HX-GN-242",
+      "oldTitle": "金属性",
+      "newTitle": "",
+      "note": "总台独有，教学主题卡待补单句定义"
+    },
+    {
+      "id": "HX-GN-243",
+      "oldTitle": "极性分子",
+      "newTitle": "",
+      "note": "总台独有，教学主题卡待补单句定义"
+    },
+    {
+      "id": "WL-GN-417",
+      "oldTitle": "气体实验定律",
+      "newTitle": "",
+      "note": "总台独有，教学主题卡待补单句定义"
+    },
+    {
+      "id": "SW-GN-322",
+      "oldTitle": "神经调节",
+      "newTitle": "",
+      "note": "总台独有，教学主题卡待补单句定义"
+    },
+    {
+      "id": "SW-GN-323",
+      "oldTitle": "孟德尔遗传规律",
+      "newTitle": "",
+      "note": "总台独有，教学主题卡待补单句定义"
+    },
+    {
+      "id": "SW-GN-324",
+      "oldTitle": "遗传信息",
+      "newTitle": "",
+      "note": "总台独有，教学主题卡待补单句定义"
+    }
+  ],
+  "nonconBreakdown": {
+    "total": 111,
+    "byKind": {
+      "FRAG": 91,
+      "OK": 17,
+      "LONG": 3
+    },
+    "byLayer": {
+      "def": 102,
+      "frag": 9
+    },
+    "specialBoard": 22
+  },
+  "samples": {
+    "core": [
+      {
+        "id": "HX-GN-001",
+        "title": "分散系",
+        "subject": "化学",
+        "board": "无机化学",
+        "layer": "def",
+        "kind": "OK",
+        "disposition": "core",
+        "target": "concept-core"
+      },
+      {
+        "id": "HX-GN-002",
+        "title": "氧化还原反应",
+        "subject": "化学",
+        "board": "无机化学",
+        "layer": "def",
+        "kind": "OK",
+        "disposition": "core",
+        "target": "concept-core"
+      },
+      {
+        "id": "HX-GN-003",
+        "title": "电解质",
+        "subject": "化学",
+        "board": "无机化学",
+        "layer": "def",
+        "kind": "OK",
+        "disposition": "core",
+        "target": "concept-core"
+      },
+      {
+        "id": "HX-GN-004",
+        "title": "离子反应",
+        "subject": "化学",
+        "board": "无机化学",
+        "layer": "def",
+        "kind": "OK",
+        "disposition": "core",
+        "target": "concept-core"
+      },
+      {
+        "id": "HX-GN-005",
+        "title": "离子方程式",
+        "subject": "化学",
+        "board": "无机化学",
+        "layer": "def",
+        "kind": "OK",
+        "disposition": "core",
+        "target": "concept-core"
+      },
+      {
+        "id": "HX-GN-006",
+        "title": "标准状况",
+        "subject": "化学",
+        "board": "无机化学",
+        "layer": "def",
+        "kind": "OK",
+        "disposition": "core",
+        "target": "concept-core"
+      }
+    ],
+    "outline": [
+      {
+        "id": "HX-C-0740",
+        "title": "氧化物分类",
+        "subject": "化学",
+        "board": "无机化学",
+        "layer": "trunk",
+        "kind": "主干概念",
+        "disposition": "outline",
+        "target": "concept-outline"
+      },
+      {
+        "id": "HX-C-0741",
+        "title": "氧化物通性",
+        "subject": "化学",
+        "board": "无机化学",
+        "layer": "trunk",
+        "kind": "主干概念",
+        "disposition": "outline",
+        "target": "concept-outline"
+      },
+      {
+        "id": "HX-C-0742",
+        "title": "分散质与分散剂",
+        "subject": "化学",
+        "board": "无机化学",
+        "layer": "trunk",
+        "kind": "主干概念",
+        "disposition": "outline",
+        "target": "concept-outline"
+      },
+      {
+        "id": "HX-C-0743",
+        "title": "丁达尔现象",
+        "subject": "化学",
+        "board": "无机化学",
+        "layer": "trunk",
+        "kind": "主干概念",
+        "disposition": "outline",
+        "target": "concept-outline"
+      },
+      {
+        "id": "HX-C-0744",
+        "title": "强弱电解质",
+        "subject": "化学",
+        "board": "无机化学",
+        "layer": "trunk",
+        "kind": "主干概念",
+        "disposition": "outline",
+        "target": "concept-outline"
+      },
+      {
+        "id": "HX-C-0745",
+        "title": "离子方程式书写",
+        "subject": "化学",
+        "board": "无机化学",
+        "layer": "trunk",
+        "kind": "主干概念",
+        "disposition": "outline",
+        "target": "concept-outline"
+      }
+    ],
+    "fragment": [
+      {
+        "id": "HX-GN-008",
+        "title": "血糖",
+        "subject": "化学",
+        "board": "生物有机与高分子",
+        "layer": "frag",
+        "kind": "OK",
+        "disposition": "fragment",
+        "target": "concept-fragment"
+      },
+      {
+        "id": "HX-GN-014",
+        "title": "卤素",
+        "subject": "化学",
+        "board": "结构化学",
+        "layer": "frag",
+        "kind": "OK",
+        "disposition": "fragment",
+        "target": "concept-fragment"
+      },
+      {
+        "id": "HX-GN-039",
+        "title": "王水",
+        "subject": "化学",
+        "board": "无机化学",
+        "layer": "frag",
+        "kind": "OK",
+        "disposition": "fragment",
+        "target": "concept-fragment"
+      },
+      {
+        "id": "HX-GN-051",
+        "title": "体系",
+        "subject": "化学",
+        "board": "物理化学",
+        "layer": "frag",
+        "kind": "OK",
+        "disposition": "fragment",
+        "target": "concept-fragment"
+      },
+      {
+        "id": "HX-GN-069",
+        "title": "化学平衡状态",
+        "subject": "化学",
+        "board": "物理化学",
+        "layer": "frag",
+        "kind": "OK",
+        "disposition": "fragment",
+        "target": "concept-fragment"
+      },
+      {
+        "id": "HX-GN-085",
+        "title": "系统",
+        "subject": "化学",
+        "board": "电化学",
+        "layer": "frag",
+        "kind": "OK",
+        "disposition": "fragment",
+        "target": "concept-fragment"
+      }
+    ],
+    "triage": [
+      {
+        "id": "HX-GN-036",
+        "title": "实验者在实施化学实验之前",
+        "subject": "化学",
+        "board": "实验与方法",
+        "layer": "def",
+        "kind": "FRAG",
+        "disposition": "triage",
+        "target": "concept-triage"
+      },
+      {
+        "id": "HX-GN-043",
+        "title": "将煤隔绝空气加强热使之分",
+        "subject": "化学",
+        "board": "无机化学",
+        "layer": "def",
+        "kind": "FRAG",
+        "disposition": "triage",
+        "target": "concept-triage"
+      },
+      {
+        "id": "HX-GN-044",
+        "title": "由于人类不合理地开发和利",
+        "subject": "化学",
+        "board": "无机化学",
+        "layer": "def",
+        "kind": "FRAG",
+        "disposition": "triage",
+        "target": "concept-triage"
+      },
+      {
+        "id": "HX-GN-048",
+        "title": "已被转化的反应物的物质",
+        "subject": "化学",
+        "board": "无机化学",
+        "layer": "def",
+        "kind": "FRAG",
+        "disposition": "triage",
+        "target": "concept-triage"
+      },
+      {
+        "id": "HX-GN-053",
+        "title": "因温度不同而在体系与环境",
+        "subject": "化学",
+        "board": "物理化学",
+        "layer": "def",
+        "kind": "FRAG",
+        "disposition": "triage",
+        "target": "concept-triage"
+      },
+      {
+        "id": "HX-GN-055",
+        "title": "依特定的化学反应及其计量",
+        "subject": "化学",
+        "board": "无机化学",
+        "layer": "def",
+        "kind": "FRAG",
+        "disposition": "triage",
+        "target": "concept-triage"
+      }
+    ],
+    "move": [
+      {
+        "id": "YW-B01-01",
+        "title": "论点与论据的辨识",
+        "subject": "语文",
+        "board": "信息类文本阅读",
+        "layer": "lang",
+        "kind": "语文条目",
+        "disposition": "move",
+        "target": "method"
+      },
+      {
+        "id": "YW-B01-02",
+        "title": "论证方法",
+        "subject": "语文",
+        "board": "信息类文本阅读",
+        "layer": "lang",
+        "kind": "语文条目",
+        "disposition": "move",
+        "target": "method"
+      },
+      {
+        "id": "YW-B01-03",
+        "title": "筛选整合信息",
+        "subject": "语文",
+        "board": "信息类文本阅读",
+        "layer": "lang",
+        "kind": "语文条目",
+        "disposition": "move",
+        "target": "method"
+      },
+      {
+        "id": "YW-B01-04",
+        "title": "观点与材料的关系判断",
+        "subject": "语文",
+        "board": "信息类文本阅读",
+        "layer": "lang",
+        "kind": "语文条目",
+        "disposition": "move",
+        "target": "method"
+      },
+      {
+        "id": "YW-B01-05",
+        "title": "情境化概括与转述",
+        "subject": "语文",
+        "board": "信息类文本阅读",
+        "layer": "lang",
+        "kind": "语文条目",
+        "disposition": "move",
+        "target": "method"
+      },
+      {
+        "id": "YW-B02-01",
+        "title": "修辞手法及效果",
+        "subject": "语文",
+        "board": "文学类文本阅读",
+        "layer": "lang",
+        "kind": "语文条目",
+        "disposition": "move",
+        "target": "method"
+      }
+    ],
+    "repair": [
+      {
+        "id": "HX-GN-161",
+        "title": "基因",
+        "subject": "化学",
+        "board": "★非概念·视图层清除",
+        "layer": "def",
+        "kind": "OK",
+        "disposition": "repair",
+        "target": "concept-repair"
+      },
+      {
+        "id": "HX-GN-172",
+        "title": "高能磷酸键",
+        "subject": "化学",
+        "board": "★非概念·视图层清除",
+        "layer": "def",
+        "kind": "OK",
+        "disposition": "repair",
+        "target": "concept-repair"
+      },
+      {
+        "id": "SW-GN-050",
+        "title": "细胞在氧的参与下",
+        "subject": "生物",
+        "board": "★非概念·视图层清除",
+        "layer": "def",
+        "kind": "OK",
+        "disposition": "repair",
+        "target": "concept-repair"
+      },
+      {
+        "id": "SW-GN-227",
+        "title": "人们利用微生物",
+        "subject": "生物",
+        "board": "★非概念·视图层清除",
+        "layer": "def",
+        "kind": "OK",
+        "disposition": "repair",
+        "target": "concept-repair"
+      },
+      {
+        "id": "WL-GN-045",
+        "title": "物体在时刻",
+        "subject": "物理",
+        "board": "★非概念·视图层清除",
+        "layer": "def",
+        "kind": "OK",
+        "disposition": "repair",
+        "target": "concept-repair"
+      },
+      {
+        "id": "WL-GN-278",
+        "title": "它的临界体积",
+        "subject": "物理",
+        "board": "★非概念·视图层清除",
+        "layer": "def",
+        "kind": "OK",
+        "disposition": "repair",
+        "target": "concept-repair"
+      }
+    ]
+  },
+  "qualityGate": {
+    "rule": "core + repair + outline + fragment + triage + move = uniqueIds",
+    "sum": 1956,
+    "pass": true
+  }
+}

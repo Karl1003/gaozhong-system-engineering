@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "exam-chain/v1",
+  "title": "应试链对象：技能、路径、出题思路",
+  "oneOf": [
+    { "$ref": "#/$defs/skill" },
+    { "$ref": "#/$defs/path" },
+    { "$ref": "#/$defs/intent" }
+  ],
+  "$defs": {
+    "subject": {
+      "type": "string",
+      "enum": ["YW", "SX", "YY", "WL", "HX", "SW"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["example", "stub", "drafted", "verified", "deprecated"]
+    },
+    "skill": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "kind",
+        "skillId",
+        "title",
+        "subject",
+        "skillType",
+        "preconditions",
+        "goal",
+        "steps",
+        "failureModes",
+        "examples",
+        "source",
+        "status",
+        "version"
+      ],
+      "properties": {
+        "schemaVersion": { "const": "exam-chain/v1" },
+        "kind": { "const": "skill" },
+        "skillId": {
+          "type": "string",
+          "pattern": "^K-SK-(YW|SX|YY|WL|HX|SW)-\\d{4}$"
+        },
+        "title": { "type": "string", "minLength": 2 },
+        "subject": { "$ref": "#/$defs/subject" },
+        "skillType": { "type": "string", "enum": ["thinking", "method"] },
+        "boardRefs": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^(YW|SX|YY|WL|HX|SW)-B\\d{2}$" }
+        },
+        "preconditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 4 }
+        },
+        "goal": { "type": "string", "minLength": 4 },
+        "steps": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "string", "minLength": 2 }
+        },
+        "failureModes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 2 }
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["questionId", "note"],
+            "properties": {
+              "questionId": { "type": "string", "minLength": 6 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "relatedPaths": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^K-PATH-(YW|SX|YY|WL|HX|SW)-\\d{4}$" }
+        },
+        "source": { "type": "string", "minLength": 4 },
+        "status": { "$ref": "#/$defs/status" },
+        "version": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "pathStep": {
+      "type": "object",
+      "required": ["order", "skillRef", "input", "output"],
+      "properties": {
+        "order": { "type": "integer", "minimum": 1 },
+        "skillRef": {
+          "type": "string",
+          "pattern": "^K-SK-(YW|SX|YY|WL|HX|SW)-\\d{4}$"
+        },
+        "input": { "type": "string" },
+        "output": { "type": "string" },
+        "branch": { "type": "string" }
+      }
+    },
+    "path": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "kind",
+        "pathId",
+        "title",
+        "subject",
+        "questionType",
+        "skills",
+        "status",
+        "version"
+      ],
+      "properties": {
+        "schemaVersion": { "const": "exam-chain/v1" },
+        "kind": { "const": "path" },
+        "pathId": {
+          "type": "string",
+          "pattern": "^K-PATH-(YW|SX|YY|WL|HX|SW)-\\d{4}$"
+        },
+        "title": { "type": "string", "minLength": 2 },
+        "subject": { "$ref": "#/$defs/subject" },
+        "questionType": { "type": "string", "minLength": 2 },
+        "boardRefs": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^(YW|SX|YY|WL|HX|SW)-B\\d{2}$" }
+        },
+        "skills": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/pathStep" }
+        },
+        "status": { "$ref": "#/$defs/status" },
+        "version": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "intent": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "kind",
+        "intentId",
+        "questionId",
+        "testedSkills",
+        "traps",
+        "difficulty",
+        "status",
+        "version"
+      ],
+      "properties": {
+        "schemaVersion": { "const": "exam-chain/v1" },
+        "kind": { "const": "intent" },
+        "intentId": { "type": "string", "pattern": "^X-INTENT-[A-Z0-9-]+$" },
+        "questionId": { "type": "string", "minLength": 6 },
+        "testedSkills": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^K-SK-(YW|SX|YY|WL|HX|SW)-\\d{4}$"
+          }
+        },
+        "traps": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 4 }
+        },
+        "difficulty": { "type": "string", "enum": ["易", "中", "难"] },
+        "dim": { "type": "string" },
+        "variantOf": { "type": ["string", "null"] },
+        "note": { "type": "string" },
+        "status": { "$ref": "#/$defs/status" },
+        "version": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

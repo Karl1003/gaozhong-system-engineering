@@ -1,0 +1,493 @@
+/* ============================================================
+   styles/modules/methods.css — M8 CSS 按模块拆分（候选 / D1 线别）
+   任务：08-M8-css-split   来源：INPUT/app-inline.css
+   每条规则前的 src 注释 = 原文件来源行；声明体一字未改。
+   作用域：所有选择器已加 [data-wb-module="methods"] 前缀。
+   约束：未改 token 值 / 未改 10 基底 / 未改色相·明度·圆角·字号 /
+         未塞入全局导航、弹层、设置、响应式。
+   状态：初稿/补丁，不是最终交付；主助手合并时请对照 拆分清单.md
+         移除全局 app-inline.css 中对应来源行，避免重复声明。
+   归属依据：选择器命名（高=类名含模块词根，中=语义推断，需 DOM 复核）。
+   ============================================================ */
+
+/* src: app-inline.css L144-144 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day{position:relative;overflow:hidden}
+
+/* src: app-inline.css L145-145 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .big{font-family:var(--display);font-size:30px;letter-spacing:.08em;margin:8px 0 6px}
+
+/* src: app-inline.css L146-146 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .steps{display:grid;gap:5px;margin:11px 0;color:var(--tx2);font-size:12px}
+
+/* src: app-inline.css L147-147 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .steps div{display:flex;gap:8px}
+
+/* src: app-inline.css L148-148 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .steps i{font-style:normal;color:var(--teal);font-family:monospace}
+
+/* src: app-inline.css L149-149 | 置信度:高 */
+[data-wb-module="methods"] .method-card{display:flex;flex-direction:column;gap:8px;min-height:158px}
+
+/* src: app-inline.css L150-150 | 置信度:高 */
+[data-wb-module="methods"] .method-card .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+/* src: app-inline.css L151-151 | 置信度:高 */
+[data-wb-module="methods"] .method-card h3{font-size:16px;font-weight:700;line-height:1.35}
+
+/* src: app-inline.css L152-152 | 置信度:高 */
+[data-wb-module="methods"] .method-card p{color:var(--tx2);font-size:11.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* src: app-inline.css L153-153 | 置信度:高 */
+[data-wb-module="methods"] .method-card .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;color:var(--tx3);font-size:10.5px}
+
+/* src: app-inline.css L184-184 | 置信度:中 */
+[data-wb-module="methods"] .logic-card{border-color:rgba(45,212,191,.36);background:linear-gradient(155deg,rgba(45,212,191,.09),rgba(91,147,255,.045) 55%,transparent)}
+
+/* src: app-inline.css L185-185 | 置信度:中 */
+[data-wb-module="methods"] .logic-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* src: app-inline.css L186-186 | 置信度:中 */
+[data-wb-module="methods"] .logic-head h2{font-family:var(--display);font-size:25px;letter-spacing:.05em;margin:2px 0 4px}
+
+/* src: app-inline.css L187-187 | 置信度:中 */
+[data-wb-module="methods"] .logic-head p{color:var(--tx2);font-size:12px;line-height:1.65;margin:0;max-width:780px}
+
+/* src: app-inline.css L188-188 | 置信度:中 */
+[data-wb-module="methods"] .logic-rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:13px}
+
+/* src: app-inline.css L189-189 | 置信度:中 */
+[data-wb-module="methods"] .logic-step{border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:rgba(255,255,255,.018);min-width:0}
+
+/* src: app-inline.css L190-190 | 置信度:中 */
+[data-wb-module="methods"] .logic-step .lv{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--teal)}
+
+/* src: app-inline.css L191-191 | 置信度:中 */
+[data-wb-module="methods"] .logic-step b{display:block;font-size:12.5px;margin:3px 0 2px;line-height:1.4}
+
+/* src: app-inline.css L192-192 | 置信度:中 */
+[data-wb-module="methods"] .logic-step small{display:block;color:var(--tx3);font-size:10px;line-height:1.45}
+
+/* src: app-inline.css L193-193 | 置信度:中 */
+[data-wb-module="methods"] .logic-step em{display:block;font-style:normal;color:var(--tx2);font-size:10.5px;margin-top:5px;line-height:1.45}
+
+/* src: app-inline.css L194-194 | 置信度:中 */
+[data-wb-module="methods"] .logic-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+
+/* src: app-inline.css L195-195 | 置信度:中 */
+[data-wb-module="methods"] .logic-actions .btn{padding:4px 9px;font-size:11px}
+
+/* src: app-inline.css L196-196 | 置信度:中 */
+[data-wb-module="methods"] .logic-chain{border:1px solid var(--line);border-radius:12px;margin-top:12px;padding:0 11px;background:rgba(255,255,255,.018)}
+
+/* src: app-inline.css L197-197 | 置信度:中 */
+[data-wb-module="methods"] .logic-chain>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:9px 0;color:var(--tx);user-select:none}
+
+/* src: app-inline.css L198-198 | 置信度:中 */
+[data-wb-module="methods"] .logic-chain>summary::-webkit-details-marker{display:none}
+
+/* src: app-inline.css L199-199 | 置信度:中 */
+[data-wb-module="methods"] .logic-chain>summary:before{content:'＋';color:var(--teal);font-family:var(--mono);font-size:12px;width:12px}
+
+/* src: app-inline.css L200-200 | 置信度:中 */
+[data-wb-module="methods"] .logic-chain[open]>summary:before{content:'－'}
+
+/* src: app-inline.css L201-201 | 置信度:中 */
+[data-wb-module="methods"] .logic-chain>summary b{font-size:12.5px}
+
+/* src: app-inline.css L202-202 | 置信度:中 */
+[data-wb-module="methods"] .logic-chain>summary span{color:var(--tx3);font-size:10px;margin-left:auto}
+
+/* src: app-inline.css L203-203 | 置信度:中 */
+[data-wb-module="methods"] .logic-chain-grid{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr);gap:5px;align-items:stretch;padding:2px 0 9px}
+
+/* src: app-inline.css L204-204 | 置信度:中 */
+[data-wb-module="methods"] .logic-chain-node{border:1px solid var(--line);border-radius:9px;padding:8px 9px;background:rgba(91,147,255,.035);min-width:0}
+
+/* src: app-inline.css L205-205 | 置信度:中 */
+[data-wb-module="methods"] .logic-chain-node.is-core{border-color:rgba(45,212,191,.34);background:rgba(45,212,191,.065)}
+
+/* src: app-inline.css L206-206 | 置信度:中 */
+[data-wb-module="methods"] .logic-chain-node span{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--teal)}
+
+/* src: app-inline.css L207-207 | 置信度:中 */
+[data-wb-module="methods"] .logic-chain-node b{display:block;font-size:12px;line-height:1.4;margin:3px 0 3px}
+
+/* src: app-inline.css L208-208 | 置信度:中 */
+[data-wb-module="methods"] .logic-chain-node p{color:var(--tx3);font-size:10px;line-height:1.55;margin:0}
+
+/* src: app-inline.css L209-209 | 置信度:中 */
+[data-wb-module="methods"] .logic-chain-arrow{display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:15px}
+
+/* src: app-inline.css L210-210 | 置信度:中 */
+[data-wb-module="methods"] .logic-chain-base{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px dashed var(--line);padding:7px 0 9px;color:var(--tx3);font-size:10px;line-height:1.55}
+
+/* src: app-inline.css L211-211 | 置信度:中 */
+[data-wb-module="methods"] .logic-chain-base b{color:var(--tx2);font-weight:600;white-space:nowrap}
+
+/* src: app-inline.css L212-212 | 置信度:中 */
+[data-wb-module="methods"] .logic-levels{margin-top:12px;display:grid;gap:6px}
+
+/* src: app-inline.css L213-213 | 置信度:中 */
+[data-wb-module="methods"] .logic-level{border:1px solid var(--line);border-radius:11px;padding:0 11px}
+
+/* src: app-inline.css L214-214 | 置信度:中 */
+[data-wb-module="methods"] .logic-level>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:9px 0;color:var(--tx);user-select:none}
+
+/* src: app-inline.css L215-215 | 置信度:中 */
+[data-wb-module="methods"] .logic-level>summary::-webkit-details-marker{display:none}
+
+/* src: app-inline.css L216-216 | 置信度:中 */
+[data-wb-module="methods"] .logic-level>summary:before{content:'＋';color:var(--teal);font-family:var(--mono);font-size:12px;width:12px}
+
+/* src: app-inline.css L217-217 | 置信度:中 */
+[data-wb-module="methods"] .logic-level[open]>summary:before{content:'－'}
+
+/* src: app-inline.css L218-218 | 置信度:中 */
+[data-wb-module="methods"] .logic-level>summary b{font-size:12.5px}
+
+/* src: app-inline.css L219-219 | 置信度:中 */
+[data-wb-module="methods"] .logic-level>summary span{color:var(--tx3);font-size:10.5px;margin-left:auto}
+
+/* src: app-inline.css L220-220 | 置信度:中 */
+[data-wb-module="methods"] .logic-level-body{padding:0 0 10px 20px}
+
+/* src: app-inline.css L221-221 | 置信度:中 */
+[data-wb-module="methods"] .logic-branches{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 8px}
+
+/* src: app-inline.css L222-222 | 置信度:中 */
+[data-wb-module="methods"] .logic-branch{border:1px solid var(--line);border-radius:999px;padding:3px 8px;color:var(--tx2);font-size:10.5px}
+
+/* src: app-inline.css L223-223 | 置信度:中 */
+[data-wb-module="methods"] .logic-branch b{color:var(--tx);font-weight:600}
+
+/* src: app-inline.css L224-224 | 置信度:中 */
+[data-wb-module="methods"] .logic-subject{border-top:1px solid var(--line);padding:6px 0}
+
+/* src: app-inline.css L225-225 | 置信度:中 */
+[data-wb-module="methods"] .logic-subject>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;padding:5px 0;color:var(--tx2);font-size:12px}
+
+/* src: app-inline.css L226-226 | 置信度:中 */
+[data-wb-module="methods"] .logic-subject>summary::-webkit-details-marker{display:none}
+
+/* src: app-inline.css L227-227 | 置信度:中 */
+[data-wb-module="methods"] .logic-subject>summary:before{content:'▸';color:var(--blue);font-size:11px}
+
+/* src: app-inline.css L228-228 | 置信度:中 */
+[data-wb-module="methods"] .logic-subject[open]>summary:before{content:'▾'}
+
+/* src: app-inline.css L229-229 | 置信度:中 */
+[data-wb-module="methods"] .logic-subject>summary b{color:var(--tx);font-size:12px}
+
+/* src: app-inline.css L230-230 | 置信度:中 */
+[data-wb-module="methods"] .logic-subject>summary span{color:var(--tx3);font-size:10px;margin-left:auto}
+
+/* src: app-inline.css L231-231 | 置信度:中 */
+[data-wb-module="methods"] .logic-subject p{color:var(--tx3);font-size:10.5px;line-height:1.55;margin:1px 0 7px 16px}
+
+/* src: app-inline.css L232-232 | 置信度:中 */
+[data-wb-module="methods"] .logic-l4-list{display:grid;gap:5px;margin:0 0 7px 16px}
+
+/* src: app-inline.css L233-233 | 置信度:中 */
+[data-wb-module="methods"] .logic-l4{border:1px solid var(--line);border-radius:9px;padding:0 9px;background:rgba(91,147,255,.035)}
+
+/* src: app-inline.css L234-234 | 置信度:中 */
+[data-wb-module="methods"] .logic-l4>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:7px 0;font-size:11.5px;color:var(--tx2)}
+
+/* src: app-inline.css L235-235 | 置信度:中 */
+[data-wb-module="methods"] .logic-l4>summary::-webkit-details-marker{display:none}
+
+/* src: app-inline.css L236-236 | 置信度:中 */
+[data-wb-module="methods"] .logic-l4>summary:before{content:'▸';color:var(--teal);font-size:10px}
+
+/* src: app-inline.css L237-237 | 置信度:中 */
+[data-wb-module="methods"] .logic-l4[open]>summary:before{content:'▾'}
+
+/* src: app-inline.css L238-238 | 置信度:中 */
+[data-wb-module="methods"] .logic-l4>summary b{color:var(--tx);font-weight:600}
+
+/* src: app-inline.css L239-239 | 置信度:中 */
+[data-wb-module="methods"] .logic-l4>summary .logic-tag{margin-left:auto;font-size:9px;color:var(--tx3);border:1px solid var(--line);border-radius:999px;padding:2px 6px}
+
+/* src: app-inline.css L240-240 | 置信度:中 */
+[data-wb-module="methods"] .logic-l4-body{padding:0 0 8px 14px;display:grid;gap:5px}
+
+/* src: app-inline.css L241-241 | 置信度:中 */
+[data-wb-module="methods"] .logic-meta-row{display:grid;grid-template-columns:56px 1fr;gap:7px;font-size:10.5px;line-height:1.55;color:var(--tx2)}
+
+/* src: app-inline.css L242-242 | 置信度:中 */
+[data-wb-module="methods"] .logic-meta-row b{color:var(--tx3);font-weight:500}
+
+/* src: app-inline.css L243-243 | 置信度:中 */
+[data-wb-module="methods"] .logic-l5{border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}
+
+/* src: app-inline.css L244-244 | 置信度:中 */
+[data-wb-module="methods"] .logic-l5-head{display:flex;align-items:center;gap:7px;color:var(--tx2);font-size:10.5px;margin-bottom:4px}
+
+/* src: app-inline.css L245-245 | 置信度:中 */
+[data-wb-module="methods"] .logic-l5-head b{color:var(--teal);font-weight:600}
+
+/* src: app-inline.css L246-246 | 置信度:中 */
+[data-wb-module="methods"] .logic-l5-list{display:flex;flex-wrap:wrap;gap:4px}
+
+/* src: app-inline.css L247-247 | 置信度:高 */
+[data-wb-module="methods"] .logic-method{font-size:9.5px;color:var(--tx2);border:1px solid var(--line);border-radius:5px;padding:2px 5px;background:rgba(255,255,255,.02)}
+
+/* src: app-inline.css L248-248 | 置信度:中 */
+[data-wb-module="methods"] .logic-directory{border-top:1px solid var(--line);margin-top:11px;padding-top:8px}
+
+/* src: app-inline.css L249-249 | 置信度:中 */
+[data-wb-module="methods"] .logic-directory>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;color:var(--tx2);font-size:11px}
+
+/* src: app-inline.css L250-250 | 置信度:中 */
+[data-wb-module="methods"] .logic-directory>summary::-webkit-details-marker{display:none}
+
+/* src: app-inline.css L251-251 | 置信度:中 */
+[data-wb-module="methods"] .logic-directory>summary:before{content:'▸';color:var(--blue);font-size:10px}
+
+/* src: app-inline.css L252-252 | 置信度:中 */
+[data-wb-module="methods"] .logic-directory[open]>summary:before{content:'▾'}
+
+/* src: app-inline.css L253-253 | 置信度:中 */
+[data-wb-module="methods"] .logic-dir-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:7px}
+
+/* src: app-inline.css L254-254 | 置信度:中 */
+[data-wb-module="methods"] .logic-dir{border:1px solid var(--line);border-radius:8px;padding:7px 8px;background:rgba(255,255,255,.018)}
+
+/* src: app-inline.css L255-255 | 置信度:中 */
+[data-wb-module="methods"] .logic-dir b{display:block;font-family:var(--mono);font-size:9.5px;color:var(--teal)}
+
+/* src: app-inline.css L256-256 | 置信度:中 */
+[data-wb-module="methods"] .logic-dir span{display:block;color:var(--tx2);font-size:10px;margin-top:2px}
+
+/* src: app-inline.css L257-257 | 置信度:中 */
+[data-wb-module="methods"] .logic-dir small{display:block;color:var(--tx3);font-size:9px;margin-top:3px}
+
+/* src: app-inline.css L258-258 | 置信度:中 */
+[data-wb-module="methods"] .logic-note{color:var(--tx3);font-size:10.5px;line-height:1.6;margin:8px 0 0}
+
+/* src: app-inline.css L259-259 | 置信度:中 */
+[data-wb-module="methods"] .logic-rail-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* src: app-inline.css L263-263 | 置信度:中 */
+[data-wb-module="methods"] .logic-panels{display:grid;gap:7px;margin-top:12px}
+
+/* src: app-inline.css L264-264 | 置信度:中 */
+[data-wb-module="methods"] .logic-panel{border:1px solid var(--line);border-radius:12px;padding:0 11px;background:rgba(255,255,255,.018)}
+
+/* src: app-inline.css L265-265 | 置信度:中 */
+[data-wb-module="methods"] .logic-panel>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 0;color:var(--tx);user-select:none}
+
+/* src: app-inline.css L266-266 | 置信度:中 */
+[data-wb-module="methods"] .logic-panel>summary::-webkit-details-marker{display:none}
+
+/* src: app-inline.css L267-267 | 置信度:中 */
+[data-wb-module="methods"] .logic-panel>summary:before{content:'＋';color:var(--teal);font-family:var(--mono);font-size:12px;width:12px}
+
+/* src: app-inline.css L268-268 | 置信度:中 */
+[data-wb-module="methods"] .logic-panel[open]>summary:before{content:'－'}
+
+/* src: app-inline.css L269-269 | 置信度:中 */
+[data-wb-module="methods"] .logic-panel-index{font-family:var(--mono);font-size:9px;color:var(--teal);border:1px solid rgba(45,212,191,.28);border-radius:5px;padding:2px 4px}
+
+/* src: app-inline.css L270-270 | 置信度:中 */
+[data-wb-module="methods"] .logic-panel>summary b{font-size:13px}
+
+/* src: app-inline.css L271-271 | 置信度:中 */
+[data-wb-module="methods"] .logic-panel>summary em{font-style:normal;color:var(--tx3);font-size:10px;margin-left:auto}
+
+/* src: app-inline.css L272-272 | 置信度:中 */
+[data-wb-module="methods"] .logic-panel-lead{color:var(--tx3);font-size:10.5px;line-height:1.6;margin:0 0 8px 20px}
+
+/* src: app-inline.css L273-273 | 置信度:中 */
+[data-wb-module="methods"] .logic-family{border-top:1px solid var(--line);padding:4px 0}
+
+/* src: app-inline.css L274-274 | 置信度:中 */
+[data-wb-module="methods"] .logic-family>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;padding:6px 0 6px 12px;color:var(--tx2);font-size:11.5px;user-select:none}
+
+/* src: app-inline.css L275-275 | 置信度:中 */
+[data-wb-module="methods"] .logic-family>summary::-webkit-details-marker{display:none}
+
+/* src: app-inline.css L276-276 | 置信度:中 */
+[data-wb-module="methods"] .logic-family>summary:before{content:'▸';color:var(--blue);font-size:10px}
+
+/* src: app-inline.css L277-277 | 置信度:中 */
+[data-wb-module="methods"] .logic-family[open]>summary:before{content:'▾'}
+
+/* src: app-inline.css L278-278 | 置信度:中 */
+[data-wb-module="methods"] .logic-family>summary b{color:var(--tx);font-weight:600}
+
+/* src: app-inline.css L279-279 | 置信度:中 */
+[data-wb-module="methods"] .logic-family>summary span{color:var(--tx3);font-size:10px;margin-left:auto}
+
+/* src: app-inline.css L280-280 | 置信度:中 */
+[data-wb-module="methods"] .logic-family>p{color:var(--tx3);font-size:10px;line-height:1.55;margin:0 0 5px 26px}
+
+/* src: app-inline.css L281-281 | 置信度:中 */
+[data-wb-module="methods"] .logic-card-list{display:grid;gap:4px;margin:0 0 8px 26px}
+
+/* src: app-inline.css L282-282 | 置信度:中 */
+[data-wb-module="methods"] .logic-card-node{border:1px solid var(--line);border-radius:8px;padding:0 8px;background:rgba(91,147,255,.035)}
+
+/* src: app-inline.css L283-283 | 置信度:中 */
+[data-wb-module="methods"] .logic-card-node>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:6px 0;font-size:11px;color:var(--tx2);user-select:none}
+
+/* src: app-inline.css L284-284 | 置信度:中 */
+[data-wb-module="methods"] .logic-card-node>summary::-webkit-details-marker{display:none}
+
+/* src: app-inline.css L285-285 | 置信度:中 */
+[data-wb-module="methods"] .logic-card-node>summary:before{content:'▸';color:var(--teal);font-size:9px}
+
+/* src: app-inline.css L286-286 | 置信度:中 */
+[data-wb-module="methods"] .logic-card-node[open]>summary:before{content:'▾'}
+
+/* src: app-inline.css L287-287 | 置信度:中 */
+[data-wb-module="methods"] .logic-card-node>summary b{color:var(--tx);font-weight:600;min-width:0}
+
+/* src: app-inline.css L288-288 | 置信度:中 */
+[data-wb-module="methods"] .logic-card-node>summary .logic-tag{margin-left:auto;font-size:9px;color:var(--tx3);border:1px solid var(--line);border-radius:999px;padding:2px 6px}
+
+/* src: app-inline.css L289-289 | 置信度:中 */
+[data-wb-module="methods"] .logic-card-node>summary .fold-hint{margin-left:2px}
+
+/* src: app-inline.css L290-290 | 置信度:中 */
+[data-wb-module="methods"] .logic-card-body{padding:0 0 7px 13px;display:grid;gap:4px}
+
+/* src: app-inline.css L291-291 | 置信度:中 */
+[data-wb-module="methods"] .logic-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;color:var(--tx3);font-size:10.5px}
+
+/* src: app-inline.css L292-292 | 置信度:中 */
+[data-wb-module="methods"] .logic-legend b{color:var(--tx2);font-weight:600}
+
+/* src: app-inline.css L293-293 | 置信度:中 */
+[data-wb-module="methods"] .logic-extra{border-top:1px solid var(--line);margin-top:11px;padding-top:8px}
+
+/* src: app-inline.css L294-294 | 置信度:中 */
+[data-wb-module="methods"] .logic-extra>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;color:var(--tx2);font-size:11px;user-select:none}
+
+/* src: app-inline.css L295-295 | 置信度:中 */
+[data-wb-module="methods"] .logic-extra>summary::-webkit-details-marker{display:none}
+
+/* src: app-inline.css L296-296 | 置信度:中 */
+[data-wb-module="methods"] .logic-extra>summary:before{content:'▸';color:var(--blue);font-size:10px}
+
+/* src: app-inline.css L297-297 | 置信度:中 */
+[data-wb-module="methods"] .logic-extra[open]>summary:before{content:'▾'}
+
+/* src: app-inline.css L298-298 | 置信度:中 */
+[data-wb-module="methods"] #logicFourFull{scroll-margin-top:76px}
+
+/* src: app-inline.css L358-358 | 置信度:高 */
+[data-wb-module="methods"] .method-card h3{font-size:18px;line-height:1.35;color:var(--tx)}
+
+/* src: app-inline.css L461-461 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .big{font-size:25px;letter-spacing:.03em;margin:7px 0 5px}
+
+/* src: app-inline.css L462-462 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .steps{margin:9px 0;font-size:12px;color:var(--tx2)}
+
+/* src: app-inline.css L539-539 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day{padding:15px 16px}
+
+/* src: app-inline.css L540-540 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .big{font-size:23px;margin:6px 0 4px}
+
+/* src: app-inline.css L541-541 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .steps{gap:3px;margin:8px 0;font-size:11.5px}
+
+/* src: app-inline.css L542-542 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .steps div{gap:7px}
+
+/* src: app-inline.css L543-543 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .hero-actions{margin-top:2px!important}
+
+/* src: app-inline.css L703-703 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day{border-top-color:var(--amber-line);box-shadow:inset 0 1px 0 var(--amber-line)}
+
+/* src: app-inline.css L1042-1045 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day{
+  background:#171614;border-color:#171614;color:#f7f4ec;
+  box-shadow:inset 0 2px 0 var(--lime);
+}
+
+/* src: app-inline.css L1046-1049 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day::before{
+  content:"";position:absolute;left:0;top:0;width:64px;height:2px;
+  background:var(--lime);opacity:.95;pointer-events:none;
+}
+
+/* src: app-inline.css L1052-1052 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .top{display:flex;align-items:center;justify-content:flex-start;gap:6px}
+
+/* src: app-inline.css L1053-1053 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .pill{background:rgba(247,244,236,.07);border-color:rgba(247,244,236,.17);color:rgba(247,244,236,.74);padding:2px 6px;font-size:9.5px;font-weight:500;letter-spacing:.03em}
+
+/* src: app-inline.css L1054-1054 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .pill.blue{background:rgba(143,168,255,.13);border-color:rgba(143,168,255,.32);color:#b8c8ff}
+
+/* src: app-inline.css L1055-1055 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .pill.teal{background:rgba(127,196,183,.12);border-color:rgba(127,196,183,.30);color:#a9e0d5}
+
+/* src: app-inline.css L1056-1056 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .pill.violet{background:rgba(177,161,201,.13);border-color:rgba(177,161,201,.32);color:#d3c6e7}
+
+/* src: app-inline.css L1057-1057 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .pill.amber{background:rgba(214,165,102,.13);border-color:rgba(214,165,102,.32);color:#e9c894}
+
+/* src: app-inline.css L1068-1068 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .big{color:#fffdf8;font-size:20px;margin:5px 0 4px}
+
+/* src: app-inline.css L1069-1073 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .big::before{
+  content:"02 / ";font-family:var(--mono);font-size:9px;
+  color:var(--lime);letter-spacing:.12em;vertical-align:3px;
+  margin-right:6px;
+}
+
+/* src: app-inline.css L1074-1074 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .footnote{color:rgba(247,244,236,.58);font-size:10px;line-height:1.5}
+
+/* src: app-inline.css L1075-1075 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .steps{color:rgba(247,244,236,.74);gap:0;margin:6px 0;font-size:11px}
+
+/* src: app-inline.css L1076-1079 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .steps div{
+  border-top:1px solid rgba(247,244,236,.11);
+  padding:3px 0;
+}
+
+/* src: app-inline.css L1080-1080 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .steps div:first-child{border-top:0;padding-top:0}
+
+/* src: app-inline.css L1081-1081 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .steps i{color:var(--lime);font-family:var(--mono);font-size:9px}
+
+/* src: app-inline.css L1082-1082 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .btn{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+
+/* src: app-inline.css L1083-1083 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .btn:hover{background:#d6f28a;border-color:#d6f28a;color:var(--lime-ink)}
+
+/* src: app-inline.css L1084-1084 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .btn.ghost{background:transparent;border-color:rgba(247,244,236,.22);color:rgba(247,244,236,.74)}
+
+/* src: app-inline.css L1085-1085 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .btn.ghost:hover{background:rgba(247,244,236,.07);border-color:rgba(247,244,236,.34);color:#fff}
+
+/* src: app-inline.css L1086-1086 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .hero-actions{margin-top:1px!important;gap:6px}
+
+/* src: app-inline.css L1087-1087 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .hero-actions .btn{padding:4px 9px;font-size:10.5px}
+
+/* src: app-inline.css L1157-1157 | 置信度:高 */
+[data-wb-module="methods"] .method-card h3{font-size:17px}
+
+/* src: app-inline.css L1747-1747 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .pill{font-size:12px}
+
+/* src: app-inline.css L1748-1748 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .footnote{font-size:12px}
+
+/* src: app-inline.css L1749-1749 | 置信度:高 */
+[data-wb-module="methods"] .method-of-day .steps, [data-wb-module="methods"] .method-of-day .hero-actions .btn{font-size:12px}
+

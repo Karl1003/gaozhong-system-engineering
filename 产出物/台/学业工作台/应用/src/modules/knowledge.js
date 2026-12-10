@@ -1,0 +1,65 @@
+(function (WB) {
+  'use strict';
+
+  const manifest = {
+    id: 'knowledge',
+    title: '解行相应',
+    route: '#knowledge',
+    kind: 'view',
+    styleSlot: 'K1',
+    data: ['knowledge'],
+    version: '1.0.0'
+  };
+
+  function mount(root, ctx) {
+    root.dataset.wbModule = manifest.id;
+    root.dataset.wbSlot = manifest.styleSlot;
+    root.innerHTML = render(ctx);
+  }
+
+  function unmount(root) {
+    root.innerHTML = '';
+    delete root.dataset.wbModule;
+    delete root.dataset.wbSlot;
+  }
+
+  function render(ctx) {
+    const d = (ctx && ctx.data && ctx.data.knowledge) || {};
+    const e = ctx.helpers.esc;
+    const subjectOrder = d.subjectOrder || [];
+    const subject = d.subject || '全部';
+    const rank = Object.fromEntries(subjectOrder.map((s, i) => [s, i]));
+    const boards = [...(d.boards || [])]
+      .filter(b => subject === '全部' || b.subject === subject)
+      .sort((a, b) => (rank[a.subject] ?? 99) - (rank[b.subject] ?? 99) || String(a.id).localeCompare(String(b.id)));
+    const counts = d.counts || {};
+    const subjectCount = Math.max(0, subjectOrder.length - 1);
+    const boardCount = (d.boards || []).length;
+    const visibleCards = counts.cards ?? 0;
+    const quizCount = counts.quiz ?? 0;
+
+    return `
+  <section class="page">
+    <div class="page-head">
+      <div><div class="kicker">解行相应</div><h1>解行相应</h1><div class="sub">六科为一级；每科固定两套分类：课本目录（人教A版 / 人教版 / 统编版）与知识板块（无机/有机、力学/电磁学等）。先选学科，再进板块；${boardCount} 个知识板块按现行教材口径保留。</div></div>
+      <div class="actions"><span class="pill blue">${subjectCount} 学科</span><span class="pill teal">${boardCount} 板块</span><span class="pill amber">${visibleCards.toLocaleString('zh-CN')} 可见卡</span><span class="pill violet">${quizCount} 题</span></div>
+    </div>
+    <div class="section-title"><h2>六科</h2><p>一级学科 · 点进去看两套分类与本科子台；元素周期表归化学</p></div>
+    <div class="grid g4">${subjectOrder.slice(1).map(s => ctx.helpers.subjectCard(s)).join('')}</div>
+    ${ctx.helpers.logicFourLevelHtml('full')}
+    <div class="section-title"><h2>全部知识板块</h2><p>${boardCount} 板块保留，作为跨科索引；每科页内还有课本目录 · 右上角 ☆ 固定到总览</p></div>
+    <div class="card">
+      <div class="subject-tabs">
+        ${subjectOrder.map(s => `<button class="${subject === s ? 'on' : ''}" data-action="filter-subject" data-subject="${e(s)}">${e(s)}</button>`).join('')}
+      </div>
+      <div class="grid g4" style="margin-top:13px">${boards.map(b => ctx.helpers.boardCard(b)).join('')}</div>
+    </div>
+    <div class="card" style="border-color:var(--teal-line)">
+      <div class="top"><span class="pill teal">练习分工</span><span class="pill">判分归守中致通 · 六科归解行相应</span></div>
+      <p class="footnote" style="margin:8px 0 0">知识页负责数据与知识呈现：六科、两套分类、卡、术语、题库。${quizCount} 道题的判分、错题本、进度回写由「练习」视图负责；本科子台由六科归口，不再作为一级目录。</p>
+    </div>
+  </section>`;
+  }
+
+  WB.register(manifest, { mount: mount, unmount: unmount });
+})(window.WB = window.WB || {});

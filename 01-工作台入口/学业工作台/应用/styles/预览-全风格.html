@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN" data-base="paper" data-theme="day" data-inc="micro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>样式库 · 十基底 + 五增量 + 档案区</title>
+<link rel="stylesheet" href="bases.css">
+<link rel="stylesheet" href="increments.css">
+<link rel="stylesheet" href="archive.css">
+<style>
+body{margin:0;background:#efece3;color:#1b1a17}
+.wrap{max-width:1420px;margin:0 auto;padding:34px 30px 90px}
+h1.doc{font:600 30px/1.25 "Noto Serif SC",serif;margin:0 0 6px}
+.doc-sub{font-size:13px;color:#5d594f;margin:0 0 4px}
+.doc-meta{font:11px/1.7 var(--f-mono);color:#8a857a;margin:0}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 26px}
+.nav a{font:11.5px/1 var(--f-mono);text-decoration:none;color:#3b3830;border:1px solid #d8d2c2;background:#fbf9f3;border-radius:999px;padding:6px 10px}
+.sec{margin:34px 0 0}
+.sec-h{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid #d8d2c2;padding-bottom:8px;margin-bottom:16px}
+.sec-h h2{font:600 20px/1.3 "Noto Serif SC",serif;margin:0}
+.sec-h span{font:11px/1.6 var(--f-mono);color:#8a857a}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cardx{border:1px solid #d8d2c2;background:#fbf9f3;border-radius:10px;overflow:hidden}
+.cap{display:flex;justify-content:space-between;align-items:center;font:11px/1.6 var(--f-mono);color:#6b6659;padding:8px 11px;border-bottom:1px solid #e6e0d2}
+.cap b{color:#2b2923;font-weight:600}
+.cap em{font-style:normal;color:#8a857a}
+.demo{padding:16px 16px 18px}
+.demo .ui-h1{font-size:20px}
+.demo .ui-card{padding:12px}
+.demo .ui-table{font-size:11px}
+.demo .ui-btn{font-size:11.5px;padding:5px 10px}
+.row2{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.badge{font:10px/1 var(--f-mono);border-radius:999px;padding:4px 7px;border:1px solid currentColor}
+.b-ok{color:#2f6b4f}.b-hold{color:#9a6a1f}.b-arch{color:#8c3f2b}.b-back{color:#6b6659}
+.note{font-size:12.5px;color:#5d594f;background:#fbf9f3;border:1px solid #d8d2c2;border-radius:9px;padding:11px 13px;margin:14px 0 0}
+.inc-demo{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.inc-cell{border:1px solid #d8d2c2;border-radius:10px;background:#fbf9f3;padding:12px}
+.inc-cell h4{font:600 13px/1.5 var(--f-sans);margin:0 0 2px}
+.inc-cell p{font-size:11px;color:#7a7568;margin:0 0 10px;line-height:1.6}
+.plx-stage{position:relative;height:74px;overflow:hidden;border:1px solid #ddd6c6;border-radius:8px;background:#fffdf7}
+.plx-stage .ui-plx-bg{position:absolute;inset:-8%}
+.plx-stage b{position:absolute;left:10px;top:10px;font-size:11px;z-index:3}
+.plx-stage i{position:absolute;font-style:normal;font:10px/1 var(--f-mono);color:#6b6659;border:1px solid #ccc5b4;background:#fffdf7;border-radius:4px;padding:3px 5px}
+h4{font-family:inherit}
+footer{margin-top:44px;border-top:1px solid #d8d2c2;padding-top:12px;font:11px/1.7 var(--f-mono);color:#8a857a}
+@media(max-width:1100px){.grid,.grid3,.inc-demo{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.grid,.grid3,.inc-demo{grid-template-columns:1fr}.wrap{padding:22px 14px 60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 class="doc">样式库 · 样例总览</h1>
+<p class="doc-sub">十条基底 × 昼夜 = 20 套；五种增量；七个留档风格；冷光四预设。全部由 <code>bases.css / increments.css / archive.css</code> 真实渲染，不是贴图。</p>
+<p class="doc-meta">styleVersion A1.0 · 2026-12-08 · 单页零依赖 · 与 style-registry.json 同源</p>
+
+<div class="nav">
+  <a href="#bases">入册基底 10</a><a href="#inc">增量 5</a><a href="#cold">冷光四预设</a><a href="#arch">档案区 7</a>
+</div>
+
+<div class="sec" id="bases">
+  <div class="sec-h"><h2>入册基底</h2><span>上：昼 · 下：夜 · 同一套标记与组件</span></div>
+  <div class="grid" id="baseGrid"></div>
+  <div class="note">主力不是限制：每模块默认列写在 <b>style-registry.json → defaults</b>，任何模块都可在设置页改成上面任意一条基底。</div>
+</div>
+
+<div class="sec" id="inc">
+  <div class="sec-h"><h2>增量</h2><span>行为层，可叠在任意基底上</span></div>
+  <div class="inc-demo">
+    <div class="inc-cell inc-micro"><h4>micro 微交互</h4><p>悬停上浮 1–2px，仅 140ms。<b>默认开</b>，全站。</p>
+      <div class="row2"><span class="ui-btn ui-btn--pri" data-cursor>悬停我</span><span class="ui-tag">标签</span></div></div>
+    <div class="inc-cell inc-kinetic"><h4>kinetic 动效编排</h4><p>进入视口逐条上浮，间隔 60–70ms。<b>默认低档</b>。</p>
+      <div class="row2"><span class="ui-rise" style="--i:0">一</span><span class="ui-rise" style="--i:1">二</span><span class="ui-rise" style="--i:2">三</span></div></div>
+    <div class="inc-cell inc-parallax" id="plxCell"><h4>parallax 视差</h4><p>指针驱动三层位移。<b>默认关</b>，只给 S1/K3/K4/K7。</p>
+      <div class="plx-stage"><div class="ui-plx-bg"></div><b data-plx="fg">前景</b><i style="left:44%;top:46%">mid</i><i style="left:70%;top:66%">bg</i></div></div>
+    <div class="inc-cell"><h4>cursor 光标</h4><p>20px 环 + 命中放大。<b>默认关</b>，禁阅读区。</p>
+      <div class="row2"><span class="ui-btn" data-cursor>移入试试</span></div><p style="margin:8px 0 0">本页右上角即可看到光环。</p></div>
+    <div class="inc-cell"><h4>voice 语音</h4><p>波形 + 播报态。<b>界面占位</b>，未接接口。</p>
+      <div class="row2"><span class="ui-voice speaking"><i></i><i></i><i></i><span style="font-size:11px">播报中</span></span></div></div>
+  </div>
+</div>
+
+<div class="sec" id="cold">
+  <div class="sec-h"><h2>冷光四预设</h2><span>不是四条风格，是同一基底的四个参数档</span></div>
+  <div class="grid" id="coldGrid" style="grid-template-columns:repeat(4,1fr)"></div>
+</div>
+
+<div class="sec" id="arch">
+  <div class="sec-h"><h2>档案区</h2><span>本期已删 / 已合并，代码留档，可局部复活</span></div>
+  <div class="grid3" id="archGrid"></div>
+  <div class="note">复活方式：给任意子树加 <code>data-archive="newspaper"</code>，不污染基底库；电子墨水与数据墨水已分别并入 <b>paper</b>，极光/HUD/工程蓝图/维度层叠已并入 <b>coldlight</b> 的 <code>data-cold</code> 参数。</div>
+</div>
+
+<footer>样式库 A1.0 · bases.css 10×2 / increments.css 5 / archive.css 7+4 · 预览页可直接双击打开</footer>
+</div>
+
+<script src="style-lib.js"></script>
+<script>
+const BASES=[
+ ['paper','纸·合','电子墨水+数据墨水合并','ok'],
+ ['claude','Claude 暖纸','AI 原色 · 暖纸','ok'],
+ ['deepseek','DeepSeek 深蓝','AI 原色 · 冷蓝','ok'],
+ ['gpt','ChatGPT 中性','AI 原色 · 中性','ok'],
+ ['gemini','Gemini 柔光','AI 原色 · 柔光','back'],
+ ['coldlight','冷光·合','极光+HUD+蓝图+维度','ok'],
+ ['soviet','苏维埃波','构成主义','ok'],
+ ['glass','玻璃拟态','材质例外 · 暂留','hold'],
+ ['ledger','工程台账','数据例外 · 台账','ok'],
+ ['kraft','档案牛皮','纸系 · 暂留','hold']
+];
+const SAMPLE = `
+ <h3 class="ui-h1">今日总览</h3>
+ <p class="ui-sub">把今天的一小步，接进三条长回路。</p>
+ <div class="ui-card">
+   <div class="row2" style="justify-content:space-between">
+     <span class="ui-meta">F1–F5 · PASS</span><span class="ui-tag">已核验 0</span>
+   </div>
+   <table class="ui-table" style="margin-top:8px">
+     <tr><th>门禁</th><th>状态</th><th class="n">计数</th></tr>
+     <tr><td>F6 内容债</td><td>partial</td><td class="n">122</td></tr>
+     <tr><td>K1 词条</td><td>pass</td><td class="n">616</td></tr>
+   </table>
+   <div class="row2" style="margin-top:10px"><span class="ui-btn ui-btn--pri">开始下一件</span><span class="ui-btn">看方法层</span></div>
+ </div>`;
+
+const g=document.getElementById('baseGrid');
+BASES.forEach(([k,n,o,st])=>{
+ ['day','night'].forEach(t=>{
+  const d=document.createElement('div');d.className='cardx';
+  d.innerHTML=`<div class="cap"><span><b>${n}</b> · ${k}</span><span><em>${t==='day'?'昼':'夜'}</em> <span class="badge ${st==='ok'?'b-ok':st==='hold'?'b-hold':'b-back'}">${st==='ok'?'入册':st==='hold'?'暂留':'后备'}</span></span></div>
+  <div class="demo" data-base="${k}" data-theme="${t}" data-inc="micro kinetic">${SAMPLE}</div>`;
+  g.appendChild(d);
+ });
+});
+
+const COLD=[['aurora','极光','光晕为主，网格极淡'],['hud','战术 HUD','网格强，扫描线开'],['blueprint','工程蓝图','网格最重，光晕最低'],['dimension','维度层叠','景深最重，网格最淡']];
+const cg=document.getElementById('coldGrid');
+COLD.forEach(([k,n,d])=>{
+ const el=document.createElement('div');el.className='cardx';
+ el.innerHTML=`<div class="cap"><b>${n}</b><em>${k}</em></div>
+ <div class="demo" data-base="coldlight" data-theme="night" data-cold="${k}" data-scan="${k==='hud'?1:0}" data-inc="micro">${SAMPLE.replace('<div class="ui-card">','<div class="ui-card ui-scanline">')}</div>`;
+ cg.appendChild(el);
+});
+
+const ARCH=[['newspaper','报刊编辑','多栏 + 首字下沉 + 双线','已删'],['swiss','瑞士网格','12 栏 + 强对齐 + 无圆角','已删'],
+ ['neobrutal','新粗野','硬边 + 实心投影','已删'],['material','材质自然','纸纹 + 暖影','已删'],
+ ['infographic','信息图表','图例 + 数据优先','已删'],['ink','电子墨水','原独立版','已并入 paper'],
+ ['data-ink','数据墨水','等宽数字 + 刻度','已并入 paper']];
+const ag=document.getElementById('archGrid');
+ARCH.forEach(([k,n,d,s])=>{
+ const el=document.createElement('div');el.className='cardx';
+ el.innerHTML=`<div class="cap"><span><b>${n}</b></span><span class="badge b-arch">${s}</span></div>
+ <div class="demo" data-archive="${k}" data-theme="day" data-inc="micro">${SAMPLE}</div>`;
+ ag.appendChild(el);
+});
+
+WBStyle.init(document);
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+ "id": "TB-英044",
+ "name": "音变：词根元音交替（Ablaut，强变化）",
+ "sub": "英语",
+ "board": "YY-B08",
+ "grade": "全册",
+ "kind": "规律",
+ "cols": [
+  "序号",
+  "元音模式",
+  "动词三态例"
+ ],
+ "rows": [
+  [
+   "1",
+   "i—a—a",
+   "sing-sang-sung；ring-rang-rung；swim-swam-swum；drink-drank-drunk"
+  ],
+  [
+   "2",
+   "i—a—u",
+   "begin-began-begun；sink-sank-sunk"
+  ],
+  [
+   "3",
+   "i—o—i",
+   "drive-drove-driven；ride-rode-ridden；write-wrote-written"
+  ],
+  [
+   "4",
+   "ea—o—o",
+   "speak-spoke-spoken；steal-stole-stolen；break-broke-broken；freeze-froze-frozen"
+  ],
+  [
+   "5",
+   "i—ou—ou",
+   "find-found-found；bind-bound-bound；wind-wound-wound"
+  ],
+  [
+   "6",
+   "ow—ew—own",
+   "grow-grew-grown；know-knew-known；throw-threw-thrown；fly-flew-flown"
+  ],
+  [
+   "7",
+   "形不变、音变",
+   "put-cut-cost-hit-set-let；read-read-read（/riːd→red/）"
+  ]
+ ],
+ "src": [
+  {
+   "type": "local-asset",
+   "title": "00_词汇规律总库.md Y7",
+   "path": "信息库存/接收信息/英语学术-结构化待审包/00_总纲与规律/00_词汇规律总库.md",
+   "trust": "B"
+  }
+ ],
+ "_note": "Y7 明细表"
+}

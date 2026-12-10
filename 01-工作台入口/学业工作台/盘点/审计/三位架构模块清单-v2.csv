@@ -1,0 +1,49 @@
+﻿moduleId,domain,group,name,moduleType,owner,canonical,order,platformOrder,objects,interfaces,status,maturity,refs,note
+K-MASTER,K,K-CORE,解行相应·总台,knowledge-map,K,true,0,,K-View;K-Index,K.getMaster();K.listPlatforms();K.search(query),needs-cleanup,L3,K-CONCEPT;K-VOCAB;K-METHOD;K-MODEL;K-FORMULA;K-EXPERIMENT;K-GRAMMAR;K-WRITING;K-GUWEN;K-PERIODIC;K-TERM;X-PRACTICE,"总台统计 1,901 是索引卡，不是净概念卡；净概念 1,011。"
+K-CONCEPT,K,K-ONT,概念台,knowledge-collection,K,true,1,1,K-Card:concept;K-Evidence,K.getCard(id);K.listCards(boardId);K.search(query),needs-cleanup,L3,K-MASTER;K-METHOD;K-MODEL;T-SOLVE;X-PRACTICE,当前排第 6，目标排第 1；台是视图，型是本体。
+K-VOCAB,K,K-ONT,词汇台,knowledge-collection,K,true,2,2,K-Card:lexeme;K-Evidence,K.getLexeme(id);K.search(query),needs-cleanup,L3,K-MASTER;K-GRAMMAR;T-WORDS;X-PRACTICE,当前排第 1，目标排第 2；台是视图，型是本体。
+K-TERM,K,K-ONT,学科术语子层,knowledge-sublayer,K,true,3,,K-Term;K-Card:concept,K.getTerm(id);K.searchTerm(query),needs-cleanup,L2,K-MASTER;K-CONCEPT;K-VOCAB,616 条学科术语；不是 B 的 370 条 AI 术语。
+K-METHOD,K,K-METHOD,方法台,knowledge-collection,K,true,1,3,K-Card:method;K-Card:concept;K-Evidence,K.getMethod(id);K.search(query),needs-cleanup,L3,K-MASTER;K-CONCEPT;K-MODEL;T-SOLVE;X-PRACTICE,当前排第 3，目标排第 3；台是视图，型是本体。
+K-MODEL,K,K-METHOD,模型台,knowledge-collection,K,true,2,4,K-Card:model;K-Card:concept;K-Evidence,K.getModel(id);K.listModels(anchorId),needs-cleanup,L3,K-MASTER;K-CONCEPT;K-FORMULA;T-GRAPH;X-PRACTICE,当前排第 5，目标排第 4；台是视图，型是本体。
+K-FORMULA,K,K-METHOD,公式与二级结论,knowledge-collection,K,true,3,,K-Card:formula;K-Card:model,K.getFormula(id);K.searchFormula(query),needs-split,L2,K-MASTER;K-MODEL;K-CONCEPT;T-CALC;T-FORMULA,289 条公式/二级结论目前实际寄居在 T 的 moju-formulas.js；K 需要拆出正文，T 保留计算器；191 条与概念卡名称重合（66.1%）。
+K-EXPERIMENT,K,K-EXP,实验台,knowledge-collection,K,true,1,5,K-Card:experiment;K-Card:rule;K-Evidence,K.getExperiment(id);K.listExperiments(subject),needs-cleanup,L3,K-MASTER;K-MODEL;K-CONCEPT;T-CHEM;X-PRACTICE,当前排第 4，目标排第 5；台是视图，型是本体。
+K-SOURCE,K,K-EXP,教材/真题证据层,evidence-layer,K,true,2,,K-Source;K-Evidence;K-Index,K.getSource(id);K.getEvidence(id),active,L3,K-MASTER;K-CONCEPT;K-GRAMMAR;K-EXPERIMENT,证据层只提供 provenance；题库主体归 X-PRACTICE。
+K-GRAMMAR,K,K-LANG,语法台,knowledge-collection,K,true,1,6,K-Card:rule;K-Card:text;K-Evidence,K.getRule(id);K.listRules(),needs-cleanup,L2,K-MASTER;K-VOCAB;K-WRITING;X-PRACTICE,当前排第 2，目标排第 6；台是视图，型是本体。
+K-WRITING,K,K-LANG,写作台,knowledge-collection,K,true,2,7,K-Card:text;K-Card:method;K-Evidence,K.getWriting(id);K.listWriting(taskType),needs-cleanup,L2,K-MASTER;K-METHOD;K-GRAMMAR;X-PRACTICE,当前排第 7，目标排第 7；台是视图，型是本体。
+K-GUWEN,K,K-LANG,古文台,knowledge-collection,K,true,3,8,K-Card:text;K-Card:lexeme;K-Evidence,K.getGuwen(id);K.searchGuwen(query),needs-cleanup,L2,K-MASTER;K-VOCAB;K-WRITING;X-PRACTICE,当前排第 8，目标排第 8；台是视图，型是本体。
+K-PERIODIC,K,K-VIEW,元素周期表,knowledge-view,K,true,1,,K-View;K-Index,K.getPeriodic(element),active,L4,K-MASTER;K-CONCEPT;T-GRAPH,数据与知识视图归 K；渲染器归 T；不另立工具。
+T-SHELL,T,外壳,工具外壳,tool-shell,T,true,0,,T-Run;T-Artifact,T.listTools(intent);T.getTool(id),active,L4,X-SHELL;T-CONSOLE,面板、悬浮窗、置顶、固定、路由；不占 17 个工具名额。
+T-CONSOLE,T,入口帮助,控制台,tool,T,true,1,,T-Tool;T-Run;T-Artifact,"T.getTool(id);T.runTool(id,input,ctx)",active,L4,X-SHELL,今日待办 · 课程 · 快捷入口
+T-TODO,T,事务效率,待办清单,tool,T,true,2,,T-Tool;T-Run;T-Artifact,"T.getTool(id);T.runTool(id,input,ctx)",active,L4,X-SHELL,清单 · 周计划 · 目标拆解
+T-POMODORO,T,事务效率,番茄钟,tool,T,true,3,,T-Tool;T-Run;T-Artifact,"T.getTool(id);T.runTool(id,input,ctx)",active,L4,X-SHELL,专注计时 · 多模式 · 音色
+T-CALC,T,计算表征,计算器,tool,T,true,4,,T-Tool;T-Run;T-Artifact,"T.getTool(id);T.runTool(id,input,ctx)",active,L4,K-FORMULA;K-MODEL,普通 / 科学 / 进阶三档
+T-UNIT,T,计算表征,单位换算,tool,T,true,5,,T-Tool;T-Run;T-Artifact,"T.getTool(id);T.runTool(id,input,ctx)",active,L4,K-MODEL,49 类 · 334 个单位
+T-FORMULA,T,计算表征,公式库,tool,T,true,6,,T-Tool;T-Run;T-Artifact,"T.getTool(id);T.runTool(id,input,ctx)",active,L4,K-FORMULA;K-CONCEPT,289 条公式与二级结论
+T-GRAPH,T,计算表征,图像模型,tool,T,true,7,,T-Tool;T-Run;T-Artifact,"T.getTool(id);T.runTool(id,input,ctx)",reference,L3,K-MODEL;K-FORMULA,函数 · 物理 · 化学图示
+T-SOLVE,T,学习解题,解题台,tool,T,true,8,,T-Tool;T-Run;T-Artifact,"T.getTool(id);T.runTool(id,input,ctx)",active,L4,K-METHOD;K-MODEL;K-CONCEPT;X-PRACTICE,题面拆解 · 应试书写 · 写作建议
+T-WORDS,T,语言文字,词句镜,tool,T,true,9,,T-Tool;T-Run;T-Artifact,"T.getTool(id);T.runTool(id,input,ctx)",active,L4,K-VOCAB;K-GRAMMAR,查词 · 词根 · 长难句拆解
+T-CHEM,T,学习解题,反应类型,tool,T,true,10,,T-Tool;T-Run;T-Artifact,"T.getTool(id);T.runTool(id,input,ctx)",active,L4,K-EXPERIMENT;K-CONCEPT;K-MODEL,化学类型 · 离子本质
+T-PASSWORD,T,事务效率,密码生成,tool,T,true,11,,T-Tool;T-Run;T-Artifact,"T.getTool(id);T.runTool(id,input,ctx)",reference,L3,X-SHELL,本地生成 · 强度提示
+T-TEXT,T,语言文字,文本处理,tool,T,true,12,,T-Tool;T-Run;T-Artifact,"T.getTool(id);T.runTool(id,input,ctx)",active,L4,K-WRITING;K-GUWEN,统计 · 替换 · 清洗
+T-LEDGER,T,事务效率,记账本,tool,T,true,13,,T-Tool;T-Run;T-Artifact,"T.getTool(id);T.runTool(id,input,ctx)",reference,L3,X-SHELL,收支台账 · 月度结余
+T-CONVERT,T,语言文字,格式处理,tool,T,true,14,,T-Tool;T-Run;T-Artifact,"T.getTool(id);T.runTool(id,input,ctx)",active,L4,K-SOURCE,JSON / YAML / XML / CSV / TSV · Base64 / URL / 时间戳
+T-MATRIX,T,决策智能,权衡矩阵,tool,T,true,15,,T-Tool;T-Run;T-Artifact,"T.getTool(id);T.runTool(id,input,ctx)",reference,L3,K-METHOD;B-BUILD-ADR,多因素比较与权重
+T-AI,T,决策智能,AI 工坊,tool,T,true,16,,T-Tool;T-Run;T-Artifact,"T.getTool(id);T.runTool(id,input,ctx)",active,L4,B-META;B-ASSET-MODEL,提示词 · 本地模型开关
+T-GUIDE,T,入口帮助,使用说明,tool,T,true,17,,T-Tool;T-Run;T-Artifact,"T.getTool(id);T.runTool(id,input,ctx)",active,L4,X-SHELL,步骤 · 快捷键 · 自检
+B-BUILD-STATUS,B,B-BUILD,现状,build-pane,B,true,1,,B-Record:metric;B-Status,B.listRecords(type);B.getRecord(id);B.getStatus(),new,L1,B-BUILD;B-META;B-ASSET;T-SHELL;K-SOURCE,首屏默认面板；先回答‘现在建到哪’。
+B-BUILD-CHANGE,B,B-BUILD,变更,build-pane,B,true,2,,B-Record:decision;B-Record:risk;B-Record:roadmap;B-Record:insight,B.listRecords(type);B.getRecord(id);B.getStatus(),new,L1,B-BUILD;B-META;B-ASSET;T-SHELL;K-SOURCE,B6 决策表与 B7 洞察重排到此；计算动作仍回 T。
+B-BUILD-GATE,B,B-BUILD,验收,build-pane,B,true,3,,B-Record:gate;B-Record:review;B-Record:metric,B.listRecords(type);B.getRecord(id);B.getStatus(),new,L1,B-BUILD;B-META;B-ASSET;T-SHELL;K-SOURCE,P4/探针/几何/内容核验统一落这里。
+B-META-STANDARD,B,B-META,标准,build-pane,B,true,1,,B-Record:standard;B-Record:pattern,B.listRecords(type);B.getRecord(id);B.getStatus(),new,L1,B-BUILD;B-META;B-ASSET;T-SHELL;K-SOURCE,把‘什么是对的’写成可引用标准，不写成长篇散文。
+B-META-REFERENCE,B,B-META,参考,build-pane,B,true,2,,B-Record:reference;B-Asset:model,B.listRecords(type);B.getRecord(id);B.getStatus(),new,L2,B-BUILD;B-META;B-ASSET;T-SHELL;K-SOURCE,B1/B2/B5 保留为参考层；价格/状态归器用，方法归法式。
+B-META-TERM,B,B-META,词典,build-pane,B,true,3,,B-Record:term;B-Asset:term,B.listRecords(type);B.getRecord(id);B.getStatus(),new,L2,B-BUILD;B-META;B-ASSET;T-SHELL;K-SOURCE,与 K 的 616 条学科术语分开；标题必须带‘AI/工程’限定。
+B-ASSET-TOOL,B,B-ASSET,工具册,build-pane,B,true,1,,B-Asset:tool;B-Record:evaluation,B.listRecords(type);B.getRecord(id);B.getStatus(),new,L1,B-BUILD;B-META;B-ASSET;T-SHELL;K-SOURCE,只登记治理信息；运行界面和实现归 T。
+B-ASSET-MODEL,B,B-ASSET,模型册,build-pane,B,true,2,,B-Asset:model;B-Record:access,B.listRecords(type);B.getRecord(id);B.getStatus(),new,L1,B-BUILD;B-META;B-ASSET;T-SHELL;K-SOURCE,不是 K 的 80 件学科模型；两套命名空间。
+B-ASSET-DATA,B,B-ASSET,数据册,build-pane,B,true,3,,B-Asset:data;B-Record:license,B.listRecords(type);B.getRecord(id);B.getStatus(),new,L1,B-BUILD;B-META;B-ASSET;T-SHELL;K-SOURCE,数据源登记；题库主数据仍归 X-PRACTICE。
+X-SHELL,X,总装面,守中致通·壳,assembly-shell,X,true,1,,X-View,X.navigate(route);X.search(query);X.pin(objectId);X.getHealth(),active,L4,K-MASTER;T-SHELL;B-BUILD;X-PRACTICE,只做导航、搜索、主题、快捷方式、健康；不拥任何正文。
+X-PRACTICE,X,练习闭环,练习与掌握,practice-loop,X,true,2,,X-Question;X-Attempt;X-WrongItem;X-Mastery;X-Progress,X.startPractice(filter);X.submitAttempt(attempt);X.getWrongbook();X.getMastery();X.getProgress(),active,L4,K-CONCEPT;K-METHOD;K-MODEL;T-SOLVE,970 题主数据、判分、错题、掌握度、进度归此；K 只保留只读入口。
+S-STORE,S,底座,源仓,source-store,S,true,0,,S-Manifest;K-Card;T-Run;B-Record;X-Attempt,"S.read(id);S.writeViaOwner(id, patch)",active,L3,,content/ 下的 JSON/MD 事实源；唯一可写正文
+S-INDEX,S,底座,索引,index-service,S,true,0,,S-Manifest;S-Index,S.rebuildIndex();S.search(query),active,L2,,搜索、板块、工具、建设表、题库索引；可重建，不是事实源
+S-BUILD,S,底座,构建,build-pipeline,S,true,0,,S-Manifest;S-Snapshot,S.validate();S.build();S.gate(),active,L3,,校验 → 打包 → 生成单文件/静态产物 → 门禁
+S-RUNTIME,S,底座,运行时,runtime,S,true,0,,S-Event;T-Run,S.runtimeInfo();S.dispatch(command),active,L3,,本地浏览器、悬浮窗、工具执行、离线数据加载
+S-OBS,S,底座,观测,observability,S,true,0,,S-Event;S-Snapshot;B-Record:metric,S.health();S.log(event);S.snapshot(),partial,L2,,健康探针、门禁结果、错误日志、性能与内容债指标
+T-LOGIC,T,retired,逻辑与思维（已移出）,retired,K,false,99,,K-Card:method,K.getMethod(id),retired,L0,K-METHOD,M5D8 已移出运行时；T 最多保留只读查看器，不占 17 工具名额。

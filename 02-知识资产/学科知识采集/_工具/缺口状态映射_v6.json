@@ -1,0 +1,5447 @@
+{
+ "100-01": {
+  "status": "OPEN",
+  "round": 36,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 480
+ },
+ "100-02": {
+  "status": "OPEN",
+  "round": 36,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 481
+ },
+ "100-03": {
+  "status": "OPEN",
+  "round": 46,
+  "level": "低",
+  "basis": "v3:slice/own_segment_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 482
+ },
+ "100-04": {
+  "status": "OPEN",
+  "round": 46,
+  "level": "低",
+  "basis": "v3:slice/own_segment_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 483
+ },
+ "100-05": {
+  "status": "OPEN",
+  "round": 46,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 484
+ },
+ "100-06": {
+  "status": "OPEN",
+  "round": 36,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 485
+ },
+ "101-01": {
+  "status": "OPEN",
+  "round": 46,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 518
+ },
+ "101-02": {
+  "status": "OPEN",
+  "round": 54,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 519
+ },
+ "101-03": {
+  "status": "OPEN",
+  "round": 46,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 520
+ },
+ "129-01": {
+  "status": "OPEN",
+  "round": 58,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 867
+ },
+ "129-02": {
+  "status": "OPEN",
+  "round": 58,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 868
+ },
+ "129-03": {
+  "status": "OPEN",
+  "round": 58,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 869
+ },
+ "130-01": {
+  "status": "OPEN",
+  "round": 58,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 870
+ },
+ "130-02": {
+  "status": "OPEN",
+  "round": 58,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 871
+ },
+ "130-03": {
+  "status": "OPEN",
+  "round": 58,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 872
+ },
+ "131-01": {
+  "status": "OPEN",
+  "round": 58,
+  "level": "低",
+  "basis": "v3:slice/own_segment_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 873
+ },
+ "131-02": {
+  "status": "OPEN",
+  "round": 58,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 874
+ },
+ "131-03": {
+  "status": "OPEN",
+  "round": 58,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 875
+ },
+ "132-01": {
+  "status": "OPEN",
+  "round": 60,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 883
+ },
+ "132-02": {
+  "status": "HOLD",
+  "round": 60,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 883
+ },
+ "132-03": {
+  "status": "HOLD",
+  "round": 60,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 883
+ },
+ "133-01": {
+  "status": "HOLD",
+  "round": 60,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 883
+ },
+ "133-02": {
+  "status": "HOLD",
+  "round": 60,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 883
+ },
+ "133-03": {
+  "status": "HOLD",
+  "round": 60,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 883
+ },
+ "134-01": {
+  "status": "HOLD",
+  "round": 60,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 883
+ },
+ "134-02": {
+  "status": "HOLD",
+  "round": 60,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 883
+ },
+ "134-03": {
+  "status": "HOLD",
+  "round": 60,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 883
+ },
+ "135-01": {
+  "status": "OPEN",
+  "round": 60,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 902
+ },
+ "135-02": {
+  "status": "OPEN",
+  "round": 60,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 903
+ },
+ "135-03": {
+  "status": "OPEN",
+  "round": 61,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 904
+ },
+ "136-01": {
+  "status": "OPEN",
+  "round": 60,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 907
+ },
+ "136-02": {
+  "status": "OPEN",
+  "round": 61,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 908
+ },
+ "136-03": {
+  "status": "OPEN",
+  "round": 60,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 909
+ },
+ "137-01": {
+  "status": "OPEN",
+  "round": 60,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 912
+ },
+ "137-02": {
+  "status": "OPEN",
+  "round": 60,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 913
+ },
+ "137-03": {
+  "status": "OPEN",
+  "round": 60,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 914
+ },
+ "138-01": {
+  "status": "OPEN",
+  "round": 61,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 923
+ },
+ "138-02": {
+  "status": "OPEN",
+  "round": 61,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 924
+ },
+ "138-03": {
+  "status": "OPEN",
+  "round": 61,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 925
+ },
+ "139-01": {
+  "status": "OPEN",
+  "round": 61,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 928
+ },
+ "139-02": {
+  "status": "OPEN",
+  "round": 61,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 929
+ },
+ "139-03": {
+  "status": "OPEN",
+  "round": 61,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 930
+ },
+ "140-01": {
+  "status": "OPEN",
+  "round": 61,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 933
+ },
+ "140-02": {
+  "status": "OPEN",
+  "round": 61,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 934
+ },
+ "140-03": {
+  "status": "OPEN",
+  "round": 61,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 935
+ },
+ "141-01": {
+  "status": "OPEN",
+  "round": 62,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 945
+ },
+ "141-02": {
+  "status": "OPEN",
+  "round": 62,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 946
+ },
+ "141-03": {
+  "status": "OPEN",
+  "round": 62,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 947
+ },
+ "142-01": {
+  "status": "OPEN",
+  "round": 62,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 948
+ },
+ "142-02": {
+  "status": "OPEN",
+  "round": 62,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 949
+ },
+ "142-03": {
+  "status": "OPEN",
+  "round": 62,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 950
+ },
+ "142-04": {
+  "status": "OPEN",
+  "round": 62,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 951
+ },
+ "143-01": {
+  "status": "OPEN",
+  "round": 62,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 952
+ },
+ "143-02": {
+  "status": "OPEN",
+  "round": 62,
+  "level": "中",
+  "basis": "v3:slice/own_segment_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 953
+ },
+ "143-03": {
+  "status": "OPEN",
+  "round": 62,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 954
+ },
+ "143-04": {
+  "status": "OPEN",
+  "round": 62,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 955
+ },
+ "144-01": {
+  "status": "OPEN",
+  "round": 83,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 960
+ },
+ "144-02": {
+  "status": "OPEN",
+  "round": 63,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 961
+ },
+ "144-03": {
+  "status": "OPEN",
+  "round": 63,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 962
+ },
+ "144-04": {
+  "status": "OPEN",
+  "round": 63,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 963
+ },
+ "145-01": {
+  "status": "OPEN",
+  "round": 63,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 964
+ },
+ "145-02": {
+  "status": "OPEN",
+  "round": 63,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 965
+ },
+ "145-03": {
+  "status": "OPEN",
+  "round": 63,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 966
+ },
+ "145-04": {
+  "status": "OPEN",
+  "round": 63,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 967
+ },
+ "146-01": {
+  "status": "OPEN",
+  "round": 63,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 968
+ },
+ "146-02": {
+  "status": "OPEN",
+  "round": 63,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 969
+ },
+ "146-03": {
+  "status": "OPEN",
+  "round": 63,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 970
+ },
+ "146-04": {
+  "status": "OPEN",
+  "round": 63,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 971
+ },
+ "147-01": {
+  "status": "OPEN",
+  "round": 84,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 976
+ },
+ "147-02": {
+  "status": "OPEN",
+  "round": 64,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 977
+ },
+ "147-03": {
+  "status": "OPEN",
+  "round": 64,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 978
+ },
+ "148-01": {
+  "status": "OPEN",
+  "round": 85,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 979
+ },
+ "148-02": {
+  "status": "OPEN",
+  "round": 64,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 980
+ },
+ "148-03": {
+  "status": "OPEN",
+  "round": 64,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 981
+ },
+ "148-04": {
+  "status": "OPEN",
+  "round": 64,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 982
+ },
+ "149-01": {
+  "status": "OPEN",
+  "round": 87,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 983
+ },
+ "149-02": {
+  "status": "OPEN",
+  "round": 64,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 984
+ },
+ "149-03": {
+  "status": "OPEN",
+  "round": 64,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 985
+ },
+ "149-04": {
+  "status": "OPEN",
+  "round": 64,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 986
+ },
+ "150-01": {
+  "status": "OPEN",
+  "round": 65,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 991
+ },
+ "150-02": {
+  "status": "OPEN",
+  "round": 65,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 992
+ },
+ "150-03": {
+  "status": "OPEN",
+  "round": 65,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 993
+ },
+ "150-04": {
+  "status": "OPEN",
+  "round": 65,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 994
+ },
+ "151-01": {
+  "status": "OPEN",
+  "round": 82,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 995
+ },
+ "151-02": {
+  "status": "OPEN",
+  "round": 65,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 996
+ },
+ "151-03": {
+  "status": "OPEN",
+  "round": 65,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 997
+ },
+ "151-04": {
+  "status": "OPEN",
+  "round": 65,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 998
+ },
+ "152-01": {
+  "status": "OPEN",
+  "round": 65,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 999
+ },
+ "152-02": {
+  "status": "OPEN",
+  "round": 65,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1000
+ },
+ "152-03": {
+  "status": "OPEN",
+  "round": 65,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1001
+ },
+ "152-04": {
+  "status": "OPEN",
+  "round": 65,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1002
+ },
+ "153-01": {
+  "status": "OPEN",
+  "round": 83,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1007
+ },
+ "153-02": {
+  "status": "OPEN",
+  "round": 66,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1008
+ },
+ "153-03": {
+  "status": "OPEN",
+  "round": 66,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1009
+ },
+ "153-04": {
+  "status": "OPEN",
+  "round": 66,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1010
+ },
+ "154-01": {
+  "status": "OPEN",
+  "round": 66,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1011
+ },
+ "154-02": {
+  "status": "OPEN",
+  "round": 66,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1012
+ },
+ "154-03": {
+  "status": "OPEN",
+  "round": 66,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1013
+ },
+ "154-04": {
+  "status": "OPEN",
+  "round": 66,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1014
+ },
+ "155-01": {
+  "status": "OPEN",
+  "round": 86,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1015
+ },
+ "155-02": {
+  "status": "OPEN",
+  "round": 66,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1016
+ },
+ "155-03": {
+  "status": "OPEN",
+  "round": 66,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1017
+ },
+ "155-04": {
+  "status": "OPEN",
+  "round": 66,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1018
+ },
+ "156-01": {
+  "status": "OPEN",
+  "round": 86,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1023
+ },
+ "156-02": {
+  "status": "OPEN",
+  "round": 67,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1024
+ },
+ "156-03": {
+  "status": "OPEN",
+  "round": 67,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1025
+ },
+ "156-04": {
+  "status": "OPEN",
+  "round": 67,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1026
+ },
+ "157-01": {
+  "status": "OPEN",
+  "round": 87,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1027
+ },
+ "157-02": {
+  "status": "OPEN",
+  "round": 67,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1028
+ },
+ "157-03": {
+  "status": "OPEN",
+  "round": 67,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1029
+ },
+ "157-04": {
+  "status": "OPEN",
+  "round": 67,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1030
+ },
+ "158-01": {
+  "status": "OPEN",
+  "round": 88,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1031
+ },
+ "158-02": {
+  "status": "OPEN",
+  "round": 67,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1032
+ },
+ "158-03": {
+  "status": "OPEN",
+  "round": 67,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1033
+ },
+ "158-04": {
+  "status": "OPEN",
+  "round": 67,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1034
+ },
+ "159-01": {
+  "status": "OPEN",
+  "round": 84,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1039
+ },
+ "159-02": {
+  "status": "OPEN",
+  "round": 68,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1040
+ },
+ "159-03": {
+  "status": "OPEN",
+  "round": 68,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1041
+ },
+ "159-04": {
+  "status": "OPEN",
+  "round": 68,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1042
+ },
+ "160-01": {
+  "status": "CLOSED",
+  "round": 88,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1043
+ },
+ "160-02": {
+  "status": "OPEN",
+  "round": 68,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1044
+ },
+ "160-03": {
+  "status": "OPEN",
+  "round": 68,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1045
+ },
+ "160-04": {
+  "status": "OPEN",
+  "round": 68,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1046
+ },
+ "161-01": {
+  "status": "OPEN",
+  "round": 86,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1047
+ },
+ "161-02": {
+  "status": "OPEN",
+  "round": 68,
+  "level": "高",
+  "basis": "v3:slice/own_segment_fallback_open_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 1048
+ },
+ "161-03": {
+  "status": "OPEN",
+  "round": 68,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1049
+ },
+ "161-04": {
+  "status": "OPEN",
+  "round": 68,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1050
+ },
+ "162-01": {
+  "status": "OPEN",
+  "round": 85,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1055
+ },
+ "162-02": {
+  "status": "OPEN",
+  "round": 72,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1056
+ },
+ "162-03": {
+  "status": "OPEN",
+  "round": 69,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1057
+ },
+ "162-04": {
+  "status": "OPEN",
+  "round": 69,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1058
+ },
+ "163-01": {
+  "status": "OPEN",
+  "round": 89,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1059
+ },
+ "163-02": {
+  "status": "OPEN",
+  "round": 69,
+  "level": "高",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1060
+ },
+ "163-03": {
+  "status": "OPEN",
+  "round": 69,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1061
+ },
+ "163-04": {
+  "status": "OPEN",
+  "round": 69,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1062
+ },
+ "164-01": {
+  "status": "OPEN",
+  "round": 89,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1063
+ },
+ "164-02": {
+  "status": "OPEN",
+  "round": 69,
+  "level": "高",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1064
+ },
+ "164-03": {
+  "status": "OPEN",
+  "round": 69,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1065
+ },
+ "164-04": {
+  "status": "OPEN",
+  "round": 69,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1066
+ },
+ "165-01": {
+  "status": "CLOSED",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1071
+ },
+ "165-02": {
+  "status": "OPEN",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1072
+ },
+ "165-03": {
+  "status": "OPEN",
+  "round": 70,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1073
+ },
+ "165-04": {
+  "status": "OPEN",
+  "round": 70,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1074
+ },
+ "166-01": {
+  "status": "OPEN",
+  "round": 70,
+  "level": "高",
+  "basis": "v3:slice/own_segment_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 1075
+ },
+ "166-02": {
+  "status": "OPEN",
+  "round": 70,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1076
+ },
+ "166-03": {
+  "status": "OPEN",
+  "round": 71,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1077
+ },
+ "166-04": {
+  "status": "OPEN",
+  "round": 70,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1078
+ },
+ "167-01": {
+  "status": "OPEN",
+  "round": 82,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1079
+ },
+ "167-02": {
+  "status": "OPEN",
+  "round": 70,
+  "level": "高",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1080
+ },
+ "167-03": {
+  "status": "OPEN",
+  "round": 71,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1081
+ },
+ "167-04": {
+  "status": "OPEN",
+  "round": 70,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1082
+ },
+ "168-01": {
+  "status": "OPEN",
+  "round": 71,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 1099
+ },
+ "168-02": {
+  "status": "OPEN",
+  "round": 71,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1089
+ },
+ "168-03": {
+  "status": "HOLD",
+  "round": 71,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1100
+ },
+ "168-04": {
+  "status": "OPEN",
+  "round": 71,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1101
+ },
+ "169-01": {
+  "status": "OPEN",
+  "round": 71,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 1090
+ },
+ "169-02": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1100
+ },
+ "169-03": {
+  "status": "HOLD",
+  "round": 71,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1100
+ },
+ "169-04": {
+  "status": "HOLD",
+  "round": 71,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1101
+ },
+ "170-01": {
+  "status": "HOLD",
+  "round": 72,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1099
+ },
+ "170-02": {
+  "status": "OPEN",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1100
+ },
+ "170-03": {
+  "status": "HOLD",
+  "round": 71,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1101
+ },
+ "170-04": {
+  "status": "HOLD",
+  "round": 71,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1101
+ },
+ "171-01": {
+  "status": "HOLD",
+  "round": 72,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1118
+ },
+ "172-01": {
+  "status": "HOLD",
+  "round": 72,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1118
+ },
+ "173-01": {
+  "status": "OPEN",
+  "round": 72,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 1112
+ },
+ "176-01": {
+  "status": "OPEN",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1138
+ },
+ "180-01": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1163
+ },
+ "180-02": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1163
+ },
+ "180-03": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1167
+ },
+ "181-01": {
+  "status": "OPEN",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1153
+ },
+ "181-02": {
+  "status": "OPEN",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1172
+ },
+ "181-03": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1167
+ },
+ "182-01": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1163
+ },
+ "182-02": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1163
+ },
+ "182-03": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1163
+ },
+ "182-04": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1167
+ },
+ "183-01": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1163
+ },
+ "183-02": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1167
+ },
+ "184-01": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1163
+ },
+ "184-02": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1167
+ },
+ "185-01": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1163
+ },
+ "185-02": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1167
+ },
+ "186-01": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1163
+ },
+ "186-02": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1167
+ },
+ "187-01": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1167
+ },
+ "188-01": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1163
+ },
+ "188-02": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1167
+ },
+ "189-01": {
+  "status": "OPEN",
+  "round": 90,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1154
+ },
+ "189-02": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1163
+ },
+ "189-03": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1163
+ },
+ "190-01": {
+  "status": "OPEN",
+  "round": 81,
+  "level": "高",
+  "basis": "v3:slice/own_segment_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 1155
+ },
+ "190-02": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1163
+ },
+ "190-03": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1163
+ },
+ "191-01": {
+  "status": "CLOSED",
+  "round": 81,
+  "level": "高",
+  "basis": "v3:slice/own_segment_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 1156
+ },
+ "191-02": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1163
+ },
+ "191-03": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1163
+ },
+ "192-01": {
+  "status": "OPEN",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1157
+ },
+ "192-02": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1163
+ },
+ "193-01": {
+  "status": "OPEN",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1158
+ },
+ "193-02": {
+  "status": "OPEN",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1159
+ },
+ "193-03": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1163
+ },
+ "194-01": {
+  "status": "CLOSED",
+  "round": 91,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1362
+ },
+ "194-04": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1167
+ },
+ "195-01": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1163
+ },
+ "195-02": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1163
+ },
+ "195-03": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1167
+ },
+ "196-01": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1163
+ },
+ "196-02": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1167
+ },
+ "197-01": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1167
+ },
+ "197-02": {
+  "status": "HOLD",
+  "round": 73,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1167
+ },
+ "198-01": {
+  "status": "OPEN",
+  "round": 81,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1194
+ },
+ "198-02": {
+  "status": "OPEN",
+  "round": 81,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1199
+ },
+ "199-01": {
+  "status": "OPEN",
+  "round": 81,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1195
+ },
+ "199-02": {
+  "status": "OPEN",
+  "round": 81,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1192
+ },
+ "199-03": {
+  "status": "OPEN",
+  "round": 81,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1196
+ },
+ "200-01": {
+  "status": "OPEN",
+  "round": 81,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1197
+ },
+ "200-02": {
+  "status": "OPEN",
+  "round": 91,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1193
+ },
+ "200-03": {
+  "status": "OPEN",
+  "round": 81,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1198
+ },
+ "201-01": {
+  "status": "OPEN",
+  "round": 82,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1213
+ },
+ "202-01": {
+  "status": "OPEN",
+  "round": 82,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1212
+ },
+ "202-02": {
+  "status": "OPEN",
+  "round": 82,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1214
+ },
+ "204-01": {
+  "status": "OPEN",
+  "round": 83,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1225
+ },
+ "204-02": {
+  "status": "OPEN",
+  "round": 83,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1227
+ },
+ "205-01": {
+  "status": "OPEN",
+  "round": 83,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1226
+ },
+ "205-02": {
+  "status": "OPEN",
+  "round": 83,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1228
+ },
+ "207-01": {
+  "status": "OPEN",
+  "round": 84,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1241
+ },
+ "207-02": {
+  "status": "OPEN",
+  "round": 84,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1243
+ },
+ "208-01": {
+  "status": "OPEN",
+  "round": 92,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1242
+ },
+ "208-02": {
+  "status": "OPEN",
+  "round": 84,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1244
+ },
+ "210-01": {
+  "status": "OPEN",
+  "round": 85,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1257
+ },
+ "210-02": {
+  "status": "OPEN",
+  "round": 85,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1259
+ },
+ "211-01": {
+  "status": "OPEN",
+  "round": 92,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1258
+ },
+ "211-02": {
+  "status": "OPEN",
+  "round": 85,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1260
+ },
+ "213-01": {
+  "status": "OPEN",
+  "round": 86,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1273
+ },
+ "213-02": {
+  "status": "OPEN",
+  "round": 86,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1275
+ },
+ "214-01": {
+  "status": "OPEN",
+  "round": 86,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1274
+ },
+ "214-02": {
+  "status": "OPEN",
+  "round": 86,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1276
+ },
+ "216-01": {
+  "status": "OPEN",
+  "round": 87,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1289
+ },
+ "216-02": {
+  "status": "OPEN",
+  "round": 87,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1291
+ },
+ "216-03": {
+  "status": "OPEN",
+  "round": 87,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1292
+ },
+ "217-01": {
+  "status": "OPEN",
+  "round": 87,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1290
+ },
+ "217-02": {
+  "status": "OPEN",
+  "round": 87,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1293
+ },
+ "217-03": {
+  "status": "OPEN",
+  "round": 87,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1294
+ },
+ "219-01": {
+  "status": "OPEN",
+  "round": 88,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1305
+ },
+ "219-02": {
+  "status": "OPEN",
+  "round": 88,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1307
+ },
+ "219-03": {
+  "status": "OPEN",
+  "round": 88,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1308
+ },
+ "220-01": {
+  "status": "OPEN",
+  "round": 92,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1306
+ },
+ "220-02": {
+  "status": "OPEN",
+  "round": 88,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1309
+ },
+ "220-03": {
+  "status": "OPEN",
+  "round": 88,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1310
+ },
+ "221-01": {
+  "status": "OPEN",
+  "round": 88,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1311
+ },
+ "221-02": {
+  "status": "OPEN",
+  "round": 88,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1312
+ },
+ "222-01": {
+  "status": "OPEN",
+  "round": 89,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1325
+ },
+ "222-02": {
+  "status": "OPEN",
+  "round": 89,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1327
+ },
+ "222-03": {
+  "status": "OPEN",
+  "round": 89,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1328
+ },
+ "223-01": {
+  "status": "OPEN",
+  "round": 94,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1326
+ },
+ "223-02": {
+  "status": "OPEN",
+  "round": 89,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1329
+ },
+ "223-03": {
+  "status": "OPEN",
+  "round": 89,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1330
+ },
+ "224-01": {
+  "status": "OPEN",
+  "round": 89,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1331
+ },
+ "226-01": {
+  "status": "OPEN",
+  "round": 90,
+  "level": "中",
+  "basis": "v3:slice/own_segment_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 1350
+ },
+ "226-02": {
+  "status": "OPEN",
+  "round": 90,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1351
+ },
+ "228-01": {
+  "status": "OPEN",
+  "round": 92,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1369
+ },
+ "228-02": {
+  "status": "OPEN",
+  "round": 91,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1370
+ },
+ "228-03": {
+  "status": "OPEN",
+  "round": 91,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1371
+ },
+ "229-01": {
+  "status": "OPEN",
+  "round": 91,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1372
+ },
+ "229-02": {
+  "status": "OPEN",
+  "round": 91,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1373
+ },
+ "230-01": {
+  "status": "OPEN",
+  "round": 91,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1368
+ },
+ "230-02": {
+  "status": "OPEN",
+  "round": 91,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1374
+ },
+ "230-03": {
+  "status": "OPEN",
+  "round": 91,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1375
+ },
+ "231-01": {
+  "status": "OPEN",
+  "round": 92,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1384
+ },
+ "231-02": {
+  "status": "OPEN",
+  "round": 92,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1390
+ },
+ "231-03": {
+  "status": "OPEN",
+  "round": 92,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1390
+ },
+ "232-01": {
+  "status": "OPEN",
+  "round": 92,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1385
+ },
+ "232-02": {
+  "status": "OPEN",
+  "round": 92,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1391
+ },
+ "232-03": {
+  "status": "OPEN",
+  "round": 92,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1391
+ },
+ "233-01": {
+  "status": "OPEN",
+  "round": 92,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1386
+ },
+ "233-02": {
+  "status": "OPEN",
+  "round": 92,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1392
+ },
+ "233-03": {
+  "status": "OPEN",
+  "round": 92,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1392
+ },
+ "234-01": {
+  "status": "CLOSED",
+  "round": 98,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1393
+ },
+ "234-02": {
+  "status": "OPEN",
+  "round": 94,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1394
+ },
+ "234-03": {
+  "status": "CLOSED",
+  "round": 98,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1402
+ },
+ "234-04": {
+  "status": "OPEN",
+  "round": 93,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1402
+ },
+ "235-01": {
+  "status": "OPEN",
+  "round": 93,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1407
+ },
+ "235-02": {
+  "status": "OPEN",
+  "round": 93,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1408
+ },
+ "235-03": {
+  "status": "OPEN",
+  "round": 93,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1409
+ },
+ "236-01": {
+  "status": "OPEN",
+  "round": 93,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1410
+ },
+ "236-02": {
+  "status": "OPEN",
+  "round": 93,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1411
+ },
+ "236-03": {
+  "status": "OPEN",
+  "round": 93,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1412
+ },
+ "237-01": {
+  "status": "OPEN",
+  "round": 94,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1428
+ },
+ "237-02": {
+  "status": "OPEN",
+  "round": 94,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1429
+ },
+ "237-03": {
+  "status": "OPEN",
+  "round": 94,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1430
+ },
+ "238-01": {
+  "status": "OPEN",
+  "round": 94,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1431
+ },
+ "238-02": {
+  "status": "OPEN",
+  "round": 94,
+  "level": "高",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1432
+ },
+ "238-03": {
+  "status": "OPEN",
+  "round": 94,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1433
+ },
+ "239-01": {
+  "status": "OPEN",
+  "round": 95,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1443
+ },
+ "239-02": {
+  "status": "OPEN",
+  "round": 95,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1444
+ },
+ "239-03": {
+  "status": "OPEN",
+  "round": 95,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1445
+ },
+ "240-01": {
+  "status": "OPEN",
+  "round": 95,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1446
+ },
+ "240-02": {
+  "status": "OPEN",
+  "round": 95,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1447
+ },
+ "240-03": {
+  "status": "OPEN",
+  "round": 95,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1448
+ },
+ "241-01": {
+  "status": "OPEN",
+  "round": 96,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1460
+ },
+ "241-02": {
+  "status": "OPEN",
+  "round": 96,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1461
+ },
+ "241-03": {
+  "status": "OPEN",
+  "round": 96,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1462
+ },
+ "242-01": {
+  "status": "OPEN",
+  "round": 96,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1463
+ },
+ "242-02": {
+  "status": "OPEN",
+  "round": 96,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1464
+ },
+ "242-03": {
+  "status": "OPEN",
+  "round": 96,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1465
+ },
+ "243-01": {
+  "status": "CLOSED",
+  "round": 98,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1480
+ },
+ "243-02": {
+  "status": "OPEN",
+  "round": 97,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1481
+ },
+ "243-03": {
+  "status": "OPEN",
+  "round": 97,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1482
+ },
+ "244-01": {
+  "status": "OPEN",
+  "round": 97,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1483
+ },
+ "244-02": {
+  "status": "OPEN",
+  "round": 97,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1484
+ },
+ "244-03": {
+  "status": "OPEN",
+  "round": 97,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1485
+ },
+ "245-01": {
+  "status": "OPEN",
+  "round": 105,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1501
+ },
+ "245-02": {
+  "status": "OPEN",
+  "round": 98,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1502
+ },
+ "245-03": {
+  "status": "OPEN",
+  "round": 98,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1503
+ },
+ "246-01": {
+  "status": "OPEN",
+  "round": 99,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1504
+ },
+ "246-02": {
+  "status": "OPEN",
+  "round": 98,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1505
+ },
+ "246-03": {
+  "status": "OPEN",
+  "round": 98,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1506
+ },
+ "247-01": {
+  "status": "OPEN",
+  "round": 100,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1521
+ },
+ "247-02": {
+  "status": "OPEN",
+  "round": 107,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1522
+ },
+ "247-03": {
+  "status": "OPEN",
+  "round": 100,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1523
+ },
+ "248-01": {
+  "status": "OPEN",
+  "round": 104,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1524
+ },
+ "248-02": {
+  "status": "OPEN",
+  "round": 108,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1525
+ },
+ "248-03": {
+  "status": "OPEN",
+  "round": 100,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1526
+ },
+ "249-01": {
+  "status": "OPEN",
+  "round": 105,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1537
+ },
+ "249-02": {
+  "status": "CLOSED",
+  "round": 101,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1543
+ },
+ "249-03": {
+  "status": "OPEN",
+  "round": 105,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1544
+ },
+ "250-01": {
+  "status": "CLOSED",
+  "round": 104,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1545
+ },
+ "250-02": {
+  "status": "OPEN",
+  "round": 98,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1546
+ },
+ "250-03": {
+  "status": "OPEN",
+  "round": 98,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1547
+ },
+ "251-01": {
+  "status": "OPEN",
+  "round": 102,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1553
+ },
+ "251-02": {
+  "status": "HOLD",
+  "round": 101,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1553
+ },
+ "251-03": {
+  "status": "HOLD",
+  "round": 101,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1553
+ },
+ "252-01": {
+  "status": "OPEN",
+  "round": 101,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1553
+ },
+ "252-02": {
+  "status": "HOLD",
+  "round": 101,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1553
+ },
+ "252-03": {
+  "status": "HOLD",
+  "round": 101,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1553
+ },
+ "253-01": {
+  "status": "OPEN",
+  "round": 103,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 1555
+ },
+ "253-02": {
+  "status": "HOLD",
+  "round": 102,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1555
+ },
+ "253-03": {
+  "status": "HOLD",
+  "round": 102,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1555
+ },
+ "254-01": {
+  "status": "OPEN",
+  "round": 102,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1555
+ },
+ "254-02": {
+  "status": "HOLD",
+  "round": 102,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1555
+ },
+ "254-03": {
+  "status": "HOLD",
+  "round": 102,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1555
+ },
+ "254-04": {
+  "status": "HOLD",
+  "round": 102,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1555
+ },
+ "255-01": {
+  "status": "OPEN",
+  "round": 103,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 1557
+ },
+ "255-02": {
+  "status": "HOLD",
+  "round": 140,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1557
+ },
+ "255-03": {
+  "status": "HOLD",
+  "round": 103,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1557
+ },
+ "256-01": {
+  "status": "OPEN",
+  "round": 103,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1557
+ },
+ "256-02": {
+  "status": "HOLD",
+  "round": 103,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1557
+ },
+ "256-03": {
+  "status": "HOLD",
+  "round": 103,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1557
+ },
+ "256-04": {
+  "status": "HOLD",
+  "round": 103,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1557
+ },
+ "257-01": {
+  "status": "OPEN",
+  "round": 104,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1559
+ },
+ "257-02": {
+  "status": "HOLD",
+  "round": 104,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1559
+ },
+ "257-03": {
+  "status": "HOLD",
+  "round": 104,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1559
+ },
+ "258-01": {
+  "status": "OPEN",
+  "round": 104,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1559
+ },
+ "258-02": {
+  "status": "HOLD",
+  "round": 104,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1559
+ },
+ "258-03": {
+  "status": "HOLD",
+  "round": 104,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1559
+ },
+ "258-04": {
+  "status": "HOLD",
+  "round": 104,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1559
+ },
+ "259-01": {
+  "status": "OPEN",
+  "round": 106,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1561
+ },
+ "259-02": {
+  "status": "HOLD",
+  "round": 105,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1561
+ },
+ "259-03": {
+  "status": "HOLD",
+  "round": 105,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1561
+ },
+ "260-01": {
+  "status": "OPEN",
+  "round": 105,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1561
+ },
+ "260-02": {
+  "status": "HOLD",
+  "round": 105,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1561
+ },
+ "260-03": {
+  "status": "HOLD",
+  "round": 105,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1561
+ },
+ "260-04": {
+  "status": "HOLD",
+  "round": 105,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1561
+ },
+ "261-01": {
+  "status": "OPEN",
+  "round": 106,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1563
+ },
+ "261-02": {
+  "status": "HOLD",
+  "round": 106,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1563
+ },
+ "261-03": {
+  "status": "HOLD",
+  "round": 106,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1563
+ },
+ "262-01": {
+  "status": "OPEN",
+  "round": 106,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1563
+ },
+ "262-02": {
+  "status": "HOLD",
+  "round": 106,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1563
+ },
+ "262-03": {
+  "status": "HOLD",
+  "round": 106,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1563
+ },
+ "262-04": {
+  "status": "HOLD",
+  "round": 106,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1563
+ },
+ "263-01": {
+  "status": "CLOSED",
+  "round": 111,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 1565
+ },
+ "263-02": {
+  "status": "HOLD",
+  "round": 107,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1565
+ },
+ "263-03": {
+  "status": "HOLD",
+  "round": 107,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1565
+ },
+ "264-01": {
+  "status": "OPEN",
+  "round": 107,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1565
+ },
+ "264-02": {
+  "status": "HOLD",
+  "round": 107,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1565
+ },
+ "264-03": {
+  "status": "HOLD",
+  "round": 107,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1565
+ },
+ "264-04": {
+  "status": "HOLD",
+  "round": 107,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1565
+ },
+ "265-01": {
+  "status": "OPEN",
+  "round": 108,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1567
+ },
+ "265-02": {
+  "status": "HOLD",
+  "round": 121,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1567
+ },
+ "265-03": {
+  "status": "HOLD",
+  "round": 108,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1567
+ },
+ "266-01": {
+  "status": "OPEN",
+  "round": 108,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1567
+ },
+ "266-02": {
+  "status": "HOLD",
+  "round": 109,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1567
+ },
+ "266-03": {
+  "status": "HOLD",
+  "round": 109,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1567
+ },
+ "266-04": {
+  "status": "HOLD",
+  "round": 108,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1567
+ },
+ "267-01": {
+  "status": "CLOSED",
+  "round": 120,
+  "level": "高",
+  "basis": "v3:slice/own_segment_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 1569
+ },
+ "267-02": {
+  "status": "HOLD",
+  "round": 121,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 2,
+  "line": 1569
+ },
+ "267-03": {
+  "status": "HOLD",
+  "round": 116,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_shared",
+  "own": 0,
+  "shared": 1,
+  "line": 1569
+ },
+ "268-01": {
+  "status": "HOLD",
+  "round": 109,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1569
+ },
+ "268-02": {
+  "status": "HOLD",
+  "round": 109,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1569
+ },
+ "268-03": {
+  "status": "HOLD",
+  "round": 109,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1569
+ },
+ "268-04": {
+  "status": "HOLD",
+  "round": 109,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1569
+ },
+ "269-01": {
+  "status": "OPEN",
+  "round": 110,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 1572
+ },
+ "269-02": {
+  "status": "CLOSED",
+  "round": 113,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1572
+ },
+ "269-03": {
+  "status": "CLOSED",
+  "round": 113,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1572
+ },
+ "269-04": {
+  "status": "HOLD",
+  "round": 110,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1572
+ },
+ "270-01": {
+  "status": "HOLD",
+  "round": 110,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1572
+ },
+ "270-02": {
+  "status": "HOLD",
+  "round": 110,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1572
+ },
+ "270-03": {
+  "status": "HOLD",
+  "round": 110,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1572
+ },
+ "270-04": {
+  "status": "HOLD",
+  "round": 110,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1572
+ },
+ "271-01": {
+  "status": "CLOSED",
+  "round": 120,
+  "level": "高",
+  "basis": "v3:slice/own_segment_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 1574
+ },
+ "271-02": {
+  "status": "OPEN",
+  "round": 118,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 1574
+ },
+ "271-03": {
+  "status": "HOLD",
+  "round": 111,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1574
+ },
+ "272-01": {
+  "status": "HOLD",
+  "round": 111,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1574
+ },
+ "272-02": {
+  "status": "HOLD",
+  "round": 111,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1574
+ },
+ "272-03": {
+  "status": "HOLD",
+  "round": 111,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1574
+ },
+ "272-04": {
+  "status": "HOLD",
+  "round": 111,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1574
+ },
+ "273-01": {
+  "status": "OPEN",
+  "round": 112,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1576
+ },
+ "273-02": {
+  "status": "HOLD",
+  "round": 112,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1576
+ },
+ "273-03": {
+  "status": "HOLD",
+  "round": 112,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1576
+ },
+ "274-01": {
+  "status": "HOLD",
+  "round": 112,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1576
+ },
+ "274-02": {
+  "status": "HOLD",
+  "round": 112,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1576
+ },
+ "274-03": {
+  "status": "HOLD",
+  "round": 112,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1576
+ },
+ "274-04": {
+  "status": "HOLD",
+  "round": 112,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1576
+ },
+ "275-01": {
+  "status": "OPEN",
+  "round": 113,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1578
+ },
+ "275-02": {
+  "status": "HOLD",
+  "round": 113,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1578
+ },
+ "275-03": {
+  "status": "HOLD",
+  "round": 113,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1578
+ },
+ "275-04": {
+  "status": "HOLD",
+  "round": 113,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1578
+ },
+ "276-01": {
+  "status": "HOLD",
+  "round": 113,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1578
+ },
+ "276-02": {
+  "status": "HOLD",
+  "round": 113,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1578
+ },
+ "276-03": {
+  "status": "HOLD",
+  "round": 113,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1578
+ },
+ "276-04": {
+  "status": "HOLD",
+  "round": 113,
+  "level": "未标",
+  "basis": "v3:slice/no_own_segment_mention_only",
+  "own": 0,
+  "shared": 0,
+  "line": 1578
+ },
+ "277-01": {
+  "status": "OPEN",
+  "round": 114,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1580
+ },
+ "277-02": {
+  "status": "OPEN",
+  "round": 114,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1580
+ },
+ "277-03": {
+  "status": "OPEN",
+  "round": 114,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1580
+ },
+ "277-04": {
+  "status": "OPEN",
+  "round": 114,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1580
+ },
+ "278-01": {
+  "status": "OPEN",
+  "round": 114,
+  "level": "高",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1580
+ },
+ "278-02": {
+  "status": "OPEN",
+  "round": 114,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1580
+ },
+ "278-03": {
+  "status": "OPEN",
+  "round": 114,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1580
+ },
+ "278-04": {
+  "status": "OPEN",
+  "round": 114,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1580
+ },
+ "279-01": {
+  "status": "OPEN",
+  "round": 115,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1582
+ },
+ "279-02": {
+  "status": "OPEN",
+  "round": 115,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1582
+ },
+ "279-03": {
+  "status": "OPEN",
+  "round": 115,
+  "level": "高",
+  "basis": "v3:slice/own_segment_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 1582
+ },
+ "279-04": {
+  "status": "OPEN",
+  "round": 115,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1582
+ },
+ "280-01": {
+  "status": "OPEN",
+  "round": 115,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1582
+ },
+ "280-02": {
+  "status": "OPEN",
+  "round": 115,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1582
+ },
+ "280-03": {
+  "status": "OPEN",
+  "round": 115,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1582
+ },
+ "280-04": {
+  "status": "OPEN",
+  "round": 115,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1582
+ },
+ "281-01": {
+  "status": "OPEN",
+  "round": 116,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1584
+ },
+ "281-02": {
+  "status": "OPEN",
+  "round": 116,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1584
+ },
+ "281-03": {
+  "status": "OPEN",
+  "round": 116,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1584
+ },
+ "281-04": {
+  "status": "OPEN",
+  "round": 116,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1584
+ },
+ "282-01": {
+  "status": "OPEN",
+  "round": 116,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1584
+ },
+ "282-02": {
+  "status": "OPEN",
+  "round": 116,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1584
+ },
+ "282-03": {
+  "status": "OPEN",
+  "round": 116,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1584
+ },
+ "282-04": {
+  "status": "OPEN",
+  "round": 116,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1584
+ },
+ "283-01": {
+  "status": "OPEN",
+  "round": 117,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1586
+ },
+ "283-02": {
+  "status": "OPEN",
+  "round": 117,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1586
+ },
+ "283-03": {
+  "status": "OPEN",
+  "round": 117,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1586
+ },
+ "284-01": {
+  "status": "OPEN",
+  "round": 117,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1586
+ },
+ "284-02": {
+  "status": "OPEN",
+  "round": 117,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1586
+ },
+ "284-03": {
+  "status": "OPEN",
+  "round": 117,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1586
+ },
+ "284-04": {
+  "status": "OPEN",
+  "round": 117,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1586
+ },
+ "285-01": {
+  "status": "OPEN",
+  "round": 118,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1588
+ },
+ "285-02": {
+  "status": "OPEN",
+  "round": 118,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1588
+ },
+ "285-03": {
+  "status": "OPEN",
+  "round": 118,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1588
+ },
+ "286-01": {
+  "status": "OPEN",
+  "round": 118,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1588
+ },
+ "286-02": {
+  "status": "OPEN",
+  "round": 118,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1588
+ },
+ "286-03": {
+  "status": "OPEN",
+  "round": 118,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1588
+ },
+ "286-04": {
+  "status": "OPEN",
+  "round": 118,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1588
+ },
+ "287-01": {
+  "status": "OPEN",
+  "round": 119,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1590
+ },
+ "287-02": {
+  "status": "OPEN",
+  "round": 119,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1590
+ },
+ "287-03": {
+  "status": "OPEN",
+  "round": 119,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1590
+ },
+ "288-01": {
+  "status": "OPEN",
+  "round": 119,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1590
+ },
+ "288-02": {
+  "status": "OPEN",
+  "round": 119,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1590
+ },
+ "288-03": {
+  "status": "OPEN",
+  "round": 119,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1590
+ },
+ "288-04": {
+  "status": "OPEN",
+  "round": 119,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1590
+ },
+ "289-01": {
+  "status": "OPEN",
+  "round": 120,
+  "level": "中",
+  "basis": "v3:slice/own_segment_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 1592
+ },
+ "289-02": {
+  "status": "OPEN",
+  "round": 120,
+  "level": "中",
+  "basis": "v3:slice/own_segment_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 1592
+ },
+ "289-03": {
+  "status": "OPEN",
+  "round": 120,
+  "level": "中",
+  "basis": "v3:slice/own_segment_backtrack",
+  "own": 1,
+  "shared": 0,
+  "line": 1592
+ },
+ "289-04": {
+  "status": "OPEN",
+  "round": 120,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1592
+ },
+ "290-01": {
+  "status": "OPEN",
+  "round": 120,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1592
+ },
+ "290-02": {
+  "status": "OPEN",
+  "round": 120,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1592
+ },
+ "290-03": {
+  "status": "OPEN",
+  "round": 120,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1592
+ },
+ "290-04": {
+  "status": "OPEN",
+  "round": 120,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1592
+ },
+ "291-01": {
+  "status": "CLOSED",
+  "round": 130,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1594
+ },
+ "291-02": {
+  "status": "OPEN",
+  "round": 121,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1594
+ },
+ "291-03": {
+  "status": "OPEN",
+  "round": 121,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1594
+ },
+ "291-04": {
+  "status": "OPEN",
+  "round": 121,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1594
+ },
+ "292-01": {
+  "status": "OPEN",
+  "round": 122,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1597
+ },
+ "292-02": {
+  "status": "OPEN",
+  "round": 122,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1598
+ },
+ "292-03": {
+  "status": "OPEN",
+  "round": 122,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1599
+ },
+ "292-04": {
+  "status": "OPEN",
+  "round": 122,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1600
+ },
+ "293-01": {
+  "status": "OPEN",
+  "round": 123,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1604
+ },
+ "294-01": {
+  "status": "OPEN",
+  "round": 123,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1605
+ },
+ "294-02": {
+  "status": "OPEN",
+  "round": 123,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1606
+ },
+ "295-01": {
+  "status": "OPEN",
+  "round": 124,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1610
+ },
+ "295-02": {
+  "status": "OPEN",
+  "round": 124,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1611
+ },
+ "296-01": {
+  "status": "OPEN",
+  "round": 124,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1612
+ },
+ "296-02": {
+  "status": "OPEN",
+  "round": 124,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1613
+ },
+ "296-03": {
+  "status": "OPEN",
+  "round": 124,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1614
+ },
+ "297-01": {
+  "status": "OPEN",
+  "round": 125,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1618
+ },
+ "297-02": {
+  "status": "OPEN",
+  "round": 125,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1619
+ },
+ "298-01": {
+  "status": "OPEN",
+  "round": 125,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1620
+ },
+ "298-02": {
+  "status": "OPEN",
+  "round": 125,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1621
+ },
+ "298-03": {
+  "status": "OPEN",
+  "round": 125,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1622
+ },
+ "299-01": {
+  "status": "CLOSED",
+  "round": 130,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1626
+ },
+ "299-02": {
+  "status": "OPEN",
+  "round": 126,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1627
+ },
+ "299-03": {
+  "status": "OPEN",
+  "round": 126,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1628
+ },
+ "300-01": {
+  "status": "OPEN",
+  "round": 127,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1634
+ },
+ "300-02": {
+  "status": "OPEN",
+  "round": 127,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1635
+ },
+ "300-03": {
+  "status": "OPEN",
+  "round": 127,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1636
+ },
+ "301-01": {
+  "status": "OPEN",
+  "round": 127,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1637
+ },
+ "301-02": {
+  "status": "OPEN",
+  "round": 127,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1638
+ },
+ "301-03": {
+  "status": "OPEN",
+  "round": 127,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1639
+ },
+ "301-04": {
+  "status": "OPEN",
+  "round": 127,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1640
+ },
+ "302-01": {
+  "status": "OPEN",
+  "round": 128,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1654
+ },
+ "302-02": {
+  "status": "OPEN",
+  "round": 128,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1655
+ },
+ "302-03": {
+  "status": "OPEN",
+  "round": 128,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1656
+ },
+ "303-01": {
+  "status": "OPEN",
+  "round": 128,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1657
+ },
+ "303-02": {
+  "status": "OPEN",
+  "round": 128,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1658
+ },
+ "303-03": {
+  "status": "OPEN",
+  "round": 128,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1659
+ },
+ "304-01": {
+  "status": "OPEN",
+  "round": 129,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1663
+ },
+ "304-02": {
+  "status": "OPEN",
+  "round": 129,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1664
+ },
+ "304-03": {
+  "status": "OPEN",
+  "round": 129,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1665
+ },
+ "305-01": {
+  "status": "OPEN",
+  "round": 129,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1666
+ },
+ "305-02": {
+  "status": "OPEN",
+  "round": 129,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1667
+ },
+ "305-03": {
+  "status": "OPEN",
+  "round": 129,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1668
+ },
+ "306-01": {
+  "status": "CLOSED",
+  "round": 140,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1674
+ },
+ "306-02": {
+  "status": "CLOSED",
+  "round": 140,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1675
+ },
+ "306-03": {
+  "status": "CLOSED",
+  "round": 134,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1676
+ },
+ "307-01": {
+  "status": "OPEN",
+  "round": 131,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1679
+ },
+ "307-02": {
+  "status": "OPEN",
+  "round": 131,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1680
+ },
+ "307-03": {
+  "status": "OPEN",
+  "round": 131,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1681
+ },
+ "308-01": {
+  "status": "OPEN",
+  "round": 131,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1682
+ },
+ "308-02": {
+  "status": "OPEN",
+  "round": 131,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1683
+ },
+ "308-03": {
+  "status": "OPEN",
+  "round": 131,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1684
+ },
+ "309-01": {
+  "status": "OPEN",
+  "round": 132,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1692
+ },
+ "309-02": {
+  "status": "OPEN",
+  "round": 132,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1693
+ },
+ "309-03": {
+  "status": "OPEN",
+  "round": 132,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1694
+ },
+ "310-01": {
+  "status": "OPEN",
+  "round": 132,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1695
+ },
+ "310-02": {
+  "status": "OPEN",
+  "round": 132,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1696
+ },
+ "310-03": {
+  "status": "OPEN",
+  "round": 132,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1697
+ },
+ "311-01": {
+  "status": "OPEN",
+  "round": 133,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1700
+ },
+ "311-02": {
+  "status": "OPEN",
+  "round": 133,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1701
+ },
+ "311-03": {
+  "status": "OPEN",
+  "round": 133,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1702
+ },
+ "312-01": {
+  "status": "OPEN",
+  "round": 133,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1703
+ },
+ "312-02": {
+  "status": "OPEN",
+  "round": 133,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1704
+ },
+ "312-03": {
+  "status": "OPEN",
+  "round": 133,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1705
+ },
+ "313-01": {
+  "status": "CLOSED",
+  "round": 140,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1709
+ },
+ "314-01": {
+  "status": "OPEN",
+  "round": 135,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1712
+ },
+ "314-02": {
+  "status": "OPEN",
+  "round": 135,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1713
+ },
+ "314-03": {
+  "status": "OPEN",
+  "round": 135,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1714
+ },
+ "315-01": {
+  "status": "OPEN",
+  "round": 135,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1715
+ },
+ "315-02": {
+  "status": "OPEN",
+  "round": 135,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1716
+ },
+ "315-03": {
+  "status": "OPEN",
+  "round": 135,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1717
+ },
+ "315-04": {
+  "status": "OPEN",
+  "round": 135,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1718
+ },
+ "316-01": {
+  "status": "OPEN",
+  "round": 136,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1721
+ },
+ "316-02": {
+  "status": "OPEN",
+  "round": 136,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1722
+ },
+ "316-03": {
+  "status": "OPEN",
+  "round": 136,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1723
+ },
+ "317-01": {
+  "status": "OPEN",
+  "round": 136,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1724
+ },
+ "317-02": {
+  "status": "OPEN",
+  "round": 136,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1725
+ },
+ "317-03": {
+  "status": "OPEN",
+  "round": 136,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1726
+ },
+ "317-04": {
+  "status": "OPEN",
+  "round": 136,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1727
+ },
+ "318-01": {
+  "status": "OPEN",
+  "round": 137,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1730
+ },
+ "318-02": {
+  "status": "OPEN",
+  "round": 137,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1731
+ },
+ "318-03": {
+  "status": "OPEN",
+  "round": 137,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1732
+ },
+ "318-04": {
+  "status": "OPEN",
+  "round": 137,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1733
+ },
+ "318-05": {
+  "status": "OPEN",
+  "round": 137,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1734
+ },
+ "319-01": {
+  "status": "OPEN",
+  "round": 137,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1735
+ },
+ "319-02": {
+  "status": "OPEN",
+  "round": 137,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1736
+ },
+ "319-03": {
+  "status": "OPEN",
+  "round": 137,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1737
+ },
+ "319-04": {
+  "status": "OPEN",
+  "round": 137,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1738
+ },
+ "320-01": {
+  "status": "OPEN",
+  "round": 138,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1741
+ },
+ "320-02": {
+  "status": "OPEN",
+  "round": 138,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1742
+ },
+ "320-03": {
+  "status": "OPEN",
+  "round": 138,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1743
+ },
+ "320-04": {
+  "status": "OPEN",
+  "round": 138,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1744
+ },
+ "321-01": {
+  "status": "OPEN",
+  "round": 138,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1745
+ },
+ "321-02": {
+  "status": "OPEN",
+  "round": 138,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1746
+ },
+ "321-03": {
+  "status": "OPEN",
+  "round": 138,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1747
+ },
+ "321-04": {
+  "status": "OPEN",
+  "round": 138,
+  "level": "低",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1748
+ },
+ "322-01": {
+  "status": "OPEN",
+  "round": 139,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1751
+ },
+ "322-02": {
+  "status": "OPEN",
+  "round": 139,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1752
+ },
+ "322-03": {
+  "status": "OPEN",
+  "round": 139,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1753
+ },
+ "322-04": {
+  "status": "OPEN",
+  "round": 139,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1754
+ },
+ "323-01": {
+  "status": "OPEN",
+  "round": 139,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1755
+ },
+ "323-02": {
+  "status": "OPEN",
+  "round": 139,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1756
+ },
+ "323-03": {
+  "status": "OPEN",
+  "round": 139,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1757
+ },
+ "323-04": {
+  "status": "OPEN",
+  "round": 139,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1758
+ },
+ "323-05": {
+  "status": "OPEN",
+  "round": 139,
+  "level": "低",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1759
+ },
+ "324-01": {
+  "status": "OPEN",
+  "round": 141,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1762
+ },
+ "324-02": {
+  "status": "CLOSED",
+  "round": 141,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1763
+ },
+ "324-03": {
+  "status": "CLOSED",
+  "round": 141,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1764
+ },
+ "324-04": {
+  "status": "CLOSED",
+  "round": 140,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1765
+ },
+ "324-05": {
+  "status": "OPEN",
+  "round": 140,
+  "level": "中",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1770
+ },
+ "324-06": {
+  "status": "OPEN",
+  "round": 140,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1771
+ },
+ "325-01": {
+  "status": "OPEN",
+  "round": 120,
+  "level": "中",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1779
+ },
+ "326-01": {
+  "status": "OPEN",
+  "round": 142,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1782
+ },
+ "327-01": {
+  "status": "OPEN",
+  "round": 142,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1783
+ },
+ "328-01": {
+  "status": "OPEN",
+  "round": 143,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1786
+ },
+ "329-01": {
+  "status": "OPEN",
+  "round": 143,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1787
+ },
+ "330-01": {
+  "status": "OPEN",
+  "round": 144,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1790
+ },
+ "331-01": {
+  "status": "OPEN",
+  "round": 144,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1791
+ },
+ "332-01": {
+  "status": "OPEN",
+  "round": 145,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1794
+ },
+ "333-01": {
+  "status": "OPEN",
+  "round": 145,
+  "level": "未标",
+  "basis": "v3:slice/own_segment",
+  "own": 1,
+  "shared": 0,
+  "line": 1795
+ },
+ "334-01": {
+  "status": "OPEN",
+  "round": 146,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1798
+ },
+ "335-01": {
+  "status": "OPEN",
+  "round": 146,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1799
+ },
+ "336-01": {
+  "status": "OPEN",
+  "round": 147,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1802
+ },
+ "337-01": {
+  "status": "OPEN",
+  "round": 147,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1803
+ },
+ "338-01": {
+  "status": "OPEN",
+  "round": 148,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1806
+ },
+ "339-01": {
+  "status": "OPEN",
+  "round": 148,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1807
+ },
+ "340-01": {
+  "status": "OPEN",
+  "round": 149,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1810
+ },
+ "341-01": {
+  "status": "OPEN",
+  "round": 149,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1811
+ },
+ "342-01": {
+  "status": "OPEN",
+  "round": 150,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1814
+ },
+ "343-01": {
+  "status": "OPEN",
+  "round": 150,
+  "level": "未标",
+  "basis": "v3:slice/own_segment_fallback_open",
+  "own": 1,
+  "shared": 0,
+  "line": 1815
+ }
+}

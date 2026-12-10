@@ -1,0 +1,200 @@
+{
+  "schema": "build-data-report/v1",
+  "generatedAt": "2026-12-09T14:16:31.501Z",
+  "counts": {
+    "boards": 43,
+    "cards": 1891,
+    "questions": 970,
+    "methods": 18,
+    "tools": 17
+  },
+  "ledger": {
+    "boards": 43,
+    "cards": 1891,
+    "questions": 970,
+    "methods": 18,
+    "tools": 17
+  },
+  "outputs": [
+    {
+      "file": "src/data.js",
+      "bytes": 1354769
+    },
+    {
+      "file": "data/card-content/HX-B01.js",
+      "bytes": 153712
+    },
+    {
+      "file": "data/card-content/HX-B02.js",
+      "bytes": 89685
+    },
+    {
+      "file": "data/card-content/HX-B03.js",
+      "bytes": 45763
+    },
+    {
+      "file": "data/card-content/HX-B04.js",
+      "bytes": 23334
+    },
+    {
+      "file": "data/card-content/HX-B05.js",
+      "bytes": 76436
+    },
+    {
+      "file": "data/card-content/HX-B06.js",
+      "bytes": 30224
+    },
+    {
+      "file": "data/card-content/HX-B07.js",
+      "bytes": 14972
+    },
+    {
+      "file": "data/card-content/SW-B01.js",
+      "bytes": 197352
+    },
+    {
+      "file": "data/card-content/SW-B02.js",
+      "bytes": 52472
+    },
+    {
+      "file": "data/card-content/SW-B03.js",
+      "bytes": 83696
+    },
+    {
+      "file": "data/card-content/SW-B04.js",
+      "bytes": 125502
+    },
+    {
+      "file": "data/card-content/SW-B05.js",
+      "bytes": 57766
+    },
+    {
+      "file": "data/card-content/SW-B06.js",
+      "bytes": 79229
+    },
+    {
+      "file": "data/card-content/SW-B07.js",
+      "bytes": 56313
+    },
+    {
+      "file": "data/card-content/SX-B01.js",
+      "bytes": 100515
+    },
+    {
+      "file": "data/card-content/SX-B02.js",
+      "bytes": 108292
+    },
+    {
+      "file": "data/card-content/SX-B03.js",
+      "bytes": 24628
+    },
+    {
+      "file": "data/card-content/SX-B04.js",
+      "bytes": 113069
+    },
+    {
+      "file": "data/card-content/SX-B05.js",
+      "bytes": 58535
+    },
+    {
+      "file": "data/card-content/SX-B06.js",
+      "bytes": 67904
+    },
+    {
+      "file": "data/card-content/SX-B07.js",
+      "bytes": 76142
+    },
+    {
+      "file": "data/card-content/SX-B08.js",
+      "bytes": 45295
+    },
+    {
+      "file": "data/card-content/SX-B09.js",
+      "bytes": 34449
+    },
+    {
+      "file": "data/card-content/WL-B01.js",
+      "bytes": 252891
+    },
+    {
+      "file": "data/card-content/WL-B02.js",
+      "bytes": 97827
+    },
+    {
+      "file": "data/card-content/WL-B03.js",
+      "bytes": 84135
+    },
+    {
+      "file": "data/card-content/WL-B04.js",
+      "bytes": 244114
+    },
+    {
+      "file": "data/card-content/WL-B05.js",
+      "bytes": 24136
+    },
+    {
+      "file": "data/card-content/WL-B06.js",
+      "bytes": 147691
+    },
+    {
+      "file": "data/card-content/YW-B01.js",
+      "bytes": 8378
+    },
+    {
+      "file": "data/card-content/YW-B02.js",
+      "bytes": 15197
+    },
+    {
+      "file": "data/card-content/YW-B03.js",
+      "bytes": 11410
+    },
+    {
+      "file": "data/card-content/YW-B04.js",
+      "bytes": 12517
+    },
+    {
+      "file": "data/card-content/YW-B05.js",
+      "bytes": 9806
+    },
+    {
+      "file": "data/card-content/YW-B06.js",
+      "bytes": 9921
+    },
+    {
+      "file": "data/card-content/YY-B01.js",
+      "bytes": 11276
+    },
+    {
+      "file": "data/card-content/YY-B02.js",
+      "bytes": 15589
+    },
+    {
+      "file": "data/card-content/YY-B03.js",
+      "bytes": 7505
+    },
+    {
+      "file": "data/card-content/YY-B04.js",
+      "bytes": 7251
+    },
+    {
+      "file": "data/card-content/YY-B05.js",
+      "bytes": 12348
+    },
+    {
+      "file": "data/card-content/YY-B06.js",
+      "bytes": 10667
+    },
+    {
+      "file": "data/card-content/YY-B07.js",
+      "bytes": 10662
+    },
+    {
+      "file": "data/card-content/YY-B08.js",
+      "bytes": 17415
+    },
+    {
+      "file": "data/card-content/UNASSIGNED.js",
+      "bytes": 12881
+    }
+  ]
+}

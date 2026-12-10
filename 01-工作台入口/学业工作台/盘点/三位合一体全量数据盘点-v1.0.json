@@ -1,0 +1,957 @@
+{
+  "schema": "workbench/inventory-v1",
+  "generated": "2026-12-06",
+  "scope": "知识库 / 工具箱 / 建设区 / 学业工作台",
+  "method": "全量结构化解析 + 运行态 DOM 核对 + 关键样本抽读",
+  "honesty": "未逐字人工通读全部 1901 张卡正文；本盘点提供全量结构、计数、字段覆盖与板块级分布。",
+  "knowledge": {
+    "entry": "E:/高中系统工程/产出物/台/学业工作台/学业知识库.html",
+    "bytes": 10117395,
+    "sha256": "2A0EE955AB483DBE53D23B07643F307E9EAB5B1590E514111345B2A5B2D3036F",
+    "dataFile": "E:/高中系统工程/产出物/台/学业工作台/学业工作台-数据-v3.8.11.json",
+    "dataBytes": 9051916,
+    "meta": {
+      "version": "V5.1.4",
+      "data_rev": "r68-V5.1.4-20261202",
+      "generated": "2026-12-02 15:50",
+      "anchor_rule": "SX-C-NNNN：SX 学科码(拼音首字母) + C 类型码(Concept) + NNNN 学科内 4 位序号；分配即冻结，永不复用不重排，不含分类含义",
+      "display_rule": "SX-BB-NNN：学科码 + 42/43 板块语义码 + 板块内 3 位序号；按锚点升序编号，随板块树重排",
+      "board_total": 43,
+      "concept_total": 1901,
+      "nonconcept_total": 39,
+      "term_total": 616,
+      "gsrc_total": 1758,
+      "enrich_total": 369,
+      "verify_checks": 1738,
+      "sources": [
+        "[1] v0.2 cards 1260 | v0.6 cat 1260 | 编号层 vv1.2",
+        "[2] 板块树 43 个",
+        "[3] 映射表 L1 23 / L2 13 / L3 51",
+        "[4] 术语英文 616 条",
+        "[4b] 英文术语-物理.csv 401 条",
+        "[4b] 英文术语-数学.csv 314 条",
+        "[4b] 英文术语-生物.csv 306 条",
+        "[4b] 英文术语-化学.csv 217 条",
+        "[5] 物理 双依据 400 条（已按锚点反查）",
+        "[5] 数学 双依据 60 条（已按锚点反查）",
+        "[5] 生物 双依据 250 条（已按锚点反查）",
+        "[5] 化学 双依据 209 条（已按锚点反查）",
+        "[5b] 数学补批 196 条（锚点重复 0）",
+        "[6] C级126 126 | 冠词式19 19 | B包27 27",
+        "[6b] 视图层清除 18 条（C级非概念 + 冠词式清除）",
+        "[7] cards 重组 1260 条（非概念 22）",
+        "[7b] 语文 知识条目 46 条（已发号并入）",
+        "[7b] 英语 知识条目 75 条（已发号并入）",
+        "[7b] 语英合计 121 条",
+        "[7c] 数学 主干概念 173 条（已发号建卡）",
+        "[7c] 物理 主干概念 140 条（已发号建卡）",
+        "[7c] 化学 主干概念 104 条（已发号建卡）",
+        "[7c] 生物 主干概念 115 条（已发号建卡）",
+        "[7c] 主干概念合计 532 条（锚点基线与编号层已写回）",
+        "[7d] 非概念清理 94 条／乱码还原 40 条（清单已写）",
+        "[7e] 全字段乱码治理 2475 处（不可还原 219／逐字还原 2256／残留待查 0）",
+        "[7f] 推断结果回写 219 条（A/B/C 分级标注，原文留痕于清理清单）",
+        "[8] 内容增补 369 条",
+        "[8d] 原判断题池 906 题",
+        "[8d] 板块级素材 28 板块",
+        "[8d-1] 判断题 402（B 抽 282+A 抽 120）",
+        "[8d-2/3] 单选 选正确 311+选错误 182",
+        "[8d-4] 情境分类 56",
+        "[8d-5] 主观题 28",
+        "[8d] 题库改版完成：共 979 题（{'QJ': 402, 'QD': 311, 'QE': 182, 'QF': 56, 'QZ': 28}）",
+        "[8e] 学科思想方法 24 条（映射 24 条）",
+        "[8e] 逻辑速查 8 环",
+        "[8e] 板块方法映射 25 个板块",
+        "[8c] 答题格式 27 类题型",
+        "[8f] 知识表 55 张（扩展槽 E:/高中系统工程/产出物/知识表）",
+        "[8g] 考点辨析 44 条（name 补齐、辨析四段）",
+        "[8h] 卡片排序 1913 条 | 可视化模型 41 件（A线24自绘SVG+B线17 GeoGebra）",
+        "[9] V5.1.1 回写 16 张正文（B1 5＋Q1 复核 11）"
+      ],
+      "base_resolve": {
+        "book": 4,
+        "ch2sec": 270,
+        "none": 121,
+        "sec": 1431,
+        "sec_amb": 68
+      },
+      "prov_audit": {
+        "rev": "v13-8gram-r52",
+        "checked": 1325,
+        "bpath_fixed": 0,
+        "ex_rewritten": 4,
+        "deleted": 20,
+        "renamed": 9
+      },
+      "r52": {
+        "deleted": 20,
+        "renamed": 8,
+        "ex_fixed": 4,
+        "migrated": 1
+      },
+      "meta_note_clean": {
+        "rev": "r54",
+        "fixed": 16,
+        "deleted": 4,
+        "renamed": 1
+      },
+      "r58": {
+        "added": 43,
+        "real": 31,
+        "tcard": 12,
+        "dropped_dup": [
+          "盐类水解",
+          "光合作用强度",
+          "DNA复制"
+        ],
+        "skipped": [
+          "非金属性",
+          "空间直线"
+        ]
+      },
+      "r59": {
+        "exam_concepts_filled": [
+          "SX-K01",
+          "SX-K06",
+          "WL-K11"
+        ],
+        "added": {
+          "SX-K01": 17,
+          "SX-K06": 12,
+          "WL-K11": 14
+        }
+      },
+      "r60": {
+        "renamed_ex": 15,
+        "old_remap": 91,
+        "old_ex_fix": 69,
+        "lex_added": 15
+      },
+      "r61": {
+        "del": 8,
+        "renamed": 13,
+        "refix": 6,
+        "tcard_fix": 1,
+        "term_en_fix": 6,
+        "bpath_fix": 2
+      },
+      "r62": {
+        "hasPair_rules": 5,
+        "a1_added": 30,
+        "glyph_fix": 1,
+        "ex_split": 2,
+        "ocr_trim": 11,
+        "verbatim_rewrite": 10,
+        "why_tag": true
+      },
+      "r63": "{'kind': 'judge-fix', 'bug1': 'cue 前紧邻标点导致前段取空（常量，指的是…被判无定义）', 'bug2': 'pair-fail 前置门（卡名须逐字出现）与尾术语判据互斥', 'a1': 1290, 'b1': 50, 'pairFail': 50, 'cleared': 8, 'falsePositive': 0}",
+      "fill_note": "r64：disp_name 610 条全回填；term 75 条、gsrc 22 条按同键术语表精确回填；未改正文、未臆造。"
+    },
+    "totals": {
+      "boards": 43,
+      "cards": 1901,
+      "visible": 1871,
+      "hidden": 30,
+      "nonconceptFlagged": 25,
+      "noBoard": 10,
+      "cardsWithTerm": 1281,
+      "terms": 616,
+      "quiz": 970,
+      "models": 80,
+      "tables": 58,
+      "verifyChecks": 1738,
+      "boardsSum": 1891,
+      "note": "43 板块合计 1891 张（含 20 张非概念卡）；可见 1871 是再排除 10 张无板块卡；总卡 1901"
+    },
+    "cardsBySubject": {
+      "物理": 542,
+      "数学": 468,
+      "生物": 428,
+      "化学": 342,
+      "英语": 75,
+      "语文": 46
+    },
+    "cardsByBoard": {
+      "力学": 157,
+      "电磁学": 153,
+      "细胞生物学": 122,
+      "无机化学": 117,
+      "近代物理": 91,
+      "三角与向量": 87,
+      "生理学": 82,
+      "函数与分析": 77,
+      "集合、逻辑与数系": 74,
+      "结构化学": 73,
+      "振动与波": 63,
+      "进化生物学": 58,
+      "有机化学": 58,
+      "概率与统计": 57,
+      "热学": 56,
+      "生物技术与工程": 52,
+      "解析几何": 50,
+      "立体几何": 42,
+      "物理化学": 38,
+      "生态学": 37,
+      "遗传学": 37,
+      "代谢与能量": 36,
+      "不等式": 34,
+      "计数与复数": 26,
+      "生物有机与高分子": 24,
+      "数列与离散结构": 20,
+      "电化学": 19,
+      "光学": 17,
+      "语言基础": 15,
+      "实验与方法": 13,
+      "阅读理解": 12,
+      "★非概念·视图层清除": 10,
+      "文学类文本阅读": 10,
+      "语法填空": 10,
+      "读后续写": 9,
+      "古代诗歌阅读与默写": 9,
+      "应用文写作": 9,
+      "听力": 8,
+      "文言文阅读": 8,
+      "写作": 7,
+      "语言文字运用": 7,
+      "七选五": 6,
+      "完形填空": 6,
+      "信息类文本阅读": 5
+    },
+    "cardsByKind": {
+      "OK": 1142,
+      "主干概念": 522,
+      "英语条目": 75,
+      "FRAG": 71,
+      "语文条目": 46,
+      "OCR": 35,
+      "FIXED": 7,
+      "LONG": 3
+    },
+    "cardsByProv": {
+      "exact": 1349,
+      "未知": 518,
+      "fuzzy": 29,
+      "partial": 3,
+      "composed": 2
+    },
+    "cardsByLevel": {
+      "B": 1025,
+      "A": 752,
+      "未知": 121,
+      "C": 3
+    },
+    "termsBySubject": {
+      "物理": 257,
+      "生物": 193,
+      "数学": 87,
+      "化学": 79
+    },
+    "termsByLevel": {
+      "A": 387,
+      "B": 229
+    },
+    "termsBySource": {
+      "权威百科并列": 551,
+      "国际通行标准（IUPAC等）": 40,
+      "主流教辅词表": 19,
+      "教材附录并列": 6
+    },
+    "quizByType": {
+      "单选": 487,
+      "判断": 399,
+      "分类": 56,
+      "主观": 28
+    },
+    "quizMissingAnswer": 28,
+    "quizMissingExplanation": 28,
+    "fieldCoverage": {
+      "term": 1281,
+      "gsrc": 1758,
+      "gsrcGaokao": 1758,
+      "gsrcValue": 1758,
+      "base": 1780,
+      "bpath": 1780,
+      "ex": 1780,
+      "prov": 1383
+    },
+    "structures": {
+      "examaxis": 44,
+      "secondary": 59,
+      "secondaryExamMissing": 59,
+      "homonym": 24,
+      "homonymWords": 25,
+      "comp": 18,
+      "hier": 22,
+      "lex": 1095,
+      "enrich": 369,
+      "b27": 27,
+      "c126": 126,
+      "art19": 19,
+      "clearSet": 16,
+      "answerFormat": 27,
+      "answerFormatVerified": 10,
+      "answerFormatPending": 17,
+      "visualA": 24,
+      "visualB": 17,
+      "visualC": 39,
+      "examVs": 44,
+      "methodologyMethods": 24,
+      "methodologyQuick8": 8,
+      "methodologyBoardMethods": 25
+    },
+    "boards": [
+      {
+        "subject": "化学",
+        "id": "HX-B01",
+        "name": "无机化学",
+        "code": "WJ",
+        "prefix": "HX-WJ",
+        "declared": 117,
+        "actual": 117
+      },
+      {
+        "subject": "化学",
+        "id": "HX-B02",
+        "name": "结构化学",
+        "code": "JG",
+        "prefix": "HX-JG",
+        "declared": 73,
+        "actual": 73
+      },
+      {
+        "subject": "化学",
+        "id": "HX-B03",
+        "name": "物理化学",
+        "code": "WLX",
+        "prefix": "HX-WLX",
+        "declared": 38,
+        "actual": 38
+      },
+      {
+        "subject": "化学",
+        "id": "HX-B04",
+        "name": "电化学",
+        "code": "DH",
+        "prefix": "HX-DH",
+        "declared": 19,
+        "actual": 19
+      },
+      {
+        "subject": "化学",
+        "id": "HX-B05",
+        "name": "有机化学",
+        "code": "YJ",
+        "prefix": "HX-YJ",
+        "declared": 58,
+        "actual": 58
+      },
+      {
+        "subject": "化学",
+        "id": "HX-B06",
+        "name": "生物有机与高分子",
+        "code": "BYYJ",
+        "prefix": "HX-BYYJ",
+        "declared": 24,
+        "actual": 24
+      },
+      {
+        "subject": "数学",
+        "id": "SX-B01",
+        "name": "集合、逻辑与数系",
+        "code": "JL",
+        "prefix": "SX-JL",
+        "declared": 74,
+        "actual": 74
+      },
+      {
+        "subject": "数学",
+        "id": "SX-B02",
+        "name": "函数与分析",
+        "code": "FX",
+        "prefix": "SX-FX",
+        "declared": 77,
+        "actual": 77
+      },
+      {
+        "subject": "数学",
+        "id": "SX-B03",
+        "name": "数列与离散结构",
+        "code": "SL",
+        "prefix": "SX-SL",
+        "declared": 20,
+        "actual": 20
+      },
+      {
+        "subject": "数学",
+        "id": "SX-B04",
+        "name": "三角与向量",
+        "code": "SY",
+        "prefix": "SX-SY",
+        "declared": 87,
+        "actual": 87
+      },
+      {
+        "subject": "数学",
+        "id": "SX-B05",
+        "name": "立体几何",
+        "code": "LT",
+        "prefix": "SX-LT",
+        "declared": 42,
+        "actual": 42
+      },
+      {
+        "subject": "数学",
+        "id": "SX-B06",
+        "name": "解析几何",
+        "code": "JX",
+        "prefix": "SX-JX",
+        "declared": 50,
+        "actual": 50
+      },
+      {
+        "subject": "数学",
+        "id": "SX-B07",
+        "name": "概率与统计",
+        "code": "GL",
+        "prefix": "SX-GL",
+        "declared": 57,
+        "actual": 57
+      },
+      {
+        "subject": "物理",
+        "id": "WL-B01",
+        "name": "力学",
+        "code": "LX",
+        "prefix": "WL-LX",
+        "declared": 157,
+        "actual": 157
+      },
+      {
+        "subject": "物理",
+        "id": "WL-B02",
+        "name": "振动与波",
+        "code": "ZD",
+        "prefix": "WL-ZD",
+        "declared": 63,
+        "actual": 63
+      },
+      {
+        "subject": "物理",
+        "id": "WL-B03",
+        "name": "热学",
+        "code": "RX",
+        "prefix": "WL-RX",
+        "declared": 56,
+        "actual": 56
+      },
+      {
+        "subject": "物理",
+        "id": "WL-B04",
+        "name": "电磁学",
+        "code": "DC",
+        "prefix": "WL-DC",
+        "declared": 153,
+        "actual": 153
+      },
+      {
+        "subject": "物理",
+        "id": "WL-B05",
+        "name": "光学",
+        "code": "GX",
+        "prefix": "WL-GX",
+        "declared": 17,
+        "actual": 17
+      },
+      {
+        "subject": "物理",
+        "id": "WL-B06",
+        "name": "近代物理",
+        "code": "JD",
+        "prefix": "WL-JD",
+        "declared": 91,
+        "actual": 91
+      },
+      {
+        "subject": "生物",
+        "id": "SW-B01",
+        "name": "细胞生物学",
+        "code": "XB",
+        "prefix": "SW-XB",
+        "declared": 122,
+        "actual": 122
+      },
+      {
+        "subject": "生物",
+        "id": "SW-B02",
+        "name": "遗传学",
+        "code": "YC",
+        "prefix": "SW-YC",
+        "declared": 37,
+        "actual": 37
+      },
+      {
+        "subject": "生物",
+        "id": "SW-B03",
+        "name": "进化生物学",
+        "code": "JH",
+        "prefix": "SW-JH",
+        "declared": 58,
+        "actual": 58
+      },
+      {
+        "subject": "生物",
+        "id": "SW-B04",
+        "name": "生理学",
+        "code": "SL",
+        "prefix": "SW-SL",
+        "declared": 82,
+        "actual": 82
+      },
+      {
+        "subject": "生物",
+        "id": "SW-B05",
+        "name": "生态学",
+        "code": "ST",
+        "prefix": "SW-ST",
+        "declared": 37,
+        "actual": 37
+      },
+      {
+        "subject": "生物",
+        "id": "SW-B06",
+        "name": "生物技术与工程",
+        "code": "JS",
+        "prefix": "SW-JS",
+        "declared": 52,
+        "actual": 52
+      },
+      {
+        "subject": "英语",
+        "id": "YY-B01",
+        "name": "听力",
+        "code": "TQ",
+        "prefix": "YY-TQ",
+        "declared": 8,
+        "actual": 8
+      },
+      {
+        "subject": "英语",
+        "id": "YY-B02",
+        "name": "阅读理解",
+        "code": "YD",
+        "prefix": "YY-YD",
+        "declared": 12,
+        "actual": 12
+      },
+      {
+        "subject": "英语",
+        "id": "YY-B03",
+        "name": "七选五",
+        "code": "QX",
+        "prefix": "YY-QX",
+        "declared": 6,
+        "actual": 6
+      },
+      {
+        "subject": "英语",
+        "id": "YY-B04",
+        "name": "完形填空",
+        "code": "WK",
+        "prefix": "YY-WK",
+        "declared": 6,
+        "actual": 6
+      },
+      {
+        "subject": "英语",
+        "id": "YY-B05",
+        "name": "语法填空",
+        "code": "YT",
+        "prefix": "YY-YT",
+        "declared": 10,
+        "actual": 10
+      },
+      {
+        "subject": "英语",
+        "id": "YY-B06",
+        "name": "应用文写作",
+        "code": "YYW",
+        "prefix": "YY-YYW",
+        "declared": 9,
+        "actual": 9
+      },
+      {
+        "subject": "英语",
+        "id": "YY-B07",
+        "name": "读后续写",
+        "code": "DXZ",
+        "prefix": "YY-DXZ",
+        "declared": 9,
+        "actual": 9
+      },
+      {
+        "subject": "英语",
+        "id": "YY-B08",
+        "name": "语言基础",
+        "code": "YJC",
+        "prefix": "YY-YJC",
+        "declared": 15,
+        "actual": 15
+      },
+      {
+        "subject": "语文",
+        "id": "YW-B01",
+        "name": "信息类文本阅读",
+        "code": "XX",
+        "prefix": "YW-XX",
+        "declared": 5,
+        "actual": 5
+      },
+      {
+        "subject": "语文",
+        "id": "YW-B02",
+        "name": "文学类文本阅读",
+        "code": "WX",
+        "prefix": "YW-WX",
+        "declared": 10,
+        "actual": 10
+      },
+      {
+        "subject": "语文",
+        "id": "YW-B03",
+        "name": "文言文阅读",
+        "code": "WY",
+        "prefix": "YW-WY",
+        "declared": 8,
+        "actual": 8
+      },
+      {
+        "subject": "语文",
+        "id": "YW-B04",
+        "name": "古代诗歌阅读与默写",
+        "code": "GS",
+        "prefix": "YW-GS",
+        "declared": 9,
+        "actual": 9
+      },
+      {
+        "subject": "语文",
+        "id": "YW-B05",
+        "name": "语言文字运用",
+        "code": "YWY",
+        "prefix": "YW-YWY",
+        "declared": 7,
+        "actual": 7
+      },
+      {
+        "subject": "语文",
+        "id": "YW-B06",
+        "name": "写作",
+        "code": "XZ",
+        "prefix": "YW-XZ",
+        "declared": 7,
+        "actual": 7
+      },
+      {
+        "subject": "化学",
+        "id": "HX-B07",
+        "name": "实验与方法",
+        "code": "SYY",
+        "prefix": "HX-SYY",
+        "declared": 13,
+        "actual": 13
+      },
+      {
+        "subject": "生物",
+        "id": "SW-B07",
+        "name": "代谢与能量",
+        "code": "DX",
+        "prefix": "SW-DX",
+        "declared": 36,
+        "actual": 36
+      },
+      {
+        "subject": "数学",
+        "id": "SX-B08",
+        "name": "不等式",
+        "code": "BD",
+        "prefix": "SX-BD",
+        "declared": 34,
+        "actual": 34
+      },
+      {
+        "subject": "数学",
+        "id": "SX-B09",
+        "name": "计数与复数",
+        "code": "JS",
+        "prefix": "SX-JS",
+        "declared": 26,
+        "actual": 26
+      }
+    ]
+  },
+  "toolbox": {
+    "entry": "E:/Projects/utility-toolbox/build/desktop/墨矩器集桌面版/site/index.html",
+    "bytes": 219997,
+    "sha256": "6085928638D2A64237294074C17DB8EC9D17CF29904A066D8083A31C00B9C552",
+    "files": 49,
+    "sizeMB": 3.9,
+    "modules": 18,
+    "moduleGroups": [
+      "调度",
+      "执行",
+      "计算",
+      "资料",
+      "思维",
+      "语言",
+      "安全",
+      "文本",
+      "生活",
+      "转换",
+      "决策",
+      "智能",
+      "帮助"
+    ],
+    "data": {
+      "unitCategories": 49,
+      "units": 334,
+      "formulas": 289,
+      "formulaExtra": 255,
+      "graphMathPresets": 44,
+      "graphBiology": 6,
+      "graphChemistry": 10,
+      "englishWords": 3846,
+      "englishDetails": 1756,
+      "englishDerived": 217,
+      "englishRich": 38,
+      "englishRoots": 135,
+      "englishPrefixes": 58,
+      "englishSuffixes": 35,
+      "vocabCards": 1995,
+      "vocabBatches": 50,
+      "grammarRows": 80,
+      "solveTypes": 24,
+      "reactions": 21,
+      "reactionGroups": 5,
+      "promptTemplates": 10,
+      "guideSections": 13,
+      "resources": 11,
+      "tools": 18
+    },
+    "status": "词汇卡待审；资源清单为本地绝对路径；网页部署不携带本地资源。"
+  },
+  "build": {
+    "pages": [
+      {
+        "file": "AI主题全景.html",
+        "bytes": 482716
+      },
+      {
+        "file": "model-landscape.html",
+        "bytes": 65585
+      }
+    ],
+    "blocks": 7,
+    "blockNames": [
+      "平台与生态",
+      "对比与融合",
+      "术语词典",
+      "工具与模型接入",
+      "模型对照分析",
+      "决策与执行工具箱",
+      "用户洞察与平台改进"
+    ],
+    "sections": 53,
+    "tables": 64,
+    "dictEntries": 370,
+    "dictModules": 12,
+    "dictByModule": {
+      "A": 40,
+      "B": 16,
+      "C": 14,
+      "D": 40,
+      "E": 16,
+      "F": 48,
+      "G": 32,
+      "H": 30,
+      "I": 33,
+      "J": 43,
+      "K": 32,
+      "L": 26
+    },
+    "latestAsOf": "2026-11-25",
+    "note": "术语是 AI 平台生态术语，与知识库学科术语不是同一集合。"
+  },
+  "workbench": {
+    "version": "1.3.0",
+    "files": 93,
+    "sizeMB": 1.98,
+    "docs": 15,
+    "docsCurrent": 11,
+    "docsReference": 3,
+    "docsDraft": 1,
+    "zones": [
+      "knowledge",
+      "toolbox",
+      "build"
+    ],
+    "todayTasks": 4,
+    "layoutSlots": 2,
+    "consoles": 8,
+    "consoleNames": [
+      "词汇台",
+      "语法台",
+      "方法台",
+      "实验台",
+      "模型台",
+      "概念台",
+      "写作台",
+      "古文台"
+    ],
+    "globalSearchEntries": 11197,
+    "searchByTai": {
+      "vocab": 5913,
+      "master": 4037,
+      "experiment": 473,
+      "method": 407,
+      "writing": 111,
+      "concept": 101,
+      "guwen": 84,
+      "grammar": 71
+    },
+    "webFiles": 79,
+    "webSizeMB": 15,
+    "traeFiles": 84,
+    "traeSizeMB": 15.01,
+    "health": {
+      "total": 3,
+      "connected": 3,
+      "appVersion": "1.3.0"
+    },
+    "audit": {
+      "total": 10,
+      "shellsAt19of20": 8,
+      "experimentAt11of20": 1,
+      "master": "no pass value"
+    }
+  },
+  "realtime": {
+    "dataCheck": {
+      "cards": 1901,
+      "real": 1365,
+      "topic": 415,
+      "errTypes": 7,
+      "warnTypes": 9,
+      "pairFail": 51,
+      "sharedEx": 24
+    },
+    "textQuality": {
+      "A1": 1289,
+      "B1": 51,
+      "N0": 25,
+      "T0": 415,
+      "NT": 121,
+      "rate": 96.2
+    },
+    "coverage": {
+      "total": 148,
+      "strict": 79,
+      "near": 48,
+      "none": 21,
+      "strictRate": 53.4,
+      "anyRate": 85.8
+    },
+    "gaps": {
+      "visible": 1871,
+      "real": 1766,
+      "nonReal": 475,
+      "needFill": 354,
+      "waitPack": 0,
+      "stranded": 0,
+      "method": 91,
+      "covNone": 21
+    },
+    "backfill": {
+      "total": 943,
+      "cand": 206,
+      "pending": 218,
+      "done": 257,
+      "todo": 61,
+      "ok": 179,
+      "hold": 22
+    },
+    "trace": {
+      "total": 1364,
+      "exact": 1332,
+      "fuzzy": 32,
+      "rate": 97.7
+    },
+    "textbook": {
+      "items": 3
+    },
+    "rescue": {
+      "total": 96,
+      "outbox": 88,
+      "keep": 8
+    },
+    "historical": [
+      "待办-实时.js",
+      "趋势-实时.js"
+    ]
+  },
+  "discrepancies": [
+    [
+      "meta.nonconcept_total",
+      39,
+      30,
+      "运行态与现行口径为 30；meta 历史"
+    ],
+    [
+      "meta quiz total",
+      979,
+      970,
+      "实际判断 399 + 单选 487 + 分类 56 + 主观 28"
+    ],
+    [
+      "card_order",
+      1913,
+      1901,
+      "实际卡数 1901"
+    ],
+    [
+      "tables",
+      55,
+      58,
+      "实际 tables.items 58"
+    ],
+    [
+      "visual models",
+      41,
+      80,
+      "A24 + B17 + C39"
+    ],
+    [
+      "cards with term",
+      null,
+      1281,
+      "不是术语总数；独立术语 616"
+    ],
+    [
+      "console.zones",
+      6,
+      16,
+      "数据仍保留旧六区；页面现行 16 视图"
+    ]
+  ],
+  "risks": [
+    "meta 历史计数会误导下游，先按实际数组长度重算",
+    "console.zones 旧六区与 todo V2.4.3 旧台账仍在数据件中",
+    "28 道主观题无 ans/exp",
+    "518 张卡无 prov；121 张无 base/ex",
+    "正文非真实 475、待补 354；pair-fail 51、shared-ex 24",
+    "概念台 1913/1802 与主台 1901 未并壳；净差 12、实差 98",
+    "实验台 11/20；8 个台 DOM 检查为 headless 技术缺口",
+    "工具箱词汇卡 1995 词待审；资源清单是本机绝对路径",
+    "建设区最新动态截至 2026-11-25；C 线 15 件许可未逐条核",
+    "TRAE 尚未部署线上"
+  ]
+}

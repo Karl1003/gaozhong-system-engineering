@@ -1,0 +1,49 @@
+{
+ "id": "TB-英041",
+ "name": "音变：连接元音（构词缓冲）",
+ "sub": "英语",
+ "board": "YY-B08",
+ "grade": "全册",
+ "kind": "规律",
+ "cols": [
+  "序号",
+  "连接",
+  "例",
+  "拆解"
+ ],
+ "rows": [
+  [
+   "1",
+   "-i-",
+   "aud-i-ence（听众）；cap-i-tal（首要的）",
+   "aud 听＋i＋ence；cap 头＋i＋tal"
+  ],
+  [
+   "2",
+   "-u-",
+   "spec-u-late（推测）；corp-u-lent",
+   "spec 看＋u＋late"
+  ],
+  [
+   "3",
+   "-o-（希腊）",
+   "bi-o-logy；therm-o-meter",
+   "bio 生命＋o＋logy 学科"
+  ],
+  [
+   "4",
+   "加 -e- 缓冲",
+   "vin＋dict→convict（定罪）",
+   "前缀尾与词根间的发音润滑"
+  ]
+ ],
+ "src": [
+  {
+   "type": "local-asset",
+   "title": "00_词汇规律总库.md Y4",
+   "path": "信息库存/接收信息/英语学术-结构化待审包/00_总纲与规律/00_词汇规律总库.md",
+   "trust": "B"
+  }
+ ],
+ "_note": "Y4 明细表"
+}

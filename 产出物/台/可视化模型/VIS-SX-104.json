@@ -1,0 +1,39 @@
+{
+  "id": "VIS-SX-104",
+  "name": "指数函数图像",
+  "subject": "数学",
+  "boards": [],
+  "concepts": [
+    "SX-GN-118"
+  ],
+  "type": "自建SVG（参数化程序自绘·静态矢量）",
+  "source": {
+    "package": "VF-01",
+    "origin": "ZCode GLM-5.3-Flash 参数化自绘",
+    "credibility": "B",
+    "copyright": "自绘·无第三方版权素材"
+  },
+  "asset": {
+    "path": "svg/VF-M04-指数函数图像.svg",
+    "viewBox": "0 0 560 400",
+    "embedMode": "inline-svg",
+    "verified": "独立抽验通过：viewBox合规/无script/无image/纯静态矢量"
+  },
+  "description": "y=2^x 与 y=(1/2)^x 过 (0,1)·衰减/增长对比",
+  "interaction": "改变底数 a 滑块重绘曲线族（建议·本批未实现交互）",
+  "steps": [],
+  "see_also": [],
+  "status": "总台独立验收通过（2026-11-22）·待用户终判接入·可预览",
+  "validated": {
+    "date": "2026-11-22",
+    "by": "总台独立复跑（不信外包自检）",
+    "result": "PASS",
+    "checks": [
+      "契约13字段齐全",
+      "id唯一/文件名一致",
+      "SVG逐字节一致",
+      "安全扫描0异常",
+      "viewBox统一0 0 560 400"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "墨矩器集",
+  "short_name": "墨矩器集",
+  "description": "墨以立思，矩以立度，器以成事，集以汇用。十八个面板覆盖计算、文本、格式、逻辑、系统与 AI，数据只在本机。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f6fc",
+  "theme_color": "#1f766e",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

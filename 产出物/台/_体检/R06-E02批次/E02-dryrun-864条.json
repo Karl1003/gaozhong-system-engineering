@@ -1,0 +1,6197 @@
+{
+  "mode": "dry-run",
+  "generated": "2026-11-26T15:05:35.081Z",
+  "source": "E:\\高中系统工程\\产出物\\台\\学业工作台\\学业工作台-数据-v3.8.11.json",
+  "sourceSha256": "19a8322dde7cb55779bd31f711a2667a1aa0da281f993ba305d1e02e962a9a39",
+  "targetCount": 864,
+  "batchSize": 50,
+  "batchCount": 18,
+  "glvBefore": {
+    "B": 161,
+    "A": 1627,
+    "C": 4,
+    "": 121
+  },
+  "glvAfterIfCommitted": {
+    "B": 1025,
+    "A": 763,
+    "C": 4,
+    "": 121
+  },
+  "conservation": [
+    {
+      "id": "DF-06a",
+      "ok": true,
+      "detail": "卡数守恒 1913→1913"
+    },
+    {
+      "id": "DF-06b",
+      "ok": true,
+      "detail": "目标卡仅glv A→B 864/864 异常=无"
+    },
+    {
+      "id": "DF-06c",
+      "ok": true,
+      "detail": "非目标卡glv变动 无"
+    }
+  ],
+  "batches": [
+    {
+      "batch": 1,
+      "count": 50,
+      "diff": [
+        {
+          "id": "HX-GN-002",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-004",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-006",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-008",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-009",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-010",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-011",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-014",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-015",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-016",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-017",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-018",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-020",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-022",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-023",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-024",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-025",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-026",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-027",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-028",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-029",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-031",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-032",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-033",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-034",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-035",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-036",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-037",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-038",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-039",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-040",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-041",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-042",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-043",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-044",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-045",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-046",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-047",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-048",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-049",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-050",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-051",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-052",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-053",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-054",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-055",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-056",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-057",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-058",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-059",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "count": 50,
+      "diff": [
+        {
+          "id": "HX-GN-060",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-061",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-062",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-063",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-064",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-065",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-066",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-067",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-069",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-070",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-071",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-072",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-073",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-074",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-075",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-076",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-077",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-078",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-079",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-080",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-081",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-082",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-083",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-084",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-085",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-086",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-087",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-088",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-089",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-090",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-091",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-093",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-094",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-095",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-096",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-097",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-098",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-099",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-100",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-101",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-102",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-103",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-104",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-105",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-106",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-107",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-108",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-109",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-110",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-111",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "count": 50,
+      "diff": [
+        {
+          "id": "HX-GN-112",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-113",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-114",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-115",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-116",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-117",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-118",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-119",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-120",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-121",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-122",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-123",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-124",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-125",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-126",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-127",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-128",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-129",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-130",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-131",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-132",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-133",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-134",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-135",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-136",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-137",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-138",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-139",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-140",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-141",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-142",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-143",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-144",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-145",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-146",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-147",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-148",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-149",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-150",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-151",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-152",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-153",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-154",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-155",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-156",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-157",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-158",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-159",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-160",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-162",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "count": 50,
+      "diff": [
+        {
+          "id": "HX-GN-163",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-164",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-165",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-167",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-168",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-169",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-170",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-171",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-173",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-174",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-175",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-176",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-177",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-178",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-179",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-180",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-181",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-183",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-186",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-188",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-191",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-194",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-196",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-198",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-208",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-209",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-212",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-215",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-216",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-217",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "HX-GN-218",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-001",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-003",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-004",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-006",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-012",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-017",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-018",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-022",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-023",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-026",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-027",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-030",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-032",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-038",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-040",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-042",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-043",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-044",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-045",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        }
+      ]
+    },
+    {
+      "batch": 5,
+      "count": 50,
+      "diff": [
+        {
+          "id": "SW-GN-046",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-047",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-048",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-052",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-053",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-054",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-055",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-056",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-057",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-058",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-059",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-063",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-064",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-066",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-067",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-069",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-071",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-073",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-074",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-075",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-076",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-077",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-078",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-082",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-083",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-084",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-085",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-086",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-087",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-088",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-089",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-090",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-091",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-094",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-096",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-097",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-098",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-100",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-101",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-102",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-103",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-104",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-105",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-106",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-107",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-108",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-110",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-111",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-115",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-117",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        }
+      ]
+    },
+    {
+      "batch": 6,
+      "count": 50,
+      "diff": [
+        {
+          "id": "SW-GN-118",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-120",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-122",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-123",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-124",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-125",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-126",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-129",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-130",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-131",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-132",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-133",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-134",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-136",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-138",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-139",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-144",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-145",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-146",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-148",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-149",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-150",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-151",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-152",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-153",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-154",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-156",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-157",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-158",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-159",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-160",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-161",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-162",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-163",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-164",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-165",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-166",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-167",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-168",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-169",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-170",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-172",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-173",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-174",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-175",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-176",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-177",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-179",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-180",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-181",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        }
+      ]
+    },
+    {
+      "batch": 7,
+      "count": 50,
+      "diff": [
+        {
+          "id": "SW-GN-182",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-183",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-184",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-185",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-187",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-188",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-189",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-190",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-192",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-193",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-194",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-195",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-196",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-197",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-198",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-201",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-202",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-205",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-207",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-209",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-210",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-211",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-212",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-213",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-214",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-216",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-217",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-218",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-220",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-223",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-224",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-225",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-226",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-228",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-229",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-230",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-231",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-232",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-233",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-234",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-235",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-236",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-237",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-238",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-239",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-240",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-241",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-242",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-243",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-244",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "count": 50,
+      "diff": [
+        {
+          "id": "SW-GN-245",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-246",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-247",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-248",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-249",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-250",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-251",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-252",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-253",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-254",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-255",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-256",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-257",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-258",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-259",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-260",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-261",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-262",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-263",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-264",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-265",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-266",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-267",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-269",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-270",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-271",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-273",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-274",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-275",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-277",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-278",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-279",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-280",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-282",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-283",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-285",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-287",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-294",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-298",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-301",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-303",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SW-GN-307",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-001",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-005",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-007",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-008",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-009",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-010",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-012",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-016",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        }
+      ]
+    },
+    {
+      "batch": 9,
+      "count": 50,
+      "diff": [
+        {
+          "id": "SX-GN-017",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-018",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-019",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-020",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-021",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-022",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-023",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-024",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-025",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-026",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-027",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-028",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-029",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-031",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-033",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-034",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-035",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-036",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-037",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-038",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-040",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-044",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-045",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-046",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-048",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-049",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-051",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-053",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-054",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-057",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-063",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-064",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-065",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-066",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-067",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-068",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-070",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-071",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-072",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-073",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-074",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-075",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-076",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-077",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-078",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-079",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-081",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-082",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-083",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-084",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        }
+      ]
+    },
+    {
+      "batch": 10,
+      "count": 50,
+      "diff": [
+        {
+          "id": "SX-GN-085",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-087",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-088",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-089",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-090",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-091",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-092",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-093",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-094",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-095",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-096",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-097",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-098",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-099",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-100",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-101",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-102",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-103",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-104",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-105",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-108",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-109",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-110",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-112",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-113",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-117",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-119",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-120",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-121",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-124",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-126",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-127",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-128",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-129",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-130",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-131",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-132",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-134",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-135",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-136",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-137",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-138",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-139",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-140",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-141",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-142",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-143",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-144",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-145",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-146",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        }
+      ]
+    },
+    {
+      "batch": 11,
+      "count": 50,
+      "diff": [
+        {
+          "id": "SX-GN-147",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-148",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-149",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-150",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-151",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-152",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-153",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-154",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-155",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-156",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-157",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-158",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-159",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-160",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-161",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-162",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-163",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-165",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-166",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-168",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-169",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-170",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-171",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-172",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-173",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-174",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-175",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-177",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-178",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-179",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-180",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-182",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-183",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-184",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-185",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-186",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-187",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-188",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-189",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-190",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-191",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-193",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-194",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-198",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-199",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-200",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-201",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-205",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-206",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-207",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        }
+      ]
+    },
+    {
+      "batch": 12,
+      "count": 50,
+      "diff": [
+        {
+          "id": "SX-GN-208",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-209",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-210",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-211",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-212",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-213",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-214",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-216",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-217",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-218",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-220",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-221",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-222",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-223",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-224",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-225",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-226",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-227",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-228",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-229",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-230",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-232",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-233",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-234",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-235",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-236",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-237",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-238",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-239",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-240",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-241",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-242",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-243",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-245",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-246",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-247",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-248",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-249",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-250",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-251",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-252",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-253",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-254",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-255",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-256",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-257",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-258",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-259",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-260",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-261",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        }
+      ]
+    },
+    {
+      "batch": 13,
+      "count": 50,
+      "diff": [
+        {
+          "id": "SX-GN-262",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-263",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-267",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-272",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-275",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-276",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-277",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-278",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-279",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-281",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-282",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-283",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-284",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-285",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-286",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-287",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-289",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-290",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-291",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-292",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-293",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-294",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-295",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-296",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-297",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-299",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-300",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-302",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-303",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-304",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-305",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-306",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-307",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-308",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-309",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-310",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-312",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-313",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-314",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "SX-GN-315",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-022",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-025",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-026",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-029",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-033",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-035",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-036",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-037",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-048",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-050",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        }
+      ]
+    },
+    {
+      "batch": 14,
+      "count": 50,
+      "diff": [
+        {
+          "id": "WL-GN-053",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-055",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-062",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-064",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-065",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-070",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-071",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-072",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-073",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-074",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-075",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-076",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-077",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-078",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-079",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-080",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-081",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-082",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-083",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-084",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-085",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-087",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-088",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-089",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-092",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-093",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-094",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-095",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-097",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-098",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-099",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-101",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-103",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-104",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-108",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-110",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-111",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-112",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-113",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-114",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-115",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-116",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-117",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-119",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-120",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-121",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-123",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-124",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-125",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-126",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        }
+      ]
+    },
+    {
+      "batch": 15,
+      "count": 50,
+      "diff": [
+        {
+          "id": "WL-GN-128",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-130",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-132",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-133",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-134",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-135",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-136",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-138",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-140",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-142",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-144",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-145",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-146",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-147",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-148",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-149",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-150",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-151",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-152",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-153",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-157",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-158",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-159",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-163",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-165",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-166",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-170",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-171",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-172",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-173",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-174",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-178",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-179",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-180",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-181",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-182",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-183",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-188",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-192",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-193",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-194",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-195",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-196",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-200",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-201",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-202",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-203",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-205",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-207",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-208",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        }
+      ]
+    },
+    {
+      "batch": 16,
+      "count": 50,
+      "diff": [
+        {
+          "id": "WL-GN-210",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-213",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-214",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-215",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-217",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-220",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-221",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-224",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-225",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-226",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-229",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-230",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-231",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-232",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-234",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-238",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-239",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-240",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-242",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-247",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-248",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-251",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-252",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-257",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-258",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-260",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-261",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-262",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-263",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-265",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-266",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-267",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-270",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-273",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-274",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-275",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-276",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-277",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-280",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-281",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-292",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-294",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-299",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-300",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-301",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-304",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-305",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-306",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-307",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-308",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        }
+      ]
+    },
+    {
+      "batch": 17,
+      "count": 50,
+      "diff": [
+        {
+          "id": "WL-GN-309",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-314",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-316",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-317",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-320",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-321",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-324",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-325",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-326",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-327",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-328",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-329",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-330",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-333",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-336",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-337",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-340",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-341",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-342",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-343",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-344",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-345",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-349",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-352",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-354",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-355",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-356",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-358",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-359",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-361",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-362",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-364",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-367",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-368",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-369",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-370",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-372",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-376",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-377",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-378",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-379",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-381",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-383",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-384",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-385",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-386",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-387",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-388",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-389",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-390",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        }
+      ]
+    },
+    {
+      "batch": 18,
+      "count": 14,
+      "diff": [
+        {
+          "id": "WL-GN-391",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-392",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-393",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-394",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-395",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-397",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-400",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-402",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-403",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-404",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-405",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-406",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-407",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        },
+        {
+          "id": "WL-GN-408",
+          "field": "glv",
+          "from": "A",
+          "to": "B",
+          "src_type": "代工补全"
+        }
+      ]
+    }
+  ],
+  "note": "dry-run 未写任何文件；对外 A 档计数将 1627→763，属 U 类须用户终判后方可 --commit"
+}

@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local/gaokao-system/content.schema.json",
+  "title": "学业工作台内容源仓契约 v1",
+  "description": "一源三面：content/ 为唯一事实源；card 允许保留旧字段，但 id 必须稳定，来源与生命周期在后续迁移中补齐。",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "稳定 ID，永不复用；路由只认 ID。"
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["state"],
+      "properties": {
+        "state": { "enum": ["exact", "fuzzy", "partial", "composed", "base-only", "src-only", "none"] },
+        "source": { "type": "string" },
+        "quote": { "type": "string" },
+        "reviewedAt": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "card": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "bid": { "type": "string" },
+        "board": { "type": "string" },
+        "s": { "type": "string" },
+        "c": { "type": "string" },
+        "base": { "type": "string" },
+        "ex": { "type": "string" },
+        "prov": { "$ref": "#/$defs/provenance" },
+        "lifecycle": { "enum": ["active", "reference", "archive"] },
+        "publishState": { "enum": ["verified", "active-with-debt", "draft"] }
+      },
+      "additionalProperties": true
+    },
+    "board": {
+      "type": "object",
+      "required": ["id", "subject", "title"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "subject": { "type": "string" },
+        "title": { "type": "string" },
+        "code": { "type": "string" },
+        "displayPrefix": { "type": "string" },
+        "declaredCount": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "boardFile": {
+      "type": "object",
+      "required": ["schemaVersion", "kind", "board", "cards", "contentHash"],
+      "properties": {
+        "schemaVersion": { "const": "content/v1" },
+        "kind": { "const": "knowledge-board" },
+        "board": { "$ref": "#/$defs/board" },
+        "cards": { "type": "array", "items": { "$ref": "#/$defs/card" } },
+        "cardCount": { "type": "integer", "minimum": 0 },
+        "contentHash": { "type": "string", "pattern": "^sha256:" }
+      },
+      "additionalProperties": true
+    },
+    "quiz": {
+      "type": "object",
+      "required": ["type", "no", "q"],
+      "properties": {
+        "type": { "enum": ["判断", "单选", "分类", "主观"] },
+        "no": { "$ref": "#/$defs/id" },
+        "q": { "type": "string" },
+        "ans": { "type": "string" },
+        "exp": { "type": "string" },
+        "ref": { "type": "string" },
+        "bid": { "type": "string" },
+        "s": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "buildTable": {
+      "type": "object",
+      "required": ["id", "title", "headers", "rows"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "type": "string" },
+        "boardId": { "type": "string" },
+        "sectionId": { "type": "string" },
+        "headers": { "type": "array", "items": { "type": "string" } },
+        "rows": { "type": "array", "items": { "type": "array", "items": { "type": "string" } } },
+        "decisionKey": { "type": "boolean" },
+        "priority": { "enum": ["P0", "P1", "P2"] }
+      },
+      "additionalProperties": true
+    },
+    "method": {
+      "type": "object",
+      "required": ["id", "title", "action"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "type": "string" },
+        "action": { "enum": ["diverge", "structure", "validate"] },
+        "steps": { "type": "array", "items": { "type": "string" } },
+        "failure": { "type": "string" },
+        "source": { "type": "string" },
+        "route": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "manifest": {
+      "type": "object",
+      "required": ["schemaVersion", "kind", "counts", "status"],
+      "properties": {
+        "schemaVersion": { "const": "content/v1" },
+        "kind": { "const": "content-manifest" },
+        "counts": { "type": "object" },
+        "status": { "enum": ["m1-extracted", "m4-indexed", "m5a-full-shadow", "invalid"] },
+        "boardHashes": { "type": "object", "additionalProperties": { "type": "string" } }
+      },
+      "additionalProperties": true
+    }
+  }
+}

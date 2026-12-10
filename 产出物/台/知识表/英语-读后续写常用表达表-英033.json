@@ -1,0 +1,110 @@
+{
+  "id": "TB-英033",
+  "name": "读后续写常用表达表",
+  "sub": "英语",
+  "board": "YY-B07",
+  "grade": "全册",
+  "kind": "属性",
+  "cols": [
+    "功能（动作/情绪/环境）",
+    "表达",
+    "适用场景",
+    "升级替换",
+    "易错"
+  ],
+  "rows": [
+    [
+      "动作",
+      "walked slowly towards...",
+      "人物向某处靠近，营造紧张或犹豫感",
+      "edged closer / inched towards",
+      "towards 后必须接宾语，漏掉介词会成残缺结构"
+    ],
+    [
+      "动作",
+      "took a deep breath",
+      "做出决定或镇定情绪之前",
+      "drew a long breath / steadied himself",
+      "breath 是名词、breathe 是动词，两者不可混写"
+    ],
+    [
+      "动作",
+      "ran as fast as he could",
+      "紧急追逐或逃离的段落",
+      "dashed / sprinted / bolted",
+      "情态动词须与全文时态一致，过去叙述中用 could 而非 can"
+    ],
+    [
+      "动作",
+      "turned around",
+      "听到声响或被打断时的回头",
+      "swung round / spun round",
+      "around 与 round 的选择须前后统一，勿在同一篇中混用"
+    ],
+    [
+      "情绪",
+      "a wave of relief washed over him",
+      "危机解除后的松弛",
+      "he felt the tension drain away",
+      "wash over 的主语必须是情绪，不能直接以人作主语"
+    ],
+    [
+      "情绪",
+      "his heart sank",
+      "听到坏消息或希望落空时",
+      "his spirits plummeted / his face fell",
+      "sink 是不及物动词，不能写成 his heart was sank"
+    ],
+    [
+      "情绪",
+      "tears welled up in her eyes",
+      "感动、委屈或悲伤的高潮",
+      "her eyes brimmed with tears",
+      "well 在此为不及物动词，不可使用被动语态"
+    ],
+    [
+      "情绪",
+      "he was seized by panic",
+      "突发恐惧、局面失控时",
+      "panic gripped him",
+      "seized by 与 seized with 均可接受，同一篇内须择一统一，勿混用"
+    ],
+    [
+      "情绪",
+      "a broad smile spread across his face",
+      "收到好消息或误会解开时",
+      "his face lit up with joy",
+      "此处应写神态而非直接写 laughed，与后面的行为描写重复"
+    ],
+    [
+      "环境",
+      "the sun was setting in the west",
+      "傍晚转场或全文收束",
+      "the sky was ablaze with sunset colors",
+      "进行时须与全文时态一致，过去叙事中不可写成 is setting"
+    ],
+    [
+      "环境",
+      "a gentle breeze was blowing",
+      "营造宁静、温暖的氛围",
+      "the breeze whispered through the leaves",
+      "过去进行时不能漏掉 be 动词，was blowing 缺一不可"
+    ],
+    [
+      "环境",
+      "the rain was pouring down",
+      "渲染困境、推动情节转折",
+      "the rain lashed against the windows",
+      "pour 与 lash 的搭配对象不同，lashing 多接 against 而非 down"
+    ]
+  ],
+  "src": [
+    {
+      "type": "textbook",
+      "title": "人教版 普通高中教科书·英语 必修第三册（写作板块：读后续写）",
+      "book": "人教版 英语 必修第三册",
+      "page": "Unit 5 The Value of Money（Writing：读后续写）、选择性必修第四册 Unit 3 写作指导"
+    }
+  ],
+  "_note": "本表按放宽口径收录 12 条，空值率按 20% 判据执行；表达按动作、情绪、环境三类功能归并，每类各四条"
+}

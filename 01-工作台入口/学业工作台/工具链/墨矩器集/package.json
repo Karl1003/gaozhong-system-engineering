@@ -1,0 +1,19 @@
+{
+  "name": "utility-toolbox",
+  "version": "1.9.2",
+  "private": true,
+  "description": "墨矩器集（MoJu）：静态工具站 + 零依赖后台管理接口",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "init-admin": "node scripts/init-admin.js",
+    "check": "node --check site/app.js && node --check admin/admin.js && node --check server/server.js",
+    "check:site": "node scripts/check-maintenance.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "electron": "^45.6.0"
+  }
+}

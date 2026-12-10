@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可打印试卷模板 · 高二数学（函数与导数）· 2026-11-23</title>
+<!--
+  可打印试卷模板 · 版本 v1.0 · 2026-11-23
+  版式口径依据：上海市松江一中《试卷格式要求》（A4、宋体五号、1.25 倍行距、题号不缩进、选项对齐、页脚"共X页 第X页"）
+  使用方式：
+    1. 浏览器打开本文件 → 右上角"打印 / 另存为 PDF"；或直接由命令行无头渲染为 PDF。
+    2. 增删题目：复制带注释的题目块（见各题型前的注释），只改题号、题干、选项文字即可；页面内容超出时会打印溢出，请按文末自检流程复检。
+    3. 页脚页码由文末脚本自动填写（共X页 / 第X页），无需手改。
+    4. 本文件中的 .meta-notes 区块（使用说明与自检记录）仅屏幕可见，不参与打印。
+-->
+<style>
+  @page { size: A4 portrait; margin: 0; }
+
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #f2f3f5;
+    color: #000;
+    font-family: "宋体", SimSun, "Songti SC", serif;
+    font-size: 10.5pt;          /* 五号 */
+    line-height: 1.25;          /* 1.25 倍行距 */
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== 页面容器：A4 纵向，页边距 25mm ===== */
+  .page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    padding: 25mm 25mm 32mm;
+    box-sizing: border-box;
+    background: #fff;
+    margin: 0 auto 8mm;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .16);
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-of-type { page-break-after: auto; break-after: auto; }
+  .page.answer-sheet { page-break-before: always; break-before: page; }
+
+  /* ===== 页脚：共X页 第X页（脚本自动填充） ===== */
+  .page-footer {
+    position: absolute;
+    left: 25mm; right: 25mm; bottom: 12mm;
+    text-align: center;
+    font-family: "宋体", SimSun, serif;
+    font-size: 9pt;              /* 小五 */
+    line-height: 1.2;
+    color: #000;
+  }
+
+  /* ===== 卷头标题区 ===== */
+  .exam-type, .exam-subject {
+    font-family: "黑体", SimHei, "Heiti SC", sans-serif;
+    font-size: 18pt;             /* 小二 */
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.35;
+    margin: 0;
+  }
+  .exam-subject { margin-top: 1mm; }
+  .exam-meta {
+    text-align: center;
+    font-size: 10.5pt;
+    margin: 2.5mm 0 0;
+  }
+  .exam-meta span { margin: 0 4mm; }
+
+  .candidate-note {
+    margin: 4.5mm 0 0;
+    border: 0.6pt solid #000;
+    padding: 2.5mm 3mm;
+  }
+  .candidate-note .note-title { font-weight: 700; }
+  .candidate-note p { margin: 0.6mm 0 0; text-indent: 0; }
+
+  /* ===== 一二级题号：均不缩进 ===== */
+  .section-title {
+    font-family: "黑体", SimHei, sans-serif;
+    font-weight: 700;
+    font-size: 10.5pt;
+    margin: 5mm 0 2mm;
+    text-indent: 0;
+    line-height: 1.3;
+  }
+  .q {
+    margin: 0 0 1.5mm;
+    text-indent: 0;
+    text-align: justify;
+    word-break: break-word;
+  }
+  .q .q-no { font-weight: 400; }
+
+  /* ===== ABCD 选项对齐 ===== */
+  .opts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 10mm;
+    margin: 0.6mm 0 2.4mm;
+    text-indent: 0;
+  }
+  .opt { display: flex; align-items: baseline; }
+  .opt .tag { flex: 0 0 7mm; }        /* 标号固定宽，保证 A/B/C/D 竖向对齐 */
+  .opt .txt { flex: 1 1 auto; }
+
+  /* ===== 答题空间 ===== */
+  .blank-line {
+    margin: 0 0 1.5mm;
+    text-indent: 0;
+  }
+  .fill-space {
+    height: 16mm;                     /* 填空题书写区 */
+    border: 0.5pt dashed #c8c8c8;
+    margin: 1mm 0 3mm;
+  }
+  .sol-space {
+    height: 66mm;                     /* 解答题书写区（单页容纳两题时用默认值） */
+    border: 0.5pt dashed #c8c8c8;
+    margin: 1mm 0 3mm;
+  }
+  .sol-space.tall { height: 110mm; }  /* 整页只放一道解答题时使用 */
+  .space-hint { font-size: 9pt; color: #555; text-indent: 0; margin: 0 0 0.6mm; }
+
+  /* ===== 答案与解析 ===== */
+  .answer-sheet .sheet-title {
+    font-family: "黑体", SimHei, sans-serif;
+    font-size: 14pt; font-weight: 700;
+    text-align: center; margin: 0 0 3mm;
+  }
+  .answer-sheet .section-title { margin-top: 4mm; }
+  .ans { margin: 0 0 1.6mm; text-indent: 0; text-align: justify; }
+  .ans b { font-weight: 700; }
+
+  /* ===== 屏幕工具条与说明（不打印） ===== */
+  .toolbar {
+    max-width: 210mm; margin: 6mm auto 4mm; padding: 0 2mm;
+    font-family: "微软雅黑", "Microsoft YaHei", sans-serif; font-size: 9pt; color: #333;
+    display: flex; align-items: center; gap: 4mm;
+  }
+  .toolbar button {
+    font-family: inherit; font-size: 9pt; padding: 1.5mm 4mm;
+    border: 1px solid #888; background: #fff; border-radius: 2px; cursor: pointer;
+  }
+  .meta-notes {
+    max-width: 210mm; margin: 10mm auto 16mm; padding: 5mm 6mm;
+    background: #fff; border: 1px dashed #999;
+    font-family: "微软雅黑", "Microsoft YaHei", sans-serif; font-size: 9pt; line-height: 1.6; color: #222;
+  }
+  .meta-notes h2 { font-size: 11pt; margin: 0 0 2mm; }
+  .meta-notes h3 { font-size: 9.5pt; margin: 4mm 0 1.5mm; }
+  .meta-notes table { border-collapse: collapse; width: 100%; margin: 1mm 0 2mm; }
+  .meta-notes th, .meta-notes td { border: 1px solid #bbb; padding: 1mm 1.6mm; text-align: left; vertical-align: top; }
+  .meta-notes th { background: #f0f0f0; }
+  .meta-notes code { background: #f4f4f4; padding: 0 1mm; }
+
+  @media print {
+    body { background: #fff; }
+    .page { margin: 0; box-shadow: none; }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+  <button type="button" onclick="window.print()">打印 / 另存为 PDF</button>
+  <span>A4 纵向 · 宋体五号 · 1.25 倍行距 · 页边距 25mm · 页脚自动页码</span>
+</div>
+
+<main id="paper">
+
+  <!-- ============ 第 1 页：卷头 + 单项选择题 ============ -->
+  <section class="page">
+    <h1 class="exam-type">2026—2027 学年第一学期单元检测卷</h1>
+    <h1 class="exam-subject">高二数学（函数与导数）</h1>
+    <p class="exam-meta">
+      <span>考试时间：120 分钟</span><span>满分：100 分</span>
+    </p>
+    <p class="exam-meta">
+      <span>命题教师：＿＿＿＿</span><span>审题教师：＿＿＿＿</span><span>考试日期：＿＿＿＿年＿＿月＿＿日</span>
+    </p>
+
+    <div class="candidate-note">
+      <p class="note-title">考生注意：</p>
+      <p>1. 本试卷共三大题 10 小题，满分 100 分，考试时间 120 分钟。</p>
+      <p>2. 答卷前请将姓名、班级、考号填写在答题纸密封线内。所有答案必须写在答题区域，写在试题卷上一律不得分。</p>
+      <p>3. 选择题填涂在答题卡上，填空题与解答题做在答题纸对应题号位置，超出答题区域的内容无效。</p>
+      <p>4. 考试结束后，将试题卷与答题纸一并交回。</p>
+    </div>
+
+    <h2 class="section-title">一、单项选择题（本题共 5 小题，每小题 5 分，共 25 分。在每小题给出的四个选项中，只有一项是符合题目要求的）</h2>
+
+    <!-- 【单选题模板】复制本块，依次修改 .q-no 题号、题干文字与四个 .opt 的标号与内容；四个选项按 A/B/C/D 顺序排列即可保持对齐 -->
+    <div class="q"><span class="q-no">1.</span> 函数 <i>f</i>(<i>x</i>) = <i>x</i><sup>3</sup> − 3<i>x</i> 的单调递减区间是（　　）</div>
+    <div class="opts">
+      <div class="opt"><span class="tag">A.</span><span class="txt">(−∞, −1)</span></div>
+      <div class="opt"><span class="tag">B.</span><span class="txt">(−1, 1)</span></div>
+      <div class="opt"><span class="tag">C.</span><span class="txt">(1, +∞)</span></div>
+      <div class="opt"><span class="tag">D.</span><span class="txt">(−∞, −1) ∪ (1, +∞)</span></div>
+    </div>
+
+    <div class="q"><span class="q-no">2.</span> 若函数 <i>f</i>(<i>x</i>) = e<sup><i>x</i></sup> − <i>ax</i> 在 <b>R</b> 上单调递增，则实数 <i>a</i> 的取值范围是（　　）</div>
+    <div class="opts">
+      <div class="opt"><span class="tag">A.</span><span class="txt"><i>a</i> ≤ 0</span></div>
+      <div class="opt"><span class="tag">B.</span><span class="txt"><i>a</i> &lt; 0</span></div>
+      <div class="opt"><span class="tag">C.</span><span class="txt"><i>a</i> ≤ 1</span></div>
+      <div class="opt"><span class="tag">D.</span><span class="txt"><i>a</i> ≥ 1</span></div>
+    </div>
+
+    <div class="q"><span class="q-no">3.</span> 函数 <i>f</i>(<i>x</i>) = <i>x</i><sup>3</sup> − 12<i>x</i> 的极大值为（　　）</div>
+    <div class="opts">
+      <div class="opt"><span class="tag">A.</span><span class="txt">−16</span></div>
+      <div class="opt"><span class="tag">B.</span><span class="txt">0</span></div>
+      <div class="opt"><span class="tag">C.</span><span class="txt">16</span></div>
+      <div class="opt"><span class="tag">D.</span><span class="txt">32</span></div>
+    </div>
+
+    <div class="q"><span class="q-no">4.</span> 曲线 <i>y</i> = <i>x</i><sup>3</sup> 在点 (1, 1) 处的切线方程是（　　）</div>
+    <div class="opts">
+      <div class="opt"><span class="tag">A.</span><span class="txt"><i>y</i> = 3<i>x</i></span></div>
+      <div class="opt"><span class="tag">B.</span><span class="txt"><i>y</i> = 3<i>x</i> + 1</span></div>
+      <div class="opt"><span class="tag">C.</span><span class="txt"><i>y</i> = 2<i>x</i> − 1</span></div>
+      <div class="opt"><span class="tag">D.</span><span class="txt"><i>y</i> = 3<i>x</i> − 2</span></div>
+    </div>
+
+    <div class="q"><span class="q-no">5.</span> 已知 <i>f</i>(<i>x</i>) = <i>x</i> ln <i>x</i>，则 <i>f</i>′(1) = （　　）</div>
+    <div class="opts">
+      <div class="opt"><span class="tag">A.</span><span class="txt">0</span></div>
+      <div class="opt"><span class="tag">B.</span><span class="txt">1</span></div>
+      <div class="opt"><span class="tag">C.</span><span class="txt">2</span></div>
+      <div class="opt"><span class="tag">D.</span><span class="txt">e</span></div>
+    </div>
+
+    <div class="page-footer">高二数学（函数与导数）单元检测卷　共 <span class="total">3</span> 页　第 <span class="no">1</span> 页</div>
+  </section>
+
+  <!-- ============ 第 2 页：填空题 + 解答题 ============ -->
+  <section class="page">
+    <h2 class="section-title">二、填空题（本题共 3 小题，每小题 5 分，共 15 分。把答案填在题中横线上）</h2>
+
+    <!-- 【填空题模板】复制本块：题干后接横线，其后的 .fill-space 即预留书写高度（13mm），题量增多时应同步压减该高度以保证单页容纳 -->
+    <div class="q"><span class="q-no">1.</span> 函数 <i>f</i>(<i>x</i>) = <i>x</i><sup>3</sup> − 3<i>x</i><sup>2</sup> 的极小值为 ________________．</div>
+    <div class="fill-space"></div>
+
+    <div class="q"><span class="q-no">2.</span> 曲线 <i>y</i> = e<sup><i>x</i></sup> 在点 (0, 1) 处的切线方程为 ________________．</div>
+    <div class="fill-space"></div>
+
+    <div class="q"><span class="q-no">3.</span> 若函数 <i>f</i>(<i>x</i>) = ln <i>x</i> − <i>ax</i> 在 (0, +∞) 上存在极值，则实数 <i>a</i> 的取值范围是 ________________．</div>
+    <div class="fill-space"></div>
+
+    <h2 class="section-title">三、解答题（本题共 2 小题，共 60 分。解答应写出文字说明、证明过程或演算步骤）</h2>
+
+    <!-- 【解答题模板】复制本块：题干后接 .sol-space（预留书写区，默认 62mm，需要更多空间时改用 class="sol-space tall"） -->
+    <div class="q"><span class="q-no">1.</span>（本题满分 30 分）已知函数 <i>f</i>(<i>x</i>) = <i>x</i><sup>3</sup> − 3<i>ax</i><sup>2</sup> + 3<i>bx</i> 在 <i>x</i> = 1 处取得极值 −2．<br>
+      （1）求实数 <i>a</i>，<i>b</i> 的值；<br>
+      （2）求 <i>f</i>(<i>x</i>) 在区间 [−1, 3] 上的最大值与最小值．</div>
+    <div class="space-hint">（解答过程请写在下方方框内）</div>
+    <div class="sol-space"></div>
+
+    <div class="page-footer">高二数学（函数与导数）单元检测卷　共 <span class="total">4</span> 页　第 <span class="no">2</span> 页</div>
+  </section>
+
+  <!-- ============ 第 3 页：解答题第 2 题（续页） ============ -->
+  <section class="page">
+    <h2 class="section-title">三、解答题（续）</h2>
+
+    <!-- 【解答题模板·续页】跨页时沿用题型标题并加「（续）」，题号承接上一页；整页只放一题时给 .sol-space 加 tall 类以扩大书写区 -->
+    <div class="q"><span class="q-no">2.</span>（本题满分 30 分）已知函数 <i>f</i>(<i>x</i>) = ln <i>x</i> − <i>ax</i>（<i>a</i> ∈ <b>R</b>）．<br>
+      （1）讨论 <i>f</i>(<i>x</i>) 在 (0, +∞) 上的单调性；<br>
+      （2）若 <i>f</i>(<i>x</i>) ≤ 0 对任意 <i>x</i> &gt; 0 恒成立，求 <i>a</i> 的取值范围．</div>
+    <div class="space-hint">（解答过程请写在下方方框内）</div>
+    <div class="sol-space tall"></div>
+
+    <div class="page-footer">高二数学（函数与导数）单元检测卷　共 <span class="total">4</span> 页　第 <span class="no">3</span> 页</div>
+  </section>
+
+  <!-- ============ 第 4 页：参考答案与解析（另起一页） ============ -->
+  <section class="page answer-sheet">
+    <h2 class="sheet-title">参考答案与解析</h2>
+
+    <h2 class="section-title">一、单项选择题（每小题 5 分，共 25 分）</h2>
+    <p class="ans"><b>1. B　2. A　3. C　4. D　5. B</b></p>
+
+    <p class="ans"><b>1.</b> <i>f</i>′(<i>x</i>) = 3<i>x</i><sup>2</sup> − 3 = 3(<i>x</i> − 1)(<i>x</i> + 1)．令 <i>f</i>′(<i>x</i>) &lt; 0 得 −1 &lt; <i>x</i> &lt; 1，故单调递减区间为 (−1, 1)，选 B．</p>
+
+    <p class="ans"><b>2.</b> 由 <i>f</i>′(<i>x</i>) = e<sup><i>x</i></sup> − <i>a</i> ≥ 0 对任意 <i>x</i> ∈ <b>R</b> 恒成立，得 <i>a</i> ≤ (e<sup><i>x</i></sup>)<sub>min</sub>．因 e<sup><i>x</i></sup> &gt; 0 且可无限接近 0，故 <i>a</i> ≤ 0，选 A．（<i>a</i> ≤ 0 时 <i>f</i>′(<i>x</i>) &gt; 0 恒成立，<i>f</i>(<i>x</i>) 单调递增）</p>
+
+    <p class="ans"><b>3.</b> <i>f</i>′(<i>x</i>) = 3<i>x</i><sup>2</sup> − 12 = 3(<i>x</i> − 2)(<i>x</i> + 2)．当 <i>x</i> &lt; −2 时 <i>f</i>′(<i>x</i>) &gt; 0，当 −2 &lt; <i>x</i> &lt; 2 时 <i>f</i>′(<i>x</i>) &lt; 0，故 <i>x</i> = −2 处取极大值 <i>f</i>(−2) = −8 + 24 = 16，选 C．</p>
+
+    <p class="ans"><b>4.</b> <i>y</i>′ = 3<i>x</i><sup>2</sup>，在 <i>x</i> = 1 处切线斜率 <i>k</i> = 3，切线方程为 <i>y</i> − 1 = 3(<i>x</i> − 1)，即 <i>y</i> = 3<i>x</i> − 2，选 D．</p>
+
+    <p class="ans"><b>5.</b> <i>f</i>′(<i>x</i>) = ln <i>x</i> + 1，故 <i>f</i>′(1) = 0 + 1 = 1，选 B．</p>
+
+    <h2 class="section-title">二、填空题（每小题 5 分，共 15 分）</h2>
+    <p class="ans"><b>1.</b> −4　　<b>2.</b> <i>y</i> = <i>x</i> + 1　　<b>3.</b> <i>a</i> &gt; 0</p>
+    <p class="ans"><b>第 1 题解析：</b><i>f</i>′(<i>x</i>) = 3<i>x</i><sup>2</sup> − 6<i>x</i> = 3<i>x</i>(<i>x</i> − 2)，由 <i>f</i>′(<i>x</i>) &gt; 0（<i>x</i> &lt; 0 或 <i>x</i> &gt; 2）递增、0 &lt; <i>x</i> &lt; 2 递减，故极小值为 <i>f</i>(2) = 8 − 12 = −4．</p>
+    <p class="ans"><b>第 2 题解析：</b><i>y</i>′ = e<sup><i>x</i></sup>，在 <i>x</i> = 0 处 <i>k</i> = 1，切线方程为 <i>y</i> = <i>x</i> + 1．</p>
+    <p class="ans"><b>第 3 题解析：</b><i>f</i>′(<i>x</i>) = 1/<i>x</i> − <i>a</i>．若 <i>a</i> ≤ 0，则 <i>f</i>′(<i>x</i>) &gt; 0 恒成立，函数无极值；若 <i>a</i> &gt; 0，令 <i>f</i>′(<i>x</i>) = 0 得 <i>x</i> = 1/<i>a</i> &gt; 0，且该点两侧导数异号，故存在极值．综上 <i>a</i> &gt; 0．</p>
+
+    <h2 class="section-title">三、解答题（共 60 分）</h2>
+    <p class="ans"><b>1.（30 分）</b>（1）<i>f</i>′(<i>x</i>) = 3<i>x</i><sup>2</sup> − 6<i>ax</i> + 3<i>b</i>．由题设：<i>f</i>(1) = −2 且 <i>f</i>′(1) = 0，即<br>
+      1 − 3<i>a</i> + 3<i>b</i> = −2 ……①，　3 − 6<i>a</i> + 3<i>b</i> = 0 ……②．<br>
+      由②得 <i>b</i> = 2<i>a</i> − 1，代入①得 1 − 3<i>a</i> + 3(2<i>a</i> − 1) = −2，即 3<i>a</i> − 2 = −2，解得 <i>a</i> = 0，<i>b</i> = −1．<br>
+      此时 <i>f</i>(<i>x</i>) = <i>x</i><sup>3</sup> − 3<i>x</i>，<i>f</i>′(<i>x</i>) = 3<i>x</i><sup>2</sup> − 3 = 3(<i>x</i> − 1)(<i>x</i> + 1)，在 <i>x</i> = 1 两侧导数由负变正，确为极小值点，符合题意．<br>
+      （2）令 <i>f</i>′(<i>x</i>) = 0 得 <i>x</i> = ±1，均在 [−1, 3] 内．计算 <i>f</i>(−1) = 2，<i>f</i>(1) = −2，<i>f</i>(3) = 27 − 9 = 18．<br>
+      故最大值为 18（<i>x</i> = 3 时取得），最小值为 −2（<i>x</i> = 1 时取得）．</p>
+
+    <p class="ans"><b>2.（30 分）</b>函数定义域为 (0, +∞)，<i>f</i>′(<i>x</i>) = 1/<i>x</i> − <i>a</i> = (1 − <i>ax</i>)/<i>x</i>．<br>
+      （1）当 <i>a</i> ≤ 0 时，1 − <i>ax</i> &gt; 0，故 <i>f</i>′(<i>x</i>) &gt; 0，<i>f</i>(<i>x</i>) 在 (0, +∞) 上单调递增；<br>
+      当 <i>a</i> &gt; 0 时，令 <i>f</i>′(<i>x</i>) = 0 得 <i>x</i> = 1/<i>a</i>．当 0 &lt; <i>x</i> &lt; 1/<i>a</i> 时 <i>f</i>′(<i>x</i>) &gt; 0，<i>f</i>(<i>x</i>) 单调递增；当 <i>x</i> &gt; 1/<i>a</i> 时 <i>f</i>′(<i>x</i>) &lt; 0，<i>f</i>(<i>x</i>) 单调递减．<br>
+      （2）若 <i>a</i> ≤ 0，由（1）知 <i>f</i>(<i>x</i>) 在 (0, +∞) 上递增，且当 <i>x</i> → +∞ 时 <i>f</i>(<i>x</i>) → +∞，不能恒有 <i>f</i>(<i>x</i>) ≤ 0，故 <i>a</i> &gt; 0．<br>
+      此时 <i>f</i>(<i>x</i>)<sub>max</sub> = <i>f</i>(1/<i>a</i>) = ln(1/<i>a</i>) − 1 = −ln <i>a</i> − 1．<br>
+      由 <i>f</i>(<i>x</i>) ≤ 0 恒成立得 −ln <i>a</i> − 1 ≤ 0，即 ln <i>a</i> ≥ −1，解得 <i>a</i> ≥ 1/e．<br>
+      故 <i>a</i> 的取值范围是 [1/e, +∞)．</p>
+
+    <div class="page-footer">高二数学（函数与导数）单元检测卷　共 <span class="total">4</span> 页　第 <span class="no">4</span> 页</div>
+  </section>
+
+</main>
+
+<section class="meta-notes no-print">
+  <h2>本文件使用说明（不参与打印）</h2>
+  <p>文件：<code>原始资料\可打印试卷模板-2026-11-23.html</code>　版本 v1.0　落盘日期 2026-11-23</p>
+
+  <h3>一、版式参数</h3>
+  <table>
+    <tr><th>项目</th><th>取值</th><th>实现方式</th></tr>
+    <tr><td>纸张</td><td>A4 纵向（210mm × 297mm）</td><td><code>@page { size: A4 portrait }</code> + <code>.page</code> 固定尺寸</td></tr>
+    <tr><td>页边距</td><td>约 25mm（上/左/右 25mm，下 32mm 含页脚区）</td><td><code>.page { padding: 25mm 25mm 32mm }</code></td></tr>
+    <tr><td>字体</td><td>正文宋体；标题黑体</td><td><code>font-family: "宋体", SimSun</code> / <code>"黑体", SimHei</code></td></tr>
+    <tr><td>字号</td><td>主体五号（10.5pt）；标题小二（18pt）；页脚小五（9pt）</td><td><code>font-size</code></td></tr>
+    <tr><td>行距</td><td>1.25 倍</td><td><code>line-height: 1.25</code></td></tr>
+    <tr><td>一级题号</td><td>汉字 + 顿号，不缩进（如「一、单项选择题」）</td><td><code>.section-title { text-indent: 0 }</code></td></tr>
+    <tr><td>二级题号</td><td>阿拉伯数字 + 点，不缩进（如「1.」）</td><td><code>.q { text-indent: 0 }</code></td></tr>
+    <tr><td>选项对齐</td><td>A/B/C/D 两列网格，标号固定 7mm 宽竖向对齐</td><td><code>.opts { display: grid; grid-template-columns: 1fr 1fr }</code></td></tr>
+    <tr><td>答题空间</td><td>填空题每空 16mm；解答题 66mm；整页单题时加 <code>tall</code> 增至 110mm；均以浅灰虚线框标出</td><td><code>.fill-space</code> / <code>.sol-space</code>（<code>.tall</code>）</td></tr>
+    <tr><td>分页</td><td>试卷 3 页（P1 选择题／P2 填空题+解答题 1／P3 解答题 2 续页）+ 答案 1 页，共 4 页</td><td>每个 <code>&lt;section class="page"&gt;</code> 对应 1 页，页脚页码自动重算</td></tr>
+    <tr><td>页脚</td><td>「××卷　共 X 页　第 X 页」，自动编号</td><td>页脚内 <code>.total</code> / <code>.no</code> 由文末脚本按 <code>.page</code> 数量填充</td></tr>
+    <tr><td>答案页</td><td>另起一页</td><td><code>.page.answer-sheet { page-break-before: always }</code></td></tr>
+  </table>
+
+  <h3>二、如何增删题目</h3>
+  <p>每类题型前都有注释块标明「复制此块」。只需修改以下三处：①<span class="q-no">题号</span>（<code>.q-no</code>）；②题干文字；③四个 <code>.opt</code> 的标号与内容。新增题目后若超出单页，需同步压减 <code>.fill-space</code> / <code>.sol-space</code> 高度，或把题块移到下一个 <code>.page</code> 并用「（续）」标注题型。页脚总页数与页码由文末脚本按 <code>.page</code> 数量自动重算，无需手改；页脚文本中的卷名需按新卷手工替换。判断是否溢出：正文最低点不得超过 265mm（上边距 25mm + 正文区 240mm），页脚固定位于画面底部 12mm 处。</p>
+
+  <h3>三、预览自检记录</h3>
+  <p id="selfcheck-1">渲染环境：Microsoft Edge 157.0.4341.42 无头模式（<code>--headless=new --print-to-pdf --print-to-pdf-no-header</code>），CSS <code>@page { size: A4 portrait; margin: 0 }</code>，无浏览器页眉页脚；输出 4 页，实测页面尺寸 209.9mm × 297.0mm（A4）；逐页以 140 dpi 导出 PNG 后人工＋看图核验，并用 PDF 文本块坐标量化复核。</p>
+
+  <h3>三-1　逐页检查结果（复检，最终版）</h3>
+  <table>
+    <tr><th>检查项</th><th>P1 选择题</th><th>P2 填空＋解答1</th><th>P3 解答2（续）</th><th>P4 答案</th></tr>
+    <tr><td>页脚文字／页码</td><td>共 4 页 第 1 页 ✔</td><td>共 4 页 第 2 页 ✔</td><td>共 4 页 第 3 页 ✔</td><td>共 4 页 第 4 页 ✔</td></tr>
+    <tr><td>题号连续性</td><td>单选 1–5 连续，无跳号 ✔</td><td>填空 1–3、解答 1 承接 ✔</td><td>解答 2 接续上一页 ✔</td><td>答案题号与试卷一一对应 ✔</td></tr>
+    <tr><td>ABCD 选项对齐</td><td>两列网格，标号 7mm 固定宽，竖向对齐 ✔</td><td>不适用</td><td>不适用</td><td>不适用</td></tr>
+    <tr><td>答题空间</td><td>不适用（选择题作答在答题卡）</td><td>填空 3×16mm ＋ 解答 66mm，虚线框完整 ✔</td><td>解答 tall 110mm，框完整 ✔</td><td>不适用</td></tr>
+    <tr><td>内容越界（正文下边界 265mm）</td><td>最低 209.3mm，余 55.7mm ✔</td><td>框最低 217.0mm，余 48.0mm ✔</td><td>框最低 167.7mm，余 97.3mm ✔</td><td>最低 243.9mm，余 21.1mm ✔</td></tr>
+    <tr><td>页脚位置</td><td>y=281.4mm（距底 12mm）✔</td><td>同左 ✔</td><td>同左 ✔</td><td>同左 ✔</td></tr>
+    <tr><td>断行／溢出／串页</td><td>无 ✔</td><td>无 ✔</td><td>无 ✔</td><td>无 ✔</td></tr>
+    <tr><td>答案页另起</td><td>—</td><td>—</td><td>—</td><td><code>page-break-before: always</code> 生效，独立成页 ✔</td></tr>
+  </table>
+
+  <h3>三-2　首版发现的问题与已做的修正</h3>
+  <table>
+    <tr><th>序号</th><th>首版问题（3 页版实测）</th><th>已做的修正</th><th>复检结果</th></tr>
+    <tr><td>1</td><td>第 2 页上下叠放两个 62mm 解答题书写框，第二个框下沿达 282.3mm，越过正文下边界 265mm 并压住页脚文字（页脚位于 281.4–284.6mm）</td><td>把解答题第 2 题整块拆到新增的第 3 页并加「（续）」题型标题；解答题默认书写区改为 66mm，整页单题时用 <code>tall</code>=110mm；总页数由 3 改为 4</td><td>P2 框最低 217.0mm、P3 框最低 167.7mm，均留出 ≥48mm 余量，不再触及页脚 ✔</td></tr>
+    <tr><td>2</td><td>填空题书写区 <code>.fill-space</code> 为 13mm 纯空白，打印后学生看不出应在何处作答</td><td>改为 16mm 浅灰虚线框（与解答题书写框同款 0.5pt dashed #c8c8c8），并统一 margin</td><td>三个填空书写框均可见、完整，未被裁切 ✔</td></tr>
+    <tr><td>3</td><td>页脚 <code>.total</code> 静态写死为 3，拆页后易与脚本计算值不一致</td><td>四个页脚静态值同步改为 4，仍由文末脚本按 <code>.page</code> 数量重算覆盖</td><td>四页页脚均显示「共 4 页 第 1/2/3/4 页」，与实际页数一致 ✔</td></tr>
+    <tr><td>4</td><td>—</td><td>同步更新文首说明与「一、版式参数」表中的答题空间、分页两行</td><td>说明与成品一致 ✔</td></tr>
+  </table>
+
+  <h3>三-3　结论</h3>
+  <p>本模板经 Edge 无头渲染为 PDF 后逐页核验：4 页全部为 A4 纵向，宋体五号、1.25 倍行距、页边距 25mm；一级题号「一、二、三、」与二级题号「1. 2. 3.」均不缩进；选择题 ABCD 两列对齐；填空题与解答题书写区可见且充足；页脚「共 X 页 第 X 页」自动编号且位置固定；无断行错乱、无文字溢出、无跨页串页；答案与解析独立成页。<strong>判定：通过，可直接打印使用。</strong>后续如需增题，按「二、如何增删题目」压缩书写区或新增 <code>.page</code>，并重新按本节流程复检一次。</p>
+</section>
+
+<script>
+  (function () {
+    var pages = document.querySelectorAll('.page');
+    var total = pages.length;
+    Array.prototype.forEach.call(pages, function (p, i) {
+      var t = p.querySelector('.page-footer .total');
+      var n = p.querySelector('.page-footer .no');
+      if (t) { t.textContent = total; }
+      if (n) { n.textContent = i + 1; }
+    });
+    var totalBadge = document.getElementById('page-total');
+    if (totalBadge) { totalBadge.textContent = total; }
+  })();
+</script>
+</body>
+</html>

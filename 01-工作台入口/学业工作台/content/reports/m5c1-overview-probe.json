@@ -1,0 +1,72 @@
+{
+  "schema": "m5c1-overview-probe/v1",
+  "generatedAt": "2026-12-07T04:44:32.995Z",
+  "pass": true,
+  "before": {
+    "brand": "守中致通",
+    "heading": "今日总览",
+    "pinTiles": [
+      "解行相应",
+      "巧传成范",
+      "法依程式"
+    ],
+    "pinCount": "3 项",
+    "pageHeight": 1100,
+    "viewport": 1100,
+    "bodyOverflow": false,
+    "taskRows": 4,
+    "oldNames": []
+  },
+  "manager": {
+    "heading": "固定快捷",
+    "productRows": 3,
+    "knowledgeRows": 43,
+    "toolRows": 18,
+    "buildRows": 7,
+    "checked": [
+      "p:knowledge",
+      "p:toolbox",
+      "p:build"
+    ],
+    "hasSummary": true
+  },
+  "afterAdd": {
+    "pinCount": "4 项",
+    "pinned": [
+      "解行相应",
+      "巧传成范",
+      "法依程式",
+      "信息类文本阅读"
+    ],
+    "managerCount": "4",
+    "tileCount": 4
+  },
+  "afterOff": {
+    "pinCount": "3 项",
+    "pinned": [
+      "解行相应",
+      "法依程式",
+      "信息类文本阅读"
+    ],
+    "tileCount": 3
+  },
+  "persisted": {
+    "pinCount": "3 项",
+    "pinned": [
+      "解行相应",
+      "法依程式",
+      "信息类文本阅读"
+    ],
+    "tileCount": 3
+  },
+  "afterReset": {
+    "pinCount": "3 项",
+    "checked": [
+      "p:knowledge",
+      "p:toolbox",
+      "p:build"
+    ],
+    "managerCount": "3"
+  },
+  "exceptions": []
+}

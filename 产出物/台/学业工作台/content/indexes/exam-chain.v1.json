@@ -1,0 +1,75 @@
+{
+  "schema": "exam-chain-index/v1",
+  "generatedAt": "2026-12-08 20:43",
+  "source": {
+    "skills": "content/exam/skills/*.json",
+    "paths": "content/exam/paths/*.json",
+    "intents": "content/exam/intents/*.json",
+    "schema": "content/schemas/exam-chain.schema.json"
+  },
+  "stats": {
+    "skills": 2,
+    "paths": 1,
+    "intents": 1,
+    "questionsWithIntent": 1,
+    "bySubject": {
+      "SX": 3
+    }
+  },
+  "skills": [
+    {
+      "skillId": "K-SK-SX-0001",
+      "title": "定义域的换元还原",
+      "subject": "SX",
+      "skillType": "method",
+      "status": "example",
+      "boardRefs": [
+        "SX-B02"
+      ],
+      "route": "workbench://skill/K-SK-SX-0001",
+      "href": "#/skill/K-SK-SX-0001"
+    },
+    {
+      "skillId": "K-SK-SX-0002",
+      "title": "端点回代校验",
+      "subject": "SX",
+      "skillType": "method",
+      "status": "example",
+      "boardRefs": [
+        "SX-B02"
+      ],
+      "route": "workbench://skill/K-SK-SX-0002",
+      "href": "#/skill/K-SK-SX-0002"
+    }
+  ],
+  "paths": [
+    {
+      "pathId": "K-PATH-SX-0001",
+      "title": "抽象函数定义域：换元再校验",
+      "subject": "SX",
+      "questionType": "抽象函数定义域",
+      "skillRefs": [
+        "K-SK-SX-0001",
+        "K-SK-SX-0002"
+      ],
+      "status": "example",
+      "route": "workbench://path/K-PATH-SX-0001",
+      "href": "#/path/K-PATH-SX-0001"
+    }
+  ],
+  "intents": [
+    {
+      "intentId": "X-INTENT-QJ-SX-FX-031-37",
+      "questionId": "QJ-SX-FX-031-37",
+      "testedSkills": [
+        "K-SK-SX-0001",
+        "K-SK-SX-0002"
+      ],
+      "difficulty": "中",
+      "dim": "学科·辨界",
+      "status": "example",
+      "route": "workbench://question/QJ-SX-FX-031-37",
+      "href": "#/question/QJ-SX-FX-031-37"
+    }
+  ]
+}

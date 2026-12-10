@@ -1,0 +1,188 @@
+{
+  "schema": "tool-index/v1",
+  "generatedFrom": "content/toolbox/registry.json",
+  "updated": "2026-12-09",
+  "total": 17,
+  "groups": [
+    "entry",
+    "learning",
+    "calculation",
+    "text",
+    "efficiency",
+    "ai"
+  ],
+  "tools": [
+    {
+      "id": "console",
+      "title": "控制台",
+      "group": "entry",
+      "status": "active",
+      "folds": 0,
+      "buttons": 97,
+      "tables": 0,
+      "route": "toolbox://tool/console"
+    },
+    {
+      "id": "todo",
+      "title": "待办清单",
+      "group": "efficiency",
+      "status": "active",
+      "folds": 4,
+      "buttons": 29,
+      "tables": 1,
+      "route": "toolbox://tool/todo"
+    },
+    {
+      "id": "pomodoro",
+      "title": "番茄钟",
+      "group": "efficiency",
+      "status": "active",
+      "folds": 0,
+      "buttons": 17,
+      "tables": 0,
+      "route": "toolbox://tool/pomodoro"
+    },
+    {
+      "id": "calc",
+      "title": "计算器",
+      "group": "calculation",
+      "status": "active",
+      "folds": 0,
+      "buttons": 68,
+      "tables": 0,
+      "route": "toolbox://tool/calc"
+    },
+    {
+      "id": "unit",
+      "title": "单位换算",
+      "group": "calculation",
+      "status": "active",
+      "folds": 0,
+      "buttons": 2,
+      "tables": 0,
+      "route": "toolbox://tool/unit"
+    },
+    {
+      "id": "formula",
+      "title": "公式库",
+      "group": "calculation",
+      "status": "active",
+      "folds": 2,
+      "buttons": 404,
+      "tables": 0,
+      "route": "toolbox://tool/formula"
+    },
+    {
+      "id": "graph",
+      "title": "图像模型",
+      "group": "calculation",
+      "status": "reference",
+      "folds": 0,
+      "buttons": 107,
+      "tables": 2,
+      "route": "toolbox://tool/graph"
+    },
+    {
+      "id": "solve",
+      "title": "解题台",
+      "group": "learning",
+      "status": "active",
+      "folds": 0,
+      "buttons": 7,
+      "tables": 0,
+      "route": "toolbox://tool/solve"
+    },
+    {
+      "id": "words",
+      "title": "词句镜",
+      "group": "learning",
+      "status": "active",
+      "folds": 4,
+      "buttons": 81,
+      "tables": 0,
+      "route": "toolbox://tool/words"
+    },
+    {
+      "id": "chem",
+      "title": "反应类型",
+      "group": "learning",
+      "status": "active",
+      "folds": 4,
+      "buttons": 30,
+      "tables": 0,
+      "route": "toolbox://tool/chem"
+    },
+    {
+      "id": "password",
+      "title": "密码生成",
+      "group": "efficiency",
+      "status": "reference",
+      "folds": 0,
+      "buttons": 3,
+      "tables": 0,
+      "route": "toolbox://tool/password",
+      "aiCallable": false
+    },
+    {
+      "id": "text",
+      "title": "文本处理",
+      "group": "text",
+      "status": "active",
+      "folds": 0,
+      "buttons": 9,
+      "tables": 0,
+      "route": "toolbox://tool/text"
+    },
+    {
+      "id": "ledger",
+      "title": "记账本",
+      "group": "efficiency",
+      "status": "reference",
+      "folds": 0,
+      "buttons": 5,
+      "tables": 0,
+      "route": "toolbox://tool/ledger",
+      "aiCallable": false
+    },
+    {
+      "id": "convert",
+      "title": "格式处理",
+      "group": "text",
+      "status": "active",
+      "folds": 0,
+      "buttons": 12,
+      "tables": 0,
+      "route": "toolbox://tool/convert"
+    },
+    {
+      "id": "matrix",
+      "title": "权衡矩阵",
+      "group": "calculation",
+      "status": "reference",
+      "folds": 0,
+      "buttons": 10,
+      "tables": 1,
+      "route": "toolbox://tool/matrix"
+    },
+    {
+      "id": "ai",
+      "title": "AI 工坊",
+      "group": "ai",
+      "status": "active",
+      "folds": 0,
+      "buttons": 14,
+      "tables": 0,
+      "route": "toolbox://tool/ai"
+    },
+    {
+      "id": "guide",
+      "title": "使用说明",
+      "group": "entry",
+      "status": "active",
+      "folds": 13,
+      "buttons": 1,
+      "tables": 0,
+      "route": "toolbox://tool/guide"
+    }
+  ]
+}

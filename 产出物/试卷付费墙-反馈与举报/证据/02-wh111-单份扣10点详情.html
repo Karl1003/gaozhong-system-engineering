@@ -1,0 +1,571 @@
+<!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=gb2312" />
+    <title>华师一附中2025-2026学年高一上学期期末数学试卷（PDF版含答案） - 武汉教育资源网WWW.WH111.COM</title>
+    <meta name="Keywords" content="" />
+    <meta name="description" content="华师一附中2025-2026学年高一上学期期末数学试卷（PDF版含答案）" />
+    <link href="/skin/2012/css/main.css" rel="stylesheet" type="text/css">
+    <link href="/skin/2012/css/style.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" src="/skin/default/js/tabs.js"></script>
+
+    <script type="text/javascript" src="/d/js/js/jquery.min.js"></script>
+    
+    <link href="/d/js/js/jquery-ui.css" rel="stylesheet" type="text/css">
+    <script src="/d/js/js/jquery-ui.min.js" integrity="sha256-FgiaQnQazF/QCrF9qSvpRY6PACn9ZF8VnlgqfqD1LsE=" crossorigin="anonymous"></script>
+    <script type="text/javascript">
+        function getDownFunc(fen, href, classid, id, pathid) {
+
+            $.ajax({
+                url: "/e/DownSys/Dynamic",
+                type: "GET",
+                dataType: "json",
+                data: { "classid": classid, "id": id, "pathid": pathid },
+                success: (data) => {
+                    var code = data.code;
+                    if (code == -999) {
+                        alert("请登录");
+                        window.location.href = data.data;
+                    } else if (code == 10000) {
+                        window.location.href = href;
+                    } else if (code == 10002) {
+                        alert("您已下载过，本次下载免费");
+                        window.location.href = href;
+                    } else if (code == 10001) {
+                        if (confirm('下载本软件需要扣除' + fen + '点，你确定吗？')) {
+                            window.location.href = href;
+                        }
+                    }
+                }
+            });
+        }
+        function getDownAllFunc(downData) {
+
+            $.ajax({
+                url: "/e/DownSys/Dynamic/all.php",
+                type: "POST",
+                dataType: "json",
+                data: { data: downData },
+                success: (data) => {
+                    var code = data.code;
+                    if (code == -999) {
+                        alert("请登录");
+                        window.location.href = data.data;
+                    } else if (code == 10000) {
+                        downFileAll(downData,data.data.time,data.data.jm);
+                    } else if (code == 10002) {
+                        alert("您已下载过，本次下载免费");
+                        downFileAll(downData,data.data.time,data.data.jm);
+                    } else if (code == 10001) {
+                        if (confirm('下载本软件需要扣除' + data.data.fen + '点，你确定吗？')) {
+                            downFileAll(downData,data.data.time,data.data.jm)
+                        }
+                    } else if (code == 10003) {
+                        if (confirm('点数不足，请充值！')) {
+                            window.location.href = 'https://www.wh111.com/e/member/buygroup/';
+                        }
+                    }else if (code == 10004) {
+                        if (confirm('会员等级不足，请提升会员等级！')) {
+                            window.location.href = 'https://www.wh111.com/e/member/buygroup/';
+                        }
+                    }else if (code == 10005) {
+                        alert("超出每日最大下载次数限制！");
+                    } else {
+                        alert(data.msg ? data.msg : "数据错误，请联系网站客服处理！");
+                    }
+                }
+            });
+        }
+        function downFileAll(downData,time,jm) {
+            $("#dialog").dialog('open');
+            $.ajax({
+                url: "/e/DownSys/GetDown/all.php",
+                type: "POST",
+                dataType: "json",
+                data: { data: downData, time:time + '', jm,jm},
+                success: (data) => {
+                    var code = data.code;
+                    if (code == 200) {
+                        window.location.href = data.data.url;
+                        setTimeout(function(){
+                            $("#dialog").dialog('close');
+                        }, 1000);
+                    } else if (code == -999) {
+                        alert("请登录");
+                        window.location.href = data.data.url;
+                    } else {
+                        alert(data.msg ? data.msg : "数据错误，请联系网站客服处理！！");
+                    }
+                }
+            });
+            setTimeout(function(){
+                $("#dialog").dialog('close');
+            }, 1000);
+            
+        }
+        function selectCheckBox() {
+            $("input").prop("checked", true);
+        }
+        function unSelectCheckBox() {
+            $("input").prop("checked", false);
+        }
+        function downAll() {
+            var num = $('input[type="checkbox"]:checked').length;
+            if (num == 0) {
+                alert("请选择需要下载的文件！");
+            } else if (num == 1) {
+                var id = $('input[type="checkbox"]:checked').attr('id').split('_');
+                var fun = $('input[type="checkbox"]:checked').val();
+                console.log(id);
+                if (id.length == 3) {
+                    // alert('数据正确！');
+                    href = '/e/DownSys/GetDown/?classid=' + id[0] + '&id=' + id[1] + '&pathid=' + id[2];
+                    getDownFunc(fun, href, id[0], id[1], id[2]);
+                    return true;
+                } else {
+                    alert('数据错误！');
+                    return false;
+                }
+            } else {
+                var downData = {};
+                $('input[type="checkbox"]:checked').each(function () {
+                    downData[$(this).attr('id')] = $(this).val();
+                });
+                console.log(downData);
+                getDownAllFunc(downData);
+            }
+        }
+        $(document).ready(function () {
+            var checkedNum = $('input[type="checkbox"]').length;
+            if (checkedNum < 2) {
+                $('#downA').hide();
+                $('input[type="checkbox"]').hide();
+            }
+
+            $("#dialog").dialog({
+                height:200,
+                width:300,
+                draggable:false,
+                resizable:false,
+                modal:true,
+                autoOpen:false,
+                open: function() {
+                    $(".ui-dialog-titlebar-close").hide();
+                }
+            });
+        });
+
+    </script>
+</head>
+
+<body class="showpage">
+    <div class="header_top" >  
+    <div class="center">  
+        <span id="time" class="time">精选教育资源，助您学习进步！</span>
+        <div class="toplinks">
+        <!--<a href="#" target="_blank">高级搜索</a>|<a href="#" target="_blank">网站地图</a>|<a href="#">TAG标签</a><a href="#" class="rss">RSS订阅</a>--><span>[<a href=""onclick="this.style.behavior='url(#default#homepage)';this.setHomePage('WWW.WH111.COM');">设为首页</a>] [<a href="javascript:window.external.AddFavorite('WWW.WH111.COM','武汉教育资源网-WWW.WH111.COM')">加入收藏</a>]</span>
+        </div>
+    </div> 
+</div>
+
+<div class="topbar">  
+  <table width="984px" align="center" cellpadding="0" cellspacing="0" align="center" id="topTopBar"    border="0">
+                <tr>
+                    <td align="left" style="line-height:100%;">
+                        <a href="/">
+                            <img src="/skin/2012/images/logo.gif" border="0"
+                            hspace="0" vspace="4" align="absmiddle">
+                        </a>
+                    </td>
+                  <td align="left" style="line-height:100%;">
+                   <form action='/xss/index.php' method="get" name="myform" id="myform">
+                   <span class='search-top'><input name='q' type='text' class='search-keyword-top' placeholder="请输入要搜索的内容" autocomplete="off" id="search-input"  size="20"/>
+                       <input type="hidden" name="fieldname" value="_all"><button type='submit'  name='Submit22'  class='search-submit-top'>搜  索</button></span></form>
+                    </td>
+                    <td width="320" align="right" style="padding-right:10px;">
+                         <div style="padding:3px 0px 6px 0px;">
+                       
+                       <a href="/e/member/login/" target="_blank">[登陆]</a> &nbsp;
+                        <a href="http://www.wh111.com/e/member/cp/">[控制面板]</a> &nbsp;
+                        <a href="/e/member/register/ChangeRegister.php" target="_blank" class="redfont">[免费注册]</a> &nbsp;
+                        <a href="/e/member/GetPassword/index.php" target="_blank">忘记密码</a>
+                        </div>
+                       <!-- <img  style="CURSOR: pointer" onclick="javascript:window.open('###', '_blank', 'height=544, 	width=644,toolbar=no,scrollbars=no,menubar=no,status=no');"  border="0" SRC="/skin/2012/images/ttq.gif" align="absmiddle" alt="企业QQ在线咨询"> &nbsp; -->
+                       <!--<a href='http://www.wh111.com/2011.html'><img  style="CURSOR: pointer;vertical-align:middle;"  border="0" SRC="/skin/2012/images/2011.gif" align="absmiddle" ></a>&nbsp;<img  style="CURSOR: pointer;vertical-align:middle;" onclick="javascript:window.open('http://wpa.qq.com/msgrd?v=3&uin=195759770&site=qq&menu=yes', '_blank', 'height=544, 	width=644,toolbar=no,scrollbars=no,menubar=no,status=no');"  border="0" SRC="/skin/2012/images/qq1.gif" align="absmiddle" >&nbsp;&nbsp;<img  style="CURSOR: pointer;vertical-align:middle;" onclick="javascript:window.open('http://wpa.qq.com/msgrd?v=3&uin=375047794&site=qq&menu=yes', '_blank', 'height=544, 	width=644,toolbar=no,scrollbars=no,menubar=no,status=no');"  border="0" SRC="/skin/2012/images/qq2.gif" align="absmiddle" >&nbsp;&nbsp;-->
+                       客服咨询:<strong class="price">QQ195759770、微信15871745758</strong>&nbsp;</a>
+                       </td>
+                </tr>
+            </table>
+            <style>
+           #topMenu {width:984px;margin:auto;} 
+#topMenu .tab_menu{list-style:none;overflow:hidden;font-size:14px;background:url("/skin/2012/images/bar.jpg") #cc0000 repeat-x;*zoom:1; margin-bottom:-2px;border-top:1px solid #EC1B21; -moz-border-radius:5px; border-radius:5px; -moz-box-shadow:inset 0px 0px 0px 1px #BC3434,0 0px 0 #ccc; box-shadow:inset 0px 0px 0px 0px #F58D90,0px 2px 0px #ccc; 
+                /*filter: progid:DXImageTransform.Microsoft.Shadow(Strength=2, Direction=180, Color='#CCCCCC');*/
+                /*IE6-8*/ } 
+                /*:root .tab_menu {filter:0;}*/
+                /* IE9+ */ 
+#topMenu .tab_menu li{float:left;text-align:center;cursor:pointer;background:url("/skin/2012/images/line.gif") top right no-repeat;}
+#topMenu .tab_menu li.current a{color:#ffffff;background:#300;
+               /* -moz-box-shadow:inset 0px 0px 0px 1px #BC3434,0 0px 0 #ccc;*/
+                box-shadow:inset 0px 0px 0px 0px #999999,0px 2px 0px #ccc;} 
+#topMenu .tab_menu li.last a{color:#ffffff;display:block;padding:6px 10px 6px 18px;background:url("/skin/2012/images/line-last.gif") top left no-repeat;}
+#topMenu .tab_menu a{color:#ffffff;display:block;padding:6px 18px 6px 18px;background:url("/skin/2012/images/line.gif") top left no-repeat;} 
+#topMenu .tab_menu a:hover{text-decoration:none;color:#ffffff;background:#600;
+               /*-moz-box-shadow:inset 0px 0px 0px 1px #BC3434,0 0px 0 #ccc; */
+              box-shadow:inset 0px 0px 0px 0px #999999,0px 1px 0px #ccc;} 
+#topMenu .tab_box{padding:0px;text-align:left;line-height:180%;padding-bottom:10px;}
+  
+            </style>
+          
+            <div id="topMenu">
+                <ul class="tab_menu" >
+                   <LI class='current'>
+                        <A href='/' style="padding-left:20px;">
+                            首页
+                        </A>
+                    </LI>
+                  <li><a href="/online/">录课视频</a></li><li><a href="/yuwen/">语文</a></li><li><a href="/shuxue/">数学</a></li><li><a href="/yingyu/">英语</a></li><li><a href="/lihuasheng/">理化生</a></li><li><a href="/zhengshidi/">政史地</a></li><li><a href="/daan/">教辅答案</a></li><li><a href="/xiaoxue/">小学版</a></li><li><a href="/peiyou/">套卷</a></li><li><a href="/shop/">商城</a></li>                  <!--  <LI >
+                        <A href="/a/news/" onfocus="switchTab('topMenu','menu1');">
+                            资讯
+                        </A>
+                    </LI>
+                    <LI >
+                        <A href="/a/yuwen/" onfocus="blur();">
+                            语文
+                        </A>
+                    </LI>
+                    <LI class="">
+                        <A href="/a/shuxue/" onfocus="blur();">
+                            数学
+                        </A>
+                    </LI>
+                    <LI class="">
+                        <A href="/a/yingyu/" onfocus="blur();">
+                            英语
+                        </A>
+                    </LI>
+                     <LI class="">
+                        <A href="/a/wuli/" onfocus="blur();">
+                            物理
+                        </A>
+                    </LI>
+                     <LI class="">
+                        <A href="/a/huaxue/" onfocus="blur();">
+                            化学
+                        </A>
+                    </LI>
+                     <LI class="">
+                        <A href="/a/kexue/" onfocus="blur();">
+                            科学
+                        </A>
+                    </LI>
+                    <LI class="">
+                        <A href="/ask/" onfocus="blur();">
+                            问答
+                        </A>
+                    </LI>
+                    <LI class="">
+                        <A href="/special/" onfocus="blur();">
+                            专题
+                        </A>
+                    </LI>
+                    <LI class="">
+                        <A href="/page.html" onfocus="blur();">
+                            商城
+                        </A>
+                    </LI>
+                    -->
+                    <LI >
+                        <A href="/e/member/buygroup/">
+                            充值中心
+                        </A>
+                    </LI>
+
+                       <!--<LI class="" style="background:url();">
+                        <A href="/e/tool/gbook/?bid=0">
+                           交流区
+                </A>
+                    </LI>-->
+                   
+                    
+                    <LI class="last" style="float:right;">
+                        <!--<A href="/e/member/buygroup/" onfocus="blur();">-->
+                        <A href="https://www.wh111.com/zixun/site_news/2023-08-30/880.html" onfocus="blur();" style="color:#FFFF99;">
+                            咨询>>
+                        </A>
+                    </LI>
+                </ul>
+            </div>
+
+          <div class="center">
+           <DIV id="toplink">
+                   <span id="note"><script  language="javascript"  src="/d/js/js/1353753625.js" charset="gb2312"></script></span>
+                     <!--<form action='/e/search/index.php' method="post" name="search_news" id="search_news">
+<span class='search'><input type="hidden" name="show" value="title" /><input type="hidden" name="tempid" value="1" /><input type="hidden" name="classid" value="58,65,66,67,68,69,71"><input name='keyboard' type='text' class='search-keyword' id='keyboard' value=''  size="20"/>
+&nbsp;<button type='submit'  name='Submit22'  class='search-submit'>搜  索</button></span></form>-->
+<script src="/e/extend/zyl_xunsearch_single/assets/js/index.js"></script>
+
+   
+         
+            </DIV>
+          </div>
+     
+
+</div>
+
+    <div id="Page">
+
+        <div class='channelleft'>
+            <div id="border">
+
+                <div class="title">
+                    您当前的位置：<a href="/">首页</a>&nbsp;>&nbsp;<a href="/shuxue/">数学</a>&nbsp;>&nbsp;<a href="/shuxue/jingxuanshiti/">精选试题</a>&nbsp;>&nbsp;<a href="/shuxue/jingxuanshiti/gaozhongshuxue/">高中数学</a>&nbsp;>&nbsp;<a href="/shuxue/jingxuanshiti/gaozhongshuxue/gaoyishuxueqimo/">高一数学期末</a>                </div>
+                <div id='channelsoft'>
+                    <div class="viewbox">
+
+                        <div class="arctitle">
+                            <h2>华师一附中2025-2026学年高一上学期期末数学试卷（PDF版含答案）</h2>
+                            <ul class='divi'></ul>
+                        </div>
+
+                        <link rel="stylesheet" href="/d/css/swiper-bundle.min.css">
+                        <script src="/d/js/js/swiper-bundle.min.js"> </script>
+                        <style>
+                            .swiper {
+                                width: 100%;
+                                height: 100%;
+                            }
+
+                            .swiper-slide {
+                                text-align: center;
+                                font-size: 18px;
+                                background: #fff;
+
+                                /* Center slide text vertically */
+                                display: -webkit-box;
+                                display: -ms-flexbox;
+                                display: -webkit-flex;
+                                display: flex;
+                                -webkit-box-pack: center;
+                                -ms-flex-pack: center;
+                                -webkit-justify-content: center;
+                                justify-content: center;
+                                -webkit-box-align: center;
+                                -ms-flex-align: center;
+                                -webkit-align-items: center;
+                                align-items: center;
+                            }
+
+                            .swiper-slide img {
+                                display: block;
+                                width: 100%;
+                                height: 100%;
+                                object-fit: cover;
+                            }
+                        </style>
+
+                        <div class="swiper mySwiper">
+                            <div class="swiper-wrapper">
+                                
+                            </div>
+                            <div class="swiper-button-next"></div>
+                            <div class="swiper-button-prev"></div>
+                        </div>
+
+                        <script>
+                            var swiper = new Swiper(".mySwiper", {
+                                navigation: {
+                                    nextEl: ".swiper-button-next",
+                                    prevEl: ".swiper-button-prev",
+                                },
+                            });
+                        </script>
+
+
+                        <div class="infolist">
+                            <small>文档类型：</small><span>.pdf</span>
+                            <!--<small>需要点数：</small><span>[!--fen--]</span>-->
+                            <small>文档大小：</small><span>1.17 MB</span>
+                            <small>推荐等级：</small><span><img src="/e/data/images/5star.gif"
+                                    border="0" /></span>
+                            <small>发布时间：</small><span>2026-01-30</span>
+                            <span style="display:none;">
+                                <script
+                                    src=/e/public/ViewClick?classid=191&id=84368&addclick=1></script>
+                            </span>
+                            <!--<small>下载次数：</small><span><script src=/e/public/ViewClick/?classid=191&id=84368&down=1></script></span>-->
+                        </div>
+                        <!--<div class="picview">
+                            <a href="/e/data/images/notimg.gif" target="_blank"><img src="/e/data/images/notimg.gif" /></a>
+                        </div>-->
+                        <div class="picview">
+                            <img src="https://www.wh111.com/e/extend/phpqrcode/qrcode.php?url=https://m.wh111.com//shuxue/jingxuanshiti/gaozhongshuxue/gaoyishuxueqimo/2026-01-30/84368.html" />
+                            <br><p>微信扫码，手机端下载本文资料</p>
+                        </div>
+                       
+                        <div class="labeltitle">
+                            <strong>下载地址</strong>
+                        </div>
+                        <div class="content">
+                            <ul class="downurllist">
+                                <input type="checkbox" id="191_84368_0" value="10" />[<a href="javascript:void(0)"   onclick="getDownFunc(10,'/e/DownSys/GetDown/?classid=191&id=84368&pathid=0',191,84368,0)" >下载地址1</a>]（下载扣除点数：<span>10</span>）<br />                            </ul>
+                            <div id="downA"><a href="javascript:void(0)" onclick="selectCheckBox()">全选</a> <a
+                                    href="javascript:void(0)" onclick="unSelectCheckBox()">取消</a> <a
+                                    href="javascript:void(0)" onclick="downAll()">打包下载</a></div>
+                        </div>
+                        <div id="dialog" title="提示信息" style="display:none;">
+                            <p>文档打包中</p>
+                            <br />
+                            <p><img src="/e/DownSys/GetDown/loading1.gif" /></p>
+                        </div>
+                        <div class="labeltitle">
+                            <strong>文档介绍</strong>
+                        </div>
+                        <div class="content">
+                            华师一附中2025-2026学年高一上学期期末数学试卷（PDF版含答案）                        </div>
+
+                        <!-- <div class="labeltitle">
+				<strong>下载说明</strong>
+	        </div>                       
+	        <div class="intro">				
+	        </div> 
+                      -->
+
+
+
+                        <div class="boxoff"> <strong>------分隔线----------------------------</strong> </div>
+                        <div class="handle">
+                            <div class="context">
+                                <ul>
+                                    <li>
+                                        <nobr>上一篇：<a href='/shuxue/jingxuanshiti/gaozhongshuxue/gaoyishuxueqimo/2026-01-10/84015.html'>武汉外国语学校2025-2026学年高一上学期期末模拟数学试卷（PDF版含答案）</a>                                    </li>
+                                    <li>下一篇：<a href='/shuxue/jingxuanshiti/gaozhongshuxue/gaoyishuxueqimo/'>返回列表</a></li>
+                                </ul>
+                            </div>
+
+                            <!--<div class="actbox">
+                    <ul>
+                     <li id="act-fav"><a href="#" target="_blank">收藏</a></li>
+                     <li id="act-err"><a href="#" target="_blank">挑错</a></li>
+                     <li id="act-pus"><a href="#" target="_blank">推荐</a></li>
+                     <li id="act-pnt"><a href="#" onClick="window.print();">打印</a></li>
+                    </ul>
+                 </div>
+                 -->
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+            </div>
+        </div>
+
+
+
+        <div style="float:right;width:278px;padding-left:0px;">
+            <div class='channelright'>
+                <div id="border">
+                    <ul id="leftBarMenu">
+                        <li class="title">
+                            栏目列表
+                        </li>
+                    </ul>
+                    <ul id="rightBar">
+                        <li><a href="/shuxue/jingxuanshiti/gaozhongshuxue/gaoyishuxueyuekao/">高一数学月考</a></li><li><a href="/shuxue/jingxuanshiti/gaozhongshuxue/gaoyishuxueqizhong/">高一数学期中</a></li><li><a href="/shuxue/jingxuanshiti/gaozhongshuxue/gaoyishuxueqimo/">高一数学期末</a></li><li><a href="/shuxue/jingxuanshiti/gaozhongshuxue/gaoershuxueyuekao/">高二数学月考</a></li><li><a href="/shuxue/jingxuanshiti/gaozhongshuxue/gaoershuxueqizhong/">高二数学期中</a></li><li><a href="/shuxue/jingxuanshiti/gaozhongshuxue/gaoershuxueqimo/">高二数学期末</a></li><li><a href="/shuxue/jingxuanshiti/gaozhongshuxue/gaosanshuxueyuekao/">高三数学月考</a></li><li><a href="/shuxue/jingxuanshiti/gaozhongshuxue/gaosanshuxueqizhong/">高三数学期中</a></li><li><a href="/shuxue/jingxuanshiti/gaozhongshuxue/gaosanshuxueqimo/">高三数学期末</a></li>                    </ul>
+
+                </div>
+                <div class='news_right_ad01'>
+                    <div id="border">
+                                            </div>
+                </div>
+                <div class='channelright'>
+                    <div id="border">
+                        <ul id="leftBarMenu">
+                            <li class="title">
+                                热门下载
+                            </li>
+                        </ul>
+                        <ul id="hotlist">
+                            <li><a href="/shuxue/jingxuanshiti/gaozhongshuxue/gaoyishuxueqimo/2024-12-02/76600.html" title="武汉市部分重点中学（六中）2023-2024年高一期末数学试卷（word版含答案)"  target="_blank">武汉市部分重点中学（六中）2023-2024年</a><span>2024-12-02&nbsp;&nbsp;点击:1478<!--&nbsp;&nbsp;评论:0--><span></li><li><a href="/shuxue/jingxuanshiti/gaozhongshuxue/gaoyishuxueqimo/2021-02-01/42964.html" title="武汉市2020-2021学年度上学期高一年级期末质量检测数学试题（word版含答案）"  target="_blank">武汉市2020-2021学年度上学期高一年级期</a><span>2021-02-01&nbsp;&nbsp;点击:1414<!--&nbsp;&nbsp;评论:0--><span></li><li><a href="/shuxue/jingxuanshiti/gaozhongshuxue/gaoyishuxueqimo/2020-12-02/41443.html" title="武汉市七校联考2020-2021上学期期末考试高一数学试题（图片版含答案）"  target="_blank">武汉市七校联考2020-2021上学期期末考试</a><span>2020-12-02&nbsp;&nbsp;点击:1358<!--&nbsp;&nbsp;评论:0--><span></li><li><a href="/shuxue/jingxuanshiti/gaozhongshuxue/gaoyishuxueqimo/2024-01-25/68525.html" title="【免费】武汉市部分重点中学（六校）2023-2024学年上学期期末联考高一数学试卷（PDF版含答案）"  target="_blank">【免费】武汉市部分重点中学（六校）20</a><span>2024-01-25&nbsp;&nbsp;点击:1323<!--&nbsp;&nbsp;评论:0--><span></li><li><a href="/shuxue/jingxuanshiti/gaozhongshuxue/gaoyishuxueqimo/2020-01-13/33529.html" title="武昌区2019-2020学年高一上学期期末教学检测数学试题（扫描版含标答）"  target="_blank">武昌区2019-2020学年高一上学期期末教学</a><span>2020-01-18&nbsp;&nbsp;点击:1320<!--&nbsp;&nbsp;评论:0--><span></li><li><a href="/shuxue/jingxuanshiti/gaozhongshuxue/gaoyishuxueqimo/2024-06-28/72888.html" title="武汉市部分重点中学（六校）2023-2024学年高一下学期期末联考数学试题（word版）"  target="_blank">武汉市部分重点中学（六校）2023-2024学</a><span>2024-06-28&nbsp;&nbsp;点击:1150<!--&nbsp;&nbsp;评论:0--><span></li><li><a href="/shuxue/jingxuanshiti/gaozhongshuxue/gaoyishuxueqimo/2021-01-28/42910.html" title="武汉市2020-2021学年度上学期统考高一年级期末质量检测数学试题（PDF版含答案）"  target="_blank">武汉市2020-2021学年度上学期统考高一年</a><span>2021-01-28&nbsp;&nbsp;点击:1135<!--&nbsp;&nbsp;评论:0--><span></li><li><a href="/shuxue/jingxuanshiti/gaozhongshuxue/gaoyishuxueqimo/2024-01-28/68655.html" title="【免费】武汉5G联合体2023-2024学年高一上学期期末考试数学试卷(PDF版含答案）"  target="_blank">【免费】武汉5G联合体2023-2024学年高一</a><span>2024-02-03&nbsp;&nbsp;点击:1128<!--&nbsp;&nbsp;评论:0--><span></li> </ul>
+                    </div>
+                </div>
+                <div class='channelright'>
+                    <div id="border">
+                        <ul id="leftBarMenu">
+                            <li class="title">
+                                推荐下载
+                            </li>
+                        </ul>
+                        <ul class="commendlist">
+                                                    </ul>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+        </div>
+    </div>
+           <div id="bottom">               
+               <div id="border" class="box">
+                   <a href="/">网站首页</a>
+                   |&nbsp;&nbsp;<a href="#">关于我们</a>
+                   |&nbsp;&nbsp;<a href="#">联系我们</a>
+                   |&nbsp;&nbsp;<a href="http://www.wh111.com/service/fuwuzhiyin/2012-09-02/172.html" class=redfont>支付方式</a>
+                   |&nbsp;&nbsp;<a href="http://www.wh111.com/service/fuwuzhiyin/2012-09-02/172.html">汇款方式</a>
+                   |&nbsp;&nbsp;<a href="#">网站地图</a>
+                   |&nbsp;&nbsp;<a href="#">友情链接</a>
+                   <!--|&nbsp;&nbsp;<a href="/e/wap/" target="_blank">WAP</a>
+                   |&nbsp;&nbsp;<a href="#">TAG标签</a>
+                   |&nbsp;&nbsp;<a href="#" class="rss">RSS订阅</a>
+                  -->
+                   |&nbsp;&nbsp;<a href="" onclick="this.style.behavior='url(#default#homepage)';this.setHomePage('WWW.WH111.COM');">设为首页</a>
+                   |&nbsp;&nbsp;<a href="javascript:window.external.AddFavorite('WWW.WH111.COM','武汉教育资源网-WWW.WH111.COM')">加入收藏</a>
+                </div>
+                <div >
+                Powered By EmpireCMS 武汉教育资源网 &copy; 版权所有
+                <font class="enFont">
+                    Copyright &copy; 2005-2022
+                    <a href="/">
+                        WH111.COM,Inc
+                    </a>
+                    . All rights reserved
+                </font>
+                备案号码:
+                <a href="http://beian.miit.gov.cn" target="_blank">
+                    鄂ICP备18026666号
+                </a>
+                <br />
+               本站部分资源来自网络，若侵犯你的版权，请直接跟我们联系，我们会在第一时间做出处理！
+<span style="vertical-align:middle;">
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?992113692aa20e53f177b5a5a655f99d";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script></span>
+                <!--<a href="/customer/contact.php" style="color:#333;">
+                    <span style="font-size:14px;font-weight:bold;">
+                        联系电话:
+                        <span class="price">
+                            027-12345678
+                        </span>
+                        <pan>
+                </a>
+                <a >
+                    <img src="/skin/2012/images/pay.gif" border="0"  align="absmiddle" alt="我们的支付方式">
+               </a>-->
+              </div>
+</div>
+</body>
+
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" font-size="13" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+<rect width="560" height="400" fill="#ffffff"/>
+<text x="280" y="22" font-size="14" fill="#2b2b2b" font-weight="bold">电磁感应 · 磁铁插入线圈（楞次定律）</text>
+<ellipse cx="252" cy="200" rx="70" ry="70" fill="none" stroke="#8a6bb5" stroke-width="2.2" transform="rotate(90 252 200)"/>
+<ellipse cx="276" cy="200" rx="70" ry="70" fill="none" stroke="#8a6bb5" stroke-width="2.2" transform="rotate(90 276 200)"/>
+<ellipse cx="300" cy="200" rx="70" ry="70" fill="none" stroke="#8a6bb5" stroke-width="2.2" transform="rotate(90 300 200)"/>
+<ellipse cx="324" cy="200" rx="70" ry="70" fill="none" stroke="#8a6bb5" stroke-width="2.2" transform="rotate(90 324 200)"/>
+<ellipse cx="348" cy="200" rx="70" ry="70" fill="none" stroke="#8a6bb5" stroke-width="2.2" transform="rotate(90 348 200)"/>
+<rect x="80" y="178" width="120" height="44" rx="8" fill="#e8d8cf" stroke="#2b2b2b" stroke-width="2"/>
+<text x="106" y="205" fill="#b0553f" font-size="16" text-anchor="middle">N</text>
+<text x="174" y="205" fill="#3b6ea5" font-size="16" text-anchor="middle">S</text>
+<line x1="210" y1="200" x2="280" y2="200" stroke="#b0553f" stroke-width="2.6" />
+<polygon points="280,200 273.608,202.854 273.608,197.146" fill="#b0553f"/>
+<text x="228" y="188" fill="#b0553f" font-size="12" text-anchor="start">v（插入）</text>
+<line x1="420" y1="90" x2="420" y2="160" stroke="#2f8f6b" stroke-width="2.2" />
+<polygon points="420,160 417.146,153.608 422.854,153.608" fill="#2f8f6b"/>
+<text x="428" y="126" fill="#2f8f6b" font-size="12" text-anchor="start">感应电流（阻碍磁通增）</text>
+<text x="90" y="360" fill="#2b2b2b" font-size="13" text-anchor="start">穿过线圈的磁通变化 → 产生感应电动势与感应电流</text>
+<text x="556" y="392" font-size="10" fill="#9a9a9a" text-anchor="end">VF-01 自绘素材 · #19 · 浏览器直接打开·可缩放</text>
+</svg>

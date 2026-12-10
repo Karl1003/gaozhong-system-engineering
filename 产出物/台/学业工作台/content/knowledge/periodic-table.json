@@ -1,0 +1,5773 @@
+{
+  "schema": "periodic-table/v1",
+  "updated": "2026-12-07",
+  "source": "PubChem PUG REST periodic table (basics) + 高中化学人工整理 (curation)",
+  "note": "基础数据来自 PubChem；反应方程仅收录高中常见且配平的反应，未收录的元素不生成反应卡片。",
+  "categories": [
+    {
+      "id": "alkali",
+      "label": "碱金属",
+      "color": "#f59e0b"
+    },
+    {
+      "id": "alkaline",
+      "label": "碱土金属",
+      "color": "#f97316"
+    },
+    {
+      "id": "transition",
+      "label": "过渡金属",
+      "color": "#5b93ff"
+    },
+    {
+      "id": "post",
+      "label": "其他金属",
+      "color": "#2dd4bf"
+    },
+    {
+      "id": "metalloid",
+      "label": "类金属",
+      "color": "#a78bfa"
+    },
+    {
+      "id": "nonmetal",
+      "label": "非金属",
+      "color": "#22c55e"
+    },
+    {
+      "id": "halogen",
+      "label": "卤素",
+      "color": "#eab308"
+    },
+    {
+      "id": "noble",
+      "label": "稀有气体",
+      "color": "#ec4899"
+    },
+    {
+      "id": "lanthanide",
+      "label": "镧系",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "actinide",
+      "label": "锕系",
+      "color": "#ef4444"
+    },
+    {
+      "id": "unknown",
+      "label": "性质未知",
+      "color": "#94a3b8"
+    }
+  ],
+  "elements": [
+    {
+      "z": 1,
+      "symbol": "H",
+      "name": "氢",
+      "mass": "1.0080",
+      "x": 1,
+      "y": 1,
+      "period": 1,
+      "group": 1,
+      "groupLabel": "第1族",
+      "cat": "nonmetal",
+      "block": "s",
+      "config": "1s1",
+      "shells": [
+        1
+      ],
+      "shellText": "1",
+      "valence": [
+        "+1",
+        "-1"
+      ],
+      "state": "气态",
+      "electronegativity": "2.2",
+      "melting": "13.81",
+      "meltingC": -259.3,
+      "boiling": "20.28",
+      "boilingC": -252.9,
+      "density": "0.00008988",
+      "year": "1766",
+      "radioactive": false,
+      "focus": true,
+      "summary": "宇宙中最丰富的元素，也是高中氧化还原、水的电解与酸碱反应的中心元素。",
+      "highSchool": "重点掌握 H₂ 的还原性、H⁺ 的酸性、水的电解，以及 H₂O₂ 中 −1 价氧的特殊性。",
+      "compounds": [
+        {
+          "formula": "H₂O",
+          "name": "水"
+        },
+        {
+          "formula": "H₂O₂",
+          "name": "过氧化氢"
+        },
+        {
+          "formula": "HCl",
+          "name": "盐酸"
+        },
+        {
+          "formula": "NH₃",
+          "name": "氨"
+        },
+        {
+          "formula": "CH₄",
+          "name": "甲烷"
+        }
+      ],
+      "equations": [
+        "2H₂ + O₂ →（点燃）2H₂O",
+        "2H₂O →（通电）2H₂↑ + O₂↑",
+        "H₂ + Cl₂ →（点燃）2HCl",
+        "N₂ + 3H₂ ⇌（高温高压、催化剂）2NH₃"
+      ],
+      "relations": [
+        "O₂",
+        "Cl₂",
+        "N₂",
+        "C",
+        "Na"
+      ]
+    },
+    {
+      "z": 2,
+      "symbol": "He",
+      "name": "氦",
+      "mass": "4.00260",
+      "x": 18,
+      "y": 1,
+      "period": 1,
+      "group": 18,
+      "groupLabel": "第18族",
+      "cat": "noble",
+      "block": "s",
+      "config": "1s2",
+      "shells": [
+        2
+      ],
+      "shellText": "2",
+      "valence": [],
+      "state": "气态",
+      "electronegativity": "",
+      "melting": "0.95",
+      "meltingC": -272.2,
+      "boiling": "4.22",
+      "boilingC": -268.9,
+      "density": "0.0001785",
+      "year": "1868",
+      "radioactive": false,
+      "focus": true,
+      "summary": "最轻的稀有气体，化学性质极稳定，常用于低温与保护气氛。",
+      "highSchool": "高中只需掌握稀有气体稳定、难成键；不强行编写反应。",
+      "compounds": [],
+      "equations": [],
+      "relations": [
+        "Ne",
+        "Ar"
+      ]
+    },
+    {
+      "z": 3,
+      "symbol": "Li",
+      "name": "锂",
+      "mass": "7.0",
+      "x": 1,
+      "y": 2,
+      "period": 2,
+      "group": 1,
+      "groupLabel": "第1族",
+      "cat": "alkali",
+      "block": "s",
+      "config": "[He]2s1",
+      "shells": [
+        2,
+        1
+      ],
+      "shellText": "2,1",
+      "valence": [
+        "+1"
+      ],
+      "state": "固态",
+      "electronegativity": "0.98",
+      "melting": "453.65",
+      "meltingC": 180.5,
+      "boiling": "1615",
+      "boilingC": 1341.8,
+      "density": "0.534",
+      "year": "1817",
+      "radioactive": false,
+      "focus": true,
+      "summary": "最轻的碱金属，性质比钠更活泼，是锂离子电池的核心元素。",
+      "highSchool": "按碱金属通性掌握：与水反应生成碱和氢气，与氧气生成氧化物。",
+      "compounds": [
+        {
+          "formula": "Li₂O",
+          "name": "氧化锂"
+        },
+        {
+          "formula": "LiOH",
+          "name": "氢氧化锂"
+        },
+        {
+          "formula": "Li₂CO₃",
+          "name": "碳酸锂"
+        }
+      ],
+      "equations": [
+        "4Li + O₂ → 2Li₂O",
+        "2Li + 2H₂O → 2LiOH + H₂↑"
+      ],
+      "relations": [
+        "Na",
+        "K",
+        "O₂",
+        "H₂O"
+      ]
+    },
+    {
+      "z": 4,
+      "symbol": "Be",
+      "name": "铍",
+      "mass": "9.012183",
+      "x": 2,
+      "y": 2,
+      "period": 2,
+      "group": 2,
+      "groupLabel": "第2族",
+      "cat": "alkaline",
+      "block": "s",
+      "config": "[He]2s2",
+      "shells": [
+        2,
+        2
+      ],
+      "shellText": "2,2",
+      "valence": [
+        "+2"
+      ],
+      "state": "固态",
+      "electronegativity": "1.57",
+      "melting": "1560",
+      "meltingC": 1286.8,
+      "boiling": "2744",
+      "boilingC": 2470.8,
+      "density": "1.85",
+      "year": "1798",
+      "radioactive": false,
+      "focus": true,
+      "summary": "轻而硬的碱土金属，铍及其化合物有毒。",
+      "highSchool": "了解碱土金属通性与 Be 的特殊毒性；不重点展开反应。",
+      "compounds": [
+        {
+          "formula": "BeO",
+          "name": "氧化铍"
+        },
+        {
+          "formula": "BeCl₂",
+          "name": "氯化铍"
+        }
+      ],
+      "equations": [
+        "2Be + O₂ → 2BeO"
+      ],
+      "relations": [
+        "Mg",
+        "Ca",
+        "O₂"
+      ]
+    },
+    {
+      "z": 5,
+      "symbol": "B",
+      "name": "硼",
+      "mass": "10.81",
+      "x": 13,
+      "y": 2,
+      "period": 2,
+      "group": 13,
+      "groupLabel": "第13族",
+      "cat": "metalloid",
+      "block": "p",
+      "config": "[He]2s2 2p1",
+      "shells": [
+        2,
+        3
+      ],
+      "shellText": "2,3",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "2.04",
+      "melting": "2348",
+      "meltingC": 2074.8,
+      "boiling": "4273",
+      "boilingC": 3999.8,
+      "density": "2.37",
+      "year": "1808",
+      "radioactive": false,
+      "focus": true,
+      "summary": "类金属，硼酸与硼砂是常见含硼化合物。",
+      "highSchool": "了解 B₂O₃ 与水生成硼酸；高中不作反应重点。",
+      "compounds": [
+        {
+          "formula": "B₂O₃",
+          "name": "三氧化二硼"
+        },
+        {
+          "formula": "H₃BO₃",
+          "name": "硼酸"
+        }
+      ],
+      "equations": [
+        "4B + 3O₂ → 2B₂O₃",
+        "B₂O₃ + 3H₂O → 2H₃BO₃"
+      ],
+      "relations": [
+        "Si",
+        "Al",
+        "O₂"
+      ]
+    },
+    {
+      "z": 6,
+      "symbol": "C",
+      "name": "碳",
+      "mass": "12.011",
+      "x": 14,
+      "y": 2,
+      "period": 2,
+      "group": 14,
+      "groupLabel": "第14族",
+      "cat": "nonmetal",
+      "block": "p",
+      "config": "[He]2s2 2p2",
+      "shells": [
+        2,
+        4
+      ],
+      "shellText": "2,4",
+      "valence": [
+        "-4",
+        "+2",
+        "+4"
+      ],
+      "state": "固态",
+      "electronegativity": "2.55",
+      "melting": "3823",
+      "meltingC": 3549.8,
+      "boiling": "4098",
+      "boilingC": 3824.8,
+      "density": "2.2670",
+      "year": "Ancient",
+      "radioactive": false,
+      "focus": true,
+      "summary": "有机化学的骨架元素，同素异形体与 CO/CO₂ 的转化是高中重点。",
+      "highSchool": "重点：C 的还原性、CO 的还原性、CO₂ 与碱反应、碳酸盐分解；注意 CO 有毒。",
+      "compounds": [
+        {
+          "formula": "CO",
+          "name": "一氧化碳"
+        },
+        {
+          "formula": "CO₂",
+          "name": "二氧化碳"
+        },
+        {
+          "formula": "CH₄",
+          "name": "甲烷"
+        },
+        {
+          "formula": "CaCO₃",
+          "name": "碳酸钙"
+        },
+        {
+          "formula": "NaHCO₃",
+          "name": "碳酸氢钠"
+        }
+      ],
+      "equations": [
+        "C + O₂ →（点燃）CO₂",
+        "2C + O₂ →（点燃）2CO",
+        "CO₂ + C →（高温）2CO",
+        "CaCO₃ →（高温）CaO + CO₂↑"
+      ],
+      "relations": [
+        "O₂",
+        "CO₂",
+        "CaO",
+        "H₂"
+      ]
+    },
+    {
+      "z": 7,
+      "symbol": "N",
+      "name": "氮",
+      "mass": "14.007",
+      "x": 15,
+      "y": 2,
+      "period": 2,
+      "group": 15,
+      "groupLabel": "第15族",
+      "cat": "nonmetal",
+      "block": "p",
+      "config": "[He] 2s2 2p3",
+      "shells": [
+        2,
+        5
+      ],
+      "shellText": "2,5",
+      "valence": [
+        "-3",
+        "+1",
+        "+2",
+        "+3",
+        "+4",
+        "+5"
+      ],
+      "state": "气态",
+      "electronegativity": "3.04",
+      "melting": "63.15",
+      "meltingC": -210.0,
+      "boiling": "77.36",
+      "boilingC": -195.8,
+      "density": "0.0012506",
+      "year": "1772",
+      "radioactive": false,
+      "focus": true,
+      "summary": "空气的主要成分，氮的固定与硝酸工业是高中元素化学主线。",
+      "highSchool": "重点：N₂ 的稳定性、NH₃ 的碱性、NO 与 NO₂ 的转化、浓硝酸的氧化性。",
+      "compounds": [
+        {
+          "formula": "NH₃",
+          "name": "氨"
+        },
+        {
+          "formula": "NO",
+          "name": "一氧化氮"
+        },
+        {
+          "formula": "NO₂",
+          "name": "二氧化氮"
+        },
+        {
+          "formula": "HNO₃",
+          "name": "硝酸"
+        },
+        {
+          "formula": "NH₄Cl",
+          "name": "氯化铵"
+        }
+      ],
+      "equations": [
+        "N₂ + 3H₂ ⇌（高温高压、催化剂）2NH₃",
+        "N₂ + O₂ →（放电）2NO",
+        "2NO + O₂ → 2NO₂",
+        "NH₃ + HCl → NH₄Cl"
+      ],
+      "relations": [
+        "H₂",
+        "O₂",
+        "HNO₃",
+        "NH₃"
+      ]
+    },
+    {
+      "z": 8,
+      "symbol": "O",
+      "name": "氧",
+      "mass": "15.999",
+      "x": 16,
+      "y": 2,
+      "period": 2,
+      "group": 16,
+      "groupLabel": "第16族",
+      "cat": "nonmetal",
+      "block": "p",
+      "config": "[He]2s2 2p4",
+      "shells": [
+        2,
+        6
+      ],
+      "shellText": "2,6",
+      "valence": [
+        "-2",
+        "-1"
+      ],
+      "state": "气态",
+      "electronegativity": "3.44",
+      "melting": "54.36",
+      "meltingC": -218.8,
+      "boiling": "90.2",
+      "boilingC": -182.9,
+      "density": "0.001429",
+      "year": "1774",
+      "radioactive": false,
+      "focus": true,
+      "summary": "地壳中含量最高的元素，氧化还原与燃烧反应的中心。",
+      "highSchool": "重点：O₂ 的氧化性、H₂O₂ 的分解、Fe 在氧气中燃烧生成 Fe₃O₄；注意 O 在过氧化物中为 −1 价。",
+      "compounds": [
+        {
+          "formula": "H₂O",
+          "name": "水"
+        },
+        {
+          "formula": "H₂O₂",
+          "name": "过氧化氢"
+        },
+        {
+          "formula": "O₃",
+          "name": "臭氧"
+        },
+        {
+          "formula": "Fe₃O₄",
+          "name": "四氧化三铁"
+        },
+        {
+          "formula": "CO₂",
+          "name": "二氧化碳"
+        }
+      ],
+      "equations": [
+        "2H₂ + O₂ →（点燃）2H₂O",
+        "3Fe + 2O₂ →（点燃）Fe₃O₄",
+        "2H₂O₂ →（MnO₂）2H₂O + O₂↑",
+        "C + O₂ →（点燃）CO₂"
+      ],
+      "relations": [
+        "H₂",
+        "Fe",
+        "C",
+        "S",
+        "Na"
+      ]
+    },
+    {
+      "z": 9,
+      "symbol": "F",
+      "name": "氟",
+      "mass": "18.99840316",
+      "x": 17,
+      "y": 2,
+      "period": 2,
+      "group": 17,
+      "groupLabel": "第17族",
+      "cat": "halogen",
+      "block": "p",
+      "config": "[He]2s2 2p5",
+      "shells": [
+        2,
+        7
+      ],
+      "shellText": "2,7",
+      "valence": [
+        "-1"
+      ],
+      "state": "气态",
+      "electronegativity": "3.98",
+      "melting": "53.53",
+      "meltingC": -219.6,
+      "boiling": "85.03",
+      "boilingC": -188.1,
+      "density": "0.001696",
+      "year": "1670",
+      "radioactive": false,
+      "focus": true,
+      "summary": "电负性最强的元素，氟化氢与氟化物是高中卤素部分的特殊考点。",
+      "highSchool": "重点：F₂ 的强氧化性、HF 的弱酸性、SiO₂ 与 HF 的反应；F 没有正化合价。",
+      "compounds": [
+        {
+          "formula": "HF",
+          "name": "氟化氢"
+        },
+        {
+          "formula": "NaF",
+          "name": "氟化钠"
+        },
+        {
+          "formula": "CaF₂",
+          "name": "氟化钙"
+        }
+      ],
+      "equations": [
+        "H₂ + F₂ → 2HF",
+        "2F₂ + 2H₂O → 4HF + O₂",
+        "SiO₂ + 4HF → SiF₄↑ + 2H₂O"
+      ],
+      "relations": [
+        "Cl",
+        "H₂",
+        "SiO₂",
+        "Na"
+      ]
+    },
+    {
+      "z": 10,
+      "symbol": "Ne",
+      "name": "氖",
+      "mass": "20.180",
+      "x": 18,
+      "y": 2,
+      "period": 2,
+      "group": 18,
+      "groupLabel": "第18族",
+      "cat": "noble",
+      "block": "p",
+      "config": "[He]2s2 2p6",
+      "shells": [
+        2,
+        8
+      ],
+      "shellText": "2,8",
+      "valence": [],
+      "state": "气态",
+      "electronegativity": "",
+      "melting": "24.56",
+      "meltingC": -248.6,
+      "boiling": "27.07",
+      "boilingC": -246.1,
+      "density": "0.0008999",
+      "year": "1898",
+      "radioactive": false,
+      "focus": true,
+      "summary": "稀有气体，化学性质稳定，常用于霓虹灯。",
+      "highSchool": "高中只需了解稀有气体稳定、难成键。",
+      "compounds": [],
+      "equations": [],
+      "relations": [
+        "He",
+        "Ar"
+      ]
+    },
+    {
+      "z": 11,
+      "symbol": "Na",
+      "name": "钠",
+      "mass": "22.9897693",
+      "x": 1,
+      "y": 3,
+      "period": 3,
+      "group": 1,
+      "groupLabel": "第1族",
+      "cat": "alkali",
+      "block": "s",
+      "config": "[Ne]3s1",
+      "shells": [
+        2,
+        8,
+        1
+      ],
+      "shellText": "2,8,1",
+      "valence": [
+        "+1"
+      ],
+      "state": "固态",
+      "electronegativity": "0.93",
+      "melting": "370.95",
+      "meltingC": 97.8,
+      "boiling": "1156",
+      "boilingC": 882.9,
+      "density": "0.97",
+      "year": "1807",
+      "radioactive": false,
+      "focus": true,
+      "summary": "最常用的碱金属，钠及其化合物是高中元素化学的绝对重点。",
+      "highSchool": "重点：Na 与水/氧气反应、Na₂O₂ 的强氧化性、NaOH 的碱性、Na₂CO₃/NaHCO₃ 的转化与鉴别。",
+      "compounds": [
+        {
+          "formula": "Na₂O",
+          "name": "氧化钠"
+        },
+        {
+          "formula": "Na₂O₂",
+          "name": "过氧化钠"
+        },
+        {
+          "formula": "NaOH",
+          "name": "氢氧化钠"
+        },
+        {
+          "formula": "NaCl",
+          "name": "氯化钠"
+        },
+        {
+          "formula": "Na₂CO₃",
+          "name": "碳酸钠"
+        },
+        {
+          "formula": "NaHCO₃",
+          "name": "碳酸氢钠"
+        }
+      ],
+      "equations": [
+        "4Na + O₂ → 2Na₂O",
+        "2Na + 2H₂O → 2NaOH + H₂↑",
+        "2Na₂O₂ + 2H₂O → 4NaOH + O₂↑",
+        "2NaHCO₃ →（加热）Na₂CO₃ + H₂O + CO₂↑"
+      ],
+      "relations": [
+        "O₂",
+        "H₂O",
+        "Cl₂",
+        "CO₂",
+        "Ca(OH)₂"
+      ]
+    },
+    {
+      "z": 12,
+      "symbol": "Mg",
+      "name": "镁",
+      "mass": "24.305",
+      "x": 2,
+      "y": 3,
+      "period": 3,
+      "group": 2,
+      "groupLabel": "第2族",
+      "cat": "alkaline",
+      "block": "s",
+      "config": "[Ne]3s2",
+      "shells": [
+        2,
+        8,
+        2
+      ],
+      "shellText": "2,8,2",
+      "valence": [
+        "+2"
+      ],
+      "state": "固态",
+      "electronegativity": "1.31",
+      "melting": "923",
+      "meltingC": 649.9,
+      "boiling": "1363",
+      "boilingC": 1089.8,
+      "density": "1.74",
+      "year": "1808",
+      "radioactive": false,
+      "focus": true,
+      "summary": "活泼的碱土金属，燃烧发耀眼白光，是合金与耐火材料的重要元素。",
+      "highSchool": "重点：Mg 与氧气/酸反应、MgO 的碱性、Mg(OH)₂ 的难溶性。",
+      "compounds": [
+        {
+          "formula": "MgO",
+          "name": "氧化镁"
+        },
+        {
+          "formula": "MgCl₂",
+          "name": "氯化镁"
+        },
+        {
+          "formula": "Mg(OH)₂",
+          "name": "氢氧化镁"
+        },
+        {
+          "formula": "MgSO₄",
+          "name": "硫酸镁"
+        }
+      ],
+      "equations": [
+        "2Mg + O₂ →（点燃）2MgO",
+        "Mg + 2HCl → MgCl₂ + H₂↑",
+        "MgO + 2HCl → MgCl₂ + H₂O"
+      ],
+      "relations": [
+        "O₂",
+        "HCl",
+        "Al",
+        "Ca"
+      ]
+    },
+    {
+      "z": 13,
+      "symbol": "Al",
+      "name": "铝",
+      "mass": "26.981538",
+      "x": 13,
+      "y": 3,
+      "period": 3,
+      "group": 13,
+      "groupLabel": "第13族",
+      "cat": "post",
+      "block": "p",
+      "config": "[Ne]3s2 3p1",
+      "shells": [
+        2,
+        8,
+        3
+      ],
+      "shellText": "2,8,3",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.61",
+      "melting": "933.437",
+      "meltingC": 660.3,
+      "boiling": "2792",
+      "boilingC": 2518.8,
+      "density": "2.70",
+      "year": "Ancient",
+      "radioactive": false,
+      "focus": true,
+      "summary": "两性金属，铝热反应、氧化铝与氢氧化铝的两性是高中高频考点。",
+      "highSchool": "重点：Al 与酸/碱反应、Al₂O₃ 与 Al(OH)₃ 的两性、铝热反应；注意常温下浓硝酸/浓硫酸钝化。",
+      "compounds": [
+        {
+          "formula": "Al₂O₃",
+          "name": "氧化铝"
+        },
+        {
+          "formula": "AlCl₃",
+          "name": "氯化铝"
+        },
+        {
+          "formula": "Al(OH)₃",
+          "name": "氢氧化铝"
+        },
+        {
+          "formula": "NaAlO₂",
+          "name": "偏铝酸钠"
+        }
+      ],
+      "equations": [
+        "4Al + 3O₂ →（点燃）2Al₂O₃",
+        "2Al + 6HCl → 2AlCl₃ + 3H₂↑",
+        "2Al + 2NaOH + 2H₂O → 2NaAlO₂ + 3H₂↑",
+        "Al(OH)₃ + NaOH → NaAlO₂ + 2H₂O"
+      ],
+      "relations": [
+        "O₂",
+        "HCl",
+        "NaOH",
+        "Fe₂O₃"
+      ]
+    },
+    {
+      "z": 14,
+      "symbol": "Si",
+      "name": "硅",
+      "mass": "28.085",
+      "x": 14,
+      "y": 3,
+      "period": 3,
+      "group": 14,
+      "groupLabel": "第14族",
+      "cat": "metalloid",
+      "block": "p",
+      "config": "[Ne]3s2 3p2",
+      "shells": [
+        2,
+        8,
+        4
+      ],
+      "shellText": "2,8,4",
+      "valence": [
+        "+4"
+      ],
+      "state": "固态",
+      "electronegativity": "1.9",
+      "melting": "1687",
+      "meltingC": 1413.8,
+      "boiling": "3538",
+      "boilingC": 3264.8,
+      "density": "2.3296",
+      "year": "1854",
+      "radioactive": false,
+      "focus": true,
+      "summary": "地壳中含量第二的元素，二氧化硅、硅酸盐与半导体材料是高中重点。",
+      "highSchool": "重点：SiO₂ 的酸性氧化物性质、与 HF 的特殊反应、硅酸钠与硅酸；注意 SiO₂ 不溶于水。",
+      "compounds": [
+        {
+          "formula": "SiO₂",
+          "name": "二氧化硅"
+        },
+        {
+          "formula": "Na₂SiO₃",
+          "name": "硅酸钠"
+        },
+        {
+          "formula": "H₂SiO₃",
+          "name": "硅酸"
+        }
+      ],
+      "equations": [
+        "Si + O₂ →（高温）SiO₂",
+        "SiO₂ + 2NaOH → Na₂SiO₃ + H₂O",
+        "SiO₂ + 4HF → SiF₄↑ + 2H₂O",
+        "Na₂SiO₃ + 2HCl → H₂SiO₃↓ + 2NaCl"
+      ],
+      "relations": [
+        "O₂",
+        "NaOH",
+        "HF",
+        "C"
+      ]
+    },
+    {
+      "z": 15,
+      "symbol": "P",
+      "name": "磷",
+      "mass": "30.97376200",
+      "x": 15,
+      "y": 3,
+      "period": 3,
+      "group": 15,
+      "groupLabel": "第15族",
+      "cat": "nonmetal",
+      "block": "p",
+      "config": "[Ne]3s2 3p3",
+      "shells": [
+        2,
+        8,
+        5
+      ],
+      "shellText": "2,8,5",
+      "valence": [
+        "-3",
+        "+3",
+        "+5"
+      ],
+      "state": "固态",
+      "electronegativity": "2.19",
+      "melting": "317.3",
+      "meltingC": 44.2,
+      "boiling": "553.65",
+      "boilingC": 280.5,
+      "density": "1.82",
+      "year": "1669",
+      "radioactive": false,
+      "focus": true,
+      "summary": "白磷与红磷是同素异形体，磷酸与磷肥是高中元素化学重点。",
+      "highSchool": "重点：P 与氧气反应、P₂O₅ 与水生成磷酸、白磷的剧毒与自燃；注意 P 在磷酸中为 +5 价。",
+      "compounds": [
+        {
+          "formula": "P₂O₅",
+          "name": "五氧化二磷"
+        },
+        {
+          "formula": "H₃PO₄",
+          "name": "磷酸"
+        },
+        {
+          "formula": "PCl₃",
+          "name": "三氯化磷"
+        }
+      ],
+      "equations": [
+        "4P + 5O₂ →（点燃）2P₂O₅",
+        "P₂O₅ + 3H₂O → 2H₃PO₄",
+        "PCl₃ + 3H₂O → H₃PO₃ + 3HCl"
+      ],
+      "relations": [
+        "O₂",
+        "H₂O",
+        "Ca(OH)₂"
+      ]
+    },
+    {
+      "z": 16,
+      "symbol": "S",
+      "name": "硫",
+      "mass": "32.07",
+      "x": 16,
+      "y": 3,
+      "period": 3,
+      "group": 16,
+      "groupLabel": "第16族",
+      "cat": "nonmetal",
+      "block": "p",
+      "config": "[Ne]3s2 3p4",
+      "shells": [
+        2,
+        8,
+        6
+      ],
+      "shellText": "2,8,6",
+      "valence": [
+        "-2",
+        "+4",
+        "+6"
+      ],
+      "state": "固态",
+      "electronegativity": "2.58",
+      "melting": "388.36",
+      "meltingC": 115.2,
+      "boiling": "717.75",
+      "boilingC": 444.6,
+      "density": "2.067",
+      "year": "Ancient",
+      "radioactive": false,
+      "focus": true,
+      "summary": "硫及其化合物是氧化还原与工业制硫酸的主线。",
+      "highSchool": "重点：S 的燃烧、SO₂ 的还原性与漂白性、SO₃ 与水、浓硫酸的强氧化性；注意浓硫酸与 Cu 的反应。",
+      "compounds": [
+        {
+          "formula": "SO₂",
+          "name": "二氧化硫"
+        },
+        {
+          "formula": "SO₃",
+          "name": "三氧化硫"
+        },
+        {
+          "formula": "H₂SO₄",
+          "name": "硫酸"
+        },
+        {
+          "formula": "H₂S",
+          "name": "硫化氢"
+        },
+        {
+          "formula": "Na₂SO₄",
+          "name": "硫酸钠"
+        }
+      ],
+      "equations": [
+        "S + O₂ →（点燃）SO₂",
+        "2SO₂ + O₂ ⇌（催化剂、加热）2SO₃",
+        "SO₃ + H₂O → H₂SO₄",
+        "Cu + 2H₂SO₄（浓） →（加热）CuSO₄ + SO₂↑ + 2H₂O"
+      ],
+      "relations": [
+        "O₂",
+        "H₂O",
+        "Cu",
+        "Fe",
+        "BaCl₂"
+      ]
+    },
+    {
+      "z": 17,
+      "symbol": "Cl",
+      "name": "氯",
+      "mass": "35.45",
+      "x": 17,
+      "y": 3,
+      "period": 3,
+      "group": 17,
+      "groupLabel": "第17族",
+      "cat": "halogen",
+      "block": "p",
+      "config": "[Ne]3s2 3p5",
+      "shells": [
+        2,
+        8,
+        7
+      ],
+      "shellText": "2,8,7",
+      "valence": [
+        "-1",
+        "+1",
+        "+3",
+        "+5",
+        "+7"
+      ],
+      "state": "气态",
+      "electronegativity": "3.16",
+      "melting": "171.65",
+      "meltingC": -101.5,
+      "boiling": "239.11",
+      "boilingC": -34.0,
+      "density": "0.003214",
+      "year": "1774",
+      "radioactive": false,
+      "focus": true,
+      "summary": "卤素代表元素，氯气、次氯酸与氯离子的检验是高中必考内容。",
+      "highSchool": "重点：Cl₂ 的强氧化性、Cl₂ 与水和碱的反应、HClO 的漂白性、Cl⁻ 的检验；注意 Cl₂ 有毒。",
+      "compounds": [
+        {
+          "formula": "HCl",
+          "name": "氯化氢"
+        },
+        {
+          "formula": "NaCl",
+          "name": "氯化钠"
+        },
+        {
+          "formula": "NaClO",
+          "name": "次氯酸钠"
+        },
+        {
+          "formula": "HClO",
+          "name": "次氯酸"
+        }
+      ],
+      "equations": [
+        "H₂ + Cl₂ →（点燃）2HCl",
+        "Cl₂ + H₂O ⇌ HCl + HClO",
+        "Cl₂ + 2NaOH → NaCl + NaClO + H₂O",
+        "MnO₂ + 4HCl（浓） →（加热）MnCl₂ + Cl₂↑ + 2H₂O"
+      ],
+      "relations": [
+        "H₂",
+        "NaOH",
+        "NaBr",
+        "KI",
+        "Fe"
+      ]
+    },
+    {
+      "z": 18,
+      "symbol": "Ar",
+      "name": "氩",
+      "mass": "39.9",
+      "x": 18,
+      "y": 3,
+      "period": 3,
+      "group": 18,
+      "groupLabel": "第18族",
+      "cat": "noble",
+      "block": "p",
+      "config": "[Ne]3s2 3p6",
+      "shells": [
+        2,
+        8,
+        8
+      ],
+      "shellText": "2,8,8",
+      "valence": [],
+      "state": "气态",
+      "electronegativity": "",
+      "melting": "83.8",
+      "meltingC": -189.3,
+      "boiling": "87.3",
+      "boilingC": -185.8,
+      "density": "0.0017837",
+      "year": "1894",
+      "radioactive": false,
+      "focus": true,
+      "summary": "空气中含量最高的稀有气体，化学性质稳定，常用作保护气。",
+      "highSchool": "高中只需了解稀有气体稳定、难成键。",
+      "compounds": [],
+      "equations": [],
+      "relations": [
+        "He",
+        "Ne"
+      ]
+    },
+    {
+      "z": 19,
+      "symbol": "K",
+      "name": "钾",
+      "mass": "39.0983",
+      "x": 1,
+      "y": 4,
+      "period": 4,
+      "group": 1,
+      "groupLabel": "第1族",
+      "cat": "alkali",
+      "block": "s",
+      "config": "[Ar]4s1",
+      "shells": [
+        2,
+        8,
+        8,
+        1
+      ],
+      "shellText": "2,8,8,1",
+      "valence": [
+        "+1"
+      ],
+      "state": "固态",
+      "electronegativity": "0.82",
+      "melting": "336.53",
+      "meltingC": 63.4,
+      "boiling": "1032",
+      "boilingC": 758.9,
+      "density": "0.89",
+      "year": "1807",
+      "radioactive": false,
+      "focus": true,
+      "summary": "比钠更活泼的碱金属，钾肥与 KClO₃ 分解是高中常见考点。",
+      "highSchool": "重点：K 与水反应更剧烈、KOH 的强碱性、KClO₃ 受热分解制氧气。",
+      "compounds": [
+        {
+          "formula": "K₂O",
+          "name": "氧化钾"
+        },
+        {
+          "formula": "KOH",
+          "name": "氢氧化钾"
+        },
+        {
+          "formula": "KCl",
+          "name": "氯化钾"
+        },
+        {
+          "formula": "KNO₃",
+          "name": "硝酸钾"
+        },
+        {
+          "formula": "K₂CO₃",
+          "name": "碳酸钾"
+        }
+      ],
+      "equations": [
+        "4K + O₂ → 2K₂O",
+        "2K + 2H₂O → 2KOH + H₂↑",
+        "2KClO₃ →（MnO₂、加热）2KCl + 3O₂↑"
+      ],
+      "relations": [
+        "Na",
+        "H₂O",
+        "O₂",
+        "Cl₂"
+      ]
+    },
+    {
+      "z": 20,
+      "symbol": "Ca",
+      "name": "钙",
+      "mass": "40.08",
+      "x": 2,
+      "y": 4,
+      "period": 4,
+      "group": 2,
+      "groupLabel": "第2族",
+      "cat": "alkaline",
+      "block": "s",
+      "config": "[Ar]4s2",
+      "shells": [
+        2,
+        8,
+        8,
+        2
+      ],
+      "shellText": "2,8,8,2",
+      "valence": [
+        "+2"
+      ],
+      "state": "固态",
+      "electronegativity": "1",
+      "melting": "1115",
+      "meltingC": 841.9,
+      "boiling": "1757",
+      "boilingC": 1483.8,
+      "density": "1.54",
+      "year": "Ancient",
+      "radioactive": false,
+      "focus": true,
+      "summary": "碱土金属代表，碳酸钙、氢氧化钙与钙离子检验是高中重点。",
+      "highSchool": "重点：Ca 与水反应、CaO 与水、Ca(OH)₂ 与 CO₂、CaCO₃ 高温分解；注意澄清石灰水检验 CO₂。",
+      "compounds": [
+        {
+          "formula": "CaO",
+          "name": "氧化钙"
+        },
+        {
+          "formula": "Ca(OH)₂",
+          "name": "氢氧化钙"
+        },
+        {
+          "formula": "CaCO₃",
+          "name": "碳酸钙"
+        },
+        {
+          "formula": "CaCl₂",
+          "name": "氯化钙"
+        },
+        {
+          "formula": "CaSO₄",
+          "name": "硫酸钙"
+        }
+      ],
+      "equations": [
+        "2Ca + O₂ → 2CaO",
+        "Ca + 2H₂O → Ca(OH)₂ + H₂↑",
+        "Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O",
+        "CaCO₃ →（高温）CaO + CO₂↑"
+      ],
+      "relations": [
+        "O₂",
+        "H₂O",
+        "CO₂",
+        "Na₂CO₃"
+      ]
+    },
+    {
+      "z": 21,
+      "symbol": "Sc",
+      "name": "钪",
+      "mass": "44.95591",
+      "x": 3,
+      "y": 4,
+      "period": 4,
+      "group": 3,
+      "groupLabel": "第3族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Ar]4s2 3d1",
+      "shells": [
+        2,
+        8,
+        9,
+        2
+      ],
+      "shellText": "2,8,9,2",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.36",
+      "melting": "1814",
+      "meltingC": 1540.8,
+      "boiling": "3109",
+      "boilingC": 2835.8,
+      "density": "2.99",
+      "year": "1879",
+      "radioactive": false,
+      "focus": false,
+      "summary": "钪（Sc），原子序数 21，位于第 4 周期第3族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 22,
+      "symbol": "Ti",
+      "name": "钛",
+      "mass": "47.867",
+      "x": 4,
+      "y": 4,
+      "period": 4,
+      "group": 4,
+      "groupLabel": "第4族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Ar]4s2 3d2",
+      "shells": [
+        2,
+        8,
+        10,
+        2
+      ],
+      "shellText": "2,8,10,2",
+      "valence": [
+        "+4"
+      ],
+      "state": "固态",
+      "electronegativity": "1.54",
+      "melting": "1941",
+      "meltingC": 1667.8,
+      "boiling": "3560",
+      "boilingC": 3286.8,
+      "density": "4.5",
+      "year": "1791",
+      "radioactive": false,
+      "focus": true,
+      "summary": "轻质高强金属，TiO₂ 是重要白色颜料，钛合金用于航空航天。",
+      "highSchool": "了解 Ti 的耐腐蚀性与 TiO₂ 的用途；高中反应不是重点。",
+      "compounds": [
+        {
+          "formula": "TiO₂",
+          "name": "二氧化钛"
+        },
+        {
+          "formula": "TiCl₄",
+          "name": "四氯化钛"
+        }
+      ],
+      "equations": [
+        "Ti + O₂ →（高温）TiO₂"
+      ],
+      "relations": [
+        "O₂",
+        "Al",
+        "Fe"
+      ]
+    },
+    {
+      "z": 23,
+      "symbol": "V",
+      "name": "钒",
+      "mass": "50.9415",
+      "x": 5,
+      "y": 4,
+      "period": 4,
+      "group": 5,
+      "groupLabel": "第5族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Ar]4s2 3d3",
+      "shells": [
+        2,
+        8,
+        11,
+        2
+      ],
+      "shellText": "2,8,11,2",
+      "valence": [
+        "+5",
+        "+4",
+        "+3",
+        "+2"
+      ],
+      "state": "固态",
+      "electronegativity": "1.63",
+      "melting": "2183",
+      "meltingC": 1909.8,
+      "boiling": "3680",
+      "boilingC": 3406.8,
+      "density": "6.0",
+      "year": "1801",
+      "radioactive": false,
+      "focus": false,
+      "summary": "钒（V），原子序数 23，位于第 4 周期第5族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 24,
+      "symbol": "Cr",
+      "name": "铬",
+      "mass": "51.996",
+      "x": 6,
+      "y": 4,
+      "period": 4,
+      "group": 6,
+      "groupLabel": "第6族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Ar]3d5 4s1",
+      "shells": [
+        2,
+        8,
+        13,
+        1
+      ],
+      "shellText": "2,8,13,1",
+      "valence": [
+        "+2",
+        "+3",
+        "+6"
+      ],
+      "state": "固态",
+      "electronegativity": "1.66",
+      "melting": "2180",
+      "meltingC": 1906.8,
+      "boiling": "2944",
+      "boilingC": 2670.8,
+      "density": "7.15",
+      "year": "1797",
+      "radioactive": false,
+      "focus": true,
+      "summary": "过渡金属，铬酸根/重铬酸根的颜色与氧化性是高中氧化还原重点。",
+      "highSchool": "重点：Cr₂O₇²⁻ 的强氧化性、Cr³⁺ 与 CrO₄²⁻/Cr₂O₇²⁻ 的转化、铝热法冶炼铬。",
+      "compounds": [
+        {
+          "formula": "Cr₂O₃",
+          "name": "三氧化二铬"
+        },
+        {
+          "formula": "K₂Cr₂O₇",
+          "name": "重铬酸钾"
+        },
+        {
+          "formula": "K₂CrO₄",
+          "name": "铬酸钾"
+        },
+        {
+          "formula": "CrCl₃",
+          "name": "氯化铬"
+        }
+      ],
+      "equations": [
+        "4Cr + 3O₂ →（高温）2Cr₂O₃",
+        "Cr₂O₃ + 2Al →（高温）2Cr + Al₂O₃",
+        "K₂Cr₂O₇ + 14HCl（浓） → 2KCl + 2CrCl₃ + 3Cl₂↑ + 7H₂O"
+      ],
+      "relations": [
+        "O₂",
+        "Al",
+        "HCl",
+        "Fe"
+      ]
+    },
+    {
+      "z": 25,
+      "symbol": "Mn",
+      "name": "锰",
+      "mass": "54.93804",
+      "x": 7,
+      "y": 4,
+      "period": 4,
+      "group": 7,
+      "groupLabel": "第7族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Ar]4s2 3d5",
+      "shells": [
+        2,
+        8,
+        13,
+        2
+      ],
+      "shellText": "2,8,13,2",
+      "valence": [
+        "+2",
+        "+4",
+        "+6",
+        "+7"
+      ],
+      "state": "固态",
+      "electronegativity": "1.55",
+      "melting": "1519",
+      "meltingC": 1245.8,
+      "boiling": "2334",
+      "boilingC": 2060.8,
+      "density": "7.3",
+      "year": "1774",
+      "radioactive": false,
+      "focus": true,
+      "summary": "锰的化合物颜色丰富，MnO₂ 与 KMnO₄ 是高中氧化还原的高频试剂。",
+      "highSchool": "重点：MnO₂ 催化 H₂O₂ 分解、实验室制氯气、KMnO₄ 的强氧化性与受热分解。",
+      "compounds": [
+        {
+          "formula": "MnO₂",
+          "name": "二氧化锰"
+        },
+        {
+          "formula": "KMnO₄",
+          "name": "高锰酸钾"
+        },
+        {
+          "formula": "MnCl₂",
+          "name": "氯化锰"
+        },
+        {
+          "formula": "K₂MnO₄",
+          "name": "锰酸钾"
+        }
+      ],
+      "equations": [
+        "Mn + 2HCl → MnCl₂ + H₂↑",
+        "MnO₂ + 4HCl（浓） →（加热）MnCl₂ + Cl₂↑ + 2H₂O",
+        "2KMnO₄ →（加热）K₂MnO₄ + MnO₂ + O₂↑"
+      ],
+      "relations": [
+        "O₂",
+        "HCl",
+        "H₂O₂",
+        "Cl₂"
+      ]
+    },
+    {
+      "z": 26,
+      "symbol": "Fe",
+      "name": "铁",
+      "mass": "55.84",
+      "x": 8,
+      "y": 4,
+      "period": 4,
+      "group": 8,
+      "groupLabel": "第Ⅷ族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Ar]4s2 3d6",
+      "shells": [
+        2,
+        8,
+        14,
+        2
+      ],
+      "shellText": "2,8,14,2",
+      "valence": [
+        "+2",
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.83",
+      "melting": "1811",
+      "meltingC": 1537.8,
+      "boiling": "3134",
+      "boilingC": 2860.8,
+      "density": "7.874",
+      "year": "Ancient",
+      "radioactive": false,
+      "focus": true,
+      "summary": "用量最大的金属，铁的变价、Fe²⁺/Fe³⁺ 转化与铁的腐蚀是高中核心。",
+      "highSchool": "重点：Fe 与氧气/酸/盐反应、Fe²⁺ 的还原性、Fe³⁺ 的氧化性、Fe(OH)₂ 被氧化为 Fe(OH)₃；注意铁在氧气中燃烧生成 Fe₃O₄。",
+      "compounds": [
+        {
+          "formula": "FeO",
+          "name": "氧化亚铁"
+        },
+        {
+          "formula": "Fe₂O₃",
+          "name": "氧化铁"
+        },
+        {
+          "formula": "Fe₃O₄",
+          "name": "四氧化三铁"
+        },
+        {
+          "formula": "FeCl₂",
+          "name": "氯化亚铁"
+        },
+        {
+          "formula": "FeCl₃",
+          "name": "氯化铁"
+        },
+        {
+          "formula": "FeSO₄",
+          "name": "硫酸亚铁"
+        },
+        {
+          "formula": "Fe(OH)₃",
+          "name": "氢氧化铁"
+        }
+      ],
+      "equations": [
+        "3Fe + 2O₂ →（点燃）Fe₃O₄",
+        "Fe + 2HCl → FeCl₂ + H₂↑",
+        "2FeCl₃ + Fe → 3FeCl₂",
+        "Fe + CuSO₄ → FeSO₄ + Cu",
+        "4Fe(OH)₂ + O₂ + 2H₂O → 4Fe(OH)₃"
+      ],
+      "relations": [
+        "O₂",
+        "HCl",
+        "CuSO₄",
+        "Cl₂",
+        "H₂O"
+      ]
+    },
+    {
+      "z": 27,
+      "symbol": "Co",
+      "name": "钴",
+      "mass": "58.93319",
+      "x": 9,
+      "y": 4,
+      "period": 4,
+      "group": 9,
+      "groupLabel": "第Ⅷ族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Ar]4s2 3d7",
+      "shells": [
+        2,
+        8,
+        15,
+        2
+      ],
+      "shellText": "2,8,15,2",
+      "valence": [
+        "+2",
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.88",
+      "melting": "1768",
+      "meltingC": 1494.8,
+      "boiling": "3200",
+      "boilingC": 2926.8,
+      "density": "8.86",
+      "year": "1735",
+      "radioactive": false,
+      "focus": true,
+      "summary": "过渡金属，钴盐常呈粉红/蓝色，用于电池与颜料。",
+      "highSchool": "了解 Co 的 +2/+3 价与常见盐；高中反应不是重点。",
+      "compounds": [
+        {
+          "formula": "CoO",
+          "name": "氧化钴"
+        },
+        {
+          "formula": "CoCl₂",
+          "name": "氯化钴"
+        }
+      ],
+      "equations": [
+        "Co + 2HCl → CoCl₂ + H₂↑",
+        "2Co + O₂ → 2CoO"
+      ],
+      "relations": [
+        "Fe",
+        "Ni",
+        "O₂"
+      ]
+    },
+    {
+      "z": 28,
+      "symbol": "Ni",
+      "name": "镍",
+      "mass": "58.693",
+      "x": 10,
+      "y": 4,
+      "period": 4,
+      "group": 10,
+      "groupLabel": "第Ⅷ族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Ar]4s2 3d8",
+      "shells": [
+        2,
+        8,
+        16,
+        2
+      ],
+      "shellText": "2,8,16,2",
+      "valence": [
+        "+2"
+      ],
+      "state": "固态",
+      "electronegativity": "1.91",
+      "melting": "1728",
+      "meltingC": 1454.8,
+      "boiling": "3186",
+      "boilingC": 2912.8,
+      "density": "8.912",
+      "year": "1751",
+      "radioactive": false,
+      "focus": true,
+      "summary": "耐腐蚀过渡金属，镍合金与镍盐是常见材料。",
+      "highSchool": "了解 Ni 的 +2 价、与酸反应和置换反应；高中反应不是重点。",
+      "compounds": [
+        {
+          "formula": "NiO",
+          "name": "氧化镍"
+        },
+        {
+          "formula": "NiCl₂",
+          "name": "氯化镍"
+        },
+        {
+          "formula": "NiSO₄",
+          "name": "硫酸镍"
+        }
+      ],
+      "equations": [
+        "Ni + 2HCl → NiCl₂ + H₂↑",
+        "Ni + CuSO₄ → NiSO₄ + Cu"
+      ],
+      "relations": [
+        "Fe",
+        "Cu",
+        "O₂"
+      ]
+    },
+    {
+      "z": 29,
+      "symbol": "Cu",
+      "name": "铜",
+      "mass": "63.55",
+      "x": 11,
+      "y": 4,
+      "period": 4,
+      "group": 11,
+      "groupLabel": "第11族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Ar]4s1 3d10",
+      "shells": [
+        2,
+        8,
+        18,
+        1
+      ],
+      "shellText": "2,8,18,1",
+      "valence": [
+        "+1",
+        "+2"
+      ],
+      "state": "固态",
+      "electronegativity": "1.9",
+      "melting": "1357.77",
+      "meltingC": 1084.6,
+      "boiling": "2835",
+      "boilingC": 2561.8,
+      "density": "8.933",
+      "year": "Ancient",
+      "radioactive": false,
+      "focus": true,
+      "summary": "紫红色金属，铜及其化合物的颜色、浓硫酸/硝酸反应是高中重点。",
+      "highSchool": "重点：Cu 与 O₂、浓硫酸、浓/稀硝酸的反应；Cu²⁺ 与 OH⁻ 生成蓝色沉淀；注意 Cu 不与非氧化性酸放氢。",
+      "compounds": [
+        {
+          "formula": "CuO",
+          "name": "氧化铜"
+        },
+        {
+          "formula": "Cu₂O",
+          "name": "氧化亚铜"
+        },
+        {
+          "formula": "CuSO₄",
+          "name": "硫酸铜"
+        },
+        {
+          "formula": "Cu(OH)₂",
+          "name": "氢氧化铜"
+        },
+        {
+          "formula": "CuCl₂",
+          "name": "氯化铜"
+        }
+      ],
+      "equations": [
+        "2Cu + O₂ →（加热）2CuO",
+        "Cu + 2H₂SO₄（浓） →（加热）CuSO₄ + SO₂↑ + 2H₂O",
+        "3Cu + 8HNO₃（稀） → 3Cu(NO₃)₂ + 2NO↑ + 4H₂O",
+        "CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄"
+      ],
+      "relations": [
+        "O₂",
+        "H₂SO₄",
+        "HNO₃",
+        "Fe",
+        "Zn"
+      ]
+    },
+    {
+      "z": 30,
+      "symbol": "Zn",
+      "name": "锌",
+      "mass": "65.4",
+      "x": 12,
+      "y": 4,
+      "period": 4,
+      "group": 12,
+      "groupLabel": "第12族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Ar]4s2 3d10",
+      "shells": [
+        2,
+        8,
+        18,
+        2
+      ],
+      "shellText": "2,8,18,2",
+      "valence": [
+        "+2"
+      ],
+      "state": "固态",
+      "electronegativity": "1.65",
+      "melting": "692.68",
+      "meltingC": 419.5,
+      "boiling": "1180",
+      "boilingC": 906.9,
+      "density": "7.134",
+      "year": "1746",
+      "radioactive": false,
+      "focus": true,
+      "summary": "常见活泼金属，锌锰电池、镀锌与 Zn²⁺ 反应是高中基础。",
+      "highSchool": "重点：Zn 与酸/盐的置换、ZnO 与 Zn(OH)₂ 的两性；注意 Zn 与酸反应放氢气。",
+      "compounds": [
+        {
+          "formula": "ZnO",
+          "name": "氧化锌"
+        },
+        {
+          "formula": "ZnCl₂",
+          "name": "氯化锌"
+        },
+        {
+          "formula": "ZnSO₄",
+          "name": "硫酸锌"
+        },
+        {
+          "formula": "Zn(OH)₂",
+          "name": "氢氧化锌"
+        }
+      ],
+      "equations": [
+        "Zn + 2HCl → ZnCl₂ + H₂↑",
+        "Zn + CuSO₄ → ZnSO₄ + Cu",
+        "ZnO + 2HCl → ZnCl₂ + H₂O"
+      ],
+      "relations": [
+        "HCl",
+        "CuSO₄",
+        "Fe",
+        "Cu"
+      ]
+    },
+    {
+      "z": 31,
+      "symbol": "Ga",
+      "name": "镓",
+      "mass": "69.723",
+      "x": 13,
+      "y": 4,
+      "period": 4,
+      "group": 13,
+      "groupLabel": "第13族",
+      "cat": "post",
+      "block": "p",
+      "config": "[Ar]4s2 3d10 4p1",
+      "shells": [
+        2,
+        8,
+        18,
+        3
+      ],
+      "shellText": "2,8,18,3",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.81",
+      "melting": "302.91",
+      "meltingC": 29.8,
+      "boiling": "2477",
+      "boilingC": 2203.8,
+      "density": "5.91",
+      "year": "1875",
+      "radioactive": false,
+      "focus": false,
+      "summary": "镓（Ga），原子序数 31，位于第 4 周期第13族，属于其他金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 32,
+      "symbol": "Ge",
+      "name": "锗",
+      "mass": "72.63",
+      "x": 14,
+      "y": 4,
+      "period": 4,
+      "group": 14,
+      "groupLabel": "第14族",
+      "cat": "metalloid",
+      "block": "p",
+      "config": "[Ar]4s2 3d10 4p2",
+      "shells": [
+        2,
+        8,
+        18,
+        4
+      ],
+      "shellText": "2,8,18,4",
+      "valence": [
+        "+4",
+        "+2"
+      ],
+      "state": "固态",
+      "electronegativity": "2.01",
+      "melting": "1211.4",
+      "meltingC": 938.3,
+      "boiling": "3106",
+      "boilingC": 2832.8,
+      "density": "5.323",
+      "year": "1886",
+      "radioactive": false,
+      "focus": false,
+      "summary": "锗（Ge），原子序数 32，位于第 4 周期第14族，属于类金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 33,
+      "symbol": "As",
+      "name": "砷",
+      "mass": "74.92159",
+      "x": 15,
+      "y": 4,
+      "period": 4,
+      "group": 15,
+      "groupLabel": "第15族",
+      "cat": "metalloid",
+      "block": "p",
+      "config": "[Ar]4s2 3d10 4p3",
+      "shells": [
+        2,
+        8,
+        18,
+        5
+      ],
+      "shellText": "2,8,18,5",
+      "valence": [
+        "+5",
+        "+3",
+        "-3"
+      ],
+      "state": "固态",
+      "electronegativity": "2.18",
+      "melting": "1090",
+      "meltingC": 816.9,
+      "boiling": "887",
+      "boilingC": 613.9,
+      "density": "5.776",
+      "year": "Ancient",
+      "radioactive": false,
+      "focus": false,
+      "summary": "砷（As），原子序数 33，位于第 4 周期第15族，属于类金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 34,
+      "symbol": "Se",
+      "name": "硒",
+      "mass": "78.97",
+      "x": 16,
+      "y": 4,
+      "period": 4,
+      "group": 16,
+      "groupLabel": "第16族",
+      "cat": "nonmetal",
+      "block": "p",
+      "config": "[Ar]4s2 3d10 4p4",
+      "shells": [
+        2,
+        8,
+        18,
+        6
+      ],
+      "shellText": "2,8,18,6",
+      "valence": [
+        "+6",
+        "+4",
+        "-2"
+      ],
+      "state": "固态",
+      "electronegativity": "2.55",
+      "melting": "493.65",
+      "meltingC": 220.5,
+      "boiling": "958",
+      "boilingC": 684.9,
+      "density": "4.809",
+      "year": "1817",
+      "radioactive": false,
+      "focus": false,
+      "summary": "硒（Se），原子序数 34，位于第 4 周期第16族，属于非金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 35,
+      "symbol": "Br",
+      "name": "溴",
+      "mass": "79.90",
+      "x": 17,
+      "y": 4,
+      "period": 4,
+      "group": 17,
+      "groupLabel": "第17族",
+      "cat": "halogen",
+      "block": "p",
+      "config": "[Ar]4s2 3d10 4p5",
+      "shells": [
+        2,
+        8,
+        18,
+        7
+      ],
+      "shellText": "2,8,18,7",
+      "valence": [
+        "-1",
+        "+1",
+        "+3",
+        "+5",
+        "+7"
+      ],
+      "state": "液态",
+      "electronegativity": "2.96",
+      "melting": "265.95",
+      "meltingC": -7.2,
+      "boiling": "331.95",
+      "boilingC": 58.8,
+      "density": "3.11",
+      "year": "1826",
+      "radioactive": false,
+      "focus": true,
+      "summary": "卤素成员，溴水、溴离子检验与卤素置换是高中重点。",
+      "highSchool": "重点：Br₂ 的氧化性、Cl₂ 置换 Br₂、Br⁻ 与 AgNO₃ 生成淡黄色沉淀；注意 Br₂ 易挥发且有毒。",
+      "compounds": [
+        {
+          "formula": "HBr",
+          "name": "溴化氢"
+        },
+        {
+          "formula": "NaBr",
+          "name": "溴化钠"
+        },
+        {
+          "formula": "Br₂",
+          "name": "溴"
+        }
+      ],
+      "equations": [
+        "H₂ + Br₂ →（加热）2HBr",
+        "Cl₂ + 2NaBr → 2NaCl + Br₂",
+        "Br₂ + 2NaOH → NaBr + NaBrO + H₂O"
+      ],
+      "relations": [
+        "Cl₂",
+        "NaBr",
+        "KI",
+        "AgNO₃"
+      ]
+    },
+    {
+      "z": 36,
+      "symbol": "Kr",
+      "name": "氪",
+      "mass": "83.80",
+      "x": 18,
+      "y": 4,
+      "period": 4,
+      "group": 18,
+      "groupLabel": "第18族",
+      "cat": "noble",
+      "block": "p",
+      "config": "[Ar]4s2 3d10 4p6",
+      "shells": [
+        2,
+        8,
+        18,
+        8
+      ],
+      "shellText": "2,8,18,8",
+      "valence": [
+        "0"
+      ],
+      "state": "气态",
+      "electronegativity": "3",
+      "melting": "115.79",
+      "meltingC": -157.4,
+      "boiling": "119.93",
+      "boilingC": -153.2,
+      "density": "0.003733",
+      "year": "1898",
+      "radioactive": false,
+      "focus": false,
+      "summary": "氪（Kr），原子序数 36，位于第 4 周期第18族，属于稀有气体。稀有气体，化学性质稳定。",
+      "highSchool": "高中只需了解稀有气体稳定、难成键。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 37,
+      "symbol": "Rb",
+      "name": "铷",
+      "mass": "85.468",
+      "x": 1,
+      "y": 5,
+      "period": 5,
+      "group": 1,
+      "groupLabel": "第1族",
+      "cat": "alkali",
+      "block": "s",
+      "config": "[Kr]5s1",
+      "shells": [
+        2,
+        8,
+        18,
+        8,
+        1
+      ],
+      "shellText": "2,8,18,8,1",
+      "valence": [
+        "+1"
+      ],
+      "state": "固态",
+      "electronegativity": "0.82",
+      "melting": "312.46",
+      "meltingC": 39.3,
+      "boiling": "961",
+      "boilingC": 687.9,
+      "density": "1.53",
+      "year": "1861",
+      "radioactive": false,
+      "focus": false,
+      "summary": "铷（Rb），原子序数 37，位于第 5 周期第1族，属于碱金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 38,
+      "symbol": "Sr",
+      "name": "锶",
+      "mass": "87.62",
+      "x": 2,
+      "y": 5,
+      "period": 5,
+      "group": 2,
+      "groupLabel": "第2族",
+      "cat": "alkaline",
+      "block": "s",
+      "config": "[Kr]5s2",
+      "shells": [
+        2,
+        8,
+        18,
+        8,
+        2
+      ],
+      "shellText": "2,8,18,8,2",
+      "valence": [
+        "+2"
+      ],
+      "state": "固态",
+      "electronegativity": "0.95",
+      "melting": "1050",
+      "meltingC": 776.9,
+      "boiling": "1655",
+      "boilingC": 1381.8,
+      "density": "2.64",
+      "year": "1790",
+      "radioactive": false,
+      "focus": false,
+      "summary": "锶（Sr），原子序数 38，位于第 5 周期第2族，属于碱土金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 39,
+      "symbol": "Y",
+      "name": "钇",
+      "mass": "88.90584",
+      "x": 3,
+      "y": 5,
+      "period": 5,
+      "group": 3,
+      "groupLabel": "第3族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Kr]5s2 4d1",
+      "shells": [
+        2,
+        8,
+        18,
+        9,
+        2
+      ],
+      "shellText": "2,8,18,9,2",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.22",
+      "melting": "1795",
+      "meltingC": 1521.8,
+      "boiling": "3618",
+      "boilingC": 3344.8,
+      "density": "4.47",
+      "year": "1794",
+      "radioactive": false,
+      "focus": false,
+      "summary": "钇（Y），原子序数 39，位于第 5 周期第3族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 40,
+      "symbol": "Zr",
+      "name": "锆",
+      "mass": "91.22",
+      "x": 4,
+      "y": 5,
+      "period": 5,
+      "group": 4,
+      "groupLabel": "第4族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Kr]5s2 4d2",
+      "shells": [
+        2,
+        8,
+        18,
+        10,
+        2
+      ],
+      "shellText": "2,8,18,10,2",
+      "valence": [
+        "+4"
+      ],
+      "state": "固态",
+      "electronegativity": "1.33",
+      "melting": "2128",
+      "meltingC": 1854.8,
+      "boiling": "4682",
+      "boilingC": 4408.9,
+      "density": "6.52",
+      "year": "1789",
+      "radioactive": false,
+      "focus": false,
+      "summary": "锆（Zr），原子序数 40，位于第 5 周期第4族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 41,
+      "symbol": "Nb",
+      "name": "铌",
+      "mass": "92.90637",
+      "x": 5,
+      "y": 5,
+      "period": 5,
+      "group": 5,
+      "groupLabel": "第5族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Kr]5s1 4d4",
+      "shells": [
+        2,
+        8,
+        18,
+        12,
+        1
+      ],
+      "shellText": "2,8,18,12,1",
+      "valence": [
+        "+5",
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.6",
+      "melting": "2750",
+      "meltingC": 2476.8,
+      "boiling": "5017",
+      "boilingC": 4743.9,
+      "density": "8.57",
+      "year": "1801",
+      "radioactive": false,
+      "focus": false,
+      "summary": "铌（Nb），原子序数 41，位于第 5 周期第5族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 42,
+      "symbol": "Mo",
+      "name": "钼",
+      "mass": "95.95",
+      "x": 6,
+      "y": 5,
+      "period": 5,
+      "group": 6,
+      "groupLabel": "第6族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Kr]5s1 4d5",
+      "shells": [
+        2,
+        8,
+        18,
+        13,
+        1
+      ],
+      "shellText": "2,8,18,13,1",
+      "valence": [
+        "+6"
+      ],
+      "state": "固态",
+      "electronegativity": "2.16",
+      "melting": "2896",
+      "meltingC": 2622.8,
+      "boiling": "4912",
+      "boilingC": 4638.9,
+      "density": "10.2",
+      "year": "1778",
+      "radioactive": false,
+      "focus": false,
+      "summary": "钼（Mo），原子序数 42，位于第 5 周期第6族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 43,
+      "symbol": "Tc",
+      "name": "锝",
+      "mass": "96.90636",
+      "x": 7,
+      "y": 5,
+      "period": 5,
+      "group": 7,
+      "groupLabel": "第7族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Kr]5s2 4d5",
+      "shells": [
+        2,
+        8,
+        18,
+        13,
+        2
+      ],
+      "shellText": "2,8,18,13,2",
+      "valence": [
+        "+7",
+        "+6",
+        "+4"
+      ],
+      "state": "固态",
+      "electronegativity": "1.9",
+      "melting": "2430",
+      "meltingC": 2156.8,
+      "boiling": "4538",
+      "boilingC": 4264.9,
+      "density": "11",
+      "year": "1937",
+      "radioactive": true,
+      "focus": false,
+      "summary": "锝（Tc），原子序数 43，位于第 5 周期第7族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 44,
+      "symbol": "Ru",
+      "name": "钌",
+      "mass": "101.1",
+      "x": 8,
+      "y": 5,
+      "period": 5,
+      "group": 8,
+      "groupLabel": "第Ⅷ族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Kr]5s1 4d7",
+      "shells": [
+        2,
+        8,
+        18,
+        15,
+        1
+      ],
+      "shellText": "2,8,18,15,1",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "2.2",
+      "melting": "2607",
+      "meltingC": 2333.8,
+      "boiling": "4423",
+      "boilingC": 4149.9,
+      "density": "12.1",
+      "year": "1827",
+      "radioactive": false,
+      "focus": false,
+      "summary": "钌（Ru），原子序数 44，位于第 5 周期第Ⅷ族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 45,
+      "symbol": "Rh",
+      "name": "铑",
+      "mass": "102.9055",
+      "x": 9,
+      "y": 5,
+      "period": 5,
+      "group": 9,
+      "groupLabel": "第Ⅷ族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Kr]5s1 4d8",
+      "shells": [
+        2,
+        8,
+        18,
+        16,
+        1
+      ],
+      "shellText": "2,8,18,16,1",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "2.28",
+      "melting": "2237",
+      "meltingC": 1963.8,
+      "boiling": "3968",
+      "boilingC": 3694.8,
+      "density": "12.4",
+      "year": "1803",
+      "radioactive": false,
+      "focus": false,
+      "summary": "铑（Rh），原子序数 45，位于第 5 周期第Ⅷ族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 46,
+      "symbol": "Pd",
+      "name": "钯",
+      "mass": "106.42",
+      "x": 10,
+      "y": 5,
+      "period": 5,
+      "group": 10,
+      "groupLabel": "第Ⅷ族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Kr]4d10",
+      "shells": [
+        2,
+        8,
+        18,
+        18
+      ],
+      "shellText": "2,8,18,18",
+      "valence": [
+        "+3",
+        "+2"
+      ],
+      "state": "固态",
+      "electronegativity": "2.2",
+      "melting": "1828.05",
+      "meltingC": 1554.9,
+      "boiling": "3236",
+      "boilingC": 2962.8,
+      "density": "12.0",
+      "year": "1803",
+      "radioactive": false,
+      "focus": false,
+      "summary": "钯（Pd），原子序数 46，位于第 5 周期第Ⅷ族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 47,
+      "symbol": "Ag",
+      "name": "银",
+      "mass": "107.868",
+      "x": 11,
+      "y": 5,
+      "period": 5,
+      "group": 11,
+      "groupLabel": "第11族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Kr]5s1 4d10",
+      "shells": [
+        2,
+        8,
+        18,
+        18,
+        1
+      ],
+      "shellText": "2,8,18,18,1",
+      "valence": [
+        "+1"
+      ],
+      "state": "固态",
+      "electronegativity": "1.93",
+      "melting": "1234.93",
+      "meltingC": 961.8,
+      "boiling": "2435",
+      "boilingC": 2161.8,
+      "density": "10.501",
+      "year": "Ancient",
+      "radioactive": false,
+      "focus": true,
+      "summary": "贵金属，Ag⁺ 的沉淀反应与银镜反应是高中常见考点。",
+      "highSchool": "重点：AgNO₃ 与 Cl⁻/Br⁻/I⁻ 的沉淀、AgCl 感光分解、银镜反应；注意 Ag⁺ 有氧化性。",
+      "compounds": [
+        {
+          "formula": "AgNO₃",
+          "name": "硝酸银"
+        },
+        {
+          "formula": "AgCl",
+          "name": "氯化银"
+        },
+        {
+          "formula": "AgBr",
+          "name": "溴化银"
+        },
+        {
+          "formula": "AgI",
+          "name": "碘化银"
+        }
+      ],
+      "equations": [
+        "AgNO₃ + NaCl → AgCl↓ + NaNO₃",
+        "2AgNO₃ →（光照）2Ag + 2NO₂↑ + O₂↑",
+        "2Ag + H₂S + O₂ → Ag₂S + H₂O"
+      ],
+      "relations": [
+        "Cl⁻",
+        "Br⁻",
+        "I⁻",
+        "Cu"
+      ]
+    },
+    {
+      "z": 48,
+      "symbol": "Cd",
+      "name": "镉",
+      "mass": "112.41",
+      "x": 12,
+      "y": 5,
+      "period": 5,
+      "group": 12,
+      "groupLabel": "第12族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Kr]5s2 4d10",
+      "shells": [
+        2,
+        8,
+        18,
+        18,
+        2
+      ],
+      "shellText": "2,8,18,18,2",
+      "valence": [
+        "+2"
+      ],
+      "state": "固态",
+      "electronegativity": "1.69",
+      "melting": "594.22",
+      "meltingC": 321.1,
+      "boiling": "1040",
+      "boilingC": 766.9,
+      "density": "8.69",
+      "year": "1817",
+      "radioactive": false,
+      "focus": false,
+      "summary": "镉（Cd），原子序数 48，位于第 5 周期第12族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 49,
+      "symbol": "In",
+      "name": "铟",
+      "mass": "114.818",
+      "x": 13,
+      "y": 5,
+      "period": 5,
+      "group": 13,
+      "groupLabel": "第13族",
+      "cat": "post",
+      "block": "p",
+      "config": "[Kr]5s2 4d10 5p1",
+      "shells": [
+        2,
+        8,
+        18,
+        18,
+        3
+      ],
+      "shellText": "2,8,18,18,3",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.78",
+      "melting": "429.75",
+      "meltingC": 156.6,
+      "boiling": "2345",
+      "boilingC": 2071.8,
+      "density": "7.31",
+      "year": "1863",
+      "radioactive": false,
+      "focus": false,
+      "summary": "铟（In），原子序数 49，位于第 5 周期第13族，属于其他金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 50,
+      "symbol": "Sn",
+      "name": "锡",
+      "mass": "118.71",
+      "x": 14,
+      "y": 5,
+      "period": 5,
+      "group": 14,
+      "groupLabel": "第14族",
+      "cat": "post",
+      "block": "p",
+      "config": "[Kr]5s2 4d10 5p2",
+      "shells": [
+        2,
+        8,
+        18,
+        18,
+        4
+      ],
+      "shellText": "2,8,18,18,4",
+      "valence": [
+        "+4",
+        "+2"
+      ],
+      "state": "固态",
+      "electronegativity": "1.96",
+      "melting": "505.08",
+      "meltingC": 231.9,
+      "boiling": "2875",
+      "boilingC": 2601.8,
+      "density": "7.287",
+      "year": "Ancient",
+      "radioactive": false,
+      "focus": false,
+      "summary": "锡（Sn），原子序数 50，位于第 5 周期第14族，属于其他金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 51,
+      "symbol": "Sb",
+      "name": "锑",
+      "mass": "121.760",
+      "x": 15,
+      "y": 5,
+      "period": 5,
+      "group": 15,
+      "groupLabel": "第15族",
+      "cat": "metalloid",
+      "block": "p",
+      "config": "[Kr]5s2 4d10 5p3",
+      "shells": [
+        2,
+        8,
+        18,
+        18,
+        5
+      ],
+      "shellText": "2,8,18,18,5",
+      "valence": [
+        "+5",
+        "+3",
+        "-3"
+      ],
+      "state": "固态",
+      "electronegativity": "2.05",
+      "melting": "903.78",
+      "meltingC": 630.6,
+      "boiling": "1860",
+      "boilingC": 1586.8,
+      "density": "6.685",
+      "year": "Ancient",
+      "radioactive": false,
+      "focus": false,
+      "summary": "锑（Sb），原子序数 51，位于第 5 周期第15族，属于类金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 52,
+      "symbol": "Te",
+      "name": "碲",
+      "mass": "127.6",
+      "x": 16,
+      "y": 5,
+      "period": 5,
+      "group": 16,
+      "groupLabel": "第16族",
+      "cat": "metalloid",
+      "block": "p",
+      "config": "[Kr]5s2 4d10 5p4",
+      "shells": [
+        2,
+        8,
+        18,
+        18,
+        6
+      ],
+      "shellText": "2,8,18,18,6",
+      "valence": [
+        "+6",
+        "+4",
+        "-2"
+      ],
+      "state": "固态",
+      "electronegativity": "2.1",
+      "melting": "722.66",
+      "meltingC": 449.5,
+      "boiling": "1261",
+      "boilingC": 987.9,
+      "density": "6.232",
+      "year": "1782",
+      "radioactive": false,
+      "focus": false,
+      "summary": "碲（Te），原子序数 52，位于第 5 周期第16族，属于类金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 53,
+      "symbol": "I",
+      "name": "碘",
+      "mass": "126.9045",
+      "x": 17,
+      "y": 5,
+      "period": 5,
+      "group": 17,
+      "groupLabel": "第17族",
+      "cat": "halogen",
+      "block": "p",
+      "config": "[Kr]5s2 4d10 5p5",
+      "shells": [
+        2,
+        8,
+        18,
+        18,
+        7
+      ],
+      "shellText": "2,8,18,18,7",
+      "valence": [
+        "-1",
+        "+1",
+        "+3",
+        "+5",
+        "+7"
+      ],
+      "state": "固态",
+      "electronegativity": "2.66",
+      "melting": "386.85",
+      "meltingC": 113.7,
+      "boiling": "457.55",
+      "boilingC": 184.4,
+      "density": "4.93",
+      "year": "1811",
+      "radioactive": false,
+      "focus": true,
+      "summary": "卤素成员，碘遇淀粉变蓝、碘离子检验与卤素置换是高中重点。",
+      "highSchool": "重点：I₂ 的氧化性较弱、Cl₂ 置换 I₂、I₂ 与淀粉变蓝、AgI 为黄色沉淀；注意 I₂ 易升华。",
+      "compounds": [
+        {
+          "formula": "KI",
+          "name": "碘化钾"
+        },
+        {
+          "formula": "I₂",
+          "name": "碘"
+        },
+        {
+          "formula": "HI",
+          "name": "碘化氢"
+        },
+        {
+          "formula": "AgI",
+          "name": "碘化银"
+        }
+      ],
+      "equations": [
+        "Cl₂ + 2KI → 2KCl + I₂",
+        "I₂ + 2NaOH → NaI + NaIO + H₂O",
+        "H₂ + I₂ ⇌（加热）2HI"
+      ],
+      "relations": [
+        "Cl₂",
+        "KI",
+        "淀粉",
+        "AgNO₃"
+      ]
+    },
+    {
+      "z": 54,
+      "symbol": "Xe",
+      "name": "氙",
+      "mass": "131.29",
+      "x": 18,
+      "y": 5,
+      "period": 5,
+      "group": 18,
+      "groupLabel": "第18族",
+      "cat": "noble",
+      "block": "p",
+      "config": "[Kr]5s2 4d10 5p6",
+      "shells": [
+        2,
+        8,
+        18,
+        18,
+        8
+      ],
+      "shellText": "2,8,18,18,8",
+      "valence": [
+        "0"
+      ],
+      "state": "气态",
+      "electronegativity": "2.6",
+      "melting": "161.36",
+      "meltingC": -111.8,
+      "boiling": "165.03",
+      "boilingC": -108.1,
+      "density": "0.005887",
+      "year": "1898",
+      "radioactive": false,
+      "focus": false,
+      "summary": "氙（Xe），原子序数 54，位于第 5 周期第18族，属于稀有气体。稀有气体，化学性质稳定。",
+      "highSchool": "高中只需了解稀有气体稳定、难成键。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 55,
+      "symbol": "Cs",
+      "name": "铯",
+      "mass": "132.9054520",
+      "x": 1,
+      "y": 6,
+      "period": 6,
+      "group": 1,
+      "groupLabel": "第1族",
+      "cat": "alkali",
+      "block": "s",
+      "config": "[Xe]6s1",
+      "shells": [
+        2,
+        8,
+        18,
+        18,
+        8,
+        1
+      ],
+      "shellText": "2,8,18,18,8,1",
+      "valence": [
+        "+1"
+      ],
+      "state": "固态",
+      "electronegativity": "0.79",
+      "melting": "301.59",
+      "meltingC": 28.4,
+      "boiling": "944",
+      "boilingC": 670.9,
+      "density": "1.93",
+      "year": "1860",
+      "radioactive": false,
+      "focus": false,
+      "summary": "铯（Cs），原子序数 55，位于第 6 周期第1族，属于碱金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 56,
+      "symbol": "Ba",
+      "name": "钡",
+      "mass": "137.33",
+      "x": 2,
+      "y": 6,
+      "period": 6,
+      "group": 2,
+      "groupLabel": "第2族",
+      "cat": "alkaline",
+      "block": "s",
+      "config": "[Xe]6s2",
+      "shells": [
+        2,
+        8,
+        18,
+        18,
+        8,
+        2
+      ],
+      "shellText": "2,8,18,18,8,2",
+      "valence": [
+        "+2"
+      ],
+      "state": "固态",
+      "electronegativity": "0.89",
+      "melting": "1000",
+      "meltingC": 726.9,
+      "boiling": "2170",
+      "boilingC": 1896.8,
+      "density": "3.62",
+      "year": "1808",
+      "radioactive": false,
+      "focus": true,
+      "summary": "碱土金属，BaSO₄ 的难溶性与 SO₄²⁻ 检验是高中重点。",
+      "highSchool": "重点：Ba²⁺ 与 SO₄²⁻ 生成不溶于酸的 BaSO₄、Ba(OH)₂ 与 CO₂、Ba 与水反应；注意 Ba²⁺ 有毒。",
+      "compounds": [
+        {
+          "formula": "BaO",
+          "name": "氧化钡"
+        },
+        {
+          "formula": "Ba(OH)₂",
+          "name": "氢氧化钡"
+        },
+        {
+          "formula": "BaSO₄",
+          "name": "硫酸钡"
+        },
+        {
+          "formula": "BaCl₂",
+          "name": "氯化钡"
+        }
+      ],
+      "equations": [
+        "Ba + 2H₂O → Ba(OH)₂ + H₂↑",
+        "BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl",
+        "Ba(OH)₂ + H₂SO₄ → BaSO₄↓ + 2H₂O"
+      ],
+      "relations": [
+        "SO₄²⁻",
+        "CO₂",
+        "H₂O",
+        "Ca"
+      ]
+    },
+    {
+      "z": 57,
+      "symbol": "La",
+      "name": "镧",
+      "mass": "138.9055",
+      "x": 3,
+      "y": 6,
+      "period": 6,
+      "group": 3,
+      "groupLabel": "第3族",
+      "cat": "lanthanide",
+      "block": "d",
+      "config": "[Xe]6s2 5d1",
+      "shells": [
+        2,
+        8,
+        18,
+        18,
+        9,
+        2
+      ],
+      "shellText": "2,8,18,18,9,2",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.1",
+      "melting": "1191",
+      "meltingC": 917.9,
+      "boiling": "3737",
+      "boilingC": 3463.8,
+      "density": "6.15",
+      "year": "1839",
+      "radioactive": false,
+      "focus": false,
+      "summary": "镧（La），原子序数 57，位于第 6 周期第3族，属于镧系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 58,
+      "symbol": "Ce",
+      "name": "铈",
+      "mass": "140.116",
+      "x": 4,
+      "y": 9,
+      "period": 6,
+      "group": 3,
+      "groupLabel": "镧系",
+      "cat": "lanthanide",
+      "block": "f",
+      "config": "[Xe]6s2 4f1 5d1",
+      "shells": [
+        2,
+        8,
+        18,
+        19,
+        9,
+        2
+      ],
+      "shellText": "2,8,18,19,9,2",
+      "valence": [
+        "+4",
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.12",
+      "melting": "1071",
+      "meltingC": 797.9,
+      "boiling": "3697",
+      "boilingC": 3423.8,
+      "density": "6.770",
+      "year": "1803",
+      "radioactive": false,
+      "focus": false,
+      "summary": "铈（Ce），原子序数 58，位于第 6 周期镧系，属于镧系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 59,
+      "symbol": "Pr",
+      "name": "镨",
+      "mass": "140.90766",
+      "x": 5,
+      "y": 9,
+      "period": 6,
+      "group": 3,
+      "groupLabel": "镧系",
+      "cat": "lanthanide",
+      "block": "f",
+      "config": "[Xe]6s2 4f3",
+      "shells": [
+        2,
+        8,
+        18,
+        21,
+        8,
+        2
+      ],
+      "shellText": "2,8,18,21,8,2",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.13",
+      "melting": "1204",
+      "meltingC": 930.9,
+      "boiling": "3793",
+      "boilingC": 3519.8,
+      "density": "6.77",
+      "year": "1885",
+      "radioactive": false,
+      "focus": false,
+      "summary": "镨（Pr），原子序数 59，位于第 6 周期镧系，属于镧系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 60,
+      "symbol": "Nd",
+      "name": "钕",
+      "mass": "144.24",
+      "x": 6,
+      "y": 9,
+      "period": 6,
+      "group": 3,
+      "groupLabel": "镧系",
+      "cat": "lanthanide",
+      "block": "f",
+      "config": "[Xe]6s2 4f4",
+      "shells": [
+        2,
+        8,
+        18,
+        22,
+        8,
+        2
+      ],
+      "shellText": "2,8,18,22,8,2",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.14",
+      "melting": "1294",
+      "meltingC": 1020.9,
+      "boiling": "3347",
+      "boilingC": 3073.8,
+      "density": "7.01",
+      "year": "1885",
+      "radioactive": false,
+      "focus": false,
+      "summary": "钕（Nd），原子序数 60，位于第 6 周期镧系，属于镧系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 61,
+      "symbol": "Pm",
+      "name": "钷",
+      "mass": "144.91276",
+      "x": 7,
+      "y": 9,
+      "period": 6,
+      "group": 3,
+      "groupLabel": "镧系",
+      "cat": "lanthanide",
+      "block": "f",
+      "config": "[Xe]6s2 4f5",
+      "shells": [
+        2,
+        8,
+        18,
+        23,
+        8,
+        2
+      ],
+      "shellText": "2,8,18,23,8,2",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "",
+      "melting": "1315",
+      "meltingC": 1041.8,
+      "boiling": "3273",
+      "boilingC": 2999.8,
+      "density": "7.26",
+      "year": "1945",
+      "radioactive": true,
+      "focus": false,
+      "summary": "钷（Pm），原子序数 61，位于第 6 周期镧系，属于镧系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 62,
+      "symbol": "Sm",
+      "name": "钐",
+      "mass": "150.4",
+      "x": 8,
+      "y": 9,
+      "period": 6,
+      "group": 3,
+      "groupLabel": "镧系",
+      "cat": "lanthanide",
+      "block": "f",
+      "config": "[Xe]6s2 4f6",
+      "shells": [
+        2,
+        8,
+        18,
+        24,
+        8,
+        2
+      ],
+      "shellText": "2,8,18,24,8,2",
+      "valence": [
+        "+3",
+        "+2"
+      ],
+      "state": "固态",
+      "electronegativity": "1.17",
+      "melting": "1347",
+      "meltingC": 1073.8,
+      "boiling": "2067",
+      "boilingC": 1793.8,
+      "density": "7.52",
+      "year": "1879",
+      "radioactive": false,
+      "focus": false,
+      "summary": "钐（Sm），原子序数 62，位于第 6 周期镧系，属于镧系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 63,
+      "symbol": "Eu",
+      "name": "铕",
+      "mass": "151.964",
+      "x": 9,
+      "y": 9,
+      "period": 6,
+      "group": 3,
+      "groupLabel": "镧系",
+      "cat": "lanthanide",
+      "block": "f",
+      "config": "[Xe]6s2 4f7",
+      "shells": [
+        2,
+        8,
+        18,
+        25,
+        8,
+        2
+      ],
+      "shellText": "2,8,18,25,8,2",
+      "valence": [
+        "+3",
+        "+2"
+      ],
+      "state": "固态",
+      "electronegativity": "",
+      "melting": "1095",
+      "meltingC": 821.9,
+      "boiling": "1802",
+      "boilingC": 1528.8,
+      "density": "5.24",
+      "year": "1901",
+      "radioactive": false,
+      "focus": false,
+      "summary": "铕（Eu），原子序数 63，位于第 6 周期镧系，属于镧系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 64,
+      "symbol": "Gd",
+      "name": "钆",
+      "mass": "157.25",
+      "x": 10,
+      "y": 9,
+      "period": 6,
+      "group": 3,
+      "groupLabel": "镧系",
+      "cat": "lanthanide",
+      "block": "f",
+      "config": "[Xe]6s2 4f7 5d1",
+      "shells": [
+        2,
+        8,
+        18,
+        25,
+        9,
+        2
+      ],
+      "shellText": "2,8,18,25,9,2",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.2",
+      "melting": "1586",
+      "meltingC": 1312.8,
+      "boiling": "3546",
+      "boilingC": 3272.8,
+      "density": "7.90",
+      "year": "1880",
+      "radioactive": false,
+      "focus": false,
+      "summary": "钆（Gd），原子序数 64，位于第 6 周期镧系，属于镧系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 65,
+      "symbol": "Tb",
+      "name": "铽",
+      "mass": "158.92535",
+      "x": 11,
+      "y": 9,
+      "period": 6,
+      "group": 3,
+      "groupLabel": "镧系",
+      "cat": "lanthanide",
+      "block": "f",
+      "config": "[Xe]6s2 4f9",
+      "shells": [
+        2,
+        8,
+        18,
+        27,
+        8,
+        2
+      ],
+      "shellText": "2,8,18,27,8,2",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "",
+      "melting": "1629",
+      "meltingC": 1355.8,
+      "boiling": "3503",
+      "boilingC": 3229.8,
+      "density": "8.23",
+      "year": "1843",
+      "radioactive": false,
+      "focus": false,
+      "summary": "铽（Tb），原子序数 65，位于第 6 周期镧系，属于镧系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 66,
+      "symbol": "Dy",
+      "name": "镝",
+      "mass": "162.500",
+      "x": 12,
+      "y": 9,
+      "period": 6,
+      "group": 3,
+      "groupLabel": "镧系",
+      "cat": "lanthanide",
+      "block": "f",
+      "config": "[Xe]6s2 4f10",
+      "shells": [
+        2,
+        8,
+        18,
+        28,
+        8,
+        2
+      ],
+      "shellText": "2,8,18,28,8,2",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.22",
+      "melting": "1685",
+      "meltingC": 1411.8,
+      "boiling": "2840",
+      "boilingC": 2566.8,
+      "density": "8.55",
+      "year": "1886",
+      "radioactive": false,
+      "focus": false,
+      "summary": "镝（Dy），原子序数 66，位于第 6 周期镧系，属于镧系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 67,
+      "symbol": "Ho",
+      "name": "钬",
+      "mass": "164.93033",
+      "x": 13,
+      "y": 9,
+      "period": 6,
+      "group": 3,
+      "groupLabel": "镧系",
+      "cat": "lanthanide",
+      "block": "f",
+      "config": "[Xe]6s2 4f11",
+      "shells": [
+        2,
+        8,
+        18,
+        29,
+        8,
+        2
+      ],
+      "shellText": "2,8,18,29,8,2",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.23",
+      "melting": "1747",
+      "meltingC": 1473.8,
+      "boiling": "2973",
+      "boilingC": 2699.8,
+      "density": "8.80",
+      "year": "1878",
+      "radioactive": false,
+      "focus": false,
+      "summary": "钬（Ho），原子序数 67，位于第 6 周期镧系，属于镧系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 68,
+      "symbol": "Er",
+      "name": "铒",
+      "mass": "167.26",
+      "x": 14,
+      "y": 9,
+      "period": 6,
+      "group": 3,
+      "groupLabel": "镧系",
+      "cat": "lanthanide",
+      "block": "f",
+      "config": "[Xe]6s2 4f12",
+      "shells": [
+        2,
+        8,
+        18,
+        30,
+        8,
+        2
+      ],
+      "shellText": "2,8,18,30,8,2",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.24",
+      "melting": "1802",
+      "meltingC": 1528.8,
+      "boiling": "3141",
+      "boilingC": 2867.8,
+      "density": "9.07",
+      "year": "1843",
+      "radioactive": false,
+      "focus": false,
+      "summary": "铒（Er），原子序数 68，位于第 6 周期镧系，属于镧系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 69,
+      "symbol": "Tm",
+      "name": "铥",
+      "mass": "168.93422",
+      "x": 15,
+      "y": 9,
+      "period": 6,
+      "group": 3,
+      "groupLabel": "镧系",
+      "cat": "lanthanide",
+      "block": "f",
+      "config": "[Xe]6s2 4f13",
+      "shells": [
+        2,
+        8,
+        18,
+        31,
+        8,
+        2
+      ],
+      "shellText": "2,8,18,31,8,2",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.25",
+      "melting": "1818",
+      "meltingC": 1544.8,
+      "boiling": "2223",
+      "boilingC": 1949.8,
+      "density": "9.32",
+      "year": "1879",
+      "radioactive": false,
+      "focus": false,
+      "summary": "铥（Tm），原子序数 69，位于第 6 周期镧系，属于镧系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 70,
+      "symbol": "Yb",
+      "name": "镱",
+      "mass": "173.05",
+      "x": 16,
+      "y": 9,
+      "period": 6,
+      "group": 3,
+      "groupLabel": "镧系",
+      "cat": "lanthanide",
+      "block": "f",
+      "config": "[Xe]6s2 4f14",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        8,
+        2
+      ],
+      "shellText": "2,8,18,32,8,2",
+      "valence": [
+        "+3",
+        "+2"
+      ],
+      "state": "固态",
+      "electronegativity": "",
+      "melting": "1092",
+      "meltingC": 818.9,
+      "boiling": "1469",
+      "boilingC": 1195.8,
+      "density": "6.90",
+      "year": "1878",
+      "radioactive": false,
+      "focus": false,
+      "summary": "镱（Yb），原子序数 70，位于第 6 周期镧系，属于镧系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 71,
+      "symbol": "Lu",
+      "name": "镥",
+      "mass": "174.9667",
+      "x": 17,
+      "y": 9,
+      "period": 6,
+      "group": 3,
+      "groupLabel": "镧系",
+      "cat": "lanthanide",
+      "block": "f",
+      "config": "[Xe]6s2 4f14 5d1",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        9,
+        2
+      ],
+      "shellText": "2,8,18,32,9,2",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.27",
+      "melting": "1936",
+      "meltingC": 1662.8,
+      "boiling": "3675",
+      "boilingC": 3401.8,
+      "density": "9.84",
+      "year": "1907",
+      "radioactive": false,
+      "focus": false,
+      "summary": "镥（Lu），原子序数 71，位于第 6 周期镧系，属于镧系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 72,
+      "symbol": "Hf",
+      "name": "铪",
+      "mass": "178.49",
+      "x": 4,
+      "y": 6,
+      "period": 6,
+      "group": 4,
+      "groupLabel": "第4族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Xe]6s2 4f14 5d2",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        10,
+        2
+      ],
+      "shellText": "2,8,18,32,10,2",
+      "valence": [
+        "+4"
+      ],
+      "state": "固态",
+      "electronegativity": "1.3",
+      "melting": "2506",
+      "meltingC": 2232.8,
+      "boiling": "4876",
+      "boilingC": 4602.9,
+      "density": "13.3",
+      "year": "1923",
+      "radioactive": false,
+      "focus": false,
+      "summary": "铪（Hf），原子序数 72，位于第 6 周期第4族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 73,
+      "symbol": "Ta",
+      "name": "钽",
+      "mass": "180.9479",
+      "x": 5,
+      "y": 6,
+      "period": 6,
+      "group": 5,
+      "groupLabel": "第5族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Xe]6s2 4f14 5d3",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        11,
+        2
+      ],
+      "shellText": "2,8,18,32,11,2",
+      "valence": [
+        "+5"
+      ],
+      "state": "固态",
+      "electronegativity": "1.5",
+      "melting": "3290",
+      "meltingC": 3016.8,
+      "boiling": "5731",
+      "boilingC": 5457.9,
+      "density": "16.4",
+      "year": "1802",
+      "radioactive": false,
+      "focus": false,
+      "summary": "钽（Ta），原子序数 73，位于第 6 周期第5族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 74,
+      "symbol": "W",
+      "name": "钨",
+      "mass": "183.84",
+      "x": 6,
+      "y": 6,
+      "period": 6,
+      "group": 6,
+      "groupLabel": "第6族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Xe]6s2 4f14 5d4",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        12,
+        2
+      ],
+      "shellText": "2,8,18,32,12,2",
+      "valence": [
+        "+6"
+      ],
+      "state": "固态",
+      "electronegativity": "2.36",
+      "melting": "3695",
+      "meltingC": 3421.8,
+      "boiling": "5828",
+      "boilingC": 5554.9,
+      "density": "19.3",
+      "year": "1783",
+      "radioactive": false,
+      "focus": false,
+      "summary": "钨（W），原子序数 74，位于第 6 周期第6族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 75,
+      "symbol": "Re",
+      "name": "铼",
+      "mass": "186.207",
+      "x": 7,
+      "y": 6,
+      "period": 6,
+      "group": 7,
+      "groupLabel": "第7族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Xe]6s2 4f14 5d5",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        13,
+        2
+      ],
+      "shellText": "2,8,18,32,13,2",
+      "valence": [
+        "+7",
+        "+6",
+        "+4"
+      ],
+      "state": "固态",
+      "electronegativity": "1.9",
+      "melting": "3459",
+      "meltingC": 3185.8,
+      "boiling": "5869",
+      "boilingC": 5595.9,
+      "density": "20.8",
+      "year": "1925",
+      "radioactive": false,
+      "focus": false,
+      "summary": "铼（Re），原子序数 75，位于第 6 周期第7族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 76,
+      "symbol": "Os",
+      "name": "锇",
+      "mass": "190.2",
+      "x": 8,
+      "y": 6,
+      "period": 6,
+      "group": 8,
+      "groupLabel": "第Ⅷ族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Xe]6s2 4f14 5d6",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        14,
+        2
+      ],
+      "shellText": "2,8,18,32,14,2",
+      "valence": [
+        "+4",
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "2.2",
+      "melting": "3306",
+      "meltingC": 3032.8,
+      "boiling": "5285",
+      "boilingC": 5011.9,
+      "density": "22.57",
+      "year": "1803",
+      "radioactive": false,
+      "focus": false,
+      "summary": "锇（Os），原子序数 76，位于第 6 周期第Ⅷ族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 77,
+      "symbol": "Ir",
+      "name": "铱",
+      "mass": "192.22",
+      "x": 9,
+      "y": 6,
+      "period": 6,
+      "group": 9,
+      "groupLabel": "第Ⅷ族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Xe]6s2 4f14 5d7",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        15,
+        2
+      ],
+      "shellText": "2,8,18,32,15,2",
+      "valence": [
+        "+4",
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "2.2",
+      "melting": "2719",
+      "meltingC": 2445.8,
+      "boiling": "4701",
+      "boilingC": 4427.9,
+      "density": "22.42",
+      "year": "1803",
+      "radioactive": false,
+      "focus": false,
+      "summary": "铱（Ir），原子序数 77，位于第 6 周期第Ⅷ族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 78,
+      "symbol": "Pt",
+      "name": "铂",
+      "mass": "195.08",
+      "x": 10,
+      "y": 6,
+      "period": 6,
+      "group": 10,
+      "groupLabel": "第Ⅷ族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Xe]6s1 4f14 5d9",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        17,
+        1
+      ],
+      "shellText": "2,8,18,32,17,1",
+      "valence": [
+        "+2",
+        "+4"
+      ],
+      "state": "固态",
+      "electronegativity": "2.28",
+      "melting": "2041.55",
+      "meltingC": 1768.4,
+      "boiling": "4098",
+      "boilingC": 3824.8,
+      "density": "21.46",
+      "year": "1735",
+      "radioactive": false,
+      "focus": true,
+      "summary": "铂系贵金属，常用作催化剂，化学性质稳定。",
+      "highSchool": "了解 Pt 的催化作用（如氨氧化制 NO）；不要求复杂配合物。",
+      "compounds": [
+        {
+          "formula": "PtCl₄",
+          "name": "四氯化铂"
+        }
+      ],
+      "equations": [
+        "4NH₃ + 5O₂ →（Pt、加热）4NO + 6H₂O"
+      ],
+      "relations": [
+        "NH₃",
+        "O₂",
+        "NO"
+      ]
+    },
+    {
+      "z": 79,
+      "symbol": "Au",
+      "name": "金",
+      "mass": "196.96657",
+      "x": 11,
+      "y": 6,
+      "period": 6,
+      "group": 11,
+      "groupLabel": "第11族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Xe]6s1 4f14 5d10",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        18,
+        1
+      ],
+      "shellText": "2,8,18,32,18,1",
+      "valence": [
+        "+1",
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "2.54",
+      "melting": "1337.33",
+      "meltingC": 1064.2,
+      "boiling": "3129",
+      "boilingC": 2855.8,
+      "density": "19.282",
+      "year": "Ancient",
+      "radioactive": false,
+      "focus": true,
+      "summary": "化学性质极稳定的贵金属，只溶于王水，常用于电子与首饰。",
+      "highSchool": "了解 Au 的稳定性与王水溶解；高中不展开配合物细节。",
+      "compounds": [
+        {
+          "formula": "AuCl₃",
+          "name": "三氯化金"
+        },
+        {
+          "formula": "H[AuCl₄]",
+          "name": "氯金酸"
+        }
+      ],
+      "equations": [
+        "Au + HNO₃ + 4HCl → H[AuCl₄] + NO↑ + 2H₂O"
+      ],
+      "relations": [
+        "HCl",
+        "HNO₃",
+        "Ag",
+        "Cu"
+      ]
+    },
+    {
+      "z": 80,
+      "symbol": "Hg",
+      "name": "汞",
+      "mass": "200.59",
+      "x": 12,
+      "y": 6,
+      "period": 6,
+      "group": 12,
+      "groupLabel": "第12族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Xe]6s2 4f14 5d10",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        18,
+        2
+      ],
+      "shellText": "2,8,18,32,18,2",
+      "valence": [
+        "+1",
+        "+2"
+      ],
+      "state": "液态",
+      "electronegativity": "2",
+      "melting": "234.32",
+      "meltingC": -38.8,
+      "boiling": "629.88",
+      "boilingC": 356.7,
+      "density": "13.5336",
+      "year": "Ancient",
+      "radioactive": false,
+      "focus": true,
+      "summary": "常温唯一液态金属，汞蒸气有毒，HgS 难溶。",
+      "highSchool": "重点：Hg 与硫生成 HgS、HgO 受热分解；注意汞蒸气毒性，实验需通风。",
+      "compounds": [
+        {
+          "formula": "HgO",
+          "name": "氧化汞"
+        },
+        {
+          "formula": "HgS",
+          "name": "硫化汞"
+        },
+        {
+          "formula": "HgCl₂",
+          "name": "氯化汞"
+        }
+      ],
+      "equations": [
+        "2Hg + O₂ →（加热）2HgO",
+        "Hg + S → HgS",
+        "2HgO →（加热）2Hg + O₂↑"
+      ],
+      "relations": [
+        "S",
+        "O₂",
+        "Cl₂"
+      ]
+    },
+    {
+      "z": 81,
+      "symbol": "Tl",
+      "name": "铊",
+      "mass": "204.383",
+      "x": 13,
+      "y": 6,
+      "period": 6,
+      "group": 13,
+      "groupLabel": "第13族",
+      "cat": "post",
+      "block": "p",
+      "config": "[Xe]6s2 4f14 5d10 6p1",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        18,
+        3
+      ],
+      "shellText": "2,8,18,32,18,3",
+      "valence": [
+        "+3",
+        "+1"
+      ],
+      "state": "固态",
+      "electronegativity": "1.62",
+      "melting": "577",
+      "meltingC": 303.9,
+      "boiling": "1746",
+      "boilingC": 1472.8,
+      "density": "11.8",
+      "year": "1861",
+      "radioactive": false,
+      "focus": false,
+      "summary": "铊（Tl），原子序数 81，位于第 6 周期第13族，属于其他金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 82,
+      "symbol": "Pb",
+      "name": "铅",
+      "mass": "207",
+      "x": 14,
+      "y": 6,
+      "period": 6,
+      "group": 14,
+      "groupLabel": "第14族",
+      "cat": "post",
+      "block": "p",
+      "config": "[Xe]6s2 4f14 5d10 6p2",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        18,
+        4
+      ],
+      "shellText": "2,8,18,32,18,4",
+      "valence": [
+        "+2",
+        "+4"
+      ],
+      "state": "固态",
+      "electronegativity": "2.33",
+      "melting": "600.61",
+      "meltingC": 327.5,
+      "boiling": "2022",
+      "boilingC": 1748.8,
+      "density": "11.342",
+      "year": "Ancient",
+      "radioactive": false,
+      "focus": true,
+      "summary": "重金属，铅蓄电池与 Pb²⁺ 沉淀反应是高中常见素材。",
+      "highSchool": "重点：Pb 与氧气、Pb(NO₃)₂ 与 KI 生成黄色 PbI₂、PbO 的两性；注意铅及化合物有毒。",
+      "compounds": [
+        {
+          "formula": "PbO",
+          "name": "氧化铅"
+        },
+        {
+          "formula": "PbO₂",
+          "name": "二氧化铅"
+        },
+        {
+          "formula": "Pb(NO₃)₂",
+          "name": "硝酸铅"
+        },
+        {
+          "formula": "PbI₂",
+          "name": "碘化铅"
+        }
+      ],
+      "equations": [
+        "2Pb + O₂ →（加热）2PbO",
+        "Pb(NO₃)₂ + 2KI → PbI₂↓ + 2KNO₃",
+        "PbO + 2HNO₃ → Pb(NO₃)₂ + H₂O"
+      ],
+      "relations": [
+        "O₂",
+        "KI",
+        "HNO₃",
+        "H₂SO₄"
+      ]
+    },
+    {
+      "z": 83,
+      "symbol": "Bi",
+      "name": "铋",
+      "mass": "208.98040",
+      "x": 15,
+      "y": 6,
+      "period": 6,
+      "group": 15,
+      "groupLabel": "第15族",
+      "cat": "post",
+      "block": "p",
+      "config": "[Xe]6s2 4f14 5d10 6p3",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        18,
+        5
+      ],
+      "shellText": "2,8,18,32,18,5",
+      "valence": [
+        "+5",
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "2.02",
+      "melting": "544.55",
+      "meltingC": 271.4,
+      "boiling": "1837",
+      "boilingC": 1563.8,
+      "density": "9.807",
+      "year": "1753",
+      "radioactive": false,
+      "focus": false,
+      "summary": "铋（Bi），原子序数 83，位于第 6 周期第15族，属于其他金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 84,
+      "symbol": "Po",
+      "name": "钋",
+      "mass": "208.98243",
+      "x": 16,
+      "y": 6,
+      "period": 6,
+      "group": 16,
+      "groupLabel": "第16族",
+      "cat": "metalloid",
+      "block": "p",
+      "config": "[Xe]6s2 4f14 5d10 6p4",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        18,
+        6
+      ],
+      "shellText": "2,8,18,32,18,6",
+      "valence": [
+        "+4",
+        "+2"
+      ],
+      "state": "固态",
+      "electronegativity": "2",
+      "melting": "527",
+      "meltingC": 253.9,
+      "boiling": "1235",
+      "boilingC": 961.9,
+      "density": "9.32",
+      "year": "1898",
+      "radioactive": true,
+      "focus": false,
+      "summary": "钋（Po），原子序数 84，位于第 6 周期第16族，属于类金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 85,
+      "symbol": "At",
+      "name": "砹",
+      "mass": "209.98715",
+      "x": 17,
+      "y": 6,
+      "period": 6,
+      "group": 17,
+      "groupLabel": "第17族",
+      "cat": "halogen",
+      "block": "p",
+      "config": "[Xe]6s2 4f14 5d10 6p5",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        18,
+        7
+      ],
+      "shellText": "2,8,18,32,18,7",
+      "valence": [
+        "7",
+        "5",
+        "3",
+        "1",
+        "-1"
+      ],
+      "state": "固态",
+      "electronegativity": "2.2",
+      "melting": "575",
+      "meltingC": 301.9,
+      "boiling": "",
+      "boilingC": null,
+      "density": "7",
+      "year": "1940",
+      "radioactive": true,
+      "focus": false,
+      "summary": "砹（At），原子序数 85，位于第 6 周期第17族，属于卤素。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 86,
+      "symbol": "Rn",
+      "name": "氡",
+      "mass": "222.01758",
+      "x": 18,
+      "y": 6,
+      "period": 6,
+      "group": 18,
+      "groupLabel": "第18族",
+      "cat": "noble",
+      "block": "p",
+      "config": "[Xe]6s2 4f14 5d10 6p6",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        18,
+        8
+      ],
+      "shellText": "2,8,18,32,18,8",
+      "valence": [
+        "0"
+      ],
+      "state": "气态",
+      "electronegativity": "",
+      "melting": "202",
+      "meltingC": -71.1,
+      "boiling": "211.45",
+      "boilingC": -61.7,
+      "density": "0.00973",
+      "year": "1900",
+      "radioactive": true,
+      "focus": false,
+      "summary": "氡（Rn），原子序数 86，位于第 6 周期第18族，属于稀有气体。稀有气体，化学性质稳定。",
+      "highSchool": "高中只需了解稀有气体稳定、难成键。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 87,
+      "symbol": "Fr",
+      "name": "钫",
+      "mass": "223.01973",
+      "x": 1,
+      "y": 7,
+      "period": 7,
+      "group": 1,
+      "groupLabel": "第1族",
+      "cat": "alkali",
+      "block": "s",
+      "config": "[Rn]7s1",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        18,
+        8,
+        1
+      ],
+      "shellText": "2,8,18,32,18,8,1",
+      "valence": [
+        "+1"
+      ],
+      "state": "固态",
+      "electronegativity": "0.7",
+      "melting": "300",
+      "meltingC": 26.9,
+      "boiling": "",
+      "boilingC": null,
+      "density": "",
+      "year": "1939",
+      "radioactive": true,
+      "focus": false,
+      "summary": "钫（Fr），原子序数 87，位于第 7 周期第1族，属于碱金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 88,
+      "symbol": "Ra",
+      "name": "镭",
+      "mass": "226.02541",
+      "x": 2,
+      "y": 7,
+      "period": 7,
+      "group": 2,
+      "groupLabel": "第2族",
+      "cat": "alkaline",
+      "block": "s",
+      "config": "[Rn]7s2",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        18,
+        8,
+        2
+      ],
+      "shellText": "2,8,18,32,18,8,2",
+      "valence": [
+        "+2"
+      ],
+      "state": "固态",
+      "electronegativity": "0.9",
+      "melting": "973",
+      "meltingC": 699.9,
+      "boiling": "1413",
+      "boilingC": 1139.8,
+      "density": "5",
+      "year": "1898",
+      "radioactive": true,
+      "focus": false,
+      "summary": "镭（Ra），原子序数 88，位于第 7 周期第2族，属于碱土金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 89,
+      "symbol": "Ac",
+      "name": "锕",
+      "mass": "227.02775",
+      "x": 3,
+      "y": 7,
+      "period": 7,
+      "group": 3,
+      "groupLabel": "第3族",
+      "cat": "actinide",
+      "block": "d",
+      "config": "[Rn]7s2 6d1",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        18,
+        9,
+        2
+      ],
+      "shellText": "2,8,18,32,18,9,2",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.1",
+      "melting": "1324",
+      "meltingC": 1050.8,
+      "boiling": "3471",
+      "boilingC": 3197.8,
+      "density": "10.07",
+      "year": "1899",
+      "radioactive": true,
+      "focus": false,
+      "summary": "锕（Ac），原子序数 89，位于第 7 周期第3族，属于锕系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 90,
+      "symbol": "Th",
+      "name": "钍",
+      "mass": "232.038",
+      "x": 4,
+      "y": 10,
+      "period": 7,
+      "group": 3,
+      "groupLabel": "锕系",
+      "cat": "actinide",
+      "block": "f",
+      "config": "[Rn]7s2 6d2",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        18,
+        10,
+        2
+      ],
+      "shellText": "2,8,18,32,18,10,2",
+      "valence": [
+        "+4"
+      ],
+      "state": "固态",
+      "electronegativity": "1.3",
+      "melting": "2023",
+      "meltingC": 1749.8,
+      "boiling": "5061",
+      "boilingC": 4787.9,
+      "density": "11.72",
+      "year": "1828",
+      "radioactive": true,
+      "focus": false,
+      "summary": "钍（Th），原子序数 90，位于第 7 周期锕系，属于锕系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 91,
+      "symbol": "Pa",
+      "name": "镤",
+      "mass": "231.03588",
+      "x": 5,
+      "y": 10,
+      "period": 7,
+      "group": 3,
+      "groupLabel": "锕系",
+      "cat": "actinide",
+      "block": "f",
+      "config": "[Rn]7s2 5f2 6d1",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        20,
+        9,
+        2
+      ],
+      "shellText": "2,8,18,32,20,9,2",
+      "valence": [
+        "+5",
+        "+4"
+      ],
+      "state": "固态",
+      "electronegativity": "1.5",
+      "melting": "1845",
+      "meltingC": 1571.8,
+      "boiling": "",
+      "boilingC": null,
+      "density": "15.37",
+      "year": "1913",
+      "radioactive": true,
+      "focus": false,
+      "summary": "镤（Pa），原子序数 91，位于第 7 周期锕系，属于锕系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 92,
+      "symbol": "U",
+      "name": "铀",
+      "mass": "238.0289",
+      "x": 6,
+      "y": 10,
+      "period": 7,
+      "group": 3,
+      "groupLabel": "锕系",
+      "cat": "actinide",
+      "block": "f",
+      "config": "[Rn]7s2 5f3 6d1",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        21,
+        9,
+        2
+      ],
+      "shellText": "2,8,18,32,21,9,2",
+      "valence": [
+        "+6",
+        "+5",
+        "+4",
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.38",
+      "melting": "1408",
+      "meltingC": 1134.8,
+      "boiling": "4404",
+      "boilingC": 4130.9,
+      "density": "18.95",
+      "year": "1789",
+      "radioactive": true,
+      "focus": false,
+      "summary": "铀（U），原子序数 92，位于第 7 周期锕系，属于锕系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 93,
+      "symbol": "Np",
+      "name": "镎",
+      "mass": "237.048172",
+      "x": 7,
+      "y": 10,
+      "period": 7,
+      "group": 3,
+      "groupLabel": "锕系",
+      "cat": "actinide",
+      "block": "f",
+      "config": "[Rn]7s2 5f4 6d1",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        22,
+        9,
+        2
+      ],
+      "shellText": "2,8,18,32,22,9,2",
+      "valence": [
+        "+6",
+        "+5",
+        "+4",
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.36",
+      "melting": "917",
+      "meltingC": 643.9,
+      "boiling": "4175",
+      "boilingC": 3901.8,
+      "density": "20.25",
+      "year": "1940",
+      "radioactive": true,
+      "focus": false,
+      "summary": "镎（Np），原子序数 93，位于第 7 周期锕系，属于锕系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 94,
+      "symbol": "Pu",
+      "name": "钚",
+      "mass": "244.06420",
+      "x": 8,
+      "y": 10,
+      "period": 7,
+      "group": 3,
+      "groupLabel": "锕系",
+      "cat": "actinide",
+      "block": "f",
+      "config": "[Rn]7s2 5f6",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        24,
+        8,
+        2
+      ],
+      "shellText": "2,8,18,32,24,8,2",
+      "valence": [
+        "+6",
+        "+5",
+        "+4",
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.28",
+      "melting": "913",
+      "meltingC": 639.9,
+      "boiling": "3501",
+      "boilingC": 3227.8,
+      "density": "19.84",
+      "year": "1940",
+      "radioactive": true,
+      "focus": false,
+      "summary": "钚（Pu），原子序数 94，位于第 7 周期锕系，属于锕系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 95,
+      "symbol": "Am",
+      "name": "镅",
+      "mass": "243.061380",
+      "x": 9,
+      "y": 10,
+      "period": 7,
+      "group": 3,
+      "groupLabel": "锕系",
+      "cat": "actinide",
+      "block": "f",
+      "config": "[Rn]7s2 5f7",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        25,
+        8,
+        2
+      ],
+      "shellText": "2,8,18,32,25,8,2",
+      "valence": [
+        "+6",
+        "+5",
+        "+4",
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.3",
+      "melting": "1449",
+      "meltingC": 1175.8,
+      "boiling": "2284",
+      "boilingC": 2010.8,
+      "density": "13.69",
+      "year": "1944",
+      "radioactive": true,
+      "focus": false,
+      "summary": "镅（Am），原子序数 95，位于第 7 周期锕系，属于锕系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 96,
+      "symbol": "Cm",
+      "name": "锔",
+      "mass": "247.07035",
+      "x": 10,
+      "y": 10,
+      "period": 7,
+      "group": 3,
+      "groupLabel": "锕系",
+      "cat": "actinide",
+      "block": "f",
+      "config": "[Rn]7s2 5f7 6d1",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        25,
+        9,
+        2
+      ],
+      "shellText": "2,8,18,32,25,9,2",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.3",
+      "melting": "1618",
+      "meltingC": 1344.8,
+      "boiling": "3400",
+      "boilingC": 3126.8,
+      "density": "13.51",
+      "year": "1944",
+      "radioactive": true,
+      "focus": false,
+      "summary": "锔（Cm），原子序数 96，位于第 7 周期锕系，属于锕系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 97,
+      "symbol": "Bk",
+      "name": "锫",
+      "mass": "247.07031",
+      "x": 11,
+      "y": 10,
+      "period": 7,
+      "group": 3,
+      "groupLabel": "锕系",
+      "cat": "actinide",
+      "block": "f",
+      "config": "[Rn]7s2 5f9",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        27,
+        8,
+        2
+      ],
+      "shellText": "2,8,18,32,27,8,2",
+      "valence": [
+        "+4",
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.3",
+      "melting": "1323",
+      "meltingC": 1049.8,
+      "boiling": "",
+      "boilingC": null,
+      "density": "14",
+      "year": "1949",
+      "radioactive": true,
+      "focus": false,
+      "summary": "锫（Bk），原子序数 97，位于第 7 周期锕系，属于锕系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 98,
+      "symbol": "Cf",
+      "name": "锎",
+      "mass": "251.07959",
+      "x": 12,
+      "y": 10,
+      "period": 7,
+      "group": 3,
+      "groupLabel": "锕系",
+      "cat": "actinide",
+      "block": "f",
+      "config": "[Rn]7s2 5f10",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        28,
+        8,
+        2
+      ],
+      "shellText": "2,8,18,32,28,8,2",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.3",
+      "melting": "1173",
+      "meltingC": 899.9,
+      "boiling": "",
+      "boilingC": null,
+      "density": "",
+      "year": "1950",
+      "radioactive": true,
+      "focus": false,
+      "summary": "锎（Cf），原子序数 98，位于第 7 周期锕系，属于锕系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 99,
+      "symbol": "Es",
+      "name": "锿",
+      "mass": "252.0830",
+      "x": 13,
+      "y": 10,
+      "period": 7,
+      "group": 3,
+      "groupLabel": "锕系",
+      "cat": "actinide",
+      "block": "f",
+      "config": "[Rn]7s2 5f11",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        29,
+        8,
+        2
+      ],
+      "shellText": "2,8,18,32,29,8,2",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.3",
+      "melting": "1133",
+      "meltingC": 859.9,
+      "boiling": "",
+      "boilingC": null,
+      "density": "",
+      "year": "1952",
+      "radioactive": true,
+      "focus": false,
+      "summary": "锿（Es），原子序数 99，位于第 7 周期锕系，属于锕系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 100,
+      "symbol": "Fm",
+      "name": "镄",
+      "mass": "257.09511",
+      "x": 14,
+      "y": 10,
+      "period": 7,
+      "group": 3,
+      "groupLabel": "锕系",
+      "cat": "actinide",
+      "block": "f",
+      "config": "[Rn] 5f12 7s2",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        30,
+        8,
+        2
+      ],
+      "shellText": "2,8,18,32,30,8,2",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.3",
+      "melting": "1800",
+      "meltingC": 1526.8,
+      "boiling": "",
+      "boilingC": null,
+      "density": "",
+      "year": "1952",
+      "radioactive": true,
+      "focus": false,
+      "summary": "镄（Fm），原子序数 100，位于第 7 周期锕系，属于锕系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 101,
+      "symbol": "Md",
+      "name": "钔",
+      "mass": "258.09843",
+      "x": 15,
+      "y": 10,
+      "period": 7,
+      "group": 3,
+      "groupLabel": "锕系",
+      "cat": "actinide",
+      "block": "f",
+      "config": "[Rn]7s2 5f13",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        31,
+        8,
+        2
+      ],
+      "shellText": "2,8,18,32,31,8,2",
+      "valence": [
+        "+3",
+        "+2"
+      ],
+      "state": "固态",
+      "electronegativity": "1.3",
+      "melting": "1100",
+      "meltingC": 826.9,
+      "boiling": "",
+      "boilingC": null,
+      "density": "",
+      "year": "1955",
+      "radioactive": true,
+      "focus": false,
+      "summary": "钔（Md），原子序数 101，位于第 7 周期锕系，属于锕系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 102,
+      "symbol": "No",
+      "name": "锘",
+      "mass": "259.10100",
+      "x": 16,
+      "y": 10,
+      "period": 7,
+      "group": 3,
+      "groupLabel": "锕系",
+      "cat": "actinide",
+      "block": "f",
+      "config": "[Rn]7s2 5f14",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        32,
+        8,
+        2
+      ],
+      "shellText": "2,8,18,32,32,8,2",
+      "valence": [
+        "+3",
+        "+2"
+      ],
+      "state": "固态",
+      "electronegativity": "1.3",
+      "melting": "1100",
+      "meltingC": 826.9,
+      "boiling": "",
+      "boilingC": null,
+      "density": "",
+      "year": "1957",
+      "radioactive": true,
+      "focus": false,
+      "summary": "锘（No），原子序数 102，位于第 7 周期锕系，属于锕系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 103,
+      "symbol": "Lr",
+      "name": "铹",
+      "mass": "266.120",
+      "x": 17,
+      "y": 10,
+      "period": 7,
+      "group": 3,
+      "groupLabel": "锕系",
+      "cat": "actinide",
+      "block": "f",
+      "config": "[Rn]7s2 5f14 6d1",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        32,
+        8,
+        3
+      ],
+      "shellText": "2,8,18,32,32,8,3",
+      "valence": [
+        "+3"
+      ],
+      "state": "固态",
+      "electronegativity": "1.3",
+      "melting": "1900",
+      "meltingC": 1626.8,
+      "boiling": "",
+      "boilingC": null,
+      "density": "",
+      "year": "1961",
+      "radioactive": true,
+      "focus": false,
+      "summary": "铹（Lr），原子序数 103，位于第 7 周期锕系，属于锕系。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 104,
+      "symbol": "Rf",
+      "name": "𬬻",
+      "mass": "267.122",
+      "x": 4,
+      "y": 7,
+      "period": 7,
+      "group": 4,
+      "groupLabel": "第4族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Rn]7s2 5f14 6d2",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        32,
+        10,
+        2
+      ],
+      "shellText": "2,8,18,32,32,10,2",
+      "valence": [
+        "+4"
+      ],
+      "state": "固态",
+      "electronegativity": "",
+      "melting": "",
+      "meltingC": null,
+      "boiling": "",
+      "boilingC": null,
+      "density": "",
+      "year": "1964",
+      "radioactive": true,
+      "focus": false,
+      "summary": "𬬻（Rf），原子序数 104，位于第 7 周期第4族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 105,
+      "symbol": "Db",
+      "name": "𬭊",
+      "mass": "268.126",
+      "x": 5,
+      "y": 7,
+      "period": 7,
+      "group": 5,
+      "groupLabel": "第5族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Rn]7s2 5f14 6d3",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        32,
+        11,
+        2
+      ],
+      "shellText": "2,8,18,32,32,11,2",
+      "valence": [
+        "5",
+        "4",
+        "3"
+      ],
+      "state": "固态",
+      "electronegativity": "",
+      "melting": "",
+      "meltingC": null,
+      "boiling": "",
+      "boilingC": null,
+      "density": "",
+      "year": "1967",
+      "radioactive": true,
+      "focus": false,
+      "summary": "𬭊（Db），原子序数 105，位于第 7 周期第5族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 106,
+      "symbol": "Sg",
+      "name": "𬭳",
+      "mass": "269.128",
+      "x": 6,
+      "y": 7,
+      "period": 7,
+      "group": 6,
+      "groupLabel": "第6族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Rn]7s2 5f14 6d4",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        32,
+        12,
+        2
+      ],
+      "shellText": "2,8,18,32,32,12,2",
+      "valence": [
+        "6",
+        "5",
+        "4",
+        "3",
+        "0"
+      ],
+      "state": "固态",
+      "electronegativity": "",
+      "melting": "",
+      "meltingC": null,
+      "boiling": "",
+      "boilingC": null,
+      "density": "",
+      "year": "1974",
+      "radioactive": true,
+      "focus": false,
+      "summary": "𬭳（Sg），原子序数 106，位于第 7 周期第6族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 107,
+      "symbol": "Bh",
+      "name": "𬭛",
+      "mass": "270.133",
+      "x": 7,
+      "y": 7,
+      "period": 7,
+      "group": 7,
+      "groupLabel": "第7族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Rn]7s2 5f14 6d5",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        32,
+        13,
+        2
+      ],
+      "shellText": "2,8,18,32,32,13,2",
+      "valence": [
+        "7",
+        "5",
+        "4",
+        "3"
+      ],
+      "state": "固态",
+      "electronegativity": "",
+      "melting": "",
+      "meltingC": null,
+      "boiling": "",
+      "boilingC": null,
+      "density": "",
+      "year": "1976",
+      "radioactive": true,
+      "focus": false,
+      "summary": "𬭛（Bh），原子序数 107，位于第 7 周期第7族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 108,
+      "symbol": "Hs",
+      "name": "𬭶",
+      "mass": "269.1336",
+      "x": 8,
+      "y": 7,
+      "period": 7,
+      "group": 8,
+      "groupLabel": "第Ⅷ族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Rn]7s2 5f14 6d6",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        32,
+        14,
+        2
+      ],
+      "shellText": "2,8,18,32,32,14,2",
+      "valence": [
+        "8",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2"
+      ],
+      "state": "固态",
+      "electronegativity": "",
+      "melting": "",
+      "meltingC": null,
+      "boiling": "",
+      "boilingC": null,
+      "density": "",
+      "year": "1984",
+      "radioactive": true,
+      "focus": false,
+      "summary": "𬭶（Hs），原子序数 108，位于第 7 周期第Ⅷ族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 109,
+      "symbol": "Mt",
+      "name": "鿏",
+      "mass": "277.154",
+      "x": 9,
+      "y": 7,
+      "period": 7,
+      "group": 9,
+      "groupLabel": "第Ⅷ族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Rn]7s2 5f14 6d7 (calculated)",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        32,
+        15,
+        2
+      ],
+      "shellText": "2,8,18,32,32,15,2",
+      "valence": [
+        "9",
+        "8",
+        "6",
+        "4",
+        "3",
+        "1"
+      ],
+      "state": "固态",
+      "electronegativity": "",
+      "melting": "",
+      "meltingC": null,
+      "boiling": "",
+      "boilingC": null,
+      "density": "",
+      "year": "1982",
+      "radioactive": true,
+      "focus": false,
+      "summary": "鿏（Mt），原子序数 109，位于第 7 周期第Ⅷ族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 110,
+      "symbol": "Ds",
+      "name": "𫟼",
+      "mass": "282.166",
+      "x": 10,
+      "y": 7,
+      "period": 7,
+      "group": 10,
+      "groupLabel": "第Ⅷ族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Rn]7s2 5f14 6d8 (predicted)",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        32,
+        16,
+        2
+      ],
+      "shellText": "2,8,18,32,32,16,2",
+      "valence": [
+        "8",
+        "6",
+        "4",
+        "2",
+        "0"
+      ],
+      "state": "预测固态",
+      "electronegativity": "",
+      "melting": "",
+      "meltingC": null,
+      "boiling": "",
+      "boilingC": null,
+      "density": "",
+      "year": "1994",
+      "radioactive": true,
+      "focus": false,
+      "summary": "𫟼（Ds），原子序数 110，位于第 7 周期第Ⅷ族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 111,
+      "symbol": "Rg",
+      "name": "𬬭",
+      "mass": "282.169",
+      "x": 11,
+      "y": 7,
+      "period": 7,
+      "group": 11,
+      "groupLabel": "第11族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Rn]7s2 5f14 6d9 (predicted)",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        32,
+        17,
+        2
+      ],
+      "shellText": "2,8,18,32,32,17,2",
+      "valence": [
+        "5",
+        "3",
+        "1",
+        "-1"
+      ],
+      "state": "预测固态",
+      "electronegativity": "",
+      "melting": "",
+      "meltingC": null,
+      "boiling": "",
+      "boilingC": null,
+      "density": "",
+      "year": "1994",
+      "radioactive": true,
+      "focus": false,
+      "summary": "𬬭（Rg），原子序数 111，位于第 7 周期第11族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 112,
+      "symbol": "Cn",
+      "name": "鿔",
+      "mass": "286.179",
+      "x": 12,
+      "y": 7,
+      "period": 7,
+      "group": 12,
+      "groupLabel": "第12族",
+      "cat": "transition",
+      "block": "d",
+      "config": "[Rn]7s2 5f14 6d10 (predicted)",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        32,
+        18,
+        2
+      ],
+      "shellText": "2,8,18,32,32,18,2",
+      "valence": [
+        "2",
+        "1",
+        "0"
+      ],
+      "state": "预测固态",
+      "electronegativity": "",
+      "melting": "",
+      "meltingC": null,
+      "boiling": "",
+      "boilingC": null,
+      "density": "",
+      "year": "1996",
+      "radioactive": true,
+      "focus": false,
+      "summary": "鿔（Cn），原子序数 112，位于第 7 周期第12族，属于过渡金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 113,
+      "symbol": "Nh",
+      "name": "鿭",
+      "mass": "286.182",
+      "x": 13,
+      "y": 7,
+      "period": 7,
+      "group": 13,
+      "groupLabel": "第13族",
+      "cat": "post",
+      "block": "p",
+      "config": "[Rn]5f14 6d10 7s2 7p1 (predicted)",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        32,
+        18,
+        3
+      ],
+      "shellText": "2,8,18,32,32,18,3",
+      "valence": [],
+      "state": "预测固态",
+      "electronegativity": "",
+      "melting": "",
+      "meltingC": null,
+      "boiling": "",
+      "boilingC": null,
+      "density": "",
+      "year": "2004",
+      "radioactive": true,
+      "focus": false,
+      "summary": "鿭（Nh），原子序数 113，位于第 7 周期第13族，属于其他金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 114,
+      "symbol": "Fl",
+      "name": "𫓧",
+      "mass": "290.192",
+      "x": 14,
+      "y": 7,
+      "period": 7,
+      "group": 14,
+      "groupLabel": "第14族",
+      "cat": "post",
+      "block": "p",
+      "config": "[Rn]7s2 7p2 5f14 6d10 (predicted)",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        32,
+        18,
+        4
+      ],
+      "shellText": "2,8,18,32,32,18,4",
+      "valence": [
+        "6",
+        "4",
+        "2",
+        "1",
+        "0"
+      ],
+      "state": "预测固态",
+      "electronegativity": "",
+      "melting": "",
+      "meltingC": null,
+      "boiling": "",
+      "boilingC": null,
+      "density": "",
+      "year": "1998",
+      "radioactive": true,
+      "focus": false,
+      "summary": "𫓧（Fl），原子序数 114，位于第 7 周期第14族，属于其他金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 115,
+      "symbol": "Mc",
+      "name": "镆",
+      "mass": "290.196",
+      "x": 15,
+      "y": 7,
+      "period": 7,
+      "group": 15,
+      "groupLabel": "第15族",
+      "cat": "post",
+      "block": "p",
+      "config": "[Rn]7s2 7p3 5f14 6d10 (predicted)",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        32,
+        18,
+        5
+      ],
+      "shellText": "2,8,18,32,32,18,5",
+      "valence": [
+        "3",
+        "1"
+      ],
+      "state": "预测固态",
+      "electronegativity": "",
+      "melting": "",
+      "meltingC": null,
+      "boiling": "",
+      "boilingC": null,
+      "density": "",
+      "year": "2003",
+      "radioactive": true,
+      "focus": false,
+      "summary": "镆（Mc），原子序数 115，位于第 7 周期第15族，属于其他金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 116,
+      "symbol": "Lv",
+      "name": "𫟷",
+      "mass": "293.205",
+      "x": 16,
+      "y": 7,
+      "period": 7,
+      "group": 16,
+      "groupLabel": "第16族",
+      "cat": "post",
+      "block": "p",
+      "config": "[Rn]7s2 7p4 5f14 6d10 (predicted)",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        32,
+        18,
+        6
+      ],
+      "shellText": "2,8,18,32,32,18,6",
+      "valence": [
+        "+4",
+        "+2",
+        "-2"
+      ],
+      "state": "预测固态",
+      "electronegativity": "",
+      "melting": "",
+      "meltingC": null,
+      "boiling": "",
+      "boilingC": null,
+      "density": "",
+      "year": "2000",
+      "radioactive": true,
+      "focus": false,
+      "summary": "𫟷（Lv），原子序数 116，位于第 7 周期第16族，属于其他金属。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 117,
+      "symbol": "Ts",
+      "name": "鿬",
+      "mass": "294.211",
+      "x": 17,
+      "y": 7,
+      "period": 7,
+      "group": 17,
+      "groupLabel": "第17族",
+      "cat": "halogen",
+      "block": "p",
+      "config": "[Rn]7s2 7p5 5f14 6d10 (predicted)",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        32,
+        18,
+        7
+      ],
+      "shellText": "2,8,18,32,32,18,7",
+      "valence": [
+        "+5",
+        "+3",
+        "+1",
+        "-1"
+      ],
+      "state": "预测固态",
+      "electronegativity": "",
+      "melting": "",
+      "meltingC": null,
+      "boiling": "",
+      "boilingC": null,
+      "density": "",
+      "year": "2010",
+      "radioactive": true,
+      "focus": false,
+      "summary": "鿬（Ts），原子序数 117，位于第 7 周期第17族，属于卤素。高中阶段先掌握符号、位置与类别。",
+      "highSchool": "高中阶段非重点元素；先掌握符号、周期表位置与基本类别，反应卡片待补。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    },
+    {
+      "z": 118,
+      "symbol": "Og",
+      "name": "鿫",
+      "mass": "295.216",
+      "x": 18,
+      "y": 7,
+      "period": 7,
+      "group": 18,
+      "groupLabel": "第18族",
+      "cat": "noble",
+      "block": "p",
+      "config": "[Rn]7s2 7p6 5f14 6d10 (predicted)",
+      "shells": [
+        2,
+        8,
+        18,
+        32,
+        32,
+        18,
+        8
+      ],
+      "shellText": "2,8,18,32,32,18,8",
+      "valence": [
+        "+6",
+        "+4",
+        "+2",
+        "+1",
+        "0",
+        "-1"
+      ],
+      "state": "预测气态",
+      "electronegativity": "",
+      "melting": "",
+      "meltingC": null,
+      "boiling": "",
+      "boilingC": null,
+      "density": "",
+      "year": "2006",
+      "radioactive": true,
+      "focus": false,
+      "summary": "鿫（Og），原子序数 118，位于第 7 周期第18族，属于稀有气体。稀有气体，化学性质稳定。",
+      "highSchool": "高中只需了解稀有气体稳定、难成键。",
+      "compounds": [],
+      "equations": [],
+      "relations": []
+    }
+  ]
+}

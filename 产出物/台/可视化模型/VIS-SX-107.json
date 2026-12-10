@@ -1,0 +1,39 @@
+{
+  "id": "VIS-SX-107",
+  "name": "双曲线与渐近线",
+  "subject": "数学",
+  "boards": [],
+  "concepts": [
+    "SX-GN-181"
+  ],
+  "type": "自建SVG（参数化程序自绘·静态矢量）",
+  "source": {
+    "package": "VF-01",
+    "origin": "ZCode GLM-5.3-Flash 参数化自绘",
+    "credibility": "B",
+    "copyright": "自绘·无第三方版权素材"
+  },
+  "asset": {
+    "path": "svg/VF-M07-双曲线与渐近线.svg",
+    "viewBox": "0 0 560 400",
+    "embedMode": "inline-svg",
+    "verified": "独立抽验通过：viewBox合规/无script/无image/纯静态矢量"
+  },
+  "description": "双曲线两支+渐近线虚线·顶点标注",
+  "interaction": "调 a/b 滑块看渐近线斜率变化（建议·本批未实现交互）",
+  "steps": [],
+  "see_also": [],
+  "status": "总台独立验收通过（2026-11-22）·待用户终判接入·可预览",
+  "validated": {
+    "date": "2026-11-22",
+    "by": "总台独立复跑（不信外包自检）",
+    "result": "PASS",
+    "checks": [
+      "契约13字段齐全",
+      "id唯一/文件名一致",
+      "SVG逐字节一致",
+      "安全扫描0异常",
+      "viewBox统一0 0 560 400"
+    ]
+  }
+}

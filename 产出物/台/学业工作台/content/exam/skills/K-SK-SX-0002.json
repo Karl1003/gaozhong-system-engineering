@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "exam-chain/v1",
+  "kind": "skill",
+  "skillId": "K-SK-SX-0002",
+  "title": "端点回代校验",
+  "subject": "SX",
+  "skillType": "method",
+  "boardRefs": ["SX-B02"],
+  "preconditions": [
+    "已经得到候选的定义域或值域区间",
+    "原式在端点处可以代入或取极限"
+  ],
+  "goal": "用端点回代确认区间开闭与边界，排除漏解与错解",
+  "steps": [
+    "把候选区间的两个端点代回原式",
+    "检查端点是否让分母为零、根号内为负、对数无意义",
+    "按检验结果把区间收紧为开区间或闭区间"
+  ],
+  "failureModes": [
+    "只算区间不验端点，开闭写反",
+    "端点落在定义域外仍写成闭区间"
+  ],
+  "examples": [
+    {
+      "questionId": "QJ-SX-FX-031-37",
+      "note": "端点 1 与 3 代回 f(x+1) 均落在 [0,2] 内，f 的定义域取闭区间"
+    }
+  ],
+  "relatedPaths": ["K-PATH-SX-0001"],
+  "source": "定义域检验通则；题 QJ-SX-FX-031-37",
+  "status": "example",
+  "version": 1
+}

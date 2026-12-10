@@ -1,0 +1,50 @@
+/* 墨矩器集 · 触控目标层
+ * 只在窄屏 / 触屏指针生效：可点击控件高度不小于 36px，主按钮不小于 40px。
+ * 桌面鼠标档保持原有密度；图标按钮不放大视觉，只扩热区。
+ * 本文件必须最后加载，避免被模块样式里的固定高度覆盖。
+ */
+@media (max-width: 900px), (pointer: coarse) {
+  button:not(.info-dot),
+  .btn,
+  .chip,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),
+  select,
+  summary,
+  .tab {
+    min-height: 36px !important;
+  }
+
+  .btn.primary {
+    min-height: 40px !important;
+  }
+
+  /* 信息圆点：视觉仍 1.18rem，热区扩到约 36px；先写四边，兼容不支持 inset 的旧 Safari */
+  .info-dot::after {
+    top: -0.54rem;
+    right: -0.54rem;
+    bottom: -0.54rem;
+    left: -0.54rem;
+    inset: -0.54rem;
+  }
+
+  /* 图形模型视口开关：整行标签可点，原仅 16px 高 */
+  .graph-check {
+    min-height: 36px !important;
+  }
+
+  /* 滑杆：可拖动热区抬到 36px，轨道视觉不变 */
+  input[type="range"] {
+    min-height: 36px !important;
+  }
+
+  /* 课程表删除键：26×26 → 36×36，避免难点中 */
+  .period-remove {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  /* 计算器记忆键原为固定 30px */
+  .calc-mem .key {
+    height: 36px !important;
+  }
+}

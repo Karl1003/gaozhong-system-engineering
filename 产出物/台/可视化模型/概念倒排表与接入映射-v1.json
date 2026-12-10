@@ -1,0 +1,505 @@
+{
+  "id": "VIS-CONCEPT-INDEX-v1",
+  "name": "可视化模型概念倒排表 + 接入映射样例",
+  "generated": "2026-11-24 19:56 总台本地重生成（B线概念并回，主数据为真源，用户m12823授权）",
+  "source": "TB-84 本地生成（两线JSON均在本地，不占Tabbit额度）",
+  "stats": {
+    "aLineModels": 24,
+    "aLineWithConcepts": 24,
+    "aLineMissingConcepts": 0,
+    "bLineModels": 17,
+    "bLineWithConcepts": 17,
+    "bLineMissingConcepts": 0,
+    "invertedConceptCount": 43
+  },
+  "invertedIndex": {
+    "SX-GN-192": [
+      {
+        "id": "VIS-SX-101",
+        "name": "抛物线（二次函数与判别式）",
+        "subject": "数学",
+        "line": "A"
+      },
+      {
+        "id": "VIS-EMB-03",
+        "name": "拖动系数b的滑块时抛物线顶点沿一条特定路径平移，专解“b",
+        "subject": "数学",
+        "line": "B"
+      }
+    ],
+    "SX-GN-074": [
+      {
+        "id": "VIS-SX-102",
+        "name": "正弦函数图像",
+        "subject": "数学",
+        "line": "A"
+      }
+    ],
+    "SX-GN-064": [
+      {
+        "id": "VIS-SX-103",
+        "name": "余弦函数图像",
+        "subject": "数学",
+        "line": "A"
+      }
+    ],
+    "SX-GN-118": [
+      {
+        "id": "VIS-SX-104",
+        "name": "指数函数图像",
+        "subject": "数学",
+        "line": "A"
+      }
+    ],
+    "SX-C-1225": [
+      {
+        "id": "VIS-SX-105",
+        "name": "对数函数图像",
+        "subject": "数学",
+        "line": "A"
+      }
+    ],
+    "SX-GN-197": [
+      {
+        "id": "VIS-SX-106",
+        "name": "椭圆定义与焦点",
+        "subject": "数学",
+        "line": "A"
+      },
+      {
+        "id": "VIS-EMB-08",
+        "name": "固定两焦点、用定长绳拉紧笔尖拖动描点，逐点描出到两焦点距",
+        "subject": "数学",
+        "line": "B"
+      },
+      {
+        "id": "VIS-EMB-10",
+        "name": "以“园丁画椭圆”方式演示行星轨道为以太阳为一焦点的椭圆，",
+        "subject": "数学",
+        "line": "B"
+      }
+    ],
+    "SX-GN-181": [
+      {
+        "id": "VIS-SX-107",
+        "name": "双曲线与渐近线",
+        "subject": "数学",
+        "line": "A"
+      }
+    ],
+    "SX-GN-067": [
+      {
+        "id": "VIS-SX-108",
+        "name": "单位圆与诱导公式",
+        "subject": "数学",
+        "line": "A"
+      }
+    ],
+    "SX-GN-231": [
+      {
+        "id": "VIS-SX-109",
+        "name": "二项式系数三角",
+        "subject": "数学",
+        "line": "A"
+      }
+    ],
+    "SX-C-1353": [
+      {
+        "id": "VIS-SX-110",
+        "name": "杨辉三角递推关系",
+        "subject": "数学",
+        "line": "A"
+      }
+    ],
+    "SX-GN-219": [
+      {
+        "id": "VIS-SX-111",
+        "name": "等差数列与求和",
+        "subject": "数学",
+        "line": "A"
+      }
+    ],
+    "SX-C-1231": [
+      {
+        "id": "VIS-SX-112",
+        "name": "导数与切线",
+        "subject": "数学",
+        "line": "A"
+      }
+    ],
+    "WL-GN-054": [
+      {
+        "id": "VIS-WL-101",
+        "name": "斜面受力分析",
+        "subject": "物理",
+        "line": "A"
+      },
+      {
+        "id": "VIS-EMB-12",
+        "name": "逐渐抬高斜面直至最大静摩擦FsMAX与下滑分力Fgx相等",
+        "subject": "物理",
+        "line": "B"
+      },
+      {
+        "id": "VIS-EMB-14",
+        "name": "中文作品分讲滑动摩擦与静摩擦方向判定，用“假设接触面光滑",
+        "subject": "物理",
+        "line": "B"
+      }
+    ],
+    "WL-GN-056": [
+      {
+        "id": "VIS-WL-101",
+        "name": "斜面受力分析",
+        "subject": "物理",
+        "line": "A"
+      },
+      {
+        "id": "VIS-EMB-14",
+        "name": "中文作品分讲滑动摩擦与静摩擦方向判定，用“假设接触面光滑",
+        "subject": "物理",
+        "line": "B"
+      }
+    ],
+    "WL-GN-002": [
+      {
+        "id": "VIS-WL-101",
+        "name": "斜面受力分析",
+        "subject": "物理",
+        "line": "A"
+      },
+      {
+        "id": "VIS-EMB-11",
+        "name": "斜面上物体受力分解：重力Fg拆为沿斜面Fgx与垂直Fgy",
+        "subject": "物理",
+        "line": "B"
+      }
+    ],
+    "WL-GN-165": [
+      {
+        "id": "VIS-WL-102",
+        "name": "平抛运动",
+        "subject": "物理",
+        "line": "A"
+      }
+    ],
+    "WL-GN-245": [
+      {
+        "id": "VIS-WL-103",
+        "name": "简谐运动图像",
+        "subject": "物理",
+        "line": "A"
+      }
+    ],
+    "WL-GN-097": [
+      {
+        "id": "VIS-WL-104",
+        "name": "横波波形",
+        "subject": "物理",
+        "line": "A"
+      }
+    ],
+    "WL-GN-213": [
+      {
+        "id": "VIS-WL-104",
+        "name": "横波波形",
+        "subject": "物理",
+        "line": "A"
+      }
+    ],
+    "WL-GN-075": [
+      {
+        "id": "VIS-WL-105",
+        "name": "等量异种点电荷电场线",
+        "subject": "物理",
+        "line": "A"
+      }
+    ],
+    "WL-GN-122": [
+      {
+        "id": "VIS-WL-105",
+        "name": "等量异种点电荷电场线",
+        "subject": "物理",
+        "line": "A"
+      }
+    ],
+    "WL-GN-367": [
+      {
+        "id": "VIS-WL-106",
+        "name": "安培力与左手定则",
+        "subject": "物理",
+        "line": "A"
+      }
+    ],
+    "WL-C-1192": [
+      {
+        "id": "VIS-WL-106",
+        "name": "安培力与左手定则",
+        "subject": "物理",
+        "line": "A"
+      }
+    ],
+    "WL-GN-091": [
+      {
+        "id": "VIS-WL-107",
+        "name": "电磁感应楞次定律",
+        "subject": "物理",
+        "line": "A"
+      }
+    ],
+    "WL-GN-380": [
+      {
+        "id": "VIS-WL-107",
+        "name": "电磁感应楞次定律",
+        "subject": "物理",
+        "line": "A"
+      }
+    ],
+    "WL-GN-201": [
+      {
+        "id": "VIS-WL-108",
+        "name": "凸透镜成像三条特殊光线",
+        "subject": "物理",
+        "line": "A"
+      },
+      {
+        "id": "VIS-WL-109",
+        "name": "光的折射",
+        "subject": "物理",
+        "line": "A"
+      }
+    ],
+    "WL-C-1222": [
+      {
+        "id": "VIS-WL-108",
+        "name": "凸透镜成像三条特殊光线",
+        "subject": "物理",
+        "line": "A"
+      },
+      {
+        "id": "VIS-WL-109",
+        "name": "光的折射",
+        "subject": "物理",
+        "line": "A"
+      }
+    ],
+    "WL-C-1223": [
+      {
+        "id": "VIS-WL-109",
+        "name": "光的折射",
+        "subject": "物理",
+        "line": "A"
+      }
+    ],
+    "WL-GN-177": [
+      {
+        "id": "VIS-WL-110",
+        "name": "机械能守恒（单摆）",
+        "subject": "物理",
+        "line": "A"
+      }
+    ],
+    "WL-GN-211": [
+      {
+        "id": "VIS-WL-110",
+        "name": "机械能守恒（单摆）",
+        "subject": "物理",
+        "line": "A"
+      }
+    ],
+    "WL-GN-334": [
+      {
+        "id": "VIS-WL-111",
+        "name": "能级跃迁",
+        "subject": "物理",
+        "line": "A"
+      }
+    ],
+    "WL-GN-156": [
+      {
+        "id": "VIS-WL-112",
+        "name": "匀速圆周运动向心力",
+        "subject": "物理",
+        "line": "A"
+      }
+    ],
+    "WL-GN-160": [
+      {
+        "id": "VIS-WL-112",
+        "name": "匀速圆周运动向心力",
+        "subject": "物理",
+        "line": "A"
+      }
+    ],
+    "SX-C-1219": [
+      {
+        "id": "VIS-EMB-01",
+        "name": "展示二次函数y=ax²+bx+c在a、b、c三滑块联动下",
+        "subject": "数学",
+        "line": "B"
+      },
+      {
+        "id": "VIS-EMB-02",
+        "name": "以a、b、c滑块控制二次多项式并自动标出顶点、与坐标轴交",
+        "subject": "数学",
+        "line": "B"
+      }
+    ],
+    "SX-GN-130": [
+      {
+        "id": "VIS-EMB-04",
+        "name": "拖蓝色点切换正方体不同展开图案、拖红色点控制立方体开合过",
+        "subject": "数学",
+        "line": "B"
+      },
+      {
+        "id": "VIS-EMB-05",
+        "name": "用滑块合拢/打开正方体的前8种及9-11种展开图，并用紫",
+        "subject": "数学",
+        "line": "B"
+      },
+      {
+        "id": "VIS-EMB-06",
+        "name": "中文作品页演示正方体展开图（含11种展开的切棱方式），对",
+        "subject": "数学",
+        "line": "B"
+      },
+      {
+        "id": "VIS-EMB-07",
+        "name": "以目录式合集把正方体展开、六连方展开与棱柱圆柱圆锥体积归",
+        "subject": "数学",
+        "line": "B"
+      }
+    ],
+    "SX-C-1286": [
+      {
+        "id": "VIS-EMB-04",
+        "name": "拖蓝色点切换正方体不同展开图案、拖红色点控制立方体开合过",
+        "subject": "数学",
+        "line": "B"
+      },
+      {
+        "id": "VIS-EMB-05",
+        "name": "用滑块合拢/打开正方体的前8种及9-11种展开图，并用紫",
+        "subject": "数学",
+        "line": "B"
+      },
+      {
+        "id": "VIS-EMB-06",
+        "name": "中文作品页演示正方体展开图（含11种展开的切棱方式），对",
+        "subject": "数学",
+        "line": "B"
+      },
+      {
+        "id": "VIS-EMB-07",
+        "name": "以目录式合集把正方体展开、六连方展开与棱柱圆柱圆锥体积归",
+        "subject": "数学",
+        "line": "B"
+      }
+    ],
+    "SX-GN-188": [
+      {
+        "id": "VIS-EMB-09",
+        "name": "调焦点位置、准线与离心率，e<1得椭圆、e=1得抛物线、",
+        "subject": "数学",
+        "line": "B"
+      }
+    ],
+    "WL-C-1141": [
+      {
+        "id": "VIS-EMB-11",
+        "name": "斜面上物体受力分解：重力Fg拆为沿斜面Fgx与垂直Fgy",
+        "subject": "物理",
+        "line": "B"
+      }
+    ],
+    "WL-C-1135": [
+      {
+        "id": "VIS-EMB-12",
+        "name": "逐渐抬高斜面直至最大静摩擦FsMAX与下滑分力Fgx相等",
+        "subject": "物理",
+        "line": "B"
+      }
+    ],
+    "WL-C-1142": [
+      {
+        "id": "VIS-EMB-13",
+        "name": "在斜面物体重心画出重力、支持力、摩擦力矢量，可调比例尺与",
+        "subject": "物理",
+        "line": "B"
+      }
+    ],
+    "WL-GN-137": [
+      {
+        "id": "VIS-EMB-15",
+        "name": "含三档开关的直流电路模拟，切换两电阻串联/并联状态并计算",
+        "subject": "物理",
+        "line": "B"
+      },
+      {
+        "id": "VIS-EMB-16",
+        "name": "用1至5个等值电阻逐次串联/并联接线，测电流并按R=V/",
+        "subject": "物理",
+        "line": "B"
+      }
+    ],
+    "WL-GN-138": [
+      {
+        "id": "VIS-EMB-15",
+        "name": "含三档开关的直流电路模拟，切换两电阻串联/并联状态并计算",
+        "subject": "物理",
+        "line": "B"
+      },
+      {
+        "id": "VIS-EMB-16",
+        "name": "用1至5个等值电阻逐次串联/并联接线，测电流并按R=V/",
+        "subject": "物理",
+        "line": "B"
+      }
+    ],
+    "WL-GN-107": [
+      {
+        "id": "VIS-EMB-17",
+        "name": "滑条改变电源电压与串联电阻大小，用蓝红色条表示电势差分布",
+        "subject": "物理",
+        "line": "B"
+      }
+    ]
+  },
+  "mappingSamples": [
+    {
+      "concept": "二次函数图象与系数关系",
+      "conceptId": "SX-GN-192(A线VIS-SX-101锚点)",
+      "models": [
+        "VIS-SX-101 抛物线（ discriminator三情形）",
+        "VIS-EMB-01 a/b/c三滑块联动",
+        "VIS-EMB-02 顶点与坐标轴交点",
+        "VIS-EMB-03 b变化→顶点路径平移"
+      ],
+      "note": "A线判别式静态对比 + B线三滑块动态联动，同概念互补"
+    },
+    {
+      "concept": "立体几何展开图",
+      "conceptId": "待挂（A线暂无对应概念ID）",
+      "models": [
+        "VIS-EMB-04 正方体11种展开图拖点切换",
+        "VIS-EMB-05 滑块合拢展开图"
+      ],
+      "note": "仅B线覆盖，A线缺——建议补概念锚点"
+    },
+    {
+      "concept": "凸透镜成像规律",
+      "conceptId": "VIS-WL-108 concepts为空（已知缺口）",
+      "models": [
+        "VIS-WL-108 凸透镜成像三条特殊光线"
+      ],
+      "note": "概念锚点待挂：应挂凸透镜成像规律+实像与虚像（呼应TB-79建议）"
+    }
+  ],
+  "caveats": [
+    "本表已并回B线17/17概念锚点（主数据为真源），跨概念检索不再漏B线；此前bLineWithConcepts=0的早期快照已被本次重生成取代",
+    "B线几何许可：GeoGebra非商业免费须署名（TB-83），大陆可达性/iframe真实渲染待真实环境实测",
+    "VIS-WL-108锚点已挂WL-GN-201/WL-C-1222（主数据，2026-11-22），凸透镜成像独立概念卡仍需概念台建卡",
+    "本表是字段对齐/检索产物，非新采集数据；status与许可口径以主数据visual_models为准"
+  ]
+}

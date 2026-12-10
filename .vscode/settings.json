@@ -1,0 +1,36 @@
+{
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "files.eol": "\r\n",
+  "files.trimTrailingWhitespace": true,
+  "files.exclude": {
+    "**/网页版/": true,
+    "**/发布/": true,
+    "**/node_modules/": true,
+    "**/__pycache__/": true
+  },
+  "search.exclude": {
+    "**/网页版/": true,
+    "**/发布/": true,
+    "**/node_modules/": true,
+    "**/__pycache__/": true,
+    "**/数据收集/": true,
+    "**/电子书域/": true,
+    "**/教材资产/": true
+  },
+  "python.defaultInterpreterPath": "D:\\Tools\\Python312\\python.exe",
+  "prettier.printWidth": 120,
+  "prettier.endOfLine": "crlf",
+  "prettier.overrides": [
+    {
+      "files": "*.ps1",
+      "options": { "tabWidth": 4 }
+    },
+    {
+      "files": "*.py",
+      "options": { "tabWidth": 4 }
+    }
+  ]
+}

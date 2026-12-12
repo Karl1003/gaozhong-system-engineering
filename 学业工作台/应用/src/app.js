@@ -80,6 +80,43 @@ function reciteBtn(t){
   const r = reciteOf(t);
   return `<button class="btn ghost small" data-action="bibei-mark" data-key="${key}" data-title="${encodeURIComponent(t.title || '')}">${r ? '再背一遍' : '已背'}</button>`;
 }
+const VOICE_KEY = 'wb-voice-v1';
+const VOICE_RATE_KEY = 'wb-voice-rate-v1';
+function allVoices(){
+  try { return (window.speechSynthesis.getVoices() || []); } catch (e) { return []; }
+}
+function zhVoices(){
+  const vs = allVoices();
+  const zh = vs.filter(v => /^(zh|cmn)/i.test(v.lang || '') || /中文|Chinese|普通话/i.test(v.name || ''));
+  return zh.length ? zh : vs;
+}
+function voiceName(){ try { return localStorage.getItem(VOICE_KEY) || ''; } catch (e) { return ''; } }
+function voiceRate(){ try { return Number(localStorage.getItem(VOICE_RATE_KEY)) || 0.9; } catch (e) { return 0.9; } }
+function pickVoice(){
+  const want = voiceName();
+  const vs = zhVoices();
+  if (!vs.length) return null;
+  return vs.find(v => v.name === want) || vs[0];
+}
+function speakTpl(t){
+  if (!('speechSynthesis' in window)) { toast('这个浏览器不支持朗读，用卡片上的音频吧'); return; }
+  const text = (t.text || []).join('\n').replace(/[（(].*?[）)]/g, '');
+  if (!text) { toast('这篇还没补原文，先看抓手'); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const v = pickVoice();
+  if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'zh-CN'; }
+  u.rate = voiceRate();
+  window.speechSynthesis.speak(u);
+  toast(`朗读中：${t.title}${v ? ' · ' + v.name : ''}`);
+}
+function voiceBarHtml(){
+  const vs = zhVoices();
+  const want = voiceName();
+  const opts = ['<option value="">系统默认</option>'].concat(vs.map(v => `<option value="${esc(v.name)}"${v.name === want ? ' selected' : ''}>${esc(v.name)}（${esc(v.lang)}）</option>`)).join('');
+  const rates = [0.7, 0.8, 0.9, 1, 1.1].map(r => `<option value="${r}"${Math.abs(voiceRate() - r) < 0.01 ? ' selected' : ''}>${r}×</option>`).join('');
+  return `<div class="bibei-voice"><span class="footnote">朗读音色</span><select id="wb-voice" onchange="try{localStorage.setItem('wb-voice-v1',this.value)}catch(e){}">${opts}</select><span class="footnote">语速</span><select onchange="try{localStorage.setItem('wb-voice-rate-v1',this.value)}catch(e){}">${rates}</select><button class="btn ghost small" data-action="stop-speak">停止</button><span class="footnote">${vs.length ? vs.length + ' 个可用' : '点一下朗读再选，浏览器会异步加载音色'}</span></div>`;
+}
 function reviewCard(id, remembered){
   const old = state.review[id] || { box: 0, due: '', seen: '' };
   const box = remembered ? Math.min(5, (old.box || 0) + 1) : 0;
@@ -942,7 +979,7 @@ function tplFullHtml(t){
       <b>${esc(t.title)}</b>
       <span class="bc-hook">${esc(t.hook || '')}</span>
       <span class="bc-meta">${notes.length} 注释 · ${grams.length} 句式${t.audio ? ' · 有朗读' : ''}</span>
-      <span class="bc-state">${recitePill(t)}${reciteBtn(t)}</span>
+      <span class="bc-state">${recitePill(t)}${reciteBtn(t)}<button class="btn ghost small" data-action="speak-tpl" data-title="${encodeURIComponent(t.title || '')}">▶ 朗读</button></span>
     </summary>
     <div class="bc-body">
       ${notes.length ? `<details class="bibei-notes">
@@ -1009,7 +1046,7 @@ function tplsHtml(code, kind){
     const done = list.filter(t => reciteOf(t)).length;
     const bar = `<div class="bibei-bar"><span class="pill ${due.length ? 'rose' : 'teal'}">今天该背 ${due.length} 篇</span><span class="pill blue">已背 ${done}/${list.length}</span><span class="footnote">按 1 / 2 / 4 / 7 / 15 天推下一次；状态存在本机，清缓存会丢。</span><button class="btn ghost small" data-action="bibei-list-due">只看今天该背</button></div>`;
     const ordered = due.concat(list.filter(t => !reciteDue(t)));
-    return grammarHtml() + bar + `<div class="bibei-list">${ordered.map(t => t.text ? tplFullHtml(t) : tplStubCard(t)).join('')}</div>`;
+    return grammarHtml() + bar + voiceBarHtml() + `<div class="bibei-list">${ordered.map(t => t.text ? tplFullHtml(t) : tplStubCard(t)).join('')}</div>`;
   }
   return `<div class="grid g2">${list.map(tplStubHtml).join('')}</div>`;
 }
@@ -2305,6 +2342,18 @@ function handleAction(el){
     const title = decodeURIComponent(el.dataset.title || '');
     if (!title) return;
     reciteMark({ title });
+    return;
+  }
+  if (action === 'speak-tpl') {
+    const title = decodeURIComponent(el.dataset.title || '');
+    const t = (typeof tplsOf === 'function' ? tplsOf(state.subjectPage || 'YW') : []).find(x => x.title === title);
+    if (!t) return;
+    speakTpl(t);
+    return;
+  }
+  if (action === 'stop-speak') {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    toast('已停');
     return;
   }
   if (action === 'bibei-list-due') {

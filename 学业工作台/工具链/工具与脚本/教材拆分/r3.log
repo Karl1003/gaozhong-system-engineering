@@ -1,0 +1,23 @@
+D:\高中系统工程\python-libs\fitz\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+[1/33] 化学 / 化学-必修第一册
+Traceback (most recent call last):
+  File "E:\高中系统工程\学业工作台\工具链\工具与脚本\教材拆分\split_textbooks.py", line 1102, in <module>
+    main()
+    ~~~~^^
+  File "E:\高中系统工程\学业工作台\工具链\工具与脚本\教材拆分\split_textbooks.py", line 1092, in main
+    data = extract_book(book)
+  File "E:\高中系统工程\学业工作台\工具链\工具与脚本\教材拆分\split_textbooks.py", line 490, in extract_book
+    pages = extract_pages(book["pdf"], book["subject"])
+  File "E:\高中系统工程\学业工作台\工具链\工具与脚本\教材拆分\split_textbooks.py", line 480, in extract_pages
+    pages = [clean_lines("\n".join(pagemd.render_page(page))) for page in doc]
+             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\高中系统工程\学业工作台\工具链\工具与脚本\教材拆分\split_textbooks.py", line 169, in clean_lines
+    if is_garble(s):
+       ~~~~~~~~~^^^
+  File "E:\高中系统工程\学业工作台\工具链\工具与脚本\教材拆分\split_textbooks.py", line 147, in is_garble
+    from audit_markdown import is_suspicious
+  File "E:\高中系统工程\学业工作台\工具链\工具与脚本\教材拆分\audit_markdown.py", line 144, in <module>
+    writer = csv.DictWriter(f, fieldnames=list(records[0].keys()))
+                                               ~~~~~~~^^^
+IndexError: list index out of range

@@ -3,10 +3,10 @@
    config/theme.css 由 index.html 直接加载；不要再把 :root 令牌写回 index.html。
    工具箱另有一套局部令牌，内嵌时由 syncToolFrame() 映射到本文件的计算值。 */
 :root{
-  --bg:#141413; --bg2:#1b1a18;
-  --panel:#201f1c; --panel2:#25231f;
-  --line:rgba(245,242,234,.11); --line2:rgba(245,242,234,.20);
-  --tx:#f4f1e8; --tx2:#c7c1b6; --tx3:#a39b8f;
+  --bg:#0a1116; --bg2:#0e1a21;
+  --panel:#0f1a20; --panel2:#13232b;
+  --line:rgba(180,214,230,.12); --line2:rgba(180,214,230,.22);
+  --tx:#e8f4f2; --tx2:#9fb8b5; --tx3:#7b9391;
   --blue:#8fa8ff; --blue-weak:rgba(127,196,183,.10); --blue-line:rgba(127,196,183,.28);
   --teal:#7fc4b7; --teal-weak:rgba(127,196,183,.10); --teal-line:rgba(127,196,183,.26);
   --amber:#d6a566; --amber-weak:rgba(214,165,102,.10); --amber-line:rgba(214,165,102,.30);
@@ -17,8 +17,8 @@
   --deepseek:#8fa8ff; --deepseek-weak:rgba(143,168,255,.075); --deepseek-line:rgba(143,168,255,.24);
   --duo:linear-gradient(100deg,var(--clay),var(--deepseek));
   --lime:#c9e77a; --lime-ink:#182007;
-  --sand:#2a2824; --paper:#141413; --ink:#f4f1e8;
-  --grid:rgba(245,242,234,.07); --grid-strong:rgba(245,242,234,.12);
+  --sand:#122029; --paper:#0a1116; --ink:#e8f4f2;
+  --grid:rgba(150,200,215,.08); --grid-strong:rgba(150,200,215,.14);
   --warn:var(--amber); --brand:#a9c6c2; --brand-pin:#e0a878;
   --amber-ink:#e9c894; --clay-ink:#e08a68;
   --display:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
@@ -39,14 +39,14 @@ body[data-theme="dark"]{
 }
 
 body[data-theme="light"]{
-  --bg:#faf9f5; --bg2:#f3f1e9;
-  --panel:#fffefa; --panel2:#f6f3ea;
-  --line:#e8e6dc; --line2:#d1cfc5;
-  --tx:#141413; --tx2:#4d4c48; --tx3:#6f6e67;
-  --blue:#4d6bfe; --blue-weak:rgba(69,101,217,.08); --blue-line:rgba(69,101,217,.24);
-  --teal:#267e77; --teal-weak:rgba(38,126,119,.08); --teal-line:rgba(38,126,119,.24);
+  --bg:#eef3f8; --bg2:#e7eff6;
+  --panel:#ffffff; --panel2:#f5f9fc;
+  --line:#cfdbe6; --line2:#b7c8d8;
+  --tx:#14212b; --tx2:#4a5f6e; --tx3:#61707b;
+  --blue:#2f5fd0; --blue-weak:rgba(47,95,208,.08); --blue-line:rgba(47,95,208,.24);
+  --teal:#0e7c9b; --teal-weak:rgba(14,124,155,.08); --teal-line:rgba(14,124,155,.24);
   --amber:#b9853f; --amber-weak:rgba(185,133,63,.08); --amber-line:rgba(185,133,63,.24);
-  --violet:#78759e; --violet-weak:rgba(120,117,158,.08); --violet-line:rgba(120,117,158,.24);
+  --violet:#5b5f9e; --violet-weak:rgba(91,95,158,.08); --violet-line:rgba(91,95,158,.24);
   --rose:#b5483f; --rose-weak:rgba(181,72,63,.08); --rose-line:rgba(181,72,63,.24);
   --clay:#c96442; --clay-strong:#b95838; --clay-weak:rgba(201,100,66,.07);
   --cobalt:#4d6bfe;

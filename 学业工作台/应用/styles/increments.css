@@ -173,3 +173,8 @@ html.wb-arrow-on,html.wb-arrow-on *{cursor:none!important}
 .bibei-card summary{flex-wrap:wrap;row-gap:6px}
 .pill.rose{background:color-mix(in srgb,#d4574a 16%,var(--panel));color:#a83a2e}
 @media (prefers-color-scheme:dark){.pill.rose{color:#f0a294}}
+
+/* ---------- 13. 必背朗读音色条（2026-12-12） ---------- */
+.bibei-voice{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.bibei-voice select{font:inherit;font-size:13px;padding:4px 8px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);color:var(--tx)}
+.bibei-card .bc-state .btn{margin-left:6px}

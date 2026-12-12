@@ -142,6 +142,20 @@ def nfkc(s: str) -> str:
     return s.replace("\u3000", " ").replace("\xa0", " ").strip()
 
 
+def is_garble(s: str) -> bool:
+    """整行基本是错码字形（符号字体无 ToUnicode）时丢掉；纯俄文等真实外语行保留。"""
+    from suspect_chars import is_suspicious
+    chars = [c for c in s if not c.isspace()]
+    if len(chars) < 4:
+        return False
+    bad = sum(1 for c in chars if is_suspicious(c))
+    if bad / len(chars) < 0.6:
+        return False
+    if re.fullmatch(r"[А-Яа-яЁё\s!?.,;:'\"()\-]+", s):
+        return False
+    return True
+
+
 def clean_lines(text: str) -> list[str]:
     lines: list[str] = []
     for raw in (text or "").splitlines():
@@ -151,6 +165,8 @@ def clean_lines(text: str) -> list[str]:
         if WATERMARK in s:
             continue
         if re.fullmatch(r"[\d\s\-–—·.]+", s) and len(s) <= 8:
+            continue
+        if is_garble(s):
             continue
         lines.append(s)
     return lines

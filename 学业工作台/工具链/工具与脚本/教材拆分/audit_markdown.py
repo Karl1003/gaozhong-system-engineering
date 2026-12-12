@@ -12,36 +12,7 @@ QA = ROOT / "99-校验"
 OUT_MD = QA / "Markdown问题审计.md"
 OUT_CSV = QA / "Markdown问题审计.csv"
 
-ALLOWED_PYNYIN = set("āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüê")
-SUSPICIOUS_RANGES = [
-    (0x0530, 0x058F), (0x0590, 0x05FF), (0x0600, 0x06FF), (0x0700, 0x074F),
-    (0x0750, 0x077F), (0x0780, 0x07BF), (0x07C0, 0x07FF), (0x0800, 0x083F),
-    (0x0840, 0x085F), (0x0860, 0x086F), (0x0870, 0x089F), (0x08A0, 0x08FF),
-    (0x0900, 0x097F), (0x0980, 0x09FF), (0x0A00, 0x0A7F), (0x0A80, 0x0AFF),
-    (0x0B00, 0x0B7F), (0x0B80, 0x0BFF), (0x0C00, 0x0C7F), (0x0C80, 0x0CFF),
-    (0x0D00, 0x0D7F), (0x0D80, 0x0DFF), (0x1000, 0x109F), (0x10A0, 0x10FF),
-    (0x1100, 0x11FF), (0x1200, 0x137F), (0x1380, 0x139F), (0x13A0, 0x13FF),
-    (0x1400, 0x167F), (0x1680, 0x169F), (0x16A0, 0x16FF), (0x1700, 0x171F),
-    (0x1800, 0x18AF), (0x1900, 0x194F), (0x1950, 0x197F), (0x1980, 0x19DF),
-    (0x1A00, 0x1A1F), (0x1A20, 0x1AAF), (0x1B00, 0x1B7F), (0x1B80, 0x1BBF),
-    (0x1C00, 0x1C4F), (0x1C50, 0x1C7F), (0x2C00, 0x2C5F), (0x2C80, 0x2CFF),
-    (0x3130, 0x318F), (0x3190, 0x319F), (0xA960, 0xA97F), (0xA980, 0xA9DF),
-    (0xAA00, 0xAA5F), (0xAB00, 0xAB2F), (0xAB30, 0xAB6F), (0xABC0, 0xABFF),
-    (0xFB00, 0xFB4F), (0xFD50, 0xFD8F), (0xFD90, 0xFDCF), (0xFE70, 0xFEFF),
-]
-
-def is_suspicious(ch: str) -> bool:
-    o = ord(ch)
-    if ch.isspace() or ch in ALLOWED_PYNYIN:
-        return False
-    for a, b in SUSPICIOUS_RANGES:
-        if a <= o <= b:
-            return True
-    if 0x0400 <= o <= 0x04FF:
-        return True
-    if 0x0F00 <= o <= 0x0FFF:
-        return True
-    return False
+from suspect_chars import ALLOWED_PYNYIN, SUSPICIOUS_RANGES, is_suspicious
 
 def split_fm(text: str):
     if text.startswith("---\n"):
@@ -105,15 +76,12 @@ for p in sorted(CANON.rglob("0[1-6]-*.md")):
     for line, n in line_counter.items():
         if n >= 3 and len(line) >= 8:
             repeated_lines.append((line, n))
-    # Markdown 结构检查：先剔除数学环境，避免区间 [0,1) 与化学式 (aq) 误报
-    plain = re.sub(r"\$\$.*?\$\$", "", body, flags=re.S)
-    plain = re.sub(r"\$[^$\n]*\$", "", plain)
+    # Markdown 结构检查：括号成对计数在数学区间 [0,1)、化学式 (aq)、跨行公式上误报过高，
+    # 只留两个真会破坏渲染的判据：代码围栏成对、正文误成链接 `](`。
     if body.count("```") % 2 != 0:
         unbalanced.append((rel, "code fence"))
-    if plain.count("[") != plain.count("]"):
-        unbalanced.append((rel, "bracket []"))
-    if plain.count("(") != plain.count(")"):
-        unbalanced.append((rel, "parens ()"))
+    if re.search(r"\]\(", body):
+        unbalanced.append((rel, "误链接 ]("))
     table_lines = [x for x in lines if x.strip().startswith("|")]
     if table_lines and not any(re.match(r"^\|[\s:|-]+\|$", x.strip()) for x in table_lines):
         bad_tables.append(rel)

@@ -164,3 +164,12 @@ html.wb-arrow-on,html.wb-arrow-on *{cursor:none!important}
 .wb-cur-dot.d2{opacity:.24;width:4px;height:4px}
 .wb-cur-dot.d3{opacity:.14;width:3px;height:3px}
 @media (hover:none){.wb-cur-arrow,.wb-cur-ring,.wb-cur-dot{display:none}}
+
+/* ---------- 12. 必背闭环：状态条与已背按钮 ---------- */
+.bibei-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 12px;padding:10px 12px;
+  border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--acc) 6%,var(--panel))}
+.bibei-bar .footnote{flex:1 1 220px;margin:0}
+.bc-state{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.bibei-card summary{flex-wrap:wrap;row-gap:6px}
+.pill.rose{background:color-mix(in srgb,#d4574a 16%,var(--panel));color:#a83a2e}
+@media (prefers-color-scheme:dark){.pill.rose{color:#f0a294}}

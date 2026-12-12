@@ -214,6 +214,13 @@
     });
   }
 
+  function save(model) {
+    if (!model) return '';
+    var name = String(model.title || '模块包').replace(/[\\/:*?"<>|\s]+/g, '') + '-' + String(model.date || today()).replace(/-/g, '');
+    download(name, pack().build(model));
+    return name;
+  }
+
   function mount() {
     if (document.getElementById('wb-export-fab')) return;
     var fab = document.createElement('button');
@@ -225,7 +232,7 @@
     document.body.appendChild(fab);
   }
 
-  WB.exportUi = { mount: mount, open: panel, buildModel: buildModel };
+  WB.exportUi = { mount: mount, open: panel, buildModel: buildModel, save: save };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 })(window.WB = window.WB || {});

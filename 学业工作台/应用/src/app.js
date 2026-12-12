@@ -37,6 +37,49 @@ function loadReview(){
   return out;
 }
 function saveReview(){ try { localStorage.setItem(REVIEW_KEY, JSON.stringify(state.review)); } catch(e){} }
+
+const RECITE_KEY = 'wb-recite-v1';
+const RECITE_INTERVALS = [1, 2, 4, 7, 15];
+function loadRecite(){
+  const raw = safeParse(localStorage.getItem(RECITE_KEY), {});
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  const out = {};
+  Object.keys(raw).forEach(k => {
+    const v = raw[k];
+    if (!v || typeof v !== 'object') return;
+    out[k] = { n: Math.max(0, Number(v.n) || 0), due: String(v.due || ''), seen: String(v.seen || '') };
+  });
+  return out;
+}
+function saveRecite(){ try { localStorage.setItem(RECITE_KEY, JSON.stringify(state.recite)); } catch(e){} }
+function reciteKeyOf(t){ return encodeURIComponent(t.title || ''); }
+function reciteOf(t){ return state.recite[reciteKeyOf(t)] || null; }
+function reciteMark(t){
+  const k = reciteKeyOf(t);
+  const old = state.recite[k] || { n: 0, due: '', seen: '' };
+  const n = Math.min(RECITE_INTERVALS.length, (old.n || 0) + 1);
+  const days = RECITE_INTERVALS[Math.min(n, RECITE_INTERVALS.length) - 1];
+  state.recite[k] = { n, due: shiftDate(localDateStr(), days), seen: localDateStr() };
+  saveRecite();
+  toast(`已记一篇，${days} 天后再背：${t.title}`);
+  render();
+}
+function reciteDue(t){
+  const r = reciteOf(t);
+  if (!r) return true;
+  return !r.due || r.due <= localDateStr();
+}
+function recitePill(t){
+  const r = reciteOf(t);
+  if (!r) return '<span class="pill amber">未背</span>';
+  if (reciteDue(t)) return `<span class="pill rose">今天该背</span>`;
+  return `<span class="pill teal">已背 ${r.n} 次</span>`;
+}
+function reciteBtn(t){
+  const key = reciteKeyOf(t);
+  const r = reciteOf(t);
+  return `<button class="btn ghost small" data-action="bibei-mark" data-key="${key}" data-title="${encodeURIComponent(t.title || '')}">${r ? '再背一遍' : '已背'}</button>`;
+}
 function reviewCard(id, remembered){
   const old = state.review[id] || { box: 0, due: '', seen: '' };
   const box = remembered ? Math.min(5, (old.box || 0) + 1) : 0;
@@ -46,8 +89,7 @@ function reviewCard(id, remembered){
   toast(remembered ? `已记一次，${days} 天后复习` : '已放回明日复习');
   render();
 }
-function reviewStatus(id){
-  const r = state.review[id];
+function reviewStatus(id){  const r = state.review[id];
   if (!r) return '未标记 · 看过就记一次';
   const today = localDateStr();
   if (!r.due || r.due <= today) return `第 ${r.box} 盒 · 今日到期`;
@@ -111,7 +153,7 @@ const GROUP_LABEL = {entry:'入口',learning:'学习',calculation:'计算',text:
 let practiceRun = null;
 const state = {
   view: 'today', subject: '全部', toolGroup: '全部', methodKind: '全部',
-  q: '', searchIndex: -1, searchHits: [], boardFocus: '', tasks: loadTasks(), methodCursor: 0, routes: loadRoutes(), pins: loadPins(), quiz: null, review: loadReview(),
+  q: '', searchIndex: -1, searchHits: [], boardFocus: '', tasks: loadTasks(), methodCursor: 0, routes: loadRoutes(), pins: loadPins(), quiz: null, review: loadReview(), recite: loadRecite(),
   periodic: {category:'all', focus:false, q:''}, knowledgeSub: null, subjectPage: null, boardPage: null, cardPage: null, floatTool: null, toolInline: null, subjectMode: 'knowledge', subView: null, labPage: null, secFocus: 'all'
 };
 
@@ -900,6 +942,7 @@ function tplFullHtml(t){
       <b>${esc(t.title)}</b>
       <span class="bc-hook">${esc(t.hook || '')}</span>
       <span class="bc-meta">${notes.length} 注释 · ${grams.length} 句式${t.audio ? ' · 有朗读' : ''}</span>
+      <span class="bc-state">${recitePill(t)}${reciteBtn(t)}</span>
     </summary>
     <div class="bc-body">
       ${notes.length ? `<details class="bibei-notes">
@@ -932,6 +975,7 @@ function tplStubCard(t){
       <b>${esc(t.title)}</b>
       <span class="bc-hook">${esc(t.hook || '')}</span>
       <span class="bc-meta">${(t.items || []).length} 条抓手 · 待补原文</span>
+      <span class="bc-state">${recitePill(t)}${reciteBtn(t)}</span>
     </summary>
     <div class="bc-body">
       <ul class="tpl-list">${(t.items || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul>
@@ -960,7 +1004,13 @@ function grammarHtml(){
 function tplsHtml(code, kind){
   const list = tplsOf(code).filter(t => !kind || t.kind === kind);
   if (!list.length) return '';
-  if (kind === '背诵') return grammarHtml() + `<div class="bibei-list">${list.map(t => t.text ? tplFullHtml(t) : tplStubCard(t)).join('')}</div>`;
+  if (kind === '背诵') {
+    const due = list.filter(reciteDue);
+    const done = list.filter(t => reciteOf(t)).length;
+    const bar = `<div class="bibei-bar"><span class="pill ${due.length ? 'rose' : 'teal'}">今天该背 ${due.length} 篇</span><span class="pill blue">已背 ${done}/${list.length}</span><span class="footnote">按 1 / 2 / 4 / 7 / 15 天推下一次；状态存在本机，清缓存会丢。</span><button class="btn ghost small" data-action="bibei-list-due">只看今天该背</button></div>`;
+    const ordered = due.concat(list.filter(t => !reciteDue(t)));
+    return grammarHtml() + bar + `<div class="bibei-list">${ordered.map(t => t.text ? tplFullHtml(t) : tplStubCard(t)).join('')}</div>`;
+  }
   return `<div class="grid g2">${list.map(tplStubHtml).join('')}</div>`;
 }
 function openLabPage(id){
@@ -2251,6 +2301,32 @@ function handleAction(el){
     return;
   }
   if (action === 'open-card-page') { openCardPage(el.dataset.id); return; }
+  if (action === 'bibei-mark') {
+    const title = decodeURIComponent(el.dataset.title || '');
+    if (!title) return;
+    reciteMark({ title });
+    return;
+  }
+  if (action === 'bibei-list-due') {
+    const code = state.subjectPage || 'YW';
+    const list = (typeof tplsOf === 'function' ? tplsOf(code) : []).filter(t => (t.kind || '') === '背诵' && reciteDue(t));
+    toast(list.length ? `今天该背 ${list.length} 篇：${list.slice(0, 4).map(t => t.title).join('、')}${list.length > 4 ? ' 等' : ''}` : '今天没有到期的篇目，明天再来');
+    return;
+  }
+  if (action === 'export-board' || action === 'export-card') {
+    const box = window.WB && window.WB.exportUi;
+    if (!box || typeof box.buildModel !== 'function') { toast('取用器没装载，刷新一次再试'); return; }
+    const opt = action === 'export-board'
+      ? { subject: el.dataset.subject || '', scope: 'board', board: el.dataset.board || '', boardTitle: el.dataset.title || '' }
+      : { scope: 'card', card: el.dataset.id || '' };
+    toast('正在打包，稍等…');
+    box.buildModel(opt).then(function (model) {
+      if (!model.cards.length && !model.labs.length && !model.quiz.length) { toast('这一块没有可导的内容'); return; }
+      box.save(model);
+      toast('已导出：' + model.title + '（' + model.cards.length + ' 卡）');
+    }).catch(function (err) { toast('打包失败：' + (err && err.message ? err.message : '未知')); });
+    return;
+  }
   if (action === 'practice-one') { startPractice({ids:[el.dataset.id]}); return; }
   if (action === 'toggle-route') {
     const allCanonical = PILOT_IDS.every(id => routeOf(id) === 'canonical');

@@ -41,6 +41,11 @@ const first = DATA.cards[0];
 const one = await ui.buildModel({ scope: 'card', card: first.id });
 if (one.cards.length !== 1 || !one.cards[0].ex) fails.push('单卡取法失败');
 
+const twoBoards = boards.slice(0, 2).map((b) => b.id);
+const merged = await ui.buildModel({ scope: 'merge', subject: boards[0].subject, boards: twoBoards });
+const sum = twoBoards.reduce((n, id) => n + (boards.find((b) => b.id === id).count || 0), 0);
+if (merged.cards.length !== sum) fails.push(`合订取法 ${merged.cards.length} ≠ ${sum}`);
+
 for (const s of subjects) {
   const q = await ui.buildModel({ subject: s, scope: 'quiz' });
   rows.push({ 学科: s, 整科卡: '', 缺正文: '', 实验: '', 例句: '练习题 ' + q.quiz.length });
@@ -51,4 +56,6 @@ if (fails.length) {
   console.error('FAIL ' + fails.length + '：' + fails.slice(0, 6).join('；'));
   process.exit(1);
 }
+console.log(`合订 ${twoBoards.join('+')} 得到 ${merged.cards.length} 张`);
 console.log(`PASS 学科 ${subjects.length} 个 / 板块 ${boards.length} 个 / 单卡 / 练习题`); 
+

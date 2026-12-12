@@ -111,6 +111,10 @@
     } else if (scope === 'board') {
       picked = slim.filter(function (c) { return c.bid === opt.board; });
       labs = labsOf(subject).slice(0, 6);
+    } else if (scope === 'merge') {
+      var ids = opt.boards || [];
+      picked = slim.filter(function (c) { return ids.indexOf(c.bid) >= 0; });
+      labs = labsOf(subject).slice(0, 6);
     } else if (scope === 'card') {
       var key = String(opt.card || '').trim();
       picked = slim.filter(function (c) { return c.id === key || c.title === key; });
@@ -130,6 +134,7 @@
     return fullCards(picked).then(function (cards) {
       var title = opt.title || [subject,
         scope === 'board' && opt.boardTitle,
+        scope === 'merge' && (opt.boards || []).length + ' 个板块合订',
         scope === 'card' && (cards[0] && cards[0].name),
         scope === 'labs' && '实验卡',
         scope === 'quiz' && '练习',
@@ -142,7 +147,7 @@
       return {
         title: title || '模块包',
         subtitle: subs.filter(Boolean).join(' · '),
-        unit: scope === 'card' ? '单卡' : scope === 'labs' ? '实验卡' : scope === 'quiz' ? '练习' : scope === 'subject' ? '整科' : '板块',
+        unit: scope === 'card' ? '单卡' : scope === 'labs' ? '实验卡' : scope === 'quiz' ? '练习' : scope === 'subject' ? '整科' : scope === 'merge' ? '合订' : '板块',
         date: today(),
         cards: cards, labs: labs, quiz: quiz
       };
@@ -160,10 +165,11 @@
       '<div class="xp-head">取一件带走 <button class="xp-x" title="关闭">×</button></div>' +
       '<label>学科<select id="xp-subject">' + subs.map(function (s) { return '<option>' + s + '</option>'; }).join('') + '</select></label>' +
       '<label>取法<select id="xp-scope">' +
-      '<option value="board">整个板块</option><option value="card">单独一张卡</option>' +
+      '<option value="board">整个板块</option><option value="merge">多个板块合订</option><option value="card">单独一张卡</option>' +
       '<option value="labs">实验卡</option><option value="quiz">练习题</option><option value="subject">整科全部卡</option>' +
       '</select></label>' +
       '<label id="xp-board-row">板块<select id="xp-board"></select></label>' +
+      '<div id="xp-merge-row" class="off"><span class="xp-lab">勾选要合订的板块</span><div class="xp-picks"></div></div>' +
       '<label id="xp-card-row" class="off">卡号<input id="xp-card" placeholder="HX-GN-022 或 HX-YJ-001"></label>' +
       '<button class="xp-go">生成并下载</button>' +
       '<p class="xp-hint">单文件 HTML，离线可开，可直接转发。</p>';
@@ -172,7 +178,10 @@
     var $ = function (id) { return document.getElementById(id); };
     function fillBoards() {
       var list = boardsOf($('xp-subject').value);
-      $('xp-board').innerHTML = list.map(function (b) { return '<option value="' + b.id + '">' + b.title + '（' + b.id + '）</option>'; }).join('');
+      $('xp-board').innerHTML = list.map(function (b) { return '<option value="' + b.id + '">' + b.title + '（' + b.id + ' · ' + b.count + ' 张）</option>'; }).join('');
+      el.querySelector('.xp-picks').innerHTML = list.map(function (b) {
+        return '<label class="xp-pick"><input type="checkbox" value="' + b.id + '"><span>' + b.title + '</span><i>' + b.count + '</i></label>';
+      }).join('');
     }
     fillBoards();
     $('xp-subject').addEventListener('change', fillBoards);
@@ -180,6 +189,7 @@
       var v = this.value;
       $('xp-board-row').classList.toggle('off', v !== 'board' && v !== 'quiz');
       $('xp-card-row').classList.toggle('off', v !== 'card');
+      $('xp-merge-row').classList.toggle('off', v !== 'merge');
     });
     el.querySelector('.xp-x').addEventListener('click', function () { el.classList.remove('on'); });
     el.querySelector('.xp-go').addEventListener('click', function () {
@@ -187,12 +197,13 @@
       var scope = $('xp-scope').value;
       var board = $('xp-board').value;
       var boardTitle = $('xp-board').selectedOptions[0] ? $('xp-board').selectedOptions[0].textContent.split('（')[0] : '';
+      var picks = [].map.call(el.querySelectorAll('.xp-picks input:checked'), function (x) { return x.value; });
       btn.disabled = true;
       btn.textContent = '正在打包…';
-      buildModel({ subject: $('xp-subject').value, scope: scope, board: board, boardTitle: boardTitle, card: $('xp-card').value })
+      buildModel({ subject: $('xp-subject').value, scope: scope, board: board, boardTitle: boardTitle, card: $('xp-card').value, boards: picks })
         .then(function (model) {
           if (!model.cards.length && !model.labs.length && !model.quiz.length) {
-            alert('这一取法没有匹配到内容，换个板块或卡号。');
+            alert(scope === 'merge' ? '先勾选至少两个板块。' : '这一取法没有匹配到内容，换个板块或卡号。');
             return;
           }
           var name = model.title.replace(/[\\/:*?"<>|\s]+/g, '') + '-' + model.date.replace(/-/g, '');

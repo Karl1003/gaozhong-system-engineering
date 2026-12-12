@@ -189,6 +189,10 @@ cd E:\高中系统工程\学业工作台\应用
 
 **一个根，两个工具**：`E:\高中系统工程` 同时是 git 工作区与 Obsidian 库，不建第二份副本、不做双写。git 管版本与回滚，Obsidian 管阅读与写笔记，两者互不替代。
 
+目录口径只认根 `目录树.md`：每个顶层目录都有「入库／不入库、用途、唯一源」三栏，改结构先改它。两边是否对齐不靠记，跑 `node 学业工作台\应用\scripts\check-library-sync.mjs`（料／网页版／发布／本地工程总集／依赖五项两边都藏才算 PASS）。
+
+另一台机器不建第二套结构：在那边跑一次 `E:\配置高中系统工程.cmd`（查工具→触发 GitHub 登录→克隆或拉取→打开 Obsidian→跑闸门），之后以 GitHub 为唯一同步点，这边推、那边拉。`workspace.json` 各自本地，不入库。
+
 **GitHub**
 
 - 仓库 `Karl1003/gaozhong-system-engineering`，私有，分支 `main`，远端 https。

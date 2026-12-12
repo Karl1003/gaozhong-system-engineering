@@ -35,11 +35,14 @@
     const b = d.board;
     const qs = d.questions || [];
     const shadowUrl = d.shadowUrl || '';
+    const bk = (window.__CARD_BOOK__ || {})[c.id] || null;
+    const bkLine = bk ? [bk.book, bk.sec || bk.chap].filter(Boolean).join(' · ') : '';
+    const bkPill = bk ? `<span class="pill amber" title="${e([bk.book, bk.chap, bk.sec].filter(Boolean).join(' · '))}">${e(bkLine)}</span>` : '';
     return `
   <section class="page">
     <div class="page-head">
       <div><div class="kicker">知识库 · ${e(c.subject)} · 卡片</div><h1>${e(c.title)}</h1><div class="sub">${e(c.id)} · ${e(c.board)}</div></div>
-      <div class="actions"><span class="pill blue">${e(c.subject)}</span><span class="pill teal">${e(c.board)}</span><button class="btn small" data-action="export-card" data-id="${e(c.id)}">⤓ 导出这张卡</button>${b ? `<button class="btn ghost small" data-action="open-board-page" data-id="${e(b.id)}">进入板块</button>` : ''}${shadowUrl ? `<button class="btn ghost small" data-action="open-url" data-url="${e(shadowUrl)}">查看原文</button>` : ''}<button class="btn ghost small" data-action="open-card" data-board="${e(c.bid)}" data-card="${e(c.id)}">在抽屉中看</button></div>
+      <div class="actions"><span class="pill blue">${e(c.subject)}</span><span class="pill teal">${e(c.board)}</span>${bkPill}<button class="btn small" data-action="export-card" data-id="${e(c.id)}">⤓ 导出这张卡</button>${b ? `<button class="btn ghost small" data-action="open-board-page" data-id="${e(b.id)}">进入板块</button>` : ''}${shadowUrl ? `<button class="btn ghost small" data-action="open-url" data-url="${e(shadowUrl)}">查看原文</button>` : ''}<button class="btn ghost small" data-action="open-card" data-board="${e(c.bid)}" data-card="${e(c.id)}">在抽屉中看</button></div>
     </div>
     <div class="review-mark">
       <span class="pill teal">复习</span>

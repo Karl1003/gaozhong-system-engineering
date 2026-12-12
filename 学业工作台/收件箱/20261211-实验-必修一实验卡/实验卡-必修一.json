@@ -25,12 +25,36 @@
    "name": "氢氧化铁胶体的制备与丁达尔效应",
    "kind": "必做",
    "equip": [
-    { "name": "小烧杯", "icon": "beaker", "draw": "上口略宽、杯口带小嘴、杯身一侧有三道刻度线的圆底柱形杯" },
-    { "name": "酒精灯", "icon": "alcohol-lamp", "draw": "下宽上收的灯体、短颈、带灯芯与火焰" },
-    { "name": "三脚架", "icon": "tripod", "draw": "上口一个圆环、下接三条外撇的腿" },
-    { "name": "陶土网", "icon": "wire-gauze", "draw": "正方形网面，横竖各一道中线表示网格" },
-    { "name": "胶头滴管", "icon": "dropper", "draw": "上端胶头、下接细长玻璃管、末端收细" },
-    { "name": "激光笔", "icon": "laser-pen", "draw": "长方形笔身，右端射出三条发散的细线表示光束" }
+    {
+     "name": "小烧杯",
+     "icon": "beaker",
+     "draw": "上口略宽、杯口带小嘴、杯身三道刻度的圆底柱形杯"
+    },
+    {
+     "name": "酒精灯",
+     "icon": "alcohol-lamp",
+     "draw": "下宽上收的灯体、短颈、带灯芯与火焰"
+    },
+    {
+     "name": "三脚架",
+     "icon": "tripod",
+     "draw": "上口一个圆环、下接三条外撇的腿"
+    },
+    {
+     "name": "陶土网",
+     "icon": "wire-gauze",
+     "draw": "正方形网面，横竖各一道中线表示网格"
+    },
+    {
+     "name": "胶头滴管",
+     "icon": "dropper",
+     "draw": "上端胶头、下接细长玻璃管、末端收细"
+    },
+    {
+     "name": "激光笔",
+     "icon": "laser-pen",
+     "draw": "长方形笔身、右端射出三条发散细线"
+    }
    ],
    "steps": [
     "向小烧杯中加入约 25 mL 蒸馏水，加热至沸腾。",
@@ -60,12 +84,36 @@
    "name": "电解质溶液的导电性",
    "kind": "必做",
    "equip": [
-    { "name": "烧杯", "icon": "beaker", "draw": "上口略宽、杯口带小嘴、杯身一侧有三道刻度线的圆底柱形杯" },
-    { "name": "石墨电极", "icon": "graphite-electrode", "draw": "两根竖直平行的棒状电极，上端各留一小段引线" },
-    { "name": "电源", "icon": "power-source", "draw": "长方形电池盒，内部为长短交替的电池符号，两侧各引出接线" },
-    { "name": "小灯泡", "icon": "bulb", "draw": "上为圆形灯泡、下为带螺纹的灯座" },
-    { "name": "导线", "icon": "wire", "draw": "一条折线，两端各画一个小圆点表示接线端" },
-    { "name": "药匙", "icon": "spatula", "draw": "细长柄，前端为一个浅勺" }
+    {
+     "name": "烧杯",
+     "icon": "beaker",
+     "draw": "上口略宽、杯口带小嘴、杯身三道刻度的圆底柱形杯"
+    },
+    {
+     "name": "石墨电极",
+     "icon": "graphite-electrode",
+     "draw": "两根竖直平行棒、上端各留引线"
+    },
+    {
+     "name": "电源",
+     "icon": "power-source",
+     "draw": "长方形电池盒、内部长短交替的电池符号、两侧引出接线"
+    },
+    {
+     "name": "小灯泡",
+     "icon": "bulb",
+     "draw": "上部圆形灯泡、下部带螺纹灯座"
+    },
+    {
+     "name": "导线",
+     "icon": "wire",
+     "draw": "一条折线、两端各一个小圆点"
+    },
+    {
+     "name": "药匙",
+     "icon": "spatula",
+     "draw": "细长柄、前端一个浅勺"
+    }
    ],
    "steps": [
     "取干燥的 NaCl 固体、KNO₃ 固体分别放入烧杯。",
@@ -95,8 +143,16 @@
    "name": "硫酸钠与氯化钡的离子反应",
    "kind": "必做",
    "equip": [
-    { "name": "试管", "icon": "test-tube", "draw": "上口平齐、下底圆弧的细长玻璃管，管身一道刻度线" },
-    { "name": "胶头滴管", "icon": "dropper", "draw": "上端胶头、下接细长玻璃管、末端收细" }
+    {
+     "name": "试管",
+     "icon": "test-tube",
+     "draw": "上口平齐、下底圆弧的细长管，管身一道刻度线"
+    },
+    {
+     "name": "胶头滴管",
+     "icon": "dropper",
+     "draw": "上端胶头、下接细长玻璃管、末端收细"
+    }
    ],
    "steps": [
     "取两支试管，分别加入少量 Na₂SO₄ 溶液和 BaCl₂ 溶液。",
@@ -122,11 +178,31 @@
    "name": "钠的取用、切割与表面氧化",
    "kind": "必做",
    "equip": [
-    { "name": "镊子", "icon": "tweezers", "draw": "两条从同一端张开的直臂，前端并拢" },
-    { "name": "滤纸", "icon": "filter-paper", "draw": "一个正圆，表示圆形滤纸" },
-    { "name": "小刀", "icon": "knife", "draw": "斜置的刀身（四边形）加一小段刀柄" },
-    { "name": "玻璃片", "icon": "glass-plate", "draw": "平行四边形薄片，表面一道反光短线" },
-    { "name": "试剂瓶", "icon": "reagent-bottle", "draw": "方形瓶身、短颈、带塞，瓶身中部一道标签线" }
+    {
+     "name": "镊子",
+     "icon": "tweezers",
+     "draw": "两条从同一端张开的直臂、前端并拢"
+    },
+    {
+     "name": "滤纸",
+     "icon": "filter-paper",
+     "draw": "一个正圆"
+    },
+    {
+     "name": "小刀",
+     "icon": "knife",
+     "draw": "斜置的四边形刀身加一小段刀柄"
+    },
+    {
+     "name": "玻璃片",
+     "icon": "glass-plate",
+     "draw": "平行四边形薄片、表面一道反光短线"
+    },
+    {
+     "name": "试剂瓶",
+     "icon": "reagent-bottle",
+     "draw": "方形瓶身、短颈带塞、瓶身中部一道标签线"
+    }
    ],
    "steps": [
     "用镊子从盛煤油的试剂瓶中取出一小块钠，放在滤纸上吸干表面煤油。",
@@ -155,13 +231,41 @@
    "name": "钠在空气中加热",
    "kind": "必做",
    "equip": [
-    { "name": "坩埚", "icon": "crucible", "draw": "上口略宽的浅杯，上沿画一条横线表示坩埚盖" },
-    { "name": "泥三角", "icon": "pipe-clay-triangle", "draw": "一个正三角形，表示承托坩埚的泥三角" },
-    { "name": "三脚架", "icon": "tripod", "draw": "上口一个圆环、下接三条外撇的腿" },
-    { "name": "酒精灯", "icon": "alcohol-lamp", "draw": "下宽上收的灯体、短颈、带灯芯与火焰" },
-    { "name": "坩埚钳", "icon": "crucible-tongs", "draw": "两条自支点张开的长臂，前端为向外弯的钳口" },
-    { "name": "镊子", "icon": "tweezers", "draw": "两条从同一端张开的直臂，前端并拢" },
-    { "name": "滤纸", "icon": "filter-paper", "draw": "一个正圆，表示圆形滤纸" }
+    {
+     "name": "坩埚",
+     "icon": "crucible",
+     "draw": "上口略宽的浅杯，上沿一条横线表示盖"
+    },
+    {
+     "name": "泥三角",
+     "icon": "pipe-clay-triangle",
+     "draw": "一个正三角形"
+    },
+    {
+     "name": "三脚架",
+     "icon": "tripod",
+     "draw": "上口一个圆环、下接三条外撇的腿"
+    },
+    {
+     "name": "酒精灯",
+     "icon": "alcohol-lamp",
+     "draw": "下宽上收的灯体、短颈、带灯芯与火焰"
+    },
+    {
+     "name": "坩埚钳",
+     "icon": "crucible-tongs",
+     "draw": "两条自支点张开的长臂，前端为向外弯的钳口"
+    },
+    {
+     "name": "镊子",
+     "icon": "tweezers",
+     "draw": "两条从同一端张开的直臂、前端并拢"
+    },
+    {
+     "name": "滤纸",
+     "icon": "filter-paper",
+     "draw": "一个正圆"
+    }
    ],
    "steps": [
     "加热一个干燥的坩埚。",
@@ -190,10 +294,26 @@
    "name": "过氧化钠与水反应",
    "kind": "必做",
    "equip": [
-    { "name": "试管", "icon": "test-tube", "draw": "上口平齐、下底圆弧的细长玻璃管，管身一道刻度线" },
-    { "name": "胶头滴管", "icon": "dropper", "draw": "上端胶头、下接细长玻璃管、末端收细" },
-    { "name": "火柴", "icon": "matches", "draw": "一根竖直短棒，顶端一团火焰" },
-    { "name": "pH试纸", "icon": "ph-paper", "draw": "长方形纸片，竖向等分为若干小格表示比色条" }
+    {
+     "name": "试管",
+     "icon": "test-tube",
+     "draw": "上口平齐、下底圆弧的细长管，管身一道刻度线"
+    },
+    {
+     "name": "胶头滴管",
+     "icon": "dropper",
+     "draw": "上端胶头、下接细长玻璃管、末端收细"
+    },
+    {
+     "name": "火柴",
+     "icon": "matches",
+     "draw": "一根竖直短棒、顶端一团火焰"
+    },
+    {
+     "name": "pH试纸",
+     "icon": "ph-paper",
+     "draw": "长方形纸片、竖向等分为若干小格"
+    }
    ],
    "steps": [
     "向盛有 1~2 g Na₂O₂ 固体的试管中滴入 1~2 mL 水。",
@@ -225,10 +345,26 @@
    "name": "碳酸钠与碳酸氢钠的性质对比",
    "kind": "必做",
    "equip": [
-    { "name": "试管", "icon": "test-tube", "draw": "上口平齐、下底圆弧的细长玻璃管，管身一道刻度线" },
-    { "name": "胶头滴管", "icon": "dropper", "draw": "上端胶头、下接细长玻璃管、末端收细" },
-    { "name": "温度计", "icon": "thermometer", "draw": "细长玻璃管，下端一个球形液泡，管侧三道刻度" },
-    { "name": "药匙", "icon": "spatula", "draw": "细长柄，前端为一个浅勺" }
+    {
+     "name": "试管",
+     "icon": "test-tube",
+     "draw": "上口平齐、下底圆弧的细长管，管身一道刻度线"
+    },
+    {
+     "name": "胶头滴管",
+     "icon": "dropper",
+     "draw": "上端胶头、下接细长玻璃管、末端收细"
+    },
+    {
+     "name": "温度计",
+     "icon": "thermometer",
+     "draw": "细长管、下端球形液泡、管侧三道刻度"
+    },
+    {
+     "name": "药匙",
+     "icon": "spatula",
+     "draw": "细长柄、前端一个浅勺"
+    }
    ],
    "steps": [
     "两支试管分别加入约 1 g Na₂CO₃ 和 NaHCO₃，观察外观。",
@@ -259,12 +395,36 @@
    "name": "碳酸钠与碳酸氢钠的热稳定性",
    "kind": "必做",
    "equip": [
-    { "name": "试管", "icon": "test-tube", "draw": "上口平齐、下底圆弧的细长玻璃管，管身一道刻度线" },
-    { "name": "试管夹", "icon": "test-tube-clamp", "draw": "一根斜柄，前端为张开的两片钳口" },
-    { "name": "铁架台", "icon": "iron-stand", "draw": "底板加一根竖直铁杆，杆上伸出一段横臂，横臂末端一个铁圈" },
-    { "name": "酒精灯", "icon": "alcohol-lamp", "draw": "下宽上收的灯体、短颈、带灯芯与火焰" },
-    { "name": "导管", "icon": "delivery-tube", "draw": "一条先竖后横的折弯玻璃管" },
-    { "name": "烧杯", "icon": "beaker", "draw": "上口略宽、杯口带小嘴、杯身一侧有三道刻度线的圆底柱形杯" }
+    {
+     "name": "试管",
+     "icon": "test-tube",
+     "draw": "上口平齐、下底圆弧的细长管，管身一道刻度线"
+    },
+    {
+     "name": "试管夹",
+     "icon": "test-tube-clamp",
+     "draw": "一根斜柄、前端张开的两片钳口"
+    },
+    {
+     "name": "铁架台",
+     "icon": "iron-stand",
+     "draw": "底板加竖直铁杆、杆上伸出横臂、横臂末端一个铁圈"
+    },
+    {
+     "name": "酒精灯",
+     "icon": "alcohol-lamp",
+     "draw": "下宽上收的灯体、短颈、带灯芯与火焰"
+    },
+    {
+     "name": "导管",
+     "icon": "delivery-tube",
+     "draw": "先竖后横的折弯玻璃管"
+    },
+    {
+     "name": "烧杯",
+     "icon": "beaker",
+     "draw": "上口略宽、杯口带小嘴、杯身三道刻度的圆底柱形杯"
+    }
    ],
    "steps": [
     "按图组装：试管口略向下倾斜，管内分别装 Na₂CO₃、NaHCO₃，管口用带导管的塞子导出气体。",
@@ -292,10 +452,26 @@
    "name": "焰色试验",
    "kind": "必做",
    "equip": [
-    { "name": "铂丝", "icon": "wire-loop", "draw": "一根斜柄，顶端弯成一个小圆环" },
-    { "name": "酒精灯", "icon": "alcohol-lamp", "draw": "下宽上收的灯体、短颈、带灯芯与火焰" },
-    { "name": "蓝色钴玻璃", "icon": "cobalt-glass", "draw": "一个圆片，表面几道斜短线表示滤光" },
-    { "name": "烧杯", "icon": "beaker", "draw": "上口略宽、杯口带小嘴、杯身一侧有三道刻度线的圆底柱形杯" }
+    {
+     "name": "铂丝",
+     "icon": "wire-loop",
+     "draw": "一根斜柄、顶端弯成小圆环"
+    },
+    {
+     "name": "酒精灯",
+     "icon": "alcohol-lamp",
+     "draw": "下宽上收的灯体、短颈、带灯芯与火焰"
+    },
+    {
+     "name": "蓝色钴玻璃",
+     "icon": "cobalt-glass",
+     "draw": "一个圆片、表面几道斜短线表示滤光"
+    },
+    {
+     "name": "烧杯",
+     "icon": "beaker",
+     "draw": "上口略宽、杯口带小嘴、杯身三道刻度的圆底柱形杯"
+    }
    ],
    "steps": [
     "铂丝（或光洁铁丝）蘸取稀盐酸，在外焰上灼烧至无色。",
@@ -325,9 +501,21 @@
    "name": "氢气在氯气中燃烧",
    "kind": "演示",
    "equip": [
-    { "name": "集气瓶", "icon": "gas-jar", "draw": "直筒瓶身、平底，上口盖一片玻璃片" },
-    { "name": "导管", "icon": "delivery-tube", "draw": "一条先竖后横的折弯玻璃管" },
-    { "name": "火柴", "icon": "matches", "draw": "一根竖直短棒，顶端一团火焰" }
+    {
+     "name": "集气瓶",
+     "icon": "gas-jar",
+     "draw": "直筒瓶身、平底，上口盖一片玻璃片"
+    },
+    {
+     "name": "导管",
+     "icon": "delivery-tube",
+     "draw": "先竖后横的折弯玻璃管"
+    },
+    {
+     "name": "火柴",
+     "icon": "matches",
+     "draw": "一根竖直短棒、顶端一团火焰"
+    }
    ],
    "steps": [
     "用集气瓶收集一瓶氯气，盖好玻璃片。",
@@ -355,9 +543,21 @@
    "name": "干燥氯气与湿润有色纸条的作用",
    "kind": "演示",
    "equip": [
-    { "name": "集气瓶", "icon": "gas-jar", "draw": "直筒瓶身、平底，上口盖一片玻璃片" },
-    { "name": "镊子", "icon": "tweezers", "draw": "两条从同一端张开的直臂，前端并拢" },
-    { "name": "玻璃片", "icon": "glass-plate", "draw": "平行四边形薄片，表面一道反光短线" }
+    {
+     "name": "集气瓶",
+     "icon": "gas-jar",
+     "draw": "直筒瓶身、平底，上口盖一片玻璃片"
+    },
+    {
+     "name": "镊子",
+     "icon": "tweezers",
+     "draw": "两条从同一端张开的直臂、前端并拢"
+    },
+    {
+     "name": "玻璃片",
+     "icon": "glass-plate",
+     "draw": "平行四边形薄片、表面一道反光短线"
+    }
    ],
    "steps": [
     "用集气瓶收集一瓶干燥的氯气。",
@@ -385,8 +585,16 @@
    "name": "氯离子的检验",
    "kind": "必做",
    "equip": [
-    { "name": "试管", "icon": "test-tube", "draw": "上口平齐、下底圆弧的细长玻璃管，管身一道刻度线" },
-    { "name": "胶头滴管", "icon": "dropper", "draw": "上端胶头、下接细长玻璃管、末端收细" }
+    {
+     "name": "试管",
+     "icon": "test-tube",
+     "draw": "上口平齐、下底圆弧的细长管，管身一道刻度线"
+    },
+    {
+     "name": "胶头滴管",
+     "icon": "dropper",
+     "draw": "上端胶头、下接细长玻璃管、末端收细"
+    }
    ],
    "steps": [
     "三支试管分别加入少量稀盐酸、NaCl 溶液、Na₂CO₃ 溶液。",
@@ -414,14 +622,46 @@
    "name": "配制 100 mL 1.00 mol/L NaCl 溶液",
    "kind": "必做",
    "equip": [
-    { "name": "天平", "icon": "balance", "draw": "中央一根立柱加横梁，两端各挂一个托盘，立柱上一个指针" },
-    { "name": "药匙", "icon": "spatula", "draw": "细长柄，前端为一个浅勺" },
-    { "name": "滤纸", "icon": "filter-paper", "draw": "一个正圆，表示圆形滤纸（称量时垫用）" },
-    { "name": "烧杯", "icon": "beaker", "draw": "上口略宽、杯口带小嘴、杯身一侧有三道刻度线的圆底柱形杯" },
-    { "name": "玻璃棒", "icon": "glass-rod", "draw": "一条斜置的细长直棒，两端圆头" },
-    { "name": "容量瓶", "icon": "volumetric-flask", "draw": "细颈带塞、颈部一道刻度线、下接梨形瓶身、平底" },
-    { "name": "胶头滴管", "icon": "dropper", "draw": "上端胶头、下接细长玻璃管、末端收细" },
-    { "name": "试剂瓶", "icon": "reagent-bottle", "draw": "方形瓶身、短颈、带塞，瓶身中部一道标签线" }
+    {
+     "name": "天平",
+     "icon": "balance",
+     "draw": "中央立柱加横梁、两端各挂托盘、立柱上一个指针"
+    },
+    {
+     "name": "药匙",
+     "icon": "spatula",
+     "draw": "细长柄、前端一个浅勺"
+    },
+    {
+     "name": "滤纸",
+     "icon": "filter-paper",
+     "draw": "一个正圆"
+    },
+    {
+     "name": "烧杯",
+     "icon": "beaker",
+     "draw": "上口略宽、杯口带小嘴、杯身三道刻度的圆底柱形杯"
+    },
+    {
+     "name": "玻璃棒",
+     "icon": "glass-rod",
+     "draw": "斜置细长直棒、两端圆头"
+    },
+    {
+     "name": "容量瓶",
+     "icon": "volumetric-flask",
+     "draw": "细颈带塞、颈部一道刻度线、下接梨形瓶身"
+    },
+    {
+     "name": "胶头滴管",
+     "icon": "dropper",
+     "draw": "上端胶头、下接细长玻璃管、末端收细"
+    },
+    {
+     "name": "试剂瓶",
+     "icon": "reagent-bottle",
+     "draw": "方形瓶身、短颈带塞、瓶身中部一道标签线"
+    }
    ],
    "steps": [
     "计算：m = c·V·M = 1.00 mol/L × 0.100 L × 58.5 g/mol = 5.85 g。",
@@ -454,14 +694,46 @@
    "name": "配制一定物质的量浓度的溶液",
    "kind": "必做",
    "equip": [
-    { "name": "烧杯", "icon": "beaker", "draw": "上口略宽、杯口带小嘴、杯身一侧有三道刻度线的圆底柱形杯" },
-    { "name": "容量瓶", "icon": "volumetric-flask", "draw": "细颈带塞、颈部一道刻度线、下接梨形瓶身、平底" },
-    { "name": "量筒", "icon": "graduated-cylinder", "draw": "细长直筒、底部带底座，筒身三道刻度线" },
-    { "name": "胶头滴管", "icon": "dropper", "draw": "上端胶头、下接细长玻璃管、末端收细" },
-    { "name": "玻璃棒", "icon": "glass-rod", "draw": "一条斜置的细长直棒，两端圆头" },
-    { "name": "天平", "icon": "balance", "draw": "中央一根立柱加横梁，两端各挂一个托盘，立柱上一个指针" },
-    { "name": "药匙", "icon": "spatula", "draw": "细长柄，前端为一个浅勺" },
-    { "name": "试剂瓶", "icon": "reagent-bottle", "draw": "方形瓶身、短颈、带塞，瓶身中部一道标签线" }
+    {
+     "name": "烧杯",
+     "icon": "beaker",
+     "draw": "上口略宽、杯口带小嘴、杯身三道刻度的圆底柱形杯"
+    },
+    {
+     "name": "容量瓶",
+     "icon": "volumetric-flask",
+     "draw": "细颈带塞、颈部一道刻度线、下接梨形瓶身"
+    },
+    {
+     "name": "量筒",
+     "icon": "graduated-cylinder",
+     "draw": "细长直筒、底部带底座，筒身三道刻度"
+    },
+    {
+     "name": "胶头滴管",
+     "icon": "dropper",
+     "draw": "上端胶头、下接细长玻璃管、末端收细"
+    },
+    {
+     "name": "玻璃棒",
+     "icon": "glass-rod",
+     "draw": "斜置细长直棒、两端圆头"
+    },
+    {
+     "name": "天平",
+     "icon": "balance",
+     "draw": "中央立柱加横梁、两端各挂托盘、立柱上一个指针"
+    },
+    {
+     "name": "药匙",
+     "icon": "spatula",
+     "draw": "细长柄、前端一个浅勺"
+    },
+    {
+     "name": "试剂瓶",
+     "icon": "reagent-bottle",
+     "draw": "方形瓶身、短颈带塞、瓶身中部一道标签线"
+    }
    ],
    "steps": [
     "配 100 mL 1.00 mol/L NaCl：计算需 5.85 g → 称量 → 烧杯中加入 40 mL 蒸馏水搅拌溶解。",
@@ -494,8 +766,16 @@
    "name": "氢氧化铁与氢氧化亚铁的生成",
    "kind": "必做",
    "equip": [
-    { "name": "试管", "icon": "test-tube", "draw": "上口平齐、下底圆弧的细长玻璃管，管身一道刻度线" },
-    { "name": "胶头滴管", "icon": "dropper", "draw": "上端胶头、下接细长玻璃管、末端收细" }
+    {
+     "name": "试管",
+     "icon": "test-tube",
+     "draw": "上口平齐、下底圆弧的细长管，管身一道刻度线"
+    },
+    {
+     "name": "胶头滴管",
+     "icon": "dropper",
+     "draw": "上端胶头、下接细长玻璃管、末端收细"
+    }
    ],
    "steps": [
     "两支试管分别加入少量 FeCl₃ 溶液和 FeSO₄ 溶液。",
@@ -522,8 +802,16 @@
    "name": "KSCN 检验 Fe³⁺",
    "kind": "必做",
    "equip": [
-    { "name": "试管", "icon": "test-tube", "draw": "上口平齐、下底圆弧的细长玻璃管，管身一道刻度线" },
-    { "name": "胶头滴管", "icon": "dropper", "draw": "上端胶头、下接细长玻璃管、末端收细" }
+    {
+     "name": "试管",
+     "icon": "test-tube",
+     "draw": "上口平齐、下底圆弧的细长管，管身一道刻度线"
+    },
+    {
+     "name": "胶头滴管",
+     "icon": "dropper",
+     "draw": "上端胶头、下接细长玻璃管、末端收细"
+    }
    ],
    "steps": [
     "两支试管分别加入少量 FeCl₃ 溶液和 FeCl₂ 溶液。",
@@ -550,9 +838,21 @@
    "name": "Fe³⁺ 与 Fe²⁺ 的相互转化",
    "kind": "必做",
    "equip": [
-    { "name": "试管", "icon": "test-tube", "draw": "上口平齐、下底圆弧的细长玻璃管，管身一道刻度线" },
-    { "name": "药匙", "icon": "spatula", "draw": "细长柄，前端为一个浅勺" },
-    { "name": "胶头滴管", "icon": "dropper", "draw": "上端胶头、下接细长玻璃管、末端收细" }
+    {
+     "name": "试管",
+     "icon": "test-tube",
+     "draw": "上口平齐、下底圆弧的细长管，管身一道刻度线"
+    },
+    {
+     "name": "药匙",
+     "icon": "spatula",
+     "draw": "细长柄、前端一个浅勺"
+    },
+    {
+     "name": "胶头滴管",
+     "icon": "dropper",
+     "draw": "上端胶头、下接细长玻璃管、末端收细"
+    }
    ],
    "steps": [
     "取 2 mL FeCl₃ 溶液，加入过量铁粉，振荡至充分反应。",
@@ -581,9 +881,21 @@
    "name": "铝与盐酸的反应",
    "kind": "必做",
    "equip": [
-    { "name": "试管", "icon": "test-tube", "draw": "上口平齐、下底圆弧的细长玻璃管，管身一道刻度线" },
-    { "name": "镊子", "icon": "tweezers", "draw": "两条从同一端张开的直臂，前端并拢" },
-    { "name": "火柴", "icon": "matches", "draw": "一根竖直短棒，顶端一团火焰" }
+    {
+     "name": "试管",
+     "icon": "test-tube",
+     "draw": "上口平齐、下底圆弧的细长管，管身一道刻度线"
+    },
+    {
+     "name": "镊子",
+     "icon": "tweezers",
+     "draw": "两条从同一端张开的直臂、前端并拢"
+    },
+    {
+     "name": "火柴",
+     "icon": "matches",
+     "draw": "一根竖直短棒、顶端一团火焰"
+    }
    ],
    "steps": [
     "试管中加入 5 mL 盐酸，放入一小块铝片，观察气泡情况。",
@@ -610,10 +922,26 @@
    "name": "铝、氧化铝与氢氧化钠溶液的反应",
    "kind": "必做",
    "equip": [
-    { "name": "试管", "icon": "test-tube", "draw": "上口平齐、下底圆弧的细长玻璃管，管身一道刻度线" },
-    { "name": "砂纸", "icon": "sandpaper", "draw": "长方形纸片，表面画几道短斜线表示磨粒" },
-    { "name": "镊子", "icon": "tweezers", "draw": "两条从同一端张开的直臂，前端并拢" },
-    { "name": "火柴", "icon": "matches", "draw": "一根竖直短棒，顶端一团火焰" }
+    {
+     "name": "试管",
+     "icon": "test-tube",
+     "draw": "上口平齐、下底圆弧的细长管，管身一道刻度线"
+    },
+    {
+     "name": "砂纸",
+     "icon": "sandpaper",
+     "draw": "长方形纸片、表面几道短斜线表示磨粒"
+    },
+    {
+     "name": "镊子",
+     "icon": "tweezers",
+     "draw": "两条从同一端张开的直臂、前端并拢"
+    },
+    {
+     "name": "火柴",
+     "icon": "matches",
+     "draw": "一根竖直短棒、顶端一团火焰"
+    }
    ],
    "steps": [
     "两支试管各加入少量 NaOH 溶液。",
@@ -642,10 +970,26 @@
    "name": "铁及其化合物的性质",
    "kind": "必做",
    "equip": [
-    { "name": "试管", "icon": "test-tube", "draw": "上口平齐、下底圆弧的细长玻璃管，管身一道刻度线" },
-    { "name": "胶头滴管", "icon": "dropper", "draw": "上端胶头、下接细长玻璃管、末端收细" },
-    { "name": "药匙", "icon": "spatula", "draw": "细长柄，前端为一个浅勺" },
-    { "name": "镊子", "icon": "tweezers", "draw": "两条从同一端张开的直臂，前端并拢" }
+    {
+     "name": "试管",
+     "icon": "test-tube",
+     "draw": "上口平齐、下底圆弧的细长管，管身一道刻度线"
+    },
+    {
+     "name": "胶头滴管",
+     "icon": "dropper",
+     "draw": "上端胶头、下接细长玻璃管、末端收细"
+    },
+    {
+     "name": "药匙",
+     "icon": "spatula",
+     "draw": "细长柄、前端一个浅勺"
+    },
+    {
+     "name": "镊子",
+     "icon": "tweezers",
+     "draw": "两条从同一端张开的直臂、前端并拢"
+    }
    ],
    "steps": [
     "把一段铁丝放入 2 mL CuSO₄ 溶液，过一会儿取出观察。",
@@ -682,11 +1026,31 @@
    "name": "铁与水蒸气的反应",
    "kind": "演示",
    "equip": [
-    { "name": "试管", "icon": "test-tube", "draw": "上口平齐、下底圆弧的细长玻璃管，管身一道刻度线" },
-    { "name": "酒精灯", "icon": "alcohol-lamp", "draw": "下宽上收的灯体、短颈、带灯芯与火焰" },
-    { "name": "导管", "icon": "delivery-tube", "draw": "一条先竖后横的折弯玻璃管" },
-    { "name": "水槽", "icon": "trough", "draw": "敞口方槽，槽内画一道波浪线表示水面" },
-    { "name": "火柴", "icon": "matches", "draw": "一根竖直短棒，顶端一团火焰" }
+    {
+     "name": "试管",
+     "icon": "test-tube",
+     "draw": "上口平齐、下底圆弧的细长管，管身一道刻度线"
+    },
+    {
+     "name": "酒精灯",
+     "icon": "alcohol-lamp",
+     "draw": "下宽上收的灯体、短颈、带灯芯与火焰"
+    },
+    {
+     "name": "导管",
+     "icon": "delivery-tube",
+     "draw": "先竖后横的折弯玻璃管"
+    },
+    {
+     "name": "水槽",
+     "icon": "trough",
+     "draw": "敞口方槽、槽内一道波浪线表示水面"
+    },
+    {
+     "name": "火柴",
+     "icon": "matches",
+     "draw": "一根竖直短棒、顶端一团火焰"
+    }
    ],
    "steps": [
     "按图 3-5 组装：试管底部放湿棉花提供水蒸气，中部放铁粉。",
@@ -714,8 +1078,16 @@
    "name": "卤素单质间的置换反应",
    "kind": "必做",
    "equip": [
-    { "name": "试管", "icon": "test-tube", "draw": "上口平齐、下底圆弧的细长玻璃管，管身一道刻度线" },
-    { "name": "胶头滴管", "icon": "dropper", "draw": "上端胶头、下接细长玻璃管、末端收细" }
+    {
+     "name": "试管",
+     "icon": "test-tube",
+     "draw": "上口平齐、下底圆弧的细长管，管身一道刻度线"
+    },
+    {
+     "name": "胶头滴管",
+     "icon": "dropper",
+     "draw": "上端胶头、下接细长玻璃管、末端收细"
+    }
    ],
    "steps": [
     "取少量 KBr 溶液于试管中，滴加氯水，观察颜色。",
@@ -744,15 +1116,51 @@
    "name": "同周期、同主族元素性质的递变",
    "kind": "必做",
    "equip": [
-    { "name": "点滴板", "icon": "spot-plate", "draw": "长方形板面，板内一横排几个圆形凹穴" },
-    { "name": "试管", "icon": "test-tube", "draw": "上口平齐、下底圆弧的细长玻璃管，管身一道刻度线" },
-    { "name": "试管架", "icon": "test-tube-rack", "draw": "横板加两根立柱，板上几个圆孔表示插孔" },
-    { "name": "量筒", "icon": "graduated-cylinder", "draw": "细长直筒、底部带底座，筒身三道刻度线" },
-    { "name": "胶头滴管", "icon": "dropper", "draw": "上端胶头、下接细长玻璃管、末端收细" },
-    { "name": "酒精灯", "icon": "alcohol-lamp", "draw": "下宽上收的灯体、短颈、带灯芯与火焰" },
-    { "name": "镊子", "icon": "tweezers", "draw": "两条从同一端张开的直臂，前端并拢" },
-    { "name": "砂纸", "icon": "sandpaper", "draw": "长方形纸片，表面画几道短斜线表示磨粒" },
-    { "name": "火柴", "icon": "matches", "draw": "一根竖直短棒，顶端一团火焰" }
+    {
+     "name": "点滴板",
+     "icon": "spot-plate",
+     "draw": "长方形板面、板内一横排圆形凹穴"
+    },
+    {
+     "name": "试管",
+     "icon": "test-tube",
+     "draw": "上口平齐、下底圆弧的细长管，管身一道刻度线"
+    },
+    {
+     "name": "试管架",
+     "icon": "test-tube-rack",
+     "draw": "横板加两根立柱、板上几个插孔"
+    },
+    {
+     "name": "量筒",
+     "icon": "graduated-cylinder",
+     "draw": "细长直筒、底部带底座，筒身三道刻度"
+    },
+    {
+     "name": "胶头滴管",
+     "icon": "dropper",
+     "draw": "上端胶头、下接细长玻璃管、末端收细"
+    },
+    {
+     "name": "酒精灯",
+     "icon": "alcohol-lamp",
+     "draw": "下宽上收的灯体、短颈、带灯芯与火焰"
+    },
+    {
+     "name": "镊子",
+     "icon": "tweezers",
+     "draw": "两条从同一端张开的直臂、前端并拢"
+    },
+    {
+     "name": "砂纸",
+     "icon": "sandpaper",
+     "draw": "长方形纸片、表面几道短斜线表示磨粒"
+    },
+    {
+     "name": "火柴",
+     "icon": "matches",
+     "draw": "一根竖直短棒、顶端一团火焰"
+    }
    ],
    "steps": [
     "点滴板 3 个孔穴各滴 3 滴 NaBr 溶液、NaI 溶液、新制氯水；向 NaBr、NaI 中各滴 3 滴新制氯水，观察并与氯水颜色比较。",

@@ -1,178 +1,446 @@
 [
  {
-  "id": "beaker",
-  "name": "烧杯"
- },
- {
-  "id": "test-tube",
-  "name": "试管"
- },
- {
-  "id": "test-tube-clamp",
-  "name": "试管夹"
- },
- {
-  "id": "test-tube-rack",
-  "name": "试管架"
+  "id": "acid-burette",
+  "name": "酸式滴定管",
+  "group": "量取与称量",
+  "draw": "细长管、中部一个横向旋塞、下接尖嘴，管身两道刻度"
  },
  {
   "id": "alcohol-lamp",
-  "name": "酒精灯"
- },
- {
-  "id": "crucible",
-  "name": "坩埚"
- },
- {
-  "id": "crucible-tongs",
-  "name": "坩埚钳"
- },
- {
-  "id": "tripod",
-  "name": "三脚架"
- },
- {
-  "id": "wire-gauze",
-  "name": "陶土网"
- },
- {
-  "id": "glass-rod",
-  "name": "玻璃棒"
- },
- {
-  "id": "dropper",
-  "name": "胶头滴管"
- },
- {
-  "id": "graduated-cylinder",
-  "name": "量筒"
- },
- {
-  "id": "volumetric-flask",
-  "name": "容量瓶"
+  "name": "酒精灯",
+  "group": "加热",
+  "draw": "下宽上收的灯体、短颈、带灯芯与火焰"
  },
  {
   "id": "balance",
-  "name": "天平"
+  "name": "天平",
+  "group": "量取与称量",
+  "draw": "中央立柱加横梁、两端各挂托盘、立柱上一个指针"
  },
  {
-  "id": "spatula",
-  "name": "药匙"
+  "id": "base-burette",
+  "name": "碱式滴定管",
+  "group": "量取与称量",
+  "draw": "细长管、中部一个橡皮球（小圆）、下接尖嘴，管身两道刻度"
  },
  {
-  "id": "tweezers",
-  "name": "镊子"
+  "id": "beaker",
+  "name": "烧杯",
+  "group": "容器",
+  "draw": "上口略宽、杯口带小嘴、杯身三道刻度的圆底柱形杯"
  },
  {
-  "id": "filter-paper",
-  "name": "滤纸"
- },
- {
-  "id": "funnel",
-  "name": "漏斗"
- },
- {
-  "id": "wash-bottle",
-  "name": "洗气瓶"
- },
- {
-  "id": "gas-jar",
-  "name": "集气瓶"
- },
- {
-  "id": "glass-plate",
-  "name": "玻璃片"
- },
- {
-  "id": "wire-loop",
-  "name": "铂丝"
- },
- {
-  "id": "cobalt-glass",
-  "name": "蓝色钴玻璃"
- },
- {
-  "id": "spot-plate",
-  "name": "点滴板"
- },
- {
-  "id": "graphite-electrode",
-  "name": "石墨电极"
- },
- {
-  "id": "power-source",
-  "name": "电源"
- },
- {
-  "id": "wire",
-  "name": "导线"
- },
- {
-  "id": "round-flask",
-  "name": "圆底烧瓶"
- },
- {
-  "id": "separating-funnel",
-  "name": "分液漏斗"
- },
- {
-  "id": "iron-stand",
-  "name": "铁架台"
- },
- {
-  "id": "delivery-tube",
-  "name": "导管"
- },
- {
-  "id": "drying-tube",
-  "name": "干燥管"
- },
- {
-  "id": "ph-paper",
-  "name": "pH试纸"
- },
- {
-  "id": "thermometer",
-  "name": "温度计"
- },
- {
-  "id": "trough",
-  "name": "水槽"
- },
- {
-  "id": "evaporating-dish",
-  "name": "蒸发皿"
- },
- {
-  "id": "hard-glass-tube",
-  "name": "硬质玻璃管"
- },
- {
-  "id": "sandpaper",
-  "name": "砂纸"
- },
- {
-  "id": "matches",
-  "name": "火柴"
- },
- {
-  "id": "laser-pen",
-  "name": "激光笔"
+  "id": "buchner-funnel",
+  "name": "布氏漏斗",
+  "group": "分离与净化",
+  "draw": "宽口漏斗、下接一段短直管（瓷质抽滤用）"
  },
  {
   "id": "bulb",
-  "name": "小灯泡"
+  "name": "小灯泡",
+  "group": "电学与气体装置",
+  "draw": "上部圆形灯泡、下部带螺纹灯座"
  },
  {
-  "id": "pipe-clay-triangle",
-  "name": "泥三角"
+  "id": "cobalt-glass",
+  "name": "蓝色钴玻璃",
+  "group": "夹持与辅助",
+  "draw": "一个圆片、表面几道斜短线表示滤光"
  },
  {
-  "id": "reagent-bottle",
-  "name": "试剂瓶"
+  "id": "combustion-spoon",
+  "name": "燃烧匙",
+  "group": "加热",
+  "draw": "一根斜柄，前端一个向上开口的浅勺"
+ },
+ {
+  "id": "conical-flask",
+  "name": "锥形瓶",
+  "group": "容器",
+  "draw": "细颈、下接梯形瓶身、平底"
+ },
+ {
+  "id": "crucible",
+  "name": "坩埚",
+  "group": "加热",
+  "draw": "上口略宽的浅杯，上沿一条横线表示盖"
+ },
+ {
+  "id": "crucible-tongs",
+  "name": "坩埚钳",
+  "group": "加热",
+  "draw": "两条自支点张开的长臂，前端为向外弯的钳口"
+ },
+ {
+  "id": "delivery-tube",
+  "name": "导管",
+  "group": "分离与净化",
+  "draw": "先竖后横的折弯玻璃管"
+ },
+ {
+  "id": "desiccator",
+  "name": "干燥器",
+  "group": "分离与净化",
+  "draw": "方形底座、上面一个穹形盖"
+ },
+ {
+  "id": "distillation-flask",
+  "name": "蒸馏烧瓶",
+  "group": "容器",
+  "draw": "圆底瓶身、上接细颈，颈部斜出一根支管"
+ },
+ {
+  "id": "distillation-head",
+  "name": "蒸馏头",
+  "group": "冷凝与蒸馏",
+  "draw": "一根竖管，侧上方斜出一根支管"
+ },
+ {
+  "id": "dropper",
+  "name": "胶头滴管",
+  "group": "量取与称量",
+  "draw": "上端胶头、下接细长玻璃管、末端收细"
+ },
+ {
+  "id": "dropping-bottle",
+  "name": "滴瓶",
+  "group": "容器",
+  "draw": "细口瓶身，瓶塞上连一根滴管"
+ },
+ {
+  "id": "drying-tube",
+  "name": "干燥管",
+  "group": "分离与净化",
+  "draw": "中部一个球形鼓包、两端各接一段短直管"
+ },
+ {
+  "id": "evaporating-dish",
+  "name": "蒸发皿",
+  "group": "加热",
+  "draw": "浅口圆皿，口沿外撇、下为圆弧底"
+ },
+ {
+  "id": "filter-paper",
+  "name": "滤纸",
+  "group": "分离与净化",
+  "draw": "一个正圆"
+ },
+ {
+  "id": "flat-bottom-flask",
+  "name": "平底烧瓶",
+  "group": "容器",
+  "draw": "细颈、圆肩、直筒平底"
+ },
+ {
+  "id": "funnel",
+  "name": "漏斗",
+  "group": "分离与净化",
+  "draw": "宽口锥形斗、下接细长直颈、颈端斜切"
+ },
+ {
+  "id": "gas-jar",
+  "name": "集气瓶",
+  "group": "容器",
+  "draw": "直筒瓶身、平底，上口盖一片玻璃片"
+ },
+ {
+  "id": "glass-plate",
+  "name": "玻璃片",
+  "group": "夹持与辅助",
+  "draw": "平行四边形薄片、表面一道反光短线"
+ },
+ {
+  "id": "glass-rod",
+  "name": "玻璃棒",
+  "group": "夹持与辅助",
+  "draw": "斜置细长直棒、两端圆头"
+ },
+ {
+  "id": "goggles",
+  "name": "护目镜",
+  "group": "夹持与辅助",
+  "draw": "一条弧形镜框，下方两个带圆角的镜片"
+ },
+ {
+  "id": "graduated-cylinder",
+  "name": "量筒",
+  "group": "量取与称量",
+  "draw": "细长直筒、底部带底座，筒身三道刻度"
+ },
+ {
+  "id": "graphite-electrode",
+  "name": "石墨电极",
+  "group": "电学与气体装置",
+  "draw": "两根竖直平行棒、上端各留引线"
+ },
+ {
+  "id": "hard-glass-tube",
+  "name": "硬质玻璃管",
+  "group": "容器",
+  "draw": "横放的长圆筒、两端平口，下侧一团火焰"
+ },
+ {
+  "id": "hot-plate",
+  "name": "加热电炉",
+  "group": "加热",
+  "draw": "方形机箱，上面一个低矮加热盘，右下一个小旋钮"
+ },
+ {
+  "id": "iron-ring",
+  "name": "铁圈",
+  "group": "夹持与辅助",
+  "draw": "一个扁圆环，侧面一根短杆"
+ },
+ {
+  "id": "iron-stand",
+  "name": "铁架台",
+  "group": "夹持与辅助",
+  "draw": "底板加竖直铁杆、杆上伸出横臂、横臂末端一个铁圈"
+ },
+ {
+  "id": "kipp-generator",
+  "name": "启普发生器",
+  "group": "电学与气体装置",
+  "draw": "上部一个球形漏斗、中部一个带活塞的葫芦形瓶体、下部一个半球底"
  },
  {
   "id": "knife",
-  "name": "小刀"
+  "name": "小刀",
+  "group": "夹持与辅助",
+  "draw": "斜置的四边形刀身加一小段刀柄"
+ },
+ {
+  "id": "laser-pen",
+  "name": "激光笔",
+  "group": "夹持与辅助",
+  "draw": "长方形笔身、右端射出三条发散细线"
+ },
+ {
+  "id": "liebig-condenser",
+  "name": "直形冷凝管",
+  "group": "冷凝与蒸馏",
+  "draw": "竖置外管、内部一根贯通直管、上下各一个侧嘴"
+ },
+ {
+  "id": "long-neck-funnel",
+  "name": "长颈漏斗",
+  "group": "分离与净化",
+  "draw": "上口一个小喇叭、下接细长直颈、颈端斜切"
+ },
+ {
+  "id": "matches",
+  "name": "火柴",
+  "group": "夹持与辅助",
+  "draw": "一根竖直短棒、顶端一团火焰"
+ },
+ {
+  "id": "mortar",
+  "name": "研钵",
+  "group": "夹持与辅助",
+  "draw": "碗形钵体、一支斜置的杵"
+ },
+ {
+  "id": "narrow-mouth-bottle",
+  "name": "细口瓶",
+  "group": "容器",
+  "draw": "细颈、方肩直筒瓶身，瓶身中部一道标签线"
+ },
+ {
+  "id": "ph-paper",
+  "name": "pH试纸",
+  "group": "量取与称量",
+  "draw": "长方形纸片、竖向等分为若干小格"
+ },
+ {
+  "id": "pipe-clay-triangle",
+  "name": "泥三角",
+  "group": "加热",
+  "draw": "一个正三角形"
+ },
+ {
+  "id": "pipette",
+  "name": "移液管",
+  "group": "量取与称量",
+  "draw": "细长管、上端一个吸球、下端收成尖嘴，管身两道刻度"
+ },
+ {
+  "id": "power-source",
+  "name": "电源",
+  "group": "电学与气体装置",
+  "draw": "长方形电池盒、内部长短交替的电池符号、两侧引出接线"
+ },
+ {
+  "id": "reagent-bottle",
+  "name": "试剂瓶",
+  "group": "容器",
+  "draw": "方形瓶身、短颈带塞、瓶身中部一道标签线"
+ },
+ {
+  "id": "receiver-adapter",
+  "name": "牛角管",
+  "group": "冷凝与蒸馏",
+  "draw": "先竖后弯的接管，末端平口"
+ },
+ {
+  "id": "round-flask",
+  "name": "圆底烧瓶",
+  "group": "容器",
+  "draw": "圆球形瓶体、上接竖直细颈"
+ },
+ {
+  "id": "rubber-stopper",
+  "name": "橡皮塞",
+  "group": "夹持与辅助",
+  "draw": "上宽下窄的梯形块、中部一道槽线"
+ },
+ {
+  "id": "sandpaper",
+  "name": "砂纸",
+  "group": "夹持与辅助",
+  "draw": "长方形纸片、表面几道短斜线表示磨粒"
+ },
+ {
+  "id": "separating-funnel",
+  "name": "分液漏斗",
+  "group": "分离与净化",
+  "draw": "上为带塞短颈、中部倒锥形斗体、下接带旋塞的细管"
+ },
+ {
+  "id": "spatula",
+  "name": "药匙",
+  "group": "夹持与辅助",
+  "draw": "细长柄、前端一个浅勺"
+ },
+ {
+  "id": "spherical-condenser",
+  "name": "球形冷凝管",
+  "group": "冷凝与蒸馏",
+  "draw": "竖置外管、内部两处球形鼓包、上下各一个侧嘴"
+ },
+ {
+  "id": "spot-plate",
+  "name": "点滴板",
+  "group": "夹持与辅助",
+  "draw": "长方形板面、板内一横排圆形凹穴"
+ },
+ {
+  "id": "squeeze-bottle",
+  "name": "洗瓶",
+  "group": "分离与净化",
+  "draw": "瓶身加瓶盖、盖上一根弯管向上伸出"
+ },
+ {
+  "id": "suction-flask",
+  "name": "抽滤瓶",
+  "group": "分离与净化",
+  "draw": "细颈、圆肩瓶身、瓶侧一根支管"
+ },
+ {
+  "id": "test-tube",
+  "name": "试管",
+  "group": "容器",
+  "draw": "上口平齐、下底圆弧的细长管，管身一道刻度线"
+ },
+ {
+  "id": "test-tube-brush",
+  "name": "试管刷",
+  "group": "夹持与辅助",
+  "draw": "一根直柄，下端三圈横向刷毛"
+ },
+ {
+  "id": "test-tube-clamp",
+  "name": "试管夹",
+  "group": "夹持与辅助",
+  "draw": "一根斜柄、前端张开的两片钳口"
+ },
+ {
+  "id": "test-tube-rack",
+  "name": "试管架",
+  "group": "夹持与辅助",
+  "draw": "横板加两根立柱、板上几个插孔"
+ },
+ {
+  "id": "thermometer",
+  "name": "温度计",
+  "group": "量取与称量",
+  "draw": "细长管、下端球形液泡、管侧三道刻度"
+ },
+ {
+  "id": "three-neck-flask",
+  "name": "三口烧瓶",
+  "group": "容器",
+  "draw": "圆底瓶身，中间一个竖口、两侧各一个斜口"
+ },
+ {
+  "id": "tripod",
+  "name": "三脚架",
+  "group": "加热",
+  "draw": "上口一个圆环、下接三条外撇的腿"
+ },
+ {
+  "id": "trough",
+  "name": "水槽",
+  "group": "分离与净化",
+  "draw": "敞口方槽、槽内一道波浪线表示水面"
+ },
+ {
+  "id": "tweezers",
+  "name": "镊子",
+  "group": "夹持与辅助",
+  "draw": "两条从同一端张开的直臂、前端并拢"
+ },
+ {
+  "id": "u-tube",
+  "name": "U形管",
+  "group": "容器",
+  "draw": "两根竖管下端以圆弧相连，两端口平齐"
+ },
+ {
+  "id": "volumetric-flask",
+  "name": "容量瓶",
+  "group": "量取与称量",
+  "draw": "细颈带塞、颈部一道刻度线、下接梨形瓶身"
+ },
+ {
+  "id": "wash-bottle",
+  "name": "洗气瓶",
+  "group": "分离与净化",
+  "draw": "长筒瓶身、瓶口双孔塞、一长一短两根导管插入、瓶内一道液面线"
+ },
+ {
+  "id": "watch-glass",
+  "name": "表面皿",
+  "group": "容器",
+  "draw": "一段浅弧加一条水平口沿，表示碟形"
+ },
+ {
+  "id": "weight",
+  "name": "砝码",
+  "group": "量取与称量",
+  "draw": "方形砝码块，顶部一个提环"
+ },
+ {
+  "id": "wide-mouth-bottle",
+  "name": "广口瓶",
+  "group": "容器",
+  "draw": "直筒粗口瓶身，上口一个短颈加塞"
+ },
+ {
+  "id": "wire",
+  "name": "导线",
+  "group": "电学与气体装置",
+  "draw": "一条折线、两端各一个小圆点"
+ },
+ {
+  "id": "wire-gauze",
+  "name": "陶土网",
+  "group": "加热",
+  "draw": "正方形网面，横竖各一道中线表示网格"
+ },
+ {
+  "id": "wire-loop",
+  "name": "铂丝",
+  "group": "夹持与辅助",
+  "draw": "一根斜柄、顶端弯成小圆环"
  }
 ]

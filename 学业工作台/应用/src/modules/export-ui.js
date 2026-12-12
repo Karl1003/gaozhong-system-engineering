@@ -47,10 +47,16 @@
   }
 
   function toCard(c) {
+    var bk = (window.__CARD_BOOK__ || {})[c.id] || null;
+    var pos = c.position || '';
+    if (bk) {
+      var line = [bk.book, bk.chap, bk.sec].filter(Boolean).join(' · ');
+      pos = pos ? line + '（' + pos + '）' : line;
+    }
     return {
       name: c.title || c.disp_name || c.name || '',
       ex: c.definition || c.ex || '',
-      pos: c.position || '',
+      pos: pos,
       kind: c.kind || '',
       term: c.term,
       gaokao: c.exam || (c.gsrc && c.gsrc.gaokao) || '',

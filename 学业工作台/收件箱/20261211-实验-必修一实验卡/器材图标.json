@@ -1,68 +1,38 @@
 {
  "meta": {
   "title": "必修第一册 实验器材图标",
-  "count": 44,
-  "spec": "64×64 viewBox、单条 path、fill=none、stroke=currentColor、stroke-width 2.2、圆头圆角、无文字、无品牌；同一器材全库只用这一种画法",
-  "note": "cards 为该图标被哪些实验卡使用；空数组表示已备库、本册必修实验暂未用到"
+  "count": 74,
+  "spec": "64×64 viewBox、单条 path、fill=none、stroke=currentColor、stroke-width 2.2、圆头圆角、无文字、无品牌；同一器材全库只用一种画法",
+  "note": "draw 为唯一画法源，卡片里的“要画成什么样”由此回填；segments 为可充当的功能段（发生/收集/净化/干燥/冷凝/加热/导气/夹持/计量/尾气）；cards 为该图标被哪些实验卡使用，空数组表示备库"
  },
+ "groups": [
+  "量取与称量",
+  "加热",
+  "容器",
+  "分离与净化",
+  "电学与气体装置",
+  "夹持与辅助",
+  "冷凝与蒸馏"
+ ],
  "icons": [
   {
-   "id": "beaker",
-   "name": "烧杯",
-   "draw": "上口略宽、杯口带小嘴、杯身一侧有三道刻度线的圆底柱形杯",
-   "file": "icons/beaker.svg",
-   "cards": [
-    "exp-1-1",
-    "exp-1-2",
-    "exp-2-5",
-    "exp-2-6",
-    "exp-2-10",
-    "exp-act-1"
-   ]
-  },
-  {
-   "id": "test-tube",
-   "name": "试管",
-   "draw": "上口平齐、下底圆弧的细长玻璃管，管身一道刻度线",
-   "file": "icons/test-tube.svg",
-   "cards": [
-    "exp-1-3",
-    "exp-2-3",
-    "exp-2-4",
-    "exp-2-5",
-    "exp-2-9",
-    "exp-3-1",
-    "exp-3-2",
-    "exp-3-3",
-    "exp-3-4",
-    "exp-3-5",
-    "exp-act-2",
-    "exp-3-fe-h2o",
-    "exp-4-1",
-    "exp-act-3"
-   ]
-  },
-  {
-   "id": "test-tube-clamp",
-   "name": "试管夹",
-   "draw": "一根斜柄，前端为张开的两片钳口",
-   "file": "icons/test-tube-clamp.svg",
-   "cards": [
-    "exp-2-5"
-   ]
-  },
-  {
-   "id": "test-tube-rack",
-   "name": "试管架",
-   "draw": "横板加两根立柱，板上几个圆孔表示插孔",
-   "file": "icons/test-tube-rack.svg",
-   "cards": [
-    "exp-act-3"
-   ]
+   "id": "acid-burette",
+   "name": "酸式滴定管",
+   "group": "量取与称量",
+   "segments": [
+    "计量"
+   ],
+   "draw": "细长管、中部一个横向旋塞、下接尖嘴，管身两道刻度",
+   "file": "icons/acid-burette.svg",
+   "cards": []
   },
   {
    "id": "alcohol-lamp",
    "name": "酒精灯",
+   "group": "加热",
+   "segments": [
+    "加热"
+   ],
    "draw": "下宽上收的灯体、短颈、带灯芯与火焰",
    "file": "icons/alcohol-lamp.svg",
    "cards": [
@@ -75,9 +45,112 @@
    ]
   },
   {
+   "id": "balance",
+   "name": "天平",
+   "group": "量取与称量",
+   "segments": [
+    "计量"
+   ],
+   "draw": "中央立柱加横梁、两端各挂托盘、立柱上一个指针",
+   "file": "icons/balance.svg",
+   "cards": [
+    "exp-2-10",
+    "exp-act-1"
+   ]
+  },
+  {
+   "id": "base-burette",
+   "name": "碱式滴定管",
+   "group": "量取与称量",
+   "segments": [
+    "计量"
+   ],
+   "draw": "细长管、中部一个橡皮球（小圆）、下接尖嘴，管身两道刻度",
+   "file": "icons/base-burette.svg",
+   "cards": []
+  },
+  {
+   "id": "beaker",
+   "name": "烧杯",
+   "group": "容器",
+   "segments": [
+    "发生",
+    "尾气"
+   ],
+   "draw": "上口略宽、杯口带小嘴、杯身三道刻度的圆底柱形杯",
+   "file": "icons/beaker.svg",
+   "cards": [
+    "exp-1-1",
+    "exp-1-2",
+    "exp-2-5",
+    "exp-2-6",
+    "exp-2-10",
+    "exp-act-1"
+   ]
+  },
+  {
+   "id": "buchner-funnel",
+   "name": "布氏漏斗",
+   "group": "分离与净化",
+   "segments": [
+    "净化"
+   ],
+   "draw": "宽口漏斗、下接一段短直管（瓷质抽滤用）",
+   "file": "icons/buchner-funnel.svg",
+   "cards": []
+  },
+  {
+   "id": "bulb",
+   "name": "小灯泡",
+   "group": "电学与气体装置",
+   "segments": [],
+   "draw": "上部圆形灯泡、下部带螺纹灯座",
+   "file": "icons/bulb.svg",
+   "cards": [
+    "exp-1-2"
+   ]
+  },
+  {
+   "id": "cobalt-glass",
+   "name": "蓝色钴玻璃",
+   "group": "夹持与辅助",
+   "segments": [],
+   "draw": "一个圆片、表面几道斜短线表示滤光",
+   "file": "icons/cobalt-glass.svg",
+   "cards": [
+    "exp-2-6"
+   ]
+  },
+  {
+   "id": "combustion-spoon",
+   "name": "燃烧匙",
+   "group": "加热",
+   "segments": [
+    "加热"
+   ],
+   "draw": "一根斜柄，前端一个向上开口的浅勺",
+   "file": "icons/combustion-spoon.svg",
+   "cards": []
+  },
+  {
+   "id": "conical-flask",
+   "name": "锥形瓶",
+   "group": "容器",
+   "segments": [
+    "发生"
+   ],
+   "draw": "细颈、下接梯形瓶身、平底",
+   "file": "icons/conical-flask.svg",
+   "cards": []
+  },
+  {
    "id": "crucible",
    "name": "坩埚",
-   "draw": "上口略宽的浅杯，上沿画一条横线表示坩埚盖",
+   "group": "加热",
+   "segments": [
+    "加热"
+   ],
+   "draw": "上口略宽的浅杯，上沿一条横线表示盖",
    "file": "icons/crucible.svg",
    "cards": [
     "exp-2-2"
@@ -86,6 +159,8 @@
   {
    "id": "crucible-tongs",
    "name": "坩埚钳",
+   "group": "加热",
+   "segments": [],
    "draw": "两条自支点张开的长臂，前端为向外弯的钳口",
    "file": "icons/crucible-tongs.svg",
    "cards": [
@@ -93,37 +168,60 @@
    ]
   },
   {
-   "id": "tripod",
-   "name": "三脚架",
-   "draw": "上口一个圆环、下接三条外撇的腿",
-   "file": "icons/tripod.svg",
+   "id": "delivery-tube",
+   "name": "导管",
+   "group": "分离与净化",
+   "segments": [
+    "导气"
+   ],
+   "draw": "先竖后横的折弯玻璃管",
+   "file": "icons/delivery-tube.svg",
    "cards": [
-    "exp-1-1",
-    "exp-2-2"
+    "exp-2-5",
+    "exp-2-7",
+    "exp-3-fe-h2o"
    ]
   },
   {
-   "id": "wire-gauze",
-   "name": "陶土网",
-   "draw": "正方形网面，横竖各一道中线表示网格",
-   "file": "icons/wire-gauze.svg",
-   "cards": [
-    "exp-1-1"
-   ]
+   "id": "desiccator",
+   "name": "干燥器",
+   "group": "分离与净化",
+   "segments": [
+    "干燥"
+   ],
+   "draw": "方形底座、上面一个穹形盖",
+   "file": "icons/desiccator.svg",
+   "cards": []
   },
   {
-   "id": "glass-rod",
-   "name": "玻璃棒",
-   "draw": "一条斜置的细长直棒，两端圆头",
-   "file": "icons/glass-rod.svg",
-   "cards": [
-    "exp-2-10",
-    "exp-act-1"
-   ]
+   "id": "distillation-flask",
+   "name": "蒸馏烧瓶",
+   "group": "容器",
+   "segments": [
+    "发生"
+   ],
+   "draw": "圆底瓶身、上接细颈，颈部斜出一根支管",
+   "file": "icons/distillation-flask.svg",
+   "cards": []
+  },
+  {
+   "id": "distillation-head",
+   "name": "蒸馏头",
+   "group": "冷凝与蒸馏",
+   "segments": [
+    "冷凝"
+   ],
+   "draw": "一根竖管，侧上方斜出一根支管",
+   "file": "icons/distillation-head.svg",
+   "cards": []
   },
   {
    "id": "dropper",
    "name": "胶头滴管",
+   "group": "量取与称量",
+   "segments": [
+    "计量"
+   ],
    "draw": "上端胶头、下接细长玻璃管、末端收细",
    "file": "icons/dropper.svg",
    "cards": [
@@ -143,9 +241,127 @@
    ]
   },
   {
+   "id": "dropping-bottle",
+   "name": "滴瓶",
+   "group": "容器",
+   "segments": [],
+   "draw": "细口瓶身，瓶塞上连一根滴管",
+   "file": "icons/dropping-bottle.svg",
+   "cards": []
+  },
+  {
+   "id": "drying-tube",
+   "name": "干燥管",
+   "group": "分离与净化",
+   "segments": [
+    "干燥"
+   ],
+   "draw": "中部一个球形鼓包、两端各接一段短直管",
+   "file": "icons/drying-tube.svg",
+   "cards": []
+  },
+  {
+   "id": "evaporating-dish",
+   "name": "蒸发皿",
+   "group": "加热",
+   "segments": [
+    "加热"
+   ],
+   "draw": "浅口圆皿，口沿外撇、下为圆弧底",
+   "file": "icons/evaporating-dish.svg",
+   "cards": []
+  },
+  {
+   "id": "filter-paper",
+   "name": "滤纸",
+   "group": "分离与净化",
+   "segments": [],
+   "draw": "一个正圆",
+   "file": "icons/filter-paper.svg",
+   "cards": [
+    "exp-2-1",
+    "exp-2-2",
+    "exp-2-10"
+   ]
+  },
+  {
+   "id": "flat-bottom-flask",
+   "name": "平底烧瓶",
+   "group": "容器",
+   "segments": [
+    "发生"
+   ],
+   "draw": "细颈、圆肩、直筒平底",
+   "file": "icons/flat-bottom-flask.svg",
+   "cards": []
+  },
+  {
+   "id": "funnel",
+   "name": "漏斗",
+   "group": "分离与净化",
+   "segments": [
+    "净化",
+    "尾气"
+   ],
+   "draw": "宽口锥形斗、下接细长直颈、颈端斜切",
+   "file": "icons/funnel.svg",
+   "cards": []
+  },
+  {
+   "id": "gas-jar",
+   "name": "集气瓶",
+   "group": "容器",
+   "segments": [
+    "收集"
+   ],
+   "draw": "直筒瓶身、平底，上口盖一片玻璃片",
+   "file": "icons/gas-jar.svg",
+   "cards": [
+    "exp-2-7",
+    "exp-2-8"
+   ]
+  },
+  {
+   "id": "glass-plate",
+   "name": "玻璃片",
+   "group": "夹持与辅助",
+   "segments": [],
+   "draw": "平行四边形薄片、表面一道反光短线",
+   "file": "icons/glass-plate.svg",
+   "cards": [
+    "exp-2-1",
+    "exp-2-8"
+   ]
+  },
+  {
+   "id": "glass-rod",
+   "name": "玻璃棒",
+   "group": "夹持与辅助",
+   "segments": [],
+   "draw": "斜置细长直棒、两端圆头",
+   "file": "icons/glass-rod.svg",
+   "cards": [
+    "exp-2-10",
+    "exp-act-1"
+   ]
+  },
+  {
+   "id": "goggles",
+   "name": "护目镜",
+   "group": "夹持与辅助",
+   "segments": [],
+   "draw": "一条弧形镜框，下方两个带圆角的镜片",
+   "file": "icons/goggles.svg",
+   "cards": []
+  },
+  {
    "id": "graduated-cylinder",
    "name": "量筒",
-   "draw": "细长直筒、底部带底座，筒身三道刻度线",
+   "group": "量取与称量",
+   "segments": [
+    "计量"
+   ],
+   "draw": "细长直筒、底部带底座，筒身三道刻度",
    "file": "icons/graduated-cylinder.svg",
    "cards": [
     "exp-act-1",
@@ -153,29 +369,270 @@
    ]
   },
   {
-   "id": "volumetric-flask",
-   "name": "容量瓶",
-   "draw": "细颈带塞、颈部一道刻度线、下接梨形瓶身、平底",
-   "file": "icons/volumetric-flask.svg",
+   "id": "graphite-electrode",
+   "name": "石墨电极",
+   "group": "电学与气体装置",
+   "segments": [],
+   "draw": "两根竖直平行棒、上端各留引线",
+   "file": "icons/graphite-electrode.svg",
    "cards": [
+    "exp-1-2"
+   ]
+  },
+  {
+   "id": "hard-glass-tube",
+   "name": "硬质玻璃管",
+   "group": "容器",
+   "segments": [
+    "发生"
+   ],
+   "draw": "横放的长圆筒、两端平口，下侧一团火焰",
+   "file": "icons/hard-glass-tube.svg",
+   "cards": []
+  },
+  {
+   "id": "hot-plate",
+   "name": "加热电炉",
+   "group": "加热",
+   "segments": [
+    "加热"
+   ],
+   "draw": "方形机箱，上面一个低矮加热盘，右下一个小旋钮",
+   "file": "icons/hot-plate.svg",
+   "cards": []
+  },
+  {
+   "id": "iron-ring",
+   "name": "铁圈",
+   "group": "夹持与辅助",
+   "segments": [
+    "夹持"
+   ],
+   "draw": "一个扁圆环，侧面一根短杆",
+   "file": "icons/iron-ring.svg",
+   "cards": []
+  },
+  {
+   "id": "iron-stand",
+   "name": "铁架台",
+   "group": "夹持与辅助",
+   "segments": [
+    "夹持"
+   ],
+   "draw": "底板加竖直铁杆、杆上伸出横臂、横臂末端一个铁圈",
+   "file": "icons/iron-stand.svg",
+   "cards": [
+    "exp-2-5"
+   ]
+  },
+  {
+   "id": "kipp-generator",
+   "name": "启普发生器",
+   "group": "电学与气体装置",
+   "segments": [
+    "发生"
+   ],
+   "draw": "上部一个球形漏斗、中部一个带活塞的葫芦形瓶体、下部一个半球底",
+   "file": "icons/kipp-generator.svg",
+   "cards": []
+  },
+  {
+   "id": "knife",
+   "name": "小刀",
+   "group": "夹持与辅助",
+   "segments": [],
+   "draw": "斜置的四边形刀身加一小段刀柄",
+   "file": "icons/knife.svg",
+   "cards": [
+    "exp-2-1"
+   ]
+  },
+  {
+   "id": "laser-pen",
+   "name": "激光笔",
+   "group": "夹持与辅助",
+   "segments": [],
+   "draw": "长方形笔身、右端射出三条发散细线",
+   "file": "icons/laser-pen.svg",
+   "cards": [
+    "exp-1-1"
+   ]
+  },
+  {
+   "id": "liebig-condenser",
+   "name": "直形冷凝管",
+   "group": "冷凝与蒸馏",
+   "segments": [
+    "冷凝"
+   ],
+   "draw": "竖置外管、内部一根贯通直管、上下各一个侧嘴",
+   "file": "icons/liebig-condenser.svg",
+   "cards": []
+  },
+  {
+   "id": "long-neck-funnel",
+   "name": "长颈漏斗",
+   "group": "分离与净化",
+   "segments": [],
+   "draw": "上口一个小喇叭、下接细长直颈、颈端斜切",
+   "file": "icons/long-neck-funnel.svg",
+   "cards": []
+  },
+  {
+   "id": "matches",
+   "name": "火柴",
+   "group": "夹持与辅助",
+   "segments": [],
+   "draw": "一根竖直短棒、顶端一团火焰",
+   "file": "icons/matches.svg",
+   "cards": [
+    "exp-2-3",
+    "exp-2-7",
+    "exp-3-4",
+    "exp-3-5",
+    "exp-3-fe-h2o",
+    "exp-act-3"
+   ]
+  },
+  {
+   "id": "mortar",
+   "name": "研钵",
+   "group": "夹持与辅助",
+   "segments": [],
+   "draw": "碗形钵体、一支斜置的杵",
+   "file": "icons/mortar.svg",
+   "cards": []
+  },
+  {
+   "id": "narrow-mouth-bottle",
+   "name": "细口瓶",
+   "group": "容器",
+   "segments": [],
+   "draw": "细颈、方肩直筒瓶身，瓶身中部一道标签线",
+   "file": "icons/narrow-mouth-bottle.svg",
+   "cards": []
+  },
+  {
+   "id": "ph-paper",
+   "name": "pH试纸",
+   "group": "量取与称量",
+   "segments": [],
+   "draw": "长方形纸片、竖向等分为若干小格",
+   "file": "icons/ph-paper.svg",
+   "cards": [
+    "exp-2-3"
+   ]
+  },
+  {
+   "id": "pipe-clay-triangle",
+   "name": "泥三角",
+   "group": "加热",
+   "segments": [
+    "加热"
+   ],
+   "draw": "一个正三角形",
+   "file": "icons/pipe-clay-triangle.svg",
+   "cards": [
+    "exp-2-2"
+   ]
+  },
+  {
+   "id": "pipette",
+   "name": "移液管",
+   "group": "量取与称量",
+   "segments": [
+    "计量"
+   ],
+   "draw": "细长管、上端一个吸球、下端收成尖嘴，管身两道刻度",
+   "file": "icons/pipette.svg",
+   "cards": []
+  },
+  {
+   "id": "power-source",
+   "name": "电源",
+   "group": "电学与气体装置",
+   "segments": [],
+   "draw": "长方形电池盒、内部长短交替的电池符号、两侧引出接线",
+   "file": "icons/power-source.svg",
+   "cards": [
+    "exp-1-2"
+   ]
+  },
+  {
+   "id": "reagent-bottle",
+   "name": "试剂瓶",
+   "group": "容器",
+   "segments": [],
+   "draw": "方形瓶身、短颈带塞、瓶身中部一道标签线",
+   "file": "icons/reagent-bottle.svg",
+   "cards": [
+    "exp-2-1",
     "exp-2-10",
     "exp-act-1"
    ]
   },
   {
-   "id": "balance",
-   "name": "天平",
-   "draw": "中央一根立柱加横梁，两端各挂一个托盘，立柱上一个指针",
-   "file": "icons/balance.svg",
+   "id": "receiver-adapter",
+   "name": "牛角管",
+   "group": "冷凝与蒸馏",
+   "segments": [
+    "冷凝"
+   ],
+   "draw": "先竖后弯的接管，末端平口",
+   "file": "icons/receiver-adapter.svg",
+   "cards": []
+  },
+  {
+   "id": "round-flask",
+   "name": "圆底烧瓶",
+   "group": "容器",
+   "segments": [
+    "发生"
+   ],
+   "draw": "圆球形瓶体、上接竖直细颈",
+   "file": "icons/round-flask.svg",
+   "cards": []
+  },
+  {
+   "id": "rubber-stopper",
+   "name": "橡皮塞",
+   "group": "夹持与辅助",
+   "segments": [
+    "导气"
+   ],
+   "draw": "上宽下窄的梯形块、中部一道槽线",
+   "file": "icons/rubber-stopper.svg",
+   "cards": []
+  },
+  {
+   "id": "sandpaper",
+   "name": "砂纸",
+   "group": "夹持与辅助",
+   "segments": [],
+   "draw": "长方形纸片、表面几道短斜线表示磨粒",
+   "file": "icons/sandpaper.svg",
    "cards": [
-    "exp-2-10",
-    "exp-act-1"
+    "exp-3-5",
+    "exp-act-3"
    ]
+  },
+  {
+   "id": "separating-funnel",
+   "name": "分液漏斗",
+   "group": "分离与净化",
+   "segments": [
+    "净化"
+   ],
+   "draw": "上为带塞短颈、中部倒锥形斗体、下接带旋塞的细管",
+   "file": "icons/separating-funnel.svg",
+   "cards": []
   },
   {
    "id": "spatula",
    "name": "药匙",
-   "draw": "细长柄，前端为一个浅勺",
+   "group": "夹持与辅助",
+   "segments": [],
+   "draw": "细长柄、前端一个浅勺",
    "file": "icons/spatula.svg",
    "cards": [
     "exp-1-2",
@@ -187,9 +644,163 @@
    ]
   },
   {
+   "id": "spherical-condenser",
+   "name": "球形冷凝管",
+   "group": "冷凝与蒸馏",
+   "segments": [
+    "冷凝"
+   ],
+   "draw": "竖置外管、内部两处球形鼓包、上下各一个侧嘴",
+   "file": "icons/spherical-condenser.svg",
+   "cards": []
+  },
+  {
+   "id": "spot-plate",
+   "name": "点滴板",
+   "group": "夹持与辅助",
+   "segments": [],
+   "draw": "长方形板面、板内一横排圆形凹穴",
+   "file": "icons/spot-plate.svg",
+   "cards": [
+    "exp-act-3"
+   ]
+  },
+  {
+   "id": "squeeze-bottle",
+   "name": "洗瓶",
+   "group": "分离与净化",
+   "segments": [],
+   "draw": "瓶身加瓶盖、盖上一根弯管向上伸出",
+   "file": "icons/squeeze-bottle.svg",
+   "cards": []
+  },
+  {
+   "id": "suction-flask",
+   "name": "抽滤瓶",
+   "group": "分离与净化",
+   "segments": [],
+   "draw": "细颈、圆肩瓶身、瓶侧一根支管",
+   "file": "icons/suction-flask.svg",
+   "cards": []
+  },
+  {
+   "id": "test-tube",
+   "name": "试管",
+   "group": "容器",
+   "segments": [
+    "发生"
+   ],
+   "draw": "上口平齐、下底圆弧的细长管，管身一道刻度线",
+   "file": "icons/test-tube.svg",
+   "cards": [
+    "exp-1-3",
+    "exp-2-3",
+    "exp-2-4",
+    "exp-2-5",
+    "exp-2-9",
+    "exp-3-1",
+    "exp-3-2",
+    "exp-3-3",
+    "exp-3-4",
+    "exp-3-5",
+    "exp-act-2",
+    "exp-3-fe-h2o",
+    "exp-4-1",
+    "exp-act-3"
+   ]
+  },
+  {
+   "id": "test-tube-brush",
+   "name": "试管刷",
+   "group": "夹持与辅助",
+   "segments": [],
+   "draw": "一根直柄，下端三圈横向刷毛",
+   "file": "icons/test-tube-brush.svg",
+   "cards": []
+  },
+  {
+   "id": "test-tube-clamp",
+   "name": "试管夹",
+   "group": "夹持与辅助",
+   "segments": [
+    "夹持"
+   ],
+   "draw": "一根斜柄、前端张开的两片钳口",
+   "file": "icons/test-tube-clamp.svg",
+   "cards": [
+    "exp-2-5"
+   ]
+  },
+  {
+   "id": "test-tube-rack",
+   "name": "试管架",
+   "group": "夹持与辅助",
+   "segments": [
+    "夹持"
+   ],
+   "draw": "横板加两根立柱、板上几个插孔",
+   "file": "icons/test-tube-rack.svg",
+   "cards": [
+    "exp-act-3"
+   ]
+  },
+  {
+   "id": "thermometer",
+   "name": "温度计",
+   "group": "量取与称量",
+   "segments": [
+    "计量"
+   ],
+   "draw": "细长管、下端球形液泡、管侧三道刻度",
+   "file": "icons/thermometer.svg",
+   "cards": [
+    "exp-2-4"
+   ]
+  },
+  {
+   "id": "three-neck-flask",
+   "name": "三口烧瓶",
+   "group": "容器",
+   "segments": [
+    "发生"
+   ],
+   "draw": "圆底瓶身，中间一个竖口、两侧各一个斜口",
+   "file": "icons/three-neck-flask.svg",
+   "cards": []
+  },
+  {
+   "id": "tripod",
+   "name": "三脚架",
+   "group": "加热",
+   "segments": [
+    "加热"
+   ],
+   "draw": "上口一个圆环、下接三条外撇的腿",
+   "file": "icons/tripod.svg",
+   "cards": [
+    "exp-1-1",
+    "exp-2-2"
+   ]
+  },
+  {
+   "id": "trough",
+   "name": "水槽",
+   "group": "分离与净化",
+   "segments": [
+    "收集"
+   ],
+   "draw": "敞口方槽、槽内一道波浪线表示水面",
+   "file": "icons/trough.svg",
+   "cards": [
+    "exp-3-fe-h2o"
+   ]
+  },
+  {
    "id": "tweezers",
    "name": "镊子",
-   "draw": "两条从同一端张开的直臂，前端并拢",
+   "group": "夹持与辅助",
+   "segments": [],
+   "draw": "两条从同一端张开的直臂、前端并拢",
    "file": "icons/tweezers.svg",
    "cards": [
     "exp-2-1",
@@ -202,255 +813,103 @@
    ]
   },
   {
-   "id": "filter-paper",
-   "name": "滤纸",
-   "draw": "一个正圆，表示圆形滤纸",
-   "file": "icons/filter-paper.svg",
-   "cards": [
-    "exp-2-1",
-    "exp-2-2",
-    "exp-2-10"
-   ]
+   "id": "u-tube",
+   "name": "U形管",
+   "group": "容器",
+   "segments": [
+    "干燥"
+   ],
+   "draw": "两根竖管下端以圆弧相连，两端口平齐",
+   "file": "icons/u-tube.svg",
+   "cards": []
   },
   {
-   "id": "funnel",
-   "name": "漏斗",
-   "draw": "上为宽口的锥形斗，下接一段细长直颈，颈端斜切",
-   "file": "icons/funnel.svg",
-   "cards": []
+   "id": "volumetric-flask",
+   "name": "容量瓶",
+   "group": "量取与称量",
+   "segments": [
+    "计量"
+   ],
+   "draw": "细颈带塞、颈部一道刻度线、下接梨形瓶身",
+   "file": "icons/volumetric-flask.svg",
+   "cards": [
+    "exp-2-10",
+    "exp-act-1"
+   ]
   },
   {
    "id": "wash-bottle",
    "name": "洗气瓶",
-   "draw": "长筒瓶身，瓶口带双孔塞，一长一短两根导管插入，瓶内一道横线表示液面",
+   "group": "分离与净化",
+   "segments": [
+    "净化"
+   ],
+   "draw": "长筒瓶身、瓶口双孔塞、一长一短两根导管插入、瓶内一道液面线",
    "file": "icons/wash-bottle.svg",
    "cards": []
   },
   {
-   "id": "gas-jar",
-   "name": "集气瓶",
-   "draw": "直筒瓶身、平底，上口盖一片玻璃片",
-   "file": "icons/gas-jar.svg",
-   "cards": [
-    "exp-2-7",
-    "exp-2-8"
-   ]
+   "id": "watch-glass",
+   "name": "表面皿",
+   "group": "容器",
+   "segments": [],
+   "draw": "一段浅弧加一条水平口沿，表示碟形",
+   "file": "icons/watch-glass.svg",
+   "cards": []
   },
   {
-   "id": "glass-plate",
-   "name": "玻璃片",
-   "draw": "平行四边形薄片，表面一道反光短线",
-   "file": "icons/glass-plate.svg",
-   "cards": [
-    "exp-2-1",
-    "exp-2-8"
-   ]
+   "id": "weight",
+   "name": "砝码",
+   "group": "量取与称量",
+   "segments": [
+    "计量"
+   ],
+   "draw": "方形砝码块，顶部一个提环",
+   "file": "icons/weight.svg",
+   "cards": []
   },
   {
-   "id": "wire-loop",
-   "name": "铂丝",
-   "draw": "一根斜柄，顶端弯成一个小圆环",
-   "file": "icons/wire-loop.svg",
-   "cards": [
-    "exp-2-6"
-   ]
-  },
-  {
-   "id": "cobalt-glass",
-   "name": "蓝色钴玻璃",
-   "draw": "一个圆片，表面几道斜短线表示滤光",
-   "file": "icons/cobalt-glass.svg",
-   "cards": [
-    "exp-2-6"
-   ]
-  },
-  {
-   "id": "spot-plate",
-   "name": "点滴板",
-   "draw": "长方形板面，板内一横排几个圆形凹穴",
-   "file": "icons/spot-plate.svg",
-   "cards": [
-    "exp-act-3"
-   ]
-  },
-  {
-   "id": "graphite-electrode",
-   "name": "石墨电极",
-   "draw": "两根竖直平行的棒状电极，上端各留一小段引线",
-   "file": "icons/graphite-electrode.svg",
-   "cards": [
-    "exp-1-2"
-   ]
-  },
-  {
-   "id": "power-source",
-   "name": "电源",
-   "draw": "长方形电池盒，内部为长短交替的电池符号，两侧各引出接线",
-   "file": "icons/power-source.svg",
-   "cards": [
-    "exp-1-2"
-   ]
+   "id": "wide-mouth-bottle",
+   "name": "广口瓶",
+   "group": "容器",
+   "segments": [],
+   "draw": "直筒粗口瓶身，上口一个短颈加塞",
+   "file": "icons/wide-mouth-bottle.svg",
+   "cards": []
   },
   {
    "id": "wire",
    "name": "导线",
-   "draw": "一条折线，两端各画一个小圆点表示接线端",
+   "group": "电学与气体装置",
+   "segments": [],
+   "draw": "一条折线、两端各一个小圆点",
    "file": "icons/wire.svg",
    "cards": [
     "exp-1-2"
    ]
   },
   {
-   "id": "round-flask",
-   "name": "圆底烧瓶",
-   "draw": "圆球形瓶体，上接一段竖直细颈，颈口平齐",
-   "file": "icons/round-flask.svg",
-   "cards": []
-  },
-  {
-   "id": "separating-funnel",
-   "name": "分液漏斗",
-   "draw": "上为带塞的短颈，中部梨形或倒锥形漏斗体，下接带旋塞的细管",
-   "file": "icons/separating-funnel.svg",
-   "cards": []
-  },
-  {
-   "id": "iron-stand",
-   "name": "铁架台",
-   "draw": "底板加一根竖直铁杆，杆上伸出一段横臂，横臂末端一个铁圈",
-   "file": "icons/iron-stand.svg",
-   "cards": [
-    "exp-2-5"
-   ]
-  },
-  {
-   "id": "delivery-tube",
-   "name": "导管",
-   "draw": "一条先竖后横的折弯玻璃管",
-   "file": "icons/delivery-tube.svg",
-   "cards": [
-    "exp-2-5",
-    "exp-2-7",
-    "exp-3-fe-h2o"
-   ]
-  },
-  {
-   "id": "drying-tube",
-   "name": "干燥管",
-   "draw": "中部一个球形鼓包，两端各接一段短直管，表示内装固体干燥剂",
-   "file": "icons/drying-tube.svg",
-   "cards": []
-  },
-  {
-   "id": "ph-paper",
-   "name": "pH试纸",
-   "draw": "长方形纸片，竖向等分为若干小格表示比色条",
-   "file": "icons/ph-paper.svg",
-   "cards": [
-    "exp-2-3"
-   ]
-  },
-  {
-   "id": "thermometer",
-   "name": "温度计",
-   "draw": "细长玻璃管，下端一个球形液泡，管侧三道刻度",
-   "file": "icons/thermometer.svg",
-   "cards": [
-    "exp-2-4"
-   ]
-  },
-  {
-   "id": "trough",
-   "name": "水槽",
-   "draw": "敞口方槽，槽内画一道波浪线表示水面",
-   "file": "icons/trough.svg",
-   "cards": [
-    "exp-3-fe-h2o"
-   ]
-  },
-  {
-   "id": "evaporating-dish",
-   "name": "蒸发皿",
-   "draw": "浅口圆皿，口沿外撇，下为圆弧底",
-   "file": "icons/evaporating-dish.svg",
-   "cards": []
-  },
-  {
-   "id": "hard-glass-tube",
-   "name": "硬质玻璃管",
-   "draw": "横放的长圆筒，两端平口，下侧画一团火焰表示加热",
-   "file": "icons/hard-glass-tube.svg",
-   "cards": []
-  },
-  {
-   "id": "sandpaper",
-   "name": "砂纸",
-   "draw": "长方形纸片，表面画几道短斜线表示磨粒",
-   "file": "icons/sandpaper.svg",
-   "cards": [
-    "exp-3-5",
-    "exp-act-3"
-   ]
-  },
-  {
-   "id": "matches",
-   "name": "火柴",
-   "draw": "一根竖直短棒，顶端一团火焰",
-   "file": "icons/matches.svg",
-   "cards": [
-    "exp-2-3",
-    "exp-2-7",
-    "exp-3-4",
-    "exp-3-5",
-    "exp-3-fe-h2o",
-    "exp-act-3"
-   ]
-  },
-  {
-   "id": "laser-pen",
-   "name": "激光笔",
-   "draw": "长方形笔身，右端射出三条发散的细线表示光束",
-   "file": "icons/laser-pen.svg",
+   "id": "wire-gauze",
+   "name": "陶土网",
+   "group": "加热",
+   "segments": [
+    "加热"
+   ],
+   "draw": "正方形网面，横竖各一道中线表示网格",
+   "file": "icons/wire-gauze.svg",
    "cards": [
     "exp-1-1"
    ]
   },
   {
-   "id": "bulb",
-   "name": "小灯泡",
-   "draw": "上为圆形灯泡、下为带螺纹的灯座",
-   "file": "icons/bulb.svg",
+   "id": "wire-loop",
+   "name": "铂丝",
+   "group": "夹持与辅助",
+   "segments": [],
+   "draw": "一根斜柄、顶端弯成小圆环",
+   "file": "icons/wire-loop.svg",
    "cards": [
-    "exp-1-2"
-   ]
-  },
-  {
-   "id": "pipe-clay-triangle",
-   "name": "泥三角",
-   "draw": "一个正三角形，表示承托坩埚的泥三角",
-   "file": "icons/pipe-clay-triangle.svg",
-   "cards": [
-    "exp-2-2"
-   ]
-  },
-  {
-   "id": "reagent-bottle",
-   "name": "试剂瓶",
-   "draw": "方形瓶身、短颈、带塞，瓶身中部一道标签线",
-   "file": "icons/reagent-bottle.svg",
-   "cards": [
-    "exp-2-1",
-    "exp-2-10",
-    "exp-act-1"
-   ]
-  },
-  {
-   "id": "knife",
-   "name": "小刀",
-   "draw": "斜置的刀身（四边形）加一小段刀柄",
-   "file": "icons/knife.svg",
-   "cards": [
-    "exp-2-1"
+    "exp-2-6"
    ]
   }
  ]

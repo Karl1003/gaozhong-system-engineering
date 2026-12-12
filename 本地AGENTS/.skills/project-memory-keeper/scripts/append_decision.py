@@ -7,7 +7,7 @@ import datetime
 import sys
 from pathlib import Path
 
-DEFAULT_LEDGER = Path(r"E:\高中系统工程\本地AGENTS\决策台账.md")
+DEFAULT_LEDGER = Path(__file__).resolve().parents[3] / "决策台账.md"
 
 
 def main() -> int:

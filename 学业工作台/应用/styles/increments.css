@@ -1,0 +1,115 @@
+/* ============================================================
+   increments.css — 增量层（行为，不是配色）
+   版本：A1.0 / 2026-12-08
+   ------------------------------------------------------------
+   增量与基底完全解耦：任意基底 × 任意增量。
+   启用方式：作用域上加 data-inc="micro kinetic parallax cursor voice"
+   单点启用：元素上加 class="inc-kinetic" 等。
+   硬约束：阅读区（K1/K5/K6/B1/B3）只允许 micro，其余增量 0 个。
+   ============================================================ */
+
+/* ---------- 1. micro 微交互（默认开，全站） ---------- */
+[data-inc~="micro"] .ui-btn:hover,
+.inc-micro .ui-btn:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--acc) 7%, transparent); }
+[data-inc~="micro"] .ui-btn:active,
+.inc-micro .ui-btn:active { transform: translateY(0) scale(.985); }
+[data-inc~="micro"] .ui-card--hover:hover,
+.inc-micro .ui-card--hover:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--acc) 34%, var(--line));
+  transition: transform var(--dur1) var(--ease), border-color var(--dur1) linear;
+}
+[data-inc~="micro"] .ui-tag:hover { border-color: var(--acc); color: var(--tx); }
+[data-inc~="micro"] a { text-underline-offset: 3px; transition: color var(--dur1) linear; }
+
+/* ---------- 2. kinetic 动效编排（默认开·低档，全站） ---------- */
+@keyframes ui-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes ui-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ui-sweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+[data-inc~="kinetic"] .ui-rise,
+.inc-kinetic .ui-rise { animation: ui-rise var(--dur3) var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+[data-inc~="kinetic"] .ui-fade,
+.inc-kinetic .ui-fade { animation: ui-fade var(--dur3) var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+
+/* 只在进入视口后播放：JS 加 .in，未加则保持初始态，避免长页面一次性全动 */
+[data-inc~="kinetic"] .ui-enter { opacity: 0; }
+[data-inc~="kinetic"] .ui-enter.in { animation: ui-rise var(--dur3) var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms); }
+
+/* 数字与刻度：允许 count-up，但只在首次进入时 */
+[data-inc~="kinetic"] .ui-num.in { animation: ui-fade var(--dur2) linear both; }
+[data-inc~="kinetic"] .ui-bar > i { transform-origin: left; animation: ui-sweep var(--dur3) var(--ease) both; }
+
+/* ---------- 3. parallax 视差（默认关，S1 / K3 / K4 / K7） ---------- */
+[data-inc~="parallax"] [data-plx],
+.inc-parallax [data-plx] {
+  transform: translate3d(calc(var(--px, 0) * var(--plx, 12) * 1px), calc(var(--py, 0) * var(--plx, 12) * 1px), 0);
+}
+[data-plx="bg"] { --plx: 4; }
+[data-plx="mid"] { --plx: 10; }
+[data-plx="fg"] { --plx: 18; }
+[data-inc~="parallax"] .ui-plx-bg,
+.inc-parallax .ui-plx-bg {
+  position: absolute; inset: -8%; pointer-events: none;
+  background:
+    radial-gradient(40% 34% at 30% 20%, color-mix(in srgb, var(--acc) 18%, transparent), transparent 70%),
+    radial-gradient(34% 30% at 76% 68%, color-mix(in srgb, var(--acc2) 14%, transparent), transparent 70%);
+  transform: translate3d(calc(var(--px, 0) * 6px), calc(var(--py, 0) * 6px), 0);
+}
+
+/* ---------- 5. voice 语音（默认关；status=placeholder） ---------- */
+.ui-voice { display: inline-flex; align-items: center; gap: 7px; }
+.ui-voice i { display: inline-block; width: 3px; height: 12px; background: var(--acc); border-radius: 2px; opacity: .55; }
+.ui-voice.speaking i { animation: ui-wave .9s linear infinite; }
+.ui-voice.speaking i:nth-child(2) { animation-delay: .12s; }
+.ui-voice.speaking i:nth-child(3) { animation-delay: .24s; }
+@keyframes ui-wave { 0%, 100% { transform: scaleY(.55); } 50% { transform: scaleY(1.5); } }
+.ui-voice[data-state="idle"] i { animation: none; opacity: .4; }
+
+/* ---------- 全局降级 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-inc~="micro"] *, [data-inc~="kinetic"] *, [data-inc~="parallax"] *,
+  .inc-micro *, .inc-kinetic *, .inc-parallax * {
+    animation-duration: .001ms !important; animation-delay: 0ms !important;
+    transform: none !important; transition-duration: .001ms !important;
+  }
+}
+/* 动效总开关：根节点加 .fx-off 即全部退化为状态切换 */
+.fx-off [class*="ui-"], .fx-off [data-plx] {
+  animation: none !important; transition: none !important; transform: none !important;
+}
+
+/* ---------- 9. 全局光核与动效（所有页面同源） ---------- */
+[data-base="coldlight"] body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(72,214,176,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(72,214,176,.16) 1px,transparent 1px);
+  background-size:48px 48px;
+  opacity:calc(var(--grid,.25) * .9);
+  -webkit-mask-image:radial-gradient(120% 80% at 50% 0%,#000 0%,rgba(0,0,0,.45) 55%,transparent 92%);
+  mask-image:radial-gradient(120% 80% at 50% 0%,#000 0%,rgba(0,0,0,.45) 55%,transparent 92%);
+}
+[data-base="coldlight"] body::after{
+  content:"";position:fixed;left:50%;top:-38vh;width:120vw;height:76vh;transform:translateX(-50%);
+  z-index:0;pointer-events:none;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(72,214,176,.22),rgba(72,214,176,.08) 55%,transparent 78%);
+  filter:blur(2px);opacity:calc(var(--halo,.6) * .9);
+  animation:wbHalo 12s ease-in-out infinite alternate;
+}
+@keyframes wbHalo{from{opacity:calc(var(--halo,.6) * .55);transform:translateX(-50%) scale(.96)}to{opacity:calc(var(--halo,.6) * 1);transform:translateX(-50%) scale(1.04)}}
+.app-main,.page{position:relative;z-index:1}
+@keyframes wbRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.page > *{animation:wbRise .36s cubic-bezier(.22,.8,.3,1) both}
+.page > *:nth-child(2){animation-delay:.04s}
+.page > *:nth-child(3){animation-delay:.08s}
+.page > *:nth-child(4){animation-delay:.12s}
+.page > *:nth-child(n+5){animation-delay:.16s}
+.card,.dash-block,.sec-card{transition:box-shadow .22s ease,border-color .22s ease,transform .22s ease}
+.card:hover,.dash-block:hover,.sec-card:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));box-shadow:0 6px 22px -14px color-mix(in srgb,var(--acc) 70%,transparent)}
+.dash-block{cursor:grab}
+.dash-block.is-dragging{opacity:.55;outline:1px dashed color-mix(in srgb,var(--acc) 60%,transparent);outline-offset:3px}
+body.is-dragging-block,body.is-dragging-block *{-webkit-user-select:none;user-select:none}
+.dash-grip{cursor:grab}
+@media (prefers-reduced-motion:reduce){
+  .page > *{animation:none}
+  [data-base="coldlight"] body::after{animation:none}
+}

@@ -1,0 +1,14 @@
+{
+  "title": "GitHub 与 Hugging Face 使用手册",
+  "created": "2026-12-11",
+  "target": "knowledge",
+  "source": "杂项·工具排障（GitHub Desktop / Hugging Face 国内访问）",
+  "summary": "面向零基础英文界面用户的两份手册。GitHub 部分含本机实测连通性、界面中英对照、建仓到发布的完整流程、拿别人项目的三种走法、隐私红线；Hugging Face 部分含四大板块、hf-mirror 下载方法与 8GB 内存的模型规模上限。",
+  "files": [
+    "GitHub使用手册.md",
+    "HuggingFace入门.md"
+  ],
+  "verified": "全部连通性与命令在本机 2026-12-11 实测；标注为估算的项目未实测",
+  "related_fix": "已移除 ~/.gitconfig 中失效的 ghproxy.net insteadOf 规则，备份于 C:\\Users\\21724\\.gitconfig.20261211备份",
+  "status": "可接入知识库"
+}

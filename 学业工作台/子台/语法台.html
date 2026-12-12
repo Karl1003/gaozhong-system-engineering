@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>语法台 · 壳 v0.7（接 grammar.json V0.8.0）</title>
+<!-- 语法控制台-壳-v0.2 · 2026-11-21 · T3 交付（ZCode 控制台完善交接包）
+     数据：内联 var __GDATA_INLINE（自 子台数据/grammar.json V0.6.0 原样内联）+ 可选 fetch 热更（失败静默）
+     主题：浅色默认·深浅切换·响应父页 postMessage -->
+<style>
+:root{
+  --bg:#f5f7fa; --panel:#ffffff; --panel2:#eef1f6; --line:#e1e6ef;
+  --tx:#1a2130; --tx2:#4b5768; --tx3:#8792a3;
+  --acc:#1f6feb; --acc2:#0e8f6a; --warn:#a15c00; --err:#c0332b;
+  --ok:#087443; --ok-bg:#e6f5ee; --warn-bg:#fdf3e2; --err-bg:#fdecea; --bad-bg:#fdecea;
+  --math:#0072B2; --phys:#9C3E75; --chem:#007A5A; --bio:#1E789F;
+  --yw:#9A6400; --yy:#B34E00;
+  --hover:#e8effb; --selbg:#dbe8fc; --chipbd:#cfd8e6; --shadow:rgba(20,35,60,.10);
+}
+[data-theme="dark"]{
+  --bg:#0e131b; --panel:#161d28; --panel2:#1d2634; --line:#2b3646;
+  --tx:#e8edf6; --tx2:#a3b0c4; --tx3:#76859b;
+  --acc:#58a6ff; --acc2:#3ddc97; --warn:#f0b429; --err:#ff6b6b;
+  --ok:#3ddc97; --ok-bg:#123026; --warn-bg:#352a15; --err-bg:#3a1c1c; --bad-bg:#3a1c1c;
+  --math:#6CB6FF; --phys:#E1A6C8; --chem:#4FD1A5; --bio:#7CC4F5;
+  --yw:#F2B544; --yy:#F08A6E;
+  --hover:#1b2a3d; --selbg:#1f3550; --chipbd:#334056; --shadow:rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--tx)}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+header .head{font:700 12px/20px monospace;color:#fff;background:var(--yy);border-radius:6px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center}
+header h1{font-size:17px}
+.chip{font-size:11px;color:var(--tx2);border:1px solid var(--line);border-radius:10px;padding:2px 9px;background:var(--panel2)}
+.chip.ok{color:var(--acc2);border-color:var(--acc2)}
+.chip.warn{color:var(--warn);border-color:var(--warn)}
+header .sp{flex:1}
+button.tb{border:1px solid var(--line);background:var(--panel2);color:var(--tx);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:13px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+nav.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--tx2);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:13px}
+nav.tabs button.on{background:var(--yy);border-color:var(--yy);color:#fff}
+section.tab{display:none;padding:14px 18px 60px;max-width:1400px}
+section.tab.on{display:block}
+.hero{font-size:13px;color:var(--tx2);margin:2px 0 12px}
+.hero b{color:var(--tx);font-size:15px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar select,.toolbar input{border:1px solid var(--line);background:var(--panel);color:var(--tx);border-radius:8px;padding:6px 10px;font-size:13px}
+.toolbar input{width:230px}
+.cnt{font-size:12px;color:var(--tx3)}
+table.mx{width:100%;border-collapse:collapse;font-size:13px;background:var(--panel);border-radius:10px;overflow:hidden}
+table.mx th,table.mx td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+table.mx th{background:var(--panel2);position:sticky;top:0}
+table.mx tbody tr:nth-child(even) td{background:var(--panel2)}
+table.mx td.mono{font-family:monospace;font-size:12px}
+.tblwrap{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.cardrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.dcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.dcard h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.dcard .kv{font-size:13px;color:var(--tx2);margin-top:4px}
+.dcard .kv b{color:var(--tx)}
+.warnbox{border-left:3px solid var(--warn);background:var(--panel);border-radius:0 8px 8px 0;padding:10px 12px;margin-bottom:10px;font-size:13px}
+.kk{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.kk h3{font-size:14px;font-weight:700;margin-bottom:6px}
+.kk .kv{font-size:13px;color:var(--tx2);margin:4px 0}
+.empty{padding:36px 20px;text-align:center;color:var(--tx3);border:1px dashed var(--line);border-radius:10px;background:var(--panel)}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+
+/* 打印样式（体检器 v1.3 · 2026-11-21 统一注入） */
+@media print{header,nav,.tabs,.toolbar,#top,#nav,#side,#bar,.tb,#themeBtn,.tabs button,.no-print{display:none!important}html,body{background:#fff!important;color:#000!important}#main,.wrap,#content,.tab,.view{padding:0!important;margin:0!important;width:100%!important;max-width:none!important;border:0!important}iframe{display:none!important}a{color:#000!important;text-decoration:underline}*{box-shadow:none!important}}
+
+@media (max-width:1200px){.cardrow{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
+
+@media (max-width:900px){.tblwrap{overflow-x:auto}table{max-width:100%}nav.tabs{font-size:12px}.twocol,.cardrow{grid-template-columns:1fr}}
+.tscroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.tscroll table{min-width:640px}
+.pager{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 2px;margin-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--tx2)}
+.pager span b{color:var(--tx)}
+.pager .chip{cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--tx2);padding:3px 9px;border-radius:5px;font-size:12px;font-family:inherit}
+.pager .chip:hover:not([disabled]){border-color:var(--acc);color:var(--acc)}
+.pager .chip[disabled]{opacity:.35;cursor:default}
+.pager select{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font:inherit;font-size:12px}
+.nw{white-space:nowrap}
+.mx th{white-space:nowrap}
+
+/* ===== RD-ENHANCE-v1 · 信息分层可读性增强（纯 CSS，不改数据与逻辑） ===== */
+:root{ --rd-kw:#1f6feb; --rd-num:#8250df; --rd-ok:#087443; --rd-warn:#a15c00; --rd-err:#c0332b; --rd-code-bg:rgba(31,111,235,.08); --rd-line:rgba(31,111,235,.22); }
+[data-theme="dark"]{ --rd-kw:#79c0ff; --rd-num:#d2a8ff; --rd-ok:#3ddc97; --rd-warn:#f0b429; --rd-err:#ff6b6b; --rd-code-bg:rgba(88,166,255,.12); --rd-line:rgba(88,166,255,.28); }
+body{ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; line-height:1.6; }
+h1,h2,h3,.vh h2,.hero,.t{ letter-spacing:.01em; }
+h1,h2,.vh h2{ font-weight:750; }
+h3,.t{ font-weight:700; color:var(--tx); }
+.n,.badge,.cnt,.stat,.num,[data-n],[data-count]{ font-family:"Cascadia Mono","JetBrains Mono",Consolas,monospace; font-variant-numeric:tabular-nums; }
+code,.mono,.id,[class*="mono"]{ font-family:"Cascadia Mono","JetBrains Mono",Consolas,monospace; background:var(--rd-code-bg); padding:1px 5px; border-radius:4px; }
+.chip,.tag{ border:1px solid var(--chipbd,var(--line)); border-radius:999px; padding:2px 9px; font-size:12px; line-height:1.5; }
+.chip.ok,.tag.ok,.chip[data-c="ok"]{ color:var(--rd-ok); border-color:var(--rd-ok); background:var(--ok-bg,transparent); }
+.chip.warn,.tag.warn,.chip[data-c="warn"]{ color:var(--rd-warn); border-color:var(--rd-warn); background:rgba(180,83,9,.08); }
+.chip.bad,.tag.bad,.chip.err,.chip[data-c="bad"]{ color:var(--rd-err); border-color:var(--rd-err); background:var(--bad-bg,transparent); }
+a{ color:var(--rd-kw); text-decoration:underline; text-decoration-style:dotted; text-underline-offset:3px; }
+a:hover{ color:var(--acc); text-decoration-style:solid; }
+table.mx th,table.mx thead th{ background:var(--panel2); color:var(--tx); font-weight:700; position:sticky; top:0; z-index:2; }
+table.mx tbody tr:nth-child(even){ background:var(--panel2); }
+table.mx tbody tr:hover{ background:var(--hover,var(--panel2)); }
+table.mx td,table.mx th{ padding:6px 9px; border-bottom:1px solid var(--line); }
+.note,.hint,.help,.mhint,.foot,.desc,.d{ color:var(--tx2); font-size:12.5px; }
+.note,.hint,.help,.mhint{ border-left:3px solid var(--rd-line); background:var(--rd-code-bg); padding:5px 10px; border-radius:0 6px 6px 0; }
+.warnbox,.warn{ border-left:3px solid var(--rd-warn); background:rgba(180,83,9,.09); padding:8px 12px; border-radius:0 6px 6px 0; }
+.empty{ border:1px dashed var(--line); border-radius:8px; padding:14px; text-align:center; color:var(--tx3); }
+.hero{ border-left:4px solid var(--acc); background:linear-gradient(90deg,var(--rd-code-bg),transparent 70%); padding:10px 14px; border-radius:0 8px 8px 0; }
+.row .card,.card{ transition:box-shadow .15s,transform .15s; }
+.row .card:hover,.card:hover{ box-shadow:0 3px 14px var(--shadow,rgba(0,0,0,.12)); transform:translateY(-1px); }
+button,.mbtn,.vb{ font-family:inherit; }
+button:focus-visible,.mbtn:focus-visible,.vb:focus-visible{ outline:2px solid var(--acc); outline-offset:2px; }
+/* 语义高亮：给关键字段加可复用类（需要时 HTML/JS 直接挂 class 即可） */
+.rd-kw{ color:var(--rd-kw); font-weight:650; }
+.rd-num{ color:var(--rd-num); font-family:"Cascadia Mono",Consolas,monospace; font-variant-numeric:tabular-nums; }
+.rd-ok{ color:var(--rd-ok); font-weight:650; }
+.rd-warn{ color:var(--rd-warn); font-weight:650; }
+.rd-err{ color:var(--rd-err); font-weight:650; }
+.rd-mark{ background:linear-gradient(transparent 58%,rgba(37,99,235,.22) 58%); }
+.rd-box{ border:1px solid var(--line); border-left:3px solid var(--acc); border-radius:6px; padding:8px 12px; margin:6px 0; background:var(--panel); }
+/* ===== /RD-ENHANCE-v1 ===== */
+
+/* ===== REDESIGN-v3.8.11 · 视觉与阅读效率增强（叠加层，不改数据与逻辑） ===== */
+#nav{width:212px;flex-basis:212px;overflow-x:hidden}
+.zn{position:sticky;top:0;background:var(--panel);z-index:2;letter-spacing:.08em;font-size:11.5px}
+.vb{padding:8px 16px 8px 26px;transition:background .14s,color .14s}
+.vb:hover{border-radius:0 6px 6px 0}
+.vb.on{border-left:3px solid var(--acc);background:linear-gradient(90deg,var(--hover),transparent)}
+#top{backdrop-filter:blur(8px);background:color-mix(in srgb,var(--panel) 92%,transparent)}
+#stat{font-variant-numeric:tabular-nums}
+.vh{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(6px)}
+.vb-body{padding:16px 22px 28px}
+.card{border-radius:10px;padding:12px 14px;transition:box-shadow .15s,transform .15s,border-color .15s}
+.card:hover{box-shadow:0 4px 16px var(--shadow);transform:translateY(-2px);border-color:var(--acc)}
+#v-cards .card .bd{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+table.mx thead th,table.mx th{background:var(--panel2);z-index:2}
+table.mx tbody tr:nth-child(even){background:color-mix(in srgb,var(--panel2) 60%,transparent)}
+#drawer{width:min(520px,94vw);transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+#drawer .dh{position:sticky;top:0;background:var(--panel);z-index:2}
+.rd-mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--acc) 22%,transparent) 58%)}
+.vg,.daily-strip,.map-entry,.km-node,.km-lane{transition:all .15s}
+@media(max-width:1200px){#nav{width:172px;flex-basis:172px}}
+@media(max-width:900px){#nav{width:148px;flex-basis:148px}}
+@media print{.vg,.daily-strip,.map-entry,.km-node,.km-lane{display:none!important}}
+/* ===== MAP-v1 · 知识地图（子台地图包 2026-11-26 新增；不改数据与既有视图） ===== */
+.map-wrap{margin-top:10px}
+.scope-hint{margin:0 0 12px;padding:9px 13px;background:var(--panel2);border-left:3px solid var(--acc);border-radius:0 6px 6px 0;font-size:12.5px;line-height:1.7;color:var(--tx2)}
+.scope-hint b{color:var(--tx)}
+.km-lane{margin-bottom:16px}
+.km-lane h4{font-size:13px;margin-bottom:8px;padding-left:8px;border-left:3px solid var(--subj-c,var(--acc))}
+.km-nodes{display:flex;flex-wrap:wrap;gap:8px}
+.km-node{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--subj-c,var(--acc));border-radius:8px;padding:8px 11px;cursor:pointer;min-width:120px;max-width:320px}
+.km-node:hover{border-color:var(--subj-c,var(--acc));box-shadow:0 3px 12px var(--shadow);transform:translateY(-2px)}
+.km-node:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.km-node.sel{background:var(--selbg);border-color:var(--acc)}
+.km-node .kn{font-weight:600;font-size:12.5px;line-height:1.45;word-break:break-word}
+.km-node .kc{font-size:11px;color:var(--tx3);font-variant-numeric:tabular-nums;margin-top:3px}
+.km-node .kt{font-size:11px;color:var(--acc);margin-top:3px}
+.km-sub{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid var(--acc);border-radius:999px;font-size:11px;color:var(--acc);cursor:pointer;background:none;font-family:inherit}
+.km-sub:hover{background:var(--acc);color:#fff}
+.km-focus{box-shadow:0 0 0 2px var(--acc) inset;border-radius:8px;scroll-margin-top:90px}
+.matrix td.sel{background:var(--selbg);font-weight:700}
+/* --- MAP-v1.1 · 质检优化：面包屑 / 反馈 / 筛选 / 读图口径（2026-11-26） --- */
+.km-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px}
+.km-crumb{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;color:var(--tx3);min-height:24px}
+.km-crumb .cb{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--acc)}
+.km-crumb .cb2{color:var(--tx2)}
+.km-crumb .sep{color:var(--tx3)}
+.km-feedback{font-size:12px;color:var(--tx2);margin-left:auto;line-height:1.5}
+.km-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.km-toolbar input{flex:1 1 280px;max-width:560px;min-width:160px;padding:6px 10px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--tx);font-size:12.5px;font-family:inherit}
+.km-toolbar input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.km-tip{font-size:11.5px;color:var(--tx3)}
+.km-stock{font-size:11.5px;color:var(--tx3);margin:-4px 0 8px;line-height:1.6}
+.km-stock b{color:var(--tx2)}
+.km-note{margin:0 0 12px}
+.km-note summary{cursor:pointer;font-size:12px;color:var(--tx2);padding:2px 0}
+.km-note .kb{background:var(--panel2);border-left:3px solid var(--subj-c,var(--acc));border-radius:0 6px 6px 0;padding:8px 12px;font-size:12px;line-height:1.75;color:var(--tx2);margin-top:4px}
+.km-note .kb b{color:var(--tx)}
+.km-node.hide{display:none}
+.km-lane.hide{display:none}
+.km-node{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.km-node .kc{overflow-wrap:anywhere}
+.km-node .ks{font-size:11px;color:var(--tx2);margin-top:2px;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:720px){.km-node{max-width:none;width:100%}.km-feedback{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){.km-node{transition:none}.km-node:hover{transform:none}}
+/* ===== /MAP-v1 ===== */
+/* ===== /REDESIGN-v3.8.11 ===== */
+.fb-path{font-size:12px;line-height:1.7;color:var(--tx3,#8792a3);padding:6px 14px 6px 12px;border-left:3px solid var(--acc,#1f6feb);background:transparent}
+
+.fold-title{font-size:14px;font-weight:750;margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line);color:var(--tx1)}
+.fold-block:first-of-type .fold-title{border-top:0;padding-top:0}
+.fold-nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.fold-nav button{font:inherit;font-size:11.5px;border:1px solid var(--line);background:var(--panel2);color:var(--tx2);border-radius:7px;padding:4px 8px;cursor:pointer}
+.fold-nav button:hover{border-color:var(--acc);color:var(--acc)}
+@media(max-width:700px){.fold-nav{display:none}.fold-title{font-size:13px}}
+</style><style id="embedCss">html.embed header{display:none!important}html.embed body{padding-top:0!important}</style>
+<script>try{if(/[?&]embed=1(?:&|$)/.test(location.search))document.documentElement.classList.add("embed");}catch(e){}</script>
+</head><body>
+<header><span class="head">G</span><h1>语法台</h1>
+<span class="chip ok" id="chipVer">语法台 v0.7</span><span class="chip" id="chipData">数据 grammar.json V0.8.0</span><span class="chip" id="chipScale"></span><span class="chip warn">维度骨架待用户终裁</span>
+<span class="sp"></span>
+<button id="themeBtn" class="tb">🌙</button>
+<button id="btnExport" class="tb" title="导出当前视图为 CSV">导出</button><button id="back" class="tb" onclick="try{window.parent.postMessage({dshConsole:'nav',id:'master'},'*')}catch(e){}; if(window.parent===window)location.href='../应用/index.html#today'">回总台 ◎</button></header><div class="fb-path">方法视角：词性转化 → 构词法 → 主旨句 → 写作目的；先看句子成分，再判词性，最后回主旨。</div>
+<nav class="tabs" id="tabs">
+  <button data-tab="overview">① 语法总览（维度待裁）</button>
+  <button data-tab="gfb" class="on">② 高考语法填空实证（60 空）</button>
+  <button data-tab="g5aw">③ G5 锚点与学术写作</button>
+  <button data-tab="corpus">④ 语料频次实测</button>
+  <button data-tab="evidence">⑤ 证据与校验</button>
+  <button data-tab="map">⑥ 知识地图</button>
+</nav>
+
+<section class="tab" id="tab-overview">
+  <div class="hero">语法总览 · 已接入 <b>6</b> 个视图 · <b>60</b> 空高考语法填空逐空实证 · <b>25</b> 条真题复现证据 · <b>12</b> 个 G5 锚点 · <b>4</b> 张知识表。维度骨架仍待用户终裁，但真题、语料与证据链已可查、可筛、可导出。</div>
+  <div id="dimWrap"></div>
+<div class="fold-title">条目与知识表（原 ② 并入）</div>
+  <div class="hero">语法条目浏览 · 知识表挂载 <b>4</b> 张（已登记引用·原表未搬动） · 维度骨架待终裁，不冒充已定条目</div>
+  <div class="toolbar"><input id="fKT" placeholder="搜知识表名 / 挂载区 / 主题"><span class="cnt" id="ktCnt"></span></div>
+  <div id="ktWrap"></div>
+</section>
+
+
+
+<section class="tab on" id="tab-gfb">
+  <div class="hero" id="gfbHero"></div>
+  <div class="toolbar">
+    <select id="fYear"><option value="">全部年份</option></select>
+    <input id="fPoint" placeholder="搜考点 / 答案 / 卷名">
+    <span class="cnt" id="gfbCnt"></span>
+  </div>
+  <div id="pg-gfb" class="pager"></div>
+  <div class="tblwrap"><table class="mx" id="gfbTable"><thead><tr><th>年</th><th>题号</th><th>答案</th><th>考点</th><th>卷面摘句</th><th>依据</th><th>可信</th></tr></thead><tbody id="gfbBody"></tbody></table></div>
+</section>
+
+<section class="tab" id="tab-g5aw">
+  <div class="hero">G5 锚点（<b>12</b>·接入但<b>限 G3 视图</b>·不进维度骨架） · 学术写作样例（<b>20</b>·仅登记不入壳）</div>
+  <div id="g5Wrap"></div>
+  <div class="hero" style="margin-top:16px">学术写作语法点小样（A-GRA-05 · B 档 · 非系统骨架）</div>
+  <div id="awWrap"></div>
+</section>
+
+
+
+<section class="tab" id="tab-corpus">
+  <div class="hero" id="corpusHero"></div>
+  <div class="tblwrap"><table class="mx"><thead><tr id="corpusHead"></tr></thead><tbody id="corpusBody"></tbody></table></div>
+</section>
+
+
+
+
+
+
+
+
+
+
+</section>
+
+<section class="tab" id="tab-evidence"><div class="hero">证据与校验 · <b>6 组</b> <span style="font-weight:400;color:var(--tx2)">（原 ⑤⑦⑧⑨⑩⑪ 合并；只登记证据与缺口，不做裁决）</span></div><div class="scope-hint">这一页回答「这个语法结论有什么证据、还缺什么」，不承担学习主路径。学习主路径在①总览与②高考语法填空；确需查证据时再进来。</div><div class="fold-nav"><button onclick="document.getElementById(&#39;fold-gap&#39;).scrollIntoView({behavior:&#39;smooth&#39;,block:&#39;start&#39;})">冲突与缺口</button><button onclick="document.getElementById(&#39;fold-recur&#39;).scrollIntoView({behavior:&#39;smooth&#39;,block:&#39;start&#39;})">考点复现证据（TB-86）</button><button onclick="document.getElementById(&#39;fold-gruling&#39;).scrollIntoView({behavior:&#39;smooth&#39;,block:&#39;start&#39;})">卷次口径（TB-93）</button><button onclick="document.getElementById(&#39;fold-evid&#39;).scrollIntoView({behavior:&#39;smooth&#39;,block:&#39;start&#39;})">真题证据库（TB-94~97）</button><button onclick="document.getElementById(&#39;fold-zero&#39;).scrollIntoView({behavior:&#39;smooth&#39;,block:&#39;start&#39;})">零星空证据（TB-98）</button><button onclick="document.getElementById(&#39;fold-accept&#39;).scrollIntoView({behavior:&#39;smooth&#39;,block:&#39;start&#39;})">转正登记（17 编号）</button></div><div class="fold-block" id="fold-gap"><div class="fold-title">冲突与缺口</div>
+  <div class="hero">冲突、挂起候选与证据（全部为<b>登记</b>性质·不裁决）</div>
+  <div id="gapWrap"></div>
+</div><div class="fold-block" id="fold-recur"><div class="fold-title">考点复现证据（TB-86）</div>
+  <div class="hero" id="recurHero"></div>
+  <div class="tblwrap"><table class="mx"><thead><tr><th>编号</th><th>考点</th><th>卷次/年份</th><th>频次</th><th>权威</th><th>完整度</th><th>可信度</th><th>出处</th><th>可借鉴点</th><th>备注</th></tr></thead><tbody id="recurBody"></tbody></table></div>
+</div><div class="fold-block" id="fold-gruling"><div class="fold-title">卷次口径（TB-93）</div>
+  <div class="hero" id="rulingHero"></div>
+  <div class="warnbox" id="rulingSystem"></div>
+  <h3 style="margin:14px 0 6px">2021–2026 卷次命名对照</h3>
+  <div class="tblwrap"><table class="mx"><thead><tr id="rulingNameHead"></tr></thead><tbody id="rulingNameBody"></tbody></table></div>
+  <h3 style="margin:16px 0 6px">口径依据（TB-93 正表）</h3>
+  <div class="tblwrap"><table class="mx"><thead><tr><th>编号</th><th>类别</th><th>口径结论</th><th>年份</th><th>来源机构</th><th>官方一手</th><th>可信度</th><th>出处</th><th>可借鉴点</th><th>备注</th></tr></thead><tbody id="rulingBody"></tbody></table></div>
+</div><div class="fold-block" id="fold-evid"><div class="fold-title">真题证据库（TB-94~97）</div>
+  <div class="hero" id="evidHero"></div>
+  <div class="warnbox" id="evidConflict"></div>
+
+  <h3 style="margin:16px 0 6px">A · 词类高频考点复现频次（TB-94 · 5 条）</h3>
+  <div class="tblwrap"><table class="mx"><thead><tr><th>编号</th><th>类别</th><th>考点</th><th>复现卷次/年份</th><th>频次</th><th>权威</th><th>完善度</th><th>可信度</th><th>出处</th><th>最值得借鉴 1 点</th><th>备注</th></tr></thead><tbody id="ev94Body"></tbody></table></div>
+
+  <h3 style="margin:18px 0 6px">B · 从句与时态语态类复现（TB-97 · 8 条）</h3>
+  <div class="tblwrap"><table class="mx"><thead><tr><th>编号</th><th>类别</th><th>考点（含空位）</th><th>卷次/年份</th><th>频次</th><th>权威</th><th>可信度</th><th>出处</th><th>最值得借鉴 1 点</th></tr></thead><tbody id="ev97Body"></tbody></table></div>
+  <div id="ev97Zero" style="font-size:12px;color:var(--tx3);margin-top:4px"></div>
+
+  <h3 style="margin:18px 0 6px">C · 2026 全国一卷 10 空考点核验（TB-95）</h3>
+  <div class="tblwrap"><table class="mx"><thead><tr><th>编号</th><th>题号</th><th>答案</th><th>考点</th><th>判定依据（原文线索）</th><th>可信度</th><th>出处</th><th>备注</th></tr></thead><tbody id="ev95Body"></tbody></table></div>
+
+  <h3 style="margin:18px 0 6px">D · Q61/Q63 原卷原文取证（TB-96 · 2 条）</h3>
+  <div class="tblwrap"><table class="mx"><thead><tr><th>题号</th><th>原卷原文</th><th>证据答案</th><th>考点</th><th>与本机版本比对</th><th>判定依据</th><th>可信度</th><th>出处</th></tr></thead><tbody id="ev96Body"></tbody></table></div>
+</div><div class="fold-block" id="fold-zero"><div class="fold-title">零星空证据（TB-98）</div>
+  <div class="hero" id="zeroHero"></div>
+  <div class="warnbox" id="zeroWarn"></div>
+
+  <h3 style="margin:16px 0 6px">E · 代词 / 名词 / 比较级 零星空证据（TB-98 · 8 条）</h3>
+  <div class="tblwrap"><table class="mx"><thead><tr><th>编号</th><th>类别</th><th>考点（原文空位）</th><th>卷次/年份 · 空号</th><th>频次</th><th>权威</th><th>完善度</th><th>可信度</th><th>出处</th><th>最值得借鉴 1 点</th><th>备注（题号校正）</th></tr></thead><tbody id="zeroBody"></tbody></table></div>
+  <div id="zeroNote" style="font-size:12px;color:var(--tx3);margin-top:6px"></div>
+
+<div class="fold-block" id="fold-accept"><div class="fold-title">转正登记（17 编号）</div><div class="hero" id="acceptHero"></div><div id="acceptWrap"></div></div></section>
+<section class="tab" id="tab-map">
+  <div class="hero">语法台知识地图 · <b id="kmCount">—</b> 个 data 键组 <span style="font-weight:400;color:var(--tx2)">（节点＝__GDATA_INLINE.data 顶层键组；点节点切到承载该键组的既有视图）</span></div>
+  <div class="scope-hint">路径说明：按 <b>语义泳道</b>排列（维度与语料 → 考频与真题证据 → 锚点·冲突·知识表 → 验收登记），泳道内节点顺序即建议查阅路径。各节点落到既有 tab：<b>维度总览／条目与知识表／高考语法填空实证／G5 锚点与学术写作／冲突与缺口／语料频次实测／考点复现证据／卷次口径／真题证据库／零星空证据／转正登记</b>。数组键组显示 length，对象键组不显示数字；空组标「空·待接入」但仍出节点；对象组的源状态（候选／待审／仅登记）原样摘示，不做判定。</div>
+  <div class="km-stock"><b>库存对应</b>：信息库存/接收信息/语法-待审包（G1 文献、G2 语料、G3 考点、G5 锚点与学术写作）（只读参考，未并入本图）。</div>
+<div class="km-bar"><div class="km-crumb" id="kmCrumb"><span class="cb">知识地图</span></div><div class="km-feedback" id="kmFeedback" aria-live="polite">Tab 定位节点 · Enter/Space 下钻 · Esc 清空筛选</div></div>
+  <details class="km-note"><summary>读图口径（结构导航 · 不做内容裁决）</summary><div class="kb"><b>边界</b>：只覆盖本壳源数据已登记项；库存待审件、未挂接项不并入节点。<br><b>结构</b>：泳道 → 节点 → 下钻视图；节点数＝源条目数，计数取源数据自带字段。<br><b>接口</b>：点节点只调用既有视图/筛选/检索；不复制内容、不新增入口。<br><b>反馈</b>：下钻后目标项高亮；未挂接/待裁状态按源数据原样显示。<br><b>权衡</b>：宁可少建入口，不造第二套导航；地图只做索引，不改数据、不做采纳判断。<br><b>逻辑口径</b>：候选/待裁/未取到按源状态显示，不把「有节点」当「已定稿」；判断权在用户。</div></details>
+  <div class="km-toolbar"><input id="kmFilter" type="search" placeholder="筛选节点：键名 / 名称 / 目标视图" aria-label="筛选地图节点" oninput="kmFilterNodes(this.value)"><span class="km-tip" id="kmFilterTip">输入即筛，Esc 清空</span></div>
+  <div class="map-wrap" id="kmWrap"></div>
+  <div class="note" id="kmHint"></div>
+</section>
+
+<script>var __GDATA_INLINE={"id":"grammar","version":"V0.8.0","placeholder":false,"updated":"2026-11-22","note":"第一批次填肉：G3 高考衔接 2021–2026 六套卷 60 空逐空回填（点级出处＋A/B 可信度＋待核项照录）；G5 按 A-GRA-04 裁定限 G3 接入或登记；A-GRA-05 学术写作小样仅登记不入壳；G1/G2 仅登记维度候选与出处依据。维度区继续留空，终判权归用户；底表与入口清单未改。｜V0.6.0（2026-11-22）：接入 TB-94 高频考点复现 5 条、TB-97 从句时态 8 条、TB-95 2026 卷 10 空核验、TB-96 Q61/Q63 原卷取证 2 条，并新增 conflicts2026Evidence 冲突登记（不裁决）。｜V0.8.0（2026-11-22）：接入 TB-98 代词/名词/比较级零星空证据 8 条（全 B 档，含 3 处题号校正），新增第 ⑩ 区；TB-99 官方 AI 报告 8 条入结构参考库不占语法台。","sources":["信息库存/接收信息/Tabbit即时落盘-2026-11-22/TB-98-代词名词比较级零星空证据.csv","信息库存/接收信息/Tabbit即时落盘-2026-11-22/TB-93-湖北新高考I卷真题口径权威依据.csv","信息库存/接收信息/Tabbit即时落盘-2026-11-22/TB-86-语法台高考真题复现证据.csv","信息库存/接收信息/语法-待审包/G3-历年新课标卷语法填空考点核验表-v0.2.csv","信息库存/接收信息/语法-待审包/G3-2026新课标Ⅰ卷语法填空10空-补充-v0.1.csv","信息库存/接收信息/语法-待审包/A-GRA-04-G5内部锚点位置级核验与接入裁定表-v0.1.csv","信息库存/接收信息/语法-待审包/A-GRA-05-学术写作语法点小样-v0.1.csv","信息库存/接收信息/语法-待审包/G1-语法研究维度与流派-一手文献清单-v0.2.md","信息库存/接收信息/语法-待审包/G2-EAP语法特征分布-量化研究清单-v0.2.md","信息库存/接收信息/语法-待审包/第5批-语法方向-交付说明与缺口登记-v0.1.md","规划/02-派单与交接/马维斯数据收集可用件清单与接入指引-2026-11-20.md","信息库存/接收信息/Tabbit即时落盘-2026-11-22/TB-94-语法台高频考点真题复现证据.csv","信息库存/接收信息/Tabbit即时落盘-2026-11-22/TB-97-从句时态类真题复现证据.csv","信息库存/接收信息/Tabbit即时落盘-2026-11-22/TB-95-2026卷语法填空10空考点核验.csv","信息库存/接收信息/Tabbit即时落盘-2026-11-22/TB-96-Q61Q63原卷证据取证.csv"],"data":{"dimensionArea":{"status":"候选方案已成型·终判待用户拍板（上一状态=留空待裁定）","definition":{"dimension":"维度＝看语法现象的切入角度（组织轴），不是语法现象类型本身。Form/Meaning/Use 是三个『看的角度』；从句/非谓语/名词化/时态语态是『被看的对象』。","layerModel":[{"layer":"L1 对象层","content":"从句嵌套／非谓语／名词化／时态语态／被动——学什么（原六区前五区属此层）"},{"layer":"L2 维度层","content":"Form 形式／Meaning 意义／Use 使用——怎么组织每个对象（本层才是维度）"},{"layer":"L3 证据层","content":"教材／真题／语料库研究／范文实例——凭什么，逐条带出处与 A/B/C"}],"hierarchyFix":"原草案把『学术语法维度区』与从句/非谓语等并列，违反层级论（维度与对象不同层）。校正为 L1对象×L2维度矩阵；高考衔接保持视图，不进矩阵。","answerToUser":"上一版我的维度实际为零（dimensionArea 留空）；现在给出经核实的推荐候选，等你一句话定案。"},"candidates":[{"id":"D-FMU","name":"三维语法 Form / Meaning / Use","source":"G1 外包 IT-01 Larsen-Freeman 2003 原书全文实取(A) archive.org/details/teachinglanguage0000lars","evidence":"原书明示 Form/Meaning/Use；Meaning=Semantics、Use=Pragmatics 逐字对应；Form 以 How is the unit formed? 界定","recommendation":"推荐采用作 L2 维度骨架","reason":"本台唯一经原书逐字核实(A)的维度框架；与 2022 课标『形式意义使用统一体』对齐；三轴与 L1 五类对象正交成 5×3 矩阵"},{"id":"D-EAP5","name":"G2 五项 EAP 量化特征（时态体貌／被动／名词化／从属／名词短语修饰）","source":"G2 v0.2 三条 A-（MICUSP／50万词／ELF）","recommendation":"不作维度，降为 L3 证据挂载","reason":"这些是语料库统计特征（描述数据），不是组织角度；数值不可外推高考，作维度会把统计结果误当分类轴"}],"recommendation":"采纳 D-FMU 作维度骨架（Form/Meaning/Use 三轴），L1 五类对象×三轴成 5×3 矩阵；D-EAP5 降 L3 证据；高考衔接仍为视图。终判权归用户，本台只提推荐不擅自定案。","candidateRefs":["g1Candidates","g2Evidence","knowledgeTableMounts"]},"examRecurrence":{"view":"G3b 高考语法考点复现证据（Tabbit TB-86）","scope":"2021–2025 新课标Ⅰ卷及多卷区，8 条正表（A2/B6）；C 档线索1条不入正表","credibility":"A（真题原文页已打开且数据齐全，非官方发布）／B（第三方统计/入口页，非官方阈值）","itemCount":8,"items":[{"id":"TB86-1","point":"语法填空题型入口","url":"https://zujuan.xkw.com/thematiclist/12pt6491ct20438n663646.html","exams":"2024及2023／2022同专题资源","frequency":"不适用（入口/判据类）","authority":"否（权威题库入口）","integrity":"部分：可按题型与卷次查；未见逐空考点筛选","cred":"B","takeaway":"用专题入口汇集分卷真题后再回填考点","note":"非教育部教育考试院或人教社官方库","src":"Tabbit TB-86 条目1"},{"id":"TB86-2","point":"三大从句分类检索","url":"https://zy.21cnjy.com/23715340","exams":"2025全国一卷／全国二卷／北京卷／1月浙江卷","frequency":"不适用（入口/判据类）","authority":"否（权威题库分类汇编）","integrity":"部分：按考点和卷次归类；当前打开页仅覆盖2025","cred":"B","takeaway":"以从句类型组织原句、空号、答案和解析","note":"历年覆盖不完整；含模拟题，须筛选真题部分","src":"Tabbit TB-86 条目2"},{"id":"TB86-3","point":"非谓语动词","url":"https://zy.21cnjy.com/25654499","exams":"2021／2022／2023／2024／2025新课标Ⅰ卷","frequency":"11次（逐年2／2／4／2／1）","authority":"否（第三方统计页）","integrity":"年度主计数完整；非官方统计","cred":"B","takeaway":"采用年度题数序列而非仅看五年总数","note":"与条目4同站页面互证；子类型5+4+3=12与总数11冲突，已剔除子类型数据","src":"Tabbit TB-86 条目3"},{"id":"TB86-4","point":"冠词","url":"https://zy.21cnjy.com/23262099","exams":"2021／2022／2023／2024／2025新课标Ⅰ卷","frequency":"5次（每年1次）","authority":"否（第三方统计页）","integrity":"年度主计数完整；非官方统计","cred":"B","takeaway":"将五年全勤但每年仅1空的考点列为稳定得分点","note":"仅证明新课标Ⅰ卷；不能据此推断其他卷区","src":"Tabbit TB-86 条目4"},{"id":"TB86-5","point":"名词化／非谓语／时态与主谓一致／冠词／定语从句","url":"https://zy.21cnjy.com/25606849","exams":"2024新课标Ⅰ卷：56 engineering；58 to give；60 walks；61 the；64 which/that","frequency":"未取到（本页用于逐空定位）","authority":"是（真题原文及解析；非官方发布）","integrity":"2024卷56–65空原文、答案与逐空解析齐全","cred":"A","takeaway":"可将年份—卷次—空号—答案—考点直接映射回grammar.json","note":"A档依据是真题原文页已打开且数据齐全，并非指官方发布","src":"Tabbit TB-86 条目5"},{"id":"TB86-6","point":"定语从句／时态语态与主谓一致／名词化／连词","url":"https://zy.21cnjy.com/23198912","exams":"2025全国一卷：56 which；58 are revealed；59 tries；60 strategic；61 and；62 digitally；63 guidance","frequency":"未取到（本页用于逐空定位）","authority":"是（真题原文及解析；非官方发布）","integrity":"2025卷56–65空原文、答案与逐空解析齐全","cred":"A","takeaway":"同一页可同时核验词性转换、谓语和关系词等多个空","note":"题库转载真题页；非命题机关原卷库","src":"Tabbit TB-86 条目6"},{"id":"TB86-7","point":"高频语法项目综合判据","url":"https://gaokao.eol.cn/zhidao/yy/200812/t20081219_348501.shtml","exams":"历届高考；未限定近5年","frequency":"不适用（入口/判据类）","authority":"不适用（备考指导页）","integrity":"有定性判据；无量化频次表","cred":"B","takeaway":"将出现率较高的语法项目列为特别关注对象","note":"2008年备考指导，只能作方向性依据，不能充当现行量化阈值","src":"Tabbit TB-86 条目7"},{"id":"TB86-8","point":"五年全勤／低频轮考分层","url":"https://zy.21cnjy.com/25654499","exams":"2021–2025新课标Ⅰ卷","frequency":"不适用（入口/判据类）","authority":"不适用（题库教研资料）","integrity":"有分层经验规则；统计范围仅新课标Ⅰ卷","cred":"B","takeaway":"五年全勤列为必考重点；低频轮考仍保留覆盖","note":"非官方阈值；页面中的2026预测不作为实证","src":"Tabbit TB-86 条目8"}],"cClue":{"cred":"C","note":"考频五级量化分层｜https://www.yeyulingfeng.com/a/1094505.html｜未明确限定近5年卷次｜不适用（入口/判据类）｜否（教辅推广页）｜仅取得分层线索；原书统计样本与出版主体未独立核验｜C｜可作为后续核验原书考频表的方向｜未核实，不进入正表"},"src":"信息库存/接收信息/Tabbit即时落盘-2026-11-22/TB-86-语法台高考真题复现证据.csv"},"examSourceRuling":{"view":"G3c 湖北用卷与卷次命名口径（Tabbit TB-93）","scope":"2021–2026 湖北语数外全国卷体系；选考6科省自主命题；卷次命名三段式（新课标Ⅰ/Ⅱ卷→全国一卷/二卷）","credibility":"A3（湖北省教育考试院原文，页面已打开核对）／B4（官方通稿转载/党媒转述）／C1（商业教辅站点，仅旁证）","itemCount":8,"ruling":{"naming":{"2021":"新高考Ⅰ卷","2022":"待核（无单独公告）","2023":"待核（无单独公告）","2024":"新课标Ⅰ卷","2025":"全国一卷","2026":"全国一卷"},"systemNote":"语数外三科=教育部教育考试院命制全国卷；物理/历史/化学/生物/政治/地理 6 门选考=湖北省自主命题。故物化生等科的题型/考点统计不得并入「全国卷」口径。","blank60":"60 空按 10 空/卷切分（每空 1.5 分、共 15 分）在题量口径上成立，B 档（湖北一线教师访谈）＋C 档旁证，非官方考试说明。"},"items":[{"id":"TB93-01","cat":"类别1 湖北用卷口径","conclusion":"统一高考科目使用全国卷，普通高中学业水平选择性考试科目由我省自主命题。","years":"2021","url":"https://www.hbea.edu.cn/html/2020-12/12622.html","org":"湖北省教育考试院（省高等学校招生委员会文件）","official":"是","cred":"A","takeaway":"湖北‘语数外用全国卷、选考自命题’的唯一省级原文表述，可直接作为卷次订正的上位依据","scope":"2021年湖北首届新高考；2022—2026年表述沿用该框架","note":"页面已打开并核对原文；含考试时间表与分值结构"},{"id":"TB93-02","cat":"类别1 湖北用卷口径","conclusion":"从2016年起，湖北省普通高考语文、数学、外语、文科综合、理科综合全部使用全国卷，湖北省不再进行语文、数学、英语三科的自主命题。","years":"2016起（制度起点，延续至2021—2026）","url":"https://www.hbea.edu.cn/html/2015-07/10876.shtml","org":"湖北省教育考试院","official":"是","cred":"A","takeaway":"确立‘湖北语数外一律用教育部命制全国卷’的起点，可排除任何‘湖北自主命题语数外’的卷次标注","scope":"湖北卷种归属判断的沿革证据","note":"仅证2016年起制度；2021—2026未检索到逐年单独发布‘用第几卷’的公告，故不据此断言具体卷号"},{"id":"TB93-03","cat":"类别2 卷次名称演变","conclusion":"今年，教育部教育考试院命制了全国甲卷理科、全国甲卷文科、新课标Ⅰ卷和Ⅱ卷4套高考数学试卷。","years":"2024","url":"http://www.jyb.cn/rmtzgjyb/202406/t20240609_2111207285.html","org":"中国教育新闻网（转教育部教育考试院命题专家评析）","official":"否（官方通稿转载）","cred":"B","takeaway":"2024年起官方文本统一称‘新课标Ⅰ卷’，且数学新课标卷‘调减题量、增加解答题总分值、优化多选题赋分’，故2024年卷应标‘新课标Ⅰ卷’而非‘新高考Ⅰ卷’","scope":"2024年语数英卷次命名与数学结构变化","note":"同版另有《加强思维考查 强化素质导向》一文可交叉印证‘新课标Ⅰ卷’命名"},{"id":"TB93-04","cat":"类别2 卷次名称演变","conclusion":"今年教育部教育考试院共命制全国一卷、全国二卷两套试卷，广东使用的是全国一卷。","years":"2025","url":"https://ep.ycwb.com/epaper/ycwb/html/2025-06/08/content_2975_710294.htm","org":"羊城晚报（引教育部教育考试院评析）","official":"否（官方评析转载）","cred":"B","takeaway":"2025年起官方口径由‘新课标Ⅰ/Ⅱ卷’改称‘全国一卷/全国二卷’，2025、2026两套卷应标‘全国一卷’","scope":"2025—2026年卷次命名","note":"2026年新华社稿件同样使用‘全国Ⅰ卷/全国Ⅱ卷’（中国日报网、中国经济网转载），命名延续"},{"id":"TB93-05","cat":"类别3 题型适配","conclusion":"语法填空还是10小题，每小题1.5分，共15分。","years":"2021起（新高考英语卷结构）","url":"https://m.cnhubei.com/content/2022-11/24/content_15267754.html","org":"荆楚网（湖北日报网）专家访谈","official":"否","cred":"B","takeaway":"湖北新高考英语语法填空稳定为10空、每空1.5分、共15分，60空按10空/卷切分在题量口径上成立","scope":"语法填空题量与分值设定","note":"访谈对象为湖北一线英语教师；非官方考试说明，分值以卷面复核为准"},{"id":"TB93-06","cat":"类别3 题型适配","conclusion":"语法填空 10 题 15 分","years":"2026（新高考一卷结构表）","url":"https://m.enbs.cn/en/106334.html","org":"英语巴士（商业教辅站点）","official":"否","cred":"C","takeaway":"仅作10空/15分的旁证，用于交叉校验而非定稿依据","scope":"题型结构参考","note":"非官方来源；若需A档，应改用教育部教育考试院真题卷面或省级考试说明"},{"id":"TB93-07","cat":"类别4 选考科目口径","conclusion":"普通高中学业水平选择性考试科目为物理、历史、思想政治、地理、化学、生物学6门……普通高中学业水平选择性考试科目由我省自主命题。","years":"2021","url":"https://www.hbea.edu.cn/html/2020-12/12622.html","org":"湖北省教育考试院（省高等学校招生委员会文件）","official":"是","cred":"A","takeaway":"湖北6门选考科目全部省自主命题，故物化生等不得混入教育部命制的全国卷语法/题型统计","scope":"选考科目命题主体判定","note":"与TB93-01同源文件，取不同条款，可合并引用"},{"id":"TB93-08","cat":"类别4 选考科目口径","conclusion":"高中学业水平选择性考试科目由我省自主命题。","years":"2021","url":"https://www.cnr.cn/hubei/yw/20210609/t20210609_525508073.shtml","org":"央广网（转湖北日报）","official":"否（党媒转述）","cred":"B","takeaway":"选考6科每门75分钟、省自主命题，可与2021方案互证，用于排除‘选考科目用全国卷’的误标","scope":"2021年首届新高考选考安排","note":"属媒体报道，命题主体结论以TB93-07原文为准"}],"src":"Tabbit TB-93 · 信息库存/接收信息/Tabbit即时落盘-2026-11-22/TB-93-湖北新高考I卷真题口径权威依据.csv","issued":"2026-11-22"},"gaokaoFillBlanks":{"view":"G3 高考衔接视图","scope":"2021–2026 六套卷 60 空逐空","credibility":"A（卷面原文）／B（答案与考点来源文本，教辅解析卷，非官方评分原件）","itemCount":60,"items":[{"no":1,"year":"2021","paper":"2021 年普通高等学校招生全国统一考试（新高考 I 卷）","qRange":"56–65","q":"56","answer":"What","excerpt":"ar Beatles’ song“The Long and Winding Road”. ____56____is so breathtaking about the experience is the out","answerSrc":"真题解析卷（答案块）","point":"主语从句","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":2,"year":"2021","paper":"2021 年普通高等学校招生全国统一考试（新高考 I 卷）","qRange":"56–65","q":"57","answer":"humans","excerpt":"u are at the top will remind you how tiny we ____57____ (human) are. The hot spring at the foot of the mo","answerSrc":"真题解析卷（答案块）","point":"名词复数","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":3,"year":"2021","paper":"2021 年普通高等学校招生全国统一考试（新高考 I 卷）","qRange":"56–65","q":"58","answer":"undoubtedly","excerpt":"ething you must try after the climb. It will ____58____(undoubted) help you get refreshed! The amazing th","answerSrc":"真题解析卷（答案块）","point":"副词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"答案块作 undoubtedly；解析正文误作 undoubedly（OCR/笔误），以答案块为准"},{"no":4,"year":"2021","paper":"2021 年普通高等学校招生全国统一考试（新高考 I 卷）","qRange":"56–65","q":"59","answer":"hotter","excerpt":"is that the colder the temperature gets, the ____59____ (hot) the spring! Strange, isn’t it? But that’s h","answerSrc":"真题解析卷（答案块）","point":"形容词比较级","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":5,"year":"2021","paper":"2021 年普通高等学校招生全国统一考试（新高考 I 卷）","qRange":"56–65","q":"60","answer":"astonished","excerpt":"But that’s how nature is — always leaving us ____60____(astonish). What comes next is the endless series","answerSrc":"真题解析卷（答案块）","point":"形容词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":6,"year":"2021","paper":"2021 年普通高等学校招生全国统一考试（新高考 I 卷）","qRange":"56–65","q":"61","answer":"was","excerpt":"steps. You can’t help wondering how hard it ____61____ (be) for the people then to put all those rocks i","answerSrc":"真题解析卷（答案块）","point":"一般过去时","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"解析卷考点原文 OCR 作「-般过去时」，实为「一般过去时」"},{"no":7,"year":"2021","paper":"2021 年普通高等学校招生全国统一考试（新高考 I 卷）","qRange":"56–65","q":"62","answer":"and","excerpt":"ain, still it highlights the whole adventure ____62____offers a place where you can sit down to rest your","answerSrc":"真题解析卷（答案块）","point":"连词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":8,"year":"2021","paper":"2021 年普通高等学校招生全国统一考试（新高考 I 卷）","qRange":"56–65","q":"63","answer":"aching","excerpt":"a place where you can sit down to rest your ____63____ (ache) legs. As the song goes, this long and wind","answerSrc":"真题解析卷（答案块）","point":"形容词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":9,"year":"2021","paper":"2021 年普通高等学校招生全国统一考试（新高考 I 卷）","qRange":"56–65","q":"64","answer":"mine","excerpt":"ick in the visitor’s memory. It sure does in ____64____(I).While you’re in China, Mount Huangshan is ____","answerSrc":"真题解析卷（答案块）","point":"代词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":10,"year":"2021","paper":"2021 年普通高等学校招生全国统一考试（新高考 I 卷）","qRange":"56–65","q":"65","answer":"a","excerpt":"I).While you’re in China, Mount Huangshan is ____65____ must to visit! 写作（共两节，满分 40 分） 第一节 （满分 15 分） 66.","answerSrc":"真题解析卷（答案块）","point":"冠词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":11,"year":"2022","paper":"2022年普通高等学校招生全国统一考试","qRange":"36–45","q":"36","answer":"Covering","excerpt":"to set up a Giant Panda National Park(GPNP). ___36___ (cover)an area about three times ___37___ size of","answerSrc":"真题解析卷（答案块）","point":"非谓语动词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"该版卷面语法填空题号为 36–45（非 56–65），编号依卷面原文，未自行改号"},{"no":12,"year":"2022","paper":"2022年普通高等学校招生全国统一考试","qRange":"36–45","q":"37","answer":"the","excerpt":"). ___36___ (cover)an area about three times ___37___ size of Yellowstone National Park, the GPNP will","answerSrc":"真题解析卷（答案块）","point":"冠词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"该版卷面语法填空题号为 36–45（非 56–65），编号依卷面原文，未自行改号"},{"no":13,"year":"2022","paper":"2022年普通高等学校招生全国统一考试","qRange":"36–45","q":"38","answer":"were","excerpt":"ection to a significant number of areas that ___38___ (be)previously unprotected, bringing many of the","answerSrc":"真题解析卷（答案块）","point":"时态和主谓一致","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"该版卷面语法填空题号为 36–45（非 56–65），编号依卷面原文，未自行改号"},{"no":14,"year":"2022","paper":"2022年普通高等学校招生全国统一考试","qRange":"36–45","q":"39","answer":"to increase","excerpt":"d areas for giant pandas under one authority ___39___ (increase)effectiveness and reduce inconsistencie","answerSrc":"真题解析卷（答案块）","point":"非谓语动词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"该版卷面语法填空题号为 36–45（非 56–65），编号依卷面原文，未自行改号"},{"no":15,"year":"2022","paper":"2022年普通高等学校招生全国统一考试","qRange":"36–45","q":"40","answer":"is designed","excerpt":"ill be officially set up next year. The GPNP ___40___ (design)to reflect the guiding principle of “prot","answerSrc":"真题解析卷（答案块）","point":"时态语态和主谓一致","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"该版卷面语法填空题号为 36–45（非 56–65），编号依卷面原文，未自行改号"},{"no":16,"year":"2022","paper":"2022年普通高等学校招生全国统一考试","qRange":"36–45","q":"41","answer":"and","excerpt":"versity, protecting ecological buffer zones, ___41___ leaving behind precious natural assets(资产)for fut","answerSrc":"真题解析卷（答案块）","point":"连词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"该版卷面语法填空题号为 36–45（非 56–65），编号依卷面原文，未自行改号"},{"no":17,"year":"2022","paper":"2022年普通高等学校招生全国统一考试","qRange":"36–45","q":"42","answer":"populations","excerpt":"is to improve connectivity between separate ___42___ (population)and homes of giant pandas, and ___43_","answerSrc":"真题解析卷（答案块）","point":"名词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"该版卷面语法填空题号为 36–45（非 56–65），编号依卷面原文，未自行改号"},{"no":18,"year":"2022","paper":"2022年普通高等学校招生全国统一考试","qRange":"36–45","q":"43","answer":"eventually","excerpt":"_ (population)and homes of giant pandas, and ___43___ (eventual)achieve a desired level of population i","answerSrc":"真题解析卷（答案块）","point":"副词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"该版卷面语法填空题号为 36–45（非 56–65），编号依卷面原文，未自行改号"},{"no":19,"year":"2022","paper":"2022年普通高等学校招生全国统一考试","qRange":"36–45","q":"44","answer":"as","excerpt":"ulation in the wild. Giant pandas also serve ___44___ an umbrella species(物种), bringing protection to a","answerSrc":"真题解析卷（答案块）","point":"介词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"该版卷面语法填空题号为 36–45（非 56–65），编号依卷面原文，未自行改号"},{"no":20,"year":"2022","paper":"2022年普通高等学校招生全国统一考试","qRange":"36–45","q":"45","answer":"that","excerpt":"vide stronger protection for all the species ___45___ live within the Giant Panda Range and significant","answerSrc":"真题解析卷（答案块）","point":"定语从句关系词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"该版卷面语法填空题号为 36–45（非 56–65），编号依卷面原文，未自行改号"},{"no":21,"year":"2023","paper":"2023年普通高等学校招生全国统一考试(新课标全国Ⅰ卷)","qRange":"56–65","q":"56","answer":"tasty","excerpt":"of delicate dumpling wrappers, encasing hot, ____56____ (taste) soup and sweet, fresh meat, are far and a","answerSrc":"真题解析卷（答案块）","point":"形容词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":22,"year":"2023","paper":"2023年普通高等学校招生全国统一考试(新课标全国Ⅰ卷)","qRange":"56–65","q":"57","answer":"to bite","excerpt":"hot. To eat one, you have to decide whether ____57____ (bite) a small hole in it first, releasing the st","answerSrc":"真题解析卷（答案块）","point":"非谓语动词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":23,"year":"2023","paper":"2023年普通高等学校招生全国统一考试(新课标全国Ⅰ卷)","qRange":"56–65","q":"58","answer":"or","excerpt":"leasing the stream and risking a spill (溢出), ____58____ to put the whole dumpling in your mouth, letting","answerSrc":"真题解析卷（答案块）","point":"连词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":24,"year":"2023","paper":"2023年普通高等学校招生全国统一考试(新课标全国Ⅰ卷)","qRange":"56–65","q":"59","answer":"recognized","excerpt":"explode on your tongue. Shanghai may be the ____59____ (recognize) home of the soup dumplings but food h","answerSrc":"真题解析卷（答案块）","point":"非谓语动词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":25,"year":"2023","paper":"2023年普通高等学校招生全国统一考试(新课标全国Ⅰ卷)","qRange":"56–65","q":"60","answer":"by","excerpt":"and less soup, and the wrappers are pressed ____60____ hand rather than rolled. Nanxiang aside, the best","answerSrc":"真题解析卷（答案块）","point":"介词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":26,"year":"2023","paper":"2023年普通高等学校招生全国统一考试(新课标全国Ⅰ卷)","qRange":"56–65","q":"61","answer":"to be lifted","excerpt":"iao long bao have a fine skin, allowing them ____61____ (lift) out of the steamer basket without allowing","answerSrc":"真题解析卷（答案块）","point":"非谓语动词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":27,"year":"2023","paper":"2023年普通高等学校招生全国统一考试(新课标全国Ⅰ卷)","qRange":"56–65","q":"62","answer":"their","excerpt":"out allowing them tearing or spilling any of ____62____ (they) contents. The meat should be fresh with __","answerSrc":"真题解析卷（答案块）","point":"代词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":28,"year":"2023","paper":"2023年普通高等学校招生全国统一考试(新课标全国Ⅰ卷)","qRange":"56–65","q":"63","answer":"a","excerpt":"hey) contents. The meat should be fresh with ____63____ touch of sweetness and the soup hot, clear and de","answerSrc":"真题解析卷（答案块）","point":"冠词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":29,"year":"2023","paper":"2023年普通高等学校招生全国统一考试(新课标全国Ⅰ卷)","qRange":"56–65","q":"64","answer":"rarely","excerpt":". No matter where I buy them, one steamer is ____64____ (rare) enough, yet two seems greedy, so I am alwa","answerSrc":"真题解析卷（答案块）","point":"副词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":30,"year":"2023","paper":"2023年普通高等学校招生全国统一考试(新课标全国Ⅰ卷)","qRange":"56–65","q":"65","answer":"wanting","excerpt":"h, yet two seems greedy, so I am always left ______65______ (want) more next time.","answerSrc":"真题解析卷（答案块）","point":"非谓语动词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":31,"year":"2024","paper":"2024年普通高等学校招生全国统一考试（新课标Ⅰ卷）","qRange":"56–65","q":"56","answer":"engineering","excerpt":"ish gardens even in modern times. The latest ____56____ (engineer) techniques are applied to create this","answerSrc":"真题解析卷（答案块）","point":"名词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":32,"year":"2024","paper":"2024年普通高等学校招生全国统一考试（新课标Ⅰ卷）","qRange":"56–65","q":"57","answer":"functional","excerpt":"niques are applied to create this protective ____57____ (function) structure that is also beautiful. The","answerSrc":"真题解析卷（答案块）","point":"形容词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":33,"year":"2024","paper":"2024年普通高等学校招生全国统一考试（新课标Ⅰ卷）","qRange":"56–65","q":"58","answer":"to give","excerpt":"luminium (铝). These sepals open on warm days ____58____ (give) the inside plants sunshine and fresh air.","answerSrc":"真题解析卷（答案块）","point":"非谓语动词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":34,"year":"2024","paper":"2024年普通高等学校招生全国统一考试（新课标Ⅰ卷）","qRange":"56–65","q":"59","answer":"closed","excerpt":"sh air. In cold weather, the structure stays ____59____ (close) to protect the plants. Further, the Silk","answerSrc":"真题解析卷（答案块）","point":"形容词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":35,"year":"2024","paper":"2024年普通高等学校招生全国统一考试（新课标Ⅰ卷）","qRange":"56–65","q":"60","answer":"walks","excerpt":"the Silk Route Garden around the greenhouse ____60____ (walk) visitors through a journey influenced by t","answerSrc":"真题解析卷（答案块）","point":"时态和主谓一致","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":36,"year":"2024","paper":"2024年普通高等学校招生全国统一考试（新课标Ⅰ卷）","qRange":"56–65","q":"61","answer":"the","excerpt":"ll as many plant species came to Britain for ____61____ first time. These plants included modern Western","answerSrc":"真题解析卷（答案块）","point":"冠词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"解析卷答案块原文「61 the」缺句点，答案为 the；考点冠词"},{"no":37,"year":"2024","paper":"2024年普通高等学校招生全国统一考试（新课标Ⅰ卷）","qRange":"56–65","q":"62","answer":"favorites","excerpt":"t time. These plants included modern Western ____62____ (favourite) such as rosemary, lavender and fennel","answerSrc":"真题解析卷（答案块）","point":"名词的数","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":38,"year":"2024","paper":"2024年普通高等学校招生全国统一考试（新课标Ⅰ卷）","qRange":"56–65","q":"63","answer":"as","excerpt":"visitors to see, too. The Glasshouse stands ____63____ a great achievement in contemporary design, to ho","answerSrc":"真题解析卷（答案块）","point":"介词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":39,"year":"2024","paper":"2024年普通高等学校招生全国统一考试（新课标Ⅰ卷）","qRange":"56–65","q":"64","answer":"which##that","excerpt":"etracing (追溯) the steps along the Silk Route ____64____ brought the plants from their native habitat in A","answerSrc":"真题解析卷（答案块）","point":"定语从句","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）","status":"两答案均可（来源并列给出，非争议；缺口登记仅 2025 Q63 strategic/strategical 挂起）"},{"no":40,"year":"2024","paper":"2024年普通高等学校招生全国统一考试（新课标Ⅰ卷）","qRange":"56–65","q":"65","answer":"richness","excerpt":"abitat in Asia to come to define much of the _____65_____ (rich) of gardening in England.","answerSrc":"真题解析卷（答案块）","point":"名词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":41,"year":"2025","paper":"2025年普通高等学校招生全国统一考试(全国一卷)","qRange":"56–65","q":"56","answer":"which","excerpt":"artwork inspired by Go, or weiqi in Chinese, ____56____ originated in China more than 4,000 years ago. Go","answerSrc":"真题解析卷（答案块）","point":"定语从句","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":42,"year":"2025","paper":"2025年普通高等学校招生全国统一考试(全国一卷)","qRange":"56–65","q":"57","answer":"the","excerpt":"hina more than 4,000 years ago. Go is one of ____57____ earliest binary-based (基于二元的) games. The movement","answerSrc":"真题解析卷（答案块）","point":"冠词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":43,"year":"2025","paper":"2025年普通高等学校招生全国统一考试(全国一卷)","qRange":"56–65","q":"58","answer":"to present","excerpt":"ogy and contemporary art,” says Tu. “We hope ____58____ (present)the rather abstract Go game and AI in a","answerSrc":"真题解析卷（答案块）","point":"非谓语动词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":44,"year":"2025","paper":"2025年普通高等学校招生全国统一考试(全国一卷)","qRange":"56–65","q":"59","answer":"guidance","excerpt":"nto your trap and force them to follow your ‘____59____ (guide)’ till they lose,” explains Wang Wei, a Go","answerSrc":"真题解析卷（答案块）","point":"名词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":45,"year":"2025","paper":"2025年普通高等学校招生全国统一考试(全国一卷)","qRange":"56–65","q":"60","answer":"are revealed","excerpt":"the exhibition. “The players’ personalities ____60____ (reveal) during the game, and one’s weaknesses ar","answerSrc":"真题解析卷（答案块）","point":"动词语态","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":46,"year":"2025","paper":"2025年普通高等学校招生全国统一考试(全国一卷)","qRange":"56–65","q":"61","answer":"tries","excerpt":"opponent,” she adds. “A decent winner always ____61____ (try) to beat the opponent ____62____ no more tha","answerSrc":"真题解析卷（答案块）","point":"时态和主谓一致","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":47,"year":"2025","paper":"2025年普通高等学校招生全国统一考试(全国一卷)","qRange":"56–65","q":"62","answer":"by","excerpt":"always ____61____ (try) to beat the opponent ____62____ no more than one or two points as a gesture (姿态)","answerSrc":"真题解析卷（答案块）","point":"介词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":48,"year":"2025","paper":"2025年普通高等学校招生全国统一考试(全国一卷)","qRange":"56–65","q":"63","answer":"strategic##strategical","excerpt":"he black and white pieces, the beauty in the ____63____ (strategy) placement of the pieces, ____64____ th","answerSrc":"真题解析卷（答案块）","point":"形容词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"两答案并存 strategic/strategical，来源并列给出，未裁决","answerSplit":["strategic","strategical"],"status":"双答案挂起·未裁决"},{"no":49,"year":"2025","paper":"2025年普通高等学校招生全国统一考试(全国一卷)","qRange":"56–65","q":"64","answer":"and","excerpt":"__63____ (strategy) placement of the pieces, ____64____ the energy flow following each move inspired arti","answerSrc":"真题解析卷（答案块）","point":"连词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":50,"year":"2025","paper":"2025年普通高等学校招生全国统一考试(全国一卷)","qRange":"56–65","q":"65","answer":"digitally","excerpt":"artists to create oil paintings, sculptures, ____65____ (digital) generated pictures and silk-screen prin","answerSrc":"真题解析卷（答案块）","point":"副词","pointSrc":"真题解析卷原文","credibility":"A（卷面原文）／B（答案与考点来源文本）"},{"no":51,"year":"2026","paper":"2026年高考英语试题（I卷）（PDF转文本首页标题）；参考答案件：2026高考英语全国Ⅰ卷参考答案及听力原文.pdf","qRange":"56–65","q":"56","answer":"to be held","excerpt":"s the last digit. It is also common for them 56 (hold) on traditional Chinese holidays such as th","answerSrc":"官方参考答案PDF","point":"待核验·未取到（本机仅有官方参考答案，无解析件）","pointSrc":"无解析件","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"题号与语篇取自 2026 试题PDF文本；答案取自官方参考答案PDF；无解析件故考点不臆造","pointCandidate":"非谓语动词·不定式被动式（to be done）","pointCandidateCred":"B（二手教辅·题号推定·待官方答案册核对）"},{"no":52,"year":"2026","paper":"2026年高考英语试题（I卷）（PDF转文本首页标题）；参考答案件：2026高考英语全国Ⅰ卷参考答案及听力原文.pdf","qRange":"56–65","q":"57","answer":"frequency","excerpt":"s other local festivals. The exact dates and 57 (frequent) of dajis vary from region to region. -","answerSrc":"官方参考答案PDF","point":"待核验·未取到（本机仅有官方参考答案，无解析件）","pointSrc":"无解析件","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"题号与语篇取自 2026 试题PDF文本；答案取自官方参考答案PDF；无解析件故考点不臆造","pointCandidate":"名词变形（形容词 frequent→名词 frequency）","pointCandidateCred":"B（二手教辅·题号推定·待官方答案册核对）"},{"no":53,"year":"2026","paper":"2026年高考英语试题（I卷）（PDF转文本首页标题）；参考答案件：2026高考英语全国Ⅰ卷参考答案及听力原文.pdf","qRange":"56–65","q":"58","answer":"the","excerpt":"f trading goods, which can be traced back to 58 Han Dynasty (202B.C.-A.D.220). In the old days, t","answerSrc":"官方参考答案PDF","point":"待核验·未取到（本机仅有官方参考答案，无解析件）","pointSrc":"无解析件","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"题号与语篇取自 2026 试题PDF文本；答案取自官方参考答案PDF；无解析件故考点不臆造","pointCandidate":"冠词（定冠词 the）","pointCandidateCred":"B（二手教辅·题号推定·待官方答案册核对）"},{"no":54,"year":"2026","paper":"2026年高考英语试题（I卷）（PDF转文本首页标题）；参考答案件：2026高考英语全国Ⅰ卷参考答案及听力原文.pdf","qRange":"56–65","q":"59","answer":"were","excerpt":"e old days, transportation and communication 59 (be) so poor that it was challenging for househol","answerSrc":"官方参考答案PDF","point":"待核验·未取到（本机仅有官方参考答案，无解析件）","pointSrc":"无解析件","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"题号与语篇取自 2026 试题PDF文本；答案取自官方参考答案PDF；无解析件故考点不臆造","pointCandidate":"时态语态·be 动词过去式复数（主谓一致）","pointCandidateCred":"B（二手教辅·题号推定·待官方答案册核对）"},{"no":55,"year":"2026","paper":"2026年高考英语试题（I卷）（PDF转文本首页标题）；参考答案件：2026高考英语全国Ⅰ卷参考答案及听力原文.pdf","qRange":"56–65","q":"60","answer":"necessities","excerpt":"exchange items to meet their needs for daily 60 (necessity). As a solution, people made agreement","answerSrc":"官方参考答案PDF","point":"待核验·未取到（本机仅有官方参考答案，无解析件）","pointSrc":"无解析件","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"题号与语篇取自 2026 试题PDF文本；答案取自官方参考答案PDF；无解析件故考点不臆造","pointCandidate":"名词变形（necessity 变复数 necessities）","pointCandidateCred":"B（二手教辅·题号推定·待官方答案册核对）"},{"no":56,"year":"2026","paper":"2026年高考英语试题（I卷）（PDF转文本首页标题）；参考答案件：2026高考英语全国Ⅰ卷参考答案及听力原文.pdf","qRange":"56–65","q":"61","answer":"for","excerpt":"ar day. They would trade their surplus items 61 the goods they needed. In addition to being venue","answerSrc":"官方参考答案PDF","point":"待核验·未取到（本机仅有官方参考答案，无解析件）","pointSrc":"无解析件","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"题号与语篇取自 2026 试题PDF文本；答案取自官方参考答案PDF；无解析件故考点不臆造","pointConflict":"同位置两来源答案不一致，见 conflicts；考点保持待核验·未取到"},{"no":57,"year":"2026","paper":"2026年高考英语试题（I卷）（PDF转文本首页标题）；参考答案件：2026高考英语全国Ⅰ卷参考答案及听力原文.pdf","qRange":"56–65","q":"62","answer":"Drawn","excerpt":"om surrounding areas flock to these markets. 62 (Draw) by the enticing aromas, they hurry to food","answerSrc":"官方参考答案PDF","point":"待核验·未取到（本机仅有官方参考答案，无解析件）","pointSrc":"无解析件","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"题号与语篇取自 2026 试题PDF文本；答案取自官方参考答案PDF；无解析件故考点不臆造","pointCandidate":"非谓语动词·过去分词（Drawn 居句首）","pointCandidateCred":"B（二手教辅·题号推定·待官方答案册核对）"},{"no":58,"year":"2026","paper":"2026年高考英语试题（I卷）（PDF转文本首页标题）；参考答案件：2026高考英语全国Ⅰ卷参考答案及听力原文.pdf","qRange":"56–65","q":"63","answer":"that/which","excerpt":"enticing aromas, they hurry to food stalls, 63 steamed dumplings and hot noodle soup. They engag","answerSrc":"原卷逐字 + TB-95/TB-96 四源交叉，官方 PDF 未公开","point":"定语从句·关系代词","pointSrc":"原卷逐字 + TB-95/TB-96 四源交叉、语法判据（空后已有谓语 serve，selling 造成双谓语）","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"用户按默认采纳 2026-11-24（原 selling 证据链保留于 conflicts，J8 不回改）","pointConflict":"已定稿：采纳 that/which（定语从句·关系代词）；原 selling/for 两来源冲突证据链保留于 conflicts（J8）"},{"no":59,"year":"2026","paper":"2026年高考英语试题（I卷）（PDF转文本首页标题）；参考答案件：2026高考英语全国Ⅰ卷参考答案及听力原文.pdf","qRange":"56–65","q":"64","answer":"heading","excerpt":"sharing stories of their daily lives. Before 64 (head) back home, they purchase some fresh fruit","answerSrc":"官方参考答案PDF","point":"待核验·未取到（本机仅有官方参考答案，无解析件）","pointSrc":"无解析件","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"题号与语篇取自 2026 试题PDF文本；答案取自官方参考答案PDF；无解析件故考点不臆造","pointCandidate":"非谓语动词·现在分词（heading）","pointCandidateCred":"B（二手教辅·题号推定·待官方答案册核对）"},{"no":60,"year":"2026","paper":"2026年高考英语试题（I卷）（PDF转文本首页标题）；参考答案件：2026高考英语全国Ⅰ卷参考答案及听力原文.pdf","qRange":"56–65","q":"65","answer":"cheaper","excerpt":"egetables from local farmers, which are much 65 (cheap) than those in supermarkets, and embark on","answerSrc":"官方参考答案PDF","point":"待核验·未取到（本机仅有官方参考答案，无解析件）","pointSrc":"无解析件","credibility":"A（卷面原文）／B（答案与考点来源文本）","pending":"题号与语篇取自 2026 试题PDF文本；答案取自官方参考答案PDF；无解析件故考点不臆造","pointCandidate":"形容词比较级（cheaper）","pointCandidateCred":"B（二手教辅·题号推定·待官方答案册核对）"}]},"g5Anchors":{"basis":"A-GRA-04-G5 内部锚点位置级核验与接入裁定表 v0.1（数据收集线已裁定，本台执行接入）","note":"限 G3 视图：A01–A04、A11 接入；A05、A10、A12 不入壳；A06–A09 学术写作线索仅登记。回滚条件随裁定表。","itemCount":12,"items":[{"anchorId":"G5-A01","range":"145-148","chapter":"五、语法填空（形式与题量）","nature":"题量结构","quote":"有提示词约6–7空（考实词变形），无提示词约3–4空（考虚词）","dimMap":"高考衔接·题型结构（非语法维度）","cre":"B","slot":"G3 高考衔接视图·视图说明栏","verdict":"接入·限G3视图说明","reason":"只作题量结构校验，不含任何维度主张，不触「维度留空」约束。回滚：用户回「不接入」→整列改「仅登记不入壳」"},{"anchorId":"G5-A02","range":"149-159","chapter":"五、语法填空·决策流程A","nature":"按词性处理表","quote":"先判谓语还是非谓语；谓语→时态/语态/主谓一致","dimMap":"非谓语／时态体貌／被动语态／主谓一致","cre":"B","slot":"G3 高考衔接视图·考点条目级","verdict":"接入·限G3","reason":"考点名可与 G3 历年考点核验表 v0.2 逐项对齐，属问法映射不属维度判定。回滚：同上"},{"anchorId":"G5-A03","range":"161-163","chapter":"五、语法填空·最易错判断","nature":"谓语/非谓语判据","quote":"句中**已有谓语动词**且无连词→括号动词填**非谓语**","dimMap":"非谓语（主动 doing／被动 done／目的 to do）","cre":"B","slot":"G3 高考衔接视图·考点条目级","verdict":"接入·限G3","reason":"全册唯一给出可操作判据句式的语法位置，可作 G3 问法节点。回滚：同上"},{"anchorId":"G5-A04","range":"165-172","chapter":"五、语法填空·决策流程B","nature":"无提示词四类虚词表","quote":"关系/引导词 | 定语从句、名词性从句、状语从句","dimMap":"从属结构（定从/名从/状从）＋虚词（冠/介/连）","cre":"B","slot":"G3 高考衔接视图·考点条目级","verdict":"接入·限G3","reason":"仅给引导词清单，无分布数据与语域条件，不能作维度骨架。回滚：同上"},{"anchorId":"G5-A05","range":"174-175","chapter":"五、语法填空·口诀与书写","nature":"应试口诀＋正字法细则","quote":"名词看单复、动词看谓非与时态语态、形副看级与转换、空格无词想冠介连","dimMap":"无对应维度（记忆口诀＋拼写规范）","cre":"B","slot":"不入壳（仅登记）","verdict":"不接入","reason":"口诀属记忆手段、书写细则属正字法，与 G2 v0.2 六项 EAP 量化维均不同构。回滚：用户要求时改入 G3 备注栏"},{"anchorId":"G5-A06","range":"195","chapter":"六、应用文·要点拓展四手段","nature":"句式升格手段","quote":"分词、with复合结构、倒装、强调句","dimMap":"非谓语／倒装／强调（写作修辞层）","cre":"B","slot":"学术写作语法点区·仅登记线索","verdict":"不接入·仅登记","reason":"属写作升格技巧，无频次与语域分布证据，不足以支撑维度层。回滚：G2 到料后若含修辞维再评估"},{"anchorId":"G5-A07","range":"237-239","chapter":"六、应用文·建议信解析","nature":"范文语法点评","quote":"be of some help＝helpful（名词化更书面）","dimMap":"名词化／从属结构（which 定语从句）／非谓语（动名词作主语）","cre":"B","slot":"学术写作语法点区·仅登记线索","verdict":"不接入·仅登记","reason":"全册「名词化」仅此 1 处且以词汇替换形式出现，非句法名词化讨论，不能作名词化维依据。回滚：同上"},{"anchorId":"G5-A08","range":"279","chapter":"六、应用文·邀请信解析","nature":"范文语法点评","quote":"Had it not been for... 虚拟倒装（要不是……）","dimMap":"虚拟／倒装／强调（低频高阶结构）","cre":"B","slot":"学术写作语法点区·仅登记线索","verdict":"不接入·仅登记","reason":"全册「虚拟」仅 1 处、「倒装」4 处且集中于范文点评，属零散亮点不属体系。回滚：同上"},{"anchorId":"G5-A09","range":"300/320/340/362","chapter":"六、应用文·感谢信/道歉信/申请信解析","nature":"范文语法点评","quote":"as planned 状语省略；whom 定语从句；inconvenience caused 过去分词后置","dimMap":"非谓语／从属结构／省略","cre":"B","slot":"学术写作语法点区·仅登记线索","verdict":"不接入·仅登记","reason":"逐篇散点、同结构反复出现但无归纳，无法形成条目表。回滚：同上"},{"anchorId":"G5-A10","range":"428-430/453","chapter":"七、读后续写·语言增色与范文","nature":"倒装/独立主格例证","quote":"独立主格：Time permitting, we would…","dimMap":"倒装／独立主格（叙事文学语域）","cre":"B","slot":"不入壳（仅登记）","verdict":"不接入","reason":"读后续写语域为叙事文学，与学术语域相反，接入会污染学术语法区口径。回滚：用户另立读后续写线时再取"},{"anchorId":"G5-A11","range":"458-473","chapter":"八、短文改错（旧全国卷备用）","nature":"高频考点表","quote":"时态、主谓一致（三单s）、语态、非谓语","dimMap":"高考衔接·旧全国卷考点","cre":"B（条件档）","slot":"G3 高考衔接视图·须附适用条件","verdict":"接入·限G3并附条件","reason":"原文明标「旧全国卷备用，新高考多数卷不考」，接入须带该限定，不得当现行考点报数。回滚：同上"},{"anchorId":"G5-A12","range":"4/503","chapter":"文件头与尾注","nature":"出处溯源","quote":"整合《高中英语思想方法导引》（姜发兵，浙大社）","dimMap":"无（著录信息）","cre":"待核","slot":"不入壳（著录线索）","verdict":"仅标整合来源与方法号（方法32/33/…/58），未标页码与原书版次，按纪律仅作 B 档溯源线索，不得升 A。回滚：取得原书页码后重评"}]},"academicWritingSamples":{"status":"仅登记不入壳","basis":"接入指引＋A-GRA-04 A06–A09 裁定：B 档、非系统骨架，位置级引用不复制原文入维度区","itemCount":20,"items":[{"no":1,"point":"名词化表语 be of some help","category":"名词化","example":"be of some help＝helpful（名词化更书面）","genre":"建议信","line":"L239","cre":"B","req":"A-GRA-05","status":"仅登记不入壳"},{"no":2,"point":"抽象名词宾语 express my sincere gratitude for","category":"名词化","example":"I'm writing to express my sincere gratitude for your help with my English speech contest.","genre":"感谢信","line":"L268","cre":"B","req":"A-GRA-05","status":"仅登记不入壳"},{"no":3,"point":"名词性表语 come as no surprise","category":"名词化","example":"Your efforts have finally paid off, which comes as no surprise to me.","genre":"祝贺信","line":"L291","cre":"B","req":"A-GRA-05","status":"仅登记不入壳"},{"no":4,"point":"抽象名词搭配 have a good command of","category":"名词化","example":"I have a good command of spoken English and can communicate fluently with foreign guests.","genre":"申请信","line":"L331","cre":"B","req":"A-GRA-05","status":"仅登记不入壳"},{"no":5,"point":"非限定定语从句 which（建议信）","category":"定语从句","example":"First, I suggest you read simple Chinese stories aloud every morning, which helps build your sense of the language.","genre":"建议信","line":"L227","cre":"B","req":"A-GRA-05","status":"仅登记不入壳"},{"no":6,"point":"非限定定语从句×2（邀请信）","category":"定语从句","example":"which will be held in the school hall this Friday evening from 7 to 9.／which carries the Chinese value of family reunion.","genre":"邀请信","line":"L247/L249","cre":"B","req":"A-GRA-05","status":"仅登记不入壳"},{"no":7,"point":"whom 定语从句","category":"定语从句","example":"my cousin, whom I haven't seen for years, is coming to visit me that very day","genre":"道歉信","line":"L311","cre":"B","req":"A-GRA-05","status":"仅登记不入壳"},{"no":8,"point":"who 定语从句（通知）","category":"定语从句","example":"Each class is required to send one contestant, who should prepare a five-minute speech.","genre":"通知","line":"L352","cre":"B","req":"A-GRA-05","status":"仅登记不入壳"},{"no":9,"point":"非限定从句 which（演讲稿）","category":"定语从句","example":"Bins are often filled with untouched rice and dishes, which is truly worrying.","genre":"演讲稿","line":"L373","cre":"B","req":"A-GRA-05","status":"仅登记不入壳"},{"no":10,"point":"动名词作主语","category":"分词与非谓语","example":"chatting with classmates in Chinese is a smart way to put what you learn into use","genre":"建议信","line":"L227","cre":"B","req":"A-GRA-05","status":"已并入英031例证·不单列为独立写作样本","dupStatus":"与英031重复（规则表已覆盖该语法点）","dupTarget":"TB-英031 第2行 doing（动名词）·作主语"},{"no":11,"point":"现在分词作状语","category":"分词与非谓语","example":"Hearing that you have won first prize in the national English competition, I'm writing to offer my warmest congratulations.","genre":"祝贺信","line":"L289","cre":"B","req":"A-GRA-05","status":"已并入英031例证·不单列为独立写作样本","dupStatus":"与英031重复（规则表已覆盖该语法点）","dupTarget":"TB-英031 第3行 doing（现在分词）·作状语"},{"no":12,"point":"现在分词完成式","category":"分词与非谓语","example":"I also have relevant experience, having served as a guide at our school's open day.","genre":"申请信","line":"L331","cre":"B","req":"A-GRA-05","status":"已并入英031例证·不单列为独立写作样本","dupStatus":"与英031重复（规则表已覆盖该语法点）","dupTarget":"TB-英031 第5行 having done（完成式）·作时间状语"},{"no":13,"point":"过去分词后置作定语","category":"分词与非谓语","example":"Once again, I'm sorry for any inconvenience caused.","genre":"道歉信","line":"L313","cre":"B","req":"A-GRA-05","status":"已并入英031例证·不单列为独立写作样本","dupStatus":"与英031重复（规则表已覆盖该语法点）","dupTarget":"TB-英031 第4行 done（过去分词）·作定语"},{"no":14,"point":"状语省略 as planned","category":"分词与非谓语","example":"I cannot go to the bookstore with you this Saturday as planned","genre":"道歉信","line":"L309","cre":"B","req":"A-GRA-05","status":"保留为独立条目（不属英031覆盖范围）","dupStatus":"英031未覆盖（as planned＝as it was planned 省略结构，非非谓语形式）","dupTarget":"无"},{"no":15,"point":"不定式表目的","category":"分词与非谓语","example":"To enrich students' after-school life, our school will hold an English speech contest in the lecture hall this Friday at 3 p.m.","genre":"通知","line":"L350","cre":"B","req":"A-GRA-05","status":"已并入英031例证·不单列为独立写作样本","dupStatus":"与英031重复（规则表已覆盖该语法点）","dupTarget":"TB-英031 第1行 to do（不定式一般式）·表目的"},{"no":16,"point":"it 形式宾语（if 从句）","category":"其他句型","example":"I would appreciate it if you could kindly consider my application.","genre":"申请信","line":"L333","cre":"B","req":"A-GRA-05","status":"仅登记不入壳"},{"no":17,"point":"省略if的虚拟条件倒装","category":"其他句型","example":"Had it not been for your patient guidance, I could never have won first prize.","genre":"感谢信","line":"L270","cre":"B","req":"A-GRA-05","status":"仅登记不入壳"},{"no":18,"point":"强调句 It was...that...","category":"其他句型","example":"It was your support that gave me the courage to stand on stage.","genre":"感谢信","line":"L270","cre":"B","req":"A-GRA-05","status":"仅登记不入壳"},{"no":19,"point":"并列关联 not only...but also","category":"其他句型","example":"You not only polished my draft again and again, but also encouraged me whenever I lacked confidence.","genre":"感谢信","line":"L270","cre":"B","req":"A-GRA-05","status":"仅登记不入壳"},{"no":20,"point":"what 引导的宾语从句","category":"其他句型","example":"order only what we can finish","genre":"演讲稿","line":"L373","cre":"B","req":"A-GRA-05","status":"仅登记不入壳"}],"dedupNote":"与英031去重完成：第10–15条中5条并入英031例证、第14条保留独立。"},"g1Candidates":[{"name":"三维语法 Form / Meaning / Use","source":"Zhang & Tang 2025, Open Access Library Journal, DOI 10.4236/oalib.1112584（A 档全文实取）","note":"对应形态句法/语义/语用，与 2022 课标『形式意义使用统一体』对齐；OA 刊权威度低、Larsen-Freeman 原书待核；仅登记不采用，待用户裁定"},{"name":"六类流派并置（描写/系统功能/生成/语料库/认知/构式）","source":"G1 v0.1 序号1–9（B 档书目）","note":"属流派层，与维度层不同构，不可直接当维度槽位；仅登记"},{"batch":"2026-11-20 外包回收·Tabbit","source":"外包交付/外包总规程与任务包-2026-11-20/交付位/G1-语法理论一手文献核对/×(2026-11-20)/G1-一手综述与原书核对-回稿.csv","acceptance":"九判据独立复跑全 PASS（判据7原文逐字比对需外部核、本环境不采信外包自检）；判据8经复核为误报，实为无维度裁定","keyFindings":["IT-01 Larsen-Freeman 2003 原书全文实取(A)：Form/Meaning/Use 三维为原书明示，Meaning=Semantics、Use=Pragmatics 逐字对应；「形态句法↔Form」为间接支撑（原书以 How is the unit formed? 界定 Form）","IT-02 Language Teaching 2015 综述仅摘要(B)：正文在 Cambridge Core 付费墙内，摘要三分(non-interface/form-focused/reconceiving grammar)未现 Form/Meaning/Use，无法据摘要判正文","IT-03 Language 2003 Newmeyer(A)、IT-04 Journal of Linguistics 2018 Mendívil-Giró(A)： DOI 经 Crossref 核对，均属语法现状综述性文献","IT-05 OA刊Zhang&Tang2025转述与原书方向一致(A)：差异=综述 morpho-syntactic 对应系其概括，非原书逐字"],"status":"已登记为依据，维度骨架终判仍归用户（本台维持零槽）","dimensionSlotChanged":false}],"g2Evidence":[{"dim":"时态体貌","source":"Lewis 2022 ALIS（MICUSP 544 篇/1,495,645 词，A）","note":"现在时简单体最高频、其余 7 组合<1%；L2 学术语料，不可外推高考"},{"dim":"被动语态/名词化/从属结构","source":"Naqvi et al.（50 万词/100 篇本科论文，A-，年份卷期待补）","note":"被动 32.4/千词、名词化 45.6/千词；数值属学术语料，不可外推高考"},{"dim":"名词短语修饰","source":"Timyam 2024 LEARN 17(2)（ERIC EJ1457191，A）","note":"带修饰名词短语 68.16%、介词短语 34.84%；Biber 引文为转述，非本文原始统计"}],"conflicts":[{"year":"2026","q":"61","核验表答案":"for","补充表答案":"which","核验表考点":"待核验·未取到（本机仅有官方参考答案，无解析件）","补充表考点":"定语从句·关系代词（which）","处理":"以核验表v0.2为准（题号+答案取自官方PDF，权威更高）；补充表题号为序位推定且答案来自二手教辅，差异登记待核，不覆盖、不裁决"},{"year":"2026","q":"63","核验表答案":"selling","补充表答案":"for","核验表考点":"待核验·未取到（本机仅有官方参考答案，无解析件）","补充表考点":"介词（for）","处理":"以核验表v0.2为准（题号+答案取自官方PDF，权威更高）；补充表题号为序位推定且答案来自二手教辅，差异登记待核，不覆盖、不裁决","用户终判":"用户按默认采纳·2026-11-24：answer 定稿 that/which，point=定语从句·关系代词；原 selling/for 证据链保留不删（J8）"}],"stats":{"gaokaoBlanks":60,"byYear":{"2021":10,"2022":10,"2023":10,"2024":10,"2025":10,"2026":10},"g5Anchors":12,"academicWritingSamples":20,"dimensionSlots":0,"conflicts":2,"pendingCandidates":["2025 第63题 strategic/strategical 双答案挂起","2026 十空考点待核验·未取到","2026 61/63 题号-答案两来源冲突","G1 三维框架是否作维度骨架","G2 五维是否采纳","Q4 英030–033 四张知识表是否作首批"],"g1OutsourceAccepted":true,"g1SlotStillEmpty":true,"knowledgeTablesMounted":4,"a5DedupMerged":5,"a5KeptStandalone":1,"dimensionRecommendationPending":true,"corpusFeatures":15,"g3Reconciliation":{"new":1,"dup":58,"conflict":2,"newNote":"题号=- 的归纳行不入 items（非题目）","conflictNote":"2026 Q61 for/which · Q63 selling/for —— 已在 conflicts 2 条中登记，维持以核验表 v0.2 为准"}},"knowledgeTableMounts":{"batch":"第二批次 Q4（用户 m01127『继续工作』按默认口径推进，推荐=作）","status":"已登记引用（内容槽首批）；原表为全局共享资产，未搬动/未改写/未复制","contractPathNote":"契约 §三 内容槽写 `产出物/知识表/*.json`，实测四表在 `产出物/台/知识表/`；路径口径不一致已如实登记，待总图核，本台不改契约","dimensionAreaStillEmpty":true,"itemCount":4,"items":[{"tableId":"TB-英030","name":"十六时态对照表","file":"产出物/台/知识表/英语-十六时态对照表-英030.json","mountZone":"时态语态区","topic":"十六时态（时间基点×状态四乘四）","rowCount":16,"srcCredibility":"A（人教版教材原文；教材为本工程最终准据）","src":[{"type":"textbook","book":"人教版 英语 必修第一册","page":"必修第一册 Unit 1（一般现在时与现在进行时）、必修第二册 Unit 3（现在完成时）、选择性必修第三册（完成进行时体系）"}],"mountType":"引用登记（本台 grammar.json 只存路径与元数据，不复制原表内容）","sharedAsset":true,"note":"教材对照表，挂对应功能区，不进维度区"},{"tableId":"TB-英031","name":"非谓语动词用法表","file":"产出物/台/知识表/英语-非谓语动词用法表-英031.json","mountZone":"非谓语区","topic":"非谓语动词用法（按形式反查句法位置）","rowCount":9,"srcCredibility":"A（人教版教材原文；教材为本工程最终准据）","src":[{"type":"textbook","book":"人教版 英语 必修第三册","page":"Unit 4 Space Exploration（语法：动词-ing形式）、必修第二册 Unit 4（动词-ed形式）"}],"mountType":"引用登记（本台 grammar.json 只存路径与元数据，不复制原表内容）","sharedAsset":true,"note":"与 A-GRA-05 学术写作小样第10–15条主题重叠（用法表 vs 范文实例）；是否并作实例栏属 Q4 同类裁定，本批次不擅并、仅登记","exampleRefs":[{"from":"A-GRA-05 第10条","point":"动名词作主语","example":"chatting with classmates in Chinese is a smart way to put what you learn into use","attachTo":"doing（动名词）·作主语","cre":"B（范文实例·作例证，非规则）"},{"from":"A-GRA-05 第11条","point":"现在分词作状语","example":"Hearing that you have won first prize in the national English competition, I'm writing to offer my warmest congratulations.","attachTo":"doing（现在分词）·作状语","cre":"B（范文实例·作例证，非规则）"},{"from":"A-GRA-05 第12条","point":"现在分词完成式","example":"I also have relevant experience, having served as a guide at our school's open day.","attachTo":"having done（完成式）·作时间状语","cre":"B（范文实例·作例证，非规则）"},{"from":"A-GRA-05 第13条","point":"过去分词后置作定语","example":"Once again, I'm sorry for any inconvenience caused.","attachTo":"done（过去分词）·作定语","cre":"B（范文实例·作例证，非规则）"},{"from":"A-GRA-05 第15条","point":"不定式表目的","example":"To enrich students' after-school life, our school will hold an English speech contest in the lecture hall this Friday at 3 p.m.","attachTo":"to do（不定式一般式）·表目的","cre":"B（范文实例·作例证，非规则）"}],"dedupNote":"A-GRA-05 第10–15条与本表重叠：5条(10/11/12/13/15)降为本表例证、不再单列；第14条 as planned 省略结构本表未覆盖，保留独立。共享原表未改写未复制。"},{"tableId":"TB-英032","name":"三大从句引导词表","file":"产出物/台/知识表/英语-三大从句引导词表-英032.json","mountZone":"从句嵌套区","topic":"定语从句/名词性从句/状语从句引导词","rowCount":12,"srcCredibility":"A（人教版教材原文；教材为本工程最终准据）","src":[{"type":"textbook","book":"人教版 英语 必修第一册","page":"必修第一册 Unit 4（定语从句）、必修第二册 Unit 1（名词性从句）、选择性必修第一册 Unit 2（状语从句）"}],"mountType":"引用登记（本台 grammar.json 只存路径与元数据，不复制原表内容）","sharedAsset":true,"note":"教材对照表，挂对应功能区，不进维度区"},{"tableId":"TB-英033","name":"读后续写常用表达表","file":"产出物/台/知识表/英语-读后续写常用表达表-英033.json","mountZone":"高考衔接·写作映射区","topic":"读后续写常用表达（动作/情绪/环境三类）","rowCount":12,"srcCredibility":"A（人教版教材原文；教材为本工程最终准据）","src":[{"type":"textbook","book":"人教版 英语 必修第三册","page":"Unit 5 The Value of Money（Writing：读后续写）、选择性必修第四册 Unit 3 写作指导"}],"mountType":"引用登记（本台 grammar.json 只存路径与元数据，不复制原表内容）","sharedAsset":true,"note":"偏写作表达，挂高考衔接·写作映射区；非维度骨架"}]},"corpusFeatures":{"view":"本机语料语法特征频次实测","scope":"高考真题六卷合计池 + 教材语料","credibility":"B","itemCount":15,"cols":["序号","语料池","来源件","来源路径","生效范围","英文词数","有效句数(>=8词)","平均句长(>=8词)","名词化后缀n","名词化/千词","关系词n","关系词/千词","被动近似n","被动/千词","完成体近似n","完成体/千词","-ing形n","-ing/千词","-ed形n","-ed/千词","to不定式n","to不定式/千词","情态动词n","情态动词/千词","统计口径","备注"],"items":[{"序号":"1","语料池":"高考真题六卷合计池","来源件":"2021新高考Ⅰ卷","来源路径":"E:\\高中系统工程\\工作空间\\习题负责人\\题库\\Word规范版\\2021年高考英语试卷（新高考Ⅰ卷）（空白卷）_规范版.docx","生效范围":"全卷英文（剔中文）","英文词数":"3242","有效句数(>=8词)":"146","平均句长(>=8词)":"22.21","名词化后缀n":"68","名词化/千词":"20.97","关系词n":"56","关系词/千词":"17.27","被动近似n":"15","被动/千词":"4.63","完成体近似n":"9","完成体/千词":"2.78","-ing形n":"100","-ing/千词":"30.85","-ed形n":"92","-ed/千词":"28.38","to不定式n":"92","to不定式/千词":"28.38","情态动词n":"31","情态动词/千词":"9.56","统计口径":"词形正则近似","备注":"空白卷/试题卷，已核无参考答案与听力原文"},{"序号":"2","语料池":"高考真题六卷合计池","来源件":"2022新高考Ⅰ卷","来源路径":"E:\\高中系统工程\\工作空间\\习题负责人\\题库\\Word规范版\\2022年高考英语试卷（新高考Ⅰ卷）（空白卷）_规范版.docx","生效范围":"全卷英文（剔中文）","英文词数":"3310","有效句数(>=8词)":"140","平均句长(>=8词)":"23.64","名词化后缀n":"71","名词化/千词":"21.45","关系词n":"54","关系词/千词":"16.31","被动近似n":"16","被动/千词":"4.83","完成体近似n":"12","完成体/千词":"3.63","-ing形n":"100","-ing/千词":"30.21","-ed形n":"112","-ed/千词":"33.84","to不定式n":"107","to不定式/千词":"32.33","情态动词n":"50","情态动词/千词":"15.11","统计口径":"词形正则近似","备注":"空白卷/试题卷，已核无参考答案与听力原文"},{"序号":"3","语料池":"高考真题六卷合计池","来源件":"2023新课标Ⅰ卷","来源路径":"E:\\高中系统工程\\工作空间\\习题负责人\\题库\\Word规范版\\2023年高考英语试卷（新课标Ⅰ卷）（空白卷）_规范版.docx","生效范围":"全卷英文（剔中文）","英文词数":"3262","有效句数(>=8词)":"145","平均句长(>=8词)":"22.5","名词化后缀n":"50","名词化/千词":"15.33","关系词n":"61","关系词/千词":"18.7","被动近似n":"10","被动/千词":"3.07","完成体近似n":"5","完成体/千词":"1.53","-ing形n":"101","-ing/千词":"30.96","-ed形n":"111","-ed/千词":"34.03","to不定式n":"100","to不定式/千词":"30.66","情态动词n":"35","情态动词/千词":"10.73","统计口径":"词形正则近似","备注":"空白卷/试题卷，已核无参考答案与听力原文"},{"序号":"4","语料池":"高考真题六卷合计池","来源件":"2024新课标Ⅰ卷","来源路径":"E:\\高中系统工程\\工作空间\\习题负责人\\题库\\Word规范版\\2024年高考英语试卷（新课标Ⅰ卷）（空白卷）_规范版.docx","生效范围":"全卷英文（剔中文）","英文词数":"3301","有效句数(>=8词)":"143","平均句长(>=8词)":"23.08","名词化后缀n":"75","名词化/千词":"22.72","关系词n":"59","关系词/千词":"17.87","被动近似n":"23","被动/千词":"6.97","完成体近似n":"6","完成体/千词":"1.82","-ing形n":"123","-ing/千词":"37.26","-ed形n":"122","-ed/千词":"36.96","to不定式n":"103","to不定式/千词":"31.2","情态动词n":"24","情态动词/千词":"7.27","统计口径":"词形正则近似","备注":"空白卷/试题卷，已核无参考答案与听力原文"},{"序号":"5","语料池":"高考真题六卷合计池","来源件":"2025全国Ⅰ卷","来源路径":"E:\\高中系统工程\\工作空间\\习题负责人\\题库\\Word规范版\\2025年高考英语试卷（全国Ⅰ卷）（空白卷）_规范版.docx","生效范围":"全卷英文（剔中文）","英文词数":"3413","有效句数(>=8词)":"151","平均句长(>=8词)":"22.6","名词化后缀n":"68","名词化/千词":"19.92","关系词n":"52","关系词/千词":"15.24","被动近似n":"12","被动/千词":"3.52","完成体近似n":"13","完成体/千词":"3.81","-ing形n":"127","-ing/千词":"37.21","-ed形n":"123","-ed/千词":"36.04","to不定式n":"78","to不定式/千词":"22.85","情态动词n":"33","情态动词/千词":"9.67","统计口径":"词形正则近似","备注":"空白卷/试题卷，已核无参考答案与听力原文"},{"序号":"6","语料池":"高考真题六卷合计池","来源件":"2026全国Ⅰ卷","来源路径":"E:\\高中系统工程\\工作空间\\习题负责人\\题库\\Word规范版\\2026高考英语全国Ⅰ卷试题_规范版.docx","生效范围":"全卷英文（剔中文）","英文词数":"4073","有效句数(>=8词)":"179","平均句长(>=8词)":"22.75","名词化后缀n":"69","名词化/千词":"16.94","关系词n":"58","关系词/千词":"14.24","被动近似n":"16","被动/千词":"3.93","完成体近似n":"5","完成体/千词":"1.23","-ing形n":"152","-ing/千词":"37.32","-ed形n":"128","-ed/千词":"31.43","to不定式n":"114","to不定式/千词":"27.99","情态动词n":"51","情态动词/千词":"12.52","统计口径":"词形正则近似","备注":"空白卷/试题卷，已核无参考答案与听力原文"},{"序号":"7","语料池":"英语教材七册池","来源件":"必修第一册","来源路径":"E:\\Desktop\\高中教材PDF\\合并\\英语_英语必修第一册.pdf","生效范围":"正文页（附录前），页英文词>=30","英文词数":"29188","有效句数(>=8词)":"1648","平均句长(>=8词)":"17.71","名词化后缀n":"381","名词化/千词":"13.05","关系词n":"563","关系词/千词":"19.29","被动近似n":"137","被动/千词":"4.69","完成体近似n":"56","完成体/千词":"1.92","-ing形n":"902","-ing/千词":"30.9","-ed形n":"576","-ed/千词":"19.73","to不定式n":"802","to不定式/千词":"27.48","情态动词n":"360","情态动词/千词":"12.33","统计口径":"词形正则近似","备注":"已截断书末 Vocabulary/Irregular Verbs 附录，保留正文 108 页"},{"序号":"8","语料池":"英语教材七册池","来源件":"必修第二册","来源路径":"E:\\Desktop\\高中教材PDF\\合并\\英语_英语必修第二册.pdf","生效范围":"正文页（附录前），页英文词>=30","英文词数":"28951","有效句数(>=8词)":"1706","平均句长(>=8词)":"16.97","名词化后缀n":"505","名词化/千词":"17.44","关系词n":"552","关系词/千词":"19.07","被动近似n":"206","被动/千词":"7.12","完成体近似n":"89","完成体/千词":"3.07","-ing形n":"766","-ing/千词":"26.46","-ed形n":"641","-ed/千词":"22.14","to不定式n":"812","to不定式/千词":"28.05","情态动词n":"354","情态动词/千词":"12.23","统计口径":"词形正则近似","备注":"已截断书末 Vocabulary/Irregular Verbs 附录，保留正文 98 页"},{"序号":"9","语料池":"英语教材七册池","来源件":"必修第三册","来源路径":"E:\\Desktop\\高中教材PDF\\合并\\英语_英语必修第三册.pdf","生效范围":"正文页（附录前），页英文词>=30","英文词数":"29598","有效句数(>=8词)":"1723","平均句长(>=8词)":"17.18","名词化后缀n":"512","名词化/千词":"17.3","关系词n":"544","关系词/千词":"18.38","被动近似n":"141","被动/千词":"4.76","完成体近似n":"48","完成体/千词":"1.62","-ing形n":"957","-ing/千词":"32.33","-ed形n":"626","-ed/千词":"21.15","to不定式n":"851","to不定式/千词":"28.75","情态动词n":"392","情态动词/千词":"13.24","统计口径":"词形正则近似","备注":"已截断书末 Vocabulary/Irregular Verbs 附录，保留正文 98 页"},{"序号":"10","语料池":"英语教材七册池","来源件":"选必第一册","来源路径":"E:\\Desktop\\高中教材PDF\\合并\\英语_英语选择性必修第一册.pdf","生效范围":"正文页（附录前），页英文词>=30","英文词数":"31016","有效句数(>=8词)":"1734","平均句长(>=8词)":"17.89","名词化后缀n":"531","名词化/千词":"17.12","关系词n":"660","关系词/千词":"21.28","被动近似n":"208","被动/千词":"6.71","完成体近似n":"75","完成体/千词":"2.42","-ing形n":"1137","-ing/千词":"36.66","-ed形n":"698","-ed/千词":"22.5","to不定式n":"861","to不定式/千词":"27.76","情态动词n":"528","情态动词/千词":"17.02","统计口径":"词形正则近似","备注":"已截断书末 Vocabulary/Irregular Verbs 附录，保留正文 102 页"},{"序号":"11","语料池":"英语教材七册池","来源件":"选必第二册","来源路径":"E:\\Desktop\\高中教材PDF\\合并\\英语_英语选择性必修第二册.pdf","生效范围":"正文页（附录前），页英文词>=30","英文词数":"34873","有效句数(>=8词)":"1909","平均句长(>=8词)":"18.27","名词化后缀n":"600","名词化/千词":"17.21","关系词n":"719","关系词/千词":"20.62","被动近似n":"201","被动/千词":"5.76","完成体近似n":"96","完成体/千词":"2.75","-ing形n":"1215","-ing/千词":"34.84","-ed形n":"845","-ed/千词":"24.23","to不定式n":"982","to不定式/千词":"28.16","情态动词n":"422","情态动词/千词":"12.1","统计口径":"词形正则近似","备注":"已截断书末 Vocabulary/Irregular Verbs 附录，保留正文 102 页"},{"序号":"12","语料池":"英语教材七册池","来源件":"选必第三册","来源路径":"E:\\Desktop\\高中教材PDF\\合并\\英语_英语选择性必修第三册.pdf","生效范围":"正文页（附录前），页英文词>=30","英文词数":"30428","有效句数(>=8词)":"1695","平均句长(>=8词)":"17.95","名词化后缀n":"558","名词化/千词":"18.34","关系词n":"508","关系词/千词":"16.7","被动近似n":"155","被动/千词":"5.09","完成体近似n":"84","完成体/千词":"2.76","-ing形n":"961","-ing/千词":"31.58","-ed形n":"701","-ed/千词":"23.04","to不定式n":"891","to不定式/千词":"29.28","情态动词n":"418","情态动词/千词":"13.74","统计口径":"词形正则近似","备注":"已截断书末 Vocabulary/Irregular Verbs 附录，保留正文 102 页"},{"序号":"13","语料池":"英语教材七册池","来源件":"选必第四册","来源路径":"E:\\Desktop\\高中教材PDF\\合并\\英语_英语选择性必修第四册.pdf","生效范围":"正文页（附录前），页英文词>=30","英文词数":"32838","有效句数(>=8词)":"1770","平均句长(>=8词)":"18.55","名词化后缀n":"761","名词化/千词":"23.17","关系词n":"570","关系词/千词":"17.36","被动近似n":"195","被动/千词":"5.94","完成体近似n":"84","完成体/千词":"2.56","-ing形n":"1052","-ing/千词":"32.04","-ed形n":"782","-ed/千词":"23.81","to不定式n":"971","to不定式/千词":"29.57","情态动词n":"451","情态动词/千词":"13.73","统计口径":"词形正则近似","备注":"已截断书末 Vocabulary/Irregular Verbs 附录，保留正文 102 页"},{"序号":"14","语料池":"高考真题六卷合计池","来源件":"合计","来源路径":"","生效范围":"六卷合计 20601 词","英文词数":"20601","有效句数(>=8词)":"904","平均句长(>=8词)":"22.79","名词化后缀n":"401","名词化/千词":"19.47","关系词n":"340","关系词/千词":"16.5","被动近似n":"92","被动/千词":"4.47","完成体近似n":"50","完成体/千词":"2.43","-ing形n":"703","-ing/千词":"34.12","-ed形n":"688","-ed/千词":"33.4","to不定式n":"594","to不定式/千词":"28.83","情态动词n":"224","情态动词/千词":"10.87","统计口径":"词形正则近似","备注":"六卷合计值，不得当作任一年单卷值"},{"序号":"15","语料池":"英语教材七册池","来源件":"合计","来源路径":"","生效范围":"七册合计","英文词数":"216892","有效句数(>=8词)":"12185","平均句长(>=8词)":"17.8","名词化后缀n":"3848","名词化/千词":"17.74","关系词n":"4116","关系词/千词":"18.98","被动近似n":"1243","被动/千词":"5.73","完成体近似n":"532","完成体/千词":"2.45","-ing形n":"6990","-ing/千词":"32.23","-ed形n":"4869","-ed/千词":"22.45","to不定式n":"6170","to不定式/千词":"28.45","情态动词n":"2925","情态动词/千词":"13.49","统计口径":"词形正则近似","备注":"七册合计值，不得当作任一册值"}],"status":"待审","source":"信息库存/接收信息/语法-待审包/A-GRA-02-本机语料语法特征频次实测表-v0.2.csv","note":"实际 26 列（卡面写 28 系估算偏差）；15 行逐字入槽；卡面 2.2 期望 items.length===15 ✓ 但 cols.length=26 非 28"},"examRecurrence94":{"view":"G3d 高频考点真题复现证据（Tabbit TB-94）","scope":"2021–2025 新高考/新课标/全国一卷 语法填空，按词类统计复现频次","credibility":"B（外包回执口径；CSV 表格 A 标注依据为「双来源交叉核对」，与体系 A=官方原文 不符，故降为 B，原标注保留在 note 供追溯）","itemCount":5,"items":[{"id":"TB94-01","cat":"形容词","point":"形容词（含比较级与词性转换）","url":"https://www.cpsenglish.com/article/999 https://renrendoc.com/paper/332674596.html","exams":"2021新高考Ⅰ卷3空（59 hotter比较级；60 astonished；63 aching）｜2023新课标Ⅰ卷2空（36 tasty；39 recognized作定语）｜2024新课标Ⅰ卷2空（57 functional；59 closed作表语）｜2025全国一卷1空（63 strategic）｜2022新高考Ⅰ卷0空","frequency":"5年4卷8空；其中比较级1次（2021 hotter）；词性转换形容词3次（2021 astonished／2024 functional／2025 strategic）","authority":"B档-教辅逐空解析","integrity":"完整（5卷56—65空逐空核对；2022确为0空）","cred":"B","credRaw":"A","takeaway":"提示词为形容词或名词时先看空后有无名词：有名词作定语、系动词后作表语；比较级优先识别 the+比较级the+比较级与倍数结构","note":"2022年该考点为0空（当年考形容词变副词eventually与名词复数populations，不重复计入）；recognized原文标注为过去分词作定语“也可看作形容词”，按1空计入","src":"Tabbit TB-94"},{"id":"TB94-02","cat":"副词","point":"副词（形容词/名词变副词及副词修饰）","url":"https://news.ytowin.com/2023/1220/11/49011b4731f27.html http://www.czsz.czedu.cn/html/article5495402.html","exams":"2021新高考Ⅰ卷1空（58 undoubtedly修饰help）｜2022新高考Ⅰ卷1空（63 eventually修饰achieve）｜2023新课标Ⅰ卷1空（44 rarely修饰enough）｜2024新课标Ⅰ卷0空｜2025全国一卷1空（65 digitally）","frequency":"5年4卷4空；每年至多1空；2024为0空","authority":"B档-教辅逐空解析","integrity":"完整（5卷逐空核对；2024十空无副词空）","cred":"B","credRaw":"A","takeaway":"看到“形容词提示词+修饰动词/形容词/整句”先判-ly；rare→rarely、eventual→eventually属高频拼写失分点","note":"2024十空为engineering／functional／to give／closed／walks／the／favorites／as／which-that／richness，确无副词空","src":"Tabbit TB-94"},{"id":"TB94-03","cat":"连词","point":"连词（并列连词+从句引导词/关系代词）","url":"https://news.ytowin.com/2026/32/10/45e0239e94c0d4.html https://news.ytowin.com/2023/1220/11/49011b4731f27.html","exams":"2021新高考Ⅰ卷2空（56 What主语从句；62 and并列）｜2022新高考Ⅰ卷2空（61 and并列；65 that定语从句）｜2023新课标Ⅰ卷1空（38 or，whether…or…）｜2024新课标Ⅰ卷1空（64 which/that定语从句）｜2025全国一卷2空（56 which非限制性定语从句；64 and并列）","frequency":"5年5卷8空；并列连词4次（2021 and／2022 and／2023 or／2025 and）；从句引导词或关系词4次（2021 What／2022 that／2024 which-that／2025 which）","authority":"B档-教辅逐空解析（2025页为检索索引逐空摘要）","integrity":"完整（5卷逐空核对；无空缺年份）","cred":"B","credRaw":"B","takeaway":"无提示词空先数谓语动词：两套谓语无连词→填and/or/but；从句缺主语且先行词指物→which/that；句首缺主语且指“事物”→What","note":"统计口径含从句引导词与关系代词，与TB-86冠词、非谓语不交叉；若语法台只挂“并列连词”，取其中4次","src":"Tabbit TB-94"},{"id":"TB94-04","cat":"名词","point":"名词（含复数与形容词/动词变名词）","url":"https://renrendoc.com/paper/332674596.html https://news.ytowin.com/2026/32/10/45e0239e94c0d4.html","exams":"2021新高考Ⅰ卷1空（57 humans复数）｜2022新高考Ⅰ卷1空（62 populations复数）｜2023新课标Ⅰ卷0空（constructions为原文给出、非设空）｜2024新课标Ⅰ卷3空（56 engineering；62 favorites复数；65 richness）｜2025全国一卷1空（59 guidance）","frequency":"5年4卷6空；纯复数2次（2021／2022）；派生名词3次（2024 engineering／richness；2025 guidance）；名词作宾语复数1次（2024 favorites）","authority":"B档-教辅逐空解析（2025页为检索索引逐空摘要）","integrity":"完整（5卷逐空核对；2023确为0空）","cred":"B","credRaw":"A","takeaway":"限定词（your/the/形容词性物主代词）后先定“名词”；再判可数复数与派生后缀（-tion／-ness／-ance）；guidance不可数不加-s","note":"2023小笼包卷36空为tasty、constructions未设空，故名词计0；不与TB-86冠词条目混计","src":"Tabbit TB-94"},{"id":"TB94-05","cat":"介词","point":"介词（固定搭配与by+差值）","url":"https://news.ytowin.com/2026/32/10/45e0239e94c0d4.html https://news.ytowin.com/2023/1220/11/49011b4731f27.html","exams":"2021新高考Ⅰ卷0空｜2022新高考Ⅰ卷1空（64 as，serve as）｜2023新课标Ⅰ卷1空（40 by，by hand）｜2024新课标Ⅰ卷1空（63 as，stand as）｜2025全国一卷1空（62 by，by+差值“以一两分之差”）","frequency":"5年4卷4空；2021为0空；by 2次（2023／2025）；as 2次（2022／2024）","authority":"B档-教辅逐空解析（2025页为检索索引逐空摘要）","integrity":"完整（5卷逐空核对；2021确为0空）","cred":"B","credRaw":"B","takeaway":"无提示词且空后直接接名词/代词/数词时优先想介词；高频搭配by hand、serve as、stand as、by+具体差值","note":"2021十空为What/humans/undoubtedly/hotter/astonished/was/and/aching/mine/a，确无介词空","src":"Tabbit TB-94"}],"src":"信息库存/接收信息/Tabbit即时落盘-2026-11-22/TB-94-语法台高频考点真题复现证据.csv"},"examRecurrence97":{"view":"G3e 从句与时态语态类真题复现证据（Tabbit TB-97）","scope":"2022–2025 新课标Ⅰ卷 语法填空逐空，按要求只取从句/时态语态/判定依据三类","credibility":"B（全部教育站解析页，无考试院一手页；外包已主动统一为「可信度只填单字母」口径）","itemCount":8,"items":[{"id":"TB97-1","cat":"定语从句","point":"关系代词that引导限制性定语从句（第64空：…across mountains, arid lands and high pastures that brought the plants…）","url":"https://zy.21cnjy.com/20568663","exams":"2024年新课标Ⅰ卷（新高考Ⅰ卷）","frequency":"1处","authority":"否（教育站解析页）","integrity":"原文全文+10空答案+逐题解析齐全","cred":"B","takeaway":"长句中先锁定先行词high pastures（指物）再看从句缺主语，关系词才定得下来","note":"解析页第9题明确标注“定语从句”；判定线索另见条目8","src":"Tabbit TB-97"},{"id":"TB97-2","cat":"定语从句","point":"关系代词which引导非限制性定语从句（第56空：…Go, or weiqi in Chinese, which originated in China…）","url":"https://www.qisuen.cn/app/teacher/reading/readingDetail?id=54213","exams":"2025年新课标Ⅰ卷","frequency":"1处","authority":"否（教育站解析页）","integrity":"原文全文+10空答案+逐题解析齐全","cred":"B","takeaway":"逗号后从句缺主语且先行词指物，非限制性定语从句直接用which","note":"解析页原话“先行词是Go…从句缺少主语，所以用which”","src":"Tabbit TB-97"},{"id":"TB97-3","cat":"时态与语态","point":"一般现在时被动语态 is designed（第60空：The GPNP is designed to reflect…）","url":"https://zy.21cnjy.com/25252288","exams":"2022年新课标Ⅰ卷（新高考Ⅰ卷）","frequency":"1处","authority":"否（教育站解析页）","integrity":"单句原文+答案+解析（无全文）","cred":"B","takeaway":"主语与design是被动关系且叙述客观事实，取“一般现在时+被动+单数”","note":"解析页原话“叙述客观事实…主语单数，谓语单数形式”","src":"Tabbit TB-97"},{"id":"TB97-4","cat":"时态与语态","point":"一般现在时+主谓一致 walks（第60空：the Silk Route Garden… walks visitors through a journey…）","url":"http://edu.newdu.com/NECE/Tutorship/202306/4097282_115.html","exams":"2024年新课标Ⅰ卷（新高考Ⅰ卷）","frequency":"1处","authority":"否（教育站解析页）","integrity":"单句原文+答案+解析（无全文）","cred":"B","takeaway":"先找本句真正谓语，再由主语the Silk Route Garden单数定三单","note":"解析页原话“本句时态为一般现在时，主语…为单数”","src":"Tabbit TB-97"},{"id":"TB97-5","cat":"时态与语态","point":"一般现在时被动语态 are revealed（第5空：The players’ personalities are revealed during the game…）","url":"https://zy.21cnjy.com/25252288","exams":"2025年新课标Ⅰ卷","frequency":"1处","authority":"否（教育站解析页）","integrity":"单句原文+答案+解析（无全文）","cred":"B","takeaway":"and并列看后半句时态定现在时，personalities与reveal被动、主语复数用are","note":"解析页原话“根据第二个分句的时态…应用一般现在时…被动语态”","src":"Tabbit TB-97"},{"id":"TB97-6","cat":"时态与语态","point":"一般现在时+主谓一致 tries（第6空：A decent winner always tries to beat the opponent…）","url":"https://www.qisuen.cn/app/teacher/reading/readingDetail?id=54213","exams":"2025年新课标Ⅰ卷","frequency":"1处","authority":"否（教育站解析页）","integrity":"原文全文+10空答案+逐题解析齐全","cred":"B","takeaway":"always提示习惯性动作，主语A decent winner三单，直接落tries","note":"解析页原话“描述一般的行为习惯…第三人称单数”","src":"Tabbit TB-97"},{"id":"TB97-7","cat":"判定依据","point":"定语从句内主谓一致判定（第58空 were：areas that were previously unprotected）","url":"https://zy.21cnjy.com/25252288","exams":"2022年新课标Ⅰ卷（新高考Ⅰ卷）","frequency":"1处","authority":"否（教育站解析页）","integrity":"单句原文+答案+解析（无全文）","cred":"B","takeaway":"关系词在从句中作主语时，从句谓语跟着先行词areas走，previously把时态钉在过去","note":"解析页原话“先行词在从句中作主语…根据previously…一般过去时…从句主语复数”","src":"Tabbit TB-97"},{"id":"TB97-8","cat":"判定依据","point":"关系词选择判定（第64空 that：先行词the Silk Route一类长名词短语+从句缺主语）","url":"https://zy.21cnjy.com/20568663","exams":"2024年新课标Ⅰ卷（新高考Ⅰ卷）","frequency":"1处","authority":"否（教育站解析页）","integrity":"原文全文+10空答案+逐题解析齐全","cred":"B","takeaway":"把“先行词是谁、从句缺什么成分”两问写进解题第一步，比背关系词表有效","note":"与条目1同页不同角度；解析页明确“that引起…定语从句”并给出长句结构拆解","src":"Tabbit TB-97"}],"zeroNote":"类别2「主语从句」正表 0 条（如实报零）：2021 新课标Ⅰ卷第 56 空 What 仅见搜索摘要、正文未抓取，列 C 档线索不进正表；2023/2025/2022 三卷逐空核过无 what 类引导词空，不凑数。","src":"信息库存/接收信息/Tabbit即时落盘-2026-11-22/TB-97-从句时态类真题复现证据.csv"},"examBlankCheck2026":{"view":"G3f 2026 全国一卷语法填空 10 空考点核验（Tabbit TB-95）","scope":"2026 全国一卷 语法填空 Q56–Q65 逐空考点，单源（同一解析页）","credibility":"A（9 空，双源一致）/ B（Q63，原文冲突）","itemCount":10,"conflictFlag":true,"items":[{"id":"TB-95-01","q":"Q56","answer":"to be held","point":"非谓语动词·不定式被动式（It is+adj.+for sb./sth.+to do 句型中 it 作形式主语）","basis":"It is also common for them ___56___(hold) during traditional Chinese holidays…；them 指代 daji，与 hold 构成被动关系（大集被举办）","url":"https://www.woaigaokao.com/yingyu/6717.html/2","cred":"A","note":"双源一致：woaigaokao 逐题解析、en-sky 语篇分析均判为固定句型+不定式被动","src":"Tabbit TB-95"},{"id":"TB-95-02","q":"Q57","answer":"frequency","point":"词性转换·形容词转名词（并列主语位置）","basis":"The exact dates and ___57___(frequent) of daji vary from region to region；and 并列 dates（名词），空格同作主语，需名词形式","url":"https://www.woaigaokao.com/yingyu/6717.html/2","cred":"A","note":"en-sky 同空解析另提可能用复数 frequencies，属该页表述瑕疵，正表以单数 frequency 为准","src":"Tabbit TB-95"},{"id":"TB-95-03","q":"Q58","answer":"the","point":"冠词·专有名词（朝代名）前用定冠词","basis":"…which dates back to ___58___ Han Dynasty (202B.C.-A.D.220)；Han Dynasty 为特定朝代，由普通名词构成的朝代名前加 the","url":"https://www.woaigaokao.com/yingyu/6717.html/2","cred":"A","note":"双源一致；另有 2027 一轮教辅单句练同源引用该空判 the","src":"Tabbit TB-95"},{"id":"TB-95-04","q":"Q59","answer":"were","point":"谓语动词·一般过去时+主谓一致（复数主语）","basis":"In the old days / at that time 表过去；主语 transportation and communication 为复数概念，故用 were","url":"https://www.woaigaokao.com/yingyu/6717.html/2","cred":"A","note":"双源一致，考点归为时态与主谓一致双考点合一","src":"Tabbit TB-95"},{"id":"TB-95-05","q":"Q60","answer":"necessities","point":"名词·可数名词复数（daily necessities 固定搭配）","basis":"meet their needs for daily ___60___(necessity)；necessity 表必需品为可数名词，日常必需品为多种物品，用复数","url":"https://www.woaigaokao.com/yingyu/6717.html/2","cred":"A","note":"双源一致；解析特别提示考生熟悉 necessary/necessarily 而陌生 necessities","src":"Tabbit TB-95"},{"id":"TB-95-06","q":"Q61","answer":"for","point":"介词·固定搭配 trade sth. for sth.","basis":"They would trade their surplus items ___61___ the goods they needed；trade A for B 意为用 A 交换 B","url":"https://www.woaigaokao.com/yingyu/6717.html/2","cred":"A","note":"双源一致；教辅单句练亦单列该空为介词考点","src":"Tabbit TB-95"},{"id":"TB-95-07","q":"Q62","answer":"Drawn","point":"非谓语动词·过去分词作状语（原因状语，被动关系）","basis":"___62___(Draw) by the enticing aromas, they hurry to food stalls；主语 they 与 draw 为被动关系（被香味吸引），句首字母大写","url":"https://www.woaigaokao.com/yingyu/6717.html/2","cred":"A","note":"双源一致，判为过去分词作原因状语","src":"Tabbit TB-95"},{"id":"TB-95-08","q":"Q63","answer":"that/which","point":"定语从句·关系代词（先行词指物、从句缺主语）","basis":"原卷为 they line up in front of stands ___63___ serve steaming dumplings and hot noodle soup；先行词 stands（摊位）指物，关系词在从句中作主语，故用 that/which","url":"https://www.woaigaokao.com/yingyu/6717.html/2","cred":"B","note":"【冲突项】本机所给原文「food stalls, ___63___ steamed dumplings」及答案 selling 与原卷不符；四个独立来源（woaigaokao、en-sky、sjds.net/783553、toutiao 深度解析）答案均为 that/which。建议按原卷修订本机 grammar.json","src":"Tabbit TB-95"},{"id":"TB-95-09","q":"Q64","answer":"heading","point":"非谓语动词·介词后接动名词","basis":"Before ___64___(head) back home, they purchase…；before 此处为介词，后接动词-ing 作宾语，head home 意为动身回家","url":"https://www.woaigaokao.com/yingyu/6717.html/2","cred":"A","note":"双源一致，判为介词后动名词","src":"Tabbit TB-95"},{"id":"TB-95-10","q":"Q65","answer":"cheaper","point":"形容词比较级（than 引导比较结构）","basis":"…which are much ___65___(cheap) than those in supermarkets；空后 than 提示两者比价，用 cheap 的比较级 cheaper","url":"https://www.woaigaokao.com/yingyu/6717.html/2","cred":"A","note":"双源一致；原卷另有 at prices significantly cheaper than… 表述，空位与考点一致","src":"Tabbit TB-95"}],"src":"信息库存/接收信息/Tabbit即时落盘-2026-11-22/TB-95-2026卷语法填空10空考点核验.csv"},"examBlankEvidence":{"view":"G3g 2026 卷 Q61/Q63 原卷原文取证（Tabbit TB-96）","scope":"只对 Q61、Q63 两空做原卷措辞取证，不裁决不改数据","credibility":"B（四份独立来源逐字一致的原卷影印+解析页；官方原卷 PDF 未取到）","itemCount":2,"items":[{"id":"TB96-1","q":"61","sentence":"As a solution, people gathered at specific locations on set days to trade their surplus (剩余的) items ___61___ what they needed.","answer":"for（B档多源一致；官方答案件未取到）","point":"介词固定搭配 trade A for B","sourceType":"权威教育站点原卷影印+逐题解析","cred":"B","url":"https://sjds.net/783553.html","credNote":"B（非官方原件）","vsLocal":"原文措辞与版本A（items ___ the goods they needed）不一致：原卷空后为 what they needed；答案与版本A的 for 一致，与版本B的 which 不一致","basis":"四份独立来源（四季读书网、我爱高考、夜雨聆风、奇速英语）逐字文本完全相同，均含原卷特有中文注释“(剩余的)”，且答案栏均标 61. for；which 无法使 “trade items which what they needed” 成立","note":"版本B（which/定语从句）出自考生回忆版，见线索区","src":"Tabbit TB-96"},{"id":"TB96-2","q":"63","sentence":"___62___ (draw) by the aroma (香味) of street food, they line up in front of stands ___63___ serve steaming dumplings and hot noodle soup.","answer":"that/which（B档多源一致；官方答案件未取到）","point":"定语从句关系代词（先行词 stands，从句缺主语）","sourceType":"权威教育站点原卷影印+逐题解析","cred":"B","url":"https://www.woaigaokao.com/yingyu/6717.html/2","credNote":"B（非官方原件）","vsLocal":"原文与版本C（stands ___ serve steaming dumplings）一致；答案与版本C的 that/which 一致；版本A的 selling、版本B的 for 均被排除","basis":"原句为 stands ___ serve…，空后已有谓语 serve，故不能填 selling（会造成双谓语）也不能填 for（for serve 不成句），只能填关系代词 that/which 作从句主语","note":"版本A的 selling 疑为把 “stands selling…” 变体误植；版本B的 for 出自考生回忆版","src":"Tabbit TB-96"}],"src":"信息库存/接收信息/Tabbit即时落盘-2026-11-22/TB-96-Q61Q63原卷证据取证.csv"},"conflicts2026Evidence":{"view":"2026 卷语法填空 Q61/Q63 答案三方冲突 · 证据登记（不裁决）","policy":"本机既有口径不变：以 grammar.json 核验表 v0.2（取自官方参考答案 PDF）为准，不覆盖、不裁决；本区只登记第三方取证，终判归用户。","q61":{"local":"for（核验表 v0.2）／which（补充表，源自考生回忆版）","evidence":"for（TB-96 四源逐字一致，原卷原文为 trade their surplus items ___61___ what they needed）","gap":"核验表记录原文为 the goods they needed，与原卷 what they needed 有出入，属同题异文，需按原卷回改措辞（本轮未改）"},"q63":{"local":"selling（核验表 v0.2）／for（补充表）","evidence":"that/which（TB-96 四源逐字一致，原卷为 stands ___63___ serve steaming dumplings；空后已有谓语 serve，selling 会造成双谓语）","gap":"TB-95、TB-96 两批独立取证同结论；核验表 selling 疑为把「stands selling…」变体误植。仍不裁决，待官方原卷 PDF 核对题号与措辞。"},"src":["Tabbit TB-95","Tabbit TB-96"],"at":"2026-11-22"},"examZeroEvidence98":{"view":"G3h 代词/名词/比较级零星空证据（Tabbit TB-98）","scope":"2021/2023/2024 新高考·新课标Ⅰ卷语法填空，按空位逐条取证；含题号校正记录","credibility":"B（全部教育站转载解析页，无考试院一手原卷；外包已按「单字母」口径填 B）","itemCount":8,"items":[{"id":"TB98-1","cat":"代词","point":"名词性物主代词 mine（原文“It sure does in ___（I）”）","url":"https://www.yeyulingfeng.com/a/1141261.html","exams":"2021年6月新高考Ⅰ卷语法填空第64空","frequency":"1（本卷该考点仅此1空）","authority":"否","integrity":"完整（原文+答案+10空逐题解析）","cred":"B","takeaway":"空后无名词时才用名词性物主代词 此空替代的是前句 the visitor's memory","note":"题号校正：您口径的59空在原卷为64空；原卷59空是hotter。该页为教育站转载的真题解析 非考试院一手原卷 故记B不记A","src":"Tabbit TB-98"},{"id":"TB98-2","cat":"代词","point":"形容词性物主代词 their（原文“spilling any of ___（they）contents”）","url":"https://www.qisuen.cn/app/teacher/reading/readingDetail?id=53277","exams":"2023年新课标Ⅰ卷语法填空第42空","frequency":"1（本卷该考点仅此1空）","authority":"否","integrity":"完整（原文+10题逐题解析）","cred":"B","takeaway":"of后接名词contents必须有定语 主语them指小笼包 故用their而不用them","note":"题号校正：您口径的44空在原卷为42空；原卷44空是rarely。该页把36—45重编为1—10 引用时须还原原卷题号","src":"Tabbit TB-98"},{"id":"TB98-3","cat":"名词复数","point":"可数名词复数 humans（原文“how tiny we ___（human）are”）","url":"https://www.yeyulingfeng.com/a/1141261.html","exams":"2021年6月新高考Ⅰ卷语法填空第57空","frequency":"1（本卷该考点仅此1空）","authority":"否","integrity":"完整（原文+答案+逐题解析）","cred":"B","takeaway":"human在此作we的同位语 主谓一致锁定复数形式 顺带记住German/Roman/American直接加-s","note":"题号校正：您口径的58空在原卷为57空；原卷58空是undoubtedly","src":"Tabbit TB-98"},{"id":"TB98-4","cat":"名词的数","point":"可数名词复数 favorites（原文“modern Western ___（favourite）such as rosemary…”）","url":"https://www.yeyulingfeng.com/wendang/91471560.html","exams":"2024年新课标Ⅰ卷语法填空第62空","frequency":"1（本卷该考点仅此1空）","authority":"否","integrity":"完整（原文+答案+解析）","cred":"B","takeaway":"such as后并列三项即名词可数且需复数的原文内证 无须外部常识","note":"题号校正：您口径的60空在原卷为62空；原卷60空是walks","src":"Tabbit TB-98"},{"id":"TB98-5","cat":"形容词比较级","point":"比较级 hotter（原文“the colder the temperature gets the ___（hot）the spring”）","url":"https://www.yeyulingfeng.com/a/1141261.html","exams":"2021年6月新高考Ⅰ卷语法填空第59空","frequency":"1（本卷该考点仅此1空）","authority":"否","integrity":"完整（原文+答案+逐题解析）","cred":"B","takeaway":"“the+比较级 the+比较级”前后必须同级 看到前一分句的colder即可定形 拼写双写t加er","note":"题号与您口径一致 是本批唯一题号对得上的一条","src":"Tabbit TB-98"},{"id":"TB98-6","cat":"判定依据","point":"原文线索型判定 mine（前句stick in the visitor's memory 空后无名词）","url":"https://www.yeyulingfeng.com/a/1141261.html","exams":"2021年6月新高考Ⅰ卷语法填空第64空","frequency":"1（同空线索条目）","authority":"否","integrity":"完整","cred":"B","takeaway":"判定链：先在前文找到被替代名词memory 再看空后是否带名词 无名词→名词性物主代词","note":"与条目1同源 频次按本卷该空1处计","src":"Tabbit TB-98"},{"id":"TB98-7","cat":"判定依据","point":"原文线索型判定 their（of___contents 缺限定词 且上一句them回指Xiao long bao）","url":"https://www.qisuen.cn/app/teacher/reading/readingDetail?id=53277","exams":"2023年新课标Ⅰ卷语法填空第42空","frequency":"1（同空线索条目）","authority":"否","integrity":"完整","cred":"B","takeaway":"判定链：空后名词contents→需限定词 空前of→格位 回指对象them为复数→their","note":"与条目2同源 频次按本卷该空1处计","src":"Tabbit TB-98"},{"id":"TB98-8","cat":"判定依据","point":"原文线索型判定 humans 与 hotter 的同位/呼应双线索（we与human同位；the colder与the hotter成对）","url":"https://www.yeyulingfeng.com/a/1141261.html","exams":"2021年6月新高考Ⅰ卷语法填空第57空与第59空","frequency":"2（两空同源线索）","authority":"否","integrity":"完整","cred":"B","takeaway":"一句之内找对应成分比背规则可靠 同位语看主谓 比较级句式看配对","note":"本条合并57与59两空 故频次记2 与条目3和条目5互为印证","src":"Tabbit TB-98"}],"zeroNote":"本批 8 条全部为 B 档教育站转载；与原口径「题号」有 3 处出入已在 note 逐条说明，引用须按原卷题号还原。","src":"信息库存/接收信息/Tabbit即时落盘-2026-11-22/TB-98-代词名词比较级零星空证据.csv"},"acceptanceRegistry":{"view":"验收通过件登记（本会话转正 · 只登记不代裁）","note":"每编号含来源路径/字节数/转正口径/可信度；判据候选、缺口登记、建议件均按原边界登记，不越权改底表。","rev":"v1-ACCEPT-2026-11-23","items":[{"tai":"语法台","claim":"本机高考英语六卷＋人教七册 G2 量化实测（15 行×26 列），中国高中语料锚点","cred":"A（本机文件正则实测，词形近似）","route":"实测证据 · 不改 G2 维度骨架","src":"信息库存/接收信息/语法-待审包/A-GRA-02-本机语料语法特征频次实测表-v0.2.csv","bytes":5511,"status":"已转正确认（证据登记）","acceptedAt":"2026-11-23"},{"tai":"语法台","claim":"G5 总纲 12 个锚点位置级核验与接入裁定（接入限 G3／不入壳仅登记）","cred":"B（本机总纲逐字核验）","route":"裁定依据 · 回滚条件已随件登记","src":"信息库存/接收信息/语法-待审包/A-GRA-04-G5内部锚点位置级核验与接入裁定表-v0.1.csv","bytes":4711,"status":"已转正确认（证据登记）","acceptedAt":"2026-11-23"},{"tai":"语法台","claim":"总纲第214–239行 13 条学术写作语法点小样","cred":"B（本机总纲原文摘句）","route":"小样证据 · 不改语法维度","src":"信息库存/接收信息/语法-待审包/A-GRA-05-学术写作语法点小样-v0.1.csv","bytes":4026,"status":"已转正确认（证据登记）","acceptedAt":"2026-11-23"}]}}};</script>
+<script>/* 语法控制台 v0.2 UI（只读 __GDATA_INLINE·可选 fetch 热更·浅色） */
+var D = (typeof __GDATA_INLINE !== 'undefined' && __GDATA_INLINE && __GDATA_INLINE.data) ? __GDATA_INLINE.data : {};
+var GV = (typeof __GDATA_INLINE !== 'undefined' && __GDATA_INLINE) ? (__GDATA_INLINE.version || '') : '';
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  s = String(s == null ? '' : s);
+  return s.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+}
+try {
+  fetch('../子台数据/grammar.json')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (j && j.data) { D = j.data; GV = j.version || GV; renderAll(); } })
+    .catch(function () { });
+} catch (e) { }
+
+function renderRecur() {
+  var er = D.examRecurrence || {};
+  var items = er.items || [];
+  var hero = $('recurHero'), body = $('recurBody');
+  if (!body) return;
+  var clueTxt = '';
+  if (er.cClue) {
+    if (typeof er.cClue === 'object') {
+      clueTxt = ' · C档线索（未进正表）：' + esc(String(er.cClue.note || '').slice(0, 80)) + (String(er.cClue.note || '').length > 80 ? '…' : '') + (er.cClue.cred ? '（' + esc(er.cClue.cred) + '）' : '');
+    } else { clueTxt = ' · C档线索：' + esc(er.cClue); }
+  }
+  if (hero) hero.innerHTML = '高考语法考点复现证据（Tabbit TB-86）· ' + items.length + ' 条 · ' + esc(er.credibility || '') + clueTxt;
+  body.innerHTML = items.map(function (x) {
+    var u = x.url || '';
+    var cells = [x.id, x.point, x.exams, x.frequency, x.authority, x.integrity, x.cred].map(function (v) { return '<td>' + esc(v) + '</td>'; }).join('');
+    cells += '<td class=nw>' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">出处 ↗</a>' : '') + '</td>';
+    cells += [x.takeaway, x.note].map(function (v) { return '<td>' + esc(v) + '</td>'; }).join('');
+    return '<tr>' + cells + '</tr>';
+  }).join('');
+}
+function renderEvid() {
+  var e94 = D.examRecurrence94 || {}, e97 = D.examRecurrence97 || {},
+      e95 = D.examBlankCheck2026 || {}, e96 = D.examBlankEvidence || {}, cf = D.conflicts2026Evidence || {};
+  var hero = $('evidHero');
+  if (hero) hero.innerHTML = '真题证据库（Tabbit TB-94 / TB-95 / TB-96 / TB-97）· '
+    + ((e94.items || []).length + (e97.items || []).length + (e95.items || []).length + (e96.items || []).length)
+    + ' 条 · 全部只作证据登记，不改语法台既有考点结论';
+
+  var cfBox = $('evidConflict');
+  if (cfBox) {
+    if (!cf.q63) { cfBox.innerHTML = ''; }
+    else {
+      cfBox.innerHTML = '<b>⚠ 2026 卷 Q61/Q63 答案三方冲突（本区只登记证据，不裁决）</b>'
+        + '<div style="margin-top:6px"><b>Q61</b> · 本机：' + esc(cf.q61.local) + '<br>第三方取证：' + esc(cf.q61.evidence) + '<br><span style="color:var(--tx3)">' + esc(cf.q61.gap) + '</span></div>'
+        + '<div style="margin-top:8px"><b>Q63</b> · 本机：' + esc(cf.q63.local) + '<br>第三方取证：' + esc(cf.q63.evidence) + '<br><span style="color:var(--tx3)">' + esc(cf.q63.gap) + '</span></div>'
+        + '<div style="margin-top:8px;color:var(--tx3)">口径：' + esc(cf.policy || '') + '</div>';
+    }
+  }
+
+  function row(cells) { return '<tr>' + cells.join('') + '</tr>'; }
+  function td(v) { return '<td>' + esc(v == null ? '' : v) + '</td>'; }
+  function tdMono(v) { return '<td class="mono nw">' + esc(v == null ? '' : v) + '</td>'; }
+  function tdUrl(u) { return '<td class=nw>' + (u ? '<a href="' + esc(String(u).split(/\s+/)[0]) + '" target="_blank" rel="noopener">出处 ↗</a>' : '') + '</td>'; }
+  function cred(v) {
+    var s = String(v || '');
+    var cls = s.indexOf('A') === 0 ? 'ok' : (s.indexOf('B') === 0 ? '' : 'warn');
+    return '<td><span class="chip ' + cls + '">' + esc(s) + '</span></td>';
+  }
+
+  var b94 = $('ev94Body');
+  if (b94) b94.innerHTML = (e94.items || []).map(function (x) {
+    return row([tdMono(x.id), td(x.cat), td(x.point), td(x.exams), td(x.frequency), td(x.authority), td(x.integrity), cred(x.cred), tdUrl(x.url), td(x.takeaway), td(x.note)]);
+  }).join('') || '<tr><td colspan="11">无数据</td></tr>';
+
+  var b97 = $('ev97Body');
+  if (b97) b97.innerHTML = (e97.items || []).map(function (x) {
+    return row([tdMono(x.id), td(x.cat), td(x.point), td(x.exams), td(x.frequency), td(x.authority), cred(x.cred), tdUrl(x.url), td(x.takeaway)]);
+  }).join('') || '<tr><td colspan="9">无数据</td></tr>';
+  var z97 = $('ev97Zero');
+  if (z97) z97.textContent = e97.zeroNote || '';
+
+  var b95 = $('ev95Body');
+  if (b95) b95.innerHTML = (e95.items || []).map(function (x) {
+    return row([tdMono(x.id), tdMono(x.q), '<td class="mono"><b>' + esc(x.answer) + '</b></td>', td(x.point), td(x.basis), cred(x.cred), tdUrl(x.url), td(x.note)]);
+  }).join('') || '<tr><td colspan="8">无数据</td></tr>';
+
+  var b96 = $('ev96Body');
+  if (b96) b96.innerHTML = (e96.items || []).map(function (x) {
+    return row([tdMono(x.q), td(x.sentence), '<td class="mono"><b>' + esc(x.answer) + '</b></td>', td(x.point), td(x.vsLocal), td(x.basis), cred(x.cred), tdUrl(x.url)]);
+  }).join('') || '<tr><td colspan="8">无数据</td></tr>';
+}
+
+function renderZero() {
+  var z = D.examZeroEvidence98 || {};
+  var items = z.items || [];
+  var hero = $('zeroHero');
+  if (hero) hero.innerHTML = '零星空证据（Tabbit TB-98）· ' + items.length + ' 条 · 只作证据登记，不改语法台既有考点结论';
+  var warn = $('zeroWarn');
+  if (warn) warn.innerHTML = '<b>可信度：</b>' + esc(z.credibility || '') + '<br><b>范围：</b>' + esc(z.scope || '');
+  function td(v) { return '<td>' + esc(v == null ? '' : v) + '</td>'; }
+  function tdMono(v) { return '<td class="mono nw">' + esc(v == null ? '' : v) + '</td>'; }
+  function cred(v) {
+    var t = String(v || '');
+    var cls = t.indexOf('A') === 0 ? 'ok' : (t.indexOf('B') === 0 ? '' : 'warn');
+    return '<td><span class="chip ' + cls + '">' + esc(t) + '</span></td>';
+  }
+  var b = $('zeroBody');
+  if (b) b.innerHTML = items.map(function (x) {
+    var u = String(x.url || '').split(/\s+/)[0];
+    var cells = [tdMono(x.id), td(x.cat), td(x.point), tdMono(x.exams), td(x.frequency), td(x.authority), td(x.integrity), cred(x.cred)].join('');
+    cells += '<td class=nw>' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">出处 ↗</a>' : '') + '</td>';
+    cells += td(x.takeaway) + td(x.note);
+    return '<tr>' + cells + '</tr>';
+  }).join('') || '<tr><td colspan="11">无数据</td></tr>';
+  var n = $('zeroNote');
+  if (n) n.textContent = z.zeroNote || '';
+}
+
+function renderRuling() {
+  var ru = D.examSourceRuling || {};
+  var items = ru.items || [];
+  var hero = $('rulingHero'); if (!hero) return;
+  hero.innerHTML = '湖北用卷与卷次命名口径（Tabbit TB-93）· ' + items.length + ' 条 · ' + esc(ru.credibility || '');
+  var sys = $('rulingSystem');
+  if (sys) sys.innerHTML = '<b>命题主体：</b>' + esc((ru.ruling || {}).systemNote || '') +
+    '<div style="margin-top:6px"><b>60 空切分：</b>' + esc((ru.ruling || {}).blank60 || '') + '</div>';
+  var nm = (ru.ruling || {}).naming || {};
+  var yrs = ['2021', '2022', '2023', '2024', '2025', '2026'];
+  var nh = $('rulingNameHead'), nb = $('rulingNameBody');
+  if (nh && nb) {
+    nh.innerHTML = '<th>年份</th>' + yrs.map(function (y) { return '<th>' + esc(y) + '</th>'; }).join('');
+    nb.innerHTML = '<tr><td class="nw"><b>官方卷次称谓</b></td>' + yrs.map(function (y) {
+      var v = nm[y] || '（未登记）';
+      var warn = v.indexOf('待核') >= 0 ? ' style="color:var(--warn)"' : '';
+      return '<td' + warn + '>' + esc(v) + '</td>';
+    }).join('') + '</tr>';
+  }
+  var body = $('rulingBody'); if (!body) return;
+  body.innerHTML = items.map(function (x) {
+    var u = x.url || '';
+    var cells = [x.id, x.cat, x.conclusion, x.years, x.org, x.official, x.cred].map(function (v) { return '<td>' + esc(v) + '</td>'; }).join('');
+    cells += '<td class=nw>' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">出处 ↗</a>' : '') + '</td>';
+    cells += [x.takeaway, x.note].map(function (v) { return '<td>' + esc(v) + '</td>'; }).join('');
+    return '<tr>' + cells + '</tr>';
+  }).join('');
+}
+
+function renderAll() {
+  $('chipData').textContent = '数据 grammar.json ' + (GV || '');
+  var st = D.stats || {};
+  $('chipScale').textContent = '高考填空实证 ' + (st.gaokaoBlanks || (D.gaokaoFillBlanks || {}).itemCount || 0) + ' 空 · G5 锚点 ' + (st.g5Anchors || 0) + ' · 冲突登记 ' + (st.conflicts || 0);
+  renderDim(); renderKT(); renderGFB(); renderG5AW(); renderGap(); renderCorpus(); renderRecur(); renderRuling(); renderEvid(); renderZero(); renderAccept();
+}
+
+/* ① 维度总览 */
+function renderDim() {
+  var da = D.dimensionArea || {};
+  var cands = da.candidates || [];
+  var h = '<div class="warnbox"><b>状态：</b>' + esc(da.status || '') + '</div>';
+    var def = da.definition || '';
+    var defH = '';
+    if (def && typeof def === 'object') {
+      defH += def.dimension ? '<div class="kv"><b>定义（维度）：</b>' + esc(def.dimension) + '</div>' : '';
+      if (def.layerModel && def.layerModel.length) {
+        defH += '<div class="kv"><b>三层模型：</b></div><ul style="margin:4px 0 8px 18px;font-size:13px;color:var(--tx2)">' + def.layerModel.map(function (x) { return '<li>' + esc(x.layer || '') + '：' + esc(x.content || '') + '</li>'; }).join('') + '</ul>';
+      }
+      if (def.hierarchyFix) defH += '<div class="kv"><b>层级校正：</b>' + esc(def.hierarchyFix) + '</div>';
+      if (def.answerToUser) defH += '<div class="kv"><b>说明：</b>' + esc(def.answerToUser) + '</div>';
+      Object.keys(def).forEach(function (kk) {
+        if (['dimension','layerModel','hierarchyFix','answerToUser'].indexOf(kk) >= 0) return;
+        var vv = def[kk];
+        if (vv && typeof vv === 'object') return;
+        defH += '<div class="kv"><b>' + esc(kk) + '：</b>' + esc(String(vv)) + '</div>';
+      });
+    } else {
+      defH = esc(String(def));
+    }
+    h += '<div class="hero"><b>定义：</b>' + defH + '</div>';
+  h += '<div class="cardrow">' + cands.map(function (c) {
+    return '<div class="dcard"><h3>' + esc(c.name || '') + '</h3>'
+      + '<div class="kv"><b>来源：</b>' + esc(c.source || '') + '</div>'
+      + '<div class="kv"><b>证据：</b>' + esc(c.evidence || '') + '</div>'
+      + '<div class="kv"><b>推荐：</b>' + esc(c.recommendation || '') + '</div>'
+      + '<div class="kv"><span class="chip warn">候选·未转正·待用户终裁</span></div></div>';
+  }).join('') + '</div>';
+  h += '<div class="warnbox" style="margin-top:12px"><b>台方推荐（不代终判）：</b>' + esc(da.recommendation || '') + '</div>';
+  $('dimWrap').innerHTML = h;
+}
+
+/* ② 条目与知识表 */
+function renderKT() {
+  var kt = D.knowledgeTableMounts || {};
+  var items = kt.items || [];
+  $('ktCnt').textContent = '共 ' + items.length + ' 张（' + (kt.status || '') + '）';
+  $('ktWrap').innerHTML = '<div class="hero">维度条目槽 0 条（不预设不自造·待用户裁定后接入）；知识表挂载如下——原表为全局共享资产，未搬动/未改写/未复制。</div>'
+    + (items.length ? '<div id="ktList"></div>' : '<div class="empty">暂无知识表挂载记录</div>');
+  var q = '';
+  function draw() {
+    var shown = items.filter(function (x) {
+      if (!q) return true;
+      return JSON.stringify(x).toLowerCase().indexOf(q) >= 0;
+    });
+    $('ktCnt').textContent = '共 ' + items.length + ' 张 · 命中 ' + shown.length + ' 张';
+    $('ktList').innerHTML = shown.map(function (x) {
+      var srcs = (x.src || []).map(function (s2) { return (s2.book || '') + (s2.page ? ' ' + s2.page : ''); }).join('；');
+      return '<div class="kk"><h3>' + esc(x.name || '') + ' <span class="chip">' + esc(x.tableId || '') + '</span></h3>'
+        + '<div class="kv"><b>挂载区：</b>' + esc(x.mountZone || '') + ' · <b>主题：</b>' + esc(x.topic || '') + ' · <b>行数：</b>' + esc(x.rowCount || '') + '</div>'
+        + '<div class="kv"><b>来源：</b>' + esc(srcs) + ' · ' + esc(x.srcCredibility || '') + '</div>'
+        + '<div class="kv"><b>文件：</b><span class="mono" style="font-family:monospace">' + esc(x.file || '') + '</span></div></div>';
+    }).join('') || '<div class="empty">没有匹配的知识表</div>';
+  }
+  $('fKT').addEventListener('input', function () { q = this.value.trim().toLowerCase(); draw(); });
+  draw();
+}
+
+/* ③ 高考语法填空实证 */
+function renderGFB() {
+  var g = D.gaokaoFillBlanks || {};
+  var items = g.items || [];
+  var years = {};
+  items.forEach(function (x) { years[x.year] = 1; });
+  $('fYear').innerHTML = '<option value="">全部年份</option>' + Object.keys(years).sort().reverse().map(function (y) { return '<option value="' + esc(y) + '">' + esc(y) + '</option>'; }).join('');
+  $('gfbHero').innerHTML = '<b>' + esc(g.view || '') + '</b> · ' + esc(g.scope || '') + ' · 共 <b>' + items.length + '</b> 空 · 可信度：' + esc(g.credibility || '');
+  var fy = '', fq = '';
+  function draw() {
+    var shown = items.filter(function (x) {
+      if (fy && x.year !== fy) return false;
+      if (fq) {
+        var hay = ((x.point || '') + (x.answer || '') + (x.paper || '') + (x.q || '')).toLowerCase();
+        if (hay.indexOf(fq) < 0) return false;
+      }
+      return true;
+    });
+    $('gfbCnt').textContent = '命中 ' + shown.length + ' / ' + items.length + ' 空';
+    $('gfbBody').innerHTML = pgSlice('gfb', shown).map(function (x) {
+      return '<tr><td class="mono">' + esc(x.year || '') + '</td><td class="mono">' + esc(x.q || '') + '</td><td class="mono"><b>' + esc(x.answer || '') + '</b></td><td>' + esc(x.point || '待核验·未取到') + '</td><td style="max-width:330px">…' + esc(String(x.excerpt || '').slice(0, 90)) + '…</td><td>' + esc((x.answerSrc || '') + ' / ' + (x.pointSrc || '')) + '</td><td>' + esc(x.credibility || '') + '</td></tr>';
+    }).join('') || '<tr><td colspan="7">没有匹配的空位</td></tr>';
+    var pg = document.getElementById('pg-gfb');
+    if (pg) pg.innerHTML = pgBar('gfb', shown.length, '空');
+  }
+  $('fYear').addEventListener('change', function () { fy = this.value; PG.page = {}; draw(); });
+  $('fPoint').addEventListener('input', function () { fq = this.value.trim().toLowerCase(); PG.page = {}; draw(); });
+  draw();
+}
+
+/* ④ G5 锚点与学术写作 */
+function renderG5AW() {
+  var g5 = (D.g5Anchors || {}).items || [];
+  $('g5Wrap').innerHTML = '<div class="hero">' + esc((D.g5Anchors || {}).basis || '') + '</div>'
+    + '<div class="tblwrap" style="max-height:420px"><table class="mx"><thead><tr><th>锚点</th><th>位置</th><th>性质</th><th>原文引句</th><th>维度映射</th><th>裁定</th></tr></thead><tbody>'
+    + g5.map(function (x) {
+      return '<tr><td class="mono">' + esc(x.anchorId || '') + '</td><td>第' + esc(x.chapter || '') + ' · 行' + esc(x.range || '') + '</td><td>' + esc(x.nature || '') + '</td><td style="max-width:300px">' + esc(x.quote || '') + '</td><td>' + esc(x.dimMap || '') + '</td><td><span class="chip ok">' + esc(x.verdict || '') + '</span></td></tr>';
+    }).join('') + '</tbody></table></div>';
+  var aw = (D.academicWritingSamples || {}).items || [];
+  $('awWrap').innerHTML = '<div class="warnbox"><b>口径：</b>' + esc((D.academicWritingSamples || {}).status || '仅登记不入壳') + ' · ' + esc((D.academicWritingSamples || {}).dedupNote || '') + '</div>'
+    + '<div class="tblwrap" style="max-height:420px"><table class="mx"><thead><tr><th>#</th><th>语法点</th><th>类别</th><th>示例</th><th>体裁</th><th>可信</th><th>状态</th></tr></thead><tbody>'
+    + aw.map(function (x) {
+      return '<tr><td class="mono">' + esc(x.no || '') + '</td><td>' + esc(x.point || '') + '</td><td>' + esc(x.category || '') + '</td><td style="max-width:300px">' + esc(x.example || '') + '</td><td>' + esc(x.genre || '') + '</td><td>' + esc(x.cre || '') + '</td><td><span class="chip warn">' + esc(x.status || '仅登记') + '</span></td></tr>';
+    }).join('') + '</tbody></table></div>';
+}
+
+/* ⑤ 冲突与缺口 */
+function renderGap() {
+  var st = D.stats || {};
+  var conf = D.conflicts || [];
+  var pend = st.pendingCandidates || [];
+  var g1 = D.g1Candidates || [];
+  var g2 = D.g2Evidence || [];
+  var h = '';
+  h += '<div class="hero"><b>统计：</b>' + esc(JSON.stringify(st.byYear || {})) + ' · 维度槽 ' + esc(st.dimensionSlots) + ' · 知识表挂载 ' + esc(st.knowledgeTablesMounted) + ' · 冲突 ' + esc(st.conflicts) + '</div>';
+  h += '<div class="hero"><b>冲突登记（不覆盖·不裁决）：</b></div>';
+  h += conf.map(function (c) {
+    return '<div class="warnbox"><b>' + esc(c.year || '') + ' 第 ' + esc(c.q || '') + ' 题</b> — 核验表答案 ' + esc(c['核验表答案'] || '') + ' vs 补充表答案 ' + esc(c['补充表答案'] || '')
+      + '<br>核验表考点：' + esc(c['核验表考点'] || '') + ' · 补充表考点：' + esc(c['补充表考点'] || '')
+      + '<br><b>处理：</b>' + esc(c['处理'] || '') + '</div>';
+  }).join('');
+  h += '<div class="hero" style="margin-top:10px"><b>挂起候选（' + pend.length + '）：</b></div>';
+  h += '<div class="cardrow">' + pend.map(function (p) { return '<div class="dcard"><span class="chip warn">待核</span> ' + esc(p) + '</div>'; }).join('') + '</div>';
+  h += '<div class="hero" style="margin-top:10px"><b>G1 候选（未转正）：</b></div>';
+  h += g1.map(function (x) {
+    return '<div class="kk"><h3>' + esc(x.name || '') + '</h3><div class="kv"><b>来源：</b>' + esc(x.source || '') + '</div><div class="kv">' + esc(x.note || '') + '</div></div>';
+  }).join('');
+  h += '<div class="hero" style="margin-top:10px"><b>G2 证据（未转正）：</b></div>';
+  h += g2.map(function (x) {
+    return '<div class="kk"><h3>' + esc(x.dim || '') + '</h3><div class="kv"><b>来源：</b>' + esc(x.source || '') + '</div><div class="kv">' + esc(x.note || '') + '</div></div>';
+  }).join('');
+  $('gapWrap').innerHTML = h;
+}
+
+/* ⑪ 转正登记：只显示已核编号与证据定位，不代裁 */
+function renderAccept() {
+  var A = D.acceptanceRegistry || {};
+  var items = A.items || [];
+  var hero = $('acceptHero');
+  if (hero) hero.innerHTML = '转正登记（六待审包 17 编号） · ' + items.length + ' 条 · ' + esc(A.note || '');
+  var wrap = $('acceptWrap');
+  if (!wrap) return;
+  if (!items.length) { wrap.innerHTML = '<div class="empty">暂无登记</div>'; return; }
+  var col = ['编号','归口台','转正口径（已核要点）','可信度','来源路径','字节','状态'];
+  var h = '<table class="mx"><thead><tr>' + col.map(function(c){return '<th>'+esc(c)+'</th>';}).join('') + '</tr></thead><tbody>';
+  h += items.map(function(x){
+    return '<tr>' + [x.code,x.tai,x.claim,x.cred,x.src,String(x.bytes||''),x.status].map(function(v){return '<td style="font-size:12px">'+esc(v)+'</td>';}).join('') + '</tr>';
+  }).join('') + '</tbody></table>';
+  wrap.innerHTML = h;
+}
+
+/* Tab 切换 */
+function switchTab(t) {
+  var alias = {dim:'overview', browse:'overview', gap:'evidence', recur:'evidence', gruling:'evidence', evid:'evidence', zero:'evidence', accept:'evidence'};
+  if (alias[t]) t = alias[t];
+  var tabs = document.querySelectorAll('nav.tabs button');
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('on', tabs[i].getAttribute('data-tab') === t);
+  var secs = document.querySelectorAll('section.tab');
+  for (var j = 0; j < secs.length; j++) secs[j].classList.toggle('on', secs[j].id === 'tab-' + t);
+  window.scrollTo(0, 0);
+}
+(function wire() {
+  var tabs = document.querySelectorAll('nav.tabs button');
+  for (var i = 0; i < tabs.length; i++) {
+    (function (el) { el.addEventListener('click', function () { switchTab(el.getAttribute('data-tab')); }); })(tabs[i]);
+  }
+})();
+
+/* 主题（T1 体系） */
+(function () {
+  var k = 'dsh-theme';
+  function apply(t) {
+    document.documentElement.dataset.theme = t;
+    var b = $('themeBtn'); if (b) b.textContent = (t === 'dark' ? '☀' : '🌙');
+  }
+  var saved = null; try { saved = localStorage.getItem(k); } catch (e) { }
+  apply(saved === 'dark' ? 'dark' : 'light');
+  var btn = $('themeBtn');
+  if (btn) btn.addEventListener('click', function () {
+    var cur = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    var nxt = cur === 'dark' ? 'light' : 'dark';
+    apply(nxt); try { localStorage.setItem(k, nxt); } catch (e) { }
+  });
+  window.addEventListener('message', function (e) {
+    if (e && e.origin !== 'null' && e.origin !== '') return;
+    if (e && e.data && (e.data.dshTheme === 'light' || e.data.dshTheme === 'dark')) apply(e.data.dshTheme);
+  });
+})();
+
+/* ---------- 分页机制 ---------- */
+const PG = { size: 20, page: {} };
+const PG_SIZES = [10, 20, 50, 0];
+function pgState(key, total) {
+  var per = PG.size;
+  var pages = per ? Math.max(1, Math.ceil(total / per)) : 1;
+  var p = PG.page[key] || 1;
+  if (p > pages) p = pages;
+  if (p < 1) p = 1;
+  PG.page[key] = p;
+  return { per: per, pages: pages, page: p, start: per ? (p - 1) * per : 0, end: per ? p * per : total };
+}
+function pgSlice(key, arr) { var st = pgState(key, arr.length); return arr.slice(st.start, st.end); }
+function pgBar(key, total, label) {
+  var st = pgState(key, total);
+  if (!total) return "";
+  var opt = PG_SIZES.map(function(n) { return '<option value="' + n + '"' + (n === PG.size ? " selected" : "") + '>' + (n ? n + " / 页" : "全部") + '</option>'; }).join("");
+  var b = function(p, t2, dis) { return '<button class="chip"' + (dis ? " disabled" : "") + ' data-pgkey="' + key + '" data-gop="' + p + '">' + t2 + '</button>'; };
+  return '<div class="pager" data-pg="' + key + '">' +
+    '<span>共 <b>' + total + '</b> ' + (label || "条") + ' · 第 <b>' + st.page + '</b> / ' + st.pages + ' 页</span>' +
+    b(1, "« 首页", st.page === 1) + b(st.page - 1, "‹ 上一页", st.page === 1) +
+    b(st.page + 1, "下一页 ›", st.page === st.pages) + b(st.pages, "末页 »", st.page === st.pages) +
+    '<select onchange="pgSize(this.value)">' + opt + '</select></div>';
+}
+document.addEventListener('click', function(ev) {
+  var el = ev.target && ev.target.closest ? ev.target.closest('button[data-gop]') : null;
+  if (!el) return;
+  var k2 = el.getAttribute('data-pgkey');
+  if (!k2) return;
+  PG.page[k2] = parseInt(el.getAttribute('data-gop'), 10) || 1;
+  renderAll();
+});
+function pgSize(n) { PG.size = parseInt(n, 10) || 0; PG.page = {}; renderAll(); }
+
+/* ---------- ⑥ 语料频次实测 ---------- */
+function renderCorpus() {
+  var cf = D.corpusFeatures || {};
+  var items = cf.items || [];
+  var cols = cf.cols || [];
+  $('corpusHero').innerHTML = '<b>' + esc(cf.view || '语料频次') + '</b> · ' + esc(cf.scope || '') + ' · 共 <b>' + items.length + '</b> 行 · 可信度 ' + esc(cf.credibility || '') + ' · ' + esc(cf.note || '');
+  if (!items.length) { $('corpusHead').innerHTML = ''; $('corpusBody').innerHTML = '<tr><td colspan="1">待接入</td></tr>'; return; }
+  $('corpusHead').innerHTML = cols.map(function(c) { return '<th>' + esc(c) + '</th>'; }).join('');
+  $('corpusBody').innerHTML = items.map(function(r) {
+    return '<tr>' + cols.map(function(c) { return '<td style="font-size:12px">' + esc(r[c] || '') + '</td>'; }).join('') + '</tr>';
+  }).join('');
+}
+
+/* ===== MAP-v1.1 · 语法台知识地图（2026-11-26 新增；只读 __GDATA_INLINE.data，不改数据本体） ===== */
+function kmEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function kmCrumbReset(){
+  var c=document.getElementById('kmCrumb'); if(c) c.innerHTML='<span class="cb">知识地图</span>';
+  var f=document.getElementById('kmFeedback'); if(f) f.textContent='Tab 定位节点 · Enter/Space 下钻 · Esc 清空筛选';
+  var i=document.getElementById('kmFilter'); if(i) i.value='';
+}
+function kmSay(lane,node,target){
+  var c=document.getElementById('kmCrumb');
+  if(c){ c.innerHTML='<span class="cb">知识地图</span>'+(lane?'<span class="sep">›</span><span class="cb2">'+kmEsc(lane)+'</span>':'')+'<span class="sep">›</span><span class="cb2">'+kmEsc(node)+'</span>'; }
+  var f=document.getElementById('kmFeedback'); if(f) f.textContent='已下钻：'+node+' → '+target;
+}
+function kmFilterNodes(q){
+  q=String(q||'').toLowerCase().trim();
+  var nodes=document.querySelectorAll('.km-node');
+  for(var i=0;i<nodes.length;i++){ var ok=!q||nodes[i].textContent.toLowerCase().indexOf(q)>=0; if(ok) nodes[i].classList.remove('hide'); else nodes[i].classList.add('hide'); }
+  var lanes=document.querySelectorAll('.km-lane');
+  for(var j=0;j<lanes.length;j++){ var vis=lanes[j].querySelectorAll('.km-node:not(.hide)').length; if(vis) lanes[j].classList.remove('hide'); else lanes[j].classList.add('hide'); }
+  var t=document.getElementById('kmFilterTip'); if(t) t.textContent=q?'已筛选，Esc 清空':'输入即筛，Esc 清空';
+}
+function kmSelect(sel){
+  var nodes=document.querySelectorAll('.km-node');
+  for(var i=0;i<nodes.length;i++){ nodes[i].classList.remove('sel'); nodes[i].removeAttribute('aria-current'); }
+  var self=document.querySelector(sel); if(self){ self.classList.add('sel'); self.setAttribute('aria-current','true'); }
+}
+function kmCountSet(n){ var c=document.getElementById('kmCount'); if(c) c.textContent=n; }
+function kmTotalSet(n){ var t=document.getElementById('kmTotal'); if(t) t.textContent=n; }
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ var i=document.getElementById('kmFilter'); if(i&&i.value){ i.value=''; kmFilterNodes(''); } } });
+
+var KM_TAB={dimensionArea:"dim",knowledgeTableMounts:"browse",gaokaoFillBlanks:"gfb",g5Anchors:"g5aw",academicWritingSamples:"g5aw",corpusFeatures:"corpus",examRecurrence:"recur",examSourceRuling:"gruling",examRecurrence94:"evid",examRecurrence97:"evid",examBlankCheck2026:"evid",examBlankEvidence:"evid",conflicts2026Evidence:"evid",examZeroEvidence98:"zero",conflicts:"gap",stats:"gap",g1Candidates:"gap",g2Evidence:"gap",acceptanceRegistry:"accept"};
+var KM_TLABEL={dim:"① 维度总览",browse:"② 条目与知识表",gfb:"③ 高考语法填空实证",g5aw:"④ G5 锚点与学术写作",gap:"⑤ 冲突与缺口",corpus:"⑥ 语料频次实测",recur:"⑦ 考点复现证据",gruling:"⑧ 卷次口径",evid:"⑨ 真题证据库",zero:"⑩ 零星空证据",accept:"⑪ 转正登记"};
+var KM_LANES=[
+ ["维度与语料",["dimensionArea","stats","corpusFeatures","academicWritingSamples"]],
+ ["考频与真题证据",["examRecurrence","examRecurrence94","examRecurrence97","gaokaoFillBlanks","examBlankCheck2026","examBlankEvidence","examZeroEvidence98","examSourceRuling"]],
+ ["锚点·冲突·知识表",["g5Anchors","g1Candidates","g2Evidence","conflicts","conflicts2026Evidence","knowledgeTableMounts"]],
+ ["验收登记",["acceptanceRegistry"]]
+];
+var KM_LANE_OF={};
+(function(){ for(var i=0;i<KM_LANES.length;i++){ for(var j=0;j<KM_LANES[i][1].length;j++){ KM_LANE_OF[KM_LANES[i][1][j]]=KM_LANES[i][0]; } } })();
+function kmIsEmpty(g){ if(Array.isArray(g)) return g.length===0; if(g&&typeof g==="object") return Object.keys(g).length===0; return false; }
+function kmStatus(g){ if(!g||typeof g!=="object"||Array.isArray(g)||!g.status) return ""; var s=String(g.status); return s.length>42?s.slice(0,42)+"…":s; }
+function kmKeyNode(k,data){
+  var g=data[k], tab=KM_TAB[k]||"", lane=KM_LANE_OF[k]||"其他（新增键）", cnt=Array.isArray(g)?(g.length+" 条"):"对象组（不计条数）", st=kmStatus(g);
+  var target=tab?KM_TLABEL[tab]:"无独立视图·仅索引";
+  return '<div class="km-node" role="button" tabindex="0" aria-label="'+kmEsc(k+" "+cnt+" 下钻到"+target)+'" data-lane="'+kmEsc(lane)+'" data-key="'+kmEsc(k)+'" data-target="'+(tab?"tab-"+tab:"")+'" onclick="kmDrillKey(\''+k+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();kmDrillKey(\''+k+'\');}">'
+    +'<div class="kn">'+kmEsc(k)+'</div><div class="kc">'+kmEsc(cnt)+(kmIsEmpty(g)?" · 空·待接入":"")+'</div>'
+    +(st?'<div class="ks">状态：'+kmEsc(st)+'（源数据原样）</div>':'')
+    +'<div class="kt">'+(tab?"→ "+KM_TLABEL[tab]:"→ 无独立视图·仅索引")+'</div></div>';
+}
+function renderKMap(){
+  var host=document.getElementById("kmWrap"); if(!host) return;
+  kmCrumbReset();
+  var data=(typeof D!=="undefined"&&D)?D:{};
+  var keys=Object.keys(data), used={}, mapped=0, h='';
+  keys.forEach(function(k){ if(KM_TAB[k]) mapped++; });
+  KM_LANES.forEach(function(L){
+    var list=L[1].filter(function(k){ return keys.indexOf(k)>=0; });
+    if(!list.length) return;
+    h+='<div class="km-lane" data-lane="'+kmEsc(L[0])+'"><h4>'+kmEsc(L[0])+'</h4><div class="km-nodes">';
+    list.forEach(function(k){ used[k]=1; h+=kmKeyNode(k,data); });
+    h+='</div></div>';
+  });
+  var rest=keys.filter(function(k){ return !used[k]; });
+  if(rest.length){ h+='<div class="km-lane" data-lane="其他（新增键）"><h4>其他（新增键）</h4><div class="km-nodes">'; rest.forEach(function(k){ h+=kmKeyNode(k,data); }); h+='</div></div>'; }
+  host.innerHTML=h;
+  kmCountSet(keys.length);
+}
+function kmDrillKey(k){
+  var tab=KM_TAB[k]||"", lane=KM_LANE_OF[k]||"其他（新增键）", hint=document.getElementById("kmHint");
+  kmSelect('.km-node[data-key="'+k+'"]');
+  if(!tab){ kmSay(lane,k,"无独立视图·仅索引"); if(hint) hint.textContent="键组 "+k+"：无独立视图·仅索引（该键组在源数据中存在，但本壳未为其单设视图，故只高亮不切 tab）。"; return; }
+  kmSay(lane,k,KM_TLABEL[tab]);
+  if(hint) hint.textContent="已下钻："+k+" → "+KM_TLABEL[tab];
+  switchTab(tab);
+}
+(function(){ var orig=switchTab; switchTab=function(t){ orig(t); if(t==="map"){ try{renderKMap();}catch(e){} } }; })();
+try{ var __m0=document.getElementById('tab-map'); if(__m0&&__m0.classList.contains('on')) renderKMap(); }catch(e){}
+(function(){ var orig=switchTab; switchTab=function(t){ orig(t); if(t==="map"){ try{renderKMap();}catch(e){} } }; })();
+try{ var __m0=document.getElementById('tab-map'); if(__m0&&__m0.classList.contains('on')) renderKMap(); }catch(e){}
+
+/* go */
+renderAll();
+try {
+  var qs2 = new URLSearchParams(location.search);
+  if (qs2.get('view')) switchTab(qs2.get('view'));
+} catch (e) { }</script>
+
+<script>
+/* 通用交互增强（体检器 v1.3 · 2026-11-21 统一注入）：深链 + 快捷键 + 帮助 */
+(function(){
+  function ready(fn){ if(document.readyState!=='loading') fn(); else document.addEventListener('DOMContentLoaded',fn); }
+  ready(function(){
+    /* 1) 深链：地址栏 #视图名 → 自动切到该视图 */
+    var h=(location.hash||'').replace(/^#/,'');
+    if(h){ var b=document.querySelector('[data-view="'+h+'"],[data-tab="'+h+'"]'); if(b){ try{b.click();}catch(e){} } }
+    /* 2) 点击标签时把视图写回地址栏（可复制分享 / 刷新保持） */
+    document.addEventListener('click',function(e){
+      var b=e.target&&e.target.closest?e.target.closest('[data-view],[data-tab]'):null;
+      if(!b) return;
+      var v=b.getAttribute('data-view')||b.getAttribute('data-tab');
+      if(v){ try{ history.replaceState(null,'','#'+v); }catch(err){} }
+    },true);
+    /* 3) 快捷键：/ 聚焦搜索 · Esc 清空并失焦 · ? 看帮助 */
+    document.addEventListener('keydown',function(e){
+      var t=e.target||{}, tag=(t.tagName||'').toLowerCase();
+      var typing=tag==='input'||tag==='textarea'||tag==='select'||t.isContentEditable;
+      if(e.key==='/'&&!typing){
+        var i=document.querySelector('input[placeholder*="搜"],input[type="search"],input[placeholder*="搜索"]');
+        if(i){ e.preventDefault(); i.focus(); try{i.select();}catch(err){} }
+      } else if(e.key==='Escape'){
+        if(typing){ t.value=''; try{t.dispatchEvent(new Event('input',{bubbles:true}));}catch(err){} t.blur(); }
+      } else if(e.key==='?'&&!typing){
+        alert('快捷键\n\n/   聚焦搜索框\nEsc 清空搜索并失焦\n?   显示本帮助\n\n点击左侧/顶部标签时，地址栏会同步 #视图名，可直接分享或刷新保持。');
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+/* 导出当前视图（体检器 v1.6 · 2026-11-21 统一注入） */
+(function(){
+  function activeRoot(){
+    return document.querySelector('.tab.on') || document.querySelector('.view.on') || document.getElementById('content') || document.body;
+  }
+  function cell(v){ v=String(v==null?'':v).replace(/\s+/g,' ').trim(); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+  function tableRows(tb){ return [].map.call(tb.querySelectorAll('tr'),function(tr){ return [].map.call(tr.children,function(td){return (td.innerText||'').trim();}); }); }
+  function collect(){
+    var root=activeRoot(), rows=[];
+    var tables=root.querySelectorAll('table');
+    if(tables.length){ [].forEach.call(tables,function(tb,i){ if(i) rows.push(['']); rows=rows.concat(tableRows(tb)); }); return rows; }
+    var cards=root.querySelectorAll('.card');
+    if(cards.length){
+      rows.push(['名称','编号','学科','英文/说明','备注']);
+      [].forEach.call(cards,function(c){
+        var g=function(s){var e=c.querySelector(s);return e?(e.innerText||'').trim():'';};
+        var bds=c.querySelectorAll('.bd');
+        rows.push([g('.nm'), g('.id'), g('.chip'), bds[1]?(bds[1].innerText||'').trim():'', bds[2]?(bds[2].innerText||'').trim():'']);
+      });
+      return rows;
+    }
+    var lines=(root.innerText||'').split('\n').map(function(x){return x.trim();}).filter(Boolean);
+    return lines.map(function(x){return [x];});
+  }
+  function doExport(){
+    var rows=collect();
+    if(!rows.length){ alert('当前视图没有可导出的内容'); return; }
+    var csv='\ufeff'+rows.map(function(r){return r.map(cell).join(',');}).join('\r\n');
+    var blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    var t=new Date(), p=function(n){return String(n).padStart(2,'0');};
+    a.download='导出-'+(document.title.split('·')[0]||'控制台').trim()+'-'+t.getFullYear()+p(t.getMonth()+1)+p(t.getDate())+'-'+p(t.getHours())+p(t.getMinutes())+'.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },0);
+  }
+  window.__exportCurrent=doExport;
+  var b=document.getElementById('btnExport');
+  if(b) b.addEventListener('click',doExport);
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key==='e'){ e.preventDefault(); doExport(); }
+  });
+})();
+</script>
+<script>
+/* ZC-02 连接应答：总控壳 dshPing → dshPong（连接徽章的实测依据） */
+(function(){
+  if(window.__DSH_PONG__)return; window.__DSH_PONG__=true;
+  window.addEventListener('message',function(e){
+    if(!e||!e.data||!e.data.dshPing)return;
+    try{(e.source||window.parent).postMessage({dshPong:true,id:'grammar',ver:'v0.6',t:Date.now()},'*');}catch(x){}
+  });
+})();
+</script>
+
+<script>
+/* 跨台定位器 v1（2026-11-24）：?view=<tab>&q=<短键> → 切 tab + 填搜索框 + 触发 input，实现「跳到条目」 */
+(function(){
+  function ready(fn){ if(document.readyState!=='loading') fn(); else document.addEventListener('DOMContentLoaded',fn); }
+  ready(function(){
+    try{
+      var qs=new URLSearchParams(location.search);
+      var v=qs.get('view'), q=qs.get('q');
+      if(!v)return;
+      var M={"dim":["[data-tab=\"dim\"]","fKT"],"browse":["[data-tab=\"browse\"]","fKT"],"gfb":["[data-tab=\"gfb\"]","fPoint"],"g5aw":["[data-tab=\"g5aw\"]",null],"gap":["[data-tab=\"gap\"]",null],"corpus":["[data-tab=\"corpus\"]",null],"recur":["[data-tab=\"recur\"]",null],"gruling":["[data-tab=\"gruling\"]",null],"evid":["[data-tab=\"evid\"]",null],"zero":["[data-tab=\"zero\"]",null],"accept":["[data-tab=\"accept\"]",null]};
+      var cfg=M[v]; if(!cfg)return;
+      var tab=document.querySelector(cfg[0]); if(tab)tab.click();
+      if(q&&cfg[1]){
+        setTimeout(function(){
+          var inp=document.getElementById(cfg[1]);
+          if(inp){ inp.value=q; inp.dispatchEvent(new Event('input',{bubbles:true})); }
+        },120);
+      }
+    }catch(e){}
+  });
+})();
+</script>
+</body></html>
+

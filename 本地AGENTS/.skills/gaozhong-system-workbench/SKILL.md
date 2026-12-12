@@ -11,10 +11,10 @@ description: 用于高中系统工程与学业工作台（守中致通）的任�
 
 1. `E:\高中系统工程\本地AGENTS\AGENTS.md`
 2. `E:\高中系统工程\本地AGENTS\决策台账.md`
-3. `E:\高中系统工程\产出物\台\学业工作台\应用\docs\目录总账-v1.0.md`
-4. `E:\高中系统工程\产出物\台\学业工作台\应用\docs\六项原则执行清单-v1.0.md`
-5. `E:\高中系统工程\产出物\台\学业工作台\应用\docs\风格契约-v1.0.md`
-6. `E:\高中系统工程\产出物\台\学业工作台\应用\contracts\module-contract.v1.json`
+3. `E:\高中系统工程\学业工作台\应用\docs\目录总账.md`
+4. `E:\高中系统工程\学业工作台\应用\docs\六项原则执行清单.md`
+5. `E:\高中系统工程\学业工作台\应用\docs\风格契约.md`
+6. `E:\高中系统工程\学业工作台\应用\contracts\module-contract.json`
 
 ## 唯一源
 
@@ -43,12 +43,12 @@ description: 用于高中系统工程与学业工作台（守中致通）的任�
 
 ## 工作流
 
-1. 在 `module-contract.v1.json` 找到目标模块的 `source / style / data / acceptance`。
+1. 在 `module-contract.json` 找到目标模块的 `source / style / data / acceptance`。
 2. 只改对应源；跨模块共享值先改契约或 `theme.css`。
 3. 停掉占用 `网页版` 的服务，再构建：
 
 ```powershell
-cd E:\高中系统工程\产出物\台\学业工作台\应用
+cd E:\高中系统工程\学业工作台\应用
 .\scripts\build-config.ps1
 .\scripts\build-web.ps1
 python .\scripts\check-engineering-contract.py

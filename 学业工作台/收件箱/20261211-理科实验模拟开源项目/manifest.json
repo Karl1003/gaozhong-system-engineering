@@ -1,0 +1,12 @@
+{
+  "title": "理科实验模拟开源项目清单",
+  "created": "2026-12-11",
+  "target": "knowledge",
+  "source": "GitHub API 实测 + 多来源检索；面向高中理化生实验模拟与二次开发",
+  "summary": "三层结构：直接可用的中文项目（Livebook、PhET）、可二次开发的项目（sciencelab3d、physics-lab、Maroon、react-chemlab）、分学科专业工具（circuitjs1、ray-optics、Avogadro、3Dmol.js、Cell Collective）。含许可风险表、8GB 机器可跑性判断、第一周动手顺序。",
+  "verified": "所有 ★数、许可、最近推送时间均为 2026-12-11 GitHub API 实测；tongjiang-lab 与 molecular-workbench 实测 404",
+  "files": [
+    "理科实验模拟开源项目清单.md"
+  ],
+  "status": "可接入知识库"
+}

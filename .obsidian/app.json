@@ -1,0 +1,24 @@
+{
+  "attachmentFolderPath": "总档案/附件",
+  "newFileLocation": "folder",
+  "newFileFolderPath": "学业工作台/收件箱",
+  "newLinkFormat": "shortest",
+  "useMarkdownLinks": false,
+  "alwaysUpdateLinks": true,
+  "showUnsupportedFiles": true,
+  "defaultViewMode": "source",
+  "livePreview": true,
+  "promptDelete": true,
+  "trashOption": "local",
+  "showLineNumber": true,
+  "readableLineLength": true,
+  "strictLineBreaks": false,
+  "userIgnoreFilters": [
+    "学业工作台/料/",
+    "学业工作台/网页版/",
+    "学业工作台/发布/",
+    "本地工程总集/",
+    "node_modules/",
+    ".trash/"
+  ]
+}

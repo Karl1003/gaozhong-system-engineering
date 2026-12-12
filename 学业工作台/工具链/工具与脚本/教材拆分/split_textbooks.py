@@ -271,6 +271,9 @@ def chapter_key(title: str) -> str:
         return m.group(1).upper()
     if re.match(r"^APPENDICES", title, re.I):
         return "APPENDIX"
+    m = re.match(r"^(附录\s*(?:[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+|[IVX]{1,4}|[0-9]{1,2}|[一二三四五六七八九十]{1,3}))", title)
+    if m:
+        return m.group(1).replace(" ", "")
     if re.match(r"^附录", title):
         return "APPENDIX"
     return title
@@ -544,7 +547,15 @@ def extract_book(book: dict) -> dict:
                     base_key = base_m.group(1).upper() if base_m.group(1).startswith("UNIT") else base_m.group(1)
                     if base_key in toc_chapter_map:
                         title = f"{base_m.group(1)} {toc_chapter_map[base_key]}"
-                if is_appendix or is_preface or is_workbook:
+                if is_appendix:
+                    title = clean_heading(s)
+                    for nxt in pages[i][j + 1: j + 3]:
+                        nxt = clean_heading(nxt)
+                        if not nxt or len(nxt) > 24 or re.search(r"[0-9。；，、]", nxt) or is_heading_noise(nxt):
+                            continue
+                        title = f"{title} {nxt}"
+                        break
+                elif is_preface or is_workbook:
                     title = clean_heading(s)
                 if re.search(r"第[一二三四五六七八九十百零〇0-9]+章\s*(总则|附则|说明)$", title):
                     continue

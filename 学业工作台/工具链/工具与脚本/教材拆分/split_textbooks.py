@@ -44,6 +44,8 @@ try:
 except Exception:
     pagemd = None
 
+import columns as COLS
+
 from pypdf import PdfReader
 
 logging.getLogger("pypdf").setLevel(logging.ERROR)
@@ -399,17 +401,10 @@ def looks_like_section(s: str, chapter: str = "", subject: str = "", toc_titles:
     return False
 
 
-def line_type(s: str) -> str | None:
-    if APPENDIX_RE.match(s):
-        return "appendix"
-    if EXERCISE_RE.match(s):
-        return "exercise"
-    if SUMMARY_RE.match(s):
-        return "summary"
-    if INQUIRY_RE.match(s):
-        return "inquiry"
-    if RESOURCE_RE.match(s):
-        return "resource"
+def line_type(s: str, subject: str = "") -> str | None:
+    typ, word = COLS.classify_prefix(subject, s)
+    if typ != "knowledge":
+        return typ
     return None
 
 
@@ -639,7 +634,7 @@ def display_line(s: str) -> str:
     return s
 
 
-def classify_page(lines: list[str], chapter: str, repeated: set[str]) -> list[tuple[str, list[str]]]:
+def classify_page(lines: list[str], chapter: str, repeated: set[str], subject: str = "") -> list[tuple[str, list[str]]]:
     default_type = "appendix" if re.search(r"附录|APPENDICES", chapter, re.I) else (
         "exercise" if re.search(r"WORKBOOK", chapter, re.I) else "knowledge"
     )
@@ -655,7 +650,7 @@ def classify_page(lines: list[str], chapter: str, repeated: set[str]) -> list[tu
 
     for s in lines:
         s = display_line(s)
-        t = line_type(s)
+        t = line_type(s, subject)
         if t and t != cur_type:
             flush()
             cur_type = t
@@ -716,6 +711,39 @@ def write_guwen_index(book_dir: Path) -> None:
     (book_dir / "00-背诵篇目索引.md").write_text("\n".join(lines), encoding="utf-8")
 
 
+def write_column_index(book_dir: Path, subject: str, hits: dict[str, tuple[str, str, str, int, str]]) -> None:
+    order = {t: i for i, t in enumerate(COLS.TYPES)}
+    rows = sorted(
+        hits.items(),
+        key=lambda kv: (order.get(kv[1][0], 99), -len(kv[0])),
+    )
+    lines = [
+        "# 栏目定位",
+        "",
+        f"> 依据 `columns.py` 的{subject}词表，逐页扫正文首个命中行；同一栏目只记首次出现。",
+        "",
+        "| 六类 | 栏目 | 首次出现 | 章节 | PDF p | 位置 |",
+        "| --- | --- | --- | --- | ---: | --- |",
+    ]
+    for word, (typ, chapter, section, page, rel) in rows:
+        where = f"[{chapter} / {section}](<{rel}>)"
+        lines.append(f"| {COLS.TYPES[typ]} | {word} | {chapter} / {section} | {section} | {page} | {where} |")
+    if not rows:
+        lines.append("| — | 未命中 | — | — | — | — |")
+    lines += [
+        "",
+        "## 词表全集",
+        "",
+        "| 栏目 | 六类 | 本书是否命中 |",
+        "| --- | --- | --- |",
+    ]
+    for word, typ in COLS.words_of(subject):
+        mark = "命中" if word in hits else ""
+        lines.append(f"| {word} | {COLS.TYPES[typ]} | {mark} |")
+    lines.append("")
+    (book_dir / "00-栏目索引.md").write_text("\n".join(lines), encoding="utf-8")
+
+
 def write_book(data: dict, stats: list[dict], low_pages: list[dict]) -> None:
     book = data["book"]
     subject = book["subject"]
@@ -755,6 +783,7 @@ def write_book(data: dict, stats: list[dict], low_pages: list[dict]) -> None:
 
     chapter_counters: dict[str, int] = defaultdict(int)
     section_counters: dict[tuple[str, str], int] = defaultdict(int)
+    column_hits: dict[str, tuple[str, str, str, int, str]] = {}
     for sec in data["sections"]:
         chapter = safe_name(sec["chapter"], 60)
         section = safe_name(sec["section"], 60)
@@ -770,7 +799,12 @@ def write_book(data: dict, stats: list[dict], low_pages: list[dict]) -> None:
 
         blocks: dict[str, list[str]] = defaultdict(list)
         for p in range(sec["start"], sec["end"] + 1):
-            for t, lines in classify_page(data["pages"][p], sec["chapter"], data["repeated"]):
+            for line in data["pages"][p]:
+                typ, word = COLS.classify_prefix(subject, display_line(line))
+                if word and word not in column_hits:
+                    rel = f"{chap_dir.name}/{sec_dir.name}/00-章节索引.md"
+                    column_hits[word] = (typ, sec["chapter"], sec["section"], p + 1, rel)
+            for t, lines in classify_page(data["pages"][p], sec["chapter"], data["repeated"], subject):
                 blocks[t].append(f"<!-- page_src: {p + 1} -->")
                 blocks[t].append(f"## PDF p{p + 1}")
                 blocks[t].extend(lines)
@@ -869,6 +903,10 @@ def write_book(data: dict, stats: list[dict], low_pages: list[dict]) -> None:
         })
 
     toc_lines.append("")
+    write_column_index(book_dir, subject, column_hits)
+    head_at = toc_lines.index("| 章 | 节 | 起始页 | 结束页 | 文件 |")
+    toc_lines.insert(head_at, "- 栏目定位：[00-栏目索引](<00-栏目索引.md>)")
+    toc_lines.insert(head_at + 1, "")
     (book_dir / "00-目录.md").write_text("\n".join(toc_lines), encoding="utf-8")
 
     # 低文本页
@@ -1065,3 +1103,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

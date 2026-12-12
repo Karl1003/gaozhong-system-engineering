@@ -86,8 +86,9 @@ def toc_pages(doc) -> list[int]:
             if not lines:
                 break
             numbered = sum(1 for line in lines if re.search(r"[^\d\s].*[0-9]{1,3}$", line))
+            digits_only = sum(1 for line in lines if re.fullmatch(r"[0-9]{1,4}", line))
             cjk = sum(1 for c in t if "一" <= c <= "龥")
-            if cjk < 100 or numbered / len(lines) < 0.2:
+            if cjk < 100 or (numbered + digits_only) / len(lines) < 0.2:
                 break
             picks.append(extra)
     return picks
@@ -146,7 +147,15 @@ def entries_from_lines(lines: list[str]) -> list[tuple[str, str, str]]:
             continue
         if squash(line) in BLOCK_CTX:
             ctx = squash(line)
-            items.append((line, "", ctx))
+            nxt = ""
+            for j in range(i + 1, min(i + 4, len(lines))):
+                cand = DOTS.sub("", norm(lines[j])).strip()
+                if not cand:
+                    continue
+                if PAGE_ONLY.match(cand):
+                    nxt = cand
+                break
+            items.append((line, nxt, ctx))
             continue
         if line[0] in "（(—" and items:
             t, p, c = items[-1]

@@ -120,6 +120,19 @@ def classify(subject: str, title: str) -> tuple[str, str]:
     return "knowledge", ""
 
 
+def classify_prefix(subject: str, line: str) -> tuple[str, str]:
+    t = line.strip().replace(" ", "").replace("　", "")
+    for word, typ in COLUMNS.get(subject, []):
+        w = word.replace(" ", "")
+        if w and w != "索引" and t.startswith(w):
+            return typ, word
+    return "knowledge", ""
+
+
+def words_of(subject: str) -> list[tuple[str, str]]:
+    return list(COLUMNS.get(subject, []))
+
+
 def as_regex(subject: str) -> str:
     words = [w for w, _ in COLUMNS.get(subject, [])]
     words.sort(key=len, reverse=True)

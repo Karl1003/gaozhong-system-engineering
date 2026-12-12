@@ -276,6 +276,10 @@ def clean_heading(s: str) -> str:
     # 英语重复标题
     if s.count("Listening and Speaking") > 1:
         s = "Listening and Speaking"
+    # 标题尾部短语重复（附录III 化学式$K$sp 化学式$K$sp）
+    m = re.search(r"(.{4,20}?)\s+\1$", s)
+    if m:
+        s = (s[: m.start()] + m.group(1)).strip()
     return s.strip()
 
 
@@ -294,6 +298,18 @@ def chapter_key(title: str) -> str:
     if re.match(r"^附录", title):
         return "APPENDIX"
     return title
+
+
+def same_chapter(a: str, b: str) -> bool:
+    """页眉里再次出现的章标题只算重复表头，不另开一章。"""
+    if not a or not b:
+        return False
+    if chapter_key(a) == chapter_key(b):
+        return True
+    x, y = a.strip(), b.strip()
+    if len(x) >= 3 and len(y) >= 3 and (y.endswith(x) or x.endswith(y)):
+        return True
+    return False
 
 
 def section_base(title: str) -> str:
@@ -576,7 +592,7 @@ def extract_book(book: dict) -> dict:
                     title = clean_heading(s)
                 if re.search(r"第[一二三四五六七八九十百零〇0-9]+章\s*(总则|附则|说明)$", title):
                     continue
-                if title != cur_chapter:
+                if title != cur_chapter and not same_chapter(title, cur_chapter):
                     cur_chapter = title
                     cur_section = "整章"
                     events.append({"page": i, "level": "chapter", "title": title})

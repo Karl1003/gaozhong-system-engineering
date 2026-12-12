@@ -58,6 +58,12 @@ if (Test-Path -LiteralPath (Join-Path $app 'assets\audio')) {
     Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $webRoot 'assets\audio') -Force
   }
 }
+if (Test-Path -LiteralPath (Join-Path $app 'assets\lab-icons')) {
+  New-Item -ItemType Directory -Path (Join-Path $webRoot 'assets\lab-icons') -Force | Out-Null
+  Get-ChildItem -LiteralPath (Join-Path $app 'assets\lab-icons') -File | ForEach-Object {
+    Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $webRoot 'assets\lab-icons') -Force
+  }
+}
 New-Item -ItemType Directory -Path (Join-Path $webRoot 'config') -Force | Out-Null
 New-Item -ItemType Directory -Path (Join-Path $webRoot 'runtime') -Force | Out-Null
 New-Item -ItemType Directory -Path (Join-Path $webRoot 'zones') -Force | Out-Null

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "E:\高中系统工程\学业工作台\工具链\工具与脚本\教材拆分\audit_markdown.py", line 115, in <module>
+    writer = csv.DictWriter(f, fieldnames=list(records[0].keys()))
+                                               ~~~~~~~^^^
+IndexError: list index out of range

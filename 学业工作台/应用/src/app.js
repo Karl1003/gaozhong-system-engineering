@@ -944,9 +944,13 @@ const GEAR_NAME = {
 function labsOf(code){ return ((window.WB_LABS || {}).labs || []).filter(x => x.s === code); }
 function labById(id){ return ((window.WB_LABS || {}).labs || []).find(x => x.id === id); }
 function tplsOf(code){ return ((window.WB_TEMPLATES || {}).list || []).filter(x => x.s === code); }
-function gearRow(keys){
+function gearRow(keys, gIcons){
   const icons = window.WB_LAB_ICONS || {};
-  return (keys || []).map(k => `<span class="gear"><i>${icons[k] || ''}</i>${esc(GEAR_NAME[k] || k)}</span>`).join('');
+  const ids = gIcons || [];
+  return (keys || []).map((k, i) => {
+    const ic = ids[i] ? `<img class="gear-img" src="assets/lab-icons/${esc(ids[i])}.svg" alt="" loading="lazy">` : (icons[k] || '');
+    return `<span class="gear"><i>${ic}</i>${esc(GEAR_NAME[k] || k)}</span>`;
+  }).join('');
 }
 function labCardsHtml(code){
   const list = labsOf(code);
@@ -955,7 +959,7 @@ function labCardsHtml(code){
       <div class="top"><span class="pill blue">${esc(l.id)}</span></div>
       <h3>${esc(l.title)}</h3>
       <div class="footnote">${esc(l.ch)}</div>
-      <div class="lab-gear">${gearRow(l.gear)}</div>
+      <div class="lab-gear">${gearRow(l.gear, l.gearIcons)}</div>
       <div class="meta"><span>看步骤与易错 →</span></div>
     </button>`).join('')}</div>`;
 }
@@ -1071,7 +1075,7 @@ function viewLab(){
     </div>
     <div class="card lab-gear-card">
       <div class="section-title"><h2>器材</h2><p>${arr(l.gear).length} 件 · 图标按器材特征画，认形状不认品牌</p></div>
-      <div class="lab-gear-big">${arr(l.gear).map(k => `<span class="gear-big"><i>${icons[k] || ''}</i><b>${esc(GEAR_NAME[k] || k)}</b></span>`).join('')}</div>
+      <div class="lab-gear-big">${arr(l.gear).map((k, i) => `<span class="gear-big"><i>${(l.gearIcons || [])[i] ? `<img class="gear-img" src="assets/lab-icons/${esc((l.gearIcons || [])[i])}.svg" alt="">` : (icons[k] || '')}</i><b>${esc(GEAR_NAME[k] || k)}</b></span>`).join('')}</div>
     </div>
     <div class="grid g2">
       <div class="card"><div class="section-title"><h2>步骤</h2><p>照做即可</p></div>

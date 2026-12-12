@@ -178,3 +178,6 @@ html.wb-arrow-on,html.wb-arrow-on *{cursor:none!important}
 .bibei-voice{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 .bibei-voice select{font:inherit;font-size:13px;padding:4px 8px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);color:var(--tx)}
 .bibei-card .bc-state .btn{margin-left:6px}
+/* ---------- 14. 实验器材 SVG（2026-12-12） ---------- */
+.gear-img{width:28px;height:28px;display:block;filter:none}
+.gear-big .gear-img{width:44px;height:44px}

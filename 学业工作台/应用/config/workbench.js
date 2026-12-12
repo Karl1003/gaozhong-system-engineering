@@ -1,6 +1,6 @@
 /* 守中致通 · 学业工作台 · 自动生成，勿手改
    源：config/workbench.json + VERSION
-   生成：2026-12-12 13:30:30
+   生成：2026-12-12 17:18:57
 */
 window.WORKBENCH =
 {
@@ -10,7 +10,7 @@ window.WORKBENCH =
     "displayName": "守中致通",
     "nameEn": "Centered Flow",
     "shortName": "守中致通",
-    "version": "3.16.0-M5D20",
+    "version": "3.16.1-M5D21",
     "stage": "three-in-one-m5d17",
     "updated": "2026-12-09",
     "description": "守中致通（学业工作台）：一个总装面 + 三位能力域：解行相应（总台 + 六科；语文按册立文言文篇目卡，英语按文章类型，其他科按课本目录与知识板块）、巧传成范（17 工具 + 悬浮窗）、法依程式（建设区）；按逻辑链组织，不是第四位业务。",
@@ -92,17 +92,17 @@ window.WORKBENCH =
       "name": "工具箱",
       "displayName": "巧传成范",
       "nameEn": "Craft into Form",
-      "legacyName": "墨矩器集（工具箱）",
+      "legacyName": "巧传成范（工具箱）",
       "role": "怎么做",
       "color": "var(--tool)",
       "colorSoft": "var(--tool-soft)",
       "version": "V1.9.2",
       "form": "本地工具链 + 静态副本",
-      "entry": "../工具链/墨矩器集/site/index.html",
-      "path": "../工具链/墨矩器集/site/index.html",
+      "entry": "../工具链/巧传成范/site/index.html",
+      "path": "../工具链/巧传成范/site/index.html",
       "desktopEntry": "",
       "desktopEntryType": "",
-      "description": "程序性操作：输入、处理、输出、可导出。源在 工具链/墨矩器集，外壳在工作台内页，内核同源嵌入。",
+      "description": "程序性操作：输入、处理、输出、可导出。源在 工具链/巧传成范，外壳在工作台内页，内核同源嵌入。",
       "openLabel": "打开巧传成范",
       "stats": [
         {

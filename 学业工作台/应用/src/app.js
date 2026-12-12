@@ -6,7 +6,7 @@ if (brandVer) brandVer.textContent = APP_DISPLAY_VERSION;
 const URLS = {
   knowledge: '../源/知识库/index.html',
   build: '../源/建设区/建设区.html',
-  toolbox: '../工具链/墨矩器集/site/index.html'
+  toolbox: '../工具链/巧传成范/site/index.html'
 };
 const TASK_KEY = 'xy-v2-tasks-v1';
 const METHOD_KEY = 'xy-method-usage-v1';
@@ -597,7 +597,7 @@ const SUBVIEW_HOME = { vocab:'YY', grammar:'YY', guwen:'YW', writing:'YW', exper
 function routeInternal(url){
   const u = String(url || '');
   if (/建设区\/建设区\.html/.test(u)) { if (state.view !== 'build') navigate('build'); return true; }
-  if (/墨矩器集\/site\/index\.html/.test(u)) { if (state.view !== 'toolbox') navigate('toolbox'); return true; }
+  if (/巧传成范\/site\/index\.html/.test(u)) { if (state.view !== 'toolbox') navigate('toolbox'); return true; }
   if (/知识库\/index\.html/.test(u)) { if (state.view !== 'knowledge') navigate('knowledge'); return true; }
   const m = u.match(/子台\/([^\/]+?)\.html/);
   if (m) {
@@ -2317,7 +2317,7 @@ function handleAction(el){
   if (action === 'sv-more') { svMore(el.dataset.group || ''); return; }
   if (action === 'close-tool-embed') { state.toolInline = null; render(); return; }
   if (action === 'copy-toolbox') {
-    const p = '../工具链/墨矩器集/site/index.html';
+    const p = '../工具链/巧传成范/site/index.html';
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(p).then(()=>toast('巧传成范路径已复制')).catch(()=>toast(p));
     } else toast(p);

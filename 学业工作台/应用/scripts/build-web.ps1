@@ -1,4 +1,4 @@
-
+﻿
 
 param([switch]$WithHandoff)
 $ErrorActionPreference = 'Stop'
@@ -193,7 +193,7 @@ foreach ($mainFile in $mainRuntimeFiles) {
   $t = $t.Replace("'../建设区/建设区.html'", "'zones/build/index.html'")
   $t = $t.Replace("'../源/建设区/建设区.html'", "'zones/build/index.html'")
   $t = $t.Replace("'../工具箱/index.html'", "'zones/toolbox/index.html'")
-  $t = $t.Replace("'../工具链/墨矩器集/site/index.html'", "'zones/toolbox/index.html'")
+  $t = $t.Replace("'../工具链/巧传成范/site/index.html'", "'zones/toolbox/index.html'")
   $t = $t.Replace('"../子台数据/', '"zones/子台数据/')
   $t = $t.Replace("'../子台数据/", "'zones/子台数据/")
   $t = $t.Replace('"../子台/', '"zones/子台/')
@@ -322,7 +322,7 @@ $publicReadme = @'
 这是学业工作台的静态网页版。入口是 `index.html`，一个总装面 + 三位能力域：
 
 - 解行相应（产品：学业知识库）：学什么
-- 巧传成范（产品：墨矩器集 / 工具箱）：怎么做
+- 巧传成范（产品：巧传成范 / 工具箱）：怎么做
 - 法依程式（产品：建设区 / AI 主题全景）：怎么建
 
 本包不包含账号、密码、域名、证书、托管配置或本机启动脚本。

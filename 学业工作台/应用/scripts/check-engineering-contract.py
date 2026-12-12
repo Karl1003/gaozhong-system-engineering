@@ -57,8 +57,8 @@ def main() -> int:
         ROOT / "源" / "建设区" / "建设区.html",
         ROOT / "子台" / "模型台.html",
         ROOT / "子台数据" / "model.json",
-        ROOT / "工具链" / "墨矩器集" / "site" / "index.html",
-        ROOT / "工具链" / "墨矩器集" / "server" / "server.js",
+        ROOT / "工具链" / "巧传成范" / "site" / "index.html",
+        ROOT / "工具链" / "巧传成范" / "server" / "server.js",
     ]
     for p in required:
         ok(p.exists(), f"关键文件存在：{p.relative_to(ROOT)}")
@@ -142,7 +142,7 @@ def main() -> int:
                 missing.append(f"{m['id']}.{key}={raw}")
     ok(not missing, "模块契约 source/data 均存在", "; ".join(missing[:5]))
 
-    residue = list((ROOT / "工具链" / "墨矩器集" / "server" / "data").rglob("moju-test.md")) if (ROOT / "工具链" / "墨矩器集" / "server" / "data").exists() else []
+    residue = list((ROOT / "工具链" / "巧传成范" / "server" / "data").rglob("moju-test.md")) if (ROOT / "工具链" / "巧传成范" / "server" / "data").exists() else []
     ok(not residue, "转换测试残留已清", str(residue[:2]))
     ok(not (ROOT / ".git").exists(), "空 .git 已移除")
 

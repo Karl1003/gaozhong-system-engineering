@@ -1,4 +1,4 @@
-# 学业工作台 · 启动器（2026-12-12 加固版）
+﻿# 学业工作台 · 启动器（2026-12-12 加固版）
 # 做四件事：查网页版在不在 → 起静态服务（8772 被占就换 8773-8780）→ 等页面真能读 → 用 Edge 应用窗口打开，失败退回默认浏览器。
 # 任何一步失败都写日志并弹窗，不再静默退出。
 param([switch]$Check)
@@ -8,7 +8,7 @@ $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $web = Join-Path $root '网页版'
 $logDir = Join-Path $root '入口'
 $log = Join-Path $logDir '启动日志.txt'
-$toolbox = Join-Path $root '工具链\墨矩器集'
+$toolbox = Join-Path $root '工具链\巧传成范'
 $profile = Join-Path $logDir '.app-profile'
 
 if (-not (Test-Path $logDir)) { New-Item -ItemType Directory -Path $logDir -Force | Out-Null }

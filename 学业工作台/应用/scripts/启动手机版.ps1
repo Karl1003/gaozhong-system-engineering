@@ -1,4 +1,4 @@
-
+﻿
 $ErrorActionPreference = 'Stop'
 $node = Get-Command node -ErrorAction SilentlyContinue
 if (-not $node) { throw '未找到 node；请先安装 Node.js 22 或加入 PATH。' }

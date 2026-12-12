@@ -1,4 +1,4 @@
-
+﻿
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -6,7 +6,7 @@ $desktop = [Environment]::GetFolderPath('Desktop')
 if (-not $desktop -or -not (Test-Path -LiteralPath $desktop)) { throw '找不到当前用户桌面目录' }
 
 $knowledge = [System.IO.Path]::GetFullPath((Join-Path (Split-Path -Parent $root) '源\知识库\index.html'))
-$toolboxLauncher = [System.IO.Path]::GetFullPath((Join-Path (Split-Path -Parent $root) '工具链\墨矩器集\启动巧传成范.cmd'))
+$toolboxLauncher = [System.IO.Path]::GetFullPath((Join-Path (Split-Path -Parent $root) '工具链\巧传成范\启动巧传成范.cmd'))
 $build = [System.IO.Path]::GetFullPath((Join-Path (Split-Path -Parent $root) '源\建设区\建设区.html'))
 
 $items = @(
@@ -29,7 +29,7 @@ $items = @(
     WorkDir = Split-Path -Parent $toolboxLauncher
     Icon = (Join-Path $root 'assets\product-toolbox.ico')
     Desc = '巧传成范 · 工具箱 Craft into Form · 本机工具链'
-    Legacy = @('百工.lnk', '工具箱.lnk', '墨矩器集.lnk', '墨经器集.lnk', '墨矩工坊.lnk')
+    Legacy = @('百工.lnk', '工具箱.lnk', '墨经器集.lnk', '墨矩工坊.lnk')
     ProductPattern = 'utility-toolbox|MoJuKitSet|墨矩|工具链'
   },
   @{

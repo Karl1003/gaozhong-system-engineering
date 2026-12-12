@@ -1,0 +1,141 @@
+/* 巧传成范 · 基础视觉层
+ * 只统一三件事：圆角层级、控件高度、标签字号。
+ * 页面主题色、布局和业务面板样式仍由各自的模块样式负责。
+ */
+:root {
+  --radius-card: 18px;
+  --radius-panel: 12px;
+  --radius-control: 9px;
+  --radius-chip: 8px;
+  --radius-pill: 8px;
+}
+
+.card {
+  border-radius: var(--radius-card);
+}
+
+.tabs {
+  border-radius: var(--radius-panel);
+}
+
+.tab {
+  border-radius: var(--radius-control);
+}
+
+.tab svg { opacity: 1; }
+
+.formula-card,
+.pomo-sound-bar {
+  border-radius: var(--radius-panel);
+}
+
+.pomo-sound-bar select {
+  border-radius: var(--radius-control);
+}
+
+.btn,
+.btn.sm,
+.btn.btn-sm {
+  border-radius: var(--radius-control);
+}
+
+.chip {
+  border-radius: var(--radius-chip);
+}
+
+.pill {
+  border-radius: var(--radius-pill);
+  padding: 4px 9px;
+  font-size: 0.625rem;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+select,
+textarea,
+textarea.code {
+  border-radius: var(--radius-control);
+}
+
+.check,
+.todo-item .check,
+.swap-btn {
+  border-radius: var(--radius-chip);
+}
+
+.pwd-output {
+  border-radius: var(--radius-panel);
+}
+
+.formula-box {
+  border-radius: 14px;
+}
+
+.calc-display {
+  border-radius: 14px;
+}
+
+.key {
+  border-radius: 10px;
+}
+
+.todo-item,
+.ledger-item {
+  border-radius: 10px;
+}
+
+.stat,
+.sum-item,
+.notice {
+  border-radius: var(--radius-panel);
+}
+
+.seg,
+.seg-btn {
+  border-radius: var(--radius-chip);
+}
+
+.goal-planner,
+.goal-stage,
+.goal-conditions,
+.pomo-newmode,
+.ai-principle,
+.logic-tool,
+.logic-lane,
+.guide-intro,
+.guide-section,
+.guide-item {
+  border-radius: var(--radius-panel);
+}
+
+.logic-node {
+  border-radius: var(--radius-control);
+}
+
+.toast {
+  border-radius: var(--radius-panel);
+}
+
+kbd {
+  border-radius: 6px;
+}
+
+.fold.is-open .fold-mark {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+@media (max-width: 640px) {
+  .card {
+    border-radius: 16px;
+  }
+}
+
+/* 19 个模块的标签列数：桌面两行十列，中屏三行六列 */
+@media (min-width: 1180px) {
+  .tabs { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+}
+
+@media (min-width: 721px) and (max-width: 1179px) {
+  .tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}

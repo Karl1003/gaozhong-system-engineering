@@ -1,5 +1,5 @@
-$root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$toolbox = Join-Path $root "工具链\墨矩器集"
+﻿$root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$toolbox = Join-Path $root "工具链\巧传成范"
 $web = Join-Path $root "网页版"
 
 Start-Process -FilePath "node" -ArgumentList "server\server.js" -WorkingDirectory $toolbox -WindowStyle Hidden

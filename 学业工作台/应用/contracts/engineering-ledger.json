@@ -57,7 +57,7 @@
       "status": "active",
       "kind": "source",
       "purpose": "巧传成范工具箱源、服务与格式转换引擎。",
-      "authority": "工具链/墨矩器集/site/index.html；server/server.js；tools/doc-convert/",
+      "authority": "工具链/巧传成范/site/index.html；server/server.js；tools/doc-convert/",
       "editable": "是",
       "build": "复制 site 进 网页版/zones/toolbox/",
       "notes": "独立站只作次要出口；工作台内用 ?embed=1 内嵌。",
@@ -212,7 +212,7 @@
       "reason": "空目录，不是有效 git 仓库。"
     },
     {
-      "name": "工具链/墨矩器集/server/data/convert/c_mxfmfprl019e5239",
+      "name": "工具链/巧传成范/server/data/convert/c_mxfmfprl019e5239",
       "disposition": "已删除",
       "reason": "格式转换验收的 moju-test 输入/输出残留。"
     }

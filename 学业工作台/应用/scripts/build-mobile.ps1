@@ -1,4 +1,4 @@
-# 从生产入口生成同目录手机版单文件；相对路径与生产入口一致。
+﻿# 从生产入口生成同目录手机版单文件；相对路径与生产入口一致。
 # 用法：pwsh -File .\scripts\build-mobile.ps1
 $ErrorActionPreference = 'Stop'
 $app = Split-Path -Parent $PSScriptRoot

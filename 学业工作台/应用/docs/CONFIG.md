@@ -100,7 +100,7 @@ config/workbench.json ─ check.ps1 ─► runtime/health.json        │
 | 写法 | 示例 | 解析 |
 |---|---|---|
 | 相对路径 | `../源/知识库/index.html` | 相对 `应用\index.html` |
-| 绝对路径 | `E:/高中系统工程/产出物/台/学业工作台/工具链/墨矩器集/site/index.html` | 转成 `file:///E:/...` |
+| 绝对路径 | `E:/高中系统工程/产出物/台/学业工作台/工具链/巧传成范/site/index.html` | 转成 `file:///E:/...` |
 | file URL | `file:///E:/.../AI主题全景.html` | 原样使用 |
 
 建议：三位源都放在工作台目录内，用相对路径；网页版由 `build-web.ps1` 统一改写为 `zones/<id>/index.html`，不要手改网页版入口。

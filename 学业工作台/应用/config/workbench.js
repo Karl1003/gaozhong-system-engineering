@@ -1,6 +1,6 @@
 /* 守中致通 · 学业工作台 · 自动生成，勿手改
    源：config/workbench.json + VERSION
-   生成：2026-12-12 11:20:16
+   生成：2026-12-12 12:38:57
 */
 window.WORKBENCH =
 {

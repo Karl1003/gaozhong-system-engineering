@@ -181,6 +181,34 @@ def find_gutter(page):
     return (best[0] + best[1]) / 2
 
 
+def guess_gutter(page):
+    width = page.rect.width
+    if width <= 0:
+        return None
+    mid = width / 2
+    lines = []
+    for b in page.get_text('dict')['blocks']:
+        if b['type'] != 0:
+            continue
+        for line in b['lines']:
+            x0, y0, x1, y1 = line['bbox']
+            if 0.12 * width < x1 - x0 < 0.55 * width:
+                lines.append((x0, y0, x1, y1))
+    if len(lines) < 16:
+        return None
+    left = [l for l in lines if l[2] <= mid + 6]
+    right = [l for l in lines if l[0] >= mid - 6]
+    if len(left) < 8 or len(right) < 8:
+        return None
+    if (len(left) + len(right)) / len(lines) < 0.55:
+        return None
+    ly = (min(l[1] for l in left), max(l[3] for l in left))
+    ry = (min(l[1] for l in right), max(l[3] for l in right))
+    if ry[0] > ly[1] - 20 or ly[0] > ry[1] - 20:
+        return None
+    return mid
+
+
 def assign_col(bbox, gutter):
     x0, x1 = bbox[0], bbox[2]
     if x0 < gutter - 1 and x1 > gutter + 1:
@@ -190,6 +218,8 @@ def assign_col(bbox, gutter):
 
 def collect(page):
     gutter = find_gutter(page)
+    if gutter is None:
+        gutter = guess_gutter(page)
     width = page.rect.width
     spans, rules = [], []
     chars = []

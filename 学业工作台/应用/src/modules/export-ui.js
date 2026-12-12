@@ -12,15 +12,50 @@
   function sec(base) { var p = norm(base).split(' / '); return p.length > 1 ? p[p.length - 1] : ''; }
   function book(base) { return norm(base).split(' / ')[0]; }
 
+  function boardList() {
+    var b = D().boards;
+    if (Array.isArray(b)) return b;
+    return (b && b.boards) || [];
+  }
+
+  function boardsOf(subject) {
+    var seen = {}, out = [];
+    boardList().forEach(function (b) {
+      if (!subject || b.subject === subject) {
+        if (!seen[b.id]) { seen[b.id] = 1; out.push(b); }
+      }
+    });
+    return out;
+  }
+
+  var loading = {};
+  function loadBoard(bid) {
+    var store = window.__CARD_CONTENT__;
+    if (store && store[bid]) return Promise.resolve(store[bid]);
+    if (loading[bid]) return loading[bid];
+    loading[bid] = new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = 'data/card-content/' + bid + '.js';
+      s.onload = function () {
+        var m = (window.__CARD_CONTENT__ || {})[bid] || [];
+        res(m);
+      };
+      s.onerror = function () { rej(new Error('卡片正文加载失败：' + bid)); };
+      (document.head || document.body).appendChild(s);
+    });
+    return loading[bid];
+  }
+
   function toCard(c) {
     return {
-      name: c.disp_name || c.c || c.name,
-      ex: c.ex,
+      name: c.title || c.disp_name || c.name || '',
+      ex: c.definition || c.ex || '',
+      pos: c.position || '',
+      kind: c.kind || '',
       term: c.term,
-      gaokao: (c.gsrc && (c.gsrc.gaokao || c.gsrc.trap)) || '',
-      traps: c.gsrc && c.gsrc.traps ? c.gsrc.traps.join('；') : '',
-      base: norm(c.base),
-      tag: sec(c.base)
+      gaokao: c.exam || (c.gsrc && c.gsrc.gaokao) || '',
+      base: norm(c.textbook || c.base),
+      tag: sec(c.textbook || c.base)
     };
   }
 
@@ -31,26 +66,17 @@
 
   function subjects() {
     var set = {};
-    (D().cards || []).forEach(function (c) { if (c.s) set[c.s] = 1; });
+    (D().cards || []).forEach(function (c) { if (c.subject) set[c.subject] = 1; });
     return Object.keys(set);
-  }
-
-  function boardsOf(subject) {
-    var seen = {}, out = [];
-    (D().boards || []).forEach(function (b) {
-      if (!subject || b.subject === subject) {
-        if (!seen[b.id]) { seen[b.id] = 1; out.push(b); }
-      }
-    });
-    return out;
   }
 
   function labsOf(subject) {
     var all = (window.WB_LABS && window.WB_LABS.labs) || [];
-    var map = { '物理': 'WL', '化学': 'HX', '生物': 'SW', '数学': 'SX' };
-    var code = map[subject] || subject;
+    var code = subjectCode(subject);
     return all.filter(function (l) { return !subject || l.s === code; });
   }
+
+  function subjectCode(s) { return { '物理': 'WL', '化学': 'HX', '生物': 'SW', '数学': 'SX', '语文': 'YW', '英语': 'YY' }[s] || ''; }
 
   function download(name, html) {
     var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
@@ -63,47 +89,65 @@
   }
 
   function buildModel(opt) {
-    var cards = [], labs = [], quiz = [];
+    var slim = D().cards || [];
     var subject = opt.subject;
     var scope = opt.scope;
-    var all = D().cards || [];
+    var qs = (D().quiz && D().quiz.questions) || [];
 
+    function fullCards(list) {
+      var bids = [];
+      list.forEach(function (c) { if (c.bid && bids.indexOf(c.bid) < 0) bids.push(c.bid); });
+      return Promise.all(bids.map(loadBoard)).then(function (groups) {
+        var map = {};
+        groups.forEach(function (g) { (g || []).forEach(function (c) { map[c.id] = c; }); });
+        return list.map(function (c) { return map[c.id] || c; });
+      }).then(function (merged) { return merged.map(toCard); });
+    }
+
+    var picked, labs = [], quiz = [];
     if (scope === 'subject') {
-      cards = all.filter(function (c) { return c.s === subject; }).map(toCard);
+      picked = slim.filter(function (c) { return c.subject === subject; });
       labs = labsOf(subject).slice(0, 12);
     } else if (scope === 'board') {
-      cards = all.filter(function (c) { return c.bid === opt.board; }).map(toCard);
+      picked = slim.filter(function (c) { return c.bid === opt.board; });
       labs = labsOf(subject).slice(0, 6);
     } else if (scope === 'card') {
       var key = String(opt.card || '').trim();
-      cards = all.filter(function (c) { return c.id === key || c.disp === key; }).map(toCard);
+      picked = slim.filter(function (c) { return c.id === key || c.title === key; });
     } else if (scope === 'labs') {
+      picked = [];
       labs = labsOf(subject);
     } else if (scope === 'quiz') {
-      var qs = (D().quiz && D().quiz.questions) || [];
+      picked = [];
+      var code = subjectCode(subject);
       quiz = qs.filter(function (q) {
         if (!subject) return true;
-        var byBoard = opt.board && (q.src || '').indexOf(opt.board) >= 0;
-        return byBoard || (q.no || '').indexOf(subjectCode(subject)) >= 0;
+        var hit = code && String(q.no || '').indexOf('-' + code + '-') >= 0;
+        return hit || q.subject === subject;
       }).slice(0, 60);
     }
 
-    var title = opt.title || [subject, scope === 'board' && opt.boardTitle, scope === 'card' && (cards[0] && cards[0].name), scope === 'labs' && '实验卡', scope === 'quiz' && '练习', scope === 'subject' && '全部卡片'].filter(Boolean).join('·');
-    var subs = [];
-    if (cards.length) {
-      var b = {}; cards.forEach(function (c) { if (c.base) b[book(c.base)] = 1; });
-      subs.push(Object.keys(b)[0] || '');
-    }
-    return {
-      title: title || '板块包',
-      subtitle: subs.filter(Boolean).join(' · '),
-      unit: scope === 'card' ? '单卡' : scope === 'labs' ? '实验卡' : scope === 'quiz' ? '练习' : scope === 'subject' ? '整科' : '板块',
-      date: today(),
-      cards: cards, labs: labs, quiz: quiz
-    };
+    return fullCards(picked).then(function (cards) {
+      var title = opt.title || [subject,
+        scope === 'board' && opt.boardTitle,
+        scope === 'card' && (cards[0] && cards[0].name),
+        scope === 'labs' && '实验卡',
+        scope === 'quiz' && '练习',
+        scope === 'subject' && '全部卡片'].filter(Boolean).join('·');
+      var subs = [];
+      if (cards.length) {
+        var b = {}; cards.forEach(function (c) { if (c.base) b[book(c.base)] = 1; });
+        subs.push(Object.keys(b)[0] || '');
+      }
+      return {
+        title: title || '模块包',
+        subtitle: subs.filter(Boolean).join(' · '),
+        unit: scope === 'card' ? '单卡' : scope === 'labs' ? '实验卡' : scope === 'quiz' ? '练习' : scope === 'subject' ? '整科' : '板块',
+        date: today(),
+        cards: cards, labs: labs, quiz: quiz
+      };
+    });
   }
-
-  function subjectCode(s) { return { '物理': 'WL', '化学': 'HX', '生物': 'SW', '数学': 'SX', '语文': 'YW', '英语': 'YY' }[s] || ''; }
 
   function panel() {
     var el = document.getElementById('wb-export-panel');
@@ -139,19 +183,23 @@
     });
     el.querySelector('.xp-x').addEventListener('click', function () { el.classList.remove('on'); });
     el.querySelector('.xp-go').addEventListener('click', function () {
+      var btn = el.querySelector('.xp-go');
       var scope = $('xp-scope').value;
       var board = $('xp-board').value;
       var boardTitle = $('xp-board').selectedOptions[0] ? $('xp-board').selectedOptions[0].textContent.split('（')[0] : '';
-      var model = buildModel({
-        subject: $('xp-subject').value, scope: scope, board: board,
-        boardTitle: boardTitle, card: $('xp-card').value
-      });
-      if (!model.cards.length && !model.labs.length && !model.quiz.length) {
-        alert('这一取法没有匹配到内容，换个板块或卡号。');
-        return;
-      }
-      var name = model.title.replace(/[\\/:*?"<>|\s]+/g, '') + '-' + model.date.replace(/-/g, '');
-      download(name, pack().build(model));
+      btn.disabled = true;
+      btn.textContent = '正在打包…';
+      buildModel({ subject: $('xp-subject').value, scope: scope, board: board, boardTitle: boardTitle, card: $('xp-card').value })
+        .then(function (model) {
+          if (!model.cards.length && !model.labs.length && !model.quiz.length) {
+            alert('这一取法没有匹配到内容，换个板块或卡号。');
+            return;
+          }
+          var name = model.title.replace(/[\\/:*?"<>|\s]+/g, '') + '-' + model.date.replace(/-/g, '');
+          download(name, pack().build(model));
+        })
+        .catch(function (e) { alert(e && e.message ? e.message : '打包失败'); })
+        .then(function () { btn.disabled = false; btn.textContent = '生成并下载'; });
     });
   }
 

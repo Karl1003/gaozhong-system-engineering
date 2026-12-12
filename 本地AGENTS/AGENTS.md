@@ -183,3 +183,35 @@ cd E:\高中系统工程\学业工作台\应用
 - 过程证据只留在 `规划\`、`盘点\`、`交接\`、`全景图\`、`工作台账\`，不参与构建；不要把它们当现行入口。
 - `本地AGENTS\.skills\` 是项目技能源，不参与构建，不按“过程件”清理。
 - 不再新增 `03-归档`、`legacy`、`backup`、`*_过程` 这类目录。
+
+## 仓库与库（GitHub + Obsidian）
+
+**一个根，两个工具**：`E:\高中系统工程` 同时是 git 工作区与 Obsidian 库，不建第二份副本、不做双写。git 管版本与回滚，Obsidian 管阅读与写笔记，两者互不替代。
+
+**GitHub**
+
+- 仓库 `Karl1003/gaozhong-system-engineering`，私有，分支 `main`，远端 https。
+- 提交时机：一轮改动做完 + 两道闸门 0 FAIL + 构建通过，一次提交只说一件事。
+- 提交信息：`M5Dxx：动词短语`，正文写闸门数字（如 `PASS 62 / FAIL 0`）。
+- 推送：`git -c http.version=HTTP/1.1 push origin main`，国内网络易被重置，带 3–4 次重试；报 `index.lock` 是别的 git 进程瞬时占用，等几秒再来，不要删锁。
+- 入库只放源、法、账、文档与脚本；`料/`、`网页版/`、`发布/`、`本地工程总集/`、`.app-profile`、`入口/启动日志.txt`、`.obsidian/workspace*.json` 一律不入库——它们可再生，入库只会让仓库变胖、冲突变多。
+- 永不入库：密钥与令牌、账号信息、本机绝对路径。`check-paths` 就是这道闸门，FAIL 必须清零，白名单要写 `why`。
+- 交付件（模块包、导出 HTML、截图）不入库；要留证就进 `E:\高中系统工程-归档`。
+- 回滚用 git，不用 Obsidian 的文件恢复插件，也不靠手动改 `.bak`。
+
+**Obsidian**
+
+- 库根就是项目根，不另建 Vault；主库 `D:\Workspace\Vaults\主库` 只留一张入口便签指向本库。
+- 附件统一落 `总档案\附件`；新笔记默认落 `学业工作台\收件箱`。
+- 索引排除 `料/`、`网页版/`、`发布/`、`本地工程总集/`、`node_modules`，否则搜索被生成物淹没。
+- 笔记内链用 `[[双链]]`，跨目录引用写相对路径；笔记文件名不带版本号（见「版本与废料」）。
+- 库配置（`app.json`、`appearance.json`、`core-plugins.json`、`hotkeys.json`）入库，`workspace*.json` 不入库。
+- 顶层目录改名、移动一律不做：会打断几十处双链与仓库引用，需要时另立一次迁移。
+
+**收尾三条**
+
+```powershell
+git status --short          # 应当只剩你本轮该提交的文件
+git log --oneline -1        # 与 origin/main 对得上
+git rev-parse HEAD; git rev-parse origin/main   # 两个哈希相同才算推完
+```

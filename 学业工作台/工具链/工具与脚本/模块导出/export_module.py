@@ -86,8 +86,10 @@ def to_card(c):
     return {
         "name": c.get("disp_name") or c.get("c"),
         "ex": (c.get("ex") or "").strip(),
+        "pos": (c.get("position") or "").strip(),
+        "kind": c.get("kind") or "",
         "term": c.get("term"),
-        "gaokao": g.get("gaokao", ""),
+        "gaokao": g.get("gaokao", "") or (c.get("exam") or "").strip(),
         "traps": "；".join(g.get("traps") or []) if g.get("traps") else "",
         "base": norm(c.get("base", "")),
         "tag": sec_of(c.get("base", "")),

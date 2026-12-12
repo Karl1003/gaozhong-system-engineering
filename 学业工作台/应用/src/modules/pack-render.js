@@ -39,7 +39,8 @@
 
   function cardBlock(c, i) {
     var rows = [];
-    if (c.ex) rows.push('<div class="blk"><b>教材原文</b><p>' + esc(c.ex) + '</p></div>');
+    if (c.ex) rows.push('<div class="blk"><b>' + (c.kind && c.kind !== 'OK' ? '释义' : '教材原文') + '</b><p>' + esc(c.ex) + '</p></div>');
+    if (c.pos) rows.push('<div class="blk"><b>在体系里的位置</b><p>' + esc(c.pos) + '</p></div>');
     if (c.term && (c.term.en || c.term.abbr)) {
       rows.push('<div class="blk"><b>术语</b><p>' + esc(c.term.en || '') +
         (c.term.abbr ? ' · ' + esc(c.term.abbr) : '') +

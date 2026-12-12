@@ -551,7 +551,7 @@ def extract_book(book: dict) -> dict:
                     title = clean_heading(s)
                     for nxt in pages[i][j + 1: j + 3]:
                         nxt = clean_heading(nxt)
-                        if not nxt or len(nxt) > 24 or re.search(r"[0-9。；，、]", nxt) or is_heading_noise(nxt):
+                        if not nxt or len(nxt) < 4 or len(nxt) > 24 or re.search(r"[0-9。；，、]", nxt) or is_heading_noise(nxt):
                             continue
                         title = f"{title} {nxt}"
                         break
@@ -722,25 +722,64 @@ def write_guwen_index(book_dir: Path) -> None:
     (book_dir / "00-背诵篇目索引.md").write_text("\n".join(lines), encoding="utf-8")
 
 
-def write_column_index(book_dir: Path, subject: str, hits: dict[str, tuple[str, str, str, int, str]]) -> None:
+def load_toc_index() -> dict[tuple[str, str, str], tuple[str, str]]:
+    path = QA / "目录对齐.csv"
+    out: dict[tuple[str, str, str], tuple[str, str]] = {}
+    if not path.exists():
+        return out
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            word = (row.get("栏目") or "").strip()
+            if not word:
+                continue
+            key = (row.get("学科", ""), row.get("教材", ""), word)
+            out.setdefault(key, (row.get("目录页码", ""), row.get("目录标题", "")))
+    return out
+
+
+def write_column_index(
+    book_dir: Path,
+    subject: str,
+    hits: dict[str, tuple[str, str, str, int, str]],
+    book_stem: str = "",
+    toc_index: dict[tuple[str, str, str], tuple[str, str]] | None = None,
+) -> None:
+    toc_index = toc_index or {}
     order = {t: i for i, t in enumerate(COLS.TYPES)}
-    rows = sorted(
-        hits.items(),
-        key=lambda kv: (order.get(kv[1][0], 99), -len(kv[0])),
-    )
+    words: dict[str, str] = {}
+    for word, typ in COLS.words_of(subject):
+        words.setdefault(word, typ)
+    for word, (typ, *_rest) in hits.items():
+        words.setdefault(word, typ)
+    toc_seen: dict[str, tuple[str, str]] = {}
+    for word in words:
+        got = toc_index.get((subject, book_stem, word))
+        if got:
+            toc_seen[word] = got
+    rows = []
+    for word, typ in words.items():
+        if word in hits or word in toc_seen:
+            rows.append((word, typ))
+    rows.sort(key=lambda kv: (order.get(kv[1], 99), -len(kv[0])))
     lines = [
         "# 栏目定位",
         "",
-        f"> 依据 `columns.py` 的{subject}词表，逐页扫正文首个命中行；同一栏目只记首次出现。",
+        f"> 依据 `columns.py` 的{subject}词表。目录页来自 `99-校验/目录对齐.csv`；正文位置为逐页扫描首个命中行。",
         "",
-        "| 六类 | 栏目 | 首次出现 | 章节 | PDF p | 位置 |",
-        "| --- | --- | --- | --- | ---: | --- |",
+        "| 六类 | 栏目 | 目录页 | 正文首次出现 | PDF p | 位置 |",
+        "| --- | --- | ---: | --- | ---: | --- |",
     ]
-    for word, (typ, chapter, section, page, rel) in rows:
-        where = f"[{chapter} / {section}](<{rel}>)"
-        lines.append(f"| {COLS.TYPES[typ]} | {word} | {chapter} / {section} | {section} | {page} | {where} |")
+    for word, typ in rows:
+        hit = hits.get(word)
+        toc_page = toc_seen.get(word, ("", ""))[0]
+        if hit:
+            _t, chapter, section, page, rel = hit
+            where = f"[{chapter} / {section}](<{rel}>)"
+            lines.append(f"| {COLS.TYPES[typ]} | {word} | {toc_page} | {chapter} / {section} | {page} | {where} |")
+        else:
+            lines.append(f"| {COLS.TYPES[typ]} | {word} | {toc_page} | 正文标题为图形，未命中文字 | | — |")
     if not rows:
-        lines.append("| — | 未命中 | — | — | — | — |")
+        lines.append("| — | 未命中 | | — | — | — |")
     lines += [
         "",
         "## 词表全集",
@@ -749,15 +788,16 @@ def write_column_index(book_dir: Path, subject: str, hits: dict[str, tuple[str, 
         "| --- | --- | --- |",
     ]
     for word, typ in COLS.words_of(subject):
-        mark = "命中" if word in hits else ""
+        mark = "命中" if (word in hits or word in toc_seen) else ""
         lines.append(f"| {word} | {COLS.TYPES[typ]} | {mark} |")
     lines.append("")
     (book_dir / "00-栏目索引.md").write_text("\n".join(lines), encoding="utf-8")
 
 
-def write_book(data: dict, stats: list[dict], low_pages: list[dict]) -> None:
+def write_book(data: dict, stats: list[dict], low_pages: list[dict], toc_index: dict | None = None) -> None:
     book = data["book"]
     subject = book["subject"]
+    toc_index = toc_index or {}
     book_name = safe_name(book["book"], 80)
     book_dir = CANON / subject / book_name
     book_dir.mkdir(parents=True, exist_ok=True)
@@ -810,9 +850,15 @@ def write_book(data: dict, stats: list[dict], low_pages: list[dict]) -> None:
 
         blocks: dict[str, list[str]] = defaultdict(list)
         for p in range(sec["start"], sec["end"] + 1):
+            page_words = set()
             for line in data["pages"][p]:
                 typ, word = COLS.classify_prefix(subject, display_line(line))
-                if word and word not in column_hits:
+                if word:
+                    page_words.add(word)
+            explain_page = len(page_words) >= 4
+            for line in data["pages"][p]:
+                typ, word = COLS.classify_prefix(subject, display_line(line))
+                if word and not explain_page and word not in column_hits:
                     rel = f"{chap_dir.name}/{sec_dir.name}/00-章节索引.md"
                     column_hits[word] = (typ, sec["chapter"], sec["section"], p + 1, rel)
             for t, lines in classify_page(data["pages"][p], sec["chapter"], data["repeated"], subject):
@@ -914,7 +960,7 @@ def write_book(data: dict, stats: list[dict], low_pages: list[dict]) -> None:
         })
 
     toc_lines.append("")
-    write_column_index(book_dir, subject, column_hits)
+    write_column_index(book_dir, subject, column_hits, book["book"], toc_index)
     head_at = toc_lines.index("| 章 | 节 | 起始页 | 结束页 | 文件 |")
     toc_lines.insert(head_at, "- 栏目定位：[00-栏目索引](<00-栏目索引.md>)")
     toc_lines.insert(head_at + 1, "")
@@ -991,6 +1037,8 @@ def build_index(stats: list[dict], books: list[dict], low_pages: list[dict]) -> 
         "## 目录结构",
         "",
         "- `01-按教材/<学科>/<书>/<章>/<节>/`：canonical 原文",
+        "  - `00-目录.md`：本章节索引，顶部有「栏目定位」「背诵篇目」（语文）入口",
+        "  - `00-栏目索引.md`：本书栏目 → 目录页 / 正文首次出现 / 链接，按 `columns.py` 词表登记",
         "  - `01-知识正文.md`：概念、定义、原理、正文叙述",
         "  - `02-例题与习题.md`：例题、练习、习题、复习题、单元任务",
         "  - `03-探究实践.md`：实验、演示、探究、实践、课题研究、模型与调查活动",
@@ -1017,6 +1065,8 @@ def build_index(stats: list[dict], books: list[dict], low_pages: list[dict]) -> 
         "## 口径",
         "",
         "- 章节边界来自 PDF 文本层标题行；没有书签目录，所以不是出版社目录的精确复制。",
+        "- 六类切分与 `00-栏目索引.md` 只查 `columns.py` 一张栏目词表；没有的书才走默认知识正文。",
+        "- 附录按「附录Ⅰ…Ⅵ」逐条独立成章（化学 6 个），不再合并成一个「附录」。",
         "- 数学、物理、化学、生物走坐标级版面重建：分式、根号、上下标转成 LaTeX，插图内的零散标注按图区剔除；图本身不在 Markdown 内，看图回原 PDF。",
         "- 语文 v1 以“单元”为板块，不强行拆课文；避免把诗句/正文误判成课文标题。",
         "- 英语以“单元 + 单元内板块 + WORKBOOK + APPENDICES”为板块。",
@@ -1093,19 +1143,25 @@ def main() -> None:
     if not books:
         raise SystemExit("没有找到教材")
 
+    toc_csv = QA / "目录对齐.csv"
+    toc_text = toc_csv.read_text(encoding="utf-8-sig") if toc_csv.exists() else ""
+    TOC_INDEX = load_toc_index()
+
     # 只清理本脚本自己的输出，不碰源 PDF
     for d in (CANON, TYPE_DIR, BOARD_DIR, QA):
         if d.exists():
             shutil.rmtree(d)
     for d in (OUT, CANON, TYPE_DIR, BOARD_DIR, QA):
         d.mkdir(parents=True, exist_ok=True)
+    if toc_text:
+        toc_csv.write_text(toc_text, encoding="utf-8-sig")
 
     stats: list[dict] = []
     low_pages: list[dict] = []
     for i, book in enumerate(books, start=1):
         print(f"[{i}/{len(books)}] {book['subject']} / {book['book']}")
         data = extract_book(book)
-        write_book(data, stats, low_pages)
+        write_book(data, stats, low_pages, TOC_INDEX)
 
     build_index(stats, books, low_pages)
     print(f"完成：{len(books)} 本，{len(stats)} 个章节片段，{len(low_pages)} 个低文本页")
@@ -1114,4 +1170,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 

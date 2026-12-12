@@ -15,6 +15,8 @@ const labsFile = path.join(APP, 'data', 'labs.js');
 if (fs.existsSync(labsFile)) vm.runInContext(fs.readFileSync(labsFile, 'utf8'), sandbox);
 const ccDir = path.join(APP, 'data', 'card-content');
 for (const f of fs.readdirSync(ccDir).filter((x) => x.endsWith('.js'))) vm.runInContext(fs.readFileSync(path.join(ccDir, f), 'utf8'), sandbox);
+const taxDir = path.join(APP, 'data', 'taxonomy');
+for (const f of fs.readdirSync(taxDir).filter((x) => x.endsWith('.js'))) vm.runInContext(fs.readFileSync(path.join(taxDir, f), 'utf8'), sandbox);
 vm.runInContext(fs.readFileSync(path.join(APP, 'src', 'modules', 'export-ui.js'), 'utf8'), sandbox);
 
 const ui = sandbox.window.WB.exportUi;
@@ -57,5 +59,27 @@ if (fails.length) {
   process.exit(1);
 }
 console.log(`合订 ${twoBoards.join('+')} 得到 ${merged.cards.length} 张`);
+
+const TAX = sandbox.window.__TAXONOMY__ || {};
+let bookCount = 0;
+let chapCount = 0;
+for (const code of Object.keys(TAX)) {
+  const books = (TAX[code].textbook && TAX[code].textbook.books) || [];
+  const subject = books[0] && books[0].subject;
+  const sv = subjects.find((s) => ({ WL: '物理', HX: '化学', SW: '生物', SX: '数学', YW: '语文', YY: '英语' }[code] === s)) || subject;
+  for (const b of books) {
+    if (!b.count) continue;
+    const m = await ui.buildModel({ subject: sv, scope: 'book', book: b.id });
+    if (!m.cards.length) fails.push(`按册 ${b.title} 0 卡`);
+    else bookCount++;
+    const ch = (b.chapters || []).find((c) => c.count > 0);
+    if (ch) {
+      const mc = await ui.buildModel({ subject: sv, scope: 'book', book: b.id, chapter: ch.id });
+      if (!mc.cards.length) fails.push(`按章 ${b.title}/${ch.title} 0 卡`);
+      else chapCount++;
+    }
+  }
+}
+console.log(`按册可导 ${bookCount} 本 / 按章可导 ${chapCount} 章`);
 console.log(`PASS 学科 ${subjects.length} 个 / 板块 ${boards.length} 个 / 单卡 / 练习题`); 
 

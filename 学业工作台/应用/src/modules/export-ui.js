@@ -78,6 +78,41 @@
 
   function subjectCode(s) { return { '物理': 'WL', '化学': 'HX', '生物': 'SW', '数学': 'SX', '语文': 'YW', '英语': 'YY' }[s] || ''; }
 
+  var taxLoading = {};
+  function loadTaxonomy(subject) {
+    var code = subjectCode(subject);
+    if (!code) return Promise.resolve(null);
+    var store = window.__TAXONOMY__;
+    if (store && store[code]) return Promise.resolve(store[code]);
+    if (taxLoading[code]) return taxLoading[code];
+    taxLoading[code] = new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = 'data/taxonomy/' + code + '.js';
+      s.onload = function () { res((window.__TAXONOMY__ || {})[code] || null); };
+      s.onerror = function () { rej(new Error('教材目录加载失败：' + code)); };
+      (document.head || document.body).appendChild(s);
+    });
+    return taxLoading[code];
+  }
+
+  function booksOf(subject) {
+    var store = window.__TAXONOMY__ || {};
+    var tx = store[subjectCode(subject)];
+    var books = (tx && tx.textbook && tx.textbook.books) || [];
+    return books;
+  }
+
+  function bookCards(book, chapterId) {
+    var ids = [];
+    (book.chapters || []).forEach(function (ch) {
+      if (chapterId && ch.id !== chapterId) return;
+      (ch.sections || []).forEach(function (sec) {
+        (sec.cards || []).forEach(function (id) { if (ids.indexOf(id) < 0) ids.push(id); });
+      });
+    });
+    return ids;
+  }
+
   function download(name, html) {
     var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     var a = document.createElement('a');
@@ -86,6 +121,29 @@
     document.body.appendChild(a);
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  function assemble(cards, labs, quiz, subject, suffix, scope) {
+    var title = [subject, suffix].filter(Boolean).join('·');
+    var subs = [];
+    if (cards.length) {
+      var b = {}; cards.forEach(function (c) { if (c.base) b[book(c.base)] = 1; });
+      subs.push(Object.keys(b)[0] || '');
+    }
+    var unit = '板块';
+    if (scope === 'card') unit = '单卡';
+    else if (scope === 'labs') unit = '实验卡';
+    else if (scope === 'quiz') unit = '练习';
+    else if (scope === 'subject') unit = '整科';
+    else if (scope === 'merge') unit = '合订';
+    else if (scope === 'book') unit = '按册';
+    return {
+      title: title || '模块包',
+      subtitle: subs.filter(Boolean).join(' · '),
+      unit: unit,
+      date: today(),
+      cards: cards, labs: labs, quiz: quiz
+    };
   }
 
   function buildModel(opt) {
@@ -104,23 +162,44 @@
       }).then(function (merged) { return merged.map(toCard); });
     }
 
-    var picked, labs = [], quiz = [];
+    if (scope === 'book') {
+      return loadTaxonomy(subject).then(function (tx) {
+        var books = (tx && tx.textbook && tx.textbook.books) || [];
+        var book = books.filter(function (b) { return b.id === opt.book; })[0];
+        if (!book) throw new Error('没有这本教材：' + (opt.book || ''));
+        var chap = (book.chapters || []).filter(function (c) { return c.id === opt.chapter; })[0];
+        var ids = bookCards(book, opt.chapter || '');
+        var set = {};
+        ids.forEach(function (id) { set[id] = 1; });
+        var list = slim.filter(function (c) { return set[c.id]; });
+        return fullCards(list).then(function (cards) {
+          return assemble(cards, labsOf(subject).slice(0, 6), [], subject, book.title + (chap ? ' · ' + chap.title : ''), 'book');
+        });
+      });
+    }
+
+    var picked, labs = [], quiz = [], suffix = '';
     if (scope === 'subject') {
       picked = slim.filter(function (c) { return c.subject === subject; });
       labs = labsOf(subject).slice(0, 12);
+      suffix = '全部卡片';
     } else if (scope === 'board') {
       picked = slim.filter(function (c) { return c.bid === opt.board; });
       labs = labsOf(subject).slice(0, 6);
+      suffix = opt.boardTitle || '';
     } else if (scope === 'merge') {
       var ids = opt.boards || [];
       picked = slim.filter(function (c) { return ids.indexOf(c.bid) >= 0; });
       labs = labsOf(subject).slice(0, 6);
+      suffix = ids.length + ' 个板块合订';
     } else if (scope === 'card') {
       var key = String(opt.card || '').trim();
       picked = slim.filter(function (c) { return c.id === key || c.title === key; });
+      suffix = (picked[0] && pushedTitle(picked[0])) || '';
     } else if (scope === 'labs') {
       picked = [];
       labs = labsOf(subject);
+      suffix = '实验卡';
     } else if (scope === 'quiz') {
       picked = [];
       var code = subjectCode(subject);
@@ -129,30 +208,16 @@
         var hit = code && String(q.no || '').indexOf('-' + code + '-') >= 0;
         return hit || q.subject === subject;
       }).slice(0, 60);
+      suffix = '练习';
     }
 
     return fullCards(picked).then(function (cards) {
-      var title = opt.title || [subject,
-        scope === 'board' && opt.boardTitle,
-        scope === 'merge' && (opt.boards || []).length + ' 个板块合订',
-        scope === 'card' && (cards[0] && cards[0].name),
-        scope === 'labs' && '实验卡',
-        scope === 'quiz' && '练习',
-        scope === 'subject' && '全部卡片'].filter(Boolean).join('·');
-      var subs = [];
-      if (cards.length) {
-        var b = {}; cards.forEach(function (c) { if (c.base) b[book(c.base)] = 1; });
-        subs.push(Object.keys(b)[0] || '');
-      }
-      return {
-        title: title || '模块包',
-        subtitle: subs.filter(Boolean).join(' · '),
-        unit: scope === 'card' ? '单卡' : scope === 'labs' ? '实验卡' : scope === 'quiz' ? '练习' : scope === 'subject' ? '整科' : scope === 'merge' ? '合订' : '板块',
-        date: today(),
-        cards: cards, labs: labs, quiz: quiz
-      };
+      if (opt.title) return assemble(cards, labs, quiz, '', opt.title, scope);
+      return assemble(cards, labs, quiz, subject, scope === 'card' && cards[0] ? cards[0].name : suffix, scope);
     });
   }
+
+  function pushedTitle(c) { return c.title || c.name || ''; }
 
   function panel() {
     var el = document.getElementById('wb-export-panel');
@@ -165,10 +230,12 @@
       '<div class="xp-head">取一件带走 <button class="xp-x" title="关闭">×</button></div>' +
       '<label>学科<select id="xp-subject">' + subs.map(function (s) { return '<option>' + s + '</option>'; }).join('') + '</select></label>' +
       '<label>取法<select id="xp-scope">' +
-      '<option value="board">整个板块</option><option value="merge">多个板块合订</option><option value="card">单独一张卡</option>' +
+      '<option value="board">整个板块</option><option value="merge">多个板块合订</option><option value="book">按教材册 / 章</option><option value="card">单独一张卡</option>' +
       '<option value="labs">实验卡</option><option value="quiz">练习题</option><option value="subject">整科全部卡</option>' +
       '</select></label>' +
       '<label id="xp-board-row">板块<select id="xp-board"></select></label>' +
+      '<label id="xp-book-row" class="off">教材册<select id="xp-book"></select></label>' +
+      '<label id="xp-chap-row" class="off">章<select id="xp-chap"><option value="">全部章</option></select></label>' +
       '<div id="xp-merge-row" class="off"><span class="xp-lab">勾选要合订的板块</span><div class="xp-picks"></div></div>' +
       '<label id="xp-card-row" class="off">卡号<input id="xp-card" placeholder="HX-GN-022 或 HX-YJ-001"></label>' +
       '<button class="xp-go">生成并下载</button>' +
@@ -183,13 +250,34 @@
         return '<label class="xp-pick"><input type="checkbox" value="' + b.id + '"><span>' + b.title + '</span><i>' + b.count + '</i></label>';
       }).join('');
     }
+    function fillBooks() {
+      loadTaxonomy($('xp-subject').value).then(function (tx) {
+        var books = (tx && tx.textbook && tx.textbook.books) || [];
+        $('xp-book').innerHTML = books.map(function (b) {
+          return '<option value="' + b.id + '">' + b.title + '（' + (b.count || 0) + ' 张）</option>';
+        }).join('');
+        fillChaps();
+      }).catch(function () { $('xp-book').innerHTML = ''; });
+    }
+    function fillChaps() {
+      var books = booksOf($('xp-subject').value);
+      var book = books.filter(function (b) { return b.id === $('xp-book').value; })[0];
+      var chaps = (book && book.chapters) || [];
+      $('xp-chap').innerHTML = '<option value="">全部章</option>' + chaps.map(function (c) {
+        return '<option value="' + c.id + '">' + c.title + '（' + (c.count || 0) + ' 张）</option>';
+      }).join('');
+    }
     fillBoards();
-    $('xp-subject').addEventListener('change', fillBoards);
+    $('xp-subject').addEventListener('change', function () { fillBoards(); fillBooks(); });
+    $('xp-book').addEventListener('change', fillChaps);
     $('xp-scope').addEventListener('change', function () {
       var v = this.value;
       $('xp-board-row').classList.toggle('off', v !== 'board' && v !== 'quiz');
       $('xp-card-row').classList.toggle('off', v !== 'card');
       $('xp-merge-row').classList.toggle('off', v !== 'merge');
+      $('xp-book-row').classList.toggle('off', v !== 'book');
+      $('xp-chap-row').classList.toggle('off', v !== 'book');
+      if (v === 'book') fillBooks();
     });
     el.querySelector('.xp-x').addEventListener('click', function () { el.classList.remove('on'); });
     el.querySelector('.xp-go').addEventListener('click', function () {
@@ -200,7 +288,7 @@
       var picks = [].map.call(el.querySelectorAll('.xp-picks input:checked'), function (x) { return x.value; });
       btn.disabled = true;
       btn.textContent = '正在打包…';
-      buildModel({ subject: $('xp-subject').value, scope: scope, board: board, boardTitle: boardTitle, card: $('xp-card').value, boards: picks })
+      buildModel({ subject: $('xp-subject').value, scope: scope, board: board, boardTitle: boardTitle, card: $('xp-card').value, boards: picks, book: $('xp-book').value, chapter: $('xp-chap').value })
         .then(function (model) {
           if (!model.cards.length && !model.labs.length && !model.quiz.length) {
             alert(scope === 'merge' ? '先勾选至少两个板块。' : '这一取法没有匹配到内容，换个板块或卡号。');

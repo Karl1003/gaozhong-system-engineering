@@ -194,6 +194,28 @@ def write_one(
     return 1
 
 
+LINK_LINE = "- 栏目定位：[00-栏目索引](<00-栏目索引.md>)"
+
+
+def sync_toc_link(bdir: Path) -> None:
+    toc = bdir / "00-目录.md"
+    if not toc.exists():
+        return
+    text = toc.read_text(encoding="utf-8")
+    lines = [l for l in text.split("\n") if not l.startswith("- 栏目定位：")]
+    has_index = (bdir / "00-栏目索引.md").exists()
+    if has_index:
+        try:
+            at = lines.index("| 章 | 节 | 起始页 | 结束页 | 文件 |")
+        except ValueError:
+            at = None
+        if at is None:
+            lines += ["", LINK_LINE]
+        else:
+            lines[at:at] = [LINK_LINE, ""]
+    toc.write_text("\n".join(lines), encoding="utf-8")
+
+
 def main() -> None:
     toc = read_rows(QA / "目录对齐.csv")
     secs = build_sections(read_rows(QA / "拆分清单.csv"))
@@ -203,7 +225,10 @@ def main() -> None:
     n = 0
     for (subject, book), rows in by_book.items():
         n += write_one(subject, book, secs.get((subject, book), []), rows)
-    print(f"写出 {n} 本书的 00-栏目索引.md")
+    for bdir in CANON.glob("*/*"):
+        if bdir.is_dir():
+            sync_toc_link(bdir)
+    print(f"写出 {n} 本书的 00-栏目索引.md，已同步 00-目录.md 入口")
 
 
 if __name__ == "__main__":

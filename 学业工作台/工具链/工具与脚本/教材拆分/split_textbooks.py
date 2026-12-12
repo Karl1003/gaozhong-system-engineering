@@ -552,7 +552,7 @@ def extract_book(book: dict) -> dict:
                     title = clean_heading(s)
                     for nxt in pages[i][j + 1: j + 3]:
                         nxt = clean_heading(nxt)
-                        if not nxt or len(nxt) < 4 or len(nxt) > 24 or re.search(r"[0-9。；，、]", nxt) or is_heading_noise(nxt):
+                        if not nxt or len(nxt) < 4 or len(nxt) > 24 or re.search(r"[0-9。；，]", nxt) or is_heading_noise(nxt):
                             continue
                         title = f"{title} {nxt}"
                         break
@@ -640,6 +640,7 @@ def extract_book(book: dict) -> dict:
 
 
 def display_line(s: str) -> str:
+    s = s.replace("](", "] (")
     # 只修正式标题里的 PUA 小数点，避免改动正文公式
     if re.match(r"^\d+[\ue000-\uf8ff]\d+\s+", s):
         return clean_heading(s)
@@ -877,8 +878,6 @@ def write_book(data: dict, stats: list[dict], low_pages: list[dict]) -> None:
 
     toc_lines.append("")
     head_at = toc_lines.index("| 章 | 节 | 起始页 | 结束页 | 文件 |")
-    toc_lines.insert(head_at, "- 栏目定位：[00-栏目索引](<00-栏目索引.md>)")
-    toc_lines.insert(head_at + 1, "")
     (book_dir / "00-目录.md").write_text("\n".join(toc_lines), encoding="utf-8")
 
     # 低文本页

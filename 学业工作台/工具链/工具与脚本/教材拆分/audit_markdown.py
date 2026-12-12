@@ -105,12 +105,14 @@ for p in sorted(CANON.rglob("0[1-6]-*.md")):
     for line, n in line_counter.items():
         if n >= 3 and len(line) >= 8:
             repeated_lines.append((line, n))
-    # Markdown 结构检查
+    # Markdown 结构检查：先剔除数学环境，避免区间 [0,1) 与化学式 (aq) 误报
+    plain = re.sub(r"\$\$.*?\$\$", "", body, flags=re.S)
+    plain = re.sub(r"\$[^$\n]*\$", "", plain)
     if body.count("```") % 2 != 0:
         unbalanced.append((rel, "code fence"))
-    if body.count("[") != body.count("]"):
+    if plain.count("[") != plain.count("]"):
         unbalanced.append((rel, "bracket []"))
-    if body.count("(") != body.count(")"):
+    if plain.count("(") != plain.count(")"):
         unbalanced.append((rel, "parens ()"))
     table_lines = [x for x in lines if x.strip().startswith("|")]
     if table_lines and not any(re.match(r"^\|[\s:|-]+\|$", x.strip()) for x in table_lines):

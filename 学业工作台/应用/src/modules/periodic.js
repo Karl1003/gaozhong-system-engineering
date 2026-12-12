@@ -40,6 +40,21 @@
     const cells = elements.map(x => ctx.helpers.periodicCell(x)).join('');
     const focusCount = d.focusCount ?? elements.filter(x => x.focus).length;
     const total = elements.length || 118;
+
+    const focusEls = elements.filter(x => x.focus);
+    const tree = categories.filter(c => elements.some(x => x.cat === c.id && x.focus)).map(c => {
+      const group = focusEls.filter(x => x.cat === c.id);
+      const branch = group.map(x => {
+        const compounds = (x.compounds || []).map(y => `<span class="ct-mol">${e(y.formula)}<small>${e(y.name)}</small></span>`).join('');
+        const eqs = (x.equations || []).map(y => `<code class="ct-eq">${e(y)}</code>`).join('');
+        return `<details class="ct-el"><summary><b>${e(x.symbol)}</b> ${e(x.name)}<i>${(x.compounds || []).length} 物质 · ${(x.equations || []).length} 方程</i></summary>
+          <div class="ct-branch"><div class="ct-layer"><span class="ct-tag">物质</span>${compounds || '<em>不要求</em>'}</div>
+          <div class="ct-layer"><span class="ct-tag">方程式</span>${eqs || '<em>不要求</em>'}</div></div></details>`;
+      }).join('');
+      return `<details class="ct-cat"><summary><i class="ct-dot" style="--c:${c.color}"></i>${e(c.label)}<b>${group.length}</b></summary><div class="ct-els">${branch}</div></details>`;
+    }).join('');
+    const molCount = new Set(focusEls.flatMap(x => (x.compounds || []).map(y => y.formula))).size;
+    const eqCount = focusEls.reduce((n, x) => n + (x.equations || []).length, 0);
     return `<section class="page periodic-page">
     <div class="periodic-hero">
       <div class="periodic-hero-copy">
@@ -63,6 +78,14 @@
     </div>
     <div class="periodic-legend">${legend}</div>
     <div class="periodic-featured"><span>快速打开</span>${featured}</div>
+    <details class="chem-tree card" id="chemTree">
+      <summary>
+        <div><span class="kicker">CHEMISTRY · 知识树</span><h3>从周期表往上长</h3></div>
+        <div class="ct-ladder"><span>位置 ${total}</span><i>→</i><span>元素 ${focusCount}</span><i>→</i><span>物质 ${molCount}</span><i>→</i><span>方程式 ${eqCount}</span></div>
+      </summary>
+      <p class="footnote" style="margin:6px 0 10px">层次只有一条：元素在周期表里的位置决定结构，结构决定化合价，化合价决定它能组成哪些物质，物质之间才有方程式。点元素展开它的物质与方程；离子方程式与物质分类待内容线补料，未核对的不生成。</p>
+      <div class="ct-cats">${tree || '<p class="footnote">重点元素数据未载入。</p>'}</div>
+    </details>
     <div class="periodic-scroll">
       <div class="periodic-grid" id="periodicGrid">
         ${cells}

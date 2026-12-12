@@ -553,6 +553,7 @@ def extract_book(book: dict) -> dict:
     events: list[dict] = []
     cur_chapter = "前置"
     cur_section = "整章"
+    chapter_order: list[str] = ["前置"]
     for i in range(body_start, n):
         if page_toc_like(pages[i]):
             continue
@@ -593,8 +594,15 @@ def extract_book(book: dict) -> dict:
                 if re.search(r"第[一二三四五六七八九十百零〇0-9]+章\s*(总则|附则|说明)$", title):
                     continue
                 if title != cur_chapter and not same_chapter(title, cur_chapter):
+                    new_key = chapter_key(title)
+                    cur_key = chapter_key(cur_chapter)
+                    # 章末页/复习页残留上一章页眉：已经开过的章不再回头开
+                    if new_key in chapter_order and cur_key in chapter_order and chapter_order.index(new_key) < chapter_order.index(cur_key):
+                        continue
                     cur_chapter = title
                     cur_section = "整章"
+                    if new_key not in chapter_order:
+                        chapter_order.append(new_key)
                     events.append({"page": i, "level": "chapter", "title": title})
             elif SECTION_RE.match(s) and looks_like_section(s, cur_chapter, book["subject"], toc_titles) and not cur_is_appendix and not cur_is_workbook:
                 title = heading_title(pages[i], j, "section")

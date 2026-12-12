@@ -390,6 +390,17 @@ def write_coverage(rows: list[dict]) -> None:
         w.writerows(cov_rows)
 
 
+def refresh_column_index() -> None:
+    """目录一变，栏目索引必须跟着重算，否则索引用的是上一轮的页区间。"""
+    try:
+        import column_index
+    except Exception as exc:
+        print(f"[warn] column_index 未执行：{exc}")
+        return
+    column_index.main()
+
+
 if __name__ == "__main__":
     main()
+    refresh_column_index()
 

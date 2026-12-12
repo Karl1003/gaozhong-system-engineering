@@ -943,7 +943,12 @@ const GEAR_NAME = {
 };
 function labsOf(code){ return ((window.WB_LABS || {}).labs || []).filter(x => x.s === code); }
 function labById(id){ return ((window.WB_LABS || {}).labs || []).find(x => x.id === id); }
-function tplsOf(code){ return ((window.WB_TEMPLATES || {}).list || []).filter(x => x.s === code); }
+function tplExtra(t){
+  const ex = (window.WB_RECITE_EXTRA || {})[t.title];
+  if (!ex) return t;
+  return Object.assign({}, t, ex, { todo: '' });
+}
+function tplsOf(code){ return ((window.WB_TEMPLATES || {}).list || []).filter(x => x.s === code).map(tplExtra); }
 function gearRow(keys, gIcons){
   const icons = window.WB_LAB_ICONS || {};
   const ids = gIcons || [];

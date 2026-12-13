@@ -1,0 +1,46 @@
+{
+  "title": "开源复用与外包核实",
+  "created": "2026-12-13",
+  "target": "build",
+  "source": "主线·组织者（含两个只读核实子智能体）",
+  "summary": "核实本工程开源现状（public / MIT / 2026-12-13 推送）、可用开源件（17 + 16 个候选，结论只拿 KaTeX、mhchemParser、霞鹜文楷、MiniSearch 四个）、两条外包通道（百度搭子 DuMate 1.0.102 的 opencode CLI 与 GUI 投包；WorkBuddy 5.12.3 的 automations 定时任务），并给出 WorkBuddy 每日打卡的排班、字段与提示词。未安装任何外部依赖，未改产品代码。",
+  "target_note": "只含文档与提示词，不产生运行时资产；接入动作需主线派单。",
+  "files": [
+    {
+      "path": "报告.md",
+      "kind": "report",
+      "candidates_merged": 33
+    },
+    {
+      "path": "A-内容管线候选.md",
+      "kind": "evidence",
+      "candidates": 17
+    },
+    {
+      "path": "B-学习机制与编排候选.md",
+      "kind": "evidence",
+      "candidates": 16
+    },
+    {
+      "path": "WorkBuddy每日打卡-automation.md",
+      "kind": "prompt",
+      "config_fields": 6
+    }
+  ],
+  "related": [
+    "E:\\高中系统工程\\学业工作台\\工作台账\\WorkBuddy每日打卡.md"
+  ],
+  "verified": [
+    "github.com/Karl1003/gaozhong-workbench public=true license=MIT pushed_at=2026-12-13T02:58:19Z",
+    "DuMate 1.0.102 已安装并在运行；dumate-opencode.exe run 报 no such column: config",
+    "WorkBuddy 5.12.3 automations 表 4 条历史记录，字段含 rrule/cwds/model_id/permission_mode"
+  ],
+  "next": [
+    "修 DuMate CLI（备份 ~/.local/share/opencode 后重测）",
+    "GitHub 补 topics 与 v0.1.0 标签",
+    "KaTeX + mhchem 接入（主线派单）",
+    "SKILL.md frontmatter 校验闸门",
+    "题库 1030 / 970 口径对账"
+  ],
+  "status": "待主线验收"
+}

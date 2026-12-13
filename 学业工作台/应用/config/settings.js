@@ -25,6 +25,9 @@
   };
   var BASES = [
     { k: 'ainative', n: 'AI 原生', c: '#c96442', d: '骨架合一 · 换强调色' },
+    { k: 'claude', n: 'Claude', c: '#d97757', d: '陶土暖调' },
+    { k: 'deepseek', n: 'DeepSeek', c: '#4d6bfe', d: '深蓝锐利' },
+    { k: 'gpt', n: 'GPT', c: '#10a17d', d: '青绿冷静' },
     { k: 'coldlight', n: '冷光·合', c: '#48d6b0', d: '工程冷光' },
     { k: 'paper', n: '纸·合', c: '#1a1a1a', d: '阅读' },
     { k: 'soviet', n: '苏维埃波', c: '#b23a2b', d: '构成' },
@@ -33,6 +36,13 @@
     { k: 'kraft', n: '牛皮', c: '#8c3f2b', d: '史料' }
   ];
   var ACCENTS = ['#d97757', '#c96442', '#0e7c9b', '#4d6bfe', '#10a37f', '#7b5cff', '#b23a2b', '#2f5d62'];
+  var NATIVE = [
+    { k: 'claude', n: 'Claude', c: '#d97757' },
+    { k: 'deepseek', n: 'DeepSeek', c: '#4d6bfe' },
+    { k: 'gpt', n: 'GPT', c: '#10a37f' },
+    { k: 'gemini', n: 'Gemini', c: '#7b5cff' },
+    { k: 'qwen', n: '通义', c: '#615ced' }
+  ];
   var VIEWS = [['today', '今日'], ['methods', '方法'], ['practice', '练习'], ['knowledge', '解行相应'], ['toolbox', '巧传成范'], ['status', '状态']];
 
   var S = load();
@@ -171,15 +181,17 @@
       if (hexToRgb(line) && hexToRgb(tx)) holders2.forEach(function (h) { h.style.setProperty('--line2', mix(line, tx, 0.28)); });
     }
 
-    /* 强调色：写到 app 与 body 的内联样式，压过基底自带的 --clay */
+    /* 强调色：CSS 实际取 --acc / --clay；两套都要写，否则只有设置变了、界面不变 */
     var custom = s.accent && s.accent !== 'auto' && hexToRgb(s.accent);
     var holders = [html, body];
     if (app) holders.push(app);
     holders.forEach(function (h) {
       if (!custom) {
-        ['--accent', '--accent-ink', '--brand', '--clay', '--clay-strong', '--clay-ink', '--clay-weak'].forEach(function (k) { h.style.removeProperty(k); });
+        ['--acc', '--acc2', '--accent', '--accent-ink', '--brand', '--clay', '--clay-strong', '--clay-ink', '--clay-weak'].forEach(function (k) { h.style.removeProperty(k); });
         return;
       }
+      h.style.setProperty('--acc', s.accent);
+      h.style.setProperty('--acc2', mix(s.accent, '#ffffff', 0.25));
       h.style.setProperty('--clay', s.accent);
       h.style.setProperty('--clay-strong', mix(s.accent, '#ffffff', 0.18));
       h.style.setProperty('--clay-ink', mix(s.accent, '#000000', 0.18));
@@ -435,6 +447,10 @@
         }).join('') + '</div>', true) +
       row('明暗', '与顶栏 ☾/☀ 同一套状态：在这里改，顶栏图标立刻跟着变；点顶栏，这里也变成明确昼/夜。选「自动」时按 19:00–7:00 判夜。',
         seg('theme', [['auto', '自动'], ['day', '昼'], ['night', '夜']])) +
+      row('AI 原生强调', '同一套骨架只换强调色：点哪家就套哪家主色，保存后全站生效。',
+        '<div class="wb-swatches" id="wbNativePresets">' + NATIVE.map(function (x) {
+          return '<button class="wb-preset" data-accent="' + x.c + '"><i style="background:' + x.c + '"></i>' + x.n + '</button>';
+        }).join('') + '</div>') +
       row('强调色', '跟随基底＝用该基底原色；选任一色则接管主按钮、选中导航与标题眉。',
         '<div class="wb-swatches" id="wbSwatches">' +
           '<button class="wb-swatch wb-swatch--auto" data-accent="auto" title="跟随基底">基</button>' +
@@ -539,12 +555,14 @@
       DRAFT.base = b.dataset.base;
       paintDraft(); markDirty();
     });
-    document.getElementById('wbSwatches').addEventListener('click', function (e) {
+    function pickAccent(e) {
       var b = e.target.closest('[data-accent]');
       if (!b) return;
       DRAFT.accent = b.dataset.accent;
       paintDraft(); markDirty();
-    });
+    }
+    document.getElementById('wbSwatches').addEventListener('click', pickAccent);
+    document.getElementById('wbNativePresets').addEventListener('click', pickAccent);
     document.getElementById('wbAccent').addEventListener('input', function (e) {
       DRAFT.accent = e.target.value; paintDraft(); markDirty();
     });

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" font-size="13" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="800" height="480" fill="#ffffff"/>
+  <text x="400" y="28" font-size="16" fill="#2b2b2b" font-weight="bold" text-anchor="middle">三力平衡与正交分解：斜面上静止的物体</text>
+
+  <!-- 斜面 -->
+  <polygon points="120,340 620,180 620,340" fill="#f0ece3" stroke="#2b2b2b" stroke-width="2"/>
+  <!-- 物块 -->
+  <rect x="356" y="228" width="48" height="34" fill="#dbe7f3" stroke="#3b6ea5" stroke-width="1.8" transform="rotate(-17.5 380 245)"/>
+
+  <!-- 正交坐标轴（虚线） -->
+  <line x1="316" y1="266" x2="448" y2="226" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <line x1="359" y1="180" x2="401" y2="313" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <text x="452" y="224" font-size="12" fill="#9a9a9a">x 轴（沿斜面）</text>
+  <text x="405" y="316" font-size="12" fill="#9a9a9a">y 轴（垂直斜面）</text>
+
+  <!-- 重力 G -->
+  <line x1="380" y1="246" x2="380" y2="330" stroke="#b0553f" stroke-width="2.6"/>
+  <polygon points="380,330 376,322 384,322" fill="#b0553f"/>
+  <text x="388" y="326" font-size="14" fill="#b0553f" font-weight="bold">G</text>
+
+  <!-- 支持力 N -->
+  <line x1="380" y1="246" x2="359" y2="179" stroke="#2f8f6b" stroke-width="2.6"/>
+  <polygon points="359,179 357,188 365,186" fill="#2f8f6b"/>
+  <text x="326" y="176" font-size="14" fill="#2f8f6b" font-weight="bold">N</text>
+
+  <!-- 摩擦力 f -->
+  <line x1="380" y1="246" x2="447" y2="225" stroke="#8a6bb5" stroke-width="2.6"/>
+  <polygon points="447,225 438,224 441,232" fill="#8a6bb5"/>
+  <text x="452" y="222" font-size="14" fill="#8a6bb5" font-weight="bold">f</text>
+
+  <!-- G 的正交分解（虚线） -->
+  <line x1="380" y1="246" x2="323" y2="264" stroke="#b0553f" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <polygon points="323,264 331,260 331,268" fill="#b0553f"/>
+  <text x="286" y="272" font-size="12" fill="#b0553f">Gₓ = G sinθ</text>
+  <line x1="380" y1="246" x2="401" y2="313" stroke="#b0553f" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <polygon points="401,313 395,306 404,305" fill="#b0553f"/>
+  <text x="410" y="300" font-size="12" fill="#b0553f">Gᵧ = G cosθ</text>
+
+  <!-- 平衡条件 -->
+  <rect x="120" y="360" width="560" height="84" fill="#f0ece3" stroke="#2b2b2b" stroke-width="1"/>
+  <g font-size="13" fill="#2b2b2b">
+    <text x="140" y="388">平衡条件：ΣFₓ = 0，ΣFᵧ = 0（沿两个正交方向合力都为零）</text>
+    <text x="140" y="414">沿斜面：f = G sinθ；垂直斜面：N = G cosθ。</text>
+    <text x="140" y="436">物体静止，三力首尾相接可闭合；任一方向不平衡，物体就会沿该方向加速。</text>
+  </g>
+  <text x="780" y="470" font-size="10" fill="#9a9a9a" text-anchor="end">VF-P18 自绘素材 · 离线可用 · 浏览器直接打开可缩放</text>
+</svg>

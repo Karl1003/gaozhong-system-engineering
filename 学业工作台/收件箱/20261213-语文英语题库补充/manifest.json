@@ -1,0 +1,17 @@
+{
+ "title": "语文英语题库补充",
+ "created": "2026-12-13",
+ "target": "knowledge",
+ "source": "内容线·子智能体",
+ "summary": "必修上/必修一范围：语文30题、英语30题，语文术语20、英语术语20；题目与术语均出自两本教材PDF并标注页码，待主线验收后并入 content\\knowledge\\。",
+ "files": [
+  "quiz-语文.json",
+  "quiz-英语.json",
+  "terms-补充.json",
+  "报告.md",
+  "manifest.json"
+ ],
+ "verified": "quiz 各30题、术语各20条；node JSON.parse 通过；no 与术语键无重复；PDF 抽检 5/5 命中；exp≥60字；单选4选项。",
+ "constraint": "未改产品文件",
+ "status": "待主线验收"
+}

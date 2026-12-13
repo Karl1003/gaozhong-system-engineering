@@ -1,6 +1,6 @@
 {
   "schema": "subject-index/v1",
-  "generatedAt": "2026-12-08 20:42",
+  "generatedAt": "2026-12-13",
   "source": {
     "cards": "content/knowledge/card-index.json",
     "questions": "content/knowledge/quiz.json"
@@ -11,8 +11,8 @@
     "boards": 43,
     "cards": 1901,
     "unassignedCards": 10,
-    "questions": 970,
-    "questionsWithBoard": 84,
+    "questions": 1030,
+    "questionsWithBoard": 144,
     "questionsWithoutBoard": 886
   },
   "subjects": [
@@ -24,14 +24,14 @@
       "href": "#/subject/YW",
       "cards": 46,
       "unassignedCards": 0,
-      "questions": 0,
-      "questionsWithBoard": 0,
+      "questions": 30,
+      "questionsWithBoard": 30,
       "boards": [
         {
           "id": "YW-B01",
           "name": "信息类文本阅读",
           "cards": 5,
-          "questions": 0,
+          "questions": 5,
           "route": "workbench://board/YW-B01",
           "href": "#/board/YW-B01"
         },
@@ -39,7 +39,7 @@
           "id": "YW-B02",
           "name": "文学类文本阅读",
           "cards": 10,
-          "questions": 0,
+          "questions": 5,
           "route": "workbench://board/YW-B02",
           "href": "#/board/YW-B02"
         },
@@ -47,7 +47,7 @@
           "id": "YW-B03",
           "name": "文言文阅读",
           "cards": 8,
-          "questions": 0,
+          "questions": 7,
           "route": "workbench://board/YW-B03",
           "href": "#/board/YW-B03"
         },
@@ -55,7 +55,7 @@
           "id": "YW-B04",
           "name": "古代诗歌阅读与默写",
           "cards": 9,
-          "questions": 0,
+          "questions": 7,
           "route": "workbench://board/YW-B04",
           "href": "#/board/YW-B04"
         },
@@ -63,7 +63,7 @@
           "id": "YW-B05",
           "name": "语言文字运用",
           "cards": 7,
-          "questions": 0,
+          "questions": 4,
           "route": "workbench://board/YW-B05",
           "href": "#/board/YW-B05"
         },
@@ -71,7 +71,7 @@
           "id": "YW-B06",
           "name": "写作",
           "cards": 7,
-          "questions": 0,
+          "questions": 2,
           "route": "workbench://board/YW-B06",
           "href": "#/board/YW-B06"
         }
@@ -170,14 +170,14 @@
       "href": "#/subject/YY",
       "cards": 75,
       "unassignedCards": 0,
-      "questions": 0,
-      "questionsWithBoard": 0,
+      "questions": 30,
+      "questionsWithBoard": 30,
       "boards": [
         {
           "id": "YY-B01",
           "name": "听力",
           "cards": 8,
-          "questions": 0,
+          "questions": 3,
           "route": "workbench://board/YY-B01",
           "href": "#/board/YY-B01"
         },
@@ -185,7 +185,7 @@
           "id": "YY-B02",
           "name": "阅读理解",
           "cards": 12,
-          "questions": 0,
+          "questions": 6,
           "route": "workbench://board/YY-B02",
           "href": "#/board/YY-B02"
         },
@@ -193,7 +193,7 @@
           "id": "YY-B03",
           "name": "七选五",
           "cards": 6,
-          "questions": 0,
+          "questions": 3,
           "route": "workbench://board/YY-B03",
           "href": "#/board/YY-B03"
         },
@@ -201,7 +201,7 @@
           "id": "YY-B04",
           "name": "完形填空",
           "cards": 6,
-          "questions": 0,
+          "questions": 3,
           "route": "workbench://board/YY-B04",
           "href": "#/board/YY-B04"
         },
@@ -209,7 +209,7 @@
           "id": "YY-B05",
           "name": "语法填空",
           "cards": 10,
-          "questions": 0,
+          "questions": 5,
           "route": "workbench://board/YY-B05",
           "href": "#/board/YY-B05"
         },
@@ -217,7 +217,7 @@
           "id": "YY-B06",
           "name": "应用文写作",
           "cards": 9,
-          "questions": 0,
+          "questions": 3,
           "route": "workbench://board/YY-B06",
           "href": "#/board/YY-B06"
         },
@@ -225,7 +225,7 @@
           "id": "YY-B07",
           "name": "读后续写",
           "cards": 9,
-          "questions": 0,
+          "questions": 3,
           "route": "workbench://board/YY-B07",
           "href": "#/board/YY-B07"
         },
@@ -233,7 +233,7 @@
           "id": "YY-B08",
           "name": "语言基础",
           "cards": 15,
-          "questions": 0,
+          "questions": 4,
           "route": "workbench://board/YY-B08",
           "href": "#/board/YY-B08"
         }

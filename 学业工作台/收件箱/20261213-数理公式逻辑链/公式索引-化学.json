@@ -1,0 +1,1127 @@
+[
+ {
+  "id": "HX-F-001",
+  "subject": "化学",
+  "name": "物质的量与粒子数",
+  "formula": "n = N / N_A",
+  "variables": [
+   {
+    "symbol": "n",
+    "meaning": "物质的量",
+    "unit": "mol"
+   },
+   {
+    "symbol": "N",
+    "meaning": "指定粒子的数目",
+    "unit": "个"
+   },
+   {
+    "symbol": "N_A",
+    "meaning": "阿伏加德罗常数，约 6.02×10²³",
+    "unit": "mol⁻¹"
+   }
+  ],
+  "conditions": "粒子指原子、分子、离子、电子等微观粒子；必须指明粒子种类。",
+  "source": "卡片 HX-GN-009 / HX-GN-230（教材 p53）",
+  "errors": "卡片正文写成“n = N NA”，除号丢失，应为 n=N/N_A。"
+ },
+ {
+  "id": "HX-F-002",
+  "subject": "化学",
+  "name": "摩尔质量",
+  "formula": "M = m / n",
+  "variables": [
+   {
+    "symbol": "M",
+    "meaning": "摩尔质量",
+    "unit": "g/mol（g·mol⁻¹）"
+   },
+   {
+    "symbol": "m",
+    "meaning": "物质质量",
+    "unit": "g"
+   },
+   {
+    "symbol": "n",
+    "meaning": "物质的量",
+    "unit": "mol"
+   }
+  ],
+  "conditions": "组成明确、化学式已知；混合物须指明组分。",
+  "source": "卡片 HX-GN-211（教材 p55）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-003",
+  "subject": "化学",
+  "name": "气体摩尔体积",
+  "formula": "V_m = V / n",
+  "variables": [
+   {
+    "symbol": "V_m",
+    "meaning": "气体摩尔体积",
+    "unit": "L/mol（L·mol⁻¹）或 m³/mol"
+   },
+   {
+    "symbol": "V",
+    "meaning": "气体体积",
+    "unit": "L 或 m³"
+   },
+   {
+    "symbol": "n",
+    "meaning": "物质的量",
+    "unit": "mol"
+   }
+  ],
+  "conditions": "只对气体成立；数值取决于温度和压强，非标况不能套用 22.4 L/mol。",
+  "source": "卡片 HX-GN-007（教材 p57）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-004",
+  "subject": "化学",
+  "name": "物质的量浓度",
+  "formula": "c_B = n_B / V",
+  "variables": [
+   {
+    "symbol": "c_B",
+    "meaning": "溶质 B 的物质的量浓度",
+    "unit": "mol/L（mol·L⁻¹）"
+   },
+   {
+    "symbol": "n_B",
+    "meaning": "溶质 B 的物质的量",
+    "unit": "mol"
+   },
+   {
+    "symbol": "V",
+    "meaning": "溶液体积，不是溶剂体积",
+    "unit": "L"
+   }
+  ],
+  "conditions": "溶液已定容；体积指溶液总体积。",
+  "source": "卡片 HX-GN-231（教材 p57–58）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-005",
+  "subject": "化学",
+  "name": "浓溶液稀释定律",
+  "formula": "c(浓)·V(浓) = c(稀)·V(稀)",
+  "variables": [
+   {
+    "symbol": "c(浓),c(稀)",
+    "meaning": "浓、稀溶液的物质的量浓度",
+    "unit": "mol/L"
+   },
+   {
+    "symbol": "V(浓),V(稀)",
+    "meaning": "浓、稀溶液体积",
+    "unit": "L"
+   }
+  ],
+  "conditions": "稀释前后溶质物质的量不变；只稀释不增减溶质。",
+  "source": "卡片 HX-C-0752（教材 p60）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-006",
+  "subject": "化学",
+  "name": "质量分数与物质的量浓度换算",
+  "formula": "c = 1000·ρ·w / M",
+  "variables": [
+   {
+    "symbol": "c",
+    "meaning": "物质的量浓度",
+    "unit": "mol/L"
+   },
+   {
+    "symbol": "ρ",
+    "meaning": "溶液密度",
+    "unit": "g/cm³（g/mL）"
+   },
+   {
+    "symbol": "w",
+    "meaning": "溶质质量分数",
+    "unit": "—"
+   },
+   {
+    "symbol": "M",
+    "meaning": "溶质摩尔质量",
+    "unit": "g/mol"
+   },
+   {
+    "symbol": "1000",
+    "meaning": "cm³→L 换算系数",
+    "unit": "cm³/L"
+   }
+  ],
+  "conditions": "ρ 用 g/cm³ 时 1000 不可漏写；温度变化大时密度须重取。",
+  "source": "卡片 HX-C-0752（教材 p58 推导）",
+  "errors": "卡片称“1000 是把克每升换算为克每毫升的系数”，口径错误；1000 是 cm³/L 的体积换算系数。"
+ },
+ {
+  "id": "HX-F-007",
+  "subject": "化学",
+  "name": "溶质质量分数",
+  "formula": "w = m(溶质) / m(溶液)",
+  "variables": [
+   {
+    "symbol": "w",
+    "meaning": "质量分数",
+    "unit": "—"
+   },
+   {
+    "symbol": "m(溶质)",
+    "meaning": "溶质质量",
+    "unit": "g"
+   },
+   {
+    "symbol": "m(溶液)",
+    "meaning": "溶液总质量",
+    "unit": "g"
+   }
+  ],
+  "conditions": "溶液质量 = 溶质质量 + 溶剂质量；质量分数为无量纲比值。",
+  "source": "教材 化学必修第一册 p57",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-008",
+  "subject": "化学",
+  "name": "阿伏加德罗定律",
+  "formula": "同温、同压、同体积 ⇒ 所含分子数相同",
+  "variables": [
+   {
+    "symbol": "T",
+    "meaning": "温度",
+    "unit": "K"
+   },
+   {
+    "symbol": "p",
+    "meaning": "压强",
+    "unit": "kPa"
+   },
+   {
+    "symbol": "V",
+    "meaning": "气体体积",
+    "unit": "L"
+   },
+   {
+    "symbol": "N",
+    "meaning": "分子数",
+    "unit": "个"
+   }
+  ],
+  "conditions": "只适用于气体；三同推一同。",
+  "source": "卡片 HX-C-0753（教材 p57）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-009",
+  "subject": "化学",
+  "name": "阿伏加德罗定律推论（体积比）",
+  "formula": "同温同压：V₁/V₂ = n₁/n₂",
+  "variables": [
+   {
+    "symbol": "V₁,V₂",
+    "meaning": "两气体体积",
+    "unit": "L"
+   },
+   {
+    "symbol": "n₁,n₂",
+    "meaning": "两气体物质的量",
+    "unit": "mol"
+   }
+  ],
+  "conditions": "同温同压；气体之间比较。",
+  "source": "教材 化学必修第一册 p57",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-010",
+  "subject": "化学",
+  "name": "阿伏加德罗定律推论（密度比）",
+  "formula": "同温同压：ρ₁/ρ₂ = M₁/M₂",
+  "variables": [
+   {
+    "symbol": "ρ₁,ρ₂",
+    "meaning": "两气体密度",
+    "unit": "g/L"
+   },
+   {
+    "symbol": "M₁,M₂",
+    "meaning": "两气体摩尔质量",
+    "unit": "g/mol"
+   }
+  ],
+  "conditions": "同温同压；气体密度之比等于摩尔质量之比。",
+  "source": "教材 化学必修第一册 p57",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-011",
+  "subject": "化学",
+  "name": "阿伏加德罗定律推论（压强比）",
+  "formula": "同温同体积：p₁/p₂ = n₁/n₂",
+  "variables": [
+   {
+    "symbol": "p₁,p₂",
+    "meaning": "两气体压强",
+    "unit": "kPa"
+   },
+   {
+    "symbol": "n₁,n₂",
+    "meaning": "两气体物质的量",
+    "unit": "mol"
+   }
+  ],
+  "conditions": "同温同体积；压强与物质的量成正比。",
+  "source": "教材 化学必修第一册 p57",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-012",
+  "subject": "化学",
+  "name": "电离方程式示例",
+  "formula": "NaCl = Na⁺ + Cl⁻；HCl = H⁺ + Cl⁻；H₂SO₄ = 2H⁺ + SO₄²⁻",
+  "variables": [
+   {
+    "symbol": "NaCl,HCl,H₂SO₄",
+    "meaning": "电解质",
+    "unit": "—"
+   },
+   {
+    "symbol": "Na⁺,Cl⁻,H⁺,SO₄²⁻",
+    "meaning": "电离出的离子",
+    "unit": "—"
+   }
+  ],
+  "conditions": "电解质溶于水或受热熔化；方程式两边电荷守恒。",
+  "source": "卡片 HX-GN-205（教材 p16）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-013",
+  "subject": "化学",
+  "name": "离子方程式示例（沉淀反应）",
+  "formula": "Ba²⁺ + SO₄²⁻ = BaSO₄↓",
+  "variables": [
+   {
+    "symbol": "Ba²⁺",
+    "meaning": "钡离子",
+    "unit": "—"
+   },
+   {
+    "symbol": "SO₄²⁻",
+    "meaning": "硫酸根离子",
+    "unit": "—"
+   },
+   {
+    "symbol": "BaSO₄",
+    "meaning": "硫酸钡沉淀",
+    "unit": "—"
+   }
+  ],
+  "conditions": "删去旁观离子；两边原子个数与电荷总数相等。",
+  "source": "卡片 HX-GN-005（教材 p18）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-014",
+  "subject": "化学",
+  "name": "中和反应离子方程式",
+  "formula": "H⁺ + OH⁻ = H₂O",
+  "variables": [
+   {
+    "symbol": "H⁺",
+    "meaning": "强酸电离出的氢离子",
+    "unit": "—"
+   },
+   {
+    "symbol": "OH⁻",
+    "meaning": "强碱电离出的氢氧根离子",
+    "unit": "—"
+   },
+   {
+    "symbol": "H₂O",
+    "meaning": "水",
+    "unit": "—"
+   }
+  ],
+  "conditions": "强酸与强碱的中和；弱酸、弱碱在离子方程式中保留化学式。",
+  "source": "教材 化学必修第一册 p19",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-015",
+  "subject": "化学",
+  "name": "氧化还原电子守恒",
+  "formula": "得电子总数 = 失电子总数（化合价升高总数 = 化合价降低总数）",
+  "variables": [
+   {
+    "symbol": "e⁻",
+    "meaning": "电子",
+    "unit": "个"
+   },
+   {
+    "symbol": "氧化剂",
+    "meaning": "得电子、降价的物质",
+    "unit": "—"
+   },
+   {
+    "symbol": "还原剂",
+    "meaning": "失电子、升价的物质",
+    "unit": "—"
+   }
+  ],
+  "conditions": "氧化还原反应中电子转移守恒；配平与计算的核心依据。",
+  "source": "卡片 HX-GN-217 / HX-GN-218（教材 p24–25）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-016",
+  "subject": "化学",
+  "name": "质量数关系",
+  "formula": "A = Z + N",
+  "variables": [
+   {
+    "symbol": "A",
+    "meaning": "质量数",
+    "unit": "—"
+   },
+   {
+    "symbol": "Z",
+    "meaning": "质子数（原子序数）",
+    "unit": "—"
+   },
+   {
+    "symbol": "N",
+    "meaning": "中子数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "忽略电子质量；质子、中子相对质量近似取 1。",
+  "source": "卡片 HX-GN-181 / HX-GN-195（教材 第四章 p1）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-017",
+  "subject": "化学",
+  "name": "中性原子等量关系",
+  "formula": "原子序数 = 核电荷数 = 质子数 = 核外电子数",
+  "variables": [
+   {
+    "symbol": "Z",
+    "meaning": "质子数",
+    "unit": "—"
+   },
+   {
+    "symbol": "核外电子数",
+    "meaning": "中性原子核外电子总数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "仅限电中性原子；离子中质子数≠核外电子数。",
+  "source": "卡片 HX-GN-228（教材 第四章 第一节）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-018",
+  "subject": "化学",
+  "name": "摩尔质量与相对分子质量",
+  "formula": "M（g/mol）的数值 = 相对原子质量或相对分子质量 M_r",
+  "variables": [
+   {
+    "symbol": "M",
+    "meaning": "摩尔质量",
+    "unit": "g/mol"
+   },
+   {
+    "symbol": "M_r",
+    "meaning": "相对原子/分子质量",
+    "unit": "—"
+   }
+  ],
+  "conditions": "以克为单位时数值相等；单位不同，不可混写。",
+  "source": "卡片 HX-GN-211（教材 p55）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-019",
+  "subject": "化学",
+  "name": "质量变形式",
+  "formula": "m = n·M",
+  "variables": [
+   {
+    "symbol": "m",
+    "meaning": "质量",
+    "unit": "g"
+   },
+   {
+    "symbol": "n",
+    "meaning": "物质的量",
+    "unit": "mol"
+   },
+   {
+    "symbol": "M",
+    "meaning": "摩尔质量",
+    "unit": "g/mol"
+   }
+  ],
+  "conditions": "由 M=m/n 变形；已知任意两量求第三量。",
+  "source": "卡片 HX-C-0750（教材 p55）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-020",
+  "subject": "化学",
+  "name": "粒子数变形式",
+  "formula": "N = n·N_A",
+  "variables": [
+   {
+    "symbol": "N",
+    "meaning": "粒子数目",
+    "unit": "个"
+   },
+   {
+    "symbol": "n",
+    "meaning": "物质的量",
+    "unit": "mol"
+   },
+   {
+    "symbol": "N_A",
+    "meaning": "阿伏加德罗常数",
+    "unit": "mol⁻¹"
+   }
+  ],
+  "conditions": "粒子种类须指明；宏观质量与微观粒子数之间的桥。",
+  "source": "卡片 HX-GN-009（教材 p53）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-021",
+  "subject": "化学",
+  "name": "气体体积变形式",
+  "formula": "V = n·V_m",
+  "variables": [
+   {
+    "symbol": "V",
+    "meaning": "气体体积",
+    "unit": "L"
+   },
+   {
+    "symbol": "n",
+    "meaning": "物质的量",
+    "unit": "mol"
+   },
+   {
+    "symbol": "V_m",
+    "meaning": "气体摩尔体积",
+    "unit": "L/mol"
+   }
+  ],
+  "conditions": "气体；V_m 随温压改变，非标况须用实际 V_m。",
+  "source": "卡片 HX-GN-007（教材 p57）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-022",
+  "subject": "化学",
+  "name": "计量数之比与物质的量之比",
+  "formula": "化学反应中：物质的量之比 = 化学计量数之比",
+  "variables": [
+   {
+    "symbol": "ν",
+    "meaning": "化学计量数",
+    "unit": "—"
+   },
+   {
+    "symbol": "n",
+    "meaning": "物质的量",
+    "unit": "mol"
+   }
+  ],
+  "conditions": "由化学方程式计量数直接读出；用于过量计算与产率分析。",
+  "source": "卡片 HX-GN-216（教材 第三章 第一节）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-023",
+  "subject": "化学",
+  "name": "混合气体平均摩尔质量",
+  "formula": "M̄ = m(总) / n(总)",
+  "variables": [
+   {
+    "symbol": "M̄",
+    "meaning": "平均摩尔质量",
+    "unit": "g/mol"
+   },
+   {
+    "symbol": "m(总)",
+    "meaning": "混合气体总质量",
+    "unit": "g"
+   },
+   {
+    "symbol": "n(总)",
+    "meaning": "混合气体总物质的量",
+    "unit": "mol"
+   }
+  ],
+  "conditions": "混合物整体计算；各组分物质的量分数加权平均。",
+  "source": "教材 化学必修第一册 p57（物质的量延伸）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-024",
+  "subject": "化学",
+  "name": "氯气与水反应（氯水）",
+  "formula": "Cl₂ + H₂O ⇌ HCl + HClO",
+  "variables": [
+   {
+    "symbol": "Cl₂",
+    "meaning": "氯气",
+    "unit": "—"
+   },
+   {
+    "symbol": "H₂O",
+    "meaning": "水",
+    "unit": "—"
+   },
+   {
+    "symbol": "HCl",
+    "meaning": "盐酸（强酸）",
+    "unit": "—"
+   },
+   {
+    "symbol": "HClO",
+    "meaning": "次氯酸（弱酸）",
+    "unit": "—"
+   }
+  ],
+  "conditions": "可逆反应；常温下部分氯气与水反应；HClO 具强氧化性可消毒。",
+  "source": "卡片 HX-GN-213（教材 p31）",
+  "errors": "卡片正文未标可逆号，是否应为 ⇌ 待核教材原页。"
+ },
+ {
+  "id": "HX-F-025",
+  "subject": "化学",
+  "name": "实验室制取氯气",
+  "formula": "MnO₂ + 4HCl(浓) △= MnCl₂ + Cl₂↑ + 2H₂O",
+  "variables": [
+   {
+    "symbol": "MnO₂",
+    "meaning": "二氧化锰",
+    "unit": "—"
+   },
+   {
+    "symbol": "HCl(浓)",
+    "meaning": "浓盐酸",
+    "unit": "—"
+   },
+   {
+    "symbol": "Cl₂",
+    "meaning": "氯气",
+    "unit": "—"
+   },
+   {
+    "symbol": "△",
+    "meaning": "加热条件",
+    "unit": "—"
+   }
+  ],
+  "conditions": "必须用浓盐酸并加热；稀盐酸与 MnO₂ 不反应。",
+  "source": "教材 化学必修第一册 p48（第二节 氯及其化合物）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-026",
+  "subject": "化学",
+  "name": "钠与水反应",
+  "formula": "2Na + 2H₂O = 2NaOH + H₂↑",
+  "variables": [
+   {
+    "symbol": "Na",
+    "meaning": "钠",
+    "unit": "—"
+   },
+   {
+    "symbol": "H₂O",
+    "meaning": "水",
+    "unit": "—"
+   },
+   {
+    "symbol": "NaOH",
+    "meaning": "氢氧化钠",
+    "unit": "—"
+   },
+   {
+    "symbol": "H₂",
+    "meaning": "氢气",
+    "unit": "—"
+   }
+  ],
+  "conditions": "钠极活泼，与水剧烈反应；钠作还原剂。",
+  "source": "教材 化学必修第一册 第二章 第一节（钠及其化合物）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-027",
+  "subject": "化学",
+  "name": "过氧化钠与水反应",
+  "formula": "2Na₂O₂ + 2H₂O = 4NaOH + O₂↑",
+  "variables": [
+   {
+    "symbol": "Na₂O₂",
+    "meaning": "过氧化钠",
+    "unit": "—"
+   },
+   {
+    "symbol": "H₂O",
+    "meaning": "水",
+    "unit": "—"
+   },
+   {
+    "symbol": "NaOH",
+    "meaning": "氢氧化钠",
+    "unit": "—"
+   },
+   {
+    "symbol": "O₂",
+    "meaning": "氧气",
+    "unit": "—"
+   }
+  ],
+  "conditions": "Na₂O₂ 既作氧化剂又作还原剂；用于供氧剂。",
+  "source": "卡片 HX-C-0754（教材 第二章 第一节）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-028",
+  "subject": "化学",
+  "name": "过氧化钠与二氧化碳反应",
+  "formula": "2Na₂O₂ + 2CO₂ = 2Na₂CO₃ + O₂",
+  "variables": [
+   {
+    "symbol": "Na₂O₂",
+    "meaning": "过氧化钠",
+    "unit": "—"
+   },
+   {
+    "symbol": "CO₂",
+    "meaning": "二氧化碳",
+    "unit": "—"
+   },
+   {
+    "symbol": "Na₂CO₃",
+    "meaning": "碳酸钠",
+    "unit": "—"
+   },
+   {
+    "symbol": "O₂",
+    "meaning": "氧气",
+    "unit": "—"
+   }
+  ],
+  "conditions": "用于呼吸面具/潜水艇供氧；吸收 CO₂ 放出 O₂。",
+  "source": "教材 化学必修第一册 第二章 第一节",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-029",
+  "subject": "化学",
+  "name": "血糖浓度单位换算",
+  "formula": "c(mmol/L) = [c(mg/dL) × 10] / M(葡萄糖)",
+  "variables": [
+   {
+    "symbol": "c(mmol/L)",
+    "meaning": "物质的量浓度",
+    "unit": "mmol/L"
+   },
+   {
+    "symbol": "c(mg/dL)",
+    "meaning": "质量浓度",
+    "unit": "mg/dL"
+   },
+   {
+    "symbol": "M",
+    "meaning": "葡萄糖摩尔质量，180",
+    "unit": "g/mol"
+   },
+   {
+    "symbol": "10",
+    "meaning": "1 L=10 dL 换算系数",
+    "unit": "dL/L"
+   }
+  ],
+  "conditions": "葡萄糖相对分子质量取 180；两种单位经摩尔质量互换。",
+  "source": "卡片 HX-GN-008（教材 p60 一带）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-030",
+  "subject": "化学",
+  "name": "离子共存判据",
+  "formula": "能生成沉淀、放出气体或生成水（弱电解质）的离子不能大量共存",
+  "variables": [
+   {
+    "symbol": "离子",
+    "meaning": "溶液中自由移动的离子",
+    "unit": "—"
+   }
+  ],
+  "conditions": "复分解型离子反应三条件之一满足即发生；氧化还原型另有判据。",
+  "source": "卡片 HX-C-0746（教材 p19）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-031",
+  "subject": "化学",
+  "name": "酸的电离本质",
+  "formula": "酸 ⇒ 电离出的阳离子全部是 H⁺",
+  "variables": [
+   {
+    "symbol": "H⁺",
+    "meaning": "氢离子（水合氢离子 H₃O⁺）",
+    "unit": "—"
+   },
+   {
+    "symbol": "酸",
+    "meaning": "电解质",
+    "unit": "—"
+   }
+  ],
+  "conditions": "阳离子全部为 H⁺ 才是酸；盐、碱电离出其他阳离子。",
+  "source": "卡片 HX-GN-205（教材 p16）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-032",
+  "subject": "化学",
+  "name": "氧化反应（化合价视角）",
+  "formula": "物质所含元素化合价升高 ⇔ 失去电子（或电子对偏离）⇔ 被氧化",
+  "variables": [
+   {
+    "symbol": "元素化合价",
+    "meaning": "反应前后价态",
+    "unit": "—"
+   },
+   {
+    "symbol": "e⁻",
+    "meaning": "电子",
+    "unit": "个"
+   }
+  ],
+  "conditions": "现代定义以化合价升降/电子得失为准；旧定义（拉瓦锡）为得氧。",
+  "source": "卡片 HX-GN-203（教材 p23、p30）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-033",
+  "subject": "化学",
+  "name": "还原反应（化合价视角）",
+  "formula": "物质所含元素化合价降低 ⇔ 得到电子（或电子对偏向）⇔ 被还原",
+  "variables": [
+   {
+    "symbol": "元素化合价",
+    "meaning": "反应前后价态",
+    "unit": "—"
+   },
+   {
+    "symbol": "e⁻",
+    "meaning": "电子",
+    "unit": "个"
+   }
+  ],
+  "conditions": "与氧化反应在同一反应中同时发生。",
+  "source": "卡片 HX-GN-209（教材 p23、p30）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-034",
+  "subject": "化学",
+  "name": "氧化剂判据",
+  "formula": "所含元素化合价降低、得到电子（或电子对偏向）的物质 = 氧化剂",
+  "variables": [
+   {
+    "symbol": "氧化剂",
+    "meaning": "反应物，具氧化性",
+    "unit": "—"
+   },
+   {
+    "symbol": "e⁻",
+    "meaning": "得到的电子",
+    "unit": "个"
+   }
+  ],
+  "conditions": "氧化剂本身被还原；常见 O₂、Cl₂、浓硫酸、HNO₃、KMnO₄、FeCl₃。",
+  "source": "卡片 HX-GN-217（教材 p25）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-035",
+  "subject": "化学",
+  "name": "还原剂判据",
+  "formula": "所含元素化合价升高、失去电子（或电子对偏离）的物质 = 还原剂",
+  "variables": [
+   {
+    "symbol": "还原剂",
+    "meaning": "反应物，具还原性",
+    "unit": "—"
+   },
+   {
+    "symbol": "e⁻",
+    "meaning": "失去的电子",
+    "unit": "个"
+   }
+  ],
+  "conditions": "还原剂本身被氧化；常见活泼金属 Al、Zn、Fe 及 C、H₂、CO、KI。",
+  "source": "卡片 HX-GN-218（教材 p25）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-036",
+  "subject": "化学",
+  "name": "铁盐与亚铁盐相互转化",
+  "formula": "Fe + 2Fe³⁺ = 3Fe²⁺；2Fe²⁺ + Cl₂ = 2Fe³⁺ + 2Cl⁻",
+  "variables": [
+   {
+    "symbol": "Fe³⁺",
+    "meaning": "铁离子",
+    "unit": "—"
+   },
+   {
+    "symbol": "Fe²⁺",
+    "meaning": "亚铁离子",
+    "unit": "—"
+   },
+   {
+    "symbol": "Cl₂",
+    "meaning": "氯气（氧化剂）",
+    "unit": "—"
+   }
+  ],
+  "conditions": "Fe 把 Fe³⁺ 还原为 Fe²⁺；Cl₂ 把 Fe²⁺ 氧化为 Fe³⁺。",
+  "source": "卡片 HX-C-0760（教材 第三章 实验活动 2）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-037",
+  "subject": "化学",
+  "name": "碳酸氢钠受热分解",
+  "formula": "2NaHCO₃ △= Na₂CO₃ + CO₂↑ + H₂O",
+  "variables": [
+   {
+    "symbol": "NaHCO₃",
+    "meaning": "碳酸氢钠（小苏打）",
+    "unit": "—"
+   },
+   {
+    "symbol": "Na₂CO₃",
+    "meaning": "碳酸钠",
+    "unit": "—"
+   },
+   {
+    "symbol": "CO₂",
+    "meaning": "二氧化碳",
+    "unit": "—"
+   },
+   {
+    "symbol": "H₂O",
+    "meaning": "水",
+    "unit": "—"
+   }
+  ],
+  "conditions": "受热分解；Na₂CO₃ 受热一般不分解。",
+  "source": "卡片 HX-C-0755（教材 第二章 第一节）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-038",
+  "subject": "化学",
+  "name": "碳酸盐与强酸反应离子方程式",
+  "formula": "CO₃²⁻ + 2H⁺ = CO₂↑ + H₂O",
+  "variables": [
+   {
+    "symbol": "CO₃²⁻",
+    "meaning": "碳酸根离子",
+    "unit": "—"
+   },
+   {
+    "symbol": "H⁺",
+    "meaning": "强酸电离的氢离子",
+    "unit": "—"
+   },
+   {
+    "symbol": "CO₂",
+    "meaning": "二氧化碳",
+    "unit": "—"
+   },
+   {
+    "symbol": "H₂O",
+    "meaning": "水",
+    "unit": "—"
+   }
+  ],
+  "conditions": "强酸参与；碳酸盐难溶时在方程式中保留化学式。",
+  "source": "卡片 HX-C-0755（教材 p18 一带）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-039",
+  "subject": "化学",
+  "name": "金属置换盐溶液离子方程式",
+  "formula": "Fe + Cu²⁺ = Fe²⁺ + Cu",
+  "variables": [
+   {
+    "symbol": "Fe",
+    "meaning": "铁单质",
+    "unit": "—"
+   },
+   {
+    "symbol": "Cu²⁺",
+    "meaning": "铜离子",
+    "unit": "—"
+   },
+   {
+    "symbol": "Fe²⁺",
+    "meaning": "亚铁离子",
+    "unit": "—"
+   },
+   {
+    "symbol": "Cu",
+    "meaning": "铜单质",
+    "unit": "—"
+   }
+  ],
+  "conditions": "活泼金属置换较不活泼金属；属氧化还原反应。",
+  "source": "教材 化学必修第一册 p23（第三节 氧化还原反应）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-040",
+  "subject": "化学",
+  "name": "离子方程式电荷守恒",
+  "formula": "方程式两边各元素原子个数相等，且电荷总数相等",
+  "variables": [
+   {
+    "symbol": "电荷总数",
+    "meaning": "方程式一侧所带电荷代数和",
+    "unit": "—"
+   }
+  ],
+  "conditions": "书写离子方程式最后一步必须检查原子与电荷双守恒。",
+  "source": "卡片 HX-GN-005（教材 p18）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-041",
+  "subject": "化学",
+  "name": "标准状况气体摩尔体积",
+  "formula": "V_m ≈ 22.4 L/mol（0 ℃，101 kPa）",
+  "variables": [
+   {
+    "symbol": "V_m",
+    "meaning": "气体摩尔体积",
+    "unit": "L/mol"
+   },
+   {
+    "symbol": "T",
+    "meaning": "0 ℃（273.15 K）",
+    "unit": "℃/K"
+   },
+   {
+    "symbol": "p",
+    "meaning": "101 kPa",
+    "unit": "kPa"
+   }
+  ],
+  "conditions": "仅标准状况；非该温压下数值改变，不得默认标况。",
+  "source": "卡片 HX-GN-006（教材 p57）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-042",
+  "subject": "化学",
+  "name": "常温常压气体摩尔体积",
+  "formula": "V_m ≈ 24.5 L/mol（25 ℃，101 kPa）",
+  "variables": [
+   {
+    "symbol": "V_m",
+    "meaning": "气体摩尔体积",
+    "unit": "L/mol"
+   },
+   {
+    "symbol": "T",
+    "meaning": "25 ℃",
+    "unit": "℃"
+   },
+   {
+    "symbol": "p",
+    "meaning": "101 kPa",
+    "unit": "kPa"
+   }
+  ],
+  "conditions": "常温常压；与标准状况口径、数值都不同。",
+  "source": "卡片 HX-GN-006（教材 p57）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-043",
+  "subject": "化学",
+  "name": "阿伏加德罗常数",
+  "formula": "N_A ≈ 6.02×10²³ mol⁻¹",
+  "variables": [
+   {
+    "symbol": "N_A",
+    "meaning": "阿伏加德罗常数",
+    "unit": "mol⁻¹"
+   },
+   {
+    "symbol": "1 mol",
+    "meaning": "粒子集合体",
+    "unit": "mol"
+   }
+  ],
+  "conditions": "1 mol 任何粒子集合体所含粒子数约为 6.02×10²³。",
+  "source": "卡片 HX-GN-009 / HX-GN-215（教材 p53）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-044",
+  "subject": "化学",
+  "name": "合金定义",
+  "formula": "合金 = 两种或两种以上金属（或金属与非金属）熔合形成的具有金属特征的混合物",
+  "variables": [
+   {
+    "symbol": "金属",
+    "meaning": "合金组分",
+    "unit": "—"
+   },
+   {
+    "symbol": "非金属",
+    "meaning": "合金组分，可选",
+    "unit": "—"
+   }
+  ],
+  "conditions": "合金为混合物；性能与组分纯金属不同。",
+  "source": "卡片 HX-C-0763（教材 第三章 第二节 金属材料）",
+  "errors": "无"
+ },
+ {
+  "id": "HX-F-045",
+  "subject": "化学",
+  "name": "分散系粒子直径分类",
+  "formula": "d<1 nm 溶液；1 nm≤d≤100 nm 胶体；d>100 nm 浊液（乳浊液/悬浊液）",
+  "variables": [
+   {
+    "symbol": "d",
+    "meaning": "分散质粒子直径",
+    "unit": "nm"
+   }
+  ],
+  "conditions": "按分散质粒子大小划分；胶体有丁达尔效应。",
+  "source": "卡片 HX-C-0742（教材 p3）",
+  "errors": "无"
+ }
+]

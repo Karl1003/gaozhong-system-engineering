@@ -267,7 +267,7 @@ function modelView() {
     id: 'model',
     title: '模型',
     subject: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'],
-    note: '80 个可视化模型按 A/B/C 三线归档：A 线自建 SVG 离线可用，B/C 线为外部交互页。',
+    note: ((data.a || []).length + (data.b || []).length + (data.c || []).length) + ' 个可视化模型按 A/B/C 三线归档：A 线自建 SVG 离线可用，B/C 线为外部交互页。',
     stats: [['A 线', (data.a || []).length], ['B 线', (data.b || []).length], ['C 线', (data.c || []).length]],
     groups,
   };

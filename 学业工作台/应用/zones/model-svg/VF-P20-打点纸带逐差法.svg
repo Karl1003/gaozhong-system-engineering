@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" font-size="13" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="800" height="480" fill="#ffffff"/>
+  <text x="400" y="28" font-size="16" fill="#2b2b2b" font-weight="bold" text-anchor="middle">打点计时器纸带与逐差法求加速度</text>
+
+  <!-- 纸带 -->
+  <rect x="90" y="190" width="620" height="70" fill="#f0ece3" stroke="#2b2b2b" stroke-width="1.8"/>
+  <text x="104" y="180" font-size="12" fill="#2b2b2b">纸带（点迹由打点计时器按固定时间间隔打下）</text>
+
+  <!-- 计数点与段 -->
+  <g stroke="#2b2b2b" stroke-width="1.4">
+    <line x1="110" y1="190" x2="110" y2="260"/>
+    <line x1="190" y1="190" x2="190" y2="260"/>
+    <line x1="270" y1="190" x2="270" y2="260"/>
+    <line x1="360" y1="190" x2="360" y2="260"/>
+    <line x1="460" y1="190" x2="460" y2="260"/>
+    <line x1="570" y1="190" x2="570" y2="260"/>
+    <line x1="690" y1="190" x2="690" y2="260"/>
+  </g>
+  <g fill="#2b2b2b">
+    <circle cx="110" cy="225" r="4"/>
+    <circle cx="190" cy="225" r="4"/>
+    <circle cx="270" cy="225" r="4"/>
+    <circle cx="360" cy="225" r="4"/>
+    <circle cx="460" cy="225" r="4"/>
+    <circle cx="570" cy="225" r="4"/>
+    <circle cx="690" cy="225" r="4"/>
+  </g>
+  <g font-size="11" fill="#2b2b2b" text-anchor="middle">
+    <text x="110" y="278">0</text>
+    <text x="190" y="278">1</text>
+    <text x="270" y="278">2</text>
+    <text x="360" y="278">3</text>
+    <text x="460" y="278">4</text>
+    <text x="570" y="278">5</text>
+    <text x="690" y="278">6</text>
+  </g>
+  <g font-size="12" fill="#3b6ea5" text-anchor="middle">
+    <text x="150" y="252">x₁</text>
+    <text x="230" y="252">x₂</text>
+    <text x="315" y="252">x₃</text>
+    <text x="410" y="252">x₄</text>
+    <text x="515" y="252">x₅</text>
+    <text x="630" y="252">x₆</text>
+  </g>
+
+  <!-- 时间间隔标注 -->
+  <line x1="110" y1="150" x2="190" y2="150" stroke="#8a6bb5" stroke-width="1.4"/>
+  <line x1="110" y1="146" x2="110" y2="154" stroke="#8a6bb5" stroke-width="1.4"/>
+  <line x1="190" y1="146" x2="190" y2="154" stroke="#8a6bb5" stroke-width="1.4"/>
+  <text x="150" y="142" font-size="12" fill="#8a6bb5" text-anchor="middle">相邻计数点时间间隔 T</text>
+
+  <!-- 逐差公式 -->
+  <rect x="120" y="310" width="560" height="60" fill="#dbe7f3" stroke="#3b6ea5" stroke-width="1.2"/>
+  <text x="400" y="346" font-size="15" fill="#2b2b2b" text-anchor="middle">逐差法：a = [（x₄ + x₅ + x₆）−（x₁ + x₂ + x₃）] /（9T²）</text>
+
+  <!-- 说明 -->
+  <g font-size="12" fill="#2b2b2b">
+    <text x="60" y="398">做法：量出相邻计数点间位移 x₁…x₆，后三段求和减前三段求和，除以 9T² 得到加速度 a。</text>
+    <text x="60" y="422">逐差法充分利用全部测量数据，减小偶然误差；不能只取相邻两段相减，否则中间数据被浪费。</text>
+    <text x="60" y="446">点迹间距随纸带速度增大而变大；若点迹均匀，说明速度恒定；间距均匀增大，说明做匀加速运动。</text>
+  </g>
+  <text x="780" y="470" font-size="10" fill="#9a9a9a" text-anchor="end">VF-P20 自绘素材 · 离线可用 · 浏览器直接打开可缩放</text>
+</svg>

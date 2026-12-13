@@ -1,7 +1,7 @@
 {
   "schema": "workbench/capability-registry/v1",
   "generated": "2026-12-13",
-  "version": "3.18.1-M5D22",
+  "version": "3.18.3-M5D22",
   "counts": {
     "modules": 10,
     "zones": 3,
@@ -10,13 +10,15 @@
     "toolTables": 4,
     "styles": 14,
     "skins": 4,
-    "sharedApis": 8
+    "sharedApis": 8,
+    "skills": 8,
+    "workflows": 3
   },
   "content": {
     "boards": 43,
     "sections": 52,
     "cards": 1891,
-    "quiz": 970,
+    "quiz": 1030,
     "tables": 64,
     "elements": 118,
     "methods": 18,
@@ -363,6 +365,86 @@
       "id": "esc",
       "call": "ctx.helpers.esc(text)",
       "use": "所有模块统一转义，禁止手拼 innerHTML 未转义"
+    }
+  ],
+  "skills": [
+    {
+      "id": "gate.contract",
+      "name": "模块契约闸门",
+      "kind": "gate",
+      "accept": "输出 PASS 62 / FAIL 0"
+    },
+    {
+      "id": "gate.paths",
+      "name": "盘符与退场路径闸门",
+      "kind": "gate",
+      "accept": "FAIL 0（WARN 允许）"
+    },
+    {
+      "id": "gate.library",
+      "name": "库同步闸门",
+      "kind": "gate",
+      "accept": "PASS 5 项"
+    },
+    {
+      "id": "gate.export",
+      "name": "导出 UI 闸门",
+      "kind": "gate",
+      "accept": "6 学科 / 43 板块 / 28 册"
+    },
+    {
+      "id": "gate.schedule",
+      "name": "课程表时间解析闸门",
+      "kind": "gate",
+      "accept": "全部 PASS"
+    },
+    {
+      "id": "registry.capabilities",
+      "name": "生成能力注册表",
+      "kind": "generate",
+      "accept": "config/capabilities.json 与 docs/能力清单.md 更新"
+    },
+    {
+      "id": "build.config",
+      "name": "生成配置产物",
+      "kind": "build",
+      "accept": "workbench.js 与入口版本同步"
+    },
+    {
+      "id": "build.web",
+      "name": "生成网页版",
+      "kind": "build",
+      "accept": "网页版生成且隐私门禁通过"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "release-check",
+      "name": "发版前检查",
+      "steps": [
+        "registry.capabilities",
+        "gate.contract",
+        "gate.paths",
+        "gate.library",
+        "gate.export"
+      ]
+    },
+    {
+      "id": "toolchain-check",
+      "name": "工具箱回归",
+      "steps": [
+        "gate.schedule",
+        "gate.library"
+      ]
+    },
+    {
+      "id": "content-intake",
+      "name": "内容接入检查",
+      "steps": [
+        "registry.capabilities",
+        "gate.contract",
+        "gate.library"
+      ]
     }
   ]
 }

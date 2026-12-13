@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" font-size="13" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="800" height="480" fill="#ffffff"/>
+  <text x="400" y="28" font-size="16" fill="#2b2b2b" font-weight="bold" text-anchor="middle">匀变速直线运动 v = v₀ + at：斜率、截距与面积</text>
+
+  <!-- 坐标轴 -->
+  <line x1="110" y1="350" x2="700" y2="350" stroke="#2b2b2b" stroke-width="1.6"/>
+  <line x1="110" y1="350" x2="110" y2="120" stroke="#2b2b2b" stroke-width="1.6"/>
+  <polygon points="700,350 692,346 692,354" fill="#2b2b2b"/>
+  <polygon points="110,120 106,128 114,128" fill="#2b2b2b"/>
+  <text x="706" y="366" font-size="12" fill="#2b2b2b">t / s</text>
+  <text x="92" y="116" font-size="12" fill="#2b2b2b">v / (m·s⁻¹)</text>
+
+  <g stroke="#e6e6e6" stroke-width="1">
+    <line x1="220" y1="140" x2="220" y2="350"/>
+    <line x1="330" y1="140" x2="330" y2="350"/>
+    <line x1="440" y1="140" x2="440" y2="350"/>
+    <line x1="550" y1="140" x2="550" y2="350"/>
+    <line x1="110" y1="290" x2="700" y2="290"/>
+    <line x1="110" y1="230" x2="700" y2="230"/>
+    <line x1="110" y1="170" x2="700" y2="170"/>
+  </g>
+
+  <!-- 面积阴影梯形（位移） -->
+  <polygon points="110,350 110,290 650,170 650,350" fill="#dbe7f3" fill-opacity="0.65" stroke="#3b6ea5" stroke-width="1.2"/>
+  <text x="380" y="330" font-size="12" fill="#3b6ea5">阴影梯形面积 = 位移 x = v₀t + ½at²</text>
+
+  <!-- v-t 图线 -->
+  <line x1="110" y1="290" x2="650" y2="170" stroke="#b0553f" stroke-width="2.6"/>
+
+  <!-- 截距 v0 -->
+  <line x1="110" y1="290" x2="110" y2="350" stroke="#2f8f6b" stroke-width="2"/>
+  <polygon points="110,350 106,342 114,342" fill="#2f8f6b"/>
+  <text x="122" y="322" font-size="12" fill="#2f8f6b">v₀ 初速度（纵轴截距）</text>
+
+  <!-- 斜率三角形：t1=280, t2=480 -->
+  <line x1="280" y1="252" x2="280" y2="350" stroke="#8a6bb5" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <line x1="480" y1="208" x2="480" y2="350" stroke="#8a6bb5" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <line x1="280" y1="252" x2="480" y2="252" stroke="#8a6bb5" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <line x1="480" y1="252" x2="480" y2="208" stroke="#8a6bb5" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="330" y="272" font-size="12" fill="#8a6bb5">Δt</text>
+  <text x="492" y="234" font-size="12" fill="#8a6bb5">Δv</text>
+  <text x="300" y="196" font-size="12" fill="#8a6bb5">图线斜率 a = Δv / Δt（加速度）</text>
+
+  <!-- 标注 -->
+  <g font-size="12" fill="#2b2b2b">
+    <text x="60" y="404">三段读法：① 纵轴截距是初速度 v₀；② 图线斜率是加速度 a，倾斜向上为加速；</text>
+    <text x="60" y="428">③ 图线与时间轴围成的梯形面积是这段时间的位移。</text>
+    <text x="60" y="452">匀变速意味着 a 恒定，v-t 图线是一条直线；若图线为曲线，则加速度在变化。</text>
+  </g>
+  <text x="780" y="470" font-size="10" fill="#9a9a9a" text-anchor="end">VF-P14 自绘素材 · 离线可用 · 浏览器直接打开可缩放</text>
+</svg>

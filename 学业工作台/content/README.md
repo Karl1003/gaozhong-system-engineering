@@ -15,10 +15,10 @@
 | 板块内卡 | 同上 | 1,891 |
 | 未归板卡 | `knowledge/unassigned.json` | 10 |
 | 总卡 | — | 1,901 |
-| 题库 | `knowledge/quiz.json` | 970 |
+| 题库 | `knowledge/quiz.json` | 1030 |
 | 元素周期表 | `knowledge/periodic-table.json` | 118 元素（36 高中重点，100 条反应，125 个化合物） |
-| 术语 | `knowledge/terms.json` | 616 |
-| 模型 | `knowledge/models.json` | 80 |
+| 术语 | `knowledge/terms.json` | 656 |
+| 模型 | `knowledge/models.json` | 88 |
 | 法依程式表 | `build/tables.json` | 64 |
 | 法依程式节 | `build/sections.json` | 52 + 速览 1 |
 | 方法 | `methods/registry.json` | 18 |

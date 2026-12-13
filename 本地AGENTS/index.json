@@ -1,0 +1,925 @@
+{
+  "generatedAt": "2026-12-13T10:35:20+08:00",
+  "tool": "scripts/pdf2md.py",
+  "books": [
+    {
+      "subject": "化学",
+      "book": "化学-必修第一册",
+      "sourcePdf": "E:\\高中系统工程\\学业工作台\\料\\教材资产\\教材PDF完整版\\化学\\化学-必修第一册.pdf",
+      "totalPages": 139,
+      "totalChars": 92485,
+      "imagePages": [
+        137
+      ],
+      "sections": [
+        {
+          "title": "前言与目录",
+          "file": "化学/00-前言与目录.md",
+          "pdfPageStart": 1,
+          "pdfPageEnd": 6,
+          "chars": 1944
+        },
+        {
+          "title": "绪言",
+          "file": "化学/01-绪言.md",
+          "pdfPageStart": 7,
+          "pdfPageEnd": 10,
+          "chars": 2767
+        },
+        {
+          "title": "物质的分类及转化",
+          "file": "化学/02-物质的分类及转化.md",
+          "pdfPageStart": 11,
+          "pdfPageEnd": 18,
+          "chars": 5102
+        },
+        {
+          "title": "离子反应",
+          "file": "化学/03-离子反应.md",
+          "pdfPageStart": 19,
+          "pdfPageEnd": 26,
+          "chars": 4973
+        },
+        {
+          "title": "氧化还原反应",
+          "file": "化学/04-氧化还原反应.md",
+          "pdfPageStart": 27,
+          "pdfPageEnd": 27,
+          "chars": 445
+        },
+        {
+          "title": "氧化还原反应",
+          "file": "化学/05-氧化还原反应.md",
+          "pdfPageStart": 28,
+          "pdfPageEnd": 29,
+          "chars": 1452
+        },
+        {
+          "title": "氧化还原反应",
+          "file": "化学/06-氧化还原反应.md",
+          "pdfPageStart": 30,
+          "pdfPageEnd": 31,
+          "chars": 1361
+        },
+        {
+          "title": "氧化还原反应",
+          "file": "化学/07-氧化还原反应.md",
+          "pdfPageStart": 32,
+          "pdfPageEnd": 33,
+          "chars": 1547
+        },
+        {
+          "title": "整理与提升",
+          "file": "化学/08-整理与提升.md",
+          "pdfPageStart": 34,
+          "pdfPageEnd": 38,
+          "chars": 2928
+        },
+        {
+          "title": "钠及其化合物",
+          "file": "化学/09-钠及其化合物.md",
+          "pdfPageStart": 39,
+          "pdfPageEnd": 48,
+          "chars": 5173
+        },
+        {
+          "title": "氯及其化合物",
+          "file": "化学/10-氯及其化合物.md",
+          "pdfPageStart": 49,
+          "pdfPageEnd": 57,
+          "chars": 5759
+        },
+        {
+          "title": "物质的量",
+          "file": "化学/11-物质的量.md",
+          "pdfPageStart": 58,
+          "pdfPageEnd": 66,
+          "chars": 6098
+        },
+        {
+          "title": "整理与提升",
+          "file": "化学/12-整理与提升.md",
+          "pdfPageStart": 67,
+          "pdfPageEnd": 69,
+          "chars": 2670
+        },
+        {
+          "title": "实验活动 1 配制一定物质的量浓度的溶液",
+          "file": "化学/13-实验活动-1-配制一定物质的量浓度的溶液.md",
+          "pdfPageStart": 70,
+          "pdfPageEnd": 72,
+          "chars": 1873
+        },
+        {
+          "title": "铁及其化合物",
+          "file": "化学/14-铁及其化合物.md",
+          "pdfPageStart": 73,
+          "pdfPageEnd": 82,
+          "chars": 5386
+        },
+        {
+          "title": "金属材料",
+          "file": "化学/15-金属材料.md",
+          "pdfPageStart": 83,
+          "pdfPageEnd": 91,
+          "chars": 6650
+        },
+        {
+          "title": "整理与提升",
+          "file": "化学/16-整理与提升.md",
+          "pdfPageStart": 92,
+          "pdfPageEnd": 93,
+          "chars": 1979
+        },
+        {
+          "title": "实验活动 2",
+          "file": "化学/17-实验活动-2.md",
+          "pdfPageStart": 94,
+          "pdfPageEnd": 94,
+          "chars": 1040
+        },
+        {
+          "title": "实验活动",
+          "file": "化学/18-实验活动.md",
+          "pdfPageStart": 95,
+          "pdfPageEnd": 96,
+          "chars": 981
+        },
+        {
+          "title": "原子结构与元素周期表",
+          "file": "化学/19-原子结构与元素周期表.md",
+          "pdfPageStart": 97,
+          "pdfPageEnd": 113,
+          "chars": 13181
+        },
+        {
+          "title": "元素周期律",
+          "file": "化学/20-元素周期律.md",
+          "pdfPageStart": 114,
+          "pdfPageEnd": 115,
+          "chars": 1416
+        },
+        {
+          "title": "元素周期律",
+          "file": "化学/21-元素周期律.md",
+          "pdfPageStart": 116,
+          "pdfPageEnd": 117,
+          "chars": 2281
+        },
+        {
+          "title": "化学键",
+          "file": "化学/22-化学键.md",
+          "pdfPageStart": 118,
+          "pdfPageEnd": 122,
+          "chars": 3052
+        },
+        {
+          "title": "整理与提升",
+          "file": "化学/23-整理与提升.md",
+          "pdfPageStart": 123,
+          "pdfPageEnd": 126,
+          "chars": 2771
+        },
+        {
+          "title": "实验活动",
+          "file": "化学/24-实验活动.md",
+          "pdfPageStart": 127,
+          "pdfPageEnd": 127,
+          "chars": 683
+        },
+        {
+          "title": "附录Ⅰ",
+          "file": "化学/25-附录Ⅰ.md",
+          "pdfPageStart": 128,
+          "pdfPageEnd": 131,
+          "chars": 2096
+        },
+        {
+          "title": "附录Ⅳ",
+          "file": "化学/26-附录Ⅳ.md",
+          "pdfPageStart": 132,
+          "pdfPageEnd": 132,
+          "chars": 312
+        },
+        {
+          "title": "附录Ⅴ",
+          "file": "化学/27-附录Ⅴ.md",
+          "pdfPageStart": 133,
+          "pdfPageEnd": 133,
+          "chars": 901
+        },
+        {
+          "title": "附录Ⅵ",
+          "file": "化学/28-附录Ⅵ.md",
+          "pdfPageStart": 134,
+          "pdfPageEnd": 139,
+          "chars": 5664
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "book": "数学-必修第一册（人教A版）",
+      "sourcePdf": "E:\\高中系统工程\\学业工作台\\料\\教材资产\\教材PDF完整版\\数学\\数学-必修第一册（人教A版）.pdf",
+      "totalPages": 270,
+      "totalChars": 179123,
+      "imagePages": [
+        268,
+        269
+      ],
+      "sections": [
+        {
+          "title": "前言与目录",
+          "file": "数学/00-前言与目录.md",
+          "pdfPageStart": 1,
+          "pdfPageEnd": 5,
+          "chars": 2669
+        },
+        {
+          "title": "函数的应用 （一） ９３………………………………… 文献阅读与数学写作　函数的形成与发展 ９７…………… 小结 ９９……………………………………………………… 复习参考题３ １００……………………………………………",
+          "file": "数学/01-函数的应用-（一）-９３…………………………………-文献阅读与数学写作-函数的形成与发展-９７……………-小结-９９….md",
+          "pdfPageStart": 6,
+          "pdfPageEnd": 6,
+          "chars": 741
+        },
+        {
+          "title": "三角恒等变换 ２１５……………………………………… 信息技术应用　利用信息技术制作三角函数表 ２２４…… ５．６　函数狔＝犃ｓｉｎ（ω狓＋φ） ２３１…………………………… ５．７　三角函数的应用 ２４２…………………………………… 阅读与思考　振幅、周期、频率、相位 ２５０………… 小结 ２５１……………………………………………………… 复习参考题５ ２５３……………………………………………",
+          "file": "数学/02-三角恒等变换-２１５………………………………………-信息技术应用-利用信息技术制作三角函数表-２２４……-５．６-函数狔.md",
+          "pdfPageStart": 7,
+          "pdfPageEnd": 8,
+          "chars": 1386
+        },
+        {
+          "title": "集合与常用逻辑用语",
+          "file": "数学/03-集合与常用逻辑用语.md",
+          "pdfPageStart": 9,
+          "pdfPageEnd": 43,
+          "chars": 24363
+        },
+        {
+          "title": "一元二次函数、方程和不等式",
+          "file": "数学/04-一元二次函数、方程和不等式.md",
+          "pdfPageStart": 44,
+          "pdfPageEnd": 58,
+          "chars": 9591
+        },
+        {
+          "title": "0.4 0.",
+          "file": "数学/05-0.4-0..md",
+          "pdfPageStart": 59,
+          "pdfPageEnd": 66,
+          "chars": 5576
+        },
+        {
+          "title": "函数的概念与性质",
+          "file": "数学/06-函数的概念与性质.md",
+          "pdfPageStart": 67,
+          "pdfPageEnd": 86,
+          "chars": 14837
+        },
+        {
+          "title": "1 1.5 2 2.5 3 3.5",
+          "file": "数学/07-1-1.5-2-2.5-3-3.5.md",
+          "pdfPageStart": 87,
+          "pdfPageEnd": 122,
+          "chars": 22645
+        },
+        {
+          "title": "２．",
+          "file": "数学/08-２．.md",
+          "pdfPageStart": 123,
+          "pdfPageEnd": 168,
+          "chars": 34655
+        },
+        {
+          "title": "数学建模　建立函数模型解决实际问题",
+          "file": "数学/09-数学建模-建立函数模型解决实际问题.md",
+          "pdfPageStart": 169,
+          "pdfPageEnd": 248,
+          "chars": 49494
+        },
+        {
+          "title": "0.35 0.45 0.55 0.",
+          "file": "数学/10-0.35-0.45-0.55-0..md",
+          "pdfPageStart": 249,
+          "pdfPageEnd": 249,
+          "chars": 610
+        },
+        {
+          "title": "0.03 0.04O",
+          "file": "数学/11-0.03-0.04O.md",
+          "pdfPageStart": 250,
+          "pdfPageEnd": 250,
+          "chars": 680
+        },
+        {
+          "title": "3.",
+          "file": "数学/12-3..md",
+          "pdfPageStart": 251,
+          "pdfPageEnd": 252,
+          "chars": 1215
+        },
+        {
+          "title": "9.3 12.4 15.5 18.6 21.7",
+          "file": "数学/13-9.3-12.4-15.5-18.6-21.7.md",
+          "pdfPageStart": 253,
+          "pdfPageEnd": 270,
+          "chars": 10661
+        }
+      ]
+    },
+    {
+      "subject": "物理",
+      "book": "物理-必修第一册",
+      "sourcePdf": "E:\\高中系统工程\\学业工作台\\料\\教材资产\\教材PDF完整版\\物理\\物理-必修第一册.pdf",
+      "totalPages": 134,
+      "totalChars": 85087,
+      "imagePages": [
+        131,
+        133
+      ],
+      "sections": [
+        {
+          "title": "前言与目录",
+          "file": "物理/00-前言与目录.md",
+          "pdfPageStart": 1,
+          "pdfPageEnd": 3,
+          "chars": 508
+        },
+        {
+          "title": "致同学们",
+          "file": "物理/01-致同学们.md",
+          "pdfPageStart": 4,
+          "pdfPageEnd": 5,
+          "chars": 334
+        },
+        {
+          "title": "致同学们",
+          "file": "物理/02-致同学们.md",
+          "pdfPageStart": 6,
+          "pdfPageEnd": 6,
+          "chars": 683
+        },
+        {
+          "title": "序言",
+          "file": "物理/03-序言.md",
+          "pdfPageStart": 7,
+          "pdfPageEnd": 134,
+          "chars": 83562
+        }
+      ]
+    },
+    {
+      "subject": "生物学",
+      "book": "生物学-必修1-分子与细胞",
+      "sourcePdf": "E:\\高中系统工程\\学业工作台\\料\\教材资产\\教材PDF完整版\\生物学\\生物学-必修1-分子与细胞.pdf",
+      "totalPages": 146,
+      "totalChars": 109142,
+      "imagePages": [
+        141,
+        143,
+        145
+      ],
+      "sections": [
+        {
+          "title": "前言与目录",
+          "file": "生物学/00-前言与目录.md",
+          "pdfPageStart": 1,
+          "pdfPageEnd": 3,
+          "chars": 539
+        },
+        {
+          "title": "科学家访谈  探究微观生命世界的奥秘",
+          "file": "生物学/01-科学家访谈-探究微观生命世界的奥秘.md",
+          "pdfPageStart": 4,
+          "pdfPageEnd": 4,
+          "chars": 846
+        },
+        {
+          "title": "探究・实践 淀粉酶对淀粉和蔗糖的水解作用 .......................",
+          "file": "生物学/02-探究・实践-淀粉酶对淀粉和蔗糖的水解作用-........................md",
+          "pdfPageStart": 5,
+          "pdfPageEnd": 5,
+          "chars": 1109
+        },
+        {
+          "title": "附录  生物学实验室的基本安全规则 ....................................................",
+          "file": "生物学/03-附录-生物学实验室的基本安全规则-............................................md",
+          "pdfPageStart": 6,
+          "pdfPageEnd": 6,
+          "chars": 1175
+        },
+        {
+          "title": "科学家访谈",
+          "file": "生物学/04-科学家访谈.md",
+          "pdfPageStart": 7,
+          "pdfPageEnd": 9,
+          "chars": 2688
+        },
+        {
+          "title": "细胞是生命活动的基本单位",
+          "file": "生物学/05-细胞是生命活动的基本单位.md",
+          "pdfPageStart": 10,
+          "pdfPageEnd": 11,
+          "chars": 1073
+        },
+        {
+          "title": "细胞是生命活动的基本单位",
+          "file": "生物学/06-细胞是生命活动的基本单位.md",
+          "pdfPageStart": 12,
+          "pdfPageEnd": 13,
+          "chars": 1949
+        },
+        {
+          "title": "细胞是生命活动的基本单位",
+          "file": "生物学/07-细胞是生命活动的基本单位.md",
+          "pdfPageStart": 14,
+          "pdfPageEnd": 15,
+          "chars": 1342
+        },
+        {
+          "title": "细胞是生命活动的基本单位",
+          "file": "生物学/08-细胞是生命活动的基本单位.md",
+          "pdfPageStart": 16,
+          "pdfPageEnd": 17,
+          "chars": 1209
+        },
+        {
+          "title": "探究·实践",
+          "file": "生物学/09-探究·实践.md",
+          "pdfPageStart": 18,
+          "pdfPageEnd": 19,
+          "chars": 1218
+        },
+        {
+          "title": "细胞的多样性和统一性",
+          "file": "生物学/10-细胞的多样性和统一性.md",
+          "pdfPageStart": 20,
+          "pdfPageEnd": 20,
+          "chars": 665
+        },
+        {
+          "title": "生物科技进展",
+          "file": "生物学/11-生物科技进展.md",
+          "pdfPageStart": 21,
+          "pdfPageEnd": 25,
+          "chars": 3979
+        },
+        {
+          "title": "细胞中的元素和化合物",
+          "file": "生物学/12-细胞中的元素和化合物.md",
+          "pdfPageStart": 26,
+          "pdfPageEnd": 27,
+          "chars": 1850
+        },
+        {
+          "title": "细胞中的元素和化合物",
+          "file": "生物学/13-细胞中的元素和化合物.md",
+          "pdfPageStart": 28,
+          "pdfPageEnd": 29,
+          "chars": 1736
+        },
+        {
+          "title": "细胞中的无机物",
+          "file": "生物学/14-细胞中的无机物.md",
+          "pdfPageStart": 30,
+          "pdfPageEnd": 31,
+          "chars": 1827
+        },
+        {
+          "title": "细胞中的糖类和脂质",
+          "file": "生物学/15-细胞中的糖类和脂质.md",
+          "pdfPageStart": 32,
+          "pdfPageEnd": 33,
+          "chars": 1531
+        },
+        {
+          "title": "细胞中的糖类和脂质",
+          "file": "生物学/16-细胞中的糖类和脂质.md",
+          "pdfPageStart": 34,
+          "pdfPageEnd": 35,
+          "chars": 1929
+        },
+        {
+          "title": "细胞中的糖类和脂质",
+          "file": "生物学/17-细胞中的糖类和脂质.md",
+          "pdfPageStart": 36,
+          "pdfPageEnd": 37,
+          "chars": 1708
+        },
+        {
+          "title": "蛋白质是生命活动的主要承担者",
+          "file": "生物学/18-蛋白质是生命活动的主要承担者.md",
+          "pdfPageStart": 38,
+          "pdfPageEnd": 39,
+          "chars": 1482
+        },
+        {
+          "title": "蛋白质是生命活动的主要承担者",
+          "file": "生物学/19-蛋白质是生命活动的主要承担者.md",
+          "pdfPageStart": 40,
+          "pdfPageEnd": 41,
+          "chars": 1715
+        },
+        {
+          "title": "蛋白质是生命活动的主要承担者",
+          "file": "生物学/20-蛋白质是生命活动的主要承担者.md",
+          "pdfPageStart": 42,
+          "pdfPageEnd": 43,
+          "chars": 1596
+        },
+        {
+          "title": "核酸是遗传信息的携带者",
+          "file": "生物学/21-核酸是遗传信息的携带者.md",
+          "pdfPageStart": 44,
+          "pdfPageEnd": 47,
+          "chars": 3990
+        },
+        {
+          "title": "细胞膜的结构和功能",
+          "file": "生物学/22-细胞膜的结构和功能.md",
+          "pdfPageStart": 48,
+          "pdfPageEnd": 49,
+          "chars": 1093
+        },
+        {
+          "title": "细胞膜的结构和功能",
+          "file": "生物学/23-细胞膜的结构和功能.md",
+          "pdfPageStart": 50,
+          "pdfPageEnd": 51,
+          "chars": 1513
+        },
+        {
+          "title": "细胞膜的结构和功能",
+          "file": "生物学/24-细胞膜的结构和功能.md",
+          "pdfPageStart": 52,
+          "pdfPageEnd": 53,
+          "chars": 1084
+        },
+        {
+          "title": "细胞膜的结构和功能",
+          "file": "生物学/25-细胞膜的结构和功能.md",
+          "pdfPageStart": 54,
+          "pdfPageEnd": 55,
+          "chars": 1719
+        },
+        {
+          "title": "细胞器之间的分工合作",
+          "file": "生物学/26-细胞器之间的分工合作.md",
+          "pdfPageStart": 56,
+          "pdfPageEnd": 57,
+          "chars": 1069
+        },
+        {
+          "title": "细胞器之间的分工合作",
+          "file": "生物学/27-细胞器之间的分工合作.md",
+          "pdfPageStart": 58,
+          "pdfPageEnd": 59,
+          "chars": 1055
+        },
+        {
+          "title": "细胞器之间的分工合作",
+          "file": "生物学/28-细胞器之间的分工合作.md",
+          "pdfPageStart": 60,
+          "pdfPageEnd": 61,
+          "chars": 1464
+        },
+        {
+          "title": "细胞器之间的分工合作",
+          "file": "生物学/29-细胞器之间的分工合作.md",
+          "pdfPageStart": 62,
+          "pdfPageEnd": 63,
+          "chars": 1465
+        },
+        {
+          "title": "细胞核的结构和功能",
+          "file": "生物学/30-细胞核的结构和功能.md",
+          "pdfPageStart": 64,
+          "pdfPageEnd": 64,
+          "chars": 597
+        },
+        {
+          "title": "第5 节和必修2《遗传与",
+          "file": "生物学/31-第5-节和必修2《遗传与.md",
+          "pdfPageStart": 65,
+          "pdfPageEnd": 65,
+          "chars": 787
+        },
+        {
+          "title": "细胞核的结构和功能",
+          "file": "生物学/32-细胞核的结构和功能.md",
+          "pdfPageStart": 66,
+          "pdfPageEnd": 66,
+          "chars": 813
+        },
+        {
+          "title": "生物科技进展",
+          "file": "生物学/33-生物科技进展.md",
+          "pdfPageStart": 67,
+          "pdfPageEnd": 69,
+          "chars": 3056
+        },
+        {
+          "title": "细胞器——系统内的分工合作",
+          "file": "生物学/34-细胞器——系统内的分工合作.md",
+          "pdfPageStart": 70,
+          "pdfPageEnd": 71,
+          "chars": 958
+        },
+        {
+          "title": "被动运输",
+          "file": "生物学/35-被动运输.md",
+          "pdfPageStart": 72,
+          "pdfPageEnd": 73,
+          "chars": 1600
+        },
+        {
+          "title": "被动运输",
+          "file": "生物学/36-被动运输.md",
+          "pdfPageStart": 74,
+          "pdfPageEnd": 75,
+          "chars": 996
+        },
+        {
+          "title": "被动运输",
+          "file": "生物学/37-被动运输.md",
+          "pdfPageStart": 76,
+          "pdfPageEnd": 77,
+          "chars": 1979
+        },
+        {
+          "title": "主动运输与胞吞、胞吐",
+          "file": "生物学/38-主动运输与胞吞、胞吐.md",
+          "pdfPageStart": 78,
+          "pdfPageEnd": 79,
+          "chars": 1169
+        },
+        {
+          "title": "主动运输与胞吞、胞吐",
+          "file": "生物学/39-主动运输与胞吞、胞吐.md",
+          "pdfPageStart": 80,
+          "pdfPageEnd": 83,
+          "chars": 3549
+        },
+        {
+          "title": "降低化学反应活化能的酶",
+          "file": "生物学/40-降低化学反应活化能的酶.md",
+          "pdfPageStart": 84,
+          "pdfPageEnd": 95,
+          "chars": 9553
+        },
+        {
+          "title": "细胞的能量“货币”ATP",
+          "file": "生物学/41-细胞的能量“货币”ATP.md",
+          "pdfPageStart": 96,
+          "pdfPageEnd": 97,
+          "chars": 1104
+        },
+        {
+          "title": "细胞的能量“货币”ATP",
+          "file": "生物学/42-细胞的能量“货币”ATP.md",
+          "pdfPageStart": 98,
+          "pdfPageEnd": 99,
+          "chars": 1757
+        },
+        {
+          "title": "细胞呼吸的原理和应用",
+          "file": "生物学/43-细胞呼吸的原理和应用.md",
+          "pdfPageStart": 100,
+          "pdfPageEnd": 101,
+          "chars": 1776
+        },
+        {
+          "title": "细胞呼吸的原理和应用",
+          "file": "生物学/44-细胞呼吸的原理和应用.md",
+          "pdfPageStart": 102,
+          "pdfPageEnd": 103,
+          "chars": 1512
+        },
+        {
+          "title": "细胞呼吸的原理和应用",
+          "file": "生物学/45-细胞呼吸的原理和应用.md",
+          "pdfPageStart": 104,
+          "pdfPageEnd": 105,
+          "chars": 1711
+        },
+        {
+          "title": "光合作用与能量转化",
+          "file": "生物学/46-光合作用与能量转化.md",
+          "pdfPageStart": 106,
+          "pdfPageEnd": 119,
+          "chars": 11385
+        },
+        {
+          "title": "细胞的增殖",
+          "file": "生物学/47-细胞的增殖.md",
+          "pdfPageStart": 120,
+          "pdfPageEnd": 121,
+          "chars": 997
+        },
+        {
+          "title": "细胞的增殖",
+          "file": "生物学/48-细胞的增殖.md",
+          "pdfPageStart": 122,
+          "pdfPageEnd": 123,
+          "chars": 913
+        },
+        {
+          "title": "细胞的增殖",
+          "file": "生物学/49-细胞的增殖.md",
+          "pdfPageStart": 124,
+          "pdfPageEnd": 125,
+          "chars": 1665
+        },
+        {
+          "title": "细胞的增殖",
+          "file": "生物学/50-细胞的增殖.md",
+          "pdfPageStart": 126,
+          "pdfPageEnd": 127,
+          "chars": 1270
+        },
+        {
+          "title": "细胞的分化",
+          "file": "生物学/51-细胞的分化.md",
+          "pdfPageStart": 128,
+          "pdfPageEnd": 129,
+          "chars": 1261
+        },
+        {
+          "title": "细胞的分化",
+          "file": "生物学/52-细胞的分化.md",
+          "pdfPageStart": 130,
+          "pdfPageEnd": 131,
+          "chars": 2133
+        },
+        {
+          "title": "细胞的衰老和死亡",
+          "file": "生物学/53-细胞的衰老和死亡.md",
+          "pdfPageStart": 132,
+          "pdfPageEnd": 133,
+          "chars": 1367
+        },
+        {
+          "title": "细胞的衰老和死亡",
+          "file": "生物学/54-细胞的衰老和死亡.md",
+          "pdfPageStart": 134,
+          "pdfPageEnd": 135,
+          "chars": 1650
+        },
+        {
+          "title": "生物科技进展",
+          "file": "生物学/55-生物科技进展.md",
+          "pdfPageStart": 136,
+          "pdfPageEnd": 136,
+          "chars": 872
+        },
+        {
+          "title": "与生物学有关的职业",
+          "file": "生物学/56-与生物学有关的职业.md",
+          "pdfPageStart": 137,
+          "pdfPageEnd": 139,
+          "chars": 2858
+        },
+        {
+          "title": "附录",
+          "file": "生物学/57-附录.md",
+          "pdfPageStart": 140,
+          "pdfPageEnd": 146,
+          "chars": 2236
+        }
+      ]
+    },
+    {
+      "subject": "英语",
+      "book": "英语-必修第一册",
+      "sourcePdf": "E:\\高中系统工程\\学业工作台\\料\\教材资产\\教材PDF完整版\\英语\\英语-必修第一册.pdf",
+      "totalPages": 138,
+      "totalChars": 210125,
+      "imagePages": [
+        7,
+        135,
+        137
+      ],
+      "sections": [
+        {
+          "title": "前言与目录",
+          "file": "英语/00-前言与目录.md",
+          "pdfPageStart": 1,
+          "pdfPageEnd": 7,
+          "chars": 3830
+        },
+        {
+          "title": "WELCOME UNIT",
+          "file": "英语/01-WELCOME-UNIT.md",
+          "pdfPageStart": 8,
+          "pdfPageEnd": 17,
+          "chars": 12115
+        },
+        {
+          "title": "UNIT",
+          "file": "英语/02-UNIT.md",
+          "pdfPageStart": 18,
+          "pdfPageEnd": 29,
+          "chars": 16938
+        },
+        {
+          "title": "UNIT 2 TRAVELLING AROUND",
+          "file": "英语/03-UNIT-2-TRAVELLING-AROUND.md",
+          "pdfPageStart": 30,
+          "pdfPageEnd": 41,
+          "chars": 18435
+        },
+        {
+          "title": "UNIT 3 SPORTS AND FITNESS",
+          "file": "英语/04-UNIT-3-SPORTS-AND-FITNESS.md",
+          "pdfPageStart": 42,
+          "pdfPageEnd": 53,
+          "chars": 18193
+        },
+        {
+          "title": "UNIT 4 NATURAL DISASTERS",
+          "file": "英语/05-UNIT-4-NATURAL-DISASTERS.md",
+          "pdfPageStart": 54,
+          "pdfPageEnd": 65,
+          "chars": 18785
+        },
+        {
+          "title": "UNIT 5 LANGUAGES AROUND THE WORLD",
+          "file": "英语/06-UNIT-5-LANGUAGES-AROUND-THE-WORLD.md",
+          "pdfPageStart": 66,
+          "pdfPageEnd": 138,
+          "chars": 121829
+        }
+      ]
+    },
+    {
+      "subject": "语文",
+      "book": "语文-必修上册",
+      "sourcePdf": "E:\\高中系统工程\\学业工作台\\料\\教材资产\\教材PDF完整版\\语文\\语文-必修上册.pdf",
+      "totalPages": 154,
+      "totalChars": 112170,
+      "imagePages": [
+        152,
+        153
+      ],
+      "sections": [
+        {
+          "title": "前言与目录",
+          "file": "语文/00-前言与目录.md",
+          "pdfPageStart": 1,
+          "pdfPageEnd": 35,
+          "chars": 20146
+        },
+        {
+          "title": "单元学习任务",
+          "file": "语文/01-单元学习任务.md",
+          "pdfPageStart": 36,
+          "pdfPageEnd": 37,
+          "chars": 1412
+        },
+        {
+          "title": "劳动改造世界，劳动创造文明。崇尚劳动，尊",
+          "file": "语文/02-劳动改造世界，劳动创造文明。崇尚劳动，尊.md",
+          "pdfPageStart": 38,
+          "pdfPageEnd": 63,
+          "chars": 18895
+        },
+        {
+          "title": "优美的古诗词是中华传统文化的瑰宝，蕴含着中",
+          "file": "语文/03-优美的古诗词是中华传统文化的瑰宝，蕴含着中.md",
+          "pdfPageStart": 64,
+          "pdfPageEnd": 77,
+          "chars": 11206
+        },
+        {
+          "title": "家乡文化生活",
+          "file": "语文/04-家乡文化生活.md",
+          "pdfPageStart": 78,
+          "pdfPageEnd": 85,
+          "chars": 5683
+        },
+        {
+          "title": "整本书阅读",
+          "file": "语文/05-整本书阅读.md",
+          "pdfPageStart": 86,
+          "pdfPageEnd": 89,
+          "chars": 2455
+        },
+        {
+          "title": "学习是永恒的话题。从《礼记·学记》中的“玉",
+          "file": "语文/06-学习是永恒的话题。从《礼记·学记》中的“玉.md",
+          "pdfPageStart": 90,
+          "pdfPageEnd": 131,
+          "chars": 35391
+        },
+        {
+          "title": "词语积累与词语解释",
+          "file": "语文/07-词语积累与词语解释.md",
+          "pdfPageStart": 132,
+          "pdfPageEnd": 154,
+          "chars": 16982
+        }
+      ]
+    }
+  ]
+}

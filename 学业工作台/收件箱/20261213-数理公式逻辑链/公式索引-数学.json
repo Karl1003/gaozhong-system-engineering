@@ -1,0 +1,1735 @@
+[
+ {
+  "id": "SX-F-001",
+  "subject": "数学",
+  "name": "子集关系",
+  "formula": "A⊆B ⇔ 任意 x∈A，都有 x∈B",
+  "variables": [
+   {
+    "symbol": "A",
+    "meaning": "第一个集合",
+    "unit": "—"
+   },
+   {
+    "symbol": "B",
+    "meaning": "第二个集合",
+    "unit": "—"
+   }
+  ],
+  "conditions": "A、B 为同一全集下的集合；元素一一对应比较。",
+  "source": "卡片 SX-GN-298",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-002",
+  "subject": "数学",
+  "name": "真子集",
+  "formula": "A⊊B ⇔ A⊆B 且 B 中至少有一个元素不属于 A",
+  "variables": [
+   {
+    "symbol": "A",
+    "meaning": "子集",
+    "unit": "—"
+   },
+   {
+    "symbol": "B",
+    "meaning": "母集",
+    "unit": "—"
+   }
+  ],
+  "conditions": "A≠B；排除两集合相等情形。",
+  "source": "卡片 SX-GN-313",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-003",
+  "subject": "数学",
+  "name": "交集",
+  "formula": "A∩B = {x | x∈A 且 x∈B}",
+  "variables": [
+   {
+    "symbol": "A",
+    "meaning": "集合 A",
+    "unit": "—"
+   },
+   {
+    "symbol": "B",
+    "meaning": "集合 B",
+    "unit": "—"
+   },
+   {
+    "symbol": "x",
+    "meaning": "交集中的元素",
+    "unit": "—"
+   }
+  ],
+  "conditions": "两集合的公共元素组成；结果不大于任一集合。",
+  "source": "卡片 SX-GN-030 / SX-GN-288",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-004",
+  "subject": "数学",
+  "name": "并集",
+  "formula": "A∪B = {x | x∈A 或 x∈B}",
+  "variables": [
+   {
+    "symbol": "A",
+    "meaning": "集合 A",
+    "unit": "—"
+   },
+   {
+    "symbol": "B",
+    "meaning": "集合 B",
+    "unit": "—"
+   },
+   {
+    "symbol": "x",
+    "meaning": "并集中的元素",
+    "unit": "—"
+   }
+  ],
+  "conditions": "属于 A 或属于 B 的所有元素；重复元素只计一次。",
+  "source": "卡片 SX-GN-037 / SX-GN-301",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-005",
+  "subject": "数学",
+  "name": "补集",
+  "formula": "∁ᵤA = {x | x∈U 且 x∉A}",
+  "variables": [
+   {
+    "symbol": "U",
+    "meaning": "全集",
+    "unit": "—"
+   },
+   {
+    "symbol": "A",
+    "meaning": "U 的子集",
+    "unit": "—"
+   },
+   {
+    "symbol": "x",
+    "meaning": "补集中的元素",
+    "unit": "—"
+   }
+  ],
+  "conditions": "A 必须是 U 的子集；结果随全集 U 改变。",
+  "source": "卡片 SX-GN-038 / SX-GN-314",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-006",
+  "subject": "数学",
+  "name": "集合相等",
+  "formula": "A=B ⇔ A⊆B 且 B⊆A",
+  "variables": [
+   {
+    "symbol": "A",
+    "meaning": "集合 A",
+    "unit": "—"
+   },
+   {
+    "symbol": "B",
+    "meaning": "集合 B",
+    "unit": "—"
+   }
+  ],
+  "conditions": "两集合元素完全相同；互为子集。",
+  "source": "卡片 SX-C-1187",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-007",
+  "subject": "数学",
+  "name": "充分条件",
+  "formula": "p⇒q（由 p 可以推出 q）",
+  "variables": [
+   {
+    "symbol": "p",
+    "meaning": "条件命题",
+    "unit": "—"
+   },
+   {
+    "symbol": "q",
+    "meaning": "结论命题",
+    "unit": "—"
+   }
+  ],
+  "conditions": "只要求 p→q 成立，不要求 q→p 成立。",
+  "source": "卡片 SX-GN-293",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-008",
+  "subject": "数学",
+  "name": "必要条件",
+  "formula": "q⇒p（由 q 可以推出 p）",
+  "variables": [
+   {
+    "symbol": "p",
+    "meaning": "条件命题",
+    "unit": "—"
+   },
+   {
+    "symbol": "q",
+    "meaning": "结论命题",
+    "unit": "—"
+   }
+  ],
+  "conditions": "q 成立必须先有 p；方向为结论反推条件。",
+  "source": "卡片 SX-GN-306",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-009",
+  "subject": "数学",
+  "name": "充要条件",
+  "formula": "p⇔q ⇔ p⇒q 且 q⇒p",
+  "variables": [
+   {
+    "symbol": "p",
+    "meaning": "条件命题",
+    "unit": "—"
+   },
+   {
+    "symbol": "q",
+    "meaning": "结论命题",
+    "unit": "—"
+   }
+  ],
+  "conditions": "两个方向推出关系都成立；p 与 q 等价。",
+  "source": "卡片 SX-GN-292 / SX-GN-294",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-010",
+  "subject": "数学",
+  "name": "全称量词",
+  "formula": "∀x, P(x)（对任意 x 都有 P(x) 成立）",
+  "variables": [
+   {
+    "symbol": "x",
+    "meaning": "指定范围内的任意对象",
+    "unit": "—"
+   },
+   {
+    "symbol": "P(x)",
+    "meaning": "关于 x 的命题",
+    "unit": "—"
+   }
+  ],
+  "conditions": "全称命题为假只需给出一个反例。",
+  "source": "卡片 SX-GN-295",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-011",
+  "subject": "数学",
+  "name": "存在量词",
+  "formula": "∃x, P(x)（存在至少一个 x 使 P(x) 成立）",
+  "variables": [
+   {
+    "symbol": "x",
+    "meaning": "范围内的个别对象",
+    "unit": "—"
+   },
+   {
+    "symbol": "P(x)",
+    "meaning": "关于 x 的命题",
+    "unit": "—"
+   }
+  ],
+  "conditions": "存在命题为真只需举出一个实例。",
+  "source": "卡片 SX-GN-299",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-012",
+  "subject": "数学",
+  "name": "n 元集合子集个数",
+  "formula": "含 n 个元素的集合共有 2ⁿ 个子集；真子集 2ⁿ−1 个",
+  "variables": [
+   {
+    "symbol": "n",
+    "meaning": "集合所含元素个数",
+    "unit": "个"
+   }
+  ],
+  "conditions": "n 为非负整数；空集与自身都计入子集。",
+  "source": "教材 数学必修一（人教A版）p9（习题 1.1）",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-013",
+  "subject": "数学",
+  "name": "数轴上两点距离",
+  "formula": "AB = |a−b|",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "点 A 的坐标",
+    "unit": "—"
+   },
+   {
+    "symbol": "b",
+    "meaning": "点 B 的坐标",
+    "unit": "—"
+   }
+  ],
+  "conditions": "一维数轴上；距离为非负数。",
+  "source": "卡片 SX-GN-287",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-014",
+  "subject": "数学",
+  "name": "数轴中点坐标",
+  "formula": "x = (a+b)/2",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "左端点坐标",
+    "unit": "—"
+   },
+   {
+    "symbol": "b",
+    "meaning": "右端点坐标",
+    "unit": "—"
+   },
+   {
+    "symbol": "x",
+    "meaning": "中点坐标",
+    "unit": "—"
+   }
+  ],
+  "conditions": "数轴上两点的算术平均；与顺序无关。",
+  "source": "卡片 SX-GN-275",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-015",
+  "subject": "数学",
+  "name": "不等式传递性",
+  "formula": "a>b 且 b>c ⇒ a>c",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "实数",
+    "unit": "—"
+   },
+   {
+    "symbol": "b",
+    "meaning": "实数",
+    "unit": "—"
+   },
+   {
+    "symbol": "c",
+    "meaning": "实数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "三个量同向比较；可连写 a>b>c。",
+  "source": "卡片 SX-GN-276",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-016",
+  "subject": "数学",
+  "name": "同向不等式相加",
+  "formula": "a>b 且 c>d ⇒ a+c>b+d",
+  "variables": [
+   {
+    "symbol": "a,b,c,d",
+    "meaning": "实数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "两不等号方向相同；两边分别相加。",
+  "source": "卡片 SX-GN-278 / SX-GN-281",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-017",
+  "subject": "数学",
+  "name": "作差比较法",
+  "formula": "a−b>0 ⇔ a>b；a−b=0 ⇔ a=b；a−b<0 ⇔ a<b",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "被比较的实数",
+    "unit": "—"
+   },
+   {
+    "symbol": "b",
+    "meaning": "被比较的实数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "通过差的符号判断大小；适用于任意实数。",
+  "source": "卡片 SX-GN-058",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-018",
+  "subject": "数学",
+  "name": "平方和不等式",
+  "formula": "a²+b² ≥ 2ab（等号当且仅当 a=b）",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "实数",
+    "unit": "—"
+   },
+   {
+    "symbol": "b",
+    "meaning": "实数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "a、b 为任意实数；移项得 (a−b)²≥0。",
+  "source": "教材 数学必修一（人教A版）p45（2.2 基本不等式）",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-019",
+  "subject": "数学",
+  "name": "基本不等式（均值不等式）",
+  "formula": "√(ab) ≤ (a+b)/2（等号当且仅当 a=b）",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "正数",
+    "unit": "—"
+   },
+   {
+    "symbol": "b",
+    "meaning": "正数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "A版教材表述为 a>0，b>0；求最值须验证等号能取到。",
+  "source": "卡片 SX-GN-279",
+  "errors": "卡片 SX-GN-280 称“a，b 还可以为零”，A版教材 p45 未给此放宽表述，存疑待核。"
+ },
+ {
+  "id": "SX-F-020",
+  "subject": "数学",
+  "name": "算术平均值",
+  "formula": "A = (a+b)/2",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "正数",
+    "unit": "—"
+   },
+   {
+    "symbol": "b",
+    "meaning": "正数",
+    "unit": "—"
+   },
+   {
+    "symbol": "A",
+    "meaning": "算术平均值",
+    "unit": "—"
+   }
+  ],
+  "conditions": "两个正数之和的一半；对应数轴中点。",
+  "source": "卡片 SX-GN-282",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-021",
+  "subject": "数学",
+  "name": "几何平均值",
+  "formula": "G = √(ab)",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "非负数",
+    "unit": "—"
+   },
+   {
+    "symbol": "b",
+    "meaning": "非负数",
+    "unit": "—"
+   },
+   {
+    "symbol": "G",
+    "meaning": "几何平均值",
+    "unit": "—"
+   }
+  ],
+  "conditions": "被开方数非负；卡片写 a,b>0，边界条件待核 B版原页。",
+  "source": "卡片 SX-GN-277",
+  "errors": "条件边界存疑：教材常见口径为 a≥0，b≥0。"
+ },
+ {
+  "id": "SX-F-022",
+  "subject": "数学",
+  "name": "一元二次方程判别式",
+  "formula": "Δ = b²−4ac",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "二次项系数，a≠0",
+    "unit": "—"
+   },
+   {
+    "symbol": "b",
+    "meaning": "一次项系数",
+    "unit": "—"
+   },
+   {
+    "symbol": "c",
+    "meaning": "常数项",
+    "unit": "—"
+   }
+  ],
+  "conditions": "方程 ax²+bx+c=0（a≠0）；Δ>0 两不等实根，Δ=0 两相等实根，Δ<0 无实根。",
+  "source": "卡片 SX-GN-265",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-023",
+  "subject": "数学",
+  "name": "一元二次方程求根公式",
+  "formula": "x = [−b ± √(b²−4ac)] / (2a)",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "二次项系数，a≠0",
+    "unit": "—"
+   },
+   {
+    "symbol": "b",
+    "meaning": "一次项系数",
+    "unit": "—"
+   },
+   {
+    "symbol": "c",
+    "meaning": "常数项",
+    "unit": "—"
+   }
+  ],
+  "conditions": "Δ≥0 时在实数范围内成立；两根关于 −b/(2a) 对称。",
+  "source": "教材 数学必修一（人教A版）p50（2.3）",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-024",
+  "subject": "数学",
+  "name": "根与系数的关系（韦达定理）",
+  "formula": "x₁+x₂ = −b/a；x₁·x₂ = c/a",
+  "variables": [
+   {
+    "symbol": "x₁,x₂",
+    "meaning": "方程的两个实根",
+    "unit": "—"
+   },
+   {
+    "symbol": "a,b,c",
+    "meaning": "方程系数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "Δ≥0；二次项系数 a≠0。",
+  "source": "卡片 SX-GN-272",
+  "errors": "卡片正文只命名结论，未写出关系式本身，公式内容待补。"
+ },
+ {
+  "id": "SX-F-025",
+  "subject": "数学",
+  "name": "积定和最小",
+  "formula": "若 ab=P（定值，a,b>0），则 a+b ≥ 2√P",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "正数",
+    "unit": "—"
+   },
+   {
+    "symbol": "b",
+    "meaning": "正数",
+    "unit": "—"
+   },
+   {
+    "symbol": "P",
+    "meaning": "两数之积，定值",
+    "unit": "—"
+   }
+  ],
+  "conditions": "积为定值、两数为正；等号当且仅当 a=b。",
+  "source": "卡片 SX-C-1342 / SX-C-1343",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-026",
+  "subject": "数学",
+  "name": "和定积最大",
+  "formula": "若 a+b=S（定值，a,b>0），则 ab ≤ S²/4",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "正数",
+    "unit": "—"
+   },
+   {
+    "symbol": "b",
+    "meaning": "正数",
+    "unit": "—"
+   },
+   {
+    "symbol": "S",
+    "meaning": "两数之和，定值",
+    "unit": "—"
+   }
+  ],
+  "conditions": "和为定值、两数为正；等号当且仅当 a=b。",
+  "source": "卡片 SX-C-1342",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-027",
+  "subject": "数学",
+  "name": "对勾型不等式",
+  "formula": "x + 1/x ≥ 2（x>0，等号当且仅当 x=1）",
+  "variables": [
+   {
+    "symbol": "x",
+    "meaning": "正数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "x>0；若 x<0 则 x+1/x ≤ −2。",
+  "source": "教材 数学必修一（人教A版）p45",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-028",
+  "subject": "数学",
+  "name": "一元二次不等式解集（a>0，Δ>0）",
+  "formula": "ax²+bx+c>0 ⇒ x<x₁ 或 x>x₂；ax²+bx+c<0 ⇒ x₁<x<x₂",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "二次项系数，a>0",
+    "unit": "—"
+   },
+   {
+    "symbol": "x₁,x₂",
+    "meaning": "对应方程的两根，x₁<x₂",
+    "unit": "—"
+   }
+  ],
+  "conditions": "二次项系数为正；开口方向改变时不等号方向随之改变。",
+  "source": "卡片 SX-GN-271",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-029",
+  "subject": "数学",
+  "name": "增函数定义",
+  "formula": "∀x₁,x₂∈I，x₁<x₂ ⇒ f(x₁)<f(x₂)",
+  "variables": [
+   {
+    "symbol": "I",
+    "meaning": "给定区间",
+    "unit": "—"
+   },
+   {
+    "symbol": "x₁,x₂",
+    "meaning": "区间内任意两点",
+    "unit": "—"
+   },
+   {
+    "symbol": "f",
+    "meaning": "被考察的函数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "区间 I 含于定义域；严格递增用 <，非严格递增用 ≤。",
+  "source": "卡片 SX-GN-013",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-030",
+  "subject": "数学",
+  "name": "减函数定义",
+  "formula": "∀x₁,x₂∈I，x₁<x₂ ⇒ f(x₁)>f(x₂)",
+  "variables": [
+   {
+    "symbol": "I",
+    "meaning": "给定区间",
+    "unit": "—"
+   },
+   {
+    "symbol": "x₁,x₂",
+    "meaning": "区间内任意两点",
+    "unit": "—"
+   },
+   {
+    "symbol": "f",
+    "meaning": "被考察的函数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "区间 I 含于定义域；严格递减用 >。",
+  "source": "卡片 SX-GN-005",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-031",
+  "subject": "数学",
+  "name": "偶函数",
+  "formula": "f(−x) = f(x)（定义域关于原点对称）",
+  "variables": [
+   {
+    "symbol": "x",
+    "meaning": "定义域内任意自变量",
+    "unit": "—"
+   },
+   {
+    "symbol": "f",
+    "meaning": "被考察的函数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "定义域 D 关于原点对称；图象关于 y 轴对称。",
+  "source": "卡片 SX-GN-004",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-032",
+  "subject": "数学",
+  "name": "奇函数",
+  "formula": "f(−x) = −f(x)（定义域关于原点对称）",
+  "variables": [
+   {
+    "symbol": "x",
+    "meaning": "定义域内任意自变量",
+    "unit": "—"
+   },
+   {
+    "symbol": "f",
+    "meaning": "被考察的函数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "定义域关于原点对称；若 0∈D，则 f(0)=0；图象关于原点对称。",
+  "source": "卡片 SX-GN-014",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-033",
+  "subject": "数学",
+  "name": "最大值定义",
+  "formula": "∀x∈D，f(x) ≤ f(x₀)，则 f(x₀) 为最大值，x₀ 为最大值点",
+  "variables": [
+   {
+    "symbol": "D",
+    "meaning": "定义域",
+    "unit": "—"
+   },
+   {
+    "symbol": "x₀",
+    "meaning": "取到最大值的自变量",
+    "unit": "—"
+   },
+   {
+    "symbol": "f",
+    "meaning": "被考察的函数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "最大值必须被某点取到；上界可以取不到。",
+  "source": "卡片 SX-GN-022",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-034",
+  "subject": "数学",
+  "name": "最小值定义",
+  "formula": "∀x∈D，f(x) ≥ f(x₀)，则 f(x₀) 为最小值，x₀ 为最小值点",
+  "variables": [
+   {
+    "symbol": "D",
+    "meaning": "定义域",
+    "unit": "—"
+   },
+   {
+    "symbol": "x₀",
+    "meaning": "取到最小值的自变量",
+    "unit": "—"
+   },
+   {
+    "symbol": "f",
+    "meaning": "被考察的函数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "最小值必须被某点取到；开区间端点可能取不到。",
+  "source": "卡片 SX-GN-023",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-035",
+  "subject": "数学",
+  "name": "平均变化率",
+  "formula": "Δy/Δx = [f(x₂)−f(x₁)] / (x₂−x₁)",
+  "variables": [
+   {
+    "symbol": "x₁,x₂",
+    "meaning": "区间两端自变量",
+    "unit": "—"
+   },
+   {
+    "symbol": "Δy",
+    "meaning": "函数值之差",
+    "unit": "—"
+   },
+   {
+    "symbol": "Δx",
+    "meaning": "自变量之差，Δx≠0",
+    "unit": "—"
+   }
+  ],
+  "conditions": "x₁≠x₂；区间含于定义域。",
+  "source": "卡片 SX-GN-318",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-036",
+  "subject": "数学",
+  "name": "函数零点",
+  "formula": "f(α)=0，则 α 为函数 y=f(x) 的零点",
+  "variables": [
+   {
+    "symbol": "α",
+    "meaning": "使函数值为零的实数",
+    "unit": "—"
+   },
+   {
+    "symbol": "f",
+    "meaning": "被考察的函数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "零点是实数（数），不是图象上的交点坐标。",
+  "source": "卡片 SX-GN-028",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-037",
+  "subject": "数学",
+  "name": "零点存在定理",
+  "formula": "f 在 [a,b] 上图象连续不断，且 f(a)·f(b)<0 ⇒ 区间 (a,b) 内存在零点",
+  "variables": [
+   {
+    "symbol": "a,b",
+    "meaning": "闭区间端点",
+    "unit": "—"
+   },
+   {
+    "symbol": "f",
+    "meaning": "被考察的函数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "连续 + 端点值异号；条件充分非必要，f(a)f(b)>0 也可能有零点。",
+  "source": "卡片 SX-GN-007",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-038",
+  "subject": "数学",
+  "name": "幂函数",
+  "formula": "y = x^α（α 为常数）",
+  "variables": [
+   {
+    "symbol": "x",
+    "meaning": "自变量",
+    "unit": "—"
+   },
+   {
+    "symbol": "α",
+    "meaning": "幂指数，常数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "底数为自变量；α∈R；常见 α=1,2,3,1/2,−1。",
+  "source": "教材 数学必修一（人教A版）p89（3.3 幂函数）",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-039",
+  "subject": "数学",
+  "name": "常数函数",
+  "formula": "f(x) = c（c 为常数）",
+  "variables": [
+   {
+    "symbol": "x",
+    "meaning": "定义域内任意自变量",
+    "unit": "—"
+   },
+   {
+    "symbol": "c",
+    "meaning": "恒定函数值",
+    "unit": "—"
+   }
+  ],
+  "conditions": "值域只有一个元素；k=0 时一次函数退化为常数函数。",
+  "source": "卡片 SX-GN-016",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-040",
+  "subject": "数学",
+  "name": "区间表示",
+  "formula": "闭区间 [a,b]={x|a≤x≤b}；开区间 (a,b)={x|a<x<b}；半开半闭 [a,b)、(a,b]",
+  "variables": [
+   {
+    "symbol": "a,b",
+    "meaning": "区间端点，a<b",
+    "unit": "—"
+   },
+   {
+    "symbol": "x",
+    "meaning": "区间内实数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "只表示连续实数集；离散集合必须用描述法。",
+  "source": "卡片 SX-GN-032 / SX-GN-043 / SX-GN-303",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-041",
+  "subject": "数学",
+  "name": "取整函数（高斯函数）",
+  "formula": "y=[x]，[x]=不超过 x 的最大整数",
+  "variables": [
+   {
+    "symbol": "x",
+    "meaning": "自变量",
+    "unit": "—"
+   },
+   {
+    "symbol": "[x]",
+    "meaning": "不超过 x 的最大整数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "标准定义下定义域为 R、值域为 Z；负数向负无穷截断。",
+  "source": "卡片 SX-GN-049（对照教材 p81 习题 13）",
+  "errors": "卡片写“定义域是 Q，值域是 R”，与标准定义（定义域 R、值域 Z）不符，判错。"
+ },
+ {
+  "id": "SX-F-042",
+  "subject": "数学",
+  "name": "边际函数",
+  "formula": "Mf(x) = f(x+1) − f(x)",
+  "variables": [
+   {
+    "symbol": "x",
+    "meaning": "自变量",
+    "unit": "—"
+   },
+   {
+    "symbol": "f",
+    "meaning": "被考察的函数",
+    "unit": "—"
+   },
+   {
+    "symbol": "Mf",
+    "meaning": "边际函数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "B版建模活动概念；A版必修一未收录，缺 B版原页核对。",
+  "source": "卡片 SX-GN-026",
+  "errors": "来源版本存疑：概念出自 B版数学建模活动。"
+ },
+ {
+  "id": "SX-F-043",
+  "subject": "数学",
+  "name": "函数定义域",
+  "formula": "D = {x | x∈A}（自变量取值的数集）",
+  "variables": [
+   {
+    "symbol": "A",
+    "meaning": "给定非空实数集",
+    "unit": "—"
+   },
+   {
+    "symbol": "x",
+    "meaning": "自变量",
+    "unit": "—"
+   }
+  ],
+  "conditions": "一切性质讨论以定义域为前置；必须写成集合或区间。",
+  "source": "卡片 SX-GN-015",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-044",
+  "subject": "数学",
+  "name": "函数值域",
+  "formula": "{y | y=f(x), x∈A}",
+  "variables": [
+   {
+    "symbol": "A",
+    "meaning": "定义域",
+    "unit": "—"
+   },
+   {
+    "symbol": "y",
+    "meaning": "函数值",
+    "unit": "—"
+   },
+   {
+    "symbol": "f",
+    "meaning": "对应关系",
+    "unit": "—"
+   }
+  ],
+  "conditions": "先定定义域再求值域；换元后须写清新元范围。",
+  "source": "卡片 SX-GN-003",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-045",
+  "subject": "数学",
+  "name": "分数指数幂",
+  "formula": "a^(m/n) = ⁿ√(aᵐ)（a>0，m,n∈N*，n>1）",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "底数，a>0",
+    "unit": "—"
+   },
+   {
+    "symbol": "m,n",
+    "meaning": "正整数，n>1",
+    "unit": "—"
+   }
+  ],
+  "conditions": "底数为正；负分数指数幂 a^(−m/n)=1/ⁿ√(aᵐ)。",
+  "source": "教材 数学必修一（人教A版）p106（4.1 指数）",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-046",
+  "subject": "数学",
+  "name": "同底幂相乘",
+  "formula": "aʳ·aˢ = a^(r+s)（a>0）",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "底数，a>0",
+    "unit": "—"
+   },
+   {
+    "symbol": "r,s",
+    "meaning": "实数指数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "底数相同且为正；指数相加。",
+  "source": "教材 数学必修一（人教A版）p107",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-047",
+  "subject": "数学",
+  "name": "幂的乘方",
+  "formula": "(aʳ)ˢ = a^(rs)（a>0）",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "底数，a>0",
+    "unit": "—"
+   },
+   {
+    "symbol": "r,s",
+    "meaning": "实数指数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "底数为正；指数相乘。",
+  "source": "教材 数学必修一（人教A版）p107",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-048",
+  "subject": "数学",
+  "name": "积的乘方",
+  "formula": "(ab)ʳ = aʳ·bʳ（a>0，b>0）",
+  "variables": [
+   {
+    "symbol": "a,b",
+    "meaning": "正实数",
+    "unit": "—"
+   },
+   {
+    "symbol": "r",
+    "meaning": "实数指数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "两个底数都为正。",
+  "source": "教材 数学必修一（人教A版）p107",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-049",
+  "subject": "数学",
+  "name": "指数函数",
+  "formula": "y = aˣ（a>0，a≠1）",
+  "variables": [
+   {
+    "symbol": "x",
+    "meaning": "自变量，x∈R",
+    "unit": "—"
+   },
+   {
+    "symbol": "a",
+    "meaning": "底数，a>0 且 a≠1",
+    "unit": "—"
+   }
+  ],
+  "conditions": "a>1 时单调递增；0<a<1 时单调递减；图象恒过 (0,1)。",
+  "source": "教材 数学必修一（人教A版）p111（4.2 指数函数）",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-050",
+  "subject": "数学",
+  "name": "对数定义",
+  "formula": "aˣ = N ⇔ x = logₐN（a>0，a≠1，N>0）",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "底数，a>0 且 a≠1",
+    "unit": "—"
+   },
+   {
+    "symbol": "N",
+    "meaning": "真数，N>0",
+    "unit": "—"
+   },
+   {
+    "symbol": "x",
+    "meaning": "以 a 为底 N 的对数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "负数与 0 没有对数；指数式与对数式互化。",
+  "source": "教材 数学必修一（人教A版）p122（4.3 对数）",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-051",
+  "subject": "数学",
+  "name": "对数基本恒等式",
+  "formula": "logₐ1 = 0；logₐa = 1",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "底数，a>0 且 a≠1",
+    "unit": "—"
+   }
+  ],
+  "conditions": "底数合法；1 的对数为 0，底数的对数为 1。",
+  "source": "教材 数学必修一（人教A版）p123",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-052",
+  "subject": "数学",
+  "name": "对数的积",
+  "formula": "logₐ(MN) = logₐM + logₐN",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "底数，a>0 且 a≠1",
+    "unit": "—"
+   },
+   {
+    "symbol": "M,N",
+    "meaning": "真数，M>0，N>0",
+    "unit": "—"
+   }
+  ],
+  "conditions": "M、N 均为正；积的对数等于对数之和。",
+  "source": "教材 数学必修一（人教A版）p125",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-053",
+  "subject": "数学",
+  "name": "对数的商",
+  "formula": "logₐ(M/N) = logₐM − logₐN",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "底数，a>0 且 a≠1",
+    "unit": "—"
+   },
+   {
+    "symbol": "M,N",
+    "meaning": "真数，M>0，N>0",
+    "unit": "—"
+   }
+  ],
+  "conditions": "M、N 均为正；商的对数等于对数之差。",
+  "source": "教材 数学必修一（人教A版）p125",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-054",
+  "subject": "数学",
+  "name": "对数的幂",
+  "formula": "logₐMⁿ = n·logₐM（M>0）",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "底数，a>0 且 a≠1",
+    "unit": "—"
+   },
+   {
+    "symbol": "M",
+    "meaning": "真数，M>0",
+    "unit": "—"
+   },
+   {
+    "symbol": "n",
+    "meaning": "实数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "真数为正；幂指数提到对数前面。",
+  "source": "教材 数学必修一（人教A版）p125",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-055",
+  "subject": "数学",
+  "name": "换底公式",
+  "formula": "logₐb = log_c b / log_c a（c>0，c≠1）",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "原底数，a>0 且 a≠1",
+    "unit": "—"
+   },
+   {
+    "symbol": "b",
+    "meaning": "真数，b>0",
+    "unit": "—"
+   },
+   {
+    "symbol": "c",
+    "meaning": "新底数，c>0 且 c≠1",
+    "unit": "—"
+   }
+  ],
+  "conditions": "新底数合法；常用于取常用对数或自然对数计算。",
+  "source": "教材 数学必修一（人教A版）p127",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-056",
+  "subject": "数学",
+  "name": "对数函数",
+  "formula": "y = logₐx（a>0，a≠1）",
+  "variables": [
+   {
+    "symbol": "x",
+    "meaning": "自变量，x>0",
+    "unit": "—"
+   },
+   {
+    "symbol": "a",
+    "meaning": "底数，a>0 且 a≠1",
+    "unit": "—"
+   }
+  ],
+  "conditions": "定义域 (0,+∞)；图象恒过 (1,0)；与同底指数函数互为反函数。",
+  "source": "教材 数学必修一（人教A版）p130（4.4 对数函数）",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-057",
+  "subject": "数学",
+  "name": "指数式与对数式互化",
+  "formula": "aˣ = N ⟺ logₐN = x",
+  "variables": [
+   {
+    "symbol": "a",
+    "meaning": "底数，a>0 且 a≠1",
+    "unit": "—"
+   },
+   {
+    "symbol": "N",
+    "meaning": "真数，N>0",
+    "unit": "—"
+   },
+   {
+    "symbol": "x",
+    "meaning": "对数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "底数、真数条件同对数定义；两边一一对应。",
+  "source": "教材 数学必修一（人教A版）p122",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-058",
+  "subject": "数学",
+  "name": "终边相同的角",
+  "formula": "S = {β | β = α + k·360°，k∈Z}",
+  "variables": [
+   {
+    "symbol": "α",
+    "meaning": "基准角",
+    "unit": "—"
+   },
+   {
+    "symbol": "β",
+    "meaning": "与 α 终边相同的角",
+    "unit": "—"
+   },
+   {
+    "symbol": "k",
+    "meaning": "整数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "相差整数个周角；角的终边重合。",
+  "source": "教材 数学必修一（人教A版）p170（5.1 任意角和弧度制）",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-059",
+  "subject": "数学",
+  "name": "弧度定义",
+  "formula": "|α| = l / r",
+  "variables": [
+   {
+    "symbol": "α",
+    "meaning": "圆心角（弧度）",
+    "unit": "rad"
+   },
+   {
+    "symbol": "l",
+    "meaning": "弧长",
+    "unit": "m"
+   },
+   {
+    "symbol": "r",
+    "meaning": "半径",
+    "unit": "m"
+   }
+  ],
+  "conditions": "α 的正负由旋转方向决定；逆时针为正、顺时针为负。",
+  "source": "教材 数学必修一（人教A版）p172",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-060",
+  "subject": "数学",
+  "name": "角度与弧度换算",
+  "formula": "1° = π/180 rad ≈ 0.01745 rad；1 rad = (180/π)° ≈ 57.30°",
+  "variables": [
+   {
+    "symbol": "°",
+    "meaning": "角度单位",
+    "unit": "°"
+   },
+   {
+    "symbol": "rad",
+    "meaning": "弧度单位",
+    "unit": "rad"
+   }
+  ],
+  "conditions": "180°=π rad；弧度制下角的集合与实数集一一对应。",
+  "source": "教材 数学必修一（人教A版）p173",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-061",
+  "subject": "数学",
+  "name": "扇形弧长",
+  "formula": "l = αR",
+  "variables": [
+   {
+    "symbol": "α",
+    "meaning": "圆心角（弧度），0<α<2π",
+    "unit": "rad"
+   },
+   {
+    "symbol": "R",
+    "meaning": "半径",
+    "unit": "m"
+   },
+   {
+    "symbol": "l",
+    "meaning": "弧长",
+    "unit": "m"
+   }
+  ],
+  "conditions": "圆心角用弧度制；角度制下 l=nπR/180。",
+  "source": "教材 数学必修一（人教A版）p174",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-062",
+  "subject": "数学",
+  "name": "扇形面积（角度式）",
+  "formula": "S = (1/2)·α·R²",
+  "variables": [
+   {
+    "symbol": "α",
+    "meaning": "圆心角（弧度），0<α<2π",
+    "unit": "rad"
+   },
+   {
+    "symbol": "R",
+    "meaning": "半径",
+    "unit": "m"
+   },
+   {
+    "symbol": "S",
+    "meaning": "扇形面积",
+    "unit": "m²"
+   }
+  ],
+  "conditions": "圆心角用弧度制；角度制下 S=nπR²/360。",
+  "source": "教材 数学必修一（人教A版）p174",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-063",
+  "subject": "数学",
+  "name": "扇形面积（弧长式）",
+  "formula": "S = (1/2)·l·R",
+  "variables": [
+   {
+    "symbol": "l",
+    "meaning": "弧长",
+    "unit": "m"
+   },
+   {
+    "symbol": "R",
+    "meaning": "半径",
+    "unit": "m"
+   },
+   {
+    "symbol": "S",
+    "meaning": "扇形面积",
+    "unit": "m²"
+   }
+  ],
+  "conditions": "由 l=αR 代入面积式得到；与三角形面积形式类比。",
+  "source": "教材 数学必修一（人教A版）p175",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-064",
+  "subject": "数学",
+  "name": "三角函数定义（终边上任一点）",
+  "formula": "sinα = y/r；cosα = x/r；tanα = y/x（x≠0）",
+  "variables": [
+   {
+    "symbol": "P(x,y)",
+    "meaning": "终边上非原点的点",
+    "unit": "—"
+   },
+   {
+    "symbol": "r",
+    "meaning": "P 到原点距离，r=√(x²+y²)",
+    "unit": "—"
+   },
+   {
+    "symbol": "α",
+    "meaning": "任意角",
+    "unit": "rad"
+   }
+  ],
+  "conditions": "x≠0 时正切有意义；比值与 P 在终边上的位置无关。",
+  "source": "教材 数学必修一（人教A版）p179（5.2 三角函数概念）",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-065",
+  "subject": "数学",
+  "name": "公式一（终边相同角的三角值）",
+  "formula": "sin(α+2kπ)=sinα；cos(α+2kπ)=cosα；tan(α+2kπ)=tanα，k∈Z",
+  "variables": [
+   {
+    "symbol": "α",
+    "meaning": "任意角",
+    "unit": "rad"
+   },
+   {
+    "symbol": "k",
+    "meaning": "整数",
+    "unit": "—"
+   }
+  ],
+  "conditions": "周期为 2π；三角函数值周而复始重复。",
+  "source": "教材 数学必修一（人教A版）p180",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-066",
+  "subject": "数学",
+  "name": "同角三角函数平方关系",
+  "formula": "sin²α + cos²α = 1",
+  "variables": [
+   {
+    "symbol": "α",
+    "meaning": "任意角",
+    "unit": "rad"
+   },
+   {
+    "symbol": "sinα",
+    "meaning": "正弦值",
+    "unit": "—"
+   },
+   {
+    "symbol": "cosα",
+    "meaning": "余弦值",
+    "unit": "—"
+   }
+  ],
+  "conditions": "对使函数有意义的一切 α 成立；坐标轴上仍成立。",
+  "source": "教材 数学必修一（人教A版）p183",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-067",
+  "subject": "数学",
+  "name": "同角三角函数商数关系",
+  "formula": "tanα = sinα / cosα（α≠kπ+π/2，k∈Z）",
+  "variables": [
+   {
+    "symbol": "α",
+    "meaning": "任意角",
+    "unit": "rad"
+   },
+   {
+    "symbol": "sinα",
+    "meaning": "正弦值",
+    "unit": "—"
+   },
+   {
+    "symbol": "cosα",
+    "meaning": "余弦值",
+    "unit": "—"
+   }
+  ],
+  "conditions": "cosα≠0；分母为零处正切无定义。",
+  "source": "教材 数学必修一（人教A版）p183",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-068",
+  "subject": "数学",
+  "name": "差角余弦公式 C(α−β)",
+  "formula": "cos(α−β) = cosα·cosβ + sinα·sinβ",
+  "variables": [
+   {
+    "symbol": "α,β",
+    "meaning": "任意角",
+    "unit": "rad"
+   }
+  ],
+  "conditions": "对任意 α、β 成立；是和差角公式的推导基础。",
+  "source": "教材 数学必修一（人教A版）p216（5.5 三角恒等变换）",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-069",
+  "subject": "数学",
+  "name": "和角余弦公式 C(α+β)",
+  "formula": "cos(α+β) = cosα·cosβ − sinα·sinβ",
+  "variables": [
+   {
+    "symbol": "α,β",
+    "meaning": "任意角",
+    "unit": "rad"
+   }
+  ],
+  "conditions": "对任意 α、β 成立；由 C(α−β) 以 −β 代换得到。",
+  "source": "教材 数学必修一（人教A版）p217",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-070",
+  "subject": "数学",
+  "name": "和角正弦公式 S(α+β)",
+  "formula": "sin(α+β) = sinα·cosβ + cosα·sinβ",
+  "variables": [
+   {
+    "symbol": "α,β",
+    "meaning": "任意角",
+    "unit": "rad"
+   }
+  ],
+  "conditions": "对任意 α、β 成立。",
+  "source": "教材 数学必修一（人教A版）p218",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-071",
+  "subject": "数学",
+  "name": "差角正弦公式 S(α−β)",
+  "formula": "sin(α−β) = sinα·cosβ − cosα·sinβ",
+  "variables": [
+   {
+    "symbol": "α,β",
+    "meaning": "任意角",
+    "unit": "rad"
+   }
+  ],
+  "conditions": "对任意 α、β 成立。",
+  "source": "教材 数学必修一（人教A版）p218",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-072",
+  "subject": "数学",
+  "name": "和角正切公式 T(α+β)",
+  "formula": "tan(α+β) = (tanα + tanβ) / (1 − tanα·tanβ)",
+  "variables": [
+   {
+    "symbol": "α,β",
+    "meaning": "使正切有意义的角",
+    "unit": "rad"
+   }
+  ],
+  "conditions": "分母 1−tanαtanβ≠0；α、β、α+β 均不在正切无定义处。",
+  "source": "教材 数学必修一（人教A版）p218",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-073",
+  "subject": "数学",
+  "name": "差角正切公式 T(α−β)",
+  "formula": "tan(α−β) = (tanα − tanβ) / (1 + tanα·tanβ)",
+  "variables": [
+   {
+    "symbol": "α,β",
+    "meaning": "使正切有意义的角",
+    "unit": "rad"
+   }
+  ],
+  "conditions": "分母 1+tanαtanβ≠0；α、β、α−β 均不在正切无定义处。",
+  "source": "教材 数学必修一（人教A版）p218",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-074",
+  "subject": "数学",
+  "name": "二倍角正弦",
+  "formula": "sin2α = 2·sinα·cosα",
+  "variables": [
+   {
+    "symbol": "α",
+    "meaning": "任意角",
+    "unit": "rad"
+   },
+   {
+    "symbol": "2α",
+    "meaning": "二倍角",
+    "unit": "rad"
+   }
+  ],
+  "conditions": "由 S(α+β) 令 β=α 得到；可逆用为降幂公式。",
+  "source": "教材 数学必修一（人教A版）p221",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-075",
+  "subject": "数学",
+  "name": "二倍角余弦",
+  "formula": "cos2α = cos²α − sin²α = 1 − 2sin²α = 2cos²α − 1",
+  "variables": [
+   {
+    "symbol": "α",
+    "meaning": "任意角",
+    "unit": "rad"
+   }
+  ],
+  "conditions": "三种形式等价；升幂降幂按题目需要选用。",
+  "source": "教材 数学必修一（人教A版）p221",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-076",
+  "subject": "数学",
+  "name": "二倍角正切",
+  "formula": "tan2α = 2tanα / (1 − tan²α)",
+  "variables": [
+   {
+    "symbol": "α",
+    "meaning": "使正切有意义的角",
+    "unit": "rad"
+   }
+  ],
+  "conditions": "1−tan²α≠0；α、2α 均不在正切无定义处。",
+  "source": "教材 数学必修一（人教A版）p221",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-077",
+  "subject": "数学",
+  "name": "正弦型函数周期",
+  "formula": "T = 2π / |ω|（y=A·sin(ωx+φ)，A≠0，ω≠0）",
+  "variables": [
+   {
+    "symbol": "ω",
+    "meaning": "角频率，ω≠0",
+    "unit": "rad"
+   },
+   {
+    "symbol": "φ",
+    "meaning": "初相",
+    "unit": "rad"
+   },
+   {
+    "symbol": "A",
+    "meaning": "振幅",
+    "unit": "—"
+   },
+   {
+    "symbol": "T",
+    "meaning": "最小正周期",
+    "unit": "—"
+   }
+  ],
+  "conditions": "ω 取绝对值；A、φ 不影响周期。",
+  "source": "教材 数学必修一（人教A版）p231（5.6 y=Asin(ωx+φ)）",
+  "errors": "无"
+ },
+ {
+  "id": "SX-F-078",
+  "subject": "数学",
+  "name": "诱导公式（π−α）",
+  "formula": "sin(π−α)=sinα；cos(π−α)=−cosα；tan(π−α)=−tanα",
+  "variables": [
+   {
+    "symbol": "α",
+    "meaning": "任意角",
+    "unit": "rad"
+   }
+  ],
+  "conditions": "函数名不变，符号看象限；其余诱导公式同法推导。",
+  "source": "教材 数学必修一（人教A版）p188（5.3 诱导公式）",
+  "errors": "无"
+ }
+]

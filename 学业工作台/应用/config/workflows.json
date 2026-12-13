@@ -1,0 +1,41 @@
+{
+  "schema": "workbench/workflow-registry/v1",
+  "updated": "2026-12-13",
+  "note": "工作流 = 有序 skill 链。step 只引用 skills.json 的 id，可声明 skipOn（workflow 名）与 failFast。运行记录写 学业工作台/工作台账/工作流运行.jsonl，反馈报告由同一脚本生成。",
+  "workflows": [
+    {
+      "id": "release-check",
+      "name": "发版前检查",
+      "description": "先刷新能力注册表，再跑四道闸门；任一 FAIL 即停。",
+      "failFast": true,
+      "steps": [
+        { "skill": "registry.capabilities" },
+        { "skill": "gate.contract" },
+        { "skill": "gate.paths" },
+        { "skill": "gate.library" },
+        { "skill": "gate.export" }
+      ]
+    },
+    {
+      "id": "toolchain-check",
+      "name": "工具箱回归",
+      "description": "课程表时间解析与库同步两项；改工具箱后先跑这条。",
+      "failFast": true,
+      "steps": [
+        { "skill": "gate.schedule" },
+        { "skill": "gate.library" }
+      ]
+    },
+    {
+      "id": "content-intake",
+      "name": "内容接入检查",
+      "description": "新卡片或新题接入后跑：能力注册表、契约、库同步。",
+      "failFast": true,
+      "steps": [
+        { "skill": "registry.capabilities" },
+        { "skill": "gate.contract" },
+        { "skill": "gate.library" }
+      ]
+    }
+  ]
+}

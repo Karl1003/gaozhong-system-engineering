@@ -22,6 +22,9 @@ const skins = (todaySrc.match(/SKINS\s*=\s*\[([^\]]+)\]/) || [, ''])[1].split(',
 
 const styles = fs.readdirSync(path.join(root, 'styles')).filter((f) => f.endsWith('.css')).sort();
 
+const skillList = JSON.parse(read('config/skills.json')).skills;
+const workflowList = JSON.parse(read('config/workflows.json')).workflows;
+
 const shared = [
   { id: 'settings', call: 'window.WBSettings.set({ railIcon, rightRail, theme, ... })', use: '侧栏密度、右栏、主题；任何视图都可调用，自动写 localStorage 并广播' },
   { id: 'route', call: 'location.hash = "#board" / "#knowledge" / "#toolbox"', use: '模块间跳转只走路由，不互相 import' },
@@ -59,7 +62,9 @@ const registry = {
     toolTables: tools.reduce((n, t) => n + t.tables, 0),
     styles: styles.length,
     skins: skins.length,
-    sharedApis: shared.length
+    sharedApis: shared.length,
+    skills: skillList.length,
+    workflows: workflowList.length
   },
   content,
   modules,
@@ -68,7 +73,9 @@ const registry = {
   tools,
   skins,
   styles,
-  shared
+  shared,
+  skills: skillList.map((s) => ({ id: s.id, name: s.name, kind: s.kind, accept: s.accept })),
+  workflows: workflowList.map((w) => ({ id: w.id, name: w.name, steps: w.steps.map((s) => s.skill) }))
 };
 
 fs.writeFileSync(path.join(root, 'config/capabilities.json'), JSON.stringify(registry, null, 2) + '\n', 'utf8');
@@ -87,6 +94,8 @@ md.push(line(['工具内表格', registry.counts.toolTables]));
 md.push(line(['样式表', registry.counts.styles]));
 md.push(line(['面板皮肤', registry.counts.skins]));
 md.push(line(['共享能力', registry.counts.sharedApis]));
+md.push(line(['技能（skill）', registry.counts.skills]));
+md.push(line(['工作流', registry.counts.workflows]));
 md.push('', '## 内容资产', '');
 md.push(line(['资产', '数量']), line(['---', '---']));
 md.push(line(['板块', String(registry.content.boards)]));
@@ -109,7 +118,13 @@ tools.forEach((t) => md.push(line([t.id, t.title, t.group, String(t.buttons), St
 md.push('', '## 共享能力与调用方式', '');
 md.push(line(['能力', '调用', '用途']), line(['---', '---', '---']));
 shared.forEach((s) => md.push(line([s.id, s.call, s.use])));
-md.push('', '## 新增模块的复用规则', '');
+md.push('', '## 技能与工作流', '');
+md.push(line(['技能', '名称', '类型', '验收']), line(['---', '---', '---', '---']));
+registry.skills.forEach((s) => md.push(line([s.id, s.name, s.kind, s.accept])));
+md.push('', line(['工作流', '名称', '步骤']), line(['---', '---', '---']));
+registry.workflows.forEach((w) => md.push(line([w.id, w.name, w.steps.join(' → ')])));
+md.push('', '运行：`node scripts/run-workflow.mjs <id>`；预演加 `--dry-run`；反馈报告 `--report`；记录落 `工作台账/工作流运行.jsonl`。');
+md.push('');md.push('', '## 新增模块的复用规则', '');
 md.push('1. 在 `src/modules/<id>.js` 实现 `mount/unmount`，manifest 写 `{ id, route, kind, styleSlot }`，不直接操作其他模块 DOM。');
 md.push('2. 在 `src/modules.index.js` 注册一行，路由即生效；页面不写专属 CSS，优先复用现有样式槽与皮肤。');
 md.push('3. 需要工具能力时跳 `toolbox://tool/<id>`，不复制实现；需要状态时调 `WBSettings`。');

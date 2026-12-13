@@ -1,0 +1,24 @@
+{
+  "title": "物理可视化补全",
+  "created": "2026-12-13",
+  "target": "knowledge",
+  "source": "内容线·子智能体",
+  "summary": "必修一物理离线自建 SVG 补全：8 张模型图（P13-P20）覆盖运动学图像对照、匀变速斜率面积、追及临界、自由落体与竖直上抛、平行四边形合成、三力平衡正交分解、超重失重、纸带逐差法；附 8 条 models 条目、21 条缺口清单、8 条 graphPhys 交互预设建议。",
+  "files": [
+    "svg/VF-P13-xt与vt图像对照.svg",
+    "svg/VF-P14-匀变速v-t斜率与面积.svg",
+    "svg/VF-P15-追及相遇临界条件.svg",
+    "svg/VF-P16-自由落体与竖直上抛.svg",
+    "svg/VF-P17-力的平行四边形合成.svg",
+    "svg/VF-P18-三力平衡正交分解.svg",
+    "svg/VF-P19-超重与失重.svg",
+    "svg/VF-P20-打点纸带逐差法.svg",
+    "models-新增.json",
+    "graphPhys-预设建议.md",
+    "缺口与优先级.md",
+    "报告.md"
+  ],
+  "verified": "8/8 SVG XML 解析成功；viewBox 全部 0 0 800 480；中文标签 ≥5 处/图；0 个 script；0 条非命名空间外链；models-新增.json 可解析，8 条，13 字段齐全，id 与现有 80 条无重复",
+  "constraint": "未改产品文件",
+  "status": "待主线验收"
+}

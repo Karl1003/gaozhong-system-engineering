@@ -1,0 +1,28 @@
+{
+  "title": "法依程式条款审计",
+  "created": "2026-12-13",
+  "target": "build",
+  "source": "法治线·子智能体",
+  "summary": "宪法+7部现行法逐条建台账共176条（应176，录176）；四类问题报告条目25、去重独立17条（P0 3、P1 7、P2 7）；既有重复审计v1.0六项复核：已修/已收口5、正面样例保留1、新出现3组；数据抽查20行+14关键件字节/哈希复核，列出未决登记7项与待补案例5项。",
+  "files": [
+    "条款台账.csv",
+    "审计报告.md",
+    "数据待办.md"
+  ],
+  "verified": {
+    "ledger_count": 176,
+    "ledger_expected": 176,
+    "issues_total_entries": 25,
+    "issues_distinct": 17,
+    "P0": 3,
+    "P1": 7,
+    "P2": 7,
+    "repeat_audit_v1": {"fixed": 5, "kept_as_positive": 1, "new_found": 3},
+    "executors": {"constitution_self_check": "5/5 PASS", "first_review": "65项 0 FAIL", "law_tests": "8组 PASS，1组 test_case10_v23.py 缺 PyMuPDF(fitz) 未运行"},
+    "csv_rows": 915,
+    "sample_rows_checked": 20,
+    "key_files_checked": 14
+  },
+  "constraint": "未改法文件",
+  "status": "待主线裁决"
+}

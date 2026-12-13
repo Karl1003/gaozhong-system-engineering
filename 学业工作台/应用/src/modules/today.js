@@ -106,79 +106,37 @@
       </div>`;
   }
 
-  /* ---------- 顺序与收起：localStorage 记账 ---------- */
+  /* ---------- 模块面板：拖动排序 + 收起 / 恢复 ---------- */
   function readOrder() {
     try {
-      const v = JSON.parse(localStorage.getItem(ORDER_KEY) || 'null');
-      if (!Array.isArray(v)) return DEFAULT_ORDER.slice();
-      const valid = v.filter(k => BLOCK_NAME[k]);
-      return valid.concat(DEFAULT_ORDER.filter(k => !valid.includes(k)));
+      const raw = JSON.parse(localStorage.getItem(ORDER_KEY) || '[]');
+      const got = raw.filter(k => DEFAULT_ORDER.includes(k));
+      return got.concat(DEFAULT_ORDER.filter(k => !got.includes(k)));
     } catch (e) { return DEFAULT_ORDER.slice(); }
-  }
-  function saveOrder(list) {
-    try { localStorage.setItem(ORDER_KEY, JSON.stringify(list)); } catch (e) {}
   }
   function readHidden() {
     try {
-      const v = JSON.parse(localStorage.getItem(HIDE_KEY) || '[]');
-      return Array.isArray(v) ? v.filter(k => BLOCK_NAME[k]) : [];
+      const raw = JSON.parse(localStorage.getItem(HIDE_KEY) || '[]');
+      return raw.filter(k => DEFAULT_ORDER.includes(k));
     } catch (e) { return []; }
   }
-  function saveHidden(list) {
-    try { localStorage.setItem(HIDE_KEY, JSON.stringify(list)); } catch (e) {}
-  }
+  function saveOrder(order) { try { localStorage.setItem(ORDER_KEY, JSON.stringify(order)); } catch (e) {} }
+  function saveHidden(list) { try { localStorage.setItem(HIDE_KEY, JSON.stringify(list)); } catch (e) {} }
 
-  /* ---------- 模块面板：分列密排 + 拖动排序 + 收起 / 恢复 ---------- */
   function initDash(root, ctx) {
     const dash = root.querySelector('#wbDash');
     if (!dash) return;
-    const bar = root.querySelector('#dashBar');
+    const order = readOrder();
     const hidden = readHidden();
-    let order = readOrder().filter(k => !hidden.includes(k));
+    order.forEach(k => {
+      const el = dash.querySelector(`.dash-block[data-block="${k}"]`);
+      if (!el) return;
+      if (hidden.includes(k)) el.remove();
+      else dash.appendChild(el);
+    });
 
-    const map = {};
-    dash.querySelectorAll('.dash-block').forEach(el => { map[el.dataset.block] = el; });
-    Object.keys(map).forEach(k => { if (hidden.includes(k)) map[k].remove(); });
-    if (!map.review || hidden.includes('review')) dash.classList.add('no-review');
-
-    /* 结构：整行宽块（今日任务）＋ 若干等高列 */
-    const wide = document.createElement('div');
-    wide.className = 'dash-wide';
-    const cols = document.createElement('div');
-    cols.className = 'dash-cols';
-    dash.appendChild(wide);
-    dash.appendChild(cols);
-
-    const layout = () => {
-      const W = dash.clientWidth || (dash.parentElement && dash.parentElement.clientWidth) || 0;
-      const n = W < 700 ? 1 : (W < 1040 ? 2 : 3);
-      wide.textContent = '';
-      cols.textContent = '';
-      const colEls = [];
-      for (let i = 0; i < n; i++) {
-        const c = document.createElement('div');
-        c.className = 'dash-col';
-        cols.appendChild(c);
-        colEls.push(c);
-      }
-      order.forEach(k => {
-        const el = map[k];
-        if (!el) return;
-        if (k === 'tasks' && n > 1) { wide.appendChild(el); return; }
-        let best = colEls[0];
-        colEls.forEach(c => { if (c.offsetHeight < best.offsetHeight) best = c; });
-        best.appendChild(el);
-      });
-      dash.classList.toggle('has-wide', wide.children.length > 0);
-    };
-    layout();
-
-    let rt = 0;
-    addEventListener('resize', () => {
-      clearTimeout(rt);
-      rt = setTimeout(layout, 150);
-    }, { passive: true });
-
+    const bar = root.querySelector('#dashBar');
+    if (!dash.querySelector('.dash-block[data-block="review"]')) dash.classList.add('no-review');
     const paintBar = () => {
       const now = readHidden();
       if (!bar) return;
@@ -188,76 +146,63 @@
     };
     paintBar();
 
-    const moveTo = (key, targetKey, after) => {
-      const from = order.indexOf(key);
-      if (from < 0) return;
-      order.splice(from, 1);
-      let to = order.indexOf(targetKey);
-      if (to < 0) to = order.length - 1;
-      order.splice(after ? to + 1 : to, 0, key);
-      layout();
-    };
-
-    dash.addEventListener('dragstart', e => {
-      const block = e.target.closest('.dash-block');
-      if (!block) return;
-      if (e.target.closest('a,input,select,textarea,audio,button')) { e.preventDefault(); return; }
-      e.dataTransfer.setData('text/plain', block.dataset.block);
-      e.dataTransfer.effectAllowed = 'move';
-      block.classList.add('is-dragging');
-      document.body.classList.add('is-dragging-block');
+    dash.querySelectorAll('.dash-block').forEach(block => {
+      block.setAttribute('draggable', 'true');
+      block.addEventListener('dragstart', e => {
+        if (e.target.closest('a,input,select,textarea,audio')) { e.preventDefault(); return; }
+        e.dataTransfer.setData('text/plain', block.dataset.block);
+        e.dataTransfer.effectAllowed = 'move';
+        block.classList.add('is-dragging');
+        document.body.classList.add('is-dragging-block');
+      });
+      block.addEventListener('dragend', () => {
+        block.classList.remove('is-dragging');
+        document.body.classList.remove('is-dragging-block');
+        saveOrder([...dash.querySelectorAll('.dash-block')].map(el => el.dataset.block));
+      });
+      block.addEventListener('dragover', e => {
+        e.preventDefault();
+        const dragging = dash.querySelector('.is-dragging');
+        if (!dragging || dragging === block) return;
+        const r = block.getBoundingClientRect();
+        const after = (e.clientY - r.top) > r.height / 2;
+        dash.insertBefore(dragging, after ? block.nextSibling : block);
+      });
+      const hideBtn = block.querySelector('[data-dash-hide]');
+      if (hideBtn) hideBtn.addEventListener('click', () => {
+        const list = readHidden();
+        if (!list.includes(block.dataset.block)) list.push(block.dataset.block);
+        saveHidden(list);
+        block.remove();
+        paintBar();
+      });
+      if (block.querySelector('[data-dash-hide]')) block.querySelector('[data-dash-hide]').title = `收起「${BLOCK_NAME[block.dataset.block]}」`;
     });
 
+    /* 空格处也能落：按指针位置找最近的面板，压在上半插前、下半插后 */
     dash.addEventListener('dragover', e => {
       const dragging = dash.querySelector('.is-dragging');
       if (!dragging) return;
       e.preventDefault();
-      const over = e.target.closest('.dash-block');
-      if (over && over !== dragging) {
-        const r = over.getBoundingClientRect();
-        moveTo(dragging.dataset.block, over.dataset.block, (e.clientY - r.top) > r.height / 2);
-      }
-    });
-
-    dash.addEventListener('drop', e => { if (dash.querySelector('.is-dragging')) e.preventDefault(); });
-
-    dash.addEventListener('dragend', e => {
-      const block = e.target.closest('.dash-block');
-      if (block) block.classList.remove('is-dragging');
-      document.body.classList.remove('is-dragging-block');
-      saveOrder(order);
-    });
-
-    dash.addEventListener('click', e => {
-      const hideBtn = e.target.closest('[data-dash-hide]');
-      if (!hideBtn) return;
-      const block = hideBtn.closest('.dash-block');
-      if (!block) return;
-      const k = block.dataset.block;
-      order = order.filter(x => x !== k);
-      saveOrder(order);
-      const list = readHidden();
-      if (!list.includes(k)) list.push(k);
-      saveHidden(list);
-      block.remove();
-      paintBar();
-      layout();
-    });
-
-    dash.querySelectorAll('.dash-block').forEach(b => b.setAttribute('draggable', 'true'));
-    dash.querySelectorAll('.dash-grip').forEach(g => { g.title = '拖动整块换位置'; });
-    dash.querySelectorAll('[data-dash-hide]').forEach(b => { b.title = '收起这一块'; });
-    dash.querySelectorAll('.dash-block').forEach(b => {
-      const k = b.dataset.block;
-      b.setAttribute('aria-label', (BLOCK_NAME[k] || k) + '，可拖动排序');
-    });
-
-    if (bar) bar.querySelectorAll('[data-dash-restore]').forEach(b => {
-      b.addEventListener('click', () => {
-        const k = b.dataset.dashRestore;
-        saveHidden(readHidden().filter(x => x !== k));
-        mount(root, ctx);
+      const others = [...dash.querySelectorAll('.dash-block:not(.is-dragging)')];
+      if (!others.length) return;
+      let target = others[0], best = Infinity;
+      others.forEach(b => {
+        const r = b.getBoundingClientRect();
+        const d = Math.abs(e.clientY - (r.top + r.height / 2)) * 2 + Math.abs(e.clientX - (r.left + r.width / 2));
+        if (d < best) { best = d; target = b; }
       });
+      const r = target.getBoundingClientRect();
+      const after = (e.clientY - r.top) > r.height / 2;
+      dash.insertBefore(dragging, after ? target.nextSibling : target);
+    });
+
+    if (bar) bar.addEventListener('click', e => {
+      const b = e.target.closest('[data-dash-restore]');
+      if (!b) return;
+      const k = b.dataset.dashRestore;
+      saveHidden(readHidden().filter(x => x !== k));
+      mount(root, ctx);
     });
   }
 

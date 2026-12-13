@@ -235,7 +235,6 @@
     const next = ctx.data.tasks.find(t => !t.done);
     const due = ctx.data.reviewDue();
     const head = k => `<div class="dash-grip" draggable="true" title="拖动排序">⠿</div>
-        <button class="dash-skin" data-dash-skin title="换这一块的风格">◐</button>
         <button class="dash-x" data-dash-hide title="收起">×</button>`;
 
     return `

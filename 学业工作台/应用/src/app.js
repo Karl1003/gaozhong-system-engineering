@@ -2573,6 +2573,16 @@ document.getElementById('themeBtn').addEventListener('click', toggleTheme);
   setTimeout(sync, 800);
 })();
 
+/* 顶栏返回：有上一页就回上一页，没有就回总览 */
+(function bindBack(){
+  const btn = document.getElementById('backBtn');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    if (history.length > 1) history.back();
+    else location.hash = '#today';
+  });
+})();
+
 /* 面板折叠：点 section-title 里的标题收起 / 展开，状态按标题记住 */
 (function bindCardFold(){
   const KEY = 'wb-fold-titles';

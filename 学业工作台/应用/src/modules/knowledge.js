@@ -54,13 +54,15 @@
       </button>
     </div>
     ${ctx.helpers.logicFourLevelHtml('full')}
-    <div class="section-title"><h2>全部知识板块</h2><p>${boardCount} 板块保留，作为跨科索引；每科页内还有课本目录 · 右上角 ☆ 固定到总览</p></div>
-    <div class="card">
-      <div class="subject-tabs">
-        ${subjectOrder.map(s => `<button class="${subject === s ? 'on' : ''}" data-action="filter-subject" data-subject="${e(s)}">${e(s)}</button>`).join('')}
+    <details class="kb-all-boards">
+      <summary>全部知识板块（${boardCount} 个 · 跨科索引，默认收起）</summary>
+      <div class="card">
+        <div class="subject-tabs">
+          ${subjectOrder.map(s => `<button class="${subject === s ? 'on' : ''}" data-action="filter-subject" data-subject="${e(s)}">${e(s)}</button>`).join('')}
+        </div>
+        <div class="grid g4" style="margin-top:13px">${boards.map(b => ctx.helpers.boardCard(b)).join('')}</div>
       </div>
-      <div class="grid g4" style="margin-top:13px">${boards.map(b => ctx.helpers.boardCard(b)).join('')}</div>
-    </div>
+    </details>
     <div class="card" style="border-color:var(--teal-line)">
       <div class="top"><span class="pill teal">练习分工</span><span class="pill">判分归守中致通 · 六科归解行相应</span></div>
       <p class="footnote" style="margin:8px 0 0">知识页负责数据与知识呈现：六科、两套分类、卡、术语、题库。${quizCount} 道题的判分、错题本、进度回写由「练习」视图负责；本科视图由六科归口，不再作为一级目录。</p>

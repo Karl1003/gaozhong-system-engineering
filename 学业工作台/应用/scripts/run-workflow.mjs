@@ -112,12 +112,13 @@ for (const step of wf.steps) {
     continue;
   }
   const r = runStep(step);
+  if (r.status === 'fail' && step.optional) r.status = 'warn';
   console.log(`  ${r.status === 'pass' ? 'PASS' : r.status.toUpperCase()} ${r.skill} ${r.ms}ms${r.detail ? ' · ' + r.detail : ''}`);
   results.push(r);
   if (r.status === 'fail' && wf.failFast !== false) break;
 }
 const ms = Date.now() - started;
-const ok = results.every((r) => r.status === 'pass' || r.status === 'dry' || r.status === 'skipped');
+const ok = results.every((r) => ['pass', 'dry', 'skipped', 'warn'].includes(r.status));
 
 if (!dryRun) {
   fs.mkdirSync(logDir, { recursive: true });

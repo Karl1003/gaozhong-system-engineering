@@ -7,7 +7,10 @@
       "id": "gate.contract",
       "name": "模块契约闸门",
       "kind": "gate",
-      "command": ["python", "scripts/check-engineering-contract.py"],
+      "command": [
+        "python",
+        "scripts/check-engineering-contract.py"
+      ],
       "accept": "输出 PASS 62 / FAIL 0",
       "outputs": []
     },
@@ -15,7 +18,10 @@
       "id": "gate.paths",
       "name": "盘符与退场路径闸门",
       "kind": "gate",
-      "command": ["node", "scripts/check-paths.mjs"],
+      "command": [
+        "node",
+        "scripts/check-paths.mjs"
+      ],
       "accept": "FAIL 0（WARN 允许）",
       "outputs": []
     },
@@ -23,7 +29,10 @@
       "id": "gate.library",
       "name": "库同步闸门",
       "kind": "gate",
-      "command": ["node", "scripts/check-library-sync.mjs"],
+      "command": [
+        "node",
+        "scripts/check-library-sync.mjs"
+      ],
       "accept": "PASS 5 项",
       "outputs": []
     },
@@ -31,7 +40,10 @@
       "id": "gate.export",
       "name": "导出 UI 闸门",
       "kind": "gate",
-      "command": ["node", "scripts/check-export-ui.mjs"],
+      "command": [
+        "node",
+        "scripts/check-export-ui.mjs"
+      ],
       "accept": "6 学科 / 43 板块 / 28 册",
       "outputs": []
     },
@@ -39,7 +51,10 @@
       "id": "gate.schedule",
       "name": "课程表时间解析闸门",
       "kind": "gate",
-      "command": ["node", "../工具链/巧传成范/tools/check-schedule.mjs"],
+      "command": [
+        "node",
+        "../工具链/巧传成范/tools/check-schedule.mjs"
+      ],
       "accept": "全部 PASS",
       "outputs": []
     },
@@ -47,27 +62,108 @@
       "id": "registry.capabilities",
       "name": "生成能力注册表",
       "kind": "generate",
-      "command": ["node", "scripts/build-capability-registry.mjs"],
+      "command": [
+        "node",
+        "scripts/build-capability-registry.mjs"
+      ],
       "accept": "config/capabilities.json 与 docs/能力清单.md 更新",
-      "outputs": ["config/capabilities.json", "docs/能力清单.md"]
+      "outputs": [
+        "config/capabilities.json",
+        "docs/能力清单.md"
+      ]
     },
     {
       "id": "build.config",
       "name": "生成配置产物",
       "kind": "build",
-      "command": ["pwsh", "-NoProfile", "-File", "scripts/build-config.ps1"],
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "scripts/build-config.ps1"
+      ],
       "accept": "workbench.js 与入口版本同步",
-      "outputs": ["config/workbench.js"]
+      "outputs": [
+        "config/workbench.js"
+      ]
     },
     {
       "id": "build.web",
       "name": "生成网页版",
       "kind": "build",
       "manual": true,
-      "command": ["pwsh", "-NoProfile", "-File", "scripts/build-web.ps1"],
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "scripts/build-web.ps1"
+      ],
       "accept": "网页版生成且隐私门禁通过",
-      "outputs": ["../网页版"],
+      "outputs": [
+        "../网页版"
+      ],
       "note": "会删除并重建网页版，执行前必须停掉占用 8772 的静态服务；默认不在自动链里跑。"
+    },
+    {
+      "id": "build.data",
+      "name": "构建数据核心",
+      "kind": "build",
+      "command": [
+        "node",
+        "scripts/build-data.mjs"
+      ],
+      "accept": "src/data.js 重生成且无报错",
+      "outputs": [
+        "src/data.js"
+      ]
+    },
+    {
+      "id": "build.subview",
+      "name": "构建学科视图",
+      "kind": "build",
+      "command": [
+        "node",
+        "scripts/build-subview.mjs"
+      ],
+      "accept": "data/subview 全部重生成",
+      "outputs": [
+        "data/subview"
+      ]
+    },
+    {
+      "id": "check.modules",
+      "name": "模块清单闸门",
+      "kind": "gate",
+      "command": [
+        "node",
+        "scripts/check-modules.mjs"
+      ],
+      "accept": "模块注册与文件一致",
+      "outputs": []
+    },
+    {
+      "id": "release.sanitize",
+      "name": "发布脱敏",
+      "kind": "gate",
+      "command": [
+        "python",
+        "scripts/sanitize_release.py",
+        "../网页版"
+      ],
+      "accept": "盘符路径清零",
+      "outputs": []
+    },
+    {
+      "id": "release.hygiene",
+      "name": "发布卫生闸门",
+      "kind": "gate",
+      "command": [
+        "python",
+        "scripts/check-release-hygiene.py",
+        "../网页版"
+      ],
+      "accept": "隐私、垃圾文件、断链全 PASS",
+      "outputs": []
     }
   ]
 }

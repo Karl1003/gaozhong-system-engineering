@@ -9,11 +9,21 @@
       "description": "先刷新能力注册表，再跑四道闸门；任一 FAIL 即停。",
       "failFast": true,
       "steps": [
-        { "skill": "registry.capabilities" },
-        { "skill": "gate.contract" },
-        { "skill": "gate.paths" },
-        { "skill": "gate.library" },
-        { "skill": "gate.export" }
+        {
+          "skill": "registry.capabilities"
+        },
+        {
+          "skill": "gate.contract"
+        },
+        {
+          "skill": "gate.paths"
+        },
+        {
+          "skill": "gate.library"
+        },
+        {
+          "skill": "gate.export"
+        }
       ]
     },
     {
@@ -22,8 +32,12 @@
       "description": "课程表时间解析与库同步两项；改工具箱后先跑这条。",
       "failFast": true,
       "steps": [
-        { "skill": "gate.schedule" },
-        { "skill": "gate.library" }
+        {
+          "skill": "gate.schedule"
+        },
+        {
+          "skill": "gate.library"
+        }
       ]
     },
     {
@@ -32,9 +46,59 @@
       "description": "新卡片或新题接入后跑：能力注册表、契约、库同步。",
       "failFast": true,
       "steps": [
-        { "skill": "registry.capabilities" },
-        { "skill": "gate.contract" },
-        { "skill": "gate.library" }
+        {
+          "skill": "registry.capabilities"
+        },
+        {
+          "skill": "gate.contract"
+        },
+        {
+          "skill": "gate.library"
+        }
+      ]
+    },
+    {
+      "id": "daily-checkin",
+      "name": "每日打卡检查",
+      "description": "每天一次的最小闭环：能力注册表、模块清单、契约、课程表、库同步。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "registry.capabilities"
+        },
+        {
+          "skill": "check.modules",
+          "optional": true
+        },
+        {
+          "skill": "gate.contract"
+        },
+        {
+          "skill": "gate.schedule"
+        },
+        {
+          "skill": "gate.library"
+        }
+      ]
+    },
+    {
+      "id": "web-publish",
+      "name": "网页版出包检查",
+      "description": "重建网页版属手动步骤；出包后跑脱敏与卫生两道闸门。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "build.config"
+        },
+        {
+          "skill": "build.web"
+        },
+        {
+          "skill": "release.sanitize"
+        },
+        {
+          "skill": "release.hygiene"
+        }
       ]
     }
   ]

@@ -1,7 +1,7 @@
 {
   "schema": "workbench/capability-registry/v1",
   "generated": "2026-12-13",
-  "version": "3.18.3-M5D22",
+  "version": "3.18.4-M5D22",
   "counts": {
     "modules": 10,
     "zones": 3,
@@ -11,8 +11,8 @@
     "styles": 14,
     "skins": 4,
     "sharedApis": 8,
-    "skills": 8,
-    "workflows": 3
+    "skills": 13,
+    "workflows": 5
   },
   "content": {
     "boards": 43,
@@ -415,6 +415,36 @@
       "name": "生成网页版",
       "kind": "build",
       "accept": "网页版生成且隐私门禁通过"
+    },
+    {
+      "id": "build.data",
+      "name": "构建数据核心",
+      "kind": "build",
+      "accept": "src/data.js 重生成且无报错"
+    },
+    {
+      "id": "build.subview",
+      "name": "构建学科视图",
+      "kind": "build",
+      "accept": "data/subview 全部重生成"
+    },
+    {
+      "id": "check.modules",
+      "name": "模块清单闸门",
+      "kind": "gate",
+      "accept": "模块注册与文件一致"
+    },
+    {
+      "id": "release.sanitize",
+      "name": "发布脱敏",
+      "kind": "gate",
+      "accept": "盘符路径清零"
+    },
+    {
+      "id": "release.hygiene",
+      "name": "发布卫生闸门",
+      "kind": "gate",
+      "accept": "隐私、垃圾文件、断链全 PASS"
     }
   ],
   "workflows": [
@@ -444,6 +474,27 @@
         "registry.capabilities",
         "gate.contract",
         "gate.library"
+      ]
+    },
+    {
+      "id": "daily-checkin",
+      "name": "每日打卡检查",
+      "steps": [
+        "registry.capabilities",
+        "check.modules",
+        "gate.contract",
+        "gate.schedule",
+        "gate.library"
+      ]
+    },
+    {
+      "id": "web-publish",
+      "name": "网页版出包检查",
+      "steps": [
+        "build.config",
+        "build.web",
+        "release.sanitize",
+        "release.hygiene"
       ]
     }
   ]

@@ -220,3 +220,14 @@ html.wb-arrow-on,html.wb-arrow-on *{cursor:none!important}
 .ans-tpl{border-left:3px solid color-mix(in srgb,var(--acc) 55%,transparent);padding-left:8px}
 .ans-ans{background:color-mix(in srgb,var(--acc) 6%,var(--panel));border-radius:8px;padding:6px 8px 6px 0;margin-left:12px}
 .ans-ans>span{margin-left:8px}
+/* ---------- 17. 侧栏节点收放（2026-12-13） ---------- */
+.rail-node{margin:1px 0 2px}
+.rail-row{display:flex;align-items:center;gap:2px}
+.rail-row .rail-main{flex:1 1 auto;min-width:0}
+.rail-caret{flex:0 0 22px;width:22px;height:26px;border:0;background:transparent;color:var(--tx3);font-size:11px;line-height:1;cursor:pointer;border-radius:6px;transition:transform .14s ease,color .14s ease}
+.rail-caret:hover{color:var(--tx);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.rail-node.is-open>.rail-row>.rail-caret{transform:rotate(90deg)}
+.rail-node>.rail-sub{display:none}
+.rail-node.is-open>.rail-sub{display:flex;flex-direction:column;gap:1px;margin:2px 0 6px 14px;padding-left:8px;border-left:1px solid var(--line2)}
+.rail-sub-tools button,.rail-sub-build button{font-size:12px}
+body.rail-icon .rail-caret{display:none}

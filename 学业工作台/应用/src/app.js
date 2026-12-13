@@ -1819,7 +1819,7 @@ function render(){
   document.getElementById('railStatus').textContent = `${APP_DISPLAY_VERSION} · 本机离线`;
   const railTaskCount = document.getElementById('railTaskCount');
   if (railTaskCount) railTaskCount.textContent = `${state.tasks.filter(t => !t.done).length} 待办`;
-  labelRail();
+  hydrateRail();
 }
 
 /* 图标态靠 title 说明去向：文字被 CSS 藏掉时仍可悬停辨认 */
@@ -1829,6 +1829,44 @@ function labelRail(){
     const t = (b.textContent || '').replace(/\s+/g, ' ').trim();
     if (t) b.title = t;
   });
+}
+
+/* 侧栏节点：解行相应／巧传成范／法依程式 各自可收放，状态存本机 */
+const RAIL_KEY = 'wb-rail-nodes';
+function railState(){
+  try { return JSON.parse(localStorage.getItem(RAIL_KEY) || '{}') || {}; } catch (e) { return {}; }
+}
+function setRailOpen(node, open){
+  const s = railState(); s[node] = open ? 1 : 0;
+  try { localStorage.setItem(RAIL_KEY, JSON.stringify(s)); } catch (e) {}
+  applyRailState();
+}
+function applyRailState(){
+  const s = railState();
+  document.querySelectorAll('.rail-node').forEach(n => {
+    const key = n.dataset.node;
+    const open = s[key] === undefined ? true : !!s[key];
+    n.classList.toggle('is-open', open);
+    const caret = n.querySelector('.rail-caret');
+    if (caret) caret.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+}
+function hydrateRail(){
+  const toolsBox = document.querySelector('.rail-sub-tools');
+  if (toolsBox && !toolsBox.dataset.filled) {
+    const list = ((DATA.tools || {}).tools) || [];
+    toolsBox.innerHTML = list.map(t => `<button data-action="open-tool" data-id="${esc(t.id)}">${esc(t.title)}</button>`).join('');
+    toolsBox.dataset.filled = '1';
+  }
+  const buildBox = document.querySelector('.rail-sub-build');
+  if (buildBox && !buildBox.dataset.filled) {
+    const arr = ((DATA.sections || {}).sections) || [];
+    const names = [...new Set(arr.map(x => x.boardName).filter(Boolean))];
+    buildBox.innerHTML = names.map(n => `<button data-nav="build">${esc(n)}</button>`).join('');
+    buildBox.dataset.filled = '1';
+  }
+  applyRailState();
+  labelRail();
 }
 
 function openDrawer(html){ document.getElementById('drawerPanel').innerHTML = html; document.getElementById('drawer').classList.add('show'); }
@@ -2426,6 +2464,7 @@ function handleAction(el){
   if (action === 'filter-tool') { state.toolGroup = el.dataset.group; render(); return; }
   if (action === 'open-method') return openMethod(el.dataset.id);
   if (action === 'open-board') return openBoard(el.dataset.id);
+  if (action === 'rail-toggle') { const n = el.dataset.node; const cur = el.closest('.rail-node'); const open = cur ? !cur.classList.contains('is-open') : true; setRailOpen(n, open); return; }
   if (action === 'open-tool') return openTool(el.dataset.id);
   if (action === 'open-logic') return openLogicDrawer();
   if (action === 'open-logic-full') return openLogicFull();

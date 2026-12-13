@@ -1390,19 +1390,10 @@
       } else {
         var field = input.classList.contains('period-start') ? 'start' : 'end';
         var time = scheduleTime(input.value);
-        if (!time) { input.value = period[field]; return; }
-        if (field === 'end' && time <= period.start) {
-          toast('结束时间要晚于开始时间');
-          input.value = period.end;
-          return;
-        }
-        if (field === 'start' && period.end && time >= period.end) {
-          toast('开始时间要早于结束时间');
-          input.value = period.start;
-          return;
-        }
+        if (!time) return;
         period[field] = time;
         period.time = period.start;
+        if (scheduleTime(period.end) <= scheduleTime(period.start)) toast('提醒：结束时间早于开始时间，仍按你填的保存');
       }
       scheduleSavePeriods();
       scheduleRender();
@@ -13598,7 +13589,7 @@
     var url = URL.createObjectURL(blob);
     var link = document.createElement('a');
     link.href = url;
-    link.download = '墨矩-我的资料清单-' + new Date().toISOString().slice(0, 10) + '.json';
+    link.download = '巧传成范-我的资料清单-' + new Date().toISOString().slice(0, 10) + '.json';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

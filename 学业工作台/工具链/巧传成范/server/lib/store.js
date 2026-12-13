@@ -476,7 +476,7 @@ function readAudit(limit) {
 
 function exportAll() {
   return {
-    app: '墨矩 · 器集',
+    app: '巧传成范 · 器集',
     version: 1,
     exportedAt: nowISO(),
     site: content.site,

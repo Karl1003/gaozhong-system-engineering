@@ -146,7 +146,31 @@
     };
     paintBar();
 
+    /* 每块可自选皮肤：默认 / 冷光 / 台账 / 苏式，存 wb-dash-skin */
+    const SKIN_KEY = 'wb-dash-skin';
+    const SKINS = ['default', 'cold', 'ledger', 'soviet'];
+    const readSkins = () => { try { return JSON.parse(localStorage.getItem(SKIN_KEY) || '{}') || {}; } catch (e) { return {}; } };
+    const skins = readSkins();
+    const applySkin = block => {
+      const s = skins[block.dataset.block] || 'default';
+      if (s === 'default') block.removeAttribute('data-skin');
+      else block.dataset.skin = s;
+    };
+
     dash.querySelectorAll('.dash-block').forEach(block => {
+      applySkin(block);
+      const skinBtn = block.querySelector('[data-dash-skin]');
+      if (skinBtn) {
+        skinBtn.title = '换这一块的风格：默认 / 冷光 / 台账 / 苏式';
+        skinBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          const cur = skins[block.dataset.block] || 'default';
+          const next = SKINS[(SKINS.indexOf(cur) + 1) % SKINS.length];
+          skins[block.dataset.block] = next;
+          try { localStorage.setItem(SKIN_KEY, JSON.stringify(skins)); } catch (err) {}
+          applySkin(block);
+        });
+      }
       block.setAttribute('draggable', 'true');
       block.addEventListener('dragstart', e => {
         if (e.target.closest('a,input,select,textarea,audio')) { e.preventDefault(); return; }
@@ -211,6 +235,7 @@
     const next = ctx.data.tasks.find(t => !t.done);
     const due = ctx.data.reviewDue();
     const head = k => `<div class="dash-grip" draggable="true" title="拖动排序">⠿</div>
+        <button class="dash-skin" data-dash-skin title="换这一块的风格">◐</button>
         <button class="dash-x" data-dash-hide title="收起">×</button>`;
 
     return `
@@ -261,7 +286,7 @@
     <div class="dash" id="wbDash">
       <div class="dash-block" data-block="tasks">
         ${head('tasks')}
-        <div class="card today-panel wb-soviet">
+        <div class="card today-panel">
           <div class="section-title"><h2>今日任务</h2><p>数量由你定 · 只放日循环</p></div>
           <div class="progress"><i style="width:${p.pct}%"></i></div>
           <div class="progress-meta"><span>已完成 ${p.done} 件</span><span>${p.pct}%</span></div>
@@ -292,7 +317,7 @@
 
       <div class="dash-block" data-block="method">
         ${head('method')}
-        <div class="card method-of-day wb-soviet">
+        <div class="card method-of-day">
           <div class="top"><span class="pill ${ctx.data.colors[m.action] || 'blue'}">${ctx.helpers.esc(ctx.data.labels[m.action] || m.action)}</span><span class="pill">今日方法</span></div>
           <div class="big">${ctx.helpers.esc(m.title)}</div>
           <p class="footnote">${ctx.helpers.esc(m.when)}</p>

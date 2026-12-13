@@ -147,8 +147,9 @@ body.is-dragging-block,body.is-dragging-block *{-webkit-user-select:none;user-se
 .xp-pick i{font-style:normal;color:var(--tx3);font-variant-numeric:tabular-nums}
 
 /* ---------- 11. 指针：保留系统指针，叠加彗尾与点击涟漪（canvas 自绘） ---------- */
-#cursorFx{position:fixed;inset:0;pointer-events:none;z-index:9998;mix-blend-mode:normal}
-@media (hover:none),(prefers-reduced-motion:reduce){#cursorFx{display:none}}
+#cursorFx{position:fixed;inset:0;pointer-events:none;z-index:9998;mix-blend-mode:screen;opacity:.85}
+#cursorFx canvas{display:block;width:100%;height:100%}
+@media (hover:none){#cursorFx{display:none}}
 
 /* ---------- 12. 必背闭环：状态条与已背按钮 ---------- */
 .bibei-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 12px;padding:10px 12px;
@@ -216,3 +217,28 @@ body.is-dragging-block,body.is-dragging-block *{-webkit-user-select:none;user-se
 .rail-node.is-open>.rail-sub{display:flex;flex-direction:column;gap:1px;margin:2px 0 6px 14px;padding-left:8px;border-left:1px solid var(--line2)}
 .rail-sub-tools button,.rail-sub-build button{font-size:12px}
 body.rail-icon .rail-caret{display:none}
+/* ---------- 18. 光标层（移植 wallpaper-engine fx） ---------- */
+#cursorFx canvas{image-rendering:auto}
+
+/* ---------- 19. 面板折叠：点标题收起，再点展开 ---------- */
+.sec-card>.section-title h2,.card>.section-title h2{cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.sec-card>.section-title h2::after,.card>.section-title h2::after{content:"⌄";font-size:11px;color:var(--tx3);transition:transform .18s ease}
+.is-folded>.section-title h2::after{transform:rotate(-90deg)}
+.is-folded>*:not(.section-title):not(.dash-grip):not(.dash-x){display:none!important}
+.is-folded{padding-bottom:10px}
+/* ---------- 20. 面板皮肤：每块自选，默认走全局令牌 ---------- */
+.dash-skin{position:absolute;top:6px;right:32px;z-index:3;width:20px;height:20px;line-height:18px;text-align:center;
+  border-radius:6px;color:var(--tx3);background:transparent;border:1px dashed transparent;cursor:pointer;font-size:11px;
+  opacity:0;transition:opacity .15s ease}
+.dash-block:hover .dash-skin{opacity:.9;border-color:var(--line2)}
+.dash-block[data-skin="cold"]>.card{position:relative;border-color:color-mix(in srgb,var(--acc) 34%,var(--line));
+  background:color-mix(in srgb,var(--acc) 4%,var(--bg2));box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 16%,transparent) inset}
+.dash-block[data-skin="ledger"]>.card{position:relative;border:1px solid var(--line2);background:var(--bg2);
+  box-shadow:6px 6px 0 -2px color-mix(in srgb,var(--tx) 8%,transparent)}
+.dash-block[data-skin="ledger"] .section-title h2{font-family:var(--mono,monospace);letter-spacing:.06em}
+.dash-block[data-skin="soviet"]>.card{position:relative;overflow:hidden;background:#111;color:#f2ead9;border:2px solid #111;
+  box-shadow:0 0 0 1px #111,10px 10px 0 -3px #b3342c}
+.dash-block[data-skin="soviet"]>.card .section-title h2{color:#f2ead9;letter-spacing:.14em}
+.dash-block[data-skin="soviet"]>.card .section-title p,.dash-block[data-skin="soviet"]>.card .progress-meta{color:#c9bfae}
+.dash-block[data-skin="soviet"]>.card::after{content:"";position:absolute;right:0;bottom:0;width:46px;height:46px;
+  background:linear-gradient(135deg,transparent 50%,#b3342c 50%);pointer-events:none}

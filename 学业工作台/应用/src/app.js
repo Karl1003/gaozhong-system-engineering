@@ -2542,6 +2542,76 @@ function handleAction(el){
 
                     
 document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+
+/* 顶栏直接调侧栏密度与右栏，不再绕设置面板 */
+(function bindQuickToggles(){
+  const btnRail = document.getElementById('railDensityBtn');
+  const btnRight = document.getElementById('rightRailBtn');
+  const sync = () => {
+    const s = (window.WBSettings && window.WBSettings.get()) || {};
+    if (btnRail) {
+      btnRail.textContent = s.railIcon ? '▥' : '▤';
+      btnRail.title = s.railIcon ? '侧栏：图标（点击切紧凑）' : '侧栏：紧凑（点击切图标）';
+      btnRail.setAttribute('aria-pressed', s.railIcon ? 'true' : 'false');
+    }
+    if (btnRight) {
+      const on = s.rightRail !== false;
+      btnRight.textContent = on ? '◫' : '◨';
+      btnRight.title = on ? '右栏：显示（点击隐藏）' : '右栏：隐藏（点击显示）';
+      btnRight.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  };
+  if (btnRail) btnRail.addEventListener('click', () => {
+    const s = (window.WBSettings && window.WBSettings.get()) || {};
+    if (window.WBSettings) window.WBSettings.set({ railIcon: !s.railIcon });
+    sync();
+  });
+  if (btnRight) btnRight.addEventListener('click', () => {
+    const s = (window.WBSettings && window.WBSettings.get()) || {};
+    if (window.WBSettings) window.WBSettings.set({ rightRail: s.rightRail === false });
+    sync();
+  });
+  sync();
+  setTimeout(sync, 800);
+})();
+
+/* 面板折叠：点 section-title 里的标题收起 / 展开，状态按标题记住 */
+(function bindCardFold(){
+  const KEY = 'wb-fold-titles';
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };
+  const save = m => { try { localStorage.setItem(KEY, JSON.stringify(m)); } catch (e) {} };
+  const titleOf = card => {
+    const h = card.querySelector(':scope > .section-title h2, :scope > .section-title .section-title');
+    return h ? h.textContent.trim().slice(0, 40) : '';
+  };
+  const apply = () => {
+    const map = read();
+    document.querySelectorAll('#view .card, #view .sec-card').forEach(card => {
+      if (!card.querySelector(':scope > .section-title')) return;
+      const k = titleOf(card);
+      if (!k) return;
+      card.classList.toggle('is-folded', !!map[k]);
+    });
+  };
+  document.addEventListener('click', e => {
+    const h = e.target.closest('#view .section-title h2');
+    if (!h) return;
+    const card = h.closest('.card, .sec-card');
+    if (!card || !card.querySelector(':scope > .section-title')) return;
+    const k = titleOf(card);
+    if (!k) return;
+    const map = read();
+    const next = !card.classList.contains('is-folded');
+    card.classList.toggle('is-folded', next);
+    if (next) map[k] = 1; else delete map[k];
+    save(map);
+  });
+  const view = document.getElementById('view');
+  if (view && 'MutationObserver' in window) {
+    new MutationObserver(() => requestAnimationFrame(apply)).observe(view, { childList: true, subtree: true });
+  }
+  apply();
+})();
 document.getElementById('globalSearch').addEventListener('input', e => { state.q = e.target.value; state.searchIndex = -1; renderSearch(state.q); });
 document.addEventListener('input', e => {
   if (e.target.id === 'periodicSearch') {

@@ -1040,49 +1040,34 @@ body[data-theme="light"] .pill.violet{background:var(--violet-weak);border-color
 .task-add{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
 .task-add .footnote{font-family:var(--mono);font-size:9px}
 .method-of-day{
-  background:#171614;border-color:#171614;color:#f7f4ec;
-  box-shadow:inset 0 2px 0 var(--lime);
+  background:var(--panel);border-color:var(--line);color:var(--tx);
+  box-shadow:inset 0 2px 0 color-mix(in srgb,var(--acc) 55%,transparent);
 }
 .method-of-day::before{
-  content:"";position:absolute;left:0;top:0;width:64px;height:2px;
-  background:var(--lime);opacity:.95;pointer-events:none;
+  content:"";position:absolute;left:0;top:0;width:56px;height:2px;
+  background:var(--acc);opacity:.5;pointer-events:none;
 }
-body[data-theme="light"] .method-of-day{background:#171614;border-color:#171614;color:#f7f4ec}
-body[data-theme="dark"] .method-of-day{background:#22211d;border-color:var(--line2);color:#f7f4ec}
+body[data-theme="light"] .method-of-day{background:var(--panel);border-color:var(--line);color:var(--tx)}
+body[data-theme="dark"] .method-of-day{background:var(--panel);border-color:var(--line2);color:var(--tx)}
 .method-of-day .top{display:flex;align-items:center;justify-content:flex-start;gap:6px}
-.method-of-day .pill{background:rgba(247,244,236,.07);border-color:rgba(247,244,236,.17);color:rgba(247,244,236,.74);padding:2px 6px;font-size:9.5px;font-weight:500;letter-spacing:.03em}
-.method-of-day .pill.blue{background:rgba(143,168,255,.13);border-color:rgba(143,168,255,.32);color:#b8c8ff}
-.method-of-day .pill.teal{background:rgba(127,196,183,.12);border-color:rgba(127,196,183,.30);color:#a9e0d5}
-.method-of-day .pill.violet{background:rgba(177,161,201,.13);border-color:rgba(177,161,201,.32);color:#d3c6e7}
-.method-of-day .pill.amber{background:rgba(214,165,102,.13);border-color:rgba(214,165,102,.32);color:#e9c894}
-body[data-theme="light"] .method-of-day .pill,
-body[data-theme="dark"] .method-of-day .pill{background:rgba(247,244,236,.10);border-color:rgba(247,244,236,.22);color:rgba(247,244,236,.92)}
-body[data-theme="light"] .method-of-day .pill.blue,
-body[data-theme="dark"] .method-of-day .pill.blue{background:rgba(143,168,255,.14);border-color:rgba(143,168,255,.34);color:#b8c8ff}
-body[data-theme="light"] .method-of-day .pill.teal,
-body[data-theme="dark"] .method-of-day .pill.teal{background:rgba(127,196,183,.14);border-color:rgba(127,196,183,.34);color:#b3e6dc}
-body[data-theme="light"] .method-of-day .pill.violet,
-body[data-theme="dark"] .method-of-day .pill.violet{background:rgba(177,161,201,.14);border-color:rgba(177,161,201,.34);color:#d8cbe9}
-body[data-theme="light"] .method-of-day .pill.amber,
-body[data-theme="dark"] .method-of-day .pill.amber{background:rgba(214,165,102,.14);border-color:rgba(214,165,102,.34);color:#eccb97}
-.method-of-day .big{color:#fffdf8;font-size:20px;margin:5px 0 4px}
+.method-of-day .pill{background:var(--bg2);border-color:var(--line);color:var(--tx2);padding:2px 6px;font-size:9.5px;font-weight:500;letter-spacing:.03em}
+.method-of-day .pill.blue{background:color-mix(in srgb,#4b6bd6 10%,transparent);border-color:color-mix(in srgb,#4b6bd6 28%,transparent);color:#3d58b8}
+.method-of-day .pill.teal{background:color-mix(in srgb,#2f8b7d 10%,transparent);border-color:color-mix(in srgb,#2f8b7d 28%,transparent);color:#25766a}
+.method-of-day .pill.violet{background:color-mix(in srgb,#7a5fa8 11%,transparent);border-color:color-mix(in srgb,#7a5fa8 28%,transparent);color:#6a52a0}
+.method-of-day .pill.amber{background:color-mix(in srgb,#b07a2c 11%,transparent);border-color:color-mix(in srgb,#b07a2c 28%,transparent);color:#996a20}
+.method-of-day .big{color:var(--tx);font-size:20px;margin:5px 0 4px}
 .method-of-day .big::before{
   content:"02 / ";font-family:var(--mono);font-size:9px;
-  color:var(--lime);letter-spacing:.12em;vertical-align:3px;
+  color:var(--acc);letter-spacing:.12em;vertical-align:3px;
   margin-right:6px;
 }
-.method-of-day .footnote{color:rgba(247,244,236,.58);font-size:10px;line-height:1.5}
-.method-of-day .steps{color:rgba(247,244,236,.74);gap:0;margin:6px 0;font-size:11px}
-.method-of-day .steps div{
-  border-top:1px solid rgba(247,244,236,.11);
-  padding:3px 0;
-}
+.method-of-day .footnote{color:var(--tx3);font-size:10px;line-height:1.5}
+.method-of-day .steps{color:var(--tx2);gap:0;margin:6px 0;font-size:11px}
+.method-of-day .steps div{border-top:1px solid var(--line);padding:3px 0}
 .method-of-day .steps div:first-child{border-top:0;padding-top:0}
-.method-of-day .steps i{color:var(--lime);font-family:var(--mono);font-size:9px}
-.method-of-day .btn{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
-.method-of-day .btn:hover{background:#d6f28a;border-color:#d6f28a;color:var(--lime-ink)}
-.method-of-day .btn.ghost{background:transparent;border-color:rgba(247,244,236,.22);color:rgba(247,244,236,.74)}
-.method-of-day .btn.ghost:hover{background:rgba(247,244,236,.07);border-color:rgba(247,244,236,.34);color:#fff}
+.method-of-day .steps i{color:var(--acc);font-family:var(--mono);font-size:9px}
+.method-of-day .btn.ghost{background:transparent;border-color:var(--line);color:var(--tx2)}
+.method-of-day .btn.ghost:hover{background:var(--bg2);border-color:var(--line2);color:var(--tx)}
 .method-of-day .hero-actions{margin-top:1px!important;gap:6px}
 .method-of-day .hero-actions .btn{padding:4px 9px;font-size:10.5px}
 .status-mini{padding:10px 12px}

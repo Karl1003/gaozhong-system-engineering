@@ -1,173 +1,178 @@
-/* 光标特效（2026-12-13 第二版）
-   三件事：彗尾（跟随指针的渐隐弧线）、跟手一圈细环（略有延迟）、点击涟漪＋火星。
-   画布 pointer-events:none，只读坐标，不接管点击；粗指针、减动效、?fx=0、wb-cursor-fx=0 时不启用。 */
+/* 光标特效 · 移植 dsh-plugin-wallpaper-engine 的 fx 层口径（MIT, elysia395）
+   彗尾按 3px 采样、按年龄分带描线（同带一次 stroke + 一次 shadowBlur）；点击两圈扩散环 + 12 条火花合成一条路径 + 中心白闪。
+   空闲零帧；点在输入类控件上不炸火花；触屏与 ?fx=0 关闭。 */
 (function () {
   'use strict';
   if (window.__WB_CURSOR_FX__) return;
   window.__WB_CURSOR_FX__ = true;
 
-  var reduce = matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var coarse = matchMedia && matchMedia('(pointer: coarse)').matches;
-  var off = false;
-  try { off = localStorage.getItem('wb-cursor-fx') === '0'; } catch (e) {}
-  if (off || coarse || /[?&]fx=0(&|$)/.test(location.search)) return;
+  var off = /[?&]fx=0(&|$)/.test(location.search);
+  try { if (localStorage.getItem('wb-cursor-fx') === '0') off = true; } catch (e) {}
+  if (coarse || off || typeof requestAnimationFrame !== 'function') return;
 
+  var TRAIL_MS = 420, TRAIL_STEP = 3, TRAIL_MAX = 96;
+  var CLICK_LIFE = 900, CLICK_SIZE = 120, CLICK_GLOW = 60, SPARKS = 12;
+  var TRAIL_W = 3, TRAIL_GLOW = 60;
+  var BANDS = 6;
+  var UI_SELECTOR = 'input, textarea, select, [contenteditable="true"]';
+
+  var host = document.createElement('div');
+  host.id = 'cursorFx';
+  host.setAttribute('aria-hidden', 'true');
   var canvas = document.createElement('canvas');
-  canvas.id = 'cursorFx';
-  canvas.setAttribute('aria-hidden', 'true');
-  canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60';
-  var ctx = canvas.getContext('2d');
+  host.appendChild(canvas);
+  document.documentElement.appendChild(host);
+  var g = canvas.getContext('2d');
   var dpr = Math.min(devicePixelRatio || 1, 2);
-
-  function cssVar(name, fallback) {
-    var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    return v || fallback;
-  }
-  function toRgb(h) {
-    h = (h || '').replace('#', '');
-    if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join('');
-    var n = parseInt(h, 16);
-    if (isNaN(n)) return [194, 96, 63];
-    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  }
-  var ACC = toRgb(cssVar('--acc', '#c2603f'));
-  var LIGHT = toRgb(cssVar('--acc-soft', '#e8a98f'));
-  addEventListener('wb-theme', function () { ACC = toRgb(cssVar('--acc', '#c2603f')); });
-
-  function resize() {
-    canvas.width = Math.floor(innerWidth * dpr);
-    canvas.height = Math.floor(innerHeight * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  resize();
-  document.documentElement.appendChild(canvas);
-  addEventListener('resize', resize, { passive: true });
-
-  var trail = [];       // {x,y,t,w}
-  var rings = [];       // {x,y,r,max,a,w}
-  var sparks = [];      // {x,y,vx,vy,life}
-  var pointer = { x: innerWidth / 2, y: innerHeight / 2 };
-  var follow = { x: pointer.x, y: pointer.y };
-  var hasPointer = false;
-  var hot = false;
+  var W = 0, H = 0;
   var raf = 0;
-  var TRAIL_MS = reduce ? 140 : 320;
+  var trail = [], clicks = [];
+  var seed = 0;
+  var accent = '';
 
-  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a.toFixed(3) + ')'; }
+  function color() {
+    if (accent) return accent;
+    var v = getComputedStyle(document.documentElement).getPropertyValue('--acc').trim();
+    accent = v || '#c2603f';
+    return accent;
+  }
+  addEventListener('wb-theme', function () { accent = ''; });
+
+  function sizeCanvas() {
+    var w = Math.max(1, innerWidth), h = Math.max(1, innerHeight);
+    var cw = Math.round(w * dpr), ch = Math.round(h * dpr);
+    if (canvas.width === cw && canvas.height === ch) return;
+    canvas.width = cw; canvas.height = ch;
+    canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+    W = w; H = h;
+  }
+
+  function push(x, y) {
+    var last = trail.length ? trail[trail.length - 1] : null;
+    if (last && Math.hypot(x - last.x, y - last.y) < TRAIL_STEP) return;
+    trail.push({ x: x, y: y, t: performance.now() });
+    if (trail.length > TRAIL_MAX) trail.splice(0, trail.length - TRAIL_MAX);
+  }
 
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 
-  addEventListener('pointermove', function (e) {
+  document.addEventListener('pointermove', function (e) {
     if (e.pointerType === 'touch') return;
-    hasPointer = true;
-    pointer.x = e.clientX; pointer.y = e.clientY;
-    var now = performance.now();
-    var last = trail[trail.length - 1];
-    var speed = last ? Math.hypot(pointer.x - last.x, pointer.y - last.y) : 0;
-    trail.push({ x: pointer.x, y: pointer.y, t: now, w: Math.min(3.4, 1.1 + speed * 0.07) });
-    if (trail.length > 64) trail.shift();
-    if (speed > 34 && !reduce) {
-      var ang = Math.atan2(pointer.y - last.y, pointer.x - last.x);
-      for (var i = 0; i < 2; i++) {
-        sparks.push({
-          x: pointer.x, y: pointer.y,
-          vx: -Math.cos(ang) * (0.6 + Math.random() * 1.8) + (Math.random() - 0.5),
-          vy: -Math.sin(ang) * (0.6 + Math.random() * 1.8) + (Math.random() - 0.5),
-          life: 0.7
-        });
+    var pts = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : null;
+    (pts && pts.length ? pts : [e]).forEach(function (p) { push(p.clientX, p.clientY); });
+    kick();
+  }, { passive: true });
+
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'touch') return;
+    if (e.target && e.target.closest && e.target.closest(UI_SELECTOR)) return;
+    seed += 1;
+    clicks.push({ x: e.clientX, y: e.clientY, t0: performance.now(), seed: seed });
+    if (clicks.length > 24) clicks.shift();
+    kick();
+  }, { passive: true });
+
+  function drawTrail(now) {
+    if (trail.length < 2) return;
+    var buckets = [], i, b, f, bi, a, p;
+    for (i = 1; i < trail.length; i++) {
+      a = trail[i - 1]; p = trail[i];
+      f = 1 - (now - p.t) / TRAIL_MS;
+      if (f <= 0) continue;
+      bi = Math.min(BANDS - 1, Math.max(0, Math.floor((1 - f) * BANDS)));
+      if (!buckets[bi]) buckets[bi] = { seg: [], f: 0, n: 0 };
+      buckets[bi].seg.push(a, p); buckets[bi].f += f; buckets[bi].n += 1;
+    }
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    for (bi = 0; bi < buckets.length; bi++) {
+      b = buckets[bi];
+      if (!b) continue;
+      f = b.f / b.n;
+      g.globalAlpha = Math.max(0, Math.min(1, f * f * 0.9));
+      g.strokeStyle = color();
+      g.shadowColor = g.strokeStyle;
+      g.shadowBlur = TRAIL_GLOW * f * 0.35;
+      g.lineWidth = Math.max(0.4, TRAIL_W * (0.25 + f * 0.75));
+      g.beginPath();
+      for (i = 0; i < b.seg.length; i += 2) {
+        g.moveTo(b.seg[i].x, b.seg[i].y);
+        g.lineTo(b.seg[i + 1].x, b.seg[i + 1].y);
+      }
+      g.stroke();
+    }
+  }
+
+  function sparkAngle(s, k) {
+    var noise = ((s * 9301 + k * 49297) % 233280) / 233280;
+    return (k / SPARKS) * Math.PI * 2 + noise * 0.6;
+  }
+
+  function drawClicks(now) {
+    for (var ci = 0; ci < clicks.length; ci++) {
+      var c = clicks[ci];
+      var p = Math.min(1, Math.max(0, (now - c.t0) / CLICK_LIFE));
+      if (p >= 1) continue;
+      var col = color(), k, q, fade, i, ang, reach, cos, sin;
+      for (k = 0; k < 2; k++) {
+        q = Math.min(1, p - k * 0.18);
+        if (q <= 0) continue;
+        fade = (1 - q) * (1 - q);
+        g.globalAlpha = 0.9 * fade;
+        g.strokeStyle = col;
+        g.shadowColor = col;
+        g.shadowBlur = CLICK_GLOW * 0.4 * fade;
+        g.lineWidth = Math.max(0.6, 3 * (1 - q));
+        g.beginPath();
+        g.arc(c.x, c.y, Math.max(0.5, CLICK_SIZE * (1 - Math.pow(1 - q, 3)) * (k ? 0.78 : 1)), 0, Math.PI * 2);
+        g.stroke();
+      }
+      var ease = 1 - Math.pow(1 - p, 3);
+      fade = (1 - p) * (1 - p);
+      g.strokeStyle = col;
+      g.shadowColor = col;
+      g.shadowBlur = CLICK_GLOW * 0.35 * fade;
+      g.lineWidth = Math.max(0.6, TRAIL_W * 0.7 * (1 - p));
+      g.globalAlpha = 0.9 * fade;
+      g.beginPath();
+      for (i = 0; i < SPARKS; i++) {
+        ang = sparkAngle(c.seed, i);
+        reach = CLICK_SIZE * (0.45 + 0.55 * (((c.seed * 31 + i * 37) % 100) / 100)) * ease;
+        cos = Math.cos(ang); sin = Math.sin(ang);
+        g.moveTo(c.x + cos * reach * 0.7, c.y + sin * reach * 0.7);
+        g.lineTo(c.x + cos * reach, c.y + sin * reach);
+      }
+      g.stroke();
+      var flash = Math.max(0, 1 - p * 3);
+      if (flash > 0) {
+        g.globalAlpha = 0.75 * flash;
+        g.fillStyle = '#fff';
+        g.shadowColor = col;
+        g.shadowBlur = CLICK_GLOW * 0.5 * flash;
+        g.beginPath();
+        g.arc(c.x, c.y, Math.max(0.5, TRAIL_W * 1.6 * flash + 1), 0, Math.PI * 2);
+        g.fill();
       }
     }
-    kick();
-  }, { passive: true });
-
-  addEventListener('pointerdown', function (e) {
-    if (e.pointerType === 'touch') return;
-    pointer.x = e.clientX; pointer.y = e.clientY;
-    rings.push({ x: e.clientX, y: e.clientY, r: 4, max: 46, a: 0.62, w: 2.6 });
-    rings.push({ x: e.clientX, y: e.clientY, r: 2, max: 22, a: 0.9, w: 1.4 });
-    for (var i = 0; i < (reduce ? 4 : 10); i++) {
-      var ang = Math.PI * 2 * i / 10 + Math.random() * 0.4;
-      var v = 1.6 + Math.random() * 2.6;
-      sparks.push({ x: e.clientX, y: e.clientY, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v - 0.6, life: 1 });
-    }
-    kick();
-  }, { passive: true });
-
-  addEventListener('pointerover', function (e) {
-    hot = !!(e.target.closest && e.target.closest('a,button,summary,input,textarea,select,.card,.dash-block'));
-  }, true);
-  addEventListener('pointerleave', function () { hasPointer = false; });
-  addEventListener('blur', function () { hasPointer = false; });
+  }
 
   function frame() {
+    raf = 0;
     var now = performance.now();
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-
-    /* 彗尾：按时间淘汰，线宽由尾到头递增，低透明度叠一层光晕 */
-    while (trail.length && now - trail[0].t > TRAIL_MS) trail.shift();
-    if (trail.length > 1) {
-      for (var pass = 0; pass < 2; pass++) {
-        ctx.beginPath();
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        for (var i = 1; i < trail.length; i++) {
-          var a = trail[i - 1], b = trail[i];
-          var p = 1 - (now - b.t) / TRAIL_MS;
-          if (p <= 0) continue;
-          ctx.beginPath();
-          ctx.lineWidth = b.w * (pass ? 1 : 3.2) * p;
-          ctx.strokeStyle = rgba(pass ? LIGHT : ACC, (pass ? 0.5 : 0.16) * p);
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.stroke();
-        }
-      }
+    trail = trail.filter(function (p) { return now - p.t <= TRAIL_MS; });
+    clicks = clicks.filter(function (c) { return now - c.t0 <= CLICK_LIFE; });
+    sizeCanvas();
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, W, H);
+    var active = clicks.length > 0 || trail.length > 1;
+    if (active) {
+      g.globalCompositeOperation = 'lighter';
+      drawTrail(now);
+      drawClicks(now);
+      g.globalCompositeOperation = 'source-over';
+      g.globalAlpha = 1;
+      g.shadowBlur = 0;
+      kick();
     }
-
-    /* 跟手细环：延迟跟随，移动时略张开 */
-    follow.x += (pointer.x - follow.x) * 0.25;
-    follow.y += (pointer.y - follow.y) * 0.25;
-    var lag = Math.hypot(pointer.x - follow.x, pointer.y - follow.y);
-    if (hasPointer) {
-      ctx.beginPath();
-      ctx.arc(follow.x, follow.y, (hot ? 11 : 8) + Math.min(lag * 0.35, 8), 0, 6.2832);
-      ctx.strokeStyle = rgba(ACC, hot ? 0.5 : 0.34);
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(pointer.x, pointer.y, 1.7, 0, 6.2832);
-      ctx.fillStyle = rgba(ACC, 0.75);
-      ctx.fill();
-    }
-
-    /* 点击涟漪 */
-    for (var k = rings.length - 1; k >= 0; k--) {
-      var g = rings[k];
-      g.r += (g.max - g.r) * 0.18 + 0.9;
-      g.a *= 0.93;
-      if (g.r >= g.max - 0.5 || g.a < 0.02) { rings.splice(k, 1); continue; }
-      ctx.beginPath();
-      ctx.arc(g.x, g.y, g.r, 0, 6.2832);
-      ctx.strokeStyle = rgba(LIGHT, g.a);
-      ctx.lineWidth = g.w;
-      ctx.stroke();
-    }
-
-    /* 火星：点击四散、快速滑动拖出两点 */
-    for (var s = sparks.length - 1; s >= 0; s--) {
-      var sp = sparks[s];
-      sp.x += sp.vx; sp.y += sp.vy;
-      sp.vx *= 0.94; sp.vy = sp.vy * 0.94 + 0.06;
-      sp.life -= 0.035;
-      if (sp.life <= 0) { sparks.splice(s, 1); continue; }
-      ctx.beginPath();
-      ctx.arc(sp.x, sp.y, 1.5 * sp.life + 0.4, 0, 6.2832);
-      ctx.fillStyle = rgba(ACC, 0.7 * sp.life);
-      ctx.fill();
-    }
-
-    var active = trail.length > 1 || rings.length || sparks.length || (hasPointer && lag > 0.6);
-    if (active) raf = requestAnimationFrame(frame);
-    else { raf = 0; ctx.clearRect(0, 0, innerWidth, innerHeight); }
   }
 })();

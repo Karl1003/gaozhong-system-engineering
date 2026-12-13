@@ -34,8 +34,14 @@ function Test-App([string]$base, [int]$timeout = 6) {
     } catch { return $false }
 }
 function Test-Port([int]$p) {
+    # 连未监听的端口在本机会卡 2 秒，必须自己限时
     $c = New-Object System.Net.Sockets.TcpClient
-    try { $c.Connect('127.0.0.1', $p); $c.Close(); return $true } catch { return $false }
+    try {
+        $ar = $c.BeginConnect('127.0.0.1', $p, $null, $null)
+        if (-not $ar.AsyncWaitHandle.WaitOne(120)) { return $false }
+        $c.EndConnect($ar)
+        return $true
+    } catch { return $false } finally { $c.Close() }
 }
 function Resolve-Python {
     foreach ($p in @('D:\Tools\Python312\python.exe', 'C:\Python312\python.exe')) { if (Test-Path $p) { return $p } }
@@ -82,7 +88,7 @@ try { $owned = $mutex.WaitOne(12000) } catch { $owned = $false }
 if (-not $owned) {
     Say '另一个启动器正在起，等它就绪'
     for ($i = 0; $i -lt 20; $i++) {
-        if (Test-App ('http://127.0.0.1:' + $port) 3) { break }
+        if ((Test-Port $port) -and (Test-App ('http://127.0.0.1:' + $port) 3)) { break }
         Start-Sleep -Milliseconds 500
     }
     Start-Process ('http://127.0.0.1:' + $port + '/index.html')
@@ -95,32 +101,34 @@ try {
     if (-not $py) { Fail '找不到 python（试过 D:\Tools\Python312\python.exe 与 PATH 里的 python / py）' }
     Say ('python：' + $py)
 
-    if (Test-App ('http://127.0.0.1:' + $port) 8) {
+    if ((Test-Port $port) -and (Test-App ('http://127.0.0.1:' + $port) 3)) {
         Say ('8772 已在跑本工作台，直接复用')
     } else {
-        # 自己之前留下的静态服务先清掉，避免 8772-8776 越积越多
-        $killed = Stop-OurServers
-        if ($killed -gt 0) { Say ('清掉旧静态服务 ' + $killed + ' 个') }
-        for ($i = 0; $i -lt 20 -and (Test-Port $port); $i++) { Start-Sleep -Milliseconds 250 }
+        # 只有端口真被占时才去找自己的旧服务；没占就别做慢查询
+        if (Test-Port $port) {
+            $killed = Stop-OurServers
+            if ($killed -gt 0) { Say ('清掉旧静态服务 ' + $killed + ' 个') }
+            for ($i = 0; $i -lt 20 -and (Test-Port $port); $i++) { Start-Sleep -Milliseconds 150 }
+        }
 
         try {
             Start-Process -FilePath $py -ArgumentList @('-m', 'http.server', "$port", '--bind', '127.0.0.1') `
                 -WorkingDirectory $web -WindowStyle Hidden | Out-Null
         } catch { Fail ('起静态服务失败：' + $_.Exception.Message) }
 
+        # 端口一通就往下走，页面内容在后台再核，不再挡着开窗
         $ready = $false
-        for ($i = 0; $i -lt 40; $i++) {
-            Start-Sleep -Milliseconds 500
-            if (Test-App ('http://127.0.0.1:' + $port) 3) { $ready = $true; break }
+        for ($i = 0; $i -lt 80; $i++) {
+            if (Test-Port $port) { $ready = $true; break }
+            Start-Sleep -Milliseconds 100
         }
         if (-not $ready) {
-            # 8772 真被别的程序占死才换端口
             foreach ($p in 8773..8780) {
                 if (Test-Port $p) { continue }
                 Start-Process -FilePath $py -ArgumentList @('-m', 'http.server', "$p", '--bind', '127.0.0.1') -WorkingDirectory $web -WindowStyle Hidden | Out-Null
-                for ($i = 0; $i -lt 20; $i++) {
-                    Start-Sleep -Milliseconds 400
-                    if (Test-App ('http://127.0.0.1:' + $p) 3) { $port = $p; $ready = $true; break }
+                for ($i = 0; $i -lt 40; $i++) {
+                    if (Test-Port $p) { $port = $p; $ready = $true; break }
+                    Start-Sleep -Milliseconds 100
                 }
                 if ($ready) { break }
             }
@@ -131,42 +139,34 @@ try {
 
     $url = "http://127.0.0.1:$port/index.html"
 
-    $node = Resolve-Node
-    if ($node -and -not (Test-Toolbox)) {
-        try {
-            Start-Process -FilePath $node -ArgumentList @('server\server.js') -WorkingDirectory $toolbox -WindowStyle Hidden | Out-Null
-            Say '工具箱服务已拉起（8090）'
-        } catch { Say ('工具箱服务未起：' + $_.Exception.Message) }
-    }
 
     $edge = @(
         (Join-Path ${env:ProgramFiles} 'Microsoft\Edge\Application\msedge.exe'),
         (Join-Path ${env:ProgramFiles(x86)} 'Microsoft\Edge\Application\msedge.exe')
     ) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
 
-    function Get-AppWindow() {
-        $pat = '--user-data-dir=' + [regex]::Escape($profile)
-        return @(Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" -ErrorAction SilentlyContinue |
-            Where-Object { $_.CommandLine -and $_.CommandLine -match $pat })
+    # 不再用 CIM 查进程（一查就慢 1-2 秒）：Edge 同 profile 会自己复用实例，直接把地址丢给它
+    $opened = $false
+    if ($edge) {
+        try {
+            $edgeArgs = @("--app=$url", "--user-data-dir=$profile", '--no-first-run', '--no-default-browser-check',
+                '--start-maximized', '--disable-session-crashed-bubble', '--disable-features=Translate')
+            $p = Start-Process -FilePath $edge -ArgumentList $edgeArgs -PassThru
+            Start-Sleep -Milliseconds 900
+            if (-not $p.HasExited) { $opened = $true; Say ('应用窗口已打开：' + $url) }
+            elseif ($p.ExitCode -eq 0 -and (Get-Process msedge -ErrorAction SilentlyContinue)) {
+                $opened = $true; Say '已交给在跑的 Edge 实例，窗口已打开'
+            }
+            else { Say ('Edge 退出（代码 ' + $p.ExitCode + '），改用默认浏览器') }
+        } catch { Say ('Edge 启动异常：' + $_.Exception.Message) }
     }
-
-    if (Get-AppWindow) {
-        Say '应用窗口已在运行，直接打开同一地址'
-        Start-Process $url
-    } else {
-        $opened = $false
-        if ($edge) {
-            try {
-                $edgeArgs = @("--app=$url", "--user-data-dir=$profile", '--no-first-run', '--no-default-browser-check',
-                    '--start-maximized', '--disable-session-crashed-bubble', '--disable-features=Translate')
-                $p = Start-Process -FilePath $edge -ArgumentList $edgeArgs -PassThru
-                Start-Sleep -Seconds 3
-                if (-not $p.HasExited) { $opened = $true; Say ('应用窗口已打开：' + $url) }
-                elseif (Get-AppWindow) { $opened = $true; Say '已有应用实例接管，新窗口已开' }
-                else { Say ('Edge 退出（代码 ' + $p.ExitCode + '），改用默认浏览器') }
-            } catch { Say ('Edge 启动异常：' + $_.Exception.Message) }
-        }
-        if (-not $opened) { Start-Process $url; Say ('已用默认浏览器打开：' + $url) }
+    if (-not $opened) { Start-Process $url; Say ('已用默认浏览器打开：' + $url) }
+    $node = Resolve-Node
+    if ($node -and -not (Test-Toolbox)) {
+        try {
+            Start-Process -FilePath $node -ArgumentList @('server\server.js') -WorkingDirectory $toolbox -WindowStyle Hidden | Out-Null
+            Say '工具箱服务已拉起（8090）'
+        } catch { Say ('工具箱服务未起：' + $_.Exception.Message) }
     }
     Say '—— 启动结束 ——'
 } finally {

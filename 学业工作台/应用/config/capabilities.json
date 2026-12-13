@@ -1,0 +1,368 @@
+{
+  "schema": "workbench/capability-registry/v1",
+  "generated": "2026-12-13",
+  "version": "3.18.1-M5D22",
+  "counts": {
+    "modules": 10,
+    "zones": 3,
+    "tools": 17,
+    "toolButtons": 896,
+    "toolTables": 4,
+    "styles": 14,
+    "skins": 4,
+    "sharedApis": 8
+  },
+  "content": {
+    "boards": 43,
+    "sections": 52,
+    "cards": 1891,
+    "quiz": 970,
+    "tables": 64,
+    "elements": 118,
+    "methods": 18,
+    "logicPanels": 7
+  },
+  "modules": [
+    {
+      "id": "board",
+      "title": "板块",
+      "route": "#board",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "0.1.0"
+    },
+    {
+      "id": "knowledge",
+      "title": "解行相应",
+      "route": "#knowledge",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
+    },
+    {
+      "id": "card",
+      "title": "知识卡",
+      "route": "#card",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
+    },
+    {
+      "id": "periodic",
+      "title": "元素周期表",
+      "route": "#periodic",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
+    },
+    {
+      "id": "toolbox",
+      "title": "工具箱",
+      "route": "#toolbox",
+      "kind": "view",
+      "styleSlot": "K2",
+      "version": "0.1.0"
+    },
+    {
+      "id": "build",
+      "title": "建设区",
+      "route": "#build",
+      "kind": "view",
+      "styleSlot": "K2",
+      "version": "1.0.0"
+    },
+    {
+      "id": "practice",
+      "title": "练习",
+      "route": "#practice",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "0.1.0"
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "route": "#methods",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
+    },
+    {
+      "id": "status",
+      "title": "状态",
+      "route": "#status",
+      "kind": "view",
+      "styleSlot": "K2",
+      "version": "1.0.0"
+    },
+    {
+      "id": "today",
+      "title": "今天",
+      "route": "#today",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
+    }
+  ],
+  "zones": [
+    {
+      "id": "zone.knowledge",
+      "name": "解行相应",
+      "role": "学什么",
+      "entry": "源/知识库/index.html",
+      "acceptance": [
+        "43 板块、1,901 卡、616 术语可检索",
+        "八台入口可打开，无旧档案路径",
+        "不复制工具箱或建设区业务"
+      ]
+    },
+    {
+      "id": "zone.toolbox",
+      "name": "巧传成范",
+      "role": "怎么做",
+      "entry": "工具链/巧传成范/site/index.html",
+      "acceptance": [
+        "?embed=1 隐藏工具箱顶栏/标签栏/页脚",
+        "选工具后只显示当前面板",
+        "格式转换 HTTP 8090 API 可用"
+      ]
+    },
+    {
+      "id": "zone.build",
+      "name": "法依程式",
+      "role": "怎么建",
+      "entry": "源/建设区/建设区.html",
+      "acceptance": [
+        "3 tab × 3 面板可达",
+        "64 表与正文可读",
+        "不复制知识库正文或工具运行"
+      ]
+    }
+  ],
+  "frame": [
+    {
+      "id": "workbench.shell",
+      "name": "守中致通总装面",
+      "entry": "应用/index.html"
+    }
+  ],
+  "tools": [
+    {
+      "id": "console",
+      "title": "控制台",
+      "group": "entry",
+      "route": "toolbox://tool/console",
+      "buttons": 97,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "todo",
+      "title": "待办清单",
+      "group": "efficiency",
+      "route": "toolbox://tool/todo",
+      "buttons": 29,
+      "tables": 1,
+      "folds": 4
+    },
+    {
+      "id": "pomodoro",
+      "title": "番茄钟",
+      "group": "efficiency",
+      "route": "toolbox://tool/pomodoro",
+      "buttons": 17,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "calc",
+      "title": "计算器",
+      "group": "calculation",
+      "route": "toolbox://tool/calc",
+      "buttons": 68,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "unit",
+      "title": "单位换算",
+      "group": "calculation",
+      "route": "toolbox://tool/unit",
+      "buttons": 2,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "formula",
+      "title": "公式库",
+      "group": "calculation",
+      "route": "toolbox://tool/formula",
+      "buttons": 404,
+      "tables": 0,
+      "folds": 2
+    },
+    {
+      "id": "graph",
+      "title": "图像模型",
+      "group": "calculation",
+      "route": "toolbox://tool/graph",
+      "buttons": 107,
+      "tables": 2,
+      "folds": 0
+    },
+    {
+      "id": "solve",
+      "title": "解题台",
+      "group": "learning",
+      "route": "toolbox://tool/solve",
+      "buttons": 7,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "words",
+      "title": "词句镜",
+      "group": "learning",
+      "route": "toolbox://tool/words",
+      "buttons": 81,
+      "tables": 0,
+      "folds": 4
+    },
+    {
+      "id": "chem",
+      "title": "反应类型",
+      "group": "learning",
+      "route": "toolbox://tool/chem",
+      "buttons": 30,
+      "tables": 0,
+      "folds": 4
+    },
+    {
+      "id": "password",
+      "title": "密码生成",
+      "group": "efficiency",
+      "route": "toolbox://tool/password",
+      "buttons": 3,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "text",
+      "title": "文本处理",
+      "group": "text",
+      "route": "toolbox://tool/text",
+      "buttons": 9,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "ledger",
+      "title": "记账本",
+      "group": "efficiency",
+      "route": "toolbox://tool/ledger",
+      "buttons": 5,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "convert",
+      "title": "格式处理",
+      "group": "text",
+      "route": "toolbox://tool/convert",
+      "buttons": 12,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "matrix",
+      "title": "权衡矩阵",
+      "group": "calculation",
+      "route": "toolbox://tool/matrix",
+      "buttons": 10,
+      "tables": 1,
+      "folds": 0
+    },
+    {
+      "id": "ai",
+      "title": "AI 工坊",
+      "group": "ai",
+      "route": "toolbox://tool/ai",
+      "buttons": 14,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "guide",
+      "title": "使用说明",
+      "group": "entry",
+      "route": "toolbox://tool/guide",
+      "buttons": 1,
+      "tables": 0,
+      "folds": 13
+    }
+  ],
+  "skins": [
+    "default",
+    "cold",
+    "ledger",
+    "soviet"
+  ],
+  "styles": [
+    "app-inline.css",
+    "archive.css",
+    "bases.css",
+    "depth.css",
+    "increments.css",
+    "module-board.css",
+    "module-build.css",
+    "module-methods.css",
+    "module-practice.css",
+    "module-status.css",
+    "module-today.css",
+    "module-toolbox.css",
+    "settings.css",
+    "soviet.css"
+  ],
+  "shared": [
+    {
+      "id": "settings",
+      "call": "window.WBSettings.set({ railIcon, rightRail, theme, ... })",
+      "use": "侧栏密度、右栏、主题；任何视图都可调用，自动写 localStorage 并广播"
+    },
+    {
+      "id": "route",
+      "call": "location.hash = \"#board\" / \"#knowledge\" / \"#toolbox\"",
+      "use": "模块间跳转只走路由，不互相 import"
+    },
+    {
+      "id": "mount",
+      "call": "模块 manifest 声明 { id, route, kind, styleSlot }，由 router 挂载 mount(host, ctx)",
+      "use": "新模块只需注册清单并实现 mount/unmount，即可被任意入口复用"
+    },
+    {
+      "id": "fold",
+      "call": "标题点击 → .is-folded + localStorage[\"wb-fold-titles\"]",
+      "use": "所有卡片通用折叠，无需各自实现"
+    },
+    {
+      "id": "skin",
+      "call": "块级 data-skin + localStorage[\"wb-dash-skin\"]",
+      "use": "每块面板自选皮肤，新增皮肤只改 SKINS 与 increments.css"
+    },
+    {
+      "id": "tool",
+      "call": "toolbox://tool/<id> → #toolbox 内嵌 iframe",
+      "use": "17 个工具统一入口，不在各页复制实现"
+    },
+    {
+      "id": "cursor",
+      "call": "#cursorFx 画布，localStorage[\"wb-cursor-fx\"]=\"0\" 关闭",
+      "use": "全局光标特效，视图无需关心"
+    },
+    {
+      "id": "esc",
+      "call": "ctx.helpers.esc(text)",
+      "use": "所有模块统一转义，禁止手拼 innerHTML 未转义"
+    }
+  ]
+}

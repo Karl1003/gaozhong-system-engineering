@@ -16,8 +16,6 @@
     const safeParse = env.safeParse || ((raw, fallback) => {
       try { const v = JSON.parse(raw); return v == null ? fallback : v; } catch (e) { return fallback; }
     });
-    const migrateLegacyProgress = env.migrateLegacyProgress || null;
-    const legacyMap = env.legacyMap || null;
     const saveTasks = env.saveTasks || (() => {});
     const toast = env.toast || (() => {});
     const closeDrawer = env.closeDrawer || (() => {});
@@ -34,16 +32,6 @@
     }
 
     function loadQuiz() {
-      try {
-        if (typeof migrateLegacyProgress === 'function') {
-          migrateLegacyProgress(storage, {
-            map: legacyMap,
-            knownIds: quiz.map(q => q.no)
-          });
-        }
-      } catch (e) {
-        console.warn('[P1-2] legacy migration skipped', e);
-      }
       const base = emptyQuizState();
       const saved = safeParse(storage.getItem(keys.quiz), null);
       if (!saved || typeof saved !== 'object') {

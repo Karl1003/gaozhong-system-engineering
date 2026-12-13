@@ -218,8 +218,6 @@ practiceRun = WB.practiceRun.create({
   keys: { quiz: QUIZ_KEY, tasks: TASK_KEY },
   storage: localStorage,
   safeParse: safeParse,
-  migrateLegacyProgress: typeof migrateLegacyProgress === 'function' ? migrateLegacyProgress : null,
-  legacyMap: window.WB_LEGACY_QUIZ_MAP,
   saveTasks: saveTasks,
   toast: toast,
   closeDrawer: closeDrawer,

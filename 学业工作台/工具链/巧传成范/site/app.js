@@ -2,33 +2,6 @@
 (function () {
   'use strict';
 
-  /* ---------- 兼容改造：老旧浏览器缺失 API 的最小兜底 ---------- */
-  (function shimClassList() {
-    var proto = window.DOMTokenList && window.DOMTokenList.prototype;
-    if (!proto || !proto.toggle) return;
-    var nativeToggle = proto.toggle;
-    proto.toggle = function (token, force) {
-      if (typeof force === 'undefined') return nativeToggle.call(this, token);
-      if (force) { this.add(token); return true; }
-      this.remove(token); return false;
-    };
-  })();
-
-  (function shimClosest() {
-    var el = window.Element && Element.prototype;
-    if (!el || el.closest) return;
-    var matches = el.matches || el.webkitMatchesSelector || el.msMatchesSelector || el.mozMatchesSelector;
-    if (!matches) return;
-    el.closest = function (selector) {
-      var node = this;
-      while (node && node.nodeType === 1) {
-        if (matches.call(node, selector)) return node;
-        node = node.parentNode;
-      }
-      return null;
-    };
-  })();
-
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
@@ -1151,12 +1124,30 @@
     var minute = Math.min(59, Math.max(0, Number(match[2])));
     return (hour < 10 ? '0' : '') + hour + ':' + (minute < 10 ? '0' : '') + minute;
   }
+  function scheduleParseLoose(value) {
+    var text = String(value == null ? '' : value).trim().replace(/[：。．]/g, ':').replace(/\s+/g, '');
+    var match;
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    if (/^\d{1,2}$/.test(text)) {
+      var hour = Number(text);
+      return hour > 23 ? '' : pad(hour) + ':00';
+    }
+    if ((match = /^(\d{1,2}):(\d{1,2})$/.exec(text))) {
+      var h = Number(match[1]); var m = Number(match[2]);
+      return (h > 23 || m > 59) ? '' : pad(h) + ':' + pad(m);
+    }
+    if (/^\d{3,4}$/.test(text)) {
+      var h2 = Number(text.slice(0, text.length - 2)); var m2 = Number(text.slice(-2));
+      return (h2 > 23 || m2 > 59) ? '' : pad(h2) + ':' + pad(m2);
+    }
+    return '';
+  }
   function scheduleNormalizePeriod(period, index) {
     var source = period && typeof period === 'object' ? period : {};
     var fallback = SCHEDULE_PERIOD_DEFAULT[index] || { no: String(index + 1), start: '08:00', end: '08:45' };
     var no = String(source.no != null ? source.no : source.label != null ? source.label : fallback.no).trim().slice(0, 8) || String(index + 1);
-    var start = scheduleTime(source.start || source.time) || fallback.start;
-    var end = scheduleTime(source.end) || fallback.end;
+    var start = scheduleParseLoose(source.start || source.time) || fallback.start;
+    var end = scheduleParseLoose(source.end) || fallback.end;
     return { no: no, start: start, end: end, time: start };
   }
   function scheduleLoadPeriods() {
@@ -1271,9 +1262,9 @@
         '<input class="period-name" type="text" maxlength="8" value="' + resEsc(period.no) + '" aria-label="第' + (index + 1) + '节名称" />' +
         '<button class="period-remove" type="button" data-period-remove="' + index + '" aria-label="删除第' + (index + 1) + '节">×</button>' +
         '<div class="period-times">' +
-          '<input class="period-start" type="time" value="' + period.start + '" aria-label="第' + (index + 1) + '节开始时间" />' +
+          '<input class="period-start" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="HH:MM" value="' + period.start + '" aria-label="第' + (index + 1) + '节开始时间" />' +
           '<span>–</span>' +
-          '<input class="period-end" type="time" value="' + period.end + '" aria-label="第' + (index + 1) + '节结束时间" />' +
+          '<input class="period-end" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="HH:MM" value="' + period.end + '" aria-label="第' + (index + 1) + '节结束时间" />' +
         '</div>' +
       '</div>';
     }).join('');
@@ -1375,6 +1366,10 @@
     toast('已清空本周课程表');
   });
   if ($('#schedulePeriodEditor')) {
+    $('#schedulePeriodEditor').addEventListener('focusin', function (event) {
+      var input = event.target.closest ? event.target.closest('.period-start, .period-end') : null;
+      if (input) input.select();
+    });
     $('#schedulePeriodEditor').addEventListener('change', function (event) {
       var input = event.target.closest ? event.target.closest('input') : null;
       if (!input) return;
@@ -1389,11 +1384,16 @@
         period.no = no;
       } else {
         var field = input.classList.contains('period-start') ? 'start' : 'end';
-        var time = scheduleTime(input.value);
-        if (!time) return;
+        var time = scheduleParseLoose(input.value);
+        if (!time) {
+          if (String(input.value || '').trim()) toast('时间没看懂，这一节先不动；可写成 9:00、10、930 这类');
+          input.value = period[field];
+          return;
+        }
+        input.value = time;
         period[field] = time;
         period.time = period.start;
-        if (scheduleTime(period.end) <= scheduleTime(period.start)) toast('提醒：结束时间早于开始时间，仍按你填的保存');
+        if (scheduleParseLoose(period.end) <= scheduleParseLoose(period.start)) toast('提醒：结束时间不晚于开始时间，已按你填的保存');
       }
       scheduleSavePeriods();
       scheduleRender();

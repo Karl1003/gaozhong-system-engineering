@@ -1047,6 +1047,22 @@ function grammarHtml(){
     </div>
   </details>`;
 }
+function answerBankOf(code){ return ((window.WB_ANSWER || {})[code]) || []; }
+function answerBankHtml(code){
+  const list = answerBankOf(code);
+  if (!list.length) return '';
+  const groups = [...new Set(list.map(x => x.g))];
+  return groups.map(g => {
+    const items = list.filter(x => x.g === g);
+    return `<div class="ans-group"><h3>${esc(g)}<small>${items.length} 个题型</small></h3>${items.map(x => `<details class="ans-card">
+      <summary><b>${esc(x.t)}</b><span>三步 · 模板句 · 例题</span></summary>
+      <ol class="ans-steps">${x.s.map(v => `<li>${esc(v)}</li>`).join('')}</ol>
+      <div class="ans-block ans-tpl"><span>模板句</span><p>${esc(x.m)}</p></div>
+      <div class="ans-block"><span>例题</span><p>${esc(x.e)}</p></div>
+      <div class="ans-block ans-ans"><span>要点</span><p>${esc(x.a)}</p></div>
+    </details>`).join('')}</div>`;
+  }).join('');
+}
 function tplsHtml(code, kind){
   const list = tplsOf(code).filter(t => !kind || t.kind === kind);
   if (!list.length) return '';
@@ -1111,12 +1127,14 @@ function viewSubject(){
   const reciteN = tplN.filter(t => t.kind === '背诵').length;
   const writeN = tplN.filter(t => t.kind === '作文').length;
   const readN = tplN.filter(t => t.kind === '阅读').length;
+  const ansN = answerBankOf(code).length;
   const secs = [];
   const avail = [{k:'logic',n:'逻辑地图'},{k:'methods',n:'思维方法'},{k:'views',n:'本科视图'}];
   if (labN) avail.push({k:'labs',n:'实验卡'});
   if (reciteN) avail.push({k:'recite',n:'必背'});
   if (writeN) avail.push({k:'write',n:code==='YW'?'作文':'应用文'});
   if (readN) avail.push({k:'read',n:'阅读模板'});
+  if (ansN) avail.push({k:'answer',n:'答题模板'});
   avail.push({k:'tax',n:'目录与板块'});
   if (only('logic')) secs.push(secBlock(code, 'logic', '本科逻辑地图', SEC_CHAIN[code] || '', () => subjectLogicMapHtml(code), boards.length + ' 个板块 · ' + cards + ' 张卡'));
   if (only('methods')) secs.push(secBlock(code, 'methods', '本科在用的思维方法', '由本科学科特点对上方法库；每张带失效条件，别只记名字', () => subjectMethodsHtml(code), ''));
@@ -1128,6 +1146,7 @@ function viewSubject(){
     if (reciteN && only('recite')) secs.push(secBlock(code, 'recite', '必背', reciteN + ' 篇 · 原文、注释、译文、句式考点', () => tplsHtml(code, '背诵'), ''));
     if (writeN && only('write')) secs.push(secBlock(code, 'write', code === 'YW' ? '作文' : '应用文与续写', writeN + ' 类 · 只收必修一考法', () => tplsHtml(code, code === 'YW' ? '作文' : '应用文'), ''));
     if (readN && only('read')) secs.push(secBlock(code, 'read', '阅读题型模板', readN + ' 类 · 先按题型看怎么答', () => tplsHtml(code, '阅读'), ''));
+    if (ansN && only('answer')) secs.push(secBlock(code, 'answer', '答题模板', ansN + ' 个题型 · 三步、模板句、例题、要点', () => answerBankHtml(code), ''));
   }
   if (only('tax')) secs.push(secBlock(code, 'tax', mode === 'textbook' ? (code === 'YY' ? '按文章类型' : '按课本目录') : '知识板块', boards.length + ' 个板块 · 点板块看卡片；右上角 ☆ 固定到总览',
     () => `${mode === 'textbook' ? textbookTreeHtml(code) : `<div class="grid g4">${boards.length ? boards.map(boardPageCard).join('') : `<div class="card"><h3>本科目板块待建</h3><p class="footnote">卡片与题目尚未归入板块，先在解行相应看总台。</p></div>`}</div>`}
@@ -1160,7 +1179,7 @@ const SEC_CHAIN = {
   YY: '输入（读听）→ 规则（语法词汇）→ 输出（写说）；输出按题型套模板',
   LJ: '概念 → 判断 → 推理 → 论证；每一步都要能指出前提'
 };
-const SEC_NAME = { logic:'逻辑地图', methods:'思维方法', views:'本科视图', labs:'实验卡', recite:'必背', write:'作文', read:'阅读模板', tax:'目录与板块' };
+const SEC_NAME = { logic:'逻辑地图', methods:'思维方法', views:'本科视图', labs:'实验卡', recite:'必背', write:'作文', read:'阅读模板', answer:'答题模板', tax:'目录与板块' };
 function secOpenMap(){
   try { return JSON.parse(localStorage.getItem('wb-sec-open') || '{}') || {}; } catch (e) { return {}; }
 }
@@ -2537,7 +2556,7 @@ function hashLab(hash){
   const m = String(hash || '').match(/^#?\/?lab\/([A-Z]{2}-\d{2})\/?$/);
   return m && labById(m[1]) ? m[1] : null;
 }
-const SEC_ROUTE = ['logic','methods','views','labs','recite','write','read','tax'];
+const SEC_ROUTE = ['logic','methods','views','labs','recite','write','read','answer','tax'];
 function hashSubjectFocus(hash){
   const m = String(hash || '').match(/^#?\/?subject\/([A-Z]{2})\/([a-z]+)\/?$/);
   if (!m || !SUBJECT_CODE[m[1]] || !SEC_ROUTE.includes(m[2])) return null;

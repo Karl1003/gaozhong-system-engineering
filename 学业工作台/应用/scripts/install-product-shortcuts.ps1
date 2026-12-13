@@ -5,8 +5,6 @@ if (-not $desktop -or -not (Test-Path -LiteralPath $desktop)) { throw '找不到
 
 $launcher = [System.IO.Path]::GetFullPath((Join-Path (Split-Path -Parent $root) '启动学业工作台.cmd'))
 if (-not (Test-Path -LiteralPath $launcher)) { throw "入口不存在：$launcher" }
-$icon = Join-Path $root 'assets\app-icon.ico'
-if (-not (Test-Path -LiteralPath $icon)) { throw "图标不存在：$icon" }
 
 $name = '学业工作台.lnk'
 $path = Join-Path $desktop $name
@@ -15,7 +13,6 @@ $sc = $shell.CreateShortcut($path)
 $sc.TargetPath = $launcher
 $sc.Arguments = ''
 $sc.WorkingDirectory = Split-Path -Parent $launcher
-$sc.IconLocation = $icon + ',0'
 $sc.Description = '学业工作台 · 守中致通（唯一桌面入口）'
 $sc.Save()
 Write-Host ("OK  {0} -> {1}" -f $path, $launcher)

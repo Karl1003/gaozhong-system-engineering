@@ -205,3 +205,18 @@ html.wb-arrow-on,html.wb-arrow-on *{cursor:none!important}
 .ct-mol{display:inline-flex;align-items:baseline;gap:4px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--acc) 8%,var(--panel));border:1px solid var(--line2)}
 .ct-mol small{color:var(--tx3);font-size:11px}
 .ct-eq{font-size:12px;padding:2px 8px;border-radius:8px;background:color-mix(in srgb,var(--acc) 5%,var(--panel));border:1px dashed var(--line2)}
+/* ---------- 16. 答题模板库：分组 + 折叠卡（2026-12-13） ---------- */
+.ans-group{margin:10px 0 14px}
+.ans-group>h3{display:flex;align-items:baseline;gap:8px;font-size:14px;margin:0 0 8px}
+.ans-group>h3 small{font-weight:400;font-size:11px;color:var(--tx3)}
+.ans-card{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:8px}
+.ans-card>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:9px 12px;cursor:pointer;list-style:none;font-size:13px}
+.ans-card>summary::-webkit-details-marker{display:none}
+.ans-card>summary span{margin-left:auto;font-size:11px;color:var(--tx3)}
+.ans-steps{margin:0;padding:0 12px 6px 30px;font-size:13px;line-height:1.7}
+.ans-block{display:grid;grid-template-columns:56px 1fr;gap:8px;margin:0 12px 8px;font-size:13px;line-height:1.65}
+.ans-block>span{font-size:11px;color:var(--tx3);border:1px solid var(--line2);border-radius:6px;padding:1px 6px;height:fit-content;text-align:center}
+.ans-block p{margin:0}
+.ans-tpl{border-left:3px solid color-mix(in srgb,var(--acc) 55%,transparent);padding-left:8px}
+.ans-ans{background:color-mix(in srgb,var(--acc) 6%,var(--panel));border-radius:8px;padding:6px 8px 6px 0;margin-left:12px}
+.ans-ans>span{margin-left:8px}

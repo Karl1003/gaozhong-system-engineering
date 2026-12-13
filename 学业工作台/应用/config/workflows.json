@@ -19,6 +19,9 @@
           "skill": "gate.paths"
         },
         {
+          "skill": "gate.actions"
+        },
+        {
           "skill": "gate.library"
         },
         {
@@ -69,6 +72,9 @@
         {
           "skill": "check.modules",
           "optional": true
+        },
+        {
+          "skill": "gate.actions"
         },
         {
           "skill": "gate.contract"

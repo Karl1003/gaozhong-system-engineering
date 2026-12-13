@@ -41,7 +41,8 @@ function mimeOf(file) {
 function baseHeaders() {
   return {
     'X-Content-Type-Options': 'nosniff',
-    'X-Frame-Options': 'SAMEORIGIN',
+    /* 工作台在 8772、工具箱在 8090：同机不同端口也算跨源，XFO 会白屏，改由 frame-ancestors 放行本机两个端口 */
+    'Content-Security-Policy': "frame-ancestors 'self' http://127.0.0.1:8772 http://localhost:8772 http://127.0.0.1:8090 http://localhost:8090",
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Admin-Token',

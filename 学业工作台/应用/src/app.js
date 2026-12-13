@@ -3,9 +3,8 @@ const APP_DISPLAY_VERSION = window.APP_DISPLAY_VERSION || ('v' + APP_VERSION.spl
 document.title = '守中致通 · 学业工作台 · ' + APP_DISPLAY_VERSION;
 const brandVer = document.getElementById('brandVersion');
 if (brandVer) brandVer.textContent = APP_DISPLAY_VERSION;
+/* 工具箱独立窗口的构建期字面量；运行时由 toolboxBase() 覆盖为 8090 */
 const URLS = {
-  knowledge: '../源/知识库/index.html',
-  build: '../源/建设区/建设区.html',
   toolbox: '../工具链/巧传成范/site/index.html'
 };
 const TASK_KEY = 'xy-v2-tasks-v1';
@@ -564,9 +563,9 @@ function pinMeta(key){
   const kind = key.slice(0, i), id = key.slice(i + 1);
   if (kind === 'p') {
     const products = {
-      knowledge: { label:'产品入口', title:'解行相应', meta:`${DATA.boards.boards.length} 板块 · ${(DATA.cards||[]).length.toLocaleString('zh-CN')} 张知识卡`, action:'open-knowledge' },
-      toolbox: { label:'产品入口', title:'巧传成范', meta:'17 工具 · 六科本科视图归解行相应', action:'open-toolbox' },
-      build: { label:'产品入口', title:'法依程式', meta:'9 面板 · 64 表 · 12 决策表', action:'open-build' }
+      knowledge: { label:'产品入口', title:'解行相应', meta:`${COUNT.boards} 板块 · ${COUNT.cards.toLocaleString('zh-CN')} 张知识卡`, action:'open-knowledge' },
+      toolbox: { label:'产品入口', title:'巧传成范', meta:`${COUNT.tools} 工具 · 六科本科视图归解行相应`, action:'open-toolbox' },
+      build: { label:'产品入口', title:'法依程式', meta:`${COUNT.buildPanes} 面板 · ${COUNT.buildTables} 表 · ${COUNT.buildBoards} 板块`, action:'open-build' }
     };
     return products[id] ? { ...products[id], kind, id, key } : null;
   }
@@ -905,6 +904,7 @@ function viewLogicSubject(){
   const all = DATA.methods.methods;
   const logic = all.filter(m => m.kind === 'logic');
   const think = all.filter(m => m.kind === 'thinking');
+  const lc = (DATA.logicMethods || {}).counts || {};
   const card = m => `<div class="card">
     <div class="top"><span class="pill violet">${esc(m.kind === 'logic' ? '逻辑' : '思维')}</span><span class="pill">${esc(m.id)}</span></div>
     <h3>${esc(m.title)}</h3>
@@ -919,6 +919,14 @@ function viewLogicSubject(){
       <div class="actions"><span class="pill violet">${logic.length} 逻辑</span><span class="pill teal">${think.length} 思维</span><button class="btn ghost small" data-nav="methods">方法总表 →</button><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
     </div>
     <div class="subject-tabs">${Object.entries(SUBJECT_CODE).map(([c,n]) => `<button class="${c==='LJ'?'on':''}" data-action="open-subject" data-subject="${c}">${n}</button>`).join('')}</div>
+    <details class="card logic-four" open>
+      <summary>
+        <b>四级目录</b>
+        <span>${COUNT.logicPanels} 板块 · ${lc.families || 0} 方法族 · ${lc.methodCards || 0} 方法卡 · 4 栏边界；就在这一面板里看，点板块名直接展开</span>
+        <span class="fold-hint" aria-hidden="true"></span>
+      </summary>
+      ${logicFourLevelHtml('embed')}
+    </details>
     <div class="section-title"><h2>三个动作</h2><p>想全 · 拆清 · 验收；任何一道题、任何一件活都先过这三问</p></div>
     <div class="grid g3">
       <div class="card"><div class="pill blue">想全</div><p style="margin:8px 0 0">还有没有别的可能、对立面、反例？</p></div>
@@ -1403,7 +1411,7 @@ function logicFamilyNode(family, kind){
 }
 function logicPanelNode(panel, open){
   const cards = (panel.families || []).reduce((n, family) => n + (family.cards || []).length, 0);
-  return `<details class="logic-panel"${open ? ' open' : ''}>
+  return `<details class="logic-panel"${open ? ' open' : ''} data-panel="${esc(panel.index || '')}">
     <summary><span class="logic-panel-index">${esc(panel.index || '')}</span><b>${esc(panel.name)}</b><em>${(panel.families || []).length} 族 · ${cards} 张${panel.kind === 'method' ? '方法卡' : '工作卡'}</em><span class="fold-hint" aria-hidden="true"></span></summary>
     <p class="logic-panel-lead">${esc(panel.tagline || '')}</p>
     <div class="logic-family-list">${(panel.families || []).map(family => logicFamilyNode(family, panel.kind)).join('')}</div>
@@ -1428,31 +1436,44 @@ function logicFourLevelHtml(mode){
   const counts = M.counts || {};
   const full = mode !== 'compact';
   const levels = M.levels || [];
-  const rail = levels.map(x => `<div class="logic-step"><span class="lv">L${x.level}</span><b>${esc(x.label)}</b><small>${esc(x.role)}</small><em>${x.count}${x.level === 1 ? ' 个板块' : x.level === 2 ? ' 族' : x.level === 3 ? ' 张' : ' 栏'}</em></div>`).join('');
+  const dirs = (M.panels || []).map(panel => {
+    const n = (panel.families || []).reduce((k, family) => k + (family.cards || []).length, 0);
+    return `<button class="logic-dir" type="button" data-action="logic-jump" data-panel="${esc(panel.index || '')}">
+      <b>${esc(panel.index || '')} ${esc(panel.name)}</b>
+      <span>${(panel.families || []).length} 族 · ${n} 张${panel.kind === 'method' ? '方法卡' : '工作卡'}</span>
+      <small>打开这一板块 →</small>
+    </button>`;
+  }).join('');
+  const lvbar = levels.map(x => `<span class="logic-lv">L${x.level} ${esc(x.label)} · ${x.count}${x.level === 1 ? ' 板块' : x.level === 2 ? ' 族' : x.level === 3 ? ' 张' : ' 栏'}</span>`).join('');
   const panels = (M.panels || []).map(panel => logicPanelNode(panel, false)).join('');
-  return `<div class="card logic-card" data-logic-scope="${esc(mode)}"${full ? ' id="logicFourFull" data-logic-full="1"' : ''}>
-    <div class="logic-head">
-      <div>
-        <div class="kicker">逻辑 · 四级目录</div>
-        <h2>${full ? '逻辑与思维 · 四级目录' : '逻辑与思维 · 四级速览'}</h2>
-        <p>一级 7 个板块 → 二级 ${counts.families || 0} 个方法族 → 三级 ${counts.methodCards || 0} 张方法卡（学科 ${counts.subjectCards || 0} + 通用 ${counts.generalCards || 0}）→ 四级 4 栏操作与边界。每一级都能展开，也能随时收起。</p>
-      </div>
-      <div class="actions"><span class="pill teal">7 板块</span><span class="pill blue">${counts.families || 0} 方法族</span><span class="pill amber">${counts.methodCards || 0} 方法卡</span><span class="pill">4 栏边界</span></div>
-    </div>
-    ${logicChainMapHtml(!full)}
-    <div class="logic-rail logic-rail-4">${rail}</div>
+  const body = `
+    ${logicChainMapHtml(mode !== 'full')}
+    <div class="logic-dir-grid">${dirs}</div>
+    <div class="logic-legend logic-lvbar">${lvbar}<span>上面是目录，点板块名直达；L1–L4 只是层级图例。</span></div>
     <div class="logic-actions">
       <button class="btn ghost small" data-action="toggle-logic-tree" data-open="1">展开全部层级</button>
       <button class="btn ghost small" data-action="toggle-logic-tree" data-open="0">收起全部层级</button>
-      ${full ? '' : '<button class="btn small" data-action="open-logic-full">在解行相应展开</button>'}
+      ${mode === 'compact' ? '<button class="btn small" data-action="open-logic-full">在解行相应展开</button>' : ''}
     </div>
     <div class="logic-panels">${panels}</div>
     <div class="logic-legend"><span><b>${counts.methodCards || 0}</b> 张方法卡 = 学科 ${counts.subjectCards || 0} + 通用 ${counts.generalCards || 0}</span><span><b>${counts.workspaceCards || 0}</b> 张工作卡另计，不混入 68</span><span>68 张方法卡四栏齐全</span></div>
     <details class="logic-extra">
       <summary>另两套层级：四层资料目录 / 五级研究图谱（备查，不是本页四级）</summary>
       <p class="logic-note">四层资料目录回答“文件放在哪里”：references 规则与理论、applications 学科应用、sources 原始资料、prints 打印速查。五级研究图谱是另一份 86 节点图谱：L1 总根 → L2 逻辑/思维 → L3 学科 → L4 40 条核心方法 → L5 330 条方法清单。它与本页“7 板块 → 方法族 → 方法卡 → 操作与边界”不是同一套，不能互相替代。</p>
-    </details>
-  </div>`;
+    </details>`;
+  // embed：标题与收放交给调用方的 details，本身只出内容
+  if (mode === 'embed') return `<div class="logic-embed">${body}</div>`;
+  return `<details class="card logic-card logic-four" data-logic-scope="${esc(mode)}"${full ? ' id="logicFourFull" data-logic-full="1"' : ''} open>
+    <summary class="logic-head">
+      <div>
+        <div class="kicker">逻辑 · 四级目录</div>
+        <h2>${full ? '逻辑与思维 · 四级目录' : '逻辑与思维 · 四级速览'}</h2>
+        <p>一级 7 个板块 → 二级 ${counts.families || 0} 个方法族 → 三级 ${counts.methodCards || 0} 张方法卡（学科 ${counts.subjectCards || 0} + 通用 ${counts.generalCards || 0}）→ 四级 4 栏操作与边界。下面第一排板块按钮点一下就展开对应板块，整块随时可以收起。</p>
+      </div>
+      <div class="actions"><span class="pill teal">${COUNT.logicPanels} 板块</span><span class="pill blue">${counts.families || 0} 方法族</span><span class="pill amber">${counts.methodCards || 0} 方法卡</span><span class="pill">4 栏边界</span><span class="fold-hint" aria-hidden="true"></span></div>
+    </summary>
+    ${body}
+  </details>`;
 }
 
 function openLogicDrawer(){
@@ -1462,7 +1483,7 @@ function openLogicDrawer(){
     <button class="close" data-action="close-drawer">关闭</button>
     <div class="kicker">工具 · 逻辑</div>
     <h2>逻辑与思维 · 四级目录</h2>
-    <div class="hero-meta"><span class="pill teal">7 板块</span><span class="pill">${c.families || 0} 方法族</span><span class="pill blue">${c.methodCards || 0} 方法卡</span><span class="pill amber">4 栏边界</span></div>
+    <div class="hero-meta"><span class="pill teal">${COUNT.logicPanels} 板块</span><span class="pill">${c.families || 0} 方法族</span><span class="pill blue">${c.methodCards || 0} 方法卡</span><span class="pill amber">4 栏边界</span></div>
     ${logicFourLevelHtml('compact')}
     <div class="actions"><button class="btn" data-action="open-logic-full">在解行相应展开</button><button class="btn ghost" data-action="close-drawer">关闭</button></div>
   `);
@@ -1561,8 +1582,8 @@ function viewBuild(){
   return `
   <section class="page">
     <div class="page-head">
-      <div><div class="kicker">法依程式</div><h1>法依程式</h1><div class="sub">AI 生产力与系统工程元层：平台/工具/模型接入、决策表、框架优化与用户洞察；不是学科知识正文。7 板块 / 52 节 / 64 表。</div></div>
-      <div class="actions"><span class="pill violet">7 板块</span><span class="pill blue">52 节</span><span class="pill amber">64 表</span><span class="pill teal">12 决策表</span></div>
+      <div><div class="kicker">法依程式</div><h1>法依程式</h1><div class="sub">AI 生产力与系统工程元层：平台/工具/模型接入、决策表、框架优化与用户洞察；不是学科知识正文。${COUNT.buildBoards} 板块 / ${COUNT.buildSections} 节 / ${COUNT.buildTables} 表。</div></div>
+      <div class="actions"><span class="pill violet">${COUNT.buildBoards} 板块</span><span class="pill blue">${COUNT.buildSections} 节</span><span class="pill amber">${COUNT.buildTables} 表</span><span class="pill teal">12 决策表</span></div>
     </div>
     <div class="grid g4">
       ${boardDefs.map(b => {
@@ -1619,8 +1640,8 @@ function viewStatus(){
     </div>
     <div class="grid g3">
       <div class="card"><div class="section-title"><h2>内容入口</h2><p>已完成</p></div><p class="footnote">24 SVG + 5 个练习入口本地化；解行相应备份保留（20261206-subtabs）。</p></div>
-      <div class="card"><div class="section-title"><h2>表索引</h2><p>完成，内容债已分级</p></div><p class="footnote">64 表标题/ID/decisionKey 已完成；64 项计数已归一；内容债已按字段拆到板块。</p></div>
-      <div class="card"><div class="section-title"><h2>预检 / DOM</h2><p>已通过，已切换</p></div><p class="footnote">43 个板块可切换新版/原版；源仓 1,891，可见 1,871，隐藏 20。解行相应为总台 + 六科；本科视图由六科归口，每科保留知识板块与课本目录两套分类；43 板块保留；逻辑与思维归知识，只在解行相应；巧传成范 17 工具并支持悬浮窗。</p></div>
+      <div class="card"><div class="section-title"><h2>表索引</h2><p>完成，内容债已分级</p></div><p class="footnote">${COUNT.buildTables} 表标题/ID/decisionKey 已完成；${COUNT.buildTables} 项计数已归一；内容债已按字段拆到板块。</p></div>
+      <div class="card"><div class="section-title"><h2>预检 / DOM</h2><p>已通过，已切换</p></div><p class="footnote">${COUNT.boards} 个板块可切换新版/原版；源仓 1,891，可见 1,871，隐藏 20。解行相应为总台 + 六科；本科视图由六科归口，每科保留知识板块与课本目录两套分类；43 板块保留；逻辑与思维归知识，只在解行相应；巧传成范 ${COUNT.tools} 工具并支持悬浮窗。</p></div>
     </div>
     <div class="card"><div class="section-title"><h2>下一步</h2><p>不跳步</p></div><p class="footnote">当前版本把工具箱源、知识库源、建设区源收回学业工作台；后续新产物先投「收件箱」，由三位一体统一接入。线上部署只在用户明确要求时出包，不自动部署；手机版只在用户明确要求时更新。下一步：内容债 122 条等源题/教材或裁决。</p></div>
   </section>`;
@@ -1745,7 +1766,8 @@ function moduleCtx(){
       build: {
         sections: DATA.sections.sections,
         tables: DATA.tables.tables,
-        pins: state.pins
+        pins: state.pins,
+        engineering: window.WB_ENGINEERING || null
       },
       practice: {
         state: state.quiz,
@@ -1766,6 +1788,7 @@ function moduleCtx(){
       methodById: methodById
     },
     helpers: { esc: esc, todayText: todayText, pinGridHtml: pinGridHtml, subjectCard: subjectCard, boardCard: boardCard, logicFourLevelHtml: logicFourLevelHtml, cardBodyHtml: cardBodyHtml, periodicCell: periodicCell },
+    dom: { drag: function(on){ document.body.classList.toggle('is-dragging-block', !!on); } },
     storage: {
       keys: { tasks: TASK_KEY, review: REVIEW_KEY, pins: PIN_KEY },
       saveTasks: saveTasks,
@@ -1859,8 +1882,9 @@ function hydrateRail(){
   const buildBox = document.querySelector('.rail-sub-build');
   if (buildBox && !buildBox.dataset.filled) {
     const arr = ((DATA.sections || {}).sections) || [];
-    const names = [...new Set(arr.map(x => x.boardName).filter(Boolean))];
-    buildBox.innerHTML = names.map(n => `<button data-nav="build">${esc(n)}</button>`).join('');
+    const seen = new Map();
+    arr.forEach(x => { if (x.boardId && x.boardName && !seen.has(x.boardId)) seen.set(x.boardId, x.boardName); });
+    buildBox.innerHTML = [...seen.entries()].map(([id, n]) => `<button data-action="open-build-board" data-board="${esc(id)}">${esc(n)}</button>`).join('');
     buildBox.dataset.filled = '1';
   }
   applyRailState();
@@ -1929,9 +1953,9 @@ function pinRowHtml(key, title, meta){
 }
 function openShortcutManager(){
   const productRows = [
-    ['p:knowledge', '解行相应', '43 板块 · 知识呈现'],
-    ['p:toolbox', '巧传成范', '17 工具 · 悬浮窗'],
-    ['p:build', '法依程式', '7 板块 · 64 表']
+    ['p:knowledge', '解行相应', `${COUNT.boards} 板块 · 知识呈现`],
+    ['p:toolbox', '巧传成范', `${COUNT.tools} 工具 · 悬浮窗`],
+    ['p:build', '法依程式', `${COUNT.buildBoards} 板块 · ${COUNT.buildTables} 表`]
   ].map(([key,title,meta]) => pinRowHtml(key, title, meta)).join('');
   const subtableRows = SUBTABLES.map(s => pinRowHtml('s:'+s.id, s.name, `${(s.views || []).length} 视图 · ${s.role || s.head || ''}`)).join('');
   const knowledgeGroups = SUBJECT_ORDER.slice(1).map(subject => {
@@ -1960,7 +1984,7 @@ function openShortcutManager(){
     <div class="pin-manager-summary"><b id="pinManagerCount">${state.pins.length}</b> 项已固定在总览</div>
     <div class="pin-group"><div class="pin-group-head"><h3>三个产品</h3><span>产品级入口</span></div><div class="pin-group-grid">${productRows}</div></div>
     
-    <div class="pin-group"><div class="pin-group-head"><h3>解行相应 · 43 板块</h3><span>知识板块 · 43</span></div>${knowledgeGroups}</div>
+    <div class="pin-group"><div class="pin-group-head"><h3>解行相应 · ${COUNT.boards} 板块</h3><span>知识板块 · ${COUNT.boards}</span></div>${knowledgeGroups}</div>
     <div class="pin-group"><div class="pin-group-head"><h3>巧传成范</h3><span>工具 · 17</span></div>${toolGroups}</div>
     <div class="pin-group"><div class="pin-group-head"><h3>法依程式</h3><span>建设板块 · 7</span></div><div class="pin-group-grid">${buildRows}</div></div>
     <div class="actions"><button class="btn ghost" data-action="reset-pins">恢复默认三项</button><button class="btn" data-action="close-drawer">完成</button></div>
@@ -1997,8 +2021,17 @@ function openBoard(id, hitCardId, taskId){
     </details>
   `);
 }
+function toolboxBase(){
+  const h = location.hostname;
+  /* 本地一律走 8090：/api/* 只在那台服务上，嵌静态副本会把接口打到 8772 变 404 */
+  if (h === '127.0.0.1' || h === 'localhost') return 'http://127.0.0.1:8090/';
+  return URLS.toolbox;
+}
 function toolEmbedUrl(id){
-  return `${URLS.toolbox}?embed=1#${encodeURIComponent(id)}`;
+  return toolboxBase().replace(/\?.*$/, '') + '?embed=1#' + encodeURIComponent(id);
+}
+function toolWindowUrl(id){
+  return `${toolboxBase()}#${encodeURIComponent(id)}`;
 }
 function syncToolFrame(frame){
   if (!frame || !frame.contentDocument) return;
@@ -2083,9 +2116,13 @@ function openBuildTable(dom){
   if (state.view !== 'build') navigate('build');
   if (!dom) return toast('法依程式');
   setTimeout(() => {
-    const node = document.getElementById(dom);
-    if (node) { node.scrollIntoView({behavior:'smooth', block:'center'}); node.classList.add('focus'); }
-    else toast('该表在法依程式页内，按板块名查');
+    const q = dom.replace(/"/g, '');
+    let node = document.querySelector('.build-bt-list li[data-dom="' + q + '"]') || document.getElementById(dom);
+    if (!node) { toast('这张表还没落到页内，先按板块名查'); return; }
+    const fold = node.closest('details.build-bt');
+    if (fold) fold.open = true;
+    node.scrollIntoView({behavior:'smooth', block:'center'});
+    node.classList.add('focus');
   }, 90);
 }
 
@@ -2093,12 +2130,12 @@ function openBuildTable(dom){
 const SEARCH_TYPE_ORDER = {视图:0, 元素:1, 任务:2, 板块:3, 方法:4, 工具:5, 表:6, 知识卡:7, 题目:8};
 const VIEW_SEARCH = [
   {type:'视图', title:'今日', meta:'任务与进度', view:'today'},
-  {type:'视图', title:'方法', meta:'18 条方法', view:'methods'},
-  {type:'视图', title:'练习', meta:'970 题 · 判分 / 错题 / 进度', view:'practice'},
+  {type:'视图', title:'方法', meta:`${COUNT.methods} 条方法`, view:'methods'},
+  {type:'视图', title:'练习', meta:`${COUNT.quiz} 题 · 判分 / 错题 / 进度`, view:'practice'},
   {type:'视图', title:'元素周期表', meta:'化学本科工具 · 118 元素 · 原子结构 / 化合价 / 反应', view:'periodic'},
-  {type:'视图', title:'解行相应', meta:'解行相应 · 六科本科视图 · 43 板块', view:'knowledge'},
-  {type:'视图', title:'巧传成范', meta:'巧传成范 · 17 工具 + 悬浮窗', view:'toolbox'},
-  {type:'视图', title:'法依程式', meta:'法依程式 · 7 板块 · 64 表', view:'build'},
+  {type:'视图', title:'解行相应', meta:`解行相应 · 六科本科视图 · ${COUNT.boards} 板块`, view:'knowledge'},
+  {type:'视图', title:'巧传成范', meta:`巧传成范 · ${COUNT.tools} 工具 + 悬浮窗`, view:'toolbox'},
+  {type:'视图', title:'法依程式', meta:`法依程式 · ${COUNT.buildBoards} 板块 · ${COUNT.buildTables} 表`, view:'build'},
   {type:'视图', title:'状态', meta:'健康与内容债', view:'status'}
 ];
 function buildSearch(){
@@ -2204,422 +2241,8 @@ document.addEventListener('click', e => {
   if (a) { handleAction(a); return; }
   if (e.target.id === 'drawer') closeDrawer();
 });
-function handleAction(el){
-  const action = el.dataset.action;
-  if (action === 'close-drawer') return closeDrawer();
-  if (action === 'open-settings') { closeDrawer(); openStyleSettings(); return; }
-  if (action === 'element-open' || action === 'element-step') { openElement(el.dataset.z); return; }
-  if (action === 'periodic-cat') {
-    state.periodic.category = el.dataset.cat || 'all';
-    render(); return;
-  }
-  if (action === 'periodic-focus') {
-    state.periodic.focus = !state.periodic.focus;
-    render(); return;
-  }
-  if (action === 'practice-tab') {
-    state.quiz.tab = ['do','wrong','progress'].includes(el.dataset.tab) ? el.dataset.tab : 'do';
-    saveQuiz();
-    if (state.view !== 'practice') navigate('practice'); else render();
-    return;
-  }
-  if (action === 'practice-start') {
-    startPractice({
-      subject: el.dataset.subject || '全部',
-      limit: Number(el.dataset.limit) || 10,
-      wrongOnly: el.dataset.wrong === '1',
-      subjective: el.dataset.subjective === '1'
-    });
-    return;
-  }
-  if (action === 'practice-start-board') {
-    const boardId = document.getElementById('practiceBoard')?.value || '';
-    startPractice({boardId, limit: 10});
-    return;
-  }
-  if (action === 'practice-resume') { state.quiz.tab = 'do'; navigate('practice'); return; }
-  if (action === 'practice-drop') {
-    if (state.quiz.session && !state.quiz.session.finished && !confirm('结束本组？已作答的记录会保留，未作答的题目不会计入。')) return;
-    state.quiz.session = null;
-    saveQuiz(); render(); return;
-  }
-  if (action === 'practice-answer') { answerQuiz(el.dataset.choice); return; }
-  if (action === 'practice-show-answer') { showSubjectiveAnswer(); return; }
-  if (action === 'practice-self') { selfScoreQuiz(el.dataset.correct === '1'); return; }
-  if (action === 'practice-next') { nextQuiz(); return; }
-  if (action === 'practice-finish') { finishPractice(); return; }
-  if (action === 'practice-retry') {
-    const s = state.quiz.session;
-    if (s) startPractice({ids: s.ids, taskId: s.taskId});
-    return;
-  }
-  if (action === 'practice-wrong-retry') {
-    startPractice({ids: [el.dataset.id]});
-    return;
-  }
-  if (action === 'practice-wrong-remove') {
-    delete state.quiz.wrong[el.dataset.id];
-    saveQuiz(); render(); toast('已移出错题本'); return;
-  }
-  if (action === 'practice-cause') {
-    const w = state.quiz.wrong[el.dataset.id];
-    if (w) { w.cause = w.cause === el.dataset.cause ? '' : el.dataset.cause; saveQuiz(); render(); }
-    return;
-  }
-  if (action === 'practice-export') {
-    const payload = {schema:'workbench-practice/v1', exportedAt:new Date().toISOString(), stats:state.quiz.stats, wrong:state.quiz.wrong, history:state.quiz.history};
-    const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = '守中致通-练习记录-' + new Date().toISOString().slice(0,10) + '.json';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    toast('练习记录已导出'); return;
-  }
-  if (action === 'toggle-task') {
-    const t = state.tasks.find(x => x.id === el.dataset.id);
-    if (t) { t.done = !t.done; saveTasks(); render(); }
-    return;
-  }
-  if (action === 'add-task') { openTaskEditor(); return; }
-  if (action === 'review-remember' || action === 'review-forget') { reviewCard(el.dataset.id, action === 'review-remember'); return; }
-  if (action === 'random-weak-card') { randomWeakCard(el.dataset.subject || '数学'); return; }
-  if (action === 'manage-pins') { openShortcutManager(); return; }
-  if (action === 'navigate-periodic') { navigate('periodic'); return; }
-  if (action === 'unpin') { setPin(el.dataset.pin, false); toast('已从总览移除'); return; }
-  if (action === 'toggle-pin') {
-    const key = el.dataset.pin;
-    const next = !state.pins.includes(key);
-    setPin(key, next);
-    toast(next ? '已固定到总览' : '已从总览移除');
-    return;
-  }
-  if (action === 'reset-pins') {
-    state.pins = [...DEFAULT_PINS];
-    savePins(); refreshPinDock(); openShortcutManager(); toast('已恢复默认三项');
-    return;
-  }
-  if (action === 'open-build-board') {
-    const b = buildBoardList().find(x => x.id === el.dataset.id);
-    closeDrawer();
-    navigate('build');
-    toast(b ? '法依程式 · ' + b.name : '法依程式');
-    return;
-  }
-  if (action === 'save-task') {
-    const title = (document.getElementById('taskTitle')?.value || '').trim();
-    if (!title) return toast('先写任务标题');
-    const minutes = Math.max(5, Number(document.getElementById('taskMinutes')?.value) || 15);
-    const boardId = document.getElementById('taskBoard')?.value || '';
-    const cardId = document.getElementById('taskCard')?.value || '';
-    const method = document.getElementById('taskMethod')?.value || '';
-    const note = (document.getElementById('taskNote')?.value || '').trim();
-    state.tasks.push({id:'u-'+Date.now(), title, boardId, cardId, method, minutes, note, done:false});
-    saveTasks(); closeDrawer(); render(); toast('已加入今日');
-    return;
-  }
-  if (action === 'delete-task') {
-    const t = state.tasks.find(x => x.id === el.dataset.id);
-    if (!t) return;
-    if (!confirm('删除「' + t.title + '」？')) return;
-    state.tasks = state.tasks.filter(x => x.id !== t.id);
-    saveTasks(); render(); toast('已删除');
-    return;
-  }
-  if (action === 'reset-tasks') { state.tasks.forEach(t => t.done = false); saveTasks(); render(); toast('今日完成状态已重置'); return; }
-  if (action === 'focus-next') {
-    const t = state.tasks.find(x => !x.done);
-    if (!t) return toast(state.tasks.length ? '今日已收口' : '先加一项任务');
-    if (t.method) { openMethod(t.method, t.id); return; }
-    if (t.boardId) { startPractice({boardId:t.boardId, cardId:t.cardId || '', taskId:t.id, limit:t.cardId ? 1 : 5}); return; }
-    toast('这项任务未关联板块或方法；先编辑关联');
-    return;
-  }
-  if (action === 'start-task') {
-    const t = state.tasks.find(x => x.id === el.dataset.id);
-    if (!t) return;
-    if (t.method) openMethod(t.method, t.id);
-    else if (t.boardId) startPractice({boardId:t.boardId, cardId:t.cardId || '', taskId:t.id, limit:t.cardId ? 1 : 5});
-    else toast('这项任务未关联板块或方法；先编辑关联');
-    return;
-  }
-  if (action === 'open-card') { openBoard(el.dataset.board, el.dataset.card, el.dataset.task || ''); return; }
-  if (action === 'practice-board' || action === 'practice-card') {
-    const boardId = el.dataset.board || '';
-    const cardId = el.dataset.card || '';
-    const taskId = el.dataset.task || '';
-    startPractice({boardId, cardId, taskId, limit: cardId ? 1 : 5});
-    return;
-  }
-  if (action === 'task-done') {
-    const t = state.tasks.find(x => x.id === el.dataset.task);
-    if (!t) return;
-    t.done = true; saveTasks(); closeDrawer(); navigate('today'); toast('已完成：' + t.title);
-    return;
-  }
-  if (action === 'back-today') { closeDrawer(); navigate('today'); return; }
-  if (action === 'filter-method') { state.methodKind = el.dataset.kind; render(); return; }
-  if (action === 'filter-subject') { state.subject = el.dataset.subject; render(); return; }
-  if (action === 'open-subject') { openSubject(el.dataset.subject); return; }
-  if (action === 'open-lab') { openLabPage(el.dataset.id); return; }
-  if (action === 'sec-toggle') {
-    const code = el.dataset.code, key = el.dataset.sec;
-    if (!code || !key) return;
-    const m = secOpenMap();
-    const k = code + ':' + key;
-    if (m[k]) delete m[k]; else m[k] = 1;
-    try { localStorage.setItem('wb-sec-open', JSON.stringify(m)); } catch (e) {}
-    if (state.secFocus === key && !m[k]) state.secFocus = 'all';
-    render();
-    return;
-  }
-  if (action === 'subject-focus') {
-    const sec = el.dataset.sec || 'all';
-    state.secFocus = sec;
-    if (sec !== 'all') {
-      const m = secOpenMap();
-      m[(state.subjectPage || 'SX') + ':' + sec] = 1;
-      try { localStorage.setItem('wb-sec-open', JSON.stringify(m)); } catch (e) {}
-    }
-    render();
-    return;
-  }
-  if (action === 'gloss') {
-    const card = el.closest('.tpl-card');
-    if (!card) return;
-    const det = card.querySelector('details.bibei-notes');
-    if (det) det.open = true;
-    card.querySelectorAll('.note-list li.on').forEach(x => x.classList.remove('on'));
-    const li = card.querySelector('#n-' + el.dataset.k + '-' + el.dataset.i);
-    if (li) { li.classList.add('on'); li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
-    return;
-  }
-  if (action === 'open-board-page') { openBoardPage(el.dataset.id); return; }
-  if (action === 'start-review') {
-    const due = reviewDue();
-    if (!due.length) { toast('今天没有到期卡，去练习里抽一组'); return; }
-    openCardPage(due[0].card.id);
-    return;
-  }
-  if (action === 'open-card-page') { openCardPage(el.dataset.id); return; }
-  if (action === 'bibei-mark') {
-    const title = decodeURIComponent(el.dataset.title || '');
-    if (!title) return;
-    reciteMark({ title });
-    return;
-  }
-  if (action === 'speak-tpl') {
-    const title = decodeURIComponent(el.dataset.title || '');
-    const t = (typeof tplsOf === 'function' ? tplsOf(state.subjectPage || 'YW') : []).find(x => x.title === title);
-    if (!t) return;
-    speakTpl(t);
-    return;
-  }
-  if (action === 'stop-speak') {
-    try { window.speechSynthesis.cancel(); } catch (e) {}
-    toast('已停');
-    return;
-  }
-  if (action === 'bibei-list-due') {
-    const code = state.subjectPage || 'YW';
-    const list = (typeof tplsOf === 'function' ? tplsOf(code) : []).filter(t => (t.kind || '') === '背诵' && reciteDue(t));
-    toast(list.length ? `今天该背 ${list.length} 篇：${list.slice(0, 4).map(t => t.title).join('、')}${list.length > 4 ? ' 等' : ''}` : '今天没有到期的篇目，明天再来');
-    return;
-  }
-  if (action === 'export-board' || action === 'export-card') {
-    const box = window.WB && window.WB.exportUi;
-    if (!box || typeof box.buildModel !== 'function') { toast('取用器没装载，刷新一次再试'); return; }
-    const opt = action === 'export-board'
-      ? { subject: el.dataset.subject || '', scope: 'board', board: el.dataset.board || '', boardTitle: el.dataset.title || '' }
-      : { scope: 'card', card: el.dataset.id || '' };
-    toast('正在打包，稍等…');
-    box.buildModel(opt).then(function (model) {
-      if (!model.cards.length && !model.labs.length && !model.quiz.length) { toast('这一块没有可导的内容'); return; }
-      box.save(model);
-      toast('已导出：' + model.title + '（' + model.cards.length + ' 卡）');
-    }).catch(function (err) { toast('打包失败：' + (err && err.message ? err.message : '未知')); });
-    return;
-  }
-  if (action === 'practice-one') { startPractice({ids:[el.dataset.id]}); return; }
-  if (action === 'toggle-route') {
-    const allCanonical = PILOT_IDS.every(id => routeOf(id) === 'canonical');
-    const next = allCanonical ? 'legacy' : 'canonical';
-    PILOT_IDS.forEach(id => { state.routes[id] = next; });
-    saveRoutes(); render();
-    toast('全部板块内容版本：统一（无影子副本）' + (next === 'canonical' ? '新版' : '原版'));
-    return;
-  }
-  if (action === 'route-board') {
-    const id = el.dataset.id;
-    const route = el.dataset.route;
-    if (SHADOW[id] && (route === 'legacy' || route === 'canonical')) {
-      state.routes[id] = route;
-      saveRoutes(); render(); openBoard(id);
-      toast('本板块内容版本：统一（无影子副本）' + (route === 'canonical' ? '新版' : '原版'));
-    }
-    return;
-  }
-  if (action === 'filter-tool') { state.toolGroup = el.dataset.group; render(); return; }
-  if (action === 'open-method') return openMethod(el.dataset.id);
-  if (action === 'open-board') return openBoard(el.dataset.id);
-  if (action === 'rail-toggle') { const n = el.dataset.node; const cur = el.closest('.rail-node'); const open = cur ? !cur.classList.contains('is-open') : true; setRailOpen(n, open); return; }
-  if (action === 'open-tool') return openTool(el.dataset.id);
-  if (action === 'open-logic') return openLogicDrawer();
-  if (action === 'open-logic-full') return openLogicFull();
-  if (action === 'toggle-tool-groups') {
-    const open = el.dataset.open === '1';
-    document.querySelectorAll('.tool-group-stack > details.tool-group').forEach(d => { d.open = open; });
-    return;
-  }
-  if (action === 'toggle-logic-tree') {
-    const open = el.dataset.open === '1';
-    const scope = el.closest('.logic-card');
-    if (scope) scope.querySelectorAll('details.logic-chain, details.logic-panel, details.logic-family, details.logic-card-node').forEach(d => { d.open = open; });
-    return;
-  }
-  if (action === 'next-method') { state.methodCursor++; render(); return; }
-  if (action === 'use-method') {
-    const usage = safeParse(localStorage.getItem(METHOD_KEY), {});
-    usage[el.dataset.id] = (usage[el.dataset.id] || 0) + 1;
-    try { localStorage.setItem(METHOD_KEY, JSON.stringify(usage)); } catch(e){}
-    toast('已记一次：' + (methodById(el.dataset.id)||{}).title);
-    return;
-  }
-  if (action === 'method-to-task') {
-    const m = methodById(el.dataset.id); if (!m) return;
-    state.tasks.push({id:'m-'+Date.now(), title:'用「'+m.title+'」做一次小练习', boardId:'', method:m.id, minutes:(window.WBSettings&&WBSettings.get().taskMinutes)||15, note:'方法落地：先写输入，再写反例', done:false});
-    saveTasks(); closeDrawer(); navigate('today'); toast('已接到今日任务');
-    return;
-  }
-  if (action === 'method-from-board') {
-    const b = boardById(el.dataset.id); if (!b) return;
-    closeDrawer();
-    const methodId = METHOD_FOR_BOARD_OVERRIDE[b.id] || METHOD_FOR_BOARD[b.template] || 'se.five-step';
-    openMethod(methodId);
-    return;
-  }
-  if (action === 'open-knowledge') { closeDrawer(); navigate('knowledge', {subject:'全部'}); return; }
-  if (action === 'open-build') { closeDrawer(); return navigate('build'); }
-  if (action === 'open-toolbox') { closeDrawer(); return navigate('toolbox'); }
-  if (action === 'open-tool-window') { const id = el.dataset.id || ''; if (id) openTool(id); toast('巧传成范在页内工作区使用，不再跳独立窗口'); return; }
-  if (action === 'open-url-raw') { const u = el.dataset.url || ''; if (u) window.open(u, '_blank', 'noopener'); return; }
-  if (action === 'open-subview') { openSubjectView(el.dataset.code || 'SX', el.dataset.view || 'concept'); return; }
-  if (action === 'sv-more') { svMore(el.dataset.group || ''); return; }
-  if (action === 'close-tool-embed') { state.toolInline = null; render(); return; }
-  if (action === 'copy-toolbox') {
-    const p = '../工具链/巧传成范/site/index.html';
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(p).then(()=>toast('巧传成范路径已复制')).catch(()=>toast(p));
-    } else toast(p);
-    return;
-  }
-  if (action === 'taxonomy-mode') { state.subjectMode = el.dataset.mode === 'textbook' ? 'textbook' : 'knowledge'; render(); return; }
-  if (action === 'open-taxon-cards') { openTaxonCards(el.dataset.code, el.dataset.book, el.dataset.ch, el.dataset.sec || ''); return; }
-  if (action === 'open-taxon-entries') { openTaxonEntries(el.dataset.code, el.dataset.book, el.dataset.ch, el.dataset.sec || ''); return; }
-  if (action === 'taxon-card') { closeDrawer(); openCardPage(el.dataset.id); return; }
-  if (action === 'open-subject-subtable') { openSubjectView(el.dataset.code || 'SX', el.dataset.id || 'concept'); return; }
-  if (action === 'close-subject-subtable') { render(); return; }
-  if (action === 'open-subtable') {
-    const sid = el.dataset.subtable || '';
-    if (!SUBVIEW_DEFS[sid]) return;
-    openSubjectView(SUBVIEW_HOME[sid] || 'SX', sid);
-    return;
-  }
-  if (action === 'close-subtable') { navigate('knowledge'); return; }
-  if (action === 'float-tool') return openFloatTool(el.dataset.id);
-  if (action === 'close-float') return closeFloatTool();
-  if (action === 'open-url') return external(el.dataset.url, '练习入口');
-  if (action === 'copy-path') {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(el.dataset.path).then(()=>toast('路径已复制')).catch(()=>toast(el.dataset.path));
-    } else toast(el.dataset.path);
-    return;
-  }
-  if (action === 'open-table') return openBuildTable(el.dataset.dom);
-}
 
                     
-document.getElementById('themeBtn').addEventListener('click', toggleTheme);
-
-/* 顶栏直接调侧栏密度与右栏，不再绕设置面板 */
-(function bindQuickToggles(){
-  const btnRail = document.getElementById('railDensityBtn');
-  const btnRight = document.getElementById('rightRailBtn');
-  const sync = () => {
-    const s = (window.WBSettings && window.WBSettings.get()) || {};
-    if (btnRail) {
-      btnRail.textContent = s.railIcon ? '▥' : '▤';
-      btnRail.title = s.railIcon ? '侧栏：图标（点击切紧凑）' : '侧栏：紧凑（点击切图标）';
-      btnRail.setAttribute('aria-pressed', s.railIcon ? 'true' : 'false');
-    }
-    if (btnRight) {
-      const on = s.rightRail !== false;
-      btnRight.textContent = on ? '◫' : '◨';
-      btnRight.title = on ? '右栏：显示（点击隐藏）' : '右栏：隐藏（点击显示）';
-      btnRight.setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
-  };
-  if (btnRail) btnRail.addEventListener('click', () => {
-    const s = (window.WBSettings && window.WBSettings.get()) || {};
-    if (window.WBSettings) window.WBSettings.set({ railIcon: !s.railIcon });
-    sync();
-  });
-  if (btnRight) btnRight.addEventListener('click', () => {
-    const s = (window.WBSettings && window.WBSettings.get()) || {};
-    if (window.WBSettings) window.WBSettings.set({ rightRail: s.rightRail === false });
-    sync();
-  });
-  sync();
-  setTimeout(sync, 800);
-})();
-
-/* 顶栏返回：有上一页就回上一页，没有就回总览 */
-(function bindBack(){
-  const btn = document.getElementById('backBtn');
-  if (!btn) return;
-  btn.addEventListener('click', () => {
-    if (history.length > 1) history.back();
-    else location.hash = '#today';
-  });
-})();
-
-/* 面板折叠：点 section-title 里的标题收起 / 展开，状态按标题记住 */
-(function bindCardFold(){
-  const KEY = 'wb-fold-titles';
-  const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };
-  const save = m => { try { localStorage.setItem(KEY, JSON.stringify(m)); } catch (e) {} };
-  const titleOf = card => {
-    const h = card.querySelector(':scope > .section-title h2, :scope > .section-title .section-title');
-    return h ? h.textContent.trim().slice(0, 40) : '';
-  };
-  const apply = () => {
-    const map = read();
-    document.querySelectorAll('#view .card, #view .sec-card').forEach(card => {
-      if (!card.querySelector(':scope > .section-title')) return;
-      const k = titleOf(card);
-      if (!k) return;
-      card.classList.toggle('is-folded', !!map[k]);
-    });
-  };
-  document.addEventListener('click', e => {
-    const h = e.target.closest('#view .section-title h2');
-    if (!h) return;
-    const card = h.closest('.card, .sec-card');
-    if (!card || !card.querySelector(':scope > .section-title')) return;
-    const k = titleOf(card);
-    if (!k) return;
-    const map = read();
-    const next = !card.classList.contains('is-folded');
-    card.classList.toggle('is-folded', next);
-    if (next) map[k] = 1; else delete map[k];
-    save(map);
-  });
-  const view = document.getElementById('view');
-  if (view && 'MutationObserver' in window) {
-    new MutationObserver(() => requestAnimationFrame(apply)).observe(view, { childList: true, subtree: true });
-  }
-  apply();
-})();
 document.getElementById('globalSearch').addEventListener('input', e => { state.q = e.target.value; state.searchIndex = -1; renderSearch(state.q); });
 document.addEventListener('input', e => {
   if (e.target.id === 'periodicSearch') {

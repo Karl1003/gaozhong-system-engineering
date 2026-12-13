@@ -177,11 +177,11 @@
         e.dataTransfer.setData('text/plain', block.dataset.block);
         e.dataTransfer.effectAllowed = 'move';
         block.classList.add('is-dragging');
-        document.body.classList.add('is-dragging-block');
+        ctx.dom.drag(true);
       });
       block.addEventListener('dragend', () => {
         block.classList.remove('is-dragging');
-        document.body.classList.remove('is-dragging-block');
+        ctx.dom.drag(false);
         saveOrder([...dash.querySelectorAll('.dash-block')].map(el => el.dataset.block));
       });
       block.addEventListener('dragover', e => {

@@ -26,6 +26,17 @@
       "outputs": []
     },
     {
+      "id": "gate.actions",
+      "name": "动作与计数闸门",
+      "kind": "gate",
+      "command": [
+        "node",
+        "scripts/check-actions.mjs"
+      ],
+      "accept": "FAIL 0（页面发出的每个 data-action 都有处理；未接动作不得静默）",
+      "outputs": []
+    },
+    {
       "id": "gate.library",
       "name": "库同步闸门",
       "kind": "gate",

@@ -41,12 +41,23 @@
 
   /* ---------- 子视图 ---------- */
 
-  function boardCard(esc, id, name, sections, tables, pinned) {
+  function boardCard(esc, id, name, sections, tables, pinned, list) {
+    const rows = toArray(list).map((t) => {
+      const title = esc(t.title || t.name || t.id || '');
+      const dom = t.domSectionId || '';
+      return dom
+        ? `<li data-dom="${esc(dom)}"><b>${title}</b><button class="btn ghost small" data-action="open-table" data-dom="${esc(dom)}">打开</button></li>`
+        : `<li><b>${title}</b><span class="build-bt-hint">页内查</span></li>`;
+    }).join('');
+    const body = rows
+      ? `<details class="build-bt"><summary>看本板块 ${toArray(list).length} 张表<span class="fold-hint" aria-hidden="true"></span></summary><ul class="build-bt-list">${rows}</ul></details>`
+      : '';
     return `<div class="card hover" data-id="${esc(id)}" data-board="${esc(id)}">
     <div class="top"><span class="pill">${sections} 节</span></div>
     <h3 style="font-size:19px;font-weight:700;line-height:1.35;margin:7px 0 3px">${esc(name)}</h3>
     <div class="count" style="font-family:var(--body);font-size:12.5px;line-height:1.5;color:var(--tx2)"><b style="font-weight:600;color:var(--tx2)">${tables}</b> 张表 · ${tables ? '含决策表' : '词典动态'}</div>
-    <div class="hero-actions" style="margin-top:10px;align-items:center"><button class="btn ghost small" data-action="open-build">打开法依程式</button><button class="btn ghost small" data-action="toggle-pin" data-pin="d:${esc(id)}" data-pin-short="1">${pinned ? '取消总览' : '固定总览'}</button><span style="margin-left:auto;color:var(--tx3);font-size:11.5px">${esc(id)}</span></div>
+    ${body}
+    <div class="hero-actions" style="margin-top:10px;align-items:center"><button class="btn ghost small" data-action="toggle-pin" data-pin="d:${esc(id)}" data-pin-short="1">${pinned ? '取消总览' : '固定总览'}</button><span style="margin-left:auto;color:var(--tx3);font-size:11.5px">${esc(id)}</span></div>
   </div>`;
   }
 
@@ -58,6 +69,30 @@
           <span class="pill ${t.priority === 'P0' ? 'amber' : 'blue'}">${esc(t.priority || '')}</span>
           <button class="btn ghost small" data-action="open-table" data-dom="${esc(t.domSectionId || '')}">打开</button>
         </div>`;
+  }
+
+  function engineeringPanel(esc, eng) {
+    if (!eng) return '';
+    const gates = (Array.isArray(eng.gates) ? eng.gates : []).map((g) => {
+      const detail = g.id === 'contract'
+        ? `${g.pass == null ? '—' : g.pass} 过 / ${g.fail == null ? '—' : g.fail} 不过`
+        : `${g.fail == null ? '—' : g.fail} 不过 · ${g.warn == null ? 0 : g.warn} 提醒`;
+      return `<span class="pill ${g.ok ? 'teal' : 'rose'}">${esc(g.name)} ${esc(detail)}</span>`;
+    }).join('');
+    const pending = Array.isArray(eng.pending) ? eng.pending : [];
+    const shown = pending.slice(0, 6).map((p) => `<li><b>${esc(p.id || '')}</b>${esc(p.title || '')}${p.checkedAt ? `<span>${esc(String(p.checkedAt).replace(/（.*$/, ''))}</span>` : ''}</li>`).join('');
+    const decisions = (Array.isArray(eng.decisions) ? eng.decisions : []).map((d) => `<li><b>${esc(d.date || '')}</b>${esc(d.title || '')}</li>`).join('');
+    const at = eng.generatedAt ? String(eng.generatedAt).slice(0, 10) : '';
+    return `<details class="card build-eng" open>
+      <summary><b>工程推进</b><span>${esc(eng.version || '')} · 生成 ${esc(at)} · 数字取自仓库，不手填</span><span class="fold-hint" aria-hidden="true"></span></summary>
+      <div class="build-eng-body">
+        <div class="build-eng-gates">${gates}</div>
+        <div class="build-eng-cols">
+          <div><h3>未完成 ${pending.length} 条${pending.length > 6 ? ' · 列前 6' : ''}</h3><ul class="build-eng-list">${shown || '<li>没有未完成项</li>'}</ul></div>
+          <div><h3>最近决策</h3><ul class="build-eng-list">${decisions || '<li>台账暂无记录</li>'}</ul></div>
+        </div>
+      </div>
+    </details>`;
   }
 
   /* ---------- 渲染 ---------- */
@@ -97,9 +132,9 @@
 
     const cards = boardDefs.map((b) => {
       const secs = sections.filter((s) => s.boardId === b.id).length;
-      const tabs = tables.filter((t) => t.boardId === b.id).length;
+      const mine = tables.filter((t) => t.boardId === b.id);
       const pinned = pins.indexOf('d:' + b.id) !== -1;
-      return boardCard(esc, b.id, b.name, secs, tabs, pinned);
+      return boardCard(esc, b.id, b.name, secs, mine.length, pinned, mine);
     }).join('');
 
     const rows = decisionTables.map((t, i) => decisionRow(esc, t, i)).join('');
@@ -110,6 +145,7 @@
       <div><div class="kicker">法依程式</div><h1>法依程式</h1><div class="sub">AI 生产力与系统工程元层：平台/工具/模型接入、决策表、框架优化与用户洞察；不是学科知识正文。${boardCount} 板块 / ${sectionCount} 节 / ${tableCount} 表。</div></div>
       <div class="actions"><span class="pill violet">${boardCount} 板块</span><span class="pill blue">${sectionCount} 节</span><span class="pill amber">${tableCount} 表</span><span class="pill teal">${decisionCount} 决策表</span></div>
     </div>
+    ${engineeringPanel(esc, build.engineering)}
     <div class="grid g4">
       ${cards}
     </div>

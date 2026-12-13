@@ -1,0 +1,81 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const SRC = path.join(ROOT, 'src');
+const errors = [];
+const warns = [];
+/* 运行时按数据分支选名的动作：app.js 用 ${act} 决定教材节点走卡还是走篇 */
+const DYNAMIC_ALLOW = new Set(['open-taxon-cards', 'open-taxon-entries']);
+
+function walk(dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walk(p, out);
+    else if (/\.(js|html)$/.test(e.name)) out.push(p);
+  }
+  return out;
+}
+
+const files = walk(SRC);
+files.push(path.join(ROOT, 'index.html'));
+
+const emitted = new Map();
+const emittedNav = new Map();
+for (const f of files) {
+  const txt = fs.readFileSync(f, 'utf8');
+  for (const m of txt.matchAll(/data-action=(?:"([^"]*)"|'([^']*)'|\{`([^`]*)`\})/g)) {
+    const raw = (m[1] ?? m[2] ?? m[3] ?? '').trim();
+    if (!raw || raw.includes('${')) continue;
+    if ((m[3] || '').trim()) continue;
+    if (!emitted.has(raw)) emitted.set(raw, path.relative(ROOT, f));
+  }
+  for (const m of txt.matchAll(/data-nav=(?:"([^"]*)"|'([^']*)')/g)) {
+    const raw = (m[1] ?? m[2] ?? '').trim();
+    if (!raw || raw.includes('${')) continue;
+    if (!emittedNav.has(raw)) emittedNav.set(raw, path.relative(ROOT, f));
+  }
+}
+
+const actionsSrc = fs.readFileSync(path.join(SRC, 'actions.js'), 'utf8');
+const handled = new Set();
+for (const m of actionsSrc.matchAll(/(?:^|[\s{(!|])(?:action|act)\s*===\s*'([^']+)'/g)) handled.add(m[1]);
+for (const m of actionsSrc.matchAll(/\[[^\]]*\]\.includes\([^)]*\)/g)) void m;
+
+for (const [name, file] of emitted) {
+  if (!handled.has(name)) errors.push(`未接动作 data-action="${name}"（${file}）`);
+}
+for (const name of handled) {
+  if (!emitted.has(name) && !DYNAMIC_ALLOW.has(name)) warns.push(`动作无人发出 "${name}"（可能有死分支）`);
+}
+
+const viewSrc = fs.readFileSync(path.join(SRC, 'router.js'), 'utf8');
+const views = new Set();
+const viewsBlock = (viewSrc.match(/VIEWS\s*=\s*\[([\s\S]*?)\]/) || [])[1] || '';
+for (const m of viewsBlock.matchAll(/'([a-z][a-z0-9-]*)'/g)) views.add(m[1]);
+const declared = new Set();
+for (const m of fs.readFileSync(path.join(ROOT, 'config', 'settings.js'), 'utf8').matchAll(/\['([a-z][a-z0-9-]*)',\s*'/g)) declared.add(m[1]);
+if (views.size) {
+  for (const [nav, file] of emittedNav) {
+    if (!views.has(nav) && !declared.has(nav)) errors.push(`导航目标未注册 data-nav="${nav}"（${file}），会停在原地`);
+  }
+}
+
+const literalPat = /(['"`])((?:\d[\d,]*)\s*(?:板块|工具|题|表|节|张知识卡|条方法))\1/g;
+const countsAware = [];
+for (const f of files) {
+  if (f.endsWith('data.js') || f.endsWith('counts.js')) continue;
+  const txt = fs.readFileSync(f, 'utf8');
+  txt.split(/\r?\n/).forEach((line, i) => {
+    if (line.trim().startsWith('//') || line.trim().startsWith('/*') || line.trim().startsWith('*')) return;
+    for (const m of line.matchAll(literalPat)) {
+      warns.push(`写死计数 "${m[2]}"（${path.relative(ROOT, f)}:${i + 1}）`);
+    }
+  });
+}
+
+console.log(`动作：页面发出 ${emitted.size} 个，登记 ${handled.size} 个；导航目标 ${emittedNav.size} 个`);
+for (const w of warns) console.log('WARN ' + w);
+for (const e of errors) console.log('FAIL ' + e);
+console.log(`\n结果：FAIL ${errors.length} / WARN ${warns.length}`);
+process.exit(errors.length ? 1 : 0);

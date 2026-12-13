@@ -87,7 +87,7 @@
         ${weak.length ? `<div class="section-title" style="margin-top:18px"><h2>薄弱点</h2><p>按错题次数排序</p></div><div class="chip-row">${weak.map(x => `<button class="chip" data-action="practice-wrong-retry" data-id="${esc(x.q.no)}">${esc(qBoard(x.q))} · ${x.w.count || 1}</button>`).join('')}</div>` : ''}
       </div>
       <div class="card">
-        <div class="section-title"><h2>按板块</h2><p>43 个板块；无题的板块自动回退到学科</p></div>
+        <div class="section-title"><h2>按板块</h2><p>${COUNT.boards} 个板块；无题的板块自动回退到学科</p></div>
         <label class="field"><span>选择板块</span><select id="practiceBoard">${BOARDS().map(b => `<option value="${esc(b.id)}">${esc(b.subject)} · ${esc(b.title)} · ${b.count} 卡</option>`).join('')}</select></label>
         <div class="quiz-actions"><button class="btn small" data-action="practice-start-board">练这个板块</button><button class="btn ghost small" data-action="practice-tab" data-tab="wrong">看错题本</button></div>
         <div class="mini" style="margin-top:14px">
@@ -225,7 +225,7 @@
       : (s.session ? (s.session.finished ? summaryHtml() : questionHtml()) : setupHtml());
     return `<section class="page">
       <div class="page-head">
-        <div><div class="kicker">练习 · 本机</div><h1>练习</h1><div class="sub">970 道题全部在本地。客观题即时判分，主观题对照 ref-derived 参考答法自评；错题、正确率、任务完成都写回本机。</div></div>
+        <div><div class="kicker">练习 · 本机</div><h1>练习</h1><div class="sub">${COUNT.quiz} 道题全部在本地。客观题即时判分，主观题对照 ref-derived 参考答法自评；错题、正确率、任务完成都写回本机。</div></div>
         <div class="actions"><span class="pill blue">${QUIZ().filter(q => q.type !== '主观').length} 客观</span><span class="pill amber">${QUIZ().filter(q => q.type === '主观').length} 主观</span><span class="pill teal">正确率 ${st.answered ? st.pct + '%' : '—'}</span><span class="pill rose">错题 ${st.wrong}</span><button class="pill" data-action="open-toolbox">学科练习入口 ↗</button></div>
       </div>
       <div class="practice-tabs">

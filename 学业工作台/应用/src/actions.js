@@ -1,0 +1,332 @@
+/* 动作表：页面所有 [data-action] 的唯一落点。
+   未登记的动作不再静默返回——落到末尾的兜底，弹提示并记进 window.__deadActions，
+   由 scripts/check-actions.mjs 在闸门阶段对照“页面发出的动作”查漏。 */
+
+function handleAction(el){
+  const action = el.dataset.action;
+  if (action === 'close-drawer') return closeDrawer();
+  if (action === 'open-settings') { closeDrawer(); openStyleSettings(); return; }
+  if (action === 'element-open' || action === 'element-step') { openElement(el.dataset.z); return; }
+  if (action === 'periodic-cat') {
+    state.periodic.category = el.dataset.cat || 'all';
+    render(); return;
+  }
+  if (action === 'periodic-focus') {
+    state.periodic.focus = !state.periodic.focus;
+    render(); return;
+  }
+  if (action === 'practice-tab') {
+    state.quiz.tab = ['do','wrong','progress'].includes(el.dataset.tab) ? el.dataset.tab : 'do';
+    saveQuiz();
+    if (state.view !== 'practice') navigate('practice'); else render();
+    return;
+  }
+  if (action === 'practice-start') {
+    startPractice({
+      subject: el.dataset.subject || '全部',
+      limit: Number(el.dataset.limit) || 10,
+      wrongOnly: el.dataset.wrong === '1',
+      subjective: el.dataset.subjective === '1'
+    });
+    return;
+  }
+  if (action === 'practice-start-board') {
+    const boardId = document.getElementById('practiceBoard')?.value || '';
+    startPractice({boardId, limit: 10});
+    return;
+  }
+  if (action === 'practice-resume') { state.quiz.tab = 'do'; navigate('practice'); return; }
+  if (action === 'practice-drop') {
+    if (state.quiz.session && !state.quiz.session.finished && !confirm('结束本组？已作答的记录会保留，未作答的题目不会计入。')) return;
+    state.quiz.session = null;
+    saveQuiz(); render(); return;
+  }
+  if (action === 'practice-answer') { answerQuiz(el.dataset.choice); return; }
+  if (action === 'practice-show-answer') { showSubjectiveAnswer(); return; }
+  if (action === 'practice-self') { selfScoreQuiz(el.dataset.correct === '1'); return; }
+  if (action === 'practice-next') { nextQuiz(); return; }
+  if (action === 'practice-retry') {
+    const s = state.quiz.session;
+    if (s) startPractice({ids: s.ids, taskId: s.taskId});
+    return;
+  }
+  if (action === 'practice-wrong-retry') {
+    startPractice({ids: [el.dataset.id]});
+    return;
+  }
+  if (action === 'practice-wrong-remove') {
+    delete state.quiz.wrong[el.dataset.id];
+    saveQuiz(); render(); toast('已移出错题本'); return;
+  }
+  if (action === 'practice-cause') {
+    const w = state.quiz.wrong[el.dataset.id];
+    if (w) { w.cause = w.cause === el.dataset.cause ? '' : el.dataset.cause; saveQuiz(); render(); }
+    return;
+  }
+  if (action === 'practice-export') {
+    const payload = {schema:'workbench-practice/v1', exportedAt:new Date().toISOString(), stats:state.quiz.stats, wrong:state.quiz.wrong, history:state.quiz.history};
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '守中致通-练习记录-' + new Date().toISOString().slice(0,10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast('练习记录已导出'); return;
+  }
+  if (action === 'toggle-task') {
+    const t = state.tasks.find(x => x.id === el.dataset.id);
+    if (t) { t.done = !t.done; saveTasks(); render(); }
+    return;
+  }
+  if (action === 'add-task') { openTaskEditor(); return; }
+  if (action === 'review-remember' || action === 'review-forget') { reviewCard(el.dataset.id, action === 'review-remember'); return; }
+  if (action === 'manage-pins') { openShortcutManager(); return; }
+  if (action === 'unpin') { setPin(el.dataset.pin, false); toast('已从总览移除'); return; }
+  if (action === 'toggle-pin') {
+    const key = el.dataset.pin;
+    const next = !state.pins.includes(key);
+    setPin(key, next);
+    toast(next ? '已固定到总览' : '已从总览移除');
+    return;
+  }
+  if (action === 'reset-pins') {
+    state.pins = [...DEFAULT_PINS];
+    savePins(); refreshPinDock(); openShortcutManager(); toast('已恢复默认三项');
+    return;
+  }
+  if (action === 'open-build-board') {
+    /* 左栏板块入口带 data-board，搜索/卡片入口带 data-id：都落到对应板块卡 */
+    const id = el.dataset.id || el.dataset.board || '';
+    closeDrawer();
+    if (state.view !== 'build') navigate('build');
+    if (!id) { toast('法依程式'); return; }
+    setTimeout(() => {
+      const card = document.querySelector('.card[data-board="' + id.replace(/"/g, '') + '"]');
+      if (!card) { toast('这一板块还没落到页内'); return; }
+      const fold = card.querySelector('details.build-bt');
+      if (fold) fold.open = true;
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.add('focus');
+    }, 150);
+    return;
+  }
+  if (action === 'save-task') {
+    const title = (document.getElementById('taskTitle')?.value || '').trim();
+    if (!title) return toast('先写任务标题');
+    const minutes = Math.max(5, Number(document.getElementById('taskMinutes')?.value) || 15);
+    const boardId = document.getElementById('taskBoard')?.value || '';
+    const cardId = document.getElementById('taskCard')?.value || '';
+    const method = document.getElementById('taskMethod')?.value || '';
+    const note = (document.getElementById('taskNote')?.value || '').trim();
+    state.tasks.push({id:'u-'+Date.now(), title, boardId, cardId, method, minutes, note, done:false});
+    saveTasks(); closeDrawer(); render(); toast('已加入今日');
+    return;
+  }
+  if (action === 'delete-task') {
+    const t = state.tasks.find(x => x.id === el.dataset.id);
+    if (!t) return;
+    if (!confirm('删除「' + t.title + '」？')) return;
+    state.tasks = state.tasks.filter(x => x.id !== t.id);
+    saveTasks(); render(); toast('已删除');
+    return;
+  }
+  if (action === 'focus-next') {
+    const t = state.tasks.find(x => !x.done);
+    if (!t) return toast(state.tasks.length ? '今日已收口' : '先加一项任务');
+    if (t.method) { openMethod(t.method, t.id); return; }
+    if (t.boardId) { startPractice({boardId:t.boardId, cardId:t.cardId || '', taskId:t.id, limit:t.cardId ? 1 : 5}); return; }
+    toast('这项任务未关联板块或方法；先编辑关联');
+    return;
+  }
+  if (action === 'start-task') {
+    const t = state.tasks.find(x => x.id === el.dataset.id);
+    if (!t) return;
+    if (t.method) openMethod(t.method, t.id);
+    else if (t.boardId) startPractice({boardId:t.boardId, cardId:t.cardId || '', taskId:t.id, limit:t.cardId ? 1 : 5});
+    else toast('这项任务未关联板块或方法；先编辑关联');
+    return;
+  }
+  if (action === 'open-card') { openBoard(el.dataset.board, el.dataset.card, el.dataset.task || ''); return; }
+  if (action === 'practice-board' || action === 'practice-card') {
+    const boardId = el.dataset.board || '';
+    const cardId = el.dataset.card || '';
+    const taskId = el.dataset.task || '';
+    startPractice({boardId, cardId, taskId, limit: cardId ? 1 : 5});
+    return;
+  }
+  if (action === 'task-done') {
+    const t = state.tasks.find(x => x.id === el.dataset.task);
+    if (!t) return;
+    t.done = true; saveTasks(); closeDrawer(); navigate('today'); toast('已完成：' + t.title);
+    return;
+  }
+  if (action === 'back-today') { closeDrawer(); navigate('today'); return; }
+  if (action === 'filter-method') { state.methodKind = el.dataset.kind; render(); return; }
+  if (action === 'filter-subject') { state.subject = el.dataset.subject; render(); return; }
+  if (action === 'open-subject') { openSubject(el.dataset.subject); return; }
+  if (action === 'open-lab') { openLabPage(el.dataset.id); return; }
+  if (action === 'sec-toggle') {
+    const code = el.dataset.code, key = el.dataset.sec;
+    if (!code || !key) return;
+    const m = secOpenMap();
+    const k = code + ':' + key;
+    if (m[k]) delete m[k]; else m[k] = 1;
+    try { localStorage.setItem('wb-sec-open', JSON.stringify(m)); } catch (e) {}
+    if (state.secFocus === key && !m[k]) state.secFocus = 'all';
+    render();
+    return;
+  }
+  if (action === 'subject-focus') {
+    const sec = el.dataset.sec || 'all';
+    state.secFocus = sec;
+    if (sec !== 'all') {
+      const m = secOpenMap();
+      m[(state.subjectPage || 'SX') + ':' + sec] = 1;
+      try { localStorage.setItem('wb-sec-open', JSON.stringify(m)); } catch (e) {}
+    }
+    render();
+    return;
+  }
+  if (action === 'gloss') {
+    const card = el.closest('.tpl-card');
+    if (!card) return;
+    const det = card.querySelector('details.bibei-notes');
+    if (det) det.open = true;
+    card.querySelectorAll('.note-list li.on').forEach(x => x.classList.remove('on'));
+    const li = card.querySelector('#n-' + el.dataset.k + '-' + el.dataset.i);
+    if (li) { li.classList.add('on'); li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    return;
+  }
+  if (action === 'open-board-page') { openBoardPage(el.dataset.id); return; }
+  if (action === 'start-review') {
+    const due = reviewDue();
+    if (!due.length) { toast('今天没有到期卡，去练习里抽一组'); return; }
+    openCardPage(due[0].card.id);
+    return;
+  }
+  if (action === 'open-card-page') { openCardPage(el.dataset.id); return; }
+  if (action === 'bibei-mark') {
+    const title = decodeURIComponent(el.dataset.title || '');
+    if (!title) return;
+    reciteMark({ title });
+    return;
+  }
+  if (action === 'speak-tpl') {
+    const title = decodeURIComponent(el.dataset.title || '');
+    const t = (typeof tplsOf === 'function' ? tplsOf(state.subjectPage || 'YW') : []).find(x => x.title === title);
+    if (!t) return;
+    speakTpl(t);
+    return;
+  }
+  if (action === 'stop-speak') {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    toast('已停');
+    return;
+  }
+  if (action === 'bibei-list-due') {
+    const code = state.subjectPage || 'YW';
+    const list = (typeof tplsOf === 'function' ? tplsOf(code) : []).filter(t => (t.kind || '') === '背诵' && reciteDue(t));
+    toast(list.length ? `今天该背 ${list.length} 篇：${list.slice(0, 4).map(t => t.title).join('、')}${list.length > 4 ? ' 等' : ''}` : '今天没有到期的篇目，明天再来');
+    return;
+  }
+  if (action === 'export-board' || action === 'export-card') {
+    const box = window.WB && window.WB.exportUi;
+    if (!box || typeof box.buildModel !== 'function') { toast('取用器没装载，刷新一次再试'); return; }
+    const opt = action === 'export-board'
+      ? { subject: el.dataset.subject || '', scope: 'board', board: el.dataset.board || '', boardTitle: el.dataset.title || '' }
+      : { scope: 'card', card: el.dataset.id || '' };
+    toast('正在打包，稍等…');
+    box.buildModel(opt).then(function (model) {
+      if (!model.cards.length && !model.labs.length && !model.quiz.length) { toast('这一块没有可导的内容'); return; }
+      box.save(model);
+      toast('已导出：' + model.title + '（' + model.cards.length + ' 卡）');
+    }).catch(function (err) { toast('打包失败：' + (err && err.message ? err.message : '未知')); });
+    return;
+  }
+  if (action === 'practice-one') { startPractice({ids:[el.dataset.id]}); return; }
+  if (action === 'filter-tool') { state.toolGroup = el.dataset.group; render(); return; }
+  if (action === 'open-method') return openMethod(el.dataset.id);
+  if (action === 'open-board') return openBoard(el.dataset.id);
+  if (action === 'rail-toggle') { const n = el.dataset.node; const cur = el.closest('.rail-node'); const open = cur ? !cur.classList.contains('is-open') : true; setRailOpen(n, open); return; }
+  if (action === 'open-tool') return openTool(el.dataset.id);
+  if (action === 'open-logic-full') return openLogicFull();
+  if (action === 'toggle-tool-groups') {
+    const open = el.dataset.open === '1';
+    document.querySelectorAll('.tool-group-stack > details.tool-group').forEach(d => { d.open = open; });
+    return;
+  }
+  if (action === 'toggle-logic-tree') {
+    const open = el.dataset.open === '1';
+    const scope = el.closest('.logic-card, .logic-four, .logic-embed') || document;
+    scope.querySelectorAll('details.logic-chain, details.logic-panel, details.logic-family, details.logic-card-node').forEach(d => { d.open = open; });
+    return;
+  }
+  if (action === 'logic-jump') {
+    /* 目录与面板可能分处两层容器：就近找含面板的那一层 */
+    let scope = el.closest('.logic-card, .logic-four, .logic-embed');
+    if (!scope || !scope.querySelector('details.logic-panel')) scope = el.closest('.page') || document;
+    const key = el.dataset.panel || '';
+    const panel = [...scope.querySelectorAll('details.logic-panel')].find(d => (d.dataset.panel || '') === key);
+    if (!panel) { toast('这一板块没有内容'); return; }
+    panel.open = true;
+    scope.querySelectorAll('button.logic-dir').forEach(b => b.classList.toggle('is-on', b === el));
+    panel.classList.add('logic-flash');
+    setTimeout(() => panel.classList.remove('logic-flash'), 900);
+    panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  if (action === 'next-method') { state.methodCursor++; render(); return; }
+  if (action === 'use-method') {
+    const usage = safeParse(localStorage.getItem(METHOD_KEY), {});
+    usage[el.dataset.id] = (usage[el.dataset.id] || 0) + 1;
+    try { localStorage.setItem(METHOD_KEY, JSON.stringify(usage)); } catch(e){}
+    toast('已记一次：' + (methodById(el.dataset.id)||{}).title);
+    return;
+  }
+  if (action === 'method-to-task') {
+    const m = methodById(el.dataset.id); if (!m) return;
+    state.tasks.push({id:'m-'+Date.now(), title:'用「'+m.title+'」做一次小练习', boardId:'', method:m.id, minutes:(window.WBSettings&&WBSettings.get().taskMinutes)||15, note:'方法落地：先写输入，再写反例', done:false});
+    saveTasks(); closeDrawer(); navigate('today'); toast('已接到今日任务');
+    return;
+  }
+  if (action === 'method-from-board') {
+    const b = boardById(el.dataset.id); if (!b) return;
+    closeDrawer();
+    const methodId = METHOD_FOR_BOARD_OVERRIDE[b.id] || METHOD_FOR_BOARD[b.template] || 'se.five-step';
+    openMethod(methodId);
+    return;
+  }
+  if (action === 'open-knowledge') { closeDrawer(); navigate('knowledge', {subject:'全部'}); return; }
+  if (action === 'open-build') { closeDrawer(); return navigate('build'); }
+  if (action === 'open-toolbox') { closeDrawer(); return navigate('toolbox'); }
+  if (action === 'open-tool-window') {
+    const id = el.dataset.id || '';
+    if (!id) return;
+    const win = window.open(toolWindowUrl(id), '_blank', 'noopener');
+    if (!win) toast('独立窗口被浏览器拦下了：允许弹窗后再点一次');
+    return;
+  }
+  if (action === 'open-url-raw') { const u = el.dataset.url || ''; if (u) window.open(u, '_blank', 'noopener'); return; }
+  if (action === 'open-subview') { openSubjectView(el.dataset.code || 'SX', el.dataset.view || 'concept'); return; }
+  if (action === 'sv-more') { svMore(el.dataset.group || ''); return; }
+  if (action === 'close-tool-embed') { state.toolInline = null; render(); return; }
+  if (action === 'copy-toolbox') {
+    const p = toolboxBase();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(p).then(()=>toast('巧传成范路径已复制')).catch(()=>toast(p));
+    } else toast(p);
+    return;
+  }
+  if (action === 'taxonomy-mode') { state.subjectMode = el.dataset.mode === 'textbook' ? 'textbook' : 'knowledge'; render(); return; }
+  if (action === 'open-taxon-cards') { openTaxonCards(el.dataset.code, el.dataset.book, el.dataset.ch, el.dataset.sec || ''); return; }
+  if (action === 'open-taxon-entries') { openTaxonEntries(el.dataset.code, el.dataset.book, el.dataset.ch, el.dataset.sec || ''); return; }
+  if (action === 'taxon-card') { closeDrawer(); openCardPage(el.dataset.id); return; }
+  if (action === 'float-tool') return openFloatTool(el.dataset.id);
+  if (action === 'close-float') return closeFloatTool();
+  if (action === 'open-url') return external(el.dataset.url, '练习入口');
+  if (action === 'open-table') return openBuildTable(el.dataset.dom);
+  const dead = el.dataset.action || '';
+  (window.__deadActions = window.__deadActions || []).push(dead);
+  if (window.console && console.warn) console.warn('[action] 未接上', dead, el);
+  if (typeof toast === 'function') toast('这个按钮还没接上：' + dead);
+}

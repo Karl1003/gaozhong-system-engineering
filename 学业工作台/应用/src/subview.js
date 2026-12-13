@@ -7,15 +7,16 @@ const SUBVIEW_DEFS = {
   grammar: { name: '语法', kind: 'data', file: 'grammar', scope: ['YY'], note: '高考填空逐空、考点复现、结构锚点与语料计量同页可查。' },
   guwen: { name: '古文', kind: 'data', file: 'guwen', scope: ['YW'], note: '十八虚词、翻译规律、意象、词类活用与默写自查。' },
   writing: { name: '写作', kind: 'data', file: 'writing', scope: ['YW'], note: '写作逻辑六工序、七方法、素材、论证骨架与自查。' },
-  experiment: { name: '实验', kind: 'data', file: 'experiment', scope: ['WL', 'HX', 'SW'], note: '标准用语、误差规则、必做实验目录与安全口径。' }
+  experiment: { name: '实验', kind: 'data', file: 'experiment', scope: ['WL', 'HX', 'SW'], note: '标准用语、误差规则、必做实验目录与安全口径。' },
+  textbook: { name: '教材', kind: 'data', file: 'textbook', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '必修一/必修上原文按节切分，页标 [p.N] 对应 PDF 页码。' }
 };
 const SUBVIEW_BY_SUBJECT = {
-  YW: ['concept', 'guwen', 'writing', 'model'],
-  SX: ['concept', 'method', 'model'],
-  YY: ['concept', 'vocab', 'grammar', 'model'],
-  WL: ['concept', 'method', 'experiment', 'model'],
-  HX: ['concept', 'method', 'experiment', 'model'],
-  SW: ['concept', 'method', 'experiment', 'model']
+  YW: ['concept', 'guwen', 'writing', 'model', 'textbook'],
+  SX: ['concept', 'method', 'model', 'textbook'],
+  YY: ['concept', 'vocab', 'grammar', 'model', 'textbook'],
+  WL: ['concept', 'method', 'experiment', 'model', 'textbook'],
+  HX: ['concept', 'method', 'experiment', 'model', 'textbook'],
+  SW: ['concept', 'method', 'experiment', 'model', 'textbook']
 };
 const SUBVIEW_DATA = {};
 const SUBVIEW_LOADING = {};
@@ -24,6 +25,9 @@ const SV_QUERY = {};
 
 function subviewIds(code) {
   return SUBVIEW_BY_SUBJECT[code] || ['concept'];
+}
+function subviewFile(id, code) {
+  return id === 'textbook' ? 'textbook-' + code : (SUBVIEW_DEFS[id] || {}).file;
 }
 function loadSubview(id) {
   if (SUBVIEW_DATA[id] || SUBVIEW_LOADING[id]) return;
@@ -131,8 +135,9 @@ function viewSubView() {
   const ids = subviewIds(code);
   const id = ids.includes(state.subView) ? state.subView : ids[0];
   const def = SUBVIEW_DEFS[id] || SUBVIEW_DEFS.concept;
-  if (def.file) loadSubview(def.file);
-  const data = def.file ? SUBVIEW_DATA[def.file] : null;
+  const file = subviewFile(id, code);
+  if (file) loadSubview(file);
+  const data = file ? SUBVIEW_DATA[file] : null;
   const tabs = ids.map((x) => `<button class="${x === id ? 'on' : ''}" data-action="open-subview" data-code="${code}" data-view="${x}">${esc((SUBVIEW_DEFS[x] || {}).name || x)}</button>`).join('');
   const pills = data && Array.isArray(data.stats) && data.stats.length
     ? data.stats.slice(0, 5).map((s, i) => `<span class="pill ${['teal', 'blue', 'amber', 'violet', ''][i % 5]}">${esc(s[0])} ${esc(s[1])}</span>`).join('')
@@ -151,8 +156,8 @@ function viewSubView() {
   </section>`;
 }
 function svRefresh(groupId) {
-  const def = SUBVIEW_DEFS[state.subView] || {};
-  const data = def.file ? SUBVIEW_DATA[def.file] : null;
+  const file = subviewFile(state.subView, state.subjectPage || 'SX');
+  const data = file ? SUBVIEW_DATA[file] : null;
   if (!data) return;
   const g = (data.groups || []).find((x) => x.id === groupId);
   const host = document.querySelector(`[data-sv-body="${groupId}"]`);

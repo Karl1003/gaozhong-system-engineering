@@ -1,0 +1,73 @@
+{
+  "title": "必修一教材 Markdown 化",
+  "created": "2026-12-13",
+  "target": "knowledge",
+  "source": "内容线·子智能体",
+  "summary": "将必修一/必修上 6 本教材 PDF（化学、数学、物理、生物学、英语、语文）抽取为 Markdown，按章/节/Unit/单元切分，每节带 YAML 头与页码锚点；根 index.json 汇总页数、节数、字数、图片页。未 OCR，图片页仅标记。",
+  "files": [
+    {
+      "path": "E:\\高中系统工程\\学业工作台\\料\\教材资产\\markdown\\index.json",
+      "kind": "index",
+      "books": 6
+    },
+    {
+      "path": "E:\\高中系统工程\\学业工作台\\料\\教材资产\\markdown\\scripts\\pdf2md.py",
+      "kind": "script"
+    },
+    {
+      "path": "E:\\高中系统工程\\学业工作台\\料\\教材资产\\markdown\\化学",
+      "kind": "dir",
+      "md": 29,
+      "totalPages": 139,
+      "chars": 92485,
+      "imagePages": [137]
+    },
+    {
+      "path": "E:\\高中系统工程\\学业工作台\\料\\教材资产\\markdown\\数学",
+      "kind": "dir",
+      "md": 18,
+      "totalPages": 270,
+      "chars": 179123,
+      "imagePages": [268, 269]
+    },
+    {
+      "path": "E:\\高中系统工程\\学业工作台\\料\\教材资产\\markdown\\物理",
+      "kind": "dir",
+      "md": 7,
+      "totalPages": 134,
+      "chars": 85087,
+      "imagePages": [131, 133]
+    },
+    {
+      "path": "E:\\高中系统工程\\学业工作台\\料\\教材资产\\markdown\\生物学",
+      "kind": "dir",
+      "md": 27,
+      "totalPages": 146,
+      "chars": 109142,
+      "imagePages": [141, 143, 145]
+    },
+    {
+      "path": "E:\\高中系统工程\\学业工作台\\料\\教材资产\\markdown\\英语",
+      "kind": "dir",
+      "md": 7,
+      "totalPages": 138,
+      "chars": 210125,
+      "imagePages": [7, 135, 137]
+    },
+    {
+      "path": "E:\\高中系统工程\\学业工作台\\料\\教材资产\\markdown\\语文",
+      "kind": "dir",
+      "md": 13,
+      "totalPages": 154,
+      "chars": 112170,
+      "imagePages": [152, 153]
+    },
+    {
+      "path": "E:\\高中系统工程\\学业工作台\\收件箱\\20261213-必修一教材转MD\\报告.md",
+      "kind": "report"
+    }
+  ],
+  "verified": "6 本均入 index.json；节数 ≥3；字数全部达标（化学 92485/数学 179123/物理 85087/生物 109142/英语 210125/语文 112170）；锚点抽样 3/3 命中；脚本可复跑。",
+  "constraint": "未改产品文件：应用、content、源、工具链、网页版目录均未写入；产物仅落料/教材资产/markdown 与本收件箱。",
+  "status": "待主线验收"
+}

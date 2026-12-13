@@ -1996,7 +1996,7 @@ body.wp .app{position:relative;z-index:1;background:transparent}
 .sv-item{display:flex;gap:12px;border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--bg2)}
 .sv-item-body{min-width:0;flex:1}
 .sv-item-body b{display:block;font-size:13.5px;margin-bottom:3px}
-.sv-item-body p{margin:0 0 4px;font-size:12.5px;line-height:1.62;color:var(--tx2)}
+.sv-item-body p{margin:0 0 4px;font-size:12.5px;line-height:1.62;color:var(--tx2);white-space:pre-wrap;overflow-wrap:anywhere}
 .sv-item-body p.sv-ans{color:var(--teal);border-left:2px solid var(--teal-line);padding-left:8px}
 .sv-item-body p.sv-inter{color:var(--amber);font-size:12px}
 .sv-item .meta{font-family:var(--mono);font-size:11px;color:var(--tx3);margin-top:5px}

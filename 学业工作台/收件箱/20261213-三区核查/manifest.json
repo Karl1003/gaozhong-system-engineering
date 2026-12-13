@@ -1,0 +1,21 @@
+{
+  "name": "三区核查 · 前端死键与后端精简",
+  "date": "2026-12-13",
+  "target": "app",
+  "version": "3.19.0-M5D22",
+  "summary": "总览/解行相应/巧传成范/法依程式/设置五处可见控件按真实点击验收并修复；后端与配置精简；五道闸门 0 FAIL。",
+  "files": [
+    { "path": "前端死键与后端精简.md", "role": "主报告：修复对照表、验过清单、删除项、闸门数字、遗留" }
+  ],
+  "related": [
+    "工作台账/20261213-核查/法依程式工程层.md",
+    "工作台账/20261213-核查/巧传成范链路.md"
+  ],
+  "gates": {
+    "contract": "PASS 62 / FAIL 0",
+    "paths": "FAIL 0 / WARN 81",
+    "library_sync": "PASS",
+    "export_ui": "PASS",
+    "schedule": "16 PASS / 0 FAIL"
+  }
+}

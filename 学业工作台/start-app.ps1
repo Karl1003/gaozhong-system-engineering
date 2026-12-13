@@ -1,10 +1,10 @@
-﻿# 学业工作台 · 启动器（2026-12-13 加固版）
+# 学业工作台 · 启动器（2026-12-13 加固版）
 # 规则：只留一个实例、只用一个端口、先清自己的旧服务再起新的。
 param([switch]$Check)
 
 $ErrorActionPreference = 'Continue'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$web = Join-Path $root '网页版'
+$app = Join-Path $root '应用'
 $logDir = Join-Path $root '入口'
 $log = Join-Path $logDir '启动日志.txt'
 $toolbox = Join-Path $root '工具链\巧传成范'
@@ -29,8 +29,8 @@ function Fail([string]$m) {
 }
 function Test-App([string]$base, [int]$timeout = 6) {
     try {
-        $r = Invoke-WebRequest ($base + '/index.html') -UseBasicParsing -TimeoutSec $timeout
-        return ($r.StatusCode -eq 200 -and $r.Content -match '守中致通')
+        $r = Invoke-WebRequest ($base + '/.serve-root') -UseBasicParsing -TimeoutSec $timeout
+        return ($r.StatusCode -eq 200 -and $r.Content -match 'app')
     } catch { return $false }
 }
 function Test-Port([int]$p) {
@@ -77,8 +77,8 @@ if ($Check) {
     exit 0
 }
 
-if (-not (Test-Path (Join-Path $web 'index.html'))) {
-    Fail ('找不到 ' + (Join-Path $web 'index.html') + "`n先构建：应用\scripts\build-web.ps1")
+if (-not (Test-Path (Join-Path $app 'index.html'))) {
+    Fail ('找不到 ' + (Join-Path $app 'index.html') + "`n应用目录不完整，先恢复应用源码。")
 }
 
 # 单实例：同一时间只让一个启动器干活，连点多次不会叠出一堆服务
@@ -91,7 +91,7 @@ if (-not $owned) {
         if ((Test-Port $port) -and (Test-App ('http://127.0.0.1:' + $port) 3)) { break }
         Start-Sleep -Milliseconds 500
     }
-    Start-Process ('http://127.0.0.1:' + $port + '/index.html')
+    Start-Process ('http://127.0.0.1:' + $port + '/')
     Say '已交给已运行的实例，浏览器已打开'
     exit 0
 }
@@ -113,7 +113,7 @@ try {
 
         try {
             Start-Process -FilePath $py -ArgumentList @('-m', 'http.server', "$port", '--bind', '127.0.0.1') `
-                -WorkingDirectory $web -WindowStyle Hidden | Out-Null
+                -WorkingDirectory $app -WindowStyle Hidden | Out-Null
         } catch { Fail ('起静态服务失败：' + $_.Exception.Message) }
 
         # 端口一通就往下走，页面内容在后台再核，不再挡着开窗
@@ -125,7 +125,7 @@ try {
         if (-not $ready) {
             foreach ($p in 8773..8780) {
                 if (Test-Port $p) { continue }
-                Start-Process -FilePath $py -ArgumentList @('-m', 'http.server', "$p", '--bind', '127.0.0.1') -WorkingDirectory $web -WindowStyle Hidden | Out-Null
+                Start-Process -FilePath $py -ArgumentList @('-m', 'http.server', "$p", '--bind', '127.0.0.1') -WorkingDirectory $app -WindowStyle Hidden | Out-Null
                 for ($i = 0; $i -lt 40; $i++) {
                     if (Test-Port $p) { $port = $p; $ready = $true; break }
                     Start-Sleep -Milliseconds 100
@@ -137,7 +137,7 @@ try {
         Say ('静态服务就绪：' + $port)
     }
 
-    $url = "http://127.0.0.1:$port/index.html"
+    $url = "http://127.0.0.1:$port/"
 
 
     $edge = @(
@@ -146,19 +146,23 @@ try {
     ) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
 
     # 不再用 CIM 查进程（一查就慢 1-2 秒）：Edge 同 profile 会自己复用实例，直接把地址丢给它
+    # 复用实例时新进程会立刻退出，退出码可能是空值，不能据此判失败；只有「非 0 退出且没有 Edge 在跑」才算失败
     $opened = $false
     if ($edge) {
-        try {
-            $edgeArgs = @("--app=$url", "--user-data-dir=$profile", '--no-first-run', '--no-default-browser-check',
-                '--start-maximized', '--disable-session-crashed-bubble', '--disable-features=Translate')
-            $p = Start-Process -FilePath $edge -ArgumentList $edgeArgs -PassThru
-            Start-Sleep -Milliseconds 900
-            if (-not $p.HasExited) { $opened = $true; Say ('应用窗口已打开：' + $url) }
-            elseif ($p.ExitCode -eq 0 -and (Get-Process msedge -ErrorAction SilentlyContinue)) {
-                $opened = $true; Say '已交给在跑的 Edge 实例，窗口已打开'
-            }
-            else { Say ('Edge 退出（代码 ' + $p.ExitCode + '），改用默认浏览器') }
-        } catch { Say ('Edge 启动异常：' + $_.Exception.Message) }
+        $edgeArgs = @("--app=$url", "--user-data-dir=$profile", '--no-first-run', '--no-default-browser-check',
+            '--start-maximized', '--disable-session-crashed-bubble', '--disable-features=Translate')
+        foreach ($attempt in 1..2) {
+            try {
+                $p = Start-Process -FilePath $edge -ArgumentList $edgeArgs -PassThru
+                Start-Sleep -Milliseconds 900
+                $running = Get-Process msedge -ErrorAction SilentlyContinue
+                if (-not $p.HasExited) { $opened = $true; Say ('应用窗口已打开：' + $url); break }
+                if ($running -and ($p.ExitCode -eq $null -or $p.ExitCode -eq 0)) {
+                    $opened = $true; Say ('已交给在跑的 Edge 实例，应用窗口已打开'); break
+                }
+                Say ('Edge 未起窗口（第 ' + $attempt + ' 次）')
+            } catch { Say ('Edge 启动异常：' + $_.Exception.Message) }
+        }
     }
     if (-not $opened) { Start-Process $url; Say ('已用默认浏览器打开：' + $url) }
     $node = Resolve-Node

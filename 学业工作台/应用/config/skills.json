@@ -37,6 +37,20 @@
       "outputs": []
     },
     {
+      "id": "gate.data",
+      "name": "数据计数闸门",
+      "kind": "gate",
+      "command": [
+        "node",
+        "scripts/build-data.mjs",
+        "--check",
+        "--strict-counts",
+        "--quiet"
+      ],
+      "accept": "输出「检查通过」，五项计数与台账一致",
+      "outputs": []
+    },
+    {
       "id": "gate.library",
       "name": "库同步闸门",
       "kind": "gate",

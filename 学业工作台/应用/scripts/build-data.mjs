@@ -455,6 +455,17 @@ function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsD
     knownIssues: []
   };
 
+  /* 清单里的计数以本次生成结果为准，不采信手填值：同一数字只留一处 */
+  const knowledge = ((core.manifest.products || []).find((p) => p.id === 'knowledge') || null);
+  if (knowledge && knowledge.counts) {
+    knowledge.counts.boards = counts.boards;
+    knowledge.counts.cards = counts.cards;
+    knowledge.counts.questions = counts.questions;
+    knowledge.countsNote = `计数由 scripts/build-data.mjs 从 content/ 覆盖写入（${updatedAt}）`;
+  }
+  const bench = ((core.manifest.products || []).find((p) => p.id === 'workbench') || null);
+  if (bench && bench.counts) bench.counts.toolboxTabs = counts.tools;
+
   core.methods = {
     schemaVersion: 'methods/v1',
     kind: 'method-registry',

@@ -62,6 +62,12 @@
 [data-base="soviet"] .btn,
 [data-base="soviet"] .pill { transition: none; }
 
+/* 海报网格：标题、编号、列表对齐到同一栅格；粗排版压角 */
+[data-base="soviet"] .section-title { gap: 14px; }
+[data-base="soviet"] table th,
+[data-base="soviet"] table td { padding-left: 10px; }
+[data-base="soviet"] .pill { letter-spacing: .1em; }
+
 .wb-soviet {
   --sv-paper: #efe6d2;
   --sv-ink: #241f1a;

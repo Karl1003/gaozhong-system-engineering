@@ -1,0 +1,150 @@
+{
+  "kind": "math",
+  "generatedAt": "2026-12-14",
+  "items": [
+    {
+      "id": "sx-set",
+      "file": "sx-set.svg",
+      "title": "集合与运算",
+      "subject": "数学",
+      "chapter": "集合与常用逻辑用语",
+      "shows": ["全集矩形框", "两个相交圆 A、B", "交集 A∩B 标注与引导线", "并集 A∪B 标注", "A 的补集标注与红色箭头"],
+      "note": "相交公共部分为交集，框内圆外区域为 A 的补集。"
+    },
+    {
+      "id": "sx-func",
+      "file": "sx-func.svg",
+      "title": "函数概念",
+      "subject": "数学",
+      "chapter": "函数的概念与性质",
+      "shows": ["左右两个集合框", "A 中四个点 a/b/c/d", "B 中四个点 1/2/3/4", "三支有效对应箭头", "一对多箭头与红色打叉"],
+      "note": "多对一允许；d 同时指向 3 和 4 的一对多对应不是函数。"
+    },
+    {
+      "id": "sx-domain",
+      "file": "sx-domain.svg",
+      "title": "定义域与值域",
+      "subject": "数学",
+      "chapter": "函数的概念与性质",
+      "shows": ["左数轴闭开区间 [a,b)", "右数轴开闭区间 (c,d]", "实心闭端点与空心开端点", "两条映射箭头"],
+      "note": "实心点含端点，空心点不含端点。"
+    },
+    {
+      "id": "sx-mono",
+      "file": "sx-mono.svg",
+      "title": "单调性",
+      "subject": "数学",
+      "chapter": "函数的概念与性质",
+      "shows": ["先升后降曲线", "上升段割线", "割线斜率 Δy/Δx 三角形", "递增与递减标注"],
+      "note": "上升段割线斜率为正，下降段斜率为负。"
+    },
+    {
+      "id": "sx-parity",
+      "file": "sx-parity.svg",
+      "title": "奇偶性",
+      "subject": "数学",
+      "chapter": "函数的概念与性质",
+      "shows": ["左图偶函数 x² 与 y 轴对称虚线", "右图奇函数 x³ 与原点对称虚线", "两对对称点"],
+      "note": "偶函数关于 y 轴对称，奇函数关于原点对称。"
+    },
+    {
+      "id": "sx-exp",
+      "file": "sx-exp.svg",
+      "title": "指数函数",
+      "subject": "数学",
+      "chapter": "指数函数与对数函数",
+      "shows": ["a>1 递增曲线 y=2^x", "0<a<1 递减曲线 y=(1/2)^x", "定点 (0,1)", "x 轴渐近线标注"],
+      "note": "两类曲线均过定点 (0,1)。"
+    },
+    {
+      "id": "sx-log",
+      "file": "sx-log.svg",
+      "title": "对数函数",
+      "subject": "数学",
+      "chapter": "指数函数与对数函数",
+      "shows": ["指数曲线 y=2^x", "对数曲线 y=log2 x", "对称轴 y=x 虚线"],
+      "note": "互为反函数，图像关于直线 y=x 对称。"
+    },
+    {
+      "id": "sx-power",
+      "file": "sx-power.svg",
+      "title": "幂函数族",
+      "subject": "数学",
+      "chapter": "指数函数与对数函数",
+      "shows": ["y=x 直线", "y=x² 抛物线", "y=x³ 曲线", "y=√x 曲线", "y=1/x 两支双曲线"],
+      "note": "五条幂函数在同一坐标系对照。"
+    },
+    {
+      "id": "sx-zero",
+      "file": "sx-zero.svg",
+      "title": "零点与二分法",
+      "subject": "数学",
+      "chapter": "函数的应用",
+      "shows": ["跨 x 轴连续曲线 f(x)=x²-2", "区间端点 a、中点 c、b 标记", "三层区间括号 [a,b]/[a,c]/[c,b]", "零点红点与收缩箭头"],
+      "note": "f(a)·f(b)<0，二分法逐次折半收缩逼近零点 √2。"
+    },
+    {
+      "id": "sx-trig-def",
+      "file": "sx-trig-def.svg",
+      "title": "三角函数定义",
+      "subject": "数学",
+      "chapter": "三角函数",
+      "shows": ["单位圆与坐标轴", "终边 OP", "余弦线 OM（横）", "正弦线 MP（竖）", "正切线 AT（切线竖线）", "π/6、π/4、π/3 参考角标记"],
+      "note": "α=50°；AT=R·tan α，切点 A 处竖切线。"
+    },
+    {
+      "id": "sx-trig-id",
+      "file": "sx-trig-id.svg",
+      "title": "诱导公式",
+      "subject": "数学",
+      "chapter": "三角函数",
+      "shows": ["单位圆", "P(α) 第一象限点", "P1(π-α) 第二象限点", "P2(π+α) 第三象限点", "P3(2π-α) 第四象限点", "对称虚线"],
+      "note": "π−α 关于 y 轴对称，π+α 关于原点对称，2π−α 关于 x 轴对称。"
+    },
+    {
+      "id": "sx-trig-graph",
+      "file": "sx-trig-graph.svg",
+      "title": "正弦余弦图像",
+      "subject": "数学",
+      "chapter": "三角函数",
+      "shows": ["一个周期 y=sin x 曲线", "y=cos x 曲线", "正弦五点圆点与横轴刻度", "周期标注"],
+      "note": "五点：0、π/2、π、3π/2、2π。"
+    },
+    {
+      "id": "sx-trig-transform",
+      "file": "sx-trig-transform.svg",
+      "title": "三角函数变换",
+      "subject": "数学",
+      "chapter": "三角函数",
+      "shows": ["基准 y=sin x 虚线", "y=A sin(ωx+φ) 实线", "振幅 A 竖线段", "周期 T=2π/ω 箭头", "初相 φ 平移箭头"],
+      "note": "A=1.5、ω=1、φ=π/4。"
+    },
+    {
+      "id": "sx-seq",
+      "file": "sx-seq.svg",
+      "title": "数列",
+      "subject": "数学",
+      "chapter": "数列",
+      "shows": ["左图等差点列 a1…a6 与趋势虚线", "右图等比点列 b1…b6 与趋势虚线", "公差 d 标注", "公比 q 标注"],
+      "note": "等差通项 an=a1+(n-1)d；等比通项 bn=b1·q^(n-1)。"
+    },
+    {
+      "id": "sx-deriv",
+      "file": "sx-deriv.svg",
+      "title": "导数与切线",
+      "subject": "数学",
+      "chapter": "导数及其应用",
+      "shows": ["三帧并排曲线 f(x)=x²", "帧一割线 PQ（h=1.0）", "帧二割线 PQ（h=0.5）", "帧三在 P 点的切线", "割线斜率与切线斜率标注"],
+      "note": "f(x)=x²，P=(1,1)，切线斜率 f'(1)=2，切线 y=2x-1。"
+    },
+    {
+      "id": "sx-conic",
+      "file": "sx-conic.svg",
+      "title": "圆锥曲线",
+      "subject": "数学",
+      "chapter": "圆锥曲线",
+      "shows": ["左椭圆与两焦点 F1、F2", "中双曲线两支、两焦点与渐近线虚线", "右抛物线、焦点 F 与准线 l 虚线"],
+      "note": "椭圆 c=√(a²-b²)；双曲线 c=√(a²+b²)；抛物线焦点到准线距离为 p。"
+    }
+  ]
+}

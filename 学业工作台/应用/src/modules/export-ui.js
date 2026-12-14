@@ -251,7 +251,7 @@
     var $ = function (id) { return document.getElementById(id); };
     function fillBoards() {
       var list = boardsOf($('xp-subject').value);
-      $('xp-board').innerHTML = list.map(function (b) { return '<option value="' + b.id + '">' + b.title + '（' + b.id + ' · ' + b.count + ' 张）</option>'; }).join('');
+      $('xp-board').innerHTML = list.map(function (b) { return '<option value="' + b.id + '">' + b.title + '（' + b.count + ' 张）</option>'; }).join('');
       el.querySelector('.xp-picks').innerHTML = list.map(function (b) {
         return '<label class="xp-pick"><input type="checkbox" value="' + b.id + '"><span>' + b.title + '</span><i>' + b.count + '</i></label>';
       }).join('');

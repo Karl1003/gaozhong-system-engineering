@@ -60,7 +60,7 @@
     </div>
     <div class="grid g2 reading" data-reading="card:${esc(c.id)}">${ctx.helpers.cardBodyHtml(c, d.item, !!d.loaded)}</div>
     <div class="section-title"><h2>同板块题目</h2><p>${qs.length ? '前 8 道，可直接开练' : '本板块暂无题目'}</p></div>
-    <div class="grid g4">${qs.length ? qs.map(q => `<button class="card hover" data-action="practice-one" data-id="${e(q.no)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${e(q.no)}</h3><div class="meta"><span>${e(q.type || '')}</span><span>${e(q.lv || '')}</span><span>开始 →</span></div></button>`).join('') : `<div class="card"><h3>本板块暂无题目</h3><p class="footnote">不影响看卡与回板块。</p></div>`}</div>
+    <div class="grid g4">${qs.length ? qs.map(q => `<button class="card hover" data-action="practice-one" data-id="${e(q.no)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${e((q.q || q.stem || '本题').slice(0, 38))}</h3><div class="meta"><span>${e(q.type || '')}</span><span>${e(q.lv || '')}</span><span>开始 →</span></div></button>`).join('') : `<div class="card"><h3>本板块暂无题目</h3><p class="footnote">不影响看卡与回板块。</p></div>`}</div>
   </section>`;
   }
 

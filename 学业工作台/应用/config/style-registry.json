@@ -2,8 +2,8 @@
   "schema": "workbench/style-registry/v1",
   "styleVersion": "A1.0",
   "appVersion": "3.9.0-M5D18",
-  "updated": "2026-12-09",
-  "note": "设计基底目录（A1.0）：记录可选风格族、参数与禁令，不是运行时令牌。运行时主应用令牌只认 config/theme.css；工具箱内嵌由 syncToolFrame() 映射。",
+  "updated": "2026-12-14",
+  "note": "设计基底目录（A1.0）：记录可选风格族与参数，不是运行时令牌。基底已改为「多风格合成配方」，每套的风格、占比与分工唯一源在 config/bases.js 的 recipe 字段；本文件不再保留禁令。运行时主应用令牌只认 config/theme.css；工具箱内嵌由 syncToolFrame() 映射。",
   "bases": {
     "paper": {
       "name": "纸·合",
@@ -54,12 +54,7 @@
           "serif",
           "sans"
         ]
-      },
-      "bans": [
-        "零装饰动画，只留状态切换",
-        "正文不用彩色底",
-        "标题才允许衬线"
-      ]
+      }
     },
     "claude": {
       "name": "Claude 暖纸",
@@ -93,12 +88,7 @@
         "bw": 1,
         "shadow": "0 4px 18px rgba(0,0,0,.30)"
       },
-      "params": {},
-      "bans": [
-        "正文不发光",
-        "光晕 alpha ≤ 0.16",
-        "荧光色只做描边"
-      ]
+      "params": {}
     },
     "deepseek": {
       "name": "DeepSeek 深蓝",
@@ -132,12 +122,7 @@
         "bw": 1,
         "shadow": "0 4px 18px rgba(0,0,0,.32)"
       },
-      "params": {},
-      "bans": [
-        "公式不着色超过三色",
-        "状态色不超 3 种",
-        "只读卡必须有只读标识"
-      ]
+      "params": {}
     },
     "gpt": {
       "name": "ChatGPT 中性",
@@ -171,12 +156,7 @@
         "bw": 1,
         "shadow": "0 4px 18px rgba(0,0,0,.30)"
       },
-      "params": {},
-      "bans": [
-        "不许答对撒花",
-        "不许倒计时红闪",
-        "不许自动跳下一题"
-      ]
+      "params": {}
     },
     "gemini": {
       "name": "Gemini 柔光",
@@ -210,12 +190,7 @@
         "bw": 1,
         "shadow": "0 6px 22px rgba(0,0,0,.32)"
       },
-      "params": {},
-      "bans": [
-        "渐变不做正文底",
-        "柔光只做背景层",
-        "不叠加第二层光晕"
-      ]
+      "params": {}
     },
     "coldlight": {
       "name": "冷光·合",
@@ -306,13 +281,7 @@
           "hue": 262,
           "scan": 0
         }
-      },
-      "bans": [
-        "荧光不进正文",
-        "同屏只允许一个冷光区",
-        "扫描线只给工具与门禁",
-        "夜版必须整屏，不得嵌入浅色页"
-      ]
+      }
     },
     "soviet": {
       "name": "苏维埃波",
@@ -346,12 +315,7 @@
         "bw": 2,
         "shadow": "none"
       },
-      "params": {},
-      "bans": [
-        "砖红占比 ≤ 35%",
-        "颗粒纹理 alpha ≤ 0.16",
-        "只做强调与海报版面，不做长文底"
-      ]
+      "params": {}
     },
     "glass": {
       "name": "玻璃拟态",
@@ -385,12 +349,7 @@
         "bw": 1,
         "shadow": "0 8px 30px rgba(0,0,0,.34)"
       },
-      "params": {},
-      "bans": [
-        "模糊只做背景，不做正文层",
-        "不叠加双层玻璃",
-        "对比度不足时先降模糊"
-      ]
+      "params": {}
     },
     "ledger": {
       "name": "工程台账",
@@ -429,12 +388,7 @@
           "compact",
           "normal"
         ]
-      },
-      "bans": [
-        "不用渐变",
-        "状态色只给状态点",
-        "失败用琥珀不用品红"
-      ]
+      }
     },
     "kraft": {
       "name": "档案牛皮",
@@ -468,12 +422,7 @@
         "bw": 1,
         "shadow": "0 4px 18px rgba(0,0,0,.30)"
       },
-      "params": {},
-      "bans": [
-        "不做满屏牛皮底",
-        "只用于时间轴与史料类",
-        "纹理 alpha ≤ 0.2"
-      ]
+      "params": {}
     }
   },
   "increments": {
@@ -612,7 +561,7 @@
     "maxHighMotionPerScreen": 1,
     "readingIncrements": 0,
     "contrastMin": 4.5,
-    "contrastMinLarge": 3.0,
+    "contrastMinLarge": 3,
     "l3ExceptionBudget": 20
   }
 }

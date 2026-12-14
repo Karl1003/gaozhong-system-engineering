@@ -132,7 +132,7 @@
         : `<div class="quiz-feedback good"><b>参考答法 · ${esc(q.ansStatus || 'ref-derived')}</b><p class="ans-line">${esc(q.ans || q.ref || '')}</p><p>${esc(q.exp || '')}</p><div class="quiz-actions"><button class="btn small" data-action="practice-self" data-correct="1">答到要点</button><button class="btn ghost small" data-action="practice-self" data-correct="0">未答到</button></div></div>`;
     }
     return `<div class="quiz-head">
-      <div class="meta"><span class="pill blue">${esc(q.type)}</span><span class="pill">${esc(qSubject(q))} · ${esc(qBoard(q))}</span><span class="pill">${esc(q.no)}</span></div>
+      <div class="meta"><span class="pill blue">${esc(q.type)}</span><span class="pill">${esc(qSubject(q))} · ${esc(qBoard(q))}</span></div>
       <div class="actions"><span class="pill">${s.idx + 1} / ${s.ids.length}</span><button class="btn ghost small" data-action="practice-drop">结束本组</button></div>
     </div>
     <div class="quiz-progress"><i style="width:${pct}%"></i></div>

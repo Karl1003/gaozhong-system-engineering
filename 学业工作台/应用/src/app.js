@@ -326,7 +326,7 @@ function quizQuestionHtml(){
       : `<div class="quiz-feedback good"><b>参考答法 · ${esc(q.ansStatus || 'ref-derived')}</b><p class="ans-line">${esc(q.ans || q.ref || '')}</p><p>${esc(q.exp || '')}</p><div class="quiz-actions"><button class="btn small" data-action="practice-self" data-correct="1">答到要点</button><button class="btn ghost small" data-action="practice-self" data-correct="0">未答到</button></div></div>`;
   }
   return `<div class="quiz-head">
-    <div class="meta"><span class="pill blue">${esc(q.type)}</span><span class="pill">${esc(quizSubject(q))} · ${esc(quizBoardName(q))}</span><span class="pill">${esc(q.no)}</span></div>
+    <div class="meta"><span class="pill blue">${esc(q.type)}</span><span class="pill">${esc(quizSubject(q))} · ${esc(quizBoardName(q))}</span></div>
     <div class="actions"><span class="pill">${s.idx + 1} / ${s.ids.length}</span><button class="btn ghost small" data-action="practice-drop">结束本组</button></div>
   </div>
   <div class="quiz-progress"><i style="width:${pct}%"></i></div>
@@ -905,7 +905,7 @@ function subjectMethodsHtml(code){
   return `
     <div class="grid g3">
       ${list.map(m => `<div class="card">
-        <div class="top"><span class="pill teal">${esc(m.action === 'diverge' ? '想全' : m.action === 'validate' ? '验收' : '拆清')}</span><span class="pill">${esc(m.id)}</span></div>
+        <div class="top"><span class="pill teal">${esc(m.action === 'diverge' ? '想全' : m.action === 'validate' ? '验收' : '拆清')}</span><span class="pill">${esc(m.title)}</span></div>
         <h3>${esc(m.title)}</h3>
         <p class="footnote" style="margin:6px 0">用在：${esc(m.when || '')}</p>
         <div class="meta"><span>${(m.steps || []).slice(0, 4).map(esc).join(' · ')}</span></div>
@@ -919,7 +919,7 @@ function viewLogicSubject(){
   const think = all.filter(m => m.kind === 'thinking');
   const lc = (DATA.logicMethods || {}).counts || {};
   const card = m => `<div class="card">
-    <div class="top"><span class="pill violet">${esc(m.kind === 'logic' ? '逻辑' : '思维')}</span><span class="pill">${esc(m.id)}</span></div>
+    <div class="top"><span class="pill violet">${esc(m.kind === 'logic' ? '逻辑' : '思维')}</span><span class="pill">${esc(m.title)}</span></div>
     <h3>${esc(m.title)}</h3>
     <p class="footnote" style="margin:6px 0">用在：${esc(m.when || '')}</p>
     <div class="meta"><span>${(m.steps || []).slice(0, 5).map(esc).join(' · ')}</span></div>
@@ -980,7 +980,7 @@ function labCardsHtml(code){
   const list = labsOf(code);
   if (!list.length) return '';
   return `<div class="grid g3">${list.map(l => `<button class="card hover lab-card" data-action="open-lab" data-id="${esc(l.id)}" style="text-align:left;width:100%;font:inherit;color:inherit">
-      <div class="top"><span class="pill blue">${esc(l.id)}</span></div>
+      <div class="top"><span class="pill blue">实验卡</span></div>
       <h3>${esc(l.title)}</h3>
       <div class="footnote">${esc(l.ch)}</div>
       <div class="lab-gear">${gearRow(l.gear, l.gearIcons)}</div>
@@ -1110,8 +1110,8 @@ function viewLab(){
   return `<section class="page lab-page">
     <div class="page-head">
       <div><div class="kicker">必修一实验卡 · ${esc(name)}</div><h1>${esc(l.title)}</h1>
-        <div class="sub">${esc(l.ch)} · ${esc(l.id)} · 只收必修一必做实验</div></div>
-      <div class="actions"><span class="pill blue">${esc(l.s)}</span><button class="btn ghost small" data-action="open-subject" data-subject="${esc(l.s)}">← 回${esc(name)}</button></div>
+        <div class="sub">${esc(l.ch)} · 只收必修一必做实验</div></div>
+      <div class="actions"><span class="pill blue">${esc(name)}</span><button class="btn ghost small" data-action="open-subject" data-subject="${esc(l.s)}">← 回${esc(name)}</button></div>
     </div>
     <div class="card lab-gear-card">
       <div class="section-title"><h2>器材</h2><p>${arr(l.gear).length} 件 · 图标按器材特征画，认形状不认品牌</p></div>
@@ -1178,7 +1178,7 @@ function viewSubject(){
   <section class="page">
     <div class="page-head">
       <div><div class="kicker">知识库 · 学科</div><h1>${esc(name)}</h1><div class="sub">${boards.length} 个知识板块 · ${cards} 张卡 · ${questions} 道题；本科固定两套分类：${code==='YY'?'文章类型':'课本目录'}与知识板块。</div></div>
-      <div class="actions"><span class="pill blue">${code}</span><span class="pill teal">${boards.length} 板块</span><span class="pill amber">${questions} 题</span><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
+      <div class="actions"><span class="pill teal">${boards.length} 板块</span><span class="pill amber">${questions} 题</span><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
     </div>
     <div class="subject-tabs">${Object.entries(SUBJECT_CODE).map(([c,n]) => `<button class="${c===code?'on':''}" data-action="open-subject" data-subject="${c}">${n}</button>`).join('')}</div>
     <div class="secbar">
@@ -1236,7 +1236,7 @@ function boardPageCard(b){
     <div class="top"><span class="pill blue">${esc(b.subject)}</span></div>
     <h3>${esc(b.title)}</h3>
     <div class="count"><b>${cards}</b> 卡 · <b>${questions}</b> 题</div>
-    <div class="meta"><span>${esc(b.id)}</span><span>进入板块 →</span></div>
+    <div class="meta"><span>${cards ? cards + ' 张卡' : '本板块暂无卡'}</span><span>进入板块 →</span></div>
   </button>`;
 }
 function viewBoard(){
@@ -1248,13 +1248,13 @@ function viewBoard(){
   return `
   <section class="page">
     <div class="page-head">
-      <div><div class="kicker">知识库 · ${esc(b.subject)} · 板块</div><h1>${esc(b.title)}</h1><div class="sub">${esc(b.id)} · ${cards.length} 张可见卡 · ${questions.length} 道题；卡片点开抽屉，题目可单题开练。</div></div>
+      <div><div class="kicker">知识库 · ${esc(b.subject)} · 板块</div><h1>${esc(b.title)}</h1><div class="sub">${cards.length} 张可见卡 · ${questions.length} 道题；卡片点开抽屉，题目可单题开练。</div></div>
       <div class="actions"><span class="pill blue">${esc(b.subject)}</span><span class="pill teal">${cards.length} 卡</span><span class="pill amber">${questions.length} 题</span><button class="btn ghost small" data-action="practice-board" data-board="${esc(b.id)}">开始本板块练习</button><button class="btn ghost small" data-action="open-subject" data-subject="${code}">← ${esc(b.subject)}</button></div>
     </div>
     <div class="section-title"><h2>知识卡</h2><p>${cards.length > 60 ? '列前 60 张，其余用顶部搜索直达' : '本板块全部可见卡'}</p></div>
-    <div class="grid g4">${cards.length ? cards.slice(0,60).map(c => `<button class="card hover" data-action="open-card-page" data-id="${esc(c.id)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${esc(c.title)}</h3><div class="meta"><span>${esc(c.id)}</span><span>知识卡</span><span>打开 →</span></div></button>`).join('') : `<div class="card"><h3>本板块暂无卡片</h3><p class="footnote">卡片尚未归入这个板块，先在学科页看其他板块。</p></div>`}</div>
+    <div class="grid g4">${cards.length ? cards.slice(0,60).map(c => `<button class="card hover" data-action="open-card-page" data-id="${esc(c.id)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${esc(c.title)}</h3><div class="meta"><span>${esc(c.board)}</span><span>知识卡</span><span>打开 →</span></div></button>`).join('') : `<div class="card"><h3>本板块暂无卡片</h3><p class="footnote">卡片尚未归入这个板块，先在学科页看其他板块。</p></div>`}</div>
     <div class="section-title"><h2>题目</h2><p>${questions.length > 12 ? '列前 12 道，其余进练习按板块筛' : '本板块全部题'}</p></div>
-    <div class="grid g4">${questions.length ? questions.slice(0,12).map(q => `<button class="card hover" data-action="practice-one" data-id="${esc(q.no)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${esc(q.no)}</h3><div class="meta"><span>${esc(q.type || '')}</span><span>${esc(q.lv || '')}</span><span>开始 →</span></div></button>`).join('') : `<div class="card"><h3>本板块暂无题目</h3><p class="footnote">题库尚未归入这个板块，不影响其他板块练习。</p></div>`}</div>
+    <div class="grid g4">${questions.length ? questions.slice(0,12).map(q => `<button class="card hover" data-action="practice-one" data-id="${esc(q.no)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${esc((q.q || q.stem || '本题').slice(0, 38))}</h3><div class="meta"><span>${esc(q.type || '')}</span><span>${esc(q.lv || '')}</span><span>开始 →</span></div></button>`).join('') : `<div class="card"><h3>本板块暂无题目</h3><p class="footnote">题库尚未归入这个板块，不影响其他板块练习。</p></div>`}</div>
   </section>`;
 }
 
@@ -1312,7 +1312,7 @@ function openTaxonCards(code, bookId, chId, secId){
   const title = [book.title, ch.title, secId ? (secs[0] || {}).title : ''].filter(Boolean).join(' · ');
   const rows = ids.slice(0, 160).map(id => {
     const c = cardById(id);
-    return c ? `<button class="card hover" data-action="taxon-card" data-id="${esc(c.id)}" style="text-align:left;width:100%;font:inherit;color:inherit;margin:5px 0"><b>${esc(c.title)}</b><div class="meta"><span>${esc(c.subject)}</span><span>${esc(c.board)}</span><span>${esc(c.id)}</span></div></button>` : '';
+    return c ? `<button class="card hover" data-action="taxon-card" data-id="${esc(c.id)}" style="text-align:left;width:100%;font:inherit;color:inherit;margin:5px 0"><b>${esc(c.title)}</b><div class="meta"><span>${esc(c.subject)}</span><span>${esc(c.board)}</span></div></button>` : '';
   }).join('');
   openDrawer(`<div class="section-title"><h2>${esc(title)}</h2><p>${ids.length} 张卡 · 点卡进入</p><button class="btn ghost small" data-action="close-drawer">关闭</button></div><div style="max-height:65vh;overflow:auto">${rows || '<p class="footnote">这一节点暂无卡片。</p>'}</div>`);
 }
@@ -1519,7 +1519,7 @@ function toolCard(t){
       <div class="top"><span class="pill teal">${esc(GROUP_LABEL[t.group] || t.group)}</span></div>
       <h3>${esc(t.title)}</h3>
       <p>${t.folds ? t.folds + ' 个折叠区' : '单页工具'} · ${t.buttons || 0} 个按钮</p>
-      <div class="meta"><span>${esc(t.id)}</span><span>${esc(STATUS_LABEL[t.status] || t.status)}</span><span>打开 →</span></div>
+      <div class="meta"><span>${esc(t.group || '工具')}</span><span>${esc(STATUS_LABEL[t.status] || t.status)}</span><span>打开 →</span></div>
     </button>
     <button class="pin-pin ${state.pins.includes('t:'+t.id)?'on':''}" data-action="toggle-pin" data-pin="t:${esc(t.id)}" data-pin-icon="1" aria-pressed="${state.pins.includes('t:'+t.id)?'true':'false'}" title="${state.pins.includes('t:'+t.id)?'取消总览固定':'固定到总览'}">${state.pins.includes('t:'+t.id)?'★':'☆'}</button>
     <button class="float-pin" data-action="float-tool" data-id="${esc(t.id)}" title="悬浮此工具" aria-label="悬浮 ${esc(t.title)}">⧉</button>
@@ -1628,7 +1628,7 @@ function viewMissing(){
       <div class="actions"><button class="btn ghost small" data-nav="knowledge">去解行相应</button><button class="btn ghost small" data-nav="practice">去练习</button><button class="btn ghost small" data-nav="today">回总览</button></div>
     </div>
     <div class="card"><div class="kicker">你输入的地址</div><p><code>${esc(state.missingHash || location.hash || '(空)')}</code></p>
-    <p class="footnote">可用格式：<code>#today</code> · <code>#card/HX-GN-001</code> · <code>#board/HX-B01</code> · <code>#lab/HX-01</code> · <code>#subject/HX</code> · <code>#subject/HX/textbook</code></p></div>
+    <p class="footnote">地址由三样东西决定：在左侧选学科、板块、卡片；或者用顶部搜索框输名称；或者从练习与巧传成范的入口进来。地址栏里出现的是这三条路径，不是编号。</p></div>
   </section>`;
 }
 function viewStatus(){
@@ -1927,7 +1927,7 @@ function openMethod(id, taskId){
     <button class="close" data-action="close-drawer">关闭</button>
     <div class="kicker">方法 · ${esc(KIND_LABEL[m.action] || m.action)}</div>
     <h2>${esc(m.title)}</h2>
-    <div class="hero-meta"><span class="pill ${KIND_COLOR[m.action] || 'blue'}">${esc(m.kind)}</span><span class="pill">${esc(m.id)}</span><span class="pill">用过 ${usage[m.id] || 0} 次</span></div>
+    <div class="hero-meta"><span class="pill ${KIND_COLOR[m.action] || 'blue'}">${esc(KIND_LABEL[m.action] || m.kind)}</span><span class="pill">用过 ${usage[m.id] || 0} 次</span></div>
     ${task ? `<div class="hit-card"><div class="kicker">当前任务 · ${task.done ? '已完成' : '进行中'}</div><b>${esc(task.title)}</b><small>${task.minutes || 15} 分钟 · 方法走完再回来收口</small><div class="actions" style="margin-top:6px"><button class="btn ghost small" data-action="back-today">返回今日</button>${task.done ? '' : `<button class="btn small" data-action="task-done" data-task="${esc(task.id)}">完成这项任务</button>`}</div></div>` : ''}
     <h3>什么时候用</h3><p>${esc(m.when)}</p>
     <h3>步骤</h3><ol>${(m.steps || []).map(s => `<li>${esc(s)}</li>`).join('')}</ol>
@@ -2034,7 +2034,7 @@ function openBoard(id, hitCardId, taskId){
     <button class="close" data-action="close-drawer">关闭</button>
     <div class="kicker">知识板块 · ${esc(b.subject)}</div>
     <h2>${esc(b.title)}</h2>
-    <div class="hero-meta"><span class="pill blue">${esc(b.id)}</span><span class="pill">${esc(TEMPLATE_LABEL[b.template] || b.template)}</span><span class="pill">${b.count} 卡</span><span class="pill">${esc(STATUS_LABEL[b.status] || b.status)}</span></div>
+    <div class="hero-meta"><span class="pill blue">${esc(b.subject)}</span><span class="pill">${esc(TEMPLATE_LABEL[b.template] || b.template)}</span><span class="pill">${b.count} 卡</span><span class="pill">${esc(STATUS_LABEL[b.status] || b.status)}</span></div>
     ${taskHtml}
     ${hitCardHtml}
     <h3>本板块知识卡</h3><p>先选一张卡，再把它送进巧传成范；今日任务不会被切走。${boardCards.length > 12 ? `这里列前 12 张，其余用顶部搜索直达（共 ${boardCards.length} 张）。` : `共 ${boardCards.length} 张。`}</p>
@@ -2169,9 +2169,9 @@ function buildSearch(){
   (DATA.cards || []).forEach(c => items.push({type:'知识卡', title:c.title, meta:`${c.subject} · ${c.board} · ${c.id}`, view:'knowledge', cardId:c.id, boardId:c.bid}));
   DATA.boards.boards.forEach(b => items.push({type:'板块', title:b.title, meta:`${b.subject} · ${b.count} 卡`, view:'knowledge', id:b.id}));
   DATA.tools.tools.filter(t => t.id !== 'logic').forEach(t => items.push({type:'工具', title:t.title, meta:`${GROUP_LABEL[t.group]||t.group} · ${t.id}`, view:'toolbox', id:t.id}));
-  DATA.methods.methods.forEach(m => items.push({type:'方法', title:m.title, meta:`${KIND_LABEL[m.action]||m.action} · ${m.id}`, view:'methods', id:m.id}));
-  DATA.tables.tables.forEach(t => items.push({type:'表', title:t.title, meta:`${t.boardId} · ${t.priority}${t.decisionKey?' · 决策':''}`, view:'build', id:t.id, dom:t.domSectionId}));
-  QUIZ.forEach(q => items.push({type:'题目', title:String(q.q||'').slice(0, 70), meta:`${q.type} · ${quizSubject(q)} · ${quizBoardName(q)} · ${q.no}`, view:'practice', quizId:q.no, note:(q.q||'') + ' ' + (q.ref||'')}));
+  DATA.methods.methods.forEach(m => items.push({type:'方法', title:m.title, meta:`${KIND_LABEL[m.action]||m.action}`, view:'methods', id:m.id}));
+  DATA.tables.tables.forEach(t => items.push({type:'表', title:t.title, meta:`${t.priority}${t.decisionKey?' · 决策':''}`, view:'build', id:t.id, dom:t.domSectionId}));
+  QUIZ.forEach(q => items.push({type:'题目', title:String(q.q||'').slice(0, 70), meta:`${q.type} · ${quizSubject(q)} · ${quizBoardName(q)}`, view:'practice', quizId:q.no, note:(q.q||'') + ' ' + (q.ref||'')}));
   PERIODIC.elements.forEach(e => items.push({type:'元素', title:`${e.name} ${e.symbol}`, meta:`${e.z} 号 · ${periodicCat(e).label} · 第 ${e.period} 周期`, view:'periodic', z:e.z, alias:`${e.symbol} ${e.name} ${e.config || ''}`, note:(e.valence||[]).join(' ') + ' ' + (e.species||[]).map(c=>c.formula+c.name+c.category).join(' ')}));
   return items;
 }

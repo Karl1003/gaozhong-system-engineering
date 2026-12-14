@@ -272,9 +272,12 @@ body.rail-compact .nav{padding-top:2px}
 .wb-preset i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .wb-preset.on{border-color:var(--acc);color:var(--tx);box-shadow:inset 0 0 0 1px var(--acc)}
 
-/* 基底语义说明：一句说明 + 3 条禁令，来源 config/bases.js */
+/* 基底语义说明：一句定位 + 合成配方表，来源 config/bases.js */
 .wb-base-doc { margin: 4px 0 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
 .wb-base-doc b { display: block; font-size: 14px; color: var(--tx); }
 .wb-base-doc p { margin: 4px 0 6px; font-size: 13px; color: var(--tx2); line-height: 1.7; }
-.wb-base-doc ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--tx2); }
-.wb-base-doc li { line-height: 1.8; }
+.wb-recipe { width: 100%; border-collapse: collapse; font-size: 12.5px; color: var(--tx2); }
+.wb-recipe th, .wb-recipe td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.wb-recipe th { font-size: 11px; letter-spacing: .08em; color: var(--tx2); font-weight: 500; }
+.wb-recipe td:nth-child(2) { width: 52px; font-variant-numeric: tabular-nums; color: var(--tx); }
+.wb-recipe tfoot td { border-bottom: 0; color: var(--tx); }

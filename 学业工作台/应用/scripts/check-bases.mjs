@@ -1,45 +1,63 @@
 /* check-bases.mjs — 六基底语义机检
-   判据：config/bases.js 六条；每条有 id/name/semantic/doctrine/spec 与恰好 3 条禁令；
-   冷光核禁令覆盖「赛博朋克 / 紫粉 / 发光」；玻璃已改名「自然」；
-   doctrine 与 spec 零否定词；五条差异字段齐全；冷光核样式块不含紫粉渐变。 */
+   判据：config/bases.js 六条；每条有 id/name/semantic/doctrine/spec/recipe 与五项差异字段；
+   recipe ≥2 条、share 为整数且合计 100、style/role 非空；冷光配方含四条血脉；
+   doctrine/spec/recipe 零否定词；冷光核样式块不含紫粉渐变。 */
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 
 const APP = process.cwd();
 const read = (p) => fs.readFileSync(path.join(APP, p), 'utf8');
 const basesSrc = read('config/bases.js');
 const css = read('styles/bases.css');
 
+const sandbox = { window: {} };
+vm.createContext(sandbox);
+vm.runInContext(basesSrc, sandbox);
+const bases = sandbox.window.WB_BASES || [];
+
 const fails = [];
 const NEG = ['不', '禁', '勿'];
 const DIFF_FIELDS = ['font', 'radius', 'borderW', 'shadow', 'motif'];
+const COLD_STYLES = ['极光', '战术 HUD', '工程蓝图', '维度层叠'];
 
-const parsed = (basesSrc.match(/id:\s*'([a-z]+)'/g) || []).map((m) => m.replace(/id:\s*'|'/g, ''));
-const names = (basesSrc.match(/name:\s*'([^']+)'/g) || []).map((m) => m.replace(/name:\s*'|'/g, ''));
-const bans = [...basesSrc.matchAll(/bans:\s*\[([^\]]*)\]/g)].map((m) => (m[1].match(/'[^']+'/g) || []).length);
+if (bases.length !== 6) fails.push(`基底条数 ${bases.length}，应为 6`);
 
-if (parsed.length !== 6) fails.push(`基底条数 ${parsed.length}，应为 6`);
-if (names.length !== 6) fails.push(`name 字段 ${names.length}，应为 6`);
-if ((basesSrc.match(/semantic:/g) || []).length !== 6) fails.push('semantic 缺项');
-if ((basesSrc.match(/doctrine:/g) || []).length !== 6) fails.push('doctrine 缺项');
-for (let i = 0; i < bans.length; i++) if (bans[i] !== 3) fails.push(`第 ${i + 1} 条基底禁令 ${bans[i]} 条，应为 3`);
+const names = bases.map((b) => b.name);
 
-const blocks = [...basesSrc.matchAll(/\{\s*id:\s*'([a-z]+)'([\s\S]*?)\}/g)].map((m) => ({ id: m[1], body: m[2] }));
-for (const { id, body } of blocks) {
-  const doc = (body.match(/doctrine:\s*'([^']*)'/) || [])[1] || '';
-  const specBlock = (body.match(/spec:\s*\[([^\]]*)\]/) || [])[1] || '';
-  const specItems = (specBlock.match(/'[^']*'/g) || []).map((s) => s.slice(1, -1));
-  if (specItems.length < 3 || specItems.length > 5) fails.push(`${id} spec ${specItems.length} 条，应为 3–5`);
-  for (const f of DIFF_FIELDS) if (!body.includes(`${f}:`)) fails.push(`${id} 缺差异字段 ${f}`);
-  const text = `${doc} ${specItems.join(' ')}`;
+for (const b of bases) {
+  const id = b.id || '?';
+  for (const f of ['id', 'name', 'semantic', 'doctrine', 'spec']) {
+    if (b[f] === undefined || b[f] === '') fails.push(`${id} 缺字段 ${f}`);
+  }
+  for (const f of DIFF_FIELDS) if (b[f] === undefined || b[f] === '') fails.push(`${id} 缺差异字段 ${f}`);
+
+  const spec = Array.isArray(b.spec) ? b.spec : [];
+  if (spec.length < 3 || spec.length > 5) fails.push(`${id} spec ${spec.length} 条，应为 3–5`);
+
+  const recipe = Array.isArray(b.recipe) ? b.recipe : [];
+  if (recipe.length < 2) fails.push(`${id} recipe ${recipe.length} 条，应 ≥2`);
+  let shareSum = 0;
+  for (const r of recipe) {
+    if (!r.style || !String(r.style).trim()) fails.push(`${id} recipe 有空 style`);
+    if (!r.role || !String(r.role).trim()) fails.push(`${id} recipe 有空 role`);
+    if (!Number.isInteger(r.share)) fails.push(`${id} recipe「${r.style}」share 非整数：${r.share}`);
+    else shareSum += r.share;
+  }
+  if (recipe.length && shareSum !== 100) fails.push(`${id} recipe share 合计 ${shareSum}，应为 100`);
+
+  const text = [b.doctrine || '', ...spec, ...recipe.flatMap((r) => [r.style || '', r.role || ''])].join(' ');
   for (const n of NEG) {
     const c = text.split(n).length - 1;
-    if (c) fails.push(`${id} 的 doctrine/spec 含否定词「${n}」${c} 处`);
+    if (c) fails.push(`${id} 的 doctrine/spec/recipe 含否定词「${n}」${c} 处`);
   }
 }
 
-const cold = (basesSrc.match(/id:\s*'coldlight'[\s\S]*?\},/) || [''])[0];
-['赛博朋克', '紫粉', '发光'].forEach((kw) => { if (!cold.includes(kw)) fails.push(`冷光核禁令缺「${kw}」`); });
+const cold = bases.find((b) => b.id === 'coldlight');
+if (cold) {
+  const styles = (cold.recipe || []).map((r) => r.style);
+  for (const s of COLD_STYLES) if (!styles.includes(s)) fails.push(`冷光核配方缺「${s}」`);
+}
 if (!names.includes('自然')) fails.push('玻璃未改名「自然」');
 if (names.includes('玻璃')) fails.push('仍在用旧名「玻璃」');
 
@@ -54,7 +72,8 @@ if (magenta.length) fails.push(`冷光核样式含紫粉系颜色 ${magenta.leng
 const purpleGrad = (coldCss.match(/gradient[^;]*?(purple|pink|#(?:[89a-f][0-9a-f]{2})[0-9a-f]{2}(?:[89a-f][0-9a-f]{2}))/gi) || []).length;
 if (purpleGrad) fails.push(`冷光核样式含紫粉渐变 ${purpleGrad} 处`);
 
-console.log(`基底：${parsed.length} 条（${names.join(' / ')}）；禁令各 3 条 ${bans.filter((n) => n === 3).length}/6；冷光核紫粉 ${magenta.length} 处；改名「自然」${names.includes('自然') ? 'OK' : 'FAIL'}`);
+const recipeCount = bases.reduce((n, b) => n + (Array.isArray(b.recipe) ? b.recipe.length : 0), 0);
+console.log(`基底：${bases.length} 条（${names.join(' / ')}）；配方条目 ${recipeCount} 条；冷光核紫粉 ${magenta.length} 处；改名「自然」${names.includes('自然') ? 'OK' : 'FAIL'}`);
 if (fails.length) {
   console.log(`check-bases：FAIL ${fails.length}\n - ${fails.join('\n - ')}`);
   process.exit(1);

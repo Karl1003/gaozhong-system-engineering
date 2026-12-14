@@ -338,16 +338,52 @@ body.wb-kinetic .wb-reveal.in {
 }
 body:not(.wb-kinetic) .page { animation: none !important; }
 
-/* 微交互：卡片抬 6px 并轻微放大；父级 gap ≥16px，正面仍不接触 */
+/* 三维层次：画布给透视，容器保持 3D，标题层在前、卡片层居中、错列卡片前后错开。
+   与指针/滚动视差共用同一套 --px/--py/--sy（由 settings.js 写入），本段不重复算变量。 */
+body.wb-kinetic .page { perspective: 1400px; }
+body.wb-kinetic .page .overview-hero,
+body.wb-kinetic .page .overview-grid,
+body.wb-kinetic .page .stack,
+body.wb-kinetic .page .today-panel,
+body.wb-kinetic .page .method-of-day { transform-style: preserve-3d; }
+body.wb-kinetic .page .page-head,
+body.wb-kinetic .page .section-title { transform: translateZ(14px); }
+body.wb-kinetic .page .card,
+body.wb-kinetic .page .pin-tile,
+body.wb-kinetic .page .method-card,
+body.wb-kinetic .page .tool-card,
+body.wb-kinetic .page .board-card { transform: translateZ(0); }
+body.wb-kinetic .page .overview-grid > :nth-child(2n) { transform: translateZ(9px); }
+body.wb-kinetic .page .overview-grid > :nth-child(3n) { transform: translateZ(-9px); }
+body.wb-micro .card,
+body.wb-micro .pin-tile,
+body.wb-micro .method-card,
+body.wb-micro .tool-card,
+body.wb-micro .board-card,
+body.wb-micro .btn {
+  transition: transform 200ms cubic-bezier(.16, 1, .3, 1), box-shadow 200ms cubic-bezier(.16, 1, .3, 1);
+}
+
+/* 微交互：卡片抬起 6px 并沿 Z 前移；父级 gap ≥16px，正面仍不接触 */
 body.wb-micro .card:hover,
 body.wb-micro .card.hover:hover,
 body.wb-micro .pin-tile:hover,
 body.wb-micro .method-card:hover,
 body.wb-micro .tool-card:hover,
 body.wb-micro .board-card:hover {
-  transform: translateY(-6px) scale(1.006);
+  transform: translateY(-6px) translateZ(22px) scale(1.006);
   border-color: color-mix(in srgb, var(--clay) 38%, var(--line));
   box-shadow: var(--elev-2);
+}
+/* 按压回弹：落回平面并略缩，松手回到 hover 态 */
+body.wb-micro .card:active,
+body.wb-micro .pin-tile:active,
+body.wb-micro .method-card:active,
+body.wb-micro .tool-card:active,
+body.wb-micro .board-card:active,
+body.wb-micro .btn:active {
+  transform: translateY(-1px) translateZ(6px) scale(.988);
+  transition-duration: 90ms;
 }
 body.wb-micro .task:hover { transform: translateY(-2px); box-shadow: var(--elev-1); }
 body.wb-micro .btn:hover { transform: translateY(-2px); }
@@ -405,6 +441,15 @@ body.no-motion .btn:hover { transform: none !important; }
 body.no-motion .btn:hover { filter: none !important; }
 body.no-motion #view.view-enter .page > *,
 body.no-motion .search-pop.show { animation: none !important; }
+body.no-motion .page,
+body.no-motion .page .page-head,
+body.no-motion .page .section-title,
+body.no-motion .page .card,
+body.no-motion .page .pin-tile,
+body.no-motion .page .method-card,
+body.no-motion .page .tool-card,
+body.no-motion .page .board-card,
+body.no-motion .page .overview-grid > * { perspective: none !important; transform: none !important; }
 html.fx-off .wb-reveal,
 html.fx-off .wb-reveal.in { opacity: 1 !important; transform: none !important; animation: none !important; }
 
@@ -420,5 +465,20 @@ html.fx-off .wb-reveal.in { opacity: 1 !important; transform: none !important; a
   body.wb-parallax .today-panel,
   body.wb-parallax .method-of-day { translate: none !important; }
   .page { animation: none !important; }
+  body.wb-kinetic .page,
+  body.wb-kinetic .page .page-head,
+  body.wb-kinetic .page .section-title,
+  body.wb-kinetic .page .card,
+  body.wb-kinetic .page .pin-tile,
+  body.wb-kinetic .page .method-card,
+  body.wb-kinetic .page .tool-card,
+  body.wb-kinetic .page .board-card,
+  body.wb-kinetic .page .overview-grid > * { perspective: none !important; transform: none !important; }
+  body.wb-micro .card,
+  body.wb-micro .pin-tile,
+  body.wb-micro .method-card,
+  body.wb-micro .tool-card,
+  body.wb-micro .board-card,
+  body.wb-micro .btn { transition: none !important; }
 }
 

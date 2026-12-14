@@ -1,164 +1,164 @@
 {
-    "schema":  "product-manifest/v1",
-    "updated":  "2026-12-14",
-    "status":  "production-m5d23",
-    "products":  [
-                     {
-                         "id":  "knowledge",
-                         "name":  "解行相应",
-                         "displayName":  "解行相应",
-                         "version":  "V5.1.4",
-                         "dataRev":  "r68-V5.1.4-20261202",
-                         "entry":  "源/知识库/index.html",
-                         "form":  "单文件",
-                         "status":  "active",
-                         "pathPatch":  "2026-12-09 M5D17：知识库源迁入 源/知识库/index.html；不再依赖 legacy/ 与 知识库 junction。",
-                         "counts":  {
-                                        "views":  16,
-                                        "boards":  43,
-                                        "cards":  1891,
-                                        "visibleCards":  1891,
-                                        "hiddenCards":  0,
-                                        "terms":  656,
-                                        "questions":  1030,
-                                        "models":  88
-                                    },
-                         "countsNote":  "计数由 data 生成结果覆盖：43 板块 / 1,891 卡 / 1,030 题；旧 1901/970 口径作废。"
-                     },
-                     {
-                         "id":  "toolbox",
-                         "name":  "巧传成范",
-                         "displayName":  "巧传成范",
-                         "version":  "V1.9.2",
-                         "entry":  "工具链/巧传成范/site/index.html",
-                         "form":  "本地工具链 + 静态副本",
-                         "status":  "active",
-                         "counts":  {
-                                        "tabs":  17,
-                                        "panels":  17,
-                                        "unitCategories":  49,
-                                        "units":  334,
-                                        "formulas":  289,
-                                        "englishWords":  3846,
-                                        "detailWords":  1756,
-                                        "derivedWords":  217,
-                                        "logicDetails":  68,
-                                        "logicPanels":  7,
-                                        "logicFamilies":  34,
-                                        "logicMethodCards":  68,
-                                        "logicWorkspaceCards":  97,
-                                        "logicLevels":  4,
-                                        "workbenchTabs":  17,
-                                        "workbenchPanels":  17,
-                                        "floatWindow":  true
-                                    },
-                         "countsNote":  "独立巧传成范已同步移除逻辑 tab，保留 17 个可操作工具；逻辑与思维归知识，只在解行相应；工具卡可悬浮；公式与模型正文归解行相应，巧传成范只读调用。",
-                         "pathPatch":  "2026-12-09 M5D17：工具箱源迁入 工具链/巧传成范/site；旧 旧独立仓库（已删除） 退出，不再作为源。"
-                     },
-                     {
-                         "id":  "build",
-                         "name":  "法依程式",
-                         "displayName":  "法依程式",
-                         "version":  "V2.1",
-                         "entry":  "源/建设区/建设区.html",
-                         "form":  "本地单页",
-                         "status":  "active",
-                         "counts":  {
-                                        "boards":  7,
-                                        "contentSections":  53,
-                                        "numberedH2":  58,
-                                        "h3":  36,
-                                        "domTables":  64,
-                                        "headerTables":  64,
-                                        "aiTerms":  370,
-                                        "panes":  9,
-                                        "tabs":  3
-                                    },
-                         "countsNote":  "2026-12-08 M3：建设区 3 tab × 9 面板；旧 7 板块 64 表退为参考层，只跳转不内嵌。"
-                     },
-                     {
-                         "id":  "workbench",
-                         "name":  "守中致通",
-                         "displayName":  "守中致通",
-                         "version":  "3.19.10-M5D23",
-                         "entry":  "应用/index.html",
-                         "productionVersion":  "3.9.0-M5D18",
-                         "productionEntry":  "应用/index.html",
-                         "form":  "本地静态应用",
-                         "status":  "production",
-                         "counts":  {
-                                        "views":  8,
-                                        "zones":  3,
-                                        "periodicElements":  118,
-                                        "periodicFocus":  36,
-                                        "periodicPlacement":  "化学 / 本科视图",
-                                        "subtables":  6,
-                                        "toolboxTabs":  17,
-                                        "floatWindow":  true,
-                                        "overviewPinChoices":  76
-                                    },
-                         "taskCountRule":  "用户自定：可增可删，不设固定件数",
-                         "overviewPinRule":  "产品、六科本科视图、43 知识板块、17 工具、7 法依程式板块均可单独固定到总览；板块卡、工具卡、本科视图卡带 ☆ 入口；元素周期表只从化学本科视图进入",
-                         "countsNote":  "六科为一级，每科保留知识板块与课本目录两套分类；本科视图按六科归口；43 板块、1,901 卡、616 术语、970 题、80 模型保留；巧传成范 17 工具支持悬浮；970 题判分、错题本、进度与任务回写保持接通。总览快捷 76 类入口：3 产品 + 6 本科视图 + 43 板块 + 17 工具 + 7 建设板块；元素周期表归化学，不单列固定项。",
-                         "displayVersion":  "v3.19.10"
-                     }
-                 ],
-    "global":  {
-                   "keyPath":  [
-                                   "today-task",
-                                   "knowledge-card",
-                                   "quiz",
-                                   "wrong-book",
-                                   "progress",
-                                   "periodic-element"
-                               ],
-                   "keyPathStatus":  "今日任务→具体知识卡→本机判分练习→错题本/进度→任务自动完成保持接通；六科本科视图进入各自知识视图；逻辑与思维只在解行相应以四级目录展开；巧传成范 17 工具可悬浮；43 板块默认影子。",
-                   "metaCounts":  {
-                                      "boards":  43,
-                                      "cards":  1891,
-                                      "terms":  656,
-                                      "questions":  1030,
-                                      "models":  88
-                                  },
-                   "buildTableCount":  {
-                                           "dom":  64,
-                                           "header":  64,
-                                           "status":  "reconciled"
-                                       },
-                   "versionSource":  "应用/VERSION + 本 manifest；页面不再各自写死"
-               },
-    "knownIssues":  {
-                        "knowledgeSvg404":  0,
-                        "knowledgeSubTab404":  0,
-                        "cardsWithoutProv":  122,
-                        "cardsWithoutProvBreakdown":  {
-                                                          "themeNoProv":  0,
-                                                          "languageEntries":  121,
-                                                          "mainRealNoProv":  0,
-                                                          "okNoProv":  1
-                                                      },
-                        "cardsWithoutBaseEx":  121,
-                        "nonRealBody":  475,
-                        "nonRealBodyBreakdown":  {
-                                                     "pendingFill":  354,
-                                                     "languageEntriesWithoutBody":  121
-                                                 },
-                        "pendingFill":  354,
-                        "subjectiveQuestionsWithoutAnswer":  0,
-                        "subjectiveRefDerived":  28,
-                        "subjectiveOfficialPending":  28,
-                        "subjectivePendingStatus":  0,
-                        "subjectiveBySubject":  {
-                                                    "数学":  8,
-                                                    "化学":  7,
-                                                    "生物":  7,
-                                                    "物理":  6
-                                                },
-                        "periodicElements":  118,
-                        "periodicFocus":  36,
-                        "periodicEquations":  100,
-                        "periodicCompounds":  125,
-                        "periodicDataNote":  "118 元素基础数据来自 PubChem 快照；36 个高中重点元素的化合价、化合物与反应方程为人工整理，尚未逐条外部核对，不作为官方教研结论。",
-                        "contentDebtIndex":  "contracts/content-debt-index.json"
-                    }
+  "schema": "product-manifest/v1",
+  "updated": "2026-12-14",
+  "status": "production-m5d23",
+  "products": [
+    {
+      "id": "knowledge",
+      "name": "解行相应",
+      "displayName": "解行相应",
+      "version": "V5.1.4",
+      "dataRev": "r68-V5.1.4-20261202",
+      "entry": "源/知识库/index.html",
+      "form": "单文件",
+      "status": "active",
+      "pathPatch": "2026-12-09 M5D17：知识库源迁入 源/知识库/index.html；不再依赖 legacy/ 与 知识库 junction。",
+      "counts": {
+        "views": 16,
+        "boards": 43,
+        "cards": 1891,
+        "visibleCards": 1891,
+        "hiddenCards": 0,
+        "terms": 656,
+        "questions": 1030,
+        "models": 88
+      },
+      "countsNote": "计数由 data 生成结果覆盖：43 板块 / 1,891 卡 / 1,030 题；旧 1901/970 口径作废。"
+    },
+    {
+      "id": "toolbox",
+      "name": "巧传成范",
+      "displayName": "巧传成范",
+      "version": "V1.9.2",
+      "entry": "工具链/巧传成范/site/index.html",
+      "form": "本地工具链 + 静态副本",
+      "status": "active",
+      "counts": {
+        "tabs": 17,
+        "panels": 17,
+        "unitCategories": 49,
+        "units": 334,
+        "formulas": 289,
+        "englishWords": 3846,
+        "detailWords": 1756,
+        "derivedWords": 217,
+        "logicDetails": 68,
+        "logicPanels": 7,
+        "logicFamilies": 34,
+        "logicMethodCards": 68,
+        "logicWorkspaceCards": 97,
+        "logicLevels": 4,
+        "workbenchTabs": 17,
+        "workbenchPanels": 17,
+        "floatWindow": true
+      },
+      "countsNote": "独立巧传成范已同步移除逻辑 tab，保留 17 个可操作工具；逻辑与思维归知识，只在解行相应；工具卡可悬浮；公式与模型正文归解行相应，巧传成范只读调用。",
+      "pathPatch": "2026-12-09 M5D17：工具箱源迁入 工具链/巧传成范/site；旧 旧独立仓库（已删除） 退出，不再作为源。"
+    },
+    {
+      "id": "build",
+      "name": "法依程式",
+      "displayName": "法依程式",
+      "version": "V2.1",
+      "entry": "源/建设区/建设区.html",
+      "form": "本地单页",
+      "status": "active",
+      "counts": {
+        "boards": 7,
+        "contentSections": 53,
+        "numberedH2": 58,
+        "h3": 36,
+        "domTables": 64,
+        "headerTables": 64,
+        "aiTerms": 370,
+        "panes": 9,
+        "tabs": 3
+      },
+      "countsNote": "2026-12-08 M3：建设区 3 tab × 9 面板；旧 7 板块 64 表退为参考层，只跳转不内嵌。"
+    },
+    {
+      "id": "workbench",
+      "name": "守中致通",
+      "displayName": "守中致通",
+      "version": "3.19.11-M5D23",
+      "entry": "应用/index.html",
+      "productionVersion": "3.9.0-M5D18",
+      "productionEntry": "应用/index.html",
+      "form": "本地静态应用",
+      "status": "production",
+      "counts": {
+        "views": 8,
+        "zones": 3,
+        "periodicElements": 118,
+        "periodicFocus": 36,
+        "periodicPlacement": "化学 / 本科视图",
+        "subtables": 6,
+        "toolboxTabs": 17,
+        "floatWindow": true,
+        "overviewPinChoices": 76
+      },
+      "taskCountRule": "用户自定：可增可删，不设固定件数",
+      "overviewPinRule": "产品、六科本科视图、43 知识板块、17 工具、7 法依程式板块均可单独固定到总览；板块卡、工具卡、本科视图卡带 ☆ 入口；元素周期表只从化学本科视图进入",
+      "countsNote": "六科为一级，每科保留知识板块与课本目录两套分类；本科视图按六科归口；43 板块、1,901 卡、616 术语、970 题、80 模型保留；巧传成范 17 工具支持悬浮；970 题判分、错题本、进度与任务回写保持接通。总览快捷 76 类入口：3 产品 + 6 本科视图 + 43 板块 + 17 工具 + 7 建设板块；元素周期表归化学，不单列固定项。",
+      "displayVersion": "v3.19.11"
+    }
+  ],
+  "global": {
+    "keyPath": [
+      "today-task",
+      "knowledge-card",
+      "quiz",
+      "wrong-book",
+      "progress",
+      "periodic-element"
+    ],
+    "keyPathStatus": "今日任务→具体知识卡→本机判分练习→错题本/进度→任务自动完成保持接通；六科本科视图进入各自知识视图；逻辑与思维只在解行相应以四级目录展开；巧传成范 17 工具可悬浮；43 板块默认影子。",
+    "metaCounts": {
+      "boards": 43,
+      "cards": 1891,
+      "terms": 656,
+      "questions": 1030,
+      "models": 88
+    },
+    "buildTableCount": {
+      "dom": 64,
+      "header": 64,
+      "status": "reconciled"
+    },
+    "versionSource": "应用/VERSION + 本 manifest；页面不再各自写死"
+  },
+  "knownIssues": {
+    "knowledgeSvg404": 0,
+    "knowledgeSubTab404": 0,
+    "cardsWithoutProv": 122,
+    "cardsWithoutProvBreakdown": {
+      "themeNoProv": 0,
+      "languageEntries": 121,
+      "mainRealNoProv": 0,
+      "okNoProv": 1
+    },
+    "cardsWithoutBaseEx": 121,
+    "nonRealBody": 475,
+    "nonRealBodyBreakdown": {
+      "pendingFill": 354,
+      "languageEntriesWithoutBody": 121
+    },
+    "pendingFill": 354,
+    "subjectiveQuestionsWithoutAnswer": 0,
+    "subjectiveRefDerived": 28,
+    "subjectiveOfficialPending": 28,
+    "subjectivePendingStatus": 0,
+    "subjectiveBySubject": {
+      "数学": 8,
+      "化学": 7,
+      "生物": 7,
+      "物理": 6
+    },
+    "periodicElements": 118,
+    "periodicFocus": 36,
+    "periodicEquations": 100,
+    "periodicCompounds": 125,
+    "periodicDataNote": "118 元素基础数据来自 PubChem 快照；36 个高中重点元素的化合价、化合物与反应方程为人工整理，尚未逐条外部核对，不作为官方教研结论。",
+    "contentDebtIndex": "contracts/content-debt-index.json"
+  }
 }

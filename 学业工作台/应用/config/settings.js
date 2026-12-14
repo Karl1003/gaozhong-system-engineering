@@ -30,11 +30,11 @@
      选中骨架才出现「AI 配色」组，四家各自整套换色。 */
   /* 基底语义唯一源在 config/bases.js（window.WB_BASES）；这里只取用，不复制文案 */
   var BASES = (window.WB_BASES || []).map(function (b) {
-    return { k: b.id, n: b.name, c: b.c, d: b.semantic, doc: b.doctrine, bans: (b.bans || []).slice(0, 3) };
+    return { k: b.id, n: b.name, c: b.c, d: b.semantic, doc: b.doctrine, recipe: (b.recipe || []).slice() };
   });
   function baseOf(k) {
     for (var i = 0; i < BASES.length; i++) if (BASES[i].k === k) return BASES[i];
-    return BASES[0] || { k: 'coldlight', n: '冷光核', c: '#48d6b0', d: '', doc: '', bans: [] };
+    return BASES[0] || { k: 'coldlight', n: '冷光核', c: '#48d6b0', d: '', doc: '', recipe: [] };
   }
   var SKELS = [['none', '基底自带'], ['ai', 'AI 原生骨架']];
   /* 三档字体：id 与 config/fonts-catalog.json 对应；契约与 @font-face 在 config/fonts.css */
@@ -390,8 +390,10 @@
     if (document.body.dataset.heroPointer === '1') return;
     document.body.dataset.heroPointer = '1';
     var raf = 0, nx = 0, ny = 0;
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
     document.addEventListener('pointermove', function (e) {
-      /* 系统减弱动态优先；关掉视差时连 rAF 都不排 */
+      /* 只给精确指针；系统减弱动态优先；关掉视差时连 rAF 都不排 */
+      if (!fine.matches) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       if (!document.body.classList.contains('wb-parallax')) return;
       nx = e.clientX / Math.max(1, window.innerWidth) - 0.5;
@@ -501,8 +503,19 @@
     return '<div class="wb-base-doc" id="wbBaseDoc">' +
       '<b>' + b.n + ' · ' + b.d + '</b>' +
       '<p>' + b.doc + '</p>' +
-      '<ul>' + (b.bans || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+      recipeHtml(b) +
       '</div>';
+  }
+  /* 配方：风格名、占比、分工三栏，占比合计 100，是这一套基底的合成比例 */
+  function recipeHtml(b) {
+    var list = b.recipe || [];
+    if (!list.length) return '';
+    var sum = list.reduce(function (s, x) { return s + (x.share || 0); }, 0);
+    return '<table class="wb-recipe"><thead><tr><th>风格</th><th>占比</th><th>分工</th></tr></thead><tbody>' +
+      list.map(function (x) {
+        return '<tr><td>' + x.style + '</td><td>' + x.share + '%</td><td>' + x.role + '</td></tr>';
+      }).join('') +
+      '</tbody><tfoot><tr><td>合计</td><td>' + sum + '%</td><td>四种风格合成一套基底</td></tr></tfoot></table>';
   }
   function panesHTML() {
     if (!DRAFT) DRAFT = normalize(Object.assign({}, S));

@@ -342,17 +342,51 @@ html[data-base="gemini"]::before { position: fixed; }
 [data-base="soviet"] .ui-h2 { text-transform: none; letter-spacing: .01em; }
 [data-base="soviet"] .ui-btn--pri { border-radius: 0; }
 
-[data-base="ledger"] .ui-card { box-shadow: none; }
-[data-base="ledger"] .ui-h1,
-[data-base="ledger"] .ui-h2 { font-family: var(--f-sans); letter-spacing: .01em; }
-[data-base="ledger"] .ui-table td { border-bottom-style: dotted; }
+/* ---------- 配方落地：形状、线宽、层次区分，颜色令牌不动 ---------- */
 
+/* 纸：装订线分阅读顺序，铅字排版定字族，水墨晕染留在标题边缘 */
+[data-base="paper"] .page-head { border-left: 3px solid var(--line); padding-left: 12px; }
+[data-base="paper"] .section-title { border-left: 3px solid var(--line); padding-left: 10px; }
+[data-base="paper"] .page-head h1,
+[data-base="paper"] .section-title h2 { font-family: var(--f-serif); letter-spacing: .02em; }
+[data-base="paper"] .pill { border-radius: 2px; }
+[data-base="paper"] .card,
+[data-base="paper"] .ui-card { border-width: var(--bw); box-shadow: var(--shadow); }
+
+/* 自然：柔光圆角贯穿面板，亚克力分层留间距，背景层让位前景 */
+[data-base="glass"] .card,
+[data-base="glass"] .ui-card {
+  border-radius: var(--r);
+  border-color: color-mix(in srgb, var(--line) 70%, transparent);
+  box-shadow: var(--shadow);
+}
+[data-base="glass"] .pill { border-radius: 999px; }
+[data-base="glass"] .section-title { margin-bottom: 10px; }
+
+/* 台账：账本格线对齐数字位，印章色标落眉标，复写纸分层用叠边表达 */
+[data-base="ledger"] .card,
+[data-base="ledger"] .ui-card {
+  box-shadow: 4px 4px 0 -2px color-mix(in srgb, var(--tx) 10%, transparent);
+}
+[data-base="ledger"] .page-head h1,
+[data-base="ledger"] .section-title h2 { font-family: var(--f-sans); letter-spacing: .01em; }
+[data-base="ledger"] table th,
+[data-base="ledger"] .ui-table th { border-bottom: 2px solid var(--line); }
+[data-base="ledger"] table td,
+[data-base="ledger"] .ui-table td { border-bottom-style: dotted; }
+[data-base="ledger"] table td.n,
+[data-base="ledger"] table th.n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+[data-base="ledger"] .pill { border-radius: 2px; font-family: var(--f-mono); letter-spacing: .04em; }
+
+/* 牛皮：手绘线勾边卡片标题，橡皮章印记直角落角，便签叠层压角 */
+[data-base="kraft"] .card,
 [data-base="kraft"] .ui-card {
+  border: var(--bw) solid var(--line);
+  box-shadow: var(--shadow);
   background-image: repeating-linear-gradient(0deg, rgba(120,90,50,.045) 0 1px, transparent 1px 3px);
 }
-
-[data-base="paper"] .ui-card,
-[data-base="claude"] .ui-card { box-shadow: var(--shadow); }
+[data-base="kraft"] .section-title h2 { font-family: var(--f-serif); }
+[data-base="kraft"] .pill { border-radius: 0; }
 
 /* 低对比兜底：任何基底在 4.5 以下时，正文强制回落到 tx */
 @media (prefers-contrast: more) {

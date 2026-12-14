@@ -244,3 +244,23 @@ body.rail-icon .rail-caret{display:none}
 .dash-block[data-skin="soviet"]>.card .section-title p,.dash-block[data-skin="soviet"]>.card .progress-meta{color:#c9bfae}
 .dash-block[data-skin="soviet"]>.card::after{content:"";position:absolute;right:0;bottom:0;width:46px;height:46px;
   background:linear-gradient(135deg,transparent 50%,#b3342c 50%);pointer-events:none}
+/* ---------- 10. 配图位（唯一实现，2026-12-14 立，关 U-46） ---------- */
+.wb-figure{margin:14px 0 4px;padding:10px;background:var(--panel,#fff);border:1px solid var(--line,#cfdbe6);border-radius:10px}
+.wb-figure img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain}
+.wb-figure figcaption{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin-top:8px;font-size:13px;color:var(--tx2,#5a6f7e)}
+.wb-figure figcaption b{color:var(--tx,#14212b);font-weight:600}
+.wb-figure figcaption span.footnote{margin-left:auto;font-size:12px;opacity:.8}
+.sv-item>.wb-figure{margin-top:0}
+@media (max-width:640px){.wb-figure{padding:8px}.wb-figure img{max-height:none}}
+
+/* ---------- 11. 知识卡四段（2026-12-14 立，方向修正：看得懂 > 讲得全） ---------- */
+.wb-brief{grid-column:1/-1}
+.brief-lines{margin:8px 0 0;padding-left:20px;font-size:16px;line-height:1.75}
+.brief-lines li{margin:4px 0}
+.brief-judge{margin-top:12px;padding:10px 12px;border-left:3px solid var(--acc,#0e7c9b);background:var(--panel2,#f5f9fc);border-radius:8px}
+.brief-judge p{margin:4px 0 0;font-size:15px}
+.brief-res{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.7}
+.brief-res li{margin:6px 0}
+.brief-res .footnote{display:block;font-size:12px;opacity:.8}
+.wb-detail{margin-top:14px}
+.wb-detail>summary{cursor:pointer;font-size:14px;color:var(--tx2,#5a6f7e);padding:6px 0}

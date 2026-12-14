@@ -25,7 +25,28 @@
     delete root.dataset.wbSlot;
   }
 
-  function render(ctx) {
+  function briefHtml(c, e) {
+  const b = (window.WB_CARD_BRIEF || {})[c.id];
+  if (!b) return '';
+  const figIds = Array.isArray(b.figure) ? b.figure : (b.figure ? [b.figure] : []);
+  const figHtml = figIds.map((id) => (typeof figureBlock === 'function' ? figureBlock(id, c.title) : '')).join('');
+  const lines = (b.lines || []).map((t) => `<li>${e(t)}</li>`).join('');
+  const res = (b.resources || []).map((no) => {
+    const r = (window.WB_RESOURCES || {})[no];
+    if (!r) return '';
+    const span = r.startEnd ? ` · 看 ${e(r.startEnd)}` : '';
+    return `<li><a href="${e(r.url)}" target="_blank" rel="noopener noreferrer">${e(r.title)}</a><span class="footnote">${e(r.platform)} · ${e(r.duration)}${span} · ${e(r.usage)} · ${e(r.license)}</span></li>`;
+  }).join('');
+  return `<div class="card wb-brief" data-card-brief="${e(c.id)}">
+      ${figHtml}
+      <div class="section-title"><h2>这张卡在说什么</h2><p>三行话，读完能复述</p></div>
+      <ul class="brief-lines">${lines}</ul>
+      <div class="brief-judge"><span class="pill teal">判据</span><p>${e(b.judge)}</p></div>
+      ${res ? `<div class="section-title"><h2>外部讲解</h2><p>看别人怎么讲，不在本卡复述</p></div><ul class="brief-res">${res}</ul>` : ''}
+    </div>`;
+}
+
+function render(ctx) {
     const d = (ctx && ctx.data && ctx.data.card) || {};
     const c = d.card;
     const e = ctx.helpers.esc;
@@ -58,7 +79,10 @@
       <button class="btn ghost small" data-action="review-forget" data-id="${e(c.id)}">没记住</button>
       <span class="state">${e(d.reviewStatus || '')}</span>
     </div>
-    <div class="grid g2 reading" data-reading="card:${esc(c.id)}">${ctx.helpers.cardBodyHtml(c, d.item, !!d.loaded)}</div>
+    ${briefHtml(c, e)}
+    <details class="wb-detail"><summary>详述（题面级材料，平时收起）</summary>
+      <div class="grid g2 reading" data-reading="card:${esc(c.id)}">${ctx.helpers.cardBodyHtml(c, d.item, !!d.loaded)}</div>
+    </details>
     <div class="section-title"><h2>同板块题目</h2><p>${qs.length ? '前 8 道，可直接开练' : '本板块暂无题目'}</p></div>
     <div class="grid g4">${qs.length ? qs.map(q => `<button class="card hover" data-action="practice-one" data-id="${e(q.no)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${e((q.q || q.stem || '本题').slice(0, 38))}</h3><div class="meta"><span>${e(q.type || '')}</span><span>${e(q.lv || '')}</span><span>开始 →</span></div></button>`).join('') : `<div class="card"><h3>本板块暂无题目</h3><p class="footnote">不影响看卡与回板块。</p></div>`}</div>
   </section>`;

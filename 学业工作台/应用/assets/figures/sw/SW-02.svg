@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="-apple-system,'Microsoft YaHei',sans-serif">
+<title>检测生物组织中的糖类、脂肪、蛋白质</title>
+<desc>砖红色沉淀 / 橘黄色颗粒 / 紫色</desc>
+<rect width="800" height="500" fill="#eef3f8"/>
+<text x="28" y="38" font-size="18" font-weight="700" fill="#14212b">检测生物组织中的糖类、脂肪、蛋白质</text>
+<text x="28" y="60" font-size="12" fill="#5a6f7e">生物 · 第2章 组成细胞的分子</text>
+<rect x="500" y="96" width="272" height="196" rx="10" fill="#ffffff" stroke="#cfdbe6"/>
+<text x="516" y="122" font-size="14" font-weight="700" fill="#0e7c9b">现象</text>
+<text x="516" y="148" font-size="12" fill="#1f3b4d">砖红色沉淀 / 橘黄色颗粒 </text>
+<text x="516" y="168" font-size="12" fill="#1f3b4d">/ 紫色</text>
+
+<path d="M93 150 L93 262 A 17 12 0 0 0 127 262 L127 150" fill="#ffffff" stroke="#1f3b4d" stroke-width="1.5"/>
+<path d="M95 200 L95 260 A 15 10 0 0 0 125 260 L125 200 Z" fill="#b4543a" opacity="0.85"/>
+<circle cx="105" cy="225" r="2.5" fill="#ffffff"/><circle cx="116" cy="240" r="2.5" fill="#ffffff"/><circle cx="110" cy="210" r="2.5" fill="#ffffff"/>
+<text x="110" y="316" font-size="12" text-anchor="middle" fill="#1f3b4d">还原糖 · 砖红色沉淀</text>
+<text x="110" y="336" font-size="12" text-anchor="middle" fill="#5a6f7e">斐林试剂·水浴加热</text>
+
+<path d="M233 150 L233 262 A 17 12 0 0 0 267 262 L267 150" fill="#ffffff" stroke="#1f3b4d" stroke-width="1.5"/>
+<path d="M235 200 L235 260 A 15 10 0 0 0 265 260 L265 200 Z" fill="#e0993a" opacity="0.85"/>
+<circle cx="245" cy="225" r="2.5" fill="#ffffff"/><circle cx="256" cy="240" r="2.5" fill="#ffffff"/><circle cx="250" cy="210" r="2.5" fill="#ffffff"/>
+<text x="250" y="316" font-size="12" text-anchor="middle" fill="#1f3b4d">脂肪 · 橘黄色颗粒</text>
+<text x="250" y="336" font-size="12" text-anchor="middle" fill="#5a6f7e">苏丹Ⅲ染液</text>
+
+<path d="M373 150 L373 262 A 17 12 0 0 0 407 262 L407 150" fill="#ffffff" stroke="#1f3b4d" stroke-width="1.5"/>
+<path d="M375 200 L375 260 A 15 10 0 0 0 405 260 L405 200 Z" fill="#6a5a9e" opacity="0.85"/>
+
+<text x="390" y="316" font-size="12" text-anchor="middle" fill="#1f3b4d">蛋白质 · 紫色</text>
+<text x="390" y="336" font-size="12" text-anchor="middle" fill="#5a6f7e">双缩脲试剂 A→B</text>
+<rect x="28" y="408" width="744" height="64" rx="10" fill="#ffffff" stroke="#cfdbe6"/>
+<text x="28" y="400" font-size="12" fill="#5a6f7e">本实验器材</text>
+<g transform="translate(62,420) scale(1.4166666666666667)" fill="none" stroke="#1f3b4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+  <path d="M14.5 2v17.5c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5V2" />
+  <path d="M8.5 2h7" />
+  <path d="M14.5 16h-5" />
+
+</g><text x="79" y="470" font-size="12" fill="#1f3b4d">试管</text>
+<g transform="translate(232,420) scale(1.4166666666666667)" fill="none" stroke="#1f3b4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+  <path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" />
+
+</g><text x="249" y="470" font-size="12" fill="#1f3b4d">酒精灯</text>
+<g transform="translate(402,420) scale(1.4166666666666667)" fill="none" stroke="#1f3b4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+  <path d="m12 9-8.414 8.414A2 2 0 0 0 3 18.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 3.828 21h1.344a2 2 0 0 0 1.414-.586L15 12" />
+  <path d="m18 9 .4.4a1 1 0 1 1-3 3l-3.8-3.8a1 1 0 1 1 3-3l.4.4 3.4-3.4a1 1 0 1 1 3 3z" />
+  <path d="m2 22 .414-.414" />
+
+</g><text x="419" y="470" font-size="12" fill="#1f3b4d">滴管</text>
+</svg>

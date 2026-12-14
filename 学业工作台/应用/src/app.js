@@ -976,6 +976,15 @@ function gearRow(keys, gIcons){
     return `<span class="gear"><i>${ic}</i>${esc(GEAR_NAME[k] || k)}</span>`;
   }).join('');
 }
+function labFigId(l){ return l.fig || l.id; }
+function figureBlock(id, fallbackAlt){
+  const f = (window.WB_FIGURES || {})[id];
+  if (!f) return '';
+  return `<figure class="wb-figure" data-fig-slot data-fig-id="${esc(id)}">
+      <img data-fig-img src="assets/figures/${esc(f.file)}" alt="${esc(fallbackAlt || f.title)}" loading="lazy" decoding="async">
+      <figcaption><b>${esc(f.title)}</b>${f.shows ? `<span>${esc(f.shows)}</span>` : ''}<span class="footnote">${esc(f.attribution)}（${esc(f.license)}）</span></figcaption>
+    </figure>`;
+}
 function labCardsHtml(code){
   const list = labsOf(code);
   if (!list.length) return '';
@@ -1113,6 +1122,7 @@ function viewLab(){
         <div class="sub">${esc(l.ch)} · 只收必修一必做实验</div></div>
       <div class="actions"><span class="pill blue">${esc(name)}</span><button class="btn ghost small" data-action="open-subject" data-subject="${esc(l.s)}">← 回${esc(name)}</button></div>
     </div>
+    ${figureBlock(labFigId(l), l.title)}
     <div class="card lab-gear-card">
       <div class="section-title"><h2>器材</h2><p>${arr(l.gear).length} 件 · 图标按器材特征画，认形状不认品牌</p></div>
       <div class="lab-gear-big">${arr(l.gear).map((k, i) => `<span class="gear-big"><i>${(l.gearIcons || [])[i] ? `<img class="gear-img" src="assets/lab-icons/${esc((l.gearIcons || [])[i])}.svg" alt="">` : (icons[k] || '')}</i><b>${esc(GEAR_NAME[k] || k)}</b></span>`).join('')}</div>

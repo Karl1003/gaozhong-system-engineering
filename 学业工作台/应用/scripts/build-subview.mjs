@@ -332,6 +332,7 @@ function deepenView(code) {
     text: trim(x.text),
     ans: trim(x.ans),
     meta: trim(x.meta),
+    figure: Array.isArray(x.figure) ? x.figure.map(trim).filter(Boolean) : trim(x.figure),
   }));
   const cn = { YW: '语文', SX: '数学', YY: '英语', WL: '物理', HX: '化学', SW: '生物' }[code] || '';
   let cross = [];
@@ -389,10 +390,10 @@ function teachView(code) {
   const nDemo = units.filter((u) => u.demo && u.demo.q).length;
   return {
     id: 'teach-' + code,
-    title: '讲',
+    title: '目的',
     subject: [code],
-    note: (d.subject || '') + '必修一讲义：' + units.length + ' 节，每节给为什么学、学会的判据、讲解步骤、例题、易错与自测；答案折叠，先做再看。',
-    stats: [['节', units.length], ['例题', nDemo], ['自测', nQuiz]],
+    note: (d.subject || '') + '必修一：' + units.length + ' 节，每节只给一句目的句（这一节为什么要学）。讲义形态已撤除，讲解与例题交给外部名师微课。',
+    stats: [['节', units.length], ['目的句', units.filter((u) => u.why).length]],
     groups,
   };
 }

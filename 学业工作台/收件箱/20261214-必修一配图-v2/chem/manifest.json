@@ -1,0 +1,365 @@
+{
+  "kind": "chem",
+  "generated": "2026-12-14",
+  "items": [
+    {
+      "id": "ch-na",
+      "file": "ch-na.svg",
+      "title": "氯化钠",
+      "subject": "HX",
+      "kind": "structure",
+      "tags": [
+        "离子化合物",
+        "钠盐"
+      ],
+      "shows": "氯化钠：钠离子与氯离子构成的离子晶体",
+      "source": "RDKit MolDraw2DSVG 本地离线生成",
+      "source_url": "https://github.com/rdkit/rdkit",
+      "license": "自生成(无第三方素材)",
+      "attribution": "无",
+      "smiles": "[Na+].[Cl-]",
+      "note": "离子化合物，溶于水导电"
+    },
+    {
+      "id": "ch-baso4",
+      "file": "ch-baso4.svg",
+      "title": "硫酸钡",
+      "subject": "HX",
+      "kind": "structure",
+      "tags": [
+        "硫酸盐",
+        "钡盐"
+      ],
+      "shows": "硫酸钡：钡离子与硫酸根离子",
+      "source": "RDKit MolDraw2DSVG 本地离线生成",
+      "source_url": "https://github.com/rdkit/rdkit",
+      "license": "自生成(无第三方素材)",
+      "attribution": "无",
+      "smiles": "[Ba+2].[O-]S(=O)(=O)[O-]",
+      "note": "白色沉淀，不溶于水和酸"
+    },
+    {
+      "id": "ch-hcl",
+      "file": "ch-hcl.svg",
+      "title": "盐酸",
+      "subject": "HX",
+      "kind": "structure",
+      "tags": [
+        "强酸",
+        "氯化物"
+      ],
+      "shows": "氯化氢（盐酸溶质）：氯原子与氢原子",
+      "source": "RDKit MolDraw2DSVG 本地离线生成",
+      "source_url": "https://github.com/rdkit/rdkit",
+      "license": "自生成(无第三方素材)",
+      "attribution": "无",
+      "smiles": "Cl",
+      "note": "强酸，在水中完全电离"
+    },
+    {
+      "id": "ch-naoh",
+      "file": "ch-naoh.svg",
+      "title": "氢氧化钠",
+      "subject": "HX",
+      "kind": "structure",
+      "tags": [
+        "强碱",
+        "钠盐"
+      ],
+      "shows": "氢氧化钠：钠离子与氢氧根离子",
+      "source": "RDKit MolDraw2DSVG 本地离线生成",
+      "source_url": "https://github.com/rdkit/rdkit",
+      "license": "自生成(无第三方素材)",
+      "attribution": "无",
+      "smiles": "[Na+].[OH-]",
+      "note": "强碱，俗称烧碱、火碱、苛性钠"
+    },
+    {
+      "id": "ch-na2co3",
+      "file": "ch-na2co3.svg",
+      "title": "碳酸钠",
+      "subject": "HX",
+      "kind": "structure",
+      "tags": [
+        "碳酸盐",
+        "钠盐"
+      ],
+      "shows": "碳酸钠：两个钠离子与碳酸根离子",
+      "source": "RDKit MolDraw2DSVG 本地离线生成",
+      "source_url": "https://github.com/rdkit/rdkit",
+      "license": "自生成(无第三方素材)",
+      "attribution": "无",
+      "smiles": "[Na+].[Na+].[O-]C(=O)[O-]",
+      "note": "纯碱、苏打，水溶液呈碱性"
+    },
+    {
+      "id": "ch-nahco3",
+      "file": "ch-nahco3.svg",
+      "title": "碳酸氢钠",
+      "subject": "HX",
+      "kind": "structure",
+      "tags": [
+        "碳酸氢盐",
+        "钠盐"
+      ],
+      "shows": "碳酸氢钠：钠离子与碳酸氢根离子",
+      "source": "RDKit MolDraw2DSVG 本地离线生成",
+      "source_url": "https://github.com/rdkit/rdkit",
+      "license": "自生成(无第三方素材)",
+      "attribution": "无",
+      "smiles": "[Na+].OC(=O)[O-]",
+      "note": "小苏打，受热易分解"
+    },
+    {
+      "id": "ch-na2o2",
+      "file": "ch-na2o2.svg",
+      "title": "过氧化钠",
+      "subject": "HX",
+      "kind": "structure",
+      "tags": [
+        "过氧化物",
+        "钠盐"
+      ],
+      "shows": "过氧化钠：两个钠离子与过氧根离子",
+      "source": "RDKit MolDraw2DSVG 本地离线生成",
+      "source_url": "https://github.com/rdkit/rdkit",
+      "license": "自生成(无第三方素材)",
+      "attribution": "无",
+      "smiles": "[Na+].[O-][O-].[Na+]",
+      "note": "淡黄色固体，与水或二氧化碳反应放出氧气"
+    },
+    {
+      "id": "ch-cl2",
+      "file": "ch-cl2.svg",
+      "title": "氯气",
+      "subject": "HX",
+      "kind": "structure",
+      "tags": [
+        "单质",
+        "卤素"
+      ],
+      "shows": "氯气：两个氯原子以共价键结合",
+      "source": "RDKit MolDraw2DSVG 本地离线生成",
+      "source_url": "https://github.com/rdkit/rdkit",
+      "license": "自生成(无第三方素材)",
+      "attribution": "无",
+      "smiles": "ClCl",
+      "note": "黄绿色气体，强氧化剂"
+    },
+    {
+      "id": "ch-hclo",
+      "file": "ch-hclo.svg",
+      "title": "次氯酸",
+      "subject": "HX",
+      "kind": "structure",
+      "tags": [
+        "含氧酸",
+        "氯的化合物"
+      ],
+      "shows": "次氯酸：氢、氧、氯原子构成",
+      "source": "RDKit MolDraw2DSVG 本地离线生成",
+      "source_url": "https://github.com/rdkit/rdkit",
+      "license": "自生成(无第三方素材)",
+      "attribution": "无",
+      "smiles": "OCl",
+      "note": "弱酸，具有漂白与消毒作用"
+    },
+    {
+      "id": "ch-fecl3",
+      "file": "ch-fecl3.svg",
+      "title": "氯化铁",
+      "subject": "HX",
+      "kind": "structure",
+      "tags": [
+        "铁盐",
+        "氯化物"
+      ],
+      "shows": "氯化铁：三价铁离子与三个氯离子",
+      "source": "RDKit MolDraw2DSVG 本地离线生成",
+      "source_url": "https://github.com/rdkit/rdkit",
+      "license": "自生成(无第三方素材)",
+      "attribution": "无",
+      "smiles": "[Fe+3].[Cl-].[Cl-].[Cl-]",
+      "note": "三价铁盐，溶液呈黄色"
+    },
+    {
+      "id": "ch-feso4",
+      "file": "ch-feso4.svg",
+      "title": "硫酸亚铁",
+      "subject": "HX",
+      "kind": "structure",
+      "tags": [
+        "亚铁盐",
+        "硫酸盐"
+      ],
+      "shows": "硫酸亚铁：亚铁离子与硫酸根离子",
+      "source": "RDKit MolDraw2DSVG 本地离线生成",
+      "source_url": "https://github.com/rdkit/rdkit",
+      "license": "自生成(无第三方素材)",
+      "attribution": "无",
+      "smiles": "[Fe+2].[O-]S(=O)(=O)[O-]",
+      "note": "二价铁盐，溶液呈浅绿色"
+    },
+    {
+      "id": "ch-feoh2",
+      "file": "ch-feoh2.svg",
+      "title": "氢氧化亚铁",
+      "subject": "HX",
+      "kind": "structure",
+      "tags": [
+        "亚铁盐",
+        "碱"
+      ],
+      "shows": "氢氧化亚铁：亚铁离子与两个氢氧根离子",
+      "source": "RDKit MolDraw2DSVG 本地离线生成",
+      "source_url": "https://github.com/rdkit/rdkit",
+      "license": "自生成(无第三方素材)",
+      "attribution": "无",
+      "smiles": "[Fe+2].[OH-].[OH-]",
+      "note": "白色沉淀，易被氧化，先变灰绿再变红褐"
+    },
+    {
+      "id": "ch-feoh3",
+      "file": "ch-feoh3.svg",
+      "title": "氢氧化铁",
+      "subject": "HX",
+      "kind": "structure",
+      "tags": [
+        "铁盐",
+        "碱"
+      ],
+      "shows": "氢氧化铁：三价铁离子与三个氢氧根离子",
+      "source": "RDKit MolDraw2DSVG 本地离线生成",
+      "source_url": "https://github.com/rdkit/rdkit",
+      "license": "自生成(无第三方素材)",
+      "attribution": "无",
+      "smiles": "[Fe+3].[OH-].[OH-].[OH-]",
+      "note": "红褐色沉淀，受热分解为氧化铁"
+    },
+    {
+      "id": "ch-cuso4",
+      "file": "ch-cuso4.svg",
+      "title": "硫酸铜",
+      "subject": "HX",
+      "kind": "structure",
+      "tags": [
+        "铜盐",
+        "硫酸盐"
+      ],
+      "shows": "硫酸铜：铜离子与硫酸根离子",
+      "source": "RDKit MolDraw2DSVG 本地离线生成",
+      "source_url": "https://github.com/rdkit/rdkit",
+      "license": "自生成(无第三方素材)",
+      "attribution": "无",
+      "smiles": "[Cu+2].[O-]S(=O)(=O)[O-]",
+      "note": "白色粉末，遇水变蓝，溶液呈蓝色"
+    },
+    {
+      "id": "ch-h2so4",
+      "file": "ch-h2so4.svg",
+      "title": "硫酸",
+      "subject": "HX",
+      "kind": "structure",
+      "tags": [
+        "强酸",
+        "含氧酸"
+      ],
+      "shows": "硫酸：硫原子与两个羟基、两个双键氧",
+      "source": "RDKit MolDraw2DSVG 本地离线生成",
+      "source_url": "https://github.com/rdkit/rdkit",
+      "license": "自生成(无第三方素材)",
+      "attribution": "无",
+      "smiles": "OS(=O)(=O)O",
+      "note": "强酸，浓硫酸具强吸水性与脱水性"
+    },
+    {
+      "id": "ch-hno3",
+      "file": "ch-hno3.svg",
+      "title": "硝酸",
+      "subject": "HX",
+      "kind": "structure",
+      "tags": [
+        "强酸",
+        "含氧酸"
+      ],
+      "shows": "硝酸：氮原子与羟基、双键氧、氧根离子",
+      "source": "RDKit MolDraw2DSVG 本地离线生成",
+      "source_url": "https://github.com/rdkit/rdkit",
+      "license": "自生成(无第三方素材)",
+      "attribution": "无",
+      "smiles": "O[N+](=O)[O-]",
+      "note": "强酸，见光或受热易分解，具强氧化性"
+    },
+    {
+      "id": "ch-kclo3",
+      "file": "ch-kclo3.svg",
+      "title": "氯酸钾",
+      "subject": "HX",
+      "kind": "structure",
+      "tags": [
+        "钾盐",
+        "氯酸盐"
+      ],
+      "shows": "氯酸钾：钾离子与氯酸根离子",
+      "source": "RDKit MolDraw2DSVG 本地离线生成",
+      "source_url": "https://github.com/rdkit/rdkit",
+      "license": "自生成(无第三方素材)",
+      "attribution": "无",
+      "smiles": "[K+].[O-]Cl(=O)=O",
+      "note": "白色晶体，受热分解放出氧气"
+    },
+    {
+      "id": "ch-h2o2",
+      "file": "ch-h2o2.svg",
+      "title": "过氧化氢",
+      "subject": "HX",
+      "kind": "structure",
+      "tags": [
+        "过氧化物"
+      ],
+      "shows": "过氧化氢：两个氧原子以过氧键相连",
+      "source": "RDKit MolDraw2DSVG 本地离线生成",
+      "source_url": "https://github.com/rdkit/rdkit",
+      "license": "自生成(无第三方素材)",
+      "attribution": "无",
+      "smiles": "OO",
+      "note": "俗称双氧水，分解生成水和氧气"
+    },
+    {
+      "id": "ch-al2o3",
+      "file": "ch-al2o3.svg",
+      "title": "氧化铝",
+      "subject": "HX",
+      "kind": "structure",
+      "tags": [
+        "氧化物",
+        "铝的化合物"
+      ],
+      "shows": "氧化铝：两个铝离子与三个氧离子",
+      "source": "RDKit MolDraw2DSVG 本地离线生成",
+      "source_url": "https://github.com/rdkit/rdkit",
+      "license": "自生成(无第三方素材)",
+      "attribution": "无",
+      "smiles": "[Al+3].[Al+3].[O-2].[O-2].[O-2]",
+      "note": "两性氧化物，熔点高、耐高温"
+    },
+    {
+      "id": "ch-fe2o3",
+      "file": "ch-fe2o3.svg",
+      "title": "氧化铁",
+      "subject": "HX",
+      "kind": "structure",
+      "tags": [
+        "氧化物",
+        "铁的化合物"
+      ],
+      "shows": "氧化铁：两个三价铁离子与三个氧离子",
+      "source": "RDKit MolDraw2DSVG 本地离线生成",
+      "source_url": "https://github.com/rdkit/rdkit",
+      "license": "自生成(无第三方素材)",
+      "attribution": "无",
+      "smiles": "[Fe+3].[Fe+3].[O-2].[O-2].[O-2]",
+      "note": "红棕色粉末，铁锈的主要成分"
+    }
+  ]
+}

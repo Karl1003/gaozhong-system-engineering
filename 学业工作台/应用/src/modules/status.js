@@ -16,6 +16,27 @@
     version: '1.0.0'
   };
 
+  function creditsHtml() {
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const figs = (typeof window !== 'undefined' && window.WB_FIGURES) || {};
+    const list = Object.values(figs);
+    if (!list.length) return '<p class="footnote">还没有并入的配图。</p>';
+    const by = new Map();
+    for (const f of list) {
+      const k = (f.attribution || '未署名') + '｜' + (f.license || '未标许可');
+      by.set(k, (by.get(k) || 0) + 1);
+    }
+    const rows = [...by.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .map(([k, n]) => {
+        const [who, lic] = k.split('｜');
+        return `<div class="mini-row"><span>${esc(who)}</span><b>${esc(lic)} · ${n} 张</b></div>`;
+      })
+      .join('');
+    return `<div class="mini">${rows}</div>
+      <p class="footnote" style="margin:10px 0 0">共 ${list.length} 张：数学为 SymPy + matplotlib 脚本生成，化学结构式由 RDKit 本地离线生成，实验装置主体取 Lucide 线性图标并逐件登记近似件，生物取 Servier Medical Art（CC BY 4.0）。逐张来源 URL、许可与署名要求在 <code>收件箱/20261214-必修一配图-v2/来源与许可.md</code>，与 data/figures.js 的字段一一对应。本页数字由配图清单实时统计，不手填。</p>`;
+  }
+
   function mount(root, ctx) {
     root.dataset.wbModule = manifest.id;
     root.dataset.wbSlot = manifest.styleSlot;
@@ -66,6 +87,9 @@
       <div class="card"><div class="section-title"><h2>内容入口</h2><p>已完成</p></div><p class="footnote">24 SVG + 5 个练习入口本地化；解行相应备份保留（20261206-subtabs）。</p></div>
       <div class="card"><div class="section-title"><h2>表索引</h2><p>完成，内容债已分级</p></div><p class="footnote">${COUNT.buildTables} 表标题/ID/decisionKey 已完成；64 项计数已归一；内容债已按字段拆到板块。</p></div>
       <div class="card"><div class="section-title"><h2>预检 / DOM</h2><p>已通过，已切换</p></div><p class="footnote">${COUNT.boards} 个板块可切换新版/原版；源仓 ${COUNT.cards}。解行相应为总台 + 六科；本科视图由六科归口，每科保留知识板块与课本目录两套分类；${COUNT.boards} 板块保留；逻辑与思维归知识，只在解行相应；巧传成范 ${COUNT.tools} 工具并支持悬浮窗。</p></div>
+    </div>
+    <div class="card"><div class="section-title"><h2>素材与致谢</h2><p>按许可逐条署名，图与来源一一对得上</p></div>
+      ${creditsHtml()}
     </div>
     <div class="card"><div class="section-title"><h2>下一步</h2><p>不跳步</p></div><p class="footnote">当前版本把工具箱源、知识库源、建设区源收回学业工作台；后续新产物先投「收件箱」，由三位一体统一接入。线上部署只在用户明确要求时出包，不自动部署；手机版只在用户明确要求时更新。下一步：内容债 122 条等源题/教材或裁决。</p></div>
   </section>`;

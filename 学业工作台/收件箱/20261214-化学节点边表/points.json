@@ -1,0 +1,8393 @@
+{
+  "schema": "workbench/node-edge/v1",
+  "subject": "化学",
+  "points": [
+    {
+      "id": "P-001",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第三章 铁 金属材料/第一节 铁及其化合物",
+      "name": "氢气",
+      "def": "单质·非金属单质；最轻的气体，可燃，点燃前必须验纯",
+      "attrs": {
+        "formula": "H₂",
+        "category": "单质",
+        "subtype": "非金属单质",
+        "sol": "—",
+        "pit": "最轻的气体，可燃，点燃前必须验纯",
+        "parents": [
+          "H"
+        ],
+        "origin": "species",
+        "containerEvidence": "labs"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Zn",
+            "edgeId": "E-002"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-002"
+          },
+          {
+            "formula": "Li",
+            "edgeId": "E-005"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-005"
+          },
+          {
+            "formula": "Na",
+            "edgeId": "E-030"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-030"
+          },
+          {
+            "formula": "Mg",
+            "edgeId": "E-036"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-036"
+          },
+          {
+            "formula": "Al",
+            "edgeId": "E-041"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-041"
+          },
+          {
+            "formula": "Al",
+            "edgeId": "E-042"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-042"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-042"
+          },
+          {
+            "formula": "K",
+            "edgeId": "E-070"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-070"
+          },
+          {
+            "formula": "Fe",
+            "edgeId": "E-091"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-091"
+          }
+        ],
+        "down": [
+          {
+            "formula": "H₂O",
+            "edgeId": "E-001"
+          },
+          {
+            "formula": "NH₃",
+            "edgeId": "E-017"
+          },
+          {
+            "formula": "HF",
+            "edgeId": "E-027"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-065"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-002",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第一章 物质及其变化/第一节 物质的分类及转化",
+      "name": "水",
+      "def": "氧化物·其他氧化物；水是中性氧化物，既不是酸性氧化物也不是碱性氧化物",
+      "attrs": {
+        "formula": "H₂O",
+        "category": "氧化物",
+        "subtype": "其他氧化物",
+        "sol": "—",
+        "pit": "水是中性氧化物，既不是酸性氧化物也不是碱性氧化物",
+        "parents": [
+          "H",
+          "O"
+        ],
+        "origin": "species",
+        "containerEvidence": "labs"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "H₂",
+            "edgeId": "E-001"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-001"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-003"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-003"
+          },
+          {
+            "formula": "H₂O₂",
+            "edgeId": "E-004"
+          },
+          {
+            "formula": "Li₂CO₃",
+            "edgeId": "E-007"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-007"
+          },
+          {
+            "formula": "BeO",
+            "edgeId": "E-008"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-008"
+          },
+          {
+            "formula": "B₂O₃",
+            "edgeId": "E-010"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-010"
+          },
+          {
+            "formula": "H₃BO₃",
+            "edgeId": "E-011"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-011"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-013"
+          },
+          {
+            "formula": "Ca(OH)₂",
+            "edgeId": "E-013"
+          },
+          {
+            "formula": "CaCO₃",
+            "edgeId": "E-014"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-014"
+          },
+          {
+            "formula": "NaHCO₃",
+            "edgeId": "E-015"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-015"
+          },
+          {
+            "formula": "NH₄Cl",
+            "edgeId": "E-019"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-019"
+          },
+          {
+            "formula": "HNO₃",
+            "edgeId": "E-020"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-020"
+          },
+          {
+            "formula": "CuO",
+            "edgeId": "E-021"
+          },
+          {
+            "formula": "HNO₃",
+            "edgeId": "E-021"
+          },
+          {
+            "formula": "NaHCO₃",
+            "edgeId": "E-031"
+          },
+          {
+            "formula": "Na₂CO₃",
+            "edgeId": "E-032"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-032"
+          },
+          {
+            "formula": "NaHCO₃",
+            "edgeId": "E-033"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-033"
+          },
+          {
+            "formula": "MgO",
+            "edgeId": "E-037"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-037"
+          },
+          {
+            "formula": "Mg(OH)₂",
+            "edgeId": "E-039"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-039"
+          },
+          {
+            "formula": "Al₂O₃",
+            "edgeId": "E-043"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-043"
+          },
+          {
+            "formula": "Al₂O₃",
+            "edgeId": "E-044"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-044"
+          },
+          {
+            "formula": "Al(OH)₃",
+            "edgeId": "E-045"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-045"
+          },
+          {
+            "formula": "Al(OH)₃",
+            "edgeId": "E-046"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-046"
+          },
+          {
+            "formula": "SiO₂",
+            "edgeId": "E-049"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-049"
+          },
+          {
+            "formula": "SiO₂",
+            "edgeId": "E-051"
+          },
+          {
+            "formula": "HF",
+            "edgeId": "E-051"
+          },
+          {
+            "formula": "P₂O₅",
+            "edgeId": "E-055"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-055"
+          },
+          {
+            "formula": "H₃PO₄",
+            "edgeId": "E-056"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-056"
+          },
+          {
+            "formula": "SO₂",
+            "edgeId": "E-060"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-060"
+          },
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-061"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-061"
+          },
+          {
+            "formula": "H₂S",
+            "edgeId": "E-063"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-063"
+          },
+          {
+            "formula": "Cl₂",
+            "edgeId": "E-067"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-067"
+          },
+          {
+            "formula": "KOH",
+            "edgeId": "E-072"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-072"
+          },
+          {
+            "formula": "K₂CO₃",
+            "edgeId": "E-073"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-073"
+          },
+          {
+            "formula": "Ca(OH)₂",
+            "edgeId": "E-077"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-077"
+          },
+          {
+            "formula": "Ca(HCO₃)₂",
+            "edgeId": "E-080"
+          },
+          {
+            "formula": "Ca(OH)₂",
+            "edgeId": "E-081"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-081"
+          },
+          {
+            "formula": "Cr₂O₃",
+            "edgeId": "E-082"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-082"
+          },
+          {
+            "formula": "K₂Cr₂O₇",
+            "edgeId": "E-084"
+          },
+          {
+            "formula": "FeSO₄",
+            "edgeId": "E-084"
+          },
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-084"
+          },
+          {
+            "formula": "MnO₂",
+            "edgeId": "E-085"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-085"
+          },
+          {
+            "formula": "KMnO₄",
+            "edgeId": "E-088"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-088"
+          },
+          {
+            "formula": "KMnO₄",
+            "edgeId": "E-089"
+          },
+          {
+            "formula": "FeSO₄",
+            "edgeId": "E-089"
+          },
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-089"
+          },
+          {
+            "formula": "Fe₂O₃",
+            "edgeId": "E-096"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-096"
+          },
+          {
+            "formula": "CoO",
+            "edgeId": "E-098"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-098"
+          },
+          {
+            "formula": "NiO",
+            "edgeId": "E-100"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-100"
+          },
+          {
+            "formula": "CuO",
+            "edgeId": "E-104"
+          },
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-104"
+          },
+          {
+            "formula": "Cu(OH)₂",
+            "edgeId": "E-106"
+          },
+          {
+            "formula": "Cu",
+            "edgeId": "E-108"
+          },
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-108"
+          },
+          {
+            "formula": "ZnO",
+            "edgeId": "E-110"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-110"
+          },
+          {
+            "formula": "HBr",
+            "edgeId": "E-114"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-114"
+          },
+          {
+            "formula": "HI",
+            "edgeId": "E-121"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-121"
+          },
+          {
+            "formula": "Ba(OH)₂",
+            "edgeId": "E-124"
+          },
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-124"
+          },
+          {
+            "formula": "Ba(OH)₂",
+            "edgeId": "E-127"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-127"
+          },
+          {
+            "formula": "HgO",
+            "edgeId": "E-130"
+          },
+          {
+            "formula": "HNO₃",
+            "edgeId": "E-130"
+          },
+          {
+            "formula": "PbO",
+            "edgeId": "E-133"
+          },
+          {
+            "formula": "HNO₃",
+            "edgeId": "E-133"
+          },
+          {
+            "formula": "PbO₂",
+            "edgeId": "E-135"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-135"
+          }
+        ],
+        "down": [
+          {
+            "formula": "LiOH",
+            "edgeId": "E-005"
+          },
+          {
+            "formula": "H₂",
+            "edgeId": "E-005"
+          },
+          {
+            "formula": "LiOH",
+            "edgeId": "E-006"
+          },
+          {
+            "formula": "H₂CO₃",
+            "edgeId": "E-016"
+          },
+          {
+            "formula": "HNO₃",
+            "edgeId": "E-022"
+          },
+          {
+            "formula": "NO",
+            "edgeId": "E-022"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-024"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-024"
+          },
+          {
+            "formula": "Fe(OH)₃",
+            "edgeId": "E-026"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-030"
+          },
+          {
+            "formula": "H₂",
+            "edgeId": "E-030"
+          },
+          {
+            "formula": "NaAlO₂",
+            "edgeId": "E-042"
+          },
+          {
+            "formula": "H₂",
+            "edgeId": "E-042"
+          },
+          {
+            "formula": "H₃PO₄",
+            "edgeId": "E-054"
+          },
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-059"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-066"
+          },
+          {
+            "formula": "HClO",
+            "edgeId": "E-066"
+          },
+          {
+            "formula": "KOH",
+            "edgeId": "E-070"
+          },
+          {
+            "formula": "H₂",
+            "edgeId": "E-070"
+          },
+          {
+            "formula": "KOH",
+            "edgeId": "E-071"
+          },
+          {
+            "formula": "Ca(OH)₂",
+            "edgeId": "E-076"
+          },
+          {
+            "formula": "Ba(OH)₂",
+            "edgeId": "E-123"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-003",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "过氧化氢",
+      "def": "氧化物·过氧化物；氧为 -1 价，既有氧化性又有还原性",
+      "attrs": {
+        "formula": "H₂O₂",
+        "category": "氧化物",
+        "subtype": "过氧化物",
+        "sol": "—",
+        "pit": "氧为 -1 价，既有氧化性又有还原性",
+        "parents": [
+          "H",
+          "O"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "H₂O",
+            "edgeId": "E-004"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-004"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-004",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第二章 海水中的重要元素——钠和氯/第二节 氯及其化合物",
+      "name": "氯化氢",
+      "def": "酸·无氧酸（强酸）；氯化氢是纯净物、气体；盐酸是它的水溶液，是混合物",
+      "attrs": {
+        "formula": "HCl",
+        "category": "酸",
+        "subtype": "无氧酸（强酸）",
+        "sol": "易溶",
+        "pit": "氯化氢是纯净物、气体；盐酸是它的水溶液，是混合物",
+        "parents": [
+          "H",
+          "Cl"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-062"
+          },
+          {
+            "formula": "BaCl₂",
+            "edgeId": "E-062"
+          },
+          {
+            "formula": "Cl₂",
+            "edgeId": "E-065"
+          },
+          {
+            "formula": "H₂",
+            "edgeId": "E-065"
+          },
+          {
+            "formula": "Cl₂",
+            "edgeId": "E-066"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-066"
+          },
+          {
+            "formula": "HClO",
+            "edgeId": "E-069"
+          }
+        ],
+        "down": [
+          {
+            "formula": "ZnCl₂",
+            "edgeId": "E-002"
+          },
+          {
+            "formula": "H₂",
+            "edgeId": "E-002"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-003"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-003"
+          },
+          {
+            "formula": "LiCl",
+            "edgeId": "E-007"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-007"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-007"
+          },
+          {
+            "formula": "BeCl₂",
+            "edgeId": "E-008"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-008"
+          },
+          {
+            "formula": "CaCl₂",
+            "edgeId": "E-014"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-014"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-014"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-015"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-015"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-015"
+          },
+          {
+            "formula": "NH₄Cl",
+            "edgeId": "E-018"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-032"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-032"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-032"
+          },
+          {
+            "formula": "MgCl₂",
+            "edgeId": "E-036"
+          },
+          {
+            "formula": "H₂",
+            "edgeId": "E-036"
+          },
+          {
+            "formula": "MgCl₂",
+            "edgeId": "E-037"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-037"
+          },
+          {
+            "formula": "MgCl₂",
+            "edgeId": "E-039"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-039"
+          },
+          {
+            "formula": "AlCl₃",
+            "edgeId": "E-041"
+          },
+          {
+            "formula": "H₂",
+            "edgeId": "E-041"
+          },
+          {
+            "formula": "AlCl₃",
+            "edgeId": "E-043"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-043"
+          },
+          {
+            "formula": "AlCl₃",
+            "edgeId": "E-045"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-045"
+          },
+          {
+            "formula": "H₂SiO₃",
+            "edgeId": "E-050"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-050"
+          },
+          {
+            "formula": "KCl",
+            "edgeId": "E-072"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-072"
+          },
+          {
+            "formula": "KCl",
+            "edgeId": "E-073"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-073"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-073"
+          },
+          {
+            "formula": "CaCl₂",
+            "edgeId": "E-077"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-077"
+          },
+          {
+            "formula": "CrCl₃",
+            "edgeId": "E-082"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-082"
+          },
+          {
+            "formula": "MnCl₂",
+            "edgeId": "E-085"
+          },
+          {
+            "formula": "Cl₂",
+            "edgeId": "E-085"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-085"
+          },
+          {
+            "formula": "KCl",
+            "edgeId": "E-088"
+          },
+          {
+            "formula": "MnCl₂",
+            "edgeId": "E-088"
+          },
+          {
+            "formula": "Cl₂",
+            "edgeId": "E-088"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-088"
+          },
+          {
+            "formula": "FeCl₂",
+            "edgeId": "E-091"
+          },
+          {
+            "formula": "H₂",
+            "edgeId": "E-091"
+          },
+          {
+            "formula": "FeCl₃",
+            "edgeId": "E-096"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-096"
+          },
+          {
+            "formula": "CoCl₂",
+            "edgeId": "E-098"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-098"
+          },
+          {
+            "formula": "NiCl₂",
+            "edgeId": "E-100"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-100"
+          },
+          {
+            "formula": "ZnCl₂",
+            "edgeId": "E-110"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-110"
+          },
+          {
+            "formula": "PbCl2",
+            "edgeId": "E-135"
+          },
+          {
+            "formula": "Cl₂",
+            "edgeId": "E-135"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-135"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-005",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氨",
+      "def": "其他·氢化物；氨不是酸也不是碱，溶于水生成一水合氨才显碱性",
+      "attrs": {
+        "formula": "NH₃",
+        "category": "其他",
+        "subtype": "氢化物",
+        "sol": "易溶",
+        "pit": "氨不是酸也不是碱，溶于水生成一水合氨才显碱性",
+        "parents": [
+          "H",
+          "N"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "N₂",
+            "edgeId": "E-017"
+          },
+          {
+            "formula": "H₂",
+            "edgeId": "E-017"
+          },
+          {
+            "formula": "NH₄Cl",
+            "edgeId": "E-019"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-019"
+          }
+        ],
+        "down": [
+          {
+            "formula": "NH₄Cl",
+            "edgeId": "E-018"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-006",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "甲烷",
+      "def": "其他·有机物；最简单的有机物，正四面体结构",
+      "attrs": {
+        "formula": "CH₄",
+        "category": "其他",
+        "subtype": "有机物",
+        "sol": "难溶",
+        "pit": "最简单的有机物，正四面体结构",
+        "parents": [
+          "H",
+          "C"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": []
+      }
+    },
+    {
+      "id": "P-007",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氦气",
+      "def": "单质·稀有气体单质；最外层已达稳定结构，既不给电子也不得电子",
+      "attrs": {
+        "formula": "He",
+        "category": "单质",
+        "subtype": "稀有气体单质",
+        "sol": "—",
+        "pit": "最外层已达稳定结构，既不给电子也不得电子",
+        "parents": [
+          "He"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": []
+      }
+    },
+    {
+      "id": "P-008",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "锂",
+      "def": "单质·金属单质；密度最小的金属，可浮在煤油上，须存于石蜡中",
+      "attrs": {
+        "formula": "Li",
+        "category": "单质",
+        "subtype": "金属单质",
+        "sol": "—",
+        "pit": "密度最小的金属，可浮在煤油上，须存于石蜡中",
+        "parents": [
+          "Li"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "LiOH",
+            "edgeId": "E-005"
+          },
+          {
+            "formula": "H₂",
+            "edgeId": "E-005"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-009",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氧化锂",
+      "def": "氧化物·碱性氧化物",
+      "attrs": {
+        "formula": "Li₂O",
+        "category": "氧化物",
+        "subtype": "碱性氧化物",
+        "sol": "—",
+        "pit": "",
+        "parents": [
+          "Li"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "LiOH",
+            "edgeId": "E-006"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-010",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氢氧化锂",
+      "def": "碱·强碱；碱金属氢氧化物中溶解度最小，但仍属可溶强碱",
+      "attrs": {
+        "formula": "LiOH",
+        "category": "碱",
+        "subtype": "强碱",
+        "sol": "易溶",
+        "pit": "碱金属氢氧化物中溶解度最小，但仍属可溶强碱",
+        "parents": [
+          "Li"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Li",
+            "edgeId": "E-005"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-005"
+          },
+          {
+            "formula": "Li₂O",
+            "edgeId": "E-006"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-006"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-011",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "碳酸锂",
+      "def": "盐·正盐；碱金属碳酸盐中少见的难溶者，离子方程式中写分子式",
+      "attrs": {
+        "formula": "Li₂CO₃",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "微溶",
+        "pit": "碱金属碳酸盐中少见的难溶者，离子方程式中写分子式",
+        "parents": [
+          "Li"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "LiCl",
+            "edgeId": "E-007"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-007"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-007"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-012",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "铍",
+      "def": "单质·金属单质；铍及其化合物有毒，只作周期表递变比较",
+      "attrs": {
+        "formula": "Be",
+        "category": "单质",
+        "subtype": "金属单质",
+        "sol": "—",
+        "pit": "铍及其化合物有毒，只作周期表递变比较",
+        "parents": [
+          "Be"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": []
+      }
+    },
+    {
+      "id": "P-013",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氧化铍",
+      "def": "氧化物·两性氧化物；既能与酸反应又能与强碱反应",
+      "attrs": {
+        "formula": "BeO",
+        "category": "氧化物",
+        "subtype": "两性氧化物",
+        "sol": "—",
+        "pit": "既能与酸反应又能与强碱反应",
+        "parents": [
+          "Be"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "BeCl₂",
+            "edgeId": "E-008"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-008"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-014",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氯化铍",
+      "def": "盐·正盐",
+      "attrs": {
+        "formula": "BeCl₂",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "",
+        "parents": [
+          "Be"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "BeO",
+            "edgeId": "E-008"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-008"
+          }
+        ],
+        "down": [
+          {
+            "formula": "Be(OH)₂",
+            "edgeId": "E-009"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-009"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-015",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氢氧化铍",
+      "def": "碱·两性氢氧化物；溶于过量强碱，题目问“过量”时不能只写沉淀",
+      "attrs": {
+        "formula": "Be(OH)₂",
+        "category": "碱",
+        "subtype": "两性氢氧化物",
+        "sol": "难溶",
+        "pit": "溶于过量强碱，题目问“过量”时不能只写沉淀",
+        "parents": [
+          "Be"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "BeCl₂",
+            "edgeId": "E-009"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-009"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-016",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第一章 物质及其变化/第二节 离子反应",
+      "name": "硼",
+      "def": "单质·非金属单质；硬度仅次于金刚石的一种单质形态，常作半导体掺杂",
+      "attrs": {
+        "formula": "B",
+        "category": "单质",
+        "subtype": "非金属单质",
+        "sol": "—",
+        "pit": "硬度仅次于金刚石的一种单质形态，常作半导体掺杂",
+        "parents": [
+          "B"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [],
+        "down": []
+      }
+    },
+    {
+      "id": "P-017",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "三氧化二硼",
+      "def": "氧化物·酸性氧化物",
+      "attrs": {
+        "formula": "B₂O₃",
+        "category": "氧化物",
+        "subtype": "酸性氧化物",
+        "sol": "—",
+        "pit": "",
+        "parents": [
+          "B"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "NaBO₂",
+            "edgeId": "E-010"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-010"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-018",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "硼酸",
+      "def": "酸·弱酸（一元酸）；分子式写三个氢，却只电离出一个 H⁺，是一元酸",
+      "attrs": {
+        "formula": "H₃BO₃",
+        "category": "酸",
+        "subtype": "弱酸（一元酸）",
+        "sol": "可溶",
+        "pit": "分子式写三个氢，却只电离出一个 H⁺，是一元酸",
+        "parents": [
+          "B"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "NaBO₂",
+            "edgeId": "E-011"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-011"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-019",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "偏硼酸钠",
+      "def": "盐·正盐",
+      "attrs": {
+        "formula": "NaBO₂",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "",
+        "parents": [
+          "B"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "B₂O₃",
+            "edgeId": "E-010"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-010"
+          },
+          {
+            "formula": "H₃BO₃",
+            "edgeId": "E-011"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-011"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-020",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第一章 物质及其变化/第一节 物质的分类及转化",
+      "name": "碳（金刚石、石墨）",
+      "def": "单质·非金属单质；金刚石与石墨是碳的同素异形体，物理性质差异极大",
+      "attrs": {
+        "formula": "C",
+        "category": "单质",
+        "subtype": "非金属单质",
+        "sol": "—",
+        "pit": "金刚石与石墨是碳的同素异形体，物理性质差异极大",
+        "parents": [
+          "C"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "CO₂",
+            "edgeId": "E-012"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-021",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第二章 海水中的重要元素——钠和氯/第一节 钠及其化合物",
+      "name": "一氧化碳",
+      "def": "氧化物·不成盐氧化物；有毒，能与血红蛋白结合；不属于酸性氧化物",
+      "attrs": {
+        "formula": "CO",
+        "category": "氧化物",
+        "subtype": "不成盐氧化物",
+        "sol": "—",
+        "pit": "有毒，能与血红蛋白结合；不属于酸性氧化物",
+        "parents": [
+          "C"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [],
+        "down": []
+      }
+    },
+    {
+      "id": "P-022",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "二氧化碳",
+      "def": "氧化物·酸性氧化物；自身是分子，离子方程式中写 CO₂ 不拆",
+      "attrs": {
+        "formula": "CO₂",
+        "category": "氧化物",
+        "subtype": "酸性氧化物",
+        "sol": "—",
+        "pit": "自身是分子，离子方程式中写 CO₂ 不拆",
+        "parents": [
+          "C"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Li₂CO₃",
+            "edgeId": "E-007"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-007"
+          },
+          {
+            "formula": "C",
+            "edgeId": "E-012"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-012"
+          },
+          {
+            "formula": "CaCO₃",
+            "edgeId": "E-014"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-014"
+          },
+          {
+            "formula": "NaHCO₃",
+            "edgeId": "E-015"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-015"
+          },
+          {
+            "formula": "NaHCO₃",
+            "edgeId": "E-031"
+          },
+          {
+            "formula": "Na₂CO₃",
+            "edgeId": "E-032"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-032"
+          },
+          {
+            "formula": "SiO₂",
+            "edgeId": "E-052"
+          },
+          {
+            "formula": "CaCO₃",
+            "edgeId": "E-052"
+          },
+          {
+            "formula": "K₂CO₃",
+            "edgeId": "E-073"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-073"
+          },
+          {
+            "formula": "CaCO₃",
+            "edgeId": "E-078"
+          },
+          {
+            "formula": "Ca(HCO₃)₂",
+            "edgeId": "E-080"
+          }
+        ],
+        "down": [
+          {
+            "formula": "CaCO₃",
+            "edgeId": "E-013"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-013"
+          },
+          {
+            "formula": "H₂CO₃",
+            "edgeId": "E-016"
+          },
+          {
+            "formula": "Na₂CO₃",
+            "edgeId": "E-025"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-025"
+          },
+          {
+            "formula": "CaCO₃",
+            "edgeId": "E-081"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-081"
+          },
+          {
+            "formula": "BaCO3",
+            "edgeId": "E-127"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-127"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-023",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "碳酸",
+      "def": "酸·弱酸；只存在于水溶液中，不能分离出纯净物",
+      "attrs": {
+        "formula": "H₂CO₃",
+        "category": "酸",
+        "subtype": "弱酸",
+        "sol": "—",
+        "pit": "只存在于水溶液中，不能分离出纯净物",
+        "parents": [
+          "C"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "CO₂",
+            "edgeId": "E-016"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-016"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-024",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "碳酸钙",
+      "def": "盐·正盐；难溶盐写分子式；石灰石、大理石的主要成分",
+      "attrs": {
+        "formula": "CaCO₃",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "难溶",
+        "pit": "难溶盐写分子式；石灰石、大理石的主要成分",
+        "parents": [
+          "C",
+          "Ca"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "CO₂",
+            "edgeId": "E-013"
+          },
+          {
+            "formula": "Ca(OH)₂",
+            "edgeId": "E-013"
+          },
+          {
+            "formula": "Na₂CO₃",
+            "edgeId": "E-034"
+          },
+          {
+            "formula": "Ca(OH)₂",
+            "edgeId": "E-034"
+          },
+          {
+            "formula": "CaCl₂",
+            "edgeId": "E-079"
+          },
+          {
+            "formula": "Na₂CO₃",
+            "edgeId": "E-079"
+          },
+          {
+            "formula": "Ca(HCO₃)₂",
+            "edgeId": "E-080"
+          },
+          {
+            "formula": "Ca(OH)₂",
+            "edgeId": "E-081"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-081"
+          }
+        ],
+        "down": [
+          {
+            "formula": "CaCl₂",
+            "edgeId": "E-014"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-014"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-014"
+          },
+          {
+            "formula": "CaSiO3",
+            "edgeId": "E-052"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-052"
+          },
+          {
+            "formula": "CaO",
+            "edgeId": "E-078"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-078"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-025",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第二章 海水中的重要元素——钠和氯/第一节 钠及其化合物",
+      "name": "碳酸氢钠",
+      "def": "盐·酸式盐；可溶，拆成 Na⁺ 与 HCO₃⁻；HCO₃⁻ 不能再拆",
+      "attrs": {
+        "formula": "NaHCO₃",
+        "category": "盐",
+        "subtype": "酸式盐",
+        "sol": "易溶",
+        "pit": "可溶，拆成 Na⁺ 与 HCO₃⁻；HCO₃⁻ 不能再拆",
+        "parents": [
+          "C",
+          "Na"
+        ],
+        "origin": "species",
+        "containerEvidence": "labs"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "NaCl",
+            "edgeId": "E-015"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-015"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-015"
+          },
+          {
+            "formula": "Na₂CO₃",
+            "edgeId": "E-031"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-031"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-031"
+          },
+          {
+            "formula": "Na₂CO₃",
+            "edgeId": "E-033"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-033"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-026",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氮气",
+      "def": "单质·非金属单质；氮氮三键很稳定，常温下几乎不参与反应",
+      "attrs": {
+        "formula": "N₂",
+        "category": "单质",
+        "subtype": "非金属单质",
+        "sol": "—",
+        "pit": "氮氮三键很稳定，常温下几乎不参与反应",
+        "parents": [
+          "N"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "NH₃",
+            "edgeId": "E-017"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-027",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "一氧化氮",
+      "def": "氧化物·不成盐氧化物；无色气体，遇空气立即变红棕色",
+      "attrs": {
+        "formula": "NO",
+        "category": "氧化物",
+        "subtype": "不成盐氧化物",
+        "sol": "—",
+        "pit": "无色气体，遇空气立即变红棕色",
+        "parents": [
+          "N"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "NO₂",
+            "edgeId": "E-022"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-022"
+          }
+        ],
+        "down": [
+          {
+            "formula": "NO₂",
+            "edgeId": "E-023"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-028",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "二氧化氮",
+      "def": "氧化物·其他氧化物；与水反应同时生成硝酸和一氧化氮，不是典型酸性氧化物",
+      "attrs": {
+        "formula": "NO₂",
+        "category": "氧化物",
+        "subtype": "其他氧化物",
+        "sol": "—",
+        "pit": "与水反应同时生成硝酸和一氧化氮，不是典型酸性氧化物",
+        "parents": [
+          "N"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "NO",
+            "edgeId": "E-023"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-023"
+          },
+          {
+            "formula": "AgNO₃",
+            "edgeId": "E-119"
+          }
+        ],
+        "down": [
+          {
+            "formula": "HNO₃",
+            "edgeId": "E-022"
+          },
+          {
+            "formula": "NO",
+            "edgeId": "E-022"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-029",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "硝酸",
+      "def": "酸·强酸（含氧酸）；见光易分解，须存于棕色瓶；有强氧化性",
+      "attrs": {
+        "formula": "HNO₃",
+        "category": "酸",
+        "subtype": "强酸（含氧酸）",
+        "sol": "易溶",
+        "pit": "见光易分解，须存于棕色瓶；有强氧化性",
+        "parents": [
+          "N"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "NO₂",
+            "edgeId": "E-022"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-022"
+          },
+          {
+            "formula": "Hg(NO₃)₂",
+            "edgeId": "E-129"
+          },
+          {
+            "formula": "H₂S",
+            "edgeId": "E-129"
+          }
+        ],
+        "down": [
+          {
+            "formula": "NaNO3",
+            "edgeId": "E-020"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-020"
+          },
+          {
+            "formula": "Cu(NO3)2",
+            "edgeId": "E-021"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-021"
+          },
+          {
+            "formula": "Hg(NO₃)₂",
+            "edgeId": "E-130"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-130"
+          },
+          {
+            "formula": "Pb(NO₃)₂",
+            "edgeId": "E-133"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-133"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-030",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氯化铵",
+      "def": "盐·正盐；铵盐，与碱共热放出氨气",
+      "attrs": {
+        "formula": "NH₄Cl",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "铵盐，与碱共热放出氨气",
+        "parents": [
+          "N"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "NH₃",
+            "edgeId": "E-018"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-018"
+          },
+          {
+            "formula": "AlCl₃",
+            "edgeId": "E-047"
+          },
+          {
+            "formula": "NH3·H2O",
+            "edgeId": "E-047"
+          }
+        ],
+        "down": [
+          {
+            "formula": "NaCl",
+            "edgeId": "E-019"
+          },
+          {
+            "formula": "NH₃",
+            "edgeId": "E-019"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-019"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-031",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第二章 海水中的重要元素——钠和氯/第一节 钠及其化合物",
+      "name": "氧气",
+      "def": "单质·非金属单质；支持燃烧，但本身不能燃烧",
+      "attrs": {
+        "formula": "O₂",
+        "category": "单质",
+        "subtype": "非金属单质",
+        "sol": "—",
+        "pit": "支持燃烧，但本身不能燃烧",
+        "parents": [
+          "O"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "H₂O₂",
+            "edgeId": "E-004"
+          },
+          {
+            "formula": "Na₂O₂",
+            "edgeId": "E-024"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-024"
+          },
+          {
+            "formula": "Na₂O₂",
+            "edgeId": "E-025"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-025"
+          },
+          {
+            "formula": "HClO",
+            "edgeId": "E-069"
+          },
+          {
+            "formula": "KClO₃",
+            "edgeId": "E-074"
+          },
+          {
+            "formula": "KMnO₄",
+            "edgeId": "E-087"
+          },
+          {
+            "formula": "AgNO₃",
+            "edgeId": "E-119"
+          }
+        ],
+        "down": [
+          {
+            "formula": "H₂O",
+            "edgeId": "E-001"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-012"
+          },
+          {
+            "formula": "NO₂",
+            "edgeId": "E-023"
+          },
+          {
+            "formula": "Fe(OH)₃",
+            "edgeId": "E-026"
+          },
+          {
+            "formula": "Na₂O",
+            "edgeId": "E-029"
+          },
+          {
+            "formula": "MgO",
+            "edgeId": "E-035"
+          },
+          {
+            "formula": "Al₂O₃",
+            "edgeId": "E-040"
+          },
+          {
+            "formula": "SiO₂",
+            "edgeId": "E-048"
+          },
+          {
+            "formula": "P₂O₅",
+            "edgeId": "E-053"
+          },
+          {
+            "formula": "SO₂",
+            "edgeId": "E-057"
+          },
+          {
+            "formula": "SO₃",
+            "edgeId": "E-058"
+          },
+          {
+            "formula": "CaO",
+            "edgeId": "E-075"
+          },
+          {
+            "formula": "Fe₃O₄",
+            "edgeId": "E-090"
+          },
+          {
+            "formula": "CuO",
+            "edgeId": "E-103"
+          },
+          {
+            "formula": "ZnO",
+            "edgeId": "E-109"
+          },
+          {
+            "formula": "BaO",
+            "edgeId": "E-122"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-032",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第二章 海水中的重要元素——钠和氯/第一节 钠及其化合物",
+      "name": "臭氧",
+      "def": "单质·非金属单质；与氧气是同素异形体，不是氧化物",
+      "attrs": {
+        "formula": "O₃",
+        "category": "单质",
+        "subtype": "非金属单质",
+        "sol": "—",
+        "pit": "与氧气是同素异形体，不是氧化物",
+        "parents": [
+          "O"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [],
+        "down": []
+      }
+    },
+    {
+      "id": "P-033",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第三章 铁 金属材料/第一节 铁及其化合物",
+      "name": "四氧化三铁",
+      "def": "氧化物·其他氧化物；复杂氧化物，铁显 +2 与 +3 两种价态",
+      "attrs": {
+        "formula": "Fe₃O₄",
+        "category": "氧化物",
+        "subtype": "其他氧化物",
+        "sol": "—",
+        "pit": "复杂氧化物，铁显 +2 与 +3 两种价态",
+        "parents": [
+          "O",
+          "Fe"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Fe",
+            "edgeId": "E-090"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-090"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-034",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氟气",
+      "def": "单质·非金属单质；氧化性最强的非金属单质，与水剧烈反应",
+      "attrs": {
+        "formula": "F₂",
+        "category": "单质",
+        "subtype": "非金属单质",
+        "sol": "—",
+        "pit": "氧化性最强的非金属单质，与水剧烈反应",
+        "parents": [
+          "F"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "HF",
+            "edgeId": "E-027"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-035",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氟化氢",
+      "def": "酸·无氧酸（弱酸）；唯一能腐蚀玻璃的酸，须存于塑料瓶",
+      "attrs": {
+        "formula": "HF",
+        "category": "酸",
+        "subtype": "无氧酸（弱酸）",
+        "sol": "易溶",
+        "pit": "唯一能腐蚀玻璃的酸，须存于塑料瓶",
+        "parents": [
+          "F"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "F₂",
+            "edgeId": "E-027"
+          },
+          {
+            "formula": "H₂",
+            "edgeId": "E-027"
+          },
+          {
+            "formula": "CaF₂",
+            "edgeId": "E-028"
+          },
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-028"
+          }
+        ],
+        "down": [
+          {
+            "formula": "SiF4",
+            "edgeId": "E-051"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-051"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-036",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氟化钠",
+      "def": "盐·正盐",
+      "attrs": {
+        "formula": "NaF",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "",
+        "parents": [
+          "F"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": []
+      }
+    },
+    {
+      "id": "P-037",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氟化钙",
+      "def": "盐·正盐；萤石主要成分，是制氟化氢的原料",
+      "attrs": {
+        "formula": "CaF₂",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "难溶",
+        "pit": "萤石主要成分，是制氟化氢的原料",
+        "parents": [
+          "F"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "CaSO₄",
+            "edgeId": "E-028"
+          },
+          {
+            "formula": "HF",
+            "edgeId": "E-028"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-038",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氖气",
+      "def": "单质·稀有气体单质；霓虹灯中的红光来自氖",
+      "attrs": {
+        "formula": "Ne",
+        "category": "单质",
+        "subtype": "稀有气体单质",
+        "sol": "—",
+        "pit": "霓虹灯中的红光来自氖",
+        "parents": [
+          "Ne"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": []
+      }
+    },
+    {
+      "id": "P-039",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第二章 海水中的重要元素——钠和氯/第一节 钠及其化合物",
+      "name": "钠",
+      "def": "单质·金属单质；极活泼，须存于煤油中，隔绝空气与水",
+      "attrs": {
+        "formula": "Na",
+        "category": "单质",
+        "subtype": "金属单质",
+        "sol": "—",
+        "pit": "极活泼，须存于煤油中，隔绝空气与水",
+        "parents": [
+          "Na"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "Na₂O",
+            "edgeId": "E-029"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-030"
+          },
+          {
+            "formula": "H₂",
+            "edgeId": "E-030"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-040",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第二章 海水中的重要元素——钠和氯/第一节 钠及其化合物",
+      "name": "氧化钠",
+      "def": "氧化物·碱性氧化物；白色固体，与水反应生成氢氧化钠",
+      "attrs": {
+        "formula": "Na₂O",
+        "category": "氧化物",
+        "subtype": "碱性氧化物",
+        "sol": "—",
+        "pit": "白色固体，与水反应生成氢氧化钠",
+        "parents": [
+          "Na"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Na",
+            "edgeId": "E-029"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-029"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-041",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第二章 海水中的重要元素——钠和氯/第一节 钠及其化合物",
+      "name": "过氧化钠",
+      "def": "氧化物·过氧化物；淡黄色固体，不是碱性氧化物；氧为 -1 价",
+      "attrs": {
+        "formula": "Na₂O₂",
+        "category": "氧化物",
+        "subtype": "过氧化物",
+        "sol": "—",
+        "pit": "淡黄色固体，不是碱性氧化物；氧为 -1 价",
+        "parents": [
+          "Na"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "NaOH",
+            "edgeId": "E-024"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-024"
+          },
+          {
+            "formula": "Na₂CO₃",
+            "edgeId": "E-025"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-025"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-042",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第二章 海水中的重要元素——钠和氯/第一节 钠及其化合物",
+      "name": "氢氧化钠",
+      "def": "碱·强碱；俗称烧碱、火碱、苛性钠；易潮解，须密封",
+      "attrs": {
+        "formula": "NaOH",
+        "category": "碱",
+        "subtype": "强碱",
+        "sol": "易溶",
+        "pit": "俗称烧碱、火碱、苛性钠；易潮解，须密封",
+        "parents": [
+          "Na"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Na₂O₂",
+            "edgeId": "E-024"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-024"
+          },
+          {
+            "formula": "Na",
+            "edgeId": "E-030"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-030"
+          },
+          {
+            "formula": "Na₂CO₃",
+            "edgeId": "E-034"
+          },
+          {
+            "formula": "Ca(OH)₂",
+            "edgeId": "E-034"
+          }
+        ],
+        "down": [
+          {
+            "formula": "NaCl",
+            "edgeId": "E-003"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-003"
+          },
+          {
+            "formula": "Be(OH)₂",
+            "edgeId": "E-009"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-009"
+          },
+          {
+            "formula": "NaBO₂",
+            "edgeId": "E-010"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-010"
+          },
+          {
+            "formula": "NaBO₂",
+            "edgeId": "E-011"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-011"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-019"
+          },
+          {
+            "formula": "NH₃",
+            "edgeId": "E-019"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-019"
+          },
+          {
+            "formula": "NaNO3",
+            "edgeId": "E-020"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-020"
+          },
+          {
+            "formula": "Na₂CO₃",
+            "edgeId": "E-033"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-033"
+          },
+          {
+            "formula": "Mg(OH)₂",
+            "edgeId": "E-038"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-038"
+          },
+          {
+            "formula": "NaAlO₂",
+            "edgeId": "E-042"
+          },
+          {
+            "formula": "H₂",
+            "edgeId": "E-042"
+          },
+          {
+            "formula": "NaAlO₂",
+            "edgeId": "E-044"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-044"
+          },
+          {
+            "formula": "NaAlO₂",
+            "edgeId": "E-046"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-046"
+          },
+          {
+            "formula": "Na₂SiO₃",
+            "edgeId": "E-049"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-049"
+          },
+          {
+            "formula": "Na₃PO₄",
+            "edgeId": "E-055"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-055"
+          },
+          {
+            "formula": "Na₃PO₄",
+            "edgeId": "E-056"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-056"
+          },
+          {
+            "formula": "Na2SO3",
+            "edgeId": "E-060"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-060"
+          },
+          {
+            "formula": "Na₂SO₄",
+            "edgeId": "E-061"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-061"
+          },
+          {
+            "formula": "Na2S",
+            "edgeId": "E-063"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-063"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-067"
+          },
+          {
+            "formula": "NaClO",
+            "edgeId": "E-067"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-067"
+          },
+          {
+            "formula": "Cr(OH)₃",
+            "edgeId": "E-083"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-083"
+          },
+          {
+            "formula": "Mn(OH)₂",
+            "edgeId": "E-086"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-086"
+          },
+          {
+            "formula": "Fe(OH)₃",
+            "edgeId": "E-094"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-094"
+          },
+          {
+            "formula": "Fe(OH)₂",
+            "edgeId": "E-095"
+          },
+          {
+            "formula": "Na₂SO₄",
+            "edgeId": "E-095"
+          },
+          {
+            "formula": "Co(OH)₂",
+            "edgeId": "E-099"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-099"
+          },
+          {
+            "formula": "Ni(OH)₂",
+            "edgeId": "E-101"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-101"
+          },
+          {
+            "formula": "Cu(OH)₂",
+            "edgeId": "E-105"
+          },
+          {
+            "formula": "Na₂SO₄",
+            "edgeId": "E-105"
+          },
+          {
+            "formula": "Zn(OH)₂",
+            "edgeId": "E-111"
+          },
+          {
+            "formula": "Na₂SO₄",
+            "edgeId": "E-111"
+          },
+          {
+            "formula": "NaBr",
+            "edgeId": "E-114"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-114"
+          },
+          {
+            "formula": "NaI",
+            "edgeId": "E-121"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-121"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-043",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第二章 海水中的重要元素——钠和氯/第一节 钠及其化合物",
+      "name": "氯化钠",
+      "def": "盐·正盐；食盐主要成分；焰色试验呈黄色",
+      "attrs": {
+        "formula": "NaCl",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "食盐主要成分；焰色试验呈黄色",
+        "parents": [
+          "Na",
+          "Cl"
+        ],
+        "origin": "species",
+        "containerEvidence": "labs"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "HCl",
+            "edgeId": "E-003"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-003"
+          },
+          {
+            "formula": "BeCl₂",
+            "edgeId": "E-009"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-009"
+          },
+          {
+            "formula": "NaHCO₃",
+            "edgeId": "E-015"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-015"
+          },
+          {
+            "formula": "NH₄Cl",
+            "edgeId": "E-019"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-019"
+          },
+          {
+            "formula": "Na₂CO₃",
+            "edgeId": "E-032"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-032"
+          },
+          {
+            "formula": "MgCl₂",
+            "edgeId": "E-038"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-038"
+          },
+          {
+            "formula": "Na₂SiO₃",
+            "edgeId": "E-050"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-050"
+          },
+          {
+            "formula": "Cl₂",
+            "edgeId": "E-067"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-067"
+          },
+          {
+            "formula": "Cl₂",
+            "edgeId": "E-068"
+          },
+          {
+            "formula": "NaBr",
+            "edgeId": "E-068"
+          },
+          {
+            "formula": "CaCl₂",
+            "edgeId": "E-079"
+          },
+          {
+            "formula": "Na₂CO₃",
+            "edgeId": "E-079"
+          },
+          {
+            "formula": "CrCl₃",
+            "edgeId": "E-083"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-083"
+          },
+          {
+            "formula": "MnCl₂",
+            "edgeId": "E-086"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-086"
+          },
+          {
+            "formula": "FeCl₃",
+            "edgeId": "E-094"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-094"
+          },
+          {
+            "formula": "CoCl₂",
+            "edgeId": "E-099"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-099"
+          },
+          {
+            "formula": "NiCl₂",
+            "edgeId": "E-101"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-101"
+          },
+          {
+            "formula": "AgCl",
+            "edgeId": "E-117"
+          },
+          {
+            "formula": "NaBr",
+            "edgeId": "E-117"
+          },
+          {
+            "formula": "BaCl₂",
+            "edgeId": "E-125"
+          },
+          {
+            "formula": "Na₂SO₄",
+            "edgeId": "E-125"
+          },
+          {
+            "formula": "BaCl₂",
+            "edgeId": "E-126"
+          },
+          {
+            "formula": "Na₂CO₃",
+            "edgeId": "E-126"
+          }
+        ],
+        "down": [
+          {
+            "formula": "AgCl",
+            "edgeId": "E-116"
+          },
+          {
+            "formula": "NaNO3",
+            "edgeId": "E-116"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-044",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第二章 海水中的重要元素——钠和氯/第一节 钠及其化合物",
+      "name": "碳酸钠",
+      "def": "盐·正盐；俗称纯碱、苏打；溶液显碱性，但它是盐不是碱",
+      "attrs": {
+        "formula": "Na₂CO₃",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "俗称纯碱、苏打；溶液显碱性，但它是盐不是碱",
+        "parents": [
+          "Na"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Na₂O₂",
+            "edgeId": "E-025"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-025"
+          },
+          {
+            "formula": "NaHCO₃",
+            "edgeId": "E-031"
+          },
+          {
+            "formula": "NaHCO₃",
+            "edgeId": "E-033"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-033"
+          }
+        ],
+        "down": [
+          {
+            "formula": "NaCl",
+            "edgeId": "E-032"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-032"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-032"
+          },
+          {
+            "formula": "CaCO₃",
+            "edgeId": "E-034"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-034"
+          },
+          {
+            "formula": "CaCO₃",
+            "edgeId": "E-079"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-079"
+          },
+          {
+            "formula": "BaCO3",
+            "edgeId": "E-126"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-126"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-045",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第四章 物质结构 元素周期律/第二节 元素周期律",
+      "name": "镁",
+      "def": "单质·金属单质；燃烧发耀眼白光，不能用二氧化碳灭火",
+      "attrs": {
+        "formula": "Mg",
+        "category": "单质",
+        "subtype": "金属单质",
+        "sol": "—",
+        "pit": "燃烧发耀眼白光，不能用二氧化碳灭火",
+        "parents": [
+          "Mg"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "MgO",
+            "edgeId": "E-035"
+          },
+          {
+            "formula": "MgCl₂",
+            "edgeId": "E-036"
+          },
+          {
+            "formula": "H₂",
+            "edgeId": "E-036"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-046",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氧化镁",
+      "def": "氧化物·碱性氧化物；熔点很高，可作耐火材料",
+      "attrs": {
+        "formula": "MgO",
+        "category": "氧化物",
+        "subtype": "碱性氧化物",
+        "sol": "—",
+        "pit": "熔点很高，可作耐火材料",
+        "parents": [
+          "Mg"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Mg",
+            "edgeId": "E-035"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-035"
+          }
+        ],
+        "down": [
+          {
+            "formula": "MgCl₂",
+            "edgeId": "E-037"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-037"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-047",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氢氧化镁",
+      "def": "碱·弱碱；白色沉淀，不溶于过量强碱",
+      "attrs": {
+        "formula": "Mg(OH)₂",
+        "category": "碱",
+        "subtype": "弱碱",
+        "sol": "难溶",
+        "pit": "白色沉淀，不溶于过量强碱",
+        "parents": [
+          "Mg"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "MgCl₂",
+            "edgeId": "E-038"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-038"
+          }
+        ],
+        "down": [
+          {
+            "formula": "MgCl₂",
+            "edgeId": "E-039"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-039"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-048",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氯化镁",
+      "def": "盐·正盐；卤水的主要成分",
+      "attrs": {
+        "formula": "MgCl₂",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "卤水的主要成分",
+        "parents": [
+          "Mg"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Mg",
+            "edgeId": "E-036"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-036"
+          },
+          {
+            "formula": "MgO",
+            "edgeId": "E-037"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-037"
+          },
+          {
+            "formula": "Mg(OH)₂",
+            "edgeId": "E-039"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-039"
+          }
+        ],
+        "down": [
+          {
+            "formula": "Mg(OH)₂",
+            "edgeId": "E-038"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-038"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-049",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "硫酸镁",
+      "def": "盐·正盐",
+      "attrs": {
+        "formula": "MgSO₄",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "",
+        "parents": [
+          "Mg"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": []
+      }
+    },
+    {
+      "id": "P-050",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第三章 铁 金属材料/第二节 金属材料",
+      "name": "铝",
+      "def": "单质·金属单质；表面致密氧化膜使其耐腐蚀；冷浓硫酸、浓硝酸中钝化",
+      "attrs": {
+        "formula": "Al",
+        "category": "单质",
+        "subtype": "金属单质",
+        "sol": "—",
+        "pit": "表面致密氧化膜使其耐腐蚀；冷浓硫酸、浓硝酸中钝化",
+        "parents": [
+          "Al"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "Al₂O₃",
+            "edgeId": "E-040"
+          },
+          {
+            "formula": "AlCl₃",
+            "edgeId": "E-041"
+          },
+          {
+            "formula": "H₂",
+            "edgeId": "E-041"
+          },
+          {
+            "formula": "NaAlO₂",
+            "edgeId": "E-042"
+          },
+          {
+            "formula": "H₂",
+            "edgeId": "E-042"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-051",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第三章 铁 金属材料/第二节 金属材料",
+      "name": "氧化铝",
+      "def": "氧化物·两性氧化物；既能与酸又能与强碱反应，不溶于水",
+      "attrs": {
+        "formula": "Al₂O₃",
+        "category": "氧化物",
+        "subtype": "两性氧化物",
+        "sol": "—",
+        "pit": "既能与酸又能与强碱反应，不溶于水",
+        "parents": [
+          "Al"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Al",
+            "edgeId": "E-040"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-040"
+          }
+        ],
+        "down": [
+          {
+            "formula": "AlCl₃",
+            "edgeId": "E-043"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-043"
+          },
+          {
+            "formula": "NaAlO₂",
+            "edgeId": "E-044"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-044"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-052",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第三章 铁 金属材料/第二节 金属材料",
+      "name": "氢氧化铝",
+      "def": "碱·两性氢氧化物；白色胶状沉淀，溶于强碱不溶于氨水",
+      "attrs": {
+        "formula": "Al(OH)₃",
+        "category": "碱",
+        "subtype": "两性氢氧化物",
+        "sol": "难溶",
+        "pit": "白色胶状沉淀，溶于强碱不溶于氨水",
+        "parents": [
+          "Al"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "AlCl₃",
+            "edgeId": "E-047"
+          },
+          {
+            "formula": "NH3·H2O",
+            "edgeId": "E-047"
+          }
+        ],
+        "down": [
+          {
+            "formula": "AlCl₃",
+            "edgeId": "E-045"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-045"
+          },
+          {
+            "formula": "NaAlO₂",
+            "edgeId": "E-046"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-046"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-053",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氯化铝",
+      "def": "盐·正盐；溶液中 Al³⁺ 水解显酸性",
+      "attrs": {
+        "formula": "AlCl₃",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "溶液中 Al³⁺ 水解显酸性",
+        "parents": [
+          "Al"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Al",
+            "edgeId": "E-041"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-041"
+          },
+          {
+            "formula": "Al₂O₃",
+            "edgeId": "E-043"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-043"
+          },
+          {
+            "formula": "Al(OH)₃",
+            "edgeId": "E-045"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-045"
+          }
+        ],
+        "down": [
+          {
+            "formula": "Al(OH)₃",
+            "edgeId": "E-047"
+          },
+          {
+            "formula": "NH₄Cl",
+            "edgeId": "E-047"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-054",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "偏铝酸钠",
+      "def": "盐·正盐；偏铝酸根写 AlO₂⁻，教材不写 Al(OH)₄⁻",
+      "attrs": {
+        "formula": "NaAlO₂",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "偏铝酸根写 AlO₂⁻，教材不写 Al(OH)₄⁻",
+        "parents": [
+          "Al"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Al",
+            "edgeId": "E-042"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-042"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-042"
+          },
+          {
+            "formula": "Al₂O₃",
+            "edgeId": "E-044"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-044"
+          },
+          {
+            "formula": "Al(OH)₃",
+            "edgeId": "E-046"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-046"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-055",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第四章 物质结构 元素周期律/第二节 元素周期律",
+      "name": "硅",
+      "def": "单质·非金属单质；半导体材料，常温下化学性质稳定",
+      "attrs": {
+        "formula": "Si",
+        "category": "单质",
+        "subtype": "非金属单质",
+        "sol": "—",
+        "pit": "半导体材料，常温下化学性质稳定",
+        "parents": [
+          "Si"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "SiO₂",
+            "edgeId": "E-048"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-056",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "二氧化硅",
+      "def": "氧化物·酸性氧化物；酸性氧化物但不溶于水；能与氢氟酸反应是它的例外",
+      "attrs": {
+        "formula": "SiO₂",
+        "category": "氧化物",
+        "subtype": "酸性氧化物",
+        "sol": "—",
+        "pit": "酸性氧化物但不溶于水；能与氢氟酸反应是它的例外",
+        "parents": [
+          "Si"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Si",
+            "edgeId": "E-048"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-048"
+          }
+        ],
+        "down": [
+          {
+            "formula": "Na₂SiO₃",
+            "edgeId": "E-049"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-049"
+          },
+          {
+            "formula": "SiF4",
+            "edgeId": "E-051"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-051"
+          },
+          {
+            "formula": "CaSiO3",
+            "edgeId": "E-052"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-052"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-057",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "硅酸",
+      "def": "酸·弱酸；白色胶状沉淀，酸性比碳酸还弱",
+      "attrs": {
+        "formula": "H₂SiO₃",
+        "category": "酸",
+        "subtype": "弱酸",
+        "sol": "难溶",
+        "pit": "白色胶状沉淀，酸性比碳酸还弱",
+        "parents": [
+          "Si"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Na₂SiO₃",
+            "edgeId": "E-050"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-050"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-058",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "硅酸钠",
+      "def": "盐·正盐；水溶液俗称水玻璃，可作黏合剂与防火材料",
+      "attrs": {
+        "formula": "Na₂SiO₃",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "水溶液俗称水玻璃，可作黏合剂与防火材料",
+        "parents": [
+          "Si"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "SiO₂",
+            "edgeId": "E-049"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-049"
+          }
+        ],
+        "down": [
+          {
+            "formula": "H₂SiO₃",
+            "edgeId": "E-050"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-050"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-059",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第四章 物质结构 元素周期律/第二节 元素周期律",
+      "name": "磷（红磷、白磷）",
+      "def": "单质·非金属单质；白磷着火点 40 ℃，须保存在水中；红磷与白磷是同素异形体",
+      "attrs": {
+        "formula": "P",
+        "category": "单质",
+        "subtype": "非金属单质",
+        "sol": "—",
+        "pit": "白磷着火点 40 ℃，须保存在水中；红磷与白磷是同素异形体",
+        "parents": [
+          "P"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "P₂O₅",
+            "edgeId": "E-053"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-060",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "五氧化二磷",
+      "def": "氧化物·酸性氧化物；白色固体，吸水性极强，可作干燥剂",
+      "attrs": {
+        "formula": "P₂O₅",
+        "category": "氧化物",
+        "subtype": "酸性氧化物",
+        "sol": "—",
+        "pit": "白色固体，吸水性极强，可作干燥剂",
+        "parents": [
+          "P"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "P",
+            "edgeId": "E-053"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-053"
+          }
+        ],
+        "down": [
+          {
+            "formula": "H₃PO₄",
+            "edgeId": "E-054"
+          },
+          {
+            "formula": "Na₃PO₄",
+            "edgeId": "E-055"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-055"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-061",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "磷酸",
+      "def": "酸·中强酸；三元酸，可逐步电离出三个 H⁺",
+      "attrs": {
+        "formula": "H₃PO₄",
+        "category": "酸",
+        "subtype": "中强酸",
+        "sol": "易溶",
+        "pit": "三元酸，可逐步电离出三个 H⁺",
+        "parents": [
+          "P"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "P₂O₅",
+            "edgeId": "E-054"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-054"
+          }
+        ],
+        "down": [
+          {
+            "formula": "Na₃PO₄",
+            "edgeId": "E-056"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-056"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-062",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "磷酸钠",
+      "def": "盐·正盐",
+      "attrs": {
+        "formula": "Na₃PO₄",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "",
+        "parents": [
+          "P"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "P₂O₅",
+            "edgeId": "E-055"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-055"
+          },
+          {
+            "formula": "H₃PO₄",
+            "edgeId": "E-056"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-056"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-063",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第一章 物质及其变化/第二节 离子反应",
+      "name": "硫",
+      "def": "单质·非金属单质；淡黄色固体，难溶于水、易溶于二硫化碳",
+      "attrs": {
+        "formula": "S",
+        "category": "单质",
+        "subtype": "非金属单质",
+        "sol": "—",
+        "pit": "淡黄色固体，难溶于水、易溶于二硫化碳",
+        "parents": [
+          "S"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "SO₂",
+            "edgeId": "E-057"
+          },
+          {
+            "formula": "HgS",
+            "edgeId": "E-128"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-064",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "二氧化硫",
+      "def": "氧化物·酸性氧化物；有刺激性气味，是主要大气污染物之一",
+      "attrs": {
+        "formula": "SO₂",
+        "category": "氧化物",
+        "subtype": "酸性氧化物",
+        "sol": "—",
+        "pit": "有刺激性气味，是主要大气污染物之一",
+        "parents": [
+          "S"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "S",
+            "edgeId": "E-057"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-057"
+          },
+          {
+            "formula": "Cu",
+            "edgeId": "E-108"
+          },
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-108"
+          }
+        ],
+        "down": [
+          {
+            "formula": "SO₃",
+            "edgeId": "E-058"
+          },
+          {
+            "formula": "Na2SO3",
+            "edgeId": "E-060"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-060"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-065",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "三氧化硫",
+      "def": "氧化物·酸性氧化物；遇水剧烈放热并形成酸雾",
+      "attrs": {
+        "formula": "SO₃",
+        "category": "氧化物",
+        "subtype": "酸性氧化物",
+        "sol": "—",
+        "pit": "遇水剧烈放热并形成酸雾",
+        "parents": [
+          "S"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "SO₂",
+            "edgeId": "E-058"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-058"
+          }
+        ],
+        "down": [
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-059"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-066",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "硫酸",
+      "def": "酸·强酸（含氧酸）；浓硫酸有吸水性、脱水性与强氧化性",
+      "attrs": {
+        "formula": "H₂SO₄",
+        "category": "酸",
+        "subtype": "强酸（含氧酸）",
+        "sol": "易溶",
+        "pit": "浓硫酸有吸水性、脱水性与强氧化性",
+        "parents": [
+          "S"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "SO₃",
+            "edgeId": "E-059"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-059"
+          },
+          {
+            "formula": "H₂S",
+            "edgeId": "E-064"
+          },
+          {
+            "formula": "CuSO₄",
+            "edgeId": "E-064"
+          }
+        ],
+        "down": [
+          {
+            "formula": "CaSO₄",
+            "edgeId": "E-028"
+          },
+          {
+            "formula": "HF",
+            "edgeId": "E-028"
+          },
+          {
+            "formula": "Na₂SO₄",
+            "edgeId": "E-061"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-061"
+          },
+          {
+            "formula": "BaSO₄",
+            "edgeId": "E-062"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-062"
+          },
+          {
+            "formula": "Cr2(SO4)3",
+            "edgeId": "E-084"
+          },
+          {
+            "formula": "Fe2(SO4)3",
+            "edgeId": "E-084"
+          },
+          {
+            "formula": "K2SO4",
+            "edgeId": "E-084"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-084"
+          },
+          {
+            "formula": "MnSO4",
+            "edgeId": "E-089"
+          },
+          {
+            "formula": "Fe2(SO4)3",
+            "edgeId": "E-089"
+          },
+          {
+            "formula": "K2SO4",
+            "edgeId": "E-089"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-089"
+          },
+          {
+            "formula": "CuSO₄",
+            "edgeId": "E-104"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-104"
+          },
+          {
+            "formula": "CuSO₄",
+            "edgeId": "E-108"
+          },
+          {
+            "formula": "SO₂",
+            "edgeId": "E-108"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-108"
+          },
+          {
+            "formula": "BaSO₄",
+            "edgeId": "E-124"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-124"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-067",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "硫化氢",
+      "def": "酸·弱酸；有臭鸡蛋气味的有毒气体，具还原性",
+      "attrs": {
+        "formula": "H₂S",
+        "category": "酸",
+        "subtype": "弱酸",
+        "sol": "易溶",
+        "pit": "有臭鸡蛋气味的有毒气体，具还原性",
+        "parents": [
+          "S"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "Na2S",
+            "edgeId": "E-063"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-063"
+          },
+          {
+            "formula": "CuS",
+            "edgeId": "E-064"
+          },
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-064"
+          },
+          {
+            "formula": "HgS",
+            "edgeId": "E-129"
+          },
+          {
+            "formula": "HNO₃",
+            "edgeId": "E-129"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-068",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "硫酸钠",
+      "def": "盐·正盐",
+      "attrs": {
+        "formula": "Na₂SO₄",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "",
+        "parents": [
+          "S"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-061"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-061"
+          },
+          {
+            "formula": "FeSO₄",
+            "edgeId": "E-095"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-095"
+          },
+          {
+            "formula": "CuSO₄",
+            "edgeId": "E-105"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-105"
+          },
+          {
+            "formula": "ZnSO₄",
+            "edgeId": "E-111"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-111"
+          }
+        ],
+        "down": [
+          {
+            "formula": "BaSO₄",
+            "edgeId": "E-125"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-125"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-069",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第二章 海水中的重要元素——钠和氯/第二节 氯及其化合物",
+      "name": "氯气",
+      "def": "单质·非金属单质；黄绿色有刺激性气味的有毒气体",
+      "attrs": {
+        "formula": "Cl₂",
+        "category": "单质",
+        "subtype": "非金属单质",
+        "sol": "—",
+        "pit": "黄绿色有刺激性气味的有毒气体",
+        "parents": [
+          "Cl"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "MnO₂",
+            "edgeId": "E-085"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-085"
+          },
+          {
+            "formula": "KMnO₄",
+            "edgeId": "E-088"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-088"
+          },
+          {
+            "formula": "PbO₂",
+            "edgeId": "E-135"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-135"
+          }
+        ],
+        "down": [
+          {
+            "formula": "HCl",
+            "edgeId": "E-065"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-066"
+          },
+          {
+            "formula": "HClO",
+            "edgeId": "E-066"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-067"
+          },
+          {
+            "formula": "NaClO",
+            "edgeId": "E-067"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-067"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-068"
+          },
+          {
+            "formula": "Br₂",
+            "edgeId": "E-068"
+          },
+          {
+            "formula": "FeCl₃",
+            "edgeId": "E-093"
+          },
+          {
+            "formula": "KCl",
+            "edgeId": "E-120"
+          },
+          {
+            "formula": "I₂",
+            "edgeId": "E-120"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-070",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "次氯酸钠",
+      "def": "盐·正盐；漂白液的有效成分；遇酸生成次氯酸",
+      "attrs": {
+        "formula": "NaClO",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "漂白液的有效成分；遇酸生成次氯酸",
+        "parents": [
+          "Cl"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Cl₂",
+            "edgeId": "E-067"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-067"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-071",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第二章 海水中的重要元素——钠和氯/第二节 氯及其化合物",
+      "name": "次氯酸",
+      "def": "酸·弱酸；弱酸但强氧化性，见光分解，是真正的漂白剂",
+      "attrs": {
+        "formula": "HClO",
+        "category": "酸",
+        "subtype": "弱酸",
+        "sol": "易溶",
+        "pit": "弱酸但强氧化性，见光分解，是真正的漂白剂",
+        "parents": [
+          "Cl"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Cl₂",
+            "edgeId": "E-066"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-066"
+          }
+        ],
+        "down": [
+          {
+            "formula": "HCl",
+            "edgeId": "E-069"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-069"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-072",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氩气",
+      "def": "单质·稀有气体单质；空气中含量最多的稀有气体，可作焊接保护气",
+      "attrs": {
+        "formula": "Ar",
+        "category": "单质",
+        "subtype": "稀有气体单质",
+        "sol": "—",
+        "pit": "空气中含量最多的稀有气体，可作焊接保护气",
+        "parents": [
+          "Ar"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": []
+      }
+    },
+    {
+      "id": "P-073",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第三章 铁 金属材料/第一节 铁及其化合物",
+      "name": "钾",
+      "def": "单质·金属单质；比钠更活泼，须存于煤油中",
+      "attrs": {
+        "formula": "K",
+        "category": "单质",
+        "subtype": "金属单质",
+        "sol": "—",
+        "pit": "比钠更活泼，须存于煤油中",
+        "parents": [
+          "K"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "KOH",
+            "edgeId": "E-070"
+          },
+          {
+            "formula": "H₂",
+            "edgeId": "E-070"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-074",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氧化钾",
+      "def": "氧化物·碱性氧化物",
+      "attrs": {
+        "formula": "K₂O",
+        "category": "氧化物",
+        "subtype": "碱性氧化物",
+        "sol": "—",
+        "pit": "",
+        "parents": [
+          "K"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "KOH",
+            "edgeId": "E-071"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-075",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氢氧化钾",
+      "def": "碱·强碱；俗称苛性钾，易潮解",
+      "attrs": {
+        "formula": "KOH",
+        "category": "碱",
+        "subtype": "强碱",
+        "sol": "易溶",
+        "pit": "俗称苛性钾，易潮解",
+        "parents": [
+          "K"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "K",
+            "edgeId": "E-070"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-070"
+          },
+          {
+            "formula": "K₂O",
+            "edgeId": "E-071"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-071"
+          }
+        ],
+        "down": [
+          {
+            "formula": "KCl",
+            "edgeId": "E-072"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-072"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-076",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氯化钾",
+      "def": "盐·正盐；钾肥的主要品种之一",
+      "attrs": {
+        "formula": "KCl",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "钾肥的主要品种之一",
+        "parents": [
+          "K"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "KOH",
+            "edgeId": "E-072"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-072"
+          },
+          {
+            "formula": "K₂CO₃",
+            "edgeId": "E-073"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-073"
+          },
+          {
+            "formula": "KClO₃",
+            "edgeId": "E-074"
+          },
+          {
+            "formula": "KMnO₄",
+            "edgeId": "E-088"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-088"
+          },
+          {
+            "formula": "Cl₂",
+            "edgeId": "E-120"
+          },
+          {
+            "formula": "KI",
+            "edgeId": "E-120"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-077",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "硝酸钾",
+      "def": "盐·正盐；黑火药成分；受热分解产生氧气",
+      "attrs": {
+        "formula": "KNO₃",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "黑火药成分；受热分解产生氧气",
+        "parents": [
+          "K"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "AgNO₃",
+            "edgeId": "E-118"
+          },
+          {
+            "formula": "KI",
+            "edgeId": "E-118"
+          },
+          {
+            "formula": "Pb(NO₃)₂",
+            "edgeId": "E-131"
+          },
+          {
+            "formula": "KI",
+            "edgeId": "E-131"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-078",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "碳酸钾",
+      "def": "盐·正盐；草木灰的主要成分，溶液显碱性",
+      "attrs": {
+        "formula": "K₂CO₃",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "草木灰的主要成分，溶液显碱性",
+        "parents": [
+          "K"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "KCl",
+            "edgeId": "E-073"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-073"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-073"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-079",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氯酸钾",
+      "def": "盐·正盐；强氧化剂，与可燃物混合受热易爆炸",
+      "attrs": {
+        "formula": "KClO₃",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "可溶",
+        "pit": "强氧化剂，与可燃物混合受热易爆炸",
+        "parents": [
+          "K"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "KCl",
+            "edgeId": "E-074"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-074"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-080",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "钙",
+      "def": "单质·金属单质；活泼金属，自然界只以化合态存在",
+      "attrs": {
+        "formula": "Ca",
+        "category": "单质",
+        "subtype": "金属单质",
+        "sol": "—",
+        "pit": "活泼金属，自然界只以化合态存在",
+        "parents": [
+          "Ca"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "CaO",
+            "edgeId": "E-075"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-081",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氧化钙",
+      "def": "氧化物·碱性氧化物；俗称生石灰，吸水放热，可作干燥剂",
+      "attrs": {
+        "formula": "CaO",
+        "category": "氧化物",
+        "subtype": "碱性氧化物",
+        "sol": "—",
+        "pit": "俗称生石灰，吸水放热，可作干燥剂",
+        "parents": [
+          "Ca"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Ca",
+            "edgeId": "E-075"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-075"
+          },
+          {
+            "formula": "CaCO₃",
+            "edgeId": "E-078"
+          }
+        ],
+        "down": [
+          {
+            "formula": "Ca(OH)₂",
+            "edgeId": "E-076"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-082",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氢氧化钙",
+      "def": "碱·强碱；俗称熟石灰、消石灰；澄清石灰水是它的饱和溶液",
+      "attrs": {
+        "formula": "Ca(OH)₂",
+        "category": "碱",
+        "subtype": "强碱",
+        "sol": "微溶",
+        "pit": "俗称熟石灰、消石灰；澄清石灰水是它的饱和溶液",
+        "parents": [
+          "Ca"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "CaO",
+            "edgeId": "E-076"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-076"
+          }
+        ],
+        "down": [
+          {
+            "formula": "CaCO₃",
+            "edgeId": "E-013"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-013"
+          },
+          {
+            "formula": "CaCO₃",
+            "edgeId": "E-034"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-034"
+          },
+          {
+            "formula": "CaCl₂",
+            "edgeId": "E-077"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-077"
+          },
+          {
+            "formula": "CaCO₃",
+            "edgeId": "E-081"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-081"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-083",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氯化钙",
+      "def": "盐·正盐",
+      "attrs": {
+        "formula": "CaCl₂",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "",
+        "parents": [
+          "Ca"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "CaCO₃",
+            "edgeId": "E-014"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-014"
+          },
+          {
+            "formula": "Ca(OH)₂",
+            "edgeId": "E-077"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-077"
+          }
+        ],
+        "down": [
+          {
+            "formula": "CaCO₃",
+            "edgeId": "E-079"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-079"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-084",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "硫酸钙",
+      "def": "盐·正盐；石膏的主要成分；加热失去结晶水变成熟石膏",
+      "attrs": {
+        "formula": "CaSO₄",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "微溶",
+        "pit": "石膏的主要成分；加热失去结晶水变成熟石膏",
+        "parents": [
+          "Ca"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "CaF₂",
+            "edgeId": "E-028"
+          },
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-028"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-085",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "碳酸氢钙",
+      "def": "盐·酸式盐；只存在于溶液中，受热或遇碱即分解",
+      "attrs": {
+        "formula": "Ca(HCO₃)₂",
+        "category": "盐",
+        "subtype": "酸式盐",
+        "sol": "易溶",
+        "pit": "只存在于溶液中，受热或遇碱即分解",
+        "parents": [
+          "Ca"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "CaCO₃",
+            "edgeId": "E-080"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-080"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-080"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-086",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "钛",
+      "def": "单质·金属单质；密度小、强度大、耐腐蚀，用于航空与人体植入物",
+      "attrs": {
+        "formula": "Ti",
+        "category": "单质",
+        "subtype": "金属单质",
+        "sol": "—",
+        "pit": "密度小、强度大、耐腐蚀，用于航空与人体植入物",
+        "parents": [
+          "Ti"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": []
+      }
+    },
+    {
+      "id": "P-087",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "二氧化钛",
+      "def": "氧化物·其他氧化物；俗称钛白，白色颜料；不溶于水与稀酸",
+      "attrs": {
+        "formula": "TiO₂",
+        "category": "氧化物",
+        "subtype": "其他氧化物",
+        "sol": "—",
+        "pit": "俗称钛白，白色颜料；不溶于水与稀酸",
+        "parents": [
+          "Ti"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": []
+      }
+    },
+    {
+      "id": "P-088",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "铬",
+      "def": "单质·金属单质；硬度大，常作镀层；六价铬有毒",
+      "attrs": {
+        "formula": "Cr",
+        "category": "单质",
+        "subtype": "金属单质",
+        "sol": "—",
+        "pit": "硬度大，常作镀层；六价铬有毒",
+        "parents": [
+          "Cr"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": []
+      }
+    },
+    {
+      "id": "P-089",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "三氧化二铬",
+      "def": "氧化物·两性氧化物；绿色颜料，既能与酸又能与强碱反应",
+      "attrs": {
+        "formula": "Cr₂O₃",
+        "category": "氧化物",
+        "subtype": "两性氧化物",
+        "sol": "—",
+        "pit": "绿色颜料，既能与酸又能与强碱反应",
+        "parents": [
+          "Cr"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "CrCl₃",
+            "edgeId": "E-082"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-082"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-090",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氯化铬",
+      "def": "盐·正盐；溶液呈绿色，Cr³⁺ 显绿色",
+      "attrs": {
+        "formula": "CrCl₃",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "溶液呈绿色，Cr³⁺ 显绿色",
+        "parents": [
+          "Cr"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Cr₂O₃",
+            "edgeId": "E-082"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-082"
+          }
+        ],
+        "down": [
+          {
+            "formula": "Cr(OH)₃",
+            "edgeId": "E-083"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-083"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-091",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "重铬酸钾",
+      "def": "盐·正盐；橙色，强氧化剂，酸性条件下氧化性更强",
+      "attrs": {
+        "formula": "K₂Cr₂O₇",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "橙色，强氧化剂，酸性条件下氧化性更强",
+        "parents": [
+          "Cr"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "Cr2(SO4)3",
+            "edgeId": "E-084"
+          },
+          {
+            "formula": "Fe2(SO4)3",
+            "edgeId": "E-084"
+          },
+          {
+            "formula": "K2SO4",
+            "edgeId": "E-084"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-084"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-092",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "铬酸钾",
+      "def": "盐·正盐；黄色；与重铬酸钾在酸碱条件下互相转化",
+      "attrs": {
+        "formula": "K₂CrO₄",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "黄色；与重铬酸钾在酸碱条件下互相转化",
+        "parents": [
+          "Cr"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": []
+      }
+    },
+    {
+      "id": "P-093",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氢氧化铬",
+      "def": "碱·两性氢氧化物；灰绿色沉淀，具两性，可溶于过量强碱",
+      "attrs": {
+        "formula": "Cr(OH)₃",
+        "category": "碱",
+        "subtype": "两性氢氧化物",
+        "sol": "难溶",
+        "pit": "灰绿色沉淀，具两性，可溶于过量强碱",
+        "parents": [
+          "Cr"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "CrCl₃",
+            "edgeId": "E-083"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-083"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-094",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "锰",
+      "def": "单质·金属单质；锰钢的重要成分，耐磨",
+      "attrs": {
+        "formula": "Mn",
+        "category": "单质",
+        "subtype": "金属单质",
+        "sol": "—",
+        "pit": "锰钢的重要成分，耐磨",
+        "parents": [
+          "Mn"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": []
+      }
+    },
+    {
+      "id": "P-095",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "二氧化锰",
+      "def": "氧化物·其他氧化物；黑色粉末，可作催化剂与氧化剂；不是碱性氧化物",
+      "attrs": {
+        "formula": "MnO₂",
+        "category": "氧化物",
+        "subtype": "其他氧化物",
+        "sol": "—",
+        "pit": "黑色粉末，可作催化剂与氧化剂；不是碱性氧化物",
+        "parents": [
+          "Mn"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "KMnO₄",
+            "edgeId": "E-087"
+          }
+        ],
+        "down": [
+          {
+            "formula": "MnCl₂",
+            "edgeId": "E-085"
+          },
+          {
+            "formula": "Cl₂",
+            "edgeId": "E-085"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-085"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-096",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氯化锰",
+      "def": "盐·正盐；溶液呈浅粉色，Mn²⁺ 显浅粉色",
+      "attrs": {
+        "formula": "MnCl₂",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "溶液呈浅粉色，Mn²⁺ 显浅粉色",
+        "parents": [
+          "Mn"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "MnO₂",
+            "edgeId": "E-085"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-085"
+          },
+          {
+            "formula": "KMnO₄",
+            "edgeId": "E-088"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-088"
+          }
+        ],
+        "down": [
+          {
+            "formula": "Mn(OH)₂",
+            "edgeId": "E-086"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-086"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-097",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "高锰酸钾",
+      "def": "盐·正盐；紫黑色，强氧化剂，俗称灰锰氧",
+      "attrs": {
+        "formula": "KMnO₄",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "紫黑色，强氧化剂，俗称灰锰氧",
+        "parents": [
+          "Mn"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "K₂MnO₄",
+            "edgeId": "E-087"
+          },
+          {
+            "formula": "MnO₂",
+            "edgeId": "E-087"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-087"
+          },
+          {
+            "formula": "KCl",
+            "edgeId": "E-088"
+          },
+          {
+            "formula": "MnCl₂",
+            "edgeId": "E-088"
+          },
+          {
+            "formula": "Cl₂",
+            "edgeId": "E-088"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-088"
+          },
+          {
+            "formula": "MnSO4",
+            "edgeId": "E-089"
+          },
+          {
+            "formula": "Fe2(SO4)3",
+            "edgeId": "E-089"
+          },
+          {
+            "formula": "K2SO4",
+            "edgeId": "E-089"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-089"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-098",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "锰酸钾",
+      "def": "盐·正盐；绿色，锰为 +6 价",
+      "attrs": {
+        "formula": "K₂MnO₄",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "绿色，锰为 +6 价",
+        "parents": [
+          "Mn"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "KMnO₄",
+            "edgeId": "E-087"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-099",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氢氧化锰",
+      "def": "碱·弱碱；白色沉淀，极易被空气氧化成褐色",
+      "attrs": {
+        "formula": "Mn(OH)₂",
+        "category": "碱",
+        "subtype": "弱碱",
+        "sol": "难溶",
+        "pit": "白色沉淀，极易被空气氧化成褐色",
+        "parents": [
+          "Mn"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "MnCl₂",
+            "edgeId": "E-086"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-086"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-100",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第一章 物质及其变化/第三节 氧化还原反应",
+      "name": "铁",
+      "def": "单质·金属单质；用量最大的金属；冷浓硫酸、浓硝酸中钝化",
+      "attrs": {
+        "formula": "Fe",
+        "category": "单质",
+        "subtype": "金属单质",
+        "sol": "—",
+        "pit": "用量最大的金属；冷浓硫酸、浓硝酸中钝化",
+        "parents": [
+          "Fe"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "Fe₃O₄",
+            "edgeId": "E-090"
+          },
+          {
+            "formula": "FeCl₂",
+            "edgeId": "E-091"
+          },
+          {
+            "formula": "H₂",
+            "edgeId": "E-091"
+          },
+          {
+            "formula": "FeCl₂",
+            "edgeId": "E-092"
+          },
+          {
+            "formula": "FeSO₄",
+            "edgeId": "E-097"
+          },
+          {
+            "formula": "Cu",
+            "edgeId": "E-097"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-101",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第三章 铁 金属材料/第一节 铁及其化合物",
+      "name": "氧化亚铁",
+      "def": "氧化物·碱性氧化物；黑色粉末，铁为 +2 价",
+      "attrs": {
+        "formula": "FeO",
+        "category": "氧化物",
+        "subtype": "碱性氧化物",
+        "sol": "—",
+        "pit": "黑色粉末，铁为 +2 价",
+        "parents": [
+          "Fe"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [],
+        "down": []
+      }
+    },
+    {
+      "id": "P-102",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第三章 铁 金属材料/第一节 铁及其化合物",
+      "name": "氧化铁",
+      "def": "氧化物·碱性氧化物；红棕色粉末，俗称铁红，可作颜料",
+      "attrs": {
+        "formula": "Fe₂O₃",
+        "category": "氧化物",
+        "subtype": "碱性氧化物",
+        "sol": "—",
+        "pit": "红棕色粉末，俗称铁红，可作颜料",
+        "parents": [
+          "Fe"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "FeCl₃",
+            "edgeId": "E-096"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-096"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-103",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第三章 铁 金属材料/第一节 铁及其化合物",
+      "name": "氯化亚铁",
+      "def": "盐·正盐；溶液浅绿色，Fe²⁺ 有还原性",
+      "attrs": {
+        "formula": "FeCl₂",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "溶液浅绿色，Fe²⁺ 有还原性",
+        "parents": [
+          "Fe"
+        ],
+        "origin": "species",
+        "containerEvidence": "labs"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Fe",
+            "edgeId": "E-091"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-091"
+          },
+          {
+            "formula": "FeCl₃",
+            "edgeId": "E-092"
+          },
+          {
+            "formula": "Fe",
+            "edgeId": "E-092"
+          }
+        ],
+        "down": [
+          {
+            "formula": "FeCl₃",
+            "edgeId": "E-093"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-104",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氯化铁",
+      "def": "盐·正盐；溶液棕黄色，Fe³⁺ 有氧化性",
+      "attrs": {
+        "formula": "FeCl₃",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "溶液棕黄色，Fe³⁺ 有氧化性",
+        "parents": [
+          "Fe"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "FeCl₂",
+            "edgeId": "E-093"
+          },
+          {
+            "formula": "Cl₂",
+            "edgeId": "E-093"
+          },
+          {
+            "formula": "Fe₂O₃",
+            "edgeId": "E-096"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-096"
+          }
+        ],
+        "down": [
+          {
+            "formula": "FeCl₂",
+            "edgeId": "E-092"
+          },
+          {
+            "formula": "Fe(OH)₃",
+            "edgeId": "E-094"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-094"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-105",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "硫酸亚铁",
+      "def": "盐·正盐；绿矾的主要成分，需加铁粉防氧化",
+      "attrs": {
+        "formula": "FeSO₄",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "绿矾的主要成分，需加铁粉防氧化",
+        "parents": [
+          "Fe"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Fe",
+            "edgeId": "E-097"
+          },
+          {
+            "formula": "CuSO₄",
+            "edgeId": "E-097"
+          }
+        ],
+        "down": [
+          {
+            "formula": "Cr2(SO4)3",
+            "edgeId": "E-084"
+          },
+          {
+            "formula": "Fe2(SO4)3",
+            "edgeId": "E-084"
+          },
+          {
+            "formula": "K2SO4",
+            "edgeId": "E-084"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-084"
+          },
+          {
+            "formula": "MnSO4",
+            "edgeId": "E-089"
+          },
+          {
+            "formula": "Fe2(SO4)3",
+            "edgeId": "E-089"
+          },
+          {
+            "formula": "K2SO4",
+            "edgeId": "E-089"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-089"
+          },
+          {
+            "formula": "Fe(OH)₂",
+            "edgeId": "E-095"
+          },
+          {
+            "formula": "Na₂SO₄",
+            "edgeId": "E-095"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-106",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第三章 铁 金属材料/第一节 铁及其化合物",
+      "name": "氢氧化亚铁",
+      "def": "碱·弱碱；白色沉淀，立刻被空气氧化变色",
+      "attrs": {
+        "formula": "Fe(OH)₂",
+        "category": "碱",
+        "subtype": "弱碱",
+        "sol": "难溶",
+        "pit": "白色沉淀，立刻被空气氧化变色",
+        "parents": [
+          "Fe"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "FeSO₄",
+            "edgeId": "E-095"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-095"
+          }
+        ],
+        "down": [
+          {
+            "formula": "Fe(OH)₃",
+            "edgeId": "E-026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-107",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第三章 铁 金属材料/第一节 铁及其化合物",
+      "name": "氢氧化铁",
+      "def": "碱·弱碱；红褐色沉淀，是 Fe³⁺ 的特征现象",
+      "attrs": {
+        "formula": "Fe(OH)₃",
+        "category": "碱",
+        "subtype": "弱碱",
+        "sol": "难溶",
+        "pit": "红褐色沉淀，是 Fe³⁺ 的特征现象",
+        "parents": [
+          "Fe"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Fe(OH)₂",
+            "edgeId": "E-026"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-026"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-026"
+          },
+          {
+            "formula": "FeCl₃",
+            "edgeId": "E-094"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-094"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-108",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "钴",
+      "def": "单质·金属单质；耐热合金与锂电池材料",
+      "attrs": {
+        "formula": "Co",
+        "category": "单质",
+        "subtype": "金属单质",
+        "sol": "—",
+        "pit": "耐热合金与锂电池材料",
+        "parents": [
+          "Co"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": []
+      }
+    },
+    {
+      "id": "P-109",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氧化钴",
+      "def": "氧化物·碱性氧化物",
+      "attrs": {
+        "formula": "CoO",
+        "category": "氧化物",
+        "subtype": "碱性氧化物",
+        "sol": "—",
+        "pit": "",
+        "parents": [
+          "Co"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "CoCl₂",
+            "edgeId": "E-098"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-098"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-110",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氯化钴",
+      "def": "盐·正盐；含结晶水时呈粉红色，受热变蓝，可作变色硅胶指示剂",
+      "attrs": {
+        "formula": "CoCl₂",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "含结晶水时呈粉红色，受热变蓝，可作变色硅胶指示剂",
+        "parents": [
+          "Co"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "CoO",
+            "edgeId": "E-098"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-098"
+          }
+        ],
+        "down": [
+          {
+            "formula": "Co(OH)₂",
+            "edgeId": "E-099"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-099"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-111",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氢氧化钴",
+      "def": "碱·弱碱；粉红色沉淀",
+      "attrs": {
+        "formula": "Co(OH)₂",
+        "category": "碱",
+        "subtype": "弱碱",
+        "sol": "难溶",
+        "pit": "粉红色沉淀",
+        "parents": [
+          "Co"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "CoCl₂",
+            "edgeId": "E-099"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-099"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-112",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "镍",
+      "def": "单质·金属单质；耐腐蚀，常用于合金与镀层",
+      "attrs": {
+        "formula": "Ni",
+        "category": "单质",
+        "subtype": "金属单质",
+        "sol": "—",
+        "pit": "耐腐蚀，常用于合金与镀层",
+        "parents": [
+          "Ni"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "NiSO₄",
+            "edgeId": "E-102"
+          },
+          {
+            "formula": "Cu",
+            "edgeId": "E-102"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-113",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氧化镍",
+      "def": "氧化物·碱性氧化物",
+      "attrs": {
+        "formula": "NiO",
+        "category": "氧化物",
+        "subtype": "碱性氧化物",
+        "sol": "—",
+        "pit": "",
+        "parents": [
+          "Ni"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "NiCl₂",
+            "edgeId": "E-100"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-100"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-114",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氯化镍",
+      "def": "盐·正盐",
+      "attrs": {
+        "formula": "NiCl₂",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "",
+        "parents": [
+          "Ni"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "NiO",
+            "edgeId": "E-100"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-100"
+          }
+        ],
+        "down": [
+          {
+            "formula": "Ni(OH)₂",
+            "edgeId": "E-101"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-101"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-115",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "硫酸镍",
+      "def": "盐·正盐；电镀镍的主要原料",
+      "attrs": {
+        "formula": "NiSO₄",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "电镀镍的主要原料",
+        "parents": [
+          "Ni"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Ni",
+            "edgeId": "E-102"
+          },
+          {
+            "formula": "CuSO₄",
+            "edgeId": "E-102"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-116",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氢氧化镍",
+      "def": "碱·弱碱；绿色沉淀",
+      "attrs": {
+        "formula": "Ni(OH)₂",
+        "category": "碱",
+        "subtype": "弱碱",
+        "sol": "难溶",
+        "pit": "绿色沉淀",
+        "parents": [
+          "Ni"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "NiCl₂",
+            "edgeId": "E-101"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-101"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-117",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "铜",
+      "def": "单质·金属单质；紫红色金属，导电导热性好；不与稀盐酸反应",
+      "attrs": {
+        "formula": "Cu",
+        "category": "单质",
+        "subtype": "金属单质",
+        "sol": "—",
+        "pit": "紫红色金属，导电导热性好；不与稀盐酸反应",
+        "parents": [
+          "Cu"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Fe",
+            "edgeId": "E-097"
+          },
+          {
+            "formula": "CuSO₄",
+            "edgeId": "E-097"
+          },
+          {
+            "formula": "Ni",
+            "edgeId": "E-102"
+          },
+          {
+            "formula": "CuSO₄",
+            "edgeId": "E-102"
+          },
+          {
+            "formula": "Zn",
+            "edgeId": "E-112"
+          },
+          {
+            "formula": "CuSO₄",
+            "edgeId": "E-112"
+          }
+        ],
+        "down": [
+          {
+            "formula": "CuO",
+            "edgeId": "E-103"
+          },
+          {
+            "formula": "Cu(NO3)2",
+            "edgeId": "E-107"
+          },
+          {
+            "formula": "Ag",
+            "edgeId": "E-107"
+          },
+          {
+            "formula": "CuSO₄",
+            "edgeId": "E-108"
+          },
+          {
+            "formula": "SO₂",
+            "edgeId": "E-108"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-108"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-118",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氧化铜",
+      "def": "氧化物·碱性氧化物；黑色固体，能与酸反应，不与水反应",
+      "attrs": {
+        "formula": "CuO",
+        "category": "氧化物",
+        "subtype": "碱性氧化物",
+        "sol": "—",
+        "pit": "黑色固体，能与酸反应，不与水反应",
+        "parents": [
+          "Cu"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Cu",
+            "edgeId": "E-103"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-103"
+          },
+          {
+            "formula": "Cu(OH)₂",
+            "edgeId": "E-106"
+          }
+        ],
+        "down": [
+          {
+            "formula": "Cu(NO3)2",
+            "edgeId": "E-021"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-021"
+          },
+          {
+            "formula": "CuSO₄",
+            "edgeId": "E-104"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-104"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-119",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氧化亚铜",
+      "def": "氧化物·其他氧化物；砖红色，铜为 +1 价",
+      "attrs": {
+        "formula": "Cu₂O",
+        "category": "氧化物",
+        "subtype": "其他氧化物",
+        "sol": "—",
+        "pit": "砖红色，铜为 +1 价",
+        "parents": [
+          "Cu"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": []
+      }
+    },
+    {
+      "id": "P-120",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氢氧化铜",
+      "def": "碱·弱碱；蓝色沉淀，受热分解为黑色氧化铜",
+      "attrs": {
+        "formula": "Cu(OH)₂",
+        "category": "碱",
+        "subtype": "弱碱",
+        "sol": "难溶",
+        "pit": "蓝色沉淀，受热分解为黑色氧化铜",
+        "parents": [
+          "Cu"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "CuSO₄",
+            "edgeId": "E-105"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-105"
+          }
+        ],
+        "down": [
+          {
+            "formula": "CuO",
+            "edgeId": "E-106"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-106"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-121",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "硫酸铜",
+      "def": "盐·正盐；白色粉末，水溶液蓝色；胆矾含五个结晶水",
+      "attrs": {
+        "formula": "CuSO₄",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "白色粉末，水溶液蓝色；胆矾含五个结晶水",
+        "parents": [
+          "Cu"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "CuO",
+            "edgeId": "E-104"
+          },
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-104"
+          },
+          {
+            "formula": "Cu",
+            "edgeId": "E-108"
+          },
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-108"
+          }
+        ],
+        "down": [
+          {
+            "formula": "CuS",
+            "edgeId": "E-064"
+          },
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-064"
+          },
+          {
+            "formula": "FeSO₄",
+            "edgeId": "E-097"
+          },
+          {
+            "formula": "Cu",
+            "edgeId": "E-097"
+          },
+          {
+            "formula": "NiSO₄",
+            "edgeId": "E-102"
+          },
+          {
+            "formula": "Cu",
+            "edgeId": "E-102"
+          },
+          {
+            "formula": "Cu(OH)₂",
+            "edgeId": "E-105"
+          },
+          {
+            "formula": "Na₂SO₄",
+            "edgeId": "E-105"
+          },
+          {
+            "formula": "ZnSO₄",
+            "edgeId": "E-112"
+          },
+          {
+            "formula": "Cu",
+            "edgeId": "E-112"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-122",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氯化铜",
+      "def": "盐·正盐；溶液蓝绿色",
+      "attrs": {
+        "formula": "CuCl₂",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "溶液蓝绿色",
+        "parents": [
+          "Cu"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": []
+      }
+    },
+    {
+      "id": "P-123",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "锌",
+      "def": "单质·金属单质；两性金属，既能与酸又能与强碱反应",
+      "attrs": {
+        "formula": "Zn",
+        "category": "单质",
+        "subtype": "金属单质",
+        "sol": "—",
+        "pit": "两性金属，既能与酸又能与强碱反应",
+        "parents": [
+          "Zn"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "ZnCl₂",
+            "edgeId": "E-002"
+          },
+          {
+            "formula": "H₂",
+            "edgeId": "E-002"
+          },
+          {
+            "formula": "ZnO",
+            "edgeId": "E-109"
+          },
+          {
+            "formula": "ZnSO₄",
+            "edgeId": "E-112"
+          },
+          {
+            "formula": "Cu",
+            "edgeId": "E-112"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-124",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氧化锌",
+      "def": "氧化物·两性氧化物；白色粉末，俗称锌白",
+      "attrs": {
+        "formula": "ZnO",
+        "category": "氧化物",
+        "subtype": "两性氧化物",
+        "sol": "—",
+        "pit": "白色粉末，俗称锌白",
+        "parents": [
+          "Zn"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Zn",
+            "edgeId": "E-109"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-109"
+          }
+        ],
+        "down": [
+          {
+            "formula": "ZnCl₂",
+            "edgeId": "E-110"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-110"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-125",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氯化锌",
+      "def": "盐·正盐",
+      "attrs": {
+        "formula": "ZnCl₂",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "",
+        "parents": [
+          "Zn"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Zn",
+            "edgeId": "E-002"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-002"
+          },
+          {
+            "formula": "ZnO",
+            "edgeId": "E-110"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-110"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-126",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "硫酸锌",
+      "def": "盐·正盐",
+      "attrs": {
+        "formula": "ZnSO₄",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "",
+        "parents": [
+          "Zn"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Zn",
+            "edgeId": "E-112"
+          },
+          {
+            "formula": "CuSO₄",
+            "edgeId": "E-112"
+          }
+        ],
+        "down": [
+          {
+            "formula": "Zn(OH)₂",
+            "edgeId": "E-111"
+          },
+          {
+            "formula": "Na₂SO₄",
+            "edgeId": "E-111"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-127",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氢氧化锌",
+      "def": "碱·两性氢氧化物；白色沉淀，溶于过量强碱",
+      "attrs": {
+        "formula": "Zn(OH)₂",
+        "category": "碱",
+        "subtype": "两性氢氧化物",
+        "sol": "难溶",
+        "pit": "白色沉淀，溶于过量强碱",
+        "parents": [
+          "Zn"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "ZnSO₄",
+            "edgeId": "E-111"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-111"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-128",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "溴",
+      "def": "单质·非金属单质；常温下唯一呈液态的非金属单质，易挥发、有毒",
+      "attrs": {
+        "formula": "Br₂",
+        "category": "单质",
+        "subtype": "非金属单质",
+        "sol": "—",
+        "pit": "常温下唯一呈液态的非金属单质，易挥发、有毒",
+        "parents": [
+          "Br"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Cl₂",
+            "edgeId": "E-068"
+          },
+          {
+            "formula": "NaBr",
+            "edgeId": "E-068"
+          }
+        ],
+        "down": [
+          {
+            "formula": "KBr",
+            "edgeId": "E-113"
+          },
+          {
+            "formula": "I₂",
+            "edgeId": "E-113"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-129",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "溴化氢",
+      "def": "酸·无氧酸（强酸）；水溶液为氢溴酸",
+      "attrs": {
+        "formula": "HBr",
+        "category": "酸",
+        "subtype": "无氧酸（强酸）",
+        "sol": "易溶",
+        "pit": "水溶液为氢溴酸",
+        "parents": [
+          "Br"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "NaBr",
+            "edgeId": "E-114"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-114"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-130",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "溴化钠",
+      "def": "盐·正盐",
+      "attrs": {
+        "formula": "NaBr",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "",
+        "parents": [
+          "Br"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "HBr",
+            "edgeId": "E-114"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-114"
+          }
+        ],
+        "down": [
+          {
+            "formula": "NaCl",
+            "edgeId": "E-068"
+          },
+          {
+            "formula": "Br₂",
+            "edgeId": "E-068"
+          },
+          {
+            "formula": "AgBr",
+            "edgeId": "E-115"
+          },
+          {
+            "formula": "NaNO3",
+            "edgeId": "E-115"
+          },
+          {
+            "formula": "AgBr",
+            "edgeId": "E-117"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-117"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-131",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "溴化银",
+      "def": "盐·正盐；浅黄色沉淀，见光分解，用于照相感光材料",
+      "attrs": {
+        "formula": "AgBr",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "难溶",
+        "pit": "浅黄色沉淀，见光分解，用于照相感光材料",
+        "parents": [
+          "Br",
+          "Ag"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "AgNO₃",
+            "edgeId": "E-115"
+          },
+          {
+            "formula": "NaBr",
+            "edgeId": "E-115"
+          },
+          {
+            "formula": "AgCl",
+            "edgeId": "E-117"
+          },
+          {
+            "formula": "NaBr",
+            "edgeId": "E-117"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-132",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第二章 海水中的重要元素——钠和氯/第二节 氯及其化合物",
+      "name": "银",
+      "def": "单质·金属单质；导电导热性最好的金属；不与稀盐酸反应",
+      "attrs": {
+        "formula": "Ag",
+        "category": "单质",
+        "subtype": "金属单质",
+        "sol": "—",
+        "pit": "导电导热性最好的金属；不与稀盐酸反应",
+        "parents": [
+          "Ag"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Cu",
+            "edgeId": "E-107"
+          },
+          {
+            "formula": "AgNO₃",
+            "edgeId": "E-107"
+          },
+          {
+            "formula": "AgNO₃",
+            "edgeId": "E-119"
+          },
+          {
+            "formula": "Pb",
+            "edgeId": "E-134"
+          },
+          {
+            "formula": "AgNO₃",
+            "edgeId": "E-134"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-133",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "硝酸银",
+      "def": "盐·正盐；见光分解，须存于棕色瓶",
+      "attrs": {
+        "formula": "AgNO₃",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "见光分解，须存于棕色瓶",
+        "parents": [
+          "Ag"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "Cu(NO3)2",
+            "edgeId": "E-107"
+          },
+          {
+            "formula": "Ag",
+            "edgeId": "E-107"
+          },
+          {
+            "formula": "AgBr",
+            "edgeId": "E-115"
+          },
+          {
+            "formula": "NaNO3",
+            "edgeId": "E-115"
+          },
+          {
+            "formula": "AgCl",
+            "edgeId": "E-116"
+          },
+          {
+            "formula": "NaNO3",
+            "edgeId": "E-116"
+          },
+          {
+            "formula": "AgI",
+            "edgeId": "E-118"
+          },
+          {
+            "formula": "KNO₃",
+            "edgeId": "E-118"
+          },
+          {
+            "formula": "Ag",
+            "edgeId": "E-119"
+          },
+          {
+            "formula": "NO₂",
+            "edgeId": "E-119"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-119"
+          },
+          {
+            "formula": "Pb(NO₃)₂",
+            "edgeId": "E-134"
+          },
+          {
+            "formula": "Ag",
+            "edgeId": "E-134"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-134",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第二章 海水中的重要元素——钠和氯/第二节 氯及其化合物",
+      "name": "氯化银",
+      "def": "盐·正盐；白色沉淀，溶于氨水",
+      "attrs": {
+        "formula": "AgCl",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "难溶",
+        "pit": "白色沉淀，溶于氨水",
+        "parents": [
+          "Ag"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "AgNO₃",
+            "edgeId": "E-116"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-116"
+          }
+        ],
+        "down": [
+          {
+            "formula": "AgBr",
+            "edgeId": "E-117"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-117"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-135",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "碘化银",
+      "def": "盐·正盐；黄色沉淀，可用于人工降雨",
+      "attrs": {
+        "formula": "AgI",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "难溶",
+        "pit": "黄色沉淀，可用于人工降雨",
+        "parents": [
+          "Ag",
+          "I"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "AgNO₃",
+            "edgeId": "E-118"
+          },
+          {
+            "formula": "KI",
+            "edgeId": "E-118"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-136",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "碘",
+      "def": "单质·非金属单质；紫黑色固体，易升华；遇淀粉变蓝",
+      "attrs": {
+        "formula": "I₂",
+        "category": "单质",
+        "subtype": "非金属单质",
+        "sol": "—",
+        "pit": "紫黑色固体，易升华；遇淀粉变蓝",
+        "parents": [
+          "I"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Br₂",
+            "edgeId": "E-113"
+          },
+          {
+            "formula": "KI",
+            "edgeId": "E-113"
+          },
+          {
+            "formula": "Cl₂",
+            "edgeId": "E-120"
+          },
+          {
+            "formula": "KI",
+            "edgeId": "E-120"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-137",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "碘化氢",
+      "def": "酸·无氧酸（强酸）；具较强还原性，易被氧化成碘",
+      "attrs": {
+        "formula": "HI",
+        "category": "酸",
+        "subtype": "无氧酸（强酸）",
+        "sol": "易溶",
+        "pit": "具较强还原性，易被氧化成碘",
+        "parents": [
+          "I"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "NaI",
+            "edgeId": "E-121"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-121"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-138",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "碘化钾",
+      "def": "盐·正盐",
+      "attrs": {
+        "formula": "KI",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "",
+        "parents": [
+          "I"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "KBr",
+            "edgeId": "E-113"
+          },
+          {
+            "formula": "I₂",
+            "edgeId": "E-113"
+          },
+          {
+            "formula": "AgI",
+            "edgeId": "E-118"
+          },
+          {
+            "formula": "KNO₃",
+            "edgeId": "E-118"
+          },
+          {
+            "formula": "KCl",
+            "edgeId": "E-120"
+          },
+          {
+            "formula": "I₂",
+            "edgeId": "E-120"
+          },
+          {
+            "formula": "PbI₂",
+            "edgeId": "E-131"
+          },
+          {
+            "formula": "KNO₃",
+            "edgeId": "E-131"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-139",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第一章 物质及其变化/第二节 离子反应",
+      "name": "钡",
+      "def": "单质·金属单质；活泼金属，须隔绝空气保存",
+      "attrs": {
+        "formula": "Ba",
+        "category": "单质",
+        "subtype": "金属单质",
+        "sol": "—",
+        "pit": "活泼金属，须隔绝空气保存",
+        "parents": [
+          "Ba"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "BaO",
+            "edgeId": "E-122"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-140",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氧化钡",
+      "def": "氧化物·碱性氧化物",
+      "attrs": {
+        "formula": "BaO",
+        "category": "氧化物",
+        "subtype": "碱性氧化物",
+        "sol": "—",
+        "pit": "",
+        "parents": [
+          "Ba"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Ba",
+            "edgeId": "E-122"
+          },
+          {
+            "formula": "O₂",
+            "edgeId": "E-122"
+          }
+        ],
+        "down": [
+          {
+            "formula": "Ba(OH)₂",
+            "edgeId": "E-123"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-141",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氢氧化钡",
+      "def": "碱·强碱；可溶强碱，其溶液可导电；八水合物常用",
+      "attrs": {
+        "formula": "Ba(OH)₂",
+        "category": "碱",
+        "subtype": "强碱",
+        "sol": "易溶",
+        "pit": "可溶强碱，其溶液可导电；八水合物常用",
+        "parents": [
+          "Ba"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "BaO",
+            "edgeId": "E-123"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-123"
+          }
+        ],
+        "down": [
+          {
+            "formula": "BaSO₄",
+            "edgeId": "E-124"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-124"
+          },
+          {
+            "formula": "BaCO3",
+            "edgeId": "E-127"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-127"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-142",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/必修第一册/第一章 物质及其变化/第二节 离子反应",
+      "name": "硫酸钡",
+      "def": "盐·正盐；不溶于水也不溶于酸，可作钡餐",
+      "attrs": {
+        "formula": "BaSO₄",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "难溶",
+        "pit": "不溶于水也不溶于酸，可作钡餐",
+        "parents": [
+          "Ba"
+        ],
+        "origin": "species",
+        "containerEvidence": "logic-map"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-062"
+          },
+          {
+            "formula": "BaCl₂",
+            "edgeId": "E-062"
+          },
+          {
+            "formula": "Ba(OH)₂",
+            "edgeId": "E-124"
+          },
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-124"
+          },
+          {
+            "formula": "BaCl₂",
+            "edgeId": "E-125"
+          },
+          {
+            "formula": "Na₂SO₄",
+            "edgeId": "E-125"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-143",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氯化钡",
+      "def": "盐·正盐；检验硫酸根的常用试剂",
+      "attrs": {
+        "formula": "BaCl₂",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "检验硫酸根的常用试剂",
+        "parents": [
+          "Ba"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "BaSO₄",
+            "edgeId": "E-062"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-062"
+          },
+          {
+            "formula": "BaSO₄",
+            "edgeId": "E-125"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-125"
+          },
+          {
+            "formula": "BaCO3",
+            "edgeId": "E-126"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-126"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-144",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "铂",
+      "def": "单质·金属单质；俗称白金，化学性质极稳定，可作催化剂与电极",
+      "attrs": {
+        "formula": "Pt",
+        "category": "单质",
+        "subtype": "金属单质",
+        "sol": "—",
+        "pit": "俗称白金，化学性质极稳定，可作催化剂与电极",
+        "parents": [
+          "Pt"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": []
+      }
+    },
+    {
+      "id": "P-145",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "金",
+      "def": "单质·金属单质；化学性质极稳定，只溶于王水",
+      "attrs": {
+        "formula": "Au",
+        "category": "单质",
+        "subtype": "金属单质",
+        "sol": "—",
+        "pit": "化学性质极稳定，只溶于王水",
+        "parents": [
+          "Au"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": []
+      }
+    },
+    {
+      "id": "P-146",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "汞",
+      "def": "单质·金属单质；常温下唯一呈液态的金属，蒸气有毒",
+      "attrs": {
+        "formula": "Hg",
+        "category": "单质",
+        "subtype": "金属单质",
+        "sol": "—",
+        "pit": "常温下唯一呈液态的金属，蒸气有毒",
+        "parents": [
+          "Hg"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "HgS",
+            "edgeId": "E-128"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-147",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氧化汞",
+      "def": "氧化物·碱性氧化物；红色或黄色固体，受热分解出汞蒸气",
+      "attrs": {
+        "formula": "HgO",
+        "category": "氧化物",
+        "subtype": "碱性氧化物",
+        "sol": "—",
+        "pit": "红色或黄色固体，受热分解出汞蒸气",
+        "parents": [
+          "Hg"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "Hg(NO₃)₂",
+            "edgeId": "E-130"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-130"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-148",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "硫化汞",
+      "def": "盐·正盐；俗称朱砂，极难溶，是汞在自然界的主要存在形式",
+      "attrs": {
+        "formula": "HgS",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "难溶",
+        "pit": "俗称朱砂，极难溶，是汞在自然界的主要存在形式",
+        "parents": [
+          "Hg"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Hg",
+            "edgeId": "E-128"
+          },
+          {
+            "formula": "S",
+            "edgeId": "E-128"
+          },
+          {
+            "formula": "Hg(NO₃)₂",
+            "edgeId": "E-129"
+          },
+          {
+            "formula": "H₂S",
+            "edgeId": "E-129"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-149",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "硝酸汞",
+      "def": "盐·正盐；有毒，使用须通风",
+      "attrs": {
+        "formula": "Hg(NO₃)₂",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "有毒，使用须通风",
+        "parents": [
+          "Hg"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "HgO",
+            "edgeId": "E-130"
+          },
+          {
+            "formula": "HNO₃",
+            "edgeId": "E-130"
+          }
+        ],
+        "down": [
+          {
+            "formula": "HgS",
+            "edgeId": "E-129"
+          },
+          {
+            "formula": "HNO₃",
+            "edgeId": "E-129"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-150",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "铅",
+      "def": "单质·金属单质；密度大、质软，铅蓄电池的负极材料；有毒",
+      "attrs": {
+        "formula": "Pb",
+        "category": "单质",
+        "subtype": "金属单质",
+        "sol": "—",
+        "pit": "密度大、质软，铅蓄电池的负极材料；有毒",
+        "parents": [
+          "Pb"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "Pb(NO₃)₂",
+            "edgeId": "E-134"
+          },
+          {
+            "formula": "Ag",
+            "edgeId": "E-134"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-151",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "氧化铅",
+      "def": "氧化物·碱性氧化物；黄色固体，铅为 +2 价",
+      "attrs": {
+        "formula": "PbO",
+        "category": "氧化物",
+        "subtype": "碱性氧化物",
+        "sol": "—",
+        "pit": "黄色固体，铅为 +2 价",
+        "parents": [
+          "Pb"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "Pb(NO₃)₂",
+            "edgeId": "E-133"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-133"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-152",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "二氧化铅",
+      "def": "氧化物·其他氧化物；棕色固体，强氧化性，铅为 +4 价",
+      "attrs": {
+        "formula": "PbO₂",
+        "category": "氧化物",
+        "subtype": "其他氧化物",
+        "sol": "—",
+        "pit": "棕色固体，强氧化性，铅为 +4 价",
+        "parents": [
+          "Pb"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "PbCl2",
+            "edgeId": "E-135"
+          },
+          {
+            "formula": "Cl₂",
+            "edgeId": "E-135"
+          },
+          {
+            "formula": "H₂O",
+            "edgeId": "E-135"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-153",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "硝酸铅",
+      "def": "盐·正盐；可溶铅盐，有毒",
+      "attrs": {
+        "formula": "Pb(NO₃)₂",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "易溶",
+        "pit": "可溶铅盐，有毒",
+        "parents": [
+          "Pb"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "PbO",
+            "edgeId": "E-133"
+          },
+          {
+            "formula": "HNO₃",
+            "edgeId": "E-133"
+          },
+          {
+            "formula": "Pb",
+            "edgeId": "E-134"
+          },
+          {
+            "formula": "AgNO₃",
+            "edgeId": "E-134"
+          }
+        ],
+        "down": [
+          {
+            "formula": "PbI₂",
+            "edgeId": "E-131"
+          },
+          {
+            "formula": "KNO₃",
+            "edgeId": "E-131"
+          },
+          {
+            "formula": "PbS",
+            "edgeId": "E-132"
+          },
+          {
+            "formula": "NaNO3",
+            "edgeId": "E-132"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-154",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "碘化铅",
+      "def": "盐·正盐；黄色沉淀，溶于热水",
+      "attrs": {
+        "formula": "PbI₂",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "难溶",
+        "pit": "黄色沉淀，溶于热水",
+        "parents": [
+          "Pb"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Pb(NO₃)₂",
+            "edgeId": "E-131"
+          },
+          {
+            "formula": "KI",
+            "edgeId": "E-131"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-155",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "硫化铅",
+      "def": "盐·正盐；黑色沉淀，方铅矿主要成分",
+      "attrs": {
+        "formula": "PbS",
+        "category": "盐",
+        "subtype": "正盐",
+        "sol": "难溶",
+        "pit": "黑色沉淀，方铅矿主要成分",
+        "parents": [
+          "Pb"
+        ],
+        "origin": "species",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Pb(NO₃)₂",
+            "edgeId": "E-132"
+          },
+          {
+            "formula": "Na2S",
+            "edgeId": "E-132"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-156",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "BaCO3",
+      "def": "方程衍生态·",
+      "attrs": {
+        "formula": "BaCO3",
+        "category": "方程衍生态",
+        "subtype": "",
+        "sol": "—",
+        "pit": "",
+        "parents": [],
+        "origin": "equation",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "BaCl₂",
+            "edgeId": "E-126"
+          },
+          {
+            "formula": "Na₂CO₃",
+            "edgeId": "E-126"
+          },
+          {
+            "formula": "Ba(OH)₂",
+            "edgeId": "E-127"
+          },
+          {
+            "formula": "CO₂",
+            "edgeId": "E-127"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-157",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "CaSiO3",
+      "def": "方程衍生态·",
+      "attrs": {
+        "formula": "CaSiO3",
+        "category": "方程衍生态",
+        "subtype": "",
+        "sol": "—",
+        "pit": "",
+        "parents": [],
+        "origin": "equation",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "SiO₂",
+            "edgeId": "E-052"
+          },
+          {
+            "formula": "CaCO₃",
+            "edgeId": "E-052"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-158",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "Cr2(SO4)3",
+      "def": "方程衍生态·",
+      "attrs": {
+        "formula": "Cr2(SO4)3",
+        "category": "方程衍生态",
+        "subtype": "",
+        "sol": "—",
+        "pit": "",
+        "parents": [],
+        "origin": "equation",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "K₂Cr₂O₇",
+            "edgeId": "E-084"
+          },
+          {
+            "formula": "FeSO₄",
+            "edgeId": "E-084"
+          },
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-084"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-159",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "Cu(NO3)2",
+      "def": "方程衍生态·",
+      "attrs": {
+        "formula": "Cu(NO3)2",
+        "category": "方程衍生态",
+        "subtype": "",
+        "sol": "—",
+        "pit": "",
+        "parents": [],
+        "origin": "equation",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "CuO",
+            "edgeId": "E-021"
+          },
+          {
+            "formula": "HNO₃",
+            "edgeId": "E-021"
+          },
+          {
+            "formula": "Cu",
+            "edgeId": "E-107"
+          },
+          {
+            "formula": "AgNO₃",
+            "edgeId": "E-107"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-160",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "CuS",
+      "def": "方程衍生态·",
+      "attrs": {
+        "formula": "CuS",
+        "category": "方程衍生态",
+        "subtype": "",
+        "sol": "—",
+        "pit": "",
+        "parents": [],
+        "origin": "equation",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "H₂S",
+            "edgeId": "E-064"
+          },
+          {
+            "formula": "CuSO₄",
+            "edgeId": "E-064"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-161",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "Fe2(SO4)3",
+      "def": "方程衍生态·",
+      "attrs": {
+        "formula": "Fe2(SO4)3",
+        "category": "方程衍生态",
+        "subtype": "",
+        "sol": "—",
+        "pit": "",
+        "parents": [],
+        "origin": "equation",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "K₂Cr₂O₇",
+            "edgeId": "E-084"
+          },
+          {
+            "formula": "FeSO₄",
+            "edgeId": "E-084"
+          },
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-084"
+          },
+          {
+            "formula": "KMnO₄",
+            "edgeId": "E-089"
+          },
+          {
+            "formula": "FeSO₄",
+            "edgeId": "E-089"
+          },
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-089"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-162",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "K2SO4",
+      "def": "方程衍生态·",
+      "attrs": {
+        "formula": "K2SO4",
+        "category": "方程衍生态",
+        "subtype": "",
+        "sol": "—",
+        "pit": "",
+        "parents": [],
+        "origin": "equation",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "K₂Cr₂O₇",
+            "edgeId": "E-084"
+          },
+          {
+            "formula": "FeSO₄",
+            "edgeId": "E-084"
+          },
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-084"
+          },
+          {
+            "formula": "KMnO₄",
+            "edgeId": "E-089"
+          },
+          {
+            "formula": "FeSO₄",
+            "edgeId": "E-089"
+          },
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-089"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-163",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "KBr",
+      "def": "方程衍生态·",
+      "attrs": {
+        "formula": "KBr",
+        "category": "方程衍生态",
+        "subtype": "",
+        "sol": "—",
+        "pit": "",
+        "parents": [],
+        "origin": "equation",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Br₂",
+            "edgeId": "E-113"
+          },
+          {
+            "formula": "KI",
+            "edgeId": "E-113"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-164",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "LiCl",
+      "def": "方程衍生态·",
+      "attrs": {
+        "formula": "LiCl",
+        "category": "方程衍生态",
+        "subtype": "",
+        "sol": "—",
+        "pit": "",
+        "parents": [],
+        "origin": "equation",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "Li₂CO₃",
+            "edgeId": "E-007"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-007"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-165",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "MnSO4",
+      "def": "方程衍生态·",
+      "attrs": {
+        "formula": "MnSO4",
+        "category": "方程衍生态",
+        "subtype": "",
+        "sol": "—",
+        "pit": "",
+        "parents": [],
+        "origin": "equation",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "KMnO₄",
+            "edgeId": "E-089"
+          },
+          {
+            "formula": "FeSO₄",
+            "edgeId": "E-089"
+          },
+          {
+            "formula": "H₂SO₄",
+            "edgeId": "E-089"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-166",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "NH3·H2O",
+      "def": "方程衍生态·",
+      "attrs": {
+        "formula": "NH3·H2O",
+        "category": "方程衍生态",
+        "subtype": "",
+        "sol": "—",
+        "pit": "",
+        "parents": [],
+        "origin": "equation",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [],
+        "down": [
+          {
+            "formula": "Al(OH)₃",
+            "edgeId": "E-047"
+          },
+          {
+            "formula": "NH₄Cl",
+            "edgeId": "E-047"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-167",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "Na2S",
+      "def": "方程衍生态·",
+      "attrs": {
+        "formula": "Na2S",
+        "category": "方程衍生态",
+        "subtype": "",
+        "sol": "—",
+        "pit": "",
+        "parents": [],
+        "origin": "equation",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "H₂S",
+            "edgeId": "E-063"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-063"
+          }
+        ],
+        "down": [
+          {
+            "formula": "PbS",
+            "edgeId": "E-132"
+          },
+          {
+            "formula": "NaNO3",
+            "edgeId": "E-132"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-168",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "Na2SO3",
+      "def": "方程衍生态·",
+      "attrs": {
+        "formula": "Na2SO3",
+        "category": "方程衍生态",
+        "subtype": "",
+        "sol": "—",
+        "pit": "",
+        "parents": [],
+        "origin": "equation",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "SO₂",
+            "edgeId": "E-060"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-060"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-169",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "NaI",
+      "def": "方程衍生态·",
+      "attrs": {
+        "formula": "NaI",
+        "category": "方程衍生态",
+        "subtype": "",
+        "sol": "—",
+        "pit": "",
+        "parents": [],
+        "origin": "equation",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "HI",
+            "edgeId": "E-121"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-121"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-170",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "NaNO3",
+      "def": "方程衍生态·",
+      "attrs": {
+        "formula": "NaNO3",
+        "category": "方程衍生态",
+        "subtype": "",
+        "sol": "—",
+        "pit": "",
+        "parents": [],
+        "origin": "equation",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "HNO₃",
+            "edgeId": "E-020"
+          },
+          {
+            "formula": "NaOH",
+            "edgeId": "E-020"
+          },
+          {
+            "formula": "AgNO₃",
+            "edgeId": "E-115"
+          },
+          {
+            "formula": "NaBr",
+            "edgeId": "E-115"
+          },
+          {
+            "formula": "AgNO₃",
+            "edgeId": "E-116"
+          },
+          {
+            "formula": "NaCl",
+            "edgeId": "E-116"
+          },
+          {
+            "formula": "Pb(NO₃)₂",
+            "edgeId": "E-132"
+          },
+          {
+            "formula": "Na2S",
+            "edgeId": "E-132"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-171",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "PbCl2",
+      "def": "方程衍生态·",
+      "attrs": {
+        "formula": "PbCl2",
+        "category": "方程衍生态",
+        "subtype": "",
+        "sol": "—",
+        "pit": "",
+        "parents": [],
+        "origin": "equation",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "PbO₂",
+            "edgeId": "E-135"
+          },
+          {
+            "formula": "HCl",
+            "edgeId": "E-135"
+          }
+        ],
+        "down": []
+      }
+    },
+    {
+      "id": "P-172",
+      "subject": "化学",
+      "type": "substance",
+      "container": "化学/非必修一/待归册",
+      "name": "SiF4",
+      "def": "方程衍生态·",
+      "attrs": {
+        "formula": "SiF4",
+        "category": "方程衍生态",
+        "subtype": "",
+        "sol": "—",
+        "pit": "",
+        "parents": [],
+        "origin": "equation",
+        "containerEvidence": "none"
+      },
+      "path": {
+        "up": [
+          {
+            "formula": "SiO₂",
+            "edgeId": "E-051"
+          },
+          {
+            "formula": "HF",
+            "edgeId": "E-051"
+          }
+        ],
+        "down": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,383 @@
+{
+  "schema": "workbench/node-edge/v1",
+  "subject": "化学",
+  "verifies": [
+    {
+      "id": "V-001",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "edge",
+          "id": "E-062",
+          "basis": "卡片 why/see 与该反应离子式或两端物质一致"
+        }
+      ],
+      "result": "离子反应的实质",
+      "source": "HX-02"
+    },
+    {
+      "id": "V-002",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "point",
+          "id": "P-069",
+          "basis": "卡片文本检验该物质的性质或检验方法"
+        }
+      ],
+      "result": "氧化还原的电子转移",
+      "source": "HX-03"
+    },
+    {
+      "id": "V-003",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "edge",
+          "id": "E-030",
+          "basis": "卡片 why/see 与该反应离子式或两端物质一致"
+        }
+      ],
+      "result": "钠与水、钠在空气中燃烧",
+      "source": "HX-04"
+    },
+    {
+      "id": "V-004",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "edge",
+          "id": "E-066",
+          "basis": "卡片 why/see 与该反应离子式或两端物质一致"
+        }
+      ],
+      "result": "氯水的漂白性",
+      "source": "HX-05"
+    },
+    {
+      "id": "V-005",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "point",
+          "id": "P-069",
+          "basis": "卡片文本检验该物质的性质或检验方法"
+        }
+      ],
+      "result": "Fe²⁺与 Fe³⁺的检验",
+      "source": "HX-07"
+    },
+    {
+      "id": "V-006",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "edge",
+          "id": "E-042",
+          "basis": "卡片 why/see 与该反应离子式或两端物质一致"
+        }
+      ],
+      "result": "铝与氢氧化钠溶液的反应",
+      "source": "HX-08"
+    },
+    {
+      "id": "V-007",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "point",
+          "id": "P-039",
+          "basis": "卡片文本检验该物质的性质或检验方法"
+        }
+      ],
+      "result": "钠镁铝金属性的比较",
+      "source": "HX-09"
+    },
+    {
+      "id": "V-008",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "point",
+          "id": "P-043",
+          "basis": "卡片文本检验该物质的性质或检验方法"
+        }
+      ],
+      "result": "电解质溶液的导电性",
+      "source": "HX-10"
+    },
+    {
+      "id": "V-009",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "point",
+          "id": "P-002",
+          "basis": "卡片文本检验该物质的性质或检验方法"
+        }
+      ],
+      "result": "氢氧化铁胶体的制备与丁达尔效应",
+      "source": "HX-LAB-1.1"
+    },
+    {
+      "id": "V-010",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "point",
+          "id": "P-043",
+          "basis": "卡片文本检验该物质的性质或检验方法"
+        }
+      ],
+      "result": "电解质溶液的导电性",
+      "source": "HX-LAB-1.2"
+    },
+    {
+      "id": "V-011",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "edge",
+          "id": "E-125",
+          "basis": "卡片 why/see 与该反应离子式或两端物质一致"
+        }
+      ],
+      "result": "硫酸钠与氯化钡的离子反应",
+      "source": "HX-LAB-1.3"
+    },
+    {
+      "id": "V-012",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "edge",
+          "id": "E-029",
+          "basis": "卡片 why/see 与该反应离子式或两端物质一致"
+        }
+      ],
+      "result": "钠的取用、切割与表面氧化",
+      "source": "HX-LAB-2.1"
+    },
+    {
+      "id": "V-013",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "edge",
+          "id": "E-029",
+          "basis": "卡片 why/see 与该反应离子式或两端物质一致"
+        }
+      ],
+      "result": "钠在空气中加热",
+      "source": "HX-LAB-2.2"
+    },
+    {
+      "id": "V-014",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "edge",
+          "id": "E-024",
+          "basis": "卡片 why/see 与该反应离子式或两端物质一致"
+        }
+      ],
+      "result": "过氧化钠与水反应",
+      "source": "HX-LAB-2.3"
+    },
+    {
+      "id": "V-015",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "point",
+          "id": "P-025",
+          "basis": "卡片文本检验该物质的性质或检验方法"
+        }
+      ],
+      "result": "碳酸钠与碳酸氢钠的性质对比",
+      "source": "HX-LAB-2.4"
+    },
+    {
+      "id": "V-016",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "edge",
+          "id": "E-031",
+          "basis": "卡片 why/see 与该反应离子式或两端物质一致"
+        }
+      ],
+      "result": "碳酸钠与碳酸氢钠的热稳定性",
+      "source": "HX-LAB-2.5"
+    },
+    {
+      "id": "V-017",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "point",
+          "id": "P-043",
+          "basis": "卡片文本检验该物质的性质或检验方法"
+        }
+      ],
+      "result": "焰色试验",
+      "source": "HX-LAB-2.6"
+    },
+    {
+      "id": "V-018",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "edge",
+          "id": "E-065",
+          "basis": "卡片 why/see 与该反应离子式或两端物质一致"
+        }
+      ],
+      "result": "氢气在氯气中燃烧",
+      "source": "HX-LAB-2.7"
+    },
+    {
+      "id": "V-019",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "edge",
+          "id": "E-066",
+          "basis": "卡片 why/see 与该反应离子式或两端物质一致"
+        }
+      ],
+      "result": "干燥氯气与湿润有色纸条的作用",
+      "source": "HX-LAB-2.8"
+    },
+    {
+      "id": "V-020",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "edge",
+          "id": "E-116",
+          "basis": "卡片 why/see 与该反应离子式或两端物质一致"
+        }
+      ],
+      "result": "氯离子的检验",
+      "source": "HX-LAB-2.9"
+    },
+    {
+      "id": "V-021",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "edge",
+          "id": "E-094",
+          "basis": "卡片 why/see 与该反应离子式或两端物质一致"
+        }
+      ],
+      "result": "氢氧化铁与氢氧化亚铁的生成",
+      "source": "HX-LAB-3.1"
+    },
+    {
+      "id": "V-022",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "point",
+          "id": "P-103",
+          "basis": "卡片文本检验该物质的性质或检验方法"
+        }
+      ],
+      "result": "KSCN 检验 Fe³⁺",
+      "source": "HX-LAB-3.2"
+    },
+    {
+      "id": "V-023",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "edge",
+          "id": "E-092",
+          "basis": "卡片 why/see 与该反应离子式或两端物质一致"
+        }
+      ],
+      "result": "Fe³⁺ 与 Fe²⁺ 的相互转化",
+      "source": "HX-LAB-3.3"
+    },
+    {
+      "id": "V-024",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "edge",
+          "id": "E-041",
+          "basis": "卡片 why/see 与该反应离子式或两端物质一致"
+        }
+      ],
+      "result": "铝与盐酸的反应",
+      "source": "HX-LAB-3.4"
+    },
+    {
+      "id": "V-025",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "point",
+          "id": "P-001",
+          "basis": "卡片文本检验该物质的性质或检验方法"
+        }
+      ],
+      "result": "铝、氧化铝与氢氧化钠溶液的反应",
+      "source": "HX-LAB-3.5"
+    },
+    {
+      "id": "V-026",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "edge",
+          "id": "E-097",
+          "basis": "卡片 why/see 与该反应离子式或两端物质一致"
+        }
+      ],
+      "result": "铁及其化合物的性质",
+      "source": "HX-LAB-2"
+    },
+    {
+      "id": "V-027",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "point",
+          "id": "P-001",
+          "basis": "卡片文本检验该物质的性质或检验方法"
+        }
+      ],
+      "result": "铁与水蒸气的反应",
+      "source": "HX-LAB-3.5"
+    },
+    {
+      "id": "V-028",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "edge",
+          "id": "E-113",
+          "basis": "卡片 why/see 与该反应离子式或两端物质一致"
+        }
+      ],
+      "result": "卤素单质间的置换反应",
+      "source": "HX-LAB-4.1"
+    },
+    {
+      "id": "V-029",
+      "kind": "experiment",
+      "verifies": [
+        {
+          "type": "point",
+          "id": "P-039",
+          "basis": "卡片文本检验该物质的性质或检验方法"
+        }
+      ],
+      "result": "同周期、同主族元素性质的递变",
+      "source": "HX-LAB-3"
+    }
+  ]
+}

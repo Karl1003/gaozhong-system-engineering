@@ -1,0 +1,69 @@
+{
+ "title": "必修一讲义补缺（五科）",
+ "created": "2026-12-14",
+ "target": "knowledge",
+ "source": "内容线：数学/物理/生物/语文各一名子智能体，化学与校验由主线完成",
+ "summary": "必修一讲义补缺：语文10节、数学11节、物理11节、化学1节、生物11节，共 44 节、88 道自测、待核 0 条；只写上一批（已并库 55 节）未覆盖的节，结构与 teach-*.v1.json 一致。候选包，未改 应用/ 与 子台数据。",
+ "subjects": [
+  {
+   "subject": "语文",
+   "book": "必修上册（统编版）",
+   "file": "语文/讲义-语文.json",
+   "sections": 10,
+   "quizzes": 20,
+   "pending": 0
+  },
+  {
+   "subject": "数学",
+   "book": "必修第一册（人教A版）",
+   "file": "数学/讲义-数学.json",
+   "sections": 11,
+   "quizzes": 22,
+   "pending": 0
+  },
+  {
+   "subject": "物理",
+   "book": "必修第一册（人教版2019）",
+   "file": "物理/讲义-物理.json",
+   "sections": 11,
+   "quizzes": 22,
+   "pending": 0
+  },
+  {
+   "subject": "化学",
+   "book": "必修第一册（人教版2019）",
+   "file": "化学/讲义-化学.json",
+   "sections": 1,
+   "quizzes": 2,
+   "pending": 0
+  },
+  {
+   "subject": "生物",
+   "book": "必修1 分子与细胞（人教版2019）",
+   "file": "生物/讲义-生物.json",
+   "sections": 11,
+   "quizzes": 22,
+   "pending": 0
+  }
+ ],
+ "files": [
+  "manifest.json",
+  "规范-补.md",
+  "校验.py",
+  "build-manifest.py",
+  "报告.md",
+  "语文/讲义-语文.json",
+  "语文/待核-语文.md",
+  "数学/讲义-数学.json",
+  "数学/待核-数学.md",
+  "物理/讲义-物理.json",
+  "物理/待核-物理.md",
+  "化学/讲义-化学.json",
+  "化学/待核-化学.md",
+  "生物/讲义-生物.json",
+  "生物/待核-生物.md"
+ ],
+ "verified": "python 校验.py → 字段齐全、每节自测恰 2 题、id 唯一、选择题答案在 A–D、无 Markdown 标记与占位词、待核文件齐全；答案正确性由作者自查并报依据，主线抽查。",
+ "constraint": "只写 收件箱/20261214-必修一讲义-补/，未改 应用/、content/、子台数据/，未提交 git。",
+ "status": "待主线验收"
+}

@@ -129,15 +129,38 @@
 5. `学业工作台\应用\contracts\module-contract.json`：每个模块的 `source / style / data / acceptance`。
 6. `学业工作台\法\下位法\法治总览.md`：现行 7 法版本表、未决 3 项、已定口径。**只读这一页，不逐件读法**；开工前跑 `学业工作台\法\执行器` 三件套（首复审／法治测试 9 组／合宪自检 5 项，项数以脚本末行为准），全绿才算可开工。
 
-改完运行两个闸门，都 0 FAIL 才算可交付：
+改完跑闸门，**全部 0 FAIL** 才算可交付。现行共 10 道（2026-12-14 校准；旧文写「两个」，与事实不符）：
 
 ```powershell
 cd E:\高中系统工程\学业工作台\应用
-python scripts\check-engineering-contract.py   # 模块契约
-node   scripts\check-paths.mjs                 # 盘符路径／退场路径（WARN 可留，FAIL 必须清零）
+python scripts\check-engineering-contract.py   # 1
+node   scripts\check-paths.mjs                 # 2
+node   scripts\check-numbers.mjs               # 3
+node   scripts\check-render.mjs                # 4
+node   scripts\check-bases.mjs                 # 5
+node   scripts\check-style-diff.mjs            # 6
+node   scripts\check-motion.mjs                # 7
+node   scripts\check-subview-attribution.mjs   # 8
+node   scripts\check-actions.mjs               # 9
+node   scripts\check-contrast.js               # 10
 ```
 
+| # | 闸门 | 判据（红了就是这条不成立） | 通过口径 |
+| --- | --- | --- | --- |
+| 1 | `check-engineering-contract.py` | `contracts/module-contract.json` 里每个模块的 `source / style / data / acceptance` 四键齐全，且引用的文件真实存在 | PASS 62 / FAIL 0 |
+| 2 | `check-paths.mjs` | 代码与页面里不出现盘符绝对路径（T1）、不出现已退场路径（T2）；路径一律从脚本自身位置推导 | FAIL 0；WARN 只许是文档里的历史路径引用 |
+| 3 | `check-numbers.mjs` | 板块数/卡数/题数/模型数/术语数/工具数只由 `src/data.js` 的 manifest 派生，`src/` 与 `config/` 源码不得再写这些数（含千分位、含注释） | FAIL 0 |
+| 4 | `check-render.mjs` | ① 无 hash 打开 `index.html`，`#view` 必须有子节点（防 applyRoute 早退白屏）；② 各主路径渲染文本里不出现实体编号（卡号/板块号/实验号/题号） | 14 条路径全过 |
+| 5 | `check-bases.mjs` | 六基底各有 `id/name/semantic/doctrine/spec/recipe` 与五项差异字段；`recipe` ≥2 条、`share` 整数合计 100；冷光含四血脉、零紫粉；**`--r/--bw/--font-body` 只在 `[data-base]` 块定义，其他 css 出现即越权** | PASS；越权 0 处（扫描 12 份 css） |
+| 6 | `check-style-diff.mjs` | 六基底两两比较 `font/radius/borderW/shadow/motif`，任一对差异项 <3 即 FAIL | 每对差异 ≥3 项 |
+| 7 | `check-motion.mjs` | 动效只有 `styles/depth.css` + `config/settings.js` 一套；`--px/--py/--sy` 只由 settings.js 写；三维层次与 `:active` 回弹存在；reduce 块同时复位 animation/transition/transform/perspective；只用 transform/opacity；过渡 ≤400ms | FAIL 0 |
+| 8 | `check-subview-attribution.mjs` | 模型视图必须按学科切片：各科 own 条目 subject 等于本科目；六科 own 之和 + 跨科 = 模型总数；`src/subview.js` 真的调 `SVFilter` | FAIL 0 |
+| 9 | `check-actions.mjs` | `src/` 里出现的每个动作都有登记，导航动作都在册，无未登记字符串动作 | FAIL 0（现 83 动作 / 85 登记 / 9 导航） |
+| 10 | `check-contrast.js` | `theme.css` 日/夜默认令牌 + `bases.css` 的 base/theme 令牌：`--tx2/--tx3` 对 `--bg`、`--panel` ≥4.5:1；`--acc` ≥3.0:1 | 20/20 |
+
 `check-paths` 的 FAIL 只认代码与页面；`WARN` 是文档里的绝对路径引用，允许留。新增白名单须写 `why`，白名单是账不是掩盖。
+
+未纳入这 10 道的两个：`check-modules.mjs`（`app.js` 2,378 行超 1,500 仍红，U-40 待拆）；`check-library-sync.mjs`（在仓库根跑，管 `.gitignore` 与 `.obsidian/app.json` 是否藏同一批目录，发版前单独跑）。
 
 启动三位一体：双击 `学业工作台\启动学业工作台.cmd`，会同时起 `8772` 静态服务与 `8090` 工具箱服务，并打开工具箱页。`工具链\巧传成范\启动巧传成范.cmd` 只转调这个入口。
 

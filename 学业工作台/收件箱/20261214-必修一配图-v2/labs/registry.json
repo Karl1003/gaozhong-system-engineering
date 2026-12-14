@@ -1,0 +1,286 @@
+{
+ "lucide": {
+  "timer": "https://unpkg.com/lucide-static@latest/icons/timer.svg",
+  "ruler": "https://unpkg.com/lucide-static@latest/icons/ruler.svg",
+  "box": "https://unpkg.com/lucide-static@latest/icons/box.svg",
+  "rectangle-horizontal": "https://unpkg.com/lucide-static@latest/icons/rectangle-horizontal.svg",
+  "weight": "https://unpkg.com/lucide-static@latest/icons/weight.svg",
+  "beaker": "https://unpkg.com/lucide-static@latest/icons/beaker.svg",
+  "pipette": "https://unpkg.com/lucide-static@latest/icons/pipette.svg",
+  "flashlight": "https://unpkg.com/lucide-static@latest/icons/flashlight.svg",
+  "battery": "https://unpkg.com/lucide-static@latest/icons/battery.svg",
+  "lightbulb": "https://unpkg.com/lucide-static@latest/icons/lightbulb.svg",
+  "test-tube": "https://unpkg.com/lucide-static@latest/icons/test-tube.svg",
+  "slice": "https://unpkg.com/lucide-static@latest/icons/slice.svg",
+  "pill-bottle": "https://unpkg.com/lucide-static@latest/icons/pill-bottle.svg",
+  "flame": "https://unpkg.com/lucide-static@latest/icons/flame.svg",
+  "thermometer": "https://unpkg.com/lucide-static@latest/icons/thermometer.svg",
+  "scale": "https://unpkg.com/lucide-static@latest/icons/scale.svg"
+ },
+ "registry": {
+  "ticker": {
+   "label": "打点计时器",
+   "source": "lucide",
+   "lucide": "timer",
+   "note": "近似件：打点计时器以 timer 线性图标示意；Commons 无打点计时器矢量件"
+  },
+  "ruler": {
+   "label": "刻度尺",
+   "source": "lucide",
+   "lucide": "ruler"
+  },
+  "stand": {
+   "label": "铁架台",
+   "source": "builtin",
+   "note": "近似件：自绘竖杆底座夹具"
+  },
+  "cart": {
+   "label": "小车",
+   "source": "lucide",
+   "lucide": "box",
+   "note": "近似件：小车以 box 图标加自绘滚轮示意"
+  },
+  "spring": {
+   "label": "弹簧",
+   "source": "builtin",
+   "note": "近似件：自绘锯齿弹簧"
+  },
+  "block": {
+   "label": "木块",
+   "source": "lucide",
+   "lucide": "box"
+  },
+  "board": {
+   "label": "木板",
+   "source": "lucide",
+   "lucide": "rectangle-horizontal",
+   "note": "近似件：木板以横矩形示意"
+  },
+  "track": {
+   "label": "轨道",
+   "source": "builtin",
+   "note": "近似件：自绘带导轨木板"
+  },
+  "weights": {
+   "label": "砝码",
+   "source": "lucide",
+   "lucide": "weight"
+  },
+  "烧杯": {
+   "label": "烧杯",
+   "source": "lucide",
+   "lucide": "beaker"
+  },
+  "小烧杯": {
+   "label": "小烧杯",
+   "source": "lucide",
+   "lucide": "beaker"
+  },
+  "酒精灯": {
+   "label": "酒精灯",
+   "source": "builtin",
+   "note": "近似件：自绘灯身加 flame 火苗"
+  },
+  "三脚架": {
+   "label": "三脚架",
+   "source": "builtin",
+   "note": "近似件：自绘三腿环架；Commons 无开放矢量件（命中为相机三脚架/数学示意图）"
+  },
+  "陶土网": {
+   "label": "陶土网",
+   "source": "builtin",
+   "note": "近似件：自绘网状圆片"
+  },
+  "胶头滴管": {
+   "label": "胶头滴管",
+   "source": "lucide",
+   "lucide": "pipette"
+  },
+  "激光笔": {
+   "label": "激光笔",
+   "source": "lucide",
+   "lucide": "flashlight",
+   "note": "近似件：激光笔以 flashlight 示意"
+  },
+  "石墨电极": {
+   "label": "石墨电极",
+   "source": "builtin",
+   "note": "近似件：自绘电极棒"
+  },
+  "电源": {
+   "label": "电源",
+   "source": "lucide",
+   "lucide": "battery"
+  },
+  "小灯泡": {
+   "label": "小灯泡",
+   "source": "lucide",
+   "lucide": "lightbulb"
+  },
+  "导线": {
+   "label": "导线",
+   "source": "builtin",
+   "note": "近似件：自绘导线折线"
+  },
+  "药匙": {
+   "label": "药匙",
+   "source": "builtin",
+   "note": "近似件：自绘匙柄匙碗"
+  },
+  "试管": {
+   "label": "试管",
+   "source": "lucide",
+   "lucide": "test-tube"
+  },
+  "镊子": {
+   "label": "镊子",
+   "source": "builtin",
+   "note": "近似件：自绘两臂镊子"
+  },
+  "滤纸": {
+   "label": "滤纸",
+   "source": "builtin",
+   "note": "近似件：自绘矩形滤纸"
+  },
+  "小刀": {
+   "label": "小刀",
+   "source": "lucide",
+   "lucide": "slice",
+   "note": "近似件：小刀以 slice 图标示意"
+  },
+  "玻璃片": {
+   "label": "玻璃片",
+   "source": "builtin",
+   "note": "近似件：自绘薄片"
+  },
+  "试剂瓶": {
+   "label": "试剂瓶",
+   "source": "lucide",
+   "lucide": "pill-bottle",
+   "note": "近似件：试剂瓶以 pill-bottle 示意"
+  },
+  "坩埚": {
+   "label": "坩埚",
+   "source": "builtin",
+   "note": "近似件：自绘坩埚；Commons 无开放矢量件（仅 OFL/Apache 符号字形与 CC BY-SA 线稿）"
+  },
+  "泥三角": {
+   "label": "泥三角",
+   "source": "builtin",
+   "note": "近似件：自绘三角支架；Commons 无开放矢量件"
+  },
+  "坩埚钳": {
+   "label": "坩埚钳",
+   "source": "builtin",
+   "note": "近似件：自绘长柄钳"
+  },
+  "火柴": {
+   "label": "火柴",
+   "source": "lucide",
+   "lucide": "flame"
+  },
+  "pH试纸": {
+   "label": "pH 试纸",
+   "source": "builtin",
+   "note": "近似件：自绘试纸色块条"
+  },
+  "温度计": {
+   "label": "温度计",
+   "source": "lucide",
+   "lucide": "thermometer"
+  },
+  "试管夹": {
+   "label": "试管夹",
+   "source": "builtin",
+   "note": "近似件：自绘夹持器"
+  },
+  "铁架台": {
+   "label": "铁架台",
+   "source": "builtin",
+   "note": "近似件：自绘竖杆底座夹具"
+  },
+  "导管": {
+   "label": "导管",
+   "source": "builtin",
+   "note": "近似件：自绘导气管"
+  },
+  "铂丝": {
+   "label": "铂丝",
+   "source": "builtin",
+   "note": "近似件：自绘丝环"
+  },
+  "蓝色钴玻璃": {
+   "label": "蓝色钴玻璃",
+   "source": "builtin",
+   "note": "近似件：自绘蓝片"
+  },
+  "集气瓶": {
+   "label": "集气瓶",
+   "source": "builtin",
+   "note": "近似件：自绘广口瓶；Commons 无开放矢量件（仅 CC BY-SA 线稿与照片）"
+  },
+  "量筒": {
+   "label": "量筒",
+   "source": "commons",
+   "commons": "cylinder-dbcls-mono",
+   "license": "CC BY 4.0",
+   "attribution": "DataBase Center for Life Science (DBCLS), CC BY 4.0",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/202003_Laboratory_instrument_graduated_cylinder_mono.svg",
+   "note": "Commons CC BY 4.0：DBCLS 量筒矢量件"
+  },
+  "玻璃棒": {
+   "label": "玻璃棒",
+   "source": "builtin",
+   "note": "近似件：自绘搅拌棒"
+  },
+  "容量瓶": {
+   "label": "容量瓶",
+   "source": "commons",
+   "commons": "volumetric-flask-pd",
+   "license": "Public domain",
+   "attribution": "Offnfopt, Public domain",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Volumetric_flask_icon.svg",
+   "note": "Commons PD：Offnfopt 容量瓶矢量件"
+  },
+  "天平": {
+   "label": "天平",
+   "source": "lucide",
+   "lucide": "scale",
+   "note": "Commons 唯一 CC0 件为带问号与数字的示意图，不可用；保留 Lucide scale"
+  },
+  "砂纸": {
+   "label": "砂纸",
+   "source": "builtin",
+   "note": "近似件：自绘粗糙片"
+  },
+  "水槽": {
+   "label": "水槽",
+   "source": "builtin",
+   "note": "近似件：自绘槽体；Commons 仅有 PD 历史照片光栅，无开放矢量件"
+  },
+  "点滴板": {
+   "label": "点滴板",
+   "source": "builtin",
+   "note": "近似件：自绘多孔板；Commons 仅见带渐变滤镜的 CC0 阴影插画，不宜内联，未采用"
+  },
+  "试管架": {
+   "label": "试管架",
+   "source": "commons",
+   "commons": "rack-nih",
+   "license": "Public domain",
+   "attribution": "Ryan Kissinger / NIAID, Public domain",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Test_Tube_Rack_%28NIH_BioArt_516_-_636554%29.svg",
+   "note": "Commons PD：NIH BioArt 试管架矢量件"
+  }
+ },
+ "commonsRegister": [
+  {
+   "slug": "burette-pd",
+   "label": "滴定管",
+   "license": "Public domain",
+   "attribution": "Mysid (original by Quantockgoblin), Public domain",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Burette.svg",
+   "note": "必修一未用到，仅登记不落图"
+  }
+ ]
+}

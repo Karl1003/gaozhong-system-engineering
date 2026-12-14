@@ -47,6 +47,19 @@ const labs = cards.map((c) => {
   };
 });
 
+/* 教材里「思考与讨论（图3-5）」与「实验3-5」同号，直接派生会撞 id；
+   同号第二条起加 b/c 后缀，保证 43 条实验卡 id 唯一。 */
+const used = new Set();
+for (const l of labs) {
+  if (!used.has(l.id)) { used.add(l.id); continue; }
+  let n = 0;
+  let next = l.id;
+  while (used.has(next)) next = l.id + 'bcdefgh'[n++];
+  l.id = next;
+  used.add(next);
+}
+for (const l of labs) l.fig = l.id;
+
 const bad = labs.filter((l) => !l.title || !l.steps.length || !l.why);
 if (bad.length) {
   console.error('字段不完整：' + bad.map((b) => b.id).join(', '));

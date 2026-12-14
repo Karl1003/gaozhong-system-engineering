@@ -1,0 +1,33 @@
+{
+  "schema": "workbench/intake-manifest/v1",
+  "target": "knowledge",
+  "title": "化学「节点—边」试点数据表（必修一口径）",
+  "generated": "2026-12-14",
+  "basis": "规划/学科知识分级与最小单元-v1.0.md §1、§4、§5、§6",
+  "inputs": [
+    "E:\\高中系统工程\\学业工作台\\content\\knowledge\\periodic-table.json",
+    "E:\\高中系统工程\\学业工作台\\应用\\data\\sections-content.js",
+    "E:\\高中系统工程\\学业工作台\\应用\\data\\curriculum.js",
+    "E:\\高中系统工程\\学业工作台\\应用\\data\\labs.js",
+    "E:\\高中系统工程\\学业工作台\\应用\\data\\subview\\textbook-HX.js",
+    "E:\\高中系统工程\\学业工作台\\收件箱\\20261214-必修一逻辑地图\\化学\\目录-化学.json"
+  ],
+  "stats": {
+    "raw_species": 166,
+    "raw_equations": 137,
+    "points_total": 172,
+    "points_species": 155,
+    "points_equation_origin": 17,
+    "species_dup_groups": 11,
+    "equation_dup_groups": 2,
+    "edges_total": 135,
+    "N1_dangling_edges": 20,
+    "N1_dangling_endpoints": 25,
+    "N2_dangling_edges": 0,
+    "orphan_points_card": 165,
+    "orphan_points_unreferenced_by_edge": 21,
+    "verify_attached": 29,
+    "verify_pending": 4,
+    "lab_cards_total": 33
+  }
+}

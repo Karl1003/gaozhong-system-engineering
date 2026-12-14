@@ -33,12 +33,15 @@ const ROUTES = [
   { hash: '#build', name: '法依程式' },
   { hash: '#toolbox', name: '巧传成范' },
   { hash: '#subject/HX', name: '学科页' },
-  { hash: '#subject/SX/deepen', name: '深化视图' },
+  { hash: '#subject/SX/deepen', name: '深化视图', figs: true },
+  { hash: '#subject/HX/deepen', name: '化学深化', figs: true },
   { hash: '#subject/SX/model', name: '模型视图' },
   { hash: '#subject/HX/textbook', name: '教材目录' },
   { hash: '#board/HX-B01', name: '板块页' },
   { hash: '#card/HX-GN-001', name: '卡片页' },
-  { hash: '#lab/WL-01', name: '实验卡' }
+  { hash: '#card/SX-GN-315', name: '四段卡', figs: true },
+  { hash: '#lab/WL-01', name: '实验卡', figs: true },
+  { hash: '#lab/HX-LAB-3.5b', name: '实验卡·同号图' , figs: true }
 ];
 
 function dump(hash) {
@@ -72,7 +75,19 @@ for (const route of ROUTES) {
   if (route.hash && text.includes('这个地址没有对应页面')) fails.push(`${route.name}（${route.hash}）落到了「找不到」页`);
   const ids = [...new Set(text.match(ID_RE) || [])];
   if (ids.length) fails.push(`${route.name}（${route.hash}）可见文本里有编号：${ids.slice(0, 6).join(' ')}`);
-  rows.push(`${route.name.padEnd(6, ' ')} ${String((route.hash || '(无 hash)')).padEnd(22, ' ')} 文本 ${String(text.length).padStart(6)} 字  #view ${inner ? '有内容' : '空'}`);
+
+  /* 判据三：图位必须真有图——每个 data-fig-slot 里都要有 data-fig-img 且 src 指向存在的文件 */
+  const slots = [...dom.matchAll(/<figure[^>]*data-fig-slot[^>]*>([\s\S]*?)<\/figure>/g)].map((m) => m[1]);
+  let figOk = 0;
+  for (const slot of slots) {
+    const src = (slot.match(/<img[^>]*data-fig-img[^>]*src="([^"]+)"/) || [])[1];
+    if (!src) { fails.push(`${route.name}（${route.hash}）有图位但 img 没有 src`); continue; }
+    const file = path.join(APP, decodeURIComponent(src).replace(/^\.?\//, ''));
+    if (!fs.existsSync(file)) { fails.push(`${route.name}（${route.hash}）图位 src 指向的文件不存在：${src}`); continue; }
+    figOk++;
+  }
+  if (route.figs && !slots.length) fails.push(`${route.name}（${route.hash}）应有配图位，实际 0 个`);
+  rows.push(`${route.name.padEnd(6, ' ')} ${String((route.hash || '(无 hash)')).padEnd(22, ' ')} 文本 ${String(text.length).padStart(6)} 字  #view ${inner ? '有内容' : '空'}${route.figs ? `  图位 ${figOk}/${slots.length}` : ''}`);
 }
 
 for (const row of rows) console.log(' ' + row);

@@ -73,7 +73,25 @@ const purpleGrad = (coldCss.match(/gradient[^;]*?(purple|pink|#(?:[89a-f][0-9a-f
 if (purpleGrad) fails.push(`冷光核样式含紫粉渐变 ${purpleGrad} 处`);
 
 const recipeCount = bases.reduce((n, b) => n + (Array.isArray(b.recipe) ? b.recipe.length : 0), 0);
-console.log(`基底：${bases.length} 条（${names.join(' / ')}）；配方条目 ${recipeCount} 条；冷光核紫粉 ${magenta.length} 处；改名「自然」${names.includes('自然') ? 'OK' : 'FAIL'}`);
+
+/* 令牌优先级（docs\风格契约.md 八）：--r/--bw/--font-body 只在基底块里定义；
+   模块与页面 css 里出现这些变量的定义就是越权，把基底默认值顶掉。 */
+const TOKEN_OWNERS = new Set(['bases.css', 'archive.css']);
+const tokenFiles = fs.readdirSync(path.join(APP, 'styles')).filter((f) => f.endsWith('.css') && !TOKEN_OWNERS.has(f));
+for (const f of tokenFiles) {
+  const lines = fs.readFileSync(path.join(APP, 'styles', f), 'utf8').split('\n');
+  const bad = new Set();
+  for (const line of lines) {
+    const hits = line.match(/(?:^|[;{\s])(--r|--bw|--font-body)\s*:/g) || [];
+    if (!hits.length) continue;
+    /* 骨架层（[data-skel]）管结构，允许它定描边宽度；其余越权 */
+    if (/\[data-skel=/.test(line) && hits.every((h) => /--bw/.test(h))) continue;
+    hits.forEach((h) => bad.add(h.trim().replace(/:$/, '')));
+  }
+  if (bad.size) fails.push(`styles/${f} 里定义了基底令牌 ${[...bad].join(' ')}，越权（令牌只在 [data-base] 块）`);
+}
+
+console.log(`基底：${bases.length} 条（${names.join(' / ')}）；配方条目 ${recipeCount} 条；冷光核紫粉 ${magenta.length} 处；改名「自然」${names.includes('自然') ? 'OK' : 'FAIL'}；令牌越权扫描 ${tokenFiles.length} 份 css`);
 if (fails.length) {
   console.log(`check-bases：FAIL ${fails.length}\n - ${fails.join('\n - ')}`);
   process.exit(1);

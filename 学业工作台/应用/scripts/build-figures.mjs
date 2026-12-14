@@ -1,0 +1,63 @@
+/* build-figures.mjs — 配图并库：content/knowledge/figures.json（唯一源）→ 应用/assets/figures + data/figures.js
+   用法：node scripts/build-figures.mjs [--check]
+   --check 只校验：清单里的每张图源文件在收件箱、许可字段齐全、目标文件已同步。 */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const APP = path.resolve(import.meta.dirname, '..');
+const PRODUCT = path.resolve(APP, '..');
+const CHECK = process.argv.includes('--check');
+const REG = path.join(PRODUCT, 'content', 'knowledge', 'figures.json');
+const OUTDIR = path.join(APP, 'assets', 'figures');
+const OUTJS = path.join(APP, 'data', 'figures.js');
+
+const reg = JSON.parse(fs.readFileSync(REG, 'utf8'));
+const items = reg.items || [];
+const fails = [];
+const seen = new Set();
+let copied = 0;
+
+for (const it of items) {
+  for (const f of ['id', 'file', 'title', 'subject', 'kind', 'license', 'attribution']) {
+    if (!it[f] || !String(it[f]).trim()) fails.push(`${it.id || '?'} 缺字段 ${f}`);
+  }
+  if (seen.has(it.id)) fails.push(`id 重复：${it.id}`);
+  seen.add(it.id);
+  const src = path.join(PRODUCT, it.src?.replace(/^[\\/]+/, '') || '', it.file);
+  if (!fs.existsSync(src)) { fails.push(`${it.id} 源文件不存在：${path.relative(PRODUCT, src)}`); continue; }
+  const dst = path.join(OUTDIR, it.subject.toLowerCase(), it.file);
+  if (CHECK) {
+    if (!fs.existsSync(dst)) fails.push(`${it.id} 未并库：assets/figures/${it.subject.toLowerCase()}/${it.file}`);
+    continue;
+  }
+  fs.mkdirSync(path.dirname(dst), { recursive: true });
+  fs.copyFileSync(src, dst);
+  copied++;
+}
+
+if (CHECK) {
+  console.log(`build-figures --check：清单 ${items.length} 张，问题 ${fails.length}`);
+  if (fails.length) { fails.forEach((f) => console.log(' - ' + f)); process.exit(1); }
+  console.log('build-figures --check：PASS');
+  process.exit(0);
+}
+
+const map = {};
+for (const it of items) {
+  map[it.id] = {
+    file: `${it.subject.toLowerCase()}/${it.file}`,
+    title: it.title,
+    subject: it.subject,
+    kind: it.kind,
+    license: it.license,
+    attribution: it.attribution,
+    source: it.source || '',
+    source_url: it.source_url || ''
+  };
+}
+const js = `/* 生成物，勿手改；源 content/knowledge/figures.json；生成 scripts/build-figures.mjs */
+window.WB_FIGURES = ${JSON.stringify(map, null, 0)};
+`;
+fs.writeFileSync(OUTJS, js, 'utf8');
+console.log(`并入 ${items.length} 张配图（复制 ${copied} 份）→ assets/figures；清单 → data/figures.js`);
+if (fails.length) { fails.forEach((f) => console.log(' - ' + f)); process.exit(1); }

@@ -11,7 +11,7 @@
   }).concat([
     { kind: 'card', view: 'card', re: /^card\/([A-Z0-9][A-Z0-9-]*)$/, args: ['card'] },
     { kind: 'board', view: 'board', re: /^board\/([A-Z]{2}-B\d{2})$/, args: ['board'] },
-    { kind: 'lab', view: 'lab', re: /^lab\/([A-Z]{2}-\d{2})$/, args: ['lab'] },
+    { kind: 'lab', view: 'lab', re: /^lab\/([A-Z]{2}-[A-Za-z0-9.-]+)$/, args: ['lab'] },
     { kind: 'subject', view: 'subject', re: /^subject\/([A-Z]{2})$/, args: ['subject'] },
     { kind: 'subject-section', view: 'subject', re: /^subject\/([A-Z]{2})\/([a-z]+)$/, args: ['subject', 'sec'] },
     { kind: 'subview', view: 'subview', re: /^subview\/([a-z]+)$/, args: ['subview'] }

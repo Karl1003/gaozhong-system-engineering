@@ -10,7 +10,7 @@ const SUBVIEW_DEFS = {
   experiment: { name: '实验', kind: 'data', file: 'experiment', scope: ['WL', 'HX', 'SW'], note: '标准用语、误差规则、必做实验目录与安全口径。' },
   textbook: { name: '教材', kind: 'data', file: 'textbook', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '必修一/必修上原文按节切分，页标 [p.N] 对应 PDF 页码。' },
   map: { name: '导图', kind: 'data', file: 'map', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '必修一逐节导图：要点链、上游、下游与易错点；节数与人教版目录对齐。' },
-  teach: { name: '讲', kind: 'data', file: 'teach', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '必修一讲义：每节按为什么学—学会的判据—讲解步骤—例题—易错—自测排版，答案折叠，先做再看。' },
+  teach: { name: '目的', kind: 'data', file: 'teach', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '必修一每节只留一句目的句：这一节为什么要学。不做讲义、不给步骤与例题，讲解交给外部名师微课。' },
   deepen: { name: '深化', kind: 'data', file: 'deepen', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '必修一深化：实验、公式链、实词、词汇与板块题，逐条给要点与出处。' }
 };
 const SUBVIEW_BY_SUBJECT = {
@@ -121,10 +121,20 @@ function svLessonHtml(L) {
 }
 function svItemHtml(x) {
   const isModel = !!(x.svg || x.url);
+  const figIds = Array.isArray(x.figure) ? x.figure : (x.figure ? [x.figure] : []);
+  const figHtml = figIds.map((id) => {
+    const fig = (window.WB_FIGURES || {})[id];
+    if (!fig) return '';
+    return `<figure class="wb-figure" data-fig-slot data-fig-id="${esc(id)}">
+      <img data-fig-img src="assets/figures/${esc(fig.file)}" alt="${esc(x.title)}" loading="lazy" decoding="async">
+      <figcaption><b>${esc(fig.title)}</b>${fig.shows ? `<span>${esc(fig.shows)}</span>` : ''}<span class="footnote">${esc(fig.attribution)}（${esc(fig.license)}）</span></figcaption>
+    </figure>`;
+  }).join('');
   const svg = x.svg ? `<img class="sv-model-svg" src="zones/model-svg/${encodeURIComponent(String(x.svg).split('/').pop())}" alt="${esc(x.title)}" loading="lazy">` : '';
   const link = x.url ? `<a class="btn ghost small" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">外部交互页</a>` : '';
   return `<div class="sv-item" data-sv-row data-text="${esc([x.title, x.text, x.ans, x.meta, x.lesson ? JSON.stringify(x.lesson) : ''].join(' ').toLowerCase())}">
     ${svg}
+    ${figHtml}
     <div class="sv-item-body">
       <b>${esc(x.title)}</b>
       ${x.text ? `<p>${esc(x.text)}</p>` : ''}

@@ -5,7 +5,7 @@ import { join } from "node:path";
 const ROOT = "E:\\高中系统工程\\学业工作台\\收件箱\\20261214-必修一深化";
 const SUBJECTS = [
   ["物理", "物理-公式与模型链.json", "公式与模型链", "人教版必修第一册", "WL-TK"],
-  ["数学", "数学-函数主线.json", "函数主线（集合／函数性质／指对幂）", "人教A版必修第一册", "SX-TK"],
+  ["数学", "数学-函数主线与公式链.json", "函数主线与公式链（最小可交付）", "人教A版必修第一册", "SX-TK"],
   ["化学", "化学-实验卡.json", "必修一实验卡", "人教版必修第一册", "HX-TK"],
   ["生物", "生物-结构与代谢链.json", "细胞结构与代谢链", "人教版必修1 分子与细胞", "SW-TK"],
   ["语文", "语文-文言实词与必背.json", "文言实词按字落条＋必背篇目", "统编版必修上册", "YW-TK"],
@@ -29,7 +29,8 @@ for (const [subject, file, dimension, book, pre] of SUBJECTS) {
   const d = readJson(p);
   const kinds = {};
   for (const it of d.items) {
-    kinds[it.kind] = (kinds[it.kind] || 0) + 1;
+    const k = it.kind || "条目";
+    kinds[k] = (kinds[k] || 0) + 1;
     if (it.verify === "待核") pending.push(`${subject}/${it.id} ${it.title}｜${it.source}`);
   }
   total += d.items.length;

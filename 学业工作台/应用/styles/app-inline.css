@@ -2020,6 +2020,24 @@ body.wp .app{position:relative;z-index:1;background:transparent}
 .sv-item-body p.sv-inter{color:var(--amber);font-size:12px}
 .sv-item .meta{font-family:var(--mono);font-size:11px;color:var(--tx3);margin-top:5px}
 .sv-model-svg{width:96px;height:96px;object-fit:contain;flex:none;background:var(--panel2);border:1px solid var(--line);border-radius:8px}
+.sv-lesson{display:grid;gap:8px;margin-top:6px}
+.sv-lblock{border-left:2px solid var(--line);padding:2px 0 2px 10px}
+.sv-tag{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--tx3);margin-bottom:2px}
+.sv-tag.warn{color:var(--amber)}
+.sv-tag.quiz{color:var(--teal)}
+.sv-lblock p{margin:0 0 3px;font-size:12.5px;line-height:1.66;color:var(--tx2);white-space:pre-wrap}
+.sv-steps,.sv-pit{margin:2px 0 0;padding-left:18px;font-size:12.5px;line-height:1.66;color:var(--tx2)}
+.sv-steps li,.sv-pit li{margin-bottom:3px}
+.sv-quiz{border:1px dashed var(--line);border-radius:8px;padding:7px 9px;margin-top:5px;background:var(--panel2)}
+.sv-quiz p{margin:0 0 4px}
+.sv-opt{font-size:12px;line-height:1.6;color:var(--tx3);padding-left:2px}
+.sv-quiz details{margin-top:4px}
+.sv-quiz summary{cursor:pointer;font-size:11.5px;color:var(--teal);list-style:none}
+.sv-quiz summary::-webkit-details-marker{display:none}
+.sv-quiz summary::before{content:'▸ '}
+.sv-quiz details[open] summary::before{content:'▾ '}
+.sv-quiz p.sv-ans{color:var(--teal);font-weight:600;margin-top:3px}
+.sv-quiz .footnote{font-size:11.5px;line-height:1.6;margin-top:2px}
 .sv-empty{padding:14px;text-align:center;color:var(--tx3);font-size:12.5px}
 .sv-more{display:flex;align-items:center;gap:10px;padding:9px 16px 13px;flex-wrap:wrap}
 .sv-more .footnote{font-family:var(--mono);font-size:11px}

@@ -16,10 +16,13 @@ let total = 0;
 for (const subject of SUBJ) {
   const p = join(ROOT, subject, `待核-${subject}.md`);
   if (!existsSync(p)) continue;
-  const body = readFileSync(p, "utf8").replace(/^\uFEFF/, "").trim();
-  const lines = body.split(/\r?\n/).filter((l) => /^[-*|]|^\|/.test(l.trim()) || /\d/.test(l)).length;
-  total += lines;
-  parts.push(`## ${subject}`, "", body, "");
+  const raw = readFileSync(p, "utf8").replace(/^\uFEFF/, "").trim();
+  const body = raw
+    .split(/\r?\n/)
+    .map((l) => (l.startsWith("## ") ? "#### " + l.slice(3) : l.startsWith("# ") ? "### " + l.slice(2) : l))
+    .join("\n");
+  total += body.split(/\r?\n/).filter((l) => l.trim().startsWith("- ")).length;
+  parts.push(`#### ${subject}`, "", body, "");
 }
 
 const idx = join(ROOT, "待核-索引.md");

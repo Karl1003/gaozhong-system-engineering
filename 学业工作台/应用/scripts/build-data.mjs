@@ -63,7 +63,7 @@ const QUIZ_FIELDS = ['type', 'no', 'q', 'a', 'b', 'ans', 'exp', 'dim', 'lv'];
 const LEDGER = {
   boards: 43,
   cards: 1891,
-  questions: 1112,
+  questions: 1123,
   methods: 18,
   tools: 17
 };

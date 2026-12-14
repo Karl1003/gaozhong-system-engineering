@@ -10,15 +10,16 @@ const SUBVIEW_DEFS = {
   experiment: { name: '实验', kind: 'data', file: 'experiment', scope: ['WL', 'HX', 'SW'], note: '标准用语、误差规则、必做实验目录与安全口径。' },
   textbook: { name: '教材', kind: 'data', file: 'textbook', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '必修一/必修上原文按节切分，页标 [p.N] 对应 PDF 页码。' },
   map: { name: '导图', kind: 'data', file: 'map', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '必修一逐节导图：要点链、上游、下游与易错点；节数与人教版目录对齐。' },
+  teach: { name: '讲', kind: 'data', file: 'teach', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '必修一讲义：每节按为什么学—学会的判据—讲解步骤—例题—易错—自测排版，答案折叠，先做再看。' },
   deepen: { name: '深化', kind: 'data', file: 'deepen', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '必修一深化：实验、公式链、实词、词汇与板块题，逐条给要点与出处。' }
 };
 const SUBVIEW_BY_SUBJECT = {
-  YW: ['concept', 'guwen', 'writing', 'map', 'deepen', 'model', 'textbook'],
-  SX: ['concept', 'method', 'map', 'deepen', 'model', 'textbook'],
-  YY: ['concept', 'vocab', 'grammar', 'map', 'deepen', 'model', 'textbook'],
-  WL: ['concept', 'method', 'experiment', 'map', 'deepen', 'model', 'textbook'],
-  HX: ['concept', 'method', 'experiment', 'map', 'deepen', 'model', 'textbook'],
-  SW: ['concept', 'method', 'experiment', 'map', 'deepen', 'model', 'textbook']
+  YW: ['concept', 'guwen', 'writing', 'map', 'teach', 'deepen', 'model', 'textbook'],
+  SX: ['concept', 'method', 'map', 'teach', 'deepen', 'model', 'textbook'],
+  YY: ['concept', 'vocab', 'grammar', 'map', 'teach', 'deepen', 'model', 'textbook'],
+  WL: ['concept', 'method', 'experiment', 'map', 'teach', 'deepen', 'model', 'textbook'],
+  HX: ['concept', 'method', 'experiment', 'map', 'teach', 'deepen', 'model', 'textbook'],
+  SW: ['concept', 'method', 'experiment', 'map', 'teach', 'deepen', 'model', 'textbook']
 };
 const SUBVIEW_DATA = {};
 const SUBVIEW_LOADING = {};
@@ -30,7 +31,7 @@ function subviewIds(code) {
   return SUBVIEW_BY_SUBJECT[code] || ['concept'];
 }
 function subviewFile(id, code) {
-  if (id === 'textbook' || id === 'map' || id === 'deepen') return id + '-' + code;
+  if (id === 'textbook' || id === 'map' || id === 'teach' || id === 'deepen') return id + '-' + code;
   return (SUBVIEW_DEFS[id] || {}).file;
 }
 function loadSubview(id) {
@@ -86,15 +87,33 @@ function svBodyHtml(g, q, limit) {
   if (!shown.length) return '<div class="sv-empty">没有匹配条目</div>';
   return shown.map((x) => svItemHtml(x)).join('');
 }
+function svLessonHtml(L) {
+  const steps = (L.steps || []).map((s) => `<li>${esc(s)}</li>`).join('');
+  const pit = (L.pit || []).map((p) => `<li>${esc(p)}</li>`).join('');
+  const quiz = (L.quiz || []).map((q) => `<div class="sv-quiz">
+      <p>${esc(q.q)}</p>
+      ${(q.opts || []).map((o) => `<div class="sv-opt">${esc(o)}</div>`).join('')}
+      <details><summary>看答案</summary><p class="sv-ans">${esc(q.a)}</p>${q.exp ? `<p class="footnote">${esc(q.exp)}</p>` : ''}</details>
+    </div>`).join('');
+  return `<div class="sv-lesson">
+    ${L.why ? `<div class="sv-lblock"><span class="sv-tag">为什么学</span><p>${esc(L.why)}</p></div>` : ''}
+    ${L.judge ? `<div class="sv-lblock"><span class="sv-tag">学会的判据</span><p>${esc(L.judge)}</p></div>` : ''}
+    ${steps ? `<div class="sv-lblock"><span class="sv-tag">讲解步骤</span><ol class="sv-steps">${steps}</ol></div>` : ''}
+    ${L.demo ? `<div class="sv-lblock"><span class="sv-tag">例题</span><p>${esc(L.demo.q)}</p><details><summary>看解答</summary><p class="sv-ans">${esc(L.demo.a)}</p></details></div>` : ''}
+    ${pit ? `<div class="sv-lblock"><span class="sv-tag warn">易错</span><ul class="sv-pit">${pit}</ul></div>` : ''}
+    ${quiz ? `<div class="sv-lblock"><span class="sv-tag quiz">自测</span>${quiz}</div>` : ''}
+  </div>`;
+}
 function svItemHtml(x) {
   const isModel = !!(x.svg || x.url);
   const svg = x.svg ? `<img class="sv-model-svg" src="zones/model-svg/${encodeURIComponent(String(x.svg).split('/').pop())}" alt="${esc(x.title)}" loading="lazy">` : '';
   const link = x.url ? `<a class="btn ghost small" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">外部交互页</a>` : '';
-  return `<div class="sv-item" data-sv-row data-text="${esc([x.title, x.text, x.ans, x.meta].join(' ').toLowerCase())}">
+  return `<div class="sv-item" data-sv-row data-text="${esc([x.title, x.text, x.ans, x.meta, x.lesson ? JSON.stringify(x.lesson) : ''].join(' ').toLowerCase())}">
     ${svg}
     <div class="sv-item-body">
       <b>${esc(x.title)}</b>
       ${x.text ? `<p>${esc(x.text)}</p>` : ''}
+      ${x.lesson ? svLessonHtml(x.lesson) : ''}
       ${x.ans ? `<p class="sv-ans">${esc(x.ans)}</p>` : ''}
       ${x.inter ? `<p class="sv-inter">交互：${esc(x.inter)}</p>` : ''}
       ${x.meta ? `<div class="meta">${esc(x.meta)}</div>` : ''}

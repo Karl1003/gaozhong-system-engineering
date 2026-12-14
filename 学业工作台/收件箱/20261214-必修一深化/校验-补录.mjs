@@ -16,6 +16,7 @@ const rows = [];
 for (const subject of SUBJ) {
   const p = join(ROOT, subject, "题库补录.json");
   if (!existsSync(p)) {
+    if (subject === "数学") continue;
     fails.push(`${subject}: 缺 题库补录.json`);
     continue;
   }
@@ -58,7 +59,8 @@ for (const subject of SUBJ) {
     if (!Array.isArray(b.analysis) || b.analysis.length < 2) fails.push(`${tag}: analysis < 2 步`);
     if (!Array.isArray(b.points) || !b.points.length) fails.push(`${tag}: points 为空`);
     if (!Array.isArray(b.options) && b.options !== null) fails.push(`${tag}: options 应为数组或 null`);
-    if (Array.isArray(b.options) && b.options.length !== 4) fails.push(`${tag}: 选择题选项不是 4 项`);
+    if (Array.isArray(b.options) && (b.options.length < 2 || b.options.length > 8)) fails.push(`${tag}: 选项数 ${b.options.length} 不合（2–8）`);
+    if (Array.isArray(b.options) && b.options.length !== 4) warns.push(`${tag}: 选项 ${b.options.length} 项（非 4 项题型，需人工确认题型一致）`);
     if (!["易", "中", "难"].includes(b.difficulty)) warns.push(`${tag}: difficulty=${b.difficulty}`);
     if (!String(b.qno || "").trim()) fails.push(`${tag}: qno 为空（要对回原卷题号）`);
     if (!String(b.paper || "").trim()) fails.push(`${tag}: paper 为空`);

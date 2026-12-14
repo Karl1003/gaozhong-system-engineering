@@ -1,0 +1,181 @@
+{
+  "title": "必修一深化（七维度候选料包）",
+  "created": "2026-12-14",
+  "target": "knowledge",
+  "source": "内容线·子智能体（七个维度各一名，并行出料；第二波补出处、补题库、核目录）",
+  "schema": "workbench/deepen/v1",
+  "summary": "七维度纵深料（第一波）＋题库补录与出处收紧（第二波）。合计 7 个维度 / 460 条深化条目、93 道题库原题；每条带 source（人教版同＋册＋章＋节／单元）与 verify（已核／待核）。",
+  "counts": {
+    "dimensions": 7,
+    "items": 460,
+    "quizItems": 93
+  },
+  "policy": "source 只取 收件箱\\20261214-必修一逻辑地图\\<学科>\\目录-<学科>.json 的章/节/单元名＋人教版同教材；查不到节写章，连章都定不下的进 待核.md 并标「待核」；题库题 source 记卷名＋题号；不编页码、不写「教材相关章节」。",
+  "subjects": [
+    {
+      "subject": "物理",
+      "book": "人教版必修第一册",
+      "dimension": "公式与模型链",
+      "file": "物理\\物理-公式与模型链.json",
+      "count": 58,
+      "kinds": {
+        "model": 23,
+        "formula": 35
+      },
+      "verified": 58,
+      "pending": 0,
+      "quiz": {
+        "count": 22,
+        "papers": 2,
+        "file": "物理\\题库补录.json"
+      },
+      "idPrefix": "WL-TK"
+    },
+    {
+      "subject": "数学",
+      "book": "人教A版必修第一册",
+      "dimension": "函数主线与公式链（最小可交付）",
+      "file": "数学\\数学-函数主线与公式链.json",
+      "count": 35,
+      "kinds": {
+        "条目": 35
+      },
+      "verified": 33,
+      "pending": 2,
+      "quiz": null,
+      "idPrefix": "SX-TK"
+    },
+    {
+      "subject": "化学",
+      "book": "人教版必修第一册",
+      "dimension": "必修一实验卡",
+      "file": "化学\\化学-实验卡.json",
+      "count": 32,
+      "kinds": {
+        "lab": 32
+      },
+      "verified": 32,
+      "pending": 0,
+      "quiz": {
+        "count": 19,
+        "papers": 2,
+        "file": "化学\\题库补录.json"
+      },
+      "idPrefix": "HX-TK"
+    },
+    {
+      "subject": "生物",
+      "book": "人教版必修1 分子与细胞",
+      "dimension": "细胞结构与代谢链",
+      "file": "生物\\生物-结构与代谢链.json",
+      "count": 60,
+      "kinds": {
+        "structure": 30,
+        "process": 30
+      },
+      "verified": 60,
+      "pending": 0,
+      "quiz": {
+        "count": 22,
+        "papers": 1,
+        "file": "生物\\题库补录.json"
+      },
+      "idPrefix": "SW-TK"
+    },
+    {
+      "subject": "语文",
+      "book": "统编版必修上册",
+      "dimension": "文言实词按字落条＋必背篇目",
+      "file": "语文\\语文-文言实词与必背.json",
+      "count": 83,
+      "kinds": {
+        "classical-word": 64,
+        "recite": 19
+      },
+      "verified": 83,
+      "pending": 0,
+      "quiz": {
+        "count": 11,
+        "papers": 2,
+        "file": "语文\\题库补录.json"
+      },
+      "idPrefix": "YW-TK"
+    },
+    {
+      "subject": "英语",
+      "book": "人教版必修第一册",
+      "dimension": "必修一词汇与语法点",
+      "file": "英语\\英语-词汇与语法.json",
+      "count": 93,
+      "kinds": {
+        "vocab": 80,
+        "grammar": 13
+      },
+      "verified": 93,
+      "pending": 0,
+      "quiz": {
+        "count": 19,
+        "papers": 5,
+        "file": "英语\\题库补录.json"
+      },
+      "idPrefix": "YY-TK"
+    },
+    {
+      "subject": "跨科",
+      "book": "六科必修一合册",
+      "dimension": "板块题组（33 板块 × 3 题）",
+      "file": "跨科\\跨科-板块题组.json",
+      "count": 99,
+      "kinds": {
+        "question": 99
+      },
+      "verified": 99,
+      "pending": 0,
+      "quiz": null,
+      "idPrefix": "KK-DH"
+    }
+  ],
+  "pending": {
+    "count": 13,
+    "items": [
+      "数学/SX-DH-024 指数函数与对数函数互为反函数｜待核：反函数条目据目录-数学.json 4.4 节「与指数函数互为反函数」一点归纳，页码未核",
+      "数学/SX-DH-027 函数模型选型与检验｜待核：建模条目据目录-数学.json 数学建模一节归纳，页码未核",
+      "化学/HX-TK-011 调考期中 第17题 侯氏制碱综合实验｜待核（题库）",
+      "化学/HX-TK-013 汉铁期中 第2题 氧化物分类判断｜待核（题库）",
+      "化学/HX-TK-014 汉铁期中 第3题 氢氧化铁胶体制备｜待核（题库）",
+      "化学/HX-TK-015 汉铁期中 第4题 熔融态不导电的电解质｜待核（题库）",
+      "化学/HX-TK-016 汉铁期中 第5题 物质一步转化判断｜待核（题库）",
+      "化学/HX-TK-017 汉铁期中 第6题 粗食盐水提纯｜待核（题库）",
+      "化学/HX-TK-018 汉铁期中 第7题 电离方程式判断｜待核（题库）",
+      "化学/HX-TK-019 汉铁期中 第8题 离子方程式正误｜待核（题库）",
+      "英语/YY-TK-017 圆创联盟59 介词搭配 be unique to｜待核（题库）",
+      "英语/YY-TK-018 圆创联盟61 元音音素前用 an｜待核（题库）",
+      "英语/YY-TK-019 圆创联盟62 形容词 solid 派生名词 solidity｜待核（题库）"
+    ]
+  },
+  "files": [
+    "manifest.json",
+    "规范.md",
+    "校验-深化.mjs",
+    "校验-补录.mjs",
+    "审计出处.mjs",
+    "生成manifest.mjs",
+    "聚合待核.mjs",
+    "来源校准.md",
+    "待核.md",
+    "物理\\物理-公式与模型链.json",
+    "数学\\数学-函数主线与公式链.json",
+    "化学\\化学-实验卡.json",
+    "生物\\生物-结构与代谢链.json",
+    "语文\\语文-文言实词与必背.json",
+    "英语\\英语-词汇与语法.json",
+    "跨科\\跨科-板块题组.json",
+    "物理\\题库补录.json",
+    "化学\\题库补录.json",
+    "生物\\题库补录.json",
+    "语文\\题库补录.json",
+    "英语\\题库补录.json"
+  ],
+  "constraint": "只出文字料；未改 应用/ 任何文件、未动 content/、未跑工程闸门、未提交 git。题库题由 python-docx 解析原卷与答案卷抽取，未手抄；图依赖题列入 待核.md。",
+  "status": "待主线验收"
+}

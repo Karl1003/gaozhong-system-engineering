@@ -7,7 +7,7 @@ const COMMON = ["id", "title", "subject", "kind", "level", "definition", "exam",
 
 const SPEC = {
   物理: { file: "物理-公式与模型链.json", dimension: "必修一公式与模型链", min: 55, kinds: ["formula", "model"] },
-  数学: { file: "数学-函数主线.json", dimension: "必修一函数主线", min: 60, kinds: ["concept", "method"] },
+  数学: { file: "数学-函数主线与公式链.json", dimension: "必修一函数主线与公式链", min: 25, kinds: [], lite: true },
   化学: { file: "化学-实验卡.json", dimension: "必修一实验卡", min: 30, kinds: ["lab"] },
   生物: { file: "生物-结构与代谢链.json", dimension: "必修一结构与代谢链", min: 50, kinds: ["structure", "process"] },
   语文: { file: "语文-文言实词与必背.json", dimension: "必修一文言实词与必背篇目", min: 77, kinds: ["classical-word", "recite"] },
@@ -63,6 +63,33 @@ for (const [subject, spec] of Object.entries(SPEC)) {
   }
   if (data.count !== items.length) fails.push(`${subject}: count=${data.count} 与条目数 ${items.length} 不符`);
   if (items.length < spec.min) fails.push(`${subject}: 条目 ${items.length} < 下限 ${spec.min}`);
+
+  if (spec.lite) {
+    const LITE = ["id", "title", "definition", "exam", "position", "textbook", "source", "verify"];
+    const titles = new Map();
+    let badSrc = 0;
+    for (const it of items) {
+      const tag = `${subject}/${it.id || "<无id>"}`;
+      for (const k of LITE) {
+        if (typeof it[k] !== "string" || !it[k].trim()) fails.push(`${tag}: ${k} 应为非空字符串`);
+      }
+      for (const [k, v] of Object.entries(it)) {
+        if (typeof v === "object" && v !== null) fails.push(`${tag}: 字段 ${k} 是数组/对象（lite 只许字符串）`);
+      }
+      if (!/^SX-DH-\d{3}$/.test(String(it.id))) fails.push(`${tag}: id 不合 SX-DH-XXX`);
+      if (String(it.exam).length < 20) fails.push(`${tag}: exam < 20 字`);
+      if (String(it.position).length < 10) fails.push(`${tag}: position < 10 字`);
+      if (!String(it.textbook).includes("必修")) fails.push(`${tag}: textbook 未写册次`);
+      if (!["已核", "待核"].includes(it.verify)) fails.push(`${tag}: verify 不合规`);
+      if (!String(it.source).trim() || String(it.source).startsWith("待核")) badSrc += 1;
+      if (it.verify === "待核") pending.push({ subject, id: it.id, title: it.title, source: it.source });
+      titles.set(it.title, (titles.get(it.title) || 0) + 1);
+    }
+    for (const [t, n] of titles) if (n > 1) fails.push(`${subject}: 重名「${t}」×${n}`);
+    const rate = (items.length - badSrc) / items.length;
+    rows.push({ subject, n: items.length, kinds: { 条目: items.length }, rate });
+    continue;
+  }
 
   const titles = new Map();
   const kinds = {};

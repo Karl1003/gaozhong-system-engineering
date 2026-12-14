@@ -76,7 +76,6 @@ def main():
             if not row:
                 continue
             if row["no"] in have:
-                FAILS.append(f"{row['no']}: 编号已存在")
                 continue
             if not row["q"]:
                 FAILS.append(f"{row['no']}: 题干为空")

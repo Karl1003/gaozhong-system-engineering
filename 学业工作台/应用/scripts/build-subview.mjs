@@ -353,6 +353,50 @@ function deepenView(code) {
   };
 }
 
+function teachView(code) {
+  const d = read('teach-' + code + '.v1.json');
+  const units = d.units || [];
+  if (!units.length) return null;
+  const items = units.map((u) => ({
+    title: (u.section || '') + '　' + (u.title || ''),
+    lesson: {
+      why: u.why || '',
+      judge: u.judge || '',
+      steps: u.steps || [],
+      demo: u.demo || null,
+      pit: u.pit || [],
+      quiz: u.quiz || [],
+    },
+    meta: u.src || '',
+  }));
+  const byCh = new Map();
+  for (const u of units) {
+    const k = u.chapter || '未分章';
+    if (!byCh.has(k)) byCh.set(k, []);
+    byCh.get(k).push(u);
+  }
+  const groups = [...byCh.entries()].map(([ch, us], i) => ({
+    id: 'teach-' + code + '-' + (i + 1),
+    title: ch,
+    note: us.length + ' 节讲义',
+    items: us.map((u) => ({
+      title: (u.section || '') + '　' + (u.title || ''),
+      lesson: { why: u.why || '', judge: u.judge || '', steps: u.steps || [], demo: u.demo || null, pit: u.pit || [], quiz: u.quiz || [] },
+      meta: u.src || '',
+    })),
+  }));
+  const nQuiz = units.reduce((n, u) => n + (u.quiz || []).length, 0);
+  const nDemo = units.filter((u) => u.demo && u.demo.q).length;
+  return {
+    id: 'teach-' + code,
+    title: '讲',
+    subject: [code],
+    note: (d.subject || '') + '必修一讲义：' + units.length + ' 节，每节给为什么学、学会的判据、讲解步骤、例题、易错与自测；答案折叠，先做再看。',
+    stats: [['节', units.length], ['例题', nDemo], ['自测', nQuiz]],
+    groups,
+  };
+}
+
 fs.mkdirSync(out, { recursive: true });
 const wrote = [];
 wrote.push(['vocab', writeMod('vocab', vocabView())]);
@@ -379,6 +423,11 @@ wrote.push(['method', writeMod('method', methodView())]);
 for (const code of ['YW', 'SX', 'YY', 'WL', 'HX', 'SW']) {
   const m = mapView(code);
   if (m) wrote.push(['map-' + code, writeMod('map-' + code, m)]);
+}
+for (const code of ['YW', 'SX', 'YY', 'WL', 'HX', 'SW']) {
+  let t = null;
+  try { t = teachView(code); } catch (e) { t = null; }
+  if (t) wrote.push(['teach-' + code, writeMod('teach-' + code, t)]);
 }
 for (const code of ['YW', 'SX', 'YY', 'WL', 'HX', 'SW']) {
   let d = null;

@@ -8,18 +8,21 @@ const SUBVIEW_DEFS = {
   guwen: { name: '古文', kind: 'data', file: 'guwen', scope: ['YW'], note: '十八虚词、翻译规律、意象、词类活用与默写自查。' },
   writing: { name: '写作', kind: 'data', file: 'writing', scope: ['YW'], note: '写作逻辑六工序、七方法、素材、论证骨架与自查。' },
   experiment: { name: '实验', kind: 'data', file: 'experiment', scope: ['WL', 'HX', 'SW'], note: '标准用语、误差规则、必做实验目录与安全口径。' },
-  textbook: { name: '教材', kind: 'data', file: 'textbook', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '必修一/必修上原文按节切分，页标 [p.N] 对应 PDF 页码。' }
+  textbook: { name: '教材', kind: 'data', file: 'textbook', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '必修一/必修上原文按节切分，页标 [p.N] 对应 PDF 页码。' },
+  map: { name: '导图', kind: 'data', file: 'map', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '必修一逐节导图：要点链、上游、下游与易错点；节数与人教版目录对齐。' },
+  deepen: { name: '深化', kind: 'data', file: 'deepen', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '必修一深化：实验、公式链、实词、词汇与板块题，逐条给要点与出处。' }
 };
 const SUBVIEW_BY_SUBJECT = {
-  YW: ['concept', 'guwen', 'writing', 'model', 'textbook'],
-  SX: ['concept', 'method', 'model', 'textbook'],
-  YY: ['concept', 'vocab', 'grammar', 'model', 'textbook'],
-  WL: ['concept', 'method', 'experiment', 'model', 'textbook'],
-  HX: ['concept', 'method', 'experiment', 'model', 'textbook'],
-  SW: ['concept', 'method', 'experiment', 'model', 'textbook']
+  YW: ['concept', 'guwen', 'writing', 'map', 'deepen', 'model', 'textbook'],
+  SX: ['concept', 'method', 'map', 'deepen', 'model', 'textbook'],
+  YY: ['concept', 'vocab', 'grammar', 'map', 'deepen', 'model', 'textbook'],
+  WL: ['concept', 'method', 'experiment', 'map', 'deepen', 'model', 'textbook'],
+  HX: ['concept', 'method', 'experiment', 'map', 'deepen', 'model', 'textbook'],
+  SW: ['concept', 'method', 'experiment', 'map', 'deepen', 'model', 'textbook']
 };
 const SUBVIEW_DATA = {};
 const SUBVIEW_LOADING = {};
+const SUBVIEW_MISSING = {};
 const SV_LIMIT = {};
 const SV_QUERY = {};
 
@@ -27,7 +30,8 @@ function subviewIds(code) {
   return SUBVIEW_BY_SUBJECT[code] || ['concept'];
 }
 function subviewFile(id, code) {
-  return id === 'textbook' ? 'textbook-' + code : (SUBVIEW_DEFS[id] || {}).file;
+  if (id === 'textbook' || id === 'map' || id === 'deepen') return id + '-' + code;
+  return (SUBVIEW_DEFS[id] || {}).file;
 }
 function loadSubview(id) {
   if (SUBVIEW_DATA[id] || SUBVIEW_LOADING[id]) return;
@@ -41,6 +45,7 @@ function loadSubview(id) {
   };
   s.onerror = () => {
     SUBVIEW_DATA[id] = null;
+    SUBVIEW_MISSING[id] = true;
     SUBVIEW_LOADING[id] = false;
     if (state.view === 'subview') render();
   };
@@ -144,6 +149,7 @@ function viewSubView() {
     : '';
   let body = '';
   if (def.kind === 'concept') body = svConceptHtml(code);
+  else if (!data && file && SUBVIEW_MISSING[file]) body = `<div class="card"><h3>本视图暂无条目</h3><p class="footnote">${esc(name)}的${esc(def.name)}数据还没回填；不伪造内容，等料并库后自动出现。</p></div>`;
   else if (!data) body = `<div class="card"><h3>正在读取${esc(def.name)}视图</h3><p class="footnote">只加载本视图数据，不搬整包；读完自动出现。</p></div>`;
   else body = (data.groups || []).map(svGroupHtml).join('') || `<div class="card"><h3>本视图暂无条目</h3><p class="footnote">数据源为空或尚未回填；不伪造内容。</p></div>`;
   return `<section class="page" data-sv-view="${esc(id)}">

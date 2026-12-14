@@ -1,0 +1,589 @@
+{
+  "schema": "workbench/deepen/v1",
+  "subject": "英语",
+  "dimension": "题库补录",
+  "version": "1.0.0",
+  "updated": "2026-12-14",
+  "count": 19,
+  "bank": [
+    {
+      "paper": "2025—2026学年第一学期武汉市部分学校高一年级期中调研考试 英语试卷",
+      "file": "题目库/json/2025-2026高一上期中武汉调考-英语.json",
+      "题号范围": "语法填空 56–65"
+    },
+    {
+      "paper": "2025—2026学年第一学期期中考试高一年级英语试卷（东湖高新区）",
+      "file": "题目库/json/2025-2026高一上期中东湖高新区-英语.json",
+      "题号范围": "语法填空 56–65"
+    },
+    {
+      "paper": "2026年普通高等学校招生全国统一考试（全国I卷）英语（新高考Ⅰ卷）",
+      "file": "题目库/json/2026高考湖北新高考I卷-英语.json",
+      "题号范围": "语法填空 56–65"
+    },
+    {
+      "paper": "湖北省楚天协作体2025—2026学年高三上学期12月联考 英语试卷",
+      "file": "题目库/json/2025-2026高三上12月楚天协作体-英语.json",
+      "题号范围": "语法填空 56–65"
+    },
+    {
+      "paper": "湖北圆创联盟2026届高三5月高考考前模拟考试 英语",
+      "file": "题目库/json/2025-2026高三下5月圆创联盟-英语.json",
+      "题号范围": "语法填空 56–65"
+    }
+  ],
+  "items": [
+    {
+      "id": "YY-TK-001",
+      "title": "武汉调考56 定语从句指人用 who",
+      "subject": "英语",
+      "kind": "question",
+      "level": "A",
+      "definition": "先行词指人、关系词在定语从句中作主语时，用关系代词 who（that 亦可）。",
+      "exam": "怎么设问：语法填空给出含逗号的定语从句，填关系代词；关键一步先判先行词指人还是指物，再看从句缺主语还是宾语；最常见错法是人用 which，或缺主语却用 whom。",
+      "position": "上游：简单句合并与先行词概念；下游：which/that 指物与 whose 所属；易混：who 主格与 whom 宾格。",
+      "textbook": "人教版英语必修第一册 Unit 4 NATURAL DISASTERS · Discovering Useful Structures",
+      "source": "2025—2026学年第一学期武汉市部分学校高一年级期中调研考试 英语试卷 第56题",
+      "verify": "已核",
+      "body": {
+        "block": "语法填空·定语从句关系代词",
+        "stem": "Fan Yichao, ___56___ studies at East China Normal University (ECNU), finished a two-week volunteer teaching program at Fonjan School this summer.",
+        "options": null,
+        "answer": "who。先行词 Fan Yichao 指人，关系词在从句中作主语，用 who。",
+        "analysis": [
+          "找到先行词：逗号前 Fan Yichao 是人。",
+          "分析从句成分：___ studies at ECNU 缺主语。",
+          "指人作主语的关系代词用 who（that 亦可）。"
+        ],
+        "points": ["定语从句：关系代词 who/whom（先行词指人）"],
+        "difficulty": "中",
+        "trap": "先行词是人却误填 which；或把作主语的关系词写成宾格 whom。",
+        "paper": "2025—2026学年第一学期武汉市部分学校高一年级期中调研考试 英语试卷",
+        "qno": "56",
+        "origin": "题库原题"
+      }
+    },
+    {
+      "id": "YY-TK-002",
+      "title": "武汉调考58 介词搭配 admiration for",
+      "subject": "英语",
+      "kind": "question",
+      "level": "B",
+      "definition": "名词 admiration 后接对象用介词 for，构成 admiration for sb。",
+      "exam": "怎么设问：无提示词介词填空；关键一步回看名词与后面对象的固定搭配；最常见错法凭中文语感误填 to/with。",
+      "position": "上游：动词 admire 与名词 admiration 词族；下游：写作中介词搭配复用；易混：admire sb for sth 中的 for 表原因。",
+      "textbook": "人教版英语必修第一册 Unit 2 TRAVELLING AROUND · Reading and Thinking",
+      "source": "2025—2026学年第一学期武汉市部分学校高一年级期中调研考试 英语试卷 第58题",
+      "verify": "已核",
+      "body": {
+        "block": "语法填空·介词固定搭配",
+        "stem": "His admiration ___58___ the teachers encouraged him to become one.",
+        "options": null,
+        "answer": "for。admiration for sb 为固定搭配，填介词 for。",
+        "analysis": [
+          "空格在名词 admiration 与对象 the teachers 之间，需填介词。",
+          "admiration 表“对……的钦佩”，固定接 for。"
+        ],
+        "points": ["admire 欣赏；钦佩", "介词固定搭配"],
+        "difficulty": "中",
+        "trap": "把 admiration for 误写成 admiration to；只记中文“钦佩老师”而忽略搭配介词。",
+        "paper": "2025—2026学年第一学期武汉市部分学校高一年级期中调研考试 英语试卷",
+        "qno": "58",
+        "origin": "题库原题"
+      }
+    },
+    {
+      "id": "YY-TK-003",
+      "title": "武汉调考59 可数名词复数 experiences",
+      "subject": "英语",
+      "kind": "question",
+      "level": "A",
+      "definition": "experience 表“经历、体验”时为可数名词，多种体验用复数 experiences。",
+      "exam": "怎么设问：给名词提示词填正确形式；关键一步先判可数不可数，再看修饰语 These 表复数；最常见错法漏加复数 -s。",
+      "position": "上游：名词可数性；下游：名词作主语的主谓一致；易混：experience 表“经验”时不可数。",
+      "textbook": "人教版英语必修第一册 Unit 1 TEENAGE LIFE（单元词汇表）",
+      "source": "2025—2026学年第一学期武汉市部分学校高一年级期中调研考试 英语试卷 第59题",
+      "verify": "已核",
+      "body": {
+        "block": "语法填空·名词复数",
+        "stem": "These fresh ___59___ (experience) came not only with the arrival of new volunteer teachers.",
+        "options": null,
+        "answer": "experiences。These 表复数，此处指“种种新鲜体验”，用复数 experiences。",
+        "analysis": [
+          "空格在 These fresh 之后、谓语 came 之前，需填名词复数作主语。",
+          "experience 作“经历”讲可数，复数加 -s。"
+        ],
+        "points": ["名词可数性与复数"],
+        "difficulty": "易",
+        "trap": "只记 experience“经验”不可数，漏掉“经历”可数这一义项。",
+        "paper": "2025—2026学年第一学期武汉市部分学校高一年级期中调研考试 英语试卷",
+        "qno": "59",
+        "origin": "题库原题"
+      }
+    },
+    {
+      "id": "YY-TK-004",
+      "title": "武汉调考63 形容词 curious 派生名词 curiosity",
+      "subject": "英语",
+      "kind": "question",
+      "level": "B",
+      "definition": "定冠词 the 与名词所有格后需填名词；curious 的名词形式为 curiosity。",
+      "exam": "怎么设问：给形容词提示词作词性转换；关键一步看空格在所有格后、与另一名词并列，判词性为名词；最常见错法保留形容词形式作宾语。",
+      "position": "上游：形容词/名词词族；下游：写作中的名词并列结构；易混：curious（形容词）与 curiosity（名词）词性互换。",
+      "textbook": "人教版英语必修第一册 Unit 1 TEENAGE LIFE（单元词汇表）",
+      "source": "2025—2026学年第一学期武汉市部分学校高一年级期中调研考试 英语试卷 第63题",
+      "verify": "已核",
+      "body": {
+        "block": "语法填空·词性转换（名词派生）",
+        "stem": "We are glad to see the students' ___63___ (curious) and excitement about the new courses.",
+        "options": null,
+        "answer": "curiosity。与 excitement 并列作 see 的宾语，需名词；curious 的名词形式为 curiosity。",
+        "analysis": [
+          "空格在 students' 之后，与 excitement 并列，作宾语，须填名词。",
+          "curious（形容词）派生名词 curiosity（好奇心）。"
+        ],
+        "points": ["词族派生：形容词 → 名词"],
+        "difficulty": "中",
+        "trap": "直接填形容词 curious 作宾语；或拼写漏掉词尾 -ity。",
+        "paper": "2025—2026学年第一学期武汉市部分学校高一年级期中调研考试 英语试卷",
+        "qno": "63",
+        "origin": "题库原题"
+      }
+    },
+    {
+      "id": "YY-TK-005",
+      "title": "武汉调考64 单数可数名词前用 a",
+      "subject": "英语",
+      "kind": "question",
+      "level": "A",
+      "definition": "单数可数名词首次出现表“一（段）”时，前面用不定冠词 a。",
+      "exam": "怎么设问：无提示词填冠词；关键一步判断后面是单数可数名词且泛指；最常见错法漏掉冠词或误填 the。",
+      "position": "上游：名词短语的冠词位置；下游：冠词在名词短语中的限定作用；易混：a 表泛指、the 表特指。",
+      "textbook": "人教版英语必修第一册 Unit 1 TEENAGE LIFE · Discovering Useful Structures",
+      "source": "2025—2026学年第一学期武汉市部分学校高一年级期中调研考试 英语试卷 第64题",
+      "verify": "已核",
+      "body": {
+        "block": "语法填空·冠词",
+        "stem": "Two weeks is ___64___ short time, but what we hope to give the students is a chance to enrich their knowledge.",
+        "options": null,
+        "answer": "a。short time 为单数可数名词短语，此处泛指“一段短暂的时间”，填不定冠词 a。",
+        "analysis": [
+          "空格后 short time 是单数可数名词。",
+          "句意首次提及、表泛指“一段”，用 a。"
+        ],
+        "points": ["名词短语作定语与主语", "冠词位置"],
+        "difficulty": "易",
+        "trap": "误填定冠词 the；或因 time 表时间不可数而漏填冠词。",
+        "paper": "2025—2026学年第一学期武汉市部分学校高一年级期中调研考试 英语试卷",
+        "qno": "64",
+        "origin": "题库原题"
+      }
+    },
+    {
+      "id": "YY-TK-006",
+      "title": "武汉调考65 形容词 confident 派生副词 confidently",
+      "subject": "英语",
+      "kind": "question",
+      "level": "A",
+      "definition": "修饰动词 face 需用副词；confident 的副词形式为 confidently。",
+      "exam": "怎么设问：给形容词提示词作词性转换；关键一步看空格修饰动词，判为副词；最常见错法保留形容词 confident 修饰动词。",
+      "position": "上游：形容词/副词词族；下游：副词短语作状语；易混：-ly 副词与形容词形式混用。",
+      "textbook": "人教版英语必修第一册 Unit 3 SPORTS AND FITNESS · Reading for Writing",
+      "source": "2025—2026学年第一学期武汉市部分学校高一年级期中调研考试 英语试卷 第65题",
+      "verify": "已核",
+      "body": {
+        "block": "语法填空·词性转换（副词派生）",
+        "stem": "They can face the challenges in life ___65___ (confident).",
+        "options": null,
+        "answer": "confidently。修饰动词 face 需用副词；confident 的副词形式为 confidently。",
+        "analysis": [
+          "空格在句末修饰动词 face，须填副词。",
+          "形容词 confident 加 -ly 构成副词 confidently。"
+        ],
+        "points": ["词族派生：形容词 → 副词"],
+        "difficulty": "易",
+        "trap": "填形容词 confident 修饰动词；或误拼为 confidendly。",
+        "paper": "2025—2026学年第一学期武汉市部分学校高一年级期中调研考试 英语试卷",
+        "qno": "65",
+        "origin": "题库原题"
+      }
+    },
+    {
+      "id": "YY-TK-007",
+      "title": "东湖高新56 定语从句指人用 who",
+      "subject": "英语",
+      "kind": "question",
+      "level": "A",
+      "definition": "先行词 my mom 指人，关系词在从句中作主语，用 who。",
+      "exam": "怎么设问：定语从句关系代词填空；关键一步先判先行词指人、再看从句缺主语；最常见错法指人用 which。",
+      "position": "上游：先行词与从句成分分析；下游：指物关系代词；易混：who 与 whom 的主宾格区分。",
+      "textbook": "人教版英语必修第一册 Unit 4 NATURAL DISASTERS · Discovering Useful Structures",
+      "source": "2025—2026学年第一学期期中考试高一年级英语试卷（东湖高新区） 第56题",
+      "verify": "已核",
+      "body": {
+        "block": "语法填空·定语从句关系代词",
+        "stem": "Last month, I was asked to join a tea ceremony class with my mom, ___56___ introduced traditional Chinese tea culture.",
+        "options": null,
+        "answer": "who。先行词 my mom 指人，在从句中作主语，填关系代词 who。",
+        "analysis": [
+          "逗号前先行词 my mom 指人。",
+          "从句 ___ introduced ... 缺主语，指人作主语用 who。"
+        ],
+        "points": ["定语从句：关系代词 who/whom（先行词指人）"],
+        "difficulty": "中",
+        "trap": "把指人的先行词后误填 which；或误填宾格 whom。",
+        "paper": "2025—2026学年第一学期期中考试高一年级英语试卷（东湖高新区）",
+        "qno": "56",
+        "origin": "题库原题"
+      }
+    },
+    {
+      "id": "YY-TK-008",
+      "title": "东湖高新60 名词复数 leaves",
+      "subject": "英语",
+      "kind": "question",
+      "level": "A",
+      "definition": "tea leaf 为可数名词，此处指加入的茶叶，用复数 leaves。",
+      "exam": "怎么设问：给名词提示词填复数；关键一步判断语境为多个茶叶；最常见错法漏写复数或误加 -s 成 leafs。",
+      "position": "上游：名词可数性；下游：名词复数作宾语；易混：leaf 复数为不规则变化 leaves。",
+      "textbook": "人教版英语必修第一册 Unit 5 LANGUAGES AROUND THE WORLD（单元词汇表）",
+      "source": "2025—2026学年第一学期期中考试高一年级英语试卷（东湖高新区） 第60题",
+      "verify": "已核",
+      "body": {
+        "block": "语法填空·名词复数",
+        "stem": "We watched carefully as she warmed the cups and added tea ___60___ (leaf).",
+        "options": null,
+        "answer": "leaves。tea leaf 为可数名词，此处指茶叶（复数），填 leaves。",
+        "analysis": [
+          "added 的宾语为茶叶，语境为不止一片，需复数。",
+          "leaf 的复数为不规则变化 leaves。"
+        ],
+        "points": ["名词可数性与复数"],
+        "difficulty": "易",
+        "trap": "按规则误写 leafs；或用单数 leaf 漏掉复数含义。",
+        "paper": "2025—2026学年第一学期期中考试高一年级英语试卷（东湖高新区）",
+        "qno": "60",
+        "origin": "题库原题"
+      }
+    },
+    {
+      "id": "YY-TK-009",
+      "title": "东湖高新65 形容词 happy 派生副词 happily",
+      "subject": "英语",
+      "kind": "question",
+      "level": "A",
+      "definition": "修饰动词 make tea 需用副词；happy 的副词形式为 happily。",
+      "exam": "怎么设问：给形容词提示词作词性转换；关键一步看空格修饰动词；最常见错法保留形容词 happy。",
+      "position": "上游：形容词副词词族；下游：副词短语作状语；易混：形容词修饰名词、副词修饰动词。",
+      "textbook": "人教版英语必修第一册 Unit 5 LANGUAGES AROUND THE WORLD · Reading for Writing",
+      "source": "2025—2026学年第一学期期中考试高一年级英语试卷（东湖高新区） 第65题",
+      "verify": "已核",
+      "body": {
+        "block": "语法填空·词性转换（副词派生）",
+        "stem": "Now, I often make tea for my family ___65___ (happy) on weekends.",
+        "options": null,
+        "answer": "happily。修饰动词 make tea 用副词；happy 的副词形式为 happily。",
+        "analysis": [
+          "空格修饰动词短语 make tea，须填副词。",
+          "形容词 happy 变 y 为 i 加 -ly，得 happily。"
+        ],
+        "points": ["词族派生：形容词 → 副词"],
+        "difficulty": "易",
+        "trap": "直接填 happy；或漏掉 y 变 i 的拼写变化。",
+        "paper": "2025—2026学年第一学期期中考试高一年级英语试卷（东湖高新区）",
+        "qno": "65",
+        "origin": "题库原题"
+      }
+    },
+    {
+      "id": "YY-TK-010",
+      "title": "2026高考60 名词复数 necessities",
+      "subject": "英语",
+      "kind": "question",
+      "level": "B",
+      "definition": "necessity 为可数名词，daily necessities 表“日常必需品”，需用复数。",
+      "exam": "怎么设问：给名词提示词填复数；关键一步判断 daily 后表一类物品、需复数；最常见错法用单数 necessity。",
+      "position": "上游：名词可数性；下游：名词复数作宾语；易混：necessity 表“必要”时不可数，表“必需品”时可数。",
+      "textbook": "人教版英语必修第一册 Unit 4 NATURAL DISASTERS（单元词汇表）",
+      "source": "2026年普通高等学校招生全国统一考试（全国I卷）英语（新高考Ⅰ卷） 第60题",
+      "verify": "已核",
+      "body": {
+        "block": "语法填空·名词复数",
+        "stem": "As transportation and communication were underdeveloped at that time, it was very difficult for households to obtain daily ___60___ (necessity).",
+        "options": null,
+        "answer": "necessities。daily necessities 意为“日常必需品”，necessity 为可数名词，需用复数。",
+        "analysis": [
+          "daily 后修饰的是一类物品，须填可数名词复数。",
+          "necessity 复数加 -s 得 necessities。"
+        ],
+        "points": ["名词可数性与复数"],
+        "difficulty": "中",
+        "trap": "只记 necessity“必要（不可数）”，漏掉“必需品”可数义；复数拼写误写。",
+        "paper": "2026年普通高等学校招生全国统一考试（全国I卷）英语（新高考Ⅰ卷）",
+        "qno": "60",
+        "origin": "题库原题"
+      }
+    },
+    {
+      "id": "YY-TK-011",
+      "title": "2026高考61 介词搭配 trade A for B",
+      "subject": "英语",
+      "kind": "question",
+      "level": "B",
+      "definition": "trade A for B 意为“用 A 换取 B”，中间用介词 for。",
+      "exam": "怎么设问：无提示词介词填空；关键一步识别 trade 的交换搭配；最常见错法凭中文“换得”误填 to/with。",
+      "position": "上游：动词固定搭配；下游：介词短语在句中作状语；易混：trade for（换取）与 trade with（与……交易）。",
+      "textbook": "人教版英语必修第一册 Unit 2 TRAVELLING AROUND（单元词汇表）",
+      "source": "2026年普通高等学校招生全国统一考试（全国I卷）英语（新高考Ⅰ卷） 第61题",
+      "verify": "已核",
+      "body": {
+        "block": "语法填空·介词固定搭配",
+        "stem": "People gathered at specific locations on set days to trade their surplus items ___61___ what they needed.",
+        "options": null,
+        "answer": "for。trade A for B 意为“以 A 换取 B”，填介词 for。",
+        "analysis": [
+          "句子结构为 trade 物品 ___ 所需之物，缺介词。",
+          "交换搭配 trade A for B，介词用 for。"
+        ],
+        "points": ["动词固定搭配", "介词固定搭配"],
+        "difficulty": "中",
+        "trap": "误填 with（trade with 后接交易对象）；或误填 to。",
+        "paper": "2026年普通高等学校招生全国统一考试（全国I卷）英语（新高考Ⅰ卷）",
+        "qno": "61",
+        "origin": "题库原题"
+      }
+    },
+    {
+      "id": "YY-TK-012",
+      "title": "2026高考63 定语从句指物 that/which",
+      "subject": "英语",
+      "kind": "question",
+      "level": "B",
+      "definition": "先行词 stands 指物，关系词在从句中作主语，用 that 或 which。",
+      "exam": "怎么设问：定语从句关系代词填空；关键一步判先行词指物、从句缺主语；最常见错法指物用 who，或关系词后重复宾语。",
+      "position": "上游：who/whom 指人；下游：whose 所属与关系副词；易混：that/which 指物，who/whom 指人。",
+      "textbook": "人教版英语必修第一册 Unit 4 NATURAL DISASTERS · Discovering Useful Structures",
+      "source": "2026年普通高等学校招生全国统一考试（全国I卷）英语（新高考Ⅰ卷） 第63题",
+      "verify": "已核",
+      "body": {
+        "block": "语法填空·定语从句关系代词",
+        "stem": "They line up in front of stands ___63___ serve steaming dumplings and hot noodle soup.",
+        "options": null,
+        "answer": "that / which。先行词 stands（摊位）指物，关系词在从句中作主语，用 that 或 which。",
+        "analysis": [
+          "先行词 stands 是物。",
+          "从句 ___ serve ... 缺主语，指物作主语用 that/which。"
+        ],
+        "points": ["定语从句：关系代词 which/that（先行词指物）"],
+        "difficulty": "中",
+        "trap": "指物误填 who；或在关系词后再加宾语重复。",
+        "paper": "2026年普通高等学校招生全国统一考试（全国I卷）英语（新高考Ⅰ卷）",
+        "qno": "63",
+        "origin": "题库原题"
+      }
+    },
+    {
+      "id": "YY-TK-013",
+      "title": "楚天协作体59 名词 symbol 派生形容词 symbolic",
+      "subject": "英语",
+      "kind": "question",
+      "level": "B",
+      "definition": "修饰名词 gestures 需用形容词；symbol 的形容词形式为 symbolic。",
+      "exam": "怎么设问：给名词提示词作词性转换；关键一步看空格修饰名词，判为形容词；最常见错法保留名词 symbol 作定语。",
+      "position": "上游：symbol 名词词族；下游：形容词修饰名词的短语结构；易混：symbol（名词）与 symbolic（形容词）。",
+      "textbook": "人教版英语必修第一册 Unit 5 LANGUAGES AROUND THE WORLD · Reading and Thinking",
+      "source": "湖北省楚天协作体2025—2026学年高三上学期12月联考 英语试卷 第59题",
+      "verify": "已核",
+      "body": {
+        "block": "语法填空·词性转换（形容词派生）",
+        "stem": "Performers begin with lyrical singing before dancers form circles, moving with ___59___ (symbol) gestures that convey deep cultural values.",
+        "options": null,
+        "answer": "symbolic。此处需形容词修饰名词 gestures；名词 symbol 的形容词形式为 symbolic（象征性的）。",
+        "analysis": [
+          "空格后为名词 gestures，前面须用形容词修饰。",
+          "symbol 加 -ic 构成形容词 symbolic。"
+        ],
+        "points": ["symbol 象征；符号", "词族派生：名词 → 形容词"],
+        "difficulty": "中",
+        "trap": "填名词 symbol 直接作定语；或误拼 symbollic。",
+        "paper": "湖北省楚天协作体2025—2026学年高三上学期12月联考 英语试卷",
+        "qno": "59",
+        "origin": "题库原题"
+      }
+    },
+    {
+      "id": "YY-TK-014",
+      "title": "楚天协作体60 先行词含最高级用 that",
+      "subject": "英语",
+      "kind": "question",
+      "level": "C",
+      "definition": "先行词被形容词最高级修饰时，定语从句关系词用 that，且 that 作主语不可省略。",
+      "exam": "怎么设问：定语从句关系词填空；关键一步先看先行词是否被最高级修饰，再定关系词；最常见错法见物就填 which，忽略最高级后只用 that。",
+      "position": "上游：which/that 指物；下游：关系副词与介词+关系代词；易混：最高级、不定代词等先行词后关系词只用 that。",
+      "textbook": "人教版英语必修第一册 Unit 4 NATURAL DISASTERS · Discovering Useful Structures",
+      "source": "湖北省楚天协作体2025—2026学年高三上学期12月联考 英语试卷 第60题",
+      "verify": "已核",
+      "body": {
+        "block": "语法填空·定语从句关系代词",
+        "stem": "The most refined and gentle motions ___60___ feature arms swinging like dragonfly wings and knees flexing rhythmically.",
+        "options": null,
+        "answer": "that。先行词 motions 被形容词最高级 the most refined and gentle 修饰，关系词用 that，且在从句中作主语。",
+        "analysis": [
+          "先行词 motions 指物，从句缺主语。",
+          "先行词被最高级修饰时，关系代词用 that，不用 which。"
+        ],
+        "points": ["定语从句：关系代词 which/that（先行词指物）"],
+        "difficulty": "难",
+        "trap": "先行词指物仍填 which；或误以为作主语的关系词可以省略。",
+        "paper": "湖北省楚天协作体2025—2026学年高三上学期12月联考 英语试卷",
+        "qno": "60",
+        "origin": "题库原题"
+      }
+    },
+    {
+      "id": "YY-TK-015",
+      "title": "楚天协作体61 单数可数名词前用 a",
+      "subject": "英语",
+      "kind": "question",
+      "level": "A",
+      "definition": "单数可数名词首次出现表“一种”时，前面用不定冠词 a。",
+      "exam": "怎么设问：无提示词填冠词；关键一步判单数可数、泛指；最常见错法漏冠词或误填 the。",
+      "position": "上游：名词短语冠词位置；下游：冠词限定名词短语；易混：a 泛指、the 特指。",
+      "textbook": "人教版英语必修第一册 Unit 1 TEENAGE LIFE · Discovering Useful Structures",
+      "source": "湖北省楚天协作体2025—2026学年高三上学期12月联考 英语试卷 第61题",
+      "verify": "已核",
+      "body": {
+        "block": "语法填空·冠词",
+        "stem": "The dance serves as ___61___ crucial mechanism for social bonding that strengthens community connections.",
+        "options": null,
+        "answer": "a。crucial mechanism 为单数可数名词，首次提及表“一种机制”，填不定冠词 a。",
+        "analysis": [
+          "空格后 crucial mechanism 是单数可数名词短语。",
+          "此处泛指“一种”，且 crucial 以辅音音素开头，用 a。"
+        ],
+        "points": ["名词短语作定语与主语", "冠词位置"],
+        "difficulty": "易",
+        "trap": "误填 an（看错开头音素）；或误填定冠词 the。",
+        "paper": "湖北省楚天协作体2025—2026学年高三上学期12月联考 英语试卷",
+        "qno": "61",
+        "origin": "题库原题"
+      }
+    },
+    {
+      "id": "YY-TK-016",
+      "title": "楚天协作体65 形容词 true 派生副词 truly",
+      "subject": "英语",
+      "kind": "question",
+      "level": "B",
+      "definition": "修饰整个系表结构需用副词；true 的副词形式为 truly。",
+      "exam": "怎么设问：给形容词提示词作词性转换；关键一步判断空格作状语修饰全句；最常见错法保留形容词 true。",
+      "position": "上游：形容词副词词族；下游：副词作状语；易混：true（形）与 truly（副），注意去 e 加 -ly。",
+      "textbook": "人教版英语必修第一册 Unit 5 LANGUAGES AROUND THE WORLD · Reading for Writing",
+      "source": "湖北省楚天协作体2025—2026学年高三上学期12月联考 英语试卷 第65题",
+      "verify": "已核",
+      "body": {
+        "block": "语法填空·词性转换（副词派生）",
+        "stem": "It is ___65___ (true) a testament to the enduring spirit of its people.",
+        "options": null,
+        "answer": "truly。空格修饰系表结构，需用副词；形容词 true 的副词形式为 truly。",
+        "analysis": [
+          "空格在 be 动词与表语之间作状语，须填副词。",
+          "true 去 e 加 -ly，得 truly。"
+        ],
+        "points": ["词族派生：形容词 → 副词"],
+        "difficulty": "中",
+        "trap": "误填 true；或拼写误写为 truely。",
+        "paper": "湖北省楚天协作体2025—2026学年高三上学期12月联考 英语试卷",
+        "qno": "65",
+        "origin": "题库原题"
+      }
+    },
+    {
+      "id": "YY-TK-017",
+      "title": "圆创联盟59 介词搭配 be unique to",
+      "subject": "英语",
+      "kind": "question",
+      "level": "B",
+      "definition": "be unique to 为固定搭配，意为“为……所独有”，介词用 to。",
+      "exam": "怎么设问：无提示词介词填空；关键一步回看形容词 unique 的固定搭配；最常见错法凭中文“独有于”误填 of/with。",
+      "position": "上游：形容词固定搭配；下游：介词短语作表语；易混：unique to 与 unique in（在……方面独特）。",
+      "textbook": "人教版英语必修第一册 Unit 5 LANGUAGES AROUND THE WORLD（单元词汇表）",
+      "source": "湖北圆创联盟2026届高三5月高考考前模拟考试 英语 第59题",
+      "verify": "待核",
+      "body": {
+        "block": "语法填空·介词固定搭配",
+        "stem": "Of course, this structural technique is not unique ___59___ China.",
+        "options": null,
+        "answer": "to。be unique to 为固定搭配，意为“为……所独有”，填介词 to。",
+        "analysis": [
+          "句子主干为 this technique is not unique ___ China，缺介词。",
+          "unique 与介词 to 构成固定搭配。"
+        ],
+        "points": ["形容词固定搭配", "介词固定搭配"],
+        "difficulty": "中",
+        "trap": "误填 of 或 with；不记固定搭配而按字面直译。",
+        "paper": "湖北圆创联盟2026届高三5月高考考前模拟考试 英语",
+        "qno": "59",
+        "origin": "题库原题"
+      }
+    },
+    {
+      "id": "YY-TK-018",
+      "title": "圆创联盟61 元音音素前用 an",
+      "subject": "英语",
+      "kind": "question",
+      "level": "B",
+      "definition": "单数可数名词短语泛指“一种”，且其后单词以元音音素开头，用不定冠词 an。",
+      "exam": "怎么设问：无提示词填冠词；关键一步看后接单词的开头音素而非字母；最常见错法只看字母误填 a。",
+      "position": "上游：冠词在名词短语中的位置；下游：a/an 辨析；易混：an 看元音音素，不看元音字母。",
+      "textbook": "人教版英语必修第一册 Unit 1 TEENAGE LIFE · Discovering Useful Structures",
+      "source": "湖北圆创联盟2026届高三5月高考考前模拟考试 英语 第61题",
+      "verify": "待核",
+      "body": {
+        "block": "语法填空·冠词",
+        "stem": "Through the complicated interlock of convex and concave elements, it forms ___61___ inseparable and remarkably stable wooden structure.",
+        "options": null,
+        "answer": "an。单数可数名词短语表泛指“一种……结构”，inseparable 以元音音素开头，填 an。",
+        "analysis": [
+          "空格后为单数可数名词短语 inseparable ... structure，表泛指。",
+          "inseparable 以元音音素开头，不定冠词用 an。"
+        ],
+        "points": ["名词短语作定语与主语", "冠词位置"],
+        "difficulty": "中",
+        "trap": "只看首字母误填 a；或误填定冠词 the。",
+        "paper": "湖北圆创联盟2026届高三5月高考考前模拟考试 英语",
+        "qno": "61",
+        "origin": "题库原题"
+      }
+    },
+    {
+      "id": "YY-TK-019",
+      "title": "圆创联盟62 形容词 solid 派生名词 solidity",
+      "subject": "英语",
+      "kind": "question",
+      "level": "C",
+      "definition": "物主代词 its 后须接名词；solid 的名词形式为 solidity（坚固性）。",
+      "exam": "怎么设问：给形容词提示词作词性转换；关键一步看空格在 its 之后、作介词 beyond 的宾语；最常见错法保留形容词 solid。",
+      "position": "上游：形容词名词词族；下游：名词作宾语结构；易混：solid（形）与 solidity（名）词性互换。",
+      "textbook": "人教版英语必修第一册 Unit 1 TEENAGE LIFE（单元词汇表）",
+      "source": "湖北圆创联盟2026届高三5月高考考前模拟考试 英语 第62题",
+      "verify": "待核",
+      "body": {
+        "block": "语法填空·词性转换（名词派生）",
+        "stem": "Beyond its ___62___ (solid), the ancient Chinese also applied mechanical principles in the mortise and tenon buildings.",
+        "options": null,
+        "answer": "solidity。its 后须接名词；形容词 solid 的名词形式为 solidity（坚固性）。",
+        "analysis": [
+          "空格在物主代词 its 之后，作介词 beyond 的宾语，须填名词。",
+          "solid 加后缀 -ity 构成名词 solidity。"
+        ],
+        "points": ["词族派生：形容词 → 名词"],
+        "difficulty": "难",
+        "trap": "填形容词 solid 作宾语；或误拼 solidness。",
+        "paper": "湖北圆创联盟2026届高三5月高考考前模拟考试 英语",
+        "qno": "62",
+        "origin": "题库原题"
+      }
+    }
+  ]
+}

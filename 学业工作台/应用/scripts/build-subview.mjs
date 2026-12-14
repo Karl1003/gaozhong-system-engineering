@@ -296,6 +296,63 @@ function methodView() {
   };
 }
 
+function mapView(code) {
+  const d = read('curriculum-map.v1.json');
+  const book = (d.books || []).find((b) => b.code === code);
+  if (!book) return null;
+  const groups = (book.chapters || []).map((ch, i) => ({
+    id: 'map-' + code + '-' + (i + 1),
+    title: ch.title,
+    note: (ch.sections || []).length + ' 节',
+    items: (ch.sections || []).map((sec) => ({
+      title: sec.title,
+      text: (sec.outline || []).map((g) => g.nodes.join(' / ')).join('　→　'),
+      ans: (sec.pit || []).map((p, n) => (n + 1) + '. ' + p).join(' '),
+      meta: uniq([
+        (sec.up || []).length ? '上游：' + (sec.up || []).join('；') : '',
+        (sec.down || []).length ? '下游：' + (sec.down || []).join('；') : '',
+        (sec.path || []).slice(1).join(' / '),
+      ]).join(' ｜ '),
+    })),
+  }));
+  return {
+    id: 'map-' + code,
+    title: '导图',
+    subject: [code],
+    note: (book.book || '必修一') + '：' + book.sections + ' 节逐节导图，每节给要点链、上游、下游与易错点；节数与人教版目录对齐，未标页码。',
+    stats: [['节', book.sections], ['章', (book.chapters || []).length]],
+    groups,
+  };
+}
+
+function deepenView(code) {
+  const d = read('deepen-' + code + '.v1.json');
+  const items = (d.items || []).map((x) => ({
+    title: trim(x.title),
+    text: trim(x.text),
+    ans: trim(x.ans),
+    meta: trim(x.meta),
+  }));
+  const cn = { YW: '语文', SX: '数学', YY: '英语', WL: '物理', HX: '化学', SW: '生物' }[code] || '';
+  let cross = [];
+  try {
+    const kk = read('deepen-KK.v1.json');
+    cross = (kk.items || [])
+      .filter((x) => cn && String(x.meta || '').includes('科目: ' + cn))
+      .map((x) => ({ title: trim(x.title), text: trim(x.text), ans: trim(x.ans), meta: trim(x.meta).replace(/\s*｜\s*科目:.*$/, '') }));
+  } catch (e) { cross = []; }
+  const groups = [{ id: 'deepen-' + code, title: (d.subject || '') + '深化条目（' + items.length + ' 条）', note: '按目录顺序；未核页码的条目在出处里带「待核」。', items }];
+  if (cross.length) groups.push({ id: 'deepen-' + code + '-kk', title: '板块题组（' + cross.length + ' 题）', note: '按知识板块各给一题，含选项、答案与解析；未并入判分题库。', items: cross });
+  return {
+    id: 'deepen-' + code,
+    title: '深化',
+    subject: [code],
+    note: (d.subject || '') + ' 必修一深化：' + (d.dimension || '') + '；' + items.length + ' 条' + (cross.length ? '，另附板块题 ' + cross.length + ' 题' : '') + '，逐条给要点、答案或易错与出处。',
+    stats: [['条', items.length], ['题', cross.length]],
+    groups,
+  };
+}
+
 fs.mkdirSync(out, { recursive: true });
 const wrote = [];
 wrote.push(['vocab', writeMod('vocab', vocabView())]);
@@ -319,4 +376,13 @@ wrote.push(['writing', writeMod('writing', listView('writing', 'writing.json', '
 wrote.push(['experiment', writeMod('experiment', experimentView())]);
 wrote.push(['model', writeMod('model', modelView())]);
 wrote.push(['method', writeMod('method', methodView())]);
+for (const code of ['YW', 'SX', 'YY', 'WL', 'HX', 'SW']) {
+  const m = mapView(code);
+  if (m) wrote.push(['map-' + code, writeMod('map-' + code, m)]);
+}
+for (const code of ['YW', 'SX', 'YY', 'WL', 'HX', 'SW']) {
+  let d = null;
+  try { d = deepenView(code); } catch (e) { d = null; }
+  if (d) wrote.push(['deepen-' + code, writeMod('deepen-' + code, d)]);
+}
 console.log(wrote.map(([k, n]) => `${k}: ${(n / 1024).toFixed(0)} KB`).join(' | '));

@@ -1,7 +1,7 @@
 /* check-bases.mjs — 六基底语义机检
-   判据：config/bases.js 六条；每条有 id/name/semantic/doctrine 与恰好 3 条禁令；
-   冷光核禁令覆盖「赛博朋克 / 紫粉渐变 / 发光不超过两处」；玻璃已改名「自然」；
-   冷光核样式块不含紫粉渐变。 */
+   判据：config/bases.js 六条；每条有 id/name/semantic/doctrine/spec 与恰好 3 条禁令；
+   冷光核禁令覆盖「赛博朋克 / 紫粉 / 发光」；玻璃已改名「自然」；
+   doctrine 与 spec 零否定词；五条差异字段齐全；冷光核样式块不含紫粉渐变。 */
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -11,9 +11,9 @@ const basesSrc = read('config/bases.js');
 const css = read('styles/bases.css');
 
 const fails = [];
-const entryRe = /\{[\s\S]*?\}/g;
-const block = (basesSrc.match(/window\.WB_BASES\s*=\s*\[([\s\S]*)\]/) || [])[1] || '';
-const items = block.split(/\},\s*\{/).map((s) => s.replace(/^\{|\}$/g, ''));
+const NEG = ['不', '禁', '勿'];
+const DIFF_FIELDS = ['font', 'radius', 'borderW', 'shadow', 'motif'];
+
 const parsed = (basesSrc.match(/id:\s*'([a-z]+)'/g) || []).map((m) => m.replace(/id:\s*'|'/g, ''));
 const names = (basesSrc.match(/name:\s*'([^']+)'/g) || []).map((m) => m.replace(/name:\s*'|'/g, ''));
 const bans = [...basesSrc.matchAll(/bans:\s*\[([^\]]*)\]/g)].map((m) => (m[1].match(/'[^']+'/g) || []).length);
@@ -23,6 +23,20 @@ if (names.length !== 6) fails.push(`name 字段 ${names.length}，应为 6`);
 if ((basesSrc.match(/semantic:/g) || []).length !== 6) fails.push('semantic 缺项');
 if ((basesSrc.match(/doctrine:/g) || []).length !== 6) fails.push('doctrine 缺项');
 for (let i = 0; i < bans.length; i++) if (bans[i] !== 3) fails.push(`第 ${i + 1} 条基底禁令 ${bans[i]} 条，应为 3`);
+
+const blocks = [...basesSrc.matchAll(/\{\s*id:\s*'([a-z]+)'([\s\S]*?)\}/g)].map((m) => ({ id: m[1], body: m[2] }));
+for (const { id, body } of blocks) {
+  const doc = (body.match(/doctrine:\s*'([^']*)'/) || [])[1] || '';
+  const specBlock = (body.match(/spec:\s*\[([^\]]*)\]/) || [])[1] || '';
+  const specItems = (specBlock.match(/'[^']*'/g) || []).map((s) => s.slice(1, -1));
+  if (specItems.length < 3 || specItems.length > 5) fails.push(`${id} spec ${specItems.length} 条，应为 3–5`);
+  for (const f of DIFF_FIELDS) if (!body.includes(`${f}:`)) fails.push(`${id} 缺差异字段 ${f}`);
+  const text = `${doc} ${specItems.join(' ')}`;
+  for (const n of NEG) {
+    const c = text.split(n).length - 1;
+    if (c) fails.push(`${id} 的 doctrine/spec 含否定词「${n}」${c} 处`);
+  }
+}
 
 const cold = (basesSrc.match(/id:\s*'coldlight'[\s\S]*?\},/) || [''])[0];
 ['赛博朋克', '紫粉', '发光'].forEach((kw) => { if (!cold.includes(kw)) fails.push(`冷光核禁令缺「${kw}」`); });

@@ -60,7 +60,12 @@ function handleAction(el){
   }
   if (action === 'practice-cause') {
     const w = state.quiz.wrong[el.dataset.id];
-    if (w) { w.cause = w.cause === el.dataset.cause ? '' : el.dataset.cause; saveQuiz(); render(); }
+    if (w) {
+      const next = w.cause === el.dataset.cause ? '' : el.dataset.cause;
+      w.cause = next;
+      w.trigger = next ? ((window.WRONG_CAUSE_HINT || {})[next] || '') : '';
+      saveQuiz(); render();
+    }
     return;
   }
   if (action === 'practice-export') {

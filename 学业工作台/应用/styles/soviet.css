@@ -1,8 +1,66 @@
 /* ============================================================
-   soviet.css — 苏维埃波（构成主义）局部皮肤
-   只作用于带 .wb-soviet 的今日任务 / 今日方法，不改全站基底。
-   设计：厚黑边、纸面、红色强调、直角、mono 编号；不使用倾斜叠压。
+   soviet.css — 苏维埃波（构成主义）
+   全局层：[data-base="soviet"] 全站构成主义；.wb-soviet 为今日任务/方法局部皮肤，保留。
+   设计：红黑米白、45° 斜切色块、粗横线分隔、超大编号压角、硬边直角。
    ============================================================ */
+
+/* 块面：硬边直角，红黑米白底 */
+[data-base="soviet"] .card,
+[data-base="soviet"] .panel,
+[data-base="soviet"] .method-card {
+  position: relative; overflow: hidden;
+  background: var(--panel); color: var(--tx);
+  border: var(--bw) solid var(--line); border-radius: 0; box-shadow: none;
+}
+
+/* 标题区：45° 斜切色块承载 */
+[data-base="soviet"] .page-head,
+[data-base="soviet"] .section-title { position: relative; isolation: isolate; }
+[data-base="soviet"] .page-head::before,
+[data-base="soviet"] .section-title::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--acc);
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+  pointer-events: none;
+}
+[data-base="soviet"] .page-head h1,
+[data-base="soviet"] .section-title h2 {
+  font-weight: 800; letter-spacing: .06em; line-height: 1.15; color: var(--on);
+}
+[data-base="soviet"] .section-title p { color: color-mix(in srgb, var(--on) 78%, transparent); }
+[data-base="soviet"] .section-title h2::before {
+  color: var(--on); font-family: var(--mono, var(--f-mono, ui-monospace, monospace));
+}
+
+/* 编号与眉标：等宽字族压角 */
+[data-base="soviet"] .page-head .kicker,
+[data-base="soviet"] .section-title p {
+  font-family: var(--mono, var(--f-mono, ui-monospace, monospace));
+  letter-spacing: .1em;
+}
+
+/* 列表：粗横线分隔，块面内部不再套卡片 */
+[data-base="soviet"] .task,
+[data-base="soviet"] .steps div,
+[data-base="soviet"] table td { border-bottom: 2px solid var(--line); }
+[data-base="soviet"] .task { background: transparent; border-left: 0; border-right: 0; border-top: 0; border-radius: 0; }
+
+/* 对角线几何块：卡片右下红三角 */
+[data-base="soviet"] .card::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 56px; height: 56px;
+  background: linear-gradient(135deg, transparent 49%, var(--acc) 50%);
+  opacity: .85; pointer-events: none;
+}
+
+/* 按钮与标签：直角硬边，实心块面 */
+[data-base="soviet"] .btn { border-radius: 0; border: 2px solid var(--line); box-shadow: none; }
+[data-base="soviet"] .btn:not(.ghost) { background: var(--tx); color: var(--on); border-color: var(--tx); }
+[data-base="soviet"] .pill { border: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--tx2); }
+
+/* 硬切：状态切换直接到位 */
+[data-base="soviet"] .card,
+[data-base="soviet"] .btn,
+[data-base="soviet"] .pill { transition: none; }
 
 .wb-soviet {
   --sv-paper: #efe6d2;

@@ -193,7 +193,7 @@ window.WB_ENGINEERING =
     {
       "date": "2026-12-13",
       "title": "内容清单计数只认台账实数",
-      "decision": "content\\manifest.json 的 cards/models 必须等于台账实数（当前 1891 卡、88 模型）；生成物计数不得高于台账，纠错后须回写受影响板块哈希。"
+      "decision": "content\\manifest.json 的 cards/models 必须等于台账实数；生成物计数不得高于台账，纠错后须回写受影响板块哈希。"
     },
     {
       "date": "2026-12-13",

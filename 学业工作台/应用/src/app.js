@@ -207,7 +207,17 @@ const QUIZ_MAP = new Map(QUIZ.map(q => [q.no, q]));
 const PERIODIC = DATA.periodic || {elements:[], categories:[]};
 const PERIODIC_BY_Z = new Map((PERIODIC.elements || []).map(e => [e.z, e]));
 const PERIODIC_CAT = Object.fromEntries((PERIODIC.categories || []).map(c => [c.id, c]));
-const WRONG_CAUSES = ['知识点缺失','审题失误','计算失误','表述不规范'];
+const WRONG_CAUSES = ['概念','判断','推理','证据','表征','策略'];
+/* 每类错因带一条「下一次触发条件」：下次遇到同类情形先做这个动作，再看选项 */
+const WRONG_CAUSE_HINT = {
+  概念: '见到这个词先写一句自己的定义，再读选项',
+  判断: '先写下判断的对象与范围，再看题干是否改了主词或量词',
+  推理: '把推理链写成 A→B→C，缺哪一环就补哪一环',
+  证据: '先在题干里画出证据句，再问结论是否只由这句推出',
+  表征: '三选一：画图 / 列式 / 读表，定完表征再动笔算',
+  策略: '先看分值与剩余时间，决定做、跳还是先标记'
+};
+window.WRONG_CAUSE_HINT = WRONG_CAUSE_HINT;
 practiceRun = WB.practiceRun.create({
   state: state,
   quiz: QUIZ,
@@ -273,7 +283,7 @@ function practiceSetupHtml(){
       ${weak.length ? `<div class="section-title" style="margin-top:18px"><h2>薄弱点</h2><p>按错题次数排序</p></div><div class="chip-row">${weak.map(x => `<button class="chip" data-action="practice-wrong-retry" data-id="${esc(x.q.no)}">${esc(quizBoardName(x.q))} · ${x.w.count || 1}</button>`).join('')}</div>` : ''}
     </div>
     <div class="card">
-      <div class="section-title"><h2>按板块</h2><p>43 个板块；无题的板块自动回退到学科</p></div>
+      <div class="section-title"><h2>按板块</h2><p>${COUNT.boards} 个板块；无题的板块自动回退到学科</p></div>
       <label class="field"><span>选择板块</span><select id="practiceBoard">${DATA.boards.boards.map(b => `<option value="${esc(b.id)}">${esc(b.subject)} · ${esc(b.title)} · ${b.count} 卡</option>`).join('')}</select></label>
       <div class="quiz-actions"><button class="btn small" data-action="practice-start-board">练这个板块</button><button class="btn ghost small" data-action="practice-tab" data-tab="wrong">看错题本</button></div>
       <div class="mini" style="margin-top:14px">
@@ -1615,7 +1625,7 @@ function viewMissing(){
   return `<section class="page" data-view="missing">
     <div class="page-head">
       <div><div class="kicker">地址栏 · 找不到</div><h1>这个地址没有对应页面</h1><div class="sub">${esc(state.missingWhy || '这个地址认不出')}</div></div>
-      <div class="actions"><button class="btn ghost small" data-nav="knowledge">去解行相应</button><button class="btn ghost small" data-nav="today">回总览</button></div>
+      <div class="actions"><button class="btn ghost small" data-nav="knowledge">去解行相应</button><button class="btn ghost small" data-nav="practice">去练习</button><button class="btn ghost small" data-nav="today">回总览</button></div>
     </div>
     <div class="card"><div class="kicker">你输入的地址</div><p><code>${esc(state.missingHash || location.hash || '(空)')}</code></p>
     <p class="footnote">可用格式：<code>#today</code> · <code>#card/HX-GN-001</code> · <code>#board/HX-B01</code> · <code>#lab/HX-01</code> · <code>#subject/HX</code> · <code>#subject/HX/textbook</code></p></div>
@@ -1629,13 +1639,13 @@ function viewStatus(){
   <section class="page">
     <div class="page-head">
       <div><div class="kicker">状态 · 实时快照</div><h1>状态</h1><div class="sub">入口体检通过；这里看断链、计数、内容债与当前阶段。计数来自 content/ 生成数据；内容债报告更新至 2026-12-07。</div></div>
-      <div class="actions"><span class="pill teal">SVG 0</span><span class="pill teal">本机练习 970</span><span class="pill teal">DOM 43</span><span class="pill amber">内容债已分级</span></div>
+      <div class="actions"><span class="pill teal">SVG 0</span><span class="pill teal">本机练习 ${COUNT.quiz}</span><span class="pill teal">DOM ${COUNT.boards}</span><span class="pill amber">内容债已分级</span></div>
     </div>
     <div class="grid g2">
       <div class="card"><div class="pill teal">已修复</div><div class="metric-label">SVG 引用</div><div class="count" style="font-family:var(--display);font-size:38px;line-height:1.2">24</div><p class="footnote">解行相应被引 SVG：文件存在 + 临时静态服务 HTTP 200。</p></div>
       <div class="card"><div class="pill teal">已接通</div><div class="metric-label">本机练习闭环</div><div class="count" style="font-family:var(--display);font-size:38px;line-height:1.2">${QUIZ.length}</div><p class="footnote">客观题即时判分，主观题对照 ref-derived 参考答法自评；错题、正确率、任务完成写回本机 localStorage。</p></div>
       <div class="card"><div class="pill blue">已归一</div><div class="metric-label">法依程式表</div><div class="count" style="font-family:var(--display);font-size:38px;line-height:1.2">64</div><p class="footnote">法依程式页头按 DOM 实测归一为 64；64 张表 ID/标题已抽取。</p></div>
-      <div class="card"><div class="pill teal">已通过</div><div class="metric-label">旧页 DOM</div><div class="count" style="font-family:var(--display);font-size:38px;line-height:1.2">43</div><p class="footnote">旧页概念视图 DOM 对照：1,871 张可见卡，0 缺失、0 多余、0 标题不一致；20 张 noncon 按设计隐藏。</p></div>
+      <div class="card"><div class="pill teal">已通过</div><div class="metric-label">旧页 DOM</div><div class="count" style="font-family:var(--display);font-size:38px;line-height:1.2">${COUNT.boards}</div><p class="footnote">旧页概念视图 DOM 对照：${COUNT.cards} 张可见卡，0 缺失、0 多余、0 标题不一致。</p></div>
     </div>
     <div class="card">
       <div class="section-title"><h2>内容债</h2><p>字段级复核，不凭记忆定稿</p></div>
@@ -1654,7 +1664,7 @@ function viewStatus(){
     <div class="grid g3">
       <div class="card"><div class="section-title"><h2>内容入口</h2><p>已完成</p></div><p class="footnote">24 SVG + 5 个练习入口本地化；解行相应备份保留（20261206-subtabs）。</p></div>
       <div class="card"><div class="section-title"><h2>表索引</h2><p>完成，内容债已分级</p></div><p class="footnote">${COUNT.buildTables} 表标题/ID/decisionKey 已完成；${COUNT.buildTables} 项计数已归一；内容债已按字段拆到板块。</p></div>
-      <div class="card"><div class="section-title"><h2>预检 / DOM</h2><p>已通过，已切换</p></div><p class="footnote">${COUNT.boards} 个板块可切换新版/原版；源仓 1,891，可见 1,871，隐藏 20。解行相应为总台 + 六科；本科视图由六科归口，每科保留知识板块与课本目录两套分类；43 板块保留；逻辑与思维归知识，只在解行相应；巧传成范 ${COUNT.tools} 工具并支持悬浮窗。</p></div>
+      <div class="card"><div class="section-title"><h2>预检 / DOM</h2><p>已通过，已切换</p></div><p class="footnote">${COUNT.boards} 个板块可切换新版/原版；源仓与可见一致（${COUNT.cards} 张卡，隐藏 0）；解行相应为总台 + 六科，每科保留知识板块与课本目录两套分类；逻辑与思维归知识，只在解行相应；巧传成范 ${COUNT.tools} 工具并支持悬浮窗。</p></div>
     </div>
     <div class="card"><div class="section-title"><h2>下一步</h2><p>不跳步</p></div><p class="footnote">当前版本把工具箱源、知识库源、建设区源收回学业工作台；后续新产物先投「收件箱」，由三位一体统一接入。线上部署只在用户明确要求时出包，不自动部署；手机版只在用户明确要求时更新。下一步：内容债 122 条等源题/教材或裁决。</p></div>
   </section>`;
@@ -1667,13 +1677,13 @@ function renderRight(){
     today: `<div class="card"><h3>今日</h3><div class="mini"><div class="mini-row"><span>任务进度</span><b>${p.pct}%</b></div><div class="mini-row"><span>练习</span><b>${p.practice.answered ? p.practice.pct + '% · ' + p.practice.answered + ' 题' : '待开始'}</b></div><div class="mini-row"><span>下一件</span><b>${esc((state.tasks.find(t=>!t.done)||{}).title||(state.tasks.length?'已收口':'先加一项'))}</b></div></div></div>`,
     methods: `<div class="card"><h3>三动作</h3><div class="mini"><div class="mini-row"><span>想全</span><b>6 条</b></div><div class="mini-row"><span>拆清</span><b>6 条</b></div><div class="mini-row"><span>验收</span><b>6 条</b></div></div></div>`,
     practice: `<div class="card"><h3>练习</h3><div class="mini"><div class="mini-row"><span>题库</span><b>${QUIZ.length} 题</b></div><div class="mini-row"><span>正确率</span><b>${p.practice.answered ? p.practice.pct + '%' : '—'}</b></div><div class="mini-row"><span>错题本</span><b>${p.practice.wrong} 道</b></div></div></div>`,
-    knowledge: `<div class="card"><h3>解行相应</h3><div class="mini"><div class="mini-row"><span>本科视图</span><b>8</b></div><div class="mini-row"><span>板块</span><b>43</b></div><div class="mini-row"><span>化学工具</span><b>元素周期 · 118</b></div><div class="mini-row"><span>本机练习</span><b>970 题 · 归守中致通</b></div><div class="mini-row"><span>断链</span><b><span class="status-dot"></span> 0</b></div></div></div>`,
+    knowledge: `<div class="card"><h3>解行相应</h3><div class="mini"><div class="mini-row"><span>本科视图</span><b>${COUNT.views}</b></div><div class="mini-row"><span>板块</span><b>${COUNT.boards}</b></div><div class="mini-row"><span>化学工具</span><b>元素周期 · ${PERIODIC.elements.length}</b></div><div class="mini-row"><span>本机练习</span><b>${COUNT.quiz} 题 · 归守中致通</b></div><div class="mini-row"><span>断链</span><b><span class="status-dot"></span> 0</b></div></div></div>`,
     subject: `<div class="card"><h3>${esc(SUBJECT_CODE[state.subjectPage]||'学科')}</h3><div class="mini"><div class="mini-row"><span>板块</span><b>${subjectBoards(state.subjectPage).length}</b></div><div class="mini-row"><span>卡片</span><b>${subjectBoards(state.subjectPage).reduce((n,b)=>n+(b.count||0),0)}</b></div><div class="mini-row"><span>题目</span><b>${subjectQuestionCount(SUBJECT_CODE[state.subjectPage]||'')}</b></div></div></div>`,
     card: `<div class="card"><h3>${esc((cardById(state.cardPage)||{}).title||'卡片')}</h3><div class="mini"><div class="mini-row"><span>上属学科</span><b>${esc((cardById(state.cardPage)||{}).subject||'—')}</b></div><div class="mini-row"><span>所属板块</span><b>${esc((cardById(state.cardPage)||{}).board||'—')}</b></div><div class="mini-row"><span>所在区</span><b>解行相应</b></div></div></div>`,
     board: `<div class="card"><h3>${esc((boardById(state.boardPage)||{}).title||'板块')}</h3><div class="mini"><div class="mini-row"><span>卡片</span><b>${boardPageCards(state.boardPage).length}</b></div><div class="mini-row"><span>题目</span><b>${boardPageQuestions(state.boardPage).length}</b></div><div class="mini-row"><span>上属学科</span><b>${esc((boardById(state.boardPage)||{}).subject||'—')}</b></div></div></div>`,
     missing: `<div class="card"><h3>找不到</h3><div class="mini"><div class="mini-row"><span>原因</span><b>${esc(state.missingWhy||'地址认不出')}</b></div><div class="mini-row"><span>地址</span><b>${esc(state.missingHash||'—')}</b></div></div></div>`,
-    toolbox: `<div class="card"><h3>巧传成范</h3><div class="mini"><div class="mini-row"><span>工具</span><b>17 · 可悬浮</b></div><div class="mini-row"><span>组</span><b>6 业务组（含入口）</b></div><div class="mini-row"><span>知识</span><b>8 本科视图归解行相应</b></div><div class="mini-row"><span>原则</span><b>只读调用</b></div></div></div>`,
-    build: `<div class="card"><h3>法依程式</h3><div class="mini"><div class="mini-row"><span>面板</span><b>9</b></div><div class="mini-row"><span>tab</span><b>3</b></div><div class="mini-row"><span>表</span><b>64</b></div></div></div>`,
+    toolbox: `<div class="card"><h3>巧传成范</h3><div class="mini"><div class="mini-row"><span>工具</span><b>${COUNT.tools} · 可悬浮</b></div><div class="mini-row"><span>组</span><b>6 业务组（含入口）</b></div><div class="mini-row"><span>知识</span><b>${COUNT.views} 本科视图归解行相应</b></div><div class="mini-row"><span>原则</span><b>只读调用</b></div></div></div>`,
+    build: `<div class="card"><h3>法依程式</h3><div class="mini"><div class="mini-row"><span>面板</span><b>${COUNT.buildPanes}</b></div><div class="mini-row"><span>tab</span><b>3</b></div><div class="mini-row"><span>表</span><b>${COUNT.buildTables}</b></div></div></div>`,
     status: `<div class="card"><h3>健康</h3><div class="mini"><div class="mini-row"><span>断链</span><b><span class="status-dot"></span> 0</b></div><div class="mini-row"><span>计数</span><b>64</b></div><div class="mini-row"><span>内容债</span><b style="color:var(--amber)">剩余 ${DATA.contentDebt?.totals?.noProv ?? 122} 条</b></div></div></div>`,
     periodic: `<div class="card"><h3>元素周期</h3><div class="mini"><div class="mini-row"><span>元素</span><b>118</b></div><div class="mini-row"><span>高中重点</span><b>${PERIODIC.elements.filter(e=>e.focus).length}</b></div><div class="mini-row"><span>快速打开</span><b>H · C · O · Fe · Cu</b></div></div></div>`
   };
@@ -1791,6 +1801,7 @@ function moduleCtx(){
         tasks: state.tasks,
         stats: practiceStats(),
         wrongCauses: WRONG_CAUSES,
+        wrongCauseHints: WRONG_CAUSE_HINT,
         quizById: quizById,
         quizSubject: quizSubject,
         quizBoardName: quizBoardName,
@@ -2000,7 +2011,7 @@ function openShortcutManager(){
     <div class="pin-group"><div class="pin-group-head"><h3>三个产品</h3><span>产品级入口</span></div><div class="pin-group-grid">${productRows}</div></div>
     
     <div class="pin-group"><div class="pin-group-head"><h3>解行相应 · ${COUNT.boards} 板块</h3><span>知识板块 · ${COUNT.boards}</span></div>${knowledgeGroups}</div>
-    <div class="pin-group"><div class="pin-group-head"><h3>巧传成范</h3><span>工具 · 17</span></div>${toolGroups}</div>
+    <div class="pin-group"><div class="pin-group-head"><h3>巧传成范</h3><span>工具 · ${COUNT.tools}</span></div>${toolGroups}</div>
     <div class="pin-group"><div class="pin-group-head"><h3>法依程式</h3><span>建设板块 · 7</span></div><div class="pin-group-grid">${buildRows}</div></div>
     <div class="actions"><button class="btn ghost" data-action="reset-pins">恢复默认三项</button><button class="btn" data-action="close-drawer">完成</button></div>
   `);

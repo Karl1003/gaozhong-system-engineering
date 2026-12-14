@@ -198,78 +198,112 @@
 <div class="notice" id="siteNotice" hidden></div>
 
 <nav class="tabs" role="tablist" aria-label="工具切换">
-  <button class="tab active" role="tab" aria-selected="true" data-tool="console" type="button">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>
-    <span class="tab-label">控制台</span>
-  </button>
-  <button class="tab" role="tab" aria-selected="false" data-tool="todo" type="button">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1.5 1.5L8 5"/><path d="M4 12l1.5 1.5L8 11"/></svg>
-    <span class="tab-label">待办清单</span>
-  </button>
-  <button class="tab" role="tab" aria-selected="false" data-tool="pomodoro" type="button">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/></svg>
-    <span class="tab-label">番茄钟</span>
-  </button>
-  <button class="tab" role="tab" aria-selected="false" data-tool="calc" type="button">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>
-    <span class="tab-label">计算器</span>
-  </button>
-  <button class="tab" role="tab" aria-selected="false" data-tool="unit" type="button">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18M7 5v14M17 5v14"/></svg>
-    <span class="tab-label">单位换算</span>
-  </button>
-  <button class="tab" role="tab" aria-selected="false" data-tool="formula" type="button">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10l-5 7 5 7H7"/></svg>
-    <span class="tab-label">公式库</span>
-  </button>
-  <button class="tab" role="tab" aria-selected="false" data-tool="graph" type="button">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V4M4 20h16"/><path d="M6 16c2-8 5-9 7-4s4 2 6-3"/></svg>
-    <span class="tab-label">图像模型</span>
-  </button>
-  <button class="tab" role="tab" aria-selected="false" data-tool="solve" type="button">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/></svg>
-    <span class="tab-label">解题台</span>
-  </button>
-  <button class="tab" role="tab" aria-selected="false" data-tool="words" type="button">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15.2 15.2 20 20"/><path d="M7 8h7M7 11h5"/></svg>
-    <span class="tab-label">词句镜</span>
-  </button>
-  <button class="tab" role="tab" aria-selected="false" data-tool="chem" type="button">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5L5.2 18.1A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.9L14 8V3"/><path d="M7 15h10"/></svg>
-    <span class="tab-label">反应类型</span>
-  </button>
-  <button class="tab" role="tab" aria-selected="false" data-tool="password" type="button">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-    <span class="tab-label">密码生成</span>
-  </button>
-  <button class="tab" role="tab" aria-selected="false" data-tool="text" type="button">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h11M4 18h7"/><path d="M18 16l2 2 3-4"/></svg>
-    <span class="tab-label">文本处理</span>
-  </button>
-  <button class="tab" role="tab" aria-selected="false" data-tool="ledger" type="button">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M7 15h5"/></svg>
-    <span class="tab-label">记账本</span>
-  </button>
-  <button class="tab" role="tab" aria-selected="false" data-tool="convert" type="button">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>
-    <span class="tab-label">格式处理</span>
-  </button>
-  <button class="tab" role="tab" aria-selected="false" data-tool="logic" type="button">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6M4 12h10M4 19h14"/><circle cx="18" cy="5" r="2"/><circle cx="18" cy="19" r="2"/></svg>
-    <span class="tab-label">逻辑与思维</span>
-  </button>
-  <button class="tab" role="tab" aria-selected="false" data-tool="matrix" type="button">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M15 9v11"/></svg>
-    <span class="tab-label">权衡矩阵</span>
-  </button>
-  <button class="tab" role="tab" aria-selected="false" data-tool="ai" type="button">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.5 7.5l2 2M17.5 14.5l2 2M3 12h3M18 12h3M4.5 16.5l2-2M17.5 9.5l2-2"/><circle cx="12" cy="12" r="3.5"/></svg>
-    <span class="tab-label">AI 工坊</span>
-  </button>
-  <button class="tab" role="tab" aria-selected="false" data-tool="guide" type="button">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
-    <span class="tab-label">使用说明</span>
-  </button>
+  <div class="tabs-fav">
+    <div class="tabs-fav-head">
+      <span class="tabs-fav-title">常用</span>
+      <button type="button" class="tabs-view-toggle" id="favViewToggle" aria-pressed="false">全部</button>
+    </div>
+    <div class="tabs-fav-list" id="favList"></div>
+  </div>
+  <div class="tabs-all" id="tabsAll">
+    <section class="tab-group" data-group="calc">
+      <h3 class="tab-group-title">计算与换算</h3>
+      <div class="tab-group-list">
+        <button class="tab" role="tab" aria-selected="false" data-tool="calc" data-group="calc" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>
+          <span class="tab-label">计算器</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tool="unit" data-group="calc" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18M7 5v14M17 5v14"/></svg>
+          <span class="tab-label">单位换算</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tool="formula" data-group="calc" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10l-5 7 5 7H7"/></svg>
+          <span class="tab-label">公式库</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tool="solve" data-group="calc" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/></svg>
+          <span class="tab-label">解题台</span>
+        </button>
+      </div>
+    </section>
+    <section class="tab-group" data-group="text">
+      <h3 class="tab-group-title">文本与语言</h3>
+      <div class="tab-group-list">
+        <button class="tab" role="tab" aria-selected="false" data-tool="words" data-group="text" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15.2 15.2 20 20"/><path d="M7 8h7M7 11h5"/></svg>
+          <span class="tab-label">词句镜</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tool="text" data-group="text" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h11M4 18h7"/><path d="M18 16l2 2 3-4"/></svg>
+          <span class="tab-label">文本处理</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tool="chem" data-group="text" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5L5.2 18.1A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.9L14 8V3"/><path d="M7 15h10"/></svg>
+          <span class="tab-label">反应类型</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tool="guide" data-group="text" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+          <span class="tab-label">使用说明</span>
+        </button>
+      </div>
+    </section>
+    <section class="tab-group" data-group="graph">
+      <h3 class="tab-group-title">图像与图形</h3>
+      <div class="tab-group-list">
+        <button class="tab" role="tab" aria-selected="false" data-tool="graph" data-group="graph" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V4M4 20h16"/><path d="M6 16c2-8 5-9 7-4s4 2 6-3"/></svg>
+          <span class="tab-label">图像模型</span>
+        </button>
+      </div>
+    </section>
+    <section class="tab-group" data-group="data">
+      <h3 class="tab-group-title">数据与表格</h3>
+      <div class="tab-group-list">
+        <button class="tab" role="tab" aria-selected="false" data-tool="console" data-group="data" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>
+          <span class="tab-label">控制台</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tool="todo" data-group="data" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1.5 1.5L8 5"/><path d="M4 12l1.5 1.5L8 11"/></svg>
+          <span class="tab-label">待办清单</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tool="pomodoro" data-group="data" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/></svg>
+          <span class="tab-label">番茄钟</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tool="password" data-group="data" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <span class="tab-label">密码生成</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tool="ledger" data-group="data" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M7 15h5"/></svg>
+          <span class="tab-label">记账本</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tool="convert" data-group="data" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>
+          <span class="tab-label">格式处理</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tool="logic" data-group="data" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6M4 12h10M4 19h14"/><circle cx="18" cy="5" r="2"/><circle cx="18" cy="19" r="2"/></svg>
+          <span class="tab-label">逻辑与思维</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tool="matrix" data-group="data" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M15 9v11"/></svg>
+          <span class="tab-label">权衡矩阵</span>
+        </button>
+      </div>
+    </section>
+    <section class="tab-group" data-group="ai">
+      <h3 class="tab-group-title">AI 工坊</h3>
+      <div class="tab-group-list">
+        <button class="tab" role="tab" aria-selected="false" data-tool="ai" data-group="ai" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.5 7.5l2 2M17.5 14.5l2 2M3 12h3M18 12h3M4.5 16.5l2-2M17.5 9.5l2-2"/><circle cx="12" cy="12" r="3.5"/></svg>
+          <span class="tab-label">AI 工坊</span>
+        </button>
+      </div>
+    </section>
+  </div>
 </nav>
 
 <main class="stage">
@@ -3296,6 +3330,7 @@
   })();
 </script>
 <script src="wb-shell.js"></script>
+<script src="groups.js"></script>
 </body>
 </html>
 

@@ -34,19 +34,19 @@
     const h = m.knownIssues || {};
     const cd = (data.contentDebt && data.contentDebt.totals) || {};
     const bd = cd.noProvBreakdown || {};
-    // 本机练习总数：由 moduleCtx 传入 QUIZ.length；缺失时回退 970，与旧页页头一致。
+    // 本机练习总数：由 moduleCtx 传入 quizCount，缺失时回落到 COUNT.quiz。
     const quizTotal = Number.isFinite(data.quizCount) ? data.quizCount : COUNT.quiz;
     return `
   <section class="page">
     <div class="page-head">
       <div><div class="kicker">状态 · 实时快照</div><h1>状态</h1><div class="sub">入口体检通过；这里看断链、计数、内容债与当前阶段。计数来自 content/ 生成数据；内容债报告更新至 2026-12-07。</div></div>
-      <div class="actions"><span class="pill teal">SVG 0</span><span class="pill teal">本机练习 ${quizTotal}</span><span class="pill teal">DOM 43</span><span class="pill amber">内容债已分级</span></div>
+      <div class="actions"><span class="pill teal">SVG 0</span><span class="pill teal">本机练习 ${quizTotal}</span><span class="pill teal">DOM ${COUNT.boards}</span><span class="pill amber">内容债已分级</span></div>
     </div>
     <div class="grid g2">
       <div class="card"><div class="pill teal">已修复</div><div class="metric-label">SVG 引用</div><div class="count" style="font-family:var(--display);font-size:38px;line-height:1.2">24</div><p class="footnote">解行相应被引 SVG：文件存在 + 临时静态服务 HTTP 200。</p></div>
       <div class="card"><div class="pill teal">已接通</div><div class="metric-label">本机练习闭环</div><div class="count" style="font-family:var(--display);font-size:38px;line-height:1.2">${quizTotal}</div><p class="footnote">客观题即时判分，主观题对照 ref-derived 参考答法自评；错题、正确率、任务完成写回本机 localStorage。</p></div>
       <div class="card"><div class="pill blue">已归一</div><div class="metric-label">法依程式表</div><div class="count" style="font-family:var(--display);font-size:38px;line-height:1.2">64</div><p class="footnote">法依程式页头按 DOM 实测归一为 64；64 张表 ID/标题已抽取。</p></div>
-      <div class="card"><div class="pill teal">已通过</div><div class="metric-label">旧页 DOM</div><div class="count" style="font-family:var(--display);font-size:38px;line-height:1.2">43</div><p class="footnote">旧页概念视图 DOM 对照：1,871 张可见卡，0 缺失、0 多余、0 标题不一致；20 张 noncon 按设计隐藏。</p></div>
+      <div class="card"><div class="pill teal">已通过</div><div class="metric-label">旧页 DOM</div><div class="count" style="font-family:var(--display);font-size:38px;line-height:1.2">${COUNT.boards}</div><p class="footnote">旧页概念视图 DOM 对照：${COUNT.cards} 张可见卡，0 缺失、0 多余、0 标题不一致。</p></div>
     </div>
     <div class="card">
       <div class="section-title"><h2>内容债</h2><p>字段级复核，不凭记忆定稿</p></div>

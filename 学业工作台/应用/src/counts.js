@@ -1,4 +1,4 @@
-/* 计数单一源：所有“43 板块 / 970 题 / 17 工具”之类门面数字都从这里取，页面与卡片不许再写字面量。
+/* 计数单一源：所有门面数字（板块/卡片/题/工具/术语…）都从这里取，页面与卡片不许再写字面量。
    数据变了这里自动变；数据缺字段时回落 0 并在控制台提示，不静默造数。 */
 window.COUNT = (function () {
   const D = (typeof DATA !== 'undefined' ? DATA : null) || window.DATA || {};
@@ -12,11 +12,13 @@ window.COUNT = (function () {
   const build = counts('build');
   const kw = counts('knowledge');
   const tb = counts('toolbox');
+  const wb = counts('workbench');
   const out = {
     boards: meta('boards'),
     cards: listLen(D.cards),
     quiz: (D.quiz && (D.quiz.count || listLen(D.quiz.questions))) || 0,
     tools: meta('tools'),
+    views: wb.views || 0,
     sections: meta('sections'),
     tables: meta('tables'),
     methods: listLen((D.methods || {}).methods),

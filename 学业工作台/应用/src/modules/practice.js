@@ -51,6 +51,7 @@
   function answerText(q) { return P.quizAnswerText ? P.quizAnswerText(q) : ''; }
   function stats() { return P.stats || {}; }
   function wrongCauses() { return P.wrongCauses || []; }
+  function causeHint(c) { return (P.wrongCauseHints || {})[c] || ''; }
 
   function setupHtml() {
     const st = stats();
@@ -178,7 +179,8 @@
       ${rows.map(({ q, w }) => `<div class="wrong-item">
         <div class="meta"><span class="pill blue">${esc(q.type)}</span><span class="pill">${esc(qSubject(q))} · ${esc(qBoard(q))}</span><span class="pill">错 ${w.count || 1} 次</span><span class="pill">${w.lastAt ? new Date(w.lastAt).toLocaleDateString('zh-CN') : ''}</span></div>
         <div class="q">${esc(q.q)}</div>
-        <div class="chip-row">${wrongCauses().map(c => `<button class="chip ${w.cause === c ? 'on' : ''}" data-action="practice-cause" data-id="${esc(q.no)}" data-cause="${c}">${c}</button>`).join('')}</div>
+        <div class="chip-row">${wrongCauses().map(c => `<button class="chip ${w.cause === c ? 'on' : ''}" data-action="practice-cause" data-id="${esc(q.no)}" data-cause="${c}" title="${esc(causeHint(c))}">${c}</button>`).join('')}</div>
+        ${w.cause && (w.trigger || causeHint(w.cause)) ? `<p class="footnote wrong-trigger">下一次触发条件：${esc(w.trigger || causeHint(w.cause))}</p>` : ''}
         <div class="quiz-actions"><button class="btn small" data-action="practice-wrong-retry" data-id="${esc(q.no)}">重练这题</button><button class="btn ghost small" data-action="practice-wrong-remove" data-id="${esc(q.no)}">移出错题</button></div>
       </div>`).join('')}`;
   }

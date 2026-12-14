@@ -2,7 +2,7 @@
 const SUBVIEW_DEFS = {
   concept: { name: '概念', kind: 'concept', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '概念卡已并入板块与卡片体系：按知识板块或课本目录直达，不再单设一台。' },
   method: { name: '方法', kind: 'data', file: 'method', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '方法卡按学科归口，只保留可迁移动作与失效条件。' },
-  model: { name: '模型', kind: 'rows', file: 'model', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '80 个可视化模型按 A/B/C 三线归档；A 线离线可看，B/C 线为外部交互页。' },
+  model: { name: '模型', kind: 'rows', file: 'model', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '可视化模型按 A/B/C 三线归档；A 线离线可看，B/C 线为外部交互页；跨科模型单独成组。' },
   vocab: { name: '词汇', kind: 'data', file: 'vocab', scope: ['YY'], note: '高频词义项优先，底表全量可查。' },
   grammar: { name: '语法', kind: 'data', file: 'grammar', scope: ['YY'], note: '高考填空逐空、考点复现、结构锚点与语料计量同页可查。' },
   guwen: { name: '古文', kind: 'data', file: 'guwen', scope: ['YW'], note: '十八虚词、翻译规律、意象、词类活用与默写自查。' },
@@ -51,6 +51,21 @@ function loadSubview(id) {
     if (state.view === 'subview') render();
   };
   document.head.appendChild(s);
+}
+const SV_SCOPED = {};
+function svDataFor(code, id, file) {
+  const raw = file ? SUBVIEW_DATA[file] : null;
+  if (!raw || id !== 'model' || !window.SVFilter) return raw;
+  const key = code + ':' + id;
+  if (SV_SCOPED[key] && SV_SCOPED[key].src === raw) return SV_SCOPED[key].data;
+  const name = SUBJECT_CODE[code] || '';
+  const known = Object.values(SUBJECT_CODE);
+  const groups = SVFilter.scopeGroups(raw.groups, name, known);
+  const own = groups.reduce((n, g) => n + (g.id === 'svg-cross' ? 0 : g.items.length), 0);
+  const cross = (groups.find((g) => g.id === 'svg-cross') || { items: [] }).items.length;
+  const data = Object.assign({}, raw, { groups, stats: [['本科目', own], ['跨科', cross]] });
+  SV_SCOPED[key] = { src: raw, data };
+  return data;
 }
 function openSubjectView(code, id) {
   const list = subviewIds(code);
@@ -134,7 +149,7 @@ function svGroupHtml(g) {
   const isTable = Array.isArray(g.rows);
   const shown = Math.min(limit, total);
   const more = svMoreHtml(g.id, total, limit, shown, q);
-  return `<details class="sv-group" open data-sv-group="${esc(g.id)}" data-sv-total="${total}">
+  return `<details class="sv-group" open data-sv-group="${esc(g.id)}" data-sv-title="${esc(g.title)}" data-sv-total="${total}">
     <summary><b>${esc(g.title)}</b><em>${esc(g.note || '')}</em><span class="fold-hint" aria-hidden="true"></span></summary>
     <div class="sv-filter"><input data-sv-search="${esc(g.id)}" placeholder="在本组内筛关键词" value="${esc(q)}" autocomplete="off"></div>
     <div class="sv-body" data-sv-body="${esc(g.id)}">
@@ -161,7 +176,7 @@ function viewSubView() {
   const def = SUBVIEW_DEFS[id] || SUBVIEW_DEFS.concept;
   const file = subviewFile(id, code);
   if (file) loadSubview(file);
-  const data = file ? SUBVIEW_DATA[file] : null;
+  const data = svDataFor(code, id, file);
   const tabs = ids.map((x) => `<button class="${x === id ? 'on' : ''}" data-action="open-subview" data-code="${code}" data-view="${x}">${esc((SUBVIEW_DEFS[x] || {}).name || x)}</button>`).join('');
   const pills = data && Array.isArray(data.stats) && data.stats.length
     ? data.stats.slice(0, 5).map((s, i) => `<span class="pill ${['teal', 'blue', 'amber', 'violet', ''][i % 5]}">${esc(s[0])} ${esc(s[1])}</span>`).join('')
@@ -172,6 +187,12 @@ function viewSubView() {
   else if (!data) body = `<div class="card"><h3>正在读取${esc(def.name)}视图</h3><p class="footnote">只加载本视图数据，不搬整包；读完自动出现。</p></div>`;
   else body = (data.groups || []).map(svGroupHtml).join('') || `<div class="card"><h3>本视图暂无条目</h3><p class="footnote">数据源为空或尚未回填；不伪造内容。</p></div>`;
   return `<section class="page" data-sv-view="${esc(id)}">
+    <nav class="own-crumb" aria-label="归属链" data-sv-crumb>
+      <button class="own-step" data-nav="knowledge">解行相应</button><span class="own-sep">›</span>
+      <button class="own-step" data-action="open-subject" data-subject="${code}">${esc(name)}</button><span class="own-sep">›</span>
+      <span class="own-here">${esc(def.name)}</span>${data && data.groups ? `<span class="own-sep">›</span>
+      <button class="own-step" data-sv-crumb-group data-code="${code}" data-view="${id}">分组 · ${data.groups.length} 个</button>` : ''}
+    </nav>
     <div class="page-head">
       <div><div class="kicker">知识库 · ${esc(name)} · 本科视图</div><h1>${esc(def.name)}</h1><div class="sub">${esc((data && data.note) || def.note || '')}</div></div>
       <div class="actions">${pills}<button class="btn ghost small" data-action="open-subject" data-subject="${code}">← ${esc(name)}</button></div>
@@ -181,8 +202,9 @@ function viewSubView() {
   </section>`;
 }
 function svRefresh(groupId) {
-  const file = subviewFile(state.subView, state.subjectPage || 'SX');
-  const data = file ? SUBVIEW_DATA[file] : null;
+  const code = state.subjectPage || 'SX';
+  const file = subviewFile(state.subView, code);
+  const data = svDataFor(code, state.subView, file);
   if (!data) return;
   const g = (data.groups || []).find((x) => x.id === groupId);
   const host = document.querySelector(`[data-sv-body="${groupId}"]`);
@@ -210,4 +232,24 @@ function svMore(groupId) {
 document.addEventListener('input', (e) => {
   const gid = e.target && e.target.getAttribute && e.target.getAttribute('data-sv-search');
   if (gid) svSearch(gid, e.target.value);
+});
+
+const SV_FOCUS = {};
+function svViewKey() { return (state.subjectPage || 'SX') + ':' + (state.subView || ''); }
+document.addEventListener('click', (e) => {
+  const sum = e.target && e.target.closest && e.target.closest('details[data-sv-group] > summary');
+  if (!sum) return;
+  const box = sum.parentElement;
+  SV_FOCUS[svViewKey()] = { id: box.getAttribute('data-sv-group'), title: box.getAttribute('data-sv-title') || '' };
+  const crumb = document.querySelector('[data-sv-crumb-group]');
+  if (crumb) crumb.textContent = '分组 · ' + (SV_FOCUS[svViewKey()].title || '本组');
+});
+document.addEventListener('click', (e) => {
+  const btn = e.target && e.target.closest && e.target.closest('[data-sv-crumb-group]');
+  if (!btn) return;
+  const f = SV_FOCUS[svViewKey()];
+  const host = (f && document.querySelector('[data-sv-group="' + f.id + '"]')) || document.querySelector('[data-sv-group]');
+  if (!host) return;
+  if (!host.open) host.open = true;
+  host.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });

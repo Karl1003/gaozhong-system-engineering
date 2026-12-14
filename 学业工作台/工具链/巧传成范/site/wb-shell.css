@@ -191,13 +191,20 @@ body.embed .tabs,
 body.embed .bg-glow,
 body.embed .notice { display:none !important; }
 
+body.embed { height:100%; padding:0; }
+
 body.embed .stage,
 body.embed main {
   width:100%;
   max-width:none;
   margin:0;
   padding:0;
+  flex:1 1 auto;
+  min-height:0;
 }
+
+body.embed .panel,
+body.embed .card { height:100%; }
 
 body.embed .card {
   box-shadow:none;

@@ -1,7 +1,7 @@
 {
   "schema": "workbench/capability-registry/v1",
-  "generated": "2026-12-13",
-  "version": "3.18.4-M5D22",
+  "generated": "2026-12-14",
+  "version": "3.19.2-M5D22",
   "counts": {
     "modules": 10,
     "zones": 3,
@@ -11,7 +11,7 @@
     "styles": 14,
     "skins": 4,
     "sharedApis": 8,
-    "skills": 13,
+    "skills": 15,
     "workflows": 5
   },
   "content": {
@@ -381,6 +381,18 @@
       "accept": "FAIL 0（WARN 允许）"
     },
     {
+      "id": "gate.actions",
+      "name": "动作与计数闸门",
+      "kind": "gate",
+      "accept": "FAIL 0（页面发出的每个 data-action 都有处理；未接动作不得静默）"
+    },
+    {
+      "id": "gate.data",
+      "name": "数据计数闸门",
+      "kind": "gate",
+      "accept": "输出「检查通过」，五项计数与台账一致"
+    },
+    {
       "id": "gate.library",
       "name": "库同步闸门",
       "kind": "gate",
@@ -455,6 +467,8 @@
         "registry.capabilities",
         "gate.contract",
         "gate.paths",
+        "gate.actions",
+        "gate.data",
         "gate.library",
         "gate.export"
       ]
@@ -482,6 +496,8 @@
       "steps": [
         "registry.capabilities",
         "check.modules",
+        "gate.actions",
+        "gate.data",
         "gate.contract",
         "gate.schedule",
         "gate.library"

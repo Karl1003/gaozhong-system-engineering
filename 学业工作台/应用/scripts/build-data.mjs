@@ -416,7 +416,7 @@ function todayStamp() {
   return null;
 }
 
-function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsDoc, quizList, boards, cards, subtablesDoc, sectionsDoc, tablesDoc, periodicDoc, logicDoc, logicMethodsDoc, debtDoc, productManifest, report }) {
+function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsDoc, quizList, boards, cards, subtablesDoc, sectionsDoc, tablesDoc, periodicDoc, logicDoc, logicMethodsDoc, debtDoc, productManifest, termsDoc, modelsDoc, report }) {
   const updatedAt = (manifest && manifest.generatedAt) || (boardIndex && boardIndex.updated) || '';
   const counts = {
     boards: boards.length,
@@ -461,6 +461,8 @@ function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsD
     knowledge.counts.boards = counts.boards;
     knowledge.counts.cards = counts.cards;
     knowledge.counts.questions = counts.questions;
+    if (termsDoc && Number.isFinite(termsDoc.count)) knowledge.counts.terms = termsDoc.count;
+    if (modelsDoc && Number.isFinite(modelsDoc.count)) knowledge.counts.models = modelsDoc.count;
     knowledge.countsNote = `计数由 scripts/build-data.mjs 从 content/ 覆盖写入（${updatedAt}）`;
   }
   const bench = ((core.manifest.products || []).find((p) => p.id === 'workbench') || null);
@@ -637,6 +639,8 @@ function main() {
   const toolIndexFile = path.join(contentDir, 'indexes', 'tool-index.json');
   const methodsFile = path.join(contentDir, 'methods', 'registry.json');
   const quizFile = path.join(contentDir, 'knowledge', 'quiz.json');
+  const termsFile = path.join(contentDir, 'knowledge', 'terms.json');
+  const modelsFile = path.join(contentDir, 'knowledge', 'models.json');
   const boardsDir = path.join(contentDir, 'knowledge', 'boards');
   const subtablesFile = path.join(contentDir, 'indexes', 'subtables.json');
   const sectionsFile = path.join(contentDir, 'build', 'sections.json');
@@ -653,6 +657,8 @@ function main() {
   const toolIndex = exists(toolIndexFile) ? readJson(toolIndexFile) : null;
   const methodsDoc = exists(methodsFile) ? readJson(methodsFile) : null;
   const quizDoc = exists(quizFile) ? readJson(quizFile) : null;
+  const termsDoc = exists(termsFile) ? readJson(termsFile) : null;
+  const modelsDoc = exists(modelsFile) ? readJson(modelsFile) : null;
   const subtablesDoc = exists(subtablesFile) ? readJson(subtablesFile) : null;
   const sectionsDoc = exists(sectionsFile) ? readJson(sectionsFile) : null;
   const tablesDoc = exists(tablesFile) ? readJson(tablesFile) : null;
@@ -662,6 +668,11 @@ function main() {
   const debtDoc = exists(debtFile) ? readJson(debtFile) : null;
   const unassignedDoc = exists(unassignedFile) ? readJson(unassignedFile) : null;
   const productManifest = exists(productManifestFile) ? readJson(productManifestFile) : null;
+
+  if (termsDoc && Array.isArray(termsDoc.terms) && termsDoc.terms[0]) {
+    const actual = Object.keys(termsDoc.terms[0]).length;
+    if (actual !== termsDoc.count) report.warn(rel(termsFile, root), '$.count', `声明 ${termsDoc.count}，实有 ${actual}`);
+  }
 
   if (!boardIndex) report.error(rel(boardIndexFile, root), '$', '缺少板块索引，无法生成 boards');
   if (!methodsDoc) report.warn(rel(methodsFile, root), '$', '缺少 content/methods/registry.json，methods.methods 将为空');
@@ -753,7 +764,7 @@ function main() {
   /* 4. 组装 */
   const { core } = buildCore({
     contentDir, root, manifest, boardIndex, toolIndex, methodsDoc, quizList, boards, cards,
-    subtablesDoc, sectionsDoc, tablesDoc, periodicDoc, logicDoc, logicMethodsDoc, debtDoc, productManifest, report
+    subtablesDoc, sectionsDoc, tablesDoc, periodicDoc, logicDoc, logicMethodsDoc, debtDoc, productManifest, termsDoc, modelsDoc, report
   });
 
   const dataText = '/* 守中致通 · 数据核心 · 由 scripts/build-data.mjs 生成，请勿手改 */\n' +

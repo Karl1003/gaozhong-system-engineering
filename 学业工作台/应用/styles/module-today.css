@@ -26,7 +26,7 @@
 [data-wb-module="today"] .task.done .task-main b{text-decoration:line-through}
 
 /* src: app-inline.css L131-131 | 置信度:中 */
-[data-wb-module="today"] .task.done .check{background:linear-gradient(135deg,var(--teal),var(--blue));border-color:transparent;color:#06111e}
+[data-wb-module="today"] .task.done .check{background:linear-gradient(135deg,var(--teal),var(--blue));border-color:transparent;color:var(--on)}
 
 /* src: app-inline.css L132-132 | 置信度:中 */
 [data-wb-module="today"] .task-main{flex:1;min-width:0}
@@ -131,7 +131,7 @@
 [data-wb-module="today"] .task:hover{border-color:var(--blue-line);background:var(--blue-weak)}
 
 /* src: app-inline.css L708-708 | 置信度:中 */
-[data-wb-module="today"] .task.done .check{background:var(--duo);border-color:transparent;color:#fff}
+[data-wb-module="today"] .task.done .check{background:var(--duo);border-color:transparent;color:var(--on)}
 
 /* src: app-inline.css L709-709 | 置信度:中 */
 [data-wb-module="today"] .task .tag{border-radius:6px;color:var(--tx3)}
@@ -309,3 +309,4 @@
   .rec-side{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px}
 }
 @media(max-width:760px){.dash{grid-template-columns:1fr}.dash-block,.dash-block[data-block="tasks"],.dash-block[data-block="dock"]{grid-column:auto}}
+

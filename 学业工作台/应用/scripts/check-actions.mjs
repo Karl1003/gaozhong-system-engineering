@@ -50,6 +50,8 @@ for (const name of handled) {
 }
 
 const viewSrc = fs.readFileSync(path.join(SRC, 'router.js'), 'utf8');
+/* settings 不是路由视图：由 config/settings.js 的弹窗接管（data-nav="settings" 只是触发器），不列进 VIEWS */
+const NAV_ALLOW = new Set(['settings']);
 const views = new Set();
 const viewsBlock = (viewSrc.match(/VIEWS\s*=\s*\[([\s\S]*?)\]/) || [])[1] || '';
 for (const m of viewsBlock.matchAll(/'([a-z][a-z0-9-]*)'/g)) views.add(m[1]);
@@ -57,7 +59,7 @@ const declared = new Set();
 for (const m of fs.readFileSync(path.join(ROOT, 'config', 'settings.js'), 'utf8').matchAll(/\['([a-z][a-z0-9-]*)',\s*'/g)) declared.add(m[1]);
 if (views.size) {
   for (const [nav, file] of emittedNav) {
-    if (!views.has(nav) && !declared.has(nav)) errors.push(`导航目标未注册 data-nav="${nav}"（${file}），会停在原地`);
+    if (!views.has(nav) && !declared.has(nav) && !NAV_ALLOW.has(nav)) errors.push(`导航目标未注册 data-nav="${nav}"（${file}），会停在原地`);
   }
 }
 
@@ -75,6 +77,37 @@ for (const f of files) {
 }
 
 console.log(`动作：页面发出 ${emitted.size} 个，登记 ${handled.size} 个；导航目标 ${emittedNav.size} 个`);
+
+/* 死按键：模板里的 <button> 必须带钩子——全局 data-* 委托，或同一文件里 closest('…')/querySelector('…') 命中 */
+const GLOBAL_HOOK = new Set(['data-action', 'data-nav', 'data-close', 'data-pane', 'data-base', 'data-accent', 'data-v', 'data-sw', 'data-seg', 'type']);
+const globalHandles = new Set();
+for (const f of files) {
+  if (/data\.js$/.test(f)) continue;
+  const txt = fs.readFileSync(f, 'utf8');
+  for (const m of txt.matchAll(/closest\(\s*'([^']+)'\s*\)/g)) globalHandles.add(m[1]);
+  for (const m of txt.matchAll(/querySelector(?:All)?\(\s*'([^']+)'\s*\)/g)) globalHandles.add(m[1]);
+  for (const m of txt.matchAll(/getElementById\(\s*'([^']+)'\s*\)/g)) globalHandles.add('#' + m[1]);
+}
+const deadButtons = [];
+for (const f of files) {
+  if (/data\.js$/.test(f)) continue;
+  const txt = fs.readFileSync(f, 'utf8');
+  for (const m of txt.matchAll(/<button[^>]*>/g)) {
+    const tag = m[0];
+    if (tag.includes('${') || tag.includes("' +")) continue;
+    const attrs = [...tag.matchAll(/\b(data-[a-z-]+|class|id)(?:=|\s|>)/g)].map(x => x[1]);
+    if (attrs.some(a => GLOBAL_HOOK.has(a))) continue;
+    const cls = (tag.match(/class="([^"]*)"/) || [])[1] || '';
+    const id = (tag.match(/id="([^"]*)"/) || [])[1] || '';
+    const hitCls = cls.split(/\s+/).filter(Boolean).some(c => globalHandles.has('.' + c));
+    const hitData = attrs.filter(a => a.startsWith('data-')).some(a => globalHandles.has('[' + a + ']'));
+    const hitId = !!id && globalHandles.has('#' + id);
+    if (hitCls || hitData || hitId) continue;
+    deadButtons.push(`${path.relative(ROOT, f)} :: ${tag.replace(/\s+/g, ' ').slice(0, 140)}`);
+  }
+}
+for (const d of deadButtons) warns.push('无钩子按钮 ' + d);
+
 for (const w of warns) console.log('WARN ' + w);
 for (const e of errors) console.log('FAIL ' + e);
 console.log(`\n结果：FAIL ${errors.length} / WARN ${warns.length}`);

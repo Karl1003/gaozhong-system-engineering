@@ -1,0 +1,14 @@
+{
+  "schema": "workbench/logic-map-package/v1",
+  "created": "2026-12-14",
+  "note": "六科必修一逻辑地图索引。目录树按 学科/册/章/节 四级，每节都带完整 path，可直接按 path 回指到板块与学科。",
+  "validatedBy": "校验-逻辑地图.mjs（node，FAIL 0）",
+  "subjects": {
+    "数学": { "book": "必修第一册（人教A版）", "sections": 25, "chapters": 6, "tree": "数学/目录-数学.json", "bookMap": "数学/00-总图-必修第一册.md", "criteria": "数学/数学-判据.md", "gap": "taxonomy 无节级细分；阅读与思考/信息技术/探究与发现/文献阅读栏目未立节；正文未 OCR、公式插图未抽取；5.6 标题乱码按通行标题还原；4.1/4.2、5.2/5.3 原文合并切分" },
+    "物理": { "book": "必修第一册（人教版）", "sections": 19, "chapters": 4, "tree": "物理/目录-物理.json", "bookMap": "物理/00-总图-必修第一册.md", "criteria": "物理/物理-判据.md", "gap": "taxonomy 有 5 节挂在章内待分节（已按教材补齐）；8 张「教材目录待建」卡未收录；习题未逐题核对；非正文章节未纳入" },
+    "化学": { "book": "必修第一册（人教版）", "sections": 11, "chapters": 4, "tree": "化学/目录-化学.json", "bookMap": "化学/00-总图-必修第一册.md", "criteria": "化学/化学-判据.md", "gap": "前言/绪言/章末整理与提升/实验活动1、2/附录ⅠⅣⅤⅥ未建图；第三章第一节知识卡待分节回填；正文未 OCR" },
+    "生物": { "book": "必修1 分子与细胞（人教版）", "sections": 19, "chapters": 6, "tree": "生物/目录-生物.json", "bookMap": "生物/00-总图-必修1.md", "criteria": "生物/生物-判据.md", "gap": "探究·实践/生物科技进展/科学史话/科学家访谈/职业介绍/附录未立节；taxonomy 章内待分节卡未归入；第二章第4节标题在源 js 缺字，已核定为「蛋白质是生命活动的主要承担者」" },
+    "语文": { "book": "必修上册（统编版）", "sections": 43, "chapters": 9, "tree": "语文/目录-语文.json", "bookMap": "语文/00-总图-必修上册.md", "criteria": "语文/语文-判据.md", "gap": "第四单元三个学习活动与古诗词诵读四首正文未收录（以纸质课本为准）；逐句注释、翻译、真题映射未提供；taxonomy 仅 4 篇文言文" },
+    "英语": { "book": "必修第一册（人教版）", "sections": 35, "chapters": 5, "tree": "英语/目录-英语.json", "bookMap": "英语/00-总图-必修第一册.md", "criteria": "英语/英语-判据.md", "gap": "WELCOME UNIT/前言与目录/各单元 Opening Page/Workbook/附录未建图；词汇表与 taxonomy 卡按 Unit 映射待回填" }
+  }
+}

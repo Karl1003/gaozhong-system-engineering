@@ -219,8 +219,8 @@ body.wb-loose .page { gap: 24px; }
 body.wb-loose .card { padding-top: 22px; padding-bottom: 22px; }
 
 /* ---------- 8. 侧栏与右栏（布局设置落点） ---------- */
-body.rail-compact .app { grid-template-columns: 176px minmax(0,1fr) 286px; }
-body.rail-compact .app.overview-mode { grid-template-columns: 176px minmax(0,1fr); }
+body.rail-compact .app { grid-template-columns: var(--rail-w,176px) minmax(0,1fr) 286px; }
+body.rail-compact .app.overview-mode { grid-template-columns: var(--rail-w,176px) minmax(0,1fr); }
 body.rail-compact .brand span,
 body.rail-compact .nav .count,
 body.rail-compact .rail-foot { display: none; }
@@ -234,13 +234,13 @@ body.no-right .overview-grid { grid-template-columns: 1fr; }
 body.hide-dock .shortcut-dock { display: none; }
 body.hide-method .method-of-day { display: none; }
 body.hide-status .status-mini { display: none; }
-body.no-right .app { grid-template-columns: 232px minmax(0,1fr); }
-body.no-right .app.overview-mode { grid-template-columns: 232px minmax(0,1fr); }
-body.rail-compact.no-right .app { grid-template-columns: 176px minmax(0,1fr); }
+body.no-right .app { grid-template-columns: var(--rail-w,232px) minmax(0,1fr); }
+body.no-right .app.overview-mode { grid-template-columns: var(--rail-w,232px) minmax(0,1fr); }
+body.rail-compact.no-right .app { grid-template-columns: var(--rail-w,176px) minmax(0,1fr); }
 
 @media (max-width: 1280px) {
-  body.rail-compact .app { grid-template-columns: 176px minmax(0,1fr); }
-  body.no-right .app { grid-template-columns: 210px minmax(0,1fr); }
+  body.rail-compact .app { grid-template-columns: var(--rail-w,176px) minmax(0,1fr); }
+  body.no-right .app { grid-template-columns: var(--rail-w,210px) minmax(0,1fr); }
 }
 @media (max-width: 760px) {
   body.rail-compact .app,

@@ -12,37 +12,62 @@
   var KEY = 'wb-settings-v1';
   var DEFAULTS = {
     // 外观
-    base: 'ainative', theme: 'auto', accent: 'auto', radius: 12,
+    base: 'coldlight', skel: 'none', palette: '', noAiColor: false, theme: 'auto', accent: 'auto', radius: 12,
     wallpaper: '', wallpaperOpacity: 0.14,
-    // 阅读
+    // 阅读（全局默认；每个阅读面板可就地覆盖）
     zoom: 1, lineHeight: 1.72, density: 'normal', contentMax: 1180,
+    rdSize: 16, rdLine: 1.72, rdMeasure: 72, rdContrast: 1,
     // 动效
     motion: true, micro: true, kinetic: true, parallax: false, cursor: false,
     // 布局
     railIcon: false, rightRail: true, startView: 'today',
+    fontBody: 'noto-sans-sc', fontDisplay: 'noto-serif-sc', fontMono: 'jetbrains-mono',
     // 通用
     taskMinutes: 15, showDock: true, showMethod: true, showStatus: true
   };
-  var BASES = [
-    { k: 'ainative', n: 'AI 原生', c: '#c96442', d: '骨架合一 · 换强调色' },
-    { k: 'claude', n: 'Claude', c: '#d97757', d: '陶土暖调' },
-    { k: 'deepseek', n: 'DeepSeek', c: '#4d6bfe', d: '深蓝锐利' },
-    { k: 'gpt', n: 'GPT', c: '#10a17d', d: '青绿冷静' },
-    { k: 'coldlight', n: '冷光·合', c: '#48d6b0', d: '工程冷光' },
-    { k: 'paper', n: '纸·合', c: '#1a1a1a', d: '阅读' },
-    { k: 'soviet', n: '苏维埃波', c: '#b23a2b', d: '构成' },
-    { k: 'glass', n: '玻璃', c: '#3aa0ff', d: '暂留' },
-    { k: 'ledger', n: '台账', c: '#2f5d62', d: '数据' },
-    { k: 'kraft', n: '牛皮', c: '#8c3f2b', d: '史料' }
-  ];
-  var ACCENTS = ['#d97757', '#c96442', '#0e7c9b', '#4d6bfe', '#10a37f', '#7b5cff', '#b23a2b', '#2f5d62'];
-  var NATIVE = [
+  /* 基底＝配色与材质的底子，只有六套，不含任何 AI 家名。
+     AI 原生是骨架（结构层：衬线正文 + 细边），与配色无关；
+     选中骨架才出现「AI 配色」组，四家各自整套换色。 */
+  /* 基底语义唯一源在 config/bases.js（window.WB_BASES）；这里只取用，不复制文案 */
+  var BASES = (window.WB_BASES || []).map(function (b) {
+    return { k: b.id, n: b.name, c: b.c, d: b.semantic, doc: b.doctrine, bans: (b.bans || []).slice(0, 3) };
+  });
+  function baseOf(k) {
+    for (var i = 0; i < BASES.length; i++) if (BASES[i].k === k) return BASES[i];
+    return BASES[0] || { k: 'coldlight', n: '冷光核', c: '#48d6b0', d: '', doc: '', bans: [] };
+  }
+  var SKELS = [['none', '基底自带'], ['ai', 'AI 原生骨架']];
+  /* 三档字体：id 与 config/fonts-catalog.json 对应；契约与 @font-face 在 config/fonts.css */
+  var FONTS = {
+    body: [['noto-sans-sc', '思源黑体'], ['lxgw-wenkai', '霞鹜文楷'], ['inter', 'Inter'], ['ibm-plex-sans', 'IBM Plex Sans']],
+    display: [['noto-serif-sc', '思源宋体'], ['newsreader', 'Newsreader'], ['lxgw-wenkai', '霞鹜文楷'], ['inter', 'Inter']],
+    mono: [['jetbrains-mono', 'JetBrains Mono'], ['ibm-plex-mono', 'IBM Plex Mono']]
+  };
+  var AI_PALETTES = [
     { k: 'claude', n: 'Claude', c: '#d97757' },
     { k: 'deepseek', n: 'DeepSeek', c: '#4d6bfe' },
     { k: 'gpt', n: 'GPT', c: '#10a37f' },
-    { k: 'gemini', n: 'Gemini', c: '#7b5cff' },
-    { k: 'qwen', n: '通义', c: '#615ced' }
+    { k: 'gemini', n: 'Gemini', c: '#4285f4', multi: ['#ea4335', '#fbbc05', '#34a853', '#4285f4'] }
   ];
+  var ACCENTS = ['#d97757', '#c96442', '#0e7c9b', '#4d6bfe', '#10a37f', '#7b5cff', '#b23a2b', '#2f5d62'];
+  function paletteHex(k) {
+    for (var i = 0; i < AI_PALETTES.length; i++) if (AI_PALETTES[i].k === k) return AI_PALETTES[i].c;
+    return '';
+  }
+  function normalize(s) {
+    var LEGACY = { ainative: '', claude: 'claude', deepseek: 'deepseek', gpt: 'gpt' };
+    if (Object.prototype.hasOwnProperty.call(LEGACY, s.base)) {
+      if (s.base !== 'ainative') s.palette = s.palette || s.base;
+      s.base = 'coldlight';
+      s.skel = 'ai';
+    }
+    if (s.skel !== 'ai') s.skel = 'none';
+    if (!paletteHex(s.palette)) s.palette = '';
+    s.noAiColor = !!s.noAiColor;
+    for (var i = 0; i < BASES.length; i++) if (BASES[i].k === s.base) return s;
+    s.base = 'coldlight';
+    return s;
+  }
   var VIEWS = [['today', '今日'], ['methods', '方法'], ['practice', '练习'], ['knowledge', '解行相应'], ['toolbox', '巧传成范'], ['status', '状态']];
 
   var S = load();
@@ -63,8 +88,8 @@
         if (legacy === 'dark') s.theme = 'night';
         else if (legacy === 'light') s.theme = 'day';
       }
-      return s;
-    } catch (e) { return Object.assign({}, DEFAULTS); }
+      return normalize(s);
+    } catch (e) { return normalize(Object.assign({}, DEFAULTS)); }
   }
   function persist(s) {
     try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
@@ -129,10 +154,15 @@
 
     if (app) {
       app.setAttribute('data-base', s.base);
+      app.setAttribute('data-skel', s.skel === 'ai' ? 'ai' : 'none');
       app.setAttribute('data-theme', night ? 'night' : 'day');
       app.setAttribute('data-inc', [s.micro ? 'micro' : '', s.kinetic ? 'kinetic' : '', s.parallax ? 'parallax' : ''].filter(Boolean).join(' '));
     }
     html.setAttribute('data-base', s.base);
+    html.setAttribute('data-skel', s.skel === 'ai' ? 'ai' : 'none');
+    html.setAttribute('data-font-body', s.fontBody || 'noto-sans-sc');
+    html.setAttribute('data-font-display', s.fontDisplay || 'noto-serif-sc');
+    html.setAttribute('data-font-mono', s.fontMono || 'jetbrains-mono');
     html.setAttribute('data-theme', night ? 'night' : 'day');
     html.setAttribute('data-inc', [s.micro ? 'micro' : '', s.kinetic ? 'kinetic' : '', s.parallax ? 'parallax' : ''].filter(Boolean).join(' '));
     body.dataset.wbBase = s.base;
@@ -181,24 +211,53 @@
       if (hexToRgb(line) && hexToRgb(tx)) holders2.forEach(function (h) { h.style.setProperty('--line2', mix(line, tx, 0.28)); });
     }
 
-    /* 强调色：CSS 实际取 --acc / --clay；两套都要写，否则只有设置变了、界面不变 */
-    var custom = s.accent && s.accent !== 'auto' && hexToRgb(s.accent);
+    /* 强调色取值顺序：禁用 AI 配色 → 只留基底原色；否则自定义色优先；
+       再否则骨架为 AI 且选了配色组 → 该家主色；都没有 → 跟随基底。 */
+    var wantAccent = 'auto';
+    if (!s.noAiColor) {
+      if (s.accent && s.accent !== 'auto' && hexToRgb(s.accent)) wantAccent = s.accent;
+      else if (s.skel === 'ai' && paletteHex(s.palette)) wantAccent = paletteHex(s.palette);
+    }
+    var custom = hexToRgb(wantAccent);
     var holders = [html, body];
     if (app) holders.push(app);
+    var accSafe = null, accOn = '#ffffff';
+    if (custom) {
+      var baseCs = getComputedStyle(app || html);
+      var accBg = baseCs.getPropertyValue('--bg').trim() || '#ffffff';
+      var accPanel = baseCs.getPropertyValue('--panel').trim() || accBg;
+      var accTx = baseCs.getPropertyValue('--tx').trim() || '#111111';
+      /* 正文底与卡片面都要过 3:1：先按页面底校正，再按卡片面校正一次 */
+      accSafe = (hexToRgb(accBg) && hexToRgb(accTx)) ? readable(wantAccent, accBg, accTx, 3.0) : wantAccent;
+      accSafe = (hexToRgb(accPanel) && hexToRgb(accTx)) ? readable(accSafe, accPanel, accTx, 3.0) : accSafe;
+      var lum = relLum(hexToRgb(accSafe));
+      accOn = lum > 0.45 ? '#121212' : '#ffffff';
+    }
     holders.forEach(function (h) {
       if (!custom) {
-        ['--acc', '--acc2', '--accent', '--accent-ink', '--brand', '--clay', '--clay-strong', '--clay-ink', '--clay-weak'].forEach(function (k) { h.style.removeProperty(k); });
+        ['--acc', '--acc2', '--accent', '--accent-ink', '--brand', '--clay', '--clay-strong', '--clay-ink', '--clay-weak', '--on'].forEach(function (k) { h.style.removeProperty(k); });
         return;
       }
-      h.style.setProperty('--acc', s.accent);
-      h.style.setProperty('--acc2', mix(s.accent, '#ffffff', 0.25));
-      h.style.setProperty('--clay', s.accent);
-      h.style.setProperty('--clay-strong', mix(s.accent, '#ffffff', 0.18));
-      h.style.setProperty('--clay-ink', mix(s.accent, '#000000', 0.18));
-      h.style.setProperty('--clay-weak', alpha(s.accent, 0.10));
-      h.style.setProperty('--brand', s.accent);
-      h.style.setProperty('--accent', s.accent);
-      h.style.setProperty('--accent-ink', mix(s.accent, '#000000', 0.55));
+      var sec = mix(accSafe, night ? '#ffffff' : '#000000', 0.22);
+      h.style.setProperty('--acc', accSafe);
+      h.style.setProperty('--acc2', sec);
+      h.style.setProperty('--clay', accSafe);
+      h.style.setProperty('--clay-strong', mix(accSafe, accOn, 0.12));
+      h.style.setProperty('--clay-ink', mix(accSafe, accOn, 0.55));
+      h.style.setProperty('--clay-weak', alpha(accSafe, 0.10));
+      h.style.setProperty('--brand', accSafe);
+      h.style.setProperty('--accent', accSafe);
+      h.style.setProperty('--accent-ink', accOn);
+      h.style.setProperty('--on', accOn);
+    });
+    try { window.dispatchEvent(new CustomEvent('wb:apply')); } catch (e) {}
+
+    /* 阅读全局默认：就地阅读条读这组令牌，面板内覆盖只写面板自己 */
+    [html, body].forEach(function (h) {
+      h.style.setProperty('--rd-size', (s.rdSize || 16) + 'px');
+      h.style.setProperty('--rd-line', String(s.rdLine || 1.72));
+      h.style.setProperty('--rd-measure', String(s.rdMeasure || 72));
+      h.style.setProperty('--rd-contrast', String(s.rdContrast || 1));
     });
     body.classList.toggle('wb-accent', !!custom);
     html.style.setProperty('--radius', (s.radius || 0) + 'px');
@@ -437,21 +496,39 @@
     refreshMeta();
   }
 
+  function baseDocHtml(k) {
+    var b = baseOf(k);
+    return '<div class="wb-base-doc" id="wbBaseDoc">' +
+      '<b>' + b.n + ' · ' + b.d + '</b>' +
+      '<p>' + b.doc + '</p>' +
+      '<ul>' + (b.bans || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+      '</div>';
+  }
   function panesHTML() {
+    if (!DRAFT) DRAFT = normalize(Object.assign({}, S));
     return '' +
     pane('appearance',
-      '<h3>外观</h3><p class="d">基底决定气质，明暗决定场景。此处的改动点「保存并应用」后立即生效，下一版打开仍然有效。</p>' +
-      row('基底', '十个基底各自成套；主力只是默认值，不限制选择。',
+      '<h3>外观</h3><p class="d">基底给配色与材质，骨架给结构；两者分开选，互不冒充。</p>' +
+      row('基底', '六套基底各自成套；只决定底色、正文色、线条与强调原色。',
         '<div class="wb-bases" id="wbBases">' + BASES.map(function (b) {
           return '<button class="wb-base" data-base="' + b.k + '"><b style="background:' + b.c + '"></b><span>' + b.n + '</span><small>' + b.d + '</small></button>';
         }).join('') + '</div>', true) +
-      row('明暗', '与顶栏 ☾/☀ 同一套状态：在这里改，顶栏图标立刻跟着变；点顶栏，这里也变成明确昼/夜。选「自动」时按 19:00–7:00 判夜。',
+      baseDocHtml(DRAFT.base) +
+      row('骨架', 'AI 原生是结构层（衬线正文 + 1px 细边），不是一套配色；关掉只留基底自身结构。',
+        seg('skel', SKELS)) +
+      (DRAFT.skel === 'ai'
+        ? row('AI 配色', '选一家即整套换色：Claude 橙 / DeepSeek 蓝 / GPT 绿 / Gemini 多色。勾「禁用 AI 配色」后整套失效，只留基底原色。',
+            '<div class="wb-swatches" id="wbPalettes">' + AI_PALETTES.map(function (x) {
+              return '<button class="wb-preset" data-palette="' + x.k + '"><i style="background:' + (x.multi ? 'linear-gradient(90deg,' + x.multi.join(',') + ')' : x.c) + '"></i>' + x.n + '</button>';
+            }).join('') + '</div><div class="wb-row-sub">' + rowInline('禁用 AI 配色', sw('noAiColor')) + '</div>', true)
+        : '') +
+      row('明暗', '与顶栏 ☾/☀ 同一套状态：在这里改，顶栏图标立刻跟着变；选「自动」时按 19:00–7:00 判夜。',
         seg('theme', [['auto', '自动'], ['day', '昼'], ['night', '夜']])) +
-      row('AI 原生强调', '同一套骨架只换强调色：点哪家就套哪家主色，保存后全站生效。',
-        '<div class="wb-swatches" id="wbNativePresets">' + NATIVE.map(function (x) {
-          return '<button class="wb-preset" data-accent="' + x.c + '"><i style="background:' + x.c + '"></i>' + x.n + '</button>';
-        }).join('') + '</div>') +
-      row('强调色', '跟随基底＝用该基底原色；选任一色则接管主按钮、选中导航与标题眉。',
+      row('正文字体', '自托管 woff2，断网也能显示一致；中文按区段分片，缺字回退系统栈。',
+        seg('fontBody', FONTS.body)) +
+      row('标题字体', '只作用于标题与眉标。', seg('fontDisplay', FONTS.display)) +
+      row('等宽字体', '代码、公式、数字表用这一档。', seg('fontMono', FONTS.mono)) +
+      row('强调色', '「基」＝跟随当前基底原色。选任一色则接管主按钮、选中导航与标题眉，并自动按底色把对比度抬到 3:1。',
         '<div class="wb-swatches" id="wbSwatches">' +
           '<button class="wb-swatch wb-swatch--auto" data-accent="auto" title="跟随基底">基</button>' +
           ACCENTS.map(function (c) {
@@ -469,7 +546,11 @@
       row('内容缩放', '90%–116%，整块内容等比缩放。', seg('zoom', [['0.9', '90%'], ['1', '100%'], ['1.08', '108%'], ['1.16', '116%']])) +
       row('行高', '正文、表格、注释同步。', seg('lineHeight', [['1.55', '紧凑'], ['1.72', '标准'], ['1.9', '宽松']])) +
       row('密度', '只改间距，不改字号。', seg('density', [['compact', '紧凑'], ['normal', '标准'], ['loose', '宽松']])) +
-      row('内容宽度', '宽屏阅读别拉太满。', seg('contentMax', [['980', '窄 980'], ['1180', '中 1180'], ['1360', '宽 1360'], ['0', '通栏']]))
+      row('内容宽度', '宽屏阅读别拉太满。', seg('contentMax', [['980', '窄 980'], ['1180', '中 1180'], ['1360', '宽 1360'], ['0', '通栏']])) +
+      row('正文字号', '只作全局默认；教材、长文、代码面板里可就地改，就地改的只作用于该面板。', seg('rdSize', [['14', '14'], ['15', '15'], ['16', '16'], ['17', '17'], ['18', '18']])) +
+      row('正文行距', '同上，全局默认。', seg('rdLine', [['1.55', '紧凑'], ['1.72', '标准'], ['1.95', '宽松']])) +
+      row('正文行宽', '每行多少字。', seg('rdMeasure', [['56', '窄 56'], ['72', '中 72'], ['96', '宽 96']])) +
+      row('正文字重对比', '加强会把次要文字提到正文色。', seg('rdContrast', [['1', '标准'], ['2', '加强']]))
     ) +
     pane('motion',
       '<h3>动效</h3><p class="d">总开关关掉后，全部动效退化为状态切换；功能不受影响。系统「减弱动态效果」优先。</p>' +
@@ -534,26 +615,39 @@
   function sw(key) {
     return '<span class="wb-sw"><input type="checkbox" data-sw="' + key + '"><i></i></span>';
   }
+  function rowInline(label, ctl) {
+    return '<span class="wb-inline"><b>' + label + '</b>' + ctl + '</span>';
+  }
 
   /* ---------- 绑定 ---------- */
+  function rerenderPanes() {
+    var box = document.getElementById('wbSetPanes');
+    if (!box) return;
+    box.innerHTML = panesHTML();
+    bindUI();
+    paintDraft();
+  }
   function bindUI() {
     var wrap = root;
-    wrap.querySelectorAll('[data-close]').forEach(function (el) {
-      el.addEventListener('click', function () { close(false); });
-    });
-    document.getElementById('wbSetNav').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-pane]');
-      if (!b) return;
-      wrap.querySelectorAll('.wb-set__nav button').forEach(function (x) { x.classList.toggle('on', x === b); });
-      wrap.querySelectorAll('.wb-pane').forEach(function (p) { p.classList.toggle('on', p.dataset.pane === b.dataset.pane); });
-      document.getElementById('wbSetPanes').scrollTop = 0;
-    });
+    if (!bindUI.__once) {
+      bindUI.__once = true;
+      wrap.querySelectorAll('[data-close]').forEach(function (el) {
+        el.addEventListener('click', function () { close(false); });
+      });
+      document.getElementById('wbSetNav').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-pane]');
+        if (!b) return;
+        wrap.querySelectorAll('.wb-set__nav button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        wrap.querySelectorAll('.wb-pane').forEach(function (p) { p.classList.toggle('on', p.dataset.pane === b.dataset.pane); });
+        document.getElementById('wbSetPanes').scrollTop = 0;
+      });
+    }
 
     document.getElementById('wbBases').addEventListener('click', function (e) {
       var b = e.target.closest('[data-base]');
       if (!b) return;
       DRAFT.base = b.dataset.base;
-      paintDraft(); markDirty();
+      rerenderPanes(); markDirty();
     });
     function pickAccent(e) {
       var b = e.target.closest('[data-accent]');
@@ -561,8 +655,16 @@
       DRAFT.accent = b.dataset.accent;
       paintDraft(); markDirty();
     }
-    document.getElementById('wbSwatches').addEventListener('click', pickAccent);
-    document.getElementById('wbNativePresets').addEventListener('click', pickAccent);
+    var swBox = document.getElementById('wbSwatches');
+    if (swBox) swBox.addEventListener('click', pickAccent);
+    var palBox = document.getElementById('wbPalettes');
+    if (palBox) palBox.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-palette]');
+      if (!b) return;
+      DRAFT.palette = b.dataset.palette;
+      DRAFT.accent = 'auto';
+      paintDraft(); markDirty();
+    });
     document.getElementById('wbAccent').addEventListener('input', function (e) {
       DRAFT.accent = e.target.value; paintDraft(); markDirty();
     });
@@ -585,8 +687,9 @@
         if (!b) return;
         var k = g.dataset.seg;
         var v = b.dataset.v;
-        DRAFT[k] = (k === 'zoom' || k === 'lineHeight' || k === 'contentMax') ? +v : (k === 'railIcon' || k === 'rightRail') ? (v === '1') : v;
-        paintDraft(); markDirty();
+        DRAFT[k] = (k === 'zoom' || k === 'lineHeight' || k === 'contentMax' || k === 'rdSize' || k === 'rdLine' || k === 'rdMeasure' || k === 'rdContrast') ? +v : (k === 'railIcon' || k === 'rightRail') ? (v === '1') : v;
+        if (k === 'skel') { rerenderPanes(); } else { paintDraft(); }
+        markDirty();
       });
     });
     wrap.querySelectorAll('[data-sw]').forEach(function (el) {
@@ -604,7 +707,7 @@
 
     document.getElementById('wbSave').addEventListener('click', saveAndApply);
     document.getElementById('wbReset').addEventListener('click', function () {
-      DRAFT = Object.assign({}, DEFAULTS);
+      DRAFT = normalize(Object.assign({}, DEFAULTS));
       persist(DRAFT); S = Object.assign({}, DRAFT);
       apply(S, { announce: true, syncLegacy: true });
       paintDraft(); markDirty(false); refreshMeta();
@@ -640,6 +743,7 @@
     var d = DRAFT;
     root.querySelectorAll('[data-base]').forEach(function (b) { b.classList.toggle('on', b.dataset.base === d.base); });
     root.querySelectorAll('[data-accent]').forEach(function (b) { b.classList.toggle('on', b.dataset.accent === d.accent); });
+    root.querySelectorAll('[data-palette]').forEach(function (b) { b.classList.toggle('on', b.dataset.palette === d.palette); });
     root.querySelector('#wbAccent').value = hexToRgb(d.accent) ? d.accent : '#d97757';
     root.querySelector('#wbRadius').value = d.radius;
     root.querySelector('#wbRadiusVal').textContent = d.radius + 'px';
@@ -735,7 +839,7 @@
   function saveAndApply() {
     var prevStart = S.startView;
     if (previewRaf) { cancelAnimationFrame(previewRaf); previewRaf = 0; }
-    S = Object.assign({}, DRAFT);
+    S = normalize(Object.assign({}, DRAFT));
     persist(S);
     apply(S, { announce: true, syncLegacy: true });
     markDirty('saved');
@@ -765,7 +869,7 @@
     r.onload = function () {
       try {
         var o = JSON.parse(String(r.result || '{}'));
-        DRAFT = Object.assign({}, DEFAULTS, o);
+    DRAFT = normalize(Object.assign({}, DEFAULTS, o));
         paintDraft(); markDirty(true);
         if (typeof window.toast === 'function') window.toast('已读入配置，点「保存并应用」生效');
       } catch (err) {
@@ -790,7 +894,7 @@
   /* ---------- 公共 API：脚本一执行就挂上，不等 boot ---------- */
   window.WBSettings = {
     get: function () { return Object.assign({}, S); },
-    set: function (patch) { S = Object.assign({}, S, patch); persist(S); apply(S, { syncLegacy: true }); },
+    set: function (patch) { S = normalize(Object.assign({}, S, patch)); persist(S); apply(S, { syncLegacy: true }); },
     toggleTheme: toggleTheme,
     open: open,
     close: close,
@@ -798,6 +902,11 @@
     cancel: function () { close(); },
     apply: apply,
     defaults: DEFAULTS,
+    bases: BASES,
+    skeletons: SKELS,
+    aiPalettes: AI_PALETTES,
+    paletteHex: paletteHex,
+    paneHtml: function () { if (!DRAFT) DRAFT = normalize(Object.assign({}, S)); return panesHTML(); },
     ready: false
   };
 

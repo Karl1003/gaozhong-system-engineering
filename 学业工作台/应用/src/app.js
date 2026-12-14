@@ -710,14 +710,14 @@ function navigate(view, opts = {}){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 function setActiveNav(){
-  const navView = (state.view === 'periodic' || state.view === 'subject' || state.view === 'subview' || state.view === 'board' || state.view === 'card' || state.view === 'lab') ? 'knowledge' : state.view;
+  const navView = (state.view === 'periodic' || state.view === 'subject' || state.view === 'subview' || state.view === 'board' || state.view === 'card' || state.view === 'lab' || state.view === 'missing') ? 'knowledge' : state.view;
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.nav === navView));
   document.querySelectorAll('#nav .rail-group').forEach(g => {
     const on = !!g.querySelector('button.active');
     g.classList.toggle('has-active', on);
     if (on) g.open = true;
   });
-  const titles = {today:['一体 · 总览','总览'],methods:['方法层','方法'],practice:['练习','练习'],periodic:['化学 · 本科工具','元素周期表'],subject:['知识库 · 学科','学科'],subview:['知识库 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['知识库 · 板块','板块'],card:['知识库 · 卡片','卡片'],lab:['知识库 · 实验卡',(labById(state.labPage)||{}).title || '实验卡'],knowledge:['解行相应','解行相应'],toolbox:['巧传成范','巧传成范'],build:['法依程式','法依程式'],status:['状态','状态']};
+  const titles = {today:['一体 · 总览','总览'],methods:['方法层','方法'],practice:['练习','练习'],periodic:['化学 · 本科工具','元素周期表'],subject:['知识库 · 学科','学科'],subview:['知识库 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['知识库 · 板块','板块'],card:['知识库 · 卡片','卡片'],lab:['知识库 · 实验卡',(labById(state.labPage)||{}).title || '实验卡'],missing:['地址栏 · 找不到','找不到'],knowledge:['解行相应','解行相应'],toolbox:['巧传成范','巧传成范'],build:['法依程式','法依程式'],status:['状态','状态']};
   const t = titles[state.view] || titles.today;
   document.getElementById('crumbKicker').textContent = t[0];
   document.getElementById('crumbTitle').textContent = t[1];
@@ -791,7 +791,7 @@ function boardCard(b){
       <div class="top"><span class="pill blue">${esc(b.subject)}</span></div>
       <h3>${esc(b.title)}</h3>
       <div class="count">${esc(TEMPLATE_LABEL[b.template] || b.template)} · <b>${b.count}</b> 张卡</div>
-      <div class="meta"><span>${esc(b.id)}</span></div>
+      <div class="meta"><span>进入板块 →</span></div>
     </button>
     <button class="pin-pin ${pinned?'on':''}" data-action="toggle-pin" data-pin="b:${esc(b.id)}" data-pin-icon="1" aria-pressed="${pinned?'true':'false'}" title="${pinned?'取消总览固定':'固定到总览'}">${pinned?'★':'☆'}</button>
   </div>`;
@@ -832,6 +832,9 @@ function svEntryCards(code){
     const n = countOf(id);
     const isChemExp = code === 'HX' && id === 'experiment';
     const title = isChemExp ? '化学实验卡' : def.name;
+    if (!n && !isChemExp && id !== 'model' && id !== 'textbook') {
+      return `<span class="sv-entry off"><b>${esc(title)}</b><span>${esc(def.note)}</span><em>并入板块 · 不单独开</em></span>`;
+    }
     const meta = isChemExp ? (n ? n + ' 张 · 现象/操作/结论' : '待接入') : (id === 'model' ? '80 模型' : (n ? n + ' 条' : '并入板块'));
     return `<button class="sv-entry" data-action="open-subview" data-code="${code}" data-view="${esc(id)}">
       <b>${esc(title)}</b>
@@ -1608,6 +1611,16 @@ function viewBuild(){
 }
 
                        
+function viewMissing(){
+  return `<section class="page" data-view="missing">
+    <div class="page-head">
+      <div><div class="kicker">地址栏 · 找不到</div><h1>这个地址没有对应页面</h1><div class="sub">${esc(state.missingWhy || '这个地址认不出')}</div></div>
+      <div class="actions"><button class="btn ghost small" data-nav="knowledge">去解行相应</button><button class="btn ghost small" data-nav="today">回总览</button></div>
+    </div>
+    <div class="card"><div class="kicker">你输入的地址</div><p><code>${esc(state.missingHash || location.hash || '(空)')}</code></p>
+    <p class="footnote">可用格式：<code>#today</code> · <code>#card/HX-GN-001</code> · <code>#board/HX-B01</code> · <code>#lab/HX-01</code> · <code>#subject/HX</code> · <code>#subject/HX/textbook</code></p></div>
+  </section>`;
+}
 function viewStatus(){
   const h = DATA.manifest.knownIssues || {};
   const cd = (DATA.contentDebt && DATA.contentDebt.totals) || {};
@@ -1656,8 +1669,9 @@ function renderRight(){
     practice: `<div class="card"><h3>练习</h3><div class="mini"><div class="mini-row"><span>题库</span><b>${QUIZ.length} 题</b></div><div class="mini-row"><span>正确率</span><b>${p.practice.answered ? p.practice.pct + '%' : '—'}</b></div><div class="mini-row"><span>错题本</span><b>${p.practice.wrong} 道</b></div></div></div>`,
     knowledge: `<div class="card"><h3>解行相应</h3><div class="mini"><div class="mini-row"><span>本科视图</span><b>8</b></div><div class="mini-row"><span>板块</span><b>43</b></div><div class="mini-row"><span>化学工具</span><b>元素周期 · 118</b></div><div class="mini-row"><span>本机练习</span><b>970 题 · 归守中致通</b></div><div class="mini-row"><span>断链</span><b><span class="status-dot"></span> 0</b></div></div></div>`,
     subject: `<div class="card"><h3>${esc(SUBJECT_CODE[state.subjectPage]||'学科')}</h3><div class="mini"><div class="mini-row"><span>板块</span><b>${subjectBoards(state.subjectPage).length}</b></div><div class="mini-row"><span>卡片</span><b>${subjectBoards(state.subjectPage).reduce((n,b)=>n+(b.count||0),0)}</b></div><div class="mini-row"><span>题目</span><b>${subjectQuestionCount(SUBJECT_CODE[state.subjectPage]||'')}</b></div></div></div>`,
-    card: `<div class="card"><h3>${esc((cardById(state.cardPage)||{}).title||'卡片')}</h3><div class="mini"><div class="mini-row"><span>编号</span><b>${esc((cardById(state.cardPage)||{}).id||'—')}</b></div><div class="mini-row"><span>板块</span><b>${esc((cardById(state.cardPage)||{}).board||'—')}</b></div><div class="mini-row"><span>学科</span><b>${esc((cardById(state.cardPage)||{}).subject||'—')}</b></div></div></div>`,
-    board: `<div class="card"><h3>${esc((boardById(state.boardPage)||{}).title||'板块')}</h3><div class="mini"><div class="mini-row"><span>卡片</span><b>${boardPageCards(state.boardPage).length}</b></div><div class="mini-row"><span>题目</span><b>${boardPageQuestions(state.boardPage).length}</b></div><div class="mini-row"><span>学科</span><b>${esc((boardById(state.boardPage)||{}).subject||'—')}</b></div></div></div>`,
+    card: `<div class="card"><h3>${esc((cardById(state.cardPage)||{}).title||'卡片')}</h3><div class="mini"><div class="mini-row"><span>上属学科</span><b>${esc((cardById(state.cardPage)||{}).subject||'—')}</b></div><div class="mini-row"><span>所属板块</span><b>${esc((cardById(state.cardPage)||{}).board||'—')}</b></div><div class="mini-row"><span>所在区</span><b>解行相应</b></div></div></div>`,
+    board: `<div class="card"><h3>${esc((boardById(state.boardPage)||{}).title||'板块')}</h3><div class="mini"><div class="mini-row"><span>卡片</span><b>${boardPageCards(state.boardPage).length}</b></div><div class="mini-row"><span>题目</span><b>${boardPageQuestions(state.boardPage).length}</b></div><div class="mini-row"><span>上属学科</span><b>${esc((boardById(state.boardPage)||{}).subject||'—')}</b></div></div></div>`,
+    missing: `<div class="card"><h3>找不到</h3><div class="mini"><div class="mini-row"><span>原因</span><b>${esc(state.missingWhy||'地址认不出')}</b></div><div class="mini-row"><span>地址</span><b>${esc(state.missingHash||'—')}</b></div></div></div>`,
     toolbox: `<div class="card"><h3>巧传成范</h3><div class="mini"><div class="mini-row"><span>工具</span><b>17 · 可悬浮</b></div><div class="mini-row"><span>组</span><b>6 业务组（含入口）</b></div><div class="mini-row"><span>知识</span><b>8 本科视图归解行相应</b></div><div class="mini-row"><span>原则</span><b>只读调用</b></div></div></div>`,
     build: `<div class="card"><h3>法依程式</h3><div class="mini"><div class="mini-row"><span>面板</span><b>9</b></div><div class="mini-row"><span>tab</span><b>3</b></div><div class="mini-row"><span>表</span><b>64</b></div></div></div>`,
     status: `<div class="card"><h3>健康</h3><div class="mini"><div class="mini-row"><span>断链</span><b><span class="status-dot"></span> 0</b></div><div class="mini-row"><span>计数</span><b>64</b></div><div class="mini-row"><span>内容债</span><b style="color:var(--amber)">剩余 ${DATA.contentDebt?.totals?.noProv ?? 122} 条</b></div></div></div>`,
@@ -1737,6 +1751,7 @@ function moduleCtx(){
       card: {
         card: card,
         board: cardBoard,
+        subjectCode: cardBoard ? (SUBJECT_CODE_BY_NAME[cardBoard.subject] || '') : '',
         questions: cardBoard ? boardPageQuestions(cardBoard.id).slice(0, 8) : [],
         loaded: cardLoaded,
         item: cardItem,
@@ -1787,7 +1802,7 @@ function moduleCtx(){
       reviewDue: reviewDue,
       methodById: methodById
     },
-    helpers: { esc: esc, todayText: todayText, pinGridHtml: pinGridHtml, subjectCard: subjectCard, boardCard: boardCard, logicFourLevelHtml: logicFourLevelHtml, cardBodyHtml: cardBodyHtml, periodicCell: periodicCell },
+    helpers: { esc: esc, todayText: todayText, pinGridHtml: pinGridHtml, subjectCard: subjectCard, boardCard: boardCard, logicFourLevelHtml: logicFourLevelHtml, cardBodyHtml: cardBodyHtml, periodicCell: periodicCell, subjectCode: function (n) { return SUBJECT_CODE_BY_NAME[n] || ''; } },
     dom: { drag: function(on){ document.body.classList.toggle('is-dragging-block', !!on); } },
     storage: {
       keys: { tasks: TASK_KEY, review: REVIEW_KEY, pins: PIN_KEY },
@@ -1809,7 +1824,7 @@ function moduleCtx(){
 }
 function render(){
   setActiveNav();
-  const views = {methods:viewMethods, practice:viewPractice, subject:viewSubject, subview:viewSubView, board:viewBoard, lab:viewLab, toolbox:viewToolbox, build:viewBuild, status:viewStatus};
+  const views = {methods:viewMethods, practice:viewPractice, subject:viewSubject, subview:viewSubView, board:viewBoard, lab:viewLab, toolbox:viewToolbox, build:viewBuild, status:viewStatus, missing:viewMissing};
   document.querySelector('.app').classList.toggle('overview-mode', state.view === 'today');
   const host = document.getElementById('view');
   const mod = (window.WB && WB.registry && WB.registry.has(state.view)) ? WB.registry.get(state.view) : null;
@@ -2274,66 +2289,55 @@ document.addEventListener('change', e => {
   if (!box) return;
   setPin(box.dataset.pin, box.checked);
 });
-function hashSubject(hash){
-  const m = String(hash || '').match(/^#?\/?subject\/([A-Z]{2})\/?$/);
-  return m && SUBJECT_CODE[m[1]] ? m[1] : null;
+/* 路由：所有视图只经 WB.router.resolve；认不出的地址落到「找不到」页，不静默回总览 */
+function markMissing(why){
+  state.missingWhy = why || '这个地址不存在';
+  state.missingHash = location.hash;
+  state.view = 'missing';
+  render();
 }
-function hashSubview(hash){
-  const m = String(hash || '').match(/^#?\/?subject\/([A-Z]{2})\/([a-z]+)\/?$/);
-  if (!m || !SUBJECT_CODE[m[1]] || !SUBVIEW_DEFS[m[2]]) return null;
-  if (!subviewIds(m[1]).includes(m[2])) return null;
-  return { code: m[1], view: m[2] };
+function applyRoute(desc){
+  const d = desc || { view: 'today' };
+  if (d.view === 'missing') return markMissing('这个地址认不出：' + (d.hash || location.hash));
+  if (d.kind === 'card') {
+    if (!cardById(d.card)) return markMissing('没有这张知识卡：' + d.card);
+    if (state.view === 'card' && state.cardPage === d.card) return;
+    state.cardPage = d.card; state.view = 'card'; return render();
+  }
+  if (d.kind === 'board') {
+    if (!boardById(d.board)) return markMissing('没有这个板块：' + d.board);
+    if (state.view === 'board' && state.boardPage === d.board) return;
+    state.boardPage = d.board; state.view = 'board'; return render();
+  }
+  if (d.kind === 'lab') {
+    if (!labById(d.lab)) return markMissing('没有这张实验卡：' + d.lab);
+    if (state.view === 'lab' && state.labPage === d.lab) return;
+    state.labPage = d.lab; state.view = 'lab'; return render();
+  }
+  if (d.kind === 'subview') {
+    if (!SUBVIEW_DEFS[d.subview]) return markMissing('没有这个本科视图：' + d.subview);
+    state.subView = d.subview; state.view = 'subview'; return render();
+  }
+  if (d.kind === 'subject' || d.kind === 'subject-section') {
+    if (!SUBJECT_CODE[d.subject]) return markMissing('没有这个学科：' + d.subject);
+    state.subjectPage = d.subject; state.subject = SUBJECT_CODE[d.subject];
+    if (d.sec) {
+      if (SUBVIEW_DEFS[d.sec] && subviewIds(d.subject).includes(d.sec)) { state.subView = d.sec; state.view = 'subview'; }
+      else if ((window.WB.router.SECTIONS || []).includes(d.sec)) { state.secFocus = d.sec; state.view = 'subject'; }
+      else return markMissing('没有这一栏：' + d.subject + '/' + d.sec);
+    } else {
+      state.secFocus = '';
+      state.view = 'subject';
+    }
+    return render();
+  }
+  if (state.view === d.view) return;
+  state.view = d.view;
+  return render();
 }
-function hashBoard(hash){
-  const m = String(hash || '').match(/^#?\/?board\/([A-Z]{2}-B\d{2})$/);
-  return m && boardById(m[1]) ? m[1] : null;
-}
-function hashCard(hash){
-  const m = String(hash || '').match(/^#?\/?card\/([A-Z0-9-]+)$/);
-  return m && cardById(m[1]) ? m[1] : null;
-}
-function hashLab(hash){
-  const m = String(hash || '').match(/^#?\/?lab\/([A-Z]{2}-\d{2})\/?$/);
-  return m && labById(m[1]) ? m[1] : null;
-}
-const SEC_ROUTE = ['logic','methods','views','labs','recite','write','read','answer','tax'];
-function hashSubjectFocus(hash){
-  const m = String(hash || '').match(/^#?\/?subject\/([A-Z]{2})\/([a-z]+)\/?$/);
-  if (!m || !SUBJECT_CODE[m[1]] || !SEC_ROUTE.includes(m[2])) return null;
-  return { code: m[1], sec: m[2] };
-}
-window.addEventListener('hashchange', () => {
-  const sf = hashSubjectFocus(location.hash);
-  if (sf) { state.subjectPage = sf.code; state.subject = SUBJECT_CODE[sf.code]; state.secFocus = sf.sec; state.view = 'subject'; render(); return; }
-  const sv = hashSubview(location.hash);
-  if (sv) { state.subjectPage = sv.code; state.subject = SUBJECT_CODE[sv.code]; state.subView = sv.view; if (state.view !== 'subview') { state.view = 'subview'; render(); } else render(); return; }
-  const code = hashSubject(location.hash);
-  if (code) { state.subjectPage = code; state.subject = SUBJECT_CODE[code]; if (state.view !== 'subject') { state.view = 'subject'; render(); } return; }
-  const bid = hashBoard(location.hash);
-  if (bid) { state.boardPage = bid; if (state.view !== 'board') { state.view = 'board'; render(); } return; }
-  const cid = hashCard(location.hash);
-  if (cid) { state.cardPage = cid; if (state.view !== 'card') { state.view = 'card'; render(); } return; }
-  const lid = hashLab(location.hash);
-  if (lid) { state.labPage = lid; if (state.view !== 'lab') { state.view = 'lab'; render(); } else render(); return; }
-  const rv = (window.WB && WB.router) ? WB.router.idFromHash(location.hash) : 'today';
-  if (rv !== state.view) { state.view = rv; render(); }
-});
+window.addEventListener('hashchange', () => applyRoute(window.WB.router.resolve(location.hash)));
 applyTheme();
-const initial = (window.WB && WB.router) ? WB.router.idFromHash(location.hash) : 'today';
-const initialFocus = hashSubjectFocus(location.hash);
-const initialSubview = hashSubview(location.hash);
-const initialSubject = hashSubject(location.hash);
-const initialBoard = hashBoard(location.hash);
-const initialCard = hashCard(location.hash);
-const initialLab = hashLab(location.hash);
-if (initialFocus) { state.subjectPage = initialFocus.code; state.subject = SUBJECT_CODE[initialFocus.code]; state.secFocus = initialFocus.sec; state.view = 'subject'; }
-else if (initialSubview) { state.subjectPage = initialSubview.code; state.subject = SUBJECT_CODE[initialSubview.code]; state.subView = initialSubview.view; state.view = 'subview'; }
-else if (initialSubject) { state.subjectPage = initialSubject; state.subject = SUBJECT_CODE[initialSubject]; state.view = 'subject'; }
-else if (initialBoard) { state.boardPage = initialBoard; state.view = 'board'; }
-else if (initialCard) { state.cardPage = initialCard; state.view = 'card'; }
-else if (initialLab) { state.labPage = initialLab; state.view = 'lab'; }
-else if (['today','methods','practice','periodic','knowledge','toolbox','build','status'].includes(initial)) state.view = initial;
-render();
+applyRoute(window.WB.router.resolve(location.hash));
 const bootParams = new URLSearchParams(location.search);
 const bootDone = bootParams.get('taskDone');
 if (bootDone) {

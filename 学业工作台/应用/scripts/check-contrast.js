@@ -143,6 +143,49 @@ for (const r of rows) {
   console.log(pad(r.base, 11) + pad(r.theme, 7) + pad(r.fg, 24) + pad(r.bg, 22) + pad(r.ratio, 8) + pad(r.target, 7) + r.result);
 }
 
+/* ---------- 强调色矩阵：基底 × 任意强调色，按运行时同一套 readable() 校正后仍需 ≥3:1 ---------- */
+const ACTIVE_BASES = ['coldlight', 'paper', 'soviet', 'glass', 'ledger', 'kraft'];
+const ACCENTS = ['#d97757', '#c96442', '#0e7c9b', '#4d6bfe', '#10a37f', '#7b5cff', '#b23a2b', '#2f5d62'];
+const PALETTES = ['#d97757', '#4d6bfe', '#10a37f', '#4285f4'];
+const accentProblems = [];
+let accentCombo = 0;
+let accentPass = 0;
+
+function toHex(rgb) {
+  return '#' + rgb.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+}
+function readable(fg, bg, tx, min) {
+  const f = parseHex(fg), b = parseHex(bg), t = parseHex(tx);
+  if (!f || !b || !t) return fg;
+  for (let k = 0; k <= 0.85 + 1e-9; k += 0.08) {
+    const c = toHex([f[0] + (t[0] - f[0]) * k, f[1] + (t[1] - f[1]) * k, f[2] + (t[2] - f[2]) * k]);
+    if ((contrastRatio(c, bg) || 0) >= min) return c;
+  }
+  return fg;
+}
+
+for (const base of ACTIVE_BASES) {
+  for (const theme of THEME_ORDER) {
+    const block = baseBlocks[`${base}|${theme}`];
+    if (!block) continue;
+    const tokens = { ...themeTokens[theme], ...block };
+    for (const acc of [...ACCENTS, ...PALETTES]) {
+      accentCombo++;
+      let safe = readable(acc, tokens['--bg'], tokens['--tx'], 3.0);
+      safe = readable(safe, tokens['--panel'], tokens['--tx'], 3.0);
+      const ratio = contrastRatio(safe, tokens['--bg']);
+      const ratioPanel = contrastRatio(safe, tokens['--panel']);
+      const ok = ratio !== null && ratio >= 3.0 && ratioPanel !== null && ratioPanel >= 3.0;
+      if (ok) accentPass++;
+      else accentProblems.push(`${base}/${theme} 强调 ${acc} → 校正 ${safe}: bg ${ratio && ratio.toFixed(2)} / panel ${ratioPanel && ratioPanel.toFixed(2)} < 3.0`);
+    }
+  }
+}
+console.log(`\n强调色矩阵：${accentPass}/${accentCombo} 组合校正后 ≥3:1（${ACTIVE_BASES.length} 基底 × ${THEME_ORDER.length} 明暗 × ${ACCENTS.length + PALETTES.length} 色）`);
+for (const p of accentProblems) console.log('FAIL ' + p);
+if (accentProblems.length) problems.push(...accentProblems);
+
+
 const pass = rows.filter(r => r.result === 'PASS').length;
 if (process.argv.includes('--all')) {
   console.log('\n详细检查：');

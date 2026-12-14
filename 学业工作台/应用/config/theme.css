@@ -21,9 +21,9 @@
   --grid:rgba(150,200,215,.08); --grid-strong:rgba(150,200,215,.14);
   --warn:var(--amber); --brand:#a9c6c2; --brand-pin:#e0a878;
   --amber-ink:#e9c894; --clay-ink:#e08a68;
-  --display:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
-  --body:"Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
-  --mono:"Cascadia Mono","JetBrains Mono","SFMono-Regular",Consolas,monospace;
+  --display:var(--font-display),"Songti SC","STSong","SimSun",serif;
+  --body:var(--font-body),"Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+  --mono:var(--font-mono),"Cascadia Mono","SFMono-Regular",Consolas,monospace;
   --radius:12px; --shadow:0 28px 70px rgba(0,0,0,.38);
 }
 

@@ -40,8 +40,16 @@
     const bkPill = bk ? `<span class="pill amber" title="${e([bk.book, bk.chap, bk.sec].filter(Boolean).join(' · '))}">${e(bkLine)}</span>` : '';
     return `
   <section class="page">
+    <nav class="own-crumb" aria-label="归属链">
+      <button class="own-step" data-nav="knowledge">解行相应</button><span class="own-sep">›</span>
+      <button class="own-step" data-action="open-subject" data-subject="${e(d.subjectCode || '')}">${e(c.subject)}</button><span class="own-sep">›</span>
+      ${b ? `<button class="own-step" data-action="open-board-page" data-id="${e(b.id)}">${e(c.board)}</button>` : `<span class="own-step">${e(c.board)}</span>`}
+      <span class="own-sep">›</span>
+      <span class="own-here">${e(c.title)}</span><span class="own-sep">›</span>
+      <span class="own-leaf">知识卡</span>
+    </nav>
     <div class="page-head">
-      <div><div class="kicker">知识库 · ${e(c.subject)} · 卡片</div><h1>${e(c.title)}</h1><div class="sub">${e(c.id)} · ${e(c.board)}</div></div>
+      <div><div class="kicker">知识库 · ${e(c.subject)} · 卡片</div><h1>${e(c.title)}</h1><div class="sub">${e(c.board)} · 知识卡</div></div>
       <div class="actions"><span class="pill blue">${e(c.subject)}</span><span class="pill teal">${e(c.board)}</span>${bkPill}<button class="btn small" data-action="export-card" data-id="${e(c.id)}">⤓ 导出这张卡</button>${b ? `<button class="btn ghost small" data-action="open-board-page" data-id="${e(b.id)}">进入板块</button>` : ''}${shadowUrl ? `<button class="btn ghost small" data-action="open-url" data-url="${e(shadowUrl)}">查看原文</button>` : ''}<button class="btn ghost small" data-action="open-card" data-board="${e(c.bid)}" data-card="${e(c.id)}">在抽屉中看</button></div>
     </div>
     <div class="review-mark">
@@ -50,7 +58,7 @@
       <button class="btn ghost small" data-action="review-forget" data-id="${e(c.id)}">没记住</button>
       <span class="state">${e(d.reviewStatus || '')}</span>
     </div>
-    <div class="grid g2">${ctx.helpers.cardBodyHtml(c, d.item, !!d.loaded)}</div>
+    <div class="grid g2 reading" data-reading="card:${esc(c.id)}">${ctx.helpers.cardBodyHtml(c, d.item, !!d.loaded)}</div>
     <div class="section-title"><h2>同板块题目</h2><p>${qs.length ? '前 8 道，可直接开练' : '本板块暂无题目'}</p></div>
     <div class="grid g4">${qs.length ? qs.map(q => `<button class="card hover" data-action="practice-one" data-id="${e(q.no)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${e(q.no)}</h3><div class="meta"><span>${e(q.type || '')}</span><span>${e(q.lv || '')}</span><span>开始 →</span></div></button>`).join('') : `<div class="card"><h3>本板块暂无题目</h3><p class="footnote">不影响看卡与回板块。</p></div>`}</div>
   </section>`;

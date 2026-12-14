@@ -1,4 +1,4 @@
-$root = Split-Path -Parent $MyInvocation.MyCommand.Path
+﻿$root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $toolbox = Join-Path $root "工具链\巧传成范"
 $app = Join-Path $root "应用"
 

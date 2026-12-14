@@ -1,0 +1,32 @@
+{
+  "schema": "workbench/paths/v1",
+  "note": "位置唯一源：逻辑名 → 相对路径。所有脚本与页面只认这里，不写盘符与绝对路径。运行时产物一律落 runtime/，不入库。",
+  "base": "..",
+  "paths": {
+    "app": "应用",
+    "src": "应用/src",
+    "styles": "应用/styles",
+    "config": "应用/config",
+    "data": "应用/data",
+    "content": "应用/content",
+    "source.knowledge": "源/知识库",
+    "source.build": "源/建设区",
+    "toolbox": "工具链/巧传成范",
+    "toolboxSite": "工具链/巧传成范/site",
+    "toolboxServer": "工具链/巧传成范/server",
+    "subapps": "子台",
+    "subappData": "子台数据",
+    "law": "法",
+    "lawExecutors": "法/执行器",
+    "ledger": "工作台账",
+    "inbox": "收件箱",
+    "runtime": "应用/runtime",
+    "launchLog": "runtime/launch.log",
+    "edgeProfile": "入口/.app-profile"
+  },
+  "external": {
+    "note": "项目外只读卷，换机器时置空或另配；代码不得直接引用这些绝对路径。",
+    "archiveRoot": "",
+    "materialRoot": ""
+  }
+}

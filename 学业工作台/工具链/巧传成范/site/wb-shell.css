@@ -1,0 +1,205 @@
+/* ============================================================
+   wb-shell.css — 巧传成范 · 工作台换壳覆盖层
+   令牌取值自学业工作台：
+     颜色/圆角层级  应用\styles\bases.css（基底 ainative，day/night）
+     组件规范/字体  应用\styles\app-inline.css、应用\config\theme.css
+   本文件为追加覆盖层，不删除原有 CSS 规则；原有业务面板样式保持不动。
+   业务脚本按外观方案把旧令牌写在根内联样式上，覆盖层用 !important
+   让工作台映射值生效，脚本逻辑不改。
+   ============================================================ */
+
+/* ---------- 1. 工作台令牌（日间默认） ---------- */
+:root {
+  --bg:#faf9f5 !important;
+  --panel:#fffefb;
+  --tx:#1f1e1b;
+  --tx2:#5c5a52;
+  --tx3:#757268;
+  --line:#e3ded1;
+  --acc:#c96442;
+  --acc2:#3f6b5f;
+  --on:#ffffff;
+  --r:10px;
+  --bw:1px;
+  --shadow:0 1px 2px rgba(60,50,30,.06) !important;
+  --fs:15px;
+  --lh:1.72;
+  --f-sans:"Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,-apple-system,"Segoe UI","PingFang SC",sans-serif;
+  --f-serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --f-mono:"Cascadia Mono","JetBrains Mono","SFMono-Regular",Consolas,monospace;
+
+  /* 组件圆角层级（对齐 app-inline.css：卡片 12px、控件 10px、胶囊 999px） */
+  --r-card:12px;
+  --r-panel:12px;
+  --r-control:10px;
+  --r-chip:10px;
+  --r-pill:999px;
+
+  /* 站点旧令牌 → 工作台令牌映射（旧脚本继续读旧名，不改脚本） */
+  --bg-soft:var(--panel) !important;
+  --card:var(--panel) !important;
+  --text:var(--tx) !important;
+  --text-soft:var(--tx2) !important;
+  --border:var(--line) !important;
+  --primary:var(--acc) !important;
+  --primary-deep:var(--acc) !important;
+  --primary-soft:color-mix(in srgb, var(--acc) 12%, transparent) !important;
+  --primary-fill:var(--acc) !important;
+  --primary-fill-deep:var(--acc) !important;
+  --primary-fill-end:var(--acc) !important;
+  --secondary:var(--acc2) !important;
+  --secondary-deep:var(--acc2) !important;
+  --secondary-soft:color-mix(in srgb, var(--acc2) 12%, transparent) !important;
+  --secondary-fill:var(--acc2) !important;
+  --secondary-fill-deep:var(--acc2) !important;
+  --secondary-fill-end:var(--acc2) !important;
+  --duo:linear-gradient(135deg, var(--acc), var(--acc2));
+  --duo-deep:linear-gradient(135deg, var(--acc), var(--acc2));
+  --duo-soft:color-mix(in srgb, var(--acc) 10%, var(--panel));
+  --radius:var(--r-card) !important;
+  --radius-card:var(--r-card) !important;
+  --radius-panel:var(--r-panel) !important;
+  --radius-control:var(--r-control) !important;
+  --radius-chip:var(--r-chip) !important;
+  --radius-pill:var(--r-pill) !important;
+  --font-ui:var(--f-sans) !important;
+  --ring-track:var(--line);
+  --type-base:var(--fs) !important;
+  --type-leading:var(--lh) !important;
+}
+
+/* ---------- 2. 工作台令牌（夜间） ---------- */
+html[data-theme="dark"] {
+  --bg:#12100e !important;
+  --panel:#1a1714;
+  --tx:#f2ece4;
+  --tx2:#c3b8ab;
+  --tx3:#94897c;
+  --line:#332c26;
+  --acc:#e0805f;
+  --acc2:#7fa89b;
+  --on:#1a120e;
+  --r:10px;
+  --bw:1px;
+  --shadow:0 4px 18px rgba(0,0,0,.30) !important;
+}
+
+/* ---------- 3. 基础面 ---------- */
+body {
+  background:var(--bg) !important;
+  color:var(--tx);
+  font:var(--fs)/var(--lh) var(--f-sans);
+}
+
+/* ---------- 4. 卡片 ---------- */
+.card,
+.panel,
+.stat,
+.notice,
+.logic-panel,
+.guide-section,
+.tool-group {
+  background:var(--panel);
+  border:var(--bw) solid var(--line);
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow);
+}
+
+/* 旧面板顶部 2–3px 强调边一律压回工作台 1px 边线 */
+.panel > .card,
+.panel > .console-card,
+#panel-console > .console-card {
+  border-top:var(--bw) solid var(--line);
+}
+html[data-accent] #panel-console > .console-card {
+  border-top-color:var(--line);
+}
+
+/* ---------- 5. 按钮 ---------- */
+.btn,
+.btn.sm,
+.btn.btn-sm,
+.icon-btn,
+.chip,
+.seg-btn,
+.swap-btn {
+  border:var(--bw) solid var(--line);
+  background:transparent;
+  color:var(--tx2);
+  border-radius:var(--r-control);
+}
+.btn.primary,
+.btn.primary.sm,
+.btn-sm.primary {
+  background:var(--acc);
+  border-color:var(--acc);
+  color:var(--on);
+  font-weight:600;
+}
+.btn.ghost,
+.btn.ghost.sm {
+  border-color:var(--line);
+  color:var(--tx2);
+}
+.btn.ghost:hover,
+.icon-btn:hover {
+  color:var(--tx);
+  border-color:var(--line);
+}
+
+/* ---------- 6. 胶囊 / 标签 ---------- */
+.pill {
+  border:var(--bw) solid var(--line);
+  border-radius:var(--r-pill);
+  color:var(--tx2);
+  background:transparent;
+}
+.tab {
+  background:var(--panel);
+  border:var(--bw) solid var(--line);
+  border-radius:var(--r-chip);
+  color:var(--tx2);
+}
+.tab:hover { color:var(--tx); background:var(--bg-soft); }
+.tab.active {
+  background:var(--acc);
+  border-color:var(--acc);
+  color:var(--on);
+}
+
+/* ---------- 7. 输入控件 ---------- */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+select,
+textarea,
+textarea.code {
+  background:var(--panel);
+  border:var(--bw) solid var(--line);
+  color:var(--tx);
+  border-radius:var(--r-control);
+}
+input:focus, select:focus, textarea:focus, textarea.code:focus {
+  border-color:var(--acc2);
+  outline:none;
+  box-shadow:0 0 0 3px var(--primary-soft);
+}
+input[readonly] { color:var(--acc); }
+
+/* ---------- 8. 内嵌态（?embed=1，工作台 iframe 接入） ---------- */
+body.embed .topbar,
+body.embed .footer,
+body.embed .tabs,
+body.embed .bg-glow,
+body.embed .notice { display:none !important; }
+
+body.embed .stage,
+body.embed main {
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:0;
+}
+
+body.embed .card {
+  box-shadow:none;
+  border-radius:var(--r-card);
+}

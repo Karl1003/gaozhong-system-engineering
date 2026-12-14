@@ -1,0 +1,1061 @@
+{
+  "schema": "workbench/logic-map/v1",
+  "version": "1.0.0",
+  "subject": "英语",
+  "textbook": "人教版（2019）必修第一册",
+  "note": "目录以 textbook-YY.js 中「英语-必修第一册」分组正文切分为准；节点名只取教材目录、教材小标题与 CONTENTS 栏目。",
+  "book": {
+    "title": "必修第一册",
+    "path": [
+      "英语",
+      "必修第一册"
+    ]
+  },
+  "chapters": [
+    {
+      "n": 1,
+      "title": "UNIT 1 TEENAGE LIFE",
+      "path": [
+        "英语",
+        "必修第一册",
+        "UNIT 1 TEENAGE LIFE"
+      ],
+      "sections": [
+        {
+          "n": "1.1",
+          "title": "Listening and Speaking",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 1 TEENAGE LIFE",
+            "Listening and Speaking"
+          ],
+          "figure": "mindmap",
+          "file": "节-1-1-Listening and Speaking.md",
+          "points": [
+            {
+              "name": "school clubs",
+              "why": "Ballet Club、Nature Club、Volunteer Club、Debate Club 等社团话题，是听说活动的语境。"
+            },
+            {
+              "name": "Making introductions and greetings",
+              "why": "单元口语功能：自我介绍、打招呼并谈论想参加的社团。"
+            },
+            {
+              "name": "club / ballet / nature / volunteer / debate",
+              "why": "本板块核心词汇，听辨与口头表达都要用到。"
+            },
+            {
+              "name": "Listen for club names and choose a club",
+              "why": "听力任务：把照片与社团名称配对，再选择自己想加入的社团。"
+            }
+          ]
+        },
+        {
+          "n": "1.2",
+          "title": "Reading and Thinking",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 1 TEENAGE LIFE",
+            "Reading and Thinking"
+          ],
+          "figure": "flowchart TD",
+          "file": "节-1-2-Reading and Thinking.md",
+          "points": [
+            {
+              "name": "The Freshman Challenge",
+              "why": "本单元主阅读语篇，讲述高一新生面对的挑战与校园生活。"
+            },
+            {
+              "name": "main idea of each paragraph",
+              "why": "阅读任务：逐段概括大意，训练记叙文段落分层能力。"
+            },
+            {
+              "name": "freshman / challenge / graduate / extra-curricular",
+              "why": "校园生活核心词汇，理解语篇与后续写作都要复用。"
+            },
+            {
+              "name": "skim for main idea",
+              "why": "阅读策略：快速浏览抓住段落主旨，再回头处理细节。"
+            }
+          ]
+        },
+        {
+          "n": "1.3",
+          "title": "Discovering Useful Structures",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 1 TEENAGE LIFE",
+            "Discovering Useful Structures"
+          ],
+          "figure": "timeline",
+          "file": "节-1-3-Discovering Useful Structures.md",
+          "points": [
+            {
+              "name": "Noun Phrase",
+              "why": "以名词为中心词的短语，由限定词、形容词、名词等修饰成分构成。"
+            },
+            {
+              "name": "Adjective Phrase",
+              "why": "以形容词为中心词的短语，可作定语或表语。"
+            },
+            {
+              "name": "Adverb Phrase",
+              "why": "以副词为中心词的短语，在句中作状语。"
+            },
+            {
+              "name": "mark phrases and state category",
+              "why": "语法活动：在句子中划出短语并判断属于哪一类短语。"
+            }
+          ]
+        },
+        {
+          "n": "1.4",
+          "title": "Reading for Writing",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 1 TEENAGE LIFE",
+            "Reading for Writing"
+          ],
+          "figure": "graph LR",
+          "file": "节-1-4-Reading for Writing.md",
+          "points": [
+            {
+              "name": "A Letter of Advice",
+              "why": "读写范文：顾问给来信青少年的建议回复，是建议信格式与语气的范本。"
+            },
+            {
+              "name": "advice / adviser / advise",
+              "why": "建议信高频词：advice 不可数，advise 为动词，adviser 为顾问。"
+            },
+            {
+              "name": "suggestion patterns",
+              "why": "提建议句型组合：Why not...? / You should... / It would be a good idea to..."
+            },
+            {
+              "name": "write an advice letter",
+              "why": "写作任务：就校园生活中的困扰写一封建议信。"
+            }
+          ]
+        },
+        {
+          "n": "1.5",
+          "title": "Assessing Your Progress",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 1 TEENAGE LIFE",
+            "Assessing Your Progress"
+          ],
+          "figure": "flowchart LR",
+          "file": "节-1-5-Assessing Your Progress.md",
+          "points": [
+            {
+              "name": "REFLECTING",
+              "why": "单元反思：回顾最感兴趣的阅读语篇、学到的词汇与结构。"
+            },
+            {
+              "name": "unit vocabulary review",
+              "why": "复盘本单元词汇表，检查词性、搭配与拼写。"
+            },
+            {
+              "name": "self-check on structures",
+              "why": "自查三类短语能否辨认并在句子中使用。"
+            }
+          ]
+        },
+        {
+          "n": "1.6",
+          "title": "Project",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 1 TEENAGE LIFE",
+            "Project"
+          ],
+          "figure": "mindmap",
+          "file": "节-1-6-Project.md",
+          "points": [
+            {
+              "name": "Set up a student club",
+              "why": "项目任务：小组设计一个学生社团，完成方案表。"
+            },
+            {
+              "name": "Club name / Slogan / Aim / Activity",
+              "why": "方案四栏：名称、口号、目的、常规活动。"
+            },
+            {
+              "name": "present the club plan",
+              "why": "口头介绍社团方案，目的与活动顺序清晰。"
+            }
+          ]
+        },
+        {
+          "n": "1.7",
+          "title": "Video Time",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 1 TEENAGE LIFE",
+            "Video Time"
+          ],
+          "figure": "flowchart TD",
+          "file": "节-1-7-Video Time.md",
+          "points": [
+            {
+              "name": "Learning Across Generations",
+              "why": "本单元视频，围绕代际之间的交流与学习展开。"
+            },
+            {
+              "name": "generation / share / learn",
+              "why": "视频话题词汇，复述要点时使用。"
+            },
+            {
+              "name": "retell the video",
+              "why": "看完后用自己的话复述视频主旨与细节。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title": "UNIT 2 TRAVELLING AROUND",
+      "path": [
+        "英语",
+        "必修第一册",
+        "UNIT 2 TRAVELLING AROUND"
+      ],
+      "sections": [
+        {
+          "n": "2.1",
+          "title": "Listening and Speaking",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 2 TRAVELLING AROUND",
+            "Listening and Speaking"
+          ],
+          "figure": "timeline",
+          "file": "节-2-1-Listening and Speaking.md",
+          "points": [
+            {
+              "name": "Get ready to travel",
+              "why": "听说话题：为出行做准备，讨论旅行计划。"
+            },
+            {
+              "name": "Booking air tickets / Making reservations",
+              "why": "听力活动：订机票、订房间的场景对话。"
+            },
+            {
+              "name": "book / reservation / destination / sight / pack",
+              "why": "旅行预订高频词，听说与写作复用。"
+            },
+            {
+              "name": "talk about travel plans",
+              "why": "口语任务：谈论目的地、交通与住宿安排。"
+            }
+          ]
+        },
+        {
+          "n": "2.2",
+          "title": "Reading and Thinking",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 2 TRAVELLING AROUND",
+            "Reading and Thinking"
+          ],
+          "figure": "graph LR",
+          "file": "节-2-2-Reading and Thinking.md",
+          "points": [
+            {
+              "name": "Travel Peru",
+              "why": "主阅读语篇，包含百科条目与旅游手册两类文本。"
+            },
+            {
+              "name": "encyclopedia vs brochure",
+              "why": "文体对比：百科重事实介绍，手册重游览推荐。"
+            },
+            {
+              "name": "recognise text type",
+              "why": "阅读策略：根据标题、排版与语言判断文本类型。"
+            },
+            {
+              "name": "tour / sight / admire / amazing",
+              "why": "旅行游览核心词汇。"
+            }
+          ]
+        },
+        {
+          "n": "2.3",
+          "title": "Discovering Useful Structures",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 2 TRAVELLING AROUND",
+            "Discovering Useful Structures"
+          ],
+          "figure": "flowchart TD",
+          "file": "节-2-3-Discovering Useful Structures.md",
+          "points": [
+            {
+              "name": "present continuous for future plans",
+              "why": "现在进行时表示已经计划好的将来安排。"
+            },
+            {
+              "name": "movement verbs",
+              "why": "go / come / leave / start / travel 等位移动词常用进行时表将来。"
+            },
+            {
+              "name": "be + V-ing",
+              "why": "语法结构：助动词 be 随人称变化，后接动词-ing。"
+            },
+            {
+              "name": "talk about fixed arrangements",
+              "why": "口语与写作中用该时态表达已定行程。"
+            }
+          ]
+        },
+        {
+          "n": "2.4",
+          "title": "Reading for Writing",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 2 TRAVELLING AROUND",
+            "Reading for Writing"
+          ],
+          "figure": "mindmap",
+          "file": "节-2-4-Reading for Writing.md",
+          "points": [
+            {
+              "name": "A Travel Plan to Xi'an",
+              "why": "读写范文：邮件加手册，呈现西安旅行计划。"
+            },
+            {
+              "name": "brochure layout",
+              "why": "手册分板块介绍目的地、看点与行程。"
+            },
+            {
+              "name": "travel plan writing",
+              "why": "写作任务：写一份旅行计划或旅行手册。"
+            },
+            {
+              "name": "destination / sight / detail / admire",
+              "why": "行程写作高频词汇。"
+            }
+          ]
+        },
+        {
+          "n": "2.5",
+          "title": "Assessing Your Progress",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 2 TRAVELLING AROUND",
+            "Assessing Your Progress"
+          ],
+          "figure": "flowchart LR",
+          "file": "节-2-5-Assessing Your Progress.md",
+          "points": [
+            {
+              "name": "postcard fill-in",
+              "why": "语法词汇活动：用 destination / sight / pack / credit / detail / amazing / rent / admire 完成明信片。"
+            },
+            {
+              "name": "stress and intonation",
+              "why": "口语自查：对话中注意重音与语调。"
+            },
+            {
+              "name": "role-play",
+              "why": "两人一组角色扮演旅行对话，复用本单元句型。"
+            }
+          ]
+        },
+        {
+          "n": "2.6",
+          "title": "Project",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 2 TRAVELLING AROUND",
+            "Project"
+          ],
+          "figure": "timeline",
+          "file": "节-2-6-Project.md",
+          "points": [
+            {
+              "name": "Design a travel brochure",
+              "why": "项目任务：小组调研、规划并设计一份旅行手册。"
+            },
+            {
+              "name": "types of tours",
+              "why": "先 brainstorm 旅行类型（教育、历史、自然等），再选主题。"
+            },
+            {
+              "name": "brochure content",
+              "why": "手册需含目的地、看点、行程与交通。"
+            }
+          ]
+        },
+        {
+          "n": "2.7",
+          "title": "Video Time",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 2 TRAVELLING AROUND",
+            "Video Time"
+          ],
+          "figure": "graph LR",
+          "file": "节-2-7-Video Time.md",
+          "points": [
+            {
+              "name": "Machu Picchu",
+              "why": "本单元视频，介绍秘鲁马丘比丘景观。"
+            },
+            {
+              "name": "ancient / ruin / mountain",
+              "why": "视频话题词汇，复述时使用。"
+            },
+            {
+              "name": "answer video questions",
+              "why": "观看后回答问题，检验对主旨与细节的理解。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title": "UNIT 3 SPORTS AND FITNESS",
+      "path": [
+        "英语",
+        "必修第一册",
+        "UNIT 3 SPORTS AND FITNESS"
+      ],
+      "sections": [
+        {
+          "n": "3.1",
+          "title": "Listening and Speaking",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 3 SPORTS AND FITNESS",
+            "Listening and Speaking"
+          ],
+          "figure": "flowchart LR",
+          "file": "节-3-1-Listening and Speaking.md",
+          "points": [
+            {
+              "name": "Invite a friend to a sports event",
+              "why": "听说话题：邀请朋友参加体育赛事。"
+            },
+            {
+              "name": "agree / disagree",
+              "why": "口语功能：表达赞同与反对。"
+            },
+            {
+              "name": "listen for main ideas",
+              "why": "听力策略：先抓对话主旨与目的。"
+            },
+            {
+              "name": "match / stadium / invite",
+              "why": "赛事场景核心词汇。"
+            }
+          ]
+        },
+        {
+          "n": "3.2",
+          "title": "Reading and Thinking",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 3 SPORTS AND FITNESS",
+            "Reading and Thinking"
+          ],
+          "figure": "timeline",
+          "file": "节-3-2-Reading and Thinking.md",
+          "points": [
+            {
+              "name": "Living Legends",
+              "why": "主阅读语篇，介绍郎平与迈克尔·乔丹两位体坛传奇。"
+            },
+            {
+              "name": "Lang Ping / Michael Jordan",
+              "why": "语篇两位主人公，事迹与品格分别概括。"
+            },
+            {
+              "name": "make predictions",
+              "why": "阅读策略：看标题与图片预测内容，再阅读核对。"
+            },
+            {
+              "name": "honour / glory / champion / medal / athlete",
+              "why": "体育人物评价核心词汇。"
+            }
+          ]
+        },
+        {
+          "n": "3.3",
+          "title": "Discovering Useful Structures",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 3 SPORTS AND FITNESS",
+            "Discovering Useful Structures"
+          ],
+          "figure": "graph LR",
+          "file": "节-3-3-Discovering Useful Structures.md",
+          "points": [
+            {
+              "name": "Tag questions",
+              "why": "反意疑问句：陈述句后附加简短疑问部分。"
+            },
+            {
+              "name": "positive + negative / negative + positive",
+              "why": "附加部分遵循前肯后否、前否后肯。"
+            },
+            {
+              "name": "auxiliary + pronoun",
+              "why": "附加部分由助动词 / be / 情态动词加代词构成。"
+            },
+            {
+              "name": "complete tag sentences",
+              "why": "语法活动：补全反意疑问句并口头操练。"
+            }
+          ]
+        },
+        {
+          "n": "3.4",
+          "title": "Reading for Writing",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 3 SPORTS AND FITNESS",
+            "Reading for Writing"
+          ],
+          "figure": "mindmap",
+          "file": "节-3-4-Reading for Writing.md",
+          "points": [
+            {
+              "name": "Going Positive",
+              "why": "读写范文：Kayla 从体重焦虑到心态转变的经历。"
+            },
+            {
+              "name": "positive / stress / pressure / confidence",
+              "why": "健康心态话题核心词汇。"
+            },
+            {
+              "name": "psychological description",
+              "why": "心理描写用具体感受与行为，避免空泛抒情。"
+            },
+            {
+              "name": "write a wellness book page",
+              "why": "写作任务：写一页健康手册或心态短文。"
+            }
+          ]
+        },
+        {
+          "n": "3.5",
+          "title": "Assessing Your Progress",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 3 SPORTS AND FITNESS",
+            "Assessing Your Progress"
+          ],
+          "figure": "flowchart TD",
+          "file": "节-3-5-Assessing Your Progress.md",
+          "points": [
+            {
+              "name": "passage fill-in",
+              "why": "语法词汇活动：用 compete / cheating / master / pretending / events / failure / audience / stress 填空。"
+            },
+            {
+              "name": "word forms",
+              "why": "随句子成分判断词性与词形变化。"
+            },
+            {
+              "name": "unit review",
+              "why": "复盘本单元词汇、句式与写作话题。"
+            }
+          ]
+        },
+        {
+          "n": "3.6",
+          "title": "Project",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 3 SPORTS AND FITNESS",
+            "Project"
+          ],
+          "figure": "timeline",
+          "file": "节-3-6-Project.md",
+          "points": [
+            {
+              "name": "Make a survey on sports interests and needs",
+              "why": "项目任务：调查学生的运动兴趣与俱乐部需求。"
+            },
+            {
+              "name": "survey questions",
+              "why": "先设计简洁问题，再收集调查结果。"
+            },
+            {
+              "name": "report findings",
+              "why": "用调查结果说话，陈述与建议分段。"
+            }
+          ]
+        },
+        {
+          "n": "3.7",
+          "title": "Video Time",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 3 SPORTS AND FITNESS",
+            "Video Time"
+          ],
+          "figure": "graph LR",
+          "file": "节-3-7-Video Time.md",
+          "points": [
+            {
+              "name": "The Karsts of China: A Vertical Journey",
+              "why": "本单元视频，介绍中国西南喀斯特地貌与攀岩活动。"
+            },
+            {
+              "name": "karst / rock climbing / cliff",
+              "why": "视频话题词汇。"
+            },
+            {
+              "name": "retell the video",
+              "why": "看完复述环境、活动与感受。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "title": "UNIT 4 NATURAL DISASTERS",
+      "path": [
+        "英语",
+        "必修第一册",
+        "UNIT 4 NATURAL DISASTERS"
+      ],
+      "sections": [
+        {
+          "n": "4.1",
+          "title": "Listening and Speaking",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 4 NATURAL DISASTERS",
+            "Listening and Speaking"
+          ],
+          "figure": "mindmap",
+          "file": "节-4-1-Listening and Speaking.md",
+          "points": [
+            {
+              "name": "News about natural disasters",
+              "why": "听说话题：自然灾害新闻报道。"
+            },
+            {
+              "name": "listen for details",
+              "why": "听力策略：捕捉时间、地点、灾情等细节。"
+            },
+            {
+              "name": "preparing for a disaster / giving instructions",
+              "why": "口语活动：灾害准备与避险指令表达。"
+            },
+            {
+              "name": "earthquake / tsunami / flood / typhoon",
+              "why": "灾害类别核心词汇。"
+            }
+          ]
+        },
+        {
+          "n": "4.2",
+          "title": "Reading and Thinking",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 4 NATURAL DISASTERS",
+            "Reading and Thinking"
+          ],
+          "figure": "flowchart LR",
+          "file": "节-4-2-Reading and Thinking.md",
+          "points": [
+            {
+              "name": "The Night the Earth Didn't Sleep",
+              "why": "主阅读语篇，讲述唐山地震的经过、破坏与救援。"
+            },
+            {
+              "name": "context for new words",
+              "why": "阅读策略：利用上下文理解生词。"
+            },
+            {
+              "name": "shake / crack / ruin / survivor / rescue",
+              "why": "地震叙事核心词汇。"
+            },
+            {
+              "name": "event sequence",
+              "why": "按前兆—发生—破坏—救援梳理语篇结构。"
+            }
+          ]
+        },
+        {
+          "n": "4.3",
+          "title": "Discovering Useful Structures",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 4 NATURAL DISASTERS",
+            "Discovering Useful Structures"
+          ],
+          "figure": "timeline",
+          "file": "节-4-3-Discovering Useful Structures.md",
+          "points": [
+            {
+              "name": "Restrictive relative clauses (1)",
+              "why": "限制性定语从句第一部分：关系代词 that / which / who / whom / whose。"
+            },
+            {
+              "name": "antecedent match",
+              "why": "关系词选择由先行词是人、是物还是表所属决定。"
+            },
+            {
+              "name": "find and choose pronouns",
+              "why": "语法活动：划出定语从句并选填关系代词。"
+            },
+            {
+              "name": "combine sentences",
+              "why": "用定语从句合并句子，写关系代词恰当的从句。"
+            }
+          ]
+        },
+        {
+          "n": "4.4",
+          "title": "Reading for Writing",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 4 NATURAL DISASTERS",
+            "Reading for Writing"
+          ],
+          "figure": "graph LR",
+          "file": "节-4-4-Reading for Writing.md",
+          "points": [
+            {
+              "name": "Tsunami Hits Asia: Over 6,500 Dead",
+              "why": "读写新闻报道范文，含灾情、伤亡与背景。"
+            },
+            {
+              "name": "The Story of an Eyewitness",
+              "why": "目击者叙述文本，提供现场视角。"
+            },
+            {
+              "name": "news summary",
+              "why": "写作任务：为新闻报道写摘要，保留五要素。"
+            },
+            {
+              "name": "death toll / damage / supply",
+              "why": "灾害报道高频词汇。"
+            }
+          ]
+        },
+        {
+          "n": "4.5",
+          "title": "Assessing Your Progress",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 4 NATURAL DISASTERS",
+            "Assessing Your Progress"
+          ],
+          "figure": "flowchart TD",
+          "file": "节-4-5-Assessing Your Progress.md",
+          "points": [
+            {
+              "name": "REFLECTING",
+              "why": "单元反思：学到的灾害知识、还想了解的问题、最难的部分。"
+            },
+            {
+              "name": "disaster vocabulary review",
+              "why": "复盘本单元灾害类别与应对词汇。"
+            },
+            {
+              "name": "clause self-check",
+              "why": "自查定语从句关系词选择与主谓一致。"
+            }
+          ]
+        },
+        {
+          "n": "4.6",
+          "title": "Project",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 4 NATURAL DISASTERS",
+            "Project"
+          ],
+          "figure": "mindmap",
+          "file": "节-4-6-Project.md",
+          "points": [
+            {
+              "name": "Give a presentation on natural disasters",
+              "why": "项目任务：就一种自然灾害准备并做展示。"
+            },
+            {
+              "name": "brainstorm disaster types",
+              "why": "先 brainstorm 地震、台风、龙卷、山火、海啸、火山、干旱、洪水等类别。"
+            },
+            {
+              "name": "presentation structure",
+              "why": "展示按成因、危害、防范组织，事实与建议分段。"
+            }
+          ]
+        },
+        {
+          "n": "4.7",
+          "title": "Video Time",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 4 NATURAL DISASTERS",
+            "Video Time"
+          ],
+          "figure": "timeline",
+          "file": "节-4-7-Video Time.md",
+          "points": [
+            {
+              "name": "Tsunami: Killer Wave",
+              "why": "本单元视频，介绍海啸征兆与避险知识。"
+            },
+            {
+              "name": "true / false judgement",
+              "why": "观看后判断陈述正误，需回视频找依据。"
+            },
+            {
+              "name": "warning signs / escape",
+              "why": "海啸前兆与逃生应对词汇。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "title": "UNIT 5 LANGUAGES AROUND THE WORLD",
+      "path": [
+        "英语",
+        "必修第一册",
+        "UNIT 5 LANGUAGES AROUND THE WORLD"
+      ],
+      "sections": [
+        {
+          "n": "5.1",
+          "title": "Listening and Speaking",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 5 LANGUAGES AROUND THE WORLD",
+            "Listening and Speaking"
+          ],
+          "figure": "graph LR",
+          "file": "节-5-1-Listening and Speaking.md",
+          "points": [
+            {
+              "name": "Explore languages around the world",
+              "why": "听说话题：世界范围内的语言种类。"
+            },
+            {
+              "name": "different kinds of English",
+              "why": "内容：不同种类与变体的英语。"
+            },
+            {
+              "name": "asking for clarification",
+              "why": "口语功能：请求澄清或确认对方意思。"
+            },
+            {
+              "name": "accent / dialect / native",
+              "why": "语言话题核心词汇。"
+            }
+          ]
+        },
+        {
+          "n": "5.2",
+          "title": "Reading and Thinking",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 5 LANGUAGES AROUND THE WORLD",
+            "Reading and Thinking"
+          ],
+          "figure": "flowchart TD",
+          "file": "节-5-2-Reading and Thinking.md",
+          "points": [
+            {
+              "name": "The Chinese Writing System: Connecting the Past and the Present",
+              "why": "主阅读语篇，讲述汉字系统如何贯通古今。"
+            },
+            {
+              "name": "scan for details",
+              "why": "阅读策略：扫读定位关键词，再细读相关句子。"
+            },
+            {
+              "name": "writing system / symbol / character / record",
+              "why": "文字与文明话题核心词汇。"
+            },
+            {
+              "name": "role of the writing system",
+              "why": "概括汉字在记录、交流与传承中的作用。"
+            }
+          ]
+        },
+        {
+          "n": "5.3",
+          "title": "Discovering Useful Structures",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 5 LANGUAGES AROUND THE WORLD",
+            "Discovering Useful Structures"
+          ],
+          "figure": "mindmap",
+          "file": "节-5-3-Discovering Useful Structures.md",
+          "points": [
+            {
+              "name": "Restrictive relative clauses (2)",
+              "why": "限制性定语从句第二部分：关系副词 where / when / why 与介词 + which / whom。"
+            },
+            {
+              "name": "where / when / why",
+              "why": "先行词为地点、时间、原因且从句作状语时使用。"
+            },
+            {
+              "name": "prep + which / whom",
+              "why": "介词由从句搭配决定，后接关系代词。"
+            },
+            {
+              "name": "choose relative words",
+              "why": "语法活动：判断从句成分并选填关系词。"
+            }
+          ]
+        },
+        {
+          "n": "5.4",
+          "title": "Reading for Writing",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 5 LANGUAGES AROUND THE WORLD",
+            "Reading for Writing"
+          ],
+          "figure": "flowchart LR",
+          "file": "节-5-4-Reading for Writing.md",
+          "points": [
+            {
+              "name": "Learning English",
+              "why": "读写范文：网上论坛里几位同学的英语学习帖。"
+            },
+            {
+              "name": "forum posts",
+              "why": "阅读不同发言人的学习经历与方法。"
+            },
+            {
+              "name": "progress / method / practice",
+              "why": "学习话题核心词汇；progress 不可数。"
+            },
+            {
+              "name": "write an English-study blog",
+              "why": "写作任务：写一篇自己的英语学习博客。"
+            }
+          ]
+        },
+        {
+          "n": "5.5",
+          "title": "Assessing Your Progress",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 5 LANGUAGES AROUND THE WORLD",
+            "Assessing Your Progress"
+          ],
+          "figure": "timeline",
+          "file": "节-5-5-Assessing Your Progress.md",
+          "points": [
+            {
+              "name": "passage fill-in",
+              "why": "语法词汇活动：围绕学法语经历的短文填空。"
+            },
+            {
+              "name": "word forms and clauses",
+              "why": "自查词性词形变化与定语从句关系词。"
+            },
+            {
+              "name": "topic vocabulary group",
+              "why": "把语言学习高频词整理成组供写作调用。"
+            }
+          ]
+        },
+        {
+          "n": "5.6",
+          "title": "Project",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 5 LANGUAGES AROUND THE WORLD",
+            "Project"
+          ],
+          "figure": "graph LR",
+          "file": "节-5-6-Project.md",
+          "points": [
+            {
+              "name": "Create your own word bank",
+              "why": "项目任务：借助英英词典建立个人词库。"
+            },
+            {
+              "name": "dictionary entry",
+              "why": "词条含释义与例句，不只记单词拼写。"
+            },
+            {
+              "name": "group by topic / POS",
+              "why": "按主题或词性分组整理词汇。"
+            }
+          ]
+        },
+        {
+          "n": "5.7",
+          "title": "Video Time",
+          "path": [
+            "英语",
+            "必修第一册",
+            "UNIT 5 LANGUAGES AROUND THE WORLD",
+            "Video Time"
+          ],
+          "figure": "mindmap",
+          "file": "节-5-7-Video Time.md",
+          "points": [
+            {
+              "name": "Chinese Characters",
+              "why": "本单元视频，介绍汉字形态与表意。"
+            },
+            {
+              "name": "ancient / form / meaning",
+              "why": "文字话题词汇，复述时使用。"
+            },
+            {
+              "name": "retell the video",
+              "why": "看完复述汉字的起源、形态与传承。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

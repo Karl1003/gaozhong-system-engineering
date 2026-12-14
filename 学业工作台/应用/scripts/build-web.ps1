@@ -76,11 +76,9 @@ Copy-Item -LiteralPath (Join-Path $app 'index.html') -Destination (Join-Path $we
 Copy-Item -LiteralPath $versionPath -Destination (Join-Path $webRoot 'VERSION') -Force
 Copy-Item -LiteralPath (Join-Path $app 'manifest.webmanifest') -Destination (Join-Path $webRoot 'manifest.webmanifest') -Force
 Copy-Item -LiteralPath (Join-Path $app 'assets\app-icon.ico') -Destination (Join-Path $webRoot 'favicon.ico') -Force
-if (Test-Path -LiteralPath (Join-Path $app '守中致通-手机版.html')) { Copy-Item -LiteralPath (Join-Path $app '守中致通-手机版.html') -Destination (Join-Path $webRoot '守中致通-手机版.html') -Force }
-if (Test-Path -LiteralPath (Join-Path $app '守中致通.webmanifest')) { Copy-Item -LiteralPath (Join-Path $app '守中致通.webmanifest') -Destination (Join-Path $webRoot '守中致通.webmanifest') -Force }
-Copy-Item -LiteralPath (Join-Path $app 'config\theme.css') -Destination (Join-Path $webRoot 'config\theme.css') -Force
-Copy-Item -LiteralPath (Join-Path $app 'config\layout.js') -Destination (Join-Path $webRoot 'config\layout.js') -Force
-Copy-Item -LiteralPath (Join-Path $app 'config\settings.js') -Destination (Join-Path $webRoot 'config\settings.js') -Force
+Get-ChildItem -LiteralPath (Join-Path $app 'config') -File | Where-Object { $_.Extension -in '.js', '.css', '.json' } | ForEach-Object {
+  Copy-Item -LiteralPath $_.FullName -Destination (Join-Path (Join-Path $webRoot 'config') $_.Name) -Force
+}
 New-Item -ItemType Directory -Path (Join-Path $webRoot 'styles') -Force | Out-Null
 Get-ChildItem -LiteralPath (Join-Path $app 'styles') -File | Where-Object { $_.Extension -in '.css', '.js' } | ForEach-Object {
   Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $webRoot 'styles') -Force
@@ -98,6 +96,12 @@ if (Test-Path -LiteralPath $srcDir) {
 }
 Get-ChildItem -LiteralPath (Join-Path $app 'assets') -File | ForEach-Object {
   Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $webRoot 'assets') -Force
+}
+if (Test-Path -LiteralPath (Join-Path $app 'assets\fonts')) {
+  New-Item -ItemType Directory -Path (Join-Path $webRoot 'assets\fonts') -Force | Out-Null
+  Get-ChildItem -LiteralPath (Join-Path $app 'assets\fonts') -File | ForEach-Object {
+    Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $webRoot 'assets\fonts') -Force
+  }
 }
 $dataDir = Join-Path $app 'data'
 if (Test-Path -LiteralPath $dataDir) {

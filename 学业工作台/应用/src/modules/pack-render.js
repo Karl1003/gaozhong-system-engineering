@@ -20,7 +20,6 @@
     '.card{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:10px 0;overflow:hidden}',
     '.card summary{cursor:pointer;padding:12px 14px;display:flex;align-items:baseline;gap:10px;list-style:none}',
     '.card summary::-webkit-details-marker{display:none}',
-    '.idx{color:var(--acc);font-size:12px;min-width:34px;font-variant-numeric:tabular-nums}',
     '.name{font-weight:600;flex:1}',
     '.tag{color:var(--dim);font-size:12px;border:1px solid var(--line);border-radius:99px;padding:1px 9px}',
     '.body{padding:2px 14px 14px;border-top:1px dashed var(--line)}',
@@ -48,8 +47,7 @@
     }
     if (c.gaokao) rows.push('<div class="blk"><b>高考怎么考</b><p>' + esc(c.gaokao) + '</p></div>');
     if (c.traps) rows.push('<div class="blk"><b>易错</b><p>' + esc(c.traps) + '</p></div>');
-    return '<details class="card"' + (i < 3 ? ' open' : '') + '><summary><span class="idx">' +
-      String(i + 1).padStart(2, '0') + '</span><span class="name">' + esc(c.name) + '</span>' +
+    return '<details class="card"' + (i < 3 ? ' open' : '') + '><summary><span class="name">' + esc(c.name) + '</span>' +
       (c.tag ? '<span class="tag">' + esc(c.tag) + '</span>' : '') + '</summary><div class="body">' +
       (rows.join('') || '<p class="dim">（本卡暂无正文）</p>') +
       (c.base ? '<p class="src">出处：' + esc(c.base) + '</p>' : '') + '</div></details>';
@@ -59,8 +57,7 @@
     var steps = (l.steps || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
     var traps = (l.traps || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
     var gear = (l.gear || []).map(function (g) { return '<span class="chip">' + esc(g) + '</span>'; }).join('');
-    return '<details class="card"' + (i < 2 ? ' open' : '') + '><summary><span class="idx">实' +
-      String(i + 1).padStart(2, '0') + '</span><span class="name">' + esc(l.title) + '</span>' +
+    return '<details class="card"' + (i < 2 ? ' open' : '') + '><summary><span class="name">' + esc(l.title) + '</span>' +
       (l.ch ? '<span class="tag">' + esc(l.ch) + '</span>' : '') + '</summary><div class="body">' +
       '<div class="blk"><b>器材</b><p>' + (gear || '—') + '</p></div>' +
       '<div class="blk"><b>步骤</b><ol>' + steps + '</ol></div>' +
@@ -79,8 +76,7 @@
       ? '<div class="opt' + (q.ans === 'A' ? ' ok' : '') + '">A. ' + esc(q.a) + '</div>' +
         '<div class="opt' + (q.ans === 'B' ? ' ok' : '') + '">B. ' + esc(q.b) + '</div>'
       : '';
-    return '<details class="card"><summary><span class="idx">题' + String(i + 1).padStart(2, '0') +
-      '</span><span class="name">' + esc(q.q) + '</span><span class="tag">' + esc(q.type || '') +
+    return '<details class="card"><summary><span class="name">' + esc(q.q) + '</span><span class="tag">' + esc(q.type || '') +
       '</span></summary><div class="body">' + (opts || pair) +
       '<div class="blk"><b>答案</b><p>' + esc(q.ans) + '</p></div>' +
       '<div class="blk"><b>解析</b><p>' + esc(q.exp) + '</p></div></div></details>';

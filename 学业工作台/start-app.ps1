@@ -1,17 +1,18 @@
-# 学业工作台 · 启动器（2026-12-13 加固版）
+﻿# 学业工作台 · 启动器（2026-12-13 加固版）
 # 规则：只留一个实例、只用一个端口、先清自己的旧服务再起新的。
 param([switch]$Check)
 
 $ErrorActionPreference = 'Continue'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $app = Join-Path $root '应用'
-$logDir = Join-Path $root '入口'
-$log = Join-Path $logDir '启动日志.txt'
+$logDir = Join-Path $root 'runtime'
+$log = Join-Path $logDir 'launch.log'
 $toolbox = Join-Path $root '工具链\巧传成范'
-$profile = Join-Path $logDir '.app-profile'
+$profile = Join-Path $root '入口\.app-profile'
 $port = 8772
 
 if (-not (Test-Path $logDir)) { New-Item -ItemType Directory -Path $logDir -Force | Out-Null }
+if (-not (Test-Path $profile)) { New-Item -ItemType Directory -Path $profile -Force | Out-Null }
 if ((Test-Path $log) -and ((Get-Item $log).Length -gt 200KB)) { Move-Item $log "$log.old" -Force }
 
 function Say([string]$m) {

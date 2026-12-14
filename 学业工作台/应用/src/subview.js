@@ -152,7 +152,7 @@ function viewSubView() {
       <div class="actions">${pills}<button class="btn ghost small" data-action="open-subject" data-subject="${code}">← ${esc(name)}</button></div>
     </div>
     <div class="subject-tabs sv-tabs">${tabs}</div>
-    ${body}
+    <div class="reading" data-reading="sv:${esc(code)}:${esc(id)}">${body}</div>
   </section>`;
 }
 function svRefresh(groupId) {

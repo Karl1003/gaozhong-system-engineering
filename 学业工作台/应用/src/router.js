@@ -1,26 +1,58 @@
-/* module: router | M1 hash ↔ 模块 id（经典脚本，file:// 可用） */
+/* module: router | M1 hash ↔ 视图（唯一路由表；经典脚本，file:// 可用）
+   一张表覆盖全部视图：静态页 + card/board/lab/subject/subview。
+   认不出的 hash 返回 missing，由 app.js 渲染「找不到」页，不静默跳总览。 */
 (function (WB) {
   'use strict';
-  var ROUTES = {
-    today: 'today',
-    methods: 'methods',
-    practice: 'practice',
-    periodic: 'periodic',
-    knowledge: 'knowledge',
-    board: 'board',
-    toolbox: 'toolbox',
-    build: 'build',
-    status: 'status'
+  var VIEWS = ['today', 'methods', 'practice', 'periodic', 'knowledge', 'board', 'toolbox', 'build', 'status'];
+  var SECTIONS = ['logic', 'methods', 'views', 'labs', 'recite', 'write', 'read', 'answer', 'tax'];
+
+  var ROUTES = VIEWS.map(function (id) {
+    return { kind: 'static', view: id, re: new RegExp('^' + id + '$'), args: [] };
+  }).concat([
+    { kind: 'card', view: 'card', re: /^card\/([A-Z0-9][A-Z0-9-]*)$/, args: ['card'] },
+    { kind: 'board', view: 'board', re: /^board\/([A-Z]{2}-B\d{2})$/, args: ['board'] },
+    { kind: 'lab', view: 'lab', re: /^lab\/([A-Z]{2}-\d{2})$/, args: ['lab'] },
+    { kind: 'subject', view: 'subject', re: /^subject\/([A-Z]{2})$/, args: ['subject'] },
+    { kind: 'subject-section', view: 'subject', re: /^subject\/([A-Z]{2})\/([a-z]+)$/, args: ['subject', 'sec'] },
+    { kind: 'subview', view: 'subview', re: /^subview\/([a-z]+)$/, args: ['subview'] }
+  ]);
+
+  function norm(hash) {
+    return String(hash || '').replace(/^#\/?/, '').split('?')[0];
+  }
+
+  function resolve(hash) {
+    var path = norm(hash);
+    if (!path) return { view: 'today', kind: 'static' };
+    for (var i = 0; i < ROUTES.length; i++) {
+      var r = ROUTES[i];
+      var m = path.match(r.re);
+      if (!m) continue;
+      var out = { view: r.view, kind: r.kind };
+      for (var j = 0; j < r.args.length; j++) out[r.args[j]] = m[j + 1];
+      return out;
+    }
+    return { view: 'missing', kind: 'unknown', hash: '#' + path };
+  }
+
+  function idFromHash(hash) { return resolve(hash).view; }
+
+  function hashFor(view, params) {
+    var p = params || {};
+    if (view === 'card' && p.card) return '#card/' + p.card;
+    if (view === 'board' && p.board) return '#board/' + p.board;
+    if (view === 'lab' && p.lab) return '#lab/' + p.lab;
+    if (view === 'subview' && p.subject && p.subview) return '#subject/' + p.subject + '/' + p.subview;
+    if (view === 'subject' && p.subject) return '#subject/' + p.subject + (p.sec ? '/' + p.sec : '');
+    return '#' + (view || 'today');
+  }
+
+  WB.router = {
+    VIEWS: VIEWS,
+    SECTIONS: SECTIONS,
+    ROUTES: ROUTES,
+    resolve: resolve,
+    idFromHash: idFromHash,
+    hashFor: hashFor
   };
-
-  function normalize(hash) {
-    return String(hash || '#today').replace(/^#\/?/, '').split('?')[0].split('/')[0];
-  }
-  function idFromHash(hash) {
-    var key = normalize(hash);
-    return ROUTES[key] || 'today';
-  }
-  function hashFor(id) { return '#' + id; }
-
-  WB.router = { idFromHash: idFromHash, hashFor: hashFor };
 })(window.WB = window.WB || {});

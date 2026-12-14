@@ -23,6 +23,30 @@
     delete root.dataset.wbSlot;
   }
 
+  function ownershipHtml(d, ctx) {
+    const e = ctx.helpers.esc;
+    const order = (d.subjectOrder || []).slice(1);
+    const boards = d.boards || [];
+    const rows = order.map(s => {
+      const own = boards.filter(b => b.subject === s);
+      const cards = own.reduce((n, b) => n + (b.count || 0), 0);
+      const code = ctx.helpers.subjectCode ? ctx.helpers.subjectCode(s) : '';
+      return `<div class="own-row">
+        <div class="own-line"><span class="own-lv">区</span><span class="own-fixed">解行相应</span><span class="own-sep">›</span><span class="own-lv">学科</span><button class="own-chip" data-action="open-subject" data-subject="${e(code)}">${e(s)}</button><span class="own-count">${own.length} 板块 · ${cards} 卡</span></div>
+        <div class="own-boards">${own.length ? own.map(b => `<button class="own-chip sm" data-action="open-board-page" data-id="${e(b.id)}">${e(b.title)}<i>${b.count || 0}</i></button>`).join('') : '<span class="own-empty">暂无板块</span>'}</div>
+      </div>`;
+    }).join('');
+    return `
+    <div class="card own-map">
+      <div class="top"><span class="pill blue">归属 · 四层</span><span class="pill">工作台 › 区 › 学科 › 板块 › 卡与题</span></div>
+      <p class="footnote" style="margin:8px 0 12px">从上往下看：一个总装面，管三个区；解行相应这个区里是学科，学科里是板块，板块里才是卡与题。从下往上走：任一课程页顶部的面包屑都能逐级退回这里。这里只管归属，不重复正文。</p>
+      <div class="own-list">
+        <div class="own-row own-root"><div class="own-line"><span class="own-lv">面板</span><b>守中致通 · 学业工作台</b><span class="own-count">3 区 · ${order.length} 学科 · ${boards.length} 板块</span></div></div>
+        ${rows}
+      </div>
+    </div>`;
+  }
+
   function render(ctx) {
     const d = (ctx && ctx.data && ctx.data.knowledge) || {};
     const e = ctx.helpers.esc;
@@ -54,6 +78,7 @@
       </button>
     </div>
     ${ctx.helpers.logicFourLevelHtml('full')}
+    ${ownershipHtml(d, ctx)}
     <details class="kb-all-boards">
       <summary>全部知识板块（${boardCount} 个 · 跨科索引，默认收起）</summary>
       <div class="card">

@@ -1,0 +1,29 @@
+{
+  "title": "必修一逻辑地图（六科）",
+  "created": "2026-12-14",
+  "target": "knowledge",
+  "source": "内容线·子智能体（六科各一名）",
+  "summary": "六科必修一逐节思维导图：数学25节/物理19节/化学11节/生物19节/语文43节/英语35节，共152张节图、34张章图、6张册图；形式五种轮换（mindmap、flowchart TD、flowchart LR、timeline、graph LR），相邻两节不同形；每节含上游、下游与3–5条易错点；目录树带完整归属路径（学科/册/章/节）。候选包，未合并进 content，未改 应用/。",
+  "subjects": [
+    { "subject": "数学", "book": "必修第一册（人教A版）", "sections": 25, "chapters": 6, "dir": "数学" },
+    { "subject": "物理", "book": "必修第一册（人教版）", "sections": 19, "chapters": 4, "dir": "物理" },
+    { "subject": "化学", "book": "必修第一册（人教版）", "sections": 11, "chapters": 4, "dir": "化学" },
+    { "subject": "生物", "book": "必修1 分子与细胞（人教版）", "sections": 19, "chapters": 6, "dir": "生物" },
+    { "subject": "语文", "book": "必修上册（统编版）", "sections": 43, "chapters": 9, "dir": "语文" },
+    { "subject": "英语", "book": "必修第一册（人教版）", "sections": 35, "chapters": 5, "dir": "英语" }
+  ],
+  "files": [
+    "manifest.json",
+    "index.json",
+    "校验-逻辑地图.mjs",
+    "数学/（目录-数学.json + 25 节图 + 6 章图 + 00-总图 + 数学-判据.md）",
+    "物理/（目录-物理.json + 19 节图 + 4 章图 + 00-总图 + 物理-判据.md）",
+    "化学/（目录-化学.json + 11 节图 + 4 章图 + 00-总图 + 化学-判据.md）",
+    "生物/（目录-生物.json + 19 节图 + 6 章图 + 00-总图 + 生物-判据.md）",
+    "语文/（目录-语文.json + 43 节图 + 9 章图 + 00-总图 + 语文-判据.md）",
+    "英语/（目录-英语.json + 35 节图 + 5 章图 + 00-总图 + 英语-判据.md）"
+  ],
+  "verified": "node 校验-逻辑地图.mjs → FAIL 0：六科小节数与目录一致（25/19/11/19/43/35），节图数等于小节数（152），章图覆盖章数（6/4/4/6/9/5），册图各1，五种图形式均用满且相邻两节不同形；目录 JSON 全部可解析，节点 path 完整。",
+  "constraint": "只读教材与 taxonomy 数据，未改 应用/ 任何文件，未提交 git；根目录只由主线写 manifest.json 与 index.json。",
+  "status": "待主线验收"
+}

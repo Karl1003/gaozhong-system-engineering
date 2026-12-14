@@ -161,7 +161,7 @@
 [data-wb-module="board"] .taxonomy-switch{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
 
 /* src: app-inline.css L1902-1902 | 置信度:中 */
-[data-wb-module="board"] .taxonomy-switch .btn.on{background:var(--clay);color:#fff;border-color:var(--clay)}
+[data-wb-module="board"] .taxonomy-switch .btn.on{background:var(--clay);color:var(--on);border-color:var(--clay)}
 
 /* src: app-inline.css L1903-1903 | 置信度:中 */
 [data-wb-module="board"] .taxonomy-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:2px 0 10px}
@@ -252,4 +252,5 @@
 
 /* src: app-inline.css L1942-1942 | 置信度:中 */
 [data-wb-module="board"] .review-mark .state{font-size:12px;color:var(--tx2)}
+
 

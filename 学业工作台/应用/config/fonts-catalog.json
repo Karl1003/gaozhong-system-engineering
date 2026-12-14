@@ -1,0 +1,125 @@
+{
+  "schema": "fonts-catalog/1",
+  "description": "三档字体可切换清单。id 写入 <html data-font-body|display|mono=\"id\">；族名与 @font-face 分片在 config/fonts.css 登记。",
+  "budget": {
+    "woff2_total_bytes": 4204032,
+    "limit_bytes": 6291456,
+    "limit_note": "≤6MB woff2 合计；分片文件命名不带版本号"
+  },
+  "families": {
+    "noto-sans-sc": {
+      "label": "Noto Sans SC · 思源黑体",
+      "cssFamily": ["Noto Sans SC"],
+      "weight": "400 700",
+      "source": "本机 Windows 字体目录 NotoSansSC-VF.ttf（VF，wght 轴保留），pyftsubset 子集化（--no-hinting --desubroutinize）",
+      "slices": [
+        {"file": "noto-sans-sc-common.woff2", "bytes": 1279012, "range": "latin + 中文常用区 U+3000-303F,U+4E00-9FFF,U+FF00-FFEF"},
+        {"file": "noto-sans-sc-ext.woff2", "bytes": 17624, "range": "中文扩展区 U+2E80-2EFF,U+3400-4DBF,U+F900-FAFF"}
+      ]
+    },
+    "noto-serif-sc": {
+      "label": "Noto Serif SC · 思源宋体",
+      "cssFamily": ["Noto Serif SC"],
+      "weight": "400 700",
+      "source": "本机 Windows 字体目录 NotoSerifSC-VF.ttf（VF，wght 轴保留），pyftsubset 子集化（--no-hinting --desubroutinize）",
+      "slices": [
+        {"file": "noto-serif-sc-common.woff2", "bytes": 1691788, "range": "latin + 中文常用区 U+3000-303F,U+4E00-9FFF,U+FF00-FFEF"},
+        {"file": "noto-serif-sc-ext.woff2", "bytes": 23400, "range": "中文扩展区 U+2E80-2EFF,U+3400-4DBF,U+F900-FAFF"}
+      ]
+    },
+    "lxgw-wenkai": {
+      "label": "LXGW WenKai · 霞鹜文楷",
+      "cssFamily": ["LXGW WenKai"],
+      "weight": "400 700",
+      "source": "GitHub lxgw/LxgwWenKai v1.530 LXGWWenKai-Regular.ttf（24.73MB，经 gh-proxy.com 下载），pyftsubset 子集化（--no-hinting --desubroutinize）",
+      "slices": [
+        {"file": "lxgw-wenkai-common.woff2", "bytes": 1071516, "range": "latin + 中文常用区 U+3000-303F,U+4E00-9FFF,U+FF00-FFEF"},
+        {"file": "lxgw-wenkai-ext.woff2", "bytes": 16144, "range": "中文扩展区 U+2E80-2EFF,U+3400-4DBF,U+F900-FAFF"}
+      ]
+    },
+    "inter": {
+      "label": "Inter",
+      "cssFamily": ["Inter"],
+      "weight": "400",
+      "source": "fontsource/inter 5.3.2，unpkg CDN（static woff2 直取，未再子集化）",
+      "slices": [
+        {"file": "inter-latin.woff2", "bytes": 23664, "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"}
+      ]
+    },
+    "ibm-plex-sans": {
+      "label": "IBM Plex Sans",
+      "cssFamily": ["IBM Plex Sans"],
+      "weight": "400",
+      "source": "fontsource/ibm-plex-sans 5.3.1，unpkg CDN（static woff2 直取，未再子集化）",
+      "slices": [
+        {"file": "ibm-plex-sans-latin.woff2", "bytes": 22588, "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"}
+      ]
+    },
+    "jetbrains-mono": {
+      "label": "JetBrains Mono",
+      "cssFamily": ["JetBrains Mono"],
+      "weight": "400",
+      "source": "fontsource/jetbrains-mono 5.3.1，unpkg CDN（static woff2 直取，未再子集化）",
+      "slices": [
+        {"file": "jetbrains-mono-latin.woff2", "bytes": 21168, "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"}
+      ]
+    },
+    "ibm-plex-mono": {
+      "label": "IBM Plex Mono",
+      "cssFamily": ["IBM Plex Mono"],
+      "weight": "400",
+      "source": "fontsource/ibm-plex-mono 5.3.2，unpkg CDN（static woff2 直取，未再子集化）",
+      "slices": [
+        {"file": "ibm-plex-mono-latin.woff2", "bytes": 14648, "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"}
+      ]
+    },
+    "newsreader": {
+      "label": "Newsreader",
+      "cssFamily": ["Newsreader"],
+      "weight": "400",
+      "source": "fontsource/newsreader 5.3.1，unpkg CDN（static woff2 直取，未再子集化）",
+      "slices": [
+        {"file": "newsreader-latin.woff2", "bytes": 22480, "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"}
+      ]
+    }
+  },
+  "tiers": {
+    "body": {
+      "variable": "--font-body",
+      "htmlAttr": "data-font-body",
+      "default": "noto-sans-sc",
+      "options": [
+        {"id": "noto-sans-sc", "label": "Noto Sans SC · 思源黑体", "family": ["Noto Sans SC"]},
+        {"id": "lxgw-wenkai", "label": "LXGW WenKai · 霞鹜文楷", "family": ["LXGW WenKai"]},
+        {"id": "inter", "label": "Inter（西文优先，中文兜底 Noto Sans SC）", "family": ["Inter", "Noto Sans SC"]},
+        {"id": "ibm-plex-sans", "label": "IBM Plex Sans（西文优先，中文兜底 Noto Sans SC）", "family": ["IBM Plex Sans", "Noto Sans SC"]}
+      ]
+    },
+    "display": {
+      "variable": "--font-display",
+      "htmlAttr": "data-font-display",
+      "default": "noto-serif-sc",
+      "options": [
+        {"id": "noto-serif-sc", "label": "Noto Serif SC · 思源宋体", "family": ["Noto Serif SC"]},
+        {"id": "newsreader", "label": "Newsreader（西文阅读衬线，中文兜底 Noto Serif SC）", "family": ["Newsreader", "Noto Serif SC"]},
+        {"id": "lxgw-wenkai", "label": "LXGW WenKai · 霞鹜文楷（楷体标题）", "family": ["LXGW WenKai"]},
+        {"id": "inter", "label": "Inter（无衬线标题，中文兜底 Noto Serif SC）", "family": ["Inter", "Noto Serif SC"]}
+      ]
+    },
+    "mono": {
+      "variable": "--font-mono",
+      "htmlAttr": "data-font-mono",
+      "default": "jetbrains-mono",
+      "options": [
+        {"id": "jetbrains-mono", "label": "JetBrains Mono", "family": ["JetBrains Mono"]},
+        {"id": "ibm-plex-mono", "label": "IBM Plex Mono", "family": ["IBM Plex Mono"]}
+      ]
+    }
+  },
+  "notes": [
+    "字符集来源：扫描应用源码、源页面、子台、子台数据、工具链站点的 html/js/css/json/svg 文本并集；未收录生僻字回退系统栈。",
+    "西文分片未收录 vietnamese、cyrillic、greek、greek-ext 子集；需要时再从 fontsource 补对应 woff2。",
+    "静态西文分片仅 Regular 400；加粗由浏览器合成，未打包 500/600/700 字重。",
+    "html 上未写 data-font-* 时，走 :root 默认值：noto-sans-sc / noto-serif-sc / jetbrains-mono。"
+  ]
+}

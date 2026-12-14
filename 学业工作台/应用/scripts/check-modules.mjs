@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-/* check-modules.mjs · M1/M2/M3/M4 模块化最小门禁（无依赖） */
-import { existsSync, readFileSync } from 'node:fs';
+/* check-modules.mjs · M1/M2/M3/M4 模块化最小门禁 + 六项原则机检（无依赖） */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -118,7 +118,7 @@ ok(periodic.includes('function mount(') && periodic.includes('function unmount('
 ok(periodic.includes("root.dataset.wbModule") && periodic.includes("root.dataset.wbSlot"), 'periodic root contract');
 ok(!periodic.includes('document.'), 'periodic no direct document access');
 ok(periodic.includes("data: ['periodic']"), 'periodic declared ctx data');
-ok(router.includes("board: 'board'"), 'router board route');
+ok(/VIEWS\s*=\s*\[[^\]]*'board'/.test(router), 'router board route');
 ok(app.includes('board: boardModuleCtx()') && app.includes('tools: {') && app.includes('build: {'), 'app board/tools/build ctx');
 ok(app.includes('practiceRun = WB.practiceRun.create(') && app.includes('state.quiz = practiceRun.load()'), 'app practice-run bridge');
 ok(app.includes('practice: {') && app.includes('state: state.quiz') && app.includes('stats: practiceStats()'), 'app practice ctx');
@@ -133,9 +133,178 @@ const positions = expectedOrder.map(x => html.indexOf(x));
 ok(positions.every(p => p >= 0), 'index module script order');
 ok(positions.every((p, i) => i === 0 || p > positions[i - 1]), 'index script order ascending');
 
-if (errors.length) {
-  console.error('FAIL');
+const m1m4Fail = errors.length;
+if (m1m4Fail) {
   errors.forEach(e => console.error(`FAIL ${e}`));
-  process.exit(1);
+} else {
+  console.log('check-modules：M1/M2/M3/M4 module contract PASS');
 }
-console.log('check-modules：M1/M2/M3/M4 module contract PASS');
+
+// ---------- 六项原则机检 ----------
+// 阈值理由：
+//  模块文件 ≤ 800 行——一个模块只回答一个主问题，沿用 M1-M4 today<800 口径；
+//  顶层业务文件 ≤ 1500 行——认知负荷上限；src/data.js 为 build-data.mjs 生成物，不参与行数考核；
+//  模块级样式（module-*.css）裸 hex 必须为 0——令牌唯一源在 config/theme.css；全局基底遗留双源另列 WARN；
+//  模块 id 命名：小写字母开头，仅小写字母/数字，无下划线、无连字符。
+const argv = process.argv.slice(2);
+const only = (argv.find(a => a.startsWith('--only=')) || '').slice(7) || null;
+const SRC = join(APP, 'src');
+const STYLES = join(APP, 'styles');
+const CONTRACT = join(APP, 'contracts', 'module-contract.json');
+const MODULE_LIMIT = 800;
+const TOP_LIMIT = 1500;
+
+function walk(dir, out = []) {
+  for (const ent of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, ent.name);
+    if (ent.isDirectory()) walk(p, out);
+    else if (ent.name.endsWith('.js')) out.push(p);
+  }
+  return out;
+}
+const rel = p => p.startsWith(APP) ? p.slice(APP.length).replace(/^[\\/]/, '') : p;
+const srcFiles = walk(SRC).filter(p => !/[\\/]data\.js$/.test(p));
+const cssFiles = existsSync(STYLES) ? readdirSync(STYLES).filter(n => n.endsWith('.css')).map(n => join(STYLES, n)) : [];
+
+// 注册表清单（modules.index.js 为唯一视图清单；每个 id 须在对应模块文件内 WB.register）
+const indexEntries = [...index.matchAll(/\{\s*id:\s*'([^']+)',\s*title:[^,]+,\s*route:\s*'([^']+)'/g)]
+  .map(m => ({ id: m[1], route: m[2] }));
+
+function moduleManifestId(text) {
+  const m = text.match(/const\s+manifest\s*=\s*\{([\s\S]*?)\};/);
+  if (!m) return null;
+  const id = m[1].match(/id:\s*'([^']+)'/);
+  return id ? id[1] : null;
+}
+
+const six = [];
+function record(name, pass, count, lines) { six.push({ name, pass, count, lines }); }
+
+// 1 实用性：注册视图必须在 index.html 侧栏/总览有可达按钮或入口
+if (!only || only === '实用性') {
+  const navIds = [...html.matchAll(/data-nav="([^"]+)"/g)].map(m => m[1]);
+  /* 深链视图（board/card/periodic 等）由模块内跳转进入，也算真实入口：查 src 里的 navigate/route/hash 引用 */
+  const srcText = srcFiles.filter(f => !/router\.js$/.test(f)).map(f => readFileSync(f, 'utf8')).join('\n');
+  const reach = (id) => navIds.includes(id) || html.includes('#' + id)
+    || new RegExp(`navigate\\(['"]${id}['"]`).test(srcText)
+    || new RegExp(`#/?${id}(/|['"\`])`).test(srcText)
+    || srcText.includes(`data-nav="${id}"`);
+  const missing = indexEntries
+    .filter(e => !reach(e.id))
+    .map(e => `${e.id}（${e.route}）侧栏/总览与模块内都无入口`);
+  record('实用性', missing.length === 0, `注册视图 ${indexEntries.length} / 有入口 ${indexEntries.length - missing.length}`, missing);
+}
+
+// 2 体系化：契约条目须含 source/style/data/acceptance 四字段；注册视图须挂契约
+if (!only || only === '体系化') {
+  const contract = JSON.parse(readFileSync(CONTRACT, 'utf8'));
+  const FIELDS = ['source', 'style', 'data', 'acceptance'];
+  const gaps = contract.modules.map(m => ({
+    id: m.id,
+    g: FIELDS.filter(f => !m[f] || (Array.isArray(m[f]) && !m[f].length)),
+  })).filter(x => x.g.length);
+  const contractSources = new Set(contract.modules.map(m => (m.source || '').replace(/^应用\//, '')));
+  const unmatched = indexEntries.map(e => contractSources.has(`src/modules/${e.id}.js`) ? null : e.id).filter(Boolean);
+  const lines = [
+    ...gaps.map(x => `${x.id} 缺 ${x.g.join('/')}`),
+    ...unmatched.map(x => `${x.id} 无契约条目`),
+  ];
+  record('体系化', gaps.length === 0 && unmatched.length === 0, `契约缺口 ${gaps.length} 项；未挂契约 ${unmatched.length} 个`, lines);
+}
+
+// 3 模块化：一个模块文件只注册一个 id；不读写别的模块内部状态
+const crossRefs = [];
+if (!only || only === '模块化') {
+  const idViolations = [];
+  const refRe = /WB\.get\(\s*['"]([^'"]+)['"]\s*\)|WB\.registry\.get\(\s*['"]([^'"]+)['"]\s*\)|WB\.modules\.([A-Za-z0-9_]+)/g;
+  for (const f of srcFiles) {
+    const text = readFileSync(f, 'utf8');
+    const registers = (text.match(/WB\.register\(/g) || []).length;
+    if (registers > 1) idViolations.push(`${rel(f)} 注册了 ${registers} 个模块`);
+    const own = moduleManifestId(text);
+    const manifestBlock = text.match(/const\s+manifest\s*=\s*\{([\s\S]*?)\};/);
+    if (own && registers === 1 && manifestBlock) {
+      const manifestIds = [...manifestBlock[1].matchAll(/id:\s*'([^']+)'/g)].map(m => m[1]);
+      if (manifestIds.length !== 1) idViolations.push(`${rel(f)} manifest 内 id 数=${manifestIds.length}`);
+    }
+    const lines = text.split('\n');
+    lines.forEach((line, i) => {
+      for (const m of line.matchAll(refRe)) {
+        const target = m[1] || m[2] || m[3];
+        if (target && target !== own && target !== 'index') crossRefs.push(`${rel(f)}:${i + 1} 引用 WB.${target}`);
+      }
+    });
+  }
+  record('模块化', idViolations.length === 0 && crossRefs.length === 0,
+    `多注册/多 id 违规 ${idViolations.length}；跨模块引用 ${crossRefs.length}`, [...idViolations, ...crossRefs]);
+}
+
+// 4 小型化：单文件行数上限，超限列清单
+if (!only || only === '小型化') {
+  const over = [];
+  let max = { file: '', lines: 0 };
+  for (const f of srcFiles) {
+    const lines = readFileSync(f, 'utf8').split('\n').length;
+    if (lines > max.lines) max = { file: rel(f), lines };
+    const limit = /[\\/]modules[\\/]/.test(f) ? MODULE_LIMIT : TOP_LIMIT;
+    if (lines > limit) over.push(`${rel(f)} ${lines} 行（上限 ${limit}）`);
+  }
+  record('小型化', over.length === 0, `超限文件 ${over.length}；最大文件 ${max.file} ${max.lines} 行`, over);
+}
+
+// 5 集成化：同一能力只留一套实现（路由表 / 主题令牌 / 跨模块全局状态）
+if (!only || only === '集成化') {
+  const routeHits = [];
+  for (const f of srcFiles) {
+    if (/router\.js$/.test(f)) continue;
+    readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
+      if (/ROUTES\s*=|idFromHash\s*[:=]|function\s+resolve\s*\(/.test(line)) routeHits.push(`${rel(f)}:${i + 1} 重复定义路由解析`);
+    });
+  }
+  const themeText = existsSync(join(APP, 'config', 'theme.css')) ? readFileSync(join(APP, 'config', 'theme.css'), 'utf8') : '';
+  const themeTokens = new Set([...themeText.matchAll(/(--[\w-]+)\s*:/g)].map(m => m[1]));
+  const tokenByFile = new Map();
+  for (const f of cssFiles) {
+    const text = readFileSync(f, 'utf8');
+    const set = new Set();
+    for (const b of text.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const sel = b[1].trim();
+      /* 令牌唯一源在 theme.css；只有 :root/html/body 这类全局选择器再定义才算重复，按基底/按模块的局部覆盖合法 */
+      if (!/^(?::root|html|body)(?:\s*,\s*(?::root|html|body))*$/.test(sel)) continue;
+      for (const m of b[2].matchAll(/(--[\w-]+)\s*:/g)) if (themeTokens.has(m[1])) set.add(m[1]);
+    }
+    if (set.size) tokenByFile.set(rel(f), set);
+  }
+  const tokenHits = [...tokenByFile].map(([file, set]) => `${file} 重定义令牌 ${[...set].join(', ')}`);
+  const hits = [...routeHits, ...tokenHits, ...crossRefs];
+  record('集成化', hits.length === 0, `重复实现命中 ${hits.length}（路由 ${routeHits.length} / 令牌 ${tokenByFile.size} 文件 / 跨模块 ${crossRefs.length}）`, hits);
+}
+
+// 6 统一性：模块 id 命名规则；模块级样式只从令牌取色
+if (!only || only === '统一性') {
+  const idBad = indexEntries.filter(e => !/^[a-z][a-z0-9]*$/.test(e.id))
+    .map(e => `${e.id} 不符合 小写字母+数字 命名`);
+  const moduleHex = [];
+  const legacyHex = [];
+  const hexRe = /#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g;
+  for (const f of cssFiles) {
+    /* 令牌定义处（--x: #hex）是唯一源，不算裸用；只数规则里直接写的色值 */
+    const text = readFileSync(f, 'utf8').replace(/--[\w-]+\s*:\s*#[0-9a-fA-F]{3,8}/g, '--tok: DEF');
+    const n = (text.match(hexRe) || []).length;
+    if (n === 0) continue;
+    if (/^module-/.test(f.split(/[\\/]/).pop())) moduleHex.push(`${rel(f)} 裸 hex ${n} 处`);
+    else legacyHex.push(`${rel(f)} 裸 hex ${n} 处（全局基底遗留，另列）`);
+  }
+  record('统一性', idBad.length === 0 && moduleHex.length === 0,
+    `id 违规 ${idBad.length}；模块级裸 hex ${moduleHex.length}`, [...idBad, ...moduleHex, ...legacyHex]);
+}
+
+let sixFail = 0;
+for (const r of six) {
+  const head = `${r.pass ? 'PASS' : 'FAIL'} [${r.name}] ${r.count}`;
+  console.log(r.lines.length ? head + '；' : head);
+  r.lines.forEach(l => console.log('    - ' + l));
+  if (!r.pass) sixFail++;
+}
+console.log(`六项原则：${six.length - sixFail}/${six.length} PASS`);
+if (m1m4Fail > 0 || sixFail > 0) process.exit(1);

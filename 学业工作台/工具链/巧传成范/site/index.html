@@ -65,7 +65,7 @@
   html[data-embed="1"] .card { box-shadow: none; border-radius: 12px; }
 </style>
 <title>巧传成范</title>
-<meta name="description" content="巧传成范（MoJu KitSet）：墨以立思，矩以立度，器以成事，集以汇用。十八个面板覆盖效率、计算、文本、格式、逻辑、系统与 AI，面向高中理科教学与个人自用，数据只在本机。" />
+<meta name="description" content="巧传成范：效率、计算、文本、格式、逻辑与 AI 工具，全部在本机运行，数据不出设备。" />
 <meta name="application-name" content="巧传成范" />
 <meta name="apple-mobile-web-app-title" content="巧传成范" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -84,6 +84,7 @@
 <link rel="stylesheet" href="modules/solve.css?v=1.9.2" />
 <link rel="stylesheet" href="modules/words.css?v=1.9.2" />
 <link rel="stylesheet" href="touch.css?v=1.9.2" />
+<link rel="stylesheet" href="wb-shell.css" />
 </head>
 <body>
 <div class="bg-glow" aria-hidden="true"></div>
@@ -97,7 +98,7 @@
     </span>
     <div class="brand-text">
       <div class="brand-line"><h1 id="siteName">巧传成范</h1></div>
-      <p id="siteTagline">墨以立思，矩以立度，器以成事，集以汇用</p>
+      <p id="siteTagline">工具链 · 本机运行 · 数据不出设备</p>
     </div>
   </div>
   <div class="topbar-actions">
@@ -3200,7 +3201,7 @@
 </main>
 
 <footer class="footer">
-  <p><span id="footerBrand">巧传成范</span> <span class="footer-version" id="siteVersion" title="发布于 2026-12-07">V1.9.2</span> · MoJu KitSet · 纯前端实现，数据保存在当前浏览器，按设备档案分开</p>
+  <p><span id="footerBrand">巧传成范</span> <span class="footer-version" id="siteVersion" title="发布于 2026-12-07">V1.9.2</span> · 纯前端实现，数据保存在当前浏览器，按设备档案分开</p>
   <div class="backup-row">
     <button class="chip" id="exportData" type="button">导出本机数据</button>
     <button class="chip" id="importData" type="button">导入备份</button>
@@ -3294,6 +3295,7 @@
     document.body.appendChild(controls);
   })();
 </script>
+<script src="wb-shell.js"></script>
 </body>
 </html>
 

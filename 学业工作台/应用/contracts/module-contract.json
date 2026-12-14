@@ -189,6 +189,7 @@
     },
     {
       "id": "tool.console",
+      "data": "工具链/巧传成范/site",
       "kind": "tool",
       "name": "控制台",
       "group": "entry",
@@ -204,6 +205,7 @@
     },
     {
       "id": "tool.todo",
+      "data": "工具链/巧传成范/site",
       "kind": "tool",
       "name": "待办清单",
       "group": "efficiency",
@@ -219,6 +221,7 @@
     },
     {
       "id": "tool.pomodoro",
+      "data": "工具链/巧传成范/site",
       "kind": "tool",
       "name": "番茄钟",
       "group": "efficiency",
@@ -234,6 +237,7 @@
     },
     {
       "id": "tool.calc",
+      "data": "工具链/巧传成范/site",
       "kind": "tool",
       "name": "计算器",
       "group": "calculation",
@@ -249,6 +253,7 @@
     },
     {
       "id": "tool.unit",
+      "data": "工具链/巧传成范/site",
       "kind": "tool",
       "name": "单位换算",
       "group": "calculation",
@@ -264,6 +269,7 @@
     },
     {
       "id": "tool.formula",
+      "data": "工具链/巧传成范/site",
       "kind": "tool",
       "name": "公式库",
       "group": "calculation",
@@ -279,6 +285,7 @@
     },
     {
       "id": "tool.graph",
+      "data": "工具链/巧传成范/site",
       "kind": "tool",
       "name": "图像模型",
       "group": "calculation",
@@ -294,6 +301,7 @@
     },
     {
       "id": "tool.solve",
+      "data": "工具链/巧传成范/site",
       "kind": "tool",
       "name": "解题台",
       "group": "learning",
@@ -309,6 +317,7 @@
     },
     {
       "id": "tool.words",
+      "data": "工具链/巧传成范/site",
       "kind": "tool",
       "name": "词句镜",
       "group": "learning",
@@ -324,6 +333,7 @@
     },
     {
       "id": "tool.chem",
+      "data": "工具链/巧传成范/site",
       "kind": "tool",
       "name": "反应类型",
       "group": "learning",
@@ -339,6 +349,7 @@
     },
     {
       "id": "tool.password",
+      "data": "工具链/巧传成范/site",
       "kind": "tool",
       "name": "密码生成",
       "group": "efficiency",
@@ -354,6 +365,7 @@
     },
     {
       "id": "tool.text",
+      "data": "工具链/巧传成范/site",
       "kind": "tool",
       "name": "文本处理",
       "group": "text",
@@ -369,6 +381,7 @@
     },
     {
       "id": "tool.ledger",
+      "data": "工具链/巧传成范/site",
       "kind": "tool",
       "name": "记账本",
       "group": "efficiency",
@@ -384,6 +397,7 @@
     },
     {
       "id": "tool.convert",
+      "data": "工具链/巧传成范/site",
       "kind": "tool",
       "name": "格式处理",
       "group": "text",
@@ -399,6 +413,7 @@
     },
     {
       "id": "tool.matrix",
+      "data": "工具链/巧传成范/site",
       "kind": "tool",
       "name": "权衡矩阵",
       "group": "calculation",
@@ -414,6 +429,7 @@
     },
     {
       "id": "tool.ai",
+      "data": "工具链/巧传成范/site",
       "kind": "tool",
       "name": "AI 工坊",
       "group": "ai",
@@ -429,6 +445,7 @@
     },
     {
       "id": "tool.guide",
+      "data": "工具链/巧传成范/site",
       "kind": "tool",
       "name": "使用说明",
       "group": "entry",
@@ -579,3 +596,5 @@
     }
   ]
 }
+
+

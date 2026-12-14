@@ -1,0 +1,133 @@
+/* 守中致通 · 自托管字体分片（离线可用，总量与来源见 fonts-catalog.json）
+   契约：
+   - 三个可切换变量 --font-body / --font-display / --font-mono，默认值在 :root。
+   - 主线 settings.js 把档位 id 写到 <html>：
+       <html data-font-body="noto-sans-sc" data-font-display="noto-serif-sc" data-font-mono="jetbrains-mono">
+   - 选择器钩子：html[data-font-body="<id>"] / html[data-font-display="<id>"] / html[data-font-mono="<id>"]，
+     与本文件各档位一一对应；settings 只写 id，不拼族名。
+   - theme.css 的 --body / --display / --mono 引用本文件变量，系统栈留最后兜底。
+   - 分片命名不带版本号；新增档位先在 fonts-catalog.json 登记，再补 @font-face。 */
+
+/* ---------- Noto Sans SC（思源黑体 · 正文默认） ---------- */
+@font-face {
+  font-family: "Noto Sans SC";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/noto-sans-sc-common.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF, U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Noto Sans SC";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/noto-sans-sc-ext.woff2") format("woff2");
+  unicode-range: U+2E80-2EFF, U+3400-4DBF, U+F900-FAFF;
+}
+
+/* ---------- Noto Serif SC（思源宋体 · 标题默认） ---------- */
+@font-face {
+  font-family: "Noto Serif SC";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/noto-serif-sc-common.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF, U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Noto Serif SC";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/noto-serif-sc-ext.woff2") format("woff2");
+  unicode-range: U+2E80-2EFF, U+3400-4DBF, U+F900-FAFF;
+}
+
+/* ---------- LXGW WenKai（霞鹜文楷 · 纸感阅读 / 楷体标题） ---------- */
+@font-face {
+  font-family: "LXGW WenKai";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/lxgw-wenkai-common.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF, U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "LXGW WenKai";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/lxgw-wenkai-ext.woff2") format("woff2");
+  unicode-range: U+2E80-2EFF, U+3400-4DBF, U+F900-FAFF;
+}
+
+/* ---------- Inter（西文无衬线） ---------- */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF;
+}
+
+/* ---------- IBM Plex Sans（西文无衬线备选） ---------- */
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/ibm-plex-sans-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF;
+}
+
+/* ---------- JetBrains Mono（等宽默认） ---------- */
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF;
+}
+
+/* ---------- IBM Plex Mono（等宽备选） ---------- */
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/ibm-plex-mono-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF;
+}
+
+/* ---------- Newsreader（西文阅读衬线） ---------- */
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/newsreader-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF;
+}
+
+/* ---------- 档位变量与选择器钩子 ---------- */
+:root {
+  --font-body: "Noto Sans SC";
+  --font-display: "Noto Serif SC";
+  --font-mono: "JetBrains Mono";
+}
+
+/* body 档：--font-body */
+html[data-font-body="lxgw-wenkai"] { --font-body: "LXGW WenKai"; }
+html[data-font-body="inter"]       { --font-body: "Inter", "Noto Sans SC"; }
+html[data-font-body="ibm-plex-sans"] { --font-body: "IBM Plex Sans", "Noto Sans SC"; }
+
+/* display 档：--font-display */
+html[data-font-display="newsreader"]  { --font-display: "Newsreader", "Noto Serif SC"; }
+html[data-font-display="lxgw-wenkai"] { --font-display: "LXGW WenKai"; }
+html[data-font-display="inter"]        { --font-display: "Inter", "Noto Serif SC"; }
+
+/* mono 档：--font-mono */
+html[data-font-mono="ibm-plex-mono"] { --font-mono: "IBM Plex Mono"; }

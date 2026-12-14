@@ -1,6 +1,6 @@
 /* 守中致通 · 学业工作台 · 自动生成，勿手改
    源：config/workbench.json + VERSION
-   生成：2026-12-14 11:37:27
+   生成：2026-12-14 14:04:05
 */
 window.WORKBENCH =
 {
@@ -10,7 +10,7 @@ window.WORKBENCH =
     "displayName": "守中致通",
     "nameEn": "Centered Flow",
     "shortName": "守中致通",
-    "version": "3.19.4-M5D23",
+    "version": "3.19.5-M5D23",
     "stage": "three-in-one-m5d17",
     "updated": "2026-12-13",
     "description": "守中致通（学业工作台）：一个总装面 + 三位能力域：解行相应（总台 + 六科；语文按册立文言文篇目卡，英语按文章类型，其他科按课本目录与知识板块）、巧传成范（17 工具 + 悬浮窗）、法依程式（建设区）；按逻辑链组织，不是第四位业务。",

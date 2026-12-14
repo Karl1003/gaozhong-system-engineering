@@ -2342,7 +2342,9 @@ function applyRoute(desc){
     }
     return render();
   }
-  if (state.view === d.view) return;
+  /* 首屏必须画：state.view 的初值就是 today，只比 id 会在首屏直接早退，整页空白 */
+  const hostNow = document.getElementById('view');
+  if (state.view === d.view && hostNow && hostNow.childElementCount) return;
   state.view = d.view;
   return render();
 }

@@ -170,13 +170,6 @@
     if (!opts.preview && opts.syncLegacy) {
       try { localStorage.setItem('xy-theme', body.dataset.theme); localStorage.setItem('dsh-theme', body.dataset.theme); } catch (e) {}
     }
-    var tb = document.getElementById('themeBtn');
-    if (tb) {
-      tb.textContent = night ? '☾' : '☀';
-      tb.title = night ? '当前夜间（与设置里的「夜」同一状态），点击切昼' : '当前昼间（与设置里的「昼」同一状态），点击切夜';
-      tb.setAttribute('aria-label', night ? '切换到昼间' : '切换到夜间');
-      tb.setAttribute('aria-pressed', night ? 'true' : 'false');
-    }
 
     /* 派生次级面，保证基底换色后没有「旧色残留」；写到 html 让设置面板也同色 */
     if (app) {

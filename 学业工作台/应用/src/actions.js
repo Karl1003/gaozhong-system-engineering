@@ -5,6 +5,18 @@
 function handleAction(el){
   const action = el.dataset.action;
   if (action === 'close-drawer') return closeDrawer();
+  if (action === 'open-kn-sec') {
+    window.__knState = { code: el.dataset.code || '', ci: el.dataset.ci, si: el.dataset.si };
+    if (state.view !== 'knowledge') { state.view = 'knowledge'; }
+    render();
+    return;
+  }
+  if (action === 'open-map') {
+    const code = el.dataset.code || '';
+    const ci = el.dataset.ci, si = el.dataset.si;
+    location.hash = '#map' + (code ? '/' + code + (ci !== undefined && ci !== '' ? '/' + ci + (si !== undefined && si !== '' ? '/' + si : '') : '') : '');
+    return;
+  }
   if (action === 'open-settings') { closeDrawer(); openStyleSettings(); return; }
   if (action === 'element-open' || action === 'element-step') { openElement(el.dataset.z); return; }
   if (action === 'periodic-cat') {

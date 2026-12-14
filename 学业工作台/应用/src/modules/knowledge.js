@@ -23,6 +23,91 @@
     delete root.dataset.wbSlot;
   }
 
+  function knNorm(s){ return String(s || '').replace(/\s+/g, '').replace(/^第[一二三四五六七八九十百\d]+[节章单元]/, '').replace(/^[\d.]+/, '').replace(/[（）()【】「」·—\-]/g, ''); }
+
+  function knState(){
+    const map = window.WB_MAP || { subjects: [] };
+    const subs = map.subjects || [];
+    const st = window.__knState || {};
+    const subj = subs.find(s => s.code === st.code) || subs[0] || null;
+    if (!subj) return null;
+    const ci = st.code === subj.code && st.ci != null ? Number(st.ci) : 0;
+    const chap = subj.chapters[ci] || subj.chapters[0];
+    const si = st.code === subj.code && Number(st.ci) === ci && st.si != null ? Number(st.si) : 0;
+    const sec = chap.sections[si] || chap.sections[0];
+    return { subs, subj, ci, chap, si, sec };
+  }
+
+  function knBriefCards(subj, sec){
+    const brief = window.WB_CARD_BRIEF || {};
+    const book = window.__CARD_BOOK__ || {};
+    const out = [];
+    const want = knNorm(sec.title).slice(0, 6);
+    if (!want) return out;
+    Object.keys(brief).forEach(id => {
+      const meta = book[id];
+      if (!meta || meta.code !== subj.code) return;
+      const t = knNorm(meta.sec || '');
+      if (t && (t.includes(want) || want.includes(t.slice(0, 6)))) out.push({ id, brief: brief[id] });
+    });
+    return out.slice(0, 3);
+  }
+
+  function knResources(subj, sec){
+    const all = window.WB_RESOURCES || {};
+    const want = knNorm(sec.title).slice(0, 6);
+    const hits = [];
+    Object.keys(all).forEach(k => {
+      const r = all[k];
+      if (!r || !r.title) return;
+      const t = knNorm(String(r.title).split('（')[0]);
+      if (want && (t === want || t.includes(want) || want.includes(t.slice(0, 4)))) hits.push(r);
+    });
+    return hits.slice(0, 2);
+  }
+
+  function knPane(ctx){
+    const e = ctx.helpers.esc;
+    const s = knState();
+    if (!s) return '<div class="card"><p>逻辑地图数据还没生成：跑 <code>node scripts/build-map.mjs</code>。</p></div>';
+    const { subs, subj, ci, chap, si, sec } = s;
+    const subjBtns = subs.map(x => `<button class="${x.code === subj.code ? 'on' : ''}" data-action="open-kn-sec" data-code="${e(x.code)}" data-ci="0" data-si="0">${e(x.name)}<i>${x.chapters.length}</i></button>`).join('');
+    const chapHtml = subj.chapters.map((c, k) => `<div class="kn-ch ${k === ci ? 'on' : ''}">
+      <div class="kn-ch-head">${e(c.title)}<em>${c.sections.length}</em></div>
+      <div class="kn-secs">${c.sections.map((x, j) => `<button class="kn-sec ${k === ci && j === si ? 'on' : ''}" data-action="open-kn-sec" data-code="${e(subj.code)}" data-ci="${k}" data-si="${j}">${e(x.title.replace(/^第[一二三四五六七八九十百\d]+[节]\s*/, ''))}</button>`).join('')}</div>
+    </div>`).join('');
+
+    const briefs = knBriefCards(subj, sec);
+    const res = knResources(subj, sec);
+    const nodes = sec.nodes.slice(0, 3).map(n => n.k).join('、') || '这一节的结构节点还没抽出来';
+    const line1 = `这一节讲：${nodes}。`;
+    const line2 = `来路：${sec.up[0] ? sec.up[0].slice(0, 40) : '（本节没写上游）'}；去向：${sec.down[0] ? sec.down[0].slice(0, 40) : '（本节没写下游）'}。`;
+    const line3 = `易错：${sec.errors[0] ? sec.errors[0].slice(0, 48) : '（本节没记易错）'}`;
+    const judge = `合上地图能说出这一节 ${sec.nodes.length} 个节点谁先谁后，并各举一例，算学会。`;
+    const figHtml = briefs.length && window.WB_FIGURES && window.WB_FIGURES[briefs[0].brief.figure]
+      ? `<figure class="wb-figure" data-fig-slot><img data-fig-img src="${e(window.WB_FIGURES[briefs[0].brief.figure].src)}" alt="${e(sec.title)}"><figcaption>${e(sec.title)}</figcaption></figure>`
+      : (typeof mapGraph === 'function' ? mapGraph(sec.title, sec.nodes.slice(0, 8).map(n => ({ label: n.k })), { code: subj.code, compact: true }) : '');
+    const resHtml = res.length
+      ? res.map(r => `<a class="kn-res" href="${e(r.url)}" target="_blank" rel="noopener"><b>${e(r.platform)}</b><span>${e(r.duration || '')}${r.startEnd ? ' · ' + e(r.startEnd) : ''}</span><em>${e(r.usage || '外链')}</em></a>`).join('')
+      : '<p class="footnote">这一节还没有挂外部讲解；资源地图只收打开过的链接。</p>';
+    const briefHtml = briefs.length
+      ? `<div class="kn-briefs">${briefs.map(b => `<a class="kn-brief" href="#card/${e(b.id)}"><b>${e(b.brief.judge)}</b><span>${e(b.brief.lines.join(' / '))}</span></a>`).join('')}</div>`
+      : '';
+
+    return `<div class="kn-tri">
+      <nav class="kn-subjects">${subjBtns}</nav>
+      <div class="kn-chapters">${chapHtml}</div>
+      <div class="kn-node">
+        <div class="kn-node-head"><span class="pill teal">${e(subj.name)}</span><b>${e(sec.title)}</b><a class="pill" href="#map/${e(subj.code)}/${ci}/${si}">这一节的图 →</a></div>
+        ${figHtml}
+        <ul class="kn-lines"><li>${e(line1)}</li><li>${e(line2)}</li><li>${e(line3)}</li></ul>
+        <div class="kn-judge"><b>判据</b>${e(judge)}</div>
+        <div class="kn-ext"><div class="kicker">外部讲解</div>${resHtml}</div>
+        ${briefHtml}
+      </div>
+    </div>`;
+  }
+
   function ownershipHtml(d, ctx) {
     const e = ctx.helpers.esc;
     const order = (d.subjectOrder || []).slice(1);
@@ -68,7 +153,8 @@
       <div><div class="kicker">解行相应</div><h1>解行相应</h1><div class="sub">六科为一级；每科固定两套分类：课本目录（人教A版 / 人教版 / 统编版）与知识板块（无机/有机、力学/电磁学等）。先选学科，再进板块；${boardCount} 个知识板块按现行教材口径保留。</div></div>
       <div class="actions"><span class="pill blue">${subjectCount} 学科</span><span class="pill teal">${boardCount} 板块</span><span class="pill amber">${visibleCards.toLocaleString('zh-CN')} 可见卡</span><span class="pill violet">${quizCount} 题</span></div>
     </div>
-    <div class="section-title"><h2>七科</h2><p>六科为一级 · 逻辑与思维单独一门（本体属建设区，这里是练法入口）；元素周期表归化学</p></div>
+    <div class="section-title"><h2>学科 · 章 · 节</h2><p>三级导航一屏看全；点一节，右边直接出这一节的图、三行话、判据与外部讲解</p></div>
+    ${knPane(ctx)}
     <div class="grid g4">${subjectOrder.slice(1).map(s => ctx.helpers.subjectCard(s)).join('')}
       <button class="card hover board-card subject-card" data-action="open-subject" data-subject="LJ" style="text-align:left;width:100%;font:inherit;color:inherit">
         <div class="top"><span class="pill violet">LJ</span></div>

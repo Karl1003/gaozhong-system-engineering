@@ -26,12 +26,16 @@ const ID_RE = /(?<![A-Za-z0-9])(?:YW|SX|YY|WL|HX|SW|QJ|LG)-[A-Z0-9]{1,6}(?:-[A-Z
 
 const ROUTES = [
   { hash: '', name: '首屏' },
-  { hash: '#knowledge', name: '解行相应' },
+  { hash: '#knowledge', name: '解行相应', min: 1200 },
   { hash: '#practice', name: '练习' },
   { hash: '#methods', name: '方法' },
   { hash: '#status', name: '状态' },
   { hash: '#build', name: '法依程式' },
-  { hash: '#toolbox', name: '巧传成范' },
+  { hash: '#toolbox', name: '巧传成范', min: 700 },
+  { hash: '#map', name: '图·学科', min: 300, svg: true },
+  { hash: '#map/SX', name: '图·册', min: 300, svg: true },
+  { hash: '#map/SX/3', name: '图·章', min: 300, svg: true },
+  { hash: '#map/SX/3/2', name: '图·节', min: 400, svg: true },
   { hash: '#subject/HX', name: '学科页' },
   { hash: '#subject/SX/deepen', name: '深化视图', figs: true },
   { hash: '#subject/HX/deepen', name: '化学深化', figs: true },
@@ -87,7 +91,10 @@ for (const route of ROUTES) {
     figOk++;
   }
   if (route.figs && !slots.length) fails.push(`${route.name}（${route.hash}）应有配图位，实际 0 个`);
-  rows.push(`${route.name.padEnd(6, ' ')} ${String((route.hash || '(无 hash)')).padEnd(22, ' ')} 文本 ${String(text.length).padStart(6)} 字  #view ${inner ? '有内容' : '空'}${route.figs ? `  图位 ${figOk}/${slots.length}` : ''}`);
+  /* 判据四：一屏要装得下的页，文本量必须真到位（防「改完就算」空壳） */
+  if (route.min && text.length < route.min) fails.push(`${route.name}（${route.hash}）文本只有 ${text.length} 字，低于判据 ${route.min}`);
+  if (route.svg && !/<svg[\s>]/.test(inner)) fails.push(`${route.name}（${route.hash}）图页没有 <svg>，图没画出来`);
+  rows.push(`${route.name.padEnd(6, ' ')} ${String((route.hash || '(无 hash)')).padEnd(18, ' ')} 文本 ${String(text.length).padStart(6)} 字  #view ${inner ? '有内容' : '空'}${route.figs ? `  图位 ${figOk}/${slots.length}` : ''}${route.min ? `  下限 ${route.min}` : ''}`);
 }
 
 for (const row of rows) console.log(' ' + row);

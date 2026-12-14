@@ -1,0 +1,109 @@
+/* module: map | 逻辑地图四层（学科 → 册 → 章 → 节）
+   数据：window.WB_MAP（data/map.js，由 scripts/build-map.mjs 从收件箱 md 生成）
+   入口：#map、#map/SX、#map/SX/3、#map/SX/3/2 */
+
+function mapRoot(){ return window.WB_MAP || { subjects: [], counts: {} }; }
+function mapSubject(code){ return (mapRoot().subjects || []).find(s => s.code === code) || null; }
+function mapMxEsc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+function mapWrap(text, per){
+  const out = [];
+  let s = String(text || '');
+  while (s.length > per) {
+    let cut = s.lastIndexOf(' ', per);
+    if (cut < per * 0.6) cut = per;
+    out.push(s.slice(0, cut));
+    s = s.slice(cut).trim();
+  }
+  if (s) out.push(s);
+  return out.slice(0, 2);
+}
+
+/* 一张两列图：左父、右子；子多时按两栏排，连线走折线 */
+function mapGraph(parentLabel, children, opts){
+  const o = opts || {};
+  const compact = !!o.compact;
+  const W = compact ? 760 : 1020;
+  const boxW = compact ? 232 : 214, boxH = compact ? 40 : 48, gapY = compact ? 10 : 14;
+  const kids = children.slice(0, 14);
+  const cols = (!compact && kids.length > 6) ? 2 : 1;
+  const rows = Math.ceil(kids.length / cols);
+  const H = Math.max(compact ? 180 : 240, rows * (boxH + gapY) + 56);
+  const px = 24, boxWp = compact ? 190 : boxW, cx0 = px + boxWp + (compact ? 64 : 96);
+  const py = Math.round(H / 2 - boxH / 2);
+  const cx = i => cx0 + (i % cols) * (boxW + 56);
+  const cy = i => 28 + Math.floor(i / cols) * (boxH + gapY);
+  let svg = `<svg class="map-svg${compact ? ' map-svg--compact' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${mapMxEsc(parentLabel)}">`;
+  svg += `<rect x="${px}" y="${py}" width="${boxWp}" height="${boxH}" rx="6" class="map-box map-box--root"/>`;
+  mapWrap(parentLabel, compact ? 11 : 12).forEach((line, i, arr) => {
+    svg += `<text x="${px + boxWp / 2}" y="${py + boxH / 2 + (i - (arr.length - 1) / 2) * 15 + 4}" class="map-t map-t--root">${mapMxEsc(line)}</text>`;
+  });
+  kids.forEach((k, i) => {
+    const x = cx(i), y = cy(i);
+    const mx = (px + boxWp + x) / 2;
+    svg += `<path class="map-edge" d="M${px + boxWp} ${py + boxH / 2} H${mx} V${y + boxH / 2} H${x}"/>`;
+    svg += `<g class="map-node" data-action="open-map" data-map-node="1" data-code="${mapMxEsc(o.code || '')}" data-ci="${k.ci != null ? k.ci : ''}" data-si="${k.si != null ? k.si : ''}" role="button" tabindex="0">`;
+    svg += `<rect x="${x}" y="${y}" width="${boxW}" height="${boxH}" rx="5" class="map-box"/>`;
+    mapWrap(k.label, 10).forEach((line, li, arr) => {
+      svg += `<text x="${x + boxW / 2}" y="${y + boxH / 2 + (li - (arr.length - 1) / 2) * 15 + 4}" class="map-t">${mapMxEsc(line)}</text>`;
+    });
+    if (k.badge) svg += `<text x="${x + boxW - 8}" y="${y - 4}" class="map-badge" text-anchor="end">${mapMxEsc(k.badge)}</text>`;
+    svg += '</g>';
+  });
+  svg += '</svg>';
+  return svg;
+}
+
+function mapCrumb(crumbs){
+  return `<div class="map-crumb">${crumbs.map((c, i) => {
+    const last = i === crumbs.length - 1;
+    const node = last || !c.href
+      ? `<span class="crumb-here">${mapMxEsc(c.label)}</span>`
+      : `<a href="${c.href}">${mapMxEsc(c.label)}</a>`;
+    return i ? `<span class="crumb-sep">›</span>${node}` : node;
+  }).join('')}</div>`;
+}
+
+function viewMap(){
+  const st = (window.__mapState || {});
+  const root = mapRoot();
+  const counts = root.counts || {};
+  const code = st.code || '';
+  const subj = code ? mapSubject(code) : null;
+  const ci = st.ci != null && st.ci !== '' ? Number(st.ci) : null;
+  const si = st.si != null && st.si !== '' ? Number(st.si) : null;
+  const chap = subj && ci != null ? subj.chapters[ci] : null;
+  const sec = chap && si != null ? chap.sections[si] : null;
+
+  const crumbs = [{ label: '解行相应', href: '#knowledge' }, { label: '图', href: '#map' }];
+  if (subj) crumbs.push({ label: subj.name, href: '#map/' + subj.code });
+  if (chap) crumbs.push({ label: chap.title, href: '#map/' + subj.code + '/' + ci });
+  if (sec) crumbs.push({ label: sec.title });
+
+  let lead = '', canvas = '', aside = '';
+  if (!subj) {
+    lead = `<div class="page-head"><div><div class="kicker">图 · 第一层</div><h1>必修一 · 六科</h1><p class="sub">点学科进册图；再点章、再点节，一层层收窄到一张节的图。</p></div><div class="actions"><span class="pill">${counts.subjects || 0} 学科</span><span class="pill">${counts.chapters || 0} 章</span><span class="pill">${counts.sections || 0} 节</span></div></div>`;
+    const kids = (root.subjects || []).map(s => ({ label: `${s.name}｜${s.book || '必修一'}`, code: s.code, badge: s.chapters.length + ' 章' }));
+    canvas = mapGraph('必修一', kids, { code: '' });
+  } else if (!chap) {
+    lead = `<div class="page-head"><div><div class="kicker">图 · 第二层 · 册</div><h1>${mapMxEsc(subj.name)}｜${mapMxEsc(subj.book || '必修一')}</h1><p class="sub">册图看章；点一章进章图。</p></div><div class="actions"><span class="pill">${subj.chapters.length} 章</span><span class="pill">${subj.chapters.reduce((n, c) => n + c.sections.length, 0)} 节</span></div></div>`;
+    canvas = mapGraph(subj.book || (subj.name + ' 必修一'), subj.chapters.map((c, i) => ({ label: c.title, ci: i, badge: c.sections.length + ' 节' })), { code: subj.code });
+  } else if (!sec) {
+    lead = `<div class="page-head"><div><div class="kicker">图 · 第三层 · 章</div><h1>${mapMxEsc(chap.title)}</h1><p class="sub">章图看节；点一节出这一节自己的图。</p></div><div class="actions"><span class="pill">${chap.sections.length} 节</span></div></div>`;
+    canvas = mapGraph(chap.title, chap.sections.map((x, i) => ({ label: x.title, ci, si: i, badge: x.nodes.length ? x.nodes.length + ' 点' : '' })), { code: subj.code });
+  } else {
+    lead = `<div class="page-head"><div><div class="kicker">图 · 第四层 · 节</div><h1>${mapMxEsc(sec.title)}</h1><p class="sub">这一节怎么串起来；右边是它的来路、去向与易错。</p></div><div class="actions"><a class="btn ghost" href="#subject/${subj.code}">去三级导航</a></div></div>`;
+    const kids = sec.nodes.length ? sec.nodes.map(n => ({ label: n.k })) : [{ label: '这一节还没有结构节点' }];
+    canvas = mapGraph(sec.title, kids, { code: subj.code });
+    const col = (title, arr) => `<div class="card map-col"><div class="kicker">${title}</div>${arr.length ? '<ul class="map-list">' + arr.map(x => `<li>${mapMxEsc(x)}</li>`).join('') + '</ul>' : '<p class="footnote">这一节没写。</p>'}</div>`;
+    aside = `<div class="map-aside">${col('上游：从哪来', sec.up)}${col('下游：到哪去', sec.down)}${col('易错点', sec.errors)}</div>`;
+  }
+
+  return `<section class="page map-page">
+  ${lead}
+  ${mapCrumb(crumbs)}
+  <div class="card map-stage">${canvas}</div>
+  ${aside}
+  <p class="footnote">四层：学科 ${counts.subjects || 0}｜章 ${counts.chapters || 0}｜节 ${counts.sections || 0}｜结构节点 ${counts.nodes || 0}。数据源：收件箱六科逻辑地图 md，脚本 build-map.mjs 生成。</p>
+</section>`;
+}

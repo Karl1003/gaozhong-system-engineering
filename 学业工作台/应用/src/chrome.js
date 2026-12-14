@@ -1,6 +1,6 @@
 /* 顶栏与通用交互：主题、侧栏/右栏密度、返回键、面板折叠。与业务视图无关，独立于 app.js 主循环。 */
 
-document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+
 
 /* 顶栏直接调侧栏密度与右栏，不再绕设置面板 */
 (function bindQuickToggles(){
@@ -34,57 +34,19 @@ document.getElementById('themeBtn').addEventListener('click', toggleTheme);
   setTimeout(sync, 800);
 })();
 
-/* 侧栏宽度：交界把手拖动 176–320，双击复位；宽度存 localStorage，图标态固定 64 */
+/* 侧栏只有两态：紧凑 176、图标 64；宽度写死，不做水平拖拽 */
 (function bindRailWidth(){
-  const KEY = 'wb-rail-w';
-  const MIN = 176, MAX = 320, DEF = 232, ICON = 64;
-  const rail = document.querySelector('.rail');
-  const resizer = document.getElementById('railResizer');
+  const COMPACT = 176, ICON = 64;
   const root = document.documentElement;
-  const read = () => {
-    const n = +(localStorage.getItem(KEY) || 0);
-    return n >= MIN && n <= MAX ? n : DEF;
+  const paint = () => {
+    const on = !!((window.WBSettings && window.WBSettings.get()) || {}).railIcon;
+    root.style.setProperty('--rail-w', (on ? ICON : COMPACT) + 'px');
+    document.body.classList.toggle('rail-icon', on);
   };
-  const isIcon = () => !!((window.WBSettings && window.WBSettings.get()) || {}).railIcon;
-  function paint() {
-    const w = isIcon() ? ICON : read();
-    root.style.setProperty('--rail-w', w + 'px');
-    document.body.classList.toggle('rail-icon', isIcon());
-  }
-  if (resizer && rail) {
-    let width = 0;
-    resizer.addEventListener('pointerdown', (e) => {
-      if (isIcon()) return;
-      e.preventDefault();
-      width = read();
-      resizer.classList.add('dragging');
-      resizer.setPointerCapture(e.pointerId);
-    });
-    resizer.addEventListener('pointermove', (e) => {
-      if (!resizer.hasPointerCapture(e.pointerId)) return;
-      const left = rail.getBoundingClientRect().left;
-      const w = Math.max(MIN, Math.min(MAX, Math.round(e.clientX - left)));
-      width = w;
-      root.style.setProperty('--rail-w', w + 'px');
-    });
-    const finish = (e) => {
-      if (!resizer.hasPointerCapture(e.pointerId)) return;
-      resizer.releasePointerCapture(e.pointerId);
-      resizer.classList.remove('dragging');
-      try { localStorage.setItem(KEY, String(width)); } catch (err) {}
-    };
-    resizer.addEventListener('pointerup', finish);
-    resizer.addEventListener('pointercancel', finish);
-    resizer.addEventListener('dblclick', () => {
-      try { localStorage.removeItem(KEY); } catch (err) {}
-      paint();
-    });
-  }
   window.addEventListener('wb:apply', paint);
   if (window.WBSettings && window.WBSettings.ready) paint();
   setTimeout(paint, 300);
 })();
-
 /* 顶栏返回：先进浏览器历史；历史走不动时按当前页面回到上一层，任何位置都能退 */
 function backFallback(hash){
   const h = String(hash || location.hash || '');

@@ -3,7 +3,7 @@
    认不出的 hash 返回 missing，由 app.js 渲染「找不到」页，不静默跳总览。 */
 (function (WB) {
   'use strict';
-  var VIEWS = ['today', 'methods', 'practice', 'periodic', 'knowledge', 'board', 'toolbox', 'build', 'status'];
+  var VIEWS = ['today', 'methods', 'practice', 'periodic', 'knowledge', 'board', 'toolbox', 'build', 'status', 'map'];
   var SECTIONS = ['logic', 'methods', 'views', 'labs', 'recite', 'write', 'read', 'answer', 'tax'];
 
   var ROUTES = VIEWS.map(function (id) {
@@ -14,7 +14,11 @@
     { kind: 'lab', view: 'lab', re: /^lab\/([A-Z]{2}-[A-Za-z0-9.-]+)$/, args: ['lab'] },
     { kind: 'subject', view: 'subject', re: /^subject\/([A-Z]{2})$/, args: ['subject'] },
     { kind: 'subject-section', view: 'subject', re: /^subject\/([A-Z]{2})\/([a-z]+)$/, args: ['subject', 'sec'] },
-    { kind: 'subview', view: 'subview', re: /^subview\/([a-z]+)$/, args: ['subview'] }
+    { kind: 'subview', view: 'subview', re: /^subview\/([a-z]+)$/, args: ['subview'] },
+    { kind: 'map', view: 'map', re: /^map$/, args: [] },
+    { kind: 'map', view: 'map', re: /^map\/([A-Z]{2})$/, args: ['code'] },
+    { kind: 'map', view: 'map', re: /^map\/([A-Z]{2})\/(\d+)$/, args: ['code', 'ci'] },
+    { kind: 'map', view: 'map', re: /^map\/([A-Z]{2})\/(\d+)\/(\d+)$/, args: ['code', 'ci', 'si'] }
   ]);
 
   function norm(hash) {
@@ -44,6 +48,7 @@
     if (view === 'lab' && p.lab) return '#lab/' + p.lab;
     if (view === 'subview' && p.subject && p.subview) return '#subject/' + p.subject + '/' + p.subview;
     if (view === 'subject' && p.subject) return '#subject/' + p.subject + (p.sec ? '/' + p.sec : '');
+    if (view === 'map') return '#map' + (p.code ? '/' + p.code + (p.ci != null ? '/' + p.ci + (p.si != null ? '/' + p.si : '') : '') : '');
     return '#' + (view || 'today');
   }
 

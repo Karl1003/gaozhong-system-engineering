@@ -38,6 +38,18 @@
     });
   }
 
+  var TOOL_FOLD = { ai: 'entry' };
+
+  function toolGroupSeq(groups) {
+    var out = [];
+    (Array.isArray(groups) ? groups : []).forEach(function (g) {
+      if (g === 'logic') return;
+      var k = TOOL_FOLD[g] || g;
+      if (out.indexOf(k) === -1) out.push(k);
+    });
+    return out;
+  }
+
   function embedSrc(tools, id) {
     const url = tools.embedUrl ? tools.embedUrl(id) : '';
     if (!url) return '';
@@ -84,10 +96,7 @@
     const tools = (ctx && ctx.data && ctx.data.tools) || {};
     const esc = (ctx && ctx.helpers && ctx.helpers.esc) || defaultEsc;
     const list = Array.isArray(tools.list) ? tools.list : [];
-    const groupDefs = Array.isArray(tools.groups) ? tools.groups.filter(function (g) { return g !== 'logic'; }) : [];
-    const groups = ['全部'].concat(groupDefs);
-    const currentGroup = tools.group || '全部';
-    const groupKeys = currentGroup === '全部' ? groupDefs : [currentGroup].filter(function (g) { return g !== 'logic'; });
+        const currentGroup = tools.group || '全部';
     const toolCount = list.length;
     const groupLabels = tools.groupLabels || {};
     const statusLabels = tools.statusLabels || {};
@@ -96,45 +105,50 @@
       ? ((tools.toolById && tools.toolById(tools.activeId)) || list.find(function (t) { return t.id === tools.activeId; }) || null)
       : null;
 
-    const groupHtml = groupKeys.map(function (g) {
-      const items = list.filter(function (t) { return t.group === g && t.id !== 'logic'; });
+    const live = list.filter(function (t) { return t.id !== 'logic'; });
+    const gOf = function (t) { return TOOL_FOLD[t.group] || t.group; };
+    const groups5 = toolGroupSeq(tools.groups);
+    const pinnedTools = live.filter(function (t) { return pins.indexOf('t:' + t.id) !== -1; });
+    const common = pinnedTools.concat(live.filter(function (t) { return pinnedTools.indexOf(t) === -1; })).slice(0, 8);
+
+    const groupTiles = groups5.map(function (g) {
+      const items = live.filter(function (t) { return gOf(t) === g; });
       if (!items.length) return '';
-      return `<details class="tool-group" open data-tool-group="${esc(g)}">
+      return `<button class="tool-tile ${currentGroup === g ? 'on' : ''}" data-action="filter-tool" data-group="${esc(g)}">
+      <span class="tl-name">${esc(groupLabels[g] || g)}</span>
+      <span class="tl-count">${items.length}</span>
+      <span class="tl-list">${items.slice(0, 3).map(function (t) { return esc(t.title); }).join(' · ')}</span>
+    </button>`;
+    }).join('');
+
+    const groupHtml = groups5.map(function (g) {
+      const items = live.filter(function (t) { return gOf(t) === g; });
+      if (!items.length) return '';
+      return `<details class="tool-group" data-tool-group="${esc(g)}">
       <summary><b>${esc(groupLabels[g] || g)}</b><em>${items.length} 个工具</em><span class="fold-hint" aria-hidden="true"></span></summary>
       <div class="grid g4">${items.map(function (t) { return toolCard(t, esc, groupLabels, statusLabels, pins); }).join('')}</div>
     </details>`;
     }).join('');
 
     return `
-  <section class="page">
+  <section class="page toolbox-page">
     <div class="page-head">
-      <div><div class="kicker">巧传成范</div><h1>巧传成范</h1><div class="sub">${toolCount} 个工具按业务组折叠，先看组，再展开工具。工具卡右上角「☆」固定到总览、「⧉」悬浮在当前页面，点「打开 →」在本页内直接展开，不跳独立站；逻辑与思维属于知识，已从本页移出，只在解行相应。</div></div>
-      <div class="actions"><span class="pill teal">${toolCount} 工具</span><span class="pill blue">${groupDefs.length} 业务组</span><span class="pill amber">页内嵌工具</span><button class="pill" data-action="toggle-tool-groups" data-open="1">展开全部</button><button class="pill" data-action="toggle-tool-groups" data-open="0">收起全部</button></div>
+      <div><div class="kicker">巧传成范</div><h1>巧传成范</h1><div class="sub">五组一屏看全，常用 8 个直接开；其余按组展开。工具在本页内展开，不跳独立站。</div></div>
+      <div class="actions"><span class="pill teal">${toolCount} 工具</span><span class="pill blue">${groups5.length} 组</span></div>
     </div>
+    <div class="tool-group-row">${groupTiles}</div>
     ${activeTool ? toolEmbedHtml(activeTool, esc, tools) : ''}
-    <div class="card">
-      <div class="group-tabs">
-        ${groups.map(function (g) { return `<button class="${currentGroup === g ? 'on' : ''}" data-action="filter-tool" data-group="${g}">${g === '全部' ? '全部' : esc(groupLabels[g] || g)}</button>`; }).join('')}
-      </div>
+    <div class="card tool-common-card">
+      <div class="section-title"><h2>常用 8 个</h2><p>${pinnedTools.length ? '先放你固定的，再按顺序补满' : '按工具箱默认顺序取前 8 个'}</p></div>
+      <div class="tool-common">${common.map(function (t) { return toolCard(t, esc, groupLabels, statusLabels, pins); }).join('')}</div>
+    </div>
+    <div class="card tool-rest-card">
+      <div class="section-title"><h2>其余工具</h2><p>按业务组展开；「全部」时五组依次列出</p></div>
       <div class="tool-group-stack">${groupHtml}</div>
-    </div>
-    <div class="card" style="border-color:var(--teal-line)">
-      <div class="top"><span class="pill teal">知识入口</span><span class="pill">六科 + 逻辑目录归解行相应</span></div>
-      <p class="footnote" style="margin:8px 0 0">六科本科视图与逻辑与思维四级目录，统一放在「解行相应」；本页只保留可操作工具。</p>
-      <div class="hero-actions" style="margin-top:10px"><button class="btn small" data-nav="knowledge">去解行相应</button></div>
-    </div>
-    <div class="card">
-      <div class="section-title"><h2>巧传成范分工</h2><p>公式/模型正文归解行相应，巧传成范只读调用</p></div>
-      <div class="mini">
-        <div class="mini-row"><span>入口</span><b>控制台 / 使用说明</b></div>
-        <div class="mini-row"><span>学习</span><b>解题台 / 词句镜 / 反应查询</b></div>
-        <div class="mini-row"><span>计算</span><b>计算器 / 单位 / 公式 / 图像 / 矩阵</b></div>
-        <div class="mini-row"><span>效率</span><b>待办 / 番茄钟 / 密码 / 记账</b></div>
-        <div class="mini-row"><span>知识</span><b>六科 + 逻辑与思维 → 解行相应</b></div>
-      </div>
     </div>
   </section>`;
   }
 
+  WB.toolGroupSeq = toolGroupSeq;
   WB.register(manifest, { mount: mount, unmount: unmount });
 })(window.WB = window.WB || {});

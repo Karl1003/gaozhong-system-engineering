@@ -720,14 +720,14 @@ function navigate(view, opts = {}){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 function setActiveNav(){
-  const navView = (state.view === 'periodic' || state.view === 'subject' || state.view === 'subview' || state.view === 'board' || state.view === 'card' || state.view === 'lab' || state.view === 'missing') ? 'knowledge' : state.view;
+  const navView = (state.view === 'periodic' || state.view === 'subject' || state.view === 'subview' || state.view === 'board' || state.view === 'card' || state.view === 'lab' || state.view === 'map' || state.view === 'missing') ? 'knowledge' : state.view;
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.nav === navView));
   document.querySelectorAll('#nav .rail-group').forEach(g => {
     const on = !!g.querySelector('button.active');
     g.classList.toggle('has-active', on);
     if (on) g.open = true;
   });
-  const titles = {today:['一体 · 总览','总览'],methods:['方法层','方法'],practice:['练习','练习'],periodic:['化学 · 本科工具','元素周期表'],subject:['知识库 · 学科','学科'],subview:['知识库 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['知识库 · 板块','板块'],card:['知识库 · 卡片','卡片'],lab:['知识库 · 实验卡',(labById(state.labPage)||{}).title || '实验卡'],missing:['地址栏 · 找不到','找不到'],knowledge:['解行相应','解行相应'],toolbox:['巧传成范','巧传成范'],build:['法依程式','法依程式'],status:['状态','状态']};
+  const titles = {today:['一体 · 总览','总览'],methods:['方法层','方法'],practice:['练习','练习'],periodic:['化学 · 本科工具','元素周期表'],subject:['知识库 · 学科','学科'],subview:['知识库 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['知识库 · 板块','板块'],card:['知识库 · 卡片','卡片'],lab:['知识库 · 实验卡',(labById(state.labPage)||{}).title || '实验卡'],missing:['地址栏 · 找不到','找不到'],knowledge:['解行相应','解行相应'],toolbox:['巧传成范','巧传成范'],map:['解行相应 · 图','图'],build:['法依程式','法依程式'],status:['状态','状态']};
   const t = titles[state.view] || titles.today;
   document.getElementById('crumbKicker').textContent = t[0];
   document.getElementById('crumbTitle').textContent = t[1];
@@ -737,9 +737,6 @@ function applyTheme(){
   if (window.WBSettings) { window.WBSettings.apply(window.WBSettings.get()); return; }
   try {
     if (localStorage.getItem('wb-settings-v1')) {
-      const night = document.body.dataset.theme === 'dark';
-      const tb = document.getElementById('themeBtn');
-      if (tb) tb.textContent = night ? '☾' : '☀';
       return;
     }
   } catch(e){}
@@ -747,8 +744,6 @@ function applyTheme(){
   try { theme = localStorage.getItem('xy-theme') || 'light'; } catch(e){}
   document.body.dataset.theme = theme;
   try { localStorage.setItem('dsh-theme', theme); } catch(e){}
-  const tb = document.getElementById('themeBtn');
-  if (tb) { tb.textContent = theme === 'dark' ? '☾' : '☀'; tb.title = theme === 'dark' ? '当前夜间，点击切昼' : '当前昼间，点击切夜'; }
 }
 function toggleTheme(){
   /* 顶栏与设置里的「昼/夜」是同一套状态，切换即写成明确昼/夜 */
@@ -756,8 +751,6 @@ function toggleTheme(){
   const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
   document.body.dataset.theme = next;
   try { localStorage.setItem('xy-theme', next); localStorage.setItem('dsh-theme', next); } catch(e){}
-  const tb = document.getElementById('themeBtn');
-  if (tb) tb.textContent = next === 'dark' ? '☾' : '☀';
   if (state.knowledgeSub) render();
 }
 
@@ -1692,7 +1685,7 @@ function renderRight(){
     card: `<div class="card"><h3>${esc((cardById(state.cardPage)||{}).title||'卡片')}</h3><div class="mini"><div class="mini-row"><span>上属学科</span><b>${esc((cardById(state.cardPage)||{}).subject||'—')}</b></div><div class="mini-row"><span>所属板块</span><b>${esc((cardById(state.cardPage)||{}).board||'—')}</b></div><div class="mini-row"><span>所在区</span><b>解行相应</b></div></div></div>`,
     board: `<div class="card"><h3>${esc((boardById(state.boardPage)||{}).title||'板块')}</h3><div class="mini"><div class="mini-row"><span>卡片</span><b>${boardPageCards(state.boardPage).length}</b></div><div class="mini-row"><span>题目</span><b>${boardPageQuestions(state.boardPage).length}</b></div><div class="mini-row"><span>上属学科</span><b>${esc((boardById(state.boardPage)||{}).subject||'—')}</b></div></div></div>`,
     missing: `<div class="card"><h3>找不到</h3><div class="mini"><div class="mini-row"><span>原因</span><b>${esc(state.missingWhy||'地址认不出')}</b></div><div class="mini-row"><span>地址</span><b>${esc(state.missingHash||'—')}</b></div></div></div>`,
-    toolbox: `<div class="card"><h3>巧传成范</h3><div class="mini"><div class="mini-row"><span>工具</span><b>${COUNT.tools} · 可悬浮</b></div><div class="mini-row"><span>组</span><b>6 业务组（含入口）</b></div><div class="mini-row"><span>知识</span><b>${COUNT.views} 本科视图归解行相应</b></div><div class="mini-row"><span>原则</span><b>只读调用</b></div></div></div>`,
+    toolbox: `<div class="card"><h3>巧传成范</h3><div class="mini"><div class="mini-row"><span>工具</span><b>${COUNT.tools} · 可悬浮</b></div><div class="mini-row"><span>组</span><b>${(WB.toolGroupSeq ? WB.toolGroupSeq(DATA.tools && DATA.tools.groups).length : 0)} 业务组（含入口）</b></div><div class="mini-row"><span>知识</span><b>${COUNT.views} 本科视图归解行相应</b></div><div class="mini-row"><span>原则</span><b>只读调用</b></div></div></div>`,
     build: `<div class="card"><h3>法依程式</h3><div class="mini"><div class="mini-row"><span>面板</span><b>${COUNT.buildPanes}</b></div><div class="mini-row"><span>tab</span><b>3</b></div><div class="mini-row"><span>表</span><b>${COUNT.buildTables}</b></div></div></div>`,
     status: `<div class="card"><h3>健康</h3><div class="mini"><div class="mini-row"><span>断链</span><b><span class="status-dot"></span> 0</b></div><div class="mini-row"><span>计数</span><b>64</b></div><div class="mini-row"><span>内容债</span><b style="color:var(--amber)">剩余 ${DATA.contentDebt?.totals?.noProv ?? 122} 条</b></div></div></div>`,
     periodic: `<div class="card"><h3>元素周期</h3><div class="mini"><div class="mini-row"><span>元素</span><b>118</b></div><div class="mini-row"><span>高中重点</span><b>${PERIODIC.elements.filter(e=>e.focus).length}</b></div><div class="mini-row"><span>快速打开</span><b>H · C · O · Fe · Cu</b></div></div></div>`
@@ -1845,7 +1838,7 @@ function moduleCtx(){
 }
 function render(){
   setActiveNav();
-  const views = {methods:viewMethods, practice:viewPractice, subject:viewSubject, subview:viewSubView, board:viewBoard, lab:viewLab, toolbox:viewToolbox, build:viewBuild, status:viewStatus, missing:viewMissing};
+  const views = {methods:viewMethods, practice:viewPractice, subject:viewSubject, subview:viewSubView, board:viewBoard, lab:viewLab, toolbox:viewToolbox, build:viewBuild, status:viewStatus, map:viewMap, missing:viewMissing};
   document.querySelector('.app').classList.toggle('overview-mode', state.view === 'today');
   const host = document.getElementById('view');
   const mod = (window.WB && WB.registry && WB.registry.has(state.view)) ? WB.registry.get(state.view) : null;
@@ -2338,6 +2331,12 @@ function applyRoute(desc){
   if (d.kind === 'subview') {
     if (!SUBVIEW_DEFS[d.subview]) return markMissing('没有这个本科视图：' + d.subview);
     state.subView = d.subview; state.view = 'subview'; return render();
+  }
+  if (d.kind === 'map') {
+    const code = d.code || '';
+    if (code && !(window.WB_MAP || { subjects: [] }).subjects.some(s => s.code === code)) return markMissing('没有这个学科的图：' + code);
+    window.__mapState = { code, ci: d.ci, si: d.si };
+    state.view = 'map'; return render();
   }
   if (d.kind === 'subject' || d.kind === 'subject-section') {
     if (!SUBJECT_CODE[d.subject]) return markMissing('没有这个学科：' + d.subject);

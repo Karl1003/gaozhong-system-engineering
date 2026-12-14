@@ -191,6 +191,8 @@ body.is-dragging-block,body.is-dragging-block *{-webkit-user-select:none;user-se
 .ct-mol{display:inline-flex;align-items:baseline;gap:4px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--acc) 8%,var(--panel));border:1px solid var(--line2)}
 .ct-mol small{color:var(--tx3);font-size:11px}
 .ct-eq{font-size:12px;padding:2px 8px;border-radius:8px;background:color-mix(in srgb,var(--acc) 5%,var(--panel));border:1px dashed var(--line2)}
+.equation-row em{display:block;font-style:normal;color:var(--acc);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.equation-row small{display:block;color:var(--tx3);font-size:11px;line-height:1.6;margin-top:2px}
 /* ---------- 16. 答题模板库：分组 + 折叠卡（2026-12-13） ---------- */
 .ans-group{margin:10px 0 14px}
 .ans-group>h3{display:flex;align-items:baseline;gap:8px;font-size:14px;margin:0 0 8px}

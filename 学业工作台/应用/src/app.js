@@ -428,8 +428,8 @@ function periodicCat(e){
 }
 function periodicSearchText(e){
   return [e.z, e.symbol, e.name, e.config, e.shellText, (e.valence||[]).join(' '),
-    (e.compounds||[]).map(c => c.formula + c.name).join(' '),
-    (e.equations||[]).join(' '), e.summary, (periodicCat(e).label || '')].join(' ').toLowerCase();
+    (e.species||[]).map(c => c.formula + c.name + c.category).join(' '),
+    (e.equations||[]).map(q => q.eq + (q.ionic || '')).join(' '), e.summary, (periodicCat(e).label || '')].join(' ').toLowerCase();
 }
 function periodicCell(e){
   const c = periodicCat(e);
@@ -468,11 +468,11 @@ function openElement(z){
   const valences = (e.valence || []).length
     ? e.valence.map(v => `<span>${esc(v)}</span>`).join('')
     : '<span>无常见化合价</span>';
-  const compounds = (e.compounds || []).length
-    ? `<div class="element-compounds">${e.compounds.map(x => `<div class="element-compound"><b>${esc(x.formula)}</b><small>${esc(x.name)}</small></div>`).join('')}</div>`
-    : '<p class="footnote">高中阶段不要求掌握该元素的常见化合物；这里不生成未核对的卡片。</p>';
+  const species = (e.species || []).length
+    ? `<div class="element-compounds">${e.species.map(x => `<div class="element-compound"><b>${esc(x.formula)}</b><small>${esc(x.name)} · ${esc(x.category)}</small></div>`).join('')}</div>`
+    : '<p class="footnote">高中阶段不要求掌握该元素的常见物质；这里不生成未核对的卡片。</p>';
   const equations = (e.equations || []).length
-    ? `<div class="element-equations">${e.equations.map((eq, i) => `<div class="equation-row"><i>${i + 1}</i><code>${esc(eq)}</code></div>`).join('')}</div>`
+    ? `<div class="element-equations">${e.equations.map((q, i) => `<div class="equation-row"><i>${i + 1}</i><div><code>${esc(q.eq)}</code>${q.ionic ? `<em>${esc(q.ionic)}</em>` : `<small>${esc(q.ionicWhy)}</small>`}${q.pit ? `<small>${esc(q.pit)}</small>` : ''}</div></div>`).join('')}</div>`
     : '<p class="footnote">该元素在高中阶段不要求反应方程；这里不生成未核对的方程式。</p>';
   const relations = (e.relations || []).length
     ? `<div class="element-chip-row">${e.relations.map(x => `<span>${esc(x)}</span>`).join('')}</div>`
@@ -511,9 +511,9 @@ function openElement(z){
       <div class="element-callout">${esc(e.highSchool)}</div>
       <h3>常见化合价</h3>
       <div class="element-chip-row">${valences}</div>
-      <h3>常见化合物</h3>
-      ${compounds}
-      <h3>常见反应</h3>
+      <h3>常见物质与分类</h3>
+      ${species}
+      <h3>常见反应与离子方程式</h3>
       ${equations}
       <h3>关联元素 / 化合物</h3>
       ${relations}
@@ -2146,7 +2146,7 @@ function buildSearch(){
   DATA.methods.methods.forEach(m => items.push({type:'方法', title:m.title, meta:`${KIND_LABEL[m.action]||m.action} · ${m.id}`, view:'methods', id:m.id}));
   DATA.tables.tables.forEach(t => items.push({type:'表', title:t.title, meta:`${t.boardId} · ${t.priority}${t.decisionKey?' · 决策':''}`, view:'build', id:t.id, dom:t.domSectionId}));
   QUIZ.forEach(q => items.push({type:'题目', title:String(q.q||'').slice(0, 70), meta:`${q.type} · ${quizSubject(q)} · ${quizBoardName(q)} · ${q.no}`, view:'practice', quizId:q.no, note:(q.q||'') + ' ' + (q.ref||'')}));
-  PERIODIC.elements.forEach(e => items.push({type:'元素', title:`${e.name} ${e.symbol}`, meta:`${e.z} 号 · ${periodicCat(e).label} · 第 ${e.period} 周期`, view:'periodic', z:e.z, alias:`${e.symbol} ${e.name} ${e.config || ''}`, note:(e.valence||[]).join(' ') + ' ' + (e.compounds||[]).map(c=>c.formula+c.name).join(' ')}));
+  PERIODIC.elements.forEach(e => items.push({type:'元素', title:`${e.name} ${e.symbol}`, meta:`${e.z} 号 · ${periodicCat(e).label} · 第 ${e.period} 周期`, view:'periodic', z:e.z, alias:`${e.symbol} ${e.name} ${e.config || ''}`, note:(e.valence||[]).join(' ') + ' ' + (e.species||[]).map(c=>c.formula+c.name+c.category).join(' ')}));
   return items;
 }
 const SEARCH = buildSearch();

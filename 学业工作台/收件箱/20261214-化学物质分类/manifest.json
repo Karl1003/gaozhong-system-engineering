@@ -1,0 +1,17 @@
+{
+  "title": "化学第二层：物质分类与离子方程式",
+  "created": "2026-12-14",
+  "target": "knowledge",
+  "source": "主线（内容出料 + 机器校验 + 并库）",
+  "summary": "36 个重点元素的 166 条常见物质按单质/氧化物/酸/碱/盐/其他分类，137 条方程式（离子反应 98、分子反应 39）逐条配平；已并入 content/knowledge/periodic-table.json 并接入周期表知识树与元素详情。",
+  "files": [
+    "物质分类与离子方程式.json",
+    "物质分类与离子方程式.md",
+    "build-chem-layer2.py",
+    "验收报告.md",
+    "manifest.json"
+  ],
+  "verified": "build-chem-layer2.py：元素 36/36、物质 166、方程式 137（离子 98/分子 39）、FAIL 0 / WARN 0；原子与电荷守恒逐条校验；分类标签与结构自洽。数据闸门 5 项 OK；契约 62/0；路径 0 FAIL；动作 0 FAIL；模块 PASS；导出 UI PASS；网页版 331 文件 / 15.38 MB / 3.19.4-M5D23。",
+  "constraint": "已并入 content 与界面；本目录留作验收凭据，运行时不读。",
+  "status": "已验收并库"
+}

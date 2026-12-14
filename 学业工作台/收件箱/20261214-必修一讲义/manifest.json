@@ -1,0 +1,66 @@
+{
+ "title": "必修一讲义（六科）",
+ "created": "2026-12-14",
+ "target": "knowledge",
+ "source": "内容线：数学/化学/物理/生物/语文各一名子智能体，英语与校验由主线完成",
+ "summary": "六科必修一讲义（为什么学 + 怎么一步步做）：语文8节、数学10节、英语6节、物理8节、化学8节、生物8节，共 48 节、104 道自测；每节含 why/judge/steps/demo/pit/quiz/src，格式与子台数据 teach-*.v1.json 一致。候选包，未合并进 子台数据 与 应用/，未提交 git。",
+ "subjects": [
+  {
+   "subject": "语文",
+   "book": "必修上册（统编版）",
+   "file": "语文/讲义-语文.json",
+   "sections": 8,
+   "quizzes": 16
+  },
+  {
+   "subject": "数学",
+   "book": "必修第一册（人教A版）",
+   "file": "数学/讲义-数学.json",
+   "sections": 10,
+   "quizzes": 20
+  },
+  {
+   "subject": "英语",
+   "book": "必修第一册（人教版2019）",
+   "file": "英语/讲义-英语.json",
+   "sections": 6,
+   "quizzes": 12
+  },
+  {
+   "subject": "物理",
+   "book": "必修第一册（人教版2019）",
+   "file": "物理/讲义-物理.json",
+   "sections": 8,
+   "quizzes": 16
+  },
+  {
+   "subject": "化学",
+   "book": "必修第一册（人教版2019）",
+   "file": "化学/讲义-化学.json",
+   "sections": 8,
+   "quizzes": 16
+  },
+  {
+   "subject": "生物",
+   "book": "必修1 分子与细胞（人教版2019）",
+   "file": "生物/讲义-生物.json",
+   "sections": 8,
+   "quizzes": 24
+  }
+ ],
+ "files": [
+  "manifest.json",
+  "规范.md",
+  "校验.py",
+  "build-manifest.py",
+  "语文/讲义-语文.json",
+  "数学/讲义-数学.json",
+  "英语/讲义-英语.json",
+  "物理/讲义-物理.json",
+  "化学/讲义-化学.json",
+  "生物/讲义-生物.json"
+ ],
+ "verified": "python 校验.py → 字段齐全、节数达标、id 唯一、选择题答案落在选项内、无 Markdown 标记与占位词；答案正确性由各科作者自查并报验算依据，主线抽查。",
+ "constraint": "只写 收件箱/20261214-必修一讲义/，未改 应用/ 与 content/，未提交 git。",
+ "status": "待主线验收"
+}

@@ -807,17 +807,13 @@ function subjectBoards(code){
 function subjectQuestionCount(name){
   return (DATA.quiz.questions || []).filter(q => quizSubject(q) === name).length;
 }
-function subjectCard(name){
-  const code = SUBJECT_CODE_BY_NAME[name] || '';
+function subjectStats(name){
   const boards = (DATA.boards.boards || []).filter(b => b.subject === name);
-  const cards = boards.reduce((n, b) => n + (b.count || 0), 0);
-  const questions = subjectQuestionCount(name);
-  return `<button class="card hover board-card subject-card" data-action="open-subject" data-subject="${code}" style="text-align:left;width:100%;font:inherit;color:inherit">
-    <div class="top"><span class="pill blue">${code}</span></div>
-    <h3>${esc(name)}</h3>
-    <div class="count"><b>${boards.length}</b> 板块 · <b>${cards}</b> 卡 · <b>${questions}</b> 题</div>
-    <div class="meta"><span>进入学科 →</span></div>
-  </button>`;
+  return {
+    boards: boards.length,
+    cards: boards.reduce((n, b) => n + (b.count || 0), 0),
+    questions: subjectQuestionCount(name)
+  };
 }
 function chemistryPeriodicCard(){
   return `<button class="subject-subtable-card" data-nav="periodic"><i>118 元素</i><b>元素周期表</b><span>36 个高中重点 · 原子结构 / 化合价 / 反应</span></button>`;
@@ -1773,7 +1769,8 @@ function moduleCtx(){
           boards: DATA.boards.boards.length,
           cards: knowledgeCounts.visibleCards || 0,
           quiz: QUIZ.length
-        }
+        },
+        logicCounts: DATA.logicMethods.counts
       },
       card: {
         card: card,
@@ -1830,7 +1827,7 @@ function moduleCtx(){
       reviewDue: reviewDue,
       methodById: methodById
     },
-    helpers: { esc: esc, todayText: todayText, pinGridHtml: pinGridHtml, subjectCard: subjectCard, boardCard: boardCard, logicFourLevelHtml: logicFourLevelHtml, cardBodyHtml: cardBodyHtml, periodicCell: periodicCell, subjectCode: function (n) { return SUBJECT_CODE_BY_NAME[n] || ''; } },
+    helpers: { esc: esc, todayText: todayText, pinGridHtml: pinGridHtml, subjectStats: subjectStats, boardCard: boardCard, logicFourLevelHtml: logicFourLevelHtml, cardBodyHtml: cardBodyHtml, periodicCell: periodicCell, subjectCode: function (n) { return SUBJECT_CODE_BY_NAME[n] || ''; } },
     dom: { drag: function(on){ document.body.classList.toggle('is-dragging-block', !!on); } },
     storage: {
       keys: { tasks: TASK_KEY, review: REVIEW_KEY, pins: PIN_KEY },
@@ -1883,6 +1880,17 @@ function render(){
   document.getElementById('railStatus').textContent = `${APP_DISPLAY_VERSION} · 本机离线`;
   const railTaskCount = document.getElementById('railTaskCount');
   if (railTaskCount) railTaskCount.textContent = `${state.tasks.filter(t => !t.done).length} 待办`;
+  const railCounts = {
+    railCountSubjects: `${SUBJECT_ORDER.length} 科`,
+    railCountTools: `${COUNT.tools} 工具`,
+    railCountPanels: `${COUNT.buildPanes} 面板`,
+    railCountQuiz: `${COUNT.quiz}`,
+    railCountMethods: `${COUNT.methods}`
+  };
+  Object.keys(railCounts).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = railCounts[id];
+  });
   hydrateRail();
 }
 

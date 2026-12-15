@@ -330,17 +330,27 @@ html[data-base="paper"] .page-head .sub { color: var(--tx2); }
 
 /* ---------- 23. 解行相应：学科/章/节三级导航 + 节点卡（一屏） ---------- */
 .kn-tri {
-  display: grid; grid-template-columns: 150px 260px minmax(0, 1fr); gap: 12px;
+  display: grid; grid-template-columns: 190px 260px minmax(0, 1fr); gap: 12px;
   align-items: start; min-height: 420px;
 }
-.kn-subjects { display: grid; gap: 6px; align-content: start; }
-.kn-subjects button {
-  display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  padding: 9px 11px; border: 1px solid var(--line); border-radius: 4px;
-  background: transparent; color: var(--tx2); font: inherit; cursor: pointer; text-align: left;
+.kn-subjects { display: grid; gap: 5px; align-content: start; }
+.kn-subj {
+  display: grid; grid-template-columns: minmax(0, 1fr) 26px; align-items: stretch;
+  border: 1px solid var(--line); border-radius: 4px; background: transparent;
 }
-.kn-subjects button i { font-family: var(--f-mono); font-size: 11px; opacity: .6; font-style: normal; }
-.kn-subjects button.on { color: var(--tx); border-color: var(--acc); background: color-mix(in srgb, var(--acc) 10%, transparent); font-weight: 600; }
+.kn-subj-main {
+  display: grid; gap: 2px; padding: 7px 10px; border: 0; background: transparent;
+  color: var(--tx2); font: inherit; cursor: pointer; text-align: left;
+}
+.kn-subj-main b { font-size: 13px; font-weight: 500; }
+.kn-subj-main em { font-family: var(--f-mono); font-size: 10px; opacity: .62; font-style: normal; line-height: 1.35; }
+.kn-subj-go {
+  border: 0; border-left: 1px solid var(--line); background: transparent;
+  color: var(--tx3); font: inherit; cursor: pointer;
+}
+.kn-subj-go:hover { color: var(--acc); background: color-mix(in srgb, var(--acc) 10%, transparent); }
+.kn-subj.on { color: var(--tx); border-color: var(--acc); background: color-mix(in srgb, var(--acc) 10%, transparent); }
+.kn-subj.on .kn-subj-main { color: var(--tx); font-weight: 600; }
 .kn-chapters { max-height: 620px; overflow: auto; padding-right: 4px; border-left: 1px solid var(--line); padding-left: 10px; }
 .kn-ch { margin-bottom: 10px; }
 .kn-ch-head { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; color: var(--tx); margin: 6px 0 4px; cursor: pointer; list-style: none; padding: 4px 2px; border-radius: 3px; }
@@ -380,6 +390,16 @@ html[data-base="paper"] .page-head .sub { color: var(--tx2); }
 .kn-briefs .kn-brief { display: grid; gap: 2px; padding: 8px 10px; border: 1px dashed color-mix(in srgb, var(--acc) 40%, var(--line)); border-radius: 4px; text-decoration: none; color: var(--tx); }
 .kn-briefs .kn-brief b { font-size: 13px; }
 .kn-briefs .kn-brief span { font-size: 12.5px; color: var(--tx2); }
+.logic-merge { display: grid; gap: 8px; margin-top: 14px; }
+.logic-entry {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  padding: 10px 14px; border: 1px solid var(--line); border-left: 3px solid var(--violet, var(--acc));
+  border-radius: 4px; background: color-mix(in srgb, var(--panel) 86%, transparent);
+}
+.logic-entry-text { display: grid; gap: 2px; }
+.logic-entry-text b { font-size: 14px; }
+.logic-entry-text small { font-family: var(--f-mono); font-size: 11px; color: var(--tx3); }
+.logic-merge .logic-card { margin-top: 0; }
 @media (max-width: 1100px) {
   .kn-tri { grid-template-columns: 1fr; }
   .kn-chapters { max-height: 260px; border-left: 0; padding-left: 0; }

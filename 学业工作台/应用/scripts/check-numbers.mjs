@@ -81,10 +81,18 @@ for (const dir of SCAN_DIRS) {
   }
 }
 
+const railIds = ['railCountSubjects', 'railCountTools', 'railCountPanels', 'railCountQuiz', 'railCountMethods'];
+const indexHtml = fs.readFileSync(path.join(APP, 'index.html'), 'utf8');
+for (const id of railIds) {
+  const hit = new RegExp(`id="${id}"[^>]*>([^<]*)<`).exec(indexHtml);
+  if (!hit) hits.push({ file: 'index.html', line: 0, text: id, label: '侧栏计数', snippet: '缺少 rail 计数节点' });
+  else if (/\d/.test(hit[1])) hits.push({ file: 'index.html', line: 0, text: hit[1], label: '运行时 COUNT 回写', snippet: `#${id} 仍写死数字` });
+}
+
 console.log(`数字源：${Object.entries(source).filter(([, v]) => typeof v === 'number').map(([k, v]) => k + '=' + v).join(' ')}`);
 if (hits.length) {
   console.log(`check-numbers：FAIL ${hits.length}`);
   for (const h of hits) console.log(` - ${h.file}:${h.line} 「${h.text}」应为 ${h.label} 派生 :: ${h.snippet}`);
   process.exit(1);
 }
-console.log(`check-numbers：PASS（扫描 ${SCAN_DIRS.join('+')}，跳过 ${SKIP_FILES.size} 个生成物）`);
+console.log(`check-numbers：PASS（扫描 ${SCAN_DIRS.join('+')} + index 侧栏 5 数，跳过 ${SKIP_FILES.size} 个生成物）`);

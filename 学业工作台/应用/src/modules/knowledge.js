@@ -75,7 +75,17 @@
     const s = knState();
     if (!s) return '<div class="card"><p>逻辑地图数据还没生成：跑 <code>node scripts/build-map.mjs</code>。</p></div>';
     const { subs, subj, ci, chap, si, sec } = s;
-    const subjBtns = subs.map(x => `<button class="${x.code === subj.code ? 'on' : ''}" data-action="open-kn-sec" data-code="${e(x.code)}" data-ci="0" data-si="0">${e(x.name)}<i>${x.chapters.length}</i></button>`).join('');
+    const order = (ctx.data.knowledge.subjectOrder || []);
+    const orderedSubs = [...subs].sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
+    const subjBtns = orderedSubs.map(x => {
+      const st = ctx.helpers.subjectStats(x.name);
+      return `<div class="kn-subj ${x.code === subj.code ? 'on' : ''}">
+        <button class="kn-subj-main" data-action="open-kn-sec" data-code="${e(x.code)}" data-ci="0" data-si="0">
+          <b>${e(x.name)}</b><em>${st.boards} 板块 · ${st.cards} 卡 · ${st.questions} 题</em>
+        </button>
+        <button class="kn-subj-go" data-action="open-subject" data-subject="${e(x.code)}" title="进入${e(x.name)}学科页">→</button>
+      </div>`;
+    }).join('');
     const chapHtml = subj.chapters.map((c, k) => `<details class="kn-ch ${k === ci ? 'on' : ''}"${k === ci ? ' open' : ''}>
       <summary class="kn-ch-head">${e(c.title)}<em>${c.sections.length}</em></summary>
       <div class="kn-secs">${c.sections.map((x, j) => `<button class="kn-sec ${k === ci && j === si ? 'on' : ''}" data-action="open-kn-sec" data-code="${e(subj.code)}" data-ci="${k}" data-si="${j}">${e(x.title.replace(/^第[一二三四五六七八九十百\d]+[节]\s*/, ''))}</button>`).join('')}</div>
@@ -151,6 +161,7 @@
     const boardCount = (d.boards || []).length;
     const visibleCards = counts.cards ?? 0;
     const quizCount = counts.quiz ?? 0;
+    const lm = d.logicCounts || {};
 
     return `
   <section class="page">
@@ -160,15 +171,17 @@
     </div>
     <div class="section-title"><h2>学科 · 章 · 节</h2><p>三级导航一屏看全；点一节，右边直接出这一节的图、三行话、判据与外部讲解</p></div>
     ${knPane(ctx)}
-    <div class="grid g4">${subjectOrder.slice(1).map(s => ctx.helpers.subjectCard(s)).join('')}
-      <button class="card hover board-card subject-card" data-action="open-subject" data-subject="LJ" style="text-align:left;width:100%;font:inherit;color:inherit">
-        <div class="top"><span class="pill violet">LJ</span></div>
-        <h3>逻辑与思维</h3>
-        <div class="count"><b>8</b> 套方法 · 想全 / 拆清 / 验收</div>
-        <div class="meta"><span>进入学科 →</span></div>
-      </button>
+    <div class="logic-merge">
+      <div class="logic-entry">
+        <div class="logic-entry-text">
+          <span class="kicker">逻辑与思维</span>
+          <b>不是第七门考试科目，是每科都要用的工具</b>
+          <small>${lm.panels || 0} 板块 · ${lm.families || 0} 方法族 · ${lm.methodCards || 0} 张方法卡</small>
+        </div>
+        <button class="btn ghost small" data-action="open-subject" data-subject="LJ">进入学科 →</button>
+      </div>
+      ${ctx.helpers.logicFourLevelHtml('full')}
     </div>
-    ${ctx.helpers.logicFourLevelHtml('full')}
     ${ownershipHtml(d, ctx)}
     <details class="kb-all-boards">
       <summary>全部知识板块（${boardCount} 个 · 跨科索引，默认收起）</summary>

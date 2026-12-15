@@ -20,11 +20,11 @@
 <link rel="stylesheet" href="styles/module-board.css?v=79c555da">
 <link rel="stylesheet" href="styles/module-build.css?v=84555ddf">
 <link rel="stylesheet" href="styles/bases.css?v=52b708fc">
-<link rel="stylesheet" href="styles/increments.css?v=dbb53779">
+<link rel="stylesheet" href="styles/increments.css?v=c854042e">
 <link rel="stylesheet" href="styles/depth.css?v=39ebbce6">
 <link rel="stylesheet" href="styles/settings.css?v=383a4e7c">
 <link rel="stylesheet" href="styles/soviet.css?v=3a0f6af7">
-<script>window.APP_VERSION="3.21.10-M5D45";window.APP_DISPLAY_VERSION="v3.21.10";</script></head>
+<script>window.APP_VERSION="3.21.11-M5D46";window.APP_DISPLAY_VERSION="v3.21.11";</script></head>
 <body data-theme="light" data-wb-base="ainative">
 <script>
 /* 首帧前定主题与基底，避免先亮后暗/先冷后纸的闪跳 */
@@ -58,7 +58,7 @@
         <div class="rail-group-body">
           <div class="rail-node" data-node="knowledge">
             <div class="rail-row">
-              <button data-nav="knowledge" class="rail-main"><span class="ico">▤</span><span>解行相应</span><span class="count">7 科</span></button>
+              <button data-nav="knowledge" class="rail-main"><span class="ico">▤</span><span>解行相应</span><span class="count" id="railCountSubjects">—</span></button>
               <button class="rail-caret" type="button" data-action="rail-toggle" data-node="knowledge" aria-label="展开或收起解行相应下的七科">▸</button>
             </div>
             <div class="rail-sub rail-sub-subjects" data-sub="knowledge">
@@ -73,14 +73,14 @@
           </div>
           <div class="rail-node" data-node="toolbox">
             <div class="rail-row">
-              <button data-nav="toolbox" class="rail-main"><span class="ico">⚒</span><span>巧传成范</span><span class="count">17 工具</span></button>
+              <button data-nav="toolbox" class="rail-main"><span class="ico">⚒</span><span>巧传成范</span><span class="count" id="railCountTools">—</span></button>
               <button class="rail-caret" type="button" data-action="rail-toggle" data-node="toolbox" aria-label="展开或收起巧传成范下的工具">▸</button>
             </div>
             <div class="rail-sub rail-sub-tools" data-sub="toolbox"></div>
           </div>
           <div class="rail-node" data-node="build">
             <div class="rail-row">
-              <button data-nav="build" class="rail-main"><span class="ico">▥</span><span>法依程式</span><span class="count">9 面板</span></button>
+              <button data-nav="build" class="rail-main"><span class="ico">▥</span><span>法依程式</span><span class="count" id="railCountPanels">—</span></button>
               <button class="rail-caret" type="button" data-action="rail-toggle" data-node="build" aria-label="展开或收起法依程式下的面板">▸</button>
             </div>
             <div class="rail-sub rail-sub-build" data-sub="build"></div>
@@ -90,8 +90,8 @@
       <details class="rail-group" open>
         <summary class="rail-group-head"><span class="rail-group-kicker">系统</span><b>练习 · 方法 · 状态</b></summary>
         <div class="rail-group-body">
-          <button data-nav="practice"><span class="ico">✎</span><span>练习</span><span class="count">970</span></button>
-          <button data-nav="methods"><span class="ico">⋯</span><span>方法</span><span class="count">18</span></button>
+          <button data-nav="practice"><span class="ico">✎</span><span>练习</span><span class="count" id="railCountQuiz">—</span></button>
+          <button data-nav="methods"><span class="ico">⋯</span><span>方法</span><span class="count" id="railCountMethods">—</span></button>
           <button data-nav="status"><span class="ico">◌</span><span>状态</span></button>
           <button data-action="open-settings"><span class="ico">⚙</span><span>设置</span></button>
         </div>
@@ -150,7 +150,7 @@
 <script src="src/modules/board.js?v=f2fdac2a"></script>
 <script src="src/modules/toolbox.js?v=87142363"></script>
 <script src="src/modules/build.js?v=bc5d0be5"></script>
-<script src="src/modules/knowledge.js?v=cb3cd54a"></script>
+<script src="src/modules/knowledge.js?v=02befb10"></script>
 <script src="src/modules/card.js?v=cc1e0e4a"></script>
 <script src="src/modules/periodic.js?v=3466f2bc"></script>
 <script src="src/modules/cursor-fx.js?v=7e05b08f"></script>
@@ -159,7 +159,7 @@
 <script src="src/subview-filter.js?v=20412c66"></script>
 <script src="src/subview.js?v=eb09b99a"></script>
 <script src="src/map.js?v=607de02e"></script>
-<script src="src/app.js?v=0d38a4e0"></script>
+<script src="src/app.js?v=ee96a30d"></script>
 <script src="src/actions.js?v=a5703dec"></script>
 <script src="src/chrome.js?v=44d96116"></script>
 <script src="src/reading.js?v=f67fa1fb"></script>

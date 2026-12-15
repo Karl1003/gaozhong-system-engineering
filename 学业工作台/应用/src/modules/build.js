@@ -95,6 +95,68 @@
     </details>`;
   }
 
+  /* ---------- 工程面貌 ---------- */
+
+  function faceBlock(esc, f) {
+    if (!f) return '';
+    const purpose = f.purpose || {};
+    const c = f.contradiction || {};
+    const plan = f.plan || {};
+    const m = f.method || {};
+    const cx = f.context || {};
+    const dims = toArray(m.dimensions).map((d) => `<div class="face-dim">
+      <div class="face-dim-head"><b>${esc(d.id || '')} ${esc(d.name || '')}</b><span>${esc(d.metric || '')}</span></div>
+      <p>${esc(d.how || '')}</p>
+      ${d.example ? `<p class="face-eg">例：${esc(d.example)}</p>` : ''}
+    </div>`).join('');
+    const psy = toArray(m.psychology).map((p) => `<li><b>${esc(p.name || '')}</b>${esc(p.mechanism || '')}<span class="face-use">${esc(p.use || '')}</span></li>`).join('');
+    const life = toArray(m.life).map((x) => `<li>${esc(x)}</li>`).join('');
+    const queue = toArray(plan.queue).map((q) => `<span class="pill blue">${esc(q.id || '')} ${esc(q.title || '')}</span>`).join('');
+    const nots = toArray(purpose.not).map((x) => `<li>${esc(x)}</li>`).join('');
+    const signals = toArray(c.signals).map((x) => `<li>${esc(x)}</li>`).join('');
+    const where = toArray(cx.where).map((x) => `<li>${esc(x)}</li>`).join('');
+    const forbid = toArray(cx.forbid).map((x) => `<li>${esc(x)}</li>`).join('');
+    return `
+    <div class="section-title"><h2>工程面貌</h2><p>目的、矛盾、方法、规划与交接口径；会变的数字看下面「工程推进」，这里只写不变的规则</p></div>
+    <div class="grid g2">
+      <div class="card face-card">
+        <div class="kicker">根本目的</div><h3>为谁、为什么</h3>
+        <p>${esc(purpose.root || '')}</p>
+        <p class="face-core">核心：${esc(purpose.core || '')}</p>
+        ${nots ? `<details class="face-more"><summary>不是什么</summary><ul class="face-list">${nots}</ul></details>` : ''}
+      </div>
+      <div class="card face-card">
+        <div class="kicker">根本矛盾</div><h3>主要方面与次要方面</h3>
+        <p>${esc(c.principal || '')}</p>
+        <div class="face-sides">
+          <div><b>主要方面</b><span>${esc(c.primary || '')}</span></div>
+          <div><b>次要方面</b><span>${esc(c.secondary || '')}</span></div>
+        </div>
+        ${signals ? `<details class="face-more"><summary>判定信号</summary><ul class="face-list">${signals}</ul></details>` : ''}
+      </div>
+    </div>
+    <div class="card face-card">
+      <div class="kicker">现在与规划</div><h3>${esc(plan.horizon || '')}</h3>
+      <p>${esc(plan.now || '')}</p>
+      <div class="face-queue">${queue}</div>
+    </div>
+    <details class="card face-card">
+      <summary><b>学习方法 · 六维</b><span>老师口径＋可查指标，不靠「今天很努力」的感受判断</span><span class="fold-hint" aria-hidden="true"></span></summary>
+      <p class="face-quote">${esc(m.teacher || '')}</p>
+      <div class="face-dims">${dims}</div>
+      ${psy ? `<h3 class="face-sub">背后的心理机制</h3><ul class="face-list face-psy">${psy}</ul>` : ''}
+      ${life ? `<h3 class="face-sub">把学习放进生活</h3><ul class="face-list">${life}</ul>` : ''}
+    </details>
+    <details class="card face-card face-ctx">
+      <summary><b>给下一个模型：一页工程口径</b><span>换会话先读这里，比翻全部规划快</span><span class="fold-hint" aria-hidden="true"></span></summary>
+      <p>${esc(cx.what || '')}</p>
+      ${where ? `<h3 class="face-sub">在哪</h3><ul class="face-list">${where}</ul>` : ''}
+      ${cx.laws ? `<p><b>法：</b>${esc(cx.laws)}</p>` : ''}
+      ${cx.gates ? `<p><b>闸门：</b>${esc(cx.gates)}</p>` : ''}
+      ${forbid ? `<h3 class="face-sub">禁止</h3><ul class="face-list">${forbid}</ul>` : ''}
+    </details>`;
+  }
+
   /* ---------- 渲染 ---------- */
 
   function render(ctx) {
@@ -142,9 +204,10 @@
     return `
   <section class="page">
     <div class="page-head">
-      <div><div class="kicker">法依程式</div><h1>法依程式</h1><div class="sub">AI 生产力与系统工程元层：平台/工具/模型接入、决策表、框架优化与用户洞察；不是学科知识正文。${boardCount} 板块 / ${sectionCount} 节 / ${tableCount} 表。</div></div>
+      <div><div class="kicker">法依程式</div><h1>法依程式</h1><div class="sub">工程的整张脸：根本目的、根本矛盾、学习方法、现在与规划，以及给下一个模型的一页口径；再往下是建设表与决策表。${boardCount} 板块 / ${sectionCount} 节 / ${tableCount} 表。</div></div>
       <div class="actions"><span class="pill violet">${boardCount} 板块</span><span class="pill blue">${sectionCount} 节</span><span class="pill amber">${tableCount} 表</span><span class="pill teal">${decisionCount} 决策表</span></div>
     </div>
+    ${faceBlock(esc, build.face)}
     ${engineeringPanel(esc, build.engineering)}
     <div class="grid g4">
       ${cards}

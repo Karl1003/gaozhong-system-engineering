@@ -67,6 +67,9 @@ runAndCompare('card-book', 'scripts/build-card-book.mjs', [
 runAndCompare('subview', 'scripts/build-subview.mjs', [
   ['data/subview', (n) => n.endsWith('.js')]
 ]);
+runAndCompare('face', 'scripts/build-face.mjs', [
+  ['data', (n) => n === 'face.js']
+]);
 
 {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wb-gen-'));

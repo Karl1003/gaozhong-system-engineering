@@ -1809,7 +1809,7 @@ function moduleCtx(){
         sections: DATA.sections.sections,
         tables: DATA.tables.tables,
         pins: state.pins,
-        engineering: window.WB_ENGINEERING || null
+        engineering: window.WB_ENGINEERING || null, face: window.WB_FACE || null
       },
       practice: {
         state: state.quiz,

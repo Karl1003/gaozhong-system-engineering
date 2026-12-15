@@ -133,3 +133,33 @@
 /* src: app-inline.css L1862-1862 | 置信度:中 */
 [data-wb-module="build"] .chain-node:hover{box-shadow:0 0 0 1px var(--zc),0 14px 30px rgba(32,45,40,.10)}
 
+
+/* ---------- 法依程式 · 工程面貌 ---------- */
+[data-wb-module="build"] .face-card{display:block;padding:16px 18px}
+[data-wb-module="build"] .face-card>summary{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;cursor:pointer;list-style:none}
+[data-wb-module="build"] .face-card>summary::-webkit-details-marker{display:none}
+[data-wb-module="build"] .face-card>summary>b{font-size:15px}
+[data-wb-module="build"] .face-card>summary>span{color:var(--tx2);font-size:12px}
+[data-wb-module="build"] .face-card h3{margin:4px 0 6px;font-size:17px}
+[data-wb-module="build"] .face-card p{margin:6px 0;line-height:1.75;font-size:13.5px;color:var(--tx)}
+[data-wb-module="build"] .face-core{border-left:2px solid var(--acc);padding-left:10px;color:var(--tx)}
+[data-wb-module="build"] .face-quote{border-left:2px solid var(--acc);padding:6px 12px;background:var(--bg2);border-radius:0 8px 8px 0}
+[data-wb-module="build"] .face-sides{display:grid;gap:8px;margin-top:8px}
+[data-wb-module="build"] .face-sides>div{display:grid;gap:2px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+[data-wb-module="build"] .face-sides b{font-size:12px;color:var(--tx2)}
+[data-wb-module="build"] .face-sides span{font-size:13px;line-height:1.6}
+[data-wb-module="build"] .face-queue{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+[data-wb-module="build"] .face-dims{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:12px 0}
+[data-wb-module="build"] .face-dim{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg2)}
+[data-wb-module="build"] .face-dim-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+[data-wb-module="build"] .face-dim-head b{font-size:13.5px}
+[data-wb-module="build"] .face-dim-head span{font-size:12px;color:var(--tx2)}
+[data-wb-module="build"] .face-dim p{margin:6px 0 0;font-size:12.5px;line-height:1.65}
+[data-wb-module="build"] .face-eg{color:var(--tx2)}
+[data-wb-module="build"] .face-sub{margin:14px 0 4px;font-size:13.5px;color:var(--tx2)}
+[data-wb-module="build"] .face-list{margin:6px 0;padding-left:18px;font-size:13px;line-height:1.75;color:var(--tx)}
+[data-wb-module="build"] .face-psy li{margin-bottom:6px}
+[data-wb-module="build"] .face-psy b{margin-right:6px}
+[data-wb-module="build"] .face-use{display:block;color:var(--tx2);font-size:12.5px}
+[data-wb-module="build"] .face-more{margin-top:8px}
+[data-wb-module="build"] .face-more summary{cursor:pointer;color:var(--tx2);font-size:12.5px}

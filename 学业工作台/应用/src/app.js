@@ -2074,32 +2074,8 @@ function toolEmbedUrl(id){
   return toolboxBase().replace(/\?.*$/, '') + '?embed=1#' + encodeURIComponent(id);
 }
 function toolWindowUrl(id){
-  return `${toolboxBase()}#${encodeURIComponent(id)}`;
-}
-function syncToolFrame(frame){
-  if (!frame || !frame.contentDocument) return;
-  const root = frame.contentDocument.documentElement;
-  const cs = getComputedStyle(document.body);
-  const map = {
-    '--bg':'--bg', '--bg2':'--bg-soft', '--panel':'--card',
-    '--tx':'--text', '--tx2':'--text-soft', '--tx3':'--text-soft',
-    '--line':'--border', '--line2':'--border',
-    '--clay':'--primary', '--clay-strong':'--primary-deep',
-    '--amber':'--secondary', '--body':'--font-ui',
-    '--radius':'--radius', '--duo':'--duo'
-  };
-  root.setAttribute('data-theme', document.body.dataset.theme === 'dark' ? 'dark' : 'light');
-  Object.keys(map).forEach(src => {
-    const value = cs.getPropertyValue(src);
-    if (value) root.style.setProperty(map[src], value);
-  });
-}
-function syncToolFrames(){
-  document.querySelectorAll('#toolEmbed iframe').forEach(syncToolFrame);
-}
-if (window.MutationObserver) {
-  new MutationObserver(syncToolFrames).observe(document.documentElement, {attributes:true, attributeFilter:['style','data-theme']});
-  new MutationObserver(syncToolFrames).observe(document.body, {attributes:true, attributeFilter:['data-theme']});
+  const theme = document.body.dataset.theme === 'dark' ? 'dark' : 'light';
+  return `${toolboxBase()}?theme=${theme}#${encodeURIComponent(id)}`;
 }
 function openTool(id){
   const t = toolById(id); if (!t) return toast('未找到该工具');
@@ -2122,11 +2098,12 @@ function openFloatTool(id){
   if (!root) return toast('悬浮层未就绪');
   const url = floatToolUrl(id);
   root.innerHTML = `<div class="float-window" id="floatWindow">
-    <div class="float-head" id="floatHead"><b>${esc(t.title)} · 悬浮</b><button data-action="open-url" data-url="${esc(url)}" title="在新窗口打开">↗</button><button data-action="close-float" title="关闭悬浮窗">×</button></div>
+    <div class="float-head" id="floatHead"><b>${esc(t.title)} · 悬浮</b><button data-action="open-url" data-url="${esc(toolWindowUrl(t.id))}" title="在浏览器新窗口打开">↗</button><button data-action="close-float" title="关闭悬浮窗">×</button></div>
     <iframe src="${esc(url)}" title="${esc(t.title)} 悬浮窗" loading="eager"></iframe>
   </div>`;
   state.floatTool = id;
   bindFloatDrag();
+  if (window.syncToolFrames) window.syncToolFrames();
 }
 function closeFloatTool(){
   const root = document.getElementById('floatBound');

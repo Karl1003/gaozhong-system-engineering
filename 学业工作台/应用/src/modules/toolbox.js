@@ -88,7 +88,7 @@
       <div class="tool-embed-head">
         <div class="tool-embed-title"><b>${esc(t.title)}</b><span>正在工作台内使用 · ${esc(t.id)}</span></div>
         <div class="actions">
-          <button class="btn ghost small" data-action="open-tool-window" data-id="${esc(t.id)}">独立窗口</button>
+          <button class="btn ghost small" data-action="open-tool-window" data-id="${esc(t.id)}">悬浮窗</button>
           <button class="btn ghost small" data-action="close-tool-embed">收起</button>
         </div>
       </div>
@@ -96,8 +96,8 @@
       <iframe src="${esc(url)}" title="${esc(t.title)} · 工作台内嵌" loading="eager" allow="clipboard-read; clipboard-write" onload="syncToolFrame(this)" onerror="this.style.display='none';var n=this.nextElementSibling;if(n){n.style.display='flex';}"></iframe>
       <div class="tool-embed-fallback" style="display:none">
         <div class="tool-embed-fallback-inner">
-          <p>内嵌页未加载成功。可能原因：工具页路径不可用或已移动。可改用独立窗口打开。</p>
-          <button class="btn small" data-action="open-tool-window" data-id="${esc(t.id)}">独立窗口打开</button>
+          <p>内嵌页未加载成功。可能原因：工具页路径不可用或已移动。可改用悬浮窗打开。</p>
+          <button class="btn small" data-action="open-tool-window" data-id="${esc(t.id)}">悬浮窗打开</button>
         </div>
       </div>
     </div>`;

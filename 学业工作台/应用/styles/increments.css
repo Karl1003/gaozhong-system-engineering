@@ -148,6 +148,7 @@ body.is-dragging-block,body.is-dragging-block *{-webkit-user-select:none;user-se
 
 /* ---------- 11. 指针：保留系统指针，叠加彗尾与点击涟漪（canvas 自绘） ---------- */
 #cursorFx{position:fixed;inset:0;pointer-events:none;z-index:9998;mix-blend-mode:screen;opacity:.85}
+body[data-theme="light"] #cursorFx,html[data-theme="light"] #cursorFx{mix-blend-mode:multiply;opacity:.62}
 #cursorFx canvas{display:block;width:100%;height:100%}
 @media (hover:none){#cursorFx{display:none}}
 

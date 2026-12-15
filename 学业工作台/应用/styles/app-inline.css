@@ -1659,7 +1659,7 @@ body[data-theme="dark"] .periodic-scroll{background:linear-gradient(160deg,rgba(
 .subtable-frame{margin-top:11px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
 .subtable-frame iframe{display:block;width:100%;height:min(72vh,760px);border:0;background:var(--panel)}
 .subtable-empty{padding:22px;text-align:center;color:var(--tx3);font-size:12px}
-.float-window{position:fixed;right:20px;bottom:20px;z-index:96;width:min(440px,calc(100vw - 32px));height:min(560px,calc(100vh - 40px));display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:14px;background:var(--panel);box-shadow:0 28px 70px rgba(20,20,19,.28);overflow:hidden}
+.float-window{position:fixed;right:20px;bottom:20px;z-index:96;width:min(520px,calc(100vw - 32px));height:min(620px,calc(100vh - 40px));min-width:320px;min-height:260px;resize:both;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:14px;background:var(--panel);box-shadow:0 28px 70px rgba(20,20,19,.28)}
 .float-window .float-head{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel2);cursor:move;user-select:none}
 .float-window .float-head b{font-family:var(--display);font-size:15px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .float-window .float-head button{border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--tx2);width:24px;height:24px;line-height:1;padding:0;flex:none}

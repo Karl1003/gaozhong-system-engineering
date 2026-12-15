@@ -5,6 +5,17 @@
 function mapRoot(){ return window.WB_MAP || { subjects: [], counts: {} }; }
 function mapSubject(code){ return (mapRoot().subjects || []).find(s => s.code === code) || null; }
 function mapMxEsc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function mapBoards(name){
+  const all = (typeof DATA !== 'undefined' && DATA.boards && DATA.boards.boards) ? DATA.boards.boards : [];
+  return all.filter(b => b.subject === name);
+}
+function mapBoardCard(name, code){
+  const bs = mapBoards(name);
+  const chips = bs.length
+    ? bs.map(b => `<button class="own-chip sm" data-action="open-board-page" data-id="${mapMxEsc(b.id)}">${mapMxEsc(b.title)}<i>${b.count || 0}</i></button>`).join('')
+    : '<span class="own-empty">这一科还没有板块</span>';
+  return `<div class="card map-col"><div class="kicker">本科板块 · 直接进入</div><div class="own-boards">${chips}</div><p class="footnote">图和板块是同一批内容的两张脸：图看章节结构，板块看考点与卡。<a href="#subject/${mapMxEsc(code)}">本科：板块 · 逻辑 · 视图 →</a></p></div>`;
+}
 
 function mapWrap(text, per){
   const out = [];
@@ -88,11 +99,12 @@ function viewMap(){
   } else if (!chap) {
     lead = `<div class="page-head"><div><div class="kicker">图 · 第二层 · 册</div><h1>${mapMxEsc(subj.name)}｜${mapMxEsc(subj.book || '必修一')}</h1><p class="sub">册图看章；点一章进章图。</p></div><div class="actions"><span class="pill">${subj.chapters.length} 章</span><span class="pill">${subj.chapters.reduce((n, c) => n + c.sections.length, 0)} 节</span></div></div>`;
     canvas = mapGraph(subj.book || (subj.name + ' 必修一'), subj.chapters.map((c, i) => ({ label: c.title, ci: i, badge: c.sections.length + ' 节' })), { code: subj.code });
+    aside = mapBoardCard(subj.name, subj.code);
   } else if (!sec) {
     lead = `<div class="page-head"><div><div class="kicker">图 · 第三层 · 章</div><h1>${mapMxEsc(chap.title)}</h1><p class="sub">章图看节；点一节出这一节自己的图。</p></div><div class="actions"><span class="pill">${chap.sections.length} 节</span></div></div>`;
     canvas = mapGraph(chap.title, chap.sections.map((x, i) => ({ label: x.title, ci, si: i, badge: x.nodes.length ? x.nodes.length + ' 点' : '' })), { code: subj.code });
   } else {
-    lead = `<div class="page-head"><div><div class="kicker">图 · 第四层 · 节</div><h1>${mapMxEsc(sec.title)}</h1><p class="sub">这一节怎么串起来；右边是它的来路、去向与易错。</p></div><div class="actions"><a class="btn ghost" href="#subject/${subj.code}">去三级导航</a></div></div>`;
+    lead = `<div class="page-head"><div><div class="kicker">图 · 第四层 · 节</div><h1>${mapMxEsc(sec.title)}</h1><p class="sub">这一节怎么串起来；右边是它的来路、去向与易错。</p></div><div class="actions"><a class="btn ghost" href="#subject/${subj.code}">本科板块 · 逻辑 · 视图</a></div></div>`;
     const kids = sec.nodes.length ? sec.nodes.map(n => ({ label: n.k })) : [{ label: '这一节还没有结构节点' }];
     canvas = mapGraph(sec.title, kids, { code: subj.code });
     const col = (title, arr) => `<div class="card map-col"><div class="kicker">${title}</div>${arr.length ? '<ul class="map-list">' + arr.map(x => `<li>${mapMxEsc(x)}</li>`).join('') + '</ul>' : '<p class="footnote">这一节没写。</p>'}</div>`;

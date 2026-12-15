@@ -319,8 +319,8 @@ function handleAction(el){
   if (action === 'open-tool-window') {
     const id = el.dataset.id || '';
     if (!id) return;
-    const win = window.open(toolWindowUrl(id), '_blank', 'noopener');
-    if (!win) toast('独立窗口被浏览器拦下了：允许弹窗后再点一次');
+    openFloatTool(id);
+    toast('已用悬浮窗打开；要浏览器窗口时点悬浮窗右上角 ↗');
     return;
   }
   if (action === 'open-url-raw') { const u = el.dataset.url || ''; if (u) window.open(u, '_blank', 'noopener'); return; }

@@ -18,6 +18,8 @@
     if (/(doubao|lark|feishu|byte|feishu\.cn)/i.test(ref)) embedded = true;
     html.setAttribute('data-context', embedded ? 'embedded' : 'browser');
     if (/[?&]embed=1(?:&|$)/.test(location.search || '')) html.setAttribute('data-embed', '1');
+    var themeParam = (location.search || '').match(/[?&]theme=(dark|light)(?:&|$)/);
+    if (themeParam) html.setAttribute('data-theme', themeParam[1]);
     if (window.chrome && window.chrome.webview && /[?&]float=/.test(location.search || '')) {
       html.classList.add('desktop-float-preload');
     }
@@ -41,6 +43,13 @@
         }
       } catch (err) {}
     }
+    window.addEventListener('message', function (e) {
+      var d = e.data || {};
+      if (d.type !== 'wb-theme') return;
+      if (d.theme) html.setAttribute('data-theme', d.theme);
+      var vars = d.vars || {};
+      Object.keys(vars).forEach(function (k) { if (vars[k]) html.style.setProperty(k, vars[k]); });
+    });
     function syncDisplay() {
       html.setAttribute('data-display', document.fullscreenElement ? 'fullscreen' : 'window');
     }

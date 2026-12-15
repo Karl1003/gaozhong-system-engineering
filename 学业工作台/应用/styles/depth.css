@@ -159,9 +159,11 @@ body.is-scrolled .topbar {
 }
 
 /* 指针视差只在「视差」开启时接管；默认静止，不再白送运动 */
-body.wb-parallax .wb-plane--grid { transform: translate3d(calc(var(--px, 0) * 12px), calc(var(--py, 0) * 12px), 0); }
-body.wb-parallax .wb-plane--bloom { transform: translate3d(calc(var(--px, 0) * 24px), calc(var(--py, 0) * 24px), 0); }
-body.wb-parallax .wb-plane--ticks { transform: translate3d(calc(var(--px, 0) * 38px), calc(var(--py, 0) * 38px), 0); }
+body.wb-parallax .wb-depth { perspective: 1000px; transform-style: preserve-3d; perspective-origin: calc(50% + var(--px, 0) * 12%) calc(50% + var(--py, 0) * 12%); }
+body.wb-parallax .wb-plane--grid { transform: translate3d(calc(var(--px, 0) * 10px), calc(var(--py, 0) * 10px), -70px) rotateY(calc(var(--px, 0) * 3deg)) rotateX(calc(var(--py, 0) * -3deg)); }
+body.wb-parallax .wb-plane--bloom { transform: translate3d(calc(var(--px, 0) * 22px), calc(var(--py, 0) * 22px), 30px) rotateY(calc(var(--px, 0) * 2deg)) rotateX(calc(var(--py, 0) * -2deg)); }
+body.wb-parallax .wb-plane--ticks { transform: translate3d(calc(var(--px, 0) * 36px), calc(var(--py, 0) * 36px), 90px) rotateY(calc(var(--px, 0) * 5deg)) rotateX(calc(var(--py, 0) * -4deg)); }
+body.wb-parallax .overview-hero { transform: perspective(1200px) rotateY(calc(var(--px, 0) * 2deg)) rotateX(calc(var(--py, 0) * -2deg)); }
 body.wb-parallax .wb-plane { translate: 0 calc((var(--sy, 0) - .5) * -22px); }
 body.wb-parallax .overview-hero { translate: 0 calc((var(--sy, 0) - .5) * -14px); }
 body.wb-parallax .overview-grid > * { translate: 0 calc((var(--sy, 0) - .5) * -7px); }
@@ -186,7 +188,8 @@ body.wb-parallax .overview-stats { translate: calc(var(--px, 0) * -5px) calc(var
 
 /* ---------- 6. 降级 ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .wb-plane { transform: none !important; transition: none !important; }
+  .wb-plane, .overview-hero { transform: none !important; transition: none !important; }
+  .wb-depth { perspective: none !important; }
   .card, .topbar { transition: none !important; }
   .card.hover:hover, .pin-tile:hover, .task:hover, .method-card:hover,
   .tool-card:hover, .board-card:hover, .chain-node:hover, .quiz-opt:hover,

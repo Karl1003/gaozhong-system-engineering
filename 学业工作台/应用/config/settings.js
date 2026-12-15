@@ -18,7 +18,7 @@
     zoom: 1, lineHeight: 1.72, density: 'normal', contentMax: 1180,
     rdSize: 16, rdLine: 1.72, rdMeasure: 72, rdContrast: 1,
     // 动效
-    motion: true, micro: true, kinetic: true, parallax: false, cursor: false,
+    motion: true, micro: true, kinetic: true, parallax: true, cursor: true,
     // 布局
     railIcon: false, rightRail: true, startView: 'today',
     fontBody: 'noto-sans-sc', fontDisplay: 'noto-serif-sc', fontMono: 'jetbrains-mono',
@@ -87,6 +87,11 @@
         try { legacy = localStorage.getItem('xy-theme'); } catch (e) {}
         if (legacy === 'dark') s.theme = 'night';
         else if (legacy === 'light') s.theme = 'day';
+      }
+      /* 旧设置里视差/指针默认是关的；一次性打开，之后仍可手动关 */
+      if (Object.keys(raw).length && raw.fxTuned !== 1) {
+        s.parallax = true; s.cursor = true; s.fxTuned = 1;
+        persist(s);
       }
       return normalize(s);
     } catch (e) { return normalize(Object.assign({}, DEFAULTS)); }

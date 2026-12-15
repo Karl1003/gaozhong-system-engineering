@@ -416,6 +416,15 @@ function todayStamp() {
   return null;
 }
 
+function stripVolatile(manifest, updatedAt) {
+  const products = (manifest.products || []).map((p) => (
+    p.id === 'workbench'
+      ? { ...p, version: '', displayVersion: '', productionVersion: '' }
+      : p
+  ));
+  return { ...manifest, updated: updatedAt, status: 'generated', products };
+}
+
 function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsDoc, quizList, boards, cards, subtablesDoc, sectionsDoc, tablesDoc, periodicDoc, logicDoc, logicMethodsDoc, debtDoc, productManifest, termsDoc, modelsDoc, report }) {
   const updatedAt = (manifest && manifest.generatedAt) || (boardIndex && boardIndex.updated) || '';
   const counts = {
@@ -428,7 +437,7 @@ function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsD
 
   const core = {};
 
-  core.manifest = productManifest || {
+  core.manifest = productManifest ? stripVolatile(productManifest, updatedAt) : {
     schema: 'workbench-data/v1',
     updated: updatedAt,
     status: 'generated',

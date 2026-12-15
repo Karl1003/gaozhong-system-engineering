@@ -68,6 +68,14 @@
     <div class="grid g4">${tools.map(t => `<button class="card hover" data-action="open-tool" data-id="${e(t.id)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${e(t.title)}</h3><p>${e(t.why || '')}</p><div class="meta"><span>${e(t.id)}</span><span>打开 →</span></div></button>`).join('')}</div>`;
   }
 
+  function sectionsHtml(sections, e) {
+    if (!Array.isArray(sections) || !sections.length) return '';
+    return `<details class="board-list board-sections">
+      <summary class="section-title"><h2>覆盖的节</h2><p>${sections.length} 节 · 点开直达这一节的图与卡</p></summary>
+      <div class="chip-row">${sections.map(s => `<button class="chip" data-action="open-kn-sec" data-code="${e(s.code)}" data-ci="${s.ci}" data-si="${s.si}">${e(s.title)}</button>`).join('')}</div>
+    </details>`;
+  }
+
   function html(ctx) {
     const e = escOf(ctx);
     const d = boardData(ctx);
@@ -92,6 +100,7 @@
     </div>
     ${examHtml(b.exam, e)}
     ${toolsHtml(b.tools, e)}
+    ${sectionsHtml(b.sections, e)}
     <details class="board-list">
       <summary class="section-title"><h2>知识卡</h2><p>${cards.length > MAX_CARDS ? `列前 ${MAX_CARDS} 张，其余用顶部搜索直达` : '本板块全部可见卡'} · 点开</p></summary>
       <div class="grid g4">${cards.length ? cards.slice(0, MAX_CARDS).map(c => `<button class="card hover" data-action="open-card-page" data-id="${e(c.id)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${e(c.title)}</h3><div class="meta"><span>知识卡</span><span>打开 →</span></div></button>`).join('') : `<div class="card"><h3>本板块暂无卡片</h3><p class="footnote">卡片尚未归入这个板块，先在学科页看其他板块。</p></div>`}</div>

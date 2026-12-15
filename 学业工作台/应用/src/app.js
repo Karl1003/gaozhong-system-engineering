@@ -1244,6 +1244,14 @@ function relatedHtml(b, code){
       ${pack ? `<div class="card"><div class="kicker">本科方法</div><h3>${esc(pack.subject)}应试方法 ${pack.items.length} 条</h3><p class="footnote" style="margin:6px 0">${pack.items.slice(0, 6).map(m => esc(m.name)).join(' · ')}</p><div class="meta"><span>${esc(pack.sourceFile || '')}</span><span>学科页展开</span></div></div>` : ''}
     </div>`;
 }
+function boardSectionsHtml(b){
+  const list = Array.isArray(b.sections) ? b.sections : [];
+  if (!list.length) return '';
+  return `<details class="board-list board-sections">
+    <summary class="section-title"><h2>覆盖的节</h2><p>${list.length} 节 · 点开直达这一节的图与卡</p></summary>
+    <div class="chip-row">${list.map(s => `<button class="chip" data-action="open-kn-sec" data-code="${esc(s.code)}" data-ci="${s.ci}" data-si="${s.si}">${esc(s.title)}</button>`).join('')}</div>
+  </details>`;
+}
 function viewBoard(){
   const b = boardById(state.boardPage || '');
   if (!b) return `<section class="page"><div class="page-head"><div><div class="kicker">知识库 · 板块</div><h1>板块未找到</h1><div class="sub">这个地址没有对应的板块。</div></div><div class="actions"><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div></div></section>`;
@@ -1263,6 +1271,7 @@ function viewBoard(){
       <div class="exam-row"><b>错在哪</b><span>${esc(b.exam.trap || '')}</span></div>
       <div class="exam-row"><b>先做哪道</b><span>${esc(b.exam.first || '')}</span></div>
     </div>` : ''}
+    ${boardSectionsHtml(b)}
     ${relatedHtml(b, code)}
     <details class="board-list">
       <summary class="section-title"><h2>知识卡</h2><p>${cards.length > 60 ? '列前 60 张，其余用顶部搜索直达' : '本板块全部可见卡'} · 点开</p></summary>

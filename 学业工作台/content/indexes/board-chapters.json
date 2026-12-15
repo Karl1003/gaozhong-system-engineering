@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "kind": "board-chapters",
+  "updated": "2026-12-15",
+  "note": "板块到必修一章节的显式边。只写教材章节，不按标题猜；语文、英语板块按题型组织，不进入本表。未列出的板块表示必修一没有按章挂载的内容，不是遗漏。",
+  "boards": {
+    "HX-B01": ["HX-C1", "HX-C2", "HX-C3"],
+    "HX-B02": ["HX-C4"],
+    "HX-B07": ["HX-C1", "HX-C2", "HX-C3"],
+    "SW-B01": ["SW-C1", "SW-C2", "SW-C3", "SW-C4", "SW-C6"],
+    "SW-B07": ["SW-C5"],
+    "SX-B01": ["SX-C1"],
+    "SX-B02": ["SX-C3", "SX-C4", "SX-C6"],
+    "SX-B04": ["SX-C5"],
+    "SX-B08": ["SX-C2"],
+    "WL-B01": ["WL-C1", "WL-C2", "WL-C3", "WL-C4"]
+  }
+}

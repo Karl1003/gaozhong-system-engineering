@@ -7,7 +7,10 @@ function handleAction(el){
   if (action === 'close-drawer') return closeDrawer();
   if (action === 'open-kn-sec') {
     window.__knState = { code: el.dataset.code || '', ci: el.dataset.ci, si: el.dataset.si };
-    if (state.view !== 'knowledge') { state.view = 'knowledge'; }
+    if (state.view !== 'knowledge') {
+      state.view = 'knowledge';
+      try { if (location.hash !== '#knowledge') history.pushState(null, '', '#knowledge'); } catch (error) {}
+    }
     render();
     return;
   }

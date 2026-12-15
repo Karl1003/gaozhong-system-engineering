@@ -501,7 +501,7 @@ function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsD
     generatedFrom: 'content/indexes/board-index.json',
     updated: (boardIndex && boardIndex.updated) || updatedAt,
     total: boards.length,
-    boards: boards.map((b) => pick(b, ['id', 'subject', 'title', 'count', 'template', 'status', 'route', 'exam', 'tools']))
+    boards: boards.map((b) => pick(b, ['id', 'subject', 'title', 'count', 'template', 'status', 'route', 'exam', 'tools', 'sections']))
   };
 
   core.tools = {
@@ -652,6 +652,8 @@ function main() {
   /* 1. 读索引与源文件 */
   const manifestFile = path.join(contentDir, 'manifest.json');
   const boardIndexFile = path.join(contentDir, 'indexes', 'board-index.json');
+  const boardChaptersFile = path.join(contentDir, 'indexes', 'board-chapters.json');
+  const mapFile = path.join(contentDir, 'knowledge', 'map.json');
   const toolIndexFile = path.join(contentDir, 'indexes', 'tool-index.json');
   const methodsFile = path.join(contentDir, 'methods', 'registry.json');
   const quizFile = path.join(contentDir, 'knowledge', 'quiz.json');
@@ -670,6 +672,8 @@ function main() {
 
   const manifest = exists(manifestFile) ? readJson(manifestFile) : null;
   const boardIndex = exists(boardIndexFile) ? readJson(boardIndexFile) : null;
+  const boardChaptersDoc = exists(boardChaptersFile) ? readJson(boardChaptersFile) : null;
+  const mapDoc = exists(mapFile) ? readJson(mapFile) : null;
   const toolIndex = exists(toolIndexFile) ? readJson(toolIndexFile) : null;
   const methodsDoc = exists(methodsFile) ? readJson(methodsFile) : null;
   const quizDoc = exists(quizFile) ? readJson(quizFile) : null;
@@ -749,6 +753,46 @@ function main() {
   });
   const examById = new Map(((boardIndex && boardIndex.boards) || []).filter((b) => b.exam).map((b) => [b.id, b.exam]));
   for (const b of boards) if (examById.has(b.id)) b.exam = examById.get(b.id);
+
+  if (boardChaptersDoc && boardChaptersDoc.boards) {
+    if (!mapDoc) report.error(rel(mapFile, root), '$', '缺少 map.json，无法把板块章节边展开成节');
+    const chapterById = new Map();
+    for (const s of (mapDoc && mapDoc.subjects) || []) {
+      (s.chapters || []).forEach((c, ci) => chapterById.set(c.id, { subject: s, chapter: c, ci }));
+    }
+    const boardById = new Map(boards.map((b) => [b.id, b]));
+    for (const [bid, chapterIds] of Object.entries(boardChaptersDoc.boards)) {
+      const b = boardById.get(bid);
+      if (!b) {
+        report.error(rel(boardChaptersFile, root), `boards.${bid}`, '板块不在 board-index 里');
+        continue;
+      }
+      const sections = [];
+      const seen = new Set();
+      for (const cid of Array.isArray(chapterIds) ? chapterIds : []) {
+        const hit = chapterById.get(cid);
+        if (!hit) {
+          report.error(rel(boardChaptersFile, root), `boards.${bid}`, `章节 ${cid} 不在 map.json 里`);
+          continue;
+        }
+        hit.chapter.sections.forEach((sec, si) => {
+          if (seen.has(sec.id)) return;
+          seen.add(sec.id);
+          sections.push({
+            id: sec.id,
+            no: sec.no || '',
+            title: sec.title || sec.id,
+            code: hit.subject.code,
+            ci: hit.ci,
+            si,
+            chapterId: hit.chapter.id,
+            chapterTitle: hit.chapter.title
+          });
+        });
+      }
+      if (sections.length) b.sections = sections;
+    }
+  }
 
   const linkFile = path.join(contentDir, 'indexes', 'link-overrides.json');
   const linkDoc = exists(linkFile) ? readJson(linkFile) : null;

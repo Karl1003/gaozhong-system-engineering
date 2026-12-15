@@ -21,7 +21,7 @@ if (!edge) {
 }
 
 const base = 'file:///' + path.join(APP, 'index.html').replace(/\\/g, '/');
-const profile = path.join(os.tmpdir(), 'wb-render-check');
+const profileRoot = path.join(os.tmpdir(), 'wb-render-check');
 const ID_RE = /(?<![A-Za-z0-9])(?:YW|SX|YY|WL|HX|SW|QJ|LG)-[A-Z0-9]{1,6}(?:-[A-Z0-9]{1,6})*(?![A-Za-z0-9])/g;
 
 const ROUTES = [
@@ -48,12 +48,18 @@ const ROUTES = [
   { hash: '#lab/HX-LAB-3.5b', name: '实验卡·同号图' , figs: true }
 ];
 
+let dumpSeq = 0;
 function dump(hash) {
-  return execFileSync(edge, [
-    '--headless=new', '--disable-gpu', '--no-first-run',
-    '--user-data-dir=' + profile, '--virtual-time-budget=6000', '--dump-dom',
-    base + hash
-  ], { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] });
+  const profile = path.join(profileRoot, 'p' + process.pid + '-' + (dumpSeq++));
+  try {
+    return execFileSync(edge, [
+      '--headless=new', '--disable-gpu', '--no-first-run',
+      '--user-data-dir=' + profile, '--virtual-time-budget=6000', '--dump-dom',
+      base + hash
+    ], { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] });
+  } finally {
+    try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 3 }); } catch (err) { void err; }
+  }
 }
 
 function visibleText(html) {

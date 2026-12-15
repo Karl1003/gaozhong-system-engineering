@@ -463,7 +463,7 @@ function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsD
     knowledge.counts.questions = counts.questions;
     if (termsDoc && Number.isFinite(termsDoc.count)) knowledge.counts.terms = termsDoc.count;
     if (modelsDoc && Number.isFinite(modelsDoc.count)) knowledge.counts.models = modelsDoc.count;
-    knowledge.countsNote = `计数由 scripts/build-data.mjs 从 content/ 覆盖写入（${updatedAt}）`;
+    knowledge.countsNote = '计数由 scripts/build-data.mjs 从 content/ 覆盖写入';
   }
   const bench = ((core.manifest.products || []).find((p) => p.id === 'workbench') || null);
   if (bench && bench.counts) bench.counts.toolboxTabs = counts.tools;

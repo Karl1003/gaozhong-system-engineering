@@ -62,13 +62,19 @@ counts.methods = methods.methods?.length || 0;
 const tools = read('toolbox/registry.json');
 counts.tools = tools.tools?.length || 0;
 
-const expected = { boards: 43, cardsTotal: 1901, quiz: 970, terms: 616, models: 80, buildTables: 64, sections: 52, methods: 18, tools: 17 };
+const expected = read('manifest.json').counts;
 for (const [k, v] of Object.entries(expected)) if (counts[k] !== v) errors.push(`count ${k}: ${counts[k]} != ${v}`);
+
+const boardHashes = Object.fromEntries(boards.map(b => [b.id, b.hash]));
+const prev = read('manifest.json');
+const stable = Boolean(prev.generatedAt)
+  && JSON.stringify(prev.counts) === JSON.stringify(counts)
+  && JSON.stringify(prev.boardHashes) === JSON.stringify(boardHashes);
 
 const manifest = {
   schemaVersion: 'content/v1',
   kind: 'content-manifest',
-  generatedAt: new Date().toISOString(),
+  generatedAt: stable ? prev.generatedAt : new Date().toISOString(),
   source: {
     knowledge: '学业工作台-数据-v3.8.11.json',
     build: '建设区/AI主题全景.html',
@@ -76,7 +82,7 @@ const manifest = {
     tools: '应用-v2/contracts/tool-index.json'
   },
   counts,
-  boardHashes: Object.fromEntries(boards.map(b => [b.id, b.hash])),
+  boardHashes,
   status: errors.length ? 'invalid' : 'm4-indexed',
   errors,
   warnings

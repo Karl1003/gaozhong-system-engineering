@@ -1,7 +1,7 @@
 {
   "schemaVersion": "content/v1",
   "kind": "content-manifest",
-  "generatedAt": "2026-12-09T14:16:31.501Z",
+  "generatedAt": "2026-12-15T06:26:12.970Z",
   "source": {
     "knowledge": "学业工作台-数据-v3.8.11.json",
     "build": "建设区/AI主题全景.html",
@@ -13,7 +13,7 @@
     "cardsInBoards": 1891,
     "unassigned": 10,
     "cardsTotal": 1901,
-    "quiz": 1030,
+    "quiz": 1123,
     "terms": 656,
     "models": 88,
     "buildTables": 64,
@@ -23,7 +23,7 @@
     "tools": 17
   },
   "boardHashes": {
-    "HX-B01": "sha256:b2b082b12881903d1d6dfb0cf068891b72cf1cff682326020921321c9af928f7",
+    "HX-B01": "sha256:2c480cf083a620b88f67a47e388adb3347e4a11c9d5aaa18016fd4701f20ec49",
     "HX-B02": "sha256:3d76c5add93f55a033a0ef65506b521902c3ddcdef0079378095d0ef8c1328df",
     "HX-B03": "sha256:4f3242c12425b5ef570c74041cc0daf8de675c035359714b0b58c2ded272811e",
     "HX-B04": "sha256:4002da57ca3d3c7a50a770762283d77631dde79aa83f737fb2e4739f362e74b3",
@@ -37,7 +37,7 @@
     "SW-B05": "sha256:b74384483a34c19fb56753147d1c9f4a878c8ba4c8922763bc1179705d5ec32b",
     "SW-B06": "sha256:56459e42f78eb4ee431c2ec20908dfa5194f7df2fcd772021df47870e778e6d7",
     "SW-B07": "sha256:f4fde4a28464852a3b61e042063e2a32c012d6a44ee1c2651a3f26cdf4d36ccd",
-    "SX-B01": "sha256:dded365316f79517ae955c25514dcfdd3fbc5e0ca0a56fc259db1f28d536f64d",
+    "SX-B01": "sha256:c7b8f33d5aba9b34bc32e03c7edd7234c85a962032999a42524e1973b5cf2e24",
     "SX-B02": "sha256:12636afe1c86f4e8a7bd2d2f71ad76968d568623bb5c92c4d12c1480cc26162c",
     "SX-B03": "sha256:8cae15ab8e4e8d045f0efd0940ac0e70eafd2b94a194c288e74250972c244941",
     "SX-B04": "sha256:fcc5ff2b544eacb6d20d580371daab799f9aaff314a1677871aed0bdfa0bc681",

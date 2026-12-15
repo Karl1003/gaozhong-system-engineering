@@ -9,13 +9,15 @@
 
 ## 已抽取
 
+本表只是速览：真值以 `manifest.json` 的 `counts` 为准，`scripts/validate-content.mjs` 就按它逐项比对。
+
 | 内容 | 文件 | 计数 |
 |---|---|---:|
 | 知识板块 | `knowledge/boards/<boardId>.json` | 43 |
 | 板块内卡 | 同上 | 1,891 |
 | 未归板卡 | `knowledge/unassigned.json` | 10 |
 | 总卡 | — | 1,901 |
-| 题库 | `knowledge/quiz.json` | 1030 |
+| 题库 | `knowledge/quiz.json` | 1,123 |
 | 元素周期表 | `knowledge/periodic-table.json` | 118 元素（36 高中重点，100 条反应，125 个化合物） |
 | 术语 | `knowledge/terms.json` | 656 |
 | 模型 | `knowledge/models.json` | 88 |

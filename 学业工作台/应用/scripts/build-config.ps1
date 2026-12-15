@@ -54,6 +54,16 @@ foreach ($name in @('index.html', '守中致通-手机版.html')) {
   $html = [regex]::Replace($html, '("id":"workbench"[^}]*?"version":")[^"]*(")', '${1}' + $version + '${2}')
   $html = [regex]::Replace($html, '("id":"workbench"[^}]*?"productionVersion":")[^"]*(")', '${1}' + $version + '${2}')
   $html = [regex]::Replace($html, '"status":"production-m\d+d\d+"', '"status":"production-' + $milestone.ToLower() + '"')
+  $stamp = [System.Text.RegularExpressions.MatchEvaluator]{
+    param($m)
+    $rel = $m.Groups['path'].Value
+    if ($rel -match '^(?:https?:)?//' -or $rel.StartsWith('data:')) { return $m.Value }
+    $full = Join-Path $root ($rel -replace '/', '\')
+    if (-not (Test-Path -LiteralPath $full)) { return $m.Value }
+    $hash = (Get-FileHash -LiteralPath $full -Algorithm SHA256).Hash.Substring(0, 8).ToLowerInvariant()
+    return $m.Groups['pre'].Value + $rel + '?v=' + $hash + $m.Groups['suf'].Value
+  }
+  $html = [regex]::Replace($html, '(?<pre>(?<![\w-])(?:href|src)=")(?<path>[^"?]+)\?v=[^"]+(?<suf>")', $stamp)
   [IO.File]::WriteAllText($p, $html, $utf8)
 }
 

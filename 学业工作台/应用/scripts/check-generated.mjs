@@ -1,0 +1,94 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
+const rows = [];
+
+function run(args) {
+  return spawnSync(process.execPath, args, { cwd: APP, encoding: 'utf8', maxBuffer: 1 << 28 });
+}
+
+function treeHash(dir, filter) {
+  const map = new Map();
+  if (!fs.existsSync(dir)) return map;
+  for (const name of fs.readdirSync(dir)) {
+    if (filter && !filter(name)) continue;
+    const full = path.join(dir, name);
+    if (fs.statSync(full).isFile()) map.set(name, sha(fs.readFileSync(full)));
+  }
+  return map;
+}
+
+function diffTree(before, after) {
+  const out = [];
+  for (const [k, v] of after) if (before.get(k) !== v) out.push(k);
+  for (const k of before.keys()) if (!after.has(k)) out.push(k + '（多余）');
+  return out;
+}
+
+function lastLine(r) {
+  return (r.stdout || r.stderr || '').trim().split('\n').filter(Boolean).slice(-1)[0] || `退出码 ${r.status}`;
+}
+
+function runAndCompare(name, script, targets) {
+  const before = targets.map(([dir, filter]) => treeHash(path.join(APP, dir), filter));
+  const r = run([script]);
+  const changed = [];
+  targets.forEach(([dir, filter], i) => {
+    const after = treeHash(path.join(APP, dir), filter);
+    for (const f of diffTree(before[i], after)) changed.push(path.join(dir, f));
+  });
+  if (r.status !== 0) {
+    rows.push({ name, pass: false, detail: lastLine(r) });
+    return;
+  }
+  rows.push({ name, pass: changed.length === 0, detail: changed.length ? `已按源重写 ${changed.length} 个（${changed.slice(0, 2).join('、')}），重跑即绿` : '与源一致' });
+}
+
+runAndCompare('card-brief + resources', 'scripts/build-card-brief.mjs', [
+  ['data', (n) => n === 'card-brief.js' || n === 'resources.js']
+]);
+runAndCompare('figures', 'scripts/build-figures.mjs', [
+  ['data', (n) => n === 'figures.js'],
+  ['assets/figures', () => true]
+]);
+runAndCompare('map', 'scripts/build-map.mjs', [
+  ['content/knowledge', (n) => n === 'map.json'],
+  ['data', (n) => n === 'map.js']
+]);
+runAndCompare('card-book', 'scripts/build-card-book.mjs', [
+  ['data', (n) => n === 'card-book.js']
+]);
+runAndCompare('subview', 'scripts/build-subview.mjs', [
+  ['data/subview', (n) => n.endsWith('.js')]
+]);
+
+{
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wb-gen-'));
+  const r = run(['scripts/build-data.mjs', '--out', tmp, '--quiet']);
+  if (r.status !== 0) {
+    rows.push({ name: 'data（data.js / card-content）', pass: false, detail: lastLine(r) });
+  } else {
+    const problems = [];
+    const genData = path.join(tmp, 'src', 'data.js');
+    if (!fs.existsSync(genData)) problems.push('未生成 src/data.js');
+    else if (sha(fs.readFileSync(genData)) !== sha(fs.readFileSync(path.join(APP, 'src', 'data.js')))) problems.push('src/data.js 与源不一致');
+    const changed = diffTree(
+      treeHash(path.join(APP, 'data', 'card-content')),
+      treeHash(path.join(tmp, 'data', 'card-content'))
+    );
+    if (changed.length) problems.push(`card-content 差 ${changed.length} 个（${changed.slice(0, 2).join('、')}）`);
+    rows.push({ name: 'data（data.js / card-content）', pass: problems.length === 0, detail: problems.join('；') || '与源一致' });
+  }
+  fs.rmSync(tmp, { recursive: true, force: true });
+}
+
+for (const r of rows) console.log(`${r.pass ? 'PASS' : 'FAIL'} ${r.name}：${r.detail}`);
+const fails = rows.filter((r) => !r.pass).length;
+console.log(`check-generated：${rows.length} 项生成物，FAIL ${fails}`);
+process.exit(fails ? 1 : 0);

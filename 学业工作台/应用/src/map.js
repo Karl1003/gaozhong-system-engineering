@@ -53,7 +53,10 @@ function mapGraph(parentLabel, children, opts){
     const x = cx(i), y = cy(i);
     const mx = (px + boxWp + x) / 2;
     svg += `<path class="map-edge" d="M${px + boxWp} ${py + boxH / 2} H${mx} V${y + boxH / 2} H${x}"/>`;
-    svg += `<g class="map-node" data-action="open-map" data-map-node="1" data-code="${mapMxEsc(o.code || '')}" data-ci="${k.ci != null ? k.ci : ''}" data-si="${k.si != null ? k.si : ''}" role="button" tabindex="0">`;
+    const nodeHook = k.card
+      ? `data-action="open-card-page" data-id="${mapMxEsc(k.card)}"`
+      : `data-action="open-map"`;
+    svg += `<g class="map-node" ${nodeHook} data-map-node="1" data-code="${mapMxEsc(o.code || '')}" data-ci="${k.ci != null ? k.ci : ''}" data-si="${k.si != null ? k.si : ''}" role="button" tabindex="0">`;
     svg += `<rect x="${x}" y="${y}" width="${boxW}" height="${boxH}" rx="5" class="map-box"/>`;
     mapWrap(k.label, 10).forEach((line, li, arr) => {
       svg += `<text x="${x + boxW / 2}" y="${y + boxH / 2 + (li - (arr.length - 1) / 2) * 15 + 4}" class="map-t">${mapMxEsc(line)}</text>`;

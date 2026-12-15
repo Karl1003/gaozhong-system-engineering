@@ -1264,10 +1264,14 @@ function viewBoard(){
       <div class="exam-row"><b>先做哪道</b><span>${esc(b.exam.first || '')}</span></div>
     </div>` : ''}
     ${relatedHtml(b, code)}
-    <div class="section-title"><h2>知识卡</h2><p>${cards.length > 60 ? '列前 60 张，其余用顶部搜索直达' : '本板块全部可见卡'}</p></div>
-    <div class="grid g4">${cards.length ? cards.slice(0,60).map(c => `<button class="card hover" data-action="open-card-page" data-id="${esc(c.id)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${esc(c.title)}</h3><div class="meta"><span>${esc(c.board)}</span><span>知识卡</span><span>打开 →</span></div></button>`).join('') : `<div class="card"><h3>本板块暂无卡片</h3><p class="footnote">卡片尚未归入这个板块，先在学科页看其他板块。</p></div>`}</div>
-    <div class="section-title"><h2>题目</h2><p>${questions.length > 12 ? '列前 12 道，其余进练习按板块筛' : '本板块全部题'}</p></div>
-    <div class="grid g4">${questions.length ? questions.slice(0,12).map(q => `<button class="card hover" data-action="practice-one" data-id="${esc(q.no)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${esc((q.q || q.stem || '本题').slice(0, 38))}</h3><div class="meta"><span>${esc(q.type || '')}</span><span>${esc(q.lv || '')}</span><span>开始 →</span></div></button>`).join('') : `<div class="card"><h3>本板块暂无题目</h3><p class="footnote">题库尚未归入这个板块，不影响其他板块练习。</p></div>`}</div>
+    <details class="board-list">
+      <summary class="section-title"><h2>知识卡</h2><p>${cards.length > 60 ? '列前 60 张，其余用顶部搜索直达' : '本板块全部可见卡'} · 点开</p></summary>
+      <div class="grid g4">${cards.length ? cards.slice(0,60).map(c => `<button class="card hover" data-action="open-card-page" data-id="${esc(c.id)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${esc(c.title)}</h3><div class="meta"><span>${esc(c.board)}</span><span>知识卡</span><span>打开 →</span></div></button>`).join('') : `<div class="card"><h3>本板块暂无卡片</h3><p class="footnote">卡片尚未归入这个板块，先在学科页看其他板块。</p></div>`}</div>
+    </details>
+    <details class="board-list">
+      <summary class="section-title"><h2>题目</h2><p>${questions.length > 12 ? '列前 12 道，其余进练习按板块筛' : '本板块全部题'} · 点开</p></summary>
+      <div class="grid g4">${questions.length ? questions.slice(0,12).map(q => `<button class="card hover" data-action="practice-one" data-id="${esc(q.no)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${esc((q.q || q.stem || '本题').slice(0, 38))}</h3><div class="meta"><span>${esc(q.type || '')}</span><span>${esc(q.lv || '')}</span><span>开始 →</span></div></button>`).join('') : `<div class="card"><h3>本板块暂无题目</h3><p class="footnote">题库尚未归入这个板块，不影响其他板块练习。</p></div>`}</div>
+    </details>
   </section>`;
 }
 
@@ -1460,7 +1464,7 @@ function logicFourLevelHtml(mode){
   const M = DATA.logicMethods || {};
   if(!M.panels || !M.panels.length) return `<div class="card logic-card"><p class="footnote">四级目录数据暂未载入；先构建 content/knowledge/logic-methods.json。</p></div>`;
   const counts = M.counts || {};
-  const full = mode !== 'compact';
+  const full = mode === 'full';
   const levels = M.levels || [];
   const dirs = (M.panels || []).map(panel => {
     const n = (panel.families || []).reduce((k, family) => k + (family.cards || []).length, 0);
@@ -1489,7 +1493,8 @@ function logicFourLevelHtml(mode){
     </details>`;
   // embed：标题与收放交给调用方的 details，本身只出内容
   if (mode === 'embed') return `<div class="logic-embed">${body}</div>`;
-  return `<details class="card logic-card logic-four" data-logic-scope="${esc(mode)}"${full ? ' id="logicFourFull" data-logic-full="1"' : ''} open>
+  const anchor = (full || mode === 'knowledge') ? ' id="logicFourFull"' : '';
+  return `<details class="card logic-card logic-four" data-logic-scope="${esc(mode)}"${anchor}${full ? ' data-logic-full="1" open' : ''}>
     <summary class="logic-head">
       <div>
         <div class="kicker">逻辑 · 四级目录</div>
@@ -1760,6 +1765,7 @@ function moduleCtx(){
       quizCount: QUIZ.length,
       knowledge: {
         boards: DATA.boards.boards,
+        cards: DATA.cards || [],
         subjectOrder: SUBJECT_ORDER,
         subject: state.subject,
         subtables: SUBTABLES,

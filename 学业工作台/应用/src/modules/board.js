@@ -92,10 +92,14 @@
     </div>
     ${examHtml(b.exam, e)}
     ${toolsHtml(b.tools, e)}
-    <div class="section-title"><h2>知识卡</h2><p>${cards.length > MAX_CARDS ? `列前 ${MAX_CARDS} 张，其余用顶部搜索直达` : '本板块全部可见卡'}</p></div>
-    <div class="grid g4">${cards.length ? cards.slice(0, MAX_CARDS).map(c => `<button class="card hover" data-action="open-card-page" data-id="${e(c.id)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${e(c.title)}</h3><div class="meta"><span>知识卡</span><span>打开 →</span></div></button>`).join('') : `<div class="card"><h3>本板块暂无卡片</h3><p class="footnote">卡片尚未归入这个板块，先在学科页看其他板块。</p></div>`}</div>
-    <div class="section-title"><h2>题目</h2><p>${questions.length > MAX_QUESTIONS ? `列前 ${MAX_QUESTIONS} 道，其余进练习按板块筛` : '本板块全部题'}</p></div>
-    <div class="grid g4">${questions.length ? questions.slice(0, MAX_QUESTIONS).map(q => `<button class="card hover" data-action="practice-one" data-id="${e(q.no)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${e(brief(q.q || q.stem || q.type || '本题', 38))}</h3><div class="meta"><span>${e(q.type || '')}</span><span>${e(q.lv || '')}</span><span>开始 →</span></div></button>`).join('') : `<div class="card"><h3>本板块暂无题目</h3><p class="footnote">题库尚未归入这个板块，不影响其他板块练习。</p></div>`}</div>
+    <details class="board-list">
+      <summary class="section-title"><h2>知识卡</h2><p>${cards.length > MAX_CARDS ? `列前 ${MAX_CARDS} 张，其余用顶部搜索直达` : '本板块全部可见卡'} · 点开</p></summary>
+      <div class="grid g4">${cards.length ? cards.slice(0, MAX_CARDS).map(c => `<button class="card hover" data-action="open-card-page" data-id="${e(c.id)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${e(c.title)}</h3><div class="meta"><span>知识卡</span><span>打开 →</span></div></button>`).join('') : `<div class="card"><h3>本板块暂无卡片</h3><p class="footnote">卡片尚未归入这个板块，先在学科页看其他板块。</p></div>`}</div>
+    </details>
+    <details class="board-list">
+      <summary class="section-title"><h2>题目</h2><p>${questions.length > MAX_QUESTIONS ? `列前 ${MAX_QUESTIONS} 道，其余进练习按板块筛` : '本板块全部题'} · 点开</p></summary>
+      <div class="grid g4">${questions.length ? questions.slice(0, MAX_QUESTIONS).map(q => `<button class="card hover" data-action="practice-one" data-id="${e(q.no)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${e(brief(q.q || q.stem || q.type || '本题', 38))}</h3><div class="meta"><span>${e(q.type || '')}</span><span>${e(q.lv || '')}</span><span>开始 →</span></div></button>`).join('') : `<div class="card"><h3>本板块暂无题目</h3><p class="footnote">题库尚未归入这个板块，不影响其他板块练习。</p></div>`}</div>
+    </details>
   </section>`;
   }
 

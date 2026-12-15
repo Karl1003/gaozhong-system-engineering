@@ -1,6 +1,6 @@
 {
   "schema": "workbench/skill-registry/v1",
-  "updated": "2026-12-13",
+  "updated": "2026-12-15",
   "note": "一个 skill 等于一条可执行能力：给出命令、输入、产出与验收。工作流只按 id 引用，不复制命令。",
   "skills": [
     {
@@ -164,6 +164,52 @@
         "scripts/check-modules.mjs"
       ],
       "accept": "模块注册与文件一致",
+      "outputs": []
+    },
+    {
+      "id": "gate.all",
+      "name": "全量闸门",
+      "kind": "gate",
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "scripts/check-all.ps1"
+      ],
+      "accept": "16 项顺序执行，末行 FAIL 0",
+      "outputs": []
+    },
+    {
+      "id": "workbench.fx",
+      "name": "视觉与交互专项",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../../本地AGENTS/.skills/workbench-fx/scripts/check-fx.mjs"
+      ],
+      "accept": "14 PASS / 0 FAIL",
+      "outputs": []
+    },
+    {
+      "id": "workbench.bridge",
+      "name": "内容互连专项",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../../本地AGENTS/.skills/workbench-bridge/scripts/check-bridges.mjs"
+      ],
+      "accept": "21 PASS / 0 FAIL",
+      "outputs": []
+    },
+    {
+      "id": "workbench.evolve",
+      "name": "自进化扫描",
+      "kind": "generate",
+      "command": [
+        "node",
+        "../../本地AGENTS/.skills/workbench-evolve/scripts/evolve-scan.mjs"
+      ],
+      "accept": "输出未完成、问题件、体量与最近提交四类信号",
       "outputs": []
     },
     {

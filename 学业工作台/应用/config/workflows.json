@@ -1,8 +1,28 @@
 {
   "schema": "workbench/workflow-registry/v1",
-  "updated": "2026-12-13",
+  "updated": "2026-12-15",
   "note": "工作流 = 有序 skill 链。step 只引用 skills.json 的 id，可声明 skipOn（workflow 名）与 failFast。运行记录写 学业工作台/工作台账/工作流运行.jsonl，反馈报告由同一脚本生成。",
   "workflows": [
+    {
+      "id": "workbench-capability-loop",
+      "name": "能力包闭环",
+      "description": "全量闸门 → 视觉专项 → 互连专项 → 自进化扫描；改工作台后按这条链走。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "gate.all"
+        },
+        {
+          "skill": "workbench.fx"
+        },
+        {
+          "skill": "workbench.bridge"
+        },
+        {
+          "skill": "workbench.evolve"
+        }
+      ]
+    },
     {
       "id": "release-check",
       "name": "发版前检查",

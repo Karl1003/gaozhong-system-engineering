@@ -25,6 +25,20 @@ const styles = fs.readdirSync(path.join(root, 'styles')).filter((f) => f.endsWit
 const skillList = JSON.parse(read('config/skills.json')).skills;
 const workflowList = JSON.parse(read('config/workflows.json')).workflows;
 
+const projectSkillRoot = path.resolve(root, '../../本地AGENTS/.skills');
+const projectSkills = fs.existsSync(projectSkillRoot)
+  ? fs.readdirSync(projectSkillRoot)
+    .filter(name => fs.existsSync(path.join(projectSkillRoot, name, 'SKILL.md')))
+    .sort()
+    .map(name => {
+      const text = fs.readFileSync(path.join(projectSkillRoot, name, 'SKILL.md'), 'utf8');
+      const fm = (text.match(/^---\n([\s\S]*?)\n---/) || [, ''])[1];
+      const pick = (key) => (fm.match(new RegExp('^' + key + ':\\s*(.+)$', 'm')) || [, ''])[1].trim();
+      const desc = pick('description');
+      return { id: name, name: pick('name') || name, description: desc.length > 120 ? desc.slice(0, 120) + '…' : desc };
+    })
+  : [];
+
 const shared = [
   { id: 'settings', call: 'window.WBSettings.set({ railIcon, rightRail, theme, ... })', use: '侧栏密度、右栏、主题；任何视图都可调用，自动写 localStorage 并广播' },
   { id: 'route', call: 'location.hash = "#board" / "#knowledge" / "#toolbox"', use: '模块间跳转只走路由，不互相 import' },
@@ -64,6 +78,7 @@ const registry = {
     skins: skins.length,
     sharedApis: shared.length,
     skills: skillList.length,
+    projectSkills: projectSkills.length,
     workflows: workflowList.length
   },
   content,
@@ -75,6 +90,7 @@ const registry = {
   styles,
   shared,
   skills: skillList.map((s) => ({ id: s.id, name: s.name, kind: s.kind, accept: s.accept })),
+  projectSkills,
   workflows: workflowList.map((w) => ({ id: w.id, name: w.name, steps: w.steps.map((s) => s.skill) }))
 };
 
@@ -95,6 +111,7 @@ md.push(line(['样式表', registry.counts.styles]));
 md.push(line(['面板皮肤', registry.counts.skins]));
 md.push(line(['共享能力', registry.counts.sharedApis]));
 md.push(line(['技能（skill）', registry.counts.skills]));
+md.push(line(['项目技能', registry.counts.projectSkills]));
 md.push(line(['工作流', registry.counts.workflows]));
 md.push('', '## 内容资产', '');
 md.push(line(['资产', '数量']), line(['---', '---']));
@@ -123,6 +140,9 @@ md.push(line(['技能', '名称', '类型', '验收']), line(['---', '---', '---
 registry.skills.forEach((s) => md.push(line([s.id, s.name, s.kind, s.accept])));
 md.push('', line(['工作流', '名称', '步骤']), line(['---', '---', '---']));
 registry.workflows.forEach((w) => md.push(line([w.id, w.name, w.steps.join(' → ')])));
+md.push('', '## 项目技能', '');
+md.push(line(['技能', '说明']), line(['---', '---']));
+registry.projectSkills.forEach((s) => md.push(line([s.id, s.description])));
 md.push('', '运行：`node scripts/run-workflow.mjs <id>`；预演加 `--dry-run`；反馈报告 `--report`；记录落 `工作台账/工作流运行.jsonl`。');
 md.push('');md.push('', '## 新增模块的复用规则', '');
 md.push('1. 在 `src/modules/<id>.js` 实现 `mount/unmount`，manifest 写 `{ id, route, kind, styleSlot }`，不直接操作其他模块 DOM。');

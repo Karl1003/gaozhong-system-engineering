@@ -11,6 +11,16 @@ function handleAction(el){
     render();
     return;
   }
+  if (action === 'toggle-kn-browse') {
+    const tri = el.closest('.kn-tri');
+    const browse = tri && tri.querySelector('.kn-browse');
+    if (!browse) return;
+    const folded = browse.classList.toggle('is-folded');
+    el.textContent = folded ? '›' : '‹';
+    el.setAttribute('aria-expanded', String(!folded));
+    try { localStorage.setItem('sz-prefs-kn-browse-fold-v1', folded ? '1' : '0'); } catch (error) {}
+    return;
+  }
   if (action === 'open-map') {
     const code = el.dataset.code || '';
     const ci = el.dataset.ci, si = el.dataset.si;

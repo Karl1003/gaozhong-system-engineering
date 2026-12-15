@@ -329,11 +329,35 @@ html[data-base="paper"] .page-head .sub { color: var(--tx2); }
 @media (max-width: 900px) { .map-aside { grid-template-columns: 1fr; } }
 
 /* ---------- 23. 解行相应：学科/章/节三级导航 + 节点卡（一屏） ---------- */
+.board-list > summary { cursor: pointer; list-style: none; }
+.board-list > summary::-webkit-details-marker { display: none; }
+.board-list > summary::after { content: "＋"; color: var(--tx3); font-size: 12px; align-self: center; }
+.board-list[open] > summary::after { content: "−"; }
+.board-list > .grid { margin-top: 10px; }
 .kn-tri {
-  display: grid; grid-template-columns: 190px 260px minmax(0, 1fr); gap: 12px;
+  display: grid; grid-template-columns: var(--kn-nav-w, 340px) 7px minmax(0, 1fr); gap: 8px;
   align-items: start; min-height: 420px;
 }
-.kn-subjects { display: grid; gap: 5px; align-content: start; }
+.kn-browse { display: block; min-width: 0; }
+.kn-browse-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.kn-browse-head .kicker { margin: 0; }
+.kn-fold { border: 1px solid var(--line); border-radius: 3px; background: transparent; color: var(--tx3); width: 24px; height: 22px; cursor: pointer; font: inherit; line-height: 1; }
+.kn-fold:hover { color: var(--acc); border-color: var(--acc); }
+.kn-browse.is-folded .kn-chapters { display: none; }
+.kn-resizer {
+  position: relative; align-self: stretch; min-height: 420px; cursor: col-resize;
+  border-radius: 4px; touch-action: none;
+}
+.kn-resizer::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 3px; width: 1px;
+  background: var(--line); transition: background .15s, width .15s, left .15s;
+}
+.kn-resizer:hover::before, .kn-resizer:focus-visible::before, body.kn-resizing .kn-resizer::before {
+  background: var(--acc); width: 2px; left: 2px;
+}
+.kn-resizer:focus-visible { outline: 1px solid var(--acc); outline-offset: 2px; }
+body.kn-resizing, body.kn-resizing * { cursor: col-resize !important; user-select: none !important; }
+.kn-subjects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; align-content: start; margin-bottom: 9px; }
 .kn-subj {
   display: grid; grid-template-columns: minmax(0, 1fr) 26px; align-items: stretch;
   border: 1px solid var(--line); border-radius: 4px; background: transparent;
@@ -343,7 +367,7 @@ html[data-base="paper"] .page-head .sub { color: var(--tx2); }
   color: var(--tx2); font: inherit; cursor: pointer; text-align: left;
 }
 .kn-subj-main b { font-size: 13px; font-weight: 500; }
-.kn-subj-main em { font-family: var(--f-mono); font-size: 10px; opacity: .62; font-style: normal; line-height: 1.35; }
+.kn-subj-main em { font-family: var(--f-mono); font-size: 10px; opacity: .62; font-style: normal; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kn-subj-go {
   border: 0; border-left: 1px solid var(--line); background: transparent;
   color: var(--tx3); font: inherit; cursor: pointer;
@@ -351,7 +375,7 @@ html[data-base="paper"] .page-head .sub { color: var(--tx2); }
 .kn-subj-go:hover { color: var(--acc); background: color-mix(in srgb, var(--acc) 10%, transparent); }
 .kn-subj.on { color: var(--tx); border-color: var(--acc); background: color-mix(in srgb, var(--acc) 10%, transparent); }
 .kn-subj.on .kn-subj-main { color: var(--tx); font-weight: 600; }
-.kn-chapters { max-height: 620px; overflow: auto; padding-right: 4px; border-left: 1px solid var(--line); padding-left: 10px; }
+.kn-chapters { max-height: 620px; overflow: auto; padding: 10px 4px 0 0; border-top: 1px solid var(--line); }
 .kn-ch { margin-bottom: 10px; }
 .kn-ch-head { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; color: var(--tx); margin: 6px 0 4px; cursor: pointer; list-style: none; padding: 4px 2px; border-radius: 3px; }
 .kn-ch-head::-webkit-details-marker { display: none; }
@@ -390,6 +414,25 @@ html[data-base="paper"] .page-head .sub { color: var(--tx2); }
 .kn-briefs .kn-brief { display: grid; gap: 2px; padding: 8px 10px; border: 1px dashed color-mix(in srgb, var(--acc) 40%, var(--line)); border-radius: 4px; text-decoration: none; color: var(--tx); }
 .kn-briefs .kn-brief b { font-size: 13px; }
 .kn-briefs .kn-brief span { font-size: 12.5px; color: var(--tx2); }
+.kn-board-links, .kn-related { display: grid; gap: 6px; }
+.kn-board-links .kicker, .kn-related .kicker { margin-bottom: 1px; }
+.kn-board-link {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  padding: 7px 10px; border: 1px solid color-mix(in srgb, var(--acc) 35%, var(--line));
+  border-radius: 4px; background: color-mix(in srgb, var(--acc) 7%, transparent);
+  color: var(--tx); font: inherit; cursor: pointer; text-align: left;
+}
+.kn-board-link b { font-size: 13px; }
+.kn-board-link em { font-family: var(--f-mono); font-size: 10px; font-style: normal; color: var(--acc); white-space: nowrap; }
+.kn-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.kn-card {
+  display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px;
+  background: transparent; color: var(--tx); font: inherit; cursor: pointer; text-align: left;
+}
+.kn-card:hover { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 8%, transparent); }
+.kn-card b { font-size: 13px; }
+.kn-card small { font-size: 10.5px; color: var(--tx3); }
+.kn-card em { font-family: var(--f-mono); font-size: 10px; font-style: normal; color: var(--tx2); }
 .logic-merge { display: grid; gap: 8px; margin-top: 14px; }
 .logic-entry {
   display: flex; justify-content: space-between; align-items: center; gap: 14px;
@@ -402,7 +445,10 @@ html[data-base="paper"] .page-head .sub { color: var(--tx2); }
 .logic-merge .logic-card { margin-top: 0; }
 @media (max-width: 1100px) {
   .kn-tri { grid-template-columns: 1fr; }
-  .kn-chapters { max-height: 260px; border-left: 0; padding-left: 0; }
+  .kn-browse { grid-template-columns: 1fr; }
+  .kn-resizer { display: none; }
+  .kn-chapters { max-height: 260px; padding-left: 0; padding-top: 8px; }
+  .kn-card-grid { grid-template-columns: 1fr; }
 }
 
 /* ---------- 24. 巧传成范：五组一屏 + 常用 8 个，工具区撑满 ---------- */

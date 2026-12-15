@@ -50,8 +50,11 @@ description: 用于高中系统工程与学业工作台（守中致通）的任�
 | 三维/视差/光标/昼夜/悬浮窗 | `workbench-fx` |
 | 地图→板块、公式→板块、课表导入、跨源消息 | `workbench-bridge` |
 | 收工复盘、批次规划、指标对比、改回 Skill | `workbench-evolve` |
+| 长上下文、提示词、harness、模型选型、外包 | `ai-workflow-engineering` |
 
 组合顺序：`gongkai-hexian` 开工 → 本 Skill 定位与改代码 → `workbench-fx` / `workbench-bridge` 做专项验证 → `workbench-evolve` 收工记账与立下一批。一次只走一条链，不跳步。
+
+全量能力索引在 `学业工作台\应用\docs\能力清单.md`（由 `node scripts\build-capability-registry.mjs` 从模块、工具、技能、工作流生成）；找“这项工作归哪条链、跑哪条命令”先查它，不在本文件复制清单。
 
 ## 工作流
 

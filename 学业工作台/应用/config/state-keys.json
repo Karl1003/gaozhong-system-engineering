@@ -1,7 +1,7 @@
 {
   "schema": "state-keys/v1",
   "product": "守中致通",
-  "updated": "2026-12-08",
+  "updated": "2026-12-15",
   "rule": "新增记忆键先登记本文件；新键名用 sz-<层>-<名称>-v<主版本>；旧 xy-* 作为兼容别名保留，读取时先新后旧。",
   "layers": {
     "session": "现场：上次所在页面、筛选、展开状态",
@@ -98,6 +98,24 @@
       "content": "建设区主题：light 或 dark",
       "clearable": true,
       "note": "建设区独立页面使用，2.2 起与主主题对齐"
+    },
+    {
+      "key": "sz-prefs-kn-nav-w-v1",
+      "layer": "prefs",
+      "owner": "X-KNOWLEDGE",
+      "format": "number",
+      "content": "解行相应「学科·章·节」左栏宽度（px）",
+      "clearable": true,
+      "note": "空态 340；范围 320–760，双击分隔条复位"
+    },
+    {
+      "key": "sz-prefs-kn-browse-fold-v1",
+      "layer": "prefs",
+      "owner": "X-KNOWLEDGE",
+      "format": "string",
+      "content": "解行相应「学科·章·节」目录是否收起",
+      "clearable": true,
+      "note": "1=收起只留学科行；0/空=展开章节"
     }
   ]
 }

@@ -80,6 +80,7 @@ function render(ctx) {
       <span class="state">${e(d.reviewStatus || '')}</span>
     </div>
     ${briefHtml(c, e)}
+    ${b && Array.isArray(b.tools) && b.tools.length ? `<div class="section-title"><h2>工具</h2><p>这张卡所在的板块要用到的工具，点开在本页内展开</p></div><div class="grid g4">${b.tools.map(t => `<button class="card hover" data-action="open-tool" data-id="${e(t.id)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${e(t.title)}</h3><p>${e(t.why || '')}</p><div class="meta"><span>${e(t.id)}</span><span>打开 →</span></div></button>`).join('')}</div>` : ''}
     <details class="wb-detail"><summary>详述（题面级材料，平时收起）</summary>
       <div class="grid g2 reading" data-reading="card:${esc(c.id)}">${ctx.helpers.cardBodyHtml(c, d.item, !!d.loaded)}</div>
     </details>

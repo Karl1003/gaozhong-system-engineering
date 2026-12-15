@@ -492,7 +492,7 @@ function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsD
     generatedFrom: 'content/indexes/board-index.json',
     updated: (boardIndex && boardIndex.updated) || updatedAt,
     total: boards.length,
-    boards: boards.map((b) => pick(b, ['id', 'subject', 'title', 'count', 'template', 'status', 'route', 'exam']))
+    boards: boards.map((b) => pick(b, ['id', 'subject', 'title', 'count', 'template', 'status', 'route', 'exam', 'tools']))
   };
 
   core.tools = {
@@ -740,6 +740,31 @@ function main() {
   });
   const examById = new Map(((boardIndex && boardIndex.boards) || []).filter((b) => b.exam).map((b) => [b.id, b.exam]));
   for (const b of boards) if (examById.has(b.id)) b.exam = examById.get(b.id);
+
+  const linkFile = path.join(contentDir, 'indexes', 'link-overrides.json');
+  const linkDoc = exists(linkFile) ? readJson(linkFile) : null;
+  if (linkDoc && linkDoc.boards) {
+    const toolById = new Map(((toolIndex && toolIndex.tools) || []).map((t) => [t.id, t]));
+    const boardById = new Map(boards.map((b) => [b.id, b]));
+    for (const [bid, list] of Object.entries(linkDoc.boards)) {
+      const b = boardById.get(bid);
+      if (!b) {
+        report.error(rel(linkFile, root), `boards.${bid}`, '板块不在 board-index 里');
+        continue;
+      }
+      const tools = [];
+      for (const item of Array.isArray(list) ? list : []) {
+        const id = typeof item === 'string' ? item : item && item.id;
+        const t = toolById.get(id);
+        if (!t) {
+          report.error(rel(linkFile, root), `boards.${bid}`, `工具 ${id} 不在 tool-index 里`);
+          continue;
+        }
+        tools.push({ id: t.id, title: t.title || t.id, route: t.route || '', why: (item && item.why) || '' });
+      }
+      if (tools.length) b.tools = tools;
+    }
+  }
 
   const quizList = quizDoc ? validateQuizFile(quizFile, quizDoc, report, root) : [];
   const methodsList = methodsDoc ? validateMethodsFile(methodsFile, methodsDoc, report, root) : [];

@@ -1802,7 +1802,7 @@ function moduleCtx(){
         statusLabels: STATUS_LABEL,
         pins: state.pins,
         activeId: state.toolInline,
-        toolById: toolById,
+        toolById: toolById, boards: DATA.boards.boards,
         embedUrl: toolEmbedUrl
       },
       build: {

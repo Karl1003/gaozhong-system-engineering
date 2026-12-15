@@ -1023,6 +1023,19 @@
   var todoLeft = $('#todoLeft');
   var todoFilter = 'all';
   var todos = store.get('ut.todos', []);
+  if (window.MOJ_VOICE && $('#todoVoice')) {
+    window.MOJ_VOICE.attach({
+      button: $('#todoVoice'),
+      input: todoInput,
+      lang: 'zh-CN',
+      idleText: '语音',
+      busyText: '停止',
+      onStatus: function (state, message) {
+        if (state === 'error') toast(message || '语音听写不可用，可改用键盘');
+        else if (state === 'listening') toast('正在听写，说完再点一次停止');
+      }
+    });
+  }
 
   function saveTodos() { store.set('ut.todos', todos); }
 

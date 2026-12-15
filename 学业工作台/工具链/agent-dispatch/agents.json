@@ -1,0 +1,53 @@
+{
+  "schema": "agent-dispatch/v1",
+  "updated": "2026-12-15",
+  "agents": {
+    "dumate": {
+      "name": "百度搭子",
+      "kind": "cdp",
+      "launch": "D:\\百度搭子\\DuMate\\DuMate.exe",
+      "port": 9222,
+      "verified": true,
+      "notes": "已实证：灌字后点输入框容器最后一个按钮发送；登录态沿用，产物可直写 E:\\。"
+    },
+    "marvis": {
+      "name": "马维斯",
+      "kind": "cdp",
+      "launch": "D:\\Program Files\\Tencent\\Marvis\\Application\\1.60.3800.92\\Marvis.exe",
+      "port": 9223,
+      "verified": false,
+      "notes": "Electron 结构；数据在 C:\\Users\\21724\\.marvis（2.3GB 数据库 + 5.1GB 工作区）。待用 9223 重启验证选择器。"
+    },
+    "workbuddy": {
+      "name": "WorkBuddy",
+      "kind": "cdp",
+      "launch": "D:\\Program Files\\wb\\WorkBuddy\\WorkBuddy.exe",
+      "port": 9224,
+      "verified": false,
+      "notes": "待验证。E:\\_工具缓存 下有 .workbuddy-* 工作目录。"
+    },
+    "qianwen": {
+      "name": "千问办公",
+      "kind": "cdp",
+      "launch": "D:\\千问办公\\QwenWorkCN\\2.4.3-26120204\\QwenWorkCN.exe",
+      "port": 9225,
+      "verified": false,
+      "notes": "待验证。"
+    },
+    "zcode": {
+      "name": "ZCode",
+      "kind": "cdp",
+      "launch": "D:\\ZCode\\ZCode.exe",
+      "port": 9226,
+      "verified": false,
+      "notes": "自带 16 个插件技能（docx/pptx/xlsx/pdf/design/visualize/computer-use/site-deploy 等），资产在 resources\\glm\\packages。"
+    },
+    "claude": {
+      "name": "Claude Code",
+      "kind": "cli",
+      "launch": "D:\\Tools\\nodejs\\claude.ps1",
+      "verified": true,
+      "notes": "PATH 内唯一可用 CLI；适合代码类后端调用，按次消耗账号额度。"
+    }
+  }
+}

@@ -1238,6 +1238,16 @@ function boardPageCard(b){
     <div class="meta"><span>${cards ? cards + ' 张卡' : '本板块暂无卡'}</span><span>进入板块 →</span></div>
   </button>`;
 }
+function relatedHtml(b, code){
+  const siblings = (DATA.boards.boards || []).filter(x => x.subject === b.subject && x.id !== b.id);
+  const pack = ((DATA.methods || {}).subjectMethods || []).find(p => p.code === code);
+  if (!siblings.length && !pack) return '';
+  return `<div class="section-title"><h2>相关</h2><p>同科板块 · 本科方法；从这一块能横向走到同科的其他实体</p></div>
+    <div class="grid g3">
+      ${siblings.map(x => `<button class="card hover" data-action="open-board-page" data-id="${esc(x.id)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${esc(x.title)}</h3><div class="meta"><span>同科板块</span><span>${esc(b.subject)}</span><span>进入 →</span></div></button>`).join('')}
+      ${pack ? `<div class="card"><div class="kicker">本科方法</div><h3>${esc(pack.subject)}应试方法 ${pack.items.length} 条</h3><p class="footnote" style="margin:6px 0">${pack.items.slice(0, 6).map(m => esc(m.name)).join(' · ')}</p><div class="meta"><span>${esc(pack.sourceFile || '')}</span><span>学科页展开</span></div></div>` : ''}
+    </div>`;
+}
 function viewBoard(){
   const b = boardById(state.boardPage || '');
   if (!b) return `<section class="page"><div class="page-head"><div><div class="kicker">知识库 · 板块</div><h1>板块未找到</h1><div class="sub">这个地址没有对应的板块。</div></div><div class="actions"><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div></div></section>`;
@@ -1257,6 +1267,7 @@ function viewBoard(){
       <div class="exam-row"><b>错在哪</b><span>${esc(b.exam.trap || '')}</span></div>
       <div class="exam-row"><b>先做哪道</b><span>${esc(b.exam.first || '')}</span></div>
     </div>` : ''}
+    ${relatedHtml(b, code)}
     <div class="section-title"><h2>知识卡</h2><p>${cards.length > 60 ? '列前 60 张，其余用顶部搜索直达' : '本板块全部可见卡'}</p></div>
     <div class="grid g4">${cards.length ? cards.slice(0,60).map(c => `<button class="card hover" data-action="open-card-page" data-id="${esc(c.id)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${esc(c.title)}</h3><div class="meta"><span>${esc(c.board)}</span><span>知识卡</span><span>打开 →</span></div></button>`).join('') : `<div class="card"><h3>本板块暂无卡片</h3><p class="footnote">卡片尚未归入这个板块，先在学科页看其他板块。</p></div>`}</div>
     <div class="section-title"><h2>题目</h2><p>${questions.length > 12 ? '列前 12 道，其余进练习按板块筛' : '本板块全部题'}</p></div>

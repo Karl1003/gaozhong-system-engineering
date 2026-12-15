@@ -288,10 +288,9 @@
     return `
   <section class="page">
     <div class="page-head">
-      <div><div class="kicker">解行相应</div><h1>解行相应</h1><div class="sub">六科为一级；每科固定两套分类：课本目录（人教A版 / 人教版 / 统编版）与知识板块（无机/有机、力学/电磁学等）。先选学科，再进板块；${boardCount} 个知识板块按现行教材口径保留。</div></div>
+      <div><div class="kicker">知识库</div><h1>解行相应</h1><div class="sub">六科 → 章 → 节；右边直接出这一节的卡、判据、板块与外部讲解。</div></div>
       <div class="actions"><span class="pill blue">${subjectCount} 学科</span><span class="pill teal">${boardCount} 板块</span><span class="pill amber">${visibleCards.toLocaleString('zh-CN')} 可见卡</span><span class="pill violet">${quizCount} 题</span></div>
     </div>
-    <div class="section-title"><h2>学科 · 章 · 节</h2><p>三级导航一屏看全；点一节，右边直接出这一节的图、三行话、判据与外部讲解</p></div>
     ${knPane(ctx, d)}
     <div class="logic-merge">
       <div class="logic-entry">

@@ -316,11 +316,11 @@ body .pin-tile { border-radius: calc(var(--radius, 12px) * .72); }
 
 @media (min-width: 1281px) {
   body:not(.no-right) .app.overview-mode {
-    grid-template-columns: 232px minmax(0, 1fr) 286px;
+    grid-template-columns: var(--rail-w,232px) minmax(0, 1fr) 286px;
   }
   body:not(.no-right) .app.overview-mode .right { display: grid; }
   body:not(.no-right).rail-compact .app.overview-mode {
-    grid-template-columns: 176px minmax(0, 1fr) 286px;
+    grid-template-columns: var(--rail-w,176px) minmax(0, 1fr) 286px;
   }
 }
 

@@ -221,6 +221,9 @@
 
 /* src: app-inline.css L1040-1040 | 置信度:中 */
 [data-wb-module="today"] .task-add{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+[data-wb-module="today"] .today-foot{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);display:grid;gap:2px}
+[data-wb-module="today"] .today-foot .mini-row{align-items:center;font-size:11.5px;padding:5px 0}
+[data-wb-module="today"] .today-foot .mini-row button{margin-left:auto}
 
 /* src: app-inline.css L1041-1041 | 置信度:中 */
 [data-wb-module="today"] .task-add .footnote{font-family:var(--mono);font-size:9px}
@@ -286,8 +289,7 @@
 .dash-block{position:relative;min-width:0;min-height:0;grid-column:span 2;transition:opacity .18s ease}
 .dash-block[data-block="tasks"]{grid-column:span 4}
 .dash-block[data-block="dock"]{grid-column:span 2}
-.dash.no-review .dash-block[data-block="method"],
-.dash.no-review .dash-block[data-block="practice"]{grid-column:span 3}
+.dash.no-review .dash-block[data-block="method"]{grid-column:span 6}
 .dash-block.is-dragging{opacity:.5;outline:1px dashed var(--teal-line);outline-offset:4px}
 .dash-block>.card{height:100%;display:flex;flex-direction:column}
 .dash-grip{position:absolute;top:6px;left:8px;z-index:3;width:18px;height:18px;line-height:16px;text-align:center;
@@ -303,8 +305,7 @@
   .dash{grid-template-columns:repeat(4,minmax(0,1fr))}
   .dash-block[data-block="tasks"]{grid-column:span 4}
   .dash-block[data-block="dock"]{grid-column:span 2}
-  .dash.no-review .dash-block[data-block="method"],
-  .dash.no-review .dash-block[data-block="practice"]{grid-column:span 2}
+  .dash.no-review .dash-block[data-block="method"]{grid-column:span 4}
   .rec-body{grid-template-columns:1fr}
   .rec-side{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px}
 }

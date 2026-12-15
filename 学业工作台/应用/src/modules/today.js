@@ -10,13 +10,13 @@
     kind: 'view',
     styleSlot: 'K1',
     data: ['tasks', 'review', 'methodOfDay', 'pins'],
-    version: '1.1.0'
+    version: '1.2.0'
   };
 
   const ORDER_KEY = 'wb-dash-today-order';
   const HIDE_KEY = 'wb-dash-today-hidden';
-  const BLOCK_NAME = { tasks: '今日任务', dock: '总览快捷', method: '今日方法', practice: '继续练习', review: '今日复习' };
-  const DEFAULT_ORDER = ['tasks', 'dock', 'method', 'practice', 'review'];
+  const BLOCK_NAME = { tasks: '今日任务', dock: '总览快捷', method: '今日方法' };
+  const DEFAULT_ORDER = ['tasks', 'dock', 'method'];
   const SUBJECT_NAME = { YW: '语文', SX: '数学', YY: '英语', WL: '物理', HX: '化学', SW: '生物', LJ: '逻辑与思维' };
 
   let recIdx = 0;
@@ -136,7 +136,7 @@
     });
 
     const bar = root.querySelector('#dashBar');
-    if (!dash.querySelector('.dash-block[data-block="review"]')) dash.classList.add('no-review');
+    dash.classList.add('no-review');
     const paintBar = () => {
       const now = readHidden();
       if (!bar) return;
@@ -254,12 +254,10 @@
       </svg>
       <div class="overview-copy">
         <div class="kicker">一体 · 总览 · ${ctx.helpers.esc(ctx.helpers.todayText())}</div>
-        <h1>总览</h1>
-        <p>今天只做三件事：把任务做完、把练习做一组、把到期卡复习掉。待办和常用工具都放在前面，其他入口在左侧栏。</p>
+        <h1>今天先做这一件</h1>
+        <p>做完下一件，再看练习和复习；其他入口在左侧栏。</p>
         <div class="overview-actions">
           <button class="btn" data-action="focus-next">开始下一件</button>
-          <button class="btn ghost" data-nav="practice">继续练习</button>
-          <button class="btn ghost" data-action="start-review">复习到期</button>
         </div>
       </div>
       <div class="overview-stats">
@@ -300,6 +298,10 @@
               </div>`).join('') : `<div class="empty"><b>今天还没有任务</b><span>先加一件十五分钟能收口的事，做完再添下一件。</span><button class="btn" data-action="add-task">＋ 新增第一项</button></div>`}
           </div>
           <div class="task-add"><button class="btn ghost small" data-action="add-task">＋ 新增任务</button><span class="footnote">想加几件就加几件，也可以随时删。</span></div>
+          <div class="today-foot">
+            <div class="mini-row"><span>练习</span><b>${p.practice.answered ? `已做 ${p.practice.answered} 题 · 正确率 ${p.practice.pct}%` : '还没开始'}</b><button class="btn ghost small" data-nav="practice">开始一组</button></div>
+            ${due.length ? `<div class="mini-row"><span>复习</span><b>到期 ${due.length} 张</b><button class="btn ghost small" data-action="start-review">先复习</button></div>` : ''}
+          </div>
         </div>
       </div>
 
@@ -327,27 +329,6 @@
           </div>
         </div>
       </div>
-
-      <div class="dash-block" data-block="practice">
-        ${head('practice')}
-        <div class="card status-mini">
-          <div class="section-title"><h2>继续练习</h2><p>从错题或薄弱学科开始</p></div>
-          <div class="mini">
-            <div class="mini-row"><span>已做</span><b>${p.practice.answered} 题</b></div>
-            <div class="mini-row"><span>正确率</span><b>${p.practice.answered ? p.practice.pct + '%' : '待开始'}</b></div>
-            <div class="mini-row"><span>错题</span><b>${p.practice.wrong} 道</b></div>
-          </div>
-          <div class="hero-actions" style="margin-top:10px"><button class="btn small" data-nav="practice">开始一组</button></div>
-        </div>
-      </div>
-
-      ${due.length ? `<div class="dash-block" data-block="review">
-        ${head('review')}
-        <div class="card review-panel">
-          <div class="section-title"><h2>今日复习</h2><p>到期 ${due.length} 张 · 先看最该回看的</p></div>
-          ${due.slice(0,5).map(x => `<div class="review-line"><span class="pill blue">${ctx.helpers.esc(x.card.subject)}</span><b>${ctx.helpers.esc(x.card.title)}</b><small>${ctx.helpers.esc(x.card.board)}</small><button class="btn ghost small" data-action="open-card-page" data-id="${ctx.helpers.esc(x.card.id)}">复习</button></div>`).join('')}
-        </div>
-      </div>` : ''}
     </div>
 
   </section>`;

@@ -920,8 +920,7 @@ body[data-theme="light"] .pill.violet{background:var(--violet-weak);border-color
   vertical-align:2px;
 }
 .page.overview .today-panel .section-title h2::before{content:"01 / "}
-.page.overview .status-mini .section-title h2::before{content:"03 / "}
-.page.overview .shortcut-dock .section-title h2::before{content:"04 / "}
+.page.overview .shortcut-dock .section-title h2::before{content:"02 / "}
 .section-title p{font-size:11.5px;color:var(--tx3)}
 .page-head .kicker{
   font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--clay);
@@ -1076,7 +1075,7 @@ body[data-theme="dark"] .method-of-day{background:var(--panel);border-color:var(
 .method-of-day .pill.amber{background:color-mix(in srgb,#b07a2c 11%,transparent);border-color:color-mix(in srgb,#b07a2c 28%,transparent);color:#996a20}
 .method-of-day .big{color:var(--tx);font-size:20px;margin:5px 0 4px}
 .method-of-day .big::before{
-  content:"02 / ";font-family:var(--mono);font-size:9px;
+  content:"03 / ";font-family:var(--mono);font-size:9px;
   color:var(--acc);letter-spacing:.12em;vertical-align:3px;
   margin-right:6px;
 }
@@ -2238,11 +2237,13 @@ button.logic-row:hover{background:var(--panel2)}
 .rail-tools{display:flex;justify-content:flex-end;gap:6px;margin:-6px 0 0}
 .rail-tools .theme-btn{width:26px;height:26px;font-size:12px}
 /* 侧栏与主界面交界：拖动改宽，双击复位 */
-.rail-resizer{position:absolute;top:10px;bottom:10px;right:-5px;width:10px;cursor:col-resize;z-index:40;border-radius:6px}
-.rail-resizer::after{content:'';position:absolute;top:0;bottom:0;left:4px;width:2px;border-radius:2px;background:transparent;transition:background .15s}
-.rail-resizer:hover::after,.rail-resizer.dragging::after{background:var(--acc)}
-.rail-resizer.dragging{background:rgba(127,127,127,.12)}
+.rail-resizer{position:absolute;top:10px;bottom:10px;right:0;width:8px;cursor:col-resize;z-index:60;border-radius:6px;touch-action:none}
+.rail-resizer::after{content:'';position:absolute;top:0;bottom:0;right:2px;width:2px;border-radius:2px;background:transparent;transition:background .15s}
+.rail-resizer:hover::after,.rail-resizer:focus-visible::after,body.rail-resizing .rail-resizer::after{background:var(--acc)}
+.rail-resizer:focus-visible{outline:none}
+body.rail-resizing,body.rail-resizing *{cursor:col-resize!important;user-select:none!important}
 body.rail-icon .rail-resizer{display:none}
+@media(max-width:760px){.rail-resizer{display:none}}
 /* 阅读条与就地阅读令牌 */
 .reading{font-size:var(--rd-size,16px);line-height:var(--rd-line,1.72)}
 .reading .sv-list,.reading .sv-table,.reading p,.reading ul,.reading ol{max-width:calc(var(--rd-measure,72) * 1ch)}

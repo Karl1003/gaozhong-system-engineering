@@ -49,6 +49,7 @@ description: 用于高中系统工程与学业工作台（守中致通）的任�
 |---|---|
 | 三维/视差/光标/昼夜/悬浮窗 | `workbench-fx` |
 | 地图→板块、公式→板块、课表导入、跨源消息 | `workbench-bridge` |
+| 内容源增删改、概念卡清理、章节边、卡↔工具 | `workbench-content` |
 | 收工复盘、批次规划、指标对比、改回 Skill | `workbench-evolve` |
 | 长上下文、提示词、harness、模型选型、外包 | `ai-workflow-engineering` |
 

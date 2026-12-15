@@ -1,7 +1,7 @@
 {
   "schema": "workbench/capability-registry/v1",
   "generated": "2026-12-15",
-  "version": "3.21.12-M5D47",
+  "version": "3.21.16-M5D51",
   "counts": {
     "modules": 10,
     "zones": 3,
@@ -12,13 +12,13 @@
     "skins": 4,
     "sharedApis": 8,
     "skills": 19,
-    "projectSkills": 9,
+    "projectSkills": 10,
     "workflows": 6
   },
   "content": {
     "boards": 43,
     "sections": 52,
-    "cards": 1891,
+    "cards": 1881,
     "quiz": 1123,
     "tables": 64,
     "elements": 118,
@@ -48,7 +48,7 @@
       "route": "#card",
       "kind": "view",
       "styleSlot": "K1",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "periodic",
@@ -104,7 +104,7 @@
       "route": "#today",
       "kind": "view",
       "styleSlot": "K1",
-      "version": "1.0.0"
+      "version": "1.2.0"
     }
   ],
   "zones": [
@@ -519,6 +519,11 @@
       "id": "workbench-bridge",
       "name": "workbench-bridge",
       "description": "学业工作台的内容互连与导入：地图四层到板块、公式/工具到解行相应、课表 Excel/CSV 导入、跨源 iframe 导航消息。当用户说「图要能跳板块」「公式库要和知识库连起来」「课表怎么导进来」「把外链内化」「板块和工具怎么互通」或改 m…"
+    },
+    {
+      "id": "workbench-content",
+      "name": "workbench-content",
+      "description": "用于学业工作台内容源仓的增删改、概念卡清理、板块与章节互连、卡片与工具互连、计数与哈希校准。触发词包括 content、概念卡、板块源、章节边、link-overrides、validate-content、build-data、conte…"
     },
     {
       "id": "workbench-evolve",

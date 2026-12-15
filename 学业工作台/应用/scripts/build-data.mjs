@@ -54,7 +54,7 @@ const KEY_ORDER = {
 };
 
 /** cards 数组项的固定键序（与旧 DATA.cards 一致） */
-const CARD_FIELDS = ['id', 'bid', 'subject', 'board', 'title'];
+const CARD_FIELDS = ['id', 'bid', 'subject', 'board', 'title', 'tools'];
 
 /** quiz.questions 数组项的固定键序（与旧 DATA.quiz.questions 一致） */
 const QUIZ_FIELDS = ['type', 'no', 'q', 'a', 'b', 'ans', 'exp', 'dim', 'lv'];
@@ -425,7 +425,7 @@ function stripVolatile(manifest, updatedAt) {
   return { ...manifest, updated: updatedAt, status: 'generated', products };
 }
 
-function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsDoc, quizList, boards, cards, subtablesDoc, sectionsDoc, tablesDoc, periodicDoc, logicDoc, logicMethodsDoc, debtDoc, productManifest, termsDoc, modelsDoc, report }) {
+function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsDoc, quizList, boards, cards, subtablesDoc, sectionsDoc, tablesDoc, periodicDoc, logicDoc, logicMethodsDoc, debtDoc, productManifest, termsDoc, modelsDoc, linkDoc, report }) {
   const updatedAt = (manifest && manifest.generatedAt) || (boardIndex && boardIndex.updated) || '';
   const counts = {
     boards: boards.length,
@@ -512,6 +512,29 @@ function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsD
     groups: (toolIndex && toolIndex.groups) || [],
     tools: ((toolIndex && toolIndex.tools) || []).map((t) => pick(t, ['id', 'title', 'group', 'status', 'folds', 'buttons', 'tables', 'route']))
   };
+
+  if (linkDoc && linkDoc.cards) {
+    const toolById = new Map(((toolIndex && toolIndex.tools) || []).map((t) => [t.id, t]));
+    const cardById = new Map(cards.map((c) => [c.id, c]));
+    for (const [cid, list] of Object.entries(linkDoc.cards)) {
+      const card = cardById.get(cid);
+      if (!card) {
+        report.error('content/indexes/link-overrides.json', `cards.${cid}`, '卡片不在板块源里');
+        continue;
+      }
+      const tools = [];
+      for (const item of Array.isArray(list) ? list : []) {
+        const id = typeof item === 'string' ? item : item && item.id;
+        const t = toolById.get(id);
+        if (!t) {
+          report.error('content/indexes/link-overrides.json', `cards.${cid}`, `工具 ${id} 不在 tool-index 里`);
+          continue;
+        }
+        tools.push({ id: t.id, title: t.title || t.id, route: t.route || '', why: (item && item.why) || '' });
+      }
+      if (tools.length) card.tools = tools;
+    }
+  }
 
   core.cards = cards.map((c) => pick(c, CARD_FIELDS));
 
@@ -819,6 +842,7 @@ function main() {
     }
   }
 
+  
   const quizList = quizDoc ? validateQuizFile(quizFile, quizDoc, report, root) : [];
   const methodsList = methodsDoc ? validateMethodsFile(methodsFile, methodsDoc, report, root) : [];
 
@@ -851,7 +875,7 @@ function main() {
   /* 4. 组装 */
   const { core } = buildCore({
     contentDir, root, manifest, boardIndex, toolIndex, methodsDoc, quizList, boards, cards,
-    subtablesDoc, sectionsDoc, tablesDoc, periodicDoc, logicDoc, logicMethodsDoc, debtDoc, productManifest, termsDoc, modelsDoc, report
+    subtablesDoc, sectionsDoc, tablesDoc, periodicDoc, logicDoc, logicMethodsDoc, debtDoc, productManifest, termsDoc, modelsDoc, linkDoc, report
   });
 
   const dataText = '/* 守中致通 · 数据核心 · 由 scripts/build-data.mjs 生成，请勿手改 */\n' +

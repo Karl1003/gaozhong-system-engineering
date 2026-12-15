@@ -8,7 +8,7 @@
     kind: 'view',
     styleSlot: 'K1',
     data: ['card'],
-    version: '1.0.0'
+    version: '1.1.0'
   };
 
   function mount(root, ctx) {
@@ -55,6 +55,9 @@ function render(ctx) {
     }
     const b = d.board;
     const qs = d.questions || [];
+    const ownTools = Array.isArray(c.tools) && c.tools.length ? c.tools : null;
+    const tools = ownTools || (b && Array.isArray(b.tools) ? b.tools : []);
+    const toolsWhy = ownTools ? '这张卡专用的工具，点开在本页内展开' : '这张卡所在板块要用到的工具，点开在本页内展开';
     const shadowUrl = d.shadowUrl || '';
     const bk = (window.__CARD_BOOK__ || {})[c.id] || null;
     const bkLine = bk ? [bk.book, bk.sec || bk.chap].filter(Boolean).join(' · ') : '';
@@ -80,7 +83,7 @@ function render(ctx) {
       <span class="state">${e(d.reviewStatus || '')}</span>
     </div>
     ${briefHtml(c, e)}
-    ${b && Array.isArray(b.tools) && b.tools.length ? `<div class="section-title"><h2>工具</h2><p>这张卡所在的板块要用到的工具，点开在本页内展开</p></div><div class="grid g4">${b.tools.map(t => `<button class="card hover" data-action="open-tool" data-id="${e(t.id)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${e(t.title)}</h3><p>${e(t.why || '')}</p><div class="meta"><span>${e(t.id)}</span><span>打开 →</span></div></button>`).join('')}</div>` : ''}
+    ${tools.length ? `<div class="section-title"><h2>工具</h2><p>${toolsWhy}</p></div><div class="grid g4">${tools.map(t => `<button class="card hover" data-action="open-tool" data-id="${e(t.id)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${e(t.title)}</h3><p>${e(t.why || '')}</p><div class="meta"><span>${e(t.id)}</span><span>打开 →</span></div></button>`).join('')}</div>` : ''}
     <details class="wb-detail"><summary>详述（题面级材料，平时收起）</summary>
       <div class="grid g2 reading" data-reading="card:${esc(c.id)}">${ctx.helpers.cardBodyHtml(c, d.item, !!d.loaded)}</div>
     </details>

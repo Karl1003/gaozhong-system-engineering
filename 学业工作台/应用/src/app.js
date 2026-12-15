@@ -1814,7 +1814,7 @@ function moduleCtx(){
         statusLabels: STATUS_LABEL,
         pins: state.pins,
         activeId: state.toolInline,
-        toolById: toolById, boards: DATA.boards.boards,
+        toolById: toolById, boards: DATA.boards.boards, cards: DATA.cards,
         embedUrl: toolEmbedUrl
       },
       build: {

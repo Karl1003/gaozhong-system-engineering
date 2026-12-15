@@ -72,17 +72,22 @@
   </div>`;
   }
 
-  function toolUseHtml(t, boards, esc) {
+  function toolUseHtml(t, boards, cards, esc) {
     const used = (Array.isArray(boards) ? boards : []).filter(function (b) {
       return Array.isArray(b.tools) && b.tools.some(function (x) { return x.id === t.id; });
     });
-    if (!used.length) return '';
-    return `<div class="tool-use"><span class="tool-use-label">用到的板块</span>${used.map(function (b) {
+    const usedCards = (Array.isArray(cards) ? cards : []).filter(function (c) {
+      return Array.isArray(c.tools) && c.tools.some(function (x) { return x.id === t.id; });
+    }).slice(0, 8);
+    if (!used.length && !usedCards.length) return '';
+    return `<div class="tool-use">${used.length ? `<span class="tool-use-label">用到的板块</span>${used.map(function (b) {
       return `<button class="own-chip sm" data-action="open-board" data-id="${esc(b.id)}">${esc(b.title)}</button>`;
-    }).join('')}</div>`;
+    }).join('')}` : ''}${usedCards.length ? `<span class="tool-use-label">用到的卡</span>${usedCards.map(function (c) {
+      return `<button class="own-chip sm" data-action="open-card-page" data-id="${esc(c.id)}">${esc(c.title)}</button>`;
+    }).join('')}` : ''}</div>`;
   }
 
-  function toolEmbedHtml(t, esc, tools, boards) {
+  function toolEmbedHtml(t, esc, tools, boards, cards) {
     const url = embedSrc(tools, t.id);
     return `<div class="tool-embed" id="toolEmbed">
       <div class="tool-embed-head">
@@ -92,7 +97,7 @@
           <button class="btn ghost small" data-action="close-tool-embed">收起</button>
         </div>
       </div>
-      ${toolUseHtml(t, boards, esc)}
+      ${toolUseHtml(t, boards, cards, esc)}
       <iframe src="${esc(url)}" title="${esc(t.title)} · 工作台内嵌" loading="eager" allow="clipboard-read; clipboard-write" onload="syncToolFrame(this)" onerror="this.style.display='none';var n=this.nextElementSibling;if(n){n.style.display='flex';}"></iframe>
       <div class="tool-embed-fallback" style="display:none">
         <div class="tool-embed-fallback-inner">
@@ -148,7 +153,7 @@
       <div class="actions"><span class="pill teal">${toolCount} 工具</span><span class="pill blue">${groups5.length} 组</span></div>
     </div>
     <div class="tool-group-row">${groupTiles}</div>
-    ${activeTool ? toolEmbedHtml(activeTool, esc, tools, tools.boards) : ''}
+    ${activeTool ? toolEmbedHtml(activeTool, esc, tools, tools.boards, tools.cards) : ''}
     <div class="card tool-common-card">
       <div class="section-title"><h2>常用 8 个</h2><p>${pinnedTools.length ? '先放你固定的，再按顺序补满' : '按工具箱默认顺序取前 8 个'}</p></div>
       <div class="tool-common">${common.map(function (t) { return toolCard(t, esc, groupLabels, statusLabels, pins); }).join('')}</div>

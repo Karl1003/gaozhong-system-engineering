@@ -34,15 +34,68 @@
   setTimeout(sync, 800);
 })();
 
-/* 侧栏只有两态：紧凑 176、图标 64；宽度写死，不做水平拖拽 */
+/* 侧栏三态：图标 64 固定，紧凑 176 默认，176–320 可水平拖拽 */
 (function bindRailWidth(){
-  const COMPACT = 176, ICON = 64;
+  const COMPACT = 176, ICON = 64, MIN = 176, MAX = 320;
+  const KEY = 'sz-prefs-rail-w-v1';
   const root = document.documentElement;
+  const handle = document.getElementById('railResizer');
+  const clamp = w => Math.min(MAX, Math.max(MIN, Math.round(w)));
+  const saved = () => {
+    try {
+      const n = Number(localStorage.getItem(KEY));
+      return n ? clamp(n) : COMPACT;
+    } catch (error) { return COMPACT; }
+  };
   const paint = () => {
     const on = !!((window.WBSettings && window.WBSettings.get()) || {}).railIcon;
-    root.style.setProperty('--rail-w', (on ? ICON : COMPACT) + 'px');
+    root.style.setProperty('--rail-w', (on ? ICON : saved()) + 'px');
     document.body.classList.toggle('rail-icon', on);
   };
+  const save = w => {
+    try { localStorage.setItem(KEY, String(clamp(w))); } catch (error) {}
+  };
+  if (handle) {
+    let dragging = false, startX = 0, startW = 0;
+    const onMove = event => {
+      if (!dragging) return;
+      root.style.setProperty('--rail-w', clamp(startW + event.clientX - startX) + 'px');
+    };
+    const stop = () => {
+      if (!dragging) return;
+      dragging = false;
+      document.body.classList.remove('rail-resizing');
+      document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerup', stop);
+      document.removeEventListener('pointercancel', stop);
+      const w = document.querySelector('.rail').getBoundingClientRect().width;
+      root.style.setProperty('--rail-w', clamp(w) + 'px');
+      save(w);
+    };
+    handle.addEventListener('pointerdown', event => {
+      if (document.body.classList.contains('rail-icon')) return;
+      dragging = true;
+      startX = event.clientX;
+      startW = document.querySelector('.rail').getBoundingClientRect().width;
+      document.body.classList.add('rail-resizing');
+      document.addEventListener('pointermove', onMove);
+      document.addEventListener('pointerup', stop);
+      document.addEventListener('pointercancel', stop);
+      event.preventDefault();
+    });
+    handle.addEventListener('dblclick', () => {
+      save(COMPACT);
+      root.style.setProperty('--rail-w', COMPACT + 'px');
+    });
+    handle.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      const current = document.querySelector('.rail').getBoundingClientRect().width;
+      const next = clamp(current + (event.key === 'ArrowRight' ? 16 : -16));
+      save(next);
+      root.style.setProperty('--rail-w', next + 'px');
+      event.preventDefault();
+    });
+  }
   window.addEventListener('wb:apply', paint);
   if (window.WBSettings && window.WBSettings.ready) paint();
   setTimeout(paint, 300);

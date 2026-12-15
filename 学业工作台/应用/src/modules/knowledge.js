@@ -84,8 +84,9 @@
     const line2 = `来路：${sec.up[0] ? sec.up[0].slice(0, 40) : '（本节没写上游）'}；去向：${sec.down[0] ? sec.down[0].slice(0, 40) : '（本节没写下游）'}。`;
     const line3 = `易错：${sec.errors[0] ? sec.errors[0].slice(0, 48) : '（本节没记易错）'}`;
     const judge = `合上地图能说出这一节 ${sec.nodes.length} 个节点谁先谁后，并各举一例，算学会。`;
-    const figHtml = briefs.length && window.WB_FIGURES && window.WB_FIGURES[briefs[0].brief.figure]
-      ? `<figure class="wb-figure" data-fig-slot><img data-fig-img src="${e(window.WB_FIGURES[briefs[0].brief.figure].src)}" alt="${e(sec.title)}"><figcaption>${e(sec.title)}</figcaption></figure>`
+    const figId = briefs.length ? [].concat(briefs[0].brief.figure)[0] : '';
+    const figHtml = figId && window.WB_FIGURES && window.WB_FIGURES[figId] && typeof figureBlock === 'function'
+      ? figureBlock(figId, sec.title)
       : (typeof mapGraph === 'function' ? mapGraph(sec.title, sec.nodes.slice(0, 8).map(n => ({ label: n.k })), { code: subj.code, compact: true }) : '');
     const resHtml = res.length
       ? res.map(r => `<a class="kn-res" href="${e(r.url)}" target="_blank" rel="noopener"><b>${e(r.platform)}</b><span>${e(r.duration || '')}${r.startEnd ? ' · ' + e(r.startEnd) : ''}</span><em>${e(r.usage || '外链')}</em></a>`).join('')

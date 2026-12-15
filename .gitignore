@@ -114,3 +114,5 @@
 
 # ---- 运行期日志与浏览器配置（可再生，不入库） ----
 /学业工作台/runtime/
+# 产品配图 PNG 要入库：figures.json 中 Commons 件含 PNG（2026-12-15）
+!学业工作台/应用/assets/figures/**/*.png

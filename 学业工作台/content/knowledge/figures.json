@@ -1,7 +1,7 @@
 {
  "version": "v2",
- "updated": "2026-12-14",
- "note": "配图唯一源：id/file/src/许可齐全才算并库；来源与许可见 收件箱/20261214-必修一配图-v2/来源与许可.md",
+ "updated": "2026-12-15",
+ "note": "配图唯一源：id/file/src/许可齐全才算并库；来源与许可见 收件箱/20261214-必修一配图-v2/来源与许可.md；2026-12-15 并入 Commons v3 共 9 件，许可与直链见 收件箱/20261214-必修一配图-v3/许可-commons.md",
  "items": [
   {
    "id": "ch-na",
@@ -1404,6 +1404,159 @@
    "source_url": "无",
    "license": "自生成(无第三方素材)",
    "attribution": "无"
+  },
+  {
+   "id": "hx-erlenmeyer-flask",
+   "file": "hx-erlenmeyer-flask.svg",
+   "src": "收件箱/20261214-必修一配图-v3/commons",
+   "title": "Erlenmeyer-flask",
+   "subject": "HX",
+   "kind": "apparatus",
+   "shows": "锥形瓶：三角锥形平底玻璃瓶",
+   "tags": [
+    "锥形瓶",
+    "反应容器"
+   ],
+   "source": "Wikimedia Commons",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Erlenmeyer-flask.svg",
+   "license": "CC0",
+   "attribution": "Gkai，CC0（Wikimedia Commons）"
+  },
+  {
+   "id": "sw-plant-cell",
+   "file": "sw-plant-cell.svg",
+   "src": "收件箱/20261214-必修一配图-v3/commons",
+   "title": "Plant cell structure-en",
+   "subject": "SW",
+   "kind": "structure",
+   "shows": "植物细胞：细胞壁、细胞膜、大液泡、叶绿体与细胞核",
+   "tags": [
+    "植物细胞",
+    "细胞结构"
+   ],
+   "source": "Wikimedia Commons",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Plant_cell_structure-en.svg",
+   "license": "Public domain",
+   "attribution": "LadyofHats，Public domain（Wikimedia Commons）"
+  },
+  {
+   "id": "sw-chloroplast",
+   "file": "sw-chloroplast.svg",
+   "src": "收件箱/20261214-必修一配图-v3/commons",
+   "title": "Chloroplast diagram bs plain",
+   "subject": "SW",
+   "kind": "structure",
+   "shows": "叶绿体：双层膜，内部有基粒（类囊体堆叠）",
+   "tags": [
+    "叶绿体",
+    "细胞器"
+   ],
+   "source": "Wikimedia Commons",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Chloroplast_diagram_bs_plain.svg",
+   "license": "Public domain",
+   "attribution": "self-made，Public domain（Wikimedia Commons）"
+  },
+  {
+   "id": "wl-vernier-caliper",
+   "file": "wl-vernier-caliper.svg",
+   "src": "收件箱/20261214-必修一配图-v3/commons",
+   "title": "Vernier caliper",
+   "subject": "WL",
+   "kind": "apparatus",
+   "shows": "游标卡尺：主尺、游标尺与内外测量爪",
+   "tags": [
+    "游标卡尺",
+    "长度测量"
+   ],
+   "source": "Wikimedia Commons",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Vernier_caliper.svg",
+   "license": "CC BY 2.5",
+   "attribution": "Joaquim Alves Gaspar, modified by ed g2s，CC BY 2.5（Wikimedia Commons）"
+  },
+  {
+   "id": "hx-volumetric-flask",
+   "file": "hx-volumetric-flask.png",
+   "src": "收件箱/20261214-必修一配图-v3/commons",
+   "title": "Kohlrausch volumetric flask",
+   "subject": "HX",
+   "kind": "apparatus",
+   "shows": "容量瓶：细颈梨形玻璃瓶，颈上有一条刻度线",
+   "tags": [
+    "容量瓶",
+    "定量仪器"
+   ],
+   "source": "Wikimedia Commons",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Kohlrausch_volumetric_flask.png",
+   "license": "Public domain",
+   "attribution": "ASTM，Public domain（Wikimedia Commons）"
+  },
+  {
+   "id": "hx-distillation",
+   "file": "hx-distillation.svg",
+   "src": "收件箱/20261214-必修一配图-v3/commons",
+   "title": "Simple distillation apparatus",
+   "subject": "HX",
+   "kind": "apparatus",
+   "shows": "蒸馏装置：蒸馏烧瓶、冷凝管、接引管与接收瓶的成套连接",
+   "tags": [
+    "蒸馏",
+    "分离提纯"
+   ],
+   "source": "Wikimedia Commons",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Simple_distillation_apparatus.svg",
+   "license": "Public domain",
+   "attribution": "Original PNG by User:Quantockgoblin, SVG adaptation by User:Slashme，Public domain（Wikimedia Commons）"
+  },
+  {
+   "id": "hx-burette",
+   "file": "hx-burette.png",
+   "src": "收件箱/20261214-必修一配图-v3/commons",
+   "title": "English-style burette (Alessandri 1895.8)",
+   "subject": "HX",
+   "kind": "apparatus",
+   "shows": "滴定管：细长带刻度管身与活塞（或玻璃珠）控制滴液",
+   "tags": [
+    "滴定管",
+    "定量仪器"
+   ],
+   "source": "Wikimedia Commons",
+   "source_url": "https://commons.wikimedia.org/wiki/File:English-style_burette_(Alessandri_1895.8).png",
+   "license": "Public domain",
+   "attribution": "valeg96，Public domain（Wikimedia Commons）"
+  },
+  {
+   "id": "sw-animal-cell",
+   "file": "sw-animal-cell.png",
+   "src": "收件箱/20261214-必修一配图-v3/commons",
+   "title": "Animal cell structure tr",
+   "subject": "SW",
+   "kind": "structure",
+   "shows": "动物细胞：细胞膜、细胞质、细胞核与主要细胞器",
+   "tags": [
+    "动物细胞",
+    "细胞结构"
+   ],
+   "source": "Wikimedia Commons",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Animal_cell_structure_tr.svg",
+   "license": "Public domain",
+   "attribution": "tr:User:infoCan，Public domain（Wikimedia Commons）"
+  },
+  {
+   "id": "sw-mitochondrion",
+   "file": "sw-mitochondrion.svg",
+   "src": "收件箱/20261214-必修一配图-v3/commons",
+   "title": "Animal mitochondrion diagram en",
+   "subject": "SW",
+   "kind": "structure",
+   "shows": "线粒体：双层膜，内膜向内折叠形成嵴",
+   "tags": [
+    "线粒体",
+    "细胞器"
+   ],
+   "source": "Wikimedia Commons",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Animal_mitochondrion_diagram_en.svg",
+   "license": "Public domain",
+   "attribution": "Mariana Ruiz Villarreal LadyofHats，Public domain（Wikimedia Commons）"
   }
  ]
 }

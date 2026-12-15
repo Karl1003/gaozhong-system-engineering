@@ -41,22 +41,39 @@ description: 用于高中系统工程与学业工作台（守中致通）的任�
 - 部署只在用户明确说“要部署”时执行，每周最多一次；手机版只在明确要求时处理。
 - 旧路径 `E:\Projects\utility-toolbox`、`legacy`、根目录 `工具箱`/`巧传成范`/`知识库`/`法依程式`/`建设区` 永久退场，不要恢复。
 
+## 能力包
+
+按任务再加载对应 Skill，不要在这份里重复它们的细节：
+
+| 任务 | Skill |
+|---|---|
+| 三维/视差/光标/昼夜/悬浮窗 | `workbench-fx` |
+| 地图→板块、公式→板块、课表导入、跨源消息 | `workbench-bridge` |
+| 收工复盘、批次规划、指标对比、改回 Skill | `workbench-evolve` |
+
 ## 工作流
 
 1. 在 `module-contract.json` 找到目标模块的 `source / style / data / acceptance`。
 2. 只改对应源；跨模块共享值先改契约或 `theme.css`。
-3. 停掉占用 `网页版` 的服务，再构建：
+3. 先跑对应专项脚本，再跑全闸门：
 
 ```powershell
 cd E:\高中系统工程\学业工作台\应用
-.\scripts\build-config.ps1
-.\scripts\build-web.ps1
-python .\scripts\check-engineering-contract.py
+node ..\..\本地AGENTS\.skills\workbench-fx\scripts\check-fx.mjs        # 动效/主题改动
+node ..\..\本地AGENTS\.skills\workbench-bridge\scripts\check-bridges.mjs # 互连/导入改动
+pwsh scripts\check-all.ps1                                             # 16 项，末行 FAIL 数
 ```
 
-4. 构建后至少检查：`网页版/index.html`、`网页版/zones/knowledge/index.html`、`网页版/zones/子台/模型台.html`、`网页版/zones/toolbox/index.html?embed=1#convert`。
-5. 页面可见的改动，用真实浏览器验证；不要只凭源码说“已完成”。
-6. 把结论写进 `学业工作台\更新日志.md`；若是长期决策，再写 `本地AGENTS\决策台账.md`。
+4. 要发版：改 `VERSION` 与 `config/workbench.json` 的 `version`（形如 `3.21.10-M5D45`），再构建：
+
+```powershell
+pwsh scripts\build-config.ps1
+.\scripts\build-web.ps1
+```
+
+5. 页面可见的改动，用真实浏览器验证或截图；不要只凭源码说“已完成”。
+6. 记账：`本地AGENTS\现在.md` 写本轮一句话＋证据；遗留进 `学业工作台\工作台账\未完成.md`；长期规则进 `本地AGENTS\决策台账.md`。
+7. 提交信息 `M5Dxx：动词短语`，正文写闸门数字；推送后核对 `HEAD` 与 `origin/main` 相同。
 
 ## 常见故障
 

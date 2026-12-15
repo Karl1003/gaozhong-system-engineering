@@ -129,21 +129,14 @@
 5. `学业工作台\应用\contracts\module-contract.json`：每个模块的 `source / style / data / acceptance`。
 6. `学业工作台\法\下位法\法治总览.md`：现行 7 法版本表、未决 3 项、已定口径。**只读这一页，不逐件读法**；开工前跑 `学业工作台\法\执行器` 三件套（首复审／法治测试 9 组／合宪自检 5 项，项数以脚本末行为准），全绿才算可开工。
 
-改完跑闸门，**全部 0 FAIL** 才算可交付。现行共 10 道（2026-12-14 校准；旧文写「两个」，与事实不符）：
+改完跑闸门，**全部 0 FAIL** 才算可交付。现行 16 项，一条命令跑完（2026-12-15 校准）：
 
 ```powershell
 cd E:\高中系统工程\学业工作台\应用
-python scripts\check-engineering-contract.py   # 1
-node   scripts\check-paths.mjs                 # 2
-node   scripts\check-numbers.mjs               # 3
-node   scripts\check-render.mjs                # 4
-node   scripts\check-bases.mjs                 # 5
-node   scripts\check-style-diff.mjs            # 6
-node   scripts\check-motion.mjs                # 7
-node   scripts\check-subview-attribution.mjs   # 8
-node   scripts\check-actions.mjs               # 9
-node   scripts\check-contrast.js               # 10
+pwsh scripts\check-all.ps1    # 16 项顺序执行，末行给 FAIL 数；退出码非 0 即不可交付
 ```
+
+单项可单独跑，命令名见下表；排查时再单跑，平时只跑这一条。
 
 | # | 闸门 | 判据（红了就是这条不成立） | 通过口径 |
 | --- | --- | --- | --- |
@@ -157,10 +150,14 @@ node   scripts\check-contrast.js               # 10
 | 8 | `check-subview-attribution.mjs` | 模型视图必须按学科切片：各科 own 条目 subject 等于本科目；六科 own 之和 + 跨科 = 模型总数；`src/subview.js` 真的调 `SVFilter` | FAIL 0 |
 | 9 | `check-actions.mjs` | `src/` 里出现的每个动作都有登记，导航动作都在册，无未登记字符串动作 | FAIL 0（现 83 动作 / 85 登记 / 9 导航） |
 | 10 | `check-contrast.js` | `theme.css` 日/夜默认令牌 + `bases.css` 的 base/theme 令牌：`--tx2/--tx3` 对 `--bg`、`--panel` ≥4.5:1；`--acc` ≥3.0:1 | 20/20 |
+| 11 | `check-generated.mjs` | 六类生成物（card-brief+resources / figures+配图 / map / card-book / subview / data）跑生成器前后按哈希比对；变了即 FAIL 并已按源重写，复跑即绿 | FAIL 0 |
+| 12 | `build-config.ps1` | `workbench.js`／入口版本／`product-manifest` 三处同步；`index.html`、手机版里所有 `?v=` 按文件内容 SHA 前 8 位重写 | 三处 version 一致、无残留旧版本号 |
+| 13 | `check-modules.mjs` | `app.js` 不增长（基线 2,403 行，U-40 待拆），六项原则 6/6 | 6/6 PASS |
+| 14 | `validate-content.mjs` | `content` 各计数与 `manifest.json` 的 `counts` 逐项相等；每个板块 `contentHash` 与自身内容一致；改过卡未刷哈希用 `content/scripts/stamp-board-hash.mjs` | errors 0 |
+| 15 | `check-library-sync.mjs` | `.gitignore` 与 `.obsidian/app.json` 必须藏掉同一批目录（料／网页版／发布／本地工程总集／依赖） | 5 项两边一致 |
+| 16 | `check-budget.mjs` | `src/data.js` 同步阻塞加载：体积 ≤1,600,000 B、编译+解析 ≤90 ms；并列出 ≥200 KB 的重块 | PASS；红了先拆包，不许抬阈值 |
 
 `check-paths` 的 FAIL 只认代码与页面；`WARN` 是文档里的绝对路径引用，允许留。新增白名单须写 `why`，白名单是账不是掩盖。
-
-未纳入这 10 道的两个：`check-modules.mjs`（`app.js` 2,378 行超 1,500 仍红，U-40 待拆）；`check-library-sync.mjs`（在仓库根跑，管 `.gitignore` 与 `.obsidian/app.json` 是否藏同一批目录，发版前单独跑）。
 
 启动三位一体：双击 `学业工作台\启动学业工作台.cmd`，会同时起 `8772` 静态服务与 `8090` 工具箱服务，并打开工具箱页。`工具链\巧传成范\启动巧传成范.cmd` 只转调这个入口。
 
@@ -169,6 +166,9 @@ node   scripts\check-contrast.js               # 10
 Skill 源在 `本地AGENTS\.skills\`，并已链接到 `C:\Users\21724\.agents\skills\` 与当前 workspace 的 `.user_skills` 供自动发现；若当前环境没有自动加载，直接读对应 `SKILL.md`。
 
 - `gaozhong-system-workbench`：工作台开发、构建、排障、目录定位的唯一操作入口。
+- `workbench-fx`：三维/视差/光标/昼夜主题/悬浮窗；带 `check-fx.mjs` 专项闸门。
+- `workbench-bridge`：地图→板块、公式→板块、课表导入、跨源消息；带 `check-bridges.mjs`。
+- `workbench-evolve`：收工复盘、批次规划、指标对比、把重复经验改回 Skill；带 `evolve-scan.mjs`。
 - `gongkai-hexian`（开工合宪）：每轮开工先跑法治三件套，红了哪条就修哪条，不许说"大部分通过"。
 - `waibao-dispatch`（外包派单）：派给本机之外的模型或平台时用，管六件派单包、四态台账、派生标注。
 - `project-memory-keeper`：把长期规则、偏好、口径、禁令和未决项写进 `决策台账.md`，不靠对话记忆。

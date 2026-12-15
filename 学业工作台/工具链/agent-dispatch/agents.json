@@ -16,7 +16,7 @@
       "launch": "D:\\Program Files\\Tencent\\Marvis\\Application\\1.60.3800.92\\Marvis.exe",
       "port": 9223,
       "verified": false,
-      "notes": "Electron 结构；数据在 C:\\Users\\21724\\.marvis（2.3GB 数据库 + 5.1GB 工作区）。待用 9223 重启验证选择器。"
+      "notes": "Electron 结构；数据在 C:\\Users\\21724\\.marvis（2.3GB 数据库 + 5.1GB 工作区）。实测常驻本地服务：10123/39100（MarvisHost，401 需会话令牌）、5284/5285（MarvisSvr，400）、5151（知识库）。未重启故无 CDP，需带 9223 重启后验证选择器。"
     },
     "workbuddy": {
       "name": "WorkBuddy",
@@ -24,7 +24,7 @@
       "launch": "D:\\Program Files\\wb\\WorkBuddy\\WorkBuddy.exe",
       "port": 9224,
       "verified": false,
-      "notes": "待验证。E:\\_工具缓存 下有 .workbuddy-* 工作目录。"
+      "notes": "实测常驻本地服务：18488/55719（404）、39099（401）；无 CDP。E:\\_工具缓存 下有 .workbuddy-* 工作目录。需带 9224 重启验证。"
     },
     "qianwen": {
       "name": "千问办公",

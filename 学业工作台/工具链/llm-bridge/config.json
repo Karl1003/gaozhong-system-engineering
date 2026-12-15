@@ -1,0 +1,17 @@
+{
+  "port": 8788,
+  "anthropicPort": 8791,
+  "upstream": {
+    "baseUrl": "https://api.deepseek.com/v1",
+    "apiKeyEnv": "DEEPSEEK_API_KEY",
+    "apiKeyFile": "key.txt",
+    "model": "deepseek-chat"
+  },
+  "mapModels": {
+    "deepseek-flash": "deepseek-chat",
+    "claude-sonnet-4-5-20250929": "deepseek-chat",
+    "claude-haiku-4-5": "deepseek-chat",
+    "claude-opus-4-5": "deepseek-reasoner",
+    "gpt-5-codex": "deepseek-chat"
+  }
+}

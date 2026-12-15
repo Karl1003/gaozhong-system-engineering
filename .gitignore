@@ -116,3 +116,9 @@
 /学业工作台/runtime/
 # 产品配图 PNG 要入库：figures.json 中 Commons 件含 PNG（2026-12-15）
 !学业工作台/应用/assets/figures/**/*.png
+
+# 产品字体要入库：config/fonts.css 引用 assets/fonts/*.woff2（2026-12-15）
+!学业工作台/应用/assets/fonts/**/*.woff2
+
+# 本地模型桥密钥（不入库）
+学业工作台/工具链/llm-bridge/key.txt

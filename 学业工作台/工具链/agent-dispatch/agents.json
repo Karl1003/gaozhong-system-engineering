@@ -31,8 +31,8 @@
       "kind": "cdp",
       "launch": "D:\\千问办公\\QwenWorkCN\\2.4.3-26120204\\QwenWorkCN.exe",
       "port": 9225,
-      "verified": false,
-      "notes": "待验证。"
+      "verified": true,
+      "notes": "已验：带 --remote-debugging-port=9225 启动后 /json/version 200，page target 为 file:///D:/千问办公/QwenWorkCN/2.4.3-…/index.html，title 千问办公。灌字与发送的选择器待首单实测。"
     },
     "zcode": {
       "name": "ZCode",

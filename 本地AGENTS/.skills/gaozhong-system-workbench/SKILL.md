@@ -51,6 +51,8 @@ description: 用于高中系统工程与学业工作台（守中致通）的任�
 | 地图→板块、公式→板块、课表导入、跨源消息 | `workbench-bridge` |
 | 收工复盘、批次规划、指标对比、改回 Skill | `workbench-evolve` |
 
+组合顺序：`gongkai-hexian` 开工 → 本 Skill 定位与改代码 → `workbench-fx` / `workbench-bridge` 做专项验证 → `workbench-evolve` 收工记账与立下一批。一次只走一条链，不跳步。
+
 ## 工作流
 
 1. 在 `module-contract.json` 找到目标模块的 `source / style / data / acceptance`。

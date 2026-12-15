@@ -734,11 +734,10 @@
       "old_big": "解析几何",
       "old_mid": "册级·选必一",
       "base": "数学B版选择性必修第一册\\第二章_平面解析几何 / 2.4_曲线与方程",
-      "ex": "一般地，这一曲线称为方程y＝x的曲线，方程y＝x称为这一曲线的方程．",
-      "kind": "OCR",
+      "ex": "在直角坐标系中，如果某曲线 C 上的点与一个二元方程 f(x,y)=0 的实数解建立了对应关系，那么这个方程称为曲线的方程，这条曲线称为方程的曲线。",
+      "kind": "OK",
       "glv": "B",
       "cat_lv": "C（册级粗分）",
-      "noncon": true,
       "term": {
         "en": "equation y=f(x)",
         "abbr": "y=f(x)",
@@ -753,7 +752,6 @@
       "cls126": "",
       "art19": "",
       "cross": "",
-      "noncon_reason": "OCR抽取残片·非概念名（2026-11-21 总台复核）",
       "bpath": "数学B版/数学B版选择性必修第一册/第二章_平面解析几何/2.4_曲线与方程.pdf",
       "blvl": "sec",
       "prov": {
@@ -2247,5 +2245,5 @@
       }
     }
   ],
-  "contentHash": "sha256:d4163e11b65cebfa1196c7dd1c23b923ae181cbdbc8423296ff8c2b7444b8d99"
+  "contentHash": "sha256:7b03517e650cc6d3da4c115b0406bddf03ba2fada36eea46c4e2b66bb6f957b1"
 }

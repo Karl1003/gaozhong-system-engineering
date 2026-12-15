@@ -14,12 +14,12 @@
     "title": "不等式",
     "code": "BD",
     "displayPrefix": "SX-BD",
-    "declaredCount": 34,
+    "declaredCount": 33,
     "template": "method",
     "status": "active",
     "route": "knowledge://board/SX-B08"
   },
-  "cardCount": 34,
+  "cardCount": 33,
   "cards": [
     {
       "id": "SX-GN-058",
@@ -335,48 +335,6 @@
       "prov": {
         "st": "fuzzy",
         "cov": 0.851,
-        "defHit": true,
-        "rev": "v13-8gram-r52"
-      }
-    },
-    {
-      "id": "SX-GN-266",
-      "anchor": "SX-C-0266",
-      "disp": "SX-BD-008",
-      "s": "数学",
-      "c": "点A在点B的右侧",
-      "disp_name": "点A在点B的右侧",
-      "board": "不等式",
-      "bid": "SX-B08",
-      "bcode": "BD",
-      "old_big": "数列与不等式",
-      "old_mid": "不等式",
-      "base": "数学B版必修第一册/第二章_等式与不等式 ／ 2.2_不等式",
-      "ex": "a＞b是指点A在点B的右侧．",
-      "kind": "OCR",
-      "glv": "B",
-      "cat_lv": "B（关键词规则）",
-      "noncon": true,
-      "term": {
-        "en": "point A is to the right of point B",
-        "abbr": "无通用简写",
-        "src": "数轴上的位置关系以文字表述，取自教材书写约定",
-        "lv": "B",
-        "src_type": "代工补全",
-        "src_name": "英文术语-数学.csv",
-        "gaokao": "",
-        "value": ""
-      },
-      "gsrc": null,
-      "cls126": "",
-      "art19": "",
-      "cross": "",
-      "noncon_reason": "OCR抽取残片·非概念名（2026-11-21 总台复核）",
-      "bpath": "数学B版/数学B版必修第一册/第二章_等式与不等式/2.2_不等式.pdf",
-      "blvl": "sec",
-      "prov": {
-        "st": "exact",
-        "cov": 1,
         "defHit": true,
         "rev": "v13-8gram-r52"
       }
@@ -1545,5 +1503,5 @@
       }
     }
   ],
-  "contentHash": "sha256:ea143223ff480be8d7023afefbb00e0d5a63e46099eb1423498ebaa6ac41b894"
+  "contentHash": "sha256:ef80e3388b42aed4032d4643f4515dd0853cb9b70531c60c4e1ea2020ad224eb"
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "content/v1",
   "kind": "content-manifest",
-  "generatedAt": "2026-12-15T06:26:12.970Z",
+  "generatedAt": "2026-12-15T13:42:16.378Z",
   "source": {
     "knowledge": "学业工作台-数据-v3.8.11.json",
     "build": "建设区/AI主题全景.html",
@@ -10,8 +10,8 @@
   },
   "counts": {
     "boards": 43,
-    "cardsInBoards": 1891,
-    "unassigned": 10,
+    "cardsInBoards": 1881,
+    "unassigned": 20,
     "cardsTotal": 1901,
     "quiz": 1123,
     "terms": 656,
@@ -30,26 +30,26 @@
     "HX-B05": "sha256:a62f7941ff3d210fc40ac74439f7854996eb9bda2a7465d3498939a15b09607e",
     "HX-B06": "sha256:f7b8675e040bd85d1bc06870c7ed69d5af2297230911d1fa115db688878da314",
     "HX-B07": "sha256:8cf7a645d473c14a26f78da87f0a5ac7a2d12931d22d43c6761f4134cb11618f",
-    "SW-B01": "sha256:18f7afd0e2c026cf8a6fddcf9ddffec6af887f3b8b082684e54e55dd8e0611bf",
-    "SW-B02": "sha256:9d4dd4b27388149bf8b04d08e773d03fd82ca01cc928ccf7c107e6abf6f79431",
+    "SW-B01": "sha256:85d3190a1edd29b086541fba17afe36a52e8a7f1569cf763c28d8873acc3cc9f",
+    "SW-B02": "sha256:bba212d1ba94d57759dec3d67b09c684531bc133887aa14fad9a4d5fc12765f9",
     "SW-B03": "sha256:8048c767c8758316bed0630ad351a433ad09766983426d4d48981cabaf8dd99d",
     "SW-B04": "sha256:c07b842cab3847aeb68450183ad4c61e4c0612cbd31b146d4fb0ef902501dd9c",
-    "SW-B05": "sha256:b74384483a34c19fb56753147d1c9f4a878c8ba4c8922763bc1179705d5ec32b",
-    "SW-B06": "sha256:56459e42f78eb4ee431c2ec20908dfa5194f7df2fcd772021df47870e778e6d7",
+    "SW-B05": "sha256:3162472a74b51019475a9ea6242457b3d9e6ac6ca478360f7017c184542ad5a0",
+    "SW-B06": "sha256:b3c38a7d215a7feea2e6f1073f4d616ac51c2f0ff949eb54d139deed42ad0248",
     "SW-B07": "sha256:f4fde4a28464852a3b61e042063e2a32c012d6a44ee1c2651a3f26cdf4d36ccd",
-    "SX-B01": "sha256:c7b8f33d5aba9b34bc32e03c7edd7234c85a962032999a42524e1973b5cf2e24",
-    "SX-B02": "sha256:12636afe1c86f4e8a7bd2d2f71ad76968d568623bb5c92c4d12c1480cc26162c",
+    "SX-B01": "sha256:fdc6561eb56cd4bb6ecf5fc079f09fbea8724d6c7d9651a68186a4e4c36ab7ec",
+    "SX-B02": "sha256:4c944895d94bf48f5426d1f2381f908b3e0e97c019eed99902fd5ecf285b8861",
     "SX-B03": "sha256:8cae15ab8e4e8d045f0efd0940ac0e70eafd2b94a194c288e74250972c244941",
-    "SX-B04": "sha256:fcc5ff2b544eacb6d20d580371daab799f9aaff314a1677871aed0bdfa0bc681",
-    "SX-B05": "sha256:31c180df5e3161d8b7cf3c353ab17af27df51162f307fb88481bd4edc25ceaf6",
-    "SX-B06": "sha256:d4163e11b65cebfa1196c7dd1c23b923ae181cbdbc8423296ff8c2b7444b8d99",
-    "SX-B07": "sha256:237840434fe3febcb364ceec554e7402ae5b4535440b4465132ecf59958a9471",
-    "SX-B08": "sha256:ea143223ff480be8d7023afefbb00e0d5a63e46099eb1423498ebaa6ac41b894",
+    "SX-B04": "sha256:82c4dbe91434ab46a7a4e69f53ce5b66294bf02b6bc354c99c15681d08ef64b9",
+    "SX-B05": "sha256:c82cc1d6cb8d3747642efc5a7efe85ecf452be0bf7b1d0300a07c194f1b6eb97",
+    "SX-B06": "sha256:7b03517e650cc6d3da4c115b0406bddf03ba2fada36eea46c4e2b66bb6f957b1",
+    "SX-B07": "sha256:0709f16a6cae135b9b34cc79465fc3fa6951a0628a50739a25228faf51a75108",
+    "SX-B08": "sha256:ef80e3388b42aed4032d4643f4515dd0853cb9b70531c60c4e1ea2020ad224eb",
     "SX-B09": "sha256:f8307b430c63982a3084ea1f307182540b198b30794c6f0b7947911cc6744a59",
     "WL-B01": "sha256:db2816916f9ea7424b1aae87e0243dcf7a437b0c1892449d0c76e40159541330",
     "WL-B02": "sha256:d3ec98fc17bce07bdc90b806ab70dd8a91bf970148b5a188a5c43e1d0915e87e",
     "WL-B03": "sha256:96bfd0a925e0eb66199e174e47c1625f99ca71d39af6b383751d1961ce56a6f8",
-    "WL-B04": "sha256:9882217788ddf4cb1ce5615622741ac1a483108177001ffc05e1f5983aadfe14",
+    "WL-B04": "sha256:5511bce931839984dc3b41132e65524ee6d5d7eff95f73247512ca6daa5a220c",
     "WL-B05": "sha256:0262515dc02c2f79ac3ea99219986f9c29606d45e74eae4de42bc80e856a9833",
     "WL-B06": "sha256:5fdd3f523f9ab0a8ce6d4afb66ecf01adefb3a53de18f056028c9ecb7b81bb55",
     "YW-B01": "sha256:1dd3590fca917a9643ca07c7e2420795380fa38f7313a8be4dcb94cda20ddd62",
@@ -125,14 +125,14 @@
       "title": "细胞生物学",
       "subject": "生物",
       "cards": 122,
-      "hash": "sha256:18f7afd0e2c026cf8a6fddcf9ddffec6af887f3b8b082684e54e55dd8e0611bf"
+      "hash": "sha256:85d3190a1edd29b086541fba17afe36a52e8a7f1569cf763c28d8873acc3cc9f"
     },
     {
       "id": "SW-B02",
       "title": "遗传学",
       "subject": "生物",
-      "cards": 37,
-      "hash": "sha256:9d4dd4b27388149bf8b04d08e773d03fd82ca01cc928ccf7c107e6abf6f79431"
+      "cards": 36,
+      "hash": "sha256:bba212d1ba94d57759dec3d67b09c684531bc133887aa14fad9a4d5fc12765f9"
     },
     {
       "id": "SW-B03",
@@ -153,14 +153,14 @@
       "title": "生态学",
       "subject": "生物",
       "cards": 37,
-      "hash": "sha256:b74384483a34c19fb56753147d1c9f4a878c8ba4c8922763bc1179705d5ec32b"
+      "hash": "sha256:3162472a74b51019475a9ea6242457b3d9e6ac6ca478360f7017c184542ad5a0"
     },
     {
       "id": "SW-B06",
       "title": "生物技术与工程",
       "subject": "生物",
-      "cards": 52,
-      "hash": "sha256:56459e42f78eb4ee431c2ec20908dfa5194f7df2fcd772021df47870e778e6d7"
+      "cards": 50,
+      "hash": "sha256:b3c38a7d215a7feea2e6f1073f4d616ac51c2f0ff949eb54d139deed42ad0248"
     },
     {
       "id": "SW-B07",
@@ -173,15 +173,15 @@
       "id": "SX-B01",
       "title": "集合、逻辑与数系",
       "subject": "数学",
-      "cards": 74,
-      "hash": "sha256:c7b8f33d5aba9b34bc32e03c7edd7234c85a962032999a42524e1973b5cf2e24"
+      "cards": 72,
+      "hash": "sha256:fdc6561eb56cd4bb6ecf5fc079f09fbea8724d6c7d9651a68186a4e4c36ab7ec"
     },
     {
       "id": "SX-B02",
       "title": "函数与分析",
       "subject": "数学",
       "cards": 77,
-      "hash": "sha256:12636afe1c86f4e8a7bd2d2f71ad76968d568623bb5c92c4d12c1480cc26162c"
+      "hash": "sha256:4c944895d94bf48f5426d1f2381f908b3e0e97c019eed99902fd5ecf285b8861"
     },
     {
       "id": "SX-B03",
@@ -194,36 +194,36 @@
       "id": "SX-B04",
       "title": "三角与向量",
       "subject": "数学",
-      "cards": 87,
-      "hash": "sha256:fcc5ff2b544eacb6d20d580371daab799f9aaff314a1677871aed0bdfa0bc681"
+      "cards": 85,
+      "hash": "sha256:82c4dbe91434ab46a7a4e69f53ce5b66294bf02b6bc354c99c15681d08ef64b9"
     },
     {
       "id": "SX-B05",
       "title": "立体几何",
       "subject": "数学",
       "cards": 42,
-      "hash": "sha256:31c180df5e3161d8b7cf3c353ab17af27df51162f307fb88481bd4edc25ceaf6"
+      "hash": "sha256:c82cc1d6cb8d3747642efc5a7efe85ecf452be0bf7b1d0300a07c194f1b6eb97"
     },
     {
       "id": "SX-B06",
       "title": "解析几何",
       "subject": "数学",
       "cards": 50,
-      "hash": "sha256:d4163e11b65cebfa1196c7dd1c23b923ae181cbdbc8423296ff8c2b7444b8d99"
+      "hash": "sha256:7b03517e650cc6d3da4c115b0406bddf03ba2fada36eea46c4e2b66bb6f957b1"
     },
     {
       "id": "SX-B07",
       "title": "概率与统计",
       "subject": "数学",
       "cards": 57,
-      "hash": "sha256:237840434fe3febcb364ceec554e7402ae5b4535440b4465132ecf59958a9471"
+      "hash": "sha256:0709f16a6cae135b9b34cc79465fc3fa6951a0628a50739a25228faf51a75108"
     },
     {
       "id": "SX-B08",
       "title": "不等式",
       "subject": "数学",
-      "cards": 34,
-      "hash": "sha256:ea143223ff480be8d7023afefbb00e0d5a63e46099eb1423498ebaa6ac41b894"
+      "cards": 33,
+      "hash": "sha256:ef80e3388b42aed4032d4643f4515dd0853cb9b70531c60c4e1ea2020ad224eb"
     },
     {
       "id": "SX-B09",
@@ -257,8 +257,8 @@
       "id": "WL-B04",
       "title": "电磁学",
       "subject": "物理",
-      "cards": 153,
-      "hash": "sha256:9882217788ddf4cb1ce5615622741ac1a483108177001ffc05e1f5983aadfe14"
+      "cards": 151,
+      "hash": "sha256:5511bce931839984dc3b41132e65524ee6d5d7eff95f73247512ca6daa5a220c"
     },
     {
       "id": "WL-B05",

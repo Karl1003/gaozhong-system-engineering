@@ -14,12 +14,12 @@
     "title": "集合、逻辑与数系",
     "code": "JL",
     "displayPrefix": "SX-JL",
-    "declaredCount": 74,
+    "declaredCount": 72,
     "template": "concept",
     "status": "active",
     "route": "knowledge://board/SX-B01"
   },
-  "cardCount": 74,
+  "cardCount": 72,
   "cards": [
     {
       "id": "SX-GN-030",
@@ -528,48 +528,6 @@
       }
     },
     {
-      "id": "SX-GN-044",
-      "anchor": "SX-C-0044",
-      "disp": "SX-JL-015",
-      "s": "数学",
-      "c": "集合A的一个特征性质",
-      "disp_name": "集合A的一个特征性质",
-      "board": "集合、逻辑与数系",
-      "bid": "SX-B01",
-      "bcode": "JL",
-      "old_big": "集合与逻辑",
-      "old_mid": "集合运算",
-      "base": "数学B版必修第一册\\第一章_集合与常用逻辑用语 / 1.1_集合",
-      "ex": "1.1 集合7 Q的元素都不具有这个性质，因此可以把Q表示为Q={x|x是两个整数的商}或Q={xx=mn，m∈Z，n∈Z，n≠0}.上述表示集合的方法中，大括号内竖线的左边是元素的形式，竖线的右边是只有这个集合中的元素才满足的性质.一般地，如果属于集合A的任意一个元素x都具有性质p（x），而不属于集合A的元素都不具有这个性质，则性质p（x）称为集合A的一个特征性质.此时，集合A可以用它的特征性质p（x）表示为{x|p（x）}.这种表示集合的方法，称为特征性质描述法，简称为描述法.例如，“一组对边平行且相等的四边形”是平行四边形的一个特征性质，因此所有平",
-      "kind": "OCR",
-      "glv": "B",
-      "cat_lv": "B（关键词规则）",
-      "noncon": true,
-      "term": {
-        "en": "characteristic property of a set A",
-        "abbr": "{x|p(x)}",
-        "src": "描述法规定用大括号加竖线写出元素形式与性质",
-        "lv": "B",
-        "src_type": "代工补全",
-        "src_name": "英文术语-数学.csv",
-        "gaokao": "",
-        "value": ""
-      },
-      "gsrc": null,
-      "cls126": "",
-      "art19": "",
-      "cross": "",
-      "noncon_reason": "OCR抽取残片·非概念名（2026-11-21 总台复核）",
-      "bpath": "数学B版/数学B版必修第一册/第一章_集合与常用逻辑用语/1.1_集合.pdf",
-      "blvl": "sec",
-      "prov": {
-        "st": "exact",
-        "cov": 1,
-        "defHit": true,
-        "rev": "v13-8gram-r52"
-      }
-    },
-    {
       "id": "SX-GN-049",
       "anchor": "SX-C-0049",
       "disp": "SX-JL-018",
@@ -706,48 +664,6 @@
         "st": "partial",
         "cov": 0.4,
         "defHit": false,
-        "rev": "v13-8gram-r52"
-      }
-    },
-    {
-      "id": "SX-GN-053",
-      "anchor": "SX-C-0053",
-      "disp": "SX-JL-022",
-      "s": "数学",
-      "c": "z的函数",
-      "disp_name": "z的函数",
-      "board": "集合、逻辑与数系",
-      "bid": "SX-B01",
-      "bcode": "JL",
-      "old_big": "集合与逻辑",
-      "old_mid": "册级·必修一",
-      "base": "数学B版必修第一册\\第三章_函数 / 3.1_函数的概念与性质",
-      "ex": "3.1 函数的概念与性质91 欧拉于1734年首先使用字母f表示函数，欧拉在他的著作《微分学》中给出的函数定义是：如果某变量，以如下的方式依赖于另一些变量，即当后面这些变量变化时，前者也随之变化，则称前面的变量是后面变量的函数.1851年，德国数学家黎曼给出的函数定义是：假定z是一个变量，它可以逐次取所有可能的实数值.如果对它的每一个值，都有未知量w的唯一的一个值与之对应，则w称为z的函数.人们通常称这样的定义为函数的“对应说”，因为定义中采用了“唯一的一个值与之对应”的说法.1939年，法国布尔巴基学派在集合论的基础上给出了如下函数的定义：设E和F是两",
-      "kind": "OCR",
-      "glv": "B",
-      "cat_lv": "C（册级粗分）",
-      "noncon": true,
-      "term": {
-        "en": "function of a variable",
-        "abbr": "z",
-        "src": "黎曼给出的函数定义中用字母 z 表示随之变化的变量",
-        "lv": "B",
-        "src_type": "代工补全",
-        "src_name": "英文术语-数学.csv",
-        "gaokao": "",
-        "value": ""
-      },
-      "gsrc": null,
-      "cls126": "",
-      "art19": "",
-      "cross": "",
-      "noncon_reason": "OCR抽取残片·非概念名（2026-11-21 总台复核）",
-      "bpath": "数学B版/数学B版必修第一册/第三章_函数/3.1_函数的概念与性质.pdf",
-      "blvl": "sec",
-      "prov": {
-        "st": "exact",
-        "cov": 1,
-        "defHit": true,
         "rev": "v13-8gram-r52"
       }
     },
@@ -3302,5 +3218,5 @@
       }
     }
   ],
-  "contentHash": "sha256:c7b8f33d5aba9b34bc32e03c7edd7234c85a962032999a42524e1973b5cf2e24"
+  "contentHash": "sha256:fdc6561eb56cd4bb6ecf5fc079f09fbea8724d6c7d9651a68186a4e4c36ab7ec"
 }

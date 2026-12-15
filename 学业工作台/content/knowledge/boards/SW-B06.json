@@ -14,12 +14,12 @@
     "title": "生物技术与工程",
     "code": "JS",
     "displayPrefix": "SW-JS",
-    "declaredCount": 52,
+    "declaredCount": 50,
     "template": "concept",
     "status": "active",
     "route": "knowledge://board/SW-B06"
   },
-  "cardCount": 52,
+  "cardCount": 50,
   "cards": [
     {
       "id": "SW-GN-039",
@@ -205,48 +205,6 @@
       }
     },
     {
-      "id": "SW-GN-230",
-      "anchor": "SW-C-0230",
-      "disp": "SW-JS-006",
-      "s": "生物",
-      "c": "人类有着共同的命运和相同",
-      "disp_name": "人类有着共同的命运和相同",
-      "board": "生物技术与工程",
-      "bid": "SW-B06",
-      "bcode": "JS",
-      "old_big": "生物技术与实验",
-      "old_mid": "册级·选必三",
-      "base": "生物选择性必修3生物技术与工程_按节拆分\\生物选择性必修3生物技术与工程\\00_封面与目录与科学家访谈 / 科学家访谈",
-      "ex": "“共需”是指人类有着共同的命运和相同的需求，即都需要了解我们自身，了解人类健康的奥秘，这将有助于我们认识生命的起源、进化和",
-      "kind": "FRAG",
-      "glv": "B",
-      "cat_lv": "C（册级粗分）",
-      "noncon": true,
-      "term": {
-        "en": "common destiny and needs of mankind",
-        "abbr": "无通用简写",
-        "src": "取自教材原表述，无专属缩写；「人类的共同命运与相同需求」为伦理原则表述",
-        "lv": "B",
-        "src_type": "代工补全",
-        "src_name": "英文术语-生物.csv",
-        "gaokao": "",
-        "value": ""
-      },
-      "gsrc": null,
-      "cls126": "",
-      "art19": "",
-      "cross": "",
-      "noncon_reason": "片段抽取（kind=FRAG）：原句仅截到主干定义句的前半段，未构成可独立命名的概念名；2026-11-27 复核保留隐藏，待 OUT-14 回稿整条重抽。",
-      "bpath": "生物/生物选择性必修3生物技术与工程_按节拆分/生物选择性必修3生物技术与工程/00_封面与目录与科学家访谈/科学家访谈.pdf",
-      "blvl": "sec",
-      "prov": {
-        "st": "exact",
-        "cov": 1,
-        "defHit": true,
-        "rev": "v13-8gram-r52"
-      }
-    },
-    {
       "id": "SW-GN-233",
       "anchor": "SW-C-0233",
       "disp": "SW-JS-007",
@@ -330,48 +288,6 @@
       "art19": "",
       "cross": "",
       "bpath": "生物/生物选择性必修3生物技术与工程_按节拆分/生物选择性必修3生物技术与工程/第1章_发酵工程/第2节_微生物的培养技术及应用.pdf",
-      "blvl": "sec",
-      "prov": {
-        "st": "exact",
-        "cov": 1,
-        "defHit": true,
-        "rev": "v13-8gram-r52"
-      }
-    },
-    {
-      "id": "SW-GN-235",
-      "anchor": "SW-C-0235",
-      "disp": "SW-JS-009",
-      "s": "生物",
-      "c": "共为",
-      "disp_name": "共为",
-      "board": "生物技术与工程",
-      "bid": "SW-B06",
-      "bcode": "JS",
-      "old_big": "生物技术与实验",
-      "old_mid": "册级·选必三",
-      "base": "生物选择性必修3生物技术与工程_按节拆分\\生物选择性必修3生物技术与工程\\00_封面与目录与科学家访谈 / 科学家访谈",
-      "ex": "“共为”是指全人类的事理当由全世界的科学家一起来做。",
-      "kind": "FRAG",
-      "glv": "B",
-      "cat_lv": "C（册级粗分）",
-      "noncon": true,
-      "term": {
-        "en": "joint efforts of scientists worldwide",
-        "abbr": "无通用简写",
-        "src": "学科通行词源表述，不设缩写；「人类基因组计划的共为原则」为伦理原则表述",
-        "lv": "B",
-        "src_type": "代工补全",
-        "src_name": "英文术语-生物.csv",
-        "gaokao": "",
-        "value": ""
-      },
-      "gsrc": null,
-      "cls126": "",
-      "art19": "",
-      "cross": "",
-      "noncon_reason": "片段抽取（kind=FRAG）：原句仅截到主干定义句的前半段，未构成可独立命名的概念名；2026-11-27 复核保留隐藏，待 OUT-14 回稿整条重抽。",
-      "bpath": "生物/生物选择性必修3生物技术与工程_按节拆分/生物选择性必修3生物技术与工程/00_封面与目录与科学家访谈/科学家访谈.pdf",
       "blvl": "sec",
       "prov": {
         "st": "exact",
@@ -2344,5 +2260,5 @@
       }
     }
   ],
-  "contentHash": "sha256:56459e42f78eb4ee431c2ec20908dfa5194f7df2fcd772021df47870e778e6d7"
+  "contentHash": "sha256:b3c38a7d215a7feea2e6f1073f4d616ac51c2f0ff949eb54d139deed42ad0248"
 }

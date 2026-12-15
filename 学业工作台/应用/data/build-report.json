@@ -1,16 +1,16 @@
 {
   "schema": "build-data-report/v1",
-  "generatedAt": "2026-12-15T06:26:12.970Z",
+  "generatedAt": "2026-12-15T13:42:16.378Z",
   "counts": {
     "boards": 43,
-    "cards": 1891,
+    "cards": 1881,
     "questions": 1123,
     "methods": 18,
     "tools": 17
   },
   "ledger": {
     "boards": 43,
-    "cards": 1891,
+    "cards": 1881,
     "questions": 1123,
     "methods": 18,
     "tools": 17
@@ -18,7 +18,7 @@
   "outputs": [
     {
       "file": "src/data.js",
-      "bytes": 1564864
+      "bytes": 1577291
     },
     {
       "file": "data/card-content/HX-B01.js",
@@ -50,11 +50,11 @@
     },
     {
       "file": "data/card-content/SW-B01.js",
-      "bytes": 197352
+      "bytes": 197248
     },
     {
       "file": "data/card-content/SW-B02.js",
-      "bytes": 52472
+      "bytes": 51842
     },
     {
       "file": "data/card-content/SW-B03.js",
@@ -66,11 +66,11 @@
     },
     {
       "file": "data/card-content/SW-B05.js",
-      "bytes": 57766
+      "bytes": 57717
     },
     {
       "file": "data/card-content/SW-B06.js",
-      "bytes": 79229
+      "bytes": 77752
     },
     {
       "file": "data/card-content/SW-B07.js",
@@ -78,11 +78,11 @@
     },
     {
       "file": "data/card-content/SX-B01.js",
-      "bytes": 100515
+      "bytes": 98078
     },
     {
       "file": "data/card-content/SX-B02.js",
-      "bytes": 108292
+      "bytes": 107826
     },
     {
       "file": "data/card-content/SX-B03.js",
@@ -90,23 +90,23 @@
     },
     {
       "file": "data/card-content/SX-B04.js",
-      "bytes": 113069
+      "bytes": 110601
     },
     {
       "file": "data/card-content/SX-B05.js",
-      "bytes": 58535
+      "bytes": 58556
     },
     {
       "file": "data/card-content/SX-B06.js",
-      "bytes": 67904
+      "bytes": 68005
     },
     {
       "file": "data/card-content/SX-B07.js",
-      "bytes": 76142
+      "bytes": 75974
     },
     {
       "file": "data/card-content/SX-B08.js",
-      "bytes": 45295
+      "bytes": 44804
     },
     {
       "file": "data/card-content/SX-B09.js",
@@ -126,7 +126,7 @@
     },
     {
       "file": "data/card-content/WL-B04.js",
-      "bytes": 244114
+      "bytes": 242722
     },
     {
       "file": "data/card-content/WL-B05.js",
@@ -194,7 +194,7 @@
     },
     {
       "file": "data/card-content/UNASSIGNED.js",
-      "bytes": 12881
+      "bytes": 21518
     }
   ]
 }

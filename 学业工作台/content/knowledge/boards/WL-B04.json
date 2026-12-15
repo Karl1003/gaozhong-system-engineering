@@ -14,12 +14,12 @@
     "title": "电磁学",
     "code": "DC",
     "displayPrefix": "WL-DC",
-    "declaredCount": 153,
+    "declaredCount": 151,
     "template": "concept",
     "status": "active",
     "route": "knowledge://board/WL-B04"
   },
-  "cardCount": 153,
+  "cardCount": 151,
   "cards": [
     {
       "id": "WL-GN-069",
@@ -3474,90 +3474,6 @@
       "art19": "",
       "cross": "",
       "bpath": "物理/物理选择性必修第二册_按节拆分/物理选择性必修第二册/03_第三章_交变电流/01_1_交变电流.pdf",
-      "blvl": "sec",
-      "prov": {
-        "st": "exact",
-        "cov": 1,
-        "defHit": true,
-        "rev": "v13-8gram-r52"
-      }
-    },
-    {
-      "id": "WL-GN-355",
-      "anchor": "WL-C-0355",
-      "disp": "WL-DC-077",
-      "s": "物理",
-      "c": "传感器不仅可应用于高温",
-      "disp_name": "传感器不仅可应用于高温",
-      "board": "电磁学",
-      "bid": "WL-B04",
-      "bcode": "DC",
-      "old_big": "电磁学",
-      "old_mid": "电路",
-      "base": "物理选择性必修第二册_按节拆分\\物理选择性必修第二册\\05_第五章_传感器 / 01_1_认识传感器",
-      "ex": "这里所说的“超人”的本领是指传感器不仅可应用于高温、高压、辐射等恶劣环境，还可检测出人类五官不能感知的各种信息，如微弱的磁、电、离子和射线的信息等。",
-      "kind": "FRAG",
-      "glv": "B",
-      "cat_lv": "B（关键词规则）",
-      "noncon": true,
-      "term": {
-        "en": "sensor application in harsh environments",
-        "abbr": "无通用简写",
-        "src": "应用描述性表述，无字母符号",
-        "lv": "B",
-        "src_type": "代工补全",
-        "src_name": "英文术语-物理.csv",
-        "gaokao": "",
-        "value": ""
-      },
-      "gsrc": null,
-      "cls126": "",
-      "art19": "",
-      "cross": "",
-      "noncon_reason": "片段抽取（kind=FRAG）：原句仅截到主干定义句的前半段，未构成可独立命名的概念名；2026-11-27 复核保留隐藏，待 OUT-14 回稿整条重抽。",
-      "bpath": "物理/物理选择性必修第二册_按节拆分/物理选择性必修第二册/05_第五章_传感器/01_1_认识传感器.pdf",
-      "blvl": "sec",
-      "prov": {
-        "st": "exact",
-        "cov": 1,
-        "defHit": true,
-        "rev": "v13-8gram-r52"
-      }
-    },
-    {
-      "id": "WL-GN-356",
-      "anchor": "WL-C-0356",
-      "disp": "WL-DC-078",
-      "s": "物理",
-      "c": "保证供电线路可靠地工作",
-      "disp_name": "保证供电线路可靠地工作",
-      "board": "电磁学",
-      "bid": "WL-B04",
-      "bcode": "DC",
-      "old_big": "电磁学",
-      "old_mid": "册级·选必二",
-      "base": "物理选择性必修第二册_按节拆分\\物理选择性必修第二册\\03_第三章_交变电流 / 04_4_电能的输送",
-      "ex": "输送电能的基本要求是可靠、保质、经济。可靠，是指保证供电线路可靠地工作，故障少。保质，就是保证电能的质量——电压和频率稳定。",
-      "kind": "FRAG",
-      "glv": "B",
-      "cat_lv": "C（册级粗分）",
-      "noncon": true,
-      "term": {
-        "en": "reliable operation of transmission lines",
-        "abbr": "无通用简写",
-        "src": "要求类表述，无字母符号",
-        "lv": "B",
-        "src_type": "代工补全",
-        "src_name": "英文术语-物理.csv",
-        "gaokao": "",
-        "value": ""
-      },
-      "gsrc": null,
-      "cls126": "",
-      "art19": "",
-      "cross": "",
-      "noncon_reason": "片段抽取（kind=FRAG）：原句仅截到主干定义句的前半段，未构成可独立命名的概念名；2026-11-27 复核保留隐藏，待 OUT-14 回稿整条重抽。",
-      "bpath": "物理/物理选择性必修第二册_按节拆分/物理选择性必修第二册/03_第三章_交变电流/04_4_电能的输送.pdf",
       "blvl": "sec",
       "prov": {
         "st": "exact",
@@ -7048,5 +6964,5 @@
       }
     }
   ],
-  "contentHash": "sha256:9882217788ddf4cb1ce5615622741ac1a483108177001ffc05e1f5983aadfe14"
+  "contentHash": "sha256:5511bce931839984dc3b41132e65524ee6d5d7eff95f73247512ca6daa5a220c"
 }

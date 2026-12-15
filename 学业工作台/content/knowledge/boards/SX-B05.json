@@ -918,19 +918,18 @@
       "anchor": "SX-C-0146",
       "disp": "SX-LT-020",
       "s": "数学",
-      "c": "直线l在平面",
-      "disp_name": "直线l在平面",
+      "c": "直线在平面内",
+      "disp_name": "直线在平面内",
       "board": "立体几何",
       "bid": "SX-B05",
       "bcode": "LT",
       "old_big": "立体几何",
       "old_mid": "册级·必修四",
       "base": "数学B版必修第四册\\第十一章_立体几何初步 / 11.1_空间几何体",
-      "ex": "点A，B确定的直线l上的所有点都在平面α内，这称为直线l在平面α内（或平面α过直线l），记作l⊂α．",
-      "kind": "OCR",
+      "ex": "点 A，B 确定的直线 l 上的所有点都在平面 α 内，称为直线 l 在平面 α 内（或平面 α 过直线 l），记作 l⊂α。",
+      "kind": "OK",
       "glv": "B",
       "cat_lv": "C（册级粗分）",
-      "noncon": true,
       "term": {
         "en": "line l in plane",
         "abbr": "l⊂α",
@@ -945,7 +944,6 @@
       "cls126": "OCR 还原后重归",
       "art19": "",
       "cross": "",
-      "noncon_reason": "OCR抽取残片·非概念名（2026-11-21 总台复核）",
       "bpath": "数学B版/数学B版必修第四册/第十一章_立体几何初步/11.1_空间几何体.pdf",
       "blvl": "sec",
       "prov": {
@@ -960,19 +958,18 @@
       "anchor": "SX-C-0147",
       "disp": "SX-LT-021",
       "s": "数学",
-      "c": "直线m在平面",
-      "disp_name": "直线m在平面",
+      "c": "直线在平面外",
+      "disp_name": "直线在平面外",
       "board": "立体几何",
       "bid": "SX-B05",
       "bcode": "LT",
       "old_big": "立体几何",
       "old_mid": "册级·必修四",
       "base": "数学B版必修第四册\\第十一章_立体几何初步 / 11.1_空间几何体",
-      "ex": "点B，B1确定的直线m上至少有一个点不在平面α内，这称为直线m在平面α外，记作m⊄α．",
-      "kind": "OCR",
+      "ex": "点 B，B1 确定的直线 m 上至少有一个点不在平面 α 内，称为直线 m 在平面 α 外，记作 m⊄α。",
+      "kind": "OK",
       "glv": "B",
       "cat_lv": "C（册级粗分）",
-      "noncon": true,
       "term": {
         "en": "line m in plane",
         "abbr": "m⊂β",
@@ -987,7 +984,6 @@
       "cls126": "OCR 还原后重归",
       "art19": "",
       "cross": "",
-      "noncon_reason": "OCR抽取残片·非概念名（2026-11-21 总台复核）",
       "bpath": "数学B版/数学B版必修第四册/第十一章_立体几何初步/11.1_空间几何体.pdf",
       "blvl": "sec",
       "prov": {
@@ -1892,5 +1888,5 @@
       }
     }
   ],
-  "contentHash": "sha256:31c180df5e3161d8b7cf3c353ab17af27df51162f307fb88481bd4edc25ceaf6"
+  "contentHash": "sha256:c82cc1d6cb8d3747642efc5a7efe85ecf452be0bf7b1d0300a07c194f1b6eb97"
 }

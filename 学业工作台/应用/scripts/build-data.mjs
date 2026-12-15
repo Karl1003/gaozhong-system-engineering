@@ -62,7 +62,7 @@ const QUIZ_FIELDS = ['type', 'no', 'q', 'a', 'b', 'ans', 'exp', 'dim', 'lv'];
 /** 台账计数（数据契约.md），仅用于 --check 报告与 --strict-counts */
 const LEDGER = {
   boards: 43,
-  cards: 1891,
+  cards: 1881,
   questions: 1123,
   methods: 18,
   tools: 17

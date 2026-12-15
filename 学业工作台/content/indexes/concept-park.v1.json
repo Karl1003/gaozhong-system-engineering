@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "kind": "concept-park",
+  "updated": "2026-12-15",
+  "note": "概念卡清理第一批：只移出 OCR/FRAG 明显残片，保留可能是真概念但标题待修的条目。移出不是删除，卡片进 unassigned.json，仍可按 id 找回。",
+  "cards": [
+    { "id": "SW-GN-230", "reason": "FRAG 残片：标题是半句，不是概念名" },
+    { "id": "SW-GN-235", "reason": "FRAG 残片：标题是半句，不是概念名" },
+    { "id": "SW-GN-229", "reason": "FRAG 残片：标题只有“共有”，无独立含义" },
+    { "id": "SX-GN-044", "reason": "OCR 残片：标题是教材句子片段" },
+    { "id": "SX-GN-053", "reason": "OCR 残片：标题是公式片段" },
+    { "id": "SX-GN-111", "reason": "OCR 残片：标题是句子片段" },
+    { "id": "SX-GN-267", "reason": "OCR 残片：标题是句子片段" },
+    { "id": "SX-GN-266", "reason": "OCR 残片：是大小关系的解释句，不是概念名" },
+    { "id": "WL-GN-355", "reason": "FRAG 残片：标题是半句，不是概念名" },
+    { "id": "WL-GN-356", "reason": "FRAG 残片：标题是半句，不是概念名" }
+  ]
+}

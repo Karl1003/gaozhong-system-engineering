@@ -477,7 +477,14 @@ function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsD
     routeScheme: 'methods://method/<id>',
     actions: (methodsDoc && Array.isArray(methodsDoc.actions)) ? methodsDoc.actions : [],
     methods: (Array.isArray(methodsDoc) ? methodsDoc : (methodsDoc && methodsDoc.methods) || [])
-      .map((m) => pick(m, ['id', 'kind', 'action', 'title', 'when', 'steps', 'failure', 'source', 'route']))
+      .map((m) => pick(m, ['id', 'kind', 'action', 'title', 'when', 'steps', 'failure', 'source', 'route'])),
+    subjectMethods: ((methodsDoc && methodsDoc.subjectMethods) || []).map((p) => ({
+      code: p.code,
+      subject: p.subject,
+      sourceFile: p.sourceFile,
+      sourcePath: p.sourcePath,
+      items: (p.items || []).map((m) => pick(m, ['id', 'name', 'oneLine', 'useIn', 'steps', 'sourcePage', 'sourceFile']))
+    }))
   };
 
   core.boards = {
@@ -485,7 +492,7 @@ function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsD
     generatedFrom: 'content/indexes/board-index.json',
     updated: (boardIndex && boardIndex.updated) || updatedAt,
     total: boards.length,
-    boards: boards.map((b) => pick(b, ['id', 'subject', 'title', 'count', 'template', 'status', 'route']))
+    boards: boards.map((b) => pick(b, ['id', 'subject', 'title', 'count', 'template', 'status', 'route', 'exam']))
   };
 
   core.tools = {
@@ -731,6 +738,8 @@ function main() {
     const ib = order.has(b.id) ? order.get(b.id) : Number.MAX_SAFE_INTEGER;
     return ia === ib ? a.id.localeCompare(b.id) : ia - ib;
   });
+  const examById = new Map(((boardIndex && boardIndex.boards) || []).filter((b) => b.exam).map((b) => [b.id, b.exam]));
+  for (const b of boards) if (examById.has(b.id)) b.exam = examById.get(b.id);
 
   const quizList = quizDoc ? validateQuizFile(quizFile, quizDoc, report, root) : [];
   const methodsList = methodsDoc ? validateMethodsFile(methodsFile, methodsDoc, report, root) : [];

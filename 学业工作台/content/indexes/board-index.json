@@ -1,7 +1,7 @@
 {
   "schema": "board-index/v1",
   "generatedFrom": "content/knowledge/boards/*.json",
-  "updated": "2026-12-06",
+  "updated": "2026-12-15",
   "total": 43,
   "boards": [
     {
@@ -11,7 +11,16 @@
       "count": 117,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/HX-B01"
+      "route": "knowledge://board/HX-B01",
+      "exam": {
+        "what": "必修一的分类、离子反应、氧化还原、钠氯铁与物质的量",
+        "how": [
+          "选择题判物质分类与离子方程式正误",
+          "计算题用物质的量、气体摩尔体积"
+        ],
+        "trap": "离子方程式错拆漏拆、氧化还原配平错",
+        "first": "先做物质分类与离子方程式选择题"
+      }
     },
     {
       "id": "HX-B02",
@@ -20,7 +29,16 @@
       "count": 73,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/HX-B02"
+      "route": "knowledge://board/HX-B02",
+      "exam": {
+        "what": "必修一第四章：原子结构、元素周期律、化学键",
+        "how": [
+          "选择题判微粒结构与周期律递变",
+          "填空题写电子式、判断键型"
+        ],
+        "trap": "共价键与离子键判错、电子式漏电子",
+        "first": "先做周期律递变规律的选择题"
+      }
     },
     {
       "id": "HX-B03",
@@ -29,7 +47,16 @@
       "count": 38,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/HX-B03"
+      "route": "knowledge://board/HX-B03",
+      "exam": {
+        "what": "该板块出处全在必修二与选必1，必修一无内容，待核",
+        "how": [
+          "必修一不设该板块题型，待核",
+          "册次归属待核"
+        ],
+        "trap": "待核",
+        "first": "待核"
+      }
     },
     {
       "id": "HX-B04",
@@ -38,7 +65,16 @@
       "count": 19,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/HX-B04"
+      "route": "knowledge://board/HX-B04",
+      "exam": {
+        "what": "该板块出处全在必修二与选必1，必修一无内容，待核",
+        "how": [
+          "必修一不设该板块题型，待核",
+          "册次归属待核"
+        ],
+        "trap": "待核",
+        "first": "待核"
+      }
     },
     {
       "id": "HX-B05",
@@ -47,7 +83,16 @@
       "count": 58,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/HX-B05"
+      "route": "knowledge://board/HX-B05",
+      "exam": {
+        "what": "该板块出处全在必修二与选必3，必修一无内容，待核",
+        "how": [
+          "必修一不设该板块题型，待核",
+          "册次归属待核"
+        ],
+        "trap": "待核",
+        "first": "待核"
+      }
     },
     {
       "id": "HX-B06",
@@ -56,7 +101,16 @@
       "count": 24,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/HX-B06"
+      "route": "knowledge://board/HX-B06",
+      "exam": {
+        "what": "该板块出处全在选必3，必修一仅1条疑似错挂，待核",
+        "how": [
+          "必修一不设该板块题型，待核",
+          "册次归属待核"
+        ],
+        "trap": "待核",
+        "first": "待核"
+      }
     },
     {
       "id": "HX-B07",
@@ -65,7 +119,16 @@
       "count": 13,
       "template": "experiment",
       "status": "active",
-      "route": "knowledge://board/HX-B07"
+      "route": "knowledge://board/HX-B07",
+      "exam": {
+        "what": "必修一只考配一定浓度溶液与铁的性质两个实验活动",
+        "how": [
+          "实验题考配制步骤与误差分析",
+          "性质实验题考现象与结论"
+        ],
+        "trap": "定容、洗涤、读数误差方向判反",
+        "first": "先做溶液配制的误差分析题"
+      }
     },
     {
       "id": "SW-B01",
@@ -74,7 +137,16 @@
       "count": 122,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/SW-B01"
+      "route": "knowledge://board/SW-B01",
+      "exam": {
+        "what": "必修一的分子组成、细胞结构、物质运输、增殖与分化",
+        "how": [
+          "选择题考结构与功能对应",
+          "图表题读运输与分裂数据"
+        ],
+        "trap": "把协助扩散与主动运输的条件记混",
+        "first": "先做细胞结构与功能匹配题"
+      }
     },
     {
       "id": "SW-B02",
@@ -83,7 +155,16 @@
       "count": 37,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/SW-B02"
+      "route": "knowledge://board/SW-B02",
+      "exam": {
+        "what": "该板块出处全在必修2，必修一无内容，待核",
+        "how": [
+          "必修一不设该板块题型，待核",
+          "册次归属待核"
+        ],
+        "trap": "待核",
+        "first": "待核"
+      }
     },
     {
       "id": "SW-B03",
@@ -92,7 +173,16 @@
       "count": 58,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/SW-B03"
+      "route": "knowledge://board/SW-B03",
+      "exam": {
+        "what": "该板块出处全在必修2与选必2，必修一无内容，待核",
+        "how": [
+          "必修一不设该板块题型，待核",
+          "册次归属待核"
+        ],
+        "trap": "待核",
+        "first": "待核"
+      }
     },
     {
       "id": "SW-B04",

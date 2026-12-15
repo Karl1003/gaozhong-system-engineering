@@ -887,22 +887,18 @@ function subjectLogicMapHtml(code){
     </div>`;
 }
 function subjectMethodsHtml(code){
-  const boards = subjectBoards(code);
-  const ids = [];
-  boards.forEach(b => {
-    const id = METHOD_FOR_BOARD_OVERRIDE[b.id] || METHOD_FOR_BOARD[b.template];
-    if (id && !ids.includes(id)) ids.push(id);
-  });
-  const list = ids.map(methodById).filter(Boolean);
-  if (!list.length) return '';
+  const pack = ((DATA.methods || {}).subjectMethods || []).find(p => p.code === code);
+  if (!pack || !(pack.items || []).length) {
+    return `<div class="card"><div class="kicker">本科方法</div><h3>本科应试方法待补</h3><p class="footnote">正在按《高中思想方法导引》分册抽取，到位一科上线一科；系统工程那套判定器留在「方法」总页，不占学科位置。</p></div>`;
+  }
   return `
     <div class="grid g3">
-      ${list.map(m => `<div class="card">
-        <div class="top"><span class="pill teal">${esc(m.action === 'diverge' ? '想全' : m.action === 'validate' ? '验收' : '拆清')}</span><span class="pill">${esc(m.title)}</span></div>
-        <h3>${esc(m.title)}</h3>
-        <p class="footnote" style="margin:6px 0">用在：${esc(m.when || '')}</p>
+      ${pack.items.map(m => `<div class="card">
+        <div class="top"><span class="pill teal">应试</span><span class="pill">${esc(m.sourcePage || '出处待核')}</span></div>
+        <h3>${esc(m.name)}</h3>
+        <p class="footnote" style="margin:6px 0">${esc(m.oneLine || '')}</p>
         <div class="meta"><span>${(m.steps || []).slice(0, 4).map(esc).join(' · ')}</span></div>
-        <p class="footnote" style="margin:8px 0 0;color:var(--amber)">失效：${esc(m.failure || '')}</p>
+        <p class="footnote" style="margin:8px 0 0;color:var(--amber)">用在：${esc((m.useIn || []).join('；'))}</p>
       </div>`).join('')}
     </div>`;
 }
@@ -1159,7 +1155,7 @@ function viewSubject(){
   if (ansN) avail.push({k:'answer',n:'答题模板'});
   avail.push({k:'tax',n:'目录与板块'});
   if (only('logic')) secs.push(secBlock(code, 'logic', '本科逻辑地图', SEC_CHAIN[code] || '', () => subjectLogicMapHtml(code), boards.length + ' 个板块 · ' + cards + ' 张卡'));
-  if (only('methods')) secs.push(secBlock(code, 'methods', '本科在用的思维方法', '由本科学科特点对上方法库；每张带失效条件，别只记名字', () => subjectMethodsHtml(code), ''));
+  if (only('methods')) secs.push(secBlock(code, 'methods', '本科在用的思维方法', '取自《高中思想方法导引》本科分册；每条写清考场上怎么用、出处哪一页', () => subjectMethodsHtml(code), ''));
   if (only('views')) secs.push(secBlock(code, 'views', '本科视图', '原六个独立台已拆进本页；点开只加载本科这一组数据', () => svEntryCards(code), ''));
   if (code !== 'YW' && code !== 'YY') {
     if (labN && only('labs')) secs.push(secBlock(code, 'labs', '必修一实验卡', labN + ' 张 · 器材、步骤、现象、结论、易错', () => labCardsHtml(code), ''));
@@ -1254,6 +1250,13 @@ function viewBoard(){
       <div><div class="kicker">知识库 · ${esc(b.subject)} · 板块</div><h1>${esc(b.title)}</h1><div class="sub">${cards.length} 张可见卡 · ${questions.length} 道题；卡片点开抽屉，题目可单题开练。</div></div>
       <div class="actions"><span class="pill blue">${esc(b.subject)}</span><span class="pill teal">${cards.length} 卡</span><span class="pill amber">${questions.length} 题</span><button class="btn ghost small" data-action="practice-board" data-board="${esc(b.id)}">开始本板块练习</button><button class="btn ghost small" data-action="open-subject" data-subject="${code}">← ${esc(b.subject)}</button></div>
     </div>
+    ${b.exam ? `<div class="section-title"><h2>应试四行</h2><p>考什么 · 怎么考 · 错在哪 · 先做哪道</p></div>
+    <div class="card exam-block">
+      <div class="exam-row"><b>考什么</b><span>${esc(b.exam.what || '')}</span></div>
+      <div class="exam-row"><b>怎么考</b><span>${esc((b.exam.how || []).join('；'))}</span></div>
+      <div class="exam-row"><b>错在哪</b><span>${esc(b.exam.trap || '')}</span></div>
+      <div class="exam-row"><b>先做哪道</b><span>${esc(b.exam.first || '')}</span></div>
+    </div>` : ''}
     <div class="section-title"><h2>知识卡</h2><p>${cards.length > 60 ? '列前 60 张，其余用顶部搜索直达' : '本板块全部可见卡'}</p></div>
     <div class="grid g4">${cards.length ? cards.slice(0,60).map(c => `<button class="card hover" data-action="open-card-page" data-id="${esc(c.id)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${esc(c.title)}</h3><div class="meta"><span>${esc(c.board)}</span><span>知识卡</span><span>打开 →</span></div></button>`).join('') : `<div class="card"><h3>本板块暂无卡片</h3><p class="footnote">卡片尚未归入这个板块，先在学科页看其他板块。</p></div>`}</div>
     <div class="section-title"><h2>题目</h2><p>${questions.length > 12 ? '列前 12 道，其余进练习按板块筛' : '本板块全部题'}</p></div>

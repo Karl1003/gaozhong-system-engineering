@@ -424,3 +424,8 @@ html[data-base="paper"] .page-head .sub,
 html[data-base="paper"] .kicker,
 html[data-base="paper"] .footnote { color: var(--tx2) !important; }html[data-base="paper"] body svg { filter: grayscale(1) !important; }html[data-base="paper"] { --teal: #3a3a3a; --blue: #4a4a4a; --amber: #4f4f4f; --violet: #4a4a4a; --pink: #4a4a4a; --green: #3a3a3a; }html[data-base="paper"] { --brand: #141414 !important; --brand-pin: #141414 !important; --clay-weak: transparent !important; }html[data-base="paper"] .brand-mark { color: #141414 !important; }
 html[data-base="paper"] .brand-mark .mark-pin { fill: #141414 !important; }
+/* 板块应试四行：标签窄列 + 正文宽列，行间 8px，不抢知识卡 */
+.exam-block{display:grid;gap:8px;padding:14px 16px}
+.exam-row{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:start}
+.exam-row b{color:var(--acc);font-weight:600;font-size:12px;letter-spacing:.04em}
+.exam-row span{color:var(--tx2);font-size:13px;line-height:1.6}

@@ -509,10 +509,27 @@
           <div class="schedule-actions">
             <span class="muted small" id="scheduleHint">点击单元格填写课程或任务；留空即为空课。窄屏可左右滑动查看全周。</span>
             <div class="tool-actions">
+              <button class="btn ghost sm" id="scheduleImport" type="button">导入 CSV / 粘贴</button>
+              <input type="file" id="scheduleFile" accept=".csv,.txt,text/csv,text/plain" hidden />
               <button class="btn ghost sm" id="scheduleExportCsv" type="button">导出 CSV</button>
               <button class="btn ghost sm" id="scheduleClear" type="button">清空本周</button>
             </div>
           </div>
+          <details class="mini-config" id="scheduleImportBox">
+            <summary>
+              <span class="mini-config-title">导入课表</span>
+              <span class="mini-config-note">Excel 选中区域复制后粘贴，或选 CSV；xlsx 请先另存 CSV</span>
+            </summary>
+            <div class="mini-config-body">
+              <p class="muted small">两种写法都认：① 第一行是「周一…周日」，第一列是节次或时间；② 每行「星期,节次,课程」。表头行会跳过，空单元格不覆盖。</p>
+              <textarea id="scheduleImportText" rows="7" spellcheck="false" placeholder="周一,周二,周三,周四,周五&#10;第1节,数学,语文,英语,物理,化学&#10;第2节,语文,数学,物理,英语,生物"></textarea>
+              <div class="config-actions">
+                <button class="btn sm" id="scheduleImportApply" type="button">解析并覆盖本周</button>
+                <button class="btn ghost sm" id="scheduleFilePick" type="button">选择 CSV 文件</button>
+                <span class="muted small" id="scheduleImportStatus">覆盖前会再确认一次。</span>
+              </div>
+            </div>
+          </details>
           <details class="mini-config" id="scheduleConfig">
             <summary>
               <span class="mini-config-title">节次与时间</span>

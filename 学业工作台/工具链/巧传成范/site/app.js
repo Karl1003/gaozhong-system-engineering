@@ -1335,6 +1335,134 @@
       copyText(text, '课程表已复制到剪贴板');
     }
   }
+  function scheduleImportTable(text) {
+    var lines = String(text || '').replace(/^\uFEFF/, '').split(/\r?\n/);
+    var rows = [];
+    lines.forEach(function (line) {
+      if (!line.trim()) return;
+      var cells = [], cell = '', quoted = false;
+      for (var i = 0; i < line.length; i++) {
+        var ch = line.charAt(i);
+        if (quoted) {
+          if (ch === '"') {
+            if (line.charAt(i + 1) === '"') { cell += '"'; i++; } else quoted = false;
+          } else cell += ch;
+        } else if (ch === '"') quoted = true;
+        else if (ch === ',' || ch === '\t') { cells.push(cell); cell = ''; }
+        else cell += ch;
+      }
+      cells.push(cell);
+      rows.push(cells.map(function (item) { return String(item).replace(/\u00a0/g, ' ').trim(); }));
+    });
+    return rows;
+  }
+  function scheduleDayIndex(value) {
+    var text = String(value || '').replace(/\s/g, '');
+    var match = /(?:周|星期)([一二三四五六日天])/.exec(text);
+    var map = { '一': 0, '二': 1, '三': 2, '四': 3, '五': 4, '六': 5, '日': 6, '天': 6 };
+    if (match) return map[match[1]];
+    match = /^([1-7])$/.exec(text);
+    return match ? Number(match[1]) - 1 : -1;
+  }
+  function schedulePeriodIndex(value, fallback) {
+    var text = String(value || '').replace(/\s/g, '');
+    var match = /^第?(\d{1,2})节?$/.exec(text);
+    if (match) return Number(match[1]) - 1;
+    var time = scheduleParseLoose(text.split(/[–\-~—]/)[0]);
+    if (time) {
+      for (var i = 0; i < SCHEDULE_PERIODS.length; i++) if (SCHEDULE_PERIODS[i].start === time) return i;
+    }
+    for (var j = 0; j < SCHEDULE_PERIODS.length; j++) if (SCHEDULE_PERIODS[j].no === text) return j;
+    return fallback;
+  }
+  function scheduleEnsurePeriods(maxIndex, timeText) {
+    var changed = false;
+    while (SCHEDULE_PERIODS.length <= maxIndex) {
+      var last = SCHEDULE_PERIODS[SCHEDULE_PERIODS.length - 1];
+      var start = scheduleParseLoose(timeText) || (last ? last.end : '08:00');
+      var end = scheduleAddMinutes(start, 45);
+      SCHEDULE_PERIODS.push({ no: String(SCHEDULE_PERIODS.length + 1), start: start, end: end, time: start });
+      changed = true;
+    }
+    if (changed) scheduleSavePeriods();
+  }
+  function scheduleImportApply(text) {
+    var rows = scheduleImportTable(text);
+    if (rows.length < 2) throw new Error('至少要有表头和一行课');
+    var header = rows[0];
+    var dayCols = [];
+    header.forEach(function (cell, index) {
+      var day = scheduleDayIndex(cell);
+      if (day >= 0) dayCols.push({ day: day, col: index });
+    });
+    var cells = {}, used = 0, maxPeriod = -1;
+    if (dayCols.length >= 2) {
+      for (var r = 1; r < rows.length; r++) {
+        var row = rows[r];
+        if (!row.length || !row.join('').trim()) continue;
+        var pIndex = schedulePeriodIndex(row[0], r - 1);
+        if (pIndex < 0) continue;
+        scheduleEnsurePeriods(pIndex, row[0]);
+        if (pIndex > maxPeriod) maxPeriod = pIndex;
+        dayCols.forEach(function (item) {
+          var value = String(row[item.col] || '').trim().slice(0, 24);
+          if (value) { cells[item.day + '-' + pIndex] = value; used++; }
+        });
+      }
+    } else {
+      var colDay = -1, colPeriod = -1, colText = -1;
+      header.forEach(function (cell, index) {
+        if (colDay < 0 && /^(星期|周几|day)$/i.test(cell.replace(/\s/g, ''))) colDay = index;
+        else if (colPeriod < 0 && /^(节次|第几节|节|period)$/i.test(cell.replace(/\s/g, ''))) colPeriod = index;
+        else if (colText < 0 && /(课程|内容|任务|course|subject)/i.test(cell)) colText = index;
+      });
+      if (colDay < 0 || colPeriod < 0 || colText < 0) throw new Error('没认出表头：请用「周一…周日」做表头，或写成「星期,节次,课程」三列');
+      for (var k = 1; k < rows.length; k++) {
+        var line = rows[k];
+        var day = scheduleDayIndex(line[colDay]);
+        var periodIndex = schedulePeriodIndex(line[colPeriod], -1);
+        var value = String(line[colText] || '').trim().slice(0, 24);
+        if (day < 0 || periodIndex < 0 || !value) continue;
+        scheduleEnsurePeriods(periodIndex, line[colPeriod]);
+        if (periodIndex > maxPeriod) maxPeriod = periodIndex;
+        cells[day + '-' + periodIndex] = value;
+        used++;
+      }
+    }
+    if (!used) throw new Error('解析到 0 格课：检查第一列是不是节次/时间，表头有没有周一…周日');
+    var existing = scheduleWeekData(false);
+    var existingCount = Object.keys(existing).length;
+    if (existingCount && !window.confirm('本周已有 ' + existingCount + ' 格，导入会整体覆盖，继续？')) return 0;
+    SCHEDULE_DATA[scheduleCurrentWeek()] = cells;
+    scheduleSave();
+    scheduleRender();
+    if (typeof updateConsoleSchedule === 'function') updateConsoleSchedule();
+    return used;
+  }
+  function scheduleImportStatus(message, bad) {
+    var box = $('#scheduleImportStatus');
+    if (!box) return;
+    box.textContent = message;
+    box.style.color = bad ? 'var(--danger, #b33)' : '';
+  }
+  function scheduleImportFromFile(file) {
+    if (!file) return;
+    if (file.size > 512 * 1024) { scheduleImportStatus('文件超过 512 KB，先截出课表部分', true); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var text = String(reader.result || '');
+      var box = $('#scheduleImportText');
+      if (box) box.value = text.slice(0, 200000);
+      try {
+        var used = scheduleImportApply(text);
+        if (used) scheduleImportStatus('已导入 ' + used + ' 格，覆盖本周');
+      } catch (error) {
+        scheduleImportStatus(error.message || '导入失败', true);
+      }
+    };
+    reader.onerror = function () { scheduleImportStatus('文件没读出来，换 CSV 或直接粘贴', true); };
+    reader.readAsText(file, 'utf-8');
+  }
   if ($('#schedulePrev')) $('#schedulePrev').addEventListener('click', function () {
     SCHEDULE_WEEK = scheduleAddDays(scheduleCurrentWeek(), -7);
     scheduleRender();
@@ -1358,6 +1486,29 @@
     scheduleSave();
   });
   if ($('#scheduleExportCsv')) $('#scheduleExportCsv').addEventListener('click', scheduleDownload);
+  if ($('#scheduleImport')) $('#scheduleImport').addEventListener('click', function () {
+    var box = $('#scheduleImportBox');
+    if (box) box.open = true;
+    var textarea = $('#scheduleImportText');
+    if (textarea) textarea.focus();
+  });
+  if ($('#scheduleFilePick')) $('#scheduleFilePick').addEventListener('click', function () {
+    var input = $('#scheduleFile');
+    if (input) input.click();
+  });
+  if ($('#scheduleFile')) $('#scheduleFile').addEventListener('change', function () {
+    scheduleImportFromFile(this.files && this.files[0]);
+    this.value = '';
+  });
+  if ($('#scheduleImportApply')) $('#scheduleImportApply').addEventListener('click', function () {
+    var textarea = $('#scheduleImportText');
+    try {
+      var used = scheduleImportApply(textarea ? textarea.value : '');
+      if (used) scheduleImportStatus('已导入 ' + used + ' 格，覆盖本周');
+    } catch (error) {
+      scheduleImportStatus(error.message || '导入失败', true);
+    }
+  });
   if ($('#scheduleClear')) $('#scheduleClear').addEventListener('click', function () {
     if (!window.confirm('清空本周课程表？本机保存的当前周内容会被删除。')) return;
     SCHEDULE_DATA[scheduleCurrentWeek()] = {};
@@ -11353,7 +11504,7 @@
     var links = formulaBridgeLinks(item);
     var from = (note.from || item.from || []).slice(0, 5);
     var methods = (note.methods || item.methods || []).slice(0, 5);
-    if (!steps.length && !links.length && !from.length) return '';
+    if (!steps.length && !links.length && !from.length && !item.topic) return '';
     var parts = [];
     if (from.length) {
       parts.push('<div class="formula-chain" aria-label="推导链">' +
@@ -11395,11 +11546,33 @@
             '<span class="formula-link-type">' + resEsc(link.type) + '</span></button>';
         }).join('') + '</div></div>');
     }
+    if (item.topic) {
+      parts.push('<div class="btn-row formula-board-row">' +
+        '<button class="btn ghost sm" id="formulaToBoard" type="button" data-query="' + resEsc(item.topic) + '">去解行相应 · ' + resEsc(item.topic) + '</button>' +
+        '</div>');
+    }
     var summaryNote = (item.kind === 'secondary' ? '二级结论 · ' : '') +
       (steps.length ? '含 ' + steps.length + ' 步推导 · ' + links.length + ' 条关联' : links.length + ' 条关联');
     return '<details class="fold-native formula-bridge">' +
       '<summary><span class="goal-summary-main">推导与关联</span><span class="goal-summary-note">' + summaryNote + '</span></summary>' +
       '<div class="formula-bridge-body">' + parts.join('') + '</div></details>';
+  }
+
+  function formulaSendToBoard(item) {
+    var payload = {
+      type: 'wb-open-board',
+      query: item.topic || item.name || '',
+      name: item.name || '',
+      cat: item.cat || ''
+    };
+    if (window.parent && window.parent !== window) {
+      try {
+        window.parent.postMessage(payload, '*');
+        toast('已交给工作台定位：' + (payload.query || payload.name));
+        return;
+      } catch (error) {}
+    }
+    toast('在工作台内打开这条公式，才能跳到解行相应');
   }
 
   function formulaJumpTo(target) {
@@ -11449,7 +11622,11 @@
       kindEl.textContent = item.kind === 'secondary' ? '二级结论' : '';
     }
     var bridge = $('#formulaBridge');
-    if (bridge) bridge.innerHTML = formulaBridgeHtml(item);
+    if (bridge) {
+      bridge.innerHTML = formulaBridgeHtml(item);
+      var toBoard = bridge.querySelector('#formulaToBoard');
+      if (toBoard) toBoard.addEventListener('click', function () { formulaSendToBoard(item); });
+    }
     var valueEl = $('#formulaValue');
     valueEl.textContent = item.refOnly ? '速查' : '待计算';
     valueEl.classList.toggle('is-placeholder', !item.refOnly);

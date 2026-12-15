@@ -48,4 +48,40 @@
     new MutationObserver(syncToolFrames).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
   }
   document.addEventListener('wb-theme', syncToolFrames);
+
+  var SUBJ = { math: 'SX', physics: 'WL', chemistry: 'HX', biology: 'SW', chinese: 'YY', english: 'YY' };
+  var SUBJ_NAME = { SX: '数学', WL: '物理', HX: '化学', SW: '生物', YY: '语文' };
+  function fromToolFrame(source) {
+    var frames = document.querySelectorAll('#toolEmbed iframe, #floatBound iframe');
+    for (var i = 0; i < frames.length; i++) {
+      if (frames[i].contentWindow === source) return true;
+    }
+    return false;
+  }
+  window.addEventListener('message', function (event) {
+    var data = event.data || {};
+    if (data.type !== 'wb-open-board') return;
+    if (!fromToolFrame(event.source)) return;
+    var query = String(data.query || data.name || '').trim();
+    var code = SUBJ[data.cat] || '';
+    var subject = SUBJ_NAME[code] || '';
+    var boards = (window.DATA && DATA.boards && DATA.boards.boards) || [];
+    var pool = subject ? boards.filter(function (b) { return b.subject === subject; }) : boards;
+    var hit = null;
+    if (query) {
+      hit = pool.filter(function (b) {
+        return b.title && (b.title.indexOf(query) >= 0 || query.indexOf(b.title) >= 0);
+      })[0] || null;
+    }
+    if (hit && typeof window.openBoardPage === 'function') {
+      window.openBoardPage(hit.id);
+      return;
+    }
+    if (code && typeof window.openSubject === 'function') {
+      window.openSubject(code);
+      if (typeof window.toast === 'function') window.toast('没有同名板块，已到「' + subject + '」本科页');
+      return;
+    }
+    if (typeof window.toast === 'function') window.toast('没找到对应板块');
+  });
 })();

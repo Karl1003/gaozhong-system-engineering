@@ -116,14 +116,14 @@
   --line:#1e3138; --acc:#4fd6c8; --acc2:#7fb8ff; --on:#03100d;
   --r:4px; --bw:1px; --shadow:0 10px 30px rgba(0,0,0,.34);
   --grid:.5; --halo:.5; --fd:var(--f-sans); --mut:#0c171d;
-  --hue:178; --scan:.34; --depth:.5;
+  --hue:178; --depth:.5;
 }
 [data-base="coldlight"][data-theme="night"] {
   --bg:#05090d; --panel:#0b141a; --tx:#eaf6f4; --tx2:#9fb5b2; --tx3:#7a9192;
   --line:#182932; --acc:#5ce0c4; --acc2:#8ec2ff; --on:#04120f;
   --r:4px; --bw:1px; --shadow:0 14px 34px rgba(0,0,0,.42);
   --grid:.7; --halo:.7; --fd:var(--f-sans); --mut:#0a1218;
-  --hue:174; --scan:.55; --depth:.7;
+  --hue:174; --depth:.7;
 }
 
 /* ---------- 7. 苏维埃波（构成主义） ---------- */
@@ -257,32 +257,25 @@ html[data-base="coldlight"] body {
 html[data-base="coldlight"] body::before {
   content: ""; display: block; position: fixed; inset: 0; pointer-events: none; z-index: 0;
   background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--acc) 34%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--acc) 34%, transparent) 1px, transparent 1px),
-    linear-gradient(to right, color-mix(in srgb, var(--acc) 14%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--acc) 14%, transparent) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--acc) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--acc) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in srgb, var(--acc) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--acc) 9%, transparent) 1px, transparent 1px);
   background-size: 200px 200px, 200px 200px, 40px 40px, 40px 40px;
-  opacity: calc(.22 + var(--grid) * .75);
+  opacity: calc(.16 + var(--grid) * .55);
   mask-image: linear-gradient(180deg, #000 0 92%, transparent 100%);
   -webkit-mask-image: linear-gradient(180deg, #000 0 92%, transparent 100%);
 }
 html[data-base="coldlight"] .app { position: relative; z-index: 1; background: transparent; }
 
 /* 静态扫描线：固定一道横线，任何一帧截图都能看到（动的那条在 .page::after） */
-html[data-base="coldlight"] body::after {
-  content: ""; position: fixed; left: 0; right: 0; top: 36%; height: 2px; z-index: 0; pointer-events: none;
-  background: linear-gradient(90deg, transparent 2%, color-mix(in srgb, var(--acc) 88%, transparent) 50%, transparent 98%);
-  box-shadow: 0 0 14px 3px color-mix(in srgb, var(--acc) 45%, transparent);
-  opacity: .9;
-}
 
 /* 极光：深空底上的冷色辉光，收敛不刺眼 */
 [data-base="coldlight"]::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
   background:
-    radial-gradient(58% 42% at 18% 0%, color-mix(in srgb, var(--acc) 20%, transparent), transparent 72%),
-    radial-gradient(48% 38% at 86% 14%, color-mix(in srgb, var(--acc2) 16%, transparent), transparent 70%);
-  opacity: var(--halo);
+    radial-gradient(58% 42% at 18% 0%, color-mix(in srgb, var(--acc) 12%, transparent), transparent 72%);
+  opacity: calc(var(--halo) * .55);
 }
 html[data-base="coldlight"]::after { position: fixed; }
 
@@ -301,14 +294,7 @@ html[data-base="coldlight"]::after { position: fixed; }
   opacity: .55;
 }
 
-/* 扫描线：一条 26% 高的青白带自上而下；减弱动效时停住 */
-[data-base="coldlight"] .page::after {
-  content: ""; position: absolute; left: 0; right: 0; height: 26%; top: 0;
-  pointer-events: none; z-index: 1; opacity: var(--scan, 0);
-  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--acc) 20%, transparent) 88%, color-mix(in srgb, var(--acc) 55%, transparent));
-  animation: cold-scan 6.5s linear infinite;
-}
-@keyframes cold-scan { from { top: -30%; } to { top: 100%; } }
+/* 扫描线已撤：一条会动的青白带横掠正文，压字、抢焦点，用户判它别扭 */
 
 /* 玻璃面板：半透明 + 背透 + 边框微光；字仍压在深底上，对比不掉 */
 html[data-base="coldlight"] .card,

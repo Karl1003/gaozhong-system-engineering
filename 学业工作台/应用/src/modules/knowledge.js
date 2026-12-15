@@ -43,12 +43,16 @@
     const book = window.__CARD_BOOK__ || {};
     const out = [];
     const want = knNorm(sec.title).slice(0, 6);
-    if (!want) return out;
     Object.keys(brief).forEach(id => {
+      const b = brief[id];
+      if (b.secId) {
+        if (b.secId === sec.id) out.push({ id, brief: b });
+        return;
+      }
       const meta = book[id];
       if (!meta || meta.code !== subj.code) return;
       const t = knNorm(meta.sec || '');
-      if (t && (t.includes(want) || want.includes(t.slice(0, 6)))) out.push({ id, brief: brief[id] });
+      if (want && t && (t.includes(want) || want.includes(t.slice(0, 6)))) out.push({ id, brief: b });
     });
     return out.slice(0, 3);
   }
@@ -72,10 +76,10 @@
     if (!s) return '<div class="card"><p>逻辑地图数据还没生成：跑 <code>node scripts/build-map.mjs</code>。</p></div>';
     const { subs, subj, ci, chap, si, sec } = s;
     const subjBtns = subs.map(x => `<button class="${x.code === subj.code ? 'on' : ''}" data-action="open-kn-sec" data-code="${e(x.code)}" data-ci="0" data-si="0">${e(x.name)}<i>${x.chapters.length}</i></button>`).join('');
-    const chapHtml = subj.chapters.map((c, k) => `<div class="kn-ch ${k === ci ? 'on' : ''}">
-      <div class="kn-ch-head">${e(c.title)}<em>${c.sections.length}</em></div>
+    const chapHtml = subj.chapters.map((c, k) => `<details class="kn-ch ${k === ci ? 'on' : ''}"${k === ci ? ' open' : ''}>
+      <summary class="kn-ch-head">${e(c.title)}<em>${c.sections.length}</em></summary>
       <div class="kn-secs">${c.sections.map((x, j) => `<button class="kn-sec ${k === ci && j === si ? 'on' : ''}" data-action="open-kn-sec" data-code="${e(subj.code)}" data-ci="${k}" data-si="${j}">${e(x.title.replace(/^第[一二三四五六七八九十百\d]+[节]\s*/, ''))}</button>`).join('')}</div>
-    </div>`).join('');
+    </details>`).join('');
 
     const briefs = knBriefCards(subj, sec);
     const res = knResources(subj, sec);

@@ -6,7 +6,26 @@ function handleAction(el){
   const action = el.dataset.action;
   if (action === 'close-drawer') return closeDrawer();
   if (action === 'open-kn-sec') {
+    window.__knLine = 'book';
     window.__knState = { code: el.dataset.code || '', ci: el.dataset.ci, si: el.dataset.si };
+    if (state.view !== 'knowledge') {
+      state.view = 'knowledge';
+      try { if (location.hash !== '#knowledge') history.pushState(null, '', '#knowledge'); } catch (error) {}
+    }
+    render();
+    return;
+  }
+  if (action === 'switch-kn-line') {
+    window.__knLine = el.dataset.line === 'method' ? 'method' : 'book';
+    render();
+    return;
+  }
+  if (action === 'open-kn-method') {
+    const code = el.dataset.code || '';
+    window.__knLine = 'method';
+    window.__knMethodCode = code;
+    window.__knMethodId = el.dataset.id || '';
+    if (code) window.__knState = Object.assign({}, window.__knState || {}, { code: code });
     if (state.view !== 'knowledge') {
       state.view = 'knowledge';
       try { if (location.hash !== '#knowledge') history.pushState(null, '', '#knowledge'); } catch (error) {}

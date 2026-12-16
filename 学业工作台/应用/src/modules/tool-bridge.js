@@ -2,22 +2,61 @@
    8090 与 8772/file 不同源，contentDocument 拿不到，必须两条路都留着。 */
 (function () {
   'use strict';
-  var MAP = {
-    '--bg': '--bg', '--bg2': '--bg-soft', '--panel': '--card',
-    '--tx': '--text', '--tx2': '--text-soft', '--tx3': '--text-soft',
-    '--line': '--border', '--line2': '--border',
-    '--clay': '--primary', '--clay-strong': '--primary-deep',
-    '--amber': '--secondary', '--body': '--font-ui',
-    '--radius': '--radius', '--duo': '--duo'
-  };
   function payload() {
     var cs = getComputedStyle(document.body);
+    var base = (document.querySelector('.app') && document.querySelector('.app').dataset.base) || document.documentElement.dataset.base || 'coldlight';
+    var acc = (cs.getPropertyValue('--acc') || '#48d6b0').trim();
+    var acc2 = (cs.getPropertyValue('--acc2') || '#7fb8ff').trim();
+    var radius = base === 'soviet' ? '0px' : (base === 'paper' ? '2px' : (cs.getPropertyValue('--radius') || cs.getPropertyValue('--r') || '4px').trim());
+    var map = {
+      '--bg': '--bg', '--bg2': '--bg-soft', '--panel': '--card',
+      '--tx': '--text', '--tx2': '--text-soft', '--tx3': '--text-soft',
+      '--line': '--border', '--line2': '--border',
+      '--clay': '--primary', '--clay-strong': '--primary-deep',
+      '--amber': '--secondary', '--body': '--font-ui',
+      '--radius': '--radius', '--duo': '--duo'
+    };
     var vars = {};
-    Object.keys(MAP).forEach(function (src) {
+    Object.keys(map).forEach(function (src) {
       var v = cs.getPropertyValue(src);
-      if (v) vars[MAP[src]] = v;
+      if (v) vars[map[src]] = v.trim();
     });
-    return { type: 'wb-theme', theme: document.body.dataset.theme === 'dark' ? 'dark' : 'light', vars: vars };
+    vars['--radius'] = radius;
+    vars['--radius-card'] = 'calc(' + radius + ' * 1.1)';
+    vars['--radius-panel'] = 'calc(' + radius + ' * 1.35)';
+    vars['--radius-control'] = 'calc(' + radius + ' * .8)';
+    vars['--radius-chip'] = 'calc(' + radius + ' * .65)';
+    vars['--radius-pill'] = '999px';
+    vars['--card-2'] = 'color-mix(in srgb, var(--card) 78%, var(--bg))';
+    vars['--card-soft'] = 'color-mix(in srgb, var(--card) 85%, var(--bg))';
+    vars['--card-pure'] = 'var(--card)';
+    vars['--border-strong'] = 'color-mix(in srgb, var(--border) 72%, var(--text))';
+    vars['--primary-soft'] = 'color-mix(in srgb, var(--primary) 14%, transparent)';
+    vars['--primary-deep'] = acc;
+    vars['--primary-fill'] = acc;
+    vars['--primary-fill-deep'] = acc;
+    vars['--primary-fill-end'] = acc2;
+    vars['--primary-ink'] = cs.getPropertyValue('--on') ? cs.getPropertyValue('--on').trim() : '#06110f';
+    vars['--badge-text'] = 'var(--primary-ink)';
+    vars['--secondary'] = acc2;
+    vars['--secondary-soft'] = 'color-mix(in srgb, var(--secondary) 14%, transparent)';
+    vars['--secondary-deep'] = acc2;
+    vars['--secondary-fill'] = acc2;
+    vars['--secondary-fill-deep'] = acc2;
+    vars['--duo'] = 'linear-gradient(135deg, ' + acc + ', ' + acc2 + ')';
+    vars['--duo-deep'] = 'linear-gradient(135deg, ' + acc + ', ' + acc2 + ')';
+    vars['--duo-soft'] = 'color-mix(in srgb, ' + acc + ' 12%, transparent)';
+    vars['--danger'] = acc;
+    vars['--success'] = acc;
+    vars['--shadow'] = cs.getPropertyValue('--shadow') ? cs.getPropertyValue('--shadow').trim() : '0 8px 24px rgba(0,0,0,.25)';
+    vars['--shadow-soft'] = '0 2px 10px rgba(0,0,0,.14)';
+    vars['--ring-track'] = 'color-mix(in srgb, var(--border) 60%, transparent)';
+    vars['--font-ui'] = cs.getPropertyValue('--font-body') || cs.fontFamily || 'system-ui, sans-serif';
+    vars['--font-display'] = cs.getPropertyValue('--fd') || vars['--font-ui'];
+    vars['--font-mono'] = cs.getPropertyValue('--f-mono') || 'ui-monospace, monospace';
+    vars['--type-base'] = '14px';
+    vars['--type-leading'] = '1.65';
+    return { type: 'wb-theme', theme: document.body.dataset.theme === 'dark' ? 'dark' : 'light', base: base, vars: vars };
   }
   function syncToolFrame(frame) {
     if (!frame) return;
@@ -27,6 +66,7 @@
       if (doc && doc.documentElement) {
         var root = doc.documentElement;
         root.setAttribute('data-theme', data.theme);
+        root.setAttribute('data-base', data.base);
         Object.keys(data.vars).forEach(function (k) { root.style.setProperty(k, data.vars[k]); });
       }
     } catch (e) {}
@@ -44,10 +84,11 @@
   window.syncToolFrame = syncToolFrame;
   window.syncToolFrames = syncToolFrames;
   if (window.MutationObserver) {
-    new MutationObserver(syncToolFrames).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'data-theme'] });
-    new MutationObserver(syncToolFrames).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
+    new MutationObserver(syncToolFrames).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'data-theme', 'data-base'] });
+    new MutationObserver(syncToolFrames).observe(document.body, { attributes: true, attributeFilter: ['data-theme', 'style'] });
   }
   document.addEventListener('wb-theme', syncToolFrames);
+  window.addEventListener('wb:apply', function () { setTimeout(syncToolFrames, 60); });
 
   var SUBJ = { math: 'SX', physics: 'WL', chemistry: 'HX', biology: 'SW', chinese: 'YY', english: 'YY' };
   var SUBJ_NAME = { SX: '数学', WL: '物理', HX: '化学', SW: '生物', YY: '语文' };
@@ -72,6 +113,13 @@
   }
   window.addEventListener('message', function (event) {
     var data = event.data || {};
+    if (data.type === 'wb-ready') {
+      var frames = document.querySelectorAll('#toolEmbed iframe, #floatBound iframe');
+      for (var i = 0; i < frames.length; i++) {
+        if (frames[i].contentWindow === event.source) { syncToolFrame(frames[i]); break; }
+      }
+      return;
+    }
     if (data.type !== 'wb-open-board') return;
     if (!fromToolFrame(event.source)) return;
     var query = String(data.query || data.name || '').trim();

@@ -19,12 +19,12 @@
 <link rel="stylesheet" href="styles/module-toolbox.css?v=845fefdb">
 <link rel="stylesheet" href="styles/module-board.css?v=79c555da">
 <link rel="stylesheet" href="styles/module-build.css?v=84555ddf">
-<link rel="stylesheet" href="styles/bases.css?v=52b708fc">
-<link rel="stylesheet" href="styles/increments.css?v=19835ce6">
-<link rel="stylesheet" href="styles/depth.css?v=30e40085">
-<link rel="stylesheet" href="styles/settings.css?v=383a4e7c">
-<link rel="stylesheet" href="styles/soviet.css?v=3a0f6af7">
-<script>window.APP_VERSION="3.21.17-M5D52";window.APP_DISPLAY_VERSION="v3.21.17";</script></head>
+<link rel="stylesheet" href="styles/bases.css?v=bde13898">
+<link rel="stylesheet" href="styles/increments.css?v=f2060c96">
+<link rel="stylesheet" href="styles/depth.css?v=cd8316f2">
+<link rel="stylesheet" href="styles/settings.css?v=7fc30090">
+<link rel="stylesheet" href="styles/soviet.css?v=f72247ea">
+<script>window.APP_VERSION="3.21.18-M5D53";window.APP_DISPLAY_VERSION="v3.21.18";</script></head>
 <body data-theme="light" data-wb-base="ainative">
 <script>
 /* 首帧前定主题与基底，避免先亮后暗/先冷后纸的闪跳 */
@@ -51,7 +51,7 @@
       <details class="rail-group" open>
         <summary class="rail-group-head"><span class="rail-group-kicker">一体</span><b>总览</b></summary>
         <div class="rail-group-body">
-          <button data-nav="today" class="rail-main"><span class="ico">◈</span><span>总览 · 今天</span><span class="count" id="railTaskCount">0 待办</span></button>
+          <button data-nav="today" class="rail-main" title="总览 · 今天"><span class="ico">◈</span><span>总览 · 今天</span><span class="count" id="railTaskCount">0 待办</span></button>
         </div>
       </details>
       <details class="rail-group" open>
@@ -59,7 +59,7 @@
         <div class="rail-group-body">
           <div class="rail-node" data-node="knowledge">
             <div class="rail-row">
-              <button data-nav="knowledge" class="rail-main"><span class="ico">▤</span><span>解行相应</span><span class="count" id="railCountSubjects">—</span></button>
+              <button data-nav="knowledge" class="rail-main" title="解行相应"><span class="ico">▤</span><span>解行相应</span><span class="count" id="railCountSubjects">—</span></button>
               <button class="rail-caret" type="button" data-action="rail-toggle" data-node="knowledge" aria-label="展开或收起解行相应下的七科">▸</button>
             </div>
             <div class="rail-sub rail-sub-subjects" data-sub="knowledge">
@@ -74,14 +74,14 @@
           </div>
           <div class="rail-node" data-node="toolbox">
             <div class="rail-row">
-              <button data-nav="toolbox" class="rail-main"><span class="ico">⚒</span><span>巧传成范</span><span class="count" id="railCountTools">—</span></button>
+              <button data-nav="toolbox" class="rail-main" title="巧传成范"><span class="ico">⚒</span><span>巧传成范</span><span class="count" id="railCountTools">—</span></button>
               <button class="rail-caret" type="button" data-action="rail-toggle" data-node="toolbox" aria-label="展开或收起巧传成范下的工具">▸</button>
             </div>
             <div class="rail-sub rail-sub-tools" data-sub="toolbox"></div>
           </div>
           <div class="rail-node" data-node="build">
             <div class="rail-row">
-              <button data-nav="build" class="rail-main"><span class="ico">▥</span><span>法依程式</span><span class="count" id="railCountPanels">—</span></button>
+              <button data-nav="build" class="rail-main" title="法依程式"><span class="ico">▥</span><span>法依程式</span><span class="count" id="railCountPanels">—</span></button>
               <button class="rail-caret" type="button" data-action="rail-toggle" data-node="build" aria-label="展开或收起法依程式下的面板">▸</button>
             </div>
             <div class="rail-sub rail-sub-build" data-sub="build"></div>
@@ -91,10 +91,10 @@
       <details class="rail-group" open>
         <summary class="rail-group-head"><span class="rail-group-kicker">系统</span><b>练习 · 方法 · 状态</b></summary>
         <div class="rail-group-body">
-          <button data-nav="practice"><span class="ico">✎</span><span>练习</span><span class="count" id="railCountQuiz">—</span></button>
-          <button data-nav="methods"><span class="ico">⋯</span><span>方法</span><span class="count" id="railCountMethods">—</span></button>
-          <button data-nav="status"><span class="ico">◌</span><span>状态</span></button>
-          <button data-action="open-settings"><span class="ico">⚙</span><span>设置</span></button>
+          <button data-nav="practice" title="练习"><span class="ico">✎</span><span>练习</span><span class="count" id="railCountQuiz">—</span></button>
+          <button data-nav="methods" title="方法"><span class="ico">⋯</span><span>方法</span><span class="count" id="railCountMethods">—</span></button>
+          <button data-nav="status" title="状态"><span class="ico">◌</span><span>状态</span></button>
+          <button data-action="open-settings" title="设置"><span class="ico">⚙</span><span>设置</span></button>
         </div>
       </details>
     </nav>
@@ -149,27 +149,27 @@
 <script src="src/modules/practice.js?v=4ef08afa"></script>
 <script src="src/modules/practice-run.js?v=49111b3c"></script>
 <script src="src/modules/board.js?v=41ee0868"></script>
-<script src="src/modules/toolbox.js?v=03408cc4"></script>
+<script src="src/modules/toolbox.js?v=1ba25097"></script>
 <script src="src/modules/build.js?v=bc5d0be5"></script>
-<script src="src/modules/knowledge.js?v=2bb6cae2"></script>
+<script src="src/modules/knowledge.js?v=7bbf4227"></script>
 <script src="src/modules/card.js?v=8be06012"></script>
 <script src="src/modules/periodic.js?v=3466f2bc"></script>
 <script src="src/modules/cursor-fx.js?v=7e05b08f"></script>
-<script src="src/modules/tool-bridge.js?v=899e2c90"></script>
+<script src="src/modules/tool-bridge.js?v=ec4978b4"></script>
 <script src="src/modules.index.js?v=94b15c95"></script>
 <script src="src/subview-filter.js?v=20412c66"></script>
 <script src="src/subview.js?v=eb09b99a"></script>
 <script src="src/map.js?v=50d268e5"></script>
-<script src="src/app.js?v=62804e3f"></script>
-<script src="src/actions.js?v=e3a761db"></script>
-<script src="src/chrome.js?v=9608e8bc"></script>
+<script src="src/app.js?v=4449d945"></script>
+<script src="src/actions.js?v=dd068674"></script>
+<script src="src/chrome.js?v=d2733167"></script>
 <script src="src/reading.js?v=f67fa1fb"></script>
 <script src="src/modules/pack-render.js?v=8e405b5a"></script>
 <script src="src/modules/export-ui.js?v=fc853f44"></script>
 <script src="src/app-boot.js?v=790f90a8"></script>
 
-<script src="config/bases.js?v=20e4f239"></script>
-<script src="config/settings.js?v=1c1dea2f"></script>
+<script src="config/bases.js?v=d3e959bf"></script>
+<script src="config/settings.js?v=55e2a94d"></script>
 </body>
 </html>
 

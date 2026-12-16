@@ -244,15 +244,23 @@
 /* 图标态：在紧凑基础上只留图标 */
 body.rail-icon .app{grid-template-columns:64px minmax(0,1fr) 286px}
 body.rail-icon.no-right .app{grid-template-columns:64px minmax(0,1fr)}
-body.rail-icon .rail{padding:10px 6px}
+body.rail-icon .rail{padding:10px 6px;overflow:hidden}
+body.rail-icon .rail-tools{justify-content:center;margin:0 0 6px}
+body.rail-icon .rail-tools .theme-btn{width:32px;height:32px;border-color:color-mix(in srgb,var(--acc) 40%,var(--line));color:var(--acc)}
 body.rail-icon .brand{justify-content:center;gap:0}
 body.rail-icon .brand>div{display:none}
+body.rail-icon .rail-group{border-top:0;padding:0}
 body.rail-icon .rail-group-head,
-body.rail-icon .rail-sub{display:none}
-body.rail-icon .nav{gap:6px}
-body.rail-icon .nav button{justify-content:center;padding:10px 0;min-height:40px}
+body.rail-icon .rail .rail-sub{display:none !important}
+body.rail-icon .rail-group-body{display:flex;flex-direction:column;gap:4px;padding:0}
+body.rail-icon .rail-node{margin:0}
+body.rail-icon .rail-row{display:block}
+body.rail-icon .nav{display:flex;flex-direction:column;gap:4px;min-height:0;overflow-y:auto;overflow-x:hidden}
+body.rail-icon .nav button,
+body.rail-icon .nav .rail-main{justify-content:center;padding:10px 0;min-height:40px;width:100%;gap:0}
 body.rail-icon .nav button>span:not(.ico){display:none}
 body.rail-icon .nav button .ico{font-size:16px}
+body.rail-icon .rail-caret{display:none !important}
 body.rail-icon .rail-foot{display:none}
 
 /* 无右栏：正文吃满，总览保持两栏而不是塌成一栏 */

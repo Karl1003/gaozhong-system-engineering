@@ -28,10 +28,10 @@
 
 /* ---------- 1. 纸·合（电子墨水 + 数据墨水 合并） ---------- */
 [data-base="paper"][data-theme="day"] {
-  --bg:#f2efe4; --panel:#f7f5ec; --tx:#141414; --tx2:#3a3a3a; --tx3:#4f4f4f;
+  --bg:#f1ebdb; --panel:#f8f3e5; --tx:#141414; --tx2:#363636; --tx3:#4b4b4b;
   --line:#8d897c; --acc:#232323; --acc2:#4a4a4a; --on:#f7f5ec;
   --r:2px; --bw:1px; --shadow:none;
-  --grid:0; --halo:0; --fd:var(--f-serif); --mut:#e9e5d8;
+  --grid:0; --halo:0; --fd:var(--f-serif); --mut:#e7e1cf;
 }
 [data-base="paper"][data-theme="night"] {
   --bg:#111111; --panel:#191919; --tx:#f2f2f2; --tx2:#cfcfcf; --tx3:#adadad;
@@ -126,18 +126,26 @@
   --hue:174; --depth:.7;
 }
 
-/* ---------- 7. 苏维埃波（构成主义） ---------- */
+/* ---------- 7. 苏维埃波（构成主义·黑红套色） ---------- */
 [data-base="soviet"][data-theme="day"] {
-  --bg:#efe6d2; --panel:#f7f0dd; --tx:#241f1a; --tx2:#5f574a; --tx3:#6f6658;
-  --line:#241f1a; --acc:#b23a2b; --acc2:#2b4a6f; --on:#f7f0dd;
+  --bg:#efe6d2; --panel:#f7f0dd; --tx:#1c1613; --tx2:#4f463b; --tx3:#5f564a;
+  --line:#1c1613; --acc:#b2261b; --acc2:#1c1613; --on:#f7f0dd;
   --r:0px; --bw:2px; --shadow:none;
   --grid:0; --halo:0; --fd:var(--f-sans); --mut:#e3d6bb;
+  --blue:var(--acc); --teal:var(--acc2); --amber:var(--acc); --violet:var(--tx); --rose:var(--acc);
+  --blue-weak:color-mix(in srgb, var(--acc) 10%, transparent); --blue-line:color-mix(in srgb, var(--acc) 30%, transparent);
+  --amber-weak:color-mix(in srgb, var(--acc) 10%, transparent); --amber-line:color-mix(in srgb, var(--acc) 30%, transparent);
+  --rose-weak:color-mix(in srgb, var(--acc) 10%, transparent); --violet-weak:transparent;
 }
 [data-base="soviet"][data-theme="night"] {
-  --bg:#1a1712; --panel:#221d17; --tx:#f0e8d8; --tx2:#b9ad98; --tx3:#8e8474;
-  --line:#4a4238; --acc:#e35b45; --acc2:#7fa2c9; --on:#1a1210;
+  --bg:#14110f; --panel:#1d1916; --tx:#f0e8d8; --tx2:#c2b59f; --tx3:#a19582;
+  --line:#4a4035; --acc:#e3523d; --acc2:#e8dcc6; --on:#140d0a;
   --r:0px; --bw:2px; --shadow:none;
   --grid:0; --halo:0; --fd:var(--f-sans); --mut:#2a231b;
+  --blue:var(--acc); --teal:var(--acc2); --amber:var(--acc); --violet:var(--tx); --rose:var(--acc);
+  --blue-weak:color-mix(in srgb, var(--acc) 16%, transparent); --blue-line:color-mix(in srgb, var(--acc) 40%, transparent);
+  --amber-weak:color-mix(in srgb, var(--acc) 16%, transparent); --amber-line:color-mix(in srgb, var(--acc) 40%, transparent);
+  --rose-weak:color-mix(in srgb, var(--acc) 16%, transparent); --violet-weak:transparent;
 }
 
 /* ---------- 8. 玻璃拟态（暂留） ---------- */
@@ -403,6 +411,72 @@ html[data-base="gemini"]::before { position: fixed; }
 }
 [data-base="kraft"] .section-title h2 { font-family: var(--f-serif); }
 [data-base="kraft"] .pill { border-radius: 0; }
+
+/* ---------- 2026-12-16 基底质感强化 ---------- */
+/* 冷光核：HUD 角标、双层蓝图网格、边界读数 */
+html[data-base="coldlight"] body::before {
+  opacity: calc(.22 + var(--grid) * .55);
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--acc) 30%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--acc) 30%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in srgb, var(--acc) 12%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--acc) 12%, transparent) 1px, transparent 1px);
+}
+html[data-base="coldlight"] .card::after {
+  border: 1px solid color-mix(in srgb, var(--acc) 22%, transparent);
+  background-image:
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc)),
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc)),
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc)),
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc));
+  background-size: 12px 1px, 1px 12px, 12px 1px, 1px 12px, 12px 1px, 1px 12px, 12px 1px, 1px 12px;
+  background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom;
+  background-repeat: no-repeat;
+  opacity: .72;
+}
+html[data-base="coldlight"] .page-head { border-bottom: 1px solid color-mix(in srgb, var(--acc) 24%, transparent); padding-bottom: 10px; }
+html[data-base="coldlight"] .page-head h1 { text-shadow: 0 0 18px color-mix(in srgb, var(--acc) 30%, transparent); }
+
+/* 纸：宣纸纤维与水墨晕染（配套 increments.css 第 21 节） */
+html[data-base="paper"] .page-head::after {
+  content: ""; position: absolute; left: 0; bottom: 6px; width: 120px; height: 2px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--tx) 42%, transparent), transparent);
+}
+html[data-base="paper"] .page-head { position: relative; }
+
+/* 牛皮：暖棕纸底、纤维油墨、手绘虚线、便签叠层 */
+html[data-base="kraft"] body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(62% 42% at 12% 0%, rgba(120, 82, 42, .18), transparent 70%),
+    radial-gradient(50% 32% at 92% 8%, rgba(96, 64, 32, .14), transparent 72%),
+    repeating-linear-gradient(92deg, rgba(92, 64, 32, .075) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(2deg, rgba(92, 64, 32, .05) 0 1px, transparent 1px 13px);
+}
+html[data-base="kraft"] .card,
+html[data-base="kraft"] .ui-card {
+  background-color: var(--panel);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(112, 82, 42, .07) 0 1px, transparent 1px 4px),
+    radial-gradient(circle at 88% 12%, rgba(140, 63, 43, .07) 0 1px, transparent 2px);
+  background-size: auto, 47px 41px;
+  border: 1px solid var(--line);
+  box-shadow: 2px 3px 0 rgba(90, 60, 30, .13);
+}
+html[data-base="kraft"] .rail,
+html[data-base="kraft"] .topbar {
+  background-color: color-mix(in srgb, var(--panel) 90%, #b99b6e);
+  background-image: repeating-linear-gradient(0deg, rgba(112, 82, 42, .05) 0 1px, transparent 1px 4px);
+}
+html[data-base="kraft"] .page-head {
+  border-bottom: 2px dashed color-mix(in srgb, var(--acc) 55%, transparent);
+  background-image: radial-gradient(58% 150% at 0 50%, rgba(140, 63, 43, .1), transparent 66%);
+}
+html[data-base="kraft"] .section-title h2 {
+  text-decoration: underline double color-mix(in srgb, var(--acc) 42%, transparent);
+  text-underline-offset: 4px;
+}
+html[data-base="kraft"] .pill { background: color-mix(in srgb, var(--acc) 10%, transparent); border-color: color-mix(in srgb, var(--acc) 42%, var(--line)); }
 
 /* 低对比兜底：任何基底在 4.5 以下时，正文强制回落到 tx */
 @media (prefers-contrast: more) {

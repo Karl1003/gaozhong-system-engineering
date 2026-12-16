@@ -481,10 +481,10 @@
         '</div>' +
         '<footer class="wb-set__foot">' +
           '<span class="wb-dirty" id="wbDirty">未改动</span>' +
-          '<span class="wb-set__hint">Esc 取消 · Ctrl/⌘ + , 打开</span>' +
+          '<span class="wb-set__hint">Esc 关闭并保留当前预览 · Ctrl/⌘ + , 打开</span>' +
           '<span class="sp"></span>' +
           '<button class="wb-btn" id="wbReset">恢复默认</button>' +
-          '<button class="wb-btn" id="wbCancel" data-close="1">取消</button>' +
+          '<button class="wb-btn" id="wbCancel" data-close="1">关闭</button>' +
           '<button class="wb-btn wb-btn--pri" id="wbSave">保存并应用</button>' +
         '</footer>' +
       '</section>';
@@ -573,7 +573,7 @@
     ) +
     pane('layout',
       '<h3>布局</h3><p class="d">把常看的东西留在第一屏。</p>' +
-      row('侧栏', '侧栏只用紧凑态，不再展开；图标态只留图标，悬停看名称。', seg('railIcon', [['0', '紧凑'], ['1', '图标']])) +
+      row('侧栏', '紧凑 176 可拖宽到 320；图标态只留图标，悬停看名称，点顶部按钮或双击窄栏恢复。', seg('railIcon', [['0', '紧凑'], ['1', '图标']])) +
       row('右栏', '状态与快捷面板；窄屏自动隐藏。关掉后正文自动加宽，不留空列。', seg('rightRail', [['1', '显示'], ['0', '隐藏']])) +
       row('启动视图', '下次打开直接进入。', '<select id="wbStartView">' + VIEWS.map(function (v) {
         return '<option value="' + v[0] + '">' + v[1] + '</option>';
@@ -837,8 +837,14 @@
     if (!root) return;
     if (previewRaf) { cancelAnimationFrame(previewRaf); previewRaf = 0; }
     setBackgroundInert(false);
-    S = load();
-    apply(S);
+    if (DRAFT) {
+      S = normalize(Object.assign({}, DRAFT));
+      persist(S);
+      apply(S, { syncLegacy: true });
+    } else {
+      S = load();
+      apply(S);
+    }
     root.classList.remove('open');
     root.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';

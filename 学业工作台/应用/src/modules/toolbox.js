@@ -65,7 +65,7 @@
       <div class="top"><span class="pill teal">${esc(groupLabels[t.group] || t.group)}</span></div>
       <h3>${esc(t.title)}</h3>
       <p>${t.folds ? t.folds + ' 个折叠区' : '单页工具'} · ${t.buttons || 0} 个按钮</p>
-      <div class="meta"><span>${esc(t.id)}</span><span>${esc(statusLabels[t.status] || t.status)}</span><span>打开 →</span></div>
+      <div class="meta"><span>${esc(statusLabels[t.status] || t.status)}</span><span>打开 →</span></div>
     </button>
     <button class="pin-pin ${pinned ? 'on' : ''}" data-action="toggle-pin" data-pin="t:${esc(t.id)}" data-pin-icon="1" aria-pressed="${pinned ? 'true' : 'false'}" title="${pinned ? '取消总览固定' : '固定到总览'}">${pinned ? '★' : '☆'}</button>
     <button class="float-pin" data-action="float-tool" data-id="${esc(t.id)}" title="悬浮此工具" aria-label="悬浮 ${esc(t.title)}">⧉</button>
@@ -91,7 +91,7 @@
     const url = embedSrc(tools, t.id);
     return `<div class="tool-embed" id="toolEmbed">
       <div class="tool-embed-head">
-        <div class="tool-embed-title"><b>${esc(t.title)}</b><span>正在工作台内使用 · ${esc(t.id)}</span></div>
+        <div class="tool-embed-title"><b>${esc(t.title)}</b><span>正在工作台内使用</span></div>
         <div class="actions">
           <button class="btn ghost small" data-action="open-tool-window" data-id="${esc(t.id)}">悬浮窗</button>
           <button class="btn ghost small" data-action="close-tool-embed">收起</button>

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>学业工作台 · 工程面貌总图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #050d13; color: #e8f5f2; font-family: "Microsoft YaHei UI", "Noto Sans SC", "Segoe UI", sans-serif; }
+  body {
+    width: 1920px; min-height: 1360px; padding: 38px 46px 34px;
+    background-color: #050d13;
+    background-image:
+      radial-gradient(60% 40% at 78% 0%, rgba(72,214,176,.12), transparent 70%),
+      radial-gradient(50% 40% at 8% 100%, rgba(127,184,255,.08), transparent 72%),
+      linear-gradient(to right, rgba(72,214,176,.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(72,214,176,.08) 1px, transparent 1px);
+    background-size: auto, auto, 40px 40px, 40px 40px;
+    position: relative;
+  }
+  body::before, body::after {
+    content: ""; position: fixed; width: 46px; height: 46px; pointer-events: none; z-index: 5;
+  }
+  body::before { top: 18px; left: 18px; border-left: 2px solid #48d6b0; border-top: 2px solid #48d6b0; }
+  body::after { right: 18px; bottom: 18px; border-right: 2px solid #48d6b0; border-bottom: 2px solid #48d6b0; }
+
+  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid rgba(72,214,176,.26); }
+  .eyebrow { font-family: Consolas, monospace; font-size: 13px; letter-spacing: .22em; color: #48d6b0; margin-bottom: 6px; }
+  h1 { font-size: 46px; font-weight: 800; letter-spacing: .04em; line-height: 1.15; text-shadow: 0 0 26px rgba(72,214,176,.35); }
+  .sub { margin-top: 8px; font-size: 16px; color: #9fb7b5; }
+  .head-right { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; max-width: 800px; }
+  .tag { padding: 6px 12px; border: 1px solid rgba(72,214,176,.45); background: rgba(72,214,176,.08); font-size: 13px; color: #c9ebe5; font-family: Consolas, monospace; }
+  .tag.blue { border-color: rgba(127,184,255,.46); background: rgba(127,184,255,.09); color: #cfe3ff; }
+
+  .grid { display: grid; gap: 16px; }
+  .row-top { grid-template-columns: 1.05fr 1.05fr .9fr; margin-bottom: 16px; }
+  .row-pillars { grid-template-columns: repeat(3, 1fr); margin-bottom: 16px; }
+  .row-mid { grid-template-columns: 1.35fr 1fr; margin-bottom: 16px; }
+  .row-bottom { grid-template-columns: 1fr 1.25fr; }
+
+  .card {
+    position: relative; padding: 18px 20px 17px; border: 1px solid rgba(72,214,176,.26);
+    background: linear-gradient(180deg, rgba(14,31,39,.94), rgba(8,20,27,.92));
+    box-shadow: inset 0 1px 0 rgba(232,245,242,.05), 0 12px 28px rgba(0,0,0,.24);
+  }
+  .card::before, .card::after { content: ""; position: absolute; width: 10px; height: 10px; pointer-events: none; }
+  .card::before { top: -1px; left: -1px; border-left: 2px solid #48d6b0; border-top: 2px solid #48d6b0; opacity: .7; }
+  .card::after { right: -1px; bottom: -1px; border-right: 2px solid #48d6b0; border-bottom: 2px solid #48d6b0; opacity: .7; }
+  .kicker { font-family: Consolas, monospace; font-size: 12px; letter-spacing: .16em; color: #48d6b0; margin-bottom: 6px; }
+  .card h2 { font-size: 22px; font-weight: 700; margin-bottom: 10px; color: #f0fbf8; }
+  .card h3 { font-size: 15px; color: #48d6b0; margin-bottom: 6px; font-weight: 700; }
+  p, li { font-size: 14.5px; line-height: 1.72; color: #c6d9d6; }
+  .muted { color: #8ca6a4; }
+  ul { list-style: none; display: grid; gap: 5px; }
+  li { position: relative; padding-left: 15px; }
+  li::before { content: "—"; position: absolute; left: 0; color: #48d6b0; font-family: Consolas, monospace; font-size: 12px; }
+  b { color: #effbf8; font-weight: 600; }
+
+  .purpose .quote { font-size: 16px; color: #eefbf8; line-height: 1.7; }
+  .purpose .core { margin-top: 10px; padding: 11px 13px; border-left: 3px solid #48d6b0; background: rgba(72,214,176,.08); font-size: 14.5px; line-height: 1.7; color: #d9f3ee; }
+  .purpose .rule { margin-top: 9px; font-size: 13px; color: #9fb7b5; }
+
+  .contra .principal { font-size: 15.5px; color: #eefbf8; line-height: 1.7; margin-bottom: 10px; }
+  .side-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 9px; }
+  .side-box { padding: 10px 11px; border: 1px solid rgba(72,214,176,.24); background: rgba(72,214,176,.05); }
+  .side-box.warn { border-color: rgba(127,184,255,.3); background: rgba(127,184,255,.06); }
+  .side-box b { display: block; margin-bottom: 4px; font-size: 13px; color: #48d6b0; }
+  .side-box.warn b { color: #9ec4ff; }
+  .side-box span { font-size: 13px; line-height: 1.6; color: #c6d9d6; }
+
+  .numbers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin: 10px 0 4px; }
+  .num { padding: 8px 10px; border: 1px solid rgba(72,214,176,.2); background: rgba(5,13,19,.52); }
+  .num b { display: block; font-family: Consolas, monospace; font-size: 22px; color: #48d6b0; line-height: 1.1; }
+  .num span { font-size: 12px; color: #9fb7b5; }
+  .now-line { margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(72,214,176,.16); font-size: 13px; color: #9fb7b5; }
+  .now-line b { color: #d9f3ee; }
+
+  .pillar .head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 3px; }
+  .pillar .head .cn { font-size: 27px; font-weight: 800; color: #f0fbf8; }
+  .pillar .head .en { font-family: Consolas, monospace; font-size: 11px; letter-spacing: .16em; color: #48d6b0; }
+  .pillar .tagline { font-size: 12.5px; color: #8ca6a4; margin-bottom: 11px; }
+  .pillar .blocks { display: grid; gap: 9px; }
+  .blk { padding: 10px 12px; border: 1px solid rgba(72,214,176,.18); background: rgba(4,12,18,.45); }
+  .blk b { font-size: 13.5px; }
+  .blk p { font-size: 12.8px; line-height: 1.6; color: #b3cac7; margin-top: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .chip { font-size: 11.5px; padding: 2px 7px; border: 1px solid rgba(72,214,176,.3); color: #b9e9e1; background: rgba(72,214,176,.06); font-family: Consolas, monospace; }
+  .chip.blue { border-color: rgba(127,184,255,.35); color: #c9ddff; background: rgba(127,184,255,.07); }
+  .flow { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 12.5px; color: #c6d9d6; }
+  .flow span { padding: 3px 7px; border: 1px solid rgba(72,214,176,.26); background: rgba(72,214,176,.06); }
+  .flow i { color: #48d6b0; font-style: normal; font-family: Consolas, monospace; }
+
+  .pipeline { display: grid; grid-template-columns: 1fr 26px 1fr 26px 1fr 26px 1fr; align-items: stretch; gap: 4px; }
+  .step { padding: 12px; border: 1px solid rgba(72,214,176,.24); background: rgba(4,12,18,.48); }
+  .step .n { font-family: Consolas, monospace; font-size: 11px; color: #48d6b0; letter-spacing: .12em; }
+  .step b { display: block; font-size: 15px; margin: 3px 0 5px; }
+  .step p { font-size: 12.5px; line-height: 1.6; color: #b3cac7; }
+  .arrow { display: flex; align-items: center; justify-content: center; color: #48d6b0; font-size: 20px; font-family: Consolas, monospace; }
+  .feedback { margin-top: 11px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; color: #9fb7b5; }
+  .feedback span { padding: 3px 8px; border: 1px dashed rgba(127,184,255,.4); color: #c9ddff; }
+  .feedback i { font-style: normal; color: #48d6b0; }
+
+  .learn .teacher { padding: 11px 13px; border-left: 3px solid #48d6b0; background: rgba(72,214,176,.07); font-size: 13.5px; line-height: 1.7; color: #d9f3ee; margin-bottom: 10px; }
+  .dims { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 9px; }
+  .dim { padding: 7px 9px; border: 1px solid rgba(72,214,176,.2); background: rgba(4,12,18,.42); }
+  .dim b { display: block; font-size: 12.5px; color: #48d6b0; }
+  .dim span { font-size: 11.5px; line-height: 1.5; color: #a9c1be; }
+  .psych-line { font-size: 12.5px; color: #9fb7b5; line-height: 1.7; }
+  .psych-line b { color: #d9f3ee; }
+
+  .principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+  .pr { padding: 11px 13px; border: 1px solid rgba(127,184,255,.24); background: rgba(127,184,255,.05); }
+  .pr b { display: block; font-size: 13.5px; color: #cfe3ff; margin-bottom: 3px; }
+  .pr span { font-size: 12.5px; color: #a9c1be; line-height: 1.55; }
+  footer { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; font-family: Consolas, monospace; font-size: 11.5px; color: #6f8d8b; letter-spacing: .08em; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="eyebrow">GAOZHONG SYSTEM ENGINEERING · WORKBENCH MAP</div>
+      <h1>学业工作台 · 工程面貌总图</h1>
+      <div class="sub">一个根，两个工具；三位一体，一条主线：把高中六科建成可复用、可判定、可迭代的学习体系。</div>
+    </div>
+    <div class="head-right">
+      <span class="tag">本地工作台 · 单页应用</span>
+      <span class="tag">仓库 main · 私有</span>
+      <span class="tag blue">16 项闸门 · 0 FAIL 才交付</span>
+      <span class="tag blue">期末 2027-01-15</span>
+    </div>
+  </header>
+
+  <div class="grid row-top">
+    <section class="card purpose">
+      <div class="kicker">01 / 根本目的</div>
+      <h2>为谁、解决哪件真事</h2>
+      <p class="quote">用系统工程与逻辑思维，把高中六科建成可复用、可判定、可迭代的学习体系，服务高考分数最大化。</p>
+      <div class="core"><b>核心：</b>让学习成为生活的一部分，把精力从「维持工程」挪回「每天真正学会的那一点」；状态好时不冒进，状态差时也能照常运转。</div>
+      <p class="rule">排序规则：一切产出按「是否服务高考分数最大化」排序；工程治理是间接投入，不能反客为主。</p>
+    </section>
+
+    <section class="card contra">
+      <div class="kicker">02 / 根本矛盾</div>
+      <h2>一个人的精力有限，学习对象可以无限扩张</h2>
+      <p class="principal">「要提分」与「工程要完整」争的是同一份精力。</p>
+      <div class="side-pair">
+        <div class="side-box"><b>主要方面 · 学习闭环</b><span>内容能不能直接进入明天的做题、复习和纠错；卡、题、方法、工具只有被用到才算产出。</span></div>
+        <div class="side-box warn"><b>次要方面 · 工程治理</b><span>法、闸门、构建、文档只负责让主要方面更省力，不单独算成绩。</span></div>
+      </div>
+      <ul>
+        <li>必修一 / 必修上深度优先，不用广度凑</li>
+        <li>任何改动先过一票：让明天哪件真事更快或更省力</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="kicker">03 / 当前盘面</div>
+      <h2>现有家底</h2>
+      <div class="numbers">
+        <div class="num"><b>43</b><span>知识板块</span></div>
+        <div class="num"><b>1881</b><span>可见知识卡</span></div>
+        <div class="num"><b>1123</b><span>练习题目</span></div>
+        <div class="num"><b>656</b><span>术语条目</span></div>
+        <div class="num"><b>62</b><span>六科思想方法</span></div>
+        <div class="num"><b>17</b><span>巧传成范工具</span></div>
+      </div>
+      <div class="now-line"><b>当前主线：</b>界面与交互纠偏 · 解行相应双线 · 巧传成范内化 · 工程可接手。<br><b>下一阶段：</b>首屏拆包与生成物出库，降低每次改动的成本。</div>
+    </section>
+  </div>
+
+  <div class="grid row-pillars">
+    <section class="card pillar">
+      <div class="head"><span class="cn">解行相应</span><span class="en">KNOWLEDGE</span></div>
+      <div class="tagline">知识库 · 同一套知识，两条线读</div>
+      <div class="blocks">
+        <div class="blk"><b>课本线</b><p>学科 → 章 → 节：六科 + 逻辑与思维；每节直接出结构图、三行话、判据、相关板块与卡。</p></div>
+        <div class="blk"><b>思想方法线</b><p>方法 → 用法 → 步骤 → 相关板块与卡：六科思想方法与逻辑方法，按关键词把方法接回卡与板块。</p></div>
+        <div class="blk"><b>知识卡</b><p>概念卡四段：看得懂、判得准、用得上；卡片可反查工具，工具页反列「用到的卡」。</p></div>
+        <div class="blk"><b>互动学习</b><p>板块页、知识卡页、元素周期表、思维导图与配图；练习答题、错因与复习节律。</p></div>
+      </div>
+      <div class="chips"><span class="chip">学科 6+1</span><span class="chip">板块 43</span><span class="chip">卡 1881</span><span class="chip">题 1123</span><span class="chip">术语 656</span></div>
+    </section>
+
+    <section class="card pillar">
+      <div class="head"><span class="cn">巧传成范</span><span class="en">TOOLBOX</span></div>
+      <div class="tagline">工具链 · 本地运行，数据不出设备</div>
+      <div class="blocks">
+        <div class="blk"><b>工作台内使用</b><p>工具卡在工作台内展开 iframe，走工作台皮肤；主题桥用 postMessage 同步基底、昼夜与令牌。</p></div>
+        <div class="blk"><b>工具分区</b><p>效率、计算、文本、格式、逻辑与 AI；控制台 / 待办 / 番茄钟 / 计算器 / 公式库 / 图形模型 / 逻辑与思维。</p></div>
+        <div class="blk"><b>悬浮窗与独立口</b><p>可缩放悬浮窗保留在页面上；独立窗口只作次要出口，不把用户抛离工作台。</p></div>
+        <div class="blk"><b>内容回流</b><p>工具页反列「用到的卡」；公式库、图形模型可跳回解行相应对应板块与卡。</p></div>
+      </div>
+      <div class="chips"><span class="chip">17 工具</span><span class="chip">5 组 + 常用</span><span class="chip">8090 服务</span><span class="chip blue">?embed=1</span></div>
+    </section>
+
+    <section class="card pillar">
+      <div class="head"><span class="cn">法依程式</span><span class="en">BUILD &amp; GOVERNANCE</span></div>
+      <div class="tagline">建设区 · 工程的整张脸</div>
+      <div class="blocks">
+        <div class="blk"><b>工程面貌</b><p>根本目的、根本矛盾、学习方法、现在与规划，以及给下一个模型的一页工程口径。</p></div>
+        <div class="blk"><b>建设表与决策表</b><p>建设板块、建设节、建设表与决策表；数字全部现算，不手填。</p></div>
+        <div class="blk"><b>法</b><p>宪法只写方向，精确数字与操作细节下放下位法；法条由真实案例驱动。</p></div>
+        <div class="blk"><b>闸门</b><p>生成物、配置、契约、路径、数字、渲染、基底、风格差异、动效、归属、动作、对比度、模块大小、首屏预算、内容契约、库同步。</p></div>
+      </div>
+      <div class="flex chips"><span class="chip">7 板块</span><span class="chip">52 节</span><span class="chip">64 表</span><span class="chip">12 决策表</span><span class="chip blue">16 闸门</span></div>
+    </section>
+  </div>
+
+  <div class="grid row-mid">
+    <section class="card">
+      <div class="kicker">04 / 数据流水线</div>
+      <h2>源 → 构建 → 生成 → 渲染 → 页面</h2>
+      <div class="pipeline">
+        <div class="step"><div class="n">STEP 1</div><b>内容源 content/</b><p>卡、题、术语、模型、方法注册表、章节边、链接覆盖、知识地图与配图；只追加，不手改生成物。</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">STEP 2</div><b>构建 scripts/build-*</b><p>build-data 产出 data.js；build-map、build-face、build-figures、build-card-content 各自从源重建。</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">STEP 3</div><b>生成物 src/data.js + data/*.js</b><p>单一数据入口：manifest 计数派生所有显示；首屏预算 ≤ 1.6 MB、编译 + 解析 ≤ 90 ms。</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">STEP 4</div><b>渲染 src/modules/*</b><p>10 个路由模块 + chrome / actions / router / settings / tool-bridge；模块只走 ctx，不读全局数据。</p></div>
+      </div>
+      <div class="feedback">
+        <span>今天 #today</span><i>·</i><span>解行相应 #knowledge</span><i>·</i><span>巧传成范 #toolbox</span><i>·</i><span>法依程式 #build</span><i>·</i><span>练习 #practice</span><i>·</i><span>方法 #methods</span><i>·</i><span>状态 #status</span><i>·</i><span>图谱 #map · 卡片 #card</span>
+      </div>
+      <div class="feedback">
+        <b style="color:#9fb7b5">反馈回路：</b>真实使用数据 <i>→</i> <span>工作台账 / 未完成</span> <i>→</i> <span>现在.md</span> <i>→</i> <span>决策台账</span> <i>→</i> 下一轮迭代
+      </div>
+    </section>
+
+    <section class="card learn">
+      <div class="kicker">05 / 学习方法</div>
+      <h2>把学习放进生活，让链路变成习惯</h2>
+      <div class="teacher">老师口径：把学习当成乐趣；解题时可以像冥想一样，把一道题想透。多试几次，这条思维链路打通后会变成习惯，习惯之后自然就去学、去做题。</div>
+      <div class="dims">
+        <div class="dim"><b>启动</b><span>坐下到第一个有效动作 ≤ 2 分钟</span></div>
+        <div class="dim"><b>专注</b><span>每天 ≥ 3 个 45 分钟纯块</span></div>
+        <div class="dim"><b>反馈</b><span>日清率 ≥ 90%，错因标注 100%</span></div>
+        <div class="dim"><b>方法</b><span>检索练习 ≥ 50%，按 1—2—7 天复习</span></div>
+        <div class="dim"><b>精力</b><span>睡眠 ≥ 7 小时，每周崩溃 0 天</span></div>
+        <div class="dim"><b>迭代</b><span>每周复盘 1 次，只改 1 个变量</span></div>
+      </div>
+      <p class="psych-line"><b>背后的心理机制：</b>启动成本 · 执行意图 · 习惯回路 · 即时反馈 · 间隔与交错 · 睡眠巩固。把学习嵌进日常节奏，状态好时多做一点，状态差时也保住底线。</p>
+    </section>
+  </div>
+
+  <div class="principles">
+    <div class="pr"><b>目的 A 为主</b><span>提分、做真事为主；目的 B（skill、自动化、开源）是 A 的沉淀物，不单独立项。</span></div>
+    <div class="pr"><b>一票否决</b><span>任何改动先过一票：它让明天哪件真事更快或更省力？答不出就不做。</span></div>
+    <div class="pr"><b>深度优先</b><span>下学期开学前，新增知识内容只在必修一 / 必修上范围内；架构可以通用，数据按册收口。</span></div>
+    <div class="pr"><b>对话即工位，文件即真相</b><span>每轮结论落盘：台账 / 未完成 / 更新日志 / 数据文件；下一轮以文件为入口，不以对话记忆为入口。</span></div>
+  </div>
+
+  <footer>
+    <span>ROOT: E:\高中系统工程 · APP: 学业工作台/应用 · CONTENT: 学业工作台/content</span>
+    <span>2026-12-16 · 工程面貌总图（随源更新）</span>
+  </footer>
+</body>
+</html>

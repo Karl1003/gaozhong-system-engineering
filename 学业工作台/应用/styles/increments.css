@@ -266,18 +266,34 @@ body.rail-icon .rail-caret{display:none}
 .wb-detail{margin-top:14px}
 .wb-detail>summary{cursor:pointer;font-size:14px;color:var(--tx2,#5a6f7e);padding:6px 0}
 
-/* ---------- 21. 纸·电子墨水（2026-12-14 重做：米白底、纯黑字、零阴影零渐变零发光） ---------- */
+/* ---------- 21. 纸·宣纸排版（2026-12-16 重做：宣纸纤维底、水墨晕染、铅字行距、装订线） ---------- */
 html[data-base="paper"] body {
-  background: var(--bg); background-image: none;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(92, 80, 52, .075) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 71% 67%, rgba(92, 80, 52, .06) 0 1px, transparent 1.6px),
+    repeating-linear-gradient(92deg, rgba(122, 106, 70, .05) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(3deg, rgba(122, 106, 70, .04) 0 1px, transparent 1px 11px);
+  background-size: 83px 71px, 127px 109px, 100% 100%, 100% 100%;
   font-weight: 500; line-height: 1.88; letter-spacing: .012em;
 }
+html[data-base="paper"][data-theme="night"] body { background-image: none; }
+html[data-base="paper"][data-theme="day"] body { --blue:#4f5a55; --teal:#4f5d4b; --amber:#8a6a2a; --violet:#5d5763; --rose:#8a3f3a; }
+html[data-base="paper"][data-theme="night"] body { --blue:#9aa39c; --teal:#8fa58e; --amber:#c7a45c; --violet:#a79fb0; --rose:#c78a84; }
 html[data-base="paper"] * {
-  box-shadow: none !important; text-shadow: none !important; background-image: none !important;
-  filter: none !important; backdrop-filter: none !important;
+  text-shadow: none !important; filter: none !important; backdrop-filter: none !important;
   transition: none !important;
 }
 html[data-base="paper"] .card,
-html[data-base="paper"] .ui-card,
+html[data-base="paper"] .ui-card {
+  background-color: var(--panel);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(112, 96, 62, .045) 0 1px, transparent 1px 4px),
+    radial-gradient(circle at 22% 18%, rgba(92, 80, 52, .05) 0 1px, transparent 1.5px);
+  background-size: auto, 61px 53px;
+  border: 1px solid var(--line); border-radius: 2px;
+  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--line) 26%, transparent) !important;
+}
 html[data-base="paper"] .rail,
 html[data-base="paper"] .topbar {
   background: var(--panel); border: 1px solid var(--line); border-radius: 2px;
@@ -286,6 +302,14 @@ html[data-base="paper"] .card::after,
 html[data-base="paper"] .page::before,
 html[data-base="paper"] .page::after,
 html[data-base="paper"] body::before { content: none; display: none; }
+html[data-base="paper"] .page-head {
+  border-left: 4px double var(--line);
+  background-image: radial-gradient(64% 150% at 0 50%, rgba(26, 26, 26, .08), transparent 64%);
+}
+html[data-base="paper"] .section-title h2 {
+  background-image: linear-gradient(transparent 76%, rgba(26, 26, 26, .09) 76%);
+  padding-bottom: 1px;
+}
 html[data-base="paper"] h1,
 html[data-base="paper"] h2,
 html[data-base="paper"] h3,
@@ -343,7 +367,31 @@ html[data-base="paper"] .page-head .sub { color: var(--tx2); }
 .kn-browse-head .kicker { margin: 0; }
 .kn-fold { border: 1px solid var(--line); border-radius: 3px; background: transparent; color: var(--tx3); width: 24px; height: 22px; cursor: pointer; font: inherit; line-height: 1; }
 .kn-fold:hover { color: var(--acc); border-color: var(--acc); }
-.kn-browse.is-folded .kn-chapters { display: none; }
+.kn-browse.is-folded .kn-chapters,
+.kn-browse.is-folded .kn-methods { display: none; }
+.kn-line-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 0 0 9px; }
+.kn-line { padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--tx2); font: inherit; font-size: 12.5px; cursor: pointer; }
+.kn-line:hover { color: var(--tx); border-color: color-mix(in srgb, var(--acc) 45%, var(--line)); }
+.kn-line.on { color: var(--tx); font-weight: 600; border-color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, transparent); }
+.kn-method-subjs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-bottom: 9px; }
+.kn-msub { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--tx2); font: inherit; font-size: 12.5px; cursor: pointer; text-align: left; }
+.kn-msub em { font-family: var(--f-mono); font-size: 10px; font-style: normal; opacity: .6; }
+.kn-msub.on { color: var(--tx); border-color: var(--acc); background: color-mix(in srgb, var(--acc) 10%, transparent); }
+.kn-methods { max-height: 620px; overflow: auto; padding: 10px 4px 0 0; border-top: 1px solid var(--line); display: grid; gap: 3px; align-content: start; }
+.kn-method-item { display: grid; gap: 2px; width: 100%; text-align: left; padding: 7px 8px; border: 0; border-left: 2px solid transparent; background: transparent; color: var(--tx2); font: inherit; cursor: pointer; }
+.kn-method-item:hover { background: color-mix(in srgb, var(--acc) 8%, transparent); color: var(--tx); }
+.kn-method-item.on { color: var(--tx); border-left-color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, transparent); }
+.kn-method-item b { font-size: 13px; color: var(--tx); font-weight: 600; }
+.kn-method-item span { font-size: 11.5px; line-height: 1.45; color: var(--tx3); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.kn-method-line { margin: 0; font-size: 15px; line-height: 1.75; color: var(--tx); }
+.kn-method-block { display: grid; gap: 5px; }
+.kn-use-list { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.kn-use-list li { padding: 4px 8px; border: 1px solid color-mix(in srgb, var(--acc) 35%, var(--line)); border-radius: 3px; font-size: 12.5px; color: var(--tx2); background: color-mix(in srgb, var(--acc) 6%, transparent); }
+.kn-msteps { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.kn-msteps li { position: relative; padding-left: 16px; font-size: 14px; line-height: 1.7; color: var(--tx); }
+.kn-msteps li::before { content: "—"; position: absolute; left: 0; top: 0; color: var(--acc); font-family: var(--f-mono); font-size: 11px; }
+.kn-method-foot { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+.kn-empty { padding: 16px; border: 1px dashed var(--line); color: var(--tx2); font-size: 13px; }
 .kn-resizer {
   position: relative; align-self: stretch; min-height: 420px; cursor: col-resize;
   border-radius: 4px; touch-action: none;
@@ -448,6 +496,7 @@ body.kn-resizing, body.kn-resizing * { cursor: col-resize !important; user-selec
   .kn-browse { grid-template-columns: 1fr; }
   .kn-resizer { display: none; }
   .kn-chapters { max-height: 260px; padding-left: 0; padding-top: 8px; }
+  .kn-methods { max-height: 260px; padding-left: 0; padding-top: 8px; }
   .kn-card-grid { grid-template-columns: 1fr; }
 }
 
@@ -473,6 +522,8 @@ body.kn-resizing, body.kn-resizing * { cursor: col-resize !important; user-selec
 }
 /* 纸·电子墨水补充：底色渐变/裁剪文字的件一律回到纯色字（否则 gradient text 变全透明，按钮空白） */
 html[data-base="paper"] * { -webkit-text-fill-color: currentColor !important; background-clip: border-box !important; }
+html[data-base="paper"] .overview-copy h1,
+html[data-base="paper"] .hero h1 { background-image: none !important; -webkit-text-fill-color: currentColor !important; color: var(--tx) !important; }
 html[data-base="paper"] h1,
 html[data-base="paper"] h2,
 html[data-base="paper"] h3,

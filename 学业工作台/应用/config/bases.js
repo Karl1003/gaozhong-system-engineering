@@ -6,17 +6,17 @@
 window.WB_BASES = [
   {
     id: 'coldlight', name: '冷光核', c: '#48d6b0', semantic: '核心',
-    doctrine: '四条血脉合成：极光冷色辉光、战术 HUD 刻度栅格、工程蓝图网格线稿、维度层叠纵深。',
+    doctrine: '四条血脉合成：战术 HUD 刻度栅格主导、工程蓝图网格线稿打底、极光冷色辉光收敛、维度层叠纵深压阵。',
     spec: [
-      '极光冷色辉光铺在深空底，辉光低亮度收敛，正文落在高对比面板上',
-      'HUD 角标、刻度线与等宽读数成组出现，栅格对齐页面容器',
-      '蓝图网格与标注线用青白线稿，尺寸刻度贴近标题与表格',
-      '卡片带层间描边与纵深投影，层级差随 --depth 加深'
+      '极光冷色辉光铺在深空底，低亮度收敛，正文落在高对比面板上',
+      'HUD 角标、刻度线与等宽读数成组出现，四角刻度贴近容器边界',
+      '蓝图网格与标注线用青白线稿，主网格 200px、细网格 40px 双层叠印',
+      '卡片带层间描边、角部切线与纵深投影，层级差随 --depth 加深'
     ],
     recipe: [
-      { style: '极光', share: 40, role: '承载氛围辉光' },
-      { style: '战术 HUD', share: 25, role: '承载读数与角标' },
-      { style: '工程蓝图', share: 20, role: '承载网格与标注' },
+      { style: '极光', share: 25, role: '承载氛围辉光' },
+      { style: '战术 HUD', share: 35, role: '承载读数与角标' },
+      { style: '工程蓝图', share: 25, role: '承载网格与标注' },
       { style: '维度层叠', share: 15, role: '承载纵深投影' }
     ],
     font: 'sans-mono', radius: '4px', borderW: '1px', shadow: 'layered', motif: 'hud-grid'

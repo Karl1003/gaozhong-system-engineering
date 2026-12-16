@@ -60,11 +60,33 @@
     };
   }
 
+  function applyThemeData(data) {
+    if (!data || data.type !== 'wb-theme') return;
+    var root = document.documentElement;
+    if (data.theme) root.setAttribute('data-theme', data.theme);
+    if (data.base) root.setAttribute('data-base', data.base);
+    if (data.vars) {
+      Object.keys(data.vars).forEach(function (k) {
+        if (data.vars[k]) root.style.setProperty(k, data.vars[k]);
+      });
+    }
+    document.body.classList.add('wb-embed');
+  }
+
+  window.addEventListener('message', function (event) {
+    var data = event.data || {};
+    if (data.type === 'wb-theme') applyThemeData(data);
+  });
+
   function init() {
     applyBrand();
     initTheme();
     applyEmbed();
     exposeShell();
+    if (!document.documentElement.getAttribute('data-base')) document.documentElement.setAttribute('data-base', 'coldlight');
+    try {
+      if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'wb-ready' }, '*');
+    } catch (e) {}
 
     var targets = ['#siteName', '#siteTagline', '#footerBrand']
       .map(function (s) { return $(s); })

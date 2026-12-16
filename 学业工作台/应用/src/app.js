@@ -1785,7 +1785,7 @@ function moduleCtx(){
           cards: knowledgeCounts.visibleCards || 0,
           quiz: QUIZ.length
         },
-        logicCounts: DATA.logicMethods.counts
+        logicCounts: DATA.logicMethods.counts, subjectMethods: DATA.methods.subjectMethods
       },
       card: {
         card: card,

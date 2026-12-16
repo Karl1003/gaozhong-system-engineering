@@ -9,9 +9,10 @@
   const sync = () => {
     const s = (window.WBSettings && window.WBSettings.get()) || {};
     if (btnRail) {
-      btnRail.textContent = s.railIcon ? '▥' : '▤';
-      btnRail.title = s.railIcon ? '侧栏：图标（点击切紧凑）' : '侧栏：紧凑（点击切图标）';
+      btnRail.textContent = s.railIcon ? '»' : '▤';
+      btnRail.title = s.railIcon ? '展开侧栏（点击切回紧凑）' : '侧栏：紧凑（点击切图标）';
       btnRail.setAttribute('aria-pressed', s.railIcon ? 'true' : 'false');
+      btnRail.setAttribute('aria-label', s.railIcon ? '展开侧栏' : '切换侧栏紧凑或图标');
     }
     if (btnRight) {
       const on = s.rightRail !== false;
@@ -94,6 +95,17 @@
       save(next);
       root.style.setProperty('--rail-w', next + 'px');
       event.preventDefault();
+    });
+  }
+  const rail = document.querySelector('.rail');
+  if (rail) {
+    rail.querySelectorAll('.nav button').forEach(button => {
+      if (!button.title) button.title = (button.textContent || '').trim().replace(/\s+/g, ' ');
+    });
+    rail.addEventListener('dblclick', event => {
+      if (event.target.closest('button')) return;
+      if (!document.body.classList.contains('rail-icon')) return;
+      if (window.WBSettings) window.WBSettings.set({ railIcon: false });
     });
   }
   window.addEventListener('wb:apply', paint);

@@ -1,121 +1,133 @@
 /* ============================================================
-   wb-shell.css — 巧传成范 · 工作台换壳覆盖层
-   令牌取值自学业工作台：
-     颜色/圆角层级  应用\styles\bases.css（基底 ainative，day/night）
-     组件规范/字体  应用\styles\app-inline.css、应用\config\theme.css
-   本文件为追加覆盖层，不删除原有 CSS 规则；原有业务面板样式保持不动。
-   业务脚本按外观方案把旧令牌写在根内联样式上，覆盖层用 !important
-   让工作台映射值生效，脚本逻辑不改。
+   wb-shell.css — 巧传成范 · 学业工作台换壳层
+   令牌常态由学业工作台工具桥注入（内联变量优先）；
+   这里只放独立打开时的冷光核兜底与组件规范，不写 !important 调色板。
    ============================================================ */
 
-/* ---------- 1. 工作台令牌（日间默认） ---------- */
 :root {
-  --bg:#faf9f5 !important;
-  --panel:#fffefb;
-  --tx:#1f1e1b;
-  --tx2:#5c5a52;
-  --tx3:#757268;
-  --line:#e3ded1;
-  --acc:#c96442;
-  --acc2:#3f6b5f;
-  --on:#ffffff;
-  --r:10px;
+  --bg:#061017;
+  --panel:#0b1a22;
+  --tx:#e8f5f2;
+  --tx2:#9fb7b5;
+  --tx3:#7e9a98;
+  --line:#1d333b;
+  --acc:#4fd6c8;
+  --acc2:#7fb8ff;
+  --on:#041014;
+  --r:4px;
   --bw:1px;
-  --shadow:0 1px 2px rgba(60,50,30,.06) !important;
-  --fs:15px;
-  --lh:1.72;
+  --shadow:0 10px 30px rgba(0,0,0,.32);
+  --fs:14px;
+  --lh:1.68;
   --f-sans:"Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,-apple-system,"Segoe UI","PingFang SC",sans-serif;
   --f-serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
   --f-mono:"Cascadia Mono","JetBrains Mono","SFMono-Regular",Consolas,monospace;
 
-  /* 组件圆角层级（对齐 app-inline.css：卡片 12px、控件 10px、胶囊 999px） */
-  --r-card:12px;
-  --r-panel:12px;
-  --r-control:10px;
-  --r-chip:10px;
+  --r-card:calc(var(--r) * 1.1);
+  --r-panel:calc(var(--r) * 1.35);
+  --r-control:calc(var(--r) * .8);
+  --r-chip:calc(var(--r) * .65);
   --r-pill:999px;
 
-  /* 站点旧令牌 → 工作台令牌映射（旧脚本继续读旧名，不改脚本） */
-  --bg-soft:var(--panel) !important;
-  --card:var(--panel) !important;
-  --text:var(--tx) !important;
-  --text-soft:var(--tx2) !important;
-  --border:var(--line) !important;
-  --primary:var(--acc) !important;
-  --primary-deep:var(--acc) !important;
-  --primary-soft:color-mix(in srgb, var(--acc) 12%, transparent) !important;
-  --primary-fill:var(--acc) !important;
-  --primary-fill-deep:var(--acc) !important;
-  --primary-fill-end:var(--acc) !important;
-  --secondary:var(--acc2) !important;
-  --secondary-deep:var(--acc2) !important;
-  --secondary-soft:color-mix(in srgb, var(--acc2) 12%, transparent) !important;
-  --secondary-fill:var(--acc2) !important;
-  --secondary-fill-deep:var(--acc2) !important;
-  --secondary-fill-end:var(--acc2) !important;
+  --bg-soft:color-mix(in srgb, var(--bg) 68%, var(--panel));
+  --card:var(--panel);
+  --card-2:color-mix(in srgb, var(--panel) 78%, var(--bg));
+  --card-soft:color-mix(in srgb, var(--panel) 88%, var(--bg));
+  --text:var(--tx);
+  --text-soft:var(--tx2);
+  --border:var(--line);
+  --border-strong:color-mix(in srgb, var(--line) 72%, var(--tx));
+  --primary:var(--acc);
+  --primary-soft:color-mix(in srgb, var(--acc) 14%, transparent);
+  --primary-deep:var(--acc);
+  --primary-fill:var(--acc);
+  --primary-fill-deep:var(--acc);
+  --primary-fill-end:var(--acc2);
+  --primary-ink:var(--on);
+  --secondary:var(--acc2);
+  --secondary-soft:color-mix(in srgb, var(--acc2) 14%, transparent);
+  --secondary-deep:var(--acc2);
+  --secondary-fill:var(--acc2);
+  --secondary-fill-deep:var(--acc2);
+  --secondary-fill-end:var(--acc2);
   --duo:linear-gradient(135deg, var(--acc), var(--acc2));
   --duo-deep:linear-gradient(135deg, var(--acc), var(--acc2));
-  --duo-soft:color-mix(in srgb, var(--acc) 10%, var(--panel));
-  --radius:var(--r-card) !important;
-  --radius-card:var(--r-card) !important;
-  --radius-panel:var(--r-panel) !important;
-  --radius-control:var(--r-control) !important;
-  --radius-chip:var(--r-chip) !important;
-  --radius-pill:var(--r-pill) !important;
-  --font-ui:var(--f-sans) !important;
-  --ring-track:var(--line);
-  --type-base:var(--fs) !important;
-  --type-leading:var(--lh) !important;
+  --duo-soft:color-mix(in srgb, var(--acc) 12%, transparent);
+  --radius:var(--r-card);
+  --radius-card:var(--r-card);
+  --radius-panel:var(--r-panel);
+  --radius-control:var(--r-control);
+  --radius-chip:var(--r-chip);
+  --radius-pill:var(--r-pill);
+  --font-ui:var(--f-sans);
+  --ring-track:color-mix(in srgb, var(--line) 60%, transparent);
+  --type-base:var(--fs);
+  --type-leading:var(--lh);
+  --danger:var(--acc);
+  --success:var(--acc);
+  --badge-text:var(--on);
 }
 
-/* ---------- 2. 工作台令牌（夜间） ---------- */
-html[data-theme="dark"] {
-  --bg:#12100e !important;
-  --panel:#1a1714;
-  --tx:#f2ece4;
-  --tx2:#c3b8ab;
-  --tx3:#94897c;
-  --line:#332c26;
-  --acc:#e0805f;
-  --acc2:#7fa89b;
-  --on:#1a120e;
-  --r:10px;
-  --bw:1px;
-  --shadow:0 4px 18px rgba(0,0,0,.30) !important;
-}
-
-/* ---------- 3. 基础面 ---------- */
 body {
-  background:var(--bg) !important;
-  color:var(--tx);
-  font:var(--fs)/var(--lh) var(--f-sans);
+  background-color: var(--bg);
+  color: var(--tx);
+  font:var(--fs)/var(--lh) var(--font-ui, var(--f-sans));
 }
 
-/* ---------- 4. 卡片 ---------- */
+html[data-base="coldlight"] body {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--acc) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--acc) 10%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+html[data-base="paper"] body {
+  background-image:
+    repeating-linear-gradient(92deg, rgba(122,106,70,.05) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(3deg, rgba(122,106,70,.04) 0 1px, transparent 1px 11px);
+}
+html[data-base="kraft"] body {
+  background-image:
+    repeating-linear-gradient(92deg, rgba(92,64,32,.075) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(2deg, rgba(92,64,32,.05) 0 1px, transparent 1px 13px);
+}
+
+/* 工作台硬直角基底 */
+html[data-base="soviet"] *,
+html[data-base="soviet"] *::before,
+html[data-base="soviet"] *::after { border-radius: 0 !important; box-shadow: none !important; }
+html[data-base="soviet"] .btn.primary { background: var(--acc); color: var(--on); }
+
+/* 卡片与面 */
 .card,
 .panel,
 .stat,
 .notice,
 .logic-panel,
 .guide-section,
-.tool-group {
-  background:var(--panel);
-  border:var(--bw) solid var(--line);
-  border-radius:var(--r-card);
+.tool-group,
+.console-card,
+.formula-card,
+.formula-box {
+  background:var(--card);
+  border:var(--bw) solid var(--border);
+  border-radius:var(--radius-card);
   box-shadow:var(--shadow);
+  color:var(--tx);
 }
+.card:hover { border-color:color-mix(in srgb, var(--primary) 45%, var(--border)); }
 
-/* 旧面板顶部 2–3px 强调边一律压回工作台 1px 边线 */
+/* 压掉旧面板顶部彩色强调边与暖色底 */
 .panel > .card,
 .panel > .console-card,
-#panel-console > .console-card {
-  border-top:var(--bw) solid var(--line);
-}
-html[data-accent] #panel-console > .console-card {
-  border-top-color:var(--line);
-}
+#panel-console > .console-card,
+html[data-accent] #panel-console > .console-card { border-top:var(--bw) solid var(--border); }
+.console-hero,
+.logic-subject-head,
+.console-focus-row,
+.logic-lane { background:var(--card-soft) !important; border-color:var(--border) !important; }
+.rank-item .bar i { background:var(--primary) !important; }
 
-/* ---------- 5. 按钮 ---------- */
+/* 按钮 */
 .btn,
 .btn.sm,
 .btn.btn-sm,
@@ -123,76 +135,66 @@ html[data-accent] #panel-console > .console-card {
 .chip,
 .seg-btn,
 .swap-btn {
-  border:var(--bw) solid var(--line);
+  border:var(--bw) solid var(--border);
   background:transparent;
   color:var(--tx2);
-  border-radius:var(--r-control);
+  border-radius:var(--radius-control);
 }
+.btn:hover, .icon-btn:hover, .chip:hover { color:var(--tx); border-color:color-mix(in srgb, var(--primary) 50%, var(--border)); }
 .btn.primary,
 .btn.primary.sm,
 .btn-sm.primary {
-  background:var(--acc);
-  border-color:var(--acc);
+  background:var(--primary);
+  border-color:var(--primary);
   color:var(--on);
   font-weight:600;
 }
-.btn.ghost,
-.btn.ghost.sm {
-  border-color:var(--line);
-  color:var(--tx2);
-}
-.btn.ghost:hover,
-.icon-btn:hover {
-  color:var(--tx);
-  border-color:var(--line);
-}
+.btn.ghost, .btn.ghost.sm { border-color:var(--border); color:var(--tx2); }
 
-/* ---------- 6. 胶囊 / 标签 ---------- */
+/* 胶囊与页签 */
 .pill {
-  border:var(--bw) solid var(--line);
-  border-radius:var(--r-pill);
+  border:var(--bw) solid var(--border);
+  border-radius:var(--radius-pill);
   color:var(--tx2);
   background:transparent;
 }
 .tab {
-  background:var(--panel);
-  border:var(--bw) solid var(--line);
-  border-radius:var(--r-chip);
+  background:var(--card);
+  border:var(--bw) solid var(--border);
+  border-radius:var(--radius-chip);
   color:var(--tx2);
 }
 .tab:hover { color:var(--tx); background:var(--bg-soft); }
-.tab.active {
-  background:var(--acc);
-  border-color:var(--acc);
-  color:var(--on);
-}
+.tab.active { background:var(--primary); border-color:var(--primary); color:var(--on); }
 
-/* ---------- 7. 输入控件 ---------- */
+/* 输入控件 */
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
 select,
 textarea,
 textarea.code {
-  background:var(--panel);
-  border:var(--bw) solid var(--line);
+  background:var(--card-2);
+  border:var(--bw) solid var(--border);
   color:var(--tx);
-  border-radius:var(--r-control);
+  border-radius:var(--radius-control);
 }
 input:focus, select:focus, textarea:focus, textarea.code:focus {
-  border-color:var(--acc2);
+  border-color:var(--primary);
   outline:none;
   box-shadow:0 0 0 3px var(--primary-soft);
 }
-input[readonly] { color:var(--acc); }
+input[readonly] { color:var(--primary); }
 
-/* ---------- 8. 内嵌态（?embed=1，工作台 iframe 接入） ---------- */
+/* 公式排版：与学业工作台同一套等宽/衬线层级 */
+.formula-box, .formula-card { font-family:var(--f-serif); }
+.formula-card.is-active { border-color:var(--primary); box-shadow:0 0 0 1px var(--primary-soft), var(--shadow); }
+
+/* 内嵌态 */
 body.embed .topbar,
 body.embed .footer,
 body.embed .tabs,
 body.embed .bg-glow,
 body.embed .notice { display:none !important; }
-
 body.embed { height:100%; padding:0; }
-
 body.embed .stage,
 body.embed main {
   width:100%;
@@ -202,11 +204,13 @@ body.embed main {
   flex:1 1 auto;
   min-height:0;
 }
-
 body.embed .panel,
 body.embed .card { height:100%; }
+body.embed .card { box-shadow:none; border-radius:var(--radius-card); }
 
-body.embed .card {
-  box-shadow:none;
-  border-radius:var(--r-card);
+/* 纸与牛皮：去掉冷光网格，跟随工作台质感 */
+html[data-base="paper"] .card,
+html[data-base="kraft"] .card {
+  box-shadow:inset 3px 0 0 color-mix(in srgb, var(--border) 26%, transparent);
+  background-image:repeating-linear-gradient(0deg, rgba(112,92,60,.04) 0 1px, transparent 1px 4px);
 }

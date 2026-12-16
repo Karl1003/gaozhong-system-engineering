@@ -54,8 +54,10 @@ body[data-wb-base],
 /* 基底氛围层只铺在页面根，不在 .app 上叠第二层 */
 html[data-base] .app[data-base]::before,
 html[data-base] .app[data-base]::after { display: none; }
-.app[data-base] { background: var(--bg); color: var(--tx); }
-html[data-base] body { background: var(--bg); }
+.app[data-base] { background-color: var(--bg); color: var(--tx); }
+html[data-base] body { background-color: var(--bg); }
+html[data-base="paper"] .app[data-base],
+html[data-base="kraft"] .app[data-base] { background: transparent; }
 [data-wb-scope] { background: transparent; }
 
 /* 旧外观浮钮由设置中心接管，避免两个入口 */
@@ -485,3 +487,6 @@ html.fx-off .wb-reveal.in { opacity: 1 !important; transform: none !important; a
   body.wb-micro .btn { transition: none !important; }
 }
 
+
+html[data-base="paper"] .page,
+html[data-base="kraft"] .page { background: color-mix(in srgb, var(--panel) 84%, transparent); }

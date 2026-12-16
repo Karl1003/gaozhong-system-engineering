@@ -607,36 +607,6 @@ function toggleTheme(){
 
                        
 
-function methodCard(m){
-  return `<button class="card hover method-card" data-action="open-method" data-id="${esc(m.id)}" style="text-align:left">
-    <div class="top"><span class="pill ${KIND_COLOR[m.action] || 'blue'}">${esc(KIND_LABEL[m.action] || m.action)}</span><span class="pill">${esc(m.kind)}</span></div>
-    <h3>${esc(m.title)}</h3>
-    <p>${esc(m.when)}</p>
-    <div class="foot"><span>${(m.steps || []).length} 步</span><span>展开 →</span></div>
-  </button>`;
-}
-function viewMethods(){
-  const list = DATA.methods.methods.filter(m => state.methodKind === '全部' || KIND_LABEL[m.action] === state.methodKind);
-  return `
-  <section class="page">
-    <div class="page-head">
-      <div><div class="kicker">方法层 · 想全 / 拆清 / 验收</div><h1>方法</h1><div class="sub">不是第四位产品，是守中致通的认知元层：把“想全、拆清、验收”变成可执行的动作。</div></div>
-      <div class="actions"><span class="pill teal">18 条</span><span class="pill blue">三动作</span><span class="pill amber">可路由</span></div>
-    </div>
-    <div class="flow">
-      <div class="step"><b>想全</b><span>DIVERGE</span><em>系统 / 辩证 / 创新 / 模型：先生产候选，避免漏项。</em></div>
-      <div class="step"><b>拆清</b><span>STRUCTURE</span><em>五步 / 三刀 / 七要素 / N²：把问题拆到能动手。</em></div>
-      <div class="step"><b>验收</b><span>VALIDATE</span><em>四律 / 谬误 / 证据 / V&V：用反例和证据收口。</em></div>
-    </div>
-    <div class="card">
-      <div class="kind-tabs">
-        ${['全部','想全','拆清','验收'].map(k => `<button class="${state.methodKind===k?'on':''}" data-action="filter-method" data-kind="${k}">${k}</button>`).join('')}
-      </div>
-      <div class="grid g3" style="margin-top:13px">${list.map(methodCard).join('')}</div>
-    </div>
-  </section>`;
-}
-
                        
 function boardCard(b){
   const pinned = state.pins.includes('b:'+b.id);
@@ -1085,56 +1055,6 @@ function boardPageCard(b){
     <div class="meta"><span>${cards ? cards + ' 张卡' : '本板块暂无卡'}</span><span>进入板块 →</span></div>
   </button>`;
 }
-function relatedHtml(b, code){
-  const siblings = (DATA.boards.boards || []).filter(x => x.subject === b.subject && x.id !== b.id);
-  const pack = ((DATA.methods || {}).subjectMethods || []).find(p => p.code === code);
-  if (!siblings.length && !pack) return '';
-  return `<div class="section-title"><h2>相关</h2><p>同科板块 · 本科方法；从这一块能横向走到同科的其他实体</p></div>
-    <div class="grid g3">
-      ${siblings.map(x => `<button class="card hover" data-action="open-board-page" data-id="${esc(x.id)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${esc(x.title)}</h3><div class="meta"><span>同科板块</span><span>${esc(b.subject)}</span><span>进入 →</span></div></button>`).join('')}
-      ${pack ? `<div class="card"><div class="kicker">本科方法</div><h3>${esc(pack.subject)}应试方法 ${pack.items.length} 条</h3><p class="footnote" style="margin:6px 0">${pack.items.slice(0, 6).map(m => esc(m.name)).join(' · ')}</p><div class="meta"><span>${esc(pack.sourceFile || '')}</span><span>学科页展开</span></div></div>` : ''}
-    </div>`;
-}
-function boardSectionsHtml(b){
-  const list = Array.isArray(b.sections) ? b.sections : [];
-  if (!list.length) return '';
-  return `<details class="board-list board-sections">
-    <summary class="section-title"><h2>覆盖的节</h2><p>${list.length} 节 · 点开直达这一节的图与卡</p></summary>
-    <div class="chip-row">${list.map(s => `<button class="chip" data-action="open-kn-sec" data-code="${esc(s.code)}" data-ci="${s.ci}" data-si="${s.si}">${esc(s.title)}</button>`).join('')}</div>
-  </details>`;
-}
-function viewBoard(){
-  const b = boardById(state.boardPage || '');
-  if (!b) return `<section class="page"><div class="page-head"><div><div class="kicker">知识库 · 板块</div><h1>板块未找到</h1><div class="sub">这个地址没有对应的板块。</div></div><div class="actions"><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div></div></section>`;
-  const cards = boardPageCards(b.id);
-  const questions = boardPageQuestions(b.id);
-  const qCount = boardQuestionCount(b.id);
-  const code = SUBJECT_CODE_BY_NAME[b.subject] || '';
-  return `
-  <section class="page">
-    <div class="page-head">
-      <div><div class="kicker">知识库 · ${esc(b.subject)} · 板块</div><h1>${esc(b.title)}</h1><div class="sub">${cards.length} 张可见卡 · ${qCount} 道题；卡片点开抽屉，题目可单题开练。</div></div>
-      <div class="actions"><span class="pill blue">${esc(b.subject)}</span><span class="pill teal">${cards.length} 卡</span><span class="pill amber">${qCount} 题</span><button class="btn ghost small" data-action="practice-board" data-board="${esc(b.id)}">开始本板块练习</button><button class="btn ghost small" data-action="open-subject" data-subject="${code}">← ${esc(b.subject)}</button></div>
-    </div>
-    ${b.exam ? `<div class="section-title"><h2>应试四行</h2><p>考什么 · 怎么考 · 错在哪 · 先做哪道</p></div>
-    <div class="card exam-block">
-      <div class="exam-row"><b>考什么</b><span>${esc(b.exam.what || '')}</span></div>
-      <div class="exam-row"><b>怎么考</b><span>${esc((b.exam.how || []).join('；'))}</span></div>
-      <div class="exam-row"><b>错在哪</b><span>${esc(b.exam.trap || '')}</span></div>
-      <div class="exam-row"><b>先做哪道</b><span>${esc(b.exam.first || '')}</span></div>
-    </div>` : ''}
-    ${boardSectionsHtml(b)}
-    ${relatedHtml(b, code)}
-    <details class="board-list">
-      <summary class="section-title"><h2>知识卡</h2><p>${cards.length > 60 ? '列前 60 张，其余用顶部搜索直达' : '本板块全部可见卡'} · 点开</p></summary>
-      <div class="grid g4">${cards.length ? cards.slice(0,60).map(c => `<button class="card hover" data-action="open-card-page" data-id="${esc(c.id)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${esc(c.title)}</h3><div class="meta"><span>${esc(c.board)}</span><span>知识卡</span><span>打开 →</span></div></button>`).join('') : `<div class="card"><h3>本板块暂无卡片</h3><p class="footnote">卡片尚未归入这个板块，先在学科页看其他板块。</p></div>`}</div>
-    </details>
-    <details class="board-list">
-      <summary class="section-title"><h2>题目</h2><p>${qCount > 12 ? '列前 12 道，其余进练习按板块筛' : '本板块全部题'} · 点开</p></summary>
-      <div class="grid g4">${questions.length ? questions.slice(0,12).map(q => `<button class="card hover" data-action="practice-one" data-id="${esc(q.no)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${esc((q.q || q.stem || '本题').slice(0, 38))}</h3><div class="meta"><span>${esc(q.type || '')}</span><span>${esc(q.lv || '')}</span><span>开始 →</span></div></button>`).join('') : (qCount ? `<div class="card"><h3>题目正在载入</h3><p class="footnote">题库按需读取，读完后自动出现。</p></div>` : `<div class="card"><h3>本板块暂无题目</h3><p class="footnote">题库尚未归入这个板块，不影响其他板块练习。</p></div>`)}</div>
-    </details>
-  </section>`;
-}
 
 function cardById(id){ return (DATA.cards || []).find(c => c.id === id); }
 
@@ -1392,112 +1312,7 @@ function openLogicFull(){
     }
   }, 120);
 }
-function toolCard(t){
-  return `<div class="card hover tool-card" style="position:relative">
-    <button class="tool-open" data-action="open-tool" data-id="${esc(t.id)}">
-      <div class="top"><span class="pill teal">${esc(GROUP_LABEL[t.group] || t.group)}</span></div>
-      <h3>${esc(t.title)}</h3>
-      <p>${t.folds ? t.folds + ' 个折叠区' : '单页工具'} · ${t.buttons || 0} 个按钮</p>
-      <div class="meta"><span>${esc(t.group || '工具')}</span><span>${esc(STATUS_LABEL[t.status] || t.status)}</span><span>打开 →</span></div>
-    </button>
-    <button class="pin-pin ${state.pins.includes('t:'+t.id)?'on':''}" data-action="toggle-pin" data-pin="t:${esc(t.id)}" data-pin-icon="1" aria-pressed="${state.pins.includes('t:'+t.id)?'true':'false'}" title="${state.pins.includes('t:'+t.id)?'取消总览固定':'固定到总览'}">${state.pins.includes('t:'+t.id)?'★':'☆'}</button>
-    <button class="float-pin" data-action="float-tool" data-id="${esc(t.id)}" title="悬浮此工具" aria-label="悬浮 ${esc(t.title)}">⧉</button>
-  </div>`;
-}
-function viewToolbox(){
-  const groupDefs = DATA.tools.groups.filter(g => g !== 'logic');
-  const groups = ['全部', ...groupDefs];
-  const groupKeys = state.toolGroup === '全部' ? groupDefs : [state.toolGroup].filter(g => g !== 'logic');
-  const toolCount = DATA.tools.tools.filter(t => t.id !== 'logic').length;
-  const activeTool = state.toolInline ? toolById(state.toolInline) : null;
-  const groupHtml = groupKeys.map(g => {
-    const items = DATA.tools.tools.filter(t => t.group === g && t.id !== 'logic');
-    if (!items.length) return '';
-    return `<details class="tool-group" open data-tool-group="${esc(g)}">
-      <summary><b>${esc(GROUP_LABEL[g] || g)}</b><em>${items.length} 个工具</em><span class="fold-hint" aria-hidden="true"></span></summary>
-      <div class="grid g4">${items.map(toolCard).join('')}</div>
-    </details>`;
-  }).join('');
-  return `
-  <section class="page">
-    <div class="page-head">
-      <div><div class="kicker">巧传成范</div><h1>巧传成范</h1><div class="sub">${toolCount} 个工具按业务组折叠，先看组，再展开工具。工具卡右上角「☆」固定到总览、「⧉」悬浮在当前页面，需要独立窗口时点「新窗口」；逻辑与思维属于知识，已从本页移出，只在解行相应。</div></div>
-      <div class="actions"><span class="pill teal">${toolCount} 工具</span><span class="pill blue">${groupDefs.length} 业务组</span><span class="pill amber">页内嵌工具</span><button class="pill" data-action="toggle-tool-groups" data-open="1">展开全部</button><button class="pill" data-action="toggle-tool-groups" data-open="0">收起全部</button></div>
-    </div>
-    ${activeTool ? `<div class="tool-embed" id="toolEmbed">
-      <div class="tool-embed-head">
-        <div class="tool-embed-title"><b>${esc(activeTool.title)}</b><span>正在工作台内使用 · ${esc(activeTool.id)}</span></div>
-        <div class="actions">
-          
-          <button class="btn ghost small" data-action="close-tool-embed">收起</button>
-        </div>
-      </div>
-      <iframe src="${esc(toolEmbedUrl(activeTool.id))}" title="${esc(activeTool.title)} · 工作台内嵌" loading="eager" allow="clipboard-read; clipboard-write" onload="syncToolFrame(this)"></iframe>
-    </div>` : ''}
-    <div class="card">
-      <div class="group-tabs">
-        ${groups.map(g => `<button class="${state.toolGroup===g?'on':''}" data-action="filter-tool" data-group="${g}">${g==='全部'?'全部':esc(GROUP_LABEL[g]||g)}</button>`).join('')}
-      </div>
-      <div class="tool-group-stack">${groupHtml}</div>
-    </div>
-    <div class="card" style="border-color:var(--teal-line)">
-      <div class="top"><span class="pill teal">知识入口</span><span class="pill">六科 + 逻辑目录归解行相应</span></div>
-      <p class="footnote" style="margin:8px 0 0">六科本科视图与逻辑与思维四级目录，统一放在「解行相应」；本页只保留可操作工具。</p>
-      <div class="hero-actions" style="margin-top:10px"><button class="btn small" data-nav="knowledge">去解行相应</button></div>
-    </div>
-    <div class="card">
-      <div class="section-title"><h2>巧传成范分工</h2><p>公式/模型正文归解行相应，巧传成范只读调用</p></div>
-      <div class="mini">
-        <div class="mini-row"><span>入口</span><b>控制台 / 使用说明</b></div>
-        <div class="mini-row"><span>学习</span><b>解题台 / 词句镜 / 反应查询</b></div>
-        <div class="mini-row"><span>计算</span><b>计算器 / 单位 / 公式 / 图像 / 矩阵</b></div>
-        <div class="mini-row"><span>效率</span><b>待办 / 番茄钟 / 密码 / 记账</b></div>
-        <div class="mini-row"><span>知识</span><b>六科 + 逻辑与思维 → 解行相应</b></div>
-      </div>
-    </div>
-  </section>`;
-}
                        
-function buildBoardCard(id, name, sections, tables){
-  return `<div class="card hover">
-    <div class="top"><span class="pill">${sections} 节</span></div>
-    <h3 style="font-size:19px;font-weight:700;line-height:1.35;margin:7px 0 3px">${esc(name)}</h3>
-    <div class="count" style="font-family:var(--body);font-size:12.5px;line-height:1.5;color:var(--tx2)"><b style="font-weight:600;color:var(--tx2)">${tables}</b> 张表 · ${tables ? '含决策表' : '词典动态'}</div>
-    <div class="hero-actions" style="margin-top:10px;align-items:center"><button class="btn ghost small" data-action="open-build">打开法依程式</button><button class="btn ghost small" data-action="toggle-pin" data-pin="d:${esc(id)}" data-pin-short="1">${state.pins.includes('d:'+id) ? '取消总览' : '固定总览'}</button><span style="margin-left:auto;color:var(--tx3);font-size:11.5px">${esc(id)}</span></div>
-  </div>`;
-}
-function viewBuild(){
-  const boardMap = new Map();
-  DATA.sections.sections.forEach(s => { if (!boardMap.has(s.boardId)) boardMap.set(s.boardId, { id: s.boardId, name: s.boardName }); });
-  const boardDefs = [...boardMap.values()].sort((a,b) => a.id.localeCompare(b.id));
-  const decisionTables = DATA.tables.tables.filter(t => t.decisionKey);
-  return `
-  <section class="page">
-    <div class="page-head">
-      <div><div class="kicker">法依程式</div><h1>法依程式</h1><div class="sub">AI 生产力与系统工程元层：平台/工具/模型接入、决策表、框架优化与用户洞察；不是学科知识正文。${COUNT.buildBoards} 板块 / ${COUNT.buildSections} 节 / ${COUNT.buildTables} 表。</div></div>
-      <div class="actions"><span class="pill violet">${COUNT.buildBoards} 板块</span><span class="pill blue">${COUNT.buildSections} 节</span><span class="pill amber">${COUNT.buildTables} 表</span><span class="pill teal">12 决策表</span></div>
-    </div>
-    <div class="grid g4">
-      ${boardDefs.map(b => {
-        const secs = DATA.sections.sections.filter(s => s.boardId === b.id).length;
-        const tabs = DATA.tables.tables.filter(t => t.boardId === b.id).length;
-        return buildBoardCard(b.id, b.name, secs, tabs);
-      }).join('')}
-    </div>
-    <div class="card">
-      <div class="section-title"><h2>决策关键表</h2><p>B2 对比与融合 8 + B6 决策与执行 4</p></div>
-      <div>
-        ${decisionTables.map((t,i) => `<div class="table-row">
-          <span class="idx">${String(i+1).padStart(2,'0')}</span>
-          <b title="${esc(t.title)}">${esc(t.title)}</b>
-          <span class="tag">${esc(t.boardId)}</span>
-          <span class="pill ${t.priority==='P0'?'amber':'blue'}">${esc(t.priority)}</span>
-          <button class="btn ghost small" data-action="open-table" data-dom="${esc(t.domSectionId||'')}">打开</button>
-        </div>`).join('')}
-      </div>
-    </div>
-  </section>`;
-}
 
                        
 function viewMissing(){
@@ -1508,44 +1323,6 @@ function viewMissing(){
     </div>
     <div class="card"><div class="kicker">你输入的地址</div><p><code>${esc(state.missingHash || location.hash || '(空)')}</code></p>
     <p class="footnote">地址由三样东西决定：在左侧选学科、板块、卡片；或者用顶部搜索框输名称；或者从练习与巧传成范的入口进来。地址栏里出现的是这三条路径，不是编号。</p></div>
-  </section>`;
-}
-function viewStatus(){
-  const h = DATA.manifest.knownIssues || {};
-  const cd = (DATA.contentDebt && DATA.contentDebt.totals) || {};
-  const bd = cd.noProvBreakdown || {};
-  return `
-  <section class="page">
-    <div class="page-head">
-      <div><div class="kicker">状态 · 实时快照</div><h1>状态</h1><div class="sub">入口体检通过；这里看断链、计数、内容债与当前阶段。计数来自 content/ 生成数据；内容债报告更新至 2026-12-07。</div></div>
-      <div class="actions"><span class="pill teal">SVG 0</span><span class="pill teal">本机练习 ${COUNT.quiz}</span><span class="pill teal">DOM ${COUNT.boards}</span><span class="pill amber">内容债已分级</span></div>
-    </div>
-    <div class="grid g2">
-      <div class="card"><div class="pill teal">已修复</div><div class="metric-label">SVG 引用</div><div class="count" style="font-family:var(--display);font-size:38px;line-height:1.2">24</div><p class="footnote">解行相应被引 SVG：文件存在 + 临时静态服务 HTTP 200。</p></div>
-      <div class="card"><div class="pill teal">已接通</div><div class="metric-label">本机练习闭环</div><div class="count" style="font-family:var(--display);font-size:38px;line-height:1.2">${COUNT.quiz}</div><p class="footnote">客观题即时判分，主观题对照 ref-derived 参考答法自评；错题、正确率、任务完成写回本机 localStorage。</p></div>
-      <div class="card"><div class="pill blue">已归一</div><div class="metric-label">法依程式表</div><div class="count" style="font-family:var(--display);font-size:38px;line-height:1.2">64</div><p class="footnote">法依程式页头按 DOM 实测归一为 64；64 张表 ID/标题已抽取。</p></div>
-      <div class="card"><div class="pill teal">已通过</div><div class="metric-label">旧页 DOM</div><div class="count" style="font-family:var(--display);font-size:38px;line-height:1.2">${COUNT.boards}</div><p class="footnote">旧页概念视图 DOM 对照：${COUNT.cards} 张可见卡，0 缺失、0 多余、0 标题不一致。</p></div>
-    </div>
-    <div class="card">
-      <div class="section-title"><h2>内容债</h2><p>字段级复核，不凭记忆定稿</p></div>
-      <div class="mini">
-        <div class="mini-row"><span>无 prov 卡</span><b>${cd.noProv ?? h.cardsWithoutProv ?? 122}</b></div>
-        <div class="mini-row"><span>其中：B·教学主题卡待补</span><b style="color:var(--amber)">${bd.themeNoProv ?? 0}</b></div>
-        <div class="mini-row"><span>其中：语文/英语条目型（本不设正文）</span><b>${bd.language ?? 121}</b></div>
-        <div class="mini-row"><span>其中：主干概念有正文但无来源</span><b>${bd.mainRealNoProv ?? 0}</b></div>
-        <div class="mini-row"><span>其中：OK 卡无来源</span><b>${bd.otherNoProv ?? 1}</b></div>
-        <div class="mini-row"><span>主观题参考答法（ref-derived）</span><b>${cd.subjectiveRefDerived ?? 0}</b></div>
-        <div class="mini-row"><span>主观题官方答案待核对</span><b style="color:var(--amber)">${cd.subjectiveOfficialPending ?? 28}</b></div>
-        <div class="mini-row"><span>质量标记</span><b>FRAG ${cd.qualityFlags?.FRAG ?? 71} · OCR ${cd.qualityFlags?.OCR ?? 35} · LONG ${cd.qualityFlags?.LONG ?? 3} · FIXED ${cd.qualityFlags?.FIXED ?? 7}</b></div>
-      </div>
-      <p class="footnote" style="margin:10px 0 0">M5D3 起沿用 366 张主题卡/主干概念 fuzzy 来源；剩余 ${cd.noProv ?? 122} 条为 121 条语言条目 + 1 张 OK 卡；28 道主观题已按原 ref 整理参考答法，标注 ref-derived，不冒充官方标准答案。</p>
-    </div>
-    <div class="grid g3">
-      <div class="card"><div class="section-title"><h2>内容入口</h2><p>已完成</p></div><p class="footnote">24 SVG + 5 个练习入口本地化；解行相应备份保留（20261206-subtabs）。</p></div>
-      <div class="card"><div class="section-title"><h2>表索引</h2><p>完成，内容债已分级</p></div><p class="footnote">${COUNT.buildTables} 表标题/ID/decisionKey 已完成；${COUNT.buildTables} 项计数已归一；内容债已按字段拆到板块。</p></div>
-      <div class="card"><div class="section-title"><h2>预检 / DOM</h2><p>已通过，已切换</p></div><p class="footnote">${COUNT.boards} 个板块可切换新版/原版；源仓与可见一致（${COUNT.cards} 张卡，隐藏 0）；解行相应为总台 + 六科，每科保留知识板块与课本目录两套分类；逻辑与思维归知识，只在解行相应；巧传成范 ${COUNT.tools} 工具并支持悬浮窗。</p></div>
-    </div>
-    <div class="card"><div class="section-title"><h2>下一步</h2><p>不跳步</p></div><p class="footnote">当前版本把工具箱源、知识库源、建设区源收回学业工作台；后续新产物先投「收件箱」，由三位一体统一接入。线上部署只在用户明确要求时出包，不自动部署；手机版只在用户明确要求时更新。下一步：内容债 122 条等源题/教材或裁决。</p></div>
   </section>`;
 }
 
@@ -1715,7 +1492,7 @@ function moduleCtx(){
 function render(){
   if (!quizBankReady() && ['practice', 'board', 'card'].includes(state.view)) loadQuizBank();
   setActiveNav();
-  const views = {methods:viewMethods, subject:viewSubject, subview:viewSubView, board:viewBoard, lab:viewLab, toolbox:viewToolbox, build:viewBuild, status:viewStatus, map:viewMap, missing:viewMissing};
+  const views = {subject:viewSubject, subview:viewSubView, lab:viewLab, map:viewMap, missing:viewMissing};
   document.querySelector('.app').classList.toggle('overview-mode', state.view === 'today');
   const host = document.getElementById('view');
   const mod = (window.WB && WB.registry && WB.registry.has(state.view)) ? WB.registry.get(state.view) : null;

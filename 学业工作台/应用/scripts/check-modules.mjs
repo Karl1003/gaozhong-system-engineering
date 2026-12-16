@@ -25,7 +25,7 @@ const files = {
   html: join(APP, 'index.html'),
 };
 const errors = [];
-const APP_BASELINE = 2258;
+const APP_BASELINE = 2035;
 const read = p => existsSync(p) ? readFileSync(p, 'utf8') : null;
 for (const [name, path] of Object.entries(files)) {
   if (!existsSync(path)) errors.push(`missing:${path}`);
@@ -124,7 +124,10 @@ ok(app.includes('board: boardModuleCtx()') && app.includes('tools: {') && app.in
 ok(app.includes('practiceRun = WB.practiceRun.create(') && app.includes('state.quiz = practiceRun.load()'), 'app practice-run bridge');
 ok(app.includes('practice: {') && app.includes('state: state.quiz') && app.includes('stats: practiceStats()'), 'app practice ctx');
 ok(app.includes('methods: DATA.methods.methods') && app.includes("action === 'open-method'") && app.includes('openMethod(payload.id)'), 'app methods emit bridge');
-ok(!app.includes('function viewToday('), 'app.js viewToday removed');
+for (const id of [...index.matchAll(/\{\s*id:\s*'([^']+)'/g)].map(m => m[1])) {
+  const legacy = 'function view' + id[0].toUpperCase() + id.slice(1) + '(';
+  ok(!app.includes(legacy), `app.js 不得保留已注册视图旧实现 view${id[0].toUpperCase()}${id.slice(1)}`);
+}
 ok((app.match(/\n/g) || []).length + 1 <= APP_BASELINE, `app.js 不增长（基线 ${APP_BASELINE} 行）`);
 ok((today.match(/\n/g) || []).length + 1 < 800, 'today line count < 800');
 ok(style.includes("el.getAttribute('data-wb-slot')") && style.includes('DEFAULTS[slot]'), 'style-lib slot resolution');

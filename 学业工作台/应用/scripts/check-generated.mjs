@@ -70,6 +70,9 @@ runAndCompare('subview', 'scripts/build-subview.mjs', [
 runAndCompare('face', 'scripts/build-face.mjs', [
   ['data', (n) => n === 'face.js']
 ]);
+runAndCompare('status', 'scripts/build-status.mjs', [
+  ['', (n) => n === 'status.json']
+]);
 
 {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wb-gen-'));
@@ -92,6 +95,23 @@ runAndCompare('face', 'scripts/build-face.mjs', [
     rows.push({ name: 'data（data.js / quiz-bank / card-content）', pass: problems.length === 0, detail: problems.join('；') || '与源一致' });
   }
   fs.rmSync(tmp, { recursive: true, force: true });
+}
+
+{
+  const version = fs.readFileSync(path.join(APP, 'VERSION'), 'utf8').trim();
+  const docs = [
+    ['本地AGENTS/现在.md', '../../本地AGENTS/现在.md', 24],
+    ['学业工作台/更新日志.md', '../更新日志.md', 24],
+    ['本地AGENTS/工程现状.md', '../../本地AGENTS/工程现状.md', 16]
+  ];
+  const drift = [];
+  for (const [label, rel, lines] of docs) {
+    const file = path.resolve(APP, rel);
+    if (!fs.existsSync(file)) { drift.push(`${label} 缺失`); continue; }
+    const head = fs.readFileSync(file, 'utf8').split(/\r?\n/).slice(0, lines).join('\n');
+    if (!head.includes(version)) drift.push(`${label} 前 ${lines} 行未含当前版本 ${version}`);
+  }
+  rows.push({ name: 'status 与现行文档一致', pass: drift.length === 0, detail: drift.join('；') || `version ${version}` });
 }
 
 for (const r of rows) console.log(`${r.pass ? 'PASS' : 'FAIL'} ${r.name}：${r.detail}`);

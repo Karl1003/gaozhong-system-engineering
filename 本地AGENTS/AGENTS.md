@@ -156,9 +156,9 @@ pwsh scripts\check-all.ps1    # 16 项顺序执行，末行给 FAIL 数；退出
 | 8 | `check-subview-attribution.mjs` | 模型视图必须按学科切片：各科 own 条目 subject 等于本科目；六科 own 之和 + 跨科 = 模型总数；`src/subview.js` 真的调 `SVFilter` | FAIL 0 |
 | 9 | `check-actions.mjs` | `src/` 里出现的每个动作都有登记，导航动作都在册，无未登记字符串动作 | FAIL 0（现 83 动作 / 85 登记 / 9 导航） |
 | 10 | `check-contrast.js` | `theme.css` 日/夜默认令牌 + `bases.css` 的 base/theme 令牌：`--tx2/--tx3` 对 `--bg`、`--panel` ≥4.5:1；`--acc` ≥3.0:1 | 20/20 |
-| 11 | `check-generated.mjs` | 六类生成物（card-brief+resources / figures+配图 / map / card-book / subview / data）跑生成器前后按哈希比对；变了即 FAIL 并已按源重写，复跑即绿 | FAIL 0 |
+| 11 | `check-generated.mjs` | 七类生成物（card-brief+resources / figures+配图 / map / card-book / subview / face / status）跑生成器前后按哈希比对；另只读校验现行三份文档头部含当前版本 | FAIL 0 |
 | 12 | `build-config.ps1` | `workbench.js`／入口版本／`product-manifest` 三处同步；`index.html`、手机版里所有 `?v=` 按文件内容 SHA 前 8 位重写 | 三处 version 一致、无残留旧版本号 |
-| 13 | `check-modules.mjs` | `app.js` 不增长（基线 2,258 行，U-40 待拆），六项原则 6/6 | 6/6 PASS |
+| 13 | `check-modules.mjs` | `app.js` 不增长（基线 2,035 行，U-40 待拆）；已注册视图不得在 `app.js` 保留同名 `function view<Id>(`；六项原则 6/6 | 6/6 PASS |
 | 14 | `validate-content.mjs` | `content` 各计数与 `manifest.json` 的 `counts` 逐项相等；每个板块 `contentHash` 与自身内容一致；改过卡未刷哈希用 `content/scripts/stamp-board-hash.mjs` | errors 0 |
 | 15 | `check-library-sync.mjs` | `.gitignore` 与 `.obsidian/app.json` 必须藏掉同一批目录（料／网页版／发布／本地工程总集／依赖） | 5 项两边一致 |
 | 16 | `check-budget.mjs` | `src/data.js` 同步阻塞加载：体积 ≤800,000 B、编译+解析 ≤60 ms；首屏不含题库（`DATA.quiz.questions` 必须为空，题正本在 `data/quiz-bank.js` 且题数一致）；并列出 ≥200 KB 的重块 | PASS；红了先拆包，不许抬阈值 |

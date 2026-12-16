@@ -1,0 +1,11 @@
+{
+  "schema": "workbench/payload-budget/v1",
+  "note": "入口同步脚本预算。硬上限只降不升；800 KiB 是拆包目标，未达时只报 WARN。",
+  "syncTotalMaxBytes": 2150000,
+  "syncTotalTargetBytes": 819200,
+  "fileCapsBytes": {
+    "data/card-book.js": 600000,
+    "data/map.js": 160000,
+    "data/quiz-bank.js": 1100000
+  }
+}

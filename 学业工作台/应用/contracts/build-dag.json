@@ -1,0 +1,76 @@
+{
+  "schema": "workbench/build-dag/v1",
+  "note": "构建依赖单一清单。节点按依赖拓扑顺序执行；同层保持本表顺序。outputs 用于幂等哈希校验。",
+  "nodes": [
+    {
+      "id": "map",
+      "name": "逻辑地图",
+      "cmd": ["node", "scripts/build-map.mjs"],
+      "deps": [],
+      "outputs": ["../content/knowledge/map.json", "data/map.js"]
+    },
+    {
+      "id": "card-brief",
+      "name": "卡片简报与资源",
+      "cmd": ["node", "scripts/build-card-brief.mjs"],
+      "deps": [],
+      "outputs": ["data/card-brief.js", "data/resources.js"]
+    },
+    {
+      "id": "figures",
+      "name": "配图并库",
+      "cmd": ["node", "scripts/build-figures.mjs"],
+      "deps": [],
+      "outputs": ["data/figures.js", "assets/figures"]
+    },
+    {
+      "id": "subview",
+      "name": "子视图数据",
+      "cmd": ["node", "scripts/build-subview.mjs"],
+      "deps": [],
+      "outputs": ["data/subview"]
+    },
+    {
+      "id": "face",
+      "name": "工程面貌",
+      "cmd": ["node", "scripts/build-face.mjs"],
+      "deps": [],
+      "outputs": ["data/face.js"]
+    },
+    {
+      "id": "card-book",
+      "name": "按册索引",
+      "cmd": ["node", "scripts/build-card-book.mjs"],
+      "deps": [],
+      "outputs": ["data/card-book.js"]
+    },
+    {
+      "id": "data",
+      "name": "事实源数据",
+      "cmd": ["node", "scripts/build-data.mjs", "--quiet"],
+      "deps": ["map"],
+      "outputs": ["src/data.js", "data/quiz-bank.js", "data/card-content"]
+    },
+    {
+      "id": "status",
+      "name": "状态源",
+      "cmd": ["node", "scripts/build-status.mjs"],
+      "deps": ["data", "card-book", "card-brief", "figures", "subview", "face"],
+      "outputs": ["status.json"]
+    },
+    {
+      "id": "config",
+      "name": "配置与缓存哈希",
+      "cmd": ["pwsh", "-NoProfile", "-File", "scripts/build-config.ps1"],
+      "deps": ["map", "card-brief", "figures", "subview", "face", "card-book", "data", "status"],
+      "outputs": ["config/workbench.js", "contracts/product-manifest.json", "index.html"]
+    },
+    {
+      "id": "capabilities",
+      "name": "能力注册表",
+      "cmd": ["node", "scripts/build-capability-registry.mjs"],
+      "deps": ["config", "data"],
+      "outputs": ["config/capabilities.json", "docs/能力清单.md"]
+    }
+  ]
+}

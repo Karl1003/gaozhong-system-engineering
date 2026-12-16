@@ -31,7 +31,7 @@ $json = $cfg | ConvertTo-Json -Depth 30
 $header = @"
 /* 守中致通 · 学业工作台 · 自动生成，勿手改
    源：config/workbench.json + VERSION
-   生成：$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
+   生成：scripts/build-config.ps1
 */
 window.WORKBENCH =
 "@
@@ -74,7 +74,8 @@ if (Test-Path -LiteralPath $manifestPath) {
   if ($wb.Count -ne 1) { throw "product-manifest 的 workbench 产品数应为 1，当前=$($wb.Count)" }
   $wb[0].version = $version
   $wb[0] | Add-Member -NotePropertyName displayVersion -NotePropertyValue $displayVersion -Force
-  $mf.updated = (Get-Date -Format 'yyyy-MM-dd')
+  $mf.updated = [string]$cfg.product.updated
+  if (-not $mf.updated) { throw '配置缺少 product.updated，无法生成确定性 product-manifest' }
   $mf.status = 'production-' + $milestone.ToLower()
   $mfJson = $mf | ConvertTo-Json -Depth 30
   [IO.File]::WriteAllText($manifestPath, $mfJson + "`r`n", $utf8)

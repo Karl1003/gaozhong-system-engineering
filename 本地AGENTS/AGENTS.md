@@ -137,33 +137,35 @@
 5. `学业工作台\应用\contracts\module-contract.json`：每个模块的 `source / style / data / acceptance`。
 6. `学业工作台\法\下位法\法治总览.md`：现行 7 法版本表、未决 3 项、已定口径。**只读这一页，不逐件读法**；开工前跑 `学业工作台\法\执行器` 三件套（首复审／法治测试 9 组／合宪自检 5 项，项数以脚本末行为准），全绿才算可开工。
 
-改完跑闸门，**全部 0 FAIL** 才算可交付。现行 16 项，一条命令跑完（2026-12-15 校准）：
+改完跑闸门，**全部 0 FAIL** 才算可交付。现行 18 项，一条命令跑完（2026-12-16 校准）：
 
 ```powershell
 cd E:\高中系统工程\学业工作台\应用
-pwsh scripts\check-all.ps1    # 16 项顺序执行，末行给 FAIL 数；退出码非 0 即不可交付
+pwsh scripts\check-all.ps1    # 18 项顺序执行，末行给 FAIL 数；退出码非 0 即不可交付
 ```
 
 单项可单独跑，命令名见下表；排查时再单跑，平时只跑这一条。
 
 | # | 闸门 | 判据（红了就是这条不成立） | 通过口径 |
 | --- | --- | --- | --- |
-| 1 | `check-engineering-contract.py` | `contracts/module-contract.json` 里每个模块的 `source / style / data / acceptance` 四键齐全，且引用的文件真实存在 | PASS 62 / FAIL 0 |
+| 1 | `check-engineering-contract.py` | `contracts/module-contract.json` 里每个模块的 `source / style / data / acceptance` 四键齐全，且引用的文件真实存在 | PASS 66 / FAIL 0 |
 | 2 | `check-paths.mjs` | 代码与页面里不出现盘符绝对路径（T1）、不出现已退场路径（T2）；路径一律从脚本自身位置推导 | FAIL 0；WARN 只许是文档里的历史路径引用 |
 | 3 | `check-numbers.mjs` | 板块数/卡数/题数/模型数/术语数/工具数只由 `src/data.js` 的 manifest 派生，`src/` 与 `config/` 源码不得再写这些数（含千分位、含注释） | FAIL 0 |
-| 4 | `check-render.mjs` | ① 无 hash 打开 `index.html`，`#view` 必须有子节点（防 applyRoute 早退白屏）；② 各主路径渲染文本里不出现实体编号（卡号/板块号/实验号/题号） | 14 条路径全过 |
+| 4 | `check-render.mjs` | ① 无 hash 打开 `index.html`，`#view` 必须有子节点（防 applyRoute 早退白屏）；② 各主路径渲染文本里不出现实体编号（卡号/板块号/实验号/题号） | 21 条路径全过 |
 | 5 | `check-bases.mjs` | 六基底各有 `id/name/semantic/doctrine/spec/recipe` 与五项差异字段；`recipe` ≥2 条、`share` 整数合计 100；冷光含四血脉、零紫粉；**`--r/--bw/--font-body` 只在 `[data-base]` 块定义，其他 css 出现即越权** | PASS；越权 0 处（扫描 12 份 css） |
 | 6 | `check-style-diff.mjs` | 六基底两两比较 `font/radius/borderW/shadow/motif`，任一对差异项 <3 即 FAIL | 每对差异 ≥3 项 |
 | 7 | `check-motion.mjs` | 动效只有 `styles/depth.css` + `config/settings.js` 一套；`--px/--py/--sy` 只由 settings.js 写；三维层次与 `:active` 回弹存在；reduce 块同时复位 animation/transition/transform/perspective；只用 transform/opacity；过渡 ≤400ms | FAIL 0 |
 | 8 | `check-subview-attribution.mjs` | 模型视图必须按学科切片：各科 own 条目 subject 等于本科目；六科 own 之和 + 跨科 = 模型总数；`src/subview.js` 真的调 `SVFilter` | FAIL 0 |
 | 9 | `check-actions.mjs` | `src/` 里出现的每个动作都有登记，导航动作都在册，无未登记字符串动作 | FAIL 0（现 83 动作 / 85 登记 / 9 导航） |
 | 10 | `check-contrast.js` | `theme.css` 日/夜默认令牌 + `bases.css` 的 base/theme 令牌：`--tx2/--tx3` 对 `--bg`、`--panel` ≥4.5:1；`--acc` ≥3.0:1 | 20/20 |
-| 11 | `check-generated.mjs` | 七类生成物（card-brief+resources / figures+配图 / map / card-book / subview / face / status）跑生成器前后按哈希比对；另只读校验现行三份文档头部含当前版本 | FAIL 0 |
+| 11 | `check-generated.mjs` | 九项生成物（card-brief+resources / figures+配图 / map / card-book / subview / face / status / data / 文档版本）跑生成器前后按哈希比对；另只读校验现行三份文档头部含当前版本 | FAIL 0 |
 | 12 | `build-config.ps1` | `workbench.js`／入口版本／`product-manifest` 三处同步；`index.html`、手机版里所有 `?v=` 按文件内容 SHA 前 8 位重写 | 三处 version 一致、无残留旧版本号 |
-| 13 | `check-modules.mjs` | `app.js` 不增长（基线 2,035 行，U-40 待拆）；已注册视图不得在 `app.js` 保留同名 `function view<Id>(`；六项原则 6/6 | 6/6 PASS |
+| 13 | `check-modules.mjs` | `app.js` 不增长（基线 1,447 行）；已注册视图不得在 `app.js` 保留同名 `function view<Id>(`；六项原则 6/6 | 6/6 PASS |
 | 14 | `validate-content.mjs` | `content` 各计数与 `manifest.json` 的 `counts` 逐项相等；每个板块 `contentHash` 与自身内容一致；改过卡未刷哈希用 `content/scripts/stamp-board-hash.mjs` | errors 0 |
 | 15 | `check-library-sync.mjs` | `.gitignore` 与 `.obsidian/app.json` 必须藏掉同一批目录（料／网页版／发布／本地工程总集／依赖） | 5 项两边一致 |
 | 16 | `check-budget.mjs` | `src/data.js` 同步阻塞加载：体积 ≤800,000 B、编译+解析 ≤60 ms；首屏不含题库（`DATA.quiz.questions` 必须为空，题正本在 `data/quiz-bank.js` 且题数一致）；并列出 ≥200 KB 的重块 | PASS；红了先拆包，不许抬阈值 |
+| 17 | `check-refs.mjs` | 工具 id、板块/卡片 id、方法 code/id、节 id 全表交叉引用（含 `link-overrides.json` 与板块源文件），`tools[].route` 必须指向自身 | 悬空 0 |
+| 18 | `check-payload.mjs` | `index.html` 同步脚本总字节 ≤ `contracts/payload-budget.json` 硬上限；`card-book.js` / `map.js` / `quiz-bank.js` 不超单片上限；800 KiB 拆包目标未达只报 WARN | FAIL 0；硬上限只降不升 |
 
 `check-paths` 的 FAIL 只认代码与页面；`WARN` 是文档里的绝对路径引用，允许留。新增白名单须写 `why`，白名单是账不是掩盖。
 
@@ -220,11 +222,11 @@ Skill 源在 `本地AGENTS\.skills\`，并已链接到 `C:\Users\21724\.agents\s
 
 ```powershell
 cd E:\高中系统工程\学业工作台\应用
-.\scripts\build-config.ps1
-.\scripts\build-web.ps1
+pwsh scripts\build-all.ps1      # 按 contracts/build-dag.json 重建全部生成物，再跑 check-all；-SkipChecks / -VerifyIdempotent
+.\scripts\build-web.ps1         # 仅在明确需要部署导出包时运行
 ```
 
-`build-web.ps1` 会重建 `网页版\`，复制 `源\`、`子台\`、`子台数据\`、`工具链\`，并做隐私门禁与脱敏扫描；构建前先停掉占用 `网页版` 的本地服务。不要手改 `网页版\`。
+`build-all.ps1` 是构建唯一入口：节点顺序、依赖与产物清单只写在 `contracts/build-dag.json`，改了构建依赖先改清单，不在脚本里写死顺序。`build-web.ps1` 会重建 `网页版\`，复制 `源\`、`子台\`、`子台数据\`、`工具链\`，并做隐私门禁与脱敏扫描；构建前先停掉占用 `网页版` 的本地服务。不要手改 `网页版\`。
 
 桌面唯一入口是 `学业工作台\启动学业工作台.cmd`（转调 `start-app.ps1`）。它自愈：按页面内容确认本工作台是否已在跑、端口被占自动换 8773–8780、等页面真能读、Edge 应用窗口失败退默认浏览器，失败写 `入口\启动日志.txt` 并弹窗。`.cmd` 必须 CRLF 无 BOM、内容纯 ASCII；`.ps1` 里不要再用 `Read-Host` 收错误。
 

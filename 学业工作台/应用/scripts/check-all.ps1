@@ -19,6 +19,8 @@ $steps = @(
   @{ name = '对比度'; exe = 'node'; args = @('scripts\check-contrast.js'); cwd = $app },
   @{ name = '模块大小'; exe = 'node'; args = @('scripts\check-modules.mjs'); cwd = $app },
   @{ name = '首屏预算'; exe = 'node'; args = @('scripts\check-budget.mjs'); cwd = $app },
+  @{ name = '引用'; exe = 'node'; args = @('scripts\check-refs.mjs'); cwd = $app },
+  @{ name = '载荷'; exe = 'node'; args = @('scripts\check-payload.mjs'); cwd = $app },
   @{ name = '内容契约'; exe = 'node'; args = @('..\content\scripts\validate-content.mjs'); cwd = $app },
   @{ name = '库同步'; exe = 'node'; args = @('学业工作台\应用\scripts\check-library-sync.mjs'); cwd = $root }
 )

@@ -6,6 +6,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 
 const contract = JSON.parse(read('contracts/module-contract.json'));
+const workbench = JSON.parse(read('config/workbench.json'));
 
 const indexSrc = read('src/modules.index.js');
 const modules = [...indexSrc.matchAll(/\{ id: '([^']+)', title: '([^']+)', route: '([^']+)', kind: '([^']+)', styleSlot: '([^']+)', version: '([^']+)' \}/g)]
@@ -66,7 +67,7 @@ const content = {
 
 const registry = {
   schema: 'workbench/capability-registry/v1',
-  generated: new Date().toISOString().slice(0, 10),
+  generated: workbench.product.updated || '',
   version: read('VERSION').trim(),
   counts: {
     modules: modules.length,

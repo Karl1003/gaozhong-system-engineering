@@ -19,26 +19,32 @@ function mapBoardCard(name, code){
 
 function mapWrap(text, per){
   const out = [];
-  let s = String(text || '');
-  while (s.length > per) {
+  let s = String(text || '').trim();
+  if (!s) return out;
+  const max = 2;
+  while (s.length > per && out.length < max) {
     let cut = s.lastIndexOf(' ', per);
-    if (cut < per * 0.6) cut = per;
+    if (/[\u4e00-\u9fff]/.test(s.slice(0, per))) cut = per;
+    else if (cut < per * 0.6) cut = per;
     out.push(s.slice(0, cut));
     s = s.slice(cut).trim();
   }
-  if (s) out.push(s);
-  return out.slice(0, 2);
+  if (s) {
+    if (out.length < max - 1) out.push(s);
+    else out.push(s.length > per ? s.slice(0, per - 1) + '…' : s);
+  }
+  return out.slice(0, max);
 }
 
 /* 一张两列图：左父、右子；子多时按两栏排，连线走折线 */
 function mapGraph(parentLabel, children, opts){
   const o = opts || {};
   const compact = !!o.compact;
-  const W = compact ? 760 : 1020;
   const kids = children.slice(0, 14);
   const cols = kids.length > 4 ? 2 : 1;
+  const W = compact ? (cols === 2 ? 680 : 540) : 1020;
   const boxW = compact ? (cols === 2 ? 190 : 232) : 214;
-  const boxH = compact ? 40 : 48, gapY = compact ? 10 : 14;
+  const boxH = compact ? 44 : 48, gapY = compact ? 10 : 14;
   const boxWp = compact ? (cols === 2 ? 170 : 190) : boxW;
   const rows = Math.ceil(kids.length / cols);
   const H = Math.max(compact ? 150 : 240, rows * (boxH + gapY) + (compact ? 46 : 56));
@@ -47,10 +53,12 @@ function mapGraph(parentLabel, children, opts){
   const colGap = compact && cols === 2 ? 34 : 56;
   const cx = i => cx0 + (i % cols) * (boxW + colGap);
   const cy = i => 28 + Math.floor(i / cols) * (boxH + gapY);
+  const lh = compact ? 16 : 15;
+  const per = compact ? 11 : 14;
   let svg = `<svg class="map-svg${compact ? ' map-svg--compact' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${mapMxEsc(parentLabel)}">`;
   svg += `<rect x="${px}" y="${py}" width="${boxWp}" height="${boxH}" rx="6" class="map-box map-box--root"/>`;
   mapWrap(parentLabel, compact ? 11 : 12).forEach((line, i, arr) => {
-    svg += `<text x="${px + boxWp / 2}" y="${py + boxH / 2 + (i - (arr.length - 1) / 2) * 15 + 4}" class="map-t map-t--root">${mapMxEsc(line)}</text>`;
+    svg += `<text x="${px + boxWp / 2}" y="${py + boxH / 2 + (i - (arr.length - 1) / 2) * lh + 4}" class="map-t map-t--root">${mapMxEsc(line)}</text>`;
   });
   kids.forEach((k, i) => {
     const x = cx(i), y = cy(i);
@@ -61,8 +69,8 @@ function mapGraph(parentLabel, children, opts){
       : `data-action="open-map"`;
     svg += `<g class="map-node" ${nodeHook} data-map-node="1" data-code="${mapMxEsc(o.code || '')}" data-ci="${k.ci != null ? k.ci : ''}" data-si="${k.si != null ? k.si : ''}" role="button" tabindex="0">`;
     svg += `<rect x="${x}" y="${y}" width="${boxW}" height="${boxH}" rx="5" class="map-box"/>`;
-    mapWrap(k.label, 10).forEach((line, li, arr) => {
-      svg += `<text x="${x + boxW / 2}" y="${y + boxH / 2 + (li - (arr.length - 1) / 2) * 15 + 4}" class="map-t">${mapMxEsc(line)}</text>`;
+    mapWrap(k.label, per).forEach((line, li, arr) => {
+      svg += `<text x="${x + boxW / 2}" y="${y + boxH / 2 + (li - (arr.length - 1) / 2) * lh + 4}" class="map-t">${mapMxEsc(line)}</text>`;
     });
     if (k.badge) svg += `<text x="${x + boxW - 8}" y="${y - 4}" class="map-badge" text-anchor="end">${mapMxEsc(k.badge)}</text>`;
     svg += '</g>';

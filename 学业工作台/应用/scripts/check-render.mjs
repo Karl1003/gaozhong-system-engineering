@@ -27,6 +27,7 @@ const ID_RE = /(?<![A-Za-z0-9])(?:YW|SX|YY|WL|HX|SW|QJ|LG)-[A-Z0-9]{1,6}(?:-[A-Z
 const ROUTES = [
   { hash: '', name: '首屏' },
   { hash: '#knowledge', name: '解行相应', min: 1200 },
+  { hash: '#recite', name: '背诵', min: 600 },
   { hash: '#practice', name: '练习' },
   { hash: '#methods', name: '方法' },
   { hash: '#status', name: '状态' },

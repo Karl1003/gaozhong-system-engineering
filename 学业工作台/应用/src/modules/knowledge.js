@@ -95,6 +95,18 @@
     return String(t || '').replace(/^第[一二三四五六七八九十百\d]+[章节单元]\s*/, '').replace(/^\d+(?:\.\d+)*\s*/, '').trim() || String(t || '');
   }
 
+  function knReciteFor(subj, sec){
+    if (!subj || subj.code !== 'YW' || typeof tplsOf !== 'function') return null;
+    const list = tplsOf('YW').filter(t => t.kind === '背诵');
+    const bare = s => knNorm(s).replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '');
+    const key = bare((sec && sec.title) || '');
+    if (!key) return null;
+    return list.find(t => {
+      const k = bare(t.title || '');
+      return k && (k === key || key.includes(k) || k.includes(key));
+    }) || null;
+  }
+
   function knMethodItems(d, ctx, code){
     const pack = (d.subjectMethods || []).find(p => p.code === code);
     if (pack) return pack.items || [];
@@ -291,11 +303,11 @@
       </div>`;
     }).join('');
     const chapHtml = subj.chapters.map((c, k) => `<details class="kn-ch ${k === ci ? 'on' : ''}"${k === ci ? ' open' : ''}>
-      <summary class="kn-ch-head">${e(knClean(c.title))}<em>${c.sections.length}</em></summary>
-      <div class="kn-secs">${c.sections.map((x, j) => `<button class="kn-sec ${k === ci && j === si ? 'on' : ''}" data-action="open-kn-sec" data-code="${e(subj.code)}" data-ci="${k}" data-si="${j}">${e(knClean(x.title))}</button>`).join('')}</div>
+      <summary class="kn-ch-head">${e(c.title)}<em>${c.sections.length} 节</em></summary>
+      <div class="kn-secs">${c.sections.map((x, j) => `<button class="kn-sec ${k === ci && j === si ? 'on' : ''}" data-action="open-kn-sec" data-code="${e(subj.code)}" data-ci="${k}" data-si="${j}">${e(x.title)}</button>`).join('')}</div>
     </details>`).join('');
 
-    const secTitle = knClean(sec.title);
+    const secTitle = sec.title;
     const briefs = knBriefCards(subj, sec);
     const res = knResources(subj, sec);
     const related = knRelatedCards(d, subj, sec);
@@ -310,10 +322,10 @@
     const relatedHtml = related.length
       ? `<div class="kn-related"><div class="kicker">本节相关卡</div><div class="kn-card-grid">${related.map(c => `<button class="kn-card" data-action="open-card-page" data-id="${e(c.id)}"><b>${e(c.title)}</b><small>${e(c.kind === 'OK' ? '知识卡' : (c.kind || '知识卡'))} · ${e(c.board || '')}</small><em>打开这张卡 →</em></button>`).join('')}</div></div>`
       : '';
-    const secKey = secTitle;
+    const secKey = knNorm(secTitle);
     const nodeItems = sec.nodes
       .map(n => String(n.k || '').trim())
-      .filter(label => label && knClean(label) !== secKey)
+      .filter(label => label && knNorm(label) !== secKey)
       .slice(0, 8)
       .map(label => ({ label, card: (knNodeCard(d, subj, label) || {}).id || '' }));
     const nodes = sec.nodes.slice(0, 3).map(n => n.k).join('、') || '这一节的结构节点还没抽出来';
@@ -330,8 +342,32 @@
       : '<p class="footnote">这一节还没有挂外部讲解；资源地图只收打开过的链接。</p>';
     const secMethods = knSectionMethods(d, ctx, subj, sec);
     const secMethodsHtml = secMethods.length
-      ? `<div class="kn-board-links kn-method-links"><span class="kicker">这一节能用的思想方法</span>${secMethods.map(m => `<button class="kn-board-link" data-action="open-kn-method" data-code="${e(subj.code)}" data-id="${e(m.id)}"><b>${e(m.name)}</b><em>去方法线看 →</em></button>`).join('')}</div>`
+      ? `<div class="kn-method-inline"><div class="kicker">这一节能直接用的方法</div><div class="kn-method-tips">${secMethods.map((m, i) => `<details class="kn-method-tip"${i === 0 ? ' open' : ''}>
+          <summary><b>${e(m.name)}</b><span>${e(m.oneLine || '')}</span></summary>
+          <div class="kn-method-tip-body">
+            ${(m.useIn || []).length ? `<div class="kicker">什么时候用</div><ul>${m.useIn.map(u => `<li>${e(u)}</li>`).join('')}</ul>` : ''}
+            ${(m.steps || []).length ? `<div class="kicker">照做步骤</div><ol class="kn-msteps">${m.steps.map(s => `<li>${e(s)}</li>`).join('')}</ol>` : ''}
+            ${m.failure ? `<p class="footnote">避坑：${e(m.failure)}</p>` : ''}
+            <button class="btn ghost small" data-action="open-kn-method" data-code="${e(subj.code)}" data-id="${e(m.id)}">看完整方法 →</button>
+          </div>
+        </details>`).join('')}</div></div>`
       : '';
+    const reciteHit = knReciteFor(subj, sec);
+    const firstBoard = relatedBoards[0] || '';
+    const studyActs = [
+      reciteHit ? `<button class="btn small" data-action="open-recite" data-title="${encodeURIComponent(reciteHit.title)}">背《${e(reciteHit.title)}》</button>` : '',
+      firstBoard ? `<button class="btn ${reciteHit ? 'ghost' : ''} small" data-action="kn-practice-board" data-id="${e(firstBoard)}">练本节题</button>` : `<button class="btn small" data-nav="practice">去练习</button>`,
+      firstBoard ? `<button class="btn ghost small" data-action="open-board-page" data-id="${e(firstBoard)}">看本节板块卡</button>` : '',
+      `<a class="btn ghost small" href="#subject/${e(subj.code)}/textbook">看教材原文</a>`
+    ].filter(Boolean).join('');
+    const studyHint = reciteHit
+      ? '先读原文，再把这篇必背背下来，最后做本节题检验；卡住的地方记进总览「学习速记」。'
+      : '先看结构图，再打开本节卡，然后做一组本节题检验；错了记进总览「学习速记」。';
+    const studyHtml = `<div class="kn-study">
+        <div class="kicker">这一节怎么学</div>
+        <span class="kn-study-hint">${e(studyHint)}</span>
+        <div class="kn-study-acts">${studyActs}</div>
+      </div>`;
     const briefHtml = briefs.length
       ? `<div class="kn-briefs">${briefs.map(b => `<a class="kn-brief" href="#card/${e(b.id)}"><b>${e(b.brief.judge)}</b><span>${e(b.brief.lines.join(' / '))}</span></a>`).join('')}</div>`
       : '';
@@ -344,7 +380,8 @@
       </div>
       <div class="kn-resizer" id="knResizer" role="separator" aria-orientation="vertical" tabindex="0" title="拖动调整左栏宽度，双击复位"></div>
       <div class="kn-node">
-        <div class="kn-node-head"><span class="pill teal">${e(subj.name)}</span><b>${e(secTitle)}</b><a class="pill" href="#map/${e(subj.code)}/${ci}/${si}">这一节的图 →</a></div>
+        <div class="kn-node-head"><span class="pill teal">${e(subj.name)}</span><span class="pill kn-chap-pill" title="${e(chap.title)}">${e(chap.title)}</span><b>${e(secTitle)}</b><a class="pill" href="#map/${e(subj.code)}/${ci}/${si}">这一节的图 →</a></div>
+        ${studyHtml}
         <div class="kn-fig">${figHtml}</div>
         <ul class="kn-lines"><li>${e(line1)}</li><li>${e(line2)}</li><li>${e(line3)}</li></ul>
         <div class="kn-judge"><b>判据</b>${e(judge)}</div>
@@ -400,8 +437,8 @@
     return `
   <section class="page">
     <div class="page-head">
-      <div><div class="kicker">知识库</div><h1>解行相应</h1><div class="sub">两条线读同一套知识：课本线按学科—章—节，思想方法线按方法—用法—相关板块与卡。</div></div>
-      <div class="actions"><span class="pill blue">${subjectCount} 学科</span><span class="pill teal">${boardCount} 板块</span><span class="pill amber">${visibleCards.toLocaleString('zh-CN')} 可见卡</span><span class="pill violet">${quizCount} 题</span></div>
+      <div><div class="kicker">知识库</div><h1>解行相应</h1><div class="sub">选学科 → 点章 → 点节，右侧直接看结构、这一节怎么学、能用的方法和配套练习；必背篇目从左侧「背诵 · 必背」或下方按钮直达。</div></div>
+      <div class="actions"><button class="btn small" data-nav="recite">背诵 · 必背</button><span class="pill blue">${subjectCount} 学科</span><span class="pill teal">${boardCount} 板块</span><span class="pill amber">${visibleCards.toLocaleString('zh-CN')} 可见卡</span><span class="pill violet">${quizCount} 题</span></div>
     </div>
     ${knPane(ctx, d)}
     <div class="logic-merge">
@@ -425,10 +462,6 @@
         <div class="grid g4" style="margin-top:13px">${boards.map(b => ctx.helpers.boardCard(b)).join('')}</div>
       </div>
     </details>
-    <div class="card" style="border-color:var(--teal-line)">
-      <div class="top"><span class="pill teal">练习分工</span><span class="pill">判分归守中致通 · 六科归解行相应</span></div>
-      <p class="footnote" style="margin:8px 0 0">知识页负责数据与知识呈现：六科、两套分类、卡、术语、题库。${quizCount} 道题的判分、错题本、进度回写由「练习」视图负责；本科视图由六科归口，不再作为一级目录。</p>
-    </div>
   </section>`;
   }
 

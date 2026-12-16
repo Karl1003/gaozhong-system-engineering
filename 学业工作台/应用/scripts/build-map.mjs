@@ -30,6 +30,16 @@ function mermaidBlock(md) {
   return m ? m[1] : '';
 }
 
+/* mindmap 节点写法：纯文本，或 mermaid 的 id["标签"] / id[标签] / id(标签) */
+function mindmapLabel(raw) {
+  const s = String(raw || '').trim();
+  const m = s.match(/^[^\s\[\](){}]+\[\s*"([\s\S]*?)"\s*\]$/)
+    || s.match(/^[^\s\[\](){}]+\[\s*([^\]"]*?)\s*\]$/)
+    || s.match(/^[^\s\[\](){}]+\(\s*"([\s\S]*?)"\s*\)$/)
+    || s.match(/^[^\s\[\](){}]+\(\s*([^)"]*?)\s*\)$/);
+  return m ? m[1] : s;
+}
+
 /* mindmap：按缩进还原成 [{depth,text}]，root 行不计 */
 function mindmapLevels(block) {
   if (!/^\s*mindmap/m.test(block)) return [];
@@ -37,7 +47,7 @@ function mindmapLevels(block) {
   const rows = lines.map(l => ({
     indent: (l.match(/^\s*/) || [''])[0].replace(/\t/g, '  ').length,
     raw: l.trim(),
-    text: clean(l.trim().replace(/^root\(\("?|^root\(\(?|\)\)?$/g, ''))
+    text: clean(mindmapLabel(l.trim().replace(/^root\(\(?|^root\(|\)\)?$/g, '')))
   }));
   const body = rows.filter(r => !/^root\(/.test(r.raw) && r.text);
   if (!body.length) return [];

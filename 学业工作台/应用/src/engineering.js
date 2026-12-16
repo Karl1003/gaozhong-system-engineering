@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-16",
-  "version": "3.21.24-M5D59",
+  "version": "3.21.25-M5D60",
   "gates": [
     {
       "id": "contract",
@@ -265,9 +265,26 @@ window.WB_ENGINEERING =
       "title": "19 条样板卡无 secId、图注超 12 字（2026-12-15）",
       "tag": "开",
       "checkedAt": ""
+    },
+    {
+      "id": "U-75",
+      "title": "学习速记附件文本摘录保存后需重绘才显示（2026-12-16 M5D60 记账）",
+      "tag": "开",
+      "checkedAt": "2026-12-16（CDP 实测摘录与文件内容一致）"
+    },
+    {
+      "id": "U-76",
+      "title": "百度搭子《学习闭环改造指令 v1》待评估取舍（2026-12-16 M5D60 记账）",
+      "tag": "开",
+      "checkedAt": "2026-12-16（已读原文并入 U-76，本轮未实施）"
     }
   ],
   "decisions": [
+    {
+      "date": "2026-12-16",
+      "title": "日常自学可用性整改：总览弹性面板、今日课表、速记收文件、背诵入口、解行相应章号与学习动作（M5D60）",
+      "decision": "总览六块（学习速记／今日课表／今日推进／今日任务／快捷／今日方法）改为可拖动排序、可就地收成小条并弹性重排；新增按天保存的今日课表（沿用上次、课间自动标出）；学习速记支持最多 8 个 ≤20 MB 文件（元数据 wb-quick-notes-v1，文件本体 IndexedDB wb-quick-files）；新增独立背诵视图 #recite 与侧栏「背诵 · 必背」入口；解行相应章/节标题按教材原样显示，每节给「背／练本节题／看板块卡／看教材」直达与内联方法步骤；语文节图去掉 mermaid 括号标签并放大可读；#railSys 只留设置，状态入口收进法依程式页头。实体编号（卡号/板块号）仍不进入前台可见文本。"
+    },
     {
       "date": "2026-12-16",
       "title": "学习速记与学习补录闭环（M5D59）",
@@ -277,11 +294,6 @@ window.WB_ENGINEERING =
       "date": "2026-12-16",
       "title": "状态源升版与工程推进生成物接回构建（M5D58）",
       "decision": "localStorage 状态键登记于 config/state-keys.json（schemaVersion=1）；旧状态用 scripts/migrate-state.mjs 迁移到 workbench-state/v1 规范 JSON，导出/导入以 scripts/check-state.mjs 校验字节一致并接入 check-all；src/engineering.js 入 build-dag 与 check-generated，generatedAt 取 product.updated。"
-    },
-    {
-      "date": "2026-12-16",
-      "title": "外包优先与百度搭子高频派单",
-      "decision": "凡可判定、边界清楚、只读回稿的活先外包给其他模型或平台；百度搭子（DuMate）可频繁外包，不心疼额度；其他模型能外包就外包，外包不了或涉主线产品代码由主线执行。"
     }
   ]
 };

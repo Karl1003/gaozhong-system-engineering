@@ -204,9 +204,9 @@
       "layer": "prefs",
       "owner": "X-SHELL",
       "format": "json",
-      "content": "今日页隐藏模块列表",
+      "content": "今日页收起成条的模块列表",
       "clearable": true,
-      "note": "空态不隐藏"
+      "note": "空态全部展开"
     },
     {
       "key": "wb-dash-skin",
@@ -258,9 +258,18 @@
       "layer": "assets",
       "owner": "X-SHELL",
       "format": "json",
-      "content": "总览页「学习速记」：用户随手记的学习卡点、错题、要点、待办与复盘",
+      "content": "总览页「学习速记」：用户随手记的学习卡点、错题、要点、待办、复盘与附件元数据",
       "clearable": true,
-      "note": "唯一不可再生的学习记录，清空前应复制给 AI 或导出 JSON"
+      "note": "唯一不可再生的学习记录，清空前应复制给 AI 或导出 JSON；附件文件本体放在 IndexedDB wb-quick-files"
+    },
+    {
+      "key": "wb-day-plan-v1",
+      "layer": "assets",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "总览页「今日课表」：自己排的学习时段、学科、内容与完成状态",
+      "clearable": true,
+      "note": "清空后今日课表回到空态"
     }
   ]
 }

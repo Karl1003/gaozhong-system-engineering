@@ -431,7 +431,7 @@ function setActiveNav(){
     g.classList.toggle('has-active', on);
     if (on) g.open = true;
   });
-  const titles = {today:['一体 · 总览','总览'],methods:['方法层','方法'],practice:['练习','练习'],periodic:['化学 · 本科工具','元素周期表'],subject:['知识库 · 学科','学科'],subview:['知识库 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['知识库 · 板块','板块'],card:['知识库 · 卡片','卡片'],lab:['知识库 · 实验卡',(labById(state.labPage)||{}).title || '实验卡'],missing:['地址栏 · 找不到','找不到'],knowledge:['解行相应','解行相应'],toolbox:['巧传成范','巧传成范'],map:['解行相应 · 图','图'],build:['法依程式','法依程式'],status:['状态','状态']};
+  const titles = {today:['一体 · 总览','总览'],recite:['解行相应 · 背诵','背诵'],methods:['方法层','方法'],practice:['练习','练习'],periodic:['化学 · 本科工具','元素周期表'],subject:['知识库 · 学科','学科'],subview:['知识库 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['知识库 · 板块','板块'],card:['知识库 · 卡片','卡片'],lab:['知识库 · 实验卡',(labById(state.labPage)||{}).title || '实验卡'],missing:['地址栏 · 找不到','找不到'],knowledge:['解行相应','解行相应'],toolbox:['巧传成范','巧传成范'],map:['解行相应 · 图','图'],build:['法依程式','法依程式'],status:['状态','状态']};
   const t = titles[state.view] || titles.today;
   document.getElementById('crumbKicker').textContent = t[0];
   document.getElementById('crumbTitle').textContent = t[1];
@@ -939,8 +939,7 @@ function render(){
     railCountSubjects: `${SUBJECT_ORDER.length} 科`,
     railCountTools: `${COUNT.tools} 工具`,
     railCountPanels: `${COUNT.buildPanes} 面板`,
-    railCountQuiz: `${COUNT.quiz}`,
-    railCountMethods: `${COUNT.methods}`
+    railCountRecite: `${((window.WB_TEMPLATES || {}).list || []).filter(t => t.kind === '背诵').length} 篇`
   };
   Object.keys(railCounts).forEach(id => {
     const el = document.getElementById(id);

@@ -1,9 +1,9 @@
 {
   "schema": "workbench/capability-registry/v1",
   "generated": "2026-12-16",
-  "version": "3.21.24-M5D59",
+  "version": "3.21.25-M5D60",
   "counts": {
-    "modules": 15,
+    "modules": 16,
     "zones": 3,
     "tools": 17,
     "toolButtons": 896,
@@ -38,6 +38,14 @@
       "id": "knowledge",
       "title": "解行相应",
       "route": "#knowledge",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
+    },
+    {
+      "id": "recite",
+      "title": "背诵",
+      "route": "#recite",
       "kind": "view",
       "styleSlot": "K1",
       "version": "1.0.0"

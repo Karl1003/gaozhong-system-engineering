@@ -553,10 +553,10 @@ html[data-base="paper"] .brand-mark .mark-pin { fill: #141414 !important; }
 .rail .nav { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-right: 2px; scrollbar-width: thin; }
 .rail .nav::-webkit-scrollbar { width: 4px; }
 .rail .nav::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
-.rail-sys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); flex: none; }
-.rail-sys button { display: grid; justify-items: center; gap: 2px; padding: 7px 2px 6px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--tx3); cursor: pointer; font: inherit; transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease; }
-.rail-sys button .ico { font-size: 14px; line-height: 1; color: var(--tx3); }
-.rail-sys button b { font-size: 10px; font-weight: 500; letter-spacing: .08em; }
+.rail-sys { display: grid; grid-template-columns: 1fr; gap: 4px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); flex: none; }
+.rail-sys button { display: flex; align-items: center; justify-content: flex-start; gap: 9px; padding: 9px 12px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--tx2); cursor: pointer; font: inherit; transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease; }
+.rail-sys button .ico { font-size: 15px; line-height: 1; color: var(--tx2); }
+.rail-sys button b { font-size: 12.5px; font-weight: 500; letter-spacing: .04em; }
 .rail-sys button:hover { color: var(--tx); border-color: var(--line); background: color-mix(in srgb, var(--acc) 8%, transparent); transform: translateY(-1px); }
 .rail-sys button.active { color: var(--acc); border-color: color-mix(in srgb, var(--acc) 42%, var(--line)); background: color-mix(in srgb, var(--acc) 11%, transparent); }
 .rail-sys button.active .ico { color: var(--acc); }
@@ -564,6 +564,7 @@ html[data-base="paper"] .brand-mark .mark-pin { fill: #141414 !important; }
 body.rail-compact .rail { padding-bottom: 10px; }
 body.rail-icon .rail { padding-left: 6px; padding-right: 6px; gap: 8px; }
 body.rail-icon .rail-sys { grid-template-columns: 1fr; gap: 2px; }
+body.rail-icon .rail-sys button { justify-content: center; padding: 9px 0; }
 body.rail-icon .rail-sys button b { display: none; }
 
 #view .card.is-folded, #view .sec-card.is-folded { align-self: start; height: auto; flex: none; }
@@ -662,3 +663,68 @@ body.rail-icon .rail-sys button b { display: none; }
 .kn-fig { display: block; min-width: 0; }
 .kn-fig .map-svg { display: block; width: 100%; height: auto; }
 
+
+/* ---------- 26. 2026-12-16 背诵独立页 + 解行相应学习动作条 + 方法内联 ---------- */
+.recite-page { display: flex; flex-direction: column; gap: 12px; }
+.recite-guide { padding: 14px 16px; display: grid; gap: 10px; }
+.recite-guide-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.recite-guide-steps > div { display: grid; gap: 4px; }
+.recite-guide-steps b { font-size: 13.5px; color: var(--tx); }
+.recite-guide-steps span { font-size: 12px; line-height: 1.65; color: var(--tx2); }
+.recite-progress { height: 4px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.recite-progress span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--blue), var(--teal)); transition: width .5s ease; }
+.recite-guide-foot { display: flex; justify-content: space-between; gap: 10px; font-size: 11.5px; color: var(--tx3); }
+.recite-voice { padding: 8px 12px; }
+.recite-voice .bibei-voice { margin: 0; border: 0; padding: 0; }
+.recite-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.recite-toolbar .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.recite-list { display: grid; gap: 10px; }
+.recite-item { padding: 0; }
+.recite-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 13px 15px 11px; }
+.recite-title { min-width: 0; }
+.recite-title h2 { font-family: var(--display); font-size: 20px; line-height: 1.35; margin: 4px 0 3px; color: var(--tx); }
+.recite-hook { margin: 0 0 5px; font-size: 13px; line-height: 1.65; color: var(--tx2); }
+.recite-meta { display: block; font-size: 11.5px; color: var(--tx3); line-height: 1.6; }
+.recite-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; flex: none; }
+.recite-full > summary { list-style: none; cursor: pointer; padding: 8px 15px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--tx2); display: flex; align-items: center; justify-content: space-between; }
+.recite-full > summary::-webkit-details-marker { display: none; }
+.recite-full > summary::after { content: "展开"; font-size: 11px; color: var(--tx3); }
+.recite-full[open] > summary::after { content: "收起"; }
+.recite-full > summary:hover { background: var(--panel2); color: var(--tx); }
+.recite-full-body { padding: 4px 15px 14px; border-top: 1px solid var(--line); }
+.recite-item .bibei-notes { margin: 10px 0 0; }
+.recite-item .bibei-more { margin-top: 10px; }
+.recite-missing { display: grid; gap: 4px; margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--line2); border-radius: 9px; font-size: 12.5px; color: var(--tx2); }
+.recite-empty { padding: 18px; display: grid; gap: 4px; color: var(--tx2); }
+.kn-study { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; margin: 10px 0 2px; border: 1px solid var(--teal-line); border-radius: 11px; background: color-mix(in srgb, var(--teal) 6%, var(--panel2)); }
+.kn-study .kicker { width: 100%; margin: 0 0 2px; font-size: 10px; letter-spacing: .12em; color: var(--teal); }
+.kn-study-hint { flex: 1 1 200px; min-width: 0; font-size: 12px; line-height: 1.55; color: var(--tx2); }
+.kn-study-acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.kn-method-tips { display: grid; gap: 7px; margin: 8px 0 12px; }
+.kn-method-tip { border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); padding: 0 11px; }
+.kn-method-tip > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 9px 0; }
+.kn-method-tip > summary::-webkit-details-marker { display: none; }
+.kn-method-tip > summary b { font-size: 13.5px; color: var(--tx); }
+.kn-method-tip > summary span { font-size: 12px; line-height: 1.55; color: var(--tx2); }
+.kn-method-tip > summary::after { content: "展开"; margin-left: auto; font-size: 11px; color: var(--tx3); }
+.kn-method-tip[open] > summary::after { content: "收起"; }
+.kn-method-tip-body { padding: 0 0 10px; border-top: 1px solid var(--line); }
+.kn-method-tip-body .kicker { margin: 8px 0 4px; font-size: 10px; color: var(--tx3); }
+.kn-method-tip-body ul, .kn-method-tip-body ol { margin: 0 0 6px; padding-left: 18px; font-size: 12.5px; line-height: 1.7; color: var(--tx2); }
+.kn-method-tip-body .footnote { margin: 4px 0 6px; }
+.kn-node-head .kn-chap-pill { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recite-page .page-head { align-items: center; margin-top: 0; margin-bottom: 0; }
+.recite-page .page-head .sub { margin-top: 0; font-size: 11.5px; color: var(--tx3); line-height: 1.55; }
+@media (max-width: 900px) {
+  .recite-guide-steps { grid-template-columns: 1fr; }
+  .recite-head { flex-direction: column; }
+  .recite-actions { justify-content: flex-start; }
+  .kn-ch-head { line-height: 1.45; align-items: flex-start; }
+}
+
+/* 2026-12-16: 节图紧凑模式在解行相应内可读性 */
+.map-svg--compact .map-t { font-size: 15px; }
+.map-svg--compact .map-t--root { font-size: 16px; }
+.map-svg--compact .map-box { rx: 7px; }
+.qn-note .del { width: 26px; height: 26px; padding: 0; display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: 7px; background: var(--panel2); color: var(--tx3); font-size: 15px; line-height: 1; cursor: pointer; }
+.qn-note .del:hover { color: var(--rose); border-color: var(--rose-weak); }

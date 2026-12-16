@@ -33,6 +33,18 @@ function handleAction(el){
     render();
     return;
   }
+  if (action === 'open-recite') {
+    const title = decodeURIComponent(el.dataset.title || '');
+    window.__reciteFocusTitle = title;
+    navigate('recite');
+    return;
+  }
+  if (action === 'kn-practice-board') {
+    const boardId = el.dataset.id || '';
+    if (!boardId) return;
+    if (typeof startPractice === 'function') startPractice({ boardId, limit: 10 });
+    return;
+  }
   if (action === 'toggle-kn-browse') {
     const tri = el.closest('.kn-tri');
     const browse = tri && tri.querySelector('.kn-browse');
@@ -133,14 +145,39 @@ function handleAction(el){
   if (action === 'qn-save') {
     const box = document.getElementById('qnText');
     const text = (box?.value || '').trim();
-    if (!text) { toast('先写一句学习速记'); if (box) box.focus(); return; }
+    const files = Array.from(document.getElementById('qnFiles')?.files || []);
+    if (!text && !files.length) { toast('写一句学习速记，或先选要收录的文件'); if (box) box.focus(); return; }
     const subject = document.getElementById('qnSubject')?.value || 'ALL';
     const kind = document.getElementById('qnKind')?.value || 'point';
-    const note = window.WB?.quickNotes ? window.WB.quickNotes.add(text, subject, kind) : null;
+    const note = window.WB?.quickNotes ? window.WB.quickNotes.add(text, subject, kind, files) : null;
     if (!note) return toast('这条没存上，请再试一次');
     render();
     setTimeout(() => { const nextBox = document.getElementById('qnText'); if (nextBox) nextBox.focus(); }, 0);
-    toast('已记下这条速记');
+    const nAtt = (note.attachments || []).length;
+    toast(nAtt ? `已记下速记，收录 ${nAtt} 个文件` : '已记下这条速记');
+    return;
+  }
+  if (action === 'qn-open-file') {
+    const noteId = el.dataset.id || '';
+    const fileId = el.dataset.file || '';
+    if (!window.WB?.quickNotes?.getAttachment) return toast('附件读取没装载');
+    window.WB.quickNotes.getAttachment(noteId, fileId).then(att => {
+      if (!att) return toast('附件没找到');
+      let url = '';
+      let revoke = false;
+      if (att.blob) { url = URL.createObjectURL(att.blob); revoke = true; }
+      else if (att.preview) url = att.preview;
+      else if (att.text) { url = URL.createObjectURL(new Blob([att.text], { type: 'text/plain;charset=utf-8' })); revoke = true; }
+      if (!url) return toast('附件文件已不在本机，只剩文件名');
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = att.name || '附件';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      if (revoke) setTimeout(() => URL.revokeObjectURL(url), 2000);
+      toast('已下载附件：' + (att.name || ''));
+    }).catch(() => toast('读取附件失败'));
     return;
   }
   if (action === 'qn-toggle') {
@@ -193,6 +230,35 @@ function handleAction(el){
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     toast('已导出速记 JSON');
+    return;
+  }
+  if (action === 'plan-add') {
+    const start = document.getElementById('planStart')?.value || '';
+    const end = document.getElementById('planEnd')?.value || '';
+    const subject = document.getElementById('planSubject')?.value || 'ALL';
+    const title = (document.getElementById('planTitle')?.value || '').trim();
+    const res = window.WB?.dayPlan ? window.WB.dayPlan.add(start, end, subject, title) : null;
+    if (!res || res.error) return toast(res?.error || '课表没加上');
+    render();
+    toast('已加入今日课表');
+    return;
+  }
+  if (action === 'plan-toggle') {
+    if (window.WB?.dayPlan?.toggle(el.dataset.id || '')) render();
+    return;
+  }
+  if (action === 'plan-copy-last') {
+    const res = window.WB?.dayPlan?.copyLast ? window.WB.dayPlan.copyLast() : null;
+    if (!res || res.error) return toast(res?.error || '课表没复制上');
+    render();
+    toast(`已沿用上次课表，复制 ${res.count} 节`);
+    return;
+  }
+  if (action === 'plan-del') {
+    const id = el.dataset.id || '';
+    if (!window.WB?.dayPlan) return;
+    if (!confirm('删除这节安排？')) return;
+    if (window.WB.dayPlan.remove(id)) { render(); toast('已删除这节安排'); }
     return;
   }
   if (action === 'review-remember' || action === 'review-forget') { reviewCard(el.dataset.id, action === 'review-remember'); return; }
@@ -304,7 +370,7 @@ function handleAction(el){
     return;
   }
   if (action === 'gloss') {
-    const card = el.closest('.tpl-card');
+    const card = el.closest('.bibei-card, .tpl-card, .recite-item');
     if (!card) return;
     const det = card.querySelector('details.bibei-notes');
     if (det) det.open = true;
@@ -329,7 +395,8 @@ function handleAction(el){
   }
   if (action === 'speak-tpl') {
     const title = decodeURIComponent(el.dataset.title || '');
-    const t = (typeof tplsOf === 'function' ? tplsOf(state.subjectPage || 'YW') : []).find(x => x.title === title);
+    const all = ['YW', 'YY', 'SX', 'WL', 'HX', 'SW'].reduce((arr, code) => arr.concat(typeof tplsOf === 'function' ? tplsOf(code) : []), []);
+    const t = all.find(x => x.title === title);
     if (!t) return;
     speakTpl(t);
     return;

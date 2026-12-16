@@ -94,9 +94,16 @@ if (Test-Path -LiteralPath $srcDir) {
     Copy-Item -LiteralPath $_.FullName -Destination $dest -Force
   }
 }
-Get-ChildItem -LiteralPath (Join-Path $app 'assets') -File | ForEach-Object {
-  Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $webRoot 'assets') -Force
+foreach ($name in @('app-icon-192.png', 'app-icon-512.png')) {
+  $assetSrc = Join-Path $app "assets\$name"
+  Check-File $assetSrc "网页图标 $name" | Out-Null
+  Copy-Item -LiteralPath $assetSrc -Destination (Join-Path $webRoot "assets\$name") -Force
 }
+if (-not (Test-Path -LiteralPath (Join-Path $app 'assets\figures'))) { throw '缺少应用配图目录：assets/figures' }
+Copy-Item -LiteralPath (Join-Path $app 'assets\figures') -Destination (Join-Path $webRoot 'assets\figures') -Recurse -Force
+$figSrcCount = @(Get-ChildItem -LiteralPath (Join-Path $app 'assets\figures') -Recurse -File).Count
+$figDstCount = @(Get-ChildItem -LiteralPath (Join-Path $webRoot 'assets\figures') -Recurse -File).Count
+if ($figSrcCount -ne $figDstCount) { throw "网页版配图复制不完整：源 $figSrcCount 张，包内 $figDstCount 张" }
 if (Test-Path -LiteralPath (Join-Path $app 'assets\fonts')) {
   New-Item -ItemType Directory -Path (Join-Path $webRoot 'assets\fonts') -Force | Out-Null
   Get-ChildItem -LiteralPath (Join-Path $app 'assets\fonts') -File | ForEach-Object {
@@ -148,6 +155,7 @@ $oldPaths = [ordered]@{
   '巧传成范/index.html'      = '../index.html#toolbox'
   '建设区/建设区.html'       = '../index.html#build'
   '建设区/index.html'        = '../index.html#build'
+  '守中致通-手机版.html'      = 'index.html'
 }
 # 九个子台的旧书签：一律回工作台对应本科视图，不再保留独立页
 $subtabRedirects = [ordered]@{
@@ -342,8 +350,15 @@ $publicReadme = @'
 ## 地址变更与兼容
 - 解行相应地址：`zones/knowledge/index.html` 只放过渡页，正文在工作台 `index.html#knowledge`
 - 旧地址 `legacy/`、`知识库/`、`子台/` 一律放过渡页，自动跳回工作台对应视图。
+- 旧手机版书签 `守中致通-手机版.html` 保留过渡页，自动回到 `index.html`（未重建手机版）。
 - 影子视图已取消：同一份板块与卡片只保留工作台内一处，不再打 `shadow/`。
 - 体检点：以 `runtime/health.js` 为准；`runtime/health.json` 为兼容别名。
+
+## 本版变更（3.21.27-M5D62）
+- 网页版补回 `assets/figures/` 88 张配图，修复卡片配图在线上缺失的问题。
+- 网页版资产按需打包：只带 manifest 引用的 192/512 图标，站点根保留 `favicon.ico`；不再重复打包本机产品图标与 256 图标，部署包减重约 0.35 MB。
+- 旧手机版入口 `守中致通-手机版.html` 改为过渡页跳 `index.html`；未重建手机版单文件。
+- 延续 3.21.26-M5D61：必背归入解行相应（入口在页头「语文 · 必背篇目」、侧栏「语文必背」、总览「背诵必背」，旧 `#recite` 自动跳转）；总览每块顶栏显性给拖动、尺寸、版式、收起与「重置布局」；影子视图取消、旧地址过渡页保留。
 
 ## 隐私
 - 打包时已扫描并清除 Windows 本机绝对路径；包内 `[A-Z]:\` 计数必须为 0。
@@ -381,11 +396,13 @@ $handoff = @"
 - 体检点：runtime/health.js 为准；runtime/health.json 为兼容别名
 - 包内校验：SHA256SUMS.txt 覆盖除自身外的全部文件
 
-## 本次版本改动（3.21.26-M5D61）
+## 本次版本改动（3.21.27-M5D62）
 
-1. **必背归入解行相应**：原来独立的「背诵」视图并入语文学科页「必背」分栏；入口在解行相应页头「语文 · 必背篇目」、侧栏「解行相应 › 语文必背」、语文节详情「背《…》」、总览「背诵必背」。旧书签 #recite 自动转到 #subject/YW/recite，旧背诵进度保留。
-2. **总览面板控件显性化**：每块顶栏可见「⠿ 按住拖动」「自适应 / 短/半宽/整行 尺寸」「默认 / 冷光 / 台账 / 苏式 版式」「收起 / 展开」，顶栏有「重置布局」；拖动、改尺寸、收起会即时重排并记忆。
-3. **对象连接表**：新增 `应用/docs/对象连接总表.md`（本地文档，不在本包内），写清学科、章节、板块、卡、必背料、题、实验卡、方法、工具、课表、速记之间的入口与连接。
+1. **网页版补回配图**：`assets/figures/` 88 张配图随包发布，修复线上卡片配图缺失。
+2. **网页版资产精简**：只带 manifest 引用的 192/512 图标与站点根 `favicon.ico`，不再复制 `product-*.png/ico`、`app-icon-256.png`、`app-icon.ico`。
+3. **旧手机版书签过渡**：`守中致通-手机版.html` 跳 `index.html`，未重建手机版单文件。
+4. **延续 M5D61**：必背归入解行相应（页头「语文 · 必背篇目」、侧栏「语文必背」、总览「背诵必背」，旧 `#recite` 自动跳转）；总览每块顶栏显性给拖动、尺寸、版式、收起与「重置布局」；影子视图取消，旧地址过渡页保留。
+5. **README 本版变更**：线上 README 增「本版变更」一节，部署验收时可直接对齐。
 
 ## 给 TRAE / 静态托管（sleep 执行）
 

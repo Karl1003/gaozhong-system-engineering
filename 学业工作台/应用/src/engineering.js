@@ -1,8 +1,8 @@
 /* 守中致通 · 工程推进数据（build-engineering-status.mjs 生成，勿手改） */
 window.WB_ENGINEERING =
 {
-  "generatedAt": "2026-12-16",
-  "version": "3.21.26-M5D61",
+  "generatedAt": "2026-12-17",
+  "version": "3.21.27-M5D62",
   "gates": [
     {
       "id": "contract",
@@ -279,13 +279,18 @@ window.WB_ENGINEERING =
       "checkedAt": "2026-12-16（已读原文并入 U-76，本轮未实施）"
     },
     {
-      "id": "U-77",
-      "title": "sleep 线上部署与线上验收未完成（2026-12-16 M5D61 记账）",
-      "tag": "开",
-      "checkedAt": "2026-12-16（本地网页版 389 文件、隐私残留 0、卫生门禁通过；线上未探测）"
+      "id": "U-78",
+      "title": "Trae 上线后五条意见待取舍（2026-12-16，2026-12-17 M5D62 部分收口）",
+      "tag": "半",
+      "checkedAt": "2026-12-17（M5D62：build-all 幂等、check-all 19 FAIL 0、build-web 生成且卫生门禁通过）"
     }
   ],
   "decisions": [
+    {
+      "date": "2026-12-17",
+      "title": "上线后收尾（M5D62）：网页版配图补齐、静态资源按需打包、手机版旧书签过渡、README 本版变更",
+      "decision": "build-web.ps1 必须复制 assets/figures（全部配图）并断言源与包内数量一致；网页版根图标只带 manifest 引用的 app-icon-192/512 与站点根 favicon，不复制 product-* 与 app-icon-256/ico；旧手机版书签 守中致通-手机版.html 生成跳 index.html 的过渡页，不重建手机版单文件；生成的网页版 README 增加本版变更。"
+    },
     {
       "date": "2026-12-16",
       "title": "M5D61：必背归解行相应、总览面板控件显性化、对象连接成表",
@@ -295,11 +300,6 @@ window.WB_ENGINEERING =
       "date": "2026-12-16",
       "title": "日常自学可用性整改：总览弹性面板、今日课表、速记收文件、背诵入口、解行相应章号与学习动作（M5D60）",
       "decision": "总览六块（学习速记／今日课表／今日推进／今日任务／快捷／今日方法）改为可拖动排序、可就地收成小条并弹性重排；新增按天保存的今日课表（沿用上次、课间自动标出）；学习速记支持最多 8 个 ≤20 MB 文件（元数据 wb-quick-notes-v1，文件本体 IndexedDB wb-quick-files）；新增独立背诵视图 #recite 与侧栏「背诵 · 必背」入口；解行相应章/节标题按教材原样显示，每节给「背／练本节题／看板块卡／看教材」直达与内联方法步骤；语文节图去掉 mermaid 括号标签并放大可读；#railSys 只留设置，状态入口收进法依程式页头。实体编号（卡号/板块号）仍不进入前台可见文本。"
-    },
-    {
-      "date": "2026-12-16",
-      "title": "学习速记与学习补录闭环（M5D59）",
-      "decision": "总览页新增「学习速记」模块（wb-quick-notes-v1）并置顶首屏：支持学科/类型、Ctrl+Enter 保存、已处理/撤回、删除、复制待补录 Markdown 给 AI、导出 JSON；聊天里的学习信息统一走 study-backfill 技能经 append-note.mjs 落 工作台账/学习记录/记录.jsonl（学习记录.md 自动生成），不改应用与内容源；需要并进题库/卡片/任务另走主线。"
     }
   ]
 };

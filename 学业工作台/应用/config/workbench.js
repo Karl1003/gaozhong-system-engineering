@@ -10,9 +10,9 @@ window.WORKBENCH =
     "displayName": "守中致通",
     "nameEn": "Centered Flow",
     "shortName": "守中致通",
-    "version": "3.21.26-M5D61",
+    "version": "3.21.27-M5D62",
     "stage": "three-in-one-m5d17",
-    "updated": "2026-12-16",
+    "updated": "2026-12-17",
     "description": "守中致通（学业工作台）：一个总装面 + 三位能力域：解行相应（总台 + 六科；语文按册立文言文篇目卡，英语按文章类型，其他科按课本目录与知识板块）、巧传成范（17 工具 + 悬浮窗）、法依程式（建设区）；按逻辑链组织，不是第四位业务。",
     "principle": "实用性 / 体系化 / 模块化 / 小型化 / 集成化 / 统一性"
   },
@@ -271,5 +271,5 @@ window.WORKBENCH =
     "configDoc": "docs/CONFIG.md",
     "planDoc": "docs/三位合一体与逆熵系统观.md"
   },
-  "updated": "2026-12-16"
+  "updated": "2026-12-17"
 };

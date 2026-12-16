@@ -59,10 +59,17 @@
       "outputs": ["status.json"]
     },
     {
+      "id": "engineering",
+      "name": "法依程式推进",
+      "cmd": ["node", "scripts/build-engineering-status.mjs"],
+      "deps": ["status"],
+      "outputs": ["src/engineering.js"]
+    },
+    {
       "id": "config",
       "name": "配置与缓存哈希",
       "cmd": ["pwsh", "-NoProfile", "-File", "scripts/build-config.ps1"],
-      "deps": ["map", "card-brief", "figures", "subview", "face", "card-book", "data", "status"],
+      "deps": ["map", "card-brief", "figures", "subview", "face", "card-book", "data", "status", "engineering"],
       "outputs": ["config/workbench.js", "contracts/product-manifest.json", "index.html"]
     },
     {

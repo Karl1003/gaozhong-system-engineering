@@ -73,6 +73,9 @@ runAndCompare('face', 'scripts/build-face.mjs', [
 runAndCompare('status', 'scripts/build-status.mjs', [
   ['', (n) => n === 'status.json']
 ]);
+runAndCompare('engineering', 'scripts/build-engineering-status.mjs', [
+  ['src', (n) => n === 'engineering.js']
+]);
 
 {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wb-gen-'));

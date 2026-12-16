@@ -94,9 +94,15 @@ function decisions(limit) {
   return out.slice(0, limit);
 }
 
-const version = read(join(app, 'VERSION')).trim();
+function readJson(file) {
+  try { return JSON.parse(read(file)); } catch { return null; }
+}
+
+const workbench = readJson(join(app, 'config', 'workbench.json')) || {};
+const status = readJson(join(app, 'status.json')) || {};
+const version = status.version || read(join(app, 'VERSION')).trim();
 const payload = {
-  generatedAt: new Date().toISOString(),
+  generatedAt: (workbench.product && workbench.product.updated) || '',
   version,
   gates: gates(),
   pending: pendingItems(),

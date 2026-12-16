@@ -1,13 +1,13 @@
 /* 守中致通 · 工程推进数据（build-engineering-status.mjs 生成，勿手改） */
 window.WB_ENGINEERING =
 {
-  "generatedAt": "2026-12-13T05:38:36.048Z",
-  "version": "3.19.0-M5D22",
+  "generatedAt": "2026-12-16",
+  "version": "3.21.23-M5D58",
   "gates": [
     {
       "id": "contract",
       "name": "模块契约",
-      "pass": 62,
+      "pass": 66,
       "fail": 0,
       "ok": true
     },
@@ -15,7 +15,7 @@ window.WB_ENGINEERING =
       "id": "paths",
       "name": "盘符路径",
       "fail": 0,
-      "warn": 81,
+      "warn": 96,
       "ok": true
     }
   ],
@@ -23,44 +23,32 @@ window.WB_ENGINEERING =
     {
       "id": "U-02",
       "title": "知识库仍是 9.6 MB 单页（源）",
-      "tag": "",
+      "tag": "开",
       "checkedAt": "2026-12-12（仍为单体；结构定位与处置见 `收件箱\\20261212-架构-统一性判据\\`）"
     },
     {
       "id": "U-03",
       "title": "空料夹具未建立",
-      "tag": "",
+      "tag": "开",
       "checkedAt": "2026-12-10（未建立）"
     },
     {
       "id": "U-04",
       "title": "发布三处核验仍靠人记",
-      "tag": "",
+      "tag": "开",
       "checkedAt": "2026-12-10（本轮不处理）"
     },
     {
       "id": "U-13",
       "title": "路径依赖仍散在代码中",
-      "tag": "",
+      "tag": "开",
       "checkedAt": "2026-12-11（未开工）"
     },
     {
       "id": "U-14",
       "title": "应用化启动器未经长时间使用验证",
-      "tag": "",
+      "tag": "开",
       "checkedAt": "2026-12-11"
-    },
-    {
-      "id": "U-15",
-      "title": "手机版仍走已不打包的子台（用户 2026-12-12：暂不处理）",
-      "tag": "",
-      "checkedAt": "2026-12-12（已登记，暂缓）"
-    },
-    {
-      "id": "U-15",
-      "title": "数据未按册标记，必修一还筛不出来",
-      "tag": "半",
-      "checkedAt": ""
     },
     {
       "id": "U-16",
@@ -90,7 +78,7 @@ window.WB_ENGINEERING =
       "id": "U-21",
       "title": "必背朗读只做了一篇",
       "tag": "开",
-      "checkedAt": "2026-12-11（首复审 65 项 0 失败、九组 245 项 0 失败、合宪 5/5）"
+      "checkedAt": "2026-12-11（首复审 65 项 0 失败、九组 245 项 0 失败"
     },
     {
       "id": "U-22",
@@ -103,18 +91,6 @@ window.WB_ENGINEERING =
       "title": "只有三篇补了全类型句式，七篇仍是「待补原文」",
       "tag": "开",
       "checkedAt": "2026-12-11（首复审 65 项 0 失败、九组 245 项 0 失败、合宪 5/5）"
-    },
-    {
-      "id": "U-24",
-      "title": "测试法第二十三、二十四条有判据、没有执行器",
-      "tag": "开",
-      "checkedAt": "2026-12-11（首复审 65 项 0 失败、九组 245 项 0 失败、合宪 5/5）"
-    },
-    {
-      "id": "U-25",
-      "title": "数据冲突 #1–#3 仍是待修壳",
-      "tag": "开",
-      "checkedAt": "2026-12-11（未动，仅登记）"
     },
     {
       "id": "U-26",
@@ -187,23 +163,125 @@ window.WB_ENGINEERING =
       "title": "数理 8 条存疑待原页核对",
       "tag": "开",
       "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "U-38",
+      "title": "桌面吸收件的三条待落地",
+      "tag": "开",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "id": "U-39",
+      "title": "七级目录的 point 层未落地（2026-12-14）",
+      "tag": "开",
+      "checkedAt": ""
+    },
+    {
+      "id": "U-41",
+      "title": "前身吸收映射表未接进产品（2026-12-14）",
+      "tag": "开",
+      "checkedAt": ""
+    },
+    {
+      "id": "U-44",
+      "title": "练习按「节点→题」组卷缺数据字段（2026-12-14）",
+      "tag": "开",
+      "checkedAt": "2026-12-14（未做）"
+    },
+    {
+      "id": "U-50",
+      "title": "外部资源地图的智慧平台深链缺失（2026-12-14）",
+      "tag": "开",
+      "checkedAt": ""
+    },
+    {
+      "id": "U-51",
+      "title": "四段卡只做了数理化 30 条样板（2026-12-14）",
+      "tag": "开",
+      "checkedAt": ""
+    },
+    {
+      "id": "U-52",
+      "title": "化学节点边表未并进「图」（2026-12-14）",
+      "tag": "开",
+      "checkedAt": ""
+    },
+    {
+      "id": "U-54",
+      "title": "四段卡按节匹配失效，17 条卡落不到节（2026-12-15）",
+      "tag": "开",
+      "checkedAt": "2026-12-15（未开工）"
+    },
+    {
+      "id": "U-65",
+      "title": "工程基建欠账（2026-12-15）",
+      "tag": "开",
+      "checkedAt": ""
+    },
+    {
+      "id": "U-66",
+      "title": "外观与导入欠账（2026-12-15 M5D42 记账）",
+      "tag": "开",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "U-68",
+      "title": "双线匹配显式索引（2026-12-16 M5D53 立，M5D54 更新）",
+      "tag": "开",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "id": "U-69",
+      "title": "HY4 剩余架构项（2026-12-16 M5D55 立）",
+      "tag": "开",
+      "checkedAt": ""
+    },
+    {
+      "id": "U-70",
+      "title": "语文／英语多数节仍无逐篇深链（2026-12-15）",
+      "tag": "开",
+      "checkedAt": ""
+    },
+    {
+      "id": "U-71",
+      "title": "数据未按册标记，必修一还筛不出来",
+      "tag": "半",
+      "checkedAt": ""
+    },
+    {
+      "id": "U-72",
+      "title": "测试法第二十三、二十四条有判据、没有执行器",
+      "tag": "开",
+      "checkedAt": "2026-12-11（首复审 65 项 0 失败、九组 245 项 0 失败、合宪 5/5）"
+    },
+    {
+      "id": "U-73",
+      "title": "数据冲突 #1–#3 仍是待修壳",
+      "tag": "开",
+      "checkedAt": "2026-12-11（未动，仅登记）"
+    },
+    {
+      "id": "U-74",
+      "title": "19 条样板卡无 secId、图注超 12 字（2026-12-15）",
+      "tag": "开",
+      "checkedAt": ""
     }
   ],
   "decisions": [
     {
-      "date": "2026-12-13",
-      "title": "内容清单计数只认台账实数",
-      "decision": "content\\manifest.json 的 cards/models 必须等于台账实数；生成物计数不得高于台账，纠错后须回写受影响板块哈希。"
+      "date": "2026-12-16",
+      "title": "状态源升版与工程推进生成物接回构建（M5D58）",
+      "decision": "localStorage 状态键登记于 config/state-keys.json（schemaVersion=1）；旧状态用 scripts/migrate-state.mjs 迁移到 workbench-state/v1 规范 JSON，导出/导入以 scripts/check-state.mjs 校验字节一致并接入 check-all；src/engineering.js 入 build-dag 与 check-generated，generatedAt 取 product.updated。"
     },
     {
-      "date": "2026-12-13",
-      "title": "教材原文唯一源与教材视图",
-      "decision": "六本必修一/必修上教材 Markdown 以 料\\教材资产\\markdown 为唯一源，应用只生成 data\\subview\\textbook-<科目>.js，按学科懒加载，作为解行相应「教材」页签；不在 content\\ 存第二份。"
+      "date": "2026-12-16",
+      "title": "外包优先与百度搭子高频派单",
+      "decision": "凡可判定、边界清楚、只读回稿的活先外包给其他模型或平台；百度搭子（DuMate）可频繁外包，不心疼额度；其他模型能外包就外包，外包不了或涉主线产品代码由主线执行。"
     },
     {
-      "date": "2026-12-13",
-      "title": "模型数据双份同步",
-      "decision": "可视化模型以 子台/实验模型台-v1.0.html 的内联 DATA 为运行时源，content/knowledge/models.json 为镜像；新增或修改模型必须两处同一批同步，并重跑 build-subview.mjs。"
+      "date": "2026-12-16",
+      "title": "布局口径（M5D54）：侧栏底部四入口、解行相应折叠、工具专注、总图入口",
+      "decision": "侧栏底部固定练习/方法/状态/设置四图标（#railSys），导航区独立滚动；解行相应折叠用 is-nav-folded 收成 36px 窄条；状态卡片折叠须真正收起高度；巧传成范打开工具切专注视图并隐藏右栏；工程面貌总图移入应用/全景图.html 并由法依程式页头直达。"
     }
   ]
 };

@@ -137,11 +137,11 @@
 5. `学业工作台\应用\contracts\module-contract.json`：每个模块的 `source / style / data / acceptance`。
 6. `学业工作台\法\下位法\法治总览.md`：现行 7 法版本表、未决 3 项、已定口径。**只读这一页，不逐件读法**；开工前跑 `学业工作台\法\执行器` 三件套（首复审／法治测试 9 组／合宪自检 5 项，项数以脚本末行为准），全绿才算可开工。
 
-改完跑闸门，**全部 0 FAIL** 才算可交付。现行 18 项，一条命令跑完（2026-12-16 校准）：
+改完跑闸门，**全部 0 FAIL** 才算可交付。现行 19 项，一条命令跑完（2026-12-16 校准）：
 
 ```powershell
 cd E:\高中系统工程\学业工作台\应用
-pwsh scripts\check-all.ps1    # 18 项顺序执行，末行给 FAIL 数；退出码非 0 即不可交付
+pwsh scripts\check-all.ps1    # 19 项顺序执行，末行给 FAIL 数；退出码非 0 即不可交付
 ```
 
 单项可单独跑，命令名见下表；排查时再单跑，平时只跑这一条。
@@ -158,7 +158,7 @@ pwsh scripts\check-all.ps1    # 18 项顺序执行，末行给 FAIL 数；退出
 | 8 | `check-subview-attribution.mjs` | 模型视图必须按学科切片：各科 own 条目 subject 等于本科目；六科 own 之和 + 跨科 = 模型总数；`src/subview.js` 真的调 `SVFilter` | FAIL 0 |
 | 9 | `check-actions.mjs` | `src/` 里出现的每个动作都有登记，导航动作都在册，无未登记字符串动作 | FAIL 0（现 83 动作 / 85 登记 / 9 导航） |
 | 10 | `check-contrast.js` | `theme.css` 日/夜默认令牌 + `bases.css` 的 base/theme 令牌：`--tx2/--tx3` 对 `--bg`、`--panel` ≥4.5:1；`--acc` ≥3.0:1 | 20/20 |
-| 11 | `check-generated.mjs` | 九项生成物（card-brief+resources / figures+配图 / map / card-book / subview / face / status / data / 文档版本）跑生成器前后按哈希比对；另只读校验现行三份文档头部含当前版本 | FAIL 0 |
+| 11 | `check-generated.mjs` | 十项生成物（card-brief+resources / figures+配图 / map / card-book / subview / face / status / engineering / data / 文档版本）跑生成器前后按哈希比对；另只读校验现行三份文档头部含当前版本 | FAIL 0 |
 | 12 | `build-config.ps1` | `workbench.js`／入口版本／`product-manifest` 三处同步；`index.html`、手机版里所有 `?v=` 按文件内容 SHA 前 8 位重写 | 三处 version 一致、无残留旧版本号 |
 | 13 | `check-modules.mjs` | `app.js` 不增长（基线 1,447 行）；已注册视图不得在 `app.js` 保留同名 `function view<Id>(`；六项原则 6/6 | 6/6 PASS |
 | 14 | `validate-content.mjs` | `content` 各计数与 `manifest.json` 的 `counts` 逐项相等；每个板块 `contentHash` 与自身内容一致；改过卡未刷哈希用 `content/scripts/stamp-board-hash.mjs` | errors 0 |
@@ -166,6 +166,7 @@ pwsh scripts\check-all.ps1    # 18 项顺序执行，末行给 FAIL 数；退出
 | 16 | `check-budget.mjs` | `src/data.js` 同步阻塞加载：体积 ≤800,000 B、编译+解析 ≤60 ms；首屏不含题库（`DATA.quiz.questions` 必须为空，题正本在 `data/quiz-bank.js` 且题数一致）；并列出 ≥200 KB 的重块 | PASS；红了先拆包，不许抬阈值 |
 | 17 | `check-refs.mjs` | 工具 id、板块/卡片 id、方法 code/id、节 id 全表交叉引用（含 `link-overrides.json` 与板块源文件），`tools[].route` 必须指向自身 | 悬空 0 |
 | 18 | `check-payload.mjs` | `index.html` 同步脚本总字节 ≤ `contracts/payload-budget.json` 硬上限；`card-book.js` / `map.js` / `quiz-bank.js` 不超单片上限；800 KiB 拆包目标未达只报 WARN | FAIL 0；硬上限只降不升 |
+| 19 | `check-state.mjs` | `config/state-keys.json` 有 `schemaVersion` 且三层齐全；源码使用的 localStorage 键全部登记；迁移脚本可重复执行；导出→导入→再导出字节一致 | FAIL 0；登记键覆盖 100% |
 
 `check-paths` 的 FAIL 只认代码与页面；`WARN` 是文档里的绝对路径引用，允许留。新增白名单须写 `why`，白名单是账不是掩盖。
 

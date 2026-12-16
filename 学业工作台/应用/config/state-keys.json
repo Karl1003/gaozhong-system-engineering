@@ -1,7 +1,8 @@
 {
   "schema": "state-keys/v1",
+  "schemaVersion": 1,
   "product": "守中致通",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "rule": "新增记忆键先登记本文件；新键名用 sz-<层>-<名称>-v<主版本>；旧 xy-* 作为兼容别名保留，读取时先新后旧。",
   "layers": {
     "session": "现场：上次所在页面、筛选、展开状态",
@@ -64,6 +65,24 @@
       "note": "影响方法推荐顺序"
     },
     {
+      "key": "xy-v2-card-review-v1",
+      "layer": "assets",
+      "owner": "X-PRACTICE",
+      "format": "json",
+      "content": "卡片复习进度与最近复习记录",
+      "clearable": true,
+      "note": "清空会丢失卡片复习进度"
+    },
+    {
+      "key": "wb-recite-v1",
+      "layer": "assets",
+      "owner": "X-PRACTICE",
+      "format": "json",
+      "content": "必背篇目已背标记与背诵记录",
+      "clearable": true,
+      "note": "清空后必背回到未标记"
+    },
+    {
       "key": "xy-last-context",
       "layer": "session",
       "owner": "X-SHELL",
@@ -100,6 +119,114 @@
       "note": "建设区独立页面使用，2.2 起与主主题对齐"
     },
     {
+      "key": "wb-settings-v1",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "外观、阅读、动效、布局、字体等设置总表",
+      "clearable": true,
+      "note": "设置页唯一主键；清空后回到默认设置"
+    },
+    {
+      "key": "wb-voice-v1",
+      "layer": "prefs",
+      "owner": "X-PRACTICE",
+      "format": "string",
+      "content": "朗读音色名称",
+      "clearable": true,
+      "note": "空值表示浏览器默认音色"
+    },
+    {
+      "key": "wb-voice-rate-v1",
+      "layer": "prefs",
+      "owner": "X-PRACTICE",
+      "format": "string",
+      "content": "朗读语速倍率",
+      "clearable": true,
+      "note": "空值默认 0.9"
+    },
+    {
+      "key": "wb-sec-open",
+      "layer": "session",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "板块与章节展开状态",
+      "clearable": true,
+      "note": "空态全部收起"
+    },
+    {
+      "key": "wb-rail-nodes",
+      "layer": "session",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "侧栏导航节点收起状态",
+      "clearable": true,
+      "note": "空态为默认展开"
+    },
+    {
+      "key": "sz-prefs-rail-w-v1",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "number",
+      "content": "左侧栏宽度（px）",
+      "clearable": true,
+      "note": "空态 176；范围 176–320，双击复位"
+    },
+    {
+      "key": "wb-fold-titles",
+      "layer": "session",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "标题折叠状态",
+      "clearable": true,
+      "note": "空态不折叠"
+    },
+    {
+      "key": "wb-reading-panels",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "阅读面板字号、行距、字宽、对比度",
+      "clearable": true,
+      "note": "空态继承全局阅读设置"
+    },
+    {
+      "key": "wb-dash-today-order",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "今日页模块顺序",
+      "clearable": true,
+      "note": "空态为默认顺序"
+    },
+    {
+      "key": "wb-dash-today-hidden",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "今日页隐藏模块列表",
+      "clearable": true,
+      "note": "空态不隐藏"
+    },
+    {
+      "key": "wb-dash-skin",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "今日页模块皮肤",
+      "clearable": true,
+      "note": "空态跟随全局基底"
+    },
+    {
+      "key": "wb-cursor-fx",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "string",
+      "content": "光标动效开关（0=关）",
+      "clearable": true,
+      "note": "空态跟随设置页动效总开关"
+    },
+    {
       "key": "sz-prefs-kn-nav-w-v1",
       "layer": "prefs",
       "owner": "X-KNOWLEDGE",
@@ -116,6 +243,15 @@
       "content": "解行相应「学科·章·节」目录是否收起",
       "clearable": true,
       "note": "1=收起只留学科行；0/空=展开章节"
+    },
+    {
+      "key": "cf-style-config",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "旧外观槽位配置",
+      "clearable": true,
+      "note": "兼容保留；当前外观以 wb-settings-v1 为准"
     }
   ]
 }

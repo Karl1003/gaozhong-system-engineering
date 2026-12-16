@@ -36,9 +36,11 @@
     if (browse && fold) {
       try {
         if (localStorage.getItem('sz-prefs-kn-browse-fold-v1') === '1') {
-          browse.classList.add('is-folded');
+          browse.classList.add('is-nav-folded');
+          tri.classList.add('is-nav-folded');
           fold.textContent = '›';
           fold.setAttribute('aria-expanded', 'false');
+          fold.title = '展开目录';
         }
       } catch (error) {}
     }
@@ -218,6 +220,17 @@
     return hit || null;
   }
 
+  function knSectionMethods(d, ctx, subj, sec){
+    const items = knMethodItems(d, ctx, subj.code);
+    if (!items.length) return [];
+    const text = [sec.title, (sec.nodes || []).map(n => n.k).join(' '), (sec.errors || []).join(' '), (sec.up || []).join(' '), (sec.down || []).join(' ')].join(' ');
+    return items.map(m => {
+      let s = 0;
+      knMethodTerms(m).forEach((w, k) => { if (text.includes(k)) s += w; });
+      return { m, s };
+    }).sort((a, b) => b.s - a.s).slice(0, 4).map(x => x.m);
+  }
+
   function knPane(ctx, d){
     const e = ctx.helpers.esc;
     const s = knState();
@@ -315,6 +328,10 @@
     const resHtml = res.length
       ? res.map(r => `<a class="kn-res" href="${e(r.url)}" target="_blank" rel="noopener"><b>${e(r.platform)}</b><span>${e(r.duration || '')}${r.startEnd ? ' · ' + e(r.startEnd) : ''}</span><em>${e(r.usage || '外链')}</em></a>`).join('')
       : '<p class="footnote">这一节还没有挂外部讲解；资源地图只收打开过的链接。</p>';
+    const secMethods = knSectionMethods(d, ctx, subj, sec);
+    const secMethodsHtml = secMethods.length
+      ? `<div class="kn-board-links kn-method-links"><span class="kicker">这一节能用的思想方法</span>${secMethods.map(m => `<button class="kn-board-link" data-action="open-kn-method" data-code="${e(subj.code)}" data-id="${e(m.id)}"><b>${e(m.name)}</b><em>去方法线看 →</em></button>`).join('')}</div>`
+      : '';
     const briefHtml = briefs.length
       ? `<div class="kn-briefs">${briefs.map(b => `<a class="kn-brief" href="#card/${e(b.id)}"><b>${e(b.brief.judge)}</b><span>${e(b.brief.lines.join(' / '))}</span></a>`).join('')}</div>`
       : '';
@@ -328,9 +345,10 @@
       <div class="kn-resizer" id="knResizer" role="separator" aria-orientation="vertical" tabindex="0" title="拖动调整左栏宽度，双击复位"></div>
       <div class="kn-node">
         <div class="kn-node-head"><span class="pill teal">${e(subj.name)}</span><b>${e(secTitle)}</b><a class="pill" href="#map/${e(subj.code)}/${ci}/${si}">这一节的图 →</a></div>
-        ${figHtml}
+        <div class="kn-fig">${figHtml}</div>
         <ul class="kn-lines"><li>${e(line1)}</li><li>${e(line2)}</li><li>${e(line3)}</li></ul>
         <div class="kn-judge"><b>判据</b>${e(judge)}</div>
+        ${secMethodsHtml}
         ${boardLinksHtml}
         ${relatedHtml}
         <div class="kn-ext"><div class="kicker">外部讲解</div>${resHtml}</div>
@@ -416,3 +434,4 @@
 
   WB.register(manifest, { mount: mount, unmount: unmount });
 })(window.WB = window.WB || {});
+

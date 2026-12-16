@@ -11,10 +11,6 @@ const LEGACY_NO_SECID = {
   why: 'U-51 存量样板在节次口径之前写成；补上 secId 后逐条从本名单删除',
   ids: ['SX-GN-315', 'SX-GN-006', 'SX-GN-003', 'SX-GN-005', 'SX-GN-004', 'SX-GN-116', 'SX-GN-118', 'SX-C-1225', 'SX-GN-028', 'SX-C-1255', 'SX-C-1256', 'HX-C-0754', 'HX-C-0755', 'HX-C-0757', 'HX-C-0758', 'HX-C-0760', 'HX-C-0761', 'HX-C-0762', 'HX-C-0765', 'HX-C-0767', 'HX-GN-197', 'WL-GN-040', 'WL-GN-017', 'WL-GN-059', 'WL-GN-060', 'WL-GN-054', 'WL-GN-056', 'WL-GN-065', 'WL-C-1145', 'WL-C-1125']
 };
-const LEGACY_LONG_TITLE = {
-  why: 'U-53 换图批次待改短；只放已引用且超 12 字的图',
-  ids: ['WL-02', 'WL-07']
-};
 
 const brief = readJson('content/knowledge/card-brief.json');
 const res = readJson('料/外部资源/资源地图.json');
@@ -57,7 +53,7 @@ for (const it of brief.items || []) {
     const fig = figMap.get(f);
     if (!fig) { fails.push(`${it.id} 图 ${f} 不在配图清单`); continue; }
     if (!fig.title) fails.push(`${it.id} 图 ${f} 缺图注`);
-    else if (stripLen(fig.title) > 12 && !LEGACY_LONG_TITLE.ids.includes(f)) {
+    else if (stripLen(fig.title) > 12) {
       fails.push(`${it.id} 图 ${f} 图注 ${stripLen(fig.title)} 字（上限 12）：${fig.title}`);
     }
   }
@@ -89,7 +85,7 @@ for (const it of res.items || []) {
   };
 }
 
-const longTitles = figs.filter((f) => stripLen(f.title) > 12 && !LEGACY_LONG_TITLE.ids.includes(f.id)).length;
+const longTitles = figs.filter((f) => stripLen(f.title) > 12).length;
 if (noSec.length) warns.push(`${noSec.length} 条无 secId，图视图不显示（U-51）：${noSec.join(' ')}`);
 if (longTitles) warns.push(`配图清单另有 ${longTitles} 张图注超 12 字（未引用，资源线待改）`);
 

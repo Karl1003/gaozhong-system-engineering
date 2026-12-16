@@ -37,9 +37,11 @@ function handleAction(el){
     const tri = el.closest('.kn-tri');
     const browse = tri && tri.querySelector('.kn-browse');
     if (!browse) return;
-    const folded = browse.classList.toggle('is-folded');
+    const folded = browse.classList.toggle('is-nav-folded');
+    if (tri) tri.classList.toggle('is-nav-folded', folded);
     el.textContent = folded ? '›' : '‹';
     el.setAttribute('aria-expanded', String(!folded));
+    el.title = folded ? '展开目录' : '收起目录';
     try { localStorage.setItem('sz-prefs-kn-browse-fold-v1', folded ? '1' : '0'); } catch (error) {}
     return;
   }
@@ -379,3 +381,4 @@ function handleAction(el){
   if (window.console && console.warn) console.warn('[action] 未接上', dead, el);
   if (typeof toast === 'function') toast('这个按钮还没接上：' + dead);
 }
+

@@ -270,9 +270,15 @@ html[data-base="coldlight"] body::before {
     linear-gradient(to right, color-mix(in srgb, var(--acc) 9%, transparent) 1px, transparent 1px),
     linear-gradient(to bottom, color-mix(in srgb, var(--acc) 9%, transparent) 1px, transparent 1px);
   background-size: 200px 200px, 200px 200px, 40px 40px, 40px 40px;
-  opacity: calc(.16 + var(--grid) * .55);
+  opacity: calc(.28 + var(--grid) * .6);
   mask-image: linear-gradient(180deg, #000 0 92%, transparent 100%);
   -webkit-mask-image: linear-gradient(180deg, #000 0 92%, transparent 100%);
+}
+html[data-base="coldlight"] body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(420px circle at var(--mx, 50vw) var(--my, 24vh),
+    color-mix(in srgb, var(--acc2) 10%, transparent), transparent 68%);
+  opacity: .9;
 }
 html[data-base="coldlight"] .app { position: relative; z-index: 1; background: transparent; }
 
@@ -299,7 +305,7 @@ html[data-base="coldlight"]::after { position: fixed; }
   background-size: 18px 1px, 1px 18px, 18px 1px, 1px 18px, 18px 1px, 1px 18px, 18px 1px, 1px 18px;
   background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom;
   background-repeat: no-repeat;
-  opacity: .55;
+  opacity: .85;
 }
 
 /* 扫描线已撤：一条会动的青白带横掠正文，压字、抢焦点，用户判它别扭 */
@@ -307,15 +313,18 @@ html[data-base="coldlight"]::after { position: fixed; }
 /* 玻璃面板：半透明 + 背透 + 边框微光；字仍压在深底上，对比不掉 */
 html[data-base="coldlight"] .card,
 html[data-base="coldlight"] .ui-card {
-  background: color-mix(in srgb, var(--panel) 78%, transparent);
-  backdrop-filter: blur(12px) saturate(1.25);
-  -webkit-backdrop-filter: blur(12px) saturate(1.25);
-  border-color: color-mix(in srgb, var(--acc) 28%, var(--line));
+  background: color-mix(in srgb, var(--panel) 76%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border-color: color-mix(in srgb, var(--acc) 36%, var(--line));
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--acc) 12%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--acc) 7%, transparent),
-    0 12px 30px rgba(0, 0, 0, calc(var(--depth) * .34)),
-    0 0 24px color-mix(in srgb, var(--acc) 9%, transparent);
+    inset 0 1px 0 color-mix(in srgb, var(--acc) 16%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--acc) 10%, transparent),
+    0 14px 32px rgba(0, 0, 0, calc(var(--depth) * .38)),
+    0 0 28px color-mix(in srgb, var(--acc) 14%, transparent);
+}
+html[data-base="coldlight"] .page-head h1 {
+  text-shadow: 0 0 26px color-mix(in srgb, var(--acc) 32%, transparent);
 }
 html[data-base="coldlight"] .card::after {
   content: ""; position: absolute; inset: -1px; pointer-events: none;

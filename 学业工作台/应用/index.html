@@ -19,12 +19,12 @@
 <link rel="stylesheet" href="styles/module-toolbox.css?v=845fefdb">
 <link rel="stylesheet" href="styles/module-board.css?v=79c555da">
 <link rel="stylesheet" href="styles/module-build.css?v=84555ddf">
-<link rel="stylesheet" href="styles/bases.css?v=bde13898">
-<link rel="stylesheet" href="styles/increments.css?v=f2060c96">
-<link rel="stylesheet" href="styles/depth.css?v=cd8316f2">
+<link rel="stylesheet" href="styles/bases.css?v=515967aa">
+<link rel="stylesheet" href="styles/increments.css?v=bba947b7">
+<link rel="stylesheet" href="styles/depth.css?v=31e60a56">
 <link rel="stylesheet" href="styles/settings.css?v=7fc30090">
 <link rel="stylesheet" href="styles/soviet.css?v=f72247ea">
-<script>window.APP_VERSION="3.21.18-M5D53";window.APP_DISPLAY_VERSION="v3.21.18";</script></head>
+<script>window.APP_VERSION="3.21.19-M5D54";window.APP_DISPLAY_VERSION="v3.21.19";</script></head>
 <body data-theme="light" data-wb-base="ainative">
 <script>
 /* 首帧前定主题与基底，避免先亮后暗/先冷后纸的闪跳 */
@@ -88,16 +88,13 @@
           </div>
         </div>
       </details>
-      <details class="rail-group" open>
-        <summary class="rail-group-head"><span class="rail-group-kicker">系统</span><b>练习 · 方法 · 状态</b></summary>
-        <div class="rail-group-body">
-          <button data-nav="practice" title="练习"><span class="ico">✎</span><span>练习</span><span class="count" id="railCountQuiz">—</span></button>
-          <button data-nav="methods" title="方法"><span class="ico">⋯</span><span>方法</span><span class="count" id="railCountMethods">—</span></button>
-          <button data-nav="status" title="状态"><span class="ico">◌</span><span>状态</span></button>
-          <button data-action="open-settings" title="设置"><span class="ico">⚙</span><span>设置</span></button>
-        </div>
-      </details>
     </nav>
+    <div class="rail-sys" id="railSys" role="group" aria-label="练习、方法、状态与设置">
+      <button type="button" data-nav="practice" title="练习"><span class="ico">✎</span><b>练习</b><span class="count" id="railCountQuiz" hidden></span></button>
+      <button type="button" data-nav="methods" title="方法"><span class="ico">⋯</span><b>方法</b><span class="count" id="railCountMethods" hidden></span></button>
+      <button type="button" data-nav="status" title="状态"><span class="ico">◌</span><b>状态</b></button>
+      <button type="button" data-action="open-settings" title="设置"><span class="ico">⚙</span><b>设置</b></button>
+    </div>
     <button class="rail-foot" type="button" data-nav="status" title="打开系统状态与自检" aria-label="打开系统状态与自检">
       <b>守中致通</b><br>
       本地优先 · 零外部依赖<br>
@@ -126,8 +123,8 @@
 <div class="toast" id="toast"></div>
 <div id="floatBound"></div>
 <script src="data/labs.js?v=5f693e6e"></script>
-<script src="data/figures.js?v=a329c47d"></script>
-<script src="data/resources.js?v=a66100ba"></script>
+<script src="data/figures.js?v=5bbee517"></script>
+<script src="data/resources.js?v=7ecac2b8"></script>
 <script src="data/card-brief.js?v=e2d6b806"></script>
 <script src="data/map.js?v=0e3ed671"></script>
 <script src="data/templates.js?v=a5230db1"></script>
@@ -136,36 +133,36 @@
 <script src="data/answer-bank.js?v=24965d06"></script>
 <script src="data/curriculum.js?v=73d73dbf"></script>
 <script src="data/card-book.js?v=803204ab"></script>
-<script src="src/data.js?v=8ec7bb89"></script>
+<script src="src/data.js?v=f280eb2f"></script>
 <script src="src/counts.js?v=46973a2e"></script>
 <script src="src/engineering.js?v=c4f224b4"></script>
 <script src="data/face.js?v=ae98036b"></script>
 <script src="src/lab-icons.js?v=499ed4f1"></script>
 <script src="src/registry.js?v=981d9c06"></script>
 <script src="src/router.js?v=07034e8f"></script>
-<script src="src/modules/today.js?v=1bc6dfac"></script>
+<script src="src/modules/today.js?v=fb7528a0"></script>
 <script src="src/modules/status.js?v=708e1395"></script>
 <script src="src/modules/methods.js?v=b665d0e3"></script>
-<script src="src/modules/practice.js?v=4ef08afa"></script>
+<script src="src/modules/practice.js?v=3aff58a4"></script>
 <script src="src/modules/practice-run.js?v=49111b3c"></script>
 <script src="src/modules/board.js?v=41ee0868"></script>
-<script src="src/modules/toolbox.js?v=1ba25097"></script>
-<script src="src/modules/build.js?v=bc5d0be5"></script>
-<script src="src/modules/knowledge.js?v=7bbf4227"></script>
+<script src="src/modules/toolbox.js?v=b8a06321"></script>
+<script src="src/modules/build.js?v=a7c24db4"></script>
+<script src="src/modules/knowledge.js?v=20e2923c"></script>
 <script src="src/modules/card.js?v=8be06012"></script>
 <script src="src/modules/periodic.js?v=3466f2bc"></script>
-<script src="src/modules/cursor-fx.js?v=7e05b08f"></script>
+<script src="src/modules/cursor-fx.js?v=6260da26"></script>
 <script src="src/modules/tool-bridge.js?v=ec4978b4"></script>
 <script src="src/modules.index.js?v=94b15c95"></script>
 <script src="src/subview-filter.js?v=20412c66"></script>
 <script src="src/subview.js?v=eb09b99a"></script>
-<script src="src/map.js?v=50d268e5"></script>
-<script src="src/app.js?v=4449d945"></script>
-<script src="src/actions.js?v=dd068674"></script>
+<script src="src/map.js?v=0cf2fd6f"></script>
+<script src="src/app.js?v=db458563"></script>
+<script src="src/actions.js?v=1cafa0d8"></script>
 <script src="src/chrome.js?v=d2733167"></script>
 <script src="src/reading.js?v=f67fa1fb"></script>
 <script src="src/modules/pack-render.js?v=8e405b5a"></script>
-<script src="src/modules/export-ui.js?v=fc853f44"></script>
+<script src="src/modules/export-ui.js?v=603dcfb3"></script>
 <script src="src/app-boot.js?v=790f90a8"></script>
 
 <script src="config/bases.js?v=d3e959bf"></script>

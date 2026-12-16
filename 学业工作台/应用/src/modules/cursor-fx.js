@@ -22,7 +22,12 @@
   host.setAttribute('aria-hidden', 'true');
   var canvas = document.createElement('canvas');
   host.appendChild(canvas);
+  var ring = document.createElement('div');
+  ring.className = 'cur-ring';
+  host.appendChild(ring);
   document.documentElement.appendChild(host);
+  var rootStyle = document.documentElement.style;
+  var UI_HIT = 'a,button,[data-action],[data-nav],select,input,textarea,.card.hover,.tool-card,.pin-tile,.rail-row,.kn-chapter,.kn-method,.tool-tile,.tool-open';
   var g = canvas.getContext('2d');
   var dpr = Math.min(devicePixelRatio || 1, 2);
   var W = 0, H = 0;
@@ -57,12 +62,21 @@
 
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 
+  function trackPoint(e) {
+    rootStyle.setProperty('--mx', e.clientX + 'px');
+    rootStyle.setProperty('--my', e.clientY + 'px');
+    var hit = e.target && e.target.closest && e.target.closest(UI_HIT);
+    host.classList.add('is-on');
+    host.classList.toggle('is-hit', !!hit);
+  }
   document.addEventListener('pointermove', function (e) {
     if (e.pointerType === 'touch') return;
+    trackPoint(e);
     var pts = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : null;
     (pts && pts.length ? pts : [e]).forEach(function (p) { push(p.clientX, p.clientY); });
     kick();
   }, { passive: true });
+  document.addEventListener('pointerleave', function () { host.classList.remove('is-on', 'is-hit'); });
 
   document.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'touch') return;

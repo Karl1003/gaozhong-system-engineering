@@ -153,10 +153,15 @@
   }
 
   function buildModel(opt) {
+    var wait = typeof WB.quizEnsure === 'function' ? WB.quizEnsure() : Promise.resolve(true);
+    return wait.then(function () { return buildModelNow(opt); });
+  }
+
+  function buildModelNow(opt) {
     var slim = D().cards || [];
     var subject = opt.subject;
     var scope = opt.scope;
-    var qs = (D().quiz && D().quiz.questions) || [];
+    var qs = (window.WB_QUIZ_BANK && window.WB_QUIZ_BANK.questions) || [];
 
     function fullCards(list) {
       var bids = [];

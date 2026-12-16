@@ -94,6 +94,9 @@
 - 基底口径（2026-12-16 定）：**冷光核**配方 极光 25／战术 HUD 35／工程蓝图 25／维度层叠 15，四角刻度＋网格，禁紫粉；**苏维埃波**全部直角、黑红套色（正文黑／强调红，夜银白／朱红），只允许圆角 0；**纸**日间用宣纸纤维底（body＋card 双层纹理、水墨页头），夜间保持纯黑；**牛皮纸**保留复古纹理，设置页关闭（X／Esc／关闭）保留当前预览并持久化，不再丢弃。
 - 解行相应左栏是两条线读同一套知识：**课本线**（学科→章→节）与**思想方法线**（学科芯片→方法→步骤→相关板块与卡），页头切换；章节号、编号不进入前台可见文本。
 - 巧传成范在工作台内嵌与悬浮窗内走 `tool-bridge` 令牌桥：同步 base、theme 与全套颜色／圆角／字体变量，不再保留旧「墨矩器集」暖色皮肤；独立窗口只作次要出口。
+- 侧栏底部只固定四个系统入口（练习／方法／状态／设置，`#railSys` 四图标）；导航区 `#nav` 独立滚动，不再把系统入口卷进滚动区。
+- 解行相应用 `is-nav-folded` 表示目录折叠（收成 36px 窄条只留展开柄）；不要复用卡片折叠类 `is-folded`。巧传成范打开工具时只渲染专注视图，隐藏工具列表与右栏。
+- 工程面貌总图唯一可开件是 `学业工作台\应用\全景图.html`，入口在法依程式页头「工程面貌总图 ↗」；`全景图\工程面貌总图.png` 只作本地留证。
 
 ## 对话与文件的分工（2026-12-11 立）
 
@@ -155,10 +158,10 @@ pwsh scripts\check-all.ps1    # 16 项顺序执行，末行给 FAIL 数；退出
 | 10 | `check-contrast.js` | `theme.css` 日/夜默认令牌 + `bases.css` 的 base/theme 令牌：`--tx2/--tx3` 对 `--bg`、`--panel` ≥4.5:1；`--acc` ≥3.0:1 | 20/20 |
 | 11 | `check-generated.mjs` | 六类生成物（card-brief+resources / figures+配图 / map / card-book / subview / data）跑生成器前后按哈希比对；变了即 FAIL 并已按源重写，复跑即绿 | FAIL 0 |
 | 12 | `build-config.ps1` | `workbench.js`／入口版本／`product-manifest` 三处同步；`index.html`、手机版里所有 `?v=` 按文件内容 SHA 前 8 位重写 | 三处 version 一致、无残留旧版本号 |
-| 13 | `check-modules.mjs` | `app.js` 不增长（基线 2,403 行，U-40 待拆），六项原则 6/6 | 6/6 PASS |
+| 13 | `check-modules.mjs` | `app.js` 不增长（基线 2,258 行，U-40 待拆），六项原则 6/6 | 6/6 PASS |
 | 14 | `validate-content.mjs` | `content` 各计数与 `manifest.json` 的 `counts` 逐项相等；每个板块 `contentHash` 与自身内容一致；改过卡未刷哈希用 `content/scripts/stamp-board-hash.mjs` | errors 0 |
 | 15 | `check-library-sync.mjs` | `.gitignore` 与 `.obsidian/app.json` 必须藏掉同一批目录（料／网页版／发布／本地工程总集／依赖） | 5 项两边一致 |
-| 16 | `check-budget.mjs` | `src/data.js` 同步阻塞加载：体积 ≤1,600,000 B、编译+解析 ≤90 ms；并列出 ≥200 KB 的重块 | PASS；红了先拆包，不许抬阈值 |
+| 16 | `check-budget.mjs` | `src/data.js` 同步阻塞加载：体积 ≤800,000 B、编译+解析 ≤60 ms；首屏不含题库（`DATA.quiz.questions` 必须为空，题正本在 `data/quiz-bank.js` 且题数一致）；并列出 ≥200 KB 的重块 | PASS；红了先拆包，不许抬阈值 |
 
 `check-paths` 的 FAIL 只认代码与页面；`WARN` 是文档里的绝对路径引用，允许留。新增白名单须写 `why`，白名单是账不是掩盖。
 

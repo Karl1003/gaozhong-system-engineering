@@ -258,6 +258,9 @@
         <p>做完下一件，再看练习和复习；其他入口在左侧栏。</p>
         <div class="overview-actions">
           <button class="btn" data-action="focus-next">开始下一件</button>
+          <button class="btn ghost" data-nav="practice">开一组练习</button>
+          <button class="btn ghost" data-nav="knowledge">解行相应</button>
+          <button class="btn ghost" data-action="add-task">＋ 记一条任务</button>
         </div>
       </div>
       <div class="overview-stats">
@@ -273,6 +276,10 @@
         <div class="overview-stat">
           <span>练习正确率</span><b>${p.practice.answered ? p.practice.pct + '%' : '待开始'}</b>
           <small>${p.practice.answered ? '做一组，自动回写任务' : '一组 5 题，先做再算'}</small>
+        </div>
+        <div class="overview-stat">
+          <span>到期复习</span><b>${due.length ? due.length + ' 张' : '无'}</b>
+          <small>${due.length ? '先复习再开新题' : '今天没有到期卡'}</small>
         </div>
       </div>
     </div>

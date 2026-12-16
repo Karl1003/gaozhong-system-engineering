@@ -1,7 +1,7 @@
 /* module: practice | M4 练习视图模块
  * 只读 ctx.data.practice；渲染沿用旧 viewPractice 的结构与文案。
  * 交互仍由宿主现有 data-action 委托处理，模块不绑 document 级事件。
- * 旧 viewPractice fallback 保留，等验收后再单独删。
+ * 旧 viewPractice fallback 已删除（2026-12-16），练习视图只走本模块；题库由宿主按需载入后重新挂载。
  */
 (function (WB) {
   'use strict';
@@ -222,13 +222,15 @@
   function html() {
     const st = stats();
     const s = S();
-    const body = s.tab === 'wrong' ? wrongHtml()
+    const loading = !QUIZ().length;
+    const body = loading ? '<div class="card"><h3>题库正在载入</h3><p class="footnote">题目按需读取，读完后自动出现；此时点开始也会等读完再发题。</p></div>'
+      : s.tab === 'wrong' ? wrongHtml()
       : s.tab === 'progress' ? progressHtml()
       : (s.session ? (s.session.finished ? summaryHtml() : questionHtml()) : setupHtml());
     return `<section class="page">
       <div class="page-head">
         <div><div class="kicker">练习 · 本机</div><h1>练习</h1><div class="sub">${COUNT.quiz} 道题全部在本地。客观题即时判分，主观题对照 ref-derived 参考答法自评；错题、正确率、任务完成都写回本机。</div></div>
-        <div class="actions"><span class="pill blue">${QUIZ().filter(q => q.type !== '主观').length} 客观</span><span class="pill amber">${QUIZ().filter(q => q.type === '主观').length} 主观</span><span class="pill teal">正确率 ${st.answered ? st.pct + '%' : '—'}</span><span class="pill rose">错题 ${st.wrong}</span><button class="pill" data-action="open-toolbox">学科练习入口 ↗</button></div>
+        <div class="actions"><span class="pill blue">${QUIZ().length ? QUIZ().filter(q => q.type !== '主观').length : '—'} 客观</span><span class="pill amber">${QUIZ().length ? QUIZ().filter(q => q.type === '主观').length : '—'} 主观</span><span class="pill teal">正确率 ${st.answered ? st.pct + '%' : '—'}</span><span class="pill rose">错题 ${st.wrong}</span><button class="pill" data-action="open-toolbox">学科练习入口 ↗</button></div>
       </div>
       <div class="practice-tabs">
         <button class="${s.tab === 'do' ? 'on' : ''}" data-action="practice-tab" data-tab="do">做题</button>

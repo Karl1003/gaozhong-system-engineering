@@ -25,7 +25,7 @@ const files = {
   html: join(APP, 'index.html'),
 };
 const errors = [];
-const APP_BASELINE = 2403;
+const APP_BASELINE = 2258;
 const read = p => existsSync(p) ? readFileSync(p, 'utf8') : null;
 for (const [name, path] of Object.entries(files)) {
   if (!existsSync(path)) errors.push(`missing:${path}`);

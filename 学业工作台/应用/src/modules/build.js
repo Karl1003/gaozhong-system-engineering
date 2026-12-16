@@ -205,7 +205,7 @@
   <section class="page">
     <div class="page-head">
       <div><div class="kicker">法依程式</div><h1>法依程式</h1><div class="sub">工程的整张脸：根本目的、根本矛盾、学习方法、现在与规划，以及给下一个模型的一页口径；再往下是建设表与决策表。${boardCount} 板块 / ${sectionCount} 节 / ${tableCount} 表。</div></div>
-      <div class="actions"><span class="pill violet">${boardCount} 板块</span><span class="pill blue">${sectionCount} 节</span><span class="pill amber">${tableCount} 表</span><span class="pill teal">${decisionCount} 决策表</span></div>
+      <div class="actions"><a class="btn small" href="全景图.html" target="_blank" rel="noopener">工程面貌总图 ↗</a><span class="pill violet">${boardCount} 板块</span><span class="pill blue">${sectionCount} 节</span><span class="pill amber">${tableCount} 表</span><span class="pill teal">${decisionCount} 决策表</span></div>
     </div>
     ${faceBlock(esc, build.face)}
     ${engineeringPanel(esc, build.engineering)}

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build-data.mjs — content/ → 应用/src/data 与 data/card-content 的生成器（P1-5 骨架）
+ * build-data.mjs — content/ → 应用/src/data、data/quiz-bank 与 data/card-content 的生成器（P1-5 骨架）
  *
  * 用法：
  *   node scripts/build-data.mjs                 # 生成到 <产品根>/应用
@@ -14,7 +14,7 @@
  * 退出码：0 成功；1 校验失败；2 参数/环境错误。
  *
  * 设计约束（见 OUTPUT/schema.md）：
- *   1. 只读 content/，不改 content/；生成 src/data.js 与 data/card-content。
+ *   1. 只读 content/，不改 content/；生成 src/data.js、data/quiz-bank.js 与 data/card-content。
  *   2. 幂等：同一输入重复运行，输出字节一致；未变化的文件不重写。
  *   3. 生成物只用产品根相对路径，禁止盘符与本机绝对路径。
  *   4. 对象键顺序固定：契约键在前，其余键按字典序追加。
@@ -46,7 +46,7 @@ const KEY_ORDER = {
   tools: ['schema', 'generatedFrom', 'updated', 'total', 'groups', 'tools'],
   sections: ['schema', 'generatedFrom', 'updated', 'total', 'quicklook', 'sections'],
   tables: ['schema', 'generatedFrom', 'updated', 'total', 'note', 'tables'],
-  quiz: ['schemaVersion', 'kind', 'source', 'count', 'questions', 'answerPolicy'],
+  quiz: ['schemaVersion', 'kind', 'source', 'count', 'bank', 'bySubject', 'byBoard', 'answerPolicy'],
   periodic: ['schema', 'updated', 'source', 'note', 'categories', 'elements'],
   logic: ['schemaVersion', 'generatedAt', 'source', 'counts', 'levels', 'branches', 'layers', 'subjects', 'edges'],
   logicMethods: ['schemaVersion', 'generatedAt', 'source', 'counts', 'levels', 'panels'],
@@ -56,8 +56,13 @@ const KEY_ORDER = {
 /** cards 数组项的固定键序（与旧 DATA.cards 一致） */
 const CARD_FIELDS = ['id', 'bid', 'subject', 'board', 'title', 'tools'];
 
-/** quiz.questions 数组项的固定键序（与旧 DATA.quiz.questions 一致） */
-const QUIZ_FIELDS = ['type', 'no', 'q', 'a', 'b', 'ans', 'exp', 'dim', 'lv'];
+/** 题库按题号前缀归属学科（与 src/modules/practice-run.js 的 quizSubject 同口径） */
+const QUIZ_SUBJECT_BY_CODE = { HX: '化学', SW: '生物', SX: '数学', WL: '物理', YW: '语文', YY: '英语' };
+function quizSubjectOf(q) {
+  if (!q) return '其他';
+  if (q.s) return q.s;
+  return QUIZ_SUBJECT_BY_CODE[String(q.no || '').split('-')[1] || ''] || '其他';
+}
 
 /** 台账计数（数据契约.md），仅用于 --check 报告与 --strict-counts */
 const LEDGER = {
@@ -538,12 +543,24 @@ function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsD
 
   core.cards = cards.map((c) => pick(c, CARD_FIELDS));
 
+  /* 首屏只放计数与索引；题目正本落 data/quiz-bank.js，按练习/板块/卡片/搜索按需装载 */
+  const cardBidById = new Map(cards.map((c) => [c.id, c.bid]));
+  const quizBySubject = {};
+  const quizByBoard = {};
+  for (const q of quizList) {
+    const s = quizSubjectOf(q);
+    quizBySubject[s] = (quizBySubject[s] || 0) + 1;
+    const bid = (q && (q.bid || cardBidById.get(q.src))) || '';
+    if (bid) quizByBoard[bid] = (quizByBoard[bid] || 0) + 1;
+  }
   core.quiz = {
     schemaVersion: 'quiz/v1',
     kind: 'quiz-bank',
     source: 'content/knowledge/quiz.json',
     count: quizList.length,
-    questions: quizList,
+    bank: 'data/quiz-bank.js',
+    bySubject: quizBySubject,
+    byBoard: quizByBoard,
     answerPolicy: 'ans 为旧库答案；28 道主观题为 ref-derived 参考答法，官方答案待核对（见 content/README.md）'
   };
 
@@ -881,10 +898,19 @@ function main() {
   const dataText = '/* 守中致通 · 数据核心 · 由 scripts/build-data.mjs 生成，请勿手改 */\n' +
     `/* source=content/ boards=${counts.boards} cards=${counts.cards} quiz=${counts.questions} */\n` +
     'const DATA = ' + stable(core, DATA_KEYS) + ';\n';
+  const quizBankText = '/* 守中致通 · 题库正本 · 由 scripts/build-data.mjs 生成，请勿手改 */\n' +
+    `/* source=content/knowledge/quiz.json count=${quizList.length} */\n` +
+    'window.WB_QUIZ_BANK = ' + stable({
+      schemaVersion: 'quiz/v1',
+      kind: 'quiz-bank',
+      count: quizList.length,
+      questions: quizList
+    }, ['schemaVersion', 'kind', 'count', 'questions']) + ';\n';
 
   /* 5. 生成物自检：不得含盘符或本机绝对路径 */
   const generated = [
-    ['src/data.js', dataText]
+    ['src/data.js', dataText],
+    ['data/quiz-bank.js', quizBankText]
   ];
   const byBoard = new Map();
   for (const b of boards) byBoard.set(b.id, (fullByBoard.get(b.id) || []).map((c) => toCardContent(c, b)));
@@ -912,7 +938,7 @@ function main() {
   if (opts.check) {
     console.log('检查通过（--check，未写入文件）');
     console.log(countLines.join('\n'));
-    console.log(`  生成物预估：data.js ${dataText.length} B，card-content ${byBoard.size + (unassignedDoc && Array.isArray(unassignedDoc.cards) ? 1 : 0)} 个文件`);
+    console.log(`  生成物预估：data.js ${dataText.length} B，quiz-bank.js ${quizBankText.length} B，card-content ${byBoard.size + (unassignedDoc && Array.isArray(unassignedDoc.cards) ? 1 : 0)} 个文件`);
     return 0;
   }
 

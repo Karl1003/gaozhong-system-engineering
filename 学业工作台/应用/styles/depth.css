@@ -188,6 +188,37 @@ body.wb-parallax .overview-stats { translate: calc(var(--px, 0) * -5px) calc(var
 }
 .card { position: relative; }
 
+/* 指针跟随：卡片受光面跟着光标走，环形准星贴住光标 */
+.card::before,
+.overview-stat::before,
+.pin-tile::before {
+  background: radial-gradient(460px circle at var(--mx, -999px) var(--my, -999px),
+    color-mix(in srgb, var(--acc) 16%, transparent), transparent 46%);
+  opacity: .95;
+}
+#cursorFx .cur-ring {
+  position: absolute; left: 0; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px;
+  border-radius: 50%; border: 1px solid color-mix(in srgb, var(--acc) 72%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--acc) 45%, transparent);
+  opacity: 0; transition: opacity .18s ease, width .16s ease, height .16s ease, margin .16s ease;
+  transform: translate3d(var(--mx, -99px), var(--my, -99px), 0) translateZ(0);
+  will-change: transform; pointer-events: none;
+}
+#cursorFx .cur-ring::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px;
+  margin: -2px 0 0 -2px; border-radius: 50%; background: var(--acc);
+  box-shadow: 0 0 10px var(--acc);
+}
+#cursorFx.is-on .cur-ring { opacity: .85; }
+#cursorFx.is-hit .cur-ring {
+  width: 28px; height: 28px; margin: -14px 0 0 -14px; border-color: var(--acc);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--acc) 70%, transparent),
+    inset 0 0 8px color-mix(in srgb, var(--acc) 32%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  #cursorFx .cur-ring { display: none; }
+}
+
 /* ---------- 6. 降级 ---------- */
 @media (prefers-reduced-motion: reduce) {
   .wb-plane, .overview-hero { transform: none !important; transition: none !important; }
@@ -315,16 +346,6 @@ body .rail { border-radius: var(--radius, 12px); }
 body .overview-hero { border-radius: calc(var(--radius, 12px) + 6px); }
 body .btn,
 body .pin-tile { border-radius: calc(var(--radius, 12px) * .72); }
-
-@media (min-width: 1281px) {
-  body:not(.no-right) .app.overview-mode {
-    grid-template-columns: var(--rail-w,232px) minmax(0, 1fr) 286px;
-  }
-  body:not(.no-right) .app.overview-mode .right { display: grid; }
-  body:not(.no-right).rail-compact .app.overview-mode {
-    grid-template-columns: var(--rail-w,176px) minmax(0, 1fr) 286px;
-  }
-}
 
 /* ---------- 13. 真实动效：进场 / 微交互 / 视差 ---------- */@keyframes wbBlockIn {
   from { opacity: 0; transform: translate3d(0, 26px, 0) scale(.978); }

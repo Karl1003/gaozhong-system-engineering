@@ -13,6 +13,8 @@ vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(path.join(APP, 'src', 'data.js'), 'utf8') + '\n;window.DATA = DATA;', sandbox);
 const labsFile = path.join(APP, 'data', 'labs.js');
 if (fs.existsSync(labsFile)) vm.runInContext(fs.readFileSync(labsFile, 'utf8'), sandbox);
+const quizBankFile = path.join(APP, 'data', 'quiz-bank.js');
+if (fs.existsSync(quizBankFile)) vm.runInContext(fs.readFileSync(quizBankFile, 'utf8'), sandbox);
 const ccDir = path.join(APP, 'data', 'card-content');
 for (const f of fs.readdirSync(ccDir).filter((x) => x.endsWith('.js'))) vm.runInContext(fs.readFileSync(path.join(ccDir, f), 'utf8'), sandbox);
 const taxDir = path.join(APP, 'data', 'taxonomy');
@@ -48,10 +50,16 @@ const merged = await ui.buildModel({ scope: 'merge', subject: boards[0].subject,
 const sum = twoBoards.reduce((n, id) => n + (boards.find((b) => b.id === id).count || 0), 0);
 if (merged.cards.length !== sum) fails.push(`合订取法 ${merged.cards.length} ≠ ${sum}`);
 
+let quizExported = 0;
 for (const s of subjects) {
   const q = await ui.buildModel({ subject: s, scope: 'quiz' });
+  quizExported += q.quiz.length;
   rows.push({ 学科: s, 整科卡: '', 缺正文: '', 实验: '', 例句: '练习题 ' + q.quiz.length });
 }
+const bankTotal = (sandbox.window.WB_QUIZ_BANK && sandbox.window.WB_QUIZ_BANK.questions.length) || 0;
+if (!bankTotal) fails.push('题库按需文件 data/quiz-bank.js 没载入或为空');
+if (DATA.quiz && Array.isArray(DATA.quiz.questions) && DATA.quiz.questions.length) fails.push('首屏 data.js 仍带题库');
+if (!quizExported) fails.push('练习题取法 0 题');
 
 console.table(rows);
 if (fails.length) {

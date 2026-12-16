@@ -1,6 +1,6 @@
 {
   "schema": "workbench/skill-registry/v1",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "note": "一个 skill 等于一条可执行能力：给出命令、输入、产出与验收。工作流只按 id 引用，不复制命令。",
   "skills": [
     {
@@ -234,6 +234,17 @@
         "../网页版"
       ],
       "accept": "隐私、垃圾文件、断链全 PASS",
+      "outputs": []
+    },
+    {
+      "id": "outsource.route",
+      "name": "外包优先分流",
+      "kind": "method",
+      "command": [
+        "node",
+        "scripts/outsource-route.mjs"
+      ],
+      "accept": "输出外包优先分流结论；AGENTS.md 与 waibao-dispatch 技能均含百度搭子规则",
       "outputs": []
     }
   ]

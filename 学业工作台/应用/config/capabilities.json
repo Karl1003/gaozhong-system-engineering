@@ -1,9 +1,9 @@
 {
   "schema": "workbench/capability-registry/v1",
   "generated": "2026-12-16",
-  "version": "3.21.19-M5D54",
+  "version": "3.21.21-M5D56",
   "counts": {
-    "modules": 10,
+    "modules": 15,
     "zones": 3,
     "tools": 17,
     "toolButtons": 896,
@@ -11,9 +11,9 @@
     "styles": 14,
     "skins": 4,
     "sharedApis": 8,
-    "skills": 19,
+    "skills": 20,
     "projectSkills": 10,
-    "workflows": 6
+    "workflows": 7
   },
   "content": {
     "boards": 43,
@@ -105,6 +105,46 @@
       "kind": "view",
       "styleSlot": "K1",
       "version": "1.2.0"
+    },
+    {
+      "id": "subject",
+      "title": "学科",
+      "route": "#subject",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
+    },
+    {
+      "id": "subview",
+      "title": "学科视图",
+      "route": "#subject",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
+    },
+    {
+      "id": "lab",
+      "title": "实验与背诵",
+      "route": "#lab",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
+    },
+    {
+      "id": "map",
+      "title": "图",
+      "route": "#map",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
+    },
+    {
+      "id": "missing",
+      "title": "找不到",
+      "route": "#missing",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
     }
   ],
   "zones": [
@@ -482,6 +522,12 @@
       "name": "发布卫生闸门",
       "kind": "gate",
       "accept": "隐私、垃圾文件、断链全 PASS"
+    },
+    {
+      "id": "outsource.route",
+      "name": "外包优先分流",
+      "kind": "method",
+      "accept": "输出外包优先分流结论；AGENTS.md 与 waibao-dispatch 技能均含百度搭子规则"
     }
   ],
   "projectSkills": [
@@ -513,7 +559,7 @@
     {
       "id": "waibao-dispatch",
       "name": "外包派单",
-      "description": "把一件活派给本机之外的模型或平台（GLM/Z Code、Kimi、Deepseek、Trae、Qoder、Copilot、网页版大模型等）时使用，管派单包、回稿验收、四态台账与派生标注。用户说外包、派单、交给XX做、让别的模型做、回稿验收时…"
+      "description": "把一件活派给本机之外的模型或平台（百度搭子 DuMate、GLM/Z Code、Kimi、Deepseek、Trae、Qoder、Copilot、网页版大模型等）时使用；默认能外包就外包，百度搭子可频繁派单。用户说外包、派单、交给XX做、让…"
     },
     {
       "id": "workbench-bridge",
@@ -598,6 +644,13 @@
         "build.web",
         "release.sanitize",
         "release.hygiene"
+      ]
+    },
+    {
+      "id": "outsource-first",
+      "name": "外包优先分流",
+      "steps": [
+        "outsource.route"
       ]
     }
   ]

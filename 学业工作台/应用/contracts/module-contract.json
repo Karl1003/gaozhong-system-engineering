@@ -593,6 +593,76 @@
         "7 板块/52 节/64 表/12 决策表",
         "固定总览与决策表打开可用"
       ]
+    },
+    {
+      "id": "view.subject",
+      "kind": "view",
+      "name": "学科页",
+      "role": "#subject/<code>",
+      "source": "应用/src/modules/subject.js",
+      "style": "应用/styles/app-inline.css",
+      "data": "应用/src/data.js",
+      "acceptance": [
+        "六学科页可直达",
+        "课本线与思想方法线切换可用",
+        "root 写入 data-wb-module/data-wb-slot"
+      ]
+    },
+    {
+      "id": "view.subview",
+      "kind": "view",
+      "name": "学科视图",
+      "role": "#subject/<code>/<view>",
+      "source": "应用/src/modules/subview.js",
+      "style": "应用/styles/app-inline.css",
+      "data": "应用/data/subview",
+      "acceptance": [
+        "七个学科子视图可切换",
+        "只按需载入当前子视图数据",
+        "root 写入 data-wb-module/data-wb-slot"
+      ]
+    },
+    {
+      "id": "view.lab",
+      "kind": "view",
+      "name": "实验与背诵",
+      "role": "#lab/<id>",
+      "source": "应用/src/modules/lab.js",
+      "style": "应用/styles/app-inline.css",
+      "data": "应用/data/labs.js",
+      "acceptance": [
+        "实验、模板与朗读卡可打开",
+        "旧实验路由迁入注册模块",
+        "root 写入 data-wb-module/data-wb-slot"
+      ]
+    },
+    {
+      "id": "view.map",
+      "kind": "view",
+      "name": "图",
+      "role": "#map/<code>/<ci>/<si>",
+      "source": "应用/src/modules/map.js",
+      "style": "应用/styles/app-inline.css",
+      "data": "应用/data/map.js",
+      "acceptance": [
+        "四层图可逐层打开",
+        "旧地图路由迁入注册模块",
+        "root 写入 data-wb-module/data-wb-slot"
+      ]
+    },
+    {
+      "id": "view.missing",
+      "kind": "view",
+      "name": "找不到",
+      "role": "#missing",
+      "source": "应用/src/modules/missing.js",
+      "style": "应用/styles/app-inline.css",
+      "data": "应用/src/data.js",
+      "acceptance": [
+        "未知地址渲染兜底页",
+        "可返回解行相应、练习与总览",
+        "root 写入 data-wb-module/data-wb-slot"
+      ]
     }
   ]
 }

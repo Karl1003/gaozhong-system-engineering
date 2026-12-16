@@ -25,7 +25,7 @@ const files = {
   html: join(APP, 'index.html'),
 };
 const errors = [];
-const APP_BASELINE = 2035;
+const APP_BASELINE = 1447;
 const read = p => existsSync(p) ? readFileSync(p, 'utf8') : null;
 const ownershipPath = join(APP, 'contracts', 'module-ownership.json');
 if (!existsSync(ownershipPath)) {
@@ -205,7 +205,8 @@ if (!only || only === '实用性') {
   const navIds = [...html.matchAll(/data-nav="([^"]+)"/g)].map(m => m[1]);
   /* 深链视图（board/card/periodic 等）由模块内跳转进入，也算真实入口：查 src 里的 navigate/route/hash 引用 */
   const srcText = srcFiles.filter(f => !/router\.js$/.test(f)).map(f => readFileSync(f, 'utf8')).join('\n');
-  const reach = (id) => navIds.includes(id) || html.includes('#' + id)
+  const SYSTEM_VIEWS = new Set(['subview', 'missing']);
+  const reach = (id) => SYSTEM_VIEWS.has(id) || navIds.includes(id) || html.includes('#' + id)
     || new RegExp(`navigate\\(['"]${id}['"]`).test(srcText)
     || new RegExp(`#/?${id}(/|['"\`])`).test(srcText)
     || srcText.includes(`data-nav="${id}"`);

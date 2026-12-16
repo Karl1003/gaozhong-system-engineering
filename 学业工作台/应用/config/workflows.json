@@ -1,6 +1,6 @@
 {
   "schema": "workbench/workflow-registry/v1",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "note": "工作流 = 有序 skill 链。step 只引用 skills.json 的 id，可声明 skipOn（workflow 名）与 failFast。运行记录写 学业工作台/工作台账/工作流运行.jsonl，反馈报告由同一脚本生成。",
   "workflows": [
     {
@@ -130,6 +130,17 @@
         },
         {
           "skill": "release.hygiene"
+        }
+      ]
+    },
+    {
+      "id": "outsource-first",
+      "name": "外包优先分流",
+      "description": "开工先判外包：可判定、边界清楚、只读回稿的活优先外包；百度搭子可频繁外包，其他模型能外包就外包；外包不了或涉主线产品代码由主线执行。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "outsource.route"
         }
       ]
     }

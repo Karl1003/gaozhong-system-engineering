@@ -1,0 +1,82 @@
+{
+  "schema": "module-ownership/v1",
+  "updated": "2026-12-16",
+  "rule": "每个 src/modules/*.js 只归一个包；共享文件只由主线修改；子线或子智能体只改自己包内文件，产物交收件箱 manifest，由主线统一验收合并。",
+  "shared": [
+    "src/app.js",
+    "src/modules.index.js",
+    "src/router.js",
+    "src/registry.js",
+    "src/actions.js",
+    "src/chrome.js",
+    "src/data.js",
+    "content/**",
+    "scripts/**",
+    "styles/increments.css"
+  ],
+  "packages": [
+    {
+      "id": "shell",
+      "name": "主壳与公共配置",
+      "files": [
+        "src/app.js",
+        "src/app-boot.js",
+        "src/actions.js",
+        "src/registry.js",
+        "src/router.js",
+        "src/modules.index.js"
+      ]
+    },
+    {
+      "id": "knowledge",
+      "name": "解行相应与知识页",
+      "files": [
+        "src/modules/knowledge.js",
+        "src/modules/card.js",
+        "src/modules/board.js",
+        "src/modules/periodic.js",
+        "src/modules/methods.js"
+      ]
+    },
+    {
+      "id": "practice",
+      "name": "练习、导出与题库按需",
+      "files": [
+        "src/modules/practice.js",
+        "src/modules/practice-run.js",
+        "src/modules/export-ui.js",
+        "src/modules/pack-render.js"
+      ]
+    },
+    {
+      "id": "toolbox",
+      "name": "巧传成范与桥接",
+      "files": [
+        "src/modules/toolbox.js",
+        "src/modules/tool-bridge.js"
+      ]
+    },
+    {
+      "id": "build",
+      "name": "法依程式",
+      "files": [
+        "src/modules/build.js"
+      ]
+    },
+    {
+      "id": "overview",
+      "name": "总览与状态",
+      "files": [
+        "src/modules/today.js",
+        "src/modules/status.js"
+      ]
+    },
+    {
+      "id": "fx",
+      "name": "外观与动效",
+      "files": [
+        "src/modules/cursor-fx.js"
+      ]
+    }
+  ]
+}

@@ -27,6 +27,22 @@ const files = {
 const errors = [];
 const APP_BASELINE = 2035;
 const read = p => existsSync(p) ? readFileSync(p, 'utf8') : null;
+const ownershipPath = join(APP, 'contracts', 'module-ownership.json');
+if (!existsSync(ownershipPath)) {
+  errors.push('missing contracts/module-ownership.json');
+} else {
+  const ownership = JSON.parse(readFileSync(ownershipPath, 'utf8'));
+  const owners = new Map();
+  for (const pkg of ownership.packages || []) {
+    for (const f of pkg.files || []) {
+      if (owners.has(f)) errors.push(`模块归属重复：${f}（${owners.get(f)} / ${pkg.id}）`);
+      owners.set(f, pkg.id);
+      if (!existsSync(join(APP, f))) errors.push(`模块归属文件不存在：${f}`);
+    }
+  }
+  const actual = readdirSync(join(APP, 'src', 'modules')).filter(f => f.endsWith('.js')).map(f => `src/modules/${f}`);
+  for (const f of actual) if (!owners.has(f)) errors.push(`模块文件未归属：${f}`);
+}
 for (const [name, path] of Object.entries(files)) {
   if (!existsSync(path)) errors.push(`missing:${path}`);
 }

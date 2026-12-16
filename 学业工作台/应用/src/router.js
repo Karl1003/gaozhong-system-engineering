@@ -3,7 +3,7 @@
    认不出的 hash 返回 missing，由 app.js 渲染「找不到」页，不静默跳总览。 */
 (function (WB) {
   'use strict';
-  var VIEWS = ['today', 'recite', 'methods', 'practice', 'periodic', 'knowledge', 'board', 'toolbox', 'build', 'status', 'map'];
+  var VIEWS = ['today', 'methods', 'practice', 'periodic', 'knowledge', 'board', 'toolbox', 'build', 'status', 'map'];
   var SECTIONS = ['logic', 'methods', 'views', 'labs', 'recite', 'write', 'read', 'answer', 'tax'];
 
   var ROUTES = VIEWS.map(function (id) {
@@ -28,6 +28,7 @@
   function resolve(hash) {
     var path = norm(hash);
     if (!path) return { view: 'today', kind: 'static' };
+    if (path === 'recite') return { view: 'subject', kind: 'subject-section', subject: 'YW', sec: 'recite' };
     for (var i = 0; i < ROUTES.length; i++) {
       var r = ROUTES[i];
       var m = path.match(r.re);

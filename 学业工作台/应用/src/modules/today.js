@@ -10,7 +10,7 @@
     kind: 'view',
     styleSlot: 'K1',
     data: ['tasks', 'review', 'methodOfDay', 'pins'],
-    version: '1.3.0'
+    version: '1.4.0'
   };
   const ORDER_KEY = 'wb-dash-today-order';
   const HIDE_KEY = 'wb-dash-today-hidden';
@@ -558,122 +558,26 @@
       </div>`;
   }
   function initDash(root, ctx) {
-    const dash = root.querySelector('#wbDash');
-    if (!dash) return;
-    const order = readOrder();
-    const collapsed = readHidden();
-    order.forEach(k => {
-      const el = dash.querySelector(`.dash-block[data-block="${k}"]`);
-      if (!el) return;
-      dash.appendChild(el);
-    });
-    const bar = root.querySelector('#dashBar');
-    const paintBar = () => {
-      const now = readHidden();
-      if (!bar) return;
-      bar.innerHTML = now.length
-        ? `<span class="dash-hint">已收起 ${now.length} 块</span>${now.map(k => `<button class="btn ghost small" data-dash-restore="${k}">＋ ${BLOCK_NAME[k]}</button>`).join('')}`
-        : '<span class="dash-hint">拖动块左上角手柄可换位置；点右上角 × 收成小条，面板会自动重排占满空位</span>';
-    };
-    paintBar();
-    const SKIN_KEY = 'wb-dash-skin';
-    const SKINS = ['default', 'cold', 'ledger', 'soviet'];
-    const readSkins = () => { try { return JSON.parse(localStorage.getItem(SKIN_KEY) || '{}') || {}; } catch (e) { return {}; } };
-    const skins = readSkins();
-    const applySkin = block => {
-      const s = skins[block.dataset.block] || 'default';
-      if (s === 'default') block.removeAttribute('data-skin');
-      else block.dataset.skin = s;
-    };
-    const setCollapsed = (block, on) => {
-      const k = block.dataset.block;
-      const list = readHidden();
-      const next = on ? [...new Set(list.concat([k]))] : list.filter(x => x !== k);
-      saveHidden(next);
-      block.classList.toggle('is-collapsed', on);
-      const x = block.querySelector('[data-dash-hide]');
-      if (x) x.title = on ? `展开「${BLOCK_NAME[k]}」` : `收起「${BLOCK_NAME[k]}」`;
-      paintBar();
-    };
-    dash.querySelectorAll('.dash-block').forEach(block => {
-      applySkin(block);
-      if (collapsed.includes(block.dataset.block)) block.classList.add('is-collapsed');
-      const xBtn = block.querySelector('[data-dash-hide]');
-      if (xBtn) xBtn.title = block.classList.contains('is-collapsed') ? `展开「${BLOCK_NAME[block.dataset.block]}」` : `收起「${BLOCK_NAME[block.dataset.block]}」`;
-      const skinBtn = block.querySelector('[data-dash-skin]');
-      if (skinBtn) {
-        skinBtn.title = '换这一块的风格：默认 / 冷光 / 台账 / 苏式';
-        skinBtn.addEventListener('click', e => {
-          e.stopPropagation();
-          const cur = skins[block.dataset.block] || 'default';
-          const next = SKINS[(SKINS.indexOf(cur) + 1) % SKINS.length];
-          skins[block.dataset.block] = next;
-          try { localStorage.setItem(SKIN_KEY, JSON.stringify(skins)); } catch (err) {}
-          applySkin(block);
-        });
-      }
-      block.setAttribute('draggable', 'true');
-      block.addEventListener('dragstart', e => {
-        if (e.target.closest('a,input,select,textarea,audio,button')) { e.preventDefault(); return; }
-        e.dataTransfer.setData('text/plain', block.dataset.block);
-        e.dataTransfer.effectAllowed = 'move';
-        block.classList.add('is-dragging');
-        ctx.dom.drag(true);
-      });
-      block.addEventListener('dragend', () => {
-        block.classList.remove('is-dragging');
-        ctx.dom.drag(false);
-        saveOrder([...dash.querySelectorAll('.dash-block')].map(el => el.dataset.block));
-      });
-      block.addEventListener('dragover', e => {
-        e.preventDefault();
-        const dragging = dash.querySelector('.is-dragging');
-        if (!dragging || dragging === block) return;
-        const r = block.getBoundingClientRect();
-        const after = (e.clientY - r.top) > r.height / 2;
-        dash.insertBefore(dragging, after ? block.nextSibling : block);
-      });
-      const hideBtn = block.querySelector('[data-dash-hide]');
-      if (hideBtn) hideBtn.addEventListener('click', e => {
-        e.stopPropagation();
-        setCollapsed(block, !block.classList.contains('is-collapsed'));
-      });
-      block.querySelectorAll('[data-dash-expand]').forEach(btn => btn.addEventListener('click', e => {
-        e.stopPropagation();
-        setCollapsed(block, false);
-      }));
-    });
-    dash.addEventListener('dragover', e => {
-      const dragging = dash.querySelector('.is-dragging');
-      if (!dragging) return;
-      e.preventDefault();
-      const others = [...dash.querySelectorAll('.dash-block:not(.is-dragging)')];
-      if (!others.length) return;
-      let target = others[0], best = Infinity;
-      others.forEach(b => {
-        const r = b.getBoundingClientRect();
-        const d = Math.abs(e.clientY - (r.top + r.height / 2)) * 2 + Math.abs(e.clientX - (r.left + r.width / 2));
-        if (d < best) { best = d; target = b; }
-      });
-      const r = target.getBoundingClientRect();
-      const after = (e.clientY - r.top) > r.height / 2;
-      dash.insertBefore(dragging, after ? target.nextSibling : target);
-    });
-    if (bar) bar.addEventListener('click', e => {
-      const b = e.target.closest('[data-dash-restore]');
-      if (!b) return;
-      const k = b.dataset.dashRestore;
-      saveHidden(readHidden().filter(x => x !== k));
-      mount(root, ctx);
+    WB.dashLayout.init(root, {
+      dashSelector: '#wbDash', barSelector: '#dashBar', names: BLOCK_NAME, defaultOrder: DEFAULT_ORDER,
+      readOrder, saveOrder, readHidden, saveHidden,
+      onReset: () => mount(root, ctx)
     });
   }
   function render(ctx){
     const p = ctx.data.progress(), m = ctx.data.methodOfDay;
     const next = ctx.data.tasks.find(t => !t.done);
     const due = ctx.data.reviewDue();
-    const head = k => `<div class="dash-grip" draggable="true" title="拖动排序">⠿</div>
-        <button class="dash-x" data-dash-hide title="收起">×</button>
-        <div class="dash-mini"><b>${BLOCK_NAME[k]}</b><button class="btn ghost small" data-dash-expand>展开</button></div>`;
+    const head = k => `<div class="dash-head">
+        <button type="button" class="dash-grip" data-dash-grip title="按住拖动排序" aria-label="拖动排序：${BLOCK_NAME[k]}">⠿</button>
+        <span class="dash-name">${BLOCK_NAME[k]}</span>
+        <div class="dash-tools">
+          <button type="button" class="dash-btn dash-size" data-dash-size title="面板大小：自适应 → 窄 → 半宽 → 整行">自适应</button>
+          <button type="button" class="dash-btn dash-skin" data-dash-skin title="面板版式：默认 → 冷光 → 台账 → 苏式">默认</button>
+          <button type="button" class="dash-btn dash-x" data-dash-hide title="收起成小条">收起</button>
+        </div>
+      </div>
+      <div class="dash-mini"><button type="button" class="dash-grip" data-dash-grip title="按住拖动排序">⠿</button><b>${BLOCK_NAME[k]}</b><button type="button" class="btn ghost small" data-dash-expand>展开</button></div>`;
     return `
   <section class="page overview">
     <div class="overview-hero">
@@ -695,7 +599,7 @@
         <p>排好今天的课表，把卡点记进速记；做完下一件，再看练习和复习。</p>
         <div class="overview-actions">
           <button class="btn" data-action="focus-next">开始下一件</button>
-          <button class="btn ghost" data-nav="recite">背诵必背</button>
+          <button class="btn ghost" data-action="open-recite">背诵必背</button>
           <button class="btn ghost" data-nav="knowledge">解行相应</button>
           <button class="btn ghost" data-nav="practice">开一组练习</button>
           <button class="btn ghost" data-action="add-task">＋ 记一条任务</button>

@@ -35,8 +35,20 @@ function handleAction(el){
   }
   if (action === 'open-recite') {
     const title = decodeURIComponent(el.dataset.title || '');
+    let code = 'YW';
+    if (title && typeof tplsOf === 'function') {
+      const hit = ['YW', 'YY'].find(c => tplsOf(c).some(t => t.title === title));
+      if (hit) code = hit;
+    }
+    state.subjectPage = code;
+    state.subject = SUBJECT_CODE[code];
+    state.secFocus = 'recite';
+    state.view = 'subject';
     window.__reciteFocusTitle = title;
-    navigate('recite');
+    window.__bibeiFilter = 'all';
+    try { if (location.hash !== '#/subject/' + code + '/recite') history.pushState(null, '', '#/subject/' + code + '/recite'); } catch (error) {}
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
   if (action === 'kn-practice-board') {
@@ -370,7 +382,7 @@ function handleAction(el){
     return;
   }
   if (action === 'gloss') {
-    const card = el.closest('.bibei-card, .tpl-card, .recite-item');
+    const card = el.closest('.bibei-card, .tpl-card');
     if (!card) return;
     const det = card.querySelector('details.bibei-notes');
     if (det) det.open = true;
@@ -406,10 +418,9 @@ function handleAction(el){
     toast('已停');
     return;
   }
-  if (action === 'bibei-list-due') {
-    const code = state.subjectPage || 'YW';
-    const list = (typeof tplsOf === 'function' ? tplsOf(code) : []).filter(t => (t.kind || '') === '背诵' && reciteDue(t));
-    toast(list.length ? `今天该背 ${list.length} 篇：${list.slice(0, 4).map(t => t.title).join('、')}${list.length > 4 ? ' 等' : ''}` : '今天没有到期的篇目，明天再来');
+  if (action === 'bibei-filter') {
+    window.__bibeiFilter = ['all', 'due', 'done'].includes(el.dataset.filter) ? el.dataset.filter : 'all';
+    render();
     return;
   }
   if (action === 'export-board' || action === 'export-card') {

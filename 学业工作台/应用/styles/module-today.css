@@ -283,34 +283,40 @@
 .rec-dots i{width:16px;height:3px;border-radius:2px;background:var(--line2)}
 .rec-dots i.on{background:var(--teal)}
 
-.dash-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;min-height:26px}
-.dash-hint{font-family:var(--mono,monospace);font-size:11px;color:var(--tx3)}
-.dash{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:15px;align-items:stretch}
-.dash-block{position:relative;min-width:0;min-height:0;grid-column:span 2;transition:opacity .18s ease}
-.dash-block[data-block="notes"]{grid-column:1/-1}
-.dash-block[data-block="tasks"]{grid-column:span 4}
-.dash-block[data-block="dock"]{grid-column:span 2}
-.dash.no-review .dash-block[data-block="method"]{grid-column:span 6}
-.dash-block.is-dragging{opacity:.5;outline:1px dashed var(--teal-line);outline-offset:4px}
-.dash-block>.card{height:100%;display:flex;flex-direction:column}
-.dash-grip{position:absolute;top:6px;left:8px;z-index:3;width:18px;height:18px;line-height:16px;text-align:center;
-  border-radius:6px;color:var(--tx3);background:transparent;border:1px dashed transparent;cursor:grab;font-size:12px;
-  opacity:0;transition:opacity .15s ease}
-.dash-block:hover .dash-grip{opacity:1;border-color:var(--line2)}
-.dash-x{position:absolute;top:6px;right:8px;z-index:3;width:20px;height:20px;line-height:18px;text-align:center;
-  border-radius:6px;color:var(--tx3);background:transparent;border:1px dashed transparent;cursor:pointer;font-size:13px;
-  opacity:0;transition:opacity .15s ease}
-.dash-block:hover .dash-x{opacity:.9;border-color:var(--line2)}
-.dash-x:hover{color:var(--clay)}
-@media(max-width:1280px){
-  .dash{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .dash-block[data-block="tasks"]{grid-column:span 4}
-  .dash-block[data-block="dock"]{grid-column:span 2}
-  .dash.no-review .dash-block[data-block="method"]{grid-column:span 4}
+.dash-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;min-height:28px}
+.dash-hint{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--mono,monospace);font-size:11px;color:var(--tx3)}
+.dash{display:flex;flex-wrap:wrap;align-items:stretch;gap:15px}
+.dash-block{position:relative;min-width:0;min-height:0;flex:1 1 280px;display:flex;flex-direction:column;gap:6px}
+.dash-block[data-block="notes"]{flex:1 1 100%}
+.dash-block[data-block="plan"],.dash-block[data-block="rec"],.dash-block[data-block="tasks"]{flex:1 1 calc(33.333% - 10px)}
+.dash-block[data-block="dock"],.dash-block[data-block="method"]{flex:1 1 calc(50% - 8px)}
+.dash-block[data-size="third"]{flex:0 1 calc(25% - 11.25px)}
+.dash-block[data-size="half"]{flex:0 1 calc(50% - 7.5px)}
+.dash-block[data-size="full"]{flex:1 1 100%}
+.dash-block.is-collapsed{flex:0 1 220px;align-self:flex-start}
+.dash-block.is-dragging{opacity:.55;outline:1px dashed var(--teal-line);outline-offset:4px;user-select:none}
+.dash-block > .card,.dash-block > .rec-card{height:100%;display:flex;flex-direction:column}
+.dash-block > .rec-card{margin:0}
+.dash-head{display:flex;align-items:center;gap:6px;min-height:26px;padding:0 2px}
+.dash-name{font-family:var(--mono,monospace);font-size:10.5px;letter-spacing:.06em;color:var(--tx3);white-space:nowrap}
+.dash-tools{margin-left:auto;display:flex;align-items:center;gap:4px}
+.dash-btn,.dash-grip{font-family:var(--body,inherit);font-size:11px;color:var(--tx2);background:var(--panel2);border:1px solid var(--line);border-radius:6px;cursor:pointer;padding:3px 7px;line-height:1.35;opacity:.86}
+.dash-grip{flex:none;cursor:grab;padding:3px 6px;letter-spacing:1px}
+.dash-btn:hover,.dash-grip:hover{opacity:1;color:var(--tx);border-color:var(--line2)}
+.dash-block.is-dragging .dash-grip{cursor:grabbing}
+.dash-mini{display:none;align-items:center;justify-content:space-between;gap:7px;padding:6px 8px;border:1px dashed var(--line2);border-radius:10px;background:var(--panel2);min-height:38px}
+.dash-mini b{font-size:12.5px;font-weight:600;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.dash-block.is-collapsed > .dash-head,.dash-block.is-collapsed > .card,.dash-block.is-collapsed > .rec-card{display:none}
+.dash-block.is-collapsed > .dash-mini{display:flex}
+@media(max-width:1100px){
+  .dash-block:not([data-size])[data-block="plan"],.dash-block:not([data-size])[data-block="rec"],.dash-block:not([data-size])[data-block="tasks"],.dash-block:not([data-size])[data-block="dock"],.dash-block:not([data-size])[data-block="method"]{flex:1 1 300px}
   .rec-body{grid-template-columns:1fr}
   .rec-side{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px}
 }
-@media(max-width:760px){.dash{grid-template-columns:1fr}.dash-block,.dash-block[data-block="tasks"],.dash-block[data-block="dock"]{grid-column:auto}}
+@media(max-width:760px){
+  .dash-block,.dash-block[data-block],.dash-block[data-size],.dash-block.is-collapsed{flex:1 1 100% !important;width:100%}
+  .dash-head{flex-wrap:wrap}
+}
 
 /* 学习速记：总览页即时输入，不打断当前学习 */
 .qn-card .section-title{align-items:flex-start}
@@ -347,29 +353,7 @@
 }
 
 
-/* ---------- 27. 2026-12-16 总览自适应弹性布局 + 收起成条 + 今日课表 + 速记附件 ---------- */
-.dash { display: flex; flex-wrap: wrap; align-items: stretch; gap: 15px; }
-.dash-block { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; grid-column: auto !important; }
-.dash-block[data-block="notes"] { flex: 1 1 100%; }
-.dash-block[data-block="plan"] { flex: 1 1 300px; }
-.dash-block[data-block="rec"] { flex: 1 1 340px; }
-.dash-block[data-block="tasks"] { flex: 1 1 340px; }
-.dash-block[data-block="dock"] { flex: 1 1 260px; }
-.dash-block[data-block="method"] { flex: 1 1 260px; }
-.dash-block > .card { height: auto; flex: 1 1 auto; }
-.dash-block[data-block="rec"] > .rec-card { margin: 0; flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
-.dash-block.is-collapsed { flex: 0 1 220px; align-self: flex-start; }
-.dash-block.is-collapsed > .card,
-.dash-block.is-collapsed > .rec-card { display: none; }
-.dash-block.is-collapsed > .dash-mini { display: flex; }
-.dash-mini { display: none; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px 10px 14px; border: 1px dashed var(--line2); border-radius: 11px; background: var(--panel2); min-height: 44px; }
-.dash-mini b { font-size: 12.5px; color: var(--tx2); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dash-block.is-collapsed .dash-grip { opacity: .8; }
-.dash-block.is-collapsed .dash-x { opacity: .9; border-color: var(--line2); }
-.dash-grip { top: 7px; left: 9px; }
-.dash-x { top: 7px; right: 9px; }
-.dash-block > .card,
-.dash-block > .rec-card { margin-top: 0; }
+/* ---------- 27. 2026-12-16 总览尺寸/版式显性控件、面板内容底纹 ---------- */
 .dash-block[data-block="notes"] > .card { min-width: 0; }
 .qn-attach-btn { cursor: pointer; display: inline-flex; align-items: center; }
 .qn-pending { display: flex; flex-wrap: wrap; gap: 6px; min-height: 0; }
@@ -407,20 +391,13 @@
 .plan-form input[type="time"], .plan-form input[type="text"], .plan-form select { font-family: var(--body, inherit); font-size: 12px; padding: 5px 7px; border: 1px solid var(--line2); border-radius: 7px; background: var(--panel2); color: var(--tx); min-width: 0; }
 .plan-form input[type="text"] { flex: 1 1 140px; }
 .plan-form .plan-dash { font-size: 11px; color: var(--tx3); }
-@media (max-width: 1100px) {
-  .dash-block[data-block="plan"], .dash-block[data-block="rec"], .dash-block[data-block="tasks"], .dash-block[data-block="dock"], .dash-block[data-block="method"] { flex: 1 1 300px; }
-}
 @media (max-width: 760px) {
-  .dash { flex-direction: column; }
-  .dash-block, .dash-block[data-block="notes"], .dash-block.is-collapsed { flex: 1 1 auto; width: 100%; }
   .plan-form input[type="text"] { flex-basis: 100%; }
 }
 
 .dash-block[data-block="rec"] .rec-body { grid-template-columns: 1fr; gap: 10px; }
 .dash-block[data-block="rec"] .rec-side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 10px; }
 .dash-block[data-block="rec"] .rec-chap { font-size: 20px; }
-
-.dash-block.is-collapsed > .dash-x { display: none; }
-.dash-block.is-collapsed > .dash-mini { padding-right: 12px; }
+.dash-block[data-block="rec"] > .rec-card { justify-content: center; }
 
 .plan-head-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }

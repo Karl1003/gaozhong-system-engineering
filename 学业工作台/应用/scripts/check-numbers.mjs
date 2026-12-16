@@ -81,7 +81,7 @@ for (const dir of SCAN_DIRS) {
   }
 }
 
-const railIds = ['railCountSubjects', 'railCountTools', 'railCountPanels', 'railCountRecite'];
+const railIds = ['railCountSubjects', 'railCountTools', 'railCountPanels'];
 const indexHtml = fs.readFileSync(path.join(APP, 'index.html'), 'utf8');
 for (const id of railIds) {
   const hit = new RegExp(`id="${id}"[^>]*>([^<]*)<`).exec(indexHtml);

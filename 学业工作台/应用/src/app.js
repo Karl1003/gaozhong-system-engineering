@@ -938,8 +938,7 @@ function render(){
   const railCounts = {
     railCountSubjects: `${SUBJECT_ORDER.length} 科`,
     railCountTools: `${COUNT.tools} 工具`,
-    railCountPanels: `${COUNT.buildPanes} 面板`,
-    railCountRecite: `${((window.WB_TEMPLATES || {}).list || []).filter(t => t.kind === '背诵').length} 篇`
+    railCountPanels: `${COUNT.buildPanes} 面板`
   };
   Object.keys(railCounts).forEach(id => {
     const el = document.getElementById(id);

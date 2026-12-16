@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-16",
-  "version": "3.21.25-M5D60",
+  "version": "3.21.26-M5D61",
   "gates": [
     {
       "id": "contract",
@@ -277,9 +277,20 @@ window.WB_ENGINEERING =
       "title": "百度搭子《学习闭环改造指令 v1》待评估取舍（2026-12-16 M5D60 记账）",
       "tag": "开",
       "checkedAt": "2026-12-16（已读原文并入 U-76，本轮未实施）"
+    },
+    {
+      "id": "U-77",
+      "title": "sleep 线上部署与线上验收未完成（2026-12-16 M5D61 记账）",
+      "tag": "开",
+      "checkedAt": "2026-12-16（本地网页版 389 文件、隐私残留 0、卫生门禁通过；线上未探测）"
     }
   ],
   "decisions": [
+    {
+      "date": "2026-12-16",
+      "title": "M5D61：必背归解行相应、总览面板控件显性化、对象连接成表",
+      "decision": "三位一体口径：背诵/必背是解行相应的料，不设独立 #recite 视图与 recite.js；语文学科页「必背」分栏（#subject/YW/recite）承接原文/注释/译文/句式/筛选/间隔打卡，旧 #recite 重定向到该路由；若当工具用必须在巧传成范登记。总览六块每块顶栏显性给拖动柄、尺寸（自适应→窄约1/4→半宽→整行）、版式（默认→冷光→台账→苏式）、收起/展开，并给重置布局；新增共享 src/dash-layout.js，指针拖动+FLIP 即时重排，状态键 wb-dash-today-size-v1 登记为 prefs（共30键）。每个卡/板块/料的对象连接、入口与出链入链维护在 应用/docs/对象连接总表.md，并经 AGENTS 接手先读挂接。"
+    },
     {
       "date": "2026-12-16",
       "title": "日常自学可用性整改：总览弹性面板、今日课表、速记收文件、背诵入口、解行相应章号与学习动作（M5D60）",
@@ -289,11 +300,6 @@ window.WB_ENGINEERING =
       "date": "2026-12-16",
       "title": "学习速记与学习补录闭环（M5D59）",
       "decision": "总览页新增「学习速记」模块（wb-quick-notes-v1）并置顶首屏：支持学科/类型、Ctrl+Enter 保存、已处理/撤回、删除、复制待补录 Markdown 给 AI、导出 JSON；聊天里的学习信息统一走 study-backfill 技能经 append-note.mjs 落 工作台账/学习记录/记录.jsonl（学习记录.md 自动生成），不改应用与内容源；需要并进题库/卡片/任务另走主线。"
-    },
-    {
-      "date": "2026-12-16",
-      "title": "状态源升版与工程推进生成物接回构建（M5D58）",
-      "decision": "localStorage 状态键登记于 config/state-keys.json（schemaVersion=1）；旧状态用 scripts/migrate-state.mjs 迁移到 workbench-state/v1 规范 JSON，导出/导入以 scripts/check-state.mjs 校验字节一致并接入 check-all；src/engineering.js 入 build-dag 与 check-generated，generatedAt 取 product.updated。"
     }
   ]
 };

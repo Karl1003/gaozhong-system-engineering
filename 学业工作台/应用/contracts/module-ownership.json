@@ -11,6 +11,7 @@
     "src/registry.js",
     "src/actions.js",
     "src/chrome.js",
+    "src/dash-layout.js",
     "src/data.js",
     "content/**",
     "scripts/**",
@@ -35,7 +36,6 @@
       "name": "解行相应与知识页",
       "files": [
         "src/modules/knowledge.js",
-        "src/modules/recite.js",
         "src/modules/card.js",
         "src/modules/board.js",
         "src/modules/periodic.js",

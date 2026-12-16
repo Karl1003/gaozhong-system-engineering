@@ -113,7 +113,7 @@ function tplFullHtml(t){
   const notes = t.notes || [];
   const key = t.id;
   const grams = t.gram || [];
-  return `<details class="bibei-card">
+  return `<details class="bibei-card" data-bibei-title="${encodeURIComponent(t.title || '')}">
     <summary>
       <b>${esc(t.title)}</b>
       <span class="bc-hook">${esc(t.hook || '')}</span>
@@ -146,7 +146,7 @@ function tplStubHtml(t){
   </div>`;
 }
 function tplStubCard(t){
-  return `<details class="bibei-card">
+  return `<details class="bibei-card" data-bibei-title="${encodeURIComponent(t.title || '')}">
     <summary>
       <b>${esc(t.title)}</b>
       <span class="bc-hook">${esc(t.hook || '')}</span>
@@ -197,11 +197,34 @@ function tplsHtml(code, kind){
   const list = tplsOf(code).filter(t => !kind || t.kind === kind);
   if (!list.length) return '';
   if (kind === '背诵') {
+    const filters = ['all', 'due', 'done'];
+    const active = filters.includes(window.__bibeiFilter) ? window.__bibeiFilter : 'all';
     const due = list.filter(reciteDue);
-    const done = list.filter(t => reciteOf(t)).length;
-    const bar = `<div class="bibei-bar"><span class="pill ${due.length ? 'rose' : 'teal'}">今天该背 ${due.length} 篇</span><span class="pill blue">已背 ${done}/${list.length}</span><span class="footnote">按 1 / 2 / 4 / 7 / 15 天推下一次；状态存在本机，清缓存会丢。</span><button class="btn ghost small" data-action="bibei-list-due">只看今天该背</button></div>`;
-    const ordered = due.concat(list.filter(t => !reciteDue(t)));
-    return grammarHtml() + bar + voiceBarHtml() + `<div class="bibei-list">${ordered.map(t => t.text ? tplFullHtml(t) : tplStubCard(t)).join('')}</div>`;
+    const done = list.filter(t => reciteOf(t));
+    const total = list.length;
+    const pct = total ? Math.round(done.length / total * 100) : 0;
+    const shown = active === 'due' ? due : active === 'done' ? done : list;
+    const ordered = shown.slice().sort((a, b) => (reciteDue(a) ? 0 : 1) - (reciteDue(b) ? 0 : 1));
+    const voice = typeof voiceBarHtml === 'function' ? voiceBarHtml() : '';
+    const guide = `<div class="card recite-guide">
+      <div class="recite-guide-steps">
+        <div><b>① 先读顺</b><span>展开原文，点带下划线的词看注释，点「朗读」听一遍。</span></div>
+        <div><b>② 合上复述</b><span>看一句译文或抓手，自己背出原文，卡住的地方再点开。</span></div>
+        <div><b>③ 点我已背</b><span>能独立背下来后点「已背」，到期的篇目会自动排到最前。</span></div>
+      </div>
+      <div class="recite-progress"><span style="width:${pct}%"></span></div>
+      <div class="recite-guide-foot"><span>已背 ${done.length} / ${total} 篇</span><span>${due.length ? '先从「今天该背」开始' : '今天全部背过，明天再来'}</span></div>
+    </div>`;
+    const toolbar = `<div class="recite-toolbar">
+      <div class="chip-row">
+        <button class="chip ${active === 'all' ? 'on' : ''}" data-action="bibei-filter" data-filter="all">全部 ${total}</button>
+        <button class="chip ${active === 'due' ? 'on' : ''}" data-action="bibei-filter" data-filter="due">今天该背 ${due.length}</button>
+        <button class="chip ${active === 'done' ? 'on' : ''}" data-action="bibei-filter" data-filter="done">已背 ${done.length}</button>
+      </div>
+      <span class="footnote">按 1 / 2 / 4 / 7 / 15 天推下一次；状态存在本机，这一栏属于解行相应 · 语文必背。</span>
+    </div>`;
+    return `<div class="bibei-section">${guide}${voice ? `<div class="card recite-voice">${voice}</div>` : ''}${grammarHtml()}${toolbar}
+      <div class="recite-list bibei-list">${ordered.length ? ordered.map(t => t.text ? tplFullHtml(t) : tplStubCard(t)).join('') : '<div class="card recite-empty"><b>这个筛选下没有篇目</b><span>切到「全部」看所有必背篇目。</span></div>'}</div></div>`;
   }
   return `<div class="grid g2">${list.map(tplStubHtml).join('')}</div>`;
 }
@@ -305,10 +328,22 @@ function viewSubject(){
 (function (WB) {
   'use strict';
   const manifest = { id: 'subject', title: '学科', route: '#subject', kind: 'view', styleSlot: 'K1', version: '1.0.0' };
+  function focusBibei(root){
+    const title = window.__reciteFocusTitle || '';
+    if (!title) return;
+    window.__reciteFocusTitle = '';
+    const item = root.querySelector(`details.bibei-card[data-bibei-title="${encodeURIComponent(title)}"]`);
+    if (!item) return;
+    item.open = true;
+    const notes = item.querySelector('details.bibei-notes');
+    if (notes) notes.open = true;
+    if (typeof item.scrollIntoView === 'function') item.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
   function mount(root) {
     root.dataset.wbModule = manifest.id;
     root.dataset.wbSlot = manifest.styleSlot;
     root.innerHTML = viewSubject();
+    focusBibei(root);
   }
   function unmount(root) {
     if (!root) return;

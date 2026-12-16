@@ -437,8 +437,8 @@
     return `
   <section class="page">
     <div class="page-head">
-      <div><div class="kicker">知识库</div><h1>解行相应</h1><div class="sub">选学科 → 点章 → 点节，右侧直接看结构、这一节怎么学、能用的方法和配套练习；必背篇目从左侧「背诵 · 必背」或下方按钮直达。</div></div>
-      <div class="actions"><button class="btn small" data-nav="recite">背诵 · 必背</button><span class="pill blue">${subjectCount} 学科</span><span class="pill teal">${boardCount} 板块</span><span class="pill amber">${visibleCards.toLocaleString('zh-CN')} 可见卡</span><span class="pill violet">${quizCount} 题</span></div>
+      <div><div class="kicker">知识库</div><h1>解行相应</h1><div class="sub">选学科 → 点章 → 点节，右侧直接看结构、这一节怎么学、能用的方法和配套练习；语文必背篇目在语文页「必背」分栏，或点右侧「语文 · 必背篇目」直达。</div></div>
+      <div class="actions"><button class="btn small" data-action="open-recite">语文 · 必背篇目</button><span class="pill blue">${subjectCount} 学科</span><span class="pill teal">${boardCount} 板块</span><span class="pill amber">${visibleCards.toLocaleString('zh-CN')} 可见卡</span><span class="pill violet">${quizCount} 题</span></div>
     </div>
     ${knPane(ctx, d)}
     <div class="logic-merge">

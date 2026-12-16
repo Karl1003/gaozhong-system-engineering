@@ -213,9 +213,18 @@
       "layer": "prefs",
       "owner": "X-SHELL",
       "format": "json",
-      "content": "今日页模块皮肤",
+      "content": "今日页模块版式/皮肤",
       "clearable": true,
       "note": "空态跟随全局基底"
+    },
+    {
+      "key": "wb-dash-today-size-v1",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "今日页模块尺寸（自适应/窄/半宽/整行）",
+      "clearable": true,
+      "note": "空态为自适应"
     },
     {
       "key": "wb-cursor-fx",

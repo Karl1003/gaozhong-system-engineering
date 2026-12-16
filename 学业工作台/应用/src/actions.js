@@ -130,6 +130,71 @@ function handleAction(el){
     return;
   }
   if (action === 'add-task') { openTaskEditor(); return; }
+  if (action === 'qn-save') {
+    const box = document.getElementById('qnText');
+    const text = (box?.value || '').trim();
+    if (!text) { toast('先写一句学习速记'); if (box) box.focus(); return; }
+    const subject = document.getElementById('qnSubject')?.value || 'ALL';
+    const kind = document.getElementById('qnKind')?.value || 'point';
+    const note = window.WB?.quickNotes ? window.WB.quickNotes.add(text, subject, kind) : null;
+    if (!note) return toast('这条没存上，请再试一次');
+    render();
+    setTimeout(() => { const nextBox = document.getElementById('qnText'); if (nextBox) nextBox.focus(); }, 0);
+    toast('已记下这条速记');
+    return;
+  }
+  if (action === 'qn-toggle') {
+    if (window.WB?.quickNotes?.toggle(el.dataset.id || '')) render();
+    return;
+  }
+  if (action === 'qn-del') {
+    const id = el.dataset.id || '';
+    const notes = window.WB?.quickNotes ? window.WB.quickNotes.list() : [];
+    if (!notes.some(n => n.id === id)) return;
+    if (!confirm('删除这条速记？')) return;
+    window.WB.quickNotes.remove(id);
+    render();
+    toast('已删除速记');
+    return;
+  }
+  if (action === 'qn-copy') {
+    const text = window.WB?.quickNotes ? window.WB.quickNotes.markdown(true) : '';
+    if (!text) return toast('没有待补录的速记');
+    const count = window.WB.quickNotes.list().filter(n => !n.done).length;
+    const ok = () => toast('已复制 ' + count + ' 条待补录速记，粘贴给 AI 即可');
+    const fallback = () => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const copied = document.execCommand('copy');
+        ta.remove();
+        return copied;
+      } catch (e) { return false; }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(() => { if (fallback()) ok(); else toast('复制失败，请改用导出 JSON'); });
+    } else if (fallback()) ok();
+    else toast('复制失败，请改用导出 JSON');
+    return;
+  }
+  if (action === 'qn-export') {
+    const notes = window.WB?.quickNotes ? window.WB.quickNotes.list() : [];
+    if (!notes.length) return toast('还没有速记可导出');
+    const payload = { schema: 'workbench-study-notes/v1', exportedAt: new Date().toISOString(), notes };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '学习速记-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast('已导出速记 JSON');
+    return;
+  }
   if (action === 'review-remember' || action === 'review-forget') { reviewCard(el.dataset.id, action === 'review-remember'); return; }
   if (action === 'manage-pins') { openShortcutManager(); return; }
   if (action === 'unpin') { setPin(el.dataset.pin, false); toast('已从总览移除'); return; }

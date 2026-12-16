@@ -252,6 +252,15 @@
       "content": "旧外观槽位配置",
       "clearable": true,
       "note": "兼容保留；当前外观以 wb-settings-v1 为准"
+    },
+    {
+      "key": "wb-quick-notes-v1",
+      "layer": "assets",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "总览页「学习速记」：用户随手记的学习卡点、错题、要点、待办与复盘",
+      "clearable": true,
+      "note": "唯一不可再生的学习记录，清空前应复制给 AI 或导出 JSON"
     }
   ]
 }

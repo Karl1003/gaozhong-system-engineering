@@ -1,5 +1,6 @@
 /* module: today | M2 总览页视图模块（一个文件一个模块）
-   2026-12-11：加「今日推进」推荐窗口（必修一进度轮播）与可拖动 / 可收起的模块面板。 */
+   2026-12-11：加「今日推进」推荐窗口（必修一进度轮播）与可拖动 / 可收起的模块面板。
+   2026-12-16：加「学习速记」即时记录块，支持复制给 AI 补录与导出。 */
 (function (WB) {
   'use strict';
 
@@ -15,10 +16,15 @@
 
   const ORDER_KEY = 'wb-dash-today-order';
   const HIDE_KEY = 'wb-dash-today-hidden';
-  const BLOCK_NAME = { tasks: '今日任务', dock: '总览快捷', method: '今日方法' };
-  const DEFAULT_ORDER = ['tasks', 'dock', 'method'];
+  const QN_KEY = 'wb-quick-notes-v1';
+  const BLOCK_NAME = { notes: '学习速记', tasks: '今日任务', dock: '总览快捷', method: '今日方法' };
+  const DEFAULT_ORDER = ['notes', 'tasks', 'dock', 'method'];
   const SUBJECT_NAME = { YW: '语文', SX: '数学', YY: '英语', WL: '物理', HX: '化学', SW: '生物', LJ: '逻辑与思维' };
-
+  const QN_SUBJECTS = [['SX', '数学'], ['YW', '语文'], ['YY', '英语'], ['WL', '物理'], ['HX', '化学'], ['SW', '生物'], ['ALL', '通用']];
+  const QN_KINDS = [['point', '要点'], ['wrong', '错题'], ['question', '疑问'], ['todo', '待办'], ['review', '复盘']];
+  const QN_SUB_NAME = Object.fromEntries(QN_SUBJECTS);
+  const QN_KIND_NAME = Object.fromEntries(QN_KINDS);
+  let qnPrefs = { subject: 'SX', kind: 'point' };
   let recIdx = 0;
   let recTimer = 0;
 
@@ -42,11 +48,23 @@
       const box = root.querySelector('#recCard');
       if (box) box.innerHTML = recHtml(ctx, recIdx);
     });
+    if (root.__qnKeyHandler) root.removeEventListener('keydown', root.__qnKeyHandler);
+    root.__qnKeyHandler = e => {
+      if (!e.target || e.target.id !== 'qnText') return;
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        const btn = root.querySelector('[data-action="qn-save"]');
+        if (btn) btn.click();
+      }
+    };
+    root.addEventListener('keydown', root.__qnKeyHandler);
   }
 
   function unmount(root) {
     clearInterval(recTimer);
     recTimer = 0;
+    if (root.__qnKeyHandler) root.removeEventListener('keydown', root.__qnKeyHandler);
+    delete root.__qnKeyHandler;
     root.innerHTML = '';
     delete root.dataset.wbModule;
     delete root.dataset.wbSlot;
@@ -111,6 +129,7 @@
     try {
       const raw = JSON.parse(localStorage.getItem(ORDER_KEY) || '[]');
       const got = raw.filter(k => DEFAULT_ORDER.includes(k));
+      if (!got.includes('notes')) got.unshift('notes');
       return got.concat(DEFAULT_ORDER.filter(k => !got.includes(k)));
     } catch (e) { return DEFAULT_ORDER.slice(); }
   }
@@ -122,6 +141,124 @@
   }
   function saveOrder(order) { try { localStorage.setItem(ORDER_KEY, JSON.stringify(order)); } catch (e) {} }
   function saveHidden(list) { try { localStorage.setItem(HIDE_KEY, JSON.stringify(list)); } catch (e) {} }
+
+  /* ---------- 学习速记：本地即时记录，可复制给 AI 或导出 JSON ---------- */
+  function noteStamp(iso) {
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    const p = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+  function readQuickNotes() {
+    try {
+      const raw = typeof localStorage !== 'undefined' ? JSON.parse(localStorage.getItem(QN_KEY) || '[]') : [];
+      if (!Array.isArray(raw)) return [];
+      return raw.filter(n => n && typeof n.text === 'string' && n.text.trim()).map((n, i) => ({
+        id: String(n.id || ('qn-import-' + i)),
+        text: String(n.text),
+        subject: QN_SUB_NAME[n.subject] ? n.subject : 'ALL',
+        kind: QN_KIND_NAME[n.kind] ? n.kind : 'point',
+        createdAt: typeof n.createdAt === 'string' ? n.createdAt : new Date().toISOString(),
+        done: !!n.done
+      }));
+    } catch (e) { return []; }
+  }
+  function saveQuickNotes(list) {
+    try {
+      if (typeof localStorage === 'undefined') return false;
+      localStorage.setItem(QN_KEY, JSON.stringify(list));
+      return true;
+    } catch (e) { return false; }
+  }
+  function setQuickPrefs(subject, kind) {
+    if (QN_SUB_NAME[subject]) qnPrefs.subject = subject;
+    if (QN_KIND_NAME[kind]) qnPrefs.kind = kind;
+  }
+  function addQuickNote(text, subject, kind) {
+    const clean = String(text || '').trim();
+    if (!clean) return null;
+    const note = {
+      id: 'qn-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+      text: clean.slice(0, 800),
+      subject: QN_SUB_NAME[subject] ? subject : 'ALL',
+      kind: QN_KIND_NAME[kind] ? kind : 'point',
+      createdAt: new Date().toISOString(),
+      done: false
+    };
+    setQuickPrefs(note.subject, note.kind);
+    saveQuickNotes([note, ...readQuickNotes()].slice(0, 300));
+    return note;
+  }
+  function toggleQuickNote(id) {
+    const list = readQuickNotes();
+    const hit = list.find(n => n.id === id);
+    if (!hit) return false;
+    hit.done = !hit.done;
+    saveQuickNotes(list);
+    return true;
+  }
+  function removeQuickNote(id) {
+    const list = readQuickNotes();
+    const next = list.filter(n => n.id !== id);
+    if (next.length === list.length) return false;
+    saveQuickNotes(next);
+    return true;
+  }
+  function quickNotesMarkdown(pendingOnly) {
+    const rows = readQuickNotes()
+      .filter(n => !pendingOnly || !n.done)
+      .slice()
+      .sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
+    if (!rows.length) return '';
+    const lines = ['# 学习速记（待补录）', ''];
+    rows.forEach(n => {
+      const sm = QN_SUB_NAME[n.subject] || '通用';
+      const km = QN_KIND_NAME[n.kind] || '要点';
+      lines.push(`- [${noteStamp(n.createdAt)}][${sm}][${km}] ${n.text}`);
+    });
+    return lines.join('\n');
+  }
+  function quickNotesHtml(ctx, head) {
+    const esc = ctx.helpers.esc;
+    const notes = readQuickNotes();
+    const pending = notes.filter(n => !n.done).length;
+    const subOpts = QN_SUBJECTS.map(([v, l]) => `<option value="${v}"${v === qnPrefs.subject ? ' selected' : ''}>${l}</option>`).join('');
+    const kindOpts = QN_KINDS.map(([v, l]) => `<option value="${v}"${v === qnPrefs.kind ? ' selected' : ''}>${l}</option>`).join('');
+    return `
+      <div class="dash-block" data-block="notes">
+        ${head('notes')}
+        <div class="card qn-card">
+          <div class="section-title">
+            <div><h2>学习速记</h2><p>学到哪记到哪：卡点、错因、要补的内容，一句就存；之后点「复制给 AI」整理补录。</p></div>
+            <div class="section-actions qn-tools">
+              <span class="qn-count">${pending} 条待补录</span>
+              <button class="btn ghost small" data-action="qn-copy">复制给 AI</button>
+              <button class="btn ghost small" data-action="qn-export">导出 JSON</button>
+            </div>
+          </div>
+          <div class="qn-form">
+            <textarea id="qnText" class="qn-input" maxlength="800" placeholder="例：数学 全称量词否定写反了，忘了改量词（Ctrl+Enter 保存）"></textarea>
+            <div class="qn-controls">
+              <label class="qn-field"><span>学科</span><select id="qnSubject" class="qn-select">${subOpts}</select></label>
+              <label class="qn-field"><span>类型</span><select id="qnKind" class="qn-select">${kindOpts}</select></label>
+              <span class="qn-hint">先记下来，不打断当前学习</span>
+              <div class="qn-actions"><button class="btn small" data-action="qn-save">记下</button></div>
+            </div>
+          </div>
+          ${notes.length ? `<div class="qn-list">${notes.slice(0, 40).map(n => {
+            const sm = QN_SUB_NAME[n.subject] || '通用';
+            const km = QN_KIND_NAME[n.kind] || '要点';
+            return `<div class="qn-note ${n.done ? 'is-done' : ''}">
+              <span class="qn-tag">${esc(sm)}</span>
+              <span class="qn-kind">${esc(km)}</span>
+              <div class="qn-body"><p>${esc(n.text)}</p><small>${esc(noteStamp(n.createdAt))}</small></div>
+              <button class="btn ghost small" data-action="qn-toggle" data-id="${esc(n.id)}">${n.done ? '撤回' : '已处理'}</button>
+              <button class="del" data-action="qn-del" data-id="${esc(n.id)}" title="删除这条">×</button>
+            </div>`;
+          }).join('')}</div>` : `<div class="qn-empty">还没有速记。哪怕只写半句，也比事后回想省力。</div>`}
+        </div>
+      </div>`;
+  }
 
   function initDash(root, ctx) {
     const dash = root.querySelector('#wbDash');
@@ -284,10 +421,10 @@
       </div>
     </div>
 
-    <section class="rec-card" id="recCard">${recHtml(ctx, 0)}</section>
-
     <div class="dash-bar" id="dashBar"></div>
     <div class="dash" id="wbDash">
+      ${quickNotesHtml(ctx, head)}
+
       <div class="dash-block" data-block="tasks">
         ${head('tasks')}
         <div class="card today-panel">
@@ -338,8 +475,19 @@
       </div>
     </div>
 
+    <section class="rec-card" id="recCard">${recHtml(ctx, 0)}</section>
+
   </section>`;
   }
+
+  WB.quickNotes = {
+    list: readQuickNotes,
+    add: addQuickNote,
+    toggle: toggleQuickNote,
+    remove: removeQuickNote,
+    markdown: quickNotesMarkdown,
+    setPrefs: setQuickPrefs
+  };
 
   WB.register(manifest, { mount: mount, unmount: unmount });
 })(window.WB = window.WB || {});

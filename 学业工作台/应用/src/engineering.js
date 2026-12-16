@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-16",
-  "version": "3.21.23-M5D58",
+  "version": "3.21.24-M5D59",
   "gates": [
     {
       "id": "contract",
@@ -15,7 +15,7 @@ window.WB_ENGINEERING =
       "id": "paths",
       "name": "盘符路径",
       "fail": 0,
-      "warn": 96,
+      "warn": 98,
       "ok": true
     }
   ],
@@ -270,6 +270,11 @@ window.WB_ENGINEERING =
   "decisions": [
     {
       "date": "2026-12-16",
+      "title": "学习速记与学习补录闭环（M5D59）",
+      "decision": "总览页新增「学习速记」模块（wb-quick-notes-v1）并置顶首屏：支持学科/类型、Ctrl+Enter 保存、已处理/撤回、删除、复制待补录 Markdown 给 AI、导出 JSON；聊天里的学习信息统一走 study-backfill 技能经 append-note.mjs 落 工作台账/学习记录/记录.jsonl（学习记录.md 自动生成），不改应用与内容源；需要并进题库/卡片/任务另走主线。"
+    },
+    {
+      "date": "2026-12-16",
       "title": "状态源升版与工程推进生成物接回构建（M5D58）",
       "decision": "localStorage 状态键登记于 config/state-keys.json（schemaVersion=1）；旧状态用 scripts/migrate-state.mjs 迁移到 workbench-state/v1 规范 JSON，导出/导入以 scripts/check-state.mjs 校验字节一致并接入 check-all；src/engineering.js 入 build-dag 与 check-generated，generatedAt 取 product.updated。"
     },
@@ -277,11 +282,6 @@ window.WB_ENGINEERING =
       "date": "2026-12-16",
       "title": "外包优先与百度搭子高频派单",
       "decision": "凡可判定、边界清楚、只读回稿的活先外包给其他模型或平台；百度搭子（DuMate）可频繁外包，不心疼额度；其他模型能外包就外包，外包不了或涉主线产品代码由主线执行。"
-    },
-    {
-      "date": "2026-12-16",
-      "title": "布局口径（M5D54）：侧栏底部四入口、解行相应折叠、工具专注、总图入口",
-      "decision": "侧栏底部固定练习/方法/状态/设置四图标（#railSys），导航区独立滚动；解行相应折叠用 is-nav-folded 收成 36px 窄条；状态卡片折叠须真正收起高度；巧传成范打开工具切专注视图并隐藏右栏；工程面貌总图移入应用/全景图.html 并由法依程式页头直达。"
     }
   ]
 };

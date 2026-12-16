@@ -262,7 +262,7 @@
 /* ============================================================
    2026-12-11 今日推进 + 可拖动模块面板
    ============================================================ */
-.rec-card{position:relative;margin:0 0 15px;padding:15px 18px 16px;border:1px solid var(--line);border-radius:14px;
+.rec-card{position:relative;margin:15px 0 0;padding:15px 18px 16px;border:1px solid var(--line);border-radius:14px;
   background:linear-gradient(150deg,var(--panel),var(--panel2));box-shadow:0 1px 0 rgba(255,255,255,.3) inset}
 .rec-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .rec-head .rec-date{margin-left:8px;font-family:var(--mono,monospace);font-size:11px;color:var(--tx3)}
@@ -287,6 +287,7 @@
 .dash-hint{font-family:var(--mono,monospace);font-size:11px;color:var(--tx3)}
 .dash{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:15px;align-items:stretch}
 .dash-block{position:relative;min-width:0;min-height:0;grid-column:span 2;transition:opacity .18s ease}
+.dash-block[data-block="notes"]{grid-column:1/-1}
 .dash-block[data-block="tasks"]{grid-column:span 4}
 .dash-block[data-block="dock"]{grid-column:span 2}
 .dash.no-review .dash-block[data-block="method"]{grid-column:span 6}
@@ -310,4 +311,38 @@
   .rec-side{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px}
 }
 @media(max-width:760px){.dash{grid-template-columns:1fr}.dash-block,.dash-block[data-block="tasks"],.dash-block[data-block="dock"]{grid-column:auto}}
+
+/* 学习速记：总览页即时输入，不打断当前学习 */
+.qn-card .section-title{align-items:flex-start}
+.qn-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.qn-count{font-family:var(--mono,monospace);font-size:11px;color:var(--tx3);white-space:nowrap}
+.qn-form{display:grid;gap:9px;margin:2px 0 4px}
+.qn-input{width:100%;min-height:64px;resize:vertical;font-family:var(--body,inherit);font-size:14px;line-height:1.6;color:var(--tx);
+  background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;box-sizing:border-box}
+.qn-input::placeholder{color:var(--tx3)}
+.qn-input:focus{outline:none;border-color:var(--teal-line)}
+.qn-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qn-field{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--tx2)}
+.qn-select{font-family:var(--body,inherit);font-size:12.5px;color:var(--tx);background:var(--panel2);
+  border:1px solid var(--line);border-radius:8px;padding:4px 7px}
+.qn-hint{font-size:11.5px;color:var(--tx3)}
+.qn-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.qn-list{display:grid;gap:7px;max-height:270px;overflow:auto;margin-top:10px;padding-right:2px}
+.qn-note{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:8px;align-items:start;
+  padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2)}
+.qn-note.is-done{opacity:.62}
+.qn-note.is-done .qn-body p{text-decoration:line-through}
+.qn-tag,.qn-kind{flex:none;font-size:11.5px;line-height:1.6;padding:1px 7px;border:1px solid var(--line2);border-radius:6px;color:var(--tx2);white-space:nowrap}
+.qn-tag{color:var(--teal);border-color:var(--teal-line)}
+.qn-body{min-width:0}
+.qn-body p{margin:0;font-size:13.5px;line-height:1.55;color:var(--tx);word-break:break-word;white-space:pre-wrap}
+.qn-body small{display:block;margin-top:3px;font-family:var(--mono,monospace);font-size:10.5px;color:var(--tx3)}
+.qn-empty{margin-top:10px;padding:12px 14px;border:1px dashed var(--line2);border-radius:9px;font-size:12.5px;color:var(--tx2)}
+@media(max-width:760px){
+  .qn-tools{justify-content:flex-start}
+  .qn-note{grid-template-columns:auto minmax(0,1fr) auto}
+  .qn-kind{display:none}
+  .qn-note .btn{grid-column:2}
+  .qn-note .del{grid-column:3;grid-row:1}
+}
 

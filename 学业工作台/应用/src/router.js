@@ -36,6 +36,10 @@
       if (!m) continue;
       var out = { view: r.view, kind: r.kind };
       for (var j = 0; j < r.args.length; j++) out[r.args[j]] = m[j + 1];
+      if (r.view === 'map') {
+        if (out.ci != null) out.ci = String(Math.max(0, Number(out.ci) - 1));
+        if (out.si != null) out.si = String(Math.max(0, Number(out.si) - 1));
+      }
       return out;
     }
     return { view: 'missing', kind: 'unknown', hash: '#' + path };
@@ -51,7 +55,7 @@
     if (view === 'subview' && p.subject && p.subview) return '#subject/' + p.subject + '/' + p.subview;
     if (view === 'subject' && p.subject) return '#subject/' + p.subject + (p.sec ? '/' + p.sec : '');
     if (view === 'figures') return '#figures' + (p.code ? '/' + p.code : '');
-    if (view === 'map') return '#map' + (p.code ? '/' + p.code + (p.ci != null ? '/' + p.ci + (p.si != null ? '/' + p.si : '') : '') : '');
+    if (view === 'map') return '#map' + (p.code ? '/' + p.code + (p.ci != null ? '/' + (Number(p.ci) + 1) + (p.si != null ? '/' + (Number(p.si) + 1) : '') : '') : '');
     return '#' + (view || 'today');
   }
 

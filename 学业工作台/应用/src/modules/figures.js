@@ -55,7 +55,8 @@ sec: sec,
 license: f.license || '',
 attribution: f.attribution || '',
 source: f.source || '',
-sourceUrl: f.source_url || ''
+sourceUrl: f.source_url || '',
+internalOnly: !!f.internalOnly
 };
 }).sort(function (a, b) {
 const sa = SUBJECT_ORDER.indexOf(a.subject);
@@ -76,9 +77,10 @@ function cardHtml(f) {
 const subj = SUBJECT_NAME[f.subject] || f.subject;
 const kind = KIND_NAME[f.kind] || f.kind;
 const sec = f.sec ? `<span class="pill blue">${esc(f.sec.title)}</span>` : '';
+const rights = f.internalOnly ? '<span class="pill amber">仅内部学习</span>' : '';
 return `<button type="button" class="fig-card" data-fig-id="${esc(f.id)}" title="点开看大图与出处">
 <span class="fig-thumb"><img src="assets/figures/${esc(f.file)}" alt="${esc(f.title)}" loading="lazy" decoding="async"></span>
-<span class="fig-meta"><span class="pill">${esc(subj)}</span><span class="pill teal">${esc(kind)}</span>${sec}</span>
+<span class="fig-meta"><span class="pill">${esc(subj)}</span><span class="pill teal">${esc(kind)}</span>${sec}${rights}</span>
 <b>${esc(f.title)}</b>
 <span class="fig-shows">${esc(f.shows || '')}</span>
 </button>`;
@@ -163,13 +165,13 @@ img.src = 'assets/figures/' + f.file;
 img.alt = f.title;
 const subj = SUBJECT_NAME[f.subject] || f.subject;
 const kind = KIND_NAME[f.kind] || f.kind;
-lb.querySelector('#figLbMeta').innerHTML = `<span class="pill">${esc(subj)}</span><span class="pill teal">${esc(kind)}</span>${f.sec ? `<span class="pill blue">${esc(f.sec.title)}</span>` : ''}`;
+lb.querySelector('#figLbMeta').innerHTML = `<span class="pill">${esc(subj)}</span><span class="pill teal">${esc(kind)}</span>${f.sec ? `<span class="pill blue">${esc(f.sec.title)}</span>` : ''}${f.internalOnly ? '<span class="pill amber">仅内部学习</span>' : ''}`;
 lb.querySelector('#figLbTitle').textContent = f.title;
 lb.querySelector('#figLbShows').textContent = f.shows || '';
-const credit = [f.attribution ? '作者/署源：' + f.attribution : '', f.license ? '许可：' + f.license : '', f.source ? '来源：' + f.source : ''].filter(Boolean).join(' · ');
+const credit = [f.attribution ? '作者/署源：' + f.attribution : '', f.license ? '许可：' + f.license : '', /BY-SA/i.test(f.license || '') ? '相同方式共享（再分发须同许可）' : '', f.source ? '来源：' + f.source : '', f.internalOnly ? '仅限内部学习使用，不对外再分发' : ''].filter(Boolean).join(' · ');
 lb.querySelector('#figLbCredit').textContent = credit;
 const actions = [];
-if (f.sec) actions.push(`<a class="btn ghost small" href="#map/${esc(f.sec.code)}/${f.sec.ci}/${f.sec.si}">这一节的图 →</a>`);
+if (f.sec) actions.push(`<a class="btn ghost small" href="#map/${esc(f.sec.code)}/${Number(f.sec.ci) + 1}/${Number(f.sec.si) + 1}">这一节的图 →</a>`);
 if (f.sourceUrl) actions.push(`<a class="btn ghost small" href="${esc(f.sourceUrl)}" target="_blank" rel="noopener">来源页 ↗</a>`);
 lb.querySelector('#figLbActions').innerHTML = actions.join('');
 lb.hidden = false;

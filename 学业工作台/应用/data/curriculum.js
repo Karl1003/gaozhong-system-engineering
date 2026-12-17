@@ -32,7 +32,7 @@ window.WB_CURRICULUM = {
       { s: 'HX', chap: '铁及其化合物、金属材料', board: '铁与金属', method: 'se.six-questions', todo: '画 Fe→Fe²⁺→Fe³⁺ 的转化图，每步写一个方程式' },
       { s: 'SW', chap: '物质的输入和输出、酶与 ATP', board: '跨膜运输', method: 'se.five-step', todo: '做一张运输方式对比表：方向、载体、耗能' },
       { s: 'YW', chap: '必修上 第四、五单元（论述类与实用类）', board: '论述文', method: 'se.seven-elements', todo: '找一篇时评，标出论点、论据、论证方法' },
-      { s: 'YY', chap: '必修一 Unit 5；必修二 Unit 1', board: '阅读·写作', method: 'logic.eight-ring', todo: '写 5 句定语从句，每句说明先行词' },
+      { s: 'YY', chap: '必修一 Unit 5（复习与拓展）', board: '阅读·写作', method: 'logic.eight-ring', todo: '写 5 句定语从句，每句说明先行词' },
       { s: 'LJ', chap: '演绎推理与归纳推理', board: '推理', method: 'logic.fallacy', todo: '找 3 个「以偏概全」的例子，说明样本问题' }
     ],
     12: [
@@ -41,7 +41,7 @@ window.WB_CURRICULUM = {
       { s: 'HX', chap: '物质结构 元素周期律', board: '周期律', method: 'se.three-knives', todo: '用周期表推 3 组半径/金属性比较，写出依据' },
       { s: 'SW', chap: '细胞的能量供应：呼吸作用与光合作用', board: '呼吸与光合', method: 'se.v-model', todo: '画光合与呼吸的物质去向图，标出 ATP 产生部位' },
       { s: 'YW', chap: '必修上 第六、七单元（劝学、师说、赤壁赋）', board: '文言文', method: 'se.seven-elements', todo: '逐句翻译一段，标出词类活用与句式' },
-      { s: 'YY', chap: '必修二 Unit 2—3', board: '阅读·语法', method: 'logic.eight-ring', todo: '一篇阅读限时 8 分钟，做完标出每道题在原文的依据' },
+      { s: 'YY', chap: '必修一 Unit 4—5 复习与期末阅读', board: '阅读·语法', method: 'logic.eight-ring', todo: '一篇阅读限时 8 分钟，做完标出每道题在原文的依据' },
       { s: 'LJ', chap: '辩证思维与创新思维初步', board: '辩证思维', method: 'think.dialectic', todo: '拿一个争议话题，写正—反—合各三行' }
     ],
     1: [
@@ -50,7 +50,7 @@ window.WB_CURRICULUM = {
       { s: 'HX', chap: '必修一综合：反应与结构', board: '综合', method: 'se.six-questions', todo: '默写 20 个必考方程式，错一个补三个' },
       { s: 'SW', chap: '细胞增殖与必修一综合', board: '细胞增殖', method: 'se.five-step', todo: '画有丝分裂各期染色体数目变化曲线' },
       { s: 'YW', chap: '必修上 第八单元与期末复习', board: '综合', method: 'se.seven-elements', todo: '两篇现代文+一篇文言文，按考试时间做' },
-      { s: 'YY', chap: '必修二 Unit 4—5 与期末', board: '综合', method: 'logic.eight-ring', todo: '写一篇 80 词应用文，套用本册两个句型' },
+      { s: 'YY', chap: '必修一 Unit 1—5 期末复习', board: '综合', method: 'logic.eight-ring', todo: '写一篇 80 词应用文，套用本册两个句型' },
       { s: 'LJ', chap: '逻辑与思维：整册串讲', board: '综合', method: 'think.system', todo: '把四律、三种推理各写一句自测题' }
     ]
   }

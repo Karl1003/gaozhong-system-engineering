@@ -46,7 +46,7 @@ const KEY_ORDER = {
   tools: ['schema', 'generatedFrom', 'updated', 'total', 'groups', 'tools'],
   sections: ['schema', 'generatedFrom', 'updated', 'total', 'quicklook', 'sections'],
   tables: ['schema', 'generatedFrom', 'updated', 'total', 'note', 'tables'],
-  quiz: ['schemaVersion', 'kind', 'source', 'count', 'bank', 'bySubject', 'byBoard', 'answerPolicy'],
+  quiz: ['schemaVersion', 'kind', 'source', 'count', 'bank', 'chunks', 'bySubject', 'byBoard', 'byType', 'answerPolicy'],
   periodic: ['schema', 'updated', 'source', 'note', 'categories', 'elements'],
   logic: ['schemaVersion', 'generatedAt', 'source', 'counts', 'levels', 'branches', 'layers', 'subjects', 'edges'],
   logicMethods: ['schemaVersion', 'generatedAt', 'source', 'counts', 'levels', 'panels'],
@@ -61,8 +61,15 @@ const QUIZ_SUBJECT_BY_CODE = { HX: '化学', SW: '生物', SX: '数学', WL: '�
 function quizSubjectOf(q) {
   if (!q) return '其他';
   if (q.s) return q.s;
-  return QUIZ_SUBJECT_BY_CODE[String(q.no || '').split('-')[1] || ''] || '其他';
+  const parts = String(q.no || '').toUpperCase().split('-');
+  for (const p of parts.slice(0, 2)) {
+    if (QUIZ_SUBJECT_BY_CODE[p]) return QUIZ_SUBJECT_BY_CODE[p];
+  }
+  return '其他';
 }
+/* 题库按学科拆片：键是学科名，值是 data/quiz-bank/ 下的文件名；顺序固定以保证幂等 */
+const QUIZ_CHUNK_FILES = { 语文: 'yw.js', 数学: 'sx.js', 英语: 'yy.js', 物理: 'wl.js', 化学: 'hx.js', 生物: 'sw.js', 其他: 'qt.js' };
+const QUIZ_CHUNK_ORDER = ['语文', '数学', '英语', '物理', '化学', '生物', '其他'];
 
 /** 台账计数（数据契约.md），仅用于 --check 报告与 --strict-counts */
 const LEDGER = {
@@ -474,6 +481,10 @@ function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsD
   if (knowledge && knowledge.counts) {
     knowledge.counts.boards = counts.boards;
     knowledge.counts.cards = counts.cards;
+    if (knowledge.counts.visibleCards != null) {
+      const hidden = Math.max(0, Number(knowledge.counts.hiddenCards) || 0);
+      knowledge.counts.visibleCards = Math.max(0, counts.cards - hidden);
+    }
     knowledge.counts.questions = counts.questions;
     if (termsDoc && Number.isFinite(termsDoc.count)) knowledge.counts.terms = termsDoc.count;
     if (modelsDoc && Number.isFinite(modelsDoc.count)) knowledge.counts.models = modelsDoc.count;
@@ -543,15 +554,27 @@ function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsD
 
   core.cards = cards.map((c) => pick(c, CARD_FIELDS));
 
-  /* 首屏只放计数与索引；题目正本落 data/quiz-bank.js，按练习/板块/卡片/搜索按需装载 */
+  /* 首屏只放计数与索引；题目正本按学科拆到 data/quiz-bank/*.js，按练习/板块/卡片/搜索按需装载 */
   const cardBidById = new Map(cards.map((c) => [c.id, c.bid]));
   const quizBySubject = {};
   const quizByBoard = {};
+  const quizByType = { objective: 0, subjective: 0 };
+  const quizGroups = new Map();
   for (const q of quizList) {
     const s = quizSubjectOf(q);
     quizBySubject[s] = (quizBySubject[s] || 0) + 1;
+    if (!quizGroups.has(s)) quizGroups.set(s, []);
+    quizGroups.get(s).push(q);
+    if (q.type === '主观') quizByType.subjective++; else quizByType.objective++;
     const bid = (q && (q.bid || cardBidById.get(q.src))) || '';
     if (bid) quizByBoard[bid] = (quizByBoard[bid] || 0) + 1;
+  }
+  const quizChunks = {};
+  for (const s of QUIZ_CHUNK_ORDER) {
+    if (!quizGroups.has(s)) continue;
+    const file = QUIZ_CHUNK_FILES[s];
+    if (!file) throw new BuildError(`题库学科 ${s} 没有分片文件名`);
+    quizChunks[s] = `data/quiz-bank/${file}`;
   }
   core.quiz = {
     schemaVersion: 'quiz/v1',
@@ -559,8 +582,10 @@ function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsD
     source: 'content/knowledge/quiz.json',
     count: quizList.length,
     bank: 'data/quiz-bank.js',
+    chunks: quizChunks,
     bySubject: quizBySubject,
     byBoard: quizByBoard,
+    byType: quizByType,
     answerPolicy: 'ans 为旧库答案；28 道主观题为 ref-derived 参考答法，官方答案待核对（见 content/README.md）'
   };
 
@@ -898,20 +923,37 @@ function main() {
   const dataText = '/* 守中致通 · 数据核心 · 由 scripts/build-data.mjs 生成，请勿手改 */\n' +
     `/* source=content/ boards=${counts.boards} cards=${counts.cards} quiz=${counts.questions} */\n` +
     'const DATA = ' + stable(core, DATA_KEYS) + ';\n';
-  const quizBankText = '/* 守中致通 · 题库正本 · 由 scripts/build-data.mjs 生成，请勿手改 */\n' +
-    `/* source=content/knowledge/quiz.json count=${quizList.length} */\n` +
+  const quizBankText = '/* 守中致通 · 题库清单 · 由 scripts/build-data.mjs 生成，请勿手改 */\n' +
+    `/* source=content/knowledge/quiz.json count=${quizList.length} chunks=${Object.keys(core.quiz.chunks).length} */\n` +
     'window.WB_QUIZ_BANK = ' + stable({
       schemaVersion: 'quiz/v1',
       kind: 'quiz-bank',
       count: quizList.length,
-      questions: quizList
-    }, ['schemaVersion', 'kind', 'count', 'questions']) + ';\n';
+      chunks: core.quiz.chunks
+    }, ['schemaVersion', 'kind', 'count', 'chunks']) + ';\n';
 
   /* 5. 生成物自检：不得含盘符或本机绝对路径 */
   const generated = [
     ['src/data.js', dataText],
     ['data/quiz-bank.js', quizBankText]
   ];
+  const quizChunkGroups = new Map();
+  for (const q of quizList) {
+    const s = quizSubjectOf(q);
+    if (!quizChunkGroups.has(s)) quizChunkGroups.set(s, []);
+    quizChunkGroups.get(s).push(q);
+  }
+  for (const s of QUIZ_CHUNK_ORDER) {
+    const list = quizChunkGroups.get(s);
+    if (!list || !list.length) continue;
+    const relChunk = core.quiz.chunks[s];
+    if (!relChunk) { console.error(`题库分片清单缺少：${s}`); return 1; }
+    const chunkText = '/* 守中致通 · 题库分片 · 由 scripts/build-data.mjs 生成，请勿手改 */\n' +
+      `/* subject=${s} count=${list.length} */\n` +
+      'window.WB_QUIZ_CHUNKS = window.WB_QUIZ_CHUNKS || {};\n' +
+      'window.WB_QUIZ_CHUNKS[' + JSON.stringify(s) + '] = ' + stable(list) + ';\n';
+    generated.push([relChunk, chunkText]);
+  }
   const byBoard = new Map();
   for (const b of boards) byBoard.set(b.id, (fullByBoard.get(b.id) || []).map((c) => toCardContent(c, b)));
   for (const [bid, list] of byBoard) {
@@ -938,11 +980,20 @@ function main() {
   if (opts.check) {
     console.log('检查通过（--check，未写入文件）');
     console.log(countLines.join('\n'));
-    console.log(`  生成物预估：data.js ${dataText.length} B，quiz-bank.js ${quizBankText.length} B，card-content ${byBoard.size + (unassignedDoc && Array.isArray(unassignedDoc.cards) ? 1 : 0)} 个文件`);
+    console.log(`  生成物预估：data.js ${dataText.length} B，quiz-bank.js ${quizBankText.length} B（+${Object.keys(core.quiz.chunks).length} 个分片），card-content ${byBoard.size + (unassignedDoc && Array.isArray(unassignedDoc.cards) ? 1 : 0)} 个文件`);
     return 0;
   }
 
   const written = [];
+  const chunkDir = path.join(outDir, 'data', 'quiz-bank');
+  const expectedChunks = new Set(Object.values(core.quiz.chunks || {}).map((p) => path.resolve(outDir, p)));
+  if (fs.existsSync(chunkDir)) {
+    for (const name of fs.readdirSync(chunkDir)) {
+      if (!name.endsWith('.js')) continue;
+      const full = path.join(chunkDir, name);
+      if (!expectedChunks.has(path.resolve(full))) fs.rmSync(full, { force: true });
+    }
+  }
   for (const [name, text] of generated) {
     writeFileIfChanged(path.join(outDir, name), text, written);
   }

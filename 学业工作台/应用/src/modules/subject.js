@@ -60,7 +60,7 @@ const GEAR_NAME = {
   block:'木块', board:'长木板', weights:'钩码', beaker:'烧杯', tube:'试管', dropper:'胶头滴管',
   burner:'酒精灯', forceps:'镊子', cylinder:'量筒', flask:'容量瓶', laser:'激光笔',
   bulb:'小灯泡', battery:'电源', microscope:'显微镜', slide:'载玻片', balance:'天平',
-  thermo:'温度计', funnel:'漏斗'
+  thermo:'温度计', funnel:'漏斗', track:'轨道'
 };
 function labsOf(code){ return ((window.WB_LABS || {}).labs || []).filter(x => x.s === code); }
 function labById(id){ return ((window.WB_LABS || {}).labs || []).find(x => x.id === id); }
@@ -84,7 +84,7 @@ function figureBlock(id, fallbackAlt){
   if (!f) return '';
   return `<figure class="wb-figure" data-fig-slot data-fig-id="${esc(id)}">
       <img data-fig-img src="assets/figures/${esc(f.file)}" alt="${esc(fallbackAlt || f.title)}" loading="lazy" decoding="async">
-      <figcaption><b>${esc(f.title)}</b>${f.shows ? `<span>${esc(f.shows)}</span>` : ''}<span class="footnote">${esc(f.attribution)}（${esc(f.license)}）</span></figcaption>
+      <figcaption><b>${esc(f.title)}</b>${f.shows ? `<span>${esc(f.shows)}</span>` : ''}<span class="footnote">${esc(f.attribution)}（${esc(f.license)}）${/BY-SA/i.test(f.license || '') ? ' · 相同方式共享' : ''}${f.source_url ? ` · <a href="${esc(f.source_url)}" target="_blank" rel="noopener">来源页 ↗</a>` : ''}</span></figcaption>
     </figure>`;
 }
 function labCardsHtml(code){
@@ -194,7 +194,7 @@ function answerBankHtml(code){
   }).join('');
 }
 function tplsHtml(code, kind){
-  const list = tplsOf(code).filter(t => !kind || t.kind === kind);
+  const list = tplsOf(code).filter(t => !kind || t.kind === kind || (kind === '应用文' && t.kind === '续写'));
   if (!list.length) return '';
   if (kind === '背诵') {
     const filters = ['all', 'due', 'done'];
@@ -278,8 +278,9 @@ function viewSubject(){
   const only = key => focus === 'all' || focus === key;
   const labN = labsOf(code).length;
   const tplN = tplsOf(code);
+  const writeKinds = ['作文', '应用文', '续写'];
   const reciteN = tplN.filter(t => t.kind === '背诵').length;
-  const writeN = tplN.filter(t => t.kind === '作文').length;
+  const writeN = tplN.filter(t => writeKinds.includes(t.kind)).length;
   const readN = tplN.filter(t => t.kind === '阅读').length;
   const ansN = answerBankOf(code).length;
   const secs = [];
@@ -302,7 +303,7 @@ function viewSubject(){
     if (readN && only('read')) secs.push(secBlock(code, 'read', '阅读题型模板', readN + ' 类 · 先按题型看怎么答', () => tplsHtml(code, '阅读'), ''));
     if (ansN && only('answer')) secs.push(secBlock(code, 'answer', '答题模板', ansN + ' 个题型 · 三步、模板句、例题、要点', () => answerBankHtml(code), ''));
   }
-  if (only('tax')) secs.push(secBlock(code, 'tax', mode === 'textbook' ? (code === 'YY' ? '按文章类型' : '按课本目录') : '知识板块', boards.length + ' 个板块 · 点板块看卡片；右上角 ☆ 固定到总览',
+  if (only('tax')) secs.push(secBlock(code, 'tax', mode === 'textbook' ? (code === 'YY' ? '按文章类型' : '按课本目录') : '知识板块', mode === 'textbook' ? '按册、章、节定位；点节看卡片或篇目' : boards.length + ' 个板块 · 点板块看卡片；右上角 ☆ 固定到总览',
     () => `${mode === 'textbook' ? textbookTreeHtml(code) : `<div class="grid g4">${boards.length ? boards.map(boardPageCard).join('') : `<div class="card"><h3>本科目板块待建</h3><p class="footnote">卡片与题目尚未归入板块，先在解行相应看总台。</p></div>`}</div>`}
       <div class="taxonomy-switch">
         <button class="btn small ${mode==='knowledge'?'on':'ghost'}" data-action="taxonomy-mode" data-mode="knowledge">按知识板块</button>
@@ -313,7 +314,7 @@ function viewSubject(){
   <section class="page">
     <div class="page-head">
       <div><div class="kicker">知识库 · 学科</div><h1>${esc(name)}</h1><div class="sub">${boards.length} 个知识板块 · ${cards} 张卡 · ${questions} 道题；本科固定两套分类：${code==='YY'?'文章类型':'课本目录'}与知识板块。</div></div>
-      <div class="actions"><span class="pill teal">${boards.length} 板块</span><span class="pill amber">${questions} 题</span><a class="btn ghost small" href="#figures/${esc(code)}">本科配图 →</a><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
+      <div class="actions">${reciteN ? `<button class="btn small" data-action="subject-focus" data-sec="recite">必背 ${reciteN}</button>` : ''}<span class="pill teal">${boards.length} 板块</span><span class="pill amber">${questions} 题</span><a class="btn ghost small" href="#figures/${esc(code)}">本科配图 →</a><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
     </div>
     <div class="subject-tabs">${Object.entries(SUBJECT_CODE).map(([c,n]) => `<button class="${c===code?'on':''}" data-action="open-subject" data-subject="${c}">${n}</button>`).join('')}</div>
     <div class="secbar">

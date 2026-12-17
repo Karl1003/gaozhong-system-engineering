@@ -366,7 +366,7 @@
     const firstBoard = relatedBoards[0] || '';
     const studyActs = [
       reciteHit ? `<button class="btn small" data-action="open-recite" data-title="${encodeURIComponent(reciteHit.title)}">背《${e(reciteHit.title)}》</button>` : '',
-      firstBoard ? `<button class="btn ${reciteHit ? 'ghost' : ''} small" data-action="kn-practice-board" data-id="${e(firstBoard)}">练本节题</button>` : `<button class="btn small" data-nav="practice">去练习</button>`,
+      firstBoard ? `<button class="btn ${reciteHit ? 'ghost' : ''} small" data-action="kn-practice-board" data-id="${e(firstBoard)}">练本板块题</button>` : `<button class="btn small" data-nav="practice">去练习</button>`,
       firstBoard ? `<button class="btn ghost small" data-action="open-board-page" data-id="${e(firstBoard)}">看本节板块卡</button>` : '',
       `<a class="btn ghost small" href="#subject/${e(subj.code)}/textbook">看教材原文</a>`
     ].filter(Boolean).join('');
@@ -390,7 +390,7 @@
       </div>
       <div class="kn-resizer" id="knResizer" role="separator" aria-orientation="vertical" tabindex="0" title="拖动调整左栏宽度，双击复位"></div>
       <div class="kn-node">
-        <div class="kn-node-head"><span class="pill teal">${e(subj.name)}</span><span class="pill kn-chap-pill" title="${e(chap.title)}">${e(chap.title)}</span><b>${e(secTitle)}</b><a class="pill" href="#map/${e(subj.code)}/${ci}/${si}">这一节的图 →</a></div>
+        <div class="kn-node-head"><span class="pill teal">${e(subj.name)}</span><span class="pill kn-chap-pill" title="${e(chap.title)}">${e(chap.title)}</span><b>${e(secTitle)}</b><a class="pill" href="#map/${e(subj.code)}/${Number(ci) + 1}/${Number(si) + 1}">这一节的图 →</a></div>
         ${studyHtml}
         <div class="kn-fig">${figHtml}${figLibHtml}</div>
         <ul class="kn-lines"><li>${e(line1)}</li><li>${e(line2)}</li><li>${e(line3)}</li></ul>

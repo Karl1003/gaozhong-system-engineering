@@ -23,24 +23,60 @@ const fails = [];
 if (bytes > MAX_BYTES) fails.push(`体积 ${(bytes / 1024).toFixed(0)} KB 超上限 ${MAX_BYTES / 1024} KB`);
 if (ms > MAX_PARSE_MS) fails.push(`编译+解析 ${ms.toFixed(1)} ms 超上限 ${MAX_PARSE_MS} ms`);
 
-/* 题库正本必须按需装载：首屏不许再带 questions，按需文件必须存在且题数一致 */
+/* 题库正本必须按学科分片按需装载：首屏不许再带 questions，清单与分片题数必须与首屏一致 */
+const budget = JSON.parse(fs.readFileSync(path.join(APP, 'contracts', 'payload-budget.json'), 'utf8').replace(/^\uFEFF/, ''));
+const CHUNK_MAX = Number(budget.quizChunkMaxBytes) || 400000;
 const total = Number(data.quiz && data.quiz.count) || 0;
 const inline = Array.isArray(data.quiz && data.quiz.questions) ? data.quiz.questions.length : 0;
 if (inline) fails.push(`DATA.quiz.questions 又在首屏里（${inline} 题），应落 data/quiz-bank.js 按需装载`);
 const BANK = path.join(APP, data.quiz && data.quiz.bank ? data.quiz.bank : 'data/quiz-bank.js');
 let bankKb = '缺';
+let chunkNote = '';
 if (!fs.existsSync(BANK)) {
-  if (total) fails.push(`题库按需文件不存在：${path.relative(APP, BANK)}`);
+  if (total) fails.push(`题库清单不存在：${path.relative(APP, BANK)}`);
 } else {
-  bankKb = (fs.statSync(BANK).size / 1024).toFixed(0);
+  bankKb = (fs.statSync(BANK).size / 1024).toFixed(1);
   const bctx = vm.createContext({ window: {} });
+  let manifest = null;
   try {
     vm.runInContext(fs.readFileSync(BANK, 'utf8'), bctx);
-    const bank = bctx.window.WB_QUIZ_BANK || {};
-    const n = Array.isArray(bank.questions) ? bank.questions.length : 0;
-    if (n !== total) fails.push(`题库按需文件 ${n} 题 ≠ 首屏声明 ${total} 题`);
+    manifest = bctx.window.WB_QUIZ_BANK || {};
   } catch (e) {
-    fails.push(`题库按需文件读不出来：${e && e.message ? e.message : e}`);
+    fails.push(`题库清单读不出来：${e && e.message ? e.message : e}`);
+  }
+  if (manifest) {
+    const chunks = manifest.chunks || {};
+    const keys = Object.keys(chunks);
+    if (total && !keys.length) fails.push('题库清单缺少 chunks 分片映射');
+    let sum = 0;
+    const seen = new Set();
+    for (const subj of keys) {
+      const relChunk = chunks[subj];
+      const full = path.join(APP, relChunk);
+      if (!fs.existsSync(full)) { fails.push(`题库分片不存在：${relChunk}`); continue; }
+      const bytes = fs.statSync(full).size;
+      if (bytes > CHUNK_MAX) fails.push(`题库分片 ${relChunk} ${bytes} B 超单片上限 ${CHUNK_MAX} B`);
+      const cctx = vm.createContext({ window: {} });
+      try {
+        vm.runInContext(fs.readFileSync(full, 'utf8'), cctx);
+        const list = (cctx.window.WB_QUIZ_CHUNKS || {})[subj];
+        if (!Array.isArray(list)) { fails.push(`题库分片 ${relChunk} 未导出 ${subj} 题目数组`); continue; }
+        const declared = Number(data.quiz.bySubject && data.quiz.bySubject[subj]) || 0;
+        if (list.length !== declared) fails.push(`题库分片 ${relChunk} ${list.length} 题 ≠ 首屏声明 ${subj} ${declared} 题`);
+        for (const q of list) {
+          if (!q || !q.no) continue;
+          if (seen.has(q.no)) fails.push(`题号跨片重复：${q.no}`);
+          seen.add(q.no);
+        }
+        sum += list.length;
+      } catch (e) {
+        fails.push(`题库分片 ${relChunk} 读不出来：${e && e.message ? e.message : e}`);
+      }
+    }
+    if (total && sum !== total) fails.push(`题库分片合计 ${sum} 题 ≠ 首屏声明 ${total} 题`);
+    const metaChunks = data.quiz && data.quiz.chunks ? Object.keys(data.quiz.chunks).sort().join(',') : '';
+    if (metaChunks !== keys.slice().sort().join(',')) fails.push('首屏 quiz.chunks 与题库清单 chunks 不一致');
+    chunkNote = `；分片 ${keys.length} 个，合计 ${sum} 题`;
   }
 }
 
@@ -51,7 +87,7 @@ const heavy = Object.entries(data)
   .sort((a, b) => b.kb - a.kb);
 
 for (const f of fails) console.log('FAIL ' + f);
-console.log(`data.js ${(bytes / 1024).toFixed(0)} KB，编译+解析 ${ms.toFixed(1)} ms；题库按需文件 ${bankKb} KB（${total} 题）`);
+console.log(`data.js ${(bytes / 1024).toFixed(0)} KB，编译+解析 ${ms.toFixed(1)} ms；题库清单 ${bankKb} KB${chunkNote}（${total} 题）`);
 console.log('重块：' + (heavy.map((x) => `${x.k} ${x.kb} KB`).join('、') || '无'));
 console.log(`check-budget：${fails.length ? 'FAIL ' + fails.length : 'PASS'}`);
 process.exit(fails.length ? 1 : 0);

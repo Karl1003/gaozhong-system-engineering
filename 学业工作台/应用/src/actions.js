@@ -34,6 +34,7 @@ function handleAction(el){
     return;
   }
   if (action === 'open-recite') {
+    if (typeof closeDrawer === 'function') closeDrawer();
     const title = decodeURIComponent(el.dataset.title || '');
     let code = 'YW';
     if (title && typeof tplsOf === 'function') {
@@ -72,7 +73,7 @@ function handleAction(el){
   if (action === 'open-map') {
     const code = el.dataset.code || '';
     const ci = el.dataset.ci, si = el.dataset.si;
-    location.hash = '#map' + (code ? '/' + code + (ci !== undefined && ci !== '' ? '/' + ci + (si !== undefined && si !== '' ? '/' + si : '') : '') : '');
+    location.hash = '#map' + (code ? '/' + code + (ci !== undefined && ci !== '' ? '/' + (Number(ci) + 1) + (si !== undefined && si !== '' ? '/' + (Number(si) + 1) : '') : '') : '');
     return;
   }
   if (action === 'open-settings') { closeDrawer(); openStyleSettings(); return; }
@@ -88,7 +89,9 @@ function handleAction(el){
   if (action === 'practice-tab') {
     state.quiz.tab = ['do','wrong','progress'].includes(el.dataset.tab) ? el.dataset.tab : 'do';
     saveQuiz();
-    if (state.view !== 'practice') navigate('practice'); else render();
+    const needAll = state.quiz.tab === 'wrong' || state.quiz.tab === 'progress';
+    if (needAll) ensureQuizBank({ all: true }).then(() => { if (state.view !== 'practice') navigate('practice'); else render(); });
+    else if (state.view !== 'practice') navigate('practice'); else render();
     return;
   }
   if (action === 'practice-start') {
@@ -364,9 +367,11 @@ function handleAction(el){
     if (!code || !key) return;
     const m = secOpenMap();
     const k = code + ':' + key;
-    if (m[k]) delete m[k]; else m[k] = 1;
+    const secEl = el.closest ? el.closest('.sec') : null;
+    const wasOpen = secEl ? secEl.classList.contains('is-open') : !!m[k];
+    if (wasOpen) m[k] = 0; else m[k] = 1;
     try { localStorage.setItem('wb-sec-open', JSON.stringify(m)); } catch (e) {}
-    if (state.secFocus === key && !m[k]) state.secFocus = 'all';
+    if (state.secFocus === key && wasOpen) state.secFocus = 'all';
     render();
     return;
   }

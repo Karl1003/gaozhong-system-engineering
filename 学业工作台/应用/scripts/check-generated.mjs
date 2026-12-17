@@ -90,6 +90,11 @@ runAndCompare('engineering', 'scripts/build-engineering-status.mjs', [
     const genBank = path.join(tmp, 'data', 'quiz-bank.js');
     if (!fs.existsSync(genBank)) problems.push('未生成 data/quiz-bank.js');
     else if (sha(fs.readFileSync(genBank)) !== sha(fs.readFileSync(path.join(APP, 'data', 'quiz-bank.js')))) problems.push('data/quiz-bank.js 与源不一致');
+    const chunkDiff = diffTree(
+      treeHash(path.join(APP, 'data', 'quiz-bank')),
+      treeHash(path.join(tmp, 'data', 'quiz-bank'))
+    );
+    if (chunkDiff.length) problems.push(`quiz-bank 分片差 ${chunkDiff.length} 个（${chunkDiff.slice(0, 2).join('、')}）`);
     const changed = diffTree(
       treeHash(path.join(APP, 'data', 'card-content')),
       treeHash(path.join(tmp, 'data', 'card-content'))

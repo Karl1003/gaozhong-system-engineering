@@ -17,10 +17,16 @@ const fails = [];
 const seen = new Set();
 let copied = 0;
 
+const INTERNAL_ONLY_RX = /unknown|待核|不详|非商用|\bNC\b|\bND\b|仅内部|内部使用/i;
+const EXTERNAL_SOURCE_RX = /wikimedia|commons|lucide|rdkit|matplotlib|sympy|openclipart|phet|nist|pubchem/i;
 for (const it of items) {
-  for (const f of ['id', 'file', 'title', 'subject', 'kind', 'license', 'attribution']) {
+  for (const f of ['id', 'file', 'title', 'subject', 'kind', 'license', 'attribution', 'source']) {
     if (!it[f] || !String(it[f]).trim()) fails.push(`${it.id || '?'} 缺字段 ${f}`);
   }
+  if (EXTERNAL_SOURCE_RX.test(String(it.source || '')) && !String(it.source_url || '').trim()) {
+    fails.push(`${it.id || '?'} 外部来源缺 source_url`);
+  }
+  if (it.internalOnly === true || INTERNAL_ONLY_RX.test(String(it.license || ''))) it.internalOnly = true;
   if (seen.has(it.id)) fails.push(`id 重复：${it.id}`);
   seen.add(it.id);
   const src = path.join(PRODUCT, it.src?.replace(/^[\\/]+/, '') || '', it.file);
@@ -66,7 +72,8 @@ for (const it of items) {
     license: it.license,
     attribution: it.attribution,
     source: it.source || '',
-    source_url: it.source_url || ''
+    source_url: it.source_url || '',
+    internalOnly: it.internalOnly === true
   };
 }
 const js = `/* 生成物，勿手改；源 content/knowledge/figures.json；生成 scripts/build-figures.mjs */

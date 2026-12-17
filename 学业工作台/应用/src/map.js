@@ -102,7 +102,7 @@ function viewMap(){
 
   const crumbs = [{ label: '解行相应', href: '#knowledge' }, { label: '图', href: '#map' }];
   if (subj) crumbs.push({ label: subj.name, href: '#map/' + subj.code });
-  if (chap) crumbs.push({ label: chap.title, href: '#map/' + subj.code + '/' + ci });
+  if (chap) crumbs.push({ label: chap.title, href: '#map/' + subj.code + '/' + (ci + 1) });
   if (sec) crumbs.push({ label: sec.title });
 
   let lead = '', canvas = '', aside = '';

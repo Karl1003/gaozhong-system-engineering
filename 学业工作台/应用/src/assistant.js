@@ -81,7 +81,7 @@
     var btn = document.createElement('button');
     btn.id = 'wbAssistBtn';
     btn.type = 'button';
-    btn.title = '助手（Alt+Q）';
+    btn.title = '打开页内助手（电脑 Alt+Q；手机点右下角圆点）';
     btn.setAttribute('aria-label', '打开页内助手');
     btn.textContent = '◉';
     var box = document.createElement('div');
@@ -158,6 +158,7 @@
       '<div class="wa-row" data-wa-hint>「今天该干什么」<small>按今天的任务、到期卡、错题给三条</small></div>' +
       '<div class="wa-row" data-wa-hint>「检查一下」<small>九项自检；红了会说清是网站、助手还是环境</small></div>' +
       '<div class="wa-row" data-wa-hint>「记一下」<small>按四行格式生成问题件，可下载</small></div>' +
+      '<div class="wa-t">电脑可按 Alt+Q 或点右下角 ◉；手机浏览器和部分输入法不响应 Alt+Q，直接点右下角 ◉ 即可。</div>' +
       '<div class="wa-t">语音不可用时（没授权、连不上语音服务）会自动退回打字，并说明原因，不算网站故障。</div>');
   }
 
@@ -230,7 +231,7 @@
     if (code && (cm || sm)) {
       var ci = cm ? cnNum(cm[1]) - 1 : 0;
       var si = sm ? cnNum(sm[1]) - 1 : 0;
-      var h2 = '#map/' + code + '/' + (ci > 0 ? ci : 0) + (si > 0 || (cm && sm) ? '/' + (si > 0 ? si : 0) : '');
+      var h2 = '#map/' + code + '/' + (ci + 1) + (sm ? '/' + (si + 1) : '');
       if (!resolveOk(h2)) h2 = '#subject/' + code;
       return nav(h2, true);
     }

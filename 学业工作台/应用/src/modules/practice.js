@@ -57,8 +57,9 @@
     const st = stats();
     const s = S();
     const all = QUIZ();
-    const obj = all.filter(q => q.type !== '主观').length;
-    const sub = all.filter(q => q.type === '主观').length;
+    const meta = P.quizCounts || {};
+    const obj = meta.objective != null ? meta.objective : all.filter(q => q.type !== '主观').length;
+    const sub = meta.subjective != null ? meta.subjective : all.filter(q => q.type === '主观').length;
     const resume = s.session && !s.session.finished
       ? `<div class="quiz-feedback"><b>上次练到第 ${s.session.idx + 1} / ${s.session.ids.length} 题</b><p>记录已保存在本机。继续做完，正确率会自动回写今日任务。</p><div class="quiz-actions"><button class="btn small" data-action="practice-resume">继续上次</button><button class="btn ghost small" data-action="practice-drop">放弃本组</button></div></div>`
       : '';
@@ -67,6 +68,8 @@
       .filter(x => x.q)
       .sort((a, b) => (b.w.count || 0) - (a.w.count || 0))
       .slice(0, 4);
+    const bySubject = P.quizBySubject || {};
+    const subjects = ['语文', '数学', '英语', '物理', '化学', '生物'].filter(x => (bySubject[x] || 0) > 0);
     return `<div class="practice-grid">
       <div class="card">
         <div class="section-title"><h2>开始一组</h2><p>本机判分 · 不联网 · 记录可导出</p></div>
@@ -81,9 +84,9 @@
           <button class="btn ghost" data-action="practice-start" data-limit="10" data-wrong="1">错题重练</button>
           <button class="btn ghost" data-action="practice-start" data-limit="5" data-subjective="1">主观专项</button>
         </div>
-        <div class="section-title" style="margin-top:18px"><h2>按学科</h2><p>没有语文/英语客观题，语言类走本科视图</p></div>
+        <div class="section-title" style="margin-top:18px"><h2>按学科</h2><p>题库按学科分片，点到哪科才加载哪科</p></div>
         <div class="quiz-actions">
-          ${['化学', '生物', '数学', '物理'].map(x => `<button class="btn ghost small" data-action="practice-start" data-subject="${x}" data-limit="10">${x}</button>`).join('')}
+          ${subjects.map(x => `<button class="btn ghost small" data-action="practice-start" data-subject="${esc(x)}" data-limit="10">${esc(x)} · ${P.quizBySubject[x]} 题</button>`).join('')}
         </div>
         ${weak.length ? `<div class="section-title" style="margin-top:18px"><h2>薄弱点</h2><p>按错题次数排序</p></div><div class="chip-row">${weak.map(x => `<button class="chip" data-action="practice-wrong-retry" data-id="${esc(x.q.no)}">${esc(qBoard(x.q))} · ${x.w.count || 1}</button>`).join('')}</div>` : ''}
       </div>
@@ -222,15 +225,19 @@
   function html() {
     const st = stats();
     const s = S();
-    const loading = !QUIZ().length;
-    const body = loading ? '<div class="card"><h3>题库正在载入</h3><p class="footnote">题目按需读取，读完后自动出现；此时点开始也会等读完再发题。</p></div>'
+    const meta = P.quizCounts || {};
+    const active = s.session && !s.session.finished ? s.session : null;
+    const loadingCurrent = active && !qById(active.ids[active.idx]);
+    const loadingList = (s.tab === 'wrong' || s.tab === 'progress') && !P.quizAllLoaded;
+    const loading = !!(loadingCurrent || loadingList);
+    const body = loading ? '<div class="card"><h3>题库正在载入</h3><p class="footnote">题目按学科分片按需读取，读完后自动出现。</p></div>'
       : s.tab === 'wrong' ? wrongHtml()
       : s.tab === 'progress' ? progressHtml()
       : (s.session ? (s.session.finished ? summaryHtml() : questionHtml()) : setupHtml());
     return `<section class="page">
       <div class="page-head">
         <div><div class="kicker">练习 · 本机</div><h1>练习</h1><div class="sub">${COUNT.quiz} 道题全部在本地。客观题即时判分，主观题对照 ref-derived 参考答法自评；错题、正确率、任务完成都写回本机。</div></div>
-        <div class="actions"><span class="pill blue">${QUIZ().length ? QUIZ().filter(q => q.type !== '主观').length : '—'} 客观</span><span class="pill amber">${QUIZ().length ? QUIZ().filter(q => q.type === '主观').length : '—'} 主观</span><span class="pill teal">正确率 ${st.answered ? st.pct + '%' : '—'}</span><span class="pill rose">错题 ${st.wrong}</span><button class="pill" data-action="open-toolbox">学科练习入口 ↗</button></div>
+        <div class="actions"><span class="pill blue">${meta.objective != null ? meta.objective : '—'} 客观</span><span class="pill amber">${meta.subjective != null ? meta.subjective : '—'} 主观</span><span class="pill teal">正确率 ${st.answered ? st.pct + '%' : '—'}</span><span class="pill rose">错题 ${st.wrong}</span><button class="pill" data-action="open-toolbox">学科练习入口 ↗</button></div>
       </div>
       <div class="practice-tabs">
         <button class="${s.tab === 'do' ? 'on' : ''}" data-action="practice-tab" data-tab="do">做题</button>

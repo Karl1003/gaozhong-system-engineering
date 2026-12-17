@@ -23,7 +23,7 @@ const SUBJECTS = [
 ];
 
 const read = (p) => fs.readFileSync(p, 'utf8');
-const clean = (s) => String(s).replace(/^["'“”]+|["'“”]+$/g, '').replace(/\s+/g, ' ').trim();
+const clean = (s) => String(s).replace(/\s+/g, ' ').trim();
 
 function mermaidBlock(md) {
   const m = md.match(/```mermaid\n([\s\S]*?)```/);
@@ -100,7 +100,7 @@ function sectionNodes(md) {
 }
 
 function firstHeading(md) {
-  return clean((md.match(/^#\s+(.+)$/m) || [])[1] || '');
+  return String(((md.match(/^#\s+(.+)$/m) || [])[1] || '')).replace(/\s+/g, ' ').trim();
 }
 
 function chapterFileSections(md) {
@@ -130,7 +130,19 @@ function build() {
 
     const chapters = [];
     const chFiles = files.filter(x => /^章-/.test(x)).sort((a, b) => {
-      const num = s => { const m = s.match(/^章-(\d+|附)-/); return m ? (m[1] === '附' ? 900 + (+(s.match(/^章-附-(\d+)/) || [0, 0])[1]) : +m[1]) : 800; };
+      const cn = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 };
+      const num = s => {
+        const m = s.match(/^章-(\d+|附)-/);
+        if (m) return m[1] === '附' ? 900 + (+(s.match(/^章-附-(\d+)/) || [0, 0])[1]) : +m[1];
+        const c = s.match(/^章-第([一二三四五六七八九十]+)章/);
+        if (c) {
+          const t = c[1];
+          if (t.length === 1) return cn[t] || 800;
+          if (t[0] === '十') return 10 + (cn[t[1]] || 0);
+          if (t[1] === '十') return (cn[t[0]] || 0) * 10 + (t[2] ? cn[t[2]] || 0 : 0);
+        }
+        return 800;
+      };
       return num(a) - num(b);
     });
     const norm = s => String(s).replace(/\s+/g, '').replace(/[——\-·_]/g, '');

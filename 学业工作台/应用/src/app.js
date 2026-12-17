@@ -43,7 +43,7 @@ let practiceRun = null;
 const state = {
   view: 'today', subject: '全部', toolGroup: '全部', methodKind: '全部',
   q: '', searchIndex: -1, searchHits: [], boardFocus: '', tasks: loadTasks(), methodCursor: 0, routes: loadRoutes(), pins: loadPins(), quiz: null, review: loadReview(), recite: loadRecite(),
-  periodic: {category:'all', focus:false, q:''}, knowledgeSub: null, subjectPage: null, boardPage: null, cardPage: null, floatTool: null, toolInline: null, subjectMode: 'knowledge', subView: null, labPage: null, secFocus: 'all', figuresCode: ''
+  periodic: {category:'all', focus:false, q:''}, knowledgeSub: null, subjectPage: null, boardPage: null, cardPage: null, floatTool: null, toolInline: null, subjectMode: 'textbook', subView: null, labPage: null, secFocus: 'all', figuresCode: ''
 };
 
 function safeParse(raw, fallback){ try { const v = JSON.parse(raw); return v == null ? fallback : v; } catch(e){ return fallback; } }
@@ -55,9 +55,20 @@ function loadTasks(){
 function saveTasks(){ try { localStorage.setItem(TASK_KEY, JSON.stringify(state.tasks)); } catch(e){} }
 
                                         
-/* 题库正本在 data/quiz-bank.js，按需载入后原地填充；这两个引用被 practiceRun 与各模块共享 */
+/* 题库按学科分片：清单与分片装载见 src/quiz-loader.js；题目载入后原地填充 QUIZ / QUIZ_MAP */
 const QUIZ = [];
 const QUIZ_MAP = new Map();
+const quizLoader = WB.quizLoader.create({
+  data: DATA, quiz: QUIZ, quizMap: QUIZ_MAP, state: state, toast: toast, render: render
+});
+function quizBankReady(){ return quizLoader.allReady(); }
+function quizSubjectLoaded(subject){ return quizLoader.subjectLoaded(subject); }
+function loadQuizManifest(){ return quizLoader.loadManifest(); }
+function loadQuizChunk(subject){ return quizLoader.loadChunk(subject); }
+function loadAllQuizChunks(){ return quizLoader.loadAll(); }
+function ensureQuizBank(opts){ return quizLoader.ensure(opts); }
+function loadQuizBank(){ return loadAllQuizChunks(); }
+WB.quizEnsure = loadQuizBank;
 const PERIODIC = DATA.periodic || {elements:[], categories:[]};
 const PERIODIC_BY_Z = new Map((PERIODIC.elements || []).map(e => [e.z, e]));
 const PERIODIC_CAT = Object.fromEntries((PERIODIC.categories || []).map(c => [c.id, c]));
@@ -89,29 +100,6 @@ practiceRun = WB.practiceRun.create({
 });
 state.quiz = practiceRun.load();
 
-function quizBankReady(){ return QUIZ.length > 0; }
-let quizBankPromise = null;
-function loadQuizBank(){
-  if (quizBankPromise) return quizBankPromise;
-  if (quizBankReady()) return Promise.resolve(true);
-  quizBankPromise = new Promise(resolve => {
-    const s = document.createElement('script');
-    s.src = (DATA.quiz && DATA.quiz.bank) || 'data/quiz-bank.js';
-    s.onload = () => {
-      const list = (window.WB_QUIZ_BANK && window.WB_QUIZ_BANK.questions) || [];
-      list.forEach(q => { QUIZ.push(q); QUIZ_MAP.set(q.no, q); });
-      quizBankPromise = null;
-      if (state.q) renderSearch(state.q);
-      render();
-      resolve(list.length > 0);
-    };
-    s.onerror = () => { s.remove(); quizBankPromise = null; toast('题库载入失败，请确认 data/quiz-bank.js 存在'); resolve(false); };
-    document.head.appendChild(s);
-  });
-  return quizBankPromise;
-}
-WB.quizEnsure = loadQuizBank;
-
 /* 运行层委托：实现已移入 src/modules/practice-run.js；此处只保留宿主接口。 */
 function saveQuiz(){ return practiceRun.save(); }
 function quizById(id){ return practiceRun.quizById(id); }
@@ -121,8 +109,8 @@ function quizBoardName(q){ return practiceRun.quizBoardName(q); }
 function quizAnswerText(q){ return practiceRun.quizAnswerText(q); }
 function practiceStats(){ return practiceRun.stats(); }
 function startPractice(opts){
-  if (quizBankReady()) return practiceRun.start(opts);
-  return loadQuizBank().then(ok => ok ? practiceRun.start(opts) : null);
+  const o = opts || {};
+  return ensureQuizBank(o).then(ok => ok ? practiceRun.start(o) : null);
 }
 function answerQuiz(choice){ return practiceRun.answer(choice); }
 function showSubjectiveAnswer(){ return practiceRun.showSubjective(); }
@@ -567,7 +555,9 @@ function secOpenMap(){
   try { return JSON.parse(localStorage.getItem('wb-sec-open') || '{}') || {}; } catch (e) { return {}; }
 }
 function secBlock(code, key, title, sub, bodyFn, meta){
-  const open = !!secOpenMap()[code + ':' + key] || state.secFocus === key;
+  const m = secOpenMap();
+  const k = code + ':' + key;
+  const open = m[k] === 1 || (m[k] !== 0 && key === 'tax') || state.secFocus === key;
   return `<section class="sec${open ? ' is-open' : ''}" data-sec="${key}">
     <button class="sec-h" data-action="sec-toggle" data-code="${esc(code)}" data-sec="${key}">
       <span class="sec-t">${esc(title)}</span>
@@ -594,7 +584,11 @@ function boardQuestionCount(id){
   return (DATA.quiz.byBoard && DATA.quiz.byBoard[id]) || 0;
 }
 function boardPageQuestions(id){
-  return quizBankReady() ? QUIZ.filter(q => quizBid(q) === id) : [];
+  if (!quizBankReady()) {
+    const b = ((DATA.boards && DATA.boards.boards) || []).find(x => x.id === id);
+    if (!b || !quizSubjectLoaded(b.subject)) return [];
+  }
+  return QUIZ.filter(q => quizBid(q) === id);
 }
 function boardPageCard(b){
   const cards = boardPageCards(b.id).length;
@@ -674,7 +668,7 @@ function openTaxonEntries(code, bookId, chId, secId){
   if (!sec) return;
   const entries = sec.entries || [];
   const title = [book.title, ch.title, sec.title].filter(Boolean).join(' · ');
-  const rows = entries.map(e => `<div class="card" style="margin:6px 0"><div class="kicker">篇目卡</div><h3>${esc(e.title || '')}</h3><div class="meta"><span>${esc(e.author || '')}</span><span>${esc(e.unit || '')}</span><span>${esc(e.genre || '')}</span></div><p>${esc(e.note || '')}</p></div>`).join('');
+  const rows = entries.map(e => { const canRecite = (window.WB_TEMPLATES && WB_TEMPLATES.list || []).some(t => t.s === 'YW' && t.title === e.title); return `<div class="card" style="margin:6px 0"><div class="kicker">篇目卡</div><h3>${esc(e.title || '')}</h3><div class="meta"><span>${esc(e.author || '')}</span><span>${esc(e.unit || '')}</span><span>${esc(e.genre || '')}</span></div><p>${esc(e.note || '')}</p>${canRecite ? `<button class="btn small" data-action="open-recite" data-title="${esc(e.title)}">去背诵</button>` : ''}</div>`; }).join('');
   openDrawer(`<div class="section-title"><h2>${esc(title)}</h2><p>${entries.length} 张篇目卡 · 先立目录与定位</p><button class="btn ghost small" data-action="close-drawer">关闭</button></div><div style="max-height:65vh;overflow:auto">${rows || '<p class="footnote">这一节点暂无篇目。</p>'}</div>`);
 }
 function cardContentKey(c){ return c.bid || 'UNASSIGNED'; }
@@ -873,6 +867,9 @@ function moduleCtx(){
       practice: {
         state: state.quiz,
         quiz: QUIZ,
+        quizCounts: (DATA.quiz && DATA.quiz.byType) || {},
+        quizBySubject: (DATA.quiz && DATA.quiz.bySubject) || {},
+        quizAllLoaded: quizLoader.allLoaded(),
         boards: DATA.boards.boards,
         tasks: state.tasks,
         stats: practiceStats(),
@@ -910,7 +907,7 @@ function moduleCtx(){
   };
 }
 function render(){
-  if (!quizBankReady() && ['practice', 'board', 'card'].includes(state.view)) loadQuizBank();
+  quizLoader.ensureView(state.view, state.boardPage || state.cardPage);
   setActiveNav();
   document.querySelector('.app').classList.toggle('overview-mode', state.view === 'today');
   const host = document.getElementById('view');
@@ -1265,7 +1262,9 @@ function renderSearch(q){
   const pop = document.getElementById('searchPop');
   const qq = q.trim();
   if (!qq) { pop.classList.remove('show'); pop.innerHTML = ''; state.searchHits = []; state.searchIndex = -1; return; }
-  if (!quizBankReady()) loadQuizBank();
+  if (!quizLoader.allLoaded() && qq.length >= 2) {
+    loadAllQuizChunks().then(ok => { if (ok && state.q && state.q.trim() === qq) renderSearch(state.q); });
+  }
   const hits = searchHits(qq);
   state.searchHits = hits;
   if (state.searchIndex >= hits.length) state.searchIndex = hits.length - 1;

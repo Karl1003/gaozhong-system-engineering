@@ -6,6 +6,7 @@
   "fileCapsBytes": {
     "data/card-book.js": 600000,
     "data/map.js": 160000,
-    "data/quiz-bank.js": 1100000
-  }
+    "data/quiz-bank.js": 50000
+  },
+  "quizChunkMaxBytes": 400000
 }

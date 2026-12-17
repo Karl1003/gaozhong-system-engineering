@@ -90,8 +90,8 @@
   document.addEventListener('wb-theme', syncToolFrames);
   window.addEventListener('wb:apply', function () { setTimeout(syncToolFrames, 60); });
 
-  var SUBJ = { math: 'SX', physics: 'WL', chemistry: 'HX', biology: 'SW', chinese: 'YY', english: 'YY' };
-  var SUBJ_NAME = { SX: '数学', WL: '物理', HX: '化学', SW: '生物', YY: '语文' };
+  var SUBJ = { math: 'SX', physics: 'WL', chemistry: 'HX', biology: 'SW', chinese: 'YW', english: 'YY' };
+  var SUBJ_NAME = { SX: '数学', WL: '物理', HX: '化学', SW: '生物', YW: '语文', YY: '英语' };
   var TOPIC_BOARD = {
     '方程与不等式': 'SX-B02', '函数': 'SX-B02', '三角': 'SX-B04', '数列': 'SX-B03',
     '排列组合': 'SX-B09', '集合': 'SX-B01', '平面几何': 'SX-B05', '立体几何': 'SX-B05',

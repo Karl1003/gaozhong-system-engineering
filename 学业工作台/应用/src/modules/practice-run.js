@@ -62,8 +62,10 @@
     function quizSubject(q) {
       if (!q) return '其他';
       if (q.s) return q.s;
-      const prefix = String(q.no || '').split('-')[1] || '';
-      return ({ HX: '化学', SW: '生物', SX: '数学', WL: '物理', YW: '语文', YY: '英语' })[prefix] || '其他';
+      const parts = String(q.no || '').toUpperCase().split('-');
+      const map = { HX: '化学', SW: '生物', SX: '数学', WL: '物理', YW: '语文', YY: '英语' };
+      for (const p of parts.slice(0, 2)) if (map[p]) return map[p];
+      return '其他';
     }
 
     function quizBid(q) { return (q && (q.bid || cardBid[q.src])) || ''; }

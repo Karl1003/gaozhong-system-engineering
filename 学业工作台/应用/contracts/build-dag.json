@@ -49,7 +49,7 @@
       "name": "事实源数据",
       "cmd": ["node", "scripts/build-data.mjs", "--quiet"],
       "deps": ["map"],
-      "outputs": ["src/data.js", "data/quiz-bank.js", "data/card-content"]
+      "outputs": ["src/data.js", "data/quiz-bank.js", "data/quiz-bank", "data/card-content"]
     },
     {
       "id": "status",

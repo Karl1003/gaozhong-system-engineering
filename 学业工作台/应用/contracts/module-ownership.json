@@ -10,6 +10,7 @@
     "src/router.js",
     "src/registry.js",
     "src/actions.js",
+    "src/quiz-loader.js",
     "src/chrome.js",
     "src/dash-layout.js",
     "src/data.js",
@@ -54,6 +55,7 @@
       "files": [
         "src/modules/practice.js",
         "src/modules/practice-run.js",
+        "src/quiz-loader.js",
         "src/modules/export-ui.js",
         "src/modules/pack-render.js"
       ]

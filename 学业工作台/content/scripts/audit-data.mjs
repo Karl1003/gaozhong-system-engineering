@@ -29,8 +29,17 @@ const recordsFile = path.join(PRODUCT, '工作台账', '学习记录', '记录.j
 const records = fs.existsSync(recordsFile) ? fs.readFileSync(recordsFile, 'utf8').split(/\r?\n/).filter((l) => l.trim()).length : 0;
 
 const allCards = [...boards.flatMap((b) => b.cards), ...(unassigned.cards || [])];
+const cardBoard = new Map();
+const boardIds = new Set();
 const cardsBySubject = {};
 const quizBySubject = {};
+const quizByBoard = {};
+const quizLinkage = {};
+const quizUnlinkedByType = {};
+const duplicateQuizIds = [];
+const quizMissingFields = [];
+const brokenQuizRefs = [];
+const seenQuizNo = new Set();
 const termsBySubject = {};
 const termsByLevel = {};
 const termsBySrcType = {};
@@ -46,16 +55,43 @@ const boardRows = [];
 
 for (const b of boards) {
   cardsBySubject[b.board.subject] = (cardsBySubject[b.board.subject] || 0) + b.cards.length;
+  boardIds.add(b.board.id);
+  for (const c of b.cards) cardBoard.set(c.id, b.board.id);
   boardRows.push({ id: b.board.id, subject: b.board.subject, title: b.board.title, cards: b.cards.length });
 }
 for (const c of unassigned.cards || []) bump(cardsBySubject, c.s);
 
+const quizSubjectOf = (q) => {
+  const m = String(q.no || '').match(/^Q[A-Z]-([A-Z]{2})/) || String(q.no || '').match(/^([A-Z]{2})-/);
+  return m ? (SUBJECT_NAME[m[1]] || m[1]) : '其他';
+};
 for (const q of quiz) {
   bump(quizByType, q.type || '?');
   bump(quizByLevel, q.lv || '?');
-  const m = String(q.no || '').match(/^Q[A-Z]-([A-Z]{2})/) || String(q.no || '').match(/^([A-Z]{2})-/);
-  bump(quizBySubject, m ? (SUBJECT_NAME[m[1]] || m[1]) : '其他');
+  const subject = quizSubjectOf(q);
+  bump(quizBySubject, subject);
+  if (!q.no || seenQuizNo.has(q.no)) duplicateQuizIds.push(q.no || '(空编号)');
+  else seenQuizNo.add(q.no);
+  const missing = ['q', 'ans', 'exp'].filter((k) => !String(q[k] ?? '').trim());
+  if (missing.length) quizMissingFields.push({ no: q.no || '(空编号)', missing });
+  const link = quizLinkage[subject] || (quizLinkage[subject] = { total: 0, linked: 0, byBid: 0, bySrcCard: 0, unlinked: 0 });
+  link.total++;
+  let bid = '';
+  if (q.bid) {
+    if (boardIds.has(q.bid)) { bid = q.bid; link.byBid++; }
+    else brokenQuizRefs.push({ no: q.no, field: 'bid', value: q.bid });
+  } else if (q.src && cardBoard.has(q.src)) {
+    bid = cardBoard.get(q.src);
+    link.bySrcCard++;
+  } else if (q.src && /^[A-Z]{2}-[A-Z]+-\d+$/.test(String(q.src))) {
+    brokenQuizRefs.push({ no: q.no, field: 'src', value: q.src });
+  }
+  if (bid) { link.linked++; quizByBoard[bid] = (quizByBoard[bid] || 0) + 1; }
+  else { link.unlinked++; bump(quizUnlinkedByType, q.type || '?'); }
 }
+for (const link of Object.values(quizLinkage)) link.linkedRatio = link.total ? Math.round(link.linked / link.total * 1000) / 1000 : 0;
+const quizLinkedTotal = Object.values(quizLinkage).reduce((s, x) => s + x.linked, 0);
+const quizUnlinkedTotal = Object.values(quizLinkage).reduce((s, x) => s + x.unlinked, 0);
 const termEntries = Object.entries(termsDoc.terms || {});
 for (const [key, t] of termEntries) {
   const subject = key.split('|')[0];
@@ -155,7 +191,22 @@ const audit = {
     learningRecords: records
   },
   cardsBySubject,
-  quiz: { byType: quizByType, byLevel: quizByLevel, bySubject: quizBySubject, ratioPerCard: Object.fromEntries(Object.entries(cardsBySubject).map(([s, n]) => [s, quizBySubject[s] ? Math.round(quizBySubject[s] / n * 1000) / 1000 : 0])) },
+  quiz: {
+    byType: quizByType,
+    byLevel: quizByLevel,
+    bySubject: quizBySubject,
+    ratioPerCard: Object.fromEntries(Object.entries(cardsBySubject).map(([s, n]) => [s, quizBySubject[s] ? Math.round(quizBySubject[s] / n * 1000) / 1000 : 0])),
+    linkage: quizLinkage,
+    coverage: {
+      linked: quizLinkedTotal,
+      unlinked: quizUnlinkedTotal,
+      linkedRatio: Math.round(quizLinkedTotal / quiz.length * 1000) / 1000,
+      byBoard: quizByBoard,
+      boardsWithQuiz: Object.keys(quizByBoard).length,
+      boardsWithoutQuiz: boards.map((b) => b.board.id).filter((id) => !quizByBoard[id]),
+      unlinkedByType: quizUnlinkedByType
+    }
+  },
   terms: { bySubject: termsBySubject, byLevel: termsByLevel, bySrcType: termsBySrcType },
   models: { bySubject: modelsBySubject },
   figures: { bySubject: figuresBySubject, byKind: figuresByKind, byLicense: figuresByLicense },
@@ -167,11 +218,15 @@ const audit = {
     duplicateFigureTitles: duplicateFigureTitles,
     staleTaxonomyIds,
     taxDupRefs,
-    cardIndexSynced: JSON.stringify((cardIndex.cards || []).map((c) => c.id)) === JSON.stringify(allCards.map((c) => c.id))
+    cardIndexSynced: JSON.stringify((cardIndex.cards || []).map((c) => c.id)) === JSON.stringify(allCards.map((c) => c.id)),
+    duplicateQuizIds,
+    quizMissingFields,
+    brokenQuizRefs,
+    legacyIndexFiles: ['status.json', 'gates.json', 'subject-index.v1.json'].filter((f) => fs.existsSync(path.join(CONTENT, 'indexes', f)))
   }
 };
 
 const out = path.join(CONTENT, 'reports', 'data-audit.json');
 fs.writeFileSync(out, JSON.stringify(audit, null, 2) + '\n', 'utf8');
-console.log(JSON.stringify({ counts: audit.counts, checks: { duplicateCardTitlesWithinSubject: duplicateCardTitles.length, duplicateFigureTitles: duplicateFigureTitles.length, staleTaxonomyIds: staleTaxonomyIds.length, taxDupRefs, cardIndexSynced: audit.checks.cardIndexSynced }, report: out }, null, 2));
-if (duplicateCardTitles.length || duplicateFigureTitles.length || staleTaxonomyIds.length || taxDupRefs || !audit.checks.cardIndexSynced) process.exitCode = 1;
+console.log(JSON.stringify({ counts: audit.counts, checks: { duplicateCardTitlesWithinSubject: duplicateCardTitles.length, duplicateFigureTitles: duplicateFigureTitles.length, staleTaxonomyIds: staleTaxonomyIds.length, taxDupRefs, cardIndexSynced: audit.checks.cardIndexSynced, duplicateQuizIds: duplicateQuizIds.length, quizMissingFields: quizMissingFields.length, brokenQuizRefs: brokenQuizRefs.length, legacyIndexFiles: audit.checks.legacyIndexFiles }, quiz: { linked: quizLinkedTotal, unlinked: quizUnlinkedTotal, linkedRatio: audit.quiz.coverage.linkedRatio, boardsWithoutQuiz: audit.quiz.coverage.boardsWithoutQuiz }, report: out }, null, 2));
+if (duplicateCardTitles.length || duplicateFigureTitles.length || staleTaxonomyIds.length || taxDupRefs || !audit.checks.cardIndexSynced || duplicateQuizIds.length || quizMissingFields.length || brokenQuizRefs.length || audit.checks.legacyIndexFiles.length) process.exitCode = 1;

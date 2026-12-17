@@ -63,7 +63,7 @@ config/workbench.json ─ check.ps1 ─► runtime/health.json        │
   "colorSoft": "var(--kb-soft)",
   "order": 1,
   "path": "今日 › 学 › 练 › 查阅 › 复盘",
-  "stats": [{ "label": "概念卡", "value": "1,901" }],
+  "stats": [{ "label": "概念卡", "value": "1,884" }],
   "statsNote": "快照；区内实时计数为准。",
   "modules": [{ "name": "学", "desc": "概念卡与板块学习" }],
   "does": ["概念卡、板块、公式卡、方法卡、术语"],

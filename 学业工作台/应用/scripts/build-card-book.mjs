@@ -35,6 +35,13 @@ for (const code of Object.keys(TAX)) {
 }
 
 const body = 'window.__CARD_BOOK__=' + JSON.stringify(map) + ';\n';
+const cardIndex = JSON.parse(fs.readFileSync(path.join(APP, '..', 'content', 'knowledge', 'card-index.json'), 'utf8'));
+const known = new Set((cardIndex.cards || []).map(c => c.id));
+const stale = Object.keys(map).filter(id => !known.has(id));
+if (stale.length) {
+  console.error(`按册分类含已移除卡 ${stale.length} 张：${stale.slice(0, 8).join('、')}；请先清理 data/taxonomy/`);
+  process.exit(1);
+}
 const out = path.join(APP, 'data', 'card-book.js');
 fs.writeFileSync(out, body, 'utf8');
 

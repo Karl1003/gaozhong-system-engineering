@@ -1,9 +1,9 @@
 {
   "schema": "build-data-report/v1",
-  "generatedAt": "2026-12-15T13:42:16.378Z",
+  "generatedAt": "2026-12-17T11:13:20.901Z",
   "counts": {
     "boards": 43,
-    "cards": 1881,
+    "cards": 1884,
     "questions": 1123,
     "methods": 18,
     "tools": 17
@@ -18,7 +18,7 @@
   "outputs": [
     {
       "file": "src/data.js",
-      "bytes": 625648
+      "bytes": 626022
     },
     {
       "file": "data/quiz-bank.js",
@@ -78,7 +78,7 @@
     },
     {
       "file": "data/card-content/SW-B01.js",
-      "bytes": 197248
+      "bytes": 197263
     },
     {
       "file": "data/card-content/SW-B02.js",
@@ -86,15 +86,15 @@
     },
     {
       "file": "data/card-content/SW-B03.js",
-      "bytes": 83696
+      "bytes": 84181
     },
     {
       "file": "data/card-content/SW-B04.js",
-      "bytes": 125502
+      "bytes": 127542
     },
     {
       "file": "data/card-content/SW-B05.js",
-      "bytes": 57717
+      "bytes": 58278
     },
     {
       "file": "data/card-content/SW-B06.js",
@@ -110,7 +110,7 @@
     },
     {
       "file": "data/card-content/SX-B02.js",
-      "bytes": 107826
+      "bytes": 106936
     },
     {
       "file": "data/card-content/SX-B03.js",
@@ -118,15 +118,15 @@
     },
     {
       "file": "data/card-content/SX-B04.js",
-      "bytes": 110601
+      "bytes": 110610
     },
     {
       "file": "data/card-content/SX-B05.js",
-      "bytes": 58556
+      "bytes": 58565
     },
     {
       "file": "data/card-content/SX-B06.js",
-      "bytes": 68005
+      "bytes": 68014
     },
     {
       "file": "data/card-content/SX-B07.js",
@@ -154,7 +154,7 @@
     },
     {
       "file": "data/card-content/WL-B04.js",
-      "bytes": 242722
+      "bytes": 243217
     },
     {
       "file": "data/card-content/WL-B05.js",
@@ -222,7 +222,7 @@
     },
     {
       "file": "data/card-content/UNASSIGNED.js",
-      "bytes": 21518
+      "bytes": 219
     }
   ]
 }

@@ -23,7 +23,15 @@ const SUBJECTS = [
 ];
 
 const read = (p) => fs.readFileSync(p, 'utf8');
-const clean = (s) => String(s).replace(/\s+/g, ' ').trim();
+const clean = (s) => {
+  let t = String(s).replace(/\s+/g, ' ').trim();
+  for (let i = 0; i < 3; i++) {
+    if (t.length >= 2 && t.startsWith('"') && t.endsWith('"')) t = t.slice(1, -1).trim();
+    else if (t.length >= 2 && t.startsWith('“') && t.endsWith('”')) t = t.slice(1, -1).trim();
+    else break;
+  }
+  return t;
+};
 
 function mermaidBlock(md) {
   const m = md.match(/```mermaid\n([\s\S]*?)```/);

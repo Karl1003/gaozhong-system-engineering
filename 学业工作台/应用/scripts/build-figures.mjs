@@ -19,6 +19,7 @@ let copied = 0;
 
 const INTERNAL_ONLY_RX = /unknown|待核|不详|非商用|\bNC\b|\bND\b|仅内部|内部使用/i;
 const EXTERNAL_SOURCE_RX = /wikimedia|commons|lucide|rdkit|matplotlib|sympy|openclipart|phet|nist|pubchem/i;
+const seenTitles = new Map();
 for (const it of items) {
   for (const f of ['id', 'file', 'title', 'subject', 'kind', 'license', 'attribution', 'source']) {
     if (!it[f] || !String(it[f]).trim()) fails.push(`${it.id || '?'} 缺字段 ${f}`);
@@ -29,6 +30,9 @@ for (const it of items) {
   if (it.internalOnly === true || INTERNAL_ONLY_RX.test(String(it.license || ''))) it.internalOnly = true;
   if (seen.has(it.id)) fails.push(`id 重复：${it.id}`);
   seen.add(it.id);
+  const titleKey = `${it.subject || ''}|${String(it.title || '').replace(/\s+/g, '').toLowerCase()}`;
+  if (seenTitles.has(titleKey)) fails.push(`同科同题重复：${it.id} 与 ${seenTitles.get(titleKey)}（${it.title}）`);
+  else seenTitles.set(titleKey, it.id);
   const src = path.join(PRODUCT, it.src?.replace(/^[\\/]+/, '') || '', it.file);
   if (!fs.existsSync(src)) { fails.push(`${it.id} 源文件不存在：${path.relative(PRODUCT, src)}`); continue; }
   const dst = path.join(OUTDIR, it.subject.toLowerCase(), it.file);

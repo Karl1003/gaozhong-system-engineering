@@ -115,7 +115,7 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "知识卡",
-          "value": 1901
+          "value": 1884
         },
         {
           "label": "题",
@@ -249,8 +249,8 @@ window.WB_TRI_BRIDGE = {
   "projections": {
     "knowledge": {
       "boards": 43,
-      "cardsInBoards": 1881,
-      "cardsTotal": 1901,
+      "cardsInBoards": 1884,
+      "cardsTotal": 1884,
       "quiz": 1123,
       "topics": 1,
       "topicCells": 11,

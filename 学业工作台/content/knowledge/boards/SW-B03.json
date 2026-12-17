@@ -14,12 +14,12 @@
     "title": "进化生物学",
     "code": "JH",
     "displayPrefix": "SW-JH",
-    "declaredCount": 58,
+    "declaredCount": 59,
     "template": "concept",
     "status": "active",
     "route": "knowledge://board/SW-B03"
   },
-  "cardCount": 58,
+  "cardCount": 59,
   "cards": [
     {
       "id": "SW-GN-064",
@@ -2619,7 +2619,38 @@
         "src": "生物/生物必修2遗传与进化_按节拆分/生物必修2遗传与进化/第6章 生物的进化/第1节 生物有共同祖先的证据.pdf",
         "note": "主题卡：教材本节原文定位与引用，非单句定义（M5D2 全量补录）"
       }
+    },
+    {
+      "id": "SW-GN-092",
+      "anchor": "SW-C-0092",
+      "disp": "SW-JH-080",
+      "s": "生物",
+      "c": "生物多样性的形成",
+      "disp_name": "生物多样性的形成",
+      "board": "进化生物学",
+      "bid": "SW-B03",
+      "bcode": "JH",
+      "old_big": "遗传与进化",
+      "old_mid": "进化",
+      "base": "生物必修2遗传与进化_按节拆分\\生物必修2遗传与进化\\第6章_生物的进化 / 第4节_协同进化与生物多样性的形成",
+      "ex": "生物多样性的形成是指新的物种不断形成的过程。",
+      "kind": "OK",
+      "glv": "A",
+      "cat_lv": "B（关键词规则）",
+      "noncon": false,
+      "term": null,
+      "gsrc": null,
+      "cls126": "",
+      "cross": "",
+      "bpath": "生物/生物必修2遗传与进化_按节拆分/生物必修2遗传与进化/第6章_生物的进化/第4节_协同进化与生物多样性的形成.pdf",
+      "blvl": "sec",
+      "prov": {
+        "st": "exact",
+        "cov": 1,
+        "defHit": true,
+        "rev": "v13-8gram-r52"
+      }
     }
   ],
-  "contentHash": "sha256:8048c767c8758316bed0630ad351a433ad09766983426d4d48981cabaf8dd99d"
+  "contentHash": "sha256:48d1f866e8d21a1f853adb9c2ff2dc8f406cebe7ad25b1863d1853886ea72a47"
 }

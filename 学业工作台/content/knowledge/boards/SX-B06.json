@@ -1756,8 +1756,8 @@
       "anchor": "SX-C-1301",
       "disp": "SX-JX-057",
       "s": "数学",
-      "c": "点到直线的距离",
-      "disp_name": "点到直线的距离",
+      "c": "平面内点到直线的距离",
+      "disp_name": "平面内点到直线的距离",
       "board": "解析几何",
       "bid": "SX-B06",
       "bcode": "JX",
@@ -2245,5 +2245,5 @@
       }
     }
   ],
-  "contentHash": "sha256:7b03517e650cc6d3da4c115b0406bddf03ba2fada36eea46c4e2b66bb6f957b1"
+  "contentHash": "sha256:68278cad71a8c9dac2248dc756bf8de0da223639658b10d2d2d9c4d3a49a4c67"
 }

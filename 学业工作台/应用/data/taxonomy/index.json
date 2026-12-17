@@ -1,13 +1,13 @@
 {
  "schema": "subject-taxonomy/v1",
- "generatedAt": "2026-12-09",
+ "generatedAt": "2026-12-17",
  "subjects": {
   "YW": {
    "subject": "语文",
    "system": "统编版（2019）",
    "status": "catalog-ready",
    "books": 5,
-   "mapped": 0,
+   "mapped": 46,
    "unmapped": 0,
    "boards": 6
   },
@@ -16,8 +16,8 @@
    "system": "人教A版（2019）",
    "status": "chapter-mapped",
    "books": 5,
-   "mapped": 467,
-   "unmapped": 1,
+   "mapped": 461,
+   "unmapped": 0,
    "boards": 9
   },
   "YY": {
@@ -25,7 +25,7 @@
    "system": "文章类型（高考语篇）",
    "status": "mapped",
    "books": 5,
-   "mapped": 29,
+   "mapped": 75,
    "unmapped": 0,
    "boards": 8
   },
@@ -34,7 +34,7 @@
    "system": "人教版（2019）",
    "status": "source-mapped",
    "books": 6,
-   "mapped": 542,
+   "mapped": 536,
    "unmapped": 0,
    "boards": 6
   },
@@ -52,7 +52,7 @@
    "system": "人教版（2019）",
    "status": "source-mapped",
    "books": 5,
-   "mapped": 428,
+   "mapped": 424,
    "unmapped": 0,
    "boards": 7
   }

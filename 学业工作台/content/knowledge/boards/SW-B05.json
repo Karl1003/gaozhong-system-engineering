@@ -14,12 +14,12 @@
     "title": "生态学",
     "code": "ST",
     "displayPrefix": "SW-ST",
-    "declaredCount": 37,
+    "declaredCount": 38,
     "template": "concept",
     "status": "active",
     "route": "knowledge://board/SW-B05"
   },
-  "cardCount": 37,
+  "cardCount": 38,
   "cards": [
     {
       "id": "SW-GN-193",
@@ -1685,7 +1685,38 @@
         "defHit": true,
         "rev": "r58-verbatim"
       }
+    },
+    {
+      "id": "SW-GN-191",
+      "anchor": "SW-C-0191",
+      "disp": "SW-ST-048",
+      "s": "生物",
+      "c": "种群的年龄结构",
+      "disp_name": "种群的年龄结构",
+      "board": "生态学",
+      "bid": "SW-B05",
+      "bcode": "ST",
+      "old_big": "遗传与进化",
+      "old_mid": "进化",
+      "base": "生物选择性必修2生物与环境_按节拆分\\生物选择性必修2生物与环境\\第1章_种群及其动态 / 第1节_种群的数量特征",
+      "ex": "种群的年龄结构（age structure）是指一个种群中各年龄期的个体数目的比例，大致可以分为图1-3所示的三种类型。",
+      "kind": "OK",
+      "glv": "A",
+      "cat_lv": "B（关键词规则）",
+      "noncon": false,
+      "term": null,
+      "gsrc": null,
+      "cls126": "",
+      "cross": "",
+      "bpath": "生物/生物选择性必修2生物与环境_按节拆分/生物选择性必修2生物与环境/第1章_种群及其动态/第1节_种群的数量特征.pdf",
+      "blvl": "sec",
+      "prov": {
+        "st": "exact",
+        "cov": 1,
+        "defHit": true,
+        "rev": "v13-8gram-r52"
+      }
     }
   ],
-  "contentHash": "sha256:3162472a74b51019475a9ea6242457b3d9e6ac6ca478360f7017c184542ad5a0"
+  "contentHash": "sha256:f4ad911c4321c0383a1b3219add4d762353cbca671a1e03a45b674166f930d7c"
 }

@@ -14,12 +14,12 @@
     "title": "电磁学",
     "code": "DC",
     "displayPrefix": "WL-DC",
-    "declaredCount": 151,
+    "declaredCount": 152,
     "template": "concept",
     "status": "active",
     "route": "knowledge://board/WL-B04"
   },
-  "cardCount": 151,
+  "cardCount": 152,
   "cards": [
     {
       "id": "WL-GN-069",
@@ -6962,7 +6962,37 @@
         "rev": "r58-verbatim",
         "note": "跨页拼接：P2 末「电荷在电场中也具有势能，我们称这」+ P3 首「种形式的能为电势能（electricpotentialenergy），用Ep表示。」，中间夹页眉「28高中物理必修第三册」；两段各自逐字命中"
       }
+    },
+    {
+      "id": "WL-GN-068",
+      "anchor": "WL-C-0068",
+      "disp": "WL-DC-190",
+      "s": "物理",
+      "c": "电容器所带的电荷量",
+      "disp_name": "电容器所带的电荷量",
+      "board": "电磁学",
+      "bid": "WL-B04",
+      "bcode": "DC",
+      "old_big": "电磁学",
+      "old_mid": "册级·必修三",
+      "base": "物理必修第三册_按节拆分_new\\物理必修第三册\\第十章_静电场中的能量 / 第4节_电容器的电容",
+      "ex": "这里说的“电容器所带的电荷量Q”，是指一个极板所带电荷量的绝对值。",
+      "kind": "OK",
+      "glv": "A",
+      "cat_lv": "C（册级粗分）",
+      "noncon": false,
+      "term": null,
+      "gsrc": null,
+      "cross": "",
+      "bpath": "物理/物理必修第三册_按节拆分_new/物理必修第三册/第十章_静电场中的能量/第4节_电容器的电容.pdf",
+      "blvl": "sec",
+      "prov": {
+        "st": "exact",
+        "cov": 1,
+        "defHit": true,
+        "rev": "v13-8gram-r52"
+      }
     }
   ],
-  "contentHash": "sha256:5511bce931839984dc3b41132e65524ee6d5d7eff95f73247512ca6daa5a220c"
+  "contentHash": "sha256:e9b5484486a06fee758e9c222f3560930e57fd60d43026913aca241064983acc"
 }

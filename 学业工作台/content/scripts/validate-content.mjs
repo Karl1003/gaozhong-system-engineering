@@ -10,10 +10,21 @@ const errors = [];
 const warnings = [];
 const counts = {};
 
-const boardFiles = fs.readdirSync(path.join(content, 'knowledge/boards')).filter(f => f.endsWith('.json'));
+const boardFiles = fs.readdirSync(path.join(content, 'knowledge/boards')).filter(f => f.endsWith('.json')).sort();
 const boards = [];
 const cardIds = new Set();
+const seenTitles = new Map();
+const indexExpected = [];
 let cardCount = 0;
+const normTitle = s => String(s || '').toLowerCase().replace(/[\s\u3000“”‘’"'（）()【】\[\]{}，,。.、；;：:！!？?\-—_·~`]/g, '');
+const checkCard = (c, subject, where) => {
+  if (c.duplicate_of) errors.push(`${where}: ${c.id} 仍带 duplicate_of`);
+  const title = normTitle(c.disp_name || c.c || c.title);
+  if (!title) return;
+  const key = `${subject}|${title}`;
+  if (seenTitles.has(key)) errors.push(`${where}: ${c.id} 与 ${seenTitles.get(key)} 同名（${key}）`);
+  else seenTitles.set(key, c.id);
+};
 for (const f of boardFiles) {
   const b = read(`knowledge/boards/${f}`);
   counts.boards = (counts.boards || 0) + 1;
@@ -27,6 +38,8 @@ for (const f of boardFiles) {
     if (!c.id) errors.push(`${f}: card without id`);
     if (cardIds.has(c.id)) errors.push(`duplicate card id: ${c.id}`);
     cardIds.add(c.id);
+    checkCard(c, b.board?.subject || c.s, f);
+    indexExpected.push({ id: c.id, bid: c.bid || b.board?.id || '', subject: c.s, board: b.board?.title || '', title: c.disp_name || c.c, kind: c.kind || 'OK' });
     cardCount++;
   }
   boards.push({ id: b.board.id, title: b.board.title, subject: b.board.subject, cards: b.cards.length, hash: b.contentHash });
@@ -39,8 +52,23 @@ for (const c of unassigned.cards || []) {
   if (!c.id) errors.push('unassigned card without id');
   if (cardIds.has(c.id)) errors.push(`duplicate card id: ${c.id}`);
   cardIds.add(c.id);
+  checkCard(c, c.s, 'unassigned');
+  indexExpected.push({ id: c.id, bid: '', subject: c.s, board: c.board || '', title: c.disp_name || c.c, kind: c.kind || 'OK' });
 }
 counts.cardsTotal = cardCount + counts.unassigned;
+
+const cardIndex = read('knowledge/card-index.json');
+if (cardIndex.count !== indexExpected.length) errors.push(`card-index count ${cardIndex.count} != ${indexExpected.length}`);
+const indexGot = new Map((cardIndex.cards || []).map(x => [x.id, x]));
+let indexDiff = 0;
+for (const x of indexExpected) {
+  if (JSON.stringify(indexGot.get(x.id)) !== JSON.stringify(x)) {
+    indexDiff++;
+    if (indexDiff <= 3) errors.push(`card-index 与板块不同步: ${x.id}`);
+  }
+  indexGot.delete(x.id);
+}
+if (indexGot.size) errors.push(`card-index 多出 ${indexGot.size} 张卡: ${[...indexGot.keys()].slice(0, 3).join(',')}`);
 
 const quiz = read('knowledge/quiz.json');
 counts.quiz = quiz.questions?.length || 0;

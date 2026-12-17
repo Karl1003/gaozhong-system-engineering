@@ -14,12 +14,12 @@
     "title": "函数与分析",
     "code": "FX",
     "displayPrefix": "SX-FX",
-    "declaredCount": 77,
+    "declaredCount": 76,
     "template": "concept",
     "status": "active",
     "route": "knowledge://board/SX-B02"
   },
-  "cardCount": 77,
+  "cardCount": 76,
   "cards": [
     {
       "id": "SX-GN-001",
@@ -3117,43 +3117,6 @@
       }
     },
     {
-      "id": "SX-C-1232",
-      "anchor": "SX-C-1232",
-      "disp": "SX-FX-100",
-      "s": "数学",
-      "c": "导函数",
-      "disp_name": "导函数",
-      "board": "函数与分析",
-      "bid": "SX-B02",
-      "bcode": "FX",
-      "old_big": "",
-      "old_mid": "",
-      "base": "数学B版/数学B版选择性必修第三册/第六章_导数及其应用/6.1_导数.pdf",
-      "ex": "【教材原文回查还原|A（强）】于是，在f（x）的定义域内，f′（x）是一个函数，这个函数通常称为函数y＝f（x）的导函数，记作f′（x）（或y′，y′x）．",
-      "kind": "主干概念",
-      "glv": "A",
-      "cat_lv": "概念",
-      "term": null,
-      "gsrc": {
-        "gaokao": "选择题与解答题并考；题干多问「由导函数图象反推原函数性质」；关键一步=先由导函数符号区间定原函数增减再读零点定极值点",
-        "value": "教材位置：数学B版/数学B版选择性必修第三册/第六章_导数及其应用/6.1_导数.pdf；条目类型：概念；前置后继与易混边界待精修包补全",
-        "src_type": "教材并列",
-        "src_name": "人教B版拆分库 数学B版/数学B版选择性必修第三册/第六章_导数及其应用/6.1_导数.pdf",
-        "note": "主干概念补齐 1114；OUT-12 回填 20261127·A级：外包按教材原句抽取"
-      },
-      "cls126": "",
-      "art19": "",
-      "cross": "",
-      "bpath": "数学B版/数学B版选择性必修第三册/第六章_导数及其应用/6.1_导数.pdf",
-      "blvl": "sec",
-      "prov": {
-        "st": "exact",
-        "cov": 1,
-        "defHit": true,
-        "rev": "v13-8gram-r52"
-      }
-    },
-    {
       "id": "SX-C-1233",
       "anchor": "SX-C-1233",
       "disp": "SX-FX-101",
@@ -3414,5 +3377,5 @@
       }
     }
   ],
-  "contentHash": "sha256:4c944895d94bf48f5426d1f2381f908b3e0e97c019eed99902fd5ecf285b8861"
+  "contentHash": "sha256:441e10d48ecacb28a2146393d1b5641a8a3d2cdbf0c746ee579519b755d4bd18"
 }

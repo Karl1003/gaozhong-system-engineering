@@ -56,7 +56,7 @@
 ```powershell
 pwsh scripts\build-all.ps1                    # 按 contracts/build-dag.json 重建（11 节点）
 pwsh scripts\build-all.ps1 -VerifyIdempotent  # 构建 + 两次产物哈希比对
-pwsh scripts\check-all.ps1                    # 20 项闸门，末行 FAIL 0 才可交付
+pwsh scripts\check-all.ps1                    # 21 项闸门，末行 FAIL 0 才可交付
 .\scripts\build-web.ps1                       # 仅用户明确要求部署导出包时运行
 ```
 
@@ -83,12 +83,12 @@ Skill 源 `本地AGENTS\.skills\`；未自动加载时直接读对应 `SKILL.md`
 
 - 操作入口：`gaozhong-system-workbench`（开发/构建/排障/目录定位）、`workbench-fx`（外观动效，带 `check-fx.mjs`）、`workbench-bridge`（桥接）、`workbench-evolve`（复盘与自进化）。
 - 规则/内容：`gongkai-hexian`（开工法治三件套）、`project-memory-keeper`、`legislation-drafting`、`study-backfill`、`waibao-dispatch`、`workbench-content`。
-- 六项原则：`principle-practicality / systematic / modularity / minimalism / integration / unification`；反馈改哪条先读哪条。
+- 七项原则：`principle-practicality / systematic / modularity / minimalism / integration / unification / engineering`；反馈改哪条先读哪条。
 
 ## 仓库与库（GitHub + Obsidian）
 
 - 一个根两工具：`E:\高中系统工程` 同时是 git 工作区与 Obsidian 库；不建第二份副本、不双写。
-- GitHub：`Karl1003/gaozhong-system-engineering`，私有，`main`。提交时机 = 一轮做完 + 20 项闸门 FAIL 0 + 构建通过；提交信息 `M5Dxx：动词短语`，正文写闸门数字；推送 `git -c http.version=HTTP/1.1 push origin main`（失败重试 3–4 次；`index.lock` 等几秒再来，不删锁）。
+- GitHub：`Karl1003/gaozhong-system-engineering`，私有，`main`。提交时机 = 一轮做完 + 21 项闸门 FAIL 0 + 构建通过；提交信息 `M5Dxx：动词短语`，正文写闸门数字；推送 `git -c http.version=HTTP/1.1 push origin main`（失败重试 3–4 次；`index.lock` 等几秒再来，不删锁）。
 - 入库只放源、法、账、文档与脚本；`料/`、`网页版/`、`发布/`、`本地工程总集/`、`.app-profile`、`入口/启动日志.txt`、`.obsidian/workspace*.json` 不入库；永不入库密钥/令牌/账号/本机绝对路径（`check-paths` FAIL 清零，白名单写 why）。交付件留证进 `E:\高中系统工程-归档\`。
 - Obsidian：库根=项目根；附件 `总档案\附件`；新笔记 `学业工作台\收件箱`；索引排除 `料/网页版/发布/本地工程总集/node_modules`；内链用 `[[双链]]`；库配置入库，`workspace*.json` 不入库；目录改名另立迁移。
 - 收尾三条：`git status --short` 只余本轮该提交文件；`git log --oneline -1` 与 `origin/main` 对得上；`git rev-parse HEAD` 与 `origin/main` 相等。

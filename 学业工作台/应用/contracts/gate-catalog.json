@@ -1,7 +1,7 @@
 {
   "schema": "workbench/gate-catalog/v1",
   "updated": "2026-12-17",
-  "note": "20 项全量闸门的唯一目录；构建期只实测非递归且快的项目，其余由 check-all.ps1 顺序跑完。",
+  "note": "21 项全量闸门的唯一目录；构建期只实测非递归且快的项目，其余由 check-all.ps1 顺序跑完。",
   "gates": [
     {
       "id": "generated",
@@ -79,7 +79,7 @@
       "id": "modules",
       "name": "模块大小",
       "cmd": "node scripts/check-modules.mjs",
-      "purpose": "模块契约与六项原则机检 6/6"
+      "purpose": "模块契约与七项原则机检 7/7（含工程化）"
     },
     {
       "id": "budget",

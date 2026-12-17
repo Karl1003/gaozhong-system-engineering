@@ -283,3 +283,79 @@ body.wb-micro .card { transition: transform 200ms cubic-bezier(.16, 1, .3, 1), b
   .wb-dock-btn .dock-tx { display: none; }
   #wbAssist, #wb-export-panel { right: 10px; bottom: 64px; }
 }
+/* ===== V4.5 三位一体联动栏与解行相应四步路径 ===== */
+.kn-path, .tri-rail { margin: 6px 0 12px; }
+.kn-path { padding: 12px 14px; border: 1px solid var(--teal-line); border-radius: 12px; background: linear-gradient(135deg, var(--teal-weak), transparent 62%), var(--panel2, var(--panel)); }
+.kn-path-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 9px; flex-wrap: wrap; }
+.kn-path-head .kicker { display: block; margin-bottom: 2px; }
+.kn-path-head b { font-size: 14.5px; color: var(--tx); }
+.kn-path-hint { font-size: 11.5px; color: var(--tx2); }
+.kn-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.kn-step { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 10px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); color: var(--tx); cursor: pointer; font-family: var(--body); transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+.kn-step:hover, .kn-step:focus-visible { transform: translateY(-2px); border-color: var(--teal-line); background: var(--teal-weak); outline: none; }
+.kn-step i { font-style: normal; font: 600 11.5px/1.4 var(--body); color: var(--teal); letter-spacing: .04em; }
+.kn-step b { font-size: 13.5px; line-height: 1.4; }
+.kn-step span { font-size: 11.5px; line-height: 1.45; color: var(--tx2); }
+.kn-step.is-x i, .kn-step.is-x2 i { color: var(--amber); }
+.kn-step.is-y i { color: var(--violet); }
+.kn-node [data-tri-step]::before { content: attr(data-tri-step); display: block; width: fit-content; margin-bottom: 8px; padding: 2px 8px; border: 1px solid var(--teal-line); border-radius: 999px; background: var(--teal-weak); color: var(--teal); font: 600 11px/1.5 var(--body); letter-spacing: .04em; }
+.kn-node [data-tri-step="④ 应 · 用方法"]::before { border-color: var(--violet-line); background: var(--violet-weak); color: var(--violet); }
+.tri-rail { padding: 12px 14px; border: 1px solid var(--line2); border-radius: 12px; background: var(--panel2, var(--panel)); }
+.tri-rail-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 9px; flex-wrap: wrap; }
+.tri-rail-head .kicker { display: block; margin-bottom: 2px; }
+.tri-rail-head b { font-size: 14px; color: var(--tx); }
+.tri-rail-hint { font-size: 11.5px; color: var(--tx2); }
+.tri-rail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.tri-cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-left-width: 3px; border-radius: 10px; background: var(--bg2); }
+.tri-cell.tri-k { border-left-color: var(--teal); }
+.tri-cell.tri-t { border-left-color: var(--blue); }
+.tri-cell.tri-g { border-left-color: var(--violet); }
+.tri-tag { font: 600 11px/1.4 var(--body); letter-spacing: .04em; color: var(--tx2); }
+.tri-k .tri-tag { color: var(--teal); }
+.tri-t .tri-tag { color: var(--blue); }
+.tri-g .tri-tag { color: var(--violet); }
+.tri-title { font-size: 13.5px; line-height: 1.45; color: var(--tx); overflow-wrap: anywhere; }
+.tri-desc { font-size: 12px; line-height: 1.55; color: var(--tx2); }
+.tri-acts { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 5px; }
+.tri-link-btn { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 5px 9px; border: 1px solid var(--line2); border-radius: 8px; background: transparent; color: var(--tx); font: 600 12px/1.35 var(--body); text-decoration: none; cursor: pointer; transition: transform .16s ease, border-color .16s ease, background .16s ease; }
+.tri-link-btn small { font-weight: 400; font-size: 11px; color: var(--tx2); }
+.tri-link-btn:hover, .tri-link-btn:focus-visible { transform: translateY(-1px); border-color: var(--teal-line); background: var(--teal-weak); outline: none; }
+.tri-overview { margin: 10px 0 14px; padding: 13px 14px; border: 1px solid var(--line2); border-radius: 14px; background: linear-gradient(135deg, var(--teal-weak), transparent 45%, var(--violet-weak)), var(--panel2, var(--panel)); }
+.tri-ov-head .kicker { display: block; margin-bottom: 2px; }
+.tri-ov-head b { font-size: 14.5px; color: var(--tx); }
+.tri-zone-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 10px 0 9px; }
+.tri-zone-card { display: flex; flex-direction: column; gap: 4px; padding: 12px 13px; border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: 10px; background: var(--bg2); color: var(--tx); text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+.tri-zone-card.tri-t { border-top-color: var(--blue); }
+.tri-zone-card.tri-g { border-top-color: var(--violet); }
+a.tri-zone-card:hover { transform: translateY(-2px); border-color: var(--teal-line); }
+.tri-zone-card span { font: 600 11px/1.4 var(--body); color: var(--tx2); letter-spacing: .04em; }
+.tri-zone-card b { font-size: 14px; line-height: 1.45; }
+.tri-zone-card small { font-size: 12px; line-height: 1.55; color: var(--tx2); }
+.tri-zone-card em { margin-top: auto; padding-top: 3px; font-style: normal; font-size: 12px; color: var(--teal); }
+.tri-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--tx2); }
+.tri-chain span { padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg2); color: var(--tx); }
+.tri-chain i { font-style: normal; color: var(--teal); }
+.tri-bridge-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tool-k-chips { margin-top: 2px; }
+.tool-k-chips .own-chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tri-flash { animation: triFlash .9s ease; }
+@keyframes triFlash { 0% { box-shadow: 0 0 0 0 var(--teal-line); } 40% { box-shadow: 0 0 0 4px var(--teal-line); } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (max-width: 980px) {
+  .kn-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tri-rail-grid, .tri-zone-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .kn-steps { grid-template-columns: 1fr; }
+  .kn-path-hint, .tri-rail-hint { display: none; }
+}
+.kn-line-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kn-line-tabs .kn-line { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
+.kn-path-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.kn-path-foot:empty { display: none; }
+.kn-path-foot::before { content: "更多入口"; font: 600 11px/1.4 var(--body); color: var(--tx2); letter-spacing: .04em; }
+.kn-path-foot .kn-study-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.kn-study.tri-folded { display: none; }
+.page.topic-page { grid-template-columns: minmax(0, 1fr); }
+.topic-page > * { min-width: 0; }
+.tp-matrix-card { overflow-x: auto; }
+.tri-tool-rail + .tool-group, .tri-tool-rail + section { margin-top: 10px; }

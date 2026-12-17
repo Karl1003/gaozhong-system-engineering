@@ -253,12 +253,13 @@
   function pageHead(t, code) {
     const cells = arr(t.entities).flatMap(function (e) { return arr(e.cells); });
     const gaps = collectGaps(t).length;
+    const filled = cells.filter(function (c) { return c && c.note && String(c.note).trim(); }).length;
     return '<div class="page-head tp-head"><div><div class="kicker">解行相应 · 专题</div><h1>' + esc(t.title) + '</h1><div class="sub">' + esc(t.summary) + '</div></div>' +
       '<div class="actions"><span class="pill teal">' + esc(ARCH_NAME[t.archetype] || t.archetype) + '</span><span class="pill">' + esc(t.volume) + '</span>' +
       '<a class="btn ghost small" href="#subject/' + esc(code) + '/topic">← 本科专题</a><a class="btn ghost small" href="#subject/' + esc(code) + '">回学科</a></div></div>' +
       '<div class="tp-meta">' +
       '<span class="pill">' + arr(t.entities).length + ' 对象</span><span class="pill">' + arr(t.dimensions).length + ' 维度</span>' +
-      '<span class="pill">' + cells.length + ' 格</span><span class="pill">' + arr(t.combos).length + ' 综合</span>' +
+      '<span class="pill">已填 ' + filled + '/' + cells.length + ' 格</span><span class="pill">' + arr(t.combos).length + ' 综合</span>' +
       '<span class="pill">' + arr(t.exam).length + ' 应试</span><span class="pill">' + arr(t.methods).length + ' 方法</span>' +
       '<span class="pill blue">' + arr(t.toolEdges).length + ' 工具边</span><span class="pill amber">' + gaps + ' 缺口</span></div>';
   }
@@ -278,8 +279,8 @@
     const matrixRows = ents.map(function (e) {
       const cellsHtml = dims.map(function (d) {
         const c = arr(e.cells).find(function (x) { return x.dim === d.id; });
-        return '<td><button class="tp-cell ' + (c ? 'has' : 'gap') + '" data-action="topic-inspect" data-topic="' + esc(t.id) + '" data-kind="cell" data-entity="' + esc(e.id) + '" data-dim="' + esc(d.id) + '">' +
-          (c ? esc(short(c.note, 20)) : '待补') + '</button></td>';
+        return '<td><button class="tp-cell ' + (c ? 'has' : 'gap') + '" data-action="topic-inspect" data-topic="' + esc(t.id) + '" data-kind="cell" data-entity="' + esc(e.id) + '" data-dim="' + esc(d.id) + '"' + (c ? '' : ' title="待补格：点开只看缺口提示"') + '>' +
+          (c ? esc(short(c.note, 20)) : '·') + '</button></td>';
       }).join('');
       return '<tr><th class="tp-ent"><button class="tp-ent-btn" data-action="topic-inspect" data-topic="' + esc(t.id) + '" data-kind="entity" data-id="' + esc(e.id) + '">' + esc(e.name) + '</button><small>' + esc(e.role) + '</small></th>' + cellsHtml + '</tr>';
     }).join('');
@@ -297,7 +298,7 @@
       gaps.map(function (g) { return '<li><span class="tp-gap-where">' + esc(g.where) + '</span><span>' + esc(g.text) + '</span></li>'; }).join('') + '</ul></details>' : '';
     return '<section class="page topic-page">' + pageHead(t, code) +
       '<div class="tp-boards">' + arr(t.boardIds).map(function (id) { return '<button class="own-chip sm" data-action="open-board" data-id="' + esc(id) + '">板块 · ' + esc(boardTitle(id)) + '</button>'; }).join('') + '</div>' +
-      '<div class="card tp-matrix-card"><div class="section-title"><h2>对象 × 维度矩阵</h2><p>点格看这一格的考法、承接卡题图方法与工具；空白格如实标待补。</p></div>' +
+      '<div class="card tp-matrix-card"><div class="section-title"><h2>对象 × 维度矩阵</h2><p>点有内容的格看考法与承接卡题图；写「·」的是待补格，点开只看缺口提示，不按空格海刷。</p></div>' +
       '<div class="tp-matrix-wrap"><table class="tp-matrix"><thead><tr><th class="tp-corner">对象 \\ 维度</th>' +
       dims.map(function (d) { return '<th>' + esc(d.name) + (byAt[d.id] ? '<span class="tp-tool-dot" aria-label="有工具边">工</span>' : '') + '</th>'; }).join('') +
       '</tr></thead><tbody>' + matrixRows + '</tbody></table></div>' +

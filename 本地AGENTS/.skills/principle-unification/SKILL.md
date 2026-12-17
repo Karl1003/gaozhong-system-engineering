@@ -1,12 +1,12 @@
 ---
 name: principle-unification
-description: 六项原则之「统一性」：模块 id、学科代码、状态键、样式令牌和用户可见口径统一从单一源来，模块级样式不写裸色值。当新增样式、增加枚举或学科代码、改状态键、或发现同名概念多种写法时使用。
+description: 七项原则之「统一性」：模块 id、学科代码、状态键、样式令牌和用户可见口径统一从单一源来，模块级样式不写裸色值。当新增样式、增加枚举或学科代码、改状态键、或发现同名概念多种写法时使用。
 ---
 
-# 六项原则 · 统一性
+# 七项原则 · 统一性
 
 - 状态：现行 v1.0（2026-12-17）
-- 唯一判据源：`学业工作台/应用/docs/六项原则执行清单.md`
+- 唯一判据源：`学业工作台/应用/docs/七项原则执行清单.md`
 - 机检：`cd 学业工作台/应用 && node scripts/check-modules.mjs --only=统一性`；颜色与基底再跑 `node scripts/check-contrast.js`、`node scripts/check-bases.mjs`；状态键跑 `node scripts/check-state.mjs`
 
 ## 判据

@@ -910,7 +910,9 @@ function render(){
   if (mod && mod.lifecycle && typeof mod.lifecycle.mount === 'function') {
     unmountCurrentModule(host);
     host.innerHTML = '';
-    mod.lifecycle.mount(host, moduleCtx());
+    const mctx = window.__wbCtx = moduleCtx();
+    mod.lifecycle.mount(host, mctx);
+    if (window.WBTriRail) window.WBTriRail.enhance(host, mctx);
     mountedModuleId = state.view;
   } else {
     if (mountedModuleId) unmountCurrentModule(host);

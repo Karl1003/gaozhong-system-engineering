@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* check-modules.mjs · M1/M2/M3/M4 模块化最小门禁 + 六项原则机检（无依赖） */
+/* check-modules.mjs · M1/M2/M3/M4 模块化最小门禁 + 七项原则机检（无依赖） */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -160,7 +160,7 @@ if (m1m4Fail) {
   console.log('check-modules：M1/M2/M3/M4 module contract PASS');
 }
 
-// ---------- 六项原则机检 ----------
+// ---------- 七项原则机检 ----------
 // 阈值理由：
 //  模块文件 ≤ 800 行——一个模块只回答一个主问题，沿用 M1-M4 today<800 口径；
 //  顶层业务文件 ≤ 1500 行——认知负荷上限；src/data.js 为 build-data.mjs 生成物，不参与行数考核；
@@ -323,6 +323,41 @@ if (!only || only === '统一性') {
     `id 违规 ${idBad.length}；模块级裸 hex ${moduleHex.length}`, [...idBad, ...moduleHex, ...legacyHex]);
 }
 
+// 7 工程化：版本四处同源；构建 DAG 与闸门目录脚本可定位；模块归属登记完整
+if (!only || only === '工程化') {
+  const version = readFileSync(join(APP, 'VERSION'), 'utf8').trim();
+  const wb = JSON.parse(readFileSync(join(APP, 'config', 'workbench.json'), 'utf8'));
+  const idxVer = (html.match(/window\.APP_VERSION="([^"]+)"/) || [])[1] || '';
+  let statusVer = '';
+  try { statusVer = JSON.parse(readFileSync(join(APP, 'status.json'), 'utf8')).version || ''; } catch (e) { statusVer = ''; }
+  const verIssues = [];
+  if (!version) verIssues.push('VERSION 为空');
+  if ((wb.product || {}).version !== version) verIssues.push(`workbench.json ${(wb.product || {}).version || '空'} ≠ VERSION ${version}`);
+  if (idxVer !== version) verIssues.push(`index.html ${idxVer || '空'} ≠ VERSION ${version}`);
+  if (statusVer !== version) verIssues.push(`status.json ${statusVer || '空'} ≠ VERSION ${version}`);
+  const scriptIssues = [];
+  const checkCmd = (label, cmdText) => {
+    const files = [...String(cmdText || '').matchAll(/(?:[\w.-]+[\\/])*scripts[\\/][A-Za-z0-9_.-]+\.(?:mjs|js|ps1|py)/g)].map(m => m[0].replace(/\\/g, '/'));
+    if (!files.length) scriptIssues.push(`${label} 未绑定脚本`);
+    files.forEach(s => { if (!existsSync(join(APP, s))) scriptIssues.push(`${label} 缺 ${s}`); });
+  };
+  const dag = JSON.parse(readFileSync(join(APP, 'contracts', 'build-dag.json'), 'utf8'));
+  const nodes = dag.nodes || [];
+  if (!nodes.length) scriptIssues.push('build-dag 无节点');
+  nodes.forEach(n => checkCmd(`build:${n.id}`, (n.cmd || []).join(' ')));
+  const gates = JSON.parse(readFileSync(join(APP, 'contracts', 'gate-catalog.json'), 'utf8')).gates || [];
+  if (!gates.length) scriptIssues.push('gate-catalog 无闸门');
+  gates.forEach(g => checkCmd(`gate:${g.id}`, g.cmd || ''));
+  const own = JSON.parse(readFileSync(join(APP, 'contracts', 'module-ownership.json'), 'utf8'));
+  const owned = new Set([...(own.shared || []), ...((own.packages || []).flatMap(p => p.files || []))]);
+  const moduleDir = join(APP, 'src', 'modules');
+  const moduleFiles = existsSync(moduleDir) ? readdirSync(moduleDir).filter(n => n.endsWith('.js')).map(n => `src/modules/${n}`) : [];
+  const unowned = moduleFiles.filter(f => !owned.has(f));
+  const engLines = [...verIssues, ...scriptIssues, ...unowned.map(f => `模块未登记归属 ${f}`)];
+  record('工程化', verIssues.length === 0 && scriptIssues.length === 0 && unowned.length === 0,
+    `版本同源 ${verIssues.length === 0 ? '是' : '否'}；构建节点 ${nodes.length} / 闸门 ${gates.length} 脚本有效；未登记模块 ${unowned.length}`, engLines);
+}
+
 let sixFail = 0;
 for (const r of six) {
   const head = `${r.pass ? 'PASS' : 'FAIL'} [${r.name}] ${r.count}`;
@@ -330,5 +365,5 @@ for (const r of six) {
   r.lines.forEach(l => console.log('    - ' + l));
   if (!r.pass) sixFail++;
 }
-console.log(`六项原则：${six.length - sixFail}/${six.length} PASS`);
+console.log(`七项原则：${six.length - sixFail}/${six.length} PASS`);
 if (m1m4Fail > 0 || sixFail > 0) process.exit(1);

@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-17",
-  "version": "4.4.0-M5D70",
+  "version": "4.5.0-M5D71",
   "gates": [
     {
       "id": "generated",
@@ -96,7 +96,7 @@ window.WB_ENGINEERING =
       "id": "modules",
       "name": "模块大小",
       "cmd": "node scripts/check-modules.mjs",
-      "purpose": "模块契约与六项原则机检 6/6",
+      "purpose": "模块契约与七项原则机检 7/7（含工程化）",
       "ok": null
     },
     {
@@ -461,7 +461,7 @@ window.WB_ENGINEERING =
     },
     {
       "id": "U-85",
-      "title": "六项原则 Skill 等待真实学习反馈触发首轮迭代（2026-12-17 立）",
+      "title": "七项原则 Skill 等待真实学习反馈触发首轮迭代（2026-12-17 立）",
       "tag": "开",
       "checkedAt": "2026-12-17（v2 与周报已落地，未触发 Skill 更新）"
     },
@@ -523,6 +523,11 @@ window.WB_ENGINEERING =
   "decisions": [
     {
       "date": "2026-12-17",
+      "title": "V4.5 三位一体联动与第七项原则工程化（M5D71）",
+      "decision": "新增 defer 联动层 src/tri-rail.js（不计同步载荷）：解行相应节详情顶部四步路径解→行→相→应、底部更多入口条，知识/卡/板块/学科/专题/工具/法依程式各页统一三格联动栏；知识节无显式板块链时按节名/章名匹配本科板块，专题矩阵待补格改·并修复超宽，工具卡只挂1个主板块+专题。新增第七项原则工程化：总纲 v2.2 §3.7、七项原则执行清单 v1.3、principle-engineering Skill，check-modules 增工程化机检（版本四处同源、构建DAG与21项闸门脚本有效、模块归属完整）输出七项。版本升 4.5.0-M5D71。"
+    },
+    {
+      "date": "2026-12-17",
       "title": "M5D70 统一操作坞与成套编排动效",
       "decision": "右下角只保留一个 #wbDock（取用+问一问并排胶囊，面板互斥并贴坞上方 16px）；取用读当前页上下文并支持 HTML/Markdown；编排动效只在 depth.css 第 14 节、进场用 animation-fill-mode:backwards 不占 transform；工具页卡片按内容高度排布。"
     },
@@ -530,11 +535,6 @@ window.WB_ENGINEERING =
       "date": "2026-12-17",
       "title": "V4.3 显示与信息排版整改（M5D69）",
       "decision": "信息按「先结论/结构，再细节，配图按需」排布；全局版式覆盖统一落 `styles/read.css`（最后加载、不改基底令牌），细则唯一源 `docs/信息显示与排版规范.md`；逻辑地图与结构图只用文字节点与连线，禁止任何 `<image>`/`<img>`/`<foreignObject>`，解行相应 `data-kn-map` 必须排在配图之前；卡片/实验卡/深化视图/节详情配图默认用 `<details>` 收起，`#figures` 配图库作为唯一集中看图入口；右栏重复「原则」卡移除；`check-render` 增地图无图与结构图顺序判据。本轮只做基础显示层与关键路径，模块级逐页精修立 `U-95` 继续。"
-    },
-    {
-      "date": "2026-12-17",
-      "title": "V4.2 专题化内容架构与三区三桥（M5D68）",
-      "decision": "专题不新增顶层产品域，归「解行相应」；路由 `#subject/<CODE>/topic` 与 `#topic/<id>`；五类模板（object-matrix / process-condition / method-variant / text-item / writing-block）不搞六科同构；首例数学·函数专题按人教A版必修第一册（B 版只作方法补充）；既有卡/题/图/方法/工具只引用不复制，缺口如实写待补；专题数据按学科分片、defer 加载，不增首屏同步载荷；工具反向索引用 `content/topics` 的 `toolEdges` 构建生成 `data/topic-tools.js`，工具产出只作候选稿落收件箱；`contracts/tri-bridge.json` 为六桥唯一契约，法依程式只读投影「三桥／人的系统」，`记录.jsonl` 留本地且浏览器不直接写；新增 `check-topics.mjs` 为第 21 项闸门，构建 DAG 13 节点，`check-render` 34 条路径。"
     }
   ]
 };

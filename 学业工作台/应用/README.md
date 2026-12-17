@@ -28,15 +28,15 @@
 
 - **学情驾驶舱 `#progress`**：六科看板（作答/正确率/错题待清/今日任务/今日课表/到期复习/语文必背）、今日执行、近 7 日作答节奏与「下一步先做哪件」；动作直达「练 5 题 / 看学科 / 必背 / 开始任务 / 开始复习」；支持「复制学习摘要」与「导出 JSON」，衔接 AI 补录。入口：总览页头「学情 · 周报」、侧栏「学情 · 周报」。
 - **学习记录 v2 与周报**：`study-backfill` 新写 `study-note/v2`（可选 `node/card/act/result/wrong/sec/due/plan`，旧 v1 行不改）；练错默认次日到期、同一节点连续错 +3 天；`应用/scripts/study-report.mjs` 只读 `记录.jsonl` 输出闭环率、首次正确率、D7 保持率并写 `week-YYYYWww.md`，空样本写 n/a。
-- **工程透明**：`contracts/gate-catalog.json` 登记全量 20 项闸门；法依程式「工程推进」面板显示全部 20 项目录，并标出构建期实测的契约/路径两项（其余由 `check-all.ps1` 统一跑，不把未跑写成 PASS）。
-- **性能与原则**：`cursor-fx.js`、`reading.js` 改 `defer` 守住首屏载荷预算；新增 `src/modules/progress.js` 与 `styles/module-progress.css`，模块契约、归属、渲染路径与 `check-modules` 顺序同步；六项原则机检 6/6 PASS。
+- **工程透明**：`contracts/gate-catalog.json` 登记全量 21 项闸门；法依程式「工程推进」面板显示全部 21 项目录，并标出构建期实测的契约/路径两项（其余由 `check-all.ps1` 统一跑，不把未跑写成 PASS）。
+- **性能与原则**：`cursor-fx.js`、`reading.js` 改 `defer` 守住首屏载荷预算；新增 `src/modules/progress.js` 与 `styles/module-progress.css`，模块契约、归属、渲染路径与 `check-modules` 顺序同步；七项原则机检 7/7 PASS。
 
 ## 上一版（3.21.30-M5D65）
 
 - 学习闭环：今日课表每一节可一键转今日任务（也可用「课表转任务」批量转，不重复）；任务带学科，点「开始」直接进入对应学科页。
 - 今日推进跟随课表：总览默认选中今日课表当前/下一节的学科推荐，并在卡片上显示课表安排；推荐条目可一键「接到今日任务」。
 - 任务编辑器新增「关联学科」，手动任务也能开始即进入学科页；任务卡显示学科标签。
-- 六项原则独立 Skill：`本地AGENTS/.skills/principle-{practicality,systematic,modularity,minimalism,integration,unification}`，每条原则一份判据、机检命令、反例与变更记录；`workbench-evolve` 扫描加入学习记录、工作流运行和原则 Skill 状态，按反馈定位该改哪条 Skill。
+- 七项原则独立 Skill：`本地AGENTS/.skills/principle-{practicality,systematic,modularity,minimalism,integration,unification,engineering}`，每条原则一份判据、机检命令、反例与变更记录；`workbench-evolve` 扫描加入学习记录、工作流运行和原则 Skill 状态，按反馈定位该改哪条 Skill。
 
 ## 上一版（3.21.29-M5D64）
 - 学习入口收口：语文/英语学科页页头新增「必背 N / 应用文与续写 6 类」入口；语文必背仍在 `#subject/YW/recite`；教材目录（课本线）默认展开，数学/物理/化学/生物目录按章节显示；节页按钮纠正为「练本板块题」。
@@ -58,7 +58,7 @@
 
 ## 接手入口
 
-先读 `docs/目录总账.md`、`docs/六项原则执行清单.md`、`docs/风格契约.md`，再看 `contracts/module-contract.json`。任何模块改动后运行：
+先读 `docs/目录总账.md`、`docs/七项原则执行清单.md`、`docs/风格契约.md`，再看 `contracts/module-contract.json`。任何模块改动后运行：
 
 ```powershell
 python scripts/check-engineering-contract.py

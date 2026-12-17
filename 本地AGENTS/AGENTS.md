@@ -90,7 +90,8 @@ pwsh 本地AGENTS\工具\auto-run.ps1 -Mode report   # 看状态与指纹
 Skill 源 `本地AGENTS\.skills\`；未自动加载时直接读对应 `SKILL.md`。
 
 - 操作入口：`gaozhong-system-workbench`（开发/构建/排障/目录定位）、`workbench-fx`（外观动效，带 `check-fx.mjs`）、`workbench-bridge`（桥接）、`workbench-evolve`（复盘、扫描提案、受控变更与回滚）。
-- 工程自动化：`engineering-playbook`（工程经验与交付手册）、`workflow-automation`（能力注册表、工作流与条件自动运行）、`skill-packager`（项目 Skill 校验、分包打包到 `发布/技能包/`）。
+- 工程自动化：`engineering-playbook`（工程经验与交付手册）、`workflow-automation`（能力注册表、工作流与条件自动运行；先看「技能与工作流选择表」）、`skill-packager`（项目 Skill 校验、分包打包到 `发布/技能包/`）、`topic-build`（内容线专题生产）。
+- 通用教材处理（不属于工作台产品技能，不进自动巡检）：`textbook-symbols`（符号清洗）、`textbook-figures`（教材配图抽取回插）。
 - 规则/内容：`gongkai-hexian`（开工法治三件套）、`project-memory-keeper`、`legislation-drafting`、`study-backfill`、`waibao-dispatch`、`workbench-content`。
 - 七项原则：`principle-practicality / systematic / modularity / minimalism / integration / unification / engineering`；反馈改哪条先读哪条。
 

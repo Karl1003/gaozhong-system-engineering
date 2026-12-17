@@ -1,9 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://local/gaokao-system/topic.schema.json",
-  "title": "学业工作台专题契约 v1",
-  "description": "专题层只存结构、字段说明、引用 id 与缺口；不抄卡片正文；自产习题已隔离，不在专题内引用。专题归解行相应；toolEdges 是到巧传成范现有工具的显式边。追溯：收件箱/20261217-专题化内容架构/说明.md §三。",
-  "$ref": "#/$defs/topic",
+  "title": "学业工作台专题契约 v2（面 / 注 / 深 三层）",
+  "description": "专题层只存结构、面层短信息、悬停注、深读解释、引用 id 与缺口；不抄卡片正文、不建第二套题库。面=只显术语与符号；注=悬停/聚焦时的括号白话；深=右键面板里的定义与解释。专题归解行相应；toolEdges 是到巧传成范现有工具的显式边。追溯：收件箱/20261217-专题化内容架构/说明.md §三、呈现契约.md。",
   "$defs": {
     "id": {
       "type": "string",
@@ -11,10 +10,15 @@
       "pattern": "^[A-Z]{2}-T-[A-Z0-9]+(-[A-Z]+[0-9]{2,}|-[0-9]{2,})?$",
       "description": "内部编号，不上前台；<学科码>-T-<专题简称>[-<块>-<序号>]。永不复用。"
     },
+    "level": {
+      "enum": ["core", "minor"],
+      "description": "core=面上主信息；minor=次要信息，默认收起。"
+    },
     "refs": {
       "type": "object",
       "properties": {
         "cards": { "type": "array", "items": { "type": "string" } },
+        "quiz": { "type": "array", "items": { "type": "string" } },
         "figures": { "type": "array", "items": { "type": "string" } },
         "methods": { "type": "array", "items": { "type": "string" } },
         "tools": { "type": "array", "items": { "type": "string" } },
@@ -25,18 +29,30 @@
     "gap": {
       "type": "array",
       "items": { "type": "string" },
-      "description": "想给但还没有的：card / figure / methodRef / card:<名称> 等，如实登记不编内容；自产题已隔离，不再登记 quiz 缺口。"
+      "description": "想给但还没有的：card / quiz / figure / methodRef / card:<名称> 等，如实登记不编内容。"
+    },
+    "deep": {
+      "type": "object",
+      "properties": {
+        "detail": { "type": "string", "description": "定义/解释文段（右键面板首选）" },
+        "algebra": { "type": "array", "items": { "type": "string" } },
+        "graph": { "type": "array", "items": { "type": "string" } },
+        "steps": { "type": "array", "items": { "type": "string" } },
+        "pitfalls": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false,
+      "description": "右键「深读面板」内容；可空但 gap 必须登记缺什么。"
     },
     "dimension": {
       "type": "object",
-      "required": ["id", "name", "question", "algebra", "graph", "pitfall", "refs"],
+      "required": ["id", "term", "gloss", "deep", "refs"],
       "properties": {
         "id": { "$ref": "#/$defs/id" },
-        "name": { "type": "string" },
-        "question": { "type": "string" },
-        "algebra": { "type": "string" },
-        "graph": { "type": "string" },
-        "pitfall": { "type": "string" },
+        "term": { "type": "string", "description": "面：规范术语" },
+        "sym": { "type": "string", "description": "面：符号/公式，短" },
+        "gloss": { "type": "string", "description": "注：悬停/聚焦时的一句白话" },
+        "deep": { "$ref": "#/$defs/deep" },
+        "level": { "$ref": "#/$defs/level" },
         "refs": { "$ref": "#/$defs/refs" },
         "gap": { "$ref": "#/$defs/gap" }
       },
@@ -44,10 +60,12 @@
     },
     "cell": {
       "type": "object",
-      "required": ["dim", "note", "refs"],
+      "required": ["dim", "line", "refs"],
       "properties": {
         "dim": { "$ref": "#/$defs/id" },
-        "note": { "type": "string" },
+        "line": { "type": "string", "description": "面：这一格的一句话结论（只放主信息）" },
+        "gloss": { "type": "string", "description": "注：这一格的悬停补充" },
+        "level": { "$ref": "#/$defs/level" },
         "refs": { "$ref": "#/$defs/refs" },
         "gap": { "$ref": "#/$defs/gap" }
       },
@@ -55,12 +73,15 @@
     },
     "entity": {
       "type": "object",
-      "required": ["id", "name", "role", "form", "refs", "cells"],
+      "required": ["id", "term", "role", "sym", "gloss", "refs", "cells"],
       "properties": {
         "id": { "$ref": "#/$defs/id" },
-        "name": { "type": "string" },
+        "term": { "type": "string" },
         "role": { "enum": ["基本初等函数", "组合对象", "模型函数", "对象", "过程", "方法", "语篇", "文体"] },
-        "form": { "type": "string" },
+        "sym": { "type": "string", "description": "面：解析式/符号/公式" },
+        "gloss": { "type": "string" },
+        "deep": { "$ref": "#/$defs/deep" },
+        "level": { "$ref": "#/$defs/level" },
         "refs": { "$ref": "#/$defs/refs" },
         "cells": { "type": "array", "items": { "$ref": "#/$defs/cell" } },
         "gap": { "$ref": "#/$defs/gap" }
@@ -69,14 +90,15 @@
     },
     "combo": {
       "type": "object",
-      "required": ["id", "name", "kind", "what", "algebra", "graph", "refs"],
+      "required": ["id", "term", "kind", "gloss", "deep", "refs"],
       "properties": {
         "id": { "$ref": "#/$defs/id" },
-        "name": { "type": "string" },
+        "term": { "type": "string" },
         "kind": { "type": "string" },
-        "what": { "type": "string" },
-        "algebra": { "type": "string" },
-        "graph": { "type": "string" },
+        "sym": { "type": "string" },
+        "gloss": { "type": "string" },
+        "deep": { "$ref": "#/$defs/deep" },
+        "level": { "$ref": "#/$defs/level" },
         "refs": { "$ref": "#/$defs/refs" },
         "gap": { "$ref": "#/$defs/gap" }
       },
@@ -84,15 +106,14 @@
     },
     "exam": {
       "type": "object",
-      "required": ["id", "name", "form", "what", "steps", "algebra", "graph", "refs"],
+      "required": ["id", "term", "form", "gloss", "deep", "refs"],
       "properties": {
         "id": { "$ref": "#/$defs/id" },
-        "name": { "type": "string" },
-        "form": { "type": "string" },
-        "what": { "type": "string" },
-        "steps": { "type": "array", "items": { "type": "string" } },
-        "algebra": { "type": "string" },
-        "graph": { "type": "string" },
+        "term": { "type": "string" },
+        "form": { "type": "string", "description": "面：选择/填空/解答" },
+        "gloss": { "type": "string" },
+        "deep": { "$ref": "#/$defs/deep" },
+        "level": { "$ref": "#/$defs/level" },
         "refs": { "$ref": "#/$defs/refs" },
         "gap": { "$ref": "#/$defs/gap" }
       },
@@ -100,12 +121,14 @@
     },
     "method": {
       "type": "object",
-      "required": ["id", "name", "when", "steps", "refs"],
+      "required": ["id", "term", "gloss", "steps", "refs"],
       "properties": {
         "id": { "$ref": "#/$defs/id" },
-        "name": { "type": "string" },
-        "when": { "type": "string" },
-        "steps": { "type": "array", "items": { "type": "string" } },
+        "term": { "type": "string" },
+        "gloss": { "type": "string" },
+        "steps": { "type": "array", "items": { "type": "string" }, "description": "面：至多 4 步短句" },
+        "deep": { "$ref": "#/$defs/deep" },
+        "level": { "$ref": "#/$defs/level" },
         "refs": { "$ref": "#/$defs/refs" },
         "gap": { "$ref": "#/$defs/gap" }
       },
@@ -124,20 +147,56 @@
     },
     "topic": {
       "type": "object",
-      "required": ["schemaVersion", "kind", "id", "subject", "title", "archetype", "volume", "boardIds", "status", "summary", "dimensions", "entities", "combos", "exam", "methods", "toolEdges"],
+      "required": ["schemaVersion", "kind", "id", "subject", "title", "archetype", "volume", "boardIds", "status", "summary", "essence", "chain", "dimensions", "entities", "combos", "exam", "methods", "toolEdges"],
       "properties": {
-        "schemaVersion": { "const": 1 },
+        "schemaVersion": { "const": 2 },
         "kind": { "const": "topic" },
         "id": { "$ref": "#/$defs/id" },
         "subject": { "enum": ["SX", "WL", "HX", "SW", "YW", "YY"] },
         "title": { "type": "string" },
-        "archetype": { "enum": ["object-matrix", "process-condition", "method-variant", "text-item", "writing-block"] },
+        "archetype": { "enum": ["object-dossier", "object-matrix", "process-condition", "method-variant", "text-item", "writing-block"] },
+        "face": { "enum": ["term-zh", "term-en", "term-symbol", "term-text"], "description": "题面约定：默认按学科（数学/物理/生物=term-zh，化学=term-en，语文=term-text，英语=term-en）" },
         "volume": { "type": "string" },
         "boardIds": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
         "chapterIds": { "type": "array", "items": { "type": "string" } },
         "status": { "enum": ["draft", "active", "archived"] },
         "note": { "type": "string" },
         "summary": { "type": "string" },
+        "essence": { "type": "string", "description": "信息本质：一句话说透这个专题真正在教的关系/规律（不是内容目录），前端显示在标题下。" },
+        "revision": { "type": "integer", "minimum": 1, "description": "专题草案修订号，每次补充修改递增。" },
+        "updated": { "type": "string", "description": "最近修订日期 YYYY-MM-DD。" },
+        "openSlots": {
+          "type": "array",
+          "description": "补充修改接口：待后续内容线/资源线/方法线/工具线回填的具名槽位；填好后把 status 改 filled，不必删。",
+          "items": {
+            "type": "object",
+            "required": ["id", "kind", "name", "at", "status", "accept"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "kind": { "enum": ["card", "figure", "method", "tool", "quiz", "text"] },
+              "name": { "type": "string", "description": "前端显示的中文真实名，不写编号。" },
+              "at": { "type": "array", "items": { "$ref": "#/$defs/id" }, "minItems": 1 },
+              "status": { "enum": ["open", "filled"] },
+              "accept": { "type": "string", "description": "回填验收条件：填什么、填完检查什么。" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "chain": {
+          "type": "array",
+          "minItems": 3,
+          "description": "逻辑链条：串起专题全部块的主推理链；每一步是可点击的节点，hover 显示 ask，click 定位到 at 指向的块。",
+          "items": {
+            "type": "object",
+            "required": ["term", "ask", "at"],
+            "properties": {
+              "term": { "type": "string", "description": "面：这一步的短名（≤16 字，动词开头）。" },
+              "ask": { "type": "string", "description": "注：这一步要回答的问题/判断（一句话）。" },
+              "at": { "type": "array", "items": { "$ref": "#/$defs/id" }, "minItems": 1, "description": "这一步要看的块（维度/对象/综合/应试/方法 id）。" }
+            },
+            "additionalProperties": false
+          }
+        },
         "dimensions": { "type": "array", "items": { "$ref": "#/$defs/dimension" } },
         "entities": { "type": "array", "items": { "$ref": "#/$defs/entity" } },
         "combos": { "type": "array", "items": { "$ref": "#/$defs/combo" } },

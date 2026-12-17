@@ -24,9 +24,19 @@
       "description": "内容源仓、学习补录、互连导入与外包协作。",
       "skills": [
         "workbench-content",
+        "topic-build",
         "study-backfill",
         "workbench-bridge",
         "waibao-dispatch"
+      ]
+    },
+    {
+      "id": "textbook-processing",
+      "name": "教材资料处理包（通用）",
+      "description": "不属于学业工作台产品技能的通用教材处理能力：只在教材 Markdown 符号清洗、配图抽取时使用；不参与工作台路由与自动巡检。",
+      "skills": [
+        "textbook-symbols",
+        "textbook-figures"
       ]
     },
     {

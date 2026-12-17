@@ -36,27 +36,27 @@ window.WB_TRI_BRIDGE = {
       "metrics": [
         {
           "label": "专题",
-          "value": 1
+          "value": 7
         },
         {
           "label": "专题格",
-          "value": 11
+          "value": 60
         },
         {
           "label": "有卡题的格",
-          "value": 10
+          "value": 60
         },
         {
           "label": "结构缺口",
-          "value": 51
+          "value": 330
         },
         {
           "label": "工具边",
-          "value": 4
+          "value": 23
         },
         {
           "label": "待补工具",
-          "value": 3
+          "value": 1
         }
       ]
     },
@@ -82,11 +82,11 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "已挂专题的工具",
-          "value": 4
+          "value": 7
         },
         {
           "label": "显式工具边",
-          "value": 4
+          "value": 23
         }
       ]
     },
@@ -131,7 +131,7 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "结构缺口",
-          "value": 51
+          "value": 330
         }
       ]
     },
@@ -163,7 +163,7 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "专题",
-          "value": 1
+          "value": 7
         },
         {
           "label": "教材口径",
@@ -253,16 +253,16 @@ window.WB_TRI_BRIDGE = {
       "cardsTotal": 1884,
       "quiz": 0,
       "quizQuarantined": 1123,
-      "topics": 1,
-      "topicCells": 11,
-      "topicFilledCells": 10,
-      "topicGaps": 51
+      "topics": 7,
+      "topicCells": 60,
+      "topicFilledCells": 60,
+      "topicGaps": 330
     },
     "toolbox": {
       "tools": 17,
-      "toolsWithTopicEdges": 4,
-      "topicEdges": 4,
-      "topicNeeds": 3,
+      "toolsWithTopicEdges": 7,
+      "topicEdges": 23,
+      "topicNeeds": 1,
       "skills": 24,
       "workflows": 9
     },
@@ -303,25 +303,9 @@ window.WB_TRI_BRIDGE = {
         "topicId": "SX-T-FX",
         "subject": "SX",
         "topicTitle": "函数专题",
-        "label": "对称性",
-        "kind": "维度",
-        "why": "对称性暂无承接工具，可扩展 graph 或另立工具边"
-      },
-      {
-        "topicId": "SX-T-FX",
-        "subject": "SX",
-        "topicTitle": "函数专题",
         "label": "周期性",
         "kind": "维度",
         "why": "周期性暂无承接工具，可扩展 graph 或另立工具边"
-      },
-      {
-        "topicId": "SX-T-FX",
-        "subject": "SX",
-        "topicTitle": "函数专题",
-        "label": "迭代（递推与周期）",
-        "kind": "方法",
-        "why": "迭代（递推与周期）暂无承接工具，可扩展 graph 或另立工具边"
       }
     ],
     "note": "空样本保持 null/0；不把估算写成事实。"

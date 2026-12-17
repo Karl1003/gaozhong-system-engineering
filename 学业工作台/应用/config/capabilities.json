@@ -1,7 +1,7 @@
 {
   "schema": "workbench/capability-registry/v1",
   "generated": "2026-12-17",
-  "version": "4.6.0-M5D75",
+  "version": "4.7.0-M5D76",
   "counts": {
     "modules": 18,
     "zones": 3,
@@ -12,7 +12,7 @@
     "skins": 0,
     "sharedApis": 8,
     "skills": 24,
-    "projectSkills": 21,
+    "projectSkills": 24,
     "workflows": 9
   },
   "content": {
@@ -654,6 +654,21 @@
       "description": "学习补录：用户在学习过程中发来零散学习信息（错题、疑问、要点、待办、复盘）时，转换为结构化学习记录并写入台账；也处理用户粘贴的「学习速记」文本或导出 JSON。用户说「记一下」「补录」「今天学到」「这题错了」「这里不会」「帮我记进工作台」等…"
     },
     {
+      "id": "textbook-figures",
+      "name": "textbook-figures",
+      "description": ""
+    },
+    {
+      "id": "textbook-symbols",
+      "name": "textbook-symbols",
+      "description": "学科教材 Markdown 的符号统一处理（单一入口）：数学公式乱码与全角、物理量下标（v0→v₀）、化学式下标（FeCl3→FeCl₃、Fe(OH)3→Fe(OH)₃）、语文角标注释（短歌行^a→[^p65a] 标准脚注）。处理教材特殊符…"
+    },
+    {
+      "id": "topic-build",
+      "name": "topic-build",
+      "description": "给学业工作台的内容线派「学科专题」：从板块、真实卡片/方法/工具 id 出发，按 topic.schema.json v2 产出专题草案、缺口与工具边，再由主线并库并跑 check-topics。用户说做某板块专题、继续下一批专题、补专题缺…"
+    },
+    {
       "id": "waibao-dispatch",
       "name": "外包派单",
       "description": "把一件活派给本机之外的模型或平台（百度搭子 DuMate、GLM/Z Code、Kimi、Deepseek、Trae、Qoder、Copilot、网页版大模型等）时使用；默认能外包就外包，百度搭子可频繁派单。用户说外包、派单、交给XX做、让…"
@@ -724,6 +739,7 @@
       "steps": [
         "registry.capabilities",
         "gate.contract",
+        "gate.topics",
         "gate.library"
       ]
     },

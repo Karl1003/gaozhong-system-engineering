@@ -43,10 +43,7 @@ function statsOf(t) {
     methods: (t.methods || []).length,
     toolEdges: (t.toolEdges || []).length,
     cells: cells.length,
-    filledCells: cells.filter(c => {
-      const r = c.refs || {};
-      return (r.cards || []).length + (r.figures || []).length + (r.methods || []).length > 0;
-    }).length,
+    filledCells: cells.filter(c => typeof c.line === 'string' && c.line.trim()).length,
     gaps: gaps.length
   };
 }
@@ -69,7 +66,7 @@ const toolIndex = readJson(path.join(CONTENT, 'indexes', 'tool-index.json'));
 const toolMeta = Object.fromEntries((toolIndex.tools || []).map(t => [t.id, { id: t.id, title: t.title, group: t.group }]));
 
 const index = {
-  schemaVersion: 1,
+  schemaVersion: 2,
   kind: 'topic-index',
   generatedFrom: 'content/topics',
   subjectOrder: SUBJECT_ORDER,
@@ -98,11 +95,11 @@ const tools = {};
 const needs = [];
 for (const t of topics) {
   const labels = new Map();
-  (t.dimensions || []).forEach(x => labels.set(x.id, { label: x.name, kind: '维度' }));
-  (t.entities || []).forEach(x => labels.set(x.id, { label: x.name, kind: '对象' }));
-  (t.combos || []).forEach(x => labels.set(x.id, { label: x.name, kind: '综合' }));
-  (t.exam || []).forEach(x => labels.set(x.id, { label: x.name, kind: '应试' }));
-  (t.methods || []).forEach(x => labels.set(x.id, { label: x.name, kind: '方法' }));
+  (t.dimensions || []).forEach(x => labels.set(x.id, { label: x.term || x.name, kind: '维度' }));
+  (t.entities || []).forEach(x => labels.set(x.id, { label: x.term || x.name, kind: '对象' }));
+  (t.combos || []).forEach(x => labels.set(x.id, { label: x.term || x.name, kind: '综合' }));
+  (t.exam || []).forEach(x => labels.set(x.id, { label: x.term || x.name, kind: '应试' }));
+  (t.methods || []).forEach(x => labels.set(x.id, { label: x.term || x.name, kind: '方法' }));
   const covered = new Set();
   (t.toolEdges || []).forEach(edge => {
     const tool = toolMeta[edge.tool] || { id: edge.tool, title: edge.tool, group: '' };
@@ -116,8 +113,8 @@ for (const t of topics) {
   });
   const candidates = [...(t.dimensions || []).map(x => ['维度', x]), ...(t.combos || []).map(x => ['综合', x]), ...(t.exam || []).map(x => ['应试', x]), ...(t.methods || []).map(x => ['方法', x])];
   for (const [kind, item] of candidates) {
-    if (covered.has(item.id) || !NEED_RE.test(item.name || '')) continue;
-    needs.push({ topicId: t.id, subject: t.subject, topicTitle: t.title, at: item.id, label: item.name, kind, why: `${item.name}暂无承接工具，可扩展 graph 或另立工具边` });
+    if (covered.has(item.id) || !NEED_RE.test(item.term || item.name || '')) continue;
+    needs.push({ topicId: t.id, subject: t.subject, topicTitle: t.title, at: item.id, label: item.term || item.name, kind, why: `${item.term || item.name}暂无承接工具，可扩展 graph 或另立工具边` });
   }
 }
 
@@ -143,7 +140,7 @@ writeJs('topic-index.js', `/* 自动生成，勿手改：scripts/build-topics.mj
 for (const code of SUBJECT_ORDER) {
   if (!bySubject[code].length) continue;
   const clean = bySubject[code].map(({ _file, ...rest }) => rest);
-  const data = { schemaVersion: 1, subject: code, name: SUBJECT_NAME[code], topics: clean };
+  const data = { schemaVersion: 2, subject: code, name: SUBJECT_NAME[code], topics: clean };
   writeJs(`topic-${code}.js`, `/* 自动生成，勿手改：scripts/build-topics.mjs · 源 content/topics/${code} */\nwindow.WB_TOPICS = window.WB_TOPICS || {};\nwindow.WB_TOPICS[${JSON.stringify(code)}] = ${JSON.stringify(data, null, 2)};\n`);
 }
 writeJs('topic-tools.js', `/* 自动生成，勿手改：scripts/build-topics.mjs · 源 content/topics + content/indexes/tool-index.json */\nwindow.WB_TOPIC_TOOLS = ${JSON.stringify(topicTools, null, 2)};\n`);

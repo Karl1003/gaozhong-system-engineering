@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-17",
-  "version": "4.6.0-M5D75",
+  "version": "4.7.0-M5D76",
   "gates": [
     {
       "id": "generated",
@@ -517,6 +517,11 @@ window.WB_ENGINEERING =
   "decisions": [
     {
       "date": "2026-12-17",
+      "title": "专题 v2 六科并库与 Skill 分层（M5D76）",
+      "decision": "内容线 7 份专题草案并入 content/topics（6 科 7 active，schema v2），专题视图按面/注/深三层与逻辑链渲染，矩阵仅在对象×维度按格区分时使用；项目 Skill 分产品/内容与通用教材处理两层，textbook-symbols、textbook-figures 不属工作台产品且不进自动巡检；技能与工作流选择先看 workflow-automation 路由表。"
+    },
+    {
+      "date": "2026-12-17",
       "title": "工作流自动化、技能打包与反馈自进化（M5D75）",
       "decision": "新增 engineering-playbook、workflow-automation、skill-packager 三个项目 Skill（共 21 个）；skill-packs.json 定义 core-engineering/content-learning/quality-principles/all 四个包并打包到 学业工作台/发布/技能包/（不入库）；config/skills.json 24 条能力、workflows.json 9 条工作流，run-workflow.mjs 增 --validate/--list/--trigger，build-config.ps1 构建期校验能力与技能格式；auto-plan.json + 工具/auto-run.ps1 按周/技能变化/源码变化/日检条件触发并写 自动化状态.json（本机每日 20:30 任务可选 InstallTask，不自动部署、不处理手机版）；workbench-evolve 扫描写 进化扫描.json 与 docs/反馈与提案.md，apply-skill-change.mjs 提供单替换补丁、归档备份、Skill变更.jsonl 与哈希核对回滚，当前为自动观测提案+人工确认应用的局部自进化，全面无人值守未开放。"
     },
@@ -524,11 +529,6 @@ window.WB_ENGINEERING =
       "date": "2026-12-17",
       "title": "自产题库整体隔离与练习口径收口（M5D74）",
       "decision": "自产 1,123 题与 99 条板块题组迁入 content/quarantine/quiz/，只作隔离资料与统计参考，不得作为练习、押题、答案依据或推荐；活动区 0 题，不构建、不判分、不推荐、不进搜索与进度、不进导出。正式练习以教材习题、学校试卷与历年真题为准；今后若新增习题必须对齐湖北卷真题口径并先定验收闸门，不得直接回流活动区。"
-    },
-    {
-      "date": "2026-12-17",
-      "title": "工程规划与建设文档按 4.5 现状对齐",
-      "decision": "工程规划现行入口统一为学业工作台/规划/治理索引.md；2026-12-15/16 旧方案只作历史证据并加横幅，不再按产出物、应用-v2、工作台规划等旧路径施工；现行版本、构建节点、闸门数与路线图只写 4.5.0-M5D71 实测口径（13 节点/21 项/34 路径）。"
     }
   ]
 };

@@ -18,6 +18,22 @@ description: 维护学业工作台的 skill 注册表、工作流与自动运行
 
 概念区分：项目 Skill（`本地AGENTS/.skills/`）是给人和 AI 看的方法；`config/skills.json` 里的 skill 是**可执行命令**；工作流只引用能力 id，不复制命令。
 
+## 先选对技能与工作流
+
+| 当前任务 | 先读哪个技能 | 用哪条工作流/命令 |
+| --- | --- | --- |
+| 改工作台源码、配置、构建、闸门 | `gaozhong-system-workbench`、`engineering-playbook` | `workbench-capability-loop`；收尾 `build-all -VerifyIdempotent` + `check-all` |
+| 写或并专题源 | `topic-build`、`workbench-content` | `gate.topics` → `content-intake` → 全量 `gate.all` |
+| 改内容卡、板块、引用 | `workbench-content`、`workbench-bridge` | `content-intake` → `workbench-capability-loop` |
+| 改项目 Skill / 打包 | `skill-packager`、`workflow-automation` | `skill-release`（校验→打包→扫描） |
+| 做复盘、提案、受控改 Skill | `workbench-evolve` | `weekly-evolve` 或 `run-workflow` 后 `apply-skill-change.mjs` |
+| 教材 Markdown 符号/配图 | `textbook-symbols`、`textbook-figures`（**通用教材处理，不是工作台产品技能**） | 不进工作台工作流，不自动巡检 |
+| 外包可判定、只读回稿任务 | `waibao-dispatch` | `outsource-first` |
+| 学习记录补录 | `study-backfill` | 只写 `工作台账/学习记录/记录.jsonl`，不改产品 |
+| 改外观动效、桥接 | `workbench-fx`、`workbench-bridge` | `workbench-capability-loop` 的专项检查 |
+
+规则：只与本任务相关的技能才读；通用教材处理技能不要拿来改工作台，产品/内容技能也不要拿去批量处理外部教材。
+
 ## 运行与检查
 
 工作目录 `学业工作台/应用`：

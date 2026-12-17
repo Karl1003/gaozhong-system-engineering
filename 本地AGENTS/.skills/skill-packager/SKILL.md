@@ -10,7 +10,7 @@ description: 校验并打包高中系统工程的项目 Skill：检查 frontmatt
 | 事务 | 源 |
 | --- | --- |
 | 项目技能 | `本地AGENTS/.skills/<skill>/SKILL.md`（可带 `scripts/`、`references/`、`assets/`） |
-| 分包定义 | `本地AGENTS/skill-packs.json`（主题包与 `full` 全量包） |
+| 分包定义 | `本地AGENTS/skill-packs.json`（主题包与 `all` 全量包） |
 | 打包脚本 | `本地AGENTS/.skills/skill-packager/scripts/pack-skills.mjs` |
 | 输出目录 | `学业工作台/发布/技能包/`（构建产物，不入库；可重复生成） |
 
@@ -31,7 +31,7 @@ node 本地AGENTS\.skills\skill-packager\scripts\pack-skills.mjs --pack core-eng
 - 每个技能目录必须有 `SKILL.md`，YAML frontmatter 有 `name` 与 `description`，且 `name` 与目录名一致。
 - 技能内不保留 `README.md`、`CHANGELOG.md`、`INSTALLATION_GUIDE.md`、`QUICK_REFERENCE.md`、`*.tmp`、`*.bak` 等废件。
 - `scripts/*.mjs` 必须通过 `node --check`；脚本入口存在且不使用盘符绝对路径写死仓库位置。
-- `skill-packs.json` 中每个主题包引用的 skill 必须存在、包内不重复、不能为空；`full` 自动包含 `.skills` 下全部技能。
+- `skill-packs.json` 中每个主题包引用的 skill 必须存在、包内不重复、不能为空；`all` 自动包含 `.skills` 下全部技能。通用教材处理技能单列 `textbook-processing` 包，不与产品工程技能混用。
 
 ## 输出与验收
 

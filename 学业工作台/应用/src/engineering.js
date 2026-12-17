@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-17",
-  "version": "4.0.0-M5D66",
+  "version": "4.1.0-M5D67",
   "gates": [
     {
       "id": "generated",
@@ -33,7 +33,7 @@ window.WB_ENGINEERING =
       "cmd": "node scripts/check-paths.mjs",
       "purpose": "代码与页面无盘符绝对路径、无退场路径",
       "fail": 0,
-      "warn": 99,
+      "warn": 100,
       "ok": true
     },
     {
@@ -135,6 +135,13 @@ window.WB_ENGINEERING =
       "ok": null
     },
     {
+      "id": "policy",
+      "name": "教材口径",
+      "cmd": "node scripts/check-policy.mjs",
+      "purpose": "湖北新高考语文必背60篇、人教A版数学口径、背诵模板不越界",
+      "ok": null
+    },
+    {
       "id": "library",
       "name": "库同步",
       "cmd": "node scripts/check-library-sync.mjs",
@@ -143,7 +150,7 @@ window.WB_ENGINEERING =
     }
   ],
   "liveGates": 2,
-  "totalGates": 19,
+  "totalGates": 20,
   "pending": [
     {
       "id": "U-02",
@@ -462,9 +469,44 @@ window.WB_ENGINEERING =
       "title": "V4 子智能体审计待逐条收口（2026-12-17 立）",
       "tag": "开",
       "checkedAt": "2026-12-17（清单已登记，未开始逐条收口）"
+    },
+    {
+      "id": "U-88",
+      "title": "学情页尚未读台账/周报（V4.1 学习闭环线 D1，2026-12-17 立）",
+      "tag": "开",
+      "checkedAt": "2026-12-17（V4.1 已登记，未落地）"
+    },
+    {
+      "id": "U-89",
+      "title": "语文必背 60 篇覆盖不足（2026-12-17 立）",
+      "tag": "开",
+      "checkedAt": "2026-12-17（清单已上屏，内容待补）"
+    },
+    {
+      "id": "U-90",
+      "title": "数学与理科范围收口（2026-12-17 立）",
+      "tag": "开",
+      "checkedAt": "2026-12-17（审计完成，待内容批次）"
+    },
+    {
+      "id": "U-91",
+      "title": "答题格式与外部资料待核（2026-12-17 立）",
+      "tag": "开",
+      "checkedAt": "2026-12-17（已在考试分栏标待核，未修复来源）"
+    },
+    {
+      "id": "U-93",
+      "title": "考试事实层尚未进内容契约与分片预算（2026-12-17 立）",
+      "tag": "开",
+      "checkedAt": "2026-12-17（事实层已落，契约待补）"
     }
   ],
   "decisions": [
+    {
+      "date": "2026-12-17",
+      "title": "V4.1 工程架构升级（M5D67）",
+      "decision": "升 `4.1.0-M5D67`，把已收集的答题格式、考点辨析、知识表与必背口径接进六科「考试」子视图（`#subject/<科>/exam`），语文额外给必背 60 篇清单；建立教材口径单一源 `contracts/curriculum-policy.json`（湖北省武汉市新高考全国卷；数学人教A版为主、人教B版仅作方法补充；语文必背 60 篇=文言 20+诗词曲 40，古诗词诵读 19 首在列，《沁园春·长沙》课内拓展）；新增第 20 项闸门 `check-policy.mjs`，`check-all` 与 `gate-catalog` 同步为 20 项；`append-note --from-progress` 把 `#progress` 导出 JSON 归档为复盘记录。"
+    },
     {
       "date": "2026-12-17",
       "title": "V4 学习操作系统升级（M5D66）",
@@ -474,11 +516,6 @@ window.WB_ENGINEERING =
       "date": "2026-12-17",
       "title": "学习计划闭环与六项原则 Skill（M5D65）",
       "decision": "总览的今日课表每节可转今日任务（按 planId 去重），任务开始按方法→板块→学科顺序直达；今日推进默认跟随课表当前/下一节学科，推荐可一键接到任务。六项原则各设独立 Skill（principle-practicality/systematic/modularity/minimalism/integration/unification），原则类反馈改对应 Skill，流程类反馈改 workbench-evolve；扫描入口 evolve-scan 读取学习记录、人机连接、未完成、工作流运行与原则 Skill 状态。"
-    },
-    {
-      "date": "2026-12-17",
-      "title": "学业工作台学习入口与题库分片（M5D64）",
-      "decision": "学科页默认显示课本目录并给语文必背/英语应用文入口；题库拆为清单+6 学科分片按需加载；地图 URL 改 1 基；配图许可审计与补挂 secId；六项原则巡检问题登记未完成 U-80～U-84，不擅自删源。"
     }
   ]
 };

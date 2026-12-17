@@ -23,6 +23,7 @@ $steps = @(
   @{ name = '载荷'; exe = 'node'; args = @('scripts\check-payload.mjs'); cwd = $app },
   @{ name = '状态源'; exe = 'node'; args = @('scripts\check-state.mjs'); cwd = $app },
   @{ name = '内容契约'; exe = 'node'; args = @('..\content\scripts\validate-content.mjs'); cwd = $app },
+  @{ name = '教材口径'; exe = 'node'; args = @('scripts\check-policy.mjs'); cwd = $app },
   @{ name = '库同步'; exe = 'node'; args = @('学业工作台\应用\scripts\check-library-sync.mjs'); cwd = $root }
 )
 

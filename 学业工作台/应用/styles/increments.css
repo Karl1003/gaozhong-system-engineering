@@ -254,6 +254,7 @@ body.rail-icon .rail-caret{display:none}
 .wb-figure figcaption b{color:var(--tx,#14212b);font-weight:600}
 .wb-figure figcaption span.footnote{margin-left:auto;font-size:12px;opacity:.8}
 .sv-item>.wb-figure{margin-top:0}
+.sv-blocks{display:grid;gap:8px;margin-top:6px}
 @media (max-width:640px){.wb-figure{padding:8px}.wb-figure img{max-height:none}}
 
 /* ---------- 11. 知识卡四段（2026-12-14 立，方向修正：看得懂 > 讲得全） ---------- */

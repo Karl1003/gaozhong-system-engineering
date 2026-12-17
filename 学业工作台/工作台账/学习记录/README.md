@@ -5,5 +5,5 @@
 - `记录.jsonl` 是唯一结构化源，一行一条，新写入 schema 为 `study-note/v2`（旧 v1 行保持原样）。
 - `学习记录.md` 由 `本地AGENTS\.skills\study-backfill\scripts\append-note.mjs` 自动生成，只读不手改。
 - 周报由 `应用\scripts\study-report.mjs` 生成到 `week-YYYYWww.md`，输出闭环率、首次正确率、D7 保持率；空样本写 n/a。
-- 录入方式：对助手说学习相关信息（错题、疑问、要点、待办、复盘），或在总览页「学习速记」里点「复制给 AI」把内容发来，或在 `#progress` 学情页复制学习摘要。
+- 录入方式：对助手说学习相关信息（错题、疑问、要点、待办、复盘），或在总览页「学习速记」里点「复制给 AI」把内容发来，或在 `#progress` 学情页点「导出 JSON」后用 `append-note.mjs --from-progress <导出文件>` 归档成一条复盘记录。
 - 字段：v1 基础字段 `subject`（YW/SX/YY/WL/HX/SW/ALL）、`kind`（wrong/question/point/todo/review）、`text`、`raw`、`next`、`date`、`time`、`done`；v2 可选 `node`、`card`、`act`（test/study/drill/review）、`result`（right/wrong/partial/skip）、`wrong`、`sec`、`due`、`plan`。

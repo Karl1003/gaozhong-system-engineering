@@ -1,7 +1,7 @@
 {
   "schema": "workbench/gate-catalog/v1",
   "updated": "2026-12-17",
-  "note": "19 项全量闸门的唯一目录；构建期只实测非递归且快的项目，其余由 check-all.ps1 顺序跑完。",
+  "note": "20 项全量闸门的唯一目录；构建期只实测非递归且快的项目，其余由 check-all.ps1 顺序跑完。",
   "gates": [
     { "id": "generated", "name": "生成物与源一致", "cmd": "node scripts/check-generated.mjs", "purpose": "十项生成物哈希一致与三份文档版本同步" },
     { "id": "config", "name": "配置同步与缓存哈希", "cmd": "pwsh -File scripts/build-config.ps1", "purpose": "版本三处同步，入口脚本与样式 ?v= 按内容哈希重写" },
@@ -21,6 +21,7 @@
     { "id": "payload", "name": "载荷", "cmd": "node scripts/check-payload.mjs", "purpose": "入口同步脚本总字节与重块不超硬上限" },
     { "id": "state", "name": "状态源", "cmd": "node scripts/check-state.mjs", "purpose": "localStorage 键登记 100%，导出导入字节一致" },
     { "id": "content", "name": "内容契约", "cmd": "node ../content/scripts/validate-content.mjs", "purpose": "内容计数与哈希符合 content/manifest.json" },
+    { "id": "policy", "name": "教材口径", "cmd": "node scripts/check-policy.mjs", "purpose": "湖北新高考语文必背60篇、人教A版数学口径、背诵模板不越界" },
     { "id": "library", "name": "库同步", "cmd": "node scripts/check-library-sync.mjs", "purpose": ".gitignore 与 Obsidian 隐藏同一批目录" }
   ]
 }

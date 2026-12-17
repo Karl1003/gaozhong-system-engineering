@@ -47,6 +47,17 @@ $payload | node 本地AGENTS\.skills\study-backfill\scripts\append-note.mjs
 
 脚本会自动补 `id`、`date`、`time`、`createdAt`、`schema: study-note/v2`，去重重跑不会重复追加，并同步重写 `学习记录.md`。若用户粘贴了总览页「学习速记」导出的 JSON（`schema: workbench-study-notes/v1`）或复制出来的 Markdown 列表，先逐条映射成 `{subject, kind, text, raw, next?}` 再写入。
 
+## 从学情页导出补录（V4.1）
+
+`#progress` 学情页「导出 JSON」得到 `schema: workbench-progress/v1` 文件后，可直接转成一条 `review` 复盘记录落盘（`subject: ALL`、`act: review`、`source: progress-export`，不编造六科明细，只保留当日任务/课表、周练习、到期复习、错题、待补录速记与六科现有数字）：
+
+```powershell
+cd E:\高中系统工程
+node 本地AGENTS\.skills\study-backfill\scripts\append-note.mjs --from-progress 学情导出.json
+```
+
+这一步是人为触发的手动归档，不自动运行；台账仍以用户真实补录与周报观测为主。
+
 ## v2 可选字段（全部可缺省，缺省不报错）
 
 | 字段 | 取值 | 说明 |

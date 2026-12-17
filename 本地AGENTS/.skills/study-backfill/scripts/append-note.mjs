@@ -41,8 +41,27 @@ function cleanDate(v) {
   const s = String(v || '').trim();
   return /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(new Date(s + 'T12:00:00').getTime()) ? s : '';
 }
+function progressToNote(p) {
+  const s = p && p.snapshot;
+  if (!s || typeof s !== 'object') throw new Error('--from-progress 文件不是 workbench-progress/v1 导出件');
+  const t = s.totals || {}, w = s.week || {};
+  const subjects = Array.isArray(s.subjects) ? s.subjects : [];
+  const subjText = subjects.map(x => `${x.name}:${x.attempts ? x.accuracy + '%' : '未开始'}(${x.attempts}题/错${x.wrong || 0})`).join('；');
+  const text = `学情摘要 ${s.today || ''}：今日任务 ${t.taskDone || 0}/${t.taskTotal || 0}，今日课表 ${t.planDone || 0}/${t.planTotal || 0}；本周练习 ${w.attempts || 0} 题${w.accuracy == null ? '' : '（正确率' + w.accuracy + '%）'}；到期复习 ${t.due || 0} 张，错题 ${t.wrong || 0} 道，待补录速记 ${t.pendingNotes || 0} 条；六科 ${subjText}`;
+  return { text: text.replace(/\s+/g, ' ').trim(), subject: 'ALL', kind: 'review', act: 'review', source: 'progress-export', createdAt: p.generatedAt || new Date().toISOString() };
+}
 function readInput() {
   const args = process.argv.slice(2);
+  const pidx = args.indexOf('--from-progress');
+  if (pidx >= 0) {
+    const file = args[pidx + 1];
+    if (!file) throw new Error('--from-progress 后缺少导出的学情 JSON 路径');
+    const raw = fs.readFileSync(path.resolve(file), 'utf8').replace(/^\uFEFF/, '').trim();
+    if (!raw) throw new Error('学情导出文件为空');
+    const data = JSON.parse(raw);
+    if (data && data.schema === 'workbench-progress/v1') return progressToNote(data);
+    return data;
+  }
   const idx = args.indexOf('--in');
   let raw = '';
   if (idx >= 0) {

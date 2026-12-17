@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
+import vm from 'node:vm';
 
 const here = path.dirname(url.fileURLToPath(import.meta.url));
 const app = path.join(here, '..');
@@ -398,6 +399,122 @@ function teachView(code) {
   };
 }
 
+function normTitle(s) {
+  return trim(s).replace(/[（(][^）)]*[）)]/g, '').replace(/\s+/g, '');
+}
+
+function reciteTemplateTitles() {
+  const ctx = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(app, 'data', 'templates.js'), 'utf8'), ctx);
+  const list = ((ctx.window.WB_TEMPLATES || {}).list || []).filter((x) => x.s === 'YW' && x.kind === '背诵');
+  return list.map((x) => trim(x.title));
+}
+
+function examView(code) {
+  const CN = { YW: '语文', SX: '数学', YY: '英语', WL: '物理', HX: '化学', SW: '生物' };
+  const cn = CN[code];
+  if (!cn) return null;
+  const groups = [];
+  let ywGroup = null;
+  const policy = JSON.parse(fs.readFileSync(path.join(app, 'contracts', 'curriculum-policy.json'), 'utf8').replace(/^\uFEFF/, ''));
+  const recite = policy.chineseRecitation || {};
+  const required = Array.isArray(recite.required) ? recite.required : [];
+  const recitation = new Set(recite.recitationSection || []);
+  const partialSet = new Set((recite.partialTitles || []).map(normTitle));
+  const templates = reciteTemplateTitles();
+  const normTpl = templates.map(normTitle);
+  const findTemplate = (title) => {
+    const n = normTitle(title);
+    const idx = normTpl.findIndex((t) => t === n || t.startsWith(n) || n.startsWith(t));
+    return idx < 0 ? '' : templates[idx];
+  };
+  const statusOf = (title) => {
+    const hit = findTemplate(title);
+    if (!hit) return '待补全';
+    const h = normTitle(hit);
+    return partialSet.has(h) || [...partialSet].some((p) => h.startsWith(p)) ? '节选·待补全' : '已收录';
+  };
+  if (code === 'YW') {
+    const rows = required.map((x) => [x.title, x.kind || '', recitation.has(x.title) ? '古诗词诵读' : '', statusOf(x.title)]);
+    const known = rows.filter((r) => r[3] === '已收录').length;
+    const partialNames = rows.filter((r) => r[3] === '节选·待补全').map((r) => '《' + r[0] + '》').join('');
+    ywGroup = {
+      id: 'yw-60',
+      title: '高考必背 60 篇清单（' + required.length + ' 篇）',
+      note: '湖北新高考口径：文言文 20 篇 + 诗词曲 40 首；古诗词诵读中属于 60 篇的 19 首仍属必背（2025 全国一卷已考《鹊桥仙》）；课内拓展《沁园春·长沙》不计入。工作台已收全文 ' + known + ' / ' + required.length + ' 篇' + (partialNames ? '，' + partialNames + '为节选待补全' : '') + '。',
+      cols: ['篇目', '类别', '诵读栏目', '工作台'],
+      rows,
+    };
+  }
+
+  const examDir = path.join(product, 'content', 'exam');
+  const readExam = (name) => {
+    const file = path.join(examDir, name);
+    if (!fs.existsSync(file)) throw new Error('缺少考试事实层 content/exam/' + name + '，先运行 node content/scripts/extract-exam.mjs');
+    return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
+  };
+  const formatFact = readExam('format.json');
+  const formats = (formatFact.items || []).filter((x) => x.code === code);
+  if (formats.length) {
+    groups.push({
+      id: 'exam-format',
+      title: '答题格式与路径（' + formats.length + ' 类题型）',
+      note: '来自《答题格式与路径库 v3.0》：卷面格式、答题路径、逻辑要求、评分点、常见失分分块给出；标「待核」的只作练习参考' + (code === 'SX' ? '；数学以人教A版为准，来源引B版者按待核复核' : '') + '。',
+      items: formats.map((r) => ({
+        title: r.type,
+        meta: r.status === '已核' ? '已核 · 可直接照此练' : '待核 · 参考模板，以老师/评分细则为准',
+        blocks: [
+          { tag: '卷面格式', text: r.layout || '' },
+          { tag: '答题路径', text: r.path || '' },
+          { tag: '逻辑要求', text: r.logic || '' },
+          { tag: '评分点', text: r.points || '' },
+          { tag: '常见失分', text: r.lose || '' },
+          { tag: '依据来源', text: r.basis || '' },
+        ].filter((b) => b.text),
+      })),
+    });
+  }
+
+  const contrastFact = readExam('contrast.json');
+  const contrast = (contrastFact.rows || []).filter((x) => x.subjectCode === code);
+  if (contrast.length) {
+    groups.push({
+      id: 'exam-contrast',
+      title: '考点辨析（' + contrast.length + ' 条）',
+      note: '原始表无逐条核验列，整表按待核参考查阅，结论以教材/真题为准；含必修一与后续册次，按来源列区分，当前进度只取必修一者；资料查阅，不进入今日推进。',
+      cols: ['对比对象', '差异维度', '本考点表现', '对比对象表现', '怎么判', '来源'],
+      rows: contrast.map((r) => [r.object, r.dimension, r.self, r.other, r.judge, r.source]),
+    });
+  }
+
+  const tablesFact = readExam('tables.json');
+  const tables = (tablesFact.tables || []).filter((x) => x.code === code);
+  tables.forEach((j, i) => {
+    groups.push({
+      id: 'kt-' + (i + 1),
+      title: j.name + '（' + j.rows.length + ' 行）',
+      note: [j.kind, j.grade, j.checkFlag ? '待核 · 以教材/真题为准' : '', '知识表'].filter(Boolean).join(' · '),
+      cols: j.cols.map(trim),
+      rows: j.rows,
+      collapsed: true,
+    });
+  });
+  if (ywGroup) groups.push(ywGroup);
+
+  const stats = [['答题格式', formats.length], ['考点辨析', contrast.length], ['知识表', tables.length]];
+  if (code === 'YW') stats.unshift(['必背60篇', required.length]);
+  const total = formats.length + contrast.length + tables.length;
+  if (!total && code !== 'YW') return null;
+  return {
+    id: 'exam-' + code,
+    title: '考试',
+    subject: [code],
+    note: cn + '考试资料：答题格式 ' + formats.length + ' 类 · 考点辨析 ' + contrast.length + ' 条 · 知识表 ' + tables.length + ' 张' + (code === 'YW' ? ' · 高考必背 60 篇清单' : '') + '；资料查阅，不进入今日推进。',
+    stats: stats.slice(0, 5),
+    groups,
+  };
+}
+
 fs.mkdirSync(out, { recursive: true });
 const wrote = [];
 wrote.push(['vocab', writeMod('vocab', vocabView())]);
@@ -434,5 +551,10 @@ for (const code of ['YW', 'SX', 'YY', 'WL', 'HX', 'SW']) {
   let d = null;
   try { d = deepenView(code); } catch (e) { d = null; }
   if (d) wrote.push(['deepen-' + code, writeMod('deepen-' + code, d)]);
+}
+for (const code of ['YW', 'SX', 'YY', 'WL', 'HX', 'SW']) {
+  let e = null;
+  try { e = examView(code); } catch (err) { console.error('exam-' + code + ' 构建失败：' + err.message); e = null; }
+  if (e) wrote.push(['exam-' + code, writeMod('exam-' + code, e)]);
 }
 console.log(wrote.map(([k, n]) => `${k}: ${(n / 1024).toFixed(0)} KB`).join(' | '));

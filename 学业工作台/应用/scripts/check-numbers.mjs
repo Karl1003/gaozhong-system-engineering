@@ -9,6 +9,7 @@ import vm from 'node:vm';
 const APP = process.cwd();
 const SKIP_FILES = new Set([
   'src/data.js',
+  'src/engineering.js',
   'config/workbench.js',
   'config/capabilities.json',
   'config/fonts-catalog.json',

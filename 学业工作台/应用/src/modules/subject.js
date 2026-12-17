@@ -213,7 +213,7 @@ function tplsHtml(code, kind){
         <div><b>③ 点我已背</b><span>能独立背下来后点「已背」，到期的篇目会自动排到最前。</span></div>
       </div>
       <div class="recite-progress"><span style="width:${pct}%"></span></div>
-      <div class="recite-guide-foot"><span>已背 ${done.length} / ${total} 篇</span><span>${due.length ? '先从「今天该背」开始' : '今天全部背过，明天再来'}</span></div>
+      <div class="recite-guide-foot"><span>已背 ${done.length} / ${total} 篇（工作台已收录，完整60篇见「考试」）</span><span>${due.length ? '先从「今天该背」开始' : '今天全部背过，明天再来'}</span></div>
     </div>`;
     const toolbar = `<div class="recite-toolbar">
       <div class="chip-row">
@@ -221,7 +221,7 @@ function tplsHtml(code, kind){
         <button class="chip ${active === 'due' ? 'on' : ''}" data-action="bibei-filter" data-filter="due">今天该背 ${due.length}</button>
         <button class="chip ${active === 'done' ? 'on' : ''}" data-action="bibei-filter" data-filter="done">已背 ${done.length}</button>
       </div>
-      <span class="footnote">按 1 / 2 / 4 / 7 / 15 天推下一次；状态存在本机，这一栏属于解行相应 · 语文必背。</span>
+      <span class="footnote">按 1 / 2 / 4 / 7 / 15 天推下一次；状态存在本机，这一栏属于解行相应 · 语文必背；高考60篇清单见「考试」分栏。</span>
     </div>`;
     return `<div class="bibei-section">${guide}${voice ? `<div class="card recite-voice">${voice}</div>` : ''}${grammarHtml()}${toolbar}
       <div class="recite-list bibei-list">${ordered.length ? ordered.map(t => t.text ? tplFullHtml(t) : tplStubCard(t)).join('') : '<div class="card recite-empty"><b>这个筛选下没有篇目</b><span>切到「全部」看所有必背篇目。</span></div>'}</div></div>`;
@@ -314,7 +314,7 @@ function viewSubject(){
   <section class="page">
     <div class="page-head">
       <div><div class="kicker">知识库 · 学科</div><h1>${esc(name)}</h1><div class="sub">${boards.length} 个知识板块 · ${cards} 张卡 · ${questions} 道题；本科固定两套分类：${code==='YY'?'文章类型':'课本目录'}与知识板块。</div></div>
-      <div class="actions">${reciteN ? `<button class="btn small" data-action="subject-focus" data-sec="recite">必背 ${reciteN}</button>` : ''}<span class="pill teal">${boards.length} 板块</span><span class="pill amber">${questions} 题</span><a class="btn ghost small" href="#figures/${esc(code)}">本科配图 →</a><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
+      <div class="actions">${reciteN ? `<button class="btn small" data-action="subject-focus" data-sec="recite">必背 ${reciteN}</button>` : ''}<span class="pill teal">${boards.length} 板块</span><span class="pill amber">${questions} 题</span><a class="btn ghost small" href="#subject/${esc(code)}/exam">考试资料 →</a><a class="btn ghost small" href="#figures/${esc(code)}">本科配图 →</a><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
     </div>
     <div class="subject-tabs">${Object.entries(SUBJECT_CODE).map(([c,n]) => `<button class="${c===code?'on':''}" data-action="open-subject" data-subject="${c}">${n}</button>`).join('')}</div>
     <div class="secbar">

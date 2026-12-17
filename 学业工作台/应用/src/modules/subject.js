@@ -1,4 +1,3 @@
-/* module: subject */
 function subjectMethodsHtml(code){
   const pack = ((DATA.methods || {}).subjectMethods || []).find(p => p.code === code);
   if (!pack || !(pack.items || []).length) {
@@ -54,7 +53,6 @@ function viewLogicSubject(){
     <div class="grid g2">${think.map(card).join('')}</div>
   </section>`;
 }
-/* ---------- 必修一实验卡与模板（数据只认 data/labs.js、data/templates.js） ---------- */
 const GEAR_NAME = {
   ticker:'打点计时器', ruler:'刻度尺', stand:'铁架台', cart:'小车', spring:'弹簧测力计',
   block:'木块', board:'长木板', weights:'钩码', beaker:'烧杯', tube:'试管', dropper:'胶头滴管',
@@ -247,7 +245,7 @@ function viewLab(){
         <div class="sub">${esc(l.ch)} · 只收必修一必做实验</div></div>
       <div class="actions"><span class="pill blue">${esc(name)}</span><button class="btn ghost small" data-action="open-subject" data-subject="${esc(l.s)}">← 回${esc(name)}</button></div>
     </div>
-    ${figureBlock(labFigId(l), l.title)}
+    ${figureBlock(labFigId(l), l.title) ? `<details class="lab-fig-more"><summary>实验装置图（按需展开）</summary>${figureBlock(labFigId(l), l.title)}</details>` : ''}
     <div class="card lab-gear-card">
       <div class="section-title"><h2>器材</h2><p>${arr(l.gear).length} 件 · 图标按器材特征画，认形状不认品牌</p></div>
       <div class="lab-gear-big">${arr(l.gear).map((k, i) => `<span class="gear-big"><i>${(l.gearIcons || [])[i] ? `<img class="gear-img" src="assets/lab-icons/${esc((l.gearIcons || [])[i])}.svg" alt="">` : (icons[k] || '')}</i><b>${esc(GEAR_NAME[k] || k)}</b></span>`).join('')}</div>

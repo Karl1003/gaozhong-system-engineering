@@ -1,6 +1,3 @@
-/* module: router | M1 hash ↔ 视图（唯一路由表；经典脚本，file:// 可用）
-   一张表覆盖全部视图：静态页 + card/board/lab/subject/subview。
-   认不出的 hash 返回 missing，由 app.js 渲染「找不到」页，不静默跳总览。 */
 (function (WB) {
   'use strict';
   var VIEWS = ['today', 'progress', 'methods', 'practice', 'periodic', 'knowledge', 'figures', 'topic', 'board', 'toolbox', 'build', 'status', 'map'];

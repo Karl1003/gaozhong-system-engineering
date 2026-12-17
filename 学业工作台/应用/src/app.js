@@ -414,7 +414,7 @@ function setActiveNav(){
     g.classList.toggle('has-active', on);
     if (on) g.open = true;
   });
-  const titles = {today:['一体 · 总览','总览'],progress:['V4 · 学习驾驶舱','学情'],recite:['解行相应 · 背诵','背诵'],methods:['方法层','方法'],practice:['练习','练习'],periodic:['化学 · 本科工具','元素周期表'],subject:['知识库 · 学科','学科'],subview:['知识库 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['知识库 · 板块','板块'],card:['知识库 · 卡片','卡片'],lab:['知识库 · 实验卡',(labById(state.labPage)||{}).title || '实验卡'],missing:['地址栏 · 找不到','找不到'],knowledge:['解行相应','解行相应'],figures:['解行相应 · 配图库','配图库'],topic:['解行相应 · 专题','专题'],toolbox:['巧传成范','巧传成范'],map:['解行相应 · 图','图'],build:['法依程式','法依程式'],status:['状态','状态']};
+  const titles = {today:['一体 · 总览','总览'],progress:['V4 · 学习驾驶舱','学情'],recite:['解行相应 · 背诵','背诵'],methods:['方法层','方法'],practice:['练习','练习'],periodic:['化学 · 本科工具','元素周期表'],subject:['知识库 · 学科','学科'],subview:['知识库 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['知识库 · 板块','板块'],card:['知识库 · 卡片','卡片'],lab:['知识库 · 实验卡',(labById(state.labPage)||{}).title || '实验卡'],missing:['地址栏 · 找不到','找不到'],knowledge:['解行相应','解行相应'],figures:['解行相应 · 配图库','配图库'],topic:['解行相应 · 专题','专题'],toolbox:['巧传成范','巧传成范'],map:['解行相应 · 逻辑地图','逻辑地图'],build:['法依程式','法依程式'],status:['状态','状态']};
   const t = titles[state.view] || titles.today;
   document.getElementById('crumbKicker').textContent = t[0];
   document.getElementById('crumbTitle').textContent = t[1];
@@ -758,8 +758,7 @@ function renderRight(){
       <button data-action="open-knowledge"><span>解行相应</span><span>↗</span></button>
       <button data-action="open-toolbox"><span>巧传成范</span><span>↗</span></button>
       <button data-action="open-build"><span>法依程式</span><span>↗</span></button>
-    </div></div>
-    <div class="card"><h3>原则</h3><p class="footnote">一个事实一个读取口；一个动作一个入口；一个状态一个 owner。接口和契约要硬，目标和策略要软。</p></div>`;
+    </div></div>`;
 }
 
 let lastRenderedView = null;

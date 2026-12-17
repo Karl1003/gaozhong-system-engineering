@@ -343,10 +343,13 @@
       if (f && f.secId === sec.id && !figIds.includes(id)) figIds.push(id);
     });
     const figSubjCount = Object.keys(window.WB_FIGURES || {}).filter(id => (window.WB_FIGURES[id] || {}).subject === subj.code).length;
+    const mapHtml = typeof mapGraph === 'function'
+      ? `<div class="kn-map" data-kn-map><div class="kn-map-head"><span class="kicker">本节结构图</span><span class="footnote">只画节点与先后，不放配图</span></div>${mapGraph(secTitle, nodeItems, { code: subj.code, compact: true })}</div>`
+      : '';
     const figHtml = figIds.length
-      ? `<div class="kn-figs">${figIds.slice(0, 2).map(id => figureBlock(id, secTitle)).join('')}</div>`
-      : (typeof mapGraph === 'function' ? mapGraph(secTitle, nodeItems, { code: subj.code, compact: true }) : '');
-    const figLibHtml = `<div class="kn-figlib"><a class="pill" href="#figures/${e(subj.code)}">${e(subj.name)}配图库（${figSubjCount} 张）→</a>${figIds.length ? `<span class="footnote">本节 ${figIds.length} 张，点图看大图与出处</span>` : '<span class="footnote">这一节暂无专属配图；结构图先看上面，配图去本科图库找。</span>'}</div>`;
+      ? `<details class="kn-figs-more"><summary>本节配图 · ${figIds.length} 张（按需展开）</summary><div class="kn-figs">${figIds.slice(0, 2).map(id => figureBlock(id, secTitle)).join('')}</div></details>`
+      : '';
+    const figLibHtml = `<div class="kn-figlib"><a class="pill" href="#figures/${e(subj.code)}">${e(subj.name)}配图库（${figSubjCount} 张）→</a>${figIds.length ? `<span class="footnote">本节 ${figIds.length} 张收在下面，默认不展开</span>` : '<span class="footnote">这一节暂无专属配图；要看图去本科配图库。</span>'}</div>`;
     const resHtml = res.length
       ? res.map(r => `<a class="kn-res" href="${e(r.url)}" target="_blank" rel="noopener"><b>${e(r.platform)}</b><span>${e(r.duration || '')}${r.startEnd ? ' · ' + e(r.startEnd) : ''}</span><em>${e(r.usage || '外链')}</em></a>`).join('')
       : '<p class="footnote">这一节还没有挂外部讲解；资源地图只收打开过的链接。</p>';
@@ -390,15 +393,17 @@
       </div>
       <div class="kn-resizer" id="knResizer" role="separator" aria-orientation="vertical" tabindex="0" title="拖动调整左栏宽度，双击复位"></div>
       <div class="kn-node">
-        <div class="kn-node-head"><span class="pill teal">${e(subj.name)}</span><span class="pill kn-chap-pill" title="${e(chap.title)}">${e(chap.title)}</span><b>${e(secTitle)}</b><a class="pill" href="#map/${e(subj.code)}/${Number(ci) + 1}/${Number(si) + 1}">这一节的图 →</a></div>
+        <div class="kn-node-head"><span class="pill teal">${e(subj.name)}</span><span class="pill kn-chap-pill" title="${e(chap.title)}">${e(chap.title)}</span><b>${e(secTitle)}</b><a class="pill" href="#map/${e(subj.code)}/${Number(ci) + 1}/${Number(si) + 1}">逻辑地图 →</a></div>
         ${studyHtml}
-        <div class="kn-fig">${figHtml}${figLibHtml}</div>
+        ${mapHtml}
         <ul class="kn-lines"><li>${e(line1)}</li><li>${e(line2)}</li><li>${e(line3)}</li></ul>
         <div class="kn-judge"><b>判据</b>${e(judge)}</div>
         ${secMethodsHtml}
         ${boardLinksHtml}
         ${relatedHtml}
+        ${figHtml}
         <div class="kn-ext"><div class="kicker">外部讲解</div>${resHtml}</div>
+        ${figLibHtml}
         ${briefHtml}
       </div>
     </div>`;

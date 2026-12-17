@@ -1,8 +1,6 @@
-/* 顶栏与通用交互：主题、侧栏/右栏密度、返回键、面板折叠。与业务视图无关，独立于 app.js 主循环。 */
 
 
 
-/* 顶栏直接调侧栏密度与右栏，不再绕设置面板 */
 (function bindQuickToggles(){
   const btnRail = document.getElementById('railDensityBtn');
   const btnRight = document.getElementById('rightRailBtn');
@@ -35,7 +33,6 @@
   setTimeout(sync, 800);
 })();
 
-/* 侧栏三态：图标 64 固定，紧凑 176 默认，176–320 可水平拖拽 */
 (function bindRailWidth(){
   const COMPACT = 176, ICON = 64, MIN = 176, MAX = 320;
   const KEY = 'sz-prefs-rail-w-v1';
@@ -112,7 +109,6 @@
   if (window.WBSettings && window.WBSettings.ready) paint();
   setTimeout(paint, 300);
 })();
-/* 顶栏返回：先进浏览器历史；历史走不动时按当前页面回到上一层，任何位置都能退 */
 function backFallback(hash){
   const h = String(hash || location.hash || '');
   if (/^#?\/?(subject|board|card|lab)\//.test(h)) return 'knowledge';
@@ -135,7 +131,6 @@ function backFallback(hash){
   });
 })();
 
-/* 面板折叠：点 section-title 里的标题收起 / 展开，状态按标题记住 */
 (function bindCardFold(){
   const KEY = 'wb-fold-titles';
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };

@@ -27,7 +27,7 @@ const ID_RE = /(?<![A-Za-z0-9])(?:YW|SX|YY|WL|HX|SW|QJ|LG)-[A-Z0-9]{1,6}(?:-[A-Z
 const ROUTES = [
   { hash: '', name: '首屏' },
   { hash: '#progress', name: '学情' },
-  { hash: '#knowledge', name: '解行相应', min: 1200 },
+  { hash: '#knowledge', name: '解行相应', min: 1200, map: true },
   { hash: '#figures', name: '配图库', min: 300 },
   { hash: '#figures/YW', name: '配图·语文', min: 200 },
   { hash: '#subject/YW/recite', name: '语文必背', min: 600 },
@@ -36,10 +36,10 @@ const ROUTES = [
   { hash: '#status', name: '状态' },
   { hash: '#build', name: '法依程式' },
   { hash: '#toolbox', name: '巧传成范', min: 700 },
-  { hash: '#map', name: '图·学科', min: 300, svg: true },
-  { hash: '#map/SX', name: '图·册', min: 300, svg: true },
-  { hash: '#map/SX/3', name: '图·章', min: 300, svg: true },
-  { hash: '#map/SX/3/2', name: '图·节', min: 400, svg: true },
+  { hash: '#map', name: '逻辑地图·学科', min: 300, svg: true, map: true },
+  { hash: '#map/SX', name: '逻辑地图·册', min: 300, svg: true, map: true },
+  { hash: '#map/SX/3', name: '逻辑地图·章', min: 300, svg: true, map: true },
+  { hash: '#map/SX/3/2', name: '逻辑地图·节', min: 400, svg: true, map: true },
   { hash: '#subject/HX', name: '学科页' },
   { hash: '#topic', name: '专题总览' },
   { hash: '#subject/SX/topic', name: '数学专题', min: 300 },
@@ -110,6 +110,18 @@ for (const route of ROUTES) {
     figOk++;
   }
   if (route.figs && !slots.length) fails.push(`${route.name}（${route.hash}）应有配图位，实际 0 个`);
+  /* 判据五：逻辑地图只用文字节点与连线，不放图片；解行相应结构图必须在配图之前 */
+  if (route.map) {
+    const maps = [...inner.matchAll(/<svg[^>]*class="[^"]*map-svg[^"]*"[^>]*>([\s\S]*?)<\/svg>/g)];
+    if (!maps.length) fails.push(`${route.name}（${route.hash}）没有逻辑地图结构图`);
+    for (const m of maps) if (/<(?:image|img|foreignObject)\b/i.test(m[1])) fails.push(`${route.name}（${route.hash}）逻辑地图中出现了图片元素`);
+    if (route.hash === '#knowledge') {
+      const mapAt = inner.indexOf('data-kn-map');
+      const figAt = inner.indexOf('data-fig-slot');
+      if (mapAt < 0) fails.push('解行相应缺少本节结构图容器 data-kn-map');
+      else if (figAt >= 0 && figAt < mapAt) fails.push('解行相应配图排在结构图前，图片盖住了逻辑地图');
+    }
+  }
   /* 判据四：一屏要装得下的页，文本量必须真到位（防「改完就算」空壳） */
   if (route.min && text.length < route.min) fails.push(`${route.name}（${route.hash}）文本只有 ${text.length} 字，低于判据 ${route.min}`);
   if (route.svg && !/<svg[\s>]/.test(inner)) fails.push(`${route.name}（${route.hash}）图页没有 <svg>，图没画出来`);

@@ -30,6 +30,7 @@
   if (!b) return '';
   const figIds = Array.isArray(b.figure) ? b.figure : (b.figure ? [b.figure] : []);
   const figHtml = figIds.map((id) => (typeof figureBlock === 'function' ? figureBlock(id, c.title) : '')).join('');
+  const figs = figHtml ? `<details class="wb-brief-figs"><summary>配图 · ${figIds.length} 张（按需展开）</summary>${figHtml}</details>` : '';
   const lines = (b.lines || []).map((t) => `<li>${e(t)}</li>`).join('');
   const res = (b.resources || []).map((no) => {
     const r = (window.WB_RESOURCES || {})[no];
@@ -38,10 +39,10 @@
     return `<li><a href="${e(r.url)}" target="_blank" rel="noopener noreferrer">${e(r.title)}</a><span class="footnote">${e(r.platform)} · ${e(r.duration)}${span} · ${e(r.usage)} · ${e(r.license)}</span></li>`;
   }).join('');
   return `<div class="card wb-brief" data-card-brief="${e(c.id)}">
-      ${figHtml}
       <div class="section-title"><h2>这张卡在说什么</h2><p>三行话，读完能复述</p></div>
       <ul class="brief-lines">${lines}</ul>
       <div class="brief-judge"><span class="pill teal">判据</span><p>${e(b.judge)}</p></div>
+      ${figs}
       ${res ? `<div class="section-title"><h2>外部讲解</h2><p>看别人怎么讲，不在本卡复述</p></div><ul class="brief-res">${res}</ul>` : ''}
     </div>`;
 }

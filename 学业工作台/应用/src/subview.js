@@ -1,4 +1,3 @@
-/* 本科视图：把原各台的内容拆进工作台内容区，一个外壳、一套路由 */
 const SUBVIEW_DEFS = {
   exam: { name: '考试', kind: 'data', file: 'exam', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '答题格式、考点辨析、知识表与语文必背60篇清单；资料查阅，不进入今日推进。' },
   concept: { name: '概念', kind: 'concept', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '概念卡已并入板块与卡片体系：按知识板块或课本目录直达，不再单设一台。' },
@@ -140,7 +139,7 @@ function svItemHtml(x) {
   const blockText = Array.isArray(x.blocks) ? x.blocks.map((b) => [b.tag, b.text].join(' ')).join(' ') : '';
   return `<div class="sv-item" data-sv-row data-text="${esc([x.title, x.text, x.ans, x.meta, blockText, x.lesson ? JSON.stringify(x.lesson) : ''].join(' ').toLowerCase())}">
     ${svg}
-    ${figHtml}
+    ${figHtml ? `<details class="sv-figs"><summary>配图 · ${figIds.length} 张（按需展开）</summary>${figHtml}</details>` : ''}
     <div class="sv-item-body">
       <b>${esc(x.title)}</b>
       ${x.text ? `<p>${esc(x.text)}</p>` : ''}

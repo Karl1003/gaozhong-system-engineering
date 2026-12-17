@@ -155,7 +155,7 @@ window.WB_TRI_BRIDGE = {
       "metrics": [
         {
           "label": "未完成",
-          "value": 54
+          "value": 55
         },
         {
           "label": "已关闭",
@@ -267,7 +267,7 @@ window.WB_TRI_BRIDGE = {
     },
     "governance": {
       "gates": 21,
-      "openTasks": 54,
+      "openTasks": 55,
       "closedTasks": 12,
       "workflowRuns": 11,
       "workflowFailed": 3,
@@ -292,7 +292,7 @@ window.WB_TRI_BRIDGE = {
       "lastOk": true
     },
     "tasks": {
-      "open": 54,
+      "open": 55,
       "closed": 12
     }
   },

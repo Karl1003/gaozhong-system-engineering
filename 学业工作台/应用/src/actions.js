@@ -1,6 +1,3 @@
-/* 动作表：页面所有 [data-action] 的唯一落点。
-   未登记的动作不再静默返回——落到末尾的兜底，弹提示并记进 window.__deadActions，
-   由 scripts/check-actions.mjs 在闸门阶段对照“页面发出的动作”查漏。 */
 
 function planMinutes(start, end){
   const toMin = s => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(s || '')); return m ? Number(m[1]) * 60 + Number(m[2]) : -1; };
@@ -358,8 +355,7 @@ function handleAction(el){
     return;
   }
   if (action === 'open-build-board') {
-    /* 左栏板块入口带 data-board，搜索/卡片入口带 data-id：都落到对应板块卡 */
-    const id = el.dataset.id || el.dataset.board || '';
+        const id = el.dataset.id || el.dataset.board || '';
     closeDrawer();
     if (state.view !== 'build') navigate('build');
     if (!id) { toast('法依程式'); return; }
@@ -531,8 +527,7 @@ function handleAction(el){
     return;
   }
   if (action === 'logic-jump') {
-    /* 目录与面板可能分处两层容器：就近找含面板的那一层 */
-    let scope = el.closest('.logic-card, .logic-four, .logic-embed');
+        let scope = el.closest('.logic-card, .logic-four, .logic-embed');
     if (!scope || !scope.querySelector('details.logic-panel')) scope = el.closest('.page') || document;
     const key = el.dataset.panel || '';
     const panel = [...scope.querySelectorAll('details.logic-panel')].find(d => (d.dataset.panel || '') === key);

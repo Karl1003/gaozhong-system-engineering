@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-17",
-  "version": "4.2.0-M5D68",
+  "version": "4.3.0-M5D69",
   "gates": [
     {
       "id": "generated",
@@ -512,9 +512,20 @@ window.WB_ENGINEERING =
       "title": "专题只落数学函数一例，其余五科与缺口待补（2026-12-17 立）",
       "tag": "开",
       "checkedAt": "2026-12-17（V4.2 首例落地，待扩面）"
+    },
+    {
+      "id": "U-95",
+      "title": "显示大改后的模块级版式仍待逐页精修（2026-12-17 立）",
+      "tag": "开",
+      "checkedAt": "2026-12-17（基础显示层已落，逐页精修待做）"
     }
   ],
   "decisions": [
+    {
+      "date": "2026-12-17",
+      "title": "V4.3 显示与信息排版整改（M5D69）",
+      "decision": "信息按「先结论/结构，再细节，配图按需」排布；全局版式覆盖统一落 `styles/read.css`（最后加载、不改基底令牌），细则唯一源 `docs/信息显示与排版规范.md`；逻辑地图与结构图只用文字节点与连线，禁止任何 `<image>`/`<img>`/`<foreignObject>`，解行相应 `data-kn-map` 必须排在配图之前；卡片/实验卡/深化视图/节详情配图默认用 `<details>` 收起，`#figures` 配图库作为唯一集中看图入口；右栏重复「原则」卡移除；`check-render` 增地图无图与结构图顺序判据。本轮只做基础显示层与关键路径，模块级逐页精修立 `U-95` 继续。"
+    },
     {
       "date": "2026-12-17",
       "title": "V4.2 专题化内容架构与三区三桥（M5D68）",
@@ -524,11 +535,6 @@ window.WB_ENGINEERING =
       "date": "2026-12-17",
       "title": "V4.1 工程架构升级（M5D67）",
       "decision": "升 `4.1.0-M5D67`，把已收集的答题格式、考点辨析、知识表与必背口径接进六科「考试」子视图（`#subject/<科>/exam`），语文额外给必背 60 篇清单；建立教材口径单一源 `contracts/curriculum-policy.json`（湖北省武汉市新高考全国卷；数学人教A版为主、人教B版仅作方法补充；语文必背 60 篇=文言 20+诗词曲 40，古诗词诵读 19 首在列，《沁园春·长沙》课内拓展）；新增第 20 项闸门 `check-policy.mjs`，`check-all` 与 `gate-catalog` 同步为 20 项；`append-note --from-progress` 把 `#progress` 导出 JSON 归档为复盘记录。"
-    },
-    {
-      "date": "2026-12-17",
-      "title": "V4 学习操作系统升级（M5D66）",
-      "decision": "升 `4.0.0-M5D66`，以「学情闭环、工程透明、内容治理、反馈自进化」四梁推进 V4：新增只读本机状态的 `#progress` 学情驾驶舱；学习记录新写 `study-note/v2` 并配 `study-report.mjs` 周报；法依程式工程面板读 `contracts/gate-catalog.json` 展示全量 19 项闸门目录（构建期只实测契约/路径，不把未跑写成 PASS）；`docs/V4总体设计.md` 为 V4 总纲，六项原则执行清单升 v1.2。"
     }
   ]
 };

@@ -1,14 +1,17 @@
 {
+  "id": "./",
   "name": "守中致通 · 三位合一体 Centered Flow",
   "short_name": "守中致通",
-  "description": "守中致通：一个总装面 + 三位能力域——解行相应（知识）、巧传成范（工具）、法依程式（建设）；在同一个本地工作台内路由。",
+  "description": "守中致通：一个总装面 + 三位能力域——解行相应（知识）、巧传成范（工具）、法依程式（建设）；在同一个工作台内路由，可安装到手机与电脑并离线使用。",
   "lang": "zh-CN",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
   "background_color": "#F5F2E9",
   "theme_color": "#2F5D62",
+  "categories": ["education", "productivity"],
   "icons": [
     {
       "src": "assets/app-icon-192.png",
@@ -21,6 +24,23 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "今日总览",
+      "short_name": "今日",
+      "url": "./index.html#today"
+    },
+    {
+      "name": "解行相应",
+      "short_name": "知识",
+      "url": "./index.html#knowledge"
+    },
+    {
+      "name": "配图库",
+      "short_name": "配图",
+      "url": "./index.html#figures"
     }
   ]
 }

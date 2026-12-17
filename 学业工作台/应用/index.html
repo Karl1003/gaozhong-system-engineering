@@ -2,11 +2,15 @@
 <html lang="zh-CN" data-base="ainative" data-theme="day" data-inc="micro kinetic">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#faf9f5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="守中致通">
+<meta name="description" content="守中致通 · 学业工作台：解行相应、巧传成范、法依程式三位一体。">
+<link rel="manifest" href="manifest.webmanifest?v=6054569b">
+<link rel="apple-touch-icon" href="assets/app-icon-192.png?v=526738a8">
 <title>守中致通 · 学业工作台 · Centered Flow</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='19' fill='none' stroke='%232F5D62' stroke-width='4'/%3E%3Crect x='12' y='12' width='24' height='24' fill='%232F5D62'/%3E%3Ccircle cx='24' cy='24' r='4.4' fill='%23FFFDF8'/%3E%3Ccircle cx='24' cy='24' r='2.6' fill='%23A9773C'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="config/fonts.css?v=8f22ab0a">
@@ -27,7 +31,8 @@
 <link rel="stylesheet" href="styles/settings.css?v=7fc30090">
 <link rel="stylesheet" href="styles/soviet.css?v=f72247ea">
 <link rel="stylesheet" href="styles/read.css?v=8ef737f4">
-<script>window.APP_VERSION="4.7.0-M5D76";window.APP_DISPLAY_VERSION="v4.7.0";</script></head>
+<link rel="stylesheet" href="styles/mobile-app.css?v=3839398d">
+<script>window.APP_VERSION="4.8.0-M5D77";window.APP_DISPLAY_VERSION="v4.8.0";</script></head>
 <body data-theme="light" data-wb-base="ainative">
 <script>
 /* 首帧前定主题与基底，避免先亮后暗/先冷后纸的闪跳 */
@@ -41,6 +46,7 @@
 }catch(e){}})();
 </script>
 <div class="app">
+  <div class="rail-overlay" id="railOverlay" aria-hidden="true"></div>
   <aside class="rail">
     <div class="rail-resizer" id="railResizer" role="separator" aria-orientation="vertical" aria-label="拖动调整侧栏宽度，双击复位" tabindex="0" title="拖动调整侧栏宽度，双击复位"></div>
     <div class="rail-tools">
@@ -96,6 +102,7 @@
       </details>
     </nav>
     <div class="rail-sys" id="railSys" role="group" aria-label="设置">
+      <button type="button" id="installAppBtn" class="rail-install" hidden title="安装到桌面或手机主屏幕"><span class="ico">⤓</span><b>安装 App</b></button>
       <button type="button" data-action="open-settings" title="设置"><span class="ico">⚙</span><b>设置</b></button>
     </div>
     <button class="rail-foot" type="button" data-nav="status" title="打开系统状态与自检" aria-label="打开系统状态与自检">
@@ -106,6 +113,7 @@
   </aside>
   <div class="main">
     <header class="topbar">
+      <button class="theme-btn mobile-nav-btn" id="mobileNavBtn" type="button" title="打开导航" aria-label="打开导航" aria-expanded="false" aria-controls="nav">☰</button>
       <button class="theme-btn" id="backBtn" title="返回上一页" aria-label="返回上一页">←</button>
       <div class="crumb"><span id="crumbKicker">日循环</span><b id="crumbTitle">今日</b></div>
       <div class="search-wrap">
@@ -138,7 +146,7 @@
 <script src="data/card-book.js?v=a446cb01"></script>
 <script src="src/data.js?v=c44026ed"></script>
 <script src="src/counts.js?v=1abbb135"></script>
-<script src="src/engineering.js?v=6e7862ae"></script>
+<script src="src/engineering.js?v=24c7c068"></script>
 <script src="data/face.js?v=83b0d896"></script>
 <script src="src/lab-icons.js?v=499ed4f1"></script>
 <script src="src/registry.js?v=981d9c06"></script>
@@ -176,7 +184,7 @@
 <script defer src="src/reading.js?v=f67fa1fb"></script>
 <script defer src="src/modules/pack-render.js?v=b35a28d7"></script>
 <script defer src="src/modules/export-ui.js?v=549acb2d"></script>
-<script src="src/app-boot.js?v=790f90a8"></script>
+<script src="src/app-boot.js?v=53c10b06"></script>
 <script defer src="src/assistant.js?v=3eab08ff"></script>
 <script defer src="src/tri-rail.js?v=7dd1a41a"></script>
 

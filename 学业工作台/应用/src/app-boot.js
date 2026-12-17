@@ -31,3 +31,65 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
   setTimeout(build,400);setTimeout(build,1500);
 })();
+(function(){
+  const body=document.body;
+  const btn=document.getElementById('mobileNavBtn');
+  const overlay=document.getElementById('railOverlay');
+  const rail=document.querySelector('.rail');
+  function setNav(open){
+    body.classList.toggle('nav-open',!!open);
+    if(btn) btn.setAttribute('aria-expanded',open?'true':'false');
+  }
+  if(btn){
+    btn.addEventListener('click',()=>setNav(!body.classList.contains('nav-open')));
+  }
+  if(overlay) overlay.addEventListener('click',()=>setNav(false));
+  if(rail) rail.addEventListener('click',(e)=>{
+    const hit=e.target.closest('button');
+    if(!hit) return;
+    if(hit.classList.contains('rail-caret')||hit.id==='railDensityBtn'||hit.id==='installAppBtn') return;
+    setNav(false);
+  });
+  document.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&body.classList.contains('nav-open'))setNav(false);});
+  const mq=window.matchMedia('(max-width:760px)');
+  const onChange=()=>{if(!mq.matches)setNav(false);};
+  if(mq.addEventListener)mq.addEventListener('change',onChange);else if(mq.addListener)mq.addListener(onChange);
+
+  const installBtn=document.getElementById('installAppBtn');
+  let deferred=null;
+  const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent||'');
+  function showInstall(){
+    if(!installBtn||standalone())return;
+    installBtn.hidden=false;
+    if(ios) installBtn.querySelector('b').textContent='安装到主屏幕';
+  }
+  function say(msg){
+    if(typeof toast==='function'){toast(msg);return;}
+    const el=document.getElementById('toast');
+    if(!el)return;
+    el.textContent=msg;el.classList.add('show');
+    setTimeout(()=>el.classList.remove('show'),3600);
+  }
+  window.addEventListener('beforeinstallprompt',(e)=>{
+    e.preventDefault();deferred=e;showInstall();
+  });
+  window.addEventListener('appinstalled',()=>{
+    deferred=null;if(installBtn)installBtn.hidden=true;say('已安装到设备，可从桌面或主屏幕直接打开');
+  });
+  if(installBtn){
+    if(ios)showInstall();
+    installBtn.addEventListener('click',async()=>{
+      if(deferred){
+        deferred.prompt();
+        try{await deferred.userChoice;}catch(e){}
+        deferred=null;installBtn.hidden=true;return;
+      }
+      if(ios){say('在 Safari 点“分享” → “添加到主屏幕”');return;}
+      say('浏览器菜单里选“安装应用”或“创建快捷方式”');
+    });
+  }
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+    window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
+  }
+})();

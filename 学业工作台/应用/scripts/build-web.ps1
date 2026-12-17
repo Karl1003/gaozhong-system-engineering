@@ -75,6 +75,9 @@ New-Item -ItemType Directory -Path (Join-Path $webRoot 'docs') -Force | Out-Null
 Copy-Item -LiteralPath (Join-Path $app 'index.html') -Destination (Join-Path $webRoot 'index.html') -Force
 Copy-Item -LiteralPath $versionPath -Destination (Join-Path $webRoot 'VERSION') -Force
 Copy-Item -LiteralPath (Join-Path $app 'manifest.webmanifest') -Destination (Join-Path $webRoot 'manifest.webmanifest') -Force
+$swSrc = Join-Path $app 'sw.js'
+Check-File $swSrc 'Service Worker 离线缓存脚本' | Out-Null
+Copy-Item -LiteralPath $swSrc -Destination (Join-Path $webRoot 'sw.js') -Force
 Copy-Item -LiteralPath (Join-Path $app 'assets\app-icon.ico') -Destination (Join-Path $webRoot 'favicon.ico') -Force
 Get-ChildItem -LiteralPath (Join-Path $app 'config') -File | Where-Object { $_.Extension -in '.js', '.css', '.json' } | ForEach-Object {
   Copy-Item -LiteralPath $_.FullName -Destination (Join-Path (Join-Path $webRoot 'config') $_.Name) -Force
@@ -337,30 +340,31 @@ Write-Utf8 (Join-Path $webRoot 'runtime\health.json') $healthAlias
 $publicReadme = @'
 # 守中致通 · 学业工作台（网页版）
 
-这是学业工作台的静态网页版。入口是 `index.html`，一个总装面 + 三位能力域：
+这是学业工作台的静态网页版，可安装到手机与电脑并从桌面/主屏幕独立打开。入口是 `index.html`，一个总装面 + 三位能力域：
 
 - 解行相应（产品：学业知识库）：学什么
 - 巧传成范（产品：巧传成范 / 工具箱）：怎么做
 - 法依程式（产品：建设区 / AI 主题全景）：怎么建
 
-本包不包含账号、密码、域名、证书、托管配置或本机启动脚本。
-三位以副本形式放在 `zones/` 下，原件未被修改。
-网页版状态是打包时校验，不是运行时探测。
+本包不包含账号、密码、域名、证书、托管配置或本机启动脚本。三位以副本形式放在 `zones/` 下，原件未被修改。网页版状态是打包时校验，不是运行时探测。
 
-## 地址变更与兼容
-- 解行相应地址：`zones/knowledge/index.html` 只放过渡页，正文在工作台 `index.html#knowledge`
+## 安装与离线
+
+- 手机浏览器（Safari / Chrome / Edge）打开站点，选择「添加到主屏幕 / 安装应用」，以独立窗口运行。
+- 电脑浏览器（Edge / Chrome）打开站点，地址栏或菜单选择「安装应用」；也可继续用本地 `启动学业工作台.cmd` 以独立窗口启动。
+- `manifest.webmanifest` + `sw.js` 提供离线应用壳与运行时缓存：首次完整打开后，断网仍可打开工作台和已访问过的内容；联网时在后台更新缓存。
+- 首次使用语音等浏览器能力时仍需按浏览器提示授权；离线时不可用的网络能力会自动退回本地文字交互。
+
+## 地址与兼容
+
+- 解行相应地址：`zones/knowledge/index.html` 只放过渡页，正文在工作台 `index.html#knowledge`。
 - 旧地址 `legacy/`、`知识库/`、`子台/` 一律放过渡页，自动跳回工作台对应视图。
-- 旧手机版书签 `守中致通-手机版.html` 保留过渡页，自动回到 `index.html`（未重建手机版）。
+- 旧手机版书签 `守中致通-手机版.html` 保留过渡页，自动回到 `index.html`；现行手机入口就是工作台本身。
 - 影子视图已取消：同一份板块与卡片只保留工作台内一处，不再打 `shadow/`。
 - 体检点：以 `runtime/health.js` 为准；`runtime/health.json` 为兼容别名。
 
-## 本版变更（3.21.28-M5D63）
-- 全科配图库 `#figures`：侧栏「配图库」、解行相应页头、学科页页头与节详情都能进；支持学科筛选、关键词搜索、大图看说明/作者许可/来源页与「这一节的图 →」；全量配图随包发布在 `assets/figures/`。
-- 页内语音助手：右下角圆点或 Alt+Q 打开，支持找 / 去 / 推荐 / 检查 / 回报，可直达配图库与按学科进库。
-- 资源与内容线：节详情按 `sectionId` 精确挂资源并优先显示深链；四段卡补齐节锚，节详情与卡片页可直接看配图、三行话、判据与外部讲解。
-- 旧手机版入口 `守中致通-手机版.html` 仍为过渡页跳 `index.html`；必背仍在解行相应（`#subject/YW/recite`）；旧地址过渡页保留。
-
 ## 隐私
+
 - 打包时已扫描并清除 Windows 本机绝对路径；包内 `[A-Z]:\` 计数必须为 0。
 - 发布包只含静态文件，不含账号、密钥、数据库或服务端配置。
 '@
@@ -380,75 +384,70 @@ $hygiene = Join-Path $PSScriptRoot 'check-release-hygiene.py'
 & python $hygiene $webRoot
 if ($LASTEXITCODE -ne 0) { throw "发布卫生门禁失败：$webRoot 存在隐私残留、临时文件、0 字节文件或本地引用断链" }
 
+$zipName = ''
+$zipPath = ''
+$zipHash = ''
+if ($WithHandoff) {
+  Add-Type -AssemblyName System.IO.Compression.FileSystem
+  $zipName = "守中致通-v$version-上线包-$(Get-Date -Format 'yyyyMMdd').zip"
+  $zipPath = Join-Path $releaseRoot $zipName
+  if (Test-Path -LiteralPath $zipPath) { Remove-Item -LiteralPath $zipPath -Force }
+  [System.IO.Compression.ZipFile]::CreateFromDirectory($webRoot, $zipPath, [System.IO.Compression.CompressionLevel]::Optimal, $false)
+  $zipHash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLower()
+}
+
 if ($WithHandoff) {
 $handoff = @"
-# 守中致通 · 学业工作台 网页版上线交接（移交 sleep）
+# 守中致通 · 学业工作台 上线交接
 
 - 版本：$version
 - 打包时间：$builtAt
+- 上线包：$zipPath
+- 上线包 SHA256：$zipHash
 - 线上地址：https://centeredflow.traesite.cn/（TRAE 托管）
-- 可上传目录：网页版（压缩包解压后根目录即站点根，入口 index.html）
-- 入口：index.html
+- 可上传内容：上线包解压后的根目录（等价于网页版目录内全部文件），入口 index.html
 - 三位路由：zones/toolbox/index.html、zones/build/index.html 为页内核；知识库回 index.html#knowledge
 - 建设区扩展：zones/build/model-landscape.html（由 AI 主题全景顶栏与模型对照节进入）
-- 三位：复制到网页版；建设区仅新增扩展页入口，原有正文未改
 - 网页版状态：打包时校验 3/3；不是运行时探测
 - 体检点：runtime/health.js 为准；runtime/health.json 为兼容别名
 - 包内校验：SHA256SUMS.txt 覆盖除自身外的全部文件
 
-## 本次版本改动（3.21.28-M5D63）
+## 本版改动（$version）
 
-1. **全科配图库**：新增 ``#figures`` 配图库（可带学科 ``#figures/<code>``），覆盖语文／数学／英语／物理／化学／生物，支持筛选、搜索、大图看作者许可与来源页、跳回对应节图；全量配图随包在 ``assets/figures/``，侧栏、解行相应页头、学科页与节详情均有入口。
-2. **页内语音助手**：右下角圆点或 Alt+Q 打开，支持找 / 去 / 推荐 / 检查 / 回报五类口令，支持「配图库」「化学配图」等直达；语音不可用时退回打字并说明原因。
-3. **资源与内容线接通**：节详情按 ``sectionId`` 精确挂载外部资源并优先显示深链；四段卡补节锚（35 条中 33 条有节锚），节详情/卡片页展示配图、三行话、判据与外部讲解；配图 221 张、资源 211 条（深链 114 条）。
-4. **延续 M5D62**：网页版补回并随包发布全部配图；只带 manifest 引用的 192/512 图标与站点根 ``favicon.ico``；旧手机版书签 ``守中致通-手机版.html`` 仍跳 ``index.html``。
-5. **README 本版变更**：线上 README 增「本版变更」一节，部署验收时可直接对齐。
+1. 手机端：移动端抽屉导航、安全区、触控目标与窄屏布局收口；手机浏览器可添加到主屏幕，以独立窗口运行。
+2. 电脑端：PWA manifest + 安装入口；本地启动器继续以 Edge 应用窗口运行，也可安装为 PWA。
+3. 离线：新增 sw.js，安装时预缓存应用壳与入口资源，运行时缓存浏览过的内容；离线可重新打开工作台，联网后台更新，版本切换清理旧缓存。
+4. 发布：build-web.ps1 -WithHandoff 自动生成网页版、上线交接.md 与当前版本 zip 上线包；发布卫生门禁仍要求 0 隐私残留、0 临时文件、0 本地引用断链。
 
-## 给 TRAE / 静态托管（sleep 执行）
+## 给 TRAE / 静态托管
 
-1. 把压缩包解开后根目录内的全部文件作为站点根目录上传（等价于上传 ``网页版`` 目录内的全部文件）。
-2. 保留目录结构，不要只上传 index.html；不要多套一层 ``网页版`` 目录。
-3. 需要 HTTPS、正确 MIME；不需要 Node、数据库或服务端接口。
-4. 这是纯静态包，不需要 rewrite；直接访问上述路径即可。
-5. 若平台需要构建命令：无；构建产物就是当前目录。
+1. 解压上线包，把根目录内全部文件作为站点根目录上传（等价于上传网页版目录内的全部文件）。
+2. 保留目录结构，不要只上传 index.html；不要多套一层网页版目录；sw.js 与 manifest.webmanifest 必须在站点根可访问。
+3. 需要 HTTPS 与正确 MIME；Service Worker、安装到主屏幕与离线缓存依赖 HTTPS（localhost 除外）。
+4. 纯静态包，不需要 Node、数据库、重写规则或构建命令；构建产物就是当前目录。
+5. 上传后先打开 /VERSION 确认返回 $version，再打开 /index.html 与移动端主屏幕安装验证；若仍看到旧版先排查 CDN/浏览器缓存。
 
 ## 上线前必须确认
 
-1. **访问范围**：建议先做私有访问或密码保护。知识库含教材原文、题目与来源元数据，公开可访问前请自行确认版权与隐私边界。
-2. **本机路径**：打包时已扫描并清除本机绝对路径；公开包内不应再出现盘符路径。工具箱书目的 path 字段已替换为 [本地路径]/文件名，仅保留可读文件名。
-3. **工具箱密码面板**：工具箱含本地密码类面板；网页版只应把数据留在访问者浏览器，不应上传到服务器。上线前确认没有默认密码、演示数据或调试数据。
-4. **域名与备案**：域名、DNS、备案、证书、托管账号由你或 TRAE 持有和操作；本包不包含这些凭据。
-5. **不要上传** ``应用``、``发布``、原始产品目录或任何本地配置文件；只上传 ``网页版`` 的内容（或本上线包解压后的内容）。
+1. 访问范围：建议先做私有访问或密码保护；知识库含教材原文、题目与来源元数据，公开访问前确认版权与隐私边界。
+2. 本机路径：打包时已扫描并清除本机绝对路径；公开包内不应出现盘符路径。
+3. 工具箱密码面板：数据只应留在访问者浏览器，不应上传服务器；上线前确认没有默认密码、演示数据或调试数据。
+4. 域名与备案：域名、DNS、备案、证书、托管账号由你或 TRAE 持有和操作；本包不包含这些凭据。
+5. 不要上传应用、发布、原始产品目录或任何本地配置文件；只上传网页版的内容或上线包解压后的内容。
 
 ## 边界
+
 - 本包是静态发布包，不含运行时服务端探测；health 是打包时校验快照。
-- 影子视图已取消（不再生成 ``shadow/``）；旧 ``legacy/`` 与 ``知识库/`` 入口只放过渡页，不复制旧单体。
-- 本机绝对路径已在打包时脱敏；如需追溯原始路径，请回本地工程，不在公开包内保留。
-- 活动区无题库：自产题库已整体隔离至 ``content/quarantine/quiz/``，不打包、不判分、不推荐；首屏只加载 ``src/data.js``。
+- 影子视图已取消（不再生成 shadow/）；旧 legacy/ 与 知识库/ 入口只放过渡页，不复制旧单体。
+- 活动区无题库：自产题库整体隔离至 content/quarantine/quiz/，不打包、不判分、不推荐；首屏只加载 src/data.js。
 
 ## 验收
 
 - 打开 /VERSION：应返回 $version。
-- 打开 /index.html：页脚应显示 V$version；总览六块顶栏都能看到「⠿ / 自适应 / 默认 / 收起」，顶栏有「重置布局」；点尺寸与版式按钮应即时变化并刷新后保留。
-- 配图库：侧栏点「配图库」进入 ``#figures``，应看到全科配图卡（数量以 ``status.json`` 为准）与学科筛选；点第一张图应弹出大图、说明、作者/许可/来源页与「这一节的图 →」。
-- 解行相应节详情：化学「第三章 铁 金属材料 · 第二节 金属材料」应看到配图与外部讲解；数学「3.2 函数的基本性质」应看到「偶函数与奇函数」深链。
-- 页内助手：右下角圆点或 Alt+Q 打开，输入「检查一下」应显示九项自检；输入「配图库」应跳到 ``#figures``。
-- 必背：解行相应页头点「语文 · 必背篇目」或侧栏点「语文必背」进入语文学科页必背分栏，能看到必背清单（口径以 ``curriculum-policy.json`` 为准）与三步导引、今天该背/已背筛选；总览点「背诵必背」同效。
-- 打开三位：分别进入解行相应、巧传成范、法依程式；各域保留自己的导航。
-- 建设区：顶栏与模型对照节能进入「底层模型全景」，该页 10 个章节，表格可横向滚动。
-- 术语 656、板块 43、卡 1,884、活动题库 0（自产 1,123 题已隔离；以 ``status.json`` 为准）；今日任务数量由用户自定。
-- 体检点：显示 3/3（打包时校验）。移动端本轮未改动，保持原状。
-
-## 上线后缓存校验（重要）
-
-如果部署后仍看到旧版，按顺序排查：
-
-1. 先打开 https://centeredflow.traesite.cn/VERSION，确认返回 $version。
-2. 再打开 https://centeredflow.traesite.cn/index.html，确认页脚是 V$version，总览有新的面板顶栏控件。
-3. 如果 /index.html 是新版、根路径 / 仍是旧版，说明 CDN / 浏览器缓存未刷新，不是包没更新；让 TRAE 清理根路径与 index.html 的 CDN 缓存，或重新发布一次。
-4. 浏览器用无痕窗口或 Ctrl+F5 强刷；也可临时加查询参数 /?v=20261216 验证。
-5. 上传目录只放 网页版 里的内容，不要把 网页版 文件夹本身当一级目录；入口必须是站点根下的 index.html。
-6. 本版在站内新增 ``#figures`` 与 ``assets/figures/`` 全量配图；若 ``/index.html`` 仍是旧版，按上面 1–4 步先查 ``/VERSION`` 与 CDN 缓存。
+- 打开 /index.html：页脚显示 V$version；桌面端 Edge/Chrome 可安装应用；本地启动器仍以独立应用窗口打开。
+- 手机访问：窄屏出现抽屉导航按钮；侧栏不占首屏；可添加到主屏幕，独立窗口无浏览器地址栏。
+- 离线：首次完整打开后断网刷新仍能进入工作台；恢复联网后内容后台更新。
+- 体检点：显示 3/3（打包时校验）；计数以 status.json 为准；活动题库 0。
 "@
 Write-Utf8 (Join-Path $releaseRoot '上线交接.md') $handoff
 } else {
@@ -458,7 +457,7 @@ Write-Utf8 (Join-Path $releaseRoot '上线交接.md') $handoff
 
 $size = (Get-ChildItem -LiteralPath $webRoot -Recurse -File | Measure-Object -Property Length -Sum).Sum
 Write-Host "OK  网页版已生成：$webRoot"
-if ($WithHandoff) { Write-Host "NOTE 已生成发布交接说明；仍不生成 zip 或 TRAE 交付目录。" }
-else { Write-Host "NOTE 本轮只生成网页版；未生成交接说明或交付包，等用户明确要求。" }
+if ($WithHandoff) { Write-Host "OK  已生成上线包：$zipPath（SHA256=$zipHash）与上线交接.md" }
+else { Write-Host "NOTE 本轮只生成网页版；未生成交接说明或上线包，等用户明确要求。" }
 Write-Host ("OK  文件数={0}  大小={1:N1} MB  版本={2}" -f (Get-ChildItem -LiteralPath $webRoot -Recurse -File).Count, ($size / 1MB), $version)
-Write-Host "NOTE 以后需要交付时，只上传「网页版」目录内容；不要上传应用、发布或原始产品目录。"
+Write-Host "NOTE 交付时只上传「网页版」内容或上线包解压后的根目录；不要上传应用、发布或原始产品目录。"

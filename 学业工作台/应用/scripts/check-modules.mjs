@@ -13,7 +13,6 @@ const files = {
   status: join(APP, 'src', 'modules', 'status.js'),
   methods: join(APP, 'src', 'modules', 'methods.js'),
   practice: join(APP, 'src', 'modules', 'practice.js'),
-  practiceRun: join(APP, 'src', 'modules', 'practice-run.js'),
   board: join(APP, 'src', 'modules', 'board.js'),
   toolbox: join(APP, 'src', 'modules', 'toolbox.js'),
   build: join(APP, 'src', 'modules', 'build.js'),
@@ -25,7 +24,7 @@ const files = {
   html: join(APP, 'index.html'),
 };
 const errors = [];
-const APP_BASELINE = 1447;
+const APP_BASELINE = 1339;
 const read = p => existsSync(p) ? readFileSync(p, 'utf8') : null;
 const ownershipPath = join(APP, 'contracts', 'module-ownership.json');
 if (!existsSync(ownershipPath)) {
@@ -58,7 +57,6 @@ const today = read(files.today);
 const status = read(files.status);
 const methods = read(files.methods);
 const practice = read(files.practice);
-const practiceRun = read(files.practiceRun);
 const board = read(files.board);
 const toolbox = read(files.toolbox);
 const build = read(files.build);
@@ -83,7 +81,7 @@ ok(status.includes("id: 'status'") && status.includes("route: '#status'") && sta
 ok(status.includes('function mount(') && status.includes('function unmount('), 'status lifecycle');
 ok(status.includes("root.dataset.wbModule") && status.includes("root.dataset.wbSlot"), 'status root contract');
 ok(!status.includes('document.'), 'status no direct document access');
-ok(status.includes("data: ['manifest', 'contentDebt', 'quizCount']"), 'status declared ctx data');
+ok(status.includes("data: ['manifest', 'contentDebt']"), 'status declared ctx data');
 ok(index.includes("id: 'methods'") && index.includes("styleSlot: 'K1'"), 'modules.index methods/K1');
 ok(methods.includes("id: 'methods'") && methods.includes("route: '#methods'") && methods.includes("styleSlot: 'K1'"), 'methods manifest');
 ok(methods.includes('function mount(') && methods.includes('function unmount('), 'methods lifecycle');
@@ -96,9 +94,7 @@ ok(practice.includes('function mount(') && practice.includes('function unmount('
 ok(practice.includes("root.dataset.wbModule") && practice.includes("root.dataset.wbSlot"), 'practice root contract');
 ok(!practice.includes('document.'), 'practice no direct document access');
 ok(practice.includes("data: ['practice']"), 'practice declared ctx data');
-ok(practiceRun.includes('WB.practiceRun') && practiceRun.includes('create(env)'), 'practice-run API');
-ok(practiceRun.includes('function startPractice(') && practiceRun.includes('function finishPractice('), 'practice-run runtime');
-ok(!practiceRun.includes('document.'), 'practice-run no direct document access');
+ok(practice.includes('已隔离') && !practice.includes('startPractice'), 'practice is quarantine notice');
 ok(index.includes("id: 'board'") && index.includes("styleSlot: 'K1'"), 'modules.index board/K1');
 ok(board.includes("id: 'board'") && board.includes("route: '#board'") && board.includes("styleSlot: 'K1'"), 'board manifest');
 ok(board.includes('function mount(') && board.includes('function unmount('), 'board lifecycle');
@@ -137,8 +133,8 @@ ok(!periodic.includes('document.'), 'periodic no direct document access');
 ok(periodic.includes("data: ['periodic']"), 'periodic declared ctx data');
 ok(/VIEWS\s*=\s*\[[^\]]*'board'/.test(router), 'router board route');
 ok(app.includes('board: boardModuleCtx()') && app.includes('tools: {') && app.includes('build: {'), 'app board/tools/build ctx');
-ok(app.includes('practiceRun = WB.practiceRun.create(') && app.includes('state.quiz = practiceRun.load()'), 'app practice-run bridge');
-ok(app.includes('practice: {') && app.includes('state: state.quiz') && app.includes('stats: practiceStats()'), 'app practice ctx');
+ok(!app.includes('practiceRun') && !app.includes('quizLoader') && !app.includes('state.quiz'), 'app no quiz runtime');
+ok(app.includes("practice: { status: 'quarantined' }"), 'app practice quarantined ctx');
 ok(app.includes('methods: DATA.methods.methods') && app.includes("action === 'open-method'") && app.includes('openMethod(payload.id)'), 'app methods emit bridge');
 for (const id of [...index.matchAll(/\{\s*id:\s*'([^']+)'/g)].map(m => m[1])) {
   const legacy = 'function view' + id[0].toUpperCase() + id.slice(1) + '(';
@@ -148,7 +144,7 @@ ok((app.match(/\n/g) || []).length + 1 <= APP_BASELINE, `app.js 不增长（基�
 ok((today.match(/\n/g) || []).length + 1 < 800, 'today line count < 800');
 ok(style.includes("el.getAttribute('data-wb-slot')") && style.includes('DEFAULTS[slot]'), 'style-lib slot resolution');
 
-const expectedOrder = ['src/data.js', 'src/registry.js', 'src/router.js', 'src/modules/today.js', 'src/modules/progress.js', 'src/modules/status.js', 'src/modules/methods.js', 'src/modules/practice.js', 'src/modules/practice-run.js', 'src/modules/board.js', 'src/modules/toolbox.js', 'src/modules/build.js', 'src/modules/knowledge.js', 'src/modules/card.js', 'src/modules/periodic.js', 'src/modules.index.js', 'src/app.js'];
+const expectedOrder = ['src/data.js', 'src/registry.js', 'src/router.js', 'src/modules/today.js', 'src/modules/progress.js', 'src/modules/status.js', 'src/modules/methods.js', 'src/modules/practice.js', 'src/modules/board.js', 'src/modules/toolbox.js', 'src/modules/build.js', 'src/modules/knowledge.js', 'src/modules/card.js', 'src/modules/periodic.js', 'src/modules.index.js', 'src/app.js'];
 const positions = expectedOrder.map(x => html.indexOf(x));
 ok(positions.every(p => p >= 0), 'index module script order');
 ok(positions.every((p, i) => i === 0 || p > positions[i - 1]), 'index script order ascending');

@@ -1,52 +1,24 @@
 {
   "schema": "build-data-report/v1",
-  "generatedAt": "2026-12-17T11:13:20.901Z",
+  "generatedAt": "2026-12-17T12:35:45.551Z",
   "counts": {
     "boards": 43,
     "cards": 1884,
-    "questions": 1123,
+    "questions": 0,
     "methods": 18,
     "tools": 17
   },
   "ledger": {
     "boards": 43,
-    "cards": 1881,
-    "questions": 1123,
+    "cards": 1884,
+    "questions": 0,
     "methods": 18,
     "tools": 17
   },
   "outputs": [
     {
       "file": "src/data.js",
-      "bytes": 626022
-    },
-    {
-      "file": "data/quiz-bank.js",
-      "bytes": 434
-    },
-    {
-      "file": "data/quiz-bank/yw.js",
-      "bytes": 38717
-    },
-    {
-      "file": "data/quiz-bank/sx.js",
-      "bytes": 56441
-    },
-    {
-      "file": "data/quiz-bank/yy.js",
-      "bytes": 37221
-    },
-    {
-      "file": "data/quiz-bank/wl.js",
-      "bytes": 365020
-    },
-    {
-      "file": "data/quiz-bank/hx.js",
-      "bytes": 196367
-    },
-    {
-      "file": "data/quiz-bank/sw.js",
-      "bytes": 261398
+      "bytes": 625400
     },
     {
       "file": "data/card-content/HX-B01.js",

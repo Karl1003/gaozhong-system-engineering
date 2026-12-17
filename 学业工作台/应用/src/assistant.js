@@ -19,11 +19,10 @@
   ];
   var PAGES = [
     { words: ['设置', '外观', '主题', '夜间', '白天'], settings: true },
-    { words: ['错题本', '错题'], hash: '#practice', after: 'wrong' },
     { words: ['总览', '首页', '今天', '今日'], hash: '#today' },
     { words: ['配图库', '配图', '图库', '插图'], hash: '#figures' },
     { words: ['解行相应', '知识库', '知识'], hash: '#knowledge' },
-    { words: ['练习', '做题', '刷题'], hash: '#practice' },
+    { words: ['练习说明', '题库隔离', '自产题库'], hash: '#practice' },
     { words: ['方法'], hash: '#methods' },
     { words: ['工具', '工具箱', '巧传成范'], hash: '#toolbox' },
     { words: ['建设区', '法依程式', '法条', '决策'], hash: '#build' },
@@ -68,7 +67,7 @@
       '<div class="wa-head"><b>页内助手</b><span id="wbAssistCtx">找 · 去 · 推荐 · 检查</span><button type="button" data-wa-close aria-label="关闭">×</button></div>' +
       '<div class="wa-in"><input id="wbAssistIn" aria-label="对助手说一句话" placeholder="说一句：哪有离子反应 / 打开化学第三章 / 检查一下" autocomplete="off">' +
       '<button type="button" class="wa-mic" data-wa-mic title="语音输入；再点一次停止"><span class="wa-wave"><i></i><i></i><i></i></span><span class="wa-mic-tx">听</span></button><button type="button" class="wa-go" data-wa-go>办</button></div>' +
-      '<div class="wa-chips"><button type="button" data-wa-chip="今天该干什么">今天该干什么</button><button type="button" data-wa-chip="检查一下">检查一下</button><button type="button" data-wa-chip="哪里能练离子反应">哪有离子反应</button><button type="button" data-wa-chip="记一下">记一下</button></div>' +
+      '<div class="wa-chips"><button type="button" data-wa-chip="今天该干什么">今天该干什么</button><button type="button" data-wa-chip="检查一下">检查一下</button><button type="button" data-wa-chip="哪有离子反应">哪有离子反应</button><button type="button" data-wa-chip="记一下">记一下</button></div>' +
       '<div class="wa-out" id="wbAssistOut" aria-live="polite"></div>';
     dock.appendChild(btn);
     document.body.appendChild(box);
@@ -116,7 +115,7 @@
     var ctx = document.getElementById('wbAssistCtx');
     if (ctx) ctx.textContent = page;
     out('<div class="wa-t">现在是「' + esc(page) + '」。直接说，不必记口令：</div>' +
-      '<div class="wa-row" data-wa-hint>「今天该干什么」<small>按任务、到期卡、错题给出三件先做的事</small></div>' +
+      '<div class="wa-row" data-wa-hint>「今天该干什么」<small>按任务、到期卡与学科待办给出三件先做的事</small></div>' +
       '<div class="wa-row" data-wa-hint>「哪有离子反应」<small>在工作台里找内容，点一条直达</small></div>' +
       '<div class="wa-row" data-wa-hint>「检查一下」<small>九项自检，分清是网站、助手还是环境</small></div>');
   }
@@ -161,7 +160,8 @@
     if (/^(记一下|记录|报一下|反馈|上报|反馈一下)/.test(t)) return reportUi(text.replace(/^(记一下|记录|报一下|反馈|上报)$/, ''));
     if (/(检查|自检|有没有问题|坏了|报错|打不开|白屏|没反应|不动了|出问题)/.test(t)) return runCheck(text);
     if (/(推荐|该干什么|干什么|今天|接下来|不知道|帮我选|合适|先做)/.test(t)) return recommend();
-    if (/^(配图库|图库|配图|总览|首页|解行相应|练习|方法|巧传成范|工具箱|法依程式|建设区|状态|周期表|元素表|逻辑地图|地图)$/.test(t)) return go(text);
+    if (/^(练习|做题|刷题|题库|错题本|错题|找题)$/.test(t)) return out('<div class="wa-t">自产习题已整体隔离，不再作为练习或推荐。</div><div class="wa-row" data-wa-hint>正式练习以教材习题、学校试卷与历年真题为准；工作台里可查知识卡、考试栏与资源。</div><div class="wa-row" data-wa-hint>说「打开解行相应」看卡，或说「打开练习说明」看隔离说明。</div>');
+    if (/^(配图库|图库|配图|总览|首页|解行相应|练习说明|方法|巧传成范|工具箱|法依程式|建设区|状态|周期表|元素表|逻辑地图|地图)$/.test(t)) return go(text);
     if (/^(打开|去|进入|看看|看)/.test(t)) return go(t.replace(/^(打开|去|进入|看看|看)/, ''));
     if (/(哪有|哪里|在哪|哪里能|找一找|找找|找|搜|查|有没有)/.test(t)) {
       return search(t.replace(/^(帮我|给我|我想)?/, '').replace(/^(哪有|哪里能|在哪里|在哪|哪里|找一找|找找|找|搜一下|搜|查一下|查|有没有)/, ''));
@@ -173,7 +173,7 @@
     out('<div class="wa-t">直接说，不必记口令</div>' +
       '<div class="wa-row" data-wa-hint>「哪有离子反应」<small>在工作台里找内容，点一条直达</small></div>' +
       '<div class="wa-row" data-wa-hint>「打开化学第三章」<small>按学科、章、节、段跳页</small></div>' +
-      '<div class="wa-row" data-wa-hint>「今天该干什么」<small>按今天的任务、到期卡、错题给三条</small></div>' +
+      '<div class="wa-row" data-wa-hint>「今天该干什么」<small>按今天的任务、到期卡与学科待办给三条</small></div>' +
       '<div class="wa-row" data-wa-hint>「检查一下」<small>九项自检；红了会说清是网站、助手还是环境</small></div>' +
       '<div class="wa-row" data-wa-hint>「记一下」<small>按四行格式生成问题件，可下载</small></div>' +
       '<div class="wa-t">电脑可按 Alt+Q；手机或输入法不响应快捷键时，点右下角「问一问」即可。</div>' +
@@ -215,7 +215,6 @@
     if (x.type === '工具') return nav('#toolbox');
     if (x.type === '方法') return nav('#methods');
     if (x.type === '元素') return nav('#periodic');
-    if (x.type === '题目') return nav('#practice');
     if (x.type === '表') return nav('#build');
     if (x.type === '任务') return nav('#today');
     if (x.type === '视图' && x.view) return nav('#' + x.view);
@@ -233,7 +232,8 @@
 
   function go(text) {
     var t = String(text || '');
-    if (!t) return out('<div class="wa-t">要打开哪里？说「打开练习」「打开化学第三章」。</div>');
+    if (/练习|做题|刷题|题库/.test(t) && !/练习说明/.test(t)) return out('<div class="wa-t">自产习题已整体隔离，不再作为练习或推荐。</div><div class="wa-row" data-wa-hint>正式练习以教材习题、学校试卷与历年真题为准；工作台里可查知识卡、考试栏与资源。</div>');
+    if (!t) return out('<div class="wa-t">要打开哪里？说「打开解行相应」「打开化学第三章」。</div>');
     var code = '';
     SUBJ.forEach(function (s) { if (!code && t.indexOf(s[0]) >= 0) code = s[1]; });
     if (/设置|外观|主题|夜间|白天/.test(t)) {
@@ -268,23 +268,18 @@
         return nav(p.hash, true, p.after);
       }
     }
-    return out('<div class="wa-t">不知道要去哪一页。</div><div class="wa-row" data-wa-hint>可以说：总览 / 解行相应 / 配图库 / 练习 / 方法 / 巧传成范 / 法依程式 / 状态 / 化学第三章第二节。</div>');
+    return out('<div class="wa-t">不知道要去哪一页。</div><div class="wa-row" data-wa-hint>可以说：总览 / 解行相应 / 配图库 / 练习说明 / 方法 / 巧传成范 / 法依程式 / 状态 / 化学第三章第二节。</div>');
   }
 
   function resolveOk(hash) {
     try { return window.WB.router.resolve(hash).view !== 'missing'; } catch (e) { return true; }
   }
 
-  function nav(hash, brief, after) {
+  function nav(hash, brief) {
     location.hash = hash;
-    var label = hash;
     if (brief) {
-      out('<div class="wa-t">已到 ' + esc(label) + '</div><div class="wa-row" data-wa-hint>' + esc(hintFor(hash)) + '</div>');
+      out('<div class="wa-t">已到 ' + esc(hash) + '</div><div class="wa-row" data-wa-hint>' + esc(hintFor(hash)) + '</div>');
     }
-    if (after) setTimeout(function () {
-      var b = document.querySelector('[data-action="practice-tab"][data-tab="' + after + '"]');
-      if (b) b.click();
-    }, 260);
     setTimeout(function () { if (open) toggle(false); }, 650);
   }
 
@@ -292,7 +287,7 @@
     if (hash.indexOf('#map') === 0) return '图里点节点看上下游；右上「这一节的图」可回到同一节。';
     if (hash.indexOf('#card/') === 0) return '卡上有一图、三行话、一条判据、外部讲解。';
     if (hash.indexOf('#subject/') === 0) return '页内分九段：逻辑地图、方法、本科视图、实验卡、必背、作文、阅读、答题、目录。';
-    if (hash === '#practice') return '开始一组是 5 题混合；错题重练只出错题本里的题。';
+    if (hash === '#practice') return '自产习题已整体隔离，这里只说明为什么不再推荐；正式练习用教材习题、学校试卷与历年真题。';
     return '左侧栏随时可换页，顶栏 ← 回上一层。';
   }
 
@@ -306,15 +301,11 @@
       var td = today();
       due = Object.keys(s.review || {}).filter(function (k) { return (s.review[k].due || '') && s.review[k].due <= td; }).length;
     } catch (e) {}
-    var wrong = 0;
-    try { wrong = Object.keys((s.quiz || {}).wrong || {}).length; } catch (e) {}
-
     var rows = [];
     rows.push({ h: '#today', t: undone ? '先把今天的 ' + undone + ' 件任务收掉' : '今天任务已收口，看「今日推进」换一章', m: '总览 → 开始下一件' });
     if (due) rows.push({ h: '#today', t: '复习到期 ' + due + ' 张卡', m: '总览 → 今日复习（1/2/4/7/15 天推）' });
-    if (wrong) rows.push({ h: '#practice', t: '错题本 ' + wrong + ' 道，先重练再刷新题', m: '练习 → 错题重练' });
-    if (!rows.length || rows.length < 3) rows.push({ h: '#map', t: '这一章先看图，再回四段卡', m: '解行相应 → 点节 → 这一节的图' });
-    rows.push({ h: '#practice', t: '做一组 5 题（' + count('quiz') + ' 题在库）', m: '练习 → 开始一组' });
+    if (rows.length < 3) rows.push({ h: '#knowledge', t: '先看这一节的结构图，再回知识卡与考试栏', m: '解行相应 → 点节 → 这一节的图' });
+    if (rows.length < 3) rows.push({ h: '#progress', t: '看六科待办与到期复习，排下一件', m: '学情 → 六科看板' });
 
     var html = '<div class="wa-t">按你现在的状态，先做这三件</div>';
     rows.slice(0, 3).forEach(function (r, i) {
@@ -329,13 +320,6 @@
     if (cb) cb.addEventListener('click', function () { runCheck('检查一下'); });
   }
 
-  function railNum(nav) {
-    var navEl = null;
-    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (el) { if (el.getAttribute('data-nav') === nav) navEl = el; });
-    var b = navEl ? navEl.querySelector('.count') : null;
-    return b ? String(b.textContent || '').trim() : '';
-  }
-
   function runCheck(why) {
     var items = [];
     var ver = window.APP_VERSION || '';
@@ -343,11 +327,11 @@
     items.push({ k: '版本号', ok: !!ver && brand.replace(/^v/, '') === ver.split('-')[0], d: '页面 ' + (ver || '空') + ' / 顶栏 ' + (brand || '空'), owner: '网站' });
 
     var cards = count('cards'), quiz = count('quiz'), boards = count('boards');
-    items.push({ k: '数据体量', ok: cards > 1000 && quiz > 800 && boards > 30, d: '板块 ' + boards + ' / 卡 ' + cards + ' / 题 ' + quiz, owner: '网站' });
+    items.push({ k: '数据体量', ok: cards > 1000 && boards > 30, d: '板块 ' + boards + ' / 卡 ' + cards, owner: '网站' });
+    items.push({ k: '题库隔离', ok: quiz === 0, d: quiz === 0 ? '活动区 0 题，自产题库已隔离' : '活动区仍有 ' + quiz + ' 题', owner: '网站' });
 
-    var railQuiz = railNum('practice');
-    var qOK = !railQuiz || railQuiz === String(quiz);
-    items.push({ k: '侧栏数字与题库一致', ok: qOK, d: qOK ? '一致（' + quiz + '）' : '侧栏写 ' + railQuiz + '，题库实际 ' + quiz + '（写死在 index.html）', owner: '网站' });
+    var practiceEntries = document.querySelectorAll('[data-nav="practice"]').length;
+    items.push({ k: '练习入口清理', ok: practiceEntries === 0, d: practiceEntries ? '仍有 ' + practiceEntries + ' 个练习入口' : '侧栏、快捷区与页面无练习入口', owner: '网站' });
 
     var bad = [];
     try {
@@ -390,7 +374,7 @@
         '<small>' + esc(i.d) + '</small></div>';
     });
     if (siteBad.length || envBad.length) {
-      html += '<div class="wa-t">这不影响你做题；要报就给主线一件问题件。</div><div class="wa-ask"><button type="button" class="wa-btn" data-wa-report>生成问题件</button></div>';
+      html += '<div class="wa-t">这不影响你查内容；要报就给主线一件问题件。</div><div class="wa-ask"><button type="button" class="wa-btn" data-wa-report>生成问题件</button></div>';
     }
     out(html);
     document.querySelectorAll('#wbAssistOut [data-wa-report]').forEach(function (b) {

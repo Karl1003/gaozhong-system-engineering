@@ -336,21 +336,13 @@ function deepenView(code) {
     figure: Array.isArray(x.figure) ? x.figure.map(trim).filter(Boolean) : trim(x.figure),
   }));
   const cn = { YW: '语文', SX: '数学', YY: '英语', WL: '物理', HX: '化学', SW: '生物' }[code] || '';
-  let cross = [];
-  try {
-    const kk = read('deepen-KK.v1.json');
-    cross = (kk.items || [])
-      .filter((x) => cn && String(x.meta || '').includes('科目: ' + cn))
-      .map((x) => ({ title: trim(x.title), text: trim(x.text), ans: trim(x.ans), meta: trim(x.meta).replace(/\s*｜\s*科目:.*$/, '') }));
-  } catch (e) { cross = []; }
-  const groups = [{ id: 'deepen-' + code, title: (d.subject || '') + '深化条目（' + items.length + ' 条）', note: '按目录顺序；未核页码的条目在出处里带「待核」。', items }];
-  if (cross.length) groups.push({ id: 'deepen-' + code + '-kk', title: '板块题组（' + cross.length + ' 题）', note: '按知识板块各给一题，含选项、答案与解析；未并入判分题库。', items: cross });
+  const groups = [{ id: 'deepen-' + code, title: (d.subject || '') + '深化条目（' + items.length + ' 条）', note: '按目录顺序；未核页码的条目在出处里带「待核」。板块题组已整体隔离，不在深化视图展示。', items }];
   return {
     id: 'deepen-' + code,
     title: '深化',
     subject: [code],
-    note: (d.subject || '') + ' 必修一深化：' + (d.dimension || '') + '；' + items.length + ' 条' + (cross.length ? '，另附板块题 ' + cross.length + ' 题' : '') + '，逐条给要点、答案或易错与出处。',
-    stats: [['条', items.length], ['题', cross.length]],
+    note: (d.subject || '') + ' 必修一深化：' + (d.dimension || '') + '；' + items.length + ' 条，逐条给要点、答案或易错与出处。',
+    stats: [['条', items.length]],
     groups,
   };
 }
@@ -367,7 +359,6 @@ function teachView(code) {
       steps: u.steps || [],
       demo: u.demo || null,
       pit: u.pit || [],
-      quiz: u.quiz || [],
     },
     meta: u.src || '',
   }));
@@ -383,11 +374,10 @@ function teachView(code) {
     note: us.length + ' 节讲义',
     items: us.map((u) => ({
       title: (u.section || '') + '　' + (u.title || ''),
-      lesson: { why: u.why || '', judge: u.judge || '', steps: u.steps || [], demo: u.demo || null, pit: u.pit || [], quiz: u.quiz || [] },
+      lesson: { why: u.why || '', judge: u.judge || '', steps: u.steps || [], demo: u.demo || null, pit: u.pit || [] },
       meta: u.src || '',
     })),
   }));
-  const nQuiz = units.reduce((n, u) => n + (u.quiz || []).length, 0);
   const nDemo = units.filter((u) => u.demo && u.demo.q).length;
   return {
     id: 'teach-' + code,

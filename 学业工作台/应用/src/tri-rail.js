@@ -241,7 +241,7 @@
       rail.setAttribute('data-tri-injected', '1');
       rail.innerHTML = railHtml({
         title: '思想方法：' + esc(short((detail.querySelector('.kn-node-head b') || {}).textContent || '', 22)),
-        desc: '方法不是孤立的，它挂回本节要用的板块、卡与题。',
+        desc: '方法不是孤立的，它挂回本节要用的板块与卡。',
         acts: '<a class="tri-link-btn" href="#methods"><b>方法总表</b></a><button type="button" class="tri-link-btn" data-action="switch-kn-line" data-line="book"><b>回课本线</b></button>'
       }, {
         title: info.tools.length ? esc(info.tools.map(function (t) { return (toolById(ctx, t.id) || t).title || t.id; }).join('、')) : '未挂具体工具',
@@ -277,10 +277,10 @@
     var judgeText = judgeEl ? judgeEl.textContent.replace(/^判据\s*/, '').trim() : '';
     var recBtn = node.querySelector('.kn-study [data-action="open-recite"]');
     var practiceBtn = recBtn
-      ? '<button type="button" class="kn-step is-x" data-action="open-recite" data-title="' + esc(recBtn.dataset.title || '') + '"><i>② 行</i><b>先背本篇</b><span>背原文，再用本节题检验</span></button>'
+      ? '<button type="button" class="kn-step is-x" data-action="open-recite" data-title="' + esc(recBtn.dataset.title || '') + '"><i>② 行</i><b>先背本篇</b><span>背原文，再对照翻译与默写</span></button>'
       : (firstBoard
-        ? '<button type="button" class="kn-step is-x" data-action="kn-practice-board" data-id="' + esc(firstBoard) + '"><i>② 行</i><b>做本节题</b><span>练这个板块的题，错了记速记</span></button>'
-        : '<a class="kn-step is-x" href="#practice"><i>② 行</i><b>去做题</b><span>进练习页选一组题</span></a>');
+        ? '<button type="button" class="kn-step is-x" data-action="open-board-page" data-id="' + esc(firstBoard) + '"><i>② 行</i><b>看板块卡</b><span>对照板块卡与考法，卡住记速记</span></button>'
+        : '<a class="kn-step is-x" href="#subject/' + esc(st.code) + '/exam"><i>② 行</i><b>查考试栏</b><span>看答题格式与考点辨析</span></a>');
     var path = document.createElement('div');
     path.className = 'kn-path';
     path.setAttribute('data-tri-injected', '1');
@@ -379,7 +379,7 @@
     var code = bctx.subjectCode || SUBJ_CODE[b.subject] || '';
     rail.innerHTML = railHtml({
       title: esc(b.title || '这个板块'),
-      desc: esc(b.subject || '') + ' · ' + arr(bctx.cards).length + ' 张卡 · ' + arr(bctx.questions).length + ' 道题',
+      desc: esc(b.subject || '') + ' · ' + arr(bctx.cards).length + ' 张卡 · 点卡看正文与考法',
       acts: (code ? '<a class="tri-link-btn" href="#subject/' + esc(code) + '"><b>进学科</b></a>' : '') +
         '<button type="button" class="tri-link-btn" data-tri-scroll=".grid"><b>看板块卡</b></button>'
     }, {
@@ -387,11 +387,11 @@
       desc: tools.length ? (tools[0].why || '工具反挂这个板块，学完卡可直接动手。') : '在 link-overrides 补板块→工具边后会自动出现在这里。',
       acts: tools.length ? toolButtons(ctx, tools, 2) : '<a class="tri-link-btn" href="#toolbox"><b>去巧传成范</b></a>'
     }, {
-      title: '练习与口径',
+      title: '方法与口径',
       desc: '板块的判据、方法和考试口径都从这里进。',
       acts: (code ? '<a class="tri-link-btn" href="#subject/' + esc(code) + '/methods"><b>本科方法</b></a><a class="tri-link-btn" href="#subject/' + esc(code) + '/exam"><b>考试查阅</b></a>' : '') +
         '<a class="tri-link-btn" href="#build"><b>法依程式</b></a>'
-    }, '解行相应（学整组卡）→ 巧传成范（用工具练）→ 法依程式（照法验收）');
+    }, '解行相应（学整组卡）→ 巧传成范（用工具动手）→ 法依程式（照法验收）');
     var anchor = page.querySelector('.page-head');
     if (anchor) anchor.insertAdjacentElement('afterend', rail); else page.insertBefore(rail, page.firstChild);
   }

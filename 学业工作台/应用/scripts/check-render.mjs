@@ -31,7 +31,7 @@ const ROUTES = [
   { hash: '#figures', name: '配图库', min: 300 },
   { hash: '#figures/YW', name: '配图·语文', min: 200 },
   { hash: '#subject/YW/recite', name: '语文必背', min: 600 },
-  { hash: '#practice', name: '练习' },
+  { hash: '#practice', name: '练习说明', min: 180 },
   { hash: '#methods', name: '方法' },
   { hash: '#status', name: '状态' },
   { hash: '#build', name: '法依程式' },
@@ -98,6 +98,8 @@ for (const route of ROUTES) {
   if (route.hash && text.includes('这个地址没有对应页面')) fails.push(`${route.name}（${route.hash}）落到了「找不到」页`);
   const ids = [...new Set(text.match(ID_RE) || [])];
   if (ids.length) fails.push(`${route.name}（${route.hash}）可见文本里有编号：${ids.slice(0, 6).join(' ')}`);
+  if (route.hash === '#practice' && !/隔离/.test(text)) fails.push('练习说明页没有说明自产题库已隔离');
+  if ((route.hash === '' || route.hash === '#progress' || route.hash === '#knowledge') && /(开一组练习|练 5 题|开始一组|清错题)/.test(text)) fails.push(`${route.name}（${route.hash || '无 hash'}）仍出现练习入口文案`);
 
   /* 判据三：图位必须真有图——每个 data-fig-slot 里都要有 data-fig-img 且 src 指向存在的文件 */
   const slots = [...dom.matchAll(/<figure[^>]*data-fig-slot[^>]*>([\s\S]*?)<\/figure>/g)].map((m) => m[1]);

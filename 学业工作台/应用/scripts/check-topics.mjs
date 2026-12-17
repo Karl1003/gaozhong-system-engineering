@@ -24,7 +24,7 @@ const ROLES = new Set(['基本初等函数', '组合对象', '模型函数', '�
 const ARCHETYPES = new Set(['object-matrix', 'process-condition', 'method-variant', 'text-item', 'writing-block']);
 const MODES = new Set(['看图', '试算', '变形', '解题']);
 const SUBJECTS = new Set(['SX', 'WL', 'HX', 'SW', 'YW', 'YY']);
-const REF_KEYS = new Set(['cards', 'quiz', 'figures', 'methods', 'tools', 'method']);
+const REF_KEYS = new Set(['cards', 'figures', 'methods', 'tools', 'method']);
 const TOPIC_KEYS = new Set(['schemaVersion', 'kind', 'id', 'subject', 'title', 'archetype', 'volume', 'boardIds', 'chapterIds', 'status', 'note', 'summary', 'dimensions', 'entities', 'combos', 'exam', 'methods', 'toolEdges']);
 
 if (!fs.existsSync(path.join(CONTENT, 'schemas', 'topic.schema.json'))) fails.push('缺 content/schemas/topic.schema.json');
@@ -40,7 +40,6 @@ for (const f of fs.readdirSync(path.join(CONTENT, 'knowledge', 'boards')).filter
   for (const c of b.cards || []) if (c.id) cardIds.add(c.id);
 }
 for (const c of (readJson(path.join(CONTENT, 'knowledge', 'unassigned.json')).cards || [])) if (c.id) cardIds.add(c.id);
-const quizIds = new Set((readJson(path.join(CONTENT, 'knowledge', 'quiz.json')).questions || []).map(q => q.no).filter(Boolean));
 const figureIds = new Set((readJson(path.join(CONTENT, 'knowledge', 'figures.json')).items || []).map(f => f.id).filter(Boolean));
 const methodIds = new Set();
 const methods = readJson(path.join(CONTENT, 'methods', 'registry.json'));
@@ -70,7 +69,7 @@ function checkGap(g, where) {
 function checkRefs(refs, where) {
   if (!refs || typeof refs !== 'object' || Array.isArray(refs)) { fails.push(`${where}.refs 缺失或不是对象`); return; }
   for (const k of Object.keys(refs)) if (!REF_KEYS.has(k)) fails.push(`${where}.refs 含未知键 ${k}`);
-  const sets = { cards: cardIds, quiz: quizIds, figures: figureIds, methods: methodIds, tools: toolIds };
+  const sets = { cards: cardIds, figures: figureIds, methods: methodIds, tools: toolIds };
   for (const [k, set] of Object.entries(sets)) {
     if (refs[k] == null) continue;
     if (!Array.isArray(refs[k])) { fails.push(`${where}.refs.${k} 不是数组`); continue; }
@@ -180,7 +179,7 @@ for (const file of files) {
   for (const [kind, arr] of [['dimension', dims], ['entity', ents], ['combo', combos], ['exam', exams], ['method', ms]]) {
     for (const x of arr) {
       const r = x.refs || {};
-      for (const k of ['cards', 'quiz', 'figures', 'methods', 'tools']) if (r[k] && !Array.isArray(r[k])) fails.push(`${where} ${kind} ${x.id} refs.${k} 应为数组`);
+      for (const k of ['cards', 'figures', 'methods', 'tools']) if (r[k] && !Array.isArray(r[k])) fails.push(`${where} ${kind} ${x.id} refs.${k} 应为数组`);
     }
   }
 }

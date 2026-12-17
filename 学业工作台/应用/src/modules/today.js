@@ -618,13 +618,12 @@
       <div class="overview-copy">
         <div class="kicker">一体 · 总览 · ${ctx.helpers.esc(ctx.helpers.todayText())}</div>
         <h1>今天先做这一件</h1>
-        <p>排好今天的课表，把卡点记进速记；做完下一件，再看练习和复习。</p>
+        <p>排好今天的课表，把卡点记进速记；做完下一件，再看复习和必背。</p>
         <div class="overview-actions">
           <button class="btn" data-action="focus-next">开始下一件</button>
           <button class="btn ghost" data-nav="progress">学情 · 周报</button>
           <button class="btn ghost" data-action="open-recite">背诵必背</button>
           <button class="btn ghost" data-nav="knowledge">解行相应</button>
-          <button class="btn ghost" data-nav="practice">开一组练习</button>
           <button class="btn ghost" data-action="add-task">＋ 记一条任务</button>
         </div>
       </div>
@@ -639,12 +638,12 @@
           <small>${next ? (next.minutes || 15) + ' 分钟 · 点开始即计时' : '任务由你定'}</small>
         </div>
         <div class="overview-stat">
-          <span>练习正确率</span><b>${p.practice.answered ? p.practice.pct + '%' : '待开始'}</b>
-          <small>${p.practice.answered ? '做一组，自动回写任务' : '一组 5 题，先做再算'}</small>
+          <span>到期复习</span><b>${due.length ? due.length + ' 张' : '无'}</b>
+          <small>${due.length ? '先复习再开新课' : '今天没有到期卡'}</small>
         </div>
         <div class="overview-stat">
-          <span>到期复习</span><b>${due.length ? due.length + ' 张' : '无'}</b>
-          <small>${due.length ? '先复习再开新题' : '今天没有到期卡'}</small>
+          <span>自产题库</span><b class="stat-text">已隔离</b>
+          <small>正式练习用教材习题与真题</small>
         </div>
       </div>
     </div>
@@ -674,7 +673,6 @@
           </div>
           <div class="task-add"><button class="btn ghost small" data-action="add-task">＋ 新增任务</button><span class="footnote">想加几件就加几件，也可以随时删。</span></div>
           <div class="today-foot">
-            <div class="mini-row"><span>练习</span><b>${p.practice.answered ? `已做 ${p.practice.answered} 题 · 正确率 ${p.practice.pct}%` : '还没开始'}</b><button class="btn ghost small" data-nav="practice">开始一组</button></div>
             ${due.length ? `<div class="mini-row"><span>复习</span><b>到期 ${due.length} 张</b><button class="btn ghost small" data-action="start-review">先复习</button></div>` : ''}
           </div>
         </div>

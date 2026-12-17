@@ -1,7 +1,7 @@
 {
   "schema": "product-manifest/v1",
   "updated": "2026-12-17",
-  "status": "production-m5d71",
+  "status": "production-m5d74",
   "products": [
     {
       "id": "knowledge",
@@ -80,7 +80,7 @@
       "id": "workbench",
       "name": "守中致通",
       "displayName": "守中致通",
-      "version": "4.5.0-M5D71",
+      "version": "4.5.0-M5D74",
       "entry": "应用/index.html",
       "productionVersion": "3.9.0-M5D18",
       "productionEntry": "应用/index.html",
@@ -99,7 +99,7 @@
       },
       "taskCountRule": "用户自定：可增可删，不设固定件数",
       "overviewPinRule": "产品、六科本科视图、43 知识板块、17 工具、7 法依程式板块均可单独固定到总览；板块卡、工具卡、本科视图卡带 ☆ 入口；元素周期表只从化学本科视图进入",
-      "countsNote": "计数以 content/manifest.json 与 status.json 为单一事实源；六科为一级，每科保留知识板块与课本目录两套分类；巧传成范工具支持悬浮；题库判分、错题本、进度与任务回写保持接通；元素周期表归化学，不单列固定项。",
+      "countsNote": "计数以 content/manifest.json 与 status.json 为单一事实源；六科为一级，每科保留知识板块与课本目录两套分类；巧传成范工具支持悬浮；自产题库与板块题组已隔离，不判分、不推荐、不进进度；元素周期表归化学，不单列固定项。",
       "displayVersion": "v4.5.0"
     }
   ],
@@ -107,12 +107,10 @@
     "keyPath": [
       "today-task",
       "knowledge-card",
-      "quiz",
-      "wrong-book",
       "progress",
       "periodic-element"
     ],
-    "keyPathStatus": "今日任务→具体知识卡→本机判分练习→错题本/进度→任务自动完成保持接通；六科本科视图进入各自知识视图；逻辑与思维只在解行相应以四级目录展开；巧传成范 17 工具可悬浮；43 板块默认影子。",
+    "keyPathStatus": "今日任务→具体知识卡/必背篇目→考试栏与资源→任务收口保持接通；自产习题已隔离，不再承担判分或推荐；六科本科视图进入各自知识视图；逻辑与思维只在解行相应以四级目录展开；巧传成范 17 工具可悬浮；43 板块默认影子。",
     "buildTableCount": {
       "dom": 64,
       "header": 64,

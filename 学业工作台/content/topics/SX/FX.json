@@ -78,10 +78,6 @@
           "SX-GN-015",
           "SX-C-1212"
         ],
-        "quiz": [
-          "QJ-SX-FX-031-37",
-          "QJ-SX-FX-015-398"
-        ],
         "methods": []
       },
       "gap": []
@@ -98,12 +94,9 @@
           "SX-GN-003",
           "SX-C-1213"
         ],
-        "quiz": [],
         "methods": []
       },
-      "gap": [
-        "quiz"
-      ]
+      "gap": []
     },
     {
       "id": "SX-T-FX-D03",
@@ -119,9 +112,6 @@
           "SX-GN-005",
           "SX-GN-009",
           "SX-GN-048"
-        ],
-        "quiz": [
-          "QJ-SX-FX-009-380"
         ],
         "methods": []
       },
@@ -142,9 +132,6 @@
           "SX-GN-014",
           "SX-GN-004"
         ],
-        "quiz": [
-          "QJ-SX-FX-004-255"
-        ],
         "methods": []
       },
       "gap": []
@@ -158,12 +145,10 @@
       "pitfall": "把「对称轴 x=a」误写成 f(x)=f(a−x)（漏了 x=a±t 的形式）；对称与周期混用。",
       "refs": {
         "cards": [],
-        "quiz": [],
         "methods": []
       },
       "gap": [
         "card",
-        "quiz",
         "figure"
       ]
     },
@@ -179,13 +164,11 @@
           "SX-C-1259",
           "SX-GN-075"
         ],
-        "quiz": [],
         "methods": []
       },
       "gap": [
         "card:一般函数周期性",
         "card:对称与周期互推",
-        "quiz",
         "figure"
       ]
     },
@@ -203,12 +186,9 @@
           "SX-GN-023",
           "SX-GN-021"
         ],
-        "quiz": [],
         "methods": []
       },
-      "gap": [
-        "quiz"
-      ]
+      "gap": []
     },
     {
       "id": "SX-T-FX-D08",
@@ -222,11 +202,9 @@
           "SX-GN-028",
           "SX-GN-007"
         ],
-        "quiz": [],
         "methods": []
       },
       "gap": [
-        "quiz",
         "figure"
       ]
     },
@@ -241,13 +219,11 @@
         "cards": [
           "SX-C-1228"
         ],
-        "quiz": [],
         "methods": []
       },
       "gap": [
         "card:图象变换",
         "card:函数图象作法",
-        "quiz",
         "figure"
       ]
     }
@@ -265,7 +241,6 @@
       "cells": [],
       "gap": [
         "card",
-        "quiz",
         "figure"
       ]
     },
@@ -286,8 +261,7 @@
           "dim": "SX-T-FX-D01",
           "note": "未加限制时定义域为 R；实际题常给区间。",
           "refs": {
-            "cards": [],
-            "quiz": []
+            "cards": []
           },
           "gap": []
         },
@@ -297,12 +271,9 @@
           "refs": {
             "cards": [
               "SX-C-1219"
-            ],
-            "quiz": []
+            ]
           },
-          "gap": [
-            "quiz"
-          ]
+          "gap": []
         }
       ],
       "gap": [
@@ -322,7 +293,6 @@
       "cells": [],
       "gap": [
         "card",
-        "quiz",
         "figure"
       ]
     },
@@ -345,8 +315,7 @@
           "refs": {
             "cards": [
               "SX-GN-116"
-            ],
-            "quiz": []
+            ]
           },
           "gap": []
         },
@@ -356,15 +325,12 @@
           "refs": {
             "cards": [
               "SX-C-1228"
-            ],
-            "quiz": []
+            ]
           },
           "gap": []
         }
       ],
-      "gap": [
-        "quiz"
-      ]
+      "gap": []
     },
     {
       "id": "SX-T-FX-E05",
@@ -385,8 +351,7 @@
           "refs": {
             "cards": [
               "SX-GN-118"
-            ],
-            "quiz": []
+            ]
           },
           "gap": []
         },
@@ -396,8 +361,7 @@
           "refs": {
             "cards": [
               "SX-C-1223"
-            ],
-            "quiz": []
+            ]
           },
           "gap": []
         },
@@ -407,14 +371,12 @@
           "refs": {
             "cards": [
               "SX-C-1223"
-            ],
-            "quiz": []
+            ]
           },
           "gap": []
         }
       ],
       "gap": [
-        "quiz",
         "figure"
       ]
     },
@@ -437,8 +399,7 @@
           "refs": {
             "cards": [
               "SX-C-1225"
-            ],
-            "quiz": []
+            ]
           },
           "gap": []
         },
@@ -449,8 +410,7 @@
             "cards": [
               "SX-C-1225",
               "SX-C-1227"
-            ],
-            "quiz": []
+            ]
           },
           "gap": []
         },
@@ -460,14 +420,12 @@
           "refs": {
             "cards": [
               "SX-C-1225"
-            ],
-            "quiz": []
+            ]
           },
           "gap": []
         }
       ],
       "gap": [
-        "quiz",
         "figure"
       ]
     },
@@ -489,9 +447,6 @@
           "refs": {
             "cards": [
               "SX-GN-029"
-            ],
-            "quiz": [
-              "QJ-SX-FX-029-102"
             ]
           },
           "gap": []
@@ -500,7 +455,6 @@
       "gap": [
         "card:分段函数",
         "card:绝对值函数",
-        "quiz",
         "figure"
       ]
     },
@@ -516,7 +470,6 @@
       "cells": [],
       "gap": [
         "card",
-        "quiz",
         "figure"
       ]
     }
@@ -531,12 +484,10 @@
       "graph": "先画基本函数图象，再按变换顺序一步步移。",
       "refs": {
         "cards": [],
-        "quiz": [],
         "figures": []
       },
       "gap": [
         "card",
-        "quiz",
         "figure"
       ]
     },
@@ -551,15 +502,11 @@
         "cards": [
           "SX-C-1214"
         ],
-        "quiz": [
-          "QJ-SX-FX-031-37"
-        ],
         "figures": []
       },
       "gap": [
         "card:复合函数",
         "card:复合函数单调性",
-        "quiz",
         "figure"
       ]
     },
@@ -576,11 +523,9 @@
           "SX-C-1345",
           "SX-C-1344"
         ],
-        "quiz": [],
         "figures": []
       },
       "gap": [
-        "quiz",
         "figure"
       ]
     },
@@ -593,12 +538,10 @@
       "graph": "用满足条件的一个具体函数图象辅助猜结论（仅选择填空）。",
       "refs": {
         "cards": [],
-        "quiz": [],
         "figures": []
       },
       "gap": [
-        "card",
-        "quiz"
+        "card"
       ]
     }
   ],
@@ -621,11 +564,6 @@
           "SX-GN-003",
           "SX-C-1215",
           "SX-C-1216"
-        ],
-        "quiz": [
-          "QJ-SX-FX-015-398",
-          "QJ-SX-FX-009-380",
-          "QJ-SX-FX-004-255"
         ]
       },
       "gap": []
@@ -646,9 +584,6 @@
       "refs": {
         "cards": [
           "SX-C-1214"
-        ],
-        "quiz": [
-          "QJ-SX-FX-031-37"
         ]
       },
       "gap": [
@@ -673,11 +608,9 @@
           "SX-C-1339",
           "SX-C-1345",
           "SX-C-1344"
-        ],
-        "quiz": []
+        ]
       },
       "gap": [
-        "quiz",
         "figure"
       ]
     },
@@ -697,10 +630,6 @@
       "refs": {
         "cards": [
           "SX-C-1221"
-        ],
-        "quiz": [
-          "QJ-SX-FX-017-377",
-          "QJ-SX-FX-019-388"
         ]
       },
       "gap": [
@@ -721,12 +650,10 @@
       "algebra": "赋值迭代、构造具体函数辅助验证。",
       "graph": "用具体替代函数草图猜结论，再代数证明。",
       "refs": {
-        "cards": [],
-        "quiz": []
+        "cards": []
       },
       "gap": [
-        "card",
-        "quiz"
+        "card"
       ]
     }
   ],
@@ -743,13 +670,11 @@
       ],
       "refs": {
         "cards": [],
-        "quiz": [],
         "method": null
       },
       "gap": [
         "card",
-        "methodRef",
-        "quiz"
+        "methodRef"
       ]
     },
     {
@@ -766,13 +691,11 @@
         "cards": [
           "SX-C-1214"
         ],
-        "quiz": [],
         "method": null
       },
       "gap": [
         "card:换元法",
-        "methodRef",
-        "quiz"
+        "methodRef"
       ]
     },
     {
@@ -788,7 +711,6 @@
         "cards": [
           "SX-C-1219"
         ],
-        "quiz": [],
         "method": null
       },
       "gap": [
@@ -808,13 +730,11 @@
         "cards": [
           "SX-C-1345"
         ],
-        "quiz": [],
         "method": null
       },
       "gap": [
         "card:分离参数",
-        "methodRef",
-        "quiz"
+        "methodRef"
       ]
     },
     {
@@ -830,12 +750,10 @@
         "cards": [
           "SX-C-1344"
         ],
-        "quiz": [],
         "method": null
       },
       "gap": [
-        "methodRef",
-        "quiz"
+        "methodRef"
       ]
     },
     {
@@ -850,7 +768,6 @@
       ],
       "refs": {
         "cards": [],
-        "quiz": [],
         "method": null
       },
       "gap": [
@@ -870,13 +787,11 @@
       ],
       "refs": {
         "cards": [],
-        "quiz": [],
         "method": null
       },
       "gap": [
         "card",
-        "methodRef",
-        "quiz"
+        "methodRef"
       ]
     },
     {
@@ -890,13 +805,11 @@
       ],
       "refs": {
         "cards": [],
-        "quiz": [],
         "method": null
       },
       "gap": [
         "card",
-        "methodRef",
-        "quiz"
+        "methodRef"
       ]
     },
     {
@@ -912,13 +825,11 @@
         "cards": [
           "SX-C-1259"
         ],
-        "quiz": [],
         "method": null
       },
       "gap": [
         "card:迭代",
-        "methodRef",
-        "quiz"
+        "methodRef"
       ]
     }
   ]

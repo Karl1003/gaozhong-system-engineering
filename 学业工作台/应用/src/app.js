@@ -39,10 +39,9 @@ function routeSummary(){
 const KIND_LABEL = {diverge:'想全',structure:'拆清',validate:'验收'};
 const KIND_COLOR = {diverge:'violet',structure:'blue',validate:'teal'};
 const GROUP_LABEL = {entry:'入口',learning:'学习',calculation:'计算',text:'文本',efficiency:'效率',logic:'逻辑',ai:'AI'};
-let practiceRun = null;
 const state = {
   view: 'today', subject: '全部', toolGroup: '全部', methodKind: '全部',
-  q: '', searchIndex: -1, searchHits: [], boardFocus: '', tasks: loadTasks(), methodCursor: 0, routes: loadRoutes(), pins: loadPins(), quiz: null, review: loadReview(), recite: loadRecite(),
+  q: '', searchIndex: -1, searchHits: [], boardFocus: '', tasks: loadTasks(), methodCursor: 0, routes: loadRoutes(), pins: loadPins(), review: loadReview(), recite: loadRecite(),
   periodic: {category:'all', focus:false, q:''}, knowledgeSub: null, subjectPage: null, boardPage: null, cardPage: null, floatTool: null, toolInline: null, subjectMode: 'textbook', subView: null, labPage: null, secFocus: 'all', figuresCode: ''
 };
 function safeParse(raw, fallback){ try { const v = JSON.parse(raw); return v == null ? fallback : v; } catch(e){ return fallback; } }
@@ -54,65 +53,9 @@ function loadTasks(){
 function saveTasks(){ try { localStorage.setItem(TASK_KEY, JSON.stringify(state.tasks)); } catch(e){} }
 
                                         
-const QUIZ = [];
-const QUIZ_MAP = new Map();
-const quizLoader = WB.quizLoader.create({
-  data: DATA, quiz: QUIZ, quizMap: QUIZ_MAP, state: state, toast: toast, render: render
-});
-function quizBankReady(){ return quizLoader.allReady(); }
-function quizSubjectLoaded(subject){ return quizLoader.subjectLoaded(subject); }
-function loadQuizManifest(){ return quizLoader.loadManifest(); }
-function loadQuizChunk(subject){ return quizLoader.loadChunk(subject); }
-function loadAllQuizChunks(){ return quizLoader.loadAll(); }
-function ensureQuizBank(opts){ return quizLoader.ensure(opts); }
-function loadQuizBank(){ return loadAllQuizChunks(); }
-WB.quizEnsure = loadQuizBank;
 const PERIODIC = DATA.periodic || {elements:[], categories:[]};
 const PERIODIC_BY_Z = new Map((PERIODIC.elements || []).map(e => [e.z, e]));
 const PERIODIC_CAT = Object.fromEntries((PERIODIC.categories || []).map(c => [c.id, c]));
-const WRONG_CAUSES = ['概念','判断','推理','证据','表征','策略'];
-const WRONG_CAUSE_HINT = {
-  概念: '见到这个词先写一句自己的定义，再读选项',
-  判断: '先写下判断的对象与范围，再看题干是否改了主词或量词',
-  推理: '把推理链写成 A→B→C，缺哪一环就补哪一环',
-  证据: '先在题干里画出证据句，再问结论是否只由这句推出',
-  表征: '三选一：画图 / 列式 / 读表，定完表征再动笔算',
-  策略: '先看分值与剩余时间，决定做、跳还是先标记'
-};
-window.WRONG_CAUSE_HINT = WRONG_CAUSE_HINT;
-practiceRun = WB.practiceRun.create({
-  state: state,
-  quiz: QUIZ,
-  quizMap: QUIZ_MAP,
-  cards: DATA.cards || [],
-  boards: DATA.boards.boards,
-  keys: { quiz: QUIZ_KEY, tasks: TASK_KEY },
-  storage: localStorage,
-  safeParse: safeParse,
-  saveTasks: saveTasks,
-  toast: toast,
-  closeDrawer: closeDrawer,
-  navigate: navigate,
-  render: render
-});
-state.quiz = practiceRun.load();
-
-function saveQuiz(){ return practiceRun.save(); }
-function quizById(id){ return practiceRun.quizById(id); }
-function quizSubject(q){ return practiceRun.quizSubject(q); }
-function quizBid(q){ return practiceRun.quizBid(q); }
-function quizBoardName(q){ return practiceRun.quizBoardName(q); }
-function quizAnswerText(q){ return practiceRun.quizAnswerText(q); }
-function practiceStats(){ return practiceRun.stats(); }
-function startPractice(opts){
-  const o = opts || {};
-  return ensureQuizBank(o).then(ok => ok ? practiceRun.start(o) : null);
-}
-function answerQuiz(choice){ return practiceRun.answer(choice); }
-function showSubjectiveAnswer(){ return practiceRun.showSubjective(); }
-function selfScoreQuiz(correct){ return practiceRun.selfScore(correct); }
-function finishPractice(){ return practiceRun.finish(); }
-function nextQuiz(){ return practiceRun.next(); }
 
                               
 function hexA(hex, a){
@@ -350,7 +293,7 @@ function methodOfDay(){
 }
 function progress(){
   const done = state.tasks.filter(t => t.done).length;
-  return {done, total: state.tasks.length, pct: state.tasks.length ? Math.round(done / state.tasks.length * 100) : 0, practice: practiceStats()};
+  return {done, total: state.tasks.length, pct: state.tasks.length ? Math.round(done / state.tasks.length * 100) : 0};
 }
 function toast(msg){
   const el = document.getElementById('toast');
@@ -414,7 +357,7 @@ function setActiveNav(){
     g.classList.toggle('has-active', on);
     if (on) g.open = true;
   });
-  const titles = {today:['一体 · 总览','总览'],progress:['V4 · 学习驾驶舱','学情'],recite:['解行相应 · 背诵','背诵'],methods:['方法层','方法'],practice:['练习','练习'],periodic:['化学 · 本科工具','元素周期表'],subject:['知识库 · 学科','学科'],subview:['知识库 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['知识库 · 板块','板块'],card:['知识库 · 卡片','卡片'],lab:['知识库 · 实验卡',(labById(state.labPage)||{}).title || '实验卡'],missing:['地址栏 · 找不到','找不到'],knowledge:['解行相应','解行相应'],figures:['解行相应 · 配图库','配图库'],topic:['解行相应 · 专题','专题'],toolbox:['巧传成范','巧传成范'],map:['解行相应 · 逻辑地图','逻辑地图'],build:['法依程式','法依程式'],status:['状态','状态']};
+  const titles = {today:['一体 · 总览','总览'],progress:['V4 · 学习驾驶舱','学情'],recite:['解行相应 · 背诵','背诵'],methods:['方法层','方法'],practice:['练习说明','练习说明'],periodic:['化学 · 本科工具','元素周期表'],subject:['知识库 · 学科','学科'],subview:['知识库 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['知识库 · 板块','板块'],card:['知识库 · 卡片','卡片'],lab:['知识库 · 实验卡',(labById(state.labPage)||{}).title || '实验卡'],missing:['地址栏 · 找不到','找不到'],knowledge:['解行相应','解行相应'],figures:['解行相应 · 配图库','配图库'],topic:['解行相应 · 专题','专题'],toolbox:['巧传成范','巧传成范'],map:['解行相应 · 逻辑地图','逻辑地图'],build:['法依程式','法依程式'],status:['状态','状态']};
   const t = titles[state.view] || titles.today;
   document.getElementById('crumbKicker').textContent = t[0];
   document.getElementById('crumbTitle').textContent = t[1];
@@ -459,15 +402,11 @@ function subjectBoards(code){
   const name = SUBJECT_CODE[code] || '';
   return (DATA.boards.boards || []).filter(b => b.subject === name);
 }
-function subjectQuestionCount(name){
-  return (DATA.quiz.bySubject && DATA.quiz.bySubject[name]) || 0;
-}
 function subjectStats(name){
   const boards = (DATA.boards.boards || []).filter(b => b.subject === name);
   return {
     boards: boards.length,
-    cards: boards.reduce((n, b) => n + (b.count || 0), 0),
-    questions: subjectQuestionCount(name)
+    cards: boards.reduce((n, b) => n + (b.count || 0), 0)
   };
 }
 function chemistryPeriodicCard(){
@@ -516,21 +455,19 @@ const LOGIC_STEP_NOTE = {
 function subjectLogicMapHtml(code){
   const boards = subjectBoards(code);
   if (!boards.length) return '';
-  const qByBoard = DATA.quiz.byBoard || {};
   const rows = boards.map(b => ({
     b: b,
-    q: qByBoard[b.id] || 0,
     m: methodById(METHOD_FOR_BOARD_OVERRIDE[b.id] || METHOD_FOR_BOARD[b.template])
   }));
   const max = rows.reduce((n, r) => Math.max(n, r.b.count || 0), 1);
   return `
     <div class="card logic-table">
-      <div class="logic-head"><span>板块</span><span>概念 · 卡片</span><span>方法</span><span>题型 · 题</span></div>
+      <div class="logic-head"><span>板块</span><span>概念 · 卡片</span><span>方法</span><span>承载模板</span></div>
       ${rows.map(r => `<button class="logic-row" data-action="open-board-page" data-id="${esc(r.b.id)}">
         <span class="lb">${esc(r.b.title)}</span>
         <span class="lc"><i style="width:${Math.round((r.b.count || 0) / max * 100)}%"></i><b>${r.b.count || 0}</b></span>
         <span class="lm">${r.m ? esc(r.m.title) : '—'}</span>
-        <span class="lq${r.q ? '' : ' is-zero'}">${r.q || '—'}</span>
+        <span class="lq">${esc(TEMPLATE_LABEL[r.b.template] || r.b.template || '—')}</span>
       </button>`).join('')}
     </div>`;
 }
@@ -573,23 +510,12 @@ function loadSubjectSubtablesIndex(){
 function boardPageCards(id){
   return (DATA.cards || []).filter(c => c.bid === id);
 }
-function boardQuestionCount(id){
-  return (DATA.quiz.byBoard && DATA.quiz.byBoard[id]) || 0;
-}
-function boardPageQuestions(id){
-  if (!quizBankReady()) {
-    const b = ((DATA.boards && DATA.boards.boards) || []).find(x => x.id === id);
-    if (!b || !quizSubjectLoaded(b.subject)) return [];
-  }
-  return QUIZ.filter(q => quizBid(q) === id);
-}
 function boardPageCard(b){
   const cards = boardPageCards(b.id).length;
-  const questions = boardQuestionCount(b.id);
   return `<button class="card hover board-card" data-action="open-board-page" data-id="${esc(b.id)}" style="text-align:left;width:100%;font:inherit;color:inherit">
     <div class="top"><span class="pill blue">${esc(b.subject)}</span></div>
     <h3>${esc(b.title)}</h3>
-    <div class="count"><b>${cards}</b> 卡 · <b>${questions}</b> 题</div>
+    <div class="count"><b>${cards}</b> 卡</div>
     <div class="meta"><span>${cards ? cards + ' 张卡' : '本板块暂无卡'}</span><span>进入板块 →</span></div>
   </button>`;
 }
@@ -693,7 +619,7 @@ function cardBodyHtml(c, item, loaded){
     return `<div class="card" style="grid-column:1/-1"><div class="kicker">正文</div><h3>正文加载中</h3><p class="footnote">正在读取本板块的只读卡片正文；离线与线上都应可用。</p></div>`;
   }
   if(!item){
-    return `<div class="card" style="grid-column:1/-1"><div class="kicker">正文</div><h3>正文待补</h3><p class="footnote">这张卡还没有进入本板块正文包；先用「查看原文」看教材条目，或在板块页做同板块题目。</p></div>`;
+    return `<div class="card" style="grid-column:1/-1"><div class="kicker">正文</div><h3>正文待补</h3><p class="footnote">这张卡还没有进入本板块正文包；先用「查看原文」看教材条目，或回到板块页看其他卡与考试栏。</p></div>`;
   }
   return `
     <div class="card" style="grid-column:1/-1">
@@ -737,14 +663,14 @@ function openSubject(code){
 function renderRight(){
   const p = progress(), m = methodOfDay();
   const map = {
-    today: `<div class="card"><h3>今日</h3><div class="mini"><div class="mini-row"><span>任务进度</span><b>${p.pct}%</b></div><div class="mini-row"><span>练习</span><b>${p.practice.answered ? p.practice.pct + '% · ' + p.practice.answered + ' 题' : '待开始'}</b></div><div class="mini-row"><span>下一件</span><b>${esc((state.tasks.find(t=>!t.done)||{}).title||(state.tasks.length?'已收口':'先加一项'))}</b></div></div></div>`,
-    progress: `<div class="card"><h3>学情 · 本机</h3><div class="mini"><div class="mini-row"><span>练习</span><b>${p.practice.answered ? p.practice.pct + '% · ' + p.practice.answered + ' 题' : '未开始'}</b></div><div class="mini-row"><span>错题本</span><b>${p.practice.wrong} 道</b></div><div class="mini-row"><span>下一步</span><b>看六科看板</b></div></div></div>`,
+    today: `<div class="card"><h3>今日</h3><div class="mini"><div class="mini-row"><span>任务进度</span><b>${p.pct}%</b></div><div class="mini-row"><span>到期复习</span><b>${reviewDue().length} 张</b></div><div class="mini-row"><span>下一件</span><b>${esc((state.tasks.find(t=>!t.done)||{}).title||(state.tasks.length?'已收口':'先加一项'))}</b></div></div></div>`,
+    progress: `<div class="card"><h3>学情 · 本机</h3><div class="mini"><div class="mini-row"><span>任务进度</span><b>${p.pct}%</b></div><div class="mini-row"><span>未完成</span><b>${p.total - p.done} 项</b></div><div class="mini-row"><span>下一步</span><b>看六科看板</b></div></div></div>`,
     methods: `<div class="card"><h3>三动作</h3><div class="mini"><div class="mini-row"><span>想全</span><b>6 条</b></div><div class="mini-row"><span>拆清</span><b>6 条</b></div><div class="mini-row"><span>验收</span><b>6 条</b></div></div></div>`,
-    practice: `<div class="card"><h3>练习</h3><div class="mini"><div class="mini-row"><span>题库</span><b>${COUNT.quiz} 题</b></div><div class="mini-row"><span>正确率</span><b>${p.practice.answered ? p.practice.pct + '%' : '—'}</b></div><div class="mini-row"><span>错题本</span><b>${p.practice.wrong} 道</b></div></div></div>`,
-    knowledge: `<div class="card"><h3>解行相应</h3><div class="mini"><div class="mini-row"><span>本科视图</span><b>${COUNT.views}</b></div><div class="mini-row"><span>板块</span><b>${COUNT.boards}</b></div><div class="mini-row"><span>化学工具</span><b>元素周期 · ${PERIODIC.elements.length}</b></div><div class="mini-row"><span>本机练习</span><b>${COUNT.quiz} 题 · 归守中致通</b></div><div class="mini-row"><span>断链</span><b><span class="status-dot"></span> 0</b></div></div></div>`,
-    subject: `<div class="card"><h3>${esc(SUBJECT_CODE[state.subjectPage]||'学科')}</h3><div class="mini"><div class="mini-row"><span>板块</span><b>${subjectBoards(state.subjectPage).length}</b></div><div class="mini-row"><span>卡片</span><b>${subjectBoards(state.subjectPage).reduce((n,b)=>n+(b.count||0),0)}</b></div><div class="mini-row"><span>题目</span><b>${subjectQuestionCount(SUBJECT_CODE[state.subjectPage]||'')}</b></div></div></div>`,
+    practice: `<div class="card"><h3>练习说明</h3><div class="mini"><div class="mini-row"><span>自产题库</span><b>已隔离</b></div><div class="mini-row"><span>正式练习</span><b>教材 · 真题</b></div><div class="mini-row"><span>工作台</span><b>查卡 · 查考法</b></div></div></div>`,
+    knowledge: `<div class="card"><h3>解行相应</h3><div class="mini"><div class="mini-row"><span>本科视图</span><b>${COUNT.views}</b></div><div class="mini-row"><span>板块</span><b>${COUNT.boards}</b></div><div class="mini-row"><span>化学工具</span><b>元素周期 · ${PERIODIC.elements.length}</b></div><div class="mini-row"><span>考试栏</span><b>答题格式 · 考点辨析</b></div><div class="mini-row"><span>断链</span><b><span class="status-dot"></span> 0</b></div></div></div>`,
+    subject: `<div class="card"><h3>${esc(SUBJECT_CODE[state.subjectPage]||'学科')}</h3><div class="mini"><div class="mini-row"><span>板块</span><b>${subjectBoards(state.subjectPage).length}</b></div><div class="mini-row"><span>卡片</span><b>${subjectBoards(state.subjectPage).reduce((n,b)=>n+(b.count||0),0)}</b></div><div class="mini-row"><span>考法</span><b>看考试栏</b></div></div></div>`,
     card: `<div class="card"><h3>${esc((cardById(state.cardPage)||{}).title||'卡片')}</h3><div class="mini"><div class="mini-row"><span>上属学科</span><b>${esc((cardById(state.cardPage)||{}).subject||'—')}</b></div><div class="mini-row"><span>所属板块</span><b>${esc((cardById(state.cardPage)||{}).board||'—')}</b></div><div class="mini-row"><span>所在区</span><b>解行相应</b></div></div></div>`,
-    board: `<div class="card"><h3>${esc((boardById(state.boardPage)||{}).title||'板块')}</h3><div class="mini"><div class="mini-row"><span>卡片</span><b>${boardPageCards(state.boardPage).length}</b></div><div class="mini-row"><span>题目</span><b>${boardQuestionCount(state.boardPage)}</b></div><div class="mini-row"><span>上属学科</span><b>${esc((boardById(state.boardPage)||{}).subject||'—')}</b></div></div></div>`,
+    board: `<div class="card"><h3>${esc((boardById(state.boardPage)||{}).title||'板块')}</h3><div class="mini"><div class="mini-row"><span>卡片</span><b>${boardPageCards(state.boardPage).length}</b></div><div class="mini-row"><span>考法</span><b>看学科考试栏</b></div><div class="mini-row"><span>上属学科</span><b>${esc((boardById(state.boardPage)||{}).subject||'—')}</b></div></div></div>`,
     missing: `<div class="card"><h3>找不到</h3><div class="mini"><div class="mini-row"><span>原因</span><b>${esc(state.missingWhy||'地址认不出')}</b></div><div class="mini-row"><span>地址</span><b>${esc(state.missingHash||'—')}</b></div></div></div>`,
     toolbox: `<div class="card"><h3>巧传成范</h3><div class="mini"><div class="mini-row"><span>工具</span><b>${COUNT.tools} · 可悬浮</b></div><div class="mini-row"><span>组</span><b>${(WB.toolGroupSeq ? WB.toolGroupSeq(DATA.tools && DATA.tools.groups).length : 0)} 业务组（含入口）</b></div><div class="mini-row"><span>知识</span><b>${COUNT.views} 本科视图归解行相应</b></div><div class="mini-row"><span>原则</span><b>只读调用</b></div></div></div>`,
     build: `<div class="card"><h3>法依程式</h3><div class="mini"><div class="mini-row"><span>面板</span><b>${COUNT.buildPanes}</b></div><div class="mini-row"><span>tab</span><b>3</b></div><div class="mini-row"><span>表</span><b>${COUNT.buildTables}</b></div></div></div>`,
@@ -754,7 +680,7 @@ function renderRight(){
   document.getElementById('rightRail').innerHTML = `
     ${map[state.view] || map.today}
     <div class="card"><h3>快捷</h3><div class="quick">
-      <button data-action="practice-tab" data-tab="do"><span>练习</span><span>✎</span></button>
+      <button data-nav="progress"><span>学情</span><span>◎</span></button>
       <button data-action="open-knowledge"><span>解行相应</span><span>↗</span></button>
       <button data-action="open-toolbox"><span>巧传成范</span><span>↗</span></button>
       <button data-action="open-build"><span>法依程式</span><span>↗</span></button>
@@ -782,7 +708,6 @@ function boardModuleCtx(){
     id: id,
     board: b,
     cards: b ? boardPageCards(b.id) : [],
-    questions: b ? boardPageQuestions(b.id) : [],
     subjectCode: b ? (SUBJECT_CODE_BY_NAME[b.subject] || '') : '',
     boards: DATA.boards.boards
   };
@@ -807,7 +732,6 @@ function moduleCtx(){
       cards: DATA.cards || [],
       manifest: DATA.manifest,
       contentDebt: DATA.contentDebt,
-      quizCount: COUNT.quiz,
       knowledge: {
         boards: DATA.boards.boards,
         cards: DATA.cards || [],
@@ -818,8 +742,7 @@ function moduleCtx(){
         counts: {
           subjects: Math.max(0, SUBJECT_ORDER.length - 1),
           boards: DATA.boards.boards.length,
-          cards: knowledgeCounts.visibleCards || 0,
-          quiz: COUNT.quiz
+          cards: knowledgeCounts.visibleCards || 0
         },
         logicCounts: DATA.logicMethods.counts, subjectMethods: DATA.methods.subjectMethods
       },
@@ -827,7 +750,6 @@ function moduleCtx(){
         card: card,
         board: cardBoard,
         subjectCode: cardBoard ? (SUBJECT_CODE_BY_NAME[cardBoard.subject] || '') : '',
-        questions: cardBoard ? boardPageQuestions(cardBoard.id).slice(0, 8) : [],
         loaded: cardLoaded,
         item: cardItem,
         shadowUrl: card ? (SHADOW[card.bid] || '') : '',
@@ -859,22 +781,7 @@ function moduleCtx(){
         pins: state.pins,
         engineering: window.WB_ENGINEERING || null, face: window.WB_FACE || null
       },
-      practice: {
-        state: state.quiz,
-        quiz: QUIZ,
-        quizCounts: (DATA.quiz && DATA.quiz.byType) || {},
-        quizBySubject: (DATA.quiz && DATA.quiz.bySubject) || {},
-        quizAllLoaded: quizLoader.allLoaded(),
-        boards: DATA.boards.boards,
-        tasks: state.tasks,
-        stats: practiceStats(),
-        wrongCauses: WRONG_CAUSES,
-        wrongCauseHints: WRONG_CAUSE_HINT,
-        quizById: quizById,
-        quizSubject: quizSubject,
-        quizBoardName: quizBoardName,
-        quizAnswerText: quizAnswerText
-      },
+      practice: { status: 'quarantined' },
       labels: KIND_LABEL, figures: { code: state.figuresCode || '' },
       colors: KIND_COLOR,
       progress: progress,
@@ -902,7 +809,6 @@ function moduleCtx(){
   };
 }
 function render(){
-  quizLoader.ensureView(state.view, state.boardPage || state.cardPage);
   setActiveNav();
   document.querySelector('.app').classList.toggle('overview-mode', state.view === 'today');
   const host = document.getElementById('view');
@@ -1097,8 +1003,8 @@ function openBoard(id, hitCardId, taskId){
   const hitCard = hitCardId ? (DATA.cards || []).find(c => c.id === hitCardId) : null;
   const boardCards = (DATA.cards || []).filter(c => c.bid === id);
   const cardChips = boardCards.slice(0, 12).map(c => `<button data-action="open-card" data-board="${esc(id)}" data-card="${esc(c.id)}" data-task="${esc(taskId || '')}">${esc(c.title)}</button>`).join('');
-  const taskHtml = task ? `<div class="hit-card"><div class="kicker">当前任务 · ${task.done ? '已完成' : '进行中'}</div><b>${esc(task.title)}</b><small>${task.minutes || 15} 分钟 · 卡片或练习完成后回到这里收口</small><div class="actions" style="margin-top:6px"><button class="btn ghost small" data-action="back-today">返回今日</button>${task.done ? '' : `<button class="btn small" data-action="task-done" data-task="${esc(task.id)}">完成这项任务</button>`}</div></div>` : '';
-  const hitCardHtml = hitCard ? `<div class="hit-card"><div class="kicker">知识卡 · ${esc(hitCard.subject)}</div><b>${esc(hitCard.title)}</b><small>${esc(hitCard.id)} · ${esc(hitCard.board)}</small><div class="actions" style="margin-top:6px"><button class="btn small" data-action="practice-card" data-board="${esc(id)}" data-card="${esc(hitCard.id)}" data-task="${esc(taskId || '')}">开始本机练习</button>${task && !task.done ? `<button class="btn ghost small" data-action="task-done" data-task="${esc(task.id)}">完成当前任务</button>` : ''}</div></div>` : '';
+  const taskHtml = task ? `<div class="hit-card"><div class="kicker">当前任务 · ${task.done ? '已完成' : '进行中'}</div><b>${esc(task.title)}</b><small>${task.minutes || 15} 分钟 · 卡片看完后回到这里收口</small><div class="actions" style="margin-top:6px"><button class="btn ghost small" data-action="back-today">返回今日</button>${task.done ? '' : `<button class="btn small" data-action="task-done" data-task="${esc(task.id)}">完成这项任务</button>`}</div></div>` : '';
+  const hitCardHtml = hitCard ? `<div class="hit-card"><div class="kicker">知识卡 · ${esc(hitCard.subject)}</div><b>${esc(hitCard.title)}</b><small>${esc(hitCard.id)} · ${esc(hitCard.board)}</small><div class="actions" style="margin-top:6px"><button class="btn small" data-action="open-card-page" data-id="${esc(hitCard.id)}">打开这张卡</button>${task && !task.done ? `<button class="btn ghost small" data-action="task-done" data-task="${esc(task.id)}">完成当前任务</button>` : ''}</div></div>` : '';
   const primary = shadowUrl
     ? (route === 'canonical'
       ? `<button class="btn" data-action="open-url" data-url="${esc(shadowUrl)}">打开新版</button><button class="btn ghost" data-action="open-knowledge">在解行相应打开</button>`
@@ -1114,7 +1020,7 @@ function openBoard(id, hitCardId, taskId){
     <h3>本板块知识卡</h3><p>先选一张卡，再把它送进巧传成范；今日任务不会被切走。${boardCards.length > 12 ? `这里列前 12 张，其余用顶部搜索直达（共 ${boardCards.length} 张）。` : `共 ${boardCards.length} 张。`}</p>
     <div class="kind-tabs">${cardChips || '<span class="footnote">本板块暂无可列卡片。</span>'}</div>
     <h3>承载方式</h3><p>${esc(TEMPLATE_LABEL[b.template] || b.template)}：${b.template==='concept'?'定义、内涵/外延、判定、关系、反例。':b.template==='reading'?'文本类型、结构、证据、题型。':b.template==='writing'?'审题、结构、论证、语言、修改。':b.template==='experiment'?'目的、原理、器材、步骤、现象、误差。':b.template==='problem'?'题型识别、解法、错因、变式。':'方法步骤、适用、失效、反例。'}</p>
-    <div class="actions">${primary}<button class="btn ghost" data-action="practice-board" data-board="${esc(id)}" data-task="${esc(taskId || '')}">开始本机练习</button><button class="btn ghost" data-action="method-from-board" data-id="${esc(b.id)}">用方法拆这个板块</button>${pinToggleHtml('b:'+b.id)}</div>
+    <div class="actions">${primary}<button class="btn ghost" data-action="open-board-page" data-id="${esc(b.id)}">进入板块页</button><button class="btn ghost" data-action="method-from-board" data-id="${esc(b.id)}">用方法拆这个板块</button>${pinToggleHtml('b:'+b.id)}</div>
     <details class="board-advanced">
       <summary>高级 · 内容版本</summary>
       <p class="footnote">内容版本已统一：同一份板块与卡片只有本页这一处，不再有影子副本可切。</p>
@@ -1204,11 +1110,11 @@ function openBuildTable(dom){
 }
 
                     
-const SEARCH_TYPE_ORDER = {视图:0, 元素:1, 任务:2, 板块:3, 方法:4, 工具:5, 表:6, 知识卡:7, 题目:8};
+const SEARCH_TYPE_ORDER = {视图:0, 元素:1, 任务:2, 板块:3, 方法:4, 工具:5, 表:6, 知识卡:7};
 const VIEW_SEARCH = [
   {type:'视图', title:'今日', meta:'任务与进度', view:'today'},
   {type:'视图', title:'方法', meta:`${COUNT.methods} 条方法`, view:'methods'},
-  {type:'视图', title:'练习', meta:`${COUNT.quiz} 题 · 判分 / 错题 / 进度`, view:'practice'},
+  {type:'视图', title:'练习说明', meta:'自产题库已隔离 · 正式练习用教材与真题', view:'practice'},
   {type:'视图', title:'元素周期表', meta:'化学本科工具 · 118 元素 · 原子结构 / 化合价 / 反应', view:'periodic'},
   {type:'视图', title:'解行相应', meta:`解行相应 · 六科本科视图 · ${COUNT.boards} 板块`, view:'knowledge'},
   {type:'视图', title:'巧传成范', meta:`巧传成范 · ${COUNT.tools} 工具 + 悬浮窗`, view:'toolbox'},
@@ -1224,9 +1130,6 @@ function buildSearch(){
   DATA.tables.tables.forEach(t => items.push({type:'表', title:t.title, meta:`${t.priority}${t.decisionKey?' · 决策':''}`, view:'build', id:t.id, dom:t.domSectionId}));
   PERIODIC.elements.forEach(e => items.push({type:'元素', title:`${e.name} ${e.symbol}`, meta:`${e.z} 号 · ${periodicCat(e).label} · 第 ${e.period} 周期`, view:'periodic', z:e.z, alias:`${e.symbol} ${e.name} ${e.config || ''}`, note:(e.valence||[]).join(' ') + ' ' + (e.species||[]).map(c=>c.formula+c.name+c.category).join(' ')}));
   return items;
-}
-function quizSearchItems(){
-  return QUIZ.map(q => ({type:'题目', title:String(q.q||'').slice(0, 70), meta:`${q.type} · ${quizSubject(q)} · ${quizBoardName(q)}`, view:'practice', quizId:q.no, note:(q.q||'') + ' ' + (q.ref||'')}));
 }
 const SEARCH = buildSearch();
 function searchScore(x, q){
@@ -1247,8 +1150,7 @@ function searchHits(q){
   const items = [
     ...VIEW_SEARCH,
     ...state.tasks.map(t => ({type:'任务', title:t.title, meta:`${t.done?'已完成':'进行中'} · ${t.minutes||15} 分钟`, view:'today', taskId:t.id, note:t.note||''})),
-    ...SEARCH,
-    ...quizSearchItems()
+    ...SEARCH
   ];
   return items
     .map(x => ({x, score: searchScore(x, qq)}))
@@ -1261,9 +1163,6 @@ function renderSearch(q){
   const pop = document.getElementById('searchPop');
   const qq = q.trim();
   if (!qq) { pop.classList.remove('show'); pop.innerHTML = ''; state.searchHits = []; state.searchIndex = -1; return; }
-  if (!quizLoader.allLoaded() && qq.length >= 2) {
-    loadAllQuizChunks().then(ok => { if (ok && state.q && state.q.trim() === qq) renderSearch(state.q); });
-  }
   const hits = searchHits(qq);
   state.searchHits = hits;
   if (state.searchIndex >= hits.length) state.searchIndex = hits.length - 1;
@@ -1303,8 +1202,6 @@ function runSearchHit(i){
     openBoardPage(x.id);
   } else if (x.type === '工具') {
     navigate('toolbox'); openTool(x.id);
-  } else if (x.type === '题目') {
-    startPractice({ids:[x.quizId]});
   } else if (x.type === '方法') {
     navigate('methods'); openMethod(x.id);
   } else {

@@ -43,11 +43,17 @@ function cleanDate(v) {
 }
 function progressToNote(p) {
   const s = p && p.snapshot;
-  if (!s || typeof s !== 'object') throw new Error('--from-progress 文件不是 workbench-progress/v1 导出件');
+  if (!s || typeof s !== 'object') throw new Error('--from-progress 文件不是 workbench-progress 导出件');
   const t = s.totals || {}, w = s.week || {};
   const subjects = Array.isArray(s.subjects) ? s.subjects : [];
-  const subjText = subjects.map(x => `${x.name}:${x.attempts ? x.accuracy + '%' : '未开始'}(${x.attempts}题/错${x.wrong || 0})`).join('；');
-  const text = `学情摘要 ${s.today || ''}：今日任务 ${t.taskDone || 0}/${t.taskTotal || 0}，今日课表 ${t.planDone || 0}/${t.planTotal || 0}；本周练习 ${w.attempts || 0} 题${w.accuracy == null ? '' : '（正确率' + w.accuracy + '%）'}；到期复习 ${t.due || 0} 张，错题 ${t.wrong || 0} 道，待补录速记 ${t.pendingNotes || 0} 条；六科 ${subjText}`;
+  let text;
+  if (p.schema === 'workbench-progress/v2') {
+    const subjText = subjects.map(x => `${x.name}:任务${x.taskDone || 0}/${x.taskTotal || 0},课表${x.planDone || 0}/${x.planTotal || 0},到期${x.due || 0}${x.code === 'YW' ? ',必背记录' + (x.recite || 0) : ''}`).join('；');
+    text = `学情摘要 ${s.today || ''}：今日任务 ${t.taskDone || 0}/${t.taskTotal || 0}，今日课表 ${t.planDone || 0}/${t.planTotal || 0}；本周速记 ${w.notes || 0} 条；到期复习 ${t.due || 0} 张，待补录速记 ${t.pendingNotes || 0} 条；六科 ${subjText}；自产题库已隔离`;
+  } else {
+    const subjText = subjects.map(x => `${x.name}:${x.attempts ? x.accuracy + '%' : '未开始'}(${x.attempts}题/错${x.wrong || 0})`).join('；');
+    text = `学情摘要 ${s.today || ''}：今日任务 ${t.taskDone || 0}/${t.taskTotal || 0}，今日课表 ${t.planDone || 0}/${t.planTotal || 0}；本周练习 ${w.attempts || 0} 题${w.accuracy == null ? '' : '（正确率' + w.accuracy + '%）'}；到期复习 ${t.due || 0} 张，错题 ${t.wrong || 0} 道，待补录速记 ${t.pendingNotes || 0} 条；六科 ${subjText}`;
+  }
   return { text: text.replace(/\s+/g, ' ').trim(), subject: 'ALL', kind: 'review', act: 'review', source: 'progress-export', createdAt: p.generatedAt || new Date().toISOString() };
 }
 function readInput() {
@@ -59,7 +65,7 @@ function readInput() {
     const raw = fs.readFileSync(path.resolve(file), 'utf8').replace(/^\uFEFF/, '').trim();
     if (!raw) throw new Error('学情导出文件为空');
     const data = JSON.parse(raw);
-    if (data && data.schema === 'workbench-progress/v1') return progressToNote(data);
+    if (data && (data.schema === 'workbench-progress/v1' || data.schema === 'workbench-progress/v2')) return progressToNote(data);
     return data;
   }
   const idx = args.indexOf('--in');

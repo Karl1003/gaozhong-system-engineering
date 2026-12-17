@@ -45,7 +45,7 @@ function statsOf(t) {
     cells: cells.length,
     filledCells: cells.filter(c => {
       const r = c.refs || {};
-      return (r.cards || []).length + (r.quiz || []).length + (r.figures || []).length + (r.methods || []).length > 0;
+      return (r.cards || []).length + (r.figures || []).length + (r.methods || []).length > 0;
     }).length,
     gaps: gaps.length
   };

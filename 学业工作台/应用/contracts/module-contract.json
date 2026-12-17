@@ -484,9 +484,9 @@
       "style": "应用/styles/module-progress.css",
       "data": "应用/src/data.js",
       "acceptance": [
-        "只读本机 localStorage 聚合六科作答、错题、任务、课表、复习与速记",
-        "给出可点击的下一步动作：开始任务、开始复习、按科练 5 题、按科清错题、复制学习摘要、导出 JSON",
-        "空态不造数、不报错；root 写入 data-wb-module/data-wb-slot"
+        "只读本机 localStorage 聚合六科任务、课表、复习、必背与速记",
+        "给出可点击的下一步动作：开始任务、开始复习、看学科、复制学习摘要、导出 JSON",
+        "空态不造数、不报错；不再读取或统计自产题库；root 写入 data-wb-module/data-wb-slot"
       ]
     },
     {
@@ -498,7 +498,7 @@
       "style": "应用/styles/app-inline.css",
       "data": "应用/src/data.js",
       "acceptance": [
-        "manifest/contentDebt/quizCount 三项可读",
+        "manifest/contentDebt 两项可读",
         "状态数字与 manifest 一致"
       ]
     },
@@ -518,14 +518,14 @@
     {
       "id": "view.practice",
       "kind": "view",
-      "name": "练习台",
-      "role": "做题与判分",
+      "name": "练习说明",
+      "role": "自产题库隔离说明与正式练习去向",
       "source": "应用/src/modules/practice.js",
       "style": "应用/styles/app-inline.css",
       "data": "应用/src/data.js",
       "acceptance": [
-        "开练/判分/错题回写可用",
-        "practice-run 运行时桥接"
+        "静态说明页：自产题库与板块题组已隔离，不判分、不推荐、不记进度",
+        "提供回解行相应、学情、学科考试栏、必背与巧传成范入口"
       ]
     },
     {
@@ -538,8 +538,8 @@
       "data": "应用/src/data.js",
       "acceptance": [
         "#/board/HX-B04 可直达",
-        "知识卡与题目可交互",
-        "返回学科/开练可用"
+        "知识卡可交互",
+        "返回学科与考试栏可用"
       ]
     },
     {
@@ -551,9 +551,9 @@
       "style": "应用/styles/app-inline.css",
       "data": "应用/src/data.js",
       "acceptance": [
-        "6 学科 / 43 板块 / 1,881 可见卡 / 1,123 题",
+        "6 学科 / 43 板块 / 可见卡计数与 manifest 一致 / 活动区 0 题（自产题库已隔离）",
         "章标题与节标题按教材原样显示（第X章 / 第X单元 / 1.1）",
-        "节详情提供「背 / 练本节题 / 看本节板块卡 / 看教材原文」直达与内联方法步骤",
+        "节详情提供「背 / 查本节考法 / 看本节板块卡 / 看教材原文」直达与内联方法步骤",
         "语文必背篇目归解行相应，语文学科页「必背」分栏、页头「语文 · 必背篇目」与侧栏解行相应子入口均可直达",
         "学科过滤、固定总览、元素周期入口、逻辑四级目录可用",
         "深链刷新后仍由 knowledge 模块渲染"
@@ -584,7 +584,7 @@
       "data": "应用/data/card-content",
       "acceptance": [
         "#/card/HX-GN-046 可直达",
-        "正文异步加载、复习标记、同板块题目可用",
+        "正文异步加载、复习标记、考试栏链接可用",
         "加载完成后模块重挂载，不退回宿主渲染"
       ]
     },
@@ -653,7 +653,7 @@
       "data": "应用/data/topic-index.js",
       "acceptance": [
         "专题按学科进入，矩阵/综合/应试/方法/工具边均可点开看承接",
-        "格详情只读现有卡题图方法，不复制正文",
+        "格详情只读现有卡图方法，不复制正文",
         "缺口如实显示，空学科不造空壳专题",
         "root 写入 data-wb-module/data-wb-slot"
       ]
@@ -710,7 +710,7 @@
       "data": "应用/src/data.js",
       "acceptance": [
         "未知地址渲染兜底页",
-        "可返回解行相应、练习与总览",
+        "可返回解行相应、学情与总览",
         "root 写入 data-wb-module/data-wb-slot"
       ]
     },

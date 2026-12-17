@@ -1,13 +1,13 @@
 {
   "schema": "data-audit/v1",
-  "generatedAt": "2026-12-17T11:44:28.049Z",
+  "generatedAt": "2026-12-17T12:46:40.547Z",
   "counts": {
     "boards": 43,
     "cardsInBoards": 1884,
     "unassigned": 0,
     "cardsTotal": 1884,
     "cardIndex": 1884,
-    "quiz": 1123,
+    "quiz": 0,
     "terms": 656,
     "models": 88,
     "figures": 214,
@@ -25,142 +25,25 @@
     "语文": 46,
     "英语": 75
   },
-  "quiz": {
+  "quarantine": {
+    "status": "quarantined",
+    "quizQuestions": 1123,
+    "deepenKKItems": 99,
+    "bySubject": {
+      "物理": 426,
+      "生物": 287,
+      "数学": 75,
+      "英语": 49,
+      "化学": 245,
+      "语文": 41
+    },
     "byType": {
       "判断": 425,
-      "单选": 569,
       "分类": 56,
-      "主观": 73
+      "主观": 73,
+      "单选": 569
     },
-    "byLevel": {
-      "中": 671,
-      "易": 256,
-      "难": 196
-    },
-    "bySubject": {
-      "生物": 287,
-      "化学": 245,
-      "物理": 426,
-      "数学": 75,
-      "语文": 41,
-      "英语": 49
-    },
-    "ratioPerCard": {
-      "化学": 0.716,
-      "生物": 0.677,
-      "数学": 0.163,
-      "物理": 0.795,
-      "语文": 0.891,
-      "英语": 0.653
-    },
-    "linkage": {
-      "生物": {
-        "total": 287,
-        "linked": 159,
-        "byBid": 21,
-        "bySrcCard": 138,
-        "unlinked": 128,
-        "linkedRatio": 0.554
-      },
-      "化学": {
-        "total": 245,
-        "linked": 128,
-        "byBid": 21,
-        "bySrcCard": 107,
-        "unlinked": 117,
-        "linkedRatio": 0.522
-      },
-      "物理": {
-        "total": 426,
-        "linked": 232,
-        "byBid": 18,
-        "bySrcCard": 214,
-        "unlinked": 194,
-        "linkedRatio": 0.545
-      },
-      "数学": {
-        "total": 75,
-        "linked": 74,
-        "byBid": 46,
-        "bySrcCard": 28,
-        "unlinked": 1,
-        "linkedRatio": 0.987
-      },
-      "语文": {
-        "total": 41,
-        "linked": 30,
-        "byBid": 30,
-        "bySrcCard": 0,
-        "unlinked": 11,
-        "linkedRatio": 0.732
-      },
-      "英语": {
-        "total": 49,
-        "linked": 30,
-        "byBid": 30,
-        "bySrcCard": 0,
-        "unlinked": 19,
-        "linkedRatio": 0.612
-      }
-    },
-    "coverage": {
-      "linked": 653,
-      "unlinked": 470,
-      "linkedRatio": 0.581,
-      "byBoard": {
-        "SX-B01": 16,
-        "SX-B02": 32,
-        "SX-B04": 8,
-        "SX-B08": 6,
-        "WL-B01": 73,
-        "WL-B06": 39,
-        "WL-B04": 65,
-        "WL-B02": 23,
-        "WL-B05": 8,
-        "WL-B03": 24,
-        "SW-B01": 50,
-        "SW-B07": 19,
-        "SW-B06": 16,
-        "SW-B03": 18,
-        "SW-B02": 11,
-        "SW-B04": 29,
-        "SW-B05": 16,
-        "HX-B01": 47,
-        "HX-B02": 22,
-        "HX-B05": 24,
-        "HX-B04": 8,
-        "HX-B03": 13,
-        "HX-B06": 11,
-        "HX-B07": 3,
-        "SX-B03": 3,
-        "SX-B05": 3,
-        "SX-B06": 3,
-        "SX-B07": 3,
-        "YW-B01": 5,
-        "YW-B02": 5,
-        "YW-B03": 7,
-        "YW-B04": 7,
-        "YW-B05": 4,
-        "YW-B06": 2,
-        "YY-B01": 3,
-        "YY-B02": 6,
-        "YY-B03": 3,
-        "YY-B04": 3,
-        "YY-B05": 5,
-        "YY-B06": 3,
-        "YY-B07": 3,
-        "YY-B08": 4
-      },
-      "boardsWithQuiz": 42,
-      "boardsWithoutQuiz": [
-        "SX-B09"
-      ],
-      "unlinkedByType": {
-        "判断": 377,
-        "单选": 48,
-        "主观": 45
-      }
-    }
+    "source": "content/quarantine/quiz/"
   },
   "terms": {
     "bySubject": {
@@ -521,9 +404,9 @@
     "staleTaxonomyIds": [],
     "taxDupRefs": 0,
     "cardIndexSynced": true,
-    "duplicateQuizIds": [],
-    "quizMissingFields": [],
-    "brokenQuizRefs": [],
+    "activeQuizAbsent": true,
+    "activeDeepenKKAbsent": true,
+    "quarantineFilesPresent": true,
     "legacyIndexFiles": []
   }
 }

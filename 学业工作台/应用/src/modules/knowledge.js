@@ -300,7 +300,7 @@
       const st = ctx.helpers.subjectStats(x.name);
       return `<div class="kn-subj ${x.code === subj.code ? 'on' : ''}">
         <button class="kn-subj-main" data-action="open-kn-sec" data-code="${e(x.code)}" data-ci="0" data-si="0">
-          <b>${e(x.name)}</b><em>${st.boards}板 · ${st.cards}卡 · ${st.questions}题</em>
+          <b>${e(x.name)}</b><em>${st.boards}板 · ${st.cards}卡</em>
         </button>
         <button class="kn-subj-go" data-action="open-subject" data-subject="${e(x.code)}" title="进入${e(x.name)}学科页">→</button>
       </div>`;
@@ -369,13 +369,13 @@
     const firstBoard = relatedBoards[0] || '';
     const studyActs = [
       reciteHit ? `<button class="btn small" data-action="open-recite" data-title="${encodeURIComponent(reciteHit.title)}">背《${e(reciteHit.title)}》</button>` : '',
-      firstBoard ? `<button class="btn ${reciteHit ? 'ghost' : ''} small" data-action="kn-practice-board" data-id="${e(firstBoard)}">练本板块题</button>` : `<button class="btn small" data-nav="practice">去练习</button>`,
+      `<a class="btn ${reciteHit ? 'ghost' : ''} small" href="#subject/${e(subj.code)}/exam">查本节考法</a>`,
       firstBoard ? `<button class="btn ghost small" data-action="open-board-page" data-id="${e(firstBoard)}">看本节板块卡</button>` : '',
       `<a class="btn ghost small" href="#subject/${e(subj.code)}/textbook">看教材原文</a>`
     ].filter(Boolean).join('');
     const studyHint = reciteHit
-      ? '先读原文，再把这篇必背背下来，最后做本节题检验；卡住的地方记进总览「学习速记」。'
-      : '先看结构图，再打开本节卡，然后做一组本节题检验；错了记进总览「学习速记」。';
+      ? '先读原文，再把这篇必背背下来，再对照考试栏查考法；卡住的地方记进总览「学习速记」。'
+      : '先看结构图，再打开本节卡，对照考试栏查考法与答题格式；卡住的地方记进总览「学习速记」。';
     const studyHtml = `<div class="kn-study">
         <div class="kicker">这一节怎么学</div>
         <span class="kn-study-hint">${e(studyHint)}</span>
@@ -424,8 +424,8 @@
     }).join('');
     return `
     <details class="card own-map">
-      <summary class="own-head"><span class="pill blue">归属 · 四层</span><span class="pill">工作台 › 区 › 学科 › 板块 › 卡与题</span><span class="fold-hint" aria-hidden="true"></span></summary>
-      <p class="footnote" style="margin:8px 0 12px">从上往下看：一个总装面，管三个区；解行相应这个区里是学科，学科里是板块，板块里才是卡与题。从下往上走：任一课程页顶部的面包屑都能逐级退回这里。这里只管归属，不重复正文。</p>
+      <summary class="own-head"><span class="pill blue">归属 · 四层</span><span class="pill">工作台 › 区 › 学科 › 板块 › 卡与图</span><span class="fold-hint" aria-hidden="true"></span></summary>
+      <p class="footnote" style="margin:8px 0 12px">从上往下看：一个总装面，管三个区；解行相应这个区里是学科，学科里是板块，板块下是卡、配图与资源。从下往上走：任一课程页顶部的面包屑都能逐级退回这里。这里只管归属，不重复正文。</p>
       <div class="own-list">
         <div class="own-row own-root"><div class="own-line"><span class="own-lv">面板</span><b>守中致通 · 学业工作台</b><span class="own-count">3 区 · ${order.length} 学科 · ${boards.length} 板块</span></div></div>
         ${rows}
@@ -446,14 +446,13 @@
     const subjectCount = Math.max(0, subjectOrder.length - 1);
     const boardCount = (d.boards || []).length;
     const visibleCards = counts.cards ?? 0;
-    const quizCount = counts.quiz ?? 0;
     const lm = d.logicCounts || {};
 
     return `
   <section class="page">
     <div class="page-head">
-      <div><div class="kicker">知识库</div><h1>解行相应</h1><div class="sub">选学科 → 点章 → 点节，右侧直接看结构、这一节怎么学、能用的方法和配套练习；语文必背篇目在语文页「必背」分栏，或点右侧「语文 · 必背篇目」直达。</div></div>
-      <div class="actions"><button class="btn small" data-action="open-recite">语文 · 必背篇目</button><a class="btn ghost small" href="#figures">配图库 →</a><span class="pill blue">${subjectCount} 学科</span><span class="pill teal">${boardCount} 板块</span><span class="pill amber">${visibleCards.toLocaleString('zh-CN')} 可见卡</span><span class="pill violet">${quizCount} 题</span></div>
+      <div><div class="kicker">知识库</div><h1>解行相应</h1><div class="sub">选学科 → 点章 → 点节，右侧直接看结构、这一节怎么学、能用的方法和配套资料；考法与答题格式在学科考试栏；语文必背篇目在语文页「必背」分栏，或点右侧「语文 · 必背篇目」直达。</div></div>
+      <div class="actions"><button class="btn small" data-action="open-recite">语文 · 必背篇目</button><a class="btn ghost small" href="#figures">配图库 →</a><span class="pill blue">${subjectCount} 学科</span><span class="pill teal">${boardCount} 板块</span><span class="pill amber">${visibleCards.toLocaleString('zh-CN')} 可见卡</span><span class="pill violet">考试栏可查</span></div>
     </div>
     ${knPane(ctx, d)}
     <div class="logic-merge">

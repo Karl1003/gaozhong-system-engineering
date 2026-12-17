@@ -180,13 +180,12 @@
   }
 
   function toMarkdown(m) {
-    var cards = m.cards || [], labs = m.labs || [], quiz = m.quiz || [];
+    var cards = m.cards || [], labs = m.labs || [];
     var L = ['# ' + (m.title || '模块包'), ''];
     if (m.subtitle) L.push('> ' + m.subtitle, '');
     var meta = [];
     if (cards.length) meta.push('知识卡 ' + cards.length + ' 张');
     if (labs.length) meta.push('实验卡 ' + labs.length + ' 张');
-    if (quiz.length) meta.push('练习 ' + quiz.length + ' 题');
     meta.push('导出 ' + (m.date || ''));
     L.push('- ' + meta.join(' · '), '');
     if (cards.length) {
@@ -217,24 +216,11 @@
         L.push('');
       });
     }
-    if (quiz.length) {
-      L.push('## 练习（' + quiz.length + ' 题）', '');
-      quiz.forEach(function (q, i) {
-        L.push('### ' + (i + 1) + '. ' + (q.q || ''));
-        if (q.type) L.push('- 题型：' + q.type);
-        var opts = (q.opts || []).map(function (o, k) { return String.fromCharCode(65 + k) + '. ' + o; });
-        if (!opts.length && (q.a || q.b)) opts = ['A. ' + (q.a || ''), 'B. ' + (q.b || '')];
-        if (opts.length) L.push('', opts.join('\n'));
-        L.push('', '- 答案：' + (q.ans || ''));
-        if (q.exp) L.push('- 解析：' + q.exp);
-        L.push('');
-      });
-    }
     L.push('---', '内容出自「高中系统工程 · 守中致通」学业工作台，按' + (m.unit || '板块') + '导出。');
     return L.join('\n');
   }
 
-  function assemble(cards, labs, quiz, subject, suffix, scope) {
+  function assemble(cards, labs, subject, suffix, scope) {
     var title = [subject, suffix].filter(Boolean).join('·');
     var subs = [];
     if (cards.length) {
@@ -244,7 +230,6 @@
     var unit = '板块';
     if (scope === 'card') unit = '单卡';
     else if (scope === 'labs') unit = '实验卡';
-    else if (scope === 'quiz') unit = '练习';
     else if (scope === 'subject') unit = '整科';
     else if (scope === 'merge') unit = '合订';
     else if (scope === 'book') unit = '按册';
@@ -253,20 +238,18 @@
       subtitle: subs.filter(Boolean).join(' · '),
       unit: unit,
       date: today(),
-      cards: cards, labs: labs, quiz: quiz
+      cards: cards, labs: labs
     };
   }
 
   function buildModel(opt) {
-    var wait = typeof WB.quizEnsure === 'function' ? WB.quizEnsure() : Promise.resolve(true);
-    return wait.then(function () { return buildModelNow(opt); });
+    return buildModelNow(opt);
   }
 
   function buildModelNow(opt) {
     var slim = D().cards || [];
     var subject = opt.subject;
     var scope = opt.scope;
-    var qs = (window.WB_QUIZ_BANK && window.WB_QUIZ_BANK.questions) || [];
 
     function fullCards(list) {
       var bids = [];
@@ -289,12 +272,12 @@
         ids.forEach(function (id) { set[id] = 1; });
         var list = slim.filter(function (c) { return set[c.id]; });
         return fullCards(list).then(function (cards) {
-          return assemble(cards, labsOf(subject).slice(0, 6), [], subject, book.title + (chap ? ' · ' + chap.title : ''), 'book');
+          return assemble(cards, labsOf(subject).slice(0, 6), subject, book.title + (chap ? ' · ' + chap.title : ''), 'book');
         });
       });
     }
 
-    var picked, labs = [], quiz = [], suffix = '';
+    var picked, labs = [], suffix = '';
     if (scope === 'subject') {
       picked = slim.filter(function (c) { return c.subject === subject; });
       labs = labsOf(subject).slice(0, 12);
@@ -316,20 +299,11 @@
       picked = [];
       labs = labsOf(subject);
       suffix = '实验卡';
-    } else if (scope === 'quiz') {
-      picked = [];
-      var code = subjectCode(subject);
-      quiz = qs.filter(function (q) {
-        if (!subject) return true;
-        var hit = code && String(q.no || '').indexOf('-' + code + '-') >= 0;
-        return hit || q.subject === subject;
-      }).slice(0, 60);
-      suffix = '练习';
     }
 
     return fullCards(picked).then(function (cards) {
-      if (opt.title) return assemble(cards, labs, quiz, '', opt.title, scope);
-      return assemble(cards, labs, quiz, subject, scope === 'card' && cards[0] ? cards[0].name : suffix, scope);
+      if (opt.title) return assemble(cards, labs, '', opt.title, scope);
+      return assemble(cards, labs, subject, scope === 'card' && cards[0] ? cards[0].name : suffix, scope);
     });
   }
 
@@ -351,7 +325,7 @@
     return String(model.title || '模块包').replace(/[\\/:*?"<>|\s]+/g, '') + '-' + String(model.date || today()).replace(/-/g, '');
   }
   function modelBrief(model) {
-    return [model.cards.length ? '知识卡 ' + model.cards.length + ' 张' : '', model.labs.length ? '实验卡 ' + model.labs.length + ' 张' : '', model.quiz.length ? '练习 ' + model.quiz.length + ' 题' : ''].filter(Boolean).join(' · ');
+    return [model.cards.length ? '知识卡 ' + model.cards.length + ' 张' : '', model.labs.length ? '实验卡 ' + model.labs.length + ' 张' : ''].filter(Boolean).join(' · ');
   }
   function setOpen(on) {
     var el = document.getElementById('wb-export-panel');
@@ -385,7 +359,7 @@
       '<label>学科<select id="xp-subject">' + subs.map(function (s) { return '<option>' + esc(s) + '</option>'; }).join('') + '</select></label>' +
       '<label>取法<select id="xp-scope">' +
       '<option value="board">整个板块</option><option value="merge">多个板块合订</option><option value="book">按教材册 / 章</option><option value="card">单独一张卡</option>' +
-      '<option value="labs">实验卡</option><option value="quiz">练习题</option><option value="subject">整科全部卡</option>' +
+      '<option value="labs">实验卡</option><option value="subject">整科全部卡</option>' +
       '</select></label>' +
       '</div>' +
       '<label id="xp-board-row">板块<select id="xp-board"></select></label>' +
@@ -441,7 +415,7 @@
       }).join('');
     }
     function scopeRows(v) {
-      $('xp-board-row').classList.toggle('off', v !== 'board' && v !== 'quiz');
+      $('xp-board-row').classList.toggle('off', v !== 'board');
       $('xp-card-row').classList.toggle('off', v !== 'card');
       $('xp-merge-row').classList.toggle('off', v !== 'merge');
       $('xp-book-row').classList.toggle('off', v !== 'book');
@@ -462,7 +436,7 @@
       say('正在整理内容…', '');
       buildModel(currentOpt(el))
         .then(function (model) {
-          if (!model.cards.length && !model.labs.length && !model.quiz.length) {
+          if (!model.cards.length && !model.labs.length) {
             say(scope === 'merge' ? '先勾选至少两个板块。' : '这一取法没有匹配到内容，换个板块或卡号。', 'err');
             return;
           }
@@ -480,7 +454,7 @@
       say('正在整理 Markdown…', '');
       buildModel(currentOpt(el))
         .then(function (model) {
-          if (!model.cards.length && !model.labs.length && !model.quiz.length) {
+          if (!model.cards.length && !model.labs.length) {
             say('这一取法没有匹配到内容，换个板块或卡号。', 'err');
             return;
           }
@@ -560,7 +534,7 @@
     fab.id = 'wb-export-fab';
     fab.type = 'button';
     fab.className = 'wb-dock-btn wb-dock-take';
-    fab.title = '取一件带走：当前页 / 板块 / 单卡 / 实验卡 / 题目';
+    fab.title = '取一件带走：当前页 / 板块 / 单卡 / 实验卡';
     fab.setAttribute('aria-label', '打开取用器');
     fab.setAttribute('aria-expanded', 'false');
     fab.innerHTML = '<span class="dock-ico">⤓</span><span class="dock-tx">取用</span>';

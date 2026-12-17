@@ -11,7 +11,7 @@ const SUBVIEW_DEFS = {
   textbook: { name: '教材', kind: 'data', file: 'textbook', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '必修一/必修上原文按节切分，页标 [p.N] 对应 PDF 页码。' },
   map: { name: '导图', kind: 'data', file: 'map', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '必修一逐节导图：要点链、上游、下游与易错点；节数与人教版目录对齐。' },
   teach: { name: '目的', kind: 'data', file: 'teach', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '必修一每节只留一句目的句：这一节为什么要学。不做讲义、不给步骤与例题，讲解交给外部名师微课。' },
-  deepen: { name: '深化', kind: 'data', file: 'deepen', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '必修一深化：实验、公式链、实词、词汇与板块题，逐条给要点与出处。' }
+  deepen: { name: '深化', kind: 'data', file: 'deepen', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '必修一深化：实验、公式链、实词、词汇与易错要点，逐条给要点与出处。' }
 };
 const SUBVIEW_BY_SUBJECT = {
   YW: ['concept', 'exam', 'guwen', 'writing', 'map', 'teach', 'deepen', 'model', 'textbook'],
@@ -105,18 +105,12 @@ function svBodyHtml(g, q, limit) {
 function svLessonHtml(L) {
   const steps = (L.steps || []).map((s) => `<li>${esc(s)}</li>`).join('');
   const pit = (L.pit || []).map((p) => `<li>${esc(p)}</li>`).join('');
-  const quiz = (L.quiz || []).map((q) => `<div class="sv-quiz">
-      <p>${esc(q.q)}</p>
-      ${(q.opts || []).map((o) => `<div class="sv-opt">${esc(o)}</div>`).join('')}
-      <details><summary>看答案</summary><p class="sv-ans">${esc(q.a)}</p>${q.exp ? `<p class="footnote">${esc(q.exp)}</p>` : ''}</details>
-    </div>`).join('');
   return `<div class="sv-lesson">
     ${L.why ? `<div class="sv-lblock"><span class="sv-tag">为什么学</span><p>${esc(L.why)}</p></div>` : ''}
     ${L.judge ? `<div class="sv-lblock"><span class="sv-tag">学会的判据</span><p>${esc(L.judge)}</p></div>` : ''}
     ${steps ? `<div class="sv-lblock"><span class="sv-tag">讲解步骤</span><ol class="sv-steps">${steps}</ol></div>` : ''}
     ${L.demo ? `<div class="sv-lblock"><span class="sv-tag">例题</span><p>${esc(L.demo.q)}</p><details><summary>看解答</summary><p class="sv-ans">${esc(L.demo.a)}</p></details></div>` : ''}
     ${pit ? `<div class="sv-lblock"><span class="sv-tag warn">易错</span><ul class="sv-pit">${pit}</ul></div>` : ''}
-    ${quiz ? `<div class="sv-lblock"><span class="sv-tag quiz">自测</span>${quiz}</div>` : ''}
   </div>`;
 }
 function svBlocksHtml(blocks) {

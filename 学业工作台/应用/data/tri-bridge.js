@@ -48,7 +48,7 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "结构缺口",
-          "value": 78
+          "value": 51
         },
         {
           "label": "工具边",
@@ -118,7 +118,7 @@ window.WB_TRI_BRIDGE = {
           "value": 1884
         },
         {
-          "label": "题",
+          "label": "隔离题",
           "value": 1123
         },
         {
@@ -131,7 +131,7 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "结构缺口",
-          "value": 78
+          "value": 51
         }
       ]
     },
@@ -155,7 +155,7 @@ window.WB_TRI_BRIDGE = {
       "metrics": [
         {
           "label": "未完成",
-          "value": 55
+          "value": 54
         },
         {
           "label": "已关闭",
@@ -251,11 +251,12 @@ window.WB_TRI_BRIDGE = {
       "boards": 43,
       "cardsInBoards": 1884,
       "cardsTotal": 1884,
-      "quiz": 1123,
+      "quiz": 0,
+      "quizQuarantined": 1123,
       "topics": 1,
       "topicCells": 11,
       "topicFilledCells": 10,
-      "topicGaps": 78
+      "topicGaps": 51
     },
     "toolbox": {
       "tools": 17,
@@ -267,7 +268,7 @@ window.WB_TRI_BRIDGE = {
     },
     "governance": {
       "gates": 21,
-      "openTasks": 55,
+      "openTasks": 54,
       "closedTasks": 12,
       "workflowRuns": 11,
       "workflowFailed": 3,
@@ -292,7 +293,7 @@ window.WB_TRI_BRIDGE = {
       "lastOk": true
     },
     "tasks": {
-      "open": 55,
+      "open": 54,
       "closed": 12
     }
   },

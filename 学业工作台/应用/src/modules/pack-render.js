@@ -30,8 +30,6 @@
     '.src{color:var(--dim);font-size:12px;margin-top:14px}',
     '.chip{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:1px 8px;margin:2px 6px 2px 0;font-size:13px}',
     'ol,ul{margin:4px 0;padding-left:22px}',
-    '.opt{margin:4px 0;padding:4px 8px;border-left:2px solid var(--line)}',
-    '.opt.ok{border-left-color:var(--acc);font-weight:600}',
     'footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--dim);font-size:12px}',
     '@media print{body{background:#fff;color:#000}.card{break-inside:avoid}details .body{display:block!important}}'
   ].join('\n');
@@ -66,33 +64,15 @@
       '<div class="blk"><b>易错</b><ul>' + traps + '</ul></div></div></details>';
   }
 
-  function quizBlock(q, i) {
-    var opts = (q.opts || []).map(function (o, k) {
-      var key = String.fromCharCode(65 + k);
-      var ok = key === q.ans ? ' ok' : '';
-      return '<div class="opt' + ok + '">' + key + '. ' + esc(o) + '</div>';
-    }).join('');
-    var pair = (!q.opts && (q.a || q.b))
-      ? '<div class="opt' + (q.ans === 'A' ? ' ok' : '') + '">A. ' + esc(q.a) + '</div>' +
-        '<div class="opt' + (q.ans === 'B' ? ' ok' : '') + '">B. ' + esc(q.b) + '</div>'
-      : '';
-    return '<details class="card"><summary><span class="name">' + esc(q.q) + '</span><span class="tag">' + esc(q.type || '') +
-      '</span></summary><div class="body">' + (opts || pair) +
-      '<div class="blk"><b>答案</b><p>' + esc(q.ans) + '</p></div>' +
-      '<div class="blk"><b>解析</b><p>' + esc(q.exp) + '</p></div></div></details>';
-  }
-
   function build(model) {
     var m = model || {};
-    var cards = m.cards || [], labs = m.labs || [], quiz = m.quiz || [];
+    var cards = m.cards || [], labs = m.labs || [];
     var parts = [];
     if (cards.length) parts.push('<h2>知识卡 · ' + cards.length + ' 张</h2>' + cards.map(cardBlock).join(''));
     if (labs.length) parts.push('<h2>实验卡 · ' + labs.length + ' 张</h2>' + labs.map(labBlock).join(''));
-    if (quiz.length) parts.push('<h2>练习 · ' + quiz.length + ' 题</h2>' + quiz.map(quizBlock).join(''));
     var meta = [];
     if (cards.length) meta.push('知识卡 ' + cards.length);
     if (labs.length) meta.push('实验卡 ' + labs.length);
-    if (quiz.length) meta.push('题 ' + quiz.length);
     meta.push('导出 ' + (m.date || ''));
     return '<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8">' +
       '<meta name="viewport" content="width=device-width,initial-scale=1">' +

@@ -19,7 +19,7 @@ if ($layout.schema -ne 'workbench/layout-v1') {
 $zoneIds = @($cfg.zones | ForEach-Object { $_.id })
 if (($zoneIds | Sort-Object -Unique).Count -ne $zoneIds.Count) { throw 'zones 存在重复 id' }
 
-$knownViews = @('home', 'cards', 'methods', 'vis', 'map', 'tables', 'terms', 'textbook', 'quiz', 'verify', 'progress', 'wrong', 'fav', 'comp', 'exam', 'format')
+$knownViews = @('home', 'cards', 'methods', 'vis', 'map', 'tables', 'terms', 'textbook', 'verify', 'progress', 'fav', 'comp', 'exam', 'format')
 $taskIds = @()
 foreach ($t in $cfg.today.tasks) {
   if (-not $t.id) { throw "今日任务缺少 id：$($t.title)" }

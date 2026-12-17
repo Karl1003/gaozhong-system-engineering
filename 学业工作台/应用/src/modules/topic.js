@@ -20,7 +20,7 @@
     'text-item': '篇目×考点',
     'writing-block': '写作分块'
   };
-  const GAP_NAME = { card: '知识卡', quiz: '练习题', figure: '配图', methodRef: '方法条目' };
+  const GAP_NAME = { card: '知识卡', figure: '配图', methodRef: '方法条目' };
 
   let root = null;
   let ctxRef = null;
@@ -155,9 +155,6 @@
     arr(r.cards).forEach(function (id) {
       out.push('<button class="own-chip sm" data-action="open-card-page" data-id="' + esc(id) + '">卡 · ' + esc(cardTitle(id)) + '</button>');
     });
-    arr(r.quiz).forEach(function (id, i) {
-      out.push('<button class="own-chip sm" data-action="practice-one" data-id="' + esc(id) + '">题 ' + (i + 1) + ' · 开始</button>');
-    });
     arr(r.figures).forEach(function (id, i) {
       out.push('<a class="own-chip sm" href="#figures/' + esc(subject || '') + '">配图 ' + (i + 1) + ' · 去图库</a>');
     });
@@ -174,7 +171,7 @@
     arr(r.tools).forEach(function (id) {
       out.push('<button class="own-chip sm" data-action="open-tool" data-id="' + esc(id) + '">工具 · ' + esc(toolTitle(id)) + '</button>');
     });
-    return out.length ? '<div class="tp-refs">' + out.join('') + '</div>' : '<p class="footnote">暂未挂接卡、题、图或方法。</p>';
+    return out.length ? '<div class="tp-refs">' + out.join('') + '</div>' : '<p class="footnote">暂未挂接卡、图或方法。</p>';
   }
   function gapHtml(gap) {
     const items = arr(gap).map(gapText);
@@ -298,7 +295,7 @@
       gaps.map(function (g) { return '<li><span class="tp-gap-where">' + esc(g.where) + '</span><span>' + esc(g.text) + '</span></li>'; }).join('') + '</ul></details>' : '';
     return '<section class="page topic-page">' + pageHead(t, code) +
       '<div class="tp-boards">' + arr(t.boardIds).map(function (id) { return '<button class="own-chip sm" data-action="open-board" data-id="' + esc(id) + '">板块 · ' + esc(boardTitle(id)) + '</button>'; }).join('') + '</div>' +
-      '<div class="card tp-matrix-card"><div class="section-title"><h2>对象 × 维度矩阵</h2><p>点有内容的格看考法与承接卡题图；写「·」的是待补格，点开只看缺口提示，不按空格海刷。</p></div>' +
+      '<div class="card tp-matrix-card"><div class="section-title"><h2>对象 × 维度矩阵</h2><p>点有内容的格看考法与承接卡图方法；写「·」的是待补格，点开只看缺口提示，不按空格海刷。</p></div>' +
       '<div class="tp-matrix-wrap"><table class="tp-matrix"><thead><tr><th class="tp-corner">对象 \\ 维度</th>' +
       dims.map(function (d) { return '<th>' + esc(d.name) + (byAt[d.id] ? '<span class="tp-tool-dot" aria-label="有工具边">工</span>' : '') + '</th>'; }).join('') +
       '</tr></thead><tbody>' + matrixRows + '</tbody></table></div>' +
@@ -311,7 +308,7 @@
       '<div class="card tp-edges"><div class="section-title"><h2>工具承接</h2><p>知识—工具桥：工具只作看图、试算、变形、解题的承接，不改内容事实源。</p></div><div class="tp-edges-grid">' +
       (toolEdgeHtml || '<p class="footnote">暂无显式工具边。</p>') + '</div></div>' +
       gapHtml +
-      '<p class="footnote tp-source">结构、字段说明、引用与缺口来自 content/topics；卡片、题目、配图、方法正文仍归各自唯一源。共 ' + cells.length + ' 格。</p></section>';
+      '<p class="footnote tp-source">结构、字段说明、引用与缺口来自 content/topics；卡片、配图、方法正文仍归各自唯一源。共 ' + cells.length + ' 格。</p></section>';
   }
 
   function boardTitle(id) {
@@ -339,7 +336,7 @@
       return '<a class="card tp-topic-card" href="#topic/' + esc(t.id) + '"><span class="tp-item-k">' + esc(ARCH_NAME[t.archetype] || t.archetype) + ' · ' + esc(t.volume || '') + '</span><b>' + esc(t.title) + '</b><small>' + esc(short(t.summary, 80)) + '</small>' +
         '<span class="tp-card-meta">' + (c.entities || 0) + ' 对象 · ' + (c.dimensions || 0) + ' 维度 · ' + (c.cells || 0) + ' 格 · ' + (c.methods || 0) + ' 方法 · ' + (c.gaps || 0) + ' 缺口</span></a>';
     }).join('') + '</div>' : '<div class="card"><h3>' + esc(name) + '专题待建</h3><p class="footnote">本科专题源还没建立；先在内容线按模板立源，页面不造空壳专题。</p></div>';
-    return '<section class="page topic-page"><div class="page-head"><div><div class="kicker">解行相应 · ' + esc(name) + '</div><h1>' + esc(name) + ' · 专题</h1><div class="sub">先看矩阵，再按格补卡、题、图与方法；缺口只登记，不编内容。</div></div><div class="actions"><a class="btn ghost small" href="#subject/' + esc(code) + '">回' + esc(name) + '学科</a></div></div>' + body + '</section>';
+    return '<section class="page topic-page"><div class="page-head"><div><div class="kicker">解行相应 · ' + esc(name) + '</div><h1>' + esc(name) + ' · 专题</h1><div class="sub">先看矩阵，再按格补卡、图与方法；缺口只登记，不编内容。</div></div><div class="actions"><a class="btn ghost small" href="#subject/' + esc(code) + '">回' + esc(name) + '学科</a></div></div>' + body + '</section>';
   }
   function renderMissing(msg) {
     return '<section class="page topic-page"><div class="page-head"><div><div class="kicker">专题</div><h1>' + esc(msg) + '</h1><div class="sub">从解行相应的学科页进入「专题」，或回到专题总览。</div></div><div class="actions"><a class="btn ghost small" href="#topic">专题总览</a><a class="btn ghost small" href="#knowledge">← 解行相应</a></div></div></section>';

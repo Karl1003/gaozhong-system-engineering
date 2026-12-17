@@ -1,7 +1,7 @@
 {
   "schemaVersion": "content/v1",
   "kind": "content-manifest",
-  "generatedAt": "2026-12-17T11:13:20.901Z",
+  "generatedAt": "2026-12-17T12:35:45.551Z",
   "source": {
     "knowledge": "学业工作台-数据-v3.8.11.json",
     "build": "建设区/AI主题全景.html",
@@ -13,7 +13,7 @@
     "cardsInBoards": 1884,
     "unassigned": 0,
     "cardsTotal": 1884,
-    "quiz": 1123,
+    "quiz": 0,
     "terms": 656,
     "models": 88,
     "buildTables": 64,
@@ -21,6 +21,12 @@
     "quicklook": 1,
     "methods": 18,
     "tools": 17
+  },
+  "quarantine": {
+    "status": "quarantined",
+    "quizQuestions": 1123,
+    "deepenKKItems": 99,
+    "source": "content/quarantine/quiz/"
   },
   "boardHashes": {
     "HX-B01": "sha256:2c480cf083a620b88f67a47e388adb3347e4a11c9d5aaa18016fd4701f20ec49",

@@ -54,11 +54,13 @@ const shared = [
 const zones = contract.modules.filter((m) => m.kind === 'zone');
 const frame = contract.modules.filter((m) => m.kind === 'frame');
 
+const quarantine = JSON.parse(read('../content/quarantine/quiz/summary.json'));
 const content = {
   boards: DATA.boards.total,
   sections: DATA.sections.total,
   cards: DATA.cards.length,
-  quiz: DATA.quiz.count,
+  quiz: 0,
+  quizQuarantined: (quarantine.quiz && quarantine.quiz.questions) || 0,
   tables: DATA.tables.total,
   elements: (DATA.periodic.elements || []).length,
   methods: (DATA.methods.methods || []).length,
@@ -119,7 +121,8 @@ md.push(line(['资产', '数量']), line(['---', '---']));
 md.push(line(['板块', String(registry.content.boards)]));
 md.push(line(['小节', String(registry.content.sections)]));
 md.push(line(['知识卡', String(registry.content.cards)]));
-md.push(line(['题目', String(registry.content.quiz)]));
+md.push(line(['题目（活动区）', String(registry.content.quiz)]));
+md.push(line(['隔离题（只作参考）', String(registry.content.quizQuarantined)]));
 md.push(line(['表格', String(registry.content.tables)]));
 md.push(line(['元素', String(registry.content.elements)]));
 md.push(line(['方法条目', String(registry.content.methods)]));

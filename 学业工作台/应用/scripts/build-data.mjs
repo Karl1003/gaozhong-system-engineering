@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build-data.mjs — content/ → 应用/src/data、data/quiz-bank 与 data/card-content 的生成器（P1-5 骨架）
+ * build-data.mjs — content/ → 应用/src/data 与 data/card-content 的生成器（P1-5 骨架）
  *
  * 用法：
  *   node scripts/build-data.mjs                 # 生成到 <产品根>/应用
@@ -14,10 +14,11 @@
  * 退出码：0 成功；1 校验失败；2 参数/环境错误。
  *
  * 设计约束（见 OUTPUT/schema.md）：
- *   1. 只读 content/，不改 content/；生成 src/data.js、data/quiz-bank.js 与 data/card-content。
+ *   1. 只读 content/，不改 content/；生成 src/data.js 与 data/card-content。
  *   2. 幂等：同一输入重复运行，输出字节一致；未变化的文件不重写。
  *   3. 生成物只用产品根相对路径，禁止盘符与本机绝对路径。
  *   4. 对象键顺序固定：契约键在前，其余键按字典序追加。
+ *   5. 自产习题已隔离在 content/quarantine/quiz/，不再进入构建；活动题库必须为 0 题。
  */
 
 import fs from 'node:fs';
@@ -56,26 +57,11 @@ const KEY_ORDER = {
 /** cards 数组项的固定键序（与旧 DATA.cards 一致） */
 const CARD_FIELDS = ['id', 'bid', 'subject', 'board', 'title', 'tools'];
 
-/** 题库按题号前缀归属学科（与 src/modules/practice-run.js 的 quizSubject 同口径） */
-const QUIZ_SUBJECT_BY_CODE = { HX: '化学', SW: '生物', SX: '数学', WL: '物理', YW: '语文', YY: '英语' };
-function quizSubjectOf(q) {
-  if (!q) return '其他';
-  if (q.s) return q.s;
-  const parts = String(q.no || '').toUpperCase().split('-');
-  for (const p of parts.slice(0, 2)) {
-    if (QUIZ_SUBJECT_BY_CODE[p]) return QUIZ_SUBJECT_BY_CODE[p];
-  }
-  return '其他';
-}
-/* 题库按学科拆片：键是学科名，值是 data/quiz-bank/ 下的文件名；顺序固定以保证幂等 */
-const QUIZ_CHUNK_FILES = { 语文: 'yw.js', 数学: 'sx.js', 英语: 'yy.js', 物理: 'wl.js', 化学: 'hx.js', 生物: 'sw.js', 其他: 'qt.js' };
-const QUIZ_CHUNK_ORDER = ['语文', '数学', '英语', '物理', '化学', '生物', '其他'];
-
 /** 台账计数（数据契约.md），仅用于 --check 报告与 --strict-counts */
 const LEDGER = {
   boards: 43,
-  cards: 1881,
-  questions: 1123,
+  cards: 1884,
+  questions: 0,
   methods: 18,
   tools: 17
 };
@@ -196,7 +182,6 @@ class BuildError extends Error {
 
 const SCHEMA_VERSION = 'content/v1';
 const PROV_STATES = ['exact', 'fuzzy', 'partial', 'composed', 'base-only', 'src-only', 'none'];
-const QUIZ_TYPES = ['判断', '单选', '分类', '主观'];
 const METHOD_ACTIONS = ['diverge', 'structure', 'validate'];
 const CARD_LIFECYCLE = ['active', 'reference', 'archive'];
 const PUBLISH_STATES = ['verified', 'active-with-debt', 'draft'];
@@ -314,32 +299,6 @@ function validateBoardFile(file, doc, report, root, seenCardIds) {
   return { board, cards };
 }
 
-/** 校验题库文件；兼容 数组 与 { questions: [] } 两种外壳 */
-function validateQuizFile(file, doc, report, root) {
-  const where = rel(file, root);
-  const list = Array.isArray(doc) ? doc : (doc && Array.isArray(doc.questions) ? doc.questions : null);
-  if (!list) {
-    report.error(where, '$', '题库必须是数组，或含 questions 数组的对象');
-    return [];
-  }
-  const seen = new Set();
-  list.forEach((q, i) => {
-    const no = q && q.no;
-    const label = isNonEmptyString(no) ? no : `#${i}`;
-    if (!QUIZ_TYPES.includes(q && q.type)) {
-      report.error(where, `questions[${i}].type`, `${label} 题型非法：${JSON.stringify(q && q.type)}`);
-    }
-    if (!isNonEmptyString(no)) report.error(where, `questions[${i}].no`, `第 ${i + 1} 题缺少题号 no`);
-    else if (seen.has(no)) report.error(where, `questions[${i}].no`, `题号重复：${no}`);
-    else seen.add(no);
-    if (!isNonEmptyString(q && q.q)) report.error(where, `questions[${i}].q`, `${label} 缺少题干`);
-    if (!isNonEmptyString(q && q.ans)) {
-      report.warn(where, `questions[${i}].ans`, `${label} 缺少答案（旧库中 28 道主观题为 ref-derived）`);
-    }
-  });
-  return list;
-}
-
 /** 校验方法注册表；兼容 数组 / { methods: [] } / { items: [] } */
 function validateMethodsFile(file, doc, report, root) {
   const where = rel(file, root);
@@ -437,12 +396,12 @@ function stripVolatile(manifest, updatedAt) {
   return { ...manifest, updated: updatedAt, status: 'generated', products };
 }
 
-function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsDoc, quizList, boards, cards, subtablesDoc, sectionsDoc, tablesDoc, periodicDoc, logicDoc, logicMethodsDoc, debtDoc, productManifest, termsDoc, modelsDoc, linkDoc, report }) {
+function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsDoc, boards, cards, subtablesDoc, sectionsDoc, tablesDoc, periodicDoc, logicDoc, logicMethodsDoc, debtDoc, productManifest, termsDoc, modelsDoc, linkDoc, report }) {
   const updatedAt = (manifest && manifest.generatedAt) || (boardIndex && boardIndex.updated) || '';
   const counts = {
     boards: boards.length,
     cards: cards.length,
-    questions: quizList.length,
+    questions: 0,
     methods: Array.isArray(methodsDoc) ? methodsDoc.length : ((methodsDoc && methodsDoc.methods) || []).length,
     tools: (toolIndex && Array.isArray(toolIndex.tools)) ? toolIndex.tools.length : 0
   };
@@ -554,39 +513,18 @@ function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsD
 
   core.cards = cards.map((c) => pick(c, CARD_FIELDS));
 
-  /* 首屏只放计数与索引；题目正本按学科拆到 data/quiz-bank/*.js，按练习/板块/卡片/搜索按需装载 */
-  const cardBidById = new Map(cards.map((c) => [c.id, c.bid]));
-  const quizBySubject = {};
-  const quizByBoard = {};
-  const quizByType = { objective: 0, subjective: 0 };
-  const quizGroups = new Map();
-  for (const q of quizList) {
-    const s = quizSubjectOf(q);
-    quizBySubject[s] = (quizBySubject[s] || 0) + 1;
-    if (!quizGroups.has(s)) quizGroups.set(s, []);
-    quizGroups.get(s).push(q);
-    if (q.type === '主观') quizByType.subjective++; else quizByType.objective++;
-    const bid = (q && (q.bid || cardBidById.get(q.src))) || '';
-    if (bid) quizByBoard[bid] = (quizByBoard[bid] || 0) + 1;
-  }
-  const quizChunks = {};
-  for (const s of QUIZ_CHUNK_ORDER) {
-    if (!quizGroups.has(s)) continue;
-    const file = QUIZ_CHUNK_FILES[s];
-    if (!file) throw new BuildError(`题库学科 ${s} 没有分片文件名`);
-    quizChunks[s] = `data/quiz-bank/${file}`;
-  }
+  /* 自产习题已整体隔离：首屏只留空题库占位，不再分片、不再出题、不再判分 */
   core.quiz = {
     schemaVersion: 'quiz/v1',
-    kind: 'quiz-bank',
-    source: 'content/knowledge/quiz.json',
-    count: quizList.length,
-    bank: 'data/quiz-bank.js',
-    chunks: quizChunks,
-    bySubject: quizBySubject,
-    byBoard: quizByBoard,
-    byType: quizByType,
-    answerPolicy: 'ans 为旧库答案；28 道主观题为 ref-derived 参考答法，官方答案待核对（见 content/README.md）'
+    kind: 'quiz-quarantined',
+    source: 'content/quarantine/quiz/quiz.json',
+    count: 0,
+    bank: '',
+    chunks: {},
+    bySubject: {},
+    byBoard: {},
+    byType: { objective: 0, subjective: 0 },
+    answerPolicy: '自产习题与高考真题、湖北卷不适配，已于 2026-12-17 整体隔离，不再进入练习、判分、搜索与学习进度；正式练习以教材习题、学校试卷与历年真题为准。'
   };
 
   /* subtables 已并入本科视图（data/subview/）：不再把八台索引打进主数据 */
@@ -721,7 +659,7 @@ function main() {
   const mapFile = path.join(contentDir, 'knowledge', 'map.json');
   const toolIndexFile = path.join(contentDir, 'indexes', 'tool-index.json');
   const methodsFile = path.join(contentDir, 'methods', 'registry.json');
-  const quizFile = path.join(contentDir, 'knowledge', 'quiz.json');
+  const activeQuizFile = path.join(contentDir, 'knowledge', 'quiz.json');
   const termsFile = path.join(contentDir, 'knowledge', 'terms.json');
   const modelsFile = path.join(contentDir, 'knowledge', 'models.json');
   const boardsDir = path.join(contentDir, 'knowledge', 'boards');
@@ -741,7 +679,6 @@ function main() {
   const mapDoc = exists(mapFile) ? readJson(mapFile) : null;
   const toolIndex = exists(toolIndexFile) ? readJson(toolIndexFile) : null;
   const methodsDoc = exists(methodsFile) ? readJson(methodsFile) : null;
-  const quizDoc = exists(quizFile) ? readJson(quizFile) : null;
   const termsDoc = exists(termsFile) ? readJson(termsFile) : null;
   const modelsDoc = exists(modelsFile) ? readJson(modelsFile) : null;
   const subtablesDoc = exists(subtablesFile) ? readJson(subtablesFile) : null;
@@ -761,7 +698,7 @@ function main() {
 
   if (!boardIndex) report.error(rel(boardIndexFile, root), '$', '缺少板块索引，无法生成 boards');
   if (!methodsDoc) report.warn(rel(methodsFile, root), '$', '缺少 content/methods/registry.json，methods.methods 将为空');
-  if (!quizDoc) report.error(rel(quizFile, root), '$', '缺少题库文件，无法生成 quiz');
+  if (exists(activeQuizFile)) report.error(rel(activeQuizFile, root), '$', '活动题库必须为空：自产习题已隔离，不得留在 content/knowledge/quiz.json');
   for (const [label, doc, file] of [
     ['subtables', subtablesDoc, subtablesFile],
     ['sections', sectionsDoc, sectionsFile],
@@ -885,14 +822,13 @@ function main() {
   }
 
   
-  const quizList = quizDoc ? validateQuizFile(quizFile, quizDoc, report, root) : [];
   const methodsList = methodsDoc ? validateMethodsFile(methodsFile, methodsDoc, report, root) : [];
 
   /* 3. 计数报告 */
   const counts = {
     boards: boards.length,
     cards: cards.length,
-    questions: quizList.length,
+    questions: 0,
     methods: methodsList.length,
     tools: (toolIndex && Array.isArray(toolIndex.tools)) ? toolIndex.tools.length : 0
   };
@@ -916,44 +852,18 @@ function main() {
 
   /* 4. 组装 */
   const { core } = buildCore({
-    contentDir, root, manifest, boardIndex, toolIndex, methodsDoc, quizList, boards, cards,
+    contentDir, root, manifest, boardIndex, toolIndex, methodsDoc, boards, cards,
     subtablesDoc, sectionsDoc, tablesDoc, periodicDoc, logicDoc, logicMethodsDoc, debtDoc, productManifest, termsDoc, modelsDoc, linkDoc, report
   });
 
   const dataText = '/* 守中致通 · 数据核心 · 由 scripts/build-data.mjs 生成，请勿手改 */\n' +
-    `/* source=content/ boards=${counts.boards} cards=${counts.cards} quiz=${counts.questions} */\n` +
+    `/* source=content/ boards=${counts.boards} cards=${counts.cards} quiz=0（已隔离） */\n` +
     'const DATA = ' + stable(core, DATA_KEYS) + ';\n';
-  const quizBankText = '/* 守中致通 · 题库清单 · 由 scripts/build-data.mjs 生成，请勿手改 */\n' +
-    `/* source=content/knowledge/quiz.json count=${quizList.length} chunks=${Object.keys(core.quiz.chunks).length} */\n` +
-    'window.WB_QUIZ_BANK = ' + stable({
-      schemaVersion: 'quiz/v1',
-      kind: 'quiz-bank',
-      count: quizList.length,
-      chunks: core.quiz.chunks
-    }, ['schemaVersion', 'kind', 'count', 'chunks']) + ';\n';
 
   /* 5. 生成物自检：不得含盘符或本机绝对路径 */
   const generated = [
-    ['src/data.js', dataText],
-    ['data/quiz-bank.js', quizBankText]
+    ['src/data.js', dataText]
   ];
-  const quizChunkGroups = new Map();
-  for (const q of quizList) {
-    const s = quizSubjectOf(q);
-    if (!quizChunkGroups.has(s)) quizChunkGroups.set(s, []);
-    quizChunkGroups.get(s).push(q);
-  }
-  for (const s of QUIZ_CHUNK_ORDER) {
-    const list = quizChunkGroups.get(s);
-    if (!list || !list.length) continue;
-    const relChunk = core.quiz.chunks[s];
-    if (!relChunk) { console.error(`题库分片清单缺少：${s}`); return 1; }
-    const chunkText = '/* 守中致通 · 题库分片 · 由 scripts/build-data.mjs 生成，请勿手改 */\n' +
-      `/* subject=${s} count=${list.length} */\n` +
-      'window.WB_QUIZ_CHUNKS = window.WB_QUIZ_CHUNKS || {};\n' +
-      'window.WB_QUIZ_CHUNKS[' + JSON.stringify(s) + '] = ' + stable(list) + ';\n';
-    generated.push([relChunk, chunkText]);
-  }
   const byBoard = new Map();
   for (const b of boards) byBoard.set(b.id, (fullByBoard.get(b.id) || []).map((c) => toCardContent(c, b)));
   for (const [bid, list] of byBoard) {
@@ -980,20 +890,15 @@ function main() {
   if (opts.check) {
     console.log('检查通过（--check，未写入文件）');
     console.log(countLines.join('\n'));
-    console.log(`  生成物预估：data.js ${dataText.length} B，quiz-bank.js ${quizBankText.length} B（+${Object.keys(core.quiz.chunks).length} 个分片），card-content ${byBoard.size + (unassignedDoc && Array.isArray(unassignedDoc.cards) ? 1 : 0)} 个文件`);
+    console.log(`  生成物预估：data.js ${dataText.length} B（quiz=0 已隔离），card-content ${byBoard.size + (unassignedDoc && Array.isArray(unassignedDoc.cards) ? 1 : 0)} 个文件`);
     return 0;
   }
 
   const written = [];
-  const chunkDir = path.join(outDir, 'data', 'quiz-bank');
-  const expectedChunks = new Set(Object.values(core.quiz.chunks || {}).map((p) => path.resolve(outDir, p)));
-  if (fs.existsSync(chunkDir)) {
-    for (const name of fs.readdirSync(chunkDir)) {
-      if (!name.endsWith('.js')) continue;
-      const full = path.join(chunkDir, name);
-      if (!expectedChunks.has(path.resolve(full))) fs.rmSync(full, { force: true });
-    }
-  }
+  const staleBank = path.join(outDir, 'data', 'quiz-bank.js');
+  if (fs.existsSync(staleBank)) fs.rmSync(staleBank, { force: true });
+  const staleChunkDir = path.join(outDir, 'data', 'quiz-bank');
+  if (fs.existsSync(staleChunkDir)) fs.rmSync(staleChunkDir, { recursive: true, force: true });
   for (const [name, text] of generated) {
     writeFileIfChanged(path.join(outDir, name), text, written);
   }

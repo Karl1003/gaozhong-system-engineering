@@ -75,12 +75,6 @@ function handleAction(el){
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
-  if (action === 'kn-practice-board') {
-    const boardId = el.dataset.id || '';
-    if (!boardId) return;
-    if (typeof startPractice === 'function') startPractice({ boardId, limit: 10 });
-    return;
-  }
   if (action === 'toggle-kn-browse') {
     const tri = el.closest('.kn-tri');
     const browse = tri && tri.querySelector('.kn-browse');
@@ -108,83 +102,6 @@ function handleAction(el){
   if (action === 'periodic-focus') {
     state.periodic.focus = !state.periodic.focus;
     render(); return;
-  }
-  if (action === 'practice-tab') {
-    state.quiz.tab = ['do','wrong','progress'].includes(el.dataset.tab) ? el.dataset.tab : 'do';
-    saveQuiz();
-    const needAll = state.quiz.tab === 'wrong' || state.quiz.tab === 'progress';
-    if (needAll) ensureQuizBank({ all: true }).then(() => { if (state.view !== 'practice') navigate('practice'); else render(); });
-    else if (state.view !== 'practice') navigate('practice'); else render();
-    return;
-  }
-  if (action === 'practice-start') {
-    startPractice({
-      subject: el.dataset.subject || '全部',
-      limit: Number(el.dataset.limit) || 10,
-      wrongOnly: el.dataset.wrong === '1',
-      subjective: el.dataset.subjective === '1'
-    });
-    return;
-  }
-  if (action === 'progress-practice') {
-    const code = el.dataset.subject || '';
-    const subject = SUBJECT_CODE[code] || code || '全部';
-    startPractice({subject, limit: 5});
-    return;
-  }
-  if (action === 'progress-wrong') {
-    const code = el.dataset.subject || '';
-    const subject = SUBJECT_CODE[code] || code || '全部';
-    startPractice({subject, limit: 5, wrongOnly: true});
-    return;
-  }
-  if (action === 'practice-start-board') {
-    const boardId = document.getElementById('practiceBoard')?.value || '';
-    startPractice({boardId, limit: 10});
-    return;
-  }
-  if (action === 'practice-resume') { state.quiz.tab = 'do'; navigate('practice'); return; }
-  if (action === 'practice-drop') {
-    if (state.quiz.session && !state.quiz.session.finished && !confirm('结束本组？已作答的记录会保留，未作答的题目不会计入。')) return;
-    state.quiz.session = null;
-    saveQuiz(); render(); return;
-  }
-  if (action === 'practice-answer') { answerQuiz(el.dataset.choice); return; }
-  if (action === 'practice-show-answer') { showSubjectiveAnswer(); return; }
-  if (action === 'practice-self') { selfScoreQuiz(el.dataset.correct === '1'); return; }
-  if (action === 'practice-next') { nextQuiz(); return; }
-  if (action === 'practice-retry') {
-    const s = state.quiz.session;
-    if (s) startPractice({ids: s.ids, taskId: s.taskId});
-    return;
-  }
-  if (action === 'practice-wrong-retry') {
-    startPractice({ids: [el.dataset.id]});
-    return;
-  }
-  if (action === 'practice-wrong-remove') {
-    delete state.quiz.wrong[el.dataset.id];
-    saveQuiz(); render(); toast('已移出错题本'); return;
-  }
-  if (action === 'practice-cause') {
-    const w = state.quiz.wrong[el.dataset.id];
-    if (w) {
-      const next = w.cause === el.dataset.cause ? '' : el.dataset.cause;
-      w.cause = next;
-      w.trigger = next ? ((window.WRONG_CAUSE_HINT || {})[next] || '') : '';
-      saveQuiz(); render();
-    }
-    return;
-  }
-  if (action === 'practice-export') {
-    const payload = {schema:'workbench-practice/v1', exportedAt:new Date().toISOString(), stats:state.quiz.stats, wrong:state.quiz.wrong, history:state.quiz.history};
-    const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = '守中致通-练习记录-' + new Date().toISOString().slice(0,10) + '.json';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    toast('练习记录已导出'); return;
   }
   if (action === 'toggle-task') {
     const t = state.tasks.find(x => x.id === el.dataset.id);
@@ -394,7 +311,8 @@ function handleAction(el){
     const t = state.tasks.find(x => !x.done);
     if (!t) return toast(state.tasks.length ? '今日已收口' : '先加一项任务');
     if (t.method) { openMethod(t.method, t.id); return; }
-    if (t.boardId) { startPractice({boardId:t.boardId, cardId:t.cardId || '', taskId:t.id, limit:t.cardId ? 1 : 5}); return; }
+    if (t.cardId) { closeDrawer(); openCardPage(t.cardId); return; }
+    if (t.boardId) { closeDrawer(); openBoardPage(t.boardId); return; }
     if (t.subject && t.subject !== 'ALL') { openSubject(t.subject); return; }
     toast('这项任务未关联板块、方法或学科；先编辑关联');
     return;
@@ -403,19 +321,13 @@ function handleAction(el){
     const t = state.tasks.find(x => x.id === el.dataset.id);
     if (!t) return;
     if (t.method) openMethod(t.method, t.id);
-    else if (t.boardId) startPractice({boardId:t.boardId, cardId:t.cardId || '', taskId:t.id, limit:t.cardId ? 1 : 5});
+    else if (t.cardId) { closeDrawer(); openCardPage(t.cardId); }
+    else if (t.boardId) { closeDrawer(); openBoardPage(t.boardId); }
     else if (t.subject && t.subject !== 'ALL') { closeDrawer(); openSubject(t.subject); }
     else toast('这项任务未关联板块、方法或学科；先编辑关联');
     return;
   }
   if (action === 'open-card') { openBoard(el.dataset.board, el.dataset.card, el.dataset.task || ''); return; }
-  if (action === 'practice-board' || action === 'practice-card') {
-    const boardId = el.dataset.board || '';
-    const cardId = el.dataset.card || '';
-    const taskId = el.dataset.task || '';
-    startPractice({boardId, cardId, taskId, limit: cardId ? 1 : 5});
-    return;
-  }
   if (action === 'task-done') {
     const t = state.tasks.find(x => x.id === el.dataset.task);
     if (!t) return;
@@ -464,7 +376,7 @@ function handleAction(el){
   if (action === 'open-board-page') { openBoardPage(el.dataset.id); return; }
   if (action === 'start-review') {
     const due = reviewDue();
-    if (!due.length) { toast('今天没有到期卡，去练习里抽一组'); return; }
+    if (!due.length) { toast('今天没有到期卡，去解行相应挑一张卡回看'); return; }
     openCardPage(due[0].card.id);
     return;
   }
@@ -502,13 +414,12 @@ function handleAction(el){
       : { scope: 'card', card: el.dataset.id || '' };
     toast('正在打包，稍等…');
     box.buildModel(opt).then(function (model) {
-      if (!model.cards.length && !model.labs.length && !model.quiz.length) { toast('这一块没有可导的内容'); return; }
+      if (!model.cards.length && !model.labs.length) { toast('这一块没有可导的内容'); return; }
       box.save(model);
       toast('已导出：' + model.title + '（' + model.cards.length + ' 卡）');
     }).catch(function (err) { toast('打包失败：' + (err && err.message ? err.message : '未知')); });
     return;
   }
-  if (action === 'practice-one') { startPractice({ids:[el.dataset.id]}); return; }
   if (action === 'filter-tool') { state.toolGroup = el.dataset.group; render(); return; }
   if (action === 'open-method') return openMethod(el.dataset.id);
   if (action === 'open-board') return openBoard(el.dataset.id);
@@ -549,7 +460,7 @@ function handleAction(el){
   }
   if (action === 'method-to-task') {
     const m = methodById(el.dataset.id); if (!m) return;
-    state.tasks.push({id:'m-'+Date.now(), title:'用「'+m.title+'」做一次小练习', boardId:'', method:m.id, minutes:(window.WBSettings&&WBSettings.get().taskMinutes)||15, note:'方法落地：先写输入，再写反例', done:false});
+    state.tasks.push({id:'m-'+Date.now(), title:'用「'+m.title+'」拆一件真事', boardId:'', method:m.id, minutes:(window.WBSettings&&WBSettings.get().taskMinutes)||15, note:'方法落地：先写输入，再写反例', done:false});
     saveTasks(); closeDrawer(); navigate('today'); toast('已接到今日任务');
     return;
   }
@@ -587,7 +498,7 @@ function handleAction(el){
   if (action === 'taxon-card') { closeDrawer(); openCardPage(el.dataset.id); return; }
   if (action === 'float-tool') return openFloatTool(el.dataset.id);
   if (action === 'close-float') return closeFloatTool();
-  if (action === 'open-url') return external(el.dataset.url, '练习入口');
+  if (action === 'open-url') return external(el.dataset.url, '外部资源');
   if (action === 'open-table') return openBuildTable(el.dataset.dom);
   const dead = el.dataset.action || '';
   (window.__deadActions = window.__deadActions || []).push(dead);

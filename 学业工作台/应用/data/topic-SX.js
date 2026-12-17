@@ -85,10 +85,6 @@ window.WB_TOPICS["SX"] = {
               "SX-GN-015",
               "SX-C-1212"
             ],
-            "quiz": [
-              "QJ-SX-FX-031-37",
-              "QJ-SX-FX-015-398"
-            ],
             "methods": []
           },
           "gap": []
@@ -105,12 +101,9 @@ window.WB_TOPICS["SX"] = {
               "SX-GN-003",
               "SX-C-1213"
             ],
-            "quiz": [],
             "methods": []
           },
-          "gap": [
-            "quiz"
-          ]
+          "gap": []
         },
         {
           "id": "SX-T-FX-D03",
@@ -126,9 +119,6 @@ window.WB_TOPICS["SX"] = {
               "SX-GN-005",
               "SX-GN-009",
               "SX-GN-048"
-            ],
-            "quiz": [
-              "QJ-SX-FX-009-380"
             ],
             "methods": []
           },
@@ -149,9 +139,6 @@ window.WB_TOPICS["SX"] = {
               "SX-GN-014",
               "SX-GN-004"
             ],
-            "quiz": [
-              "QJ-SX-FX-004-255"
-            ],
             "methods": []
           },
           "gap": []
@@ -165,12 +152,10 @@ window.WB_TOPICS["SX"] = {
           "pitfall": "把「对称轴 x=a」误写成 f(x)=f(a−x)（漏了 x=a±t 的形式）；对称与周期混用。",
           "refs": {
             "cards": [],
-            "quiz": [],
             "methods": []
           },
           "gap": [
             "card",
-            "quiz",
             "figure"
           ]
         },
@@ -186,13 +171,11 @@ window.WB_TOPICS["SX"] = {
               "SX-C-1259",
               "SX-GN-075"
             ],
-            "quiz": [],
             "methods": []
           },
           "gap": [
             "card:一般函数周期性",
             "card:对称与周期互推",
-            "quiz",
             "figure"
           ]
         },
@@ -210,12 +193,9 @@ window.WB_TOPICS["SX"] = {
               "SX-GN-023",
               "SX-GN-021"
             ],
-            "quiz": [],
             "methods": []
           },
-          "gap": [
-            "quiz"
-          ]
+          "gap": []
         },
         {
           "id": "SX-T-FX-D08",
@@ -229,11 +209,9 @@ window.WB_TOPICS["SX"] = {
               "SX-GN-028",
               "SX-GN-007"
             ],
-            "quiz": [],
             "methods": []
           },
           "gap": [
-            "quiz",
             "figure"
           ]
         },
@@ -248,13 +226,11 @@ window.WB_TOPICS["SX"] = {
             "cards": [
               "SX-C-1228"
             ],
-            "quiz": [],
             "methods": []
           },
           "gap": [
             "card:图象变换",
             "card:函数图象作法",
-            "quiz",
             "figure"
           ]
         }
@@ -272,7 +248,6 @@ window.WB_TOPICS["SX"] = {
           "cells": [],
           "gap": [
             "card",
-            "quiz",
             "figure"
           ]
         },
@@ -293,8 +268,7 @@ window.WB_TOPICS["SX"] = {
               "dim": "SX-T-FX-D01",
               "note": "未加限制时定义域为 R；实际题常给区间。",
               "refs": {
-                "cards": [],
-                "quiz": []
+                "cards": []
               },
               "gap": []
             },
@@ -304,12 +278,9 @@ window.WB_TOPICS["SX"] = {
               "refs": {
                 "cards": [
                   "SX-C-1219"
-                ],
-                "quiz": []
+                ]
               },
-              "gap": [
-                "quiz"
-              ]
+              "gap": []
             }
           ],
           "gap": [
@@ -329,7 +300,6 @@ window.WB_TOPICS["SX"] = {
           "cells": [],
           "gap": [
             "card",
-            "quiz",
             "figure"
           ]
         },
@@ -352,8 +322,7 @@ window.WB_TOPICS["SX"] = {
               "refs": {
                 "cards": [
                   "SX-GN-116"
-                ],
-                "quiz": []
+                ]
               },
               "gap": []
             },
@@ -363,15 +332,12 @@ window.WB_TOPICS["SX"] = {
               "refs": {
                 "cards": [
                   "SX-C-1228"
-                ],
-                "quiz": []
+                ]
               },
               "gap": []
             }
           ],
-          "gap": [
-            "quiz"
-          ]
+          "gap": []
         },
         {
           "id": "SX-T-FX-E05",
@@ -392,8 +358,7 @@ window.WB_TOPICS["SX"] = {
               "refs": {
                 "cards": [
                   "SX-GN-118"
-                ],
-                "quiz": []
+                ]
               },
               "gap": []
             },
@@ -403,8 +368,7 @@ window.WB_TOPICS["SX"] = {
               "refs": {
                 "cards": [
                   "SX-C-1223"
-                ],
-                "quiz": []
+                ]
               },
               "gap": []
             },
@@ -414,14 +378,12 @@ window.WB_TOPICS["SX"] = {
               "refs": {
                 "cards": [
                   "SX-C-1223"
-                ],
-                "quiz": []
+                ]
               },
               "gap": []
             }
           ],
           "gap": [
-            "quiz",
             "figure"
           ]
         },
@@ -444,8 +406,7 @@ window.WB_TOPICS["SX"] = {
               "refs": {
                 "cards": [
                   "SX-C-1225"
-                ],
-                "quiz": []
+                ]
               },
               "gap": []
             },
@@ -456,8 +417,7 @@ window.WB_TOPICS["SX"] = {
                 "cards": [
                   "SX-C-1225",
                   "SX-C-1227"
-                ],
-                "quiz": []
+                ]
               },
               "gap": []
             },
@@ -467,14 +427,12 @@ window.WB_TOPICS["SX"] = {
               "refs": {
                 "cards": [
                   "SX-C-1225"
-                ],
-                "quiz": []
+                ]
               },
               "gap": []
             }
           ],
           "gap": [
-            "quiz",
             "figure"
           ]
         },
@@ -496,9 +454,6 @@ window.WB_TOPICS["SX"] = {
               "refs": {
                 "cards": [
                   "SX-GN-029"
-                ],
-                "quiz": [
-                  "QJ-SX-FX-029-102"
                 ]
               },
               "gap": []
@@ -507,7 +462,6 @@ window.WB_TOPICS["SX"] = {
           "gap": [
             "card:分段函数",
             "card:绝对值函数",
-            "quiz",
             "figure"
           ]
         },
@@ -523,7 +477,6 @@ window.WB_TOPICS["SX"] = {
           "cells": [],
           "gap": [
             "card",
-            "quiz",
             "figure"
           ]
         }
@@ -538,12 +491,10 @@ window.WB_TOPICS["SX"] = {
           "graph": "先画基本函数图象，再按变换顺序一步步移。",
           "refs": {
             "cards": [],
-            "quiz": [],
             "figures": []
           },
           "gap": [
             "card",
-            "quiz",
             "figure"
           ]
         },
@@ -558,15 +509,11 @@ window.WB_TOPICS["SX"] = {
             "cards": [
               "SX-C-1214"
             ],
-            "quiz": [
-              "QJ-SX-FX-031-37"
-            ],
             "figures": []
           },
           "gap": [
             "card:复合函数",
             "card:复合函数单调性",
-            "quiz",
             "figure"
           ]
         },
@@ -583,11 +530,9 @@ window.WB_TOPICS["SX"] = {
               "SX-C-1345",
               "SX-C-1344"
             ],
-            "quiz": [],
             "figures": []
           },
           "gap": [
-            "quiz",
             "figure"
           ]
         },
@@ -600,12 +545,10 @@ window.WB_TOPICS["SX"] = {
           "graph": "用满足条件的一个具体函数图象辅助猜结论（仅选择填空）。",
           "refs": {
             "cards": [],
-            "quiz": [],
             "figures": []
           },
           "gap": [
-            "card",
-            "quiz"
+            "card"
           ]
         }
       ],
@@ -628,11 +571,6 @@ window.WB_TOPICS["SX"] = {
               "SX-GN-003",
               "SX-C-1215",
               "SX-C-1216"
-            ],
-            "quiz": [
-              "QJ-SX-FX-015-398",
-              "QJ-SX-FX-009-380",
-              "QJ-SX-FX-004-255"
             ]
           },
           "gap": []
@@ -653,9 +591,6 @@ window.WB_TOPICS["SX"] = {
           "refs": {
             "cards": [
               "SX-C-1214"
-            ],
-            "quiz": [
-              "QJ-SX-FX-031-37"
             ]
           },
           "gap": [
@@ -680,11 +615,9 @@ window.WB_TOPICS["SX"] = {
               "SX-C-1339",
               "SX-C-1345",
               "SX-C-1344"
-            ],
-            "quiz": []
+            ]
           },
           "gap": [
-            "quiz",
             "figure"
           ]
         },
@@ -704,10 +637,6 @@ window.WB_TOPICS["SX"] = {
           "refs": {
             "cards": [
               "SX-C-1221"
-            ],
-            "quiz": [
-              "QJ-SX-FX-017-377",
-              "QJ-SX-FX-019-388"
             ]
           },
           "gap": [
@@ -728,12 +657,10 @@ window.WB_TOPICS["SX"] = {
           "algebra": "赋值迭代、构造具体函数辅助验证。",
           "graph": "用具体替代函数草图猜结论，再代数证明。",
           "refs": {
-            "cards": [],
-            "quiz": []
+            "cards": []
           },
           "gap": [
-            "card",
-            "quiz"
+            "card"
           ]
         }
       ],
@@ -750,13 +677,11 @@ window.WB_TOPICS["SX"] = {
           ],
           "refs": {
             "cards": [],
-            "quiz": [],
             "method": null
           },
           "gap": [
             "card",
-            "methodRef",
-            "quiz"
+            "methodRef"
           ]
         },
         {
@@ -773,13 +698,11 @@ window.WB_TOPICS["SX"] = {
             "cards": [
               "SX-C-1214"
             ],
-            "quiz": [],
             "method": null
           },
           "gap": [
             "card:换元法",
-            "methodRef",
-            "quiz"
+            "methodRef"
           ]
         },
         {
@@ -795,7 +718,6 @@ window.WB_TOPICS["SX"] = {
             "cards": [
               "SX-C-1219"
             ],
-            "quiz": [],
             "method": null
           },
           "gap": [
@@ -815,13 +737,11 @@ window.WB_TOPICS["SX"] = {
             "cards": [
               "SX-C-1345"
             ],
-            "quiz": [],
             "method": null
           },
           "gap": [
             "card:分离参数",
-            "methodRef",
-            "quiz"
+            "methodRef"
           ]
         },
         {
@@ -837,12 +757,10 @@ window.WB_TOPICS["SX"] = {
             "cards": [
               "SX-C-1344"
             ],
-            "quiz": [],
             "method": null
           },
           "gap": [
-            "methodRef",
-            "quiz"
+            "methodRef"
           ]
         },
         {
@@ -857,7 +775,6 @@ window.WB_TOPICS["SX"] = {
           ],
           "refs": {
             "cards": [],
-            "quiz": [],
             "method": null
           },
           "gap": [
@@ -877,13 +794,11 @@ window.WB_TOPICS["SX"] = {
           ],
           "refs": {
             "cards": [],
-            "quiz": [],
             "method": null
           },
           "gap": [
             "card",
-            "methodRef",
-            "quiz"
+            "methodRef"
           ]
         },
         {
@@ -897,13 +812,11 @@ window.WB_TOPICS["SX"] = {
           ],
           "refs": {
             "cards": [],
-            "quiz": [],
             "method": null
           },
           "gap": [
             "card",
-            "methodRef",
-            "quiz"
+            "methodRef"
           ]
         },
         {
@@ -919,13 +832,11 @@ window.WB_TOPICS["SX"] = {
             "cards": [
               "SX-C-1259"
             ],
-            "quiz": [],
             "method": null
           },
           "gap": [
             "card:迭代",
-            "methodRef",
-            "quiz"
+            "methodRef"
           ]
         }
       ]

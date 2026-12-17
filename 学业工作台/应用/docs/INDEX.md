@@ -41,6 +41,6 @@
 | 文件 | 读法 |
 |---|---|
 | `应用/src/data.js`（约 611 KB 单行） | 用 `node scripts/check-numbers.mjs` 或读 `status.json`，不整读 |
-| `应用/data/card-content/`、`data/subview/`、`data/quiz-bank/` | 生成物大数组，按需按路径读或跑检查 |
+| `应用/data/card-content/`、`data/subview/` | 生成物大数组，按需按路径读或跑检查；`data/quiz-bank*` 已随题库隔离删除 |
 | 根 `本地AGENTS/决策台账.md`、`学业工作台/更新日志.md` | 只读最新条目或 `Grep` 关键词 |
 | `料/` 原始大卷与教材 | 按索引定位单件 |

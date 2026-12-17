@@ -268,7 +268,6 @@ function viewSubject(){
   const name = SUBJECT_CODE[code] || '数学';
   const boards = subjectBoards(code).sort((a,b) => String(a.id).localeCompare(String(b.id)));
   const cards = boards.reduce((n, b) => n + (b.count || 0), 0);
-  const questions = subjectQuestionCount(name);
   if (!TAXONOMY[code]) loadTaxonomy(code);
   if (!window.__SUBJECT_SUBTABLE_INDEX__) loadSubjectSubtablesIndex();
   const mode = state.subjectMode === 'textbook' ? 'textbook' : 'knowledge';
@@ -302,7 +301,7 @@ function viewSubject(){
     if (ansN && only('answer')) secs.push(secBlock(code, 'answer', '答题模板', ansN + ' 个题型 · 三步、模板句、例题、要点', () => answerBankHtml(code), ''));
   }
   if (only('tax')) secs.push(secBlock(code, 'tax', mode === 'textbook' ? (code === 'YY' ? '按文章类型' : '按课本目录') : '知识板块', mode === 'textbook' ? '按册、章、节定位；点节看卡片或篇目' : boards.length + ' 个板块 · 点板块看卡片；右上角 ☆ 固定到总览',
-    () => `${mode === 'textbook' ? textbookTreeHtml(code) : `<div class="grid g4">${boards.length ? boards.map(boardPageCard).join('') : `<div class="card"><h3>本科目板块待建</h3><p class="footnote">卡片与题目尚未归入板块，先在解行相应看总台。</p></div>`}</div>`}
+    () => `${mode === 'textbook' ? textbookTreeHtml(code) : `<div class="grid g4">${boards.length ? boards.map(boardPageCard).join('') : `<div class="card"><h3>本科目板块待建</h3><p class="footnote">卡片尚未归入板块，先在解行相应看总台。</p></div>`}</div>`}
       <div class="taxonomy-switch">
         <button class="btn small ${mode==='knowledge'?'on':'ghost'}" data-action="taxonomy-mode" data-mode="knowledge">按知识板块</button>
         <button class="btn small ${mode==='textbook'?'on':'ghost'}" data-action="taxonomy-mode" data-mode="textbook">${code==='YY'?'按文章类型':'按课本目录'}</button>
@@ -311,8 +310,8 @@ function viewSubject(){
   return `
   <section class="page">
     <div class="page-head">
-      <div><div class="kicker">知识库 · 学科</div><h1>${esc(name)}</h1><div class="sub">${boards.length} 个知识板块 · ${cards} 张卡 · ${questions} 道题；本科固定两套分类：${code==='YY'?'文章类型':'课本目录'}与知识板块。</div></div>
-      <div class="actions">${reciteN ? `<button class="btn small" data-action="subject-focus" data-sec="recite">必背 ${reciteN}</button>` : ''}<span class="pill teal">${boards.length} 板块</span><span class="pill amber">${questions} 题</span><a class="btn ghost small" href="#subject/${esc(code)}/topic">专题 →</a><a class="btn ghost small" href="#subject/${esc(code)}/exam">考试资料 →</a><a class="btn ghost small" href="#figures/${esc(code)}">本科配图 →</a><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
+      <div><div class="kicker">知识库 · 学科</div><h1>${esc(name)}</h1><div class="sub">${boards.length} 个知识板块 · ${cards} 张卡；本科固定两套分类：${code==='YY'?'文章类型':'课本目录'}与知识板块；考法与答题格式在考试资料栏。</div></div>
+      <div class="actions">${reciteN ? `<button class="btn small" data-action="subject-focus" data-sec="recite">必背 ${reciteN}</button>` : ''}<span class="pill teal">${boards.length} 板块</span><span class="pill violet">考试栏可查</span><a class="btn ghost small" href="#subject/${esc(code)}/topic">专题 →</a><a class="btn ghost small" href="#subject/${esc(code)}/exam">考试资料 →</a><a class="btn ghost small" href="#figures/${esc(code)}">本科配图 →</a><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
     </div>
     <div class="subject-tabs">${Object.entries(SUBJECT_CODE).map(([c,n]) => `<button class="${c===code?'on':''}" data-action="open-subject" data-subject="${c}">${n}</button>`).join('')}</div>
     <div class="secbar">

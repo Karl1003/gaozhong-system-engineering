@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://local/gaokao-system/topic.schema.json",
   "title": "学业工作台专题契约 v1",
-  "description": "专题层只存结构、字段说明、引用 id 与缺口；不抄卡片正文、不建第二套题库。专题归解行相应；toolEdges 是到巧传成范现有工具的显式边。追溯：收件箱/20261217-专题化内容架构/说明.md §三。",
+  "description": "专题层只存结构、字段说明、引用 id 与缺口；不抄卡片正文；自产习题已隔离，不在专题内引用。专题归解行相应；toolEdges 是到巧传成范现有工具的显式边。追溯：收件箱/20261217-专题化内容架构/说明.md §三。",
   "$ref": "#/$defs/topic",
   "$defs": {
     "id": {
@@ -15,7 +15,6 @@
       "type": "object",
       "properties": {
         "cards": { "type": "array", "items": { "type": "string" } },
-        "quiz": { "type": "array", "items": { "type": "string" } },
         "figures": { "type": "array", "items": { "type": "string" } },
         "methods": { "type": "array", "items": { "type": "string" } },
         "tools": { "type": "array", "items": { "type": "string" } },
@@ -26,7 +25,7 @@
     "gap": {
       "type": "array",
       "items": { "type": "string" },
-      "description": "想给但还没有的：card / quiz / figure / methodRef / card:<名称> 等，如实登记不编内容。"
+      "description": "想给但还没有的：card / figure / methodRef / card:<名称> 等，如实登记不编内容；自产题已隔离，不再登记 quiz 缺口。"
     },
     "dimension": {
       "type": "object",

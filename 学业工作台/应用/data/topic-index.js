@@ -36,7 +36,7 @@ window.WB_TOPIC_INDEX = {
             "toolEdges": 4,
             "cells": 11,
             "filledCells": 10,
-            "gaps": 78
+            "gaps": 51
           }
         }
       ]
@@ -48,7 +48,7 @@ window.WB_TOPIC_INDEX = {
     "drafts": 0,
     "cells": 11,
     "filledCells": 10,
-    "gaps": 78,
+    "gaps": 51,
     "toolsWithEdges": 4,
     "toolEdges": 4,
     "toolNeeds": 3

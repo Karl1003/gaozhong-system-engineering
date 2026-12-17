@@ -134,7 +134,7 @@ config/workbench.json ─ check.ps1 ─► runtime/health.json        │
       "zone": "knowledge",
       "view": "cards",
       "title": "复习一张卡",
-      "desc": "从错题或待复习里挑一张，读完做一道题。",
+      "desc": "从待复习里挑一张，读完对照考试栏。",
       "minutes": 12,
       "action": "去解行相应"
     },
@@ -155,7 +155,7 @@ config/workbench.json ─ check.ps1 ─► runtime/health.json        │
 - 自定义结果写入浏览器 `localStorage` 的 `xy-today-tasks-v1`，不修改 `workbench.json`；换浏览器或清缓存后回到默认 4 条。
 - `id` 必填且唯一；布局、拖动、存储都用它。新增任务自动生成 `task-...` id。
 - `zone` 必须是 `zones[].id`；找不到时按钮仍会显示，但区名回退为 id。
-- `view` 可选：只允许 `knowledge` 区的 16 个视图（`home/cards/methods/vis/map/tables/terms/textbook/quiz/verify/progress/wrong/fav/comp/exam/format`）。有 `view` 时按钮直达该视图；没有则回退区入口。
+- `view` 可选：只允许 `knowledge` 区的现行视图（`home/cards/methods/vis/map/tables/terms/textbook/verify/progress/fav/comp/exam/format`）；`quiz`、`wrong` 已随自产题库隔离移除；有 `view` 时按钮直达该视图，没有则回退区入口。
 - 工具箱、建设区目前没有稳定 hash 路由，不要填 `view`，也不要伪造 `#calc`。
 - 当前默认值是**静态配置**，没有接产品实时数据；自定义任务也只是本机计划，不要描述成“今日智能推荐”。
 
@@ -167,7 +167,7 @@ config/workbench.json ─ check.ps1 ─► runtime/health.json        │
 {
   "schema": "workbench/layout-v1",
   "slots": [
-    { "id": "today.tasks", "type": "task", "movable": true, "order": ["review", "quiz", "calc", "gap"] },
+    { "id": "today.tasks", "type": "task", "movable": true, "order": ["review", "recite", "calc", "gap"] },
     { "id": "today.zones", "type": "zone", "movable": true, "order": ["knowledge", "toolbox", "build"] }
   ]
 }
@@ -271,7 +271,7 @@ v1.1.0 起移除 `xy-mode`。旧值即使留在浏览器里也不会被读取，
 - 本地体检结果与日志；
 - `mode` 字段：双模式已在 v1.1.0 移除，网页配置不再写入该字段。
 
-网页版的三位 `entry` 固定为 `zones/knowledge/index.html`、`zones/toolbox/index.html`、`zones/build/index.html`；三位是副本，建设区仅新增扩展页入口，原有正文未改。网页版 `runtime/health.js` 只记录打包时校验，不代表运行时探测。`config/layout.js` 原样复制进网页版；任务深链会自动拼到网页版区入口后面（如 `zones/knowledge/index.html#quiz`），不需要在配置里写死环境路径。
+网页版的三位 `entry` 固定为 `zones/knowledge/index.html`、`zones/toolbox/index.html`、`zones/build/index.html`；三位是副本，建设区仅新增扩展页入口，原有正文未改。网页版 `runtime/health.js` 只记录打包时校验，不代表运行时探测。`config/layout.js` 原样复制进网页版；任务深链会自动拼到网页版区入口后面（如 `zones/knowledge/index.html#cards`），不需要在配置里写死环境路径。
 
 ### 9.1 网页版 schema 为什么是 v1
 

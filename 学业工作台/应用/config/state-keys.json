@@ -2,12 +2,12 @@
   "schema": "state-keys/v1",
   "schemaVersion": 1,
   "product": "守中致通",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "rule": "新增记忆键先登记本文件；新键名用 sz-<层>-<名称>-v<主版本>；旧 xy-* 作为兼容别名保留，读取时先新后旧。",
   "layers": {
     "session": "现场：上次所在页面、筛选、展开状态",
     "prefs": "偏好：主题、字号、动效、默认视图",
-    "assets": "资产：任务、收藏、练习进度、错题、方法使用记录"
+    "assets": "资产：任务、收藏、必背记录、复习进度、方法使用记录"
   },
   "keys": [
     {
@@ -18,15 +18,6 @@
       "content": "今日任务、排序、绑定板块与知识卡、完成状态",
       "clearable": true,
       "note": "清空后今日回到空态"
-    },
-    {
-      "key": "xy-v2-quiz-v1",
-      "layer": "assets",
-      "owner": "X-PRACTICE",
-      "format": "json",
-      "content": "作答记录、正确率、错题本、最近作答、进度",
-      "clearable": true,
-      "note": "唯一不可再生的学习资产，清空前应导出"
     },
     {
       "key": "xy-v2-overview-pins-v1",

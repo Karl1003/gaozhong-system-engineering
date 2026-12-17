@@ -10,7 +10,6 @@ const URLS = {
 const TASK_KEY = 'xy-v2-tasks-v1';
 const METHOD_KEY = 'xy-method-usage-v1';
 const PIN_KEY = 'xy-v2-overview-pins-v1';
-const QUIZ_KEY = 'xy-v2-quiz-v1';
 const REVIEW_KEY = 'xy-v2-card-review-v1';
 const REVIEW_INTERVALS = [1, 1, 3, 7, 21, 60];
 

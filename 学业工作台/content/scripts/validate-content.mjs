@@ -70,8 +70,24 @@ for (const x of indexExpected) {
 }
 if (indexGot.size) errors.push(`card-index 多出 ${indexGot.size} 张卡: ${[...indexGot.keys()].slice(0, 3).join(',')}`);
 
-const quiz = read('knowledge/quiz.json');
-counts.quiz = quiz.questions?.length || 0;
+const activeQuizFile = path.join(content, 'knowledge/quiz.json');
+if (fs.existsSync(activeQuizFile)) {
+  const activeQuiz = JSON.parse(fs.readFileSync(activeQuizFile, 'utf8'));
+  if ((activeQuiz.questions || []).length) errors.push(`活动题库仍有 ${activeQuiz.questions.length} 题：自产习题已隔离，不得留在 content/knowledge/quiz.json`);
+}
+counts.quiz = 0;
+const quarantineDir = path.join(content, 'quarantine/quiz');
+let quarantine = null;
+if (fs.existsSync(quarantineDir)) {
+  for (const name of ['quiz.json', 'deepen-KK.v1.json', 'summary.json']) {
+    if (!fs.existsSync(path.join(quarantineDir, name))) errors.push(`隔离区缺少 ${name}`);
+  }
+  if (fs.existsSync(path.join(quarantineDir, 'summary.json'))) {
+    const qs = JSON.parse(fs.readFileSync(path.join(quarantineDir, 'summary.json'), 'utf8'));
+    if (qs.status !== 'quarantined') errors.push('隔离摘要状态必须为 quarantined');
+    quarantine = { status: qs.status, quizQuestions: qs.quiz?.questions || 0, deepenKKItems: qs.deepenKK?.items || 0, source: 'content/quarantine/quiz/' };
+  }
+}
 const terms = read('knowledge/terms.json');
 counts.terms = Object.keys(terms.terms || {}).length;
 const models = read('knowledge/models.json');
@@ -110,6 +126,7 @@ const manifest = {
     tools: '应用-v2/contracts/tool-index.json'
   },
   counts,
+  quarantine,
   boardHashes,
   status: errors.length ? 'invalid' : 'm4-indexed',
   errors,
@@ -118,5 +135,5 @@ const manifest = {
 fs.writeFileSync(path.join(content, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
 const report = { ...manifest, boards: boards.sort((a, b) => a.id.localeCompare(b.id)) };
 fs.writeFileSync(path.join(content, 'reports/validate-content.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
-console.log(JSON.stringify({ status: manifest.status, counts, errors: errors.length, warnings: warnings.length }, null, 2));
+console.log(JSON.stringify({ status: manifest.status, counts, quarantine, errors: errors.length, warnings: warnings.length }, null, 2));
 if (errors.length) { console.error(errors.slice(0, 20).join('\n')); process.exitCode = 1; }

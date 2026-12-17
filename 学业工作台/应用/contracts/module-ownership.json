@@ -10,7 +10,6 @@
     "src/router.js",
     "src/registry.js",
     "src/actions.js",
-    "src/quiz-loader.js",
     "src/chrome.js",
     "src/dash-layout.js",
     "src/data.js",
@@ -53,11 +52,9 @@
     },
     {
       "id": "practice",
-      "name": "练习、导出与题库按需",
+      "name": "练习说明、导出与打包渲染",
       "files": [
         "src/modules/practice.js",
-        "src/modules/practice-run.js",
-        "src/quiz-loader.js",
         "src/modules/export-ui.js",
         "src/modules/pack-render.js"
       ]

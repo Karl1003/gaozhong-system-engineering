@@ -49,7 +49,7 @@ $payload | node 本地AGENTS\.skills\study-backfill\scripts\append-note.mjs
 
 ## 从学情页导出补录（V4.1）
 
-`#progress` 学情页「导出 JSON」得到 `schema: workbench-progress/v1` 文件后，可直接转成一条 `review` 复盘记录落盘（`subject: ALL`、`act: review`、`source: progress-export`，不编造六科明细，只保留当日任务/课表、周练习、到期复习、错题、待补录速记与六科现有数字）：
+`#progress` 学情页「导出 JSON」得到 `schema: workbench-progress/v2`（旧导出件 v1 仍兼容）文件后，可直接转成一条 `review` 复盘记录落盘（`subject: ALL`、`act: review`、`source: progress-export`，不编造六科明细，只保留当日任务/课表、周速记、到期复习、待补录速记与六科现有数字；自产题库已隔离，不再写练习/错题）：
 
 ```powershell
 cd E:\高中系统工程

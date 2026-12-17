@@ -87,26 +87,20 @@ runAndCompare('engineering', 'scripts/build-engineering-status.mjs', [
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wb-gen-'));
   const r = run(['scripts/build-data.mjs', '--out', tmp, '--quiet']);
   if (r.status !== 0) {
-    rows.push({ name: 'data（data.js / quiz-bank / card-content）', pass: false, detail: lastLine(r) });
+    rows.push({ name: 'data（data.js / card-content）', pass: false, detail: lastLine(r) });
   } else {
     const problems = [];
     const genData = path.join(tmp, 'src', 'data.js');
     if (!fs.existsSync(genData)) problems.push('未生成 src/data.js');
     else if (sha(fs.readFileSync(genData)) !== sha(fs.readFileSync(path.join(APP, 'src', 'data.js')))) problems.push('src/data.js 与源不一致');
-    const genBank = path.join(tmp, 'data', 'quiz-bank.js');
-    if (!fs.existsSync(genBank)) problems.push('未生成 data/quiz-bank.js');
-    else if (sha(fs.readFileSync(genBank)) !== sha(fs.readFileSync(path.join(APP, 'data', 'quiz-bank.js')))) problems.push('data/quiz-bank.js 与源不一致');
-    const chunkDiff = diffTree(
-      treeHash(path.join(APP, 'data', 'quiz-bank')),
-      treeHash(path.join(tmp, 'data', 'quiz-bank'))
-    );
-    if (chunkDiff.length) problems.push(`quiz-bank 分片差 ${chunkDiff.length} 个（${chunkDiff.slice(0, 2).join('、')}）`);
+    if (fs.existsSync(path.join(tmp, 'data', 'quiz-bank.js'))) problems.push('构建仍产出已隔离的 data/quiz-bank.js');
+    if (fs.existsSync(path.join(tmp, 'data', 'quiz-bank'))) problems.push('构建仍产出已隔离的 data/quiz-bank/');
     const changed = diffTree(
       treeHash(path.join(APP, 'data', 'card-content')),
       treeHash(path.join(tmp, 'data', 'card-content'))
     );
     if (changed.length) problems.push(`card-content 差 ${changed.length} 个（${changed.slice(0, 2).join('、')}）`);
-    rows.push({ name: 'data（data.js / quiz-bank / card-content）', pass: problems.length === 0, detail: problems.join('；') || '与源一致' });
+    rows.push({ name: 'data（data.js / card-content）', pass: problems.length === 0, detail: problems.join('；') || '与源一致，无题库生成物' });
   }
   fs.rmSync(tmp, { recursive: true, force: true });
 }

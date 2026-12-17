@@ -26,6 +26,7 @@ const countLines = p => { const t = readText(p).trim(); return t ? t.split(/\r?\
 const contract = readJson(path.join(APP, 'contracts', 'tri-bridge.json'), { bridges: [] });
 const status = readJson(path.join(APP, 'status.json'), {});
 const manifest = readJson(path.join(CONTENT, 'manifest.json'), { counts: {} });
+const quarantine = readJson(path.join(CONTENT, 'quarantine', 'quiz', 'summary.json'), {});
 const topicIndex = readWindow('data/topic-index.js', 'WB_TOPIC_INDEX') || { totals: {} };
 const topicTools = readWindow('data/topic-tools.js', 'WB_TOPIC_TOOLS') || { stats: {} };
 const toolIndex = readJson(path.join(CONTENT, 'indexes', 'tool-index.json'), { tools: [] });
@@ -53,6 +54,7 @@ const knowledge = {
   cardsInBoards: counts.cardsInBoards || 0,
   cardsTotal: counts.cardsTotal || 0,
   quiz: counts.quiz || 0,
+  quizQuarantined: (quarantine.quiz && quarantine.quiz.questions) || 0,
   topics: topicIndex.totals.topics || 0,
   topicCells: topicIndex.totals.cells || 0,
   topicFilledCells: topicIndex.totals.filledCells || 0,
@@ -85,7 +87,7 @@ const metricMap = {
     ['工具', toolbox.tools], ['已挂专题的工具', toolbox.toolsWithTopicEdges], ['显式工具边', toolbox.topicEdges]
   ],
   'knowledge-governance': [
-    ['板块', knowledge.boards], ['知识卡', knowledge.cardsTotal], ['题', knowledge.quiz],
+    ['板块', knowledge.boards], ['知识卡', knowledge.cardsTotal], ['隔离题', knowledge.quizQuarantined],
     ['学习记录', governance.records], ['v2 记录', governance.recordV2], ['结构缺口', knowledge.topicGaps]
   ],
   'governance-knowledge': [

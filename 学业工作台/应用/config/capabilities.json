@@ -1,7 +1,7 @@
 {
   "schema": "workbench/capability-registry/v1",
   "generated": "2026-12-17",
-  "version": "4.5.0-M5D71",
+  "version": "4.5.0-M5D74",
   "counts": {
     "modules": 18,
     "zones": 3,
@@ -19,7 +19,8 @@
     "boards": 43,
     "sections": 52,
     "cards": 1884,
-    "quiz": 1123,
+    "quiz": 0,
+    "quizQuarantined": 1123,
     "tables": 64,
     "elements": 118,
     "methods": 18,
@@ -92,7 +93,7 @@
     },
     {
       "id": "practice",
-      "title": "练习",
+      "title": "练习说明",
       "route": "#practice",
       "kind": "view",
       "styleSlot": "K1",

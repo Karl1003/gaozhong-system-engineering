@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local/gaokao-system/topic.schema.json",
+  "title": "学业工作台专题契约 v1",
+  "description": "专题层只存结构、字段说明、引用 id 与缺口；不抄卡片正文、不建第二套题库。专题归解行相应；toolEdges 是到巧传成范现有工具的显式边。追溯：收件箱/20261217-专题化内容架构/说明.md §三。",
+  "$ref": "#/$defs/topic",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Z]{2}-T-[A-Z0-9]+(-[A-Z]+[0-9]{2,}|-[0-9]{2,})?$",
+      "description": "内部编号，不上前台；<学科码>-T-<专题简称>[-<块>-<序号>]。永不复用。"
+    },
+    "refs": {
+      "type": "object",
+      "properties": {
+        "cards": { "type": "array", "items": { "type": "string" } },
+        "quiz": { "type": "array", "items": { "type": "string" } },
+        "figures": { "type": "array", "items": { "type": "string" } },
+        "methods": { "type": "array", "items": { "type": "string" } },
+        "tools": { "type": "array", "items": { "type": "string" } },
+        "method": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "gap": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "想给但还没有的：card / quiz / figure / methodRef / card:<名称> 等，如实登记不编内容。"
+    },
+    "dimension": {
+      "type": "object",
+      "required": ["id", "name", "question", "algebra", "graph", "pitfall", "refs"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string" },
+        "question": { "type": "string" },
+        "algebra": { "type": "string" },
+        "graph": { "type": "string" },
+        "pitfall": { "type": "string" },
+        "refs": { "$ref": "#/$defs/refs" },
+        "gap": { "$ref": "#/$defs/gap" }
+      },
+      "additionalProperties": false
+    },
+    "cell": {
+      "type": "object",
+      "required": ["dim", "note", "refs"],
+      "properties": {
+        "dim": { "$ref": "#/$defs/id" },
+        "note": { "type": "string" },
+        "refs": { "$ref": "#/$defs/refs" },
+        "gap": { "$ref": "#/$defs/gap" }
+      },
+      "additionalProperties": false
+    },
+    "entity": {
+      "type": "object",
+      "required": ["id", "name", "role", "form", "refs", "cells"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string" },
+        "role": { "enum": ["基本初等函数", "组合对象", "模型函数", "对象", "过程", "方法", "语篇", "文体"] },
+        "form": { "type": "string" },
+        "refs": { "$ref": "#/$defs/refs" },
+        "cells": { "type": "array", "items": { "$ref": "#/$defs/cell" } },
+        "gap": { "$ref": "#/$defs/gap" }
+      },
+      "additionalProperties": false
+    },
+    "combo": {
+      "type": "object",
+      "required": ["id", "name", "kind", "what", "algebra", "graph", "refs"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string" },
+        "kind": { "type": "string" },
+        "what": { "type": "string" },
+        "algebra": { "type": "string" },
+        "graph": { "type": "string" },
+        "refs": { "$ref": "#/$defs/refs" },
+        "gap": { "$ref": "#/$defs/gap" }
+      },
+      "additionalProperties": false
+    },
+    "exam": {
+      "type": "object",
+      "required": ["id", "name", "form", "what", "steps", "algebra", "graph", "refs"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string" },
+        "form": { "type": "string" },
+        "what": { "type": "string" },
+        "steps": { "type": "array", "items": { "type": "string" } },
+        "algebra": { "type": "string" },
+        "graph": { "type": "string" },
+        "refs": { "$ref": "#/$defs/refs" },
+        "gap": { "$ref": "#/$defs/gap" }
+      },
+      "additionalProperties": false
+    },
+    "method": {
+      "type": "object",
+      "required": ["id", "name", "when", "steps", "refs"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string" },
+        "when": { "type": "string" },
+        "steps": { "type": "array", "items": { "type": "string" } },
+        "refs": { "$ref": "#/$defs/refs" },
+        "gap": { "$ref": "#/$defs/gap" }
+      },
+      "additionalProperties": false
+    },
+    "toolEdge": {
+      "type": "object",
+      "required": ["tool", "mode", "why", "at"],
+      "properties": {
+        "tool": { "type": "string", "description": "必须在 content/indexes/tool-index.json 存在" },
+        "mode": { "enum": ["看图", "试算", "变形", "解题"] },
+        "why": { "type": "string" },
+        "at": { "type": "array", "items": { "$ref": "#/$defs/id" }, "minItems": 1, "description": "指向本专题内维度/格/综合/应试/方法 id" }
+      },
+      "additionalProperties": false
+    },
+    "topic": {
+      "type": "object",
+      "required": ["schemaVersion", "kind", "id", "subject", "title", "archetype", "volume", "boardIds", "status", "summary", "dimensions", "entities", "combos", "exam", "methods", "toolEdges"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "kind": { "const": "topic" },
+        "id": { "$ref": "#/$defs/id" },
+        "subject": { "enum": ["SX", "WL", "HX", "SW", "YW", "YY"] },
+        "title": { "type": "string" },
+        "archetype": { "enum": ["object-matrix", "process-condition", "method-variant", "text-item", "writing-block"] },
+        "volume": { "type": "string" },
+        "boardIds": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "chapterIds": { "type": "array", "items": { "type": "string" } },
+        "status": { "enum": ["draft", "active", "archived"] },
+        "note": { "type": "string" },
+        "summary": { "type": "string" },
+        "dimensions": { "type": "array", "items": { "$ref": "#/$defs/dimension" } },
+        "entities": { "type": "array", "items": { "$ref": "#/$defs/entity" } },
+        "combos": { "type": "array", "items": { "$ref": "#/$defs/combo" } },
+        "exam": { "type": "array", "items": { "$ref": "#/$defs/exam" } },
+        "methods": { "type": "array", "items": { "$ref": "#/$defs/method" } },
+        "toolEdges": { "type": "array", "items": { "$ref": "#/$defs/toolEdge" } }
+      },
+      "additionalProperties": false
+    }
+  }
+}

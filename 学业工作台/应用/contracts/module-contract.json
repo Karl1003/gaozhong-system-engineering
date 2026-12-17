@@ -644,6 +644,21 @@
       ]
     },
     {
+      "id": "view.topic",
+      "kind": "view",
+      "name": "学科专题",
+      "role": "#subject/<code>/topic · #topic/<id>",
+      "source": "应用/src/modules/topic.js",
+      "style": "应用/styles/module-topic.css",
+      "data": "应用/data/topic-index.js",
+      "acceptance": [
+        "专题按学科进入，矩阵/综合/应试/方法/工具边均可点开看承接",
+        "格详情只读现有卡题图方法，不复制正文",
+        "缺口如实显示，空学科不造空壳专题",
+        "root 写入 data-wb-module/data-wb-slot"
+      ]
+    },
+    {
       "id": "view.subview",
       "kind": "view",
       "name": "学科视图",

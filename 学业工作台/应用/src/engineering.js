@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-17",
-  "version": "4.1.0-M5D67",
+  "version": "4.2.0-M5D68",
   "gates": [
     {
       "id": "generated",
@@ -33,7 +33,7 @@ window.WB_ENGINEERING =
       "cmd": "node scripts/check-paths.mjs",
       "purpose": "代码与页面无盘符绝对路径、无退场路径",
       "fail": 0,
-      "warn": 100,
+      "warn": 99,
       "ok": true
     },
     {
@@ -147,10 +147,17 @@ window.WB_ENGINEERING =
       "cmd": "node scripts/check-library-sync.mjs",
       "purpose": ".gitignore 与 Obsidian 隐藏同一批目录",
       "ok": null
+    },
+    {
+      "id": "topics",
+      "name": "专题源",
+      "cmd": "node scripts/check-topics.mjs",
+      "purpose": "content/topics 结构、引用、工具边与专题内指针可解析",
+      "ok": null
     }
   ],
   "liveGates": 2,
-  "totalGates": 20,
+  "totalGates": 21,
   "pending": [
     {
       "id": "U-02",
@@ -499,9 +506,20 @@ window.WB_ENGINEERING =
       "title": "考试事实层尚未进内容契约与分片预算（2026-12-17 立）",
       "tag": "开",
       "checkedAt": "2026-12-17（事实层已落，契约待补）"
+    },
+    {
+      "id": "U-94",
+      "title": "专题只落数学函数一例，其余五科与缺口待补（2026-12-17 立）",
+      "tag": "开",
+      "checkedAt": "2026-12-17（V4.2 首例落地，待扩面）"
     }
   ],
   "decisions": [
+    {
+      "date": "2026-12-17",
+      "title": "V4.2 专题化内容架构与三区三桥（M5D68）",
+      "decision": "专题不新增顶层产品域，归「解行相应」；路由 `#subject/<CODE>/topic` 与 `#topic/<id>`；五类模板（object-matrix / process-condition / method-variant / text-item / writing-block）不搞六科同构；首例数学·函数专题按人教A版必修第一册（B 版只作方法补充）；既有卡/题/图/方法/工具只引用不复制，缺口如实写待补；专题数据按学科分片、defer 加载，不增首屏同步载荷；工具反向索引用 `content/topics` 的 `toolEdges` 构建生成 `data/topic-tools.js`，工具产出只作候选稿落收件箱；`contracts/tri-bridge.json` 为六桥唯一契约，法依程式只读投影「三桥／人的系统」，`记录.jsonl` 留本地且浏览器不直接写；新增 `check-topics.mjs` 为第 21 项闸门，构建 DAG 13 节点，`check-render` 34 条路径。"
+    },
     {
       "date": "2026-12-17",
       "title": "V4.1 工程架构升级（M5D67）",
@@ -511,11 +529,6 @@ window.WB_ENGINEERING =
       "date": "2026-12-17",
       "title": "V4 学习操作系统升级（M5D66）",
       "decision": "升 `4.0.0-M5D66`，以「学情闭环、工程透明、内容治理、反馈自进化」四梁推进 V4：新增只读本机状态的 `#progress` 学情驾驶舱；学习记录新写 `study-note/v2` 并配 `study-report.mjs` 周报；法依程式工程面板读 `contracts/gate-catalog.json` 展示全量 19 项闸门目录（构建期只实测契约/路径，不把未跑写成 PASS）；`docs/V4总体设计.md` 为 V4 总纲，六项原则执行清单升 v1.2。"
-    },
-    {
-      "date": "2026-12-17",
-      "title": "学习计划闭环与六项原则 Skill（M5D65）",
-      "decision": "总览的今日课表每节可转今日任务（按 planId 去重），任务开始按方法→板块→学科顺序直达；今日推进默认跟随课表当前/下一节学科，推荐可一键接到任务。六项原则各设独立 Skill（principle-practicality/systematic/modularity/minimalism/integration/unification），原则类反馈改对应 Skill，流程类反馈改 workbench-evolve；扫描入口 evolve-scan 读取学习记录、人机连接、未完成、工作流运行与原则 Skill 状态。"
     }
   ]
 };

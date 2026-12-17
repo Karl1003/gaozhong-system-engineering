@@ -1,0 +1,328 @@
+/* 自动生成，勿手改：scripts/build-tri-bridge.mjs · 源 contracts/tri-bridge.json 与各区唯一源 */
+window.WB_TRI_BRIDGE = {
+  "schemaVersion": 1,
+  "kind": "tri-bridge",
+  "generatedFrom": "contracts/tri-bridge.json + content/ + config/ + 工作台账/",
+  "sources": [
+    "content/manifest.json",
+    "content/indexes/tool-index.json",
+    "应用/status.json",
+    "应用/data/topic-index.js",
+    "应用/data/topic-tools.js",
+    "应用/config/skills.json",
+    "应用/config/workflows.json",
+    "应用/contracts/gate-catalog.json",
+    "工作台账/未完成.md",
+    "工作台账/工作流运行.jsonl",
+    "工作台账/学习记录/记录.jsonl"
+  ],
+  "bridges": [
+    {
+      "id": "knowledge-tool",
+      "name": "知识-工具桥",
+      "from": "knowledge",
+      "to": "toolbox",
+      "carrier": [
+        "content/topics/**/toolEdges",
+        "content/topics/**/gap"
+      ],
+      "projection": "应用/data/topic-tools.js",
+      "gate": [
+        "check-topics",
+        "check-refs",
+        "check-generated"
+      ],
+      "rule": "tool id 必须在 tool-index.json；at 必须指向本专题内 id；工具产出只作候选稿落收件箱，不直改 content",
+      "metrics": [
+        {
+          "label": "专题",
+          "value": 1
+        },
+        {
+          "label": "专题格",
+          "value": 11
+        },
+        {
+          "label": "有卡题的格",
+          "value": 10
+        },
+        {
+          "label": "结构缺口",
+          "value": 78
+        },
+        {
+          "label": "工具边",
+          "value": 4
+        },
+        {
+          "label": "待补工具",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "tool-knowledge",
+      "name": "知识-工具桥（反向）",
+      "from": "toolbox",
+      "to": "knowledge",
+      "carrier": [
+        "应用/data/topic-tools.js",
+        "content/indexes/tool-index.json"
+      ],
+      "projection": "应用/data/topic-tools.js",
+      "gate": [
+        "check-refs",
+        "check-generated"
+      ],
+      "rule": "工具卡只读反向索引显示「用于哪些专题格」；候选稿经内容线/主线审后并入 content",
+      "metrics": [
+        {
+          "label": "工具",
+          "value": 17
+        },
+        {
+          "label": "已挂专题的工具",
+          "value": 4
+        },
+        {
+          "label": "显式工具边",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "knowledge-governance",
+      "name": "知识-治理桥",
+      "from": "knowledge",
+      "to": "governance",
+      "carrier": [
+        "content/",
+        "应用/data/build-report.json",
+        "应用/data/status.json",
+        "工作台账/学习记录/记录.jsonl"
+      ],
+      "projection": "应用/data/tri-bridge.js",
+      "gate": [
+        "validate-content",
+        "check-topics",
+        "check-state"
+      ],
+      "rule": "浏览器不直写台账；学习记录只经 append-note.mjs / study-backfill 写入；空样本写 n/a 不造数",
+      "metrics": [
+        {
+          "label": "板块",
+          "value": 43
+        },
+        {
+          "label": "知识卡",
+          "value": 1901
+        },
+        {
+          "label": "题",
+          "value": 1123
+        },
+        {
+          "label": "学习记录",
+          "value": 0
+        },
+        {
+          "label": "v2 记录",
+          "value": 0
+        },
+        {
+          "label": "结构缺口",
+          "value": 78
+        }
+      ]
+    },
+    {
+      "id": "governance-knowledge",
+      "name": "知识-治理桥（反向）",
+      "from": "governance",
+      "to": "knowledge",
+      "carrier": [
+        "应用/contracts/curriculum-policy.json",
+        "学业工作台/法",
+        "本地AGENTS/现在.md",
+        "工作台账/未完成.md"
+      ],
+      "projection": "应用/data/tri-bridge.js",
+      "gate": [
+        "check-policy",
+        "validate-content"
+      ],
+      "rule": "范围与口径只认单一源；缺口任务单与优先级回给内容线/题库线/资源线",
+      "metrics": [
+        {
+          "label": "未完成",
+          "value": 54
+        },
+        {
+          "label": "已关闭",
+          "value": 12
+        },
+        {
+          "label": "专题",
+          "value": 1
+        },
+        {
+          "label": "教材口径",
+          "value": "湖北省武汉市"
+        },
+        {
+          "label": "数学主教材",
+          "value": "人教A版（2019）"
+        }
+      ]
+    },
+    {
+      "id": "tool-governance",
+      "name": "工具-治理桥",
+      "from": "toolbox",
+      "to": "governance",
+      "carrier": [
+        "content/indexes/tool-index.json",
+        "应用/config/skills.json",
+        "工作台账/工作流运行.jsonl"
+      ],
+      "projection": "应用/data/tri-bridge.js",
+      "gate": [
+        "check-refs",
+        "check-generated"
+      ],
+      "rule": "工作流运行记录只追加；外包与子线交付登记进台账，不改产品",
+      "metrics": [
+        {
+          "label": "工具",
+          "value": 17
+        },
+        {
+          "label": "能力",
+          "value": 21
+        },
+        {
+          "label": "工作流",
+          "value": 7
+        },
+        {
+          "label": "运行记录",
+          "value": 11
+        },
+        {
+          "label": "失败运行",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "governance-tool",
+      "name": "工具-治理桥（反向）",
+      "from": "governance",
+      "to": "toolbox",
+      "carrier": [
+        "应用/config/workflows.json",
+        "本地AGENTS/.skills/workbench-evolve",
+        "本地AGENTS/.skills/principle-*"
+      ],
+      "projection": "应用/data/tri-bridge.js",
+      "gate": [
+        "check-engineering-contract",
+        "check-generated"
+      ],
+      "rule": "工作流 = 有序 skill 链，step 只引用 skills.json id；自进化走「信号→提案→主线拍板→改→闸门→记录」，不自动改产品",
+      "metrics": [
+        {
+          "label": "闸门",
+          "value": 21
+        },
+        {
+          "label": "工作流",
+          "value": 7
+        },
+        {
+          "label": "能力",
+          "value": 21
+        }
+      ]
+    }
+  ],
+  "projections": {
+    "knowledge": {
+      "boards": 43,
+      "cardsInBoards": 1881,
+      "cardsTotal": 1901,
+      "quiz": 1123,
+      "topics": 1,
+      "topicCells": 11,
+      "topicFilledCells": 10,
+      "topicGaps": 78
+    },
+    "toolbox": {
+      "tools": 17,
+      "toolsWithTopicEdges": 4,
+      "topicEdges": 4,
+      "topicNeeds": 3,
+      "skills": 21,
+      "workflows": 7
+    },
+    "governance": {
+      "gates": 21,
+      "openTasks": 54,
+      "closedTasks": 12,
+      "workflowRuns": 11,
+      "workflowFailed": 3,
+      "records": 0,
+      "recordV2": 0
+    }
+  },
+  "humanSystem": {
+    "records": {
+      "count": 0,
+      "v2": 0,
+      "empty": true,
+      "firstDate": null,
+      "lastDate": null,
+      "subjects": []
+    },
+    "workflow": {
+      "count": 11,
+      "ok": 8,
+      "failed": 3,
+      "lastAt": "2026-12-14T01:14:13.023Z",
+      "lastOk": true
+    },
+    "tasks": {
+      "open": 54,
+      "closed": 12
+    }
+  },
+  "gaps": {
+    "toolNeeds": [
+      {
+        "topicId": "SX-T-FX",
+        "subject": "SX",
+        "topicTitle": "函数专题",
+        "label": "对称性",
+        "kind": "维度",
+        "why": "对称性暂无承接工具，可扩展 graph 或另立工具边"
+      },
+      {
+        "topicId": "SX-T-FX",
+        "subject": "SX",
+        "topicTitle": "函数专题",
+        "label": "周期性",
+        "kind": "维度",
+        "why": "周期性暂无承接工具，可扩展 graph 或另立工具边"
+      },
+      {
+        "topicId": "SX-T-FX",
+        "subject": "SX",
+        "topicTitle": "函数专题",
+        "label": "迭代（递推与周期）",
+        "kind": "方法",
+        "why": "迭代（递推与周期）暂无承接工具，可扩展 graph 或另立工具边"
+      }
+    ],
+    "note": "空样本保持 null/0；不把估算写成事实。"
+  }
+};

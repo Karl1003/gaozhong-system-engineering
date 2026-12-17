@@ -1,9 +1,3 @@
-/* module: build | M6 建设区视图模块（一个文件一个模块）
- * 从 app.js 的 viewBuild / buildBoardCard 迁出：
- *   - 7 个板块卡、52 节 / 64 表计数、12 张决策表全部由 ctx.data.build 计算
- *   - 保留 data-action="open-build" / "open-table" / "toggle-pin"
- *   - 不读全局 DATA / state / esc，只走 ctx
- */
 (function (WB) {
   'use strict';
 
@@ -18,19 +12,84 @@
   };
 
   function mount(root, ctx) {
+    rootRef = root;
+    ctxRef = ctx || null;
     root.dataset.wbModule = manifest.id;
     root.dataset.wbSlot = manifest.styleSlot;
     root.innerHTML = render(ctx);
+    ensureTri();
   }
 
   function unmount(root) {
     root.innerHTML = '';
     delete root.dataset.wbModule;
     delete root.dataset.wbSlot;
+    rootRef = null;
+    ctxRef = null;
   }
 
-  /* ---------- 小工具 ---------- */
+  let rootRef = null;
+  let ctxRef = null;
+  let tri = null;
+  let triLoading = false;
 
+  function ensureTri() {
+    if (tri || triLoading) return;
+    if (globalThis.WB_TRI_BRIDGE) { tri = globalThis.WB_TRI_BRIDGE; return; }
+    triLoading = true;
+    const d = globalThis.document;
+    const s = d.createElement('script');
+    s.src = 'data/tri-bridge.js?v=' + encodeURIComponent(globalThis.APP_VERSION || '0');
+    s.async = true;
+    s.onload = function () {
+      triLoading = false;
+      tri = globalThis.WB_TRI_BRIDGE || { bridges: [], humanSystem: {} };
+      if (rootRef && ctxRef) rootRef.innerHTML = render(ctxRef);
+    };
+    s.onerror = function () { triLoading = false; };
+    d.head.appendChild(s);
+  }
+
+  function zoneName(id) {
+    return { knowledge: '解行相应', toolbox: '巧传成范', governance: '法依程式' }[id] || id;
+  }
+
+  function triBridgePanel(esc, data) {
+    if (!data) return '<div class="card build-tri"><div class="section-title"><h2>三区三桥</h2><p>正在加载只读投影…</p></div></div>';
+    const bridges = toArray(data.bridges);
+    const cards = bridges.map((b) => {
+      const metrics = toArray(b.metrics).map((m) => `<span class="pill">${esc(m.label)} <b>${m.value == null ? 'n/a' : esc(String(m.value))}</b></span>`).join('');
+      return `<div class="build-tri-card">
+        <div class="build-tri-head"><b>${esc(b.name)}</b><span class="pill blue">${esc(zoneName(b.from))} → ${esc(zoneName(b.to))}</span></div>
+        <p>${esc(b.rule || '')}</p>
+        <div class="build-tri-metrics">${metrics}</div>
+        <div class="build-tri-foot">${esc(toArray(b.gate).join(' · '))}</div>
+      </div>`;
+    }).join('');
+    return `<div class="card build-tri"><div class="section-title"><h2>三区三桥</h2><p>六条桥只读展示：知识—工具、知识—治理、工具—治理及其反向；数据在各区唯一源修改，构建期生成投影。</p></div><div class="build-tri-grid">${cards || '<p class="footnote">暂无桥数据。</p>'}</div></div>`;
+  }
+
+  function humanPanel(esc, data) {
+    const h = (data && data.humanSystem) || {};
+    const r = h.records || {};
+    const wf = h.workflow || {};
+    const tasks = h.tasks || {};
+    const recVal = r.empty ? 'n/a' : String(r.count);
+    const wfVal = wf.count ? String(wf.count) : 'n/a';
+    const lastAt = wf.lastAt ? String(wf.lastAt).slice(0, 10) : '—';
+    const recSub = r.empty ? '暂无学习记录；空样本不造数' : `${r.v2} 条 v2 · 最近 ${r.lastDate || '—'}`;
+    const wfSub = wf.count ? `成功 ${wf.ok} · 失败 ${wf.failed} · 最近 ${lastAt}` : '暂无运行记录';
+    return `<div class="card build-human"><div class="section-title"><h2>人的系统</h2><p>只读台账投影：状态从工作台账构建期生成，浏览器不写台账、不造样本。</p></div>
+      <div class="build-human-grid">
+        <div class="build-human-item"><span>学习记录</span><b>${esc(recVal)}</b><small>${esc(recSub)}</small></div>
+        <div class="build-human-item"><span>工作流运行</span><b>${esc(wfVal)}</b><small>${esc(wfSub)}</small></div>
+        <div class="build-human-item"><span>未完成任务</span><b>${esc(String(tasks.open != null ? tasks.open : 'n/a'))}</b><small>已关闭 ${esc(String(tasks.closed != null ? tasks.closed : 'n/a'))} · 来自未完成清单</small></div>
+      </div>
+      <p class="footnote">学习记录只经 study-backfill / append-note 写入；工作流运行只追加；时间与数字取自台账快照。</p>
+    </div>`;
+  }
+
+  
   function escFn(ctx) {
     return (ctx && ctx.helpers && typeof ctx.helpers.esc === 'function') ? ctx.helpers.esc : String;
   }
@@ -39,8 +98,7 @@
     return Array.isArray(v) ? v : [];
   }
 
-  /* ---------- 子视图 ---------- */
-
+  
   function boardCard(esc, id, name, sections, tables, pinned, list) {
     const rows = toArray(list).map((t) => {
       const title = esc(t.title || t.name || t.id || '');
@@ -99,8 +157,7 @@
     </details>`;
   }
 
-  /* ---------- 工程面貌 ---------- */
-
+  
   function faceBlock(esc, f) {
     if (!f) return '';
     const purpose = f.purpose || {};
@@ -161,8 +218,7 @@
     </details>`;
   }
 
-  /* ---------- 渲染 ---------- */
-
+  
   function render(ctx) {
     const esc = escFn(ctx);
     const build = (ctx && ctx.data && ctx.data.build) || {};
@@ -170,22 +226,19 @@
     const tables = toArray(build.tables).filter((t) => t && t.boardId);
     const pins = toArray(build.pins);
 
-    /* 板块从 sections 去重，按 id 排序（与原 viewBuild 一致） */
-    const boardMap = new Map();
+        const boardMap = new Map();
     sections.forEach((s) => {
       if (!boardMap.has(s.boardId)) boardMap.set(s.boardId, { id: s.boardId, name: s.boardName });
     });
     const boardDefs = [...boardMap.values()].sort((a, b) => a.id.localeCompare(b.id));
 
-    /* 计数全部现算，不写死 7 / 52 / 64 / 12 */
-    const boardCount = boardDefs.length;
+        const boardCount = boardDefs.length;
     const sectionCount = sections.length;
     const tableCount = tables.length;
     const decisionTables = tables.filter((t) => t.decisionKey);
     const decisionCount = decisionTables.length;
 
-    /* 决策表分布：按 boardId 聚合，数量降序，同数量按 id 升序 */
-    const groups = new Map();
+        const groups = new Map();
     decisionTables.forEach((t) => {
       const g = groups.get(t.boardId) || { id: t.boardId, name: (boardMap.get(t.boardId) || {}).name || t.boardId, count: 0 };
       g.count += 1;
@@ -212,6 +265,8 @@
       <div class="actions"><a class="btn small" href="全景图.html" target="_blank" rel="noopener">工程面貌总图 ↗</a><button class="btn ghost small" data-nav="status">系统状态</button><span class="pill violet">${boardCount} 板块</span><span class="pill blue">${sectionCount} 节</span><span class="pill amber">${tableCount} 表</span><span class="pill teal">${decisionCount} 决策表</span></div>
     </div>
     ${faceBlock(esc, build.face)}
+    ${triBridgePanel(esc, tri)}
+    ${humanPanel(esc, tri)}
     ${engineeringPanel(esc, build.engineering)}
     <div class="grid g4">
       ${cards}

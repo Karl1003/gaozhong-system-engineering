@@ -45,7 +45,6 @@ const state = {
   q: '', searchIndex: -1, searchHits: [], boardFocus: '', tasks: loadTasks(), methodCursor: 0, routes: loadRoutes(), pins: loadPins(), quiz: null, review: loadReview(), recite: loadRecite(),
   periodic: {category:'all', focus:false, q:''}, knowledgeSub: null, subjectPage: null, boardPage: null, cardPage: null, floatTool: null, toolInline: null, subjectMode: 'textbook', subView: null, labPage: null, secFocus: 'all', figuresCode: ''
 };
-
 function safeParse(raw, fallback){ try { const v = JSON.parse(raw); return v == null ? fallback : v; } catch(e){ return fallback; } }
 function loadTasks(){
   const saved = safeParse(localStorage.getItem(TASK_KEY), null);
@@ -55,7 +54,6 @@ function loadTasks(){
 function saveTasks(){ try { localStorage.setItem(TASK_KEY, JSON.stringify(state.tasks)); } catch(e){} }
 
                                         
-/* 题库按学科分片：清单与分片装载见 src/quiz-loader.js；题目载入后原地填充 QUIZ / QUIZ_MAP */
 const QUIZ = [];
 const QUIZ_MAP = new Map();
 const quizLoader = WB.quizLoader.create({
@@ -73,7 +71,6 @@ const PERIODIC = DATA.periodic || {elements:[], categories:[]};
 const PERIODIC_BY_Z = new Map((PERIODIC.elements || []).map(e => [e.z, e]));
 const PERIODIC_CAT = Object.fromEntries((PERIODIC.categories || []).map(c => [c.id, c]));
 const WRONG_CAUSES = ['概念','判断','推理','证据','表征','策略'];
-/* 每类错因带一条「下一次触发条件」：下次遇到同类情形先做这个动作，再看选项 */
 const WRONG_CAUSE_HINT = {
   概念: '见到这个词先写一句自己的定义，再读选项',
   判断: '先写下判断的对象与范围，再看题干是否改了主词或量词',
@@ -100,7 +97,6 @@ practiceRun = WB.practiceRun.create({
 });
 state.quiz = practiceRun.load();
 
-/* 运行层委托：实现已移入 src/modules/practice-run.js；此处只保留宿主接口。 */
 function saveQuiz(){ return practiceRun.save(); }
 function quizById(id){ return practiceRun.quizById(id); }
 function quizSubject(q){ return practiceRun.quizSubject(q); }
@@ -393,8 +389,7 @@ function external(url, label){
 }
 function openStyleSettings(){
   if (window.WBSettings && typeof window.WBSettings.open === 'function') { window.WBSettings.open(); return; }
-  /* settings.js 在本文件之后加载：只等待，不再跳外部原型页（挂载点已移入 config/settings.js） */
-  let tries = 0;
+    let tries = 0;
   const timer = setInterval(() => {
     tries += 1;
     if (window.WBSettings && typeof window.WBSettings.open === 'function') { clearInterval(timer); window.WBSettings.open(); return; }
@@ -412,21 +407,20 @@ function navigate(view, opts = {}){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 function setActiveNav(){
-  const navView = (state.view === 'periodic' || state.view === 'subject' || state.view === 'subview' || state.view === 'board' || state.view === 'card' || state.view === 'lab' || state.view === 'map' || state.view === 'figures' || state.view === 'missing') ? 'knowledge' : state.view;
+  const navView = (state.view === 'periodic' || state.view === 'subject' || state.view === 'subview' || state.view === 'board' || state.view === 'card' || state.view === 'lab' || state.view === 'map' || state.view === 'figures' || state.view === 'topic' || state.view === 'missing') ? 'knowledge' : state.view;
   document.querySelectorAll('#nav button, #railSys button').forEach(b => b.classList.toggle('active', b.dataset.nav === navView));
   document.querySelectorAll('#nav .rail-group').forEach(g => {
     const on = !!g.querySelector('button.active');
     g.classList.toggle('has-active', on);
     if (on) g.open = true;
   });
-  const titles = {today:['一体 · 总览','总览'],progress:['V4 · 学习驾驶舱','学情'],recite:['解行相应 · 背诵','背诵'],methods:['方法层','方法'],practice:['练习','练习'],periodic:['化学 · 本科工具','元素周期表'],subject:['知识库 · 学科','学科'],subview:['知识库 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['知识库 · 板块','板块'],card:['知识库 · 卡片','卡片'],lab:['知识库 · 实验卡',(labById(state.labPage)||{}).title || '实验卡'],missing:['地址栏 · 找不到','找不到'],knowledge:['解行相应','解行相应'],figures:['解行相应 · 配图库','配图库'],toolbox:['巧传成范','巧传成范'],map:['解行相应 · 图','图'],build:['法依程式','法依程式'],status:['状态','状态']};
+  const titles = {today:['一体 · 总览','总览'],progress:['V4 · 学习驾驶舱','学情'],recite:['解行相应 · 背诵','背诵'],methods:['方法层','方法'],practice:['练习','练习'],periodic:['化学 · 本科工具','元素周期表'],subject:['知识库 · 学科','学科'],subview:['知识库 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['知识库 · 板块','板块'],card:['知识库 · 卡片','卡片'],lab:['知识库 · 实验卡',(labById(state.labPage)||{}).title || '实验卡'],missing:['地址栏 · 找不到','找不到'],knowledge:['解行相应','解行相应'],figures:['解行相应 · 配图库','配图库'],topic:['解行相应 · 专题','专题'],toolbox:['巧传成范','巧传成范'],map:['解行相应 · 图','图'],build:['法依程式','法依程式'],status:['状态','状态']};
   const t = titles[state.view] || titles.today;
   document.getElementById('crumbKicker').textContent = t[0];
   document.getElementById('crumbTitle').textContent = t[1];
 }
 function applyTheme(){
-  /* 单一真相源：有设置中心时，主题只由 WBSettings 决定 */
-  if (window.WBSettings) { window.WBSettings.apply(window.WBSettings.get()); return; }
+    if (window.WBSettings) { window.WBSettings.apply(window.WBSettings.get()); return; }
   try {
     if (localStorage.getItem('wb-settings-v1')) {
       return;
@@ -438,8 +432,7 @@ function applyTheme(){
   try { localStorage.setItem('dsh-theme', theme); } catch(e){}
 }
 function toggleTheme(){
-  /* 顶栏与设置里的「昼/夜」是同一套状态，切换即写成明确昼/夜 */
-  if (window.WBSettings && typeof window.WBSettings.toggleTheme === 'function') { window.WBSettings.toggleTheme(); return; }
+    if (window.WBSettings && typeof window.WBSettings.toggleTheme === 'function') { window.WBSettings.toggleTheme(); return; }
   const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
   document.body.dataset.theme = next;
   try { localStorage.setItem('xy-theme', next); localStorage.setItem('dsh-theme', next); } catch(e){}
@@ -802,6 +795,7 @@ function moduleCtx(){
   const cardLoaded = !!cardKey && Object.prototype.hasOwnProperty.call(CARD_CONTENT, cardKey);
   const cardItem = cardLoaded ? ((CARD_CONTENT[cardKey] || []).find(x => x.id === card.id) || null) : null;
   return {
+    route: window.WB.router.resolve(window.location.hash),
     data: {
       tasks: state.tasks,
       review: state.review,
@@ -945,7 +939,6 @@ function render(){
   hydrateRail();
 }
 
-/* 图标态靠 title 说明去向：文字被 CSS 藏掉时仍可悬停辨认 */
 function labelRail(){
   document.querySelectorAll('.nav button, .rail-sub button, .rail-foot').forEach(b => {
     if (b.title) return;
@@ -954,7 +947,6 @@ function labelRail(){
   });
 }
 
-/* 侧栏节点：解行相应／巧传成范／法依程式 各自可收放，状态存本机 */
 const RAIL_KEY = 'wb-rail-nodes';
 function railState(){
   try { return JSON.parse(localStorage.getItem(RAIL_KEY) || '{}') || {}; } catch (e) { return {}; }
@@ -1320,8 +1312,7 @@ document.addEventListener('click', e => {
   const nav = e.target.closest('[data-nav]');
   if (nav) {
     if (nav.closest('#drawer')) closeDrawer();
-    /* [data-nav="settings"] 的挂载已移到 config/settings.js（含 stopPropagation），此处不再重复接管 */
-    navigate(nav.dataset.nav); return;
+        navigate(nav.dataset.nav); return;
   }
   const a = e.target.closest('[data-action]');
   if (a) { handleAction(a); return; }
@@ -1411,7 +1402,7 @@ function applyRoute(desc){
   }
   /* 首屏必须画：state.view 的初值就是 today，只比 id 会在首屏直接早退，整页空白 */
   const hostNow = document.getElementById('view');
-  if (state.view === d.view && hostNow && hostNow.childElementCount) return;
+  if (state.view === d.view && hostNow && hostNow.childElementCount && d.kind !== 'topic') return;
   state.view = d.view;
   return render();
 }
@@ -1431,7 +1422,6 @@ if (bootDone) {
 const qMethod = new URLSearchParams(location.search).get('m');
 if (qMethod && methodById(qMethod)) openMethod(qMethod);
 
-/* #settings 直达：settings.js 在本文件之后加载，等 WBSettings 就绪再打开，不白屏、不跳原型页 */
 if (/^#\/?settings$/.test(location.hash)) {
   let settingsTries = 0;
   const settingsTimer = setInterval(() => {

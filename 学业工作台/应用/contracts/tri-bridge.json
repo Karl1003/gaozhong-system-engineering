@@ -1,0 +1,151 @@
+{
+  "schema": "workbench/tri-bridge/v1",
+  "updated": "2026-12-17",
+  "status": "active",
+  "note": "三区三桥契约：只声明桥的名称、方向、唯一源与闸门，不存数据。数据在各自唯一源里改，反向索引与只读投影由 build-* 生成（不手写第二份）。",
+  "bridges": [
+    {
+      "id": "knowledge-tool",
+      "name": "知识-工具桥",
+      "from": "knowledge",
+      "to": "toolbox",
+      "carrier": [
+        "content/topics/**/toolEdges",
+        "content/topics/**/gap"
+      ],
+      "projection": "应用/data/topic-tools.js",
+      "source": [
+        "content/topics",
+        "content/indexes/tool-index.json"
+      ],
+      "gate": [
+        "check-topics",
+        "check-refs",
+        "check-generated"
+      ],
+      "rule": "tool id 必须在 tool-index.json；at 必须指向本专题内 id；工具产出只作候选稿落收件箱，不直改 content"
+    },
+    {
+      "id": "tool-knowledge",
+      "name": "知识-工具桥（反向）",
+      "from": "toolbox",
+      "to": "knowledge",
+      "carrier": [
+        "应用/data/topic-tools.js",
+        "content/indexes/tool-index.json"
+      ],
+      "projection": "应用/data/topic-tools.js",
+      "source": [
+        "content/indexes/tool-index.json",
+        "content/topics"
+      ],
+      "gate": [
+        "check-refs",
+        "check-generated"
+      ],
+      "rule": "工具卡只读反向索引显示「用于哪些专题格」；候选稿经内容线/主线审后并入 content"
+    },
+    {
+      "id": "knowledge-governance",
+      "name": "知识-治理桥",
+      "from": "knowledge",
+      "to": "governance",
+      "carrier": [
+        "content/",
+        "应用/data/build-report.json",
+        "应用/data/status.json",
+        "工作台账/学习记录/记录.jsonl"
+      ],
+      "projection": "应用/data/tri-bridge.js",
+      "source": [
+        "content",
+        "应用/data/build-report.json",
+        "应用/data/status.json",
+        "工作台账/学习记录/记录.jsonl"
+      ],
+      "gate": [
+        "validate-content",
+        "check-topics",
+        "check-state"
+      ],
+      "rule": "浏览器不直写台账；学习记录只经 append-note.mjs / study-backfill 写入；空样本写 n/a 不造数"
+    },
+    {
+      "id": "governance-knowledge",
+      "name": "知识-治理桥（反向）",
+      "from": "governance",
+      "to": "knowledge",
+      "carrier": [
+        "应用/contracts/curriculum-policy.json",
+        "学业工作台/法",
+        "本地AGENTS/现在.md",
+        "工作台账/未完成.md"
+      ],
+      "projection": "应用/data/tri-bridge.js",
+      "source": [
+        "应用/contracts/curriculum-policy.json",
+        "学业工作台/法",
+        "本地AGENTS/现在.md",
+        "工作台账/未完成.md"
+      ],
+      "gate": [
+        "check-policy",
+        "validate-content"
+      ],
+      "rule": "范围与口径只认单一源；缺口任务单与优先级回给内容线/题库线/资源线"
+    },
+    {
+      "id": "tool-governance",
+      "name": "工具-治理桥",
+      "from": "toolbox",
+      "to": "governance",
+      "carrier": [
+        "content/indexes/tool-index.json",
+        "应用/config/skills.json",
+        "工作台账/工作流运行.jsonl"
+      ],
+      "projection": "应用/data/tri-bridge.js",
+      "source": [
+        "content/indexes/tool-index.json",
+        "应用/config/skills.json",
+        "工作台账/工作流运行.jsonl"
+      ],
+      "gate": [
+        "check-refs",
+        "check-generated"
+      ],
+      "rule": "工作流运行记录只追加；外包与子线交付登记进台账，不改产品"
+    },
+    {
+      "id": "governance-tool",
+      "name": "工具-治理桥（反向）",
+      "from": "governance",
+      "to": "toolbox",
+      "carrier": [
+        "应用/config/workflows.json",
+        "本地AGENTS/.skills/workbench-evolve",
+        "本地AGENTS/.skills/principle-*"
+      ],
+      "projection": "应用/data/tri-bridge.js",
+      "source": [
+        "应用/config/workflows.json",
+        "本地AGENTS/.skills",
+        "学业工作台/法"
+      ],
+      "gate": [
+        "check-engineering-contract",
+        "check-generated"
+      ],
+      "rule": "工作流 = 有序 skill 链，step 只引用 skills.json id；自进化走「信号→提案→主线拍板→改→闸门→记录」，不自动改产品"
+    }
+  ],
+  "projection": {
+    "file": "应用/data/tri-bridge.js",
+    "generator": "应用/scripts/build-tri-bridge.mjs",
+    "loaded": "dynamic",
+    "why": "本地 file:// 下浏览器不能直读工作台账与 jsonl，台账摘要必须构建期生成静态 JS",
+    "gate": [
+      "check-generated"
+    ]
+  }
+}

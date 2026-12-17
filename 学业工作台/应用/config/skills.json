@@ -1,6 +1,6 @@
 {
   "schema": "workbench/skill-registry/v1",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "note": "一个 skill 等于一条可执行能力：给出命令、输入、产出与验收。工作流只按 id 引用，不复制命令。",
   "skills": [
     {
@@ -245,6 +245,17 @@
         "scripts/outsource-route.mjs"
       ],
       "accept": "输出外包优先分流结论；AGENTS.md 与 waibao-dispatch 技能均含百度搭子规则",
+      "outputs": []
+    },
+    {
+      "id": "gate.topics",
+      "name": "专题源闸门",
+      "kind": "gate",
+      "command": [
+        "node",
+        "scripts/check-topics.mjs"
+      ],
+      "accept": "输出 check-topics：FAIL 0",
       "outputs": []
     }
   ]

@@ -1,17 +1,17 @@
 {
   "schema": "workbench/capability-registry/v1",
   "generated": "2026-12-17",
-  "version": "4.1.0-M5D67",
+  "version": "4.2.0-M5D68",
   "counts": {
-    "modules": 17,
+    "modules": 18,
     "zones": 3,
     "tools": 17,
     "toolButtons": 896,
     "toolTables": 4,
-    "styles": 15,
+    "styles": 16,
     "skins": 0,
     "sharedApis": 8,
-    "skills": 20,
+    "skills": 21,
     "projectSkills": 17,
     "workflows": 7
   },
@@ -49,6 +49,14 @@
       "kind": "view",
       "styleSlot": "K1",
       "version": "1.0.0"
+    },
+    {
+      "id": "topic",
+      "title": "专题",
+      "route": "#topic",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "0.1.0"
     },
     {
       "id": "card",
@@ -375,6 +383,7 @@
     "module-status.css",
     "module-today.css",
     "module-toolbox.css",
+    "module-topic.css",
     "settings.css",
     "soviet.css"
   ],
@@ -540,6 +549,12 @@
       "name": "外包优先分流",
       "kind": "method",
       "accept": "输出外包优先分流结论；AGENTS.md 与 waibao-dispatch 技能均含百度搭子规则"
+    },
+    {
+      "id": "gate.topics",
+      "name": "专题源闸门",
+      "kind": "gate",
+      "accept": "输出 check-topics：FAIL 0"
     }
   ],
   "projectSkills": [
@@ -650,7 +665,8 @@
         "gate.actions",
         "gate.data",
         "gate.library",
-        "gate.export"
+        "gate.export",
+        "gate.topics"
       ]
     },
     {

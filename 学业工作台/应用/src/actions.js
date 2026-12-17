@@ -472,6 +472,7 @@ function handleAction(el){
     openCardPage(due[0].card.id);
     return;
   }
+  if (action === 'topic-inspect') { const ui = window.WB && WB.topicUi; const html = ui && ui.inspectHtml(el.dataset); if (html) openDrawer(html); return; }
   if (action === 'open-card-page') { openCardPage(el.dataset.id); return; }
   if (action === 'bibei-mark') {
     const title = decodeURIComponent(el.dataset.title || '');

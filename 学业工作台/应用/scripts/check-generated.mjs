@@ -64,6 +64,12 @@ runAndCompare('map', 'scripts/build-map.mjs', [
 runAndCompare('card-book', 'scripts/build-card-book.mjs', [
   ['data', (n) => n === 'card-book.js']
 ]);
+runAndCompare('topics', 'scripts/build-topics.mjs', [
+  ['data', (n) => /^topic-(?:index|tools|[A-Z]{2})\.js$/.test(n)]
+]);
+runAndCompare('tri-bridge', 'scripts/build-tri-bridge.mjs', [
+  ['data', (n) => n === 'tri-bridge.js']
+]);
 runAndCompare('subview', 'scripts/build-subview.mjs', [
   ['data/subview', (n) => n.endsWith('.js')]
 ]);

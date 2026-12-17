@@ -1,5 +1,3 @@
-/* module: toolbox | M6 工具箱页视图模块（一个文件一个模块） */
-/* 依赖：宿主经 ctx 注入 data.tools 与 helpers.esc；不读 DATA / state，不绑 document 级事件。 */
 (function (WB) {
   'use strict';
 
@@ -14,12 +12,43 @@
   };
 
   let root = null;
+  let ctxRef = null;
+  let topicTools = null;
+  let topicToolsLoading = false;
+
+  function ensureTopicTools() {
+    if (topicTools || topicToolsLoading) return;
+    if (globalThis.WB_TOPIC_TOOLS) { topicTools = globalThis.WB_TOPIC_TOOLS; return; }
+    topicToolsLoading = true;
+    const d = globalThis.document;
+    const s = d.createElement('script');
+    s.src = 'data/topic-tools.js?v=' + encodeURIComponent(globalThis.APP_VERSION || '0');
+    s.async = true;
+    s.onload = function () {
+      topicToolsLoading = false;
+      topicTools = globalThis.WB_TOPIC_TOOLS || { tools: {} };
+      if (root && ctxRef) root.innerHTML = render(ctxRef);
+    };
+    s.onerror = function () { topicToolsLoading = false; };
+    d.head.appendChild(s);
+  }
+
+  function topicUseHtml(t, esc) {
+    const item = topicTools && topicTools.tools && topicTools.tools[t.id];
+    if (!item || !Array.isArray(item.edges) || !item.edges.length) return '';
+    return `<div class="tool-use tool-topic-use"><span class="tool-use-label">用于专题</span>${item.edges.map(function (e) {
+      const at = (e.at || []).map(function (x) { return x.label; }).join(' / ');
+      return `<a class="own-chip sm" href="#topic/${esc(e.topicId)}" title="${esc(at)}">${esc(e.topicTitle)} · ${esc(e.mode)} · ${esc(at)}</a>`;
+    }).join('')}</div>`;
+  }
 
   function mount(host, ctx) {
     root = host;
+    ctxRef = ctx || null;
     root.dataset.wbModule = manifest.id;
     root.dataset.wbSlot = manifest.styleSlot;
     root.innerHTML = render(ctx);
+    ensureTopicTools();
   }
 
   function unmount(host) {
@@ -30,6 +59,7 @@
       delete target.dataset.wbSlot;
     }
     root = null;
+    ctxRef = null;
   }
 
   function defaultEsc(s) {
@@ -67,6 +97,7 @@
       <p>${t.buttons || 0} 控件${t.folds ? ' · ' + t.folds + ' 分区' : ''}</p>
       <div class="meta"><span>${esc(statusLabels[t.status] || t.status)}</span><span>打开 →</span></div>
     </button>
+    ${topicUseHtml(t, esc)}
     <button class="pin-pin ${pinned ? 'on' : ''}" data-action="toggle-pin" data-pin="t:${esc(t.id)}" data-pin-icon="1" aria-pressed="${pinned ? 'true' : 'false'}" title="${pinned ? '取消总览固定' : '固定到总览'}">${pinned ? '★' : '☆'}</button>
     <button class="float-pin" data-action="float-tool" data-id="${esc(t.id)}" title="悬浮此工具" aria-label="悬浮 ${esc(t.title)}">⧉</button>
   </div>`;
@@ -98,6 +129,7 @@
         </div>
       </div>
       ${toolUseHtml(t, boards, cards, esc)}
+      ${topicUseHtml(t, esc)}
       <iframe src="${esc(url)}" title="${esc(t.title)} · 工作台内嵌" loading="eager" allow="clipboard-read; clipboard-write" onload="syncToolFrame(this)" onerror="this.style.display='none';var n=this.nextElementSibling;if(n){n.style.display='flex';}"></iframe>
       <div class="tool-embed-fallback" style="display:none">
         <div class="tool-embed-fallback-inner">

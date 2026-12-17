@@ -95,3 +95,5 @@
 
 [data-wb-module="toolbox"] .tool-use{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--bg2)}
 [data-wb-module="toolbox"] .tool-use-label{font-size:12px;color:var(--tx2)}
+
+[data-wb-module="toolbox"] .tool-topic-use{background:var(--panel2)}

@@ -10,10 +10,10 @@ window.WORKBENCH =
     "displayName": "守中致通",
     "nameEn": "Centered Flow",
     "shortName": "守中致通",
-    "version": "4.1.0-M5D67",
-    "stage": "v4.1-architecture",
+    "version": "4.2.0-M5D68",
+    "stage": "v4.2-topic-bridge",
     "updated": "2026-12-17",
-    "description": "守中致通（学业工作台）：一个总装面 + 三位能力域：解行相应（总台 + 六科；语文按册立文言文篇目卡，英语按文章类型，其他科按课本目录与知识板块）、巧传成范（17 工具 + 悬浮窗）、法依程式（建设区）；按逻辑链组织，不是第四位业务。",
+    "description": "守中致通（学业工作台）：一个总装面 + 三位能力域：解行相应（总台 + 六科 + 专题）、巧传成范（工具 + 悬浮窗）、法依程式（建设区 + 三桥）；按逻辑链组织。",
     "principle": "实用性 / 体系化 / 模块化 / 小型化 / 集成化 / 统一性"
   },
   "paths": {

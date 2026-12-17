@@ -3,7 +3,7 @@
    认不出的 hash 返回 missing，由 app.js 渲染「找不到」页，不静默跳总览。 */
 (function (WB) {
   'use strict';
-  var VIEWS = ['today', 'progress', 'methods', 'practice', 'periodic', 'knowledge', 'figures', 'board', 'toolbox', 'build', 'status', 'map'];
+  var VIEWS = ['today', 'progress', 'methods', 'practice', 'periodic', 'knowledge', 'figures', 'topic', 'board', 'toolbox', 'build', 'status', 'map'];
   var SECTIONS = ['logic', 'methods', 'views', 'labs', 'recite', 'write', 'read', 'answer', 'tax'];
 
   var ROUTES = VIEWS.map(function (id) {
@@ -13,6 +13,8 @@
     { kind: 'board', view: 'board', re: /^board\/([A-Z]{2}-B\d{2})$/, args: ['board'] },
     { kind: 'lab', view: 'lab', re: /^lab\/([A-Z]{2}-[A-Za-z0-9.-]+)$/, args: ['lab'] },
     { kind: 'subject', view: 'subject', re: /^subject\/([A-Z]{2})$/, args: ['subject'] },
+    { kind: 'topic', view: 'topic', re: /^subject\/([A-Z]{2})\/topic$/, args: ['subject'] },
+    { kind: 'topic', view: 'topic', re: /^topic\/([A-Z0-9][A-Z0-9-]*)$/, args: ['topic'] },
     { kind: 'subject-section', view: 'subject', re: /^subject\/([A-Z]{2})\/([a-z]+)$/, args: ['subject', 'sec'] },
     { kind: 'subview', view: 'subview', re: /^subview\/([a-z]+)$/, args: ['subview'] },
     { kind: 'figures', view: 'figures', re: /^figures(?:\/([A-Z]{2}))?$/, args: ['code'] },

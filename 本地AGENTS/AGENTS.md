@@ -54,7 +54,7 @@
 工作目录 `E:\高中系统工程\学业工作台\应用`：
 
 ```powershell
-pwsh scripts\build-all.ps1                    # 按 contracts/build-dag.json 重建（11 节点）
+pwsh scripts\build-all.ps1                    # 按 contracts/build-dag.json 重建（13 节点）
 pwsh scripts\build-all.ps1 -VerifyIdempotent  # 构建 + 两次产物哈希比对
 pwsh scripts\check-all.ps1                    # 21 项闸门，末行 FAIL 0 才可交付
 .\scripts\build-web.ps1                       # 仅用户明确要求部署导出包时运行
@@ -62,7 +62,7 @@ pwsh scripts\check-all.ps1                    # 21 项闸门，末行 FAIL 0 才
 
 `料` 更新后重刷考试事实层：在 `学业工作台` 目录运行 `node content\scripts\extract-exam.mjs`。
 
-- 闸门目录唯一源 `contracts\gate-catalog.json`，执行顺序看 `scripts\check-all.ps1`；现行 20 项。红项先修根因，不抬阈值；`check-payload` 硬上限只降不升。
+- 闸门目录唯一源 `contracts\gate-catalog.json`，执行顺序看 `scripts\check-all.ps1`；现行 21 项。红项先修根因，不抬阈值；`check-payload` 硬上限只降不升。
 - 生成物不手改：`src/data.js`（约 611 KB）、`data/quiz-bank/*`、`data/subview/*`、`data/card-book.js` 等由 `build-*` 生成。改内容改 `content/`，改口径改 `contracts/`，改考试资料改 `料` 后跑抽取。
 - `check-generated` 校验三份文档版本头：`本地AGENTS/现在.md` 前 24 行、`学业工作台/更新日志.md` 前 24 行、`本地AGENTS/工程现状.md` 前 16 行须含当前版本；改这些文件保留版本号。
 - 启动器：`启动学业工作台.cmd` 唯一桌面入口；`.cmd` 必须 CRLF 无 BOM 纯 ASCII；`.ps1` 必须 UTF8 带 BOM。
@@ -70,7 +70,7 @@ pwsh scripts\check-all.ps1                    # 21 项闸门，末行 FAIL 0 才
 
 ## 目录与文件
 
-- 顶层目录职责与编辑边界只认 `应用\docs\目录总账.md`；仓库/Obsidian 目录口径认根 `目录树.md`；改结构先改账。
+- 顶层目录职责与编辑边界只认 `应用\docs\目录总账.md`；仓库/Obsidian 目录口径认根 `目录树.md`；工程规划现行入口与历史边界认 `学业工作台\规划\治理索引.md`；改结构先改账。
 - 唯一源：知识库 `源\知识库\index.html`；建设区 `源\建设区\建设区.html`；工具箱 `工具链\巧传成范\site\index.html`（`127.0.0.1:8090`）；八台 `子台\` + `子台数据\`。`#toolbox` 在工作台内嵌 `toolEmbed` iframe（`?embed=1`），不跳独立站。
 - 新对话、新工具、新资料先落 `学业工作台\收件箱\YYYYMMDD-主题\`，带 `manifest.json`（`target`: knowledge/toolbox/build/app），由主线统一接入；不直接改旧工具箱，不另起产品目录。
 - 决策台账 `本地AGENTS\决策台账.md` 唯一，只追加不删旧；旧决策被推翻时在原条目标「已撤销」再写新条。追加：`python 本地AGENTS\.skills\project-memory-keeper\scripts\append_decision.py --title "..." --decision "..." --reason "..." --files "..."`。

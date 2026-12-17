@@ -1,92 +1,55 @@
 # 学业工作台 · 应用层
 
-当前版本：`4.1.0-M5D67`。三位一体是唯一产品形态：解行相应（知识库）、巧传成范（工具箱）、法依程式（建设区）；V4 新增「学情」学习驾驶舱，V4.1 在六科新增「考试」查阅栏（答题格式、考点辨析、知识表、语文必背 60 篇清单），并加教材口径闸门与学情导出归档入口。
+当前版本：`4.5.0-M5D71`。唯一产品形态是「一外壳 + 三位一体」：解行相应（知识库）、巧传成范（工具箱）、法依程式（建设区）；V4.5 新增 defer 只读联动层 `src/tri-rail.js`（解→行→相→应四步路径与各页三格联动栏，不计入同步载荷），并把「工程化」列为第七项原则。
 
 ## 唯一源与产物
 
 | 位置 | 角色 |
 | --- | --- |
-| `源/知识库/index.html` | 知识库源，单文件；不再经 `legacy/` 或 `知识库` junction |
+| `源/知识库/index.html` | 知识库源，单文件 |
 | `源/建设区/建设区.html` | 建设区源 |
-| `工具链/巧传成范/site/` | 工具箱静态源；含格式转换界面；`#toolbox` 下以 `?embed=1` 内嵌到工作台 |
+| `工具链/巧传成范/site/` | 工具箱静态源；`#toolbox` 下以 `?embed=1` 内嵌到工作台 |
 | `工具链/巧传成范/tools/doc-convert/` | 格式转换解析引擎（本机 Python CLI） |
 | `工具链/巧传成范/server/` | 工具箱本机服务（零依赖 Node，默认 8090） |
 | `应用/` | 工作台壳、数据、脚本、配置；主题令牌在 `应用/config/theme.css` |
 | `子台/`、`子台数据/` | 八台页面与数据底稿；构建时复制进 `网页版/zones/` |
-| `content/` | 内容源仓与索引；不直接发布 |
-| `网页版/` | 由 `build-web.ps1` 生成的静态副本，不手改 |
-| `发布/` | 只在用户明确要求部署时生成当前版本包 |
+| `content/` | 内容事实源仓与索引；不直接发布 |
+| `网页版/` | 仅由 `build-web.ps1` 生成的部署副本，不手改；当前是旧 M5D63 冻结副本，不参与本地运行，部署前重建 |
+| `发布/` | 只在用户明确要求部署时生成当前版本包；`发布/模块包/` 仅历史成品 |
 
-## 本版新增（4.1.0-M5D67 · V4.1 工程架构升级）
+## 现行架构（V4.5）
 
-- 学科页新增「考试」分栏 `#subject/<科>/exam`：六科答题格式、四科考点辨析、58 张学科知识表按需加载；语文额外给「高考必背 60 篇清单」。
-- 教材口径单一源 `contracts/curriculum-policy.json`：湖北省武汉市新高考口径、数学人教A版为主/B版仅补充、语文必背 60 篇（文言 20 + 诗词曲 40，古诗词诵读 19 首在列，沁园春·长沙为课内拓展）；新增 `check-policy.mjs` 为第 20 项闸门。
-- 学习记录 `append-note.mjs --from-progress <学情导出.json>` 可把 `#progress` 导出的 `workbench-progress/v1` 归档为复盘记录。
-- 新增 `docs/资源与内容架构.md`；子智能体复用原 V4 协调员与五条线完成只读审计（收件箱 `20261217-V4.1架构升级/`）。
-
-## 上一版新增（4.0.0-M5D66 · V4）
-
-- **学情驾驶舱 `#progress`**：六科看板（作答/正确率/错题待清/今日任务/今日课表/到期复习/语文必背）、今日执行、近 7 日作答节奏与「下一步先做哪件」；动作直达「练 5 题 / 看学科 / 必背 / 开始任务 / 开始复习」；支持「复制学习摘要」与「导出 JSON」，衔接 AI 补录。入口：总览页头「学情 · 周报」、侧栏「学情 · 周报」。
-- **学习记录 v2 与周报**：`study-backfill` 新写 `study-note/v2`（可选 `node/card/act/result/wrong/sec/due/plan`，旧 v1 行不改）；练错默认次日到期、同一节点连续错 +3 天；`应用/scripts/study-report.mjs` 只读 `记录.jsonl` 输出闭环率、首次正确率、D7 保持率并写 `week-YYYYWww.md`，空样本写 n/a。
-- **工程透明**：`contracts/gate-catalog.json` 登记全量 21 项闸门；法依程式「工程推进」面板显示全部 21 项目录，并标出构建期实测的契约/路径两项（其余由 `check-all.ps1` 统一跑，不把未跑写成 PASS）。
-- **性能与原则**：`cursor-fx.js`、`reading.js` 改 `defer` 守住首屏载荷预算；新增 `src/modules/progress.js` 与 `styles/module-progress.css`，模块契约、归属、渲染路径与 `check-modules` 顺序同步；七项原则机检 7/7 PASS。
-
-## 上一版（3.21.30-M5D65）
-
-- 学习闭环：今日课表每一节可一键转今日任务（也可用「课表转任务」批量转，不重复）；任务带学科，点「开始」直接进入对应学科页。
-- 今日推进跟随课表：总览默认选中今日课表当前/下一节的学科推荐，并在卡片上显示课表安排；推荐条目可一键「接到今日任务」。
-- 任务编辑器新增「关联学科」，手动任务也能开始即进入学科页；任务卡显示学科标签。
-- 七项原则独立 Skill：`本地AGENTS/.skills/principle-{practicality,systematic,modularity,minimalism,integration,unification,engineering}`，每条原则一份判据、机检命令、反例与变更记录；`workbench-evolve` 扫描加入学习记录、工作流运行和原则 Skill 状态，按反馈定位该改哪条 Skill。
-
-## 上一版（3.21.29-M5D64）
-- 学习入口收口：语文/英语学科页页头新增「必背 N / 应用文与续写 6 类」入口；语文必背仍在 `#subject/YW/recite`；教材目录（课本线）默认展开，数学/物理/化学/生物目录按章节显示；节页按钮纠正为「练本板块题」。
-- 练习按学科拆包：题库清单 `data/quiz-bank.js`（0.4 KB）+ 6 个分片 `data/quiz-bank/{yw,sx,yy,wl,hx,sw}.js`，按需加载；练习页显示六科题数（语文 41 / 数学 75 / 英语 49 / 物理 426 / 化学 245 / 生物 287，共 1123 题），`TK-` 题号按前两段正确归科。
-- 地图与路线：章序按中文章号排序（物理 1→2→3→4）；`#map/{code}/{chapter}/{section}` 改为 1 基 URL；篇名引号修复（`“探界者”钟扬`）；地图面包屑、节图链接、助手与配图灯箱均同步。
-- 配图：生物 18 张、数学 3 张、英语 46 张补挂 `secId`；`build-figures --check` 221 张 0 问题；资产裁剪为根图标 4 + 实验器材图标 37 + 配图 221。
-- 工具箱桥接：`tool-bridge.js` 学科码修正（语文 `YW`、英语 `YY`），生物实验卡 SW-03/04 章名对齐教材；课程表英语 11/12/1 月改为必修一范围。
-- 配图库 `#figures`（全科 221 张，筛选/搜索/大图+出处；侧栏「配图库」、解行相应页头、学科页页头与节详情可进）。
-- 页内助手 `src/assistant.js`（电脑 `Alt+Q` / 右下角 ◉；找 / 去 / 推荐 / 检查 / 回报；支持「配图库」「化学配图」）。**手机浏览器和部分输入法不响应 `Alt+Q`，请直接点右下角 ◉。**
-
-## 配图与资产口径
-
-- 配图权威清单：`content/knowledge/figures.json`（221 张）；生成器 `scripts/build-figures.mjs` 并输出 `data/figures.js` 与 `assets/figures/`。
-- 学科码 → 目录：`YW`=语文 `yw/`、`SX`=数学 `sx/`、`YY`=英语 `yy/`、`WL`=物理 `wl/`、`HX`=化学 `hx/`、`SW`=生物 `sw/`（运行时 `file` 字段已带目录前缀）。
-- 许可口径（2026-12-17 全量审计）：221 张全部为 CC BY / CC BY-SA / Public Domain / CC0 / ISC / MIT 或自绘，未发现教材扫描或科普站转载类来源；SVG 复核未见教材原文段落嵌入。外部来源缺 `source_url`、缺 `license`/`attribution`/`source` 时 `build-figures.mjs` 直接失败。
-- 如后续并入来源存疑的图，在 `figures.json` 条目写 `"internalOnly": true`（或许可含 NC/ND/unknown），配图卡片与详情会自动显示「仅内部学习」并注明不可对外再分发。
-- `assets/lab-icons/` 只保留 `data/labs.js` 的 `gearIcons` 实际引用的 37 枚；根图标只留 `app-icon` 四件（192/256/512/ico），旧的 `product-*` 多尺寸副本已删。
-- 资源按 `sectionId` 精确挂到节详情并优先显示深链；内容线四段卡补节锚到 35 条（其中 33 条有节锚）。
+- **总装壳 `应用/`**：加载、路由、主题、状态、页内助手与统一操作坞 `#wbDock`；`app.js` 不超 1,447 行基线（现 1,441 行），首屏同步脚本载荷不超 2,150,000 B（现 2,148,194 B，只降不升）。
+- **解行相应**：知识库、卡片、板块、学科、必背、配图库；节详情顶部为「解→行→相→应」四步路径（看结构 / 做本节题或先背本篇 / 连板块与卡 / 用方法与工具）。
+- **巧传成范**：工具卡按组展示；工具卡反挂主板块与专题；专题数据 `data/topic-tools.js` 反向索引；内嵌工具箱走 `?embed=1`。
+- **法依程式**：建设区 + 工程推进 + 三区三桥只读投影 + 人的系统（学习记录/工作流/未完成）；三桥唯一契约 `contracts/tri-bridge.json`。
+- **内容与口径**：内容源 `content/`（knowledge / exam / textbook / topics / indexes）；考试事实层 `content/exam/` 由 `extract-exam.mjs` 从 `料` 抽取；数学只认人教A版（2019）必修第一册，B 版仅方法补充；语文必背 60 篇以 `contracts/curriculum-policy.json` 为单一源（古诗词诵读 19 首在列）。
+- **联动与显示**：`src/tri-rail.js`（defer）只读 `ctx`/DOM 注入联动栏、四步路径、工具挂接与法依程式总览，不改模块数据；显示层统一 `styles/read.css` 与 `docs/信息显示与排版规范.md`，逻辑地图/结构图不放图片；动效只在 `styles/depth.css` 第 14 节。
+- **七项原则**：实用性 / 体系化 / 模块化 / 小型化 / 集成化 / 统一性 / 工程化；判据见 `docs/七项原则执行清单.md`，机检 `node scripts/check-modules.mjs`，七项独立 Skill 在 `本地AGENTS/.skills/principle-*`。
 
 ## 接手入口
 
-先读 `docs/目录总账.md`、`docs/七项原则执行清单.md`、`docs/风格契约.md`，再看 `contracts/module-contract.json`。任何模块改动后运行：
+先读 `本地AGENTS/上下文入口.md` 与 `本地AGENTS/工程现状.md`，再读 `docs/目录总账.md`、`docs/V4总体设计.md`、`docs/资源与内容架构.md`、`docs/系统工程总纲.md`、`docs/七项原则执行清单.md`；工程规划历史边界见 `学业工作台/规划/治理索引.md`；改动模块前看 `contracts/module-contract.json` 与 `contracts/module-ownership.json`。
+
+已退出的旧位置：`应用-v2/`、`legacy/`、根目录旧 `工具箱`/`巧传成范`/`知识库`/`法依程式` junction、`E:\Projects\utility-toolbox`、旧 `产出物/` 目录。不要往这些位置写东西，也不要恢复。
+
+## 构建与闸门（工作目录 `学业工作台\应用`）
 
 ```powershell
-python scripts/check-engineering-contract.py
+pwsh scripts\build-all.ps1 -VerifyIdempotent   # 按 contracts/build-dag.json 13 节点重建并校验幂等
+pwsh scripts\check-all.ps1                     # 21 项全量闸门，末行 FAIL 0 才可交付
+node scripts\check-modules.mjs                 # 模块门禁 + 七项原则机检 7/7
+node scripts\check-modules.mjs --only=工程化   # 单项：版本同源 / DAG 与闸门脚本 / 模块归属
+node scripts\check-payload.mjs                 # 首屏同步载荷硬上限
 ```
 
-检查覆盖版本、三源、子台打包、主题单一源、旧路径清零、模块契约与网页版完整性。
-
-已退出的旧位置：`应用-v2/`、`legacy/`、根目录 `工具箱` / `巧传成范` / `知识库` / `法依程式` junction、`E:\Projects\utility-toolbox`。不要再往这些位置写东西，也不要恢复。
-
-## 构建
-
-```powershell
-cd E:\高中系统工程\学业工作台\应用
-.\scripts\build-config.ps1
-.\scripts\build-web.ps1
-```
-
-`build-web.ps1` 会从 `源/` 与 `工具链/` 取源，生成 `网页版/`，执行盘符路径硬门禁，并生成 `SHA256SUMS.txt`。构建失败时先修源，不要手改 `网页版/`。
+- `check-generated` 校验 12 项生成物哈希与三份文档版本头（`本地AGENTS/现在.md` 前 24 行、`学业工作台/更新日志.md` 前 24 行、`本地AGENTS/工程现状.md` 前 16 行含当前版本）。
+- `check-render` 校验 34 条路径（含地图无图与结构图顺序）；`check-policy` 校验教材口径与考试事实层；`check-topics` 校验专题结构/引用/工具边。
+- `料` 更新后：在 `学业工作台` 目录运行 `node content\scripts\extract-exam.mjs` 刷新 `content/exam/` 事实层；改专题源后跑 `node scripts/check-topics.mjs`。
+- 生成物不手改：`src/data.js`、`data/quiz-bank/*`、`data/subview/*`、`data/topic-*.js`、`data/tri-bridge.js`、`src/engineering.js` 等由构建脚本生成。
 
 ## 部署与手机版
 
-- 线上部署只在用户明确说“要部署”时出包；每周最多一次，不自动部署。
-- 部署包只交当前版本；旧版本包、旧静态目录在确认新版可构建后删除。
-- 手机版只在用户明确要求检查/更新时处理；不随每次改动自动重做。
-- TRAE 负责上传、域名、HTTPS、访问控制；本机不持有线上凭据。
-
-## 边界
-
-- `源/知识库/index.html` 与 `网页版/` 的旧单文件/手机版历史包袱见 `更新日志.md`；题库正本已按学科拆分，首屏只带计数索引。
-- 格式转换的静态界面可随包发布，但解析依赖本机 `tools/doc-convert` 与工具箱服务；纯静态托管不能执行转换。
-- 任何新产物先放 `收件箱/`，由工作台统一接入；不再直接改旧工具箱或新建版本目录。
+- 线上部署只在用户明确要求时执行（每周最多一次），`build-web.ps1` 仅用于部署导出；不自动部署。
+- 手机版只在用户明确要求检查/更新时处理。
+- 任何新产物先落 `学业工作台/收件箱/YYYYMMDD-主题/` 并带 `manifest.json`，由主线统一验收接入；不直接改旧工具箱或新起产品目录。

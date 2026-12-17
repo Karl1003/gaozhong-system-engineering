@@ -22,7 +22,7 @@ node 本地AGENTS\.skills\workbench-evolve\scripts\evolve-scan.mjs
 
 - `学业工作台\工作台账\未完成.md` 的 `[开]` 项；
 - `学业工作台\工作台账\人机连接\*.md` 的问题件（同一现象出现两次才算模式）；
-- `学业工作台\工作台账\学习记录\记录.jsonl` 的真实学习反馈（错题、疑问、待办、复盘；由 `study-backfill` 写入）；
+- `学业工作台\工作台账\学习记录\记录.jsonl` 的真实学习反馈（错题、疑问、待办、复盘；由 `study-backfill` 写入；V4 新记录为 `study-note/v2`）；转化指标用 `node 学业工作台\应用\scripts\study-report.mjs --no-write` 读闭环率/首次正确率/D7 保持率，空样本不立项；
 - 体量：`src/data.js`、`src/app.js`、工具站 `app.js`；
 - `学业工作台\工作台账\工作流运行.jsonl` 的失败与慢步骤；
 - 六项原则 Skill（`principle-*`）是否存在、最近一次变更日期。
@@ -86,3 +86,4 @@ node 本地AGENTS\.skills\workbench-evolve\scripts\evolve-scan.mjs
 
 - 2026-12-15：建立循环；扫描脚本首版，接入未完成、人机连接与体量三项信号。
 - 2026-12-17：扫描扩展为六类信号（加入学习记录、工作流运行、原则 Skill 状态）；把原则类修改分流到六个 `principle-*` Skill。
+- 2026-12-17（V4）：学习记录升级 `study-note/v2`，观测增加周报三项转化指标（`study-report.mjs --no-write`）与 `#progress` 学情反馈；空样本写 n/a，不造数。

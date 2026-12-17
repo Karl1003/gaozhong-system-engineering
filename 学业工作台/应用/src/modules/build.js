@@ -73,18 +73,22 @@
 
   function engineeringPanel(esc, eng) {
     if (!eng) return '';
-    const gates = (Array.isArray(eng.gates) ? eng.gates : []).map((g) => {
+    const gateList = Array.isArray(eng.gates) ? eng.gates : [];
+    const liveCount = gateList.filter((g) => g.ok === true || g.ok === false).length;
+    const gates = gateList.map((g) => {
+      const live = g.ok === true || g.ok === false;
       const detail = g.id === 'contract'
         ? `${g.pass == null ? '—' : g.pass} 过 / ${g.fail == null ? '—' : g.fail} 不过`
         : `${g.fail == null ? '—' : g.fail} 不过 · ${g.warn == null ? 0 : g.warn} 提醒`;
-      return `<span class="pill ${g.ok ? 'teal' : 'rose'}">${esc(g.name)} ${esc(detail)}</span>`;
+      const cls = g.ok === true ? 'teal' : g.ok === false ? 'rose' : 'blue';
+      return `<span class="pill ${cls}" title="${esc(g.purpose || g.cmd || '')}">${esc(g.name)}${live ? ' · ' + esc(detail) : ''}</span>`;
     }).join('');
     const pending = Array.isArray(eng.pending) ? eng.pending : [];
     const shown = pending.slice(0, 6).map((p) => `<li><b>${esc(p.id || '')}</b>${esc(p.title || '')}${p.checkedAt ? `<span>${esc(String(p.checkedAt).replace(/（.*$/, ''))}</span>` : ''}</li>`).join('');
     const decisions = (Array.isArray(eng.decisions) ? eng.decisions : []).map((d) => `<li><b>${esc(d.date || '')}</b>${esc(d.title || '')}</li>`).join('');
     const at = eng.generatedAt ? String(eng.generatedAt).slice(0, 10) : '';
     return `<details class="card build-eng" open>
-      <summary><b>工程推进</b><span>${esc(eng.version || '')} · 生成 ${esc(at)} · 数字取自仓库，不手填</span><span class="fold-hint" aria-hidden="true"></span></summary>
+      <summary><b>工程推进</b><span>${esc(eng.version || '')} · 生成 ${esc(at)} · 全量闸门 ${gateList.length || liveCount} 项（构建期实测 ${liveCount} 项）· 数字取自仓库，不手填</span><span class="fold-hint" aria-hidden="true"></span></summary>
       <div class="build-eng-body">
         <div class="build-eng-gates">${gates}</div>
         <div class="build-eng-cols">

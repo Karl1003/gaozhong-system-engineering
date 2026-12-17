@@ -101,10 +101,17 @@ function readJson(file) {
 const workbench = readJson(join(app, 'config', 'workbench.json')) || {};
 const status = readJson(join(app, 'status.json')) || {};
 const version = status.version || read(join(app, 'VERSION')).trim();
+const catalog = (readJson(join(app, 'contracts', 'gate-catalog.json')) || {}).gates || [];
+const measured = gates();
+const byId = new Map(measured.map((g) => [g.id, g]));
+const allGates = catalog.map((c) => Object.assign({}, c, byId.get(c.id) || { ok: null }));
+measured.forEach((g) => { if (!catalog.some((c) => c.id === g.id)) allGates.push(g); });
 const payload = {
   generatedAt: (workbench.product && workbench.product.updated) || '',
   version,
-  gates: gates(),
+  gates: allGates,
+  liveGates: measured.length,
+  totalGates: allGates.length,
   pending: pendingItems(),
   decisions: decisions(3)
 };
@@ -113,6 +120,6 @@ const banner = '/* 守中致通 · 工程推进数据（build-engineering-status
 const body = `window.WB_ENGINEERING =\n${JSON.stringify(payload, null, 2)};\n`;
 writeFileSync(join(app, 'src', 'engineering.js'), banner + body, 'utf8');
 
-const g = payload.gates.map((x) => `${x.name} ${x.ok ? 'PASS' : 'FAIL'}`).join(' / ');
-console.log(`OK 工程推进数据：${version} · ${g} · 未完成 ${payload.pending.length} 条 · 决策 ${payload.decisions.length} 条`);
+const live = payload.gates.filter((x) => x.ok === true || x.ok === false).map((x) => `${x.name} ${x.ok ? 'PASS' : 'FAIL'}`).join(' / ');
+console.log(`OK 工程推进数据：${version} · 全量闸门 ${payload.totalGates} 项（构建期实测 ${payload.liveGates} 项：${live}）· 未完成 ${payload.pending.length} 条 · 决策 ${payload.decisions.length} 条`);
 if (!existsSync(join(app, 'src', 'engineering.js'))) process.exit(1);

@@ -621,6 +621,7 @@
         <p>排好今天的课表，把卡点记进速记；做完下一件，再看练习和复习。</p>
         <div class="overview-actions">
           <button class="btn" data-action="focus-next">开始下一件</button>
+          <button class="btn ghost" data-nav="progress">学情 · 周报</button>
           <button class="btn ghost" data-action="open-recite">背诵必背</button>
           <button class="btn ghost" data-nav="knowledge">解行相应</button>
           <button class="btn ghost" data-nav="practice">开一组练习</button>

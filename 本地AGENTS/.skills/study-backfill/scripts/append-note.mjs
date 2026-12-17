@@ -5,14 +5,21 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '../../../..');
-const DIR = path.join(ROOT, '学业工作台', '工作台账', '学习记录');
+const DIR_ARG = process.argv.indexOf('--dir');
+const DIR = DIR_ARG >= 0 && process.argv[DIR_ARG + 1] ? path.resolve(process.argv[DIR_ARG + 1]) : path.join(ROOT, '学业工作台', '工作台账', '学习记录');
 const JSONL = path.join(DIR, '记录.jsonl');
 const MARKDOWN = path.join(DIR, '学习记录.md');
 
 const SUBJECTS = ['YW', 'SX', 'YY', 'WL', 'HX', 'SW', 'ALL'];
 const KINDS = ['point', 'wrong', 'question', 'todo', 'review'];
+const ACTS = ['test', 'study', 'drill', 'review'];
+const RESULTS = ['right', 'wrong', 'partial', 'skip'];
+const WRONGS = ['concept', 'calc', 'direction', 'careless', 'none'];
 const SUB_NAME = { YW: '语文', SX: '数学', YY: '英语', WL: '物理', HX: '化学', SW: '生物', ALL: '通用' };
 const KIND_NAME = { point: '要点', wrong: '错题', question: '疑问', todo: '待办', review: '复盘' };
+const ACT_NAME = { test: '测', study: '学', drill: '练', review: '复习' };
+const RESULT_NAME = { right: '对', wrong: '错', partial: '部分', skip: '跳过' };
+const WRONG_NAME = { concept: '概念', calc: '计算', direction: '方向', careless: '粗心', none: '未归类' };
 
 const pad = n => String(n).padStart(2, '0');
 function dateParts(iso) {
@@ -24,7 +31,16 @@ function dateParts(iso) {
     stamp: `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`
   };
 }
-
+function shiftDate(dateStr, days) {
+  const d = new Date(dateStr + 'T12:00:00');
+  if (Number.isNaN(d.getTime())) return dateStr;
+  d.setDate(d.getDate() + days);
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+function cleanDate(v) {
+  const s = String(v || '').trim();
+  return /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(new Date(s + 'T12:00:00').getTime()) ? s : '';
+}
 function readInput() {
   const args = process.argv.slice(2);
   const idx = args.indexOf('--in');
@@ -41,7 +57,7 @@ function readInput() {
   return JSON.parse(raw);
 }
 
-function normalizePayload(payload, startSeq) {
+function normalizePayload(payload, startSeq, existing) {
   const items = Array.isArray(payload) ? payload : Array.isArray(payload?.notes) ? payload.notes : [payload];
   const out = [];
   items.forEach((item, i) => {
@@ -55,7 +71,7 @@ function normalizePayload(payload, startSeq) {
       : new Date().toISOString();
     const parts = dateParts(createdAt);
     const rec = {
-      schema: 'study-note/v1',
+      schema: 'study-note/v2',
       id: String(item.id || `sn-${parts.stamp}-${String(startSeq + i + 1).padStart(2, '0')}`),
       date: parts.date,
       time: parts.time,
@@ -68,6 +84,28 @@ function normalizePayload(payload, startSeq) {
       source: typeof item.source === 'string' && item.source ? item.source : 'ai-backfill'
     };
     if (typeof item.next === 'string' && item.next.trim()) rec.next = item.next.trim().slice(0, 500);
+    if (typeof item.node === 'string' && item.node.trim()) rec.node = item.node.trim().slice(0, 80);
+    if (typeof item.card === 'string' && item.card.trim()) rec.card = item.card.trim().slice(0, 80);
+    if (ACTS.includes(item.act)) rec.act = item.act;
+    if (RESULTS.includes(item.result)) rec.result = item.result;
+    if (WRONGS.includes(item.wrong)) rec.wrong = item.wrong;
+    else if (rec.result === 'wrong') rec.wrong = 'none';
+    if (item.sec !== undefined && item.sec !== null && Number.isFinite(Number(item.sec)) && Number(item.sec) >= 0) rec.sec = Math.round(Number(item.sec));
+    const due = cleanDate(item.due);
+    if (due) rec.due = due;
+    else if (rec.act === 'drill' && rec.result && rec.result !== 'right') {
+      const key = rec.node || rec.card || '';
+      let repeated = false;
+      if (key) {
+        const pool = existing.concat(out);
+        for (let j = pool.length - 1; j >= 0; j--) {
+          const old = pool[j];
+          if (old && old.schema === 'study-note/v2' && old.act === 'drill' && old.result === 'wrong' && (old.node || old.card) === key) { repeated = true; break; }
+        }
+      }
+      rec.due = shiftDate(rec.date, repeated ? 3 : 1);
+    }
+    if (item.plan === true || item.plan === 1 || item.plan === '1') rec.plan = 1;
     out.push(rec);
   });
   return out;
@@ -100,7 +138,16 @@ function renderMarkdown(records) {
     byDate.get(date).forEach(r => {
       const sm = SUB_NAME[r.subject] || '通用';
       const km = KIND_NAME[r.kind] || '要点';
-      lines.push(`- [${r.time}][${sm}][${km}] ${r.text}${r.done ? ' ~~已处理~~' : ''}`);
+      const extras = [];
+      if (r.act) extras.push(ACT_NAME[r.act] || r.act);
+      if (r.result) extras.push(RESULT_NAME[r.result] || r.result);
+      if (r.wrong) extras.push('错因:' + (WRONG_NAME[r.wrong] || r.wrong));
+      if (r.due) extras.push('到期 ' + r.due);
+      if (r.sec != null) extras.push(r.sec + ' 秒');
+      if (r.plan) extras.push('计划内');
+      lines.push(`- [${r.time}][${sm}][${km}]${extras.length ? ' · ' + extras.join(' / ') : ''} ${r.text}${r.done ? ' ~~已处理~~' : ''}`);
+      if (r.node) lines.push(`  - 节点：${r.node}${r.card ? ' · 卡：' + r.card : ''}`);
+      else if (r.card) lines.push(`  - 卡：${r.card}`);
       if (r.next) lines.push(`  - 下一步：${r.next}`);
       if (r.raw && r.raw !== r.text) lines.push(`  - 原话：${r.raw}`);
     });
@@ -113,7 +160,7 @@ function renderMarkdown(records) {
 try {
   const payload = readInput();
   const existing = readExisting();
-  const incoming = normalizePayload(payload, existing.length);
+  const incoming = normalizePayload(payload, existing.length, existing);
   const ids = new Set(existing.map(r => r.id));
   const contentKey = r => [r.date, r.subject, r.kind, r.text, r.raw || ''].join('|');
   const seenContent = new Set(existing.map(contentKey));

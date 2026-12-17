@@ -1,14 +1,14 @@
 {
   "schema": "workbench/capability-registry/v1",
   "generated": "2026-12-17",
-  "version": "3.21.30-M5D65",
+  "version": "4.0.0-M5D66",
   "counts": {
-    "modules": 16,
+    "modules": 17,
     "zones": 3,
     "tools": 17,
     "toolButtons": 896,
     "toolTables": 4,
-    "styles": 14,
+    "styles": 15,
     "skins": 0,
     "sharedApis": 8,
     "skills": 20,
@@ -113,6 +113,14 @@
       "kind": "view",
       "styleSlot": "K1",
       "version": "1.2.0"
+    },
+    {
+      "id": "progress",
+      "title": "学情",
+      "route": "#progress",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "4.0.0"
     },
     {
       "id": "subject",
@@ -363,6 +371,7 @@
     "module-build.css",
     "module-methods.css",
     "module-practice.css",
+    "module-progress.css",
     "module-status.css",
     "module-today.css",
     "module-toolbox.css",

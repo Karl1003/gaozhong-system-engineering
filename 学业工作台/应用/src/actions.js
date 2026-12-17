@@ -129,6 +129,18 @@ function handleAction(el){
     });
     return;
   }
+  if (action === 'progress-practice') {
+    const code = el.dataset.subject || '';
+    const subject = SUBJECT_CODE[code] || code || '全部';
+    startPractice({subject, limit: 5});
+    return;
+  }
+  if (action === 'progress-wrong') {
+    const code = el.dataset.subject || '';
+    const subject = SUBJECT_CODE[code] || code || '全部';
+    startPractice({subject, limit: 5, wrongOnly: true});
+    return;
+  }
   if (action === 'practice-start-board') {
     const boardId = document.getElementById('practiceBoard')?.value || '';
     startPractice({boardId, limit: 10});

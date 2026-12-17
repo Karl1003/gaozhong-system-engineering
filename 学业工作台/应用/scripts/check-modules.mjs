@@ -148,7 +148,7 @@ ok((app.match(/\n/g) || []).length + 1 <= APP_BASELINE, `app.js 不增长（基�
 ok((today.match(/\n/g) || []).length + 1 < 800, 'today line count < 800');
 ok(style.includes("el.getAttribute('data-wb-slot')") && style.includes('DEFAULTS[slot]'), 'style-lib slot resolution');
 
-const expectedOrder = ['src/data.js', 'src/registry.js', 'src/router.js', 'src/modules/today.js', 'src/modules/status.js', 'src/modules/methods.js', 'src/modules/practice.js', 'src/modules/practice-run.js', 'src/modules/board.js', 'src/modules/toolbox.js', 'src/modules/build.js', 'src/modules/knowledge.js', 'src/modules/card.js', 'src/modules/periodic.js', 'src/modules.index.js', 'src/app.js'];
+const expectedOrder = ['src/data.js', 'src/registry.js', 'src/router.js', 'src/modules/today.js', 'src/modules/progress.js', 'src/modules/status.js', 'src/modules/methods.js', 'src/modules/practice.js', 'src/modules/practice-run.js', 'src/modules/board.js', 'src/modules/toolbox.js', 'src/modules/build.js', 'src/modules/knowledge.js', 'src/modules/card.js', 'src/modules/periodic.js', 'src/modules.index.js', 'src/app.js'];
 const positions = expectedOrder.map(x => html.indexOf(x));
 ok(positions.every(p => p >= 0), 'index module script order');
 ok(positions.every((p, i) => i === 0 || p > positions[i - 1]), 'index script order ascending');

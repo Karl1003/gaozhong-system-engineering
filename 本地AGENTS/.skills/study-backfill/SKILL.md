@@ -25,7 +25,7 @@ description: 学习补录：用户在学习过程中发来零散学习信息（�
 
 台账目录：`E:\高中系统工程\学业工作台\工作台账\学习记录\`
 
-- `记录.jsonl`：唯一结构化源，一行一条 `study-note/v1`。
+- `记录.jsonl`：唯一结构化源，一行一条；2026-12-17 起新写入为 `study-note/v2`，旧 `study-note/v1` 行保持原样不改写。
 - `学习记录.md`：脚本自动生成的阅读视图，**不手改**。
 
 写入用技能脚本（从标准输入或 `--in <文件>` 读 JSON；一次可传数组）：
@@ -45,7 +45,28 @@ $payload = @'
 $payload | node 本地AGENTS\.skills\study-backfill\scripts\append-note.mjs
 ```
 
-脚本会自动补 `id`、`date`、`time`、`createdAt`、`schema`，去重重跑不会重复追加，并同步重写 `学习记录.md`。若用户粘贴了总览页「学习速记」导出的 JSON（`schema: workbench-study-notes/v1`）或复制出来的 Markdown 列表，先逐条映射成 `{subject, kind, text, raw, next?}` 再写入。
+脚本会自动补 `id`、`date`、`time`、`createdAt`、`schema: study-note/v2`，去重重跑不会重复追加，并同步重写 `学习记录.md`。若用户粘贴了总览页「学习速记」导出的 JSON（`schema: workbench-study-notes/v1`）或复制出来的 Markdown 列表，先逐条映射成 `{subject, kind, text, raw, next?}` 再写入。
+
+## v2 可选字段（全部可缺省，缺省不报错）
+
+| 字段 | 取值 | 说明 |
+| --- | --- | --- |
+| `node` / `card` | 字符串 | 关联考点节或卡片；没有把握就不填，不猜 |
+| `act` | `test` / `study` / `drill` / `review` | 学习动作：测/学/练/复习 |
+| `result` | `right` / `wrong` / `partial` / `skip` | 本次结果；用于周报首次正确率与保持率 |
+| `wrong` | `concept` / `calc` / `direction` / `careless` / `none` | `result=wrong` 时的错因；缺省落 `none` |
+| `sec` | 非负整数 | 本次用时（秒） |
+| `due` | `YYYY-MM-DD` | 下次复习日；`act=drill` 且答错未填时，默认次日，同一 node/card 连续错则 +3 天 |
+| `plan` | `1` 或省略 | 是否属于学习计划内 |
+
+## 周报（V4 新增）
+
+```powershell
+cd E:\高中系统工程
+node 学业工作台\应用\scripts\study-report.mjs
+```
+
+默认读 `记录.jsonl`，写 `工作台账\学习记录\week-YYYYWww.md`，末行输出一行 JSON：`closedLoopRate`（闭环率：本周 due 到期记录中已完成的比例）、`firstTryAccuracy`（首次正确率）、`d7Retention`（D7 保持率）；无样本记 `null`/`n/a`，不编数。测试时可用 `--in 文件.jsonl --out 输出.md --today YYYY-MM-DD --no-write`。
 
 ## 规则
 

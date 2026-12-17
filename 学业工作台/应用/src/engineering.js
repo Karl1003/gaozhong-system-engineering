@@ -2,11 +2,27 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-17",
-  "version": "3.21.30-M5D65",
+  "version": "4.0.0-M5D66",
   "gates": [
+    {
+      "id": "generated",
+      "name": "生成物与源一致",
+      "cmd": "node scripts/check-generated.mjs",
+      "purpose": "十项生成物哈希一致与三份文档版本同步",
+      "ok": null
+    },
+    {
+      "id": "config",
+      "name": "配置同步与缓存哈希",
+      "cmd": "pwsh -File scripts/build-config.ps1",
+      "purpose": "版本三处同步，入口脚本与样式 ?v= 按内容哈希重写",
+      "ok": null
+    },
     {
       "id": "contract",
       "name": "模块契约",
+      "cmd": "python scripts/check-engineering-contract.py",
+      "purpose": "每个模块 source/style/data/acceptance 齐全且文件存在",
       "pass": 66,
       "fail": 0,
       "ok": true
@@ -14,11 +30,120 @@ window.WB_ENGINEERING =
     {
       "id": "paths",
       "name": "盘符路径",
+      "cmd": "node scripts/check-paths.mjs",
+      "purpose": "代码与页面无盘符绝对路径、无退场路径",
       "fail": 0,
-      "warn": 98,
+      "warn": 99,
       "ok": true
+    },
+    {
+      "id": "numbers",
+      "name": "数字单一源",
+      "cmd": "node scripts/check-numbers.mjs",
+      "purpose": "计数只从 data.js manifest 派生，源码不写死数字",
+      "ok": null
+    },
+    {
+      "id": "render",
+      "name": "渲染与编号",
+      "cmd": "node scripts/check-render.mjs",
+      "purpose": "首屏必画；主路径可见文本不出现实体编号",
+      "ok": null
+    },
+    {
+      "id": "bases",
+      "name": "六基底",
+      "cmd": "node scripts/check-bases.mjs",
+      "purpose": "六基底字段齐全、配方 100%，令牌只在基底块定义",
+      "ok": null
+    },
+    {
+      "id": "style-diff",
+      "name": "风格差异",
+      "cmd": "node scripts/check-style-diff.mjs",
+      "purpose": "六基底两两至少 3 项差异",
+      "ok": null
+    },
+    {
+      "id": "motion",
+      "name": "动效",
+      "cmd": "node scripts/check-motion.mjs",
+      "purpose": "单一动效实现，减弱动效完整复位",
+      "ok": null
+    },
+    {
+      "id": "subview",
+      "name": "归属",
+      "cmd": "node scripts/check-subview-attribution.mjs",
+      "purpose": "模型视图按学科切片，各科 own 与跨科合计等于总数",
+      "ok": null
+    },
+    {
+      "id": "actions",
+      "name": "动作",
+      "cmd": "node scripts/check-actions.mjs",
+      "purpose": "src 中每个 data-action 已登记、导航目标已注册",
+      "ok": null
+    },
+    {
+      "id": "contrast",
+      "name": "对比度",
+      "cmd": "node scripts/check-contrast.js",
+      "purpose": "日/夜与各基底文字对比度 20 组达标",
+      "ok": null
+    },
+    {
+      "id": "modules",
+      "name": "模块大小",
+      "cmd": "node scripts/check-modules.mjs",
+      "purpose": "模块契约与六项原则机检 6/6",
+      "ok": null
+    },
+    {
+      "id": "budget",
+      "name": "首屏预算",
+      "cmd": "node scripts/check-budget.mjs",
+      "purpose": "data.js 体积/解析耗时与题库按需分片达标",
+      "ok": null
+    },
+    {
+      "id": "refs",
+      "name": "引用",
+      "cmd": "node scripts/check-refs.mjs",
+      "purpose": "工具/板块/卡/方法/节全表交叉引用无悬空",
+      "ok": null
+    },
+    {
+      "id": "payload",
+      "name": "载荷",
+      "cmd": "node scripts/check-payload.mjs",
+      "purpose": "入口同步脚本总字节与重块不超硬上限",
+      "ok": null
+    },
+    {
+      "id": "state",
+      "name": "状态源",
+      "cmd": "node scripts/check-state.mjs",
+      "purpose": "localStorage 键登记 100%，导出导入字节一致",
+      "ok": null
+    },
+    {
+      "id": "content",
+      "name": "内容契约",
+      "cmd": "node ../content/scripts/validate-content.mjs",
+      "purpose": "内容计数与哈希符合 content/manifest.json",
+      "ok": null
+    },
+    {
+      "id": "library",
+      "name": "库同步",
+      "cmd": "node scripts/check-library-sync.mjs",
+      "purpose": ".gitignore 与 Obsidian 隐藏同一批目录",
+      "ok": null
     }
   ],
+  "liveGates": 2,
+  "totalGates": 19,
   "pending": [
     {
       "id": "U-02",
@@ -312,7 +437,7 @@ window.WB_ENGINEERING =
       "id": "U-83",
       "title": "法依程式与工程面板可见性（2026-12-17 智能体巡检立）",
       "tag": "开",
-      "checkedAt": "2026-12-17（face 已刷新，面板闸门未扩）"
+      "checkedAt": "2026-12-17（全量目录可见性已补；法治台账入口与 U-21 残留仍待做）"
     },
     {
       "id": "U-84",
@@ -324,10 +449,27 @@ window.WB_ENGINEERING =
       "id": "U-85",
       "title": "六项原则 Skill 等待真实学习反馈触发首轮迭代（2026-12-17 立）",
       "tag": "开",
-      "checkedAt": "2026-12-17（未触发更新）"
+      "checkedAt": "2026-12-17（v2 与周报已落地，未触发 Skill 更新）"
+    },
+    {
+      "id": "U-86",
+      "title": "V4 学情驾驶舱等待真实使用反馈（2026-12-17 立）",
+      "tag": "开",
+      "checkedAt": "2026-12-17（功能落地，待真实使用）"
+    },
+    {
+      "id": "U-87",
+      "title": "V4 子智能体审计待逐条收口（2026-12-17 立）",
+      "tag": "开",
+      "checkedAt": "2026-12-17（清单已登记，未开始逐条收口）"
     }
   ],
   "decisions": [
+    {
+      "date": "2026-12-17",
+      "title": "V4 学习操作系统升级（M5D66）",
+      "decision": "升 `4.0.0-M5D66`，以「学情闭环、工程透明、内容治理、反馈自进化」四梁推进 V4：新增只读本机状态的 `#progress` 学情驾驶舱；学习记录新写 `study-note/v2` 并配 `study-report.mjs` 周报；法依程式工程面板读 `contracts/gate-catalog.json` 展示全量 19 项闸门目录（构建期只实测契约/路径，不把未跑写成 PASS）；`docs/V4总体设计.md` 为 V4 总纲，六项原则执行清单升 v1.2。"
+    },
     {
       "date": "2026-12-17",
       "title": "学习计划闭环与六项原则 Skill（M5D65）",
@@ -337,11 +479,6 @@ window.WB_ENGINEERING =
       "date": "2026-12-17",
       "title": "学业工作台学习入口与题库分片（M5D64）",
       "decision": "学科页默认显示课本目录并给语文必背/英语应用文入口；题库拆为清单+6 学科分片按需加载；地图 URL 改 1 基；配图许可审计与补挂 secId；六项原则巡检问题登记未完成 U-80～U-84，不擅自删源。"
-    },
-    {
-      "date": "2026-12-17",
-      "title": "配图库、页内助手与资源按节挂载（M5D63）",
-      "decision": "配图作为解行相应当料归入 #figures 配图库（侧栏/解行相应/学科页/节详情四入口，全量随包）；页内助手作为壳层能力 defer 加载（不改 app.js、不写 localStorage）；资源地图产物必须带 sectionId 并在节详情按节号精确挂载，不以标题猜测为主。"
     }
   ]
 };

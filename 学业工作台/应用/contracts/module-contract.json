@@ -476,6 +476,20 @@
       ]
     },
     {
+      "id": "view.progress",
+      "kind": "view",
+      "name": "学情驾驶舱",
+      "role": "六科学情、周报与下一步",
+      "source": "应用/src/modules/progress.js",
+      "style": "应用/styles/module-progress.css",
+      "data": "应用/src/data.js",
+      "acceptance": [
+        "只读本机 localStorage 聚合六科作答、错题、任务、课表、复习与速记",
+        "给出可点击的下一步动作：开始任务、开始复习、按科练 5 题、按科清错题、复制学习摘要、导出 JSON",
+        "空态不造数、不报错；root 写入 data-wb-module/data-wb-slot"
+      ]
+    },
+    {
       "id": "view.status",
       "kind": "view",
       "name": "状态面板",

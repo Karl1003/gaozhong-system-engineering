@@ -1,8 +1,8 @@
 /* 守中致通 · 工程推进数据（build-engineering-status.mjs 生成，勿手改） */
 window.WB_ENGINEERING =
 {
-  "generatedAt": "2026-12-17",
-  "version": "4.8.0-M5D77",
+  "generatedAt": "2026-12-18",
+  "version": "4.8.1-M5D78",
   "gates": [
     {
       "id": "generated",

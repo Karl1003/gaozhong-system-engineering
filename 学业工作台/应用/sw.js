@@ -1,22 +1,65 @@
 const SCOPE = self.registration.scope;
 const CORE = ['./', './index.html', './manifest.webmanifest', './VERSION'].map((p) => new URL(p, SCOPE).href);
-let CACHE_NAME = 'szt-shell-v1';
+const META_CACHE = 'szt-meta';
+const META_URL = new URL('__cache_name__', SCOPE).href;
+const FALLBACK_CACHE = 'szt-shell-v1';
+let cacheNamePromise = null;
 
-async function resolveCacheName() {
+function cacheNameFromVersion(text) {
+  const v = String(text || '').trim().replace(/[^0-9A-Za-z._-]/g, '_');
+  return v ? 'szt-shell-' + v : '';
+}
+
+async function readStoredCacheName() {
   try {
-    const res = await fetch(new URL('VERSION', SCOPE).href, { cache: 'no-store' });
-    if (res.ok) {
-      const v = (await res.text()).trim().replace(/[^0-9A-Za-z._-]/g, '_');
-      if (v) return 'szt-shell-' + v;
+    const meta = await caches.open(META_CACHE);
+    const res = await meta.match(META_URL);
+    if (res) {
+      const name = (await res.text()).trim();
+      if (name) return name;
     }
   } catch (e) {}
-  return CACHE_NAME;
+  return '';
+}
+
+async function rememberCacheName(name) {
+  try {
+    const meta = await caches.open(META_CACHE);
+    await meta.put(META_URL, new Response(name, { status: 200, headers: { 'Content-Type': 'text/plain' } }));
+  } catch (e) {}
+}
+
+async function fetchCacheName() {
+  try {
+    const res = await fetch(new URL('VERSION', SCOPE).href, { cache: 'no-store' });
+    if (res.ok) return cacheNameFromVersion(await res.text());
+  } catch (e) {}
+  return '';
+}
+
+async function getCacheName() {
+  if (!cacheNamePromise) {
+    cacheNamePromise = (async () => {
+      const stored = await readStoredCacheName();
+      if (stored) return stored;
+      const fetched = await fetchCacheName();
+      if (fetched) {
+        await rememberCacheName(fetched);
+        return fetched;
+      }
+      return FALLBACK_CACHE;
+    })();
+  }
+  return cacheNamePromise;
 }
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
-    CACHE_NAME = await resolveCacheName();
-    const cache = await caches.open(CACHE_NAME);
+    const fresh = await fetchCacheName();
+    const name = fresh || (await readStoredCacheName()) || FALLBACK_CACHE;
+    await rememberCacheName(name);
+    cacheNamePromise = Promise.resolve(name);
+    const cache = await caches.open(name);
     const indexUrl = new URL('./index.html', SCOPE).href;
     const urls = new Set(CORE);
     try {
@@ -43,8 +86,9 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
+    const current = await getCacheName();
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k.startsWith('szt-shell-') && k !== CACHE_NAME).map((k) => caches.delete(k)));
+    await Promise.all(keys.filter((k) => k.startsWith('szt-shell-') && k !== current).map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
 });
@@ -58,7 +102,7 @@ async function trimCache(cache, max = 420) {
 async function putCache(req, res) {
   if (!res || !res.ok || res.type === 'opaque') return;
   try {
-    const cache = await caches.open(CACHE_NAME);
+    const cache = await caches.open(await getCacheName());
     await cache.put(req, res.clone());
     await trimCache(cache);
   } catch (e) {}
@@ -68,18 +112,18 @@ async function networkFirst(req, indexUrl) {
   try {
     const res = await fetch(req);
     if (res && res.ok) {
-      const cache = await caches.open(CACHE_NAME);
+      const cache = await caches.open(await getCacheName());
       await cache.put(indexUrl, res.clone());
     }
     return res;
   } catch (e) {
-    const cache = await caches.open(CACHE_NAME);
+    const cache = await caches.open(await getCacheName());
     return (await cache.match(req)) || (await cache.match(indexUrl)) || (await cache.match(new URL('./index.html', SCOPE).href)) || Response.error();
   }
 }
 
 async function staleWhileRevalidate(req) {
-  const cache = await caches.open(CACHE_NAME);
+  const cache = await caches.open(await getCacheName());
   const cached = await cache.match(req);
   const network = fetch(req).then((res) => { putCache(req, res); return res; }).catch(() => null);
   if (cached) return cached;

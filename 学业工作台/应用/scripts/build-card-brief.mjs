@@ -9,7 +9,7 @@ const stripLen = (s) => String(s || '').replace(/[\s\p{P}]/gu, '').length;
 
 const LEGACY_NO_SECID = {
   why: 'U-51 存量样板在节次口径之前写成；补上 secId 后逐条从本名单删除',
-  ids: ['SX-GN-315', 'SX-GN-006', 'SX-GN-003', 'SX-GN-005', 'SX-GN-004', 'SX-GN-116', 'SX-GN-118', 'SX-C-1225', 'SX-GN-028', 'SX-C-1255', 'SX-C-1256', 'HX-C-0754', 'HX-C-0755', 'HX-C-0757', 'HX-C-0758', 'HX-C-0760', 'HX-C-0761', 'HX-C-0762', 'HX-C-0765', 'HX-C-0767', 'HX-GN-197', 'WL-GN-040', 'WL-GN-017', 'WL-GN-059', 'WL-GN-060', 'WL-GN-054', 'WL-GN-056', 'WL-GN-065', 'WL-C-1145', 'WL-C-1125']
+  ids: ['HX-C-0765', 'HX-C-0767']
 };
 
 const brief = readJson('content/knowledge/card-brief.json');
@@ -81,7 +81,8 @@ for (const it of res.items || []) {
     startEnd: it.startEnd || '',
     usage: it.usage || '',
     license: it.license || '',
-    note: it.note || ''
+    sectionId: it.sectionId || '',
+    depth: it.depth || ''
   };
 }
 

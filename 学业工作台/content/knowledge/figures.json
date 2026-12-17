@@ -1,7 +1,7 @@
 {
- "version": "v2",
- "updated": "2026-12-16",
- "note": "配图唯一源：id/file/src/许可齐全才算并库；来源与许可见 收件箱/20261214-必修一配图-v2/来源与许可.md；2026-12-15 并入 Commons v3 共 9 件，许可与直链见 收件箱/20261214-必修一配图-v3/许可-commons.md",
+ "version": "v3",
+ "updated": "2026-12-17",
+ "note": "配图唯一源：id/file/src/许可齐全才算并库；2026-12-14/15/16 旧批次见收件箱/20261214-必修一配图-v2 与 v3；2026-12-17 并入马维斯数据：自绘矢量图（MIT）、语文英语视觉素材与器材/模型示意图（Commons 明确许可），许可与作者逐条记在每张图 license/attribution/source_url 字段。",
  "items": [
   {
    "id": "ch-na",
@@ -1557,6 +1557,2326 @@
    "source_url": "https://commons.wikimedia.org/wiki/File:Animal_mitochondrion_diagram_en.svg",
    "license": "Public domain",
    "attribution": "Mariana Ruiz Villarreal LadyofHats，Public domain（Wikimedia Commons）"
+  },
+  {
+   "id": "hx-ball-ch4",
+   "title": "甲烷球棍模型",
+   "subject": "HX",
+   "kind": "structure",
+   "shows": "甲烷：正四面体，碳氢键",
+   "tags": [
+    "甲烷",
+    "正四面体",
+    "球棍模型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "hx-ball-ch4.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-ball-co2",
+   "title": "二氧化碳球棍模型",
+   "subject": "HX",
+   "kind": "structure",
+   "shows": "二氧化碳：直线形，碳氧双键",
+   "tags": [
+    "二氧化碳",
+    "直线形",
+    "球棍模型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "hx-ball-co2.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-ball-diamond",
+   "title": "金刚石球棍模型",
+   "subject": "HX",
+   "kind": "structure",
+   "shows": "金刚石：空间网状碳原子",
+   "tags": [
+    "金刚石",
+    "晶体",
+    "球棍模型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "hx-ball-diamond.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-ball-h2o",
+   "title": "水分子球棍模型",
+   "subject": "HX",
+   "kind": "structure",
+   "shows": "水：V 形，氧氢键",
+   "tags": [
+    "水",
+    "氢键",
+    "球棍模型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "hx-ball-h2o.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-ball-nacl",
+   "title": "氯化钠晶体模型",
+   "subject": "HX",
+   "kind": "structure",
+   "shows": "氯化钠：钠离子与氯离子",
+   "tags": [
+    "氯化钠",
+    "离子晶体",
+    "球棍模型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "hx-ball-nacl.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-ball-nh3",
+   "title": "氨分子球棍模型",
+   "subject": "HX",
+   "kind": "structure",
+   "shows": "氨：三角锥形，氮氢键",
+   "tags": [
+    "氨",
+    "三角锥",
+    "球棍模型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "hx-ball-nh3.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-struct-acetic-acid",
+   "title": "乙酸结构式",
+   "subject": "HX",
+   "kind": "structure",
+   "shows": "乙酸：羧基与甲基",
+   "tags": [
+    "乙酸",
+    "羧酸",
+    "官能团"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "hx-struct-acetic-acid.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-struct-benzene",
+   "title": "苯结构式",
+   "subject": "HX",
+   "kind": "structure",
+   "shows": "苯：六元环与离域大 π 键",
+   "tags": [
+    "苯",
+    "芳香烃",
+    "结构式"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "hx-struct-benzene.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-struct-ethanol",
+   "title": "乙醇结构式",
+   "subject": "HX",
+   "kind": "structure",
+   "shows": "乙醇：羟基与乙基",
+   "tags": [
+    "乙醇",
+    "醇",
+    "官能团"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "hx-struct-ethanol.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-struct-ethyl-acetate",
+   "title": "乙酸乙酯结构式",
+   "subject": "HX",
+   "kind": "structure",
+   "shows": "乙酸乙酯：酯基与乙基",
+   "tags": [
+    "乙酸乙酯",
+    "酯化",
+    "官能团"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "hx-struct-ethyl-acetate.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-struct-glucose",
+   "title": "葡萄糖开链结构",
+   "subject": "HX",
+   "kind": "structure",
+   "shows": "葡萄糖：多羟基醛",
+   "tags": [
+    "葡萄糖",
+    "还原糖",
+    "结构式"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "hx-struct-glucose.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-struct-glycine",
+   "title": "甘氨酸结构式",
+   "subject": "HX",
+   "kind": "structure",
+   "shows": "甘氨酸：氨基与羧基",
+   "tags": [
+    "甘氨酸",
+    "氨基酸",
+    "两性"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "hx-struct-glycine.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "sw-self-animal-cell",
+   "title": "动物细胞结构",
+   "subject": "SW",
+   "kind": "structure",
+   "shows": "动物细胞：细胞膜、细胞质、细胞核",
+   "tags": [
+    "动物细胞",
+    "细胞结构"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "sw-self-animal-cell.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/sw"
+  },
+  {
+   "id": "sw-self-plant-cell",
+   "title": "植物细胞结构",
+   "subject": "SW",
+   "kind": "structure",
+   "shows": "植物细胞：细胞壁、叶绿体、液泡",
+   "tags": [
+    "植物细胞",
+    "细胞结构"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "sw-self-plant-cell.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/sw"
+  },
+  {
+   "id": "yy-mouth-v01",
+   "title": "元音口型 /i长/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "元音音素 /i长/：舌位与唇形示意",
+   "tags": [
+    "音标",
+    "元音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-v01.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-v02",
+   "title": "元音口型 /I/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "元音音素 /I/：舌位与唇形示意",
+   "tags": [
+    "音标",
+    "元音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-v02.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-v03",
+   "title": "元音口型 /e/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "元音音素 /e/：舌位与唇形示意",
+   "tags": [
+    "音标",
+    "元音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-v03.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-v04",
+   "title": "元音口型 /æ/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "元音音素 /æ/：舌位与唇形示意",
+   "tags": [
+    "音标",
+    "元音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-v04.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-v05",
+   "title": "元音口型 /a长/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "元音音素 /a长/：舌位与唇形示意",
+   "tags": [
+    "音标",
+    "元音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-v05.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-v06",
+   "title": "元音口型 /v/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "元音音素 /v/：舌位与唇形示意",
+   "tags": [
+    "音标",
+    "元音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-v06.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-v07",
+   "title": "元音口型 /o长/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "元音音素 /o长/：舌位与唇形示意",
+   "tags": [
+    "音标",
+    "元音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-v07.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-v08",
+   "title": "元音口型 /u长/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "元音音素 /u长/：舌位与唇形示意",
+   "tags": [
+    "音标",
+    "元音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-v08.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-v09",
+   "title": "元音口型 /ə/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "元音音素 /ə/：舌位与唇形示意",
+   "tags": [
+    "音标",
+    "元音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-v09.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-v10",
+   "title": "元音口型 /ɜː/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "元音音素 /ɜː/：舌位与唇形示意",
+   "tags": [
+    "音标",
+    "元音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-v10.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-v11",
+   "title": "元音口型 /ɒ/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "元音音素 /ɒ/：舌位与唇形示意",
+   "tags": [
+    "音标",
+    "元音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-v11.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-v12",
+   "title": "元音口型 /ʊ/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "元音音素 /ʊ/：舌位与唇形示意",
+   "tags": [
+    "音标",
+    "元音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-v12.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-v13",
+   "title": "元音口型 /e-ɪ/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "元音音素 /e-ɪ/：舌位与唇形示意",
+   "tags": [
+    "音标",
+    "元音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-v13.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-v14",
+   "title": "元音口型 /a-ɪ/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "元音音素 /a-ɪ/：舌位与唇形示意",
+   "tags": [
+    "音标",
+    "元音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-v14.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-v15",
+   "title": "元音口型 /ɔ-ɪ/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "元音音素 /ɔ-ɪ/：舌位与唇形示意",
+   "tags": [
+    "音标",
+    "元音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-v15.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-v16",
+   "title": "元音口型 /a-ʊ/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "元音音素 /a-ʊ/：舌位与唇形示意",
+   "tags": [
+    "音标",
+    "元音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-v16.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-v17",
+   "title": "元音口型 /ə-ʊ/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "元音音素 /ə-ʊ/：舌位与唇形示意",
+   "tags": [
+    "音标",
+    "元音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-v17.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-v18",
+   "title": "元音口型 /ɪ-ə/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "元音音素 /ɪ-ə/：舌位与唇形示意",
+   "tags": [
+    "音标",
+    "元音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-v18.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-v19",
+   "title": "元音口型 /e-ə/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "元音音素 /e-ə/：舌位与唇形示意",
+   "tags": [
+    "音标",
+    "元音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-v19.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-v20",
+   "title": "元音口型 /ʊ-ə/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "元音音素 /ʊ-ə/：舌位与唇形示意",
+   "tags": [
+    "音标",
+    "元音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-v20.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c01",
+   "title": "辅音口型 /p/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /p/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c01.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c02",
+   "title": "辅音口型 /b/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /b/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c02.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c03",
+   "title": "辅音口型 /θ/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /θ/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c03.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c04",
+   "title": "辅音口型 /ð/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /ð/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c04.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c05",
+   "title": "辅音口型 /ʃ/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /ʃ/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c05.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c06",
+   "title": "辅音口型 /v/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /v/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c06.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c07",
+   "title": "辅音口型 /t/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /t/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c07.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c08",
+   "title": "辅音口型 /d/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /d/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c08.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c09",
+   "title": "辅音口型 /k/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /k/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c09.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c10",
+   "title": "辅音口型 /ɡ/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /ɡ/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c10.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c11",
+   "title": "辅音口型 /f/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /f/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c11.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c12",
+   "title": "辅音口型 /s/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /s/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c12.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c13",
+   "title": "辅音口型 /z/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /z/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c13.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c14",
+   "title": "辅音口型 /ʒ/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /ʒ/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c14.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c15",
+   "title": "辅音口型 /h/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /h/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c15.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c16",
+   "title": "辅音口型 /tʃ/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /tʃ/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c16.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c17",
+   "title": "辅音口型 /dʒ/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /dʒ/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c17.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c18",
+   "title": "辅音口型 /m/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /m/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c18.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c19",
+   "title": "辅音口型 /n/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /n/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c19.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c20",
+   "title": "辅音口型 /ŋ/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /ŋ/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c20.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c21",
+   "title": "辅音口型 /l/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /l/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c21.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c22",
+   "title": "辅音口型 /r/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /r/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c22.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c23",
+   "title": "辅音口型 /j/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /j/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c23.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-mouth-c24",
+   "title": "辅音口型 /w/",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "辅音音素 /w/：发音部位示意",
+   "tags": [
+    "音标",
+    "辅音",
+    "口型"
+   ],
+   "source": "资源线自绘矢量图（MIT）",
+   "source_url": "",
+   "license": "MIT",
+   "attribution": "资源线自绘",
+   "file": "yy-mouth-c24.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yw-great-wall",
+   "title": "长城雄关",
+   "subject": "YW",
+   "kind": "photo",
+   "shows": "长城沿山脊延伸的实景",
+   "tags": [
+    "长城",
+    "实景"
+   ],
+   "source": "Wikimedia Commons（马维斯数据）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3ABadaling%20China%20Great-Wall-of-China-07.jpg",
+   "license": "CC BY-SA 3.0",
+   "attribution": "CEphoto, Uwe Aranas",
+   "file": "yw-great-wall.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yw"
+  },
+  {
+   "id": "yw-ink-landscape-1",
+   "title": "水墨山水一",
+   "subject": "YW",
+   "kind": "concept",
+   "shows": "中国传统水墨山水",
+   "tags": [
+    "山水",
+    "水墨"
+   ],
+   "source": "Wikimedia Commons（马维斯数据）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AChinese%20landscape%20screen.jpg",
+   "license": "Public domain",
+   "attribution": "Ike no Taiga",
+   "file": "yw-ink-landscape-1.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yw"
+  },
+  {
+   "id": "yw-ink-landscape-2",
+   "title": "水墨山水二",
+   "subject": "YW",
+   "kind": "concept",
+   "shows": "中国传统山水立轴",
+   "tags": [
+    "山水",
+    "水墨"
+   ],
+   "source": "Wikimedia Commons（马维斯数据）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AZhang%20Yin%20-%20Landscape%20%2C%20Chinese%20hanging%20scroll%20painting%2C%20ink%20and%20colour%20on%20silk%2C%2099%20x%2034cm.jpg",
+   "license": "Public domain",
+   "attribution": "Zhang Yin",
+   "file": "yw-ink-landscape-2.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yw"
+  },
+  {
+   "id": "yw-plum-blossoms",
+   "title": "墨梅图",
+   "subject": "YW",
+   "kind": "concept",
+   "shows": "中国传统墨梅图",
+   "tags": [
+    "梅花",
+    "水墨"
+   ],
+   "source": "Wikimedia Commons（马维斯数据）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AChen%20Lu-Plum%20Blossoms.jpg",
+   "license": "Public domain",
+   "attribution": "Chen Lu (陳錄)",
+   "file": "yw-plum-blossoms.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yw"
+  },
+  {
+   "id": "yy-ipa-consonants",
+   "title": "英语辅音表",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "英语国际音标辅音表",
+   "tags": [
+    "音标",
+    "辅音",
+    "图表"
+   ],
+   "source": "Wikimedia Commons（马维斯数据）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AIPA%20consonants%202005.png",
+   "license": "CC BY-SA 3.0",
+   "attribution": "Kwamikagami at English Wikipedia",
+   "file": "yy-ipa-consonants.png",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "yy-vowel-diagram",
+   "title": "元音舌位图",
+   "subject": "YY",
+   "kind": "concept",
+   "shows": "元音舌位前后高低示意",
+   "tags": [
+    "音标",
+    "元音",
+    "舌位"
+   ],
+   "source": "Wikimedia Commons（马维斯数据）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3ACardinal%20vowel%20tongue%20position.png",
+   "license": "CC BY-SA 3.0",
+   "attribution": "Original uploaded by Ishwar; Combination by useigor",
+   "file": "yy-vowel-diagram.png",
+   "src": "收件箱/20261217-马维斯配图并库/assets/yy"
+  },
+  {
+   "id": "hx-diamond-lattice",
+   "title": "金刚石晶格",
+   "subject": "HX",
+   "kind": "structure",
+   "shows": "金刚石的空间网状晶格",
+   "tags": [
+    "金刚石",
+    "晶格"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Carbon_lattice_diamond.png",
+   "license": "Public domain",
+   "attribution": "GYassineMrabetTalk✉ This  structure was created with PyMOL.",
+   "file": "hx-diamond-lattice.png",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-diamond-structure",
+   "title": "金刚石晶体结构",
+   "subject": "HX",
+   "kind": "structure",
+   "shows": "金刚石的空间网状晶体结构",
+   "tags": [
+    "金刚石",
+    "晶体"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Diamond-crystal-structure.jpg",
+   "license": "CC0",
+   "attribution": "MartinThoma",
+   "file": "hx-diamond-structure.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-tetrahedral",
+   "title": "四面体构型",
+   "subject": "HX",
+   "kind": "concept",
+   "shows": "四面体分子构型示意",
+   "tags": [
+    "构型",
+    "四面体"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Tetrahedral-A-2D.png",
+   "license": "Public domain",
+   "attribution": "Benjah-bmm27",
+   "file": "hx-tetrahedral.png",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-fractional-distillation",
+   "title": "分馏装置图",
+   "subject": "HX",
+   "kind": "lab",
+   "shows": "分馏实验装置与冷凝管连接",
+   "tags": [
+    "分馏",
+    "装置"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Fractional_distillation_lab_apparatus-mr.svg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "translated into Marathi by User:Yashashree Ganpule",
+   "file": "hx-fractional-distillation.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-orbital-blocks",
+   "title": "周期表轨道分区",
+   "subject": "HX",
+   "kind": "concept",
+   "shows": "元素周期表的轨道区块划分",
+   "tags": [
+    "周期表",
+    "分区"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Orbitalbl%C3%B6cke_neu.svg",
+   "license": "Public domain",
+   "attribution": "Antonsusi",
+   "file": "hx-orbital-blocks.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-hydrogen-bond",
+   "title": "水分子间氢键",
+   "subject": "HX",
+   "kind": "concept",
+   "shows": "水分子间氢键作用示意",
+   "tags": [
+    "氢键",
+    "水"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Auswirkung_H-Br%C3%BCcke_als_Diagramm_auf_H-Verbindungen_mit_Lewis-Formeln.png",
+   "license": "CC0",
+   "attribution": "BirgitLachner",
+   "file": "hx-hydrogen-bond.png",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-diatomic-mo",
+   "title": "第二周期分子轨道",
+   "subject": "HX",
+   "kind": "concept",
+   "shows": "第二周期双原子分子轨道能级",
+   "tags": [
+    "分子轨道",
+    "能级"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/2nd_row_diatomic_MOs.png",
+   "license": "CC0",
+   "attribution": "Tem5psu",
+   "file": "hx-diatomic-mo.png",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-atomic-orbitals",
+   "title": "原子轨道形状",
+   "subject": "HX",
+   "kind": "concept",
+   "shows": "s、p、d 原子轨道三维形状",
+   "tags": [
+    "原子轨道",
+    "电子云"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/AOs-3D-dots.png",
+   "license": "Public domain",
+   "attribution": "Wikimedia Commons",
+   "file": "hx-atomic-orbitals.png",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "sx-parabola-pair",
+   "title": "两条抛物线",
+   "subject": "SX",
+   "kind": "concept",
+   "shows": "两条抛物线相交的图象",
+   "tags": [
+    "抛物线",
+    "函数图象"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/06/IntersectingParabolas.svg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "AstroOgier",
+   "file": "sx-parabola-pair.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/sx"
+  },
+  {
+   "id": "sx-cosine-period",
+   "title": "余弦函数一周期",
+   "subject": "SX",
+   "kind": "concept",
+   "shows": "余弦函数一个周期的图象",
+   "tags": [
+    "余弦",
+    "三角函数"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Cosine_one_period.svg",
+   "license": "Public domain",
+   "attribution": "Geek3",
+   "file": "sx-cosine-period.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/sx"
+  },
+  {
+   "id": "sx-ellipse-axes",
+   "title": "椭圆长短轴",
+   "subject": "SX",
+   "kind": "concept",
+   "shows": "椭圆的长轴、短轴与焦点",
+   "tags": [
+    "椭圆",
+    "解析几何"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/22/20170612_Ellipse_%26_significant_lines_00.png",
+   "license": "CC BY-SA 4.0",
+   "attribution": "ThaniosAkro",
+   "file": "sx-ellipse-axes.png",
+   "src": "收件箱/20261217-马维斯配图并库/assets/sx"
+  },
+  {
+   "id": "wl-freebody-incline",
+   "title": "斜面受力分析",
+   "subject": "WL",
+   "kind": "concept",
+   "shows": "斜面上物体的受力示意图",
+   "tags": [
+    "受力分析",
+    "斜面"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Free_body_diagram.svg",
+   "license": "CC BY-SA 3.0",
+   "attribution": "Free_Body_Diagram.png: AndrewDressel (talk)\nThe original uploader was AndrewDres",
+   "file": "wl-freebody-incline.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-freebody-basic",
+   "title": "受力示意图",
+   "subject": "WL",
+   "kind": "concept",
+   "shows": "物体受力分析基本画法",
+   "tags": [
+    "受力分析",
+    "力学"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Free_body_diagram_1.svg",
+   "license": "CC BY 3.0",
+   "attribution": "Free_body_diagram_1.png: Aboalbiss\nderivative work: Abanima (talk)",
+   "file": "wl-freebody-basic.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-convex-lens-focus",
+   "title": "凸透镜聚焦光路",
+   "subject": "WL",
+   "kind": "concept",
+   "shows": "平行光经凸透镜会聚于焦点",
+   "tags": [
+    "凸透镜",
+    "光路"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/2015-05-25_0820Incoming_parallel_rays_are_focused_by_a_convex_lens_into_an_inverted_real_image_one_focal_length_from_the_lens%2C_on_the_far_side_of_the.png",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Lookang  many thanks to author of original simulation =  Fu-Kwun Hwang author of",
+   "file": "wl-convex-lens-focus.png",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-convex-lens-image",
+   "title": "凸透镜成像光路",
+   "subject": "WL",
+   "kind": "concept",
+   "shows": "凸透镜成倒立实像的光路",
+   "tags": [
+    "凸透镜",
+    "成像"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Biconvex_lens-behaviour_of_light_rays_from_focal_point.png",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Kvr.lohith",
+   "file": "wl-convex-lens-image.png",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-concave-mirror",
+   "title": "凹面镜反射光路",
+   "subject": "WL",
+   "kind": "concept",
+   "shows": "凹面镜对光线的反射",
+   "tags": [
+    "凹面镜",
+    "光路"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Concave_mirror_2.png",
+   "license": "Public domain",
+   "attribution": "Fornaeffe",
+   "file": "wl-concave-mirror.png",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-pulley-lever",
+   "title": "杠杆与滑轮",
+   "subject": "WL",
+   "kind": "apparatus",
+   "shows": "杠杆、滑轮等简单机械插图",
+   "tags": [
+    "杠杆",
+    "滑轮"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Mechanics%3B_illustrations_of_levers%2C_pulleys%2C_wedges%2C_and_for_Wellcome_V0024414.jpg",
+   "license": "CC BY 4.0",
+   "attribution": "Wikimedia Commons",
+   "file": "wl-pulley-lever.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-refraction-surface",
+   "title": "水面折射光路",
+   "subject": "WL",
+   "kind": "concept",
+   "shows": "光在水与空气界面的折射",
+   "tags": [
+    "折射",
+    "光路"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Reflexionsgrad_an_der_Grenzflaeche_Wasser-Luft.svg",
+   "license": "CC0",
+   "attribution": "Cepheiden",
+   "file": "wl-refraction-surface.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-induction-coil",
+   "title": "电磁感应线圈",
+   "subject": "WL",
+   "kind": "concept",
+   "shows": "线圈进入磁场产生感应电流",
+   "tags": [
+    "电磁感应",
+    "线圈"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Electromagnetic_coil_into_magnetic_field.svg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Klaus-Dieter Keller",
+   "file": "wl-induction-coil.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-standing-wave",
+   "title": "驻波波节波腹",
+   "subject": "WL",
+   "kind": "concept",
+   "shows": "驻波的波节与波腹分布",
+   "tags": [
+    "驻波",
+    "波节"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Dipole-standing-wave-4-frame-summary.png",
+   "license": "CC0",
+   "attribution": "File:Dipole antenna standing waves animation 1-10fps.gif: Chetvorno\nderivative w",
+   "file": "wl-standing-wave.png",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-series-parallel",
+   "title": "串联与并联电路",
+   "subject": "WL",
+   "kind": "concept",
+   "shows": "串联与并联电路对比",
+   "tags": [
+    "电路",
+    "串联",
+    "并联"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/L_series_RC_parallel.svg",
+   "license": "CC BY-SA 3.0",
+   "attribution": "SpinningSpark",
+   "file": "wl-series-parallel.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "sw-mitosis-stages",
+   "title": "有丝分裂各时期",
+   "subject": "SW",
+   "kind": "concept",
+   "shows": "有丝分裂各时期染色体变化",
+   "tags": [
+    "有丝分裂",
+    "细胞周期"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Mitosiaren_faseak_-_eu.svg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Original by Ali Zifan\n\nTranslation by Theklan",
+   "file": "sw-mitosis-stages.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/sw"
+  },
+  {
+   "id": "sw-dna-double",
+   "title": "DNA 双螺旋",
+   "subject": "SW",
+   "kind": "structure",
+   "shows": "DNA 双链双螺旋结构",
+   "tags": [
+    "DNA",
+    "双螺旋"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/75/201812_DNA_double-strand_A.svg",
+   "license": "CC BY 4.0",
+   "attribution": "DataBase Center for Life Science (DBCLS)",
+   "file": "sw-dna-double.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/sw"
+  },
+  {
+   "id": "sw-leaf-cross",
+   "title": "叶片横切结构",
+   "subject": "SW",
+   "kind": "structure",
+   "shows": "叶片横切面组织结构",
+   "tags": [
+    "叶片",
+    "显微结构"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Cross_section_of_agave%2C_a_CAM_plant..jpg",
+   "license": "CC BY-SA 3.0",
+   "attribution": "Ninghui Shi",
+   "file": "sw-leaf-cross.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/sw"
+  },
+  {
+   "id": "sw-neuron",
+   "title": "神经元结构",
+   "subject": "SW",
+   "kind": "structure",
+   "shows": "神经元细胞体与突起结构",
+   "tags": [
+    "神经元",
+    "神经调节"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Neuron_el.svg",
+   "license": "CC BY-SA 3.0",
+   "attribution": "User:Dhp1080, translated and modified by Badseed.",
+   "file": "sw-neuron.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/sw"
+  },
+  {
+   "id": "sw-mitochondrion-diagram",
+   "title": "线粒体结构",
+   "subject": "SW",
+   "kind": "structure",
+   "shows": "线粒体的双层膜与嵴结构",
+   "tags": [
+    "线粒体",
+    "细胞器"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Animal_mitochondrion_diagram_et.svg",
+   "license": "Public domain",
+   "attribution": "LadyofHats, translated by ArtjomJemeljanovNERG",
+   "file": "sw-mitochondrion-diagram.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/sw"
+  },
+  {
+   "id": "sw-chloroplast-diagram",
+   "title": "叶绿体结构",
+   "subject": "SW",
+   "kind": "structure",
+   "shows": "叶绿体基粒与类囊体结构",
+   "tags": [
+    "叶绿体",
+    "光合作用"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Chloroplast_II.svg",
+   "license": "CC BY 3.0",
+   "attribution": "Kelvinsong",
+   "file": "sw-chloroplast-diagram.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/sw"
+  },
+  {
+   "id": "sw-enzyme-substrate",
+   "title": "酶促反应示意",
+   "subject": "SW",
+   "kind": "concept",
+   "shows": "酶与底物结合降低活化能",
+   "tags": [
+    "酶",
+    "催化"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/33/CDO_active_site.png",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Mynameiskurtz",
+   "file": "sw-enzyme-substrate.png",
+   "src": "收件箱/20261217-马维斯配图并库/assets/sw"
+  },
+  {
+   "id": "sw-digestive-system",
+   "title": "人体消化系统",
+   "subject": "SW",
+   "kind": "structure",
+   "shows": "人体消化道与消化腺组成",
+   "tags": [
+    "消化系统",
+    "器官"
+   ],
+   "source": "Wikimedia Commons（马维斯模型与示意图）",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Digestive_system_diagram_edit.svg",
+   "license": "Public domain",
+   "attribution": "Mariana Ruiz, edited by Joaquim Alves Gaspar, Jmarchn",
+   "file": "sw-digestive-system.svg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/sw"
+  },
+  {
+   "id": "hx-ap-erlenmeyer",
+   "title": "锥形瓶",
+   "subject": "HX",
+   "kind": "apparatus",
+   "shows": "反应与滴定常用容器",
+   "tags": [
+    "器材",
+    "锥形瓶"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AConical%20flask%202.jpg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Sarathkumaran Ranganathan",
+   "file": "hx-ap-erlenmeyer.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-ap-balance",
+   "title": "分析天平",
+   "subject": "HX",
+   "kind": "apparatus",
+   "shows": "精密称量仪器",
+   "tags": [
+    "器材",
+    "分析天平"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AAnalytical%20balances%20in%20exposition%20History%20of%20making%20of%20drugs%20in%20Kuks%20Hospital%20in%20Kuks%2C%20Trutnov%20District.jpg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Jiří Sedláček",
+   "file": "hx-ap-balance.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-ap-beaker",
+   "title": "烧杯",
+   "subject": "HX",
+   "kind": "apparatus",
+   "shows": "实验室常用反应与加热容器",
+   "tags": [
+    "器材",
+    "烧杯"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3ABeaker%2001.jpg",
+   "license": "CC0",
+   "attribution": "Abdsomod",
+   "file": "hx-ap-beaker.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-ap-burner",
+   "title": "本生灯",
+   "subject": "HX",
+   "kind": "apparatus",
+   "shows": "实验室加热工具",
+   "tags": [
+    "器材",
+    "本生灯"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3ABunsen%20burner%20in%20the%20classroom.jpg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Sally V",
+   "file": "hx-ap-burner.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-ap-burette",
+   "title": "滴定管",
+   "subject": "HX",
+   "kind": "apparatus",
+   "shows": "滴定操作中的精密量器",
+   "tags": [
+    "器材",
+    "滴定管"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AMohr%20burette%20(Alessandri%201895.9-10).png",
+   "license": "Public domain",
+   "attribution": "valeg96",
+   "file": "hx-ap-burette.png",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-ap-crucible-tongs",
+   "title": "坩埚钳",
+   "subject": "HX",
+   "kind": "apparatus",
+   "shows": "夹取坩埚与蒸发皿的工具",
+   "tags": [
+    "器材",
+    "坩埚钳"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3ACrucible-tongs-01.jpg",
+   "license": "CC BY-SA 3.0",
+   "attribution": "Lilly_M",
+   "file": "hx-ap-crucible-tongs.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-ap-desiccator",
+   "title": "干燥器",
+   "subject": "HX",
+   "kind": "apparatus",
+   "shows": "保持样品干燥的玻璃仪器",
+   "tags": [
+    "器材",
+    "干燥器"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AChemicals%20in%20desiccators%20at%20CCNY.jpg",
+   "license": "CC0",
+   "attribution": "Reconrabbit",
+   "file": "hx-ap-desiccator.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-ap-evaporating-dish",
+   "title": "蒸发皿",
+   "subject": "HX",
+   "kind": "apparatus",
+   "shows": "蒸发与浓缩溶液的容器",
+   "tags": [
+    "器材",
+    "蒸发皿"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3ABunsen%20Burner%20Heating%20Evaporating%20Dish.jpg",
+   "license": "Public domain",
+   "attribution": "Milton Wend",
+   "file": "hx-ap-evaporating-dish.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-ap-fume-hood",
+   "title": "通风橱",
+   "subject": "HX",
+   "kind": "apparatus",
+   "shows": "处理挥发性有害气体的设施",
+   "tags": [
+    "器材",
+    "通风橱"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AFume%20hood%20manufacturing.jpg",
+   "license": "CC BY 4.0",
+   "attribution": "NeoLyo89",
+   "file": "hx-ap-fume-hood.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-ap-graduated-cylinder",
+   "title": "量筒",
+   "subject": "HX",
+   "kind": "apparatus",
+   "shows": "粗略量取液体体积的仪器",
+   "tags": [
+    "器材",
+    "量筒"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AGlass%20graduated%20cylinder-250ml%201%20(horizontal).jpg",
+   "license": "CC BY-SA 3.0",
+   "attribution": "Lilly_M",
+   "file": "hx-ap-graduated-cylinder.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-ap-pipette",
+   "title": "移液管",
+   "subject": "HX",
+   "kind": "apparatus",
+   "shows": "准确移取一定体积液体",
+   "tags": [
+    "器材",
+    "移液管"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AVolumetric%20pipette.JPG",
+   "license": "CC BY-SA 3.0",
+   "attribution": "Zelda F. Scott",
+   "file": "hx-ap-pipette.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-ap-condenser",
+   "title": "冷凝管",
+   "subject": "HX",
+   "kind": "apparatus",
+   "shows": "回流冷凝常用仪器",
+   "tags": [
+    "器材",
+    "冷凝管"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3ACondenser-droplets.jpg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Vulpes-bengalensis",
+   "file": "hx-ap-condenser.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-ap-retort-stand",
+   "title": "铁架台",
+   "subject": "HX",
+   "kind": "apparatus",
+   "shows": "固定与支撑实验装置",
+   "tags": [
+    "器材",
+    "铁架台"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AFigures%2050%20and%2051.%20Retort%20Stand%20and%20Chemical%20Scales%20-%20DPLA%20-%202cb8c05f1baf1ad7bc7e9643a1369be0.jpg",
+   "license": "Public domain",
+   "attribution": "Palmer, Edward, 1803-1872",
+   "file": "hx-ap-retort-stand.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-ap-test-tube-rack",
+   "title": "试管架",
+   "subject": "HX",
+   "kind": "apparatus",
+   "shows": "放置试管的支架",
+   "tags": [
+    "器材",
+    "试管架"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3A3D%20printed%20test%20tube%20rack%20in%20use.jpg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Frank Markesteijn",
+   "file": "hx-ap-test-tube-rack.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-ap-volumetric-flask",
+   "title": "容量瓶",
+   "subject": "HX",
+   "kind": "apparatus",
+   "shows": "配制一定物质的量浓度溶液",
+   "tags": [
+    "器材",
+    "容量瓶"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3ABrand%20volumetric%20flask%20100ml%20detail.jpg",
+   "license": "CC BY-SA 3.0",
+   "attribution": "Lucasbosch",
+   "file": "hx-ap-volumetric-flask.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "hx-ap-wash-bottle",
+   "title": "洗瓶",
+   "subject": "HX",
+   "kind": "apparatus",
+   "shows": "盛装蒸馏水冲洗仪器",
+   "tags": [
+    "器材",
+    "洗瓶"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AAzlon%20Wash%20bottles.jpg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Ganokpat",
+   "file": "hx-ap-wash-bottle.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/hx"
+  },
+  {
+   "id": "wl-ap-ammeter",
+   "title": "电流表",
+   "subject": "WL",
+   "kind": "apparatus",
+   "shows": "测量电路电流的仪表",
+   "tags": [
+    "器材",
+    "电流表"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AAn%20Ammeter.jpg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Jeremyida002",
+   "file": "wl-ap-ammeter.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-ap-bar-magnet",
+   "title": "条形磁铁",
+   "subject": "WL",
+   "kind": "apparatus",
+   "shows": "显示磁极与磁场的磁体",
+   "tags": [
+    "器材",
+    "条形磁铁"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AMagnetic%20field%20bar%20magnet%20(top).jpg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Maciej J. Mrowinski",
+   "file": "wl-ap-bar-magnet.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-ap-calorimeter",
+   "title": "量热器",
+   "subject": "WL",
+   "kind": "apparatus",
+   "shows": "测量热量变化的装置",
+   "tags": [
+    "器材",
+    "量热器"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3ACALORIMETER%20-%20NARA%20-%2017417742.jpg",
+   "license": "Public domain",
+   "attribution": "\nUnknown authorUnknown author or not provided",
+   "file": "wl-ap-calorimeter.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-ap-convex-lens",
+   "title": "凸透镜",
+   "subject": "WL",
+   "kind": "apparatus",
+   "shows": "会聚光线的透镜",
+   "tags": [
+    "器材",
+    "凸透镜"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3ACanon%2015mm%20f2.8%20SSC%20lens%20and%20satchel%20(%20DSF3158).jpg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Franz van Duns",
+   "file": "wl-ap-convex-lens.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-ap-galvanometer",
+   "title": "灵敏电流计",
+   "subject": "WL",
+   "kind": "apparatus",
+   "shows": "检测微弱电流的仪表",
+   "tags": [
+    "器材",
+    "灵敏电流计"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AOhmmeter%20-%20control%20knob%20calibration%20mechanism%20details.jpg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Mister rf",
+   "file": "wl-ap-galvanometer.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-ap-prism",
+   "title": "三棱镜",
+   "subject": "WL",
+   "kind": "apparatus",
+   "shows": "光的色散与折射实验器材",
+   "tags": [
+    "器材",
+    "三棱镜"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AGlass%20optical%20prism%20006%20(52276191992).jpg",
+   "license": "CC0",
+   "attribution": "Jan Helebrant",
+   "file": "wl-ap-prism.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-ap-inclined-plane",
+   "title": "斜面实验装置",
+   "subject": "WL",
+   "kind": "apparatus",
+   "shows": "研究斜面运动的实验装置",
+   "tags": [
+    "器材",
+    "斜面实验装置"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AKid%20Flier%206.5%20plans%2C%20improved%2C%20in%20color!%20A%20balsa%20wood%20stick%20and%20copier%20paper%20glider%20for%20first-time%20builders%20and%20fliers.%20(8606241195).png",
+   "license": "CC BY-SA 2.0",
+   "attribution": "Bill Abbott",
+   "file": "wl-ap-inclined-plane.png",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-ap-compass",
+   "title": "指南针",
+   "subject": "WL",
+   "kind": "apparatus",
+   "shows": "指示磁场方向的工具",
+   "tags": [
+    "器材",
+    "指南针"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3ANeedle%20in%20compass.jpg",
+   "license": "CC BY 4.0",
+   "attribution": "Gabriel Fredrick Sindahnai ",
+   "file": "wl-ap-compass.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-ap-optical-bench",
+   "title": "光具座",
+   "subject": "WL",
+   "kind": "apparatus",
+   "shows": "光学成像实验的导轨",
+   "tags": [
+    "器材",
+    "光具座"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3ABanc%20optique%20-%20exemple%20de%20montage%2001.jpg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Cantons-de-l'Est",
+   "file": "wl-ap-optical-bench.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-ap-pendulum",
+   "title": "摆球",
+   "subject": "WL",
+   "kind": "apparatus",
+   "shows": "研究单摆运动的摆球",
+   "tags": [
+    "器材",
+    "摆球"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3A%D0%9D%D0%B0%D0%B1%D1%96%D1%80%20%D0%B2%D0%B0%D0%B6%D0%BA%D1%96%D0%B2.jpg",
+   "license": "CC BY 4.0",
+   "attribution": "Желуденко Павло",
+   "file": "wl-ap-pendulum.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-ap-rheostat",
+   "title": "滑动变阻器",
+   "subject": "WL",
+   "kind": "apparatus",
+   "shows": "调节电路电阻的仪器",
+   "tags": [
+    "器材",
+    "滑动变阻器"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3APotentiometer%20components%20-%20DPLA%20-%206dd1751be927a2eb5ede4a6cdf3ed68d.jpg",
+   "license": "Public domain",
+   "attribution": "Wikimedia Commons",
+   "file": "wl-ap-rheostat.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-ap-spring-scale",
+   "title": "弹簧测力计",
+   "subject": "WL",
+   "kind": "apparatus",
+   "shows": "测量拉力与重力的仪器",
+   "tags": [
+    "器材",
+    "弹簧测力计"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AJ%C3%B3sef%20Skala%20-%20e43444fad8.jpg",
+   "license": "Public domain",
+   "attribution": "Jósef Skala",
+   "file": "wl-ap-spring-scale.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-ap-ticker-timer",
+   "title": "打点计时器",
+   "subject": "WL",
+   "kind": "apparatus",
+   "shows": "记录物体运动时间的仪器",
+   "tags": [
+    "器材",
+    "打点计时器"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3ADigital-financial-led-stock-ticker-tape-photonplay.jpg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Photonplay Systems Inc",
+   "file": "wl-ap-ticker-timer.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-ap-tuning-fork",
+   "title": "音叉",
+   "subject": "WL",
+   "kind": "apparatus",
+   "shows": "产生固定频率声音的器材",
+   "tags": [
+    "器材",
+    "音叉"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AA%20tuning%20fork%20placed%20on%20sheet%20music%202.jpg",
+   "license": "CC BY 4.0",
+   "attribution": "Lukasz Kobus, European Commission",
+   "file": "wl-ap-tuning-fork.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "wl-ap-voltmeter",
+   "title": "电压表",
+   "subject": "WL",
+   "kind": "apparatus",
+   "shows": "测量电路电压的仪表",
+   "tags": [
+    "器材",
+    "电压表"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3ADIGEM%20ff1B.jpg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Mister rf",
+   "file": "wl-ap-voltmeter.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/wl"
+  },
+  {
+   "id": "sw-ap-dissecting",
+   "title": "解剖工具",
+   "subject": "SW",
+   "kind": "apparatus",
+   "shows": "生物解剖常用工具组合",
+   "tags": [
+    "器材",
+    "解剖工具"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3ADissecting%20Supermassive%20Black%20Holes.png",
+   "license": "CC BY 2.0",
+   "attribution": "James Webb Space Telescope",
+   "file": "sw-ap-dissecting.png",
+   "src": "收件箱/20261217-马维斯配图并库/assets/sw"
+  },
+  {
+   "id": "sw-ap-electrophoresis",
+   "title": "电泳槽",
+   "subject": "SW",
+   "kind": "apparatus",
+   "shows": "分离带电生物大分子的装置",
+   "tags": [
+    "器材",
+    "电泳槽"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AGel%20electrophoresis%20apparatus%20demonstration.jpg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Ajay Kumar Chaurasiya",
+   "file": "sw-ap-electrophoresis.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/sw"
+  },
+  {
+   "id": "sw-ap-inoculating-loop",
+   "title": "接种环",
+   "subject": "SW",
+   "kind": "apparatus",
+   "shows": "微生物接种与划线工具",
+   "tags": [
+    "器材",
+    "接种环"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AInoculating%20loop%20and%20wire%20used%20in%20Microbiology%20Laboratory.jpg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Ajay Kumar Chaurasiya",
+   "file": "sw-ap-inoculating-loop.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/sw"
+  },
+  {
+   "id": "sw-ap-centrifuge",
+   "title": "离心机",
+   "subject": "SW",
+   "kind": "apparatus",
+   "shows": "分离密度不同组分的仪器",
+   "tags": [
+    "器材",
+    "离心机"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3ARotor%20for%20microtubes%20of%20an%20Eppendorf%20Centrifuge%205430.jpg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Karbohut",
+   "file": "sw-ap-centrifuge.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/sw"
+  },
+  {
+   "id": "sw-ap-slide-coverslip",
+   "title": "载玻片盖玻片",
+   "subject": "SW",
+   "kind": "apparatus",
+   "shows": "制作临时装片的耗材",
+   "tags": [
+    "器材",
+    "载玻片盖玻片"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AMicroscope%20Specimen%20Slide%20Set.jpg",
+   "license": "Public domain",
+   "attribution": "Unknown authorUnknown author",
+   "file": "sw-ap-slide-coverslip.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/sw"
+  },
+  {
+   "id": "sw-ap-mortar-pestle",
+   "title": "研钵研杵",
+   "subject": "SW",
+   "kind": "apparatus",
+   "shows": "研磨固体材料的器皿",
+   "tags": [
+    "器材",
+    "研钵研杵"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AMortar%20and%20Pestles%20-%20DPLA%20-%20ee6d0252453ce429f24c8d03e3ba32ae.jpg",
+   "license": "Public domain",
+   "attribution": "Wikimedia Commons",
+   "file": "sw-ap-mortar-pestle.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/sw"
+  },
+  {
+   "id": "sw-ap-petri-dish",
+   "title": "培养皿",
+   "subject": "SW",
+   "kind": "apparatus",
+   "shows": "培养微生物的浅盘",
+   "tags": [
+    "器材",
+    "培养皿"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3APetri%20dish%20with%20solid-state%20fermentation.jpg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Luis Fernando Flores LAB",
+   "file": "sw-ap-petri-dish.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/sw"
+  },
+  {
+   "id": "sw-ap-plant-press",
+   "title": "植物标本夹",
+   "subject": "SW",
+   "kind": "apparatus",
+   "shows": "压制植物标本的工具",
+   "tags": [
+    "器材",
+    "植物标本夹"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3ARoyal%20Ontario%20Museum%20in%20Fall%202021.jpg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Maksim Sokolov (Maxergon)",
+   "file": "sw-ap-plant-press.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/sw"
+  },
+  {
+   "id": "sw-ap-stereo-microscope",
+   "title": "体视显微镜",
+   "subject": "SW",
+   "kind": "apparatus",
+   "shows": "观察立体标本的显微镜",
+   "tags": [
+    "器材",
+    "体视显微镜"
+   ],
+   "source": "Wikimedia Commons（马维斯器材实物图）",
+   "source_url": "https://commons.wikimedia.org/wiki/File%3AStudent%20Observing%20a%20Specimen%20Using%20a%20Stereo%20Microscope.jpg",
+   "license": "CC BY-SA 4.0",
+   "attribution": "Rmmramos",
+   "file": "sw-ap-stereo-microscope.jpg",
+   "src": "收件箱/20261217-马维斯配图并库/assets/sw"
   }
  ]
 }

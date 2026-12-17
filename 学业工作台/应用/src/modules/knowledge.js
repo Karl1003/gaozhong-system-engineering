@@ -188,15 +188,18 @@
 
   function knResources(subj, sec){
     const all = window.WB_RESOURCES || {};
-    const want = knNorm(sec.title).slice(0, 6);
-    const hits = [];
-    Object.keys(all).forEach(k => {
-      const r = all[k];
-      if (!r || !r.title) return;
-      const t = knNorm(String(r.title).split('（')[0]);
-      if (want && (t === want || t.includes(want) || want.includes(t.slice(0, 4)))) hits.push(r);
-    });
-    return hits.slice(0, 2);
+    const out = [];
+    Object.keys(all).forEach(k => { const r = all[k]; if (r && r.sectionId === sec.id) out.push(r); });
+    if (!out.length) {
+      const want = knNorm(sec.title).slice(0, 6);
+      Object.keys(all).forEach(k => {
+        const r = all[k];
+        if (!r || !r.title) return;
+        const t = knNorm(String(r.title).split('（')[0]);
+        if (want && (t === want || t.includes(want) || want.includes(t.slice(0, 4)))) out.push(r);
+      });
+    }
+    return out.sort((a, b) => (b.depth === '深链' ? 1 : 0) - (a.depth === '深链' ? 1 : 0)).slice(0, 3);
   }
 
   function knRelatedCards(d, subj, sec){
@@ -333,10 +336,17 @@
     const line2 = `来路：${sec.up[0] ? sec.up[0].slice(0, 40).replace(/^\d+(?:\.\d+)*\s*/, '') : '（本节没写上游）'}；去向：${sec.down[0] ? sec.down[0].slice(0, 40).replace(/^\d+(?:\.\d+)*\s*/, '') : '（本节没写下游）'}。`;
     const line3 = `易错：${sec.errors[0] ? sec.errors[0].slice(0, 48) : '（本节没记易错）'}`;
     const judge = `合上地图能说出这一节 ${sec.nodes.length} 个节点谁先谁后，并各举一例，算学会。`;
-    const figId = briefs.length ? [].concat(briefs[0].brief.figure)[0] : '';
-    const figHtml = figId && window.WB_FIGURES && window.WB_FIGURES[figId] && typeof figureBlock === 'function'
-      ? figureBlock(figId, secTitle)
+    const figIds = [];
+    briefs.forEach(b => [].concat(b.brief.figure || []).forEach(id => { if (id && !figIds.includes(id) && window.WB_FIGURES && window.WB_FIGURES[id]) figIds.push(id); }));
+    Object.keys(window.WB_FIGURES || {}).forEach(id => {
+      const f = window.WB_FIGURES[id];
+      if (f && f.secId === sec.id && !figIds.includes(id)) figIds.push(id);
+    });
+    const figSubjCount = Object.keys(window.WB_FIGURES || {}).filter(id => (window.WB_FIGURES[id] || {}).subject === subj.code).length;
+    const figHtml = figIds.length
+      ? `<div class="kn-figs">${figIds.slice(0, 2).map(id => figureBlock(id, secTitle)).join('')}</div>`
       : (typeof mapGraph === 'function' ? mapGraph(secTitle, nodeItems, { code: subj.code, compact: true }) : '');
+    const figLibHtml = `<div class="kn-figlib"><a class="pill" href="#figures/${e(subj.code)}">${e(subj.name)}配图库（${figSubjCount} 张）→</a>${figIds.length ? `<span class="footnote">本节 ${figIds.length} 张，点图看大图与出处</span>` : '<span class="footnote">这一节暂无专属配图；结构图先看上面，配图去本科图库找。</span>'}</div>`;
     const resHtml = res.length
       ? res.map(r => `<a class="kn-res" href="${e(r.url)}" target="_blank" rel="noopener"><b>${e(r.platform)}</b><span>${e(r.duration || '')}${r.startEnd ? ' · ' + e(r.startEnd) : ''}</span><em>${e(r.usage || '外链')}</em></a>`).join('')
       : '<p class="footnote">这一节还没有挂外部讲解；资源地图只收打开过的链接。</p>';
@@ -382,7 +392,7 @@
       <div class="kn-node">
         <div class="kn-node-head"><span class="pill teal">${e(subj.name)}</span><span class="pill kn-chap-pill" title="${e(chap.title)}">${e(chap.title)}</span><b>${e(secTitle)}</b><a class="pill" href="#map/${e(subj.code)}/${ci}/${si}">这一节的图 →</a></div>
         ${studyHtml}
-        <div class="kn-fig">${figHtml}</div>
+        <div class="kn-fig">${figHtml}${figLibHtml}</div>
         <ul class="kn-lines"><li>${e(line1)}</li><li>${e(line2)}</li><li>${e(line3)}</li></ul>
         <div class="kn-judge"><b>判据</b>${e(judge)}</div>
         ${secMethodsHtml}
@@ -438,7 +448,7 @@
   <section class="page">
     <div class="page-head">
       <div><div class="kicker">知识库</div><h1>解行相应</h1><div class="sub">选学科 → 点章 → 点节，右侧直接看结构、这一节怎么学、能用的方法和配套练习；语文必背篇目在语文页「必背」分栏，或点右侧「语文 · 必背篇目」直达。</div></div>
-      <div class="actions"><button class="btn small" data-action="open-recite">语文 · 必背篇目</button><span class="pill blue">${subjectCount} 学科</span><span class="pill teal">${boardCount} 板块</span><span class="pill amber">${visibleCards.toLocaleString('zh-CN')} 可见卡</span><span class="pill violet">${quizCount} 题</span></div>
+      <div class="actions"><button class="btn small" data-action="open-recite">语文 · 必背篇目</button><a class="btn ghost small" href="#figures">配图库 →</a><span class="pill blue">${subjectCount} 学科</span><span class="pill teal">${boardCount} 板块</span><span class="pill amber">${visibleCards.toLocaleString('zh-CN')} 可见卡</span><span class="pill violet">${quizCount} 题</span></div>
     </div>
     ${knPane(ctx, d)}
     <div class="logic-merge">

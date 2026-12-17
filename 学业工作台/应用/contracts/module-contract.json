@@ -1,6 +1,6 @@
 {
   "schema": "workbench/module-contract/v1",
-  "updated": "2026-12-09",
+  "updated": "2026-12-17",
   "version": "3.9.0-M5D18",
   "note": "每个模块必须同时有 source/style/data/acceptance 四项；缺一项即不得宣称可替换。",
   "modules": [
@@ -546,6 +546,21 @@
       ]
     },
     {
+      "id": "view.figures",
+      "kind": "view",
+      "name": "配图库",
+      "role": "#figures",
+      "source": "应用/src/modules/figures.js",
+      "style": "应用/styles/increments.css",
+      "data": "应用/data/figures.js",
+      "acceptance": [
+        "全部配图按学科与章节汇总，支持学科筛选、关键词搜索、大图预览",
+        "侧栏「配图库」、解行相应页头、学科页页头与节详情均可进入",
+        "大图显示图注、说明、作者、许可与来源，可跳回对应节图",
+        "root 写入 data-wb-module/data-wb-slot"
+      ]
+    },
+    {
       "id": "view.card",
       "kind": "view",
       "name": "知识卡",
@@ -668,6 +683,20 @@
         "未知地址渲染兜底页",
         "可返回解行相应、练习与总览",
         "root 写入 data-wb-module/data-wb-slot"
+      ]
+    },
+    {
+      "id": "feature.assistant",
+      "kind": "feature",
+      "name": "页内语音助手",
+      "role": "Alt+Q / 右下角圆点",
+      "source": "应用/src/assistant.js",
+      "style": "内联注入（src/assistant.js 自带 #wbAssistStyle）",
+      "data": "应用/src/data.js",
+      "acceptance": [
+        "Alt+Q 或右下角圆点可打开助手",
+        "找 / 去 / 推荐 / 检查 / 回报五类口令各出一次结果",
+        "语音可用时走浏览器 SpeechRecognition，不可用时退回打字并说明原因"
       ]
     }
   ]

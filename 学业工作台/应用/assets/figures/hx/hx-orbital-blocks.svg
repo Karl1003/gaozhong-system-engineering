@@ -1,0 +1,666 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Do not edit with Inkscape! This destroys easy editing with a plaintext editor with blockmarking. -->
+<!-- Bitte nicht mit Inkscape oder einer anderen SVG-Software editieren!
+ Das Layout dieser Datei ist so ausgewählt, dass man mit einem Plaintext-Editor, welcher Blockauswahl beherrscht,
+ die Daten und Koordinaten leicht mittels C&P (z. B. von Excel) ändern kann. -->
+<svg xmlns:svg="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" xml:space="preserve"
+    width="1230px" height="650px" viewBox="0 0 1230 650" style="stroke-linecap:square;">
+	<defs>
+		<!-- Two overlaid rectangles instead of stroke to workaround the nonnegative limit of x-link.
+		The outer border of the tables needs to be repaint later to prevent half strokewidth. -->
+		<symbol id="Farbe01"> <!-- S-Block -->
+			<rect x="0" y="0" width="60" height="60" style="stroke :none; fill :#000000" />
+			<rect x="1" y="1" width="58" height="58" style="stroke :none; fill :#BBBBFF" />
+		</symbol>
+		<symbol id="Farbe02"> <!-- D-Block -->
+			<rect x="0" y="0" width="60" height="60" style="stroke :none; fill :#000000" />
+			<rect x="1" y="1" width="58" height="58" style="stroke :none; fill :#FFEEAA" />
+		</symbol>
+		<symbol id="Farbe03"> <!-- P-Block -->
+			<rect x="0" y="0" width="60" height="60" style="stroke :none; fill :#000000" />
+			<rect x="1" y="1" width="58" height="58" style="stroke :none; fill :#BBFFCC" />
+		</symbol>
+		<symbol id="Farbe04"> <!-- F-Block -->
+			<rect x="0" y="0" width="60" height="60" style="stroke :none; fill :#000000" />
+			<rect x="1" y="1" width="58" height="58" style="stroke :none; fill :#FFCCCC" />
+		</symbol>
+		<symbol id="Farbe05"> <!-- weiss -->
+			<rect x="0" y="0" width="60" height="60" style="stroke :none; fill :#000000" />
+			<rect x="1" y="1" width="58" height="58" style="stroke :none; fill :#FFFFFF" />
+		</symbol>
+	</defs>
+	<rect id="Papier" x="0" y="0" width="1230" height="650" style="stroke :none; fill :#FFFFFF" />
+	<g id="Tabelle" transform="translate(60,30)">
+		<!-- Koordinaten, relativ in Bezug auf die Transformation:
+		Gruppe:  1   2    3 End1    4    5    6    7    8    9   10   11   12   13   14   15   16   17    18   Ende
+		X-Wert:  0, 60, 120,180,  240, 300, 360, 420, 480, 540, 600, 660, 720, 780, 840, 900, 960, 1020, 1080, 1140
+
+		Periode: 1   2    3   4    5    6    7 Ende         Lan  Act  Ende
+		Y-Wert:  0, 60, 120,180, 240, 300, 360, 420, sowie  480, 540, 600
+		-->
+		<g id="Rechtecke">
+			<!-- Periode 1 -->
+			<use id="UseOz001" x="0"    y="0"   xlink:href="#Farbe01" />
+			<use id="UseOz002" x="1080" y="0"   xlink:href="#Farbe01" />
+			<!-- Periode 2 -->
+			<use id="UseOz003" x="0"    y="60"  xlink:href="#Farbe01" />
+			<use id="UseOz004" x="60"   y="60"  xlink:href="#Farbe01" />
+			<use id="UseOz005" x="780"  y="60"  xlink:href="#Farbe03" />
+			<use id="UseOz006" x="840"  y="60"  xlink:href="#Farbe03" />
+			<use id="UseOz007" x="900"  y="60"  xlink:href="#Farbe03" />
+			<use id="UseOz008" x="960"  y="60"  xlink:href="#Farbe03" />
+			<use id="UseOz009" x="1020" y="60"  xlink:href="#Farbe03" />
+			<use id="UseOz010" x="1080" y="60"  xlink:href="#Farbe03" />
+			<!-- Periode 3 -->
+			<use id="UseOz011" x="0"    y="120" xlink:href="#Farbe01" />
+			<use id="UseOz012" x="60"   y="120" xlink:href="#Farbe01" />
+			<use id="UseOz013" x="780"  y="120" xlink:href="#Farbe03" />
+			<use id="UseOz014" x="840"  y="120" xlink:href="#Farbe03" />
+			<use id="UseOz015" x="900"  y="120" xlink:href="#Farbe03" />
+			<use id="UseOz016" x="960"  y="120" xlink:href="#Farbe03" />
+			<use id="UseOz017" x="1020" y="120" xlink:href="#Farbe03" />
+			<use id="UseOz018" x="1080" y="120" xlink:href="#Farbe03" />
+			<!-- Periode 4 -->
+			<use id="UseOz019" x="0"    y="180" xlink:href="#Farbe01" />
+			<use id="UseOz020" x="60"   y="180" xlink:href="#Farbe01" />
+			<use id="UseOz021" x="120"  y="180" xlink:href="#Farbe02" />
+			<use id="UseOz022" x="240"  y="180" xlink:href="#Farbe02" />
+			<use id="UseOz023" x="300"  y="180" xlink:href="#Farbe02" />
+			<use id="UseOz024" x="360"  y="180" xlink:href="#Farbe02" />
+			<use id="UseOz025" x="420"  y="180" xlink:href="#Farbe02" />
+			<use id="UseOz026" x="480"  y="180" xlink:href="#Farbe02" />
+			<use id="UseOz027" x="540"  y="180" xlink:href="#Farbe02" />
+			<use id="UseOz028" x="600"  y="180" xlink:href="#Farbe02" />
+			<use id="UseOz029" x="660"  y="180" xlink:href="#Farbe02" />
+			<use id="UseOz030" x="720"  y="180" xlink:href="#Farbe02" />
+			<use id="UseOz031" x="780"  y="180" xlink:href="#Farbe03" />
+			<use id="UseOz032" x="840"  y="180" xlink:href="#Farbe03" />
+			<use id="UseOz033" x="900"  y="180" xlink:href="#Farbe03" />
+			<use id="UseOz034" x="960"  y="180" xlink:href="#Farbe03" />
+			<use id="UseOz035" x="1020" y="180" xlink:href="#Farbe03" />
+			<use id="UseOz036" x="1080" y="180" xlink:href="#Farbe03" />
+			<!-- Periode 5 -->
+			<use id="UseOz037" x="0"    y="240" xlink:href="#Farbe01" />
+			<use id="UseOz038" x="60"   y="240" xlink:href="#Farbe01" />
+			<use id="UseOz039" x="120"  y="240" xlink:href="#Farbe02" />
+			<use id="UseOz040" x="240"  y="240" xlink:href="#Farbe02" />
+			<use id="UseOz041" x="300"  y="240" xlink:href="#Farbe02" />
+			<use id="UseOz042" x="360"  y="240" xlink:href="#Farbe02" />
+			<use id="UseOz043" x="420"  y="240" xlink:href="#Farbe02" />
+			<use id="UseOz044" x="480"  y="240" xlink:href="#Farbe02" />
+			<use id="UseOz045" x="540"  y="240" xlink:href="#Farbe02" />
+			<use id="UseOz046" x="600"  y="240" xlink:href="#Farbe02" />
+			<use id="UseOz047" x="660"  y="240" xlink:href="#Farbe02" />
+			<use id="UseOz048" x="720"  y="240" xlink:href="#Farbe02" />
+			<use id="UseOz049" x="780"  y="240" xlink:href="#Farbe03" />
+			<use id="UseOz050" x="840"  y="240" xlink:href="#Farbe03" />
+			<use id="UseOz051" x="900"  y="240" xlink:href="#Farbe03" />
+			<use id="UseOz052" x="960"  y="240" xlink:href="#Farbe03" />
+			<use id="UseOz053" x="1020" y="240" xlink:href="#Farbe03" />
+			<use id="UseOz054" x="1080" y="240" xlink:href="#Farbe03" />
+			<!-- Periode 6 -->
+			<use id="UseOz055" x="0"    y="300" xlink:href="#Farbe01" />
+			<use id="UseOz056" x="60"   y="300" xlink:href="#Farbe01" />
+			<use id="UseOz057" x="120"  y="300" xlink:href="#Farbe02" />
+			<use id="UseOz_La" x="180"  y="300" xlink:href="#Farbe05" />
+			<use id="UseOz072" x="240"  y="300" xlink:href="#Farbe02" />
+			<use id="UseOz073" x="300"  y="300" xlink:href="#Farbe02" />
+			<use id="UseOz074" x="360"  y="300" xlink:href="#Farbe02" />
+			<use id="UseOz075" x="420"  y="300" xlink:href="#Farbe02" />
+			<use id="UseOz076" x="480"  y="300" xlink:href="#Farbe02" />
+			<use id="UseOz077" x="540"  y="300" xlink:href="#Farbe02" />
+			<use id="UseOz078" x="600"  y="300" xlink:href="#Farbe02" />
+			<use id="UseOz079" x="660"  y="300" xlink:href="#Farbe02" />
+			<use id="UseOz080" x="720"  y="300" xlink:href="#Farbe02" />
+			<use id="UseOz081" x="780"  y="300" xlink:href="#Farbe03" />
+			<use id="UseOz082" x="840"  y="300" xlink:href="#Farbe03" />
+			<use id="UseOz083" x="900"  y="300" xlink:href="#Farbe03" />
+			<use id="UseOz084" x="960"  y="300" xlink:href="#Farbe03" />
+			<use id="UseOz085" x="1020" y="300" xlink:href="#Farbe03" />
+			<use id="UseOz086" x="1080" y="300" xlink:href="#Farbe03" />
+			<!-- Periode 7 -->
+			<use id="UseOz087" x="0"    y="360" xlink:href="#Farbe01" />
+			<use id="UseOz088" x="60"   y="360" xlink:href="#Farbe01" />
+			<use id="UseOz089" x="120"  y="360" xlink:href="#Farbe02" />
+			<use id="UseOz_Ac" x="180"  y="360" xlink:href="#Farbe05" />
+			<use id="UseOz104" x="240"  y="360" xlink:href="#Farbe02" />
+			<use id="UseOz105" x="300"  y="360" xlink:href="#Farbe02" />
+			<use id="UseOz106" x="360"  y="360" xlink:href="#Farbe02" />
+			<use id="UseOz107" x="420"  y="360" xlink:href="#Farbe02" />
+			<use id="UseOz108" x="480"  y="360" xlink:href="#Farbe02" />
+			<use id="UseOz109" x="540"  y="360" xlink:href="#Farbe02" />
+			<use id="UseOz110" x="600"  y="360" xlink:href="#Farbe02" />
+			<use id="UseOz111" x="660"  y="360" xlink:href="#Farbe02" />
+			<use id="UseOz112" x="720"  y="360" xlink:href="#Farbe02" />
+			<use id="UseOz113" x="780"  y="360" xlink:href="#Farbe03" />
+			<use id="UseOz114" x="840"  y="360" xlink:href="#Farbe03" />
+			<use id="UseOz115" x="900"  y="360" xlink:href="#Farbe03" />
+			<use id="UseOz116" x="960"  y="360" xlink:href="#Farbe03" />
+			<use id="UseOz117" x="1020" y="360" xlink:href="#Farbe03" />
+			<use id="UseOz118" x="1080" y="360" xlink:href="#Farbe03" />
+			<!-- Lanthanoide -->
+			<use id="UseOz058" x="180"  y="480" xlink:href="#Farbe04" />
+			<use id="UseOz059" x="240"  y="480" xlink:href="#Farbe04" />
+			<use id="UseOz060" x="300"  y="480" xlink:href="#Farbe04" />
+			<use id="UseOz061" x="360"  y="480" xlink:href="#Farbe04" />
+			<use id="UseOz062" x="420"  y="480" xlink:href="#Farbe04" />
+			<use id="UseOz063" x="480"  y="480" xlink:href="#Farbe04" />
+			<use id="UseOz064" x="540"  y="480" xlink:href="#Farbe04" />
+			<use id="UseOz065" x="600"  y="480" xlink:href="#Farbe04" />
+			<use id="UseOz066" x="660"  y="480" xlink:href="#Farbe04" />
+			<use id="UseOz067" x="720"  y="480" xlink:href="#Farbe04" />
+			<use id="UseOz068" x="780"  y="480" xlink:href="#Farbe04" />
+			<use id="UseOz069" x="840"  y="480" xlink:href="#Farbe04" />
+			<use id="UseOz070" x="900"  y="480" xlink:href="#Farbe04" />
+			<use id="UseOz071" x="960"  y="480" xlink:href="#Farbe04" />
+			<!-- Actinoide -->
+			<use id="UseOz090" x="180"  y="540" xlink:href="#Farbe04" />
+			<use id="UseOz091" x="240"  y="540" xlink:href="#Farbe04" />
+			<use id="UseOz092" x="300"  y="540" xlink:href="#Farbe04" />
+			<use id="UseOz093" x="360"  y="540" xlink:href="#Farbe04" />
+			<use id="UseOz094" x="420"  y="540" xlink:href="#Farbe04" />
+			<use id="UseOz095" x="480"  y="540" xlink:href="#Farbe04" />
+			<use id="UseOz096" x="540"  y="540" xlink:href="#Farbe04" />
+			<use id="UseOz097" x="600"  y="540" xlink:href="#Farbe04" />
+			<use id="UseOz098" x="660"  y="540" xlink:href="#Farbe04" />
+			<use id="UseOz099" x="720"  y="540" xlink:href="#Farbe04" />
+			<use id="UseOz100" x="780"  y="540" xlink:href="#Farbe04" />
+			<use id="UseOz101" x="840"  y="540" xlink:href="#Farbe04" />
+			<use id="UseOz102" x="900"  y="540" xlink:href="#Farbe04" />
+			<use id="UseOz103" x="960"  y="540" xlink:href="#Farbe04" />
+		</g>
+		<!-- Nachzeichnen der Außenränder der beiden Tabellen -->
+		<g  style="fill :none; stroke :#000000; stroke-width :2;  stroke-linejoin :round;">
+			<polygon points="0,0 60,0 60,60 120,60 120,180 180,180 180,300 240,300 240,180 780,180 780,60 1080,60 1080,0 1140,0 1140,420 0,420" />
+			<polygon points="180,480 1020,480 1020,600 180,600" />
+		</g>
+		<!-- Pfeil von der oberen zur unteren Tabelle -->
+		<polygon transform="translate(210,430)" points="-4,2 -4,25 -8,25 0,38 8,25 4,25 4,2" id="Pfeil" />
+		<!-- Hier sind die Gittergrafiken fertig.-->
+		<!-- Texte. Zuerst die Bezeichnungen für Periode und Gruppe -->
+		<g id="Gridtext" style="font-size :9px; stroke :none; fill :#000000; font-family :Arial, sans-serif">
+			<g style="font-size :16px; text-anchor :middle; font-weight :bold;" transform="translate(-10,5)">
+				<text transform="matrix(0,-1,1,0,-10,210)" style="font-size :20px; font-weight :bold;">Periode</text>
+				<text x="0" y="30"  id="TextPer01">1</text>
+				<text x="0" y="90"  id="TextPer02">2</text>
+				<text x="0" y="150" id="TextPer03">3</text>
+				<text x="0" y="210" id="TextPer04">4</text>
+				<text x="0" y="270" id="TextPer05">5</text>
+				<text x="0" y="330" id="TextPer06">6</text>
+				<text x="0" y="390" id="TextPer07">7</text>
+				<text x="180" y="510" id="TextLa" style="text-anchor :end;">Lanthanoide</text>
+				<text x="180" y="570" id="TextAc" style="text-anchor :end;">Actinoide</text>
+			</g>
+			<!-- X-Werte (Mitte):  60, 120, 180, 240, 300, 360, 420, 480, 540, 600, 660, 720, 780, 840, 900, 960, 1020, 1080 -->
+			<!-- Y-Werte:  20, 80, 200 -->
+			<g style="font-size :16px;text-anchor :middle; font-weight :bold;" transform="translate(30,-5)">
+				<text x="860" y="30"  id="TextGrup" style="font-size :20px; font-weight :bold;">Gruppe</text>
+				<text x="0"   y="0"   id="TextGr01">1</text>
+				<text x="60"  y="60"  id="TextGr02">2</text>
+				<text x="120" y="180" id="TextGr03">3</text>
+				<text x="240" y="180" id="TextGr04">4</text>
+				<text x="300" y="180" id="TextGr05">5</text>
+				<text x="360" y="180" id="TextGr06">6</text>
+				<text x="420" y="180" id="TextGr07">7</text>
+				<text x="480" y="180" id="TextGr08">8</text>
+				<text x="540" y="180" id="TextGr09">9</text>
+				<text x="600" y="180" id="TextGr10">10</text>
+				<text x="660" y="180" id="TextGr11">11</text>
+				<text x="720" y="180" id="TextGr12">12</text>
+				<text x="780" y="60"  id="TextGr13">13</text>
+				<text x="840" y="60"  id="TextGr14">14</text>
+				<text x="900" y="60"  id="TextGr15">15</text>
+				<text x="960" y="60"  id="TextGr16">16</text>
+				<text x="1020" y="60" id="TextGr17">17</text>
+				<text x="1080" y="0"  id="TextGr18">18</text>
+			</g>
+			<!-- Füllen des Gitters, sortiert nach Größe und Ausrichtung -->
+			<!-- Ordnungszahlen -->
+			<g transform="translate(3,13)" id="OZ" style="font-size :12px; font-weight :bold; text-anchor :start; fill:#000000;">
+				<!-- Periode 1 -->
+				<text id="TextOz001" x="0"    y="0"  >1</text>
+				<text id="TextOz002" x="1080" y="0"  >2</text>
+				<!-- Periode 2 -->
+				<text id="TextOz003" x="0"    y="60" >3</text>
+				<text id="TextOz004" x="60"   y="60" >4</text>
+				<text id="TextOz005" x="780"  y="60" >5</text>
+				<text id="TextOz006" x="840"  y="60" >6</text>
+				<text id="TextOz007" x="900"  y="60" >7</text>
+				<text id="TextOz008" x="960"  y="60" >8</text>
+				<text id="TextOz009" x="1020" y="60" >9</text>
+				<text id="TextOz010" x="1080" y="60" >10</text>
+				<!-- Periode 3 -->
+				<text id="TextOz011" x="0"    y="120">11</text>
+				<text id="TextOz012" x="60"   y="120">12</text>
+				<text id="TextOz013" x="780"  y="120">13</text>
+				<text id="TextOz014" x="840"  y="120">14</text>
+				<text id="TextOz015" x="900"  y="120">15</text>
+				<text id="TextOz016" x="960"  y="120">16</text>
+				<text id="TextOz017" x="1020" y="120">17</text>
+				<text id="TextOz018" x="1080" y="120">18</text>
+				<!-- Periode 4 -->
+				<text id="TextOz019" x="0"    y="180">19</text>
+				<text id="TextOz020" x="60"   y="180">20</text>
+				<text id="TextOz021" x="120"  y="180">21</text>
+				<text id="TextOz022" x="240"  y="180">22</text>
+				<text id="TextOz023" x="300"  y="180">23</text>
+				<text id="TextOz024" x="360"  y="180">24</text>
+				<text id="TextOz025" x="420"  y="180">25</text>
+				<text id="TextOz026" x="480"  y="180">26</text>
+				<text id="TextOz027" x="540"  y="180">27</text>
+				<text id="TextOz028" x="600"  y="180">28</text>
+				<text id="TextOz029" x="660"  y="180">29</text>
+				<text id="TextOz030" x="720"  y="180">30</text>
+				<text id="TextOz031" x="780"  y="180">31</text>
+				<text id="TextOz032" x="840"  y="180">32</text>
+				<text id="TextOz033" x="900"  y="180">33</text>
+				<text id="TextOz034" x="960"  y="180">34</text>
+				<text id="TextOz035" x="1020" y="180">35</text>
+				<text id="TextOz036" x="1080" y="180">36</text>
+				<!-- Periode 5 -->
+				<text id="TextOz037" x="0"    y="240">37</text>
+				<text id="TextOz038" x="60"   y="240">38</text>
+				<text id="TextOz039" x="120"  y="240">39</text>
+				<text id="TextOz040" x="240"  y="240">40</text>
+				<text id="TextOz041" x="300"  y="240">41</text>
+				<text id="TextOz042" x="360"  y="240">42</text>
+				<text id="TextOz043" x="420"  y="240">43</text>
+				<text id="TextOz044" x="480"  y="240">44</text>
+				<text id="TextOz045" x="540"  y="240">45</text>
+				<text id="TextOz046" x="600"  y="240">46</text>
+				<text id="TextOz047" x="660"  y="240">47</text>
+				<text id="TextOz048" x="720"  y="240">48</text>
+				<text id="TextOz049" x="780"  y="240">49</text>
+				<text id="TextOz050" x="840"  y="240">50</text>
+				<text id="TextOz051" x="900"  y="240">51</text>
+				<text id="TextOz052" x="960"  y="240">52</text>
+				<text id="TextOz053" x="1020" y="240">53</text>
+				<text id="TextOz054" x="1080" y="240">54</text>
+				<!-- Periode 6 -->
+				<text id="TextOz055" x="0"    y="300">55</text>
+				<text id="TextOz056" x="60"   y="300">56</text>
+				<text id="TextOz057" x="120"  y="300">57</text>
+				<text id="TextOz_La" x="180"  y="300">58 - 71</text>
+				<text id="TextOz072" x="240"  y="300">72</text>
+				<text id="TextOz073" x="300"  y="300">73</text>
+				<text id="TextOz074" x="360"  y="300">74</text>
+				<text id="TextOz075" x="420"  y="300">75</text>
+				<text id="TextOz076" x="480"  y="300">76</text>
+				<text id="TextOz077" x="540"  y="300">77</text>
+				<text id="TextOz078" x="600"  y="300">78</text>
+				<text id="TextOz079" x="660"  y="300">79</text>
+				<text id="TextOz080" x="720"  y="300">80</text>
+				<text id="TextOz081" x="780"  y="300">81</text>
+				<text id="TextOz082" x="840"  y="300">82</text>
+				<text id="TextOz083" x="900"  y="300">83</text>
+				<text id="TextOz084" x="960"  y="300">84</text>
+				<text id="TextOz085" x="1020" y="300">85</text>
+				<text id="TextOz086" x="1080" y="300">86</text>
+				<!-- Periode 7 -->
+				<text id="TextOz087" x="0"    y="360">87</text>
+				<text id="TextOz088" x="60"   y="360">88</text>
+				<text id="TextOz089" x="120"  y="360">89</text>
+				<text id="TextOz_Ac" x="180"  y="360">90 - 103</text>
+				<text id="TextOz104" x="240"  y="360">104</text>
+				<text id="TextOz105" x="300"  y="360">105</text>
+				<text id="TextOz106" x="360"  y="360">106</text>
+				<text id="TextOz107" x="420"  y="360">107</text>
+				<text id="TextOz108" x="480"  y="360">108</text>
+				<text id="TextOz109" x="540"  y="360">109</text>
+				<text id="TextOz110" x="600"  y="360">110</text>
+				<text id="TextOz111" x="660"  y="360">111</text>
+				<text id="TextOz112" x="720"  y="360">112</text>
+				<text id="TextOz113" x="780"  y="360">113</text>
+				<text id="TextOz114" x="840"  y="360">114</text>
+				<text id="TextOz115" x="900"  y="360">115</text>
+				<text id="TextOz116" x="960"  y="360">116</text>
+				<text id="TextOz117" x="1020" y="360">117</text>
+				<text id="TextOz118" x="1080" y="360">118</text>
+				<!-- Lanthanoide -->
+				<text id="TextOz058" x="180"  y="480">58</text>
+				<text id="TextOz059" x="240"  y="480">59</text>
+				<text id="TextOz060" x="300"  y="480">60</text>
+				<text id="TextOz061" x="360"  y="480">61</text>
+				<text id="TextOz062" x="420"  y="480">62</text>
+				<text id="TextOz063" x="480"  y="480">63</text>
+				<text id="TextOz064" x="540"  y="480">64</text>
+				<text id="TextOz065" x="600"  y="480">65</text>
+				<text id="TextOz066" x="660"  y="480">66</text>
+				<text id="TextOz067" x="720"  y="480">67</text>
+				<text id="TextOz068" x="780"  y="480">68</text>
+				<text id="TextOz069" x="840"  y="480">69</text>
+				<text id="TextOz070" x="900"  y="480">70</text>
+				<text id="TextOz071" x="960"  y="480">71</text>
+				<!-- Actinoide -->
+				<text id="TextOz090" x="180"  y="540">90</text>
+				<text id="TextOz091" x="240"  y="540">91</text>
+				<text id="TextOz092" x="300"  y="540">92</text>
+				<text id="TextOz093" x="360"  y="540">93</text>
+				<text id="TextOz094" x="420"  y="540">94</text>
+				<text id="TextOz095" x="480"  y="540">95</text>
+				<text id="TextOz096" x="540"  y="540">96</text>
+				<text id="TextOz097" x="600"  y="540">97</text>
+				<text id="TextOz098" x="660"  y="540">98</text>
+				<text id="TextOz099" x="720"  y="540">99</text>
+				<text id="TextOz100" x="780"  y="540">100</text>
+				<text id="TextOz101" x="840"  y="540">101</text>
+				<text id="TextOz102" x="900"  y="540">102</text>
+				<text id="TextOz103" x="960"  y="540">103</text>
+			</g>
+			<!-- Symbole. Zwei Platzhalter erlauben das herunterkopieren von "Ordnungszahlen" -->
+			<g transform="translate(57,13)" style="text-anchor :end; font-size :12px; font-weight :bold;fill :#000000;">
+				<!-- Periode 1 -->
+				<text id="TextSym001" x="0"    y="0"  >H</text>
+				<text id="TextSym002" x="1080" y="0"  >He</text>
+				<!-- Periode 2 -->
+				<text id="TextSym003" x="0"    y="60" >Li</text>
+				<text id="TextSym004" x="60"   y="60" >Be</text>
+				<text id="TextSym005" x="780"  y="60" >B</text>
+				<text id="TextSym006" x="840"  y="60" >C</text>
+				<text id="TextSym007" x="900"  y="60" >N</text>
+				<text id="TextSym008" x="960"  y="60" >O</text>
+				<text id="TextSym009" x="1020" y="60" >F</text>
+				<text id="TextSym010" x="1080" y="60" >Ne</text>
+				<!-- Periode 3 -->
+				<text id="TextSym011" x="0"    y="120">Na</text>
+				<text id="TextSym012" x="60"   y="120">Mg</text>
+				<text id="TextSym013" x="780"  y="120">Al</text>
+				<text id="TextSym014" x="840"  y="120">Si</text>
+				<text id="TextSym015" x="900"  y="120">P</text>
+				<text id="TextSym016" x="960"  y="120">S</text>
+				<text id="TextSym017" x="1020" y="120">Cl</text>
+				<text id="TextSym018" x="1080" y="120">Ar</text>
+				<!-- Periode 4 -->
+				<text id="TextSym019" x="0"    y="180">K</text>
+				<text id="TextSym020" x="60"   y="180">Ca</text>
+				<text id="TextSym021" x="120"  y="180">Sc</text>
+				<text id="TextSym022" x="240"  y="180">Ti</text>
+				<text id="TextSym023" x="300"  y="180">V</text>
+				<text id="TextSym024" x="360"  y="180">Cr</text>
+				<text id="TextSym025" x="420"  y="180">Mn</text>
+				<text id="TextSym026" x="480"  y="180">Fe</text>
+				<text id="TextSym027" x="540"  y="180">Co</text>
+				<text id="TextSym028" x="600"  y="180">Ni</text>
+				<text id="TextSym029" x="660"  y="180">Cu</text>
+				<text id="TextSym030" x="720"  y="180">Zn</text>
+				<text id="TextSym031" x="780"  y="180">Ga</text>
+				<text id="TextSym032" x="840"  y="180">Ge</text>
+				<text id="TextSym033" x="900"  y="180">As</text>
+				<text id="TextSym034" x="960"  y="180">Se</text>
+				<text id="TextSym035" x="1020" y="180">Br</text>
+				<text id="TextSym036" x="1080" y="180">Kr</text>
+				<!-- Periode 5 -->
+				<text id="TextSym037" x="0"    y="240">Rb</text>
+				<text id="TextSym038" x="60"   y="240">Sr</text>
+				<text id="TextSym039" x="120"  y="240">Y</text>
+				<text id="TextSym040" x="240"  y="240">Zr</text>
+				<text id="TextSym041" x="300"  y="240">Nb</text>
+				<text id="TextSym042" x="360"  y="240">Mo</text>
+				<text id="TextSym043" x="420"  y="240">Tc</text>
+				<text id="TextSym044" x="480"  y="240">Ru</text>
+				<text id="TextSym045" x="540"  y="240">Rh</text>
+				<text id="TextSym046" x="600"  y="240">Pd</text>
+				<text id="TextSym047" x="660"  y="240">Ag</text>
+				<text id="TextSym048" x="720"  y="240">Cd</text>
+				<text id="TextSym049" x="780"  y="240">In</text>
+				<text id="TextSym050" x="840"  y="240">Sn</text>
+				<text id="TextSym051" x="900"  y="240">Sb</text>
+				<text id="TextSym052" x="960"  y="240">Te</text>
+				<text id="TextSym053" x="1020" y="240">I</text>
+				<text id="TextSym054" x="1080" y="240">Xe</text>
+				<!-- Periode 6 -->
+				<text id="TextSym055" x="0"    y="300">Cs</text>
+				<text id="TextSym056" x="60"   y="300">Ba</text>
+				<text id="TextSym057" x="120"  y="300">La</text>
+				<text id="TextSym_La" x="180"  y="300" /><!-- Platzhalter -->
+				<text id="TextSym072" x="240"  y="300">Hf</text>
+				<text id="TextSym073" x="300"  y="300">Ta</text>
+				<text id="TextSym074" x="360"  y="300">W</text>
+				<text id="TextSym075" x="420"  y="300">Re</text>
+				<text id="TextSym076" x="480"  y="300">Os</text>
+				<text id="TextSym077" x="540"  y="300">Ir</text>
+				<text id="TextSym078" x="600"  y="300">Pt</text>
+				<text id="TextSym079" x="660"  y="300">Au</text>
+				<text id="TextSym080" x="720"  y="300">Hg</text>
+				<text id="TextSym081" x="780"  y="300">Tl</text>
+				<text id="TextSym082" x="840"  y="300">Pb</text>
+				<text id="TextSym083" x="900"  y="300">Bi</text>
+				<text id="TextSym084" x="960"  y="300">Po</text>
+				<text id="TextSym085" x="1020" y="300">At</text>
+				<text id="TextSym086" x="1080" y="300">Rn</text>
+				<!-- Periode 7 -->
+				<text id="TextSym087" x="0"    y="360">Fr</text>
+				<text id="TextSym088" x="60"   y="360">Ra</text>
+				<text id="TextSym088" x="120"  y="360">Ac</text>
+				<text id="TextSym_Ac" x="180"  y="360" /><!-- Platzhalter -->
+				<text id="TextSym104" x="240"  y="360">Rf</text>
+				<text id="TextSym105" x="300"  y="360">Db</text>
+				<text id="TextSym106" x="360"  y="360">Sg</text>
+				<text id="TextSym107" x="420"  y="360">Bh</text>
+				<text id="TextSym108" x="480"  y="360">Hs</text>
+				<text id="TextSym109" x="540"  y="360">Mt</text>
+				<text id="TextSym110" x="600"  y="360">Ds</text>
+				<text id="TextSym111" x="660"  y="360">Rg</text>
+				<text id="TextSym112" x="720"  y="360">Cn</text>
+				<text id="TextSym113" x="780"  y="360">Nh</text>
+				<text id="TextSym114" x="840"  y="360">Fl</text>
+				<text id="TextSym115" x="900"  y="360">Mc</text>
+				<text id="TextSym116" x="960"  y="360">Lv</text>
+				<text id="TextSym117" x="1020" y="360">Ts</text>
+				<text id="TextSym118" x="1080" y="360">Og</text>
+				<!-- Lanthanoide -->
+				<text id="TextSym058" x="180"  y="480">Ce</text>
+				<text id="TextSym059" x="240"  y="480">Pr</text>
+				<text id="TextSym060" x="300"  y="480">Nd</text>
+				<text id="TextSym061" x="360"  y="480">Pm</text>
+				<text id="TextSym062" x="420"  y="480">Sm</text>
+				<text id="TextSym063" x="480"  y="480">Eu</text>
+				<text id="TextSym064" x="540"  y="480">Gd</text>
+				<text id="TextSym065" x="600"  y="480">Tb</text>
+				<text id="TextSym066" x="660"  y="480">Dy</text>
+				<text id="TextSym067" x="720"  y="480">Ho</text>
+				<text id="TextSym068" x="780"  y="480">Er</text>
+				<text id="TextSym069" x="840"  y="480">Tm</text>
+				<text id="TextSym070" x="900"  y="480">Yb</text>
+				<text id="TextSym071" x="960"  y="480">Lu</text>
+				<!-- Actinoide -->
+				<text id="TextSym090" x="180"  y="540">Th</text>
+				<text id="TextSym091" x="240"  y="540">Pa</text>
+				<text id="TextSym092" x="300"  y="540">U</text>
+				<text id="TextSym093" x="360"  y="540">Np</text>
+				<text id="TextSym094" x="420"  y="540">Pu</text>
+				<text id="TextSym095" x="480"  y="540">Am</text>
+				<text id="TextSym096" x="540"  y="540">Cm</text>
+				<text id="TextSym097" x="600"  y="540">Bk</text>
+				<text id="TextSym098" x="660"  y="540">Cf</text>
+				<text id="TextSym099" x="720"  y="540">Es</text>
+				<text id="TextSym100" x="780"  y="540">Fm</text>
+				<text id="TextSym101" x="840"  y="540">Md</text>
+				<text id="TextSym102" x="900"  y="540">No</text>
+				<text id="TextSym103" x="960"  y="540">Lr</text>
+			</g>
+			<!-- Kleintexte. Die Bündelung in je einer Zeile erlaubt ebenfalls das Kopieren. -->
+			<g style="font-size :8.5px" transform="translate(0,0)"><!-- translate: Verschiebeoption -->
+				<!-- Periode 1 -->
+				<g id="TextData001" transform="translate(   0,0  )"><text x="2" y="25">Wasserstoff</text><!--   --><text x="2" y="35">1,0079</text><!--       --><text x="2" y="45">1</text></g>
+				<g id="TextData002" transform="translate(1080,0  )"><text x="2" y="25">Helium</text><!--        --><text x="2" y="35">4,0026</text><!--       --><text x="2" y="45">2</text></g>
+				<!-- Periode 2 -->
+				<g id="TextData003" transform="translate(   0,60 )"><text x="2" y="25">Lithium</text><!--       --><text x="2" y="35">6,9675</text><!--       --><text x="2" y="45">2/1</text></g>
+				<g id="TextData004" transform="translate(  60,60 )"><text x="2" y="25">Beryllium</text><!--     --><text x="2" y="35">9,01218</text><!--      --><text x="2" y="45">2/2</text></g>
+				<g id="TextData005" transform="translate( 780,60 )"><text x="2" y="25">Bor</text><!--           --><text x="2" y="35">10,8135</text><!--      --><text x="2" y="45">2/3</text></g>
+				<g id="TextData006" transform="translate( 840,60 )"><text x="2" y="25">Kohlenstoff</text><!--   --><text x="2" y="35">12,0106</text><!--      --><text x="2" y="45">2/4</text></g>
+				<g id="TextData007" transform="translate( 900,60 )"><text x="2" y="25">Stickstoff</text><!--    --><text x="2" y="35">14,0069</text><!--      --><text x="2" y="45">2/5</text></g>
+				<g id="TextData008" transform="translate( 960,60 )"><text x="2" y="25">Sauerstoff</text><!--    --><text x="2" y="35">15,9994</text><!--      --><text x="2" y="45">2/6</text></g>
+				<g id="TextData009" transform="translate(1020,60 )"><text x="2" y="25">Fluor</text><!--         --><text x="2" y="35">18,9984</text><!--      --><text x="2" y="45">2/7</text></g>
+				<g id="TextData010" transform="translate(1080,60 )"><text x="2" y="25">Neon</text><!--          --><text x="2" y="35">20,1797(6)</text><!--   --><text x="2" y="45">2/8</text></g>
+				<!-- Periode 3 -->
+				<g id="TextData011" transform="translate(   0,120)"><text x="2" y="25">Natrium</text><!--       --><text x="2" y="35">22,9898</text><!--      --><text x="2" y="45">2/8/1</text></g>
+				<g id="TextData012" transform="translate(  60,120)"><text x="2" y="25">Magnesium</text><!--     --><text x="2" y="35">24,3055</text><!--      --><text x="2" y="45">2/8/2</text></g>
+				<g id="TextData013" transform="translate( 780,120)"><text x="2" y="25">Aluminium</text><!--     --><text x="2" y="35">26,9815</text><!--      --><text x="2" y="45">2/8/3</text></g>
+				<g id="TextData014" transform="translate( 840,120)"><text x="2" y="25">Silicium</text><!--      --><text x="2" y="35">28,085</text><!--       --><text x="2" y="45">2/8/4</text></g>
+				<g id="TextData015" transform="translate( 900,120)"><text x="2" y="25">Phosphor</text><!--      --><text x="2" y="35">30,9738</text><!--      --><text x="2" y="45">2/8/5</text></g>
+				<g id="TextData016" transform="translate( 960,120)"><text x="2" y="25">Schwefel</text><!--      --><text x="2" y="35">32,0675</text><!--      --><text x="2" y="45">2/8/6</text></g>
+				<g id="TextData017" transform="translate(1020,120)"><text x="2" y="25">Chlor</text><!--         --><text x="2" y="35">35,4515</text><!--      --><text x="2" y="45">2/8/7</text></g>
+				<g id="TextData018" transform="translate(1080,120)"><text x="2" y="25">Argon</text><!--         --><text x="2" y="35">39,948(1)</text><!--    --><text x="2" y="45">2/8/8</text></g>
+				<!-- Periode 4 -->
+				<g id="TextData019" transform="translate(   0,180)"><text x="2" y="25">Kalium</text><!--        --><text x="2" y="35">39,0983(1)</text><!--   --><text x="2" y="45">2/8/8/1</text></g>
+				<g id="TextData020" transform="translate(  60,180)"><text x="2" y="25">Calcium</text><!--       --><text x="2" y="35">40,078(4)</text><!--    --><text x="2" y="45">2/8/8/2</text></g>
+				<g id="TextData021" transform="translate( 120,180)"><text x="2" y="25">Scandium</text><!--      --><text x="2" y="35">44,9559</text><!--      --><text x="2" y="45">2/8/9/2</text></g>
+				<g id="TextData022" transform="translate( 240,180)"><text x="2" y="25">Titan</text><!--         --><text x="2" y="35">47,867(1)</text><!--    --><text x="2" y="45">2/8/10/2</text></g>
+				<g id="TextData023" transform="translate( 300,180)"><text x="2" y="25">Vanadium</text><!--      --><text x="2" y="35">50,9415(1)</text><!--   --><text x="2" y="45">2/8/11/2</text></g>
+				<g id="TextData024" transform="translate( 360,180)"><text x="2" y="25">Chrom</text><!--         --><text x="2" y="35">51,9961(6)</text><!--   --><text x="2" y="45">2/8/13/1</text></g>
+				<g id="TextData025" transform="translate( 420,180)"><text x="2" y="25">Mangan</text><!--        --><text x="2" y="35">54,9380</text><!--      --><text x="2" y="45">2/8/13/2</text></g>
+				<g id="TextData026" transform="translate( 480,180)"><text x="2" y="25">Eisen</text><!--         --><text x="2" y="35">55,845(2)</text><!--    --><text x="2" y="45">2/8/14/2</text></g>
+				<g id="TextData027" transform="translate( 540,180)"><text x="2" y="25">Cobalt</text><!--        --><text x="2" y="35">58,9332</text><!--      --><text x="2" y="45">2/8/15/2</text></g>
+				<g id="TextData028" transform="translate( 600,180)"><text x="2" y="25">Nickel</text><!--        --><text x="2" y="35">58,6934(4)</text><!--   --><text x="2" y="45">2/8/16/2</text></g>
+				<g id="TextData029" transform="translate( 660,180)"><text x="2" y="25">Kupfer</text><!--        --><text x="2" y="35">63,546(3)</text><!--    --><text x="2" y="45">2/8/18/1</text></g>
+				<g id="TextData030" transform="translate( 720,180)"><text x="2" y="25">Zink</text><!--          --><text x="2" y="35">65,38(2)</text><!--     --><text x="2" y="45">2/8/18/2</text></g>
+				<g id="TextData031" transform="translate( 780,180)"><text x="2" y="25">Gallium</text><!--       --><text x="2" y="35">69,723(1)</text><!--    --><text x="2" y="45">2/8/18/3</text></g>
+				<g id="TextData032" transform="translate( 840,180)"><text x="2" y="25">Germanium</text><!--     --><text x="2" y="35">72,630(8)</text><!--    --><text x="2" y="45">2/8/18/4</text></g>
+				<g id="TextData033" transform="translate( 900,180)"><text x="2" y="25">Arsen</text><!--         --><text x="2" y="35">74,9216</text><!--      --><text x="2" y="45">2/8/18/5</text></g>
+				<g id="TextData034" transform="translate( 960,180)"><text x="2" y="25">Selen</text><!--         --><text x="2" y="35">78,971(8)</text><!--    --><text x="2" y="45">2/8/18/6</text></g>
+				<g id="TextData035" transform="translate(1020,180)"><text x="2" y="25">Brom</text><!--          --><text x="2" y="35">79,904</text><!--       --><text x="2" y="45">2/8/18/7</text></g>
+				<g id="TextData036" transform="translate(1080,180)"><text x="2" y="25">Krypton</text><!--       --><text x="2" y="35">83,798(2)</text><!--    --><text x="2" y="45">2/8/18/8</text></g>
+				<!-- Periode 5 -->
+				<g id="TextData037" transform="translate(   0,240)"><text x="2" y="25">Rubidium</text><!--      --><text x="2" y="35">85,4678(3)</text><!--   --><text x="2" y="45">2/8/18/8/1</text></g>
+				<g id="TextData038" transform="translate(  60,240)"><text x="2" y="25">Strontium</text><!--     --><text x="2" y="35">87,62(1)</text><!--     --><text x="2" y="45">2/8/18/8/2</text></g>
+				<g id="TextData039" transform="translate( 120,240)"><text x="2" y="25">Yttrium</text><!--       --><text x="2" y="35">88,9058</text><!--      --><text x="2" y="45">2/8/18/9/2</text></g>
+				<g id="TextData040" transform="translate( 240,240)"><text x="2" y="25">Zirconium</text><!--     --><text x="2" y="35">91,224(2)</text><!--    --><text x="2" y="45">2/8/18/10/2</text></g>
+				<g id="TextData041" transform="translate( 300,240)"><text x="2" y="25">Niob</text><!--          --><text x="2" y="35">92,9064</text><!--      --><text x="2" y="45">2/8/18/12/1</text></g>
+				<g id="TextData042" transform="translate( 360,240)"><text x="2" y="25">Molybdän</text><!--      --><text x="2" y="35">95,95(1)</text><!--     --><text x="2" y="45">2/8/18/13/1</text></g>
+				<g id="TextData043" transform="translate( 420,240)"><text x="2" y="25">Technetium</text><!--    --><text x="2" y="35">(97; 98)</text><!--     --><text x="2" y="45">2/8/18/13/2</text></g>
+				<g id="TextData044" transform="translate( 480,240)"><text x="2" y="25">Ruthenium</text><!--     --><text x="2" y="35">101,07(2)</text><!--    --><text x="2" y="45">2/8/18/15/1</text></g>
+				<g id="TextData045" transform="translate( 540,240)"><text x="2" y="25">Rhodium</text><!--       --><text x="2" y="35">102,9055</text><!--     --><text x="2" y="45">2/8/18/16/1</text></g>
+				<g id="TextData046" transform="translate( 600,240)"><text x="2" y="25">Palladium</text><!--     --><text x="2" y="35">106,42(1)</text><!--    --><text x="2" y="45">2/8/18/18</text></g>
+				<g id="TextData047" transform="translate( 660,240)"><text x="2" y="25">Silber</text><!--        --><text x="2" y="35">107,8682(2)</text><!--  --><text x="2" y="45">2/8/18/18/1</text></g>
+				<g id="TextData048" transform="translate( 720,240)"><text x="2" y="25">Cadmium</text><!--       --><text x="2" y="35">112,414(4)</text><!--   --><text x="2" y="45">2/8/18/18/2</text></g>
+				<g id="TextData049" transform="translate( 780,240)"><text x="2" y="25">Indium</text><!--        --><text x="2" y="35">114,818(1)</text><!--   --><text x="2" y="45">2/8/18/18/3</text></g>
+				<g id="TextData050" transform="translate( 840,240)"><text x="2" y="25">Zinn</text><!--          --><text x="2" y="35">118,710(7)</text><!--   --><text x="2" y="45">2/8/18/18/4</text></g>
+				<g id="TextData051" transform="translate( 900,240)"><text x="2" y="25">Antimon</text><!--       --><text x="2" y="35">121,760(1)</text><!--   --><text x="2" y="45">2/8/18/18/5</text></g>
+				<g id="TextData052" transform="translate( 960,240)"><text x="2" y="25">Tellur</text><!--        --><text x="2" y="35">127,60(3)</text><!--    --><text x="2" y="45">2/8/18/18/6</text></g>
+				<g id="TextData053" transform="translate(1020,240)"><text x="2" y="25">Iod</text><!--           --><text x="2" y="35">126,90447(3)</text><!-- --><text x="2" y="45">2/8/18/18/7</text></g>
+				<g id="TextData054" transform="translate(1080,240)"><text x="2" y="25">Xenon</text><!--         --><text x="2" y="35">131,293(6)</text><!--   --><text x="2" y="45">2/8/18/18/8</text></g>
+				<!-- Periode 6 -->
+				<g id="TextData055" transform="translate(   0,300)"><text x="2" y="25">Caesium</text><!--       --><text x="2" y="35">132,9055</text><!--     --><text x="2" y="45">2/8/18/18/</text><text x="2" y="55">8/1</text></g>
+				<g id="TextData056" transform="translate(  60,300)"><text x="2" y="25">Barium</text><!--        --><text x="2" y="35">137,327(7)</text><!--   --><text x="2" y="45">2/8/18/18/</text><text x="2" y="55">8/2</text></g>
+				<g id="TextData057" transform="translate( 120,300)"><text x="2" y="25">Lanthan</text><!--       --><text x="2" y="35">138,9055</text><!--     --><text x="2" y="45">2/8/18/18/</text><text x="2" y="55">9/2</text></g>
+				<g id="TextData_La" transform="translate( 180,300)"><text x="5" y="25">siehe</text><!--         --><text x="5" y="35">unten</text></g>
+				<g id="TextData072" transform="translate( 240,300)"><text x="2" y="25">Hafnium</text><!--       --><text x="2" y="35">178,49(2)</text><!--    --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">10/2</text></g>
+				<g id="TextData073" transform="translate( 300,300)"><text x="2" y="25">Tantal</text><!--        --><text x="2" y="35">180,9479</text><!--     --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">11/2</text></g>
+				<g id="TextData074" transform="translate( 360,300)"><text x="2" y="25">Wolfram</text><!--       --><text x="2" y="35">183,84(1)</text><!--    --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">12/2</text></g>
+				<g id="TextData075" transform="translate( 420,300)"><text x="2" y="25">Rhenium</text><!--       --><text x="2" y="35">186,207(1)</text><!--   --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">13/2</text></g>
+				<g id="TextData076" transform="translate( 480,300)"><text x="2" y="25">Osmium</text><!--        --><text x="2" y="35">190,23(3)</text><!--    --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">14/2</text></g>
+				<g id="TextData077" transform="translate( 540,300)"><text x="2" y="25">Iridium</text><!--       --><text x="2" y="35">192,217(3)</text><!--   --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">15/2</text></g>
+				<g id="TextData078" transform="translate( 600,300)"><text x="2" y="25">Platin</text><!--        --><text x="2" y="35">195,084(9)</text><!--   --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">17/1</text></g>
+				<g id="TextData079" transform="translate( 660,300)"><text x="2" y="25">Gold</text><!--          --><text x="2" y="35">196,9666</text><!--     --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">18/1</text></g>
+				<g id="TextData080" transform="translate( 720,300)"><text x="2" y="25">Quecksilber</text><!--   --><text x="2" y="35">200,592(3)</text><!--   --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">18/2</text></g>
+				<g id="TextData081" transform="translate( 780,300)"><text x="2" y="25">Thallium</text><!--      --><text x="2" y="35">204,3835</text><!--     --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">18/3</text></g>
+				<g id="TextData082" transform="translate( 840,300)"><text x="2" y="25">Blei</text><!--          --><text x="2" y="35">207,2(1)</text><!--     --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">18/4</text></g>
+				<g id="TextData083" transform="translate( 900,300)"><text x="2" y="25">Bismut</text><!--        --><text x="2" y="35">208,9804</text><!--     --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">18/5</text></g>
+				<g id="TextData084" transform="translate( 960,300)"><text x="2" y="25">Polonium</text><!--      --><text x="2" y="35">209,98</text><!--       --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">18/6</text></g>
+				<g id="TextData085" transform="translate(1020,300)"><text x="2" y="25">Astat</text><!--         --><text x="2" y="35">(210)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">18/7</text></g>
+				<g id="TextData086" transform="translate(1080,300)"><text x="2" y="25">Radon</text><!--         --><text x="2" y="35">(222)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">18/8</text></g>
+				<!-- Periode 7 -->
+				<g id="TextData087" transform="translate(   0,360)"><text x="2" y="25">Francium</text><!--      --><text x="2" y="35">(223)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">18/8/1</text></g>
+				<g id="TextData088" transform="translate(  60,360)"><text x="2" y="25">Radium</text><!--        --><text x="2" y="35">(226)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">18/8/2</text></g>
+				<g id="TextData089" transform="translate( 120,360)"><text x="2" y="25">Actinium</text><!--      --><text x="2" y="35">(227)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">18/9/2</text></g>
+				<g id="TextData_Ac" transform="translate( 180,360)"><text x="5" y="25">siehe</text><!--         --><text x="5" y="35">unten</text></g>
+				<g id="TextData104" transform="translate( 240,360)"><text x="2" y="25">Rutherfordium</text><!-- --><text x="2" y="35">(267)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">32/10/2</text></g>
+				<g id="TextData105" transform="translate( 300,360)"><text x="2" y="25">Dubnium</text><!--       --><text x="2" y="35">(268; 270)</text><!--   --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">32/11/2</text></g>
+				<g id="TextData106" transform="translate( 360,360)"><text x="2" y="25">Seaborgium</text><!--    --><text x="2" y="35">(269; 271)</text><!--   --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">32/12/2</text></g>
+				<g id="TextData107" transform="translate( 420,360)"><text x="2" y="25">Bohrium</text><!--       --><text x="2" y="35">(270; 274)</text><!--   --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">32/13/2</text></g>
+				<g id="TextData108" transform="translate( 480,360)"><text x="2" y="25">Hassium</text><!--       --><text x="2" y="35">(269; 277)</text><!--   --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">32/14/2</text></g>
+				<g id="TextData109" transform="translate( 540,360)"><text x="2" y="25">Meitnerium</text><!--    --><text x="2" y="35">(276; 278)</text><!--   --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">32/15/2</text></g>
+				<g id="TextData110" transform="translate( 600,360)"><text x="2" y="25">Darmstadtium</text><!--  --><text x="2" y="35">(281)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">32/17/1</text></g>
+				<g id="TextData111" transform="translate( 660,360)"><text x="2" y="25">Roentgenium</text><!--   --><text x="2" y="35">(281)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">32/18/1</text></g>
+				<g id="TextData112" transform="translate( 720,360)"><text x="2" y="25">Copernicium</text><!--   --><text x="2" y="35">(285)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">32/18/2</text></g>
+				<g id="TextData113" transform="translate( 780,360)"><text x="2" y="25">Nihonium</text><!--      --><text x="2" y="35">(286)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">32/18/3</text></g>
+				<g id="TextData114" transform="translate( 840,360)"><text x="2" y="25">Flerovium</text><!--     --><text x="2" y="35">(289)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">32/18/4</text></g>
+				<g id="TextData115" transform="translate( 900,360)"><text x="2" y="25">Moscovium</text><!--     --><text x="2" y="35">(288; 289)</text><!--   --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">32/18/5</text></g>
+				<g id="TextData116" transform="translate( 960,360)"><text x="2" y="25">Livermorium</text><!--   --><text x="2" y="35">(293)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">32/18/6</text></g>
+				<g id="TextData117" transform="translate(1020,360)"><text x="2" y="25">Tenness</text><!--       --><text x="2" y="35">(294)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">32/18/7</text></g>
+				<g id="TextData118" transform="translate(1080,360)"><text x="2" y="25">Oganesson</text><!--     --><text x="2" y="35">(294)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">32/18/8</text></g>
+				<!-- Lanthanoide -->
+				<g id="TextData058" transform="translate( 180,480)"><text x="2" y="25">Cer</text><!--           --><text x="2" y="35">140,116(1)</text><!--   --><text x="2" y="45">2/8/18/19/</text><text x="2" y="55">9/2</text></g>
+				<g id="TextData059" transform="translate( 240,480)"><text x="2" y="25">Praseodym</text><!--     --><text x="2" y="35">140,9077</text><!--     --><text x="2" y="45">2/8/18/21/</text><text x="2" y="55">8/2</text></g>
+				<g id="TextData060" transform="translate( 300,480)"><text x="2" y="25">Neodym</text><!--        --><text x="2" y="35">144,242(3)</text><!--   --><text x="2" y="45">2/8/18/22/</text><text x="2" y="55">8/2</text></g>
+				<g id="TextData061" transform="translate( 360,480)"><text x="2" y="25">Promethium</text><!--    --><text x="2" y="35">(145)</text><!--        --><text x="2" y="45">2/8/18/23/</text><text x="2" y="55">8/2</text></g>
+				<g id="TextData062" transform="translate( 420,480)"><text x="2" y="25">Samarium</text><!--      --><text x="2" y="35">150,36(2)</text><!--    --><text x="2" y="45">2/8/18/24/</text><text x="2" y="55">8/2</text></g>
+				<g id="TextData063" transform="translate( 480,480)"><text x="2" y="25">Europium</text><!--      --><text x="2" y="35">151,964(1)</text><!--   --><text x="2" y="45">2/8/18/25/</text><text x="2" y="55">8/2</text></g>
+				<g id="TextData064" transform="translate( 540,480)"><text x="2" y="25">Gadolinium</text><!--    --><text x="2" y="35">157,25(3)</text><!--    --><text x="2" y="45">2/8/18/25/</text><text x="2" y="55">9/2</text></g>
+				<g id="TextData065" transform="translate( 600,480)"><text x="2" y="25">Terbium</text><!--       --><text x="2" y="35">158,92535(2)</text><!-- --><text x="2" y="45">2/8/18/27/</text><text x="2" y="55">8/2</text></g>
+				<g id="TextData066" transform="translate( 660,480)"><text x="2" y="25">Dysprosium</text><!--    --><text x="2" y="35">162,500(1)</text><!--   --><text x="2" y="45">2/8/18/28/</text><text x="2" y="55">8/2</text></g>
+				<g id="TextData067" transform="translate( 720,480)"><text x="2" y="25">Holmium</text><!--       --><text x="2" y="35">164,9303</text><!--     --><text x="2" y="45">2/8/18/29/</text><text x="2" y="55">8/2</text></g>
+				<g id="TextData068" transform="translate( 780,480)"><text x="2" y="25">Erbium</text><!--        --><text x="2" y="35">167,259(3)</text><!--   --><text x="2" y="45">2/8/18/30/</text><text x="2" y="55">8/2</text></g>
+				<g id="TextData069" transform="translate( 840,480)"><text x="2" y="25">Thulium</text><!--       --><text x="2" y="35">168,9342</text><!--     --><text x="2" y="45">2/8/18/31/</text><text x="2" y="55">8/2</text></g>
+				<g id="TextData070" transform="translate( 900,480)"><text x="2" y="25">Ytterbium</text><!--     --><text x="2" y="35">173,045(10)</text><!--  --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">8/2</text></g>
+				<g id="TextData071" transform="translate( 960,480)"><text x="2" y="25">Lutetium</text><!--      --><text x="2" y="35">174,9668(1)</text><!--  --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">9/2</text></g>
+				<!-- Actinoide -->
+				<g id="TextData090" transform="translate( 180,540)"><text x="2" y="25">Thorium</text><!--       --><text x="2" y="35">232,0377(4)</text><!--  --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">18/10/2</text></g>
+				<g id="TextData091" transform="translate( 240,540)"><text x="2" y="25">Protactinium</text><!--  --><text x="2" y="35">231,0359</text><!--     --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">20/9/2</text></g>
+				<g id="TextData092" transform="translate( 300,540)"><text x="2" y="25">Uran</text><!--          --><text x="2" y="35">238,0289</text><!--     --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">21/9/2</text></g>
+				<g id="TextData093" transform="translate( 360,540)"><text x="2" y="25">Neptunium</text><!--     --><text x="2" y="35">(237)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">22/9/2</text></g>
+				<g id="TextData094" transform="translate( 420,540)"><text x="2" y="25">Plutonium</text><!--     --><text x="2" y="35">(244)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">24/8/2</text></g>
+				<g id="TextData095" transform="translate( 480,540)"><text x="2" y="25">Americium</text><!--     --><text x="2" y="35">(243)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">25/8/2</text></g>
+				<g id="TextData096" transform="translate( 540,540)"><text x="2" y="25">Curium</text><!--        --><text x="2" y="35">(247)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">25/9/2</text></g>
+				<g id="TextData097" transform="translate( 600,540)"><text x="2" y="25">Berkelium</text><!--     --><text x="2" y="35">(247)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">25/10/2</text></g>
+				<g id="TextData098" transform="translate( 660,540)"><text x="2" y="25">Californium</text><!--   --><text x="2" y="35">(251)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">28/8/2</text></g>
+				<g id="TextData099" transform="translate( 720,540)"><text x="2" y="25">Einsteinium</text><!--   --><text x="2" y="35">(252)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">29/8/2</text></g>
+				<g id="TextData100" transform="translate( 780,540)"><text x="2" y="25">Fermium</text><!--       --><text x="2" y="35">(257)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">30/8/2</text></g>
+				<g id="TextData101" transform="translate( 840,540)"><text x="2" y="25">Mendelevium</text><!--   --><text x="2" y="35">(258)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">31/8/2</text></g>
+				<g id="TextData102" transform="translate( 900,540)"><text x="2" y="25">Nobelium</text><!--      --><text x="2" y="35">(259)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">32/8/2</text></g>
+				<g id="TextData103" transform="translate( 960,540)"><text x="2" y="25">Lawrencium</text><!--    --><text x="2" y="35">(262)</text><!--        --><text x="2" y="45">2/8/18/32/</text><text x="2" y="55">32/9/2</text></g>
+			</g>
+		</g>
+	</g>
+	<!-- Legende -->
+	<g id="Legende" transform="translate(215,15)">
+		<rect id="LegHintergrund" x="0" y="0" width="590" height="170" style="fill :#FFFFFF; stroke :#000000; stroke-width :2;" />
+		<g id="LegTitel" transform="translate(60,5)" style="stroke :none; fill :#000000; font-size :20px;font-weight :bold; font-family :Arial, sans-serif">
+			<text  x="0"   y="15" style="text-anchor :middle;">Legende</text>
+			<line x1="-40" y1="22" x2="40" y2="22" style="fill :none; stroke :#000000; stroke-width :2;" />
+		</g>
+		<g id="LegBeispielBox" transform="translate(120,65)" style="stroke :#000000; stroke-width :1;">
+			<use  id="LegBox"     x="0" y="0" xlink:href="#Farbe03" />
+			<rect id="LegBoxRand" x="0" y="0" width="60" height="60" style="fill :none; stroke :#000000; stroke-width :2;" />
+			<g transform="translate(0,0)"  style="stroke-width :1.5;">
+				<path id="LegLinieSymbol" d="M  52,-10 L 52,3 " />
+				<path id="LegLinieO_Zahl" d="M -50,-10 L  2,11" />
+				<path id="LegLinieName"   d="M -28,16  L  2,24" />
+				<path id="LegLinieAtomgw" d="M -18,36  L  2,36" />
+				<path id="LegLinieElkonf" d="M -50,65  L  2,48" />
+				<path id="LegLinieSerie"  d="M  60,75  L 45,50" />
+			</g>
+			<g id="LegTextBox" style="stroke :none; fill :#000000; font-size :16px; font-family :Arial, sans-serif;">
+				<text transform="translate( 57,15 )" style="text-anchor :end;   font-weight :bold;fill :#000000;">Cl</text>
+				<text transform="translate(  3,15 )" style="text-anchor :start; font-weight :bold;">17</text>
+				<text transform="translate(  3,27 )" style="text-anchor :start; font-size :9px;">Chlor</text>
+				<text transform="translate(  3,39 )" style="text-anchor :start; font-size :9px;">35,4515</text>
+				<text transform="translate(  3,51 )" style="text-anchor :start; font-size :9px;">2/8/7</text>
+				<text transform="translate( 52,-15)" style="text-anchor :middle;">Symbol</text>
+				<text transform="translate(-50,-15)" style="text-anchor :middle;">Ordnungszahl</text>
+				<text transform="translate(-30,19 )" style="text-anchor :end;">Name</text>
+				<text transform="translate(-20,40 )" style="text-anchor :end;">Atomgewicht</text>
+				<text transform="translate(-50,75 )" style="text-anchor :middle;">Elektronen-</text>
+				<text transform="translate(-50,90 )" style="text-anchor :middle;">konfiguration</text>
+				<text transform="translate( 70,90 )" style="text-anchor :middle; font-size :18px; font-weight :bold;">Orbitalblock</text>
+			</g>
+		</g>
+		<g id="legendetext" transform="translate(140,10)" style="stroke :none; fill :#000000; font-size :26px; font-family :Arial, sans-serif;">
+			<g id="Block"   transform="translate(120,10)" style="fill:#000000;">
+				<text x="100"   y="12">Orbitalblock</text>
+				<line x1="0" y1="20" x2="320" y2="20" style="fill:none; stroke:#000000; stroke-width:3;" />
+				<rect x="0"   y="30" width="40" height="40" id="SmallFarbe01" style="fill :#BBBBFF" />
+				<rect x="0"   y="80" width="40" height="40" id="SmallFarbe02" style="fill :#FFEEAA" />
+
+				<rect x="170"   y="30" width="40" height="40" id="SmallFarbe03" style="fill :#BBFFCC" />
+				<rect x="170"   y="80" width="40" height="40" id="SmallFarbe04" style="fill :#FFCCCC" />
+
+				<text x="50"  y="60" >S-Block</text>
+				<text x="50"  y="110">D-Block</text>
+				<text x="220" y="60" >P-Block</text>
+				<text x="220" y="110">F-Block</text>
+			</g>
+		</g>
+	</g>
+</svg>

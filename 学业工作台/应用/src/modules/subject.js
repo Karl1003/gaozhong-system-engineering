@@ -313,7 +313,7 @@ function viewSubject(){
   <section class="page">
     <div class="page-head">
       <div><div class="kicker">知识库 · 学科</div><h1>${esc(name)}</h1><div class="sub">${boards.length} 个知识板块 · ${cards} 张卡 · ${questions} 道题；本科固定两套分类：${code==='YY'?'文章类型':'课本目录'}与知识板块。</div></div>
-      <div class="actions"><span class="pill teal">${boards.length} 板块</span><span class="pill amber">${questions} 题</span><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
+      <div class="actions"><span class="pill teal">${boards.length} 板块</span><span class="pill amber">${questions} 题</span><a class="btn ghost small" href="#figures/${esc(code)}">本科配图 →</a><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
     </div>
     <div class="subject-tabs">${Object.entries(SUBJECT_CODE).map(([c,n]) => `<button class="${c===code?'on':''}" data-action="open-subject" data-subject="${c}">${n}</button>`).join('')}</div>
     <div class="secbar">

@@ -1,0 +1,33 @@
+{
+  "topic": "马维斯配图并库（多媒体素材与开源参考 → 工作台配图库）",
+  "date": "2026-12-17",
+  "line": "资源线 / 知识库",
+  "target": "knowledge",
+  "status": "已并入",
+  "owner": "主线",
+  "summary": "从外部材料库筛选明确许可的配图并入 figures.json：自绘矢量图 58、语文视觉素材 4、英语视觉素材 2、模型与示意图 29、器材实物图 40，共 133 张；配图总数 221，覆盖六科，并同步生成 data/figures.js 与 assets/figures。",
+  "files": [
+    "README.md",
+    "merge_figures.py",
+    "assets/hx",
+    "assets/sw",
+    "assets/sx",
+    "assets/wl",
+    "assets/yw",
+    "assets/yy"
+  ],
+  "merge": {
+    "source": "content/knowledge/figures.json",
+    "generated": [
+      "应用/data/figures.js",
+      "应用/assets/figures"
+    ],
+    "consumers": [
+      "应用/src/modules/figures.js",
+      "应用/src/modules/knowledge.js",
+      "应用/src/modules/subject.js",
+      "应用/src/modules/card.js"
+    ]
+  },
+  "evidence": "build-figures 输出 221 张配图；check-render 24 条路径通过（含 #figures、#figures/YW）；无头 Edge 实测配图库 221 张可筛可搜、点图开大图与出处；check-all 19 项 FAIL 0。"
+}

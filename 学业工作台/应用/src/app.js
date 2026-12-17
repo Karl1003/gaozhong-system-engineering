@@ -43,7 +43,7 @@ let practiceRun = null;
 const state = {
   view: 'today', subject: '全部', toolGroup: '全部', methodKind: '全部',
   q: '', searchIndex: -1, searchHits: [], boardFocus: '', tasks: loadTasks(), methodCursor: 0, routes: loadRoutes(), pins: loadPins(), quiz: null, review: loadReview(), recite: loadRecite(),
-  periodic: {category:'all', focus:false, q:''}, knowledgeSub: null, subjectPage: null, boardPage: null, cardPage: null, floatTool: null, toolInline: null, subjectMode: 'knowledge', subView: null, labPage: null, secFocus: 'all'
+  periodic: {category:'all', focus:false, q:''}, knowledgeSub: null, subjectPage: null, boardPage: null, cardPage: null, floatTool: null, toolInline: null, subjectMode: 'knowledge', subView: null, labPage: null, secFocus: 'all', figuresCode: ''
 };
 
 function safeParse(raw, fallback){ try { const v = JSON.parse(raw); return v == null ? fallback : v; } catch(e){ return fallback; } }
@@ -424,14 +424,14 @@ function navigate(view, opts = {}){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 function setActiveNav(){
-  const navView = (state.view === 'periodic' || state.view === 'subject' || state.view === 'subview' || state.view === 'board' || state.view === 'card' || state.view === 'lab' || state.view === 'map' || state.view === 'missing') ? 'knowledge' : state.view;
+  const navView = (state.view === 'periodic' || state.view === 'subject' || state.view === 'subview' || state.view === 'board' || state.view === 'card' || state.view === 'lab' || state.view === 'map' || state.view === 'figures' || state.view === 'missing') ? 'knowledge' : state.view;
   document.querySelectorAll('#nav button, #railSys button').forEach(b => b.classList.toggle('active', b.dataset.nav === navView));
   document.querySelectorAll('#nav .rail-group').forEach(g => {
     const on = !!g.querySelector('button.active');
     g.classList.toggle('has-active', on);
     if (on) g.open = true;
   });
-  const titles = {today:['一体 · 总览','总览'],recite:['解行相应 · 背诵','背诵'],methods:['方法层','方法'],practice:['练习','练习'],periodic:['化学 · 本科工具','元素周期表'],subject:['知识库 · 学科','学科'],subview:['知识库 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['知识库 · 板块','板块'],card:['知识库 · 卡片','卡片'],lab:['知识库 · 实验卡',(labById(state.labPage)||{}).title || '实验卡'],missing:['地址栏 · 找不到','找不到'],knowledge:['解行相应','解行相应'],toolbox:['巧传成范','巧传成范'],map:['解行相应 · 图','图'],build:['法依程式','法依程式'],status:['状态','状态']};
+  const titles = {today:['一体 · 总览','总览'],recite:['解行相应 · 背诵','背诵'],methods:['方法层','方法'],practice:['练习','练习'],periodic:['化学 · 本科工具','元素周期表'],subject:['知识库 · 学科','学科'],subview:['知识库 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['知识库 · 板块','板块'],card:['知识库 · 卡片','卡片'],lab:['知识库 · 实验卡',(labById(state.labPage)||{}).title || '实验卡'],missing:['地址栏 · 找不到','找不到'],knowledge:['解行相应','解行相应'],figures:['解行相应 · 配图库','配图库'],toolbox:['巧传成范','巧传成范'],map:['解行相应 · 图','图'],build:['法依程式','法依程式'],status:['状态','状态']};
   const t = titles[state.view] || titles.today;
   document.getElementById('crumbKicker').textContent = t[0];
   document.getElementById('crumbTitle').textContent = t[1];
@@ -883,7 +883,7 @@ function moduleCtx(){
         quizBoardName: quizBoardName,
         quizAnswerText: quizAnswerText
       },
-      labels: KIND_LABEL,
+      labels: KIND_LABEL, figures: { code: state.figuresCode || '' },
       colors: KIND_COLOR,
       progress: progress,
       reviewDue: reviewDue,
@@ -1388,6 +1388,7 @@ function applyRoute(desc){
     if (!SUBVIEW_DEFS[d.subview]) return markMissing('没有这个本科视图：' + d.subview);
     state.subView = d.subview; state.view = 'subview'; return render();
   }
+  if (d.kind === 'figures') { if (d.code && !SUBJECT_CODE[d.code]) return markMissing('没有这个学科的配图：' + d.code); state.figuresCode = d.code || ''; state.view = 'figures'; return render(); }
   if (d.kind === 'map') {
     const code = d.code || '';
     if (code && !(window.WB_MAP || { subjects: [] }).subjects.some(s => s.code === code)) return markMissing('没有这个学科的图：' + code);

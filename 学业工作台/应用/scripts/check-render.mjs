@@ -27,6 +27,8 @@ const ID_RE = /(?<![A-Za-z0-9])(?:YW|SX|YY|WL|HX|SW|QJ|LG)-[A-Z0-9]{1,6}(?:-[A-Z
 const ROUTES = [
   { hash: '', name: '首屏' },
   { hash: '#knowledge', name: '解行相应', min: 1200 },
+  { hash: '#figures', name: '配图库', min: 300 },
+  { hash: '#figures/YW', name: '配图·语文', min: 200 },
   { hash: '#subject/YW/recite', name: '语文必背', min: 600 },
   { hash: '#practice', name: '练习' },
   { hash: '#methods', name: '方法' },

@@ -1,6 +1,6 @@
 {
   "schema": "module-ownership/v1",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "rule": "每个 src/modules/*.js 只归一个包；共享文件只由主线修改；子线或子智能体只改自己包内文件，产物交收件箱 manifest，由主线统一验收合并。",
   "shared": [
     "src/app.js",
@@ -28,7 +28,8 @@
         "src/registry.js",
         "src/router.js",
         "src/modules.index.js",
-        "src/modules/missing.js"
+        "src/modules/missing.js",
+        "src/assistant.js"
       ]
     },
     {
@@ -43,7 +44,8 @@
         "src/modules/subject.js",
         "src/modules/subview.js",
         "src/modules/lab.js",
-        "src/modules/map.js"
+        "src/modules/map.js",
+        "src/modules/figures.js"
       ]
     },
     {

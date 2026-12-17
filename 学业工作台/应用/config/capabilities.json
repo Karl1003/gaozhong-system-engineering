@@ -1,9 +1,9 @@
 {
   "schema": "workbench/capability-registry/v1",
   "generated": "2026-12-17",
-  "version": "3.21.27-M5D62",
+  "version": "3.21.28-M5D63",
   "counts": {
-    "modules": 15,
+    "modules": 16,
     "zones": 3,
     "tools": 17,
     "toolButtons": 896,
@@ -38,6 +38,14 @@
       "id": "knowledge",
       "title": "解行相应",
       "route": "#knowledge",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
+    },
+    {
+      "id": "figures",
+      "title": "配图库",
+      "route": "#figures",
       "kind": "view",
       "styleSlot": "K1",
       "version": "1.0.0"

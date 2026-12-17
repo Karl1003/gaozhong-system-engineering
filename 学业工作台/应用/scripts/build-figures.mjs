@@ -42,6 +42,17 @@ if (CHECK) {
   process.exit(0);
 }
 
+const brief = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(PRODUCT, 'content', 'knowledge', 'card-brief.json'), 'utf8')); }
+  catch (e) { return { items: [] }; }
+})();
+const figSec = {};
+for (const b of brief.items || []) {
+  if (!b.secId) continue;
+  const list = Array.isArray(b.figure) ? b.figure : (b.figure ? [b.figure] : []);
+  for (const id of list) if (!figSec[id]) figSec[id] = b.secId;
+}
+
 const map = {};
 for (const it of items) {
   map[it.id] = {
@@ -49,6 +60,9 @@ for (const it of items) {
     title: it.title,
     subject: it.subject,
     kind: it.kind,
+    shows: it.shows || '',
+    tags: it.tags || [],
+    secId: it.secId || figSec[it.id] || '',
     license: it.license,
     attribution: it.attribution,
     source: it.source || '',

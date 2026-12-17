@@ -18,12 +18,16 @@ cd E:\高中系统工程
 node 本地AGENTS\.skills\workbench-evolve\scripts\evolve-scan.mjs
 ```
 
-扫描四类信号：
+扫描六类信号：
 
 - `学业工作台\工作台账\未完成.md` 的 `[开]` 项；
 - `学业工作台\工作台账\人机连接\*.md` 的问题件（同一现象出现两次才算模式）；
+- `学业工作台\工作台账\学习记录\记录.jsonl` 的真实学习反馈（错题、疑问、待办、复盘；由 `study-backfill` 写入）；
 - 体量：`src/data.js`、`src/app.js`、工具站 `app.js`；
-- 最近提交与闸门结果（`check-all` 末行、各专项脚本）。
+- `学业工作台\工作台账\工作流运行.jsonl` 的失败与慢步骤；
+- 六项原则 Skill（`principle-*`）是否存在、最近一次变更日期。
+
+扫描脚本只报信号与数据驱动建议，不替主线决定改哪条规则。
 
 ## 2. 聚类与评分
 
@@ -62,9 +66,15 @@ node 本地AGENTS\.skills\workbench-evolve\scripts\evolve-scan.mjs
 - 同一故障第二次出现；
 - 某条步骤连续两次被跳过；
 - 新闸门/新脚本已经能替代人工检查；
-- 实测数字推翻了 Skill 里的旧口径。
+- 实测数字推翻了 Skill 里的旧口径；
+- 学习记录或用户反馈连续指向同一类「用不上、找不到、走不通」。
 
-改 Skill 也是交付物，要和代码同批提交；一次只改一条规则，改完在 `## 变更` 记一行日期与原因。
+先判断归属：
+
+- 原则判据/入口/契约/模块边界/体量/单一实现/命名令牌 → 改对应的 `principle-practicality`、`principle-systematic`、`principle-modularity`、`principle-minimalism`、`principle-integration`、`principle-unification`；每条只改对应那一个 Skill，并先跑它写的机检命令。
+- 观测、评分、立批、验收流程 → 改本 Skill 或本目录脚本。
+
+改 Skill 也是交付物，要和代码同批提交；一次只改一条规则，改完在对应文件 `## 变更` 记一行日期、信号与原因。对应 Skill 的 `## 变更` 连续 30 天无新证据就检查是否该删旧规则，不为「保留以防万一」续命。
 
 ## 不做
 
@@ -75,3 +85,4 @@ node 本地AGENTS\.skills\workbench-evolve\scripts\evolve-scan.mjs
 ## 变更
 
 - 2026-12-15：建立循环；扫描脚本首版，接入未完成、人机连接与体量三项信号。
+- 2026-12-17：扫描扩展为六类信号（加入学习记录、工作流运行、原则 Skill 状态）；把原则类修改分流到六个 `principle-*` Skill。

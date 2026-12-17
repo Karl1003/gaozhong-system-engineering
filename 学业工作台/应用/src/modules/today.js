@@ -35,7 +35,7 @@
     root.innerHTML = render(ctx);
     root.__qnFiles = [];
     initDash(root, ctx);
-    recIdx = daySeed();
+    recIdx = recSeed();
     clearInterval(recTimer);
     recTimer = setInterval(() => {
       const box = root.querySelector('#recCard');
@@ -110,7 +110,24 @@
     const base = cur.months[m] || cur.months[9] || [];
     return base.concat([SYS_ENTRY]);
   }
+  function planBrief() {
+    const list = readPlan();
+    if (!list.length) return null;
+    const now = new Date(), n = now.getHours() * 60 + now.getMinutes();
+    const open = list.filter(x => !x.done);
+    const pool = open.length ? open : list;
+    return pool.find(x => toMin(x.start) <= n && n < toMin(x.end)) || pool.find(x => toMin(x.start) > n) || pool[0];
+  }
+  function recSeed() {
+    const plan = planBrief();
+    if (plan && plan.subject !== 'ALL') {
+      const idx = recPool().findIndex(x => x.s === plan.subject);
+      if (idx >= 0) return idx;
+    }
+    return daySeed();
+  }
   function recHtml(ctx, idx) {
+    const esc = ctx.helpers.esc;
     const pool = recPool();
     if (!pool.length) return '';
     const pos = ((idx % pool.length) + pool.length) % pool.length;
@@ -118,6 +135,7 @@
     const method = ctx.data.methodById(it.method);
     const isSys = it.s === 'SYS';
     const name = isSys ? '系统' : (SUBJECT_NAME[it.s] || it.s);
+    const plan = planBrief();
     return `
       <div class="rec-head">
         <div><span class="pill blue">今日推进</span><span class="rec-date">${ctx.helpers.todayText()} · 必修一进度 · 第 ${pos + 1}/${pool.length} 条</span></div>
@@ -130,6 +148,7 @@
       </div>
       <div class="rec-body">
         <div class="rec-main">
+          ${plan ? `<div class="rec-plan">今日课表 ${ctx.helpers.esc(plan.start)}–${ctx.helpers.esc(plan.end)} · ${ctx.helpers.esc(SUBJECT_NAME[plan.subject] || '通用')} · ${ctx.helpers.esc(plan.title)}</div>` : ''}
           <div class="rec-sub">${ctx.helpers.esc(name)} · 现在大概在学</div>
           <div class="rec-chap">${ctx.helpers.esc(it.chap)}</div>
           <div class="rec-todo"><b>今天可做</b><span>${ctx.helpers.esc(it.todo)}</span></div>
@@ -140,6 +159,7 @@
             <b>${ctx.helpers.esc(method.title)}</b>
             <small>${ctx.helpers.esc((method.when || '').slice(0, 46))}</small>
           </button>` : '<div class="rec-method is-empty"><b>未配方法</b><small>到方法页自选</small></div>'}
+          ${isSys ? '' : `<button class="btn ghost small rec-task-btn" data-action="rec-to-task" data-subject="${esc(it.s)}" data-title="${esc(it.todo)}" data-method="${esc(it.method || '')}">接到今日任务</button>`}
           <div class="rec-dots">${pool.map((x, i) => `<i class="${i === pos ? 'on' : ''}"></i>`).join('')}</div>
         </div>
       </div>`;
@@ -516,6 +536,7 @@
   function planHtml(ctx, head) {
     const esc = ctx.helpers.esc;
     const list = readPlan();
+    const linked = new Set((ctx.data.tasks || []).map(t => t.planId).filter(Boolean));
     const now = new Date();
     const nowMin = now.getHours() * 60 + now.getMinutes();
     const nowText = `${schoolTime(now.getHours())}:${schoolTime(now.getMinutes())}`;
@@ -529,6 +550,7 @@
         <span class="plan-time">${esc(it.start)}–${esc(it.end)}</span>
         <span class="pill ${state === 'now' ? 'teal' : state === 'done' ? 'blue' : 'amber'}">${esc(QN_SUB_NAME[it.subject] || '通用')}</span>
         <div class="plan-main"><b>${esc(it.title)}</b><small>${esc(stateText)}</small></div>
+        <button class="btn ghost small plan-task-btn" data-action="plan-to-task" data-id="${esc(it.id)}" title="${linked.has(it.id) ? '已生成今日任务' : '把这节加到今日任务，开始后进入对应学科'}" ${linked.has(it.id) ? 'disabled' : ''}>${linked.has(it.id) ? '✓' : '＋'}</button>
         <button class="check ${it.done ? 'on' : ''}" data-action="plan-toggle" data-id="${esc(it.id)}" title="标记完成">✓</button>
         <button class="del" data-action="plan-del" data-id="${esc(it.id)}" title="删除这节">×</button>
       </div>`);
@@ -542,8 +564,8 @@
         ${head('plan')}
         <div class="card plan-card">
           <div class="section-title">
-            <div><h2>今日课表</h2><p>按自己的节奏排课；每天自动换新，课间自动标出，到点看进行中/下一节。</p></div>
-            <div class="plan-head-acts"><button class="btn ghost small" data-action="plan-copy-last" title="把最近一天排过的课复制到今天">沿用上次</button><span class="plan-now">现在 ${nowText}</span></div>
+            <div><h2>今日课表</h2><p>按自己的节奏排课；每天自动换新，课间自动标出，每节可转成今日任务接着学。</p></div>
+            <div class="plan-head-acts"><button class="btn ghost small" data-action="plan-to-tasks" title="把今天课表里还没转任务的节，一次加到今日任务">课表转任务</button><button class="btn ghost small" data-action="plan-copy-last" title="把最近一天排过的课复制到今天">沿用上次</button><span class="plan-now">现在 ${nowText}</span></div>
           </div>
           <div class="plan-list">${rows.length ? rows.join('') : '<div class="plan-empty">今天还没排课。先加一节 45 分钟的，把要学的内容写清楚。</div>'}</div>
           <div class="plan-form">
@@ -631,7 +653,7 @@
       ${planHtml(ctx, head)}
       <div class="dash-block" data-block="rec">
         ${head('rec')}
-        <section class="rec-card" id="recCard">${recHtml(ctx, 0)}</section>
+        <section class="rec-card" id="recCard">${recHtml(ctx, recSeed())}</section>
       </div>
       <div class="dash-block" data-block="tasks">
         ${head('tasks')}
@@ -644,7 +666,7 @@
               <div class="task ${t.done ? 'done' : ''}">
                 <button class="check" data-action="toggle-task" data-id="${ctx.helpers.esc(t.id)}" title="完成">✓</button>
                 <div class="task-main"><b>${ctx.helpers.esc(t.title)}</b><span>${ctx.helpers.esc(t.note || '')}${t.cardId ? ' · 卡：' + ctx.helpers.esc(((ctx.data.cards || []).find(c => c.id === t.cardId) || {}).title || '已归档的卡') : ''} · ${t.minutes || 15} 分钟</span></div>
-                <span class="tag">${ctx.helpers.esc(ctx.data.labels[(ctx.data.methodById(t.method)||{}).action] || '任务')}</span>
+                <span class="tag">${ctx.helpers.esc(SUBJECT_NAME[t.subject] || ctx.data.labels[(ctx.data.methodById(t.method)||{}).action] || '任务')}</span>
                 <button class="btn ghost small" data-action="start-task" data-id="${ctx.helpers.esc(t.id)}">开始</button>
                 <button class="del" data-action="delete-task" data-id="${ctx.helpers.esc(t.id)}" title="删除这项">×</button>
               </div>`).join('') : `<div class="empty"><b>今天还没有任务</b><span>先加一件十五分钟能收口的事，做完再添下一件。</span><button class="btn" data-action="add-task">＋ 新增第一项</button></div>`}

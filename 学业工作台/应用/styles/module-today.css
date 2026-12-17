@@ -385,6 +385,10 @@
 .plan-row .check.on { background: var(--teal); border-color: var(--teal); color: var(--on); }
 .plan-row .del { width: 22px; height: 22px; border: 0; background: transparent; color: var(--tx3); cursor: pointer; flex: none; font-size: 14px; }
 .plan-row .del:hover { color: var(--rose); }
+.plan-row .plan-task-btn { flex: none; width: 22px; height: 22px; padding: 0; font-size: 12px; line-height: 1; }
+.plan-row .plan-task-btn:disabled { opacity: .55; cursor: default; }
+.rec-plan { margin-bottom: 6px; padding: 4px 8px; border-left: 3px solid var(--teal); border-radius: 6px; background: var(--panel2); color: var(--tx2); font-size: 12px; }
+.rec-task-btn { margin: 6px 0; }
 .plan-break { padding: 1px 8px 1px 12px; font-size: 11px; color: var(--tx3); border-left: 2px dashed var(--line2); margin-left: 10px; }
 .plan-empty { padding: 10px 12px; border: 1px dashed var(--line2); border-radius: 9px; font-size: 12.5px; color: var(--tx2); line-height: 1.6; }
 .plan-form { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--line); }

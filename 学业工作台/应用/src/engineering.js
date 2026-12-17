@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-17",
-  "version": "3.21.29-M5D64",
+  "version": "3.21.30-M5D65",
   "gates": [
     {
       "id": "contract",
@@ -319,9 +319,20 @@ window.WB_ENGINEERING =
       "title": "资源、模板与工具箱口径清理（2026-12-17 智能体巡检立）",
       "tag": "开",
       "checkedAt": "2026-12-17（部分收口）"
+    },
+    {
+      "id": "U-85",
+      "title": "六项原则 Skill 等待真实学习反馈触发首轮迭代（2026-12-17 立）",
+      "tag": "开",
+      "checkedAt": "2026-12-17（未触发更新）"
     }
   ],
   "decisions": [
+    {
+      "date": "2026-12-17",
+      "title": "学习计划闭环与六项原则 Skill（M5D65）",
+      "decision": "总览的今日课表每节可转今日任务（按 planId 去重），任务开始按方法→板块→学科顺序直达；今日推进默认跟随课表当前/下一节学科，推荐可一键接到任务。六项原则各设独立 Skill（principle-practicality/systematic/modularity/minimalism/integration/unification），原则类反馈改对应 Skill，流程类反馈改 workbench-evolve；扫描入口 evolve-scan 读取学习记录、人机连接、未完成、工作流运行与原则 Skill 状态。"
+    },
     {
       "date": "2026-12-17",
       "title": "学业工作台学习入口与题库分片（M5D64）",
@@ -331,11 +342,6 @@ window.WB_ENGINEERING =
       "date": "2026-12-17",
       "title": "配图库、页内助手与资源按节挂载（M5D63）",
       "decision": "配图作为解行相应当料归入 #figures 配图库（侧栏/解行相应/学科页/节详情四入口，全量随包）；页内助手作为壳层能力 defer 加载（不改 app.js、不写 localStorage）；资源地图产物必须带 sectionId 并在节详情按节号精确挂载，不以标题猜测为主。"
-    },
-    {
-      "date": "2026-12-17",
-      "title": "上线后收尾（M5D62）：网页版配图补齐、静态资源按需打包、手机版旧书签过渡、README 本版变更",
-      "decision": "build-web.ps1 必须复制 assets/figures（全部配图）并断言源与包内数量一致；网页版根图标只带 manifest 引用的 app-icon-192/512 与站点根 favicon，不复制 product-* 与 app-icon-256/ico；旧手机版书签 守中致通-手机版.html 生成跳 index.html 的过渡页，不重建手机版单文件；生成的网页版 README 增加本版变更。"
     }
   ]
 };

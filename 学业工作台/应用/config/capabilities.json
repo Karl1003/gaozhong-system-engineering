@@ -1,7 +1,7 @@
 {
   "schema": "workbench/capability-registry/v1",
   "generated": "2026-12-17",
-  "version": "3.21.29-M5D64",
+  "version": "3.21.30-M5D65",
   "counts": {
     "modules": 16,
     "zones": 3,
@@ -12,7 +12,7 @@
     "skins": 0,
     "sharedApis": 8,
     "skills": 20,
-    "projectSkills": 11,
+    "projectSkills": 17,
     "workflows": 7
   },
   "content": {
@@ -494,7 +494,7 @@
       "id": "gate.all",
       "name": "全量闸门",
       "kind": "gate",
-      "accept": "16 项顺序执行，末行 FAIL 0"
+      "accept": "全量闸门顺序执行，末行 FAIL 0"
     },
     {
       "id": "workbench.fx",
@@ -553,6 +553,36 @@
       "id": "legislation-drafting",
       "name": "legislation-drafting",
       "description": ""
+    },
+    {
+      "id": "principle-integration",
+      "name": "principle-integration",
+      "description": "六项原则之「集成化」：同一能力只留一套实现，路由、主题令牌、状态和跨模块全局只从单一源走。当准备新增第二套入口、复制状态、改主题令牌、或检查是否存在重复实现和临时补丁时使用。"
+    },
+    {
+      "id": "principle-minimalism",
+      "name": "principle-minimalism",
+      "description": "六项原则之「小型化」：控制单文件体量和认知负荷，一块只回答一个主问题，不把新逻辑塞进已经接近上限的文件。当有人说文件太大、要拆模块、要加功能但不想让主文件膨胀、或检查行数/首屏体积时使用。"
+    },
+    {
+      "id": "principle-modularity",
+      "name": "principle-modularity",
+      "description": "六项原则之「模块化」：一个模块文件只注册一个 id，模块之间不直接读写彼此内部状态，通过宿主 ctx 或登记的 WB 接口通信。当新增视图、拆模块、修跨模块调用、检查模块归属或出现互相引用时使用。"
+    },
+    {
+      "id": "principle-practicality",
+      "name": "principle-practicality",
+      "description": "六项原则之「实用性」：判断一项改动是否让用户明天的真实学习任务更快或更省力，检查入口、学习闭环和退路是否真的可用。当用户提到实用性、能不能用、学习任务、学习计划、过票、明天哪件真事更快，或要决定做不做一项改动时使用。"
+    },
+    {
+      "id": "principle-systematic",
+      "name": "principle-systematic",
+      "description": "六项原则之「体系化」：检查模块是否挂上 source/style/data/acceptance 四字段契约，改动是否沿着总纲、契约、验收这条链闭合。当新增模块、移动文件、补验收、检查体系或有人问这项改动归哪一层时使用。"
+    },
+    {
+      "id": "principle-unification",
+      "name": "principle-unification",
+      "description": "六项原则之「统一性」：模块 id、学科代码、状态键、样式令牌和用户可见口径统一从单一源来，模块级样式不写裸色值。当新增样式、增加枚举或学科代码、改状态键、或发现同名概念多种写法时使用。"
     },
     {
       "id": "project-memory-keeper",

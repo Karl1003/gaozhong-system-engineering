@@ -1021,6 +1021,7 @@ function openTaskEditor(){
     <label class="field"><span>任务标题</span><input id="taskTitle" placeholder="例如：函数单调性 · 两道题" autocomplete="off"></label>
     <div class="grid g2">
       <label class="field"><span>预计分钟</span><input id="taskMinutes" type="number" min="5" step="5" value="${(window.WBSettings && WBSettings.get().taskMinutes) || 15}"></label>
+      <label class="field"><span>关联学科（可选）</span><select id="taskSubject"><option value="">不关联</option>${Object.entries(SUBJECT_CODE).filter(([k]) => k !== 'LJ').map(([k,v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
       <label class="field"><span>关联板块（可选）</span><select id="taskBoard"><option value="">不关联</option>${boardOptions}</select></label>
     </div>
     <label class="field"><span>方法（可选）</span><select id="taskMethod"><option value="">不绑定</option>${methodOptions}</select></label>

@@ -176,7 +176,7 @@
         "-File",
         "scripts/check-all.ps1"
       ],
-      "accept": "16 项顺序执行，末行 FAIL 0",
+      "accept": "全量闸门顺序执行，末行 FAIL 0",
       "outputs": []
     },
     {

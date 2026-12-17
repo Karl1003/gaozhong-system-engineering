@@ -51,6 +51,7 @@ description: 用于高中系统工程与学业工作台（守中致通）的任�
 | 地图→板块、公式→板块、课表导入、跨源消息 | `workbench-bridge` |
 | 内容源增删改、概念卡清理、章节边、卡↔工具 | `workbench-content` |
 | 收工复盘、批次规划、指标对比、改回 Skill | `workbench-evolve` |
+| 六项原则逐条判据与改造 | `principle-practicality` / `principle-systematic` / `principle-modularity` / `principle-minimalism` / `principle-integration` / `principle-unification` |
 | 长上下文、提示词、harness、模型选型、外包 | `ai-workflow-engineering` |
 
 组合顺序：`gongkai-hexian` 开工 → 本 Skill 定位与改代码 → `workbench-fx` / `workbench-bridge` 做专项验证 → `workbench-evolve` 收工记账与立下一批。一次只走一条链，不跳步。
@@ -67,7 +68,7 @@ description: 用于高中系统工程与学业工作台（守中致通）的任�
 cd E:\高中系统工程\学业工作台\应用
 node ..\..\本地AGENTS\.skills\workbench-fx\scripts\check-fx.mjs        # 动效/主题改动
 node ..\..\本地AGENTS\.skills\workbench-bridge\scripts\check-bridges.mjs # 互连/导入改动
-pwsh scripts\check-all.ps1                                             # 16 项，末行 FAIL 数
+pwsh scripts\check-all.ps1                                             # 全量闸门，末行 FAIL 数
 ```
 
 4. 要发版：改 `VERSION` 与 `config/workbench.json` 的 `version`（形如 `3.21.10-M5D45`），再构建：

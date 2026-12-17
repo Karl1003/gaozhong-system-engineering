@@ -2,6 +2,32 @@
    未登记的动作不再静默返回——落到末尾的兜底，弹提示并记进 window.__deadActions，
    由 scripts/check-actions.mjs 在闸门阶段对照“页面发出的动作”查漏。 */
 
+function planMinutes(start, end){
+  const toMin = s => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(s || '')); return m ? Number(m[1]) * 60 + Number(m[2]) : -1; };
+  const a = toMin(start), b = toMin(end);
+  return b > a ? Math.max(5, Math.min(180, b - a)) : 15;
+}
+function planToTask(planId, deferSave){
+  const plan = (window.WB?.dayPlan?.list?.() || []).find(x => x.id === planId);
+  if (!plan) return { error: '这节安排不在今日课表里' };
+  if (state.tasks.some(t => t.planId === plan.id)) return { error: '这节已经转成任务了' };
+  const task = {
+    id: 'u-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 5),
+    title: plan.title,
+    subject: plan.subject,
+    planId: plan.id,
+    boardId: '',
+    cardId: '',
+    method: '',
+    minutes: planMinutes(plan.start, plan.end),
+    note: `${plan.start}–${plan.end} · 来自今日课表`,
+    done: false
+  };
+  state.tasks.push(task);
+  if (!deferSave) saveTasks();
+  return { task };
+}
+
 function handleAction(el){
   const action = el.dataset.action;
   if (action === 'close-drawer') return closeDrawer();
@@ -157,6 +183,16 @@ function handleAction(el){
     return;
   }
   if (action === 'add-task') { openTaskEditor(); return; }
+  if (action === 'rec-to-task') {
+    const subject = el.dataset.subject || 'ALL';
+    const title = (el.dataset.title || '').trim();
+    if (!title) return toast('这条推荐没写可做的事');
+    const key = subject + '|' + title;
+    if (state.tasks.some(t => t.recKey === key && !t.done)) return toast('这条推荐已经在今日任务里');
+    state.tasks.push({ id: 'r-' + Date.now().toString(36), title, subject, boardId: '', cardId: '', method: el.dataset.method || '', minutes: 15, note: '来自今日推进', recKey: key, done: false });
+    saveTasks(); render(); toast('已接到今日任务，点开始走对应方法');
+    return;
+  }
   if (action === 'qn-save') {
     const box = document.getElementById('qnText');
     const text = (box?.value || '').trim();
@@ -247,6 +283,24 @@ function handleAction(el){
     toast('已导出速记 JSON');
     return;
   }
+  if (action === 'plan-to-task') {
+    const res = planToTask(el.dataset.id || '');
+    if (res.error) return toast(res.error);
+    render();
+    toast('已把这节转成今日任务，点开始进入对应学科');
+    return;
+  }
+  if (action === 'plan-to-tasks') {
+    const list = (window.WB?.dayPlan?.list?.() || []).filter(x => !x.done);
+    let added = 0;
+    list.forEach(x => { if (!state.tasks.some(t => t.planId === x.id) && planToTask(x.id, true).task) added += 1; });
+    if (added) saveTasks();
+    render();
+    if (!list.length) toast('今日课表里还没有待学的安排');
+    else if (!added) toast('课表里的安排都已经在今日任务里');
+    else toast(`已按课表加入 ${added} 项今日任务`);
+    return;
+  }
   if (action === 'plan-add') {
     const start = document.getElementById('planStart')?.value || '';
     const end = document.getElementById('planEnd')?.value || '';
@@ -311,11 +365,12 @@ function handleAction(el){
     const title = (document.getElementById('taskTitle')?.value || '').trim();
     if (!title) return toast('先写任务标题');
     const minutes = Math.max(5, Number(document.getElementById('taskMinutes')?.value) || 15);
+    const subject = document.getElementById('taskSubject')?.value || '';
     const boardId = document.getElementById('taskBoard')?.value || '';
     const cardId = document.getElementById('taskCard')?.value || '';
     const method = document.getElementById('taskMethod')?.value || '';
     const note = (document.getElementById('taskNote')?.value || '').trim();
-    state.tasks.push({id:'u-'+Date.now(), title, boardId, cardId, method, minutes, note, done:false});
+    state.tasks.push({id:'u-'+Date.now(), title, subject, boardId, cardId, method, minutes, note, done:false});
     saveTasks(); closeDrawer(); render(); toast('已加入今日');
     return;
   }
@@ -332,7 +387,8 @@ function handleAction(el){
     if (!t) return toast(state.tasks.length ? '今日已收口' : '先加一项任务');
     if (t.method) { openMethod(t.method, t.id); return; }
     if (t.boardId) { startPractice({boardId:t.boardId, cardId:t.cardId || '', taskId:t.id, limit:t.cardId ? 1 : 5}); return; }
-    toast('这项任务未关联板块或方法；先编辑关联');
+    if (t.subject && t.subject !== 'ALL') { openSubject(t.subject); return; }
+    toast('这项任务未关联板块、方法或学科；先编辑关联');
     return;
   }
   if (action === 'start-task') {
@@ -340,7 +396,8 @@ function handleAction(el){
     if (!t) return;
     if (t.method) openMethod(t.method, t.id);
     else if (t.boardId) startPractice({boardId:t.boardId, cardId:t.cardId || '', taskId:t.id, limit:t.cardId ? 1 : 5});
-    else toast('这项任务未关联板块或方法；先编辑关联');
+    else if (t.subject && t.subject !== 'ALL') { closeDrawer(); openSubject(t.subject); }
+    else toast('这项任务未关联板块、方法或学科；先编辑关联');
     return;
   }
   if (action === 'open-card') { openBoard(el.dataset.board, el.dataset.card, el.dataset.task || ''); return; }

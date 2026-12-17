@@ -1,0 +1,118 @@
+{
+  "schema": "workbench/evolution-scan/v1",
+  "generatedAt": "2026-12-17T13:32:22.454Z",
+  "signals": {
+    "openItems": 59,
+    "openIssueCount": 0,
+    "closedIssueCount": 1,
+    "studyTotal": 0,
+    "studyRecent7d": 0,
+    "studyKinds": {
+      "wrong": 0,
+      "question": 0,
+      "todo": 0,
+      "review": 0
+    },
+    "openTodos": 0,
+    "studyMetrics": {
+      "schema": "workbench/study-report/v1",
+      "week": "2026W51",
+      "from": "2026-12-14",
+      "to": "2026-12-20",
+      "total": 0,
+      "v1": 0,
+      "v2": 0,
+      "weekAdded": 0,
+      "closedLoopRate": null,
+      "firstTryAccuracy": null,
+      "d7Retention": null,
+      "samples": {
+        "due": 0,
+        "closed": 0,
+        "firstTests": 0,
+        "retention": 0
+      },
+      "report": ""
+    },
+    "workflowRuns": 16,
+    "workflowFailed": 4,
+    "sizes": {
+      "dataKB": 611,
+      "appLines": 1339,
+      "toolKB": 687
+    },
+    "skillsTotal": 21,
+    "principles": [
+      {
+        "id": "principle-practicality",
+        "name": "实用性",
+        "exists": true,
+        "last": "2026-12-17"
+      },
+      {
+        "id": "principle-systematic",
+        "name": "体系化",
+        "exists": true,
+        "last": "2026-12-17"
+      },
+      {
+        "id": "principle-modularity",
+        "name": "模块化",
+        "exists": true,
+        "last": "2026-12-17"
+      },
+      {
+        "id": "principle-minimalism",
+        "name": "小型化",
+        "exists": true,
+        "last": "2026-12-17"
+      },
+      {
+        "id": "principle-integration",
+        "name": "集成化",
+        "exists": true,
+        "last": "2026-12-17"
+      },
+      {
+        "id": "principle-unification",
+        "name": "统一性",
+        "exists": true,
+        "last": "2026-12-17"
+      },
+      {
+        "id": "principle-engineering",
+        "name": "工程化",
+        "exists": true,
+        "last": "2026-12-17"
+      }
+    ],
+    "docDrift": []
+  },
+  "recentStudy": [],
+  "proposals": [
+    {
+      "id": "slow-gate.all",
+      "type": "workflow-slow",
+      "target": "gate.all",
+      "severity": "low",
+      "evidence": {
+        "avgMs": 147114,
+        "runs": 3
+      },
+      "action": "检查是否可缓存或拆步；不为了快而删闸门。",
+      "status": "pending"
+    },
+    {
+      "id": "slow-skills.pack",
+      "type": "workflow-slow",
+      "target": "skills.pack",
+      "severity": "low",
+      "evidence": {
+        "avgMs": 9686,
+        "runs": 3
+      },
+      "action": "检查是否可缓存或拆步；不为了快而删闸门。",
+      "status": "pending"
+    }
+  ]
+}

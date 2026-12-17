@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-17",
-  "version": "4.5.0-M5D74",
+  "version": "4.6.0-M5D75",
   "gates": [
     {
       "id": "generated",
@@ -33,7 +33,7 @@ window.WB_ENGINEERING =
       "cmd": "node scripts/check-paths.mjs",
       "purpose": "代码与页面无盘符绝对路径、无退场路径",
       "fail": 0,
-      "warn": 97,
+      "warn": 99,
       "ok": true
     },
     {
@@ -517,6 +517,11 @@ window.WB_ENGINEERING =
   "decisions": [
     {
       "date": "2026-12-17",
+      "title": "工作流自动化、技能打包与反馈自进化（M5D75）",
+      "decision": "新增 engineering-playbook、workflow-automation、skill-packager 三个项目 Skill（共 21 个）；skill-packs.json 定义 core-engineering/content-learning/quality-principles/all 四个包并打包到 学业工作台/发布/技能包/（不入库）；config/skills.json 24 条能力、workflows.json 9 条工作流，run-workflow.mjs 增 --validate/--list/--trigger，build-config.ps1 构建期校验能力与技能格式；auto-plan.json + 工具/auto-run.ps1 按周/技能变化/源码变化/日检条件触发并写 自动化状态.json（本机每日 20:30 任务可选 InstallTask，不自动部署、不处理手机版）；workbench-evolve 扫描写 进化扫描.json 与 docs/反馈与提案.md，apply-skill-change.mjs 提供单替换补丁、归档备份、Skill变更.jsonl 与哈希核对回滚，当前为自动观测提案+人工确认应用的局部自进化，全面无人值守未开放。"
+    },
+    {
+      "date": "2026-12-17",
       "title": "自产题库整体隔离与练习口径收口（M5D74）",
       "decision": "自产 1,123 题与 99 条板块题组迁入 content/quarantine/quiz/，只作隔离资料与统计参考，不得作为练习、押题、答案依据或推荐；活动区 0 题，不构建、不判分、不推荐、不进搜索与进度、不进导出。正式练习以教材习题、学校试卷与历年真题为准；今后若新增习题必须对齐湖北卷真题口径并先定验收闸门，不得直接回流活动区。"
     },
@@ -524,11 +529,6 @@ window.WB_ENGINEERING =
       "date": "2026-12-17",
       "title": "工程规划与建设文档按 4.5 现状对齐",
       "decision": "工程规划现行入口统一为学业工作台/规划/治理索引.md；2026-12-15/16 旧方案只作历史证据并加横幅，不再按产出物、应用-v2、工作台规划等旧路径施工；现行版本、构建节点、闸门数与路线图只写 4.5.0-M5D71 实测口径（13 节点/21 项/34 路径）。"
-    },
-    {
-      "date": "2026-12-17",
-      "title": "V4.5 三位一体联动与第七项原则工程化（M5D71）",
-      "decision": "新增 defer 联动层 src/tri-rail.js（不计同步载荷）：解行相应节详情顶部四步路径解→行→相→应、底部更多入口条，知识/卡/板块/学科/专题/工具/法依程式各页统一三格联动栏；知识节无显式板块链时按节名/章名匹配本科板块，专题矩阵待补格改·并修复超宽，工具卡只挂1个主板块+专题。新增第七项原则工程化：总纲 v2.2 §3.7、七项原则执行清单 v1.3、principle-engineering Skill，check-modules 增工程化机检（版本四处同源、构建DAG与21项闸门脚本有效、模块归属完整）输出七项。版本升 4.5.0-M5D71。"
     }
   ]
 };

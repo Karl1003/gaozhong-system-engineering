@@ -11,7 +11,7 @@
         "python",
         "scripts/check-engineering-contract.py"
       ],
-      "accept": "输出 PASS 62 / FAIL 0",
+      "accept": "输出「结果：PASS … / FAIL 0」",
       "outputs": []
     },
     {
@@ -58,7 +58,7 @@
         "node",
         "scripts/check-library-sync.mjs"
       ],
-      "accept": "PASS 5 项",
+      "accept": "PASS 且 FAIL 0",
       "outputs": []
     },
     {
@@ -69,7 +69,7 @@
         "node",
         "scripts/check-export-ui.mjs"
       ],
-      "accept": "6 学科 / 43 板块 / 28 册",
+      "accept": "导出 UI 检查 PASS；活动区 0 题，自产题已隔离",
       "outputs": []
     },
     {
@@ -187,7 +187,7 @@
         "node",
         "../../本地AGENTS/.skills/workbench-fx/scripts/check-fx.mjs"
       ],
-      "accept": "14 PASS / 0 FAIL",
+      "accept": "视觉与交互专项 FAIL 0",
       "outputs": []
     },
     {
@@ -198,7 +198,7 @@
         "node",
         "../../本地AGENTS/.skills/workbench-bridge/scripts/check-bridges.mjs"
       ],
-      "accept": "21 PASS / 0 FAIL",
+      "accept": "内容互连专项 FAIL 0",
       "outputs": []
     },
     {
@@ -209,8 +209,51 @@
         "node",
         "../../本地AGENTS/.skills/workbench-evolve/scripts/evolve-scan.mjs"
       ],
-      "accept": "输出未完成、问题件、体量与最近提交四类信号",
+      "accept": "写入 工作台账/进化扫描.json 与待审提案；七项原则 Skill 齐全",
+      "outputs": [
+        "../工作台账/进化扫描.json"
+      ]
+    },
+    {
+      "id": "workbench.evolve.apply",
+      "name": "受控应用 Skill 变更",
+      "kind": "method",
+      "command": [
+        "node",
+        "../../本地AGENTS/.skills/workbench-evolve/scripts/apply-skill-change.mjs",
+        "--list"
+      ],
+      "accept": "列出待审提案；应用/回滚必须带 --id 且留备份与变更记录",
+      "outputs": [
+        "../工作台账/Skill变更.jsonl"
+      ]
+    },
+    {
+      "id": "check.skills",
+      "name": "项目技能校验",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../../本地AGENTS/.skills/skill-packager/scripts/pack-skills.mjs",
+        "--validate"
+      ],
+      "accept": "技能校验与分包定义均 PASS / FAIL 0",
       "outputs": []
+    },
+    {
+      "id": "skills.pack",
+      "name": "技能打包",
+      "kind": "generate",
+      "command": [
+        "node",
+        "../../本地AGENTS/.skills/skill-packager/scripts/pack-skills.mjs",
+        "--pack",
+        "all"
+      ],
+      "accept": "打包完成 PASS / FAIL 0，生成 zip 与 manifest.json",
+      "outputs": [
+        "../发布/技能包"
+      ]
     },
     {
       "id": "release.sanitize",

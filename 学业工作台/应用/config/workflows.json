@@ -6,9 +6,12 @@
     {
       "id": "workbench-capability-loop",
       "name": "能力包闭环",
-      "description": "全量闸门 → 视觉专项 → 互连专项 → 自进化扫描；改工作台后按这条链走。",
+      "description": "技能校验 → 全量闸门 → 视觉专项 → 互连专项 → 自进化扫描；改工作台后按这条链走。",
       "failFast": true,
       "steps": [
+        {
+          "skill": "check.skills"
+        },
         {
           "skill": "gate.all"
         },
@@ -26,7 +29,7 @@
     {
       "id": "release-check",
       "name": "发版前检查",
-      "description": "先刷新能力注册表，再跑四道闸门；任一 FAIL 即停。",
+      "description": "先刷新能力注册表，再跑主要闸门；任一 FAIL 即停。",
       "failFast": true,
       "steps": [
         {
@@ -72,7 +75,7 @@
     {
       "id": "content-intake",
       "name": "内容接入检查",
-      "description": "新卡片或新题接入后跑：能力注册表、契约、库同步。",
+      "description": "新卡片或新专题接入后跑：能力注册表、契约、库同步。",
       "failFast": true,
       "steps": [
         {
@@ -113,6 +116,46 @@
         },
         {
           "skill": "gate.library"
+        }
+      ]
+    },
+    {
+      "id": "weekly-evolve",
+      "name": "每周自进化复盘",
+      "description": "刷新能力注册表 → 全量闸门 → 技能校验 → 自进化扫描（生成反馈 JSON 与提案）→ 技能打包快照；只提案不自动改规则。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "registry.capabilities"
+        },
+        {
+          "skill": "gate.all"
+        },
+        {
+          "skill": "check.skills"
+        },
+        {
+          "skill": "workbench.evolve"
+        },
+        {
+          "skill": "skills.pack"
+        }
+      ]
+    },
+    {
+      "id": "skill-release",
+      "name": "技能校验与打包",
+      "description": "技能格式校验 → 打包主题包与全量包 → 刷新自进化扫描；改 Skill 后走这条。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "check.skills"
+        },
+        {
+          "skill": "skills.pack"
+        },
+        {
+          "skill": "workbench.evolve"
         }
       ]
     },

@@ -1,0 +1,15 @@
+{
+  "lastSkillsFingerprint": "af1341825ea6d6479659960a301f820abe0212ec2634e351ffcb562bd7425499",
+  "schema": "workbench/automation-state/v1",
+  "lastFingerprint": "8a4b30825344522d6663ef64dcee0d7256987f68fd08df8bbe75612b661341f6",
+  "lastDailyDate": "2026-12-17",
+  "lastWeeklyKey": "2026-12-14",
+  "lastRun": {
+    "workflow": "workbench-capability-loop",
+    "ok": true,
+    "ms": 154053,
+    "rule": "source-change",
+    "at": "2026-12-17T21:32:01.0031279+08:00"
+  },
+  "updatedAt": "2026-12-17T21:32:01.0030255+08:00"
+}

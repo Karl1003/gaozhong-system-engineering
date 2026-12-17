@@ -1,0 +1,55 @@
+{
+  "schema": "workbench/skill-packs/v1",
+  "updated": "2026-12-17",
+  "note": "项目 Skill 分包唯一清单；技能本体在 本地AGENTS/.skills/，打包输出到 学业工作台/发布/技能包/（不入库）。",
+  "packs": [
+    {
+      "id": "core-engineering",
+      "name": "核心工程包",
+      "description": "日常开发、交付验收、工作流自动化与经验沉淀的最小完整能力集。",
+      "skills": [
+        "gaozhong-system-workbench",
+        "engineering-playbook",
+        "workflow-automation",
+        "skill-packager",
+        "workbench-evolve",
+        "project-memory-keeper",
+        "gongkai-hexian",
+        "ai-workflow-engineering"
+      ]
+    },
+    {
+      "id": "content-learning",
+      "name": "内容与学习包",
+      "description": "内容源仓、学习补录、互连导入与外包协作。",
+      "skills": [
+        "workbench-content",
+        "study-backfill",
+        "workbench-bridge",
+        "waibao-dispatch"
+      ]
+    },
+    {
+      "id": "quality-principles",
+      "name": "质量原则包",
+      "description": "七项原则逐条判据，加工程经验手册落地为验收规则。",
+      "skills": [
+        "principle-practicality",
+        "principle-systematic",
+        "principle-modularity",
+        "principle-minimalism",
+        "principle-integration",
+        "principle-unification",
+        "principle-engineering",
+        "engineering-playbook"
+      ]
+    },
+    {
+      "id": "all",
+      "name": "全量项目技能包",
+      "description": "本地AGENTS/.skills 下全部项目技能的完整快照。",
+      "all": true,
+      "skills": []
+    }
+  ]
+}

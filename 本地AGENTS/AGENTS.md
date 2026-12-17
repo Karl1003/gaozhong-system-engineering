@@ -61,9 +61,16 @@ pwsh scripts\check-all.ps1                    # 21 项闸门，末行 FAIL 0 才
 .\scripts\build-web.ps1                       # 仅用户明确要求部署导出包时运行
 ```
 
+工程根自动巡检（不自动部署、不处理手机版）：
+
+```powershell
+pwsh 本地AGENTS\工具\auto-run.ps1 -Mode all      # 按 auto-plan 条件触发周/技能/源码/日检
+pwsh 本地AGENTS\工具\auto-run.ps1 -Mode report   # 看状态与指纹
+```
+
 `料` 更新后重刷考试事实层：在 `学业工作台` 目录运行 `node content\scripts\extract-exam.mjs`。
 
-- 闸门目录唯一源 `contracts\gate-catalog.json`，执行顺序看 `scripts\check-all.ps1`；现行 21 项。红项先修根因，不抬阈值；`check-payload` 硬上限只降不升。
+- 闸门目录唯一源 `contracts\gate-catalog.json`，执行顺序看 `scripts\check-all.ps1`；现行 21 项。红项先修根因，不抬阈值；`check-payload` 硬上限只降不升。`build-config.ps1` 构建期同步校验 `config/skills.json`/`workflows.json` 与项目 Skill 格式；新增能力先登记 `config/skills.json`，工作流只引用 id。
 - 生成物不手改：`src/data.js`（约 611 KB）、`data/subview/*`、`data/card-book.js` 等由 `build-*` 生成；自产题库已隔离，不再生成 `data/quiz-bank*`。改内容改 `content/`，改口径改 `contracts/`，改考试资料改 `料` 后跑抽取。
 - `check-generated` 校验三份文档版本头：`本地AGENTS/现在.md` 前 24 行、`学业工作台/更新日志.md` 前 24 行、`本地AGENTS/工程现状.md` 前 16 行须含当前版本；改这些文件保留版本号。
 - 启动器：`启动学业工作台.cmd` 唯一桌面入口；`.cmd` 必须 CRLF 无 BOM 纯 ASCII；`.ps1` 必须 UTF8 带 BOM。
@@ -82,7 +89,8 @@ pwsh scripts\check-all.ps1                    # 21 项闸门，末行 FAIL 0 才
 
 Skill 源 `本地AGENTS\.skills\`；未自动加载时直接读对应 `SKILL.md`。
 
-- 操作入口：`gaozhong-system-workbench`（开发/构建/排障/目录定位）、`workbench-fx`（外观动效，带 `check-fx.mjs`）、`workbench-bridge`（桥接）、`workbench-evolve`（复盘与自进化）。
+- 操作入口：`gaozhong-system-workbench`（开发/构建/排障/目录定位）、`workbench-fx`（外观动效，带 `check-fx.mjs`）、`workbench-bridge`（桥接）、`workbench-evolve`（复盘、扫描提案、受控变更与回滚）。
+- 工程自动化：`engineering-playbook`（工程经验与交付手册）、`workflow-automation`（能力注册表、工作流与条件自动运行）、`skill-packager`（项目 Skill 校验、分包打包到 `发布/技能包/`）。
 - 规则/内容：`gongkai-hexian`（开工法治三件套）、`project-memory-keeper`、`legislation-drafting`、`study-backfill`、`waibao-dispatch`、`workbench-content`。
 - 七项原则：`principle-practicality / systematic / modularity / minimalism / integration / unification / engineering`；反馈改哪条先读哪条。
 

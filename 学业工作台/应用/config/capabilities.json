@@ -1,7 +1,7 @@
 {
   "schema": "workbench/capability-registry/v1",
   "generated": "2026-12-17",
-  "version": "4.5.0-M5D74",
+  "version": "4.6.0-M5D75",
   "counts": {
     "modules": 18,
     "zones": 3,
@@ -11,9 +11,9 @@
     "styles": 17,
     "skins": 0,
     "sharedApis": 8,
-    "skills": 21,
-    "projectSkills": 18,
-    "workflows": 7
+    "skills": 24,
+    "projectSkills": 21,
+    "workflows": 9
   },
   "content": {
     "boards": 43,
@@ -436,7 +436,7 @@
       "id": "gate.contract",
       "name": "模块契约闸门",
       "kind": "gate",
-      "accept": "输出 PASS 62 / FAIL 0"
+      "accept": "输出「结果：PASS … / FAIL 0」"
     },
     {
       "id": "gate.paths",
@@ -460,13 +460,13 @@
       "id": "gate.library",
       "name": "库同步闸门",
       "kind": "gate",
-      "accept": "PASS 5 项"
+      "accept": "PASS 且 FAIL 0"
     },
     {
       "id": "gate.export",
       "name": "导出 UI 闸门",
       "kind": "gate",
-      "accept": "6 学科 / 43 板块 / 28 册"
+      "accept": "导出 UI 检查 PASS；活动区 0 题，自产题已隔离"
     },
     {
       "id": "gate.schedule",
@@ -520,19 +520,37 @@
       "id": "workbench.fx",
       "name": "视觉与交互专项",
       "kind": "gate",
-      "accept": "14 PASS / 0 FAIL"
+      "accept": "视觉与交互专项 FAIL 0"
     },
     {
       "id": "workbench.bridge",
       "name": "内容互连专项",
       "kind": "gate",
-      "accept": "21 PASS / 0 FAIL"
+      "accept": "内容互连专项 FAIL 0"
     },
     {
       "id": "workbench.evolve",
       "name": "自进化扫描",
       "kind": "generate",
-      "accept": "输出未完成、问题件、体量与最近提交四类信号"
+      "accept": "写入 工作台账/进化扫描.json 与待审提案；七项原则 Skill 齐全"
+    },
+    {
+      "id": "workbench.evolve.apply",
+      "name": "受控应用 Skill 变更",
+      "kind": "method",
+      "accept": "列出待审提案；应用/回滚必须带 --id 且留备份与变更记录"
+    },
+    {
+      "id": "check.skills",
+      "name": "项目技能校验",
+      "kind": "gate",
+      "accept": "技能校验与分包定义均 PASS / FAIL 0"
+    },
+    {
+      "id": "skills.pack",
+      "name": "技能打包",
+      "kind": "generate",
+      "accept": "打包完成 PASS / FAIL 0，生成 zip 与 manifest.json"
     },
     {
       "id": "release.sanitize",
@@ -564,6 +582,11 @@
       "id": "ai-workflow-engineering",
       "name": "ai-workflow-engineering",
       "description": "用于长任务、上下文变长、提示词不稳、模型选型、harness 设计与外包协作。用户说「上下文太长」「提示词工程」「harness」「换个模型」「外包」「让 agent 自动跑」时使用；先读本 Skill，再按其中的上下文分层与验证闭环执行。"
+    },
+    {
+      "id": "engineering-playbook",
+      "name": "engineering-playbook",
+      "description": "高中系统工程的工程经验与交付手册：把真实故障、构建闸门、接口契约、提交推送和复盘沉淀成可复用规则。用户说工程经验、工作经验、交付经验、怎么改代码、怎么验收、怎么避免返工、把经验做成规则时使用；动工前也可先读。"
     },
     {
       "id": "gaozhong-system-workbench",
@@ -621,6 +644,11 @@
       "description": ""
     },
     {
+      "id": "skill-packager",
+      "name": "skill-packager",
+      "description": "校验并打包高中系统工程的项目 Skill：检查 frontmatter、目录结构与脚本语法，按主题包或全量包生成 zip 包与校验 manifest。用户说打包 skill、技能校验、导出技能包、同步技能、skill 打包、技能清单时使用。"
+    },
+    {
       "id": "study-backfill",
       "name": "study-backfill",
       "description": "学习补录：用户在学习过程中发来零散学习信息（错题、疑问、要点、待办、复盘）时，转换为结构化学习记录并写入台账；也处理用户粘贴的「学习速记」文本或导出 JSON。用户说「记一下」「补录」「今天学到」「这题错了」「这里不会」「帮我记进工作台」等…"
@@ -643,12 +671,17 @@
     {
       "id": "workbench-evolve",
       "name": "workbench-evolve",
-      "description": "学业工作台的自我进化循环：收工复盘、每周批次规划、问题聚类、指标对比、把重复经验写回 Skill。当用户说「复盘」「下一步做什么」「自进化」「把经验做成能力」「这周该改什么」「别再重复踩坑」，或一轮交付完成后要决定下一批改动时使用。"
+      "description": "学业工作台的自我进化循环：收工复盘、每周批次规划、问题聚类、指标对比、反馈扫描、提案与受控 Skill 升级/回滚。当用户说「复盘」「下一步做什么」「自进化」「把经验做成能力」「这周该改什么」「别再重复踩坑」，或一轮交付完成后要决定下一批改…"
     },
     {
       "id": "workbench-fx",
       "name": "workbench-fx",
       "description": "学业工作台的视觉与交互层改动：三维视差、光标特效、昼夜主题同步、工具悬浮窗、动效降级。当用户说「不够科幻」「层深不够」「光标没有动效」「视差看不出来」「巧传成范不跟昼夜」「独立窗口怎么跳浏览器了」「悬浮窗」或要改 depth.css / c…"
+    },
+    {
+      "id": "workflow-automation",
+      "name": "workflow-automation",
+      "description": "维护学业工作台的 skill 注册表、工作流与自动运行入口：新增/修改工作流、执行一条命令链、读取运行日志与反馈报告、按条件自动触发。用户说工作流、自动化、run-workflow、定时任务、批量执行、日常收工、全量巡检时使用。"
     }
   ],
   "workflows": [
@@ -656,6 +689,7 @@
       "id": "workbench-capability-loop",
       "name": "能力包闭环",
       "steps": [
+        "check.skills",
         "gate.all",
         "workbench.fx",
         "workbench.bridge",
@@ -704,6 +738,26 @@
         "gate.contract",
         "gate.schedule",
         "gate.library"
+      ]
+    },
+    {
+      "id": "weekly-evolve",
+      "name": "每周自进化复盘",
+      "steps": [
+        "registry.capabilities",
+        "gate.all",
+        "check.skills",
+        "workbench.evolve",
+        "skills.pack"
+      ]
+    },
+    {
+      "id": "skill-release",
+      "name": "技能校验与打包",
+      "steps": [
+        "check.skills",
+        "skills.pack",
+        "workbench.evolve"
       ]
     },
     {

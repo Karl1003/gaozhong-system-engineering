@@ -1,0 +1,33 @@
+{
+  "schema": "workbench/auto-plan/v1",
+  "updated": "2026-12-17",
+  "note": "本机自动巡检计划：按条件触发工作流并写自动化状态；不自动部署、不处理手机版。运行入口 本地AGENTS/工具/auto-run.ps1。",
+  "stateFile": "学业工作台/工作台账/自动化状态.json",
+  "rules": [
+    {
+      "id": "weekly-evolve",
+      "workflow": "weekly-evolve",
+      "check": "week",
+      "supersedes": ["daily-checkin", "source-change", "skills-change"],
+      "description": "每周首次运行：全量闸门、技能校验、自进化扫描、技能打包。"
+    },
+    {
+      "id": "skills-change",
+      "workflow": "skill-release",
+      "check": "skills",
+      "description": "本地AGENTS/.skills 或 skill-packs.json 变化后：校验、打包、刷新扫描。"
+    },
+    {
+      "id": "source-change",
+      "workflow": "workbench-capability-loop",
+      "check": "source",
+      "description": "源码、样式、契约、内容源变化后：技能校验、全量闸门、专项验证、自进化扫描。"
+    },
+    {
+      "id": "daily-checkin",
+      "workflow": "daily-checkin",
+      "check": "day",
+      "description": "每日一次最小闭环：能力注册表、模块、动作、数据、契约、课程表、库同步。"
+    }
+  ]
+}

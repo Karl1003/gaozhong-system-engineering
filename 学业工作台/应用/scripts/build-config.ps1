@@ -27,6 +27,12 @@ foreach ($z in $cfg.zones) {
   $ids += $z.id
 }
 
+& node (Join-Path $PSScriptRoot 'run-workflow.mjs') --validate | Out-Host
+if ($LASTEXITCODE -ne 0) { throw '能力与工作流注册表校验失败' }
+$packScript = [IO.Path]::GetFullPath((Join-Path $root '..\..\本地AGENTS\.skills\skill-packager\scripts\pack-skills.mjs'))
+& node $packScript --validate | Out-Host
+if ($LASTEXITCODE -ne 0) { throw '项目技能校验失败' }
+
 $json = $cfg | ConvertTo-Json -Depth 30
 $header = @"
 /* 守中致通 · 学业工作台 · 自动生成，勿手改

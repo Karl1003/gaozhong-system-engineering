@@ -79,8 +79,12 @@ node content\scripts\validate-content.mjs      # errors 0 / warnings 0
 cd 应用
 node scripts\build-data.mjs                    # 五项计数全 OK
 node scripts\check-generated.mjs               # 7 项生成物 FAIL 0
-pwsh scripts\check-all.ps1                     # 16 项 FAIL 0
+pwsh scripts\check-all.ps1                     # 21 项 FAIL 0
 ```
+
+## 补充硬约束
+
+- 自产题库隔离在 `content\quarantine\quiz\`，活动区 0 题；不构建、不判分、不推荐、不进搜索/进度/导出，也不把隔离题回流到活动区。
 
 ## 常见坑
 

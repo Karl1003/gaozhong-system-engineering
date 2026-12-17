@@ -762,6 +762,7 @@ function renderRight(){
 }
 
 let lastRenderedView = null;
+let lastRenderedSig = null;
 let mountedModuleId = null;
 function missingModuleHtml(id){
   return `<section class="page"><div class="page-head"><div><div class="kicker">模块</div><h1>${esc(id)}模块未安装</h1><div class="sub">模块文件缺失或未注册；已显示降级提示，不影响其他模块。</div></div><div class="actions"><button class="btn ghost small" data-nav="today">返回今日</button></div></div></section>`;
@@ -915,13 +916,16 @@ function render(){
     if (mountedModuleId) unmountCurrentModule(host);
     host.innerHTML = missingModuleHtml(state.view === 'today' ? '总览' : state.view);
   }
-  if (lastRenderedView !== state.view) {
+  const routeSig = location.hash || state.view;
+  if (lastRenderedView !== state.view || lastRenderedSig !== routeSig) {
     host.classList.remove('view-enter');
     void host.offsetWidth;
     host.classList.add('view-enter');
     lastRenderedView = state.view;
+    lastRenderedSig = routeSig;
   }
   renderRight();
+  if (window.WBSettings && WBSettings.reveal) WBSettings.reveal();
   if (state.view === 'periodic') applyPeriodicFilter();
   document.getElementById('railStatus').textContent = `${APP_DISPLAY_VERSION} · 本机离线`;
   const railTaskCount = document.getElementById('railTaskCount');

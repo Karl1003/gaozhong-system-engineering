@@ -5,7 +5,6 @@
   'use strict';
   if (document.getElementById('wbAssistBtn')) return;
 
-  var STYLE_ID = 'wbAssistStyle';
   var open = false;
   var lastSay = '';
   var lastCheck = null;
@@ -45,58 +44,37 @@
     return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
   }
 
-  function style() {
-    if (document.getElementById(STYLE_ID)) return;
-    var el = document.createElement('style');
-    el.id = STYLE_ID;
-    el.textContent = [
-      '#wbAssistBtn{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line,rgba(0,0,0,.14));background:var(--panel,#fff);color:var(--acc,#2f5d62);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.16);z-index:9000}',
-      '#wbAssistBtn:hover{transform:translateY(-1px)}',
-      '#wbAssist{position:fixed;right:22px;bottom:78px;width:392px;max-width:calc(100vw - 32px);max-height:64vh;display:none;flex-direction:column;background:var(--bg,#fff);color:var(--tx,#151515);border:1px solid var(--line,rgba(0,0,0,.14));border-radius:calc(var(--r,8px) + 4px);box-shadow:0 18px 48px rgba(0,0,0,.22);z-index:9001;overflow:hidden;font-size:13.5px}',
-      '#wbAssist.on{display:flex}',
-      '#wbAssist .wa-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line,rgba(0,0,0,.1))}',
-      '#wbAssist .wa-head b{font-weight:600;flex:1}',
-      '#wbAssist .wa-head span{font-size:11.5px;color:var(--tx3,#888)}',
-      '#wbAssist .wa-head button{border:0;background:none;color:var(--tx2,#666);font-size:16px;cursor:pointer;line-height:1}',
-      '#wbAssist .wa-in{display:flex;gap:6px;padding:10px 12px}',
-      '#wbAssist .wa-in input{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--line,rgba(0,0,0,.16));border-radius:8px;background:var(--panel,#fff);color:inherit;font:inherit}',
-      '#wbAssist .wa-in button{padding:8px 10px;border:1px solid var(--line,rgba(0,0,0,.16));border-radius:8px;background:var(--panel,#fff);color:inherit;cursor:pointer;font:inherit;white-space:nowrap}',
-      '#wbAssist .wa-in button.rec{color:#fff;background:var(--acc,#2f5d62);border-color:transparent}',
-      '#wbAssist .wa-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}',
-      '#wbAssist .wa-chips button{padding:4px 9px;border-radius:999px;border:1px solid var(--line,rgba(0,0,0,.14));background:transparent;color:var(--tx2,#555);cursor:pointer;font-size:12px}',
-      '#wbAssist .wa-out{overflow:auto;padding:2px 12px 12px;line-height:1.6}',
-      '#wbAssist .wa-row{padding:7px 8px;border-radius:8px;cursor:pointer;border:1px solid transparent}',
-      '#wbAssist .wa-row:hover{border-color:var(--line,rgba(0,0,0,.14));background:var(--panel,#fafafa)}',
-      '#wbAssist .wa-row i{font-style:normal;font-size:11px;color:var(--tx3,#888);margin-right:6px}',
-      '#wbAssist .wa-row small{display:block;color:var(--tx3,#888);font-size:11.5px;margin-top:1px}',
-      '#wbAssist .wa-t{font-size:11.5px;color:var(--tx3,#888);margin:8px 0 4px}',
-      '#wbAssist .wa-ok{color:#1f7a4d}#wbAssist .wa-bad{color:#b3261e}',
-      '#wbAssist .wa-ask{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}',
-      '#wbAssist .wa-ask button{padding:5px 10px;border-radius:8px;border:1px solid var(--line,rgba(0,0,0,.16));background:var(--panel,#fff);color:inherit;cursor:pointer;font:inherit}'
-    ].join('\n');
-    document.head.appendChild(el);
-  }
-
   function shell() {
+    var dock = document.getElementById('wbDock');
+    if (!dock) {
+      dock = document.createElement('div');
+      dock.id = 'wbDock';
+      dock.className = 'wb-dock';
+      dock.setAttribute('role', 'group');
+      dock.setAttribute('aria-label', '快捷操作');
+      document.body.appendChild(dock);
+    }
     var btn = document.createElement('button');
     btn.id = 'wbAssistBtn';
+    btn.className = 'wb-dock-btn wb-dock-ask';
     btn.type = 'button';
-    btn.title = '打开页内助手（电脑 Alt+Q；手机点右下角圆点）';
+    btn.title = '打开页内助手（Alt+Q）';
     btn.setAttribute('aria-label', '打开页内助手');
-    btn.textContent = '◉';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<span class="dock-ico">◉</span><span class="dock-tx">问一问</span>';
     var box = document.createElement('div');
     box.id = 'wbAssist';
     box.innerHTML =
-      '<div class="wa-head"><b>页内助手</b><span>找 · 去 · 推荐 · 检查</span><button type="button" data-wa-close aria-label="关闭">×</button></div>' +
-      '<div class="wa-in"><input id="wbAssistIn" placeholder="说一句：哪有离子反应 / 打开化学第三章 / 检查一下" autocomplete="off">' +
-      '<button type="button" data-wa-mic title="按住说话">听</button><button type="button" data-wa-go class="rec">办</button></div>' +
+      '<div class="wa-head"><b>页内助手</b><span id="wbAssistCtx">找 · 去 · 推荐 · 检查</span><button type="button" data-wa-close aria-label="关闭">×</button></div>' +
+      '<div class="wa-in"><input id="wbAssistIn" aria-label="对助手说一句话" placeholder="说一句：哪有离子反应 / 打开化学第三章 / 检查一下" autocomplete="off">' +
+      '<button type="button" class="wa-mic" data-wa-mic title="语音输入；再点一次停止"><span class="wa-wave"><i></i><i></i><i></i></span><span class="wa-mic-tx">听</span></button><button type="button" class="wa-go" data-wa-go>办</button></div>' +
       '<div class="wa-chips"><button type="button" data-wa-chip="今天该干什么">今天该干什么</button><button type="button" data-wa-chip="检查一下">检查一下</button><button type="button" data-wa-chip="哪里能练离子反应">哪有离子反应</button><button type="button" data-wa-chip="记一下">记一下</button></div>' +
-      '<div class="wa-out" id="wbAssistOut"></div>';
-    document.body.appendChild(btn);
+      '<div class="wa-out" id="wbAssistOut" aria-live="polite"></div>';
+    dock.appendChild(btn);
     document.body.appendChild(box);
 
-    btn.addEventListener('click', toggle);
-    box.querySelector('[data-wa-close]').addEventListener('click', toggle);
+    btn.addEventListener('click', function () { toggle(); });
+    box.querySelector('[data-wa-close]').addEventListener('click', function () { toggle(false); });
     box.querySelector('[data-wa-go]').addEventListener('click', submit);
     box.querySelector('[data-wa-mic]').addEventListener('click', listen);
     box.querySelectorAll('[data-wa-chip]').forEach(function (b) {
@@ -109,22 +87,62 @@
     });
     document.getElementById('wbAssistIn').addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); submit(); }
-      if (e.key === 'Escape') toggle();
+      if (e.key === 'Escape') toggle(false);
       e.stopPropagation();
     });
     document.addEventListener('keydown', function (e) {
       if (e.altKey && (e.key === 'q' || e.key === 'Q')) { e.preventDefault(); toggle(); }
-      if (e.key === 'Escape' && open) toggle();
+      if (e.key === 'Escape' && open) toggle(false);
     });
+    document.addEventListener('pointerdown', function (e) {
+      if (!open || !e.target.closest) return;
+      if (e.target.closest('#wbAssist') || e.target.closest('#wbDock')) return;
+      toggle(false);
+    }, true);
   }
 
-  function toggle() {
-    open = !open;
-    document.getElementById('wbAssist').classList.toggle('on', open);
-    if (open) setTimeout(function () { document.getElementById('wbAssistIn').focus(); }, 30);
+  function ctxLabel() {
+    var k = ((document.querySelector('#view .page-head .kicker') || {}).textContent || '').trim();
+    var t = ((document.getElementById('crumbTitle') || {}).textContent || '').trim();
+    if (!k) return t.slice(0, 32) || '当前页';
+    if (!t || k === t || k.slice(-t.length) === t) return k.slice(0, 32);
+    return (k + ' · ' + t).slice(0, 32);
   }
 
-  function out(html) { document.getElementById('wbAssistOut').innerHTML = html; }
+  function hello() {
+    var el = document.getElementById('wbAssistOut');
+    if (!el) return;
+    var page = ctxLabel();
+    var ctx = document.getElementById('wbAssistCtx');
+    if (ctx) ctx.textContent = page;
+    out('<div class="wa-t">现在是「' + esc(page) + '」。直接说，不必记口令：</div>' +
+      '<div class="wa-row" data-wa-hint>「今天该干什么」<small>按任务、到期卡、错题给出三件先做的事</small></div>' +
+      '<div class="wa-row" data-wa-hint>「哪有离子反应」<small>在工作台里找内容，点一条直达</small></div>' +
+      '<div class="wa-row" data-wa-hint>「检查一下」<small>九项自检，分清是网站、助手还是环境</small></div>');
+  }
+
+  function toggle(force) {
+    open = typeof force === 'boolean' ? force : !open;
+    var box = document.getElementById('wbAssist');
+    var btn = document.getElementById('wbAssistBtn');
+    if (!box) return;
+    if (open && window.WB && WB.exportUi && typeof WB.exportUi.close === 'function') WB.exportUi.close();
+    box.classList.toggle('on', open);
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      if (!document.getElementById('wbAssistOut').innerHTML.trim()) hello();
+      else { var ctx = document.getElementById('wbAssistCtx'); if (ctx) ctx.textContent = ctxLabel(); }
+      setTimeout(function () { document.getElementById('wbAssistIn').focus(); }, 30);
+    }
+  }
+
+  function out(html) {
+    var el = document.getElementById('wbAssistOut');
+    el.innerHTML = html;
+    el.classList.remove('wa-fresh');
+    void el.offsetWidth;
+    el.classList.add('wa-fresh');
+  }
 
   function submit() {
     var input = document.getElementById('wbAssistIn');
@@ -158,8 +176,8 @@
       '<div class="wa-row" data-wa-hint>「今天该干什么」<small>按今天的任务、到期卡、错题给三条</small></div>' +
       '<div class="wa-row" data-wa-hint>「检查一下」<small>九项自检；红了会说清是网站、助手还是环境</small></div>' +
       '<div class="wa-row" data-wa-hint>「记一下」<small>按四行格式生成问题件，可下载</small></div>' +
-      '<div class="wa-t">电脑可按 Alt+Q 或点右下角 ◉；手机浏览器和部分输入法不响应 Alt+Q，直接点右下角 ◉ 即可。</div>' +
-      '<div class="wa-t">语音不可用时（没授权、连不上语音服务）会自动退回打字，并说明原因，不算网站故障。</div>');
+      '<div class="wa-t">电脑可按 Alt+Q；手机或输入法不响应快捷键时，点右下角「问一问」即可。</div>' +
+      '<div class="wa-t">语音不可用时会自动退回打字并说明原因；右下角「取用」可把当前卡片或板块带走。</div>');
   }
 
   function search(kw) {
@@ -267,7 +285,7 @@
       var b = document.querySelector('[data-action="practice-tab"][data-tab="' + after + '"]');
       if (b) b.click();
     }, 260);
-    setTimeout(function () { if (open) toggle(); }, 900);
+    setTimeout(function () { if (open) toggle(false); }, 650);
   }
 
   function hintFor(hash) {
@@ -451,19 +469,31 @@
     out('<div class="wa-t">已下载问题件，落到 学业工作台\\工作台账\\人机连接\\</div>' + '<div class="wa-row" data-wa-hint>文件名带日期；一件一事，别覆盖旧件。</div>');
   }
 
+  var recog = null;
+  var listening = false;
   function listen() {
+    var btn = document.querySelector('#wbAssist [data-wa-mic]');
+    if (listening && recog) {
+      try { recog.stop(); } catch (e) {}
+      return;
+    }
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) {
       out('<div class="wa-t">这台浏览器没有语音接口，打字一样用。</div><div class="wa-row" data-wa-hint>这属环境限制，不是网站故障；要语音就用豆包那边说，再粘过来。</div>');
       return;
     }
     var r = new SR();
+    recog = r;
+    listening = true;
     r.lang = 'zh-CN';
     r.interimResults = false;
     r.maxAlternatives = 1;
-    var btn = document.querySelector('#wbAssist [data-wa-mic]');
-    if (btn) btn.classList.add('rec');
-    out('<div class="wa-t">在听……说完自动办</div>');
+    if (btn) {
+      btn.classList.add('rec');
+      var btx = btn.querySelector('.wa-mic-tx');
+      if (btx) btx.textContent = '停';
+    }
+    out('<div class="wa-t">在听……说完自动办，再点一次「停」可取消</div>');
     r.onresult = function (e) {
       var txt = e.results[0][0].transcript || '';
       document.getElementById('wbAssistIn').value = txt;
@@ -480,14 +510,23 @@
       var why = map[e.error] || e.error;
       out('<div class="wa-t">语音没成：' + esc(why) + '</div><div class="wa-row" data-wa-hint>改用打字；这属环境问题，不算网站故障。</div>');
     };
-    r.onend = function () { if (btn) btn.classList.remove('rec'); };
+    r.onend = function () {
+      listening = false;
+      recog = null;
+      if (btn) {
+        btn.classList.remove('rec');
+        var btx2 = btn.querySelector('.wa-mic-tx');
+        if (btx2) btx2.textContent = '听';
+      }
+    };
     try { r.start(); } catch (e) {
+      listening = false; recog = null;
+      if (btn) { btn.classList.remove('rec'); var btx3 = btn.querySelector('.wa-mic-tx'); if (btx3) btx3.textContent = '听'; }
       out('<div class="wa-t">语音启动失败：' + esc(e.message || e) + '，打字一样用。</div>');
     }
   }
 
-  style();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', shell);
   else shell();
-  window.WBAssist = { open: toggle, ask: handle, check: runCheck, report: reportUi };
+  window.WBAssist = { open: toggle, close: function () { if (open) toggle(false); }, ask: handle, check: runCheck, report: reportUi };
 })();

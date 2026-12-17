@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-17",
-  "version": "4.3.0-M5D69",
+  "version": "4.4.0-M5D70",
   "gates": [
     {
       "id": "generated",
@@ -517,10 +517,15 @@ window.WB_ENGINEERING =
       "id": "U-95",
       "title": "显示大改后的模块级版式仍待逐页精修（2026-12-17 立）",
       "tag": "开",
-      "checkedAt": "2026-12-17（基础显示层已落，逐页精修待做）"
+      "checkedAt": "2026-12-17（V4.4 操作坞/动效/工具卡已落，余页目待做）"
     }
   ],
   "decisions": [
+    {
+      "date": "2026-12-17",
+      "title": "M5D70 统一操作坞与成套编排动效",
+      "decision": "右下角只保留一个 #wbDock（取用+问一问并排胶囊，面板互斥并贴坞上方 16px）；取用读当前页上下文并支持 HTML/Markdown；编排动效只在 depth.css 第 14 节、进场用 animation-fill-mode:backwards 不占 transform；工具页卡片按内容高度排布。"
+    },
     {
       "date": "2026-12-17",
       "title": "V4.3 显示与信息排版整改（M5D69）",
@@ -530,11 +535,6 @@ window.WB_ENGINEERING =
       "date": "2026-12-17",
       "title": "V4.2 专题化内容架构与三区三桥（M5D68）",
       "decision": "专题不新增顶层产品域，归「解行相应」；路由 `#subject/<CODE>/topic` 与 `#topic/<id>`；五类模板（object-matrix / process-condition / method-variant / text-item / writing-block）不搞六科同构；首例数学·函数专题按人教A版必修第一册（B 版只作方法补充）；既有卡/题/图/方法/工具只引用不复制，缺口如实写待补；专题数据按学科分片、defer 加载，不增首屏同步载荷；工具反向索引用 `content/topics` 的 `toolEdges` 构建生成 `data/topic-tools.js`，工具产出只作候选稿落收件箱；`contracts/tri-bridge.json` 为六桥唯一契约，法依程式只读投影「三桥／人的系统」，`记录.jsonl` 留本地且浏览器不直接写；新增 `check-topics.mjs` 为第 21 项闸门，构建 DAG 13 节点，`check-render` 34 条路径。"
-    },
-    {
-      "date": "2026-12-17",
-      "title": "V4.1 工程架构升级（M5D67）",
-      "decision": "升 `4.1.0-M5D67`，把已收集的答题格式、考点辨析、知识表与必背口径接进六科「考试」子视图（`#subject/<科>/exam`），语文额外给必背 60 篇清单；建立教材口径单一源 `contracts/curriculum-policy.json`（湖北省武汉市新高考全国卷；数学人教A版为主、人教B版仅作方法补充；语文必背 60 篇=文言 20+诗词曲 40，古诗词诵读 19 首在列，《沁园春·长沙》课内拓展）；新增第 20 项闸门 `check-policy.mjs`，`check-all` 与 `gate-catalog` 同步为 20 项；`append-note --from-progress` 把 `#progress` 导出 JSON 归档为复盘记录。"
     }
   ]
 };

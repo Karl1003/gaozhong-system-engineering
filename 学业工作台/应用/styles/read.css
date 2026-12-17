@@ -39,12 +39,12 @@ body { font-size: 15px; line-height: 1.72; letter-spacing: .005em; }
 /* 卡片、按钮、标签：低装饰、可扫读 */
 .card, .ui-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r, 10px); box-shadow: none; backdrop-filter: none; }
 .card { padding: 16px 18px; }
-.card.hover:hover { transform: none; border-color: color-mix(in srgb, var(--acc) 45%, var(--line)); box-shadow: none; }
+.card.hover:hover { border-color: color-mix(in srgb, var(--acc) 45%, var(--line)); }
 .pill { font-size: 11.5px; line-height: 1.5; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel2, var(--panel)) 70%, transparent); text-decoration: none; }
 .btn { font-size: 13px; line-height: 1.2; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--acc); background: var(--acc); color: var(--on); font-weight: 600; box-shadow: none; }
 .btn.ghost { background: transparent; color: var(--tx2); border-color: var(--line); font-weight: 500; }
-.btn:hover { filter: brightness(1.04); transform: none; box-shadow: none; }
-.btn.ghost:hover { background: color-mix(in srgb, var(--acc) 8%, transparent); color: var(--tx); border-color: var(--line); }
+.btn:hover { filter: brightness(1.06); }
+.btn.ghost:hover { background: color-mix(in srgb, var(--acc) 8%, transparent); color: var(--tx); border-color: color-mix(in srgb, var(--acc) 35%, var(--line)); }
 .btn.small { font-size: 12px; padding: 5px 10px; }
 .right { gap: 12px; }
 .right .card { padding: 14px; }
@@ -161,4 +161,125 @@ input, select, textarea, button { font-family: var(--font-body, var(--f-sans, in
   .kn-browse, .kn-node { overflow: visible; }
   .kn-chapters, .kn-methods { max-height: 320px; }
   .kn-node { padding: 14px 16px; }
+}
+
+/* ============================================================
+   V4.4 呈现与交互：识别度、统一操作坞、助手、取用器、工具卡
+   ============================================================ */
+
+/* 1. 视觉识别：页头左侧强调条、章节标记、右栏快捷双列 */
+.page-head { position: relative; padding-left: 16px; border-left: 3px solid var(--acc); }
+.page-head::after { content: ""; position: absolute; left: -3px; bottom: -1px; width: 168px; height: 2px; background: var(--acc); opacity: .55; transform-origin: left; }
+.section-title h2::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 2px; background: var(--acc); vertical-align: middle; }
+.nav button { position: relative; overflow: hidden; }
+.nav button::before { content: ""; position: absolute; left: 1px; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: var(--acc); opacity: .9; transform: scaleY(0); transition: transform 180ms cubic-bezier(.16, 1, .3, 1); }
+.nav button.active::before { transform: scaleY(1); }
+.quick { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.quick button { min-height: 34px; padding: 6px 9px; font-size: 12.5px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel2, var(--panel)); }
+.quick button:hover { border-color: color-mix(in srgb, var(--acc) 38%, var(--line)); background: color-mix(in srgb, var(--acc) 8%, var(--panel)); }
+.card { transition: border-color 180ms ease, background 180ms ease; }
+body.wb-micro .card { transition: transform 200ms cubic-bezier(.16, 1, .3, 1), box-shadow 200ms cubic-bezier(.16, 1, .3, 1), border-color 180ms ease; }
+
+/* 2. 统一右下角操作坞：取用 + 助手并排，不再重叠 */
+#wbDock.wb-dock { position: fixed; right: 18px; bottom: 18px; z-index: 9000; display: flex; align-items: center; gap: 6px; padding: 5px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--acc) 30%, var(--line)); background: color-mix(in srgb, var(--panel) 94%, transparent); box-shadow: 0 16px 38px -22px rgba(0, 0, 0, .65); }
+.wb-dock-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 13px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--tx2); font: inherit; font-size: 13px; line-height: 1; white-space: nowrap; cursor: pointer; }
+.wb-dock-btn:hover { background: color-mix(in srgb, var(--acc) 11%, transparent); color: var(--tx); }
+.wb-dock-btn .dock-ico { font-size: 15px; line-height: 1; color: var(--acc); }
+.wb-dock-btn.wb-dock-ask { background: var(--acc); color: var(--on, #fff); font-weight: 600; }
+.wb-dock-btn.wb-dock-ask .dock-ico { color: currentColor; }
+.wb-dock-btn.wb-dock-ask:hover { background: color-mix(in srgb, var(--acc) 86%, #fff); color: var(--on, #fff); }
+.wb-dock-btn[aria-expanded="true"] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc) 55%, transparent); }
+
+/* 3. 页内助手：统一到操作坞与纸面面板 */
+#wbAssist { position: fixed; right: 18px; bottom: 76px; z-index: 9001; width: 420px; max-width: calc(100vw - 20px); max-height: min(68vh, 620px); display: none; flex-direction: column; overflow: hidden; background: var(--panel); color: var(--tx); border: 1px solid color-mix(in srgb, var(--acc) 24%, var(--line)); border-radius: 16px; box-shadow: 0 24px 64px -28px rgba(0, 0, 0, .7); font-size: 13.5px; }
+#wbAssist.on { display: flex; }
+#wbAssist .wa-head { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--acc) 5%, var(--panel)); }
+#wbAssist .wa-head b { font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+#wbAssist .wa-head span { flex: 1; min-width: 0; font-size: 11.5px; color: var(--tx3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#wbAssist .wa-head button { width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: var(--tx3); font-size: 18px; line-height: 1; cursor: pointer; }
+#wbAssist .wa-head button:hover { background: color-mix(in srgb, var(--acc) 12%, transparent); color: var(--tx); }
+#wbAssist .wa-in { display: flex; gap: 6px; padding: 12px 14px 8px; }
+#wbAssist .wa-in input { flex: 1; min-width: 0; height: 38px; padding: 0 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--tx); font: inherit; font-size: 13px; outline: none; }
+#wbAssist .wa-in input:focus { border-color: color-mix(in srgb, var(--acc) 60%, var(--line)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--acc) 14%, transparent); }
+#wbAssist .wa-in button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 38px; padding: 0 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel2, var(--panel)); color: var(--tx2); cursor: pointer; font: inherit; font-size: 13px; white-space: nowrap; }
+#wbAssist .wa-in button:hover { border-color: color-mix(in srgb, var(--acc) 45%, var(--line)); color: var(--tx); }
+#wbAssist .wa-in button.wa-go { padding: 0 15px; border-color: transparent; background: var(--acc); color: var(--on, #fff); font-weight: 600; }
+#wbAssist .wa-in button.wa-mic.rec { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 14%, var(--panel)); color: var(--acc); }
+#wbAssist .wa-wave { display: none; align-items: center; gap: 2px; height: 14px; }
+#wbAssist .wa-mic.rec .wa-wave { display: inline-flex; }
+#wbAssist .wa-wave i { display: block; width: 2px; height: 9px; border-radius: 1px; background: currentColor; transform-origin: center; }
+#wbAssist .wa-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+#wbAssist .wa-chips button { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--tx2); cursor: pointer; font: inherit; font-size: 12px; }
+#wbAssist .wa-chips button:hover { border-color: color-mix(in srgb, var(--acc) 45%, var(--line)); color: var(--tx); background: color-mix(in srgb, var(--acc) 7%, transparent); }
+#wbAssist .wa-out { flex: 1; overflow: auto; padding: 2px 14px 14px; line-height: 1.62; }
+#wbAssist .wa-row { padding: 8px 9px; margin: 4px 0; border-radius: 9px; border: 1px solid transparent; cursor: pointer; }
+#wbAssist .wa-row[data-wa-hint] { cursor: default; color: var(--tx2); }
+#wbAssist .wa-row:not([data-wa-hint]):hover { border-color: color-mix(in srgb, var(--acc) 30%, var(--line)); background: var(--panel2, var(--bg)); }
+#wbAssist .wa-row i { font-style: normal; font-size: 11px; color: var(--acc); margin-right: 6px; }
+#wbAssist .wa-row small { display: block; color: var(--tx3); font-size: 11.5px; margin-top: 2px; line-height: 1.5; }
+#wbAssist .wa-t { font-size: 11.5px; color: var(--tx3); margin: 10px 0 4px; }
+#wbAssist .wa-ok { color: var(--acc); }
+#wbAssist .wa-bad { color: #e0705f; }
+#wbAssist .wa-ask { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+#wbAssist .wa-btn { padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2, var(--panel)); color: var(--tx); cursor: pointer; font: inherit; font-size: 12.5px; }
+#wbAssist .wa-btn:hover { border-color: color-mix(in srgb, var(--acc) 45%, var(--line)); }
+#wbAssist textarea { width: 100%; min-height: 86px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--tx); font: inherit; resize: vertical; }
+
+/* 4. 取用器：上下文快捷取用 + HTML / Markdown 双格式 */
+#wb-export-panel { position: fixed; right: 18px; bottom: 76px; z-index: 9002; width: 330px; max-width: calc(100vw - 20px); display: none; padding: 0; overflow: hidden; border: 1px solid color-mix(in srgb, var(--acc) 24%, var(--line)); border-radius: 16px; background: var(--panel); color: var(--tx); box-shadow: 0 24px 64px -28px rgba(0, 0, 0, .7); font-size: 13px; }
+#wb-export-panel.on { display: block; }
+#wb-export-panel .xp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin: 0; padding: 13px 15px 11px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--acc) 5%, var(--panel)); }
+#wb-export-panel .xp-head b { display: block; font-size: 14.5px; font-weight: 600; }
+#wb-export-panel .xp-head span { display: block; margin-top: 2px; font-size: 11.5px; color: var(--tx3); }
+#wb-export-panel .xp-x { width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: var(--tx3); font-size: 18px; line-height: 1; cursor: pointer; }
+#wb-export-panel .xp-x:hover { background: color-mix(in srgb, var(--acc) 12%, transparent); color: var(--tx); }
+#wb-export-panel .xp-ctx { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 11px 14px 0; padding: 9px 10px; border: 1px solid color-mix(in srgb, var(--acc) 28%, var(--line)); border-radius: 10px; background: color-mix(in srgb, var(--acc) 7%, var(--panel2, var(--panel))); color: var(--tx2); font-size: 12px; line-height: 1.5; }
+#wb-export-panel .xp-ctx b { color: var(--tx); font-weight: 600; }
+#wb-export-panel .xp-ctx.off { display: none; }
+#wb-export-panel .xp-ctx button { flex: 0 0 auto; padding: 5px 9px; border: 1px solid transparent; border-radius: 8px; background: var(--acc); color: var(--on, #fff); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+#wb-export-panel .xp-body { padding: 11px 14px 14px; }
+#wb-export-panel .xp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; }
+#wb-export-panel label { display: block; margin: 8px 0 0; font-size: 12px; color: var(--tx2); }
+#wb-export-panel .xp-grid label { margin-top: 0; }
+#wb-export-panel label.off { display: none; }
+#wb-export-panel select, #wb-export-panel input[type="text"], #wb-export-panel input:not([type]) { width: 100%; height: 34px; margin-top: 4px; padding: 0 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--tx); font: inherit; font-size: 13px; }
+#wb-export-panel #xp-merge-row { margin: 8px 0 0; font-size: 12px; color: var(--tx2); }
+#wb-export-panel #xp-merge-row.off { display: none; }
+#wb-export-panel .xp-picks { max-height: 132px; overflow: auto; margin-top: 5px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+#wb-export-panel .xp-pick { display: flex; align-items: center; gap: 6px; margin: 0; padding: 4px 5px; border-radius: 6px; font-size: 12px; color: var(--tx); cursor: pointer; }
+#wb-export-panel .xp-pick:hover { background: color-mix(in srgb, var(--acc) 9%, transparent); }
+#wb-export-panel .xp-pick input { width: auto; height: auto; margin: 0; accent-color: var(--acc); }
+#wb-export-panel .xp-pick span { flex: 1; line-height: 1.4; }
+#wb-export-panel .xp-pick i { font-style: normal; color: var(--tx3); font-variant-numeric: tabular-nums; }
+#wb-export-panel .xp-actions { display: flex; gap: 8px; margin-top: 12px; }
+#wb-export-panel .xp-go { flex: 1; height: 36px; margin: 0; padding: 0 12px; border: 1px solid transparent; border-radius: 9px; background: var(--acc); color: var(--on, #fff); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+#wb-export-panel .xp-copy { height: 36px; padding: 0 11px; border: 1px solid var(--line); border-radius: 9px; background: transparent; color: var(--tx2); font: inherit; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
+#wb-export-panel .xp-copy:hover, #wb-export-panel .xp-go:hover { border-color: color-mix(in srgb, var(--acc) 45%, var(--line)); }
+#wb-export-panel .xp-copy:hover { color: var(--tx); background: color-mix(in srgb, var(--acc) 7%, transparent); }
+#wb-export-panel .xp-go:disabled, #wb-export-panel .xp-copy:disabled { opacity: .55; cursor: default; }
+#wb-export-panel .xp-status { margin: 9px 0 0; min-height: 16px; font-size: 11.5px; line-height: 1.5; color: var(--tx3); }
+#wb-export-panel .xp-status.ok { color: var(--acc); }
+#wb-export-panel .xp-status.err { color: #e0705f; }
+
+/* 5. 工具页卡片压缩：去掉统一撑高的空白，只留标题、说明、入口与专题用途 */
+[data-wb-module="toolbox"] .tool-common,
+[data-wb-module="toolbox"] .grid { align-items: start; grid-auto-rows: auto; }
+[data-wb-module="toolbox"] .tool-common .tool-card,
+[data-wb-module="toolbox"] .tool-card { min-height: 0; height: auto; }
+[data-wb-module="toolbox"] .tool-common .tool-card .tool-open,
+[data-wb-module="toolbox"] .tool-open { min-height: 0; gap: 3px; padding: 13px 54px 11px 15px; }
+[data-wb-module="toolbox"] .tool-card .top { margin-bottom: 0; }
+[data-wb-module="toolbox"] .tool-card h3 { font-size: 16px; }
+[data-wb-module="toolbox"] .tool-card p { font-size: 12px; }
+[data-wb-module="toolbox"] .tool-card .meta { margin-top: 6px; font-size: 11px; }
+[data-wb-module="toolbox"] .tool-card .tool-use { padding: 7px 14px 9px; font-size: 11.5px; }
+[data-wb-module="toolbox"] .tool-card .tool-topic-use { display: block; max-height: 74px; overflow: hidden; background: var(--panel2, var(--panel)); border-top: 1px solid var(--line); }
+[data-wb-module="toolbox"] .tool-card .tool-topic-use .own-chip { margin: 2px 3px 2px 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 6. 窄屏：操作坞收为图标，面板贴满可视宽度 */
+@media (max-width: 720px) {
+  #wbDock.wb-dock { right: 10px; bottom: 10px; }
+  .wb-dock-btn { padding: 0 11px; }
+  .wb-dock-btn .dock-tx { display: none; }
+  #wbAssist, #wb-export-panel { right: 10px; bottom: 64px; }
 }

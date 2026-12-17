@@ -354,7 +354,30 @@
   }
 
   /* ---------- Z 轴：三层平面 + 滚动层级 + 进场编排 ---------- */
-  var revealObserver = null;
+  function stagger() {
+    if (!document.body.classList.contains('wb-kinetic')) return;
+    var lists = [
+      '#view .page > *', '#view .page .overview-grid > *', '#view .page .stack > *',
+      '#view .page .card-grid > *', '#view .page .pin-grid > *',
+      '#view .page .kn-node', '#view .page .sv-item', '#view .page .card',
+      '#view .page .pin-tile', '#view .page .method-card', '#view .page .tool-card',
+      '#view .page .board-card', '#rightRail .card'
+    ];
+    var seen = [];
+    lists.forEach(function (sel) {
+      document.querySelectorAll(sel).forEach(function (el, i) {
+        if (seen.indexOf(el) >= 0) return;
+        seen.push(el);
+        if (!el.classList.contains('wb-reveal')) {
+          el.classList.add('wb-reveal');
+          el.style.setProperty('--wb-i', String(Math.min(i, 7)));
+        }
+      });
+    });
+  }
+  function refreshMotion() {
+    if (document.body.classList.contains('wb-kinetic')) stagger();
+  }
   function initDepth() {
     if (!document.body.dataset.depthReady) {
       document.body.dataset.depthReady = '1';
@@ -369,7 +392,7 @@
     }
     decorateHero();
     bindHeroPointer();
-    setupReveal();
+    stagger();
   }
 
   function decorateHero() {
@@ -410,48 +433,7 @@
     window.addEventListener('blur', reset);
   }
 
-  /* ---------- 进场编排：只给页面块加，设置面板不参与 ---------- */
-  function revealTargets() {
-    return document.querySelectorAll(
-      '#view .page > *:not(.overview-grid),' +
-      '#view .stack > .card,' +
-      '.right .card,' +
-      '#view .pin-grid > .pin-tile'
-    );
-  }
-  function setupReveal() {
-    if (!document.body.classList.contains('wb-kinetic') || !('IntersectionObserver' in window)) return;
-    if (!revealObserver) {
-      revealObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (!en.isIntersecting) return;
-          en.target.classList.add('in');
-          revealObserver.unobserve(en.target);
-        });
-      }, { threshold: 0.06, rootMargin: '0px 0px -6% 0px' });
-    }
-    var i = 0;
-    revealTargets().forEach(function (el) {
-      if (!el.classList.contains('wb-reveal')) {
-        el.classList.add('wb-reveal');
-        el.style.setProperty('--wb-i', String(i % 8));
-      }
-      // 隐藏后再显示的元素也要重新观察一次，避免停在 opacity:0
-      if (!el.classList.contains('in')) revealObserver.observe(el);
-      i++;
-    });
-  }
-  function refreshMotion() {
-    var kinetic = document.body.classList.contains('wb-kinetic');
-    document.querySelectorAll('.wb-reveal').forEach(function (el) {
-      if (!kinetic) {
-        el.classList.remove('wb-reveal', 'in');
-        el.style.removeProperty('--wb-i');
-      }
-    });
-    if (kinetic) setupReveal();
-  }
-
+  
   /* ---------- 面板 ---------- */
   var PANES = [
     ['appearance', '外观', '◐'], ['reading', '阅读', 'A'], ['motion', '动效', '≈'],
@@ -918,6 +900,7 @@
     save: saveAndApply,
     cancel: function () { close(); },
     apply: apply,
+    reveal: stagger,
     defaults: DEFAULTS,
     bases: BASES,
     skeletons: SKELS,
@@ -951,7 +934,6 @@
           raf = 0;
           decorateHero();
           refreshMotion();
-          setupReveal();
         });
       }).observe(view, { childList: true, subtree: true });
     }

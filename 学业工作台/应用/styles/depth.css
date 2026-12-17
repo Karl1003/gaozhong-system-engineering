@@ -511,3 +511,127 @@ html.fx-off .wb-reveal.in { opacity: 1 !important; transform: none !important; a
 
 html[data-base="paper"] .page,
 html[data-base="kraft"] .page { background: color-mix(in srgb, var(--panel) 84%, transparent); }
+
+/* ---------- 14. V4.4 编排动效：页面转场、逐块/逐卡进场、地图节点、操作坞 ---------- */
+@keyframes wbPageIn { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; transform: none; } }
+@keyframes wbHeadIn { from { opacity: 0; transform: translate3d(-14px, 0, 0); } to { opacity: 1; transform: none; } }
+@keyframes wbBlockIn { from { opacity: 0; transform: translate3d(0, 24px, 0) scale(.985); } 65% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes wbCardIn { from { opacity: 0; transform: translate3d(0, 16px, 0) scale(.972); } 65% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes wbRowIn { from { opacity: 0; transform: translate3d(-10px, 0, 0); } to { opacity: 1; transform: none; } }
+@keyframes wbNodeIn { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: scale(1); } }
+@keyframes wbFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wbRuleIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes wbNavPop { 0% { transform: scale(.82); } 55% { transform: scale(1.14); } 100% { transform: scale(1); } }
+@keyframes wbPopIn { from { opacity: 0; transform: translate3d(0, 12px, 0) scale(.965); } to { opacity: 1; transform: none; } }
+@keyframes wbDockIn { from { opacity: 0; transform: translate3d(0, 14px, 0) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes wbWave { 0%, 100% { transform: scaleY(.45); } 50% { transform: scaleY(1.55); } }
+@keyframes wbDetailIn { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: none; } }
+@keyframes wbBarGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* 旧版仅给 .wb-reveal 挂 opacity:0；新版改为一律可见，仅用 backwards 动画，JS 未接上也不会丢内容 */
+body.wb-kinetic .wb-reveal { opacity: 1; }
+body.wb-kinetic .wb-reveal.in { animation: none !important; }
+body.wb-kinetic .page > * { animation: none; }
+body.wb-kinetic #view.view-enter .page { animation: wbPageIn 430ms cubic-bezier(.16, 1, .3, 1) backwards; }
+body.wb-kinetic #view.view-enter .page > * { animation-name: wbBlockIn; animation-duration: 540ms; animation-timing-function: cubic-bezier(.16, 1, .3, 1); animation-fill-mode: backwards; animation-delay: calc(var(--wb-i, 0) * 42ms); }
+body.wb-kinetic #view.view-enter .page > .page-head,
+body.wb-kinetic #view.view-enter .page > .section-title { animation-name: wbHeadIn; animation-duration: 500ms; animation-delay: 0ms; }
+body.wb-kinetic .wb-reveal { animation-name: wbBlockIn; animation-duration: 540ms; animation-timing-function: cubic-bezier(.16, 1, .3, 1); animation-fill-mode: backwards; animation-delay: calc(var(--wb-i, 0) * 42ms); }
+body.wb-kinetic .wb-reveal.card,
+body.wb-kinetic .wb-reveal.pin-tile,
+body.wb-kinetic .wb-reveal.method-card,
+body.wb-kinetic .wb-reveal.tool-card,
+body.wb-kinetic .wb-reveal.board-card,
+body.wb-kinetic .wb-reveal.kn-node,
+body.wb-kinetic .wb-reveal.sv-item,
+body.wb-kinetic .wb-reveal.tp-card { animation-name: wbCardIn; animation-duration: 470ms; animation-delay: calc(var(--wb-i, 0) * 34ms); }
+
+/* 页头识别条、章节标记、导航当前项的可见动效 */
+body.wb-kinetic #view.view-enter .page-head::after { animation: wbRuleIn 620ms cubic-bezier(.16, 1, .3, 1) backwards; }
+body.wb-kinetic #view.view-enter .section-title h2::before { animation: wbNodeIn 360ms cubic-bezier(.16, 1, .3, 1) backwards; }
+body.wb-kinetic .nav button.active .ico { animation: wbNavPop 360ms cubic-bezier(.16, 1, .3, 1) backwards; }
+body.wb-kinetic details[open] > :not(summary) { animation: wbDetailIn 280ms cubic-bezier(.16, 1, .3, 1) backwards; }
+
+/* 逻辑地图：节点依次落位、连线淡入；只用 transform/opacity */
+body.wb-kinetic #view.view-enter .map-svg .map-edge { animation: wbFadeIn 460ms ease backwards; animation-delay: 90ms; }
+body.wb-kinetic #view.view-enter .map-svg .map-node { transform-box: fill-box; transform-origin: center; animation: wbNodeIn 400ms cubic-bezier(.16, 1, .3, 1) backwards; }
+body.wb-kinetic #view.view-enter .map-svg .map-node:nth-of-type(2) { animation-delay: 40ms; }
+body.wb-kinetic #view.view-enter .map-svg .map-node:nth-of-type(3) { animation-delay: 80ms; }
+body.wb-kinetic #view.view-enter .map-svg .map-node:nth-of-type(4) { animation-delay: 120ms; }
+body.wb-kinetic #view.view-enter .map-svg .map-node:nth-of-type(5) { animation-delay: 160ms; }
+body.wb-kinetic #view.view-enter .map-svg .map-node:nth-of-type(6) { animation-delay: 200ms; }
+body.wb-kinetic #view.view-enter .map-svg .map-node:nth-of-type(7) { animation-delay: 240ms; }
+body.wb-kinetic #view.view-enter .map-svg .map-node:nth-of-type(8) { animation-delay: 280ms; }
+body.wb-kinetic #view.view-enter .map-svg .map-node:nth-of-type(9) { animation-delay: 320ms; }
+body.wb-kinetic #view.view-enter .map-svg .map-node:nth-of-type(n+10) { animation-delay: 360ms; }
+body.wb-micro .map-node { transition: transform 160ms cubic-bezier(.16, 1, .3, 1); }
+body.wb-micro .map-node:hover { transform: scale(1.035); }
+
+/* 进度条、操作坞、助手与取用面板 */
+body.wb-kinetic #view .ui-bar > i,
+body.wb-kinetic #view .bar > i { transform-origin: left; animation: wbBarGrow 620ms cubic-bezier(.16, 1, .3, 1) backwards; }
+body.wb-kinetic #wbDock { animation: wbDockIn 460ms cubic-bezier(.16, 1, .3, 1) backwards; }
+body.wb-kinetic #wbAssist.on,
+body.wb-kinetic #wb-export-panel.on { animation: wbPopIn 240ms cubic-bezier(.16, 1, .3, 1) backwards; }
+body.wb-kinetic #wbAssist .wa-fresh > * { animation: wbRowIn 280ms cubic-bezier(.16, 1, .3, 1) backwards; }
+body.wb-kinetic #wbAssist .wa-fresh > *:nth-child(2) { animation-delay: 35ms; }
+body.wb-kinetic #wbAssist .wa-fresh > *:nth-child(3) { animation-delay: 70ms; }
+body.wb-kinetic #wbAssist .wa-fresh > *:nth-child(4) { animation-delay: 105ms; }
+body.wb-kinetic #wbAssist .wa-mic.rec .wa-wave i { animation: wbWave 760ms ease-in-out infinite; }
+body.wb-kinetic #wbAssist .wa-mic.rec .wa-wave i:nth-child(2) { animation-delay: 120ms; }
+body.wb-kinetic #wbAssist .wa-mic.rec .wa-wave i:nth-child(3) { animation-delay: 240ms; }
+
+body.wb-micro .wb-dock-btn,
+body.wb-micro #wb-export-fab { transition: transform 180ms cubic-bezier(.16, 1, .3, 1), background 180ms ease, color 180ms ease, box-shadow 180ms ease; }
+body.wb-micro .wb-dock-btn:hover { transform: translateY(-2px); }
+body.wb-micro .wb-dock-btn:active { transform: translateY(0) scale(.96); }
+body.wb-micro #wbAssist .wa-btn,
+body.wb-micro #wb-export-panel .xp-go,
+body.wb-micro #wb-export-panel .xp-copy { transition: transform 150ms cubic-bezier(.16, 1, .3, 1), border-color 150ms ease, background 150ms ease; }
+body.wb-micro #wbAssist .wa-btn:active,
+body.wb-micro #wb-export-panel .xp-go:active,
+body.wb-micro #wb-export-panel .xp-copy:active { transform: scale(.97); }
+
+/* 关闭动效时同一处收口 */
+body.no-motion .page > *,
+body.no-motion .page-head::after,
+body.no-motion .section-title h2::before,
+body.no-motion .nav button .ico,
+body.no-motion #wbDock,
+body.no-motion #wbAssist.on,
+body.no-motion #wb-export-panel.on,
+body.no-motion #wbAssist .wa-fresh > *,
+body.no-motion #wbAssist .wa-wave i,
+body.no-motion details[open] > :not(summary),
+html.fx-off .page > *,
+html.fx-off .page-head::after,
+html.fx-off .section-title h2::before,
+html.fx-off #wbDock,
+html.fx-off #wbAssist.on,
+html.fx-off #wb-export-panel.on,
+html.fx-off #wbAssist .wa-fresh > *,
+html.fx-off #wbAssist .wa-wave i { animation: none !important; opacity: 1 !important; transform: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.wb-kinetic #view.view-enter .page,
+  body.wb-kinetic #view.view-enter .page > *,
+  body.wb-kinetic .wb-reveal,
+  body.wb-kinetic #view.view-enter .page-head::after,
+  body.wb-kinetic #view.view-enter .section-title h2::before,
+  body.wb-kinetic .nav button.active .ico,
+  body.wb-kinetic details[open] > :not(summary),
+  body.wb-kinetic #view.view-enter .map-svg .map-edge,
+  body.wb-kinetic #view.view-enter .map-svg .map-node,
+  body.wb-kinetic #view .ui-bar > i,
+  body.wb-kinetic #view .bar > i,
+  body.wb-kinetic #wbDock,
+  body.wb-kinetic #wbAssist.on,
+  body.wb-kinetic #wb-export-panel.on,
+  body.wb-kinetic #wbAssist .wa-fresh > *,
+  body.wb-kinetic #wbAssist .wa-wave i { animation: none !important; opacity: 1 !important; transform: none !important; }
+  body.wb-micro .map-node,
+  body.wb-micro .wb-dock-btn,
+  body.wb-micro #wbAssist .wa-btn,
+  body.wb-micro #wb-export-panel .xp-go,
+  body.wb-micro #wb-export-panel .xp-copy { transition: none !important; }
+}

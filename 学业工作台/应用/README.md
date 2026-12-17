@@ -28,7 +28,7 @@
 
 - **学情驾驶舱 `#progress`**：六科看板（作答/正确率/错题待清/今日任务/今日课表/到期复习/语文必背）、今日执行、近 7 日作答节奏与「下一步先做哪件」；动作直达「练 5 题 / 看学科 / 必背 / 开始任务 / 开始复习」；支持「复制学习摘要」与「导出 JSON」，衔接 AI 补录。入口：总览页头「学情 · 周报」、侧栏「学情 · 周报」。
 - **学习记录 v2 与周报**：`study-backfill` 新写 `study-note/v2`（可选 `node/card/act/result/wrong/sec/due/plan`，旧 v1 行不改）；练错默认次日到期、同一节点连续错 +3 天；`应用/scripts/study-report.mjs` 只读 `记录.jsonl` 输出闭环率、首次正确率、D7 保持率并写 `week-YYYYWww.md`，空样本写 n/a。
-- **工程透明**：`contracts/gate-catalog.json` 登记全量 19 项闸门；法依程式「工程推进」面板显示全部 19 项目录，并标出构建期实测的契约/路径两项（其余由 `check-all.ps1` 统一跑，不把未跑写成 PASS）。
+- **工程透明**：`contracts/gate-catalog.json` 登记全量 20 项闸门；法依程式「工程推进」面板显示全部 20 项目录，并标出构建期实测的契约/路径两项（其余由 `check-all.ps1` 统一跑，不把未跑写成 PASS）。
 - **性能与原则**：`cursor-fx.js`、`reading.js` 改 `defer` 守住首屏载荷预算；新增 `src/modules/progress.js` 与 `styles/module-progress.css`，模块契约、归属、渲染路径与 `check-modules` 顺序同步；六项原则机检 6/6 PASS。
 
 ## 上一版（3.21.30-M5D65）

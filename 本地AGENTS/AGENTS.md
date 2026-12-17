@@ -141,11 +141,11 @@
 6. `学业工作台\应用\docs\对象连接总表.md`：每张卡、每个板块、每块料归谁管、入口路由、出链入链与总览面板控件。
 7. `学业工作台\法\下位法\法治总览.md`：现行 7 法版本表、未决 3 项、已定口径。**只读这一页，不逐件读法**；开工前跑 `学业工作台\法\执行器` 三件套（首复审／法治测试 9 组／合宪自检 5 项，项数以脚本末行为准），全绿才算可开工。
 
-改完跑闸门，**全部 0 FAIL** 才算可交付。现行 19 项，一条命令跑完（2026-12-16 校准）：
+改完跑闸门，**全部 0 FAIL** 才算可交付。现行 20 项，一条命令跑完（2026-12-17 校准）：
 
 ```powershell
 cd E:\高中系统工程\学业工作台\应用
-pwsh scripts\check-all.ps1    # 19 项顺序执行，末行给 FAIL 数；退出码非 0 即不可交付
+pwsh scripts\check-all.ps1    # 20 项顺序执行，末行给 FAIL 数；退出码非 0 即不可交付
 ```
 
 单项可单独跑，命令名见下表；排查时再单跑，平时只跑这一条。
@@ -155,7 +155,7 @@ pwsh scripts\check-all.ps1    # 19 项顺序执行，末行给 FAIL 数；退出
 | 1 | `check-engineering-contract.py` | `contracts/module-contract.json` 里每个模块的 `source / style / data / acceptance` 四键齐全，且引用的文件真实存在 | PASS 66 / FAIL 0 |
 | 2 | `check-paths.mjs` | 代码与页面里不出现盘符绝对路径（T1）、不出现已退场路径（T2）；路径一律从脚本自身位置推导 | FAIL 0；WARN 只许是文档里的历史路径引用 |
 | 3 | `check-numbers.mjs` | 板块数/卡数/题数/模型数/术语数/工具数只由 `src/data.js` 的 manifest 派生，`src/` 与 `config/` 源码不得再写这些数（含千分位、含注释） | FAIL 0 |
-| 4 | `check-render.mjs` | ① 无 hash 打开 `index.html`，`#view` 必须有子节点（防 applyRoute 早退白屏）；② 各主路径渲染文本里不出现实体编号（卡号/板块号/实验号/题号） | 21 条路径全过 |
+| 4 | `check-render.mjs` | ① 无 hash 打开 `index.html`，`#view` 必须有子节点（防 applyRoute 早退白屏）；② 各主路径渲染文本里不出现实体编号（卡号/板块号/实验号/题号） | 31 条路径全过 |
 | 5 | `check-bases.mjs` | 六基底各有 `id/name/semantic/doctrine/spec/recipe` 与五项差异字段；`recipe` ≥2 条、`share` 整数合计 100；冷光含四血脉、零紫粉；**`--r/--bw/--font-body` 只在 `[data-base]` 块定义，其他 css 出现即越权** | PASS；越权 0 处（扫描 12 份 css） |
 | 6 | `check-style-diff.mjs` | 六基底两两比较 `font/radius/borderW/shadow/motif`，任一对差异项 <3 即 FAIL | 每对差异 ≥3 项 |
 | 7 | `check-motion.mjs` | 动效只有 `styles/depth.css` + `config/settings.js` 一套；`--px/--py/--sy` 只由 settings.js 写；三维层次与 `:active` 回弹存在；reduce 块同时复位 animation/transition/transform/perspective；只用 transform/opacity；过渡 ≤400ms | FAIL 0 |
@@ -171,6 +171,7 @@ pwsh scripts\check-all.ps1    # 19 项顺序执行，末行给 FAIL 数；退出
 | 17 | `check-refs.mjs` | 工具 id、板块/卡片 id、方法 code/id、节 id 全表交叉引用（含 `link-overrides.json` 与板块源文件），`tools[].route` 必须指向自身 | 悬空 0 |
 | 18 | `check-payload.mjs` | `index.html` 同步脚本总字节 ≤ `contracts/payload-budget.json` 硬上限；`card-book.js` / `map.js` / `quiz-bank.js` 不超单片上限；800 KiB 拆包目标未达只报 WARN | FAIL 0；硬上限只降不升 |
 | 19 | `check-state.mjs` | `config/state-keys.json` 有 `schemaVersion` 且三层齐全；源码使用的 localStorage 键全部登记；迁移脚本可重复执行；导出→导入→再导出字节一致 | FAIL 0；登记键覆盖 100% |
+| 20 | `check-policy.mjs` | 教材口径单一源：湖北武汉新高考全国卷；数学人教A版为主、B版仅补充；语文必背 60 篇（文言 20＋诗词曲 40，古诗词诵读 19 首在列，《沁园春·长沙》课内拓展）；`content/exam` 事实层条数 27/396/68（学科表 58）与清单一致 | PASS；含 B 版表述只报 WARN |
 
 `check-paths` 的 FAIL 只认代码与页面；`WARN` 是文档里的绝对路径引用，允许留。新增白名单须写 `why`，白名单是账不是掩盖。
 
@@ -189,13 +190,14 @@ Skill 源在 `本地AGENTS\.skills\`，并已链接到 `C:\Users\21724\.agents\s
 - `project-memory-keeper`：把长期规则、偏好、口径、禁令和未决项写进 `决策台账.md`，不靠对话记忆。
 - `legislation-drafting`：立法、修法、制度设计与条款审查，坚持案例驱动。
 - `study-backfill`（学习补录）：用户在学习中发来零散学习信息时，转换成结构化记录并经 `append-note.mjs` 写入 `工作台账\学习记录\`；也接收「学习速记」复制文本或导出 JSON。
+- `principle-practicality` / `principle-systematic` / `principle-modularity` / `principle-minimalism` / `principle-integration` / `principle-unification`：六项原则各自判据、机检与反例；自进化时按对应一条改 Skill。
 
 ## 决策台账
 
 - 唯一台账是 `本地AGENTS\决策台账.md`；新长期决定先查重，再追加，不删旧条目。
 - 旧决策被推翻时，在原条目标 `已撤销`，再写新条目。
 - 追加命令：`python 本地AGENTS\.skills\project-memory-keeper\scripts\append_decision.py --title "..." --decision "..." --reason "..." --files "..."`。
-- 当前工程状态以 `本地AGENTS\工程现状.md` 为准（旧版已移 `E:\高中系统工程-归档\20261211-旧件`，不作为入口）。
+- 当前工程状态以 `本地AGENTS\工程现状.md` 为准（旧版状态快照已移 `E:\高中系统工程-归档\20261217-上下文清理\`，不作为入口）。
 
 ## 新产物
 

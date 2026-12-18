@@ -18,7 +18,7 @@
  *   2. 幂等：同一输入重复运行，输出字节一致；未变化的文件不重写。
  *   3. 生成物只用产品根相对路径，禁止盘符与本机绝对路径。
  *   4. 对象键顺序固定：契约键在前，其余键按字典序追加。
- *   5. 自产习题已隔离在 content/quarantine/quiz/，不再进入构建；活动题库必须为 0 题。
+ *   5. 自产习题隔离在 content/quarantine/quiz/，不进入构建；活动题库源为 content/quiz/（真实真题/导引/教材原题）。
  */
 
 import fs from 'node:fs';
@@ -47,7 +47,7 @@ const KEY_ORDER = {
   tools: ['schema', 'generatedFrom', 'updated', 'total', 'groups', 'tools'],
   sections: ['schema', 'generatedFrom', 'updated', 'total', 'quicklook', 'sections'],
   tables: ['schema', 'generatedFrom', 'updated', 'total', 'note', 'tables'],
-  quiz: ['schemaVersion', 'kind', 'source', 'count', 'bank', 'chunks', 'bySubject', 'byBoard', 'byType', 'answerPolicy'],
+  quiz: ['schemaVersion', 'kind', 'source', 'count', 'bank', 'chunks', 'bySubject', 'bySource', 'byKind', 'answerPolicy'],
   periodic: ['schema', 'updated', 'source', 'note', 'categories', 'elements'],
   logic: ['schemaVersion', 'generatedAt', 'source', 'counts', 'levels', 'branches', 'layers', 'subjects', 'edges'],
   logicMethods: ['schemaVersion', 'generatedAt', 'source', 'counts', 'levels', 'panels'],
@@ -61,7 +61,7 @@ const CARD_FIELDS = ['id', 'bid', 'subject', 'board', 'title', 'tools'];
 const LEDGER = {
   boards: 43,
   cards: 1884,
-  questions: 0,
+  questions: null,
   methods: 18,
   tools: 17
 };
@@ -396,12 +396,12 @@ function stripVolatile(manifest, updatedAt) {
   return { ...manifest, updated: updatedAt, status: 'generated', products };
 }
 
-function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsDoc, boards, cards, subtablesDoc, sectionsDoc, tablesDoc, periodicDoc, logicDoc, logicMethodsDoc, debtDoc, productManifest, termsDoc, modelsDoc, linkDoc, report }) {
+function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsDoc, boards, cards, subtablesDoc, sectionsDoc, tablesDoc, periodicDoc, logicDoc, logicMethodsDoc, debtDoc, productManifest, termsDoc, modelsDoc, linkDoc, quizDoc, report }) {
   const updatedAt = (manifest && manifest.generatedAt) || (boardIndex && boardIndex.updated) || '';
   const counts = {
     boards: boards.length,
     cards: cards.length,
-    questions: 0,
+    questions: (quizDoc && quizDoc.counts && Number(quizDoc.counts.total)) || 0,
     methods: Array.isArray(methodsDoc) ? methodsDoc.length : ((methodsDoc && methodsDoc.methods) || []).length,
     tools: (toolIndex && Array.isArray(toolIndex.tools)) ? toolIndex.tools.length : 0
   };
@@ -513,18 +513,21 @@ function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsD
 
   core.cards = cards.map((c) => pick(c, CARD_FIELDS));
 
-  /* 自产习题已整体隔离：首屏只留空题库占位，不再分片、不再出题、不再判分 */
+  /* 真实题库：首屏只放清单，题目按来源/学科分片按需加载；自产题永久留在隔离区不回流 */
   core.quiz = {
-    schemaVersion: 'quiz/v1',
-    kind: 'quiz-quarantined',
-    source: 'content/quarantine/quiz/quiz.json',
-    count: 0,
-    bank: '',
-    chunks: {},
-    bySubject: {},
-    byBoard: {},
-    byType: { objective: 0, subjective: 0 },
-    answerPolicy: '自产习题与高考真题、湖北卷不适配，已于 2026-12-17 整体隔离，不再进入练习、判分、搜索与学习进度；正式练习以教材习题、学校试卷与历年真题为准。'
+    schemaVersion: 'quiz/v2',
+    kind: 'quiz-authentic',
+    source: 'content/quiz/manifest.json',
+    count: counts.questions,
+    bank: 'data/quiz-index.js',
+    chunks: (quizDoc && Array.isArray(quizDoc.files) ? quizDoc.files : []).reduce((acc, f) => {
+      acc[f.source + '|' + f.subject] = { file: 'data/quiz/' + f.source + '-' + f.subject + '.js', count: f.count };
+      return acc;
+    }, {}),
+    bySubject: (quizDoc && quizDoc.counts && quizDoc.counts.bySubject) || {},
+    bySource: (quizDoc && quizDoc.counts && quizDoc.counts.bySource) || {},
+    byKind: (quizDoc && quizDoc.counts && quizDoc.counts.byKind) || {},
+    answerPolicy: (quizDoc && quizDoc.policy && quizDoc.policy.rule) || '只收真实来源题目；禁止自造题与自产题库回流。'
   };
 
   /* subtables 已并入本科视图（data/subview/）：不再把八台索引打进主数据 */
@@ -660,6 +663,7 @@ function main() {
   const toolIndexFile = path.join(contentDir, 'indexes', 'tool-index.json');
   const methodsFile = path.join(contentDir, 'methods', 'registry.json');
   const activeQuizFile = path.join(contentDir, 'knowledge', 'quiz.json');
+  const quizManifestFile = path.join(contentDir, 'quiz', 'manifest.json');
   const termsFile = path.join(contentDir, 'knowledge', 'terms.json');
   const modelsFile = path.join(contentDir, 'knowledge', 'models.json');
   const boardsDir = path.join(contentDir, 'knowledge', 'boards');
@@ -672,6 +676,7 @@ function main() {
   const debtFile = path.join(contentDir, 'reports', 'content-debt.json');
   const unassignedFile = path.join(contentDir, 'knowledge', 'unassigned.json');
   const productManifestFile = path.join(appDir, 'contracts', 'product-manifest.json');
+  const quizManifestDoc = exists(quizManifestFile) ? readJson(quizManifestFile) : null;
 
   const manifest = exists(manifestFile) ? readJson(manifestFile) : null;
   const boardIndex = exists(boardIndexFile) ? readJson(boardIndexFile) : null;
@@ -698,7 +703,9 @@ function main() {
 
   if (!boardIndex) report.error(rel(boardIndexFile, root), '$', '缺少板块索引，无法生成 boards');
   if (!methodsDoc) report.warn(rel(methodsFile, root), '$', '缺少 content/methods/registry.json，methods.methods 将为空');
-  if (exists(activeQuizFile)) report.error(rel(activeQuizFile, root), '$', '活动题库必须为空：自产习题已隔离，不得留在 content/knowledge/quiz.json');
+  if (exists(activeQuizFile)) report.error(rel(activeQuizFile, root), '$', '旧活动题库路径不得使用：真实题库源在 content/quiz/');
+  if (!quizManifestDoc) report.error(rel(quizManifestFile, root), '$', '缺少真实题库清单 content/quiz/manifest.json');
+  else if (!quizManifestDoc.counts || !(quizManifestDoc.counts.total > 0)) report.error(rel(quizManifestFile, root), 'counts.total', '真实题库题目总数必须大于 0');
   for (const [label, doc, file] of [
     ['subtables', subtablesDoc, subtablesFile],
     ['sections', sectionsDoc, sectionsFile],
@@ -828,17 +835,18 @@ function main() {
   const counts = {
     boards: boards.length,
     cards: cards.length,
-    questions: 0,
+    questions: (quizManifestDoc && quizManifestDoc.counts && Number(quizManifestDoc.counts.total)) || 0,
     methods: methodsList.length,
     tools: (toolIndex && Array.isArray(toolIndex.tools)) ? toolIndex.tools.length : 0
   };
   const countLines = Object.keys(LEDGER).map((k) => {
+    if (LEDGER[k] == null) return `  OK   ${k}: ${counts[k]}（由题库清单派生）`;
     const ok = counts[k] === LEDGER[k];
     return `  ${ok ? 'OK  ' : 'DIFF'} ${k}: ${counts[k]}（台账 ${LEDGER[k]}）`;
   });
   if (opts.strictCounts) {
     for (const k of Object.keys(LEDGER)) {
-      if (counts[k] !== LEDGER[k]) {
+      if (LEDGER[k] != null && counts[k] !== LEDGER[k]) {
         report.error('content/', `counts.${k}`, `生成 ${counts[k]}，台账 ${LEDGER[k]}`);
       }
     }
@@ -853,11 +861,11 @@ function main() {
   /* 4. 组装 */
   const { core } = buildCore({
     contentDir, root, manifest, boardIndex, toolIndex, methodsDoc, boards, cards,
-    subtablesDoc, sectionsDoc, tablesDoc, periodicDoc, logicDoc, logicMethodsDoc, debtDoc, productManifest, termsDoc, modelsDoc, linkDoc, report
+    subtablesDoc, sectionsDoc, tablesDoc, periodicDoc, logicDoc, logicMethodsDoc, debtDoc, productManifest, termsDoc, modelsDoc, linkDoc, quizDoc: quizManifestDoc, report
   });
 
   const dataText = '/* 守中致通 · 数据核心 · 由 scripts/build-data.mjs 生成，请勿手改 */\n' +
-    `/* source=content/ boards=${counts.boards} cards=${counts.cards} quiz=0（已隔离） */\n` +
+    `/* source=content/ boards=${counts.boards} cards=${counts.cards} quiz=${counts.questions}（真实题库按需加载） */\n` +
     'const DATA = ' + stable(core, DATA_KEYS) + ';\n';
 
   /* 5. 生成物自检：不得含盘符或本机绝对路径 */
@@ -890,7 +898,7 @@ function main() {
   if (opts.check) {
     console.log('检查通过（--check，未写入文件）');
     console.log(countLines.join('\n'));
-    console.log(`  生成物预估：data.js ${dataText.length} B（quiz=0 已隔离），card-content ${byBoard.size + (unassignedDoc && Array.isArray(unassignedDoc.cards) ? 1 : 0)} 个文件`);
+    console.log(`  生成物预估：data.js ${dataText.length} B（题库 ${counts.questions} 题按需加载），card-content ${byBoard.size + (unassignedDoc && Array.isArray(unassignedDoc.cards) ? 1 : 0)} 个文件`);
     return 0;
   }
 

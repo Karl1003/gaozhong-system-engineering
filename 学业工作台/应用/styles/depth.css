@@ -225,7 +225,7 @@ body.wb-parallax .overview-stats { translate: calc(var(--px, 0) * -5px) calc(var
   .wb-depth { perspective: none !important; }
   .card, .topbar { transition: none !important; }
   .card.hover:hover, .pin-tile:hover, .task:hover, .method-card:hover,
-  .tool-card:hover, .board-card:hover, .chain-node:hover, .quiz-opt:hover,
+  .tool-card:hover, .board-card:hover, .chain-node:hover, .pr-opt:hover,
   .periodic-cell:hover, .btn:hover { transform: none !important; }
   .btn:hover { filter: none !important; }
 }

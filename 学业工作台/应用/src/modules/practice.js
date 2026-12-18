@@ -1,55 +1,496 @@
-/* module: practice */
+/* module: practice | 真实题库练习视图
+ * 只读 ctx.data.practice.quiz 清单；题目按来源+学科分片按需加载，首屏不载题。
+ * 数据源只允许真实真题/导引例题/教材原题，自产题隔离区不读取。
+ */
 (function (WB) {
   'use strict';
-  const manifest = { id: 'practice', title: '练习说明', route: '#practice', kind: 'view', styleSlot: 'K1', version: '2.0.0', data: ['practice'] };
 
-  function render(ctx) {
-    const e = ctx.helpers.esc;
-    return `<section class="page" data-quarantine-notice>
-      <nav class="own-crumb" aria-label="归属链"><button class="own-step" data-nav="today">总览</button><span class="own-sep">›</span><span class="own-here">练习说明</span></nav>
-      <div class="page-head">
-        <div><div class="kicker">练习 · 已隔离</div><h1>自产习题已整体隔离</h1><div class="sub">原自产题库和板块题组与高考真题、湖北卷的命题方式不适配，已移出工作台：不再判分、不再推荐、不再进入搜索和学习进度。</div></div>
-        <div class="actions"><button class="btn small" data-nav="knowledge">回解行相应</button><button class="btn ghost small" data-nav="progress">看学情</button></div>
+  const manifest = {
+    id: 'practice',
+    title: '真实题库',
+    route: '#practice',
+    kind: 'view',
+    styleSlot: 'K1',
+    version: '3.0.0',
+    data: ['practice']
+  };
+
+  const SUBJECT_ORDER = ['SX', 'WL', 'HX', 'SW', 'YY', 'YW'];
+  const SUBJECT_NAME = { SX: '数学', WL: '物理', HX: '化学', SW: '生物', YY: '英语', YW: '语文' };
+  const STORE_KEY = 'wb-practice-v2';
+  const KATEX = { loaded: false, pending: false, queue: [] };
+
+  function elText(ctx, text) {
+    const esc = ctx.helpers.esc;
+    return String(text == null ? '' : text)
+      .split(/\n{2,}/)
+      .map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; })
+      .join('');
+  }
+
+  function loadScript(doc, src) {
+    return new Promise(function (resolve, reject) {
+      const old = Array.prototype.find.call(doc.querySelectorAll('script[data-pr-src]'), function (s) { return s.getAttribute('data-pr-src') === src; });
+      if (old) return resolve();
+      const s = doc.createElement('script');
+      s.src = src + '?v=' + encodeURIComponent((doc.defaultView && doc.defaultView.APP_VERSION) || '0');
+      s.async = true;
+      s.setAttribute('data-pr-src', src);
+      s.onload = function () { resolve(); };
+      s.onerror = function () { reject(new Error('load ' + src)); };
+      doc.head.appendChild(s);
+    });
+  }
+
+  function ensureKatex(doc) {
+    if (KATEX.loaded) return Promise.resolve();
+    if (KATEX.pending) return new Promise(function (resolve) { KATEX.queue.push(resolve); });
+    KATEX.pending = true;
+    if (!doc.querySelector('link[data-pr-katex]')) {
+      const link = doc.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'vendor/katex/katex.min.css';
+      link.setAttribute('data-pr-katex', '1');
+      doc.head.appendChild(link);
+    }
+    return loadScript(doc, 'vendor/katex/katex.min.js')
+      .then(function () { return loadScript(doc, 'vendor/katex/contrib/auto-render.min.js'); })
+      .then(function () {
+        KATEX.loaded = true;
+        KATEX.pending = false;
+        KATEX.queue.splice(0).forEach(function (f) { f(); });
+      })
+      .catch(function () {
+        KATEX.pending = false;
+        KATEX.queue.splice(0).forEach(function (f) { f(); });
+      });
+  }
+
+  function ensureIndex(doc) {
+    const win = doc.defaultView || globalThis;
+    if (win.WB_QUIZ_INDEX) return Promise.resolve(win.WB_QUIZ_INDEX);
+    return loadScript(doc, 'data/quiz-index.js').then(function () { return win.WB_QUIZ_INDEX; });
+  }
+
+  function ensureBank(doc, source, subject) {
+    const win = doc.defaultView || globalThis;
+    const key = source + '|' + subject;
+    win.WB_QUIZ_BANKS = win.WB_QUIZ_BANKS || {};
+    if (win.WB_QUIZ_BANKS[key]) return Promise.resolve(win.WB_QUIZ_BANKS[key]);
+    const meta = win.WB_QUIZ_INDEX && win.WB_QUIZ_INDEX.sources && win.WB_QUIZ_INDEX.sources.find(function (s) { return s.id === source; });
+    const f = meta && meta.files && meta.files.find(function (x) { return x.subject === subject; });
+    if (!f) return Promise.resolve(null);
+    return loadScript(doc, f.file).then(function () { return win.WB_QUIZ_BANKS[key] || null; });
+  }
+
+  function readStore(doc) {
+    try {
+      const raw = (doc.defaultView && doc.defaultView.localStorage || {}).getItem(STORE_KEY);
+      const v = raw ? JSON.parse(raw) : {};
+      return { done: v.done && typeof v.done === 'object' ? v.done : {}, last: v.last || null };
+    } catch (e) {
+      return { done: {}, last: null };
+    }
+  }
+
+  function writeStore(doc, store) {
+    try {
+      const ls = doc.defaultView && doc.defaultView.localStorage;
+      if (ls) ls.setItem(STORE_KEY, JSON.stringify(store));
+    } catch (e) { /* 本地存储不可用时忽略，不影响练习 */ }
+  }
+
+  function normAnswer(s) {
+    return String(s || '').toUpperCase().split('').filter(function (c) { return /[A-G]/.test(c); }).sort().join('');
+  }
+
+  function stateFor(root, ctx) {
+    if (root._pr) return root._pr;
+    const doc = root.ownerDocument;
+    const store = readStore(doc);
+    const quiz = (ctx && ctx.data && ctx.data.practice && ctx.data.practice.quiz) || {};
+    const st = {
+      doc: doc,
+      quiz: quiz,
+      store: store,
+      index: null,
+      bank: null,
+      source: (store.last && store.last.source) || 'gk2026-hb',
+      subject: (store.last && store.last.subject) || 'SX',
+      method: '',
+      idx: 0,
+      selected: [],
+      phase: 'idle',
+      revealed: {},
+      loading: true,
+      error: ''
+    };
+    root._pr = st;
+    return st;
+  }
+
+  function saveLast(st) {
+    st.store.last = { source: st.source, subject: st.subject, method: st.method, idx: st.idx };
+    writeStore(st.doc, st.store);
+  }
+
+  function filtered(st) {
+    const items = (st.bank && st.bank.items) || [];
+    if (st.source !== 'guide' || !st.method) return items;
+    return items.filter(function (x) { return x.methodNo === st.method; });
+  }
+
+  function current(st) {
+    const list = filtered(st);
+    if (!list.length) return null;
+    st.idx = Math.max(0, Math.min(st.idx, list.length - 1));
+    return { list: list, item: list[st.idx] };
+  }
+
+  function subjectList(st) {
+    const meta = st.index && st.index.sources && st.index.sources.find(function (s) { return s.id === st.source; });
+    const by = (meta && meta.bySubject) || {};
+    return SUBJECT_ORDER.filter(function (c) { return by[c] > 0; });
+  }
+
+  function statusOf(st, item) {
+    return st.store.done[item.id] || '';
+  }
+
+  function markDone(st, item, status) {
+    st.store.done[item.id] = status;
+    writeStore(st.doc, st.store);
+  }
+
+  function resetQuestion(st) {
+    st.idx = 0;
+    st.selected = [];
+    st.phase = 'idle';
+    st.revealed = {};
+  }
+
+  function sourceCards(st, ctx) {
+    const esc = ctx.helpers.esc;
+    const sources = (st.index && st.index.sources) || [];
+    return sources.map(function (s) {
+      const active = s.id === st.source;
+      const kind = s.kind === 'exam' ? '真题' : s.kind === 'example' ? '方法例题' : '教材原题';
+      return `<button class="pr-source${active ? ' is-on' : ''}" data-pr-act="source" data-source="${esc(s.id)}" aria-pressed="${active}">
+        <span class="pr-source-top"><b>${esc(s.title)}</b><span class="pr-tag">${kind}</span></span>
+        <span class="pr-source-meta">${esc(s.count)} 题 · ${esc(s.note || '')}</span>
+      </button>`;
+    }).join('');
+  }
+
+  function methodOptions(st, ctx) {
+    const esc = ctx.helpers.esc;
+    const items = (st.bank && st.bank.items) || [];
+    const seen = new Map();
+    for (const x of items) {
+      if (x.methodNo && !seen.has(x.methodNo)) seen.set(x.methodNo, x.methodName || '方法');
+    }
+    return '<option value="">全部方法（' + items.length + ' 例）</option>' + [...seen.entries()].map(function (kv) {
+      return `<option value="${esc(kv[0])}"${st.method === kv[0] ? ' selected' : ''}>${esc(kv[0])} ${esc(kv[1])}</option>`;
+    }).join('');
+  }
+
+  function metaRow(ctx, label, val) {
+    if (!val) return '';
+    return `<div class="pr-meta-row"><span>${ctx.helpers.esc(label)}</span><b>${ctx.helpers.esc(val)}</b></div>`;
+  }
+
+  function isAnswered(st) {
+    return st.phase === 'right' || st.phase === 'wrong';
+  }
+
+  function optionsHtml(st, ctx, item) {
+    const esc = ctx.helpers.esc;
+    const multi = item.kind === 'multi';
+    const locked = isAnswered(st);
+    return `<div class="pr-options" role="group" aria-label="选项">${(item.options || []).map(function (o) {
+      const on = st.selected.indexOf(o.key) >= 0;
+      const cls = 'pr-opt' + (on ? ' is-picked' : '') + (locked ? ' is-locked' : '');
+      return `<button class="${cls}" data-pr-act="opt" data-key="${esc(o.key)}"${locked ? ' disabled' : ''} aria-pressed="${on}">
+        <span class="pr-opt-key">${esc(o.key)}</span><span class="pr-opt-text">${elText(ctx, o.text)}</span>
+      </button>`;
+    }).join('')}</div>
+    <div class="pr-actions">
+      <button class="btn small" data-pr-act="submit"${(!st.selected.length || locked) ? ' disabled' : ''}>提交答案${multi ? '（多选）' : ''}</button>
+      <span class="pr-hint">${multi ? '可选多个选项，提交后判定。' : '选择后提交，立刻判定并给解析。'}</span>
+    </div>`;
+  }
+
+  function answerHtml(st, ctx, item) {
+    const esc = ctx.helpers.esc;
+    if (item.kind === 'example') {
+      const idea = item.idea ? `<div class="pr-step"><button class="btn ghost small" data-pr-act="reveal" data-key="idea">${st.revealed.idea ? '收起思路' : '看思路'}</button>${st.revealed.idea ? `<div class="pr-rich">${elText(ctx, item.idea)}</div>` : ''}</div>` : '';
+      const solution = item.solution ? `<div class="pr-step"><button class="btn ghost small" data-pr-act="reveal" data-key="solution">${st.revealed.solution ? '收起解答' : '看解答'}</button>${st.revealed.solution ? `<div class="pr-rich">${elText(ctx, item.solution)}</div>` : ''}</div>` : '';
+      const reflection = item.reflection ? `<div class="pr-step"><button class="btn ghost small" data-pr-act="reveal" data-key="reflection">${st.revealed.reflection ? '收起反思' : '看反思'}</button>${st.revealed.reflection ? `<div class="pr-rich">${elText(ctx, item.reflection)}</div>` : ''}</div>` : '';
+      return `<div class="pr-steps">${idea}${solution}${reflection}</div>
+        <p class="pr-note">${esc(item.note || '')}</p>
+        <div class="pr-actions"><button class="btn small" data-pr-act="mark" data-status="viewed">${statusOf(st, item) === 'viewed' ? '已标记看懂' : '看懂这题'}</button></div>`;
+    }
+    if (item.kind === 'exercise') {
+      return `<p class="pr-note">${esc(item.note || '教材原题摘录，无标准答案。')}</p>
+        <div class="pr-actions"><button class="btn small" data-pr-act="mark" data-status="viewed">${statusOf(st, item) === 'viewed' ? '已对照课本' : '对照课本后标记'}</button></div>`;
+    }
+    const done = isAnswered(st);
+    if (item.kind === 'subjective') {
+      const show = st.revealed.answer;
+      return `<div class="pr-actions"><button class="btn small" data-pr-act="reveal" data-key="answer">${show ? '收起答案与解析' : '查看答案与解析'}</button></div>
+        ${show ? `<div class="pr-answer"><div class="pr-answer-label">参考答案</div><div class="pr-rich">${elText(ctx, item.answer || '见解析')}</div>${item.solution ? `<div class="pr-answer-label">解析</div><div class="pr-rich">${elText(ctx, item.solution)}</div>` : ''}</div>
+        <div class="pr-actions"><button class="btn small" data-pr-act="self" data-ok="1">会了</button><button class="btn ghost small" data-pr-act="self" data-ok="0">还需巩固</button></div>` : ''}`;
+    }
+    if (!done) return optionsHtml(st, ctx, item);
+    const ok = st.phase === 'right';
+    const picked = st.selected.join('');
+    return `<div class="pr-result ${ok ? 'is-right' : 'is-wrong'}"><b>${ok ? '回答正确' : '回答有误'}</b><span>你的选择：${esc(picked || '未选')}　正确答案：${esc(item.answer || '')}</span></div>
+      ${item.solution ? `<div class="pr-answer"><div class="pr-answer-label">解析</div><div class="pr-rich">${elText(ctx, item.solution)}</div></div>` : ''}
+      <div class="pr-actions"><button class="btn ghost small" data-pr-act="reset">再做一次</button><button class="btn small" data-pr-act="mark" data-status="viewed">标记已看解析</button></div>`;
+  }
+
+  function render(st, ctx) {
+    const esc = ctx.helpers.esc;
+    if (st.error) {
+      return `<section class="page pr-page"><div class="card"><div class="pr-result is-wrong"><b>题库加载失败</b><span>${esc(st.error)}</span></div></div></section>`;
+    }
+    const quiz = st.quiz || {};
+    const index = st.index || { counts: {}, sources: [] };
+    const counts = index.counts || {};
+    const subjects = subjectList(st);
+    const cur = current(st);
+    const item = cur && cur.item;
+    const totalDone = Object.keys(st.store.done).length;
+    const list = cur ? cur.list : [];
+    const doneInList = list.filter(function (x) { return st.store.done[x.id]; }).length;
+    const hasGuide = st.source === 'guide';
+    const head = `<section class="page pr-page">
+      <div class="pr-head">
+        <div>
+          <div class="kicker">练习 · 真实题库</div>
+          <h1>做题，不背自造题</h1>
+          <div class="sub">只收高考真题、教材原题与教辅原题；自产题永久隔离、不回流。题目按来源与学科分片按需加载。</div>
+        </div>
+        <div class="actions"><button class="btn ghost small" data-nav="knowledge">回解行相应</button><button class="btn ghost small" data-nav="progress">看学情</button></div>
       </div>
-      <div class="card-grid">
-        <div class="card">
-          <div class="kicker">为什么隔离</div>
-          <h3>宁可不练，也不拿错题感练手</h3>
-          <p class="footnote">自产题覆盖面不均、题干模板化，和湖北新高考的题感有差距。继续展示会误导复习方向，也会让错题本与正确率显得比实际可靠。</p>
-        </div>
-        <div class="card">
-          <div class="kicker">现在用什么</div>
-          <h3>教材习题、学校试卷、历年真题</h3>
-          <p class="footnote">正式练习以人教 A 版教材例题与课后习题、学校试卷、湖北历年真题和调考卷为准。工作台只保留知识卡、考试资料、方法、资源和必背清单，不代替纸质练习。</p>
-        </div>
-        <div class="card">
-          <div class="kicker">工作台里做什么</div>
-          <h3>查卡、查考法、查资源、做复盘</h3>
-          <p class="footnote">去解行相应按节看结构图与知识卡；去学科「考试」栏看答题格式与考点辨析；去「巧传成范」用工具；练习后的收获取记进总览「学习速记」。</p>
-        </div>
+      <div class="pr-sources">${sourceCards(st, ctx)}</div>
+      <div class="pr-toolbar">
+        <div class="pr-chips" role="tablist" aria-label="学科">${subjects.map(function (c) {
+          return `<button class="pr-chip${c === st.subject ? ' is-on' : ''}" data-pr-act="subject" data-subject="${c}" role="tab" aria-selected="${c === st.subject}">${esc(SUBJECT_NAME[c] || c)}</button>`;
+        }).join('')}</div>
+        ${hasGuide ? `<label class="pr-select"><span>方法</span><select data-pr-act="method">${methodOptions(st, ctx)}</select></label>` : ''}
+        <div class="pr-progress"><span>本组已练 <b>${doneInList}</b> / ${list.length}</span><span>累计已练 <b>${totalDone}</b> / ${counts.total || quiz.count || 0}</span></div>
+      </div>`;
+
+    if (st.loading && !item) {
+      return head + `<div class="card pr-loading">正在加载 ${esc(SUBJECT_NAME[st.subject] || st.subject)} 题库…</div></section>`;
+    }
+    if (!item) {
+      return head + `<div class="card pr-loading">这个来源暂时没有可显示的题目。</div></section>`;
+    }
+    const kindLabel = item.kind === 'choice' ? '单项选择' : item.kind === 'multi' ? '多项选择' : item.kind === 'subjective' ? (item.type || '主观题') : item.kind === 'example' ? '方法例题' : '教材习题';
+    const metaBits = [kindLabel];
+    if (item.score) metaBits.push(item.score);
+    if (item.knowledge) metaBits.push(item.knowledge);
+    const meta = metaBits.map(function (x) { return `<span class="pr-tag">${esc(x)}</span>`; }).join('');
+    const passage = item.passage ? `<details class="pr-passage" open><summary>阅读材料</summary><div class="pr-rich">${elText(ctx, item.passage)}</div></details>` : '';
+    const status = statusOf(st, item);
+    const side = `<aside class="pr-side">
+      <div class="pr-side-card">
+        <div class="pr-side-title">本题信息</div>
+        ${metaRow(ctx, '来源', item.sourceTitle || '')}
+        ${metaRow(ctx, '题号', item.n ? '第 ' + item.n + ' 题' : '')}
+        ${metaRow(ctx, '题型', item.type || kindLabel)}
+        ${item.score ? metaRow(ctx, '分值', item.score) : ''}
+        ${item.page ? metaRow(ctx, '页码', item.page) : ''}
+        ${item.knowledge && item.kind !== 'example' && item.kind !== 'exercise' ? metaRow(ctx, '考点', item.knowledge) : ''}
+        ${item.methodName ? metaRow(ctx, '方法', item.methodName) : ''}
+        ${status ? `<div class="pr-meta-row"><span>状态</span><b>${esc(status === 'right' ? '已答对' : status === 'wrong' ? '待巩固' : '已练')}</b></div>` : ''}
       </div>
-      <div class="card">
-        <div class="kicker">原先的题去哪了</div>
-        <p>原题保留在隔离区作资料与统计参考，不面向练习；其中的分科、题型覆盖统计可作为内容盘点对照，引用前须回到教材、课标或真题核验。</p>
-        <div class="actions">
-          <button class="btn small" data-nav="knowledge">解行相应 · 看知识卡</button>
-          <button class="btn ghost small" data-action="open-subject" data-subject="SX">数学 · 考试栏</button>
-          <button class="btn ghost small" data-action="open-subject" data-subject="YW">语文 · 必背</button>
-          <button class="btn ghost small" data-nav="toolbox">巧传成范</button>
+      <div class="pr-side-card pr-nav-card">
+        <div class="pr-side-title">题组导航</div>
+        <div class="pr-nav-row">
+          <button class="btn ghost small" data-pr-act="prev"${st.idx === 0 ? ' disabled' : ''}>上一题</button>
+          <span>${st.idx + 1} / ${list.length}</span>
+          <button class="btn ghost small" data-pr-act="next"${st.idx >= list.length - 1 ? ' disabled' : ''}>下一题</button>
         </div>
+        <p class="pr-note">${hasGuide ? '导引例题为 OCR 转录，公式或图形以原页/原书为准。' : item.kind === 'exercise' ? '教材原题为 OCR 摘录，可能缺少公式或图形，答案以课本为准。' : '高考真题含原卷答案与解析，选择题可提交判定。'}</p>
       </div>
-      <p class="footnote">隔离说明：${e('自产习题不进入构建、搜索、判分、导出与学习进度。')}</p>
-    </section>`;
+    </aside>`;
+    const q = `<main class="pr-main">
+      <div class="card pr-question">
+        <div class="pr-q-head"><div class="pr-q-meta">${meta}</div><div class="pr-q-num">第 ${item.n} 题</div></div>
+        ${passage}
+        <div class="pr-stem pr-rich" data-pr-stem>${elText(ctx, item.stem)}</div>
+        ${answerHtml(st, ctx, item)}
+      </div>
+    </main>`;
+    return head + `<div class="pr-layout">${q}${side}</div></section>`;
+  }
+
+  function renderMath(root) {
+    const doc = root.ownerDocument;
+    const win = doc && doc.defaultView;
+    if (!win || typeof win.renderMathInElement !== 'function') return;
+    const host = root.querySelector('.pr-page');
+    if (!host) return;
+    try {
+      win.renderMathInElement(host, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\(', right: '\\)', display: false },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false,
+        ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      });
+    } catch (e) { /* 公式渲染失败时保留原文，不阻断练习 */ }
+  }
+
+  function paint(root, ctx) {
+    const st = stateFor(root, ctx);
+    root.innerHTML = render(st, ctx);
+    renderMath(root);
+  }
+
+  function loadCurrent(root, ctx) {
+    const st = stateFor(root, ctx);
+    st.loading = true;
+    st.error = '';
+    paint(root, ctx);
+    ensureKatex(st.doc);
+    ensureIndex(st.doc).then(function (index) {
+      st.index = index;
+      const meta = index.sources.find(function (s) { return s.id === st.source; });
+      const subjects = SUBJECT_ORDER.filter(function (c) { return meta && meta.bySubject && meta.bySubject[c] > 0; });
+      if (!subjects.length) throw new Error('来源无可用学科');
+      if (subjects.indexOf(st.subject) < 0) st.subject = subjects[0];
+      if (st.source !== 'guide') st.method = '';
+      return ensureBank(st.doc, st.source, st.subject);
+    }).then(function (bank) {
+      st.loading = false;
+      st.bank = bank;
+      if (!bank) st.error = '未找到对应题库分片';
+      saveLast(st);
+      paint(root, ctx);
+    }).catch(function (err) {
+      st.loading = false;
+      st.error = (err && err.message) || '网络或分片错误';
+      paint(root, ctx);
+    });
+  }
+
+  function handle(root, ctx, ev) {
+    const st = stateFor(root, ctx);
+    const t = ev.target && ev.target.closest ? ev.target.closest('[data-pr-act]') : null;
+    const act = t && t.getAttribute('data-pr-act');
+    if (act) {
+      if (act === 'source') {
+        st.source = t.getAttribute('data-source');
+        st.method = '';
+        resetQuestion(st);
+        loadCurrent(root, ctx);
+        return;
+      }
+      if (act === 'subject') {
+        st.subject = t.getAttribute('data-subject');
+        resetQuestion(st);
+        loadCurrent(root, ctx);
+        return;
+      }
+      if (act === 'opt') {
+        if (isAnswered(st)) return;
+        const key = t.getAttribute('data-key');
+        const cur = current(st);
+        const multi = cur && cur.item && cur.item.kind === 'multi';
+        if (multi) {
+          const i = st.selected.indexOf(key);
+          if (i >= 0) st.selected.splice(i, 1); else st.selected.push(key);
+        } else {
+          st.selected = [key];
+        }
+        paint(root, ctx);
+        return;
+      }
+      if (act === 'submit') {
+        const cur = current(st);
+        if (!cur) return;
+        const ok = normAnswer(st.selected.join('')) === normAnswer(cur.item.answer);
+        st.phase = ok ? 'right' : 'wrong';
+        markDone(st, cur.item, ok ? 'right' : 'wrong');
+        paint(root, ctx);
+        return;
+      }
+      if (act === 'reveal') {
+        const key = t.getAttribute('data-key');
+        st.revealed[key] = !st.revealed[key];
+        paint(root, ctx);
+        return;
+      }
+      if (act === 'mark') {
+        const cur = current(st);
+        if (cur) markDone(st, cur.item, t.getAttribute('data-status') || 'viewed');
+        paint(root, ctx);
+        return;
+      }
+      if (act === 'self') {
+        const cur = current(st);
+        if (cur) markDone(st, cur.item, t.getAttribute('data-ok') === '1' ? 'right' : 'wrong');
+        paint(root, ctx);
+        return;
+      }
+      if (act === 'reset') {
+        st.phase = 'idle';
+        st.selected = [];
+        paint(root, ctx);
+        return;
+      }
+      if (act === 'prev' || act === 'next') {
+        st.idx += act === 'next' ? 1 : -1;
+        st.selected = [];
+        st.phase = 'idle';
+        st.revealed = {};
+        saveLast(st);
+        paint(root, ctx);
+        root.querySelector('.pr-page') && root.querySelector('.pr-page').scrollIntoView({ block: 'start', behavior: 'smooth' });
+        return;
+      }
+    }
+    if (ev.target && ev.target.getAttribute && ev.target.getAttribute('data-pr-act') === 'method') {
+      st.method = ev.target.value;
+      resetQuestion(st);
+      saveLast(st);
+      paint(root, ctx);
+    }
   }
 
   function mount(root, ctx) {
+    const st = stateFor(root, ctx);
     root.dataset.wbModule = manifest.id;
     root.dataset.wbSlot = manifest.styleSlot;
-    root.innerHTML = render(ctx);
+    if (root._prHandler) root.removeEventListener('click', root._prHandler);
+    if (root._prChange) root.removeEventListener('change', root._prChange);
+    root._prHandler = function (ev) { handle(root, ctx, ev); };
+    root._prChange = function (ev) {
+      if (ev.target && ev.target.getAttribute && ev.target.getAttribute('data-pr-act') === 'method') handle(root, ctx, ev);
+    };
+    root.addEventListener('click', root._prHandler);
+    root.addEventListener('change', root._prChange);
+    if (st.index) {
+      st.loading = false;
+      paint(root, ctx);
+      renderMath(root);
+    }
+    loadCurrent(root, ctx);
   }
 
   function unmount(root) {
     if (!root) return;
+    if (root._prHandler) root.removeEventListener('click', root._prHandler);
+    if (root._prChange) root.removeEventListener('change', root._prChange);
+    root._prHandler = null;
+    root._prChange = null;
     root.innerHTML = '';
     delete root.dataset.wbModule;
     delete root.dataset.wbSlot;

@@ -49,7 +49,8 @@ const sum = twoBoards.reduce((n, id) => n + (boards.find((b) => b.id === id).cou
 if (merged.cards.length !== sum) fails.push(`合订取法 ${merged.cards.length} ≠ ${sum}`);
 
 if ('quiz' in one || 'quiz' in merged) fails.push('导出模型不应再带 quiz 字段');
-if (DATA.quiz && ((Number(DATA.quiz.count) || 0) > 0 || (Array.isArray(DATA.quiz.questions) && DATA.quiz.questions.length))) fails.push('活动区不应再带题库');
+if (!DATA.quiz || DATA.quiz.kind !== 'quiz-authentic') fails.push('DATA.quiz 未接入真实题库');
+if (Array.isArray(DATA.quiz && DATA.quiz.questions) && DATA.quiz.questions.length) fails.push('DATA.quiz.questions 不得载入首屏');
 const staleBank = path.join(APP, 'data', 'quiz-bank.js');
 if (fs.existsSync(staleBank)) fails.push('残留过期生成物 data/quiz-bank.js');
 

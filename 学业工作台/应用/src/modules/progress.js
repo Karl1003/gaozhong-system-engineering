@@ -93,7 +93,7 @@
     const lines = ['# 学习摘要 · ' + s.today + '（V4 学情）', ''];
     lines.push('- 今日任务：' + s.totals.taskDone + '/' + s.totals.taskTotal + '；今日课表：' + s.totals.planDone + '/' + s.totals.planTotal);
     lines.push('- 本周速记：' + s.week.notes + ' 条；到期复习：' + s.totals.due + ' 张；待补录速记：' + s.totals.pendingNotes + ' 条');
-    lines.push('- 必背记录：' + s.totals.recite + ' 条；自产题库已隔离，不进入学情统计');
+    lines.push('- 必背记录：' + s.totals.recite + ' 条；真实题库 ' + ((typeof DATA !== 'undefined' && DATA.quiz && DATA.quiz.count) || 0) + ' 题（自产题隔离，不进入学情统计）');
     lines.push('', '## 六科', '');
     s.subjects.forEach(x => lines.push('- ' + x.name + '：今日任务 ' + x.taskDone + '/' + x.taskTotal + '；课表 ' + x.planDone + '/' + x.planTotal + '；到期复习 ' + x.due + '；必背记录 ' + x.recite));
     lines.push('', '## 下一步', '');
@@ -142,7 +142,7 @@
         <div class="pg-metric card"><span class="kicker">今日执行</span><b>${s.totals.taskDone}<small>/${s.totals.taskTotal || 0}</small></b><span class="pg-meta">任务完成${s.totals.planTotal ? ' · 课表 ' + s.totals.planDone + '/' + s.totals.planTotal : ' · 课表未排'}</span></div>
         <div class="pg-metric card"><span class="kicker">本周速记</span><b>${s.week.notes}<small> 条</small></b><span class="pg-meta">待补录 ${s.totals.pendingNotes} 条</span></div>
         <div class="pg-metric card"><span class="kicker">到期复习</span><b>${esc(dueText)}</b><span class="pg-meta">按 1 / 2 / 4 / 7 / 15 天间隔</span></div>
-        <div class="pg-metric card"><span class="kicker">自产题库</span><b class="stat-text">已隔离</b><span class="pg-meta">正式练习用教材习题与真题</span></div>
+        <div class="pg-metric card"><span class="kicker">真实题库</span><b>${(typeof DATA !== 'undefined' && DATA.quiz && DATA.quiz.count) || 0}<small> 题</small></b><span class="pg-meta">真题 / 导引 / 教材原题 · 按需加载</span></div>
       </div>
       <div class="pg-grid">
         <div class="card pg-panel">

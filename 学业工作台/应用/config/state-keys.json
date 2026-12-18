@@ -270,6 +270,15 @@
       "content": "总览页「今日课表」：自己排的学习时段、学科、内容与完成状态",
       "clearable": true,
       "note": "清空后今日课表回到空态"
+    },
+    {
+      "key": "wb-practice-v2",
+      "layer": "assets",
+      "owner": "X-PRACTICE",
+      "format": "json",
+      "content": "真实题库练习记录：已作答题目状态（会/待巩固/看过）与上次所选来源、学科、方法、题号",
+      "clearable": true,
+      "note": "清空后练习回到首题未作答状态；不影响题库内容与学习台账"
     }
   ]
 }

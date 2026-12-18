@@ -518,14 +518,16 @@
     {
       "id": "view.practice",
       "kind": "view",
-      "name": "练习说明",
-      "role": "自产题库隔离说明与正式练习去向",
+      "name": "真实题库",
+      "role": "真实真题、导引例题与教材原题的按需练习视图",
       "source": "应用/src/modules/practice.js",
-      "style": "应用/styles/app-inline.css",
-      "data": "应用/src/data.js",
+      "style": "应用/styles/module-practice.css",
+      "data": "content/quiz/manifest.json",
       "acceptance": [
-        "静态说明页：自产题库与板块题组已隔离，不判分、不推荐、不记进度",
-        "提供回解行相应、学情、学科考试栏、必背与巧传成范入口"
+        "题库源为 content/quiz/manifest.json，构建投影到 应用/data/quiz-index.js 与 应用/data/quiz/ 按需分片",
+        "只收真实来源：2026 湖北高考真题、思想方法导引例题、必修一/必修上教材原题；自产隔离区不读取",
+        "首屏只放题库清单，题目按来源与学科分片按需加载；自产题不得回流",
+        "按来源/学科/方法筛选，选择题可提交判定并展示解析，主观题与例题可展开答案/思路并记本机状态"
       ]
     },
     {

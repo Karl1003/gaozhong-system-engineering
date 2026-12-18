@@ -251,7 +251,7 @@ window.WB_TRI_BRIDGE = {
       "boards": 43,
       "cardsInBoards": 1884,
       "cardsTotal": 1884,
-      "quiz": 0,
+      "quiz": 1327,
       "quizQuarantined": 1123,
       "topics": 7,
       "topicCells": 60,

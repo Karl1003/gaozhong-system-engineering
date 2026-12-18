@@ -69,7 +69,7 @@
         "node",
         "scripts/check-export-ui.mjs"
       ],
-      "accept": "导出 UI 检查 PASS；活动区 0 题，自产题已隔离",
+      "accept": "导出 UI 检查 PASS；导出模型无 quiz 字段，真实题库只练不导出，自产题隔离",
       "outputs": []
     },
     {

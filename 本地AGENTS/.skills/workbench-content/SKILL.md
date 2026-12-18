@@ -84,7 +84,7 @@ pwsh scripts\check-all.ps1                     # 21 项 FAIL 0
 
 ## 补充硬约束
 
-- 自产题库隔离在 `content\quarantine\quiz\`，活动区 0 题；不构建、不判分、不推荐、不进搜索/进度/导出，也不把隔离题回流到活动区。
+- 自产题库隔离在 `content\quarantine\quiz\`，不构建、不判分、不推荐、不进搜索/进度/导出，也不回流活动区。活动区练习源为 `content\quiz\`（真实题库：`extract-quiz.mjs` 抽取高考/导引/教材原题 → `manifest.json` + 分片 → `validate-content` 校验 → `build-quiz.mjs` 生成 `data/quiz-index.js` + `data/quiz/*.js` 按需加载）；禁止自造题或在 `content\quiz\` 混入隔离题。
 
 ## 常见坑
 

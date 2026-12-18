@@ -642,8 +642,8 @@
           <small>${due.length ? '先复习再开新课' : '今天没有到期卡'}</small>
         </div>
         <div class="overview-stat">
-          <span>自产题库</span><b class="stat-text">已隔离</b>
-          <small>正式练习用教材习题与真题</small>
+          <span>真实题库</span><b class="stat-text">${(ctx.data.quiz && ctx.data.quiz.count) || 0} 题</b>
+          <small>真题 / 导引 / 教材原题 · 自产题隔离</small>
         </div>
       </div>
     </div>

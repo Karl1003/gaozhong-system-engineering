@@ -67,6 +67,10 @@ runAndCompare('card-book', 'scripts/build-card-book.mjs', [
 runAndCompare('topics', 'scripts/build-topics.mjs', [
   ['data', (n) => /^topic-(?:index|tools|[A-Z]{2})\.js$/.test(n)]
 ]);
+runAndCompare('quiz', 'scripts/build-quiz.mjs', [
+  ['data', (n) => n === 'quiz-index.js'],
+  ['data/quiz', (n) => n.endsWith('.js')]
+]);
 runAndCompare('tri-bridge', 'scripts/build-tri-bridge.mjs', [
   ['data', (n) => n === 'tri-bridge.js']
 ]);
@@ -100,7 +104,7 @@ runAndCompare('engineering', 'scripts/build-engineering-status.mjs', [
       treeHash(path.join(tmp, 'data', 'card-content'))
     );
     if (changed.length) problems.push(`card-content 差 ${changed.length} 个（${changed.slice(0, 2).join('、')}）`);
-    rows.push({ name: 'data（data.js / card-content）', pass: problems.length === 0, detail: problems.join('；') || '与源一致，无题库生成物' });
+    rows.push({ name: 'data（data.js / card-content）', pass: problems.length === 0, detail: problems.join('；') || '与源一致，旧题库无残留' });
   }
   fs.rmSync(tmp, { recursive: true, force: true });
 }

@@ -357,7 +357,7 @@ function setActiveNav(){
     g.classList.toggle('has-active', on);
     if (on) g.open = true;
   });
-  const titles = {today:['一体 · 总览','总览'],progress:['V4 · 学习驾驶舱','学情'],recite:['解行相应 · 背诵','背诵'],methods:['方法层','方法'],practice:['练习说明','练习说明'],periodic:['化学 · 本科工具','元素周期表'],subject:['知识库 · 学科','学科'],subview:['知识库 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['知识库 · 板块','板块'],card:['知识库 · 卡片','卡片'],lab:['知识库 · 实验卡',(labById(state.labPage)||{}).title || '实验卡'],missing:['地址栏 · 找不到','找不到'],knowledge:['解行相应','解行相应'],figures:['解行相应 · 配图库','配图库'],topic:['解行相应 · 专题','专题'],toolbox:['巧传成范','巧传成范'],map:['解行相应 · 逻辑地图','逻辑地图'],build:['法依程式','法依程式'],status:['状态','状态']};
+  const titles = {today:['一体 · 总览','总览'],progress:['V4 · 学习驾驶舱','学情'],recite:['解行相应 · 背诵','背诵'],methods:['方法层','方法'],practice:['练习 · 真实题库','真实题库'],periodic:['化学 · 本科工具','元素周期表'],subject:['知识库 · 学科','学科'],subview:['知识库 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['知识库 · 板块','板块'],card:['知识库 · 卡片','卡片'],lab:['知识库 · 实验卡',(labById(state.labPage)||{}).title || '实验卡'],missing:['地址栏 · 找不到','找不到'],knowledge:['解行相应','解行相应'],figures:['解行相应 · 配图库','配图库'],topic:['解行相应 · 专题','专题'],toolbox:['巧传成范','巧传成范'],map:['解行相应 · 逻辑地图','逻辑地图'],build:['法依程式','法依程式'],status:['状态','状态']};
   const t = titles[state.view] || titles.today;
   document.getElementById('crumbKicker').textContent = t[0];
   document.getElementById('crumbTitle').textContent = t[1];
@@ -666,7 +666,7 @@ function renderRight(){
     today: `<div class="card"><h3>今日</h3><div class="mini"><div class="mini-row"><span>任务进度</span><b>${p.pct}%</b></div><div class="mini-row"><span>到期复习</span><b>${reviewDue().length} 张</b></div><div class="mini-row"><span>下一件</span><b>${esc((state.tasks.find(t=>!t.done)||{}).title||(state.tasks.length?'已收口':'先加一项'))}</b></div></div></div>`,
     progress: `<div class="card"><h3>学情 · 本机</h3><div class="mini"><div class="mini-row"><span>任务进度</span><b>${p.pct}%</b></div><div class="mini-row"><span>未完成</span><b>${p.total - p.done} 项</b></div><div class="mini-row"><span>下一步</span><b>看六科看板</b></div></div></div>`,
     methods: `<div class="card"><h3>三动作</h3><div class="mini"><div class="mini-row"><span>想全</span><b>6 条</b></div><div class="mini-row"><span>拆清</span><b>6 条</b></div><div class="mini-row"><span>验收</span><b>6 条</b></div></div></div>`,
-    practice: `<div class="card"><h3>练习说明</h3><div class="mini"><div class="mini-row"><span>自产题库</span><b>已隔离</b></div><div class="mini-row"><span>正式练习</span><b>教材 · 真题</b></div><div class="mini-row"><span>工作台</span><b>查卡 · 查考法</b></div></div></div>`,
+    practice: `<div class="card"><h3>真实题库</h3><div class="mini"><div class="mini-row"><span>题目</span><b>${DATA.quiz.count} 题</b></div><div class="mini-row"><span>来源</span><b>${Object.keys(DATA.quiz.bySource || {}).length} 类真实题源</b></div><div class="mini-row"><span>自产题</span><b>隔离 · 不回流</b></div></div></div>`,
     knowledge: `<div class="card"><h3>解行相应</h3><div class="mini"><div class="mini-row"><span>本科视图</span><b>${COUNT.views}</b></div><div class="mini-row"><span>板块</span><b>${COUNT.boards}</b></div><div class="mini-row"><span>化学工具</span><b>元素周期 · ${PERIODIC.elements.length}</b></div><div class="mini-row"><span>考试栏</span><b>答题格式 · 考点辨析</b></div><div class="mini-row"><span>断链</span><b><span class="status-dot"></span> 0</b></div></div></div>`,
     subject: `<div class="card"><h3>${esc(SUBJECT_CODE[state.subjectPage]||'学科')}</h3><div class="mini"><div class="mini-row"><span>板块</span><b>${subjectBoards(state.subjectPage).length}</b></div><div class="mini-row"><span>卡片</span><b>${subjectBoards(state.subjectPage).reduce((n,b)=>n+(b.count||0),0)}</b></div><div class="mini-row"><span>考法</span><b>看考试栏</b></div></div></div>`,
     card: `<div class="card"><h3>${esc((cardById(state.cardPage)||{}).title||'卡片')}</h3><div class="mini"><div class="mini-row"><span>上属学科</span><b>${esc((cardById(state.cardPage)||{}).subject||'—')}</b></div><div class="mini-row"><span>所属板块</span><b>${esc((cardById(state.cardPage)||{}).board||'—')}</b></div><div class="mini-row"><span>所在区</span><b>解行相应</b></div></div></div>`,
@@ -781,7 +781,7 @@ function moduleCtx(){
         pins: state.pins,
         engineering: window.WB_ENGINEERING || null, face: window.WB_FACE || null
       },
-      practice: { status: 'quarantined' },
+      practice: { status: 'authentic', quiz: DATA.quiz }, quiz: DATA.quiz,
       labels: KIND_LABEL, figures: { code: state.figuresCode || '' },
       colors: KIND_COLOR,
       progress: progress,
@@ -1114,7 +1114,7 @@ const SEARCH_TYPE_ORDER = {视图:0, 元素:1, 任务:2, 板块:3, 方法:4, 工
 const VIEW_SEARCH = [
   {type:'视图', title:'今日', meta:'任务与进度', view:'today'},
   {type:'视图', title:'方法', meta:`${COUNT.methods} 条方法`, view:'methods'},
-  {type:'视图', title:'练习说明', meta:'自产题库已隔离 · 正式练习用教材与真题', view:'practice'},
+  {type:'视图', title:'真实题库', meta:`${DATA.quiz.count} 题 · 真题 / 导引 / 教材原题`, view:'practice'},
   {type:'视图', title:'元素周期表', meta:'化学本科工具 · 118 元素 · 原子结构 / 化合价 / 反应', view:'periodic'},
   {type:'视图', title:'解行相应', meta:`解行相应 · 六科本科视图 · ${COUNT.boards} 板块`, view:'knowledge'},
   {type:'视图', title:'巧传成范', meta:`巧传成范 · ${COUNT.tools} 工具 + 悬浮窗`, view:'toolbox'},

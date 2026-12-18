@@ -117,6 +117,10 @@ $dataDir = Join-Path $app 'data'
 if (Test-Path -LiteralPath $dataDir) {
   Copy-Item -LiteralPath $dataDir -Destination (Join-Path $webRoot 'data') -Recurse -Force
 }
+$vendorDir = Join-Path $app 'vendor'
+if (Test-Path -LiteralPath $vendorDir) {
+  Copy-Item -LiteralPath $vendorDir -Destination (Join-Path $webRoot 'vendor') -Recurse -Force
+}
 
 Copy-Item -LiteralPath (Join-Path $app 'docs\三位合一体与逆熵系统观.md') -Destination (Join-Path $webRoot 'docs\三位合一体与逆熵系统观.md') -Force
 
@@ -439,7 +443,7 @@ $handoff = @"
 
 - 本包是静态发布包，不含运行时服务端探测；health 是打包时校验快照。
 - 影子视图已取消（不再生成 shadow/）；旧 legacy/ 与 知识库/ 入口只放过渡页，不复制旧单体。
-- 活动区无题库：自产题库整体隔离至 content/quarantine/quiz/，不打包、不判分、不推荐；首屏只加载 src/data.js。
+- 真实题库按需加载：题库清单在 data/quiz-index.js，题目在 data/quiz/ 分片，导引公式库在 vendor/katex/；自产题隔离在 content/quarantine/quiz/，不打包、不回流。
 
 ## 验收
 
@@ -447,7 +451,7 @@ $handoff = @"
 - 打开 /index.html：页脚显示 V$version；桌面端 Edge/Chrome 可安装应用；本地启动器仍以独立应用窗口打开。
 - 手机访问：窄屏出现抽屉导航按钮；侧栏不占首屏；可添加到主屏幕，独立窗口无浏览器地址栏。
 - 离线：首次完整打开后断网刷新仍能进入工作台；恢复联网后内容后台更新。
-- 体检点：显示 3/3（打包时校验）；计数以 status.json 为准；活动题库 0。
+- 体检点：显示 3/3（打包时校验）；计数以 status.json 为准；真实题库按需分片，自产题隔离。
 "@
 Write-Utf8 (Join-Path $releaseRoot '上线交接.md') $handoff
 } else {

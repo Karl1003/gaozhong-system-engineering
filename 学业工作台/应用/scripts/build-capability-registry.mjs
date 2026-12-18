@@ -59,7 +59,7 @@ const content = {
   boards: DATA.boards.total,
   sections: DATA.sections.total,
   cards: DATA.cards.length,
-  quiz: 0,
+  quiz: DATA.quiz.count,
   quizQuarantined: (quarantine.quiz && quarantine.quiz.questions) || 0,
   tables: DATA.tables.total,
   elements: (DATA.periodic.elements || []).length,
@@ -121,7 +121,7 @@ md.push(line(['资产', '数量']), line(['---', '---']));
 md.push(line(['板块', String(registry.content.boards)]));
 md.push(line(['小节', String(registry.content.sections)]));
 md.push(line(['知识卡', String(registry.content.cards)]));
-md.push(line(['题目（活动区）', String(registry.content.quiz)]));
+md.push(line(['题目（真实题库）', String(registry.content.quiz)]));
 md.push(line(['隔离题（只作参考）', String(registry.content.quizQuarantined)]));
 md.push(line(['表格', String(registry.content.tables)]));
 md.push(line(['元素', String(registry.content.elements)]));

@@ -31,7 +31,7 @@ const ROUTES = [
   { hash: '#figures', name: '配图库', min: 300 },
   { hash: '#figures/YW', name: '配图·语文', min: 200 },
   { hash: '#subject/YW/recite', name: '语文必背', min: 600 },
-  { hash: '#practice', name: '练习说明', min: 180 },
+  { hash: '#practice', name: '真实题库', min: 300 },
   { hash: '#methods', name: '方法' },
   { hash: '#status', name: '状态' },
   { hash: '#build', name: '法依程式' },
@@ -99,7 +99,8 @@ for (const route of ROUTES) {
   if (route.hash && text.includes('这个地址没有对应页面')) fails.push(`${route.name}（${route.hash}）落到了「找不到」页`);
   const ids = [...new Set(text.match(ID_RE) || [])];
   if (ids.length) fails.push(`${route.name}（${route.hash}）可见文本里有编号：${ids.slice(0, 6).join(' ')}`);
-  if (route.hash === '#practice' && !/隔离/.test(text)) fails.push('练习说明页没有说明自产题库已隔离');
+  if (route.hash === '#practice' && (!/真实题库/.test(text) || !/高考/.test(text) || !/方法例题/.test(text))) fails.push('真实题库页没有渲染真实题源与练习工作区');
+  if (route.hash === '#practice' && /quiz-quarantined|自产题库已整体隔离/.test(text)) fails.push('真实题库页仍显示旧隔离占位文案');
   if ((route.hash === '' || route.hash === '#progress' || route.hash === '#knowledge') && /(开一组练习|练 5 题|开始一组|清错题)/.test(text)) fails.push(`${route.name}（${route.hash || '无 hash'}）仍出现练习入口文案`);
   if (route.hash === '#knowledge' && /课本线|思想方法线|专题线/.test(text)) fails.push('解行相应仍出现并列分线文案');
   if (route.hash === '#subject/SX/topics' && !/data-subject-topics[\s\S]*topic-inline-card/.test(inner)) fails.push('学科页本科专题内嵌块没有渲染专题卡');

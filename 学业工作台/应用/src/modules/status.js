@@ -58,11 +58,11 @@
   <section class="page">
     <div class="page-head">
       <div><div class="kicker">状态 · 实时快照</div><h1>状态</h1><div class="sub">入口体检通过；这里看断链、计数、内容债与当前阶段。计数来自 content/ 生成数据；内容债报告更新至 2026-12-07。</div></div>
-      <div class="actions"><span class="pill teal">SVG 0</span><span class="pill amber">自产题库已隔离</span><span class="pill teal">DOM ${COUNT.boards}</span><span class="pill amber">内容债已分级</span></div>
+      <div class="actions"><span class="pill teal">SVG 0</span><span class="pill teal">真实题库 ${DATA.quiz.count} 题</span><span class="pill teal">DOM ${COUNT.boards}</span><span class="pill amber">内容债已分级</span></div>
     </div>
     <div class="grid g2">
       <div class="card"><div class="pill teal">已修复</div><div class="metric-label">SVG 引用</div><div class="count" style="font-family:var(--display);font-size:38px;line-height:1.2">24</div><p class="footnote">解行相应被引 SVG：文件存在 + 临时静态服务 HTTP 200。</p></div>
-      <div class="card"><div class="pill amber">已隔离</div><div class="metric-label">自产题库</div><div class="count" style="font-family:var(--display);font-size:30px;line-height:1.3">移出工作台</div><p class="footnote">原自产题与板块题组已归档隔离，不再判分、推荐、搜索或写回学习进度；正式练习以教材习题、学校试卷与历年真题为准。</p></div>
+      <div class="card"><div class="pill teal">已接入</div><div class="metric-label">真实题库</div><div class="count" style="font-family:var(--display);font-size:38px;line-height:1.2">${DATA.quiz.count} 题</div><p class="footnote">2026 湖北高考真题（含答案与解析）、思想方法导引例题、必修一/必修上教材原题；按来源与学科分片按需加载。自产题仍隔离，不回流。</p></div>
       <div class="card"><div class="pill blue">已归一</div><div class="metric-label">法依程式表</div><div class="count" style="font-family:var(--display);font-size:38px;line-height:1.2">64</div><p class="footnote">法依程式页头按 DOM 实测归一为 64；64 张表 ID/标题已抽取。</p></div>
       <div class="card"><div class="pill teal">已通过</div><div class="metric-label">旧页 DOM</div><div class="count" style="font-family:var(--display);font-size:38px;line-height:1.2">${COUNT.boards}</div><p class="footnote">旧页概念视图 DOM 对照：${COUNT.cards} 张可见卡，0 缺失、0 多余、0 标题不一致。</p></div>
     </div>
@@ -76,7 +76,7 @@
         <div class="mini-row"><span>其中：OK 卡无来源</span><b>${bd.otherNoProv ?? 1}</b></div>
         <div class="mini-row"><span>质量标记</span><b>FRAG ${cd.qualityFlags?.FRAG ?? 71} · OCR ${cd.qualityFlags?.OCR ?? 35} · LONG ${cd.qualityFlags?.LONG ?? 3} · FIXED ${cd.qualityFlags?.FIXED ?? 7}</b></div>
       </div>
-      <p class="footnote" style="margin:10px 0 0">M5D3 起沿用 366 张主题卡/主干概念 fuzzy 来源；剩余 ${cd.noProv ?? 122} 条为 121 条语言条目 + 1 张 OK 卡。自产习题已整体隔离，不在本页计数。</p>
+      <p class="footnote" style="margin:10px 0 0">M5D3 起沿用 366 张主题卡/主干概念 fuzzy 来源；剩余 ${cd.noProv ?? 122} 条为 121 条语言条目 + 1 张 OK 卡。真实题库按需加载；自产习题仍隔离，不在本页计数。</p>
     </div>
     <div class="grid g3">
       <div class="card"><div class="section-title"><h2>内容入口</h2><p>已完成</p></div><p class="footnote">24 SVG 已本地化；解行相应备份保留（20261206-subtabs）；自产习题与板块题组已移入隔离区。</p></div>

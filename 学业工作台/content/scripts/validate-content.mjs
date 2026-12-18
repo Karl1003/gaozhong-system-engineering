@@ -73,9 +73,46 @@ if (indexGot.size) errors.push(`card-index 多出 ${indexGot.size} 张卡: ${[..
 const activeQuizFile = path.join(content, 'knowledge/quiz.json');
 if (fs.existsSync(activeQuizFile)) {
   const activeQuiz = JSON.parse(fs.readFileSync(activeQuizFile, 'utf8'));
-  if ((activeQuiz.questions || []).length) errors.push(`活动题库仍有 ${activeQuiz.questions.length} 题：自产习题已隔离，不得留在 content/knowledge/quiz.json`);
+  if ((activeQuiz.questions || []).length) errors.push('旧活动题库路径仍有题目：真实题库源在 content/quiz/');
 }
-counts.quiz = 0;
+let quizMeta = null;
+const quizDir = path.join(content, 'quiz');
+const quizManifestFile = path.join(quizDir, 'manifest.json');
+if (!fs.existsSync(quizManifestFile)) {
+  errors.push('缺少真实题库清单 content/quiz/manifest.json');
+  counts.quiz = 0;
+} else {
+  const qm = JSON.parse(fs.readFileSync(quizManifestFile, 'utf8'));
+  if (qm.schema !== 'quiz/manifest/v1') errors.push('quiz/manifest.json schema 必须为 quiz/manifest/v1');
+  const files = Array.isArray(qm.files) ? qm.files : [];
+  const bankDir = path.join(quizDir, 'banks');
+  const seen = new Set();
+  let total = 0;
+  const bySource = {};
+  const bySubject = {};
+  for (const f of files) {
+    const fp = path.join(bankDir, f.file);
+    if (!fs.existsSync(fp)) { errors.push('题库分片缺失：' + f.file); continue; }
+    const b = JSON.parse(fs.readFileSync(fp, 'utf8'));
+    if (b.schema !== 'quiz-bank/v1') errors.push(f.file + ' schema 必须为 quiz-bank/v1');
+    if (!Array.isArray(b.items) || b.items.length !== f.count) errors.push(f.file + ' 题数与 manifest 不一致');
+    for (const it of b.items || []) {
+      if (!it.id || seen.has(it.id)) errors.push('题库 id 重复或为空：' + it.id);
+      seen.add(it.id);
+      if (!it.source || !it.subject || !it.kind || !it.stem) errors.push('题库条目缺字段：' + it.id);
+      if ((it.kind === 'choice' || it.kind === 'multi') && (!Array.isArray(it.options) || it.options.length < 2 || !/^[A-D]+$/.test(it.answer || ''))) errors.push('选择题答案/选项非法：' + it.id);
+      if (it.source === 'gk2026-hb' && (!it.answer || !it.solution)) errors.push('高考真题缺答案或解析：' + it.id);
+      if ((it.source === 'guide' || it.source === 'textbook') && it.ocr !== true) errors.push('OCR 题源必须标记 ocr=true：' + it.id);
+    }
+    total += (b.items || []).length;
+    bySource[f.source] = (bySource[f.source] || 0) + (b.items || []).length;
+    bySubject[f.subject] = (bySubject[f.subject] || 0) + (b.items || []).length;
+  }
+  if (!qm.counts || qm.counts.total !== total) errors.push('quiz/manifest.json counts.total 与分片不一致');
+  if (!total) errors.push('真实题库不能为 0 题');
+  counts.quiz = total;
+  quizMeta = { schema: 'quiz/manifest/v1', total, bySource, bySubject, files: files.length };
+}
 const quarantineDir = path.join(content, 'quarantine/quiz');
 let quarantine = null;
 if (fs.existsSync(quarantineDir)) {
@@ -135,5 +172,5 @@ const manifest = {
 fs.writeFileSync(path.join(content, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
 const report = { ...manifest, boards: boards.sort((a, b) => a.id.localeCompare(b.id)) };
 fs.writeFileSync(path.join(content, 'reports/validate-content.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
-console.log(JSON.stringify({ status: manifest.status, counts, quarantine, errors: errors.length, warnings: warnings.length }, null, 2));
+console.log(JSON.stringify({ status: manifest.status, counts, quarantine, quiz: quizMeta, errors: errors.length, warnings: warnings.length }, null, 2));
 if (errors.length) { console.error(errors.slice(0, 20).join('\n')); process.exitCode = 1; }

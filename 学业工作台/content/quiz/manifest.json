@@ -1,0 +1,234 @@
+{
+  "schema": "quiz/manifest/v1",
+  "version": "1.0.0",
+  "policy": {
+    "rule": "只收真实来源题目：高考真题、正式联考/期中真题、教材原题、教辅原题；禁止自造题与自产题库回流。",
+    "defaultSource": "gk2026-hb",
+    "notice": "题目均标明来源与质量口径；OCR 摘录件以原书/原页为准。"
+  },
+  "sources": [
+    {
+      "id": "gk2026-hb",
+      "title": "2026年湖北高考（新高考 I 卷）",
+      "kind": "exam",
+      "authority": "A",
+      "note": "官方真题原卷与解析（网页打印版）",
+      "count": 163,
+      "files": [
+        {
+          "source": "gk2026-hb",
+          "subject": "HX",
+          "file": "gk2026-hb-HX.json",
+          "count": 19
+        },
+        {
+          "source": "gk2026-hb",
+          "subject": "SX",
+          "file": "gk2026-hb-SX.json",
+          "count": 19
+        },
+        {
+          "source": "gk2026-hb",
+          "subject": "WL",
+          "file": "gk2026-hb-WL.json",
+          "count": 14
+        },
+        {
+          "source": "gk2026-hb",
+          "subject": "SW",
+          "file": "gk2026-hb-SW.json",
+          "count": 22
+        },
+        {
+          "source": "gk2026-hb",
+          "subject": "YY",
+          "file": "gk2026-hb-YY.json",
+          "count": 67
+        },
+        {
+          "source": "gk2026-hb",
+          "subject": "YW",
+          "file": "gk2026-hb-YW.json",
+          "count": 22
+        }
+      ]
+    },
+    {
+      "id": "guide",
+      "title": "《高中思想方法导引》例题集",
+      "kind": "example",
+      "authority": "B",
+      "note": "数学/物理/化学/英语方法例题；OCR 转录，公式/图形以原页为准",
+      "count": 919,
+      "files": [
+        {
+          "source": "guide",
+          "subject": "SX",
+          "file": "guide-SX.json",
+          "count": 213
+        },
+        {
+          "source": "guide",
+          "subject": "WL",
+          "file": "guide-WL.json",
+          "count": 230
+        },
+        {
+          "source": "guide",
+          "subject": "HX",
+          "file": "guide-HX.json",
+          "count": 275
+        },
+        {
+          "source": "guide",
+          "subject": "YY",
+          "file": "guide-YY.json",
+          "count": 201
+        }
+      ]
+    },
+    {
+      "id": "textbook",
+      "title": "教材例题与习题（必修一/必修上）",
+      "kind": "textbook",
+      "authority": "A",
+      "note": "数理生化教材习题 OCR 摘录，无答案；语文/英语教材活动题以课本任务为准",
+      "count": 245,
+      "files": [
+        {
+          "source": "textbook",
+          "subject": "SX",
+          "file": "textbook-SX.json",
+          "count": 102
+        },
+        {
+          "source": "textbook",
+          "subject": "WL",
+          "file": "textbook-WL.json",
+          "count": 63
+        },
+        {
+          "source": "textbook",
+          "subject": "HX",
+          "file": "textbook-HX.json",
+          "count": 72
+        },
+        {
+          "source": "textbook",
+          "subject": "SW",
+          "file": "textbook-SW.json",
+          "count": 8
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "total": 1327,
+    "bySource": {
+      "gk2026-hb": 163,
+      "guide": 919,
+      "textbook": 245
+    },
+    "bySubject": {
+      "HX": 366,
+      "SX": 334,
+      "WL": 307,
+      "SW": 30,
+      "YY": 268,
+      "YW": 22
+    },
+    "byKind": {
+      "choice": 107,
+      "subjective": 51,
+      "multi": 5,
+      "example": 919,
+      "exercise": 245
+    }
+  },
+  "files": [
+    {
+      "source": "gk2026-hb",
+      "subject": "HX",
+      "file": "gk2026-hb-HX.json",
+      "count": 19
+    },
+    {
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "file": "gk2026-hb-SX.json",
+      "count": 19
+    },
+    {
+      "source": "gk2026-hb",
+      "subject": "WL",
+      "file": "gk2026-hb-WL.json",
+      "count": 14
+    },
+    {
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "file": "gk2026-hb-SW.json",
+      "count": 22
+    },
+    {
+      "source": "gk2026-hb",
+      "subject": "YY",
+      "file": "gk2026-hb-YY.json",
+      "count": 67
+    },
+    {
+      "source": "gk2026-hb",
+      "subject": "YW",
+      "file": "gk2026-hb-YW.json",
+      "count": 22
+    },
+    {
+      "source": "guide",
+      "subject": "SX",
+      "file": "guide-SX.json",
+      "count": 213
+    },
+    {
+      "source": "guide",
+      "subject": "WL",
+      "file": "guide-WL.json",
+      "count": 230
+    },
+    {
+      "source": "guide",
+      "subject": "HX",
+      "file": "guide-HX.json",
+      "count": 275
+    },
+    {
+      "source": "guide",
+      "subject": "YY",
+      "file": "guide-YY.json",
+      "count": 201
+    },
+    {
+      "source": "textbook",
+      "subject": "SX",
+      "file": "textbook-SX.json",
+      "count": 102
+    },
+    {
+      "source": "textbook",
+      "subject": "WL",
+      "file": "textbook-WL.json",
+      "count": 63
+    },
+    {
+      "source": "textbook",
+      "subject": "HX",
+      "file": "textbook-HX.json",
+      "count": 72
+    },
+    {
+      "source": "textbook",
+      "subject": "SW",
+      "file": "textbook-SW.json",
+      "count": 8
+    }
+  ]
+}

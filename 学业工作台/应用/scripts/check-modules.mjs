@@ -94,7 +94,7 @@ ok(practice.includes('function mount(') && practice.includes('function unmount('
 ok(practice.includes("root.dataset.wbModule") && practice.includes("root.dataset.wbSlot"), 'practice root contract');
 ok(!practice.includes('document.'), 'practice no direct document access');
 ok(practice.includes("data: ['practice']"), 'practice declared ctx data');
-ok(practice.includes('已隔离') && !practice.includes('startPractice'), 'practice is quarantine notice');
+ok(practice.includes('真实题库') && practice.includes('WB_QUIZ_INDEX') && !practice.includes('quarantine/quiz'), 'practice authentic bank');
 ok(index.includes("id: 'board'") && index.includes("styleSlot: 'K1'"), 'modules.index board/K1');
 ok(board.includes("id: 'board'") && board.includes("route: '#board'") && board.includes("styleSlot: 'K1'"), 'board manifest');
 ok(board.includes('function mount(') && board.includes('function unmount('), 'board lifecycle');
@@ -134,7 +134,7 @@ ok(periodic.includes("data: ['periodic']"), 'periodic declared ctx data');
 ok(/VIEWS\s*=\s*\[[^\]]*'board'/.test(router), 'router board route');
 ok(app.includes('board: boardModuleCtx()') && app.includes('tools: {') && app.includes('build: {'), 'app board/tools/build ctx');
 ok(!app.includes('practiceRun') && !app.includes('quizLoader') && !app.includes('state.quiz'), 'app no quiz runtime');
-ok(app.includes("practice: { status: 'quarantined' }"), 'app practice quarantined ctx');
+ok(app.includes("practice: { status: 'authentic', quiz: DATA.quiz }"), 'app practice authentic ctx');
 ok(app.includes('methods: DATA.methods.methods') && app.includes("action === 'open-method'") && app.includes('openMethod(payload.id)'), 'app methods emit bridge');
 for (const id of [...index.matchAll(/\{\s*id:\s*'([^']+)'/g)].map(m => m[1])) {
   const legacy = 'function view' + id[0].toUpperCase() + id.slice(1) + '(';

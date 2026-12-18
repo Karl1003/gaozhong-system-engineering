@@ -22,7 +22,7 @@
     { words: ['总览', '首页', '今天', '今日'], hash: '#today' },
     { words: ['配图库', '配图', '图库', '插图'], hash: '#figures' },
     { words: ['解行相应', '知识库', '知识'], hash: '#knowledge' },
-    { words: ['练习说明', '题库隔离', '自产题库'], hash: '#practice' },
+    { words: ['真实题库', '练习', '做题', '刷题', '题库', '真题'], hash: '#practice' },
     { words: ['方法'], hash: '#methods' },
     { words: ['工具', '工具箱', '巧传成范'], hash: '#toolbox' },
     { words: ['建设区', '法依程式', '法条', '决策'], hash: '#build' },
@@ -160,8 +160,8 @@
     if (/^(记一下|记录|报一下|反馈|上报|反馈一下)/.test(t)) return reportUi(text.replace(/^(记一下|记录|报一下|反馈|上报)$/, ''));
     if (/(检查|自检|有没有问题|坏了|报错|打不开|白屏|没反应|不动了|出问题)/.test(t)) return runCheck(text);
     if (/(推荐|该干什么|干什么|今天|接下来|不知道|帮我选|合适|先做)/.test(t)) return recommend();
-    if (/^(练习|做题|刷题|题库|错题本|错题|找题)$/.test(t)) return out('<div class="wa-t">自产习题已整体隔离，不再作为练习或推荐。</div><div class="wa-row" data-wa-hint>正式练习以教材习题、学校试卷与历年真题为准；工作台里可查知识卡、考试栏与资源。</div><div class="wa-row" data-wa-hint>说「打开解行相应」看卡，或说「打开练习说明」看隔离说明。</div>');
-    if (/^(配图库|图库|配图|总览|首页|解行相应|练习说明|方法|巧传成范|工具箱|法依程式|建设区|状态|周期表|元素表|逻辑地图|地图)$/.test(t)) return go(text);
+    if (/^(练习|做题|刷题|题库|错题本|错题|找题)$/.test(t)) return out('<div class="wa-t">真实题库已接入：只收高考真题、导引例题与教材原题，不再自造题。</div><div class="wa-row" data-wa-hint>打开「真实题库」可按来源和学科练习；自产题仍隔离在后台，不参与练习与判分。</div>');
+    if (/^(配图库|图库|配图|总览|首页|解行相应|真实题库|方法|巧传成范|工具箱|法依程式|建设区|状态|周期表|元素表|逻辑地图|地图)$/.test(t)) return go(text);
     if (/^(打开|去|进入|看看|看)/.test(t)) return go(t.replace(/^(打开|去|进入|看看|看)/, ''));
     if (/(哪有|哪里|在哪|哪里能|找一找|找找|找|搜|查|有没有)/.test(t)) {
       return search(t.replace(/^(帮我|给我|我想)?/, '').replace(/^(哪有|哪里能|在哪里|在哪|哪里|找一找|找找|找|搜一下|搜|查一下|查|有没有)/, ''));
@@ -232,8 +232,8 @@
 
   function go(text) {
     var t = String(text || '');
-    if (/练习|做题|刷题|题库/.test(t) && !/练习说明/.test(t)) return out('<div class="wa-t">自产习题已整体隔离，不再作为练习或推荐。</div><div class="wa-row" data-wa-hint>正式练习以教材习题、学校试卷与历年真题为准；工作台里可查知识卡、考试栏与资源。</div>');
-    if (!t) return out('<div class="wa-t">要打开哪里？说「打开解行相应」「打开化学第三章」。</div>');
+    if (/练习|做题|刷题|题库/.test(t) && !/真实题库/.test(t)) t = '真实题库';
+    if (!t) return out('<div class="wa-t">要打开哪里？说「打开解行相应」「打开真实题库」。</div>');
     var code = '';
     SUBJ.forEach(function (s) { if (!code && t.indexOf(s[0]) >= 0) code = s[1]; });
     if (/设置|外观|主题|夜间|白天/.test(t)) {
@@ -268,7 +268,7 @@
         return nav(p.hash, true, p.after);
       }
     }
-    return out('<div class="wa-t">不知道要去哪一页。</div><div class="wa-row" data-wa-hint>可以说：总览 / 解行相应 / 配图库 / 练习说明 / 方法 / 巧传成范 / 法依程式 / 状态 / 化学第三章第二节。</div>');
+    return out('<div class="wa-t">不知道要去哪一页。</div><div class="wa-row" data-wa-hint>可以说：总览 / 解行相应 / 配图库 / 真实题库 / 方法 / 巧传成范 / 法依程式 / 状态 / 化学第三章第二节。</div>');
   }
 
   function resolveOk(hash) {
@@ -287,7 +287,7 @@
     if (hash.indexOf('#map') === 0) return '图里点节点看上下游；右上「这一节的图」可回到同一节。';
     if (hash.indexOf('#card/') === 0) return '卡上有一图、三行话、一条判据、外部讲解。';
     if (hash.indexOf('#subject/') === 0) return '页内分九段：逻辑地图、方法、本科视图、实验卡、必背、作文、阅读、答题、目录。';
-    if (hash === '#practice') return '自产习题已整体隔离，这里只说明为什么不再推荐；正式练习用教材习题、学校试卷与历年真题。';
+    if (hash === '#practice') return '真实题库只收高考真题、导引例题与教材原题；按来源与学科分片加载，自产题不参与练习。';
     return '左侧栏随时可换页，顶栏 ← 回上一层。';
   }
 
@@ -328,10 +328,7 @@
 
     var cards = count('cards'), quiz = count('quiz'), boards = count('boards');
     items.push({ k: '数据体量', ok: cards > 1000 && boards > 30, d: '板块 ' + boards + ' / 卡 ' + cards, owner: '网站' });
-    items.push({ k: '题库隔离', ok: quiz === 0, d: quiz === 0 ? '活动区 0 题，自产题库已隔离' : '活动区仍有 ' + quiz + ' 题', owner: '网站' });
-
-    var practiceEntries = document.querySelectorAll('[data-nav="practice"]').length;
-    items.push({ k: '练习入口清理', ok: practiceEntries === 0, d: practiceEntries ? '仍有 ' + practiceEntries + ' 个练习入口' : '侧栏、快捷区与页面无练习入口', owner: '网站' });
+    items.push({ k: '真实题库', ok: quiz > 0, d: quiz > 0 ? '真实题库 ' + quiz + ' 题已接入，自产题隔离' : '真实题库为空或未接入', owner: '网站' });
 
     var bad = [];
     try {

@@ -1,5 +1,5 @@
 // 首屏预算闸门：data.js 是同步阻塞加载，体积与解析耗时一旦涨上去，老机器首屏就变慢。
-// 自产题库已隔离：活动区必须是 0 题，且不得残留 quiz-bank 清单或分片。阈值只降不升。
+// 真实题库只允许清单进首屏；题目必须在 data/quiz/ 分片按需加载。阈值只降不升。
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -26,10 +26,19 @@ if (ms > MAX_PARSE_MS) fails.push(`编译+解析 ${ms.toFixed(1)} ms 超上限 $
 const quiz = data.quiz || {};
 const total = Number(quiz.count) || 0;
 const inline = Array.isArray(quiz.questions) ? quiz.questions.length : 0;
-if (total !== 0) fails.push(`活动题库必须为 0 题，当前 DATA.quiz.count=${total}`);
+if (!(total > 0)) fails.push(`真实题库必须有题，当前 DATA.quiz.count=${total}`);
 if (inline) fails.push(`DATA.quiz.questions 不得载入首屏（${inline} 题）`);
-if (quiz.kind !== 'quiz-quarantined') fails.push(`DATA.quiz.kind 应为 quiz-quarantined，当前=${quiz.kind || '空'}`);
-if (quiz.byType && ((Number(quiz.byType.objective) || 0) + (Number(quiz.byType.subjective) || 0)) > 0) fails.push('DATA.quiz.byType 不应再有活动题');
+if (quiz.kind !== 'quiz-authentic') fails.push(`DATA.quiz.kind 应为 quiz-authentic，当前=${quiz.kind || '空'}`);
+if (quiz.bank !== 'data/quiz-index.js') fails.push(`DATA.quiz.bank 应为 data/quiz-index.js，当前=${quiz.bank || '空'}`);
+const chunks = Object.values(quiz.chunks || {});
+if (!chunks.length) fails.push('DATA.quiz.chunks 为空：没有按需分片清单');
+for (const [key, c] of Object.entries(quiz.chunks || {})) {
+  if (!c || !c.file || !fs.existsSync(path.join(APP, c.file))) fails.push(`题库存分片缺失：${key} → ${c && c.file}`);
+  if (c && !(c.count > 0)) fails.push(`题库存分片题数非法：${key}`);
+}
+if (!fs.existsSync(path.join(APP, 'data', 'quiz-index.js'))) fails.push('缺少 data/quiz-index.js');
+const html = fs.readFileSync(path.join(APP, 'index.html'), 'utf8');
+if (/data\/quiz\/[^"']+\.js/.test(html)) fails.push('index.html 不得同步加载题库分片');
 const staleBank = path.join(APP, 'data', 'quiz-bank.js');
 const staleDir = path.join(APP, 'data', 'quiz-bank');
 if (fs.existsSync(staleBank)) fails.push('残留过期生成物 data/quiz-bank.js，应删除');
@@ -42,7 +51,7 @@ const heavy = Object.entries(data)
   .sort((a, b) => b.kb - a.kb);
 
 for (const f of fails) console.log('FAIL ' + f);
-console.log(`data.js ${(bytes / 1024).toFixed(0)} KB，编译+解析 ${ms.toFixed(1)} ms；活动题库 0 题（自产题库已隔离，无分片）`);
+console.log(`data.js ${(bytes / 1024).toFixed(0)} KB，编译+解析 ${ms.toFixed(1)} ms；真实题库 ${total} 题，${chunks.length} 个按需分片`);
 console.log('重块：' + (heavy.map((x) => `${x.k} ${x.kb} KB`).join('、') || '无'));
 console.log(`check-budget：${fails.length ? 'FAIL ' + fails.length : 'PASS'}`);
 process.exit(fails.length ? 1 : 0);

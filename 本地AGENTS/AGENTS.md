@@ -36,7 +36,7 @@
 - 验收：① 打开三次以内能开始第一件真事；② 空料（3 板块／10 卡／5 题）也能跑通；一次考试周期一轮迭代，用真实使用数据对账。
 - 内容只做必修一／必修上；湖北武汉新高考全国卷口径。数学以人教A版（2019）必修第一册为准，人教B版仅方法补充、不进教材目录/节归属/范围判定；语文必背 60 篇（文言 20＋诗词曲 40，古诗词诵读 19 首在列，《沁园春·长沙》课内拓展）以 `应用/contracts/curriculum-policy.json` 为单一源，改口径须过 `check-policy`。
 - 目的A（提分、做真事）为主；目的B（skill、自动化、开源）是其沉淀，不单独立项；不做讲义、题海、必修二内容。
-- 自产题库整体隔离于 `content/quarantine/quiz/`（1,123 题 + 99 条板块题组）：只作统计参考，不得作为练习、押题、答案依据或推荐；活动区 0 题，不构建、不判分、不推荐、不进搜索/进度/导出；正式练习以教材习题、学校试卷与历年真题为准。今后新增习题必须对齐湖北卷真题口径并先定验收闸门，不得直接回流活动区。
+- 自产题库整体隔离于 `content/quarantine/quiz/`（1,123 题 + 99 条板块题组）：只作统计参考，不得作为练习、押题、答案依据或推荐，不回流活动区。活动区练习为 `content/quiz/` 真实题库（2026 湖北高考、思想方法导引例题、教材原题；1,327 题，14 分片按需加载；源由 `extract-quiz.mjs` 抽取、`validate-content` 校验、`build-quiz` 投影）。禁止自造题；新增题源须真实、对齐湖北卷口径并过闸门。
 - 线上部署只在用户明确要求时出包，每周最多一次；手机版只在用户明确要求时处理；不自动部署。
 - `E:\Desktop` 不是输入源；要取料按 `料\知识资产\桌面消化\消化报告.md` 回指取单件，取完记一行。
 
@@ -71,7 +71,7 @@ pwsh 本地AGENTS\工具\auto-run.ps1 -Mode report   # 看状态与指纹
 `料` 更新后重刷考试事实层：在 `学业工作台` 目录运行 `node content\scripts\extract-exam.mjs`。
 
 - 闸门目录唯一源 `contracts\gate-catalog.json`，执行顺序看 `scripts\check-all.ps1`；现行 21 项。红项先修根因，不抬阈值；`check-payload` 硬上限只降不升。`build-config.ps1` 构建期同步校验 `config/skills.json`/`workflows.json` 与项目 Skill 格式；新增能力先登记 `config/skills.json`，工作流只引用 id。
-- 生成物不手改：`src/data.js`（约 611 KB）、`data/subview/*`、`data/card-book.js` 等由 `build-*` 生成；自产题库已隔离，不再生成 `data/quiz-bank*`。改内容改 `content/`，改口径改 `contracts/`，改考试资料改 `料` 后跑抽取。
+- 生成物不手改：`src/data.js`（约 612 KB）、`data/subview/*`、`data/card-book.js`、`data/quiz-index.js`、`data/quiz/*` 等由 `build-*` 生成；旧 `data/quiz-bank*` 不再生成，自产题隔离不回流。改内容改 `content/`，改口径改 `contracts/`，改考试资料改 `料` 后跑抽取。
 - `check-generated` 校验三份文档版本头：`本地AGENTS/现在.md` 前 24 行、`学业工作台/更新日志.md` 前 24 行、`本地AGENTS/工程现状.md` 前 16 行须含当前版本；改这些文件保留版本号。
 - 启动器：`启动学业工作台.cmd` 唯一桌面入口；`.cmd` 必须 CRLF 无 BOM 纯 ASCII；`.ps1` 必须 UTF8 带 BOM。
 - 改外观先读 `应用\docs\风格契约.md` 与 `对象连接总表.md`；改模块读 `应用\docs\模块化标准.md`；改契约读 `应用\contracts\module-contract.json`。

@@ -94,6 +94,19 @@
       ]
     },
     {
+      "id": "quiz",
+      "name": "真实题库分片",
+      "cmd": [
+        "node",
+        "scripts/build-quiz.mjs"
+      ],
+      "deps": [],
+      "outputs": [
+        "data/quiz-index.js",
+        "data/quiz"
+      ]
+    },
+    {
       "id": "status",
       "name": "状态源",
       "cmd": [

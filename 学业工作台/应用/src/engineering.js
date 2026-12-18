@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-18",
-  "version": "4.16.0-M5D86",
+  "version": "4.17.0-M5D87",
   "gates": [
     {
       "id": "generated",
@@ -33,7 +33,7 @@ window.WB_ENGINEERING =
       "cmd": "node scripts/check-paths.mjs",
       "purpose": "代码与页面无盘符绝对路径、无退场路径",
       "fail": 0,
-      "warn": 108,
+      "warn": 111,
       "ok": true
     },
     {
@@ -517,18 +517,18 @@ window.WB_ENGINEERING =
   "decisions": [
     {
       "date": "2026-12-18",
+      "title": "单根目录、主线/支线与代码优先（M5D87）",
+      "decision": "唯一工程根（本仓库根，原 E 盘同级材料/归档目录已并入根内）；数据并入根内 `数据收集\\`，归档并入根内 `归档\\`，不再建 E 盘兄弟根目录。主线 = `学业工作台\\应用` + `content` + `本地AGENTS`（可改产品）；支线 = `数据收集\\` 下学科采集/AI采集/平台资源/题库/台账等（只读输入，合入主线须验收）。代码优先：狭义架构与功能 100% 由代码呈现，广义产品至少 80% 功能与呈现由代码承担，非代码只允许原料（教材/题库/采集卡/图片/音频/台账）。同步到 GitHub、Obsidian、CodeBuddy（`CODEBUDDY.md` + `.codebuddy/rules/project.md`）、GitHub Desktop 与桌面快捷方式，只维护一个根。"
+    },
+    {
+      "date": "2026-12-18",
+      "title": "教材 OCR/质量只读审计 ocr_audit（M5D86 / A03）",
+      "decision": "在 textbook-symbols 内并入 ocr_audit.py：只读教材 Markdown，按页锚出待人工复核清单（PUA/U+FFFD/乱码/空页/仅图片页/缺图/表格列/语文脚注），不猜符号、不自动改教材。"
+    },
+    {
+      "date": "2026-12-18",
       "title": "语文必背册次目录与教材同步单列（M5D86）",
       "decision": "语文必背考查篇目以 curriculum-policy.json 为单一源，按统编教材册次（必修上/必修下/选必上/选必中/选必下/其他课标补充）归并；课标选修/教材同步篇目与必修下册非必背汇编篇目分别单列，不混入必背考查清单；《高中必背古诗文》按用户口述登记目录框架，各栏数量由实际条目派生，不在代码写死。"
-    },
-    {
-      "date": "2026-12-18",
-      "title": "台账数据清洗脚本 clean-ledger（M5D85 / A02）",
-      "decision": "新增应用脚本 clean-ledger.mjs：只读学习记录与 CSV/TSV，多表按完全同名表头合并，异常隔离并输出质量报告；编码/表头疑义不自动修。"
-    },
-    {
-      "date": "2026-12-18",
-      "title": "学情页导出单文件离线报告（M5D84 / A01）",
-      "decision": "学情页 #progress 新增『导出离线报告』：用内联 SVG 和快照 JSON 生成单文件 HTML，不引 CDN；资源线借鉴清单 A01 完成。"
     }
   ]
 };

@@ -85,7 +85,7 @@ node 本地AGENTS\.skills\workbench-evolve\scripts\apply-skill-change.mjs --roll
 
 - `oldText` 必须恰好命中 1 次；`target` 只能是 `.skills/` 下的技能目录，`file` 不能越出技能目录。
 - `proposalId` 若填写，必须存在于当前 `进化扫描.json` 且未应用；改了 Skill 后重跑 `evolve-scan`，提案自动标记 `applied`。
-- 应用前备份到 `E:\高中系统工程-归档\YYYYMMDD-skill-evolve\`，记录写 `工作台账\Skill变更.jsonl`；回滚前核对哈希，当前文件被另行改动时拒绝覆盖。
+- 应用前备份到 `E:\高中系统工程\归档\YYYYMMDD-skill-evolve\`，记录写 `工作台账\Skill变更.jsonl`；回滚前核对哈希，当前文件被另行改动时拒绝覆盖。
 - 应用后必须跑 `node 本地AGENTS\.skills\skill-packager\scripts\pack-skills.mjs --validate` 和对应专项闸门；不通过就回滚。
 
 ## 5. 验收与记账

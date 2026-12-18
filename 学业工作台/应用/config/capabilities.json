@@ -1,7 +1,7 @@
 {
   "schema": "workbench/capability-registry/v1",
   "generated": "2026-12-18",
-  "version": "4.16.0-M5D86",
+  "version": "4.17.0-M5D87",
   "counts": {
     "modules": 18,
     "zones": 3,
@@ -687,7 +687,7 @@
     {
       "id": "textbook-symbols",
       "name": "textbook-symbols",
-      "description": "学科教材 Markdown 的符号统一处理（单一入口）：数学公式乱码与全角、物理量下标（v0→v₀）、化学式下标（FeCl3→FeCl₃、Fe(OH)3→Fe(OH)₃）、语文角标注释（短歌行^a→[^p65a] 标准脚注）。处理教材特殊符…"
+      "description": "学科教材 Markdown 的符号统一与 OCR/扫描页质量复核（单一入口）：数学公式乱码与全角、物理量下标（v0→v₀）、化学式下标（FeCl3→FeCl₃、Fe(OH)3→Fe(OH)₃）、语文角标注释（短歌行^a→[^p65a] 标准…"
     },
     {
       "id": "topic-build",

@@ -9,7 +9,9 @@
     "**/网页版/": true,
     "**/发布/": true,
     "**/node_modules/": true,
-    "**/__pycache__/": true
+    "**/__pycache__/": true,
+    "**/数据收集/": true,
+    "**/归档/": true
   },
   "search.exclude": {
     "**/网页版/": true,
@@ -17,6 +19,8 @@
     "**/node_modules/": true,
     "**/__pycache__/": true,
     "**/数据收集/": true,
+    "**/归档/": true,
+    "**/总档案/附件/": true,
     "**/电子书域/": true,
     "**/教材资产/": true
   },

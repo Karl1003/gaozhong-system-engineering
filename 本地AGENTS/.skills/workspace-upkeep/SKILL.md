@@ -93,6 +93,8 @@ node 本地AGENTS\.skills\workspace-upkeep\scripts\scan-waste.mjs
 
 验收判据：构建幂等 PASS；`check-all` 末行 FAIL 0；三份文档前 N 行含当前版本；清理记录与归档说明在盘；提交只含本轮文件；`git rev-parse HEAD` 等于 `origin/main`。
 
+推送到 GitHub 后，用 `gh run watch <run-id> --exit-status` 看 `.github/workflows/gate.yml` 的 `check-all.ps1 -TrackedOnly` 是否全绿；该模式只跳过依赖未入库料／本地工程总集／content/build／网页版的项，本机仍必须跑完整 `check-all`。多工具痕迹只维护一套：Obsidian 书签指向现行入口，CodeBuddy 只放 `.codebuddy/rules` 与 `.vscode/tasks.json` 指针，GitHub Desktop 只读仓库，桌面快捷方式只指向工程根或启动脚本。
+
 ## 经验判据（防复发）
 
 - **版本漂移**：`上下文入口.md` 的「本地版本」和 `发布/README.md` 的「当前版本」最容易滞后；每次升版全仓 grep 旧版本号。

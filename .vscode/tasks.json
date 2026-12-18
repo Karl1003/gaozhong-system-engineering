@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "工程：构建并校验幂等",
+      "type": "shell",
+      "command": "pwsh -NoProfile -File scripts/build-all.ps1 -VerifyIdempotent",
+      "options": { "cwd": "${workspaceFolder}/学业工作台/应用" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "工程：全部闸门",
+      "type": "shell",
+      "command": "pwsh -NoProfile -File scripts/check-all.ps1",
+      "options": { "cwd": "${workspaceFolder}/学业工作台/应用" },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "工程：仓库内闸门（同 CI）",
+      "type": "shell",
+      "command": "pwsh -NoProfile -File scripts/check-all.ps1 -TrackedOnly",
+      "options": { "cwd": "${workspaceFolder}/学业工作台/应用" },
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -43,6 +43,17 @@ node   scripts\check-paths.mjs                 # 路径与断链
 3. `本地AGENTS\决策台账.md` —— 长期决策与禁令，先查再动。
 4. `学业工作台\应用\docs\目录总账.md` —— 每个目录的状态与编辑边界。
 
+## 换平台 / 换机器接手
+
+任何智能体平台接手都走同一入口：先读根 `AGENTS.md` 与 `本地AGENTS\接管协议.md`，在工程根跑：
+
+```powershell
+pwsh -NoProfile -File 本地AGENTS\工具\接管体检.ps1          # 环境 / 入口 / 指针 / 版本
+pwsh -NoProfile -File 本地AGENTS\工具\接管体检.ps1 -Gates   # 连构建与全部闸门
+```
+
+Claude Code、Gemini CLI、Cursor、GitHub Copilot、Trae、Qoder、Cline、Windsurf、CodeBuddy 的根指针都只指向 `AGENTS.md` 与接管协议；纯聊天平台粘 `本地AGENTS\重启包.md` §0 与 `本地AGENTS\接手卡.json`。状态都在仓库文件里，不依赖任何平台的私有记忆。
+
 ## 约定
 
 - 中文目录名不改 ASCII，改名会打断引用。

@@ -1,0 +1,89 @@
+{
+  "v": 2,
+  "mode": "compact",
+  "meta": {
+    "version": "4.19.0-M5D89",
+    "updated": "2026-12-18",
+    "project": "高中系统工程 · 学业工作台（守中致通）"
+  },
+  "desc": "跨平台接手卡：单根仓库、主线/支线、闸门驱动、平台无关真相；任何 LLM 读完即可续接。",
+  "n": [
+    {
+      "id": "n1",
+      "t": "F",
+      "i": "h",
+      "s": "工程根 E:\\高中系统工程：唯一 Git 仓库（Karl1003/gaozhong-system-engineering，main）与唯一 Obsidian 库。主线=学业工作台\\（应用/content/源/法/工具链）+ 本地AGENTS\\；支线数据区 数据收集\\、归档\\ 只读且不入 Git。"
+    },
+    {
+      "id": "n2",
+      "t": "F",
+      "i": "h",
+      "s": "状态与任务唯一源：本地AGENTS\\上下文入口.md → 现在.md → 学业工作台\\工作台账\\未完成.md（只看 [开]/[半]）；版本在 学业工作台\\应用\\VERSION；规则在 AGENTS.md + 本地AGENTS\\AGENTS.md + 决策台账.md；跨平台入口 本地AGENTS\\接管协议.md。"
+    },
+    {
+      "id": "n3",
+      "t": "F",
+      "i": "h",
+      "s": "环境：Windows + PowerShell 7（pwsh）+ Node 20+ + Python 3.12 + Git。验证目录 学业工作台\\应用：pwsh scripts\\build-all.ps1 -VerifyIdempotent；pwsh scripts\\check-all.ps1；末行 FAIL 0 才交付。接管体检：pwsh -NoProfile -File 本地AGENTS\\工具\\接管体检.ps1 [-Gates]。"
+    },
+    {
+      "id": "n4",
+      "t": "D",
+      "i": "h",
+      "st": "active",
+      "s": "平台无关：所有状态落仓库文件，平台私有记忆（.workbuddy、聊天记录、平台规则缓存）只是缓存不作真相；各平台只放指向 AGENTS.md 与 接管协议.md 的指针，不复制规则正文。"
+    },
+    {
+      "id": "n5",
+      "t": "D",
+      "i": "h",
+      "s": "代码优先：狭义架构与功能 100% 由代码呈现，广义产品至少 80% 靠代码；非代码只允许原料。不写死数字；不自造题（真实题库在 content/quiz，自产题隔离不回流）；不手改生成物。"
+    },
+    {
+      "id": "n6",
+      "t": "D",
+      "i": "h",
+      "s": "发布纪律：不自动部署，线上部署只在用户明确要求且每周最多一次；手机版仅明确要求时处理；提交只暂存本轮路径，禁止 git add -A；工作树常留其他线改动，不回滚不代提交。"
+    },
+    {
+      "id": "n7",
+      "t": "G",
+      "i": "h",
+      "st": "active",
+      "s": "先保证任何智能体平台能接手本工程，再继续主线队列。"
+    },
+    {
+      "id": "n8",
+      "t": "X",
+      "i": "h",
+      "st": "open",
+      "s": "主线队列：U-89 语文必背余篇与音频 → U-90 数理范围收口 → U-91 来源复核 → U-93 exam 进契约/预算 → U-94 专题缺口 → U-95 逐页精修 → U-87 V4 余项；U-96 实验室与模型工具待用户拍板。"
+    },
+    {
+      "id": "n9",
+      "t": "X",
+      "i": "m",
+      "st": "open",
+      "s": "下一批候选：20261218-P1第一阶段补丁（bases.js/settings.js/app-inline.css/settings.css），与已合入的动效补丁在 settings.js、app-inline.css 重叠，需逐处对齐，不可整文件覆盖。"
+    },
+    {
+      "id": "n10",
+      "t": "P",
+      "i": "m",
+      "st": "open",
+      "s": "学习记录 记录.jsonl 为 0 条：无真实使用样本，不造自进化结论。"
+    },
+    {
+      "id": "n11",
+      "t": "X",
+      "i": "l",
+      "st": "deferred",
+      "s": "线上保持 4.8.0-M5D77；本地 4.19.0-M5D89；发布/ 当前无现行上线包。"
+    }
+  ],
+  "rel": [
+    { "from": "n7", "to": "n4", "type": "depends_on" },
+    { "from": "n8", "to": "n2", "type": "references" }
+  ],
+  "handoff": "接手高中系统工程：读 AGENTS.md → 本地AGENTS\\接管协议.md → 本地AGENTS\\上下文入口.md → 现在.md → 未完成.md；在工程根跑 接管体检.ps1，按现在.md 与队列继续。状态都在仓库文件里，不依赖任何平台私有记忆。"
+}

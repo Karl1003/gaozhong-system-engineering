@@ -1,4 +1,5 @@
-/* 页内助手 v0.4 · 一句话 → 找 / 去 / 推荐 / 检查 / 回报
+/* 页内助手 v0.5 · 一句话 → 找 / 去 / 记速记 / 推荐 / 检查 / 回报
+   0.5：口述速记直写学习速记（可撤回、可去总览看）；搜索与推荐支持「第一个 / 第二条」指代；做题口令直达真实题库。
    自包含：只加一个 <script>，不改 app.js、不改 index.html 结构。
    语音三层：本机小模型（8090 /api/asr，离线）→ 浏览器语音 → 打字；每层失败都说清原因并能一键回报。
    为什么复用 searchHits：全局搜索已有索引，另建一套会出现两处口径。 */
@@ -15,6 +16,7 @@
   var heardPrefix = '';
   var prevHash = '';
   var history = [];
+  var lastChoices = [];
   var CHECK_TIMEOUT_MS = 1500;
   var ASR_TIMEOUT_MS = 30000;
   var SILENCE_STOP_MS = 1300;
@@ -75,8 +77,17 @@
     ['法医程式', '法依程式'], ['法依程序', '法依程式'], ['法医程序', '法依程式'], ['法一程式', '法依程式'], ['法依成式', '法依程式'],
     ['配图裤', '配图库'], ['配图书', '配图库'], ['陪图库', '配图库'],
     ['学清', '学情'], ['总缆', '总览'], ['纵览', '总览'], ['字检', '自检'], ['自见', '自检'],
-    ['逻辑地涂', '逻辑地图'], ['真实题酷', '真实题库']
+    ['逻辑地涂', '逻辑地图'], ['真实题酷', '真实题库'],
+    ['既速即', '记速记'], ['记速即', '记速记'], ['既速记', '记速记'], ['机速记', '记速记'],
+    ['纪速记', '记速记'], ['即速记', '记速记'], ['既速计', '记速记'], ['计速记', '记速记'], ['记速计', '记速记'],
+    ['以数计', '记速记'], ['以速记', '记速记'], ['已速记', '记速记'], ['一速记', '记速记'], ['议速记', '记速记'],
+    ['易速记', '记速记'], ['及速记', '记速记'], ['依速记', '记速记'], ['以速计', '记速记'], ['已速计', '记速记'],
+    ['错提', '错题'], ['错体', '错题']
   ];
+  var QN_SUB = [['逻辑与思维', 'ALL'], ['语文', 'YW'], ['数学', 'SX'], ['英语', 'YY'], ['物理', 'WL'], ['化学', 'HX'], ['生物', 'SW']];
+  var QN_KIND = [['错题', 'wrong'], ['疑问', 'question'], ['待办', 'todo'], ['复盘', 'review'], ['总结', 'review'], ['知识点', 'point'], ['要点', 'point']];
+  var QN_SUB_NAME = { SX: '数学', YW: '语文', YY: '英语', WL: '物理', HX: '化学', SW: '生物', ALL: '通用' };
+  var QN_KIND_NAME = { point: '要点', wrong: '错题', question: '疑问', todo: '待办', review: '复盘' };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -207,10 +218,10 @@
     var box = document.createElement('div');
     box.id = 'wbAssist';
     box.innerHTML =
-      '<div class="wa-head"><b>页内助手</b><span id="wbAssistCtx">找 · 去 · 推荐 · 检查</span>' +
+      '<div class="wa-head"><b>页内助手</b><span id="wbAssistCtx">找 · 去 · 记 · 推荐 · 检查</span>' +
       '<button type="button" data-wa-report-head title="遇到问题，一键回报" aria-label="回报问题" style="font-size:12px">报</button>' +
       '<button type="button" data-wa-close aria-label="关闭">×</button></div>' +
-      '<div class="wa-in"><input id="wbAssistIn" aria-label="对助手说一句话" placeholder="说一句：哪有离子反应 / 打开化学第三章 / 检查一下" autocomplete="off">' +
+      '<div class="wa-in"><input id="wbAssistIn" aria-label="对助手说一句话" placeholder="说一句：哪有离子反应 / 记速记 化学 错题 … / 检查一下" autocomplete="off">' +
       '<button type="button" class="wa-mic" data-wa-mic title="语音输入"><span class="wa-wave"><i></i><i></i><i></i></span><span class="wa-mic-tx">听</span></button><button type="button" class="wa-go" data-wa-go>办</button></div>' +
       '<div class="wa-chips"><button type="button" data-wa-chip="今天该干什么">今天该干什么</button><button type="button" data-wa-chip="检查一下">检查一下</button><button type="button" data-wa-chip="哪有离子反应">哪有离子反应</button><button type="button" data-wa-chip="记一下">记一下</button></div>' +
       '<div class="wa-chips" id="wbAssistRecent" style="display:none"></div>' +
@@ -312,10 +323,12 @@
     var ctx = document.getElementById('wbAssistCtx');
     if (ctx) ctx.textContent = page;
     out('<div class="wa-t">现在是「' + esc(page) + '」。直接说，不必记口令：</div>' +
-      '<div class="wa-row" data-wa-hint>「今天该干什么」<small>按任务、到期卡与学科待办给出三件先做的事</small></div>' +
-      '<div class="wa-row" data-wa-hint>「哪有离子反应」<small>在工作台里找内容，点一条直达；没命中会把听到的词留在输入框供你改</small></div>' +
+      '<div class="wa-row" data-wa-hint>「今天该干什么」<small>按任务、到期卡与学科待办给出三件先做的事，可说「第一个」直接去</small></div>' +
+      '<div class="wa-row" data-wa-hint>「哪有离子反应」<small>在工作台里找内容，点一条或说「第一个」直达；没命中会把听到的词留在输入框供你改</small></div>' +
+      '<div class="wa-row" data-wa-hint>「记速记 化学 错题 离子反应没看懂」<small>直接写进总览「学习速记」，可撤回</small></div>' +
+      '<div class="wa-row" data-wa-hint>「做化学题」<small>直达真实题库，顶部选好学科就能练</small></div>' +
       '<div class="wa-row" data-wa-hint>「检查一下」<small>逐项自检，分清是网站、助手还是环境</small></div>' +
-      '<div class="wa-row" data-wa-hint>「记一下」<small>按四行格式生成问题件，可下载</small></div>' +
+      '<div class="wa-row" data-wa-hint>「记一下」<small>遇到问题按四行格式生成问题件，可下载</small></div>' +
       '<div class="wa-t">语音：点「听」说一句，说完自动停；按住说、松手即停；Esc 取消。优先走本机小模型（离线），不可用时退到浏览器语音或打字。</div>');
   }
 
@@ -382,6 +395,86 @@
     }).join('');
   }
 
+  function wireChoice(el, fn) {
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'button');
+    el.addEventListener('click', fn);
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(e); }
+    });
+  }
+
+  function parseQuickNote(t) {
+    var m = String(t || '').match(/^(?:记速记|记笔记|记一条|记个速记|速记一下|速记|记到速记|写条速记)/);
+    if (!m) return null;
+    var rest = t.slice(m[0].length);
+    var subject = '', kind = '', changed = true;
+    while (rest && changed && (!subject || !kind)) {
+      changed = false;
+      if (!subject) {
+        for (var i = 0; i < QN_SUB.length; i++) {
+          if (rest.indexOf(QN_SUB[i][0]) === 0) { subject = QN_SUB[i][1]; rest = rest.slice(QN_SUB[i][0].length); changed = true; break; }
+        }
+        if (changed) continue;
+      }
+      if (!kind) {
+        for (var j = 0; j < QN_KIND.length; j++) {
+          if (rest.indexOf(QN_KIND[j][0]) === 0) { kind = QN_KIND[j][1]; rest = rest.slice(QN_KIND[j][0].length); changed = true; break; }
+        }
+      }
+    }
+    return { subject: subject || 'ALL', kind: kind || 'point', content: rest };
+  }
+
+  function pickChoice(raw) {
+    if (!lastChoices.length) {
+      return out('<div class="wa-t">现在没有候选列表。</div><div class="wa-row" data-wa-hint>先问「哪有离子反应」或「今天该干什么」，出列表后再按序号说「第一个 / 第二个」。</div>');
+    }
+    var n = cnNum(raw);
+    if (!n || n > lastChoices.length) {
+      return out('<div class="wa-t">只有 ' + lastChoices.length + ' 条，选 1–' + lastChoices.length + '。</div>');
+    }
+    var c = lastChoices[n - 1];
+    out('<div class="wa-t">选 ' + n + '：' + esc(c.label) + '</div>');
+    c.run();
+  }
+
+  function quickNote(t) {
+    var p = parseQuickNote(t);
+    if (!p || !p.content) {
+      return out('<div class="wa-t">要记什么？</div><div class="wa-row" data-wa-hint>说「记速记 化学 错题 离子反应没看懂」<small>学科与类型（错题 / 疑问 / 待办 / 复盘 / 要点）可省</small></div>');
+    }
+    var qn = window.WB && window.WB.quickNotes;
+    if (!qn || typeof qn.add !== 'function') {
+      return fail('助手', '速记接口没加载（WB.quickNotes 不可用，today 模块未就绪）', '记速记');
+    }
+    var note;
+    try { note = qn.add(p.content, p.subject, p.kind); } catch (e) {
+      return fail('助手', '写入速记出错：' + (e.message || e), '记速记');
+    }
+    if (!note) return fail('助手', '速记没写进去（内容为空或保存失败）', '记速记');
+    var subName = QN_SUB_NAME[p.subject] || p.subject;
+    var kindName = QN_KIND_NAME[p.kind] || p.kind;
+    out('<div class="wa-t">已记入学习速记：' + esc(subName) + ' · ' + esc(kindName) + '</div>' +
+      '<div class="wa-row" data-wa-hint>「' + esc(p.content) + '」<small>存在本机学习速记里，与总览页是同一份</small></div>' +
+      '<div class="wa-row" data-wa-hint>总览「学习速记」能看、能补附件标记已处理；补录时对 AI 说「补录速记」或点「复制给 AI」。</div>' +
+      '<div class="wa-ask"><button type="button" class="wa-btn" data-wa-qn-open>去总览看</button><button type="button" class="wa-btn" data-wa-qn-undo>撤回这条</button></div>');
+    var openB = document.querySelector('#wbAssistOut [data-wa-qn-open]');
+    if (openB) openB.addEventListener('click', function () {
+      var cur = '';
+      try { cur = state.view; } catch (e) {}
+      if (location.hash !== '#today') location.hash = '#today';
+      if (cur === 'today' && typeof window.render === 'function') { try { window.render(); } catch (e) {} }
+      out('<div class="wa-t">已到 #today</div><div class="wa-row" data-wa-hint>学习速记在总览第一块，刚记的那条在最上面。</div>');
+      setTimeout(function () { if (open) toggle(false); }, 650);
+    });
+    var undoB = document.querySelector('#wbAssistOut [data-wa-qn-undo]');
+    if (undoB) undoB.addEventListener('click', function () {
+      try { qn.remove(note.id); } catch (e) {}
+      out('<div class="wa-t">已撤回这条速记。</div>');
+    });
+  }
+
   function handle(text, source) {
     text = String(text || '').trim();
     if (!text) return;
@@ -399,10 +492,16 @@
 
     if (/^(返回|回去|撤销|退回去|退回|上一个|上一页|后退|返回上一页)$/.test(t)) return undoNav();
     if (/^(你是谁|怎么用|帮助|help|能干什么|你会什么|怎么用你)$/i.test(t)) return sayHelp();
+    var om = t.match(/^(?:就|选|打开|去)?第?([一二三四五六七八九十\d]+)(?:个|条|项|张|题)?$/);
+    if (om) return pickChoice(om[1]);
+    lastChoices = [];
+    if (/^(记速记|记笔记|记一条|记个速记|速记一下|速记|记到速记|写条速记)/.test(t)) return quickNote(t);
     if (/^(记一下|记录|报一下|反馈一下|反馈|上报|回报)/.test(t)) return reportUi(t.replace(/^(记一下|记录|报一下|反馈一下|反馈|上报|回报)/, ''));
     if (/(检查|自检|有没有问题|坏了|报错|打不开|白屏|没反应|不动了|出问题)/.test(t)) return runCheck(text);
     if (/(推荐|该干什么|干什么|今天|接下来|不知道|帮我选|合适|先做)/.test(t)) return recommend();
-    if (/^(练习|做题|刷题|题库|错题本|错题|找题)$/.test(t)) return out('<div class="wa-t">真实题库已接入：只收高考真题、导引例题与教材原题，不再自造题。</div><div class="wa-row" data-wa-hint>打开「真实题库」可按来源和学科练习；自产题仍隔离在后台，不参与练习与判分。</div>');
+    if (/^(错题本|错题)$/.test(t)) return go('真实题库');
+    if (/^练(语文|数学|英语|物理|化学|生物)$/.test(t) || /^(做|练|刷)(语文|数学|英语|物理|化学|生物)题?$/.test(t)) return go('真实题库');
+    if (/^(练习|做题|刷题|题库|找题)$/.test(t) || /(做题|刷题|练题|练习题|真题|来几道|练(语文|数学|英语|物理|化学|生物))/.test(t)) return go(t);
     if (/^(配图库|图库|配图|总览|首页|解行相应|真实题库|方法|巧传成范|工具箱|法依程式|建设区|状态|周期表|元素表|逻辑地图|地图)$/.test(t)) return go(t);
     if (/^(打开|去|进入|跳转|到)/.test(t)) return go(t.replace(/^(打开|去|进入|跳转|到)/, '').replace(/^一下/, ''));
     if (/(哪有|哪里|在哪|哪里能|找一找|找找|找|搜|查|有没有)/.test(t)) {
@@ -422,10 +521,12 @@
   function sayHelp() {
     out('<div class="wa-t">直接说，不必记口令</div>' +
       '<div class="wa-row" data-wa-hint>「哪有离子反应」<small>在工作台里找内容，点一条直达</small></div>' +
-      '<div class="wa-row" data-wa-hint>「打开化学第三章」<small>按学科、章、节、段跳页</small></div>' +
+      '<div class="wa-row" data-wa-hint>「第一个 / 第二条」<small>出列表后按序号直达，不用再点鼠标</small></div>' +
+      '<div class="wa-row" data-wa-hint>「打开化学第三章」<small>按学科、章、节、段跳页；「做化学题」直达真实题库</small></div>' +
+      '<div class="wa-row" data-wa-hint>「记速记 化学 错题 离子反应没看懂」<small>写进总览「学习速记」，可撤回、可去总览看</small></div>' +
       '<div class="wa-row" data-wa-hint>「今天该干什么」<small>按今天的任务、到期卡与学科待办给三条</small></div>' +
       '<div class="wa-row" data-wa-hint>「检查一下」<small>逐项自检；红了会说清是网站、助手还是环境</small></div>' +
-      '<div class="wa-row" data-wa-hint>「记一下」<small>按四行格式生成问题件，可下载</small></div>' +
+      '<div class="wa-row" data-wa-hint>「记一下」<small>遇到问题按四行格式生成问题件，可下载</small></div>' +
       '<div class="wa-row" data-wa-hint>「返回」<small>退回上一次跳转前所在的页</small></div>' +
       '<div class="wa-t">电脑可按 Alt+Q；手机或输入法不响应快捷键时，点右下角「问一问」即可。</div>' +
       '<div class="wa-t">语音：' + esc(voiceSummary()) + '。点「听」开始，说完自动停；按住说松手即停。</div>');
@@ -452,13 +553,16 @@
       bindRetry();
       return;
     }
-    var html = '<div class="wa-t">找到 ' + hits.length + ' 条（点一条直接去）</div>';
+    var html = '<div class="wa-t">找到 ' + hits.length + ' 条（点一条，或说「第一个 / 第二条」直接去）</div>';
     hits.forEach(function (x, i) {
-      html += '<div class="wa-row" data-wa-hit="' + i + '"><i>' + esc(x.type) + '</i>' + esc(x.title) + '<small>' + esc(x.meta) + '</small></div>';
+      html += '<div class="wa-row" data-wa-hit="' + i + '"><i>' + (i + 1) + ' · ' + esc(x.type) + '</i>' + esc(x.title) + '<small>' + esc(x.meta) + '</small></div>';
     });
     out(html);
+    lastChoices = hits.slice(0, 9).map(function (x) {
+      return { label: x.type + ' ' + x.title, run: function () { jump(x); } };
+    });
     document.querySelectorAll('#wbAssistOut [data-wa-hit]').forEach(function (el) {
-      el.addEventListener('click', function () { jump(hits[Number(el.getAttribute('data-wa-hit'))]); });
+      wireChoice(el, function () { jump(hits[Number(el.getAttribute('data-wa-hit'))]); });
     });
   }
 
@@ -486,7 +590,7 @@
 
   function go(text) {
     var t = String(text || '');
-    if (/练习|做题|刷题|题库/.test(t) && !/真实题库/.test(t)) t = '真实题库';
+    if (/练习|做题|刷题|题库|练题|真题|来几道/.test(t) && !/真实题库/.test(t)) t = '真实题库';
     if (!t) return out('<div class="wa-t">要打开哪里？说「打开解行相应」「打开真实题库」。</div>');
     var code = '';
     SUBJ.forEach(function (s) { if (!code && t.indexOf(s[0]) >= 0) code = s[1]; });
@@ -545,7 +649,7 @@
     if (hash.indexOf('#map') === 0) return '图里点节点看上下游；右上「这一节的图」可回到同一节。';
     if (hash.indexOf('#card/') === 0) return '卡上有一图、三行话、一条判据、外部讲解。';
     if (hash.indexOf('#subject/') === 0) return '页内分九段：逻辑地图、方法、本科视图、实验卡、必背、作文、阅读、答题、目录。';
-    if (hash === '#practice') return '真实题库只收高考真题、导引例题与教材原题；按来源与学科分片加载，自产题不参与练习。';
+    if (hash === '#practice') return '真实题库只收高考真题、导引例题与教材原题；顶部先选来源与学科再作答，自产题不参与练习；说「返回」回刚才那页。';
     return '左侧栏随时可换页，顶栏 ← 回上一层；说「返回」可退回刚才那页。';
   }
 
@@ -565,14 +669,18 @@
     if (rows.length < 3) rows.push({ h: '#knowledge', t: '先看这一节的结构图，再回知识卡与考试栏', m: '解行相应 → 点节 → 这一节的图' });
     if (rows.length < 3) rows.push({ h: '#progress', t: '看六科待办与到期复习，排下一件', m: '学情 → 六科看板' });
 
-    var html = '<div class="wa-t">按你现在的状态，先做这三件</div>';
-    rows.slice(0, 3).forEach(function (r, i) {
+    var top = rows.slice(0, 3);
+    var html = '<div class="wa-t">按你现在的状态，先做这三件（点一条，或说「第一个 / 第二个」直接去）</div>';
+    top.forEach(function (r, i) {
       html += '<div class="wa-row" data-wa-go="' + esc(r.h) + '"><i>0' + (i + 1) + '</i>' + esc(r.t) + '<small>' + esc(r.m) + '</small></div>';
     });
     html += '<div class="wa-ask"><button type="button" class="wa-btn" data-wa-check>先检查一下环境</button></div>';
     out(html);
+    lastChoices = top.map(function (r) {
+      return { label: r.t, run: function () { nav(r.h); } };
+    });
     document.querySelectorAll('#wbAssistOut [data-wa-go]').forEach(function (el) {
-      el.addEventListener('click', function () { nav(el.getAttribute('data-wa-go')); });
+      wireChoice(el, function () { nav(el.getAttribute('data-wa-go')); });
     });
     var cb = document.querySelector('#wbAssistOut [data-wa-check]');
     if (cb) cb.addEventListener('click', function () { runCheck('检查一下'); });
@@ -1059,6 +1167,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', shell);
   else shell();
   window.WBAssist = {
+    version: '0.5',
     open: toggle,
     close: function () { if (open) toggle(false); },
     ask: handle,

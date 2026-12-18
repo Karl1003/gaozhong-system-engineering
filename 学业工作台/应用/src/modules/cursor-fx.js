@@ -16,6 +16,13 @@
   var TRAIL_W = 3, TRAIL_GLOW = 60;
   var BANDS = 6;
   var UI_SELECTOR = 'input, textarea, select, [contenteditable="true"]';
+  var reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function enabled() {
+    if (document.documentElement.classList.contains('fx-off')) return false;
+    if (document.body && document.body.classList.contains('no-motion')) return false;
+    if (reduceQuery && reduceQuery.matches) return false;
+    return true;
+  }
 
   var host = document.createElement('div');
   host.id = 'cursorFx';
@@ -71,6 +78,7 @@
   }
   document.addEventListener('pointermove', function (e) {
     if (e.pointerType === 'touch') return;
+    if (!enabled()) { host.classList.remove('is-on', 'is-hit'); return; }
     trackPoint(e);
     var pts = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : null;
     (pts && pts.length ? pts : [e]).forEach(function (p) { push(p.clientX, p.clientY); });
@@ -80,6 +88,7 @@
 
   document.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'touch') return;
+    if (!enabled()) return;
     if (e.target && e.target.closest && e.target.closest(UI_SELECTOR)) return;
     seed += 1;
     clicks.push({ x: e.clientX, y: e.clientY, t0: performance.now(), seed: seed });
@@ -172,6 +181,13 @@
 
   function frame() {
     raf = 0;
+    if (!enabled()) {
+      trail = []; clicks = [];
+      host.classList.remove('is-on', 'is-hit');
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clearRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
     var now = performance.now();
     trail = trail.filter(function (p) { return now - p.t <= TRAIL_MS; });
     clicks = clicks.filter(function (c) { return now - c.t0 <= CLICK_LIFE; });

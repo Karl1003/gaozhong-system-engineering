@@ -296,7 +296,7 @@ function progress(){
   return {done, total: state.tasks.length, pct: state.tasks.length ? Math.round(done / state.tasks.length * 100) : 0};
 }
 function toast(msg){
-  const el = document.getElementById('toast');
+  const el = document.getElementById('toast'); if (!el.hasAttribute('aria-live')) { el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); }
   el.textContent = msg; el.classList.add('show');
   clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2600);
 }
@@ -347,7 +347,7 @@ function navigate(view, opts = {}){
   if (opts.boardFocus !== undefined) state.boardFocus = opts.boardFocus;
   location.hash = view;
   render();
-  window.scrollTo({top:0, behavior:'smooth'});
+  window.scrollTo({top:0, behavior:motionBehavior()});
 }
 function setActiveNav(){
   const navView = (state.view === 'periodic' || state.view === 'subject' || state.view === 'subview' || state.view === 'board' || state.view === 'card' || state.view === 'lab' || state.view === 'map' || state.view === 'figures' || state.view === 'topic' || state.view === 'missing') ? 'knowledge' : state.view;
@@ -640,7 +640,7 @@ function openCardPage(id){
   state.view = 'card';
   location.hash = '#/card/' + id;
   render();
-  window.scrollTo({top:0, behavior:'smooth'});
+  window.scrollTo({top:0, behavior:motionBehavior()});
 }
 function openBoardPage(id){
   if (!boardById(id)) return;
@@ -648,7 +648,7 @@ function openBoardPage(id){
   state.view = 'board';
   location.hash = '#/board/' + id;
   render();
-  window.scrollTo({top:0, behavior:'smooth'});
+  window.scrollTo({top:0, behavior:motionBehavior()});
 }
 function openSubject(code){
   if (!SUBJECT_CODE[code]) return;
@@ -658,7 +658,7 @@ function openSubject(code){
   state.view = 'subject';
   location.hash = '#/subject/' + code;
   render();
-  window.scrollTo({top:0, behavior:'smooth'});
+  window.scrollTo({top:0, behavior:motionBehavior()});
 }
 function renderRight(){
   const p = progress(), m = methodOfDay();
@@ -808,10 +808,13 @@ function moduleCtx(){
     }
   };
 }
+function captureFocusKey(host){ const a = document.activeElement; if (!a || !host.contains(a) || !a.dataset) return ''; const esc = v => (window.CSS && CSS.escape) ? CSS.escape(String(v)) : String(v).replace(/["\\]/g, '\\$&'); const at = (k, v) => '[' + k + '="' + esc(v) + '"]'; if (a.dataset.action) return at('data-action', a.dataset.action) + (a.dataset.id ? at('data-id', a.dataset.id) : ''); if (a.dataset.prAct) return at('data-pr-act', a.dataset.prAct) + (a.dataset.key ? at('data-key', a.dataset.key) : '') + (a.dataset.source ? at('data-source', a.dataset.source) : ''); return a.id ? '#' + esc(a.id) : ''; }
+function motionBehavior(){ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }
 function render(){
   setActiveNav();
   document.querySelector('.app').classList.toggle('overview-mode', state.view === 'today');
   const host = document.getElementById('view');
+  const routeSig = location.hash || state.view, routeChanged = lastRenderedView !== state.view || lastRenderedSig !== routeSig, refocus = routeChanged ? '' : captureFocusKey(host); if (!routeChanged) host.classList.remove('view-enter');
   const mod = (window.WB && WB.registry && WB.registry.has(state.view)) ? WB.registry.get(state.view) : null;
   if (mod && mod.lifecycle && typeof mod.lifecycle.mount === 'function') {
     unmountCurrentModule(host);
@@ -824,14 +827,11 @@ function render(){
     if (mountedModuleId) unmountCurrentModule(host);
     host.innerHTML = missingModuleHtml(state.view === 'today' ? '总览' : state.view);
   }
-  const routeSig = location.hash || state.view;
-  if (lastRenderedView !== state.view || lastRenderedSig !== routeSig) {
-    host.classList.remove('view-enter');
-    void host.offsetWidth;
-    host.classList.add('view-enter');
-    lastRenderedView = state.view;
-    lastRenderedSig = routeSig;
+  if (routeChanged) {
+    host.classList.remove('view-enter'); void host.offsetWidth; host.classList.add('view-enter');
+    clearTimeout(host.__viewEnterTimer); host.__viewEnterTimer = setTimeout(() => host.classList.remove('view-enter'), 950); lastRenderedView = state.view; lastRenderedSig = routeSig;
   }
+  if (refocus) { const target = host.querySelector(refocus); if (target && typeof target.focus === 'function') target.focus({ preventScroll: true }); }
   renderRight();
   if (window.WBSettings && WBSettings.reveal) WBSettings.reveal();
   if (state.view === 'periodic') applyPeriodicFilter();
@@ -1049,7 +1049,7 @@ function openTool(id){
   render();
   setTimeout(() => {
     const box = document.getElementById('toolEmbed');
-    if (box) box.scrollIntoView({behavior:'smooth', block:'start'});
+    if (box) box.scrollIntoView({behavior:motionBehavior(), block:'start'});
   }, 60);
 }
 function floatToolUrl(id){
@@ -1104,7 +1104,7 @@ function openBuildTable(dom){
     if (!node) { toast('这张表还没落到页内，先按板块名查'); return; }
     const fold = node.closest('details.build-bt');
     if (fold) fold.open = true;
-    node.scrollIntoView({behavior:'smooth', block:'center'});
+    node.scrollIntoView({behavior:motionBehavior(), block:'center'});
     node.classList.add('focus');
   }, 90);
 }

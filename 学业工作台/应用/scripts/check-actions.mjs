@@ -28,6 +28,13 @@ for (const f of files) {
     const raw = (m[1] ?? m[2] ?? m[3] ?? '').trim();
     if (!raw || raw.includes('${')) continue;
     if ((m[3] || '').trim()) continue;
+    if (/[+?]/.test(raw)) {
+      /* 拼接/三元里只取字面动作名逐个核对（如 device-input 的 review-remember/forget） */
+      for (const n of raw.matchAll(/'([a-z][a-z0-9-]*)'/g)) {
+        if (!emitted.has(n[1])) emitted.set(n[1], path.relative(ROOT, f));
+      }
+      continue;
+    }
     if (!emitted.has(raw)) emitted.set(raw, path.relative(ROOT, f));
   }
   for (const m of txt.matchAll(/data-nav=(?:"([^"]*)"|'([^']*)')/g)) {

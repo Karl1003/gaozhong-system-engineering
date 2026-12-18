@@ -64,14 +64,17 @@ html[data-base="kraft"] .app[data-base] { background: transparent; }
 #cf-fab, #cf-panel { display: none !important; }
 
 /* ---------- 3. 统一底板：内容区是一块板，卡片浮在板上 ---------- */
+/* 同心圆角硬规则：内圆角 = 外圆角 − 边距；外圈 .page 与内圈主容器必须同步换算。
+   主容器取 var(--radius)，边距 = 1px 描边 + var(--wb-page-pad)，故外圈 = 内圈 + 边距。 */
 .page {
+  --wb-page-pad: 16px;
   position: relative;
   z-index: var(--z-board);
   isolation: isolate;
   background: color-mix(in srgb, var(--panel) 62%, var(--bg));
   border: 1px solid color-mix(in srgb, var(--line) 88%, transparent);
-  border-radius: calc(var(--radius, 12px) + 6px);
-  padding: 16px;
+  border-radius: calc(var(--radius, 12px) + var(--wb-page-pad) + 1px);
+  padding: var(--wb-page-pad);
   margin-top: 8px;
   box-shadow: var(--elev-1);
 }
@@ -80,8 +83,12 @@ body[data-theme="light"] .page {
   border-color: color-mix(in srgb, var(--line) 82%, transparent);
 }
 .page.overview { gap: 16px; }
+/* 同心圆角：.page 的直接主容器统一取内圆角 var(--radius)，与 .page 外圈严格同心。 */
+.page > :is(.overview-hero, .periodic-hero, .periodic-scroll, .pr-toolbar, .pr-source, .pr-side-card, .kn-browse, .kn-node, .logic-entry, .logic-card, .tri-overview, .tri-rail, .card) {
+  border-radius: var(--radius, 12px);
+}
 @media (max-width: 760px) {
-  .page { border-radius: calc(var(--radius, 12px) + 4px); padding: 12px; }
+  .page { --wb-page-pad: 12px; border-radius: calc(var(--radius, 12px) + var(--wb-page-pad) + 1px); padding: var(--wb-page-pad); }
 }
 /* 320–430：门厅眉标允许折行，禁止被 overflow 裁掉 */
 @media (max-width: 430px) {
@@ -347,21 +354,8 @@ body .overview-hero { border-radius: calc(var(--radius, 12px) + 6px); }
 body .btn,
 body .pin-tile { border-radius: calc(var(--radius, 12px) * .72); }
 
-/* ---------- 13. 真实动效：进场 / 微交互 / 视差 ---------- */@keyframes wbBlockIn {
-  from { opacity: 0; transform: translate3d(0, 26px, 0) scale(.978); }
-  60%  { opacity: 1; }
-  to   { opacity: 1; transform: none; }
-}
-
-/* 进场编排：JS 只给真实页面块加 .wb-reveal，设置面板不参与 */
-body.wb-kinetic .wb-reveal {
-  opacity: 0;
-  transform-origin: 50% 12%;
-}
-body.wb-kinetic .wb-reveal.in {
-  animation: wbBlockIn .62s cubic-bezier(.16, 1, .3, 1) both;
-  animation-delay: calc(var(--wb-i, 0) * 46ms);
-}
+/* ---------- 13. 真实动效：进场 / 微交互 / 视差 ---------- */
+body.wb-kinetic .wb-reveal { transform-origin: 50% 12%; }
 body:not(.wb-kinetic) .page { animation: none !important; }
 
 /* 三维层次：画布给透视，容器保持 3D，标题层在前、卡片层居中、错列卡片前后错开。
@@ -528,23 +522,22 @@ html[data-base="kraft"] .page { background: color-mix(in srgb, var(--panel) 84%,
 @keyframes wbDetailIn { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: none; } }
 @keyframes wbBarGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-/* 旧版仅给 .wb-reveal 挂 opacity:0；新版改为一律可见，仅用 backwards 动画，JS 未接上也不会丢内容 */
-body.wb-kinetic .wb-reveal { opacity: 1; }
-body.wb-kinetic .wb-reveal.in { animation: none !important; }
+/* 进场动画只在路由切换的瞬态窗口（#view.view-enter，约 950ms）内生效；同视图数据重绘不重播 */
+body.wb-kinetic #view.view-enter .wb-reveal { opacity: 1; }
 body.wb-kinetic .page > * { animation: none; }
 body.wb-kinetic #view.view-enter .page { animation: wbPageIn 430ms cubic-bezier(.16, 1, .3, 1) backwards; }
 body.wb-kinetic #view.view-enter .page > * { animation-name: wbBlockIn; animation-duration: 540ms; animation-timing-function: cubic-bezier(.16, 1, .3, 1); animation-fill-mode: backwards; animation-delay: calc(var(--wb-i, 0) * 42ms); }
 body.wb-kinetic #view.view-enter .page > .page-head,
 body.wb-kinetic #view.view-enter .page > .section-title { animation-name: wbHeadIn; animation-duration: 500ms; animation-delay: 0ms; }
-body.wb-kinetic .wb-reveal { animation-name: wbBlockIn; animation-duration: 540ms; animation-timing-function: cubic-bezier(.16, 1, .3, 1); animation-fill-mode: backwards; animation-delay: calc(var(--wb-i, 0) * 42ms); }
-body.wb-kinetic .wb-reveal.card,
-body.wb-kinetic .wb-reveal.pin-tile,
-body.wb-kinetic .wb-reveal.method-card,
-body.wb-kinetic .wb-reveal.tool-card,
-body.wb-kinetic .wb-reveal.board-card,
-body.wb-kinetic .wb-reveal.kn-node,
-body.wb-kinetic .wb-reveal.sv-item,
-body.wb-kinetic .wb-reveal.tp-card { animation-name: wbCardIn; animation-duration: 470ms; animation-delay: calc(var(--wb-i, 0) * 34ms); }
+body.wb-kinetic #view.view-enter .wb-reveal { animation-name: wbBlockIn; animation-duration: 540ms; animation-timing-function: cubic-bezier(.16, 1, .3, 1); animation-fill-mode: backwards; animation-delay: calc(var(--wb-i, 0) * 42ms); }
+body.wb-kinetic #view.view-enter .wb-reveal.card,
+body.wb-kinetic #view.view-enter .wb-reveal.pin-tile,
+body.wb-kinetic #view.view-enter .wb-reveal.method-card,
+body.wb-kinetic #view.view-enter .wb-reveal.tool-card,
+body.wb-kinetic #view.view-enter .wb-reveal.board-card,
+body.wb-kinetic #view.view-enter .wb-reveal.kn-node,
+body.wb-kinetic #view.view-enter .wb-reveal.sv-item,
+body.wb-kinetic #view.view-enter .wb-reveal.tp-card { animation-name: wbCardIn; animation-duration: 470ms; animation-delay: calc(var(--wb-i, 0) * 34ms); }
 
 /* 页头识别条、章节标记、导航当前项的可见动效 */
 body.wb-kinetic #view.view-enter .page-head::after { animation: wbRuleIn 620ms cubic-bezier(.16, 1, .3, 1) backwards; }
@@ -634,4 +627,38 @@ html.fx-off #wbAssist .wa-wave i { animation: none !important; opacity: 1 !impor
   body.wb-micro #wbAssist .wa-btn,
   body.wb-micro #wb-export-panel .xp-go,
   body.wb-micro #wb-export-panel .xp-copy { transition: none !important; }
+}
+
+
+/* ---------- 15. 动效降噪与场景微交互（2026-12-18 人机连接线增补） ---------- */
+/* 同视图数据更新不重播页面进场：进场窗口由 #view.view-enter 瞬态类控制（app.js 约 950ms 后摘除） */
+body.wb-kinetic #view:not(.view-enter) .page { animation: none; }
+body.wb-kinetic #view:not(.view-enter) .wb-reveal { animation: none; }
+body:not(.wb-kinetic) .page > * { animation: none !important; }
+
+/* 浮层：抽屉与遮罩自右侧进入，取代 app-inline 的常驻 slide */
+@keyframes wbScrimIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wbDrawerIn { from { opacity: 0; transform: translate3d(26px, 0, 0); } to { opacity: 1; transform: none; } }
+body .drawer-panel { animation: none; }
+body.wb-kinetic .drawer.show { animation: wbScrimIn 180ms ease backwards; }
+body.wb-kinetic .drawer.show .drawer-panel { animation: wbDrawerIn 260ms cubic-bezier(.16, 1, .3, 1) backwards; }
+
+/* 题库：判定与解析出现时只动结果块，不整页重排 */
+@keyframes wbVerdictIn { from { opacity: 0; transform: translate3d(0, 8px, 0) scale(.985); } to { opacity: 1; transform: none; } }
+body.wb-kinetic #view .pr-result { animation: wbVerdictIn 260ms cubic-bezier(.16, 1, .3, 1) backwards; }
+body.wb-kinetic #view .pr-answer { animation: wbDetailIn 280ms cubic-bezier(.16, 1, .3, 1) backwards; }
+body.wb-micro #view .pr-opt-key { transition: transform 160ms cubic-bezier(.16, 1, .3, 1); }
+body.wb-micro #view .pr-opt.is-picked .pr-opt-key { transform: scale(1.08); }
+
+/* 指针特效受动效总开关与系统减弱动效约束 */
+html.fx-off #cursorFx,
+body.no-motion #cursorFx { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  #cursorFx { display: none !important; }
+  body.wb-kinetic .drawer.show,
+  body.wb-kinetic .drawer.show .drawer-panel,
+  body.wb-kinetic #view .pr-result,
+  body.wb-kinetic #view .pr-answer { animation: none !important; }
+  body.wb-micro #view .pr-opt-key { transition: none !important; }
 }

@@ -453,7 +453,7 @@
         st.revealed = {};
         saveLast(st);
         paint(root, ctx);
-        root.querySelector('.pr-page') && root.querySelector('.pr-page').scrollIntoView({ block: 'start', behavior: 'smooth' });
+        root.querySelector('.pr-page') && root.querySelector('.pr-page').scrollIntoView({ block: 'start', behavior: motionBehavior() });
         return;
       }
     }

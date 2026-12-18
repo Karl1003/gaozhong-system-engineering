@@ -7,7 +7,7 @@ import wave
 MODEL_DIR = os.environ.get("WB_ASR_MODEL", r"D:\Tools\models\fw-small")
 PROMPT = os.environ.get(
     "WB_ASR_PROMPT",
-    "学业工作台口令：打开解行相应，巧传成范，法依程式，配图库，逻辑地图，练习说明，学情，总览，检查一下，今天该干什么，哪有离子反应，化学第三章第二节。",
+    "学业工作台口令：打开解行相应，巧传成范，法依程式，配图库，逻辑地图，真实题库，学情，总览，检查一下，今天该干什么，哪有离子反应，记速记，速记，错题，疑问，待办，复盘，要点，化学第三章第二节。",
 )
 HALLUCINATIONS = (
     "字幕由",

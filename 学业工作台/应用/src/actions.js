@@ -75,7 +75,7 @@ function handleAction(el){
     window.__bibeiFilter = 'all';
     try { if (location.hash !== '#/subject/' + code + '/recite') history.pushState(null, '', '#/subject/' + code + '/recite'); } catch (error) {}
     render();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: motionBehavior() });
     return;
   }
   if (action === 'toggle-kn-browse') {
@@ -284,7 +284,7 @@ function handleAction(el){
       if (!card) { toast('这一板块还没落到页内'); return; }
       const fold = card.querySelector('details.build-bt');
       if (fold) fold.open = true;
-      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.scrollIntoView({ behavior: motionBehavior(), block: 'center' });
       card.classList.add('focus');
     }, 150);
     return;
@@ -373,7 +373,7 @@ function handleAction(el){
     if (det) det.open = true;
     card.querySelectorAll('.note-list li.on').forEach(x => x.classList.remove('on'));
     const li = card.querySelector('#n-' + el.dataset.k + '-' + el.dataset.i);
-    if (li) { li.classList.add('on'); li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    if (li) { li.classList.add('on'); li.scrollIntoView({ block: 'nearest', behavior: motionBehavior() }); }
     return;
   }
   if (action === 'open-board-page') { openBoardPage(el.dataset.id); return; }
@@ -450,7 +450,7 @@ function handleAction(el){
     scope.querySelectorAll('button.logic-dir').forEach(b => b.classList.toggle('is-on', b === el));
     panel.classList.add('logic-flash');
     setTimeout(() => panel.classList.remove('logic-flash'), 900);
-    panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    panel.scrollIntoView({ behavior: motionBehavior(), block: 'center' });
     return;
   }
   if (action === 'next-method') { state.methodCursor++; render(); return; }

@@ -26,7 +26,7 @@
 | 项 | 值 |
 |---|---|
 | GitHub 用户名 | `Karl1003` |
-| 提交用邮箱 | `2172408558@qq.com` |
+| 提交用邮箱 | `example@users.noreply.github.com` |
 | 登录状态 | 已登录（Windows 凭据管理器存有 `api.github.com/Karl1003`） |
 
 **已登录的意思**：推送时不会让你反复输密码，Desktop 自己管凭据。

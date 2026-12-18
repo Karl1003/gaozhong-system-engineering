@@ -39,6 +39,15 @@ for (const [key, c] of Object.entries(quiz.chunks || {})) {
 if (!fs.existsSync(path.join(APP, 'data', 'quiz-index.js'))) fails.push('缺少 data/quiz-index.js');
 const html = fs.readFileSync(path.join(APP, 'index.html'), 'utf8');
 if (/data\/quiz\/[^"']+\.js/.test(html)) fails.push('index.html 不得同步加载题库分片');
+const EXAM_SHARD_MAX = 300_000;
+const examShards = fs.readdirSync(path.join(APP, 'data', 'subview')).filter((n) => /^exam-[A-Z]{2}\.js$/.test(n)).sort();
+const examSubjects = ['SX', 'WL', 'HX', 'SW', 'YW', 'YY'];
+for (const s of examSubjects) if (!examShards.includes(`exam-${s}.js`)) fails.push(`缺少考试分片 data/subview/exam-${s}.js`);
+for (const f of examShards) {
+  const b = fs.statSync(path.join(APP, 'data', 'subview', f)).size;
+  if (b > EXAM_SHARD_MAX) fails.push(`${f} ${b} B 超单片上限 ${EXAM_SHARD_MAX} B`);
+}
+
 const staleBank = path.join(APP, 'data', 'quiz-bank.js');
 const staleDir = path.join(APP, 'data', 'quiz-bank');
 if (fs.existsSync(staleBank)) fails.push('残留过期生成物 data/quiz-bank.js，应删除');
@@ -52,6 +61,7 @@ const heavy = Object.entries(data)
 
 for (const f of fails) console.log('FAIL ' + f);
 console.log(`data.js ${(bytes / 1024).toFixed(0)} KB，编译+解析 ${ms.toFixed(1)} ms；真实题库 ${total} 题，${chunks.length} 个按需分片`);
+console.log(`考试分片 ${examShards.length} 个，单片上限 ${EXAM_SHARD_MAX} B：` + examShards.map((n) => `${n.replace(/^exam-|\.js$/g, '')} ${(fs.statSync(path.join(APP, 'data', 'subview', n)).size / 1024).toFixed(0)} KB`).join('、'));
 console.log('重块：' + (heavy.map((x) => `${x.k} ${x.kb} KB`).join('、') || '无'));
 console.log(`check-budget：${fails.length ? 'FAIL ' + fails.length : 'PASS'}`);
 process.exit(fails.length ? 1 : 0);

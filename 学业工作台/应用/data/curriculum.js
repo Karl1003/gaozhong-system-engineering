@@ -14,7 +14,7 @@ window.WB_CURRICULUM = {
       { s: 'HX', chap: '物质及其变化：分类、离子反应', board: '物质分类', method: 'se.six-questions', todo: '写 5 个离子方程式，逐个查电荷与原子守恒' },
       { s: 'SW', chap: '走近细胞、组成细胞的分子', board: '细胞与分子', method: 'se.five-step', todo: '用一张纸默写细胞学说三条与水的两种存在形式' },
       { s: 'YW', chap: '必修上 第一、二单元（现代诗与散文）', board: '现代文阅读', method: 'se.seven-elements', todo: '选一篇散文，写出它的线索与情感转折点' },
-      { s: 'YY', chap: '必修一 Unit 1—2', board: '词汇·语法', method: 'logic.eight-ring', todo: '20 个单元词造句，每句标时态' },
+      { s: 'YY', chap: '必修一 Welcome Unit—Unit 2', board: '词汇·语法', method: 'logic.eight-ring', todo: '用 Welcome Unit 的情绪词与学习策略词各写 3 句，标出基本句型' },
       { s: 'LJ', chap: '逻辑与思维：形式逻辑四律', board: '形式逻辑', method: 'logic.four-laws', todo: '找 3 句日常话，指出它违反了哪一律' }
     ],
     10: [

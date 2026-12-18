@@ -188,6 +188,22 @@
       ]
     },
     {
+      "id": "subtab.exam",
+      "kind": "subtab",
+      "name": "考试视图",
+      "role": "考试事实层：答题格式 / 考点对比 / 知识表",
+      "source": "应用/src/modules/subview.js",
+      "data": "应用/data/subview",
+      "entry": "index.html#/subject/SX/exam",
+      "style": "工作台内 .sv-* 令牌；不再有独立页面令牌",
+      "acceptance": [
+        "在 #/subject/<code>/exam 内页渲染，不开新窗口、不嵌子台 iframe",
+        "按需载入 data/subview/exam-<code>.js，单科分片不超过 300000 B",
+        "事实源只读 content/exam/{format,contrast,tables}.json，计数进入 content/manifest.json",
+        "不引用 子台/、子台数据/、shadow/"
+      ]
+    },
+    {
       "id": "tool.console",
       "data": "工具链/巧传成范/site",
       "kind": "tool",

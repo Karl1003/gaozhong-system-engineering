@@ -10,9 +10,9 @@
  ],
  "counts": {
   "subjects": 6,
-  "chapters": 34,
-  "sections": 152,
-  "nodes": 904
+  "chapters": 35,
+  "sections": 158,
+  "nodes": 947
  },
  "subjects": [
   {
@@ -5318,6 +5318,316 @@
    "name": "英语",
    "book": "必修第一册",
    "chapters": [
+    {
+     "id": "YY-C0",
+     "title": "WELCOME UNIT",
+     "sections": [
+      {
+       "id": "YY-0-1",
+       "no": "",
+       "title": "Listening and Speaking",
+       "file": "英语/节-0-1-Listening and Speaking.md",
+       "nodes": [
+        {
+         "k": "Listening and Speaking",
+         "v": ""
+        },
+        {
+         "k": "话题：Get to know new people",
+         "v": ""
+        },
+        {
+         "k": "地点：classroom / lecture hall / registration office",
+         "v": ""
+        },
+        {
+         "k": "活动：Match the pictures with the sentences",
+         "v": ""
+        },
+        {
+         "k": "活动：Describe what the people in the pictures are doing",
+         "v": ""
+        },
+        {
+         "k": "功能：正式与非正式场合的打招呼与自我介绍",
+         "v": ""
+        },
+        {
+         "k": "语音：Pronunciation — 元音字母 A, E, I, O, U 的读音",
+         "v": ""
+        },
+        {
+         "k": "产出：听辨场景并作自我介绍",
+         "v": ""
+        }
+       ],
+       "up": [
+        "初中英语日常问候与自我介绍。",
+        "本册英语学习的起点（Welcome Unit）。"
+       ],
+       "down": [
+        "Reading and Thinking《First Impressions》高中第一天感受。",
+        "Reading for Writing 写学生档案时用到自我介绍。"
+       ],
+       "errors": [
+        "registration office 指报名／注册处，lecture hall 指报告厅，不要按字面直译成“讲座大厅”。",
+        "student ID card 是学生证；I'd like to have... 是礼貌表达意愿，别说 I want to have...。",
+        "正式场合（formal situations）用语更礼貌，如 Glad to meet you, too. 与日常 hi 的口语分寸要区分。",
+        "元音字母 A/E/I/O/U 在不同单词中可读长音或短音（grade / map），不能只按字母名读。"
+       ]
+      },
+      {
+       "id": "YY-0-2",
+       "no": "",
+       "title": "Reading and Thinking",
+       "file": "英语/节-0-2-Reading and Thinking.md",
+       "nodes": [
+        {
+         "k": "阶段1",
+         "v": "语篇：First Impressions（Han Jing's World）"
+        },
+        {
+         "k": "阶段2",
+         "v": "话题：Describe your first senior high school day"
+        },
+        {
+         "k": "阶段3",
+         "v": "活动：Draw pictures to show Han Jing's feelings"
+        },
+        {
+         "k": "阶段4",
+         "v": "结构：按时间梳理 7:00 a.m. / 12:30 p.m. / 5:32 p.m. / 10:29 p.m."
+        },
+        {
+         "k": "阶段5",
+         "v": "情绪词：happy, anxious, excited, annoyed, frightened"
+        },
+        {
+         "k": "阶段6",
+         "v": "词汇：senior high school, anxious, impression, concentrate on, experiment"
+        },
+        {
+         "k": "阶段7",
+         "v": "产出：描述自己的高中第一天"
+        }
+       ],
+       "up": [
+        "Listening and Speaking 的问候与校园场景词汇。",
+        "初中记叙文按时间顺序记事的阅读经验。"
+       ],
+       "down": [
+        "Discovering Useful Structures 从本课提炼基本句型。",
+        "Reading for Writing 用第一人称写自己的学生档案。"
+       ],
+       "errors": [
+        "anxious 是“焦虑的”，impression 是“印象”，make a good first impression 是“留下好印象”。",
+        "concentrate on 后接名词或动名词；文中没有集中注意力是因为同学一直讲话（couldn't concentrate on the experiment）。",
+        "情感曲线按时间抓：早上 worried / anxious → 数学课老师友善 → 化学实验课被同桌打扰 annoyed → 晚上自信 confident，不能混成一条直线。",
+        "frightened 比 worried 程度重；文中最后说 I didn't feel awkward or frightened at all，是转折后的回顾。"
+       ]
+      },
+      {
+       "id": "YY-0-3",
+       "no": "",
+       "title": "Discovering Useful Structures",
+       "file": "英语/节-0-3-Discovering Useful Structures.md",
+       "nodes": [
+        {
+         "k": "Discovering Useful Structures",
+         "v": ""
+        },
+        {
+         "k": "语法：Analyse basic sentence structures",
+         "v": ""
+        },
+        {
+         "k": "句型：SV / SVO / SP / SV IO DO / SVOC / SVA / SVOA / There be",
+         "v": ""
+        },
+        {
+         "k": "成分：S 主语、V 谓语、O 宾语、P 表语、A 状语、DO 直接宾语、IO 间接宾语、C 宾语补足语",
+         "v": ""
+        },
+        {
+         "k": "活动：Read the sentences and analyse the structures",
+         "v": ""
+        },
+        {
+         "k": "活动：Read the passage and analyse the underlined sentences",
+         "v": ""
+        },
+        {
+         "k": "产出：辨认基本句型并仿写",
+         "v": ""
+        }
+       ],
+       "up": [
+        "Reading and Thinking 课文中的句子作为分析语料。",
+        "初中基本的句子成分知识（主谓宾）。"
+       ],
+       "down": [
+        "Reading for Writing 写作时检查句子结构是否完整。",
+        "Listening and Talking 中学习策略句子的表达。"
+       ],
+       "errors": [
+        "There be 句型归入基本句型单列，不能把 there 当主语；真正的主语在 be 后。",
+        "SVOC 中 O 与 C 之间有逻辑主谓关系（find most classmates friendly and helpful），不要漏掉 C。",
+        "SVOA 里及物动词后先接宾语再接状语（had my first maths class at senior high school），状语位置不改变成分判断。",
+        "双宾语 SV IO DO 常见 give/tell/buy 类动词，IO 指人、DO 指物，别把两个宾语当成并列宾语。"
+       ]
+      },
+      {
+       "id": "YY-0-4",
+       "no": "",
+       "title": "Listening and Talking",
+       "file": "英语/节-0-4-Listening and Talking.md",
+       "nodes": [
+        {
+         "k": "Listening and Talking",
+         "v": ""
+        },
+        {
+         "k": "话题：Reflect on your learning styles and strategies",
+         "v": ""
+        },
+        {
+         "k": "活动：Rate the learning methods in the questionnaire",
+         "v": ""
+        },
+        {
+         "k": "活动：Listen and tick what Li Ming likes to do",
+         "v": ""
+        },
+        {
+         "k": "词汇：work in groups, take notes, use flash cards, make mind maps, keep a learning diary",
+         "v": ""
+        },
+        {
+         "k": "活动：Discuss questions about learning strategies with a partner",
+         "v": ""
+        },
+        {
+         "k": "产出：说出并分享自己的学习策略",
+         "v": ""
+        }
+       ],
+       "up": [
+        "Reading and Thinking 中 Han Jing 的学习经历。",
+        "初中已有的英语学习方法体验。"
+       ],
+       "down": [
+        "Building Up Your Vocabulary 的学习建议（Know yourself / Use the right strategy / Decide on what you want to learn）。",
+        "Reading for Writing 学生档案里的 Learning style 一栏。"
+       ],
+       "errors": [
+        "listen to the teacher and take notes、watch videos、use flash cards、make mind maps、keep a learning diary 是并列策略，听音时抓动词短语。",
+        "learning style（学习风格）与 learning strategy（学习策略）不同：先了解自己是哪种类型，再选方法。",
+        "rate 表示按星标自评，不是“评分给别人”；评价自己的方法时要读清每一句的行为描述。",
+        "exchange learning experience 中 exchange 是“交流”，不是“交换物品”。"
+       ]
+      },
+      {
+       "id": "YY-0-5",
+       "no": "",
+       "title": "Reading for Writing",
+       "file": "英语/节-0-5-Reading for Writing.md",
+       "nodes": [
+        {
+         "k": "话题：Write a student profile",
+         "v": ""
+        },
+        {
+         "k": "活动：Read the student profiles and discuss the questions",
+         "v": ""
+        },
+        {
+         "k": "语篇：Ann（15, Lakeside High School）与 Thando（16, South Hill High School）",
+         "v": ""
+        },
+        {
+         "k": "结构：Name / Age / Grade / School / Personality / Favourite subject / Learning style / Hobbies / Future plans and dreams",
+         "v": ""
+        },
+        {
+         "k": "活动：Complete the outline, draft, exchange drafts and revise",
+         "v": ""
+        },
+        {
+         "k": "产出：写一份学生档案并互评修改",
+         "v": ""
+        }
+       ],
+       "up": [
+        "Listening and Speaking 的自我介绍句型和本单元情绪／性格形容词。",
+        "Reading and Thinking 第一人称叙述的写法。"
+       ],
+       "down": [
+        "Building Up Your Vocabulary 词汇在写作中的应用。",
+        "后续单元的应用文写作（如书信、简介）。"
+       ],
+       "errors": [
+        "profile 是“简介／档案”，student profile 不是“学生档案袋”，要写成连贯语篇而非只填表。",
+        "checklist 五问：印象、要点齐全、结构正确、句子大写、拼写无误，互评时逐条对照，不能只写一句“写得好”。",
+        "outline 列出了九个要点，起草时不要漏掉 Learning style 与 Future plans and dreams。",
+        "交换草稿是 exchange drafts，给反馈要具体（哪句、改什么），不是只打勾。"
+       ]
+      },
+      {
+       "id": "YY-0-6",
+       "no": "",
+       "title": "Building Up Your Vocabulary",
+       "file": "英语/节-0-6-Building Up Your Vocabulary.md",
+       "nodes": [
+        {
+         "k": "Building Up Your Vocabulary",
+         "v": ""
+        },
+        {
+         "k": "活动：Match the pictures with the best adjectives and describe them",
+         "v": ""
+        },
+        {
+         "k": "活动：Match the verbs with the nouns and make sentences",
+         "v": ""
+        },
+        {
+         "k": "词汇：anxious, awkward, annoyed, frightened, confident, curious, excited",
+         "v": ""
+        },
+        {
+         "k": "词汇：exchange, register (for), design, explore, give a lecture, take notes, take a class",
+         "v": ""
+        },
+        {
+         "k": "策略：Know yourself / Use the right strategy / Decide on what you want to learn",
+         "v": ""
+        },
+        {
+         "k": "活动：Rewrite the underlined parts with the new words",
+         "v": ""
+        },
+        {
+         "k": "产出：用本单元新词完成句子与段落",
+         "v": ""
+        }
+       ],
+       "up": [
+        "Reading and Thinking 和 Listening and Talking 中的情绪词与学习策略词。",
+        "Reading for Writing 中介绍性格与学习风格的表达。"
+       ],
+       "down": [
+        "本册后续各单元的词汇积累与句子输出。",
+        "Listening and Talking 中对学习策略的反思。"
+       ],
+       "errors": [
+        "make a mistake 是“犯错”，不是“制造错误”；What if I make a mistake? 表示“要是犯错怎么办”。",
+        "register for a class 是“报名课程”，register 作动词后面常接 for；registration 是其名词形式（registration office）。",
+        "explore the world 是“探索世界”；concentrate on 后接名词或动名词，不能接 to do。",
+        "形容词辨析：awkward 尴尬、annoyed 恼火、frightened 害怕、confident 自信，用错程度与语义会偏。"
+       ]
+      }
+     ]
+    },
     {
      "id": "YY-C1",
      "title": "UNIT 1 TEENAGE LIFE",

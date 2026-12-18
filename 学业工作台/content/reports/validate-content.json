@@ -1,7 +1,7 @@
 {
   "schemaVersion": "content/v1",
   "kind": "content-manifest",
-  "generatedAt": "2026-12-18T03:05:34.537Z",
+  "generatedAt": "2026-12-18T13:43:31.984Z",
   "source": {
     "knowledge": "学业工作台-数据-v3.8.11.json",
     "build": "建设区/AI主题全景.html",
@@ -20,7 +20,10 @@
     "sections": 52,
     "quicklook": 1,
     "methods": 18,
-    "tools": 17
+    "tools": 17,
+    "examFormat": 27,
+    "examContrast": 396,
+    "examTables": 68
   },
   "quarantine": {
     "status": "quarantined",
@@ -72,6 +75,11 @@
     "YY-B06": "sha256:a0aeca1a8b9332cc21f026e7381ab903fecc40b00d0ec80a3b061b60b4163ed4",
     "YY-B07": "sha256:2765b2e780189e7542816304a78d4412538659253fcd989bc999bc823110c3e4",
     "YY-B08": "sha256:e8d69c79b64763a99fc717893dd22ecc062a6688e7b412da7c736269279f73a5"
+  },
+  "examHashes": {
+    "format": "sha256:91f7794e576424075e852ac3c1a11b4798fb8bd8c22d799800a4725bbebeb985",
+    "contrast": "sha256:da43ecdab6b2d44c7331897d402d0c2ec4b7c2d00ed30ce4084d6e5d07f9d6e2",
+    "tables": "sha256:268a54f90f224f09e5b7c12c5fb05f1fa3052495bf17699d140825070b116968"
   },
   "status": "m4-indexed",
   "errors": [],

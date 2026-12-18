@@ -143,6 +143,31 @@ counts.methods = methods.methods?.length || 0;
 const tools = read('toolbox/registry.json');
 counts.tools = tools.tools?.length || 0;
 
+const examMeta = {};
+const examHashes = {};
+const examDir = path.join(content, 'exam');
+for (const [key, file, listKey] of [['format', 'format.json', 'items'], ['contrast', 'contrast.json', 'rows'], ['tables', 'tables.json', 'tables']]) {
+  const fp = path.join(examDir, file);
+  if (!fs.existsSync(fp)) { errors.push(`缺少考试事实层 content/exam/${file}`); continue; }
+  const raw = fs.readFileSync(fp);
+  let doc;
+  try { doc = JSON.parse(raw.toString('utf8').replace(/^\uFEFF/, '')); } catch (e) { errors.push(`考试事实层解析失败 ${file}: ${e.message}`); continue; }
+  const list = Array.isArray(doc[listKey]) ? doc[listKey] : null;
+  if (!list) { errors.push(`考试事实层缺少 ${listKey}：${file}`); continue; }
+  if (!doc.schema || !/^workbench\/exam-/.test(doc.schema)) errors.push(`考试事实层 schema 非法：${file}`);
+  if (typeof doc.count === 'number' && doc.count !== list.length) errors.push(`考试事实层 count 不一致：${file} ${doc.count}/${list.length}`);
+  if (doc.sourceSha256 && !/^[0-9a-f]{64}$/.test(doc.sourceSha256)) errors.push(`考试事实层源哈希非法：${file}`);
+  counts['exam' + key.charAt(0).toUpperCase() + key.slice(1)] = list.length;
+  examMeta[key] = { schema: doc.schema, count: list.length };
+  examHashes[key] = 'sha256:' + crypto.createHash('sha256').update(raw).digest('hex');
+}
+if (examMeta.tables && counts.examTables) {
+  const tablesDoc = read('exam/tables.json');
+  const subjectTables = tablesDoc.tables.filter(x => x.code).length;
+  if (typeof tablesDoc.subjectTables === 'number' && tablesDoc.subjectTables !== subjectTables) errors.push(`考试知识表学科数不一致：${tablesDoc.subjectTables}/${subjectTables}`);
+  if (typeof tablesDoc.crossTables === 'number' && tablesDoc.crossTables !== tablesDoc.tables.length - subjectTables) errors.push(`考试知识表交叉表数不一致：${tablesDoc.crossTables}/${tablesDoc.tables.length - subjectTables}`);
+}
+
 const expected = read('manifest.json').counts;
 for (const [k, v] of Object.entries(expected)) if (counts[k] !== v) errors.push(`count ${k}: ${counts[k]} != ${v}`);
 
@@ -150,7 +175,8 @@ const boardHashes = Object.fromEntries(boards.map(b => [b.id, b.hash]));
 const prev = read('manifest.json');
 const stable = Boolean(prev.generatedAt)
   && JSON.stringify(prev.counts) === JSON.stringify(counts)
-  && JSON.stringify(prev.boardHashes) === JSON.stringify(boardHashes);
+  && JSON.stringify(prev.boardHashes) === JSON.stringify(boardHashes)
+  && JSON.stringify(prev.examHashes) === JSON.stringify(examHashes);
 
 const manifest = {
   schemaVersion: 'content/v1',
@@ -165,6 +191,7 @@ const manifest = {
   counts,
   quarantine,
   boardHashes,
+  examHashes,
   status: errors.length ? 'invalid' : 'm4-indexed',
   errors,
   warnings

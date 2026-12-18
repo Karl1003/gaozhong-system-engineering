@@ -176,6 +176,11 @@ function build() {
         ?? (ch.title.match(/第([一二三四五六七八九十\d]+)单元/) ? (cnNum[ch.title.match(/第([一二三四五六七八九十\d]+)单元/)[1]] || +ch.title.match(/第([一二三四五六七八九十\d]+)单元/)[1]) : null)
         ?? (/Unit\s*(\d+)/i.test(ch.title) ? +ch.title.match(/Unit\s*(\d+)/i)[1] : null)
         ?? (/古诗词诵读/.test(ch.title) ? 9 : null);
+      const welcome = /^WELCOME\s*UNIT$/i.test(ch.title);
+      const unitNo = code === 'YY'
+        ? (welcome ? 0 : (/^UNIT\s*(\d+)/i.test(ch.title) ? +ch.title.match(/^UNIT\s*(\d+)/i)[1] : null))
+        : null;
+      const chapId = unitNo != null ? `${code}-C${unitNo}` : `${code}-C${ci + 1}`;
       const sections = secTitles.map((st, si) => {
         const byNum = (chKey != null && files.find(f => new RegExp(`^节-${chKey}-${si + 1}-`).test(f)))
           || files.find(f => new RegExp(`^节-附-${si + 1}-`).test(f))
@@ -183,7 +188,7 @@ function build() {
         const md = byNum ? read(path.join(dirPath, byNum)) : '';
         if (!byNum) warns.push(`${name} / ${ch.title} / ${st}：找不到节文件`);
         return {
-          id: `${code}-${ci + 1}-${si + 1}`,
+          id: unitNo != null ? `${code}-${unitNo}-${si + 1}` : `${code}-${ci + 1}-${si + 1}`,
           no: (st.match(/^([0-9]+[.．][0-9]+|第[一二三四五六七八九十百]+节|Unit\s*\d+|第[一二三四五六七八九十]+单元)/) || [''])[0].replace('．', '.'),
           title: st,
           file: byNum ? `${dir}/${byNum}` : '',
@@ -194,7 +199,7 @@ function build() {
         };
       });
       return {
-        id: `${code}-C${ci + 1}`,
+        id: chapId,
         title: ch.title,
         sections
       };

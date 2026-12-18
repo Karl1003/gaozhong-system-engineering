@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-18",
-  "version": "4.20.0-M5D90",
+  "version": "4.21.0-M5D91",
   "gates": [
     {
       "id": "generated",
@@ -467,9 +467,9 @@ window.WB_ENGINEERING =
     },
     {
       "id": "U-87",
-      "title": "V4 子智能体审计待逐条收口（2026-12-17 立）",
-      "tag": "开",
-      "checkedAt": "2026-12-17（清单已登记，未开始逐条收口）"
+      "title": "V4 子智能体审计待逐条收口（2026-12-17 立，2026-12-18 M5D91 部分收口）",
+      "tag": "半",
+      "checkedAt": "2026-12-18（M5D91；语文另册与英语 Welcome Unit 已修）"
     },
     {
       "id": "U-89",
@@ -488,12 +488,6 @@ window.WB_ENGINEERING =
       "title": "答题格式与外部资料待核（2026-12-17 立）",
       "tag": "开",
       "checkedAt": "2026-12-17（已在考试分栏标待核，未修复来源）"
-    },
-    {
-      "id": "U-93",
-      "title": "考试事实层尚未进内容契约与分片预算（2026-12-17 立）",
-      "tag": "开",
-      "checkedAt": "2026-12-17（事实层已落，契约待补）"
     },
     {
       "id": "U-94",
@@ -517,18 +511,18 @@ window.WB_ENGINEERING =
   "decisions": [
     {
       "date": "2026-12-18",
+      "title": "U-93 考试事实层进契约与预算、U-87 语文另册/英语 Welcome Unit 收口（M5D91）",
+      "decision": "`content/exam/{format,contrast,tables}.json` 纳入 `validate-content` 计数（examFormat/examContrast/examTables）与 `examHashes`；`subtab.exam` 进模块契约，`content/exam/**` 进归属共享；`check-budget` 增 exam 分片单片 300000 B 上限。语文 taxonomy 必修下/选必 28 篇标 `supplementary` 归「另册（非必修上）」默认折叠，保留源；英语逻辑地图补 Welcome Unit 6 节（按教材原文实际小标题），`build-map.mjs` 英语按单元号固定编号（Welcome=0），旧节 id 不变；9 月课表同步 Welcome Unit。"
+    },
+    {
+      "date": "2026-12-18",
+      "title": "用户要求：完成既定任务后出上线包并在 GitHub 开源学业工作台（取消“开源发布不碰”）",
+      "decision": "按用户 2026-12-18 指令，收口可完成的既定工程任务后由 `build-web.ps1 -WithHandoff` 生成本地现行上线包与上线交接；将 GitHub 仓库 Karl1003/gaozhong-system-engineering 设为公开，补 LICENSE 与开源说明，并做一次隐私/本机路径卫生核查；不执行线上部署（线上仍由用户明确发话才上传，每周最多一次）。"
+    },
+    {
+      "date": "2026-12-18",
       "title": "P1 基底第一阶段：双核心进网格、归档休眠兼容与局部特征拆分（M5D90）",
       "decision": "合入 20261218-P1第一阶段补丁，与 M5D88 重叠处逐处对齐而非整文件覆盖：config/bases.js 六套基底加 tier/feature（冷光核、苏维埃波 core；纸、台账、自然、牛皮 archived）；config/settings.js 派生 ACTIVE_BASES，设置网格只渲染 core，归档旧配置显示归档说明，保留 M5D88 的进场编排 42ms 文案；styles/app-inline.css 只追加 P1 台账表格与纸阅读局部块（保留 M5D88 动效改动）；styles/settings.css 采用自适应两核心网格与归档说明样式。"
-    },
-    {
-      "date": "2026-12-18",
-      "title": "跨平台接手层：任何智能体平台按同一入口接手（M5D89）",
-      "decision": "建立跨平台接手层：根 AGENTS.md 为通用入口，本地AGENTS\\接管协议.md 为任何智能体平台接手唯一源（四步、平台矩阵、唯一真相、边界）；平台指针（CodeBuddy、Claude Code、Gemini CLI、Cursor、GitHub Copilot、Trae、Qoder、Cline、Windsurf）只指向 AGENTS.md 与协议；本地AGENTS\\接手卡.json 为压缩上下文图（meta.version 随 VERSION）；本地AGENTS\\工具\\接管体检.ps1 自检环境、核心入口、平台指针、版本一致，-Gates 连 build-all -VerifyIdempotent 与 check-all。"
-    },
-    {
-      "date": "2026-12-18",
-      "title": "单根目录、主线/支线与代码优先（M5D87）",
-      "decision": "唯一工程根（本仓库根，原 E 盘同级材料/归档目录已并入根内）；数据并入根内 `数据收集\\`，归档并入根内 `归档\\`，不再建 E 盘兄弟根目录。主线 = `学业工作台\\应用` + `content` + `本地AGENTS`（可改产品）；支线 = `数据收集\\` 下学科采集/AI采集/平台资源/题库/台账等（只读输入，合入主线须验收）。代码优先：狭义架构与功能 100% 由代码呈现，广义产品至少 80% 功能与呈现由代码承担，非代码只允许原料（教材/题库/采集卡/图片/音频/台账）。同步到 GitHub、Obsidian、CodeBuddy（`CODEBUDDY.md` + `.codebuddy/rules/project.md`）、GitHub Desktop 与桌面快捷方式，只维护一个根。"
     }
   ]
 };

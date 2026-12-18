@@ -2,7 +2,7 @@
   "v": 2,
   "mode": "compact",
   "meta": {
-    "version": "4.20.0-M5D90",
+    "version": "4.21.0-M5D91",
     "updated": "2026-12-18",
     "project": "高中系统工程 · 学业工作台（守中致通）"
   },
@@ -77,13 +77,21 @@
       "id": "n11",
       "t": "X",
       "i": "l",
-      "st": "deferred",
-      "s": "线上保持 4.8.0-M5D77；本地 4.20.0-M5D90；发布/ 当前无现行上线包。"
+      "st": "done",
+      "s": "线上保持 4.8.0-M5D77；本地 4.21.0-M5D91；发布/ 已生成本地现行上线包（未上传部署）；GitHub 仓库已按用户要求开源（公开）。"
     }
   ],
   "rel": [
-    { "from": "n7", "to": "n4", "type": "depends_on" },
-    { "from": "n8", "to": "n2", "type": "references" }
+    {
+      "from": "n7",
+      "to": "n4",
+      "type": "depends_on"
+    },
+    {
+      "from": "n8",
+      "to": "n2",
+      "type": "references"
+    }
   ],
   "handoff": "接手高中系统工程：读 AGENTS.md → 本地AGENTS\\接管协议.md → 本地AGENTS\\上下文入口.md → 现在.md → 未完成.md；在工程根跑 接管体检.ps1，按现在.md 与队列继续。状态都在仓库文件里，不依赖任何平台私有记忆。"
 }

@@ -549,17 +549,17 @@ function textbookTreeHtml(code){
   const tb = tx.textbook || {};
   const books = tb.books || [];
   const unmapped = tb.unmapped || [];
-  return `<div class="card">
-    <div class="taxonomy-meta"><span class="pill blue">${esc(tb.system || '教材待定')}</span><span class="pill ${tb.status==='pending'?'amber':'teal'}">${esc(taxStatusLabel(tb.status))}</span><span class="footnote">${esc(tb.note || '')}</span></div>
-    <div class="tb-books">${books.length ? books.map(b => `
-      <details class="tb-book" open>
-        <summary><b>${esc(b.title)}</b><span>${b.count ? `${b.count} 卡` : ''}${b.entryCount ? `${b.count ? ' · ' : ''}${b.entryCount} 篇` : ''}</span></summary>
-        ${(b.chapters || []).length ? b.chapters.map(ch => `
-          <details class="tb-chapter" open>
+  const bookHtml = (b, open) => `
+      <details class="tb-book"${open ? ' open' : ''}><summary><b>${esc(b.title)}</b><span>${b.count ? `${b.count} 卡` : ''}${b.entryCount ? `${b.count ? ' · ' : ''}${b.entryCount} 篇` : ''}</span></summary>${(b.chapters || []).length ? b.chapters.map(ch => `
+          <details class="tb-chapter"${open ? ' open' : ''}>
             <summary><b>${esc(ch.title)}</b><span>${ch.count ? `${ch.count} 卡` : ''}${ch.entryCount ? `${ch.count ? ' · ' : ''}${ch.entryCount} 篇` : ''}</span></summary>
             <div class="tb-sections">${(ch.sections || []).map(sec => { const entryMode = (sec.entries || []).length && !(sec.cards || []).length; const act = entryMode ? "open-taxon-entries" : "open-taxon-cards"; const label = entryMode ? '篇' : (sec.count || 0); return `<button data-action="${act}" data-code="${esc(code)}" data-book="${esc(b.id)}" data-ch="${esc(ch.id)}" data-sec="${esc(sec.id)}">${esc(sec.title)}<small>${label}</small></button>`; }).join('')}</div>
           </details>`).join('') : `<p class="footnote" style="padding:8px 0 0">本册目录待建；先按知识板块学。</p>`}
-      </details>`).join('') : `<p class="footnote">教材册次尚未建立。</p>`}</div>
+      </details>`; const mainBooks = books.filter(b => !b.supplementary); const suppBooks = books.filter(b => b.supplementary);
+  return `<div class="card">
+    <div class="taxonomy-meta"><span class="pill blue">${esc(tb.system || '教材待定')}</span><span class="pill ${tb.status==='pending'?'amber':'teal'}">${esc(taxStatusLabel(tb.status))}</span><span class="footnote">${esc(tb.note || '')}</span></div>
+    <div class="tb-books">${mainBooks.length ? mainBooks.map(b => bookHtml(b, true)).join('') : `<p class="footnote">教材册次尚未建立。</p>`}</div>
+    ${suppBooks.length ? `<details class="tb-book tb-supp"><summary><b>另册（非必修上）</b><span>${suppBooks.reduce((n, b) => n + (b.entryCount || 0), 0)} 篇</span></summary><p class="footnote" style="margin:8px 0">保留源，不进入必修上日常视图；需要时点开查阅。</p>${suppBooks.map(b => bookHtml(b, false)).join('')}</details>` : ''}
     ${unmapped.length ? `<p class="footnote" style="margin-top:10px">另有 ${unmapped.length} 张卡未归入教材目录；不伪造归属，先用板块视图。</p>` : ''}
   </div>`;
 }

@@ -1,0 +1,39 @@
+name: 工程闸门
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 构建（幂等校验）
+        working-directory: 学业工作台/应用
+        shell: pwsh
+        run: ./scripts/build-all.ps1 -VerifyIdempotent
+
+      - name: 全部闸门
+        working-directory: 学业工作台/应用
+        shell: pwsh
+        run: ./scripts/check-all.ps1

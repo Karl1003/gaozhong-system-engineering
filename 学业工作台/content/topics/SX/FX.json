@@ -298,19 +298,107 @@
       },
       "cells": [
         {
+          "dim": "SX-T-FX-D01",
+          "line": "定义域为 R",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "dim": "SX-T-FX-D02",
+          "line": "k>0 时值域随范围变，需按定义域端点取值",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "dim": "SX-T-FX-D03",
+          "line": "k>0 递增，k<0 递减",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "dim": "SX-T-FX-D05",
+          "line": "k≠0 时图象关于原点中心对称",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "dim": "SX-T-FX-D06",
+          "line": "一次函数无周期",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "dim": "SX-T-FX-D07",
+          "line": "在给定区间端点取最值",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "dim": "SX-T-FX-D08",
+          "line": "令 y=0 解出与 x 轴交点",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
           "dim": "SX-T-FX-D09",
           "line": "过定点 (0,b)；k>0 增、k<0 减",
           "refs": {
             "cards": [],
             "quiz": []
-          }
+          },
+          "gap": [
+            "card",
+            "quiz"
+          ]
         }
       ],
       "gap": [
         "card",
         "quiz",
         "figure"
-      ]
+      ],
+      "deep": {
+        "detail": "一次函数 y=kx+b 的图象是直线，k 定增减、b 定与 y 轴交点。",
+        "pitfalls": [
+          "k 为负时单调性判断反",
+          "忽略定义域对值域的限制"
+        ]
+      }
     },
     {
       "id": "SX-T-FX-E02",
@@ -333,6 +421,21 @@
           "refs": {
             "cards": [],
             "quiz": []
+          },
+          "gap": [
+            "card",
+            "quiz"
+          ]
+        },
+        {
+          "dim": "SX-T-FX-D02",
+          "line": "配方后由顶点与开口定值域",
+          "refs": {
+            "cards": [
+              "SX-C-1219",
+              "SX-C-1339"
+            ],
+            "quiz": []
           }
         },
         {
@@ -347,6 +450,28 @@
           }
         },
         {
+          "dim": "SX-T-FX-D05",
+          "line": "对称轴 x=-b/2a；b=0 时为偶函数",
+          "refs": {
+            "cards": [
+              "SX-C-1219",
+              "SX-C-1339"
+            ],
+            "quiz": []
+          }
+        },
+        {
+          "dim": "SX-T-FX-D06",
+          "line": "二次函数无周期",
+          "refs": {
+            "cards": [
+              "SX-C-1219",
+              "SX-C-1339"
+            ],
+            "quiz": []
+          }
+        },
+        {
           "dim": "SX-T-FX-D07",
           "line": "顶点或区间端点取最值",
           "refs": {
@@ -354,10 +479,7 @@
               "SX-C-1219"
             ],
             "quiz": []
-          },
-          "gap": [
-            "quiz"
-          ]
+          }
         },
         {
           "dim": "SX-T-FX-D08",
@@ -368,12 +490,30 @@
             ],
             "quiz": []
           }
+        },
+        {
+          "dim": "SX-T-FX-D09",
+          "line": "抛物线开口与顶点决定图象",
+          "refs": {
+            "cards": [
+              "SX-C-1219",
+              "SX-C-1339"
+            ],
+            "quiz": []
+          }
         }
       ],
       "gap": [
         "card:二次函数性质专条",
         "figure"
-      ]
+      ],
+      "deep": {
+        "detail": "二次函数由开口、对称轴、顶点、判别式共同决定图象与性质。",
+        "pitfalls": [
+          "配方符号错",
+          "对称轴与区间位置不分类"
+        ]
+      }
     },
     {
       "id": "SX-T-FX-E03",
@@ -386,12 +526,108 @@
         "cards": [],
         "figures": []
       },
-      "cells": [],
+      "cells": [
+        {
+          "dim": "SX-T-FX-D01",
+          "line": "定义域 x≠0",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "dim": "SX-T-FX-D02",
+          "line": "值域 y≠0",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "dim": "SX-T-FX-D03",
+          "line": "k>0 时每支递减，k<0 时递增",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "dim": "SX-T-FX-D05",
+          "line": "图象关于原点中心对称（奇函数）",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "dim": "SX-T-FX-D06",
+          "line": "反比例函数无周期",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "dim": "SX-T-FX-D07",
+          "line": "在给定开区间内看端点趋势",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "dim": "SX-T-FX-D08",
+          "line": "无零点（k≠0）",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "dim": "SX-T-FX-D09",
+          "line": "双曲线以坐标轴为渐近线",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        }
+      ],
       "gap": [
         "card",
         "quiz",
         "figure"
-      ]
+      ],
+      "deep": {
+        "detail": "反比例函数 y=k/x 双曲线，定义域 x≠0、值域 y≠0，关于原点对称。",
+        "pitfalls": [
+          "忽略 x≠0",
+          "把双曲线两支写成连续"
+        ]
+      }
     },
     {
       "id": "SX-T-FX-E04",
@@ -419,8 +655,74 @@
           }
         },
         {
+          "dim": "SX-T-FX-D02",
+          "line": "按 α 的符号与分数指数定范围",
+          "refs": {
+            "cards": [
+              "SX-GN-116",
+              "SX-C-1228"
+            ],
+            "quiz": []
+          }
+        },
+        {
+          "dim": "SX-T-FX-D03",
+          "line": "α>0 时在 (0,+∞) 递增",
+          "refs": {
+            "cards": [
+              "SX-GN-116",
+              "SX-C-1228"
+            ],
+            "quiz": []
+          }
+        },
+        {
+          "dim": "SX-T-FX-D05",
+          "line": "奇偶由 α 的分子分母奇偶决定",
+          "refs": {
+            "cards": [
+              "SX-GN-116",
+              "SX-C-1228"
+            ],
+            "quiz": []
+          }
+        },
+        {
+          "dim": "SX-T-FX-D06",
+          "line": "幂函数无周期",
+          "refs": {
+            "cards": [
+              "SX-GN-116",
+              "SX-C-1228"
+            ],
+            "quiz": []
+          }
+        },
+        {
+          "dim": "SX-T-FX-D07",
+          "line": "在给定区间比较端点值",
+          "refs": {
+            "cards": [
+              "SX-GN-116",
+              "SX-C-1228"
+            ],
+            "quiz": []
+          }
+        },
+        {
+          "dim": "SX-T-FX-D08",
+          "line": "α>0 时图象过原点",
+          "refs": {
+            "cards": [
+              "SX-GN-116",
+              "SX-C-1228"
+            ],
+            "quiz": []
+          }
+        },
+        {
           "dim": "SX-T-FX-D09",
-          "line": "过 (1,1)；α>0 过原点，α<0 以两轴为渐近线",
+          "line": "幂函数图象随 α 变化",
           "refs": {
             "cards": [
               "SX-C-1228"
@@ -432,7 +734,14 @@
       "gap": [
         "quiz",
         "figure"
-      ]
+      ],
+      "deep": {
+        "detail": "幂函数 y=x^α 的图象随 α 变化，α 的符号与奇偶决定单调和对称。",
+        "pitfalls": [
+          "分数指数奇偶判断错",
+          "定义域未按 α 分类"
+        ]
+      }
     },
     {
       "id": "SX-T-FX-E05",
@@ -460,6 +769,17 @@
           }
         },
         {
+          "dim": "SX-T-FX-D02",
+          "line": "值域 (0,+∞)",
+          "refs": {
+            "cards": [
+              "SX-GN-118",
+              "SX-C-1223"
+            ],
+            "quiz": []
+          }
+        },
+        {
           "dim": "SX-T-FX-D03",
           "line": "a>1 增；0<a<1 减",
           "refs": {
@@ -470,8 +790,52 @@
           }
         },
         {
+          "dim": "SX-T-FX-D05",
+          "line": "非奇非偶",
+          "refs": {
+            "cards": [
+              "SX-GN-118",
+              "SX-C-1223"
+            ],
+            "quiz": []
+          }
+        },
+        {
+          "dim": "SX-T-FX-D06",
+          "line": "指数函数无周期",
+          "refs": {
+            "cards": [
+              "SX-GN-118",
+              "SX-C-1223"
+            ],
+            "quiz": []
+          }
+        },
+        {
+          "dim": "SX-T-FX-D07",
+          "line": "单调区间端点处取最值",
+          "refs": {
+            "cards": [
+              "SX-GN-118",
+              "SX-C-1223"
+            ],
+            "quiz": []
+          }
+        },
+        {
+          "dim": "SX-T-FX-D08",
+          "line": "无零点",
+          "refs": {
+            "cards": [
+              "SX-GN-118",
+              "SX-C-1223"
+            ],
+            "quiz": []
+          }
+        },
+        {
           "dim": "SX-T-FX-D09",
-          "line": "过 (0,1)，x 轴为渐近线",
+          "line": "过 (0,1)、以 x 轴为渐近线",
           "refs": {
             "cards": [
               "SX-C-1223"
@@ -483,7 +847,14 @@
       "gap": [
         "quiz",
         "figure"
-      ]
+      ],
+      "deep": {
+        "detail": "指数函数 y=aˣ（a>0 且 a≠1）单调性由 a 与 1 的大小决定。",
+        "pitfalls": [
+          "忽略 a>0 且 a≠1",
+          "底数分类讨论漏 0<a<1"
+        ]
+      }
     },
     {
       "id": "SX-T-FX-E06",
@@ -511,6 +882,17 @@
           }
         },
         {
+          "dim": "SX-T-FX-D02",
+          "line": "值域 R",
+          "refs": {
+            "cards": [
+              "SX-C-1225",
+              "SX-C-1227"
+            ],
+            "quiz": []
+          }
+        },
+        {
           "dim": "SX-T-FX-D03",
           "line": "a>1 增；0<a<1 减",
           "refs": {
@@ -521,8 +903,52 @@
           }
         },
         {
+          "dim": "SX-T-FX-D05",
+          "line": "非奇非偶",
+          "refs": {
+            "cards": [
+              "SX-C-1225",
+              "SX-C-1227"
+            ],
+            "quiz": []
+          }
+        },
+        {
+          "dim": "SX-T-FX-D06",
+          "line": "对数函数无周期",
+          "refs": {
+            "cards": [
+              "SX-C-1225",
+              "SX-C-1227"
+            ],
+            "quiz": []
+          }
+        },
+        {
+          "dim": "SX-T-FX-D07",
+          "line": "单调区间端点处取最值",
+          "refs": {
+            "cards": [
+              "SX-C-1225",
+              "SX-C-1227"
+            ],
+            "quiz": []
+          }
+        },
+        {
+          "dim": "SX-T-FX-D08",
+          "line": "零点 x=1",
+          "refs": {
+            "cards": [
+              "SX-C-1225",
+              "SX-C-1227"
+            ],
+            "quiz": []
+          }
+        },
+        {
           "dim": "SX-T-FX-D09",
-          "line": "过 (1,0)，y 轴为渐近线",
+          "line": "过 (1,0)、以 y 轴为渐近线",
           "refs": {
             "cards": [
               "SX-C-1225"
@@ -534,7 +960,14 @@
       "gap": [
         "quiz",
         "figure"
-      ]
+      ],
+      "deep": {
+        "detail": "对数函数 y=loga x 与指数函数互为反函数，定义域 x>0。",
+        "pitfalls": [
+          "忽略真数大于 0",
+          "底数范围与单调性记反"
+        ]
+      }
     },
     {
       "id": "SX-T-FX-E07",
@@ -558,10 +991,77 @@
               "SX-GN-029"
             ],
             "quiz": []
-          },
-          "gap": [
-            "quiz"
-          ]
+          }
+        },
+        {
+          "dim": "SX-T-FX-D02",
+          "line": "各段值域求并集",
+          "refs": {
+            "cards": [
+              "SX-GN-029"
+            ],
+            "quiz": []
+          }
+        },
+        {
+          "dim": "SX-T-FX-D03",
+          "line": "分段判断各段单调",
+          "refs": {
+            "cards": [
+              "SX-GN-029"
+            ],
+            "quiz": []
+          }
+        },
+        {
+          "dim": "SX-T-FX-D05",
+          "line": "分别看各段奇偶或中心对称",
+          "refs": {
+            "cards": [
+              "SX-GN-029"
+            ],
+            "quiz": []
+          }
+        },
+        {
+          "dim": "SX-T-FX-D06",
+          "line": "分段函数无周期",
+          "refs": {
+            "cards": [
+              "SX-GN-029"
+            ],
+            "quiz": []
+          }
+        },
+        {
+          "dim": "SX-T-FX-D07",
+          "line": "比较各段与分段点处的值",
+          "refs": {
+            "cards": [
+              "SX-GN-029"
+            ],
+            "quiz": []
+          }
+        },
+        {
+          "dim": "SX-T-FX-D08",
+          "line": "各段分别令 y=0",
+          "refs": {
+            "cards": [
+              "SX-GN-029"
+            ],
+            "quiz": []
+          }
+        },
+        {
+          "dim": "SX-T-FX-D09",
+          "line": "逐段画出并注意分段点",
+          "refs": {
+            "cards": [
+              "SX-GN-029"
+            ],
+            "quiz": []
+          }
         }
       ],
       "gap": [
@@ -569,7 +1069,14 @@
         "card:绝对值函数",
         "quiz",
         "figure"
-      ]
+      ],
+      "deep": {
+        "detail": "分段函数逐段研究，分段点处要单独检查衔接与定义。",
+        "pitfalls": [
+          "分段点重复或漏掉",
+          "各段单调合并不检查分段点"
+        ]
+      }
     },
     {
       "id": "SX-T-FX-E08",
@@ -582,12 +1089,108 @@
         "cards": [],
         "figures": []
       },
-      "cells": [],
+      "cells": [
+        {
+          "dim": "SX-T-FX-D01",
+          "line": "定义域 x≠0",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "dim": "SX-T-FX-D02",
+          "line": "用基本不等式求值域",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "dim": "SX-T-FX-D03",
+          "line": "在 (0,√a) 减、(√a,+∞) 增",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "dim": "SX-T-FX-D05",
+          "line": "奇函数，关于原点中心对称",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "dim": "SX-T-FX-D06",
+          "line": "对勾函数无周期",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "dim": "SX-T-FX-D07",
+          "line": "x=±√a 处取最值",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "dim": "SX-T-FX-D08",
+          "line": "无零点",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "dim": "SX-T-FX-D09",
+          "line": "双支对勾形图象",
+          "refs": {
+            "cards": [],
+            "quiz": []
+          },
+          "gap": [
+            "quiz"
+          ]
+        }
+      ],
       "gap": [
         "card",
         "quiz",
         "figure"
-      ]
+      ],
+      "deep": {
+        "detail": "对勾函数 y=x+a/x 在 (0,√a) 减、(√a,+∞) 增。",
+        "pitfalls": [
+          "用基本不等式漏验取等",
+          "忽略 x<0 分支"
+        ]
+      }
     }
   ],
   "combos": [
@@ -1123,8 +1726,8 @@
     "选角度（代数写步骤·图像看选填）与方法",
     "验边界与取等，写结论"
   ],
-  "revision": 1,
-  "updated": "2026-12-17",
+  "revision": 4,
+  "updated": "2026-12-18",
   "openSlots": [
     {
       "id": "SX-T-FX-S01",

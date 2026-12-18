@@ -36,27 +36,27 @@ window.WB_TRI_BRIDGE = {
       "metrics": [
         {
           "label": "专题",
-          "value": 7
+          "value": 20
         },
         {
           "label": "专题格",
-          "value": 60
+          "value": 507
         },
         {
           "label": "有卡题的格",
-          "value": 60
+          "value": 507
         },
         {
           "label": "结构缺口",
-          "value": 330
+          "value": 693
         },
         {
           "label": "工具边",
-          "value": 23
+          "value": 55
         },
         {
           "label": "待补工具",
-          "value": 1
+          "value": 5
         }
       ]
     },
@@ -82,11 +82,11 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "已挂专题的工具",
-          "value": 7
+          "value": 9
         },
         {
           "label": "显式工具边",
-          "value": 23
+          "value": 55
         }
       ]
     },
@@ -131,7 +131,7 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "结构缺口",
-          "value": 330
+          "value": 693
         }
       ]
     },
@@ -163,7 +163,7 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "专题",
-          "value": 7
+          "value": 20
         },
         {
           "label": "教材口径",
@@ -253,16 +253,16 @@ window.WB_TRI_BRIDGE = {
       "cardsTotal": 1884,
       "quiz": 1327,
       "quizQuarantined": 1123,
-      "topics": 7,
-      "topicCells": 60,
-      "topicFilledCells": 60,
-      "topicGaps": 330
+      "topics": 20,
+      "topicCells": 507,
+      "topicFilledCells": 507,
+      "topicGaps": 693
     },
     "toolbox": {
       "tools": 17,
-      "toolsWithTopicEdges": 7,
-      "topicEdges": 23,
-      "topicNeeds": 1,
+      "toolsWithTopicEdges": 9,
+      "topicEdges": 55,
+      "topicNeeds": 5,
       "skills": 24,
       "workflows": 9
     },
@@ -300,12 +300,44 @@ window.WB_TRI_BRIDGE = {
   "gaps": {
     "toolNeeds": [
       {
+        "topicId": "HX-T-JG",
+        "subject": "HX",
+        "topicTitle": "结构化学专题",
+        "label": "周期表位置",
+        "kind": "维度",
+        "why": "周期表位置暂无承接工具，可扩展 graph 或另立工具边"
+      },
+      {
         "topicId": "SX-T-FX",
         "subject": "SX",
         "topicTitle": "函数专题",
         "label": "周期性",
         "kind": "维度",
         "why": "周期性暂无承接工具，可扩展 graph 或另立工具边"
+      },
+      {
+        "topicId": "SX-T-SJ",
+        "subject": "SX",
+        "topicTitle": "三角函数与解三角形专题",
+        "label": "恒等变换与给值求值",
+        "kind": "综合",
+        "why": "恒等变换与给值求值暂无承接工具，可扩展 graph 或另立工具边"
+      },
+      {
+        "topicId": "SX-T-SJ",
+        "subject": "SX",
+        "topicTitle": "三角函数与解三角形专题",
+        "label": "单位圆与图象法",
+        "kind": "方法",
+        "why": "单位圆与图象法暂无承接工具，可扩展 graph 或另立工具边"
+      },
+      {
+        "topicId": "YW-T-YU",
+        "subject": "YW",
+        "topicTitle": "语言文字运用专题",
+        "label": "修辞句式变换",
+        "kind": "方法",
+        "why": "修辞句式变换暂无承接工具，可扩展 graph 或另立工具边"
       }
     ],
     "note": "空样本保持 null/0；不把估算写成事实。"

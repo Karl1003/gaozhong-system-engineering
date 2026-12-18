@@ -1,5 +1,6 @@
-/* 页内助手 v0.3 · 一句话 → 找 / 去 / 推荐 / 检查 / 回报
+/* 页内助手 v0.4 · 一句话 → 找 / 去 / 推荐 / 检查 / 回报
    自包含：只加一个 <script>，不改 app.js、不改 index.html 结构。
+   语音三层：本机小模型（8090 /api/asr，离线）→ 浏览器语音 → 打字；每层失败都说清原因并能一键回报。
    为什么复用 searchHits：全局搜索已有索引，另建一套会出现两处口径。 */
 (function () {
   'use strict';
@@ -9,6 +10,44 @@
   var lastSay = '';
   var lastCheck = null;
   var lastMiss = null;
+  var lastHeard = null;
+  var lastSource = 'text';
+  var heardPrefix = '';
+  var prevHash = '';
+  var history = [];
+  var CHECK_TIMEOUT_MS = 1500;
+  var ASR_TIMEOUT_MS = 30000;
+  var SILENCE_STOP_MS = 1300;
+  var MAX_TALK_MS = 15000;
+  var NO_SPEECH_MS = 6000;
+
+  var asrState = { checked: false, available: false, model: '', warm: false, reason: '', base: '', at: 0 };
+  var asrProbe = null;
+
+  var voice = {
+    state: 'idle',
+    stream: null,
+    recorder: null,
+    sr: null,
+    chunks: [],
+    mime: '',
+    meter: 0,
+    ctx: null,
+    analyser: null,
+    data: null,
+    startedAt: 0,
+    speech: false,
+    silentMs: 0,
+    noise: 0.04,
+    cancelled: false,
+    pendingStop: false,
+    error: '',
+    noVad: false,
+    finalText: '',
+    srError: ''
+  };
+  var press = { at: 0, held: false, wasIdle: true };
+  var lastReleaseAt = 0;
 
   var SUBJ = [['语文', 'YW'], ['数学', 'SX'], ['英语', 'YY'], ['物理', 'WL'], ['化学', 'HX'], ['生物', 'SW'], ['逻辑与思维', 'LJ']];
   var SEC = [
@@ -30,6 +69,14 @@
     { words: ['周期表', '元素表'], hash: '#periodic' },
     { words: ['导图', '逻辑地图', '地图'], hash: '#map' }
   ];
+  var ALIAS = [
+    ['解行相印', '解行相应'], ['解行箱应', '解行相应'], ['解形相应', '解行相应'], ['结行相应', '解行相应'], ['解行向应', '解行相应'],
+    ['巧传成帆', '巧传成范'], ['巧传神范', '巧传成范'], ['巧传成饭', '巧传成范'], ['巧传程范', '巧传成范'], ['巧传成犯', '巧传成范'],
+    ['法医程式', '法依程式'], ['法依程序', '法依程式'], ['法医程序', '法依程式'], ['法一程式', '法依程式'], ['法依成式', '法依程式'],
+    ['配图裤', '配图库'], ['配图书', '配图库'], ['陪图库', '配图库'],
+    ['学清', '学情'], ['总缆', '总览'], ['纵览', '总览'], ['字检', '自检'], ['自见', '自检'],
+    ['逻辑地涂', '逻辑地图'], ['真实题酷', '真实题库']
+  ];
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -41,6 +88,102 @@
   function hashDate() {
     var d = new Date();
     return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+  }
+  function normText(s) {
+    var t = String(s || '').replace(/[\s，。！？、,.!?；;：:\u3000]/g, '');
+    ALIAS.forEach(function (a) { t = t.split(a[0]).join(a[1]); });
+    var prev;
+    do {
+      prev = t;
+      t = t.replace(/^(嗯|啊|哎|那个|就是|请|麻烦|帮我|帮忙|给我|我想|我要|我看看|看看|能不能帮我|能不能|你可以|可以|现在|然后)+/, '');
+    } while (t !== prev);
+    return t;
+  }
+
+  function asrBase() {
+    if (window.WB_ASR_BASE) return String(window.WB_ASR_BASE).replace(/\/?$/, '/');
+    if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return 'http://127.0.0.1:8090/';
+    return '';
+  }
+
+  function fetchTimeout(url, opts, ms) {
+    return new Promise(function (resolve, reject) {
+      var ctl = window.AbortController ? new AbortController() : null;
+      var done = false;
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        if (ctl) { try { ctl.abort(); } catch (e) {} }
+        reject(new Error('timeout'));
+      }, ms);
+      var o = Object.assign({}, opts || {});
+      if (ctl) o.signal = ctl.signal;
+      fetch(url, o).then(function (r) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        resolve(r);
+      }, function (e) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        reject(e);
+      });
+    });
+  }
+
+  function probeAsr(force) {
+    if (asrProbe && !force) return asrProbe;
+    var base = asrBase();
+    if (!base) {
+      asrState = { checked: true, available: false, model: '', warm: false, reason: '不在本机页面（或线上版），未接本地语音', base: '', at: Date.now() };
+      asrProbe = Promise.resolve(asrState);
+      return asrProbe;
+    }
+    asrProbe = fetchTimeout(base + 'api/asr/health', { cache: 'no-store' }, CHECK_TIMEOUT_MS).then(function (r) {
+      return r.json();
+    }).then(function (j) {
+      var d = (j && j.ok && j.data) || {};
+      if (d.available) {
+        asrState = {
+          checked: true, available: true, model: d.model || 'small', warm: !!d.warm,
+          reason: '本机小模型（faster-whisper ' + (d.model || 'small') + '）', base: base, at: Date.now()
+        };
+      } else {
+        asrState = {
+          checked: true, available: false, model: '', warm: false,
+          reason: '本地语音服务在线，但未装齐：' + ((d.missing && d.missing.join('/')) || '见健康接口'),
+          base: base, at: Date.now()
+        };
+      }
+      return asrState;
+    }).catch(function () {
+      asrState = { checked: true, available: false, model: '', warm: false, reason: '本地语音服务未启动（127.0.0.1:8090）', base: base, at: Date.now() };
+      return asrState;
+    }).then(function (st) {
+      var mic = document.querySelector('#wbAssist [data-wa-mic]');
+      if (mic) mic.title = micTip();
+      return st;
+    });
+    return asrProbe;
+  }
+
+  function ensureAsrFresh() {
+    if (!asrState.checked || Date.now() - asrState.at > 5000) return probeAsr(true);
+    return Promise.resolve(asrState);
+  }
+
+  function hasSR() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+  function hasMedia() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
+
+  function voiceSummary() {
+    if (!asrState.checked) return '语音检查中……';
+    if (asrState.available) return '本机小模型（离线）';
+    if (hasSR()) return '浏览器语音（需联网）；本地语音未就绪：' + asrState.reason;
+    return '仅打字：' + asrState.reason;
+  }
+  function micTip() {
+    return '语音：' + voiceSummary() + '。点一下开始，说完自动停；按住说、松手即停；Esc 取消';
   }
 
   function shell() {
@@ -64,18 +207,21 @@
     var box = document.createElement('div');
     box.id = 'wbAssist';
     box.innerHTML =
-      '<div class="wa-head"><b>页内助手</b><span id="wbAssistCtx">找 · 去 · 推荐 · 检查</span><button type="button" data-wa-close aria-label="关闭">×</button></div>' +
+      '<div class="wa-head"><b>页内助手</b><span id="wbAssistCtx">找 · 去 · 推荐 · 检查</span>' +
+      '<button type="button" data-wa-report-head title="遇到问题，一键回报" aria-label="回报问题" style="font-size:12px">报</button>' +
+      '<button type="button" data-wa-close aria-label="关闭">×</button></div>' +
       '<div class="wa-in"><input id="wbAssistIn" aria-label="对助手说一句话" placeholder="说一句：哪有离子反应 / 打开化学第三章 / 检查一下" autocomplete="off">' +
-      '<button type="button" class="wa-mic" data-wa-mic title="语音输入；再点一次停止"><span class="wa-wave"><i></i><i></i><i></i></span><span class="wa-mic-tx">听</span></button><button type="button" class="wa-go" data-wa-go>办</button></div>' +
+      '<button type="button" class="wa-mic" data-wa-mic title="语音输入"><span class="wa-wave"><i></i><i></i><i></i></span><span class="wa-mic-tx">听</span></button><button type="button" class="wa-go" data-wa-go>办</button></div>' +
       '<div class="wa-chips"><button type="button" data-wa-chip="今天该干什么">今天该干什么</button><button type="button" data-wa-chip="检查一下">检查一下</button><button type="button" data-wa-chip="哪有离子反应">哪有离子反应</button><button type="button" data-wa-chip="记一下">记一下</button></div>' +
+      '<div class="wa-chips" id="wbAssistRecent" style="display:none"></div>' +
       '<div class="wa-out" id="wbAssistOut" aria-live="polite"></div>';
     dock.appendChild(btn);
     document.body.appendChild(box);
 
     btn.addEventListener('click', function () { toggle(); });
     box.querySelector('[data-wa-close]').addEventListener('click', function () { toggle(false); });
+    box.querySelector('[data-wa-report-head]').addEventListener('click', function () { reportUi(''); });
     box.querySelector('[data-wa-go]').addEventListener('click', submit);
-    box.querySelector('[data-wa-mic]').addEventListener('click', listen);
     box.querySelectorAll('[data-wa-chip]').forEach(function (b) {
       b.addEventListener('click', function () {
         var t = b.getAttribute('data-wa-chip');
@@ -84,20 +230,71 @@
         submit();
       });
     });
+    var recent = document.getElementById('wbAssistRecent');
+    recent.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-wa-recent]') : null;
+      if (!b) return;
+      var t = b.getAttribute('data-wa-recent');
+      lastHeard = null;
+      lastSource = 'text';
+      handle(t, 'text');
+    });
+    var mic = box.querySelector('[data-wa-mic]');
+    mic.addEventListener('pointerdown', function (e) {
+      if (e.button != null && e.button !== 0) return;
+      press.at = Date.now();
+      press.held = true;
+      press.wasIdle = voice.state === 'idle';
+      if (voice.state === 'idle') micActivate();
+    });
+    function releasePress() {
+      if (!press.held) return;
+      press.held = false;
+      lastReleaseAt = Date.now();
+      var heldMs = Date.now() - press.at;
+      if (voice.state === 'starting' && heldMs >= 450) { voice.pendingStop = true; return; }
+      if (voice.state !== 'recording' && voice.state !== 'browser') return;
+      if (heldMs >= 450 || !press.wasIdle) stopVoice(true);
+    }
+    mic.addEventListener('pointerup', releasePress);
+    mic.addEventListener('pointercancel', releasePress);
+    mic.addEventListener('click', function (e) {
+      if (e.detail === 0) {
+        if (voice.state === 'idle') micActivate();
+        else stopVoice(true);
+      }
+    });
     document.getElementById('wbAssistIn').addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); submit(); }
-      if (e.key === 'Escape') toggle(false);
+      if (e.key === 'Escape') {
+        if (voice.state === 'recording' || voice.state === 'browser' || voice.state === 'starting') {
+          e.preventDefault();
+          cancelVoice();
+          out('<div class="wa-t">已取消语音。</div>');
+        } else {
+          toggle(false);
+        }
+      }
       e.stopPropagation();
     });
     document.addEventListener('keydown', function (e) {
-      if (e.altKey && (e.key === 'q' || e.key === 'Q')) { e.preventDefault(); toggle(); }
-      if (e.key === 'Escape' && open) toggle(false);
+      if (e.altKey && (e.key === 'q' || e.key === 'Q')) { e.preventDefault(); toggle(); return; }
+      if (e.key === 'Escape' && open) {
+        if (voice.state === 'recording' || voice.state === 'browser' || voice.state === 'starting') {
+          e.preventDefault();
+          cancelVoice();
+          out('<div class="wa-t">已取消语音。</div>');
+          return;
+        }
+        toggle(false);
+      }
     });
     document.addEventListener('pointerdown', function (e) {
       if (!open || !e.target.closest) return;
       if (e.target.closest('#wbAssist') || e.target.closest('#wbDock')) return;
       toggle(false);
     }, true);
+    probeAsr(false);
   }
 
   function ctxLabel() {
@@ -116,8 +313,10 @@
     if (ctx) ctx.textContent = page;
     out('<div class="wa-t">现在是「' + esc(page) + '」。直接说，不必记口令：</div>' +
       '<div class="wa-row" data-wa-hint>「今天该干什么」<small>按任务、到期卡与学科待办给出三件先做的事</small></div>' +
-      '<div class="wa-row" data-wa-hint>「哪有离子反应」<small>在工作台里找内容，点一条直达</small></div>' +
-      '<div class="wa-row" data-wa-hint>「检查一下」<small>九项自检，分清是网站、助手还是环境</small></div>');
+      '<div class="wa-row" data-wa-hint>「哪有离子反应」<small>在工作台里找内容，点一条直达；没命中会把听到的词留在输入框供你改</small></div>' +
+      '<div class="wa-row" data-wa-hint>「检查一下」<small>逐项自检，分清是网站、助手还是环境</small></div>' +
+      '<div class="wa-row" data-wa-hint>「记一下」<small>按四行格式生成问题件，可下载</small></div>' +
+      '<div class="wa-t">语音：点「听」说一句，说完自动停；按住说、松手即停；Esc 取消。优先走本机小模型（离线），不可用时退到浏览器语音或打字。</div>');
   }
 
   function toggle(force) {
@@ -126,17 +325,21 @@
     var btn = document.getElementById('wbAssistBtn');
     if (!box) return;
     if (open && window.WB && WB.exportUi && typeof WB.exportUi.close === 'function') WB.exportUi.close();
+    if (!open) cancelVoice();
     box.classList.toggle('on', open);
     if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) {
+      probeAsr(false);
       if (!document.getElementById('wbAssistOut').innerHTML.trim()) hello();
       else { var ctx = document.getElementById('wbAssistCtx'); if (ctx) ctx.textContent = ctxLabel(); }
-      setTimeout(function () { document.getElementById('wbAssistIn').focus(); }, 30);
+      setTimeout(function () { var inp = document.getElementById('wbAssistIn'); if (inp) inp.focus(); }, 30);
     }
   }
 
   function out(html) {
+    if (heardPrefix) { html = heardPrefix + html; heardPrefix = ''; }
     var el = document.getElementById('wbAssistOut');
+    if (!el) return;
     el.innerHTML = html;
     el.classList.remove('wa-fresh');
     void el.offsetWidth;
@@ -148,25 +351,72 @@
     var text = String(input.value || '').trim();
     if (!text) return;
     input.value = '';
-    handle(text);
+    lastHeard = null;
+    lastSource = 'text';
+    handle(text, 'text');
   }
 
-  function handle(text) {
-    lastSay = text;
-    lastMiss = null;
-    var t = text.replace(/[\s，。！？、,.!?]/g, '');
+  function prefillInput(text) {
+    var inp = document.getElementById('wbAssistIn');
+    if (!inp) return;
+    inp.value = String(text || '');
+    inp.focus();
+    try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {}
+  }
 
-    if (/^(你是谁|怎么用|帮助|help|能干什么)/i.test(t)) return sayHelp();
-    if (/^(记一下|记录|报一下|反馈|上报|反馈一下)/.test(t)) return reportUi(text.replace(/^(记一下|记录|报一下|反馈|上报)$/, ''));
+  function pushHistory(text) {
+    if (!text) return;
+    if (history[history.length - 1] !== text) history.push(text);
+    if (history.length > 6) history = history.slice(-6);
+    renderRecent();
+  }
+
+  function renderRecent() {
+    var box = document.getElementById('wbAssistRecent');
+    if (!box) return;
+    var items = history.slice(-4).reverse();
+    if (!items.length) { box.style.display = 'none'; box.innerHTML = ''; return; }
+    box.style.display = '';
+    box.innerHTML = '<span class="wa-t" style="width:100%;margin:0">最近</span>' + items.map(function (t) {
+      return '<button type="button" data-wa-recent="' + esc(t) + '">' + esc(t.length > 16 ? t.slice(0, 16) + '…' : t) + '</button>';
+    }).join('');
+  }
+
+  function handle(text, source) {
+    text = String(text || '').trim();
+    if (!text) return;
+    lastSay = text;
+    lastSource = source || 'text';
+    lastMiss = null;
+    pushHistory(text);
+    if (lastSource === 'voice' && lastHeard) {
+      heardPrefix = '<div class="wa-t" data-wa-heard>听到「' + esc(lastHeard.text) + '」<small> · ' +
+        (lastHeard.engine === 'local' ? '本地小模型' : '浏览器语音') +
+        (lastHeard.ms ? ' ' + (lastHeard.ms / 1000).toFixed(1) + 's' : '') +
+        ' · 听错了可直接在输入框改</small></div>';
+    }
+    var t = normText(text);
+
+    if (/^(返回|回去|撤销|退回去|退回|上一个|上一页|后退|返回上一页)$/.test(t)) return undoNav();
+    if (/^(你是谁|怎么用|帮助|help|能干什么|你会什么|怎么用你)$/i.test(t)) return sayHelp();
+    if (/^(记一下|记录|报一下|反馈一下|反馈|上报|回报)/.test(t)) return reportUi(t.replace(/^(记一下|记录|报一下|反馈一下|反馈|上报|回报)/, ''));
     if (/(检查|自检|有没有问题|坏了|报错|打不开|白屏|没反应|不动了|出问题)/.test(t)) return runCheck(text);
     if (/(推荐|该干什么|干什么|今天|接下来|不知道|帮我选|合适|先做)/.test(t)) return recommend();
     if (/^(练习|做题|刷题|题库|错题本|错题|找题)$/.test(t)) return out('<div class="wa-t">真实题库已接入：只收高考真题、导引例题与教材原题，不再自造题。</div><div class="wa-row" data-wa-hint>打开「真实题库」可按来源和学科练习；自产题仍隔离在后台，不参与练习与判分。</div>');
-    if (/^(配图库|图库|配图|总览|首页|解行相应|真实题库|方法|巧传成范|工具箱|法依程式|建设区|状态|周期表|元素表|逻辑地图|地图)$/.test(t)) return go(text);
-    if (/^(打开|去|进入|看看|看)/.test(t)) return go(t.replace(/^(打开|去|进入|看看|看)/, ''));
+    if (/^(配图库|图库|配图|总览|首页|解行相应|真实题库|方法|巧传成范|工具箱|法依程式|建设区|状态|周期表|元素表|逻辑地图|地图)$/.test(t)) return go(t);
+    if (/^(打开|去|进入|跳转|到)/.test(t)) return go(t.replace(/^(打开|去|进入|跳转|到)/, '').replace(/^一下/, ''));
     if (/(哪有|哪里|在哪|哪里能|找一找|找找|找|搜|查|有没有)/.test(t)) {
-      return search(t.replace(/^(帮我|给我|我想)?/, '').replace(/^(哪有|哪里能|在哪里|在哪|哪里|找一找|找找|找|搜一下|搜|查一下|查|有没有)/, ''));
+      return search(t.replace(/^(哪有|哪里能|在哪里|在哪|哪里|找一找|找找|找|搜一下|搜|查一下|查|有没有)/, ''));
     }
     return search(t);
+  }
+
+  function undoNav() {
+    if (!prevHash) return out('<div class="wa-t">还没有上一页可返回。</div>');
+    var target = prevHash;
+    prevHash = '';
+    nav(target, false);
+    out('<div class="wa-t">已返回 ' + esc(target) + '</div>');
   }
 
   function sayHelp() {
@@ -174,10 +424,11 @@
       '<div class="wa-row" data-wa-hint>「哪有离子反应」<small>在工作台里找内容，点一条直达</small></div>' +
       '<div class="wa-row" data-wa-hint>「打开化学第三章」<small>按学科、章、节、段跳页</small></div>' +
       '<div class="wa-row" data-wa-hint>「今天该干什么」<small>按今天的任务、到期卡与学科待办给三条</small></div>' +
-      '<div class="wa-row" data-wa-hint>「检查一下」<small>九项自检；红了会说清是网站、助手还是环境</small></div>' +
+      '<div class="wa-row" data-wa-hint>「检查一下」<small>逐项自检；红了会说清是网站、助手还是环境</small></div>' +
       '<div class="wa-row" data-wa-hint>「记一下」<small>按四行格式生成问题件，可下载</small></div>' +
+      '<div class="wa-row" data-wa-hint>「返回」<small>退回上一次跳转前所在的页</small></div>' +
       '<div class="wa-t">电脑可按 Alt+Q；手机或输入法不响应快捷键时，点右下角「问一问」即可。</div>' +
-      '<div class="wa-t">语音不可用时会自动退回打字并说明原因；右下角「取用」可把当前卡片或板块带走。</div>');
+      '<div class="wa-t">语音：' + esc(voiceSummary()) + '。点「听」开始，说完自动停；按住说松手即停。</div>');
   }
 
   function search(kw) {
@@ -192,11 +443,14 @@
     }
     if (!hits.length) {
       lastMiss = { kind: 'content', text: kw };
+      if (lastSource === 'voice' && lastHeard) prefillInput(lastHeard.text);
       out('<div class="wa-t">没找到「' + esc(kw) + '」</div>' +
-        '<div class="wa-row" data-wa-hint>换一个更短的名词试，比如把「离子反应方程式怎么写」换成「离子反应」。</div>' +
+        '<div class="wa-row" data-wa-hint>换一个更短的名词试，比如把「离子反应方程式怎么写」换成「离子反应」。' + (lastSource === 'voice' ? '听到的词已留在输入框，改完按回车。' : '') + '</div>' +
         '<div class="wa-t">这不是网站坏了，是词没命中索引。</div>' +
-        '<div class="wa-ask"><button type="button" class="wa-btn" data-wa-report>记一下这个词没命中</button></div>');
-      return bindReport();
+        '<div class="wa-ask"><button type="button" class="wa-btn" data-wa-report>记一下这个词没命中</button>' + (lastSource === 'voice' ? '<button type="button" class="wa-btn" data-wa-mic-retry>重说</button>' : '') + '</div>');
+      bindReport();
+      bindRetry();
+      return;
     }
     var html = '<div class="wa-t">找到 ' + hits.length + ' 条（点一条直接去）</div>';
     hits.forEach(function (x, i) {
@@ -239,8 +493,8 @@
     if (/设置|外观|主题|夜间|白天/.test(t)) {
       try { window.WBSettings.open(); return out('<div class="wa-t">已打开设置：昼/夜、基底、密度、字号都在这儿。</div>'); } catch (e) {}
     }
-    var cm = t.match(/第([一二三四五六七八九十\d]+)\s*章/);
-    var sm = t.match(/第([一二三四五六七八九十\d]+)\s*节/);
+    var cm = t.match(/第?([一二三四五六七八九十\d]+)\s*章/);
+    var sm = t.match(/第?([一二三四五六七八九十\d]+)\s*节/);
     if (code && /配图|图库|插图/.test(t)) {
       var hf = '#figures/' + code;
       if (!resolveOk(hf)) return fail('网站', '路由不认 ' + hf, '配图库');
@@ -268,7 +522,10 @@
         return nav(p.hash, true, p.after);
       }
     }
-    return out('<div class="wa-t">不知道要去哪一页。</div><div class="wa-row" data-wa-hint>可以说：总览 / 解行相应 / 配图库 / 真实题库 / 方法 / 巧传成范 / 法依程式 / 状态 / 化学第三章第二节。</div>');
+    if (lastSource === 'voice' && lastHeard) prefillInput(lastHeard.text);
+    out('<div class="wa-t">不知道要去哪一页。</div><div class="wa-row" data-wa-hint>可以说：总览 / 解行相应 / 配图库 / 真实题库 / 方法 / 巧传成范 / 法依程式 / 状态 / 化学第三章第二节。</div>' +
+      (lastSource === 'voice' ? '<div class="wa-ask"><button type="button" class="wa-btn" data-wa-mic-retry>重说</button></div>' : ''));
+    bindRetry();
   }
 
   function resolveOk(hash) {
@@ -276,6 +533,7 @@
   }
 
   function nav(hash, brief) {
+    if (hash && location.hash !== hash) prevHash = location.hash || '#today';
     location.hash = hash;
     if (brief) {
       out('<div class="wa-t">已到 ' + esc(hash) + '</div><div class="wa-row" data-wa-hint>' + esc(hintFor(hash)) + '</div>');
@@ -288,7 +546,7 @@
     if (hash.indexOf('#card/') === 0) return '卡上有一图、三行话、一条判据、外部讲解。';
     if (hash.indexOf('#subject/') === 0) return '页内分九段：逻辑地图、方法、本科视图、实验卡、必背、作文、阅读、答题、目录。';
     if (hash === '#practice') return '真实题库只收高考真题、导引例题与教材原题；按来源与学科分片加载，自产题不参与练习。';
-    return '左侧栏随时可换页，顶栏 ← 回上一层。';
+    return '左侧栏随时可换页，顶栏 ← 回上一层；说「返回」可退回刚才那页。';
   }
 
   function recommend() {
@@ -321,6 +579,11 @@
   }
 
   function runCheck(why) {
+    out('<div class="wa-t">正在检查……</div>');
+    probeAsr(true).then(function () { renderCheck(why); });
+  }
+
+  function renderCheck(why) {
     var items = [];
     var ver = window.APP_VERSION || '';
     var brand = (document.getElementById('brandVersion') || {}).textContent || '';
@@ -357,20 +620,29 @@
     try { dead = (window.__deadActions || []).length; } catch (e) {}
     items.push({ k: '动作登记', ok: dead === 0, d: dead ? dead + ' 个动作没登记（点了会只弹提示）' : '本页没有未登记动作', owner: '网站' });
 
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    items.push({ k: '语音接口', ok: !!SR, d: SR ? '浏览器有 SpeechRecognition（要在联网与麦克风授权下才可用）' : '浏览器没有语音接口，只能打字', owner: '环境' });
+    items.push({
+      k: '本地语音', ok: !!asrState.available, soft: true,
+      d: asrState.available ? '可用 · ' + asrState.reason : asrState.reason,
+      owner: '环境'
+    });
+    items.push({
+      k: '浏览器语音', ok: hasSR() || hasMedia(), soft: true,
+      d: hasSR() ? '有 SpeechRecognition（云端识别，需联网与麦克风授权）' : (hasMedia() ? '可录音，但没有浏览器语音识别；需本地语音服务' : '浏览器不支持语音，只能打字'),
+      owner: '环境'
+    });
 
     lastCheck = { items: items, at: new Date().toLocaleString('zh-CN'), why: why || '' };
     var siteBad = items.filter(function (i) { return !i.ok && i.owner === '网站'; });
-    var envBad = items.filter(function (i) { return !i.ok && i.owner === '环境'; });
-    var verdict = siteBad.length ? '网站本身' : (envBad.length ? '环境（浏览器/网络/麦克风）' : '都正常');
+    var envBad = items.filter(function (i) { return !i.ok && i.owner === '环境' && !i.soft; });
+    var softBad = items.filter(function (i) { return !i.ok && i.soft; });
+    var verdict = siteBad.length ? '网站本身' : (envBad.length ? '环境（浏览器/语音服务）' : (softBad.length ? '基本正常，语音降级' : '都正常'));
 
-    var html = '<div class="wa-t">' + (verdict === '都正常' ? '九项自检全过' : '结论：问题在「' + verdict + '」') + '</div>';
+    var html = '<div class="wa-t">' + (verdict === '都正常' ? items.length + ' 项自检全过' : '结论：' + verdict) + '</div>';
     items.forEach(function (i) {
       html += '<div class="wa-row" data-wa-item><i class="' + (i.ok ? 'wa-ok' : 'wa-bad') + '">' + (i.ok ? '✓' : '✗') + '</i>' + esc(i.k) +
         '<small>' + esc(i.d) + '</small></div>';
     });
-    if (siteBad.length || envBad.length) {
+    if (siteBad.length || envBad.length || softBad.length) {
       html += '<div class="wa-t">这不影响你查内容；要报就给主线一件问题件。</div><div class="wa-ask"><button type="button" class="wa-btn" data-wa-report>生成问题件</button></div>';
     }
     out(html);
@@ -400,7 +672,9 @@
     }
     var auto = '';
     if (c) {
-      auto = c.items.filter(function (i) { return !i.ok; }).map(function (i) { return i.k + '（' + i.owner + '）：' + i.d; }).join('；') || '九项全过';
+      auto = c.items.filter(function (i) { return !i.ok; }).map(function (i) { return i.k + '（' + i.owner + '）：' + i.d; }).join('；') || '全部通过';
+    } else {
+      auto = '尚未自检';
     }
     out('<div class="wa-t">问题件 · 四行，改一改再存</div>' +
       '<textarea id="wbAssistNote" style="width:100%;min-height:86px;padding:8px;border:1px solid var(--line,rgba(0,0,0,.16));border-radius:8px;background:var(--panel,#fff);color:inherit;font:inherit;resize:vertical">' +
@@ -418,16 +692,25 @@
     if (b) b.addEventListener('click', function () { reportUi(detail || ''); });
   }
 
+  function bindRetry() {
+    var b = document.querySelector('#wbAssistOut [data-wa-mic-retry]');
+    if (b) b.addEventListener('click', function () { micActivate(); });
+  }
+
   function buildReport() {
     var note = (document.getElementById('wbAssistNote') || {}).value || lastSay || '';
     var c = lastCheck;
     var fails = c ? c.items.filter(function (i) { return !i.ok; }) : [];
     var lines = [];
+    var page = (document.getElementById('crumbTitle') || {}).textContent || '';
+    var voiceHow = lastSource === 'voice' ? ('语音（' + (lastHeard && lastHeard.engine === 'local' ? '本地小模型' : '浏览器语音') + '）说') : '输入';
     lines.push('# ' + hashDate() + ' ' + note.split('\n')[0].slice(0, 40));
     lines.push('');
     lines.push('- 现象：' + note.replace(/\n/g, ' '));
-    lines.push('- 复现：在「' + (document.getElementById('crumbTitle') || {}).textContent + '」页（' + location.hash + '）说「' + lastSay + '」→ 期望助手给出结果 / 实际如上');
-    lines.push('- 我试了什么：助手自检 ' + (c ? c.items.length : 0) + ' 项，红 ' + fails.length + ' 项' + (fails.length ? '（' + fails.map(function (i) { return i.k + '：' + i.d; }).join('；') + '）' : ''));
+    lines.push('- 复现：在「' + page + '」页（' + location.hash + '）' + voiceHow + '「' + lastSay + '」→ 期望助手给出结果 / 实际如上');
+    lines.push('- 我试了什么：助手自检 ' + (c ? c.items.length : 0) + ' 项，红 ' + fails.length + ' 项' +
+      (fails.length ? '（' + fails.map(function (i) { return i.k + '：' + i.d; }).join('；') + '）' : '') +
+      '；语音状态：' + voiceSummary());
     lines.push('- 建议改法：' + (fails.length ? fails.map(function (i) { return i.owner + ' → ' + i.k; }).join('；') : '待主线判断'));
     lines.push('- 版本：' + (window.APP_VERSION || ''));
     return lines.join('\n');
@@ -450,64 +733,338 @@
     out('<div class="wa-t">已下载问题件，落到 学业工作台\\工作台账\\人机连接\\</div>' + '<div class="wa-row" data-wa-hint>文件名带日期；一件一事，别覆盖旧件。</div>');
   }
 
-  var recog = null;
-  var listening = false;
-  function listen() {
+  function setMic(state, label) {
     var btn = document.querySelector('#wbAssist [data-wa-mic]');
-    if (listening && recog) {
-      try { recog.stop(); } catch (e) {}
+    if (!btn) return;
+    btn.classList.toggle('rec', state === 'recording' || state === 'browser');
+    var tx = btn.querySelector('.wa-mic-tx');
+    if (tx) tx.textContent = label || '听';
+    btn.title = micTip();
+  }
+
+  function stopStream(stream) {
+    try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+  }
+
+  function pickMime() {
+    if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
+    var list = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'];
+    for (var i = 0; i < list.length; i++) {
+      try { if (MediaRecorder.isTypeSupported(list[i])) return list[i]; } catch (e) {}
+    }
+    return '';
+  }
+
+  function micActivate() {
+    if (voice.state === 'starting' || voice.state === 'transcribing') return;
+    if (voice.state === 'recording' || voice.state === 'browser') { stopVoice(true); return; }
+    voice.state = 'starting';
+    voice.cancelled = false;
+    voice.pendingStop = false;
+    setMic('starting', '……');
+    out('<div class="wa-t">正在准备语音……</div>');
+    ensureAsrFresh().then(function (st) {
+      if (voice.state !== 'starting') return;
+      if (voice.cancelled) { voice.state = 'idle'; setMic('idle', '听'); return; }
+      if (st.available && hasMedia()) return startRecording();
+      if (hasSR()) return startBrowserSR();
+      voice.state = 'idle';
+      setMic('idle', '听');
+      var why = st.available ? '这台浏览器不支持网页录音' : st.reason;
+      out('<div class="wa-t">语音用不了：' + esc(why) + '</div>' +
+        '<div class="wa-row" data-wa-hint>打字一样能找 / 去 / 推荐 / 检查；这属环境问题，不算网站故障。</div>' +
+        '<div class="wa-ask"><button type="button" class="wa-btn" data-wa-mic-retry>重试语音</button></div>');
+      bindRetry();
+    });
+  }
+
+  function setupAnalyser(stream) {
+    voice.noVad = true;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      voice.ctx = new AC();
+      var src = voice.ctx.createMediaStreamSource(stream);
+      voice.analyser = voice.ctx.createAnalyser();
+      voice.analyser.fftSize = 512;
+      src.connect(voice.analyser);
+      voice.data = new Float32Array(voice.analyser.fftSize);
+      voice.noVad = false;
+    } catch (e) {
+      voice.noVad = true;
+    }
+  }
+
+  function rmsNow() {
+    if (!voice.analyser || !voice.data) return -1;
+    try {
+      voice.analyser.getFloatTimeDomainData(voice.data);
+      var sum = 0;
+      for (var i = 0; i < voice.data.length; i++) sum += voice.data[i] * voice.data[i];
+      return Math.sqrt(sum / voice.data.length);
+    } catch (e) {
+      return -1;
+    }
+  }
+
+  function tickMeter() {
+    if (voice.state !== 'recording') return;
+    var elapsed = Date.now() - voice.startedAt;
+    var rms = rmsNow();
+    var el = document.getElementById('wbAssistHear');
+    if (rms < 0) {
+      if (el) el.textContent = '在听……' + (elapsed / 1000).toFixed(1) + 's · 说完点「停」（Esc 取消）';
+      if (elapsed >= MAX_TALK_MS) stopVoice(true);
       return;
     }
+    if (elapsed < 400) voice.noise = Math.min(voice.noise, rms);
+    var thr = Math.max(0.018, voice.noise * 3.2);
+    if (rms > thr) {
+      voice.speech = true;
+      voice.silentMs = 0;
+    } else if (voice.speech) {
+      voice.silentMs += 100;
+    }
+    var bars = ['▁', '▂', '▃', '▄', '▅', '▆', '▇'];
+    var lv = Math.min(bars.length - 1, Math.max(0, Math.round(rms * 55)));
+    if (el) {
+      el.textContent = (voice.speech ? '在听' : '在听（等你开口）') + ' ' + (elapsed / 1000).toFixed(1) + 's · 音量 ' + bars[lv].repeat(3) + ' · 说完自动停 / 点「停」提前收 / Esc 取消';
+    }
+    if (voice.speech && voice.silentMs >= SILENCE_STOP_MS) return stopVoice(true);
+    if (!voice.speech && elapsed >= NO_SPEECH_MS) {
+      cancelVoice(true);
+      voice.state = 'idle';
+      setMic('idle', '听');
+      out('<div class="wa-t">没听到开口（6 秒）。麦克风可能在静音或离得太远。</div>' +
+        '<div class="wa-ask"><button type="button" class="wa-btn" data-wa-mic-retry>重说</button></div>');
+      bindRetry();
+      return;
+    }
+    if (elapsed >= MAX_TALK_MS) stopVoice(true);
+  }
+
+  function cleanupRecording() {
+    if (voice.meter) { clearInterval(voice.meter); voice.meter = 0; }
+    if (voice.ctx) { try { voice.ctx.close(); } catch (e) {} }
+    voice.ctx = null;
+    voice.analyser = null;
+    voice.data = null;
+    if (voice.stream) stopStream(voice.stream);
+    voice.stream = null;
+    voice.recorder = null;
+    voice.cancelled = false;
+  }
+
+  function startRecording() {
+    navigator.mediaDevices.getUserMedia({
+      audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+    }).then(function (stream) {
+      if (!open || voice.cancelled) { stopStream(stream); voice.state = 'idle'; setMic('idle', '听'); return; }
+      var mime = pickMime();
+      var rec;
+      try {
+        rec = mime ? new MediaRecorder(stream, { mimeType: mime, audioBitsPerSecond: 24000 }) : new MediaRecorder(stream);
+      } catch (e) {
+        try { rec = new MediaRecorder(stream); } catch (e2) { stopStream(stream); voice.state = 'idle'; setMic('idle', '听'); return voiceFail('环境', '这台浏览器录不了音：' + (e2.message || e2)); }
+      }
+      voice.stream = stream;
+      voice.recorder = rec;
+      voice.chunks = [];
+      voice.mime = rec.mimeType || mime || 'audio/webm';
+      voice.startedAt = Date.now();
+      voice.speech = false;
+      voice.silentMs = 0;
+      voice.noise = 0.04;
+      voice.error = '';
+      voice.state = 'recording';
+      setupAnalyser(stream);
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) voice.chunks.push(e.data); };
+      rec.onstart = function () { if (voice.pendingStop) { voice.pendingStop = false; stopVoice(true); } };
+      rec.onstop = function () {
+        var blob = new Blob(voice.chunks, { type: voice.mime });
+        var cancelled = voice.cancelled;
+        var err = voice.error;
+        if (voice.meter) { clearInterval(voice.meter); voice.meter = 0; }
+        cleanupRecording();
+        if (cancelled) { voice.state = 'idle'; setMic('idle', '听'); return; }
+        if (err) { voice.state = 'idle'; setMic('idle', '听'); return voiceFail('环境', '录音出错：' + err); }
+        if (blob.size < 400) { voice.state = 'idle'; setMic('idle', '听'); return voiceNoSpeech(); }
+        transcribeBlob(blob, voice.mime);
+      };
+      rec.onerror = function (e) { voice.error = (e && e.error && e.error.message) || '录音器出错'; };
+      setMic('recording', '停');
+      out('<div class="wa-t" id="wbAssistHear">在听……说完自动停；按住说松手即停；Esc 取消</div>');
+      try { rec.start(); } catch (e) {
+        cleanupRecording();
+        voice.state = 'idle';
+        setMic('idle', '听');
+        return voiceFail('环境', '录音启动失败：' + (e.message || e));
+      }
+      voice.meter = setInterval(tickMeter, 100);
+    }, function (err) {
+      voice.state = 'idle';
+      setMic('idle', '听');
+      var name = (err && err.name === 'NotAllowedError') ? '麦克风没授权'
+        : (err && err.name === 'NotFoundError') ? '没找到麦克风'
+        : (err && err.message) || '打不开麦克风';
+      out('<div class="wa-t">语音没成，原因在「环境」</div>' +
+        '<div class="wa-row" data-wa-hint>' + esc(name) + '（去地址栏或系统设置给麦克风权限）</div>' +
+        '<div class="wa-ask"><button type="button" class="wa-btn" data-wa-mic-retry>重说</button><button type="button" class="wa-btn" data-wa-report>记一下这个问题</button></div>');
+      bindRetry();
+      bindReport(name);
+    });
+  }
+
+  function stopVoice(commit) {
+    if (voice.state === 'recording' && voice.recorder) {
+      if (!commit) {
+        voice.cancelled = true;
+        try { voice.recorder.stop(); } catch (e) { cleanupRecording(); voice.state = 'idle'; setMic('idle', '听'); }
+        return;
+      }
+      voice.cancelled = false;
+      try { voice.recorder.stop(); } catch (e) {}
+      return;
+    }
+    if (voice.state === 'browser' && voice.sr) {
+      if (!commit) { voice.state = 'idle'; try { voice.sr.abort(); } catch (e) {} voice.sr = null; setMic('idle', '听'); return; }
+      try { voice.sr.stop(); } catch (e) {}
+    }
+  }
+
+  function cancelVoice() {
+    if (voice.state === 'starting') { voice.cancelled = true; voice.state = 'idle'; setMic('idle', '听'); return; }
+    if (voice.state === 'recording') { stopVoice(false); return; }
+    if (voice.state === 'browser' && voice.sr) {
+      voice.state = 'idle';
+      try { voice.sr.abort(); } catch (e) {}
+      voice.sr = null;
+      setMic('idle', '听');
+    }
+  }
+
+  function startBrowserSR() {
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) {
-      out('<div class="wa-t">这台浏览器没有语音接口，打字一样用。</div><div class="wa-row" data-wa-hint>这属环境限制，不是网站故障；要语音就用豆包那边说，再粘过来。</div>');
-      return;
+      voice.state = 'idle';
+      setMic('idle', '听');
+      return voiceFail('环境', '既没有本机语音服务，也没有浏览器语音接口，只能打字');
     }
     var r = new SR();
-    recog = r;
-    listening = true;
+    voice.sr = r;
+    voice.state = 'browser';
+    voice.finalText = '';
+    voice.srError = '';
     r.lang = 'zh-CN';
-    r.interimResults = false;
+    r.interimResults = true;
     r.maxAlternatives = 1;
-    if (btn) {
-      btn.classList.add('rec');
-      var btx = btn.querySelector('.wa-mic-tx');
-      if (btx) btx.textContent = '停';
-    }
-    out('<div class="wa-t">在听……说完自动办，再点一次「停」可取消</div>');
+    r.continuous = false;
+    setMic('browser', '停');
+    out('<div class="wa-t" id="wbAssistHear">在听（浏览器语音，需联网）……说完自动办；Esc 取消</div>');
     r.onresult = function (e) {
-      var txt = e.results[0][0].transcript || '';
-      document.getElementById('wbAssistIn').value = txt;
-      submit();
+      var interim = '', fin = '';
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        var t = e.results[i][0].transcript || '';
+        if (e.results[i].isFinal) fin += t;
+        else interim += t;
+      }
+      var h = document.getElementById('wbAssistHear');
+      if (interim && h) h.textContent = '在听：「' + interim + '」';
+      if (fin) voice.finalText = fin;
     };
     r.onerror = function (e) {
       var map = {
         'not-allowed': '麦克风没授权，去地址栏给权限',
         'service-not-allowed': '浏览器禁用了语音服务',
-        network: '连不上语音服务（国内网络常见），打字更快',
+        network: '连不上浏览器语音服务（国内网络常见）',
         'no-speech': '没听到声音',
-        aborted: '已取消'
+        aborted: ''
       };
-      var why = map[e.error] || e.error;
-      out('<div class="wa-t">语音没成：' + esc(why) + '</div><div class="wa-row" data-wa-hint>改用打字；这属环境问题，不算网站故障。</div>');
+      voice.srError = map[e.error] != null ? map[e.error] : e.error;
     };
     r.onend = function () {
-      listening = false;
-      recog = null;
-      if (btn) {
-        btn.classList.remove('rec');
-        var btx2 = btn.querySelector('.wa-mic-tx');
-        if (btx2) btx2.textContent = '听';
-      }
+      var txt = String(voice.finalText || '').trim();
+      var err = voice.srError;
+      voice.sr = null;
+      if (voice.state !== 'browser') return;
+      voice.state = 'idle';
+      setMic('idle', '听');
+      if (err) return voiceFail('环境', '浏览器语音失败：' + err + '；本机语音服务也未就绪（' + asrState.reason + '）');
+      if (!txt) return voiceNoSpeech();
+      var clean = txt.replace(/[。？?！!，,]+$/g, '').trim();
+      lastHeard = { text: clean, engine: 'browser', ms: 0, at: Date.now() };
+      handle(clean, 'voice');
     };
     try { r.start(); } catch (e) {
-      listening = false; recog = null;
-      if (btn) { btn.classList.remove('rec'); var btx3 = btn.querySelector('.wa-mic-tx'); if (btx3) btx3.textContent = '听'; }
-      out('<div class="wa-t">语音启动失败：' + esc(e.message || e) + '，打字一样用。</div>');
+      voice.sr = null;
+      voice.state = 'idle';
+      setMic('idle', '听');
+      voiceFail('环境', '浏览器语音启动失败：' + (e.message || e));
     }
+  }
+
+  function voiceNoSpeech() {
+    out('<div class="wa-t">没听清或没听到人声。</div>' +
+      '<div class="wa-row" data-wa-hint>靠近麦克风再说一次，或者直接在输入框打字。</div>' +
+      '<div class="wa-ask"><button type="button" class="wa-btn" data-wa-mic-retry>重说</button><button type="button" class="wa-btn" data-wa-report>记一下这个问题</button></div>');
+    bindRetry();
+    bindReport('语音转写为空');
+  }
+
+  function voiceFail(owner, detail) {
+    lastMiss = { kind: 'voice', text: detail };
+    out('<div class="wa-t">语音没成，原因在「' + (owner === '环境' ? '环境' : owner) + '」</div>' +
+      '<div class="wa-row" data-wa-hint>' + esc(detail) + '</div>' +
+      '<div class="wa-row" data-wa-hint>受影响：语音输入（找 / 去 / 推荐 / 检查都能改用打字）</div>' +
+      '<div class="wa-ask"><button type="button" class="wa-btn" data-wa-mic-retry>重说</button><button type="button" class="wa-btn" data-wa-report>记一下这个问题</button></div>');
+    bindRetry();
+    bindReport(detail);
+  }
+
+  function transcribeBlob(blob, mime) {
+    voice.state = 'transcribing';
+    setMic('transcribing', '…');
+    out('<div class="wa-t">转写中……（' + Math.max(1, Math.round(blob.size / 1024)) + ' KB，本机小模型）</div>');
+    var base = asrBase();
+    fetchTimeout(base + 'api/asr', {
+      method: 'POST',
+      headers: { 'Content-Type': mime || 'audio/webm' },
+      body: blob
+    }, ASR_TIMEOUT_MS).then(function (r) {
+      return r.json().then(function (j) { return { r: r, j: j }; }, function () { return { r: r, j: null }; });
+    }).then(function (x) {
+      voice.state = 'idle';
+      setMic('idle', '听');
+      var j = x.j;
+      if (!x.r.ok || !j || !j.ok) {
+        var code = j && j.error && j.error.code;
+        var msg = (j && j.error && j.error.message) || ('HTTP ' + x.r.status);
+        if (code === 'ASR_NOT_INSTALLED') return voiceFail('环境', '本地语音未装齐：' + msg);
+        if (code === 'ASR_TIMEOUT') return voiceFail('环境', '转写超时：' + msg);
+        return voiceFail('环境', '本地语音服务出错：' + msg);
+      }
+      var d = j.data || {};
+      var text = String(d.text || '').replace(/[。．.？?！!，,]+$/g, '').trim();
+      if (!text) return voiceNoSpeech();
+      lastHeard = { text: text, engine: 'local', model: d.model || '', ms: d.ms || 0, audioSeconds: d.audioSeconds || 0, at: Date.now() };
+      handle(text, 'voice');
+    }).catch(function () {
+      voice.state = 'idle';
+      setMic('idle', '听');
+      probeAsr(true);
+      voiceFail('环境', '连不上本地语音服务（127.0.0.1:8090）。用「启动学业工作台.cmd」启动后重试，或先用打字。');
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', shell);
   else shell();
-  window.WBAssist = { open: toggle, close: function () { if (open) toggle(false); }, ask: handle, check: runCheck, report: reportUi };
+  window.WBAssist = {
+    open: toggle,
+    close: function () { if (open) toggle(false); },
+    ask: handle,
+    check: runCheck,
+    report: reportUi,
+    probe: probeAsr,
+    voiceState: function () { return { voice: voice.state, asr: asrState, heard: lastHeard }; }
+  };
 })();

@@ -14,6 +14,7 @@ const { spawn } = require('child_process');
 const util = require('./lib/util');
 const store = require('./lib/store');
 const auth = require('./lib/auth');
+const asr = require('./lib/asr');
 
 const PORT = parseInt(process.env.PORT, 10) || 8090;
 const HOST = process.env.HOST || '127.0.0.1';
@@ -159,6 +160,16 @@ const handlers = {
       resources: store.listResources().length,
       time: util.nowISO()
     });
+  },
+
+  asrHealth: (ctx) => {
+    ok(ctx.res, asr.health());
+  },
+
+  asrTranscribe: async (ctx) => {
+    const buf = await util.readBody(ctx.req, asr.MAX_AUDIO_BODY);
+    const out = await asr.transcribe(buf, ctx.req.headers['content-type'] || 'audio/webm');
+    ok(ctx.res, out);
   },
 
   getSite: (ctx) => {
@@ -468,6 +479,8 @@ const handlers = {
 
 const ROUTES = [
   { method: 'GET', pattern: /^\/api\/health$/, handler: handlers.health },
+  { method: 'GET', pattern: /^\/api\/asr\/health$/, handler: handlers.asrHealth },
+  { method: 'POST', pattern: /^\/api\/asr$/, handler: handlers.asrTranscribe },
   { method: 'GET', pattern: /^\/api\/site$/, handler: handlers.getSite },
   { method: 'PUT', pattern: /^\/api\/site$/, handler: handlers.updateSite },
   { method: 'PATCH', pattern: /^\/api\/site$/, handler: handlers.updateSite },

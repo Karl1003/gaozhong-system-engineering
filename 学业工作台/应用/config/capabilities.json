@@ -1,7 +1,7 @@
 {
   "schema": "workbench/capability-registry/v1",
   "generated": "2026-12-18",
-  "version": "4.11.0-M5D81",
+  "version": "4.12.0-M5D82",
   "counts": {
     "modules": 18,
     "zones": 3,
@@ -607,7 +607,7 @@
     {
       "id": "platform-library-lookup",
       "name": "platform-library-lookup",
-      "description": "跨平台资源检索：一条命令在 数据收集\\技能库（722 个技能索引）与 千问/豆包/搭子 平台资源库的工作台、包、映射表中按关键词查找可用技能与参考资料。工程搭建前要找技能、找模板、找平台参考资料时使用。"
+      "description": "跨平台资源检索：一条命令在 数据收集\\技能库（799 个技能索引）与 豆包/搭子/千问/Qoder/Trae CN 平台资源库的工作台、包、映射、实现原理与架构模板中按关键词查找可用技能与参考资料。工程搭建前要找技能、找模板、找平台参考资料…"
     },
     {
       "id": "platform-resource-archivist",
@@ -622,7 +622,7 @@
     {
       "id": "platform-workbench-blueprint",
       "name": "platform-workbench-blueprint",
-      "description": "跨平台工作台搭建蓝图：吸收豆包工作、千问办公、百度搭子三个平台的工作台机制与学业工作台映射经验，在新建或改造工作台（新场景、新模块、新首页/入口、技能+插件+偏好指令装配）时给出四层结构与验收清单。用户要做工作台、搭工作台、改首页/导航/任…"
+      "description": "跨平台工作台搭建蓝图：吸收豆包工作、千问办公、百度搭子、Qoder、Trae CN 五个平台的工作台机制与学业工作台映射经验，在新建或改造工作台（新场景、新模块、新首页/入口、技能+插件+偏好指令装配）时给出四层结构与验收清单。用户要做工作…"
     },
     {
       "id": "principle-engineering",

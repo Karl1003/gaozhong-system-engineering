@@ -10,6 +10,8 @@ description: 给学业工作台的内容线派「学科专题」：从板块、�
 - 这是**学业工作台内容线技能**：产物只落 `学业工作台/收件箱/<日期-主题>/`，带 `manifest.json`，不直接改 `content/`、`应用/` 或 `本地AGENTS/.skills/`。
 - 源头是 `学业工作台/content/` 的真实索引：`knowledge/card-index.json`、`methods/registry.json`、`indexes/tool-index.json`、`knowledge/figures.json`。只引用真实 id，缺就写 `gap`，不造内容。
 - 自产题库已隔离：`content/quarantine/quiz/` 不读取、不引用；专题里 `refs.quiz` 必须为空数组，只登记 `gap: ["quiz"]`。
+- 内容线现口径（2026-12-18 并库后）：有效 20 个 active 专题（6 科；507 格、693 缺口、94 具名槽位、55 条工具边、9 个承接工具、5 个工具需求）。专题暂停扩项，学习反馈只回填既有 `openSlots`/`deep`；数学·集合与逻辑因 C 单内核不通过暂缓不并库。
+- 深化与复核：并库前做「接口对齐不降内容复核」；一轮补 `deep.detail+pitfalls`，二轮补实体 `deep.steps` 与方法 `pitfalls`、综合/应试 `detail+pitfalls`；改 `openSlots` 须 `revision +1` 并改 `updated`，每批收尾更新 `收件箱/.../专题技能留存.md`（不直接写 .skills）。
 
 ## 流程
 

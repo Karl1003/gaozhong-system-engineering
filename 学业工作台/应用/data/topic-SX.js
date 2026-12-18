@@ -578,7 +578,7 @@ window.WB_TOPICS["SX"] = {
         "按步骤求解并验取等与边界",
         "写解集、最值或范围结论"
       ],
-      "revision": 1,
+      "revision": 3,
       "updated": "2026-12-17",
       "openSlots": [
         {
@@ -934,19 +934,107 @@ window.WB_TOPICS["SX"] = {
           },
           "cells": [
             {
+              "dim": "SX-T-FX-D01",
+              "line": "定义域为 R",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            },
+            {
+              "dim": "SX-T-FX-D02",
+              "line": "k>0 时值域随范围变，需按定义域端点取值",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            },
+            {
+              "dim": "SX-T-FX-D03",
+              "line": "k>0 递增，k<0 递减",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            },
+            {
+              "dim": "SX-T-FX-D05",
+              "line": "k≠0 时图象关于原点中心对称",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            },
+            {
+              "dim": "SX-T-FX-D06",
+              "line": "一次函数无周期",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            },
+            {
+              "dim": "SX-T-FX-D07",
+              "line": "在给定区间端点取最值",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            },
+            {
+              "dim": "SX-T-FX-D08",
+              "line": "令 y=0 解出与 x 轴交点",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            },
+            {
               "dim": "SX-T-FX-D09",
               "line": "过定点 (0,b)；k>0 增、k<0 减",
               "refs": {
                 "cards": [],
                 "quiz": []
-              }
+              },
+              "gap": [
+                "card",
+                "quiz"
+              ]
             }
           ],
           "gap": [
             "card",
             "quiz",
             "figure"
-          ]
+          ],
+          "deep": {
+            "detail": "一次函数 y=kx+b 的图象是直线，k 定增减、b 定与 y 轴交点。",
+            "pitfalls": [
+              "k 为负时单调性判断反",
+              "忽略定义域对值域的限制"
+            ]
+          }
         },
         {
           "id": "SX-T-FX-E02",
@@ -969,6 +1057,21 @@ window.WB_TOPICS["SX"] = {
               "refs": {
                 "cards": [],
                 "quiz": []
+              },
+              "gap": [
+                "card",
+                "quiz"
+              ]
+            },
+            {
+              "dim": "SX-T-FX-D02",
+              "line": "配方后由顶点与开口定值域",
+              "refs": {
+                "cards": [
+                  "SX-C-1219",
+                  "SX-C-1339"
+                ],
+                "quiz": []
               }
             },
             {
@@ -983,6 +1086,28 @@ window.WB_TOPICS["SX"] = {
               }
             },
             {
+              "dim": "SX-T-FX-D05",
+              "line": "对称轴 x=-b/2a；b=0 时为偶函数",
+              "refs": {
+                "cards": [
+                  "SX-C-1219",
+                  "SX-C-1339"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-FX-D06",
+              "line": "二次函数无周期",
+              "refs": {
+                "cards": [
+                  "SX-C-1219",
+                  "SX-C-1339"
+                ],
+                "quiz": []
+              }
+            },
+            {
               "dim": "SX-T-FX-D07",
               "line": "顶点或区间端点取最值",
               "refs": {
@@ -990,10 +1115,7 @@ window.WB_TOPICS["SX"] = {
                   "SX-C-1219"
                 ],
                 "quiz": []
-              },
-              "gap": [
-                "quiz"
-              ]
+              }
             },
             {
               "dim": "SX-T-FX-D08",
@@ -1004,12 +1126,30 @@ window.WB_TOPICS["SX"] = {
                 ],
                 "quiz": []
               }
+            },
+            {
+              "dim": "SX-T-FX-D09",
+              "line": "抛物线开口与顶点决定图象",
+              "refs": {
+                "cards": [
+                  "SX-C-1219",
+                  "SX-C-1339"
+                ],
+                "quiz": []
+              }
             }
           ],
           "gap": [
             "card:二次函数性质专条",
             "figure"
-          ]
+          ],
+          "deep": {
+            "detail": "二次函数由开口、对称轴、顶点、判别式共同决定图象与性质。",
+            "pitfalls": [
+              "配方符号错",
+              "对称轴与区间位置不分类"
+            ]
+          }
         },
         {
           "id": "SX-T-FX-E03",
@@ -1022,12 +1162,108 @@ window.WB_TOPICS["SX"] = {
             "cards": [],
             "figures": []
           },
-          "cells": [],
+          "cells": [
+            {
+              "dim": "SX-T-FX-D01",
+              "line": "定义域 x≠0",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            },
+            {
+              "dim": "SX-T-FX-D02",
+              "line": "值域 y≠0",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            },
+            {
+              "dim": "SX-T-FX-D03",
+              "line": "k>0 时每支递减，k<0 时递增",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            },
+            {
+              "dim": "SX-T-FX-D05",
+              "line": "图象关于原点中心对称（奇函数）",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            },
+            {
+              "dim": "SX-T-FX-D06",
+              "line": "反比例函数无周期",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            },
+            {
+              "dim": "SX-T-FX-D07",
+              "line": "在给定开区间内看端点趋势",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            },
+            {
+              "dim": "SX-T-FX-D08",
+              "line": "无零点（k≠0）",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            },
+            {
+              "dim": "SX-T-FX-D09",
+              "line": "双曲线以坐标轴为渐近线",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            }
+          ],
           "gap": [
             "card",
             "quiz",
             "figure"
-          ]
+          ],
+          "deep": {
+            "detail": "反比例函数 y=k/x 双曲线，定义域 x≠0、值域 y≠0，关于原点对称。",
+            "pitfalls": [
+              "忽略 x≠0",
+              "把双曲线两支写成连续"
+            ]
+          }
         },
         {
           "id": "SX-T-FX-E04",
@@ -1055,8 +1291,74 @@ window.WB_TOPICS["SX"] = {
               }
             },
             {
+              "dim": "SX-T-FX-D02",
+              "line": "按 α 的符号与分数指数定范围",
+              "refs": {
+                "cards": [
+                  "SX-GN-116",
+                  "SX-C-1228"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-FX-D03",
+              "line": "α>0 时在 (0,+∞) 递增",
+              "refs": {
+                "cards": [
+                  "SX-GN-116",
+                  "SX-C-1228"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-FX-D05",
+              "line": "奇偶由 α 的分子分母奇偶决定",
+              "refs": {
+                "cards": [
+                  "SX-GN-116",
+                  "SX-C-1228"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-FX-D06",
+              "line": "幂函数无周期",
+              "refs": {
+                "cards": [
+                  "SX-GN-116",
+                  "SX-C-1228"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-FX-D07",
+              "line": "在给定区间比较端点值",
+              "refs": {
+                "cards": [
+                  "SX-GN-116",
+                  "SX-C-1228"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-FX-D08",
+              "line": "α>0 时图象过原点",
+              "refs": {
+                "cards": [
+                  "SX-GN-116",
+                  "SX-C-1228"
+                ],
+                "quiz": []
+              }
+            },
+            {
               "dim": "SX-T-FX-D09",
-              "line": "过 (1,1)；α>0 过原点，α<0 以两轴为渐近线",
+              "line": "幂函数图象随 α 变化",
               "refs": {
                 "cards": [
                   "SX-C-1228"
@@ -1068,7 +1370,14 @@ window.WB_TOPICS["SX"] = {
           "gap": [
             "quiz",
             "figure"
-          ]
+          ],
+          "deep": {
+            "detail": "幂函数 y=x^α 的图象随 α 变化，α 的符号与奇偶决定单调和对称。",
+            "pitfalls": [
+              "分数指数奇偶判断错",
+              "定义域未按 α 分类"
+            ]
+          }
         },
         {
           "id": "SX-T-FX-E05",
@@ -1096,6 +1405,17 @@ window.WB_TOPICS["SX"] = {
               }
             },
             {
+              "dim": "SX-T-FX-D02",
+              "line": "值域 (0,+∞)",
+              "refs": {
+                "cards": [
+                  "SX-GN-118",
+                  "SX-C-1223"
+                ],
+                "quiz": []
+              }
+            },
+            {
               "dim": "SX-T-FX-D03",
               "line": "a>1 增；0<a<1 减",
               "refs": {
@@ -1106,8 +1426,52 @@ window.WB_TOPICS["SX"] = {
               }
             },
             {
+              "dim": "SX-T-FX-D05",
+              "line": "非奇非偶",
+              "refs": {
+                "cards": [
+                  "SX-GN-118",
+                  "SX-C-1223"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-FX-D06",
+              "line": "指数函数无周期",
+              "refs": {
+                "cards": [
+                  "SX-GN-118",
+                  "SX-C-1223"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-FX-D07",
+              "line": "单调区间端点处取最值",
+              "refs": {
+                "cards": [
+                  "SX-GN-118",
+                  "SX-C-1223"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-FX-D08",
+              "line": "无零点",
+              "refs": {
+                "cards": [
+                  "SX-GN-118",
+                  "SX-C-1223"
+                ],
+                "quiz": []
+              }
+            },
+            {
               "dim": "SX-T-FX-D09",
-              "line": "过 (0,1)，x 轴为渐近线",
+              "line": "过 (0,1)、以 x 轴为渐近线",
               "refs": {
                 "cards": [
                   "SX-C-1223"
@@ -1119,7 +1483,14 @@ window.WB_TOPICS["SX"] = {
           "gap": [
             "quiz",
             "figure"
-          ]
+          ],
+          "deep": {
+            "detail": "指数函数 y=aˣ（a>0 且 a≠1）单调性由 a 与 1 的大小决定。",
+            "pitfalls": [
+              "忽略 a>0 且 a≠1",
+              "底数分类讨论漏 0<a<1"
+            ]
+          }
         },
         {
           "id": "SX-T-FX-E06",
@@ -1147,6 +1518,17 @@ window.WB_TOPICS["SX"] = {
               }
             },
             {
+              "dim": "SX-T-FX-D02",
+              "line": "值域 R",
+              "refs": {
+                "cards": [
+                  "SX-C-1225",
+                  "SX-C-1227"
+                ],
+                "quiz": []
+              }
+            },
+            {
               "dim": "SX-T-FX-D03",
               "line": "a>1 增；0<a<1 减",
               "refs": {
@@ -1157,8 +1539,52 @@ window.WB_TOPICS["SX"] = {
               }
             },
             {
+              "dim": "SX-T-FX-D05",
+              "line": "非奇非偶",
+              "refs": {
+                "cards": [
+                  "SX-C-1225",
+                  "SX-C-1227"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-FX-D06",
+              "line": "对数函数无周期",
+              "refs": {
+                "cards": [
+                  "SX-C-1225",
+                  "SX-C-1227"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-FX-D07",
+              "line": "单调区间端点处取最值",
+              "refs": {
+                "cards": [
+                  "SX-C-1225",
+                  "SX-C-1227"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-FX-D08",
+              "line": "零点 x=1",
+              "refs": {
+                "cards": [
+                  "SX-C-1225",
+                  "SX-C-1227"
+                ],
+                "quiz": []
+              }
+            },
+            {
               "dim": "SX-T-FX-D09",
-              "line": "过 (1,0)，y 轴为渐近线",
+              "line": "过 (1,0)、以 y 轴为渐近线",
               "refs": {
                 "cards": [
                   "SX-C-1225"
@@ -1170,7 +1596,14 @@ window.WB_TOPICS["SX"] = {
           "gap": [
             "quiz",
             "figure"
-          ]
+          ],
+          "deep": {
+            "detail": "对数函数 y=loga x 与指数函数互为反函数，定义域 x>0。",
+            "pitfalls": [
+              "忽略真数大于 0",
+              "底数范围与单调性记反"
+            ]
+          }
         },
         {
           "id": "SX-T-FX-E07",
@@ -1194,10 +1627,77 @@ window.WB_TOPICS["SX"] = {
                   "SX-GN-029"
                 ],
                 "quiz": []
-              },
-              "gap": [
-                "quiz"
-              ]
+              }
+            },
+            {
+              "dim": "SX-T-FX-D02",
+              "line": "各段值域求并集",
+              "refs": {
+                "cards": [
+                  "SX-GN-029"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-FX-D03",
+              "line": "分段判断各段单调",
+              "refs": {
+                "cards": [
+                  "SX-GN-029"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-FX-D05",
+              "line": "分别看各段奇偶或中心对称",
+              "refs": {
+                "cards": [
+                  "SX-GN-029"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-FX-D06",
+              "line": "分段函数无周期",
+              "refs": {
+                "cards": [
+                  "SX-GN-029"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-FX-D07",
+              "line": "比较各段与分段点处的值",
+              "refs": {
+                "cards": [
+                  "SX-GN-029"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-FX-D08",
+              "line": "各段分别令 y=0",
+              "refs": {
+                "cards": [
+                  "SX-GN-029"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-FX-D09",
+              "line": "逐段画出并注意分段点",
+              "refs": {
+                "cards": [
+                  "SX-GN-029"
+                ],
+                "quiz": []
+              }
             }
           ],
           "gap": [
@@ -1205,7 +1705,14 @@ window.WB_TOPICS["SX"] = {
             "card:绝对值函数",
             "quiz",
             "figure"
-          ]
+          ],
+          "deep": {
+            "detail": "分段函数逐段研究，分段点处要单独检查衔接与定义。",
+            "pitfalls": [
+              "分段点重复或漏掉",
+              "各段单调合并不检查分段点"
+            ]
+          }
         },
         {
           "id": "SX-T-FX-E08",
@@ -1218,12 +1725,108 @@ window.WB_TOPICS["SX"] = {
             "cards": [],
             "figures": []
           },
-          "cells": [],
+          "cells": [
+            {
+              "dim": "SX-T-FX-D01",
+              "line": "定义域 x≠0",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            },
+            {
+              "dim": "SX-T-FX-D02",
+              "line": "用基本不等式求值域",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            },
+            {
+              "dim": "SX-T-FX-D03",
+              "line": "在 (0,√a) 减、(√a,+∞) 增",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            },
+            {
+              "dim": "SX-T-FX-D05",
+              "line": "奇函数，关于原点中心对称",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            },
+            {
+              "dim": "SX-T-FX-D06",
+              "line": "对勾函数无周期",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            },
+            {
+              "dim": "SX-T-FX-D07",
+              "line": "x=±√a 处取最值",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            },
+            {
+              "dim": "SX-T-FX-D08",
+              "line": "无零点",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            },
+            {
+              "dim": "SX-T-FX-D09",
+              "line": "双支对勾形图象",
+              "refs": {
+                "cards": [],
+                "quiz": []
+              },
+              "gap": [
+                "quiz"
+              ]
+            }
+          ],
           "gap": [
             "card",
             "quiz",
             "figure"
-          ]
+          ],
+          "deep": {
+            "detail": "对勾函数 y=x+a/x 在 (0,√a) 减、(√a,+∞) 增。",
+            "pitfalls": [
+              "用基本不等式漏验取等",
+              "忽略 x<0 分支"
+            ]
+          }
         }
       ],
       "combos": [
@@ -1759,8 +2362,8 @@ window.WB_TOPICS["SX"] = {
         "选角度（代数写步骤·图像看选填）与方法",
         "验边界与取等，写结论"
       ],
-      "revision": 1,
-      "updated": "2026-12-17",
+      "revision": 4,
+      "updated": "2026-12-18",
       "openSlots": [
         {
           "id": "SX-T-FX-S01",
@@ -1803,6 +2406,2674 @@ window.WB_TOPICS["SX"] = {
           ],
           "status": "open",
           "accept": "每类基本函数图象与变换前后对照图，图注由资源线负责"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "kind": "topic",
+      "id": "SX-T-SJ",
+      "subject": "SX",
+      "title": "三角函数与解三角形专题",
+      "archetype": "object-dossier",
+      "face": "term-zh",
+      "volume": "必修一 + 必修二",
+      "boardIds": [
+        "SX-B04"
+      ],
+      "chapterIds": [
+        "SX-C5"
+      ],
+      "status": "active",
+      "note": "2026-12-17 分线设计（第二批复核调整：由原「三角与向量」拆出三角部分）：对象档案；face=term-zh；只引用 SX-B04 既有卡；隔离题库不挂题。",
+      "summary": "三角函数 = 单位圆上的角与周期现象：角变带动点转，投影成正弦/余弦/正切，图象与恒等变换都是同一圆周转动的不同写法；解三角形是把边角关系化回三角函数。 三角函数与解三角形 = 角与弧度 × 单位圆定义 × 图象性质 × 恒等变换 × 边角互化：把周期现象写成函数，把三角形边角关系化回三角函数。",
+      "revision": 4,
+      "updated": "2026-12-18",
+      "chain": [
+        "角化弧度（象限/终边/弧长）",
+        "定义与单位圆（sin/cos/tan）",
+        "图象与性质（周期/单调/对称）",
+        "恒等变换（和差倍半/辅助角）",
+        "解三角形（正余弦定理/面积）"
+      ],
+      "dimensions": [
+        {
+          "id": "SX-T-SJ-D01",
+          "term": "任意角与弧度",
+          "sym": "α rad = l/r",
+          "gloss": "角可以负、可以超过 360°；弧度把角与弧长半径之比对应",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-GN-069",
+              "SX-GN-078",
+              "SX-GN-081",
+              "SX-GN-082",
+              "SX-C-1247",
+              "SX-C-1248",
+              "SX-C-1249",
+              "SX-C-1250",
+              "SX-C-1251"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "detail": "任意角由始边旋转到终边形成；弧度制用弧长与半径之比度量角，换算 π rad = 180°。",
+            "pitfalls": [
+              "终边相同角漏写 k·360°",
+              "扇形面积公式与弧长公式混用"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-SJ-D02",
+          "term": "三角函数定义",
+          "sym": "sin α = y/r, cos α = x/r, tan α = y/x",
+          "gloss": "单位圆上终边点坐标就是 cos 与 sin",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-GN-067",
+              "SX-GN-068",
+              "SX-GN-074",
+              "SX-GN-072",
+              "SX-C-1255",
+              "SX-C-1256"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "detail": "在单位圆上，角的终边与圆交点 (x,y) 满足 cosα=x, sinα=y；同角基本关系与诱导公式由此推出。",
+            "pitfalls": [
+              "忽略象限符号",
+              "诱导公式符号判断错"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-SJ-D03",
+          "term": "图象与变换",
+          "sym": "y = A sin(ωx + φ) + k",
+          "gloss": "振幅、周期、初相决定正弦型图象的伸缩平移",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-GN-063",
+              "SX-GN-066",
+              "SX-GN-070",
+              "SX-GN-076",
+              "SX-GN-077",
+              "SX-C-1252",
+              "SX-C-1253",
+              "SX-C-1254",
+              "SX-C-1258",
+              "SX-C-1260",
+              "SX-C-1261"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "detail": "五点法作图；由 y=sin x 经平移、伸缩得到 y=A sin(ωx+φ)，注意平移量是 φ/ω。",
+            "pitfalls": [
+              "先伸缩后平移平移量算错",
+              "初相与平移方向搞反"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-SJ-D04",
+          "term": "周期",
+          "sym": "T = 2π/|ω|（正余弦）",
+          "gloss": "函数值随自变量周期重复",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-GN-083",
+              "SX-C-1259"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "detail": "正弦余弦最小正周期 2π，正切 π；y=A sin(ωx+φ) 的周期由 ω 决定。",
+            "pitfalls": [
+              "把周期与频率混用",
+              "正切周期写成 2π"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-SJ-D05",
+          "term": "单调与对称",
+          "sym": "递增/递减区间 · 对称轴 x = kπ ± π/2 · 对称中心 (kπ, 0)（以 sin 为例）",
+          "gloss": "奇偶性是对称性的特例：对称中心在原点成奇函数，对称轴为 y 轴成偶函数",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-GN-064",
+              "SX-GN-072",
+              "SX-C-1258"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "detail": "正弦曲线轴对称且中心对称；余弦曲线轴对称；正切曲线只有中心对称。奇偶性要回到对称中心/对称轴是否过原点或 y 轴判断。",
+            "pitfalls": [
+              "把奇偶性当独立性质另起一套",
+              "单调区间漏写 k∈Z"
+            ]
+          },
+          "gap": [
+            "quiz",
+            "card:三角函数对称性与奇偶性特例"
+          ]
+        },
+        {
+          "id": "SX-T-SJ-D06",
+          "term": "恒等变换",
+          "sym": "sin(α±β), cos(α±β), tan(α±β), sin 2α, cos 2α, a sin x + b cos x",
+          "gloss": "把复杂角化成已知角的和差倍半，辅助角合并同名",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-GN-080",
+              "SX-GN-084",
+              "SX-GN-087",
+              "SX-C-1262",
+              "SX-C-1263",
+              "SX-C-1264",
+              "SX-C-1265",
+              "SX-C-1266"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "detail": "两角和差、二倍角、半角、辅助角公式；核心是配角与降幂。",
+            "pitfalls": [
+              "符号记错",
+              "辅助角 φ 象限判断错"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-SJ-D07",
+          "term": "最值与值域",
+          "sym": "A sin(ωx+φ) ∈ [-A, A]",
+          "gloss": "先化成一个三角函数再求区间最值",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1265",
+              "SX-C-1266",
+              "SX-C-1252"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "detail": "把式子化为 A sin(ωx+φ)+k，结合给定区间求 ωx+φ 范围再取最值。",
+            "pitfalls": [
+              "忽略定义域对角的限制",
+              "区间端点开闭漏判"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-SJ-D08",
+          "term": "解三角形",
+          "sym": "a/sin A = b/sin B = c/sin C = 2R · c² = a² + b² - 2ab cos C · S = ½ab sin C",
+          "gloss": "正弦定理管边角对应，余弦定理管两边夹角与第三边，面积公式配合",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1278",
+              "SX-C-1279",
+              "SX-C-1280",
+              "SX-C-1281"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "detail": "已知两角一边或两边对角用正弦定理；已知两边夹角或三边用余弦定理；面积用 ½ab sin C 或海伦/分割。",
+            "pitfalls": [
+              "正弦定理求角出现两解漏判",
+              "余弦定理符号写反"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        }
+      ],
+      "entities": [
+        {
+          "id": "SX-T-SJ-E01",
+          "term": "任意角与弧度制",
+          "role": "对象",
+          "sym": "α, rad, l = |α|r, S = ½lr",
+          "gloss": "任意角、象限角、终边相同角与弧度制换算",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1247",
+              "SX-C-1248",
+              "SX-C-1249",
+              "SX-C-1250",
+              "SX-C-1251",
+              "SX-GN-069"
+            ],
+            "quiz": []
+          },
+          "cells": [
+            {
+              "dim": "SX-T-SJ-D01",
+              "line": "任意角、象限角、终边相同角",
+              "refs": {
+                "cards": [
+                  "SX-C-1248",
+                  "SX-GN-069"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D02",
+              "line": "终边点坐标给出 sin/cos",
+              "refs": {
+                "cards": [
+                  "SX-C-1247",
+                  "SX-C-1248",
+                  "SX-C-1249",
+                  "SX-C-1250",
+                  "SX-C-1251",
+                  "SX-GN-069"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D03",
+              "line": "弧度角在单位圆上对应点变换",
+              "refs": {
+                "cards": [
+                  "SX-C-1247",
+                  "SX-C-1248",
+                  "SX-C-1249",
+                  "SX-C-1250",
+                  "SX-C-1251",
+                  "SX-GN-069"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D04",
+              "line": "终边相同角相差 2kπ",
+              "refs": {
+                "cards": [
+                  "SX-C-1247",
+                  "SX-C-1248",
+                  "SX-C-1249",
+                  "SX-C-1250",
+                  "SX-C-1251",
+                  "SX-GN-069"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D05",
+              "line": "象限符号与对称角",
+              "refs": {
+                "cards": [
+                  "SX-C-1247",
+                  "SX-C-1248",
+                  "SX-C-1249",
+                  "SX-C-1250",
+                  "SX-C-1251",
+                  "SX-GN-069"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D06",
+              "line": "诱导公式把任意角化锐角",
+              "refs": {
+                "cards": [
+                  "SX-C-1247",
+                  "SX-C-1248",
+                  "SX-C-1249",
+                  "SX-C-1250",
+                  "SX-C-1251",
+                  "SX-GN-069"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D07",
+              "line": "弧度制下看扇形与最值",
+              "refs": {
+                "cards": [
+                  "SX-C-1247",
+                  "SX-C-1248",
+                  "SX-C-1249",
+                  "SX-C-1250",
+                  "SX-C-1251",
+                  "SX-GN-069"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D08",
+              "line": "三角形内角先化弧度",
+              "refs": {
+                "cards": [
+                  "SX-C-1247",
+                  "SX-C-1248",
+                  "SX-C-1249",
+                  "SX-C-1250",
+                  "SX-C-1251",
+                  "SX-GN-069"
+                ],
+                "quiz": []
+              }
+            }
+          ],
+          "gap": [
+            "quiz"
+          ],
+          "deep": {
+            "detail": "任意角与弧度制把角放到坐标与单位圆上，终边相同角相差 2kπ，弧长与扇形面积用弧度。",
+            "pitfalls": [
+              "角度弧度混用",
+              "终边相同角漏写 2kπ"
+            ],
+            "steps": [
+              "看「任意角与弧度」：任意角、象限角、终边相同角",
+              "看「三角函数定义」：终边点坐标给出 sin/cos",
+              "看「图象与变换」：弧度角在单位圆上对应点变换"
+            ]
+          }
+        },
+        {
+          "id": "SX-T-SJ-E02",
+          "term": "三角函数（正弦/余弦/正切）",
+          "role": "对象",
+          "sym": "sin, cos, tan",
+          "gloss": "单位圆定义、图象与基本性质",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-GN-064",
+              "SX-GN-072",
+              "SX-GN-074",
+              "SX-C-1252",
+              "SX-C-1253",
+              "SX-C-1254"
+            ],
+            "quiz": []
+          },
+          "cells": [
+            {
+              "dim": "SX-T-SJ-D01",
+              "line": "正弦余弦定义域 R，正切 x≠kπ+π/2",
+              "refs": {
+                "cards": [
+                  "SX-GN-064",
+                  "SX-GN-072",
+                  "SX-GN-074",
+                  "SX-C-1252",
+                  "SX-C-1253",
+                  "SX-C-1254"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D02",
+              "line": "单位圆交点坐标定义",
+              "refs": {
+                "cards": [
+                  "SX-GN-067",
+                  "SX-C-1256"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D03",
+              "line": "正弦、余弦、正切图象",
+              "refs": {
+                "cards": [
+                  "SX-GN-064",
+                  "SX-GN-072",
+                  "SX-GN-074",
+                  "SX-C-1252",
+                  "SX-C-1253",
+                  "SX-C-1254"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D04",
+              "line": "正余弦周期 2π，正切周期 π",
+              "refs": {
+                "cards": [
+                  "SX-GN-064",
+                  "SX-GN-072",
+                  "SX-GN-074",
+                  "SX-C-1252",
+                  "SX-C-1253",
+                  "SX-C-1254"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D05",
+              "line": "单调区间、对称轴与对称中心",
+              "refs": {
+                "cards": [
+                  "SX-C-1254",
+                  "SX-GN-064"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D06",
+              "line": "同角基本关系与诱导公式",
+              "refs": {
+                "cards": [
+                  "SX-GN-064",
+                  "SX-GN-072",
+                  "SX-GN-074",
+                  "SX-C-1252",
+                  "SX-C-1253",
+                  "SX-C-1254"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D07",
+              "line": "正弦余弦值域 [-1,1]，正切 R",
+              "refs": {
+                "cards": [
+                  "SX-GN-064",
+                  "SX-GN-072",
+                  "SX-GN-074",
+                  "SX-C-1252",
+                  "SX-C-1253",
+                  "SX-C-1254"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D08",
+              "line": "由 sin/cos 值求角或边",
+              "refs": {
+                "cards": [
+                  "SX-GN-064",
+                  "SX-GN-072",
+                  "SX-GN-074",
+                  "SX-C-1252",
+                  "SX-C-1253",
+                  "SX-C-1254"
+                ],
+                "quiz": []
+              }
+            }
+          ],
+          "gap": [
+            "quiz"
+          ],
+          "deep": {
+            "detail": "三角函数由单位圆定义，图象与性质围绕周期、单调、对称、最值展开。",
+            "pitfalls": [
+              "忽略正切定义域",
+              "正弦余弦对称轴与单调区间混淆"
+            ],
+            "steps": [
+              "看「任意角与弧度」：正弦余弦定义域 R，正切 x≠kπ+π/2",
+              "看「三角函数定义」：单位圆交点坐标定义",
+              "看「图象与变换」：正弦、余弦、正切图象"
+            ]
+          }
+        },
+        {
+          "id": "SX-T-SJ-E03",
+          "term": "三角恒等变换",
+          "role": "对象",
+          "sym": "两角和差·二倍角·辅助角",
+          "gloss": "把陌生角化成已知角的运算体系",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-GN-084",
+              "SX-C-1262",
+              "SX-C-1263",
+              "SX-C-1265"
+            ],
+            "quiz": []
+          },
+          "cells": [
+            {
+              "dim": "SX-T-SJ-D01",
+              "line": "公式中的角可为任意角",
+              "refs": {
+                "cards": [
+                  "SX-GN-084",
+                  "SX-C-1262",
+                  "SX-C-1263",
+                  "SX-C-1265"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D02",
+              "line": "和差角公式由单位圆推导",
+              "refs": {
+                "cards": [
+                  "SX-GN-084",
+                  "SX-C-1262",
+                  "SX-C-1263",
+                  "SX-C-1265"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D03",
+              "line": "辅助角化成单一正弦型",
+              "refs": {
+                "cards": [
+                  "SX-GN-084",
+                  "SX-C-1262",
+                  "SX-C-1263",
+                  "SX-C-1265"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D04",
+              "line": "辅助角后周期由 ω 定",
+              "refs": {
+                "cards": [
+                  "SX-GN-084",
+                  "SX-C-1262",
+                  "SX-C-1263",
+                  "SX-C-1265"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D05",
+              "line": "化简后看单调与对称区间",
+              "refs": {
+                "cards": [
+                  "SX-GN-084",
+                  "SX-C-1262",
+                  "SX-C-1263",
+                  "SX-C-1265"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D06",
+              "line": "和差、倍角、半角、辅助角",
+              "refs": {
+                "cards": [
+                  "SX-C-1262",
+                  "SX-C-1265",
+                  "SX-C-1266"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D07",
+              "line": "化简后求区间最值",
+              "refs": {
+                "cards": [
+                  "SX-GN-084",
+                  "SX-C-1262",
+                  "SX-C-1263",
+                  "SX-C-1265"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D08",
+              "line": "和差角用于三角形求角",
+              "refs": {
+                "cards": [
+                  "SX-GN-084",
+                  "SX-C-1262",
+                  "SX-C-1263",
+                  "SX-C-1265"
+                ],
+                "quiz": []
+              }
+            }
+          ],
+          "gap": [
+            "quiz"
+          ],
+          "deep": {
+            "detail": "三角恒等变换用和差角、倍角、辅助角把复杂式子化为同名同角或单一正弦型。",
+            "pitfalls": [
+              "辅助角公式符号错",
+              "角的范围限制漏用"
+            ],
+            "steps": [
+              "看「任意角与弧度」：公式中的角可为任意角",
+              "看「三角函数定义」：和差角公式由单位圆推导",
+              "看「图象与变换」：辅助角化成单一正弦型"
+            ]
+          }
+        },
+        {
+          "id": "SX-T-SJ-E04",
+          "term": "解三角形",
+          "role": "对象",
+          "sym": "正弦定理·余弦定理·面积公式",
+          "gloss": "把三角形边角关系化为三角函数方程",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1278",
+              "SX-C-1279",
+              "SX-C-1280",
+              "SX-C-1281"
+            ],
+            "quiz": []
+          },
+          "cells": [
+            {
+              "dim": "SX-T-SJ-D01",
+              "line": "角为三角形内角，范围 (0,π)",
+              "refs": {
+                "cards": [
+                  "SX-C-1278",
+                  "SX-C-1279",
+                  "SX-C-1280",
+                  "SX-C-1281"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D02",
+              "line": "边角对应 sin/cos",
+              "refs": {
+                "cards": [
+                  "SX-C-1278",
+                  "SX-C-1279",
+                  "SX-C-1280",
+                  "SX-C-1281"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D03",
+              "line": "画三角形图标边角",
+              "refs": {
+                "cards": [
+                  "SX-C-1278",
+                  "SX-C-1279",
+                  "SX-C-1280",
+                  "SX-C-1281"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D04",
+              "line": "解三角形不单独考周期，常回到三角型函数",
+              "refs": {
+                "cards": [
+                  "SX-C-1278",
+                  "SX-C-1279",
+                  "SX-C-1280",
+                  "SX-C-1281"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D05",
+              "line": "三角形内角范围内看单调对称",
+              "refs": {
+                "cards": [
+                  "SX-C-1278",
+                  "SX-C-1279",
+                  "SX-C-1280",
+                  "SX-C-1281"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D06",
+              "line": "用和差角求角",
+              "refs": {
+                "cards": [
+                  "SX-C-1278",
+                  "SX-C-1279",
+                  "SX-C-1280",
+                  "SX-C-1281"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D07",
+              "line": "面积与周长最值",
+              "refs": {
+                "cards": [
+                  "SX-C-1278",
+                  "SX-C-1279",
+                  "SX-C-1280",
+                  "SX-C-1281"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D08",
+              "line": "正弦、余弦定理与面积公式",
+              "refs": {
+                "cards": [
+                  "SX-C-1278",
+                  "SX-C-1279"
+                ],
+                "quiz": []
+              }
+            }
+          ],
+          "gap": [
+            "quiz"
+          ],
+          "deep": {
+            "detail": "解三角形用正弦定理、余弦定理与面积公式做边角互化，注意两解与角范围。",
+            "pitfalls": [
+              "已知两边及一边对角漏两解",
+              "边角互化后忘掉三角形内角范围"
+            ],
+            "steps": [
+              "看「任意角与弧度」：角为三角形内角，范围 (0,π)",
+              "看「三角函数定义」：边角对应 sin/cos",
+              "看「图象与变换」：画三角形图标边角"
+            ]
+          }
+        },
+        {
+          "id": "SX-T-SJ-E05",
+          "term": "正弦型函数",
+          "role": "模型函数",
+          "sym": "y = A sin(ωx + φ) + k",
+          "gloss": "由振幅、周期、初相描述的周期模型",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-GN-076",
+              "SX-C-1252",
+              "SX-C-1259",
+              "SX-C-1260",
+              "SX-C-1261"
+            ],
+            "quiz": []
+          },
+          "cells": [
+            {
+              "dim": "SX-T-SJ-D01",
+              "line": "ωx+φ 视为任意角",
+              "refs": {
+                "cards": [
+                  "SX-GN-076",
+                  "SX-C-1252",
+                  "SX-C-1259",
+                  "SX-C-1260",
+                  "SX-C-1261"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D02",
+              "line": "由定义读出振幅与相位",
+              "refs": {
+                "cards": [
+                  "SX-GN-076",
+                  "SX-C-1252",
+                  "SX-C-1259",
+                  "SX-C-1260",
+                  "SX-C-1261"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D03",
+              "line": "A、ω、φ 决定图象伸缩平移",
+              "refs": {
+                "cards": [
+                  "SX-C-1252",
+                  "SX-GN-063"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D04",
+              "line": "T=2π/|ω|",
+              "refs": {
+                "cards": [
+                  "SX-GN-076",
+                  "SX-C-1252",
+                  "SX-C-1259",
+                  "SX-C-1260",
+                  "SX-C-1261"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D05",
+              "line": "整体代换求单调与对称",
+              "refs": {
+                "cards": [
+                  "SX-GN-076",
+                  "SX-C-1252",
+                  "SX-C-1259",
+                  "SX-C-1260",
+                  "SX-C-1261"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D06",
+              "line": "辅助角化成此形式",
+              "refs": {
+                "cards": [
+                  "SX-GN-076",
+                  "SX-C-1252",
+                  "SX-C-1259",
+                  "SX-C-1260",
+                  "SX-C-1261"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D07",
+              "line": "由 ωx+φ 范围求最值",
+              "refs": {
+                "cards": [
+                  "SX-GN-076",
+                  "SX-C-1252",
+                  "SX-C-1259",
+                  "SX-C-1260",
+                  "SX-C-1261"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-SJ-D08",
+              "line": "边角互化后求三角形",
+              "refs": {
+                "cards": [
+                  "SX-GN-076",
+                  "SX-C-1252",
+                  "SX-C-1259",
+                  "SX-C-1260",
+                  "SX-C-1261"
+                ],
+                "quiz": []
+              }
+            }
+          ],
+          "gap": [
+            "card:图象变换（平移伸缩）示意",
+            "quiz"
+          ],
+          "deep": {
+            "detail": "正弦型函数 y=Asin(ωx+φ) 由 A、ω、φ 决定图象变换与性质。",
+            "pitfalls": [
+              "平移量误写成 φ",
+              "ω 为负时求单调区间未处理"
+            ],
+            "steps": [
+              "看「任意角与弧度」：ωx+φ 视为任意角",
+              "看「三角函数定义」：由定义读出振幅与相位",
+              "看「图象与变换」：A、ω、φ 决定图象伸缩平移"
+            ]
+          }
+        }
+      ],
+      "combos": [
+        {
+          "id": "SX-T-SJ-C01",
+          "term": "图象变换与参数求解",
+          "kind": "综合",
+          "gloss": "由图象或性质反求 A、ω、φ，或由参数写变换",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1252",
+              "SX-C-1259",
+              "SX-C-1260",
+              "SX-GN-063",
+              "SX-GN-066"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "steps": [
+              "由最值定 A",
+              "由周期定 ω",
+              "由特殊点定 φ",
+              "写解析式并验"
+            ],
+            "detail": "由图象或性质反求 A、ω、φ，或由参数写变换。先判断题目同时牵动哪些对象或维度，再按步骤串联，最后回查限制条件。",
+            "pitfalls": [
+              "只堆知识块，不按逻辑链串联",
+              "漏掉跨块条件的转换"
+            ]
+          },
+          "gap": [
+            "card:图象变换（平移伸缩）示意",
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-SJ-C02",
+          "term": "恒等变换与给值求值",
+          "kind": "综合",
+          "gloss": "给一个角或式的值，求另一个角或式的值",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1262",
+              "SX-C-1263",
+              "SX-C-1265",
+              "SX-C-1266"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "steps": [
+              "看角的关系",
+              "选公式配角",
+              "化到已知角",
+              "验象限符号"
+            ],
+            "detail": "给一个角或式的值，求另一个角或式的值。先判断题目同时牵动哪些对象或维度，再按步骤串联，最后回查限制条件。",
+            "pitfalls": [
+              "只堆知识块，不按逻辑链串联",
+              "漏掉跨块条件的转换"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-SJ-C03",
+          "term": "三角与解三角形综合",
+          "kind": "综合",
+          "gloss": "解三角形与面积、最值、边角互化结合",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1278",
+              "SX-C-1279",
+              "SX-C-1280",
+              "SX-C-1281"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "steps": [
+              "定已知",
+              "选定理",
+              "化边或化角",
+              "求范围/最值"
+            ],
+            "detail": "解三角形与面积、最值、边角互化结合。先判断题目同时牵动哪些对象或维度，再按步骤串联，最后回查限制条件。",
+            "pitfalls": [
+              "只堆知识块，不按逻辑链串联",
+              "漏掉跨块条件的转换"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "SX-T-SJ-Q01",
+          "term": "三角求值化简题",
+          "form": "选择/填空",
+          "gloss": "给角或式求值、化简、证明",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1262",
+              "SX-C-1265",
+              "SX-C-1266"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "steps": [
+              "看角关系",
+              "选公式",
+              "化简求值"
+            ],
+            "detail": "给角或式求值、化简、证明。先审题干限制，再按步骤写全得分点。",
+            "pitfalls": [
+              "审题漏掉限制条件或设问范围",
+              "步骤跳步或答题格式不完整"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-SJ-Q02",
+          "term": "图象与性质题",
+          "form": "选择/填空",
+          "gloss": "读图求参数、周期、单调区间、对称轴或最值",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1252",
+              "SX-C-1258",
+              "SX-C-1259"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "steps": [
+              "读振幅周期",
+              "定初相",
+              "写性质区间"
+            ],
+            "detail": "读图求参数、周期、单调区间、对称轴或最值。先审题干限制，再按步骤写全得分点。",
+            "pitfalls": [
+              "审题漏掉限制条件或设问范围",
+              "步骤跳步或答题格式不完整"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-SJ-Q03",
+          "term": "解三角形解答题",
+          "form": "解答",
+          "gloss": "已知边角求边、角、面积或证明",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1278",
+              "SX-C-1279",
+              "SX-C-1280"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "steps": [
+              "画图标注",
+              "选正余弦定理",
+              "化边或化角",
+              "检验解"
+            ],
+            "detail": "已知边角求边、角、面积或证明。先审题干限制，再按步骤写全得分点。",
+            "pitfalls": [
+              "审题漏掉限制条件或设问范围",
+              "步骤跳步或答题格式不完整"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-SJ-Q04",
+          "term": "三角与解三角形综合题",
+          "form": "解答",
+          "gloss": "与最值、范围、面积结合的综合",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1279",
+              "SX-C-1280",
+              "SX-C-1265"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "steps": [
+              "边角互化",
+              "构造函数/不等式",
+              "求范围最值",
+              "回答实际含义"
+            ],
+            "detail": "与最值、范围、面积结合的综合。先审题干限制，再按步骤写全得分点。",
+            "pitfalls": [
+              "审题漏掉限制条件或设问范围",
+              "步骤跳步或答题格式不完整"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "id": "SX-T-SJ-M01",
+          "term": "单位圆与图象法",
+          "gloss": "用单位圆看符号与夹角，用图象看单调最值与交点",
+          "steps": [
+            "画单位圆或图象",
+            "标关键点与范围",
+            "读符号/单调/交点",
+            "写结论并验"
+          ],
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-GN-067",
+              "SX-C-1255",
+              "SX-C-1258"
+            ],
+            "quiz": [],
+            "method": "sx-m-04"
+          },
+          "deep": {
+            "detail": "数与形互相翻译，选填尤其高效。",
+            "pitfalls": [
+              "只记性质结论，不核对定义域/适用前提",
+              "把相近对象的条件与范围混用"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-SJ-M02",
+          "term": "整体代换法",
+          "gloss": "令 t = ωx + φ，把复合角问题化成基本三角函数问题",
+          "steps": [
+            "设 t",
+            "求 t 范围",
+            "按 t 研究性质",
+            "回代 x"
+          ],
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1252",
+              "SX-C-1258"
+            ],
+            "quiz": [],
+            "method": "sx-m-01"
+          },
+          "deep": {
+            "detail": "整体代换避免直接处理复合角导致范围错误。",
+            "pitfalls": [
+              "只记性质结论，不核对定义域/适用前提",
+              "把相近对象的条件与范围混用"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-SJ-M03",
+          "term": "配凑角法",
+          "gloss": "把未知角写成已知角的和差倍半",
+          "steps": [
+            "找已知角",
+            "把目标角配成组合",
+            "套和差倍角公式",
+            "化简求值"
+          ],
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1262",
+              "SX-C-1263",
+              "SX-C-1265"
+            ],
+            "quiz": [],
+            "method": "sx-m-02"
+          },
+          "deep": {
+            "detail": "配角的关键是观察系数关系与特殊角。",
+            "pitfalls": [
+              "只记性质结论，不核对定义域/适用前提",
+              "把相近对象的条件与范围混用"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-SJ-M04",
+          "term": "待定系数法求解析式",
+          "gloss": "由最值、周期、特殊点列方程求 A、ω、φ",
+          "steps": [
+            "由最值定 A/k",
+            "由周期定 ω",
+            "代特殊点定 φ",
+            "检验区间"
+          ],
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1252",
+              "SX-GN-066",
+              "SX-GN-070"
+            ],
+            "quiz": [],
+            "method": "sx-m-03"
+          },
+          "deep": {
+            "detail": "待定系数把图象信息翻译成参数方程。",
+            "pitfalls": [
+              "只记性质结论，不核对定义域/适用前提",
+              "把相近对象的条件与范围混用"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-SJ-M05",
+          "term": "边角互化",
+          "gloss": "用正弦定理化边为角或化角为边，选齐次或平方和结构",
+          "steps": [
+            "看结构",
+            "选化边或化角",
+            "代入定理",
+            "解方程验解"
+          ],
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1278",
+              "SX-C-1279"
+            ],
+            "quiz": [],
+            "method": null
+          },
+          "deep": {
+            "detail": "齐次式优先化角，含平方和优先化边后用余弦定理。",
+            "pitfalls": [
+              "只记性质结论，不核对定义域/适用前提",
+              "把相近对象的条件与范围混用"
+            ]
+          },
+          "gap": [
+            "methodRef",
+            "quiz"
+          ]
+        }
+      ],
+      "toolEdges": [
+        {
+          "tool": "graph",
+          "mode": "看图",
+          "why": "三角函数图象与变换可视化",
+          "at": [
+            "SX-T-SJ-D03",
+            "SX-T-SJ-D04",
+            "SX-T-SJ-D05",
+            "SX-T-SJ-Q02",
+            "SX-T-SJ-C01"
+          ]
+        },
+        {
+          "tool": "calc",
+          "mode": "试算",
+          "why": "求值与解三角形验算",
+          "at": [
+            "SX-T-SJ-D07",
+            "SX-T-SJ-Q01",
+            "SX-T-SJ-Q03"
+          ]
+        },
+        {
+          "tool": "formula",
+          "mode": "变形",
+          "why": "恒等变换与定理公式查阅",
+          "at": [
+            "SX-T-SJ-D06",
+            "SX-T-SJ-D08",
+            "SX-T-SJ-M03",
+            "SX-T-SJ-M04"
+          ]
+        },
+        {
+          "tool": "solve",
+          "mode": "解题",
+          "why": "综合题步骤草稿与边角互化",
+          "at": [
+            "SX-T-SJ-Q03",
+            "SX-T-SJ-Q04",
+            "SX-T-SJ-M02",
+            "SX-T-SJ-M05"
+          ]
+        }
+      ],
+      "openSlots": [
+        {
+          "id": "SX-T-SJ-S01",
+          "kind": "card",
+          "name": "三角函数性质对照小表",
+          "at": [
+            "SX-T-SJ-D03",
+            "SX-T-SJ-D04",
+            "SX-T-SJ-D05"
+          ],
+          "status": "open",
+          "accept": "补正弦/余弦/正切性质小表卡（同构可比才用表）"
+        },
+        {
+          "id": "SX-T-SJ-S02",
+          "kind": "figure",
+          "name": "三角函数图象变换示意",
+          "at": [
+            "SX-T-SJ-D03",
+            "SX-T-SJ-C01"
+          ],
+          "status": "open",
+          "accept": "补平移伸缩变换图，标平移量"
+        },
+        {
+          "id": "SX-T-SJ-S03",
+          "kind": "card",
+          "name": "解三角形边角互化题型",
+          "at": [
+            "SX-T-SJ-D08",
+            "SX-T-SJ-Q03",
+            "SX-T-SJ-M05"
+          ],
+          "status": "open",
+          "accept": "补化边/化角选择与两解判断卡"
+        },
+        {
+          "id": "SX-T-SJ-S04",
+          "kind": "card",
+          "name": "三角恒等变换公式变形卡",
+          "at": [
+            "SX-T-SJ-D06",
+            "SX-T-SJ-M03"
+          ],
+          "status": "open",
+          "accept": "补和差化积/升幂降幂/辅助角变形卡"
+        },
+        {
+          "id": "SX-T-SJ-S05",
+          "kind": "figure",
+          "name": "单位圆与三角函数线示意",
+          "at": [
+            "SX-T-SJ-D02"
+          ],
+          "status": "open",
+          "accept": "补单位圆坐标与符号图"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "kind": "topic",
+      "id": "SX-T-XL",
+      "subject": "SX",
+      "title": "平面向量专题",
+      "archetype": "object-dossier",
+      "face": "term-zh",
+      "volume": "必修二",
+      "boardIds": [
+        "SX-B04"
+      ],
+      "chapterIds": [],
+      "status": "active",
+      "note": "2026-12-17 分线设计（第二批复核调整：由原「三角与向量」拆出向量部分）：对象档案；face=term-zh；只引用 SX-B04 既有卡；隔离题库不挂题。",
+      "summary": "平面向量 = 有方向的量：线性运算保方向结构，数量积把方向关系化成数，坐标化后所有几何关系都能变成代数运算。 平面向量 = 向量概念 × 线性运算 × 数量积 × 坐标表示 × 几何与物理应用：既有方向又有大小，用基底或坐标把几何关系化为代数运算。",
+      "revision": 4,
+      "updated": "2026-12-18",
+      "chain": [
+        "定义向量（模/方向/共线）",
+        "线性运算（加减/数乘/法则）",
+        "数量积（夹角/投影/垂直）",
+        "坐标化（建系或选基底）",
+        "解几何物理问题（平行/长度/功）"
+      ],
+      "dimensions": [
+        {
+          "id": "SX-T-XL-D01",
+          "term": "向量概念与表示",
+          "sym": "|a| · direction · 0 · e",
+          "gloss": "有大小有方向的量；零向量、单位向量、相等向量、共线向量",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-GN-110",
+              "SX-GN-112",
+              "SX-GN-113",
+              "SX-GN-163",
+              "SX-GN-164",
+              "SX-GN-180",
+              "SX-C-1267",
+              "SX-C-1269"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "detail": "向量由大小和方向共同确定；共线向量即平行向量，方向相同或相反；零向量方向任意。",
+            "pitfalls": [
+              "把向量当标量比较大小",
+              "忽略零向量的特殊性"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-XL-D02",
+          "term": "线性运算",
+          "sym": "a + b · a - b · λa",
+          "gloss": "三角形/平行四边形法则，数乘改变长度与方向",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-GN-105",
+              "SX-GN-106",
+              "SX-GN-109",
+              "SX-GN-165",
+              "SX-GN-166",
+              "SX-C-1270",
+              "SX-C-1272"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "detail": "加法首尾相接或平行四边形；减法共起点连终点；数乘 λ>0 同向、λ<0 反向。",
+            "pitfalls": [
+              "减法方向写反",
+              "数乘符号漏判"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-XL-D03",
+          "term": "数量积",
+          "sym": "a·b = |a||b|cos θ",
+          "gloss": "数量积把夹角与投影化成一个数；垂直等价于数量积为零",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-GN-085",
+              "SX-GN-086",
+              "SX-GN-162",
+              "SX-GN-171",
+              "SX-GN-176",
+              "SX-C-1274",
+              "SX-C-1275",
+              "SX-C-1276",
+              "SX-C-1277"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "detail": "a·b=|a||b|cosθ；投影 |a|cosθ；垂直 a·b=0；注意夹角范围 [0,π]。",
+            "pitfalls": [
+              "数量积写成向量",
+              "夹角为钝角漏掉共线反向"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-XL-D04",
+          "term": "坐标表示",
+          "sym": "a = (x, y) · a·b = x₁x₂ + y₁y₂",
+          "gloss": "正交分解与坐标运算，把向量问题代数化",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-GN-107",
+              "SX-GN-108",
+              "SX-GN-168",
+              "SX-GN-169",
+              "SX-GN-170",
+              "SX-GN-175",
+              "SX-C-1272",
+              "SX-C-1273"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "detail": "基底表示 a=x e₁+y e₂；坐标下加减数乘逐坐标算，数量积对应乘加，平行 x₁y₂=x₂y₁，垂直 x₁x₂+y₁y₂=0。",
+            "pitfalls": [
+              "平行与垂直坐标条件记反",
+              "坐标运算漏负号"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-XL-D05",
+          "term": "几何应用",
+          "sym": "parallel / perpendicular / length / angle",
+          "gloss": "用向量证平行垂直、求长度夹角与距离",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1277",
+              "SX-C-1279",
+              "SX-GN-172",
+              "SX-GN-173"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "detail": "几何关系翻译成向量关系：平行共线、垂直数量积零、长度模、夹角余弦。",
+            "pitfalls": [
+              "把向量夹角当三角形内角忽略方向",
+              "建系后坐标写错"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-XL-D06",
+          "term": "物理与三角联系",
+          "sym": "W = F·s, projection",
+          "gloss": "位移、力、功等物理量用向量表示；与三角函数坐标联动",
+          "level": "minor",
+          "refs": {
+            "cards": [
+              "SX-GN-085",
+              "SX-GN-104",
+              "SX-GN-086",
+              "SX-C-1275"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "detail": "功是力与位移的数量积；物理中的向量方向决定正负。",
+            "pitfalls": [
+              "功漏 cosθ",
+              "位移大小与路程混用"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        }
+      ],
+      "entities": [
+        {
+          "id": "SX-T-XL-E01",
+          "term": "向量概念与表示",
+          "role": "对象",
+          "sym": "a, |a|, 0, e",
+          "gloss": "模、方向、零向量、单位向量、相等/共线",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1267",
+              "SX-C-1269",
+              "SX-GN-163",
+              "SX-GN-164",
+              "SX-GN-180"
+            ],
+            "quiz": []
+          },
+          "cells": [
+            {
+              "dim": "SX-T-XL-D01",
+              "line": "模、方向、零向量、单位向量",
+              "refs": {
+                "cards": [
+                  "SX-C-1267",
+                  "SX-C-1270"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D02",
+              "line": "零向量与任意向量共线",
+              "refs": {
+                "cards": [
+                  "SX-C-1267",
+                  "SX-C-1269",
+                  "SX-GN-163",
+                  "SX-GN-164",
+                  "SX-GN-180"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D03",
+              "line": "数量积用模与夹角定义",
+              "refs": {
+                "cards": [
+                  "SX-C-1267",
+                  "SX-C-1269",
+                  "SX-GN-163",
+                  "SX-GN-164",
+                  "SX-GN-180"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D04",
+              "line": "起点在原点的向量坐标",
+              "refs": {
+                "cards": [
+                  "SX-C-1267",
+                  "SX-C-1269",
+                  "SX-GN-163",
+                  "SX-GN-164",
+                  "SX-GN-180"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D05",
+              "line": "共线等价于平行",
+              "refs": {
+                "cards": [
+                  "SX-C-1267",
+                  "SX-C-1269",
+                  "SX-GN-163",
+                  "SX-GN-164",
+                  "SX-GN-180"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D06",
+              "line": "位移、力都可用向量表示",
+              "refs": {
+                "cards": [
+                  "SX-C-1267",
+                  "SX-C-1269",
+                  "SX-GN-163",
+                  "SX-GN-164",
+                  "SX-GN-180"
+                ],
+                "quiz": []
+              }
+            }
+          ],
+          "gap": [
+            "quiz"
+          ],
+          "deep": {
+            "detail": "向量有大小和方向，零向量、单位向量、共线向量与相等向量是基础概念。",
+            "pitfalls": [
+              "零向量方向任意误判错误",
+              "共线向量与相等向量混淆"
+            ],
+            "steps": [
+              "看「向量概念与表示」：模、方向、零向量、单位向量",
+              "看「线性运算」：零向量与任意向量共线",
+              "看「数量积」：数量积用模与夹角定义"
+            ]
+          }
+        },
+        {
+          "id": "SX-T-XL-E02",
+          "term": "线性运算",
+          "role": "对象",
+          "sym": "a ± b, λa",
+          "gloss": "三角形/平行四边形法则与数乘",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-GN-105",
+              "SX-GN-165",
+              "SX-GN-166",
+              "SX-C-1272"
+            ],
+            "quiz": []
+          },
+          "cells": [
+            {
+              "dim": "SX-T-XL-D01",
+              "line": "向量是线性运算的对象",
+              "refs": {
+                "cards": [
+                  "SX-GN-105",
+                  "SX-GN-165",
+                  "SX-GN-166",
+                  "SX-C-1272"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D02",
+              "line": "三角形与平行四边形法则",
+              "refs": {
+                "cards": [
+                  "SX-GN-165",
+                  "SX-GN-166"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D03",
+              "line": "数乘与数量积不同",
+              "refs": {
+                "cards": [
+                  "SX-GN-105",
+                  "SX-GN-165",
+                  "SX-GN-166",
+                  "SX-C-1272"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D04",
+              "line": "坐标下加减与数乘逐坐标算",
+              "refs": {
+                "cards": [
+                  "SX-GN-105",
+                  "SX-GN-165",
+                  "SX-GN-166",
+                  "SX-C-1272"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D05",
+              "line": "用线性运算表示几何向量",
+              "refs": {
+                "cards": [
+                  "SX-GN-105",
+                  "SX-GN-165",
+                  "SX-GN-166",
+                  "SX-C-1272"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D06",
+              "line": "力与速度的合成",
+              "refs": {
+                "cards": [
+                  "SX-GN-105",
+                  "SX-GN-165",
+                  "SX-GN-166",
+                  "SX-C-1272"
+                ],
+                "quiz": []
+              }
+            }
+          ],
+          "gap": [
+            "quiz",
+            "figure"
+          ],
+          "deep": {
+            "detail": "线性运算满足三角形与平行四边形法则，数乘改变长度与方向。",
+            "pitfalls": [
+              "向量减法方向画反",
+              "数乘为负时方向未改"
+            ],
+            "steps": [
+              "看「向量概念与表示」：向量是线性运算的对象",
+              "看「线性运算」：三角形与平行四边形法则",
+              "看「数量积」：数乘与数量积不同"
+            ]
+          }
+        },
+        {
+          "id": "SX-T-XL-E03",
+          "term": "数量积",
+          "role": "对象",
+          "sym": "a·b = |a||b|cos θ",
+          "gloss": "夹角、投影、垂直与功",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1274",
+              "SX-C-1275",
+              "SX-C-1276",
+              "SX-C-1277",
+              "SX-GN-085",
+              "SX-GN-086",
+              "SX-GN-162",
+              "SX-GN-171",
+              "SX-GN-176"
+            ],
+            "quiz": []
+          },
+          "cells": [
+            {
+              "dim": "SX-T-XL-D01",
+              "line": "夹角由方向决定",
+              "refs": {
+                "cards": [
+                  "SX-C-1274",
+                  "SX-C-1275",
+                  "SX-C-1276",
+                  "SX-C-1277",
+                  "SX-GN-085",
+                  "SX-GN-086",
+                  "SX-GN-162",
+                  "SX-GN-171",
+                  "SX-GN-176"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D02",
+              "line": "数量积对加法满足分配律",
+              "refs": {
+                "cards": [
+                  "SX-C-1274",
+                  "SX-C-1275",
+                  "SX-C-1276",
+                  "SX-C-1277",
+                  "SX-GN-085",
+                  "SX-GN-086",
+                  "SX-GN-162",
+                  "SX-GN-171",
+                  "SX-GN-176"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D03",
+              "line": "a·b=|a||b|cosθ",
+              "refs": {
+                "cards": [
+                  "SX-C-1277",
+                  "SX-GN-086"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D04",
+              "line": "坐标数量积=对应乘积之和",
+              "refs": {
+                "cards": [
+                  "SX-C-1274",
+                  "SX-C-1275",
+                  "SX-C-1276",
+                  "SX-C-1277",
+                  "SX-GN-085",
+                  "SX-GN-086",
+                  "SX-GN-162",
+                  "SX-GN-171",
+                  "SX-GN-176"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D05",
+              "line": "垂直⇔数量积为零；模平方求模",
+              "refs": {
+                "cards": [
+                  "SX-C-1274",
+                  "SX-C-1275",
+                  "SX-C-1276",
+                  "SX-C-1277",
+                  "SX-GN-085",
+                  "SX-GN-086",
+                  "SX-GN-162",
+                  "SX-GN-171",
+                  "SX-GN-176"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D06",
+              "line": "功 W=F·s",
+              "refs": {
+                "cards": [
+                  "SX-C-1274",
+                  "SX-C-1275",
+                  "SX-C-1276",
+                  "SX-C-1277",
+                  "SX-GN-085",
+                  "SX-GN-086",
+                  "SX-GN-162",
+                  "SX-GN-171",
+                  "SX-GN-176"
+                ],
+                "quiz": []
+              }
+            }
+          ],
+          "gap": [
+            "quiz"
+          ],
+          "deep": {
+            "detail": "数量积 a·b=|a||b|cosθ，坐标式为对应乘积之和，可判垂直与求模。",
+            "pitfalls": [
+              "数量积与数乘混淆",
+              "夹角为钝角漏排反向共线"
+            ],
+            "steps": [
+              "看「向量概念与表示」：夹角由方向决定",
+              "看「线性运算」：数量积对加法满足分配律",
+              "看「数量积」：a·b=|a||b|cosθ"
+            ]
+          }
+        },
+        {
+          "id": "SX-T-XL-E04",
+          "term": "坐标表示",
+          "role": "对象",
+          "sym": "(x, y)",
+          "gloss": "坐标运算与正交分解",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1273",
+              "SX-GN-107",
+              "SX-GN-108",
+              "SX-GN-168"
+            ],
+            "quiz": []
+          },
+          "cells": [
+            {
+              "dim": "SX-T-XL-D01",
+              "line": "坐标表示向量",
+              "refs": {
+                "cards": [
+                  "SX-C-1273",
+                  "SX-GN-107",
+                  "SX-GN-108",
+                  "SX-GN-168"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D02",
+              "line": "坐标线性运算",
+              "refs": {
+                "cards": [
+                  "SX-C-1273",
+                  "SX-GN-107",
+                  "SX-GN-108",
+                  "SX-GN-168"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D03",
+              "line": "坐标数量积",
+              "refs": {
+                "cards": [
+                  "SX-C-1273",
+                  "SX-GN-107",
+                  "SX-GN-108",
+                  "SX-GN-168"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D04",
+              "line": "正交分解与坐标运算",
+              "refs": {
+                "cards": [
+                  "SX-C-1273",
+                  "SX-C-1274"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D05",
+              "line": "建系把几何关系代数化",
+              "refs": {
+                "cards": [
+                  "SX-C-1273",
+                  "SX-GN-107",
+                  "SX-GN-108",
+                  "SX-GN-168"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D06",
+              "line": "力的正交分解",
+              "refs": {
+                "cards": [
+                  "SX-C-1273",
+                  "SX-GN-107",
+                  "SX-GN-108",
+                  "SX-GN-168"
+                ],
+                "quiz": []
+              }
+            }
+          ],
+          "gap": [
+            "quiz"
+          ],
+          "deep": {
+            "detail": "坐标表示把向量运算化为实数运算，建系与基底是两类主要路径。",
+            "pitfalls": [
+              "坐标运算符号错",
+              "建系后点的坐标写错"
+            ],
+            "steps": [
+              "看「向量概念与表示」：坐标表示向量",
+              "看「线性运算」：坐标线性运算",
+              "看「数量积」：坐标数量积"
+            ]
+          }
+        },
+        {
+          "id": "SX-T-XL-E05",
+          "term": "向量应用",
+          "role": "对象",
+          "sym": "geometry & physics",
+          "gloss": "平行垂直、长度夹角、距离与物理应用",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1277",
+              "SX-C-1279",
+              "SX-GN-172",
+              "SX-GN-173"
+            ],
+            "quiz": []
+          },
+          "cells": [
+            {
+              "dim": "SX-T-XL-D01",
+              "line": "用向量表示几何对象",
+              "refs": {
+                "cards": [
+                  "SX-C-1277",
+                  "SX-C-1279",
+                  "SX-GN-172",
+                  "SX-GN-173"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D02",
+              "line": "线性运算合成几何关系",
+              "refs": {
+                "cards": [
+                  "SX-C-1277",
+                  "SX-C-1279",
+                  "SX-GN-172",
+                  "SX-GN-173"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D03",
+              "line": "用数量积证垂直求夹角",
+              "refs": {
+                "cards": [
+                  "SX-C-1277",
+                  "SX-C-1279",
+                  "SX-GN-172",
+                  "SX-GN-173"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D04",
+              "line": "坐标法解几何题",
+              "refs": {
+                "cards": [
+                  "SX-C-1277",
+                  "SX-C-1279",
+                  "SX-GN-172",
+                  "SX-GN-173"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D05",
+              "line": "平行、垂直、长度、夹角",
+              "refs": {
+                "cards": [
+                  "SX-C-1277"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "SX-T-XL-D06",
+              "line": "物理中的功与位移",
+              "refs": {
+                "cards": [
+                  "SX-C-1277",
+                  "SX-C-1279",
+                  "SX-GN-172",
+                  "SX-GN-173"
+                ],
+                "quiz": []
+              }
+            }
+          ],
+          "gap": [
+            "quiz",
+            "card:向量与几何/物理综合卡"
+          ],
+          "deep": {
+            "detail": "向量应用把几何/物理问题化为向量平行、垂直、长度与夹角。",
+            "pitfalls": [
+              "应用只写公式不解释几何意义",
+              "物理中功的正负判断错"
+            ],
+            "steps": [
+              "看「向量概念与表示」：用向量表示几何对象",
+              "看「线性运算」：线性运算合成几何关系",
+              "看「数量积」：用数量积证垂直求夹角"
+            ]
+          }
+        }
+      ],
+      "combos": [
+        {
+          "id": "SX-T-XL-C01",
+          "term": "基底法与坐标法选择",
+          "kind": "综合",
+          "gloss": "图形规则时建系用坐标，图形不规则时选基底",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1272",
+              "SX-C-1273",
+              "SX-GN-108"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "steps": [
+              "看图形是否规则",
+              "规则建系用坐标",
+              "不规则选基底",
+              "统一运算"
+            ],
+            "detail": "图形规则时建系用坐标，图形不规则时选基底。先判断题目同时牵动哪些对象或维度，再按步骤串联，最后回查限制条件。",
+            "pitfalls": [
+              "只堆知识块，不按逻辑链串联",
+              "漏掉跨块条件的转换"
+            ]
+          },
+          "gap": [
+            "quiz",
+            "card:基底法与坐标法例题"
+          ]
+        },
+        {
+          "id": "SX-T-XL-C02",
+          "term": "向量与三角/几何综合",
+          "kind": "综合",
+          "gloss": "向量数量积与三角函数、几何图形结合",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1274",
+              "SX-C-1275",
+              "SX-C-1277"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "steps": [
+              "设向量/坐标",
+              "列数量积或坐标式",
+              "用三角或几何条件化简",
+              "求值/范围"
+            ],
+            "detail": "向量数量积与三角函数、几何图形结合。先判断题目同时牵动哪些对象或维度，再按步骤串联，最后回查限制条件。",
+            "pitfalls": [
+              "只堆知识块，不按逻辑链串联",
+              "漏掉跨块条件的转换"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "SX-T-XL-Q01",
+          "term": "向量概念与线性运算题",
+          "form": "选择/填空",
+          "gloss": "判断向量关系、化简线性运算",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1267",
+              "SX-GN-165",
+              "SX-GN-166"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "steps": [
+              "画图",
+              "用三角形法则",
+              "化简"
+            ],
+            "detail": "判断向量关系、化简线性运算。先审题干限制，再按步骤写全得分点。",
+            "pitfalls": [
+              "审题漏掉限制条件或设问范围",
+              "步骤跳步或答题格式不完整"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-XL-Q02",
+          "term": "数量积与夹角题",
+          "form": "选择/填空",
+          "gloss": "求数量积、夹角、模或投影",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1274",
+              "SX-C-1275",
+              "SX-C-1276"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "steps": [
+              "写数量积公式",
+              "代模与夹角",
+              "注意夹角范围",
+              "求解"
+            ],
+            "detail": "求数量积、夹角、模或投影。先审题干限制，再按步骤写全得分点。",
+            "pitfalls": [
+              "审题漏掉限制条件或设问范围",
+              "步骤跳步或答题格式不完整"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-XL-Q03",
+          "term": "坐标运算与平行垂直题",
+          "form": "选择/填空",
+          "gloss": "由坐标判断平行垂直、求参数",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1273",
+              "SX-C-1277"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "steps": [
+              "写坐标",
+              "列平行/垂直条件",
+              "解方程",
+              "验"
+            ],
+            "detail": "由坐标判断平行垂直、求参数。先审题干限制，再按步骤写全得分点。",
+            "pitfalls": [
+              "审题漏掉限制条件或设问范围",
+              "步骤跳步或答题格式不完整"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-XL-Q04",
+          "term": "向量与几何综合题",
+          "form": "解答",
+          "gloss": "向量法证明或计算几何问题",
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1272",
+              "SX-C-1274",
+              "SX-C-1277",
+              "SX-C-1279"
+            ],
+            "quiz": []
+          },
+          "deep": {
+            "steps": [
+              "建系或选基底",
+              "表示目标向量",
+              "列方程/不等式",
+              "回到几何结论"
+            ],
+            "detail": "向量法证明或计算几何问题。先审题干限制，再按步骤写全得分点。",
+            "pitfalls": [
+              "审题漏掉限制条件或设问范围",
+              "步骤跳步或答题格式不完整"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "id": "SX-T-XL-M01",
+          "term": "坐标法",
+          "gloss": "建立直角坐标系，把向量写成坐标再运算",
+          "steps": [
+            "建系",
+            "写点与向量坐标",
+            "列方程或不等式",
+            "求解并还原"
+          ],
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1273",
+              "SX-GN-169",
+              "SX-GN-170"
+            ],
+            "quiz": [],
+            "method": null
+          },
+          "deep": {
+            "detail": "坐标法适合规则图形与求参数问题。",
+            "pitfalls": [
+              "只记性质结论，不核对定义域/适用前提",
+              "把相近对象的条件与范围混用"
+            ]
+          },
+          "gap": [
+            "methodRef",
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-XL-M02",
+          "term": "基底法",
+          "gloss": "选两个不共线向量作基底，把目标向量表出",
+          "steps": [
+            "选基底",
+            "表示目标向量",
+            "用数量积展开",
+            "解方程"
+          ],
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1272",
+              "SX-GN-108",
+              "SX-GN-168"
+            ],
+            "quiz": [],
+            "method": "sx-m-03"
+          },
+          "deep": {
+            "detail": "基底法适合图形不规则但已知长度夹角的问题。",
+            "pitfalls": [
+              "只记性质结论，不核对定义域/适用前提",
+              "把相近对象的条件与范围混用"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-XL-M03",
+          "term": "数形结合法",
+          "gloss": "画向量图看方向、夹角与投影",
+          "steps": [
+            "画图",
+            "标已知量",
+            "看图找关系",
+            "验证计算"
+          ],
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1276",
+              "SX-GN-086"
+            ],
+            "quiz": [],
+            "method": "sx-m-04"
+          },
+          "deep": {
+            "detail": "数形结合帮助判断投影符号与夹角钝锐。",
+            "pitfalls": [
+              "只记性质结论，不核对定义域/适用前提",
+              "把相近对象的条件与范围混用"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "SX-T-XL-M04",
+          "term": "数量积转化法",
+          "gloss": "把模、夹角、垂直统一化成数量积方程",
+          "steps": [
+            "平方化模",
+            "数量积展开",
+            "代入已知条件",
+            "求解"
+          ],
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1274",
+              "SX-C-1277"
+            ],
+            "quiz": [],
+            "method": null
+          },
+          "deep": {
+            "detail": "模长平方 = 向量与自身数量积，是求模的通用入口。",
+            "pitfalls": [
+              "只记性质结论，不核对定义域/适用前提",
+              "把相近对象的条件与范围混用"
+            ]
+          },
+          "gap": [
+            "methodRef",
+            "quiz"
+          ]
+        }
+      ],
+      "toolEdges": [
+        {
+          "tool": "graph",
+          "mode": "看图",
+          "why": "向量加减、投影与坐标几何示意",
+          "at": [
+            "SX-T-XL-D01",
+            "SX-T-XL-D05",
+            "SX-T-XL-Q01",
+            "SX-T-XL-Q04"
+          ]
+        },
+        {
+          "tool": "calc",
+          "mode": "试算",
+          "why": "坐标与数量积验算",
+          "at": [
+            "SX-T-XL-D02",
+            "SX-T-XL-D03",
+            "SX-T-XL-Q02",
+            "SX-T-XL-Q03"
+          ]
+        },
+        {
+          "tool": "formula",
+          "mode": "变形",
+          "why": "向量公式与坐标条件查阅",
+          "at": [
+            "SX-T-XL-D02",
+            "SX-T-XL-D03",
+            "SX-T-XL-D04",
+            "SX-T-XL-M01"
+          ]
+        },
+        {
+          "tool": "solve",
+          "mode": "解题",
+          "why": "基底/坐标法与综合题草稿",
+          "at": [
+            "SX-T-XL-Q01",
+            "SX-T-XL-Q02",
+            "SX-T-XL-Q03",
+            "SX-T-XL-Q04",
+            "SX-T-XL-M01",
+            "SX-T-XL-M02"
+          ]
+        }
+      ],
+      "openSlots": [
+        {
+          "id": "SX-T-XL-S01",
+          "kind": "figure",
+          "name": "向量线性运算几何图",
+          "at": [
+            "SX-T-XL-D02",
+            "SX-T-XL-E02"
+          ],
+          "status": "open",
+          "accept": "补三角形/平行四边形法则图"
+        },
+        {
+          "id": "SX-T-XL-S02",
+          "kind": "figure",
+          "name": "数量积与投影示意",
+          "at": [
+            "SX-T-XL-D03",
+            "SX-T-XL-E03"
+          ],
+          "status": "open",
+          "accept": "补夹角、投影正负示意"
+        },
+        {
+          "id": "SX-T-XL-S03",
+          "kind": "card",
+          "name": "基底法与坐标法例题",
+          "at": [
+            "SX-T-XL-M01",
+            "SX-T-XL-M02",
+            "SX-T-XL-C01"
+          ],
+          "status": "open",
+          "accept": "补两种方法选择与例题卡"
+        },
+        {
+          "id": "SX-T-XL-S04",
+          "kind": "card",
+          "name": "向量与几何物理综合卡",
+          "at": [
+            "SX-T-XL-E05",
+            "SX-T-XL-Q04"
+          ],
+          "status": "open",
+          "accept": "补向量证平行垂直、求模与物理应用卡"
+        },
+        {
+          "id": "SX-T-XL-S05",
+          "kind": "card",
+          "name": "空间向量（选修层）",
+          "at": [
+            "SX-T-XL-D05",
+            "SX-T-XL-E05"
+          ],
+          "status": "open",
+          "accept": "选择性必修1 空间向量单独回填，不塞进平面向量"
         }
       ]
     }

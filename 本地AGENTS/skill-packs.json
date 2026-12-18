@@ -41,6 +41,18 @@
       ]
     },
     {
+      "id": "platform-resources",
+      "name": "平台资源线包（非产品）",
+      "description": "资源线的平台资源深挖归档、跨平台技能库检索、工作台搭建蓝图、外部资源接入预设与经验写 Skill 规范；只在资源研究/外部资料接入时使用，不属学业工作台产品技能，不进产品路由与自动巡检。",
+      "skills": [
+        "platform-library-lookup",
+        "platform-resource-archivist",
+        "platform-workbench-blueprint",
+        "platform-skill-craft",
+        "resource-preset"
+      ]
+    },
+    {
       "id": "quality-principles",
       "name": "质量原则包",
       "description": "七项原则逐条判据，加工程经验手册落地为验收规则。",

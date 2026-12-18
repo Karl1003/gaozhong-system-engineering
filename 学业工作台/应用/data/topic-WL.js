@@ -214,8 +214,30 @@ window.WB_TOPICS["WL"] = {
           },
           "cells": [
             {
+              "dim": "WL-T-LX-D01",
+              "line": "初速度、加速度与方向",
+              "refs": {
+                "cards": [
+                  "WL-GN-017",
+                  "WL-C-1125"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "WL-T-LX-D02",
+              "line": "分阶段或全程列式",
+              "refs": {
+                "cards": [
+                  "WL-GN-017",
+                  "WL-C-1125"
+                ],
+                "quiz": []
+              }
+            },
+            {
               "dim": "WL-T-LX-D03",
-              "line": "v=v₀+at；x=v₀t+½at²；v²−v₀²=2ax",
+              "line": "v=v0+at，x=v0t+½at²",
               "refs": {
                 "cards": [
                   "WL-C-1126",
@@ -228,11 +250,22 @@ window.WB_TOPICS["WL"] = {
             },
             {
               "dim": "WL-T-LX-D04",
-              "line": "v-t 图斜率 a、面积 x",
+              "line": "v-t 斜率是 a、面积是位移",
               "refs": {
                 "cards": [
                   "WL-GN-042",
                   "WL-GN-045"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "WL-T-LX-D05",
+              "line": "刹车到零的时间与实际位移",
+              "refs": {
+                "cards": [
+                  "WL-GN-017",
+                  "WL-C-1125"
                 ],
                 "quiz": []
               }
@@ -241,7 +274,14 @@ window.WB_TOPICS["WL"] = {
           "gap": [
             "quiz",
             "figure"
-          ]
+          ],
+          "deep": {
+            "detail": "匀变速直线运动用 v=v0+at、x=v0t+½at² 与 v²-v0²=2ax 描述。",
+            "pitfalls": [
+              "正方向未规定",
+              "刹车到零时间未先求"
+            ]
+          }
         },
         {
           "id": "WL-T-LX-E02",
@@ -261,7 +301,7 @@ window.WB_TOPICS["WL"] = {
           "cells": [
             {
               "dim": "WL-T-LX-D01",
-              "line": "初速度 0，只受重力",
+              "line": "初速为零、只受重力",
               "refs": {
                 "cards": [
                   "WL-GN-020",
@@ -271,10 +311,46 @@ window.WB_TOPICS["WL"] = {
               }
             },
             {
-              "dim": "WL-T-LX-D03",
-              "line": "h=½gt²；v=gt；v²=2gh",
+              "dim": "WL-T-LX-D02",
+              "line": "下落全程或分段",
               "refs": {
                 "cards": [
+                  "WL-GN-060",
+                  "WL-GN-059",
+                  "WL-C-1130"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "WL-T-LX-D03",
+              "line": "h=½gt²，v=gt",
+              "refs": {
+                "cards": [
+                  "WL-C-1130"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "WL-T-LX-D04",
+              "line": "v-t 图过原点、斜率 g",
+              "refs": {
+                "cards": [
+                  "WL-GN-060",
+                  "WL-GN-059",
+                  "WL-C-1130"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "WL-T-LX-D05",
+              "line": "落地或两物体相遇临界",
+              "refs": {
+                "cards": [
+                  "WL-GN-060",
+                  "WL-GN-059",
                   "WL-C-1130"
                 ],
                 "quiz": []
@@ -284,7 +360,14 @@ window.WB_TOPICS["WL"] = {
           "gap": [
             "quiz",
             "figure"
-          ]
+          ],
+          "deep": {
+            "detail": "自由落体初速为零、只受重力，加速度为 g。",
+            "pitfalls": [
+              "把自由落体当匀速",
+              "忽略空气阻力条件"
+            ]
+          }
         },
         {
           "id": "WL-T-LX-E03",
@@ -301,8 +384,38 @@ window.WB_TOPICS["WL"] = {
           },
           "cells": [
             {
+              "dim": "WL-T-LX-D01",
+              "line": "两物体初速度与初始间距",
+              "refs": {
+                "cards": [
+                  "WL-C-1129"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "WL-T-LX-D02",
+              "line": "追赶阶段与相遇阶段",
+              "refs": {
+                "cards": [
+                  "WL-C-1129"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "WL-T-LX-D03",
+              "line": "位移相等或位移差等于间距",
+              "refs": {
+                "cards": [
+                  "WL-C-1129"
+                ],
+                "quiz": []
+              }
+            },
+            {
               "dim": "WL-T-LX-D04",
-              "line": "v-t 图两线间距极值在速度相等时",
+              "line": "两 v-t 图交点与面积差",
               "refs": {
                 "cards": [
                   "WL-GN-042"
@@ -312,9 +425,11 @@ window.WB_TOPICS["WL"] = {
             },
             {
               "dim": "WL-T-LX-D05",
-              "line": "追及临界：速度相等时恰好追上或距离最远",
+              "line": "速度相等时距离取极值",
               "refs": {
-                "cards": [],
+                "cards": [
+                  "WL-C-1129"
+                ],
                 "quiz": []
               }
             }
@@ -323,7 +438,14 @@ window.WB_TOPICS["WL"] = {
             "card:追及相遇",
             "quiz",
             "figure"
-          ]
+          ],
+          "deep": {
+            "detail": "追及相遇看两物体速度相等时的距离极值，列位移关系。",
+            "pitfalls": [
+              "不判断能否追上就列相遇",
+              "漏掉速度相等临界点"
+            ]
+          }
         },
         {
           "id": "WL-T-LX-E04",
@@ -344,8 +466,36 @@ window.WB_TOPICS["WL"] = {
           },
           "cells": [
             {
+              "dim": "WL-T-LX-D01",
+              "line": "研究对象与接触面",
+              "refs": {
+                "cards": [
+                  "WL-C-1142",
+                  "WL-GN-013",
+                  "WL-GN-052",
+                  "WL-GN-054",
+                  "WL-GN-056"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "WL-T-LX-D02",
+              "line": "静止或运动状态",
+              "refs": {
+                "cards": [
+                  "WL-C-1142",
+                  "WL-GN-013",
+                  "WL-GN-052",
+                  "WL-GN-054",
+                  "WL-GN-056"
+                ],
+                "quiz": []
+              }
+            },
+            {
               "dim": "WL-T-LX-D03",
-              "line": "胡克定律 F=kx；滑动摩擦 f=μN",
+              "line": "重力、弹力、摩擦力",
               "refs": {
                 "cards": [
                   "WL-GN-012",
@@ -356,8 +506,22 @@ window.WB_TOPICS["WL"] = {
               }
             },
             {
+              "dim": "WL-T-LX-D04",
+              "line": "受力图与运动图象分开画",
+              "refs": {
+                "cards": [
+                  "WL-C-1142",
+                  "WL-GN-013",
+                  "WL-GN-052",
+                  "WL-GN-054",
+                  "WL-GN-056"
+                ],
+                "quiz": []
+              }
+            },
+            {
               "dim": "WL-T-LX-D05",
-              "line": "静摩擦按平衡/牛顿定律求，最大静摩擦是临界",
+              "line": "静摩擦最大值与滑动转折",
               "refs": {
                 "cards": [
                   "WL-C-1135",
@@ -370,7 +534,14 @@ window.WB_TOPICS["WL"] = {
           "gap": [
             "quiz",
             "figure"
-          ]
+          ],
+          "deep": {
+            "detail": "相互作用含重力、弹力、摩擦力，受力分析按性质逐个找。",
+            "pitfalls": [
+              "漏画弹力或摩擦力",
+              "把受力分析画成运动方向"
+            ]
+          }
         },
         {
           "id": "WL-T-LX-E05",
@@ -389,8 +560,30 @@ window.WB_TOPICS["WL"] = {
           },
           "cells": [
             {
+              "dim": "WL-T-LX-D01",
+              "line": "共点力与平衡状态",
+              "refs": {
+                "cards": [
+                  "WL-C-1142"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "WL-T-LX-D02",
+              "line": "静态或缓慢变化过程",
+              "refs": {
+                "cards": [
+                  "WL-GN-048",
+                  "WL-C-1141",
+                  "WL-GN-009"
+                ],
+                "quiz": []
+              }
+            },
+            {
               "dim": "WL-T-LX-D03",
-              "line": "ΣFx=0，ΣFy=0；三力平衡用合成/正交分解",
+              "line": "合力为零，正交分解列式",
               "refs": {
                 "cards": [
                   "WL-C-1141",
@@ -401,11 +594,25 @@ window.WB_TOPICS["WL"] = {
               }
             },
             {
-              "dim": "WL-T-LX-D01",
-              "line": "先受力分析，再选研究对象（整体/隔离）",
+              "dim": "WL-T-LX-D04",
+              "line": "力矢量三角形图",
               "refs": {
                 "cards": [
-                  "WL-C-1142"
+                  "WL-GN-048",
+                  "WL-C-1141",
+                  "WL-GN-009"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "WL-T-LX-D05",
+              "line": "绳断、脱离等临界",
+              "refs": {
+                "cards": [
+                  "WL-GN-048",
+                  "WL-C-1141",
+                  "WL-GN-009"
                 ],
                 "quiz": []
               }
@@ -414,7 +621,14 @@ window.WB_TOPICS["WL"] = {
           "gap": [
             "quiz",
             "figure"
-          ]
+          ],
+          "deep": {
+            "detail": "共点力平衡合力为零，常用正交分解或矢量三角形。",
+            "pitfalls": [
+              "漏掉摩擦力",
+              "正交轴选得不好导致分量多"
+            ]
+          }
         },
         {
           "id": "WL-T-LX-E06",
@@ -435,8 +649,34 @@ window.WB_TOPICS["WL"] = {
           },
           "cells": [
             {
+              "dim": "WL-T-LX-D01",
+              "line": "合外力与物体质量",
+              "refs": {
+                "cards": [
+                  "WL-C-1144",
+                  "WL-GN-064",
+                  "WL-GN-031"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "WL-T-LX-D02",
+              "line": "由受力求运动或由运动求力",
+              "refs": {
+                "cards": [
+                  "WL-C-1145",
+                  "WL-C-1146",
+                  "WL-GN-415",
+                  "WL-GN-031",
+                  "WL-GN-064"
+                ],
+                "quiz": []
+              }
+            },
+            {
               "dim": "WL-T-LX-D03",
-              "line": "F合=ma；作用力与反作用力等大反向",
+              "line": "F合=ma",
               "refs": {
                 "cards": [
                   "WL-C-1145",
@@ -446,13 +686,29 @@ window.WB_TOPICS["WL"] = {
               }
             },
             {
-              "dim": "WL-T-LX-D01",
-              "line": "惯性定律：不受力保持匀速或静止",
+              "dim": "WL-T-LX-D04",
+              "line": "a-F、a-1/m 图线",
               "refs": {
                 "cards": [
-                  "WL-C-1144",
-                  "WL-GN-064",
-                  "WL-GN-031"
+                  "WL-C-1145",
+                  "WL-C-1146",
+                  "WL-GN-415",
+                  "WL-GN-031",
+                  "WL-GN-064"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "WL-T-LX-D05",
+              "line": "临界加速度与最大静摩擦",
+              "refs": {
+                "cards": [
+                  "WL-C-1145",
+                  "WL-C-1146",
+                  "WL-GN-415",
+                  "WL-GN-031",
+                  "WL-GN-064"
                 ],
                 "quiz": []
               }
@@ -461,7 +717,14 @@ window.WB_TOPICS["WL"] = {
           "gap": [
             "quiz",
             "figure"
-          ]
+          ],
+          "deep": {
+            "detail": "牛顿第二定律 F合=ma 连接受力与运动，注意合外力与加速度同向。",
+            "pitfalls": [
+              "把某个力当合力",
+              "正交分解漏分量"
+            ]
+          }
         },
         {
           "id": "WL-T-LX-E07",
@@ -482,9 +745,61 @@ window.WB_TOPICS["WL"] = {
           "cells": [
             {
               "dim": "WL-T-LX-D01",
-              "line": "a 向上→超重；a 向下→失重；a=g→完全失重",
+              "line": "加速度方向与视重",
               "refs": {
                 "cards": [
+                  "WL-GN-034",
+                  "WL-GN-063",
+                  "WL-GN-028"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "WL-T-LX-D02",
+              "line": "上升下降过程",
+              "refs": {
+                "cards": [
+                  "WL-C-1147",
+                  "WL-GN-034",
+                  "WL-GN-063",
+                  "WL-GN-028"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "WL-T-LX-D03",
+              "line": "a 向上超重，a 向下失重",
+              "refs": {
+                "cards": [
+                  "WL-C-1147",
+                  "WL-GN-034",
+                  "WL-GN-063",
+                  "WL-GN-028"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "WL-T-LX-D04",
+              "line": "体重计读数随时间变化图",
+              "refs": {
+                "cards": [
+                  "WL-C-1147",
+                  "WL-GN-034",
+                  "WL-GN-063",
+                  "WL-GN-028"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "WL-T-LX-D05",
+              "line": "a=g 时完全失重",
+              "refs": {
+                "cards": [
+                  "WL-C-1147",
                   "WL-GN-034",
                   "WL-GN-063",
                   "WL-GN-028"
@@ -496,7 +811,14 @@ window.WB_TOPICS["WL"] = {
           "gap": [
             "quiz",
             "figure"
-          ]
+          ],
+          "deep": {
+            "detail": "超重失重看加速度方向：向上超重、向下失重，a=g 完全失重。",
+            "pitfalls": [
+              "把超重当速度向上",
+              "失重误认为不受重力"
+            ]
+          }
         },
         {
           "id": "WL-T-LX-E08",
@@ -514,7 +836,47 @@ window.WB_TOPICS["WL"] = {
           "cells": [
             {
               "dim": "WL-T-LX-D01",
-              "line": "整体法求 a，隔离法求相互作用力",
+              "line": "系统外力与接触面条件",
+              "refs": {
+                "cards": [
+                  "WL-C-1146"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "WL-T-LX-D02",
+              "line": "整体或隔离的选择",
+              "refs": {
+                "cards": [
+                  "WL-C-1146"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "WL-T-LX-D03",
+              "line": "整体法、隔离法交替",
+              "refs": {
+                "cards": [
+                  "WL-C-1146"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "WL-T-LX-D04",
+              "line": "传送带 v-t 图转折",
+              "refs": {
+                "cards": [
+                  "WL-C-1146"
+                ],
+                "quiz": []
+              }
+            },
+            {
+              "dim": "WL-T-LX-D05",
+              "line": "共速与相对滑动临界",
               "refs": {
                 "cards": [
                   "WL-C-1146"
@@ -529,7 +891,14 @@ window.WB_TOPICS["WL"] = {
             "card:板块模型",
             "quiz",
             "figure"
-          ]
+          ],
+          "deep": {
+            "detail": "连接体用整体法求加速度、隔离法求内力；传送带看相对滑动与共速。",
+            "pitfalls": [
+              "整体隔离选择错",
+              "传送带共速后摩擦消失漏判"
+            ]
+          }
         }
       ],
       "combos": [
@@ -953,8 +1322,8 @@ window.WB_TOPICS["WL"] = {
         "用 a 连线：受力 ⇄ 运动（列式或读图）",
         "检验临界、符号与单位"
       ],
-      "revision": 1,
-      "updated": "2026-12-17",
+      "revision": 4,
+      "updated": "2026-12-18",
       "openSlots": [
         {
           "id": "WL-T-LX-S01",

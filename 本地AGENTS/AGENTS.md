@@ -45,6 +45,7 @@
 - 对话即工位，文件即真相；结论不落盘不算完成。工位边界见 `本地AGENTS\对话分工表.md`。
 - 主线（本对话）：唯一可改 `应用/`、`content/`、`本地AGENTS/`；负责构建、闸门、验收合并、发版、定规则。
 - 分线／子智能体：只读或出料，不改产品、不跑构建；产物落 `收件箱\<日期-主题>\` 并带 `manifest.json`，三行回执。规则唯一源 `本地AGENTS\智能体团队.md`；名册与复用编号 `工作台账\智能体团队名册.md`。
+- **Skill 写入权**：任何对话/分线均可把自产 Skill 写入 `本地AGENTS\.skills\<name>\`（必须含 `SKILL.md`，脚本放 `scripts\`），并在 `工作台账\智能体团队名册.md`「项目技能登记」追加一行；不另建技能名册，写入后跑 `skill-packager --validate`；仍不得改 `应用/`、`content/`、法条历史与别人目录。
 - **复用优先**：同一主题已有协调员/子智能体先 `send_message` 复用其 agent id，禁止每轮另起同名；每条用户请求主线只创建一个协调员；旧会话只知名称没有 id 时先向用户要 id，不重复新建。
 - 模块分工：以 `应用\contracts\module-ownership.json` 为准；`src/modules/*.js` 一文件一包；`app.js`、`modules.index.js`、`data.js`、`styles\increments.css`、`content/**`、`scripts/**` 只由主线改。
 - 外包优先：可判定、边界清楚、只读回稿的活先考虑外包（百度搭子可频繁外包）；派单与转交台账按 `本地AGENTS\.skills\waibao-dispatch\SKILL.md`。
@@ -94,7 +95,7 @@ Skill 源 `本地AGENTS\.skills\`；未自动加载时直接读对应 `SKILL.md`
 - 通用教材处理（不属于工作台产品技能，不进自动巡检）：`textbook-symbols`（符号清洗）、`textbook-figures`（教材配图抽取回插）。
 - 规则/内容：`gongkai-hexian`（开工法治三件套）、`project-memory-keeper`、`legislation-drafting`、`study-backfill`、`waibao-dispatch`、`workbench-content`。
 - 七项原则：`principle-practicality / systematic / modularity / minimalism / integration / unification / engineering`；反馈改哪条先读哪条。
-- 外部平台经验：`platform-workbench-blueprint`、`platform-library-lookup`、`platform-skill-craft`；四平台模板/架构原文在 `数据收集\平台资源库\_架构模板库\`（本地平台无关，`manifest.json` + `README.md`，任意模型直接读）。
+- 外部平台与资源参考（资源线，非产品技能；原型/说明不参与产品构建）：`platform-library-lookup`、`platform-resource-archivist`、`platform-workbench-blueprint`、`platform-skill-craft`、`resource-preset`；索引与模板在 `数据收集\README.md`、`数据收集\平台资源库\_架构模板库\`、`数据收集\技能库\`（本地平台无关，任意模型直接读）。
 
 ## 仓库与库（GitHub + Obsidian）
 

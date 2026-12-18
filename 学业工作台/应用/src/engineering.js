@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-18",
-  "version": "4.11.0-M5D81",
+  "version": "4.12.0-M5D82",
   "gates": [
     {
       "id": "generated",
@@ -33,7 +33,7 @@ window.WB_ENGINEERING =
       "cmd": "node scripts/check-paths.mjs",
       "purpose": "代码与页面无盘符绝对路径、无退场路径",
       "fail": 0,
-      "warn": 111,
+      "warn": 109,
       "ok": true
     },
     {
@@ -503,18 +503,29 @@ window.WB_ENGINEERING =
     },
     {
       "id": "U-94",
-      "title": "专题只落数学函数一例，其余五科与缺口待补（2026-12-17 立）",
-      "tag": "开",
-      "checkedAt": "2026-12-17（V4.2 首例落地，待扩面）"
+      "title": "专题缺口/槽位回填与 20 个专题维护（2026-12-17 立，2026-12-18 并库后更新）",
+      "tag": "半",
+      "checkedAt": "2026-12-18（20 个专题 build-topics + check-topics FAIL 0）"
     },
     {
       "id": "U-95",
       "title": "显示大改后的模块级版式仍待逐页精修（2026-12-17 立）",
       "tag": "开",
       "checkedAt": "2026-12-17（V4.4 操作坞/动效/工具卡已落，余页目待做）"
+    },
+    {
+      "id": "U-96",
+      "title": "实验室与模型工具原型待拍板接入（2026-12-18 立）",
+      "tag": "开",
+      "checkedAt": "2026-12-18（收件箱 manifest revision 20；原型三视图 Edge 无头通过记录在内容线文档）"
     }
   ],
   "decisions": [
+    {
+      "date": "2026-12-18",
+      "title": "并入内容线专题、助手语音与资源线技能（M5D82）",
+      "decision": "内容线 20 个有效专题全部并库为 active（6 科；507 格、693 缺口、94 槽位、55 条工具边、9 个承接工具、5 个工具需求；数学·集合与逻辑按 C 单内核不通过暂缓在收件箱，不并库；专题暂停扩项，后续只按学习反馈回填既有 openSlots/deep）；页内助手升 v0.4，并库本机 faster-whisper 离线语音与浏览器语音/打字三层、可见转写、撤销与自检，保留真实题库口径；资源线 5 个平台技能随主线入库并独立成 platform-resources 包（不属产品路由，skill-packs 6 包）；实验室与模型工具方案 v0.3、离线原型与 REA 拆解留后续参考待拍板（U-96）；版本 4.12.0-M5D82。"
+    },
     {
       "date": "2026-12-18",
       "title": "清理旧案废料并沉淀 workspace-upkeep 更新技能（M5D81）",
@@ -524,11 +535,6 @@ window.WB_ENGINEERING =
       "date": "2026-12-18",
       "title": "真实题库接入与练习视图重建（M5D80）",
       "decision": "停止自造题，活动区接入 content/quiz/ 真实题库：2026 湖北高考 163 题、思想方法导引四科例题 919 题、必修一/必修上教材原题 245 题（数理生化，OCR 标注），共 1,327 题 / 14 分片，由 extract-quiz.mjs 抽取、validate-content 校验、build-quiz.mjs 投影为 data/quiz-index.js + data/quiz/*.js 按需加载；#practice 为真实题库视图（来源/学科/方法筛选、KaTeX 公式、选择题提交判分、主观题与导引例题展开思路解答反思、教材题对照课本），练习状态键 wb-practice-v2 登记状态源。自产 1,123 题与 99 条板块题组继续隔离在 content/quarantine/quiz/，不读取、不回流、不导出；后续新增题只能来自真实权威题源并对齐湖北卷口径，禁止自造。"
-    },
-    {
-      "date": "2026-12-18",
-      "title": "解行相应三线合一，教材章节唯一主轴（M5D79）",
-      "decision": "解行相应不再设置课本线/思想方法线/专题线并列切换：学科→章→节为唯一学习主轴；节详情内联本节方法并以 open-kn-method 抽屉看完整方法，按板块匹配内嵌本节专题（data-kn-topics）；学科页新增本科专题内嵌分栏与 #subject/<code>/topics 路由；禁止再恢复 __knLine、kn-line-tabs、switch-kn-line 等分线切换实现，专题不另立并列学习线。"
     }
   ]
 };

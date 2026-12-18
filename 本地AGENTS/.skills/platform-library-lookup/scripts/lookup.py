@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import argparse, csv, json, sys
+import argparse, csv, json, re, sys
 from pathlib import Path
 
 def find_root(start):
@@ -53,6 +53,59 @@ def collect():
                      "text": " ".join([r.get("场景", ""), r.get("能力", ""), r.get("资源名称", ""), r.get("用途与说明", "")]),
                      "desc": f"[{r.get('场景','')}/{r.get('能力','')}] {r.get('用途与说明','')}"[:220],
                      "path": "数据收集/平台资源库/豆包工作/" + r.get("库内路径（相对资源库根）", ""), "entry": r.get("调用/使用方式", "")})
+    qd = DC / "平台资源库" / "Qoder" / "capabilities.json"
+    try:
+        qcap = json.loads(qd.read_text(encoding="utf-8-sig"))
+        qentries = qcap.get("entries", []) if isinstance(qcap, dict) else qcap
+    except Exception:
+        qentries = []
+    for x in qentries:
+        rows.append({"type": "qoder-capability", "platform": "Qoder", "sub": x.get("type", ""),
+                     "name": x.get("name", ""),
+                     "text": " ".join([x.get("name", ""), x.get("summary", ""), x.get("form", ""), x.get("docs", ""), x.get("entry", ""), x.get("evidence", "")]),
+                     "desc": x.get("summary", ""),
+                     "path": "数据收集/平台资源库/Qoder/" + (x.get("entry") or x.get("docs") or "capabilities.json"),
+                     "entry": x.get("docs") or x.get("entry") or "capabilities.json"})
+    try:
+        kit = json.loads((DC / "平台资源库" / "_架构模板库" / "manifest.json").read_text(encoding="utf-8-sig"))
+        for x in kit.get("entries", []):
+            rows.append({"type": "template", "platform": x.get("platform", ""), "sub": x.get("kind", ""),
+                         "name": x.get("name", ""),
+                         "text": " ".join([x.get("id", ""), x.get("kind", ""), x.get("name", ""), x.get("desc", ""), x.get("use_when", ""), x.get("platform", "")]),
+                         "desc": x.get("desc", "") + " | when: " + x.get("use_when", ""),
+                         "path": "数据收集/平台资源库/_架构模板库/" + x.get("local_path", ""),
+                         "entry": x.get("use_when", "")})
+    except Exception:
+        pass
+    try:
+        tj = json.loads((DC / "平台资源库" / "Trae CN" / "capabilities.json").read_text(encoding="utf-8-sig"))
+        for key, label in (("domains", "domain"), ("plugins", "plugin"), ("extensions", "extension")):
+            for x in tj.get(key, []) or []:
+                nm = x.get("name") or x.get("dir") or ""
+                ds = x.get("description") or x.get("displayName") or x.get("contributes") or ""
+                pth = x.get("path") or x.get("topic") or "capabilities.json"
+                rows.append({"type": "trae-capability", "platform": "Trae CN", "sub": label,
+                             "name": nm, "text": " ".join([nm, ds, pth]), "desc": ds,
+                             "path": "数据收集/平台资源库/Trae CN/" + pth, "entry": pth})
+        for x in tj.get("builtin_resources", []) or []:
+            rows.append({"type": "trae-capability", "platform": "Trae CN", "sub": "builtin-resources",
+                         "name": "Trae 内置资源汇总", "text": "内置技能 插件 扩展 机制文档 证据", "desc": "内置技能 3 / 已装插件 12 / 内置扩展 109 / 机制文档 13",
+                         "path": "数据收集/平台资源库/Trae CN/capabilities.json", "entry": "capabilities.json"})
+    except Exception:
+        pass
+    for plat, rel in (("豆包工作", "豆包工作/11-实现原理深挖"), ("百度搭子", "百度搭子/11-实现原理深挖"),
+                      ("千问办公", "千问办公/14-实现原理深挖"), ("Trae CN", "Trae CN/11-实现原理深挖"),
+                      ("Qoder", "Qoder/11-实现原理深挖")):
+        try:
+            for f in sorted((DC / "平台资源库" / rel).glob("*.md")):
+                txt = f.read_text(encoding="utf-8", errors="ignore")
+                lines = [x.strip() for x in txt.splitlines() if x.strip() and not x.strip().startswith("#") and not x.strip().startswith(">") and not x.strip().startswith("|") and not x.strip().startswith("```")]
+                ds = re.sub(r"\s+", " ", lines[0])[:180] if lines else f.stem
+                rows.append({"type": "principle", "platform": plat, "sub": "实现原理深挖",
+                             "name": f.stem, "text": f.stem + " " + ds, "desc": ds,
+                             "path": "数据收集/平台资源库/" + rel + "/" + f.name, "entry": "机制文档"})
+        except Exception:
+            pass
     return rows
 
 def main():

@@ -1,11 +1,12 @@
-/* bases.js — 六套设计基底的语义唯一源（配置，不含样式；样式在 styles/bases.css）
-   每条：id / name / c / semantic / doctrine（一句定位）/ spec（落地做法）/
+/* bases.js — 设计基底的语义唯一源（配置，不含样式；样式在 styles/bases.css）
+   每条：id / name / c / tier / feature / semantic / doctrine（一句定位）/ spec（落地做法）/
    recipe（风格合成配方：style 风格名 / share 占比整数 / role 分工）/
    font / radius / borderW / shadow / motif（差异字段，供 check-style-diff 两两比对）。
+   tier=core 进入设置网格；tier=archived 仅兼容旧存储，高价值特征由 feature 拆到局部位置。
    改基底口径只改这里；settings.js 只读不写，闸门 scripts/check-bases.mjs 机检。 */
 window.WB_BASES = [
   {
-    id: 'coldlight', name: '冷光核', c: '#48d6b0', semantic: '核心',
+    id: 'coldlight', name: '冷光核', c: '#48d6b0', tier: 'core', feature: null, semantic: '核心',
     doctrine: '四条血脉合成：战术 HUD 刻度栅格主导、工程蓝图网格线稿打底、极光冷色辉光收敛、维度层叠纵深压阵。',
     spec: [
       '极光冷色辉光铺在深空底，低亮度收敛，正文落在高对比面板上',
@@ -22,7 +23,7 @@ window.WB_BASES = [
     font: 'sans-mono', radius: '4px', borderW: '1px', shadow: 'layered', motif: 'hud-grid'
   },
   {
-    id: 'paper', name: '纸', c: '#1a1a1a', semantic: '护眼清晰',
+    id: 'paper', name: '纸', c: '#1a1a1a', tier: 'archived', feature: 'paper-reading', semantic: '护眼清晰',
     doctrine: '中文书籍排版：宣纸底承托墨色，水墨晕染落在标题边缘，铅字排版定字族行距，装订线分阅读顺序。',
     spec: [
       '宣纸暖白底承托墨色正文，纸面保留细纤维纹理感',
@@ -39,7 +40,7 @@ window.WB_BASES = [
     font: 'serif', radius: '6px', borderW: '1px', shadow: 'soft', motif: 'rule-line'
   },
   {
-    id: 'soviet', name: '苏维埃波', c: '#b23a2b', semantic: '强调情绪',
+    id: 'soviet', name: '苏维埃波', c: '#b23a2b', tier: 'core', feature: null, semantic: '强调情绪',
     doctrine: '构成主义版面：硬边块面与斜切几何，海报网格对齐标题编号，粗排版压角，红黑米白三色套色。',
     spec: [
       '构成主义硬边直角块面承载标题与卡片，斜切几何形压在角上',
@@ -56,7 +57,7 @@ window.WB_BASES = [
     font: 'grotesk', radius: '0', borderW: '2px', shadow: 'none', motif: 'diagonal-block'
   },
   {
-    id: 'glass', name: '自然', c: '#3aa0ff', semantic: '有机与材质',
+    id: 'glass', name: '自然', c: '#3aa0ff', tier: 'archived', feature: null, semantic: '有机与材质',
     doctrine: '玻璃拟态与有机曲线：半透明面板，前后层靠明度差出景深，柔光铺高光，亚克力分层留间距。',
     spec: [
       '面板半透明叠在背景上，边缘柔化并带轻微材质感',
@@ -73,7 +74,7 @@ window.WB_BASES = [
     font: 'sans', radius: '16px', borderW: '1px', shadow: 'deep', motif: 'curve-blur'
   },
   {
-    id: 'ledger', name: '台账', c: '#2f5d62', semantic: '冷静分析',
+    id: 'ledger', name: '台账', c: '#2f5d62', tier: 'archived', feature: 'ledger-table', semantic: '冷静分析',
     doctrine: '数据新闻版面：账本格线纤细清晰，印章色标分状态，等宽数字按位对齐，复写纸分层叠边。',
     spec: [
       '账本格线纤细清晰，表格线与分组线对齐到数字位',
@@ -90,7 +91,7 @@ window.WB_BASES = [
     font: 'sans-mono', radius: '2px', borderW: '1px', shadow: 'none', motif: 'hairline-table'
   },
   {
-    id: 'kraft', name: '牛皮', c: '#8c3f2b', semantic: '复古',
+    id: 'kraft', name: '牛皮', c: '#8c3f2b', tier: 'archived', feature: null, semantic: '复古',
     doctrine: '凸版印刷与中古纸品：牛皮纸暖棕底，手绘线勾边，橡皮章印记落角，便签叠层错落压角。',
     spec: [
       '牛皮纸暖棕底铺底，纸面带油墨深浅纹理',

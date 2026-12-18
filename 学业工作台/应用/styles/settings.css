@@ -125,7 +125,7 @@
 .wb-sw input:checked + i::after { left: 22px; background: var(--blue, #5b93ff); }
 
 /* 基底选择 */
-.wb-bases { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.wb-bases { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; width: 100%; }
 .wb-base {
   position: relative; min-width: 0; width: 100%;
   display: grid; gap: 6px; justify-items: start; padding: 10px 11px 9px;
@@ -284,6 +284,7 @@ body.rail-compact .nav{padding-top:2px}
 .wb-base-doc { margin: 4px 0 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
 .wb-base-doc b { display: block; font-size: 14px; color: var(--tx); }
 .wb-base-doc p { margin: 4px 0 6px; font-size: 13px; color: var(--tx2); line-height: 1.7; }
+.wb-base-archived { color: var(--amber); font-size: 12px; }
 .wb-recipe { width: 100%; border-collapse: collapse; font-size: 12.5px; color: var(--tx2); }
 .wb-recipe th, .wb-recipe td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .wb-recipe th { font-size: 11px; letter-spacing: .08em; color: var(--tx2); font-weight: 500; }

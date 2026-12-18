@@ -2,7 +2,7 @@
   "v": 2,
   "mode": "compact",
   "meta": {
-    "version": "4.19.0-M5D89",
+    "version": "4.20.0-M5D90",
     "updated": "2026-12-18",
     "project": "高中系统工程 · 学业工作台（守中致通）"
   },
@@ -64,7 +64,7 @@
       "t": "X",
       "i": "m",
       "st": "open",
-      "s": "下一批候选：20261218-P1第一阶段补丁（bases.js/settings.js/app-inline.css/settings.css），与已合入的动效补丁在 settings.js、app-inline.css 重叠，需逐处对齐，不可整文件覆盖。"
+      "s": "P1 基底第一阶段已于 M5D90 合入（冷光核/苏维埃波=core，纸/台账/自然/牛皮=archived 休眠；台账表格与纸阅读局部特征拆入 app-inline.css）；阶段二浏览器复核、阶段三清理归档条目与 check-bases 计数留后。"
     },
     {
       "id": "n10",
@@ -78,7 +78,7 @@
       "t": "X",
       "i": "l",
       "st": "deferred",
-      "s": "线上保持 4.8.0-M5D77；本地 4.19.0-M5D89；发布/ 当前无现行上线包。"
+      "s": "线上保持 4.8.0-M5D77；本地 4.20.0-M5D90；发布/ 当前无现行上线包。"
     }
   ],
   "rel": [

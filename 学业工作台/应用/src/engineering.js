@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-18",
-  "version": "4.19.0-M5D89",
+  "version": "4.20.0-M5D90",
   "gates": [
     {
       "id": "generated",
@@ -517,6 +517,11 @@ window.WB_ENGINEERING =
   "decisions": [
     {
       "date": "2026-12-18",
+      "title": "P1 基底第一阶段：双核心进网格、归档休眠兼容与局部特征拆分（M5D90）",
+      "decision": "合入 20261218-P1第一阶段补丁，与 M5D88 重叠处逐处对齐而非整文件覆盖：config/bases.js 六套基底加 tier/feature（冷光核、苏维埃波 core；纸、台账、自然、牛皮 archived）；config/settings.js 派生 ACTIVE_BASES，设置网格只渲染 core，归档旧配置显示归档说明，保留 M5D88 的进场编排 42ms 文案；styles/app-inline.css 只追加 P1 台账表格与纸阅读局部块（保留 M5D88 动效改动）；styles/settings.css 采用自适应两核心网格与归档说明样式。"
+    },
+    {
+      "date": "2026-12-18",
       "title": "跨平台接手层：任何智能体平台按同一入口接手（M5D89）",
       "decision": "建立跨平台接手层：根 AGENTS.md 为通用入口，本地AGENTS\\接管协议.md 为任何智能体平台接手唯一源（四步、平台矩阵、唯一真相、边界）；平台指针（CodeBuddy、Claude Code、Gemini CLI、Cursor、GitHub Copilot、Trae、Qoder、Cline、Windsurf）只指向 AGENTS.md 与协议；本地AGENTS\\接手卡.json 为压缩上下文图（meta.version 随 VERSION）；本地AGENTS\\工具\\接管体检.ps1 自检环境、核心入口、平台指针、版本一致，-Gates 连 build-all -VerifyIdempotent 与 check-all。"
     },
@@ -524,11 +529,6 @@ window.WB_ENGINEERING =
       "date": "2026-12-18",
       "title": "单根目录、主线/支线与代码优先（M5D87）",
       "decision": "唯一工程根（本仓库根，原 E 盘同级材料/归档目录已并入根内）；数据并入根内 `数据收集\\`，归档并入根内 `归档\\`，不再建 E 盘兄弟根目录。主线 = `学业工作台\\应用` + `content` + `本地AGENTS`（可改产品）；支线 = `数据收集\\` 下学科采集/AI采集/平台资源/题库/台账等（只读输入，合入主线须验收）。代码优先：狭义架构与功能 100% 由代码呈现，广义产品至少 80% 功能与呈现由代码承担，非代码只允许原料（教材/题库/采集卡/图片/音频/台账）。同步到 GitHub、Obsidian、CodeBuddy（`CODEBUDDY.md` + `.codebuddy/rules/project.md`）、GitHub Desktop 与桌面快捷方式，只维护一个根。"
-    },
-    {
-      "date": "2026-12-18",
-      "title": "教材 OCR/质量只读审计 ocr_audit（M5D86 / A03）",
-      "decision": "在 textbook-symbols 内并入 ocr_audit.py：只读教材 Markdown，按页锚出待人工复核清单（PUA/U+FFFD/乱码/空页/仅图片页/缺图/表格列/语文脚注），不猜符号、不自动改教材。"
     }
   ]
 };

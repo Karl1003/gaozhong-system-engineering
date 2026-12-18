@@ -25,13 +25,14 @@
     // 通用
     taskMinutes: 15, showDock: true, showMethod: true, showStatus: true
   };
-  /* 基底＝配色与材质的底子，只有六套，不含任何 AI 家名。
+  /* 基底＝配色与材质的底子；现役 core 只进设置网格，archived 仅兼容旧存储。
      AI 原生是骨架（结构层：衬线正文 + 细边），与配色无关；
      选中骨架才出现「AI 配色」组，四家各自整套换色。 */
   /* 基底语义唯一源在 config/bases.js（window.WB_BASES）；这里只取用，不复制文案 */
   var BASES = (window.WB_BASES || []).map(function (b) {
-    return { k: b.id, n: b.name, c: b.c, d: b.semantic, doc: b.doctrine, recipe: (b.recipe || []).slice() };
+    return { k: b.id, n: b.name, c: b.c, tier: b.tier || 'core', feature: b.feature || null, d: b.semantic, doc: b.doctrine, recipe: (b.recipe || []).slice() };
   });
+  var ACTIVE_BASES = BASES.filter(function (b) { return b.tier === 'core'; });
   function baseOf(k) {
     for (var i = 0; i < BASES.length; i++) if (BASES[i].k === k) return BASES[i];
     return BASES[0] || { k: 'coldlight', n: '冷光核', c: '#48d6b0', d: '', doc: '', recipe: [] };
@@ -480,8 +481,11 @@
 
   function baseDocHtml(k) {
     var b = baseOf(k);
+    var archived = b.tier === 'archived'
+      ? '<p class="wb-base-archived">已归档：仅兼容旧配置；其表格或阅读特征已拆到对应局部位置。</p>'
+      : '';
     return '<div class="wb-base-doc" id="wbBaseDoc">' +
-      '<b>' + b.n + ' · ' + b.d + '</b>' +
+      '<b>' + b.n + ' · ' + b.d + '</b>' + archived +
       '<p>' + b.doc + '</p>' +
       recipeHtml(b) +
       '</div>';
@@ -502,8 +506,8 @@
     return '' +
     pane('appearance',
       '<h3>外观</h3><p class="d">基底给配色与材质，骨架给结构；两者分开选，互不冒充。</p>' +
-      row('基底', '六套基底各自成套；只决定底色、正文色、线条与强调原色。',
-        '<div class="wb-bases" id="wbBases">' + BASES.map(function (b) {
+      row('基底', '现役两套完整基底；归档旧配置仅保留兼容，不供新选。',
+        '<div class="wb-bases" id="wbBases">' + ACTIVE_BASES.map(function (b) {
           return '<button class="wb-base" data-base="' + b.k + '"><b style="background:' + b.c + '"></b><span>' + b.n + '</span><small>' + b.d + '</small></button>';
         }).join('') + '</div>', true) +
       baseDocHtml(DRAFT.base) +

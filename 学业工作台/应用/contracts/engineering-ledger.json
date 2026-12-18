@@ -1,8 +1,8 @@
 {
   "schema": "workbench/engineering-ledger/v1",
-  "generatedAt": "2026-12-17 20:30:00",
+  "generatedAt": "2026-12-18 11:59:45",
   "productRoot": ".",
-  "version": "4.3.0-M5D69",
+  "version": "4.11.0-M5D81",
   "topLevel": [
     {
       "name": "应用",
@@ -84,7 +84,7 @@
       "authority": "index.html；zones/；config/；runtime/health.js",
       "editable": "否，只由 build-web.ps1 生成",
       "build": "build-web.ps1",
-      "notes": "部署导出副本，只由 build-web.ps1 生成；当前为旧 M5D63 副本，不参与本地运行，部署前必须重建。",
+      "notes": "部署导出副本，只由 build-web.ps1 生成；当前为 M5D78 快照，契约门禁要求存在；只在用户明确要求部署时重建。",
       "fileCount": 200,
       "bytes": 35432718
     },
@@ -96,9 +96,9 @@
       "authority": "发布/README.md",
       "editable": "仅发布说明",
       "build": "不生成包，除非用户明确要求",
-      "notes": "旧 M5D63 上线包已归档；线上仍为 3.21.26-M5D61，未部署 4.1.0。",
+      "notes": "线上 4.8.0-M5D77；当前无现行上线包；旧 M5D78 包已归档至 20261218-更新清理；用户明确要求且当周未部署时再生成。",
       "fileCount": 1,
-      "bytes": 388
+      "bytes": 2612
     },
     {
       "name": "收件箱",
@@ -132,7 +132,7 @@
       "authority": "盘点/*.md、*.json",
       "editable": "只读历史",
       "build": "不参与构建",
-      "notes": "历史审计与清理留证，不参与构建；当前清理见 盘点/清理记录-20261217.md。",
+      "notes": "历史审计与清理留证，不参与构建；当前清理见 盘点/清理记录-20261218-更新瘦身.md。",
       "fileCount": 58,
       "bytes": 2645165
     },
@@ -152,13 +152,13 @@
       "name": "全景图",
       "status": "process",
       "kind": "asset",
-      "purpose": "系统图、六项原则图与总览图。",
-      "authority": "全景图/*.html、*.png",
+      "purpose": "过程留证：旧全景图已归档，本目录只留说明指针。",
+      "authority": "全景图/README.md",
       "editable": "是",
       "build": "不参与构建",
-      "notes": "图是表达层；数值以总账和运行页面为准。",
-      "fileCount": 5,
-      "bytes": 2095617
+      "notes": "2026-12-18 旧六项原则图与旧总图 PNG 已归档至 20261218-更新清理/旧全景图；现行总图在 应用/全景图.html；数值以总账和运行页面为准。",
+      "fileCount": 1,
+      "bytes": 798
     },
     {
       "name": "工作台账",

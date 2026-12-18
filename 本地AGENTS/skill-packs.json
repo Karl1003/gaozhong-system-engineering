@@ -1,6 +1,6 @@
 {
   "schema": "workbench/skill-packs/v1",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "note": "项目 Skill 分包唯一清单；技能本体在 本地AGENTS/.skills/，打包输出到 学业工作台/发布/技能包/（不入库）。",
   "packs": [
     {
@@ -13,6 +13,7 @@
         "workflow-automation",
         "skill-packager",
         "workbench-evolve",
+        "workspace-upkeep",
         "project-memory-keeper",
         "gongkai-hexian",
         "ai-workflow-engineering"

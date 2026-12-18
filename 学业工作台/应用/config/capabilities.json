@@ -1,7 +1,7 @@
 {
   "schema": "workbench/capability-registry/v1",
   "generated": "2026-12-18",
-  "version": "4.10.0-M5D80",
+  "version": "4.11.0-M5D81",
   "counts": {
     "modules": 18,
     "zones": 3,
@@ -12,7 +12,7 @@
     "skins": 0,
     "sharedApis": 8,
     "skills": 24,
-    "projectSkills": 29,
+    "projectSkills": 30,
     "workflows": 9
   },
   "content": {
@@ -607,7 +607,7 @@
     {
       "id": "platform-library-lookup",
       "name": "platform-library-lookup",
-      "description": "跨平台资源检索：一条命令在 数据收集\\技能库（641 个技能索引）与 千问/豆包/搭子 平台资源库的工作台、包、映射表中按关键词查找可用技能与参考资料。工程搭建前要找技能、找模板、找平台参考资料时使用。"
+      "description": "跨平台资源检索：一条命令在 数据收集\\技能库（722 个技能索引）与 千问/豆包/搭子 平台资源库的工作台、包、映射表中按关键词查找可用技能与参考资料。工程搭建前要找技能、找模板、找平台参考资料时使用。"
     },
     {
       "id": "platform-resource-archivist",
@@ -723,6 +723,11 @@
       "id": "workflow-automation",
       "name": "workflow-automation",
       "description": "维护学业工作台的 skill 注册表、工作流与自动运行入口：新增/修改工作流、执行一条命令链、读取运行日志与反馈报告、按条件自动触发。用户说工作流、自动化、run-workflow、定时任务、批量执行、日常收工、全量巡检时使用。"
+    },
+    {
+      "id": "workspace-upkeep",
+      "name": "workspace-upkeep",
+      "description": "清理工程废案废料、归档旧件、压缩更新上下文并收尾验收：先盘点候选与引用，再判定保留/归档/删除，同步版本、现状文档、台账与清理记录，最后跑构建和闸门。用户说清理文件、压缩上下文、更新工程现状、收工整理、清理废料、归档旧版时使用。"
     }
   ],
   "workflows": [

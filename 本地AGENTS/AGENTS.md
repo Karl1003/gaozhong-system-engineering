@@ -55,7 +55,7 @@
 工作目录 `E:\高中系统工程\学业工作台\应用`：
 
 ```powershell
-pwsh scripts\build-all.ps1                    # 按 contracts/build-dag.json 重建（13 节点）
+pwsh scripts\build-all.ps1                    # 按 contracts/build-dag.json 重建（14 节点）
 pwsh scripts\build-all.ps1 -VerifyIdempotent  # 构建 + 两次产物哈希比对
 pwsh scripts\check-all.ps1                    # 21 项闸门，末行 FAIL 0 才可交付
 .\scripts\build-web.ps1                       # 仅用户明确要求部署导出包时运行
@@ -90,10 +90,11 @@ pwsh 本地AGENTS\工具\auto-run.ps1 -Mode report   # 看状态与指纹
 Skill 源 `本地AGENTS\.skills\`；未自动加载时直接读对应 `SKILL.md`。
 
 - 操作入口：`gaozhong-system-workbench`（开发/构建/排障/目录定位）、`workbench-fx`（外观动效，带 `check-fx.mjs`）、`workbench-bridge`（桥接）、`workbench-evolve`（复盘、扫描提案、受控变更与回滚）。
-- 工程自动化：`engineering-playbook`（工程经验与交付手册）、`workflow-automation`（能力注册表、工作流与条件自动运行；先看「技能与工作流选择表」）、`skill-packager`（项目 Skill 校验、分包打包到 `发布/技能包/`）、`topic-build`（内容线专题生产）。
+- 工程自动化：`engineering-playbook`（工程经验与交付手册）、`workflow-automation`（能力注册表、工作流与条件自动运行；先看「技能与工作流选择表」）、`skill-packager`（项目 Skill 校验、分包打包到 `发布/技能包/`）、`workspace-upkeep`（清理废料、归档旧件、压缩上下文、更新现状）、`topic-build`（内容线专题生产）。
 - 通用教材处理（不属于工作台产品技能，不进自动巡检）：`textbook-symbols`（符号清洗）、`textbook-figures`（教材配图抽取回插）。
 - 规则/内容：`gongkai-hexian`（开工法治三件套）、`project-memory-keeper`、`legislation-drafting`、`study-backfill`、`waibao-dispatch`、`workbench-content`。
 - 七项原则：`principle-practicality / systematic / modularity / minimalism / integration / unification / engineering`；反馈改哪条先读哪条。
+- 外部平台经验：`platform-workbench-blueprint`、`platform-library-lookup`、`platform-skill-craft`；四平台模板/架构原文在 `数据收集\平台资源库\_架构模板库\`（本地平台无关，`manifest.json` + `README.md`，任意模型直接读）。
 
 ## 仓库与库（GitHub + Obsidian）
 

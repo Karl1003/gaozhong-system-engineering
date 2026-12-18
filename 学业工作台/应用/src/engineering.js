@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-18",
-  "version": "4.10.0-M5D80",
+  "version": "4.11.0-M5D81",
   "gates": [
     {
       "id": "generated",
@@ -33,7 +33,7 @@ window.WB_ENGINEERING =
       "cmd": "node scripts/check-paths.mjs",
       "purpose": "代码与页面无盘符绝对路径、无退场路径",
       "fail": 0,
-      "warn": 108,
+      "warn": 111,
       "ok": true
     },
     {
@@ -517,6 +517,11 @@ window.WB_ENGINEERING =
   "decisions": [
     {
       "date": "2026-12-18",
+      "title": "清理旧案废料并沉淀 workspace-upkeep 更新技能（M5D81）",
+      "decision": "清理活跃区旧 M5D78 上线包与旧交接、11-29 旧工况台账、旧迁移日志、误放本地AGENTS/index.json 与六项原则旧全景图，归档至归档区 20261218-更新清理（归档根下主题目录）；新增 workspace-upkeep Skill（含只读 scan-waste.mjs）固化清理、归档、上下文压缩与现状更新流程；版本升至 4.11.0-M5D81，发布目录不再保留现行旧包，线上仍为 4.8.0-M5D77。"
+    },
+    {
+      "date": "2026-12-18",
       "title": "真实题库接入与练习视图重建（M5D80）",
       "decision": "停止自造题，活动区接入 content/quiz/ 真实题库：2026 湖北高考 163 题、思想方法导引四科例题 919 题、必修一/必修上教材原题 245 题（数理生化，OCR 标注），共 1,327 题 / 14 分片，由 extract-quiz.mjs 抽取、validate-content 校验、build-quiz.mjs 投影为 data/quiz-index.js + data/quiz/*.js 按需加载；#practice 为真实题库视图（来源/学科/方法筛选、KaTeX 公式、选择题提交判分、主观题与导引例题展开思路解答反思、教材题对照课本），练习状态键 wb-practice-v2 登记状态源。自产 1,123 题与 99 条板块题组继续隔离在 content/quarantine/quiz/，不读取、不回流、不导出；后续新增题只能来自真实权威题源并对齐湖北卷口径，禁止自造。"
     },
@@ -524,11 +529,6 @@ window.WB_ENGINEERING =
       "date": "2026-12-18",
       "title": "解行相应三线合一，教材章节唯一主轴（M5D79）",
       "decision": "解行相应不再设置课本线/思想方法线/专题线并列切换：学科→章→节为唯一学习主轴；节详情内联本节方法并以 open-kn-method 抽屉看完整方法，按板块匹配内嵌本节专题（data-kn-topics）；学科页新增本科专题内嵌分栏与 #subject/<code>/topics 路由；禁止再恢复 __knLine、kn-line-tabs、switch-kn-line 等分线切换实现，专题不另立并列学习线。"
-    },
-    {
-      "date": "2026-12-17",
-      "title": "专题 v2 六科并库与 Skill 分层（M5D76）",
-      "decision": "内容线 7 份专题草案并入 content/topics（6 科 7 active，schema v2），专题视图按面/注/深三层与逻辑链渲染，矩阵仅在对象×维度按格区分时使用；项目 Skill 分产品/内容与通用教材处理两层，textbook-symbols、textbook-figures 不属工作台产品且不进自动巡检；技能与工作流选择先看 workflow-automation 路由表。"
     }
   ]
 };

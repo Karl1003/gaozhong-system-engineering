@@ -93,12 +93,9 @@ html[data-base="coldlight"] .topbar { backdrop-filter: none; }
 .kn-subj-main { padding: 8px 10px; }
 .kn-subj-main b { font-size: 13.5px; }
 .kn-subj-main em { font-size: 11px; opacity: .8; }
-.kn-chapters, .kn-methods { padding-top: 10px; }
+.kn-chapters { padding-top: 10px; }
 .kn-ch-head { font-size: 13.5px; padding: 7px 4px; }
 .kn-sec { font-size: 13px; line-height: 1.55; padding: 7px 10px; border-radius: 0 6px 6px 0; }
-.kn-method-item { padding: 8px 10px; }
-.kn-method-item b { font-size: 13.5px; }
-.kn-method-item span { font-size: 12px; }
 .kn-study { gap: 8px 10px; padding: 12px 14px; margin: 0; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--acc) 5%, var(--panel2, var(--panel))); }
 .kn-study .kicker { width: 100%; margin: 0; font-size: 11px; letter-spacing: .06em; color: var(--tx3); }
 .kn-study-hint { flex: 1 1 240px; font-size: 13px; line-height: 1.65; color: var(--tx2); }
@@ -159,7 +156,7 @@ input, select, textarea, button { font-family: var(--font-body, var(--f-sans, in
   .app { padding: 12px 12px 0; }
   .kn-tri { height: auto; max-height: none; overflow: visible; }
   .kn-browse, .kn-node { overflow: visible; }
-  .kn-chapters, .kn-methods { max-height: 320px; }
+  .kn-chapters { max-height: 320px; }
   .kn-node { padding: 14px 16px; }
 }
 
@@ -348,8 +345,6 @@ a.tri-zone-card:hover { transform: translateY(-2px); border-color: var(--teal-li
   .kn-steps { grid-template-columns: 1fr; }
   .kn-path-hint, .tri-rail-hint { display: none; }
 }
-.kn-line-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.kn-line-tabs .kn-line { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
 .kn-path-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--line); }
 .kn-path-foot:empty { display: none; }
 .kn-path-foot::before { content: "更多入口"; font: 600 11px/1.4 var(--body); color: var(--tx2); letter-spacing: .04em; }

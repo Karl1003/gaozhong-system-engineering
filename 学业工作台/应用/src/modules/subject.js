@@ -281,7 +281,7 @@ function viewSubject(){
   const readN = tplN.filter(t => t.kind === '阅读').length;
   const ansN = answerBankOf(code).length;
   const secs = [];
-  const avail = [{k:'logic',n:'逻辑地图'},{k:'methods',n:'思维方法'},{k:'views',n:'本科视图'}];
+  const avail = [{k:'logic',n:'逻辑地图'},{k:'methods',n:'思维方法'},{k:'topics',n:'本科专题'},{k:'views',n:'本科视图'}];
   if (labN) avail.push({k:'labs',n:'实验卡'});
   if (reciteN) avail.push({k:'recite',n:'必背'});
   if (writeN) avail.push({k:'write',n:code==='YW'?'作文':'应用文'});
@@ -289,7 +289,8 @@ function viewSubject(){
   if (ansN) avail.push({k:'answer',n:'答题模板'});
   avail.push({k:'tax',n:'目录与板块'});
   if (only('logic')) secs.push(secBlock(code, 'logic', '本科逻辑地图', SEC_CHAIN[code] || '', () => subjectLogicMapHtml(code), boards.length + ' 个板块 · ' + cards + ' 张卡'));
-  if (only('methods')) secs.push(secBlock(code, 'methods', '本科在用的思维方法', '取自《高中思想方法导引》本科分册；每条写清考场上怎么用、出处哪一页', () => subjectMethodsHtml(code), ''));
+  if (only('methods')) secs.push(secBlock(code, 'methods', '本科在用的思维方法', '取自《高中思想方法导引》本科分册；每条写清考场上怎么用、出处哪一页；章节页会按节内联提示', () => subjectMethodsHtml(code), ''));
+  if (only('topics')) secs.push(secBlock(code, 'topics', '本科专题', '专题不单独成线：从本科板块与章节里的真实对象出发，串逻辑链、方法与工具边', () => `<div class="subject-topics" data-subject-topics data-code="${esc(code)}"></div>`, ''));
   if (only('views')) secs.push(secBlock(code, 'views', '本科视图', '原六个独立台已拆进本页；点开只加载本科这一组数据', () => svEntryCards(code), ''));
   if (code !== 'YW' && code !== 'YY') {
     if (labN && only('labs')) secs.push(secBlock(code, 'labs', '必修一实验卡', labN + ' 张 · 器材、步骤、现象、结论、易错', () => labCardsHtml(code), ''));
@@ -310,8 +311,8 @@ function viewSubject(){
   return `
   <section class="page">
     <div class="page-head">
-      <div><div class="kicker">知识库 · 学科</div><h1>${esc(name)}</h1><div class="sub">${boards.length} 个知识板块 · ${cards} 张卡；本科固定两套分类：${code==='YY'?'文章类型':'课本目录'}与知识板块；考法与答题格式在考试资料栏。</div></div>
-      <div class="actions">${reciteN ? `<button class="btn small" data-action="subject-focus" data-sec="recite">必背 ${reciteN}</button>` : ''}<span class="pill teal">${boards.length} 板块</span><span class="pill violet">考试栏可查</span><a class="btn ghost small" href="#subject/${esc(code)}/topic">专题 →</a><a class="btn ghost small" href="#subject/${esc(code)}/exam">考试资料 →</a><a class="btn ghost small" href="#figures/${esc(code)}">本科配图 →</a><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
+      <div><div class="kicker">知识库 · 学科</div><h1>${esc(name)}</h1><div class="sub">${boards.length} 个知识板块 · ${cards} 张卡；以教材章节为骨架，方法挂到章节里用，专题把板块与题型串起来；考法与答题格式在考试资料栏。</div></div>
+      <div class="actions">${reciteN ? `<button class="btn small" data-action="subject-focus" data-sec="recite">必背 ${reciteN}</button>` : ''}<span class="pill teal">${boards.length} 板块</span><span class="pill violet">考试栏可查</span><button class="btn ghost small" data-action="subject-focus" data-sec="topics">本科专题</button><a class="btn ghost small" href="#subject/${esc(code)}/exam">考试资料 →</a><a class="btn ghost small" href="#figures/${esc(code)}">本科配图 →</a><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
     </div>
     <div class="subject-tabs">${Object.entries(SUBJECT_CODE).map(([c,n]) => `<button class="${c===code?'on':''}" data-action="open-subject" data-subject="${c}">${n}</button>`).join('')}</div>
     <div class="secbar">

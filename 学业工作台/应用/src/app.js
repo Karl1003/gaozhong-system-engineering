@@ -480,7 +480,7 @@ const SEC_CHAIN = {
   YY: '输入（读听）→ 规则（语法词汇）→ 输出（写说）；输出按题型套模板',
   LJ: '概念 → 判断 → 推理 → 论证；每一步都要能指出前提'
 };
-const SEC_NAME = { logic:'逻辑地图', methods:'思维方法', views:'本科视图', labs:'实验卡', recite:'必背', write:'作文', read:'阅读模板', answer:'答题模板', tax:'目录与板块' };
+const SEC_NAME = { logic:'逻辑地图', methods:'思维方法', topics:'本科专题', views:'本科视图', labs:'实验卡', recite:'必背', write:'作文', read:'阅读模板', answer:'答题模板', tax:'目录与板块' };
 function secOpenMap(){
   try { return JSON.parse(localStorage.getItem('wb-sec-open') || '{}') || {}; } catch (e) { return {}; }
 }

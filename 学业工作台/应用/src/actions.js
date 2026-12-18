@@ -29,7 +29,6 @@ function handleAction(el){
   const action = el.dataset.action;
   if (action === 'close-drawer') return closeDrawer();
   if (action === 'open-kn-sec') {
-    window.__knLine = 'book';
     window.__knState = { code: el.dataset.code || '', ci: el.dataset.ci, si: el.dataset.si };
     if (state.view !== 'knowledge') {
       state.view = 'knowledge';
@@ -38,22 +37,26 @@ function handleAction(el){
     render();
     return;
   }
-  if (action === 'switch-kn-line') {
-    window.__knLine = el.dataset.line === 'method' ? 'method' : 'book';
-    render();
-    return;
-  }
   if (action === 'open-kn-method') {
     const code = el.dataset.code || '';
-    window.__knLine = 'method';
-    window.__knMethodCode = code;
-    window.__knMethodId = el.dataset.id || '';
-    if (code) window.__knState = Object.assign({}, window.__knState || {}, { code: code });
-    if (state.view !== 'knowledge') {
-      state.view = 'knowledge';
-      try { if (location.hash !== '#knowledge') history.pushState(null, '', '#knowledge'); } catch (error) {}
+    const id = el.dataset.id || '';
+    const pack = ((DATA.methods || {}).subjectMethods || []).find(p => p.code === code);
+    const m = pack && (pack.items || []).find(x => x.id === id);
+    if (!m) {
+      const hit = ((DATA.methods || {}).methods || []).find(x => x.id === id);
+      if (hit && typeof openMethod === 'function') openMethod(hit.id);
+      return;
     }
-    render();
+    if (typeof openDrawer === 'function') {
+      openDrawer(`<button class="close" data-action="close-drawer">关闭</button>
+        <div class="kicker">本科方法 · ${esc(SUBJECT_CODE[code] || code)}</div>
+        <h2>${esc(m.name || '')}</h2>
+        <p>${esc(m.oneLine || '')}</p>
+        ${(m.useIn || []).length ? `<h3>什么时候用</h3><ul>${m.useIn.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+        ${(m.steps || []).length ? `<h3>照做步骤</h3><ol>${m.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
+        ${m.failure ? `<h3>避坑</h3><p>${esc(m.failure)}</p>` : ''}
+        ${m.sourcePage ? `<p class="footnote">出处：${esc(m.sourcePage)}</p>` : ''}`);
+    }
     return;
   }
   if (action === 'open-recite') {

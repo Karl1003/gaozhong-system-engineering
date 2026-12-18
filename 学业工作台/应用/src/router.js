@@ -1,7 +1,7 @@
 (function (WB) {
   'use strict';
   var VIEWS = ['today', 'progress', 'methods', 'practice', 'periodic', 'knowledge', 'figures', 'topic', 'board', 'toolbox', 'build', 'status', 'map'];
-  var SECTIONS = ['logic', 'methods', 'views', 'labs', 'recite', 'write', 'read', 'answer', 'tax'];
+  var SECTIONS = ['logic', 'methods', 'topics', 'views', 'labs', 'recite', 'write', 'read', 'answer', 'tax'];
 
   var ROUTES = VIEWS.map(function (id) {
     return { kind: 'static', view: id, re: new RegExp('^' + id + '$'), args: [] };

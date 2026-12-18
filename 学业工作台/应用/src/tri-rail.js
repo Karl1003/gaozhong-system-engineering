@@ -55,6 +55,48 @@
       cb(arr(meta && meta.topics));
     });
   }
+  function topicMetaLine(t) {
+    var c = (t && t.counts) || {};
+    var bits = [];
+    if (c.exam) bits.push(c.exam + ' 条考法');
+    if (c.methods) bits.push(c.methods + ' 个方法');
+    if (c.toolEdges) bits.push(c.toolEdges + ' 条工具边');
+    if (c.cells) bits.push((c.filledCells || 0) + '/' + c.cells + ' 格已承接');
+    return bits.slice(0, 3).join(' · ') || (t && t.volume) || '必修';
+  }
+  function topicCardsHtml(list) {
+    return '<div class="topic-inline-grid">' + arr(list).map(function (t) {
+      return '<a class="topic-inline-card" href="#topic/' + esc(t.id) + '">' +
+        '<span class="pill teal">' + esc(t.title) + '</span>' +
+        '<b>' + esc(short(t.summary || '', 64)) + '</b>' +
+        '<em>' + esc(topicMetaLine(t)) + ' →</em></a>';
+    }).join('') + '</div>';
+  }
+  function topicsForBoards(list, boardIds) {
+    if (!arr(boardIds).length) return [];
+    return arr(list).filter(function (t) {
+      return arr(t && t.boardIds).some(function (id) { return boardIds.indexOf(id) !== -1; });
+    });
+  }
+  function fillKnTopics(host, list, boardIds) {
+    var box = host.querySelector('[data-kn-topics]');
+    if (!box) return;
+    var hits = topicsForBoards(list, boardIds);
+    if (!hits.length) {
+      box.hidden = true;
+      box.innerHTML = '';
+      return;
+    }
+    box.hidden = false;
+    box.innerHTML = '<div class="kn-topics-head"><span class="kicker">本节专题</span><span class="footnote">把这一节放回题型与方法里看；点开看矩阵、承接与工具边</span></div>' + topicCardsHtml(hits);
+  }
+  function fillSubjectTopics(host, list) {
+    var box = host.querySelector('[data-subject-topics]');
+    if (!box) return;
+    box.innerHTML = arr(list).length
+      ? '<div class="subject-topics-head"><span class="footnote">' + list.length + ' 个专题 · 按本科板块与题型聚合，点开看逻辑链、方法与工具边</span><a class="pill" href="#subject/' + esc((box.dataset && box.dataset.code) || '') + '/topic">专题总览 →</a></div>' + topicCardsHtml(list)
+      : '<p class="footnote">本科专题待建；先把章节、方法与板块学顺。</p>';
+  }
 
   function boardsOf(ctx) { return arr(ctx && ctx.data && ctx.data.knowledge && ctx.data.knowledge.boards); }
   function cardsOf(ctx) { return arr(ctx && ctx.data && ctx.data.knowledge && ctx.data.knowledge.cards); }
@@ -104,7 +146,8 @@
       return (arr(map.subjects)[0] || {}).code || '';
     }
     if (mod === 'subject') {
-      var m = location.hash.match(/^#subject\/([A-Z]{2})$/);
+      var h = location.hash.replace(/^#\/?/, '');
+      var m = h.match(/^subject\/([A-Z]{2})(?:\/[a-z]+)?$/);
       return m ? m[1] : '';
     }
     if (mod === 'card') {
@@ -131,7 +174,7 @@
     return { subj: subj, chap: chap, sec: sec, code: subj.code, ci: ci, si: si };
   }
   function currentTopic() {
-    var m = location.hash.match(/^#topic\/([^/?#]+)/);
+    var m = location.hash.replace(/^#\/?/, '').match(/^topic\/([^/?#]+)/);
     if (!m) return null;
     var bag = window.WB_TOPICS || {};
     for (var code in bag) {
@@ -213,66 +256,34 @@
     var tri = host.querySelector('.kn-tri');
     if (!tri) return;
     var st = knowState(ctx);
-    if (!st) return;
-    var tabs = tri.querySelector('.kn-line-tabs');
-    if (tabs && !tabs.querySelector('.kn-line-topic') && window.__knLine !== 'method') {
-      var a = document.createElement('a');
-      a.className = 'kn-line kn-line-topic';
-      a.href = '#subject/' + st.code + '/topic';
-      a.textContent = '专题线';
-      tabs.appendChild(a);
-      subjectTopics(st.code, function (list) {
-        var el = host.querySelector('.kn-line-topic');
-        if (!el) return;
-        el.textContent = list.length ? '专题线 · ' + list.length : '专题线';
-        el.title = list.length ? list.map(function (t) { return t.title; }).join('、') : '本科专题待建';
-      });
-    }
-    if (window.__knLine === 'method') {
-      var detail = tri.querySelector('.kn-method-detail');
-      if (!detail) return;
-      clearInjected(host);
-      var usedIds = arr(detail.querySelectorAll('.kn-board-links [data-action="open-board-page"]')).map(function (b) { return b.dataset.id; });
-      var usedCards = arr(detail.querySelectorAll('.kn-card[data-id]')).map(function (b) { return { id: b.dataset.id }; });
-      var info = knowToolsFor(ctx, st.code, usedIds, usedCards);
-      var rail = document.createElement('section');
-      rail.className = 'tri-rail tri-method-rail';
-      rail.setAttribute('data-tri-rail', '1');
-      rail.setAttribute('data-tri-injected', '1');
-      rail.innerHTML = railHtml({
-        title: '思想方法：' + esc(short((detail.querySelector('.kn-node-head b') || {}).textContent || '', 22)),
-        desc: '方法不是孤立的，它挂回本节要用的板块与卡。',
-        acts: '<a class="tri-link-btn" href="#methods"><b>方法总表</b></a><button type="button" class="tri-link-btn" data-action="switch-kn-line" data-line="book"><b>回课本线</b></button>'
-      }, {
-        title: info.tools.length ? esc(info.tools.map(function (t) { return (toolById(ctx, t.id) || t).title || t.id; }).join('、')) : '未挂具体工具',
-        desc: info.tools.length ? '用工具把方法做出来：画图、试算或变形。' : '这一科暂未挂到方法级工具，先去巧传成范挑。',
-        body: '',
-        acts: info.tools.length ? toolButtons(ctx, info.tools, 2) : '<a class="tri-link-btn" href="#toolbox"><b>去巧传成范</b></a>'
-      }, {
-        title: '用法与口径',
-        desc: '先看「考场上怎么用」和步骤，再回法依程式看规则与缺口。',
-        acts: '<a class="tri-link-btn" href="#subject/' + esc(st.code) + '/exam"><b>考试口径</b></a><a class="tri-link-btn" href="#build"><b>法依程式</b></a>'
-      }, '解行相应（学方法）→ 巧传成范（用工具）→ 法依程式（按法与规）');
-      detail.insertBefore(rail, detail.querySelector('.kn-method-foot') || detail.firstChild);
-      return;
-    }
-    if (!st.sec) return;
+    if (!st || !st.sec) return;
     var node = tri.querySelector('.kn-node');
     if (!node) return;
     clearInjected(host);
     var sec = st.sec;
-    var boardIds = arr(node.querySelectorAll('.kn-board-links [data-action="open-board-page"]')).map(function (b) { return b.dataset.id; });
+    var domBoardIds = arr(node.querySelectorAll('.kn-board-links [data-action="open-board-page"]')).map(function (b) { return b.dataset.id; });
+    var boardIds = domBoardIds.slice();
     var relCards = arr(node.querySelectorAll('.kn-related .kn-card[data-id]')).map(function (b) { return b.dataset.id; });
     relCards.forEach(function (cid) {
       var c = cardsOf(ctx).find(function (x) { return x.id === cid; });
       if (c && c.bid && boardIds.indexOf(c.bid) === -1) boardIds.push(c.bid);
     });
-    boardIds = boardsForSection(ctx, st.code, st, boardIds);
+    var explicitBoards = boardsOf(ctx).filter(function (b) {
+      return SUBJ_CODE[b.subject] === st.code && arr(b.sections).some(function (s) { return s && s.id === sec.id; });
+    }).map(function (b) { return b.id; });
+    var topicBoardIds = explicitBoards.length
+      ? explicitBoards.concat(domBoardIds.filter(function (id) { return explicitBoards.indexOf(id) === -1; }))
+      : domBoardIds.slice();
+    boardIds = explicitBoards.length
+      ? explicitBoards.concat(boardIds.filter(function (id) { return explicitBoards.indexOf(id) === -1; }))
+      : boardsForSection(ctx, st.code, st, boardIds);
     var firstBoard = boardIds[0] || '';
     var info = knowToolsFor(ctx, st.code, boardIds, relCards);
-    var topicPromiseList = null;
-    subjectTopics(st.code, function (list) { topicPromiseList = list; refreshTopicChip(host, list); });
-    var methodName = ((node.querySelector('.kn-method-tip summary b') || {}).textContent || '').trim() || '思想方法线';
+    subjectTopics(st.code, function (list) {
+      refreshTopicChip(host, list);
+      fillKnTopics(host, list, topicBoardIds);
+    });
+    var methodName = ((node.querySelector('.kn-method-tip summary b') || {}).textContent || '').trim() || '本节的思维方法';
     var judgeEl = node.querySelector('.kn-judge');
     var judgeText = judgeEl ? judgeEl.textContent.replace(/^判据\s*/, '').trim() : '';
     var recBtn = node.querySelector('.kn-study [data-action="open-recite"]');
@@ -288,7 +299,7 @@
       '<div class="kn-steps">' +
       '<button type="button" class="kn-step is-j" data-tri-scroll="[data-kn-map]"><i>① 解</i><b>看结构</b><span>先看本节结构图，知道谁先谁后</span></button>' +
       practiceBtn +
-      '<button type="button" class="kn-step is-x2" data-tri-scroll=".kn-board-links, .kn-related, .tri-rail"><i>③ 相</i><b>连板块与卡</b><span>把这一节挂回板块、卡' + (topicPromiseList && topicPromiseList.length ? '和专题' : '和专题') + '</span></button>' +
+      '<button type="button" class="kn-step is-x2" data-tri-scroll="[data-kn-topics], .kn-board-links, .kn-related, .tri-rail"><i>③ 相</i><b>连板块、专题与卡</b><span>把这一节挂回板块、卡和专题</span></button>' +
       '<button type="button" class="kn-step is-y" data-tri-scroll=".kn-method-inline, .kn-ext"><i>④ 应</i><b>用方法与工具</b><span>看方法怎么用，再打开工具动手</span></button>' +
       '</div><div class="kn-path-foot" data-tri-foot></div>';
     var study = node.querySelector('.kn-study');
@@ -308,7 +319,7 @@
     var toolActs = info.tools.length ? toolButtons(ctx, info.tools, 2) : '<a class="tri-link-btn" href="#toolbox"><b>去巧传成范</b></a>';
     var gTitle = esc(methodName);
     var gDesc = '方法、考试口径与规则缺口都在法依程式留痕；先照方法做，再用规则验。';
-    var gActs = '<button type="button" class="tri-link-btn" data-action="open-kn-method" data-code="' + esc(st.code) + '" data-id=""><b>看思想方法线</b></button>' +
+    var gActs = '<a class="tri-link-btn" href="#subject/' + esc(st.code) + '/methods"><b>看本科方法</b></a>' +
       '<a class="tri-link-btn" href="#subject/' + esc(st.code) + '/exam"><b>考试查阅</b></a>' +
       '<a class="tri-link-btn" href="#build"><b>法依程式</b></a>';
     rail.innerHTML = railHtml({ title: kTitle, desc: kDesc, acts: kActs }, { title: toolTitle, desc: toolDesc, acts: toolActs }, { title: gTitle, desc: gDesc, acts: gActs },
@@ -398,8 +409,9 @@
 
   function enhanceSubject(host, ctx) {
     var page = host.querySelector('.page');
-    if (!page || !/^#subject\/[A-Z]{2}$/.test(location.hash)) return;
-    var code = location.hash.slice('#subject/'.length);
+    var hm = location.hash.replace(/^#\/?/, '').match(/^subject\/([A-Z]{2})(?:\/[a-z]+)?$/);
+    if (!page || !hm) return;
+    var code = hm[1];
     var name = SUBJ_NAME[code] || code;
     var subs = boardsOf(ctx).filter(function (b) { return SUBJ_CODE[b.subject] === code; });
     var tools = [];
@@ -411,20 +423,26 @@
     rail.setAttribute('data-tri-rail', '1');
     rail.setAttribute('data-tri-injected', '1');
     rail.innerHTML = railHtml({
-      title: esc(name) + ' · 课本线 / 专题线 / 方法线',
-      desc: subs.length + ' 个板块 · ' + subs.reduce(function (n, b) { return n + (b.count || 0); }, 0) + ' 张卡；先走课本打底，再用专题串联，最后用方法收口。',
-      acts: '<a class="tri-link-btn" href="#knowledge"><b>解行相应课本线</b></a><a class="tri-link-btn" href="#subject/' + esc(code) + '/topic"><b>本科专题线</b></a>'
+      title: esc(name) + ' · 章节、方法、专题合一',
+      desc: subs.length + ' 个板块 · ' + subs.reduce(function (n, b) { return n + (b.count || 0); }, 0) + ' 张卡；教材章节是骨架，方法挂到章节里用，专题把板块与题型串起来。',
+      acts: '<a class="tri-link-btn" href="#knowledge"><b>进解行相应</b></a><button type="button" class="tri-link-btn" data-tri-scroll="[data-subject-topics]"><b>看本科专题</b></button>'
     }, {
       title: tools.length ? esc(tools.map(function (t) { return (toolById(ctx, t.id) || t).title || t.id; }).join('、')) : '本科暂未挂工具',
       desc: tools.length ? '从本科板块的工具边聚合，打开即用。' : '去巧传成范挑通用演算工具。',
       acts: tools.length ? toolButtons(ctx, tools, 2) : '<a class="tri-link-btn" href="#toolbox"><b>去巧传成范</b></a>'
     }, {
-      title: '思想方法与考试口径',
-      desc: '方法线用来收口解题动作；考试查阅只作规范参考。',
-      acts: '<a class="tri-link-btn" href="#subject/' + esc(code) + '/methods"><b>思想方法</b></a><a class="tri-link-btn" href="#subject/' + esc(code) + '/exam"><b>考试查阅</b></a><a class="tri-link-btn" href="#build"><b>法依程式</b></a>'
+      title: '方法、专题与考试口径',
+      desc: '方法在章节里用，专题把章节与题型串起来，考试查阅只作规范参考。',
+      acts: '<a class="tri-link-btn" href="#subject/' + esc(code) + '/methods"><b>本科方法</b></a><button type="button" class="tri-link-btn" data-tri-scroll="[data-subject-topics]"><b>本科专题</b></button><a class="tri-link-btn" href="#subject/' + esc(code) + '/exam"><b>考试查阅</b></a><a class="tri-link-btn" href="#build"><b>法依程式</b></a>'
     }, '解行相应（学本科）→ 巧传成范（用工具）→ 法依程式（依方法与口径）');
     var anchor = page.querySelector('.page-head');
     if (anchor) anchor.insertAdjacentElement('afterend', rail); else page.insertBefore(rail, page.firstChild);
+    subjectTopics(code, function (list) {
+      var box = host.querySelector('[data-subject-topics]');
+      if (!box) return;
+      box.dataset.code = code;
+      fillSubjectTopics(host, list);
+    });
   }
 
   function enhanceTopic(host, ctx) {
@@ -544,7 +562,7 @@
     ov.setAttribute('data-tri-injected', '1');
     ov.innerHTML = '<div class="tri-ov-head"><span class="kicker">三位一体 · 一个总装面，三个区各做一件事</span><b>学（解行相应）→ 做（巧传成范）→ 依（法依程式）→ 回写收件箱与台账</b></div>' +
       '<div class="tri-zone-grid">' +
-      '<a class="tri-zone-card tri-k" href="#knowledge"><span>解行相应 · 学</span><b>' + esc(String(k.subjects != null ? k.subjects : '—')) + ' 科 · ' + esc(String(k.boards != null ? k.boards : '—')) + ' 板块 · ' + esc(String(k.cards != null ? k.cards : '—')) + ' 卡</b><small>课本线打底、专题线串联、方法线收口；每一节按「解 → 行 → 相 → 应」走。</small><em>进入解行相应 →</em></a>' +
+      '<a class="tri-zone-card tri-k" href="#knowledge"><span>解行相应 · 学</span><b>' + esc(String(k.subjects != null ? k.subjects : '—')) + ' 科 · ' + esc(String(k.boards != null ? k.boards : '—')) + ' 板块 · ' + esc(String(k.cards != null ? k.cards : '—')) + ' 卡</b><small>教材章节打底、方法挂到章节里用、专题把板块与题型串起来；每一节按「解 → 行 → 相 → 应」走。</small><em>进入解行相应 →</em></a>' +
       '<a class="tri-zone-card tri-t" href="#toolbox"><span>巧传成范 · 用</span><b>' + esc(String(tools || '—')) + ' 个工具 · 按组调用</b><small>工具反挂到知识板块与专题；产出只作候选稿，经收件箱审后回写 content。</small><em>打开巧传成范 →</em></a>' +
       '<div class="tri-zone-card tri-g"><span>法依程式 · 依</span><b>' + gateList.length + ' 项闸门（构建期实测 ' + live + ' 项）</b><small>未完成 ' + pending + ' 条 · 最近决策 ' + decisions + ' 条；规则、版本、构建与验收都在这里留痕。</small><em>本页即建设区</em></div>' +
       '</div>' +

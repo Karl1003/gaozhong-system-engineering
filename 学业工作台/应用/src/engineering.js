@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-18",
-  "version": "4.8.1-M5D78",
+  "version": "4.9.0-M5D79",
   "gates": [
     {
       "id": "generated",
@@ -516,6 +516,11 @@ window.WB_ENGINEERING =
   ],
   "decisions": [
     {
+      "date": "2026-12-18",
+      "title": "解行相应三线合一，教材章节唯一主轴（M5D79）",
+      "decision": "解行相应不再设置课本线/思想方法线/专题线并列切换：学科→章→节为唯一学习主轴；节详情内联本节方法并以 open-kn-method 抽屉看完整方法，按板块匹配内嵌本节专题（data-kn-topics）；学科页新增本科专题内嵌分栏与 #subject/<code>/topics 路由；禁止再恢复 __knLine、kn-line-tabs、switch-kn-line 等分线切换实现，专题不另立并列学习线。"
+    },
+    {
       "date": "2026-12-17",
       "title": "专题 v2 六科并库与 Skill 分层（M5D76）",
       "decision": "内容线 7 份专题草案并入 content/topics（6 科 7 active，schema v2），专题视图按面/注/深三层与逻辑链渲染，矩阵仅在对象×维度按格区分时使用；项目 Skill 分产品/内容与通用教材处理两层，textbook-symbols、textbook-figures 不属工作台产品且不进自动巡检；技能与工作流选择先看 workflow-automation 路由表。"
@@ -524,11 +529,6 @@ window.WB_ENGINEERING =
       "date": "2026-12-17",
       "title": "工作流自动化、技能打包与反馈自进化（M5D75）",
       "decision": "新增 engineering-playbook、workflow-automation、skill-packager 三个项目 Skill（共 21 个）；skill-packs.json 定义 core-engineering/content-learning/quality-principles/all 四个包并打包到 学业工作台/发布/技能包/（不入库）；config/skills.json 24 条能力、workflows.json 9 条工作流，run-workflow.mjs 增 --validate/--list/--trigger，build-config.ps1 构建期校验能力与技能格式；auto-plan.json + 工具/auto-run.ps1 按周/技能变化/源码变化/日检条件触发并写 自动化状态.json（本机每日 20:30 任务可选 InstallTask，不自动部署、不处理手机版）；workbench-evolve 扫描写 进化扫描.json 与 docs/反馈与提案.md，apply-skill-change.mjs 提供单替换补丁、归档备份、Skill变更.jsonl 与哈希核对回滚，当前为自动观测提案+人工确认应用的局部自进化，全面无人值守未开放。"
-    },
-    {
-      "date": "2026-12-17",
-      "title": "自产题库整体隔离与练习口径收口（M5D74）",
-      "decision": "自产 1,123 题与 99 条板块题组迁入 content/quarantine/quiz/，只作隔离资料与统计参考，不得作为练习、押题、答案依据或推荐；活动区 0 题，不构建、不判分、不推荐、不进搜索与进度、不进导出。正式练习以教材习题、学校试卷与历年真题为准；今后若新增习题必须对齐湖北卷真题口径并先定验收闸门，不得直接回流活动区。"
     }
   ]
 };

@@ -370,31 +370,21 @@ html[data-base="paper"] .page-head .sub { color: var(--tx2); }
 .kn-browse-head .kicker { margin: 0; }
 .kn-fold { border: 1px solid var(--line); border-radius: 3px; background: transparent; color: var(--tx3); width: 24px; height: 22px; cursor: pointer; font: inherit; line-height: 1; }
 .kn-fold:hover { color: var(--acc); border-color: var(--acc); }
-.kn-browse.is-nav-folded .kn-chapters,
-.kn-browse.is-nav-folded .kn-methods { display: none; }
-.kn-line-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 0 0 9px; }
-.kn-line { padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--tx2); font: inherit; font-size: 12.5px; cursor: pointer; }
-.kn-line:hover { color: var(--tx); border-color: color-mix(in srgb, var(--acc) 45%, var(--line)); }
-.kn-line.on { color: var(--tx); font-weight: 600; border-color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, transparent); }
-.kn-method-subjs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-bottom: 9px; }
-.kn-msub { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--tx2); font: inherit; font-size: 12.5px; cursor: pointer; text-align: left; }
-.kn-msub em { font-family: var(--f-mono); font-size: 10px; font-style: normal; opacity: .6; }
-.kn-msub.on { color: var(--tx); border-color: var(--acc); background: color-mix(in srgb, var(--acc) 10%, transparent); }
-.kn-methods { max-height: 620px; overflow: auto; padding: 10px 4px 0 0; border-top: 1px solid var(--line); display: grid; gap: 3px; align-content: start; }
-.kn-method-item { display: grid; gap: 2px; width: 100%; text-align: left; padding: 7px 8px; border: 0; border-left: 2px solid transparent; background: transparent; color: var(--tx2); font: inherit; cursor: pointer; }
-.kn-method-item:hover { background: color-mix(in srgb, var(--acc) 8%, transparent); color: var(--tx); }
-.kn-method-item.on { color: var(--tx); border-left-color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, transparent); }
-.kn-method-item b { font-size: 13px; color: var(--tx); font-weight: 600; }
-.kn-method-item span { font-size: 11.5px; line-height: 1.45; color: var(--tx3); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.kn-method-line { margin: 0; font-size: 15px; line-height: 1.75; color: var(--tx); }
-.kn-method-block { display: grid; gap: 5px; }
-.kn-use-list { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
-.kn-use-list li { padding: 4px 8px; border: 1px solid color-mix(in srgb, var(--acc) 35%, var(--line)); border-radius: 3px; font-size: 12.5px; color: var(--tx2); background: color-mix(in srgb, var(--acc) 6%, transparent); }
+.kn-browse.is-nav-folded .kn-chapters { display: none; }
 .kn-msteps { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 .kn-msteps li { position: relative; padding-left: 16px; font-size: 14px; line-height: 1.7; color: var(--tx); }
 .kn-msteps li::before { content: "—"; position: absolute; left: 0; top: 0; color: var(--acc); font-family: var(--f-mono); font-size: 11px; }
-.kn-method-foot { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
-.kn-empty { padding: 16px; border: 1px dashed var(--line); color: var(--tx2); font-size: 13px; }
+.kn-topics, .subject-topics { display: grid; gap: 8px; }
+.kn-topics[hidden] { display: none; }
+.kn-topics-head, .subject-topics-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
+.kn-topics-head .kicker { margin: 0; }
+.kn-topics-head .footnote, .subject-topics-head .footnote { font-size: 12px; color: var(--tx3); }
+.topic-inline-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
+.topic-inline-card { display: grid; gap: 5px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel2, var(--panel)); color: var(--tx); text-decoration: none; transition: border-color .16s, transform .16s; }
+.topic-inline-card:hover { border-color: color-mix(in srgb, var(--acc) 55%, var(--line)); transform: translateY(-1px); }
+.topic-inline-card .pill { justify-self: start; }
+.topic-inline-card b { font-size: 13px; line-height: 1.6; font-weight: 500; color: var(--tx2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.topic-inline-card em { font-style: normal; font-size: 11.5px; color: var(--acc); font-family: var(--f-mono); }
 .kn-resizer {
   position: relative; align-self: stretch; min-height: 420px; cursor: col-resize;
   border-radius: 4px; touch-action: none;
@@ -499,7 +489,6 @@ body.kn-resizing, body.kn-resizing * { cursor: col-resize !important; user-selec
   .kn-browse { grid-template-columns: 1fr; }
   .kn-resizer { display: none; }
   .kn-chapters { max-height: 260px; padding-left: 0; padding-top: 8px; }
-  .kn-methods { max-height: 260px; padding-left: 0; padding-top: 8px; }
   .kn-card-grid { grid-template-columns: 1fr; }
 }
 
@@ -581,8 +570,8 @@ body.rail-icon .rail-sys button b { display: none; }
 .kn-tri { grid-template-columns: minmax(0, var(--kn-nav-w, 300px)) 7px minmax(0, 1fr); align-items: stretch; height: calc(100vh - 188px); min-height: 540px; max-height: 920px; overflow: hidden; }
 .kn-tri > * { min-width: 0; }
 .kn-browse { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
-.kn-browse-head, .kn-line-tabs, .kn-subjects, .kn-method-subjs { flex: none; }
-.kn-chapters, .kn-methods { max-height: none; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.kn-browse-head, .kn-subjects { flex: none; }
+.kn-chapters { max-height: none; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
 .kn-node { min-width: 0; max-height: 100%; overflow-y: auto; overflow-x: hidden; padding-right: 6px; scrollbar-width: thin; align-content: start; }
 .kn-node svg, .kn-node img { max-width: 100%; height: auto; }
 .kn-tri .wb-figure, .kn-tri .map-svg { max-width: 100%; }
@@ -593,16 +582,13 @@ body.rail-icon .rail-sys button b { display: none; }
 .kn-tri.is-nav-folded .kn-browse { width: 36px; max-width: 36px; overflow: hidden; }
 .kn-tri.is-nav-folded .kn-browse-head { justify-content: center; margin: 0; }
 .kn-tri.is-nav-folded .kn-browse-head .kicker,
-.kn-tri.is-nav-folded .kn-line-tabs,
 .kn-tri.is-nav-folded .kn-subjects,
-.kn-tri.is-nav-folded .kn-method-subjs,
-.kn-tri.is-nav-folded .kn-chapters,
-.kn-tri.is-nav-folded .kn-methods { display: none !important; }
+.kn-tri.is-nav-folded .kn-chapters { display: none !important; }
 .kn-tri.is-nav-folded .kn-fold { width: 28px; height: 40px; border-style: dashed; font-size: 15px; }
 @media (max-width: 1100px) {
   .kn-tri { height: auto; max-height: none; overflow: visible; }
   .kn-browse { overflow: visible; }
-  .kn-chapters, .kn-methods { max-height: 320px; }
+  .kn-chapters { max-height: 320px; }
   .kn-node { max-height: none; overflow: visible; padding-right: 0; }
 }
 @media (max-width: 760px) {

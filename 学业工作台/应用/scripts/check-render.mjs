@@ -43,6 +43,7 @@ const ROUTES = [
   { hash: '#subject/HX', name: '学科页' },
   { hash: '#topic', name: '专题总览' },
   { hash: '#subject/SX/topic', name: '数学专题', min: 300 },
+  { hash: '#subject/SX/topics', name: '数学专题页', min: 300 },
   { hash: '#topic/SX-T-FX', name: '函数专题', min: 500 },
   { hash: '#subject/YW/exam', name: '考试·语文', min: 500 },
   { hash: '#subject/SX/exam', name: '考试·数学', min: 500 },
@@ -100,6 +101,8 @@ for (const route of ROUTES) {
   if (ids.length) fails.push(`${route.name}（${route.hash}）可见文本里有编号：${ids.slice(0, 6).join(' ')}`);
   if (route.hash === '#practice' && !/隔离/.test(text)) fails.push('练习说明页没有说明自产题库已隔离');
   if ((route.hash === '' || route.hash === '#progress' || route.hash === '#knowledge') && /(开一组练习|练 5 题|开始一组|清错题)/.test(text)) fails.push(`${route.name}（${route.hash || '无 hash'}）仍出现练习入口文案`);
+  if (route.hash === '#knowledge' && /课本线|思想方法线|专题线/.test(text)) fails.push('解行相应仍出现并列分线文案');
+  if (route.hash === '#subject/SX/topics' && !/data-subject-topics[\s\S]*topic-inline-card/.test(inner)) fails.push('学科页本科专题内嵌块没有渲染专题卡');
 
   /* 判据三：图位必须真有图——每个 data-fig-slot 里都要有 data-fig-img 且 src 指向存在的文件 */
   const slots = [...dom.matchAll(/<figure[^>]*data-fig-slot[^>]*>([\s\S]*?)<\/figure>/g)].map((m) => m[1]);

@@ -438,7 +438,7 @@
     }
 
     const openSlots = arr(t.openSlots).filter(function (s) { return s.status !== 'filled'; });
-    const slotsHtml = openSlots.length ? '<details class="card tp-gaps tp-slots-card"><summary><b>待补槽位 ' + openSlots.length + ' 个</b><span>内容线 / 资源线 / 方法线 / 工具线按名回填</span><span class="fold-hint" aria-hidden="true"></span></summary><ul>' +
+    const slotsHtml = openSlots.length ? '<details class="card tp-gaps tp-slots-card"><summary><b>待补槽位 ' + openSlots.length + ' 个</b><span>内容 / 资源 / 方法 / 工具按栏目名回填</span><span class="fold-hint" aria-hidden="true"></span></summary><ul>' +
       openSlots.map(function (s) {
         const at = arr(s.at).map(function (id) { return labels[id] || '相关条目'; }).join('、');
         return '<li><span class="tp-gap-where">' + esc(SLOT_KIND[s.kind] || s.kind) + '</span><span>待补：' + esc(s.name) + '（' + esc(at) + '）</span></li>';

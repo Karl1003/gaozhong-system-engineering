@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* 学习周报：读 记录.jsonl（或 --in），输出三项转化指标并写周报到 工作台账/学习记录/week-YYYYWww.md。
-   用法：node scripts/study-report.mjs [--in 文件.jsonl] [--out 周报.md] [--today YYYY-MM-DD] [--no-write] */
+   用法：node scripts/study-report.mjs [--in 文件.jsonl] [--out 周报.md] [--json 周报.json] [--today YYYY-MM-DD] [--no-write] */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -73,18 +73,6 @@ const firstTryAccuracy = pct(firstTests.filter(r => r.result === 'right').length
 const retention = dueInWeek.filter(r => ['review', 'test'].includes(r.act) && r.result);
 const d7Retention = pct(retention.filter(r => r.result === 'right').length, retention.length);
 
-const metrics = {
-  schema: 'workbench/study-report/v1',
-  week, from, to, total: all.length,
-  v1: all.filter(r => r.schema === 'study-note/v1').length,
-  v2: v2.length,
-  weekAdded: v2.filter(inWeek).length,
-  closedLoopRate,
-  firstTryAccuracy,
-  d7Retention,
-  samples: { due: closedDen, closed: closedNum, firstTests: firstTests.length, retention: retention.length }
-};
-const fmt = v => v == null ? 'n/a' : (Math.round(v * 1000) / 10) + '%';
 const subjectName = { YW: '语文', SX: '数学', YY: '英语', WL: '物理', HX: '化学', SW: '生物', ALL: '通用' };
 const bySub = {};
 v2.forEach(r => {
@@ -94,6 +82,25 @@ v2.forEach(r => {
   if (r.act === 'test' && r.result) { bySub[k].tests += 1; if (r.result === 'right') bySub[k].right += 1; }
   if (r.result === 'wrong') bySub[k].wrong += 1;
 });
+const weekRecords = v2.filter(inWeek).map(r => ({
+  date: r.date || '', subject: r.subject || 'ALL', kind: r.kind || '',
+  text: r.text || '', act: r.act || '', result: r.result || ''
+}));
+
+const metrics = {
+  schema: 'workbench/study-report/v1',
+  week, from, to, total: all.length,
+  v1: all.filter(r => r.schema === 'study-note/v1').length,
+  v2: v2.length,
+  weekAdded: v2.filter(inWeek).length,
+  closedLoopRate,
+  firstTryAccuracy,
+  d7Retention,
+  samples: { due: closedDen, closed: closedNum, firstTests: firstTests.length, retention: retention.length },
+  subjects: bySub,
+  weekRecords
+};
+const fmt = v => v == null ? 'n/a' : (Math.round(v * 1000) / 10) + '%';
 const md = [
   `# 学习周报 ${week}（${from} ~ ${to}）`,
   '',
@@ -124,8 +131,11 @@ const md = [
 
 const outDefault = path.join(PRODUCT, '工作台账', '学习记录', `week-${week}.md`);
 const outFile = arg('--out') ? path.resolve(arg('--out')) : outDefault;
+const outJson = arg('--json') ? path.resolve(arg('--json')) : path.join(PRODUCT, '工作台账', '学习记录', 'study-report.json');
 if (!noWrite) {
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, md, 'utf8');
+  fs.mkdirSync(path.dirname(outJson), { recursive: true });
+  fs.writeFileSync(outJson, JSON.stringify(metrics, null, 2) + '\n', 'utf8');
 }
-console.log(JSON.stringify({ ...metrics, report: noWrite ? '' : outFile }));
+console.log(JSON.stringify({ ...metrics, report: noWrite ? '' : outFile, data: noWrite ? '' : outJson }));

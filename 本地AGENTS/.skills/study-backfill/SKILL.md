@@ -77,7 +77,11 @@ cd E:\高中系统工程
 node 学业工作台\应用\scripts\study-report.mjs
 ```
 
-默认读 `记录.jsonl`，写 `工作台账\学习记录\week-YYYYWww.md`，末行输出一行 JSON：`closedLoopRate`（闭环率：本周 due 到期记录中已完成的比例）、`firstTryAccuracy`（首次正确率）、`d7Retention`（D7 保持率）；无样本记 `null`/`n/a`，不编数。测试时可用 `--in 文件.jsonl --out 输出.md --today YYYY-MM-DD --no-write`。
+默认读 `记录.jsonl`，默认同时写 `工作台账\学习记录\week-YYYYWww.md` 与 `工作台账\学习记录\study-report.json`（`schema: workbench/study-report/v1`；`--json <文件>` 可改路径），末行输出 JSON 指标：`closedLoopRate`（闭环率：本周 due 到期记录中已完成的比例）、`firstTryAccuracy`（首次正确率）、`d7Retention`（D7 保持率），附 `samples`、`subjects`（六科累计 v2）与 `weekRecords`（本周 v2 摘要）；无样本记 `null`/`n/a`，不编数。测试时可用 `--in 文件.jsonl --out 输出.md --json 输出.json --today YYYY-MM-DD --no-write`，验证后清理临时件，不污染 `工作台账\学习记录`。
+
+### 学情页导入周报（V4.13）
+
+在 `#progress` 学情页点「导入周报 JSON」选择 `工作台账\学习记录\study-report.json`，学情页会显示台账周报面板（三指标与样本数、六科累计分布、本周 v2 摘要）。导入数据只写入浏览器 `localStorage` 键 `sz-assets-study-report-v1`，由 `config/state-keys.json` 登记；不改台账文件。学情页的本机作答（任务/课表/复习/速记）与台账复盘分开口径，摘要里明确区分。重新跑 `study-report.mjs` 生成新周报后需在学情页再点「重导周报 JSON」。
 
 ## 规则
 

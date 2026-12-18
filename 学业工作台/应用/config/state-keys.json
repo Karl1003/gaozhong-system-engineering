@@ -2,7 +2,7 @@
   "schema": "state-keys/v1",
   "schemaVersion": 1,
   "product": "守中致通",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "rule": "新增记忆键先登记本文件；新键名用 sz-<层>-<名称>-v<主版本>；旧 xy-* 作为兼容别名保留，读取时先新后旧。",
   "layers": {
     "session": "现场：上次所在页面、筛选、展开状态",
@@ -270,6 +270,15 @@
       "content": "总览页「今日课表」：自己排的学习时段、学科、内容与完成状态",
       "clearable": true,
       "note": "清空后今日课表回到空态"
+    },
+    {
+      "key": "sz-assets-study-report-v1",
+      "layer": "assets",
+      "owner": "X-PRACTICE",
+      "format": "json",
+      "content": "学情页导入的学习周报：study-report.mjs 导出的三指标、六科分布与本周 v2 记录摘要",
+      "clearable": true,
+      "note": "由 #progress「导入周报 JSON」写入；清空只移除页面回显，不改工作台账学习记录"
     },
     {
       "key": "wb-practice-v2",

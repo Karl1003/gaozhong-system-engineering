@@ -15,7 +15,7 @@
     { id: 'methods', title: '方法', route: '#methods', kind: 'view', styleSlot: 'K1', version: '1.0.0' },
     { id: 'status', title: '状态', route: '#status', kind: 'view', styleSlot: 'K2', version: '1.0.0' },
     { id: 'today', title: '今天', route: '#today', kind: 'view', styleSlot: 'K1', version: '1.2.0' },
-    { id: 'progress', title: '学情', route: '#progress', kind: 'view', styleSlot: 'K1', version: '4.0.0' },
+    { id: 'progress', title: '学情', route: '#progress', kind: 'view', styleSlot: 'K1', version: '4.13.0' },
     { id: 'subject', title: '学科', route: '#subject', kind: 'view', styleSlot: 'K1', version: '1.0.0' },
     { id: 'subview', title: '学科视图', route: '#subject', kind: 'view', styleSlot: 'K1', version: '1.0.0' },
     { id: 'lab', title: '实验与背诵', route: '#lab', kind: 'view', styleSlot: 'K1', version: '1.0.0' },

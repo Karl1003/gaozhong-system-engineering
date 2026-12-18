@@ -155,11 +155,11 @@ window.WB_TRI_BRIDGE = {
       "metrics": [
         {
           "label": "未完成",
-          "value": 54
+          "value": 53
         },
         {
           "label": "已关闭",
-          "value": 12
+          "value": 13
         },
         {
           "label": "专题",
@@ -268,8 +268,8 @@ window.WB_TRI_BRIDGE = {
     },
     "governance": {
       "gates": 21,
-      "openTasks": 54,
-      "closedTasks": 12,
+      "openTasks": 53,
+      "closedTasks": 13,
       "workflowRuns": 16,
       "workflowFailed": 4,
       "records": 0,
@@ -293,8 +293,8 @@ window.WB_TRI_BRIDGE = {
       "lastOk": true
     },
     "tasks": {
-      "open": 54,
-      "closed": 12
+      "open": 53,
+      "closed": 13
     }
   },
   "gaps": {

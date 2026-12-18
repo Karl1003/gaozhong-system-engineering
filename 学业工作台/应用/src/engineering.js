@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-18",
-  "version": "4.12.0-M5D82",
+  "version": "4.13.0-M5D83",
   "gates": [
     {
       "id": "generated",
@@ -33,7 +33,7 @@ window.WB_ENGINEERING =
       "cmd": "node scripts/check-paths.mjs",
       "purpose": "代码与页面无盘符绝对路径、无退场路径",
       "fail": 0,
-      "warn": 109,
+      "warn": 108,
       "ok": true
     },
     {
@@ -472,12 +472,6 @@ window.WB_ENGINEERING =
       "checkedAt": "2026-12-17（清单已登记，未开始逐条收口）"
     },
     {
-      "id": "U-88",
-      "title": "学情页尚未读台账/周报（V4.1 学习闭环线 D1，2026-12-17 立）",
-      "tag": "开",
-      "checkedAt": "2026-12-17（V4.1 已登记，未落地）"
-    },
-    {
       "id": "U-89",
       "title": "语文必背 60 篇覆盖不足（2026-12-17 立）",
       "tag": "开",
@@ -523,6 +517,11 @@ window.WB_ENGINEERING =
   "decisions": [
     {
       "date": "2026-12-18",
+      "title": "学情页读入台账周报（M5D83）",
+      "decision": "学情页周报采用路线 A：study-report.mjs 默认同时写 week-YYYYWww.md 与 study-report.json（schema: workbench/study-report/v1，含三指标样本数、六科累计 subjects 与本周 v2 摘要 weekRecords）；#progress 增加台账周报面板与「导入周报 JSON」，导入结果写入本机键 sz-assets-study-report-v1（state-keys.json 登记 31 键），展示三指标、六科累计与本周记录；本机作答与台账复盘分开口径，空样本不造数；导入不改台账文件。改构建 DAG 的路线 B 不采用；收口 U-88，版本 4.13.0-M5D83。"
+    },
+    {
+      "date": "2026-12-18",
       "title": "并入内容线专题、助手语音与资源线技能（M5D82）",
       "decision": "内容线 20 个有效专题全部并库为 active（6 科；507 格、693 缺口、94 槽位、55 条工具边、9 个承接工具、5 个工具需求；数学·集合与逻辑按 C 单内核不通过暂缓在收件箱，不并库；专题暂停扩项，后续只按学习反馈回填既有 openSlots/deep）；页内助手升 v0.4，并库本机 faster-whisper 离线语音与浏览器语音/打字三层、可见转写、撤销与自检，保留真实题库口径；资源线 5 个平台技能随主线入库并独立成 platform-resources 包（不属产品路由，skill-packs 6 包）；实验室与模型工具方案 v0.3、离线原型与 REA 拆解留后续参考待拍板（U-96）；版本 4.12.0-M5D82。"
     },
@@ -530,11 +529,6 @@ window.WB_ENGINEERING =
       "date": "2026-12-18",
       "title": "清理旧案废料并沉淀 workspace-upkeep 更新技能（M5D81）",
       "decision": "清理活跃区旧 M5D78 上线包与旧交接、11-29 旧工况台账、旧迁移日志、误放本地AGENTS/index.json 与六项原则旧全景图，归档至归档区 20261218-更新清理（归档根下主题目录）；新增 workspace-upkeep Skill（含只读 scan-waste.mjs）固化清理、归档、上下文压缩与现状更新流程；版本升至 4.11.0-M5D81，发布目录不再保留现行旧包，线上仍为 4.8.0-M5D77。"
-    },
-    {
-      "date": "2026-12-18",
-      "title": "真实题库接入与练习视图重建（M5D80）",
-      "decision": "停止自造题，活动区接入 content/quiz/ 真实题库：2026 湖北高考 163 题、思想方法导引四科例题 919 题、必修一/必修上教材原题 245 题（数理生化，OCR 标注），共 1,327 题 / 14 分片，由 extract-quiz.mjs 抽取、validate-content 校验、build-quiz.mjs 投影为 data/quiz-index.js + data/quiz/*.js 按需加载；#practice 为真实题库视图（来源/学科/方法筛选、KaTeX 公式、选择题提交判分、主观题与导引例题展开思路解答反思、教材题对照课本），练习状态键 wb-practice-v2 登记状态源。自产 1,123 题与 99 条板块题组继续隔离在 content/quarantine/quiz/，不读取、不回流、不导出；后续新增题只能来自真实权威题源并对齐湖北卷口径，禁止自造。"
     }
   ]
 };

@@ -1,7 +1,7 @@
 {
   "schema": "workbench/capability-registry/v1",
   "generated": "2026-12-18",
-  "version": "4.12.0-M5D82",
+  "version": "4.13.0-M5D83",
   "counts": {
     "modules": 18,
     "zones": 3,
@@ -129,7 +129,7 @@
       "route": "#progress",
       "kind": "view",
       "styleSlot": "K1",
-      "version": "4.0.0"
+      "version": "4.13.0"
     },
     {
       "id": "subject",

@@ -484,8 +484,9 @@
       "style": "应用/styles/module-progress.css",
       "data": "应用/src/data.js",
       "acceptance": [
-        "只读本机 localStorage 聚合六科任务、课表、复习、必背与速记",
-        "给出可点击的下一步动作：开始任务、开始复习、看学科、复制学习摘要、导出 JSON",
+        "只读本机 localStorage（六键 + 已登记学情周报导入键 sz-assets-study-report-v1）聚合六科任务、课表、复习、必背、速记与台账周报",
+        "支持从 #progress 导入 study-report.mjs 导出的周报 JSON，展示闭环率、首次正确率、D7 保持率、本周 v2 与六科分布；本机作答与台账复盘分开口径",
+        "给出可点击的下一步动作：开始任务、开始复习、看学科、复制学习摘要、导出 JSON、导入周报",
         "空态不造数、不报错；不再读取或统计自产题库；root 写入 data-wb-module/data-wb-slot"
       ]
     },

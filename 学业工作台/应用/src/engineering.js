@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-18",
-  "version": "4.13.0-M5D83",
+  "version": "4.16.0-M5D86",
   "gates": [
     {
       "id": "generated",
@@ -138,7 +138,7 @@ window.WB_ENGINEERING =
       "id": "policy",
       "name": "教材口径",
       "cmd": "node scripts/check-policy.mjs",
-      "purpose": "湖北新高考语文必背60篇、人教A版数学口径、背诵模板不越界",
+      "purpose": "湖北新高考语文必背篇目、人教A版数学口径、背诵模板不越界",
       "ok": null
     },
     {
@@ -473,9 +473,9 @@ window.WB_ENGINEERING =
     },
     {
       "id": "U-89",
-      "title": "语文必背 60 篇覆盖不足（2026-12-17 立）",
+      "title": "语文必背覆盖不足（2026-12-17 立；2026-12-18 M5D86 推进，仍未关）",
       "tag": "开",
-      "checkedAt": "2026-12-17（清单已上屏，内容待补）"
+      "checkedAt": "2026-12-18（M5D86：必背卡与清单结构已补，余篇与音频待续；`check-policy` 工作台已收全文 15 篇，教材同步 12 篇单列）"
     },
     {
       "id": "U-90",
@@ -517,18 +517,18 @@ window.WB_ENGINEERING =
   "decisions": [
     {
       "date": "2026-12-18",
-      "title": "学情页读入台账周报（M5D83）",
-      "decision": "学情页周报采用路线 A：study-report.mjs 默认同时写 week-YYYYWww.md 与 study-report.json（schema: workbench/study-report/v1，含三指标样本数、六科累计 subjects 与本周 v2 摘要 weekRecords）；#progress 增加台账周报面板与「导入周报 JSON」，导入结果写入本机键 sz-assets-study-report-v1（state-keys.json 登记 31 键），展示三指标、六科累计与本周记录；本机作答与台账复盘分开口径，空样本不造数；导入不改台账文件。改构建 DAG 的路线 B 不采用；收口 U-88，版本 4.13.0-M5D83。"
+      "title": "语文必背册次目录与教材同步单列（M5D86）",
+      "decision": "语文必背考查篇目以 curriculum-policy.json 为单一源，按统编教材册次（必修上/必修下/选必上/选必中/选必下/其他课标补充）归并；课标选修/教材同步篇目与必修下册非必背汇编篇目分别单列，不混入必背考查清单；《高中必背古诗文》按用户口述登记目录框架，各栏数量由实际条目派生，不在代码写死。"
     },
     {
       "date": "2026-12-18",
-      "title": "并入内容线专题、助手语音与资源线技能（M5D82）",
-      "decision": "内容线 20 个有效专题全部并库为 active（6 科；507 格、693 缺口、94 槽位、55 条工具边、9 个承接工具、5 个工具需求；数学·集合与逻辑按 C 单内核不通过暂缓在收件箱，不并库；专题暂停扩项，后续只按学习反馈回填既有 openSlots/deep）；页内助手升 v0.4，并库本机 faster-whisper 离线语音与浏览器语音/打字三层、可见转写、撤销与自检，保留真实题库口径；资源线 5 个平台技能随主线入库并独立成 platform-resources 包（不属产品路由，skill-packs 6 包）；实验室与模型工具方案 v0.3、离线原型与 REA 拆解留后续参考待拍板（U-96）；版本 4.12.0-M5D82。"
+      "title": "台账数据清洗脚本 clean-ledger（M5D85 / A02）",
+      "decision": "新增应用脚本 clean-ledger.mjs：只读学习记录与 CSV/TSV，多表按完全同名表头合并，异常隔离并输出质量报告；编码/表头疑义不自动修。"
     },
     {
       "date": "2026-12-18",
-      "title": "清理旧案废料并沉淀 workspace-upkeep 更新技能（M5D81）",
-      "decision": "清理活跃区旧 M5D78 上线包与旧交接、11-29 旧工况台账、旧迁移日志、误放本地AGENTS/index.json 与六项原则旧全景图，归档至归档区 20261218-更新清理（归档根下主题目录）；新增 workspace-upkeep Skill（含只读 scan-waste.mjs）固化清理、归档、上下文压缩与现状更新流程；版本升至 4.11.0-M5D81，发布目录不再保留现行旧包，线上仍为 4.8.0-M5D77。"
+      "title": "学情页导出单文件离线报告（M5D84 / A01）",
+      "decision": "学情页 #progress 新增『导出离线报告』：用内联 SVG 和快照 JSON 生成单文件 HTML，不引 CDN；资源线借鉴清单 A01 完成。"
     }
   ]
 };

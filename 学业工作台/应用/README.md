@@ -23,7 +23,7 @@
 - **解行相应**：知识库、卡片、板块、学科、必背、配图库；节详情顶部为「解→行→相→应」四步路径（看结构 / 做本节题或先背本篇 / 连板块与卡 / 用方法与工具）。
 - **巧传成范**：工具卡按组展示；工具卡反挂主板块与专题；专题数据 `data/topic-tools.js` 反向索引；内嵌工具箱走 `?embed=1`。
 - **法依程式**：建设区 + 工程推进 + 三区三桥只读投影 + 人的系统（学习记录/工作流/未完成）；三桥唯一契约 `contracts/tri-bridge.json`。
-- **内容与口径**：内容源 `content/`（knowledge / exam / textbook / topics / indexes）；考试事实层 `content/exam/` 由 `extract-exam.mjs` 从 `料` 抽取；数学只认人教A版（2019）必修第一册，B 版仅方法补充；语文必背 60 篇以 `contracts/curriculum-policy.json` 为单一源（古诗词诵读 19 首在列）。
+- **内容与口径**：内容源 `content/`（knowledge / exam / textbook / topics / indexes）；考试事实层 `content/exam/` 由 `extract-exam.mjs` 从 `料` 抽取；数学只认人教A版（2019）必修第一册，B 版仅方法补充；语文必背以 `contracts/curriculum-policy.json` 为单一源：必背考查篇目按统编册次归并，教材同步/课标选修与教材其他篇目单列，数量由数组派生、不在代码写死；必背补充数据 `data/recite-extra.js` 以 defer 加载，不占首屏同步载荷。
 - **联动与显示**：`src/tri-rail.js`（defer）只读 `ctx`/DOM 注入联动栏、四步路径、工具挂接与法依程式总览，不改模块数据；显示层统一 `styles/read.css` 与 `docs/信息显示与排版规范.md`，逻辑地图/结构图不放图片；动效只在 `styles/depth.css` 第 14 节。
 - **七项原则**：实用性 / 体系化 / 模块化 / 小型化 / 集成化 / 统一性 / 工程化；判据见 `docs/七项原则执行清单.md`，机检 `node scripts/check-modules.mjs`，七项独立 Skill 在 `本地AGENTS/.skills/principle-*`。
 

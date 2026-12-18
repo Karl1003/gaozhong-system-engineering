@@ -8,7 +8,7 @@
     kind: 'view',
     styleSlot: 'K1',
     data: ['progress'],
-    version: '4.13.0'
+    version: '4.14.0'
   };
   const SUBJECTS = [['SX', '数学'], ['YW', '语文'], ['YY', '英语'], ['WL', '物理'], ['HX', '化学'], ['SW', '生物']];
   const SUBJECT_NAME = { YW: '语文', SX: '数学', YY: '英语', WL: '物理', HX: '化学', SW: '生物', ALL: '通用' };

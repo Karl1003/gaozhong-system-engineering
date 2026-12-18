@@ -406,6 +406,7 @@ function examView(code) {
   if (!cn) return null;
   const groups = [];
   let ywGroup = null;
+  const ywExtraGroups = [];
   const policy = JSON.parse(fs.readFileSync(path.join(app, 'contracts', 'curriculum-policy.json'), 'utf8').replace(/^\uFEFF/, ''));
   const recite = policy.chineseRecitation || {};
   const required = Array.isArray(recite.required) ? recite.required : [];
@@ -425,16 +426,62 @@ function examView(code) {
     return partialSet.has(h) || [...partialSet].some((p) => h.startsWith(p)) ? '节选·待补全' : '已收录';
   };
   if (code === 'YW') {
-    const rows = required.map((x) => [x.title, x.kind || '', recitation.has(x.title) ? '古诗词诵读' : '', statusOf(x.title)]);
-    const known = rows.filter((r) => r[3] === '已收录').length;
-    const partialNames = rows.filter((r) => r[3] === '节选·待补全').map((r) => '《' + r[0] + '》').join('');
+    const volumeOrder = Array.isArray(recite.volumeOrder) ? recite.volumeOrder : [];
+    const volumeRank = (v) => {
+      const i = volumeOrder.indexOf(v);
+      return i < 0 ? volumeOrder.length : i;
+    };
+    const ordered = required.slice().sort((a, b) => volumeRank(a.volume) - volumeRank(b.volume));
+    const rows = ordered.map((x) => [x.title, x.kind || '', x.volume || '待核', recitation.has(x.title) ? '古诗词诵读' : '', statusOf(x.title)]);
+    const known = rows.filter((r) => r[4] === '已收录').length;
+    const partialNames = rows.filter((r) => r[4] === '节选·待补全').map((r) => '《' + r[0] + '》').join('');
+    const wenCount = required.filter((x) => x.kind === '文言文').length;
+    const shiCount = required.filter((x) => x.kind === '诗词曲').length;
+    const byVolume = volumeOrder.map((v) => v + ' ' + required.filter((x) => x.volume === v).length + ' 篇').join('、');
     ywGroup = {
-      id: 'yw-60',
-      title: '高考必背 60 篇清单（' + required.length + ' 篇）',
-      note: '湖北新高考口径：文言文 20 篇 + 诗词曲 40 首；古诗词诵读中属于 60 篇的 19 首仍属必背（2025 全国一卷已考《鹊桥仙》）；课内拓展《沁园春·长沙》不计入。工作台已收全文 ' + known + ' / ' + required.length + ' 篇' + (partialNames ? '，' + partialNames + '为节选待补全' : '') + '。',
-      cols: ['篇目', '类别', '诵读栏目', '工作台'],
+      id: 'yw-required',
+      title: '高考必背考查篇目清单（' + required.length + ' 篇）',
+      note: '湖北新高考口径：文言文 ' + wenCount + ' 篇 + 诗词曲 ' + shiCount + ' 首；古诗词诵读中属于本清单的 ' + recitation.size + ' 首仍属必背（2025 全国一卷已考《鹊桥仙》）；课内拓展《沁园春·长沙》不计入。册次分布：' + byVolume + '。工作台已收全文 ' + known + ' / ' + required.length + ' 篇' + (partialNames ? '，' + partialNames + '为节选待补全' : '') + '。',
+      cols: ['篇目', '类别', '册次', '诵读栏目', '工作台'],
       rows,
     };
+    const sync = Array.isArray(recite.textbookSync) ? recite.textbookSync : [];
+    if (sync.length) {
+      ywExtraGroups.push({
+        id: 'yw-textbook-sync',
+        title: '教材同步 / 课标选修篇目（' + sync.length + ' 篇）',
+        note: (recite.textbookNote || '') + ' 这些篇目单列作教材同步与选背，不混入必背考查清单，也不按默写进度计数。',
+        cols: ['篇目', '类别', '归属', '使用口径'],
+        rows: sync.map((x) => [x.title, x.kind || '', x.volume || '', '教材同步 / 选背，不列入必背考查']),
+        collapsed: true,
+      });
+    }
+    const otherTextbook = Array.isArray(recite.textbookOther) ? recite.textbookOther : [];
+    if (otherTextbook.length) {
+      ywExtraGroups.push({
+        id: 'yw-textbook-other',
+        title: '教材必修其他篇目（' + otherTextbook.length + ' 篇）',
+        note: '用户口述必修下册清单中出现、但不在必背考查汇编内的教材篇目；只作教材阅读与同步，不混入默写清单一并计数。其中《谏逐客书》同时属于课标选修篇目。',
+        cols: ['篇目', '类别', '册次', '使用口径'],
+        rows: otherTextbook.map((x) => [x.title, x.kind || '', x.volume || '', '教材课文，不列入必背考查']),
+        collapsed: true,
+      });
+    }
+    const framework = recite.bookFramework || {};
+    const frameworkSections = Array.isArray(framework.sections) ? framework.sections : [];
+    if (frameworkSections.length) {
+      ywExtraGroups.push({
+        id: 'yw-book-framework',
+        title: (framework.title || '高中必背古诗文') + ' · 目录框架',
+        note: (framework.publisher ? framework.publisher + '；' : '') + (framework.status || '') + ' 工作台当前：必背考查全文 ' + known + ' / ' + required.length + ' 篇，教材同步/选修 ' + sync.length + ' 篇已单列；古文视图与深化视图已有虚词、实词、默写自查条目，逐项以实际条目数展示，不在代码里写死数量。',
+        items: frameworkSections.map((s) => ({
+          title: s.name,
+          meta: s.state,
+          text: s.note || '',
+        })),
+        collapsed: true,
+      });
+    }
   }
 
   const examDir = path.join(product, 'content', 'exam');
@@ -490,16 +537,17 @@ function examView(code) {
     });
   });
   if (ywGroup) groups.push(ywGroup);
+  for (const g of ywExtraGroups) groups.push(g);
 
   const stats = [['答题格式', formats.length], ['考点辨析', contrast.length], ['知识表', tables.length]];
-  if (code === 'YW') stats.unshift(['必背60篇', required.length]);
+  if (code === 'YW') stats.unshift(['必背篇目', required.length]);
   const total = formats.length + contrast.length + tables.length;
   if (!total && code !== 'YW') return null;
   return {
     id: 'exam-' + code,
     title: '考试',
     subject: [code],
-    note: cn + '考试资料：答题格式 ' + formats.length + ' 类 · 考点辨析 ' + contrast.length + ' 条 · 知识表 ' + tables.length + ' 张' + (code === 'YW' ? ' · 高考必背 60 篇清单' : '') + '；资料查阅，不进入今日推进。',
+    note: cn + '考试资料：答题格式 ' + formats.length + ' 类 · 考点辨析 ' + contrast.length + ' 条 · 知识表 ' + tables.length + ' 张' + (code === 'YW' ? ' · 高考必背篇目与教材同步清单' : '') + '；资料查阅，不进入今日推进。',
     stats: stats.slice(0, 5),
     groups,
   };

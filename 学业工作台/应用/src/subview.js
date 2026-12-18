@@ -1,5 +1,5 @@
 const SUBVIEW_DEFS = {
-  exam: { name: '考试', kind: 'data', file: 'exam', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '答题格式、考点辨析、知识表与语文必背60篇清单；资料查阅，不进入今日推进。' },
+  exam: { name: '考试', kind: 'data', file: 'exam', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '答题格式、考点辨析、知识表与语文必背篇目清单；资料查阅，不进入今日推进。' },
   concept: { name: '概念', kind: 'concept', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '概念卡已并入板块与卡片体系：按知识板块或课本目录直达，不再单设一台。' },
   method: { name: '方法', kind: 'data', file: 'method', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '方法卡按学科归口，只保留可迁移动作与失效条件。' },
   model: { name: '模型', kind: 'rows', file: 'model', scope: ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'], note: '可视化模型按 A/B/C 三线归档；A 线离线可看，B/C 线为外部交互页；跨科模型单独成组。' },

@@ -279,6 +279,18 @@ function handleAction(el){
     return;
   }
   if (action === 'review-remember' || action === 'review-forget') { reviewCard(el.dataset.id, action === 'review-remember'); return; }
+  if (action === 'review-skip') { if (!reviewSkip(el.dataset.id)) toast('这张卡不在今日复习队列里'); return; }
+  if (action === 'review-again') { reviewAgain(el.dataset.id); return; }
+  if (action === 'card-to-note') {
+    const c = cardById(el.dataset.id);
+    if (!c) return;
+    const add = window.WB?.quickNotes?.add;
+    if (!add) return toast('速记接口还没加载');
+    const code = typeof SUBJECT_CODE_BY_NAME !== 'undefined' ? (SUBJECT_CODE_BY_NAME[c.subject] || 'ALL') : 'ALL';
+    add(`错题｜${c.subject}｜${c.title}｜错因：`, code, 'wrong', []);
+    toast('已记到速记，去总览可补录');
+    return;
+  }
   if (action === 'manage-pins') { openShortcutManager(); return; }
   if (action === 'unpin') { setPin(el.dataset.pin, false); toast('已从总览移除'); return; }
   if (action === 'toggle-pin') {
@@ -408,9 +420,7 @@ function handleAction(el){
   }
   if (action === 'open-board-page') { openBoardPage(el.dataset.id); return; }
   if (action === 'start-review') {
-    const due = reviewDue();
-    if (!due.length) { toast('今天没有到期卡，去解行相应挑一张卡回看'); return; }
-    openCardPage(due[0].card.id);
+    if (!reviewStart()) toast('今天没有到期卡，去解行相应挑一张卡回看');
     return;
   }
   if (action === 'topic-inspect') { const ui = window.WB && WB.topicUi; const html = ui && ui.inspectHtml(el.dataset); if (html) openDrawer(html); return; }

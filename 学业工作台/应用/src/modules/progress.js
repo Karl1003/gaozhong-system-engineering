@@ -332,7 +332,7 @@ ${repHtml}
       <div class="pg-hero">
         <div class="pg-metric card"><span class="kicker">今日执行</span><b>${s.totals.taskDone}<small>/${s.totals.taskTotal || 0}</small></b><span class="pg-meta">任务完成${s.totals.planTotal ? ' · 课表 ' + s.totals.planDone + '/' + s.totals.planTotal : ' · 课表未排'}</span></div>
         <div class="pg-metric card"><span class="kicker">本周速记</span><b>${s.week.notes}<small> 条</small></b><span class="pg-meta">待补录 ${s.totals.pendingNotes} 条</span></div>
-        <div class="pg-metric card"><span class="kicker">到期复习</span><b>${esc(dueText)}</b><span class="pg-meta">按 1 / 2 / 4 / 7 / 15 天间隔</span></div>
+        <div class="pg-metric card"><span class="kicker">到期复习</span><b>${esc(dueText)}</b><span class="pg-meta">按 ${typeof reviewIntervalText === 'function' ? reviewIntervalText() : '1 / 3 / 7 / 21 / 60'} 天间隔</span></div>
         <div class="pg-metric card"><span class="kicker">真实题库</span><b>${(typeof DATA !== 'undefined' && DATA.quiz && DATA.quiz.count) || 0}<small> 题</small></b><span class="pg-meta">真题 / 导引 / 教材原题 · 按需加载</span></div>
       </div>
       <div class="pg-grid">

@@ -62,6 +62,7 @@ function render(ctx) {
     const bk = (window.__CARD_BOOK__ || {})[c.id] || null;
     const bkLine = bk ? [bk.book, bk.sec || bk.chap].filter(Boolean).join(' · ') : '';
     const bkPill = bk ? `<span class="pill amber" title="${e([bk.book, bk.chap, bk.sec].filter(Boolean).join(' · '))}">${e(bkLine)}</span>` : '';
+    const q = typeof reviewQueueInfo === 'function' ? reviewQueueInfo(c.id) : null;
     return `
   <section class="page">
     <nav class="own-crumb" aria-label="归属链">
@@ -78,8 +79,12 @@ function render(ctx) {
     </div>
     <div class="review-mark">
       <span class="pill teal">复习</span>
+      ${q ? `<span class="pill blue">到期队列 ${q.index} / ${q.total}</span>` : ''}
       <button class="btn small" data-action="review-remember" data-id="${e(c.id)}">记住了</button>
       <button class="btn ghost small" data-action="review-forget" data-id="${e(c.id)}">没记住</button>
+      <button class="btn ghost small" data-action="card-to-note" data-id="${e(c.id)}">记到速记</button>
+      ${q ? `<button class="btn ghost small" data-action="review-skip" data-id="${e(c.id)}">跳过</button>` : ''}
+      <button class="btn ghost small" data-action="review-again" data-id="${e(c.id)}">今天再测一次</button>
       <span class="state">${e(d.reviewStatus || '')}</span>
     </div>
     ${briefHtml(c, e)}

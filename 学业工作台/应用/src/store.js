@@ -208,25 +208,62 @@ function voiceBarHtml(){
   return `<div class="bibei-voice"><span class="footnote">朗读音色</span><select id="wb-voice" onchange="try{localStorage.setItem('wb-voice-v1',this.value)}catch(e){}">${opts}</select><span class="footnote">语速</span><select onchange="try{localStorage.setItem('wb-voice-rate-v1',this.value)}catch(e){}">${rates}</select><button class="btn ghost small" data-action="speak-selection">读选中</button><button class="btn ghost small" data-action="stop-speak">停止</button><span class="footnote">${status}</span></div>`;
 }
 if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initReaderClicks); } else { initReaderClicks(); }
+let reviewQueue = [];
+function reviewIntervalText(){ return REVIEW_INTERVALS.slice(1).join(' / '); }
 function reviewCard(id, remembered){
   const old = state.review[id] || { box: 0, due: '', seen: '' };
   const box = remembered ? Math.min(5, (old.box || 0) + 1) : 0;
   const days = remembered ? REVIEW_INTERVALS[box] : 1;
-  state.review[id] = { box, due: shiftDate(localDateStr(), days), seen: localDateStr() };
+  state.review[id] = { box, due: shiftDate(localDateStr(), days), seen: localDateStr(), again: '' };
   saveReview();
   toast(remembered ? `已记一次，${days} 天后复习` : '已放回明日复习');
+  if (reviewQueue.includes(id)) {
+    const i = reviewQueue.indexOf(id);
+    reviewQueue.splice(i, 1);
+    if (reviewQueue.length) { openCardPage(reviewQueue[Math.min(i, reviewQueue.length - 1)]); return; }
+    reviewQueue = [];
+  }
+  render();
+}
+function reviewStart(){
+  const due = reviewDue();
+  if (!due.length) return false;
+  reviewQueue = due.map(x => x.id);
+  openCardPage(reviewQueue[0]);
+  return true;
+}
+function reviewQueueInfo(id){
+  const i = reviewQueue.indexOf(id);
+  return i < 0 ? null : { index: i + 1, total: reviewQueue.length };
+}
+function reviewSkip(id){
+  if (!reviewQueue.includes(id)) return false;
+  const i = reviewQueue.indexOf(id);
+  reviewQueue.splice(i, 1);
+  if (reviewQueue.length) { openCardPage(reviewQueue[Math.min(i, reviewQueue.length - 1)]); return true; }
+  reviewQueue = [];
+  render();
+  return true;
+}
+function reviewAgain(id){
+  const old = state.review[id] || { box: 0, due: '', seen: '' };
+  state.review[id] = { ...old, again: localDateStr() };
+  saveReview();
+  if (!reviewQueue.includes(id)) reviewQueue.push(id);
+  toast('已加入今日再测，稍后还会遇到这张卡');
   render();
 }
 function reviewStatus(id){  const r = state.review[id];
   if (!r) return '未标记 · 看过就记一次';
   const today = localDateStr();
+  if (r.again === today) return `第 ${r.box} 盒 · 今日再测`;
   if (!r.due || r.due <= today) return `第 ${r.box} 盒 · 今日到期`;
   return `第 ${r.box} 盒 · ${r.due} 再复习`;
 }
 function reviewDue(){
   const today = localDateStr();
   return Object.keys(state.review)
-    .filter(id => state.review[id].due && state.review[id].due <= today && cardById(id))
+    .filter(id => ((state.review[id].due && state.review[id].due <= today) || state.review[id].again === today) && cardById(id))
     .map(id => ({ id, card: cardById(id), rec: state.review[id] }))
     .sort((a, b) => String(a.rec.due).localeCompare(String(b.rec.due)));
 }

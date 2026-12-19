@@ -285,7 +285,7 @@
     const picked = st.selected.join('');
     return `<div class="pr-result ${ok ? 'is-right' : 'is-wrong'}"><b>${ok ? '回答正确' : '回答有误'}</b><span>你的选择：${esc(picked || '未选')}　正确答案：${esc(item.answer || '')}</span></div>
       ${item.solution ? `<div class="pr-answer"><div class="pr-answer-label">解析</div><div class="pr-rich">${elText(ctx, item.solution)}</div></div>` : ''}
-      <div class="pr-actions"><button class="btn ghost small" data-pr-act="reset">再做一次</button><button class="btn small" data-pr-act="mark" data-status="viewed">标记已看解析</button></div>`;
+      <div class="pr-actions"><button class="btn ghost small" data-pr-act="reset">再做一次</button><button class="btn ghost small" data-pr-act="note">记到速记</button><button class="btn small" data-pr-act="mark" data-status="viewed">标记已看解析</button></div>`;
   }
 
   function render(st, ctx) {
@@ -486,6 +486,16 @@
         const cur = current(st);
         if (cur) markDone(st, cur.item, t.getAttribute('data-ok') === '1' ? 'right' : 'wrong');
         paint(root, ctx);
+        return;
+      }
+      if (act === 'note') {
+        const cur = current(st);
+        const qn = window.WB && window.WB.quickNotes;
+        if (!cur || !qn || !qn.add) return;
+        const item = cur.item || {};
+        const title = item.title || item.id || ('第 ' + (st.idx + 1) + ' 题');
+        qn.add('错题｜' + (SUBJECT_NAME[st.subject] || st.subject) + '｜' + title + '｜错因：', st.subject || 'ALL', 'wrong', []);
+        if (typeof toast === 'function') toast('已记到速记，去总览可补录');
         return;
       }
       if (act === 'reset') {

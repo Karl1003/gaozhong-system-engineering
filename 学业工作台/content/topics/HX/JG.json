@@ -1063,6 +1063,16 @@
   ],
   "toolEdges": [
     {
+      "tool": "lab-model",
+      "mode": "看图",
+      "why": "元素周期表、原子结构与分子模型直观对照",
+      "at": [
+        "HX-T-JG-E01",
+        "HX-T-JG-E02",
+        "HX-T-JG-E04"
+      ]
+    },
+    {
       "tool": "chem",
       "mode": "变形",
       "why": "物质类别与键型判断",

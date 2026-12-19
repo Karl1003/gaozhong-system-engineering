@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-19",
-  "version": "4.36.0-M5D106",
+  "version": "5.0.0-M5D107",
   "gates": [
     {
       "id": "generated",
@@ -23,7 +23,7 @@ window.WB_ENGINEERING =
       "name": "模块契约",
       "cmd": "python scripts/check-engineering-contract.py",
       "purpose": "每个模块 source/style/data/acceptance 齐全且文件存在",
-      "pass": 67,
+      "pass": 68,
       "fail": 0,
       "ok": true
     },
@@ -500,12 +500,6 @@ window.WB_ENGINEERING =
       "title": "显示大改后的模块级版式仍待逐页精修（2026-12-17 立）",
       "tag": "开",
       "checkedAt": "2026-12-17（V4.4 操作坞/动效/工具卡已落，余页目待做）"
-    },
-    {
-      "id": "U-96",
-      "title": "实验室与模型工具原型待拍板接入（2026-12-18 立）",
-      "tag": "开",
-      "checkedAt": "2026-12-18（收件箱 manifest revision 20；原型三视图 Edge 无头通过记录在内容线文档）"
     }
   ],
   "decisions": [

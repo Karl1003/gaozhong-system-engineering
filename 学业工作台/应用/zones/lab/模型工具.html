@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模型 · 化学 · 物理 · 生物微观模型</title>
+<link rel="stylesheet" href="lab-shell.css">
+<link rel="stylesheet" href="model-builder.css">
+<link rel="stylesheet" href="periodic.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><i></i><span>高中虚拟实验室</span></div>
+    <nav class="tabs" aria-label="实验室导航">
+      <a class="tab" href="实验室总台.html">总台</a>
+      <a class="tab" href="物理实验室.html">物理实验室</a>
+      <a class="tab" href="化学实验室.html">化学实验室</a>
+      <a class="tab" href="生物实验室.html">生物实验室</a>
+      <a class="tab on" href="模型工具.html">模型</a>
+      <a class="tab" href="实验目录.html">实验目录</a>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn small" id="nbToggle">实验记录本 <span id="nbCount">0</span></button>
+  </div>
+</header>
+<main>
+<!-- ===== 视图：模型 ===== -->
+  <section class="view on" id="view-model">
+    <div class="page-head">
+      <div>
+        <div class="kicker">模型 · 化学 · 物理 · 生物</div>
+        <h1>微观粒子、晶体、生物结构与电场模型</h1>
+        <p class="sub">覆盖化学分子、离子/共价晶体，物理 2.5D 空间模型（点电荷电场与电势、平行板电容器匀强电场、带电粒子偏转），以及生物膜、DNA、酶—底物复合物、肽链、ATP、线粒体：电场模型用 X/Y/Z 透视投影呈现立体空间，可调参数、旋转视角、滚轮缩放并拖动探针读取 E、φ、F、Ep；每个模型配中英文学术术语、观察要点和反应本质。“拼分子”练组成，“反应组合”看断键与成键、化合价升降、电子转移与 δ+/δ− 电荷偏移，并可移动指针读取能量曲线 / 滴定 pH 曲线；“元素周期表”整表并入模型页，点任意元素看 Bohr 原子结构示意图、电子层与排布式、常见化合物与反应，重点元素的化合物可直达对应模型，模型信息卡里的组成元素也能一键跳回周期表。</p>
+      </div>
+      <div class="row" id="modelHeadActions"><button class="btn small" id="modelSave">保存到记录本</button><button class="btn" id="modelReset">复位视角</button></div>
+    </div>
+    <div class="subtabs" id="modelTabs" role="tablist" aria-label="模型模式">
+      <button class="subtab on" id="modelTabView" role="tab" aria-selected="true">看模型</button>
+      <button class="subtab" id="modelTabBuild" role="tab" aria-selected="false">拼分子</button>
+      <button class="subtab" id="modelTabReaction" role="tab" aria-selected="false">反应组合</button>
+      <button class="subtab" id="modelTabPeriodic" role="tab" aria-selected="false">元素周期表</button>
+    </div>
+    <div id="modelView">
+    <div class="model-topbar">
+      <div class="model-summary" id="modelSummary" aria-live="polite"></div>
+      <form class="model-lookup" id="modelLookupForm" role="search">
+        <label for="modelLookupInput">直达</label>
+        <input id="modelLookupInput" type="text" placeholder="SMILES / 化学式 / 名称，如 O=C=O、甲烷" title="支持 SMILES、化学式、中英文名；本地结构表收录 11 个化学模型，未命中不猜测结构" autocomplete="off" spellcheck="false" aria-describedby="modelLookupMsg">
+        <button class="btn small" id="modelLookupBtn" type="submit">查结构</button>
+      </form>
+    </div>
+    <p class="note" id="modelLookupMsg" role="status"></p>
+    <div class="model-groups" id="modelGroups" role="tablist" aria-label="模型分组">
+      <button class="model-chip on" data-group="all">全部</button>
+      <button class="model-chip" data-group="chem">化学 · 分子与晶体</button>
+      <button class="model-chip" data-group="phys">物理 · 电场与电势</button>
+      <button class="model-chip" data-group="bio">生物 · 微观结构</button>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="model-bar" id="modelChips"></div>
+        <div class="canvas-wrap">
+          <canvas id="modelCanvas" aria-label="分子、晶体、生物或 2.5D 电场模型"></canvas>
+          <div class="legend" id="modelLegend"></div>
+        </div>
+        <div class="model-bar" id="modelProjBar" style="margin-top:12px">
+          <div class="rep-switch" id="modelRepSwitch" role="group" aria-label="三维表示法">
+            <span class="rep-label">表示法</span>
+            <button class="btn small rep-btn primary on" data-rep="ball" aria-pressed="true" title="球棍模型 Ball-and-stick：看连接顺序与键角（快捷键 1）">球棍</button>
+            <button class="btn small rep-btn" data-rep="space" aria-pressed="false" title="比例模型 Space-filling：看原子相对大小与占位（快捷键 2）">比例</button>
+            <button class="btn small rep-btn" data-rep="stick" aria-pressed="false" title="棍状模型 Stick：看共价键骨架（快捷键 3）">棍状</button>
+            <button class="btn small rep-btn" data-rep="overlay" aria-pressed="false" title="叠层模型 Overlay：半透明比例模型 + 内部球棍（快捷键 4）">叠层</button>
+          </div>
+          <button class="btn small" id="modelAngle">显示键角/键长</button>
+          <button class="btn small" id="modelLone">显示孤对电子</button>
+          <button class="btn small" id="modelPolar">显示电荷偏移</button>
+          <button class="btn small" id="modelSpin">自动旋转</button>
+          <span class="spacer"></span>
+          <label class="note" style="display:flex;align-items:center;gap:7px">缩放
+            <input type="range" id="modelZoom" min="0.55" max="1.9" value="1" step="0.01" aria-label="模型缩放比例" style="width:110px">
+          </label>
+        <p class="note" id="modelCanvasHint" style="margin:8px 0 0"><b>鼠标移入画布后</b>：滚轮缩放 · 拖动旋转 · 双击复位（鼠标移出画布，滚轮恢复页面滚动）；<b>键盘</b>：方向键旋转 · +/− 缩放 · 空格 自动旋转 · R 复位 · 1–4 切换表示法（球棍/比例/棍状/叠层）；<b>触屏</b>：双指捏合缩放 · 单指拖动旋转；物理 2.5D 电场模型可拖动探针读 E、φ、F、Ep。</p>
+        </div>
+        <div class="model-params" id="modelParams" hidden></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2 id="modelTitle">水分子 H₂O</h2><span class="pill" id="modelKind">共价分子</span></div>
+        <p class="model-en" id="modelEn"></p>
+        <p class="note" id="modelNote"></p>
+        <div class="kv" id="modelInfo"></div>
+        <div class="card soft" style="margin-top:14px">
+          <h3>观察要点</h3>
+          <p class="note" id="modelWatch" style="margin:0"></p>
+        </div>
+        <div class="card soft rep-explain" id="repExplainCard" style="margin-top:12px">
+          <div class="card-head" style="margin-bottom:6px"><h3 style="margin:0">表示法讲堂</h3><span class="pill" id="repExplainTitle">球棍模型</span></div>
+          <p class="note" id="repExplainText" style="margin:0"></p>
+          <div class="rep-focus-limit">
+            <div><b>看什么</b><span id="repFocus"></span></div>
+            <div><b>局限 / 易错</b><span id="repLimit"></span></div>
+          </div>
+          <div class="rep-table" id="repCompare" role="table" aria-label="四种三维表示法对照">
+            <div class="rep-row rep-head" role="row"><span>表示法</span><span>突出</span><span>局限</span></div>
+            <div class="rep-row" data-rep="ball" role="row"><b>球棍 Ball-and-stick</b><span>连接顺序、键角、构型</span><span>球大小非真实半径</span></div>
+            <div class="rep-row" data-rep="space" role="row"><b>比例 Space-filling</b><span>原子相对大小、占位外形</span><span>遮挡键与键角</span></div>
+            <div class="rep-row" data-rep="stick" role="row"><b>棍状 Stick</b><span>共价键骨架、环与支链</span><span>不表示原子体积</span></div>
+            <div class="rep-row" data-rep="overlay" role="row"><b>叠层 Overlay</b><span>占位与内部骨架对应</span><span>半透明仅为示意</span></div>
+          </div>
+          <p class="note rep-more" id="repMore" style="margin:8px 0 0">其他表示：<b>结构式 / 结构简式</b>看连接顺序，<b>电子式</b>看最外层电子与孤对，<b>晶体</b>看晶格重复排列；三维表示法侧重空间构型与原子相对大小，不能互相替代。</p>
+        </div>
+        <div class="card soft" style="margin-top:12px">
+          <h3>学术术语 · Bilingual Terms</h3>
+          <div class="term-grid" id="modelTerms"></div>
+        </div>
+        <div class="card soft" style="margin-top:12px">
+          <h3>键型图例</h3>
+          <p class="note" id="modelBondNote" style="margin:0"><i class="dot" style="background:#8b9bb0"></i>共价键（原子间共用电子对）&nbsp;&nbsp;<i class="dot" style="background:#e0a84f"></i>离子键（阴阳离子间静电作用，示意为虚线感）</p>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div id="modelBuild" style="display:none">
+      <div class="workflow" id="buildFlow" aria-label="拼分子流程">
+        <span class="flow-step on"><b>1</b>选目标物质</span>
+        <span class="flow-step"><b>2</b>从托盘加原子</span>
+        <span class="flow-step"><b>3</b>匹配化学式组成</span>
+        <span class="flow-step"><b>4</b>查看三维模型</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="card-head"><h2>分子拼装瓶</h2><span class="pill" id="buildStatus">拼装中</span></div>
+          <div class="apparatus" id="buildArt"><canvas id="buildCanvas" aria-label="拼分子工作台"></canvas></div>
+          <div class="builder-readout">
+            <div class="metric"><span>当前组成</span><b id="buildFormula">—</b></div>
+            <div class="metric"><span>原子总数</span><b id="buildTotal">0</b></div>
+            <div class="metric"><span>目标物质</span><b id="buildTargetShort" style="font-size:15px">—</b></div>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn small" id="buildUndo">撤销上一个</button>
+            <button class="btn small" id="buildClear">清空托盘</button>
+            <button class="btn small" id="buildSave" disabled>保存到记录本</button>
+            <button class="btn primary" id="buildView3D" disabled>查看三维模型 →</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>原子托盘</h2><span class="pill">点击原子加入</span></div>
+          <div class="atom-palette" id="atomPalette"></div>
+          <div class="card soft" style="margin-top:12px">
+            <h3>价键自检 · Valence check</h3>
+            <p class="note" id="buildValence" style="margin:0" aria-live="polite"></p>
+          </div>
+          <div class="card soft" style="margin-top:12px">
+            <h3>当前目标</h3>
+            <p id="buildTarget" style="margin:0"></p>
+            <p class="note" id="buildHint" style="margin:6px 0 0"></p>
+            <div id="buildTargets" class="model-bar" style="margin-top:10px"></div>
+          </div>
+          <div class="card soft" style="margin-top:12px">
+            <h3>拼分子规则</h3>
+            <p class="note" style="margin:0">从原子托盘选择元素，按目标物质的化学式组成拼出物质；原子种类和个数全部正确即匹配成功，可一键跳转到该物质的三维模型。托盘上的“价键数”表示该原子通常形成的共价键数（H 1、O 2、N 3、C 4、B 3、F/Cl 1）；超出目标组成或没有成键位的原子会被拒绝，并说明原因与改法。先练“组成”，再看“空间构型”——注意化学式下标表示每个分子中的原子个数，NaCl 则表示离子个数比 1:1。</p>
+          </div>
+        </div>
+      </div>
+      <p class="footer-note">说明：拼分子工坊覆盖 10 种高中高频物质（不含金刚石共价晶体）；匹配成功后可跳转“看模型”观察键角、键长、孤对电子与极性。</p>
+    </div>
+
+    <div id="modelReaction" style="display:none">
+      <div class="workflow" id="reactionFlow" aria-label="反应组合流程">
+        <span class="flow-step on"><b>1</b>选择反应</span>
+        <span class="flow-step"><b>2</b>观察反应物粒子</span>
+        <span class="flow-step"><b>3</b>断键与成键</span>
+        <span class="flow-step"><b>4</b>生成物与反应本质</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="card-head"><h2>反应组合 · 微观过程</h2><span class="pill" id="rxState">待演示</span></div>
+          <div class="model-bar" id="rxChips"></div>
+          <div class="canvas-wrap">
+            <canvas id="rxCanvas" aria-label="反应前后粒子、电荷偏移与电子转移示意图"></canvas>
+          </div>
+          <div class="legend rx-legend" id="rxLegend"></div>
+          <div class="model-bar" style="margin-top:12px">
+            <button class="btn primary" id="rxDemo">▶ 演示反应过程</button>
+            <button class="btn small" id="rxReset">复位</button>
+            <button class="btn small" id="rxQuiz" aria-pressed="false">隐藏标注 · 自测</button>
+            <span class="spacer"></span>
+            <label class="note" style="display:flex;align-items:center;gap:7px">阶段
+              <input type="range" id="rxStep" min="0" max="3" value="0" step="1" aria-label="反应阶段进度">
+            </label>
+          </div>
+          <p class="note" style="margin:8px 0 0">图像模型可移动指针/手指读取：能量曲线看活化能峰与反应热，pH 曲线看滴定突跃与化学计量点。</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2 id="rxTitle">氢气燃烧生成水</h2><span class="pill" id="rxType">化合反应</span></div>
+          <div class="kv" id="rxInfo"></div>
+          <div class="card soft" style="margin-top:14px">
+            <h3>反应本质 · Reaction Essence</h3>
+            <p class="note" id="rxEssence" style="margin:0"></p>
+          </div>
+          <div class="card soft" style="margin-top:12px">
+            <h3>氧化还原 · 电子转移</h3>
+            <div id="rxRedox"></div>
+          </div>
+          <div class="card soft" style="margin-top:12px">
+            <h3>电荷偏移 · Charge polarization</h3>
+            <p class="note" id="rxCharge" style="margin:0"></p>
+          </div>
+          <div class="card soft" style="margin-top:12px">
+            <div class="card-head" style="margin-bottom:4px"><h3 style="margin:0">图像模型与考点</h3><span class="pill" id="rxChartTag">能量曲线</span></div>
+            <div class="rx-chart-wrap"><canvas id="rxChart" aria-label="反应能量变化或中和滴定 pH 曲线，可移动指针读取数值"></canvas></div>
+            <p class="note" id="rxChartRead" style="margin:6px 0 0"></p>
+            <p class="note" id="rxGraph" style="margin:6px 0 0"></p>
+          </div>
+          <div class="card soft" style="margin-top:12px">
+            <h3>学术术语 · Bilingual Terms</h3>
+            <div class="term-grid" id="rxTerms"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  <div id="modelPeriodic" style="display:none">
+      <div class="pt-toolbar">
+        <label class="pt-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input id="ptSearch" placeholder="搜索元素 / 符号 / 原子序数 / 化合价 / 化合物 / 反应" aria-label="搜索元素、符号、化合价与化合物" autocomplete="off"></label>
+        <button class="btn small" id="ptFocus" aria-pressed="false">只看高中重点</button>
+        <span class="pt-count" id="ptCount">118 / 118</span>
+      </div>
+      <div class="model-bar pt-cats" id="ptCats" role="tablist" aria-label="元素分类"></div>
+      <div class="pt-legend" id="ptLegend"></div>
+      <div class="pt-layout">
+        <div class="card pt-grid-card">
+          <div class="pt-grid-wrap"><div class="pt-grid" id="ptGrid"></div></div>
+          <p class="note pt-hint">18 列主表 + 下行镧系/锕系：点任意元素看原子结构示意图、电子排布、常考化合物与反应；黄点 = 高中重点元素。搜索与分类只压暗不匹配元素，不打乱表位。</p>
+        </div>
+        <aside class="card pt-detail" id="ptDetail" aria-live="polite"></aside>
+      </div>
+    </div>
+  </section>
+</main>
+  <aside class="nb-drawer" id="nbDrawer" aria-label="实验记录本">
+    <div class="card-head"><h2 style="margin:0">实验记录本</h2><button class="btn small" id="nbClose">关闭</button></div>
+    <p class="note" style="margin-top:0">记录保存在本机浏览器；可导出 CSV，不自动写入工作台台账。</p>
+    <div class="table-wrap" style="max-height:280px">
+      <table><thead><tr><th>时间</th><th>实验室</th><th>实验</th><th>记录摘要</th></tr></thead><tbody id="nbList"><tr><td colspan="4" class="note">还没有保存的实验记录</td></tr></tbody></table>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn small" id="nbExport">导出记录本 CSV</button><button class="btn small" id="nbClear">清空记录本</button></div>
+  </aside>
+<script src="lab-app.js"></script>
+<script src="periodic-data.js"></script>
+<script src="periodic.js"></script>
+<script src="reaction-data.js"></script>
+<script src="model-builder.js"></script>
+
+</body>
+</html>

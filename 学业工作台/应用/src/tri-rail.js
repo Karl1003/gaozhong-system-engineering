@@ -55,6 +55,58 @@
       cb(arr(meta && meta.topics));
     });
   }
+  function ensureEngineering(cb) {
+    if (!cache.engineering && window.WB_ENGINEERING_LIBRARY) cache.engineering = window.WB_ENGINEERING_LIBRARY;
+    if (cache.engineering) return cb(cache.engineering);
+    if (cache.loading.engineering) { cache.loading.engineering.push(cb); return; }
+    cache.loading.engineering = [cb];
+    var s = document.createElement('script');
+    s.src = 'data/engineering-library.js?v=' + encodeURIComponent(window.APP_VERSION || '0');
+    s.async = true;
+    s.onload = function () {
+      cache.engineering = window.WB_ENGINEERING_LIBRARY || null;
+      var q = cache.loading.engineering || [];
+      cache.loading.engineering = null;
+      q.forEach(function (f) { f(cache.engineering); });
+    };
+    s.onerror = function () { cache.loading.engineering = null; };
+    document.head.appendChild(s);
+  }
+  function zoneLoopHtml(z, mod) {
+    var layers = arr(z && z.layers);
+    if (!layers.length) return '';
+    var zoneName = mod === 'knowledge' ? '解行相应 · 学习运行系统（会话机）' : (mod === 'toolbox' ? '巧传成范 · 工具执行系统（调用机）' : '法依程式 · 治理控制机');
+    var steps = layers.map(function (l, i) {
+      return '<div class="v5-loop-step" title="' + esc(l.gate || '') + '"><i>0' + (i + 1) + '</i><b>' + esc(l.name || '') + '</b><span>' + esc(short(l.role || '', 42)) + '</span></div>';
+    }).join('<em class="v5-loop-arrow">→</em>');
+    return '<div class="v5-zone-loop" data-v5-injected="1" data-zone="' + esc(z.id || '') + '">' +
+      '<div class="v5-loop-head"><div><span class="kicker">V5 · 三台并列 · ' + esc(zoneName) + '</span><b>五层闭环</b></div><span class="v5-loop-hint">与另外两台同层并列，靠三对双向桥与共享底座协作</span><a class="v5-loop-link" href="#build">看架构全图 →</a></div>' +
+      '<div class="v5-loop-steps">' + steps + '</div>' +
+      '</div>';
+  }
+  function injectZoneLoop(host, mod) {
+    arr(host.querySelectorAll('[data-v5-injected]')).forEach(function (n) { n.remove(); });
+    var page = host.querySelector('.page');
+    if (!page || (mod !== 'knowledge' && mod !== 'toolbox' && mod !== 'build')) return;
+    if (page.classList.contains('is-tool-focus')) return;
+    var head = page.querySelector('.page-head');
+    if (!head) return;
+    var zoneId = mod === 'build' ? 'governance' : mod;
+    ensureEngineering(function (lib) {
+      if (!lib || !last.host || last.host.dataset.wbModule !== mod) return;
+      var zones = arr(lib.architecture && lib.architecture.zones);
+      var z = zones.find(function (x) { return x.id === zoneId; });
+      var html = zoneLoopHtml(z, mod);
+      if (!html) return;
+      var pageNow = last.host.querySelector('.page');
+      var headNow = pageNow && pageNow.querySelector('.page-head');
+      if (!headNow) return;
+      arr(last.host.querySelectorAll('[data-v5-injected]')).forEach(function (n) { n.remove(); });
+      var wrap = document.createElement('div');
+      wrap.innerHTML = html;
+      headNow.insertAdjacentElement('afterend', wrap.firstChild);
+    });
+  }
   function topicMetaLine(t) {
     var c = (t && t.counts) || {};
     var bits = [];
@@ -132,6 +184,7 @@
         if (e && e.topicId === topicId) out.push({ id: id, title: map[id].title || id, mode: e.mode || '', why: e.why || '' });
       });
     });
+    out.sort(function (a, b) { return (b.id.indexOf('lab-') === 0 ? 1 : 0) - (a.id.indexOf('lab-') === 0 ? 1 : 0); });
     return out;
   }
   function inferSubject(ctx, root) {
@@ -208,7 +261,7 @@
         '<div class="tri-acts">' + (data.acts || '') + '</div>' +
         '</div>';
     }
-    return '<div class="tri-rail-head"><div><span class="kicker">三位一体 · 这一页怎么联动</span><b>' + esc(chain || '解行相应 → 巧传成范 → 法依程式') + '</b></div><span class="tri-rail-hint">点开任一格直接去做，不用回侧栏绕路</span></div>' +
+    return '<div class="tri-rail-head"><div><span class="kicker">三位一体 · 三台并列 · 这一页怎么联动</span><b>' + esc(chain || '解行相应（学）· 巧传成范（用）· 法依程式（依）｜三台并列，按接口协作') + '</b></div><span class="tri-rail-hint">点开任一格直接去做，不用回侧栏绕路</span></div>' +
       '<div class="tri-rail-grid">' +
       cell('k', '解行相应 · 学', k) +
       cell('t', '巧传成范 · 用', t) +
@@ -323,7 +376,7 @@
       '<a class="tri-link-btn" href="#subject/' + esc(st.code) + '/exam"><b>考试查阅</b></a>' +
       '<a class="tri-link-btn" href="#build"><b>法依程式</b></a>';
     rail.innerHTML = railHtml({ title: kTitle, desc: kDesc, acts: kActs }, { title: toolTitle, desc: toolDesc, acts: toolActs }, { title: gTitle, desc: gDesc, acts: gActs },
-      '解行相应（学这一节）→ 巧传成范（动手用工具）→ 法依程式（照方法与口径）');
+      '解行相应（学这一节）· 巧传成范（动手用工具）· 法依程式（依方法与口径）｜三台并列');
     node.insertBefore(path, study || node.children[1] || null);
     var foot = path.querySelector('[data-tri-foot]');
     if (studyActs && foot) foot.appendChild(studyActs.cloneNode(true));
@@ -373,7 +426,7 @@
       desc: '这张卡对应的方法、考试查法与规则都在这里。',
       acts: (code ? '<a class="tri-link-btn" href="#subject/' + esc(code) + '/methods"><b>本科方法</b></a><a class="tri-link-btn" href="#subject/' + esc(code) + '/exam"><b>考试查阅</b></a>' : '') +
         '<a class="tri-link-btn" href="#build"><b>法依程式</b></a>'
-    }, '解行相应（学这张卡）→ 巧传成范（用工具做）→ 法依程式（按法与规）');
+    }, '解行相应（学这张卡）· 巧传成范（用工具做）· 法依程式（按法与规）｜三台并列');
     var anchor = page.querySelector('.page-head');
     if (anchor) anchor.insertAdjacentElement('afterend', rail); else page.insertBefore(rail, page.firstChild);
   }
@@ -402,7 +455,7 @@
       desc: '板块的判据、方法和考试口径都从这里进。',
       acts: (code ? '<a class="tri-link-btn" href="#subject/' + esc(code) + '/methods"><b>本科方法</b></a><a class="tri-link-btn" href="#subject/' + esc(code) + '/exam"><b>考试查阅</b></a>' : '') +
         '<a class="tri-link-btn" href="#build"><b>法依程式</b></a>'
-    }, '解行相应（学整组卡）→ 巧传成范（用工具动手）→ 法依程式（照法验收）');
+    }, '解行相应（学整组卡）· 巧传成范（用工具动手）· 法依程式（照法验收）｜三台并列');
     var anchor = page.querySelector('.page-head');
     if (anchor) anchor.insertAdjacentElement('afterend', rail); else page.insertBefore(rail, page.firstChild);
   }
@@ -422,6 +475,8 @@
     rail.className = 'tri-rail tri-subject-rail';
     rail.setAttribute('data-tri-rail', '1');
     rail.setAttribute('data-tri-injected', '1');
+    var labId = { WL: 'lab-phy', HX: 'lab-chem', SW: 'lab-bio' }[code] || '';
+    var labAct = labId ? '<button type="button" class="tri-link-btn" data-action="open-tool" data-id="' + labId + '"><b>本科实验台</b></button><a class="tri-link-btn" href="#labkit"><b>实验室与模型</b></a>' : '';
     rail.innerHTML = railHtml({
       title: esc(name) + ' · 章节、方法、专题合一',
       desc: subs.length + ' 个板块 · ' + subs.reduce(function (n, b) { return n + (b.count || 0); }, 0) + ' 张卡；教材章节是骨架，方法挂到章节里用，专题把板块与题型串起来。',
@@ -429,12 +484,12 @@
     }, {
       title: tools.length ? esc(tools.map(function (t) { return (toolById(ctx, t.id) || t).title || t.id; }).join('、')) : '本科暂未挂工具',
       desc: tools.length ? '从本科板块的工具边聚合，打开即用。' : '去巧传成范挑通用演算工具。',
-      acts: tools.length ? toolButtons(ctx, tools, 2) : '<a class="tri-link-btn" href="#toolbox"><b>去巧传成范</b></a>'
+      acts: (tools.length ? toolButtons(ctx, tools, 2) : '<a class="tri-link-btn" href="#toolbox"><b>去巧传成范</b></a>') + labAct
     }, {
       title: '方法、专题与考试口径',
       desc: '方法在章节里用，专题把章节与题型串起来，考试查阅只作规范参考。',
       acts: '<a class="tri-link-btn" href="#subject/' + esc(code) + '/methods"><b>本科方法</b></a><button type="button" class="tri-link-btn" data-tri-scroll="[data-subject-topics]"><b>本科专题</b></button><a class="tri-link-btn" href="#subject/' + esc(code) + '/exam"><b>考试查阅</b></a><a class="tri-link-btn" href="#build"><b>法依程式</b></a>'
-    }, '解行相应（学本科）→ 巧传成范（用工具）→ 法依程式（依方法与口径）');
+    }, '解行相应（学本科）· 巧传成范（用工具）· 法依程式（依方法与口径）｜三台并列');
     var anchor = page.querySelector('.page-head');
     if (anchor) anchor.insertAdjacentElement('afterend', rail); else page.insertBefore(rail, page.firstChild);
     subjectTopics(code, function (list) {
@@ -474,7 +529,7 @@
       title: gapText + ' · 方法 ' + arr(t.methods).length + ' 条',
       desc: '缺口只登记不造内容；补格走内容线，补完再构建验收。',
       acts: '<button type="button" class="tri-link-btn" data-tri-scroll=".tp-gaps"><b>看缺口清单</b></button><a class="tri-link-btn" href="#subject/' + esc(cur.code) + '/methods"><b>本科方法</b></a><a class="tri-link-btn" href="#build"><b>法依程式</b></a>'
-    }, '解行相应（按矩阵学）→ 巧传成范（用承接工具）→ 法依程式（登记缺口与验收）');
+    }, '解行相应（按矩阵学）· 巧传成范（用承接工具）· 法依程式（登记缺口与验收）｜三台并列');
     var meta = page.querySelector('.tp-meta');
     if (meta) meta.insertAdjacentElement('afterend', r);
     else { var head = page.querySelector('.page-head'); if (head) head.insertAdjacentElement('afterend', r); }
@@ -497,22 +552,26 @@
       rail.setAttribute('data-tri-injected', '1');
       var boards = boardsOf(ctx);
       var linked = 0;
-      toolsOf(ctx).forEach(function (t) {
+      var toolList = toolsOf(ctx);
+      var groupBag = {};
+      toolList.forEach(function (t) {
+        groupBag[t.group || 'other'] = 1;
         if (boards.some(function (b) { return arr(b.tools).some(function (x) { return x.id === t.id; }); })) linked++;
       });
+      var groupCount = Object.keys(groupBag).length;
       rail.innerHTML = railHtml({
         title: boards.length + ' 个知识板块挂回 ' + linked + ' 个工具',
         desc: '工具不是孤岛：每个工具都反挂到板块与专题卡，用完回到知识验收。',
         acts: '<a class="tri-link-btn" href="#knowledge"><b>去解行相应</b></a>'
       }, {
-        title: toolsOf(ctx).length + ' 个工具 · 五组',
-        desc: '常用工具按内容高度排开；点开在本页内嵌，不跳独立站。',
-        acts: '<button type="button" class="tri-link-btn" data-tri-scroll=".tool-common-card"><b>看常用工具</b></button>'
+        title: toolList.length + ' 个工具 · ' + groupCount + ' 组',
+        desc: '常用工具按内容高度排开；点开在本页内嵌，不跳独立站。实验室与模型同时在专门入口与科学专题里出现。',
+        acts: '<button type="button" class="tri-link-btn" data-tri-scroll=".tool-common-card"><b>看常用工具</b></button><a class="tri-link-btn" href="#labkit"><b>实验室与模型</b></a>'
       }, {
         title: '产出只落候选稿',
         desc: '工具产出经收件箱与主线审后并入 content；工具页不直接改事实源。',
         acts: '<a class="tri-link-btn" href="#build"><b>法依程式</b></a><a class="tri-link-btn" href="#status"><b>运行状态</b></a>'
-      }, '解行相应（学）→ 巧传成范（做）→ 法依程式（依规则回写）');
+      }, '解行相应（学）· 巧传成范（做）· 法依程式（依规则回写）｜三台并列');
       var head = page.querySelector('.page-head');
       if (head) head.insertAdjacentElement('afterend', rail);
       ensureTopicTools(function () {});
@@ -560,13 +619,13 @@
     ov.className = 'tri-overview';
     ov.setAttribute('data-tri-rail', '1');
     ov.setAttribute('data-tri-injected', '1');
-    ov.innerHTML = '<div class="tri-ov-head"><span class="kicker">三位一体 · 一个总装面，三个区各做一件事</span><b>学（解行相应）→ 做（巧传成范）→ 依（法依程式）→ 回写收件箱与台账</b></div>' +
+    ov.innerHTML = '<div class="tri-ov-head"><span class="kicker">V5 三位一体 · 三台同层并列子系统</span><b>解行相应（学）· 巧传成范（用）· 法依程式（依）｜三台互不隶属，按三对双向桥协作，共用一套底座</b></div>' +
       '<div class="tri-zone-grid">' +
-      '<a class="tri-zone-card tri-k" href="#knowledge"><span>解行相应 · 学</span><b>' + esc(String(k.subjects != null ? k.subjects : '—')) + ' 科 · ' + esc(String(k.boards != null ? k.boards : '—')) + ' 板块 · ' + esc(String(k.cards != null ? k.cards : '—')) + ' 卡</b><small>教材章节打底、方法挂到章节里用、专题把板块与题型串起来；每一节按「解 → 行 → 相 → 应」走。</small><em>进入解行相应 →</em></a>' +
-      '<a class="tri-zone-card tri-t" href="#toolbox"><span>巧传成范 · 用</span><b>' + esc(String(tools || '—')) + ' 个工具 · 按组调用</b><small>工具反挂到知识板块与专题；产出只作候选稿，经收件箱审后回写 content。</small><em>打开巧传成范 →</em></a>' +
-      '<div class="tri-zone-card tri-g"><span>法依程式 · 依</span><b>' + gateList.length + ' 项闸门（构建期实测 ' + live + ' 项）</b><small>未完成 ' + pending + ' 条 · 最近决策 ' + decisions + ' 条；规则、版本、构建与验收都在这里留痕。</small><em>本页即建设区</em></div>' +
+      '<a class="tri-zone-card tri-k" href="#knowledge"><span>解行相应 · 学习运行系统（会话机）</span><b>' + esc(String(k.subjects != null ? k.subjects : '—')) + ' 科 · ' + esc(String(k.boards != null ? k.boards : '—')) + ' 板块 · ' + esc(String(k.cards != null ? k.cards : '—')) + ' 卡</b><small>五层闭环：内容事实 → 索引投影 → 会话编排 → 学习执行 → 证据回流。教材章节打底，专题、方法与配图回嵌到章节与学科。</small><em>进入解行相应 →</em></a>' +
+      '<a class="tri-zone-card tri-t" href="#toolbox"><span>巧传成范 · 工具执行系统（调用机）</span><b>' + esc(String(tools || '—')) + ' 个工具 · 含实验室与模型</b><small>五层闭环：能力目录 → 调度编排 → 执行适配 → 回执回收 → 进化登记。工具与实验台反挂板块与专题，产出只作候选稿。</small><em>打开巧传成范 →</em></a>' +
+      '<div class="tri-zone-card tri-g"><span>法依程式 · 治理控制机</span><b>' + gateList.length + ' 项闸门（构建期实测 ' + live + ' 项）</b><small>五层闭环：规则约束 → 证据感知 → 规划决策 → 变更闸门 → 方法回写。未完成 ' + pending + ' 条 · 最近决策 ' + decisions + ' 条。</small><em>本页即治理区</em></div>' +
       '</div>' +
-      '<div class="tri-chain"><span>解（看懂）</span><i>→</i><span>行（做对）</span><i>→</i><span>相（连板块/专题）</span><i>→</i><span>应（用工具与规则成事）</span><i>→</i><span>回写台账/收件箱</span></div>';
+      '<div class="tri-chain"><span>解行相应 · 学</span><i>⇄</i><span>巧传成范 · 用</span><i>⇄</i><span>法依程式 · 依</span><i>⇄</i><span>共享底座（身份 · 内容投影 · 契约 · 状态 · 证据）</span></div>';
     var anchor = page.querySelector('.page-head');
     if (anchor) anchor.insertAdjacentElement('afterend', ov); else page.insertBefore(ov, page.firstChild);
     var tri = window.WB_TRI_BRIDGE || null;
@@ -596,6 +655,8 @@
     last.ctx = ctx;
     var mod = host.dataset.wbModule || '';
     if (!mod) return;
+    var navTools = document.querySelector('.rail-sub-tools');
+    if (navTools && !navTools.querySelector('[data-nav="labkit"]')) navTools.insertAdjacentHTML('afterbegin', '<button data-nav="labkit">实验室与模型</button>');
     if (!host.__triObs && window.MutationObserver) {
       host.__triObs = new MutationObserver(function () {
         if (timer) return;
@@ -616,6 +677,7 @@
     else if (mod === 'topic') { clearInjected(host); enhanceTopic(host, ctx); }
     else if (mod === 'toolbox') { clearInjected(host); enhanceToolbox(host, ctx); }
     else if (mod === 'build') { clearInjected(host); enhanceBuild(host, ctx); }
+    if (mod === 'knowledge' || mod === 'toolbox' || mod === 'build') injectZoneLoop(host, mod);
   }
 
   function refresh(host, ctx) {

@@ -1,7 +1,7 @@
 {
   "schema": "workbench/module-contract/v1",
-  "updated": "2026-12-17",
-  "version": "3.9.0-M5D18",
+  "updated": "2026-12-19",
+  "version": "5.0.0-M5D107",
   "note": "每个模块必须同时有 source/style/data/acceptance 四项；缺一项即不得宣称可替换。",
   "modules": [
     {
@@ -476,6 +476,71 @@
       ]
     },
     {
+      "id": "tool.lab-model",
+      "kind": "tool",
+      "name": "模型工具",
+      "role": "#toolbox",
+      "source": "应用/zones/lab/模型工具.html",
+      "style": "应用/styles/app-inline.css",
+      "data": "content/indexes/tool-index.json",
+      "acceptance": [
+        "zones/lab/模型工具.html 可打开",
+        "经 tool-index embed 字段在工作台内嵌"
+      ]
+    },
+    {
+      "id": "tool.lab-bio",
+      "kind": "tool",
+      "name": "生物实验室",
+      "role": "#toolbox",
+      "source": "应用/zones/lab/生物实验室.html",
+      "style": "应用/styles/app-inline.css",
+      "data": "content/indexes/tool-index.json",
+      "acceptance": [
+        "zones/lab/生物实验室.html 可打开",
+        "经 tool-index embed 字段在工作台内嵌"
+      ]
+    },
+    {
+      "id": "tool.lab-chem",
+      "kind": "tool",
+      "name": "化学实验室",
+      "role": "#toolbox",
+      "source": "应用/zones/lab/化学实验室.html",
+      "style": "应用/styles/app-inline.css",
+      "data": "content/indexes/tool-index.json",
+      "acceptance": [
+        "zones/lab/化学实验室.html 可打开",
+        "经 tool-index embed 字段在工作台内嵌"
+      ]
+    },
+    {
+      "id": "tool.lab-phy",
+      "kind": "tool",
+      "name": "物理实验室",
+      "role": "#toolbox",
+      "source": "应用/zones/lab/物理实验室.html",
+      "style": "应用/styles/app-inline.css",
+      "data": "content/indexes/tool-index.json",
+      "acceptance": [
+        "zones/lab/物理实验室.html 可打开",
+        "经 tool-index embed 字段在工作台内嵌"
+      ]
+    },
+    {
+      "id": "tool.lab-catalog",
+      "kind": "tool",
+      "name": "实验目录",
+      "role": "#toolbox",
+      "source": "应用/zones/lab/实验目录.html",
+      "style": "应用/styles/app-inline.css",
+      "data": "content/indexes/tool-index.json",
+      "acceptance": [
+        "zones/lab/实验目录.html 可打开",
+        "经 tool-index embed 字段在工作台内嵌"
+      ]
+    },
+    {
       "id": "view.today",
       "kind": "view",
       "name": "今日总览",
@@ -631,8 +696,21 @@
       "style": "应用/styles/app-inline.css",
       "data": "应用/src/data.js",
       "acceptance": [
-        "17 工具/6 业务组",
+        "工具统一入口按组呈现（含实验室与模型）",
         "?embed=1 内嵌、固定、悬浮、筛选可用"
+      ]
+    },
+    {
+      "id": "view.labkit",
+      "kind": "view",
+      "name": "实验室与模型",
+      "role": "#labkit",
+      "source": "应用/src/modules/labkit.js",
+      "style": "应用/styles/module-labkit.css",
+      "data": "应用/src/data.js",
+      "acceptance": [
+        "实验目录 / 物理 / 化学 / 生物 / 模型五个入口可打开",
+        "总台 iframe 内嵌，许可证随 zones/lab 保留"
       ]
     },
     {

@@ -46,7 +46,7 @@ const shared = [
   { id: 'mount', call: '模块 manifest 声明 { id, route, kind, styleSlot }，由 router 挂载 mount(host, ctx)', use: '新模块只需注册清单并实现 mount/unmount，即可被任意入口复用' },
   { id: 'fold', call: '标题点击 → .is-folded + localStorage["wb-fold-titles"]', use: '所有卡片通用折叠，无需各自实现' },
   { id: 'skin', call: '块级 data-skin + localStorage["wb-dash-skin"]', use: '每块面板自选皮肤，新增皮肤只改 SKINS 与 increments.css' },
-  { id: 'tool', call: 'toolbox://tool/<id> → #toolbox 内嵌 iframe', use: '17 个工具统一入口，不在各页复制实现' },
+  { id: 'tool', call: 'toolbox://tool/<id> → #toolbox 内嵌 iframe', use: `${tools.length} 个工具统一入口，不在各页复制实现` },
   { id: 'cursor', call: '#cursorFx 画布，localStorage["wb-cursor-fx"]="0" 关闭', use: '全局光标特效，视图无需关心' },
   { id: 'esc', call: 'ctx.helpers.esc(text)', use: '所有模块统一转义，禁止手拼 innerHTML 未转义' }
 ];

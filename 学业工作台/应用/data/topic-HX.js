@@ -1070,6 +1070,16 @@ window.WB_TOPICS["HX"] = {
       ],
       "toolEdges": [
         {
+          "tool": "lab-model",
+          "mode": "看图",
+          "why": "元素周期表、原子结构与分子模型直观对照",
+          "at": [
+            "HX-T-JG-E01",
+            "HX-T-JG-E02",
+            "HX-T-JG-E04"
+          ]
+        },
+        {
           "tool": "chem",
           "mode": "变形",
           "why": "物质类别与键型判断",
@@ -2325,6 +2335,36 @@ window.WB_TOPICS["HX"] = {
       ],
       "toolEdges": [
         {
+          "tool": "lab-chem",
+          "mode": "试算",
+          "why": "气体制取、溶液配制与滴定实验台按步骤试做",
+          "at": [
+            "HX-T-SY-E01",
+            "HX-T-SY-E02",
+            "HX-T-SY-E05"
+          ]
+        },
+        {
+          "tool": "lab-catalog",
+          "mode": "看图",
+          "why": "按仪器与操作卡查实验装置和规范",
+          "at": [
+            "HX-T-SY-E01",
+            "HX-T-SY-E03",
+            "HX-T-SY-E04"
+          ]
+        },
+        {
+          "tool": "lab-model",
+          "mode": "看图",
+          "why": "反应式与分子模型对照定量关系",
+          "at": [
+            "HX-T-SY-E02",
+            "HX-T-SY-E05",
+            "HX-T-SY-M03"
+          ]
+        },
+        {
           "tool": "chem",
           "mode": "变形",
           "why": "物质性质、检验与除杂反应核对",
@@ -3420,6 +3460,26 @@ window.WB_TOPICS["HX"] = {
         }
       ],
       "toolEdges": [
+        {
+          "tool": "lab-chem",
+          "mode": "试算",
+          "why": "钠氯铁铝典型反应在化学实验台里按操作与现象核对",
+          "at": [
+            "HX-T-WJ-E01",
+            "HX-T-WJ-E02",
+            "HX-T-WJ-E03"
+          ]
+        },
+        {
+          "tool": "lab-model",
+          "mode": "看图",
+          "why": "常见物质反应式与周期表定位辅助记忆",
+          "at": [
+            "HX-T-WJ-E01",
+            "HX-T-WJ-E02",
+            "HX-T-WJ-E05"
+          ]
+        },
         {
           "tool": "chem",
           "mode": "变形",

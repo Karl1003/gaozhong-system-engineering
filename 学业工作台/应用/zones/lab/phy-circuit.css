@@ -1,0 +1,16 @@
+/* ===== 物理 · 欧姆定律 / 串并联电路实验台 ===== */
+#circArt{height:390px;min-height:0;padding:0;overflow:hidden}
+#circCanvas{width:100%;height:100%;display:block;position:relative;z-index:1}
+.circ-modes{display:flex;gap:8px;margin-bottom:10px}
+.circ-modes .btn{flex:1}
+#phy-circuit .control{margin-top:12px}
+#phy-circuit .control label{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+#phy-circuit .control label b{color:var(--text);font-family:Consolas,monospace}
+#phy-circuit .control input[type=range]{width:100%;accent-color:var(--teal)}
+.circ-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.circ-actions .btn{flex:1 1 calc(50% - 4px)}
+.circ-hint{margin:10px 0 0;color:var(--muted);font-size:12.5px;line-height:1.6}
+#phy-circuit .card{min-width:0}
+#phy-circuit .table-wrap{max-width:100%;overflow-x:auto}
+@media(max-width:720px){#circArt{height:340px}}
+@media(max-width:480px){#phy-circuit th,#phy-circuit td{padding:6px 5px;font-size:12px}#phy-circuit .control label{flex-wrap:wrap}}

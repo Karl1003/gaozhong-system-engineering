@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实验目录 · 高中全学段实验卡</title>
+<link rel="stylesheet" href="lab-shell.css">
+<style>
+.cat-stats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.cat-stat{background:#101720;border:1px solid var(--line);border-radius:var(--r-soft);padding:8px 12px;min-width:96px;flex:1 1 120px}
+.cat-stat b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.cat-stat span{color:var(--muted);font-size:12px}
+.cat-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.cat-toolbar.filter{position:sticky;top:74px;z-index:17;background:var(--bg);padding:8px 0;margin-top:-4px}
+.cat-search{flex:1;min-width:200px;max-width:420px;background:#101720;border:1px solid var(--line);border-radius:var(--r-control);padding:8px 11px;color:var(--text);outline:none}
+.cat-search:focus{border-color:rgba(63,182,168,.6);box-shadow:var(--focus)}
+.cat-select{background:#101720;border:1px solid var(--line);border-radius:var(--r-control);padding:8px 10px;color:var(--text)}
+.cat-fbtn{border:1px solid var(--line);background:#101720;color:var(--muted);padding:7px 12px;border-radius:999px;font-size:12px}
+.cat-fbtn.on{border-color:rgba(63,182,168,.6);background:rgba(63,182,168,.14);color:#dff8f3}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(292px,1fr));gap:10px}
+.lab-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-soft);padding:12px 13px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:7px;min-height:132px}
+.lab-card:hover{border-color:rgba(63,182,168,.55);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.lab-card .lc-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:11px}
+.lab-card .lc-title{font-size:14px;font-weight:700;line-height:1.42}
+.lab-card .lc-meta{color:var(--muted);font-size:12px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lab-card .lc-foot{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sub-tag{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:600}
+.s-WL{background:rgba(79,156,249,.16);color:#9cc9ff}.s-HX{background:rgba(78,203,143,.15);color:#a9f0cd}.s-SW{background:rgba(224,168,79,.15);color:#f3d39d}
+.v-tag{border:1px solid rgba(167,139,250,.55);color:#e3d9ff;background:rgba(167,139,250,.12)}
+.t-count{color:var(--muted);font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 7px}
+.cat-empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--r-soft)}
+.cat-modal{position:fixed;inset:0;background:rgba(5,8,12,.7);z-index:60;display:none;padding:24px;overflow:auto}
+.cat-modal.open{display:block}
+.cat-dialog{max-width:980px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);padding:18px 20px;box-shadow:var(--shadow)}
+.cat-dialog .m-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:6px}
+.cat-dialog h2{font-size:20px;margin:0 0 4px}
+.cat-dialog .m-meta{color:var(--muted);font-size:12px;margin-bottom:10px}
+.cat-dims{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.cat-dims span{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:#101720}
+.m-sec{background:#101720;border:1px solid var(--line);border-radius:var(--r-soft);padding:10px 12px;margin-bottom:10px}
+.m-sec h3{margin:0 0 6px;font-size:13px;color:#cfe0f2}
+.m-sec p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.m-sec ol,.m-sec ul{margin:0;padding-left:19px;color:var(--muted);font-size:13px;line-height:1.7}
+.chip-wrap{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-block;border:1px solid var(--line);background:var(--panel2);border-radius:var(--r-control);padding:3px 8px;font-size:12px;color:var(--text)}
+.chip.eq{border-color:rgba(79,156,249,.35)}.chip.mat{border-color:rgba(224,168,79,.35)}
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rx-link{color:#ffcf7a;border-color:rgba(255,207,122,.45);text-decoration:none}
+.rx-jump{margin-top:8px;display:inline-block;text-decoration:none}
+.rx-type{color:#ffcf7a}
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.inv-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-soft);padding:11px 12px}
+.inv-card b{display:block;font-size:13px;margin-bottom:3px}
+.inv-card small{color:var(--muted);font-size:11.5px;line-height:1.5;display:block}
+.inv-card .pill{margin-left:4px}
+@media(max-width:760px){.m-grid{grid-template-columns:1fr}.cat-modal{padding:10px}.cat-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><i></i><span>高中虚拟实验室</span></div>
+    <nav class="tabs" aria-label="实验室导航">
+      <a class="tab" href="实验室总台.html">总台</a>
+      <a class="tab" href="物理实验室.html">物理实验室</a>
+      <a class="tab" href="化学实验室.html">化学实验室</a>
+      <a class="tab" href="生物实验室.html">生物实验室</a>
+      <a class="tab" href="模型工具.html">模型</a>
+      <a class="tab on" href="实验目录.html">实验目录</a>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn small" id="nbToggle">实验记录本 <span id="nbCount">0</span></button>
+  </div>
+</header>
+<main>
+<section class="view on" id="view-catalog">
+  <div class="page-head">
+    <div>
+      <div class="kicker">高中全学段 · 必修 + 选择性必修</div>
+      <h1>实验目录与实验卡</h1>
+      <p class="sub">覆盖物理、化学、生物全高中教材实验：每卡含实验目的、实验本质、反应类型、仪器设备、药品材料、步骤、现象、考点与易错；化学实验可直达对应反应微观演示，可交互/模型的实验直接跳转实验台或结构模型。</p>
+    </div>
+  </div>
+  <div class="cat-stats" id="catStats"></div>
+  <div class="cat-toolbar" id="catSubjects"></div>
+  <div class="row" style="margin-bottom:12px">
+    <span class="note">交互实验台直达：</span>
+    <a class="btn small" href="化学实验室.html#balance">配平天平</a>
+    <a class="btn small" href="模型工具.html#build">拼分子工坊</a>
+    <a class="btn small" href="物理实验室.html#projectile">平抛 · 卷尺与轨迹对照</a>
+    <a class="btn small" href="生物实验室.html#microscope">高倍显微镜实验台</a>
+  </div>
+  <div class="cat-toolbar filter">
+    <input class="cat-search" id="catSearch" aria-label="搜索实验、仪器、药品或考点" placeholder="搜索实验名、仪器、药品、考点…">
+    <select class="cat-select" id="catVol" aria-label="按册次筛选"></select>
+    <select class="cat-select" id="catType" aria-label="按类型筛选"></select>
+    <button class="cat-fbtn" id="catVisual">仅看 模型/交互</button>
+    <span class="spacer"></span>
+    <button class="cat-fbtn on" id="tabCards">实验卡</button>
+    <button class="cat-fbtn" id="tabInv">器材·药品库</button>
+  </div>
+  <div id="catCards">
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+  <div id="catInv" style="display:none">
+    <p class="note" id="invHint" style="margin:0 0 10px"></p>
+    <div class="inv-grid" id="invGrid"></div>
+  </div>
+  <p class="footer-note" id="catFoot"></p>
+</section>
+</main>
+<div class="cat-modal" id="catModal" role="dialog" aria-modal="true">
+  <div class="cat-dialog" id="catDialog"></div>
+</div>
+<aside class="nb-drawer" id="nbDrawer" aria-label="实验记录本">
+  <div class="card-head"><h2 style="margin:0">实验记录本</h2><button class="btn small" id="nbClose">关闭</button></div>
+  <p class="note" style="margin-top:0">记录保存在本机浏览器；可导出 CSV，不自动写入工作台台账。</p>
+  <div class="table-wrap" style="max-height:280px">
+    <table><thead><tr><th>时间</th><th>实验室</th><th>实验</th><th>记录摘要</th></tr></thead><tbody id="nbList"><tr><td colspan="4" class="note">还没有保存的实验记录</td></tr></tbody></table>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="btn small" id="nbExport">导出记录本 CSV</button><button class="btn small" id="nbClear">清空记录本</button></div>
+</aside>
+<script src="lab-app.js"></script>
+<script src="experiments-data.js"></script>
+<script src="catalog.js"></script>
+</body>
+</html>

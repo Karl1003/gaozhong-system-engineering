@@ -63,7 +63,7 @@ const LEDGER = {
   cards: 1884,
   questions: null,
   methods: 18,
-  tools: 17
+  tools: 22
 };
 
 /* 盘符：前面不能是字母，避免把 https:// 里的 s:/ 误判为盘符 */
@@ -485,7 +485,11 @@ function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsD
     updated: (toolIndex && toolIndex.updated) || updatedAt,
     total: (toolIndex && toolIndex.total) || ((toolIndex && toolIndex.tools) || []).length,
     groups: (toolIndex && toolIndex.groups) || [],
-    tools: ((toolIndex && toolIndex.tools) || []).map((t) => pick(t, ['id', 'title', 'group', 'status', 'folds', 'buttons', 'tables', 'route']))
+    tools: ((toolIndex && toolIndex.tools) || []).map((t) => {
+      const row = pick(t, ['id', 'title', 'group', 'status', 'folds', 'buttons', 'tables', 'route', 'embed']);
+      if (row.embed) { delete row.folds; delete row.buttons; delete row.tables; }
+      return row;
+    })
   };
 
   if (linkDoc && linkDoc.cards) {

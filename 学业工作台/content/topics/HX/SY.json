@@ -1167,6 +1167,36 @@
   ],
   "toolEdges": [
     {
+      "tool": "lab-chem",
+      "mode": "试算",
+      "why": "气体制取、溶液配制与滴定实验台按步骤试做",
+      "at": [
+        "HX-T-SY-E01",
+        "HX-T-SY-E02",
+        "HX-T-SY-E05"
+      ]
+    },
+    {
+      "tool": "lab-catalog",
+      "mode": "看图",
+      "why": "按仪器与操作卡查实验装置和规范",
+      "at": [
+        "HX-T-SY-E01",
+        "HX-T-SY-E03",
+        "HX-T-SY-E04"
+      ]
+    },
+    {
+      "tool": "lab-model",
+      "mode": "看图",
+      "why": "反应式与分子模型对照定量关系",
+      "at": [
+        "HX-T-SY-E02",
+        "HX-T-SY-E05",
+        "HX-T-SY-M03"
+      ]
+    },
+    {
       "tool": "chem",
       "mode": "变形",
       "why": "物质性质、检验与除杂反应核对",

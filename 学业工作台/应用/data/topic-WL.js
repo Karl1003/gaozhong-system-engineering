@@ -1273,6 +1273,26 @@ window.WB_TOPICS["WL"] = {
       ],
       "toolEdges": [
         {
+          "tool": "lab-phy",
+          "mode": "试算",
+          "why": "匀变速、自由落体与追及相遇在斜面/弹簧实验台里试算验证",
+          "at": [
+            "WL-T-LX-E01",
+            "WL-T-LX-E02",
+            "WL-T-LX-M02"
+          ]
+        },
+        {
+          "tool": "lab-model",
+          "mode": "看图",
+          "why": "受力与运动模型图帮助先看懂情境",
+          "at": [
+            "WL-T-LX-E01",
+            "WL-T-LX-E05",
+            "WL-T-LX-M03"
+          ]
+        },
+        {
           "tool": "calc",
           "mode": "试算",
           "why": "运动学公式试算、临界参数核对",

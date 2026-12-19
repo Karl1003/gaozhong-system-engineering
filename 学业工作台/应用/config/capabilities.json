@@ -1,14 +1,14 @@
 {
   "schema": "workbench/capability-registry/v1",
   "generated": "2026-12-19",
-  "version": "4.30.0-M5D100",
+  "version": "5.0.0-M5D107",
   "counts": {
-    "modules": 18,
+    "modules": 19,
     "zones": 3,
-    "tools": 17,
+    "tools": 22,
     "toolButtons": 896,
     "toolTables": 4,
-    "styles": 18,
+    "styles": 19,
     "skins": 0,
     "sharedApis": 8,
     "skills": 25,
@@ -82,6 +82,14 @@
       "kind": "view",
       "styleSlot": "K2",
       "version": "0.1.0"
+    },
+    {
+      "id": "labkit",
+      "title": "实验室与模型",
+      "route": "#labkit",
+      "kind": "view",
+      "styleSlot": "K2",
+      "version": "1.0.0"
     },
     {
       "id": "build",
@@ -221,6 +229,51 @@
       "group": "entry",
       "route": "toolbox://tool/console",
       "buttons": 97,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "lab-catalog",
+      "title": "实验目录",
+      "group": "lab",
+      "route": "toolbox://tool/lab-catalog",
+      "buttons": 0,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "lab-phy",
+      "title": "物理实验室",
+      "group": "lab",
+      "route": "toolbox://tool/lab-phy",
+      "buttons": 0,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "lab-chem",
+      "title": "化学实验室",
+      "group": "lab",
+      "route": "toolbox://tool/lab-chem",
+      "buttons": 0,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "lab-bio",
+      "title": "生物实验室",
+      "group": "lab",
+      "route": "toolbox://tool/lab-bio",
+      "buttons": 0,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "lab-model",
+      "title": "模型工具",
+      "group": "lab",
+      "route": "toolbox://tool/lab-model",
+      "buttons": 0,
       "tables": 0,
       "folds": 0
     },
@@ -379,6 +432,7 @@
     "mobile-app.css",
     "module-board.css",
     "module-build.css",
+    "module-labkit.css",
     "module-methods.css",
     "module-practice.css",
     "module-progress.css",
@@ -419,7 +473,7 @@
     {
       "id": "tool",
       "call": "toolbox://tool/<id> → #toolbox 内嵌 iframe",
-      "use": "17 个工具统一入口，不在各页复制实现"
+      "use": "22 个工具统一入口，不在各页复制实现"
     },
     {
       "id": "cursor",
@@ -618,7 +672,7 @@
     {
       "id": "platform-library-lookup",
       "name": "platform-library-lookup",
-      "description": "跨平台资源检索：一条命令在 数据收集\\技能库（835 个技能索引）与 豆包/搭子/千问/Qoder/Trae CN/WorkBuddy 平台资源库的工作台、包、映射、实现原理与架构模板中按关键词查找可用技能与参考资料。工程搭建前要找技能、找…"
+      "description": "跨平台资源检索：一条命令在 数据收集\\技能库（838 个技能索引）与 豆包/搭子/千问/Qoder/Trae CN/WorkBuddy 平台资源库的工作台、包、映射、实现原理与架构模板中按关键词查找可用技能与参考资料。工程搭建前要找技能、找…"
     },
     {
       "id": "platform-resource-archivist",

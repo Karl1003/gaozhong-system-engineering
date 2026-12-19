@@ -2202,3 +2202,18 @@ body.rail-icon .rail-resizer{display:none}
 .reading .section-title h1,.reading .section-title h2,.bibei-section .section-title h2,.bibei-card>summary b{font-family:var(--display)}
 .reading .section-title,.bibei-section .sec-h{border-left:3px solid var(--line2)}
 .bibei-text{font-size:14.5px;line-height:2.05}
+
+/* V5 三台并列 · 五层闭环条（tri-rail defer 注入） */
+.v5-zone-loop{margin:12px 0 14px;padding:12px 14px;border:1px solid var(--line2);border-radius:var(--radius);background:linear-gradient(135deg,var(--panel),var(--panel2))}
+.v5-loop-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.v5-loop-head>div{display:flex;flex-direction:column;gap:2px}
+.v5-loop-head b{font-family:var(--display);font-size:16px;letter-spacing:.03em}
+.v5-loop-hint{font-size:11.5px;color:var(--tx3)}
+.v5-loop-link{margin-left:auto;font-size:12px;color:var(--teal);text-decoration:none;white-space:nowrap}
+.v5-loop-steps{display:flex;align-items:stretch;gap:6px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
+.v5-loop-step{flex:1 1 0;min-width:144px;display:flex;flex-direction:column;gap:3px;padding:9px 10px;border:1px solid var(--line);border-radius:calc(var(--radius) - 4px);background:var(--panel)}
+.v5-loop-step i{font-style:normal;font-size:10px;letter-spacing:.12em;color:var(--teal);font-family:var(--mono,monospace)}
+.v5-loop-step b{font-size:12.5px;color:var(--tx)}
+.v5-loop-step span{font-size:10.5px;line-height:1.55;color:var(--tx3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v5-loop-arrow{font-style:normal;color:var(--tx3);font-size:11px;align-self:center;flex:0 0 auto}
+html[data-base="soviet"] .v5-zone-loop{box-shadow:5px 5px 0 var(--line)}

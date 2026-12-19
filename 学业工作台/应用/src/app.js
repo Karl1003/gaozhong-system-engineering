@@ -38,7 +38,7 @@ function routeSummary(){
 }
 const KIND_LABEL = {diverge:'想全',structure:'拆清',validate:'验收'};
 const KIND_COLOR = {diverge:'violet',structure:'blue',validate:'teal'};
-const GROUP_LABEL = {entry:'入口',learning:'学习',calculation:'计算',text:'文本',efficiency:'效率',logic:'逻辑',ai:'AI'};
+const GROUP_LABEL = {entry:'入口',lab:'实验室',learning:'学习',calculation:'计算',text:'文本',efficiency:'效率',logic:'逻辑',ai:'AI'};
 const state = {
   view: 'today', subject: '全部', toolGroup: '全部', methodKind: '全部',
   q: '', searchIndex: -1, searchHits: [], boardFocus: '', tasks: loadTasks(), methodCursor: 0, routes: loadRoutes(), pins: loadPins(), review: loadReview(), recite: loadRecite(),
@@ -355,7 +355,7 @@ function setActiveNav(){
     g.classList.toggle('has-active', on);
     if (on) g.open = true;
   });
-  const titles = {today:['一体 · 总览','总览'],progress:['V4 · 学习驾驶舱','学情'],recite:['解行相应 · 背诵','背诵'],methods:['方法层','方法'],practice:['练习 · 真实题库','真实题库'],periodic:['化学 · 本科工具','元素周期表'],subject:['知识库 · 学科','学科'],subview:['知识库 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['知识库 · 板块','板块'],card:['知识库 · 卡片','卡片'],lab:['知识库 · 实验卡',(labById(state.labPage)||{}).title || '实验卡'],missing:['地址栏 · 找不到','找不到'],knowledge:['解行相应','解行相应'],figures:['解行相应 · 配图库','配图库'],topic:['解行相应 · 专题','专题'],toolbox:['巧传成范','巧传成范'],map:['解行相应 · 逻辑地图','逻辑地图'],build:['法依程式','法依程式'],status:['状态','状态']};
+  const titles = {today:['一体 · 总览','总览'],progress:['V5 · 学情','学情'],recite:['解行相应 · 背诵','背诵'],methods:['方法层','方法'],practice:['练习 · 真实题库','真实题库'],periodic:['化学 · 本科工具','元素周期表'],subject:['知识库 · 学科','学科'],subview:['知识库 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['知识库 · 板块','板块'],card:['知识库 · 卡片','卡片'],lab:['知识库 · 实验卡',(labById(state.labPage)||{}).title || '实验卡'],missing:['地址栏 · 找不到','找不到'],knowledge:['解行相应','解行相应'],figures:['解行相应 · 配图库','配图库'],topic:['解行相应 · 专题','专题'],toolbox:['巧传成范','巧传成范'],map:['解行相应 · 逻辑地图','逻辑地图'],build:['法依程式','法依程式'],status:['状态','状态']};
   const t = titles[state.view] || titles.today;
   document.getElementById('crumbKicker').textContent = t[0];
   document.getElementById('crumbTitle').textContent = t[1];
@@ -1030,13 +1030,8 @@ function toolboxBase(){
   if (h === '127.0.0.1' || h === 'localhost') return 'http://127.0.0.1:8090/';
   return URLS.toolbox;
 }
-function toolEmbedUrl(id){
-  return toolboxBase().replace(/\?.*$/, '') + '?embed=1#' + encodeURIComponent(id);
-}
-function toolWindowUrl(id){
-  const theme = document.body.dataset.theme === 'dark' ? 'dark' : 'light';
-  return `${toolboxBase()}?theme=${theme}#${encodeURIComponent(id)}`;
-}
+function toolEmbedUrl(id){ const t = toolById(id); return t && t.embed ? t.embed + '?embed=1' : toolboxBase().replace(/\?.*$/, '') + '?embed=1#' + encodeURIComponent(id); }
+function toolWindowUrl(id){ const t = toolById(id); const theme = document.body.dataset.theme === 'dark' ? 'dark' : 'light'; return t && t.embed ? t.embed : `${toolboxBase()}?theme=${theme}#${encodeURIComponent(id)}`; }
 function openTool(id){
   const t = toolById(id); if (!t) return toast('未找到该工具');
   closeDrawer();

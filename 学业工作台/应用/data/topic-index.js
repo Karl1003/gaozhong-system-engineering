@@ -131,7 +131,7 @@ window.WB_TOPIC_INDEX = {
             "combos": 2,
             "exam": 5,
             "methods": 6,
-            "toolEdges": 4,
+            "toolEdges": 6,
             "cells": 40,
             "filledCells": 40,
             "gaps": 56
@@ -160,7 +160,7 @@ window.WB_TOPIC_INDEX = {
             "combos": 2,
             "exam": 4,
             "methods": 4,
-            "toolEdges": 2,
+            "toolEdges": 3,
             "cells": 25,
             "filledCells": 25,
             "gaps": 28
@@ -183,7 +183,7 @@ window.WB_TOPIC_INDEX = {
             "combos": 2,
             "exam": 5,
             "methods": 4,
-            "toolEdges": 3,
+            "toolEdges": 6,
             "cells": 42,
             "filledCells": 42,
             "gaps": 45
@@ -206,7 +206,7 @@ window.WB_TOPIC_INDEX = {
             "combos": 2,
             "exam": 5,
             "methods": 5,
-            "toolEdges": 4,
+            "toolEdges": 6,
             "cells": 25,
             "filledCells": 25,
             "gaps": 46
@@ -235,7 +235,7 @@ window.WB_TOPIC_INDEX = {
             "combos": 2,
             "exam": 5,
             "methods": 4,
-            "toolEdges": 3,
+            "toolEdges": 4,
             "cells": 30,
             "filledCells": 30,
             "gaps": 32
@@ -258,7 +258,7 @@ window.WB_TOPIC_INDEX = {
             "combos": 2,
             "exam": 5,
             "methods": 3,
-            "toolEdges": 3,
+            "toolEdges": 5,
             "cells": 40,
             "filledCells": 40,
             "gaps": 53
@@ -516,8 +516,8 @@ window.WB_TOPIC_INDEX = {
     "cells": 507,
     "filledCells": 507,
     "gaps": 693,
-    "toolsWithEdges": 9,
-    "toolEdges": 55,
+    "toolsWithEdges": 14,
+    "toolEdges": 66,
     "toolNeeds": 5
   }
 };

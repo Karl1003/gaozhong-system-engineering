@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中虚拟实验室 · 总台</title>
+<link rel="stylesheet" href="lab-shell.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><i></i><span>高中虚拟实验室</span></div>
+    <nav class="tabs" aria-label="实验室导航">
+      <a class="tab on" href="实验室总台.html">总台</a>
+      <a class="tab" href="物理实验室.html">物理实验室</a>
+      <a class="tab" href="化学实验室.html">化学实验室</a>
+      <a class="tab" href="生物实验室.html">生物实验室</a>
+      <a class="tab" href="模型工具.html">模型</a>
+      <a class="tab" href="实验目录.html">实验目录</a>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn small" id="nbToggle">实验记录本 <span id="nbCount">0</span></button>
+  </div>
+</header>
+<main>
+<section class="view on" id="view-portal">
+  <div class="page-head">
+    <div>
+      <div class="kicker">高中全学段 · 必修 + 选择性必修</div>
+      <h1>五个入口，覆盖全高中实验</h1>
+      <p class="sub">实验目录收录 100 个高中教材实验卡（物理 24 · 化学 40 · 生物 36），每卡含实验目的、实验本质、反应类型、器材、药品、步骤、现象、结论、考点与易错，化学实验可直达反应微观演示；物理、化学、生物实验台与模型页独立成页，共用同一本实验记录本，离线可用。</p>
+    </div>
+  </div>
+  <div class="portal-grid">
+    <a class="card portal-card" href="实验目录.html">
+      <div class="portal-icon">☰</div>
+      <h2>实验目录（100 个实验卡）</h2>
+      <p class="note">全高中物理 / 化学 / 生物实验卡与器材药品库</p>
+      <ul><li>按学科、册次、类型、模型/交互筛选与搜索</li><li>每卡：器材、步骤、现象、结论、考点、易错</li><li>可交互实验直接跳转实验台或模型</li></ul>
+    </a>
+    <a class="card portal-card" href="物理实验室.html">
+      <div class="portal-icon">⚙</div>
+      <h2>物理实验室</h2>
+      <p class="note">斜面小车、弹簧形变、平抛运动（卷尺测量 + 上次轨迹对照）</p>
+      <ul><li>5 步实验流程 + 器材栏 + 器材热区</li><li>打点计时器纸带 / 图像拟合 / 频闪轨迹</li><li>教练层「标准流程」分步引导（快捷键 S）：标准操作 / 为什么 / 易错</li><li>结论与 CSV、记录本保存</li></ul>
+    </a>
+    <a class="card portal-card" href="化学实验室.html">
+      <div class="portal-icon">⚗</div>
+      <h2>化学实验室</h2>
+      <p class="note">溶液台、配制溶液、中和滴定、制取 CO₂、配平天平</p>
+      <ul><li>酸碱滴定曲线、pH、颜色与终点判定</li><li>溶液配制步骤、稀释与反应现象</li><li>方程配平天平、原子计数、实验流程与 CSV</li></ul>
+    </a>
+    <a class="card portal-card" href="模型工具.html">
+      <div class="portal-icon">⬡</div>
+      <h2>模型（20 个结构/场模型 + 元素周期表）</h2>
+      <p class="note">化学分子/晶体 + 物理 2.5D 电场（点电荷电场与电势、匀强电场、带电粒子偏转）+ 生物膜、DNA、酶—底物、肽链、ATP、线粒体 + 拼分子工坊</p>
+      <ul><li>球棍/比例模型、键角键长、孤对电子、电子域与双语术语</li><li>物理模型用 X/Y/Z 透视投影呈现立体感：可旋转、缩放，调 Q/U/d 并拖动探针读 E、φ、F、Ep</li><li>“反应组合”呈现反应物、断键成键、生成物与反应本质；16 个高频反应（含氢气在氯气中燃烧、钠与水、SO₂ 催化氧化、Cl₂ 与 NaOH 歧化、C 燃烧、铝热反应），含化合价升降、电子转移弧线、δ+/δ− 电荷偏移与离子键标注，可切换“隐藏标注 · 自测”，支持 #reaction-&lt;key&gt; 直达选中；看模型可开关“显示电荷偏移”</li><li>“元素周期表”并入模型页：118 元素全表，点元素看 Bohr 原子结构、电子排布、常考化合物与反应（常见反应可直达反应微观演示），并与模型双向互链</li></ul>
+    </a>
+    <a class="card portal-card" href="生物实验室.html">
+      <div class="portal-icon">◎</div>
+      <h2>生物实验室</h2>
+      <p class="note">高倍显微镜观察多种细胞（对光、放片、调焦、移像、高倍镜、记录）</p>
+      <ul><li>光学显微镜与圆形视野实时绘制</li><li>倒像移像口诀、高倍镜禁用粗准焦、视野亮度与细胞计数换算</li><li>操作记录、CSV 导出与实验记录本</li></ul>
+    </a>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card soft"><h3>为什么要分台</h3><p class="note" style="margin:0">物理、化学、生物、模型与实验目录各自独立成页，避免单文件继续膨胀；共用一套样式、记录本与离线数据约束，主线接入时可按工具分别登记入口。</p></div>
+    <div class="card soft"><h3>记录本口径</h3><p class="note" style="margin:0">记录本只存本机浏览器（localStorage），可导出 CSV；原型不自动写入工作台学习记录台账，正式接入方式待主线拍板。</p></div>
+  </div>
+</section>
+</main>
+  <aside class="nb-drawer" id="nbDrawer" aria-label="实验记录本">
+    <div class="card-head"><h2 style="margin:0">实验记录本</h2><button class="btn small" id="nbClose">关闭</button></div>
+    <p class="note" style="margin-top:0">记录保存在本机浏览器；可导出 CSV，不自动写入工作台台账。</p>
+    <div class="table-wrap" style="max-height:280px">
+      <table><thead><tr><th>时间</th><th>实验室</th><th>实验</th><th>记录摘要</th></tr></thead><tbody id="nbList"><tr><td colspan="4" class="note">还没有保存的实验记录</td></tr></tbody></table>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn small" id="nbExport">导出记录本 CSV</button><button class="btn small" id="nbClear">清空记录本</button></div>
+  </aside>
+<script src="lab-app.js"></script>
+</body>
+</html>

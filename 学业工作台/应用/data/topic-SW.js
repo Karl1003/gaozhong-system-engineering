@@ -1090,6 +1090,16 @@ window.WB_TOPICS["SW"] = {
       ],
       "toolEdges": [
         {
+          "tool": "lab-catalog",
+          "mode": "看图",
+          "why": "对照实验目录查酶、呼吸与光合相关实验设计",
+          "at": [
+            "SW-T-DA-E01",
+            "SW-T-DA-E03",
+            "SW-T-DA-E04"
+          ]
+        },
+        {
           "tool": "graph",
           "mode": "看图",
           "why": "光合呼吸影响因素曲线与拐点",
@@ -2344,6 +2354,26 @@ window.WB_TOPICS["SW"] = {
         }
       ],
       "toolEdges": [
+        {
+          "tool": "lab-bio",
+          "mode": "看图",
+          "why": "显微镜操作与细胞结构观察在生物实验台完成",
+          "at": [
+            "SW-T-XB-E01",
+            "SW-T-XB-E03",
+            "SW-T-XB-E04"
+          ]
+        },
+        {
+          "tool": "lab-catalog",
+          "mode": "看图",
+          "why": "按实验目录查观察与制片步骤",
+          "at": [
+            "SW-T-XB-E01",
+            "SW-T-XB-E02",
+            "SW-T-XB-E05"
+          ]
+        },
         {
           "tool": "solve",
           "mode": "解题",

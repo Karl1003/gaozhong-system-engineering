@@ -1083,6 +1083,16 @@
   ],
   "toolEdges": [
     {
+      "tool": "lab-catalog",
+      "mode": "看图",
+      "why": "对照实验目录查酶、呼吸与光合相关实验设计",
+      "at": [
+        "SW-T-DA-E01",
+        "SW-T-DA-E03",
+        "SW-T-DA-E04"
+      ]
+    },
+    {
       "tool": "graph",
       "mode": "看图",
       "why": "光合呼吸影响因素曲线与拐点",

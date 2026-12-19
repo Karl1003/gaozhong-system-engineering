@@ -344,8 +344,13 @@
     html.setAttribute('data-bgm', s.bgm ? ((s.bgmPick || 'auto') + ':' + (s.bgmTrack || 'auto') + ':' + (s.bgmLevel || 'low')) : 'off');
     html.setAttribute('data-sound-duck', s.duckOthers === false ? 'off' : 'on');
 
-    /* 光标 */
-    setCursor(false);
+    /* 光标：精确指针且未关闭特效时保留跟手准星（减弱动态下只保留静态随动，不消失） */
+    var cursorOn = false;
+    try {
+      cursorOn = s.cursor !== false && !/[?&]fx=0(&|$)/.test(location.search) &&
+        window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    } catch (e) { cursorOn = false; }
+    setCursor(cursorOn);
     refreshMotion();
 
     window.__WB_APPLIED = {
@@ -386,6 +391,8 @@
       document.addEventListener('pointermove', function (e) {
         cursorEl.style.left = e.clientX + 'px';
         cursorEl.style.top = e.clientY + 'px';
+        document.documentElement.style.setProperty('--mx', e.clientX + 'px');
+        document.documentElement.style.setProperty('--my', e.clientY + 'px');
         var hit = e.target.closest && e.target.closest('a,button,[data-cursor],input,select,textarea');
         cursorEl.classList.toggle('grow', !!hit);
       }, { passive: true });
@@ -452,8 +459,10 @@
     var raf = 0, nx = 0, ny = 0;
     var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
     document.addEventListener('pointermove', function (e) {
-      /* 只给精确指针；系统减弱动态优先；关掉视差时连 rAF 都不排 */
+      /* 只给精确指针；聚光坐标始终跟手（减弱动态也保留静态光斑）；视差与 rAF 才受减弱动态/开关管 */
       if (!fine.matches) return;
+      document.documentElement.style.setProperty('--mx', e.clientX + 'px');
+      document.documentElement.style.setProperty('--my', e.clientY + 'px');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       if (!document.body.classList.contains('wb-parallax')) return;
       nx = e.clientX / Math.max(1, window.innerWidth) - 0.5;

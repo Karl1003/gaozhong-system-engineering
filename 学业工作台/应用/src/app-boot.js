@@ -9,7 +9,7 @@
     const sec=document.createElement('section');
     sec.className='chain-view';sec.setAttribute('aria-label','三位一体链路');
     const cap=document.createElement('div');cap.className='chain-cap';
-    cap.innerHTML='<span>三位一体 · 链回路</span><span>3 位 · 1 体</span>';
+    cap.innerHTML='<span>三位一体 · 三台并列</span><span>互通 · 同层协作</span>';
     sec.appendChild(cap);
     tiles.forEach((t,i)=>{
       if(i>0){const l=document.createElement('div');l.className='chain-link';sec.appendChild(l);}
@@ -62,7 +62,7 @@
   function showInstall(){
     if(!installBtn||standalone())return;
     installBtn.hidden=false;
-    if(ios) installBtn.querySelector('b').textContent='安装到主屏幕';
+    if(ios) installBtn.querySelector('b').textContent='安装到桌面';
   }
   function say(msg){
     if(typeof toast==='function'){toast(msg);return;}
@@ -75,7 +75,7 @@
     e.preventDefault();deferred=e;showInstall();
   });
   window.addEventListener('appinstalled',()=>{
-    deferred=null;if(installBtn)installBtn.hidden=true;say('已安装到设备，可从桌面或主屏幕直接打开');
+    deferred=null;if(installBtn)installBtn.hidden=true;say('已安装到设备，可从桌面直接打开');
   });
   if(installBtn){
     if(ios)showInstall();
@@ -85,7 +85,7 @@
         try{await deferred.userChoice;}catch(e){}
         deferred=null;installBtn.hidden=true;return;
       }
-      if(ios){say('在 Safari 点“分享” → “添加到主屏幕”');return;}
+      if(ios){say('请在桌面浏览器中安装学业工作台');return;}
       say('浏览器菜单里选“安装应用”或“创建快捷方式”');
     });
   }

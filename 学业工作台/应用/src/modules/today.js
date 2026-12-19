@@ -14,7 +14,7 @@ function wbTaskSpent(t){ if (!t || !t.startedAt) return 0; return Math.max(0, Ma
     kind: 'view',
     styleSlot: 'K1',
     data: ['tasks', 'review', 'methodOfDay', 'pins'],
-    version: '1.4.0'
+    version: '1.5.1'
   };
   const ORDER_KEY = 'wb-dash-today-order';
   const HIDE_KEY = 'wb-dash-today-hidden';
@@ -27,6 +27,14 @@ function wbTaskSpent(t){ if (!t || !t.startedAt) return 0; return Math.max(0, Ma
   const QN_KINDS = [['point', '要点'], ['wrong', '错题'], ['question', '疑问'], ['todo', '待办'], ['review', '复盘']];
   const QN_SUB_NAME = Object.fromEntries(QN_SUBJECTS);
   const QN_KIND_NAME = Object.fromEntries(QN_KINDS);
+  const QN_SLASH_ITEMS = [
+    { key: 'wrong', group: '块模板', label: '错题', hint: '题干 / 错因 / 正解', kind: 'wrong', template: '题目：\n错因：\n正解：' },
+    { key: 'question', group: '块模板', label: '疑问', hint: '卡点 / 已试 / 想问', kind: 'question', template: '卡点：\n已试：\n想问：' },
+    { key: 'point', group: '块模板', label: '要点', hint: '结论 / 例子', kind: 'point', template: '要点：\n例子：' },
+    { key: 'todo', group: '块模板', label: '待办', hint: '下一步 / 截止', kind: 'todo', template: '待办：\n截止：' },
+    { key: 'review', group: '块模板', label: '复盘', hint: '收获 / 改进', kind: 'review', template: '复盘：\n改进：' },
+    ...QN_SUBJECTS.map(([code, name]) => ({ key: code.toLowerCase(), group: '切学科', label: name, hint: '把学科切到' + name, subject: code }))
+  ];
   const FILE_MAX = 20 * 1024 * 1024;
   const TEXT_PREVIEW_MAX = 8000;
   let qnPrefs = { subject: 'SX', kind: 'point' };
@@ -34,78 +42,111 @@ function wbTaskSpent(t){ if (!t || !t.startedAt) return 0; return Math.max(0, Ma
   let recTimer = 0;
   let taskTimer = 0;
   let fileDbPromise = null;
-  function mount(root, ctx) {
-    root.dataset.wbModule = manifest.id;
-    root.dataset.wbSlot = manifest.styleSlot;
-    root.innerHTML = render(ctx);
-    root.__qnFiles = [];
+function mount(root, ctx) {
+    const doc = root.ownerDocument, win = doc.defaultView;
+    root.dataset.wbModule = manifest.id; root.dataset.wbSlot = manifest.styleSlot;
+    root.innerHTML = render(ctx); root.__qnEsc = ctx.helpers.esc; root.__qnFiles = [];
     initDash(root, ctx);
     clearInterval(taskTimer);
-    taskTimer = setInterval(() => {
-      root.querySelectorAll('.task-elapsed').forEach(el => {
-        const s = Number(el.dataset.taskStarted) || 0; if (!s) return;
-        const end = Number(el.dataset.taskDone) || Date.now();
-        el.textContent = '已学 ' + Math.max(0, Math.floor((end - s) / 60000)) + ' 分钟';
-      });
-    }, 30000);
-    recIdx = recSeed();
-    clearInterval(recTimer);
-    recTimer = setInterval(() => {
-      const box = root.querySelector('#recCard');
-      if (!box) return;
-      recIdx += 1;
-      box.innerHTML = recHtml(ctx, recIdx);
-    }, 15000);
+    taskTimer = setInterval(() => { root.querySelectorAll('.task-elapsed').forEach(el => { const s = Number(el.dataset.taskStarted) || 0; if (!s) return; const end = Number(el.dataset.taskDone) || Date.now(); el.textContent = '已学 ' + Math.max(0, Math.floor((end - s) / 60000)) + ' 分钟'; }); }, 30000);
+    recIdx = recSeed(); clearInterval(recTimer);
+    recTimer = setInterval(() => { const box = root.querySelector('#recCard'); if (!box) return; recIdx += 1; box.innerHTML = recHtml(ctx, recIdx); }, 15000);
     if (!root.__recClickHandler) {
-      root.__recClickHandler = e => {
-        const b = e.target.closest('[data-rec-next]');
-        if (!b) return;
-        recIdx += 1;
-        const box = root.querySelector('#recCard');
-        if (box) box.innerHTML = recHtml(ctx, recIdx);
-      };
+      root.__recClickHandler = e => { const b = e.target.closest('[data-rec-next]'); if (!b) return; recIdx += 1; const box = root.querySelector('#recCard'); if (box) box.innerHTML = recHtml(ctx, recIdx); };
       root.addEventListener('click', root.__recClickHandler);
     }
     if (root.__qnKeyHandler) root.removeEventListener('keydown', root.__qnKeyHandler);
+    const slash = { open: false, start: -1, items: [], idx: 0 }; root.__qnSlash = slash;
     root.__qnKeyHandler = e => {
       if (!e.target || e.target.id !== 'qnText') return;
-      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-        e.preventDefault();
-        const btn = root.querySelector('[data-action="qn-save"]');
-        if (btn) btn.click();
+      if (slash.open) {
+        if (e.key === 'ArrowDown') { e.preventDefault(); slash.idx = (slash.idx + 1) % slash.items.length; renderQnSlash(root, slash); return; }
+        if (e.key === 'ArrowUp') { e.preventDefault(); slash.idx = (slash.idx - 1 + slash.items.length) % slash.items.length; renderQnSlash(root, slash); return; }
+        if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); applyQnSlash(root, slash); return; }
+        if (e.key === 'Escape') { e.preventDefault(); closeQnSlash(root, slash); return; }
       }
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); const btn = root.querySelector('[data-action="qn-save"]'); if (btn) btn.click(); }
     };
     root.addEventListener('keydown', root.__qnKeyHandler);
+    if (root.__qnInputHandler) root.removeEventListener('input', root.__qnInputHandler);
+    root.__qnInputHandler = e => {
+      if (!e.target || e.target.id !== 'qnText') return;
+      const ta = e.target, pos = ta.selectionStart ?? ta.value.length, m = /(^|\s)\/([^\s/]{0,8})$/.exec(ta.value.slice(0, pos));
+      if (!m) { closeQnSlash(root, slash); return; }
+      const q = m[2].toLowerCase(), items = QN_SLASH_ITEMS.filter(it => it.label.includes(q) || it.key.includes(q));
+      if (!items.length) { closeQnSlash(root, slash); return; }
+      slash.open = true; slash.start = pos - m[2].length - 1; slash.items = items; if (slash.idx >= items.length) slash.idx = 0;
+      renderQnSlash(root, slash);
+    };
+    root.addEventListener('input', root.__qnInputHandler);
+    if (root.__qnDocClick) doc.removeEventListener('click', root.__qnDocClick, true);
+    root.__qnDocClick = e => { if (!slash.open) return; if (e.target.closest('#qnSlash') || (e.target && e.target.id === 'qnText')) return; closeQnSlash(root, slash); };
+    doc.addEventListener('click', root.__qnDocClick, true);
+    if (root.__qnScroll) win.removeEventListener('scroll', root.__qnScroll, true);
+    root.__qnScroll = () => { if (!slash.open) return; const box = doc.getElementById('qnSlash'); if (box) placeQnSlash(root, box); };
+    win.addEventListener('scroll', root.__qnScroll, true);
     if (root.__qnChangeHandler) root.removeEventListener('change', root.__qnChangeHandler);
     root.__qnChangeHandler = e => {
       if (!e.target || e.target.id !== 'qnFiles') return;
-      const files = Array.from(e.target.files || []);
-      root.__qnFiles = files.filter(f => f && f.size <= FILE_MAX);
-      const list = root.querySelector('#qnFileList');
-      if (list) {
-        const esc = ctx.helpers.esc;
-        const skipped = files.length - root.__qnFiles.length;
-        list.innerHTML = root.__qnFiles.map(f => `<span class="qn-file-pending">${esc(f.name)} <small>${formatSize(f.size)}</small></span>`).join('')
-          + (skipped ? `<span class="qn-file-skip">${skipped} 个文件超过 20 MB，已跳过</span>` : '');
-      }
+      const files = Array.from(e.target.files || []); root.__qnFiles = files.filter(f => f && f.size <= FILE_MAX);
+      const list = root.querySelector('#qnFileList'); if (!list) return;
+      const esc = ctx.helpers.esc, skipped = files.length - root.__qnFiles.length;
+      list.innerHTML = root.__qnFiles.map(f => `<span class="qn-file-pending">${esc(f.name)} <small>${formatSize(f.size)}</small></span>`).join('') + (skipped ? `<span class="qn-file-skip">${skipped} 个文件超过 20 MB，已跳过</span>` : '');
     };
     root.addEventListener('change', root.__qnChangeHandler);
   }
+  function placeQnSlash(root, box) {
+    const ta = root.querySelector('#qnText'); if (!ta || !box) return;
+    const win = root.ownerDocument.defaultView, r = ta.getBoundingClientRect();
+    const w = Math.min(360, Math.max(240, r.width)), left = Math.min(win.innerWidth - w - 12, Math.max(12, r.left));
+    const below = win.innerHeight - r.bottom - 16, h = Math.min(292, box.scrollHeight || 292);
+    box.style.position = 'fixed'; box.style.width = w + 'px'; box.style.left = left + 'px'; box.style.right = 'auto'; box.style.bottom = 'auto';
+    box.style.top = Math.round(below >= h ? r.bottom + 6 : Math.max(12, r.top - h - 6)) + 'px';
+  }
+  function renderQnSlash(root, slash) {
+    const doc = root.ownerDocument, box = doc.getElementById('qnSlash'); if (!box) return;
+    if (!slash.open) { box.hidden = true; box.innerHTML = ''; return; }
+    const esc = root.__qnEsc || (s => String(s)); let html = '', last = '';
+    slash.items.forEach((it, i) => {
+      if (it.group !== last) { html += `<div class="qn-slash-group">${esc(it.group)}</div>`; last = it.group; }
+      html += `<button type="button" class="qn-slash-item${i === slash.idx ? ' sel' : ''}" data-slash-idx="${i}" role="option" aria-selected="${i === slash.idx}"><b>${esc(it.label)}</b><small>${esc(it.hint)}</small></button>`;
+    });
+    box.innerHTML = html; box.hidden = false;
+    if (box.parentElement !== doc.body) doc.body.appendChild(box);
+    box.onclick = e => { const b = e.target.closest('[data-slash-idx]'); if (!b) return; slash.idx = Number(b.dataset.slashIdx) || 0; applyQnSlash(root, slash); };
+    placeQnSlash(root, box);
+  }
+  function closeQnSlash(root, slash) {
+    slash.open = false; slash.items = []; slash.idx = 0;
+    const box = root.ownerDocument.getElementById('qnSlash'); if (!box) return;
+    box.hidden = true; box.innerHTML = ''; box.onclick = null; box.style.cssText = '';
+    const wrap = root.querySelector('.qn-input-wrap'); if (wrap && box.parentElement !== wrap) wrap.appendChild(box);
+  }
+  function applyQnSlash(root, slash) {
+    const it = slash.items[slash.idx], ta = root.querySelector('#qnText'); if (!it || !ta) return;
+    const pos = ta.selectionStart ?? ta.value.length, val = ta.value, tpl = it.template || '';
+    ta.value = val.slice(0, slash.start) + tpl + val.slice(pos);
+    if (it.kind) { const k = root.querySelector('#qnKind'); if (k) k.value = it.kind; }
+    if (it.subject) { const s = root.querySelector('#qnSubject'); if (s) s.value = it.subject; }
+    const caret = slash.start + tpl.length; ta.focus();
+    try { ta.setSelectionRange(caret, caret); } catch (e) {}
+    closeQnSlash(root, slash);
+  }
   function unmount(root) {
-    clearInterval(recTimer);
-    recTimer = 0;
-    clearInterval(taskTimer);
-    taskTimer = 0;
+    clearInterval(recTimer); recTimer = 0; clearInterval(taskTimer); taskTimer = 0;
+    const doc = root.ownerDocument, win = doc.defaultView, sl = root.__qnSlash;
+    if (sl) closeQnSlash(root, sl);
+    const stray = doc.getElementById('qnSlash');
+    if (stray && stray.parentElement === doc.body) stray.remove();
+    if (root.__qnDocClick) doc.removeEventListener('click', root.__qnDocClick, true);
+    if (root.__qnScroll) win.removeEventListener('scroll', root.__qnScroll, true);
     if (root.__qnKeyHandler) root.removeEventListener('keydown', root.__qnKeyHandler);
+    if (root.__qnInputHandler) root.removeEventListener('input', root.__qnInputHandler);
+    if (root.__qnSlashClick) root.removeEventListener('click', root.__qnSlashClick);
     if (root.__qnChangeHandler) root.removeEventListener('change', root.__qnChangeHandler);
     if (root.__recClickHandler) root.removeEventListener('click', root.__recClickHandler);
-    delete root.__qnKeyHandler;
-    delete root.__qnChangeHandler;
-    delete root.__recClickHandler;
-    delete root.__qnFiles;
-    root.innerHTML = '';
-    delete root.dataset.wbModule;
-    delete root.dataset.wbSlot;
+    for (const k of ['__qnKeyHandler', '__qnInputHandler', '__qnSlashClick', '__qnChangeHandler', '__qnDocClick', '__qnScroll', '__recClickHandler', '__qnFiles', '__qnSlash', '__qnEsc']) delete root[k];
+    root.innerHTML = ''; delete root.dataset.wbModule; delete root.dataset.wbSlot;
   }
   /* ---------- 今日推进：按日期换起始位置 ---------- */
   const SYS_ENTRY = {
@@ -441,7 +482,10 @@ function wbTaskSpent(t){ if (!t || !t.startedAt) return 0; return Math.max(0, Ma
             </div>
           </div>
           <div class="qn-form">
-            <textarea id="qnText" class="qn-input" maxlength="800" placeholder="例：数学 全称量词否定写反了，忘了改量词（Ctrl+Enter 保存；也可以只传文件）"></textarea>
+            <div class="qn-input-wrap">
+              <textarea id="qnText" class="qn-input" maxlength="800" aria-autocomplete="list" aria-controls="qnSlash" placeholder="例：数学 全称量词否定写反了，忘了改量词（Ctrl+Enter 保存；输入 / 唤起块模板或切学科；也可以只传文件）"></textarea>
+              <div class="qn-slash" id="qnSlash" role="listbox" aria-label="速记块命令" hidden></div>
+            </div>
             <div class="qn-controls">
               <label class="qn-field"><span>学科</span><select id="qnSubject" class="qn-select">${subOpts}</select></label>
               <label class="qn-field"><span>类型</span><select id="qnKind" class="qn-select">${kindOpts}</select></label>
@@ -637,13 +681,11 @@ function wbTaskSpent(t){ if (!t || !t.startedAt) return 0; return Math.max(0, Ma
     return `
   <section class="page overview">
     <div class="overview-hero">
+      <span class="hero-ghost" aria-hidden="true">COLD // 01</span>
       <svg class="hero-flow" viewBox="0 0 640 220" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id="flowA" x1="0" y1="0" x2="1" y2="0">
-            <stop class="flow-stop-a" offset="0" stop-opacity="0"/>
-            <stop class="flow-stop-a" offset=".28" stop-opacity=".62"/>
-            <stop class="flow-stop-b" offset=".72" stop-opacity=".62"/>
-            <stop class="flow-stop-b" offset="1" stop-opacity="0"/>
+            <stop class="flow-stop-a" offset="0" stop-opacity="0"/><stop class="flow-stop-a" offset=".28" stop-opacity=".62"/><stop class="flow-stop-b" offset=".72" stop-opacity=".62"/><stop class="flow-stop-b" offset="1" stop-opacity="0"/>
           </linearGradient>
         </defs>
         <path class="flow-line" d="M-10 170 C 90 130, 170 198, 275 158 S 440 80, 545 122 S 610 165, 660 138"/>
@@ -654,31 +696,14 @@ function wbTaskSpent(t){ if (!t || !t.startedAt) return 0; return Math.max(0, Ma
         <h1>今天先做这一件</h1>
         <p>排好今天的课表，把卡点记进速记；做完下一件，再看复习和必背。</p>
         <div class="overview-actions">
-          <button class="btn" data-action="focus-next">开始下一件</button>
-          <button class="btn ghost" data-nav="progress">学情 · 周报</button>
-          <button class="btn ghost" data-action="open-recite">背诵必背</button>
-          <button class="btn ghost" data-nav="knowledge">解行相应</button>
-          <button class="btn ghost" data-action="add-task">＋ 记一条任务</button>
+          <button class="btn" data-action="focus-next">开始下一件</button><button class="btn ghost" data-nav="progress">学情 · 周报</button><button class="btn ghost" data-action="open-recite">背诵必背</button><button class="btn ghost" data-nav="knowledge">解行相应</button><button class="btn ghost" data-action="add-task">＋ 记一条任务</button>
         </div>
       </div>
       <div class="overview-stats">
-        <div class="overview-stat">
-          <span>今日进度</span><b>${p.pct}%</b>
-          <i class="progress-line"><em style="width:${p.pct}%"></em></i>
-          <small>已完成 ${p.done} / ${p.total} 件</small>
-        </div>
-        <div class="overview-stat">
-          <span>下一件</span><b class="stat-text">${next ? ctx.helpers.esc(next.title) : (todayTasks.length ? '今日已收口' : '先加一项')}</b>
-          <small>${next ? (next.startedAt ? '已学 ' + wbTaskSpent(next) + ' 分钟 · 点继续' : (next.minutes || 15) + ' 分钟 · 点开始即计时') : '任务由你定'}</small>
-        </div>
-        <div class="overview-stat">
-          <span>到期复习</span><b>${due.length ? due.length + ' 张' : '无'}</b>
-          <small>${due.length ? '先复习再开新课' : '今天没有到期卡'}</small>
-        </div>
-        <div class="overview-stat">
-          <span>真实题库</span><b class="stat-text">${(ctx.data.quiz && ctx.data.quiz.count) || 0} 题</b>
-          <small>真题 / 导引 / 教材原题 · 自产题隔离</small>
-        </div>
+        <div class="overview-stat"><span>今日进度</span><b>${p.pct}%</b><i class="progress-line"><em style="width:${p.pct}%"></em></i><small>已完成 ${p.done} / ${p.total} 件</small></div>
+        <div class="overview-stat"><span>下一件</span><b class="stat-text">${next ? ctx.helpers.esc(next.title) : (todayTasks.length ? '今日已收口' : '先加一项')}</b><small>${next ? (next.startedAt ? '已学 ' + wbTaskSpent(next) + ' 分钟 · 点继续' : (next.minutes || 15) + ' 分钟 · 点开始即计时') : '任务由你定'}</small></div>
+        <div class="overview-stat"><span>到期复习</span><b>${due.length ? due.length + ' 张' : '无'}</b><small>${due.length ? '先复习再开新课' : '今天没有到期卡'}</small></div>
+        <div class="overview-stat"><span>真实题库</span><b class="stat-text">${(ctx.data.quiz && ctx.data.quiz.count) || 0} 题</b><small>真题 / 导引 / 教材原题 · 自产题隔离</small></div>
       </div>
     </div>
     <div class="dash-bar" id="dashBar"></div>

@@ -396,8 +396,8 @@
     return `
   <section class="page">
     <div class="page-head">
-      <div><div class="kicker">知识库</div><h1>解行相应</h1><div class="sub">选学科 → 点章 → 点节，右侧直接看结构、这一节怎么学、能用的方法和配套资料；考法与答题格式在学科考试栏；语文必背篇目在语文页「必背」分栏，或点右侧「语文 · 必背篇目」直达。</div></div>
-      <div class="actions"><button class="btn small" data-action="open-recite">语文 · 必背篇目</button><a class="btn ghost small" href="#figures">配图库 →</a><span class="pill blue">${subjectCount} 学科</span><span class="pill teal">${boardCount} 板块</span><span class="pill amber">${visibleCards.toLocaleString('zh-CN')} 可见卡</span><span class="pill violet">考试栏可查</span></div>
+      <div><div class="kicker">解行相应 · 学习运行系统（会话机）</div><h1>解行相应</h1><div class="sub">五层闭环：内容事实 → 索引投影 → 会话编排 → 学习执行 → 证据回流。选学科 → 点章 → 点节，右侧直接看结构、这一节怎么学、能用的方法和配套资料；考法与答题格式在学科考试栏；语文必背篇目在语文页「必背」分栏，或点右侧「语文 · 必背篇目」直达。</div></div>
+      <div class="actions"><button class="btn small" data-action="open-recite">语文 · 必背篇目</button><a class="btn ghost small" href="#topic">专题总览 →</a><a class="btn ghost small" href="#figures">配图库 →</a><span class="pill blue">${subjectCount} 学科</span><span class="pill teal">${boardCount} 板块</span><span class="pill amber">${visibleCards.toLocaleString('zh-CN')} 可见卡</span><span class="pill violet">考试栏可查</span></div>
     </div>
     ${knPane(ctx, d)}
     <div class="logic-merge">

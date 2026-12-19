@@ -996,6 +996,26 @@
   ],
   "toolEdges": [
     {
+      "tool": "lab-chem",
+      "mode": "试算",
+      "why": "钠氯铁铝典型反应在化学实验台里按操作与现象核对",
+      "at": [
+        "HX-T-WJ-E01",
+        "HX-T-WJ-E02",
+        "HX-T-WJ-E03"
+      ]
+    },
+    {
+      "tool": "lab-model",
+      "mode": "看图",
+      "why": "常见物质反应式与周期表定位辅助记忆",
+      "at": [
+        "HX-T-WJ-E01",
+        "HX-T-WJ-E02",
+        "HX-T-WJ-E05"
+      ]
+    },
+    {
       "tool": "chem",
       "mode": "变形",
       "why": "按反应类型查反应规律、核对无机转化",

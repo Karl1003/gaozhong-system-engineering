@@ -68,7 +68,7 @@
     });
   }
 
-  var TOOL_FOLD = { ai: 'entry' };
+  var TOOL_FOLD = {};
 
   function toolGroupSeq(groups) {
     var out = [];
@@ -94,7 +94,7 @@
     <button class="tool-open" data-action="open-tool" data-id="${esc(t.id)}">
       <div class="top"><span class="pill teal">${esc(groupLabels[t.group] || t.group)}</span></div>
       <h3>${esc(t.title)}</h3>
-      <p>${t.buttons || 0} 控件${t.folds ? ' · ' + t.folds + ' 分区' : ''}</p>
+      <p>${esc(t.desc || (t.embed ? '交互实验与模型入口' : ((t.buttons || 0) + ' 控件' + (t.folds ? ' · ' + t.folds + ' 分区' : ''))))}</p>
       <div class="meta"><span>${esc(statusLabels[t.status] || t.status)}</span><span>打开 →</span></div>
     </button>
     ${topicUseHtml(t, esc)}
@@ -183,12 +183,17 @@
         ${toolEmbedHtml(activeTool, esc, tools, tools.boards, tools.cards)}
       </section>`;
     }
+    const hasLab = groups5.indexOf('lab') !== -1;
     return `
   <section class="page toolbox-page">
     <div class="page-head">
-      <div><div class="kicker">巧传成范</div><h1>巧传成范</h1><div class="sub">五组一屏看全，常用 8 个直接开；其余按组展开。工具在本页内展开，不跳独立站。</div></div>
+      <div><div class="kicker">巧传成范 · 工具执行系统（调用机）</div><h1>巧传成范</h1><div class="sub">按组一屏看全，常用 8 个直接开；工具与实验室在本页内展开，不跳独立站。学在解行相应，治理在法依程式，三台并列协作。</div></div>
       <div class="actions"><span class="pill teal">${toolCount} 工具</span><span class="pill blue">${groups5.length} 组</span></div>
     </div>
+    ${hasLab ? `<div class="card lab-banner">
+      <div><span class="kicker">实验室与模型 · 成果接入</span><h2>从题目走到实验台，再走进模型</h2><p>物理、化学、生物交互实验台、实验目录、模型工具与元素周期表已进入能力目录，并挂到科学专题与学科入口。</p></div>
+      <div class="actions"><a class="btn small" href="#labkit">进入实验室与模型</a></div>
+    </div>` : ''}
     <div class="tool-group-row">${groupTiles}</div>
     ${activeTool ? toolEmbedHtml(activeTool, esc, tools, tools.boards, tools.cards) : ''}
     <div class="card tool-common-card">
@@ -196,7 +201,7 @@
       <div class="tool-common">${common.map(function (t) { return toolCard(t, esc, groupLabels, statusLabels, pins); }).join('')}</div>
     </div>
     <div class="card tool-rest-card">
-      <div class="section-title"><h2>其余工具</h2><p>按业务组展开；「全部」时五组依次列出</p></div>
+      <div class="section-title"><h2>其余工具</h2><p>按业务组展开；「全部」时 ${groups5.length} 组依次列出</p></div>
       <div class="tool-group-stack">${groupHtml}</div>
     </div>
   </section>`;

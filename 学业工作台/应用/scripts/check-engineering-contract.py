@@ -168,7 +168,18 @@ def main() -> int:
 
     tool_index = json.loads(read(ROOT / "content" / "indexes" / "tool-index.json"))
     tool_count = len(tool_index.get("tools", []))
-    ok(tool_count == 17, "工具 canonical 计数为 17", f"tool-index={tool_count}")
+    ok(tool_count == tool_index.get("total") and tool_count > 0, "工具 canonical 计数与 total 一致", f"tool-index={tool_count} total={tool_index.get('total')}")
+    lab_tools = [t for t in tool_index.get("tools", []) if t.get("group") == "lab"]
+    lab_bad = []
+    for t in lab_tools:
+        embed = t.get("embed")
+        if not embed or not (APP / embed).exists():
+            lab_bad.append(str(t.get("id", "?")))
+    if len(lab_tools) < 5:
+        lab_bad.append(f"lab_tools={len(lab_tools)}")
+    if not (APP / "zones" / "lab" / "LICENSE").exists():
+        lab_bad.append("zones/lab/LICENSE")
+    ok(not lab_bad, "实验室与模型静态资源与许可可定位", "; ".join(lab_bad))
 
     print(f"学业工作台工程契约检查 | version={version} | 模块={len(modules)}")
     for p in PASSES:

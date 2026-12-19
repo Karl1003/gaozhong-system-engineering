@@ -13,7 +13,8 @@
         "应用/scripts/build-map.mjs",
         "应用/scripts/build-subview.mjs",
         "应用/scripts/build-topics.mjs",
-        "应用/scripts/check-budget.mjs"
+        "应用/scripts/check-budget.mjs",
+        "应用/zones/lab/**"
       ],
       "surface": [
         "解行相应",
@@ -21,7 +22,8 @@
         "专题矩阵",
         "考试栏",
         "真实题库",
-        "必背"
+        "必背",
+        "实验室与模型"
       ],
       "gates": [
         "validate-content",
@@ -33,7 +35,7 @@
         {
           "id": "20261217-专题化内容架构",
           "status": "integrated",
-          "note": "20 个 active 专题已进 content/topics 与知识页；U-96 实验室原型待拍板"
+          "note": "20 个 active 专题已进 content/topics 与知识页；实验室与模型开源包已随 V5 落应用 zones/lab，工具化接入巧传成范、科学学科与相关专题（U-96 结案）"
         },
         {
           "id": "20261218-教材OCR复核",
@@ -65,7 +67,8 @@
         "页内助手",
         "真实题库",
         "必背朗读",
-        "设置"
+        "设置",
+        "快捷速记（/ 命令菜单）"
       ],
       "gates": [
         "check-actions",
@@ -129,6 +132,11 @@
           "id": "20261218-P1双核心局部特征方案",
           "status": "integrated",
           "note": "纸/台账降为 archived 局部特征，其余基底归档兼容"
+        },
+        {
+          "id": "20261219-双基底视觉深化",
+          "status": "integrated",
+          "note": "v1.6 双基底深化（冷光 HUD/切角/刻度、苏维埃波二维构成、同心圆角与昼夜核对）已随 V5 并入 styles/bases.css、depth.css、increments.css、soviet.css、settings.js 与风格契约"
         }
       ]
     },
@@ -141,14 +149,18 @@
         "content/knowledge/**",
         "应用/assets/figures/**",
         "应用/assets/audio/**",
-        "应用/vendor/**"
+        "应用/vendor/**",
+        "应用/assets/symbols/**",
+        "应用/zones/lab/**"
       ],
       "surface": [
         "教材原文",
         "配图库",
         "考试栏",
         "必背朗读",
-        "致谢"
+        "致谢",
+        "符号素材",
+        "实验室与模型"
       ],
       "gates": [
         "validate-content",
@@ -180,6 +192,11 @@
           "id": "20261218-音效与BGM使用方案",
           "status": "pending-assets",
           "note": "音频素材来源与授权待补，未入产品"
+        },
+        {
+          "id": "20261219-符号与音频素材整理",
+          "status": "partial",
+          "note": "7 枚符号 SVG 已入 assets/symbols 并清除旧 emoji 兜底；音频候选授权未核，未入 audio 与产品"
         }
       ]
     },
@@ -191,12 +208,15 @@
         "应用/contracts/**",
         "应用/docs/**",
         "../本地AGENTS/接管协议.md",
-        "../本地AGENTS/接手卡.json"
+        "../本地AGENTS/接手卡.json",
+        "应用/zones/lab/LICENSE"
       ],
       "surface": [
         "状态",
         "法依程式",
-        "跨平台接手"
+        "跨平台接手",
+        "三台五层界面（V5）",
+        "跨线成果专题入口"
       ],
       "gates": [
         "check-engineering-contract",
@@ -207,7 +227,7 @@
         {
           "id": "20261211-架构-唯一源与契约",
           "status": "partial",
-          "note": "唯一源与契约缺口按批次收口，模块归属与线路接入表现行"
+          "note": "唯一源与契约缺口按批次收口；V5 已把三台并列 / 15 层 / 19 要素架构投影到侧栏、三台入口页与五层闭环条，四线交付状态在 line-integration 统一登记"
         },
         {
           "id": "20261212-架构-统一性判据",

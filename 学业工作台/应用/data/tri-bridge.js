@@ -52,7 +52,7 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "工具边",
-          "value": 55
+          "value": 66
         },
         {
           "label": "待补工具",
@@ -78,15 +78,15 @@ window.WB_TRI_BRIDGE = {
       "metrics": [
         {
           "label": "工具",
-          "value": 17
+          "value": 22
         },
         {
           "label": "已挂专题的工具",
-          "value": 9
+          "value": 14
         },
         {
           "label": "显式工具边",
-          "value": 55
+          "value": 66
         }
       ]
     },
@@ -155,11 +155,11 @@ window.WB_TRI_BRIDGE = {
       "metrics": [
         {
           "label": "未完成",
-          "value": 51
+          "value": 50
         },
         {
           "label": "已关闭",
-          "value": 14
+          "value": 15
         },
         {
           "label": "专题",
@@ -194,7 +194,7 @@ window.WB_TRI_BRIDGE = {
       "metrics": [
         {
           "label": "工具",
-          "value": 17
+          "value": 22
         },
         {
           "label": "能力",
@@ -259,17 +259,17 @@ window.WB_TRI_BRIDGE = {
       "topicGaps": 693
     },
     "toolbox": {
-      "tools": 17,
-      "toolsWithTopicEdges": 9,
-      "topicEdges": 55,
+      "tools": 22,
+      "toolsWithTopicEdges": 14,
+      "topicEdges": 66,
       "topicNeeds": 5,
       "skills": 25,
       "workflows": 9
     },
     "governance": {
       "gates": 21,
-      "openTasks": 51,
-      "closedTasks": 14,
+      "openTasks": 50,
+      "closedTasks": 15,
       "workflowRuns": 16,
       "workflowFailed": 4,
       "records": 0,
@@ -293,8 +293,8 @@ window.WB_TRI_BRIDGE = {
       "lastOk": true
     },
     "tasks": {
-      "open": 51,
-      "closed": 14
+      "open": 50,
+      "closed": 15
     }
   },
   "gaps": {

@@ -112,18 +112,18 @@
 
 /* ---------- 6. 冷光·合（极光 + HUD + 工程蓝图 + 维度层叠） ---------- */
 [data-base="coldlight"][data-theme="day"] {
-  --bg:#071219; --panel:#0e1b22; --tx:#e8f5f2; --tx2:#a3b8b5; --tx3:#7d9591;
-  --line:#1e3138; --acc:#4fd6c8; --acc2:#7fb8ff; --on:#03100d;
-  --r:2px; --bw:1px; --shadow:0 8px 22px rgba(0,0,0,.30);
-  --grid:.5; --halo:.5; --fd:var(--f-sans); --mut:#0c171d;
-  --hue:178; --depth:.5;
+  --bg:#dce7e9; --panel:#f5f9f9; --tx:#0e242b; --tx2:#32525b; --tx3:#3f5c63;
+  --line:#b3c7cc; --acc:#0a6e68; --acc2:#1f5f9c; --on:#f7fbfb;
+  --r:2px; --bw:1px; --shadow:0 8px 22px rgba(15,45,52,.20);
+  --grid:.45; --halo:.35; --fd:var(--f-sans); --mut:#d4e0e3;
+  --hue:176; --depth:.35;
 }
 [data-base="coldlight"][data-theme="night"] {
-  --bg:#05090d; --panel:#0b141a; --tx:#eaf6f4; --tx2:#9fb5b2; --tx3:#7a9192;
-  --line:#182932; --acc:#5ce0c4; --acc2:#8ec2ff; --on:#04120f;
-  --r:2px; --bw:1px; --shadow:0 10px 26px rgba(0,0,0,.36);
-  --grid:.7; --halo:.7; --fd:var(--f-sans); --mut:#0a1218;
-  --hue:174; --depth:.7;
+  --bg:#02060b; --panel:#061018; --tx:#e7f6f4; --tx2:#92aeaf; --tx3:#6d898d;
+  --line:#132b35; --acc:#3df2d4; --acc2:#6fb4ff; --on:#021310;
+  --r:2px; --bw:1px; --shadow:0 12px 30px rgba(0,0,0,.55);
+  --grid:.7; --halo:.75; --fd:var(--f-sans); --mut:#0a141b;
+  --hue:172; --depth:.7;
 }
 
 /* ---------- 7. 苏维埃波（构成主义海报） ---------- */

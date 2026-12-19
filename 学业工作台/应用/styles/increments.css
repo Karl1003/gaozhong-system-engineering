@@ -751,3 +751,2440 @@ body.fig-lb-open{overflow:hidden}
 .kn-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;align-items:start}
 .kn-figlib{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
 .kn-figlib .pill{text-decoration:none}
+
+/* ============================================================
+   2026-12-19 冷光·机械未来基底深化（几何拼接 / 三维层深 / 光标随动光）
+   只作用于 html[data-base="coldlight"]；苏维埃波保持二维，不读取本段。
+   ============================================================ */
+
+/* 1. 深空底 + 浮出式蓝图网格：网格铺在 body 上，.page 半透明让网格透上来 */
+html[data-base="coldlight"] body {
+  background:
+    radial-gradient(760px circle at var(--mx, 72vw) var(--my, 18vh), color-mix(in srgb, var(--acc) 20%, transparent), transparent 62%),
+    radial-gradient(520px circle at var(--mx, 72vw) var(--my, 18vh), color-mix(in srgb, var(--acc2) 12%, transparent), transparent 66%),
+    linear-gradient(135deg, color-mix(in srgb, var(--acc) 9%, transparent) 0, transparent 44%),
+    linear-gradient(180deg, #07131b 0%, #040b10 56%, #020609 100%);
+  background-attachment: fixed;
+}
+html[data-base="coldlight"] body::before {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--acc) 34%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--acc) 34%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in srgb, var(--acc) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--acc) 14%, transparent) 1px, transparent 1px),
+    radial-gradient(circle, color-mix(in srgb, var(--acc) 65%, transparent) 1px, transparent 1.6px);
+  background-size: 200px 200px, 200px 200px, 40px 40px, 40px 40px, 200px 200px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 99px 99px;
+  opacity: calc(.42 + var(--grid) * .5);
+  -webkit-mask-image: linear-gradient(180deg, #000 0 88%, rgba(0,0,0,.25) 100%);
+  mask-image: linear-gradient(180deg, #000 0 88%, rgba(0,0,0,.25) 100%);
+}
+/* 光标随动聚光：整屏一层柔光贴着 --mx/--my 走，页面半透明时可透进面板 */
+html[data-base="coldlight"] body::after {
+  background:
+    radial-gradient(560px circle at var(--mx, 70vw) var(--my, 16vh), color-mix(in srgb, var(--acc) 24%, transparent), transparent 62%),
+    linear-gradient(105deg, transparent 0 44%, color-mix(in srgb, var(--acc2) 9%, transparent) 50%, transparent 56%);
+  mix-blend-mode: screen;
+  opacity: .9;
+}
+html[data-base="coldlight"] .app { position: relative; z-index: 1; }
+
+/* 2. 底板：半透明装甲板 + 角标；让网格与光标光透上来 */
+html[data-base="coldlight"] .page {
+  background:
+    linear-gradient(to right, color-mix(in srgb, var(--acc) 13%, transparent) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(to bottom, color-mix(in srgb, var(--acc) 13%, transparent) 1px, transparent 1px) 0 0 / 48px 48px,
+    radial-gradient(circle, color-mix(in srgb, var(--acc) 44%, transparent) 1px, transparent 1.4px) 24px 24px / 48px 48px,
+    linear-gradient(180deg, color-mix(in srgb, var(--panel) 64%, transparent) 0%, color-mix(in srgb, #040c11 56%, transparent) 100%);
+  border: 1px solid color-mix(in srgb, var(--acc) 32%, transparent);
+  border-radius: var(--r);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--acc) 26%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, #000 42%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--acc) 5%, transparent),
+    0 30px 70px -34px rgba(0, 0, 0, .95);
+}
+html[data-base="coldlight"] .page::before {
+  inset: 6px;
+  background-size: 26px 2px, 2px 26px, 26px 2px, 2px 26px, 26px 2px, 2px 26px, 26px 2px, 2px 26px;
+  opacity: .95;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--acc) 60%, transparent));
+}
+
+/* 3. 卡片：机械拼板。四角刻度 + 顶沿受光 + 底部挤出层 + 悬停立体抬升 */
+html[data-base="coldlight"] .card,
+html[data-base="coldlight"] .stat,
+html[data-base="coldlight"] .today-panel,
+html[data-base="coldlight"] .shortcut-dock,
+html[data-base="coldlight"] .method-of-day,
+html[data-base="coldlight"] .section-card,
+html[data-base="coldlight"] .tool-card,
+html[data-base="coldlight"] .method-card,
+html[data-base="coldlight"] .board-card,
+html[data-base="coldlight"] .overview-stat {
+  position: relative;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--panel) 96%, #0c1c24) 0%, color-mix(in srgb, #071118 96%, #000) 100%);
+  border: 1px solid color-mix(in srgb, var(--acc) 34%, var(--line));
+  border-left-color: color-mix(in srgb, var(--acc) 62%, var(--line));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--acc) 30%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, #000 46%, transparent),
+    0 8px 0 -4px color-mix(in srgb, #0b2028 88%, transparent),
+    0 16px 0 -8px color-mix(in srgb, var(--acc) 20%, transparent),
+    0 26px 40px -20px rgba(0, 0, 0, .92);
+}
+/* 卡片右侧切角（几何拼块，不是圆角） */
+html[data-base="coldlight"] .card::after,
+html[data-base="coldlight"] .today-panel::after,
+html[data-base="coldlight"] .shortcut-dock::after,
+html[data-base="coldlight"] .method-of-day::after {
+  inset: 0;
+  border: 0;
+  background:
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc)),
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc)),
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc)),
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc));
+  background-size: 16px 2px, 2px 16px, 16px 2px, 2px 16px, 16px 2px, 2px 16px, 16px 2px, 2px 16px;
+  background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom;
+  background-repeat: no-repeat;
+  opacity: .82;
+  pointer-events: none;
+}
+/* 受光面：光标所在处的局部冷光 + 左上斜向高光条 */
+html[data-base="coldlight"] .card::before,
+html[data-base="coldlight"] .overview-stat::before,
+html[data-base="coldlight"] .pin-tile::before,
+html[data-base="coldlight"] .today-panel::before,
+html[data-base="coldlight"] .shortcut-dock::before {
+  content: "";
+  position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--acc) 58%, transparent);
+  background:
+    radial-gradient(360px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--acc) 26%, transparent), transparent 46%),
+    linear-gradient(112deg, color-mix(in srgb, var(--acc2) 12%, transparent) 0 12%, transparent 12.5% 100%);
+  opacity: 1;
+}
+html[data-base="coldlight"] .card:hover,
+html[data-base="coldlight"] .today-panel:hover,
+html[data-base="coldlight"] .tool-card:hover,
+html[data-base="coldlight"] .method-card:hover,
+html[data-base="coldlight"] .board-card:hover,
+html[data-base="coldlight"] .overview-stat:hover {
+  border-color: color-mix(in srgb, var(--acc) 68%, var(--line));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--acc) 46%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, #000 40%, transparent),
+    0 10px 0 -4px color-mix(in srgb, #0d2731 92%, transparent),
+    0 20px 0 -8px color-mix(in srgb, var(--acc) 30%, transparent),
+    0 34px 54px -18px rgba(0, 0, 0, .96),
+    0 0 34px -8px color-mix(in srgb, var(--acc) 34%, transparent);
+}
+
+/* 4. 总览英雄区：折线装甲板 + 斜切面 + 右侧数据切片 */
+html[data-base="coldlight"] .overview-hero,
+html[data-base="coldlight"] .hero,
+html[data-base="coldlight"] .periodic-hero {
+  background:
+    linear-gradient(118deg, transparent 0 61.5%, color-mix(in srgb, var(--acc) 18%, transparent) 61.5% 63%, transparent 63% 100%),
+    linear-gradient(118deg, transparent 0 72%, color-mix(in srgb, var(--acc2) 12%, transparent) 72% 78%, transparent 78% 100%),
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--acc) 7%, transparent) 0 1px, transparent 1px 10px),
+    radial-gradient(70% 130% at 88% 0%, color-mix(in srgb, var(--acc2) 20%, transparent), transparent 62%),
+    linear-gradient(180deg, #0f222c 0%, #0a1720 58%, #07121a 100%);
+  border: 1px solid color-mix(in srgb, var(--acc) 42%, var(--line));
+  border-left: 3px solid var(--acc);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--acc) 40%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, #000 42%, transparent),
+    0 28px 60px -26px rgba(0, 0, 0, .95);
+}
+html[data-base="coldlight"] .overview-hero::before,
+html[data-base="coldlight"] .hero::before,
+html[data-base="coldlight"] .periodic-hero::before {
+  inset: 10px;
+  background-image:
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc)),
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc)),
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc)),
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc));
+  background-size: 24px 2px, 2px 24px, 24px 2px, 2px 24px, 24px 2px, 2px 24px, 24px 2px, 2px 24px;
+  background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom;
+  background-repeat: no-repeat;
+  opacity: .95;
+}
+html[data-base="coldlight"] .overview-hero::after {
+  left: auto; right: 26px; top: 26px; bottom: auto; width: 120px; height: 40px;
+  background:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--acc) 70%, transparent) 0 2px, transparent 2px 10px),
+    linear-gradient(90deg, color-mix(in srgb, var(--acc) 20%, transparent), transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 26%);
+  opacity: .8;
+  border-radius: 0;
+}
+html[data-base="coldlight"] .overview-copy h1 {
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-shadow: 0 0 30px color-mix(in srgb, var(--acc) 36%, transparent);
+}
+html[data-base="coldlight"] .overview-copy .kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 3px 10px;
+  border: 1px solid color-mix(in srgb, var(--acc) 46%, var(--line));
+  background: color-mix(in srgb, var(--acc) 10%, transparent);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+  color: var(--acc);
+}
+html[data-base="coldlight"] .overview-stats {
+  background: color-mix(in srgb, #061017 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--acc) 40%, var(--line));
+  box-shadow: 6px 6px 0 -2px color-mix(in srgb, var(--acc) 22%, transparent), 0 18px 30px -18px rgba(0,0,0,.9);
+}
+html[data-base="coldlight"] .overview-stat {
+  background: color-mix(in srgb, #07141c 94%, transparent);
+  box-shadow: none;
+  border: 0;
+  border-left: 2px solid color-mix(in srgb, var(--acc) 55%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--acc) 22%, var(--line));
+}
+html[data-base="coldlight"] .overview-stat::after { display: none; }
+html[data-base="coldlight"] .overview-stat > b {
+  color: var(--acc);
+  text-shadow: 0 0 16px color-mix(in srgb, var(--acc) 42%, transparent);
+}
+
+/* 5. 标题与眉标：斜切铭牌 */
+html[data-base="coldlight"] .page-head {
+  border-bottom: 1px solid color-mix(in srgb, var(--acc) 40%, transparent);
+  padding-bottom: 12px;
+}
+html[data-base="coldlight"] .page-head::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 4px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--acc) 62%, transparent) 0 2px, transparent 2px 14px);
+  -webkit-mask-image: linear-gradient(90deg, #000 0 44%, transparent 92%);
+  mask-image: linear-gradient(90deg, #000 0 44%, transparent 92%);
+  opacity: .7;
+}
+html[data-base="coldlight"] .section-title h2 {
+  display: inline-flex; align-items: center;
+  padding: 3px 20px 3px 14px;
+  border-left: 3px solid var(--acc);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--acc) 20%, transparent) 0 78%, transparent 78%);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+}
+html[data-base="coldlight"] .section-title h2::before {
+  width: 7px; height: 14px; margin-right: 9px;
+  background: var(--acc);
+  transform: skewX(-24deg);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--acc) 60%, transparent);
+}
+
+/* 6. 侧栏与顶栏：装甲条 + 刻度轨 + 状态灯 */
+html[data-base="coldlight"] .rail {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, #0d1c25 94%, transparent), color-mix(in srgb, #071119 94%, transparent));
+  border: 1px solid color-mix(in srgb, var(--acc) 34%, var(--line));
+  border-top: 3px solid var(--acc);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--acc) 20%, transparent), 0 20px 44px -26px rgba(0,0,0,.95);
+}
+html[data-base="coldlight"] .brand b::after {
+  content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 7px;
+  background: var(--acc); box-shadow: 0 0 8px var(--acc);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  animation: wbColdPulse 2.6s steps(2, end) infinite;
+}
+html[data-base="coldlight"] .nav button {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+}
+html[data-base="coldlight"] .nav button.active {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 26%, transparent), color-mix(in srgb, var(--acc) 8%, transparent));
+  border-color: color-mix(in srgb, var(--acc) 52%, transparent);
+  color: var(--tx);
+  box-shadow: inset 3px 0 0 var(--acc), 0 0 22px -8px var(--acc);
+}
+html[data-base="coldlight"] .topbar {
+  background: linear-gradient(180deg, color-mix(in srgb, #0c1a23 92%, transparent), color-mix(in srgb, #08141c 92%, transparent));
+  border-bottom: 1px solid color-mix(in srgb, var(--acc) 50%, var(--line));
+  box-shadow: 0 10px 30px -18px rgba(0,0,0,.9);
+}
+html[data-base="coldlight"] .search {
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+  background-color: color-mix(in srgb, #061018 90%, transparent);
+}
+
+/* 7. 按钮与标签：切角键帽，机械按键 */
+html[data-base="coldlight"] .btn {
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  border: 1px solid color-mix(in srgb, var(--acc) 62%, var(--line));
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--acc) 24%, #0a1a22), color-mix(in srgb, var(--acc) 8%, #061017));
+  color: var(--tx);
+  font-family: var(--f-mono), var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 14%, transparent), inset 0 -2px 0 color-mix(in srgb, #000 38%, transparent);
+  transition: transform .18s cubic-bezier(.16,1,.3,1), background .18s linear, box-shadow .18s linear, border-color .18s linear;
+}
+html[data-base="coldlight"] .btn:hover {
+  border-color: var(--acc);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--acc) 42%, #0c2029), color-mix(in srgb, var(--acc) 18%, #07131b));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 22%, transparent), 0 0 20px -4px color-mix(in srgb, var(--acc) 62%, transparent);
+  transform: translateY(-1px);
+}
+html[data-base="coldlight"] .btn.ghost {
+  background: color-mix(in srgb, #0a1720 74%, transparent);
+  color: var(--tx2);
+}
+html[data-base="coldlight"] .btn.ghost:hover { color: var(--tx); background: color-mix(in srgb, var(--acc) 16%, #0a1720); }
+html[data-base="coldlight"] .pill {
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+  border: 1px solid color-mix(in srgb, var(--acc) 42%, var(--line));
+  background: color-mix(in srgb, var(--acc) 10%, transparent);
+  color: var(--tx2);
+  padding-right: 11px;
+}
+html[data-base="coldlight"] input,
+html[data-base="coldlight"] select,
+html[data-base="coldlight"] textarea {
+  border-radius: 0;
+  background-color: color-mix(in srgb, #050f15 84%, transparent);
+  border: 1px solid color-mix(in srgb, var(--acc) 36%, var(--line));
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.55);
+}
+html[data-base="coldlight"] input:focus,
+html[data-base="coldlight"] select:focus,
+html[data-base="coldlight"] textarea:focus {
+  border-color: var(--acc);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.5), 0 0 0 2px color-mix(in srgb, var(--acc) 24%, transparent);
+}
+
+/* 8. 读数与进度：分段刻度 */
+html[data-base="coldlight"] .progress,
+html[data-base="coldlight"] .pg-meter,
+html[data-base="coldlight"] .pg-taskbar {
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--acc) 22%, transparent) 0 6px, transparent 6px 9px) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc) 34%, var(--line));
+}
+html[data-base="coldlight"] .progress i,
+html[data-base="coldlight"] .pg-meter i {
+  background: repeating-linear-gradient(90deg, var(--acc) 0 6px, transparent 6px 9px) !important;
+}
+html[data-base="coldlight"] table th {
+  background: color-mix(in srgb, var(--acc) 12%, transparent);
+  border-bottom: 2px solid color-mix(in srgb, var(--acc) 48%, var(--line));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+html[data-base="coldlight"] table tr:hover td { background: color-mix(in srgb, var(--acc) 7%, transparent); }
+
+/* 9. 光标：机械准星 + 四向刻度；彗尾层补一条垂直基准线 */
+html[data-base="coldlight"] .ui-cursor {
+  position: fixed; left: -99px; top: -99px; z-index: 9997; width: 0; height: 0; pointer-events: none;
+  opacity: 0; transition: opacity .16s ease;
+}
+html[data-base="coldlight"] .ui-cursor.on { opacity: 1; }
+html[data-base="coldlight"] .ui-cursor::before,
+html[data-base="coldlight"] .ui-cursor::after {
+  content: ""; position: absolute; left: 0; top: 0; pointer-events: none;
+}
+html[data-base="coldlight"] .ui-cursor::before {
+  width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border: 0;
+  background:
+    linear-gradient(var(--acc), var(--acc)) center / 100% 1px no-repeat,
+    linear-gradient(var(--acc), var(--acc)) center / 1px 100% no-repeat;
+  -webkit-mask-image: radial-gradient(circle at center, transparent 0 9px, #000 9.5px);
+  mask-image: radial-gradient(circle at center, transparent 0 9px, #000 9.5px);
+  opacity: .55;
+  transition: width .16s ease, height .16s ease, margin .16s ease, opacity .16s ease;
+}
+html[data-base="coldlight"] .ui-cursor::after {
+  width: 12px; height: 12px; margin: -6px 0 0 -6px;
+  border: 1px solid var(--acc);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--acc) 70%, transparent), inset 0 0 6px color-mix(in srgb, var(--acc) 30%, transparent);
+  transform: rotate(45deg);
+  transition: transform .18s ease, border-color .18s ease;
+}
+html[data-base="coldlight"] .ui-cursor.grow::before { width: 54px; height: 54px; margin: -27px 0 0 -27px; opacity: .95; }
+html[data-base="coldlight"] .ui-cursor.grow::after { transform: rotate(45deg) scale(1.5); border-color: var(--acc2); }
+html[data-base="coldlight"] #cursorFx { z-index: 9998; mix-blend-mode: screen; opacity: .95; }
+html[data-base="coldlight"] #cursorFx .cur-ring {
+  width: 26px; height: 26px; margin: -13px 0 0 -13px;
+  border-color: color-mix(in srgb, var(--acc) 85%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--acc) 55%, transparent);
+  border-radius: 2px;
+  transform-origin: center;
+  rotate: 45deg;
+}
+html[data-base="coldlight"] #cursorFx.is-hit .cur-ring {
+  width: 40px; height: 40px; margin: -20px 0 0 -20px;
+}
+
+/* 10. 动效：全息扫掠、状态灯、标题入场（均受 reduced-motion / .fx-off 管） */
+@keyframes wbColdPulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes wbColdSheen {
+  0% { background-position: -160% 0, 0 0; }
+  60%, 100% { background-position: 240% 0, 0 0; }
+}
+@keyframes wbColdScan {
+  0% { transform: translateY(-100%); opacity: 0; }
+  12% { opacity: .55; }
+  100% { transform: translateY(2400%); opacity: 0; }
+}
+@keyframes wbColdGlow {
+  0% { text-shadow: 0 0 0 transparent; }
+  45% { text-shadow: 0 0 30px color-mix(in srgb, var(--acc) 78%, transparent), 0 0 8px color-mix(in srgb, #fff 35%, transparent); }
+  100% { text-shadow: 0 0 18px color-mix(in srgb, var(--acc) 36%, transparent); }
+}
+html[data-base="coldlight"] body.wb-kinetic .page-head h1,
+html[data-base="coldlight"] body.wb-kinetic .overview-copy h1 {
+  animation: wbColdGlow 2.4s cubic-bezier(.16, 1, .3, 1) .15s 1 both;
+}
+html[data-base="coldlight"] body.wb-kinetic .overview-hero .overview-copy::after {
+  content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--acc) 80%, transparent), transparent);
+  box-shadow: 0 0 12px var(--acc);
+  opacity: 0;
+  animation: wbColdScan 3.4s linear 1.4s 2;
+}
+html[data-base="coldlight"] .overview-copy { position: relative; }
+html[data-base="coldlight"] .rail-foot { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%); }
+
+@media (max-width: 760px) {
+  html[data-base="coldlight"] .page::before { inset: 4px; }
+  html[data-base="coldlight"] .overview-hero::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce), (html.fx-off) {
+  html[data-base="coldlight"] .brand b::after,
+  html[data-base="coldlight"] body.wb-kinetic .page-head h1,
+  html[data-base="coldlight"] body.wb-kinetic .overview-copy h1 { animation: none !important; }
+  html[data-base="coldlight"] body.wb-kinetic .overview-hero .overview-copy::after { display: none !important; }
+}
+/* 光标准星在减弱动态下只去掉过渡，保留静态跟手反馈（不消失） */
+@media (prefers-reduced-motion: reduce) {
+  html[data-base] .ui-cursor,
+  html[data-base] .ui-cursor::before,
+  html[data-base] .ui-cursor::after { transition: none !important; animation: none !important; }
+}
+html[data-base="coldlight"] body.wb-cursor-on,
+html[data-base="soviet"] body.wb-cursor-on { cursor: auto; }
+
+/* ============================================================
+   2026-12-19 冷光·整体机械化（宏观结构层，不改动效与三维分层）
+   整页底盘 → 侧栏机架 → 顶栏槽轨 → 装甲英雄区 → 核心徽标 → 分区条 → 卡片模块
+   ============================================================ */
+
+/* 1. 底盘：外框装甲 + 左侧结构轨 + 大尺度斜梁 + 蓝图网格 */
+html[data-base="coldlight"] .page {
+  border-left: 3px solid color-mix(in srgb, var(--acc) 72%, var(--line));
+  border-top-color: color-mix(in srgb, var(--acc) 55%, var(--line));
+  outline: 1px solid color-mix(in srgb, var(--acc) 20%, transparent);
+  outline-offset: 5px;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--acc) 18%, transparent) 0 2px, transparent 2px) 18px 0 / 2px 100% no-repeat,
+    linear-gradient(90deg, transparent 0 60%, color-mix(in srgb, var(--acc) 8%, transparent) 60% 100%),
+    repeating-linear-gradient(118deg, transparent 0 132px, color-mix(in srgb, var(--acc) 5%, transparent) 132px 133px),
+    linear-gradient(to right, color-mix(in srgb, var(--acc) 13%, transparent) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(to bottom, color-mix(in srgb, var(--acc) 13%, transparent) 1px, transparent 1px) 0 0 / 48px 48px,
+    radial-gradient(circle, color-mix(in srgb, var(--acc) 44%, transparent) 1px, transparent 1.4px) 24px 24px / 48px 48px,
+    linear-gradient(180deg, color-mix(in srgb, var(--panel) 64%, transparent) 0%, color-mix(in srgb, #040c11 56%, transparent) 100%);
+}
+html[data-base="coldlight"] .app::before,
+html[data-base="coldlight"] .app::after {
+  width: 42px; height: 42px; opacity: .95;
+  border-color: color-mix(in srgb, var(--acc) 76%, transparent);
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--acc) 36%, transparent));
+}
+html[data-base="coldlight"] .app::before { left: 9px; top: 9px; border-left-width: 3px; border-top-width: 3px; }
+html[data-base="coldlight"] .app::after { right: 9px; bottom: 9px; border-right-width: 3px; border-bottom-width: 3px; }
+
+/* 2. 侧栏机架：横向拼缝 + 左右立轨 + 品牌模块斜切 + 导航装甲条 */
+html[data-base="coldlight"] .rail {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 47px, color-mix(in srgb, var(--acc) 10%, transparent) 47px 48px),
+    linear-gradient(90deg, color-mix(in srgb, var(--acc) 7%, transparent) 0, transparent 26%),
+    linear-gradient(180deg, color-mix(in srgb, #0d1c25 94%, transparent), color-mix(in srgb, #071119 94%, transparent));
+  border-left: 2px solid color-mix(in srgb, var(--acc) 46%, var(--line));
+  border-right: 2px solid color-mix(in srgb, var(--acc) 34%, var(--line));
+}
+html[data-base="coldlight"] .brand {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 14%, transparent), transparent 66%);
+  box-shadow: inset 4px 0 0 var(--acc);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+html[data-base="coldlight"] .nav button {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 7%, transparent), transparent 72%);
+  border-left: 2px solid color-mix(in srgb, var(--acc) 24%, transparent);
+}
+html[data-base="coldlight"] .nav button:hover {
+  border-left-color: color-mix(in srgb, var(--acc) 70%, transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 13%, transparent), transparent 76%);
+}
+html[data-base="coldlight"] .nav button.active {
+  border-left: 3px solid var(--acc);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 34%, transparent), color-mix(in srgb, var(--acc) 10%, transparent) 72%, transparent);
+}
+
+/* 3. 顶栏：格栅槽轨 + 加厚承力下沿 */
+html[data-base="coldlight"] .topbar {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 31px, color-mix(in srgb, var(--acc) 8%, transparent) 31px 32px),
+    linear-gradient(180deg, color-mix(in srgb, #0e2029 94%, transparent), color-mix(in srgb, #08141c 94%, transparent));
+  border-bottom: 2px solid color-mix(in srgb, var(--acc) 55%, var(--line));
+  box-shadow: 0 8px 0 -4px color-mix(in srgb, var(--acc) 12%, transparent), 0 18px 34px -18px rgba(0, 0, 0, .92);
+}
+
+/* 4. 英雄区：八边切角装甲 + 大斜面分块 + 底缘刻度轨 */
+html[data-base="coldlight"] .overview-hero,
+html[data-base="coldlight"] .hero,
+html[data-base="coldlight"] .periodic-hero {
+  clip-path: polygon(12px 0, calc(100% - 28px) 0, 100% 28px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 28px 100%, 0 calc(100% - 28px), 0 12px);
+  background:
+    linear-gradient(112deg, transparent 0 34%, color-mix(in srgb, var(--acc) 10%, transparent) 34% 34.7%, transparent 34.7% 100%),
+    linear-gradient(112deg, transparent 0 52%, color-mix(in srgb, var(--acc) 7%, transparent) 52% 54%, transparent 54% 100%),
+    linear-gradient(112deg, transparent 0 61.5%, color-mix(in srgb, var(--acc) 24%, transparent) 61.5% 63%, transparent 63% 100%),
+    linear-gradient(112deg, transparent 0 72%, color-mix(in srgb, var(--acc2) 17%, transparent) 72% 79%, transparent 79% 100%),
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--acc) 8%, transparent) 0 1px, transparent 1px 10px),
+    radial-gradient(70% 130% at 88% 0%, color-mix(in srgb, var(--acc2) 26%, transparent), transparent 62%),
+    linear-gradient(180deg, #102632 0%, #0a1821 58%, #07131b 100%);
+  border-top: 1px solid color-mix(in srgb, var(--acc) 60%, var(--line));
+  border-bottom: 2px solid color-mix(in srgb, var(--acc) 42%, var(--line));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--acc) 55%, transparent),
+    inset 0 -12px 0 color-mix(in srgb, var(--acc) 7%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, #000 48%, transparent),
+    0 30px 62px -26px rgba(0, 0, 0, .96);
+  filter: drop-shadow(0 16px 18px rgba(0, 0, 0, .55));
+}
+html[data-base="coldlight"] .overview-hero::before,
+html[data-base="coldlight"] .hero::before,
+html[data-base="coldlight"] .periodic-hero::before {
+  inset: 12px;
+  background-image:
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc)),
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc)),
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc)),
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc)),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--acc) 58%, transparent) 0 2px, transparent 2px 12px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--acc) 38%, transparent) 0 1px, transparent 1px 8px);
+  background-size: 28px 2px, 2px 28px, 28px 2px, 2px 28px, 28px 2px, 2px 28px, 28px 2px, 2px 28px, 140px 4px, 100px 3px;
+  background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom, right 6px bottom 6px, right 6px top 6px;
+  background-repeat: no-repeat;
+  opacity: 1;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--acc) 50%, transparent));
+}
+html[data-base="coldlight"] .overview-hero::after {
+  right: 20px; top: 18px; width: 142px; height: 44px;
+  opacity: .9;
+}
+
+/* 5. 主视觉核心徽标：读数台左侧的几何核心（六边形切面 + 刻度 + 菱形芯） */
+html[data-base="coldlight"] .overview-stats { position: relative; overflow: visible; }
+html[data-base="coldlight"] .overview-stats::before {
+  content: ""; position: absolute; left: -162px; top: 50%; width: 140px; height: 140px;
+  transform: translateY(-50%); z-index: 0; pointer-events: none;
+  background: var(--acc);
+  -webkit-mask: url("../assets/symbols/coldlight-core.png") center / contain no-repeat;
+  mask: url("../assets/symbols/coldlight-core.png") center / contain no-repeat;
+  opacity: .64;
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--acc) 46%, transparent));
+}
+/* 读数格：右上切角 + 底缘刻度 + 左上角标 */
+html[data-base="coldlight"] .overview-stat {
+  position: relative;
+  border-left-width: 3px;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 14px, color-mix(in srgb, var(--acc) 8%, transparent) 14px 15px) left bottom / 100% 9px no-repeat,
+    color-mix(in srgb, #07141c 94%, transparent);
+}
+html[data-base="coldlight"] .overview-stat::after {
+  content: ""; display: block !important; position: absolute; right: 0; top: 0; width: 16px; height: 16px; pointer-events: none;
+  background: linear-gradient(225deg, color-mix(in srgb, var(--acc) 88%, transparent) 0 48%, transparent 50%);
+}
+
+/* 6. 分区条：模块铭牌 + 格栅右段；拖动条作承力梁 */
+html[data-base="coldlight"] .dash-head {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 34px, color-mix(in srgb, var(--acc) 9%, transparent) 34px 35px) right 0 bottom 0 / 48% 100% no-repeat,
+    linear-gradient(90deg, color-mix(in srgb, var(--acc) 22%, transparent), color-mix(in srgb, var(--acc) 6%, transparent) 28%, transparent 64%);
+  border-left: 3px solid var(--acc);
+  border-bottom: 1px solid color-mix(in srgb, var(--acc) 34%, var(--line));
+  padding: 4px 10px 4px 12px;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--acc) 24%, transparent);
+}
+html[data-base="coldlight"] .dash-bar {
+  border-left: 3px solid var(--acc);
+  padding-left: 12px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 10%, transparent), transparent 55%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
+}
+
+/* 7. 面板模块：顶沿红色轨条 + 底缘散热格栅 + 更强的角标装甲 */
+html[data-base="coldlight"] .card,
+html[data-base="coldlight"] .stat,
+html[data-base="coldlight"] .today-panel,
+html[data-base="coldlight"] .shortcut-dock,
+html[data-base="coldlight"] .section-card,
+html[data-base="coldlight"] .tool-card,
+html[data-base="coldlight"] .method-card,
+html[data-base="coldlight"] .board-card {
+  border-top-color: color-mix(in srgb, var(--acc) 56%, var(--line));
+  background:
+    linear-gradient(90deg, var(--acc) 0 76px, color-mix(in srgb, var(--acc) 32%, transparent) 76px 96px, transparent 96px) left top / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--acc) 44%, transparent) 0 2px, transparent 2px 8px) right 10px bottom 7px / 88px 5px no-repeat,
+    linear-gradient(180deg, color-mix(in srgb, var(--panel) 96%, #0c1c24) 0%, color-mix(in srgb, #071118 96%, #000) 100%);
+}
+html[data-base="coldlight"] .card::after,
+html[data-base="coldlight"] .today-panel::after,
+html[data-base="coldlight"] .shortcut-dock::after,
+html[data-base="coldlight"] .method-of-day::after {
+  background-size: 22px 2px, 2px 22px, 22px 2px, 2px 22px, 22px 2px, 2px 22px, 22px 2px, 2px 22px;
+  opacity: 1;
+}
+html[data-base="coldlight"] .section-title h2 {
+  border-left-width: 4px;
+  background:
+    repeating-linear-gradient(105deg, transparent 0 9px, color-mix(in srgb, var(--acc) 12%, transparent) 9px 10px) 0 0 / 60% 100% no-repeat,
+    linear-gradient(100deg, color-mix(in srgb, var(--acc) 24%, transparent) 0 78%, transparent 78%);
+}
+html[data-base="coldlight"] .section-title h2::before {
+  width: 9px; height: 16px;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--acc) 66%, transparent);
+}
+
+/* 8. 主按钮：斜向警示纹理 + 切角键帽 */
+html[data-base="coldlight"] body .btn.primary:not(.ghost) {
+  background:
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--acc) 10%, transparent) 0 6px, transparent 6px 12px),
+    linear-gradient(180deg, color-mix(in srgb, var(--acc) 42%, #0c2029), color-mix(in srgb, var(--acc) 20%, #07131b));
+  border-color: color-mix(in srgb, var(--acc) 85%, var(--line));
+}
+
+@media (max-width: 1200px) {
+  html[data-base="coldlight"] .overview-stats::before { display: none; }
+}
+@media (max-width: 760px) {
+  html[data-base="coldlight"] .page { outline-offset: 2px; }
+  html[data-base="coldlight"] .overview-hero::before { background-size: 18px 2px, 2px 18px, 18px 2px, 2px 18px, 18px 2px, 2px 18px, 18px 2px, 2px 18px, 80px 3px, 60px 2px; }
+}
+
+/* 中等宽度（981–1380）：读数格收紧字号与间距，避免「下一件 / 真实题库」标签被省略 */
+@media (max-width: 1380px) and (min-width: 981px) {
+  html[data-base="coldlight"] .overview-stat,
+  html[data-base="soviet"] .overview-stat { padding: 8px 9px; gap: 2px 8px; }
+  html[data-base="coldlight"] .overview-stat > span,
+  html[data-base="soviet"] .overview-stat > span { font-size: 10px; letter-spacing: .03em; }
+  html[data-base="coldlight"] .overview-stat > b,
+  html[data-base="soviet"] .overview-stat > b,
+  html[data-base="coldlight"] .overview-stat > b.stat-text,
+  html[data-base="soviet"] .overview-stat > b.stat-text { font-size: 14px; }
+}
+
+/* ============================================================
+   2026-12-19 第三轮：冷光昼夜分型 + 金属质感；苏维埃波昂扬化；速记 / 菜单（Notion 式）
+   ============================================================ */
+
+/* ---------- A. 冷光·昼间：冷银白昼工业舱（浅色金属 + 深墨字 + 硬朗切角） ---------- */
+html[data-base="coldlight"][data-theme="day"] body {
+  background:
+    radial-gradient(720px circle at var(--mx, 72vw) var(--my, 18vh), rgba(255, 255, 255, .8), transparent 62%),
+    linear-gradient(135deg, rgba(10, 110, 104, .08) 0, transparent 42%),
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, .38) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #f2f6f7 0%, #dbe6e8 55%, #c8d7da 100%);
+}
+html[data-base="coldlight"][data-theme="day"] body::before {
+  background-image:
+    linear-gradient(to right, rgba(10, 110, 104, .22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 110, 104, .22) 1px, transparent 1px),
+    linear-gradient(to right, rgba(10, 110, 104, .09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 110, 104, .09) 1px, transparent 1px),
+    radial-gradient(circle, rgba(10, 110, 104, .44) 1px, transparent 1.4px);
+  opacity: calc(.28 + var(--grid) * .4);
+}
+html[data-base="coldlight"][data-theme="day"] body::after {
+  background:
+    radial-gradient(560px circle at var(--mx, 70vw) var(--my, 16vh), rgba(10, 110, 104, .12), transparent 62%),
+    linear-gradient(105deg, transparent 0 42%, rgba(255, 255, 255, .62) 50%, transparent 58%);
+  mix-blend-mode: normal;
+  opacity: .8;
+}
+html[data-base="coldlight"][data-theme="day"] .page {
+  border-left: 3px solid var(--acc);
+  border-top-color: rgba(10, 110, 104, .55);
+  outline: 1px solid rgba(10, 110, 104, .26);
+  outline-offset: 5px;
+  background:
+    linear-gradient(90deg, rgba(10, 110, 104, .32) 0 2px, transparent 2px) 18px 0 / 2px 100% no-repeat,
+    linear-gradient(90deg, transparent 0 60%, rgba(31, 95, 156, .06) 60% 100%),
+    repeating-linear-gradient(90deg, rgba(15, 40, 48, .028) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(118deg, transparent 0 132px, rgba(10, 110, 104, .055) 132px 133px),
+    linear-gradient(to right, rgba(10, 110, 104, .09) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(to bottom, rgba(10, 110, 104, .09) 1px, transparent 1px) 0 0 / 48px 48px,
+    radial-gradient(circle, rgba(10, 110, 104, .34) 1px, transparent 1.4px) 24px 24px / 48px 48px,
+    linear-gradient(180deg, rgba(252, 254, 254, .95), rgba(222, 233, 236, .95));
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 0 0 1px rgba(15, 55, 64, .12),
+    0 24px 54px -30px rgba(14, 42, 50, .48);
+}
+html[data-base="coldlight"][data-theme="day"] .app::before,
+html[data-base="coldlight"][data-theme="day"] .app::after {
+  border-color: rgba(10, 110, 104, .7);
+  filter: drop-shadow(0 2px 2px rgba(255, 255, 255, .8));
+}
+html[data-base="coldlight"][data-theme="day"] .rail {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 47px, rgba(13, 48, 56, .1) 47px 48px),
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, .55) 0 1px, transparent 1px 4px),
+    linear-gradient(90deg, rgba(10, 110, 104, .07) 0, transparent 30%),
+    linear-gradient(180deg, #f8fbfb 0%, #e2ecee 46%, #cededf 100%);
+  border-left: 2px solid rgba(10, 110, 104, .55);
+  border-right: 2px solid rgba(10, 110, 104, .32);
+  box-shadow: inset 0 1px 0 #fff, 0 14px 26px -18px rgba(17, 45, 52, .45);
+}
+html[data-base="coldlight"][data-theme="day"] .brand {
+  background: linear-gradient(90deg, rgba(10, 110, 104, .15), transparent 68%);
+  box-shadow: inset 4px 0 0 var(--acc), 0 3px 0 -1px rgba(10, 110, 104, .18);
+}
+html[data-base="coldlight"][data-theme="day"] .brand-mark {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 2px 5px rgba(10, 60, 62, .25);
+}
+html[data-base="coldlight"][data-theme="day"] .nav button {
+  background: linear-gradient(90deg, rgba(10, 110, 104, .08), transparent 74%);
+  border-left: 2px solid rgba(10, 110, 104, .26);
+  color: var(--tx2);
+}
+html[data-base="coldlight"][data-theme="day"] .nav button:hover {
+  border-left-color: var(--acc);
+  background: linear-gradient(90deg, rgba(10, 110, 104, .15), transparent 78%);
+  color: var(--tx);
+}
+html[data-base="coldlight"][data-theme="day"] .nav button.active {
+  border-left: 3px solid var(--acc);
+  background: linear-gradient(90deg, rgba(10, 110, 104, .22), rgba(10, 110, 104, .06) 72%, transparent);
+  color: var(--tx);
+  box-shadow: inset 3px 0 0 var(--acc), 0 4px 10px -6px rgba(10, 110, 104, .5);
+}
+html[data-base="coldlight"][data-theme="day"] .topbar {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 31px, rgba(10, 110, 104, .08) 31px 32px),
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, .6) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #fcfefe 0%, #e5eff1 55%, #d1dfe2 100%);
+  border-bottom: 2px solid rgba(10, 110, 104, .58);
+  box-shadow: 0 8px 0 -4px rgba(10, 110, 104, .14), 0 16px 30px -20px rgba(15, 42, 50, .5);
+}
+html[data-base="coldlight"][data-theme="day"] .search {
+  background-color: #fbfdfd;
+  border: 1px solid rgba(10, 110, 104, .46);
+  box-shadow: inset 0 1px 3px rgba(17, 45, 52, .16);
+}
+html[data-base="coldlight"][data-theme="day"] .overview-hero,
+html[data-base="coldlight"][data-theme="day"] .hero,
+html[data-base="coldlight"][data-theme="day"] .periodic-hero {
+  background:
+    linear-gradient(112deg, transparent 0 34%, rgba(10, 110, 104, .12) 34% 34.8%, transparent 34.8% 100%),
+    linear-gradient(112deg, transparent 0 52%, rgba(255, 255, 255, .62) 52% 54%, transparent 54% 100%),
+    linear-gradient(112deg, transparent 0 61.5%, rgba(10, 110, 104, .28) 61.5% 63%, transparent 63% 100%),
+    linear-gradient(112deg, transparent 0 72%, rgba(31, 95, 156, .16) 72% 79%, transparent 79% 100%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .55) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(135deg, rgba(10, 110, 104, .07) 0 1px, transparent 1px 10px),
+    radial-gradient(70% 130% at 88% 0%, rgba(31, 95, 156, .17), transparent 62%),
+    linear-gradient(180deg, #fdfefe 0%, #e3edef 52%, #c9d8dc 100%);
+  border-top: 2px solid rgba(10, 110, 104, .6);
+  border-left: 4px solid var(--acc);
+  border-bottom: 3px solid rgba(10, 110, 104, .42);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -12px 0 rgba(10, 110, 104, .07),
+    inset 0 0 0 1px rgba(15, 55, 64, .18),
+    0 24px 48px -24px rgba(17, 45, 52, .5);
+  filter: drop-shadow(0 12px 14px rgba(17, 45, 52, .22));
+}
+html[data-base="coldlight"][data-theme="day"] .overview-hero::before,
+html[data-base="coldlight"][data-theme="day"] .hero::before,
+html[data-base="coldlight"][data-theme="day"] .periodic-hero::before {
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .9));
+}
+html[data-base="coldlight"][data-theme="day"] .overview-copy h1 {
+  background: none;
+  background-clip: border-box;
+  -webkit-background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: var(--tx);
+  text-shadow: 0 1px 0 #fff, 0 0 22px rgba(10, 110, 104, .14);
+}
+html[data-base="coldlight"][data-theme="day"] .overview-copy .kicker {
+  background: rgba(10, 110, 104, .11);
+  color: var(--acc);
+  border-color: rgba(10, 110, 104, .5);
+}
+html[data-base="coldlight"][data-theme="day"] .overview-stats {
+  background: linear-gradient(180deg, #fbfdfd 0%, #e0ebed 100%);
+  border: 1px solid rgba(10, 110, 104, .46);
+  box-shadow: 6px 6px 0 -2px rgba(10, 110, 104, .25), 0 16px 28px -18px rgba(15, 42, 50, .48);
+}
+html[data-base="coldlight"][data-theme="day"] .overview-stats::before {
+  opacity: .44;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .9));
+}
+html[data-base="coldlight"][data-theme="day"] .overview-stat {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 14px, rgba(10, 110, 104, .14) 14px 15px) left bottom / 100% 9px no-repeat,
+    linear-gradient(180deg, #ffffff 0%, #edf4f5 100%);
+  border: 0;
+  border-left: 3px solid rgba(10, 110, 104, .58);
+  border-bottom: 1px solid rgba(10, 110, 104, .22);
+}
+html[data-base="coldlight"][data-theme="day"] .overview-stat:last-child { border-bottom: 0; }
+html[data-base="coldlight"][data-theme="day"] .overview-stat > b {
+  color: var(--acc);
+  text-shadow: none;
+}
+html[data-base="coldlight"][data-theme="day"] .overview-stat > span { color: var(--tx3); }
+html[data-base="coldlight"][data-theme="day"] .card,
+html[data-base="coldlight"][data-theme="day"] .stat,
+html[data-base="coldlight"][data-theme="day"] .today-panel,
+html[data-base="coldlight"][data-theme="day"] .shortcut-dock,
+html[data-base="coldlight"][data-theme="day"] .method-of-day,
+html[data-base="coldlight"][data-theme="day"] .section-card,
+html[data-base="coldlight"][data-theme="day"] .tool-card,
+html[data-base="coldlight"][data-theme="day"] .method-card,
+html[data-base="coldlight"][data-theme="day"] .board-card {
+  background:
+    radial-gradient(circle, #6d878c 0 1.8px, #f8fbfb 2px 2.5px, transparent 2.8px) right 12px top 13px / 8px 8px no-repeat,
+    linear-gradient(90deg, var(--acc) 0 76px, rgba(10, 110, 104, .34) 76px 96px, transparent 96px) left top / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, rgba(10, 110, 104, .46) 0 2px, transparent 2px 8px) right 10px bottom 7px / 88px 5px no-repeat,
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, .5) 0 1px, transparent 1px 3px),
+    linear-gradient(112deg, rgba(255, 255, 255, .72) 0 16%, transparent 16.5% 100%),
+    linear-gradient(180deg, #fcfefe 0%, #e8f0f2 48%, #d1dee2 100%);
+  border: 1px solid rgba(10, 110, 104, .34);
+  border-left-color: rgba(10, 110, 104, .66);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 0 0 1px rgba(15, 55, 64, .1),
+    0 8px 0 -4px #9db3b8,
+    0 16px 0 -8px rgba(10, 110, 104, .22),
+    0 24px 38px -20px rgba(15, 42, 50, .46);
+}
+html[data-base="coldlight"][data-theme="day"] .card::before,
+html[data-base="coldlight"][data-theme="day"] .overview-stat::before,
+html[data-base="coldlight"][data-theme="day"] .pin-tile::before,
+html[data-base="coldlight"][data-theme="day"] .today-panel::before,
+html[data-base="coldlight"][data-theme="day"] .shortcut-dock::before {
+  box-shadow: inset 3px 0 0 rgba(10, 110, 104, .58);
+  background:
+    radial-gradient(360px circle at var(--mx, -999px) var(--my, -999px), rgba(10, 110, 104, .14), transparent 46%),
+    linear-gradient(112deg, rgba(31, 95, 156, .12) 0 12%, transparent 12.5% 100%);
+}
+html[data-base="coldlight"][data-theme="day"] .card:hover,
+html[data-base="coldlight"][data-theme="day"] .today-panel:hover,
+html[data-base="coldlight"][data-theme="day"] .tool-card:hover,
+html[data-base="coldlight"][data-theme="day"] .method-card:hover,
+html[data-base="coldlight"][data-theme="day"] .board-card:hover,
+html[data-base="coldlight"][data-theme="day"] .overview-stat:hover {
+  border-color: rgba(10, 110, 104, .7);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 0 0 1px rgba(15, 55, 64, .12),
+    0 10px 0 -4px #93abb0,
+    0 20px 0 -8px rgba(10, 110, 104, .3),
+    0 30px 44px -18px rgba(15, 42, 50, .52),
+    0 0 26px -10px rgba(10, 110, 104, .36);
+}
+html[data-base="coldlight"][data-theme="day"] .dash-head {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 34px, rgba(10, 110, 104, .13) 34px 35px) right 0 bottom 0 / 48% 100% no-repeat,
+    linear-gradient(90deg, rgba(10, 110, 104, .22), rgba(10, 110, 104, .06) 28%, transparent 64%);
+  border-left: 3px solid var(--acc);
+  border-bottom: 1px solid rgba(10, 110, 104, .36);
+  box-shadow: inset 0 1px 0 #fff;
+  color: var(--tx);
+}
+html[data-base="coldlight"][data-theme="day"] .dash-bar {
+  border-left: 3px solid var(--acc);
+  background: linear-gradient(90deg, rgba(10, 110, 104, .12), transparent 55%);
+}
+html[data-base="coldlight"][data-theme="day"] .section-title h2 {
+  background:
+    repeating-linear-gradient(105deg, transparent 0 9px, rgba(255, 255, 255, .24) 9px 10px) 0 0 / 60% 100% no-repeat,
+    linear-gradient(100deg, color-mix(in srgb, var(--acc) 84%, #fff) 0 78%, transparent 78%);
+  color: #f7fbfb;
+  border-left: 4px solid rgba(5, 55, 52, .85);
+  box-shadow: 2px 2px 0 rgba(10, 110, 104, .3), 0 5px 10px -5px rgba(15, 45, 52, .45);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .28);
+}
+html[data-base="coldlight"][data-theme="day"] .section-title h2::before {
+  background: #d9fffa;
+  box-shadow: none;
+}
+html[data-base="coldlight"][data-theme="day"] .btn {
+  background:
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, .5) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #ffffff 0%, #dde8ea 48%, #c5d6da 100%);
+  border: 1px solid rgba(10, 110, 104, .58);
+  color: var(--tx);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(15, 55, 64, .22), 0 2px 4px -2px rgba(15, 42, 50, .35);
+}
+html[data-base="coldlight"][data-theme="day"] .btn:hover {
+  background:
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, .55) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #ffffff 0%, #d2e6e7 48%, #b8d1d5 100%);
+  border-color: var(--acc);
+  color: var(--tx);
+  box-shadow: inset 0 1px 0 #fff, 0 4px 12px -6px rgba(10, 110, 104, .5);
+}
+html[data-base="coldlight"][data-theme="day"] .btn.ghost {
+  background: rgba(255, 255, 255, .55);
+  color: var(--tx2);
+  border: 1px solid rgba(10, 110, 104, .32);
+  box-shadow: inset 0 1px 0 #fff;
+}
+html[data-base="coldlight"][data-theme="day"] .btn.ghost:hover {
+  background: rgba(10, 110, 104, .12);
+  color: var(--tx);
+  border-color: rgba(10, 110, 104, .56);
+}
+html[data-base="coldlight"][data-theme="day"] .overview-actions .btn:first-child,
+html[data-base="coldlight"][data-theme="day"] body .btn.primary:not(.ghost) {
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, .16) 0 6px, transparent 6px 12px),
+    linear-gradient(180deg, color-mix(in srgb, var(--acc) 82%, #fff), color-mix(in srgb, var(--acc) 70%, #000));
+  border-color: color-mix(in srgb, var(--acc) 70%, #000);
+  color: #f7fbfb;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 -2px 0 rgba(0, 0, 0, .28), 0 4px 10px -6px rgba(10, 110, 104, .62);
+}
+html[data-base="coldlight"][data-theme="day"] .input,
+html[data-base="coldlight"][data-theme="day"] input,
+html[data-base="coldlight"][data-theme="day"] select,
+html[data-base="coldlight"][data-theme="day"] textarea {
+  background-color: #fbfdfd;
+  color: var(--tx);
+  border: 1px solid rgba(10, 110, 104, .38);
+  box-shadow: inset 0 1px 3px rgba(17, 45, 52, .15);
+}
+html[data-base="coldlight"][data-theme="day"] input:focus,
+html[data-base="coldlight"][data-theme="day"] select:focus,
+html[data-base="coldlight"][data-theme="day"] textarea:focus {
+  border-color: var(--acc);
+  box-shadow: inset 0 1px 3px rgba(17, 45, 52, .12), 0 0 0 2px rgba(10, 110, 104, .22);
+}
+html[data-base="coldlight"][data-theme="day"] select option { background: #ffffff; color: #0e242b; }
+html[data-base="coldlight"][data-theme="day"] .pill {
+  background: rgba(10, 110, 104, .1);
+  color: var(--tx2);
+  border-color: rgba(10, 110, 104, .42);
+}
+html[data-base="coldlight"][data-theme="day"] .rail-foot { color: var(--tx2); }
+
+/* ---------- B. 冷光·夜间：深空黑夜霓虹机库（更黑、更亮边、更强光晕） ---------- */
+html[data-base="coldlight"][data-theme="night"] body {
+  background:
+    radial-gradient(760px circle at var(--mx, 72vw) var(--my, 18vh), rgba(61, 242, 212, .18), transparent 62%),
+    radial-gradient(520px circle at var(--mx, 72vw) var(--my, 18vh), rgba(111, 180, 255, .16), transparent 66%),
+    linear-gradient(135deg, rgba(61, 242, 212, .08) 0, transparent 44%),
+    linear-gradient(180deg, #030a10 0%, #010508 58%, #000204 100%);
+}
+html[data-base="coldlight"][data-theme="night"] .page {
+  background:
+    linear-gradient(90deg, rgba(61, 242, 212, .26) 0 2px, transparent 2px) 18px 0 / 2px 100% no-repeat,
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(118deg, transparent 0 132px, rgba(61, 242, 212, .06) 132px 133px),
+    linear-gradient(to right, rgba(61, 242, 212, .1) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(to bottom, rgba(61, 242, 212, .1) 1px, transparent 1px) 0 0 / 48px 48px,
+    radial-gradient(circle, rgba(61, 242, 212, .48) 1px, transparent 1.5px) 24px 24px / 48px 48px,
+    linear-gradient(180deg, rgba(7, 19, 26, .94), rgba(2, 6, 10, .96));
+  box-shadow:
+    inset 0 1px 0 rgba(61, 242, 212, .3),
+    inset 0 0 0 1px rgba(0, 0, 0, .65),
+    0 0 0 1px rgba(61, 242, 212, .12),
+    0 36px 84px -36px #000,
+    0 0 54px -22px rgba(61, 242, 212, .32);
+}
+html[data-base="coldlight"][data-theme="night"] .rail {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 47px, rgba(61, 242, 212, .12) 47px 48px),
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, .03) 0 1px, transparent 1px 4px),
+    linear-gradient(90deg, rgba(61, 242, 212, .07) 0, transparent 30%),
+    linear-gradient(180deg, #07151d 0%, #030b11 100%);
+  box-shadow: inset 0 1px 0 rgba(61, 242, 212, .35), 0 20px 44px -26px #000, 0 0 28px -18px rgba(61, 242, 212, .45);
+}
+html[data-base="coldlight"][data-theme="night"] .topbar {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 31px, rgba(61, 242, 212, .1) 31px 32px),
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, .03) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #0a1a23 0%, #041018 58%, #02090e 100%);
+  border-bottom: 2px solid rgba(61, 242, 212, .7);
+  box-shadow: 0 8px 0 -4px rgba(61, 242, 212, .16), 0 18px 36px -16px #000, 0 0 22px -10px rgba(61, 242, 212, .35);
+}
+html[data-base="coldlight"][data-theme="night"] .overview-hero,
+html[data-base="coldlight"][data-theme="night"] .hero,
+html[data-base="coldlight"][data-theme="night"] .periodic-hero {
+  background:
+    linear-gradient(112deg, transparent 0 34%, rgba(61, 242, 212, .14) 34% 34.9%, transparent 34.9% 100%),
+    linear-gradient(112deg, transparent 0 52%, rgba(255, 255, 255, .08) 52% 54%, transparent 54% 100%),
+    linear-gradient(112deg, transparent 0 61.5%, rgba(61, 242, 212, .36) 61.5% 63%, transparent 63% 100%),
+    linear-gradient(112deg, transparent 0 72%, rgba(111, 180, 255, .22) 72% 79%, transparent 79% 100%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(135deg, rgba(61, 242, 212, .1) 0 1px, transparent 1px 10px),
+    radial-gradient(70% 130% at 88% 0%, rgba(111, 180, 255, .3), transparent 62%),
+    linear-gradient(180deg, #0c222d 0%, #06121a 55%, #020a10 100%);
+  border-top: 2px solid rgba(61, 242, 212, .72);
+  border-left: 4px solid var(--acc);
+  border-bottom: 3px solid rgba(61, 242, 212, .38);
+  box-shadow:
+    inset 0 1px 0 rgba(61, 242, 212, .72),
+    inset 0 -12px 0 rgba(61, 242, 212, .08),
+    inset 0 0 0 1px rgba(0, 0, 0, .66),
+    0 32px 66px -28px #000,
+    0 0 46px -18px rgba(61, 242, 212, .46);
+  filter: drop-shadow(0 16px 18px rgba(0, 0, 0, .72));
+}
+html[data-base="coldlight"][data-theme="night"] .overview-hero::before,
+html[data-base="coldlight"][data-theme="night"] .hero::before,
+html[data-base="coldlight"][data-theme="night"] .periodic-hero::before {
+  filter: drop-shadow(0 0 6px rgba(61, 242, 212, .78));
+}
+html[data-base="coldlight"][data-theme="night"] .overview-stats {
+  background: rgba(3, 11, 17, .92);
+  border: 1px solid rgba(61, 242, 212, .48);
+  box-shadow: 6px 6px 0 -2px rgba(61, 242, 212, .28), 0 18px 34px -16px #000, 0 0 32px -14px rgba(61, 242, 212, .46);
+}
+html[data-base="coldlight"][data-theme="night"] .overview-stats::before {
+  opacity: .82;
+  filter: drop-shadow(0 0 18px rgba(61, 242, 212, .66));
+}
+html[data-base="coldlight"][data-theme="night"] .overview-stat {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 14px, rgba(61, 242, 212, .12) 14px 15px) left bottom / 100% 9px no-repeat,
+    linear-gradient(180deg, #071720 0%, #030c12 100%);
+  border-left: 3px solid rgba(61, 242, 212, .64);
+}
+html[data-base="coldlight"][data-theme="night"] .card,
+html[data-base="coldlight"][data-theme="night"] .stat,
+html[data-base="coldlight"][data-theme="night"] .today-panel,
+html[data-base="coldlight"][data-theme="night"] .shortcut-dock,
+html[data-base="coldlight"][data-theme="night"] .method-of-day,
+html[data-base="coldlight"][data-theme="night"] .section-card,
+html[data-base="coldlight"][data-theme="night"] .tool-card,
+html[data-base="coldlight"][data-theme="night"] .method-card,
+html[data-base="coldlight"][data-theme="night"] .board-card {
+  background:
+    radial-gradient(circle, #6a9397 0 1.8px, #07161d 2.2px 2.8px, transparent 3px) right 12px top 13px / 8px 8px no-repeat,
+    linear-gradient(90deg, var(--acc) 0 76px, rgba(61, 242, 212, .34) 76px 96px, transparent 96px) left top / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, rgba(61, 242, 212, .48) 0 2px, transparent 2px 8px) right 10px bottom 7px / 88px 5px no-repeat,
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 3px),
+    linear-gradient(112deg, rgba(180, 235, 240, .09) 0 15%, transparent 15.5% 100%),
+    linear-gradient(180deg, #0a1b24 0%, #05121a 46%, #020a0f 100%);
+  border: 1px solid rgba(61, 242, 212, .34);
+  border-left-color: rgba(61, 242, 212, .62);
+  box-shadow:
+    inset 0 1px 0 rgba(61, 242, 212, .34),
+    inset 0 0 0 1px rgba(0, 0, 0, .6),
+    0 8px 0 -4px #04141c,
+    0 18px 0 -8px rgba(61, 242, 212, .2),
+    0 30px 54px -22px #000,
+    0 0 34px -18px rgba(61, 242, 212, .32);
+}
+html[data-base="coldlight"][data-theme="night"] .section-title h2 {
+  background:
+    repeating-linear-gradient(105deg, transparent 0 9px, rgba(255, 255, 255, .16) 9px 10px) 0 0 / 60% 100% no-repeat,
+    linear-gradient(100deg, color-mix(in srgb, var(--acc) 50%, #04121a) 0 78%, transparent 78%);
+  color: #f2fffc;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, .55), 0 0 18px -6px rgba(61, 242, 212, .55);
+  text-shadow: 0 0 12px rgba(61, 242, 212, .32);
+}
+html[data-base="coldlight"][data-theme="night"] .btn {
+  background:
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #102a35 0%, #071821 48%, #030e15 100%);
+  border-color: rgba(61, 242, 212, .62);
+  box-shadow: inset 0 1px 0 rgba(61, 242, 212, .28), inset 0 -2px 0 rgba(0, 0, 0, .55), 0 3px 8px -4px #000;
+}
+html[data-base="coldlight"][data-theme="night"] .btn:hover {
+  background:
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #183f4c 0%, #0c2833 48%, #061720 100%);
+  border-color: var(--acc);
+  box-shadow: inset 0 1px 0 rgba(61, 242, 212, .46), 0 0 22px -6px rgba(61, 242, 212, .68);
+}
+html[data-base="coldlight"][data-theme="night"] .btn.ghost {
+  background: rgba(4, 14, 20, .8);
+  color: var(--tx2);
+}
+html[data-base="coldlight"][data-theme="night"] .overview-actions .btn:first-child,
+html[data-base="coldlight"][data-theme="night"] body .btn.primary:not(.ghost) {
+  background:
+    repeating-linear-gradient(135deg, rgba(61, 242, 212, .16) 0 6px, transparent 6px 12px),
+    linear-gradient(180deg, color-mix(in srgb, var(--acc) 46%, #07202a), color-mix(in srgb, var(--acc) 20%, #031017));
+  color: #effffc;
+  border-color: color-mix(in srgb, var(--acc) 82%, var(--line));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), inset 0 -2px 0 rgba(0, 0, 0, .5), 0 0 22px -6px rgba(61, 242, 212, .58);
+}
+html[data-base="coldlight"][data-theme="night"] .search {
+  background-color: rgba(3, 12, 18, .92);
+  border-color: rgba(61, 242, 212, .46);
+}
+html[data-base="coldlight"][data-theme="night"] .dash-head {
+  border-left: 3px solid var(--acc);
+  border-bottom-color: rgba(61, 242, 212, .38);
+}
+
+/* ---------- C. 苏维埃波·昂扬化：放射光、红幅眉标、巨幅标题、金红双影 ---------- */
+html[data-base="soviet"] .overview-hero {
+  background:
+    radial-gradient(360px circle at 80% 48%, color-mix(in srgb, var(--sv-gold) 50%, transparent) 0 18%, transparent 66%),
+    linear-gradient(90deg, var(--tx) 0 8px, var(--acc) 8px 16px, var(--sv-gold) 16px 18px, transparent 18px 100%),
+    linear-gradient(112deg, transparent 0 61.5%, var(--sv-gold) 61.5% 62%, transparent 62% 62.5%, color-mix(in srgb, var(--acc) 93%, #000) 62.5% 66%, transparent 66% 100%) right 0 top 0 / 46% 100% no-repeat,
+    linear-gradient(112deg, transparent 0 70%, var(--sv-gold) 70% 71.2%, transparent 71.2% 74%, color-mix(in srgb, var(--tx) 90%, transparent) 74% 100%) right 0 bottom 0 / 44% 100% no-repeat,
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--tx) 7%, transparent) 0 1px, transparent 1px 24px),
+    var(--panel);
+  box-shadow:
+    10px 10px 0 var(--tx),
+    14px 14px 0 var(--sv-gold),
+    inset 0 0 0 5px var(--panel),
+    inset 0 0 0 6px color-mix(in srgb, var(--tx) 44%, transparent) !important;
+}
+html[data-base="soviet"] .overview-hero::before {
+  background:
+    repeating-conic-gradient(from 198deg at 79% 48%, color-mix(in srgb, var(--acc) 24%, transparent) 0 1.6deg, transparent 1.6deg 8deg, color-mix(in srgb, var(--sv-gold) 36%, transparent) 8deg 9.2deg, transparent 9.2deg 16deg),
+    radial-gradient(230px circle at 79% 48%, color-mix(in srgb, var(--sv-gold) 52%, transparent) 0 10%, transparent 64%),
+    repeating-linear-gradient(115deg, color-mix(in srgb, var(--acc) 16%, transparent) 0 3px, transparent 3px 26px),
+    repeating-linear-gradient(70deg, color-mix(in srgb, var(--sv-gold) 20%, transparent) 0 2px, transparent 2px 44px),
+    linear-gradient(90deg, transparent 34%, color-mix(in srgb, var(--acc) 8%, transparent) 100%);
+  opacity: .96;
+}
+html[data-base="soviet"] .overview-copy .kicker {
+  color: var(--on);
+  background: var(--acc);
+  border: 2px solid var(--tx);
+  padding: 4px 12px 4px 10px;
+  letter-spacing: .12em;
+  font-size: 12px;
+  box-shadow: 3px 3px 0 var(--sv-gold);
+  clip-path: none;
+}
+html[data-base="soviet"] .overview-copy .kicker::after { filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, .55)); }
+html[data-base="soviet"] .overview-copy h1 {
+  position: relative;
+  font-size: clamp(42px, 4.2vw, 60px);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: .01em;
+  color: var(--tx);
+  text-shadow: 3px 3px 0 var(--sv-gold), 6px 6px 0 var(--acc);
+}
+html[data-base="soviet"] .overview-copy h1::after {
+  content: "";
+  display: block;
+  width: 156px;
+  height: 9px;
+  margin-top: 12px;
+  background: linear-gradient(90deg, var(--acc) 0 62%, var(--sv-gold) 62% 84%, var(--tx) 84%);
+  transform: skewX(-22deg);
+  transform-origin: left center;
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--tx) 22%, transparent);
+}
+html[data-base="soviet"] .overview-copy p { font-weight: 600; }
+html[data-base="soviet"] .overview-actions { gap: 10px; }
+html[data-base="soviet"] .overview-actions .btn {
+  padding: 8px 14px;
+  font-weight: 800;
+  letter-spacing: .05em;
+}
+html[data-base="soviet"] .overview-actions .btn:first-child {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: .1em;
+  background: var(--acc);
+  color: var(--on);
+  border: 2px solid var(--tx);
+  box-shadow: 5px 5px 0 var(--tx), inset 0 -4px 0 var(--sv-gold);
+}
+html[data-base="soviet"] body .overview-actions .btn:first-child:hover {
+  background: #9c2018;
+  color: #fff;
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 6px 0 var(--tx), inset 0 -4px 0 var(--sv-gold);
+}
+html[data-base="soviet"] .overview-actions .btn:first-child:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--tx), inset 0 -4px 0 var(--sv-gold);
+}
+
+/* ---------- D. Notion 式速记：斜杠命令菜单 ---------- */
+.qn-input-wrap { position: relative; }
+.qn-slash {
+  position: absolute; left: 0; top: 100%; margin-top: 6px; z-index: 40;
+  width: min(360px, 88vw); max-height: 292px; overflow: auto;
+  padding: 6px; border: 1px solid var(--line); border-radius: 0;
+  background: var(--panel); color: var(--tx);
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, .38);
+}
+.qn-slash[hidden] { display: none; }
+.qn-slash-group {
+  padding: 5px 8px 3px; font-size: 10px; font-weight: 800; letter-spacing: .1em;
+  color: var(--tx3); text-transform: none;
+}
+.qn-slash-item {
+  display: flex; align-items: baseline; gap: 8px; width: 100%; padding: 7px 9px;
+  border: 0; border-left: 3px solid transparent; border-radius: 0;
+  background: transparent; color: var(--tx); font: inherit; text-align: left; cursor: pointer;
+}
+.qn-slash-item b { font-size: 13px; font-weight: 800; flex: none; }
+.qn-slash-item small { font-size: 11px; color: var(--tx3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qn-slash-item:hover,
+.qn-slash-item.sel {
+  background: color-mix(in srgb, var(--acc) 15%, transparent);
+  border-left-color: var(--acc);
+}
+.qn-slash-item.sel small { color: var(--tx2); }
+
+/* ---------- E. 几何拼装构图：核心徽标环形刻度盘（参考计量海报的圆环/刻度/同心层） ---------- */
+html[data-base="coldlight"] .overview-stats::after {
+  content: "";
+  position: absolute;
+  inset: auto;
+  left: -188px;
+  top: 50%;
+  width: 240px;
+  height: 240px;
+  margin-top: -120px;
+  z-index: 0;
+  pointer-events: none;
+  border: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -3deg, currentColor 0 1.2deg, transparent 1.2deg 6deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 61%, #000 61.5% 67%, transparent 67.5% 77%, #000 77.5% 79.5%, transparent 80%);
+  mask: radial-gradient(circle, transparent 0 61%, #000 61.5% 67%, transparent 67.5% 77%, #000 77.5% 79.5%, transparent 80%);
+  color: var(--acc);
+  opacity: .42;
+}
+html[data-base="coldlight"][data-theme="night"] .overview-stats::after {
+  opacity: .7;
+  filter: drop-shadow(0 0 5px rgba(61, 242, 212, .5));
+}
+html[data-base="coldlight"] .overview-stats::before { z-index: 1; }
+
+/* 苏维埃波：斜向色带层次（二维拼色）+ 红幅眉标硬边反差 */
+html[data-base="soviet"] .overview-hero::after {
+  background:
+    linear-gradient(112deg, transparent 0 42%, var(--sv-gold) 42% 42.7%, transparent 42.7% 43.4%, var(--acc) 43.4% 44.6%, transparent 44.6% 45.4%, var(--tx) 45.4% 46%,
+      transparent 48% 68%, color-mix(in srgb, var(--acc) 80%, #000) 68% 69.1%, transparent 69.1% 84%, var(--sv-gold) 84% 85.2%, transparent 85.2%),
+    linear-gradient(90deg, transparent 0 52%, color-mix(in srgb, var(--sv-gold) 14%, transparent) 52% 100%);
+  opacity: 1;
+}
+html[data-base="soviet"] .overview-hero .overview-copy .kicker {
+  background: linear-gradient(180deg, #c2251c 0%, var(--acc) 52%, #9d1913 100%);
+  color: #fff8ea;
+  -webkit-text-fill-color: currentColor;
+  font-weight: 800;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .55);
+  box-shadow: 3px 3px 0 var(--sv-gold), 0 0 0 1px rgba(0, 0, 0, .18);
+}
+html[data-base="soviet"] .overview-hero .overview-copy h1 {
+  background: none;
+  background-clip: border-box;
+  -webkit-background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* 巨幅底纹字（参考图同款：低对比巨型标号压底，制造尺度反差与纵深） */
+.hero-ghost { display: none; }
+html[data-base="coldlight"] .hero-ghost {
+  display: block;
+  position: absolute;
+  right: -6px;
+  top: 2px;
+  z-index: 0;
+  font-family: var(--font-body);
+  font-size: clamp(68px, 8.6vw, 124px);
+  font-weight: 900;
+  line-height: .86;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  color: rgba(10, 110, 104, .065);
+  -webkit-text-stroke: 1.5px rgba(10, 110, 104, .34);
+}
+html[data-base="coldlight"][data-theme="night"] .hero-ghost {
+  color: rgba(61, 242, 212, .045);
+  -webkit-text-stroke: 1.5px rgba(61, 242, 212, .3);
+  text-shadow: 0 0 24px rgba(61, 242, 212, .16);
+}
+html[data-base="soviet"] .hero-ghost {
+  display: block;
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  z-index: 0;
+  width: 0;
+  height: 0;
+  font-size: 0;
+  pointer-events: none;
+  user-select: none;
+}
+html[data-base="soviet"] .hero-ghost::after {
+  content: "ВПЕРЁД // 01";
+  position: absolute;
+  right: 0;
+  top: 0;
+  white-space: nowrap;
+  font-family: var(--font-body);
+  font-size: clamp(64px, 7.8vw, 112px);
+  font-weight: 900;
+  line-height: .86;
+  letter-spacing: .03em;
+  color: color-mix(in srgb, var(--acc) 8%, transparent);
+  -webkit-text-stroke: 2px color-mix(in srgb, var(--acc) 38%, transparent);
+}
+html[data-base="soviet"][data-theme="night"] .hero-ghost::after {
+  color: color-mix(in srgb, var(--acc) 16%, transparent);
+  -webkit-text-stroke-color: color-mix(in srgb, var(--sv-gold) 42%, transparent);
+}
+
+@media (max-width: 980px) {
+  .hero-ghost { display: none !important; }
+}
+
+@media (max-width: 760px) {
+  html[data-base="soviet"] .overview-copy h1 { font-size: 36px; text-shadow: 2px 2px 0 var(--sv-gold), 4px 4px 0 var(--acc); }
+  html[data-base="soviet"] .overview-copy h1::after { width: 112px; height: 7px; margin-top: 8px; }
+  html[data-base="soviet"] .overview-copy .kicker { font-size: 11px; }
+}
+/* ============================================================
+   第四轮：借鉴参考图的「仪器编号 / 状态读数 / 标语横带」，把几何拼装语言推到分区层
+   ============================================================ */
+
+/* ---------- F. 冷光：分区铭牌编号 + 承力梁状态读数（对应参考图 01/02/03 编号系统与 HUD 细读数） ---------- */
+html[data-base="coldlight"] .dash { counter-reset: wbpanel; }
+html[data-base="coldlight"] .dash > .dash-block { counter-increment: wbpanel; }
+html[data-base="coldlight"] .dash-head .dash-name::before {
+  content: "0" counter(wbpanel) " / ";
+  margin-right: 3px;
+  font-family: var(--f-mono), var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--acc);
+  opacity: .95;
+}
+html[data-base="coldlight"] .page .dash-bar::after {
+  content: "LOCAL // 离线就绪";
+  margin-left: auto;
+  padding-left: 16px;
+  font-family: var(--f-mono), var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  color: var(--acc);
+  white-space: nowrap;
+  opacity: .82;
+}
+html[data-base="coldlight"][data-theme="day"] .page .dash-bar::after {
+  padding-right: 10px;
+  border-right: 3px solid rgba(10, 110, 104, .55);
+}
+html[data-base="coldlight"][data-theme="night"] .page .dash-bar::after {
+  padding-right: 10px;
+  border-right: 3px solid rgba(61, 242, 212, .6);
+  text-shadow: 0 0 10px rgba(61, 242, 212, .4);
+}
+
+/* ---------- G. 苏维埃波：黑金标语横带（二维色块拼接，给分区层补「大气、激昂」的节奏） ---------- */
+html[data-base="soviet"] .page .dash-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 4px 12px 4px 14px;
+  border: 2px solid #15110e;
+  border-left: 8px solid var(--sv-gold);
+  background:
+    repeating-linear-gradient(115deg, transparent 0 26px, rgba(178, 38, 27, .22) 26px 30px) right 0 center / 46% 100% no-repeat,
+    linear-gradient(90deg, #a32018 0 18%, #15110e 18% 100%);
+  box-shadow: 4px 4px 0 var(--sv-gold);
+  color: #fff8ea;
+}
+html[data-base="soviet"] .page .dash-bar .dash-hint {
+  color: #fff8ea;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+html[data-base="soviet"] .page .dash-bar .btn.ghost.small {
+  border: 1px solid var(--sv-gold);
+  background: transparent;
+  color: var(--sv-gold);
+  box-shadow: none;
+  font-weight: 700;
+}
+html[data-base="soviet"] .page .dash-bar .btn.ghost.small:hover {
+  background: var(--sv-gold);
+  color: var(--tx);
+}
+html[data-base="soviet"] .page .dash-bar::after {
+  content: "学习 · 实践 · 前进";
+  margin-left: auto;
+  padding-left: 18px;
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: .2em;
+  color: var(--sv-gold);
+  white-space: nowrap;
+  text-shadow: 2px 2px 0 var(--acc);
+  transform: skewX(-8deg);
+}
+html[data-base="soviet"][data-theme="night"] .page .dash-bar {
+  border-color: var(--sv-gold);
+  border-left-color: var(--acc);
+  box-shadow: 4px 4px 0 var(--acc);
+}
+html[data-base="soviet"][data-theme="night"] .page .dash-bar::after {
+  color: #fff8ea;
+  text-shadow: 2px 2px 0 var(--acc);
+}
+
+@media (max-width: 980px) {
+  html[data-base="coldlight"] .page .dash-bar::after,
+  html[data-base="soviet"] .page .dash-bar::after { display: none; }
+}
+
+/* ============================================================
+   第五轮：几何拼装法从英雄区推广到更多面板（学情指标、六科看板、工具/板块/方法卡、右侧栏、页头）
+   ============================================================ */
+
+/* ---------- H. 冷光：页头仪表立边 ---------- */
+html[data-base="coldlight"] .page > .page-head { position: relative; padding-left: 15px; }
+html[data-base="coldlight"] .page > .page-head::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 12px;
+  width: 4px;
+  background: linear-gradient(180deg, var(--acc) 0 22px, color-mix(in srgb, var(--acc) 34%, transparent) 22px 100%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 4px) 100%, 0 100%);
+  pointer-events: none;
+}
+
+/* ---------- I. 通用编号：网格卡编号牌、学情指标编号牌与微型刻度、右侧栏细竖线编号（两基底各自着色） ---------- */
+html[data-base="coldlight"] :is(.grid, .tool-common),
+html[data-base="soviet"] :is(.grid, .tool-common) { counter-reset: wbgridcard; }
+html[data-base="coldlight"] :is(.grid, .tool-common) > :is(.tool-card, .board-card, .method-card),
+html[data-base="soviet"] :is(.grid, .tool-common) > :is(.tool-card, .board-card, .method-card) { counter-increment: wbgridcard; }
+
+html[data-base="coldlight"] :is(.grid, .tool-common) > :is(.tool-card, .board-card, .method-card) .top::before,
+html[data-base="soviet"] :is(.grid, .tool-common) > :is(.tool-card, .board-card, .method-card) .top::before {
+  content: "0" counter(wbgridcard);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  padding: 1px 5px;
+  font-family: var(--f-mono), var(--font-body);
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+html[data-base="coldlight"] :is(.grid, .tool-common) > :is(.tool-card, .board-card, .method-card) .top::before {
+  color: color-mix(in srgb, var(--acc) 88%, var(--tx));
+  background: color-mix(in srgb, var(--acc) 12%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--acc) 46%, transparent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%);
+}
+html[data-base="soviet"] :is(.grid, .tool-common) > :is(.tool-card, .board-card, .method-card) .top::before {
+  color: var(--sv-gold);
+  background: #15110e;
+  border: 1px solid var(--sv-gold);
+  border-radius: 0;
+  box-shadow: 1px 1px 0 var(--acc);
+}
+
+html[data-base="coldlight"] .pg-hero,
+html[data-base="soviet"] .pg-hero { counter-reset: wbmetric; }
+html[data-base="coldlight"] .pg-metric,
+html[data-base="soviet"] .pg-metric { counter-increment: wbmetric; position: relative; overflow: hidden; }
+
+html[data-base="coldlight"] .pg-metric .kicker::before,
+html[data-base="soviet"] .pg-metric .kicker::before {
+  content: "0" counter(wbmetric);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 21px;
+  padding: 1px 5px;
+  margin-right: 7px;
+  font-family: var(--f-mono), var(--font-body);
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: .06em;
+  vertical-align: 1px;
+}
+html[data-base="coldlight"] .pg-metric .kicker::before {
+  color: var(--acc);
+  background: color-mix(in srgb, var(--acc) 10%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--acc) 42%, transparent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%);
+}
+html[data-base="soviet"] .pg-metric .kicker::before {
+  color: #fff8ea;
+  background: var(--acc);
+  border: 1px solid #15110e;
+  border-radius: 0;
+  box-shadow: 1px 1px 0 var(--sv-gold);
+}
+
+/* 第一张指标卡为重点：编号牌实心、大数字用强调色；其余三张保持轻量 */
+html[data-base="coldlight"] .pg-metric:first-child .kicker::before { color: #f5fbfb; background: var(--acc); border-color: var(--acc); }
+html[data-base="coldlight"] .pg-metric:first-child > b { color: var(--acc); }
+html[data-base="soviet"] .pg-metric:first-child .kicker::before { color: #15110e; background: var(--sv-gold); border-color: #15110e; box-shadow: 1px 1px 0 var(--acc); }
+html[data-base="soviet"] .pg-metric:first-child > b { color: var(--acc); }
+
+/* 六科看板只保留右上巨型底纹编号，kicker 不再重复编号 */
+html[data-base="coldlight"] .pg-subs,
+html[data-base="soviet"] .pg-subs { counter-reset: wbsub; }
+html[data-base="coldlight"] .pg-sub,
+html[data-base="soviet"] .pg-sub { counter-increment: wbsub; }
+
+html[data-base="coldlight"] .right,
+html[data-base="soviet"] .right { counter-reset: wbrailcard; }
+html[data-base="coldlight"] .right .card,
+html[data-base="soviet"] .right .card { counter-increment: wbrailcard; }
+html[data-base="coldlight"] .right .card > h3::before,
+html[data-base="soviet"] .right .card > h3::before {
+  content: "0" counter(wbrailcard);
+  display: inline-block;
+  margin-right: 8px;
+  padding-right: 8px;
+  border-right: 1px solid color-mix(in srgb, var(--acc) 46%, transparent);
+  font-family: var(--f-mono), var(--font-body);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: .08em;
+  color: var(--acc);
+  vertical-align: 1px;
+}
+html[data-base="soviet"] .right .card > h3::before {
+  border-right: 2px solid var(--sv-gold);
+  color: var(--acc);
+}
+
+/* ---------- J. 冷光指标卡：右上细刻度尺（轻量仪器读数，不再使用大圆环水印） ---------- */
+html[data-base="coldlight"] .pg-metric > .kicker::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 17px;
+  width: 36px;
+  height: 9px;
+  background:
+    repeating-linear-gradient(90deg, rgba(10, 110, 104, .5) 0 1.5px, transparent 1.5px 6px) left top / 100% 7px no-repeat,
+    linear-gradient(90deg, rgba(10, 110, 104, .35), transparent) left bottom / 100% 1px no-repeat;
+  opacity: .85;
+  pointer-events: none;
+}
+html[data-base="coldlight"][data-theme="night"] .pg-metric > .kicker::after {
+  background:
+    repeating-linear-gradient(90deg, rgba(61, 242, 212, .55) 0 1.5px, transparent 1.5px 6px) left top / 100% 7px no-repeat,
+    linear-gradient(90deg, rgba(61, 242, 212, .45), transparent) left bottom / 100% 1px no-repeat;
+}
+
+/* ---------- K. 苏维埃波指标卡：右上红金硬边短刻度（纯二维，不再使用菱形环） ---------- */
+html[data-base="soviet"] .pg-metric > .kicker::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 17px;
+  width: 36px;
+  height: 8px;
+  background:
+    repeating-linear-gradient(90deg, rgba(178, 38, 27, .82) 0 4px, transparent 4px 7px) left top / 100% 5px no-repeat,
+    linear-gradient(90deg, rgba(201, 149, 44, .95), rgba(201, 149, 44, .2)) left bottom / 100% 2px no-repeat;
+  pointer-events: none;
+}
+html[data-base="soviet"][data-theme="night"] .pg-metric > .kicker::after {
+  background:
+    repeating-linear-gradient(90deg, rgba(232, 78, 62, .9) 0 4px, transparent 4px 7px) left top / 100% 5px no-repeat,
+    linear-gradient(90deg, rgba(230, 179, 60, .95), rgba(230, 179, 60, .2)) left bottom / 100% 2px no-repeat;
+}
+
+/* 六科看板：右上巨型底纹编号（标本卡语法） */
+html[data-base="coldlight"] .pg-sub-head,
+html[data-base="soviet"] .pg-sub-head { position: relative; }
+html[data-base="coldlight"] .pg-sub-head::after,
+html[data-base="soviet"] .pg-sub-head::after {
+  content: "0" counter(wbsub);
+  position: absolute;
+  right: 2px;
+  top: -12px;
+  z-index: 0;
+  font-family: var(--display);
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.04em;
+  pointer-events: none;
+}
+html[data-base="coldlight"] .pg-sub-head::after {
+  color: color-mix(in srgb, var(--acc) 14%, transparent);
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--acc) 34%, transparent);
+}
+html[data-base="soviet"] .pg-sub-head::after {
+  color: color-mix(in srgb, var(--acc) 14%, transparent);
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--acc) 42%, transparent);
+}
+html[data-base="coldlight"] .pg-sub-head > *,
+html[data-base="soviet"] .pg-sub-head > * { position: relative; z-index: 1; }
+
+/* ============================================================
+   第七轮：冷光去玻璃化 —— 机械结构底盘（2026-12-19）
+   去镜面高光 / 去毛玻璃 / 去光晕：机架底盘、铆接装甲板、模块托架、散热格栅、外露梁。
+   只作用于 html[data-base="coldlight"]；苏维埃波保持原样。
+   ============================================================ */
+
+html[data-base="coldlight"] {
+  --cl-frame: #173038;
+  --cl-frame-2: #0d1f26;
+  --cl-deck-a: #c8d5d8;
+  --cl-deck-b: #b6c7cb;
+  --cl-tray-a: #97adb1;
+  --cl-tray-b: #879ea4;
+  --cl-peg: rgba(15, 42, 49, .34);
+  --cl-plate-a: #edf2f2;
+  --cl-plate-b: #dbe5e7;
+  --cl-plate-c: #ccd9dc;
+  --cl-well-a: #dfe8ea;
+  --cl-well-b: #d3dfe2;
+  --cl-line: #294a52;
+  --cl-line-soft: rgba(16, 44, 51, .26);
+  --cl-bevel-hi: rgba(255, 255, 255, .78);
+  --cl-bevel-lo: rgba(9, 30, 36, .32);
+  --cl-rivet: #1f4149;
+  --cl-rivet-hi: rgba(255, 255, 255, .66);
+  --cl-vent: rgba(15, 43, 50, .42);
+  --cl-bracket: #173239;
+  --cl-accent: #0a6e68;
+  --cl-bright: #35c9b8;
+  --cl-bright-soft: #62e0d0;
+  --cl-grid-major: rgba(10, 110, 104, .32);
+  --cl-grid-minor: rgba(10, 110, 104, .16);
+  --cl-well-tx: #eaf7f6;
+  --cl-well-tx2: #a9c8ca;
+  --cl-shadow: rgba(8, 28, 34, .55);
+}
+html[data-base="coldlight"][data-theme="night"] {
+  --cl-frame: #1f3a43;
+  --cl-frame-2: #0e2027;
+  --cl-deck-a: #0a161d;
+  --cl-deck-b: #030a0f;
+  --cl-tray-a: #07131a;
+  --cl-tray-b: #030b10;
+  --cl-peg: rgba(61, 242, 212, .16);
+  --cl-plate-a: #0e1f27;
+  --cl-plate-b: #09161d;
+  --cl-plate-c: #050f15;
+  --cl-well-a: #0b1b23;
+  --cl-well-b: #061219;
+  --cl-line: #2a4e57;
+  --cl-line-soft: rgba(61, 242, 212, .18);
+  --cl-bevel-hi: rgba(160, 232, 230, .18);
+  --cl-bevel-lo: rgba(0, 0, 0, .72);
+  --cl-rivet: #6ea9ae;
+  --cl-rivet-hi: rgba(200, 250, 247, .36);
+  --cl-vent: rgba(61, 242, 212, .28);
+  --cl-bracket: #38717a;
+  --cl-accent: #3df2d4;
+  --cl-bright: #3df2d4;
+  --cl-bright-soft: #7cebdc;
+  --cl-grid-major: rgba(61, 242, 212, .22);
+  --cl-grid-minor: rgba(61, 242, 212, .09);
+  --cl-well-tx: #e7f6f4;
+  --cl-well-tx2: #92aeaf;
+  --cl-shadow: rgba(0, 0, 0, .9);
+}
+
+/* 1. 机舱底板：哑光金属地台 + 蓝图网格；去掉光标聚光与斜向高光 */
+html[data-base="coldlight"][data-theme] body {
+  background-color: var(--cl-deck-b);
+  background-image:
+    linear-gradient(to right, var(--cl-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cl-grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--cl-grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cl-grid-minor) 1px, transparent 1px),
+    linear-gradient(180deg, var(--cl-deck-a) 0%, var(--cl-deck-b) 100%);
+  background-size: 160px 160px, 160px 160px, 40px 40px, 40px 40px, 100% 100%;
+  background-attachment: fixed;
+}
+html[data-base="coldlight"][data-theme] body::before,
+html[data-base="coldlight"][data-theme] body::after { display: none; }
+html[data-base="coldlight"][data-theme] .app::before,
+html[data-base="coldlight"][data-theme] .app::after {
+  width: 34px; height: 34px;
+  opacity: .9;
+  border-color: var(--cl-bracket);
+  filter: none;
+}
+
+/* 2. 页面 chassis：外露机架外框 + 左侧刻度立轨 + 角部支架 */
+html[data-base="coldlight"][data-theme] .page {
+  position: relative;
+  border-radius: 0;
+  background:
+    linear-gradient(90deg, var(--cl-vent) 0 2px, transparent 2px) 14px 0 / 2px 100% no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 10px, var(--cl-line-soft) 10px 11px) 10px 0 / 4px 100% no-repeat,
+    linear-gradient(to right, var(--cl-grid-minor) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(to bottom, var(--cl-grid-minor) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(180deg, var(--cl-deck-a) 0%, var(--cl-deck-b) 100%);
+  border: 2px solid var(--cl-frame);
+  border-left: 5px solid var(--cl-frame);
+  outline: 1px solid color-mix(in srgb, var(--cl-frame) 62%, transparent);
+  outline-offset: 4px;
+  box-shadow:
+    inset 0 1px 0 var(--cl-bevel-hi),
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-bevel-lo) 55%, transparent),
+    0 3px 0 color-mix(in srgb, var(--cl-frame) 82%, #000),
+    0 22px 36px -24px var(--cl-shadow);
+}
+html[data-base="coldlight"][data-theme] .page::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 1;
+  filter: none;
+  background-image:
+    linear-gradient(var(--cl-bracket), var(--cl-bracket)), linear-gradient(var(--cl-bracket), var(--cl-bracket)),
+    linear-gradient(var(--cl-bracket), var(--cl-bracket)), linear-gradient(var(--cl-bracket), var(--cl-bracket)),
+    linear-gradient(var(--cl-bracket), var(--cl-bracket)), linear-gradient(var(--cl-bracket), var(--cl-bracket)),
+    linear-gradient(var(--cl-bracket), var(--cl-bracket)), linear-gradient(var(--cl-bracket), var(--cl-bracket));
+  background-size: 28px 2px, 2px 28px, 28px 2px, 2px 28px, 28px 2px, 2px 28px, 28px 2px, 2px 28px;
+  background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom;
+  background-repeat: no-repeat;
+}
+html[data-base="coldlight"][data-theme] .page::after { display: none; }
+
+/* 3. 通用面板：哑光装甲板 + 外框暗线 + 内倒角 + 硬挤出层；不用高光镜面与柔光 */
+html[data-base="coldlight"][data-theme] :is(.card, .rec-card, .stat, .today-panel, .shortcut-dock, .method-of-day, .section-card, .tool-card, .method-card, .board-card) {
+  position: relative;
+  border-radius: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background:
+    linear-gradient(90deg, var(--cl-accent) 0 4px, transparent 4px) left top / 100% 100% no-repeat,
+    repeating-linear-gradient(180deg, color-mix(in srgb, var(--cl-frame) 4%, transparent) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 48%, var(--cl-plate-c) 100%);
+  border: 1px solid var(--cl-line);
+  border-top-color: color-mix(in srgb, var(--cl-line) 72%, var(--cl-bevel-hi));
+  box-shadow:
+    inset 0 1px 0 var(--cl-bevel-hi),
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-bevel-lo) 28%, transparent),
+    inset 0 -1px 0 var(--cl-bevel-lo),
+    0 2px 0 var(--cl-frame),
+    0 4px 0 color-mix(in srgb, var(--cl-frame) 38%, transparent),
+    0 12px 18px -12px var(--cl-shadow);
+}
+html[data-base="coldlight"][data-theme] :is(.card, .rec-card, .stat, .today-panel, .shortcut-dock, .method-of-day, .section-card, .tool-card, .method-card, .board-card)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 1;
+  background:
+    radial-gradient(circle at 50% 50%, var(--cl-rivet) 0 1.5px, var(--cl-rivet-hi) 1.8px 2.5px, transparent 3px) left 7px bottom 7px / 7px 7px no-repeat,
+    radial-gradient(circle at 50% 50%, var(--cl-rivet) 0 1.5px, var(--cl-rivet-hi) 1.8px 2.5px, transparent 3px) right 7px bottom 7px / 7px 7px no-repeat;
+}
+html[data-base="coldlight"][data-theme] :is(.card, .rec-card, .stat, .today-panel, .shortcut-dock, .method-of-day, .section-card, .tool-card, .method-card, .board-card)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border: 0;
+  opacity: 1;
+  background:
+    linear-gradient(var(--cl-bracket), var(--cl-bracket)) left 5px top 5px / 14px 2px no-repeat,
+    linear-gradient(var(--cl-bracket), var(--cl-bracket)) left 5px top 5px / 2px 14px no-repeat,
+    repeating-linear-gradient(90deg, var(--cl-vent) 0 2px, transparent 2px 5px) right 24px bottom 8px / 56px 6px no-repeat;
+}
+html[data-base="coldlight"][data-theme] :is(.card, .rec-card, .stat, .today-panel, .shortcut-dock, .method-of-day, .section-card, .tool-card, .method-card, .board-card):hover {
+  border-color: var(--cl-accent);
+  box-shadow:
+    inset 0 1px 0 var(--cl-bevel-hi),
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-bevel-lo) 28%, transparent),
+    inset 0 -1px 0 var(--cl-bevel-lo),
+    0 2px 0 var(--cl-frame),
+    0 5px 0 color-mix(in srgb, var(--cl-accent) 52%, var(--cl-frame)),
+    0 16px 22px -14px var(--cl-shadow);
+}
+
+/* 4. 面板托架：面板不再悬浮在玻璃上，而是卡在带轨的机架槽里 */
+html[data-base="coldlight"][data-theme] :is(.dash, .pg-hero, .pg-grid, .pg-subs, .tool-common) {
+  position: relative;
+  padding: 10px;
+  border-radius: 0;
+  background:
+    radial-gradient(circle, var(--cl-peg) 1px, transparent 1.3px) 0 0 / 12px 12px,
+    repeating-linear-gradient(90deg, var(--cl-line-soft) 0 1px, transparent 1px 22px) left top / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, var(--cl-line-soft) 0 1px, transparent 1px 22px) left bottom / 100% 5px no-repeat,
+    linear-gradient(180deg, var(--cl-tray-a) 0%, var(--cl-tray-b) 100%);
+  border: 1px solid var(--cl-line);
+  box-shadow:
+    inset 0 2px 4px color-mix(in srgb, var(--cl-frame) 28%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-bevel-hi) 35%, transparent),
+    0 1px 0 var(--cl-bevel-hi);
+}
+html[data-base="coldlight"][data-theme] :is(.pg-hero, .pg-subs, .tool-common) { gap: 14px; }
+
+/* 5. 侧栏机架：左右立轨 + 横向拼缝 + 品牌铭牌；导航像机架插槽 */
+html[data-base="coldlight"][data-theme] .rail,
+html[data-base="coldlight"][data-theme] .topbar {
+  border-radius: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html[data-base="coldlight"][data-theme] .rail {
+  background:
+    linear-gradient(90deg, var(--cl-line-soft) 0 2px, transparent 2px) 7px 0 / 2px 100% no-repeat,
+    linear-gradient(90deg, transparent calc(100% - 9px), var(--cl-line-soft) calc(100% - 9px) calc(100% - 7px), transparent calc(100% - 7px)) 0 0 / 100% 100% no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 46px, var(--cl-line-soft) 46px 47px, var(--cl-bevel-hi) 47px 48px),
+    linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 46%, var(--cl-plate-c) 100%);
+  border: 1px solid var(--cl-line);
+  border-top: 3px solid var(--cl-accent);
+  border-left: 3px solid var(--cl-frame);
+  border-right: 3px solid var(--cl-frame);
+  box-shadow:
+    inset 0 1px 0 var(--cl-bevel-hi),
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-bevel-lo) 28%, transparent),
+    0 4px 0 color-mix(in srgb, var(--cl-frame) 72%, transparent),
+    0 16px 24px -18px var(--cl-shadow);
+}
+html[data-base="coldlight"][data-theme] .brand {
+  background: linear-gradient(180deg, var(--cl-plate-a), var(--cl-plate-c));
+  border: 1px solid var(--cl-line);
+  border-left: 4px solid var(--cl-accent);
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), 0 2px 0 color-mix(in srgb, var(--cl-frame) 55%, transparent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+html[data-base="coldlight"][data-theme] .brand-mark {
+  width: 42px; height: 42px; padding: 6px; box-sizing: border-box;
+  border: 1px solid var(--cl-frame);
+  border-radius: 0;
+  background: var(--cl-frame-2);
+  color: var(--cl-bright-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cl-accent) 35%, transparent), 0 2px 0 color-mix(in srgb, var(--cl-frame) 65%, #000);
+}
+html[data-base="coldlight"][data-theme] .brand-mark .mark-pin { fill: var(--acc2); }
+html[data-base="coldlight"][data-theme] .nav button {
+  border-radius: 0;
+  border: 1px solid transparent;
+  border-left: 3px solid color-mix(in srgb, var(--cl-line) 65%, transparent);
+  background: color-mix(in srgb, var(--cl-plate-a) 40%, transparent);
+  color: var(--tx2);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--cl-bevel-hi) 40%, transparent);
+}
+html[data-base="coldlight"][data-theme] .nav button:hover {
+  background: color-mix(in srgb, var(--cl-accent) 10%, var(--cl-plate-a));
+  border-left-color: var(--cl-accent);
+  color: var(--tx);
+}
+html[data-base="coldlight"][data-theme] .nav button.active {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cl-frame) 88%, #fff 12%) 0%, var(--cl-frame-2) 100%);
+  border-color: var(--cl-frame);
+  border-left: 4px solid var(--cl-bright);
+  color: var(--cl-well-tx);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 -1px 0 rgba(0, 0, 0, .5), 0 2px 0 color-mix(in srgb, var(--cl-frame) 70%, #000);
+}
+html[data-base="coldlight"][data-theme] .nav button.active::after { display: none; }
+
+/* 6. 顶栏：横梁 + 格栅槽 + 加厚下沿 */
+html[data-base="coldlight"][data-theme] .topbar {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 9px, var(--cl-line-soft) 9px 10px) right 10px center / 64px 14px no-repeat,
+    linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 58%, var(--cl-plate-c) 100%);
+  border: 1px solid var(--cl-line);
+  border-bottom: 3px solid var(--cl-frame);
+  box-shadow:
+    inset 0 1px 0 var(--cl-bevel-hi),
+    inset 0 -1px 0 var(--cl-bevel-lo),
+    0 3px 0 color-mix(in srgb, var(--cl-frame) 42%, transparent),
+    0 12px 18px -14px var(--cl-shadow);
+}
+html[data-base="coldlight"][data-theme] .search {
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+  background: var(--cl-well-a);
+  border: 1px solid var(--cl-line);
+  box-shadow: inset 0 2px 4px var(--cl-bevel-lo);
+}
+html[data-base="coldlight"][data-theme] .search input {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+html[data-base="coldlight"][data-theme] .search:focus-within {
+  border-color: var(--cl-accent);
+  box-shadow: inset 0 2px 4px var(--cl-bevel-lo), 0 0 0 2px color-mix(in srgb, var(--cl-accent) 24%, transparent);
+}
+
+/* 7. 英雄区：冷光指挥舱装甲板；右侧读数改为嵌入式仪表（不是玻璃卡） */
+html[data-base="coldlight"][data-theme] :is(.overview-hero, .hero, .periodic-hero) {
+  clip-path: polygon(12px 0, calc(100% - 28px) 0, 100% 28px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 28px 100%, 0 calc(100% - 28px), 0 12px);
+  background:
+    linear-gradient(112deg, transparent 0 60%, color-mix(in srgb, var(--cl-frame) 14%, transparent) 60% 61.2%, transparent 61.2% 100%),
+    linear-gradient(112deg, transparent 0 72%, color-mix(in srgb, var(--cl-accent) 14%, transparent) 72% 76%, transparent 76% 100%),
+    repeating-linear-gradient(180deg, color-mix(in srgb, var(--cl-frame) 4%, transparent) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 55%, var(--cl-plate-c) 100%);
+  border: 2px solid var(--cl-frame);
+  border-left: 5px solid var(--cl-accent);
+  border-bottom: 4px solid var(--cl-frame);
+  box-shadow:
+    inset 0 1px 0 var(--cl-bevel-hi),
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-bevel-lo) 42%, transparent),
+    inset 0 -18px 0 color-mix(in srgb, var(--cl-frame) 7%, transparent),
+    0 4px 0 var(--cl-frame),
+    0 18px 26px -20px var(--cl-shadow);
+  filter: drop-shadow(0 3px 0 color-mix(in srgb, var(--cl-frame) 72%, #000));
+}
+html[data-base="coldlight"][data-theme] :is(.overview-hero, .hero, .periodic-hero)::before {
+  inset: 12px;
+  opacity: 1;
+  filter: none;
+  background-image:
+    linear-gradient(var(--cl-bracket), var(--cl-bracket)), linear-gradient(var(--cl-bracket), var(--cl-bracket)),
+    linear-gradient(var(--cl-bracket), var(--cl-bracket)), linear-gradient(var(--cl-bracket), var(--cl-bracket)),
+    linear-gradient(var(--cl-bracket), var(--cl-bracket)), linear-gradient(var(--cl-bracket), var(--cl-bracket)),
+    linear-gradient(var(--cl-bracket), var(--cl-bracket)), linear-gradient(var(--cl-bracket), var(--cl-bracket));
+  background-size: 30px 3px, 3px 30px, 30px 3px, 3px 30px, 30px 3px, 3px 30px, 30px 3px, 3px 30px;
+  background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom;
+  background-repeat: no-repeat;
+}
+html[data-base="coldlight"][data-theme] :is(.overview-hero, .hero, .periodic-hero)::after { display: none; }
+html[data-base="coldlight"][data-theme] .overview-copy h1 {
+  text-shadow: none;
+  background: none;
+  background-clip: border-box;
+  -webkit-background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: var(--tx);
+}
+html[data-base="coldlight"][data-theme] .overview-copy .kicker {
+  border-radius: 0;
+  border: 1px solid var(--cl-line);
+  border-left: 4px solid var(--cl-accent);
+  background: var(--cl-well-a);
+  color: var(--tx);
+  clip-path: none;
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi);
+}
+html[data-base="coldlight"][data-theme] .overview-stats {
+  border-radius: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cl-frame) 76%, #000), var(--cl-frame-2));
+  border: 2px solid color-mix(in srgb, var(--cl-frame) 65%, #000);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-accent) 32%, transparent),
+    0 3px 0 #061318,
+    0 14px 18px -14px var(--cl-shadow);
+}
+html[data-base="coldlight"][data-theme] .overview-stats::before { filter: none; }
+html[data-base="coldlight"][data-theme] .overview-stats::after { display: none; }
+html[data-base="coldlight"][data-theme] .overview-stat {
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 14px, color-mix(in srgb, var(--cl-accent) 16%, transparent) 14px 15px) left bottom / 100% 8px no-repeat,
+    linear-gradient(180deg, #12272e 0%, #0b1b21 100%);
+  border-left: 3px solid var(--cl-bright);
+  border-bottom: 1px solid color-mix(in srgb, var(--cl-accent) 28%, transparent);
+  color: var(--cl-well-tx);
+}
+html[data-base="coldlight"][data-theme] .overview-stat > span { color: var(--cl-well-tx2); }
+html[data-base="coldlight"][data-theme] .overview-stat > b { color: var(--cl-bright); text-shadow: none; }
+html[data-base="coldlight"][data-theme] .overview-stat > b.stat-text { color: var(--cl-well-tx); }
+html[data-base="coldlight"][data-theme] .overview-stat > small { color: var(--cl-well-tx2); }
+html[data-base="coldlight"][data-theme] .overview-stat::after {
+  background: linear-gradient(225deg, var(--cl-bright) 0 48%, transparent 50%);
+}
+
+/* 8. 承载梁与分区铭牌 */
+html[data-base="coldlight"][data-theme] .page .dash-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  margin-bottom: 6px;
+  padding: 3px 10px 3px 12px;
+  border-radius: 0;
+  clip-path: none;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 10px, rgba(255, 255, 255, .05) 10px 11px) left 0 top 0 / 100% 100%,
+    linear-gradient(180deg, color-mix(in srgb, var(--cl-frame) 86%, #fff 14%) 0%, var(--cl-frame-2) 100%);
+  border: 1px solid color-mix(in srgb, var(--cl-frame) 60%, #000);
+  border-left: 5px solid var(--cl-bright);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 -2px 0 rgba(0, 0, 0, .42), 0 3px 0 color-mix(in srgb, var(--cl-frame) 52%, transparent);
+  color: var(--cl-well-tx);
+}
+html[data-base="coldlight"][data-theme] .page .dash-bar .dash-hint { color: var(--cl-well-tx); }
+html[data-base="coldlight"][data-theme] .page .dash-bar .dash-hint .btn,
+html[data-base="coldlight"][data-theme] .page .dash-bar .btn.ghost.small {
+  background: color-mix(in srgb, var(--cl-frame) 70%, #000);
+  border: 1px solid color-mix(in srgb, var(--cl-accent) 55%, var(--cl-line));
+  color: var(--cl-well-tx);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 1px 0 #000;
+}
+html[data-base="coldlight"][data-theme] .page .dash-bar::after {
+  color: var(--cl-bright-soft);
+  text-shadow: none;
+  border-right: 3px solid color-mix(in srgb, var(--cl-accent) 70%, transparent);
+}
+html[data-base="coldlight"][data-theme] .dash-head {
+  min-height: 30px;
+  padding: 4px 8px 4px 10px;
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 22px, var(--cl-line-soft) 22px 23px) right 0 center / 46% 100% no-repeat,
+    linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 60%, var(--cl-plate-c) 100%);
+  border: 1px solid var(--cl-line);
+  border-left: 4px solid var(--cl-accent);
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), 0 2px 0 color-mix(in srgb, var(--cl-frame) 52%, transparent);
+  color: var(--tx);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+}
+html[data-base="coldlight"][data-theme] .dash-head .dash-name { color: var(--tx); font-weight: 800; }
+html[data-base="coldlight"][data-theme] .dash-mini {
+  border-radius: 0;
+  background: var(--cl-plate-b);
+  border: 1px solid var(--cl-line);
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), 0 2px 0 color-mix(in srgb, var(--cl-frame) 52%, transparent);
+}
+
+/* 9. 卡片标题：铆接金属铭牌，不用斜纹高光 */
+html[data-base="coldlight"][data-theme] .section-title h2 {
+  border-radius: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cl-frame) 88%, #fff 12%) 0%, var(--cl-frame-2) 100%);
+  border: 1px solid color-mix(in srgb, var(--cl-frame) 58%, #000);
+  border-left: 5px solid var(--cl-bright);
+  color: var(--cl-well-tx);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 -2px 0 rgba(0, 0, 0, .4), 2px 2px 0 color-mix(in srgb, var(--cl-accent) 58%, var(--cl-frame));
+  text-shadow: none;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+html[data-base="coldlight"][data-theme] .section-title h2::before {
+  background: var(--cl-bright);
+  box-shadow: none;
+}
+html[data-base="coldlight"][data-theme] .page-head h1 {
+  text-shadow: none;
+  letter-spacing: .03em;
+}
+html[data-base="coldlight"][data-theme] .page > .page-head {
+  border-bottom: 2px solid var(--cl-frame);
+  box-shadow: 0 2px 0 var(--cl-bevel-hi);
+}
+html[data-base="coldlight"][data-theme] .page > .page-head::after {
+  display: none;
+}
+
+/* 10. 按钮 / 输入槽 / 小型控件：机加工键帽与凹槽 */
+html[data-base="coldlight"][data-theme] .btn {
+  border-radius: 0;
+  background: linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 52%, var(--cl-plate-c) 100%);
+  border: 1px solid var(--cl-line);
+  color: var(--tx);
+  box-shadow:
+    inset 0 1px 0 var(--cl-bevel-hi),
+    inset 0 -2px 0 var(--cl-bevel-lo),
+    0 2px 0 var(--cl-frame),
+    0 3px 0 color-mix(in srgb, var(--cl-frame) 32%, transparent);
+  text-shadow: none;
+  font-weight: 700;
+  letter-spacing: .05em;
+}
+html[data-base="coldlight"][data-theme] .btn:hover {
+  background: linear-gradient(180deg, var(--cl-plate-a) 0%, color-mix(in srgb, var(--cl-plate-b) 72%, var(--cl-accent) 28%) 56%, var(--cl-plate-c) 100%);
+  border-color: var(--cl-accent);
+  color: var(--tx);
+  box-shadow:
+    inset 0 1px 0 var(--cl-bevel-hi),
+    inset 0 -2px 0 var(--cl-bevel-lo),
+    0 2px 0 var(--cl-frame),
+    0 4px 0 color-mix(in srgb, var(--cl-accent) 55%, var(--cl-frame));
+}
+html[data-base="coldlight"][data-theme] .btn.ghost {
+  background: color-mix(in srgb, var(--cl-plate-a) 45%, transparent);
+  color: var(--tx2);
+  border-color: color-mix(in srgb, var(--cl-line) 74%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--cl-bevel-hi) 55%, transparent), 0 1px 0 color-mix(in srgb, var(--cl-frame) 35%, transparent);
+}
+html[data-base="coldlight"][data-theme] .btn.ghost:hover {
+  background: color-mix(in srgb, var(--cl-accent) 12%, var(--cl-plate-a));
+  color: var(--tx);
+  border-color: var(--cl-accent);
+}
+html[data-base="coldlight"][data-theme] .overview-actions .btn:first-child,
+html[data-base="coldlight"][data-theme] body .btn.primary:not(.ghost) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cl-accent) 84%, #fff) 0%, color-mix(in srgb, var(--cl-accent) 74%, #000) 100%);
+  border-color: color-mix(in srgb, var(--cl-accent) 55%, #000);
+  color: #f5fffd;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 -2px 0 rgba(0, 0, 0, .32), 0 2px 0 color-mix(in srgb, var(--cl-accent) 45%, #000), 0 3px 0 rgba(0, 0, 0, .28);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .35);
+}
+html[data-base="coldlight"][data-theme] :is(.dash-btn, .dash-grip, .dash-head .btn, .dash-bar .btn) {
+  border-radius: 0;
+  background: var(--cl-well-a);
+  color: var(--tx2);
+  border: 1px solid var(--cl-line);
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), 0 1px 0 color-mix(in srgb, var(--cl-frame) 55%, transparent);
+}
+html[data-base="coldlight"][data-theme] :is(.dash-btn, .dash-grip, .dash-head .btn, .dash-bar .btn):hover {
+  color: var(--tx);
+  border-color: var(--cl-accent);
+  background: color-mix(in srgb, var(--cl-accent) 12%, var(--cl-well-a));
+}
+html[data-base="coldlight"][data-theme] :is(.input, input, select, textarea) {
+  border-radius: 0;
+  background-color: var(--cl-well-a);
+  color: var(--tx);
+  border: 1px solid var(--cl-line);
+  box-shadow: inset 0 2px 4px var(--cl-bevel-lo);
+}
+html[data-base="coldlight"][data-theme] :is(.input, input, select, textarea):focus {
+  border-color: var(--cl-accent);
+  box-shadow: inset 0 2px 4px var(--cl-bevel-lo), 0 0 0 2px color-mix(in srgb, var(--cl-accent) 24%, transparent);
+}
+html[data-base="coldlight"][data-theme] select option { background: var(--cl-well-a); color: var(--tx); }
+html[data-base="coldlight"][data-theme] .pill,
+html[data-base="coldlight"][data-theme] .chip {
+  border-radius: 0;
+  background: var(--cl-well-a);
+  border: 1px solid var(--cl-line);
+  color: var(--tx2);
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi);
+}
+html[data-base="coldlight"][data-theme] .pill.teal,
+html[data-base="coldlight"][data-theme] .pill.blue {
+  background: var(--cl-well-a);
+  color: var(--tx);
+  border-color: var(--cl-line);
+}
+
+/* 11. 内部凹槽与子件：统一成机加工内腔 */
+html[data-base="coldlight"][data-theme] :is(.task, .qn-empty, .qn-form, .rec-plan, .plan-row, .plan-empty, .tri-cell, .tool-group, .chain-view, .chain-node, .pg-sug, .pg-empty, .pg-rmetrics > div, .pg-steps > div, .pr-opt, .pr-step, .logic-card, .kn-node, .build-tri-card) {
+  border-radius: 0;
+  background: linear-gradient(180deg, var(--cl-well-a) 0%, var(--cl-well-b) 100%);
+  border-color: var(--cl-line);
+  box-shadow: inset 0 1px 3px var(--cl-bevel-lo), 0 1px 0 var(--cl-bevel-hi);
+}
+html[data-base="coldlight"][data-theme] :is(.tool-tile, .tri-rail) {
+  border-radius: 0;
+  background: linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 55%, var(--cl-plate-c) 100%);
+  border: 1px solid var(--cl-line);
+  border-left: 3px solid var(--cl-accent);
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), inset 0 -1px 0 var(--cl-bevel-lo), 0 2px 0 var(--cl-frame), 0 8px 12px -10px var(--cl-shadow);
+  color: var(--tx);
+}
+html[data-base="coldlight"][data-theme] .tool-tile:hover,
+html[data-base="coldlight"][data-theme] .tool-tile.on {
+  border-color: var(--cl-accent);
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), inset 0 0 0 1px color-mix(in srgb, var(--cl-accent) 45%, transparent), 0 2px 0 var(--cl-frame), 0 10px 14px -10px var(--cl-shadow);
+}
+html[data-base="coldlight"][data-theme] :is(.tool-common-card, .tool-rest-card) {
+  background:
+    linear-gradient(90deg, var(--cl-accent) 0 4px, transparent 4px) left top / 100% 100% no-repeat,
+    linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 60%, var(--cl-plate-c) 100%);
+}
+
+/* 12. 六科看板巨型编号：蚀刻线稿，不发光 */
+html[data-base="coldlight"][data-theme] .pg-sub-head::after {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--cl-accent) 55%, transparent);
+}
+html[data-base="coldlight"][data-theme] .pg-metric .kicker::before {
+  background: var(--cl-well-a);
+  color: var(--cl-accent);
+  border: 1px solid var(--cl-line);
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi);
+}
+html[data-base="coldlight"][data-theme] .pg-metric:first-child .kicker::before {
+  background: var(--cl-accent);
+  color: #f5fffd;
+  border-color: color-mix(in srgb, var(--cl-accent) 55%, #000);
+}
+
+/* 13. 右下悬浮工具条：机械键座，不做玻璃胶囊 */
+html[data-base="coldlight"][data-theme] #wbDock.wb-dock {
+  border-radius: 0;
+  padding: 4px;
+  gap: 4px;
+  border: 1px solid var(--cl-frame);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cl-frame) 86%, #fff 14%) 0%, var(--cl-frame-2) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    inset 0 -2px 0 rgba(0, 0, 0, .42),
+    0 2px 0 color-mix(in srgb, var(--cl-frame) 60%, #000),
+    0 12px 18px -14px var(--cl-shadow);
+}
+html[data-base="coldlight"][data-theme] #wbDock .wb-dock-btn {
+  border-radius: 0;
+  border: 1px solid color-mix(in srgb, var(--cl-accent) 42%, var(--cl-line));
+  background: color-mix(in srgb, var(--cl-frame) 70%, #000);
+  color: var(--cl-well-tx);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 -2px 0 rgba(0, 0, 0, .4);
+}
+html[data-base="coldlight"][data-theme] #wbDock .wb-dock-btn:hover {
+  background: color-mix(in srgb, var(--cl-accent) 32%, var(--cl-frame));
+  color: #f4fffd;
+}
+html[data-base="coldlight"][data-theme] #wbDock .wb-dock-btn .dock-ico { color: var(--cl-bright-soft); }
+html[data-base="coldlight"][data-theme] #wbDock .wb-dock-btn.wb-dock-ask {
+  background: var(--cl-accent);
+  border-color: color-mix(in srgb, var(--cl-accent) 55%, #000);
+  color: var(--on, #f5fffd);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 -2px 0 rgba(0, 0, 0, .3);
+}
+html[data-base="coldlight"][data-theme] #wbDock .wb-dock-btn.wb-dock-ask .dock-ico { color: currentColor; }
+
+/* 15. 知识页 / 法依程式 / 工具页内腔件：全部去圆角、去半透明玻璃 */
+html[data-base="coldlight"][data-theme] :is(.kn-path, .kn-map, .kn-brief, .kn-res, .kn-card, .kn-board-link, .kn-method-tip, .tri-zone-card, .rec-method) {
+  border-radius: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: linear-gradient(180deg, var(--cl-well-a) 0%, var(--cl-well-b) 100%);
+  border: 1px solid var(--cl-line);
+  box-shadow: inset 0 1px 3px var(--cl-bevel-lo), 0 1px 0 var(--cl-bevel-hi);
+}
+html[data-base="coldlight"][data-theme] :is(.kn-path, .kn-map, .kn-brief, .tri-zone-card) {
+  border-left: 3px solid var(--cl-accent);
+}
+html[data-base="coldlight"][data-theme] :is(.kn-card, .kn-res, .kn-board-link):hover {
+  border-color: var(--cl-accent);
+  background: color-mix(in srgb, var(--cl-accent) 8%, var(--cl-well-a));
+}
+html[data-base="coldlight"][data-theme] .kn-step {
+  border-radius: 0;
+  background: linear-gradient(180deg, var(--cl-plate-b) 0%, var(--cl-plate-c) 100%);
+  border: 1px solid var(--cl-line);
+  border-top: 3px solid var(--cl-accent);
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), 0 2px 0 var(--cl-frame);
+}
+html[data-base="coldlight"][data-theme] .kn-subj {
+  border-radius: 0;
+  background: linear-gradient(180deg, var(--cl-plate-b) 0%, var(--cl-plate-c) 100%);
+  border: 1px solid var(--cl-line);
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), 0 2px 0 var(--cl-frame);
+}
+html[data-base="coldlight"][data-theme] .kn-subj.on {
+  border-color: var(--cl-accent);
+  background: color-mix(in srgb, var(--cl-accent) 14%, var(--cl-plate-b));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cl-accent) 55%, transparent), 0 2px 0 var(--cl-frame);
+}
+html[data-base="coldlight"][data-theme] .own-chip {
+  border-radius: 0;
+  background: var(--cl-well-a);
+  border: 1px solid var(--cl-line);
+  color: var(--tx2);
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi);
+}
+html[data-base="coldlight"][data-theme] .sec {
+  border-radius: 0;
+  background: linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 55%, var(--cl-plate-c) 100%);
+  border: 1px solid var(--cl-line);
+  border-left: 3px solid var(--cl-accent);
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), inset 0 -1px 0 var(--cl-bevel-lo), 0 2px 0 var(--cl-frame), 0 10px 14px -12px var(--cl-shadow);
+}
+html[data-base="coldlight"][data-theme] .sec-h {
+  border-radius: 0;
+  background: transparent;
+  color: var(--tx);
+}
+html[data-base="coldlight"][data-theme] .sec-h:hover {
+  background: color-mix(in srgb, var(--cl-accent) 8%, transparent);
+}
+html[data-base="coldlight"][data-theme] .sec.is-open .sec-h {
+  border-bottom: 1px solid var(--cl-line-soft);
+}
+html[data-base="coldlight"][data-theme] .sec-x {
+  border: 1px solid var(--cl-line);
+  background: var(--cl-well-a);
+  color: var(--tx2);
+  padding: 1px 8px;
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi);
+}
+
+/* 14. 窄屏：托架内边距收紧 */
+@media (max-width: 760px) {
+  html[data-base="coldlight"][data-theme] :is(.dash, .pg-hero, .pg-grid, .pg-subs, .tool-common) { padding: 7px; }
+}
+
+/* ============================================================
+   2026-12-19 冷光 · 第八轮：机械结构再深化（冷光 v1.7）
+   重点：英雄区去浮空全息（聚光/幽灵字不再压内容）；
+        托架加角螺丝；结构图与知识页内件改为机加工板；
+        增加硬边导光与状态指示灯，保持全直角、硬挤出、无镜面柔光。
+   ============================================================ */
+/* 1. 托架：四角加机架螺丝，孔板保留 */
+html[data-base="coldlight"][data-theme] :is(.dash, .pg-hero, .pg-grid, .pg-subs, .tool-common) {
+  background:
+    radial-gradient(circle at 50% 50%, var(--cl-rivet) 0 1.5px, var(--cl-rivet-hi) 1.8px 2.5px, transparent 3px) left 4px top 4px / 6px 6px no-repeat,
+    radial-gradient(circle at 50% 50%, var(--cl-rivet) 0 1.5px, var(--cl-rivet-hi) 1.8px 2.5px, transparent 3px) right 4px top 4px / 6px 6px no-repeat,
+    radial-gradient(circle at 50% 50%, var(--cl-rivet) 0 1.5px, var(--cl-rivet-hi) 1.8px 2.5px, transparent 3px) left 4px bottom 4px / 6px 6px no-repeat,
+    radial-gradient(circle at 50% 50%, var(--cl-rivet) 0 1.5px, var(--cl-rivet-hi) 1.8px 2.5px, transparent 3px) right 4px bottom 4px / 6px 6px no-repeat,
+    radial-gradient(circle, var(--cl-peg) 1px, transparent 1.3px) 0 0 / 12px 12px,
+    repeating-linear-gradient(90deg, var(--cl-line-soft) 0 1px, transparent 1px 22px) left top / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, var(--cl-line-soft) 0 1px, transparent 1px 22px) left bottom / 100% 5px no-repeat,
+    linear-gradient(180deg, var(--cl-tray-a) 0%, var(--cl-tray-b) 100%);
+}
+
+/* 2. 英雄区：撤掉浮空大核心与幽灵字，机芯改为眉标里的硬边徽记；不压正文 */
+html[data-base="coldlight"][data-theme] .overview-hero .hero-ghost,
+html[data-base="coldlight"][data-theme] .overview-hero .hero-flow { display: none !important; }
+html[data-base="coldlight"][data-theme] .overview-stats { position: relative; overflow: hidden; }
+html[data-base="coldlight"][data-theme] .overview-stats::before { display: none !important; content: none !important; }
+html[data-base="coldlight"][data-theme] .overview-copy .kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+html[data-base="coldlight"][data-theme] .overview-copy .kicker::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  background: var(--cl-accent);
+  -webkit-mask: url("../assets/symbols/coldlight-core.png") center / contain no-repeat;
+  mask: url("../assets/symbols/coldlight-core.png") center / contain no-repeat;
+}
+html[data-base="coldlight"][data-theme="night"] .overview-copy .kicker::before { background: var(--cl-bright); }
+html[data-base="coldlight"][data-theme] :is(.overview-hero, .hero, .periodic-hero) {
+  border-top: 3px solid var(--cl-frame);
+  box-shadow:
+    inset 0 1px 0 var(--cl-bevel-hi),
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-bevel-lo) 42%, transparent),
+    inset 0 -18px 0 color-mix(in srgb, var(--cl-frame) 7%, transparent),
+    0 4px 0 var(--cl-frame),
+    0 18px 26px -20px var(--cl-shadow);
+}
+
+/* 3. 页头：机加工凹槽板 + 左侧导光条 */
+html[data-base="coldlight"][data-theme] .page > .page-head {
+  position: relative;
+  padding-left: 14px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 23px, var(--cl-line-soft) 23px 24px) right 0 center / 46% 100% no-repeat,
+    linear-gradient(90deg, var(--cl-well-a) 0%, color-mix(in srgb, var(--cl-well-b) 55%, transparent) 56%, transparent 100%);
+  border-left: 4px solid var(--cl-accent);
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), 0 2px 0 var(--cl-bevel-hi);
+}
+html[data-base="coldlight"][data-theme] .page > .page-head h1 { text-shadow: none; }
+
+/* 4. 模块铭牌：加一枚硬边状态灯；标题条尾端加一组卡槽 */
+html[data-base="coldlight"][data-theme] .dash-head .dash-name::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 8px;
+  vertical-align: 1px;
+  background: var(--cl-bright);
+  box-shadow: 0 0 0 1px var(--cl-frame), 2px 0 0 0 color-mix(in srgb, var(--cl-accent) 60%, transparent);
+}
+html[data-base="coldlight"][data-theme] .section-title h2 { position: relative; }
+html[data-base="coldlight"][data-theme] .section-title h2::after {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 7px;
+  margin-left: 10px;
+  vertical-align: 1px;
+  background: repeating-linear-gradient(90deg, var(--cl-bright) 0 2px, transparent 2px 5px);
+  opacity: .9;
+}
+
+/* 5. 知识页 / 学科页：左右主栏改机加工装甲板；按钮与步骤标签全直角；SVG 结构图节点改方角 */
+html[data-base="coldlight"][data-theme] :is(.kn-browse, .kn-node) {
+  border-radius: 0;
+  background:
+    linear-gradient(var(--cl-bracket), var(--cl-bracket)) left 6px top 6px / 14px 2px no-repeat,
+    linear-gradient(var(--cl-bracket), var(--cl-bracket)) left 6px top 6px / 2px 14px no-repeat,
+    repeating-linear-gradient(180deg, color-mix(in srgb, var(--cl-frame) 4%, transparent) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 48%, var(--cl-plate-c) 100%);
+  border: 1px solid var(--cl-line);
+  border-left: 4px solid var(--cl-accent);
+  box-shadow:
+    inset 0 1px 0 var(--cl-bevel-hi),
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-bevel-lo) 28%, transparent),
+    0 2px 0 var(--cl-frame),
+    0 12px 18px -12px var(--cl-shadow);
+}
+html[data-base="coldlight"][data-theme] :is(.kn-subj-main, .kn-subj-go, .kn-browse-head button, .kn-browse-head a) {
+  border-radius: 0 !important;
+}
+html[data-base="coldlight"][data-theme] .kn-subj { border-radius: 0 !important; }
+html[data-base="coldlight"][data-theme] .kn-subj-main { border-radius: 0 !important; }
+html[data-base="coldlight"][data-theme] .kn-node [data-tri-step]::before {
+  border-radius: 0 !important;
+  border: 1px solid var(--cl-line) !important;
+  border-left: 3px solid var(--cl-accent) !important;
+  background: var(--cl-well-b) !important;
+  color: var(--tx) !important;
+  letter-spacing: .05em;
+}
+html[data-base="coldlight"][data-theme] svg rect.map-box {
+  rx: 0 !important;
+  ry: 0 !important;
+}
+html[data-base="coldlight"][data-theme] svg rect.map-box--root {
+  stroke: var(--cl-accent) !important;
+  stroke-width: 2px;
+}
+html[data-base="coldlight"][data-theme] :is(.kn-brief, .kn-map, .kn-card, .kn-path, .kn-res, .kn-board-link) {
+  border-radius: 0;
+  box-shadow: inset 0 1px 3px var(--cl-bevel-lo), 0 2px 0 color-mix(in srgb, var(--cl-frame) 48%, transparent);
+}
+html[data-base="coldlight"][data-theme] .kn-step {
+  border-radius: 0;
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), 0 2px 0 var(--cl-frame);
+}
+html[data-base="coldlight"][data-theme] .kn-step:hover { box-shadow: inset 0 1px 0 var(--cl-bevel-hi), 0 3px 0 var(--cl-accent); }
+
+/* 6. 页面机架：顶部加一条硬边导光轨（无柔光） */
+html[data-base="coldlight"][data-theme] .page {
+  border-top: 3px solid var(--cl-frame);
+  box-shadow:
+    inset 0 3px 0 color-mix(in srgb, var(--cl-accent) 70%, transparent),
+    inset 0 1px 0 var(--cl-bevel-hi),
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-bevel-lo) 55%, transparent),
+    0 3px 0 color-mix(in srgb, var(--cl-frame) 82%, #000),
+    0 22px 36px -24px var(--cl-shadow);
+}
+
+@media (max-width: 760px) {
+  html[data-base="coldlight"][data-theme] .page > .page-head { padding-left: 10px; }
+  html[data-base="coldlight"][data-theme] .section-title h2::after { width: 16px; }
+}
+/* 冷光 v1.7 补丁：英雄区去掉斜向色带，改硬边电路栅格底（不压正文） */
+html[data-base="coldlight"][data-theme] :is(.overview-hero, .hero, .periodic-hero) {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 23px, var(--cl-line-soft) 23px 24px) right 8px top 10px / 44% 58% no-repeat,
+    repeating-linear-gradient(180deg, color-mix(in srgb, var(--cl-frame) 4%, transparent) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 55%, var(--cl-plate-c) 100%);
+}

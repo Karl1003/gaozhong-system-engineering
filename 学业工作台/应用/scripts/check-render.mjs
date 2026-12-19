@@ -36,6 +36,7 @@ const ROUTES = [
   { hash: '#status', name: '状态' },
   { hash: '#build', name: '法依程式' },
   { hash: '#toolbox', name: '巧传成范', min: 700 },
+  { hash: '#labkit', name: '实验室与模型', min: 400 },
   { hash: '#map', name: '逻辑地图·学科', min: 300, svg: true, map: true },
   { hash: '#map/SX', name: '逻辑地图·册', min: 300, svg: true, map: true },
   { hash: '#map/SX/3', name: '逻辑地图·章', min: 300, svg: true, map: true },

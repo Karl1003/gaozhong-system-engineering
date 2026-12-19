@@ -1,0 +1,37 @@
+/* ===== 化学 · 限量反应台 ===== */
+#limitArt{height:390px;min-height:0;padding:0;overflow:hidden}
+#limitCanvas{width:100%;height:100%;min-height:350px;display:block;position:relative;z-index:1}
+#limitRxChips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}
+#limitRxChips .btn.small.on{border-color:var(--teal);color:#bff3df;background:rgba(78,203,143,.12)}
+.limit-eq-wrap{background:#0f151d;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0 10px}
+.limit-eq{font-family:Consolas,monospace;font-size:15px;font-weight:700;color:#e8f5f2;letter-spacing:.2px}
+.limit-ratio{font-size:12px;color:var(--muted);margin-top:5px}
+.limit-slider{margin:9px 0 4px}
+.limit-slider .ls-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:3px}
+.limit-slider .ls-head b{font-family:Consolas,monospace;color:#bff3df;font-size:14px}
+.limit-slider input[type=range]{width:100%;accent-color:var(--teal)}
+.limit-sub{font-size:11.5px;color:var(--muted);margin:0 0 4px}
+.limit-presets{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.limit-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.limit-actions .btn{justify-content:center}
+.limit-method{font-size:12px;line-height:1.85;color:var(--muted);background:#101823;border:1px solid var(--line);border-radius:11px;padding:9px 11px;margin:8px 0 0}
+.limit-method b{color:#dce9f5}
+.limit-method code{font-family:Consolas,monospace;color:#ffd79a;background:rgba(255,215,154,.08);padding:1px 5px;border-radius:5px}
+.limit-particles{margin-top:12px}
+.limit-pgrid{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.limit-pgroup{display:flex;align-items:center;gap:7px;background:#0f151d;border:1px solid var(--line);border-radius:10px;padding:6px 8px;min-height:34px}
+.limit-pgroup b{font-family:Consolas,monospace;font-size:12.5px;color:#e8f5f2;min-width:40px}
+.limit-pgroup em{font-style:normal;font-family:Consolas,monospace;font-size:11.5px;color:var(--muted)}
+.limit-pdots{display:flex;flex-wrap:wrap;gap:4px;max-width:330px}
+.lp-dot{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c);box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)}
+.lp-dot.leftover{outline:2px dashed #f59e0b;outline-offset:1px}
+.lp-dot.generated{outline:2px solid rgba(78,203,143,.75);outline-offset:1px}
+.limit-arrow{font-size:12px;color:var(--muted);margin:7px 0;display:flex;align-items:center;gap:6px}
+.limit-arrow::before{content:'';width:2px;height:20px;background:linear-gradient(#f59e0b,#4ecb8f);border-radius:2px}
+.limit-conclusion{margin-top:12px;border-left:3px solid var(--teal);background:rgba(78,203,143,.07);border-radius:0 10px 10px 0;padding:9px 12px;font-size:13px;line-height:1.75;color:#d8e6e3}
+.limit-conclusion b{color:#bff3df}
+.limit-tips{margin:0;padding-left:18px;font-size:12.5px;line-height:1.9;color:var(--muted)}
+.limit-tips b{color:#dce9f5}
+.limit-analogy{font-size:12.5px;line-height:1.85;color:var(--muted);margin:0}
+.limit-analogy b{color:#dce9f5}
+.limit-pill-big{font-size:13px!important;margin-top:2px}

@@ -1,6 +1,6 @@
 {
   "schema": "module-ownership/v1",
-  "updated": "2026-12-17",
+  "updated": "2026-12-19",
   "rule": "每个 src/modules/*.js 只归一个包；共享文件只由主线修改；子线或子智能体只改自己包内文件，产物交收件箱 manifest，由主线统一验收合并。",
   "shared": [
     "src/app.js",
@@ -65,6 +65,7 @@
       "name": "巧传成范与桥接",
       "files": [
         "src/modules/toolbox.js",
+        "src/modules/labkit.js",
         "src/modules/tool-bridge.js"
       ]
     },

@@ -1159,6 +1159,26 @@
   ],
   "toolEdges": [
     {
+      "tool": "lab-bio",
+      "mode": "看图",
+      "why": "显微镜操作与细胞结构观察在生物实验台完成",
+      "at": [
+        "SW-T-XB-E01",
+        "SW-T-XB-E03",
+        "SW-T-XB-E04"
+      ]
+    },
+    {
+      "tool": "lab-catalog",
+      "mode": "看图",
+      "why": "按实验目录查观察与制片步骤",
+      "at": [
+        "SW-T-XB-E01",
+        "SW-T-XB-E02",
+        "SW-T-XB-E05"
+      ]
+    },
+    {
       "tool": "solve",
       "mode": "解题",
       "why": "细胞结构识别与实验题步骤核对",

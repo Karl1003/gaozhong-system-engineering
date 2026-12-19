@@ -723,6 +723,305 @@ window.WB_TOPIC_TOOLS = {
         }
       ]
     },
+    "lab-bio": {
+      "id": "lab-bio",
+      "title": "生物实验室",
+      "group": "lab",
+      "edges": [
+        {
+          "topicId": "SW-T-XB",
+          "subject": "SW",
+          "topicTitle": "细胞生物学专题",
+          "mode": "看图",
+          "why": "显微镜操作与细胞结构观察在生物实验台完成",
+          "at": [
+            {
+              "id": "SW-T-XB-E01",
+              "label": "细胞膜",
+              "kind": "对象"
+            },
+            {
+              "id": "SW-T-XB-E03",
+              "label": "线粒体",
+              "kind": "对象"
+            },
+            {
+              "id": "SW-T-XB-E04",
+              "label": "叶绿体",
+              "kind": "对象"
+            }
+          ]
+        }
+      ]
+    },
+    "lab-catalog": {
+      "id": "lab-catalog",
+      "title": "实验目录",
+      "group": "lab",
+      "edges": [
+        {
+          "topicId": "HX-T-SY",
+          "subject": "HX",
+          "topicTitle": "化学实验基础专题",
+          "mode": "看图",
+          "why": "按仪器与操作卡查实验装置和规范",
+          "at": [
+            {
+              "id": "HX-T-SY-E01",
+              "label": "仪器与基本操作",
+              "kind": "对象"
+            },
+            {
+              "id": "HX-T-SY-E03",
+              "label": "分离提纯",
+              "kind": "对象"
+            },
+            {
+              "id": "HX-T-SY-E04",
+              "label": "物质检验与除杂",
+              "kind": "对象"
+            }
+          ]
+        },
+        {
+          "topicId": "SW-T-DA",
+          "subject": "SW",
+          "topicTitle": "代谢与能量专题",
+          "mode": "看图",
+          "why": "对照实验目录查酶、呼吸与光合相关实验设计",
+          "at": [
+            {
+              "id": "SW-T-DA-E01",
+              "label": "酶",
+              "kind": "对象"
+            },
+            {
+              "id": "SW-T-DA-E03",
+              "label": "细胞呼吸",
+              "kind": "对象"
+            },
+            {
+              "id": "SW-T-DA-E04",
+              "label": "光合作用",
+              "kind": "对象"
+            }
+          ]
+        },
+        {
+          "topicId": "SW-T-XB",
+          "subject": "SW",
+          "topicTitle": "细胞生物学专题",
+          "mode": "看图",
+          "why": "按实验目录查观察与制片步骤",
+          "at": [
+            {
+              "id": "SW-T-XB-E01",
+              "label": "细胞膜",
+              "kind": "对象"
+            },
+            {
+              "id": "SW-T-XB-E02",
+              "label": "细胞核",
+              "kind": "对象"
+            },
+            {
+              "id": "SW-T-XB-E05",
+              "label": "内质网",
+              "kind": "对象"
+            }
+          ]
+        }
+      ]
+    },
+    "lab-chem": {
+      "id": "lab-chem",
+      "title": "化学实验室",
+      "group": "lab",
+      "edges": [
+        {
+          "topicId": "HX-T-SY",
+          "subject": "HX",
+          "topicTitle": "化学实验基础专题",
+          "mode": "试算",
+          "why": "气体制取、溶液配制与滴定实验台按步骤试做",
+          "at": [
+            {
+              "id": "HX-T-SY-E01",
+              "label": "仪器与基本操作",
+              "kind": "对象"
+            },
+            {
+              "id": "HX-T-SY-E02",
+              "label": "气体制备",
+              "kind": "对象"
+            },
+            {
+              "id": "HX-T-SY-E05",
+              "label": "定量配制",
+              "kind": "对象"
+            }
+          ]
+        },
+        {
+          "topicId": "HX-T-WJ",
+          "subject": "HX",
+          "topicTitle": "无机化学专题",
+          "mode": "试算",
+          "why": "钠氯铁铝典型反应在化学实验台里按操作与现象核对",
+          "at": [
+            {
+              "id": "HX-T-WJ-E01",
+              "label": "钠及其化合物",
+              "kind": "对象"
+            },
+            {
+              "id": "HX-T-WJ-E02",
+              "label": "氯及其化合物",
+              "kind": "对象"
+            },
+            {
+              "id": "HX-T-WJ-E03",
+              "label": "铁及其化合物",
+              "kind": "对象"
+            }
+          ]
+        }
+      ]
+    },
+    "lab-model": {
+      "id": "lab-model",
+      "title": "模型工具",
+      "group": "lab",
+      "edges": [
+        {
+          "topicId": "HX-T-JG",
+          "subject": "HX",
+          "topicTitle": "结构化学专题",
+          "mode": "看图",
+          "why": "元素周期表、原子结构与分子模型直观对照",
+          "at": [
+            {
+              "id": "HX-T-JG-E01",
+              "label": "原子结构",
+              "kind": "对象"
+            },
+            {
+              "id": "HX-T-JG-E02",
+              "label": "元素周期表",
+              "kind": "对象"
+            },
+            {
+              "id": "HX-T-JG-E04",
+              "label": "化学键",
+              "kind": "对象"
+            }
+          ]
+        },
+        {
+          "topicId": "HX-T-SY",
+          "subject": "HX",
+          "topicTitle": "化学实验基础专题",
+          "mode": "看图",
+          "why": "反应式与分子模型对照定量关系",
+          "at": [
+            {
+              "id": "HX-T-SY-E02",
+              "label": "气体制备",
+              "kind": "对象"
+            },
+            {
+              "id": "HX-T-SY-E05",
+              "label": "定量配制",
+              "kind": "对象"
+            },
+            {
+              "id": "HX-T-SY-M03",
+              "label": "误差分析（n 与 V）",
+              "kind": "方法"
+            }
+          ]
+        },
+        {
+          "topicId": "HX-T-WJ",
+          "subject": "HX",
+          "topicTitle": "无机化学专题",
+          "mode": "看图",
+          "why": "常见物质反应式与周期表定位辅助记忆",
+          "at": [
+            {
+              "id": "HX-T-WJ-E01",
+              "label": "钠及其化合物",
+              "kind": "对象"
+            },
+            {
+              "id": "HX-T-WJ-E02",
+              "label": "氯及其化合物",
+              "kind": "对象"
+            },
+            {
+              "id": "HX-T-WJ-E05",
+              "label": "硫与氮的化合物",
+              "kind": "对象"
+            }
+          ]
+        },
+        {
+          "topicId": "WL-T-LX",
+          "subject": "WL",
+          "topicTitle": "力学专题",
+          "mode": "看图",
+          "why": "受力与运动模型图帮助先看懂情境",
+          "at": [
+            {
+              "id": "WL-T-LX-E01",
+              "label": "匀变速直线运动",
+              "kind": "对象"
+            },
+            {
+              "id": "WL-T-LX-E05",
+              "label": "共点力平衡",
+              "kind": "对象"
+            },
+            {
+              "id": "WL-T-LX-M03",
+              "label": "整体法、隔离法",
+              "kind": "方法"
+            }
+          ]
+        }
+      ]
+    },
+    "lab-phy": {
+      "id": "lab-phy",
+      "title": "物理实验室",
+      "group": "lab",
+      "edges": [
+        {
+          "topicId": "WL-T-LX",
+          "subject": "WL",
+          "topicTitle": "力学专题",
+          "mode": "试算",
+          "why": "匀变速、自由落体与追及相遇在斜面/弹簧实验台里试算验证",
+          "at": [
+            {
+              "id": "WL-T-LX-E01",
+              "label": "匀变速直线运动",
+              "kind": "对象"
+            },
+            {
+              "id": "WL-T-LX-E02",
+              "label": "自由落体运动",
+              "kind": "对象"
+            },
+            {
+              "id": "WL-T-LX-M02",
+              "label": "分段法和全程法",
+              "kind": "方法"
+            }
+          ]
+        }
+      ]
+    },
     "matrix": {
       "id": "matrix",
       "title": "权衡矩阵",
@@ -1616,8 +1915,8 @@ window.WB_TOPIC_TOOLS = {
     }
   ],
   "stats": {
-    "toolsWithEdges": 9,
-    "toolEdges": 55,
+    "toolsWithEdges": 14,
+    "toolEdges": 66,
     "toolNeeds": 5
   }
 };

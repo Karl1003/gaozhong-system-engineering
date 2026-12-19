@@ -662,3 +662,204 @@ body.no-motion #cursorFx { display: none !important; }
   body.wb-kinetic #view .pr-answer { animation: none !important; }
   body.wb-micro #view .pr-opt-key { transition: none !important; }
 }
+
+/* ============================================================
+   2026-12-19 冷光·面板分层（修订版，只用 --px/--py/--sy）
+   - 不做整页/整墙 3D 翻转，也不让每块面板各自倾斜；
+   - 面板之间用 X/Y 错位 + Z 级差 + 投影深浅建立前后左右关系；
+   - 按钮按下真实下沉（键帽高度压缩、顶面受光收回）。
+   ============================================================ */
+html[data-base="coldlight"] body.wb-kinetic .page,
+html[data-base="coldlight"] body.wb-parallax .page {
+  perspective: 1500px;
+  perspective-origin: calc(50% + var(--px, 0) * 8%) calc(50% + var(--py, 0) * 8%);
+  transform-style: preserve-3d;
+}
+/* 英雄底板：后层基座，保持水平，不做指针旋转 */
+html[data-base="coldlight"] body.wb-kinetic .page .overview-hero,
+html[data-base="coldlight"] body.wb-kinetic .page .hero,
+html[data-base="coldlight"] body.wb-kinetic .page .periodic-hero {
+  transform: translateZ(0);
+  transform-style: preserve-3d;
+  transition: transform .24s cubic-bezier(.16, 1, .3, 1), box-shadow .24s cubic-bezier(.16, 1, .3, 1);
+}
+html[data-base="coldlight"] body.wb-kinetic .page .overview-hero .overview-copy {
+  transform: translate3d(0, 0, 0);
+}
+/* 右侧读数台：前层浮起（-6px 上移 + Z 28px），仅随指针平移 */
+html[data-base="coldlight"] body.wb-kinetic .page .overview-hero .overview-stats {
+  transform: translate3d(calc(var(--px, 0) * 10px), calc(-6px + var(--py, 0) * 7px), 28px);
+  transform-style: preserve-3d;
+  transition: transform .24s cubic-bezier(.16, 1, .3, 1), box-shadow .24s cubic-bezier(.16, 1, .3, 1);
+  will-change: transform;
+  box-shadow:
+    0 5px 0 -1px color-mix(in srgb, #0b2028 94%, transparent),
+    0 10px 0 -2px color-mix(in srgb, #051117 92%, transparent),
+    0 22px 30px -14px rgba(0, 0, 0, .96),
+    6px 6px 0 -2px color-mix(in srgb, var(--acc) 26%, transparent);
+}
+/* 下方卡片墙：三列错落 —— 左列基准层、中列上浮前层、右列下沉后层
+   现行总览 DOM：.page > .dash > .dash-block（学情速记 + 3 列 + 2 列）；旧 .overview-grid 兜底保留 */
+html[data-base="coldlight"] body.wb-kinetic .page .dash,
+html[data-base="coldlight"] body.wb-kinetic .page .overview-grid,
+html[data-base="coldlight"] body.wb-kinetic .page .stack {
+  transform-style: preserve-3d;
+}
+html[data-base="coldlight"] body.wb-kinetic .page .dash > .dash-block,
+html[data-base="coldlight"] body.wb-kinetic .page .overview-grid > *,
+html[data-base="coldlight"] body.wb-kinetic .page .stack > * {
+  transform-style: preserve-3d;
+  transition: transform .26s cubic-bezier(.16, 1, .3, 1);
+}
+html[data-base="coldlight"] body.wb-kinetic .page .dash > .dash-block:nth-child(2),
+html[data-base="coldlight"] body.wb-kinetic .page .overview-grid > :nth-child(3n + 1) {
+  transform: translate3d(calc(var(--px, 0) * 5px), 0, 12px);
+}
+html[data-base="coldlight"] body.wb-kinetic .page .dash > .dash-block:nth-child(3),
+html[data-base="coldlight"] body.wb-kinetic .page .overview-grid > :nth-child(3n + 2) {
+  transform: translate3d(calc(var(--px, 0) * 9px), calc(-10px + var(--py, 0) * 6px), 26px);
+}
+html[data-base="coldlight"] body.wb-kinetic .page .dash > .dash-block:nth-child(4),
+html[data-base="coldlight"] body.wb-kinetic .page .overview-grid > :nth-child(3n) {
+  transform: translate3d(calc(var(--px, 0) * 3px), calc(8px + var(--py, 0) * 4px), -6px);
+}
+html[data-base="coldlight"] body.wb-kinetic .page .dash > .dash-block:nth-child(5) {
+  transform: translate3d(0, 0, 4px);
+}
+html[data-base="coldlight"] body.wb-kinetic .page .dash > .dash-block:nth-child(6) {
+  transform: translate3d(5px, 0, 14px);
+}
+html[data-base="coldlight"] body.wb-kinetic .page .stack > :nth-child(2n) {
+  transform: translate3d(6px, 0, 10px);
+}
+html[data-base="coldlight"] body.wb-kinetic .page .stack > :nth-child(2n + 1) {
+  transform: translate3d(0, 0, 0);
+}
+/* 投影深浅跟着层级走：中列最厚，右列最贴地 */
+html[data-base="coldlight"] body.wb-kinetic .page .dash > .dash-block:nth-child(3) .card,
+html[data-base="coldlight"] body.wb-kinetic .page .dash > .dash-block:nth-child(3) .today-panel,
+html[data-base="coldlight"] body.wb-kinetic .page .overview-grid > :nth-child(3n + 2) .card,
+html[data-base="coldlight"] body.wb-kinetic .page .overview-grid > :nth-child(3n + 2) .today-panel {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--acc) 36%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, #000 48%, transparent),
+    0 10px 0 -4px color-mix(in srgb, #0c252f 94%, transparent),
+    0 19px 0 -7px color-mix(in srgb, var(--acc) 26%, transparent),
+    0 34px 42px -16px rgba(0, 0, 0, .98);
+}
+html[data-base="coldlight"] body.wb-kinetic .page .dash > .dash-block:nth-child(4) .card,
+html[data-base="coldlight"] body.wb-kinetic .page .dash > .dash-block:nth-child(4) .today-panel,
+html[data-base="coldlight"] body.wb-kinetic .page .overview-grid > :nth-child(3n) .card,
+html[data-base="coldlight"] body.wb-kinetic .page .overview-grid > :nth-child(3n) .today-panel {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--acc) 24%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, #000 44%, transparent),
+    0 5px 0 -3px color-mix(in srgb, #0a1c24 88%, transparent),
+    0 14px 22px -16px rgba(0, 0, 0, .9);
+}
+/* 卡片悬停：只向上抬升，不再绕 X/Y 旋转 */
+html[data-base="coldlight"] body.wb-micro.wb-parallax .page .card:hover,
+html[data-base="coldlight"] body.wb-micro.wb-parallax .page .today-panel:hover,
+html[data-base="coldlight"] body.wb-micro.wb-parallax .page .tool-card:hover,
+html[data-base="coldlight"] body.wb-micro.wb-parallax .page .method-card:hover,
+html[data-base="coldlight"] body.wb-micro.wb-parallax .page .board-card:hover,
+html[data-base="coldlight"] body.wb-micro.wb-parallax .page .overview-stat:hover {
+  transform: translateY(-5px) translateZ(18px);
+  transition: transform .2s cubic-bezier(.16, 1, .3, 1), box-shadow .2s cubic-bezier(.16, 1, .3, 1);
+}
+/* 英雄区背景三层：保留前后景深平移，去掉旋转，避免整块面板像在转 */
+html[data-base="coldlight"] body.wb-parallax .wb-plane--grid {
+  transform: translate3d(calc(var(--px, 0) * 10px), calc(var(--py, 0) * 10px), -70px);
+}
+html[data-base="coldlight"] body.wb-parallax .wb-plane--bloom {
+  transform: translate3d(calc(var(--px, 0) * 18px), calc(var(--py, 0) * 18px), 10px);
+  opacity: .85;
+}
+html[data-base="coldlight"] body.wb-parallax .wb-plane--ticks {
+  transform: translate3d(calc(var(--px, 0) * 30px), calc(var(--py, 0) * 30px), 40px);
+}
+/* 按钮：键帽结构 —— 常态悬起 3px 实体底；悬停再抬 1px；按下压到 1px 并内凹。
+   选择器带上 body 与 :not(.ghost):not(.icon)，压过 app-inline 的 .btn:not(...):hover / :active。 */
+html[data-base="coldlight"] body .btn {
+  filter: drop-shadow(0 3px 0 color-mix(in srgb, #041016 92%, transparent)) drop-shadow(0 5px 7px rgba(0, 0, 0, .55));
+  transition: transform .14s cubic-bezier(.16, 1, .3, 1), background .18s linear, box-shadow .18s linear, border-color .18s linear, filter .14s ease;
+}
+html[data-base="coldlight"] body .btn:not(.ghost):not(.icon):hover {
+  transform: translateY(-1px) !important;
+  filter: drop-shadow(0 4px 0 color-mix(in srgb, #041016 92%, transparent)) drop-shadow(0 8px 12px rgba(0, 0, 0, .58)) drop-shadow(0 0 12px color-mix(in srgb, var(--acc) 42%, transparent));
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--acc) 22%, transparent) !important;
+}
+html[data-base="coldlight"] body .btn:not(.ghost):not(.icon):active {
+  transform: translateY(3px) translateZ(0) !important;
+  filter: drop-shadow(0 1px 0 color-mix(in srgb, #041016 94%, transparent)) drop-shadow(0 2px 3px rgba(0, 0, 0, .5)) !important;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, .62), inset 0 1px 0 color-mix(in srgb, #fff 8%, transparent) !important;
+  transition-duration: .06s;
+}
+html[data-base="coldlight"] body .btn:active {
+  transform: translateY(3px) translateZ(0);
+  filter: drop-shadow(0 1px 0 color-mix(in srgb, #041016 94%, transparent)) drop-shadow(0 2px 3px rgba(0, 0, 0, .5));
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, .62), inset 0 1px 0 color-mix(in srgb, #fff 8%, transparent);
+  transition-duration: .06s;
+}
+html[data-base="coldlight"] .nav button:active,
+html[data-base="coldlight"] .theme-btn:active,
+html[data-base="coldlight"] .pill:active {
+  transform: translateY(2px);
+}
+html[data-base="coldlight"] .nav button.active {
+  box-shadow: inset 3px 0 0 var(--acc), inset 0 2px 4px rgba(0, 0, 0, .5), 0 0 18px -10px var(--acc);
+}
+/* 动效总开关关闭：只保留静态分层，不响应指针位移 */
+html.fx-off[data-base="coldlight"] body .page,
+html.fx-off[data-base="coldlight"] body .overview-hero,
+html.fx-off[data-base="coldlight"] body .overview-stats,
+html.fx-off[data-base="coldlight"] body .dash > .dash-block,
+html.fx-off[data-base="coldlight"] body .overview-grid > *,
+html.fx-off[data-base="coldlight"] body .stack > * {
+  perspective: none !important;
+  transition: none !important;
+}
+html[data-base="coldlight"] body.no-motion .page,
+html[data-base="coldlight"] body.no-motion .overview-hero,
+html[data-base="coldlight"] body.no-motion .overview-stats,
+html[data-base="coldlight"] body.no-motion .dash > .dash-block,
+html[data-base="coldlight"] body.no-motion .overview-grid > *,
+html[data-base="coldlight"] body.no-motion .stack > * {
+  perspective: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-base="coldlight"] body.wb-kinetic .page,
+  html[data-base="coldlight"] body.wb-parallax .page,
+  html[data-base="coldlight"] body.wb-kinetic .page .overview-hero,
+  html[data-base="coldlight"] body.wb-kinetic .page .overview-stats,
+  html[data-base="coldlight"] body.wb-kinetic .page .overview-copy,
+  html[data-base="coldlight"] body.wb-kinetic .page .dash > .dash-block,
+  html[data-base="coldlight"] body.wb-kinetic .page .overview-grid > *,
+  html[data-base="coldlight"] body.wb-kinetic .page .stack > *,
+  html[data-base="coldlight"] body.wb-micro.wb-parallax .page .card:hover,
+  html[data-base="coldlight"] body.wb-parallax .wb-plane--grid,
+  html[data-base="coldlight"] body.wb-parallax .wb-plane--bloom,
+  html[data-base="coldlight"] body.wb-parallax .wb-plane--ticks {
+    perspective: none !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  html[data-base="coldlight"] body .btn,
+  html[data-base="coldlight"] body .btn:hover,
+  html[data-base="coldlight"] body .btn:active,
+  html[data-base="coldlight"] body .btn:not(.ghost):not(.icon):hover,
+  html[data-base="coldlight"] body .btn:not(.ghost):not(.icon):active,
+  html[data-base="coldlight"] .nav button:active,
+  html[data-base="coldlight"] .theme-btn:active,
+  html[data-base="coldlight"] .pill:active {
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  html[data-base="coldlight"] body .btn:not(.ghost):not(.icon):hover,
+  html[data-base="coldlight"] body .btn:not(.ghost):not(.icon):active {
+    box-shadow: none !important;
+  }
+}

@@ -94,7 +94,7 @@ function zhVoices(){
 function isLocalVoice(v){ return !!v && v.localService !== false; }
 function localFirst(vs){ return vs.slice().sort((a, b) => Number(!isLocalVoice(a)) - Number(!isLocalVoice(b))); }
 function voiceName(){ try { return localStorage.getItem(VOICE_KEY) || ''; } catch (e) { return ''; } }
-function voiceRate(){ try { return Number(localStorage.getItem(VOICE_RATE_KEY)) || 0.9; } catch (e) { return 0.9; } }
+function voiceRate(){ try { return Number(localStorage.getItem(VOICE_RATE_KEY)) || 1; } catch (e) { return 1; } }
 function pickVoice(){
   const want = voiceName();
   const vs = localFirst(zhVoices());
@@ -208,7 +208,7 @@ function initReaderClicks(){
       return;
     }
     const rateBtn = t.closest('[data-vb-rate]');
-    if (rateBtn) { saveVoicePref({ voiceRate: Number(rateBtn.dataset.vbRate) || 0.9 }); syncVoiceBars(); speakSample(); return; }
+    if (rateBtn) { saveVoicePref({ voiceRate: Number(rateBtn.dataset.vbRate) || 1 }); syncVoiceBars(); speakSample(); return; }
     if (t.closest('[data-vb-try]')) { speakSample(); return; }
     if (!t.closest('[data-vb-pop]')) closeVoicePops();
   });
@@ -232,13 +232,13 @@ function speakTpl(t){
   if (!text) { toast('这篇还没补原文，先看抓手'); return; }
   readText(text, { title: t.title });
 }
-const VOICE_RATES = [0.8, 0.9, 1, 1.2];
+const VOICE_RATES = [0.8, 1, 1.5, 2];
 function saveVoicePref(patch){
   const api = window.WBSettings;
   if (api && typeof api.set === 'function') { api.set(patch, { quiet: true }); return; }
   try {
     if ('voice' in patch) localStorage.setItem(VOICE_KEY, patch.voice || '');
-    if ('voiceRate' in patch) localStorage.setItem(VOICE_RATE_KEY, String(patch.voiceRate || 0.9));
+    if ('voiceRate' in patch) localStorage.setItem(VOICE_RATE_KEY, String(patch.voiceRate || 1));
   } catch (e) {}
 }
 function voiceLabel(){

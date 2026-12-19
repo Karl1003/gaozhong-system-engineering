@@ -25,7 +25,7 @@
     // 通用
     taskMinutes: 15, showDock: true, showMethod: true, showStatus: true,
     // 声音：三层分开、默认安静；事件级 sfxEvents 先留键，首发界面只露总开关 / 音色套 / 总档位
-    voice: '', voiceRate: 0.9, duckOthers: true,
+    voice: '', voiceRate: 1, duckOthers: true,
     sfx: false, sfxKit: 'auto', sfxLevel: 'mid', sfxEvents: {},
     bgm: false, bgmPick: 'auto', bgmTrack: 'auto', bgmLevel: 'low', bgmDuck: 'mute'
   };
@@ -69,6 +69,7 @@
     if (s.skel !== 'ai') s.skel = 'none';
     if (!paletteHex(s.palette)) s.palette = '';
     s.noAiColor = !!s.noAiColor;
+    s.voiceRate = snapRate(s.voiceRate);
     for (var i = 0; i < BASES.length; i++) if (BASES[i].k === s.base) return s;
     s.base = 'coldlight';
     return s;
@@ -77,7 +78,13 @@
   /* 声音：四档分段对应 20261218 音量曲线的 关 / 0.22·0.26 / 0.32·0.38 / 0.42·0.50 */
   var SOUND_LEVELS = [['off', '关'], ['low', '低'], ['mid', '中'], ['high', '高']];
   var SOUND_KITS = [['auto', '跟随基底'], ['coldlight', '冷光'], ['soviet', '苏维埃波']];
-  var VOICE_RATES = [['0.8', '0.8×'], ['0.9', '0.9×'], ['1', '1.0×'], ['1.2', '1.2×']];
+  var VOICE_RATES = [['0.8', '0.8×'], ['1', '1×'], ['1.5', '1.5×'], ['2', '2×']];
+  function snapRate(r) {
+    r = Number(r) || 1;
+    var best = 1, diff = Infinity;
+    VOICE_RATES.forEach(function (p) { var v = +p[0]; var d = Math.abs(v - r); if (d <= diff) { diff = d; best = v; } });
+    return best;
+  }
   var BGM_TRACKS = [
     ['coldlight-main-reading', '冷光 · 主界面与长文阅读'],
     ['coldlight-focus-practice', '冷光 · 做题专注（稳定脉冲）'],
@@ -114,7 +121,7 @@
       if (raw.voice === undefined || raw.voiceRate === undefined) {
         try {
           if (raw.voice === undefined) s.voice = localStorage.getItem('wb-voice-v1') || '';
-          if (raw.voiceRate === undefined) s.voiceRate = Number(localStorage.getItem('wb-voice-rate-v1')) || 0.9;
+          if (raw.voiceRate === undefined) s.voiceRate = Number(localStorage.getItem('wb-voice-rate-v1')) || 1;
         } catch (e) {}
       }
       return normalize(s);
@@ -330,9 +337,9 @@
     /* 声音：朗读音色/语速镜像回旧键（朗读引擎读旧键，预览即生效）；提示音与 BGM 挂到 html，素材入库后由播放层读同一份 */
     try {
       localStorage.setItem('wb-voice-v1', s.voice || '');
-      localStorage.setItem('wb-voice-rate-v1', String(s.voiceRate || 0.9));
+      localStorage.setItem('wb-voice-rate-v1', String(s.voiceRate || 1));
     } catch (e) {}
-    html.setAttribute('data-voice-rate', String(s.voiceRate || 0.9));
+    html.setAttribute('data-voice-rate', String(s.voiceRate || 1));
     html.setAttribute('data-sfx', s.sfx ? ((s.sfxKit || 'auto') + ':' + (s.sfxLevel || 'mid')) : 'off');
     html.setAttribute('data-bgm', s.bgm ? ((s.bgmPick || 'auto') + ':' + (s.bgmTrack || 'auto') + ':' + (s.bgmLevel || 'low')) : 'off');
     html.setAttribute('data-sound-duck', s.duckOthers === false ? 'off' : 'on');
@@ -696,7 +703,7 @@
   function tryVoice() {
     if (!('speechSynthesis' in window)) { soundSay('这个浏览器不支持朗读'); return; }
     if (typeof window.WBSpeakSample === 'function') {
-      window.WBSpeakSample('先听这一句，再开始读。', DRAFT.voice || '', Number(DRAFT.voiceRate) || 0.9);
+      window.WBSpeakSample('先听这一句，再开始读。', DRAFT.voice || '', Number(DRAFT.voiceRate) || 1);
     } else soundSay('朗读引擎未就绪');
   }
   function previewSound(kind) {

@@ -315,8 +315,8 @@ body[data-theme="dark"] .wb-soviet.method-of-day {
   box-shadow: none;
 }
 .wb-soviet.method-of-day .btn:hover {
-  background: #d34b39;
-  border-color: #d34b39;
+  background: #9c2018;
+  border-color: #9c2018;
   color: #fff;
 }
 .wb-soviet.method-of-day .btn.ghost {
@@ -405,6 +405,21 @@ html[data-base="soviet"][data-theme="night"] body { background-image: none; }
 }
 [data-base="soviet"] .page-head .actions .pill:hover {
   background: var(--on); color: var(--acc); border-color: var(--on);
+}
+/* 红底对比闸门（2026-12-19）：红块上的字一律米白（昼 5.79:1 / 夜 4.57:1），不再出现墨色字或墨色描边；
+   页头右侧留出斜切宽度，按钮与标签不再压到斜边外变成米白字落米白底 */
+html[data-base="soviet"] .page-head { padding: 11px max(28px, 4.8%) 13px 22px; }
+html[data-base="soviet"] body .page-head .actions .btn { background: var(--on); color: var(--acc); border-color: var(--on); }
+html[data-base="soviet"] body .page-head .actions .btn.ghost { background: transparent; color: var(--on); border-color: var(--on); }
+html[data-base="soviet"] body .page-head .actions .btn:hover { background: var(--tx); color: var(--on); border-color: var(--tx); }
+html[data-base="soviet"] body .page-head .actions .btn.ghost:hover { background: var(--on); color: var(--acc); border-color: var(--on); }
+html[data-base="soviet"] body .page-head .actions .pill,
+html[data-base="soviet"] body .page-head .actions .pill.teal,
+html[data-base="soviet"] body .page-head .actions .pill.blue,
+html[data-base="soviet"] body .page-head .actions .pill.amber,
+html[data-base="soviet"] body .page-head .actions .pill.violet,
+html[data-base="soviet"] body .page-head .actions .pill.rose {
+  background: transparent; border-color: var(--on); color: var(--on);
 }
 [data-base="soviet"] .card::after { width: 36px; height: 36px; }
 
@@ -595,7 +610,7 @@ html[data-base="soviet"] .method-of-day .steps i {
 html[data-base="soviet"] .method-of-day .btn {
   border: 1px solid var(--acc); border-radius: 0; background: var(--acc); color: var(--on); box-shadow: none;
 }
-html[data-base="soviet"] .method-of-day .btn:hover { background: #d34b39; border-color: #d34b39; color: #fff; }
+html[data-base="soviet"] .method-of-day .btn:hover { background: #9c2018; border-color: #9c2018; color: #fff; }
 html[data-base="soviet"] .method-of-day .btn.ghost {
   border-color: rgba(247, 240, 221, .28); background: transparent; color: rgba(247, 240, 221, .82);
 }

@@ -134,7 +134,7 @@
       "format": "string",
       "content": "朗读语速倍率（wb-settings-v1.voiceRate 的镜像）",
       "clearable": true,
-      "note": "空值默认 0.9；四档 0.8 / 0.9 / 1.0 / 1.2"
+      "note": "空值默认 1；四档 0.8 / 1 / 1.5 / 2，旧值 0.9 / 1.2 等在加载时吸附到最近档"
     },
     {
       "key": "wb-sec-open",

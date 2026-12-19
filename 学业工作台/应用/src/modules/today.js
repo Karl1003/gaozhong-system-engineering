@@ -1,6 +1,10 @@
 /* module: today | M2 总览页视图模块（一个文件一个模块）
    2026-12-16：学习速记支持文件/图片收录；新增今日课表与课间提示；
-   面板改为自适应弹性布局，收起即缩小成条并保留展开，今日推进可拖动。 */
+   面板改为自适应弹性布局，收起即缩小成条并保留展开，今日推进可拖动。
+   2026-12-19：今日任务按天结算、遗留可带入、可编辑、开始即计时。 */
+function wbTodayKey(d){ const x = d || new Date(); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); }
+function wbTaskDay(t){ return (t && t.day) || wbTodayKey(); }
+function wbTaskSpent(t){ if (!t || !t.startedAt) return 0; return Math.max(0, Math.floor(((t.doneAt || Date.now()) - t.startedAt) / 60000)); }
 (function (WB) {
   'use strict';
   const manifest = {
@@ -28,6 +32,7 @@
   let qnPrefs = { subject: 'SX', kind: 'point' };
   let recIdx = 0;
   let recTimer = 0;
+  let taskTimer = 0;
   let fileDbPromise = null;
   function mount(root, ctx) {
     root.dataset.wbModule = manifest.id;
@@ -35,6 +40,14 @@
     root.innerHTML = render(ctx);
     root.__qnFiles = [];
     initDash(root, ctx);
+    clearInterval(taskTimer);
+    taskTimer = setInterval(() => {
+      root.querySelectorAll('.task-elapsed').forEach(el => {
+        const s = Number(el.dataset.taskStarted) || 0; if (!s) return;
+        const end = Number(el.dataset.taskDone) || Date.now();
+        el.textContent = '已学 ' + Math.max(0, Math.floor((end - s) / 60000)) + ' 分钟';
+      });
+    }, 30000);
     recIdx = recSeed();
     clearInterval(recTimer);
     recTimer = setInterval(() => {
@@ -81,6 +94,8 @@
   function unmount(root) {
     clearInterval(recTimer);
     recTimer = 0;
+    clearInterval(taskTimer);
+    taskTimer = 0;
     if (root.__qnKeyHandler) root.removeEventListener('keydown', root.__qnKeyHandler);
     if (root.__qnChangeHandler) root.removeEventListener('change', root.__qnChangeHandler);
     if (root.__recClickHandler) root.removeEventListener('click', root.__recClickHandler);
@@ -588,7 +603,12 @@
   }
   function render(ctx){
     const p = ctx.data.progress(), m = ctx.data.methodOfDay;
-    const next = ctx.data.tasks.find(t => !t.done);
+    const day = wbTodayKey();
+    const allTasks = ctx.data.tasks || [];
+    const todayTasks = allTasks.filter(t => wbTaskDay(t) === day);
+    const carryTasks = allTasks.filter(t => wbTaskDay(t) < day && !t.done);
+    const oldDone = allTasks.filter(t => wbTaskDay(t) < day && t.done).length;
+    const next = todayTasks.find(t => !t.done);
     const due = ctx.data.reviewDue();
     const head = k => `<div class="dash-head">
         <button type="button" class="dash-grip" data-dash-grip title="按住拖动排序" aria-label="拖动排序：${BLOCK_NAME[k]}">⠿</button>
@@ -634,8 +654,8 @@
           <small>已完成 ${p.done} / ${p.total} 件</small>
         </div>
         <div class="overview-stat">
-          <span>下一件</span><b class="stat-text">${next ? ctx.helpers.esc(next.title) : (ctx.data.tasks.length ? '今日已收口' : '先加一项')}</b>
-          <small>${next ? (next.minutes || 15) + ' 分钟 · 点开始即计时' : '任务由你定'}</small>
+          <span>下一件</span><b class="stat-text">${next ? ctx.helpers.esc(next.title) : (todayTasks.length ? '今日已收口' : '先加一项')}</b>
+          <small>${next ? (next.startedAt ? '已学 ' + wbTaskSpent(next) + ' 分钟 · 点继续' : (next.minutes || 15) + ' 分钟 · 点开始即计时') : '任务由你定'}</small>
         </div>
         <div class="overview-stat">
           <span>到期复习</span><b>${due.length ? due.length + ' 张' : '无'}</b>
@@ -660,18 +680,26 @@
         <div class="card today-panel">
           <div class="section-title"><h2>今日任务</h2><p>数量由你定 · 只放日循环</p></div>
           <div class="progress"><i style="width:${p.pct}%"></i></div>
-          <div class="progress-meta"><span>已完成 ${p.done} 件</span><span>${p.pct}%</span></div>
+          <div class="progress-meta"><span>${oldDone ? '更早完成 ' + oldDone + ' 件 · ' : ''}已完成 ${p.done} 件</span><span>${p.pct}%</span></div>
+          ${carryTasks.length ? `<div class="task-carry"><div class="progress-meta"><span>以前遗留 ${carryTasks.length} 项</span><button class="btn ghost small" data-action="carry-all">全部带入今天</button></div>${carryTasks.map(t => `
+            <div class="task carry" style="opacity:.78">
+              <span class="tag">${ctx.helpers.esc(wbTaskDay(t).slice(5))}</span>
+              <div class="task-main"><b>${ctx.helpers.esc(t.title)}</b><span>${ctx.helpers.esc(t.note || '')} · ${t.minutes || 15} 分钟</span></div>
+              <button class="btn ghost small" data-action="carry-task" data-id="${ctx.helpers.esc(t.id)}">带入今天</button>
+              <button class="del" data-action="delete-task" data-id="${ctx.helpers.esc(t.id)}" title="删除这项">×</button>
+            </div>`).join('')}</div>` : ''}
           <div class="tasks">
-            ${ctx.data.tasks.length ? ctx.data.tasks.map(t => `
+            ${todayTasks.length ? todayTasks.map(t => `
               <div class="task ${t.done ? 'done' : ''}">
                 <button class="check" data-action="toggle-task" data-id="${ctx.helpers.esc(t.id)}" title="完成">✓</button>
-                <div class="task-main"><b>${ctx.helpers.esc(t.title)}</b><span>${ctx.helpers.esc(t.note || '')}${t.cardId ? ' · 卡：' + ctx.helpers.esc(((ctx.data.cards || []).find(c => c.id === t.cardId) || {}).title || '已归档的卡') : ''} · ${t.minutes || 15} 分钟</span></div>
+                <div class="task-main"><b>${ctx.helpers.esc(t.title)}</b><span>${ctx.helpers.esc(t.note || '')}${t.cardId ? ' · 卡：' + ctx.helpers.esc(((ctx.data.cards || []).find(c => c.id === t.cardId) || {}).title || '已归档的卡') : ''} · ${t.minutes || 15} 分钟${t.startedAt ? ` · <em class="task-elapsed" data-task-started="${t.startedAt}" data-task-done="${t.doneAt || 0}">已学 ${wbTaskSpent(t)} 分钟</em>` : ''}</span></div>
                 <span class="tag">${ctx.helpers.esc(SUBJECT_NAME[t.subject] || ctx.data.labels[(ctx.data.methodById(t.method)||{}).action] || '任务')}</span>
-                <button class="btn ghost small" data-action="start-task" data-id="${ctx.helpers.esc(t.id)}">开始</button>
+                <button class="btn ghost small" data-action="start-task" data-id="${ctx.helpers.esc(t.id)}">${t.startedAt ? '继续' : '开始'}</button>
+                <button class="btn ghost small" data-action="edit-task" data-id="${ctx.helpers.esc(t.id)}" title="编辑任务">编辑</button>
                 <button class="del" data-action="delete-task" data-id="${ctx.helpers.esc(t.id)}" title="删除这项">×</button>
               </div>`).join('') : `<div class="empty"><b>今天还没有任务</b><span>先加一件十五分钟能收口的事，做完再添下一件。</span><button class="btn" data-action="add-task">＋ 新增第一项</button></div>`}
           </div>
-          <div class="task-add"><button class="btn ghost small" data-action="add-task">＋ 新增任务</button><span class="footnote">想加几件就加几件，也可以随时删。</span></div>
+          <div class="task-add"><button class="btn ghost small" data-action="add-task">＋ 新增任务</button><span class="footnote">任务按天结算；没做完的会留在「以前遗留」，可随时带入今天。</span></div>
           <div class="today-foot">
             ${due.length ? `<div class="mini-row"><span>复习</span><b>到期 ${due.length} 张</b><button class="btn ghost small" data-action="start-review">先复习</button></div>` : ''}
           </div>

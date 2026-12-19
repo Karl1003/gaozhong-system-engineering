@@ -18,6 +18,7 @@ function planToTask(planId, deferSave){
     method: '',
     minutes: planMinutes(plan.start, plan.end),
     note: `${plan.start}–${plan.end} · 来自今日课表`,
+    day: wbTodayKey(), startedAt: 0, doneAt: 0,
     done: false
   };
   state.tasks.push(task);
@@ -108,17 +109,35 @@ function handleAction(el){
   }
   if (action === 'toggle-task') {
     const t = state.tasks.find(x => x.id === el.dataset.id);
-    if (t) { t.done = !t.done; saveTasks(); render(); }
+    if (t) { t.done = !t.done; t.doneAt = t.done ? Date.now() : 0; if (t.done && !t.day) t.day = wbTodayKey(); saveTasks(); render(); }
     return;
   }
   if (action === 'add-task') { openTaskEditor(); return; }
+  if (action === 'edit-task') {
+    const t = state.tasks.find(x => x.id === el.dataset.id);
+    if (t) openTaskEditor(t);
+    return;
+  }
+  if (action === 'carry-task') {
+    const t = state.tasks.find(x => x.id === el.dataset.id);
+    if (!t) return;
+    t.day = wbTodayKey(); saveTasks(); render(); toast('已带入今天');
+    return;
+  }
+  if (action === 'carry-all') {
+    const day = wbTodayKey(); let n = 0;
+    state.tasks.forEach(t => { if (!t.done && wbTaskDay(t) < day) { t.day = day; n += 1; } });
+    if (n) saveTasks();
+    render(); toast(n ? '已带入今天的遗留任务 ' + n + ' 项' : '没有遗留任务');
+    return;
+  }
   if (action === 'rec-to-task') {
     const subject = el.dataset.subject || 'ALL';
     const title = (el.dataset.title || '').trim();
     if (!title) return toast('这条推荐没写可做的事');
     const key = subject + '|' + title;
     if (state.tasks.some(t => t.recKey === key && !t.done)) return toast('这条推荐已经在今日任务里');
-    state.tasks.push({ id: 'r-' + Date.now().toString(36), title, subject, boardId: '', cardId: '', method: el.dataset.method || '', minutes: 15, note: '来自今日推进', recKey: key, done: false });
+    state.tasks.push({ id: 'r-' + Date.now().toString(36), title, subject, boardId: '', cardId: '', method: el.dataset.method || '', minutes: 15, note: '来自今日推进', recKey: key, day: wbTodayKey(), startedAt: 0, doneAt: 0, done: false });
     saveTasks(); render(); toast('已接到今日任务，点开始走对应方法');
     return;
   }
@@ -298,7 +317,15 @@ function handleAction(el){
     const cardId = document.getElementById('taskCard')?.value || '';
     const method = document.getElementById('taskMethod')?.value || '';
     const note = (document.getElementById('taskNote')?.value || '').trim();
-    state.tasks.push({id:'u-'+Date.now(), title, subject, boardId, cardId, method, minutes, note, done:false});
+    const id = document.getElementById('taskId')?.value || '';
+    if (id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return toast('这项任务已不存在');
+      Object.assign(t, {title, subject, boardId, cardId, method, minutes, note});
+      saveTasks(); closeDrawer(); render(); toast('已保存修改');
+      return;
+    }
+    state.tasks.push({id:'u-'+Date.now(), title, subject, boardId, cardId, method, minutes, note, day: wbTodayKey(), startedAt: 0, doneAt: 0, done:false});
     saveTasks(); closeDrawer(); render(); toast('已加入今日');
     return;
   }
@@ -311,30 +338,33 @@ function handleAction(el){
     return;
   }
   if (action === 'focus-next') {
-    const t = state.tasks.find(x => !x.done);
-    if (!t) return toast(state.tasks.length ? '今日已收口' : '先加一项任务');
+    const day = wbTodayKey(), t = state.tasks.find(x => !x.done && wbTaskDay(x) === day);
+    if (!t) return toast(state.tasks.some(x => wbTaskDay(x) === day) ? '今日已收口' : '先加一项任务');
     if (t.method) { openMethod(t.method, t.id); return; }
     if (t.cardId) { closeDrawer(); openCardPage(t.cardId); return; }
     if (t.boardId) { closeDrawer(); openBoardPage(t.boardId); return; }
     if (t.subject && t.subject !== 'ALL') { openSubject(t.subject); return; }
-    toast('这项任务未关联板块、方法或学科；先编辑关联');
+    openTaskEditor(t);
+    toast('先补一个关联，之后点开始就能直达');
     return;
   }
   if (action === 'start-task') {
     const t = state.tasks.find(x => x.id === el.dataset.id);
     if (!t) return;
+    if (!t.startedAt) { t.startedAt = Date.now(); if (!t.day) t.day = wbTodayKey(); saveTasks(); }
     if (t.method) openMethod(t.method, t.id);
     else if (t.cardId) { closeDrawer(); openCardPage(t.cardId); }
     else if (t.boardId) { closeDrawer(); openBoardPage(t.boardId); }
     else if (t.subject && t.subject !== 'ALL') { closeDrawer(); openSubject(t.subject); }
-    else toast('这项任务未关联板块、方法或学科；先编辑关联');
+    else { openTaskEditor(t); toast('先补一个关联，之后点开始就能直达'); return; }
+    if (state.view === 'today') render();
     return;
   }
   if (action === 'open-card') { openBoard(el.dataset.board, el.dataset.card, el.dataset.task || ''); return; }
   if (action === 'task-done') {
     const t = state.tasks.find(x => x.id === el.dataset.task);
     if (!t) return;
-    t.done = true; saveTasks(); closeDrawer(); navigate('today'); toast('已完成：' + t.title);
+    t.done = true; t.doneAt = Date.now(); if (!t.day) t.day = wbTodayKey(); saveTasks(); closeDrawer(); navigate('today'); toast('已完成：' + t.title);
     return;
   }
   if (action === 'back-today') { closeDrawer(); navigate('today'); return; }
@@ -466,7 +496,7 @@ function handleAction(el){
   }
   if (action === 'method-to-task') {
     const m = methodById(el.dataset.id); if (!m) return;
-    state.tasks.push({id:'m-'+Date.now(), title:'用「'+m.title+'」拆一件真事', boardId:'', method:m.id, minutes:(window.WBSettings&&WBSettings.get().taskMinutes)||15, note:'方法落地：先写输入，再写反例', done:false});
+    state.tasks.push({id:'m-'+Date.now(), title:'用「'+m.title+'」拆一件真事', boardId:'', method:m.id, minutes:(window.WBSettings&&WBSettings.get().taskMinutes)||15, note:'方法落地：先写输入，再写反例', day: wbTodayKey(), startedAt: 0, doneAt: 0, done:false});
     saveTasks(); closeDrawer(); navigate('today'); toast('已接到今日任务');
     return;
   }

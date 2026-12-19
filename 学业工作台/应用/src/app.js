@@ -47,7 +47,7 @@ const state = {
 function safeParse(raw, fallback){ try { const v = JSON.parse(raw); return v == null ? fallback : v; } catch(e){ return fallback; } }
 function loadTasks(){
   const saved = safeParse(localStorage.getItem(TASK_KEY), null);
-  if (Array.isArray(saved)) return saved.map(t => ({...t, done: !!t.done}));
+  if (Array.isArray(saved)) return saved.map(t => ({...t, day: t.day || wbTodayKey(), done: !!t.done}));
   return DEFAULT_TASKS.map(t => ({...t, done:false}));
 }
 function saveTasks(){ try { localStorage.setItem(TASK_KEY, JSON.stringify(state.tasks)); } catch(e){} }
@@ -290,8 +290,8 @@ function methodOfDay(){
   return list[(day + state.methodCursor) % list.length];
 }
 function progress(){
-  const done = state.tasks.filter(t => t.done).length;
-  return {done, total: state.tasks.length, pct: state.tasks.length ? Math.round(done / state.tasks.length * 100) : 0};
+  const day = wbTodayKey(), list = state.tasks.filter(t => (t.day || day) === day), done = list.filter(t => t.done).length;
+  return {done, total: list.length, pct: list.length ? Math.round(done / list.length * 100) : 0};
 }
 function toast(msg){
   const el = document.getElementById('toast'); if (!el.hasAttribute('aria-live')) { el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); }
@@ -911,23 +911,24 @@ function openMethod(id, taskId){
     <div class="actions"><button class="btn" data-action="use-method" data-id="${esc(m.id)}">记一次</button><button class="btn ghost" data-action="method-to-task" data-id="${esc(m.id)}">接到今日任务</button>${task && !task.done ? `<button class="btn ghost" data-action="task-done" data-task="${esc(task.id)}">完成当前任务</button>` : ''}</div>
   `);
 }
-function openTaskEditor(){
-  const boardOptions = DATA.boards.boards.map(b => `<option value="${esc(b.id)}">${esc(b.subject)} · ${esc(b.title)}</option>`).join('');
-  const methodOptions = DATA.methods.methods.map(m => `<option value="${esc(m.id)}">${esc(KIND_LABEL[m.action] || m.action)} · ${esc(m.title)}</option>`).join('');
+function openTaskEditor(task){ task = task || {};
+  const boardOptions = DATA.boards.boards.map(b => `<option value="${esc(b.id)}" ${task.boardId===b.id?'selected':''}>${esc(b.subject)} · ${esc(b.title)}</option>`).join('');
+  const methodOptions = DATA.methods.methods.map(m => `<option value="${esc(m.id)}" ${task.method===m.id?'selected':''}>${esc(KIND_LABEL[m.action] || m.action)} · ${esc(m.title)}</option>`).join('');
   openDrawer(`
     <button class="close" data-action="close-drawer">关闭</button>
+    <input type="hidden" id="taskId" value="${esc(task.id || '')}">
     <div class="kicker">今日任务 · 自定义</div>
-    <h2>新增一项</h2>
-    <label class="field"><span>任务标题</span><input id="taskTitle" placeholder="例如：函数单调性 · 两道题" autocomplete="off"></label>
+    <h2>${task.id ? '编辑任务' : '新增一项'}</h2>
+    <label class="field"><span>任务标题</span><input id="taskTitle" value="${esc(task.title || '')}" placeholder="例如：函数单调性 · 两道题" autocomplete="off"></label>
     <div class="grid g2">
-      <label class="field"><span>预计分钟</span><input id="taskMinutes" type="number" min="5" step="5" value="${(window.WBSettings && WBSettings.get().taskMinutes) || 15}"></label>
-      <label class="field"><span>关联学科（可选）</span><select id="taskSubject"><option value="">不关联</option>${Object.entries(SUBJECT_CODE).filter(([k]) => k !== 'LJ').map(([k,v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
+      <label class="field"><span>预计分钟</span><input id="taskMinutes" type="number" min="5" step="5" value="${task.minutes || (window.WBSettings && WBSettings.get().taskMinutes) || 15}"></label>
+      <label class="field"><span>关联学科（可选）</span><select id="taskSubject"><option value="">不关联</option>${Object.entries(SUBJECT_CODE).filter(([k]) => k !== 'LJ').map(([k,v]) => `<option value="${k}" ${task.subject===k?'selected':''}>${v}</option>`).join('')}</select></label>
       <label class="field"><span>关联板块（可选）</span><select id="taskBoard"><option value="">不关联</option>${boardOptions}</select></label>
     </div>
     <label class="field"><span>方法（可选）</span><select id="taskMethod"><option value="">不绑定</option>${methodOptions}</select></label>
     <label class="field"><span>关联知识卡（可选）</span><select id="taskCard"><option value="">不指定，进板块再选</option></select></label>
-    <label class="field"><span>备注（可选）</span><textarea id="taskNote" placeholder="先做什么，做到什么算完成"></textarea></label>
-    <div class="actions"><button class="btn" data-action="save-task">加入今日</button><button class="btn ghost" data-action="close-drawer">取消</button></div>
+    <label class="field"><span>备注（可选）</span><textarea id="taskNote" placeholder="先做什么，做到什么算完成">${esc(task.note || '')}</textarea></label>
+    <div class="actions"><button class="btn" data-action="save-task">${task.id ? '保存修改' : '加入今日'}</button><button class="btn ghost" data-action="close-drawer">取消</button></div>
   `);
   setTimeout(() => {
     const boardSel = document.getElementById('taskBoard');
@@ -937,6 +938,7 @@ function openTaskEditor(){
       const bid = boardSel.value;
       const list = (DATA.cards || []).filter(c => c.bid === bid);
       cardSel.innerHTML = '<option value="">不指定，进板块再选</option>' + list.map(c => `<option value="${esc(c.id)}">${esc(c.title)}</option>`).join('');
+      cardSel.value = task.cardId || '';
     };
     if (boardSel && cardSel) {
       boardSel.addEventListener('change', fillCards);

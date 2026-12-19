@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-19",
-  "version": "4.26.0-M5D96",
+  "version": "4.27.0-M5D97",
   "gates": [
     {
       "id": "generated",

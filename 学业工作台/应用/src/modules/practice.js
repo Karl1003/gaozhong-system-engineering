@@ -328,7 +328,8 @@
       return head + `<div class="card pr-loading">正在加载 ${esc(SUBJECT_NAME[st.subject] || st.subject)} 题库…</div></section>`;
     }
     if (!item) {
-      return head + `<div class="card pr-loading">${st.filter ? '当前筛选下没有题目，换一个筛选看看。' : '这个来源暂时没有可显示的题目。'}</div></section>`;
+      const msg = st.filter ? '当前筛选下没有题目，换一个筛选看看。' : '这个来源暂时没有可显示的题目。';
+      return head + `<div class="card pr-loading">${msg}<div class="sub" style="margin-top:8px">快捷键：按 1–6 切换视图，按 ? 查看全部快捷键。</div></div></section>`;
     }
     const kindLabel = item.kind === 'choice' ? '单项选择' : item.kind === 'multi' ? '多项选择' : item.kind === 'subjective' ? (item.type || '主观题') : item.kind === 'example' ? '方法例题' : '教材习题';
     const metaBits = [kindLabel];

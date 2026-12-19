@@ -12,7 +12,7 @@
   var KEY = 'wb-settings-v1';
   var DEFAULTS = {
     // 外观
-    base: 'coldlight', skel: 'none', palette: '', noAiColor: false, theme: 'auto', accent: 'auto', radius: 12,
+    base: 'coldlight', skel: 'none', palette: '', noAiColor: false, theme: 'auto', accent: 'auto',
     wallpaper: '', wallpaperOpacity: 0.14,
     // 阅读（全局默认；每个阅读面板可就地覆盖）
     zoom: 1, lineHeight: 1.72, density: 'normal', contentMax: 1180,
@@ -259,8 +259,6 @@
       h.style.setProperty('--rd-contrast', String(s.rdContrast || 1));
     });
     body.classList.toggle('wb-accent', !!custom);
-    html.style.setProperty('--radius', (s.radius || 0) + 'px');
-    if (app) app.style.setProperty('--radius', (s.radius || 0) + 'px');
 
     /* 阅读 */
     var main = document.querySelector('.main');
@@ -531,8 +529,6 @@
           ACCENTS.map(function (c) {
             return '<button class="wb-swatch" data-accent="' + c + '" style="background:' + c + '" title="' + c + '"></button>';
           }).join('') + '<input type="color" id="wbAccent" value="' + (hexToRgb(S.accent) ? S.accent : ACCENTS[0]) + '"></div>') +
-      row('圆角', '0–18px，卡片与弹层同步。',
-        '<input type="range" id="wbRadius" min="0" max="18" step="1"><span id="wbRadiusVal" style="font:11px var(--mono,monospace);color:var(--tx3)"></span>') +
       row('壁纸', '只做背景，不压正文；透明度 4%–30%。',
         '<input type="text" id="wbWallpaper" placeholder="图片地址或本地路径，留空关闭" style="min-width:260px">') +
       row('壁纸透明度', '默认 14%。',
@@ -665,11 +661,6 @@
     document.getElementById('wbAccent').addEventListener('input', function (e) {
       DRAFT.accent = e.target.value; paintDraft(); markDirty();
     });
-    document.getElementById('wbRadius').addEventListener('input', function (e) {
-      DRAFT.radius = +e.target.value;
-      document.getElementById('wbRadiusVal').textContent = DRAFT.radius + 'px';
-      paintDraft(); markDirty();
-    });
     document.getElementById('wbWallpaper').addEventListener('change', function (e) {
       DRAFT.wallpaper = e.target.value.trim(); paintDraft(); markDirty();
     });
@@ -742,8 +733,6 @@
     root.querySelectorAll('[data-accent]').forEach(function (b) { b.classList.toggle('on', b.dataset.accent === d.accent); });
     root.querySelectorAll('[data-palette]').forEach(function (b) { b.classList.toggle('on', b.dataset.palette === d.palette); });
     root.querySelector('#wbAccent').value = hexToRgb(d.accent) ? d.accent : '#d97757';
-    root.querySelector('#wbRadius').value = d.radius;
-    root.querySelector('#wbRadiusVal').textContent = d.radius + 'px';
     root.querySelector('#wbWallpaper').value = d.wallpaper || '';
     root.querySelector('#wbWpOp').value = Math.round((d.wallpaperOpacity || 0.14) * 100);
     root.querySelector('#wbWpOpVal').textContent = Math.round((d.wallpaperOpacity || 0.14) * 100) + '%';

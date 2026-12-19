@@ -80,26 +80,77 @@ const zones = Array.isArray(arch.zones) ? arch.zones : [];
 if (!arch.shell || !zones.length) fail('engineering-library.architecture 缺 shell/zones');
 need(arch.protocol || {}, 'name', 'architecture.protocol');
 if (!Array.isArray((arch.protocol || {}).rules) || !arch.protocol.rules.length) fail('architecture.protocol.rules 不能为空');
+const whole = arch.system || {};
+for (const k of ['name', 'definition', 'subject', 'essence', 'rootDefinition', 'structure', 'hierarchy', 'behavior', 'bottleneck', 'modelLimit']) need(whole, k, 'architecture.system');
+for (const k of ['forWhom', 'outcome', 'enough', 'nonGoal']) need(whole.purpose || {}, k, 'architecture.system.purpose');
+const wb = whole.boundary || {};
+if (!Array.isArray(wb.inside) || !wb.inside.length || !Array.isArray(wb.outside) || !wb.outside.length) fail('architecture.system.boundary.inside/outside 不能为空');
+for (const k of ['provides', 'receives', 'constraints']) need(wb.environment || {}, k, 'architecture.system.boundary.environment');
+const wEls = Array.isArray(whole.elements) ? whole.elements : [];
+if (wEls.length < 3) fail('architecture.system.elements 至少 3 个一级要素');
+const wIds = new Set();
+for (const e of wEls) {
+  for (const k of ['id', 'name', 'class', 'contribution']) need(e, k, 'architecture.system.elements[]');
+  if (wIds.has(e.id)) fail(`architecture.system.elements id 重复：${e.id}`);
+  wIds.add(e.id);
+}
+const wRels = Array.isArray(whole.relations) ? whole.relations : [];
+if (!wRels.length) fail('architecture.system.relations 不能为空');
+for (const r of wRels) {
+  for (const k of ['from', 'to', 'type', 'carries', 'effect']) need(r, k, 'architecture.system.relations[]');
+  if (!wIds.has(r.from) || !wIds.has(r.to)) fail(`architecture.system.relations 端点不存在：${r.from}->${r.to}`);
+}
+const flows = Array.isArray(whole.flows) ? whole.flows : [];
+if (flows.length < 3) fail('architecture.system.flows 至少 3 类');
+for (const f of flows) for (const k of ['id', 'name', 'carrier', 'note']) need(f, k, 'architecture.system.flows[]');
+const wLoops = Array.isArray(whole.loops) ? whole.loops : [];
+if (wLoops.length < 3) fail('architecture.system.loops 至少 3 层');
+for (const lp of wLoops) for (const k of ['id', 'name', 'cadence', 'owner', 'feedback', 'delay']) need(lp, k, 'architecture.system.loops[]');
+for (const k of ['hard', 'soft']) if (!Array.isArray((whole.constraints || {})[k]) || !whole.constraints[k].length) fail(`architecture.system.constraints.${k} 不能为空`);
+for (const k of ['verification', 'validation']) need(whole.verification || {}, k, 'architecture.system.verification');
+const emers = Array.isArray(whole.emergence) ? whole.emergence : [];
+if (!emers.length) fail('architecture.system.emergence 不能为空');
+for (const e of emers) for (const k of ['name', 'why', 'test']) need(e, k, 'architecture.system.emergence[]');
+const trades = Array.isArray(whole.tradeoffs) ? whole.tradeoffs : [];
+if (!trades.length) fail('architecture.system.tradeoffs 不能为空');
+for (const t of trades) for (const k of ['between', 'choice', 'costBearer', 'judge']) need(t, k, 'architecture.system.tradeoffs[]');
+const resils = Array.isArray(whole.resilience) ? whole.resilience : [];
+if (resils.length < 4) fail('architecture.system.resilience 四项潜力不能为空');
+for (const r of resils) for (const k of ['potential', 'carrier', 'check']) need(r, k, 'architecture.system.resilience[]');
+const cMap = Array.isArray(whole.conceptMap) ? whole.conceptMap : [];
+if (!cMap.length) fail('architecture.system.conceptMap 不能为空');
+for (const c of cMap) for (const k of ['id', 'concept', 'landing']) need(c, k, 'architecture.system.conceptMap[]');
 let layerCount = 0;
 let moduleCount = 0;
-let componentCount = 0;
+let elementCount = 0;
+let relationCount = 0;
 let loopCount = 0;
 for (const z of zones) {
   if (!nonEmpty(z.id) || !nonEmpty(z.name)) fail('architecture.zones[] 缺 id/name');
   need(z, 'mission', `architecture.zones[${z.id}]`);
   const sys = z.system || {};
-  for (const k of ['kind', 'metaphor', 'input', 'output']) need(sys, k, `architecture.zones[${z.id}].system`);
-  const comps = Array.isArray(sys.components) ? sys.components : [];
-  if (!comps.length) fail(`architecture.zones[${z.id}].system.components 不能为空`);
+  for (const k of ['kind', 'what', 'essence', 'function', 'metaphor', 'input', 'output']) need(sys, k, `architecture.zones[${z.id}].system`);
+  const zb = sys.boundary || {};
+  for (const k of ['inside', 'outside']) need(zb, k, `architecture.zones[${z.id}].system.boundary`);
+  for (const k of ['provides', 'receives', 'constraints']) need(zb.environment || {}, k, `architecture.zones[${z.id}].system.boundary.environment`);
+  const comps = Array.isArray(sys.elements) ? sys.elements : [];
+  if (!comps.length) fail(`architecture.zones[${z.id}].system.elements 不能为空`);
   const seenC = new Set();
   for (const c of comps) {
-    for (const k of ['id', 'name', 'type', 'role']) need(c, k, `architecture.zones[${z.id}].system.components[]`);
+    for (const k of ['id', 'name', 'class', 'role']) need(c, k, `architecture.zones[${z.id}].system.elements[]`);
     for (const listKey of ['reads', 'writes', 'calls']) {
-      if (!Array.isArray(c[listKey])) fail(`architecture.zones[${z.id}].system.components[${c.id}].${listKey} 必须是数组`);
+      if (!Array.isArray(c[listKey])) fail(`architecture.zones[${z.id}].system.elements[${c.id}].${listKey} 必须是数组`);
     }
-    if (seenC.has(c.id)) fail(`system 组件 id 重复：${z.id}.${c.id}`);
+    if (seenC.has(c.id)) fail(`system 要素 id 重复：${z.id}.${c.id}`);
     seenC.add(c.id);
-    componentCount += 1;
+    elementCount += 1;
+  }
+  const rels = Array.isArray(sys.relations) ? sys.relations : [];
+  if (rels.length < 4) fail(`architecture.zones[${z.id}].system.relations 至少 4 条`);
+  for (const r of rels) {
+    for (const k of ['from', 'to', 'type', 'carries', 'effect']) need(r, k, `architecture.zones[${z.id}].system.relations[]`);
+    if (!seenC.has(r.from) || !seenC.has(r.to)) fail(`system 关系端点不存在：${z.id} ${r.from}->${r.to}`);
+    relationCount += 1;
   }
   const stores = Array.isArray(sys.stores) ? sys.stores : [];
   if (!stores.length) fail(`architecture.zones[${z.id}].system.stores 不能为空`);
@@ -108,12 +159,16 @@ for (const z of zones) {
   if (!loops.length) fail(`architecture.zones[${z.id}].system.loops 不能为空`);
   const seenL = new Set();
   for (const lp of loops) {
-    for (const k of ['id', 'name', 'trigger', 'result', 'fail']) need(lp, k, `architecture.zones[${z.id}].system.loops[]`);
+    for (const k of ['id', 'name', 'trigger', 'result', 'fail', 'type', 'sensor', 'reference', 'effector', 'delay']) need(lp, k, `architecture.zones[${z.id}].system.loops[]`);
     if (!Array.isArray(lp.path) || lp.path.length < 2) fail(`architecture.zones[${z.id}].system.loops[${lp.id}].path 至少两步`);
     if (seenL.has(lp.id)) fail(`system 回路 id 重复：${z.id}.${lp.id}`);
     seenL.add(lp.id);
     loopCount += 1;
   }
+  if (!Array.isArray(sys.emergence) || sys.emergence.length < 2) fail(`architecture.zones[${z.id}].system.emergence 至少 2 条`);
+  for (const e of sys.emergence) if (!nonEmpty(e)) fail(`architecture.zones[${z.id}].system.emergence[] 不能为空`);
+  if (!Array.isArray(sys.tradeoffs) || sys.tradeoffs.length < 2) fail(`architecture.zones[${z.id}].system.tradeoffs 至少 2 条`);
+  for (const t of sys.tradeoffs) if (!nonEmpty(t)) fail(`architecture.zones[${z.id}].system.tradeoffs[] 不能为空`);
   const sc = sys.scenario || {};
   for (const k of ['title', 'fail']) need(sc, k, `architecture.zones[${z.id}].system.scenario`);
   if (!Array.isArray(sc.steps) || !sc.steps.length) fail(`architecture.zones[${z.id}].system.scenario.steps 不能为空`);
@@ -148,4 +203,4 @@ for (const p of principles) {
 const libText = 'window.WB_ENGINEERING_LIBRARY = ' + JSON.stringify(libDoc, null, 2) + ';\n';
 const oldLib = fs.existsSync(LIB_OUT) ? fs.readFileSync(LIB_OUT, 'utf8') : '';
 if (oldLib !== libText) fs.writeFileSync(LIB_OUT, libText, 'utf8');
-console.log(`build-face：${dims.length} 个维度、${(doc.plan.queue || []).length} 项队列 → data/face.js；${zones.length} 区 / ${layerCount} 层 / ${moduleCount} 模块 / ${componentCount} 组件 / ${loopCount} 回路、${principles.length} 条原则 → data/engineering-library.js`);
+console.log(`build-face：${dims.length} 个维度、${(doc.plan.queue || []).length} 项队列 → data/face.js；${zones.length} 区 / ${layerCount} 层 / ${moduleCount} 模块 / ${elementCount} 要素 / ${relationCount} 关系 / ${loopCount} 回路、${principles.length} 条原则 → data/engineering-library.js`);

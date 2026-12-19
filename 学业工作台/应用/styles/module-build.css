@@ -264,6 +264,43 @@
 [data-wb-module="build"] .build-arch-static>summary b{font-size:12.5px}
 [data-wb-module="build"] .build-arch-static>summary span{font-size:11.5px;color:var(--tx3)}
 [data-wb-module="build"] .build-arch-static>summary .fold-hint{margin-left:auto}
+[data-wb-module="build"] .build-arch-whole{border:1px solid var(--line);background:var(--bg2);padding:12px;display:grid;gap:9px;min-width:0}
+[data-wb-module="build"] .build-arch-def,[data-wb-module="build"] .build-arch-subject,[data-wb-module="build"] .build-arch-essence,[data-wb-module="build"] .build-arch-root,[data-wb-module="build"] .build-arch-limit,[data-wb-module="build"] .build-arch-what,[data-wb-module="build"] .build-arch-whatsub{margin:0;font-size:12px;line-height:1.65;color:var(--tx2)}
+[data-wb-module="build"] .build-arch-def b,[data-wb-module="build"] .build-arch-subject b,[data-wb-module="build"] .build-arch-essence b,[data-wb-module="build"] .build-arch-root b,[data-wb-module="build"] .build-arch-limit b,[data-wb-module="build"] .build-arch-what b,[data-wb-module="build"] .build-arch-whatsub b{color:var(--tx);font-size:12px;margin-right:6px}
+[data-wb-module="build"] .build-arch-purpose,[data-wb-module="build"] .build-arch-boundary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 12px}
+[data-wb-module="build"] .build-arch-purpose>div,[data-wb-module="build"] .build-arch-boundary>div{border-top:1px dashed var(--line);padding-top:5px;font-size:11.5px;line-height:1.55;color:var(--tx2);display:grid;gap:2px;min-width:0}
+[data-wb-module="build"] .build-arch-purpose b,[data-wb-module="build"] .build-arch-boundary b,[data-wb-module="build"] .build-arch-wgrid b,[data-wb-module="build"] .build-arch-meta b{color:var(--tx);font-size:11.5px}
+[data-wb-module="build"] .build-arch-boundary span{display:block}
+[data-wb-module="build"] .build-arch-wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 12px}
+[data-wb-module="build"] .build-arch-wgrid>div{border-top:1px dashed var(--line);padding-top:5px;font-size:11.5px;line-height:1.55;color:var(--tx2);display:grid;gap:2px;min-width:0}
+[data-wb-module="build"] .build-arch-wgrid small{font-size:11px;color:var(--tx3)}
+[data-wb-module="build"] .build-arch-wels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 12px}
+[data-wb-module="build"] .build-arch-wel{border-top:1px solid var(--line);padding:6px 0;display:grid;gap:2px;min-width:0}
+[data-wb-module="build"] .build-arch-wel b{font-size:12px}
+[data-wb-module="build"] .build-arch-wel p{margin:0;font-size:11.5px;line-height:1.55;color:var(--tx2)}
+[data-wb-module="build"] .build-arch-rels{list-style:none;margin:0;padding:0;display:grid;gap:0}
+[data-wb-module="build"] .build-arch-rels li{border-top:1px dashed var(--line);padding:5px 0;display:grid;grid-template-columns:minmax(200px,0.9fr) minmax(0,1.4fr);gap:4px 12px;min-width:0}
+[data-wb-module="build"] .build-arch-rel-flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11.5px;min-width:0}
+[data-wb-module="build"] .build-arch-rel-flow i{font-style:normal;color:var(--acc)}
+[data-wb-module="build"] .build-arch-rel-flow em{font-style:normal;font-size:10.5px}
+[data-wb-module="build"] .build-arch-rel-body{font-size:11.5px;line-height:1.55;color:var(--tx2);min-width:0}
+[data-wb-module="build"] .build-arch-flows,[data-wb-module="build"] .build-arch-wloops,[data-wb-module="build"] .build-arch-emerge,[data-wb-module="build"] .build-arch-trades,[data-wb-module="build"] .build-arch-resil{list-style:none;margin:0;padding:0;display:grid;gap:0}
+[data-wb-module="build"] .build-arch-flows li,[data-wb-module="build"] .build-arch-wloops li,[data-wb-module="build"] .build-arch-emerge li,[data-wb-module="build"] .build-arch-trades li,[data-wb-module="build"] .build-arch-resil li{border-top:1px dashed var(--line);padding:5px 0;font-size:11.5px;line-height:1.55;color:var(--tx2);display:grid;gap:1px;min-width:0}
+[data-wb-module="build"] .build-arch-flows b,[data-wb-module="build"] .build-arch-wloops b,[data-wb-module="build"] .build-arch-emerge b,[data-wb-module="build"] .build-arch-trades b,[data-wb-module="build"] .build-arch-resil b{color:var(--tx);font-size:12px}
+[data-wb-module="build"] .build-arch-flows em{font-style:normal;color:var(--tx3)}
+[data-wb-module="build"] .build-arch-flows span,[data-wb-module="build"] .build-arch-wloops span,[data-wb-module="build"] .build-arch-trades span,[data-wb-module="build"] .build-arch-resil span{color:var(--tx2)}
+[data-wb-module="build"] .build-arch-emerge small,[data-wb-module="build"] .build-arch-resil small{font-size:11px;color:var(--tx3)}
+[data-wb-module="build"] .build-arch-meta{border-top:1px dashed var(--line);padding-top:5px;display:grid;gap:3px}
+[data-wb-module="build"] .build-arch-meta p{margin:0;font-size:11.5px;line-height:1.55;color:var(--tx2)}
+[data-wb-module="build"] .build-arch-meta b{margin-right:6px}
+[data-wb-module="build"] .build-arch-cmaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 12px}
+[data-wb-module="build"] .build-arch-cmap{border-top:1px dashed var(--line);padding:4px 0;font-size:11px;line-height:1.5;color:var(--tx2);display:grid;gap:1px;min-width:0}
+[data-wb-module="build"] .build-arch-cmap b{color:var(--acc);font-size:11px}
+[data-wb-module="build"] .build-arch-loop-head em{font-style:normal;font-size:10.5px}
+[data-wb-module="build"] .build-arch-loop-fb{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2px 10px;font-size:11px;line-height:1.5;color:var(--tx2)}
+[data-wb-module="build"] .build-arch-loop-fb>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px}
+[data-wb-module="build"] .build-arch-loop-fb dt{color:var(--acc)}
+[data-wb-module="build"] .build-arch-loop-fb dd{margin:0;min-width:0}
 [data-wb-module="build"] .build-lib-path{margin:0;padding:0 0 4px 20px;display:grid;gap:6px;font-size:12.5px;line-height:1.6}
 [data-wb-module="build"] .build-lib-path li span{margin-left:6px;color:var(--tx3);font-size:11.5px}
 [data-wb-module="build"] .build-lib-path li em{display:block;font-style:normal;color:var(--tx2)}

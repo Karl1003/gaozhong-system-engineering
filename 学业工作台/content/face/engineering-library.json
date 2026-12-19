@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "kind": "engineering-library",
   "updated": "2026-12-19",
   "title": "依法成事 · 内部架构与工程方法库",
@@ -28,162 +28,6 @@
           "metaphor": "一次学习 = 一次会话：装配学习单元 → 呈现 → 作答 / 标记 → 判分 → 写回 → 重排下一步",
           "input": "路由意图、今日任务、用户动作",
           "output": "掌握状态、复习队列、学习记录、内容缺口",
-          "components": [
-            {
-              "id": "router",
-              "name": "会话路由",
-              "type": "controller",
-              "role": "解析 hash 与任务上下文，决定进入卡片、专题、练习或进度会话",
-              "reads": [
-                "路由 hash",
-                "今日任务",
-                "范围口径"
-              ],
-              "writes": [
-                "会话 ctx"
-              ],
-              "calls": [
-                "session",
-                "view"
-              ]
-            },
-            {
-              "id": "projector",
-              "name": "投影器",
-              "type": "pipeline",
-              "role": "构建期把 content 编成 data.js、题库分片、专题投影与视图切片；运行时不改源",
-              "reads": [
-                "content/**"
-              ],
-              "writes": [
-                "src/data.js",
-                "data/** 分片"
-              ],
-              "calls": [
-                "build-data",
-                "build-quiz",
-                "build-topics",
-                "build-subview"
-              ]
-            },
-            {
-              "id": "session",
-              "name": "会话控制器",
-              "type": "engine",
-              "role": "把意图装配为一次学习会话：取卡、取题、取专题、带入上次位置",
-              "reads": [
-                "会话 ctx",
-                "投影索引",
-                "本机进度"
-              ],
-              "writes": [
-                "会话状态"
-              ],
-              "calls": [
-                "view",
-                "practice"
-              ]
-            },
-            {
-              "id": "view",
-              "name": "学习视图",
-              "type": "ui",
-              "role": "渲染卡片 / 专题 / 题库 / 进度，发出 data-action；只读 ctx 与投影数据",
-              "reads": [
-                "会话状态",
-                "投影数据"
-              ],
-              "writes": [
-                "动作事件"
-              ],
-              "calls": [
-                "actions"
-              ]
-            },
-            {
-              "id": "practice",
-              "name": "练习引擎",
-              "type": "engine",
-              "role": "按分片抽题、判分、展开解析，产出作答与错因事件",
-              "reads": [
-                "quiz 分片",
-                "题目状态"
-              ],
-              "writes": [
-                "attempt 事件",
-                "错因"
-              ],
-              "calls": [
-                "actions",
-                "session"
-              ]
-            },
-            {
-              "id": "mastery",
-              "name": "掌握与复习模型",
-              "type": "model",
-              "role": "由作答 / 标记派生掌握度、错因与到期复习队列",
-              "reads": [
-                "attempt/mark 事件",
-                "本机状态"
-              ],
-              "writes": [
-                "复习队列",
-                "下一件建议"
-              ],
-              "calls": [
-                "store"
-              ]
-            },
-            {
-              "id": "store",
-              "name": "本机状态仓",
-              "type": "store",
-              "role": "保存任务、进度、标记、草稿、会话位置；键全部登记 state-keys",
-              "reads": [
-                "动作事件"
-              ],
-              "writes": [
-                "localStorage"
-              ],
-              "calls": []
-            },
-            {
-              "id": "ledger",
-              "name": "学习台账",
-              "type": "store",
-              "role": "append-only 学习记录与速记；由脚本落地，浏览器不直写",
-              "reads": [
-                "速记 / 复盘候选"
-              ],
-              "writes": [
-                "工作台账/学习记录/记录.jsonl",
-                "收件箱/当日"
-              ],
-              "calls": [
-                "study-report",
-                "study-backfill"
-              ]
-            },
-            {
-              "id": "triage",
-              "name": "学情分流器",
-              "type": "feedback",
-              "role": "把错因送回复习队列，把缺卡 / 缺题 / 缺图送未完成与收件箱",
-              "reads": [
-                "错因",
-                "缺口信号"
-              ],
-              "writes": [
-                "未完成.md",
-                "收件箱",
-                "复习队列"
-              ],
-              "calls": [
-                "governance bridge"
-              ]
-            }
-          ],
           "stores": [
             {
               "name": "content 内容仓",
@@ -221,7 +65,12 @@
                 "学习视图 / 下一件"
               ],
               "result": "掌握与进度更新，下一题 / 下一张可见",
-              "fail": "缺数据或分片加载失败 → 明确空状态与提示；不造题、不造数、不补假进度"
+              "fail": "缺数据或分片加载失败 → 明确空状态与提示；不造题、不造数、不补假进度",
+              "type": "负反馈",
+              "sensor": "练习引擎判分与用户标记",
+              "reference": "掌握标准与今日任务范围",
+              "effector": "会话控制器与掌握模型（重排下一题／下一张）",
+              "delay": "即时判分；稳定掌握需间隔复习多轮"
             },
             {
               "id": "review",
@@ -236,7 +85,12 @@
                 "掌握与复习模型"
               ],
               "result": "到期队列滚动，记住了 / 没记住更新间隔",
-              "fail": "无到期项 → 显示空状态并可自选练习"
+              "fail": "无到期项 → 显示空状态并可自选练习",
+              "type": "负反馈",
+              "sensor": "记录.jsonl 中的作答与到期时间",
+              "reference": "间隔重复到期规则",
+              "effector": "掌握与复习模型（调整到期队列与今日任务）",
+              "delay": "跨天到数周（认知时滞）"
             },
             {
               "id": "gap",
@@ -251,7 +105,12 @@
                 "学习视图"
               ],
               "result": "缺口变成可验收的内容任务并回到学习视图",
-              "fail": "未通过内容契约 → 留收件箱，不带病进正式源"
+              "fail": "未通过内容契约 → 留收件箱，不带病进正式源",
+              "type": "负反馈",
+              "sensor": "学情分流器与视图空状态",
+              "reference": "内容契约与题卡覆盖标准",
+              "effector": "内容线／主线（补卡补题后重新投影）",
+              "delay": "按内容线排期，可能数天"
             }
           ],
           "scenario": {
@@ -270,6 +129,275 @@
             "所有写作走动作层与 store / ledger，视图不直接落盘。",
             "卡、题、专题 id 在源、投影、视图与证据中保持同一身份。",
             "没有真实数据就显示空状态，不造题、不造数、不补假进度。"
+          ],
+          "what": "解行相应是这台人机复合学习系统中的“学习执行子系统”：它把静态的课程内容（内容仓）与用户的一次学习动作，转换成一节可运行的学习会话、一次可判定的作答和一份可追溯的学习证据。",
+          "essence": "它回答并执行“现在学什么、怎么练、练得怎样、下一步学什么”；自身不生产内容，也不修改规则。",
+          "function": "把路由意图、今日任务与用户动作转换为学习视图、掌握状态、到期复习队列、学习记录与内容缺口。",
+          "boundary": {
+            "inside": "会话路由、投影器、学习视图、练习引擎、掌握与复习模型、本机状态仓、学习台账、学情分流器",
+            "outside": "课程内容事实源（只读）、规则与优先级（来自依法成事）、工具执行（来自巧传成范）、真实考试",
+            "environment": {
+              "provides": "课标、教材、题库分片、工具结果",
+              "receives": "学习记录、内容缺口、工具使用需求",
+              "constraints": "范围口径、认知时滞、离线与本地存储限制"
+            }
+          },
+          "elements": [
+            {
+              "id": "router",
+              "name": "会话路由",
+              "class": "控制要素",
+              "role": "解析 hash 与任务上下文，决定进入卡片、专题、练习或进度会话",
+              "reads": [
+                "路由 hash",
+                "今日任务",
+                "范围口径"
+              ],
+              "writes": [
+                "会话 ctx"
+              ],
+              "calls": [
+                "session",
+                "view"
+              ]
+            },
+            {
+              "id": "projector",
+              "name": "投影器",
+              "class": "转换要素",
+              "role": "构建期把 content 编成 data.js、题库分片、专题投影与视图切片；运行时不改源",
+              "reads": [
+                "content/**"
+              ],
+              "writes": [
+                "src/data.js",
+                "data/** 分片"
+              ],
+              "calls": [
+                "build-data",
+                "build-quiz",
+                "build-topics",
+                "build-subview"
+              ]
+            },
+            {
+              "id": "session",
+              "name": "会话控制器",
+              "class": "控制要素",
+              "role": "把意图装配为一次学习会话：取卡、取题、取专题、带入上次位置",
+              "reads": [
+                "会话 ctx",
+                "投影索引",
+                "本机进度"
+              ],
+              "writes": [
+                "会话状态"
+              ],
+              "calls": [
+                "view",
+                "practice"
+              ]
+            },
+            {
+              "id": "view",
+              "name": "学习视图",
+              "class": "界面要素",
+              "role": "渲染卡片 / 专题 / 题库 / 进度，发出 data-action；只读 ctx 与投影数据",
+              "reads": [
+                "会话状态",
+                "投影数据"
+              ],
+              "writes": [
+                "动作事件"
+              ],
+              "calls": [
+                "actions"
+              ]
+            },
+            {
+              "id": "practice",
+              "name": "练习引擎",
+              "class": "处理要素",
+              "role": "按分片抽题、判分、展开解析，产出作答与错因事件",
+              "reads": [
+                "quiz 分片",
+                "题目状态"
+              ],
+              "writes": [
+                "attempt 事件",
+                "错因"
+              ],
+              "calls": [
+                "actions",
+                "session"
+              ]
+            },
+            {
+              "id": "mastery",
+              "name": "掌握与复习模型",
+              "class": "模型要素",
+              "role": "由作答 / 标记派生掌握度、错因与到期复习队列",
+              "reads": [
+                "attempt/mark 事件",
+                "本机状态"
+              ],
+              "writes": [
+                "复习队列",
+                "下一件建议"
+              ],
+              "calls": [
+                "store"
+              ]
+            },
+            {
+              "id": "store",
+              "name": "本机状态仓",
+              "class": "状态要素",
+              "role": "保存任务、进度、标记、草稿、会话位置；键全部登记 state-keys",
+              "reads": [
+                "动作事件"
+              ],
+              "writes": [
+                "localStorage"
+              ],
+              "calls": []
+            },
+            {
+              "id": "ledger",
+              "name": "学习台账",
+              "class": "状态要素",
+              "role": "append-only 学习记录与速记；由脚本落地，浏览器不直写",
+              "reads": [
+                "速记 / 复盘候选"
+              ],
+              "writes": [
+                "工作台账/学习记录/记录.jsonl",
+                "收件箱/当日"
+              ],
+              "calls": [
+                "study-report",
+                "study-backfill"
+              ]
+            },
+            {
+              "id": "triage",
+              "name": "学情分流器",
+              "class": "反馈要素",
+              "role": "把错因送回复习队列，把缺卡 / 缺题 / 缺图送未完成与收件箱",
+              "reads": [
+                "错因",
+                "缺口信号"
+              ],
+              "writes": [
+                "未完成.md",
+                "收件箱",
+                "复习队列"
+              ],
+              "calls": [
+                "governance bridge"
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "from": "router",
+              "to": "session",
+              "type": "控制流",
+              "carries": "路由意图与任务上下文",
+              "effect": "装配一次学习会话"
+            },
+            {
+              "from": "projector",
+              "to": "session",
+              "type": "信息流",
+              "carries": "投影索引与按需分片",
+              "effect": "提供可取卡、题、专题"
+            },
+            {
+              "from": "session",
+              "to": "view",
+              "type": "信息流",
+              "carries": "会话状态与学习单元",
+              "effect": "渲染学习材料"
+            },
+            {
+              "from": "session",
+              "to": "practice",
+              "type": "控制流",
+              "carries": "取题参数与单元类型",
+              "effect": "启动一次作答"
+            },
+            {
+              "from": "view",
+              "to": "practice",
+              "type": "信息流",
+              "carries": "用户作答与提交",
+              "effect": "触发判分"
+            },
+            {
+              "from": "view",
+              "to": "store",
+              "type": "信息流",
+              "carries": "标记、进度与位置",
+              "effect": "写入本机状态"
+            },
+            {
+              "from": "practice",
+              "to": "mastery",
+              "type": "信息流",
+              "carries": "作答结果与错因",
+              "effect": "更新掌握度与到期队列"
+            },
+            {
+              "from": "mastery",
+              "to": "store",
+              "type": "信息流",
+              "carries": "复习队列与掌握状态",
+              "effect": "保存并重排下一步"
+            },
+            {
+              "from": "store",
+              "to": "session",
+              "type": "信息流",
+              "carries": "上次位置、进度与到期项",
+              "effect": "带入下一次会话"
+            },
+            {
+              "from": "practice",
+              "to": "ledger",
+              "type": "信息流",
+              "carries": "作答事件与速记",
+              "effect": "追加学习记录"
+            },
+            {
+              "from": "mastery",
+              "to": "triage",
+              "type": "信息流",
+              "carries": "集中错因与内容缺口",
+              "effect": "触发缺口分流"
+            },
+            {
+              "from": "ledger",
+              "to": "triage",
+              "type": "信息流",
+              "carries": "记录中的缺口信号",
+              "effect": "进入周复盘与内容任务"
+            },
+            {
+              "from": "triage",
+              "to": "view",
+              "type": "反馈流",
+              "carries": "空状态提示与下一步建议",
+              "effect": "让缺口在界面上可见"
+            }
+          ],
+          "emergence": [
+            "学习节奏与掌握轨迹：单个视图或单道题不具备；只有会话—练习—掌握模型—台账连成回路后才出现。",
+            "可执行的下一步：卡片数量本身不产生“今天该学什么”，它由掌握模型与复习队列对用户状态的计算中涌现。"
+          ],
+          "tradeoffs": [
+            "练习即时反馈 ↔ 深度思考时间：默认先作答后展开解析，代价是用户需多花思考时间。",
+            "按需分片 ↔ 首屏速度：题库分片按需加载，代价是首次进入某科题目稍慢，换来首屏预算可控。"
           ]
         },
         "layers": [
@@ -496,146 +624,6 @@
           "metaphor": "一次调用 = 解析能力 → 绑定上下文 → 执行 → 归一结果 → 落账 → 候选 / 直出",
           "input": "工具点击、工作流触发、外包任务",
           "output": "工具结果、运行回执、收件箱候选稿",
-          "components": [
-            {
-              "id": "registry",
-              "name": "能力注册表",
-              "type": "registry",
-              "role": "维护 skill / tool id、命令、验收与产出位；工作流只引用 id",
-              "reads": [
-                "config/skills.json",
-                "tool-index.json",
-                "topics/**/toolEdges"
-              ],
-              "writes": [
-                "能力目录"
-              ],
-              "calls": []
-            },
-            {
-              "id": "dispatcher",
-              "name": "调度器",
-              "type": "controller",
-              "role": "把点击 / 任务 / 工作流分成内嵌工具、工作流、外包或拒绝",
-              "reads": [
-                "入口事件",
-                "当前页上下文",
-                "workflows.json"
-              ],
-              "writes": [
-                "run request"
-              ],
-              "calls": [
-                "registry",
-                "runner",
-                "tool"
-              ]
-            },
-            {
-              "id": "context",
-              "name": "上下文绑定器",
-              "type": "adapter",
-              "role": "收集当前页、专题节点、选中文本与参数，形成调用输入",
-              "reads": [
-                "route / topic / card / selection"
-              ],
-              "writes": [
-                "调用 payload"
-              ],
-              "calls": []
-            },
-            {
-              "id": "runner",
-              "name": "工作流执行器",
-              "type": "engine",
-              "role": "按步骤顺序调用 skill，支持 failFast / optional，记录每步状态",
-              "reads": [
-                "workflows.json",
-                "skills.json"
-              ],
-              "writes": [
-                "运行事件"
-              ],
-              "calls": [
-                "tool",
-                "ledger"
-              ]
-            },
-            {
-              "id": "tool",
-              "name": "工具适配器",
-              "type": "adapter",
-              "role": "打开内嵌工具、子台或外部命令，返回结果",
-              "reads": [
-                "调用 payload"
-              ],
-              "writes": [
-                "工具结果"
-              ],
-              "calls": [
-                "工具链/巧传成范"
-              ]
-            },
-            {
-              "id": "ledger",
-              "name": "运行账本",
-              "type": "store",
-              "role": "append-only 记录每次运行、每步结果与失败点",
-              "reads": [
-                "运行事件"
-              ],
-              "writes": [
-                "工作台账/工作流运行.jsonl"
-              ],
-              "calls": []
-            },
-            {
-              "id": "intake",
-              "name": "产物回收站",
-              "type": "store",
-              "role": "承接候选稿与回执，要求 manifest",
-              "reads": [
-                "工具结果 / artifact"
-              ],
-              "writes": [
-                "收件箱/<日期>-<主题>/"
-              ],
-              "calls": []
-            },
-            {
-              "id": "review",
-              "name": "验收台",
-              "type": "gate",
-              "role": "主线 / 内容线独立复跑闸门，决定并入或退回",
-              "reads": [
-                "候选 + manifest",
-                "闸门结果"
-              ],
-              "writes": [
-                "content 正式位 / 退回意见"
-              ],
-              "calls": [
-                "check-refs",
-                "validate-content"
-              ]
-            },
-            {
-              "id": "evolve",
-              "name": "自进化器",
-              "type": "feedback",
-              "role": "从失败运行与重复手工中生成 Skill 变更提案",
-              "reads": [
-                "运行账本",
-                "用户反馈"
-              ],
-              "writes": [
-                "进化扫描.json / Skill变更.jsonl"
-              ],
-              "calls": [
-                "用户 / 主线拍板"
-              ]
-            }
-          ],
           "stores": [
             {
               "name": "registry 能力目录",
@@ -676,7 +664,12 @@
                 "运行账本"
               ],
               "result": "工具结果返回当前页，运行回执落账",
-              "fail": "能力 id 未登记 → 如实显示尚未入库；步骤失败 → 停止并写失败回执"
+              "fail": "能力 id 未登记 → 如实显示尚未入库；步骤失败 → 停止并写失败回执",
+              "type": "负反馈",
+              "sensor": "运行账本（每步状态与失败点）",
+              "reference": "能力目录中的命令与验收契约",
+              "effector": "调度器与工作流执行器（停止失败步骤、降级或转人工）",
+              "delay": "单次调用秒级到分钟级"
             },
             {
               "id": "recycle",
@@ -689,7 +682,12 @@
                 "通过 → content 正式位 / 退回 → 重做"
               ],
               "result": "候选稿验收并入正式源",
-              "fail": "缺 manifest 或闸门 FAIL → 拒收并留收件箱"
+              "fail": "缺 manifest 或闸门 FAIL → 拒收并留收件箱",
+              "type": "负反馈",
+              "sensor": "验收台复跑闸门结果",
+              "reference": "manifest 与内容／工具契约",
+              "effector": "验收台（并入正式位或退回重做）",
+              "delay": "数小时到数天（按收件箱排期）"
             },
             {
               "id": "evolve",
@@ -703,7 +701,12 @@
                 "能力注册表"
               ],
               "result": "能力或工作流升级，下次直接调用",
-              "fail": "未拍板 → 提案挂起，不自动改产品"
+              "fail": "未拍板 → 提案挂起，不自动改产品",
+              "type": "正反馈（受控）",
+              "sensor": "运行账本、失败回执与重复手工反馈",
+              "reference": "方法库原则与用户拍板",
+              "effector": "用户／主线（批准 Skill 变更）",
+              "delay": "按周或版本；无批准不得自动升级"
             }
           ],
           "scenario": {
@@ -722,6 +725,245 @@
             "工具与工作流不直接写 content/；候选稿必须先过验收台。",
             "每次运行都有回执，失败不静默。",
             "工作流步骤只引用 skill id，命令只存在 skills.json。"
+          ],
+          "what": "巧传成范是这台系统里的“工具生产子系统”：它把一次性的手工方法、反复出现的困难与外部能力，转换成可登记、可调度、可验收、可复用的工具、工作流与候选内容。",
+          "essence": "它回答“这件事以后能不能不再手工做、能不能稳定做对”；自身不直接写内容事实源，也不自行拍板产品方向。",
+          "function": "把入口事件、调用上下文与外部任务转换为工具结果、运行回执、候选稿与经批准的技能／工作流变更。",
+          "boundary": {
+            "inside": "能力注册表、调度器、上下文绑定器、工作流执行器、工具适配器、运行账本、产物回收站、验收台、自进化器",
+            "outside": "用户点击与委托、content 事实源（只读直到验收）、闸门与决策（来自依法成事）、外部工具与平台",
+            "environment": {
+              "provides": "工具链、平台能力、运行结果、失败日志",
+              "receives": "工具调用、候选稿、技能变更",
+              "constraints": "目录契约、验收闸门、不自动改产品、版权与可公开边界"
+            }
+          },
+          "elements": [
+            {
+              "id": "registry",
+              "name": "能力注册表",
+              "class": "目录要素",
+              "role": "维护 skill / tool id、命令、验收与产出位；工作流只引用 id",
+              "reads": [
+                "config/skills.json",
+                "tool-index.json",
+                "topics/**/toolEdges"
+              ],
+              "writes": [
+                "能力目录"
+              ],
+              "calls": []
+            },
+            {
+              "id": "dispatcher",
+              "name": "调度器",
+              "class": "控制要素",
+              "role": "把点击 / 任务 / 工作流分成内嵌工具、工作流、外包或拒绝",
+              "reads": [
+                "入口事件",
+                "当前页上下文",
+                "workflows.json"
+              ],
+              "writes": [
+                "run request"
+              ],
+              "calls": [
+                "registry",
+                "runner",
+                "tool"
+              ]
+            },
+            {
+              "id": "context",
+              "name": "上下文绑定器",
+              "class": "接口要素",
+              "role": "收集当前页、专题节点、选中文本与参数，形成调用输入",
+              "reads": [
+                "route / topic / card / selection"
+              ],
+              "writes": [
+                "调用 payload"
+              ],
+              "calls": []
+            },
+            {
+              "id": "runner",
+              "name": "工作流执行器",
+              "class": "处理要素",
+              "role": "按步骤顺序调用 skill，支持 failFast / optional，记录每步状态",
+              "reads": [
+                "workflows.json",
+                "skills.json"
+              ],
+              "writes": [
+                "运行事件"
+              ],
+              "calls": [
+                "tool",
+                "ledger"
+              ]
+            },
+            {
+              "id": "tool",
+              "name": "工具适配器",
+              "class": "接口要素",
+              "role": "打开内嵌工具、子台或外部命令，返回结果",
+              "reads": [
+                "调用 payload"
+              ],
+              "writes": [
+                "工具结果"
+              ],
+              "calls": [
+                "工具链/巧传成范"
+              ]
+            },
+            {
+              "id": "ledger",
+              "name": "运行账本",
+              "class": "状态要素",
+              "role": "append-only 记录每次运行、每步结果与失败点",
+              "reads": [
+                "运行事件"
+              ],
+              "writes": [
+                "工作台账/工作流运行.jsonl"
+              ],
+              "calls": []
+            },
+            {
+              "id": "intake",
+              "name": "产物回收站",
+              "class": "状态要素",
+              "role": "承接候选稿与回执，要求 manifest",
+              "reads": [
+                "工具结果 / artifact"
+              ],
+              "writes": [
+                "收件箱/<日期>-<主题>/"
+              ],
+              "calls": []
+            },
+            {
+              "id": "review",
+              "name": "验收台",
+              "class": "闸门要素",
+              "role": "主线 / 内容线独立复跑闸门，决定并入或退回",
+              "reads": [
+                "候选 + manifest",
+                "闸门结果"
+              ],
+              "writes": [
+                "content 正式位 / 退回意见"
+              ],
+              "calls": [
+                "check-refs",
+                "validate-content"
+              ]
+            },
+            {
+              "id": "evolve",
+              "name": "自进化器",
+              "class": "反馈要素",
+              "role": "从失败运行与重复手工中生成 Skill 变更提案",
+              "reads": [
+                "运行账本",
+                "用户反馈"
+              ],
+              "writes": [
+                "进化扫描.json / Skill变更.jsonl"
+              ],
+              "calls": [
+                "用户 / 主线拍板"
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "from": "dispatcher",
+              "to": "registry",
+              "type": "信息流",
+              "carries": "能力查询（id、命令、验收、产出位）",
+              "effect": "解析可用工具或工作流"
+            },
+            {
+              "from": "registry",
+              "to": "dispatcher",
+              "type": "信息流",
+              "carries": "能力定义与状态",
+              "effect": "决定可执行、降级或拒绝"
+            },
+            {
+              "from": "dispatcher",
+              "to": "context",
+              "type": "控制流",
+              "carries": "入口事件与路由意图",
+              "effect": "启动上下文收集"
+            },
+            {
+              "from": "context",
+              "to": "runner",
+              "type": "信息流",
+              "carries": "调用 payload 与工作流参数",
+              "effect": "驱动工作流执行"
+            },
+            {
+              "from": "context",
+              "to": "tool",
+              "type": "信息流",
+              "carries": "当前专题、节点、选中内容",
+              "effect": "驱动单次工具适配"
+            },
+            {
+              "from": "runner",
+              "to": "tool",
+              "type": "控制流",
+              "carries": "步骤调用与参数",
+              "effect": "按序调用工具适配器"
+            },
+            {
+              "from": "runner",
+              "to": "ledger",
+              "type": "信息流",
+              "carries": "每步状态与失败点",
+              "effect": "追加运行回执"
+            },
+            {
+              "from": "tool",
+              "to": "intake",
+              "type": "信息流",
+              "carries": "工具结果与待沉淀产物",
+              "effect": "进入候选回收站"
+            },
+            {
+              "from": "intake",
+              "to": "review",
+              "type": "信息流",
+              "carries": "候选稿＋manifest＋回执",
+              "effect": "请求独立验收"
+            },
+            {
+              "from": "review",
+              "to": "evolve",
+              "type": "反馈流",
+              "carries": "退回原因、失败回执与重复手工信号",
+              "effect": "生成技能或工作流改进提案"
+            },
+            {
+              "from": "evolve",
+              "to": "registry",
+              "type": "控制流",
+              "carries": "经拍板的 Skill 变更与备份记录",
+              "effect": "更新能力目录与工作流定义"
+            }
+          ],
+          "emergence": [
+            "可复用能力：单个工具脚本只解决一次问题；“能力目录＋调度＋回收验收”耦合后才出现“同类问题下次直接调用”的整体能力。",
+            "方法沉淀：失败回执与重复手工经过进化闭环，才从个人经验涌现为可检索的 Skill 与工作流。"
+          ],
+          "tradeoffs": [
+            "自动化程度 ↔ 可控与许可证风险：第三方能力与工具先登记再调用，代价是接入前多一步审查，换来可追溯与可撤回。",
+            "候选直出 ↔ 验收成本：所有影响正式内容的产物先进回收站，代价是延迟数小时到数天，换取事实源不被污染。"
           ]
         },
         "layers": [
@@ -923,176 +1165,6 @@
           "metaphor": "规则约束下，证据驱动学习计划，闸门驱动工作台建设；所有结果回写证据、基线与方法库",
           "input": "学习证据、用户目标与拍板、变更需求、构建 / 闸门报告",
           "output": "今日任务与周计划、通过的变更与基线、决策台账、方法库更新",
-          "components": [
-            {
-              "id": "rules",
-              "name": "规则与契约引擎",
-              "type": "constraint",
-              "role": "提供宪法 / 项目指令、课程范围 policy、模块契约、构建 DAG、闸门目录等硬约束",
-              "reads": [
-                "学业工作台/法/",
-                "contracts/*.json"
-              ],
-              "writes": [
-                "约束视图 / 校验规则"
-              ],
-              "calls": []
-            },
-            {
-              "id": "evidence",
-              "name": "证据汇聚器",
-              "type": "telemetry",
-              "role": "汇总学习记录、任务状态、status.json、构建报告、闸门报告与运行账本",
-              "reads": [
-                "记录.jsonl",
-                "本机状态",
-                "status.json",
-                "build-report",
-                "闸门报告"
-              ],
-              "writes": [
-                "证据快照"
-              ],
-              "calls": []
-            },
-            {
-              "id": "planner",
-              "name": "规划与优先级器",
-              "type": "engine",
-              "role": "把证据 + 用户目标 + 范围约束转成今日任务、周复盘与本轮变更队列",
-              "reads": [
-                "证据快照",
-                "rules",
-                "决策台账",
-                "未完成.md"
-              ],
-              "writes": [
-                "今日任务",
-                "变更队列"
-              ],
-              "calls": [
-                "decisions"
-              ]
-            },
-            {
-              "id": "decisions",
-              "name": "决策与拍板台",
-              "type": "control",
-              "role": "登记用户拍板 / 挂起 / 待确认；未拍板不越权改目标",
-              "reads": [
-                "用户指令",
-                "提案"
-              ],
-              "writes": [
-                "决策台账",
-                "变更单"
-              ],
-              "calls": [
-                "planner",
-                "change"
-              ]
-            },
-            {
-              "id": "method",
-              "name": "工程方法库",
-              "type": "knowledge",
-              "role": "提供原则卡、来源与案例；开工先查，事后回写",
-              "reads": [
-                "engineering-library.json"
-              ],
-              "writes": [
-                "方法查询结果 / 新原则提案"
-              ],
-              "calls": []
-            },
-            {
-              "id": "change",
-              "name": "变更流水线",
-              "type": "pipeline",
-              "role": "把变更单按 定义 → 实现 → 构建 → 闸门 → 留痕 推进",
-              "reads": [
-                "变更单",
-                "方法卡",
-                "rules"
-              ],
-              "writes": [
-                "代码 / 文档 / 生成物",
-                "构建与闸门报告"
-              ],
-              "calls": [
-                "build",
-                "gates",
-                "baseline"
-              ]
-            },
-            {
-              "id": "build",
-              "name": "构建器",
-              "type": "pipeline",
-              "role": "按 build-dag 拓扑构建并校验幂等输出",
-              "reads": [
-                "content/**",
-                "scripts/**",
-                "contracts/build-dag.json"
-              ],
-              "writes": [
-                "data/**",
-                "src/data.js",
-                "VERSION 相关生成物"
-              ],
-              "calls": [
-                "build-all"
-              ]
-            },
-            {
-              "id": "gates",
-              "name": "闸门引擎",
-              "type": "gate",
-              "role": "运行 21 项全量闸门与八项原则机检；FAIL 阻断提交并回到变更流水线",
-              "reads": [
-                "变更产物"
-              ],
-              "writes": [
-                "PASS / FAIL 报告"
-              ],
-              "calls": [
-                "check-all",
-                "check-modules"
-              ]
-            },
-            {
-              "id": "baseline",
-              "name": "基线与交接",
-              "type": "store",
-              "role": "写版本、更新日志、重启包、接手卡与提交基线",
-              "reads": [
-                "通过的变更"
-              ],
-              "writes": [
-                "VERSION",
-                "更新日志",
-                "重启包",
-                "接手卡",
-                "commit"
-              ],
-              "calls": [
-                "git / push"
-              ]
-            },
-            {
-              "id": "release",
-              "name": "发布边界闸门",
-              "type": "gate",
-              "role": "只处理用户明确要求的上线包与部署；默认休眠",
-              "reads": [
-                "用户明确要求"
-              ],
-              "writes": [
-                "上线包 / 部署（按需）"
-              ],
-              "calls": []
-            }
-          ],
           "stores": [
             {
               "name": "rules 规则仓",
@@ -1140,7 +1212,12 @@
                 "规划与优先级器"
               ],
               "result": "优先级与今日任务随证据滚动，范围不越界",
-              "fail": "记录为 0 条 → 如实标 n/a，不造自进化结论"
+              "fail": "记录为 0 条 → 如实标 n/a，不造自进化结论",
+              "type": "负反馈",
+              "sensor": "证据汇聚器（记录.jsonl、任务状态、status.json）",
+              "reference": "用户目标、课标范围与阶段计划",
+              "effector": "规划与优先级器（改今日任务与周计划）",
+              "delay": "日到周；学习成效显现以周／月计"
             },
             {
               "id": "build",
@@ -1155,7 +1232,12 @@
                 "commit / push"
               ],
               "result": "变更通过闸门并留痕到版本与基线",
-              "fail": "任一闸门 FAIL → 阻断提交，修复后重跑；未拍板不改目标"
+              "fail": "任一闸门 FAIL → 阻断提交，修复后重跑；未拍板不改目标",
+              "type": "负反馈为主、受控正反馈为辅",
+              "sensor": "构建报告与 21 项闸门",
+              "reference": "契约、闸门目录与方法库原则",
+              "effector": "变更流水线（FAIL 修复或回退，PASS 交基线与交接）",
+              "delay": "分钟级到一轮版本（小时／天）"
             },
             {
               "id": "method",
@@ -1170,7 +1252,12 @@
                 "面板与下次开工查询"
               ],
               "result": "经验变成可检索的原则卡或案例",
-              "fail": "未经确认的提案不写入方法库"
+              "fail": "未经确认的提案不写入方法库",
+              "type": "正反馈（受控）",
+              "sensor": "失败回执、复盘与重复手工",
+              "reference": "工程方法库收录标准",
+              "effector": "用户／主线（确认后写入 engineering-library.json）",
+              "delay": "按周或版本；提案未批准不入库"
             }
           ],
           "scenario": {
@@ -1190,6 +1277,296 @@
             "未过闸不提交；未拍板不改目标；未明确要求不出包、不部署。",
             "学习治理只读证据不替用户学习；建设治理结论以闸门实测为准。",
             "每次变更必须留痕到更新日志与基线，下一任 Coder 可复现。"
+          ],
+          "what": "依法成事是这台系统里的“治理演化子系统”：它在规则约束下，把学习证据与工程证据转换成优先级、裁决、变更与基线，确保系统做的是用户真正需要的事，并且按可行的方式演化。",
+          "essence": "它回答“为什么做、先做什么、什么能通过、什么不能动”；不替用户学习，不替内容线写正文，也不代替闸门作判定。",
+          "function": "把学习证据、用户目标与拍板、变更需求和构建／闸门报告，转换为今日任务与周计划、通过的变更与基线、决策台账和方法库更新。",
+          "boundary": {
+            "inside": "规则与契约引擎、证据汇聚器、规划与优先级器、决策与拍板台、工程方法库、变更流水线、构建器、闸门引擎、基线与交接、发布边界闸门",
+            "outside": "学习者行为与真实学习成效（只能观测不能代做）、内容线的正文生产、并行线的独立工作、线上部署平台",
+            "environment": {
+              "provides": "用户指令与拍板、学习记录、构建与闸门结果、外部审查意见",
+              "receives": "今日任务与周计划、变更与版本、决策与留痕",
+              "constraints": "宪法与项目指令、21 项闸门、不自动部署、上线包红线"
+            }
+          },
+          "elements": [
+            {
+              "id": "rules",
+              "name": "规则与契约引擎",
+              "class": "约束要素",
+              "role": "提供宪法 / 项目指令、课程范围 policy、模块契约、构建 DAG、闸门目录等硬约束",
+              "reads": [
+                "学业工作台/法/",
+                "contracts/*.json"
+              ],
+              "writes": [
+                "约束视图 / 校验规则"
+              ],
+              "calls": []
+            },
+            {
+              "id": "evidence",
+              "name": "证据汇聚器",
+              "class": "感知要素",
+              "role": "汇总学习记录、任务状态、status.json、构建报告、闸门报告与运行账本",
+              "reads": [
+                "记录.jsonl",
+                "本机状态",
+                "status.json",
+                "build-report",
+                "闸门报告"
+              ],
+              "writes": [
+                "证据快照"
+              ],
+              "calls": []
+            },
+            {
+              "id": "planner",
+              "name": "规划与优先级器",
+              "class": "处理要素",
+              "role": "把证据 + 用户目标 + 范围约束转成今日任务、周复盘与本轮变更队列",
+              "reads": [
+                "证据快照",
+                "rules",
+                "决策台账",
+                "未完成.md"
+              ],
+              "writes": [
+                "今日任务",
+                "变更队列"
+              ],
+              "calls": [
+                "decisions"
+              ]
+            },
+            {
+              "id": "decisions",
+              "name": "决策与拍板台",
+              "class": "决策要素",
+              "role": "登记用户拍板 / 挂起 / 待确认；未拍板不越权改目标",
+              "reads": [
+                "用户指令",
+                "提案"
+              ],
+              "writes": [
+                "决策台账",
+                "变更单"
+              ],
+              "calls": [
+                "planner",
+                "change"
+              ]
+            },
+            {
+              "id": "method",
+              "name": "工程方法库",
+              "class": "知识要素",
+              "role": "提供原则卡、来源与案例；开工先查，事后回写",
+              "reads": [
+                "engineering-library.json"
+              ],
+              "writes": [
+                "方法查询结果 / 新原则提案"
+              ],
+              "calls": []
+            },
+            {
+              "id": "change",
+              "name": "变更流水线",
+              "class": "处理要素",
+              "role": "把变更单按 定义 → 实现 → 构建 → 闸门 → 留痕 推进",
+              "reads": [
+                "变更单",
+                "方法卡",
+                "rules"
+              ],
+              "writes": [
+                "代码 / 文档 / 生成物",
+                "构建与闸门报告"
+              ],
+              "calls": [
+                "build",
+                "gates",
+                "baseline"
+              ]
+            },
+            {
+              "id": "build",
+              "name": "构建器",
+              "class": "处理要素",
+              "role": "按 build-dag 拓扑构建并校验幂等输出",
+              "reads": [
+                "content/**",
+                "scripts/**",
+                "contracts/build-dag.json"
+              ],
+              "writes": [
+                "data/**",
+                "src/data.js",
+                "VERSION 相关生成物"
+              ],
+              "calls": [
+                "build-all"
+              ]
+            },
+            {
+              "id": "gates",
+              "name": "闸门引擎",
+              "class": "闸门要素",
+              "role": "运行 21 项全量闸门与八项原则机检；FAIL 阻断提交并回到变更流水线",
+              "reads": [
+                "变更产物"
+              ],
+              "writes": [
+                "PASS / FAIL 报告"
+              ],
+              "calls": [
+                "check-all",
+                "check-modules"
+              ]
+            },
+            {
+              "id": "baseline",
+              "name": "基线与交接",
+              "class": "状态要素",
+              "role": "写版本、更新日志、重启包、接手卡与提交基线",
+              "reads": [
+                "通过的变更"
+              ],
+              "writes": [
+                "VERSION",
+                "更新日志",
+                "重启包",
+                "接手卡",
+                "commit"
+              ],
+              "calls": [
+                "git / push"
+              ]
+            },
+            {
+              "id": "release",
+              "name": "发布边界闸门",
+              "class": "闸门要素",
+              "role": "只处理用户明确要求的上线包与部署；默认休眠",
+              "reads": [
+                "用户明确要求"
+              ],
+              "writes": [
+                "上线包 / 部署（按需）"
+              ],
+              "calls": []
+            }
+          ],
+          "relations": [
+            {
+              "from": "evidence",
+              "to": "planner",
+              "type": "信息流",
+              "carries": "证据快照（记录、任务、构建、闸门）",
+              "effect": "作为排优先级与周复盘的输入"
+            },
+            {
+              "from": "rules",
+              "to": "planner",
+              "type": "约束流",
+              "carries": "范围口径、契约、红线",
+              "effect": "限定可行计划边界"
+            },
+            {
+              "from": "method",
+              "to": "planner",
+              "type": "信息流",
+              "carries": "原则、来源与案例",
+              "effect": "先查方法再出方案"
+            },
+            {
+              "from": "planner",
+              "to": "decisions",
+              "type": "信息流",
+              "carries": "候选优先级、周计划与变更队列",
+              "effect": "提交需要拍板或登记的决策点"
+            },
+            {
+              "from": "decisions",
+              "to": "planner",
+              "type": "控制流",
+              "carries": "拍板结果、挂起与优先级",
+              "effect": "确定本轮做什么与不做什么"
+            },
+            {
+              "from": "decisions",
+              "to": "change",
+              "type": "控制流",
+              "carries": "变更单与验收标准",
+              "effect": "启动变更流水线"
+            },
+            {
+              "from": "method",
+              "to": "change",
+              "type": "信息流",
+              "carries": "方法卡与对照案例",
+              "effect": "约束实现方式与自查"
+            },
+            {
+              "from": "change",
+              "to": "build",
+              "type": "控制流",
+              "carries": "构建请求与改动范围",
+              "effect": "触发按 DAG 构建"
+            },
+            {
+              "from": "build",
+              "to": "gates",
+              "type": "信息流",
+              "carries": "构建产物与构建报告",
+              "effect": "进入闸门校验"
+            },
+            {
+              "from": "rules",
+              "to": "gates",
+              "type": "约束流",
+              "carries": "闸门目录、契约与判据",
+              "effect": "定义什么算通过"
+            },
+            {
+              "from": "gates",
+              "to": "change",
+              "type": "反馈流",
+              "carries": "FAIL 报告与回退信号",
+              "effect": "阻断提交并回到修复"
+            },
+            {
+              "from": "gates",
+              "to": "baseline",
+              "type": "信息流",
+              "carries": "PASS 报告与通过产物",
+              "effect": "写入版本、更新日志、重启包与提交基线"
+            },
+            {
+              "from": "baseline",
+              "to": "evidence",
+              "type": "信息流",
+              "carries": "版本、基线与留痕",
+              "effect": "成为下一轮证据起点"
+            },
+            {
+              "from": "rules",
+              "to": "release",
+              "type": "约束流",
+              "carries": "发布边界（未明确要求不出包、不部署）",
+              "effect": "默认休眠，仅在明确要求时放行"
+            }
+          ],
+          "emergence": [
+            "可维护的演化：单条规则、单个脚本或一次提交都不产生；“证据—决策—变更—闸门—基线—方法回写”成环后，工程才涌现出可审计、可回滚、可交给下一位 Coder 的演化能力。",
+            "优先级秩序：今日任务不是课表照排，而是目标、证据、范围约束与瓶颈判断共同作用后涌现的下一步。"
+          ],
+          "tradeoffs": [
+            "迭代速度 ↔ 闸门严格度：每次变更全量跑 21 项，代价是提交前多花几分钟，换取线上可信与回归可追。",
+            "决策集中 ↔ 自动化：目标与发布边界由用户拍板，代价是吞吐受拍板带宽限制，换取系统不越权。"
           ]
         },
         "layers": [
@@ -1367,7 +1744,6 @@
       "依：依法成事用学习治理定优先级，用建设治理过闸门",
       "回：结果回写收件箱、台账与方法库；下一轮从证据继续"
     ],
-    "schemaVersion": 3,
     "protocol": {
       "name": "三区运行协议",
       "trigger": "用户事件 / 任务到期 / 用户拍板",
@@ -1384,6 +1760,414 @@
         "每个区按同一拍运行：触发 → 控制器 → 执行 → 写回 → 闸门 / 反馈。",
         "事实源只读进入；运行态只写本区 store / ledger；content/ 只由回收验收或内容线写入。",
         "失败必须可见并进入反馈环（空状态、回执、未完成、提案），不得静默吞掉或造假数据。"
+      ]
+    },
+    "system": {
+      "name": "学业工作台（高中学习系统工程）",
+      "definition": "由学习者、课程内容、学习执行、工具生产、治理控制与证据等要素相互耦合而成的“人—机复合学习系统”。它把课标、教材、真题、用户时间与学习证据持续转换为掌握状态、可复用工具和下一步行动。",
+      "subject": "系统的主体是用户的高中学习过程本身。学业工作台不是知识仓库、工具箱或网页的集合，而是这门学习过程的外部化运行结构：它不替用户学习，而是把“学什么、怎么练、怎么复盘、怎么改工具与规则”连成可持续的闭环。",
+      "essence": "卡片、工具或规则各自都不构成学习系统；三者按“执行—生产—治理”结构耦合后，才涌现出每日可执行、可反馈、可演化的学习秩序。",
+      "purpose": {
+        "forWhom": "用户本人（湖北新高考考生，居家自学）",
+        "outcome": "在高考目标与有限时间、注意力约束下，把六科内容、练习、复盘、方法工具和工程建设组织成可持续的自我教育闭环，提升真实解题与得分能力。",
+        "enough": "今日任务能按证据生成并完成；周复盘能改变下一周优先级；内容缺口能回到正式源；每次工程变更能过闸门并留痕。",
+        "nonGoal": "不替用户执行学习任务；不自动部署；未明确要求不出上线包；不追求功能数量覆盖。"
+      },
+      "rootDefinition": "CATWOE 根定义：在高考课标、教材、时间与注意力有限（E）的约束下，由学习者（A）与工作台三台子系统（A）把分散的课程内容、学习行为与方法经验（T）转换为掌握状态、可复用工具与治理决策（O），依据“知行合一、用证据改进学习”（W）的世界观，服务用户本人（C），归用户所有（O）。",
+      "boundary": {
+        "inside": [
+          "学习者（用户）及其目标、时间与注意力投入",
+          "解行相应：内容投影、学习会话、练习判分、掌握与复习",
+          "巧传成范：能力目录、工具调用、工作流、产物回收与验收",
+          "依法成事：规则契约、证据、规划、决策、变更、构建、闸门与基线",
+          "共享底座：单一源内容、契约与 tri-bridge、构建链、证据与留痕"
+        ],
+        "outside": [
+          "高考政策、课标、教材与真题的原始出版方",
+          "学校、家庭、社会与考试环境",
+          "第三方平台与工具（豆包、Obsidian、GitHub、GitHub Actions 等）",
+          "并行线（资源线、内容线、人机连接线）的独立工作与草稿",
+          "情绪、身体状态、同伴与师生互动等社会心理因素（仅作环境扰动与资源约束，见模型边界）"
+        ],
+        "environment": {
+          "provides": "课标与考试口径、教材与真题、可用平台与工具、学习时间与注意力、并行线产出与反馈",
+          "receives": "学习记录、内容与工具产物、工程版本与提交、留痕与复盘结论",
+          "constraints": "高考范围与湖北口径、每日可用时间与注意力上限、离线/local-first 运行、隐私与不自动部署、用户拍板优先级"
+        }
+      },
+      "elements": [
+        {
+          "id": "learner",
+          "name": "学习者（用户）",
+          "class": "主体要素",
+          "contribution": "提出目的、投入时间与注意力、产生作答与标记、作出最终拍板；是唯一的目的来源与确认者。"
+        },
+        {
+          "id": "knowledge",
+          "name": "解行相应（学习执行子系统）",
+          "class": "子系统",
+          "contribution": "把静态内容与用户动作转换为掌握状态与学习证据。"
+        },
+        {
+          "id": "toolbox",
+          "name": "巧传成范（工具生产子系统）",
+          "class": "子系统",
+          "contribution": "把重复困难与方法经验转换为可复用工具、工作流与候选内容。"
+        },
+        {
+          "id": "governance",
+          "name": "依法成事（治理演化子系统）",
+          "class": "子系统",
+          "contribution": "把证据、规则与目的转换为优先级、裁决、变更与基线。"
+        },
+        {
+          "id": "substrate",
+          "name": "共享底座（单一源与构建链）",
+          "class": "支撑要素",
+          "contribution": "承载内容事实源、tri-bridge 契约、构建投影、闸门与留痕，使三台子系统说的是同一个系统。"
+        }
+      ],
+      "structure": "三层嵌套结构：内环＝解行相应的学习闭环（日）；中环＝巧传成范的工具生产与回收闭环（周）；外环＝依法成事的治理与演化闭环（周／版本）。学习者位于三环交汇处，向三台子系统下达目的与拍板，并从三台子系统接收下一步行动。",
+      "hierarchy": "系统 → 三台子系统＋学习者＋共享底座 → 每台子系统 9—10 个要素 → 要素之间的读写、调用与传递关系 → 43 个静态模块（实现定位）。",
+      "function": {
+        "main": "把“课标教材真题＋用户时间注意力＋学习证据”转换为“掌握状态＋下一步行动＋可复用工具＋可维护工程”。",
+        "sub": [
+          "学习执行：取内容、练题、判分、记证据、排复习",
+          "工具生产：解析能力、执行工作流、回收候选、验收并入、沉淀方法",
+          "治理演化：汇聚证据、排优先级、作决策、过闸门、留基线",
+          "共享支撑：单一源投影、契约守护、构建幂等、路径与引用检查"
+        ]
+      },
+      "behavior": "日循环：今日任务 → 学与练 → 记录与错因 → 调整复习与明日任务；周循环：汇总记录 → 找瓶颈与缺口 → 改周计划与派内容／工具任务；版本循环：用户拍板 → 变更流水线 → 构建与闸门 → 提交推送与留痕。",
+      "relations": [
+        {
+          "from": "learner",
+          "to": "knowledge",
+          "type": "行为／意图",
+          "carries": "打开任务、作答、标记掌握、投入时间",
+          "effect": "驱动一次学习会话并产生掌握状态与证据"
+        },
+        {
+          "from": "learner",
+          "to": "toolbox",
+          "type": "调用／委托",
+          "carries": "工具点击、专题节点、外包任务",
+          "effect": "触发工具／工作流执行或派单"
+        },
+        {
+          "from": "learner",
+          "to": "governance",
+          "type": "目的／拍板",
+          "carries": "目标、优先级、决策、验收意见",
+          "effect": "规定规则与目标，决定变更取舍"
+        },
+        {
+          "from": "knowledge",
+          "to": "governance",
+          "type": "信息流（证据）",
+          "carries": "作答、错因、掌握、缺口",
+          "effect": "证据汇聚后调整今日任务、周计划与内容任务"
+        },
+        {
+          "from": "governance",
+          "to": "knowledge",
+          "type": "控制流（约束）",
+          "carries": "今日任务、范围口径、优先级、红线",
+          "effect": "限定学习范围与下一步"
+        },
+        {
+          "from": "toolbox",
+          "to": "knowledge",
+          "type": "信息流（产物）",
+          "carries": "内容投影、工具结果、验收并入的内容与工具边",
+          "effect": "改变可学内容与学习视图"
+        },
+        {
+          "from": "knowledge",
+          "to": "toolbox",
+          "type": "信息流（需求）",
+          "carries": "使用需求、错因引出的方法缺口、专题调用上下文",
+          "effect": "触发能力解析、工具调用或改进提案"
+        },
+        {
+          "from": "governance",
+          "to": "toolbox",
+          "type": "控制流（裁决）",
+          "carries": "变更单、决策、验收裁决、闸门失败",
+          "effect": "批准或阻断工具与技能变更"
+        },
+        {
+          "from": "toolbox",
+          "to": "governance",
+          "type": "信息流（回执）",
+          "carries": "运行回执、候选稿＋manifest、方法提案",
+          "effect": "进入验收、证据与方法回写"
+        },
+        {
+          "from": "governance",
+          "to": "toolbox",
+          "type": "约束流",
+          "carries": "契约、目录规则、发布边界",
+          "effect": "约束能力登记、工作流步骤与发布行为"
+        }
+      ],
+      "flows": [
+        {
+          "id": "info",
+          "name": "信息流",
+          "carrier": "data/**、记录.jsonl、收件箱、运行账本、闸门报告",
+          "note": "内容、证据、回执与方法经验在系统内流动。"
+        },
+        {
+          "id": "control",
+          "name": "控制流",
+          "carrier": "今日任务、优先级、决策台账、闸门、发布边界",
+          "note": "决定下一步做什么、什么能通过、什么禁止。"
+        },
+        {
+          "id": "resource",
+          "name": "资源流",
+          "carrier": "用户时间与注意力、上下文预算、构建时间、技能与工具额度",
+          "note": "有限资源决定瓶颈与权衡；注意力是学习侧最硬的约束。"
+        },
+        {
+          "id": "constraint",
+          "name": "约束流",
+          "carrier": "宪法与项目指令、课标口径、contracts/*.json、范围 policy、红线",
+          "note": "硬约束不可交易，违反即方案不成立。"
+        }
+      ],
+      "loops": [
+        {
+          "id": "L1",
+          "name": "内环 · 学习闭环",
+          "cadence": "每次学习／每日",
+          "owner": "解行相应",
+          "feedback": "负反馈：以今日任务与掌握标准为基准，用错因和到期队列纠偏",
+          "delay": "当日到数日；错题间隔重复存在认知时滞"
+        },
+        {
+          "id": "L2",
+          "name": "中环 · 方法生产闭环",
+          "cadence": "每周／按需调用",
+          "owner": "巧传成范",
+          "feedback": "候选—验收—回收：运行失败与重复手工经提案变为 Skill 或工作流",
+          "delay": "从发现重复到验收并入按周计"
+        },
+        {
+          "id": "L3",
+          "name": "外环 · 治理演化闭环",
+          "cadence": "每周复盘／每次版本",
+          "owner": "依法成事",
+          "feedback": "负反馈为主、受控正反馈为辅：证据驱动计划，闸门驱动变更，方法回写抬高下一次起点",
+          "delay": "学习效果到分数显现以周／月计；版本迭代以天计"
+        }
+      ],
+      "emergence": [
+        {
+          "name": "学习秩序",
+          "why": "单张卡、单个工具或单条规则都不具备；三台子系统耦合后才出现“每天知道学什么、为何学、学得怎样、下一步改什么”的整体秩序。",
+          "test": "连续一周能仅凭今日任务、记录与周复盘自我运行，无需外部催促。"
+        },
+        {
+          "name": "自我教育能力",
+          "why": "内容、方法工具与治理规则相互强化，使学习者能自己设定、监控并调整学习过程。",
+          "test": "出现新错因时，能自动进入复习队列或内容缺口，并被周复盘处理。"
+        },
+        {
+          "name": "整体一致性",
+          "why": "单一源、tri-bridge 与闸门使三区说法不打架，整体可信度高于任一子系统单独水平。",
+          "test": "任一事实改动后，check-generated、check-refs、check-render 全过。"
+        }
+      ],
+      "tradeoffs": [
+        {
+          "between": "覆盖广度 ↔ 掌握深度",
+          "choice": "先保必背与高频题型，不追求一次覆盖全部",
+          "costBearer": "用户（放弃部分边角内容的即时覆盖）",
+          "judge": "以高考得分与错因收敛为准"
+        },
+        {
+          "between": "自动化效率 ↔ 透明度与可控",
+          "choice": "local-first＋显式闸门，不自动部署、不静默改产品",
+          "costBearer": "维护者（多跑闸门、人工拍板）",
+          "judge": "用户要求与红线优先"
+        },
+        {
+          "between": "单一源一致性 ↔ 局部迭代速度",
+          "choice": "结构数据统一在 engineering-library.json 等单一源，视图只投影",
+          "costBearer": "改动方（先改源再构建，不能直接改页面）",
+          "judge": "check-generated 与 check-render"
+        },
+        {
+          "between": "功能数量 ↔ 认知负荷",
+          "choice": "小型化，功能不够不加，先问是否让明天学习更快",
+          "costBearer": "用户（不得不错过一些新功能）",
+          "judge": "首屏预算与模块大小闸门"
+        }
+      ],
+      "bottleneck": "学习侧的长期瓶颈是用户的注意力与有效学习时间；工程侧的瓶颈是用户的拍板带宽与上下文预算。优化非瓶颈环节不能提升整体产出，因此优先缩短瓶颈前的等待与摩擦：任务生成、缺口回流、候选验收。",
+      "constraints": {
+        "hard": [
+          "高考湖北口径与课标范围",
+          "不自动部署；未明确要求不出上线包",
+          "手机版只在明确要求时处理",
+          "单一源，不写死数字"
+        ],
+        "soft": [
+          "界面风格偏好",
+          "每日节奏与作息",
+          "工具选型偏好"
+        ]
+      },
+      "verification": {
+        "verification": "构建与闸门验证“造对了没有”：生成物一致、契约、路径、渲染、模块大小、首屏预算等 21 项。",
+        "validation": "真实使用验证“造对了东西没有”：连续学习记录是否增长、今日任务是否被采用、错因是否收敛、周复盘是否改变优先级。"
+      },
+      "resilience": [
+        {
+          "potential": "响应",
+          "carrier": "缺数据或分片失败显示空状态；闸门 FAIL 阻断提交并回变更流水线",
+          "check": "断网或删一条数据后页面不造假、不回退假进度"
+        },
+        {
+          "potential": "监测",
+          "carrier": "status.json、记录.jsonl、运行账本、闸门报告",
+          "check": "check-generated 与 check-state 一致"
+        },
+        {
+          "potential": "预见",
+          "carrier": "未完成队列、决策台账、约束与红线",
+          "check": "高风险变更开工前先过合宪自检与契约校验"
+        },
+        {
+          "potential": "学习",
+          "carrier": "方法库回写、复盘、更新（含存档）",
+          "check": "同类错误两周内不重复出现，重复流程沉淀为 Skill"
+        }
+      ],
+      "modelLimit": "本模型有意忽略情绪、身体状态、同伴与师生互动、学校安排等社会心理因素（只作环境扰动或资源约束），忽略六科知识内部结构差异（由内容线单独建模），忽略第三方平台内部实现（按黑箱接口调用）。忽略理由：这些因素当前不可直接控制，也非本工作台产出；若它们成为主要扰动，应回到边界批判重新划界。",
+      "conceptMap": [
+        {
+          "id": "EN-01",
+          "concept": "系统",
+          "landing": "三台子系统有要素、有相互作用、有整体功能，三问齐备"
+        },
+        {
+          "id": "EN-02",
+          "concept": "要素",
+          "landing": "每区 9—10 个可独立替换的要素；子系统不算要素"
+        },
+        {
+          "id": "EN-03",
+          "concept": "边界",
+          "landing": "系统边界表列明在内、在外与环境；每区也有边界"
+        },
+        {
+          "id": "EN-04",
+          "concept": "环境",
+          "landing": "写清环境提供什么、接收什么、施加什么约束"
+        },
+        {
+          "id": "EN-05",
+          "concept": "结构",
+          "landing": "要素关系表＋跨区关系表：怎么连，而不是只写负责什么"
+        },
+        {
+          "id": "EN-06",
+          "concept": "层次",
+          "landing": "系统→子系统→要素→静态模块，每层唯一归属"
+        },
+        {
+          "id": "EN-07",
+          "concept": "接口",
+          "landing": "每条关系写传什么、什么格式、错了怎么办（失败路径）"
+        },
+        {
+          "id": "EN-08",
+          "concept": "功能",
+          "landing": "写成动词＋对象＋条件；性能另计（时滞、延迟）"
+        },
+        {
+          "id": "EN-09",
+          "concept": "目的性",
+          "landing": "目的三问：为谁、达成什么、到什么程度算够，另列非目标"
+        },
+        {
+          "id": "EN-10",
+          "concept": "整体性",
+          "landing": "学习秩序不可由卡片数或工具数相加得到"
+        },
+        {
+          "id": "EN-11",
+          "concept": "涌现",
+          "landing": "三项涌现性质各给检验方式"
+        },
+        {
+          "id": "EN-12",
+          "concept": "反馈",
+          "landing": "每条回路点明传感器、比较基准、执行器与时滞"
+        },
+        {
+          "id": "EN-13",
+          "concept": "负反馈",
+          "landing": "学习闭环与复习闭环是带目标值和比较环节的负反馈"
+        },
+        {
+          "id": "EN-14",
+          "concept": "正反馈",
+          "landing": "方法回写与能力沉淀为受控正反馈，必须带终止条件"
+        },
+        {
+          "id": "EN-15",
+          "concept": "时滞",
+          "landing": "学习成效、内容回流与版本迭代各自标时滞量级"
+        },
+        {
+          "id": "EN-17",
+          "concept": "稳态",
+          "landing": "学习秩序靠持续投入时间与注意力维持，不是一劳永逸的平衡"
+        },
+        {
+          "id": "EN-20",
+          "concept": "约束",
+          "landing": "硬约束（课标范围、不自动部署）不可交易，软约束单列"
+        },
+        {
+          "id": "EN-21",
+          "concept": "权衡",
+          "landing": "四组权衡各写放弃什么、代价落在谁身上、凭什么判"
+        },
+        {
+          "id": "EN-22",
+          "concept": "瓶颈",
+          "landing": "注意力／时间与拍板带宽是瓶颈，优先减少瓶颈前摩擦"
+        },
+        {
+          "id": "EN-25",
+          "concept": "模块化",
+          "landing": "按接口契约切三台子系统，区内强关联、区间只走 carrier"
+        },
+        {
+          "id": "EN-26",
+          "concept": "耦合",
+          "landing": "把耦合放在稳定一侧：易变视图依赖稳定事实源与契约"
+        },
+        {
+          "id": "EN-30",
+          "concept": "模型与理想化",
+          "landing": "模型边界写明忽略项、理由与越界重划条件"
+        },
+        {
+          "id": "EN-43",
+          "concept": "验证与确认",
+          "landing": "闸门是验证（合规格），学习记录与周复盘是确认（合用途）"
+        },
+        {
+          "id": "EN-47",
+          "concept": "韧性",
+          "landing": "响应／监测／预见／学习四项各给载体与检验"
+        }
       ]
     }
   },

@@ -30,10 +30,103 @@
     </details></li>`;
   }
 
+  function relList(rels, nameOf) {
+    return `<ul class="build-arch-rels">${toArray(rels).map((r) => `<li>
+      <span class="build-arch-rel-flow"><b>${esc(nameOf[r.from] || r.from)}</b><i aria-hidden="true">→</i><b>${esc(nameOf[r.to] || r.to)}</b><em class="pill">${esc(r.type || '')}</em></span>
+      <span class="build-arch-rel-body">传：${esc(r.carries || '')}<br>影响：${esc(r.effect || '')}</span>
+    </li>`).join('')}</ul>`;
+  }
+
+  function boundaryBlock(bd) {
+    if (!bd) return '';
+    const env = bd.environment || {};
+    return `<div class="build-arch-boundary">
+      <div><b>边界内</b>${esc(bd.inside || '')}</div>
+      <div><b>边界外</b>${esc(bd.outside || '')}</div>
+      <div><b>环境</b><span>提供：${esc(env.provides || '')}</span><span>接收：${esc(env.receives || '')}</span><span>约束：${esc(env.constraints || '')}</span></div>
+    </div>`;
+  }
+
+  function loopCard(lp) {
+    const path = toArray(lp.path).map((p, i) => `${i ? '<i aria-hidden="true">→</i>' : ''}<span>${esc(p)}</span>`).join('');
+    const fb = [
+      ['传感器', lp.sensor], ['比较基准', lp.reference], ['执行器', lp.effector], ['时滞', lp.delay]
+    ].filter((x) => x[1]).map((x) => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('');
+    return `<div class="build-arch-loop-card">
+      <div class="build-arch-loop-head"><b>${esc(lp.name || '')}</b>${lp.type ? `<em class="pill">${esc(lp.type)}</em>` : ''}<span>触发：${esc(lp.trigger || '')}</span></div>
+      <div class="build-arch-chain">${path}</div>
+      ${fb ? `<dl class="build-arch-loop-fb">${fb}</dl>` : ''}
+      <p class="build-arch-loop-result"><b>结果</b>${esc(lp.result || '')}</p>
+      <p class="build-arch-loop-fail"><b>失败路径</b>${esc(lp.fail || '')}</p>
+    </div>`;
+  }
+
+  function wholeBlock(whole) {
+    if (!whole || !whole.name) return '';
+    const els = toArray(whole.elements);
+    const eMap = {};
+    els.forEach((e) => { eMap[e.id] = e.name; });
+    const purpose = whole.purpose || {};
+    const env = (whole.boundary || {}).environment || {};
+    const fn = whole.function || {};
+    const cons = whole.constraints || {};
+    const ver = whole.verification || {};
+    const elHtml = els.map((e) => `<div class="build-arch-wel"><span class="pill blue">${esc(e.class || '')}</span><b>${esc(e.name || '')}</b><p>${esc(e.contribution || '')}</p></div>`).join('');
+    const flows = toArray(whole.flows).map((f) => `<li><b>${esc(f.name || '')}</b><span>${esc(f.carrier || '')}</span><em>${esc(f.note || '')}</em></li>`).join('');
+    const loops = toArray(whole.loops).map((lp) => `<li><b>${esc(lp.name || '')}</b><span>${esc(lp.cadence || '')} · 归属 ${esc(lp.owner || '')}</span><p>${esc(lp.feedback || '')}；时滞：${esc(lp.delay || '')}</p></li>`).join('');
+    const emers = toArray(whole.emergence).map((e) => `<li><b>${esc(e.name || '')}</b>${esc(e.why || '')}<small>检验：${esc(e.test || '')}</small></li>`).join('');
+    const trades = toArray(whole.tradeoffs).map((t) => `<li><b>${esc(t.between || '')}</b><span>取舍：${esc(t.choice || '')}</span><span>代价承担：${esc(t.costBearer || '')}</span><span>判据：${esc(t.judge || '')}</span></li>`).join('');
+    const resils = toArray(whole.resilience).map((r) => `<li><b>${esc(r.potential || '')}</b><span>${esc(r.carrier || '')}</span><small>检验：${esc(r.check || '')}</small></li>`).join('');
+    const cmap = toArray(whole.conceptMap).map((c) => `<span class="build-arch-cmap"><b>${esc(c.id || '')} ${esc(c.concept || '')}</b>${esc(c.landing || '')}</span>`).join('');
+    return `<section class="build-arch-whole">
+      <div class="build-arch-sys-head"><span class="pill amber">系统总体</span><b>${esc(whole.name)}</b></div>
+      <p class="build-arch-def"><b>系统是什么</b>${esc(whole.definition || '')}</p>
+      <p class="build-arch-subject"><b>系统主体</b>${esc(whole.subject || '')}</p>
+      <p class="build-arch-essence"><b>本质</b>${esc(whole.essence || '')}</p>
+      <div class="build-arch-purpose">
+        <div><b>为谁</b>${esc(purpose.forWhom || '')}</div>
+        <div><b>达成什么</b>${esc(purpose.outcome || '')}</div>
+        <div><b>到什么程度算够</b>${esc(purpose.enough || '')}</div>
+        <div><b>非目标</b>${esc(purpose.nonGoal || '')}</div>
+      </div>
+      <p class="build-arch-root"><b>根定义</b>${esc(whole.rootDefinition || '')}</p>
+      <div class="build-arch-boundary">
+        <div><b>边界内</b>${esc(toArray((whole.boundary || {}).inside).join('；'))}</div>
+        <div><b>边界外</b>${esc(toArray((whole.boundary || {}).outside).join('；'))}</div>
+        <div><b>环境</b><span>提供：${esc(env.provides || '')}</span><span>接收：${esc(env.receives || '')}</span><span>约束：${esc(env.constraints || '')}</span></div>
+      </div>
+      <div class="build-arch-wgrid">
+        <div><b>结构</b>${esc(whole.structure || '')}</div>
+        <div><b>层次</b>${esc(whole.hierarchy || '')}</div>
+        <div><b>功能</b>${esc(fn.main || '')}${toArray(fn.sub).length ? `<small>${esc(toArray(fn.sub).join('；'))}</small>` : ''}</div>
+        <div><b>行为</b>${esc(whole.behavior || '')}</div>
+      </div>
+      <div class="build-arch-sub"><b>一级要素</b><div class="build-arch-wels">${elHtml}</div></div>
+      <div class="build-arch-sub"><b>要素关系（如何相互影响）</b>${relList(whole.relations, eMap)}</div>
+      <div class="build-arch-sub"><b>四类流</b><ul class="build-arch-flows">${flows}</ul></div>
+      <div class="build-arch-sub"><b>三层嵌套回路</b><ul class="build-arch-wloops">${loops}</ul></div>
+      <div class="build-arch-sub"><b>涌现性质</b><ul class="build-arch-emerge">${emers}</ul></div>
+      <div class="build-arch-sub"><b>权衡</b><ul class="build-arch-trades">${trades}</ul></div>
+      <div class="build-arch-meta">
+        <p><b>瓶颈</b>${esc(whole.bottleneck || '')}</p>
+        <p><b>硬约束</b>${esc(toArray(cons.hard).join('；'))}</p>
+        <p><b>软约束</b>${esc(toArray(cons.soft).join('；'))}</p>
+        <p><b>验证</b>${esc(ver.verification || '')}</p>
+        <p><b>确认</b>${esc(ver.validation || '')}</p>
+      </div>
+      <div class="build-arch-sub"><b>韧性四潜力</b><ul class="build-arch-resil">${resils}</ul></div>
+      <p class="build-arch-limit"><b>模型边界与忽略清单</b>${esc(whole.modelLimit || '')}</p>
+      <div class="build-arch-sub"><b>系统工程概念落点</b><div class="build-arch-cmaps">${cmap}</div></div>
+    </section>`;
+  }
+
   function systemBlock(sys) {
     if (!sys) return '';
-    const comps = toArray(sys.components).map((c) => `<div class="build-arch-comp">
-      <div class="build-arch-comp-head"><span class="pill blue">${esc(c.type || '')}</span><b>${esc(c.name || '')}</b></div>
+    const els = toArray(sys.elements);
+    const eMap = {};
+    els.forEach((e) => { eMap[e.id] = e.name; });
+    const comps = els.map((c) => `<div class="build-arch-comp">
+      <div class="build-arch-comp-head"><span class="pill blue">${esc(c.class || '')}</span><b>${esc(c.name || '')}</b></div>
       <p>${esc(c.role || '')}</p>
       <dl class="build-arch-io-list">
         <div><dt>读</dt><dd>${esc(toArray(c.reads).join(' · ') || '—')}</dd></div>
@@ -42,24 +135,24 @@
       </dl>
     </div>`).join('');
     const stores = toArray(sys.stores).map((s) => `<li><b>${esc(s.name || '')}</b><span class="pill">${esc(s.mode || '')}</span><em>${esc(s.owner || '')}</em><p>${esc(s.note || '')}</p></li>`).join('');
-    const loops = toArray(sys.loops).map((lp) => {
-      const path = toArray(lp.path).map((p, i) => `${i ? '<i aria-hidden="true">→</i>' : ''}<span>${esc(p)}</span>`).join('');
-      return `<div class="build-arch-loop-card">
-        <div class="build-arch-loop-head"><b>${esc(lp.name || '')}</b><span>触发：${esc(lp.trigger || '')}</span></div>
-        <div class="build-arch-chain">${path}</div>
-        <p class="build-arch-loop-result"><b>结果</b>${esc(lp.result || '')}</p>
-        <p class="build-arch-loop-fail"><b>失败路径</b>${esc(lp.fail || '')}</p>
-      </div>`;
-    }).join('');
+    const loops = toArray(sys.loops).map(loopCard).join('');
     const sc = sys.scenario || {};
     const steps = toArray(sc.steps).map((s) => `<li>${esc(s)}</li>`).join('');
     const invariants = toArray(sys.invariants).map((r) => `<li>${esc(r)}</li>`).join('');
+    const emers = toArray(sys.emergence).map((e) => `<li>${esc(e)}</li>`).join('');
+    const trades = toArray(sys.tradeoffs).map((e) => `<li>${esc(e)}</li>`).join('');
     return `<div class="build-arch-system">
-      <div class="build-arch-sys-head"><span class="pill amber">运行系统</span><b>${esc(sys.kind || '')}</b><span>${esc(sys.metaphor || '')}</span></div>
-      <div class="build-arch-sys-io"><span><b>输入</b>${esc(sys.input || '')}</span><span><b>输出</b>${esc(sys.output || '')}</span></div>
-      <div class="build-arch-sub"><b>系统组件</b><div class="build-arch-comps">${comps}</div></div>
+      <div class="build-arch-sys-head"><span class="pill amber">子系统</span><b>${esc(sys.kind || '')}</b><span>${esc(sys.metaphor || '')}</span></div>
+      <p class="build-arch-what"><b>是什么</b>${esc(sys.what || '')}</p>
+      <p class="build-arch-whatsub"><b>本质</b>${esc(sys.essence || '')}</p>
+      <div class="build-arch-sys-io"><span><b>功能</b>${esc(sys.function || '')}</span><span><b>输入</b>${esc(sys.input || '')}</span><span><b>输出</b>${esc(sys.output || '')}</span></div>
+      ${boundaryBlock(sys.boundary)}
+      <div class="build-arch-sub"><b>系统要素 · ${els.length}</b><div class="build-arch-comps">${comps}</div></div>
+      ${toArray(sys.relations).length ? `<div class="build-arch-sub"><b>要素关系 · ${toArray(sys.relations).length}（如何相互影响）</b>${relList(sys.relations, eMap)}</div>` : ''}
       <div class="build-arch-sub"><b>状态仓</b><ul class="build-arch-stores">${stores}</ul></div>
       <div class="build-arch-sub"><b>运行回路</b><div class="build-arch-loops">${loops}</div></div>
+      ${emers ? `<div class="build-arch-sub"><b>涌现性质</b><ul class="build-arch-emerge">${emers}</ul></div>` : ''}
+      ${trades ? `<div class="build-arch-sub"><b>权衡</b><ul class="build-arch-trades">${trades}</ul></div>` : ''}
       <div class="build-arch-scenario"><b>一次运行 · ${esc(sc.title || '')}</b><ol>${steps}</ol><small><b>失败路径</b>${esc(sc.fail || '')}</small></div>
       ${invariants ? `<div class="build-arch-invariants"><b>系统不变量</b><ul>${invariants}</ul></div>` : ''}
     </div>`;
@@ -87,10 +180,11 @@
       const layerCount = toArray(z.layers).length;
       const modCount = toArray(z.layers).reduce((m, l) => m + toArray(l.modules).length, 0);
       const sys = z.system || {};
-      const compCount = toArray(sys.components).length;
+      const elCount = toArray(sys.elements).length;
+      const relCount = toArray(sys.relations).length;
       const loopCount = toArray(sys.loops).length;
       return `<section class="build-arch-zone">
-        <div class="build-arch-head"><span class="pill blue">${esc(z.verb || '')}</span><b>${esc(z.name)}</b>${alias}<span class="pill">${compCount} 组件 · ${loopCount} 回路 · ${layerCount} 层</span></div>
+        <div class="build-arch-head"><span class="pill blue">${esc(z.verb || '')}</span><b>${esc(z.name)}</b>${alias}<span class="pill">${elCount} 要素 · ${relCount} 关系 · ${loopCount} 回路 · ${layerCount} 层</span></div>
         <small class="build-arch-question">${esc(z.question || '')}</small>
         <p class="build-arch-mission">${esc(z.mission || z.question || '')}</p>
         ${systemBlock(sys)}
@@ -104,14 +198,18 @@
     }).join('');
     const layerCount = zoneArr.reduce((n, z) => n + toArray(z.layers).length, 0);
     const modCount = zoneArr.reduce((n, z) => n + toArray(z.layers).reduce((m, l) => m + toArray(l.modules).length, 0), 0);
-    const compCount = zoneArr.reduce((n, z) => n + toArray((z.system || {}).components).length, 0);
+    const elCount = zoneArr.reduce((n, z) => n + toArray((z.system || {}).elements).length, 0);
+    const relCount = zoneArr.reduce((n, z) => n + toArray((z.system || {}).relations).length, 0);
     const loopCount = zoneArr.reduce((n, z) => n + toArray((z.system || {}).loops).length, 0);
     const shell = arch.shell || {};
     const loop = toArray(arch.loop).map((x) => `<span class="pill">${esc(x)}</span>`).join('');
+    const whole = arch.system || {};
+    const cmapCount = toArray(whole.conceptMap).length;
     return `<details class="card build-arch" open>
-      <summary><b>三位一体内部架构</b><span>一外壳 + ${zoneArr.length} 区 · ${compCount} 组件 / ${loopCount} 回路 / ${layerCount} 层 ${modCount} 模块；先看每区运行系统（组件、状态仓、回路、一次运行、失败路径），再展开静态分层</span><span class="fold-hint" aria-hidden="true"></span></summary>
+      <summary><b>三位一体内部架构</b><span>一外壳 + ${zoneArr.length} 台子系统 · ${elCount} 要素 / ${relCount} 关系 / ${loopCount} 回路 / ${layerCount} 层 ${modCount} 模块；${cmapCount} 条系统工程概念落点；先看系统总体（是什么、主体、边界、结构、流与回路），再看三台子系统的要素关系</span><span class="fold-hint" aria-hidden="true"></span></summary>
       <div class="build-arch-body">
         <div class="build-arch-shell"><b>${esc(shell.name || '总装壳')}</b><span>${esc(shell.question || '')}</span><p>${esc(toArray(shell.owns).join(' · '))}</p><small>${esc(shell.boundary || '')}</small></div>
+        ${wholeBlock(whole)}
         ${protocolHtml}
         <div class="build-arch-grid">${zones}</div>
         <div class="build-arch-loop"><b>闭环</b>${loop}</div>

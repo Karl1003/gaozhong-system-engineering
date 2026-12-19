@@ -106,7 +106,7 @@ for (const route of ROUTES) {
   if (route.hash === '#progress' && (!/台账周报/.test(text) || !/导入周报 JSON/.test(text) || !/sz-assets-study-report-v1/.test(text) || !/导出离线报告/.test(text))) fails.push('学情页缺少台账周报面板、导入入口或离线报告入口');
   if (route.hash === '#subject/SX/topics' && !/data-subject-topics[\s\S]*topic-inline-card/.test(inner)) fails.push('学科页本科专题内嵌块没有渲染专题卡');
   if (route.hash === '#subject/YW/exam' && (!/册次/.test(text) || !/教材同步/.test(text) || !/目录框架/.test(text))) fails.push('语文考试页缺少必背册次、教材同步或书目录框架分组');
-  if (route.hash === '#build' && (!/三位一体内部架构/.test(text) || !/工程方法库/.test(text) || !/层内闸门/.test(text) || !/区内铁律/.test(text))) fails.push('法依程式页缺少三位一体内部架构明细或工程方法库面板');
+  if (route.hash === '#build' && (!/三位一体内部架构/.test(text) || !/工程方法库/.test(text) || !/系统组件/.test(text) || !/运行回路/.test(text) || !/一次运行/.test(text) || !/失败路径/.test(text) || !/层内闸门/.test(text) || !/区内铁律/.test(text))) fails.push('法依程式页缺少三区运行系统、内部架构明细或工程方法库面板');
   if (route.hash === '#subject/YW/recite' && (!/静女/.test(text) || !/涉江采芙蓉/.test(text) || !/虞美人/.test(text) || !/鹊桥仙/.test(text) || !/师说/.test(text) || !/赤壁赋/.test(text))) fails.push('语文必背页缺少新增必背卡或补全篇目');
 
   /* 判据三：图位必须真有图——每个 data-fig-slot 里都要有 data-fig-img 且 src 指向存在的文件 */

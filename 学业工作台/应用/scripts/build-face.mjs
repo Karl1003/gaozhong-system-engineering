@@ -78,11 +78,47 @@ const libDoc = JSON.parse(fs.readFileSync(LIB_SRC, 'utf8'));
 const arch = libDoc.architecture || {};
 const zones = Array.isArray(arch.zones) ? arch.zones : [];
 if (!arch.shell || !zones.length) fail('engineering-library.architecture 缺 shell/zones');
+need(arch.protocol || {}, 'name', 'architecture.protocol');
+if (!Array.isArray((arch.protocol || {}).rules) || !arch.protocol.rules.length) fail('architecture.protocol.rules 不能为空');
 let layerCount = 0;
 let moduleCount = 0;
+let componentCount = 0;
+let loopCount = 0;
 for (const z of zones) {
   if (!nonEmpty(z.id) || !nonEmpty(z.name)) fail('architecture.zones[] 缺 id/name');
   need(z, 'mission', `architecture.zones[${z.id}]`);
+  const sys = z.system || {};
+  for (const k of ['kind', 'metaphor', 'input', 'output']) need(sys, k, `architecture.zones[${z.id}].system`);
+  const comps = Array.isArray(sys.components) ? sys.components : [];
+  if (!comps.length) fail(`architecture.zones[${z.id}].system.components 不能为空`);
+  const seenC = new Set();
+  for (const c of comps) {
+    for (const k of ['id', 'name', 'type', 'role']) need(c, k, `architecture.zones[${z.id}].system.components[]`);
+    for (const listKey of ['reads', 'writes', 'calls']) {
+      if (!Array.isArray(c[listKey])) fail(`architecture.zones[${z.id}].system.components[${c.id}].${listKey} 必须是数组`);
+    }
+    if (seenC.has(c.id)) fail(`system 组件 id 重复：${z.id}.${c.id}`);
+    seenC.add(c.id);
+    componentCount += 1;
+  }
+  const stores = Array.isArray(sys.stores) ? sys.stores : [];
+  if (!stores.length) fail(`architecture.zones[${z.id}].system.stores 不能为空`);
+  for (const s of stores) for (const k of ['name', 'mode', 'owner', 'note']) need(s, k, `architecture.zones[${z.id}].system.stores[]`);
+  const loops = Array.isArray(sys.loops) ? sys.loops : [];
+  if (!loops.length) fail(`architecture.zones[${z.id}].system.loops 不能为空`);
+  const seenL = new Set();
+  for (const lp of loops) {
+    for (const k of ['id', 'name', 'trigger', 'result', 'fail']) need(lp, k, `architecture.zones[${z.id}].system.loops[]`);
+    if (!Array.isArray(lp.path) || lp.path.length < 2) fail(`architecture.zones[${z.id}].system.loops[${lp.id}].path 至少两步`);
+    if (seenL.has(lp.id)) fail(`system 回路 id 重复：${z.id}.${lp.id}`);
+    seenL.add(lp.id);
+    loopCount += 1;
+  }
+  const sc = sys.scenario || {};
+  for (const k of ['title', 'fail']) need(sc, k, `architecture.zones[${z.id}].system.scenario`);
+  if (!Array.isArray(sc.steps) || !sc.steps.length) fail(`architecture.zones[${z.id}].system.scenario.steps 不能为空`);
+  for (const st of sc.steps) if (!nonEmpty(st)) fail(`architecture.zones[${z.id}].system.scenario.steps[] 不能为空`);
+  if (!Array.isArray(sys.invariants) || !sys.invariants.length) fail(`architecture.zones[${z.id}].system.invariants 不能为空`);
   const layers = Array.isArray(z.layers) ? z.layers : [];
   if (!layers.length) fail(`architecture.zones[${z.id}].layers 不能为空`);
   for (const l of layers) {
@@ -112,4 +148,4 @@ for (const p of principles) {
 const libText = 'window.WB_ENGINEERING_LIBRARY = ' + JSON.stringify(libDoc, null, 2) + ';\n';
 const oldLib = fs.existsSync(LIB_OUT) ? fs.readFileSync(LIB_OUT, 'utf8') : '';
 if (oldLib !== libText) fs.writeFileSync(LIB_OUT, libText, 'utf8');
-console.log(`build-face：${dims.length} 个维度、${(doc.plan.queue || []).length} 项队列 → data/face.js；${zones.length} 区 / ${layerCount} 层 / ${moduleCount} 模块、${principles.length} 条原则 → data/engineering-library.js`);
+console.log(`build-face：${dims.length} 个维度、${(doc.plan.queue || []).length} 项队列 → data/face.js；${zones.length} 区 / ${layerCount} 层 / ${moduleCount} 模块 / ${componentCount} 组件 / ${loopCount} 回路、${principles.length} 条原则 → data/engineering-library.js`);

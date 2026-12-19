@@ -30,33 +30,89 @@
     </details></li>`;
   }
 
+  function systemBlock(sys) {
+    if (!sys) return '';
+    const comps = toArray(sys.components).map((c) => `<div class="build-arch-comp">
+      <div class="build-arch-comp-head"><span class="pill blue">${esc(c.type || '')}</span><b>${esc(c.name || '')}</b></div>
+      <p>${esc(c.role || '')}</p>
+      <dl class="build-arch-io-list">
+        <div><dt>读</dt><dd>${esc(toArray(c.reads).join(' · ') || '—')}</dd></div>
+        <div><dt>写</dt><dd>${esc(toArray(c.writes).join(' · ') || '—')}</dd></div>
+        ${toArray(c.calls).length ? `<div><dt>调</dt><dd>${esc(toArray(c.calls).join(' · '))}</dd></div>` : ''}
+      </dl>
+    </div>`).join('');
+    const stores = toArray(sys.stores).map((s) => `<li><b>${esc(s.name || '')}</b><span class="pill">${esc(s.mode || '')}</span><em>${esc(s.owner || '')}</em><p>${esc(s.note || '')}</p></li>`).join('');
+    const loops = toArray(sys.loops).map((lp) => {
+      const path = toArray(lp.path).map((p, i) => `${i ? '<i aria-hidden="true">→</i>' : ''}<span>${esc(p)}</span>`).join('');
+      return `<div class="build-arch-loop-card">
+        <div class="build-arch-loop-head"><b>${esc(lp.name || '')}</b><span>触发：${esc(lp.trigger || '')}</span></div>
+        <div class="build-arch-chain">${path}</div>
+        <p class="build-arch-loop-result"><b>结果</b>${esc(lp.result || '')}</p>
+        <p class="build-arch-loop-fail"><b>失败路径</b>${esc(lp.fail || '')}</p>
+      </div>`;
+    }).join('');
+    const sc = sys.scenario || {};
+    const steps = toArray(sc.steps).map((s) => `<li>${esc(s)}</li>`).join('');
+    const invariants = toArray(sys.invariants).map((r) => `<li>${esc(r)}</li>`).join('');
+    return `<div class="build-arch-system">
+      <div class="build-arch-sys-head"><span class="pill amber">运行系统</span><b>${esc(sys.kind || '')}</b><span>${esc(sys.metaphor || '')}</span></div>
+      <div class="build-arch-sys-io"><span><b>输入</b>${esc(sys.input || '')}</span><span><b>输出</b>${esc(sys.output || '')}</span></div>
+      <div class="build-arch-sub"><b>系统组件</b><div class="build-arch-comps">${comps}</div></div>
+      <div class="build-arch-sub"><b>状态仓</b><ul class="build-arch-stores">${stores}</ul></div>
+      <div class="build-arch-sub"><b>运行回路</b><div class="build-arch-loops">${loops}</div></div>
+      <div class="build-arch-scenario"><b>一次运行 · ${esc(sc.title || '')}</b><ol>${steps}</ol><small><b>失败路径</b>${esc(sc.fail || '')}</small></div>
+      ${invariants ? `<div class="build-arch-invariants"><b>系统不变量</b><ul>${invariants}</ul></div>` : ''}
+    </div>`;
+  }
+
   function archPanel(esc, data) {
     const arch = data && data.architecture;
     if (!arch) return '';
     const zoneArr = toArray(arch.zones);
+    const protocol = arch.protocol || {};
+    const pCycle = toArray(protocol.cycle).map((x, i) => `${i ? '<i aria-hidden="true">→</i>' : ''}<span>${esc(x)}</span>`).join('');
+    const pRules = toArray(protocol.rules).map((r) => `<li>${esc(r)}</li>`).join('');
+    const protocolHtml = (protocol.name || pRules)
+      ? `<div class="build-arch-protocol">
+          <div class="build-arch-protocol-head"><span class="pill amber">${esc(protocol.name || '运行协议')}</span><span>触发：${esc(protocol.trigger || '')}</span></div>
+          ${pCycle ? `<div class="build-arch-chain">${pCycle}</div>` : ''}
+          ${pRules ? `<ul>${pRules}</ul>` : ''}
+        </div>`
+      : '';
     const zones = zoneArr.map((z) => {
       const layers = toArray(z.layers).map(layerBlock).join('');
       const flow = toArray(z.flow).map((f) => `<li><b>${esc(f.step)}</b><span>${esc(f.detail)}</span></li>`).join('');
       const rules = toArray(z.rules).map((r) => `<li>${esc(r)}</li>`).join('');
       const alias = z.alias ? `<span class="pill amber">${esc(z.alias)}</span>` : '';
       const layerCount = toArray(z.layers).length;
+      const modCount = toArray(z.layers).reduce((m, l) => m + toArray(l.modules).length, 0);
+      const sys = z.system || {};
+      const compCount = toArray(sys.components).length;
+      const loopCount = toArray(sys.loops).length;
       return `<section class="build-arch-zone">
-        <div class="build-arch-head"><span class="pill blue">${esc(z.verb || '')}</span><b>${esc(z.name)}</b>${alias}<span class="pill">${layerCount} 层</span></div>
+        <div class="build-arch-head"><span class="pill blue">${esc(z.verb || '')}</span><b>${esc(z.name)}</b>${alias}<span class="pill">${compCount} 组件 · ${loopCount} 回路 · ${layerCount} 层</span></div>
         <small class="build-arch-question">${esc(z.question || '')}</small>
         <p class="build-arch-mission">${esc(z.mission || z.question || '')}</p>
-        <ol class="build-arch-layers">${layers}</ol>
+        ${systemBlock(sys)}
+        <details class="build-arch-static">
+          <summary><b>静态分层与模块</b><span>${layerCount} 层 · ${modCount} 模块</span><span class="fold-hint" aria-hidden="true"></span></summary>
+          <ol class="build-arch-layers">${layers}</ol>
+        </details>
         ${flow ? `<div class="build-arch-flow"><b>区内流转</b><ol>${flow}</ol></div>` : ''}
         ${rules ? `<div class="build-arch-rules"><b>区内铁律</b><ul>${rules}</ul></div>` : ''}
       </section>`;
     }).join('');
     const layerCount = zoneArr.reduce((n, z) => n + toArray(z.layers).length, 0);
     const modCount = zoneArr.reduce((n, z) => n + toArray(z.layers).reduce((m, l) => m + toArray(l.modules).length, 0), 0);
+    const compCount = zoneArr.reduce((n, z) => n + toArray((z.system || {}).components).length, 0);
+    const loopCount = zoneArr.reduce((n, z) => n + toArray((z.system || {}).loops).length, 0);
     const shell = arch.shell || {};
     const loop = toArray(arch.loop).map((x) => `<span class="pill">${esc(x)}</span>`).join('');
     return `<details class="card build-arch" open>
-      <summary><b>三位一体内部架构</b><span>一外壳 + ${zoneArr.length} 区 ${layerCount} 层 ${modCount} 模块；每层列职责、模块路径、输入输出、层内闸门、交接与区内铁律</span><span class="fold-hint" aria-hidden="true"></span></summary>
+      <summary><b>三位一体内部架构</b><span>一外壳 + ${zoneArr.length} 区 · ${compCount} 组件 / ${loopCount} 回路 / ${layerCount} 层 ${modCount} 模块；先看每区运行系统（组件、状态仓、回路、一次运行、失败路径），再展开静态分层</span><span class="fold-hint" aria-hidden="true"></span></summary>
       <div class="build-arch-body">
         <div class="build-arch-shell"><b>${esc(shell.name || '总装壳')}</b><span>${esc(shell.question || '')}</span><p>${esc(toArray(shell.owns).join(' · '))}</p><small>${esc(shell.boundary || '')}</small></div>
+        ${protocolHtml}
         <div class="build-arch-grid">${zones}</div>
         <div class="build-arch-loop"><b>闭环</b>${loop}</div>
       </div>

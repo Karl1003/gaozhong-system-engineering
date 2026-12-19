@@ -25,7 +25,7 @@ const TARGETS = [
   join(EXTRA, '本地AGENTS/.skills'),
 ];
 
-const SKIP_DIR = /(^|[\\/])(node_modules|\.git|历史|料|网页版|发布|\.cache)/;
+const SKIP_DIR = /(^|[\\/])(node_modules|\.git|历史|料|网页版|发布|\.cache|\.[^\\/]*tmp[^\\/]*)/i;
 const DOC = /\.(md|txt)$/i;
 
 const ABS = /(?<![A-Za-z0-9])[A-Za-z]:[\\/]/;

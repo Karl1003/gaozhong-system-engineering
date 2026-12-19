@@ -109,7 +109,7 @@ function handleAction(el){
   }
   if (action === 'toggle-task') {
     const t = state.tasks.find(x => x.id === el.dataset.id);
-    if (t) { t.done = !t.done; t.doneAt = t.done ? Date.now() : 0; if (t.done && !t.day) t.day = wbTodayKey(); saveTasks(); render(); }
+    if (t) { t.done = !t.done; t.doneAt = t.done ? Date.now() : 0; if (t.done && !t.day) t.day = wbTodayKey(); if (t.planId && window.WB?.dayPlan?.setDone) window.WB.dayPlan.setDone(t.planId, t.done); saveTasks(); render(); }
     return;
   }
   if (action === 'add-task') { openTaskEditor(); return; }
@@ -261,7 +261,15 @@ function handleAction(el){
     return;
   }
   if (action === 'plan-toggle') {
-    if (window.WB?.dayPlan?.toggle(el.dataset.id || '')) render();
+    const id = el.dataset.id || '';
+    const plan = (window.WB?.dayPlan?.list?.() || []).find(x => x.id === id);
+    if (!plan || !window.WB?.dayPlan?.setDone) return;
+    const done = !plan.done;
+    window.WB.dayPlan.setDone(id, done);
+    const t = state.tasks.find(x => x.planId === id);
+    if (t) { t.done = done; t.doneAt = done ? Date.now() : 0; saveTasks(); }
+    render();
+    toast(done ? '课表与对应任务已同步完成' : '已撤回完成，对应任务同步撤回');
     return;
   }
   if (action === 'plan-copy-last') {
@@ -376,7 +384,7 @@ function handleAction(el){
   if (action === 'task-done') {
     const t = state.tasks.find(x => x.id === el.dataset.task);
     if (!t) return;
-    t.done = true; t.doneAt = Date.now(); if (!t.day) t.day = wbTodayKey(); saveTasks(); closeDrawer(); navigate('today'); toast('已完成：' + t.title);
+    t.done = true; t.doneAt = Date.now(); if (!t.day) t.day = wbTodayKey(); if (t.planId && window.WB?.dayPlan?.setDone) window.WB.dayPlan.setDone(t.planId, true); saveTasks(); closeDrawer(); navigate('today'); toast('已完成：' + t.title);
     return;
   }
   if (action === 'back-today') { closeDrawer(); navigate('today'); return; }

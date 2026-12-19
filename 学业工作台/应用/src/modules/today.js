@@ -540,6 +540,14 @@ function wbTaskSpent(t){ if (!t || !t.startedAt) return 0; return Math.max(0, Ma
     savePlan(list);
     return true;
   }
+  function setPlanDone(id, done) {
+    const list = readPlan();
+    const hit = list.find(x => x.id === id);
+    if (!hit) return false;
+    hit.done = !!done;
+    savePlan(list);
+    return true;
+  }
   function removePlan(id) {
     const list = readPlan();
     const next = list.filter(x => x.id !== id);
@@ -556,6 +564,12 @@ function wbTaskSpent(t){ if (!t || !t.startedAt) return 0; return Math.max(0, Ma
     const nowMin = now.getHours() * 60 + now.getMinutes();
     const nowText = `${schoolTime(now.getHours())}:${schoolTime(now.getMinutes())}`;
     const subOpts = QN_SUBJECTS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+    const lastEnd = list.length ? list[list.length - 1].end : '';
+    const nowRounded = schoolTime(now.getHours()) + ':' + schoolTime(Math.min(55, Math.floor(now.getMinutes() / 5) * 5));
+    const defStart = lastEnd || (nowMin >= 480 && nowMin <= 1320 ? nowRounded : '08:00');
+    const dm = toMin(defStart);
+    const defEndMin = dm >= 0 ? Math.min(1439, dm + 45) : 525;
+    const defEnd = schoolTime(Math.floor(defEndMin / 60)) + ':' + schoolTime(defEndMin % 60);
     const rows = [];
     list.forEach((it, i) => {
       const a = toMin(it.start), b = toMin(it.end);
@@ -584,9 +598,9 @@ function wbTaskSpent(t){ if (!t || !t.startedAt) return 0; return Math.max(0, Ma
           </div>
           <div class="plan-list">${rows.length ? rows.join('') : '<div class="plan-empty">今天还没排课。先加一节 45 分钟的，把要学的内容写清楚。</div>'}</div>
           <div class="plan-form">
-            <input type="time" id="planStart" value="08:00" title="开始时间">
+            <input type="time" id="planStart" value="${defStart}" title="开始时间">
             <span class="plan-dash">至</span>
-            <input type="time" id="planEnd" value="08:45" title="结束时间">
+            <input type="time" id="planEnd" value="${defEnd}" title="结束时间">
             <select id="planSubject">${subOpts}</select>
             <input type="text" id="planTitle" maxlength="120" placeholder="学什么，例：集合的概念 + 例题">
             <button class="btn small" data-action="plan-add">＋ 加课</button>
@@ -745,6 +759,7 @@ function wbTaskSpent(t){ if (!t || !t.startedAt) return 0; return Math.max(0, Ma
     add: addPlan,
     copyLast: copyLastPlan,
     toggle: togglePlan,
+    setDone: setPlanDone,
     remove: removePlan
   };
   WB.register(manifest, { mount: mount, unmount: unmount });

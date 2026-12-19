@@ -147,7 +147,7 @@ window.WB_ENGINEERING_LIBRARY = {
               "id": "router",
               "name": "会话路由",
               "class": "控制要素",
-              "role": "解析 hash 与任务上下文，决定进入卡片、专题、练习或进度会话",
+              "role": "解析 hash、任务上下文与三区入口，决定进入卡片、专题、练习或进度会话",
               "reads": [
                 "路由 hash",
                 "今日任务",
@@ -184,7 +184,7 @@ window.WB_ENGINEERING_LIBRARY = {
               "id": "session",
               "name": "会话控制器",
               "class": "控制要素",
-              "role": "把意图装配为一次学习会话：取卡、取题、取专题、带入上次位置",
+              "role": "会话编排核心：把路由意图、今日任务、上次位置、到期队列与掌握状态装配成一次学习会话",
               "reads": [
                 "会话 ctx",
                 "投影索引",
@@ -403,214 +403,236 @@ window.WB_ENGINEERING_LIBRARY = {
         "layers": [
           {
             "id": "source",
-            "name": "内容源层",
-            "role": "唯一事实源（L1）",
-            "owns": "content/knowledge、topics、quiz、exam：卡、题、专题与考试事实的唯一正文",
+            "name": "内容事实层",
+            "role": "唯一事实源（静态输入层）：保存知识卡、专题正文、真实题库与考试口径；运行态只读，下游只能读取或投影。",
+            "owns": "知识卡、专题正文、真实题库、考试口径的正文与 manifest；内容缺口在此层由内容线补稿。",
             "inputs": [
-              "教材 / 课标 / 真题核过稿",
-              "内容线交付件与收件箱验收结论"
+              "用户编写与审定的内容稿",
+              "内容 schema 与 manifest 契约"
             ],
             "outputs": [
-              "content/knowledge/**",
-              "content/topics/**",
-              "content/quiz/**",
-              "content/exam/**"
-            ],
-            "modules": [
-              {
-                "name": "知识卡与板块",
-                "path": "content/knowledge/",
-                "duty": "板块、卡片索引、模型、术语、逻辑链、配图清单"
-              },
-              {
-                "name": "专题正文",
-                "path": "content/topics/{YW,SX,YY,WL,HX,SW}/",
-                "duty": "专题卡、方法、工具边 toolEdges 与缺口 openSlots"
-              },
-              {
-                "name": "真实题库",
-                "path": "content/quiz/",
-                "duty": "banks 分库与 manifest；只收真题与核过的题，不造题"
-              },
-              {
-                "name": "考试口径",
-                "path": "content/exam/",
-                "duty": "路径、意图、技能、格式、对比表与表格事实"
-              }
+              "content/knowledge 投影源",
+              "content/topics 六科专题",
+              "content/quiz 真实题库",
+              "content/exam 考试口径"
             ],
             "gate": [
               "validate-content",
               "check-policy",
               "check-topics"
             ],
-            "handoff": "只由内容线 / 主线审后并入；渲染层、工具层、证据层不得写此层。"
+            "handoff": "内容源只在此层定稿；投影层单向读取，会话与视图不得回写；缺卡缺题缺图经证据回流层登记后回到此层补稿。",
+            "modules": [
+              {
+                "name": "知识卡与板块",
+                "path": "content/knowledge/",
+                "duty": "维护概念卡、板块与 manifest，作为知识投影的唯一正文源"
+              },
+              {
+                "name": "专题正文",
+                "path": "content/topics/{YW,SX,YY,WL,HX,SW}/",
+                "duty": "维护六科专题正文、节点与专题工具边引用"
+              },
+              {
+                "name": "真实题库",
+                "path": "content/quiz/",
+                "duty": "保存真实题目、解析与来源，不造题不造数"
+              },
+              {
+                "name": "考试口径",
+                "path": "content/exam/",
+                "duty": "保存考试范围、题型口径与评价标准"
+              }
+            ]
           },
           {
             "id": "projection",
             "name": "索引投影层",
-            "role": "单向派生（L2）",
-            "owns": "build-data / build-topics / build-quiz 生成 data/*.js 与按需分片",
+            "role": "单向派生层：构建期把内容事实层编成索引、图谱与按需分片；运行期只读，生成物可重建、不手改。",
+            "owns": "data/** 投影产物、src/data.js、知识／题库／专题／图谱／方法面板索引与按需分片。",
             "inputs": [
-              "content/** 内容源",
-              "contracts/build-dag.json 节点顺序"
+              "content/** 定稿源",
+              "投影脚本与 schema 契约"
             ],
             "outputs": [
-              "src/data.js",
-              "data/quiz-index.js + data/quiz/*",
-              "data/topic-*.js + data/topic-tools.js",
-              "data/subview/*",
-              "data/face.js"
-            ],
-            "modules": [
-              {
-                "name": "事实数据投影",
-                "path": "scripts/build-data.mjs",
-                "duty": "content 事实源 → src/data.js 与 data/card-content/"
-              },
-              {
-                "name": "题库分片",
-                "path": "scripts/build-quiz.mjs",
-                "duty": "真实题库 → quiz-index.js 与按需加载分片"
-              },
-              {
-                "name": "专题投影",
-                "path": "scripts/build-topics.mjs",
-                "duty": "专题正文 → topic-index.js、topic-*.js、topic-tools.js"
-              },
-              {
-                "name": "视图切片",
-                "path": "scripts/build-subview.mjs",
-                "duty": "模型视图按学科切片 → data/subview/"
-              },
-              {
-                "name": "工程面貌投影",
-                "path": "scripts/build-face.mjs",
-                "duty": "face 与 engineering-library 校验 → data/face.js、data/engineering-library.js"
-              },
-              {
-                "name": "辅助索引",
-                "path": "scripts/build-map.mjs · build-card-brief.mjs · build-figures.mjs · build-card-book.mjs",
-                "duty": "逻辑地图、卡片简报、配图并库、按册索引"
-              }
+              "data/** 索引与按需分片",
+              "cards / quiz / topics / face / map 投影数据"
             ],
             "gate": [
               "check-generated",
               "check-budget",
               "check-refs"
             ],
-            "handoff": "单向派生，只在源上改；生成物不手改；新增投影先登记 build-dag 节点与 outputs。"
-          },
-          {
-            "id": "view",
-            "name": "学习视图层",
-            "role": "读与练（L3）",
-            "owns": "knowledge / card / board / topic / practice 视图与答题、标记、筛选",
-            "inputs": [
-              "src/data.js 与按需分片",
-              "外壳注入的 ctx、路由与动作层"
-            ],
-            "outputs": [
-              "页面视图",
-              "data-action 交互事件",
-              "经 store 写入的本地学习状态"
-            ],
+            "handoff": "投影索引按需送入会话编排层；投影失败或空数据时明确显示空状态，缺口写到证据回流层，不回写内容源。",
             "modules": [
               {
-                "name": "知识入口",
-                "path": "src/modules/knowledge.js · subject.js · subview.js · board.js",
-                "duty": "板块 / 学科 / 模型视图 / 章节目录的导航与筛选"
+                "name": "核心数据构建",
+                "path": "scripts/build-data.mjs",
+                "duty": "把知识卡与板块编成卡片数据、索引与路由入口"
               },
               {
-                "name": "学习主视图",
-                "path": "src/modules/card.js · topic.js · methods.js · map.js · figures.js · periodic.js · lab.js",
-                "duty": "卡片、专题、方法、逻辑地图、配图、周期表与实验视图"
+                "name": "题库构建",
+                "path": "scripts/build-quiz.mjs",
+                "duty": "把真实题库编成题库分片与练习索引"
               },
               {
-                "name": "练习与输出",
-                "path": "src/modules/practice.js · export-ui.js · pack-render.js",
-                "duty": "真实题库练习、导出界面与打包渲染"
+                "name": "专题构建",
+                "path": "scripts/build-topics.mjs",
+                "duty": "把六科专题编成专题投影与节点索引"
               },
               {
-                "name": "外壳共享能力",
-                "path": "src/router.js · registry.js · actions.js · store.js",
-                "duty": "路由、视图注册、动作派发与本地状态（由外壳提供）"
+                "name": "子视图构建",
+                "path": "scripts/build-subview.mjs",
+                "duty": "生成专题子视图与按需加载切片"
+              },
+              {
+                "name": "面板构建",
+                "path": "scripts/build-face.mjs",
+                "duty": "把方法库与设计面板编成 #build 按需数据与索引"
+              },
+              {
+                "name": "图谱与卡片册构建",
+                "path": "scripts/build-map.mjs · build-card-brief.mjs · build-figures.mjs · build-card-book.mjs",
+                "duty": "生成知识图谱、卡片简报、插图与卡片册投影"
               }
+            ]
+          },
+          {
+            "id": "session",
+            "name": "会话编排层",
+            "role": "学习运行控制核心：把路由意图、今日任务、上次位置、到期队列、掌握状态与投影索引装配成一次学习会话。",
+            "owns": "会话上下文、下一步单元选择、会话阶段切换、练习参数与三区联动入口。",
+            "inputs": [
+              "路由意图与动作事件",
+              "今日任务、范围口径与阶段计划",
+              "上次位置、到期队列与掌握状态",
+              "投影索引与按需分片"
+            ],
+            "outputs": [
+              "一次学习会话的单元、顺序与上下文",
+              "练习参数与下一步指令",
+              "三区联动请求"
             ],
             "gate": [
               "check-actions",
+              "check-state"
+            ],
+            "handoff": "把装配好的会话交给学习执行层渲染与作答；会话结束把结果写回本机状态仓与证据回流层，由下一轮编排读取。",
+            "modules": [
+              {
+                "name": "会话路由与动作",
+                "path": "src/router.js · registry.js · actions.js",
+                "duty": "解析路由与动作事件，登记视图，分发会话切换与用户操作"
+              },
+              {
+                "name": "今日任务与复习编排",
+                "path": "src/modules/today.js · src/store.js · config/state-keys.json",
+                "duty": "读取今日任务、上次位置、到期队列与掌握状态，计算下一次会话与下一步单元"
+              },
+              {
+                "name": "三区联动入口",
+                "path": "src/tri-rail.js · src/assistant.js",
+                "duty": "承接解行相应与巧传成范、法依程式之间的会话入口与上下文传递"
+              }
+            ]
+          },
+          {
+            "id": "execution",
+            "name": "学习执行层",
+            "role": "学习运行受控执行器：渲染会话、完成练习判分与输出，产生作答、错因与掌握信号，不直接改内容源与长期策略。",
+            "owns": "学习视图、练习引擎、作答与错因事件、学习输出与导出材料。",
+            "inputs": [
+              "会话编排层的单元与上下文",
+              "投影数据与题目分片",
+              "用户作答、标记与导出动作"
+            ],
+            "outputs": [
+              "学习视图与交互",
+              "作答结果、错因与掌握信号",
+              "练习导出与复盘材料"
+            ],
+            "gate": [
               "check-render",
               "check-modules",
               "check-payload"
             ],
-            "handoff": "只读 ctx 与投影数据；交互走 data-action；跨区联动走 tri-rail，不互读模块内部状态。"
+            "handoff": "执行产生的作答、错因与输出事件送入证据回流层；视图只发动作并读会话上下文，不直接写内容源或台账。",
+            "modules": [
+              {
+                "name": "知识入口与学习主视图",
+                "path": "src/modules/knowledge.js · subject.js · subview.js · board.js · card.js · topic.js · methods.js · map.js · figures.js · periodic.js · lab.js",
+                "duty": "渲染知识入口、卡片、专题、方法、图谱、实验与周期表等学习单元"
+              },
+              {
+                "name": "练习与输出",
+                "path": "src/modules/practice.js · export-ui.js · pack-render.js",
+                "duty": "抽题、判分、展开解析并生成练习导出与复盘材料"
+              }
+            ]
           },
           {
             "id": "evidence",
-            "name": "学习证据层",
-            "role": "学情回流（L4）",
-            "owns": "学习记录、错因、复习队列、速记候选",
+            "name": "证据回流层",
+            "role": "学情反馈层：把作答、标记、速记与缺口沉淀为可回流证据，驱动复习到期队列、下一步建议与内容补全。",
+            "owns": "本机学情状态、append-only 学习台账、错因与内容缺口分流。",
             "inputs": [
-              "答题结果与判分",
-              "掌握标记、任务勾选、速记与复盘文本"
+              "作答结果、错因与掌握信号",
+              "标记、进度、速记与导出动作",
+              "本机状态与学习记录"
             ],
             "outputs": [
-              "localStorage（state-keys.json 登记）",
-              "工作台账/学习记录/记录.jsonl",
-              "收件箱/当日 候选",
-              "未完成.md 缺口条目"
-            ],
-            "modules": [
-              {
-                "name": "本地学习状态",
-                "path": "src/store.js · config/state-keys.json",
-                "duty": "任务、进度、标记与偏好；键全部登记，导出导入字节一致"
-              },
-              {
-                "name": "记录写入管线",
-                "path": "scripts/study-report.mjs · append-note.mjs · study-backfill",
-                "duty": "学习记录、速记与补录只追加；浏览器不直写台账"
-              },
-              {
-                "name": "回流与缺口",
-                "path": "工作台账/未完成.md · 收件箱/ · src/modules/progress.js",
-                "duty": "错因进复习队列、缺口进收件箱与未完成队列，学情在 progress 汇总"
-              }
+              "掌握度、错因与复习到期队列",
+              "学习记录.jsonl 与速记",
+              "内容缺口清单与回流建议"
             ],
             "gate": [
               "check-state",
               "check-generated",
               "check-numbers"
             ],
-            "handoff": "证据只追加不覆盖，空样本写 n/a 不造数；回写内容必须经收件箱验收，不直接改 content/。"
+            "handoff": "复习队列与下一步建议回会话编排层；内容缺口经三桥交法依程式排优先级、交巧传成范补工具或候选内容。",
+            "modules": [
+              {
+                "name": "记录写入管线",
+                "path": "scripts/study-report.mjs · append-note.mjs · study-backfill",
+                "duty": "把复盘、速记与补录转换为 append-only 学习记录并校验事实来源"
+              },
+              {
+                "name": "回流与缺口",
+                "path": "工作台账/未完成.md · 收件箱/ · src/modules/progress.js",
+                "duty": "汇总进度、错因与缺卡缺题缺图信号，形成回流队列与内容缺口"
+              }
+            ]
           }
         ],
         "flow": [
           {
-            "step": "1 读源",
-            "detail": "内容源层给出卡、题、专题与考试口径的唯一事实。"
+            "step": "读源",
+            "detail": "内容事实层只读提供卡片、专题、题库与考试口径；运行态不改源。"
           },
           {
-            "step": "2 投影",
-            "detail": "build-* 生成 data.js、专题投影、视图切片与按需分片。"
+            "step": "投影",
+            "detail": "索引投影层在构建期编成索引、图谱与按需分片；缺卡缺题不得用假数据补位。"
           },
           {
-            "step": "3 学习",
-            "detail": "路由进学习视图：看卡 → 练题 → 标掌握 → 记速记。"
+            "step": "编排",
+            "detail": "会话编排层合成路由意图、今日任务、上次位置、到期队列与掌握状态，装配一次学习会话。"
           },
           {
-            "step": "4 留证",
-            "detail": "store 落本地状态，记录管线写台账与当日收件箱。"
+            "step": "执行",
+            "detail": "学习执行层渲染会话、完成作答与判分，产出作答、错因与输出。"
           },
           {
-            "step": "5 回流",
-            "detail": "错因进复习队列，内容缺口进未完成队列并回给内容线。"
+            "step": "回流",
+            "detail": "证据回流层把作答和缺口写进状态仓与台账，生成复习队列，并将内容缺口经桥交法依程式与巧传成范。"
           }
         ],
         "rules": [
           "内容源只此一份；投影可重建，生成物不手改。",
           "题只来自真实题库，不造题、不造数；自产题隔离在 content/quarantine/。",
           "视图不直接写 content/ 与台账；写操作走动作层与记录管线。",
-          "新增内容类型先登记 schema / manifest 与投影脚本，再进视图。"
+          "新增内容类型先登记 schema / manifest 与投影脚本，再进视图。",
+          "会话编排层是学习运行唯一调度核心：下一步单元由今日任务、上次位置、到期队列与掌握状态计算，视图不得自行决定推进。"
         ]
       },
       {
@@ -758,7 +780,7 @@ window.WB_ENGINEERING_LIBRARY = {
               "id": "dispatcher",
               "name": "调度器",
               "class": "控制要素",
-              "role": "把点击 / 任务 / 工作流分成内嵌工具、工作流、外包或拒绝",
+              "role": "唯一调用入口：把点击／任务／工作流解析为内嵌工具、工作流、外包或拒绝，并交上下文绑定与执行",
               "reads": [
                 "入口事件",
                 "当前页上下文",
@@ -970,187 +992,213 @@ window.WB_ENGINEERING_LIBRARY = {
           {
             "id": "catalog",
             "name": "能力目录层",
-            "role": "能力定义（T1）",
-            "owns": "content/indexes/tool-index.json、config/skills.json：工具与能力 id",
+            "role": "能力定义的唯一登记层：先登记后调用，目录只被引用不被复制。",
+            "owns": "skill／tool id、命令、输入输出、验收判据与产出位；专题工具边。",
             "inputs": [
-              "工具接入申请",
-              "外部交付与脚本实现"
+              "工具与技能入库申请",
+              "工具链与平台能力清单"
             ],
             "outputs": [
-              "content/indexes/tool-index.json",
-              "content/toolbox/registry.json",
-              "config/skills.json"
-            ],
-            "modules": [
-              {
-                "name": "教学工具目录",
-                "path": "content/indexes/tool-index.json · content/toolbox/registry.json",
-                "duty": "工具 id、名称、说明与入口；工具 id 全局唯一"
-              },
-              {
-                "name": "可执行能力",
-                "path": "config/skills.json",
-                "duty": "skill id、命令、验收标准与产出位；工作流只引用 id"
-              },
-              {
-                "name": "专题工具边",
-                "path": "content/topics/**/toolEdges",
-                "duty": "声明工具用在专题哪些节点、以什么模式使用"
-              }
+              "能力定义与目录",
+              "可执行能力清单",
+              "专题工具边"
             ],
             "gate": [
               "check-refs",
               "check-topics"
             ],
-            "handoff": "目录只登记定义与验收，不写学科正文；命令只存 skills.json，不复制到工作流。"
-          },
-          {
-            "id": "workflow",
-            "name": "编排层",
-            "role": "流程编排（T2）",
-            "owns": "config/workflows.json：有序 skill 链，步骤只引用能力 id",
-            "inputs": [
-              "config/skills.json 的 skill id",
-              "任务触发时机与 failFast 声明"
-            ],
-            "outputs": [
-              "config/workflows.json",
-              "工作台账/工作流运行.jsonl",
-              "交付回执"
-            ],
+            "handoff": "调度编排层按 id 查目录；未登记能力如实拒绝或转外包，不即席造工具、不硬登记一次性任务。",
             "modules": [
               {
-                "name": "工作流定义",
-                "path": "config/workflows.json",
-                "duty": "有序步骤、failFast、optional、skipOn；步骤只引用 skill id"
+                "name": "教学工具目录",
+                "path": "content/indexes/tool-index.json · content/toolbox/registry.json",
+                "duty": "登记教学工具条目、工具台入口与验收元数据"
               },
               {
-                "name": "运行与分流",
-                "path": "scripts/run-workflow.mjs · scripts/outsource-route.mjs",
-                "duty": "按链执行并记运行；开工先判外包优先分流"
+                "name": "可执行能力",
+                "path": "config/skills.json",
+                "duty": "登记可执行 skill 的 id、命令、验收判据与产出位"
               },
               {
-                "name": "运行回执",
-                "path": "工作台账/工作流运行.jsonl",
-                "duty": "只追加：工作流、步骤、结果、时间与失败点"
+                "name": "专题工具边",
+                "path": "content/topics/**/toolEdges",
+                "duty": "登记专题节点与工具能力的对应关系，只引用能力 id"
               }
+            ]
+          },
+          {
+            "id": "orchestration",
+            "name": "调度编排层",
+            "role": "唯一调用入口与编排控制：把入口事件解析为工具调用、工作流或外包，编排执行顺序并产出每次运行的回执入口。",
+            "owns": "入口调度决策、工作流定义、运行参数、失败分流与运行事件。",
+            "inputs": [
+              "用户点击、会话上下文与委托",
+              "能力目录与验收约束",
+              "工作流定义与 skill id"
+            ],
+            "outputs": [
+              "单次 run request",
+              "按序步骤与参数",
+              "外包或拒绝决定",
+              "运行事件"
             ],
             "gate": [
               "check-actions",
               "check-engineering-contract"
             ],
-            "handoff": "编排不直接改产品与 content/；任一必需步骤失败即停并写回执。"
-          },
-          {
-            "id": "run",
-            "name": "执行视图层",
-            "role": "调用执行（T3）",
-            "owns": "toolbox 视图、工具内嵌、专题工具边与当前页上下文",
-            "inputs": [
-              "工具目录与 data/topic-tools.js 投影",
-              "当前页上下文与选中内容"
-            ],
-            "outputs": [
-              "工具调用结果",
-              "专题节点旁的工具入口",
-              "页内助手直达请求"
-            ],
+            "handoff": "把 run request 交执行适配层执行；运行事件写入运行回执并随候选稿进产物回收层，失败由调度层降级或转人工。",
             "modules": [
               {
-                "name": "工具台",
-                "path": "src/modules/toolbox.js",
-                "duty": "按目录展示工具、内嵌打开并传递当前页上下文"
+                "name": "工作流定义",
+                "path": "config/workflows.json",
+                "duty": "登记工作流步骤顺序、skill 引用与 failFast／optional 策略"
               },
               {
-                "name": "专题工具桥",
-                "path": "src/modules/tool-bridge.js",
-                "duty": "按 data/topic-tools.js 在专题节点旁注入工具入口"
-              },
-              {
-                "name": "助手与联动",
-                "path": "src/assistant.js · src/tri-rail.js",
-                "duty": "页内助手的做题直达、速记直达与三区联动入口"
-              },
-              {
-                "name": "工具本体",
-                "path": "工具链/巧传成范/",
-                "duty": "工具与子台服务的实现，由能力 id 接入工作台"
+                "name": "运行与分流",
+                "path": "scripts/run-workflow.mjs · scripts/outsource-route.mjs",
+                "duty": "把入口事件解析为内嵌工具、工作流、外包或拒绝，并输出运行事件"
               }
+            ]
+          },
+          {
+            "id": "execution",
+            "name": "执行适配层",
+            "role": "工具执行层：绑定上下文、调用工具适配器与工具本体，返回可验收结果和待沉淀候选稿。",
+            "owns": "调用上下文、工具台与专题桥入口、工具适配器与工具本体。",
+            "inputs": [
+              "run request 与调用参数",
+              "当前路由、专题、节点与选中内容",
+              "能力定义与工具链"
+            ],
+            "outputs": [
+              "工具结果与中间产物",
+              "待沉淀候选稿与运行事件"
             ],
             "gate": [
               "check-actions",
               "check-render",
               "check-payload"
             ],
-            "handoff": "只调用能力与读目录；结果交回收层，不在视图里直接并入正式源。"
+            "handoff": "工具结果不直写 content/；带 manifest 进产物回收层，失败事件写回执由调度编排层降级或转人工。",
+            "modules": [
+              {
+                "name": "工具台与调用入口",
+                "path": "src/modules/toolbox.js",
+                "duty": "展示可用能力、发起调用并回显运行结果"
+              },
+              {
+                "name": "专题工具桥",
+                "path": "src/modules/tool-bridge.js",
+                "duty": "把专题节点与工具能力按 toolEdges 关联并传递上下文"
+              },
+              {
+                "name": "助手与三区联动",
+                "path": "src/assistant.js · src/tri-rail.js",
+                "duty": "承接助手会话与三区联动中的工具调用请求"
+              },
+              {
+                "name": "工具本体",
+                "path": "工具链/巧传成范/",
+                "duty": "保存具体工具、脚本与外部能力适配本体"
+              }
+            ]
           },
           {
             "id": "return",
-            "name": "产物回收层",
-            "role": "候选回收（T4）",
-            "owns": "收件箱候选稿、运行回执、待转交登记",
+            "name": "回执回收层",
+            "role": "结果闭环层：append-only 记录运行回执，候选稿先入收件箱，经独立验收后再并入正式位。",
+            "owns": "运行账本、候选回收站、验收台与退回意见。",
             "inputs": [
-              "工具产出",
-              "工作流运行回执",
-              "外包与子线回稿"
+              "工具结果、候选稿与 manifest",
+              "运行事件与失败点",
+              "闸门与内容契约"
             ],
             "outputs": [
-              "收件箱/<日期>-<主题>/ 候选稿 + manifest",
-              "工作台账/* 登记",
-              "审核后并入 content/ 正式位"
-            ],
-            "modules": [
-              {
-                "name": "候选回收",
-                "path": "收件箱/",
-                "duty": "候选稿、manifest 与回执；保留原件，不代改"
-              },
-              {
-                "name": "验收并入",
-                "path": "主线 / 内容线复核 → content/",
-                "duty": "独立复跑闸门后并入正式位；未通过留收件箱"
-              },
-              {
-                "name": "自进化沉淀",
-                "path": "工作台账/进化扫描.json · Skill变更.jsonl · 本地AGENTS/.skills/",
-                "duty": "提案 → 拍板 → 修改 → 闸门 → 记录；不自动改产品"
-              }
+              "工作流运行.jsonl 回执",
+              "收件箱候选稿",
+              "验收并入或退回意见"
             ],
             "gate": [
               "check-generated",
               "check-refs",
               "validate-content"
             ],
-            "handoff": "工具不代写正式位；回收必须带 manifest 与验收结论，主线审后并入。"
+            "handoff": "验收通过并入 content/ 或工具链；退回原因与重复手工信号交进化登记层；下一次运行重新从能力目录解析。",
+            "modules": [
+              {
+                "name": "运行回执",
+                "path": "工作台账/工作流运行.jsonl",
+                "duty": "append-only 记录每次运行、每步结果与失败点"
+              },
+              {
+                "name": "候选回收",
+                "path": "收件箱/",
+                "duty": "承接候选稿、工具结果与 manifest，未验收不进入正式位"
+              },
+              {
+                "name": "验收并入",
+                "path": "主线 / 内容线复核 → content/",
+                "duty": "独立复跑闸门与内容契约，决定并入正式位或退回并写意见"
+              }
+            ]
+          },
+          {
+            "id": "evolution",
+            "name": "进化登记层",
+            "role": "受控正反馈层：把失败、退回与重复手工收敛成技能或工作流变更提案，经拍板后更新能力目录。",
+            "owns": "进化扫描、Skill 变更账本与受控登记提案。",
+            "inputs": [
+              "运行回执与失败点",
+              "验收退回原因",
+              "用户反馈与重复手工信号"
+            ],
+            "outputs": [
+              "进化扫描.json",
+              "Skill变更.jsonl",
+              "经拍板的目录与工作流更新提案"
+            ],
+            "gate": [
+              "check-refs",
+              "check-modules"
+            ],
+            "handoff": "未拍板提案挂起；批准后回写能力目录层与工作流定义，形成受控正反馈。",
+            "modules": [
+              {
+                "name": "自进化沉淀",
+                "path": "工作台账/进化扫描.json · Skill变更.jsonl · 本地AGENTS/.skills/",
+                "duty": "扫描失败与重复手工，登记技能变更提案与备份记录，未拍板不生效"
+              }
+            ]
           }
         ],
         "flow": [
           {
-            "step": "1 登记",
-            "detail": "工具或脚本先在能力目录登记唯一 id、命令、验收与产出位。"
+            "step": "登记",
+            "detail": "能力目录层维护 skill／tool id、命令、验收与产出位；未登记不调用。"
           },
           {
-            "step": "2 编排",
-            "detail": "工作流按 skill id 串步骤，声明 failFast 与可选步骤。"
+            "step": "编排",
+            "detail": "调度编排层按入口事件与上下文选工具、工作流、外包或拒绝，生成 run request 与运行事件。"
           },
           {
-            "step": "3 执行",
-            "detail": "执行视图带当前页上下文调用，或按外包规则派发回稿。"
+            "step": "执行",
+            "detail": "执行适配层绑定上下文并调用工具适配器与工具本体，产出工具结果和候选稿。"
           },
           {
-            "step": "4 回收",
-            "detail": "产物落收件箱候选稿 + manifest + 回执。"
+            "step": "回收",
+            "detail": "回执回收层把候选稿收进收件箱，独立复跑闸门后并入正式位或退回。"
           },
           {
-            "step": "5 验收",
-            "detail": "主线 / 内容线独立复跑闸门，过则并入正式源，未过留件。"
+            "step": "进化",
+            "detail": "进化登记层把失败、退回与重复手工转成提案，拍板后回写目录，形成受控正反馈。"
           }
         ],
         "rules": [
           "一个能力一个 id；目录、工作流、视图三处只引用不复制。",
           "工具与工作流不直接改 content/；产物先进收件箱候选位。",
           "外包与子线回稿必须附回执，主线独立复跑验收后并入。",
-          "无验收判据、无输出位的一次性任务不硬登记为能力。"
+          "无验收判据、无输出位的一次性任务不硬登记为能力。",
+          "调度编排层是唯一调用入口：所有工具与工作流调用先解析能力 id 并绑定上下文，运行必须写回执并进回收站。"
         ]
       },
       {
@@ -1571,162 +1619,208 @@ window.WB_ENGINEERING_LIBRARY = {
         },
         "layers": [
           {
-            "id": "learning",
-            "name": "个人学习治理",
-            "role": "学习侧（G1）",
-            "owns": "工程面貌、范围口径、今日任务、周复盘、未完成清单、学习记录",
+            "id": "rules",
+            "name": "规则约束层",
+            "role": "规则源头层：宪法、项目指令、课程范围、契约、闸门目录与发布边界只在此处定义，其他层只引用。",
+            "owns": "目标与范围规则、契约与闸门目录、发布边界红线。",
             "inputs": [
-              "学习证据（记录.jsonl 与本地状态）",
               "用户目标与拍板",
-              "课程标准与考试口径"
+              "宪法与项目指令",
+              "课程范围 policy"
             ],
             "outputs": [
-              "今日任务与优先级",
-              "周复盘结论",
-              "未完成队列排序",
-              "范围口径 curriculum-policy.json"
+              "约束视图与判据",
+              "闸门目录与发布边界",
+              "规划可行边界"
             ],
+            "gate": [
+              "check-policy",
+              "check-contract",
+              "check-modules"
+            ],
+            "handoff": "规则送入证据感知与变更闸门作为比较基准；未拍板不得改写规则，未明确要求不放行上线包。",
             "modules": [
               {
                 "name": "目标与范围",
-                "path": "content/face/engineering-face.json · contracts/curriculum-policy.json",
-                "duty": "目标、核心矛盾、计划、方法、教材与考试口径"
+                "path": "content/face/engineering-face.json · contracts/curriculum-policy.json · 学业工作台/法/",
+                "duty": "维护学习目标、课程范围、宪法与项目指令等硬约束"
               },
               {
-                "name": "任务与节奏",
-                "path": "src/modules/today.js · 工作台账/未完成.md · 收件箱/当日",
-                "duty": "今日任务、课表节奏、未完成队列与当日候选"
+                "name": "契约与闸门目录",
+                "path": "contracts/*.json · contracts/gate-catalog.json",
+                "duty": "登记模块契约、构建 DAG、桥契约与闸门目录，提供唯一判据"
               },
               {
-                "name": "学情与复盘",
-                "path": "src/modules/progress.js · 工作台账/学习记录/记录.jsonl",
-                "duty": "学情驾驶舱、周复盘与证据汇总；空样本写 n/a"
-              },
-              {
-                "name": "决策与边界",
-                "path": "本地AGENTS/决策台账.md · 学业工作台/法/",
-                "duty": "已拍板 / 挂起 / 待用户确认；宪法与项目指令口径"
+                "name": "发布边界",
+                "path": "学业工作台/网页版 · 发布/ · scripts/build-web.ps1",
+                "duty": "守住默认不出包、不部署的边界，仅在用户明确要求时放行"
               }
+            ]
+          },
+          {
+            "id": "sensing",
+            "name": "证据感知层",
+            "role": "治理传感器层：汇聚学习记录、任务状态、运行回执与构建／闸门报告，形成可追溯证据快照。",
+            "owns": "学情证据、任务与运行证据、构建与闸门报告快照。",
+            "inputs": [
+              "学习记录.jsonl 与学习复盘",
+              "未完成.md、收件箱与 status.json",
+              "build-report、闸门报告与工作流运行.jsonl"
+            ],
+            "outputs": [
+              "证据快照（学习侧＋工程侧）",
+              "缺口与异常信号"
+            ],
+            "gate": [
+              "check-numbers",
+              "check-generated",
+              "check-state"
+            ],
+            "handoff": "证据快照只读送入规划决策层；记录为 0 条如实标 n/a，不造自进化结论。",
+            "modules": [
+              {
+                "name": "学情与记录",
+                "path": "工作台账/学习记录/记录.jsonl · 工作台账/WorkBuddy每日打卡.md",
+                "duty": "保存真实学习记录与打卡证据，提供学习治理传感器输入"
+              },
+              {
+                "name": "任务与运行证据",
+                "path": "工作台账/未完成.md · 工作台账/工作流运行.jsonl · data/status.json · data/build-report.json",
+                "duty": "汇总未完成任务、运行回执、状态与构建报告，形成工程侧证据"
+              }
+            ]
+          },
+          {
+            "id": "planning",
+            "name": "规划决策层",
+            "role": "治理决策核心：把证据与约束转成优先级、今日／周计划与变更队列，所有需拍板点在此登记。",
+            "owns": "优先级、学习计划、变更队列与决策台账。",
+            "inputs": [
+              "证据快照",
+              "规则与范围约束",
+              "待拍板提案与用户指令"
+            ],
+            "outputs": [
+              "今日任务与周计划",
+              "本轮变更队列与验收标准",
+              "决策台账记录"
             ],
             "gate": [
               "check-policy",
               "check-state",
               "check-numbers"
             ],
-            "handoff": "只读台账与本地状态，不替用户执行学习；目标与优先级变更必须用户拍板。"
-          },
-          {
-            "id": "engineering",
-            "name": "工作台建设治理",
-            "role": "工程侧（G2）",
-            "owns": "VERSION、contracts、build-dag、21 项闸门、决策台账、交接与重启包",
-            "inputs": [
-              "变更需求与收件箱补丁",
-              "构建与闸门结果",
-              "用户拍板与决策台账"
-            ],
-            "outputs": [
-              "VERSION 与生成物",
-              "contracts/*.json",
-              "闸门报告与构建报告",
-              "更新日志 / 重启包 / 接手卡"
-            ],
+            "handoff": "拍板后的变更单交变更闸门层；未拍板项挂起，不越权改目标。",
             "modules": [
               {
-                "name": "版本与契约",
-                "path": "VERSION · config/workbench.json · contracts/*.json",
-                "duty": "版本单一源、模块契约、所有权、三桥、预算、构建 DAG 与闸门目录"
+                "name": "规划与优先级",
+                "path": "src/modules/today.js · src/modules/progress.js · 工作台账/未完成.md · 收件箱/当日",
+                "duty": "把证据与范围约束转成今日任务、周复盘和本轮优先级"
               },
               {
-                "name": "构建链",
-                "path": "scripts/build-all.ps1 · contracts/build-dag.json",
-                "duty": "按 DAG 拓扑构建；幂等模式校验输出哈希不变"
+                "name": "决策与拍板",
+                "path": "本地AGENTS/决策台账.md",
+                "duty": "登记用户拍板、挂起与待确认事项，未拍板不启动越权变更"
+              }
+            ]
+          },
+          {
+            "id": "change",
+            "name": "变更闸门层",
+            "role": "建设执行与闸门层：按定义、实现、构建、闸门、留痕推进变更，FAIL 阻断提交，PASS 写基线。",
+            "owns": "构建链、闸门引擎、版本与留痕、交接基线。",
+            "inputs": [
+              "拍板后的变更单与验收标准",
+              "规则与闸门目录",
+              "方法卡与对照案例"
+            ],
+            "outputs": [
+              "构建产物与构建报告",
+              "闸门 PASS／FAIL 报告",
+              "VERSION、更新日志、重启包与交接基线"
+            ],
+            "gate": [
+              "build-all -VerifyIdempotent",
+              "check-all.ps1",
+              "check-modules"
+            ],
+            "handoff": "PASS 写基线并把版本与证据送回感知层；FAIL 退回变更流水线修复，不提交。",
+            "modules": [
+              {
+                "name": "版本与构建",
+                "path": "VERSION · config/workbench.json · contracts/build-dag.json",
+                "duty": "登记版本与构建 DAG，按拓扑调度构建器"
               },
               {
                 "name": "闸门与验收",
-                "path": "scripts/check-all.ps1 · scripts/check-modules.mjs · contracts/gate-catalog.json",
-                "duty": "21 项全量闸门 + 八项原则机检；未过不进提交"
+                "path": "scripts/build-all.ps1 · scripts/check-all.ps1 · scripts/check-modules.mjs · scripts/check-generated.mjs",
+                "duty": "运行构建幂等与全量闸门，输出可复跑的 PASS／FAIL 报告"
               },
               {
                 "name": "留痕与交接",
                 "path": "更新日志.md · 规划/治理索引.md · 本地AGENTS/{现在,工程现状,上下文入口,重启包}.md · 接手卡.json",
-                "duty": "记录本轮改动、决策、基线与下一批入口"
-              },
-              {
-                "name": "发布边界",
-                "path": "学业工作台/网页版 · 发布/ · scripts/build-web.ps1",
-                "duty": "网页版为独立产物；上线包只在用户明确要求时生成，不自动部署"
+                "duty": "把通过的变更写入版本留痕、交接卡与重启包"
               }
-            ],
-            "gate": [
-              "check-generated",
-              "check-contract",
-              "check-modules",
-              "build-all -VerifyIdempotent",
-              "check-all.ps1"
-            ],
-            "handoff": "按「定义 → 实现 → 构建 → 闸门 → 留痕」推进；并行线未提交改动不代提交、不回滚。"
+            ]
           },
           {
-            "id": "methods",
-            "name": "工程方法库",
-            "role": "方法侧（G3）",
-            "owns": "本文件的原则卡、来源、本工作台案例与学习路径",
+            "id": "method",
+            "name": "方法回写层",
+            "role": "受控正反馈层：工程方法库单一源，开工先查、事后把可证伪的经验回写为原则与案例。",
+            "owns": "架构与方法库单一源、按需面板、回写规则与原则 Skill。",
             "inputs": [
-              "公开规范与课程（带 URL）",
-              "本工作台真实案例与踩坑"
+              "复盘、失败回执与外部方法资料",
+              "方法库收录标准与用户批准"
             ],
             "outputs": [
-              "content/face/engineering-library.json（唯一源）",
-              "data/engineering-library.js（按需投影）",
-              "#build 只读面板"
-            ],
-            "modules": [
-              {
-                "name": "架构与方法单一源",
-                "path": "content/face/engineering-library.json",
-                "duty": "一外壳 + 三区内部架构、闭环、学习路径与原则卡"
-              },
-              {
-                "name": "投影脚本",
-                "path": "scripts/build-face.mjs",
-                "duty": "逐字段校验并生成 data/engineering-library.js；字段缺失即失败"
-              },
-              {
-                "name": "按需面板",
-                "path": "src/build-arch.js · styles/module-build.css",
-                "duty": "defer 注入 #build 两个折叠面板，不占入口同步载荷"
-              },
-              {
-                "name": "回写规则",
-                "path": "docs/三位一体架构.md · 本地AGENTS/.skills/principle-*",
-                "duty": "新经验先改 JSON，再生成与验收；文档只作人读说明"
-              }
+              "工程方法库与按需面板",
+              "新原则／案例提案与投影产物"
             ],
             "gate": [
               "check-generated",
               "check-render",
               "check-payload"
             ],
-            "handoff": "方法只作决策依据，结论以闸门实测为准；每条原则必须有来源、规则、落点与验收。"
+            "handoff": "经批准的方法回写规则并反哺下一轮规划；未批准只留在提案，不写入单一源。",
+            "modules": [
+              {
+                "name": "架构与方法单一源",
+                "path": "content/face/engineering-library.json",
+                "duty": "集中保存三区系统架构、要素关系、回路、原则与案例，作为唯一方法事实源"
+              },
+              {
+                "name": "投影与按需面板",
+                "path": "scripts/build-face.mjs · src/build-arch.js · styles/module-build.css",
+                "duty": "把方法库投影成数据与 #build 按需面板并校验结构"
+              },
+              {
+                "name": "回写规则",
+                "path": "docs/三位一体架构.md · 本地AGENTS/.skills/principle-*",
+                "duty": "记录方法回写口径与八项原则 Skill，承接经验入库与自查"
+              }
+            ]
           }
         ],
         "flow": [
           {
-            "step": "学 → 依",
-            "detail": "学习证据与内容缺口进入个人学习治理，排出优先级。"
+            "step": "约束",
+            "detail": "规则约束层提供目标范围、契约、闸门目录与发布边界，作为比较基准。"
           },
           {
-            "step": "依 → 建",
-            "detail": "用户拍板转成建设任务，走定义 → 实现 → 构建 → 闸门 → 留痕。"
+            "step": "感知",
+            "detail": "证据感知层汇聚学习记录、任务、运行回执与构建／闸门报告，形成证据快照。"
           },
           {
-            "step": "建 → 库",
-            "detail": "踩坑与有效做法回写工程方法库，下次 Coder 开工先查。"
+            "step": "拍板",
+            "detail": "规划决策层把证据与约束转成优先级、今日／周计划与变更队列，需拍板点登记决策台账。"
           },
           {
-            "step": "依 → 学",
-            "detail": "优先级与范围口径回给解行相应，形成下一轮学习任务。"
+            "step": "变更",
+            "detail": "变更闸门层执行构建与全量闸门，FAIL 退回修复，PASS 写版本、留痕与交接基线。"
+          },
+          {
+            "step": "回写",
+            "detail": "方法回写层把复盘与失败沉淀为受控方法／原则提案，批准后反哺规则与下一轮规划。"
           }
         ],
         "rules": [
@@ -1734,7 +1828,8 @@ window.WB_ENGINEERING_LIBRARY = {
           "版本、契约、闸门目录各只有一处单一源，其他文件只引用。",
           "每次改动必须过构建与全量闸门；未过不进提交，不留假 PASS。",
           "上线包只在用户明确要求时生成；默认不部署、不处理手机版。",
-          "方法库先查后改：改 UI 查 UI / 前端，改构建查软件工程，做新模块先过工程方法。"
+          "方法库先查后改：改 UI 查 UI / 前端，改构建查软件工程，做新模块先过工程方法。",
+          "所有治理动作走同一条控制回路：规则与证据入、规划拍板、变更闸门、基线与方法回写；不得绕开闸门或拍板直接改变基线。"
         ]
       }
     ],

@@ -198,7 +198,7 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "能力",
-          "value": 24
+          "value": 25
         },
         {
           "label": "工作流",
@@ -241,7 +241,7 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "能力",
-          "value": 24
+          "value": 25
         }
       ]
     }
@@ -263,7 +263,7 @@ window.WB_TRI_BRIDGE = {
       "toolsWithTopicEdges": 9,
       "topicEdges": 55,
       "topicNeeds": 5,
-      "skills": 24,
+      "skills": 25,
       "workflows": 9
     },
     "governance": {

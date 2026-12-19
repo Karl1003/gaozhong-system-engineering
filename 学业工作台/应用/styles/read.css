@@ -53,10 +53,8 @@ body { font-size: 15px; line-height: 1.72; letter-spacing: .005em; }
 /* 冷光基底：保留色相，减弱网格、扫描线与发光，内容优先 */
 html[data-base="coldlight"] body::before { opacity: .14; }
 html[data-base="coldlight"] body::after,
-html[data-base="coldlight"] .page::before,
 html[data-base="coldlight"] .page::after,
-html[data-base="coldlight"] .card::before,
-html[data-base="coldlight"] .card::after { display: none; }
+html[data-base="coldlight"] .card::before { display: none; }
 html[data-base="coldlight"] .card,
 html[data-base="coldlight"] .rail,
 html[data-base="coldlight"] .topbar { backdrop-filter: none; }

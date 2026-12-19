@@ -1,6 +1,6 @@
 {
   "schema": "workbench/skill-registry/v1",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "note": "一个 skill 等于一条可执行能力：给出命令、输入、产出与验收。工作流只按 id 引用，不复制命令。",
   "skills": [
     {
@@ -253,6 +253,20 @@
       "accept": "打包完成 PASS / FAIL 0，生成 zip 与 manifest.json",
       "outputs": [
         "../发布/技能包"
+      ]
+    },
+    {
+      "id": "academic.terms",
+      "name": "学术术语与简写台账",
+      "kind": "method",
+      "command": [
+        "python",
+        "../../本地AGENTS/.skills/academic-terms/scripts/terms.py",
+        "build"
+      ],
+      "accept": "生成候选术语台账；条目保留本地来源行号，待审包与隔离区不得写成已验证结论",
+      "outputs": [
+        "../../本地AGENTS/.skills/academic-terms/assets/terms.json"
       ]
     },
     {

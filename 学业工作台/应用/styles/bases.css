@@ -114,19 +114,19 @@
 [data-base="coldlight"][data-theme="day"] {
   --bg:#071219; --panel:#0e1b22; --tx:#e8f5f2; --tx2:#a3b8b5; --tx3:#7d9591;
   --line:#1e3138; --acc:#4fd6c8; --acc2:#7fb8ff; --on:#03100d;
-  --r:4px; --bw:1px; --shadow:0 10px 30px rgba(0,0,0,.34);
+  --r:2px; --bw:1px; --shadow:0 8px 22px rgba(0,0,0,.30);
   --grid:.5; --halo:.5; --fd:var(--f-sans); --mut:#0c171d;
   --hue:178; --depth:.5;
 }
 [data-base="coldlight"][data-theme="night"] {
   --bg:#05090d; --panel:#0b141a; --tx:#eaf6f4; --tx2:#9fb5b2; --tx3:#7a9192;
   --line:#182932; --acc:#5ce0c4; --acc2:#8ec2ff; --on:#04120f;
-  --r:4px; --bw:1px; --shadow:0 14px 34px rgba(0,0,0,.42);
+  --r:2px; --bw:1px; --shadow:0 10px 26px rgba(0,0,0,.36);
   --grid:.7; --halo:.7; --fd:var(--f-sans); --mut:#0a1218;
   --hue:174; --depth:.7;
 }
 
-/* ---------- 7. 苏维埃波（构成主义·黑红套色） ---------- */
+/* ---------- 7. 苏维埃波（构成主义海报） ---------- */
 [data-base="soviet"][data-theme="day"] {
   --bg:#efe6d2; --panel:#f7f0dd; --tx:#1c1613; --tx2:#4f463b; --tx3:#5f564a;
   --line:#1c1613; --acc:#b2261b; --acc2:#1c1613; --on:#f7f0dd;
@@ -139,7 +139,7 @@
 }
 [data-base="soviet"][data-theme="night"] {
   --bg:#14110f; --panel:#1d1916; --tx:#f0e8d8; --tx2:#c2b59f; --tx3:#a19582;
-  --line:#4a4035; --acc:#e3523d; --acc2:#e8dcc6; --on:#140d0a;
+  --line:#4a4035; --acc:#c93628; --acc2:#e8dcc6; --on:#f7f0dd;
   --r:0px; --bw:2px; --shadow:none;
   --grid:0; --halo:0; --fd:var(--f-sans); --mut:#2a231b;
   --blue:var(--acc); --teal:var(--acc2); --amber:var(--acc); --violet:var(--tx); --rose:var(--acc);
@@ -254,9 +254,8 @@ html[data-base] .ui-card { font-family: var(--font-body); }
    网格铺在 body::before 上（html::before 会被 body 的实底盖住）；卡片是半透明玻璃，不是白纸。 */
 html[data-base="coldlight"] body {
   background:
-    radial-gradient(62% 44% at 14% -4%, color-mix(in srgb, var(--acc) 15%, transparent), transparent 70%),
-    radial-gradient(50% 38% at 88% 6%, color-mix(in srgb, var(--acc2) 13%, transparent), transparent 74%),
-    radial-gradient(84% 62% at 50% 108%, color-mix(in srgb, var(--acc) 10%, transparent), transparent 78%),
+    linear-gradient(135deg, color-mix(in srgb, var(--acc) 10%, transparent) 0, transparent 42%),
+    linear-gradient(180deg, color-mix(in srgb, var(--acc2) 8%, transparent) 0, transparent 55%),
     linear-gradient(180deg, var(--bg), #03070a 94%);
   background-attachment: fixed;
 }
@@ -276,19 +275,17 @@ html[data-base="coldlight"] body::before {
 }
 html[data-base="coldlight"] body::after {
   content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background: radial-gradient(420px circle at var(--mx, 50vw) var(--my, 24vh),
-    color-mix(in srgb, var(--acc2) 10%, transparent), transparent 68%);
-  opacity: .9;
+  background: linear-gradient(105deg, transparent 0 42%, color-mix(in srgb, var(--acc2) 10%, transparent) 50%, transparent 58%);
+  opacity: .7;
 }
 html[data-base="coldlight"] .app { position: relative; z-index: 1; background: transparent; }
 
 /* 静态扫描线：固定一道横线，任何一帧截图都能看到（动的那条在 .page::after） */
 
-/* 极光：深空底上的冷色辉光，收敛不刺眼 */
+/* 冷边：深空底上的直线边廓冷光，收敛不刺眼 */
 [data-base="coldlight"]::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
-  background:
-    radial-gradient(58% 42% at 18% 0%, color-mix(in srgb, var(--acc) 12%, transparent), transparent 72%);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 10%, transparent) 0, transparent 16%);
   opacity: calc(var(--halo) * .55);
 }
 html[data-base="coldlight"]::after { position: fixed; }
@@ -313,15 +310,14 @@ html[data-base="coldlight"]::after { position: fixed; }
 /* 玻璃面板：半透明 + 背透 + 边框微光；字仍压在深底上，对比不掉 */
 html[data-base="coldlight"] .card,
 html[data-base="coldlight"] .ui-card {
-  background: color-mix(in srgb, var(--panel) 76%, transparent);
-  backdrop-filter: blur(14px) saturate(1.4);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  border-color: color-mix(in srgb, var(--acc) 36%, var(--line));
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: color-mix(in srgb, var(--acc) 30%, var(--line));
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--acc) 16%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--acc) 10%, transparent),
-    0 14px 32px rgba(0, 0, 0, calc(var(--depth) * .38)),
-    0 0 28px color-mix(in srgb, var(--acc) 14%, transparent);
+    inset 0 1px 0 color-mix(in srgb, var(--acc) 12%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--acc) 8%, transparent),
+    0 10px 24px rgba(0, 0, 0, calc(var(--depth) * .30));
 }
 html[data-base="coldlight"] .page-head h1 {
   text-shadow: 0 0 26px color-mix(in srgb, var(--acc) 32%, transparent);
@@ -331,7 +327,35 @@ html[data-base="coldlight"] .card::after {
   border: 1px solid color-mix(in srgb, var(--acc) 18%, transparent); border-radius: inherit;
 }
 html[data-base="coldlight"] .rail,
-html[data-base="coldlight"] .topbar { background: color-mix(in srgb, var(--panel) 62%, transparent); }
+html[data-base="coldlight"] .topbar {
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: var(--r);
+}
+html[data-base="coldlight"] .nav button,
+html[data-base="coldlight"] .search,
+html[data-base="coldlight"] .search-pop,
+html[data-base="coldlight"] .theme-btn { border-radius: var(--r); }
+html[data-base="coldlight"] .brand-mark {
+  border-radius: var(--r);
+  background: linear-gradient(135deg, var(--acc), var(--acc2));
+}
+html[data-base="coldlight"] .hero::after,
+html[data-base="coldlight"] .overview-hero::after,
+html[data-base="coldlight"] .periodic-hero::before,
+html[data-base="coldlight"] .periodic-hero::after {
+  border-radius: 0;
+  filter: none;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--acc2) 18%, transparent) 0, transparent 58%);
+}
+html[data-base="coldlight"] .hero,
+html[data-base="coldlight"] .overview-hero,
+html[data-base="coldlight"] .periodic-hero {
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  border-color: color-mix(in srgb, var(--acc) 30%, var(--line));
+}
 
 /* 等宽读数：编号、计数、页头眉题、表内数字 */
 html[data-base="coldlight"] .pill,
@@ -346,6 +370,53 @@ html[data-base="coldlight"] table th.n {
 }
 html[data-base="coldlight"] .page-head h1,
 html[data-base="coldlight"] .section-title h2 { letter-spacing: .06em; }
+html[data-base="coldlight"] .pill,
+html[data-base="coldlight"] .chip,
+html[data-base="coldlight"] .btn,
+html[data-base="coldlight"] .fold-hint,
+html[data-base="coldlight"] .task .tag,
+html[data-base="coldlight"] .kind-tabs button,
+html[data-base="coldlight"] .subject-tabs button,
+html[data-base="coldlight"] .group-tabs button,
+html[data-base="coldlight"] .logic-branch,
+html[data-base="coldlight"] .logic-tag,
+html[data-base="coldlight"] .ct-ladder span,
+html[data-base="coldlight"] .ct-mol { border-radius: var(--r); }
+html[data-base="coldlight"] .progress,
+html[data-base="coldlight"] .progress i { border-radius: 0; }
+html[data-base="coldlight"] .hero,
+html[data-base="coldlight"] .overview-hero,
+html[data-base="coldlight"] .periodic-hero,
+html[data-base="coldlight"] .periodic-stat,
+html[data-base="coldlight"] .pg-metric,
+html[data-base="coldlight"] .stat,
+html[data-base="coldlight"] .task,
+html[data-base="coldlight"] .flow .step,
+html[data-base="coldlight"] .tool-group,
+html[data-base="coldlight"] .method-card,
+html[data-base="coldlight"] .board-card,
+html[data-base="coldlight"] .tool-card,
+html[data-base="coldlight"] .ct-cat,
+html[data-base="coldlight"] .ct-el,
+html[data-base="coldlight"] .ans-card,
+html[data-base="coldlight"] .bibei-bar,
+html[data-base="coldlight"] .bibei-voice,
+html[data-base="coldlight"] .wb-figure,
+html[data-base="coldlight"] .brief-judge,
+html[data-base="coldlight"] .sec-card,
+html[data-base="coldlight"] .dash-block,
+html[data-base="coldlight"] .rec-card,
+html[data-base="coldlight"] .wb-fab,
+html[data-base="coldlight"] #wb-export-panel,
+html[data-base="coldlight"] select,
+html[data-base="coldlight"] input { border-radius: var(--r); }
+html[data-base="coldlight"] .check,
+html[data-base="coldlight"] .ct-dot { border-radius: 2px; }
+html[data-base="coldlight"] .brand-ver,
+html[data-base="coldlight"] .search-pop .type,
+html[data-base="coldlight"] .ct-eq,
+html[data-base="coldlight"] .ans-block > span,
+html[data-base="coldlight"] .ans-ans { border-radius: var(--r); }
 
 @media (prefers-reduced-motion: reduce) {
   [data-base="coldlight"] .page::after { animation: none; top: 30%; }
@@ -422,7 +493,7 @@ html[data-base="gemini"]::before { position: fixed; }
 [data-base="kraft"] .pill { border-radius: 0; }
 
 /* ---------- 2026-12-16 基底质感强化 ---------- */
-/* 冷光核：HUD 角标、双层蓝图网格、边界读数 */
+/* 冷光：HUD 角标、双层蓝图网格、边界读数 */
 html[data-base="coldlight"] body::before {
   opacity: calc(.22 + var(--grid) * .55);
   background-image:

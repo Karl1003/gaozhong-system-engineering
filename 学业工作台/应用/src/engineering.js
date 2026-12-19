@@ -1,8 +1,8 @@
 /* 守中致通 · 工程推进数据（build-engineering-status.mjs 生成，勿手改） */
 window.WB_ENGINEERING =
 {
-  "generatedAt": "2026-12-18",
-  "version": "4.21.0-M5D91",
+  "generatedAt": "2026-12-19",
+  "version": "4.22.0-M5D92",
   "gates": [
     {
       "id": "generated",
@@ -23,7 +23,7 @@ window.WB_ENGINEERING =
       "name": "模块契约",
       "cmd": "python scripts/check-engineering-contract.py",
       "purpose": "每个模块 source/style/data/acceptance 齐全且文件存在",
-      "pass": 63,
+      "pass": 67,
       "fail": 0,
       "ok": true
     },

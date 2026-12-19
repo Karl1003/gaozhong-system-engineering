@@ -35,7 +35,7 @@
   var ACTIVE_BASES = BASES.filter(function (b) { return b.tier === 'core'; });
   function baseOf(k) {
     for (var i = 0; i < BASES.length; i++) if (BASES[i].k === k) return BASES[i];
-    return BASES[0] || { k: 'coldlight', n: '冷光核', c: '#48d6b0', d: '', doc: '', recipe: [] };
+    return BASES[0] || { k: 'coldlight', n: '冷光', c: '#48d6b0', d: '', doc: '', recipe: [] };
   }
   var SKELS = [['none', '基底自带'], ['ai', 'AI 原生骨架']];
   /* 三档字体：id 与 config/fonts-catalog.json 对应；契约与 @font-face 在 config/fonts.css */

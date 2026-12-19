@@ -399,9 +399,12 @@ function handleAction(el){
     speakTpl(t);
     return;
   }
+  if (action === 'speak-selection') {
+    readSelection();
+    return;
+  }
   if (action === 'stop-speak') {
-    try { window.speechSynthesis.cancel(); } catch (e) {}
-    toast('已停');
+    stopSpeaking();
     return;
   }
   if (action === 'bibei-filter') {

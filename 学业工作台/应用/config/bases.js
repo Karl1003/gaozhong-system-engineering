@@ -6,21 +6,21 @@
    改基底口径只改这里；settings.js 只读不写，闸门 scripts/check-bases.mjs 机检。 */
 window.WB_BASES = [
   {
-    id: 'coldlight', name: '冷光核', c: '#48d6b0', tier: 'core', feature: null, semantic: '核心',
-    doctrine: '四条血脉合成：战术 HUD 刻度栅格主导、工程蓝图网格线稿打底、极光冷色辉光收敛、维度层叠纵深压阵。',
+    id: 'coldlight', name: '冷光', c: '#48d6b0', tier: 'core', feature: null, semantic: '核心',
+    doctrine: '工程控制舱：直角切角、刻度切线、等宽读数、分层接缝，冷蓝青辉光只收在边廓与读数窗口。',
     spec: [
-      '极光冷色辉光铺在深空底，低亮度收敛，正文落在高对比面板上',
-      'HUD 角标、刻度线与等宽读数成组出现，四角刻度贴近容器边界',
-      '蓝图网格与标注线用青白线稿，主网格 200px、细网格 40px 双层叠印',
-      '卡片带层间描边、角部切线与纵深投影，层级差随 --depth 加深'
+      '面板走直角与切角，接缝、焊缝、导轨、编号铭牌和刻度成组出现，避免软圆片感',
+      '蓝图双层网格与引导线用青白直线稿，读数使用等宽数字与仪表轮廓',
+      '分层纵深靠描边、内层切线和投影，辉光只压在边廓、角标和读数区',
+      '三维纵深仅限门厅、总览英雄区与卡片墙，表格、长列表和题库保持平面'
     ],
     recipe: [
-      { style: '极光', share: 25, role: '承载氛围辉光' },
-      { style: '战术 HUD', share: 35, role: '承载读数与角标' },
-      { style: '工程蓝图', share: 25, role: '承载网格与标注' },
-      { style: '维度层叠', share: 15, role: '承载纵深投影' }
+      { style: '极光', share: 20, role: '承载收敛边廓冷光' },
+      { style: '战术 HUD', share: 40, role: '承载直角读数、刻度与角标' },
+      { style: '工程蓝图', share: 25, role: '承载直线网格与标注引线' },
+      { style: '维度层叠', share: 15, role: '承载分层接缝与纵深投影' }
     ],
-    font: 'sans-mono', radius: '4px', borderW: '1px', shadow: 'layered', motif: 'hud-grid'
+    font: 'sans-mono', radius: '2px', borderW: '1px', shadow: 'layered', motif: 'hud-grid'
   },
   {
     id: 'paper', name: '纸', c: '#1a1a1a', tier: 'archived', feature: 'paper-reading', semantic: '护眼清晰',
@@ -41,20 +41,20 @@ window.WB_BASES = [
   },
   {
     id: 'soviet', name: '苏维埃波', c: '#b23a2b', tier: 'core', feature: null, semantic: '强调情绪',
-    doctrine: '构成主义版面：硬边块面与斜切几何，海报网格对齐标题编号，粗排版压角，红黑米白三色套色。',
+    doctrine: '构成主义海报：硬边块面、斜切几何、粗排版压角，红黑米白套色；朴素团结、集体劳动的纪念性落在行列条纹、红旗、火炬、麦穗环、齿轮与星标里，长段正文落在纸面或深底。',
     spec: [
-      '构成主义硬边直角块面承载标题与卡片，斜切几何形压在角上',
-      '海报网格把标题、编号、列表对齐到同一栅格',
-      '粗排版用超大字号压编号与眉标，字重保持 800',
-      '红黑米白三色套色，块面之间以粗横线分隔'
+      '直角边框与斜切块面承担标题、编号和分组，红块只放标题、标签与状态',
+      '海报网格对齐标题编号，粗黑字体保持 800 字重与紧凑行距',
+      '红底文字使用米白高对比，长段正文落在纸面或深底',
+      '星标、麦穗环、齿轮、锤镰、红旗、火炬与行列条纹只作边角母题，保持二维硬边海报'
     ],
     recipe: [
       { style: '构成主义', share: 35, role: '承载硬边块面与斜切几何' },
       { style: '海报网格', share: 20, role: '承载标题编号对齐' },
       { style: '粗排版', share: 25, role: '承载字号与字重' },
-      { style: '红黑套色', share: 20, role: '承载三色块面与粗横线' }
+      { style: '圆弧母题', share: 20, role: '承载麦穗弧、饰带与星标' }
     ],
-    font: 'grotesk', radius: '0', borderW: '2px', shadow: 'none', motif: 'diagonal-block'
+    font: 'grotesk', radius: '0', borderW: '2px', shadow: 'none', motif: 'angular-block-arc'
   },
   {
     id: 'glass', name: '自然', c: '#3aa0ff', tier: 'archived', feature: null, semantic: '有机与材质',
@@ -88,7 +88,7 @@ window.WB_BASES = [
       { style: '等宽数字', share: 30, role: '承载数字对位与读数' },
       { style: '复写纸分层', share: 20, role: '承载叠边与浅底色' }
     ],
-    font: 'sans-mono', radius: '2px', borderW: '1px', shadow: 'none', motif: 'hairline-table'
+    font: 'sans-mono', radius: '0px', borderW: '1px', shadow: 'none', motif: 'hairline-table'
   },
   {
     id: 'kraft', name: '牛皮', c: '#8c3f2b', tier: 'archived', feature: null, semantic: '复古',

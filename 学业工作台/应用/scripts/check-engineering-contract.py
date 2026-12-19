@@ -146,6 +146,26 @@ def main() -> int:
     ok(not residue, "转换测试残留已清", str(residue[:2]))
     ok(not (ROOT / ".git").exists(), "空 .git 已移除")
 
+    lines_path = APP / "contracts" / "line-integration.json"
+    ok(lines_path.exists(), "线路接入契约存在")
+    if lines_path.exists():
+        li = json.loads(read(lines_path))
+        ok(li.get("schema") == "line-integration/v1", "线路接入契约 schema")
+        line_ids = {x.get("id") for x in li.get("lines", [])}
+        ok({"content", "human", "resource", "architecture"} <= line_ids, "四条线接入声明完整", str(sorted(line_ids)))
+        bad = []
+        for ln in li.get("lines", []):
+            if not ln.get("gates") or not ln.get("surface"):
+                bad.append(f"{ln.get('id')}:missing-surface-or-gate")
+            for raw in ln.get("entry", []):
+                probe = raw.split("*", 1)[0].rstrip("/")
+                if not probe or not (ROOT / probe).exists():
+                    bad.append(f"{ln.get('id')}:{raw}")
+            for d in ln.get("deliverables", []):
+                if not (ROOT / "收件箱" / str(d.get("id", ""))).exists():
+                    bad.append(f"{ln.get('id')}:inbox/{d.get('id')}")
+        ok(not bad, "线路入口与交付包均可定位", "; ".join(bad[:5]))
+
     tool_index = json.loads(read(ROOT / "content" / "indexes" / "tool-index.json"))
     tool_count = len(tool_index.get("tools", []))
     ok(tool_count == 17, "工具 canonical 计数为 17", f"tool-index={tool_count}")

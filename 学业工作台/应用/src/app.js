@@ -52,12 +52,10 @@ function loadTasks(){
 }
 function saveTasks(){ try { localStorage.setItem(TASK_KEY, JSON.stringify(state.tasks)); } catch(e){} }
 
-                                        
 const PERIODIC = DATA.periodic || {elements:[], categories:[]};
 const PERIODIC_BY_Z = new Map((PERIODIC.elements || []).map(e => [e.z, e]));
 const PERIODIC_CAT = Object.fromEntries((PERIODIC.categories || []).map(c => [c.id, c]));
 
-                              
 function hexA(hex, a){
   const h = String(hex || '#94a3b8').replace('#','');
   const n = h.length === 3 ? h.split('').map(x => x + x).join('') : h;
@@ -382,9 +380,7 @@ function toggleTheme(){
   if (state.knowledgeSub) render();
 }
 
-                       
 
-                       
 function boardCard(b){
   const pinned = state.pins.includes('b:'+b.id);
   return `<div class="card hover board-card ${state.boardFocus===b.id?'focus':''}" style="position:relative">
@@ -989,7 +985,6 @@ function openShortcutManager(){
     <p>只把真正要用的入口放到总览。产品、六科、知识板块、工具和法依程式板块都可以单独开关，不改动原页面。</p>
     <div class="pin-manager-summary"><b id="pinManagerCount">${state.pins.length}</b> 项已固定在总览</div>
     <div class="pin-group"><div class="pin-group-head"><h3>三个产品</h3><span>产品级入口</span></div><div class="pin-group-grid">${productRows}</div></div>
-    
     <div class="pin-group"><div class="pin-group-head"><h3>解行相应 · ${COUNT.boards} 板块</h3><span>知识板块 · ${COUNT.boards}</span></div>${knowledgeGroups}</div>
     <div class="pin-group"><div class="pin-group-head"><h3>巧传成范</h3><span>工具 · ${COUNT.tools}</span></div>${toolGroups}</div>
     <div class="pin-group"><div class="pin-group-head"><h3>法依程式</h3><span>建设板块 · 7</span></div><div class="pin-group-grid">${buildRows}</div></div>
@@ -1109,8 +1104,7 @@ function openBuildTable(dom){
   }, 90);
 }
 
-                    
-const SEARCH_TYPE_ORDER = {视图:0, 元素:1, 任务:2, 板块:3, 方法:4, 工具:5, 表:6, 知识卡:7};
+const SEARCH_TYPE_ORDER = {视图:0, 入口:0, 速记:2, 元素:1, 任务:2, 板块:3, 方法:4, 工具:5, 表:6, 知识卡:7};
 const VIEW_SEARCH = [
   {type:'视图', title:'今日', meta:'任务与进度', view:'today'},
   {type:'视图', title:'方法', meta:`${COUNT.methods} 条方法`, view:'methods'},
@@ -1121,6 +1115,7 @@ const VIEW_SEARCH = [
   {type:'视图', title:'法依程式', meta:`法依程式 · ${COUNT.buildBoards} 板块 · ${COUNT.buildTables} 表`, view:'build'},
   {type:'视图', title:'状态', meta:'健康与内容债', view:'status'}
 ];
+VIEW_SEARCH.push({type:'视图', title:'学情 · 周报', meta:'学习驾驶舱 · 周报导入 · 六科看板', view:'progress'}, {type:'视图', title:'速记', meta:'今日速记 · 待补录 · 复制给 AI', view:'today'}, {type:'入口', title:'必背', meta:'语文必背篇目 · 朗读 · 已背', action:'open-recite'});
 function buildSearch(){
   const items = [];
   (DATA.cards || []).forEach(c => items.push({type:'知识卡', title:c.title, meta:`${c.subject} · ${c.board} · ${c.id}`, view:'knowledge', cardId:c.id, boardId:c.bid}));
@@ -1150,6 +1145,7 @@ function searchHits(q){
   const items = [
     ...VIEW_SEARCH,
     ...state.tasks.map(t => ({type:'任务', title:t.title, meta:`${t.done?'已完成':'进行中'} · ${t.minutes||15} 分钟`, view:'today', taskId:t.id, note:t.note||''})),
+    ...((window.WB && WB.quickNotes && WB.quickNotes.list) ? WB.quickNotes.list() : []).map(n => ({type:'速记', title:String(n.text||'').replace(/\s+/g,' ').slice(0,36), meta:`${n.done?'已补录':'待补录'} · 今日速记`, view:'today', note:String(n.text||'')})),
     ...SEARCH
   ];
   return items
@@ -1190,6 +1186,10 @@ function runSearchHit(i){
   document.getElementById('searchPop').classList.remove('show');
   if (x.type === '视图') {
     navigate(x.view);
+  } else if (x.type === '入口' && x.action === 'open-recite') {
+    handleAction({dataset:{action:'open-recite', title:''}});
+  } else if (x.type === '速记') {
+    navigate('today');
   } else if (x.type === '元素') {
     navigate('periodic'); openElement(x.z);
   } else if (x.type === '任务') {
@@ -1209,7 +1209,6 @@ function runSearchHit(i){
   }
 }
 
-                    
 document.addEventListener('click', e => {
   const nav = e.target.closest('[data-nav]');
   if (nav) {
@@ -1221,7 +1220,6 @@ document.addEventListener('click', e => {
   if (e.target.id === 'drawer') closeDrawer();
 });
 
-                    
 document.getElementById('globalSearch').addEventListener('input', e => { state.q = e.target.value; state.searchIndex = -1; renderSearch(state.q); });
 document.addEventListener('input', e => {
   if (e.target.id === 'periodicSearch') {

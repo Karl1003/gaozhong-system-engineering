@@ -13,23 +13,60 @@
   border: var(--bw) solid var(--line); border-radius: 0; box-shadow: none;
 }
 
-/* 标题区：45° 斜切色块承载 */
+/* 标题区：页头斜切红块，卡片标题只用红色竖杠，避免长段正文压红底 */
 [data-base="soviet"] .page-head,
 [data-base="soviet"] .section-title { position: relative; isolation: isolate; }
-[data-base="soviet"] .page-head::before,
-[data-base="soviet"] .section-title::before {
+[data-base="soviet"] .page-head::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: var(--acc);
   clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
   pointer-events: none;
 }
-[data-base="soviet"] .page-head h1,
-[data-base="soviet"] .section-title h2 {
-  font-weight: 800; letter-spacing: .06em; line-height: 1.15; color: var(--on);
+[data-base="soviet"] .section-title::before {
+  content: ""; position: absolute; inset: 0 auto auto 0; width: 6px; z-index: -1;
+  background: var(--acc);
+  pointer-events: none;
 }
-[data-base="soviet"] .section-title p { color: color-mix(in srgb, var(--on) 78%, transparent); }
+[data-base="soviet"] .page-head::after {
+  content: ""; position: absolute; right: 24px; top: 50%; width: 72px; height: 72px;
+  border: 2px solid color-mix(in srgb, var(--on) 38%, transparent);
+  border-top-color: transparent; border-left-color: transparent;
+  border-radius: 50% !important; transform: translateY(-50%) rotate(-28deg);
+  opacity: .65; pointer-events: none;
+}
+[data-base="soviet"] .hero,
+[data-base="soviet"] .overview-hero,
+[data-base="soviet"] .periodic-hero {
+  border: var(--bw) solid var(--line);
+  background: var(--panel);
+}
+[data-base="soviet"] .overview-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--tx) 10%, transparent) 0 2px, transparent 2px 18px);
+  opacity: .12; pointer-events: none;
+}
+[data-base="soviet"] .overview-hero::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 96px; height: 96px;
+  background: linear-gradient(135deg, transparent 49%, var(--acc) 50%);
+  border-radius: 0 !important; opacity: .85; pointer-events: none;
+}
+[data-base="soviet"] .overview-copy,
+[data-base="soviet"] .overview-stats { position: relative; z-index: 1; }
+[data-base="soviet"] .overview-stat { border: var(--bw) solid var(--line); background: var(--panel); }
+[data-base="soviet"] .page-head h1,
+[data-base="soviet"] .page-head .kicker,
+[data-base="soviet"] .page-head .sub { color: var(--on); }
+[data-base="soviet"] .section-title h2 {
+  font-weight: 800; letter-spacing: .06em; line-height: 1.15; color: var(--tx);
+}
+[data-base="soviet"] .section-title p { color: var(--tx2); }
 [data-base="soviet"] .section-title h2::before {
-  color: var(--on); font-family: var(--mono, var(--f-mono, ui-monospace, monospace));
+  color: var(--acc); font-family: var(--mono, var(--f-mono, ui-monospace, monospace));
+}
+[data-base="soviet"] .section-title h2::after {
+  content: ""; display: inline-block; width: 11px; height: 11px; margin-left: 10px;
+  background: var(--acc);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
 }
 
 /* 编号与眉标：等宽字族压角 */
@@ -63,7 +100,7 @@
 [data-base="soviet"] .pill { transition: none; }
 
 /* 海报网格：标题、编号、列表对齐到同一栅格；粗排版压角 */
-[data-base="soviet"] .section-title { gap: 14px; }
+[data-base="soviet"] .section-title { gap: 14px; padding-left: 12px; }
 [data-base="soviet"] table th,
 [data-base="soviet"] table td { padding-left: 10px; }
 [data-base="soviet"] .pill { letter-spacing: .1em; }
@@ -322,10 +359,10 @@ body[data-theme="dark"] .wb-soviet.method-of-day {
   letter-spacing: .12em;
 }
 
-/* ---------- 2026-12-16 黑红套色与全直角修正 ---------- */
-[data-base="soviet"] *,
-[data-base="soviet"] *::before,
-[data-base="soviet"] *::after { border-radius: 0 !important; }
+/* ---------- 海报硬边：容器与控件直角；圆弧母题在装饰伪元素上显式保留 ---------- */
+[data-base="soviet"] :is(.card,.panel,.method-card,.rail,.topbar,.nav button,.search,.search-pop,.theme-btn,.brand-mark,.brand-ver,.hero,.pill,.btn,.stat,.task,.check,.task .tag,.progress,.flow .step,.tool-group,.board-card,.tool-card,.kind-tabs button,.subject-tabs button,.group-tabs button,.ct-cat,.ct-el,.ct-ladder span,.ct-mol,.ct-eq,.ans-card,.ans-block > span,.ans-ans,.bibei-bar,.bibei-voice,.wb-figure,.brief-judge,.sec-card,.dash-block,.rec-card,.wb-fab,#wb-export-panel,select,input,.ui-card,.ui-btn,.ui-tag,.ui-table),
+[data-base="soviet"] :is(.card,.panel,.method-card,.rail,.topbar,.nav button,.search,.search-pop,.theme-btn,.brand-mark,.brand-ver,.hero,.pill,.btn,.stat,.task,.check,.task .tag,.progress,.flow .step,.tool-group,.board-card,.tool-card,.kind-tabs button,.subject-tabs button,.group-tabs button,.ct-cat,.ct-el,.ct-ladder span,.ct-mol,.ct-eq,.ans-card,.ans-block > span,.ans-ans,.bibei-bar,.bibei-voice,.wb-figure,.brief-judge,.sec-card,.dash-block,.rec-card,.wb-fab,#wb-export-panel,select,input,.ui-card,.ui-btn,.ui-tag,.ui-table)::before,
+[data-base="soviet"] :is(.card,.panel,.method-card,.rail,.topbar,.nav button,.search,.search-pop,.theme-btn,.brand-mark,.brand-ver,.hero,.pill,.btn,.stat,.task,.check,.task .tag,.progress,.flow .step,.tool-group,.board-card,.tool-card,.kind-tabs button,.subject-tabs button,.group-tabs button,.ct-cat,.ct-el,.ct-ladder span,.ct-mol,.ct-eq,.ans-card,.ans-block > span,.ans-ans,.bibei-bar,.bibei-voice,.wb-figure,.brief-judge,.sec-card,.dash-block,.rec-card,.wb-fab,#wb-export-panel,select,input,.ui-card,.ui-btn,.ui-tag,.ui-table)::after { border-radius: 0 !important; }
 
 html[data-base="soviet"] body {
   --blue:var(--acc); --teal:var(--acc2); --amber:var(--acc); --violet:var(--tx); --rose:var(--acc);
@@ -347,9 +384,12 @@ html[data-base="soviet"][data-theme="night"] body { background-image: none; }
 }
 [data-base="soviet"] .section-title::before {
   clip-path: none;
+  inset: 0 auto auto 0;
+  width: 6px;
   background: var(--acc);
-  border-right: 6px solid var(--tx);
+  border-right: 0;
 }
+[data-base="soviet"] .page-head::after { border-radius: 50% !important; }
 [data-base="soviet"] .card::after { width: 44px; height: 44px; }
 
 [data-base="soviet"] .pill.teal,

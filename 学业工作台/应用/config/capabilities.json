@@ -1,7 +1,7 @@
 {
   "schema": "workbench/capability-registry/v1",
-  "generated": "2026-12-18",
-  "version": "4.17.0-M5D87",
+  "generated": "2026-12-19",
+  "version": "4.22.0-M5D92",
   "counts": {
     "modules": 18,
     "zones": 3,
@@ -11,8 +11,8 @@
     "styles": 18,
     "skins": 0,
     "sharedApis": 8,
-    "skills": 24,
-    "projectSkills": 30,
+    "skills": 25,
+    "projectSkills": 32,
     "workflows": 9
   },
   "content": {
@@ -554,6 +554,12 @@
       "accept": "打包完成 PASS / FAIL 0，生成 zip 与 manifest.json"
     },
     {
+      "id": "academic.terms",
+      "name": "学术术语与简写台账",
+      "kind": "method",
+      "accept": "生成候选术语台账；条目保留本地来源行号，待审包与隔离区不得写成已验证结论"
+    },
+    {
       "id": "release.sanitize",
       "name": "发布脱敏",
       "kind": "gate",
@@ -579,6 +585,11 @@
     }
   ],
   "projectSkills": [
+    {
+      "id": "academic-terms",
+      "name": "academic-terms",
+      "description": "高中六科学术语、英文对照、标准缩写、化学式与单位符号的本地查询与候选台账：区分规范术语、学科缩写、化学式、单位符号、英语词表和个人速记；记笔记、整理概念卡或核对学科表达时使用。不负责符号乱码修复、下标规范化和 OCR 脚注处理。"
+    },
     {
       "id": "ai-workflow-engineering",
       "name": "ai-workflow-engineering",
@@ -607,22 +618,22 @@
     {
       "id": "platform-library-lookup",
       "name": "platform-library-lookup",
-      "description": "跨平台资源检索：一条命令在 数据收集\\技能库（799 个技能索引）与 豆包/搭子/千问/Qoder/Trae CN 平台资源库的工作台、包、映射、实现原理与架构模板中按关键词查找可用技能与参考资料。工程搭建前要找技能、找模板、找平台参考资料…"
+      "description": "跨平台资源检索：一条命令在 数据收集\\技能库（835 个技能索引）与 豆包/搭子/千问/Qoder/Trae CN/WorkBuddy 平台资源库的工作台、包、映射、实现原理与架构模板中按关键词查找可用技能与参考资料。工程搭建前要找技能、找…"
     },
     {
       "id": "platform-resource-archivist",
       "name": "platform-resource-archivist",
-      "description": "智能体平台资源深挖归档：把一个 AI 办公/智能体平台（豆包工作、千问办公、Claude Code、Cursor 等）的客户端安装包、运行时包、技能、插件、工作台目录、官方文档、公开报道与源码，采集成分层、可校验、可交接的离线资源库，并生成…"
+      "description": "智能体平台资源深挖归档：把一个 AI 办公/智能体平台（豆包工作、千问办公、百度搭子、Qoder、Trae CN、WorkBuddy 等）的客户端安装包、运行时包、技能、插件、工作台目录、官方文档、公开报道与源码，采集成分层、可校验、可交接…"
     },
     {
       "id": "platform-skill-craft",
       "name": "platform-skill-craft",
-      "description": "经验转化为 skill 的编写与跨平台适配规范：把一次任务经验或三平台资源库里的做法沉淀成项目 Skill（什么该做成 skill、SKILL.md 写法、脚本/参考件放置、校验打包、名册登记、豆包/千问/搭子的工具差异替换）。用户说“做成…"
+      "description": "经验转化为 skill 的编写与跨平台适配规范：把一次任务经验或多平台资源库里的做法沉淀成项目 Skill（什么该做成 skill、SKILL.md 写法、脚本/参考件放置、校验打包、名册登记、豆包/千问/搭子/Qoder/Trae/Wor…"
     },
     {
       "id": "platform-workbench-blueprint",
       "name": "platform-workbench-blueprint",
-      "description": "跨平台工作台搭建蓝图：吸收豆包工作、千问办公、百度搭子、Qoder、Trae CN 五个平台的工作台机制与学业工作台映射经验，在新建或改造工作台（新场景、新模块、新首页/入口、技能+插件+偏好指令装配）时给出四层结构与验收清单。用户要做工作…"
+      "description": "跨平台工作台搭建蓝图：吸收豆包工作、千问办公、百度搭子、Qoder、Trae CN、WorkBuddy 六个平台的工作台机制与学业工作台映射经验，在新建或改造工作台（新场景、新模块、新首页/入口、技能+插件+偏好指令装配）时给出四层结构与验…"
     },
     {
       "id": "principle-engineering",
@@ -718,6 +729,11 @@
       "id": "workbench-fx",
       "name": "workbench-fx",
       "description": "学业工作台的视觉与交互层改动：三维视差、光标特效、昼夜主题同步、工具悬浮窗、动效降级。当用户说「不够科幻」「层深不够」「光标没有动效」「视差看不出来」「巧传成范不跟昼夜」「独立窗口怎么跳浏览器了」「悬浮窗」或要改 depth.css / c…"
+    },
+    {
+      "id": "workbench-layout",
+      "name": "workbench-layout",
+      "description": "学业工作台前端布局与 X/Y/Z 层深核查：三栏栅格、侧栏/右栏吸顶、断点防溢出、z-index 分层、冷光核三维纵深与苏维埃波二维海报边界。当用户说布局、三轴、X 轴 Y 轴 Z 轴、面板层深、侧栏/右栏、吸顶、栅格错位、卡片重叠、冷光三…"
     },
     {
       "id": "workflow-automation",

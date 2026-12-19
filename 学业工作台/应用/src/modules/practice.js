@@ -28,18 +28,31 @@
       .join('');
   }
 
+  const scriptLoads = new Map();
+
   function loadScript(doc, src) {
-    return new Promise(function (resolve, reject) {
-      const old = Array.prototype.find.call(doc.querySelectorAll('script[data-pr-src]'), function (s) { return s.getAttribute('data-pr-src') === src; });
-      if (old) return resolve();
+    const old = Array.prototype.find.call(doc.querySelectorAll('script[data-pr-src]'), function (s) { return s.getAttribute('data-pr-src') === src; });
+    if (old && old.dataset.prLoaded) return Promise.resolve();
+    const pending = scriptLoads.get(src);
+    if (pending) return pending;
+
+    const promise = new Promise(function (resolve, reject) {
       const s = doc.createElement('script');
       s.src = src + '?v=' + encodeURIComponent((doc.defaultView && doc.defaultView.APP_VERSION) || '0');
       s.async = true;
       s.setAttribute('data-pr-src', src);
-      s.onload = function () { resolve(); };
-      s.onerror = function () { reject(new Error('load ' + src)); };
+      s.onload = function () {
+        old.dataset.prLoaded = '1';
+        resolve();
+      };
+      s.onerror = function () {
+        scriptLoads.delete(src);
+        reject(new Error('load ' + src));
+      };
       doc.head.appendChild(s);
     });
+    scriptLoads.set(src, promise);
+    return promise;
   }
 
   function ensureKatex(doc) {
@@ -118,6 +131,7 @@
       source: (store.last && store.last.source) || 'gk2026-hb',
       subject: (store.last && store.last.subject) || 'SX',
       method: '',
+      filter: '',
       idx: 0,
       selected: [],
       phase: 'idle',
@@ -134,10 +148,35 @@
     writeStore(st.doc, st.store);
   }
 
-  function filtered(st) {
+  function baseFiltered(st) {
     const items = (st.bank && st.bank.items) || [];
     if (st.source !== 'guide' || !st.method) return items;
     return items.filter(function (x) { return x.methodNo === st.method; });
+  }
+
+  function filtered(st) {
+    const items = baseFiltered(st);
+    if (!st.filter) return items;
+    return items.filter(function (x) {
+      const d = st.store.done[x.id] || '';
+      if (st.filter === 'unseen') return !d;
+      if (st.filter === 'wrong') return d === 'wrong';
+      return true;
+    });
+  }
+
+  function groupStats(st) {
+    const counts = { right: 0, wrong: 0, viewed: 0, unseen: 0 };
+    baseFiltered(st).forEach(function (x) {
+      const d = st.store.done[x.id] || '';
+      if (d === 'right') counts.right += 1;
+      else if (d === 'wrong') counts.wrong += 1;
+      else if (d === 'viewed') counts.viewed += 1;
+      else counts.unseen += 1;
+    });
+    const answered = counts.right + counts.wrong;
+    counts.rate = answered ? Math.round(counts.right / answered * 100) + '%' : '—';
+    return counts;
   }
 
   function current(st) {
@@ -260,9 +299,11 @@
     const subjects = subjectList(st);
     const cur = current(st);
     const item = cur && cur.item;
-    const totalDone = Object.keys(st.store.done).length;
+    const doneVals = Object.keys(st.store.done).map(function (k) { return st.store.done[k]; });
+    const totalPracticed = doneVals.filter(function (v) { return v === 'right' || v === 'wrong'; }).length;
+    const base = baseFiltered(st);
     const list = cur ? cur.list : [];
-    const doneInList = list.filter(function (x) { return st.store.done[x.id]; }).length;
+    const stats = groupStats(st);
     const hasGuide = st.source === 'guide';
     const head = `<section class="page pr-page">
       <div class="pr-head">
@@ -279,14 +320,15 @@
           return `<button class="pr-chip${c === st.subject ? ' is-on' : ''}" data-pr-act="subject" data-subject="${c}" role="tab" aria-selected="${c === st.subject}">${esc(SUBJECT_NAME[c] || c)}</button>`;
         }).join('')}</div>
         ${hasGuide ? `<label class="pr-select"><span>方法</span><select data-pr-act="method">${methodOptions(st, ctx)}</select></label>` : ''}
-        <div class="pr-progress"><span>本组已练 <b>${doneInList}</b> / ${list.length}</span><span>累计已练 <b>${totalDone}</b> / ${counts.total || quiz.count || 0}</span></div>
+        <label class="pr-select"><span>筛选</span><select data-pr-act="filter"><option value=""${!st.filter ? ' selected' : ''}>全部（${base.length}）</option><option value="unseen"${st.filter === 'unseen' ? ' selected' : ''}>只看未做（${stats.unseen}）</option><option value="wrong"${st.filter === 'wrong' ? ' selected' : ''}>只看待巩固（${stats.wrong}）</option></select></label>
+        <div class="pr-progress"><span>本组已练 <b>${stats.right + stats.wrong}</b> / ${base.length}${st.filter ? ' · 当前 ' + list.length + ' 题' : ''}</span><span>答对 <b>${stats.right}</b> · 答错 <b>${stats.wrong}</b> · 答对率 <b>${stats.rate}</b></span><span>累计已练 <b>${totalPracticed}</b> / ${counts.total || quiz.count || 0}</span></div>
       </div>`;
 
     if (st.loading && !item) {
       return head + `<div class="card pr-loading">正在加载 ${esc(SUBJECT_NAME[st.subject] || st.subject)} 题库…</div></section>`;
     }
     if (!item) {
-      return head + `<div class="card pr-loading">这个来源暂时没有可显示的题目。</div></section>`;
+      return head + `<div class="card pr-loading">${st.filter ? '当前筛选下没有题目，换一个筛选看看。' : '这个来源暂时没有可显示的题目。'}</div></section>`;
     }
     const kindLabel = item.kind === 'choice' ? '单项选择' : item.kind === 'multi' ? '多项选择' : item.kind === 'subjective' ? (item.type || '主观题') : item.kind === 'example' ? '方法例题' : '教材习题';
     const metaBits = [kindLabel];
@@ -313,6 +355,10 @@
           <button class="btn ghost small" data-pr-act="prev"${st.idx === 0 ? ' disabled' : ''}>上一题</button>
           <span>${st.idx + 1} / ${list.length}</span>
           <button class="btn ghost small" data-pr-act="next"${st.idx >= list.length - 1 ? ' disabled' : ''}>下一题</button>
+        </div>
+        <div class="pr-nav-row">
+          <label class="pr-jump"><span>跳至</span><input type="number" min="1" max="${list.length}" value="${st.idx + 1}" data-pr-jump aria-label="跳至第几题"> / ${list.length}</label>
+          <button class="btn ghost small" data-pr-act="jump">跳题</button>
         </div>
         <p class="pr-note">${hasGuide ? '导引例题为 OCR 转录，公式或图形以原页/原书为准。' : item.kind === 'exercise' ? '教材原题为 OCR 摘录，可能缺少公式或图形，答案以课本为准。' : '高考真题含原卷答案与解析，选择题可提交判定。'}</p>
       </div>
@@ -389,12 +435,14 @@
       if (act === 'source') {
         st.source = t.getAttribute('data-source');
         st.method = '';
+        st.filter = '';
         resetQuestion(st);
         loadCurrent(root, ctx);
         return;
       }
       if (act === 'subject') {
         st.subject = t.getAttribute('data-subject');
+        st.filter = '';
         resetQuestion(st);
         loadCurrent(root, ctx);
         return;
@@ -446,6 +494,21 @@
         paint(root, ctx);
         return;
       }
+      if (act === 'jump') {
+        const inp = root.querySelector('[data-pr-jump]');
+        const n = inp ? parseInt(inp.value, 10) : NaN;
+        if (!isNaN(n)) {
+          const cur = current(st);
+          const total = cur ? cur.list.length : 0;
+          st.idx = Math.max(0, Math.min(n - 1, total - 1));
+          st.selected = [];
+          st.phase = 'idle';
+          st.revealed = {};
+          saveLast(st);
+          paint(root, ctx);
+        }
+        return;
+      }
       if (act === 'prev' || act === 'next') {
         st.idx += act === 'next' ? 1 : -1;
         st.selected = [];
@@ -463,6 +526,22 @@
       saveLast(st);
       paint(root, ctx);
     }
+    if (ev.target && ev.target.getAttribute && ev.target.getAttribute('data-pr-act') === 'filter') {
+      st.filter = ev.target.value || '';
+      resetQuestion(st);
+      saveLast(st);
+      paint(root, ctx);
+    }
+    if (ev.target && ev.target.hasAttribute && ev.target.hasAttribute('data-pr-jump')) {
+      const n = parseInt(ev.target.value, 10);
+      const cur = current(st);
+      if (!isNaN(n) && cur) {
+        st.idx = Math.max(0, Math.min(n - 1, cur.list.length - 1));
+        resetQuestion(st);
+        saveLast(st);
+        paint(root, ctx);
+      }
+    }
   }
 
   function mount(root, ctx) {
@@ -473,7 +552,8 @@
     if (root._prChange) root.removeEventListener('change', root._prChange);
     root._prHandler = function (ev) { handle(root, ctx, ev); };
     root._prChange = function (ev) {
-      if (ev.target && ev.target.getAttribute && ev.target.getAttribute('data-pr-act') === 'method') handle(root, ctx, ev);
+      const act = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-pr-act');
+      if (act === 'method' || act === 'filter' || (ev.target && ev.target.hasAttribute && ev.target.hasAttribute('data-pr-jump'))) handle(root, ctx, ev);
     };
     root.addEventListener('click', root._prHandler);
     root.addEventListener('change', root._prChange);

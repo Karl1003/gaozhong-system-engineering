@@ -1,7 +1,7 @@
 /* check-bases.mjs — 六基底语义机检
    判据：config/bases.js 六条；每条有 id/name/semantic/doctrine/spec/recipe 与五项差异字段；
    recipe ≥2 条、share 为整数且合计 100、style/role 非空；冷光配方含四条血脉；
-   doctrine/spec/recipe 零否定词；冷光核样式块不含紫粉渐变。 */
+   doctrine/spec/recipe 零否定词；冷光样式块不含紫粉渐变。 */
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -56,21 +56,21 @@ for (const b of bases) {
 const cold = bases.find((b) => b.id === 'coldlight');
 if (cold) {
   const styles = (cold.recipe || []).map((r) => r.style);
-  for (const s of COLD_STYLES) if (!styles.includes(s)) fails.push(`冷光核配方缺「${s}」`);
+  for (const s of COLD_STYLES) if (!styles.includes(s)) fails.push(`冷光配方缺「${s}」`);
 }
 if (!names.includes('自然')) fails.push('玻璃未改名「自然」');
 if (names.includes('玻璃')) fails.push('仍在用旧名「玻璃」');
 
-/* 冷光核样式块：不许紫粉渐变（品红/紫罗兰花色或带 purple/pink 关键词的渐变） */
+/* 冷光样式块：不许紫粉渐变（品红/紫罗兰花色或带 purple/pink 关键词的渐变） */
 const coldCss = (css.match(/\[data-base="coldlight"\][\s\S]*?(?=\[data-base="(?!coldlight)|$)/) || [''])[0];
 const hexes = coldCss.match(/#[0-9a-fA-F]{6}/g) || [];
 const magenta = hexes.filter((h) => {
   const r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), b = parseInt(h.slice(5, 7), 16);
   return r > 120 && b > 120 && g < r - 40 && g < b - 40;
 });
-if (magenta.length) fails.push(`冷光核样式含紫粉系颜色 ${magenta.length} 处：${magenta.slice(0, 3).join(' ')}`);
+if (magenta.length) fails.push(`冷光样式含紫粉系颜色 ${magenta.length} 处：${magenta.slice(0, 3).join(' ')}`);
 const purpleGrad = (coldCss.match(/gradient[^;]*?(purple|pink|#(?:[89a-f][0-9a-f]{2})[0-9a-f]{2}(?:[89a-f][0-9a-f]{2}))/gi) || []).length;
-if (purpleGrad) fails.push(`冷光核样式含紫粉渐变 ${purpleGrad} 处`);
+if (purpleGrad) fails.push(`冷光样式含紫粉渐变 ${purpleGrad} 处`);
 
 const recipeCount = bases.reduce((n, b) => n + (Array.isArray(b.recipe) ? b.recipe.length : 0), 0);
 
@@ -91,7 +91,7 @@ for (const f of tokenFiles) {
   if (bad.size) fails.push(`styles/${f} 里定义了基底令牌 ${[...bad].join(' ')}，越权（令牌只在 [data-base] 块）`);
 }
 
-console.log(`基底：${bases.length} 条（${names.join(' / ')}）；配方条目 ${recipeCount} 条；冷光核紫粉 ${magenta.length} 处；改名「自然」${names.includes('自然') ? 'OK' : 'FAIL'}；令牌越权扫描 ${tokenFiles.length} 份 css`);
+console.log(`基底：${bases.length} 条（${names.join(' / ')}）；配方条目 ${recipeCount} 条；冷光紫粉 ${magenta.length} 处；改名「自然」${names.includes('自然') ? 'OK' : 'FAIL'}；令牌越权扫描 ${tokenFiles.length} 份 css`);
 if (fails.length) {
   console.log(`check-bases：FAIL ${fails.length}\n - ${fails.join('\n - ')}`);
   process.exit(1);

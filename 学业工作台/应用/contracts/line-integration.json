@@ -1,0 +1,220 @@
+{
+  "schema": "line-integration/v1",
+  "updated": "2026-12-19",
+  "productRoot": "学业工作台",
+  "note": "各线只通过本表声明的入口接入学业工作台；未声明入口的交付只能停在收件箱或数据收集，不得直接改产品。",
+  "lines": [
+    {
+      "id": "content",
+      "name": "内容线",
+      "role": "事实源与学习内容供给",
+      "entry": [
+        "content/**",
+        "应用/scripts/build-map.mjs",
+        "应用/scripts/build-subview.mjs",
+        "应用/scripts/build-topics.mjs",
+        "应用/scripts/check-budget.mjs"
+      ],
+      "surface": [
+        "解行相应",
+        "学科页",
+        "专题矩阵",
+        "考试栏",
+        "真实题库",
+        "必背"
+      ],
+      "gates": [
+        "validate-content",
+        "check-topics",
+        "check-budget",
+        "check-engineering-contract"
+      ],
+      "deliverables": [
+        {
+          "id": "20261217-专题化内容架构",
+          "status": "integrated",
+          "note": "20 个 active 专题已进 content/topics 与知识页；U-96 实验室原型待拍板"
+        },
+        {
+          "id": "20261218-教材OCR复核",
+          "status": "audit-only",
+          "note": "8,185 条教材 OCR 问题清单，留在收件箱供内容线复核，不进产品"
+        },
+        {
+          "id": "20261218-工作台场景改进提案",
+          "status": "partial",
+          "note": "属人机连接线；I-02 题库筛选与统计、I-03 搜索入口已于 M5D92 接入，其余待排期"
+        }
+      ]
+    },
+    {
+      "id": "human",
+      "name": "人机连接线",
+      "role": "交互、页内助手、键盘与学习闭环",
+      "entry": [
+        "应用/src/assistant.js",
+        "应用/src/device-input.js",
+        "应用/src/store.js",
+        "应用/src/actions.js",
+        "应用/src/modules/today.js",
+        "应用/src/modules/practice.js",
+        "应用/styles/**"
+      ],
+      "surface": [
+        "总览",
+        "页内助手",
+        "真实题库",
+        "必背朗读",
+        "设置"
+      ],
+      "gates": [
+        "check-actions",
+        "check-modules",
+        "check-render",
+        "check-motion",
+        "check-engineering-contract"
+      ],
+      "deliverables": [
+        {
+          "id": "20261218-助手语音增强",
+          "status": "integrated",
+          "note": "assistant v0.4 与 asr 路由已合入"
+        },
+        {
+          "id": "20261218-助手学习直达",
+          "status": "integrated",
+          "note": "assistant v0.5 与提示词口令已合入"
+        },
+        {
+          "id": "20261218-真实设备互联",
+          "status": "integrated",
+          "note": "src/device-input.js 与 index.html 已合入"
+        },
+        {
+          "id": "20261218-人机交互与动效升级提案",
+          "status": "integrated",
+          "note": "动效/焦点补丁已合入"
+        },
+        {
+          "id": "20261218-工作台场景改进提案",
+          "status": "partial",
+          "note": "I-02/I-03 已接入；I-01 今日任务按天结算、I-04～I-14 待排期"
+        },
+        {
+          "id": "20261218-离线本地朗读方案",
+          "status": "integrated",
+          "note": "本机音色优先、分段顺序朗读、点读/读选中与当前段落高亮已入 store.js/actions.js"
+        },
+        {
+          "id": "20261218-音效与BGM使用方案",
+          "status": "pending-assets",
+          "note": "方案已定三层边界，素材与授权未齐，不接代码"
+        },
+        {
+          "id": "20261218-布局修复补丁建议",
+          "status": "pending",
+          "note": "R-01～R-07 建议件待按当前样式复核后并库"
+        },
+        {
+          "id": "20261218-双核心深度定稿",
+          "status": "integrated",
+          "note": "冷光口径、苏维埃波麦穗/弧线/星标母题与规范文案已落入 bases.js/styles/风格契约"
+        },
+        {
+          "id": "20261218-双核心深化二轮",
+          "status": "integrated",
+          "note": "冷光切角与读数、苏维埃波母题二轮已落入 bases.js/styles"
+        },
+        {
+          "id": "20261218-P1双核心局部特征方案",
+          "status": "integrated",
+          "note": "纸/台账降为 archived 局部特征，其余基底归档兼容"
+        }
+      ]
+    },
+    {
+      "id": "resource",
+      "name": "资源线",
+      "role": "原料、教材、配图与资产准入",
+      "entry": [
+        "content/exam/**",
+        "content/knowledge/**",
+        "应用/assets/figures/**",
+        "应用/assets/audio/**",
+        "应用/vendor/**"
+      ],
+      "surface": [
+        "教材原文",
+        "配图库",
+        "考试栏",
+        "必背朗读",
+        "致谢"
+      ],
+      "gates": [
+        "validate-content",
+        "check-payload",
+        "check-release-hygiene"
+      ],
+      "deliverables": [
+        {
+          "id": "20261217-教材PDF转MD方案",
+          "status": "integrated",
+          "note": "六册必修一/必修上教材 Markdown 已进教材子视图"
+        },
+        {
+          "id": "20261217-马维斯配图并库",
+          "status": "integrated",
+          "note": "133 张授权配图并入 figures.json 与 assets/figures"
+        },
+        {
+          "id": "20261218-开源辅助项目调研",
+          "status": "reference-only",
+          "note": "只作验收工具与后续依赖候选，不装运行时依赖"
+        },
+        {
+          "id": "20261217-语文必修下转MD",
+          "status": "deferred-scope",
+          "note": "必修下超出当前产品只做必修上/必修一的范围，留原料库"
+        },
+        {
+          "id": "20261218-音效与BGM使用方案",
+          "status": "pending-assets",
+          "note": "音频素材来源与授权待补，未入产品"
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "name": "架构与法治线",
+      "role": "契约、模块归属与跨平台接手",
+      "entry": [
+        "应用/contracts/**",
+        "应用/docs/**",
+        "../本地AGENTS/接管协议.md",
+        "../本地AGENTS/接手卡.json"
+      ],
+      "surface": [
+        "状态",
+        "法依程式",
+        "跨平台接手"
+      ],
+      "gates": [
+        "check-engineering-contract",
+        "check-paths",
+        "check-state"
+      ],
+      "deliverables": [
+        {
+          "id": "20261211-架构-唯一源与契约",
+          "status": "partial",
+          "note": "唯一源与契约缺口按批次收口，模块归属与线路接入表现行"
+        },
+        {
+          "id": "20261212-架构-统一性判据",
+          "status": "partial",
+          "note": "统一性十条中契约/数据检查已进闸门，历史文档口径仍按需清理"
+        }
+      ]
+    }
+  ]
+}

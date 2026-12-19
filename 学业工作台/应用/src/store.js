@@ -186,11 +186,45 @@ function initReaderClicks(){
     if (sel && !sel.isCollapsed) return;
     readElement(el);
   });
-  document.addEventListener('wb:apply', () => stopSpeaking({ silent: true }));
+  document.addEventListener('wb:apply', () => { stopSpeaking({ silent: true }); syncVoiceBars(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopSpeaking({ silent: true }); });
   window.addEventListener('hashchange', () => stopSpeaking({ silent: true }));
+  function closeVoicePops(){
+    document.querySelectorAll('[data-vb-pop]').forEach(p => { p.hidden = true; });
+    document.querySelectorAll('[data-vb-toggle]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+  }
+  document.addEventListener('click', e => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const trig = t.closest('[data-vb-toggle]');
+    if (trig) {
+      const bar = trig.closest('.bibei-voice');
+      const pop = bar && bar.querySelector('[data-vb-pop]');
+      if (!pop) return;
+      const willOpen = pop.hidden;
+      closeVoicePops();
+      pop.hidden = !willOpen;
+      trig.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      return;
+    }
+    const rateBtn = t.closest('[data-vb-rate]');
+    if (rateBtn) { saveVoicePref({ voiceRate: Number(rateBtn.dataset.vbRate) || 0.9 }); syncVoiceBars(); speakSample(); return; }
+    if (t.closest('[data-vb-try]')) { speakSample(); return; }
+    if (!t.closest('[data-vb-pop]')) closeVoicePops();
+  });
+  document.addEventListener('change', e => {
+    const sel = e.target && e.target.closest && e.target.closest('[data-vb-voice]');
+    if (!sel) return;
+    saveVoicePref({ voice: sel.value });
+    syncVoiceBars();
+    speakSample();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (document.querySelector('[data-vb-pop]:not([hidden])')) closeVoicePops();
+  });
   if ('speechSynthesis' in window) {
-    window.speechSynthesis.onvoiceschanged = () => { if (typeof render === 'function') render(); };
+    window.speechSynthesis.onvoiceschanged = () => { if (typeof render === 'function') render(); syncVoiceBars(); };
   }
 }
 function speakTpl(t){
@@ -198,14 +232,54 @@ function speakTpl(t){
   if (!text) { toast('这篇还没补原文，先看抓手'); return; }
   readText(text, { title: t.title });
 }
-function voiceBarHtml(){
+const VOICE_RATES = [0.8, 0.9, 1, 1.2];
+function saveVoicePref(patch){
+  const api = window.WBSettings;
+  if (api && typeof api.set === 'function') { api.set(patch, { quiet: true }); return; }
+  try {
+    if ('voice' in patch) localStorage.setItem(VOICE_KEY, patch.voice || '');
+    if ('voiceRate' in patch) localStorage.setItem(VOICE_RATE_KEY, String(patch.voiceRate || 0.9));
+  } catch (e) {}
+}
+function voiceLabel(){
+  const v = pickVoice();
+  return (v ? v.name : '系统默认') + ' · ' + voiceRate() + '×';
+}
+function speakSample(text, voiceOverride, rateOverride){
+  if (!('speechSynthesis' in window)) { toast('这个浏览器不支持朗读'); return false; }
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  const u = new SpeechSynthesisUtterance(text || '先听这一句，再开始读。');
+  const want = voiceOverride != null ? voiceOverride : voiceName();
+  const vs = localFirst(zhVoices());
+  const v = want ? (vs.find(x => x.name === want && isLocalVoice(x)) || vs.find(x => x.name === want)) : (vs.find(isLocalVoice) || vs[0]);
+  if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'zh-CN'; }
+  u.rate = Number(rateOverride) || voiceRate();
+  window.speechSynthesis.speak(u);
+  return true;
+}
+window.WBSpeakSample = speakSample;
+function voicePopHtml(){
   const vs = localFirst(zhVoices());
   const want = voiceName();
   const opts = ['<option value="">系统默认</option>'].concat(vs.map(v => `<option value="${esc(v.name)}"${v.name === want ? ' selected' : ''}>${esc(v.name)}（${esc(v.lang)}${v.localService === false ? ' · 远程' : ' · 本机'}）</option>`)).join('');
-  const rates = [0.7, 0.8, 0.9, 1, 1.1].map(r => `<option value="${r}"${Math.abs(voiceRate() - r) < 0.01 ? ' selected' : ''}>${r}×</option>`).join('');
+  const rates = VOICE_RATES.map(r => `<button type="button" class="vb-rate${Math.abs(voiceRate() - r) < 0.01 ? ' on' : ''}" data-vb-rate="${r}">${r}×</button>`).join('');
   const local = vs.filter(isLocalVoice).length;
   const status = vs.length ? `${local} 本机 · ${vs.length - local} 远程` : '点一下朗读再选，浏览器会异步加载音色';
-  return `<div class="bibei-voice"><span class="footnote">朗读音色</span><select id="wb-voice" onchange="try{localStorage.setItem('wb-voice-v1',this.value)}catch(e){}">${opts}</select><span class="footnote">语速</span><select onchange="try{localStorage.setItem('wb-voice-rate-v1',this.value)}catch(e){}">${rates}</select><button class="btn ghost small" data-action="speak-selection">读选中</button><button class="btn ghost small" data-action="stop-speak">停止</button><span class="footnote">${status}</span></div>`;
+  return `<div class="vb-pop" data-vb-pop hidden role="group" aria-label="朗读音色与语速">` +
+    `<label class="vb-field"><span class="footnote">朗读音色</span><select data-vb-voice>${opts}</select></label>` +
+    `<span class="vb-field"><span class="footnote">语速</span><span class="vb-rates">${rates}</span></span>` +
+    `<span class="vb-field vb-field--end"><button type="button" class="btn ghost small" data-vb-try>▶ 试听</button><span class="footnote">${status}</span></span>` +
+  `</div>`;
+}
+function syncVoiceBars(){
+  document.querySelectorAll('.bibei-voice').forEach(bar => {
+    const now = bar.querySelector('.vb-now'); if (now) now.textContent = voiceLabel();
+    const sel = bar.querySelector('[data-vb-voice]'); if (sel) sel.value = voiceName();
+    bar.querySelectorAll('[data-vb-rate]').forEach(b => b.classList.toggle('on', Math.abs(voiceRate() - Number(b.dataset.vbRate)) < 0.01));
+  });
+}
+function voiceBarHtml(){
+  return `<div class="bibei-voice"><button type="button" class="btn ghost small vb-trigger" data-vb-toggle aria-expanded="false" aria-haspopup="true">音色 · 语速 ▾</button>${voicePopHtml()}<button class="btn ghost small" data-action="speak-selection">读选中</button><button class="btn ghost small" data-action="stop-speak">停止</button><span class="footnote vb-now">${esc(voiceLabel())}</span></div>`;
 }
 if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initReaderClicks); } else { initReaderClicks(); }
 let reviewQueue = [];

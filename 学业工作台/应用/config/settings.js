@@ -23,7 +23,11 @@
     railIcon: false, rightRail: true, startView: 'today',
     fontBody: 'noto-sans-sc', fontDisplay: 'noto-serif-sc', fontMono: 'jetbrains-mono',
     // 通用
-    taskMinutes: 15, showDock: true, showMethod: true, showStatus: true
+    taskMinutes: 15, showDock: true, showMethod: true, showStatus: true,
+    // 声音：三层分开、默认安静；事件级 sfxEvents 先留键，首发界面只露总开关 / 音色套 / 总档位
+    voice: '', voiceRate: 0.9, duckOthers: true,
+    sfx: false, sfxKit: 'auto', sfxLevel: 'mid', sfxEvents: {},
+    bgm: false, bgmPick: 'auto', bgmTrack: 'auto', bgmLevel: 'low', bgmDuck: 'mute'
   };
   /* 基底＝配色与材质的底子；现役 core 只进设置网格，archived 仅兼容旧存储。
      AI 原生是骨架（结构层：衬线正文 + 细边），与配色无关；
@@ -70,6 +74,18 @@
     return s;
   }
   var VIEWS = [['today', '今日'], ['methods', '方法'], ['practice', '练习'], ['knowledge', '解行相应'], ['toolbox', '巧传成范'], ['status', '状态']];
+  /* 声音：四档分段对应 20261218 音量曲线的 关 / 0.22·0.26 / 0.32·0.38 / 0.42·0.50 */
+  var SOUND_LEVELS = [['off', '关'], ['low', '低'], ['mid', '中'], ['high', '高']];
+  var SOUND_KITS = [['auto', '跟随基底'], ['coldlight', '冷光'], ['soviet', '苏维埃波']];
+  var VOICE_RATES = [['0.8', '0.8×'], ['0.9', '0.9×'], ['1', '1.0×'], ['1.2', '1.2×']];
+  var BGM_TRACKS = [
+    ['coldlight-main-reading', '冷光 · 主界面与长文阅读'],
+    ['coldlight-focus-practice', '冷光 · 做题专注（稳定脉冲）'],
+    ['coldlight-engineering-console', '冷光 · 建设区控制台'],
+    ['soviet-machines', '苏维埃波 · 总览与任务看板'],
+    ['soviet-streets', '苏维埃波 · 夜读（百拍稳走）'],
+    ['soviet-march', '苏维埃波 · 结算短段（不循环）']
+  ];
 
   var S = load();
   var DRAFT = null;
@@ -93,6 +109,13 @@
       if (Object.keys(raw).length && raw.fxTuned !== 1) {
         s.parallax = true; s.cursor = true; s.fxTuned = 1;
         persist(s);
+      }
+      /* 朗读音色/语速旧键迁入总表；之后由 apply 反向镜像回旧键 */
+      if (raw.voice === undefined || raw.voiceRate === undefined) {
+        try {
+          if (raw.voice === undefined) s.voice = localStorage.getItem('wb-voice-v1') || '';
+          if (raw.voiceRate === undefined) s.voiceRate = Number(localStorage.getItem('wb-voice-rate-v1')) || 0.9;
+        } catch (e) {}
       }
       return normalize(s);
     } catch (e) { return normalize(Object.assign({}, DEFAULTS)); }
@@ -249,7 +272,7 @@
       h.style.setProperty('--accent-ink', accOn);
       h.style.setProperty('--on', accOn);
     });
-    try { window.dispatchEvent(new CustomEvent('wb:apply')); } catch (e) {}
+    if (!opts.noEvent) { try { window.dispatchEvent(new CustomEvent('wb:apply')); } catch (e) {} }
 
     /* 阅读全局默认：就地阅读条读这组令牌，面板内覆盖只写面板自己 */
     [html, body].forEach(function (h) {
@@ -303,6 +326,16 @@
     body.classList.toggle('hide-dock', s.showDock === false);
     body.classList.toggle('hide-method', s.showMethod === false);
     body.classList.toggle('hide-status', s.showStatus === false);
+
+    /* 声音：朗读音色/语速镜像回旧键（朗读引擎读旧键，预览即生效）；提示音与 BGM 挂到 html，素材入库后由播放层读同一份 */
+    try {
+      localStorage.setItem('wb-voice-v1', s.voice || '');
+      localStorage.setItem('wb-voice-rate-v1', String(s.voiceRate || 0.9));
+    } catch (e) {}
+    html.setAttribute('data-voice-rate', String(s.voiceRate || 0.9));
+    html.setAttribute('data-sfx', s.sfx ? ((s.sfxKit || 'auto') + ':' + (s.sfxLevel || 'mid')) : 'off');
+    html.setAttribute('data-bgm', s.bgm ? ((s.bgmPick || 'auto') + ':' + (s.bgmTrack || 'auto') + ':' + (s.bgmLevel || 'low')) : 'off');
+    html.setAttribute('data-sound-duck', s.duckOthers === false ? 'off' : 'on');
 
     /* 光标 */
     setCursor(false);
@@ -435,7 +468,7 @@
   
   /* ---------- 面板 ---------- */
   var PANES = [
-    ['appearance', '外观', '◐'], ['reading', '阅读', 'A'], ['motion', '动效', '≈'],
+    ['appearance', '外观', '◐'], ['reading', '阅读', 'A'], ['motion', '动效', '≈'], ['sound', '声音', '♪'],
     ['layout', '布局', '▤'], ['general', '通用', '⌘'], ['data', '数据', '⤓'], ['about', '关于', 'i']
   ];
 
@@ -553,6 +586,34 @@
       row('视差', '指针与滚动驱动三层平面；门厅文字、统计再分前后景。', sw('parallax')) +
       ''
     ) +
+    pane('sound',
+      '<h3>声音</h3><p class="d">三层分开、默认安静：朗读优先级最高，提示音与背景音乐默认关闭；全部只在本机播放，不接云端。</p>' +
+      '<div class="wb-sound-group">朗读（最高优先级）</div>' +
+      row('朗读音色', '只列本机音色；选完立即用该音色念示例句。朗读条上的弹出层改的是同一个值。',
+        '<select id="wbVoice">' + voiceOptionsHtml(DRAFT.voice) + '</select>' +
+        '<button class="wb-btn" type="button" id="wbVoiceTry">▶ 试听</button>') +
+      row('语速', '朗读条弹出层里的四档与这里同步。', seg('voiceRate', VOICE_RATES)) +
+      row('朗读时压低其他声音', '朗读一开始，提示音与背景音乐自动让位。', sw('duckOthers')) +
+      '<div class="wb-sound-group">界面提示音</div>' +
+      row('提示音', '总开关，默认关；开启后只在状态变化时短响，悬停不出声。',
+        sw('sfx') + '<button class="wb-btn" type="button" id="wbSfxTry">▶ 试听</button>') +
+      row('音色套', '跟随基底＝冷光与苏维埃波各自一套；切换基底自动换套并按该套增益重算。', seg('sfxKit', SOUND_KITS)) +
+      row('总档位', '四档分段；低 / 中 / 高落在既定音量曲线上，不新增未校准数值。', seg('sfxLevel', SOUND_LEVELS)) +
+      '<div class="wb-note">提示音素材尚未入库：这里的开关、音色套与总档位会先记住，六类事件（轻触 / 确认 / 开合 / 完成 / 告警 / 导航）逐类覆盖的键已预留，素材入库后按同口径生效。</div>' +
+      '<div class="wb-sound-group">背景音乐</div>' +
+      row('背景音乐', '独立开关，默认关；开启前不加载任何曲目。',
+        sw('bgm') + '<button class="wb-btn" type="button" id="wbBgmTry">▶ 试听</button>') +
+      row('选曲', '自动＝按当前视图与基底挑曲；手动＝固定一首。', seg('bgmPick', [['auto', '跟随场景'], ['manual', '手动选择']])) +
+      (DRAFT.bgmPick === 'manual'
+        ? row('曲目', '手动固定时一直用这一首，循环曲目自动交叉淡入淡出。', '<select id="wbBgmTrack">' + BGM_TRACKS.map(function (t) {
+            return '<option value="' + t[0] + '">' + t[1] + '</option>';
+          }).join('') + '</select>')
+        : '') +
+      row('音量', '四档分段；低 / 中 / 高落在 BGM 的低存在感区间。', seg('bgmLevel', SOUND_LEVELS)) +
+      row('朗读时', '读到哪一段，背景音乐按这里让位。', seg('bgmDuck', [['mute', '静音'], ['low', '压低']])) +
+      '<div class="wb-actions-row"><button class="wb-btn" type="button" id="wbSoundReset">只恢复声音默认</button></div>' +
+      '<div class="wb-note">BGM 素材尚未入库：曲目清单按 20261218 方案的场景命名预留，入库并校准响度后再接播放。</div>'
+    ) +
     pane('layout',
       '<h3>布局</h3><p class="d">把常看的东西留在第一屏。</p>' +
       row('侧栏', '紧凑 176 可拖宽到 320；图标态只留图标，悬停看名称，点顶部按钮或双击窄栏恢复。', seg('railIcon', [['0', '紧凑'], ['1', '图标']])) +
@@ -611,12 +672,49 @@
   function rowInline(label, ctl) {
     return '<span class="wb-inline"><b>' + label + '</b>' + ctl + '</span>';
   }
+  /* 本机音色：与 store.js 的 zhVoices/localFirst 同口径，只读浏览器清单 */
+  function soundVoices() {
+    var vs = [];
+    try { vs = window.speechSynthesis.getVoices() || []; } catch (e) { vs = []; }
+    var zh = vs.filter(function (v) {
+      return /^(zh|cmn|yue|wuu|zhs|zht)/i.test(v.lang || '') || /中文|普通话|国语|Chinese/i.test(v.name || '');
+    });
+    vs = zh.length ? zh : vs;
+    return vs.slice().sort(function (a, b) { return Number(a.localService === false) - Number(b.localService === false); });
+  }
+  function voiceOptionsHtml(sel) {
+    var vs = soundVoices();
+    if (!vs.length) return '<option value="">系统默认（音色清单加载中）</option>';
+    return '<option value="">系统默认</option>' + vs.map(function (v) {
+      var name = String(v.name || '').replace(/"/g, '&quot;');
+      return '<option value="' + name + '"' + (v.name === sel ? ' selected' : '') + '>' + name + '（' + v.lang + (v.localService === false ? ' · 远程' : ' · 本机') + '）</option>';
+    }).join('');
+  }
+  function soundSay(msg) {
+    if (typeof window.toast === 'function') window.toast(msg);
+  }
+  function tryVoice() {
+    if (!('speechSynthesis' in window)) { soundSay('这个浏览器不支持朗读'); return; }
+    if (typeof window.WBSpeakSample === 'function') {
+      window.WBSpeakSample('先听这一句，再开始读。', DRAFT.voice || '', Number(DRAFT.voiceRate) || 0.9);
+    } else soundSay('朗读引擎未就绪');
+  }
+  function previewSound(kind) {
+    var api = window.WBSound;
+    var fn = (kind === 'bgm') ? (api && api.previewBgm) : (api && api.previewSfx);
+    if (typeof fn === 'function') { fn(); return; }
+    soundSay(kind === 'bgm' ? 'BGM 素材尚未入库，入库后这里可试听' : '提示音素材尚未入库，入库后这里可试听');
+  }
 
   /* ---------- 绑定 ---------- */
   function rerenderPanes() {
     var box = document.getElementById('wbSetPanes');
     if (!box) return;
+    /* 重绘保留当前页签：切音色套 / 选曲方式 / 音色异步加载后不能跳回外观页 */
+    var navOn = root && root.querySelector('.wb-set__nav button.on');
+    var active = navOn ? navOn.dataset.pane : '';
     box.innerHTML = panesHTML();
+    if (active) box.querySelectorAll('.wb-pane').forEach(function (p) { p.classList.toggle('on', p.dataset.pane === active); });
     bindUI();
     paintDraft();
   }
@@ -675,9 +773,11 @@
         if (!b) return;
         var k = g.dataset.seg;
         var v = b.dataset.v;
-        DRAFT[k] = (k === 'zoom' || k === 'lineHeight' || k === 'contentMax' || k === 'rdSize' || k === 'rdLine' || k === 'rdMeasure' || k === 'rdContrast') ? +v : (k === 'railIcon' || k === 'rightRail') ? (v === '1') : v;
-        if (k === 'skel') { rerenderPanes(); } else { paintDraft(); }
+        DRAFT[k] = (k === 'zoom' || k === 'lineHeight' || k === 'contentMax' || k === 'rdSize' || k === 'rdLine' || k === 'rdMeasure' || k === 'rdContrast' || k === 'voiceRate') ? +v : (k === 'railIcon' || k === 'rightRail') ? (v === '1') : v;
+        if (k === 'bgmPick') DRAFT.bgmTrack = (v === 'manual') ? (DRAFT.bgmTrack && DRAFT.bgmTrack !== 'auto' ? DRAFT.bgmTrack : BGM_TRACKS[0][0]) : 'auto';
+        if (k === 'skel' || k === 'bgmPick') { rerenderPanes(); } else { paintDraft(); }
         markDirty();
+        if (k === 'voiceRate') tryVoice();
       });
     });
     wrap.querySelectorAll('[data-sw]').forEach(function (el) {
@@ -691,6 +791,26 @@
     });
     document.getElementById('wbTaskMin').addEventListener('input', function (e) {
       DRAFT.taskMinutes = Math.max(5, Math.min(120, +e.target.value || 15)); markDirty();
+    });
+
+    /* 声音页：各控件按存在与否绑定，重绘（切音色套/选曲方式）后可重复挂载 */
+    var wbVoice = document.getElementById('wbVoice');
+    if (wbVoice) wbVoice.addEventListener('change', function (e) {
+      DRAFT.voice = e.target.value; paintDraft(); markDirty(true);
+      tryVoice();
+    });
+    var wbVoiceTry = document.getElementById('wbVoiceTry');
+    if (wbVoiceTry) wbVoiceTry.addEventListener('click', tryVoice);
+    var wbSfxTry = document.getElementById('wbSfxTry');
+    if (wbSfxTry) wbSfxTry.addEventListener('click', function () { previewSound('sfx'); });
+    var wbBgmTry = document.getElementById('wbBgmTry');
+    if (wbBgmTry) wbBgmTry.addEventListener('click', function () { previewSound('bgm'); });
+    var wbBgmTrack = document.getElementById('wbBgmTrack');
+    if (wbBgmTrack) wbBgmTrack.addEventListener('change', function (e) { DRAFT.bgmTrack = e.target.value; markDirty(); });
+    var wbSoundReset = document.getElementById('wbSoundReset');
+    if (wbSoundReset) wbSoundReset.addEventListener('click', function () {
+      Object.keys(DEFAULTS).forEach(function (k) { if (/^(voice|voiceRate|duckOthers|sfx|bgm)/.test(k)) DRAFT[k] = DEFAULTS[k]; });
+      rerenderPanes(); markDirty(true);
     });
 
     document.getElementById('wbSave').addEventListener('click', saveAndApply);
@@ -744,6 +864,10 @@
     root.querySelectorAll('[data-sw]').forEach(function (el) { el.checked = !!d[el.dataset.sw]; });
     root.querySelector('#wbStartView').value = d.startView;
     root.querySelector('#wbTaskMin').value = d.taskMinutes;
+    var wbVoiceSel = root.querySelector('#wbVoice');
+    if (wbVoiceSel) wbVoiceSel.value = d.voice || '';
+    var wbBgmSel = root.querySelector('#wbBgmTrack');
+    if (wbBgmSel) wbBgmSel.value = (d.bgmTrack && d.bgmTrack !== 'auto') ? d.bgmTrack : BGM_TRACKS[0][0];
     var usage = 0;
     try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); usage += (k.length + String(localStorage.getItem(k) || '').length); } } catch (e) {}
     var u = root.querySelector('#wbUsage'); if (u) u.textContent = (usage / 1024).toFixed(1) + ' KB';
@@ -886,7 +1010,8 @@
   /* ---------- 公共 API：脚本一执行就挂上，不等 boot ---------- */
   window.WBSettings = {
     get: function () { return Object.assign({}, S); },
-    set: function (patch) { S = normalize(Object.assign({}, S, patch)); persist(S); apply(S, { syncLegacy: true }); },
+    /* quiet=true：只改状态不等同「保存并应用」，不广播 wb:apply，避免在朗读中换音色/语速时打断当前朗读 */
+    set: function (patch, opts) { S = normalize(Object.assign({}, S, patch)); persist(S); apply(S, { syncLegacy: true, noEvent: !!(opts && opts.quiet) }); },
     toggleTheme: toggleTheme,
     open: open,
     close: close,
@@ -929,6 +1054,12 @@
           refreshMotion();
         });
       }).observe(view, { childList: true, subtree: true });
+    }
+    /* 浏览器异步加载音色后，若设置面板开着则重绘声音页 */
+    if ('speechSynthesis' in window && window.speechSynthesis.addEventListener) {
+      window.speechSynthesis.addEventListener('voiceschanged', function () {
+        if (root && root.classList.contains('open')) rerenderPanes();
+      });
     }
     /* 首屏启动视图 */
     if (S.startView && S.startView !== 'today' && !location.hash && typeof window.navigate === 'function') {

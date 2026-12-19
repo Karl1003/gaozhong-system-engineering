@@ -290,3 +290,8 @@ body.rail-compact .nav{padding-top:2px}
 .wb-recipe th { font-size: 11px; letter-spacing: .08em; color: var(--tx2); font-weight: 500; }
 .wb-recipe td:nth-child(2) { width: 52px; font-variant-numeric: tabular-nums; color: var(--tx); }
 .wb-recipe tfoot td { border-bottom: 0; color: var(--tx); }
+
+/* 声音页（2026-12-19）：分组小标题 + 音色下拉限宽 */
+.wb-sound-group { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 11px; letter-spacing: .08em; color: var(--tx3); font-weight: 600; }
+.wb-sound-group:first-of-type { margin-top: 4px; padding-top: 0; border-top: 0; }
+#wbVoice { max-width: 260px; }

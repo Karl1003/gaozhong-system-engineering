@@ -114,27 +114,27 @@
       "layer": "prefs",
       "owner": "X-SHELL",
       "format": "json",
-      "content": "外观、阅读、动效、布局、字体等设置总表",
+      "content": "外观、阅读、动效、声音、布局、字体等设置总表",
       "clearable": true,
-      "note": "设置页唯一主键；清空后回到默认设置"
+      "note": "设置页唯一主键；声音页含 voice/voiceRate/duckOthers/sfx/sfxKit/sfxLevel/sfxEvents/bgm/bgmPick/bgmTrack/bgmLevel/bgmDuck；清空后回到默认设置"
     },
     {
       "key": "wb-voice-v1",
       "layer": "prefs",
       "owner": "X-PRACTICE",
       "format": "string",
-      "content": "朗读音色名称",
+      "content": "朗读音色名称（wb-settings-v1.voice 的镜像）",
       "clearable": true,
-      "note": "空值表示浏览器默认音色"
+      "note": "空值表示浏览器默认音色；由设置 apply 写入，朗读条弹出层经 WBSettings.set 同步回总表"
     },
     {
       "key": "wb-voice-rate-v1",
       "layer": "prefs",
       "owner": "X-PRACTICE",
       "format": "string",
-      "content": "朗读语速倍率",
+      "content": "朗读语速倍率（wb-settings-v1.voiceRate 的镜像）",
       "clearable": true,
-      "note": "空值默认 0.9"
+      "note": "空值默认 0.9；四档 0.8 / 0.9 / 1.0 / 1.2"
     },
     {
       "key": "wb-sec-open",

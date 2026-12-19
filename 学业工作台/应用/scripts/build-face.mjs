@@ -5,7 +5,9 @@ import { fileURLToPath } from 'node:url';
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WORKBENCH = path.resolve(APP, '..');
 const SRC = path.join(WORKBENCH, 'content', 'face', 'engineering-face.json');
+const LIB_SRC = path.join(WORKBENCH, 'content', 'face', 'engineering-library.json');
 const OUT = path.join(APP, 'data', 'face.js');
+const LIB_OUT = path.join(APP, 'data', 'engineering-library.js');
 
 const fail = (msg) => {
   console.error('build-face：' + msg);
@@ -70,4 +72,27 @@ const text = 'window.WB_FACE = ' + JSON.stringify(payload, null, 2) + ';\n';
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 const old = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
 if (old !== text) fs.writeFileSync(OUT, text, 'utf8');
-console.log(`build-face：${dims.length} 个维度、${(doc.plan.queue || []).length} 项队列 → data/face.js`);
+
+if (!fs.existsSync(LIB_SRC)) fail('缺少源文件 content/face/engineering-library.json');
+const libDoc = JSON.parse(fs.readFileSync(LIB_SRC, 'utf8'));
+const arch = libDoc.architecture || {};
+const zones = Array.isArray(arch.zones) ? arch.zones : [];
+if (!arch.shell || !zones.length) fail('engineering-library.architecture 缺 shell/zones');
+for (const z of zones) {
+  if (!nonEmpty(z.id) || !nonEmpty(z.name)) fail('architecture.zones[] 缺 id/name');
+  const layers = Array.isArray(z.layers) ? z.layers : [];
+  if (!layers.length) fail(`architecture.zones[${z.id}].layers 不能为空`);
+  for (const l of layers) for (const k of ['id', 'name', 'owns', 'handoff']) need(l, k, `architecture.zones[${z.id}].layers[]`);
+}
+const principles = Array.isArray(libDoc.principles) ? libDoc.principles : [];
+if (!principles.length) fail('engineering-library.principles 不能为空');
+const seenP = new Set();
+for (const p of principles) {
+  for (const k of ['id', 'domain', 'title', 'source', 'rule', 'apply', 'gate']) need(p, k, 'principles[]');
+  if (seenP.has(p.id)) fail(`原则 id 重复：${p.id}`);
+  seenP.add(p.id);
+}
+const libText = 'window.WB_ENGINEERING_LIBRARY = ' + JSON.stringify(libDoc, null, 2) + ';\n';
+const oldLib = fs.existsSync(LIB_OUT) ? fs.readFileSync(LIB_OUT, 'utf8') : '';
+if (oldLib !== libText) fs.writeFileSync(LIB_OUT, libText, 'utf8');
+console.log(`build-face：${dims.length} 个维度、${(doc.plan.queue || []).length} 项队列 → data/face.js；${zones.length} 区内部架构、${principles.length} 条原则 → data/engineering-library.js`);

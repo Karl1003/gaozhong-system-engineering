@@ -176,3 +176,42 @@
 [data-wb-module="build"] .build-human-item b{font-family:var(--display);font-size:22px;line-height:1.2;color:var(--tx)}
 [data-wb-module="build"] .build-human-item small{color:var(--tx2);font-size:11.5px;line-height:1.45}
 @media(max-width:800px){[data-wb-module="build"] .build-human-grid{grid-template-columns:1fr}}
+
+/* ---------- 法依程式 · 三位一体内部架构与工程方法库 ---------- */
+[data-wb-module="build"] .build-arch,[data-wb-module="build"] .build-lib{padding:0;overflow:hidden}
+[data-wb-module="build"] .build-arch>summary,[data-wb-module="build"] .build-lib>summary{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;cursor:pointer;list-style:none;padding:14px 16px}
+[data-wb-module="build"] .build-arch>summary::-webkit-details-marker,[data-wb-module="build"] .build-lib>summary::-webkit-details-marker{display:none}
+[data-wb-module="build"] .build-arch>summary b,[data-wb-module="build"] .build-lib>summary b{font-size:16px}
+[data-wb-module="build"] .build-arch>summary span,[data-wb-module="build"] .build-lib>summary span{color:var(--tx3);font-size:12px;line-height:1.5}
+[data-wb-module="build"] .build-arch>summary .fold-hint,[data-wb-module="build"] .build-lib>summary .fold-hint{margin-left:auto}
+[data-wb-module="build"] .build-arch-body,[data-wb-module="build"] .build-lib-body{padding:0 16px 16px;display:grid;gap:12px}
+[data-wb-module="build"] .build-arch-shell{border-left:2px solid var(--acc);padding:4px 0 4px 12px;display:grid;gap:3px}
+[data-wb-module="build"] .build-arch-shell b{font-size:13.5px}
+[data-wb-module="build"] .build-arch-shell span{color:var(--tx2);font-size:12.5px}
+[data-wb-module="build"] .build-arch-shell p,[data-wb-module="build"] .build-arch-shell small{margin:0;color:var(--tx2);font-size:12px;line-height:1.65}
+[data-wb-module="build"] .build-arch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+[data-wb-module="build"] .build-arch-zone{border-top:1px solid var(--line);padding-top:10px;min-width:0}
+[data-wb-module="build"] .build-arch-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+[data-wb-module="build"] .build-arch-head b{font-size:14px}
+[data-wb-module="build"] .build-arch-zone>p{margin:6px 0 8px;color:var(--tx2);font-size:12px;line-height:1.6}
+[data-wb-module="build"] .build-arch-layers{list-style:none;margin:0;padding:0;display:grid}
+[data-wb-module="build"] .build-arch-layer{display:grid;gap:2px;padding:8px 0;border-top:1px dashed var(--line)}
+[data-wb-module="build"] .build-arch-layer b{font-size:12.5px;color:var(--tx)}
+[data-wb-module="build"] .build-arch-layer span{font-size:12px;line-height:1.65;color:var(--tx2)}
+[data-wb-module="build"] .build-arch-layer em{font-style:normal;font-size:11.5px;line-height:1.55;color:var(--tx3)}
+[data-wb-module="build"] .build-arch-loop{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+[data-wb-module="build"] .build-arch-loop b{font-size:12.5px;margin-right:2px}
+[data-wb-module="build"] .build-lib-path{margin:0;padding:0 0 4px 20px;display:grid;gap:6px;font-size:12.5px;line-height:1.6}
+[data-wb-module="build"] .build-lib-path li span{margin-left:6px;color:var(--tx3);font-size:11.5px}
+[data-wb-module="build"] .build-lib-path li em{display:block;font-style:normal;color:var(--tx2)}
+[data-wb-module="build"] .build-lib-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 14px}
+[data-wb-module="build"] .build-lib-card{border-top:1px solid var(--line);padding:8px 0;min-width:0}
+[data-wb-module="build"] .build-lib-card>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}
+[data-wb-module="build"] .build-lib-card>summary::-webkit-details-marker{display:none}
+[data-wb-module="build"] .build-lib-card>summary b{font-size:13px}
+[data-wb-module="build"] .build-lib-card>summary .fold-hint{margin-left:auto}
+[data-wb-module="build"] .build-lib-card p{margin:6px 0 0;font-size:12.5px;line-height:1.65;color:var(--tx2)}
+[data-wb-module="build"] .build-lib-apply b{color:var(--tx)}
+[data-wb-module="build"] .build-lib-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:11.5px;color:var(--tx3)}
+[data-wb-module="build"] .build-lib-foot a{color:var(--acc);text-decoration:none}
+@media(max-width:900px){[data-wb-module="build"] .build-arch-grid{grid-template-columns:1fr}}

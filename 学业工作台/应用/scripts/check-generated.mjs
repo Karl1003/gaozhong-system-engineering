@@ -78,7 +78,7 @@ runAndCompare('subview', 'scripts/build-subview.mjs', [
   ['data/subview', (n) => n.endsWith('.js')]
 ]);
 runAndCompare('face', 'scripts/build-face.mjs', [
-  ['data', (n) => n === 'face.js']
+  ['data', (n) => n === 'face.js' || n === 'engineering-library.js']
 ]);
 runAndCompare('status', 'scripts/build-status.mjs', [
   ['', (n) => n === 'status.json']

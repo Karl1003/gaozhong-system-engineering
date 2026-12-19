@@ -8,6 +8,10 @@ import re
 import sys
 
 TEXT_EXTS = {'.md', '.txt', '.json', '.csv', '.py', '.js', '.ts', '.tsx', '.jsx', '.html', '.css', '.yml', '.yaml', '.xml', '.ini', '.toml', '.sh', '.ps1', '.bat', '.sql'}
+EXCLUDE_DIRS = {'.git', '__pycache__', 'node_modules', '__MACOSX', '.idea', '.vscode', '.pytest_cache', '.ruff_cache', '.mypy_cache'}
+EXCLUDE_FILES = {'.DS_Store', 'Thumbs.db', 'desktop.ini'}
+SELF_MANIFEST_FILES = {'manifest.json', '资源清单.csv'}
+ROOT_LABELS = {'根目录', '(根文件)', '（根文件）', '(资源库说明)', '（资源库说明）', '(根目录)', ''}
 SECRET_PATTERNS = [
     ('openai-key', re.compile(r'sk-[A-Za-z0-9]{20,}')),
     ('github-token', re.compile(r'gh[pousr]_[A-Za-z0-9]{30,}')),
@@ -20,7 +24,7 @@ SECRET_PATTERNS = [
 
 def sha256(path):
     h = hashlib.sha256()
-    with open(path, 'rb') as f:
+    with open(win_path(path), 'rb') as f:
         for chunk in iter(lambda: f.read(1024 * 1024), b''):
             h.update(chunk)
     return h.hexdigest()
@@ -28,6 +32,35 @@ def sha256(path):
 
 def norm_rel(v):
     return v.replace('/', os.sep).replace('\\', os.sep)
+
+
+def win_path(p):
+    ap = os.path.abspath(p).replace('/', os.sep)
+    if ap.startswith('\\\\?\\'):
+        return ap
+    return '\\\\?\\' + ap
+
+
+def resolve_inventory_path(row, root):
+    rel = (row.get('相对路径') or row.get('文件相对路径') or '').strip()
+    cat = (row.get('分类目录') or row.get('分卷') or '').strip()
+    pkg = (row.get('资源包') or '').strip()
+    if not rel:
+        return None
+    if '文件相对路径' in row:
+        if cat in ROOT_LABELS:
+            return os.path.join(root, norm_rel(rel))
+        if rel.startswith(cat + '/') or rel.startswith(cat + '\\'):
+            return os.path.join(root, norm_rel(rel))
+        return os.path.join(root, norm_rel(cat), norm_rel(pkg), norm_rel(rel))
+    if cat in ROOT_LABELS and pkg in ROOT_LABELS:
+        return os.path.join(root, norm_rel(rel))
+    return os.path.join(root, norm_rel(rel))
+
+
+def is_excluded_path(path):
+    parts = set(os.path.normpath(path).split(os.sep))
+    return bool(parts & EXCLUDE_DIRS) or os.path.basename(path) in EXCLUDE_FILES
 
 
 def main():
@@ -57,14 +90,20 @@ def main():
         with open(csv_path, encoding='utf-8-sig', newline='') as f:
             rows = list(csv.DictReader(f))
         bad_hash = 0
+        stale = 0
         for r in rows:
-            rel = r.get('相对路径') or r.get('文件相对路径') or ''
-            p = os.path.join(root, norm_rel(rel))
+            rel = (r.get('相对路径') or r.get('文件相对路径') or '').strip()
+            p = resolve_inventory_path(r, root)
             checked += 1
-            if not os.path.isfile(p):
-                issues.append('missing file: ' + rel)
+            if os.path.basename(p) in SELF_MANIFEST_FILES:
                 continue
-            if str(os.path.getsize(p)) != str(r.get('字节数', '')).strip():
+            if not os.path.isfile(win_path(p)):
+                if is_excluded_path(p):
+                    stale += 1
+                else:
+                    issues.append('missing file: ' + rel)
+                continue
+            if str(os.path.getsize(win_path(p))) != str(r.get('字节数', '')).strip():
                 bad_hash += 1
                 issues.append('size mismatch: ' + rel)
             digest = sha256(p)
@@ -73,23 +112,23 @@ def main():
                 issues.append('sha mismatch: ' + rel)
         if manifest is not None:
             c = manifest.get('counts') or manifest.get('stats') or {}
-            declared = c.get('total_files', c.get('files'))
+            declared = c.get('listingRows') or c.get('total_files') or c.get('files')
             if declared is not None and int(declared) != len(rows):
                 issues.append('manifest files=%s csv rows=%s' % (declared, len(rows)))
-        print('hash-check checked=%d bad=%d' % (checked, bad_hash))
+        print('hash-check checked=%d bad=%d stale-cache=%d' % (checked, bad_hash, stale))
 
     if manifest is not None:
         for kf in manifest.get('key_files', []) or []:
-            if not os.path.isfile(os.path.join(root, norm_rel(kf))):
+            if not os.path.isfile(win_path(os.path.join(root, norm_rel(kf)))):
                 issues.append('key_file missing: ' + str(kf))
         for d in manifest.get('directories', []) or []:
             name = d.get('name')
-            if name and name != '根目录' and not os.path.isdir(os.path.join(root, name)):
+            if name and name != '根目录' and not os.path.isdir(win_path(os.path.join(root, name))):
                 issues.append('directory missing: ' + str(name))
 
     path_checked = 0
     for cur, ds, fs in os.walk(root):
-        ds[:] = [d for d in ds if d not in {'.git', '__pycache__', 'node_modules'}]
+        ds[:] = [d for d in ds if d not in EXCLUDE_DIRS]
         for fn in fs:
             if not fn.lower().endswith('.csv'):
                 continue
@@ -108,13 +147,15 @@ def main():
                             v = (r.get(col) or '').strip()
                             if not v or v in {'—', '-', '无'} or '*' in v or v.startswith('http'):
                                 continue
+                            if is_excluded_path(os.path.join(root, norm_rel(v))):
+                                continue
                             cand = [
                                 os.path.join(cur, norm_rel(v)),
                                 os.path.join(cur, 'zh-cn', norm_rel(v)),
                                 os.path.join(root, norm_rel(v)),
                             ]
                             path_checked += 1
-                            if not any(os.path.exists(c) for c in cand):
+                            if not any(os.path.exists(win_path(c)) for c in cand):
                                 issues.append('index path missing (%s): %s' % (fn, v))
             except Exception as e:
                 issues.append('csv read error %s: %s' % (fn, e))
@@ -123,15 +164,15 @@ def main():
     secret_hits = []
     if not args.skip_secrets:
         for cur, ds, fs in os.walk(root):
-            ds[:] = [d for d in ds if d not in {'.git', '__pycache__', 'node_modules'}]
+            ds[:] = [d for d in ds if d not in EXCLUDE_DIRS]
             for fn in fs:
                 p = os.path.join(cur, fn)
                 if os.path.splitext(fn)[1].lower() not in TEXT_EXTS:
                     continue
                 try:
-                    if os.path.getsize(p) > 5 * 1024 * 1024:
+                    if os.path.getsize(win_path(p)) > 5 * 1024 * 1024:
                         continue
-                    txt = open(p, encoding='utf-8', errors='ignore').read()
+                    txt = open(win_path(p), encoding='utf-8', errors='ignore').read()
                 except OSError:
                     continue
                 for name, pat in SECRET_PATTERNS:

@@ -1,11 +1,11 @@
 ---
 name: platform-workbench-blueprint
-description: 跨平台工作台搭建蓝图：吸收豆包工作、千问办公、百度搭子、Qoder、Trae CN 五个平台的工作台机制与学业工作台映射经验，在新建或改造工作台（新场景、新模块、新首页/入口、技能+插件+偏好指令装配）时给出四层结构与验收清单。用户要做工作台、搭工作台、改首页/导航/任务入口、把场景方案落成工作台时使用。
+description: 跨平台工作台搭建蓝图：吸收豆包工作、千问办公、百度搭子、Qoder、Trae CN、WorkBuddy 六个平台的工作台机制与学业工作台映射经验，在新建或改造工作台（新场景、新模块、新首页/入口、技能+插件+偏好指令装配）时给出四层结构与验收清单。用户要做工作台、搭工作台、改首页/导航/任务入口、把场景方案落成工作台时使用。
 ---
 
 # 跨平台工作台搭建蓝图
 
-来源：五平台资源库实测（豆包 26 个工作台/官方 workbench 包协议/10 篇实现原理深挖、搭子 18 模块→能力映射与 9 条工作流/11 篇实现原理深挖、千问 82 包分层/插件实体样本/10 篇实现原理深挖、Qoder 127 条能力+15 篇实现原理深挖、Trae 144 条能力+13 篇实现原理深挖）+ 本工程学业工作台 18 模块/9 工作流。
+来源：六平台资源库实测（豆包 26 个工作台/官方 workbench 包协议/10 篇实现原理深挖、搭子 18 模块→能力映射与 9 条工作流/11 篇实现原理深挖、千问 82 包分层/插件实体样本/10 篇实现原理深挖、Qoder 127 条能力+15 篇实现原理深挖、Trae 144 条能力+13 篇实现原理深挖、WorkBuddy 8 类 Mod 模板+host-api/场景模式/6 篇实现原理深挖）+ 本工程学业工作台 18 模块/9 工作流。
 
 ## 四层结构（任何工作台都按这四层检查）
 
@@ -18,7 +18,7 @@ description: 跨平台工作台搭建蓝图：吸收豆包工作、千问办公�
 
 ## 搭建流程
 
-1. **查料**：`python 本地AGENTS\.skills\platform-library-lookup\scripts\lookup.py <场景关键词>`，按命中读对应 SKILL.md/参考；模板骨架直接看 `数据收集\平台资源库\_架构模板库\`（36 条模板/336 文件，含五平台实现原理与千问插件样本，本地平台无关，`README.md` + `manifest.json`，复制骨架用 `python scripts\scaffold.py list|copy <id> <目标>|new-skill|new-plugin`）。
+1. **查料**：`python 本地AGENTS\.skills\platform-library-lookup\scripts\lookup.py <场景关键词>`，按命中读对应 SKILL.md/参考；模板骨架直接看 `数据收集\平台资源库\_架构模板库\`（43 条模板/848 文件，含六平台实现原理、千问/WorkBuddy 插件样本、WorkBuddy 工作台模板，本地平台无关，`README.md` + `manifest.json`，复制骨架用 `python scripts\scaffold.py list|copy <id> <目标>|new-skill|new-plugin`）。
 2. **定蓝图**：复制 `assets/workbench-blueprint-template.md` 填完四层；填不出的格子就是缺口，不进入实现。
 3. **选路线**（三选一，不混用）：
    - 本工程学业工作台新模块/新入口：走 `gaozhong-system-workbench` + `workbench-fx` / `workbench-bridge`，改 `应用/`，登记 `module-ownership.json`，跑 `check-all.ps1`。
@@ -26,18 +26,20 @@ description: 跨平台工作台搭建蓝图：吸收豆包工作、千问办公�
    - 百度搭子形态：按 `数据收集\平台资源库\百度搭子\10-学业工作台映射\说明-映射与模板.md` 的模块→能力、工作流→命令链映射改造。
 4. **验收**：按 `references/acceptance-checklist.md` 逐条过；闸门红项先修根因，不抬阈值。
 
-## 五平台可借鉴结论（一句话版）
+## 六平台可借鉴结论（一句话版）
 
 - 豆包：入口推荐卡片化 + 首页 overlay/takeover 双模式 + `additionalContext` 只放背景不放授权；推荐任务必须无外部工具也能独立完成。
 - 千问：按「卷/包」分层归档、逐包给接入动作（改造/借鉴/仅参考/跳过），先定落点再接；平台绑定工具先本地替换。
 - 搭子：模块 → 能力 → 命令三段映射，把重复任务包成自动化；工作流只引用技能 id，不重复实现。
 - Qoder：`11-实现原理深挖`（15 篇）+ 源码/插件/技能实体齐全，插件扩展宿主、权限、数据模型和调用链可直接查；做插件协议对照先看 `数据收集\平台资源库\Qoder\11-实现原理深挖\11-扩展宿主与插件协议原理.md`。
 - Trae CN：VS Code 基线扩展宿主 + 内置技能物化 + 模型变体路由 + Computer-Use 内置 MCP；`11-实现原理深挖` 13 篇、18 已装技能、58 内置技能、12 插件、109 扩展，映射见 `数据收集\平台资源库\Trae CN\10-学业工作台映射\`。
-- 五平台统一：实现原理均带证据索引与机制图谱，本地副本在 `_架构模板库\04-平台架构参考\`；先用 `lookup.py <关键词> --type principle` 定位再看原文。
+- WorkBuddy：工作台即客户端 Mod（`contributes.dockTabs/commands` + `host-api.json` services，8 类模板）；场景由 `welcomemode` + `interactionmode` + 公共片段组合；办公插件 docx/sheetagent/pptx/xmind 可看 `plugin.json` 的 skills/agents/hooks 分工；接入预设见 `数据收集\平台资源库\WorkBuddy\_整理\接入预设.md`。
+- 六平台统一：实现原理均带证据索引/未取证边界，本地副本在 `_架构模板库\04-平台架构参考\`；先用 `lookup.py <关键词> --type principle` 定位再看原文。
 - 本工程：一个能力只留一套实现；内容归内容线、代码归主线；线上部署只在明确要求时执行，每周最多一次。
 
 ## 参考文件
 
 - `references/acceptance-checklist.md`：四层验收清单 + 边界
+- `references/workbuddy-mod-boundary.md`：WorkBuddy Mod `host-api` 21 个服务的职责分组，与 `module-contract.json` / `capabilities.json` / `module-ownership.json` 的对照四问（新增模块前读）
 - `assets/workbench-blueprint-template.md`：新工作台/新模块蓝图模板（同份存 `数据收集\平台资源库\_架构模板库\01-工作台模板\blueprint-工作台蓝图模板.md`）
 - `数据收集\平台资源库\_架构模板库\05-工程落地映射\模板到工作台映射.md`：模板→工作台模块/技能/工作台的落地对照

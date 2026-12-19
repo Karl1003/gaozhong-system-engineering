@@ -106,6 +106,42 @@ def collect():
                              "path": "数据收集/平台资源库/" + rel + "/" + f.name, "entry": "机制文档"})
         except Exception:
             pass
+    wb = DC / "平台资源库" / "WorkBuddy"
+    for rel, sub in (("04-实现原理", "实现原理深挖"), ("01-架构与运行流程", "实现原理深挖"),
+                     ("03-配置-存储-权限", "实现原理深挖")):
+        try:
+            for f in sorted((wb / rel).glob("*.md")):
+                txt = f.read_text(encoding="utf-8", errors="ignore")
+                lines = [x.strip() for x in txt.splitlines() if x.strip() and not x.strip().startswith("#") and not x.strip().startswith(">") and not x.strip().startswith("|") and not x.strip().startswith("```")]
+                ds = re.sub(r"\s+", " ", lines[0])[:180] if lines else f.stem
+                rows.append({"type": "principle", "platform": "WorkBuddy", "sub": sub,
+                             "name": f.stem, "text": f.stem + " " + ds, "desc": ds,
+                             "path": "数据收集/平台资源库/WorkBuddy/" + rel + "/" + f.name, "entry": "机制文档"})
+        except Exception:
+            pass
+    try:
+        for f in sorted((wb / "02-能力清单").glob("*.md")):
+            txt = f.read_text(encoding="utf-8", errors="ignore")
+            lines = [x.strip() for x in txt.splitlines() if x.strip() and not x.strip().startswith("#") and not x.strip().startswith(">") and not x.strip().startswith("|") and not x.strip().startswith("```")]
+            ds = re.sub(r"\s+", " ", lines[0])[:180] if lines else f.stem
+            rows.append({"type": "workbuddy-capability", "platform": "WorkBuddy", "sub": "能力清单",
+                         "name": f.stem, "text": f.stem + " " + ds, "desc": ds,
+                         "path": "数据收集/平台资源库/WorkBuddy/02-能力清单/" + f.name, "entry": "能力文档"})
+    except Exception:
+        pass
+    for rel, name, sub in (("05-可复用能力说明.md", "WorkBuddy 可复用能力说明", "可复用能力"),
+                           ("_整理/接入预设.md", "WorkBuddy 工程接入预设", "接入预设")):
+        try:
+            f = wb / rel
+            if f.exists():
+                txt = f.read_text(encoding="utf-8", errors="ignore")
+                lines = [x.strip() for x in txt.splitlines() if x.strip() and not x.strip().startswith("#") and not x.strip().startswith(">") and not x.strip().startswith("|") and not x.strip().startswith("```")]
+                ds = re.sub(r"\s+", " ", lines[0])[:180] if lines else name
+                rows.append({"type": "mapping", "platform": "WorkBuddy", "sub": sub,
+                             "name": name, "text": name + " " + ds, "desc": ds,
+                             "path": "数据收集/平台资源库/WorkBuddy/" + rel, "entry": "接入说明"})
+        except Exception:
+            pass
     return rows
 
 def main():

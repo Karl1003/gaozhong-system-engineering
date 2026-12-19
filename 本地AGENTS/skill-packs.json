@@ -13,6 +13,7 @@
         "workflow-automation",
         "skill-packager",
         "workbench-evolve",
+        "workbench-layout",
         "workspace-upkeep",
         "project-memory-keeper",
         "gongkai-hexian",
@@ -37,7 +38,8 @@
       "description": "不属于学业工作台产品技能的通用教材处理能力：只在教材 Markdown 符号清洗、配图抽取时使用；不参与工作台路由与自动巡检。",
       "skills": [
         "textbook-symbols",
-        "textbook-figures"
+        "textbook-figures",
+        "academic-terms"
       ]
     },
     {

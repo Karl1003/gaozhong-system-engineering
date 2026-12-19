@@ -34,6 +34,6 @@ python <skill>\scripts\preset_resources.py <资源根目录>
 
 ## 边界
 
-- 平台绑定（qwenwork_* / QW Pages / 钉钉 / 宜搭 / Supabase / MCP）必须在预设里标出，并写「需本地替换」。
+- 平台绑定（qwork_* / QW Pages / 钉钉 / 宜搭 / Supabase / MCP / WorkBuddy `host-api`、`editor_sdk`、daemon）必须在预设里标出，并写「需本地替换」。
 - 预设只是接入方案，不改产品源码、不跑构建；真正改产品由主线执行。
 - 引用资源保留原作者与来源；不写本机盘符绝对路径进对外产物。

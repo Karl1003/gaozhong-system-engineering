@@ -1,0 +1,4703 @@
+{
+  "schema": "workbench/academic-abbreviations/v1",
+  "generatedAt": "2026-12-19T01:29:56.830662+00:00",
+  "stats": {
+    "entries": 235,
+    "bySubject": {
+      "物理": 84,
+      "化学": 45,
+      "生物学": 35,
+      "数学": 55,
+      "英语": 15,
+      "语文": 1
+    },
+    "byKind": {
+      "quantity-symbol": 43,
+      "unit-symbol": 29,
+      "abbreviation": 96,
+      "element-symbol": 5,
+      "math-notation": 51,
+      "chem-group": 11
+    },
+    "sourceRefs": {
+      "knowledge-terms": 153,
+      "unit-table": 36,
+      "textbook": 85,
+      "english-glossary": 27
+    }
+  },
+  "entries": [
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "g",
+      "term": "重力加速度",
+      "english": "gravitational acceleration",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|重力加速度"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "v",
+      "term": "速度",
+      "english": "velocity",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|速度"
+        },
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 8
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "a",
+      "term": "加速度",
+      "english": "acceleration",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|加速度"
+        },
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 9
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "g",
+      "term": "自由落体加速度",
+      "english": "free-fall acceleration",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|自由落体加速度"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "G",
+      "term": "重力",
+      "english": "gravity",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|重力"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "k",
+      "term": "劲度系数",
+      "english": "coefficient of stiffness",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|劲度系数"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "μ",
+      "term": "动摩擦因数",
+      "english": "dynamic friction factor",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|动摩擦因数"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "F",
+      "term": "作用力",
+      "english": "acting force",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|作用力"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "m",
+      "term": "质量",
+      "english": "mass",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|质量"
+        },
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 2
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "SI",
+      "term": "单位制",
+      "english": "system of units",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|单位制"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "G",
+      "term": "引力常量",
+      "english": "gravitational constant",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|引力常量"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "v",
+      "term": "线速度",
+      "english": "linear velocity",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|线速度"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "rad",
+      "term": "弧度",
+      "english": "radian",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|弧度"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "ω",
+      "term": "角速度",
+      "english": "angular velocity",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|角速度"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "J",
+      "term": "焦耳",
+      "english": "joule",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|焦耳"
+        },
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 11
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第二册/04-机械能守恒定律.md",
+          "line": 17,
+          "page": 80
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "P",
+      "term": "功率",
+      "english": "power",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|功率"
+        },
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 12
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "W",
+      "term": "瓦特",
+      "english": "watt",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|瓦特"
+        },
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 12
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第二册/04-机械能守恒定律.md",
+          "line": 51,
+          "page": 81
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "C",
+      "term": "库仑",
+      "english": "coulomb",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|库仑"
+        },
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 14
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/00-前言与目录.md",
+          "line": 113,
+          "page": 7
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "ρ",
+      "term": "电阻率",
+      "english": "resistivity",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|电阻率"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "h",
+      "term": "普朗克常量",
+      "english": "Planck constant",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|普朗克常量"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "e",
+      "term": "元电荷",
+      "english": "elementary charge",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|元电荷"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "E",
+      "term": "电场强度",
+      "english": "electric field strength",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|电场强度"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "A",
+      "term": "安培",
+      "english": "ampere",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|安培"
+        },
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 4
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/03-电路及其应用.md",
+          "line": 84,
+          "page": 59
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "I",
+      "term": "电流",
+      "english": "electric current",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|电流"
+        },
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 4
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "R",
+      "term": "电阻",
+      "english": "resistance",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|电阻"
+        },
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 16
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "T",
+      "term": "特斯拉",
+      "english": "tesla",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|特斯拉"
+        },
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 17
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/06-电磁感应与电磁波初步.md",
+          "line": 102,
+          "page": 115
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "B",
+      "term": "磁感应强度",
+      "english": "magnetic induction",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|磁感应强度"
+        },
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 17
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "Φ",
+      "term": "磁通量",
+      "english": "magnetic flux",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|磁通量"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "Wb",
+      "term": "韦伯",
+      "english": "weber",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|韦伯"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/06-电磁感应与电磁波初步.md",
+          "line": 155,
+          "page": 116
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "EMF",
+      "term": "电动势",
+      "english": "electromotive force",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|电动势"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "V",
+      "term": "伏特",
+      "english": "volt",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|伏特"
+        },
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 15
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "φ",
+      "term": "电势",
+      "english": "electric potential",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|电势"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "U",
+      "term": "电势差",
+      "english": "electric potential difference",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|电势差"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "U",
+      "term": "电压",
+      "english": "voltage",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|电压"
+        },
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 15
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "C",
+      "term": "电容器",
+      "english": "capacitor",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|电容器"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "C",
+      "term": "电容",
+      "english": "capacitance",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|电容"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "F",
+      "term": "法拉",
+      "english": "farad",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|法拉"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/02-静电场中的能量.md",
+          "line": 518,
+          "page": 46
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "p",
+      "term": "动量",
+      "english": "momentum",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|动量"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "I",
+      "term": "冲量",
+      "english": "impulse",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|冲量"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "Hz",
+      "term": "赫兹",
+      "english": "hertz",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|赫兹"
+        },
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 18
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/02-动量守恒定律.md",
+          "line": 848,
+          "page": 42
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "T",
+      "term": "周期",
+      "english": "period",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|周期"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "f",
+      "term": "频率",
+      "english": "frequency",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|频率"
+        },
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 18
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "φ",
+      "term": "相位",
+      "english": "phase",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|相位"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "λ",
+      "term": "波长",
+      "english": "wavelength",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|波长"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "n",
+      "term": "折射率",
+      "english": "refractive index",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|折射率"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "L",
+      "term": "自感",
+      "english": "self-induction",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|自感"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "H",
+      "term": "亨利",
+      "english": "henry",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|亨利"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第二册/02-电磁感应.md",
+          "line": 511,
+          "page": 48
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "U",
+      "term": "内能",
+      "english": "internal energy",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|内能"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "K",
+      "term": "开尔文",
+      "english": "kelvin",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|开尔文"
+        },
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 5
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/02-气体、固体和液体.md",
+          "line": 75,
+          "page": 26
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "T",
+      "term": "热力学温度",
+      "english": "thermodynamic temperature",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|热力学温度"
+        },
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 5
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "n",
+      "term": "中子",
+      "english": "n",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|中子"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "p",
+      "term": "质子",
+      "english": "proton",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|质子"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "T₁/₂",
+      "term": "半衰期",
+      "english": "half-life",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|半衰期"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "F",
+      "term": "力",
+      "english": "force",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|力"
+        },
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 10
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "Rn",
+      "term": "氡",
+      "english": "Radon",
+      "kind": "element-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|氡"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "Ar",
+      "term": "氩",
+      "english": "Argon",
+      "kind": "element-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|氩"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "Kr",
+      "term": "氪",
+      "english": "Krypton",
+      "kind": "element-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|氪"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "He",
+      "term": "氦",
+      "english": "Helium",
+      "kind": "element-symbol",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|氦"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "TNT",
+      "term": "三硝基甲苯",
+      "english": "trinitrotoluene",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|三硝基甲苯"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/09-芳香烃.md",
+          "line": 117,
+          "page": 52
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "PVC",
+      "term": "聚氯乙烯",
+      "english": "polyvinyl chloride",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|聚氯乙烯"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/12-乙烯与有机高分子材料.md",
+          "line": 240,
+          "page": 77
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "DNA",
+      "term": "脱氧核糖核酸",
+      "english": "deoxyribonucleic acid",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|脱氧核糖核酸"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/21-糖类.md",
+          "line": 70,
+          "page": 109
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/23-核酸.md",
+          "line": 15,
+          "page": 128
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/23-核酸.md",
+          "line": 116,
+          "page": 129
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "RNA",
+      "term": "核糖核酸",
+      "english": "ribonucleic acid",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|核糖核酸"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/21-糖类.md",
+          "line": 70,
+          "page": 109
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/22-蛋白质.md",
+          "line": 358,
+          "page": 127
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/23-核酸.md",
+          "line": 15,
+          "page": 128
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "PHB",
+      "term": "聚羟基丁酸酯",
+      "english": "polyhydroxybutyrate",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|聚羟基丁酸酯"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "HDPE",
+      "term": "高密度聚乙烯",
+      "english": "high density polyethylene",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|高密度聚乙烯"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/27-高分子材料.md",
+          "line": 19,
+          "page": 142
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "3R",
+      "term": "再循环",
+      "english": "recycle",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|再循环"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "TBHQ",
+      "term": "叔丁基对苯二酚",
+      "english": "tert-butylhydroquinone",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|叔丁基对苯二酚"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/14-基本营养物质.md",
+          "line": 212,
+          "page": 92
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "SCR",
+      "term": "选择性催化还原",
+      "english": "selective catalytic reduction",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|选择性催化还原"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修1-化学反应原理/08-化学平衡.md",
+          "line": 359,
+          "page": 46
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "3R",
+      "term": "再利用",
+      "english": "reuse",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|再利用"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "3R",
+      "term": "减量化",
+      "english": "reduce",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|减量化"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "DDT",
+      "term": "滴滴涕",
+      "english": "dichlorodiphenyltrichloroethane",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|滴滴涕"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/17-自然资源的开发利用.md",
+          "line": 295,
+          "page": 113
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "IUPAC",
+      "term": "国际纯粹与应用化学联合会",
+      "english": "IUPAC",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|国际纯粹与应用化学联合会"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "NADPH",
+      "term": "还原型辅酶Ⅱ",
+      "english": "NADPH",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "生物|还原型辅酶Ⅱ"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "rRNA",
+      "term": "核糖体 RNA",
+      "english": "ribosomal RNA",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "生物|核糖体 RNA"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "TMV",
+      "term": "烟草花叶病毒",
+      "english": "tobacco mosaic virus",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "生物|烟草花叶病毒"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/必修2-遗传与进化/15-生物科技进展.md",
+          "line": 94,
+          "page": 71
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "ADA",
+      "term": "腺苷脱氨酶",
+      "english": "adenosine deaminase",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "生物|腺苷脱氨酶"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/必修2-遗传与进化/23-人类遗传病.md",
+          "line": 145,
+          "page": 104
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "CNS",
+      "term": "中枢神经系统",
+      "english": "central nervous system",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "生物|中枢神经系统"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "PCR",
+      "term": "聚合酶链式反应",
+      "english": "polymerase chain reaction",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "生物|聚合酶链式反应"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修3-生物技术与工程/04-微生物的培养技术及应用.md",
+          "line": 263,
+          "page": 25
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修3-生物技术与工程/14-基因工程的基本操作程序.md",
+          "line": 43,
+          "page": 86
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "PEG",
+      "term": "聚乙二醇",
+      "english": "polyethylene glycol",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "生物|聚乙二醇"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "TSH",
+      "term": "促甲状腺激素",
+      "english": "thyroid-stimulating hormone",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "生物|促甲状腺激素"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/12-激素调节的过程.md",
+          "line": 110,
+          "page": 62
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "TRH",
+      "term": "促甲状腺激素释放激素",
+      "english": "thyrotropin-releasing hormone",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "生物|促甲状腺激素释放激素"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/12-激素调节的过程.md",
+          "line": 110,
+          "page": 62
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "E. coli",
+      "term": "大肠杆菌",
+      "english": "Escherichia coli",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "生物|大肠杆菌"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "Bt",
+      "term": "苏云金杆菌",
+      "english": "Bacillus thuringiensis",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "生物|苏云金杆菌"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "AmpR",
+      "term": "氨苄青霉素抗性基因",
+      "english": "ampicillin resistance gene",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "生物|氨苄青霉素抗性基因"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "CFCs",
+      "term": "氟氯烃",
+      "english": "chlorofluorocarbons",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "生物|氟氯烃"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "AIDS",
+      "term": "艾滋病",
+      "english": "acquired immunodeficiency syndrome",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "生物|艾滋病"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/16-免疫失调.md",
+          "line": 101,
+          "page": 90
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "HPV",
+      "term": "人乳头瘤病毒",
+      "english": "human papillomavirus",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "生物|人乳头瘤病毒"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "Rh−",
+      "term": "Rh 阴性血型",
+      "english": "Rh negative",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "生物|Rh 阴性血型"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "IBA",
+      "term": "吲哚丁酸",
+      "english": "indolebutyric acid",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "生物|吲哚丁酸"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/19-植物生长素.md",
+          "line": 90,
+          "page": 101
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "PAA",
+      "term": "苯乙酸",
+      "english": "phenylacetic acid",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "生物|苯乙酸"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/19-植物生长素.md",
+          "line": 90,
+          "page": 101
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "NAA",
+      "term": "萘乙酸",
+      "english": "naphthaleneacetic acid",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "生物|萘乙酸"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/21-植物生长调节剂的应用.md",
+          "line": 18,
+          "page": 109
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "sin",
+      "term": "正弦",
+      "english": "sine",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|正弦"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "cos",
+      "term": "余弦",
+      "english": "cosine",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|余弦"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "tan",
+      "term": "正切",
+      "english": "tangent",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|正切"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "cot",
+      "term": "余切",
+      "english": "cotangent",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|余切"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "sec",
+      "term": "正割",
+      "english": "secant",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|正割"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "csc",
+      "term": "余割",
+      "english": "cosecant",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|余割"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "rad",
+      "term": "弧度制",
+      "english": "radian measure",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|弧度制"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "A",
+      "term": "振幅（三角函数",
+      "english": "amplitude",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|振幅（三角函数）"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "T",
+      "term": "周期（函数",
+      "english": "period",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|周期（函数）"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "φ",
+      "term": "相位",
+      "english": "phase",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|相位"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "f",
+      "term": "频率（三角函数",
+      "english": "frequency",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|频率（三角函数）"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "f",
+      "term": "函数",
+      "english": "function",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|函数"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "D",
+      "term": "定义域",
+      "english": "domain",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|定义域"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "f⁻¹",
+      "term": "反函数",
+      "english": "inverse function",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|反函数"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "exp",
+      "term": "指数函数",
+      "english": "exponential function",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|指数函数"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "log",
+      "term": "对数",
+      "english": "logarithm",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|对数"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "ln",
+      "term": "自然对数",
+      "english": "natural logarithm",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|自然对数"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "lg",
+      "term": "常用对数",
+      "english": "common logarithm",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|常用对数"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "lim",
+      "term": "极限",
+      "english": "limit",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|极限"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "dy/dx",
+      "term": "导数",
+      "english": "derivative",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|导数"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "x, y",
+      "term": "坐标",
+      "english": "coordinate",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|坐标"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "a·b",
+      "term": "数量积",
+      "english": "dot product",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|数量积"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "|a|",
+      "term": "模（向量",
+      "english": "modulus",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|模（向量）"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "AP",
+      "term": "差数列",
+      "english": "arithmetic progression",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|等差数列"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "GP",
+      "term": "比数列",
+      "english": "geometric progression",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|等比数列"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "Sₙ",
+      "term": "前n项",
+      "english": "sum of the first n terms",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|前n项和"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "P",
+      "term": "排列",
+      "english": "permutation",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|排列"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "C",
+      "term": "组合",
+      "english": "combination",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|组合"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "C(n,k",
+      "term": "二项式系数",
+      "english": "binomial coefficient",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|二项式系数"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "F",
+      "term": "焦点",
+      "english": "focus",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|焦点"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "e",
+      "term": "离心率",
+      "english": "eccentricity",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|离心率"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "z",
+      "term": "复数",
+      "english": "complex number",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|复数"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "i",
+      "term": "虚数单位",
+      "english": "imaginary unit",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|虚数单位"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "Re",
+      "term": "实部",
+      "english": "real part",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|实部"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "Im",
+      "term": "虚部",
+      "english": "imaginary part",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|虚部"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "∩",
+      "term": "交集",
+      "english": "intersection",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|交集"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "∪",
+      "term": "并集",
+      "english": "union",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|并集"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "⊆",
+      "term": "子集",
+      "english": "subset",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|子集"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "∈",
+      "term": "属于",
+      "english": "belongs to",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|属于"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "∀",
+      "term": "任意",
+      "english": "for all",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|任意"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "∃",
+      "term": "存在",
+      "english": "there exists",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|存在"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "∞",
+      "term": "无穷",
+      "english": "infinity",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|无穷"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "∑",
+      "term": "求和符号",
+      "english": "summation",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|求和符号"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "∫",
+      "term": "积分符号",
+      "english": "integral",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|积分符号"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "—OH",
+      "term": "羟基",
+      "english": "hydroxyl group",
+      "kind": "chem-group",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|羟基"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "—COOH",
+      "term": "羧基",
+      "english": "carboxyl group",
+      "kind": "chem-group",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|羧基"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "—NH₂",
+      "term": "氨基",
+      "english": "amino group",
+      "kind": "chem-group",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|氨基"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "—CHO",
+      "term": "醛基",
+      "english": "aldehyde group",
+      "kind": "chem-group",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|醛基"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "—CO—",
+      "term": "羰基",
+      "english": "carbonyl group",
+      "kind": "chem-group",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|羰基"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "—O—",
+      "term": "醚键",
+      "english": "ether linkage",
+      "kind": "chem-group",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|醚键"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "—X",
+      "term": "卤素原子",
+      "english": "halogen atom",
+      "kind": "chem-group",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|卤素原子"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "C=C",
+      "term": "碳碳双键",
+      "english": "carbon-carbon double bond",
+      "kind": "chem-group",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|碳碳双键"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "—CO—NH—",
+      "term": "肽键",
+      "english": "peptide bond",
+      "kind": "chem-group",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|肽键"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "K",
+      "term": "化学平衡常数",
+      "english": "equilibrium constant",
+      "kind": "element-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|化学平衡常数"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "≥",
+      "term": "≥",
+      "english": "greater than or equal to",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|≥"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "≤",
+      "term": "≤",
+      "english": "less than or equal to",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|≤"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "≠",
+      "term": "≠",
+      "english": "not equal to",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|≠"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "∥",
+      "term": "∥",
+      "english": "is parallel to",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|∥"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "⊥",
+      "term": "⊥",
+      "english": "is perpendicular to",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|⊥"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "Δ",
+      "term": "Δ",
+      "english": "delta",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|Δ"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "a×b",
+      "term": "向量积（a×b",
+      "english": "cross product",
+      "kind": "math-notation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "数学|向量积（a×b）"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "-SH",
+      "term": "巯基",
+      "english": "thiol group",
+      "kind": "chem-group",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|巯基"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "C=O",
+      "term": "酮基",
+      "english": "ketone group",
+      "kind": "chem-group",
+      "status": "candidate-source",
+      "confidence": "A",
+      "note": "",
+      "sources": [
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "化学|酮基"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "l",
+      "term": "长度",
+      "english": "",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 1
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "m",
+      "term": "米",
+      "english": "",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 1
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "kg",
+      "term": "千克",
+      "english": "",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 2
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "t",
+      "term": "时间",
+      "english": "",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 3
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "s",
+      "term": "秒",
+      "english": "",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 3
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "n",
+      "term": "物质的量",
+      "english": "",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 6
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "mol",
+      "term": "摩尔",
+      "english": "",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 6
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "I_v",
+      "term": "发光强度",
+      "english": "",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 7
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "cd",
+      "term": "坎德拉",
+      "english": "",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 7
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "m/s",
+      "term": "米每秒",
+      "english": "",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 8
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "m/s²",
+      "term": "米每二次方秒",
+      "english": "",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 9
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "N",
+      "term": "牛顿",
+      "english": "",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 10
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/05-相互作用——力.md",
+          "line": 36,
+          "page": 62
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "W",
+      "term": "功与能",
+      "english": "",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 11
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "E",
+      "term": "功与能",
+      "english": "",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 11
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "p",
+      "term": "压强",
+      "english": "",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 13
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "Pa",
+      "term": "帕斯卡",
+      "english": "",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 13
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "q",
+      "term": "电荷量",
+      "english": "",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 14
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "mol",
+      "term": "摩尔",
+      "english": "",
+      "kind": "unit-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/10-氯及其化合物.md",
+          "line": 311,
+          "page": 58
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "mol",
+      "term": "单位为摩尔",
+      "english": "",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/10-氯及其化合物.md",
+          "line": 311,
+          "page": 58
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "PE",
+      "term": "聚乙烯",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/12-乙烯与有机高分子材料.md",
+          "line": 232,
+          "page": 77
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "PS",
+      "term": "聚苯乙烯",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/12-乙烯与有机高分子材料.md",
+          "line": 247,
+          "page": 77
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "PTFE",
+      "term": "聚四氟乙烯",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/12-乙烯与有机高分子材料.md",
+          "line": 272,
+          "page": 78
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "PP",
+      "term": "聚丙烯",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/12-乙烯与有机高分子材料.md",
+          "line": 281,
+          "page": 78
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "PMMA",
+      "term": "聚甲基丙烯酸甲酯",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/12-乙烯与有机高分子材料.md",
+          "line": 290,
+          "page": 78
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "UF",
+      "term": "脲醛塑料",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/12-乙烯与有机高分子材料.md",
+          "line": 299,
+          "page": 78
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "BHA",
+      "term": "丁基羟基茴香醚",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/18-化学品的合理使用.md",
+          "line": 302,
+          "page": 119
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "MA",
+      "term": "对于强碱弱酸盐",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修1-化学反应原理/17-盐类的水解.md",
+          "line": 147,
+          "page": 80
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "Ksp",
+      "term": "溶度积常数",
+      "english": "",
+      "kind": "quantity-symbol",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修1-化学反应原理/18-附录Ⅲ。.md",
+          "line": 51,
+          "page": 85
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "VSEPR",
+      "term": "",
+      "english": "Valence Shell Electron Pair Repulsion",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/07-分子的空间结构.md",
+          "line": 88,
+          "page": 47
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "TNT",
+      "term": "梯恩梯",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/09-芳香烃.md",
+          "line": 125,
+          "page": 52
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "DNA",
+      "term": "分为脱氧核糖核酸",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/22-蛋白质.md",
+          "line": 358,
+          "page": 127
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "Gly",
+      "term": "甘氨酸根据其英文名",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/22-蛋白质.md",
+          "line": 260,
+          "page": 123
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "LDPE",
+      "term": "低密度聚乙烯",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/27-高分子材料.md",
+          "line": 19,
+          "page": 142
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "card",
+      "term": "基数",
+      "english": "cardinal",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 367,
+          "page": 22
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "AQI",
+      "term": "空气质量指数",
+      "english": "Air QualityIndex",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 25,
+          "page": 68
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/14-统计.md",
+          "line": 824,
+          "page": 206
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "AI",
+      "term": "人工智能",
+      "english": "ArtificialIntelligence",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/05-条件概率与全概率公式.md",
+          "line": 373,
+          "page": 58
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "数学",
+      "abbr": "GDP",
+      "term": "国内生产总值",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/12-一元线性回归模型及其应用.md",
+          "line": 753,
+          "page": 125
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "SI",
+      "term": "国际单位制",
+      "english": "Le Syst",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/06-运动和力的关系.md",
+          "line": 507,
+          "page": 105
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "pF",
+      "term": "皮法",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/02-静电场中的能量.md",
+          "line": 520,
+          "page": 46
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "mA",
+      "term": "毫安",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/03-电路及其应用.md",
+          "line": 113,
+          "page": 60
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "FHD",
+      "term": "像素",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/03-电路及其应用.md",
+          "line": 148,
+          "page": 61
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "FAST",
+      "term": "口径球面射电望远镜",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/06-电磁感应与电磁波初步.md",
+          "line": 575,
+          "page": 132
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "LIGO",
+      "term": "科学家宣布激光干涉引力波天文台",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第二册/03-万有引力与宇宙航行.md",
+          "line": 672,
+          "page": 74
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "kW",
+      "term": "技术上常用千瓦",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第二册/04-机械能守恒定律.md",
+          "line": 51,
+          "page": 81
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "LAMOST",
+      "term": "大天区面积多目标光纤光谱天文望远镜",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/04-原子结构和波粒二象性.md",
+          "line": 605,
+          "page": 95
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "eV",
+      "term": "电子伏特",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/05-原子核.md",
+          "line": 466,
+          "page": 123
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "mH",
+      "term": "毫亨",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第二册/02-电磁感应.md",
+          "line": 511,
+          "page": 48
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "SDO",
+      "term": "太阳动力学观测台",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第二册/04-电磁振荡与电磁波.md",
+          "line": 342,
+          "page": 88
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "AM",
+      "term": "调幅",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第二册/04-电磁振荡与电磁波.md",
+          "line": 369,
+          "page": 89
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "物理",
+      "abbr": "FM",
+      "term": "调频",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第二册/04-电磁振荡与电磁波.md",
+          "line": 369,
+          "page": 89
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "DNA",
+      "term": "脱氧核糖核酸",
+      "english": "deoxyribonucleic acid",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/12-核酸是遗传信息的携带者.md",
+          "line": 24,
+          "page": 43
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "RNA",
+      "term": "核糖核酸",
+      "english": "ribonucleic acid",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/12-核酸是遗传信息的携带者.md",
+          "line": 24,
+          "page": 43
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "ATP",
+      "term": "腺苷三磷酸",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/19-细胞的能量“货币”ATP.md",
+          "line": 18,
+          "page": 95
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "ADP",
+      "term": "腺苷二磷酸",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/19-细胞的能量“货币”ATP.md",
+          "line": 24,
+          "page": 95
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "HRV",
+      "term": "车前草花叶病毒",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/必修2-遗传与进化/15-生物科技进展.md",
+          "line": 94,
+          "page": 71
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "HA",
+      "term": "血凝素",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/15-特异性免疫.md",
+          "line": 130,
+          "page": 85
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "NA",
+      "term": "神经氨酸酶",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/15-特异性免疫.md",
+          "line": 131,
+          "page": 85
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "RNA",
+      "term": "保护内部核酸",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/16-免疫失调.md",
+          "line": 132,
+          "page": 90
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "HIV",
+      "term": "人类免疫缺陷病毒",
+      "english": "human immunodeficiency virus",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/16-免疫失调.md",
+          "line": 24,
+          "page": 88
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "HLA",
+      "term": "人类白细胞抗原",
+      "english": "images",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/17-免疫学的应用.md",
+          "line": 82,
+          "page": 93
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "GA",
+      "term": "之为赤霉素",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/20-其他植物激素.md",
+          "line": 32,
+          "page": 105
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "ES",
+      "term": "胚胎干细胞",
+      "english": "embryonic stem cell",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修3-生物技术与工程/08-动物细胞工程.md",
+          "line": 45,
+          "page": 55
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "iPS",
+      "term": "诱导多能干细胞",
+      "english": "induced pluripotent stem cell",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修3-生物技术与工程/08-动物细胞工程.md",
+          "line": 50,
+          "page": 55
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "Bt",
+      "term": "抗虫蛋白基因",
+      "english": "Bt",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修3-生物技术与工程/14-基因工程的基本操作程序.md",
+          "line": 18,
+          "page": 85
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "TAE",
+      "term": "乙酸盐缓冲液",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修3-生物技术与工程/19-附录.md",
+          "line": 54,
+          "page": 126
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "生物学",
+      "abbr": "TBE",
+      "term": "硼酸盐缓冲液",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修3-生物技术与工程/19-附录.md",
+          "line": 63,
+          "page": 126
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "英语",
+      "abbr": "p.m",
+      "term": "",
+      "english": "（源自拉丁语）下午；午后",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "英语教材词表 abbr. 条目，释义为原文片段待核",
+      "sources": [
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/06-UNIT-5-LANGUAGES-AROUND-THE-WORLD.md",
+          "line": 2844,
+          "page": 119
+        },
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/06-UNIT-5-LANGUAGES-AROUND-THE-WORLD.md",
+          "line": 3702,
+          "page": 129
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "英语",
+      "abbr": "a.m",
+      "term": "",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "英语教材词表 abbr. 条目，释义为原文片段待核",
+      "sources": [
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/06-UNIT-5-LANGUAGES-AROUND-THE-WORLD.md",
+          "line": 2845,
+          "page": 119
+        },
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/06-UNIT-5-LANGUAGES-AROUND-THE-WORLD.md",
+          "line": 3361,
+          "page": 125
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "英语",
+      "abbr": "FIFA",
+      "term": "",
+      "english": "( 源自法语 ) 国际足联；",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "英语教材词表 abbr. 条目，释义为原文片段待核",
+      "sources": [
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/06-UNIT-5-LANGUAGES-AROUND-THE-WORLD.md",
+          "line": 3297,
+          "page": 124
+        },
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/06-UNIT-5-LANGUAGES-AROUND-THE-WORLD.md",
+          "line": 3547,
+          "page": 127
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "英语",
+      "abbr": "cm",
+      "term": "",
+      "english": "(centimetre /eI()/ or",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "英语教材词表 abbr. 条目，释义为原文片段待核",
+      "sources": [
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/必修第三册/05-UNIT-5-THE-VALUE-OF-MONEY.md",
+          "line": 1177,
+          "page": 113
+        },
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/必修第三册/05-UNIT-5-THE-VALUE-OF-MONEY.md",
+          "line": 1501,
+          "page": 117
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "英语",
+      "abbr": "USSR",
+      "term": "",
+      "english": "the Union of Soviet Socialist",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "英语教材词表 abbr. 条目，释义为原文片段待核",
+      "sources": [
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/必修第三册/05-UNIT-5-THE-VALUE-OF-MONEY.md",
+          "line": 1277,
+          "page": 114
+        },
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/必修第三册/05-UNIT-5-THE-VALUE-OF-MONEY.md",
+          "line": 1985,
+          "page": 122
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "英语",
+      "abbr": "NASA",
+      "term": "",
+      "english": "National Aeronautics and Space",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "英语教材词表 abbr. 条目，释义为原文片段待核",
+      "sources": [
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/必修第三册/05-UNIT-5-THE-VALUE-OF-MONEY.md",
+          "line": 1283,
+          "page": 114
+        },
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/必修第三册/05-UNIT-5-THE-VALUE-OF-MONEY.md",
+          "line": 1783,
+          "page": 120
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "英语",
+      "abbr": "WWF",
+      "term": "野生动植物基金会",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/英语/必修第二册/06-UNIT-4-HIsTory-aNd-TradITIoNs.md",
+          "line": 825,
+          "page": 100
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "英语",
+      "abbr": "UNESCO",
+      "term": "",
+      "english": "United Nations",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "英语教材词表 abbr. 条目，释义为原文片段待核",
+      "sources": [
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/必修第二册/06-UNIT-4-HIsTory-aNd-TradITIoNs.md",
+          "line": 1225,
+          "page": 109
+        },
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/必修第二册/06-UNIT-4-HIsTory-aNd-TradITIoNs.md",
+          "line": 2185,
+          "page": 120
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "英语",
+      "abbr": "WWW",
+      "term": "",
+      "english": "World Wide Web",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "英语教材词表 abbr. 条目，释义为原文片段待核",
+      "sources": [
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/必修第二册/06-UNIT-4-HIsTory-aNd-TradITIoNs.md",
+          "line": 1430,
+          "page": 111
+        },
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/必修第二册/06-UNIT-4-HIsTory-aNd-TradITIoNs.md",
+          "line": 2157,
+          "page": 119
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "英语",
+      "abbr": "UNICEF",
+      "term": "",
+      "english": "United\tNations\tChildren’s",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "英语教材词表 abbr. 条目，释义为原文片段待核",
+      "sources": [
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/必修第二册/06-UNIT-4-HIsTory-aNd-TradITIoNs.md",
+          "line": 1636,
+          "page": 113
+        },
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/必修第二册/06-UNIT-4-HIsTory-aNd-TradITIoNs.md",
+          "line": 2188,
+          "page": 120
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "英语",
+      "abbr": "SARS",
+      "term": "",
+      "english": "严重急性呼吸综合征",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "英语教材词表 abbr. 条目，释义为原文片段待核",
+      "sources": [
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/选择性必修第一册/06-UNIT-5-WORKING-THE-LAND.md",
+          "line": 841,
+          "page": 114
+        },
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/选择性必修第一册/06-UNIT-5-WORKING-THE-LAND.md",
+          "line": 1719,
+          "page": 124
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "英语",
+      "abbr": "LED",
+      "term": "",
+      "english": "（liht-emittin diode）发光二极管",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "英语教材词表 abbr. 条目，释义为原文片段待核",
+      "sources": [
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/选择性必修第一册/06-UNIT-5-WORKING-THE-LAND.md",
+          "line": 1250,
+          "page": 118
+        },
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/选择性必修第一册/06-UNIT-5-WORKING-THE-LAND.md",
+          "line": 1592,
+          "page": 122
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "英语",
+      "abbr": "CPR",
+      "term": "",
+      "english": "（cardiopulmonaryresuscitation）",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "英语教材词表 abbr. 条目，释义为原文片段待核",
+      "sources": [
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/选择性必修第二册/08-UNIT-5-FIRST-AID.md",
+          "line": 1334,
+          "page": 121
+        },
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/选择性必修第二册/08-UNIT-5-FIRST-AID.md",
+          "line": 1475,
+          "page": 123
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "英语",
+      "abbr": "SF",
+      "term": "",
+      "english": "science fiction",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "英语教材词表 abbr. 条目，释义为原文片段待核",
+      "sources": [
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/选择性必修第四册/06-UNIT-5-LAUNCHING-YOUR-CAREER.md",
+          "line": 703,
+          "page": 113
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "英语",
+      "abbr": "BBQ",
+      "term": "",
+      "english": "barbecue",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "英语教材词表 abbr. 条目，释义为原文片段待核",
+      "sources": [
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/选择性必修第四册/06-UNIT-5-LAUNCHING-YOUR-CAREER.md",
+          "line": 803,
+          "page": 114
+        },
+        {
+          "type": "english-glossary",
+          "file": "学业工作台/料/教材资产/markdown/英语/选择性必修第四册/06-UNIT-5-LAUNCHING-YOUR-CAREER.md",
+          "line": 1162,
+          "page": 118
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "语文",
+      "abbr": "ACT",
+      "term": "联合疗法",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/语文/必修下册/04-第三单元.md",
+          "line": 36,
+          "page": 53
+        }
+      ]
+    }
+  ]
+}

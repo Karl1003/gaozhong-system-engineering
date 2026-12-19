@@ -1,0 +1,6507 @@
+{
+  "schema": "workbench/academic-terms/v1",
+  "generatedAt": "2026-12-19T01:04:16.947521+00:00",
+  "stats": {
+    "entries": 318,
+    "byCategory": {
+      "standard-bilingual": 265,
+      "formula": 38,
+      "standard-abbreviation": 9,
+      "standard-symbol": 6
+    },
+    "bySubject": {
+      "化学": 150,
+      "数学": 1,
+      "物理": 99,
+      "生物学": 50,
+      "英语": 18
+    }
+  },
+  "entries": [
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "酸性氧化物",
+      "english": "acidic oxide",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/02-物质及其变化.md",
+          "line": 56,
+          "page": 12
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "碱性氧化物",
+      "english": "basic oxide",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/02-物质及其变化.md",
+          "line": 57,
+          "page": 12
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "分散系",
+      "english": "dispersion system",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/02-物质及其变化.md",
+          "line": 63,
+          "page": 13
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "胶体",
+      "english": "colloid",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/02-物质及其变化.md",
+          "line": 64,
+          "page": 13
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "盐酸",
+      "english": "",
+      "code": "HCl",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/03-物质的分类及转化.md",
+          "line": 151,
+          "page": 18
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "硫酸",
+      "english": "",
+      "code": "H₂SO₄",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/03-物质的分类及转化.md",
+          "line": 151,
+          "page": 18
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "硝酸",
+      "english": "",
+      "code": "HNO₃",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/03-物质的分类及转化.md",
+          "line": 151,
+          "page": 18
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "氢硫酸",
+      "english": "",
+      "code": "H₂S",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/03-物质的分类及转化.md",
+          "line": 152,
+          "page": 18
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "电解质",
+      "english": "electrolyte",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/04-离子反应.md",
+          "line": 16,
+          "page": 20
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "电离",
+      "english": "ionization",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/04-离子反应.md",
+          "line": 112,
+          "page": 21
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "离子反应",
+      "english": "ionic reaction",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/04-离子反应.md",
+          "line": 139,
+          "page": 23
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "氧化剂",
+      "english": "oxidant",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/05-氧化还原反应.md",
+          "line": 117,
+          "page": 30
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "氯气",
+      "english": "chlorine",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/09-海水中的重要元素——钠和氯.md",
+          "line": 221,
+          "page": 49
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "摩尔",
+      "english": "mole",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/10-氯及其化合物.md",
+          "line": 319,
+          "page": 58
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "摩尔质量",
+      "english": "molar mass",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/11-物质的量.md",
+          "line": 37,
+          "page": 60
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "原子序数",
+      "english": "atomic number",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/21-物质结构-元素周期律.md",
+          "line": 20,
+          "page": 99
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "核素",
+      "english": "nuclide",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/22-原子结构与元素周期表.md",
+          "line": 35,
+          "page": 101
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "同位素",
+      "english": "isotope",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/22-原子结构与元素周期表.md",
+          "line": 36,
+          "page": 101
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "离子键",
+      "english": "ionic bond",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/23-元素周期律.md",
+          "line": 206,
+          "page": 118
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "二氧化硫",
+      "english": "sulfur dioxide",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/01-化工生产中的.md",
+          "line": 32,
+          "page": 7
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "可逆反应",
+      "english": "reversible reaction",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/02-硫及其化合物.md",
+          "line": 31,
+          "page": 8
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "硫酸",
+      "english": "sulfuric acid",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/02-硫及其化合物.md",
+          "line": 32,
+          "page": 8
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "硝酸",
+      "english": "nitric acid",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/04-氮及其化合物.md",
+          "line": 79,
+          "page": 19
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "硅酸盐",
+      "english": "silicate",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/04-氮及其化合物.md",
+          "line": 226,
+          "page": 24
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "二氧化硅",
+      "english": "silicon dioxide",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/05-无机非金属材料.md",
+          "line": 24,
+          "page": 26
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "碳化硅",
+      "english": "",
+      "code": "SiC",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/05-无机非金属材料.md",
+          "line": 60,
+          "page": 28
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "氮化硅",
+      "english": "",
+      "code": "Si₃N₄",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/06-整理与提升.md",
+          "line": 84,
+          "page": 33
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "热能",
+      "english": "thermal energy",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/08-化学反应与能量.md",
+          "line": 31,
+          "page": 37
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "化学能",
+      "english": "chemical energy",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/09-化学反应与能量变化.md",
+          "line": 33,
+          "page": 38
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "原电池",
+      "english": "primary battery",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/09-化学反应与能量变化.md",
+          "line": 145,
+          "page": 42
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修1-化学反应原理/22-化学反应与电能.md",
+          "line": 27,
+          "page": 101
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "干电池",
+      "english": "dry battery",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/09-化学反应与能量变化.md",
+          "line": 186,
+          "page": 43
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修1-化学反应原理/23-原电池.md",
+          "line": 56,
+          "page": 103
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "蓄电池",
+      "english": "accumulator",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/09-化学反应与能量变化.md",
+          "line": 187,
+          "page": 43
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修1-化学反应原理/23-原电池.md",
+          "line": 111,
+          "page": 104
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "燃料电池",
+      "english": "fuel cell",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/09-化学反应与能量变化.md",
+          "line": 190,
+          "page": 43
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修1-化学反应原理/23-原电池.md",
+          "line": 134,
+          "page": 105
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "甲烷",
+      "english": "",
+      "code": "CH₄",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/09-化学反应与能量变化.md",
+          "line": 248,
+          "page": 45
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "乙醇",
+      "english": "",
+      "code": "C₂H₆O",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/09-化学反应与能量变化.md",
+          "line": 248,
+          "page": 45
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "甲烷",
+      "english": "methane",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/11-有机化合物.md",
+          "line": 40,
+          "page": 65
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/06-烃.md",
+          "line": 30,
+          "page": 33
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "同分异构体",
+      "english": "isomer",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/11-有机化合物.md",
+          "line": 162,
+          "page": 68
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/03-有机化合物的结构特点与研究方法.md",
+          "line": 134,
+          "page": 14
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "乙烯",
+      "english": "ethene",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/12-乙烯与有机高分子材料.md",
+          "line": 87,
+          "page": 73
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/07-烷烃.md",
+          "line": 172,
+          "page": 39
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "加成反应",
+      "english": "addition reaction",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/12-乙烯与有机高分子材料.md",
+          "line": 88,
+          "page": 73
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "聚合反应",
+      "english": "polymerization",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/12-乙烯与有机高分子材料.md",
+          "line": 102,
+          "page": 74
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "烯烃",
+      "english": "alkene",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/12-乙烯与有机高分子材料.md",
+          "line": 114,
+          "page": 74
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/07-烷烃.md",
+          "line": 171,
+          "page": 39
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "炔烃",
+      "english": "alkyne",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/12-乙烯与有机高分子材料.md",
+          "line": 115,
+          "page": 74
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/08-烯烃-炔烃.md",
+          "line": 90,
+          "page": 42
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "乙炔",
+      "english": "acetylene",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/12-乙烯与有机高分子材料.md",
+          "line": 173,
+          "page": 75
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "乙醇",
+      "english": "ethanol",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/13-乙醇与乙酸.md",
+          "line": 27,
+          "page": 82
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/12-卤代烃.md",
+          "line": 177,
+          "page": 64
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "官能团",
+      "english": "functional group",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/13-乙醇与乙酸.md",
+          "line": 75,
+          "page": 83
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/02-有机化合物的结构特点.md",
+          "line": 73,
+          "page": 10
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "乙酸",
+      "english": "acetic acid",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/13-乙醇与乙酸.md",
+          "line": 124,
+          "page": 84
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/14-醛-酮.md",
+          "line": 186,
+          "page": 78
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "蔗糖",
+      "english": "",
+      "code": "C₁₂H₂₂O₁₁",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/14-基本营养物质.md",
+          "line": 22,
+          "page": 88
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "糖类",
+      "english": "saccharide",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/14-基本营养物质.md",
+          "line": 24,
+          "page": 88
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/20-生物大分子.md",
+          "line": 35,
+          "page": 107
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "碳水化合物",
+      "english": "carbohydrate",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/14-基本营养物质.md",
+          "line": 25,
+          "page": 88
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/20-生物大分子.md",
+          "line": 36,
+          "page": 107
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "葡萄糖",
+      "english": "glucose",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/14-基本营养物质.md",
+          "line": 26,
+          "page": 88
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/20-生物大分子.md",
+          "line": 38,
+          "page": 107
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "蔗糖",
+      "english": "sucrose",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/14-基本营养物质.md",
+          "line": 27,
+          "page": 88
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/21-糖类.md",
+          "line": 125,
+          "page": 110
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "淀粉",
+      "english": "starch",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/14-基本营养物质.md",
+          "line": 28,
+          "page": 88
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/21-糖类.md",
+          "line": 182,
+          "page": 112
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "蛋白质",
+      "english": "protein",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/14-基本营养物质.md",
+          "line": 150,
+          "page": 91
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/22-蛋白质.md",
+          "line": 90,
+          "page": 119
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "氨基酸",
+      "english": "amino acid",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/14-基本营养物质.md",
+          "line": 151,
+          "page": 91
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/21-糖类.md",
+          "line": 306,
+          "page": 117
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "软脂酸",
+      "english": "",
+      "code": "C₁₅H₃₁COOH",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/14-基本营养物质.md",
+          "line": 187,
+          "page": 92
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "脂肪",
+      "english": "fat",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/14-基本营养物质.md",
+          "line": 201,
+          "page": 92
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-abbreviation",
+      "term": "叔丁基对苯二酚",
+      "english": "",
+      "code": "TBHQ",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/14-基本营养物质.md",
+          "line": 212,
+          "page": 92
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "石油",
+      "english": "petroleum",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/17-自然资源的开发利用.md",
+          "line": 134,
+          "page": 107
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "天然气",
+      "english": "natural gas",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/17-自然资源的开发利用.md",
+          "line": 135,
+          "page": 107
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "分馏",
+      "english": "fractionation",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/17-自然资源的开发利用.md",
+          "line": 166,
+          "page": 108
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "裂化",
+      "english": "cracking",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/17-自然资源的开发利用.md",
+          "line": 167,
+          "page": 108
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "裂解",
+      "english": "pyrolysis",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/17-自然资源的开发利用.md",
+          "line": 168,
+          "page": 108
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-abbreviation",
+      "term": "滴滴涕",
+      "english": "",
+      "code": "DDT",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/17-自然资源的开发利用.md",
+          "line": 295,
+          "page": 113
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "食品添加剂",
+      "english": "food additive",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/18-化学品的合理使用.md",
+          "line": 224,
+          "page": 117
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "绿色化学",
+      "english": "green chemistry",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/19-环境保护与绿色化学.md",
+          "line": 25,
+          "page": 124
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "反应热",
+      "english": "heat of reaction",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修1-化学反应原理/01-化学反应的热效应.md",
+          "line": 41,
+          "page": 9
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "燃烧热",
+      "english": "heat of combustion",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修1-化学反应原理/02-反应热.md",
+          "line": 198,
+          "page": 15
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "盖斯定律",
+      "english": "Hess law",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修1-化学反应原理/02-反应热.md",
+          "line": 292,
+          "page": 19
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "丙烷",
+      "english": "",
+      "code": "C₃H₈",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修1-化学反应原理/04-整理与提升.md",
+          "line": 99,
+          "page": 27
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-abbreviation",
+      "term": "羰基硫",
+      "english": "",
+      "code": "COS",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修1-化学反应原理/11-整理与提升.md",
+          "line": 73,
+          "page": 58
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "羟基丁酸",
+      "english": "",
+      "code": "HOCH₂CH₂CH₂COOH",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修1-化学反应原理/11-整理与提升.md",
+          "line": 104,
+          "page": 59
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "强电解质",
+      "english": "strong electrolyte",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修1-化学反应原理/14-电离平衡.md",
+          "line": 40,
+          "page": 64
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "弱电解质",
+      "english": "weak electrolyte",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修1-化学反应原理/14-电离平衡.md",
+          "line": 41,
+          "page": 64
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "水解",
+      "english": "hydrolysis",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修1-化学反应原理/17-盐类的水解.md",
+          "line": 39,
+          "page": 78
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "溶度积",
+      "english": "solubility product",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修1-化学反应原理/18-附录Ⅲ。.md",
+          "line": 69,
+          "page": 85
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "氟化钠",
+      "english": "",
+      "code": "NaF",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修1-化学反应原理/19-沉淀溶解平衡.md",
+          "line": 209,
+          "page": 90
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "电解",
+      "english": "electrolysis",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修1-化学反应原理/24-电解池.md",
+          "line": 49,
+          "page": 110
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "电解池",
+      "english": "electrolytic cell",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修1-化学反应原理/24-电解池.md",
+          "line": 50,
+          "page": 110
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "电冶金",
+      "english": "electrometallurgy",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修1-化学反应原理/24-电解池.md",
+          "line": 225,
+          "page": 113
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "乙醇",
+      "english": "",
+      "code": "CH₃CH₂OH",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/00-前言与目录.md",
+          "line": 122,
+          "page": 6
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "二甲醚",
+      "english": "",
+      "code": "H₃COCH₃",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/00-前言与目录.md",
+          "line": 122,
+          "page": 6
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "能量",
+      "english": "energy",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/01-原子结构与性质.md",
+          "line": 51,
+          "page": 9
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "光谱",
+      "english": "spectrum",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/01-原子结构与性质.md",
+          "line": 78,
+          "page": 10
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "光谱分析",
+      "english": "spectrum analysis",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/01-原子结构与性质.md",
+          "line": 79,
+          "page": 10
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "概率",
+      "english": "probability",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/02-原子结构.md",
+          "line": 62,
+          "page": 15
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "电离能",
+      "english": "ionization energy",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/03-原子结构与元素的性质.md",
+          "line": 242,
+          "page": 26
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "电负性",
+      "english": "electronegativity",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/03-原子结构与元素的性质.md",
+          "line": 318,
+          "page": 27
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "键参数",
+      "english": "bond parameters",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/06-共价键.md",
+          "line": 88,
+          "page": 40
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "键能",
+      "english": "bond energy",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/06-共价键.md",
+          "line": 89,
+          "page": 40
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "键长",
+      "english": "bond length",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/06-共价键.md",
+          "line": 90,
+          "page": 40
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "键角",
+      "english": "bond angle",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/06-共价键.md",
+          "line": 126,
+          "page": 41
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "甲苯",
+      "english": "",
+      "code": "C₆H₅CH₃",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/06-共价键.md",
+          "line": 229,
+          "page": 45
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "杂化轨道",
+      "english": "hybrid orbital",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/07-分子的空间结构.md",
+          "line": 192,
+          "page": 50
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "极性分子",
+      "english": "polar molecule",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/07-分子的空间结构.md",
+          "line": 403,
+          "page": 55
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "丙酸",
+      "english": "",
+      "code": "C₂H₅COOH",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/07-分子的空间结构.md",
+          "line": 475,
+          "page": 57
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "乙酸",
+      "english": "",
+      "code": "CH₃COOH",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/07-分子的空间结构.md",
+          "line": 476,
+          "page": 57
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "氯乙酸",
+      "english": "",
+      "code": "CH₂ClCOOH",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/07-分子的空间结构.md",
+          "line": 478,
+          "page": 57
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "二氯乙酸",
+      "english": "",
+      "code": "CHCl₂COOH",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/07-分子的空间结构.md",
+          "line": 479,
+          "page": 57
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "三氯乙酸",
+      "english": "",
+      "code": "CCl₃COOH",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/07-分子的空间结构.md",
+          "line": 480,
+          "page": 57
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "三氟乙酸",
+      "english": "",
+      "code": "CF₃COOH",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/07-分子的空间结构.md",
+          "line": 481,
+          "page": 57
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "氢键",
+      "english": "hydrogen bond",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/08-分子结构与物质的性质.md",
+          "line": 27,
+          "page": 60
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "四氯化碳",
+      "english": "",
+      "code": "CCl₄",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/08-分子结构与物质的性质.md",
+          "line": 164,
+          "page": 62
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "相似相溶",
+      "english": "like dissolves like",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/08-分子结构与物质的性质.md",
+          "line": 171,
+          "page": 62
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "手性",
+      "english": "chirality",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/08-分子结构与物质的性质.md",
+          "line": 197,
+          "page": 63
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "可燃冰",
+      "english": "",
+      "code": "CH₄·8H2O",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "源文本数字/下标形态待按原页复核；规范下标可能需还原",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/08-分子结构与物质的性质.md",
+          "line": 266,
+          "page": 65
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "晶体",
+      "english": "crystal",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/09-整理与提升.md",
+          "line": 215,
+          "page": 72
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "非晶体",
+      "english": "noncrystal",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/09-整理与提升.md",
+          "line": 216,
+          "page": 72
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "氮气",
+      "english": "",
+      "code": "N2",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "源文本数字/下标形态待按原页复核；规范下标可能需还原",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/10-晶体结构与性质.md",
+          "line": 178,
+          "page": 81
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "白磷",
+      "english": "",
+      "code": "P4",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "源文本数字/下标形态待按原页复核；规范下标可能需还原",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/10-晶体结构与性质.md",
+          "line": 178,
+          "page": 81
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/10-晶体结构与性质.md",
+          "line": 382,
+          "page": 88
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "金刚砂",
+      "english": "",
+      "code": "SiC",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/10-晶体结构与性质.md",
+          "line": 383,
+          "page": 88
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "离子晶体",
+      "english": "ionic crystal",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/10-晶体结构与性质.md",
+          "line": 415,
+          "page": 90
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "苯酚",
+      "english": "",
+      "code": "C₆H₅OH",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/10-晶体结构与性质.md",
+          "line": 622,
+          "page": 97
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "戊烷",
+      "english": "",
+      "code": "C₅H₁₂",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/03-有机化合物的结构特点与研究方法.md",
+          "line": 118,
+          "page": 13
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "分离",
+      "english": "separation",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/03-有机化合物的结构特点与研究方法.md",
+          "line": 303,
+          "page": 18
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "蒸馏",
+      "english": "distillation",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/03-有机化合物的结构特点与研究方法.md",
+          "line": 305,
+          "page": 18
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "萃取",
+      "english": "extraction",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/03-有机化合物的结构特点与研究方法.md",
+          "line": 306,
+          "page": 18
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "重结晶",
+      "english": "recrystallization",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/03-有机化合物的结构特点与研究方法.md",
+          "line": 322,
+          "page": 19
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "色谱法",
+      "english": "chromatography",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/04-研究有机化合物的一般方法.md",
+          "line": 64,
+          "page": 21
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "烷烃",
+      "english": "alkane",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/06-烃.md",
+          "line": 29,
+          "page": 33
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "丙烷",
+      "english": "",
+      "code": "CH₃CH₂CH₃",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/07-烷烃.md",
+          "line": 45,
+          "page": 35
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "乙炔",
+      "english": "ethyne",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/08-烯烃-炔烃.md",
+          "line": 91,
+          "page": 42
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "己酮",
+      "english": "",
+      "code": "CH₃CH₂COCH₂CH₂CH₃",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/08-烯烃-炔烃.md",
+          "line": 251,
+          "page": 47
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "甲苯",
+      "english": "toluene",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/09-芳香烃.md",
+          "line": 129,
+          "page": 52
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "卤代烃",
+      "english": "halohydrocarbon",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/11-烃的衍生物.md",
+          "line": 47,
+          "page": 59
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "丁二醇",
+      "english": "",
+      "code": "CH₂OHCHOHCH₂CH₃",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/12-卤代烃.md",
+          "line": 129,
+          "page": 63
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "福尔马林",
+      "english": "formalin",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/14-醛-酮.md",
+          "line": 88,
+          "page": 75
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "乙酸乙酯",
+      "english": "ethyl acetate",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/15-羧酸-羧酸衍生物.md",
+          "line": 78,
+          "page": 81
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "酰胺",
+      "english": "amide",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/15-羧酸-羧酸衍生物.md",
+          "line": 235,
+          "page": 86
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "有机合成",
+      "english": "organic synthesis",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/15-羧酸-羧酸衍生物.md",
+          "line": 340,
+          "page": 89
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "三氯丙烷",
+      "english": "",
+      "code": "ClCH₂CHClCH₂Cl",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/17-整理与提升.md",
+          "line": 134,
+          "page": 101
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "单糖",
+      "english": "monosaccharide",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/20-生物大分子.md",
+          "line": 37,
+          "page": 107
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "果糖",
+      "english": "fructose",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/20-生物大分子.md",
+          "line": 39,
+          "page": 107
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "麦芽糖",
+      "english": "maltose",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/21-糖类.md",
+          "line": 126,
+          "page": 110
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "多糖",
+      "english": "polysaccharide",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/21-糖类.md",
+          "line": 181,
+          "page": 112
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "纤维素",
+      "english": "cellulose",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/21-糖类.md",
+          "line": 183,
+          "page": 112
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "肽键",
+      "english": "peptide bond",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/22-蛋白质.md",
+          "line": 88,
+          "page": 119
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "核酸",
+      "english": "nucleic acid",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/22-蛋白质.md",
+          "line": 368,
+          "page": 127
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "丙氨酸",
+      "english": "",
+      "code": "C₃H₇O₂N",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/24-整理与提升.md",
+          "line": 99,
+          "page": 133
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "天冬氨酸",
+      "english": "",
+      "code": "C₄H₇O₄N",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/24-整理与提升.md",
+          "line": 99,
+          "page": 133
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "赖氨酸",
+      "english": "",
+      "code": "C₆H₁₄O₂N₂",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/24-整理与提升.md",
+          "line": 99,
+          "page": 133
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "高分子",
+      "english": "macromolecule",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/25-合成高分子.md",
+          "line": 42,
+          "page": 137
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "单体",
+      "english": "monomer",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/25-合成高分子.md",
+          "line": 43,
+          "page": 137
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "聚合物",
+      "english": "polymer",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/25-合成高分子.md",
+          "line": 44,
+          "page": 137
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "塑料",
+      "english": "plastic",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/26-合成高分子的基本方法.md",
+          "line": 153,
+          "page": 141
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "聚乙烯",
+      "english": "polyethylene",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/27-高分子材料.md",
+          "line": 36,
+          "page": 142
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "酚醛树脂",
+      "english": "phenolic resin",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/27-高分子材料.md",
+          "line": 136,
+          "page": 145
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "formula",
+      "term": "尿素",
+      "english": "",
+      "code": "H₂NCONH₂",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/27-高分子材料.md",
+          "line": 165,
+          "page": 146
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "合成纤维",
+      "english": "synthetic fiber",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/27-高分子材料.md",
+          "line": 169,
+          "page": 146
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "聚酰胺纤维",
+      "english": "polyamide fiber",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/27-高分子材料.md",
+          "line": 195,
+          "page": 147
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "化学",
+      "category": "standard-bilingual",
+      "term": "合成橡胶",
+      "english": "synthetic rubber",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/27-高分子材料.md",
+          "line": 243,
+          "page": 149
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "数学",
+      "category": "standard-bilingual",
+      "term": "样本",
+      "english": "sample",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/14-统计.md",
+          "line": 27,
+          "page": 180
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "参考系",
+      "english": "reference frame",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/03-运动的描述.md",
+          "line": 43,
+          "page": 19
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "路程",
+      "english": "path",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/03-运动的描述.md",
+          "line": 85,
+          "page": 21
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "瞬时速度",
+      "english": "instantaneous velocity",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/03-运动的描述.md",
+          "line": 275,
+          "page": 27
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "速率",
+      "english": "speed",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/03-运动的描述.md",
+          "line": 277,
+          "page": 27
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "弹力",
+      "english": "elastic force",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/05-相互作用——力.md",
+          "line": 97,
+          "page": 64
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "弹性形变",
+      "english": "elastic deformation",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/05-相互作用——力.md",
+          "line": 127,
+          "page": 65
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "弹性限度",
+      "english": "elastic limit",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/05-相互作用——力.md",
+          "line": 127,
+          "page": 65
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "矢量",
+      "english": "vector",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/05-相互作用——力.md",
+          "line": 533,
+          "page": 80
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "标量",
+      "english": "scalar",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/05-相互作用——力.md",
+          "line": 533,
+          "page": 80
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-symbol",
+      "term": "千克",
+      "english": "",
+      "code": "kg",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/06-运动和力的关系.md",
+          "line": 358,
+          "page": 100
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/06-运动和力的关系.md",
+          "line": 577,
+          "page": 108
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-symbol",
+      "term": "米每二次方秒",
+      "english": "",
+      "code": "m/s",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "源文本缺平方上标；规范单位应为 m/s²，待按原页复核",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/06-运动和力的关系.md",
+          "line": 358,
+          "page": 100
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/06-运动和力的关系.md",
+          "line": 496,
+          "page": 104
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-symbol",
+      "term": "米每秒",
+      "english": "",
+      "code": "m/s",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/06-运动和力的关系.md",
+          "line": 492,
+          "page": 104
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第二册/01-安培力与洛伦兹力.md",
+          "line": 292,
+          "page": 15
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第二册/02-电磁感应.md",
+          "line": 230,
+          "page": 37
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "误差",
+      "english": "error",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/06-运动和力的关系.md",
+          "line": 1207,
+          "page": 128
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "相对误差",
+      "english": "relative error",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/06-运动和力的关系.md",
+          "line": 1239,
+          "page": 129
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "有效数字",
+      "english": "significant figure",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/06-运动和力的关系.md",
+          "line": 1258,
+          "page": 129
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "电荷量",
+      "english": "electric quantity",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/00-前言与目录.md",
+          "line": 112,
+          "page": 7
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "静电感应",
+      "english": "electrostatic induction",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/01-静电场及其应用.md",
+          "line": 48,
+          "page": 9
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "电荷守恒定律",
+      "english": "law of conservation of charge",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/01-静电场及其应用.md",
+          "line": 55,
+          "page": 9
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "元电荷",
+      "english": "elementary charge",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/01-静电场及其应用.md",
+          "line": 98,
+          "page": 10
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "静电力",
+      "english": "electrostatic force",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/01-静电场及其应用.md",
+          "line": 114,
+          "page": 11
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "点电荷",
+      "english": "point charge",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/01-静电场及其应用.md",
+          "line": 139,
+          "page": 12
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "静电场",
+      "english": "electrostatic field",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/01-静电场及其应用.md",
+          "line": 293,
+          "page": 16
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "电场强度",
+      "english": "electric field strength",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/01-静电场及其应用.md",
+          "line": 340,
+          "page": 18
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "伏特",
+      "english": "volt",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/02-静电场中的能量.md",
+          "line": 99,
+          "page": 34
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "法拉",
+      "english": "farad",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/02-静电场中的能量.md",
+          "line": 518,
+          "page": 46
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-symbol",
+      "term": "皮法",
+      "english": "",
+      "code": "pF",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/02-静电场中的能量.md",
+          "line": 520,
+          "page": 46
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "电源",
+      "english": "power source",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/03-电路及其应用.md",
+          "line": 73,
+          "page": 59
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "恒定电流",
+      "english": "steady current",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/03-电路及其应用.md",
+          "line": 81,
+          "page": 59
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "安培",
+      "english": "ampere",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/03-电路及其应用.md",
+          "line": 84,
+          "page": 59
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "电功率",
+      "english": "electric power",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/05-电能-能量守恒定律.md",
+          "line": 42,
+          "page": 85
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "闭合电路",
+      "english": "closed circuit",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/05-电能-能量守恒定律.md",
+          "line": 138,
+          "page": 88
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "电动势",
+      "english": "electromotive force",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/05-电能-能量守恒定律.md",
+          "line": 169,
+          "page": 89
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "磁感线",
+      "english": "magnetic induction line",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/05-电能-能量守恒定律.md",
+          "line": 759,
+          "page": 111
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "特斯拉",
+      "english": "tesla",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/06-电磁感应与电磁波初步.md",
+          "line": 102,
+          "page": 115
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "韦伯",
+      "english": "weber",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/06-电磁感应与电磁波初步.md",
+          "line": 155,
+          "page": 116
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "电磁感应",
+      "english": "electromagnetic induction",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/06-电磁感应与电磁波初步.md",
+          "line": 269,
+          "page": 120
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "感应电流",
+      "english": "induction current",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/06-电磁感应与电磁波初步.md",
+          "line": 270,
+          "page": 120
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "能量子",
+      "english": "energy quantum",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/06-电磁感应与电磁波初步.md",
+          "line": 533,
+          "page": 130
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "光子",
+      "english": "photon",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/06-电磁感应与电磁波初步.md",
+          "line": 556,
+          "page": 131
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "圆周运动",
+      "english": "circular motion",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第二册/02-圆周运动.md",
+          "line": 16,
+          "page": 27
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "焦耳",
+      "english": "joule",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第二册/04-机械能守恒定律.md",
+          "line": 17,
+          "page": 80
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "功率",
+      "english": "power",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第二册/04-机械能守恒定律.md",
+          "line": 49,
+          "page": 81
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "瓦特",
+      "english": "watt",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第二册/04-机械能守恒定律.md",
+          "line": 51,
+          "page": 81
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "弹性势能",
+      "english": "elastic potential energy",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第二册/04-机械能守恒定律.md",
+          "line": 256,
+          "page": 87
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "机械能",
+      "english": "mechanical energy",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第二册/04-机械能守恒定律.md",
+          "line": 495,
+          "page": 95
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "动量定理",
+      "english": "theorem of momentum",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/02-动量守恒定律.md",
+          "line": 83,
+          "page": 12
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "动量守恒定律",
+      "english": "law of conservation of momentum",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/02-动量守恒定律.md",
+          "line": 213,
+          "page": 18
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "弹性碰撞",
+      "english": "elastic collision",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/02-动量守恒定律.md",
+          "line": 446,
+          "page": 27
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "非弹性碰撞",
+      "english": "inelastic collision",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/02-动量守恒定律.md",
+          "line": 446,
+          "page": 27
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "反冲",
+      "english": "recoil",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/02-动量守恒定律.md",
+          "line": 535,
+          "page": 30
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "机械振动",
+      "english": "mechanical vibration",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/02-动量守恒定律.md",
+          "line": 728,
+          "page": 37
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "赫兹",
+      "english": "hertz",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/02-动量守恒定律.md",
+          "line": 848,
+          "page": 42
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "相位",
+      "english": "phase",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/02-动量守恒定律.md",
+          "line": 878,
+          "page": 43
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "回复力",
+      "english": "restoring force",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/02-动量守恒定律.md",
+          "line": 989,
+          "page": 48
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "单摆",
+      "english": "simple pendulum",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/02-动量守恒定律.md",
+          "line": 1065,
+          "page": 51
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "阻尼振动",
+      "english": "damped vibration",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/02-动量守恒定律.md",
+          "line": 1242,
+          "page": 59
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "受迫振动",
+      "english": "forced vibration",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/02-动量守恒定律.md",
+          "line": 1254,
+          "page": 60
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "纵波",
+      "english": "longitudinal wave",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/02-动量守恒定律.md",
+          "line": 1503,
+          "page": 69
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "波峰",
+      "english": "wave crest",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/02-动量守恒定律.md",
+          "line": 1504,
+          "page": 69
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "波谷",
+      "english": "wave trough",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/02-动量守恒定律.md",
+          "line": 1505,
+          "page": 69
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "介质",
+      "english": "medium",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/03-机械波.md",
+          "line": 24,
+          "page": 70
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "简谐波",
+      "english": "simple harmonic wave",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/03-机械波.md",
+          "line": 70,
+          "page": 72
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "折射率",
+      "english": "refractive index",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/04-光.md",
+          "line": 79,
+          "page": 91
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "光疏介质",
+      "english": "optically thinner medium",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/04-光.md",
+          "line": 213,
+          "page": 95
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "光密介质",
+      "english": "optically denser medium",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/04-光.md",
+          "line": 213,
+          "page": 95
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "全反射",
+      "english": "total reflection",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/04-光.md",
+          "line": 234,
+          "page": 96
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "临界角",
+      "english": "critical angle",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/04-光.md",
+          "line": 234,
+          "page": 96
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "偏振光",
+      "english": "polarized light",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/04-光.md",
+          "line": 735,
+          "page": 115
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "激光",
+      "english": "laser",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/04-光.md",
+          "line": 760,
+          "page": 116
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "布朗运动",
+      "english": "Brownian motion",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/01-分子动理论.md",
+          "line": 164,
+          "page": 9
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "热运动",
+      "english": "thermal motion",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/01-分子动理论.md",
+          "line": 170,
+          "page": 9
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "温标",
+      "english": "thermometric scale",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/02-气体、固体和液体.md",
+          "line": 69,
+          "page": 26
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "开尔文",
+      "english": "kelvin",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/02-气体、固体和液体.md",
+          "line": 75,
+          "page": 26
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "绝热过程",
+      "english": "adiabatic process",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/03-热力学定律.md",
+          "line": 17,
+          "page": 52
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "热力学第一定律",
+      "english": "first law of thermodynamics",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/03-热力学定律.md",
+          "line": 113,
+          "page": 55
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "热力学第二定律",
+      "english": "second law of thermodynamics",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/03-热力学定律.md",
+          "line": 320,
+          "page": 64
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "黑体",
+      "english": "black body",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/04-原子结构和波粒二象性.md",
+          "line": 31,
+          "page": 72
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "黑体辐射",
+      "english": "black body radiation",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/04-原子结构和波粒二象性.md",
+          "line": 32,
+          "page": 72
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "光电效应",
+      "english": "photoelectric effect",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/04-原子结构和波粒二象性.md",
+          "line": 116,
+          "page": 76
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "康普顿效应",
+      "english": "Compton effect",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/04-原子结构和波粒二象性.md",
+          "line": 231,
+          "page": 81
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "阴极射线",
+      "english": "cathode ray",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/04-原子结构和波粒二象性.md",
+          "line": 277,
+          "page": 83
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "定态",
+      "english": "stationary state",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/04-原子结构和波粒二象性.md",
+          "line": 520,
+          "page": 92
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "基态",
+      "english": "ground state",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/04-原子结构和波粒二象性.md",
+          "line": 520,
+          "page": 92
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "物质波",
+      "english": "matter wave",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/04-原子结构和波粒二象性.md",
+          "line": 646,
+          "page": 97
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "量子力学",
+      "english": "quantum mechanics",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/04-原子结构和波粒二象性.md",
+          "line": 726,
+          "page": 100
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "核反应",
+      "english": "nuclear reaction",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/05-原子核.md",
+          "line": 267,
+          "page": 117
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "质量亏损",
+      "english": "mass deficit",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/05-原子核.md",
+          "line": 448,
+          "page": 123
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "核裂变",
+      "english": "nuclear fission",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/05-原子核.md",
+          "line": 488,
+          "page": 124
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "核聚变",
+      "english": "nuclear fusion",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/05-原子核.md",
+          "line": 582,
+          "page": 128
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-symbol",
+      "term": "韦伯",
+      "english": "",
+      "code": "Wb",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第二册/02-电磁感应.md",
+          "line": 200,
+          "page": 36
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "感生电场",
+      "english": "induced electric field",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第二册/02-电磁感应.md",
+          "line": 320,
+          "page": 40
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "涡流",
+      "english": "eddy current",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第二册/02-电磁感应.md",
+          "line": 340,
+          "page": 41
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "互感",
+      "english": "mutual induction",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第二册/02-电磁感应.md",
+          "line": 432,
+          "page": 45
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "亨利",
+      "english": "henry",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第二册/02-电磁感应.md",
+          "line": 511,
+          "page": 48
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "原线圈",
+      "english": "primary coil",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第二册/03-交变电流.md",
+          "line": 273,
+          "page": 63
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "副线圈",
+      "english": "secondary coil",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第二册/03-交变电流.md",
+          "line": 273,
+          "page": 63
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-symbol",
+      "term": "赫兹",
+      "english": "",
+      "code": "Hz",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第二册/04-电磁振荡与电磁波.md",
+          "line": 114,
+          "page": 79
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "调谐",
+      "english": "tuning",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第二册/04-电磁振荡与电磁波.md",
+          "line": 304,
+          "page": 86
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "物理",
+      "category": "standard-bilingual",
+      "term": "传感器",
+      "english": "sensor",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第二册/05-传感器.md",
+          "line": 57,
+          "page": 97
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "脂质",
+      "english": "lipid",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/09-细胞中的糖类和脂质.md",
+          "line": 33,
+          "page": 34
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "核酸",
+      "english": "nucleic acid",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/12-核酸是遗传信息的携带者.md",
+          "line": 24,
+          "page": 43
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "细胞膜",
+      "english": "cell membrane",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/13-细胞膜的结构和功能.md",
+          "line": 17,
+          "page": 49
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "被动运输",
+      "english": "passive transport",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/16-被动运输.md",
+          "line": 172,
+          "page": 74
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "细胞增殖",
+      "english": "cell proliferation",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/21-光合作用与能量转化.md",
+          "line": 452,
+          "page": 119
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "分裂期",
+      "english": "mitotic phase",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/22-细胞的增殖.md",
+          "line": 15,
+          "page": 120
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "干细胞",
+      "english": "stem cell",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/23-细胞的分化.md",
+          "line": 126,
+          "page": 130
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修3-生物技术与工程/08-动物细胞工程.md",
+          "line": 44,
+          "page": 55
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "显性性状",
+      "english": "dominant trait",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/必修2-遗传与进化/02-孟德尔的豌豆杂交实验（一）.md",
+          "line": 75,
+          "page": 13
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "隐性性状",
+      "english": "recessive trait",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/必修2-遗传与进化/02-孟德尔的豌豆杂交实验（一）.md",
+          "line": 76,
+          "page": 13
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "性染色体",
+      "english": "sex chromosome",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/必修2-遗传与进化/07-基因在染色体上.md",
+          "line": 16,
+          "page": 40
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "伴性遗传",
+      "english": "sex-linked inheritance",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/必修2-遗传与进化/08-伴性遗传.md",
+          "line": 16,
+          "page": 43
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-abbreviation",
+      "term": "烟草花叶病毒",
+      "english": "",
+      "code": "TMV",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/必修2-遗传与进化/15-生物科技进展.md",
+          "line": 94,
+          "page": 71
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "表观遗传",
+      "english": "epigenetic inheritance",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/必修2-遗传与进化/18-基因表达与性状的关系.md",
+          "line": 70,
+          "page": 83
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "染色体变异",
+      "english": "chromosomal variation",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/必修2-遗传与进化/21-生物科技进展.md",
+          "line": 118,
+          "page": 96
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "formula",
+      "term": "秋水仙素",
+      "english": "",
+      "code": "C22H25O6N",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "源文本数字/下标形态待按原页复核；规范下标可能需还原",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/必修2-遗传与进化/21-生物科技进展.md",
+          "line": 170,
+          "page": 97
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "地理隔离",
+      "english": "geographical isolation",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/必修2-遗传与进化/27-种群基因组成的变化与物种的形成.md",
+          "line": 300,
+          "page": 125
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "血浆",
+      "english": "plasma",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/02-细胞生活的环境.md",
+          "line": 54,
+          "page": 12
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "副交感神经",
+      "english": "parasympathetic nerve",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/04-神经调节的结构基础.md",
+          "line": 109,
+          "page": 28
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "神经胶质细胞",
+      "english": "neuroglial cell",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/04-神经调节的结构基础.md",
+          "line": 138,
+          "page": 29
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "反射",
+      "english": "reflex",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/06-神经调节的基本方式.md",
+          "line": 33,
+          "page": 31
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "神经冲动",
+      "english": "neural impulse",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/07-与生物学有关的职业.md",
+          "line": 82,
+          "page": 36
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "静息电位",
+      "english": "resting potential",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/07-与生物学有关的职业.md",
+          "line": 102,
+          "page": 37
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "激素调节",
+      "english": "hormonal regulation",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/11-激素与内分泌系统.md",
+          "line": 109,
+          "page": 55
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-abbreviation",
+      "term": "促甲状腺激素释放激素",
+      "english": "",
+      "code": "TRH",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/12-激素调节的过程.md",
+          "line": 110,
+          "page": 62
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "免疫自稳",
+      "english": "immune homeostasis",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/14-免疫系统的组成和功能.md",
+          "line": 97,
+          "page": 78
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "免疫监视",
+      "english": "immune surveillance",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/14-免疫系统的组成和功能.md",
+          "line": 98,
+          "page": 78
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-abbreviation",
+      "term": "艾滋病",
+      "english": "",
+      "code": "AIDS",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/16-免疫失调.md",
+          "line": 101,
+          "page": 90
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "器官移植",
+      "english": "organ transplantation",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/17-免疫学的应用.md",
+          "line": 55,
+          "page": 92
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-abbreviation",
+      "term": "人乳头瘤病毒",
+      "english": "",
+      "code": "HPV",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/18-与生物学有关的职业.md",
+          "line": 136,
+          "page": 97
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "生长素",
+      "english": "auxin",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/19-植物生长素.md",
+          "line": 87,
+          "page": 101
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-abbreviation",
+      "term": "吲哚丁酸",
+      "english": "",
+      "code": "IBA",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/19-植物生长素.md",
+          "line": 90,
+          "page": 101
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-abbreviation",
+      "term": "萘乙酸",
+      "english": "",
+      "code": "NAA",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/21-植物生长调节剂的应用.md",
+          "line": 18,
+          "page": 109
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "死亡率",
+      "english": "death rate",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修2-生物与环境/02-种群的数量特征.md",
+          "line": 51,
+          "page": 12
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "迁入率",
+      "english": "immigration rate",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修2-生物与环境/02-种群的数量特征.md",
+          "line": 66,
+          "page": 13
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "性比",
+      "english": "sex ratio",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修2-生物与环境/02-种群的数量特征.md",
+          "line": 86,
+          "page": 13
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "环境容纳量",
+      "english": "carrying capacity",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修2-生物与环境/05-种群数量的变化.md",
+          "line": 25,
+          "page": 18
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "生物群落",
+      "english": "biological community",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修2-生物与环境/07-群落的结构.md",
+          "line": 21,
+          "page": 31
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "次生演替",
+      "english": "secondary succession",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修2-生物与环境/10-群落的演替.md",
+          "line": 114,
+          "page": 50
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "生物地球化学循环",
+      "english": "biogeochemical cycle",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修2-生物与环境/13-生态系统的物质循环.md",
+          "line": 14,
+          "page": 72
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "物理信息",
+      "english": "physical information",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修2-生物与环境/15-生态系统的信息传递.md",
+          "line": 16,
+          "page": 78
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "化学信息",
+      "english": "chemical information",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修2-生物与环境/15-生态系统的信息传递.md",
+          "line": 19,
+          "page": 78
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "抵抗力稳定性",
+      "english": "resistance stability",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修2-生物与环境/15-生态系统的信息传递.md",
+          "line": 206,
+          "page": 84
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "恢复力稳定性",
+      "english": "resilience stability",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修2-生物与环境/15-生态系统的信息传递.md",
+          "line": 206,
+          "page": 84
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "易地保护",
+      "english": "ex situ conservation",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修2-生物与环境/18-生物多样性及其保护.md",
+          "line": 157,
+          "page": 103
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "植物组织培养",
+      "english": "plant tissue culture",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修3-生物技术与工程/07-植物细胞工程.md",
+          "line": 64,
+          "page": 44
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "核移植",
+      "english": "nuclear transplantation",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修3-生物技术与工程/09-与生物学有关的职业.md",
+          "line": 64,
+          "page": 61
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "胚胎工程",
+      "english": "embryo engineering",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修3-生物技术与工程/10-胚胎工程.md",
+          "line": 25,
+          "page": 65
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "胚胎移植",
+      "english": "embryo transfer",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修3-生物技术与工程/10-胚胎工程.md",
+          "line": 193,
+          "page": 70
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "胚胎分割",
+      "english": "embryo splitting",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修3-生物技术与工程/10-胚胎工程.md",
+          "line": 240,
+          "page": 71
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "生物学",
+      "category": "standard-bilingual",
+      "term": "苏云金杆菌",
+      "english": "Bacillus thuringiensis",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "拉丁学名，不属于普通英文词汇",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修3-生物技术与工程/14-基因工程的基本操作程序.md",
+          "line": 18,
+          "page": 85
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "英语",
+      "category": "standard-bilingual",
+      "term": "名词短语",
+      "english": "Noun Phrase",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/英语/06-UNIT-5-LANGUAGES-AROUND-THE-WORLD.md",
+          "line": 2632,
+          "page": 115
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "英语",
+      "category": "standard-bilingual",
+      "term": "形容词短语",
+      "english": "Adjective Phrase",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/英语/06-UNIT-5-LANGUAGES-AROUND-THE-WORLD.md",
+          "line": 2633,
+          "page": 115
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "英语",
+      "category": "standard-bilingual",
+      "term": "副词短语",
+      "english": "Adverb Phrase",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/英语/06-UNIT-5-LANGUAGES-AROUND-THE-WORLD.md",
+          "line": 2634,
+          "page": 115
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "英语",
+      "category": "standard-bilingual",
+      "term": "英镑",
+      "english": "pound",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/英语/必修第二册/06-UNIT-4-HIsTory-aNd-TradITIoNs.md",
+          "line": 881,
+          "page": 102
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "英语",
+      "category": "standard-bilingual",
+      "term": "流行乐",
+      "english": "pop music",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/英语/必修第二册/06-UNIT-4-HIsTory-aNd-TradITIoNs.md",
+          "line": 906,
+          "page": 103
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "英语",
+      "category": "standard-bilingual",
+      "term": "摇滚乐",
+      "english": "rock music",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/英语/必修第二册/06-UNIT-4-HIsTory-aNd-TradITIoNs.md",
+          "line": 906,
+          "page": 103
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "英语",
+      "category": "standard-bilingual",
+      "term": "表语",
+      "english": "the predicative",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "英文含句子冠词；规范词形待按语法术语复核",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/英语/必修第二册/06-UNIT-4-HIsTory-aNd-TradITIoNs.md",
+          "line": 1067,
+          "page": 106
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "英语",
+      "category": "standard-bilingual",
+      "term": "状语",
+      "english": "the adverbial",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "英文含句子冠词；规范词形待按语法术语复核",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/英语/必修第二册/06-UNIT-4-HIsTory-aNd-TradITIoNs.md",
+          "line": 1067,
+          "page": 106
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "英语",
+      "category": "standard-bilingual",
+      "term": "二氧化碳",
+      "english": "carbon dioxide",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/英语/选择性必修第三册/08-UNIT-5-POEMS.md",
+          "line": 457,
+          "page": 106
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "英语",
+      "category": "standard-bilingual",
+      "term": "诗歌",
+      "english": "poetry",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/英语/选择性必修第三册/08-UNIT-5-POEMS.md",
+          "line": 531,
+          "page": 109
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "英语",
+      "category": "standard-bilingual",
+      "term": "直接引语",
+      "english": "Direct Speech",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/英语/选择性必修第三册/08-UNIT-5-POEMS.md",
+          "line": 595,
+          "page": 111
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "英语",
+      "category": "standard-bilingual",
+      "term": "间接引语",
+      "english": "Indirect Speech",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/英语/选择性必修第三册/08-UNIT-5-POEMS.md",
+          "line": 595,
+          "page": 111
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "英语",
+      "category": "standard-bilingual",
+      "term": "急救电话",
+      "english": "an emergency call",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "英文含句子冠词；规范词形待按语法术语复核",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/英语/选择性必修第二册/08-UNIT-5-FIRST-AID.md",
+          "line": 631,
+          "page": 110
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "英语",
+      "category": "standard-bilingual",
+      "term": "腹部冲击法",
+      "english": "abdominal thrusts",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/英语/选择性必修第二册/08-UNIT-5-FIRST-AID.md",
+          "line": 640,
+          "page": 110
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "英语",
+      "category": "standard-bilingual",
+      "term": "过去完成时",
+      "english": "The Past Perfect Tense",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/英语/选择性必修第二册/08-UNIT-5-FIRST-AID.md",
+          "line": 701,
+          "page": 112
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "英语",
+      "category": "standard-bilingual",
+      "term": "一般式",
+      "english": "doing being done",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/英语/选择性必修第二册/08-UNIT-5-FIRST-AID.md",
+          "line": 755,
+          "page": 114
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "英语",
+      "category": "standard-bilingual",
+      "term": "完成式",
+      "english": "having done having been done",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/英语/选择性必修第二册/08-UNIT-5-FIRST-AID.md",
+          "line": 756,
+          "page": 114
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-terms/v1",
+      "subject": "英语",
+      "category": "standard-bilingual",
+      "term": "短语动词",
+      "english": "phrasal verbs",
+      "code": "",
+      "meaning": "",
+      "phonetic": "",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/英语/选择性必修第四册/06-UNIT-5-LAUNCHING-YOUR-CAREER.md",
+          "line": 666,
+          "page": 111
+        }
+      ]
+    }
+  ]
+}

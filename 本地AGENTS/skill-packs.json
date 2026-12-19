@@ -57,7 +57,7 @@
     {
       "id": "quality-principles",
       "name": "质量原则包",
-      "description": "七项原则逐条判据，加工程经验手册落地为验收规则。",
+      "description": "八项原则逐条判据，加工程经验手册落地为验收规则。",
       "skills": [
         "principle-practicality",
         "principle-systematic",
@@ -66,6 +66,7 @@
         "principle-integration",
         "principle-unification",
         "principle-engineering",
+        "principle-codeification",
         "engineering-playbook"
       ]
     },

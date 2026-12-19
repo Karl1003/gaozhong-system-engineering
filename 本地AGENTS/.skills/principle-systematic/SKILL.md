@@ -1,12 +1,12 @@
 ---
 name: principle-systematic
-description: 七项原则之「体系化」：检查模块是否挂上 source/style/data/acceptance 四字段契约，改动是否沿着总纲、契约、验收这条链闭合。当新增模块、移动文件、补验收、检查体系或有人问这项改动归哪一层时使用。
+description: 八项原则之「体系化」：检查模块是否挂上 source/style/data/acceptance 四字段契约，改动是否沿着总纲、契约、验收这条链闭合。当新增模块、移动文件、补验收、检查体系或有人问这项改动归哪一层时使用。
 ---
 
-# 七项原则 · 体系化
+# 八项原则 · 体系化
 
 - 状态：现行 v1.0（2026-12-17）
-- 唯一判据源：`学业工作台/应用/docs/七项原则执行清单.md`
+- 唯一判据源：`学业工作台/应用/docs/八项原则执行清单.md`
 - 机检：`cd 学业工作台/应用 && node scripts/check-modules.mjs --only=体系化`；契约全量检查跑 `python scripts/check-engineering-contract.py`
 
 ## 判据

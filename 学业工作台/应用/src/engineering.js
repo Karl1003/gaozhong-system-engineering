@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-19",
-  "version": "4.25.0-M5D95",
+  "version": "4.26.0-M5D96",
   "gates": [
     {
       "id": "generated",
@@ -96,7 +96,7 @@ window.WB_ENGINEERING =
       "id": "modules",
       "name": "模块大小",
       "cmd": "node scripts/check-modules.mjs",
-      "purpose": "模块契约与七项原则机检 7/7（含工程化）",
+      "purpose": "模块契约与八项原则机检 8/8（含工程化与代码优先）",
       "ok": null
     },
     {

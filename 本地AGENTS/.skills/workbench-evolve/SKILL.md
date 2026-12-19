@@ -31,7 +31,7 @@ node 本地AGENTS\.skills\workbench-evolve\scripts\evolve-scan.mjs --no-write   
 3. `学业工作台\工作台账\学习记录\记录.jsonl` 的真实学习反馈与 `study-report.mjs --no-write` 的三项转化指标（闭环率/首次正确率/D7 保持率；空样本写 `n/a`，不造数）；
 4. `学业工作台\工作台账\工作流运行.jsonl` 的失败、警告、慢步骤与重复失败；
 5. 体量：`src/data.js`、`src/app.js`、工具站 `app.js`；
-6. 七项原则 Skill（`principle-*`，含 `principle-engineering`）是否存在、最近变更日期；
+6. 八项原则 Skill（`principle-*`，含 `principle-engineering`）是否存在、最近变更日期；
 7. Skill 文档旧口径漂移（原则数、闸门数、旧验收数字等）与 `Skill变更.jsonl` 已应用提案。
 
 ## 2. 聚类与评分

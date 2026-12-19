@@ -12,7 +12,7 @@ description: 用于高中系统工程与学业工作台（守中致通）的任�
 1. `E:\高中系统工程\本地AGENTS\AGENTS.md`
 2. `E:\高中系统工程\本地AGENTS\决策台账.md`
 3. `E:\高中系统工程\学业工作台\应用\docs\目录总账.md`
-4. `E:\高中系统工程\学业工作台\应用\docs\七项原则执行清单.md`
+4. `E:\高中系统工程\学业工作台\应用\docs\八项原则执行清单.md`
 5. `E:\高中系统工程\学业工作台\应用\docs\风格契约.md`
 6. `E:\高中系统工程\学业工作台\应用\contracts\module-contract.json`
 
@@ -54,7 +54,7 @@ description: 用于高中系统工程与学业工作台（守中致通）的任�
 | 工程经验、验收与交付手册 | `engineering-playbook` |
 | 工作流注册表、自动运行、反馈报告 | `workflow-automation` |
 | 项目 Skill 校验与打包 | `skill-packager` |
-| 七项原则逐条判据与改造 | `principle-practicality` / `principle-systematic` / `principle-modularity` / `principle-minimalism` / `principle-integration` / `principle-unification` / `principle-engineering` |
+| 八项原则逐条判据与改造 | `principle-practicality` / `principle-systematic` / `principle-modularity` / `principle-minimalism` / `principle-integration` / `principle-unification` / `principle-engineering` |
 | 长上下文、提示词、harness、模型选型、外包 | `ai-workflow-engineering` |
 
 组合顺序：`gongkai-hexian` 开工 → 本 Skill 定位与改代码 → `workbench-fx` / `workbench-bridge` 做专项验证 → `workbench-evolve` 收工记账与立下一批。一次只走一条链，不跳步。改完 Skill 或要做自动巡检时走 `skill-packager` / `workflow-automation`。

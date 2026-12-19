@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* check-modules.mjs · M1/M2/M3/M4 模块化最小门禁 + 七项原则机检（无依赖） */
+/* check-modules.mjs · M1/M2/M3/M4 模块化最小门禁 + 八项原则机检（无依赖） */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -156,7 +156,7 @@ if (m1m4Fail) {
   console.log('check-modules：M1/M2/M3/M4 module contract PASS');
 }
 
-// ---------- 七项原则机检 ----------
+// ---------- 八项原则机检 ----------
 // 阈值理由：
 //  模块文件 ≤ 800 行——一个模块只回答一个主问题，沿用 M1-M4 today<800 口径；
 //  顶层业务文件 ≤ 1500 行——认知负荷上限；src/data.js 为 build-data.mjs 生成物，不参与行数考核；
@@ -354,12 +354,42 @@ if (!only || only === '工程化') {
     `版本同源 ${verIssues.length === 0 ? '是' : '否'}；构建节点 ${nodes.length} / 闸门 ${gates.length} 脚本有效；未登记模块 ${unowned.length}`, engLines);
 }
 
-let sixFail = 0;
+// 8 代码优先：当前状态文档版本同源；check-numbers 入闸门；原则清单与新 Skill 已登记
+if (!only || only === '代码优先') {
+  const ROOT = resolve(APP, '..', '..');
+  const version = readFileSync(join(APP, 'VERSION'), 'utf8').trim();
+  const issues = [];
+  const readMaybe = p => existsSync(p) ? readFileSync(p, 'utf8') : '';
+  let cardVer = '';
+  try { cardVer = JSON.parse(readMaybe(join(ROOT, '本地AGENTS', '接手卡.json')) || '{}').meta?.version || ''; } catch (e) { cardVer = ''; }
+  if (cardVer !== version) issues.push(`接手卡.json ${cardVer || '空'} ≠ VERSION ${version}`);
+  const mustHave = [
+    ['本地AGENTS/现在.md', join(ROOT, '本地AGENTS', '现在.md')],
+    ['本地AGENTS/工程现状.md', join(ROOT, '本地AGENTS', '工程现状.md')],
+    ['学业工作台/规划/治理索引.md', join(ROOT, '学业工作台', '规划', '治理索引.md')]
+  ];
+  mustHave.forEach(([label, p]) => { if (!readMaybe(p).includes(version)) issues.push(`${label} 未包含当前版本 ${version}`); });
+  const logText = readMaybe(join(ROOT, '学业工作台', '更新日志.md'));
+  const latestLog = (logText.match(/^##\s+.*?(\d+\.\d+\.\d+-M5D\d+)/m) || [])[1] || '';
+  if (latestLog !== version) issues.push(`更新日志最新条 ${latestLog || '空'} ≠ VERSION ${version}`);
+  const listText = readMaybe(join(APP, 'docs', '八项原则执行清单.md'));
+  if (!listText.includes('代码优先')) issues.push('八项原则执行清单缺少「代码优先」');
+  if (!existsSync(join(ROOT, '本地AGENTS', '.skills', 'principle-codeification', 'SKILL.md'))) issues.push('缺少 principle-codeification Skill');
+  const gates = JSON.parse(readFileSync(join(APP, 'contracts', 'gate-catalog.json'), 'utf8')).gates || [];
+  if (!gates.some(g => /check-numbers\.mjs/.test(g.cmd || ''))) issues.push('gate-catalog 未登记 check-numbers.mjs');
+  ['build-all.ps1', 'check-all.ps1', 'check-numbers.mjs', 'check-generated.mjs'].forEach(n => {
+    if (!existsSync(join(APP, 'scripts', n))) issues.push(`缺脚本 scripts/${n}`);
+  });
+  record('代码优先', issues.length === 0,
+    `状态文档版本同源 ${issues.filter(x => /≠|未包含/.test(x)).length === 0 ? '是' : '否'}；check-numbers 入闸门 ${gates.some(g => /check-numbers\.mjs/.test(g.cmd || '')) ? '是' : '否'}；原则清单与 Skill 已登记`, issues);
+}
+
+let eightFail = 0;
 for (const r of six) {
   const head = `${r.pass ? 'PASS' : 'FAIL'} [${r.name}] ${r.count}`;
   console.log(r.lines.length ? head + '；' : head);
   r.lines.forEach(l => console.log('    - ' + l));
-  if (!r.pass) sixFail++;
+  if (!r.pass) eightFail++;
 }
-console.log(`七项原则：${six.length - sixFail}/${six.length} PASS`);
-if (m1m4Fail > 0 || sixFail > 0) process.exit(1);
+console.log(`八项原则：${six.length - eightFail}/${six.length} PASS`);
+if (m1m4Fail > 0 || eightFail > 0) process.exit(1);

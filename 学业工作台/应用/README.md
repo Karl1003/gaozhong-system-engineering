@@ -1,6 +1,6 @@
 # 学业工作台 · 应用层
 
-当前版本：`4.5.0-M5D71`。唯一产品形态是「一外壳 + 三位一体」：解行相应（知识库）、巧传成范（工具箱）、法依程式（建设区）；V4.5 新增 defer 只读联动层 `src/tri-rail.js`（解→行→相→应四步路径与各页三格联动栏，不计入同步载荷），并把「工程化」列为第七项原则。
+当前版本：`4.5.0-M5D71`。唯一产品形态是「一外壳 + 三位一体」：解行相应（知识库）、巧传成范（工具箱）、法依程式（建设区）；V4.5 新增 defer 只读联动层 `src/tri-rail.js`（解→行→相→应四步路径与各页三格联动栏，不计入同步载荷），并把「工程化」列为第八项原则。
 
 ## 唯一源与产物
 
@@ -25,11 +25,11 @@
 - **法依程式**：建设区 + 工程推进 + 三区三桥只读投影 + 人的系统（学习记录/工作流/未完成）；三桥唯一契约 `contracts/tri-bridge.json`。
 - **内容与口径**：内容源 `content/`（knowledge / exam / textbook / topics / indexes）；考试事实层 `content/exam/` 由 `extract-exam.mjs` 从 `料` 抽取；数学只认人教A版（2019）必修第一册，B 版仅方法补充；语文必背以 `contracts/curriculum-policy.json` 为单一源：必背考查篇目按统编册次归并，教材同步/课标选修与教材其他篇目单列，数量由数组派生、不在代码写死；必背补充数据 `data/recite-extra.js` 以 defer 加载，不占首屏同步载荷。
 - **联动与显示**：`src/tri-rail.js`（defer）只读 `ctx`/DOM 注入联动栏、四步路径、工具挂接与法依程式总览，不改模块数据；显示层统一 `styles/read.css` 与 `docs/信息显示与排版规范.md`，逻辑地图/结构图不放图片；动效只在 `styles/depth.css` 第 14 节。
-- **七项原则**：实用性 / 体系化 / 模块化 / 小型化 / 集成化 / 统一性 / 工程化；判据见 `docs/七项原则执行清单.md`，机检 `node scripts/check-modules.mjs`，七项独立 Skill 在 `本地AGENTS/.skills/principle-*`。
+- **八项原则**：实用性 / 体系化 / 模块化 / 小型化 / 集成化 / 统一性 / 工程化；判据见 `docs/八项原则执行清单.md`，机检 `node scripts/check-modules.mjs`，七项独立 Skill 在 `本地AGENTS/.skills/principle-*`。
 
 ## 接手入口
 
-先读 `本地AGENTS/上下文入口.md` 与 `本地AGENTS/工程现状.md`，再读 `docs/目录总账.md`、`docs/V4总体设计.md`、`docs/资源与内容架构.md`、`docs/系统工程总纲.md`、`docs/七项原则执行清单.md`；工程规划历史边界见 `学业工作台/规划/治理索引.md`；改动模块前看 `contracts/module-contract.json` 与 `contracts/module-ownership.json`。
+先读 `本地AGENTS/上下文入口.md` 与 `本地AGENTS/工程现状.md`，再读 `docs/目录总账.md`、`docs/V4总体设计.md`、`docs/资源与内容架构.md`、`docs/系统工程总纲.md`、`docs/八项原则执行清单.md`；工程规划历史边界见 `学业工作台/规划/治理索引.md`；改动模块前看 `contracts/module-contract.json` 与 `contracts/module-ownership.json`。
 
 已退出的旧位置：`应用-v2/`、`legacy/`、根目录旧 `工具箱`/`巧传成范`/`知识库`/`法依程式` junction、`E:\Projects\utility-toolbox`、旧 `产出物/` 目录。不要往这些位置写东西，也不要恢复。
 
@@ -38,7 +38,7 @@
 ```powershell
 pwsh scripts\build-all.ps1 -VerifyIdempotent   # 按 contracts/build-dag.json 13 节点重建并校验幂等
 pwsh scripts\check-all.ps1                     # 21 项全量闸门，末行 FAIL 0 才可交付
-node scripts\check-modules.mjs                 # 模块门禁 + 七项原则机检 7/7
+node scripts\check-modules.mjs                 # 模块门禁 + 八项原则机检 7/7
 node scripts\check-modules.mjs --only=工程化   # 单项：版本同源 / DAG 与闸门脚本 / 模块归属
 node scripts\check-payload.mjs                 # 首屏同步载荷硬上限
 ```

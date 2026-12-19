@@ -96,7 +96,7 @@ Skill 源 `本地AGENTS\.skills\`；未自动加载时直接读对应 `SKILL.md`
 - 工程自动化：`engineering-playbook`（工程经验与交付手册）、`workflow-automation`（能力注册表、工作流与条件自动运行；先看「技能与工作流选择表」）、`skill-packager`（项目 Skill 校验、分包打包到 `发布/技能包/`）、`workspace-upkeep`（清理废料、归档旧件、压缩上下文、更新现状）、`topic-build`（内容线专题生产）。
 - 通用教材处理（不属于工作台产品技能，不进自动巡检）：`textbook-symbols`（符号清洗）、`textbook-figures`（教材配图抽取回插）。
 - 规则/内容：`gongkai-hexian`（开工法治三件套）、`project-memory-keeper`、`legislation-drafting`、`study-backfill`、`waibao-dispatch`、`workbench-content`。
-- 七项原则：`principle-practicality / systematic / modularity / minimalism / integration / unification / engineering`；反馈改哪条先读哪条。
+- 八项原则：`principle-practicality / systematic / modularity / minimalism / integration / unification / engineering / codeification`；反馈改哪条先读哪条。
 - 外部平台与资源参考（资源线，非产品技能；原型/说明不参与产品构建）：`platform-library-lookup`、`platform-resource-archivist`、`platform-workbench-blueprint`、`platform-skill-craft`、`resource-preset`；索引与模板在 `数据收集\README.md`、`数据收集\平台资源库\_架构模板库\`、`数据收集\技能库\`（本地平台无关，任意模型直接读）。
 
 ## 仓库与库（GitHub + Obsidian）

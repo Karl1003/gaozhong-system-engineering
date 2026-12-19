@@ -79,7 +79,7 @@
       "id": "modules",
       "name": "模块大小",
       "cmd": "node scripts/check-modules.mjs",
-      "purpose": "模块契约与七项原则机检 7/7（含工程化）"
+      "purpose": "模块契约与八项原则机检 8/8（含工程化与代码优先）"
     },
     {
       "id": "budget",

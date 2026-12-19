@@ -12,22 +12,49 @@
     }[m]));
   }
 
+  function layerBlock(l, idx) {
+    const mods = toArray(l.modules).map((m) => `<li><b>${esc(m.name)}</b><code>${esc(m.path)}</code><span>${esc(m.duty)}</span></li>`).join('');
+    const gates = toArray(l.gate).map((g) => `<span class="pill">${esc(g)}</span>`).join('');
+    const io = (toArray(l.inputs).length || toArray(l.outputs).length)
+      ? `<div class="build-arch-io"><span><b>输入</b>${esc(toArray(l.inputs).join(' · '))}</span><span><b>输出</b>${esc(toArray(l.outputs).join(' · '))}</span></div>`
+      : '';
+    return `<li class="build-arch-layer"><details open>
+      <summary><span class="build-arch-no">${idx + 1}</span><b>${esc(l.name)}</b>${l.role ? `<em class="build-arch-role">${esc(l.role)}</em>` : ''}<span class="fold-hint" aria-hidden="true"></span></summary>
+      <div class="build-arch-layer-body">
+        <p class="build-arch-owns">${esc(l.owns || '')}</p>
+        ${mods ? `<ul class="build-arch-mods">${mods}</ul>` : ''}
+        ${io}
+        ${gates ? `<div class="build-arch-gates"><b>层内闸门</b>${gates}</div>` : ''}
+        <p class="build-arch-handoff"><b>交接</b>${esc(l.handoff || '')}</p>
+      </div>
+    </details></li>`;
+  }
+
   function archPanel(esc, data) {
     const arch = data && data.architecture;
     if (!arch) return '';
-    const zones = toArray(arch.zones).map((z) => {
-      const layers = toArray(z.layers).map((l) => `<li class="build-arch-layer"><b>${esc(l.name)}</b><span>${esc(l.owns || '')}</span><em>${esc(l.handoff || '')}</em></li>`).join('');
+    const zoneArr = toArray(arch.zones);
+    const zones = zoneArr.map((z) => {
+      const layers = toArray(z.layers).map(layerBlock).join('');
+      const flow = toArray(z.flow).map((f) => `<li><b>${esc(f.step)}</b><span>${esc(f.detail)}</span></li>`).join('');
+      const rules = toArray(z.rules).map((r) => `<li>${esc(r)}</li>`).join('');
       const alias = z.alias ? `<span class="pill amber">${esc(z.alias)}</span>` : '';
-      return `<div class="build-arch-zone">
-        <div class="build-arch-head"><span class="pill blue">${esc(z.verb || '')}</span><b>${esc(z.name)}</b>${alias}</div>
-        <p>${esc(z.question || '')}</p>
+      const layerCount = toArray(z.layers).length;
+      return `<section class="build-arch-zone">
+        <div class="build-arch-head"><span class="pill blue">${esc(z.verb || '')}</span><b>${esc(z.name)}</b>${alias}<span class="pill">${layerCount} 层</span></div>
+        <small class="build-arch-question">${esc(z.question || '')}</small>
+        <p class="build-arch-mission">${esc(z.mission || z.question || '')}</p>
         <ol class="build-arch-layers">${layers}</ol>
-      </div>`;
+        ${flow ? `<div class="build-arch-flow"><b>区内流转</b><ol>${flow}</ol></div>` : ''}
+        ${rules ? `<div class="build-arch-rules"><b>区内铁律</b><ul>${rules}</ul></div>` : ''}
+      </section>`;
     }).join('');
+    const layerCount = zoneArr.reduce((n, z) => n + toArray(z.layers).length, 0);
+    const modCount = zoneArr.reduce((n, z) => n + toArray(z.layers).reduce((m, l) => m + toArray(l.modules).length, 0), 0);
     const shell = arch.shell || {};
     const loop = toArray(arch.loop).map((x) => `<span class="pill">${esc(x)}</span>`).join('');
     return `<details class="card build-arch" open>
-      <summary><b>三位一体内部架构</b><span>一外壳 + 三区各四层；依法成事（界面雅号：法依程式）拆成学习治理 / 建设治理 / 工程方法库</span><span class="fold-hint" aria-hidden="true"></span></summary>
+      <summary><b>三位一体内部架构</b><span>一外壳 + ${zoneArr.length} 区 ${layerCount} 层 ${modCount} 模块；每层列职责、模块路径、输入输出、层内闸门、交接与区内铁律</span><span class="fold-hint" aria-hidden="true"></span></summary>
       <div class="build-arch-body">
         <div class="build-arch-shell"><b>${esc(shell.name || '总装壳')}</b><span>${esc(shell.question || '')}</span><p>${esc(toArray(shell.owns).join(' · '))}</p><small>${esc(shell.boundary || '')}</small></div>
         <div class="build-arch-grid">${zones}</div>

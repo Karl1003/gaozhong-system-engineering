@@ -120,6 +120,57 @@ for (const r of resils) for (const k of ['potential', 'carrier', 'check']) need(
 const cMap = Array.isArray(whole.conceptMap) ? whole.conceptMap : [];
 if (!cMap.length) fail('architecture.system.conceptMap 不能为空');
 for (const c of cMap) for (const k of ['id', 'concept', 'landing']) need(c, k, 'architecture.system.conceptMap[]');
+const integ = arch.integration || {};
+for (const k of ['statement', 'wholeType', 'rootPrinciple', 'summary']) need(integ, k, 'architecture.integration');
+const layersI = Array.isArray(integ.layers) ? integ.layers : [];
+if (layersI.length < 4) fail('architecture.integration.layers 至少 4 层');
+for (const l of layersI) for (const k of ['id', 'name', 'owner', 'what', 'carrier']) need(l, k, 'architecture.integration.layers[]');
+const dimsI = Array.isArray(integ.dimensions) ? integ.dimensions : [];
+if (dimsI.length < 6) fail('architecture.integration.dimensions 至少 6 个集成维度');
+const dimIds = new Set();
+for (const d of dimsI) {
+  for (const k of ['id', 'name', 'what', 'carrier', 'mechanism', 'failure', 'check']) need(d, k, 'architecture.integration.dimensions[]');
+  if (dimIds.has(d.id)) fail(`integration.dimensions id 重复：${d.id}`);
+  dimIds.add(d.id);
+}
+const triDoc = JSON.parse(fs.readFileSync(path.join(APP, 'contracts', 'tri-bridge.json'), 'utf8'));
+const triIds = new Set((triDoc.bridges || []).map((b) => b.id));
+const bridgesI = Array.isArray(integ.bridges) ? integ.bridges : [];
+if (!bridgesI.length) fail('architecture.integration.bridges 不能为空');
+const seenB = new Set();
+for (const b of bridgesI) {
+  for (const k of ['id', 'pair', 'name', 'carrier', 'contract', 'gate', 'failure']) need(b, k, 'architecture.integration.bridges[]');
+  const bIds = Array.isArray(b.ids) && b.ids.length ? b.ids : [b.id];
+  for (const bid of bIds) {
+    if (!triIds.has(bid)) fail(`integration.bridges 引用了 tri-bridge.json 中不存在的桥：${bid}`);
+    if (seenB.has(bid)) fail(`integration.bridges id 重复：${bid}`);
+    seenB.add(bid);
+  }
+}
+for (const id of triIds) if (!seenB.has(id)) fail(`integration.bridges 未覆盖 tri-bridge.json 的桥：${id}`);
+const e2e = Array.isArray(integ.endToEndLoops) ? integ.endToEndLoops : [];
+if (e2e.length < 3) fail('architecture.integration.endToEndLoops 至少 3 条');
+for (const lp of e2e) {
+  for (const k of ['id', 'name', 'trigger', 'output', 'invariant', 'fail']) need(lp, k, 'architecture.integration.endToEndLoops[]');
+  if (!Array.isArray(lp.steps) || lp.steps.length < 3) fail(`integration.endToEndLoops[${lp.id}].steps 至少 3 步`);
+  const joined = lp.steps.join(' ');
+  for (const zoneName of ['解行相应', '巧传成范', '法依程式']) if (!joined.includes(zoneName)) fail(`integration.endToEndLoops[${lp.id}] 未跨到 ${zoneName}`);
+}
+const traces = Array.isArray(integ.traces) ? integ.traces : [];
+if (!traces.length) fail('architecture.integration.traces 不能为空');
+for (const t of traces) {
+  for (const k of ['id', 'title', 'oneLine']) need(t, k, 'architecture.integration.traces[]');
+  if (!Array.isArray(t.steps) || t.steps.length < 3) fail(`integration.traces[${t.id}].steps 至少 3 步`);
+}
+const idsMap = Array.isArray(integ.identifiers) ? integ.identifiers : [];
+if (idsMap.length < 4) fail('architecture.integration.identifiers 至少 4 类共享身份');
+for (const x of idsMap) for (const k of ['id', 'name', 'source', 'usedBy', 'rule']) need(x, k, 'architecture.integration.identifiers[]');
+const anti = Array.isArray(integ.antiPatterns) ? integ.antiPatterns : [];
+if (anti.length < 3) fail('architecture.integration.antiPatterns 至少 3 条');
+for (const a of anti) for (const k of ['name', 'sign', 'absence', 'repair']) need(a, k, 'architecture.integration.antiPatterns[]');
+const ichecks = Array.isArray(integ.checks) ? integ.checks : [];
+if (ichecks.length < 4) fail('architecture.integration.checks 至少 4 条');
+for (const c of ichecks) for (const k of ['id', 'name', 'how', 'gate']) need(c, k, 'architecture.integration.checks[]');
 let layerCount = 0;
 let moduleCount = 0;
 let elementCount = 0;

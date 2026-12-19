@@ -106,7 +106,7 @@ for (const route of ROUTES) {
   if (route.hash === '#progress' && (!/台账周报/.test(text) || !/导入周报 JSON/.test(text) || !/sz-assets-study-report-v1/.test(text) || !/导出离线报告/.test(text))) fails.push('学情页缺少台账周报面板、导入入口或离线报告入口');
   if (route.hash === '#subject/SX/topics' && !/data-subject-topics[\s\S]*topic-inline-card/.test(inner)) fails.push('学科页本科专题内嵌块没有渲染专题卡');
   if (route.hash === '#subject/YW/exam' && (!/册次/.test(text) || !/教材同步/.test(text) || !/目录框架/.test(text))) fails.push('语文考试页缺少必背册次、教材同步或书目录框架分组');
-  if (route.hash === '#build' && ['三位一体内部架构', '工程方法库', '系统总体', '系统是什么', '系统主体', '一级要素', '要素关系', '系统要素', '运行回路', '负反馈', '涌现性质', '权衡', '系统工程概念落点', '一次运行', '失败路径', '层内闸门', '区内铁律'].some((k) => !text.includes(k))) fails.push('法依程式页缺少系统总体、三台子系统要素关系或工程方法库面板');
+  if (route.hash === '#build' && ['三位一体内部架构', '工程方法库', '系统总体', '系统是什么', '系统主体', '总系统集成', '集成维度', '双向桥', '端到端闭环', '失联反模式', '整体性检验', '法依程式', '一级要素', '要素关系', '系统要素', '运行回路', '负反馈', '涌现性质', '权衡', '系统工程概念落点', '一次运行', '失败路径', '层内闸门', '区内铁律'].some((k) => !text.includes(k))) fails.push('法依程式页缺少系统总体、总系统集成、三台子系统要素关系或工程方法库面板');
   if (route.hash === '#subject/YW/recite' && (!/静女/.test(text) || !/涉江采芙蓉/.test(text) || !/虞美人/.test(text) || !/鹊桥仙/.test(text) || !/师说/.test(text) || !/赤壁赋/.test(text))) fails.push('语文必背页缺少新增必背卡或补全篇目');
 
   /* 判据三：图位必须真有图——每个 data-fig-slot 里都要有 data-fig-img 且 src 指向存在的文件 */

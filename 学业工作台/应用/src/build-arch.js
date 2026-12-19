@@ -158,6 +158,43 @@
     </div>`;
   }
 
+  function integrationBlock(integ) {
+    if (!integ || !integ.statement) return '';
+    const layers = toArray(integ.layers).map((l) => `<li><b>${esc(l.id)} · ${esc(l.name)}</b><em>${esc(l.owner || '')}</em><p>${esc(l.what || '')}</p><small>载体：${esc(l.carrier || '')}</small></li>`).join('');
+    const dims = toArray(integ.dimensions).map((d) => `<div class="build-arch-int-dim">
+      <b>${esc(d.name || '')}</b><p>${esc(d.what || '')}</p>
+      <dl><div><dt>载体</dt><dd>${esc(d.carrier || '')}</dd></div><div><dt>机制</dt><dd>${esc(d.mechanism || '')}</dd></div><div><dt>失联表现</dt><dd>${esc(d.failure || '')}</dd></div><div><dt>检验</dt><dd>${esc(d.check || '')}</dd></div></dl>
+    </div>`).join('');
+    const bridges = toArray(integ.bridges).map((b) => `<div class="build-arch-int-bridge">
+      <div class="build-arch-int-head"><span class="pill blue">${esc(b.pair || '')}</span><b>${esc(b.name || b.id)}</b></div>
+      <p><b>载体</b>${esc(b.carrier || '')}</p><p><b>契约</b>${esc(b.contract || '')}</p><p><b>闸门</b>${esc(b.gate || '')}</p><p class="build-arch-hidden"><b>失联</b>${esc(b.failure || '')}</p>
+    </div>`).join('');
+    const loops = toArray(integ.endToEndLoops).map((lp) => `<div class="build-arch-e2e">
+      <div class="build-arch-e2e-head"><b>${esc(lp.name || '')}</b><span>触发：${esc(lp.trigger || '')}</span></div>
+      <ol>${toArray(lp.steps).map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+      <p><b>输出</b>${esc(lp.output || '')}</p><p><b>不变量</b>${esc(lp.invariant || '')}</p><p class="build-arch-hidden"><b>失败路径</b>${esc(lp.fail || '')}</p>
+    </div>`).join('');
+    const traces = toArray(integ.traces).map((t) => `<div class="build-arch-trace"><b>${esc(t.title || '')}</b><p class="build-arch-trace-line">${esc(t.oneLine || '')}</p><ol>${toArray(t.steps).map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>`).join('');
+    const ids = toArray(integ.identifiers).map((x) => `<li><b>${esc(x.name || '')}</b><span>${esc(x.source || '')}</span><p>${esc(x.rule || '')}</p><small>被用于：${esc(x.usedBy || '')}</small></li>`).join('');
+    const anti = toArray(integ.antiPatterns).map((a) => `<li><b>${esc(a.name || '')}</b><span>症状：${esc(a.sign || '')}</span><span>缺环：${esc(a.absence || '')}</span><span>修复：${esc(a.repair || '')}</span></li>`).join('');
+    const checks = toArray(integ.checks).map((c) => `<li><b>${esc(c.id || '')} ${esc(c.name || '')}</b><span>${esc(c.how || '')}</span><small>闸门：${esc(c.gate || '')}</small></li>`).join('');
+    return `<section class="build-arch-integration">
+      <div class="build-arch-sys-head"><span class="pill amber">总系统集成</span><b>三台子系统如何合成一台三位一体的大系统</b></div>
+      <p class="build-arch-int-statement">${esc(integ.statement || '')}</p>
+      <p class="build-arch-int-whole"><b>整体类型</b>${esc(integ.wholeType || '')}</p>
+      <p class="build-arch-int-principle"><b>集成原理</b>${esc(integ.rootPrinciple || '')}</p>
+      <div class="build-arch-sub"><b>元架构 · 四层</b><ol class="build-arch-int-layers">${layers}</ol></div>
+      <div class="build-arch-sub"><b>七个集成维度（靠什么粘成整体）</b><div class="build-arch-int-dims">${dims}</div></div>
+      <div class="build-arch-sub"><b>三对双向桥（接口契约来自 tri-bridge.json）</b><div class="build-arch-int-bridges">${bridges}</div></div>
+      <div class="build-arch-sub"><b>三条端到端闭环（跨三台子系统）</b><div class="build-arch-e2es">${loops}</div></div>
+      <div class="build-arch-sub"><b>贯穿样例</b>${traces}</div>
+      <div class="build-arch-sub"><b>共享身份（同一事物三区同名）</b><ul class="build-arch-int-ids">${ids}</ul></div>
+      <div class="build-arch-sub"><b>失联反模式（怎样会退回三张皮）</b><ul class="build-arch-int-anti">${anti}</ul></div>
+      <div class="build-arch-sub"><b>整体性检验</b><ul class="build-arch-int-checks">${checks}</ul></div>
+      <p class="build-arch-int-summary">${esc(integ.summary || '')}</p>
+    </section>`;
+  }
+
   function archPanel(esc, data) {
     const arch = data && data.architecture;
     if (!arch) return '';
@@ -206,10 +243,11 @@
     const whole = arch.system || {};
     const cmapCount = toArray(whole.conceptMap).length;
     return `<details class="card build-arch" open>
-      <summary><b>三位一体内部架构</b><span>一外壳 + ${zoneArr.length} 台子系统 · ${elCount} 要素 / ${relCount} 关系 / ${loopCount} 回路 / ${layerCount} 层 ${modCount} 模块；${cmapCount} 条系统工程概念落点；先看系统总体（是什么、主体、边界、结构、流与回路），再看三台子系统的要素关系</span><span class="fold-hint" aria-hidden="true"></span></summary>
+      <summary><b>三位一体内部架构</b><span>一外壳 + ${zoneArr.length} 台子系统 · ${elCount} 要素 / ${relCount} 关系 / ${loopCount} 回路 / ${layerCount} 层 ${modCount} 模块；${cmapCount} 条系统工程概念落点；先看系统总体，再看总系统集成（四层／七维度／三桥／三条端到端闭环），最后看三台子系统的要素关系</span><span class="fold-hint" aria-hidden="true"></span></summary>
       <div class="build-arch-body">
         <div class="build-arch-shell"><b>${esc(shell.name || '总装壳')}</b><span>${esc(shell.question || '')}</span><p>${esc(toArray(shell.owns).join(' · '))}</p><small>${esc(shell.boundary || '')}</small></div>
         ${wholeBlock(whole)}
+        ${integrationBlock(arch.integration)}
         ${protocolHtml}
         <div class="build-arch-grid">${zones}</div>
         <div class="build-arch-loop"><b>闭环</b>${loop}</div>

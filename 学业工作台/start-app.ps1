@@ -75,36 +75,102 @@ function Get-ProfileEdges([string]$prof) {
     } catch { return @() }
 }
 function Get-ProfileWindow([string]$prof) {
-    $out = @()
     foreach ($p in (Get-ProfileEdges $prof)) {
+        if ($p.CommandLine -match '--type=' -or $p.CommandLine -notmatch '--app=') { continue }
         try {
             $proc = Get-Process -Id $p.ProcessId -ErrorAction SilentlyContinue
-            if ($proc -and $proc.MainWindowHandle -ne 0) { $out += $proc }
+            if ($proc -and $proc.MainWindowHandle -ne 0) { return $proc }
         } catch { }
     }
-    return $out
+    return $null
 }
-function Show-ProfileWindow([string]$prof) {
-    $wins = @(Get-ProfileWindow $prof)
-    if ($wins.Count -eq 0) { return $false }
-    try {
-        if (-not ('WbWindow' -as [type])) {
-            Add-Type -TypeDefinition @'
+function Get-ProfileAppUrl([string]$prof) {
+    foreach ($p in (Get-ProfileEdges $prof)) {
+        if ($p.CommandLine -match '--type=') { continue }
+        if ($p.CommandLine -match '--app=([^ ]+)') { return $Matches[1].Trim('"') }
+    }
+    return ''
+}
+function Stop-ProfileEdges([string]$prof) {
+    $own = @(Get-ProfileEdges $prof)
+    if ($own.Count -eq 0) { return 0 }
+    foreach ($p in $own) { try { Stop-Process -Id $p.ProcessId -Force -ErrorAction Stop } catch { } }
+    for ($i = 0; $i -lt 25; $i++) {
+        Start-Sleep -Milliseconds 100
+        if (@(Get-ProfileEdges $prof).Count -eq 0) { break }
+    }
+    return $own.Count
+}
+function Ensure-Win32 {
+    if ('WbWindow' -as [type]) { return }
+    Add-Type -TypeDefinition @'
 using System;
 using System.Runtime.InteropServices;
 public static class WbWindow {
     [DllImport("user32.dll")] public static extern bool ShowWindowAsync(IntPtr hWnd, int nCmdShow);
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
+    [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] public static extern bool BringWindowToTop(IntPtr hWnd);
+    [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr hWnd);
+    [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr hWnd);
+    [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint pid);
+    [DllImport("kernel32.dll")] public static extern uint GetCurrentThreadId();
+    [DllImport("user32.dll")] public static extern bool AttachThreadInput(uint a, uint b, bool attach);
+    [DllImport("user32.dll")] public static extern void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra);
+    [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint flags);
+    public static bool Focus(IntPtr h) {
+        if (h == IntPtr.Zero) return false;
+        ShowWindowAsync(h, 9);
+        IntPtr fg = GetForegroundWindow();
+        uint pid;
+        uint fgThread = fg != IntPtr.Zero ? GetWindowThreadProcessId(fg, out pid) : 0;
+        uint cur = GetCurrentThreadId();
+        bool attached = false;
+        if (fgThread != 0 && fgThread != cur) attached = AttachThreadInput(cur, fgThread, true);
+        keybd_event(0x12, 0, 0, UIntPtr.Zero);
+        keybd_event(0x12, 0, 2, UIntPtr.Zero);
+        SetWindowPos(h, new IntPtr(-1), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0040);
+        SetWindowPos(h, new IntPtr(-2), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0040);
+        BringWindowToTop(h);
+        SetForegroundWindow(h);
+        if (attached) AttachThreadInput(cur, fgThread, false);
+        return GetForegroundWindow() == h;
+    }
 }
 '@ -ErrorAction Stop
+}
+function Show-ProfileWindow([string]$prof, [string]$wantUrl) {
+    $proc = Get-ProfileWindow $prof
+    if (-not $proc) { return $false }
+    $curUrl = Get-ProfileAppUrl $prof
+    if ($wantUrl -and $curUrl -and $curUrl -ne $wantUrl) {
+        Say ('旧窗口地址不一致：' + $curUrl)
+        return $false
+    }
+    try {
+        Ensure-Win32
+        $h = $proc.MainWindowHandle
+        [void][WbWindow]::Focus($h)
+        Start-Sleep -Milliseconds 300
+        if (([WbWindow]::GetForegroundWindow() -ne $h) -or (-not [WbWindow]::IsWindowVisible($h)) -or [WbWindow]::IsIconic($h)) {
+            Say '旧窗口未能置前'
+            return $false
         }
-        foreach ($w in $wins) {
-            $h = $w.MainWindowHandle
-            [void][WbWindow]::ShowWindowAsync($h, 9)
-            [void][WbWindow]::SetForegroundWindow($h)
+        $ws = New-Object -ComObject WScript.Shell
+        [void]$ws.AppActivate($proc.Id)
+        Start-Sleep -Milliseconds 180
+        $ws.SendKeys('{F5}')
+        Start-Sleep -Milliseconds 700
+        $proc.Refresh()
+        if (-not $proc.Responding) {
+            Say '旧窗口无响应'
+            return $false
         }
         return $true
-    } catch { return $false }
+    } catch {
+        Say ('旧窗口激活异常：' + $_.Exception.Message)
+        return $false
+    }
 }
 function Build-AppUrl([int]$p) {
     $u = "http://127.0.0.1:$p/?app=1"
@@ -120,19 +186,18 @@ function Open-Workbench([string]$u, [string]$prof) {
         (Join-Path ${env:ProgramFiles(x86)} 'Microsoft\Edge\Application\msedge.exe')
     ) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
     if (-not $edge) { return $false }
-    if (Show-ProfileWindow $prof) {
-        Say ('已切回已有窗口：' + $u)
+    if (Show-ProfileWindow $prof $u) {
+        Say ('已切回已有窗口并刷新：' + $u)
         return $true
     }
+    $stale = Stop-ProfileEdges $prof
+    if ($stale -gt 0) { Say ('清理旧窗口残留 ' + $stale + ' 个') }
     $edgeArgs = @("--app=$u", "--user-data-dir=$prof", '--no-first-run', '--no-default-browser-check',
         '--start-maximized', '--disable-session-crashed-bubble', '--disable-features=Translate')
     foreach ($attempt in 1..2) {
-        if (Test-Path $prof) {
-            $own = Get-ProfileEdges $prof
-            if ($own.Count -gt 0 -and -not (Get-ProfileWindow $prof)) {
-                foreach ($o in $own) { try { Stop-Process -Id $o.ProcessId -Force -ErrorAction Stop } catch { } }
-                Start-Sleep -Milliseconds 450
-            }
+        if ($attempt -gt 1) {
+            $n = Stop-ProfileEdges $prof
+            if ($n -gt 0) { Say ('重试前清理残留 ' + $n + ' 个') }
         }
         try {
             Start-Process -FilePath $edge -ArgumentList $edgeArgs | Out-Null
@@ -140,23 +205,26 @@ function Open-Workbench([string]$u, [string]$prof) {
             Say ('Edge 启动异常：' + $_.Exception.Message)
             continue
         }
-        for ($i = 0; $i -lt 18; $i++) {
+        for ($i = 0; $i -lt 24; $i++) {
             Start-Sleep -Milliseconds 250
-            if ((Get-ProfileWindow $prof).Count -gt 0) {
+            if (Get-ProfileWindow $prof) {
                 Say ('应用窗口已打开：' + $u)
                 return $true
             }
         }
         Say ('Edge 未起窗口（第 ' + $attempt + ' 次）')
     }
+    Stop-ProfileEdges $prof | Out-Null
     return $false
 }
 
 Say '—— 启动开始 ——'
 
 if ($Check) {
+    $win = Get-ProfileWindow $profile
     Say ('8772 页面可读：' + (Test-App 'http://127.0.0.1:8772' 8))
     Say ('8090 工具箱可读：' + (Test-Toolbox))
+    Say ('应用窗口：' + $(if ($win) { '已打开（PID ' + $win.Id + '）' } else { '未打开' }))
     Say ('python：' + (Resolve-Python))
     Say ('node：' + (Resolve-Node))
     exit 0

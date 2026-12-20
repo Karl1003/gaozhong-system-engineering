@@ -58,36 +58,31 @@
     const eqCount = focusEls.reduce((n, x) => n + (x.equations || []).length, 0);
     const ionCount = focusEls.reduce((n, x) => n + (x.equations || []).filter(y => y.ionic).length, 0);
     return `<section class="page periodic-page">
-    <div class="periodic-hero">
-      <div class="periodic-hero-copy">
+    <div class="periodic-head">
+      <div class="periodic-head-lead">
         <div class="kicker">CHEMISTRY · 化学 · 本科工具</div>
-        <h1>元素周期表</h1>
-        <p>118 种元素在一张表里。点任意元素看电子层与原子结构示意、常见化合价、物质分类和高中常见反应（含离子方程式）；带圆点的元素是高中重点卡。它是化学学科内的工具表，不单列解行相应一级门类。</p>
-        <div class="hero-actions" style="margin-top:10px"><button class="btn ghost small" data-action="open-subject" data-subject="HX">← 回化学</button></div>
+        <div class="periodic-title-row"><h1>元素周期表</h1><button class="btn ghost small" data-action="open-subject" data-subject="HX">← 回化学</button></div>
+        <p data-ex>118 种元素在一张表里。点任意元素看电子层与原子结构示意、常见化合价、物质分类和高中常见反应（含离子方程式）；带圆点的元素是高中重点卡。它是化学学科内的工具表，不单列解行相应一级门类。</p>
       </div>
       <div class="periodic-stats">
-        <div class="periodic-stat"><span>元素</span><b>${total}</b><small>周期表全量</small></div>
-        <div class="periodic-stat"><span>高中重点</span><b>${focusCount}</b><small>有反应卡片</small></div>
-        <div class="periodic-stat"><span>周期</span><b>7</b><small>含镧系/锕系</small></div>
-        <div class="periodic-stat"><span>族</span><b>18</b><small>含第Ⅷ族</small></div>
+        <div class="periodic-stat"><span>元素</span><b>${total}</b></div>
+        <div class="periodic-stat"><span>高中重点</span><b>${focusCount}</b></div>
+        <div class="periodic-stat"><span>周期</span><b>7</b></div>
+        <div class="periodic-stat"><span>族</span><b>18</b></div>
       </div>
     </div>
     <div class="periodic-toolbar card">
       <label class="periodic-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input id="periodicSearch" value="${e(p.q || '')}" placeholder="搜元素 / 符号 / 化合价 / 物质 / 离子" autocomplete="off"></label>
-      <div class="kind-tabs">${chips}</div>
-      <button class="focus-toggle ${p.focus ? 'on' : ''}" data-action="periodic-focus">${p.focus ? '✓ ' : ''}只看高中重点</button>
-      <span class="periodic-count" id="periodicCount">${total} / ${total}</span>
+      <div class="periodic-toolbar-row">
+        <div class="kind-tabs">${chips}</div>
+        <button class="focus-toggle ${p.focus ? 'on' : ''}" data-action="periodic-focus">${p.focus ? '✓ ' : ''}只看高中重点</button>
+        <span class="periodic-count" id="periodicCount">${total} / ${total}</span>
+      </div>
     </div>
-    <div class="periodic-legend">${legend}</div>
-    <div class="periodic-featured"><span>快速打开</span>${featured}</div>
-    <details class="chem-tree card" id="chemTree">
-      <summary>
-        <div><span class="kicker">CHEMISTRY · 知识树</span><h3>从周期表往上长</h3></div>
-        <div class="ct-ladder"><span>位置 ${total}</span><i>→</i><span>元素 ${focusCount}</span><i>→</i><span>物质 ${molCount}</span><i>→</i><span>方程 ${eqCount}</span><i>→</i><span>离子式 ${ionCount}</span></div>
-      </summary>
-      <p class="footnote" style="margin:6px 0 10px">层次只有一条：元素在周期表里的位置决定结构，结构决定化合价，化合价决定它能组成哪些物质，物质之间才有方程式。点元素展开它的物质与方程；物质按单质、氧化物、酸、碱、盐、其他六类给标签，水溶液中的离子反应都给出离子方程式，分子反应写明理由。</p>
-      <div class="ct-cats">${tree || '<p class="footnote">重点元素数据未载入。</p>'}</div>
-    </details>
+    <div class="periodic-meta">
+      <div class="periodic-legend">${legend}</div>
+      <div class="periodic-featured"><span>快速打开</span>${featured}</div>
+    </div>
     <div class="periodic-scroll">
       <div class="periodic-grid" id="periodicGrid">
         ${cells}
@@ -96,6 +91,15 @@
       </div>
     </div>
     <div class="periodic-note"><span>点击元素卡打开详情；上方搜索与分类会保留整张表的位置关系，只把不匹配的卡压暗。</span><span>基础数据：PubChem · 高中整理：本机</span></div>
+    <details class="chem-tree card" id="chemTree">
+      <summary>
+        <div><span class="kicker">CHEMISTRY · 知识树</span><h3>从周期表往上长</h3></div>
+        <div class="ct-ladder"><span>位置 ${total}</span><i>→</i><span>元素 ${focusCount}</span><i>→</i><span>物质 ${molCount}</span><i>→</i><span>方程 ${eqCount}</span><i>→</i><span>离子式 ${ionCount}</span></div>
+        <span class="fold-hint" aria-hidden="true"></span>
+      </summary>
+      <p class="footnote" style="margin:6px 0 10px">层次只有一条：元素在周期表里的位置决定结构，结构决定化合价，化合价决定它能组成哪些物质，物质之间才有方程式。点元素展开它的物质与方程；物质按单质、氧化物、酸、碱、盐、其他六类给标签，水溶液中的离子反应都给出离子方程式，分子反应写明理由。</p>
+      <div class="ct-cats">${tree || '<p class="footnote">重点元素数据未载入。</p>'}</div>
+    </details>
   </section>`;
   }
 

@@ -100,31 +100,40 @@ function viewMap(){
   if (chap) crumbs.push({ label: chap.title, href: '#map/' + subj.code + '/' + (ci + 1) });
   if (sec) crumbs.push({ label: sec.title });
 
-  let lead = '', canvas = '', aside = '';
+  let lead = '', canvas = '', aside = '', extras = '';
   if (!subj) {
-    lead = `<div class="page-head"><div><div class="kicker">逻辑地图 · 第一层</div><h1>必修一 · 六科逻辑地图</h1><p class="sub">点学科依次进册、章、节；结构图只放文字节点与连线，不放配图。</p></div><div class="actions"><span class="pill">${counts.subjects || 0} 学科</span><span class="pill">${counts.chapters || 0} 章</span><span class="pill">${counts.sections || 0} 节</span></div></div>`;
+    lead = `<div class="page-head"><div><div class="kicker">逻辑地图 · 第一层</div><h1>必修一 · 六科逻辑地图</h1><p class="sub" data-ex>点学科依次进册、章、节；结构图只放文字节点与连线，不放配图。</p></div><div class="actions"><span class="pill">${counts.subjects || 0} 学科</span><span class="pill">${counts.chapters || 0} 章</span><span class="pill">${counts.sections || 0} 节</span></div></div>`;
     const kids = (root.subjects || []).map(s => ({ label: `${s.name}｜${s.book || '必修一'}`, code: s.code, badge: s.chapters.length + ' 章' }));
     canvas = mapGraph('必修一', kids, { code: '' });
+    extras = '<div class="map-entry-grid">' + (root.subjects || []).map(s => {
+      const secN = s.chapters.reduce((n, c) => n + c.sections.length, 0);
+      const bN = mapBoards(s.name).length;
+      return `<button class="card map-entry" type="button" data-action="open-map" data-code="${mapMxEsc(s.code)}"><span class="map-entry-top"><b>${mapMxEsc(s.name)}</b><i>${mapMxEsc(s.book || '必修一')}</i></span><small>${s.chapters.length} 章 · ${secN} 节${bN ? ' · ' + bN + ' 个板块' : ''}</small><span class="map-entry-go">进入地图 →</span></button>`;
+    }).join('') + '</div>';
   } else if (!chap) {
-    lead = `<div class="page-head"><div><div class="kicker">逻辑地图 · 第二层 · 册</div><h1>${mapMxEsc(subj.name)}｜${mapMxEsc(subj.book || '必修一')}</h1><p class="sub">册图看章；点一章进章图。</p></div><div class="actions"><span class="pill">${subj.chapters.length} 章</span><span class="pill">${subj.chapters.reduce((n, c) => n + c.sections.length, 0)} 节</span></div></div>`;
-    canvas = mapGraph(subj.book || (subj.name + ' 必修一'), subj.chapters.map((c, i) => ({ label: c.title, ci: i, badge: c.sections.length + ' 节' })), { code: subj.code });
+    lead = `<div class="page-head"><div><div class="kicker">逻辑地图 · 第二层 · 册</div><h1>${mapMxEsc(subj.name)}｜${mapMxEsc(subj.book || '必修一')}</h1><p class="sub" data-ex>册图看章；点一章进章图。</p></div><div class="actions"><span class="pill">${subj.chapters.length} 章</span><span class="pill">${subj.chapters.reduce((n, c) => n + c.sections.length, 0)} 节</span></div></div>`;
+    canvas = mapGraph(subj.book || (subj.name + ' 必修一'), subj.chapters.map((c, i) => ({ label: c.title, ci: i, badge: c.sections.length + ' 节' })), { code: subj.code, compact: true });
     aside = mapBoardCard(subj.name, subj.code);
   } else if (!sec) {
-    lead = `<div class="page-head"><div><div class="kicker">逻辑地图 · 第三层 · 章</div><h1>${mapMxEsc(chap.title)}</h1><p class="sub">章图看节；点一节出这一节自己的图。</p></div><div class="actions"><span class="pill">${chap.sections.length} 节</span></div></div>`;
+    lead = `<div class="page-head"><div><div class="kicker">逻辑地图 · 第三层 · 章</div><h1>${mapMxEsc(chap.title)}</h1><p class="sub" data-ex>章图看节；点一节出这一节自己的图。</p></div><div class="actions"><span class="pill">${chap.sections.length} 节</span></div></div>`;
     canvas = mapGraph(chap.title, chap.sections.map((x, i) => ({ label: x.title, ci, si: i, badge: x.nodes.length ? x.nodes.length + ' 点' : '' })), { code: subj.code });
   } else {
-    lead = `<div class="page-head"><div><div class="kicker">逻辑地图 · 第四层 · 节</div><h1>${mapMxEsc(sec.title)}</h1><p class="sub">这一节怎么串起来；右边是它的来路、去向与易错。</p></div><div class="actions"><a class="btn ghost" href="#subject/${subj.code}">本科板块 · 逻辑 · 视图</a></div></div>`;
+    lead = `<div class="page-head"><div><div class="kicker">逻辑地图 · 第四层 · 节</div><h1>${mapMxEsc(sec.title)}</h1><p class="sub" data-ex>这一节怎么串起来；右边是它的来路、去向与易错。</p></div><div class="actions"><a class="btn ghost" href="#subject/${subj.code}">本科板块 · 逻辑 · 视图</a></div></div>`;
     const kids = sec.nodes.length ? sec.nodes.map(n => ({ label: n.k })) : [{ label: '这一节还没有结构节点' }];
-    canvas = mapGraph(sec.title, kids, { code: subj.code });
+    canvas = mapGraph(sec.title, kids, { code: subj.code, compact: true });
     const col = (title, arr) => `<div class="card map-col"><div class="kicker">${title}</div>${arr.length ? '<ul class="map-list">' + arr.map(x => `<li>${mapMxEsc(x)}</li>`).join('') + '</ul>' : '<p class="footnote">这一节没写。</p>'}</div>`;
-    aside = `<div class="map-aside">${col('上游：从哪来', sec.up)}${col('下游：到哪去', sec.down)}${col('易错点', sec.errors)}</div>`;
+    aside = `${col('上游：从哪来', sec.up)}${col('下游：到哪去', sec.down)}${col('易错点', sec.errors)}`;
   }
+
+  const stage = `<div class="card map-stage">${canvas}</div>`;
+  const body = aside
+    ? `<div class="map-layout has-aside">${stage}<div class="map-aside">${aside}</div></div>`
+    : (extras ? `${stage}${extras}` : stage);
 
   return `<section class="page map-page">
   ${lead}
   ${mapCrumb(crumbs)}
-  <div class="card map-stage">${canvas}</div>
-  ${aside}
-  <p class="footnote">四层：学科 ${counts.subjects || 0}｜章 ${counts.chapters || 0}｜节 ${counts.sections || 0}｜结构节点 ${counts.nodes || 0}。逻辑地图只用节点与连线，不放配图。</p>
+  ${body}
+  <p class="footnote map-footnote" data-ex>四层：学科 ${counts.subjects || 0}｜章 ${counts.chapters || 0}｜节 ${counts.sections || 0}｜节点 ${counts.nodes || 0}。结构图只用节点与连线。</p>
 </section>`;
 }

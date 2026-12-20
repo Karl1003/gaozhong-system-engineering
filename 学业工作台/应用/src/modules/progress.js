@@ -321,7 +321,7 @@ ${repHtml}
     </div>`;
     return `<section class="page pg">
       <div class="page-head pg-head">
-        <div><div class="kicker">学习驾驶舱 · ${esc(s.today)}</div><h1>学情</h1><div class="sub">把今日课表、任务、复习、必背与速记合成一张可行动的图；数据只在本机。</div></div>
+        <div><div class="kicker">学习驾驶舱 · ${esc(s.today)}</div><h1>学情</h1><div class="sub" data-ex>把今日课表、任务、复习、必背与速记合成一张可行动的图；数据只在本机。</div></div>
         <div class="actions">
           <button class="btn ghost small" data-pg="html">导出离线报告</button>
           <button class="btn ghost small" data-pg="import">导入周报 JSON</button>

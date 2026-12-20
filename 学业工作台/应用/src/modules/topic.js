@@ -469,9 +469,20 @@
     const total = cache.index.totals || {};
     const cards = order.map(function (code) {
       const s = cache.index.subjects[code];
-      return '<a class="card tp-subject-card" href="#subject/' + esc(code) + '/topic"><span class="tp-item-k">' + esc(s.name) + '</span><b>' + esc(s.name) + '专题</b><small>' + arr(s.topics).length + ' 个专题 · 对象档案与矩阵按信息收益选择</small></a>';
+      const topics = arr(s.topics);
+      const gapSum = topics.reduce(function (n, t) { return n + Number((t.counts && t.counts.gaps) || 0); }, 0);
+      const methodSum = topics.reduce(function (n, t) { return n + Number((t.counts && t.counts.methods) || 0); }, 0);
+      const rows = topics.slice(0, 5).map(function (t) {
+        const gap = Number((t.counts && t.counts.gaps) || 0);
+        return '<span class="tp-mini-row"><i>' + esc(t.title) + '</i><em>' + gap + ' 缺口</em></span>';
+      }).join('');
+      const rest = topics.length > 5 ? '<span class="tp-mini-more">还有 ' + (topics.length - 5) + ' 个专题</span>' : '';
+      return '<a class="card tp-subject-card" href="#subject/' + esc(code) + '/topic">' +
+        '<span class="tp-subject-head"><b>' + esc(s.name) + '专题</b><span class="pill">' + topics.length + ' 专题</span></span>' +
+        '<span class="tp-mini-list">' + (rows || '<span class="footnote">暂无专题</span>') + rest + '</span>' +
+        '<span class="tp-subject-foot"><span>' + methodSum + ' 方法</span><span>' + gapSum + ' 缺口</span><b>进入专题 →</b></span></a>';
     }).join('');
-    return '<section class="page topic-page"><div class="page-head"><div><div class="kicker">解行相应 · 专题</div><h1>专题总览</h1><div class="sub">专题把对象、维度、综合、应试、方法与工具边收进可点开的结构；面上只放术语与短句，白话注悬停看，深读右键看。</div></div><div class="actions"><span class="pill teal">' + (total.topics || 0) + ' 专题</span><span class="pill amber">' + (total.gaps || 0) + ' 缺口</span></div></div>' +
+    return '<section class="page topic-page"><div class="page-tools has-lead"><div class="page-tools-lead"><b>专题总览</b><span class="pill teal">' + (total.topics || 0) + ' 专题</span><span class="pill amber">' + (total.gaps || 0) + ' 缺口</span><span class="tp-intro" data-ex>专题把对象、维度、综合、应试、方法与工具边收进可点开的结构；面上只放术语与短句，白话注悬停看，深读右键看。</span></div></div>' +
       '<div class="tp-subjects">' + (cards || '<p class="footnote">暂无专题源；先用解行相应看板块与知识卡。</p>') + '</div></section>';
   }
 
@@ -484,10 +495,10 @@
       return '<a class="card tp-topic-card" href="#topic/' + esc(t.id) + '"><span class="tp-item-k">' + esc(ARCH_NAME[t.archetype] || t.archetype) + ' · ' + esc(t.volume || '') + '</span><b>' + esc(t.title) + '</b><small>' + esc(short(t.summary, 90)) + '</small>' +
         '<span class="tp-card-meta">' + (c.entities || 0) + ' 对象 · ' + (c.dimensions || 0) + ' 维度 · ' + (c.cells || 0) + ' 格 · ' + (c.methods || 0) + ' 方法 · ' + (c.gaps || 0) + ' 缺口</span></a>';
     }).join('') + '</div>' : '<div class="card"><h3>' + esc(name) + '专题待建</h3><p class="footnote">本科专题源还没建立；先在内容线按模板立源，页面不造空壳专题。</p></div>';
-    return '<section class="page topic-page"><div class="page-head"><div><div class="kicker">解行相应 · ' + esc(name) + '</div><h1>' + esc(name) + ' · 专题</h1><div class="sub">先看结构，再按条目补卡、图与方法；缺口只登记，不编内容。</div></div><div class="actions"><a class="btn ghost small" href="#subject/' + esc(code) + '">回' + esc(name) + '学科</a></div></div>' + body + '</section>';
+    return '<section class="page topic-page"><div class="page-head"><div><div class="kicker">解行相应 · ' + esc(name) + '</div><h1>' + esc(name) + ' · 专题</h1><div class="sub" data-ex>先看结构，再按条目补卡、图与方法；缺口只登记，不编内容。</div></div><div class="actions"><a class="btn ghost small" href="#subject/' + esc(code) + '">回' + esc(name) + '学科</a></div></div>' + body + '</section>';
   }
   function renderMissing(msg) {
-    return '<section class="page topic-page"><div class="page-head"><div><div class="kicker">专题</div><h1>' + esc(msg) + '</h1><div class="sub">从解行相应的学科页进入「专题」，或回到专题总览。</div></div><div class="actions"><a class="btn ghost small" href="#topic">专题总览</a><a class="btn ghost small" href="#knowledge">← 解行相应</a></div></div></section>';
+    return '<section class="page topic-page"><div class="page-head"><div><div class="kicker">专题</div><h1>' + esc(msg) + '</h1><div class="sub" data-ex>从解行相应的学科页进入「专题」，或回到专题总览。</div></div><div class="actions"><a class="btn ghost small" href="#topic">专题总览</a><a class="btn ghost small" href="#knowledge">← 解行相应</a></div></div></section>';
   }
   function loadingHtml() {
     return '<section class="page topic-page"><div class="card"><p class="footnote">正在加载专题数据…</p></div></section>';

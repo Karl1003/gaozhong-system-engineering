@@ -207,7 +207,7 @@
       <span class="own-leaf">板块</span>
     </nav>
     <div class="page-head board-head">
-      <div><div class="kicker">知识库 · ${e(b.subject)} · 板块</div><h1>${e(b.title)}</h1><div class="sub">${e(subBits.join(' · '))}</div></div>
+      <div><div class="kicker">知识库 · ${e(b.subject)} · 板块</div><h1>${e(b.title)}</h1><div class="sub" data-ex>${e(subBits.join(' · '))}</div></div>
       <div class="actions board-actions">
         ${start ? `<button type="button" class="btn small" data-action="board-start" data-card="${e(start.id)}" title="从「${e(startTitle)}」开始">开始学</button>` : ''}
         ${taskBtn}

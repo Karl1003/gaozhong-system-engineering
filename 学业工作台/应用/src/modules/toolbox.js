@@ -205,10 +205,10 @@
         return `<button type="button" class="tool-chip ${currentGroup === g ? 'on' : ''}" data-action="filter-tool" data-group="${esc(g)}">${esc(groupLabels[g] || g)} <i>${items.length}</i></button>`;
       })).join('');
     const quickHtml = currentGroup === '全部'
-      ? `<div class="card tool-quick-card">
-          <div class="section-title"><h2>常用</h2><span class="pill">${common.length} 个</span></div>
+      ? `<div class="card tool-quick-bar">
+          <span class="tool-quick-label">常用</span>
           <div class="tool-quick">${common.map(function (t) {
-            return `<button type="button" class="tool-quick-item" data-action="open-tool" data-id="${esc(t.id)}"><b>${esc(t.title)}</b><span>${esc(groupLabels[t.group] || t.group)}</span></button>`;
+            return `<button type="button" class="tool-quick-item" data-action="open-tool" data-id="${esc(t.id)}" title="${esc(groupLabels[t.group] || t.group)}"><b>${esc(t.title)}</b></button>`;
           }).join('')}</div>
         </div>`
       : '';
@@ -217,7 +217,7 @@
 
     return `
   <section class="page toolbox-page">
-    <div class="tb-toolbar">
+    <div class="card tb-toolbar">
       <label class="tb-search"><input id="toolboxSearch" type="search" placeholder="搜工具…" aria-label="搜索工具" autocomplete="off"></label>
       <div class="tb-chips" role="group" aria-label="按组筛选工具">${filterChips}</div>
     </div>

@@ -92,23 +92,16 @@ const counts = {};
 all.forEach(function (f) { counts[f.subject] = (counts[f.subject] || 0) + 1; });
 const subjects = SUBJECT_ORDER.filter(function (c) { return counts[c]; });
 return `<section class="page fig-page">
-<div class="page-head">
-<div>
-<div class="kicker">解行相应 · 配图库</div>
-<h1>配图库</h1>
-<div class="sub">按学科与章节找图：点图看大图、说明与许可，点节名回到解行相应对应节。共 <b id="figTotal">${all.length}</b> 张，覆盖 ${subjects.length} 科；卡片、实验卡和节详情里的图都来自这里。</div>
-</div>
-<div class="actions">
-<span class="pill blue">${all.length} 张</span>
+<div class="page-tools has-lead fig-tools">
+<div class="page-tools-lead"><b>配图库</b><span class="pill blue"><span id="figTotal">${all.length}</span> 张</span><span class="fig-intro" data-ex>按学科与章节找图：点图看大图、说明与许可，点节名回到解行相应对应节。卡片、实验卡和节详情里的图都来自这里。</span></div>
 <button class="btn ghost small" type="button" data-nav="knowledge">← 解行相应</button>
 </div>
-</div>
-<div class="fig-toolbar">
+<div class="card fig-toolbar">
 <div class="fig-filters" id="figFilters">
 <button type="button" class="chip on" data-fig-filter="all">全部 ${all.length}</button>
 ${subjects.map(function (c) { return `<button type="button" class="chip" data-fig-filter="${c}">${esc(SUBJECT_NAME[c] || c)} ${counts[c]}</button>`; }).join('')}
 </div>
-<label class="fig-search"><span>搜图</span><input id="figSearch" type="search" placeholder="标题 / 说明 / 章节 / 标签" autocomplete="off"></label>
+<label class="fig-search"><input id="figSearch" type="search" placeholder="搜标题 / 说明 / 章节 / 标签" aria-label="搜图" autocomplete="off"></label>
 </div>
 <div class="fig-grid" id="figGrid"></div>
 <div class="fig-empty" id="figEmpty" hidden>没有匹配的配图；换个关键词或切到「全部」。</div>

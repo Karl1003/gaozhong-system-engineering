@@ -242,8 +242,8 @@
     const loop = toArray(arch.loop).map((x) => `<span class="pill">${esc(x)}</span>`).join('');
     const whole = arch.system || {};
     const cmapCount = toArray(whole.conceptMap).length;
-    return `<details class="card build-arch" open>
-      <summary><b>三位一体内部架构</b><span>一外壳 + ${zoneArr.length} 台子系统 · ${elCount} 要素 / ${relCount} 关系 / ${loopCount} 回路 / ${layerCount} 层 ${modCount} 模块；${cmapCount} 条系统工程概念落点；先看系统总体，再看总系统集成（四层／七维度／三桥／三条端到端闭环），最后看三台子系统的要素关系</span><span class="fold-hint" aria-hidden="true"></span></summary>
+    return `<details class="card build-arch">
+      <summary><b>三位一体内部架构</b><span>一外壳 + ${zoneArr.length} 台子系统 · ${elCount} 要素 / ${relCount} 关系 / ${loopCount} 回路 / ${layerCount} 层 ${modCount} 模块；${cmapCount} 条系统工程概念落点</span><span class="fold-hint" aria-hidden="true"></span></summary>
       <div class="build-arch-body">
         <div class="build-arch-shell"><b>${esc(shell.name || '总装壳')}</b><span>${esc(shell.question || '')}</span><p>${esc(toArray(shell.owns).join(' · '))}</p><small>${esc(shell.boundary || '')}</small></div>
         ${wholeBlock(whole)}
@@ -267,7 +267,7 @@
         <div class="build-lib-foot">${link}<span>验收：${esc(p.gate || '')}</span></div>
       </details>`;
     }).join('');
-    return `<details class="card build-lib" open>
+    return `<details class="card build-lib">
       <summary><b>工程方法库 · ${toArray(data.principles).length} 条原则</b><span>${esc(data.note || '')}</span><span class="fold-hint" aria-hidden="true"></span></summary>
       <div class="build-lib-body">
         <ol class="build-lib-path">${path}</ol>

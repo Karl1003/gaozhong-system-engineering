@@ -32,9 +32,10 @@
 
   function loadScript(doc, src) {
     const old = Array.prototype.find.call(doc.querySelectorAll('script[data-pr-src]'), function (s) { return s.getAttribute('data-pr-src') === src; });
-    if (old && old.dataset.prLoaded) return Promise.resolve();
+    if (old && old.getAttribute('data-pr-loaded') === '1') return Promise.resolve();
     const pending = scriptLoads.get(src);
     if (pending) return pending;
+    if (old && old.parentNode) old.parentNode.removeChild(old);
 
     const promise = new Promise(function (resolve, reject) {
       const s = doc.createElement('script');
@@ -42,7 +43,7 @@
       s.async = true;
       s.setAttribute('data-pr-src', src);
       s.onload = function () {
-        old.dataset.prLoaded = '1';
+        s.setAttribute('data-pr-loaded', '1');
         resolve();
       };
       s.onerror = function () {

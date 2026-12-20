@@ -83,7 +83,7 @@ function render(ctx) {
       <span class="own-leaf">知识卡</span>
     </nav>
     <div class="page-head">
-      <div><div class="kicker">知识库 · ${e(c.subject)} · 卡片</div><h1>${e(c.title)}</h1><div class="sub">${e(c.board)} · 知识卡</div></div>
+      <div><div class="kicker">知识库 · ${e(c.subject)} · 卡片</div><h1>${e(c.title)}</h1><div class="sub" data-ex>${e(c.board)} · 知识卡</div></div>
       <div class="actions"><span class="pill blue">${e(c.subject)}</span><span class="pill teal">${e(c.board)}</span>${bkPill}<button class="btn small" data-action="export-card" data-id="${e(c.id)}">⤓ 导出</button>${d.subjectCode ? `<a class="btn ghost small" href="#subject/${e(d.subjectCode)}/exam">考试栏</a>` : ''}${b ? `<button class="btn ghost small" data-action="open-board-page" data-id="${e(b.id)}">进入板块</button>` : ''}${shadowUrl ? `<button class="btn ghost small" data-action="open-url" data-url="${e(shadowUrl)}">查看原文</button>` : ''}<button class="btn ghost small" data-action="open-card" data-board="${e(c.bid)}" data-card="${e(c.id)}">抽屉查看</button></div>
     </div>
     <div class="review-mark">

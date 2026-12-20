@@ -86,19 +86,29 @@
   /* 与旧 viewMethods（app.js:878-898）同构；筛选态用模块内 kind；页头 actions 末尾多一个「换一个」按钮（新增，见交付说明） */
   function render() {
     const list = filtered();
+    const meta = {
+      '全部': '三动作看全部方法',
+      '想全': '先生产候选，避免漏项',
+      '拆清': '把问题拆到能动手',
+      '验收': '用反例和证据收口'
+    };
+    const countOf = k => k === '全部' ? methods.length : methods.filter(m => labelOf(m) === k).length;
+    const kindTiles = KINDS.map(k => `<button type="button" class="method-kind${kind === k ? ' on' : ''}" data-action="filter-method" data-kind="${k}" aria-pressed="${kind === k}">
+      <span class="method-kind-head"><b>${k}</b><i>${countOf(k)} 条</i></span>
+      <small>${meta[k] || ''}</small>
+    </button>`).join('');
     return `
-  <section class="page">
-    <div class="page-tools"><span class="pill teal">${methods.length} 条</span><span class="pill blue">三动作</span><span class="pill amber">可路由</span><button type="button" class="btn ghost small" data-action="next-method">换一个</button></div>
-    <div class="flow">
-      <div class="step"><b>想全</b><span>DIVERGE</span><em>系统 / 辩证 / 创新 / 模型：先生产候选，避免漏项。</em></div>
-      <div class="step"><b>拆清</b><span>STRUCTURE</span><em>五步 / 三刀 / 七要素 / N²：把问题拆到能动手。</em></div>
-      <div class="step"><b>验收</b><span>VALIDATE</span><em>四律 / 谬误 / 证据 / V&V：用反例和证据收口。</em></div>
+  <section class="page methods-page">
+    <div class="method-top">
+      ${kindTiles}
+      <button type="button" class="btn ghost small method-next" data-action="next-method">换一个</button>
     </div>
-    <div class="card">
-      <div class="kind-tabs">
-        ${KINDS.map(k => `<button class="${kind === k ? 'on' : ''}" data-action="filter-method" data-kind="${k}">${k}</button>`).join('')}
+    <div class="card method-board">
+      <div class="method-board-head">
+        <div><h2>${kind === '全部' ? '全部方法' : esc(kind) + ' · 方法'}</h2><span class="pill teal">${list.length} 条</span></div>
+        <span class="method-board-tip" data-ex>点方法卡展开步骤；上方三动作可直接筛选，也可从任意页调起「全部功能」。</span>
       </div>
-      <div class="grid g3" style="margin-top:13px">${list.map(methodCard).join('')}</div>
+      <div class="grid g4 method-grid">${list.map(methodCard).join('')}</div>
     </div>
   </section>`;
   }

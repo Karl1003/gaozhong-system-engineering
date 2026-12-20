@@ -1,7 +1,7 @@
 {
   "schema": "workbench/capability-registry/v1",
-  "generated": "2026-12-19",
-  "version": "5.0.0-M5D107",
+  "generated": "2026-12-20",
+  "version": "5.0.0-M5D111",
   "counts": {
     "modules": 19,
     "zones": 3,
@@ -11,8 +11,8 @@
     "styles": 19,
     "skins": 0,
     "sharedApis": 8,
-    "skills": 25,
-    "projectSkills": 33,
+    "skills": 26,
+    "projectSkills": 34,
     "workflows": 9
   },
   "content": {
@@ -584,6 +584,12 @@
       "accept": "内容互连专项 FAIL 0"
     },
     {
+      "id": "workbench.usability",
+      "name": "界面实用性与人性化专项",
+      "kind": "gate",
+      "accept": "输出「check-usability：FAIL 0」"
+    },
+    {
       "id": "workbench.evolve",
       "name": "自进化扫描",
       "kind": "generate",
@@ -687,7 +693,7 @@
     {
       "id": "platform-workbench-blueprint",
       "name": "platform-workbench-blueprint",
-      "description": "跨平台工作台搭建蓝图：吸收豆包工作、千问办公、百度搭子、Qoder、Trae CN、WorkBuddy 六个平台的工作台机制与学业工作台映射经验，在新建或改造工作台（新场景、新模块、新首页/入口、技能+插件+偏好指令装配）时给出四层结构与验…"
+      "description": "跨平台工作台与智能体搭建蓝图：吸收豆包工作、千问办公、百度搭子、Qoder、Trae CN、WorkBuddy 六个平台，以及 Claude Code、Codex 的外部智能体模式，在新建或改造工作台（新场景、新模块、新首页/入口、技能+插…"
     },
     {
       "id": "principle-codeification",
@@ -793,6 +799,11 @@
       "id": "workbench-layout",
       "name": "workbench-layout",
       "description": "学业工作台前端布局与 X/Y/Z 层深核查：三栏栅格、侧栏/右栏吸顶、断点防溢出、z-index 分层、冷光核三维纵深与苏维埃波二维海报边界。当用户说布局、三轴、X 轴 Y 轴 Z 轴、面板层深、侧栏/右栏、吸顶、栅格错位、卡片重叠、冷光三…"
+    },
+    {
+      "id": "workbench-usability",
+      "name": "workbench-usability",
+      "description": "学业工作台界面实用性与人性化设计规程。改板块页、列表页、详情页、工具栏或任何新页面前先读本 Skill，按「首屏三问、一屏一主操作、列表自足、缺数据不铺占位、状态可见、渐进披露、操作可恢复、可访问」落源，改后跑 scripts/check-…"
     },
     {
       "id": "workflow-automation",

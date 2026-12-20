@@ -215,7 +215,7 @@ function mount(root, ctx) {
             <b>${ctx.helpers.esc(method.title)}</b>
             <small>${ctx.helpers.esc((method.when || '').slice(0, 46))}</small>
           </button>` : '<div class="rec-method is-empty"><b>未配方法</b><small>到方法页自选</small></div>'}
-          ${isSys ? '' : `<button class="btn ghost small rec-task-btn" data-action="rec-to-task" data-subject="${esc(it.s)}" data-title="${esc(it.todo)}" data-method="${esc(it.method || '')}">接到今日任务</button>`}
+          ${isSys ? '' : `<button class="btn ghost small rec-task-btn" data-action="rec-to-task" data-subject="${esc(it.s)}" data-title="${esc(it.todo)}" data-method="${esc(it.method || '')}">加入今日</button>`}
           <div class="rec-dots">${pool.map((x, i) => `<i class="${i === pos ? 'on' : ''}"></i>`).join('')}</div>
         </div>
       </div>`;
@@ -474,23 +474,23 @@ function mount(root, ctx) {
         ${head('notes')}
         <div class="card qn-card">
           <div class="section-title">
-            <div><h2>学习速记</h2><p>写到卡点、错题、疑问，或直接收录图片/PDF/文档；之后点「复制给 AI」整理补录。</p></div>
+            <div><p data-ex>记下卡点、错题或疑问；Ctrl+Enter 保存，输入 / 可切学科或模板。</p></div>
             <div class="section-actions qn-tools">
               <span class="qn-count">${pending} 条待补录</span>
-              <button class="btn ghost small" data-action="qn-copy">复制给 AI</button>
-              <button class="btn ghost small" data-action="qn-export">导出 JSON</button>
+              <button class="btn ghost small" data-action="qn-copy">复制</button>
+              <button class="btn ghost small" data-action="qn-export">导出</button>
             </div>
           </div>
           <div class="qn-form">
             <div class="qn-input-wrap">
-              <textarea id="qnText" class="qn-input" maxlength="800" aria-autocomplete="list" aria-controls="qnSlash" placeholder="例：数学 全称量词否定写反了，忘了改量词（Ctrl+Enter 保存；输入 / 唤起块模板或切学科；也可以只传文件）"></textarea>
+              <textarea id="qnText" class="qn-input" maxlength="800" aria-autocomplete="list" aria-controls="qnSlash" placeholder="记下刚才卡住的地方…"></textarea>
               <div class="qn-slash" id="qnSlash" role="listbox" aria-label="速记块命令" hidden></div>
             </div>
             <div class="qn-controls">
               <label class="qn-field"><span>学科</span><select id="qnSubject" class="qn-select">${subOpts}</select></label>
               <label class="qn-field"><span>类型</span><select id="qnKind" class="qn-select">${kindOpts}</select></label>
               <label class="btn ghost small qn-attach-btn">＋ 收录文件<input id="qnFiles" type="file" multiple hidden></label>
-              <span class="qn-hint">图片 / PDF / Word / TXT 等，单个 ≤ 20 MB</span>
+              <span class="qn-hint" data-ex>图片 / PDF / Word / TXT 等，单个 ≤ 20 MB</span>
               <div class="qn-actions"><button class="btn small" data-action="qn-save">记下</button></div>
             </div>
             <div class="qn-pending" id="qnFileList"></div>
@@ -512,7 +512,7 @@ function mount(root, ctx) {
               <button class="btn ghost small" data-action="qn-toggle" data-id="${esc(n.id)}">${n.done ? '撤回' : '已处理'}</button>
               <button class="del" data-action="qn-del" data-id="${esc(n.id)}" title="删除这条">×</button>
             </div>`;
-          }).join('')}</div>` : `<div class="qn-empty">还没有速记。哪怕只写半句，或者把错题拍照/文档传进来，也比事后回想省力。</div>`}
+          }).join('')}</div>` : `<div class="qn-empty">还没有速记。<span data-ex>哪怕只写半句，或者把错题拍照/文档传进来，也比事后回想省力。</span></div>`}
         </div>
       </div>`;
   }
@@ -637,16 +637,16 @@ function mount(root, ctx) {
         ${head('plan')}
         <div class="card plan-card">
           <div class="section-title">
-            <div><h2>今日课表</h2><p>按自己的节奏排课；每天自动换新，课间自动标出，每节可转成今日任务接着学。</p></div>
-            <div class="plan-head-acts"><button class="btn ghost small" data-action="plan-to-tasks" title="把今天课表里还没转任务的节，一次加到今日任务">课表转任务</button><button class="btn ghost small" data-action="plan-copy-last" title="把最近一天排过的课复制到今天">沿用上次</button><span class="plan-now">现在 ${nowText}</span></div>
+            <div><p data-ex>按自己的节奏排课；每节可转成今日任务，课间自动标出。</p></div>
+            <div class="plan-head-acts"><button class="btn ghost small" data-action="plan-to-tasks" title="把今天课表里还没转任务的节，一次加到今日任务">转任务</button><button class="btn ghost small" data-action="plan-copy-last" title="把最近一天排过的课复制到今天">沿用</button><span class="plan-now">现在 ${nowText}</span></div>
           </div>
-          <div class="plan-list">${rows.length ? rows.join('') : '<div class="plan-empty">今天还没排课。先加一节 45 分钟的，把要学的内容写清楚。</div>'}</div>
+          <div class="plan-list">${rows.length ? rows.join('') : '<div class="plan-empty">今天还没排课。<span data-ex>先加一节 45 分钟的，把要学的内容写清楚。</span></div>'}</div>
           <div class="plan-form">
             <input type="time" id="planStart" value="${defStart}" title="开始时间">
             <span class="plan-dash">至</span>
             <input type="time" id="planEnd" value="${defEnd}" title="结束时间">
             <select id="planSubject">${subOpts}</select>
-            <input type="text" id="planTitle" maxlength="120" placeholder="学什么，例：集合的概念 + 例题">
+            <input type="text" id="planTitle" maxlength="120" placeholder="学什么">
             <button class="btn small" data-action="plan-add">＋ 加课</button>
           </div>
         </div>
@@ -669,15 +669,20 @@ function mount(root, ctx) {
     const next = todayTasks.find(t => !t.done);
     const due = ctx.data.reviewDue();
     const head = k => `<div class="dash-head">
-        <button type="button" class="dash-grip" data-dash-grip title="按住拖动排序" aria-label="拖动排序：${BLOCK_NAME[k]}">⠿</button>
         <span class="dash-name">${BLOCK_NAME[k]}</span>
         <div class="dash-tools">
-          <button type="button" class="dash-btn dash-size" data-dash-size title="面板大小：自适应 → 窄 → 半宽 → 整行">自适应</button>
-          <button type="button" class="dash-btn dash-skin" data-dash-skin title="面板版式：默认 → 冷光 → 台账 → 苏式">默认</button>
-          <button type="button" class="dash-btn dash-x" data-dash-hide title="收起成小条">收起</button>
+          <details class="dash-menu">
+            <summary title="面板设置" aria-label="面板设置：${BLOCK_NAME[k]}">⋯</summary>
+            <div class="dash-menu-pop">
+              <button type="button" class="dash-btn dash-size" data-dash-size title="面板大小：自适应 → 窄 → 半宽 → 整行">自适应</button>
+              <button type="button" class="dash-btn dash-skin" data-dash-skin title="面板版式：默认 → 冷光 → 台账 → 苏式">默认</button>
+              <button type="button" class="dash-btn dash-x" data-dash-hide title="收起成小条">收起</button>
+              <button type="button" class="dash-btn dash-reset" data-dash-reset title="恢复默认顺序、大小、版式并全部展开">重置</button>
+            </div>
+          </details>
         </div>
       </div>
-      <div class="dash-mini"><button type="button" class="dash-grip" data-dash-grip title="按住拖动排序">⠿</button><b>${BLOCK_NAME[k]}</b><button type="button" class="btn ghost small" data-dash-expand>展开</button></div>`;
+      <div class="dash-mini"><b>${BLOCK_NAME[k]}</b><button type="button" class="btn ghost small" data-dash-expand>展开</button></div>`;
     return `
   <section class="page overview">
     <div class="overview-hero">
@@ -694,16 +699,16 @@ function mount(root, ctx) {
       <div class="overview-copy">
         <div class="kicker">一体 · 总览 · ${ctx.helpers.esc(ctx.helpers.todayText())}</div>
         <h1>今天先做这一件</h1>
-        <p>排好今天的课表，把卡点记进速记；做完下一件，再看复习和必背。</p>
+        <p data-ex>把今天的课表排好，卡点记进速记；完成下一件，再看复习和必背。</p>
         <div class="overview-actions">
-          <button class="btn" data-action="focus-next">开始下一件</button><button class="btn ghost" data-nav="progress">学情 · 周报</button><button class="btn ghost" data-action="open-recite">背诵必背</button><button class="btn ghost" data-nav="knowledge">解行相应</button><button class="btn ghost" data-action="add-task">＋ 记一条任务</button>
+          <button class="btn" data-action="focus-next">开始下一件</button><button class="btn ghost" data-nav="progress">周报</button><button class="btn ghost" data-action="open-recite">背诵</button>
         </div>
       </div>
       <div class="overview-stats">
         <div class="overview-stat"><span>今日进度</span><b>${p.pct}%</b><i class="progress-line"><em style="width:${p.pct}%"></em></i><small>已完成 ${p.done} / ${p.total} 件</small></div>
         <div class="overview-stat"><span>下一件</span><b class="stat-text">${next ? ctx.helpers.esc(next.title) : (todayTasks.length ? '今日已收口' : '先加一项')}</b><small>${next ? (next.startedAt ? '已学 ' + wbTaskSpent(next) + ' 分钟 · 点继续' : (next.minutes || 15) + ' 分钟 · 点开始即计时') : '任务由你定'}</small></div>
         <div class="overview-stat"><span>到期复习</span><b>${due.length ? due.length + ' 张' : '无'}</b><small>${due.length ? '先复习再开新课' : '今天没有到期卡'}</small></div>
-        <div class="overview-stat"><span>真实题库</span><b class="stat-text">${(ctx.data.quiz && ctx.data.quiz.count) || 0} 题</b><small>真题 / 导引 / 教材原题 · 自产题隔离</small></div>
+        <div class="overview-stat"><span>真实题库</span><b class="stat-text">${(ctx.data.quiz && ctx.data.quiz.count) || 0} 题</b><small data-ex>真题 / 导引 / 教材原题 · 自产题隔离</small></div>
       </div>
     </div>
     <div class="dash-bar" id="dashBar"></div>
@@ -717,7 +722,7 @@ function mount(root, ctx) {
       <div class="dash-block" data-block="tasks">
         ${head('tasks')}
         <div class="card today-panel">
-          <div class="section-title"><h2>今日任务</h2><p>数量由你定 · 只放日循环</p></div>
+          <div class="section-title"><p data-ex>数量由你定 · 只放日循环</p></div>
           <div class="progress"><i style="width:${p.pct}%"></i></div>
           <div class="progress-meta"><span>${oldDone ? '更早完成 ' + oldDone + ' 件 · ' : ''}已完成 ${p.done} 件</span><span>${p.pct}%</span></div>
           ${carryTasks.length ? `<div class="task-carry"><div class="progress-meta"><span>以前遗留 ${carryTasks.length} 项</span><button class="btn ghost small" data-action="carry-all">全部带入今天</button></div>${carryTasks.map(t => `
@@ -736,9 +741,9 @@ function mount(root, ctx) {
                 <button class="btn ghost small" data-action="start-task" data-id="${ctx.helpers.esc(t.id)}">${t.startedAt ? '继续' : '开始'}</button>
                 <button class="btn ghost small" data-action="edit-task" data-id="${ctx.helpers.esc(t.id)}" title="编辑任务">编辑</button>
                 <button class="del" data-action="delete-task" data-id="${ctx.helpers.esc(t.id)}" title="删除这项">×</button>
-              </div>`).join('') : `<div class="empty"><b>今天还没有任务</b><span>先加一件十五分钟能收口的事，做完再添下一件。</span><button class="btn" data-action="add-task">＋ 新增第一项</button></div>`}
+              </div>`).join('') : `<div class="empty"><b>今天还没有任务</b><span data-ex>先加一件十五分钟能收口的事，做完再添下一件。</span></div>`}
           </div>
-          <div class="task-add"><button class="btn ghost small" data-action="add-task">＋ 新增任务</button><span class="footnote">任务按天结算；没做完的会留在「以前遗留」，可随时带入今天。</span></div>
+          <div class="task-add"><button class="btn ghost small" data-action="add-task">＋ 新增</button><span class="footnote" data-ex>任务按天结算；没做完的会留在「以前遗留」，可随时带入今天。</span></div>
           <div class="today-foot">
             ${due.length ? `<div class="mini-row"><span>复习</span><b>到期 ${due.length} 张</b><button class="btn ghost small" data-action="start-review">先复习</button></div>` : ''}
           </div>
@@ -748,8 +753,8 @@ function mount(root, ctx) {
         ${head('dock')}
         <div class="card shortcut-dock">
           <div class="section-title">
-            <div><h2>总览快捷</h2><p>常用工具、本科视图与板块，固定后出现在最前面</p></div>
-            <div class="section-actions"><span id="pinCountInline">${ctx.data.pins.length} 项</span><button class="btn ghost small" data-action="manage-pins">管理快捷</button></div>
+            <div><p data-ex>常用工具、本科视图与板块，固定后出现在最前面</p></div>
+            <div class="section-actions"><span id="pinCountInline">${ctx.data.pins.length} 项</span><button class="btn ghost small" data-action="manage-pins">管理</button></div>
           </div>
           <div class="pin-grid" id="pinDockInner">${ctx.helpers.pinGridHtml()}</div>
         </div>
@@ -759,7 +764,7 @@ function mount(root, ctx) {
         <div class="card method-of-day">
           <div class="top"><span class="pill ${ctx.data.colors[m.action] || 'blue'}">${ctx.helpers.esc(ctx.data.labels[m.action] || m.action)}</span><span class="pill">今日方法</span></div>
           <div class="big">${ctx.helpers.esc(m.title)}</div>
-          <p class="footnote">${ctx.helpers.esc(m.when)}</p>
+          <p class="footnote" data-ex>${ctx.helpers.esc(m.when)}</p>
           <div class="steps">${(m.steps || []).slice(0,3).map((s,i)=>`<div><i>0${i+1}</i><span>${ctx.helpers.esc(s)}</span></div>`).join('')}</div>
           <div class="hero-actions" style="margin-top:4px">
             <button class="btn small" data-action="open-method" data-id="${ctx.helpers.esc(m.id)}">展开</button>

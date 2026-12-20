@@ -209,7 +209,21 @@ if (!only || only === '实用性') {
   const missing = indexEntries
     .filter(e => !reach(e.id))
     .map(e => `${e.id}（${e.route}）侧栏/总览与模块内都无入口`);
-  record('实用性', missing.length === 0, `注册视图 ${indexEntries.length} / 有入口 ${indexEntries.length - missing.length}`, missing);
+  const UX_HOOKS = ['data-board-page', 'data-board-search', 'data-board-filter', 'data-board-clear', 'data-board-showing', 'data-board-empty', 'data-action="board-start"', 'data-action="board-add-task"', 'data-action="open-card-page"'];
+  const uxMissing = UX_HOOKS.filter(h => !board.includes(h));
+  const uxIssues = uxMissing.map(h => `board.js 缺少体验钩子 ${h}`);
+  if (/MAX_CARDS|\.slice\(\s*0\s*,\s*\d+\s*\)/.test(board)) uxIssues.push('board.js 不得截断本板块知识卡列表');
+  if (!board.includes('removeEventListener')) uxIssues.push('board.js 未清理页内事件监听');
+  const glossaryPath = join(SRC, 'glossary.js');
+  const glossaryText = existsSync(glossaryPath) ? readFileSync(glossaryPath, 'utf8') : '';
+  const GLOSS_HOOKS = ['#wbGlossPop', 'data-glp-open', 'data-glp-take', 'handleContext', 'caretRangeFromPoint'];
+  const glossMissing = GLOSS_HOOKS.filter(h => !glossaryText.includes(h));
+  glossMissing.forEach(h => uxIssues.push(`glossary.js 缺少术语便签钩子 ${h}`));
+  const exportText = readFileSync(join(SRC, 'modules', 'export-ui.js'), 'utf8');
+  if (!exportText.includes('function takeCard') || !exportText.includes('fab.hidden = false')) uxIssues.push('取用器缺 takeCard 或仍在普通页面隐藏');
+  if (!/replace\(\/\^#\\\/\?\/, ''\)/.test(exportText)) uxIssues.push('取用器路由解析未兼容 #/ 前缀');
+  const uxPass = UX_HOOKS.length - uxMissing.length;
+  record('实用性', missing.length === 0 && uxIssues.length === 0, `注册视图 ${indexEntries.length} / 有入口 ${indexEntries.length - missing.length}；板块页体验契约 ${uxPass}/${UX_HOOKS.length}；术语便签契约 ${GLOSS_HOOKS.length - glossMissing.length}/${GLOSS_HOOKS.length}`, [...missing, ...uxIssues]);
 }
 
 // 2 体系化：契约条目须含 source/style/data/acceptance 四字段；注册视图须挂契约

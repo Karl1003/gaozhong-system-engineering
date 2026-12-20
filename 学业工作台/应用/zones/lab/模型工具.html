@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.setAttribute("data-base",localStorage.getItem("wb-lab-base-v1")==="soviet"?"soviet":"coldlight")}catch(e){document.documentElement.setAttribute("data-base","coldlight")}</script>
 <title>模型 · 化学 · 物理 · 生物微观模型</title>
 <link rel="stylesheet" href="lab-shell.css">
 <link rel="stylesheet" href="model-builder.css">
 <link rel="stylesheet" href="periodic.css">
+<link rel="stylesheet" href="lab-bases.css">
 </head>
 <body>
 <header class="top">
@@ -71,6 +73,12 @@
             <button class="btn small rep-btn" data-rep="space" aria-pressed="false" title="比例模型 Space-filling：看原子相对大小与占位（快捷键 2）">比例</button>
             <button class="btn small rep-btn" data-rep="stick" aria-pressed="false" title="棍状模型 Stick：看共价键骨架（快捷键 3）">棍状</button>
             <button class="btn small rep-btn" data-rep="overlay" aria-pressed="false" title="叠层模型 Overlay：半透明比例模型 + 内部球棍（快捷键 4）">叠层</button>
+            <button class="btn small rep-btn" data-rep="lewis" aria-pressed="false" title="电子式 / 结构式（2D）：看最外层电子、共用电子对与孤对（快捷键 5）">电子式</button>
+          </div>
+          <div class="rep-switch lewis-style" id="lewisStyleSwitch" role="group" aria-label="二维表示样式" hidden>
+            <span class="rep-label">二维</span>
+            <button class="btn small primary on" data-lewis="dot" aria-pressed="true" title="电子式（Lewis 点式）：用黄点表示最外层电子">电子式</button>
+            <button class="btn small" data-lewis="line" aria-pressed="false" title="结构式：用短线表示共价键（双键 2 条、三键 3 条）">结构式</button>
           </div>
           <button class="btn small" id="modelAngle">显示键角/键长</button>
           <button class="btn small" id="modelLone">显示孤对电子</button>
@@ -80,7 +88,13 @@
           <label class="note" style="display:flex;align-items:center;gap:7px">缩放
             <input type="range" id="modelZoom" min="0.55" max="1.9" value="1" step="0.01" aria-label="模型缩放比例" style="width:110px">
           </label>
-        <p class="note" id="modelCanvasHint" style="margin:8px 0 0"><b>鼠标移入画布后</b>：滚轮缩放 · 拖动旋转 · 双击复位（鼠标移出画布，滚轮恢复页面滚动）；<b>键盘</b>：方向键旋转 · +/− 缩放 · 空格 自动旋转 · R 复位 · 1–4 切换表示法（球棍/比例/棍状/叠层）；<b>触屏</b>：双指捏合缩放 · 单指拖动旋转；物理 2.5D 电场模型可拖动探针读 E、φ、F、Ep。</p>
+        <p class="note" id="modelCanvasHint" style="margin:8px 0 0"><b>鼠标移入画布后</b>：滚轮缩放 · 拖动旋转 · 双击复位（鼠标移出画布，滚轮恢复页面滚动）；<b>键盘</b>：方向键旋转 · +/− 缩放 · 空格 自动旋转 · R 复位 · 1–5 切换表示法（球棍/比例/棍状/叠层/电子式）；<b>触屏</b>：双指捏合缩放 · 单指拖动旋转；物理 2.5D 电场模型可拖动探针读 E、φ、F、Ep。</p>
+        </div>
+        <div class="model-bar crystal-bar" id="crystalBar" hidden>
+          <span class="rep-label">晶体</span>
+          <button class="btn small primary on" id="naclCellToggle" aria-pressed="true" title="显示或隐藏晶胞边界：立方体，边长 a ≈ 564 pm">晶胞框</button>
+          <button class="btn small" id="naclOctaToggle" aria-pressed="false" title="以体心 Cl⁻ 为中心显示 6 配位正八面体（周围 6 个最近 Na⁺）">八面体配位</button>
+          <span class="note" id="crystalBarTip">点击晶格中的离子看均摊法与八面体配位</span>
         </div>
         <div class="model-params" id="modelParams" hidden></div>
       </div>
@@ -92,6 +106,17 @@
         <div class="card soft" style="margin-top:14px">
           <h3>观察要点</h3>
           <p class="note" id="modelWatch" style="margin:0"></p>
+        </div>
+        <div class="card soft crystal-card" id="crystalCard" hidden>
+          <div class="card-head" style="margin-bottom:6px"><h3 style="margin:0">晶体解析</h3><span class="pill" id="crystalPill">NaCl · 面心立方</span></div>
+          <div class="crystal-stats" id="crystalStats">
+            <div><b>6 : 6</b><span>配位数 Na⁺ : Cl⁻</span></div>
+            <div><b>4 : 4</b><span>晶胞内 Na⁺ : Cl⁻</span></div>
+            <div><b>282 pm</b><span>最近 Na⁺—Cl⁻</span></div>
+            <div><b>564 pm</b><span>晶胞边长 a</span></div>
+          </div>
+          <p class="crystal-pick" id="crystalPickInfo">点击晶格中的任意离子，查看它在晶胞中的位置（顶点 / 棱心 / 面心 / 体心）、被几个晶胞共用、对本晶胞贡献多少（均摊法）。</p>
+          <p class="note crystal-formula" id="crystalFormula">均摊法：顶点 ×1/8 · 棱心 ×1/4 · 面心 ×1/2 · 体心 ×1 → Na⁺ = 8×1/8 + 6×1/2 = 4；Cl⁻ = 12×1/4 + 1 = 4；最简比 1 : 1 → 化学式 NaCl。<br>八面体配位：以体心 Cl⁻ 为中心，6 个最近 Na⁺ 位于正八面体六个顶点；反之每个 Na⁺ 也被 6 个 Cl⁻ 包围。</p>
         </div>
         <div class="card soft rep-explain" id="repExplainCard" style="margin-top:12px">
           <div class="card-head" style="margin-bottom:6px"><h3 style="margin:0">表示法讲堂</h3><span class="pill" id="repExplainTitle">球棍模型</span></div>
@@ -106,6 +131,7 @@
             <div class="rep-row" data-rep="space" role="row"><b>比例 Space-filling</b><span>原子相对大小、占位外形</span><span>遮挡键与键角</span></div>
             <div class="rep-row" data-rep="stick" role="row"><b>棍状 Stick</b><span>共价键骨架、环与支链</span><span>不表示原子体积</span></div>
             <div class="rep-row" data-rep="overlay" role="row"><b>叠层 Overlay</b><span>占位与内部骨架对应</span><span>半透明仅为示意</span></div>
+            <div class="rep-row" data-rep="lewis" role="row"><b>电子式 / 结构式 2D</b><span>最外层电子、共用对/孤对、连接顺序</span><span>不表示键角与空间构型</span></div>
           </div>
           <p class="note rep-more" id="repMore" style="margin:8px 0 0">其他表示：<b>结构式 / 结构简式</b>看连接顺序，<b>电子式</b>看最外层电子与孤对，<b>晶体</b>看晶格重复排列；三维表示法侧重空间构型与原子相对大小，不能互相替代。</p>
         </div>
@@ -181,12 +207,18 @@
             <canvas id="rxCanvas" aria-label="反应前后粒子、电荷偏移与电子转移示意图"></canvas>
           </div>
           <div class="legend rx-legend" id="rxLegend"></div>
-          <div class="model-bar" style="margin-top:12px">
-            <button class="btn primary" id="rxDemo">▶ 演示反应过程</button>
+          <div class="model-bar rx-ctrl" style="margin-top:12px">
+            <button class="btn primary" id="rxDemo" aria-pressed="false">▶ 播放反应过程</button>
             <button class="btn small" id="rxReset">复位</button>
             <button class="btn small" id="rxQuiz" aria-pressed="false">隐藏标注 · 自测</button>
             <span class="spacer"></span>
-            <label class="note" style="display:flex;align-items:center;gap:7px">阶段
+            <label class="note rx-slider">进程
+              <input type="range" id="rxProgress" min="0" max="100" step="1" value="0" aria-label="反应进程百分比"><output id="rxProgressOut">0%</output>
+            </label>
+            <label class="note" style="display:flex;align-items:center;gap:5px">速度
+              <select id="rxSpeed" aria-label="反应动画速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+            </label>
+            <label class="note" style="display:flex;align-items:center;gap:7px">关键节点
               <input type="range" id="rxStep" min="0" max="3" value="0" step="1" aria-label="反应阶段进度">
             </label>
           </div>

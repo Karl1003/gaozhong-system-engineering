@@ -39,12 +39,21 @@
     return `<li><a href="${e(r.url)}" target="_blank" rel="noopener noreferrer">${e(r.title)}</a><span class="footnote">${e(r.platform)} · ${e(r.duration)}${span} · ${e(r.usage)} · ${e(r.license)}</span></li>`;
   }).join('');
   return `<div class="card wb-brief" data-card-brief="${e(c.id)}">
-      <div class="section-title"><h2>这张卡在说什么</h2><p>三行话，读完能复述</p></div>
+      <div class="section-title"><h2>这张卡在说什么</h2><p data-ex>三行话，读完能复述</p></div>
       <ul class="brief-lines">${lines}</ul>
       <div class="brief-judge"><span class="pill teal">判据</span><p>${e(b.judge)}</p></div>
       ${figs}
-      ${res ? `<div class="section-title"><h2>外部讲解</h2><p>看别人怎么讲，不在本卡复述</p></div><ul class="brief-res">${res}</ul>` : ''}
+      ${res ? `<div class="section-title"><h2>外部讲解</h2><p data-ex>看别人怎么讲，不在本卡复述</p></div><ul class="brief-res">${res}</ul>` : ''}
     </div>`;
+}
+
+function sibsHtml(ctx, c, e) {
+  const all = (ctx && ctx.data && Array.isArray(ctx.data.cards)) ? ctx.data.cards : [];
+  const sibs = all.filter(function (x) { return x && x.bid === c.bid && x.id !== c.id; });
+  if (!sibs.length) return '';
+  return `<details class="card wb-sibs"><summary><b>同板块</b><small>${sibs.length} 张</small></summary><div class="wb-sib-list">${sibs.map(function (x) {
+    return `<button type="button" class="wb-sib" data-action="open-card-page" data-id="${e(x.id)}">${e(x.title)}</button>`;
+  }).join('')}</div></details>`;
 }
 
 function render(ctx) {
@@ -75,7 +84,7 @@ function render(ctx) {
     </nav>
     <div class="page-head">
       <div><div class="kicker">知识库 · ${e(c.subject)} · 卡片</div><h1>${e(c.title)}</h1><div class="sub">${e(c.board)} · 知识卡</div></div>
-      <div class="actions"><span class="pill blue">${e(c.subject)}</span><span class="pill teal">${e(c.board)}</span>${bkPill}<button class="btn small" data-action="export-card" data-id="${e(c.id)}">⤓ 导出这张卡</button>${d.subjectCode ? `<a class="btn ghost small" href="#subject/${e(d.subjectCode)}/exam">考试栏</a>` : ''}${b ? `<button class="btn ghost small" data-action="open-board-page" data-id="${e(b.id)}">进入板块</button>` : ''}${shadowUrl ? `<button class="btn ghost small" data-action="open-url" data-url="${e(shadowUrl)}">查看原文</button>` : ''}<button class="btn ghost small" data-action="open-card" data-board="${e(c.bid)}" data-card="${e(c.id)}">在抽屉中看</button></div>
+      <div class="actions"><span class="pill blue">${e(c.subject)}</span><span class="pill teal">${e(c.board)}</span>${bkPill}<button class="btn small" data-action="export-card" data-id="${e(c.id)}">⤓ 导出</button>${d.subjectCode ? `<a class="btn ghost small" href="#subject/${e(d.subjectCode)}/exam">考试栏</a>` : ''}${b ? `<button class="btn ghost small" data-action="open-board-page" data-id="${e(b.id)}">进入板块</button>` : ''}${shadowUrl ? `<button class="btn ghost small" data-action="open-url" data-url="${e(shadowUrl)}">查看原文</button>` : ''}<button class="btn ghost small" data-action="open-card" data-board="${e(c.bid)}" data-card="${e(c.id)}">抽屉查看</button></div>
     </div>
     <div class="review-mark">
       <span class="pill teal">复习</span>
@@ -84,12 +93,13 @@ function render(ctx) {
       <button class="btn ghost small" data-action="review-forget" data-id="${e(c.id)}">没记住</button>
       <button class="btn ghost small" data-action="card-to-note" data-id="${e(c.id)}">记到速记</button>
       ${q ? `<button class="btn ghost small" data-action="review-skip" data-id="${e(c.id)}">跳过</button>` : ''}
-      <button class="btn ghost small" data-action="review-again" data-id="${e(c.id)}">今天再测一次</button>
+      <button class="btn ghost small" data-action="review-again" data-id="${e(c.id)}">再测一次</button>
       <span class="state">${e(d.reviewStatus || '')}</span>
     </div>
     ${briefHtml(c, e)}
-    ${tools.length ? `<div class="section-title"><h2>工具</h2><p>${toolsWhy}</p></div><div class="grid g4">${tools.map(t => `<button class="card hover" data-action="open-tool" data-id="${e(t.id)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${e(t.title)}</h3><p>${e(t.why || '')}</p><div class="meta"><span>${e(t.id)}</span><span>打开 →</span></div></button>`).join('')}</div>` : ''}
-    <details class="wb-detail"><summary>详述（题面级材料，平时收起）</summary>
+    ${tools.length ? `<div class="section-title"><h2>工具</h2><p data-ex>${toolsWhy}</p></div><div class="grid g4">${tools.map(t => `<button class="card hover" data-action="open-tool" data-id="${e(t.id)}" style="text-align:left;width:100%;font:inherit;color:inherit"><h3>${e(t.title)}</h3><p>${e(t.why || '')}</p><div class="meta"><span>${e(c.subject)}</span><span>打开 →</span></div></button>`).join('')}</div>` : ''}
+    ${sibsHtml(ctx, c, e)}
+    <details class="wb-detail"><summary title="题面级材料，平时收起">详述</summary>
       <div class="grid g2 reading" data-reading="card:${esc(c.id)}">${ctx.helpers.cardBodyHtml(c, d.item, !!d.loaded)}</div>
     </details>
   </section>`;

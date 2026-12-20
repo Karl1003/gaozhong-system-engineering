@@ -82,9 +82,16 @@
   function openDetail(id){
     var l=labs.filter(function(x){return x.id===id})[0]; if(!l) return;
     var vBtn='';
+    var modBar='';
     if(l.visual){
       var href=visualHref(l.visual);
       vBtn='<a class="btn primary small" href="'+href+'">打开'+esc(l.visual.label||'交互实验')+' →</a>';
+      var infoKey='';
+      if(l.visual.type!=='model'){ var vk=l.visual.key; infoKey=['incline','spring','projectile','circuit'].indexOf(vk)>=0?'phy:'+vk:(['bench','co2','prep','titration','balance','limit'].indexOf(vk)>=0?'chem:'+vk:(vk==='microscope'?'bio:microscope':'')); }
+      if(infoKey){
+        var mods=[['purpose','目的'],['object','对象'],['equip','器材'],['formula','公式/方程式'],['essence','本质'],['extension','拓展'],['points','考点'],['traps','易错'],['steps','流程']];
+        modBar='<div class="cat-mods" aria-label="实验信息模块直达"><span>信息模块</span>'+mods.map(function(m){return '<a href="'+href.slice(0,href.indexOf('#'))+'#'+l.visual.key+'@info-'+m[0]+'">'+m[1]+'</a>'}).join('')+'</div>';
+      }
     }
     var rxBtn=l.rx?'<a class="btn small rx-jump" href="模型工具.html#reaction-'+l.rx+'">看反应微观演示 →</a>':'';
     var essenceHtml='<div class="m-grid">'+
@@ -92,7 +99,7 @@
       '<div class="m-sec"><h3>反应类型 / 实验属性</h3><p>'+(l.rtype?esc(l.rtype):esc(SUBJ[l.s]+' · '+l.type))+'</p>'+rxBtn+'</div>'+
     '</div>';
     var html='<div class="m-head"><div><h2>'+esc(l.title)+'</h2><div class="m-meta"><span class="sub-tag s-'+l.s+'">'+SUBJ[l.s]+'</span> &nbsp;'+esc(l.book)+' · '+esc(l.ch)+' · '+esc(l.type)+' · '+esc(l.id)+(l.rtype?' · <span class="rx-type">'+esc(l.rtype)+'</span>':'')+(vBtn?' &nbsp;'+vBtn:'')+'</div></div><button class="btn small" id="catClose">关闭</button></div>'+
-      '<div class="cat-dims">'+(l.dims||[]).map(function(d){return '<span>'+esc(d)+'</span>'}).join('')+'</div>'+
+      '<div class="cat-dims">'+(l.dims||[]).map(function(d){return '<span>'+esc(d)+'</span>'}).join('')+'</div>'+modBar+
       '<div class="m-sec"><h3>实验目的</h3>'+ulHtml(l.purpose&&l.purpose.length?l.purpose:['—'])+'</div>'+
       essenceHtml+
       '<div class="m-grid">'+

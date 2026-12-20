@@ -286,7 +286,10 @@
 .dash-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;min-height:28px}
 .dash-hint{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--mono,monospace);font-size:11px;color:var(--tx3)}
 .dash{display:flex;flex-wrap:wrap;align-items:stretch;gap:15px}
-.dash-block{position:relative;min-width:0;min-height:0;flex:1 1 280px;display:flex;flex-direction:column;gap:6px}
+.dash-block{position:relative;min-width:0;min-height:0;flex:1 1 280px;display:flex;flex-direction:column;gap:6px;align-self:stretch;cursor:grab}
+.dash-block :is(p,li,pre,code,h1,h2,h3,h4,h5,h6,td,th,blockquote,span,b,strong,em,small,i,time){cursor:text}
+.dash-block :is(button,a,input,textarea,select,label,summary,[role="button"]){cursor:pointer}
+.dash-block.is-dragging,.dash-block.is-dragging *{cursor:grabbing!important;user-select:none}
 .dash-block[data-block="notes"]{flex:1 1 100%}
 .dash-block[data-block="plan"],.dash-block[data-block="rec"],.dash-block[data-block="tasks"]{flex:1 1 calc(33.333% - 10px)}
 .dash-block[data-block="dock"],.dash-block[data-block="method"]{flex:1 1 calc(50% - 8px)}
@@ -295,15 +298,23 @@
 .dash-block[data-size="full"]{flex:1 1 100%}
 .dash-block.is-collapsed{flex:0 1 220px;align-self:flex-start}
 .dash-block.is-dragging{opacity:.55;outline:1px dashed var(--teal-line);outline-offset:4px;user-select:none}
-.dash-block > .card,.dash-block > .rec-card{height:100%;display:flex;flex-direction:column}
+.dash-block > .card,.dash-block > .rec-card{height:auto;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 .dash-block > .rec-card{margin:0}
-.dash-head{display:flex;align-items:center;gap:6px;min-height:26px;padding:0 2px}
-.dash-name{font-family:var(--mono,monospace);font-size:10.5px;letter-spacing:.06em;color:var(--tx3);white-space:nowrap}
+.dash-head{display:flex;align-items:center;gap:6px;min-height:24px;padding:0 2px;cursor:grab}
+.dash-name{font-family:var(--mono,monospace);font-size:10.5px;letter-spacing:.06em;color:var(--tx3);white-space:nowrap;cursor:text}
 .dash-tools{margin-left:auto;display:flex;align-items:center;gap:4px}
 .dash-btn,.dash-grip{font-family:var(--body,inherit);font-size:11px;color:var(--tx2);background:var(--panel2);border:1px solid var(--line);border-radius:6px;cursor:pointer;padding:3px 7px;line-height:1.35;opacity:.86}
 .dash-grip{flex:none;cursor:grab;padding:3px 6px;letter-spacing:1px}
 .dash-btn:hover,.dash-grip:hover{opacity:1;color:var(--tx);border-color:var(--line2)}
 .dash-block.is-dragging .dash-grip{cursor:grabbing}
+.dash-menu{position:relative}
+.dash-menu > summary{list-style:none;width:24px;height:22px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:6px;background:var(--panel2);color:var(--tx2);font-size:14px;line-height:1;cursor:pointer;user-select:none}
+.dash-menu > summary::-webkit-details-marker{display:none}
+.dash-menu > summary:hover,.dash-menu[open] > summary{color:var(--tx);border-color:var(--line2);opacity:1}
+.dash-menu-pop{position:absolute;right:0;top:calc(100% + 4px);z-index:40;display:grid;gap:4px;min-width:96px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);box-shadow:0 10px 26px -18px rgba(0,0,0,.7)}
+.dash-menu-pop .dash-btn{width:100%;text-align:left;background:transparent;border-color:transparent;padding:4px 7px;white-space:nowrap}
+.dash-menu-pop .dash-btn:hover{background:var(--panel);border-color:var(--line)}
+.dash-block[data-block="notes"] .section-title h2,.dash-block[data-block="plan"] .section-title h2,.dash-block[data-block="tasks"] .section-title h2,.dash-block[data-block="dock"] .section-title h2{display:none}
 .dash-mini{display:none;align-items:center;justify-content:space-between;gap:7px;padding:6px 8px;border:1px dashed var(--line2);border-radius:10px;background:var(--panel2);min-height:38px}
 .dash-mini b{font-size:12.5px;font-weight:600;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 .dash-block.is-collapsed > .dash-head,.dash-block.is-collapsed > .card,.dash-block.is-collapsed > .rec-card{display:none}

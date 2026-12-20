@@ -315,18 +315,19 @@ ${repHtml}
       </div>`;
     })() : `<div class="card pg-report pg-report-empty">
       <div class="section-title"><h2>台账周报</h2><p>#progress 尚未读入工作台账周报</p></div>
-      <div class="pg-empty">先补录学习记录，再在工程根运行 <code>node 学业工作台/应用/scripts/study-report.mjs</code> 生成 <code>study-report.json</code>，点下方按钮导入；本机作答与台账复盘分开口径，空样本不造数。</div>
-      <div class="pg-report-foot"><span>导入只写入本机浏览器键 sz-assets-study-report-v1，不改台账文件</span><button class="btn small" data-pg="import">导入周报 JSON</button></div>
+      <div class="pg-empty">还没有导入工作台账周报。先在对话里生成周报摘要，或导入已有的 study-report.json；本机作答与台账复盘分开口径，空样本不造数。</div>
+      <details class="pg-adv"><summary>高级：如何从工程生成周报文件</summary><p>在工程根运行 <code>node 学业工作台/应用/scripts/study-report.mjs</code> 生成 <code>study-report.json</code>，再点下方按钮导入。</p></details>
+      <div class="pg-report-foot"><span data-ex>导入只写入本机浏览器键 sz-assets-study-report-v1，不改台账文件</span><button class="btn small" data-pg="import">导入周报 JSON</button></div>
     </div>`;
     return `<section class="page pg">
       <div class="page-head pg-head">
-        <div><div class="kicker">V4 · 学习驾驶舱 · ${esc(s.today)}</div><h1>学情</h1><div class="sub">把今日课表、任务、复习、必背、速记与台账周报合成一张可行动的图；所有数字来自本机，不联网。</div></div>
+        <div><div class="kicker">学习驾驶舱 · ${esc(s.today)}</div><h1>学情</h1><div class="sub">把今日课表、任务、复习、必背与速记合成一张可行动的图；数据只在本机。</div></div>
         <div class="actions">
           <button class="btn ghost small" data-pg="html">导出离线报告</button>
           <button class="btn ghost small" data-pg="import">导入周报 JSON</button>
-          <button class="btn ghost small" data-pg="copy">复制学习摘要</button>
+          <button class="btn ghost small" data-pg="copy">复制摘要</button>
           <button class="btn ghost small" data-pg="export">导出 JSON</button>
-          <button class="btn ghost small" data-nav="today">回到今天</button>
+          <button class="btn ghost small" data-nav="today">回今天</button>
         </div>
       </div>
       <div class="pg-hero">
@@ -337,21 +338,21 @@ ${repHtml}
       </div>
       <div class="pg-grid">
         <div class="card pg-panel">
-          <div class="section-title"><h2>下一步先做哪件</h2><p>按今日任务、到期复习、学科待办与未补录速记排优先级</p></div>
+          <div class="section-title"><h2>下一步先做哪件</h2><p data-ex>按今日任务、到期复习、学科待办与未补录速记排优先级</p></div>
           <div class="pg-sugs">${sugHtml}</div>
         </div>
         <div class="card pg-panel">
-          <div class="section-title"><h2>近 7 日速记节奏</h2><p>每天记了几条，一眼看出断没断</p></div>
+          <div class="section-title"><h2>近 7 日速记节奏</h2><p data-ex>每天记了几条，一眼看出断没断</p></div>
           <div class="pg-week">${bars}</div>
-          <p class="footnote">本周新增 ${s.week.notes} 条；卡点随手记，比事后回想省力。</p>
+          <p class="footnote" data-ex>本周新增 ${s.week.notes} 条；卡点随手记，比事后回想省力。</p>
         </div>
       </div>
       ${reportHtml}
-      <div class="section-title pg-sec-title"><h2>六科看板</h2><p>今日任务、课表进度、到期复习与必背记录；点「看学科」回本科页面</p></div>
+      <div class="section-title pg-sec-title"><h2>六科看板</h2><p data-ex>今日任务、课表进度、到期复习与必背记录；点「看学科」回本科页面</p></div>
       <div class="pg-subs">${subjHtml}</div>
       <div class="card pg-foot">
-        <div class="section-title"><h2>学情怎么用</h2><p>数据闭环：看 → 做 → 记 → 回看</p></div>
-        <div class="pg-steps">
+        <div class="section-title"><h2>学情怎么用</h2><p data-ex>数据闭环：看 → 做 → 记 → 回看</p></div>
+        <div class="pg-steps" data-ex>
           <div><i>1</i><b>看今日</b><span>六科里待收项最多的，先收一项再开新内容。</span></div>
           <div><i>2</i><b>接到课表</b><span>总览里把课表转成任务；做完任务在学科页对照考试栏。</span></div>
           <div><i>3</i><b>留回执</b><span>卡点立刻记学习速记；点「复制学习摘要」发回对话，按 study-backfill 补录并出周报。</span></div>

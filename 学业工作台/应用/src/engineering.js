@@ -1,8 +1,8 @@
 /* 守中致通 · 工程推进数据（build-engineering-status.mjs 生成，勿手改） */
 window.WB_ENGINEERING =
 {
-  "generatedAt": "2026-12-19",
-  "version": "5.0.0-M5D107",
+  "generatedAt": "2026-12-20",
+  "version": "5.0.0-M5D111",
   "gates": [
     {
       "id": "generated",
@@ -33,7 +33,7 @@ window.WB_ENGINEERING =
       "cmd": "node scripts/check-paths.mjs",
       "purpose": "代码与页面无盘符绝对路径、无退场路径",
       "fail": 0,
-      "warn": 112,
+      "warn": 113,
       "ok": true
     },
     {
@@ -504,6 +504,11 @@ window.WB_ENGINEERING =
   ],
   "decisions": [
     {
+      "date": "2026-12-20",
+      "title": "桌面启动自愈、解释层默认收起与功能短标签（M5D111）",
+      "decision": "桌面启动器只以本 `.app-profile` 的可见 Edge 窗口为成功，先清本 profile 无窗口残留再带 `?v=VERSION&app=1` 重试，失败才回退默认浏览器；解释小字统一加 `data-ex` 默认隐藏，由顶栏 `?`/键盘 `?` 切换、`Esc` 收起，输入态不抢键；功能按钮用短标签，完整说法进 `title`/`aria-label`；卡片页用「同板块」折叠索引做 Notion 式关联。本轮未出上线包、未部署。"
+    },
+    {
       "date": "2026-12-18",
       "title": "U-93 考试事实层进契约与预算、U-87 语文另册/英语 Welcome Unit 收口（M5D91）",
       "decision": "`content/exam/{format,contrast,tables}.json` 纳入 `validate-content` 计数（examFormat/examContrast/examTables）与 `examHashes`；`subtab.exam` 进模块契约，`content/exam/**` 进归属共享；`check-budget` 增 exam 分片单片 300000 B 上限。语文 taxonomy 必修下/选必 28 篇标 `supplementary` 归「另册（非必修上）」默认折叠，保留源；英语逻辑地图补 Welcome Unit 6 节（按教材原文实际小标题），`build-map.mjs` 英语按单元号固定编号（Welcome=0），旧节 id 不变；9 月课表同步 Welcome Unit。"
@@ -512,11 +517,6 @@ window.WB_ENGINEERING =
       "date": "2026-12-18",
       "title": "用户要求：完成既定任务后出上线包并在 GitHub 开源学业工作台（取消“开源发布不碰”）",
       "decision": "按用户 2026-12-18 指令，收口可完成的既定工程任务后由 `build-web.ps1 -WithHandoff` 生成本地现行上线包与上线交接；将 GitHub 仓库 Karl1003/gaozhong-system-engineering 设为公开，补 LICENSE 与开源说明，并做一次隐私/本机路径卫生核查；不执行线上部署（线上仍由用户明确发话才上传，每周最多一次）。"
-    },
-    {
-      "date": "2026-12-18",
-      "title": "P1 基底第一阶段：双核心进网格、归档休眠兼容与局部特征拆分（M5D90）",
-      "decision": "合入 20261218-P1第一阶段补丁，与 M5D88 重叠处逐处对齐而非整文件覆盖：config/bases.js 六套基底加 tier/feature（冷光核、苏维埃波 core；纸、台账、自然、牛皮 archived）；config/settings.js 派生 ACTIVE_BASES，设置网格只渲染 core，归档旧配置显示归档说明，保留 M5D88 的进场编排 42ms 文案；styles/app-inline.css 只追加 P1 台账表格与纸阅读局部块（保留 M5D88 动效改动）；styles/settings.css 采用自适应两核心网格与归档说明样式。"
     }
   ]
 };

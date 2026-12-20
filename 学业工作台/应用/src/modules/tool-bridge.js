@@ -3,60 +3,103 @@
 (function () {
   'use strict';
   function payload() {
-    var cs = getComputedStyle(document.body);
-    var base = (document.querySelector('.app') && document.querySelector('.app').dataset.base) || document.documentElement.dataset.base || 'coldlight';
-    var acc = (cs.getPropertyValue('--acc') || '#48d6b0').trim();
-    var acc2 = (cs.getPropertyValue('--acc2') || '#7fb8ff').trim();
-    var radius = base === 'soviet' ? '0px' : (base === 'paper' ? '2px' : (cs.getPropertyValue('--radius') || cs.getPropertyValue('--r') || '4px').trim());
-    var map = {
-      '--bg': '--bg', '--bg2': '--bg-soft', '--panel': '--card',
-      '--tx': '--text', '--tx2': '--text-soft', '--tx3': '--text-soft',
-      '--line': '--border', '--line2': '--border',
-      '--clay': '--primary', '--clay-strong': '--primary-deep',
-      '--amber': '--secondary', '--body': '--font-ui',
-      '--radius': '--radius', '--duo': '--duo'
+    var app = document.querySelector('.app');
+    var cs = getComputedStyle(app || document.body);
+    var base = (app && app.dataset.base) || document.documentElement.dataset.base || 'coldlight';
+    var rawTheme = (document.body.dataset.theme || document.documentElement.dataset.theme || '').toLowerCase();
+    var dark = rawTheme === 'night' || rawTheme === 'dark';
+    function pick(name, fb) {
+      var v = cs.getPropertyValue(name);
+      v = v ? v.trim() : '';
+      return v || fb || '';
+    }
+    var bg = pick('--bg', dark ? '#0d1117' : '#eff3f7');
+    var bg2 = pick('--bg2', 'color-mix(in srgb, ' + bg + ' 82%, ' + pick('--panel', bg) + ')');
+    var panel = pick('--panel', dark ? '#151a22' : '#ffffff');
+    var tx = pick('--tx', dark ? '#f0f3f7' : '#1c2026');
+    var tx2 = pick('--tx2', tx);
+    var tx3 = pick('--tx3', tx2);
+    var line = pick('--line', dark ? '#2a323d' : '#c9d2dc');
+    var line2 = pick('--line2', line);
+    var acc = pick('--acc', base === 'soviet' ? '#c92b1f' : '#48d6b0');
+    var acc2 = pick('--acc2', base === 'soviet' ? '#f4c84a' : '#7fb8ff');
+    var on = pick('--on', base === 'soviet' ? '#f7f0dd' : (dark ? '#06110f' : '#ffffff'));
+    var gold = base === 'soviet' ? pick('--sv-gold', '#c9952c') : acc2;
+    var goldHi = base === 'soviet' ? pick('--sv-gold-hi', '#f9dd86') : acc2;
+    var radius = base === 'soviet' ? '0px' : (base === 'paper' ? '2px' : pick('--radius', pick('--r', '4px')));
+    var vars = {
+      '--bg': bg,
+      '--bg-soft': bg2,
+      '--panel': panel,
+      '--card': panel,
+      '--tx': tx,
+      '--text': tx,
+      '--tx2': tx2,
+      '--text-soft': tx2,
+      '--tx3': tx3,
+      '--text-soft2': tx3,
+      '--line': line,
+      '--border': line,
+      '--line2': line2,
+      '--border-strong': line2,
+      '--acc': acc,
+      '--acc2': acc2,
+      '--on': on,
+      '--primary': acc,
+      '--primary-deep': acc,
+      '--primary-fill': acc,
+      '--primary-fill-deep': acc,
+      '--primary-fill-end': acc2,
+      '--primary-soft': 'color-mix(in srgb, ' + acc + ' 14%, transparent)',
+      '--primary-ink': on,
+      '--badge-text': on,
+      '--secondary': acc2,
+      '--secondary-deep': acc2,
+      '--secondary-fill': acc2,
+      '--secondary-fill-deep': acc2,
+      '--secondary-fill-end': acc2,
+      '--secondary-soft': 'color-mix(in srgb, ' + acc2 + ' 14%, transparent)',
+      '--gold': gold,
+      '--gold-hi': goldHi,
+      '--sv-gold': gold,
+      '--sv-gold-hi': goldHi,
+      '--clay': acc,
+      '--clay-strong': acc,
+      '--amber': acc2,
+      '--duo': 'linear-gradient(135deg, ' + acc + ', ' + acc2 + ')',
+      '--duo-deep': 'linear-gradient(135deg, ' + acc + ', ' + acc2 + ')',
+      '--duo-soft': 'color-mix(in srgb, ' + acc + ' 12%, transparent)',
+      '--danger': acc,
+      '--success': acc,
+      '--bw': base === 'soviet' ? '2px' : '1px',
+      '--radius': radius,
+      '--radius-card': 'calc(' + radius + ' * 1.1)',
+      '--radius-panel': 'calc(' + radius + ' * 1.35)',
+      '--radius-control': 'calc(' + radius + ' * .8)',
+      '--radius-chip': 'calc(' + radius + ' * .65)',
+      '--radius-pill': base === 'soviet' ? '0px' : '999px',
+      '--r': radius,
+      '--r-card': 'calc(' + radius + ' * 1.1)',
+      '--r-panel': 'calc(' + radius + ' * 1.35)',
+      '--r-control': 'calc(' + radius + ' * .8)',
+      '--r-chip': 'calc(' + radius + ' * .65)',
+      '--r-pill': base === 'soviet' ? '0px' : '999px',
+      '--card-2': 'color-mix(in srgb, ' + panel + ' 78%, ' + bg + ')',
+      '--card-soft': 'color-mix(in srgb, ' + panel + ' 85%, ' + bg + ')',
+      '--card-pure': panel,
+      '--shadow': base === 'soviet' ? 'none' : pick('--shadow', '0 8px 24px rgba(0,0,0,.25)'),
+      '--shadow-soft': '0 2px 10px rgba(0,0,0,.14)',
+      '--ring-track': 'color-mix(in srgb, ' + line + ' 60%, transparent)',
+      '--font-ui': pick('--body', pick('--font-body', cs.fontFamily || 'system-ui, sans-serif')),
+      '--font-display': pick('--display', pick('--fd', pick('--body', cs.fontFamily || 'system-ui, sans-serif'))),
+      '--font-mono': pick('--mono', pick('--f-mono', 'ui-monospace, monospace')),
+      '--f-sans': pick('--body', cs.fontFamily || 'system-ui, sans-serif'),
+      '--f-serif': pick('--display', pick('--fd', cs.fontFamily || 'serif')),
+      '--f-mono': pick('--mono', pick('--f-mono', 'ui-monospace, monospace')),
+      '--type-base': '14px',
+      '--type-leading': '1.65'
     };
-    var vars = {};
-    Object.keys(map).forEach(function (src) {
-      var v = cs.getPropertyValue(src);
-      if (v) vars[map[src]] = v.trim();
-    });
-    vars['--radius'] = radius;
-    vars['--radius-card'] = 'calc(' + radius + ' * 1.1)';
-    vars['--radius-panel'] = 'calc(' + radius + ' * 1.35)';
-    vars['--radius-control'] = 'calc(' + radius + ' * .8)';
-    vars['--radius-chip'] = 'calc(' + radius + ' * .65)';
-    vars['--radius-pill'] = '999px';
-    vars['--card-2'] = 'color-mix(in srgb, var(--card) 78%, var(--bg))';
-    vars['--card-soft'] = 'color-mix(in srgb, var(--card) 85%, var(--bg))';
-    vars['--card-pure'] = 'var(--card)';
-    vars['--border-strong'] = 'color-mix(in srgb, var(--border) 72%, var(--text))';
-    vars['--primary-soft'] = 'color-mix(in srgb, var(--primary) 14%, transparent)';
-    vars['--primary-deep'] = acc;
-    vars['--primary-fill'] = acc;
-    vars['--primary-fill-deep'] = acc;
-    vars['--primary-fill-end'] = acc2;
-    vars['--primary-ink'] = cs.getPropertyValue('--on') ? cs.getPropertyValue('--on').trim() : '#06110f';
-    vars['--badge-text'] = 'var(--primary-ink)';
-    vars['--secondary'] = acc2;
-    vars['--secondary-soft'] = 'color-mix(in srgb, var(--secondary) 14%, transparent)';
-    vars['--secondary-deep'] = acc2;
-    vars['--secondary-fill'] = acc2;
-    vars['--secondary-fill-deep'] = acc2;
-    vars['--duo'] = 'linear-gradient(135deg, ' + acc + ', ' + acc2 + ')';
-    vars['--duo-deep'] = 'linear-gradient(135deg, ' + acc + ', ' + acc2 + ')';
-    vars['--duo-soft'] = 'color-mix(in srgb, ' + acc + ' 12%, transparent)';
-    vars['--danger'] = acc;
-    vars['--success'] = acc;
-    vars['--shadow'] = cs.getPropertyValue('--shadow') ? cs.getPropertyValue('--shadow').trim() : '0 8px 24px rgba(0,0,0,.25)';
-    vars['--shadow-soft'] = '0 2px 10px rgba(0,0,0,.14)';
-    vars['--ring-track'] = 'color-mix(in srgb, var(--border) 60%, transparent)';
-    vars['--font-ui'] = cs.getPropertyValue('--font-body') || cs.fontFamily || 'system-ui, sans-serif';
-    vars['--font-display'] = cs.getPropertyValue('--fd') || vars['--font-ui'];
-    vars['--font-mono'] = cs.getPropertyValue('--f-mono') || 'ui-monospace, monospace';
-    vars['--type-base'] = '14px';
-    vars['--type-leading'] = '1.65';
-    return { type: 'wb-theme', theme: document.body.dataset.theme === 'dark' ? 'dark' : 'light', base: base, vars: vars };
+    return { type: 'wb-theme', theme: dark ? 'dark' : 'light', base: base, vars: vars };
   }
   function syncToolFrame(frame) {
     if (!frame) return;

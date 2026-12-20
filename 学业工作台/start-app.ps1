@@ -31,7 +31,9 @@ function Fail([string]$m) {
 function Test-App([string]$base, [int]$timeout = 6) {
     try {
         $r = Invoke-WebRequest ($base + '/.serve-root') -UseBasicParsing -TimeoutSec $timeout
-        return ($r.StatusCode -eq 200 -and $r.Content -match 'app')
+        $body = $r.Content
+        if ($body -is [byte[]]) { $body = [System.Text.Encoding]::UTF8.GetString($body) }
+        return ($r.StatusCode -eq 200 -and ([string]$body) -match 'app')
     } catch { return $false }
 }
 function Test-Port([int]$p) {
@@ -67,6 +69,88 @@ function Stop-OurServers {
     }
     return $killed
 }
+function Get-ProfileEdges([string]$prof) {
+    try {
+        return @(Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -and $_.CommandLine.Contains($prof) })
+    } catch { return @() }
+}
+function Get-ProfileWindow([string]$prof) {
+    $out = @()
+    foreach ($p in (Get-ProfileEdges $prof)) {
+        try {
+            $proc = Get-Process -Id $p.ProcessId -ErrorAction SilentlyContinue
+            if ($proc -and $proc.MainWindowHandle -ne 0) { $out += $proc }
+        } catch { }
+    }
+    return $out
+}
+function Show-ProfileWindow([string]$prof) {
+    $wins = @(Get-ProfileWindow $prof)
+    if ($wins.Count -eq 0) { return $false }
+    try {
+        if (-not ('WbWindow' -as [type])) {
+            Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public static class WbWindow {
+    [DllImport("user32.dll")] public static extern bool ShowWindowAsync(IntPtr hWnd, int nCmdShow);
+    [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
+}
+'@ -ErrorAction Stop
+        }
+        foreach ($w in $wins) {
+            $h = $w.MainWindowHandle
+            [void][WbWindow]::ShowWindowAsync($h, 9)
+            [void][WbWindow]::SetForegroundWindow($h)
+        }
+        return $true
+    } catch { return $false }
+}
+function Build-AppUrl([int]$p) {
+    $u = "http://127.0.0.1:$p/?app=1"
+    try {
+        $v = (Get-Content -LiteralPath (Join-Path $app 'VERSION') -Raw -ErrorAction Stop).Trim()
+        if ($v) { $u = "http://127.0.0.1:$p/?v=" + [uri]::EscapeDataString($v) + '&app=1' }
+    } catch { }
+    return $u
+}
+function Open-Workbench([string]$u, [string]$prof) {
+    $edge = @(
+        (Join-Path ${env:ProgramFiles} 'Microsoft\Edge\Application\msedge.exe'),
+        (Join-Path ${env:ProgramFiles(x86)} 'Microsoft\Edge\Application\msedge.exe')
+    ) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+    if (-not $edge) { return $false }
+    if (Show-ProfileWindow $prof) {
+        Say ('已切回已有窗口：' + $u)
+        return $true
+    }
+    $edgeArgs = @("--app=$u", "--user-data-dir=$prof", '--no-first-run', '--no-default-browser-check',
+        '--start-maximized', '--disable-session-crashed-bubble', '--disable-features=Translate')
+    foreach ($attempt in 1..2) {
+        if (Test-Path $prof) {
+            $own = Get-ProfileEdges $prof
+            if ($own.Count -gt 0 -and -not (Get-ProfileWindow $prof)) {
+                foreach ($o in $own) { try { Stop-Process -Id $o.ProcessId -Force -ErrorAction Stop } catch { } }
+                Start-Sleep -Milliseconds 450
+            }
+        }
+        try {
+            Start-Process -FilePath $edge -ArgumentList $edgeArgs | Out-Null
+        } catch {
+            Say ('Edge 启动异常：' + $_.Exception.Message)
+            continue
+        }
+        for ($i = 0; $i -lt 18; $i++) {
+            Start-Sleep -Milliseconds 250
+            if ((Get-ProfileWindow $prof).Count -gt 0) {
+                Say ('应用窗口已打开：' + $u)
+                return $true
+            }
+        }
+        Say ('Edge 未起窗口（第 ' + $attempt + ' 次）')
+    }
+    return $false
+}
 
 Say '—— 启动开始 ——'
 
@@ -92,8 +176,9 @@ if (-not $owned) {
         if ((Test-Port $port) -and (Test-App ('http://127.0.0.1:' + $port) 3)) { break }
         Start-Sleep -Milliseconds 500
     }
-    Start-Process ('http://127.0.0.1:' + $port + '/')
-    Say '已交给已运行的实例，浏览器已打开'
+    $url = Build-AppUrl $port
+    if (-not (Open-Workbench $url $profile)) { Start-Process $url; Say ('已用默认浏览器打开：' + $url) }
+    Say '已交给已运行的实例'
     exit 0
 }
 
@@ -138,33 +223,8 @@ try {
         Say ('静态服务就绪：' + $port)
     }
 
-    $url = "http://127.0.0.1:$port/"
-
-
-    $edge = @(
-        (Join-Path ${env:ProgramFiles} 'Microsoft\Edge\Application\msedge.exe'),
-        (Join-Path ${env:ProgramFiles(x86)} 'Microsoft\Edge\Application\msedge.exe')
-    ) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
-
-    # 不再用 CIM 查进程（一查就慢 1-2 秒）：Edge 同 profile 会自己复用实例，直接把地址丢给它
-    # 复用实例时新进程会立刻退出，退出码可能是空值，不能据此判失败；只有「非 0 退出且没有 Edge 在跑」才算失败
-    $opened = $false
-    if ($edge) {
-        $edgeArgs = @("--app=$url", "--user-data-dir=$profile", '--no-first-run', '--no-default-browser-check',
-            '--start-maximized', '--disable-session-crashed-bubble', '--disable-features=Translate')
-        foreach ($attempt in 1..2) {
-            try {
-                $p = Start-Process -FilePath $edge -ArgumentList $edgeArgs -PassThru
-                Start-Sleep -Milliseconds 900
-                $running = Get-Process msedge -ErrorAction SilentlyContinue
-                if (-not $p.HasExited) { $opened = $true; Say ('应用窗口已打开：' + $url); break }
-                if ($running -and ($p.ExitCode -eq $null -or $p.ExitCode -eq 0)) {
-                    $opened = $true; Say ('已交给在跑的 Edge 实例，应用窗口已打开'); break
-                }
-                Say ('Edge 未起窗口（第 ' + $attempt + ' 次）')
-            } catch { Say ('Edge 启动异常：' + $_.Exception.Message) }
-        }
-    }
+    $url = Build-AppUrl $port
+    $opened = Open-Workbench $url $profile
     if (-not $opened) { Start-Process $url; Say ('已用默认浏览器打开：' + $url) }
     $node = Resolve-Node
     if ($node -and -not (Test-Toolbox)) {

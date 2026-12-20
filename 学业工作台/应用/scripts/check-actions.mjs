@@ -86,7 +86,7 @@ for (const f of files) {
 console.log(`动作：页面发出 ${emitted.size} 个，登记 ${handled.size} 个；导航目标 ${emittedNav.size} 个`);
 
 /* 死按键：模板里的 <button> 必须带钩子——全局 data-* 委托，或同一文件里 closest('…')/querySelector('…') 命中 */
-const GLOBAL_HOOK = new Set(['data-action', 'data-nav', 'data-close', 'data-pane', 'data-base', 'data-accent', 'data-v', 'data-sw', 'data-seg', 'type']);
+const GLOBAL_HOOK = new Set(['data-action', 'data-nav', 'data-close', 'data-pane', 'data-base', 'data-v', 'data-sw', 'data-seg', 'type']);
 const globalHandles = new Set();
 for (const f of files) {
   if (/data\.js$/.test(f)) continue;

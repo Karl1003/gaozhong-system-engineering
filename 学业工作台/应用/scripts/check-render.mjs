@@ -2,7 +2,7 @@
    判据一：无 hash 打开 index.html，#view 必须有子节点（防 applyRoute 早退导致整页空白）。
    判据二：各主路径渲染出的可见文本里，不出现实体编号形态（卡片号/板块号/实验号/题号）。
    实体编号仍留在 data-* 与地址里作内部引用，这里只查屏幕上的字。 */
-import { execFileSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -66,15 +66,28 @@ const ROUTES = [
 let dumpSeq = 0;
 function dump(hash) {
   const profile = path.join(profileRoot, 'p' + process.pid + '-' + (dumpSeq++));
-  try {
-    return execFileSync(edge, [
-      '--headless=new', '--disable-gpu', '--no-first-run',
-      '--user-data-dir=' + profile, '--virtual-time-budget=6000', '--dump-dom',
-      base + hash
-    ], { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] });
-  } finally {
-    try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 3 }); } catch (err) { void err; }
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const outFile = path.join(profile, 'dom.html');
+    try {
+      fs.mkdirSync(profile, { recursive: true });
+      const fd = fs.openSync(outFile, 'w');
+      let status = 1;
+      try {
+        const r = spawnSync(edge, [
+          '--headless=new', '--disable-gpu', '--no-first-run',
+          '--user-data-dir=' + profile, '--virtual-time-budget=6000', '--dump-dom',
+          base + hash
+        ], { stdio: ['ignore', fd, 'ignore'] });
+        status = r.status;
+      } finally {
+        fs.closeSync(fd);
+      }
+      if (status === 0 && fs.statSync(outFile).size > 0) return fs.readFileSync(outFile, 'utf8');
+    } finally {
+      try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 3 }); } catch (err) { void err; }
+    }
   }
+  return '';
 }
 
 function visibleText(html) {

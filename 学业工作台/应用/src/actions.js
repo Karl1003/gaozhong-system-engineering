@@ -426,6 +426,26 @@ function handleAction(el){
     if (li) { li.classList.add('on'); li.scrollIntoView({ block: 'nearest', behavior: motionBehavior() }); }
     return;
   }
+  if (action === 'board-start') {
+    const cid = el.dataset.card || '';
+    if (!cid) return toast('这一块还没有卡片');
+    closeDrawer();
+    openCardPage(cid);
+    return;
+  }
+  if (action === 'board-add-task') {
+    const b = boardById(el.dataset.board || '');
+    if (!b) return toast('板块不存在');
+    const day = wbTodayKey();
+    const exists = state.tasks.find(t => !t.done && t.boardId === b.id && wbTaskDay(t) === day);
+    if (exists) { render(); return toast('这一块已在今日任务里'); }
+    const subject = SUBJECT_CODE_BY_NAME[b.subject] || '';
+    state.tasks.push({ id: 'b-' + Date.now().toString(36), title: '学「' + b.title + '」板块', subject: subject, boardId: b.id, cardId: '', method: '', minutes: (window.WBSettings && WBSettings.get().taskMinutes) || 15, note: '先过一遍知识卡，再决定是否看考法与工具', day: day, startedAt: 0, doneAt: 0, done: false });
+    saveTasks();
+    render();
+    toast('已排进今日任务');
+    return;
+  }
   if (action === 'open-board-page') { openBoardPage(el.dataset.id); return; }
   if (action === 'start-review') {
     if (!reviewStart()) toast('今天没有到期卡，去解行相应挑一张卡回看');

@@ -202,6 +202,17 @@
       "outputs": []
     },
     {
+      "id": "workbench.usability",
+      "name": "界面实用性与人性化专项",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../../本地AGENTS/.skills/workbench-usability/scripts/check-usability.mjs"
+      ],
+      "accept": "输出「check-usability：FAIL 0」",
+      "outputs": []
+    },
+    {
       "id": "workbench.evolve",
       "name": "自进化扫描",
       "kind": "generate",

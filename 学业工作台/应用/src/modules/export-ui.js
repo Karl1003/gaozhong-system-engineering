@@ -40,7 +40,7 @@
         var m = (window.__CARD_CONTENT__ || {})[bid] || [];
         res(m);
       };
-      s.onerror = function () { rej(new Error('卡片正文加载失败：' + bid)); };
+      s.onerror = function () { delete loading[bid]; s.remove(); rej(new Error('卡片正文加载失败：' + bid)); };
       (document.head || document.body).appendChild(s);
     });
     return loading[bid];
@@ -95,7 +95,7 @@
       var s = document.createElement('script');
       s.src = 'data/taxonomy/' + code + '.js';
       s.onload = function () { res((window.__TAXONOMY__ || {})[code] || null); };
-      s.onerror = function () { rej(new Error('教材目录加载失败：' + code)); };
+      s.onerror = function () { delete taxLoading[code]; s.remove(); rej(new Error('教材目录加载失败：' + code)); };
       (document.head || document.body).appendChild(s);
     });
     return taxLoading[code];
@@ -160,21 +160,22 @@
   }
 
   function ctxInfo() {
-    var h = location.hash || '';
-    var m = h.match(/^#card\/([^/?#]+)/);
-    if (m) {
-      var c = (D().cards || []).filter(function (x) { return x.id === m[1]; })[0];
+    var h = String(location.hash || '').replace(/^#\/?/, '').split(/[?#]/)[0];
+    var parts = h.split('/');
+    var kind = parts[0] || '';
+    var id = '';
+    try { id = decodeURIComponent(parts[1] || ''); } catch (e) { id = parts[1] || ''; }
+    if (kind === 'card' && id) {
+      var c = (D().cards || []).filter(function (x) { return x.id === id; })[0];
       if (c) return { kind: 'card', subject: c.subject, id: c.id, title: c.title || c.name || '单卡', label: '单卡' };
     }
-    m = h.match(/^#board\/([^/?#]+)/);
-    if (m) {
-      var b = boardsOf('').filter(function (x) { return x.id === m[1]; })[0];
+    if (kind === 'board' && id) {
+      var b = boardsOf('').filter(function (x) { return x.id === id; })[0];
       if (b) return { kind: 'board', subject: b.subject, id: b.id, title: b.title || '板块', label: '板块' };
     }
-    m = h.match(/^#subject\/([A-Z]{2})/);
-    if (m) {
+    if (kind === 'subject' && id) {
       var names = { YW: '语文', SX: '数学', YY: '英语', WL: '物理', HX: '化学', SW: '生物', LJ: '逻辑与思维' };
-      if (names[m[1]]) return { kind: 'subject', subject: names[m[1]], id: m[1], title: names[m[1]], label: '学科' };
+      if (names[id]) return { kind: 'subject', subject: names[id], id: id, title: names[id], label: '学科' };
     }
     return null;
   }
@@ -369,7 +370,7 @@
       '<label id="xp-card-row" class="off">卡号<input id="xp-card" placeholder="在卡片页打开可自动带入"></label>' +
       '<label>格式<select id="xp-format"><option value="html">单文件 HTML（离线可开）</option><option value="md">Markdown（可继续编辑）</option></select></label>' +
       '<div class="xp-actions"><button type="button" class="xp-go" id="xp-go">生成并下载</button><button type="button" class="xp-copy" id="xp-copy">复制 Markdown</button></div>' +
-      '<p class="xp-status" id="xp-status">在卡片、板块或学科页打开，可一键取走当前内容。</p>' +
+      '<p class="xp-status" id="xp-status">在卡片、板块或学科页打开可一键取走当前内容；其他页直接按学科 / 板块 / 教材 / 卡号取。</p>' +
       '</div>';
     document.body.appendChild(el);
 
@@ -540,9 +541,31 @@
     fab.innerHTML = '<span class="dock-ico">⤓</span><span class="dock-tx">取用</span>';
     fab.addEventListener('click', panel);
     dock.insertBefore(fab, dock.firstChild);
+    var syncFab = function () {
+      var has = !!ctxInfo();
+      fab.hidden = false;
+      var tx = fab.querySelector('.dock-tx');
+      if (tx) tx.textContent = has ? '取走本页' : '取用';
+      fab.title = has ? '取走当前页的卡片或板块（HTML / Markdown）' : '打开取用器：按学科 / 板块 / 教材 / 卡号取卡片';
+      fab.setAttribute('aria-label', has ? '打开取用器，取走当前页' : '打开取用器');
+      var panelEl = document.getElementById('wb-export-panel');
+      if (panelEl && panelEl.classList.contains('on') && typeof panelEl._applyCtx === 'function') panelEl._applyCtx(panelEl, true);
+    };
+    syncFab();
+    window.addEventListener('hashchange', function () { setTimeout(syncFab, 120); setTimeout(syncFab, 600); });
+    setTimeout(syncFab, 400);
   }
 
-  WB.exportUi = { mount: mount, open: panel, close: close, buildModel: buildModel, save: save, toMarkdown: toMarkdown };
+  function takeCard(id) {
+    var c = (D().cards || []).filter(function (x) { return x.id === id; })[0];
+    if (!c) return Promise.reject(new Error('没有这张卡：' + id));
+    return buildModelNow({ scope: 'card', subject: c.subject, card: c.id }).then(function (model) {
+      if (!model.cards.length) throw new Error('这张卡没有可导出的正文');
+      return save(model);
+    });
+  }
+
+  WB.exportUi = { mount: mount, open: panel, close: close, buildModel: buildModel, save: save, takeCard: takeCard, toMarkdown: toMarkdown };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 })(window.WB = window.WB || {});

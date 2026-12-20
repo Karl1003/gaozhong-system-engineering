@@ -8,7 +8,7 @@
    <section class="ui-scope" data-base="paper" data-theme="day">
    ------------------------------------------------------------
    十条基底（顺序即默认优先级，主力=默认值，不限制选择）
-   paper 纸·合 / claude / deepseek / gpt / gemini(后备)
+  现役：冷光 / 苏维埃波；旧纸/玻璃/台账/牛皮仅兼容旧值，AI 原生与自定义强调色已移除
    coldlight 冷光·合 / soviet / glass(暂留) / ledger / kraft(暂留)
    每条都有 day / night 两套令牌，令牌名固定，禁止别名。
    ============================================================ */
@@ -38,76 +38,6 @@
   --line:#3a3a3a; --acc:#e6e6e6; --acc2:#bdbdbd; --on:#111111;
   --r:2px; --bw:1px; --shadow:none;
   --grid:0; --halo:0; --fd:var(--f-serif); --mut:#1d1d1d;
-}
-
-/* ---------- 2. Claude 暖纸 ---------- */
-[data-base="claude"][data-theme="day"] {
-  --bg:#faf9f5; --panel:#fffefb; --tx:#1f1e1b; --tx2:#5c5a52; --tx3:#757268;
-  --line:#e3ded1; --acc:#c96442; --acc2:#3f6b5f; --on:#ffffff;
-  --r:10px; --bw:1px; --shadow:0 1px 2px rgba(60,50,30,.06);
-  --grid:0; --halo:0; --fd:var(--f-serif); --mut:#f4f0e6;
-}
-[data-base="claude"][data-theme="night"] {
-  --bg:#12100e; --panel:#1a1714; --tx:#f2ece4; --tx2:#c3b8ab; --tx3:#94897c;
-  --line:#332c26; --acc:#e0805f; --acc2:#7fa89b; --on:#1a120e;
-  --r:10px; --bw:1px; --shadow:0 4px 18px rgba(0,0,0,.30);
-  --grid:0; --halo:0; --fd:var(--f-serif); --mut:#241f1a;
-}
-
-/* ---------- 3. DeepSeek 深蓝 ---------- */
-[data-base="deepseek"][data-theme="day"] {
-  --bg:#f5f8ff; --panel:#ffffff; --tx:#16233a; --tx2:#5a6b8c; --tx3:#697283;
-  --line:#dbe4f5; --acc:#4d6bfe; --acc2:#2f9e8f; --on:#ffffff;
-  --r:8px; --bw:1px; --shadow:0 1px 2px rgba(40,60,110,.08);
-  --grid:0; --halo:0; --fd:var(--f-sans); --mut:#eaf0ff;
-}
-[data-base="deepseek"][data-theme="night"] {
-  --bg:#0b1220; --panel:#111a2c; --tx:#e8eeff; --tx2:#a8b7d6; --tx3:#7c8bad;
-  --line:#22304a; --acc:#8fa8ff; --acc2:#5fd3c0; --on:#0a0f1a;
-  --r:8px; --bw:1px; --shadow:0 4px 18px rgba(0,0,0,.32);
-  --grid:0; --halo:0; --fd:var(--f-sans); --mut:#17233a;
-}
-
-/* ---------- 4. ChatGPT 中性 ---------- */
-[data-base="gpt"][data-theme="day"] {
-  --bg:#f7f7f5; --panel:#ffffff; --tx:#202123; --tx2:#6b6b66; --tx3:#71716d;
-  --line:#e5e5e0; --acc:#10a17d; --acc2:#444444; --on:#ffffff;
-  --r:8px; --bw:1px; --shadow:0 1px 2px rgba(30,30,30,.06);
-  --grid:0; --halo:0; --fd:var(--f-sans); --mut:#efefec;
-}
-[data-base="gpt"][data-theme="night"] {
-  --bg:#121212; --panel:#1a1a1a; --tx:#ececec; --tx2:#b4b4ae; --tx3:#8a8a84;
-  --line:#2e2e2e; --acc:#3fd6ac; --acc2:#d0d0d0; --on:#0b1210;
-  --r:8px; --bw:1px; --shadow:0 4px 18px rgba(0,0,0,.30);
-  --grid:0; --halo:0; --fd:var(--f-sans); --mut:#222222;
-}
-
-/* ---------- 5. AI 原生·合（Claude/DeepSeek/GPT/Gemini 骨架合并，只换强调色） ---------- */
-[data-base="ainative"][data-theme="day"] {
-  --bg:#faf9f5; --panel:#fffefb; --tx:#1f1e1b; --tx2:#5c5a52; --tx3:#757268;
-  --line:#e3ded1; --acc:#c96442; --acc2:#3f6b5f; --on:#ffffff;
-  --r:10px; --bw:1px; --shadow:0 1px 2px rgba(60,50,30,.06);
-  --grid:0; --halo:0; --fd:var(--f-serif); --mut:#f4f0e6;
-}
-[data-base="ainative"][data-theme="night"] {
-  --bg:#12100e; --panel:#1a1714; --tx:#f2ece4; --tx2:#c3b8ab; --tx3:#94897c;
-  --line:#332c26; --acc:#e0805f; --acc2:#7fa89b; --on:#1a120e;
-  --r:10px; --bw:1px; --shadow:0 4px 18px rgba(0,0,0,.30);
-  --grid:0; --halo:0; --fd:var(--f-serif); --mut:#241f1a;
-}
-
-/* ---------- 5b. Gemini 柔光（后备；与 AI 原生同族，仅作旧值兼容） ---------- */
-[data-base="gemini"][data-theme="day"] {
-  --bg:#f6f4ff; --panel:#ffffff; --tx:#1f1b2e; --tx2:#5f5a78; --tx3:#716d84;
-  --line:#e4dff7; --acc:#7b5cff; --acc2:#e0703f; --on:#ffffff;
-  --r:12px; --bw:1px; --shadow:0 2px 10px rgba(90,70,160,.10);
-  --grid:0; --halo:.28; --fd:var(--f-sans); --mut:#f0ecff;
-}
-[data-base="gemini"][data-theme="night"] {
-  --bg:#100d1c; --panel:#171326; --tx:#eeeaff; --tx2:#b3aecb; --tx3:#817b9b;
-  --line:#2b2540; --acc:#a78bff; --acc2:#ff9a6b; --on:#0e0a18;
-  --r:12px; --bw:1px; --shadow:0 6px 22px rgba(0,0,0,.32);
-  --grid:0; --halo:.22; --fd:var(--f-sans); --mut:#1d1830;
 }
 
 /* ---------- 6. 冷光·合（极光 + HUD + 工程蓝图 + 维度层叠） ---------- */
@@ -434,25 +364,18 @@ html[data-base="coldlight"] .ans-ans { border-radius: var(--r); }
 html[data-base="coldlight"] :is(.subtable-frame,.tb-book,.subject-subtable-card,.flow .step,.chain-view,.face-sides>div,.face-dim,.build-tri-card,.build-human-item,.pr-source,.pr-toolbar,.pr-passage,.pr-opt,.pr-step,.pr-answer,.pr-result,.pr-side-card,.rec-card,.dash-mini,.tp-chain li,.tp-dossier,.tp-dimcard,.tp-matrix-wrap,.tp-item,.tp-edge,.tp-deep-sec,.logic-step,.logic-chain,.logic-level,.logic-panel,.logic-card-node,.pg-sug,.pg-empty,.pg-rmetrics>div,.pg-steps>div,.tool-group,.tool-embed,.kn-browse,.kn-node,.logic-entry,.logic-card,.tri-overview,.tri-rail) { border-radius: var(--r); }
 html[data-base="coldlight"] :is(.pr-tag,.pr-chip,.tp-chain-n,.tp-slot,.tp-tool-dot,.logic-branch,.logic-tag,.pg-badge,.pg-rsubs span,.fold-hint,.status-dot) { border-radius: 2px; }
 html[data-base="coldlight"] :is(.progress,.pg-meter,.pg-taskbar,.progress i,.pg-meter i) { border-radius: 0; }
-html[data-base="coldlight"] :is(.spine-nodes button,.subtable-stats span,.tb-sections button,.face-quote,.face-sides>div,.face-dim,.build-tri-card,.build-human-item,.logic-chain-node,.logic-l4,.logic-method,.logic-dir,.logic-panel-index,.pr-opt-key,.pr-select select,.pg-day i,.pg-day i b,.pg-steps i,.task .del,.plan-row .check,.rec-dots i,.dash-btn,.dash-grip,.qn-tag,.qn-kind,.qn-empty,.qn-file-pending,.qn-file-skip,.qn-att,.qn-thumb,.qn-file-ico,.qn-file-text pre,.plan-row,.rec-plan,.plan-empty,.plan-form input,.plan-form select,.tp-sym,.tp-more,.tp-cell,.tp-gapbox,.tp-toolbox,.tp-deep-gloss,.tp-gloss,.wb-seg,.wb-seg button,.wb-base,.wb-base.on::after,.wb-swatch,.wb-swatch.on::after,.wb-swatch--auto,.wb-note,.wb-btn,.wb-base-doc,.wb-preset,.wb-sw i,.wb-sw i::after) { border-radius: var(--r); }
-html[data-base="coldlight"] :is(.pg-day i b,.wb-preset i) { border-radius: 1px; }
 
 @media (prefers-reduced-motion: reduce) {
   [data-base="coldlight"] .page::after { animation: none; top: 30%; }
 }
 [data-base="coldlight"] .ui-card { position: relative; z-index: 1; }
 
-[data-base="gemini"] { position: relative; isolation: isolate; }
-[data-base="gemini"]:not(html) { overflow: clip; }
-[data-base="gemini"]::before {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
   background:
     radial-gradient(45% 32% at 12% 8%, color-mix(in srgb, var(--acc) 30%, transparent), transparent 70%),
     radial-gradient(40% 30% at 88% 22%, color-mix(in srgb, var(--acc2) 24%, transparent), transparent 70%);
   opacity: var(--halo);
 }
-html[data-base="gemini"]::before { position: fixed; }
-[data-base="gemini"] .ui-card { position: relative; z-index: 1; }
 
 [data-base="glass"] .ui-card {
   background: color-mix(in srgb, var(--panel) calc(var(--glass) * 100%), transparent);

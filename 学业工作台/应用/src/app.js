@@ -114,8 +114,8 @@ function openElement(z){
     ? `<div class="element-equations">${e.equations.map((q, i) => `<div class="equation-row"><i>${i + 1}</i><div><code>${esc(q.eq)}</code>${q.ionic ? `<em>${esc(q.ionic)}</em>` : `<small>${esc(q.ionicWhy)}</small>`}${q.pit ? `<small>${esc(q.pit)}</small>` : ''}</div></div>`).join('')}</div>`
     : '<p class="footnote">该元素在高中阶段不要求反应方程；这里不生成未核对的方程式。</p>';
   const relations = (e.relations || []).length
-    ? `<div class="element-chip-row">${e.relations.map(x => `<span>${esc(x)}</span>`).join('')}</div>`
-    : '<p class="footnote">暂无关联卡片。</p>';
+    ? `<h3>关联元素 / 化合物</h3><div class="element-chip-row">${e.relations.map(x => `<span>${esc(x)}</span>`).join('')}</div>`
+    : '';
   openDrawer(`
     <button class="close" data-action="close-drawer">关闭</button>
     <div class="element-detail" style="--cat:${c.color};--soft:${hexA(c.color,.14)}">
@@ -154,7 +154,6 @@ function openElement(z){
       ${species}
       <h3>常见反应与离子方程式</h3>
       ${equations}
-      <h3>关联元素 / 化合物</h3>
       ${relations}
       <div class="element-nav">
         <button data-action="element-step" data-z="${prev.z}">← ${prev.z} ${esc(prev.symbol)}</button>
@@ -303,7 +302,7 @@ function openPreview(url, label){
     <button class="close" data-action="close-drawer">关闭</button>
     <div class="kicker">工作台内预览 · ${esc(label || '')}</div>
     <div class="card" style="padding:0;overflow:hidden"><iframe src="${esc(url)}" title="${esc(label || '页内预览')}" style="width:100%;height:70vh;border:0;background:var(--card)" loading="eager"></iframe></div>
-    <p class="footnote">同一外壳内呈现；需要单独窗口时用下方按钮。</p>
+    <p data-ex class="footnote">同一外壳内呈现；需要单独窗口时用下方按钮。</p>
     <div class="actions"><button class="btn ghost small" data-action="open-url-raw" data-url="${esc(url)}">单独打开</button></div>
   `);
 }
@@ -541,7 +540,7 @@ function taxStatusLabel(status){
 }
 function textbookTreeHtml(code){
   const tx = TAXONOMY[code];
-  if (!tx) return `<div class="card"><div class="kicker">课本目录</div><h3>正在读取本科教材索引</h3><p class="footnote">按册、章、节懒加载；读完自动出现。</p></div>`;
+  if (!tx) return `<div class="card"><div class="kicker">课本目录</div><h3>正在读取本科教材索引</h3><p data-ex class="footnote">按册、章、节懒加载；读完自动出现。</p></div>`;
   const tb = tx.textbook || {};
   const books = tb.books || [];
   const unmapped = tb.unmapped || [];
@@ -614,9 +613,22 @@ function cardBodyHtml(c, item, loaded){
   if(!loaded){
     return `<div class="card" style="grid-column:1/-1"><div class="kicker">正文</div><h3>正文加载中</h3><p class="footnote">正在读取本板块的只读卡片正文；离线与线上都应可用。</p></div>`;
   }
-  if(!item){
+  const norm = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  if (!item) {
     return `<div class="card" style="grid-column:1/-1"><div class="kicker">正文</div><h3>正文待补</h3><p class="footnote">这张卡还没有进入本板块正文包；先用「查看原文」看教材条目，或回到板块页看其他卡与考试栏。</p></div>`;
   }
+  const posRows = [
+    ['学科', item.subject || c.subject],
+    ['板块', item.board || c.board],
+    ['上位', item.oldBig],
+    ['中位', item.oldMid],
+    ['层级', item.level]
+  ].filter(r => norm(r[1]));
+  const termRows = [
+    ['英文', (item.term || {}).en],
+    ['缩写', (item.term || {}).abbr],
+    ['说明', (item.term || {}).src]
+  ].filter(r => norm(r[1]));
   return `
     <div class="card" style="grid-column:1/-1">
       <div class="kicker">定义</div>
@@ -624,10 +636,10 @@ function cardBodyHtml(c, item, loaded){
       <p style="line-height:1.9;color:var(--tx2);margin:0">${cardText(item.definition)}</p>
       <p class="footnote" style="margin-top:10px">来源：教材原文 · V5.1.4 · ${esc(item.textbook || c.board)}</p>
     </div>
-    <div class="card"><div class="kicker">知识位置</div><div class="mini"><div class="mini-row"><span>学科</span><b>${esc(item.subject || c.subject)}</b></div><div class="mini-row"><span>板块</span><b>${esc(item.board || c.board)}</b></div><div class="mini-row"><span>上位</span><b>${esc(item.oldBig || '—')}</b></div><div class="mini-row"><span>中位</span><b>${esc(item.oldMid || '—')}</b></div><div class="mini-row"><span>层级</span><b>${esc(item.level || '—')}</b></div></div></div>
-    <div class="card"><div class="kicker">术语</div><div class="mini"><div class="mini-row"><span>英文</span><b>${esc((item.term||{}).en || '—')}</b></div><div class="mini-row"><span>缩写</span><b>${esc((item.term||{}).abbr || '—')}</b></div><div class="mini-row"><span>说明</span><b>${esc((item.term||{}).src || '—')}</b></div></div></div>
-    <div class="card" style="grid-column:1/-1"><div class="kicker">考法</div><p style="line-height:1.9;color:var(--tx2);margin:0">${cardText(item.exam)}</p></div>
-    <div class="card" style="grid-column:1/-1"><div class="kicker">知识位置说明</div><p style="line-height:1.9;color:var(--tx2);margin:0">${cardText(item.position)}</p></div>`;
+    ${posRows.length ? `<div class="card"><div class="kicker">知识位置</div><div class="mini">${posRows.map(r => `<div class="mini-row"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}</div></div>` : ''}
+    ${termRows.length ? `<div class="card"><div class="kicker">术语</div><div class="mini">${termRows.map(r => `<div class="mini-row"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}</div></div>` : ''}
+    ${norm(item.exam) ? `<div class="card" style="grid-column:1/-1"><div class="kicker">考法</div><p style="line-height:1.9;color:var(--tx2);margin:0">${cardText(item.exam)}</p></div>` : ''}
+    ${norm(item.position) ? `<div class="card" style="grid-column:1/-1"><div class="kicker">知识位置说明</div><p style="line-height:1.9;color:var(--tx2);margin:0">${cardText(item.position)}</p></div>` : ''}`;
 }
 
 function openCardPage(id){
@@ -666,21 +678,19 @@ function renderRight(){
     knowledge: `<div class="card"><h3>解行相应</h3><div class="mini"><div class="mini-row"><span>本科视图</span><b>${COUNT.views}</b></div><div class="mini-row"><span>板块</span><b>${COUNT.boards}</b></div><div class="mini-row"><span>化学工具</span><b>元素周期 · ${PERIODIC.elements.length}</b></div><div class="mini-row"><span>考试栏</span><b>答题格式 · 考点辨析</b></div><div class="mini-row"><span>断链</span><b><span class="status-dot"></span> 0</b></div></div></div>`,
     subject: `<div class="card"><h3>${esc(SUBJECT_CODE[state.subjectPage]||'学科')}</h3><div class="mini"><div class="mini-row"><span>板块</span><b>${subjectBoards(state.subjectPage).length}</b></div><div class="mini-row"><span>卡片</span><b>${subjectBoards(state.subjectPage).reduce((n,b)=>n+(b.count||0),0)}</b></div><div class="mini-row"><span>考法</span><b>看考试栏</b></div></div></div>`,
     card: `<div class="card"><h3>${esc((cardById(state.cardPage)||{}).title||'卡片')}</h3><div class="mini"><div class="mini-row"><span>上属学科</span><b>${esc((cardById(state.cardPage)||{}).subject||'—')}</b></div><div class="mini-row"><span>所属板块</span><b>${esc((cardById(state.cardPage)||{}).board||'—')}</b></div><div class="mini-row"><span>所在区</span><b>解行相应</b></div></div></div>`,
-    board: `<div class="card"><h3>${esc((boardById(state.boardPage)||{}).title||'板块')}</h3><div class="mini"><div class="mini-row"><span>卡片</span><b>${boardPageCards(state.boardPage).length}</b></div><div class="mini-row"><span>考法</span><b>看学科考试栏</b></div><div class="mini-row"><span>上属学科</span><b>${esc((boardById(state.boardPage)||{}).subject||'—')}</b></div></div></div>`,
+    board: (() => { const b = boardById(state.boardPage) || {}; const cards = boardPageCards(state.boardPage); const rev = state.review || {}; const day = wbTodayKey(); const st = c => { const r = rev[c.id]; if (!r) return 'new'; return (r.again === day || (r.due && r.due <= day)) ? 'due' : 'seen'; }; const seen = cards.filter(c => st(c) === 'seen').length; const due = cards.filter(c => st(c) === 'due').length; const next = cards.find(c => st(c) === 'due') || cards.find(c => st(c) === 'new') || cards[0]; return `<div class="card"><h3>${esc(b.title || '板块')}</h3><div class="mini"><div class="mini-row"><span>已学</span><b>${seen}/${cards.length}</b></div><div class="mini-row"><span>今日到期</span><b>${due}</b></div><div class="mini-row"><span>建议起点</span><b>${esc((next || {}).title || '—')}</b></div><div class="mini-row"><span>上属学科</span><b>${esc(b.subject || '—')}</b></div></div></div>`; })(),
     missing: `<div class="card"><h3>找不到</h3><div class="mini"><div class="mini-row"><span>原因</span><b>${esc(state.missingWhy||'地址认不出')}</b></div><div class="mini-row"><span>地址</span><b>${esc(state.missingHash||'—')}</b></div></div></div>`,
     toolbox: `<div class="card"><h3>巧传成范</h3><div class="mini"><div class="mini-row"><span>工具</span><b>${COUNT.tools} · 可悬浮</b></div><div class="mini-row"><span>组</span><b>${(WB.toolGroupSeq ? WB.toolGroupSeq(DATA.tools && DATA.tools.groups).length : 0)} 业务组（含入口）</b></div><div class="mini-row"><span>知识</span><b>${COUNT.views} 本科视图归解行相应</b></div><div class="mini-row"><span>原则</span><b>只读调用</b></div></div></div>`,
     build: `<div class="card"><h3>法依程式</h3><div class="mini"><div class="mini-row"><span>面板</span><b>${COUNT.buildPanes}</b></div><div class="mini-row"><span>tab</span><b>3</b></div><div class="mini-row"><span>表</span><b>${COUNT.buildTables}</b></div></div></div>`,
     status: `<div class="card"><h3>健康</h3><div class="mini"><div class="mini-row"><span>断链</span><b><span class="status-dot"></span> 0</b></div><div class="mini-row"><span>计数</span><b>${COUNT.buildTables}</b></div><div class="mini-row"><span>内容债</span><b style="color:var(--amber)">剩余 ${DATA.contentDebt?.totals?.noProv ?? 0} 条</b></div></div></div>`,
-    periodic: `<div class="card"><h3>元素周期</h3><div class="mini"><div class="mini-row"><span>元素</span><b>${PERIODIC.elements.length}</b></div><div class="mini-row"><span>高中重点</span><b>${PERIODIC.elements.filter(e=>e.focus).length}</b></div><div class="mini-row"><span>快速打开</span><b>H · C · O · Fe · Cu</b></div></div></div>`
+    periodic: `<div class="card"><h3>元素周期</h3><div class="mini"><div class="mini-row"><span>元素</span><b>${PERIODIC.elements.length}</b></div><div class="mini-row"><span>高中重点</span><b>${PERIODIC.elements.filter(e=>e.focus).length}</b></div><div class="mini-row"><span>快速打开</span><b>H · C · O · Fe · Cu</b></div></div></div>`,
+    topic: `<div class="card"><h3>专题</h3><div class="mini"><div class="mini-row"><span>组织</span><b>六科专题 · 按板块聚合</b></div><div class="mini-row"><span>内容</span><b>逻辑链 / 方法 / 工具边</b></div><div class="mini-row"><span>入口</span><b>点专题卡进入</b></div></div></div>`,
+    labkit: `<div class="card"><h3>实验室与模型</h3><div class="mini"><div class="mini-row"><span>实验台</span><b>物理 · 化学 · 生物</b></div><div class="mini-row"><span>模型工具</span><b>函数 / 公式 / 几何</b></div><div class="mini-row"><span>入口</span><b>实验目录与模型工具</b></div></div></div>`,
+    figures: `<div class="card"><h3>配图库</h3><div class="mini"><div class="mini-row"><span>筛选</span><b>学科 · 搜索</b></div><div class="mini-row"><span>使用</span><b>点图看大图与说明</b></div><div class="mini-row"><span>范围</span><b>按学科与章节归档</b></div></div></div>`,
+    map: `<div class="card"><h3>逻辑地图</h3><div class="mini"><div class="mini-row"><span>层级</span><b>学科 · 章 · 节</b></div><div class="mini-row"><span>操作</span><b>点节点逐层展开</b></div><div class="mini-row"><span>对应</span><b>解行相应章节</b></div></div></div>`
   };
-  document.getElementById('rightRail').innerHTML = `
-    ${map[state.view] || map.today}
-    <div class="card"><h3>快捷</h3><div class="quick">
-      <button data-nav="progress"><span>学情</span><span>◎</span></button>
-      <button data-action="open-knowledge"><span>解行相应</span><span>↗</span></button>
-      <button data-action="open-toolbox"><span>巧传成范</span><span>↗</span></button>
-      <button data-action="open-build"><span>法依程式</span><span>↗</span></button>
-    </div></div>`;
+  document.getElementById('rightRail').innerHTML = `${map[state.view] || ''}`;
+  document.getElementById('rightRail').hidden = !map[state.view];
 }
 
 let lastRenderedView = null;
@@ -700,13 +710,10 @@ function unmountCurrentModule(host){
 function boardModuleCtx(){
   const id = state.boardPage || '';
   const b = boardById(id) || null;
-  return {
-    id: id,
-    board: b,
-    cards: b ? boardPageCards(b.id) : [],
-    subjectCode: b ? (SUBJECT_CODE_BY_NAME[b.subject] || '') : '',
-    boards: DATA.boards.boards
-  };
+  const cards = b ? boardPageCards(b.id) : [];
+  const today = wbTodayKey();
+  const linked = b ? state.tasks.find(t => !t.done && t.boardId === b.id && wbTaskDay(t) === today) : null;
+  return { id, board: b, cards, subjectCode: b ? (SUBJECT_CODE_BY_NAME[b.subject] || '') : '', boards: DATA.boards.boards, review: state.review || {}, today, linkedTask: linked ? { id: linked.id, title: linked.title } : null, templateLabel: b ? (TEMPLATE_LABEL[b.template] || '') : '' };
 }
 function moduleCtx(){
   const knowledgeCounts = ((DATA.manifest.products || []).find(p => p.id === 'knowledge') || {}).counts || {};
@@ -906,8 +913,8 @@ function openMethod(id, taskId){
     ${task ? `<div class="hit-card"><div class="kicker">当前任务 · ${task.done ? '已完成' : '进行中'}</div><b>${esc(task.title)}</b><small>${task.minutes || 15} 分钟 · 方法走完再回来收口</small><div class="actions" style="margin-top:6px"><button class="btn ghost small" data-action="back-today">返回今日</button>${task.done ? '' : `<button class="btn small" data-action="task-done" data-task="${esc(task.id)}">完成这项任务</button>`}</div></div>` : ''}
     <h3>什么时候用</h3><p>${esc(m.when)}</p>
     <h3>步骤</h3><ol>${(m.steps || []).map(s => `<li>${esc(s)}</li>`).join('')}</ol>
-    <h3>失效条件</h3><p>${esc(m.failure || '未登记；使用时补一条反例。')}</p>
-    <h3>出处 / 路由</h3><p>${esc(m.source || '本机方法注册表')} · <code>${esc(m.route || '')}</code></p>
+    ${m.failure ? `<h3>失效条件</h3><p>${esc(m.failure)}</p>` : ''}
+    <h3>出处 / 路由</h3><p>${esc(m.source || '本机方法注册表')}${m.route ? ` · <code>${esc(m.route)}</code>` : ''}</p>
     <div class="actions"><button class="btn" data-action="use-method" data-id="${esc(m.id)}">记一次</button><button class="btn ghost" data-action="method-to-task" data-id="${esc(m.id)}">接到今日任务</button>${task && !task.done ? `<button class="btn ghost" data-action="task-done" data-task="${esc(task.id)}">完成当前任务</button>` : ''}</div>
   `);
 }
@@ -984,7 +991,7 @@ function openShortcutManager(){
     <button class="close" data-action="close-drawer">关闭</button>
     <div class="kicker">总览 · 自定义</div>
     <h2>固定快捷</h2>
-    <p>只把真正要用的入口放到总览。产品、六科、知识板块、工具和法依程式板块都可以单独开关，不改动原页面。</p>
+    <p data-ex>只把真正要用的入口放到总览。产品、六科、知识板块、工具和法依程式板块都可以单独开关，不改动原页面。</p>
     <div class="pin-manager-summary"><b id="pinManagerCount">${state.pins.length}</b> 项已固定在总览</div>
     <div class="pin-group"><div class="pin-group-head"><h3>三个产品</h3><span>产品级入口</span></div><div class="pin-group-grid">${productRows}</div></div>
     <div class="pin-group"><div class="pin-group-head"><h3>解行相应 · ${COUNT.boards} 板块</h3><span>知识板块 · ${COUNT.boards}</span></div>${knowledgeGroups}</div>
@@ -1001,7 +1008,7 @@ function openBoard(id, hitCardId, taskId){
   const boardCards = (DATA.cards || []).filter(c => c.bid === id);
   const cardChips = boardCards.slice(0, 12).map(c => `<button data-action="open-card" data-board="${esc(id)}" data-card="${esc(c.id)}" data-task="${esc(taskId || '')}">${esc(c.title)}</button>`).join('');
   const taskHtml = task ? `<div class="hit-card"><div class="kicker">当前任务 · ${task.done ? '已完成' : '进行中'}</div><b>${esc(task.title)}</b><small>${task.minutes || 15} 分钟 · 卡片看完后回到这里收口</small><div class="actions" style="margin-top:6px"><button class="btn ghost small" data-action="back-today">返回今日</button>${task.done ? '' : `<button class="btn small" data-action="task-done" data-task="${esc(task.id)}">完成这项任务</button>`}</div></div>` : '';
-  const hitCardHtml = hitCard ? `<div class="hit-card"><div class="kicker">知识卡 · ${esc(hitCard.subject)}</div><b>${esc(hitCard.title)}</b><small>${esc(hitCard.id)} · ${esc(hitCard.board)}</small><div class="actions" style="margin-top:6px"><button class="btn small" data-action="open-card-page" data-id="${esc(hitCard.id)}">打开这张卡</button>${task && !task.done ? `<button class="btn ghost small" data-action="task-done" data-task="${esc(task.id)}">完成当前任务</button>` : ''}</div></div>` : '';
+  const hitCardHtml = hitCard ? `<div class="hit-card"><div class="kicker">知识卡 · ${esc(hitCard.subject)}</div><b>${esc(hitCard.title)}</b><small>所属板块 · ${esc(hitCard.board)}</small><div class="actions" style="margin-top:6px"><button class="btn small" data-action="open-card-page" data-id="${esc(hitCard.id)}">打开这张卡</button>${task && !task.done ? `<button class="btn ghost small" data-action="task-done" data-task="${esc(task.id)}">完成当前任务</button>` : ''}</div></div>` : '';
   const primary = shadowUrl
     ? (route === 'canonical'
       ? `<button class="btn" data-action="open-url" data-url="${esc(shadowUrl)}">打开新版</button><button class="btn ghost" data-action="open-knowledge">在解行相应打开</button>`
@@ -1014,13 +1021,13 @@ function openBoard(id, hitCardId, taskId){
     <div class="hero-meta"><span class="pill blue">${esc(b.subject)}</span><span class="pill">${esc(TEMPLATE_LABEL[b.template] || b.template)}</span><span class="pill">${b.count} 卡</span><span class="pill">${esc(STATUS_LABEL[b.status] || b.status)}</span></div>
     ${taskHtml}
     ${hitCardHtml}
-    <h3>本板块知识卡</h3><p>先选一张卡，再把它送进巧传成范；今日任务不会被切走。${boardCards.length > 12 ? `这里列前 12 张，其余用顶部搜索直达（共 ${boardCards.length} 张）。` : `共 ${boardCards.length} 张。`}</p>
+    <h3>本板块知识卡</h3><p>先选一张卡，下方会出现「打开这张卡」直进正文；今日任务不会被切走。${boardCards.length > 12 ? `这里列前 12 张，完整列表与筛选进板块页（共 ${boardCards.length} 张）。` : `共 ${boardCards.length} 张。`}</p>
     <div class="kind-tabs">${cardChips || '<span class="footnote">本板块暂无可列卡片。</span>'}</div>
     <h3>承载方式</h3><p>${esc(TEMPLATE_LABEL[b.template] || b.template)}：${b.template==='concept'?'定义、内涵/外延、判定、关系、反例。':b.template==='reading'?'文本类型、结构、证据、题型。':b.template==='writing'?'审题、结构、论证、语言、修改。':b.template==='experiment'?'目的、原理、器材、步骤、现象、误差。':b.template==='problem'?'题型识别、解法、错因、变式。':'方法步骤、适用、失效、反例。'}</p>
     <div class="actions">${primary}<button class="btn ghost" data-action="open-board-page" data-id="${esc(b.id)}">进入板块页</button><button class="btn ghost" data-action="method-from-board" data-id="${esc(b.id)}">用方法拆这个板块</button>${pinToggleHtml('b:'+b.id)}</div>
     <details class="board-advanced">
       <summary>高级 · 内容版本</summary>
-      <p class="footnote">内容版本已统一：同一份板块与卡片只有本页这一处，不再有影子副本可切。</p>
+      <p data-ex class="footnote">内容版本已统一：同一份板块与卡片只有本页这一处，不再有影子副本可切。</p>
     </details>
   `);
 }
@@ -1318,10 +1325,8 @@ if (bootDone) {
 }
 const qMethod = new URLSearchParams(location.search).get('m');
 if (qMethod && methodById(qMethod)) openMethod(qMethod);
-
 if (/^#\/?settings$/.test(location.hash)) {
-  let settingsTries = 0;
-  const settingsTimer = setInterval(() => {
+  let settingsTries = 0; const settingsTimer = setInterval(() => {
     if (window.WBSettings && window.WBSettings.ready) {
       clearInterval(settingsTimer);
       try { history.replaceState(null, '', location.pathname + location.search + '#today'); } catch(e){}

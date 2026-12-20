@@ -56,142 +56,6 @@
         ]
       }
     },
-    "claude": {
-      "name": "Claude 暖纸",
-      "family": "ai-native",
-      "status": "入册",
-      "day": {
-        "bg": "#faf9f5",
-        "panel": "#fffefb",
-        "tx": "#1f1e1b",
-        "tx2": "#5c5a52",
-        "tx3": "#8b887c",
-        "line": "#e3ded1",
-        "acc": "#c96442",
-        "acc2": "#3f6b5f",
-        "on": "#ffffff",
-        "r": 10,
-        "bw": 1,
-        "shadow": "0 1px 2px rgba(60,50,30,.06)"
-      },
-      "night": {
-        "bg": "#12100e",
-        "panel": "#1a1714",
-        "tx": "#f2ece4",
-        "tx2": "#c3b8ab",
-        "tx3": "#94897c",
-        "line": "#332c26",
-        "acc": "#e0805f",
-        "acc2": "#7fa89b",
-        "on": "#1a120e",
-        "r": 10,
-        "bw": 1,
-        "shadow": "0 4px 18px rgba(0,0,0,.30)"
-      },
-      "params": {}
-    },
-    "deepseek": {
-      "name": "DeepSeek 深蓝",
-      "family": "ai-native",
-      "status": "入册",
-      "day": {
-        "bg": "#f5f8ff",
-        "panel": "#ffffff",
-        "tx": "#16233a",
-        "tx2": "#5a6b8c",
-        "tx3": "#8b97ad",
-        "line": "#dbe4f5",
-        "acc": "#4d6bfe",
-        "acc2": "#2f9e8f",
-        "on": "#ffffff",
-        "r": 8,
-        "bw": 1,
-        "shadow": "0 1px 2px rgba(40,60,110,.08)"
-      },
-      "night": {
-        "bg": "#0b1220",
-        "panel": "#111a2c",
-        "tx": "#e8eeff",
-        "tx2": "#a8b7d6",
-        "tx3": "#7c8bad",
-        "line": "#22304a",
-        "acc": "#8fa8ff",
-        "acc2": "#5fd3c0",
-        "on": "#0a0f1a",
-        "r": 8,
-        "bw": 1,
-        "shadow": "0 4px 18px rgba(0,0,0,.32)"
-      },
-      "params": {}
-    },
-    "gpt": {
-      "name": "ChatGPT 中性",
-      "family": "ai-native",
-      "status": "入册",
-      "day": {
-        "bg": "#f7f7f5",
-        "panel": "#ffffff",
-        "tx": "#202123",
-        "tx2": "#6b6b66",
-        "tx3": "#9a9a94",
-        "line": "#e5e5e0",
-        "acc": "#10a37f",
-        "acc2": "#444444",
-        "on": "#ffffff",
-        "r": 8,
-        "bw": 1,
-        "shadow": "0 1px 2px rgba(30,30,30,.06)"
-      },
-      "night": {
-        "bg": "#121212",
-        "panel": "#1a1a1a",
-        "tx": "#ececec",
-        "tx2": "#b4b4ae",
-        "tx3": "#8a8a84",
-        "line": "#2e2e2e",
-        "acc": "#3fd6ac",
-        "acc2": "#d0d0d0",
-        "on": "#0b1210",
-        "r": 8,
-        "bw": 1,
-        "shadow": "0 4px 18px rgba(0,0,0,.30)"
-      },
-      "params": {}
-    },
-    "gemini": {
-      "name": "Gemini 柔光",
-      "family": "ai-native",
-      "status": "后备",
-      "day": {
-        "bg": "#f6f4ff",
-        "panel": "#ffffff",
-        "tx": "#1f1b2e",
-        "tx2": "#5f5a78",
-        "tx3": "#8f8aa6",
-        "line": "#e4dff7",
-        "acc": "#7b5cff",
-        "acc2": "#e0703f",
-        "on": "#ffffff",
-        "r": 12,
-        "bw": 1,
-        "shadow": "0 2px 10px rgba(90,70,160,.10)"
-      },
-      "night": {
-        "bg": "#100d1c",
-        "panel": "#171326",
-        "tx": "#eeeaff",
-        "tx2": "#b3aecb",
-        "tx3": "#817b9b",
-        "line": "#2b2540",
-        "acc": "#a78bff",
-        "acc2": "#ff9a6b",
-        "on": "#0e0a18",
-        "r": 12,
-        "bw": 1,
-        "shadow": "0 6px 22px rgba(0,0,0,.32)"
-      },
-      "params": {}
-    },
     "coldlight": {
       "name": "冷光·合",
       "family": "cold",
@@ -514,7 +378,7 @@
       "theme": "day"
     },
     "K6": {
-      "base": "gpt",
+      "base": "coldlight",
       "theme": "day"
     },
     "K7": {
@@ -530,11 +394,11 @@
       "theme": "night"
     },
     "T2": {
-      "base": "deepseek",
+      "base": "coldlight",
       "theme": "day"
     },
     "T3": {
-      "base": "claude",
+      "base": "coldlight",
       "theme": "day"
     },
     "T4": {

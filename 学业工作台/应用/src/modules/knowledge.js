@@ -305,7 +305,7 @@
             ${(m.useIn || []).length ? `<div class="kicker">什么时候用</div><ul>${m.useIn.map(u => `<li>${e(u)}</li>`).join('')}</ul>` : ''}
             ${(m.steps || []).length ? `<div class="kicker">照做步骤</div><ol class="kn-msteps">${m.steps.map(s => `<li>${e(s)}</li>`).join('')}</ol>` : ''}
             ${m.failure ? `<p class="footnote">避坑：${e(m.failure)}</p>` : ''}
-            <button class="btn ghost small" data-action="open-kn-method" data-code="${e(subj.code)}" data-id="${e(m.id)}">看完整方法 →</button>
+            <button class="btn ghost small" data-action="open-kn-method" data-code="${e(subj.code)}" data-id="${e(m.id)}">方法 →</button>
           </div>
         </details>`).join('')}</div></div>`
       : '';
@@ -314,7 +314,7 @@
     const studyActs = [
       reciteHit ? `<button class="btn small" data-action="open-recite" data-title="${encodeURIComponent(reciteHit.title)}">背《${e(reciteHit.title)}》</button>` : '',
       `<a class="btn ${reciteHit ? 'ghost' : ''} small" href="#subject/${e(subj.code)}/exam">查本节考法</a>`,
-      firstBoard ? `<button class="btn ghost small" data-action="open-board-page" data-id="${e(firstBoard)}">看本节板块卡</button>` : '',
+      firstBoard ? `<button class="btn ghost small" data-action="open-board-page" data-id="${e(firstBoard)}">板块卡</button>` : '',
       `<a class="btn ghost small" href="#subject/${e(subj.code)}/textbook">看教材原文</a>`
     ].filter(Boolean).join('');
     const studyHint = reciteHit
@@ -370,7 +370,7 @@
     return `
     <details class="card own-map">
       <summary class="own-head"><span class="pill blue">归属 · 四层</span><span class="pill">工作台 › 区 › 学科 › 板块 › 卡与图</span><span class="fold-hint" aria-hidden="true"></span></summary>
-      <p class="footnote" style="margin:8px 0 12px">从上往下看：一个总装面，管三个区；解行相应这个区里是学科，学科里是板块，板块下是卡、配图与资源。从下往上走：任一课程页顶部的面包屑都能逐级退回这里。这里只管归属，不重复正文。</p>
+      <p class="footnote" data-ex style="margin:8px 0 12px">从上往下看：一个总装面，管三个区；解行相应这个区里是学科，学科里是板块，板块下是卡、配图与资源。从下往上走：任一课程页顶部的面包屑都能逐级退回这里。这里只管归属，不重复正文。</p>
       <div class="own-list">
         <div class="own-row own-root"><div class="own-line"><span class="own-lv">面板</span><b>守中致通 · 学业工作台</b><span class="own-count">3 区 · ${order.length} 学科 · ${boards.length} 板块</span></div></div>
         ${rows}
@@ -396,7 +396,7 @@
     return `
   <section class="page">
     <div class="page-head">
-      <div><div class="kicker">解行相应 · 学习运行系统（会话机）</div><h1>解行相应</h1><div class="sub">五层闭环：内容事实 → 索引投影 → 会话编排 → 学习执行 → 证据回流。选学科 → 点章 → 点节，右侧直接看结构、这一节怎么学、能用的方法和配套资料；考法与答题格式在学科考试栏；语文必背篇目在语文页「必背」分栏，或点右侧「语文 · 必背篇目」直达。</div></div>
+      <div><div class="kicker">解行相应 · 学习运行系统</div><h1>解行相应</h1><div class="sub">从学科进入章节；右侧看本节结构、板块卡、方法与工具。必背篇目在语文页，专题与配图在右上。</div></div>
       <div class="actions"><button class="btn small" data-action="open-recite">语文 · 必背篇目</button><a class="btn ghost small" href="#topic">专题总览 →</a><a class="btn ghost small" href="#figures">配图库 →</a><span class="pill blue">${subjectCount} 学科</span><span class="pill teal">${boardCount} 板块</span><span class="pill amber">${visibleCards.toLocaleString('zh-CN')} 可见卡</span><span class="pill violet">考试栏可查</span></div>
     </div>
     ${knPane(ctx, d)}
@@ -409,7 +409,10 @@
         </div>
         <button class="btn ghost small" data-action="open-subject" data-subject="LJ">进入学科 →</button>
       </div>
-      ${ctx.helpers.logicFourLevelHtml('knowledge')}
+      <details class="logic-fold">
+        <summary><span class="tri-fold-ico" aria-hidden="true">▸</span><b>逻辑与思维 · 四级速览</b><span class="tri-fold-hint">展开</span></summary>
+        ${ctx.helpers.logicFourLevelHtml('knowledge')}
+      </details>
     </div>
     ${ownershipHtml(d, ctx)}
     <details class="kb-all-boards">

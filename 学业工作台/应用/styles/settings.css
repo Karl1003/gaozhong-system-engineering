@@ -140,22 +140,16 @@
 .wb-base.on { border-color: var(--blue, #5b93ff); background: color-mix(in srgb, var(--blue, #5b93ff) 9%, var(--panel2, var(--panel))); }
 .wb-base.on::after { content: ""; position: absolute; right: 9px; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue, #5b93ff); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue, #5b93ff) 22%, transparent); }
 
-/* 色板 */
-.wb-swatches { display: flex; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
-.wb-swatch {
   width: 26px; height: 26px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--tx) 22%, transparent);
   cursor: pointer; position: relative;
 }
-.wb-swatch.on::after {
   content: ""; position: absolute; inset: -4px; border: 1.5px solid var(--tx); border-radius: 11px;
 }
-.wb-swatch--auto {
   display: grid; place-items: center; width: 30px;
   background: conic-gradient(from 210deg, #5b93ff, #2dd4bf, #f5b74b, #a78bfa, #5b93ff);
   color: #fff; font: 700 11px/1 var(--mono, monospace); letter-spacing: .02em;
   text-shadow: 0 1px 2px rgba(0, 0, 0, .55);
 }
-.wb-swatch--auto.on::after { border-color: var(--tx); }
 
 /* 数据区小块 */
 .wb-note {
@@ -275,10 +269,6 @@ body.rail-compact .rail-group-kicker{display:none}
 body.rail-compact .rail-group-head b{font-size:11.5px;letter-spacing:.06em;color:var(--tx3);font-weight:600}
 body.rail-compact .nav{padding-top:2px}
 
-/* AI 原生：按模型选强调色 */
-.wb-preset{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--tx2);font-size:11px;cursor:pointer}
-.wb-preset i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.wb-preset.on{border-color:var(--acc);color:var(--tx);box-shadow:inset 0 0 0 1px var(--acc)}
 
 /* 基底语义说明：一句定位 + 合成配方表，来源 config/bases.js */
 .wb-base-doc { margin: 4px 0 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
@@ -295,3 +285,20 @@ body.rail-compact .nav{padding-top:2px}
 .wb-sound-group { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 11px; letter-spacing: .08em; color: var(--tx3); font-weight: 600; }
 .wb-sound-group:first-of-type { margin-top: 4px; padding-top: 0; border-top: 0; }
 #wbVoice { max-width: 260px; }
+
+/* 侧栏图标态：主面板与顶栏吃满释放出的宽度，搜索条随顶栏弹性铺开，不再留大片空位 */
+@media (min-width: 761px) {
+  body.rail-icon .app.overview-mode { grid-template-columns: 64px minmax(0, 1fr); }
+  body.rail-icon.no-right .app.overview-mode { grid-template-columns: 64px minmax(0, 1fr); }
+  body.rail-icon .main .page {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  body.rail-icon .topbar .search-wrap {
+    flex: 1 1 auto;
+    max-width: none;
+    margin-left: 8px;
+  }
+}

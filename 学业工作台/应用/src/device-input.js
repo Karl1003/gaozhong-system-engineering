@@ -658,7 +658,7 @@
       var qbox = host.querySelector('.pr-question');
       if (qbox && !qbox.querySelector('.wbd-kbd-tip')) {
         var tip = document.createElement('div');
-        tip.className = 'wbd-kbd-tip';
+        tip.className = 'wbd-kbd-tip'; tip.setAttribute('data-ex', '');
         tip.innerHTML = '键盘：<kbd>1–4</kbd> / <kbd>A–D</kbd> 选选项 · <kbd>Enter</kbd> 提交 / 下一题 · <kbd>←</kbd><kbd>→</kbd> 切题 · <kbd>Shift</kbd>+<kbd>Enter</kbd> 上一题';
         qbox.appendChild(tip);
       }
@@ -666,7 +666,7 @@
       var mark = host.querySelector('.review-mark');
       if (mark && !mark.querySelector('.wbd-card-tip')) {
         var s = document.createElement('span');
-        s.className = 'wbd-card-tip';
+        s.className = 'wbd-card-tip'; s.setAttribute('data-ex', '');
         s.innerHTML = '键盘：<kbd>1</kbd> 记住了 · <kbd>2</kbd> 没记住';
         mark.appendChild(s);
       }
@@ -701,8 +701,9 @@
       if (!t || !t.closest) return;
       if (t.closest('.wbd-menu, .wbd-sheet, #wbAssist, #wbAssistIn, input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
       var sel = window.getSelection ? String(window.getSelection()).trim() : '';
-      if (sel) return;
-      if (openMenuAt(t, e.clientX, e.clientY)) e.preventDefault();
+      if (!sel && openMenuAt(t, e.clientX, e.clientY)) { e.preventDefault(); return; }
+      if (window.WB && WB.glossary && typeof WB.glossary.handleContext === 'function'
+        && WB.glossary.handleContext(t, e.clientX, e.clientY, sel)) { e.preventDefault(); return; }
     });
     document.addEventListener('pointerdown', function (e) {
       if (menuOpen && e.target && e.target.closest && !e.target.closest('#wbCtxMenu')) closeMenu(false);

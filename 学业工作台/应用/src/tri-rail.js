@@ -79,10 +79,11 @@
     var steps = layers.map(function (l, i) {
       return '<div class="v5-loop-step" title="' + esc(l.gate || '') + '"><i>0' + (i + 1) + '</i><b>' + esc(l.name || '') + '</b><span>' + esc(short(l.role || '', 42)) + '</span></div>';
     }).join('<em class="v5-loop-arrow">→</em>');
-    return '<div class="v5-zone-loop" data-v5-injected="1" data-zone="' + esc(z.id || '') + '">' +
-      '<div class="v5-loop-head"><div><span class="kicker">V5 · 三台并列 · ' + esc(zoneName) + '</span><b>五层闭环</b></div><span class="v5-loop-hint">与另外两台同层并列，靠三对双向桥与共享底座协作</span><a class="v5-loop-link" href="#build">看架构全图 →</a></div>' +
-      '<div class="v5-loop-steps">' + steps + '</div>' +
-      '</div>';
+    return '<details class="v5-zone-loop tri-fold" data-v5-injected="1" data-zone="' + esc(z.id || '') + '">' +
+      '<summary><span class="tri-fold-ico" aria-hidden="true">▸</span><b>五层闭环</b><span class="tri-fold-sub">' + esc(zoneName) + '</span><span class="tri-fold-hint">展开看链路</span></summary>' +
+      '<div class="tri-fold-body"><div class="v5-loop-head"><div><span class="kicker">V5 · 三台并列 · ' + esc(zoneName) + '</span><b>与另外两台同层并列</b></div><span class="v5-loop-hint">靠三对双向桥与共享底座协作</span><a class="v5-loop-link" href="#build">看架构全图 →</a></div>' +
+      '<div class="v5-loop-steps">' + steps + '</div></div>' +
+      '</details>';
   }
   function injectZoneLoop(host, mod) {
     arr(host.querySelectorAll('[data-v5-injected]')).forEach(function (n) { n.remove(); });
@@ -261,12 +262,14 @@
         '<div class="tri-acts">' + (data.acts || '') + '</div>' +
         '</div>';
     }
-    return '<div class="tri-rail-head"><div><span class="kicker">三位一体 · 三台并列 · 这一页怎么联动</span><b>' + esc(chain || '解行相应（学）· 巧传成范（用）· 法依程式（依）｜三台并列，按接口协作') + '</b></div><span class="tri-rail-hint">点开任一格直接去做，不用回侧栏绕路</span></div>' +
+    return '<details class="tri-fold">' +
+      '<summary><span class="tri-fold-ico" aria-hidden="true">◇</span><b>三台联动</b><span class="tri-fold-sub">学 · 用 · 依</span><span class="tri-fold-hint">展开看这一页怎么联动</span></summary>' +
+      '<div class="tri-fold-body"><div class="tri-rail-head"><div><span class="kicker">三位一体 · 三台并列</span><b>' + esc(chain || '解行相应（学）· 巧传成范（用）· 法依程式（依）｜三台并列，按接口协作') + '</b></div><span class="tri-rail-hint">点开任一格直接去做</span></div>' +
       '<div class="tri-rail-grid">' +
       cell('k', '解行相应 · 学', k) +
       cell('t', '巧传成范 · 用', t) +
       cell('g', '法依程式 · 依', g) +
-      '</div>';
+      '</div></div></details>';
   }
   function scrollBtn(sel, label) {
     return '<button type="button" class="tri-link-btn" data-tri-scroll="' + esc(sel) + '"><b>' + esc(label) + '</b></button>';
@@ -348,13 +351,12 @@
     var path = document.createElement('div');
     path.className = 'kn-path';
     path.setAttribute('data-tri-injected', '1');
-    path.innerHTML = '<div class="kn-path-head"><div><span class="kicker">这一节怎么学</span><b>四步走：解 → 行 → 相 → 应</b></div><span class="kn-path-hint">不用从头翻到底，点一步跳到那一段</span></div>' +
-      '<div class="kn-steps">' +
+    path.innerHTML = '<details class="kn-path-fold"><summary><span class="kicker">这一节怎么学</span><b>四步走：解 → 行 → 相 → 应</b><span class="tri-fold-hint">展开步骤</span></summary><div class="kn-steps">' +
       '<button type="button" class="kn-step is-j" data-tri-scroll="[data-kn-map]"><i>① 解</i><b>看结构</b><span>先看本节结构图，知道谁先谁后</span></button>' +
       practiceBtn +
       '<button type="button" class="kn-step is-x2" data-tri-scroll="[data-kn-topics], .kn-board-links, .kn-related, .tri-rail"><i>③ 相</i><b>连板块、专题与卡</b><span>把这一节挂回板块、卡和专题</span></button>' +
       '<button type="button" class="kn-step is-y" data-tri-scroll=".kn-method-inline, .kn-ext"><i>④ 应</i><b>用方法与工具</b><span>看方法怎么用，再打开工具动手</span></button>' +
-      '</div><div class="kn-path-foot" data-tri-foot></div>';
+      '</div></details><div class="kn-path-foot" data-tri-foot></div>';
     var study = node.querySelector('.kn-study');
     var studyActs = study ? study.querySelector('.kn-study-acts') : null;
     var rail = document.createElement('section');

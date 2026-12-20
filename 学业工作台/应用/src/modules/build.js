@@ -66,7 +66,7 @@
         <div class="build-tri-foot">${esc(toArray(b.gate).join(' · '))}</div>
       </div>`;
     }).join('');
-    return `<div class="card build-tri"><div class="section-title"><h2>三区三桥</h2><p>六条桥只读展示：知识—工具、知识—治理、工具—治理及其反向；数据在各区唯一源修改，构建期生成投影。</p></div><div class="build-tri-grid">${cards || '<p class="footnote">暂无桥数据。</p>'}</div></div>`;
+    return `<div class="card build-tri"><div class="section-title"><h2>三区三桥</h2><p data-ex>六条桥只读展示：知识—工具、知识—治理、工具—治理及其反向；数据在各区唯一源修改，构建期生成投影。</p></div><div class="build-tri-grid">${cards || '<p class="footnote">暂无桥数据。</p>'}</div></div>`;
   }
 
   function humanPanel(esc, data) {
@@ -79,13 +79,13 @@
     const lastAt = wf.lastAt ? String(wf.lastAt).slice(0, 10) : '—';
     const recSub = r.empty ? '暂无学习记录；空样本不造数' : `${r.v2} 条 v2 · 最近 ${r.lastDate || '—'}`;
     const wfSub = wf.count ? `成功 ${wf.ok} · 失败 ${wf.failed} · 最近 ${lastAt}` : '暂无运行记录';
-    return `<div class="card build-human"><div class="section-title"><h2>人的系统</h2><p>只读台账投影：状态从工作台账构建期生成，浏览器不写台账、不造样本。</p></div>
+    return `<div class="card build-human"><div class="section-title"><h2>人的系统</h2><p data-ex>只读台账投影：状态从工作台账构建期生成，浏览器不写台账、不造样本。</p></div>
       <div class="build-human-grid">
         <div class="build-human-item"><span>学习记录</span><b>${esc(recVal)}</b><small>${esc(recSub)}</small></div>
         <div class="build-human-item"><span>工作流运行</span><b>${esc(wfVal)}</b><small>${esc(wfSub)}</small></div>
         <div class="build-human-item"><span>未完成任务</span><b>${esc(String(tasks.open != null ? tasks.open : 'n/a'))}</b><small>已关闭 ${esc(String(tasks.closed != null ? tasks.closed : 'n/a'))} · 来自未完成清单</small></div>
       </div>
-      <p class="footnote">学习记录只经 study-backfill / append-note 写入；工作流运行只追加；时间与数字取自台账快照。</p>
+      <p class="footnote" data-ex>学习记录只经 study-backfill / append-note 写入；工作流运行只追加；时间与数字取自台账快照。</p>
     </div>`;
   }
 
@@ -178,7 +178,7 @@
     const where = toArray(cx.where).map((x) => `<li>${esc(x)}</li>`).join('');
     const forbid = toArray(cx.forbid).map((x) => `<li>${esc(x)}</li>`).join('');
     return `
-    <div class="section-title"><h2>工程面貌</h2><p>目的、矛盾、方法、规划与交接口径；会变的数字看下面「工程推进」，这里只写不变的规则</p></div>
+    <div class="section-title"><h2>工程面貌</h2><p data-ex>目的、矛盾、方法、规划与交接口径；会变的数字看下面「工程推进」，这里只写不变的规则</p></div>
     <div class="grid g2">
       <div class="card face-card">
         <div class="kicker">根本目的</div><h3>为谁、为什么</h3>

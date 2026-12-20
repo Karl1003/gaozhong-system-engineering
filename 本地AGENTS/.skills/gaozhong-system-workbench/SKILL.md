@@ -92,6 +92,7 @@ pwsh scripts\check-all.ps1              # 现行 21 项，末行 FAIL 0 才可�
 - 工具箱跳独立站：查 `URLS.toolbox` 是否被重写为 `zones/toolbox/index.html`，以及 `openTool()` 是否走 `toolEmbedUrl()`。
 - 主题不跟随：查 `index.html` 是否还内联 `:root`、`theme.css` 是否 200、`syncToolFrame()` 是否执行。
 - 旧路径复活：跑 `python scripts\check-engineering-contract.py`，不要靠肉眼搜。
+- 桌面快捷方式白屏/无窗口：`学业工作台\start-app.ps1` 只用本 profile 判断可见窗口；若本 profile 有残留无窗口 Edge 进程会先清理再重试，地址带 `?v=VERSION&app=1` 避开旧缓存并隐藏安装按钮；仍失败才回退默认浏览器。先看 `runtime\launch.log`。
 
 ## 不做
 

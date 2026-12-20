@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.setAttribute("data-base",localStorage.getItem("wb-lab-base-v1")==="soviet"?"soviet":"coldlight")}catch(e){document.documentElement.setAttribute("data-base","coldlight")}</script>
 <title>实验目录 · 高中全学段实验卡</title>
 <link rel="stylesheet" href="lab-shell.css">
 <style>
@@ -36,6 +37,7 @@
 .cat-dialog h2{font-size:20px;margin:0 0 4px}
 .cat-dialog .m-meta{color:var(--muted);font-size:12px;margin-bottom:10px}
 .cat-dims{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.cat-mods{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 12px;font-size:12px;color:var(--muted)}.cat-mods span{letter-spacing:.06em;margin-right:2px}.cat-mods a{color:var(--text);text-decoration:none;border:1px solid var(--line);background:#101720;border-radius:999px;padding:3px 10px;transition:.15s}.cat-mods a:hover{border-color:var(--teal);color:var(--teal)}
 .cat-dims span{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:#101720}
 .m-sec{background:#101720;border:1px solid var(--line);border-radius:var(--r-soft);padding:10px 12px;margin-bottom:10px}
 .m-sec h3{margin:0 0 6px;font-size:13px;color:#cfe0f2}
@@ -55,6 +57,7 @@
 .inv-card .pill{margin-left:4px}
 @media(max-width:760px){.m-grid{grid-template-columns:1fr}.cat-modal{padding:10px}.cat-grid{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="lab-bases.css">
 </head>
 <body>
 <header class="top">

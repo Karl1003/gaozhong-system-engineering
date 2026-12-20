@@ -58,7 +58,15 @@
     const paintBar = () => {
       if (!bar) return;
       const hidden = readHidden();
-      bar.innerHTML = `<span class="dash-hint">${hidden.length ? `已收起 ${hidden.length} 块` : '按住 ⠿ 拖动换位 · 顶栏「自适应 / 默认 / 收起」随点随变'}${hidden.map(k => `<button class="btn ghost small" data-dash-restore="${k}">＋ ${names[k] || k}</button>`).join('')}<button class="btn ghost small" data-dash-reset title="恢复默认顺序、大小、版式并全部展开">重置布局</button></span>`;
+      if (!hidden.length) {
+        bar.hidden = true;
+        bar.style.display = 'none';
+        bar.innerHTML = '';
+        return;
+      }
+      bar.hidden = false;
+      bar.style.display = '';
+      bar.innerHTML = `<span class="dash-hint">已收起 ${hidden.length} 块${hidden.map(k => `<button class="btn ghost small" data-dash-restore="${k}">＋ ${names[k] || k}</button>`).join('')}</span>`;
     };
     const setCollapsed = (block, on, doAnimate) => {
       const k = block.dataset.block;
@@ -72,6 +80,17 @@
       };
       if (doAnimate) animate(run); else run();
       paintBar();
+    };
+    const NO_DRAG = 'button,a,input,textarea,select,label,summary,[contenteditable],[role="button"],.dash-menu,.dash-name,.dash-mini';
+    const TEXT_TAGS = /^(P|H1|H2|H3|H4|H5|H6|LI|TD|TH|BLOCKQUOTE|PRE|CODE|SPAN|B|STRONG|EM|SMALL|I|TIME)$/;
+    const canStartDrag = e => {
+      if (e.button && e.button !== 0) return false;
+      const t = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+      if (!t || t.closest(NO_DRAG)) return false;
+      if (TEXT_TAGS.test(t.tagName)) return false;
+      const sel = window.getSelection && window.getSelection();
+      if (sel && String(sel).length) return false;
+      return true;
     };
     const startDrag = (e, block, handle) => {
       if (e.button && e.button !== 0) return;
@@ -125,7 +144,7 @@
         hideBtn.textContent = block.classList.contains('is-collapsed') ? '展开' : '收起';
         hideBtn.addEventListener('click', e => { e.stopPropagation(); setCollapsed(block, !block.classList.contains('is-collapsed'), true); });
       }
-      block.querySelectorAll('[data-dash-grip]').forEach(handle => handle.addEventListener('pointerdown', e => startDrag(e, block, handle)));
+      block.addEventListener('pointerdown', e => { if (canStartDrag(e)) startDrag(e, block, block); });
       const sizeBtn = block.querySelector('[data-dash-size]');
       if (sizeBtn) sizeBtn.addEventListener('click', e => {
         e.stopPropagation();
@@ -149,17 +168,18 @@
       if (restore) {
         const block = dash.querySelector(`.dash-block[data-block="${restore.dataset.dashRestore}"]`);
         if (block) setCollapsed(block, false, true);
-        return;
       }
-      if (e.target.closest('[data-dash-reset]')) {
-        saveOrder(opts.defaultOrder || []);
-        saveHidden([]);
-        skins = {};
-        sizes = {};
-        writeMap(SKIN_KEY, {});
-        writeMap(SIZE_KEY, {});
-        if (typeof opts.onReset === 'function') opts.onReset();
-      }
+    });
+    root.addEventListener('click', e => {
+      if (!e.target.closest('[data-dash-reset]')) return;
+      e.stopPropagation();
+      saveOrder(opts.defaultOrder || []);
+      saveHidden([]);
+      skins = {};
+      sizes = {};
+      writeMap(SKIN_KEY, {});
+      writeMap(SIZE_KEY, {});
+      if (typeof opts.onReset === 'function') opts.onReset();
     });
     paintBar();
   }

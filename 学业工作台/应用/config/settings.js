@@ -12,7 +12,7 @@
   var KEY = 'wb-settings-v1';
   var DEFAULTS = {
     // 外观
-    base: 'coldlight', skel: 'none', palette: '', noAiColor: false, theme: 'auto', accent: 'auto',
+    base: 'coldlight', theme: 'auto',
     wallpaper: '', wallpaperOpacity: 0.14,
     // 阅读（全局默认；每个阅读面板可就地覆盖）
     zoom: 1, lineHeight: 1.72, density: 'normal', contentMax: 1180,
@@ -29,9 +29,7 @@
     sfx: false, sfxKit: 'auto', sfxLevel: 'mid', sfxEvents: {},
     bgm: false, bgmPick: 'auto', bgmTrack: 'auto', bgmLevel: 'low', bgmDuck: 'mute'
   };
-  /* 基底＝配色与材质的底子；现役 core 只进设置网格，archived 仅兼容旧存储。
-     AI 原生是骨架（结构层：衬线正文 + 细边），与配色无关；
-     选中骨架才出现「AI 配色」组，四家各自整套换色。 */
+  /* 基底＝配色、材质与结构的完整底子；现役 core 只进设置网格，archived 仅兼容旧存储。 */
   /* 基底语义唯一源在 config/bases.js（window.WB_BASES）；这里只取用，不复制文案 */
   var BASES = (window.WB_BASES || []).map(function (b) {
     return { k: b.id, n: b.name, c: b.c, tier: b.tier || 'core', feature: b.feature || null, d: b.semantic, doc: b.doctrine, recipe: (b.recipe || []).slice() };
@@ -41,34 +39,16 @@
     for (var i = 0; i < BASES.length; i++) if (BASES[i].k === k) return BASES[i];
     return BASES[0] || { k: 'coldlight', n: '冷光', c: '#48d6b0', d: '', doc: '', recipe: [] };
   }
-  var SKELS = [['none', '基底自带'], ['ai', 'AI 原生骨架']];
   /* 三档字体：id 与 config/fonts-catalog.json 对应；契约与 @font-face 在 config/fonts.css */
   var FONTS = {
     body: [['noto-sans-sc', '思源黑体'], ['lxgw-wenkai', '霞鹜文楷'], ['inter', 'Inter'], ['ibm-plex-sans', 'IBM Plex Sans']],
     display: [['noto-serif-sc', '思源宋体'], ['newsreader', 'Newsreader'], ['lxgw-wenkai', '霞鹜文楷'], ['inter', 'Inter']],
     mono: [['jetbrains-mono', 'JetBrains Mono'], ['ibm-plex-mono', 'IBM Plex Mono']]
   };
-  var AI_PALETTES = [
-    { k: 'claude', n: 'Claude', c: '#d97757' },
-    { k: 'deepseek', n: 'DeepSeek', c: '#4d6bfe' },
-    { k: 'gpt', n: 'GPT', c: '#10a37f' },
-    { k: 'gemini', n: 'Gemini', c: '#4285f4', multi: ['#ea4335', '#fbbc05', '#34a853', '#4285f4'] }
-  ];
-  var ACCENTS = ['#d97757', '#c96442', '#0e7c9b', '#4d6bfe', '#10a37f', '#7b5cff', '#b23a2b', '#2f5d62'];
-  function paletteHex(k) {
-    for (var i = 0; i < AI_PALETTES.length; i++) if (AI_PALETTES[i].k === k) return AI_PALETTES[i].c;
-    return '';
-  }
   function normalize(s) {
-    var LEGACY = { ainative: '', claude: 'claude', deepseek: 'deepseek', gpt: 'gpt' };
-    if (Object.prototype.hasOwnProperty.call(LEGACY, s.base)) {
-      if (s.base !== 'ainative') s.palette = s.palette || s.base;
-      s.base = 'coldlight';
-      s.skel = 'ai';
-    }
-    if (s.skel !== 'ai') s.skel = 'none';
-    if (!paletteHex(s.palette)) s.palette = '';
-    s.noAiColor = !!s.noAiColor;
+    var LEGACY = { ainative: 1, claude: 1, deepseek: 1, gpt: 1, gemini: 1 };
+    if (Object.prototype.hasOwnProperty.call(LEGACY, s.base)) s.base = 'coldlight';
+    ['skel', 'palette', 'noAiColor', 'accent'].forEach(function (k) { delete s[k]; });
     s.voiceRate = snapRate(s.voiceRate);
     for (var i = 0; i < BASES.length; i++) if (BASES[i].k === s.base) return s;
     s.base = 'coldlight';
@@ -190,12 +170,10 @@
 
     if (app) {
       app.setAttribute('data-base', s.base);
-      app.setAttribute('data-skel', s.skel === 'ai' ? 'ai' : 'none');
       app.setAttribute('data-theme', night ? 'night' : 'day');
       app.setAttribute('data-inc', [s.micro ? 'micro' : '', s.kinetic ? 'kinetic' : '', s.parallax ? 'parallax' : ''].filter(Boolean).join(' '));
     }
     html.setAttribute('data-base', s.base);
-    html.setAttribute('data-skel', s.skel === 'ai' ? 'ai' : 'none');
     html.setAttribute('data-font-body', s.fontBody || 'noto-sans-sc');
     html.setAttribute('data-font-display', s.fontDisplay || 'noto-serif-sc');
     html.setAttribute('data-font-mono', s.fontMono || 'jetbrains-mono');
@@ -240,44 +218,10 @@
       if (hexToRgb(line) && hexToRgb(tx)) holders2.forEach(function (h) { h.style.setProperty('--line2', mix(line, tx, 0.28)); });
     }
 
-    /* 强调色取值顺序：禁用 AI 配色 → 只留基底原色；否则自定义色优先；
-       再否则骨架为 AI 且选了配色组 → 该家主色；都没有 → 跟随基底。 */
-    var wantAccent = 'auto';
-    if (!s.noAiColor) {
-      if (s.accent && s.accent !== 'auto' && hexToRgb(s.accent)) wantAccent = s.accent;
-      else if (s.skel === 'ai' && paletteHex(s.palette)) wantAccent = paletteHex(s.palette);
-    }
-    var custom = hexToRgb(wantAccent);
-    var holders = [html, body];
-    if (app) holders.push(app);
-    var accSafe = null, accOn = '#ffffff';
-    if (custom) {
-      var baseCs = getComputedStyle(app || html);
-      var accBg = baseCs.getPropertyValue('--bg').trim() || '#ffffff';
-      var accPanel = baseCs.getPropertyValue('--panel').trim() || accBg;
-      var accTx = baseCs.getPropertyValue('--tx').trim() || '#111111';
-      /* 正文底与卡片面都要过 3:1：先按页面底校正，再按卡片面校正一次 */
-      accSafe = (hexToRgb(accBg) && hexToRgb(accTx)) ? readable(wantAccent, accBg, accTx, 3.0) : wantAccent;
-      accSafe = (hexToRgb(accPanel) && hexToRgb(accTx)) ? readable(accSafe, accPanel, accTx, 3.0) : accSafe;
-      var lum = relLum(hexToRgb(accSafe));
-      accOn = lum > 0.45 ? '#121212' : '#ffffff';
-    }
-    holders.forEach(function (h) {
-      if (!custom) {
-        ['--acc', '--acc2', '--accent', '--accent-ink', '--brand', '--clay', '--clay-strong', '--clay-ink', '--clay-weak', '--on'].forEach(function (k) { h.style.removeProperty(k); });
-        return;
-      }
-      var sec = mix(accSafe, night ? '#ffffff' : '#000000', 0.22);
-      h.style.setProperty('--acc', accSafe);
-      h.style.setProperty('--acc2', sec);
-      h.style.setProperty('--clay', accSafe);
-      h.style.setProperty('--clay-strong', mix(accSafe, accOn, 0.12));
-      h.style.setProperty('--clay-ink', mix(accSafe, accOn, 0.55));
-      h.style.setProperty('--clay-weak', alpha(accSafe, 0.10));
-      h.style.setProperty('--brand', accSafe);
-      h.style.setProperty('--accent', accSafe);
-      h.style.setProperty('--accent-ink', accOn);
-      h.style.setProperty('--on', accOn);
+    /* 基底即完整配色：清掉旧版自定义强调色残留的内联令牌 */
+    [html, body, app].forEach(function (h) {
+      if (!h) return;
+      ['--acc', '--acc2', '--accent', '--accent-ink', '--brand', '--clay', '--clay-strong', '--clay-ink', '--clay-weak', '--on'].forEach(function (k) { h.style.removeProperty(k); });
     });
     if (!opts.noEvent) { try { window.dispatchEvent(new CustomEvent('wb:apply')); } catch (e) {} }
 
@@ -288,7 +232,6 @@
       h.style.setProperty('--rd-measure', String(s.rdMeasure || 72));
       h.style.setProperty('--rd-contrast', String(s.rdContrast || 1));
     });
-    body.classList.toggle('wb-accent', !!custom);
 
     /* 阅读 */
     var main = document.querySelector('.main');
@@ -354,7 +297,7 @@
     refreshMotion();
 
     window.__WB_APPLIED = {
-      base: s.base, theme: night ? 'night' : 'day', accent: s.accent,
+      base: s.base, theme: night ? 'night' : 'day',
       inc: ['micro', 'kinetic'].filter(function (k) { return s[k]; }).concat([s.parallax ? 'parallax' : '']).filter(Boolean)
     };
     if (opts.announce && typeof window.toast === 'function') {
@@ -552,32 +495,18 @@
     if (!DRAFT) DRAFT = normalize(Object.assign({}, S));
     return '' +
     pane('appearance',
-      '<h3>外观</h3><p class="d">基底给配色与材质，骨架给结构；两者分开选，互不冒充。</p>' +
+      '<h3>外观</h3><p class="d">基底给配色、材质与结构；选中即整套生效。</p>' +
       row('基底', '现役两套完整基底；归档旧配置仅保留兼容，不供新选。',
         '<div class="wb-bases" id="wbBases">' + ACTIVE_BASES.map(function (b) {
           return '<button class="wb-base" data-base="' + b.k + '"><b style="background:' + b.c + '"></b><span>' + b.n + '</span><small>' + b.d + '</small></button>';
         }).join('') + '</div>', true) +
       baseDocHtml(DRAFT.base) +
-      row('骨架', 'AI 原生是结构层（衬线正文 + 1px 细边），不是一套配色；关掉只留基底自身结构。',
-        seg('skel', SKELS)) +
-      (DRAFT.skel === 'ai'
-        ? row('AI 配色', '选一家即整套换色：Claude 橙 / DeepSeek 蓝 / GPT 绿 / Gemini 多色。勾「禁用 AI 配色」后整套失效，只留基底原色。',
-            '<div class="wb-swatches" id="wbPalettes">' + AI_PALETTES.map(function (x) {
-              return '<button class="wb-preset" data-palette="' + x.k + '"><i style="background:' + (x.multi ? 'linear-gradient(90deg,' + x.multi.join(',') + ')' : x.c) + '"></i>' + x.n + '</button>';
-            }).join('') + '</div><div class="wb-row-sub">' + rowInline('禁用 AI 配色', sw('noAiColor')) + '</div>', true)
-        : '') +
       row('明暗', '与顶栏 ☾/☀ 同一套状态：在这里改，顶栏图标立刻跟着变；选「自动」时按 19:00–7:00 判夜。',
         seg('theme', [['auto', '自动'], ['day', '昼'], ['night', '夜']])) +
       row('正文字体', '自托管 woff2，断网也能显示一致；中文按区段分片，缺字回退系统栈。',
         seg('fontBody', FONTS.body)) +
       row('标题字体', '只作用于标题与眉标。', seg('fontDisplay', FONTS.display)) +
       row('等宽字体', '代码、公式、数字表用这一档。', seg('fontMono', FONTS.mono)) +
-      row('强调色', '「基」＝跟随当前基底原色。选任一色则接管主按钮、选中导航与标题眉，并自动按底色把对比度抬到 3:1。',
-        '<div class="wb-swatches" id="wbSwatches">' +
-          '<button class="wb-swatch wb-swatch--auto" data-accent="auto" title="跟随基底">基</button>' +
-          ACCENTS.map(function (c) {
-            return '<button class="wb-swatch" data-accent="' + c + '" style="background:' + c + '" title="' + c + '"></button>';
-          }).join('') + '<input type="color" id="wbAccent" value="' + (hexToRgb(S.accent) ? S.accent : ACCENTS[0]) + '"></div>') +
       row('壁纸', '只做背景，不压正文；透明度 4%–30%。',
         '<input type="text" id="wbWallpaper" placeholder="图片地址或本地路径，留空关闭" style="min-width:260px">') +
       row('壁纸透明度', '默认 14%。',
@@ -756,25 +685,6 @@
       DRAFT.base = b.dataset.base;
       rerenderPanes(); markDirty();
     });
-    function pickAccent(e) {
-      var b = e.target.closest('[data-accent]');
-      if (!b) return;
-      DRAFT.accent = b.dataset.accent;
-      paintDraft(); markDirty();
-    }
-    var swBox = document.getElementById('wbSwatches');
-    if (swBox) swBox.addEventListener('click', pickAccent);
-    var palBox = document.getElementById('wbPalettes');
-    if (palBox) palBox.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-palette]');
-      if (!b) return;
-      DRAFT.palette = b.dataset.palette;
-      DRAFT.accent = 'auto';
-      paintDraft(); markDirty();
-    });
-    document.getElementById('wbAccent').addEventListener('input', function (e) {
-      DRAFT.accent = e.target.value; paintDraft(); markDirty();
-    });
     document.getElementById('wbWallpaper').addEventListener('change', function (e) {
       DRAFT.wallpaper = e.target.value.trim(); paintDraft(); markDirty();
     });
@@ -791,7 +701,7 @@
         var v = b.dataset.v;
         DRAFT[k] = (k === 'zoom' || k === 'lineHeight' || k === 'contentMax' || k === 'rdSize' || k === 'rdLine' || k === 'rdMeasure' || k === 'rdContrast' || k === 'voiceRate') ? +v : (k === 'railIcon' || k === 'rightRail') ? (v === '1') : v;
         if (k === 'bgmPick') DRAFT.bgmTrack = (v === 'manual') ? (DRAFT.bgmTrack && DRAFT.bgmTrack !== 'auto' ? DRAFT.bgmTrack : BGM_TRACKS[0][0]) : 'auto';
-        if (k === 'skel' || k === 'bgmPick') { rerenderPanes(); } else { paintDraft(); }
+        if (k === 'bgmPick') { rerenderPanes(); } else { paintDraft(); }
         markDirty();
         if (k === 'voiceRate') tryVoice();
       });
@@ -866,9 +776,6 @@
   function paintDraft() {
     var d = DRAFT;
     root.querySelectorAll('[data-base]').forEach(function (b) { b.classList.toggle('on', b.dataset.base === d.base); });
-    root.querySelectorAll('[data-accent]').forEach(function (b) { b.classList.toggle('on', b.dataset.accent === d.accent); });
-    root.querySelectorAll('[data-palette]').forEach(function (b) { b.classList.toggle('on', b.dataset.palette === d.palette); });
-    root.querySelector('#wbAccent').value = hexToRgb(d.accent) ? d.accent : '#d97757';
     root.querySelector('#wbWallpaper').value = d.wallpaper || '';
     root.querySelector('#wbWpOp').value = Math.round((d.wallpaperOpacity || 0.14) * 100);
     root.querySelector('#wbWpOpVal').textContent = Math.round((d.wallpaperOpacity || 0.14) * 100) + '%';
@@ -941,7 +848,7 @@
     if (!root) buildUI();
     lastFocus = document.activeElement;
     DRAFT = Object.assign({}, S);
-    paintDraft(); markDirty(false);
+    rerenderPanes(); markDirty(false);
     root.classList.add('open');
     root.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -1037,9 +944,6 @@
     reveal: stagger,
     defaults: DEFAULTS,
     bases: BASES,
-    skeletons: SKELS,
-    aiPalettes: AI_PALETTES,
-    paletteHex: paletteHex,
     paneHtml: function () { if (!DRAFT) DRAFT = normalize(Object.assign({}, S)); return panesHTML(); },
     ready: false
   };

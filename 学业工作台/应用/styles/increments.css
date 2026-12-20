@@ -3188,3 +3188,1136 @@ html[data-base="coldlight"][data-theme] :is(.overview-hero, .hero, .periodic-her
     repeating-linear-gradient(180deg, color-mix(in srgb, var(--cl-frame) 4%, transparent) 0 1px, transparent 1px 4px),
     linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 55%, var(--cl-plate-c) 100%);
 }
+/* ============================================================
+   第九轮：冷光 v1.8 未来机械 · 高能冷光总线（2026-12-19）
+   去玻璃但不丢未来感：深色驾驶舱框架 + 高能青蓝导光条 + 硬边框体
+   ============================================================ */
+html[data-base="coldlight"][data-theme="day"] {
+  --cl-glow: #00b3a3;
+  --cl-neon: #35e6d0;
+  --cl-glow-2: #1f78d1;
+  --cl-plate-a: #eef5f6;
+  --cl-plate-b: #dce9ed;
+  --cl-plate-c: #ccdce1;
+  --cl-well-a: #e2edf0;
+  --cl-well-b: #d3e2e7;
+  --cl-line: #25515d;
+  --cl-accent: #0a7472;
+  --cl-bright: #00b3a3;
+}
+html[data-base="coldlight"][data-theme="night"] {
+  --cl-glow: #3df2d4;
+  --cl-neon: #6ef7e4;
+  --cl-glow-2: #6fb4ff;
+  --cl-plate-a: #102a35;
+  --cl-plate-b: #0a1c26;
+  --cl-plate-c: #06131a;
+  --cl-well-a: #0c1f29;
+  --cl-well-b: #06141b;
+  --cl-line: #27566a;
+  --cl-accent: #3df2d4;
+  --cl-bright: #3df2d4;
+}
+
+/* 0. 机舱底板：蓝图网格 + 斜向数据轨 + 四角高能框角 */
+html[data-base="coldlight"][data-theme] body {
+  background-color: var(--cl-deck-b);
+  background-image:
+    linear-gradient(to right, var(--cl-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cl-grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--cl-grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cl-grid-minor) 1px, transparent 1px),
+    repeating-linear-gradient(135deg, transparent 0 319px, color-mix(in srgb, var(--cl-glow) 18%, transparent) 319px 320px),
+    linear-gradient(180deg, var(--cl-deck-a) 0%, var(--cl-deck-b) 100%);
+  background-size: 160px 160px, 160px 160px, 40px 40px, 40px 40px, auto, 100% 100%;
+  background-attachment: fixed;
+}
+html[data-base="coldlight"][data-theme] .app::before,
+html[data-base="coldlight"][data-theme] .app::after {
+  width: 38px;
+  height: 38px;
+  border-width: 4px;
+  border-color: var(--cl-glow);
+  opacity: 1;
+}
+
+/* 1. 页面机架：顶缘高能导轨 + 高能外环 */
+html[data-base="coldlight"][data-theme] .page {
+  border-top: 3px solid var(--cl-glow);
+  box-shadow:
+    inset 0 3px 0 var(--cl-glow),
+    inset 0 5px 0 color-mix(in srgb, var(--cl-glow) 24%, transparent),
+    inset 0 6px 0 var(--cl-frame),
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-bevel-lo) 55%, transparent),
+    0 3px 0 color-mix(in srgb, var(--cl-frame) 82%, #000),
+    0 0 0 1px color-mix(in srgb, var(--cl-glow) 38%, transparent),
+    0 22px 36px -24px var(--cl-shadow);
+}
+
+/* 2. 英雄区：高能左导轨、右上电路栅格、青蓝双色读数仪表 */
+html[data-base="coldlight"][data-theme] :is(.overview-hero, .hero, .periodic-hero) {
+  --cl-bracket: var(--cl-glow);
+  background:
+    linear-gradient(90deg, var(--cl-glow) 0 6px, var(--cl-glow-2) 6px 9px, transparent 9px) left top / 100% 100% no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 21px, color-mix(in srgb, var(--cl-glow) 42%, transparent) 21px 22px) right 14px top 16px / 40% 58% no-repeat,
+    repeating-linear-gradient(180deg, color-mix(in srgb, var(--cl-frame) 4%, transparent) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 50%, var(--cl-plate-c) 100%);
+  border-left: 5px solid var(--cl-glow);
+  border-top: 1px solid color-mix(in srgb, var(--cl-glow) 68%, var(--cl-line));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-glow) 30%, transparent),
+    inset 0 -16px 0 color-mix(in srgb, var(--cl-frame) 8%, transparent),
+    0 4px 0 var(--cl-frame),
+    0 0 0 1px color-mix(in srgb, var(--cl-glow) 28%, transparent),
+    0 18px 26px -20px var(--cl-shadow);
+}
+html[data-base="coldlight"][data-theme] :is(.overview-hero, .hero, .periodic-hero)::before {
+  background-image:
+    linear-gradient(var(--cl-glow), var(--cl-glow)), linear-gradient(var(--cl-glow), var(--cl-glow)),
+    linear-gradient(var(--cl-glow), var(--cl-glow)), linear-gradient(var(--cl-glow), var(--cl-glow)),
+    linear-gradient(var(--cl-glow), var(--cl-glow)), linear-gradient(var(--cl-glow), var(--cl-glow)),
+    linear-gradient(var(--cl-glow), var(--cl-glow)), linear-gradient(var(--cl-glow), var(--cl-glow));
+  background-size: 30px 3px, 3px 30px, 30px 3px, 3px 30px, 30px 3px, 3px 30px, 30px 3px, 3px 30px;
+}
+html[data-base="coldlight"][data-theme] .overview-copy .kicker {
+  background: var(--cl-frame-2);
+  color: var(--cl-well-tx);
+  border: 1px solid var(--cl-glow);
+  border-left: 4px solid var(--cl-glow);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 2px 0 color-mix(in srgb, var(--cl-glow) 45%, #000);
+}
+html[data-base="coldlight"][data-theme] .overview-stats {
+  border: 2px solid var(--cl-glow);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-glow) 38%, transparent),
+    0 0 0 2px var(--cl-frame),
+    0 6px 0 color-mix(in srgb, var(--cl-glow) 34%, var(--cl-frame)),
+    0 16px 20px -14px var(--cl-shadow);
+  outline: 1px solid color-mix(in srgb, var(--cl-glow) 70%, transparent);
+  outline-offset: 3px;
+}
+html[data-base="coldlight"][data-theme] .overview-stat {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 14px, color-mix(in srgb, var(--cl-glow) 20%, transparent) 14px 15px) left bottom / 100% 8px no-repeat,
+    linear-gradient(180deg, #14333d 0%, #081921 100%);
+  border-left: 3px solid var(--cl-glow);
+}
+html[data-base="coldlight"][data-theme] .overview-stat:nth-child(2n) {
+  border-left-color: var(--cl-glow-2);
+}
+html[data-base="coldlight"][data-theme] .overview-stat > b {
+  color: var(--cl-neon);
+}
+html[data-base="coldlight"][data-theme] .overview-stat::after {
+  background: linear-gradient(225deg, var(--cl-glow) 0 48%, transparent 50%);
+}
+
+/* 3. 侧栏：深色驾驶舱，激活项为高能青色灯块 */
+html[data-base="coldlight"][data-theme] .rail {
+  --cl-bracket: var(--cl-glow);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--cl-glow) 55%, transparent) 0 2px, transparent 2px) 10px 0 / 2px 100% no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 47px, color-mix(in srgb, var(--cl-glow) 14%, transparent) 47px 48px),
+    linear-gradient(180deg, #123340 0%, #07161d 100%);
+  border: 1px solid var(--cl-frame);
+  border-top: 3px solid var(--cl-glow);
+  border-left: 3px solid var(--cl-frame);
+  border-right: 3px solid var(--cl-frame);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-glow) 22%, transparent),
+    0 4px 0 #041017,
+    0 18px 26px -18px var(--cl-shadow);
+}
+html[data-base="coldlight"][data-theme] .rail .theme-btn {
+  background: color-mix(in srgb, var(--cl-frame) 70%, #000);
+  border: 1px solid color-mix(in srgb, var(--cl-glow) 55%, var(--cl-line));
+  color: #d8fbf6;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+html[data-base="coldlight"][data-theme] .brand {
+  background: linear-gradient(180deg, #153b49 0%, #0a2029 100%);
+  border: 1px solid color-mix(in srgb, var(--cl-glow) 58%, transparent);
+  border-left: 4px solid var(--cl-glow);
+  color: #effcfa;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 2px 0 #041017;
+}
+html[data-base="coldlight"][data-theme] .brand b { color: #f0fffd; }
+html[data-base="coldlight"][data-theme] .brand span { color: #93c4c7; }
+html[data-base="coldlight"][data-theme] .brand-mark {
+  background: #06151c;
+  color: var(--cl-neon);
+  border-color: var(--cl-glow);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cl-glow) 32%, transparent), 0 2px 0 #000;
+}
+html[data-base="coldlight"][data-theme] .rail .rail-group-head,
+html[data-base="coldlight"][data-theme] .rail .rail-group-head b { color: #e8fbf8; }
+html[data-base="coldlight"][data-theme] .rail .rail-group-kicker { color: var(--cl-glow); letter-spacing: .12em; }
+html[data-base="coldlight"][data-theme] .rail .rail-main {
+  background: transparent;
+  border: 1px solid transparent;
+  border-left: 3px solid color-mix(in srgb, var(--cl-glow) 30%, transparent);
+  color: #c8e2e3;
+  box-shadow: none;
+}
+html[data-base="coldlight"][data-theme] .rail .rail-main .ico { color: var(--cl-glow); }
+html[data-base="coldlight"][data-theme] .rail .rail-main .count {
+  color: #9ac4c6;
+  border: 1px solid color-mix(in srgb, var(--cl-glow) 32%, transparent);
+  background: rgba(0, 0, 0, .25);
+}
+html[data-base="coldlight"][data-theme] .rail .rail-main:hover {
+  background: color-mix(in srgb, var(--cl-glow) 12%, transparent);
+  border-color: color-mix(in srgb, var(--cl-glow) 38%, transparent);
+  color: #ffffff;
+}
+html[data-base="coldlight"][data-theme] .rail .rail-main.active {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cl-glow) 92%, #fff) 0%, var(--cl-glow) 58%, color-mix(in srgb, var(--cl-glow) 68%, #043b3b) 100%);
+  border: 1px solid #031417;
+  border-left: 4px solid #ffffff;
+  color: #031417;
+  box-shadow: 2px 2px 0 #031417, 0 0 0 1px color-mix(in srgb, var(--cl-glow) 45%, transparent);
+  font-weight: 800;
+}
+html[data-base="coldlight"][data-theme] .rail .rail-main.active .ico { color: #031417; }
+html[data-base="coldlight"][data-theme] .rail .rail-main.active .count {
+  color: #031417;
+  border-color: rgba(3, 20, 23, .42);
+  background: rgba(255, 255, 255, .30);
+}
+html[data-base="coldlight"][data-theme] .rail .rail-caret {
+  color: var(--cl-glow);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--cl-glow) 35%, transparent);
+  box-shadow: none;
+}
+html[data-base="coldlight"][data-theme] .rail .rail-sub button {
+  color: #b9d6d7;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid transparent;
+}
+html[data-base="coldlight"][data-theme] .rail .rail-sub button:hover {
+  background: color-mix(in srgb, var(--cl-glow) 18%, transparent);
+  border-color: color-mix(in srgb, var(--cl-glow) 45%, transparent);
+  color: #ffffff;
+}
+html[data-base="coldlight"][data-theme] .rail .rail-sys button {
+  background: color-mix(in srgb, var(--cl-frame) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cl-glow) 32%, transparent);
+  color: #d4efef;
+  box-shadow: none;
+}
+html[data-base="coldlight"][data-theme] .rail .rail-sys button:hover {
+  border-color: var(--cl-glow);
+  color: #ffffff;
+}
+html[data-base="coldlight"][data-theme] .rail .rail-foot {
+  color: #b7d2d4;
+  background: transparent;
+  border-color: transparent;
+}
+html[data-base="coldlight"][data-theme] .rail .rail-foot b { color: var(--cl-glow); }
+html[data-base="coldlight"][data-theme] .rail .rail-foot span { color: #8fb8ba; }
+
+/* 4. 顶栏：深色指令条 + 高能青下沿 */
+html[data-base="coldlight"][data-theme] .topbar {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 9px, color-mix(in srgb, var(--cl-glow) 28%, transparent) 9px 10px) right 12px center / 96px 16px no-repeat,
+    linear-gradient(180deg, #133542 0%, #08171f 100%);
+  border: 1px solid var(--cl-line);
+  border-bottom: 3px solid var(--cl-glow);
+  color: #e8fbf8;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .12),
+    inset 0 -1px 0 rgba(0, 0, 0, .5),
+    0 2px 0 color-mix(in srgb, var(--cl-glow) 36%, #000),
+    0 12px 18px -14px var(--cl-shadow);
+}
+html[data-base="coldlight"][data-theme] .topbar .crumb span { color: #8fd8d2; }
+html[data-base="coldlight"][data-theme] .topbar .crumb b { color: #f0fffd; }
+html[data-base="coldlight"][data-theme] .topbar .theme-btn {
+  background: linear-gradient(180deg, #143744 0%, #0a1f29 100%);
+  border: 1px solid color-mix(in srgb, var(--cl-glow) 45%, transparent);
+  color: #d8fbf6;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 1px 0 #000;
+}
+html[data-base="coldlight"][data-theme] .topbar .theme-btn:hover {
+  border-color: var(--cl-glow);
+  color: #ffffff;
+}
+html[data-base="coldlight"][data-theme] .topbar .search {
+  background: #06151c;
+  border: 1px solid var(--cl-glow);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, .55), 0 0 0 1px color-mix(in srgb, var(--cl-glow) 25%, transparent);
+}
+html[data-base="coldlight"][data-theme] .topbar .search input {
+  background: transparent;
+  color: #effffd;
+  box-shadow: none;
+  border: 0;
+}
+html[data-base="coldlight"][data-theme] .topbar .search input::placeholder { color: #82b4b8; }
+html[data-base="coldlight"][data-theme] .topbar .search kbd,
+html[data-base="coldlight"][data-theme] .topbar .search .key {
+  background: #0d2630;
+  color: #9fe3dc;
+  border-color: var(--cl-accent);
+}
+html[data-base="coldlight"][data-theme] :is(.input, input, select, textarea) { caret-color: var(--cl-glow); }
+
+/* 5. 页头凹槽与分区铭牌：补高能边线 */
+html[data-base="coldlight"][data-theme] .page > .page-head {
+  background:
+    linear-gradient(90deg, var(--cl-glow) 0 4px, transparent 4px) left top / 100% 100% no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 11px, color-mix(in srgb, var(--cl-glow) 32%, transparent) 11px 12px) right 12px center / 140px 14px no-repeat,
+    linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 100%);
+  border: 1px solid var(--cl-line);
+  border-bottom: 2px solid var(--cl-frame);
+  border-left: 5px solid var(--cl-glow);
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), 0 2px 0 var(--cl-bevel-hi), 0 4px 0 color-mix(in srgb, var(--cl-frame) 38%, transparent);
+}
+html[data-base="coldlight"][data-theme] .page > .page-head h1 { color: var(--tx); }
+html[data-base="coldlight"][data-theme] .section-title h2 {
+  border-top: 1px solid color-mix(in srgb, var(--cl-glow) 65%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    inset 0 -2px 0 rgba(0, 0, 0, .4),
+    0 0 0 1px color-mix(in srgb, var(--cl-glow) 42%, transparent),
+    2px 2px 0 color-mix(in srgb, var(--cl-glow) 62%, var(--cl-frame));
+}
+html[data-base="coldlight"][data-theme] .section-title h2::before {
+  background: var(--cl-glow);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cl-glow) 25%, transparent);
+}
+html[data-base="coldlight"][data-theme] .dash-head {
+  border-left: 4px solid var(--cl-glow);
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), 0 2px 0 color-mix(in srgb, var(--cl-glow) 38%, var(--cl-frame));
+}
+html[data-base="coldlight"][data-theme] .page .dash-bar {
+  border-left: 6px solid var(--cl-glow);
+  border-top: 1px solid color-mix(in srgb, var(--cl-glow) 45%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 -2px 0 rgba(0, 0, 0, .42), 0 3px 0 color-mix(in srgb, var(--cl-glow) 30%, var(--cl-frame));
+}
+html[data-base="coldlight"][data-theme] .page .dash-bar::after { color: var(--cl-neon); }
+
+/* 6. 通用面板：高能顶轨 + 右上青色角标；保留托架螺丝 */
+html[data-base="coldlight"][data-theme] :is(.card, .rec-card, .stat, .today-panel, .shortcut-dock, .method-of-day, .section-card, .tool-card, .method-card, .board-card) {
+  background:
+    linear-gradient(90deg, var(--cl-glow) 0 4px, transparent 4px) left top / 100% 100% no-repeat,
+    linear-gradient(90deg, var(--cl-glow) 0 108px, var(--cl-glow-2) 108px 130px, transparent 130px) left top / 100% 3px no-repeat,
+    repeating-linear-gradient(180deg, color-mix(in srgb, var(--cl-frame) 4%, transparent) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 48%, var(--cl-plate-c) 100%);
+  border-color: color-mix(in srgb, var(--cl-line) 82%, var(--cl-glow));
+  box-shadow:
+    inset 0 1px 0 var(--cl-bevel-hi),
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-bevel-lo) 28%, transparent),
+    inset 0 -1px 0 var(--cl-bevel-lo),
+    0 2px 0 var(--cl-frame),
+    0 4px 0 color-mix(in srgb, var(--cl-frame) 38%, transparent),
+    0 12px 18px -12px var(--cl-shadow);
+}
+html[data-base="coldlight"][data-theme] :is(.card, .rec-card, .stat, .today-panel, .shortcut-dock, .method-of-day, .section-card, .tool-card, .method-card, .board-card)::after {
+  background:
+    linear-gradient(var(--cl-glow), var(--cl-glow)) left 5px top 5px / 14px 2px no-repeat,
+    linear-gradient(var(--cl-glow), var(--cl-glow)) left 5px top 5px / 2px 14px no-repeat,
+    linear-gradient(var(--cl-glow), var(--cl-glow)) right 5px top 5px / 14px 2px no-repeat,
+    linear-gradient(var(--cl-glow), var(--cl-glow)) right 5px top 5px / 2px 14px no-repeat,
+    repeating-linear-gradient(90deg, var(--cl-vent) 0 2px, transparent 2px 5px) right 24px bottom 8px / 56px 6px no-repeat;
+}
+html[data-base="coldlight"][data-theme] :is(.card, .rec-card, .stat, .today-panel, .shortcut-dock, .method-of-day, .section-card, .tool-card, .method-card, .board-card):hover {
+  border-color: var(--cl-glow);
+  box-shadow:
+    inset 0 1px 0 var(--cl-bevel-hi),
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-glow) 38%, transparent),
+    inset 0 -1px 0 var(--cl-bevel-lo),
+    0 2px 0 var(--cl-frame),
+    0 5px 0 color-mix(in srgb, var(--cl-glow) 55%, var(--cl-frame)),
+    0 16px 22px -14px var(--cl-shadow);
+}
+html[data-base="coldlight"][data-theme] :is(.dash, .pg-hero, .pg-grid, .pg-subs, .tool-common) {
+  border-top: 1px solid color-mix(in srgb, var(--cl-glow) 55%, var(--cl-line));
+  box-shadow:
+    inset 0 2px 4px color-mix(in srgb, var(--cl-frame) 28%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-glow) 22%, transparent),
+    inset 0 1px 0 var(--cl-glow),
+    0 1px 0 var(--cl-bevel-hi);
+}
+
+/* 7. 按钮与主操作：高能青键帽 */
+html[data-base="coldlight"][data-theme] .overview-actions .btn:first-child,
+html[data-base="coldlight"][data-theme] body .btn.primary:not(.ghost) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cl-neon) 88%, #fff) 0%, var(--cl-glow) 58%, color-mix(in srgb, var(--cl-glow) 64%, #033) 100%);
+  border-color: color-mix(in srgb, var(--cl-glow) 42%, #022);
+  color: #03171a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .55),
+    inset 0 -2px 0 rgba(0, 0, 0, .26),
+    0 2px 0 color-mix(in srgb, var(--cl-glow) 40%, #000),
+    0 3px 0 rgba(0, 0, 0, .28);
+  text-shadow: none;
+  font-weight: 800;
+}
+html[data-base="coldlight"][data-theme] .overview-actions .btn:first-child:hover,
+html[data-base="coldlight"][data-theme] body .btn.primary:not(.ghost):hover {
+  background: linear-gradient(180deg, #d8fff9 0%, var(--cl-neon) 60%, var(--cl-glow) 100%);
+  color: #021214;
+}
+html[data-base="coldlight"][data-theme] .btn {
+  border-color: color-mix(in srgb, var(--cl-line) 82%, var(--cl-glow));
+}
+html[data-base="coldlight"][data-theme] .btn:hover {
+  border-color: var(--cl-glow);
+}
+html[data-base="coldlight"][data-theme] .btn.ghost:hover {
+  background: color-mix(in srgb, var(--cl-glow) 16%, var(--cl-plate-a));
+  border-color: var(--cl-glow);
+  color: var(--tx);
+}
+html[data-base="coldlight"][data-theme] #wbDock.wb-dock {
+  border-color: var(--cl-glow);
+  background: linear-gradient(180deg, #143744 0%, #07161d 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-glow) 40%, transparent),
+    0 2px 0 #041017,
+    0 12px 18px -14px var(--cl-shadow);
+}
+html[data-base="coldlight"][data-theme] #wbDock .wb-dock-btn.wb-dock-ask {
+  background: var(--cl-glow);
+  color: #03171a;
+  font-weight: 800;
+}
+html[data-base="coldlight"][data-theme] :is(.kn-path, .kn-map, .kn-brief, .tri-zone-card) {
+  border-left-color: var(--cl-glow);
+}
+html[data-base="coldlight"][data-theme] .kn-step {
+  border-top-color: var(--cl-glow);
+}
+html[data-base="coldlight"][data-theme] .kn-subj.on {
+  border-color: var(--cl-glow);
+  background: color-mix(in srgb, var(--cl-glow) 16%, var(--cl-plate-b));
+}
+/* ============================================================
+   第十轮：冷光 v1.9 · 深层机架 / 勋章式机械未来 / 全组件基底化
+   去玻璃：不用毛玻璃、镜面渐变、柔光；层次靠硬边、凹槽、阶梯硬影
+   ============================================================ */
+html[data-base="coldlight"][data-theme] .page {
+  box-shadow:
+    inset 0 4px 0 var(--cl-glow),
+    inset 0 6px 0 color-mix(in srgb, var(--cl-glow) 24%, transparent),
+    inset 0 7px 0 var(--cl-frame),
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-bevel-lo) 55%, transparent),
+    0 2px 0 #041017,
+    0 5px 0 var(--cl-frame),
+    0 9px 0 color-mix(in srgb, var(--cl-glow) 24%, #041017),
+    0 14px 0 color-mix(in srgb, var(--cl-frame) 68%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--cl-glow) 45%, transparent),
+    0 30px 42px -24px var(--cl-shadow) !important;
+}
+
+/* 英雄区：双层机加边框 + 内凹装甲槽 + 五层硬影 */
+html[data-base="coldlight"][data-theme] :is(.overview-hero, .hero, .periodic-hero) {
+  border: 2px solid var(--cl-frame-2) !important;
+  border-left: 5px solid var(--cl-glow) !important;
+  box-shadow:
+    inset 0 0 0 4px var(--cl-frame-2),
+    inset 0 0 0 5px color-mix(in srgb, var(--cl-glow) 78%, transparent),
+    inset 0 0 0 6px color-mix(in srgb, var(--cl-glow) 18%, transparent),
+    inset 0 10px 0 color-mix(in srgb, var(--cl-glow) 6%, transparent),
+    0 4px 0 var(--cl-frame),
+    0 8px 0 color-mix(in srgb, var(--cl-frame) 72%, #000),
+    0 11px 0 color-mix(in srgb, var(--cl-glow) 32%, transparent),
+    0 26px 34px -18px var(--cl-shadow) !important;
+}
+html[data-base="coldlight"][data-theme] .overview-stats {
+  border: 2px solid var(--cl-glow) !important;
+  outline: 2px solid var(--cl-frame) !important;
+  outline-offset: 3px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    inset 0 0 0 2px var(--cl-frame),
+    inset 0 0 0 3px color-mix(in srgb, var(--cl-glow) 46%, transparent),
+    0 2px 0 #041017,
+    0 5px 0 #041017,
+    0 9px 0 color-mix(in srgb, var(--cl-glow) 34%, var(--cl-frame)),
+    0 14px 0 color-mix(in srgb, var(--cl-glow) 16%, #041017),
+    0 28px 32px -16px var(--cl-shadow) !important;
+}
+
+/* 托盘改深色机舱凹槽：浅色装甲卡浮在深凹槽上，层次拉开 */
+html[data-base="coldlight"][data-theme] :is(.dash, .pg-hero, .pg-grid, .pg-subs, .tool-common) {
+  border-radius: 0 !important;
+  border: 1px solid var(--cl-line) !important;
+  border-top: 2px solid var(--cl-glow) !important;
+  background:
+    linear-gradient(90deg, var(--cl-glow) 0 42px, transparent 42px) left top / 100% 2px no-repeat,
+    linear-gradient(90deg, transparent 0 calc(100% - 42px), var(--cl-glow) calc(100% - 42px) 100%) right top / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 21px, color-mix(in srgb, var(--cl-glow) 14%, transparent) 21px 22px),
+    linear-gradient(180deg, #0e2732 0%, #06141b 100%) !important;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-glow) 22%, transparent),
+    inset 0 12px 22px rgba(0, 0, 0, .55),
+    inset 0 -8px 14px rgba(0, 0, 0, .38),
+    0 3px 0 #041017,
+    0 6px 0 color-mix(in srgb, var(--cl-frame) 75%, #000),
+    0 20px 26px -16px var(--cl-shadow) !important;
+}
+
+/* 卡片：阶梯式厚装甲底座，硬影逐层向外压 */
+html[data-base="coldlight"][data-theme] :is(.card, .rec-card, .stat, .today-panel, .shortcut-dock, .method-of-day, .section-card, .tool-card, .method-card, .board-card) {
+  box-shadow:
+    inset 0 1px 0 var(--cl-bevel-hi),
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-bevel-lo) 30%, transparent),
+    inset 0 -2px 0 var(--cl-bevel-lo),
+    0 3px 0 var(--cl-frame),
+    0 6px 0 color-mix(in srgb, var(--cl-frame) 58%, transparent),
+    0 9px 0 color-mix(in srgb, var(--cl-glow) 18%, transparent),
+    0 22px 26px -16px var(--cl-shadow) !important;
+}
+html[data-base="coldlight"][data-theme] :is(.card, .rec-card, .stat, .today-panel, .shortcut-dock, .method-of-day, .section-card, .tool-card, .method-card, .board-card):hover {
+  box-shadow:
+    inset 0 1px 0 var(--cl-bevel-hi),
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-glow) 40%, transparent),
+    inset 0 -2px 0 var(--cl-bevel-lo),
+    0 3px 0 var(--cl-frame),
+    0 7px 0 color-mix(in srgb, var(--cl-glow) 58%, var(--cl-frame)),
+    0 11px 0 color-mix(in srgb, var(--cl-glow) 24%, transparent),
+    0 26px 30px -16px var(--cl-shadow) !important;
+}
+html[data-base="coldlight"][data-theme] :is(.pg-metric, .pg-panel, .tri-rail, .tri-zone-card, .rec-method, .tool-tile) {
+  border-radius: 0 !important;
+  border: 2px solid var(--cl-line) !important;
+  box-shadow:
+    inset 0 1px 0 var(--cl-bevel-hi),
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-glow) 20%, transparent),
+    0 3px 0 var(--cl-frame),
+    0 6px 0 color-mix(in srgb, var(--cl-glow) 22%, transparent),
+    0 18px 22px -14px var(--cl-shadow) !important;
+}
+
+/* 机械勋章铭牌：钢板底座 + 六角螺栓 + 尾端卡槽；不用斜切玻璃条 */
+html[data-base="coldlight"][data-theme] .section-title h2 {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0 !important;
+  padding: 4px 11px 4px 12px !important;
+  color: var(--tx) !important;
+  background:
+    linear-gradient(90deg, var(--cl-glow) 0 4px, transparent 4px),
+    linear-gradient(90deg, transparent 0 calc(100% - 26px), color-mix(in srgb, var(--cl-glow) 16%, transparent) calc(100% - 26px) 100%),
+    linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 58%, var(--cl-plate-c) 100%) !important;
+  border: 1px solid var(--cl-line) !important;
+  border-left: 1px solid var(--cl-line) !important;
+  border-radius: 0 !important;
+  clip-path: none !important;
+  box-shadow:
+    inset 0 1px 0 var(--cl-bevel-hi),
+    inset 0 -2px 0 var(--cl-frame),
+    3px 3px 0 color-mix(in srgb, var(--cl-glow) 46%, var(--cl-frame)) !important;
+  letter-spacing: .08em;
+}
+html[data-base="coldlight"][data-theme] .section-title h2::before {
+  content: "" !important;
+  display: inline-block !important;
+  flex: none;
+  width: 10px;
+  height: 11px;
+  margin-right: 9px;
+  background: var(--cl-glow) !important;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+html[data-base="coldlight"][data-theme] .section-title h2::after {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 22px;
+  height: 7px;
+  margin-left: 10px;
+  vertical-align: 1px;
+  background: repeating-linear-gradient(90deg, var(--cl-bright) 0 2px, transparent 2px 5px) !important;
+  opacity: 1;
+}
+html[data-base="coldlight"][data-theme] .overview-copy .kicker {
+  padding: 5px 11px 5px 8px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .12),
+    inset 0 -2px 0 rgba(0, 0, 0, .45),
+    0 2px 0 color-mix(in srgb, var(--cl-glow) 42%, #000),
+    0 4px 0 #041017 !important;
+}
+html[data-base="coldlight"][data-theme] .pg-metric .kicker::before {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 2px 2px 0 var(--cl-line) !important;
+}
+html[data-base="coldlight"][data-theme] .pg-metric:first-child .kicker::before {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 2px 2px 0 #041017 !important;
+}
+
+/* 全组件：直角、机加边框与统一悬停 */
+html[data-base="coldlight"][data-theme] :is(.main, .topbar, .rail, .wb-set) :is(button, input, select, textarea, .pill, .chip, .own-chip, .card, .task, .plan-row, .rec-plan, .plan-empty, .qn-tag, .qn-kind, .qn-empty, .qn-file-pending, .qn-file-skip, .qn-att, .qn-thumb, .qn-file-ico, .qn-file-text pre, .tri-rail, .tri-zone-card, .rec-method, .tool-tile, .face-quote, .face-sides > div, .face-dim, .build-tri-card, .build-human-item, .logic-card, .logic-chain-node, .logic-l4, .logic-method, .logic-dir, .logic-panel-index, .kn-browse, .kn-node, .kn-study, .kn-map, .kn-judge, .kn-card, .kn-brief, .kn-board-link, .kn-res, .kn-subj, .kn-sec, .kn-method-tip, .kn-figs-more, .wb-brief-figs, .lab-fig-more, .sv-figs, .pr-opt-key, .pr-select select, .tp-sym, .tp-more, .tp-cell, .tp-gapbox, .tp-toolbox, .tp-gloss, .tp-deep-gloss, .plan-form input, .plan-form select, .pg-day i, .pg-day i b, .pg-steps i, .subtable-stats span, .tb-sections button, .spine-nodes button, .dash-btn, .dash-grip, .rec-dots i, .task .del, .plan-row .check) {
+  border-radius: 2px !important;
+}
+html[data-base="coldlight"][data-theme] :is(.quick button, .tri-zone-card, .rec-method, .tool-tile, .face-quote, .build-tri-card, .logic-card, .logic-chain-node, .task, .plan-row, .rec-plan, .kn-study, .kn-map, .kn-judge, .kn-card, .kn-briefs .kn-brief, .kn-board-link, .kn-ext a.kn-res, .kn-browse, .kn-node, .qn-empty) {
+  background: linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 100%) !important;
+  border: 1px solid var(--cl-line) !important;
+  color: var(--tx) !important;
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), 0 2px 0 #041017, 3px 3px 0 color-mix(in srgb, var(--cl-glow) 24%, transparent) !important;
+}
+html[data-base="coldlight"][data-theme] :is(.quick button, .tri-zone-card, .rec-method, .tool-tile, .face-quote, .build-tri-card, .logic-card, .logic-chain-node, .task, .plan-row, .rec-plan, .kn-study, .kn-map, .kn-judge, .kn-card, .kn-briefs .kn-brief, .kn-board-link, .kn-ext a.kn-res, .kn-browse, .kn-node):hover {
+  border-color: var(--cl-glow) !important;
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), inset 0 0 0 1px color-mix(in srgb, var(--cl-glow) 30%, transparent), 0 2px 0 #041017, 3px 3px 0 var(--cl-glow) !important;
+}
+html[data-base="coldlight"][data-theme] .pill,
+html[data-base="coldlight"][data-theme] .chip {
+  border-radius: 2px !important;
+  background: var(--cl-well-a) !important;
+  color: var(--tx) !important;
+  border: 1px solid var(--cl-line) !important;
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), 0 1px 0 var(--cl-frame) !important;
+}
+html[data-base="coldlight"][data-theme] .quick button { font-weight: 700; }
+
+/* 设置弹窗：深色驾驶舱头尾 + 机加槽轨 + 青色键帽 */
+html[data-base="coldlight"][data-theme] .wb-set__scrim {
+  background: rgba(3, 11, 15, .80) !important;
+  backdrop-filter: none !important;
+}
+html[data-base="coldlight"][data-theme] .wb-set__sheet {
+  border-radius: 0 !important;
+  background: linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 100%) !important;
+  color: var(--tx) !important;
+  border: 2px solid var(--cl-line) !important;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-glow) 28%, transparent),
+    0 3px 0 #041017,
+    0 6px 0 color-mix(in srgb, var(--cl-frame) 70%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--cl-glow) 20%, transparent),
+    0 28px 44px -18px rgba(0, 0, 0, .65) !important;
+}
+html[data-base="coldlight"][data-theme] .wb-set__head {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 11px, color-mix(in srgb, var(--cl-glow) 28%, transparent) 11px 12px) right 16px center / 120px 14px no-repeat,
+    linear-gradient(180deg, #123340 0%, #08171f 100%) !important;
+  border-bottom: 2px solid var(--cl-glow) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 2px 0 #041017 !important;
+}
+html[data-base="coldlight"][data-theme] .wb-set__title .k { color: var(--cl-neon) !important; font-weight: 700; }
+html[data-base="coldlight"][data-theme] .wb-set__title h2 { color: #effffd !important; font-weight: 800; }
+html[data-base="coldlight"][data-theme] .wb-set__meta { color: #9fc9cc !important; }
+html[data-base="coldlight"][data-theme] .wb-set__x {
+  background: #0a1f29 !important;
+  border: 2px solid var(--cl-line) !important;
+  color: var(--cl-neon) !important;
+  box-shadow: 2px 2px 0 #041017 !important;
+}
+html[data-base="coldlight"][data-theme] .wb-set__x:hover { border-color: var(--cl-glow) !important; color: #ffffff !important; }
+html[data-base="coldlight"][data-theme] .wb-set__nav {
+  background: linear-gradient(180deg, #0d2530 0%, #07161d 100%) !important;
+  border-right: 2px solid var(--cl-line) !important;
+  box-shadow: inset -1px 0 0 color-mix(in srgb, var(--cl-glow) 26%, transparent) !important;
+}
+html[data-base="coldlight"][data-theme] .wb-set__nav button {
+  color: #b9d6d9 !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+html[data-base="coldlight"][data-theme] .wb-set__nav button i { color: var(--cl-glow) !important; opacity: 1; }
+html[data-base="coldlight"][data-theme] .wb-set__nav button:hover {
+  background: color-mix(in srgb, var(--cl-glow) 12%, transparent) !important;
+  border-color: color-mix(in srgb, var(--cl-glow) 40%, transparent) !important;
+  color: #ffffff !important;
+}
+html[data-base="coldlight"][data-theme] .wb-set__nav button.on {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--cl-glow) 28%, transparent), color-mix(in srgb, var(--cl-glow) 8%, transparent)) !important;
+  color: #effffd !important;
+  border-color: color-mix(in srgb, var(--cl-glow) 52%, transparent) !important;
+  box-shadow: inset 4px 0 0 var(--cl-bright), inset 0 0 0 1px color-mix(in srgb, var(--cl-glow) 20%, transparent) !important;
+  font-weight: 800;
+}
+html[data-base="coldlight"][data-theme] .wb-pane h3 {
+  position: relative;
+  margin: 0 0 5px !important;
+  padding-left: 14px !important;
+  color: var(--tx) !important;
+  font-weight: 800 !important;
+  letter-spacing: .04em;
+}
+html[data-base="coldlight"][data-theme] .wb-pane h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 6px;
+  height: 15px;
+  transform: translateY(-50%);
+  background: var(--cl-bright);
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%);
+  box-shadow: 2px 2px 0 var(--cl-line);
+}
+html[data-base="coldlight"][data-theme] .wb-row { border-top: 1px solid color-mix(in srgb, var(--cl-line) 42%, transparent) !important; }
+html[data-base="coldlight"][data-theme] .wb-row > label { color: var(--tx) !important; font-weight: 700; }
+html[data-base="coldlight"][data-theme] .wb-row > label span { color: var(--tx3) !important; }
+html[data-base="coldlight"][data-theme] .wb-row select,
+html[data-base="coldlight"][data-theme] .wb-row input[type="text"],
+html[data-base="coldlight"][data-theme] .wb-row input[type="number"] {
+  background: var(--cl-well-a) !important;
+  color: var(--tx) !important;
+  border: 2px solid var(--cl-line) !important;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, .16) !important;
+}
+html[data-base="coldlight"][data-theme] .wb-row select:focus,
+html[data-base="coldlight"][data-theme] .wb-row input[type="text"]:focus,
+html[data-base="coldlight"][data-theme] .wb-row input[type="number"]:focus {
+  outline: none !important;
+  border-color: var(--cl-glow) !important;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, .16), 0 0 0 2px color-mix(in srgb, var(--cl-glow) 28%, transparent) !important;
+}
+html[data-base="coldlight"][data-theme] .wb-row select option { background: var(--cl-plate-a) !important; color: var(--tx) !important; }
+html[data-base="coldlight"][data-theme] .wb-row input[type="range"] { accent-color: var(--cl-bright) !important; }
+html[data-base="coldlight"][data-theme] .wb-seg {
+  background: var(--cl-well-b) !important;
+  border: 2px solid var(--cl-line) !important;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, .18) !important;
+  padding: 2px !important;
+}
+html[data-base="coldlight"][data-theme] .wb-seg button { color: var(--tx2) !important; border: 0 !important; }
+html[data-base="coldlight"][data-theme] .wb-seg button:hover:not(.on) { color: var(--tx) !important; background: color-mix(in srgb, var(--cl-glow) 14%, transparent) !important; }
+html[data-base="coldlight"][data-theme] .wb-seg button.on {
+  background: var(--cl-bright) !important;
+  color: #03171a !important;
+  box-shadow: 0 2px 0 #041017, inset 0 1px 0 rgba(255, 255, 255, .35) !important;
+  font-weight: 800;
+}
+html[data-base="coldlight"][data-theme] .wb-sw i {
+  border-radius: 2px !important;
+  border: 2px solid var(--cl-line) !important;
+  background: var(--cl-well-b) !important;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, .2) !important;
+}
+html[data-base="coldlight"][data-theme] .wb-sw i::after {
+  border-radius: 1px !important;
+  top: 2px !important;
+  left: 2px !important;
+  width: 14px !important;
+  height: 14px !important;
+  background: var(--cl-line) !important;
+}
+html[data-base="coldlight"][data-theme] .wb-sw input:checked + i { background: color-mix(in srgb, var(--cl-bright) 30%, var(--cl-well-b)) !important; border-color: var(--cl-glow) !important; }
+html[data-base="coldlight"][data-theme] .wb-sw input:checked + i::after { left: 22px !important; background: var(--cl-bright) !important; box-shadow: 0 0 0 1px #041017; }
+html[data-base="coldlight"][data-theme] .wb-base {
+  background: linear-gradient(180deg, var(--cl-plate-a), var(--cl-plate-c)) !important;
+  color: var(--tx) !important;
+  border: 2px solid var(--cl-line) !important;
+  box-shadow: 2px 2px 0 #041017 !important;
+}
+html[data-base="coldlight"][data-theme] .wb-base b { border-radius: 0 !important; }
+html[data-base="coldlight"][data-theme] .wb-base span { color: var(--tx) !important; }
+html[data-base="coldlight"][data-theme] .wb-base small { color: var(--tx3) !important; }
+html[data-base="coldlight"][data-theme] .wb-base:hover { transform: none !important; border-color: var(--cl-glow) !important; }
+html[data-base="coldlight"][data-theme] .wb-base.on {
+  background: color-mix(in srgb, var(--cl-bright) 16%, var(--cl-plate-a)) !important;
+  border-color: var(--cl-glow) !important;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cl-glow) 45%, transparent), 3px 3px 0 var(--cl-frame) !important;
+}
+html[data-base="coldlight"][data-theme] .wb-base.on::after {
+  border-radius: 1px !important;
+  background: var(--cl-bright) !important;
+  box-shadow: 0 0 0 2px #041017, 0 0 0 3px var(--cl-glow) !important;
+  transform: rotate(45deg);
+}
+html[data-base="coldlight"][data-theme] .wb-base-doc {
+  background: var(--cl-well-a) !important;
+  color: var(--tx) !important;
+  border: 2px solid var(--cl-line) !important;
+  border-left: 5px solid var(--cl-glow) !important;
+  box-shadow: 3px 3px 0 var(--cl-frame) !important;
+}
+html[data-base="coldlight"][data-theme] .wb-base-doc b { color: var(--tx) !important; }
+html[data-base="coldlight"][data-theme] .wb-base-doc p { color: var(--tx2) !important; }
+html[data-base="coldlight"][data-theme] .wb-base-archived { color: var(--cl-accent) !important; font-weight: 700; }
+html[data-base="coldlight"][data-theme] .wb-recipe { color: var(--tx2) !important; }
+html[data-base="coldlight"][data-theme] .wb-recipe th {
+  background: var(--cl-well-b) !important;
+  color: var(--tx) !important;
+  border-bottom: 2px solid var(--cl-line) !important;
+}
+html[data-base="coldlight"][data-theme] .wb-recipe td { color: var(--tx2) !important; border-bottom: 1px solid color-mix(in srgb, var(--cl-line) 45%, transparent) !important; }
+html[data-base="coldlight"][data-theme] .wb-recipe tfoot td { background: var(--cl-well-a) !important; color: var(--tx) !important; font-weight: 800; border-bottom: 0 !important; }
+html[data-base="coldlight"][data-theme] .wb-note {
+  background: var(--cl-well-a) !important;
+  color: var(--tx2) !important;
+  border: 1px solid var(--cl-line) !important;
+  border-left: 5px solid var(--cl-glow) !important;
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), 2px 2px 0 var(--cl-frame) !important;
+}
+html[data-base="coldlight"][data-theme] .wb-sound-group {
+  display: inline-block;
+  margin: 16px 0 4px !important;
+  padding: 2px 9px !important;
+  background: var(--cl-well-b) !important;
+  color: var(--cl-accent) !important;
+  border-left: 4px solid var(--cl-glow) !important;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+html[data-base="coldlight"][data-theme] .wb-kv dt { color: var(--tx3) !important; }
+html[data-base="coldlight"][data-theme] .wb-kv dd { color: var(--tx) !important; }
+html[data-base="coldlight"][data-theme] .wb-btn {
+  background: linear-gradient(180deg, var(--cl-plate-a), var(--cl-plate-c)) !important;
+  color: var(--tx) !important;
+  border: 2px solid var(--cl-line) !important;
+  box-shadow: 2px 2px 0 var(--cl-frame) !important;
+  font-weight: 700;
+}
+html[data-base="coldlight"][data-theme] .wb-btn:hover { border-color: var(--cl-glow) !important; }
+html[data-base="coldlight"][data-theme] .wb-btn--pri {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cl-neon) 88%, #fff) 0%, var(--cl-glow) 62%, color-mix(in srgb, var(--cl-glow) 68%, #033) 100%) !important;
+  color: #03171a !important;
+  border-color: color-mix(in srgb, var(--cl-glow) 45%, #022) !important;
+  box-shadow: 2px 2px 0 #041017, inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 -2px 0 rgba(0, 0, 0, .24) !important;
+}
+html[data-base="coldlight"][data-theme="day"] .wb-btn--danger { color: #9c2f1d !important; border-color: #9c2f1d !important; }
+html[data-base="coldlight"][data-theme="night"] .wb-btn--danger { color: #ff9b8a !important; border-color: #ff9b8a !important; }
+html[data-base="coldlight"][data-theme] .wb-set__foot {
+  background: linear-gradient(180deg, #0c232d 0%, #07161d 100%) !important;
+  border-top: 2px solid var(--cl-glow) !important;
+  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--cl-glow) 22%, transparent), 0 -2px 0 #041017 !important;
+}
+html[data-base="coldlight"][data-theme] .wb-set__foot .wb-btn {
+  background: #102c36 !important;
+  color: #d9f7f3 !important;
+  border-color: #2e6c7e !important;
+  box-shadow: 2px 2px 0 #041017 !important;
+}
+html[data-base="coldlight"][data-theme] .wb-set__foot .wb-btn:hover { border-color: var(--cl-glow) !important; color: #ffffff !important; }
+html[data-base="coldlight"][data-theme] .wb-set__foot .wb-btn--pri {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cl-neon) 88%, #fff) 0%, var(--cl-glow) 62%, color-mix(in srgb, var(--cl-glow) 68%, #033) 100%) !important;
+  color: #03171a !important;
+  border-color: color-mix(in srgb, var(--cl-glow) 45%, #022) !important;
+  box-shadow: 2px 2px 0 #041017, inset 0 1px 0 rgba(255, 255, 255, .5) !important;
+}
+html[data-base="coldlight"][data-theme="day"] .wb-set__foot .wb-btn--danger { color: #ffb0a3 !important; border-color: #b9523e !important; }
+html[data-base="coldlight"][data-theme="night"] .wb-set__foot .wb-btn--danger { color: #ff9b8a !important; border-color: #b9523e !important; }
+html[data-base="coldlight"][data-theme] .wb-dirty { color: #9fc9cc !important; }
+html[data-base="coldlight"][data-theme] .wb-dirty::before { border-radius: 0 !important; background: var(--cl-line) !important; }
+html[data-base="coldlight"][data-theme] .wb-dirty.on { color: var(--cl-neon) !important; }
+html[data-base="coldlight"][data-theme] .wb-dirty.on::before { background: var(--cl-bright) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--cl-glow) 24%, transparent) !important; }
+html[data-base="coldlight"][data-theme] .wb-set__hint { color: #8fb8ba !important; }
+
+/* 搜索浮层、抽屉、吐司、助手与导出面板：全部落冷光机械层 */
+html[data-base="coldlight"][data-theme] .search-pop {
+  border-radius: 0 !important;
+  background: linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 100%) !important;
+  color: var(--tx) !important;
+  border: 2px solid var(--cl-line) !important;
+  border-top: 4px solid var(--cl-glow) !important;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-glow) 26%, transparent),
+    0 3px 0 #041017,
+    0 6px 0 color-mix(in srgb, var(--cl-frame) 70%, transparent),
+    0 20px 28px -14px var(--cl-shadow) !important;
+}
+html[data-base="coldlight"][data-theme] .search-pop .hit { border-bottom: 1px solid color-mix(in srgb, var(--cl-line) 55%, transparent) !important; color: var(--tx) !important; }
+html[data-base="coldlight"][data-theme] .search-pop .hit:hover,
+html[data-base="coldlight"][data-theme] .search-pop .hit.sel {
+  background: color-mix(in srgb, var(--cl-bright) 16%, var(--cl-plate-a)) !important;
+  box-shadow: inset 4px 0 0 var(--cl-bright);
+}
+html[data-base="coldlight"][data-theme] .search-pop .hit b { color: var(--tx) !important; }
+html[data-base="coldlight"][data-theme] .search-pop .hit .meta { color: var(--tx3) !important; }
+html[data-base="coldlight"][data-theme] .search-pop .type {
+  border-radius: 2px !important;
+  background: var(--cl-well-a) !important;
+  color: var(--tx) !important;
+  border: 1px solid var(--cl-line) !important;
+  font-weight: 700;
+}
+html[data-base="coldlight"][data-theme] .drawer { background: rgba(3, 11, 15, .80) !important; backdrop-filter: none !important; }
+html[data-base="coldlight"][data-theme] .drawer-panel {
+  border-radius: 0 !important;
+  background: linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 100%) !important;
+  color: var(--tx) !important;
+  border-left: 3px solid var(--cl-line) !important;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-glow) 24%, transparent),
+    -4px 0 0 #041017,
+    -8px 0 0 color-mix(in srgb, var(--cl-glow) 32%, transparent),
+    -26px 0 40px rgba(0, 0, 0, .45) !important;
+}
+html[data-base="coldlight"][data-theme] .drawer-panel h2 { color: var(--tx) !important; }
+html[data-base="coldlight"][data-theme] .drawer-panel h3 {
+  color: var(--cl-accent) !important;
+  border-left: 4px solid var(--cl-bright);
+  padding-left: 8px;
+  font-weight: 800;
+}
+html[data-base="coldlight"][data-theme] .drawer-panel p,
+html[data-base="coldlight"][data-theme] .drawer-panel li { color: var(--tx2) !important; }
+html[data-base="coldlight"][data-theme] .drawer-panel .close {
+  border-radius: 2px !important;
+  background: var(--cl-well-a) !important;
+  color: var(--tx) !important;
+  border: 2px solid var(--cl-line) !important;
+  box-shadow: 2px 2px 0 var(--cl-frame) !important;
+}
+html[data-base="coldlight"][data-theme] .drawer-panel .close:hover { border-color: var(--cl-glow) !important; color: var(--cl-accent) !important; }
+html[data-base="coldlight"][data-theme] .drawer-panel .hit-card {
+  border-radius: 0 !important;
+  background: color-mix(in srgb, var(--cl-bright) 9%, var(--cl-plate-a)) !important;
+  color: var(--tx) !important;
+  border: 1px solid var(--cl-line) !important;
+  border-left: 5px solid var(--cl-bright) !important;
+  box-shadow: 3px 3px 0 var(--cl-frame) !important;
+}
+html[data-base="coldlight"][data-theme] .drawer-panel .hit-card b { color: var(--tx) !important; }
+html[data-base="coldlight"][data-theme] .drawer-panel .hit-card small { color: var(--tx3) !important; }
+html[data-base="coldlight"][data-theme] .drawer-panel .field > span { color: var(--tx2) !important; font-weight: 700; }
+html[data-base="coldlight"][data-theme] .drawer-panel .field input,
+html[data-base="coldlight"][data-theme] .drawer-panel .field select,
+html[data-base="coldlight"][data-theme] .drawer-panel .field textarea {
+  border-radius: 2px !important;
+  background: var(--cl-well-a) !important;
+  color: var(--tx) !important;
+  border: 2px solid var(--cl-line) !important;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, .16) !important;
+}
+html[data-base="coldlight"][data-theme] .drawer-panel .field input:focus,
+html[data-base="coldlight"][data-theme] .drawer-panel .field select:focus,
+html[data-base="coldlight"][data-theme] .drawer-panel .field textarea:focus {
+  border-color: var(--cl-glow) !important;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, .16), 0 0 0 2px color-mix(in srgb, var(--cl-glow) 28%, transparent) !important;
+}
+html[data-base="coldlight"][data-theme] .drawer-panel .field option { background: var(--cl-plate-a) !important; color: var(--tx) !important; }
+html[data-base="coldlight"][data-theme] .toast {
+  border-radius: 0 !important;
+  background: #0c222b !important;
+  color: #eafffb !important;
+  border: 2px solid var(--cl-glow) !important;
+  box-shadow: 4px 4px 0 #041017, 0 0 0 1px color-mix(in srgb, var(--cl-glow) 28%, transparent) !important;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+html[data-base="coldlight"][data-theme] #wbAssist,
+html[data-base="coldlight"][data-theme] #wb-export-panel {
+  border-radius: 0 !important;
+  background: linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 100%) !important;
+  color: var(--tx) !important;
+  border: 2px solid var(--cl-line) !important;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-glow) 22%, transparent),
+    4px 4px 0 #041017,
+    8px 8px 0 color-mix(in srgb, var(--cl-frame) 65%, transparent),
+    0 24px 32px -16px var(--cl-shadow) !important;
+}
+html[data-base="coldlight"][data-theme] #wbAssist .wa-head,
+html[data-base="coldlight"][data-theme] #wb-export-panel .xp-head {
+  background: linear-gradient(180deg, #123340 0%, #08171f 100%) !important;
+  border-bottom: 2px solid var(--cl-glow) !important;
+}
+html[data-base="coldlight"][data-theme] #wbAssist .wa-head,
+html[data-base="coldlight"][data-theme] #wbAssist .wa-head * { color: #eafffb !important; }
+html[data-base="coldlight"][data-theme] #wbAssist .wa-in input,
+html[data-base="coldlight"][data-theme] #wbAssist textarea {
+  border-radius: 2px !important;
+  background: var(--cl-well-a) !important;
+  color: var(--tx) !important;
+  border: 2px solid var(--cl-line) !important;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, .16) !important;
+}
+html[data-base="coldlight"][data-theme] #wbAssist .wa-in button,
+html[data-base="coldlight"][data-theme] #wbAssist .wa-btn,
+html[data-base="coldlight"][data-theme] #wbAssist .wa-chips button {
+  border-radius: 2px !important;
+  background: linear-gradient(180deg, var(--cl-plate-a), var(--cl-plate-c)) !important;
+  color: var(--tx) !important;
+  border: 2px solid var(--cl-line) !important;
+  box-shadow: 2px 2px 0 var(--cl-frame) !important;
+}
+html[data-base="coldlight"][data-theme] #wbAssist .wa-in button:hover,
+html[data-base="coldlight"][data-theme] #wbAssist .wa-btn:hover,
+html[data-base="coldlight"][data-theme] #wbAssist .wa-chips button:hover { border-color: var(--cl-glow) !important; }
+html[data-base="coldlight"][data-theme] #wbAssist .wa-in button.wa-go {
+  background: var(--cl-glow) !important;
+  color: #03171a !important;
+  border-color: #041017 !important;
+  font-weight: 800;
+}
+html[data-base="coldlight"][data-theme] #wbAssist .wa-row { border: 1px solid transparent !important; }
+html[data-base="coldlight"][data-theme] #wbAssist .wa-row:hover { background: color-mix(in srgb, var(--cl-bright) 12%, transparent) !important; border-color: color-mix(in srgb, var(--cl-glow) 40%, transparent) !important; }
+html[data-base="coldlight"][data-theme] #wb-export-panel .xp-ctx {
+  border-radius: 0 !important;
+  background: var(--cl-well-a) !important;
+  color: var(--tx2) !important;
+  border: 2px solid var(--cl-line) !important;
+  box-shadow: 2px 2px 0 var(--cl-frame) !important;
+}
+html[data-base="coldlight"][data-theme] #wb-export-panel .xp-x { color: var(--tx) !important; }
+html[data-base="coldlight"][data-theme] #wb-export-panel .xp-ctx button { background: var(--cl-glow) !important; color: #03171a !important; border: 1px solid #041017 !important; font-weight: 800; }
+
+/* 渐进披露：系统说明默认收起，只留一行入口；需要时再展开 */
+.tri-fold{display:block;min-width:0}
+.tri-fold > summary,.kn-path-fold > summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;cursor:pointer;list-style:none;font-size:12.5px;color:var(--tx2);line-height:1.5}
+.tri-fold > summary::-webkit-details-marker,.kn-path-fold > summary::-webkit-details-marker{display:none}
+.tri-fold > summary b,.kn-path-fold > summary b{color:var(--tx);font-size:13px}
+.tri-fold-ico{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid var(--line);border-radius:5px;font-size:11px;color:var(--tx3);transition:transform .18s ease}
+.tri-fold[open] > summary .tri-fold-ico{transform:rotate(90deg)}
+.tri-fold-sub{color:var(--tx3);font-size:11.5px}
+.tri-fold-hint{margin-left:auto;color:var(--tx3);font-size:11px}
+.tri-fold[open] > summary .tri-fold-hint,.kn-path-fold[open] > summary .tri-fold-hint{color:var(--tx2)}
+.tri-fold-body{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.v5-zone-loop.tri-fold{padding:0;margin:8px 0 10px;background:var(--panel2)}
+.v5-zone-loop.tri-fold > summary{padding:9px 14px}
+.v5-zone-loop.tri-fold .tri-fold-body{padding:0 14px 12px}
+.v5-zone-loop.tri-fold .v5-loop-head{margin:0 0 8px}
+.kn-path-fold{display:block}
+.kn-path-fold > summary{padding:1px 0}
+.kn-path-fold > .kn-steps{margin-top:9px}
+.tri-rail:has(> .tri-fold){padding:0;background:transparent;border-style:dashed}
+.tri-rail > .tri-fold > summary{padding:8px 12px}
+.tri-rail > .tri-fold > .tri-fold-body{padding:0 12px 12px}
+.kn-path:has(> .kn-path-fold){padding:8px 12px}
+
+/* 隐藏按钮与折叠小面板 */
+[hidden]{display:none!important}
+.logic-fold{margin-top:10px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;background:var(--panel2)}
+.logic-fold > summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:12px;color:var(--tx2)}
+.logic-fold > summary::-webkit-details-marker{display:none}
+.logic-fold > summary b{color:var(--tx);font-size:12.5px}
+.logic-fold[open] > summary .tri-fold-ico{transform:rotate(90deg)}
+.logic-fold > summary .tri-fold-hint{margin-left:auto;color:var(--tx3);font-size:11px}
+.logic-fold > summary + *{margin-top:10px}
+.pg-adv{margin:8px 0;font-size:12px;color:var(--tx2)}
+.pg-adv > summary{cursor:pointer;color:var(--tx3);font-size:11.5px}
+.pg-adv > p{margin:6px 0 0;line-height:1.7}
+
+/* 去除总览重复标题与装饰状态字，保持同排面板等高 */
+.dash-block[data-block="notes"] .section-title h2,
+.dash-block[data-block="plan"] .section-title h2,
+.dash-block[data-block="tasks"] .section-title h2,
+.dash-block[data-block="dock"] .section-title h2{display:none!important}
+.page .dash-bar::after{display:none!important}
+
+/* 第十轮补丁：折叠链路、三位一体、架构/工程/人机面板统一进冷光机械层 */
+html[data-base="coldlight"][data-theme] :is(.v5-zone-loop.tri-fold, .tri-overview, .tri-fold-body, .v5-loop-steps, .build-arch-whole, .build-arch-integration, .v5-loop-step, .build-human-item, .face-dim, .face-sides > div, .own-chip, .logic-lv, .tri-fold-ico) {
+  border-radius: 2px !important;
+}
+html[data-base="coldlight"][data-theme] .v5-zone-loop.tri-fold {
+  background: linear-gradient(180deg, var(--cl-plate-a), var(--cl-plate-b)) !important;
+  border: 1px solid var(--cl-line) !important;
+  border-left: 5px solid var(--cl-bright) !important;
+  color: var(--tx) !important;
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), 3px 3px 0 var(--cl-frame), 6px 6px 0 color-mix(in srgb, var(--cl-glow) 26%, transparent) !important;
+}
+html[data-base="coldlight"][data-theme] .v5-zone-loop.tri-fold > summary {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--cl-bright) 14%, var(--cl-plate-a)), var(--cl-plate-a)) !important;
+  border-bottom: 1px solid var(--cl-line) !important;
+  color: var(--tx) !important;
+}
+html[data-base="coldlight"][data-theme] .tri-fold-ico {
+  background: var(--cl-well-b) !important;
+  border: 1px solid var(--cl-line) !important;
+  color: var(--cl-accent) !important;
+  box-shadow: 1px 1px 0 var(--cl-frame) !important;
+}
+html[data-base="coldlight"][data-theme] .tri-overview {
+  background: linear-gradient(180deg, var(--cl-plate-a), var(--cl-plate-b)) !important;
+  border: 1px solid var(--cl-line) !important;
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi) !important;
+  color: var(--tx) !important;
+}
+html[data-base="coldlight"][data-theme] .tri-zone-card { border-top: 3px solid var(--cl-glow) !important; }
+html[data-base="coldlight"][data-theme] :is(.build-arch-whole, .build-arch-integration) {
+  background: linear-gradient(180deg, var(--cl-plate-a), var(--cl-plate-b)) !important;
+  border: 1px solid var(--cl-line) !important;
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), 3px 3px 0 var(--cl-frame), 6px 6px 0 color-mix(in srgb, var(--cl-glow) 22%, transparent) !important;
+  color: var(--tx) !important;
+}
+html[data-base="coldlight"][data-theme] .build-arch-whole { border-left: 5px solid var(--cl-bright) !important; }
+html[data-base="coldlight"][data-theme] .build-arch-integration { border-top: 3px solid var(--cl-glow) !important; }
+html[data-base="coldlight"][data-theme] :is(.v5-loop-step, .build-human-item, .face-dim, .face-sides > div) {
+  background: var(--cl-well-a) !important;
+  border: 1px solid var(--cl-line) !important;
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), 2px 2px 0 var(--cl-frame) !important;
+  color: var(--tx) !important;
+}
+html[data-base="coldlight"][data-theme] .v5-loop-step { border-left: 4px solid var(--cl-bright) !important; }
+html[data-base="coldlight"][data-theme] .face-dim { border-left: 4px solid var(--cl-glow) !important; }
+html[data-base="coldlight"][data-theme] :is(.own-chip, .own-chip.sm, .logic-lv) {
+  background: var(--cl-well-a) !important;
+  color: var(--tx) !important;
+  border: 1px solid var(--cl-line) !important;
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), 2px 2px 0 var(--cl-frame) !important;
+}
+html[data-base="coldlight"][data-theme] .logic-lv { font-weight: 700; }
+
+/* 第十轮补丁：空态与面板菜单统一基底 */
+html[data-base="coldlight"][data-theme] :is(.empty, .dash-menu-pop) {
+  border-radius: 0 !important;
+  background: var(--cl-well-a) !important;
+  color: var(--tx2) !important;
+  border: 1px dashed var(--cl-line) !important;
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), 2px 2px 0 var(--cl-frame) !important;
+}
+html[data-base="coldlight"][data-theme] .dash-menu-pop {
+  background: linear-gradient(180deg, var(--cl-plate-a), var(--cl-plate-b)) !important;
+  border-style: solid !important;
+  border-width: 2px !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cl-glow) 24%, transparent), 3px 3px 0 #041017 !important;
+}
+html[data-base="coldlight"][data-theme] .dash-menu-pop button {
+  border-radius: 2px !important;
+  background: var(--cl-well-a) !important;
+  color: var(--tx) !important;
+  border: 1px solid var(--cl-line) !important;
+}
+html[data-base="coldlight"][data-theme] .dash-menu-pop button:hover { border-color: var(--cl-glow) !important; }
+
+/* 第十一轮补丁：冷光夜间文字极细保护层（同色微描边 + 深底微晕） */
+html[data-base="coldlight"][data-theme="night"] .main {
+  text-shadow: 0 0 0.5px currentColor, 0 0 1.2px rgba(2, 8, 12, .92);
+}
+html[data-base="coldlight"][data-theme="night"] :is(.wb-set__sheet, .search-pop, .drawer-panel, .toast, #wbAssist, #wb-export-panel, .dash-menu-pop) {
+  text-shadow: 0 0 0.5px currentColor, 0 0 1.2px rgba(2, 8, 12, .92);
+}
+html[data-base="coldlight"][data-theme="night"] :is(.pg-metric .kicker, .overview-stat > span, .overview-copy .kicker) {
+  text-shadow: 0 0 0.6px currentColor, 0 0 1.2px rgba(2, 8, 12, .9) !important;
+}
+
+/* 冷光总览统计卡恒为深色仓室，昼夜都用浅色标签与小字，避免昼间深字压深底 */
+html[data-base="coldlight"][data-theme="day"] .overview-stat > span,
+html[data-base="coldlight"][data-theme="night"] .overview-stat > span { color: #d6ebe9; }
+html[data-base="coldlight"][data-theme="day"] .overview-stat > small,
+html[data-base="coldlight"][data-theme="night"] .overview-stat > small { color: #c2dcda; }
+html[data-base="coldlight"][data-theme="day"] .overview-stat > span::before,
+html[data-base="coldlight"][data-theme="night"] .overview-stat > span::before { color: var(--cl-glow, #5fe0d0); }
+
+/* 冷光按钮：中文改用无衬线正文字体，幽灵键改实心机加工键帽 + 高对比深/浅字，小键降切角避免发糊 */
+html[data-base="coldlight"][data-theme] .btn {
+  font-family: var(--font-body, var(--f-sans)) !important;
+  letter-spacing: .02em !important;
+}
+html[data-base="coldlight"][data-theme] .btn.ghost {
+  background: var(--cl-plate-a) !important;
+  color: var(--tx) !important;
+  border: 1px solid var(--cl-line) !important;
+  border-left: 3px solid var(--cl-accent) !important;
+  box-shadow: inset 0 1px 0 var(--cl-bevel-hi), inset 0 -2px 0 var(--cl-bevel-lo), 0 2px 0 var(--cl-frame) !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+html[data-base="coldlight"][data-theme] .btn.ghost:hover {
+  background: color-mix(in srgb, var(--cl-accent) 16%, var(--cl-plate-a)) !important;
+  color: var(--tx) !important;
+  border-color: var(--cl-accent) !important;
+  border-left-color: var(--cl-glow) !important;
+}
+html[data-base="coldlight"][data-theme] .btn.small {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%) !important;
+  line-height: 1.3 !important;
+}
+html[data-base="coldlight"][data-theme] .page-head .actions .btn.ghost.small {
+  min-height: 30px;
+  padding: 5px 11px !important;
+}

@@ -322,30 +322,20 @@ body.rail-compact.no-right .app { grid-template-columns: var(--rail-w,176px) min
   outline-offset: 2px;
 }
 
-/* ---------- 12. 强调色落点：仅在用户显式选色时接管（跟随基底则不动） ---------- */
-body.wb-accent .btn:not(.ghost) {
   background: var(--accent, var(--clay)) !important;
   border-color: var(--accent, var(--clay)) !important;
   color: var(--accent-ink, #0b1411) !important;
 }
-body.wb-accent .btn:not(.ghost):hover { filter: brightness(1.07); }
-body.wb-accent .btn.ghost {
   background: transparent !important;
   border-color: color-mix(in srgb, var(--accent, var(--clay)) 34%, var(--line)) !important;
   color: var(--tx2) !important;
 }
-body.wb-accent .btn.ghost:hover {
   background: color-mix(in srgb, var(--accent, var(--clay)) 10%, transparent) !important;
   color: var(--tx) !important;
 }
-body.wb-accent .nav button.active,
-body.wb-accent[data-theme="dark"] .nav button.active {
   background: var(--accent, var(--clay)) !important;
   color: var(--accent-ink, #0b1411) !important;
 }
-body.wb-accent .nav button.active .ico { color: var(--accent-ink, #0b1411) !important; }
-body.wb-accent .overview-copy .kicker,
-body.wb-accent .section-title .kicker { color: var(--accent, var(--clay)) !important; }
 
 /* ---------- 12b. 让「圆角 / 右栏」真的落到组件 ---------- */
 body .card,

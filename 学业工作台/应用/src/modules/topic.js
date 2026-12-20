@@ -326,7 +326,7 @@
   function chainBar(t) {
     const chain = arr(t.chain);
     if (!chain.length) return '';
-    return '<div class="card tp-chain-card"><div class="section-title"><h2>逻辑链</h2><p>从题面到结论的主推理顺序；点条目右上「⋯」或右键看深读。</p></div>' +
+    return '<div class="card tp-chain-card"><div class="section-title"><h2>逻辑链</h2><p data-ex>从题面到结论的主推理顺序；点条目右上「⋯」或右键看深读。</p></div>' +
       '<ol class="tp-chain">' + chain.map(function (s, i) {
         return '<li><span class="tp-chain-n">' + (i + 1) + '</span><span class="tp-chain-t">' + esc(s) + '</span></li>';
       }).join('') + '</ol></div>';
@@ -376,7 +376,7 @@
       }).join('');
       return '<tr><th class="tp-ent" data-tp-deep data-topic="' + esc(t.id) + '" data-kind="entity" data-id="' + esc(e.id) + '"><span class="tp-ent-btn tp-has-gloss" data-gloss="' + esc(e.gloss || '') + '" tabindex="0">' + esc(e.term) + '</span><small>' + esc(e.role) + (e.sym ? ' · ' + esc(e.sym) : '') + '</small>' + deepButton('entity', t.id, e.id) + '</th>' + cells + '</tr>';
     }).join('');
-    return '<div class="card tp-matrix-card"><div class="section-title"><h2>对象 × 维度矩阵</h2><p>悬停看白话注，点格或右键看深读；点右上「⋯」只看这一项的来源。</p></div>' +
+    return '<div class="card tp-matrix-card"><div class="section-title"><h2>对象 × 维度矩阵</h2><p data-ex>悬停看白话注，点格或右键看深读；点右上「⋯」只看这一项的来源。</p></div>' +
       '<div class="tp-matrix-wrap"><table class="tp-matrix"><thead><tr><th class="tp-corner">对象 \\ 维度</th>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>' +
       '<div class="tp-legend"><span><i class="tp-dot has"></i>已有承接</span><span><i class="tp-dot gap"></i>待补</span><span><i class="tp-dot tool"></i>有工具边</span></div></div>';
   }
@@ -416,7 +416,7 @@
     } else if (dims.length) {
       const coreDims = dims.filter(function (d) { return (d.level || 'core') === 'core'; });
       const minorDims = dims.filter(function (d) { return d.level === 'minor'; });
-      body += '<div class="card tp-card"><div class="section-title"><h2>' + esc(ARCH_NAME[t.archetype] || '维度') + '</h2><p>先看面层术语与一句话注；右键「⋯」看定义、步骤与易错。</p></div>' +
+      body += '<div class="card tp-card"><div class="section-title"><h2>' + esc(ARCH_NAME[t.archetype] || '维度') + '</h2><p data-ex>先看面层术语与一句话注；右键「⋯」看定义、步骤与易错。</p></div>' +
         '<div class="tp-dimgrid">' + coreDims.map(function (d) { return dimCard(t, d, byAt, slotsAt); }).join('') + '</div>' +
         (minorDims.length ? '<details class="tp-minor"><summary><b>次要维度 ' + minorDims.length + ' 个</b></summary><div class="tp-dimgrid">' + minorDims.map(function (d) { return dimCard(t, d, byAt, slotsAt); }).join('') + '</div></details>' : '') +
         '</div>';
@@ -458,7 +458,7 @@
     return '<section class="page topic-page">' + pageHead(t, code) +
       '<div class="tp-boards">' + arr(t.boardIds).map(function (id) { return '<button class="own-chip sm" data-action="open-board" data-id="' + esc(id) + '">板块 · ' + esc(boardTitle(id)) + '</button>'; }).join('') + '</div>' +
       chainBar(t) + body +
-      '<div class="card tp-edges"><div class="section-title"><h2>工具承接</h2><p>知识—工具桥：工具只作看图、试算、变形、解题的承接，不改内容事实源。</p></div><div class="tp-edges-grid">' +
+      '<div class="card tp-edges"><div class="section-title"><h2>工具承接</h2><p data-ex>知识—工具桥：工具只作看图、试算、变形、解题的承接，不改内容事实源。</p></div><div class="tp-edges-grid">' +
       (toolEdgeHtml || '<p class="footnote">暂无显式工具边。</p>') + '</div></div>' +
       slotsHtml + gapHtml +
       '<p class="footnote tp-source">结构、面/注/深字段、引用与缺口来自 content/topics；卡片、配图、方法正文仍归各自唯一源。共 ' + cells.length + ' 格。</p></section>';

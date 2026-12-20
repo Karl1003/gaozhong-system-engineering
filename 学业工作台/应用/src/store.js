@@ -328,7 +328,7 @@ function reviewAgain(id){
   render();
 }
 function reviewStatus(id){  const r = state.review[id];
-  if (!r) return '未标记 · 看过就记一次';
+  if (!r) return '未标记';
   const today = localDateStr();
   if (r.again === today) return `第 ${r.box} 盒 · 今日再测`;
   if (!r.due || r.due <= today) return `第 ${r.box} 盒 · 今日到期`;

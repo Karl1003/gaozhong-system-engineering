@@ -57,12 +57,11 @@
 
   const installBtn=document.getElementById('installAppBtn');
   let deferred=null;
-  const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true||/[?&]app=1(?:&|$)/.test(location.search);
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent||'');
   function showInstall(){
     if(!installBtn||standalone())return;
     installBtn.hidden=false;
-    if(ios) installBtn.querySelector('b').textContent='安装到桌面';
   }
   function say(msg){
     if(typeof toast==='function'){toast(msg);return;}
@@ -75,7 +74,7 @@
     e.preventDefault();deferred=e;showInstall();
   });
   window.addEventListener('appinstalled',()=>{
-    deferred=null;if(installBtn)installBtn.hidden=true;say('已安装到设备，可从桌面直接打开');
+    deferred=null;if(installBtn)installBtn.hidden=true;say('已安装，可从桌面打开');
   });
   if(installBtn){
     if(ios)showInstall();
@@ -85,8 +84,8 @@
         try{await deferred.userChoice;}catch(e){}
         deferred=null;installBtn.hidden=true;return;
       }
-      if(ios){say('请在桌面浏览器中安装学业工作台');return;}
-      say('浏览器菜单里选“安装应用”或“创建快捷方式”');
+      if(ios){say('请在桌面浏览器中安装');return;}
+      say('浏览器菜单 → 安装应用');
     });
   }
   if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){

@@ -41,7 +41,7 @@ function viewLogicSubject(){
       </summary>
       ${logicFourLevelHtml('embed')}
     </details>
-    <div class="section-title"><h2>三个动作</h2><p>想全 · 拆清 · 验收；任何一道题、任何一件活都先过这三问</p></div>
+    <div class="section-title"><h2>三个动作</h2><p data-ex>想全 · 拆清 · 验收；任何一道题、任何一件活都先过这三问</p></div>
     <div class="grid g3">
       <div class="card"><div class="pill blue">想全</div><p style="margin:8px 0 0">还有没有别的可能、对立面、反例？</p></div>
       <div class="card"><div class="pill blue">拆清</div><p style="margin:8px 0 0">边界、结构、接口、瓶颈、反馈、权衡是什么？</p></div>
@@ -151,7 +151,7 @@ function tplStubCard(t){
     <summary>
       <b>${esc(t.title)}</b>
       <span class="bc-hook">${esc(t.hook || '')}</span>
-      <span class="bc-meta">${(t.items || []).length} 条抓手 · 待补原文</span>
+      <span class="bc-meta">${(t.items || []).length} 条抓手</span>
       <span class="bc-state">${recitePill(t)}${reciteBtn(t)}</span>
     </summary>
     <div class="bc-body">

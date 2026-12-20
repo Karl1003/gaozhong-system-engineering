@@ -197,11 +197,11 @@
     <div class="tool-group-row">${groupTiles}</div>
     ${activeTool ? toolEmbedHtml(activeTool, esc, tools, tools.boards, tools.cards) : ''}
     <div class="card tool-common-card">
-      <div class="section-title"><h2>常用 8 个</h2><p>${pinnedTools.length ? '先放你固定的，再按顺序补满' : '按工具箱默认顺序取前 8 个'}</p></div>
+      <div class="section-title"><h2>常用 8 个</h2><p data-ex>${pinnedTools.length ? '先放你固定的，再按顺序补满' : '按工具箱默认顺序取前 8 个'}</p></div>
       <div class="tool-common">${common.map(function (t) { return toolCard(t, esc, groupLabels, statusLabels, pins); }).join('')}</div>
     </div>
     <div class="card tool-rest-card">
-      <div class="section-title"><h2>其余工具</h2><p>按业务组展开；「全部」时 ${groups5.length} 组依次列出</p></div>
+      <div class="section-title"><h2>其余工具</h2><p data-ex>按业务组展开；「全部」时 ${groups5.length} 组依次列出</p></div>
       <div class="tool-group-stack">${groupHtml}</div>
     </div>
   </section>`;

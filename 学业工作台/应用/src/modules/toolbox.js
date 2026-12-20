@@ -123,12 +123,12 @@
     const key = 't:' + t.id;
     const pinned = pins.indexOf(key) !== -1;
     const group = groupLabels[t.group] || t.group;
-    const desc = t.desc || (t.embed ? '交互实验与模型入口' : ((t.buttons || 0) + ' 控件' + (t.folds ? ' · ' + t.folds + ' 分区' : '')));
+    const desc = t.desc || (t.embed ? '' : ((t.buttons || 0) + ' 控件' + (t.folds ? ' · ' + t.folds + ' 分区' : '')));
     return `<div class="card hover tool-card" data-tool-id="${esc(t.id)}" data-search="${esc(t.title + ' ' + group + ' ' + desc)}" style="position:relative">
     <button type="button" class="tool-open" data-action="open-tool" data-id="${esc(t.id)}">
       <div class="top"><span class="pill teal">${esc(group)}</span></div>
       <h3>${esc(t.title)}</h3>
-      <p>${esc(desc)}</p>
+      ${desc ? `<p>${esc(desc)}</p>` : ''}
       <div class="meta"><span>${esc(statusLabels[t.status] || t.status)}</span><span>打开 →</span></div>
     </button>
     <button type="button" class="pin-pin ${pinned ? 'on' : ''}" data-action="toggle-pin" data-pin="t:${esc(t.id)}" data-pin-icon="1" aria-pressed="${pinned ? 'true' : 'false'}" title="${pinned ? '取消总览固定' : '固定到总览'}" aria-label="${pinned ? '取消总览固定' : '固定到总览'}">${pinned ? '★' : '☆'}</button>
@@ -153,6 +153,11 @@
 
   function toolEmbedHtml(t, esc, tools, boards, cards) {
     const url = embedSrc(tools, t.id);
+    const useHtml = toolUseHtml(t, boards, cards, esc);
+    const topicHtml = topicUseHtml(t, esc);
+    const linksHtml = (useHtml || topicHtml)
+      ? `<details class="tool-links"><summary>关联板块与专题</summary><div class="tool-links-body">${useHtml}${topicHtml}</div></details>`
+      : '';
     return `<div class="tool-embed" id="toolEmbed">
       <div class="tool-embed-head">
         <div class="tool-embed-title"><button type="button" class="btn ghost small tool-back" data-action="close-tool-embed" title="返回工具列表">← 全部工具</button><b>${esc(t.title)}</b></div>
@@ -161,8 +166,7 @@
           <button type="button" class="btn ghost small" data-action="close-tool-embed">收起</button>
         </div>
       </div>
-      ${toolUseHtml(t, boards, cards, esc)}
-      ${topicUseHtml(t, esc)}
+      ${linksHtml}
       <iframe src="${esc(url)}" title="${esc(t.title)} · 工作台内嵌" loading="eager" allow="clipboard-read; clipboard-write" onload="syncToolFrame(this)" onerror="this.style.display='none';var n=this.nextElementSibling;if(n){n.style.display='flex';}"></iframe>
       <div class="tool-embed-fallback" style="display:none">
         <div class="tool-embed-fallback-inner">

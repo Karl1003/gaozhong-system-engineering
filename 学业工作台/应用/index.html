@@ -33,7 +33,8 @@
 <link rel="stylesheet" href="styles/soviet.css?v=0381312e">
 <link rel="stylesheet" href="styles/read.css?v=c1e24ca5">
 <link rel="stylesheet" href="styles/mobile-app.css?v=3839398d">
-<script>window.APP_VERSION="5.0.0-M5D113";window.APP_DISPLAY_VERSION="v5.0.0";</script></head>
+<link rel="stylesheet" href="styles/m5d114.css?v=9b260be3">
+<script>window.APP_VERSION="5.0.0-M5D114";window.APP_DISPLAY_VERSION="v5.0.0";</script></head>
 <body data-theme="light" data-wb-base="coldlight">
 <script>
 /* 首帧前定主题与基底，避免先亮后暗/先冷后纸的闪跳 */
@@ -78,6 +79,7 @@
               <button data-action="open-recite" title="解行相应 · 语文必背篇目">语文必背</button>
               <button data-action="open-subject" data-subject="SX">数学</button>
               <button data-action="open-subject" data-subject="YY">英语</button>
+              <button data-action="open-recite" data-code="YY" title="解行相应 · 英语必背句块">英语必背</button>
               <button data-action="open-subject" data-subject="WL">物理</button>
               <button data-action="open-subject" data-subject="HX">化学</button>
               <button data-action="open-subject" data-subject="SW">生物</button>
@@ -130,7 +132,9 @@
       </div>
       <button class="theme-btn" id="explainBtn" type="button" title="说明（快捷键 ?）" aria-label="显示或隐藏页面说明" aria-pressed="false">?</button>
       <button class="theme-btn" id="rightRailBtn" title="右栏：显示（点击隐藏）" aria-label="显示或隐藏右栏">◫</button>
+      <button class="theme-btn topbar-fold" id="topbarFoldBtn" type="button" title="收起顶栏（Alt+T）" aria-label="收起顶栏">⌃</button>
     </header>
+    <button class="topbar-restore" id="topbarRestoreBtn" type="button" title="展开顶栏（Alt+T）" aria-label="展开顶栏">⌄ 顶栏</button>
     <main id="view"></main>
   </div>
   <aside class="right" id="rightRail"></aside>
@@ -143,15 +147,16 @@
 <script src="data/resources.js?v=19da4723"></script>
 <script src="data/card-brief.js?v=b3227350"></script>
 <script src="data/map.js?v=a3089041"></script>
-<script src="data/templates.js?v=44adb51b"></script>
+<script src="data/templates.js?v=3bf16389"></script>
 <script src="data/grammar.js?v=f5b257d0"></script>
 <script defer src="data/recite-extra.js?v=7ffb4eb5" onload="window.dispatchEvent(new Event('wb-recite-extra'))"></script>
 <script src="data/answer-bank.js?v=24965d06"></script>
 <script src="data/curriculum.js?v=12697a2f"></script>
 <script src="data/card-book.js?v=a446cb01"></script>
+<script defer src="data/module-contract.js?v=f33a8dfe"></script>
 <script src="src/data.js?v=cdc4e093"></script>
 <script src="src/counts.js?v=1abbb135"></script>
-<script src="src/engineering.js?v=4e204545"></script>
+<script src="src/engineering.js?v=a1351e70"></script>
 <script src="data/face.js?v=154848d0"></script>
 <script src="src/lab-icons.js?v=499ed4f1"></script>
 <script src="src/registry.js?v=981d9c06"></script>
@@ -163,13 +168,13 @@
 <script src="src/modules/methods.js?v=75f79e8c"></script>
 <script src="src/modules/practice.js?v=49de0e10"></script>
 <script defer src="src/modules/board.js?v=aa2d8f32"></script>
-<script src="src/modules/toolbox.js?v=627673e7"></script>
+<script src="src/modules/toolbox.js?v=c3c87410"></script>
 <script src="src/modules/build.js?v=8a86934e"></script>
-<script src="src/modules/knowledge.js?v=c0b2a1b2"></script>
+<script src="src/modules/knowledge.js?v=ce34e865"></script>
 <script src="src/modules/figures.js?v=0069ac38"></script>
 <script src="src/modules/card.js?v=97a66e12"></script>
 <script src="src/modules/periodic.js?v=2775e8c7"></script>
-<script src="src/modules/subject.js?v=0604f73e"></script>
+<script src="src/modules/subject.js?v=6239204f"></script>
 <script src="src/modules/lab.js?v=55dcabf5"></script>
 <script src="src/modules/subview.js?v=ebac7448"></script>
 <script src="src/modules/map.js?v=8fc2f806"></script>
@@ -179,22 +184,22 @@
 <script src="src/modules.index.js?v=7a2aa665"></script>
 <script src="src/subview-filter.js?v=20412c66"></script>
 <script src="src/subview.js?v=2e3d2b98"></script>
-<script src="src/map.js?v=eb2f8994"></script>
+<script defer src="src/map.js?v=61c1b881"></script>
 <script src="src/store.js?v=1a7656b3"></script>
 <script src="src/logic.js?v=9c2dd3fe"></script>
 <script src="src/app.js?v=3f91039c"></script>
 <script defer src="src/modules/topic.js?v=4ae24b7a"></script>
 <script defer src="src/modules/labkit.js?v=5ae7dfe1"></script>
-<script src="src/actions.js?v=4ad88c9a"></script>
+<script src="src/actions.js?v=719fac4e"></script>
 <script src="src/func-catalog.js?v=c48dc1e5"></script>
-<script src="src/chrome.js?v=2e89a721"></script>
+<script src="src/chrome.js?v=dda143b3"></script>
 <script defer src="src/reading.js?v=f67fa1fb"></script>
 <script defer src="src/modules/pack-render.js?v=b35a28d7"></script>
-<script defer src="src/modules/export-ui.js?v=93d16c4b"></script>
+<script defer src="src/modules/export-ui.js?v=d7c5065f"></script>
 <script defer src="src/glossary.js?v=2d83d2a9"></script>
 <script defer src="src/explain.js?v=c761c07e"></script>
 <script src="src/app-boot.js?v=dc2440e0"></script>
-<script defer src="src/assistant.js?v=9db14b54"></script>
+<script defer src="src/assistant.js?v=dbf7f611"></script>
 <script defer src="src/tri-rail.js?v=6a081e57"></script>
 
 <script src="config/bases.js?v=f6d9eadb"></script>

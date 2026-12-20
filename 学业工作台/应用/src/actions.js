@@ -63,7 +63,8 @@ function handleAction(el){
   if (action === 'open-recite') {
     if (typeof closeDrawer === 'function') closeDrawer();
     const title = decodeURIComponent(el.dataset.title || '');
-    let code = 'YW';
+    const codeAttr = el.dataset.code || '';
+    let code = ['YW', 'YY'].includes(codeAttr) ? codeAttr : 'YW';
     if (title && typeof tplsOf === 'function') {
       const hit = ['YW', 'YY'].find(c => tplsOf(c).some(t => t.title === title));
       if (hit) code = hit;

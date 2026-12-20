@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-20",
-  "version": "5.0.0-M5D111",
+  "version": "5.0.0-M5D114",
   "gates": [
     {
       "id": "generated",
@@ -33,7 +33,7 @@ window.WB_ENGINEERING =
       "cmd": "node scripts/check-paths.mjs",
       "purpose": "代码与页面无盘符绝对路径、无退场路径",
       "fail": 0,
-      "warn": 113,
+      "warn": 111,
       "ok": true
     },
     {
@@ -505,18 +505,18 @@ window.WB_ENGINEERING =
   "decisions": [
     {
       "date": "2026-12-20",
+      "title": "全站页面重排与题库加载修复（M5D113）",
+      "decision": "按「首屏先给主内容、信息分级与渐进披露」重排 15 个页面；题库 lazy-load 修复 `old.dataset` 空引用。"
+    },
+    {
+      "date": "2026-12-20",
+      "title": "基础可用性清理、全局功能清单与工具/解行布局收口（M5D112）",
+      "decision": "页面按钮/统计格必须有真实动作（总览四格接学情/focus-next/start-review/`#practice`，侧栏补真实题库）；新增 `src/func-catalog.js` 与侧栏「功能」按钮作为全局功能总入口，列表项必须接真实路由或动作；工具列表卡不铺专题/板块关系碎字，关系只在工具详页显示；巧传成范改搜索 + 真过滤分组 chip + 紧凑常用行 + 单组工具卡，固定/悬浮图标悬停/聚焦才露；知识/工具/法依/方法/状态页头改 `.page-tools`，不留空白页头条；离开巧传成范清 `toolInline`。本轮未出上线包、未部署。"
+    },
+    {
+      "date": "2026-12-20",
       "title": "桌面启动自愈、解释层默认收起与功能短标签（M5D111）",
       "decision": "桌面启动器只以本 `.app-profile` 的可见 Edge 窗口为成功，先清本 profile 无窗口残留再带 `?v=VERSION&app=1` 重试，失败才回退默认浏览器；解释小字统一加 `data-ex` 默认隐藏，由顶栏 `?`/键盘 `?` 切换、`Esc` 收起，输入态不抢键；功能按钮用短标签，完整说法进 `title`/`aria-label`；卡片页用「同板块」折叠索引做 Notion 式关联。本轮未出上线包、未部署。"
-    },
-    {
-      "date": "2026-12-18",
-      "title": "U-93 考试事实层进契约与预算、U-87 语文另册/英语 Welcome Unit 收口（M5D91）",
-      "decision": "`content/exam/{format,contrast,tables}.json` 纳入 `validate-content` 计数（examFormat/examContrast/examTables）与 `examHashes`；`subtab.exam` 进模块契约，`content/exam/**` 进归属共享；`check-budget` 增 exam 分片单片 300000 B 上限。语文 taxonomy 必修下/选必 28 篇标 `supplementary` 归「另册（非必修上）」默认折叠，保留源；英语逻辑地图补 Welcome Unit 6 节（按教材原文实际小标题），`build-map.mjs` 英语按单元号固定编号（Welcome=0），旧节 id 不变；9 月课表同步 Welcome Unit。"
-    },
-    {
-      "date": "2026-12-18",
-      "title": "用户要求：完成既定任务后出上线包并在 GitHub 开源学业工作台（取消“开源发布不碰”）",
-      "decision": "按用户 2026-12-18 指令，收口可完成的既定工程任务后由 `build-web.ps1 -WithHandoff` 生成本地现行上线包与上线交接；将 GitHub 仓库 Karl1003/gaozhong-system-engineering 设为公开，补 LICENSE 与开源说明，并做一次隐私/本机路径卫生核查；不执行线上部署（线上仍由用户明确发话才上传，每周最多一次）。"
     }
   ]
 };

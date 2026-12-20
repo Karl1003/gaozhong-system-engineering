@@ -327,16 +327,10 @@
     var page = ctxLabel();
     var ctx = document.getElementById('wbAssistCtx');
     if (ctx) ctx.textContent = page;
-    out('<div class="wa-t">现在是「' + esc(page) + '」。直接说，不必记口令：</div>' +
-      '<div class="wa-row" data-wa-hint>「今天该干什么」<small>按任务、到期卡与学科待办给出三件先做的事，可说「第一个」直接去</small></div>' +
-      '<div class="wa-row" data-wa-hint>「哪有离子反应」<small>在工作台里找内容，点一条或说「第一个」直达；没命中会把听到的词留在输入框供你改</small></div>' +
-      '<div class="wa-row" data-wa-hint>「什么是离子反应」<small>就地调出知识卡便签，可直接打开或取走</small></div>' +
-      '<div class="wa-row" data-wa-hint>「取走 离子反应」<small>下载这张单卡 HTML，和右下角「取用」是同一份导出</small></div>' +
-      '<div class="wa-row" data-wa-hint>「记速记 化学 错题 离子反应没看懂」<small>直接写进总览「学习速记」，可撤回</small></div>' +
-      '<div class="wa-row" data-wa-hint>「做化学题」<small>直达真实题库，顶部选好学科就能练</small></div>' +
-      '<div class="wa-row" data-wa-hint>「检查一下」<small>逐项自检，分清是网站、助手还是环境</small></div>' +
-      '<div class="wa-row" data-wa-hint>「记一下」<small>遇到问题按四行格式生成问题件，可下载</small></div>' +
-      '<div class="wa-t">语音：点「听」说一句，说完自动停；按住说、松手即停；Esc 取消。优先走本机小模型（离线），不可用时退到浏览器语音或打字。</div>');
+    out('<div class="wa-t">现在是「' + esc(page) + '」，直接说，不必记口令：</div>' +
+      '<div class="wa-row" data-wa-hint>找内容 / 去页面<small>例：哪有离子反应、打开化学第三章</small></div>' +
+      '<div class="wa-row" data-wa-hint>取走零件或卡片<small>例：取走 view.map、取走 离子反应；也可说「取用模块」</small></div>' +
+      '<div class="wa-row" data-wa-hint>记速记 · 检查一下 · 今天该干什么<small>语音点「听」；Alt+Q 开关</small></div>');
   }
 
   function toggle(force) {
@@ -515,12 +509,25 @@
         }
       }
     }
+    if (/^(取用模块|模块零件|零件库|取用器|模块库)$/.test(t)) {
+      var ex0 = window.WB && WB.exportUi;
+      if (ex0 && typeof ex0.openParts === 'function') ex0.openParts('');
+      return out('<div class="wa-t">已打开模块零件库。</div><div class="wa-row" data-wa-hint>点任一行「取走」存进零件架，可「装回」或「克隆」；也可以直接说「取走 view.map」。</div>');
+    }
     var take = t.match(/^(?:取走|取用|带走|导出)(?:这张卡|卡片|知识卡)?(.+)$/);
     if (take && take[1]) {
       var kw = take[1].replace(/^(这张卡|卡片|知识卡)/, '').trim();
       var g = window.WB && WB.glossary;
       var ex = window.WB && WB.exportUi;
-      if (!kw) return out('<div class="wa-t">要取走哪张卡？</div><div class="wa-row" data-wa-hint>说「取走 离子反应」或「取走 分散系」。</div>');
+      if (!kw) return out('<div class="wa-t">要取走什么？</div><div class="wa-row" data-wa-hint>说「取走 view.map」取模块零件，或说「取走 离子反应」取知识卡；点右下角「取用」可看全部模块。</div>');
+      if (ex && typeof ex.findModule === 'function' && ex.findModule(kw) && typeof ex.takeModule === 'function') {
+        var mm = ex.findModule(kw);
+        out('<div class="wa-t">已命中模块零件「' + esc(mm.name) + '」（' + esc(mm.kind) + '）…</div>');
+        ex.takeModule(kw).then(function (name) {
+          out('<div class="wa-t">已取走模块「' + esc(name) + '」并加入零件架。</div><div class="wa-row" data-wa-hint>可随时装回；点右下角「取用」继续克隆或生成壳子。</div>');
+        }).catch(function (e) { fail('网站', (e && e.message) || '取走模块失败', '取走模块'); });
+        return;
+      }
       if (g && ex && typeof g.find === 'function' && typeof ex.takeCard === 'function') {
         var found = g.find(kw);
         if (!found.length) return out('<div class="wa-t">没找到知识卡「' + esc(kw) + '」。</div><div class="wa-row" data-wa-hint>换一个更短的名词，比如「离子反应」。</div>');
@@ -559,18 +566,11 @@
 
   function sayHelp() {
     out('<div class="wa-t">直接说，不必记口令</div>' +
-      '<div class="wa-row" data-wa-hint>「哪有离子反应」<small>在工作台里找内容，点一条直达</small></div>' +
-      '<div class="wa-row" data-wa-hint>「第一个 / 第二条」<small>出列表后按序号直达，不用再点鼠标</small></div>' +
-      '<div class="wa-row" data-wa-hint>「打开化学第三章」<small>按学科、章、节、段跳页；「做化学题」直达真实题库</small></div>' +
-      '<div class="wa-row" data-wa-hint>「什么是离子反应」<small>就地调出知识卡便签，内容来自内部知识库</small></div>' +
-      '<div class="wa-row" data-wa-hint>「取走 离子反应」<small>把这张知识卡导出为单文件 HTML</small></div>' +
-      '<div class="wa-row" data-wa-hint>「记速记 化学 错题 离子反应没看懂」<small>写进总览「学习速记」，可撤回、可去总览看</small></div>' +
-      '<div class="wa-row" data-wa-hint>「今天该干什么」<small>按今天的任务、到期卡与学科待办给三条</small></div>' +
-      '<div class="wa-row" data-wa-hint>「检查一下」<small>逐项自检；红了会说清是网站、助手还是环境</small></div>' +
-      '<div class="wa-row" data-wa-hint>「记一下」<small>遇到问题按四行格式生成问题件，可下载</small></div>' +
-      '<div class="wa-row" data-wa-hint>「返回」<small>退回上一次跳转前所在的页</small></div>' +
-      '<div class="wa-t">电脑可按 Alt+Q；手机或输入法不响应快捷键时，点右下角「问一问」即可。</div>' +
-      '<div class="wa-t">语音：' + esc(voiceSummary()) + '。点「听」开始，说完自动停；按住说松手即停。</div>');
+      '<div class="wa-row" data-wa-hint>「哪有离子反应」<small>在工作台里找内容；出列表后说「第一个」直达</small></div>' +
+      '<div class="wa-row" data-wa-hint>「取走 view.map / 取走 离子反应」<small>取模块零件或知识卡</small></div>' +
+      '<div class="wa-row" data-wa-hint>「记速记 化学 错题 …」<small>写进总览「学习速记」，可撤回</small></div>' +
+      '<div class="wa-row" data-wa-hint>「今天该干什么 / 检查一下」<small>给三件先做的事 / 逐项自检</small></div>' +
+      '<div class="wa-t">Alt+Q 开关；语音点「听」开始，说完自动停。</div>');
   }
 
   function search(kw) {

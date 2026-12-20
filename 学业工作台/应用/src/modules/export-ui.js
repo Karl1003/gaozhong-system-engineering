@@ -336,6 +336,69 @@
   }
   function closePanel() { setOpen(false); }
 
+  /* ---------- 模块零件库：取走 / 装回 / 克隆 / 按壳复制 ---------- */
+  var KIT_KEY = 'wb-parts-kit-v1';
+  var SHELL_KEY = 'wb-parts-shells-v1';
+  var KIND_LABEL = { frame: '框架', zone: '区域', subtab: '子页签', tool: '工具', view: '视图', feature: '功能' };
+  function contractModules() {
+    var c = window.WB_MODULE_CONTRACT;
+    return (c && Array.isArray(c.modules)) ? c.modules : [];
+  }
+  function readStore(key) {
+    try {
+      var v = JSON.parse(localStorage.getItem(key) || '[]');
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+  function writeStore(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; }
+  }
+  function moduleDesc(m, extra) {
+    var out = { schema: 'workbench/module-part/v1', id: m.id, kind: m.kind, name: m.name, role: m.role || '',
+      source: m.source || '', entry: m.entry || '', style: m.style || '',
+      config: m.config || [], data: m.data || '', acceptance: m.acceptance || [], exported: today() };
+    if (m.cloneOf) out.cloneOf = m.cloneOf;
+    if (extra) Object.keys(extra).forEach(function (k) { out[k] = extra[k]; });
+    return out;
+  }
+  function cloneOfModule(m, kit) {
+    var n = 1;
+    kit.concat(readStore(KIT_KEY)).forEach(function (x) {
+      if (x && x.cloneOf === m.id && x.id && x.id.indexOf(m.id + '~copy') === 0) {
+        var q = Number(x.id.split('~copy').pop());
+        if (q >= n) n = q + 1;
+      }
+    });
+    return Object.assign({}, m, {
+      id: m.id + '~copy' + n,
+      name: (m.name || m.id) + ' · 副本 ' + n,
+      cloneOf: m.id
+    });
+  }
+  function takeModuleIntoKit(m, clone) {
+    var kit = readStore(KIT_KEY);
+    if (clone) {
+      var c = cloneOfModule(m, kit);
+      kit.push(c);
+      writeStore(KIT_KEY, kit);
+      return c;
+    }
+    if (!kit.some(function (x) { return x.id === m.id; })) kit.push(m);
+    writeStore(KIT_KEY, kit); return m; }
+  function findModule(kw) {
+    var q = String(kw || '').trim().toLowerCase();
+    if (!q) return null;
+    var list = contractModules();
+    return list.filter(function (m) {
+      return String(m.id).toLowerCase() === q || String(m.name).toLowerCase() === q;
+    })[0] || list.filter(function (m) {
+      return String(m.id).toLowerCase().indexOf(q) >= 0 || String(m.name).toLowerCase().indexOf(q) >= 0;
+    })[0] || null;
+  }
+  function modulePack(m) {
+    return JSON.stringify(moduleDesc(m), null, 2);
+  }
+
   function panel() {
     var el = document.getElementById('wb-export-panel');
     if (el) {
@@ -343,6 +406,7 @@
       if (opening) {
         if (window.WBAssist && typeof WBAssist.close === 'function') WBAssist.close();
         if (typeof el._applyCtx === 'function') el._applyCtx(el, true);
+        if (typeof el._renderParts === 'function') el._renderParts();
       }
       setOpen(opening);
       return;
@@ -352,8 +416,8 @@
     el.id = 'wb-export-panel';
     el.className = 'on';
     var subs = subjects();
-    el.innerHTML =
-      '<div class="xp-head"><div><b>取一件带走</b><span>当前页快捷取用 · HTML / Markdown</span></div><button class="xp-x" type="button" title="关闭" aria-label="关闭">×</button></div>' +
+    var partKinds = ['frame', 'zone', 'view', 'subtab', 'tool', 'feature'];
+    var contentHtml =
       '<div id="xp-ctx" class="xp-ctx off"></div>' +
       '<div class="xp-body">' +
       '<div class="xp-grid">' +
@@ -372,12 +436,32 @@
       '<div class="xp-actions"><button type="button" class="xp-go" id="xp-go">生成并下载</button><button type="button" class="xp-copy" id="xp-copy">复制 Markdown</button></div>' +
       '<p class="xp-status" id="xp-status">在卡片、板块或学科页打开可一键取走当前内容；其他页直接按学科 / 板块 / 教材 / 卡号取。</p>' +
       '</div>';
+    var partsHtml =
+      '<div class="xp-part-tools">' +
+      '<input id="xp-part-search" type="search" placeholder="搜模块名 / ID / 来源…（比如 view.map、取用、法依程式）" autocomplete="off">' +
+      '<select id="xp-part-kind"><option value="">全部类型</option>' + partKinds.map(function (k) { return '<option value="' + k + '">' + KIND_LABEL[k] + '</option>'; }).join('') + '</select>' +
+      '</div>' +
+      '<div class="xp-part-list" id="xp-part-list"></div>' +
+      '<div class="xp-kit">' +
+      '<div class="xp-kit-head"><b>我的零件架</b><span id="xp-kit-count"></span></div>' +
+      '<div class="xp-kit-list" id="xp-kit-list"></div>' +
+      '<div class="xp-kit-actions">' +
+      '<button type="button" id="xp-shell-save">生成壳子并下载</button>' +
+      '<button type="button" id="xp-shell-clone">复制上一个壳子</button>' +
+      '</div>' +
+      '<p class="xp-status" id="xp-parts-status">模块是零件：取走存进本机零件架，可随时装回；克隆可得到同源副本，按壳复制可得到同样的一套装配清单。</p>' +
+      '</div>';
+    el.innerHTML =
+      '<div class="xp-head"><div><b>取用器</b><span>模块零件 · 知识内容</span></div><button class="xp-x" type="button" title="关闭" aria-label="关闭">×</button></div>' +
+      '<div class="xp-tabs"><button type="button" data-xp-tab="parts" class="on">模块零件</button><button type="button" data-xp-tab="content">知识内容</button></div>' +
+      '<div id="xp-pane-parts">' + partsHtml + '</div>' +
+      '<div id="xp-pane-content" class="off">' + contentHtml + '</div>';
     document.body.appendChild(el);
 
     var $ = function (id) { return document.getElementById(id); };
-    var bindKey = '__wbExportOutside';
-    if (!document.body.dataset[bindKey]) {
-      document.body.dataset[bindKey] = '1';
+    var bindFlag = '__wbExportOutside';
+    if (!document.body.dataset[bindFlag]) {
+      document.body.dataset[bindFlag] = '1';
       document.addEventListener('pointerdown', function (e) {
         var panelEl = document.getElementById('wb-export-panel');
         if (!panelEl || !panelEl.classList.contains('on') || !e.target.closest) return;
@@ -390,6 +474,123 @@
         if (panelEl && panelEl.classList.contains('on')) setOpen(false);
       });
     }
+
+    function setTab(name) {
+      el.querySelectorAll('[data-xp-tab]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-xp-tab') === name); });
+      $('xp-pane-parts').classList.toggle('off', name !== 'parts');
+      $('xp-pane-content').classList.toggle('off', name !== 'content');
+      if (name === 'parts') renderParts();
+    }
+    el.querySelectorAll('[data-xp-tab]').forEach(function (b) {
+      b.addEventListener('click', function () { setTab(b.getAttribute('data-xp-tab')); });
+    });
+
+    function partStatus(msg, cls) {
+      var s = $('xp-parts-status');
+      if (!s) return;
+      s.textContent = msg;
+      s.className = 'xp-status' + (cls ? ' ' + cls : '');
+    }
+    function renderParts() {
+      var listEl = $('xp-part-list');
+      if (!listEl) return;
+      var q = String(($('xp-part-search') || {}).value || '').trim().toLowerCase();
+      var kind = String(($('xp-part-kind') || {}).value || '');
+      var kit = readStore(KIT_KEY);
+      var taken = {};
+      kit.forEach(function (x) { if (x && x.id) taken[x.id] = 1; });
+      var all = contractModules();
+      var rows = all.filter(function (m) {
+        if (kind && m.kind !== kind) return false;
+        if (!q) return true;
+        return [m.id, m.name, m.kind, m.source, m.role, m.entry].join(' ').toLowerCase().indexOf(q) >= 0;
+      });
+      listEl.innerHTML = rows.length ? rows.map(function (m) {
+        var isClone = !!m.cloneOf;
+        var baseTaken = !!taken[m.id];
+        return '<div class="xp-part">' +
+          '<div class="xp-part-main"><span class="xp-kind">' + esc(KIND_LABEL[m.kind] || m.kind) + '</span><b>' + esc(m.name) + '</b><small>' + esc(m.id) + ' · ' + esc(m.source || m.entry || '') + '</small></div>' +
+          '<div class="xp-part-acts">' +
+          (baseTaken
+            ? '<span class="xp-taken">已取</span><button type="button" class="xp-mini" data-xp-put="' + esc(m.id) + '">装回</button>'
+            : '<button type="button" class="xp-mini xp-mini-go" data-xp-take="' + esc(m.id) + '">取走</button>') +
+          (isClone ? '' : '<button type="button" class="xp-mini" data-xp-clone="' + esc(m.id) + '">克隆</button>') +
+          '</div></div>';
+      }).join('') : '<p class="xp-empty">没有匹配的模块；换个词或切回全部类型。</p>';
+      var kitEl = $('xp-kit-list');
+      var cnt = $('xp-kit-count');
+      if (cnt) cnt.textContent = kit.length + ' 件';
+      if (kitEl) {
+        kitEl.innerHTML = kit.length ? kit.map(function (x) {
+          var isClone = !!x.cloneOf;
+          var canPut = all.some(function (m) { return m.id === x.id; });
+          return '<span class="xp-kit-chip' + (isClone ? ' is-clone' : '') + '" title="' + esc(x.id) + '">' + esc(x.name || x.id) +
+            (isClone ? '（克隆）' : '') +
+            '<button type="button" data-xp-put="' + esc(x.id) + '" title="从零件架装回库中">' + (canPut ? '装回' : '移除') + '</button></span>';
+        }).join('') : '<span class="xp-kit-empty">零件架空着。点上面任一行「取走」或「克隆」。</span>';
+      }
+    }
+    function kitAction(e) {
+      var t = e.target.closest ? e.target.closest('[data-xp-take],[data-xp-put],[data-xp-clone]') : null;
+      if (!t) return;
+      var id = t.getAttribute('data-xp-take') || t.getAttribute('data-xp-put') || t.getAttribute('data-xp-clone');
+      var mod = contractModules().filter(function (m) { return m.id === id; })[0] || readStore(KIT_KEY).filter(function (m) { return m.id === id; })[0];
+      if (!mod) return;
+      var kit = readStore(KIT_KEY);
+      if (t.hasAttribute('data-xp-take')) {
+        takeModuleIntoKit(mod, false);
+        copyText(modulePack(mod)).catch(function () {});
+        partStatus('已取走「' + mod.name + '」并复制零件描述；可随时装回。', 'ok');
+      } else if (t.hasAttribute('data-xp-clone')) {
+        var c = takeModuleIntoKit(mod, true);
+        copyText(modulePack(c)).catch(function () {});
+        partStatus('已克隆「' + c.name + '」并加入零件架；可与原件一起装壳。', 'ok');
+      } else {
+        writeStore(KIT_KEY, kit.filter(function (x) { return x.id !== id; }));
+        partStatus('已把「' + mod.name + '」装回模块库（从零件架移除）。', 'ok');
+      }
+      renderParts();
+    }
+    $('xp-pane-parts').addEventListener('click', kitAction);
+    $('xp-part-search').addEventListener('input', renderParts);
+    $('xp-part-kind').addEventListener('change', renderParts);
+    $('xp-shell-save').addEventListener('click', function () {
+      var kit = readStore(KIT_KEY);
+      if (!kit.length) { partStatus('零件架还空着：先取走或克隆至少一个模块。', 'err'); return; }
+      var shells = readStore(SHELL_KEY);
+      var sh = {
+        schema: 'workbench/module-shell/v1', id: 'shell-' + Date.now(),
+        name: '我的壳子 ' + (shells.length + 1), createdAt: today(),
+        modules: kit.map(function (m) { return moduleDesc(m); })
+      };
+      shells.push(sh);
+      writeStore(SHELL_KEY, shells);
+      download(String(sh.name).replace(/\s+/g, '-') + '-', JSON.stringify(sh, null, 2), 'json', 'application/json;charset=utf-8');
+      copyText(JSON.stringify(sh, null, 2)).catch(function () {});
+      partStatus('已生成「' + sh.name + '」并下载 JSON（' + kit.length + ' 个模块）。', 'ok');
+    });
+    $('xp-shell-clone').addEventListener('click', function () {
+      var shells = readStore(SHELL_KEY);
+      if (!shells.length) { partStatus('还没有壳子：先取件，再点「生成壳子并下载」。', 'err'); return; }
+      var last = shells[shells.length - 1];
+      var copy = JSON.parse(JSON.stringify(last));
+      copy.id = 'shell-' + Date.now();
+      copy.name = last.name + ' 副本';
+      copy.clonedFrom = last.id;
+      copy.createdAt = today();
+      copy.modules = (copy.modules || []).map(function (m, i) {
+        m.id = String(m.id || ('part-' + i)) + '~shellcopy' + (shells.length + 1);
+        m.name = (m.name || m.id) + ' · 壳副本';
+        return m;
+      });
+      shells.push(copy);
+      writeStore(SHELL_KEY, shells);
+      download(String(copy.name).replace(/\s+/g, '-') + '-', JSON.stringify(copy, null, 2), 'json', 'application/json;charset=utf-8');
+      copyText(JSON.stringify(copy, null, 2)).catch(function () {});
+      partStatus('已按上一个壳子复制出「' + copy.name + '」并下载。', 'ok');
+    });
+    el._renderParts = renderParts;
+    el._setTab = setTab;
 
     function fillBoards() {
       var list = boardsOf($('xp-subject').value);
@@ -500,6 +701,7 @@
     fillBoards();
     scopeRows('board');
     applyCtx(el, true);
+    renderParts();
     $('xp-subject').addEventListener('change', function () { fillBoards(); fillBooks(); applyCtx(el, false); });
     $('xp-book').addEventListener('change', fillChaps);
     $('xp-scope').addEventListener('change', function () { scopeRows(this.value); });
@@ -535,7 +737,7 @@
     fab.id = 'wb-export-fab';
     fab.type = 'button';
     fab.className = 'wb-dock-btn wb-dock-take';
-    fab.title = '取一件带走：当前页 / 板块 / 单卡 / 实验卡';
+    fab.title = '打开取用器：取走模块零件，或导出卡片 / 板块 / 实验卡';
     fab.setAttribute('aria-label', '打开取用器');
     fab.setAttribute('aria-expanded', 'false');
     fab.innerHTML = '<span class="dock-ico">⤓</span><span class="dock-tx">取用</span>';
@@ -546,8 +748,8 @@
       fab.hidden = false;
       var tx = fab.querySelector('.dock-tx');
       if (tx) tx.textContent = has ? '取走本页' : '取用';
-      fab.title = has ? '取走当前页的卡片或板块（HTML / Markdown）' : '打开取用器：按学科 / 板块 / 教材 / 卡号取卡片';
-      fab.setAttribute('aria-label', has ? '打开取用器，取走当前页' : '打开取用器');
+      fab.title = has ? '取走当前页内容，或打开模块零件库取走 / 装回 / 克隆' : '打开取用器：模块零件与知识内容都能取走';
+      fab.setAttribute('aria-label', '打开取用器');
       var panelEl = document.getElementById('wb-export-panel');
       if (panelEl && panelEl.classList.contains('on') && typeof panelEl._applyCtx === 'function') panelEl._applyCtx(panelEl, true);
     };
@@ -565,7 +767,29 @@
     });
   }
 
-  WB.exportUi = { mount: mount, open: panel, close: close, buildModel: buildModel, save: save, takeCard: takeCard, toMarkdown: toMarkdown };
+  function takeModule(kw) {
+    var m = findModule(kw);
+    if (!m) return Promise.reject(new Error('没有这个模块：' + kw));
+    takeModuleIntoKit(m, false);
+    if (!document.getElementById('wb-export-panel')) panel();
+    setOpen(true);
+    var el = document.getElementById('wb-export-panel');
+    if (el && typeof el._setTab === 'function') el._setTab('parts');
+    var s = document.getElementById('xp-parts-status');
+    if (s) { s.textContent = '已取走「' + m.name + '」并复制零件描述，可在零件架里装回或继续装壳。'; s.className = 'xp-status ok'; }
+    return copyText(modulePack(m)).then(function () { return m.name; }, function () { return m.name; });
+  }
+  function openParts(kw) {
+    if (!document.getElementById('wb-export-panel')) panel();
+    setOpen(true);
+    var el = document.getElementById('wb-export-panel');
+    if (el && typeof el._setTab === 'function') el._setTab('parts');
+    var input = document.getElementById('xp-part-search');
+    if (input && kw != null) { input.value = String(kw); }
+    if (el && typeof el._renderParts === 'function') el._renderParts();
+  }
+
+  WB.exportUi = { mount: mount, open: panel, openParts: openParts, close: close, buildModel: buildModel, save: save, takeCard: takeCard, takeModule: takeModule, findModule: findModule, toMarkdown: toMarkdown };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 })(window.WB = window.WB || {});

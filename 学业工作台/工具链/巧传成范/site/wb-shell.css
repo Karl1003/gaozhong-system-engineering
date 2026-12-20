@@ -214,3 +214,66 @@ html[data-base="kraft"] .card {
   box-shadow:inset 3px 0 0 color-mix(in srgb, var(--border) 26%, transparent);
   background-image:repeating-linear-gradient(0deg, rgba(112,92,60,.04) 0 1px, transparent 1px 4px);
 }
+
+/* ============================================================
+   M5D114：冷光内嵌工具统一硬边、层次与可读性
+   ============================================================ */
+html[data-base="coldlight"] {
+  --r: var(--r, 2px);
+  --primary-ink: var(--on);
+  --badge-text: var(--on);
+}
+html[data-base="coldlight"] body { color: var(--tx); }
+html[data-base="coldlight"] :is(.card, .panel, .stat, .notice, .logic-panel, .guide-section, .tool-group, .console-card, .formula-card, .formula-box, .solve-block, .words-card, .classical-card, .console-block, .console-today-card, .console-mini-card, .console-task-card, .console-stat, .logic-card, .logic-stage-card, .logic-note-card, .logic-truth-card) {
+  background: color-mix(in srgb, var(--panel) 94%, var(--bg)) !important;
+  color: var(--tx) !important;
+  border: 1px solid color-mix(in srgb, var(--acc) 28%, var(--line)) !important;
+  border-radius: var(--r, 2px) !important;
+  box-shadow: none !important;
+}
+html[data-base="coldlight"] :is(.btn, .btn.sm, .btn.btn-sm, .icon-btn, .chip, .seg-btn, .swap-btn, .copy-btn, .mini-btn, .ghost-btn, .tab, .pill, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea, textarea.code, .key, .calc-keys .key, .calc-mem .key, kbd) {
+  border-radius: var(--r, 2px) !important;
+}
+html[data-base="coldlight"] :is(.btn, .btn.sm, .btn.btn-sm, .icon-btn, .chip, .seg-btn, .swap-btn, .copy-btn, .mini-btn, .ghost-btn) {
+  background: var(--panel) !important;
+  color: var(--tx2) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+html[data-base="coldlight"] :is(.btn, .btn.sm, .btn.btn-sm, .icon-btn, .chip, .seg-btn, .swap-btn, .copy-btn, .mini-btn, .ghost-btn):hover {
+  color: var(--tx) !important;
+  border-color: var(--acc) !important;
+  background: color-mix(in srgb, var(--acc) 9%, var(--panel)) !important;
+}
+html[data-base="coldlight"] :is(.btn.primary, .btn.primary.sm, .btn-sm.primary, .btn.btn-primary) {
+  background: var(--acc) !important;
+  color: var(--on, #fff) !important;
+  border-color: var(--acc) !important;
+  font-weight: 600;
+}
+html[data-base="coldlight"] :is(.btn.primary, .btn.primary.sm, .btn-sm.primary, .btn.btn-primary):hover {
+  background: color-mix(in srgb, var(--acc) 86%, #000) !important;
+  color: var(--on, #fff) !important;
+}
+html[data-base="coldlight"] :is(.tab.active, .chip.on, .seg-btn.active) {
+  background: var(--acc) !important;
+  color: var(--on, #fff) !important;
+  border-color: var(--acc) !important;
+}
+html[data-base="coldlight"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea, textarea.code) {
+  background: color-mix(in srgb, var(--panel) 72%, var(--bg)) !important;
+  color: var(--tx) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+html[data-base="coldlight"] :is(input, textarea)::placeholder { color: var(--tx3) !important; opacity: 1 !important; }
+html[data-base="coldlight"] :is(input, select, textarea):focus { border-color: var(--acc) !important; box-shadow: 0 0 0 2px color-mix(in srgb, var(--acc) 16%, transparent) !important; }
+html[data-base="coldlight"] :is(.panel, .stage, main, .card) :is(p, li, dd, dt, td, th) { color: var(--tx); }
+html[data-base="coldlight"] :is(.muted, .hint, .sub, .desc, .console-meta, .panel-sub, .footnote, .note, .caption, .meta, .tip, .field-hint, .form-hint, .help-text, .small, small) { color: var(--tx2) !important; }
+html[data-base="coldlight"] :is(h1, h2, h3, h4, .panel-title-line h2, .console-section-head h3, .section-title h2) { color: var(--tx) !important; }
+html[data-base="coldlight"] :is(.muted, .hint, .sub, .desc) { opacity: 1 !important; }
+html[data-base="coldlight"] .formula-box, html[data-base="coldlight"] .formula-card { font-family: var(--f-serif); }
+html[data-base="coldlight"] :is(.calc-display) { background: color-mix(in srgb, var(--acc) 12%, var(--panel)) !important; border: 1px solid color-mix(in srgb, var(--acc) 42%, var(--line)) !important; }
+html[data-base="coldlight"] .calc-display :is(.calc-expr, .calc-value, .calc-frac) { color: var(--tx) !important; }
+html[data-base="coldlight"] .calc-keys .key.equals { background: var(--acc) !important; color: var(--on, #fff) !important; border-color: var(--acc) !important; }
+html[data-base="coldlight"] :is(.tag, .badge, .status-pill) { background: color-mix(in srgb, var(--acc) 12%, var(--panel)) !important; color: var(--tx) !important; border: 1px solid color-mix(in srgb, var(--acc) 40%, var(--line)) !important; }

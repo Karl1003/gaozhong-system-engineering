@@ -3,8 +3,8 @@
    口径：篇目与题型按统编必修上、人教必修一整理；篇目以课本与老师要求为准。 */
 window.WB_TEMPLATES = {
   schema: 'workbench/templates/v1',
-  version: '1.0.0',
-  updated: '2026-12-11',
+  version: '1.1.0',
+  updated: '2026-12-20',
   list: [
     /* ---------- 语文 · 必背（原文 + 注释 + 译文 + 特殊句式） ----------
        字段：text 原文段落 / notes 注释词条 / trans 译文 / gram 特殊句式与翻译考点
@@ -236,6 +236,12 @@ window.WB_TEMPLATES = {
     /* ---------- 英语 · 读后续写 ---------- */
     { id: 'YY-C1', s: 'YY', kind: '续写', title: '读后续写五步', hook: '读结尾定情绪，再定两段各干什么', items: ['① 读原文：圈人物、冲突、最后一句', '② 定走向：第一段解决眼前问题，第二段落到变化/成长', '③ 分动作：每段 3~4 个动作链，不写心理独白', '④ 加一句环境或细节垫情绪', '⑤ 结尾一句回扣主题，不喊口号'] },
     { id: 'YY-C2', s: 'YY', kind: '续写', title: '三类万能句（动作/心理/环境）', hook: '每段各来一句，别堆', items: ['动作：He reached out, hesitated, and finally…', '心理：A wave of relief washed over him.', '环境：The sun broke through the clouds, as if…', '忌：突然、忽然连用；忌全篇 I felt…'] },
+
+    /* ---------- 英语 · 必背（从应用文与续写模板中提炼的高频句块） ---------- */
+    { id: 'YY-B1', s: 'YY', kind: '背诵', title: '应用文开头句块', hook: '建议信 / 通知 / 演讲稿各背一句开头', items: ['建议信/申请信：I am writing to suggest / apply for…', '通知：To help students…, we will hold…', '演讲稿：Good morning, everyone. Today I’d like to talk about…', '一句一个意思，不写中式长句'] },
+    { id: 'YY-B2', s: 'YY', kind: '背诵', title: '应用文正文衔接句块', hook: 'First… Besides… What’s more…', items: ['三条理由衔接：First… Besides… What’s more…', '通知四要素：who / when / where / what to bring', '演讲稿主体：two reasons + one example', '正文每句只推进一步，别堆从句'] },
+    { id: 'YY-B3', s: 'YY', kind: '背诵', title: '应用文收尾句块', hook: '礼貌结尾 + 号召 + 感受各一句', items: ['请求/感谢：I would appreciate it if you could…', '通知收尾：Please sign up before… / Everyone is welcome.', '演讲稿号召：Let’s take action from today.', '日记感受：It was a day worth remembering.'] },
+    { id: 'YY-B4', s: 'YY', kind: '背诵', title: '读后续写三类句块', hook: '动作 / 心理 / 环境，每段各来一句', items: ['动作：He reached out, hesitated, and finally…', '心理：A wave of relief washed over him.', '环境：The sun broke through the clouds, as if…', '结尾回扣主题，不喊口号'] },
 
     /* ---------- 英语 · 阅读 ---------- */
     { id: 'YY-R1', s: 'YY', kind: '阅读', title: '主旨题', hook: '看首末段 + 每段首句', items: ['排除只覆盖一段的选项', '警惕“范围过大/过小”', '标题题选能概括全文且有吸引力的'] },

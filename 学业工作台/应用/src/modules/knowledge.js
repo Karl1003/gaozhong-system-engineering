@@ -96,15 +96,24 @@
   }
 
   function knReciteFor(subj, sec){
-    if (!subj || subj.code !== 'YW' || typeof tplsOf !== 'function') return null;
-    const list = tplsOf('YW').filter(t => t.kind === '背诵');
+    if (!subj || !['YW','YY'].includes(subj.code) || typeof tplsOf !== 'function') return null;
+    const list = tplsOf(subj.code).filter(t => t.kind === '背诵');
+    if (!list.length) return null;
     const bare = s => knNorm(s).replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '');
     const key = bare((sec && sec.title) || '');
     if (!key) return null;
-    return list.find(t => {
-      const k = bare(t.title || '');
-      return k && (k === key || key.includes(k) || k.includes(key));
-    }) || null;
+    if (subj.code === 'YW') {
+      return list.find(t => {
+        const k = bare(t.title || '');
+        return k && (k === key || key.includes(k) || k.includes(key));
+      }) || null;
+    }
+    const low = String((sec && sec.title) || '').toLowerCase();
+    if (/writing|写作/.test(low)) return list.find(t => /应用文|开头/.test(t.title || '')) || list[0];
+    if (/vocabulary|词汇/.test(low)) return list.find(t => /衔接|句型/.test(t.title || '')) || list[0];
+    if (/structures|语法/.test(low)) return list.find(t => /句型|衔接/.test(t.title || '')) || list[0];
+    if (/speaking|listening|听说/.test(low)) return list.find(t => /收尾|号召/.test(t.title || '')) || list[0];
+    return null;
   }
 
   function knMethodItems(d, ctx, code){
@@ -287,9 +296,11 @@
       if (f && f.secId === sec.id && !figIds.includes(id)) figIds.push(id);
     });
     const figSubjCount = Object.keys(window.WB_FIGURES || {}).filter(id => (window.WB_FIGURES[id] || {}).subject === subj.code).length;
-    const mapHtml = typeof mapGraph === 'function'
-      ? `<div class="kn-map" data-kn-map><div class="kn-map-head"><span class="kicker">本节结构图</span><span class="footnote" data-ex>只画节点与先后，不放配图</span></div>${mapGraph(secTitle, nodeItems, { code: subj.code, compact: true })}</div>`
-      : '';
+    const mapHtml = typeof mapSectionMindSvg === 'function'
+      ? `<div class="kn-map" data-kn-map><div class="kn-map-head"><span class="kicker">本节思维导图</span><span class="footnote" data-ex>核心知识 · 易错考法 · 前后衔接</span></div>${mapSectionMindSvg(sec, { compact: true, nodes: nodeItems, width: 640, rootW: 124 })}</div>`
+      : (typeof mapGraph === 'function'
+        ? `<div class="kn-map" data-kn-map><div class="kn-map-head"><span class="kicker">本节结构图</span></div>${mapGraph(secTitle, nodeItems, { code: subj.code, compact: true })}</div>`
+        : '');
     const figHtml = figIds.length
       ? `<details class="kn-figs-more"><summary>本节配图 · ${figIds.length} 张（按需展开）</summary><div class="kn-figs">${figIds.slice(0, 2).map(id => figureBlock(id, secTitle)).join('')}</div></details>`
       : '';
@@ -340,8 +351,7 @@
         <div class="kn-node-head"><span class="pill teal">${e(subj.name)}</span><span class="pill kn-chap-pill" title="${e(chap.title)}">${e(chap.title)}</span><b>${e(secTitle)}</b><a class="pill" href="#map/${e(subj.code)}/${Number(ci) + 1}/${Number(si) + 1}">逻辑地图 →</a></div>
         ${studyHtml}
         ${mapHtml}
-        <ul class="kn-lines"><li>${e(line1)}</li><li>${e(line2)}</li><li>${e(line3)}</li></ul>
-        <div class="kn-judge"><b>判据</b>${e(judge)}</div>
+        <div class="kn-judge"><b>学会判据</b>${e(judge)}</div>
         ${secMethodsHtml}
         <div class="kn-topics" data-kn-topics hidden></div>
         ${boardLinksHtml}
@@ -393,7 +403,8 @@
     return `
   <section class="page knowledge-page">
     <div class="page-tools">
-      <button type="button" class="btn ghost small" data-action="open-recite">语文 · 必背</button>
+      <button type="button" class="btn ghost small" data-action="open-recite" data-code="YW">语文必背</button>
+      <button type="button" class="btn ghost small" data-action="open-recite" data-code="YY">英语必背</button>
       <a class="btn ghost small" href="#topic">专题总览 →</a>
       <a class="btn ghost small" href="#figures">配图库 →</a>
       <button type="button" class="btn ghost small" data-nav="practice">真实题库 →</button>

@@ -198,6 +198,9 @@ function tplsHtml(code, kind){
   const list = tplsOf(code).filter(t => !kind || t.kind === kind || (kind === '应用文' && t.kind === '续写'));
   if (!list.length) return '';
   if (kind === '背诵') {
+    const isEn = code === 'YY';
+    const subjName = (typeof SUBJECT_CODE !== 'undefined' && SUBJECT_CODE[code]) || code;
+    const unit = isEn ? '组' : '篇';
     const filters = ['all', 'due', 'done'];
     const active = filters.includes(window.__bibeiFilter) ? window.__bibeiFilter : 'all';
     const due = list.filter(reciteDue);
@@ -209,12 +212,12 @@ function tplsHtml(code, kind){
     const voice = typeof voiceBarHtml === 'function' ? voiceBarHtml() : '';
     const guide = `<div class="card recite-guide">
       <div class="recite-guide-steps">
-        <div><b>① 先读顺</b><span>展开原文，点带下划线的词看注释，点「朗读」听一遍。</span></div>
-        <div><b>② 合上复述</b><span>看一句译文或抓手，自己背出原文，卡住的地方再点开。</span></div>
-        <div><b>③ 点我已背</b><span>能独立背下来后点「已背」，到期的篇目会自动排到最前。</span></div>
+        <div><b>① 先读顺</b><span>${isEn ? '逐句朗读英文句块，注意语调与连读。' : '展开原文，点带下划线的词看注释，点「朗读」听一遍。'}</span></div>
+        <div><b>② 合上复述</b><span>${isEn ? '看中文场景提示，自己说出对应英文句块。' : '看一句译文或抓手，自己背出原文，卡住的地方再点开。'}</span></div>
+        <div><b>③ 点我已背</b><span>能独立背下来后点「已背」，到期的${isEn ? '句块' : '篇目'}会自动排到最前。</span></div>
       </div>
       <div class="recite-progress"><span style="width:${pct}%"></span></div>
-      <div class="recite-guide-foot"><span>已背 ${done.length} / ${total} 篇（工作台已收录，完整必背清单见「考试」）</span><span>${due.length ? '先从「今天该背」开始' : '今天全部背过，明天再来'}</span></div>
+      <div class="recite-guide-foot"><span>已背 ${done.length} / ${total} ${unit}（工作台已收录，完整必背清单见「考试」）</span><span>${due.length ? '先从「今天该背」开始' : '今天全部背过，明天再来'}</span></div>
     </div>`;
     const toolbar = `<div class="recite-toolbar">
       <div class="chip-row">
@@ -222,9 +225,9 @@ function tplsHtml(code, kind){
         <button class="chip ${active === 'due' ? 'on' : ''}" data-action="bibei-filter" data-filter="due">今天该背 ${due.length}</button>
         <button class="chip ${active === 'done' ? 'on' : ''}" data-action="bibei-filter" data-filter="done">已背 ${done.length}</button>
       </div>
-      <span class="footnote">按 1 / 2 / 4 / 7 / 15 天推下一次；状态存在本机，这一栏属于解行相应 · 语文必背；高考必背篇目与教材同步清单见「考试」分栏。</span>
+      <span class="footnote">按 1 / 2 / 4 / 7 / 15 天推下一次；状态存在本机。这一栏属于解行相应 · ${esc(subjName)}必背；高考必背清单见「考试」分栏。</span>
     </div>`;
-    return `<div class="bibei-section">${guide}${voice ? `<div class="card recite-voice">${voice}</div>` : ''}${grammarHtml()}${toolbar}
+    return `<div class="bibei-section">${guide}${voice ? `<div class="card recite-voice">${voice}</div>` : ''}${code === 'YW' ? grammarHtml() : ''}${toolbar}
       <div class="recite-list bibei-list">${ordered.length ? ordered.map(t => t.text ? tplFullHtml(t) : tplStubCard(t)).join('') : '<div class="card recite-empty"><b>这个筛选下没有篇目</b><span>切到「全部」看所有必背篇目。</span></div>'}</div></div>`;
   }
   return `<div class="grid g2">${list.map(tplStubHtml).join('')}</div>`;
@@ -299,7 +302,7 @@ function viewSubject(){
     if (labN && only('labs')) secs.push(secBlock(code, 'labs', '必修一实验卡', labN + ' 张 · 器材、步骤、现象、结论、易错', () => labCardsHtml(code), ''));
   }
   if (code === 'YW' || code === 'YY') {
-    if (reciteN && only('recite')) secs.push(secBlock(code, 'recite', '必背', reciteN + ' 篇 · 原文、注释、译文、句式考点', () => tplsHtml(code, '背诵'), ''));
+    if (reciteN && only('recite')) secs.push(secBlock(code, 'recite', '必背', reciteN + (code === 'YY' ? ' 组 · 应用文与读后续写句块' : ' 篇 · 原文、注释、译文、句式考点'), () => tplsHtml(code, '背诵'), ''));
     if (writeN && only('write')) secs.push(secBlock(code, 'write', code === 'YW' ? '作文' : '应用文与续写', writeN + ' 类 · 只收必修一考法', () => tplsHtml(code, code === 'YW' ? '作文' : '应用文'), ''));
     if (readN && only('read')) secs.push(secBlock(code, 'read', '阅读题型模板', readN + ' 类 · 先按题型看怎么答', () => tplsHtml(code, '阅读'), ''));
     if (ansN && only('answer')) secs.push(secBlock(code, 'answer', '答题模板', ansN + ' 个题型 · 三步、模板句、例题、要点', () => answerBankHtml(code), ''));

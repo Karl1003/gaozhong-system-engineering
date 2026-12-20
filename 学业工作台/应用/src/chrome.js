@@ -34,7 +34,7 @@
 })();
 
 (function bindRailWidth(){
-  const COMPACT = 176, ICON = 64, MIN = 176, MAX = 320;
+  const COMPACT = 156, ICON = 56, MIN = 144, MAX = 320;
   const KEY = 'sz-prefs-rail-w-v1';
   const root = document.documentElement;
   const handle = document.getElementById('railResizer');
@@ -108,6 +108,32 @@
   window.addEventListener('wb:apply', paint);
   if (window.WBSettings && window.WBSettings.ready) paint();
   setTimeout(paint, 300);
+})();
+(function bindTopbarFold(){
+  const KEY = 'wb-topbar-fold-v1';
+  const fold = document.getElementById('topbarFoldBtn');
+  const restore = document.getElementById('topbarRestoreBtn');
+  if (!fold && !restore) return;
+  const apply = on => {
+    document.body.classList.toggle('topbar-folded', !!on);
+    if (fold) fold.setAttribute('aria-expanded', on ? 'false' : 'true');
+  };
+  let on = false;
+  try { on = localStorage.getItem(KEY) === '1'; } catch (error) {}
+  apply(on);
+  const set = next => {
+    on = !!next;
+    apply(on);
+    try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (error) {}
+  };
+  if (fold) fold.addEventListener('click', () => set(true));
+  if (restore) restore.addEventListener('click', () => set(false));
+  document.addEventListener('keydown', event => {
+    if (!event.altKey || event.ctrlKey || event.metaKey) return;
+    if (String(event.key || '').toLowerCase() !== 't') return;
+    set(!on);
+    event.preventDefault();
+  });
 })();
 function backFallback(hash){
   const h = String(hash || location.hash || '');

@@ -288,6 +288,33 @@
       "content": "真实题库练习记录：已作答题目状态（会/待巩固/看过）与上次所选来源、学科、方法、题号",
       "clearable": true,
       "note": "清空后练习回到首题未作答状态；不影响题库内容与学习台账"
+    },
+    {
+      "key": "wb-topbar-fold-v1",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "string",
+      "content": "顶栏是否收起（1=收起，0/空=展开）",
+      "clearable": true,
+      "note": "壳层偏好，仅影响顶栏显隐，可由右上角恢复钮或 Alt+T 切换"
+    },
+    {
+      "key": "wb-parts-kit-v1",
+      "layer": "assets",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "取用器「我的零件架」：取走或克隆的模块零件描述与副本",
+      "clearable": true,
+      "note": "本机零件清单，不修改运行时模块；清空后可从模块库重新取件"
+    },
+    {
+      "key": "wb-parts-shells-v1",
+      "layer": "assets",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "取用器生成的壳子：按零件架保存的模块装配清单与壳副本",
+      "clearable": true,
+      "note": "每份壳子可下载为 JSON；清空只移除本机历史壳，不删除模块库"
     }
   ]
 }

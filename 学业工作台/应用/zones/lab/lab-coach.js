@@ -695,8 +695,8 @@
   }
 
   /* ================= 实验便签（贴在旁边） ================= */
-  var stickyOpen=true;
-  try{ stickyOpen=localStorage.getItem('labStickyOpen')!=='0'; }catch(err){}
+  var stickyOpen=false;
+  try{ stickyOpen=localStorage.getItem('labStickyOpen')==='1'; }catch(err){}
   function stickySetOpen(open){
     stickyOpen=!!open;
     try{ localStorage.setItem('labStickyOpen',stickyOpen?'1':'0'); }catch(err){}
@@ -714,7 +714,7 @@
     var ps=getProc(key), total=proc.steps.length; if(ps.cur>=total) ps.cur=total-1; if(ps.cur<0) ps.cur=0;
     var cur=ps.cur, st=proc.steps[cur], doneN=proc.steps.filter(function(_,i){return ps.done[i]}).length;
     q('#lsPos').textContent=doneN+' / '+total;
-    q('#lsToggle').textContent=stickyOpen?'收起':'展开';
+    var lsBtn=q('#lsToggle'); if(lsBtn){ lsBtn.textContent=stickyOpen?'收起':'📌'; lsBtn.setAttribute('aria-label',stickyOpen?'收起实验便签':'展开实验便签'); lsBtn.title=stickyOpen?'收起实验便签（N）':'展开实验便签（N）'; }
     var P=PREDICT[key], savedP=P?getPred(key):null, predHtml='';
     if(savedP){
       var okP=savedP.choice===P.answer;

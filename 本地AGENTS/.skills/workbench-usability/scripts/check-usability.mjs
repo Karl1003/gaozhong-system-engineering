@@ -16,6 +16,9 @@ const files = {
   today: join(APP, 'src', 'modules', 'today.js'),
   card: join(APP, 'src', 'modules', 'card.js'),
   progress: join(APP, 'src', 'modules', 'progress.js'),
+  knowledge: join(APP, 'src', 'modules', 'knowledge.js'),
+  toolbox: join(APP, 'src', 'modules', 'toolbox.js'),
+  funcCatalog: join(APP, 'src', 'func-catalog.js'),
   exportUi: join(APP, 'src', 'modules', 'export-ui.js'),
   assistant: join(APP, 'src', 'assistant.js'),
   deviceInput: join(APP, 'src', 'device-input.js'),
@@ -82,6 +85,18 @@ if (!errors.length) {
   if (!readCss.includes('body:not(.show-explain) [data-ex]')) errors.push('read.css 必须默认隐藏 data-ex 解释小字');
   if (!today.includes('data-ex') || !card.includes('data-ex') || !progress.includes('data-ex')) errors.push('首页/卡片/学情必须给解释小字标 data-ex');
   if (!card.includes('wb-sibs') || !card.includes('同板块')) errors.push('卡片页必须提供同板块折叠索引（Notion 式关联）');
+  const knowledge = read(files.knowledge);
+  const toolbox = read(files.toolbox);
+  const funcCatalog = read(files.funcCatalog);
+  if (!today.includes('class="overview-stat" data-nav="practice"')) errors.push('总览「真实题库」必须是可以直达题库的按钮');
+  if (!today.includes('class="overview-stat" data-action="focus-next"') || !today.includes('class="overview-stat" data-action="start-review"')) errors.push('总览「下一件」「到期复习」必须接真实动作');
+  if (!html.includes('data-nav="practice"')) errors.push('侧栏必须提供「真实题库」入口');
+  if (!knowledge.includes('page-tools') || knowledge.includes('page-head')) errors.push('解行相应页头必须改为紧凑工具条，不留空白页头条');
+  if (!toolbox.includes('id="toolboxSearch"') || !toolbox.includes('data-group="全部"') || !toolbox.includes('tool-quick')) errors.push('巧传成范必须提供工具搜索、分组筛选与常用快捷');
+  const toolCardPart = (toolbox.split('function toolUseHtml')[0].split('function toolCard')[1]) || '';
+  if (toolCardPart.includes('topicUseHtml')) errors.push('工具卡片不得铺「用于专题」等细碎小字');
+  if (!html.includes('id="funcBtn"') || !/<script src="src\/func-catalog\.js/.test(html)) errors.push('侧栏/入口必须提供全部功能清单（func-catalog.js + funcBtn）');
+  if (!funcCatalog.includes('全部功能') || !funcCatalog.includes('open-tool') || !funcCatalog.includes('data-fn-act')) errors.push('func-catalog.js 必须能从任意页调起全功能清单并接通动作');
 }
 
 errors.forEach(e => console.log('FAIL ' + e));

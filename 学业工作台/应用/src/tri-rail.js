@@ -575,35 +575,8 @@
         acts: '<a class="tri-link-btn" href="#build"><b>法依程式</b></a><a class="tri-link-btn" href="#status"><b>运行状态</b></a>'
       }, '解行相应（学）· 巧传成范（做）· 法依程式（依规则回写）｜三台并列');
       var head = page.querySelector('.page-head');
-      if (head) head.insertAdjacentElement('afterend', rail);
-      ensureTopicTools(function () {});
-      arr(page.querySelectorAll('.tool-card')).forEach(function (card) {
-        var btn = card.querySelector('[data-action="open-tool"]');
-        if (!btn) return;
-        var id = btn.dataset.id;
-        var used = boards.filter(function (b) { return arr(b.tools).some(function (x) { return x.id === id; }); }).slice(0, 1);
-        var tlist = (function () {
-          var data = cache.topicTools || window.WB_TOPIC_TOOLS || {};
-          var item = data.tools && data.tools[id];
-          return arr(item && item.edges).slice(0, 1);
-        })();
-        if (!used.length && !tlist.length) return;
-        var box = document.createElement('div');
-        box.className = 'tool-use tool-k-chips';
-        box.setAttribute('data-tri-injected', '1');
-        if (used.length) {
-          box.innerHTML += '<span class="tool-use-label">挂到板块</span>' + used.map(function (b) {
-            return '<button type="button" class="own-chip sm" data-action="open-board-page" data-id="' + esc(b.id) + '">' + esc(b.title) + '</button>';
-          }).join('');
-        }
-        if (tlist.length) {
-          box.innerHTML += tlist.map(function (e) {
-            return '<a class="own-chip sm" href="#topic/' + esc(e.topicId) + '" title="' + esc(e.mode) + '">专题 · ' + esc(e.topicTitle || e.mode) + '</a>';
-          }).join('');
-        }
-        var pin = card.querySelector('.pin-pin');
-        if (pin) card.insertBefore(box, pin); else card.appendChild(box);
-      });
+      if (!head) return;
+      head.insertAdjacentElement('afterend', rail);
     }
   }
 

@@ -3,12 +3,12 @@
 
   const manifest = {
     id: 'toolbox',
-    title: '工具箱',
+    title: '巧传成范',
     route: '#toolbox',
     kind: 'view',
     styleSlot: 'K2',
     data: ['tools'],
-    version: '0.1.0'
+    version: '0.2.0'
   };
 
   let root = null;
@@ -19,27 +19,58 @@
   function ensureTopicTools() {
     if (topicTools || topicToolsLoading) return;
     if (globalThis.WB_TOPIC_TOOLS) { topicTools = globalThis.WB_TOPIC_TOOLS; return; }
+    if (!root) return;
     topicToolsLoading = true;
-    const d = globalThis.document;
-    const s = d.createElement('script');
+    const doc = root.ownerDocument;
+    if (!doc) { topicToolsLoading = false; return; }
+    const s = doc.createElement('script');
     s.src = 'data/topic-tools.js?v=' + encodeURIComponent(globalThis.APP_VERSION || '0');
     s.async = true;
     s.onload = function () {
       topicToolsLoading = false;
       topicTools = globalThis.WB_TOPIC_TOOLS || { tools: {} };
-      if (root && ctxRef) root.innerHTML = render(ctxRef);
+      paint();
     };
     s.onerror = function () { topicToolsLoading = false; };
-    d.head.appendChild(s);
+    doc.head.appendChild(s);
   }
 
   function topicUseHtml(t, esc) {
     const item = topicTools && topicTools.tools && topicTools.tools[t.id];
     if (!item || !Array.isArray(item.edges) || !item.edges.length) return '';
-    return `<div class="tool-use tool-topic-use"><span class="tool-use-label">用于专题</span>${item.edges.map(function (e) {
+    return `<div class="tool-use tool-topic-use"><span class="tool-use-label">相关专题</span>${item.edges.map(function (e) {
       const at = (e.at || []).map(function (x) { return x.label; }).join(' / ');
-      return `<a class="own-chip sm" href="#topic/${esc(e.topicId)}" title="${esc(at)}">${esc(e.topicTitle)} · ${esc(e.mode)} · ${esc(at)}</a>`;
+      return `<a class="own-chip sm" href="#topic/${esc(e.topicId)}" title="${esc(at)}">${esc(e.topicTitle)} · ${esc(e.mode)}</a>`;
     }).join('')}</div>`;
+  }
+
+  function paint() {
+    if (!root) return;
+    root.innerHTML = render(ctxRef);
+    if (!ctxRef || !ctxRef.data || !ctxRef.data.tools || !ctxRef.data.tools.activeId) bindToolSearch(root);
+  }
+
+  function bindToolSearch(host) {
+    const input = host.querySelector('#toolboxSearch');
+    const grid = host.querySelector('#toolGrid');
+    const empty = host.querySelector('#toolNoHit');
+    const count = host.querySelector('#toolShowCount');
+    if (!input || !grid) return;
+    const cards = Array.prototype.slice.call(grid.querySelectorAll('.tool-card'));
+    const total = cards.length;
+    const apply = function () {
+      const q = String(input.value || '').trim().toLowerCase();
+      let shown = 0;
+      cards.forEach(function (card) {
+        const hay = String(card.getAttribute('data-search') || '').toLowerCase();
+        const ok = !q || hay.indexOf(q) !== -1;
+        card.classList.toggle('is-filtered', !ok);
+        if (ok) shown += 1;
+      });
+      if (empty) empty.hidden = shown !== 0;
+      if (count) count.textContent = shown === total ? total + ' 个' : '显示 ' + shown + ' / ' + total;
+    };
+    input.addEventListener('input', apply);
   }
 
   function mount(host, ctx) {
@@ -47,8 +78,9 @@
     ctxRef = ctx || null;
     root.dataset.wbModule = manifest.id;
     root.dataset.wbSlot = manifest.styleSlot;
-    root.innerHTML = render(ctx);
-    ensureTopicTools();
+    paint();
+    const tools = (ctx && ctx.data && ctx.data.tools) || {};
+    if (tools.activeId) ensureTopicTools();
   }
 
   function unmount(host) {
@@ -90,16 +122,17 @@
   function toolCard(t, esc, groupLabels, statusLabels, pins) {
     const key = 't:' + t.id;
     const pinned = pins.indexOf(key) !== -1;
-    return `<div class="card hover tool-card" style="position:relative">
-    <button class="tool-open" data-action="open-tool" data-id="${esc(t.id)}">
-      <div class="top"><span class="pill teal">${esc(groupLabels[t.group] || t.group)}</span></div>
+    const group = groupLabels[t.group] || t.group;
+    const desc = t.desc || (t.embed ? '交互实验与模型入口' : ((t.buttons || 0) + ' 控件' + (t.folds ? ' · ' + t.folds + ' 分区' : '')));
+    return `<div class="card hover tool-card" data-tool-id="${esc(t.id)}" data-search="${esc(t.title + ' ' + group + ' ' + desc)}" style="position:relative">
+    <button type="button" class="tool-open" data-action="open-tool" data-id="${esc(t.id)}">
+      <div class="top"><span class="pill teal">${esc(group)}</span></div>
       <h3>${esc(t.title)}</h3>
-      <p>${esc(t.desc || (t.embed ? '交互实验与模型入口' : ((t.buttons || 0) + ' 控件' + (t.folds ? ' · ' + t.folds + ' 分区' : ''))))}</p>
+      <p>${esc(desc)}</p>
       <div class="meta"><span>${esc(statusLabels[t.status] || t.status)}</span><span>打开 →</span></div>
     </button>
-    ${topicUseHtml(t, esc)}
-    <button class="pin-pin ${pinned ? 'on' : ''}" data-action="toggle-pin" data-pin="t:${esc(t.id)}" data-pin-icon="1" aria-pressed="${pinned ? 'true' : 'false'}" title="${pinned ? '取消总览固定' : '固定到总览'}">${pinned ? '★' : '☆'}</button>
-    <button class="float-pin" data-action="float-tool" data-id="${esc(t.id)}" title="悬浮此工具" aria-label="悬浮 ${esc(t.title)}">⧉</button>
+    <button type="button" class="pin-pin ${pinned ? 'on' : ''}" data-action="toggle-pin" data-pin="t:${esc(t.id)}" data-pin-icon="1" aria-pressed="${pinned ? 'true' : 'false'}" title="${pinned ? '取消总览固定' : '固定到总览'}" aria-label="${pinned ? '取消总览固定' : '固定到总览'}">${pinned ? '★' : '☆'}</button>
+    <button type="button" class="float-pin" data-action="float-tool" data-id="${esc(t.id)}" title="悬浮此工具" aria-label="悬浮 ${esc(t.title)}">⧉</button>
   </div>`;
   }
 
@@ -112,9 +145,9 @@
     }).slice(0, 8);
     if (!used.length && !usedCards.length) return '';
     return `<div class="tool-use">${used.length ? `<span class="tool-use-label">用到的板块</span>${used.map(function (b) {
-      return `<button class="own-chip sm" data-action="open-board" data-id="${esc(b.id)}">${esc(b.title)}</button>`;
+      return `<button type="button" class="own-chip sm" data-action="open-board" data-id="${esc(b.id)}">${esc(b.title)}</button>`;
     }).join('')}` : ''}${usedCards.length ? `<span class="tool-use-label">用到的卡</span>${usedCards.map(function (c) {
-      return `<button class="own-chip sm" data-action="open-card-page" data-id="${esc(c.id)}">${esc(c.title)}</button>`;
+      return `<button type="button" class="own-chip sm" data-action="open-card-page" data-id="${esc(c.id)}">${esc(c.title)}</button>`;
     }).join('')}` : ''}</div>`;
   }
 
@@ -122,10 +155,10 @@
     const url = embedSrc(tools, t.id);
     return `<div class="tool-embed" id="toolEmbed">
       <div class="tool-embed-head">
-        <div class="tool-embed-title"><button class="btn ghost small tool-back" data-action="close-tool-embed" title="返回工具列表">← 全部工具</button><b>${esc(t.title)}</b><span>工作台内使用 · 同步基底与昼夜</span></div>
+        <div class="tool-embed-title"><button type="button" class="btn ghost small tool-back" data-action="close-tool-embed" title="返回工具列表">← 全部工具</button><b>${esc(t.title)}</b></div>
         <div class="actions">
-          <button class="btn ghost small" data-action="open-tool-window" data-id="${esc(t.id)}">悬浮窗</button>
-          <button class="btn ghost small" data-action="close-tool-embed">收起</button>
+          <button type="button" class="btn ghost small" data-action="open-tool-window" data-id="${esc(t.id)}">悬浮窗</button>
+          <button type="button" class="btn ghost small" data-action="close-tool-embed">收起</button>
         </div>
       </div>
       ${toolUseHtml(t, boards, cards, esc)}
@@ -133,8 +166,8 @@
       <iframe src="${esc(url)}" title="${esc(t.title)} · 工作台内嵌" loading="eager" allow="clipboard-read; clipboard-write" onload="syncToolFrame(this)" onerror="this.style.display='none';var n=this.nextElementSibling;if(n){n.style.display='flex';}"></iframe>
       <div class="tool-embed-fallback" style="display:none">
         <div class="tool-embed-fallback-inner">
-          <p>内嵌页未加载成功。可能原因：工具页路径不可用或已移动。可改用悬浮窗打开。</p>
-          <button class="btn small" data-action="open-tool-window" data-id="${esc(t.id)}">悬浮窗打开</button>
+          <p>内嵌页未加载成功，可改用悬浮窗打开。</p>
+          <button type="button" class="btn small" data-action="open-tool-window" data-id="${esc(t.id)}">悬浮窗打开</button>
         </div>
       </div>
     </div>`;
@@ -144,8 +177,6 @@
     const tools = (ctx && ctx.data && ctx.data.tools) || {};
     const esc = (ctx && ctx.helpers && ctx.helpers.esc) || defaultEsc;
     const list = Array.isArray(tools.list) ? tools.list : [];
-        const currentGroup = tools.group || '全部';
-    const toolCount = list.length;
     const groupLabels = tools.groupLabels || {};
     const statusLabels = tools.statusLabels || {};
     const pins = Array.isArray(tools.pins) ? tools.pins : [];
@@ -153,57 +184,53 @@
       ? ((tools.toolById && tools.toolById(tools.activeId)) || list.find(function (t) { return t.id === tools.activeId; }) || null)
       : null;
 
-    const live = list.filter(function (t) { return t.id !== 'logic'; });
-    const gOf = function (t) { return TOOL_FOLD[t.group] || t.group; };
-    const groups5 = toolGroupSeq(tools.groups);
-    const pinnedTools = live.filter(function (t) { return pins.indexOf('t:' + t.id) !== -1; });
-    const common = pinnedTools.concat(live.filter(function (t) { return pinnedTools.indexOf(t) === -1; })).slice(0, 8);
-
-    const groupTiles = groups5.map(function (g) {
-      const items = live.filter(function (t) { return gOf(t) === g; });
-      if (!items.length) return '';
-      return `<button class="tool-tile ${currentGroup === g ? 'on' : ''}" data-action="filter-tool" data-group="${esc(g)}">
-      <span class="tl-name">${esc(groupLabels[g] || g)}</span>
-      <span class="tl-count">${items.length}</span>
-      <span class="tl-list">${items.slice(0, 3).map(function (t) { return esc(t.title); }).join(' · ')}</span>
-    </button>`;
-    }).join('');
-
-    const groupHtml = groups5.map(function (g) {
-      const items = live.filter(function (t) { return gOf(t) === g; });
-      if (!items.length) return '';
-      return `<details class="tool-group" data-tool-group="${esc(g)}">
-      <summary><b>${esc(groupLabels[g] || g)}</b><em>${items.length} 个工具</em><span class="fold-hint" aria-hidden="true"></span></summary>
-      <div class="grid g4">${items.map(function (t) { return toolCard(t, esc, groupLabels, statusLabels, pins); }).join('')}</div>
-    </details>`;
-    }).join('');
-
     if (activeTool) {
       return `<section class="page toolbox-page is-tool-focus" data-tool="${esc(activeTool.id)}">
         ${toolEmbedHtml(activeTool, esc, tools, tools.boards, tools.cards)}
       </section>`;
     }
+
+    const live = list.filter(function (t) { return t.id !== 'logic'; });
+    const gOf = function (t) { return TOOL_FOLD[t.group] || t.group; };
+    const groups5 = toolGroupSeq(tools.groups);
+    const wanted = tools.group && tools.group !== '全部' ? tools.group : '全部';
+    const currentGroup = wanted !== '全部' && groups5.indexOf(wanted) !== -1 ? wanted : '全部';
+    const shown = currentGroup === '全部' ? live : live.filter(function (t) { return gOf(t) === currentGroup; });
+    const pinnedTools = live.filter(function (t) { return pins.indexOf('t:' + t.id) !== -1; });
+    const common = pinnedTools.concat(live.filter(function (t) { return pinnedTools.indexOf(t) === -1; })).slice(0, 8);
+    const filterChips = [`<button type="button" class="tool-chip ${currentGroup === '全部' ? 'on' : ''}" data-action="filter-tool" data-group="全部">全部 <i>${live.length}</i></button>`]
+      .concat(groups5.map(function (g) {
+        const items = live.filter(function (t) { return gOf(t) === g; });
+        if (!items.length) return '';
+        return `<button type="button" class="tool-chip ${currentGroup === g ? 'on' : ''}" data-action="filter-tool" data-group="${esc(g)}">${esc(groupLabels[g] || g)} <i>${items.length}</i></button>`;
+      })).join('');
+    const quickHtml = currentGroup === '全部'
+      ? `<div class="card tool-quick-card">
+          <div class="section-title"><h2>常用</h2><span class="pill">${common.length} 个</span></div>
+          <div class="tool-quick">${common.map(function (t) {
+            return `<button type="button" class="tool-quick-item" data-action="open-tool" data-id="${esc(t.id)}"><b>${esc(t.title)}</b><span>${esc(groupLabels[t.group] || t.group)}</span></button>`;
+          }).join('')}</div>
+        </div>`
+      : '';
     const hasLab = groups5.indexOf('lab') !== -1;
+    const listTitle = currentGroup === '全部' ? '全部工具' : (groupLabels[currentGroup] || currentGroup);
+
     return `
   <section class="page toolbox-page">
-    <div class="page-head">
-      <div><div class="kicker">巧传成范 · 工具执行系统（调用机）</div><h1>巧传成范</h1><div class="sub">按组一屏看全，常用 8 个直接开；工具与实验室在本页内展开，不跳独立站。学在解行相应，治理在法依程式，三台并列协作。</div></div>
-      <div class="actions"><span class="pill teal">${toolCount} 工具</span><span class="pill blue">${groups5.length} 组</span></div>
+    <div class="tb-toolbar">
+      <label class="tb-search"><input id="toolboxSearch" type="search" placeholder="搜工具…" aria-label="搜索工具" autocomplete="off"></label>
+      <div class="tb-chips" role="group" aria-label="按组筛选工具">${filterChips}</div>
     </div>
-    ${hasLab ? `<div class="card lab-banner">
-      <div><span class="kicker">实验室与模型 · 成果接入</span><h2>从题目走到实验台，再走进模型</h2><p>物理、化学、生物交互实验台、实验目录、模型工具与元素周期表已进入能力目录，并挂到科学专题与学科入口。</p></div>
-      <div class="actions"><a class="btn small" href="#labkit">进入实验室与模型</a></div>
+    ${quickHtml}
+    <div class="card tool-list-card">
+      <div class="section-title"><h2>${esc(listTitle)}</h2><span class="pill teal" id="toolShowCount">${shown.length} 个</span></div>
+      <div class="grid g4" id="toolGrid">${shown.map(function (t) { return toolCard(t, esc, groupLabels, statusLabels, pins); }).join('')}</div>
+      <div class="empty tool-no-hit" id="toolNoHit" hidden><b>没有匹配的工具</b><span>换个词，或切到「全部」</span></div>
+    </div>
+    ${hasLab ? `<div class="card lab-banner lab-banner-slim">
+      <div class="lab-banner-text"><span class="pill teal">实验室与模型</span><b>物理 · 化学 · 生物交互实验台</b></div>
+      <div class="actions"><a class="btn ghost small" href="#labkit">进入实验室 →</a></div>
     </div>` : ''}
-    <div class="tool-group-row">${groupTiles}</div>
-    ${activeTool ? toolEmbedHtml(activeTool, esc, tools, tools.boards, tools.cards) : ''}
-    <div class="card tool-common-card">
-      <div class="section-title"><h2>常用 8 个</h2><p data-ex>${pinnedTools.length ? '先放你固定的，再按顺序补满' : '按工具箱默认顺序取前 8 个'}</p></div>
-      <div class="tool-common">${common.map(function (t) { return toolCard(t, esc, groupLabels, statusLabels, pins); }).join('')}</div>
-    </div>
-    <div class="card tool-rest-card">
-      <div class="section-title"><h2>其余工具</h2><p data-ex>按业务组展开；「全部」时 ${groups5.length} 组依次列出</p></div>
-      <div class="tool-group-stack">${groupHtml}</div>
-    </div>
   </section>`;
   }
 

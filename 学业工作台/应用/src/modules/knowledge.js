@@ -288,15 +288,15 @@
     });
     const figSubjCount = Object.keys(window.WB_FIGURES || {}).filter(id => (window.WB_FIGURES[id] || {}).subject === subj.code).length;
     const mapHtml = typeof mapGraph === 'function'
-      ? `<div class="kn-map" data-kn-map><div class="kn-map-head"><span class="kicker">本节结构图</span><span class="footnote">只画节点与先后，不放配图</span></div>${mapGraph(secTitle, nodeItems, { code: subj.code, compact: true })}</div>`
+      ? `<div class="kn-map" data-kn-map><div class="kn-map-head"><span class="kicker">本节结构图</span><span class="footnote" data-ex>只画节点与先后，不放配图</span></div>${mapGraph(secTitle, nodeItems, { code: subj.code, compact: true })}</div>`
       : '';
     const figHtml = figIds.length
       ? `<details class="kn-figs-more"><summary>本节配图 · ${figIds.length} 张（按需展开）</summary><div class="kn-figs">${figIds.slice(0, 2).map(id => figureBlock(id, secTitle)).join('')}</div></details>`
       : '';
-    const figLibHtml = `<div class="kn-figlib"><a class="pill" href="#figures/${e(subj.code)}">${e(subj.name)}配图库（${figSubjCount} 张）→</a>${figIds.length ? `<span class="footnote">本节 ${figIds.length} 张收在下面，默认不展开</span>` : '<span class="footnote">这一节暂无专属配图；要看图去本科配图库。</span>'}</div>`;
+    const figLibHtml = `<div class="kn-figlib"><a class="pill" href="#figures/${e(subj.code)}">${e(subj.name)}配图库（${figSubjCount} 张）→</a>${figIds.length ? `<span class="footnote" data-ex>本节 ${figIds.length} 张收在下面，默认不展开</span>` : '<span class="footnote" data-ex>这一节暂无专属配图；要看图去本科配图库。</span>'}</div>`;
     const resHtml = res.length
       ? res.map(r => `<a class="kn-res" href="${e(r.url)}" target="_blank" rel="noopener"><b>${e(r.platform)}</b><span>${e(r.duration || '')}${r.startEnd ? ' · ' + e(r.startEnd) : ''}</span><em>${e(r.usage || '外链')}</em></a>`).join('')
-      : '<p class="footnote">这一节还没有挂外部讲解；资源地图只收打开过的链接。</p>';
+      : '<p class="footnote" data-ex>这一节还没有挂外部讲解；资源地图只收打开过的链接。</p>';
     const secMethods = knSectionMethods(d, ctx, subj, sec);
     const secMethodsHtml = secMethods.length
       ? `<div class="kn-method-inline"><div class="kicker">这一节能直接用的方法</div><div class="kn-method-tips">${secMethods.map((m, i) => `<details class="kn-method-tip"${i === 0 ? ' open' : ''}>
@@ -322,7 +322,7 @@
       : '先看结构图，再打开本节卡，对照考试栏查考法与答题格式；卡住的地方记进总览「学习速记」。';
     const studyHtml = `<div class="kn-study">
         <div class="kicker">这一节怎么学</div>
-        <span class="kn-study-hint">${e(studyHint)}</span>
+        <span class="kn-study-hint" data-ex>${e(studyHint)}</span>
         <div class="kn-study-acts">${studyActs}</div>
       </div>`;
     const briefHtml = briefs.length
@@ -387,17 +387,16 @@
     const boards = [...(d.boards || [])]
       .filter(b => subject === '全部' || b.subject === subject)
       .sort((a, b) => (rank[a.subject] ?? 99) - (rank[b.subject] ?? 99) || String(a.id).localeCompare(String(b.id)));
-    const counts = d.counts || {};
-    const subjectCount = Math.max(0, subjectOrder.length - 1);
     const boardCount = (d.boards || []).length;
-    const visibleCards = counts.cards ?? 0;
     const lm = d.logicCounts || {};
 
     return `
-  <section class="page">
-    <div class="page-head">
-      <div><div class="kicker">解行相应 · 学习运行系统</div><h1>解行相应</h1><div class="sub">从学科进入章节；右侧看本节结构、板块卡、方法与工具。必背篇目在语文页，专题与配图在右上。</div></div>
-      <div class="actions"><button class="btn small" data-action="open-recite">语文 · 必背篇目</button><a class="btn ghost small" href="#topic">专题总览 →</a><a class="btn ghost small" href="#figures">配图库 →</a><span class="pill blue">${subjectCount} 学科</span><span class="pill teal">${boardCount} 板块</span><span class="pill amber">${visibleCards.toLocaleString('zh-CN')} 可见卡</span><span class="pill violet">考试栏可查</span></div>
+  <section class="page knowledge-page">
+    <div class="page-tools">
+      <button type="button" class="btn ghost small" data-action="open-recite">语文 · 必背</button>
+      <a class="btn ghost small" href="#topic">专题总览 →</a>
+      <a class="btn ghost small" href="#figures">配图库 →</a>
+      <button type="button" class="btn ghost small" data-nav="practice">真实题库 →</button>
     </div>
     ${knPane(ctx, d)}
     <div class="logic-merge">

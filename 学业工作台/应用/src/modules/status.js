@@ -56,10 +56,7 @@
     const bd = cd.noProvBreakdown || {};
     return `
   <section class="page">
-    <div class="page-head">
-      <div><div class="kicker">状态 · 实时快照</div><h1>状态</h1><div class="sub">入口体检通过；这里看断链、计数、内容债与当前阶段。计数来自 content/ 生成数据；内容债报告更新至 2026-12-07。</div></div>
-      <div class="actions"><span class="pill teal">SVG 0</span><span class="pill teal">真实题库 ${DATA.quiz.count} 题</span><span class="pill teal">DOM ${COUNT.boards}</span><span class="pill amber">内容债已分级</span></div>
-    </div>
+    <div class="page-tools"><span class="pill teal">SVG 0</span><span class="pill teal">真实题库 ${DATA.quiz.count} 题</span><span class="pill teal">DOM ${COUNT.boards}</span><span class="pill amber">内容债已分级</span></div>
     <div class="grid g2">
       <div class="card"><div class="pill teal">已修复</div><div class="metric-label">SVG 引用</div><div class="count" style="font-family:var(--display);font-size:38px;line-height:1.2">24</div><p class="footnote" data-ex>解行相应被引 SVG：文件存在 + 临时静态服务 HTTP 200。</p></div>
       <div class="card"><div class="pill teal">已接入</div><div class="metric-label">真实题库</div><div class="count" style="font-family:var(--display);font-size:38px;line-height:1.2">${DATA.quiz.count} 题</div><p class="footnote" data-ex>2026 湖北高考真题（含答案与解析）、思想方法导引例题、必修一/必修上教材原题；按来源与学科分片按需加载。自产题仍隔离，不回流。</p></div>

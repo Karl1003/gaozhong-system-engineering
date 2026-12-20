@@ -705,10 +705,10 @@ function mount(root, ctx) {
         </div>
       </div>
       <div class="overview-stats">
-        <div class="overview-stat"><span>今日进度</span><b>${p.pct}%</b><i class="progress-line"><em style="width:${p.pct}%"></em></i><small>已完成 ${p.done} / ${p.total} 件</small></div>
-        <div class="overview-stat"><span>下一件</span><b class="stat-text">${next ? ctx.helpers.esc(next.title) : (todayTasks.length ? '今日已收口' : '先加一项')}</b><small>${next ? (next.startedAt ? '已学 ' + wbTaskSpent(next) + ' 分钟 · 点继续' : (next.minutes || 15) + ' 分钟 · 点开始即计时') : '任务由你定'}</small></div>
-        <div class="overview-stat"><span>到期复习</span><b>${due.length ? due.length + ' 张' : '无'}</b><small>${due.length ? '先复习再开新课' : '今天没有到期卡'}</small></div>
-        <div class="overview-stat"><span>真实题库</span><b class="stat-text">${(ctx.data.quiz && ctx.data.quiz.count) || 0} 题</b><small data-ex>真题 / 导引 / 教材原题 · 自产题隔离</small></div>
+        <button type="button" class="overview-stat" data-nav="progress" title="打开学情周报" aria-label="打开学情周报"><span>今日进度</span><b>${p.pct}%</b><i class="progress-line"><em style="width:${p.pct}%"></em></i><small>已完成 ${p.done} / ${p.total} 件</small></button>
+        <button type="button" class="overview-stat" data-action="focus-next" title="${next ? '开始或继续下一件' : '查看下一件'}" aria-label="${next ? '开始或继续下一件' : '查看下一件'}"><span>下一件</span><b class="stat-text">${next ? ctx.helpers.esc(next.title) : (todayTasks.length ? '今日已收口' : '先加一项')}</b><small>${next ? (next.startedAt ? '已学 ' + wbTaskSpent(next) + ' 分钟 · 点继续' : (next.minutes || 15) + ' 分钟 · 点开始即计时') : '任务由你定'}</small></button>
+        <button type="button" class="overview-stat" data-action="start-review" title="${due.length ? '开始今日到期复习' : '查看今日复习状态'}" aria-label="${due.length ? '开始今日到期复习' : '查看今日复习状态'}"><span>到期复习</span><b>${due.length ? due.length + ' 张' : '无'}</b><small>${due.length ? '先复习再开新课' : '今天没有到期卡'}</small></button>
+        <button type="button" class="overview-stat" data-nav="practice" title="打开真实题库" aria-label="打开真实题库"><span>真实题库</span><b class="stat-text">${(ctx.data.quiz && ctx.data.quiz.count) || 0} 题</b><small data-ex>真题 / 导引 / 教材原题 · 自产题隔离</small></button>
       </div>
     </div>
     <div class="dash-bar" id="dashBar"></div>

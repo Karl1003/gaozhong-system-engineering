@@ -4321,3 +4321,65 @@ html[data-base="coldlight"][data-theme] .page-head .actions .btn.ghost.small {
   min-height: 30px;
   padding: 5px 11px !important;
 }
+
+/* 消除双基底所有文字重影：夜间保护层/投影一律清掉，可读性由实底与高对比字色保证 */
+html[data-base="coldlight"] body :is(.main, .rail, .wb-set, .search-pop, .drawer, .toast, #wbAssist, #wb-export-panel),
+html[data-base="coldlight"] body :is(.main, .rail, .wb-set, .search-pop, .drawer, .toast, #wbAssist, #wb-export-panel) * {
+  text-shadow: none !important;
+}
+
+/* ---------- 29. 2026-12-20 基础可用性：真实入口、工具栏、全部功能与工具页整理 ---------- */
+.page-tools { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
+.page-tools .btn { white-space: nowrap; }
+button.overview-stat { appearance: none; width: 100%; font: inherit; color: inherit; text-align: left; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+button.overview-stat:hover { border-color: color-mix(in srgb, var(--acc) 55%, var(--line)); background: var(--panel); }
+button.overview-stat:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.overview .overview-stat:focus-visible { outline-offset: 2px; }
+
+.knowledge-page .kn-tri { height: calc(100vh - 136px); min-height: 540px; max-height: none; }
+
+.toolbox-page .tb-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; }
+.toolbox-page .tb-search { flex: 1 1 220px; max-width: 320px; }
+.toolbox-page .tb-search input { width: 100%; padding: 8px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); color: var(--tx); font: inherit; font-size: 12.5px; }
+.toolbox-page .tb-search input:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+.toolbox-page .tb-chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; justify-content: flex-end; }
+.toolbox-page .tool-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel2); color: var(--tx2); font: inherit; font-size: 12px; cursor: pointer; }
+.toolbox-page .tool-chip i { font-style: normal; font-family: var(--f-mono); font-size: 10.5px; color: var(--tx3); }
+.toolbox-page .tool-chip:hover { color: var(--tx); border-color: var(--line2); }
+.toolbox-page .tool-chip.on { color: var(--tx); border-color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, transparent); }
+.toolbox-page .tool-chip:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+.toolbox-page .tool-quick-card { padding: 12px 14px; margin-bottom: 12px; }
+.toolbox-page .tool-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.toolbox-page .tool-quick-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); color: var(--tx); font: inherit; cursor: pointer; text-align: left; }
+.toolbox-page .tool-quick-item b { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toolbox-page .tool-quick-item span { flex: none; font-size: 10.5px; color: var(--tx3); }
+.toolbox-page .tool-quick-item:hover { border-color: var(--acc); background: var(--panel); }
+.toolbox-page .tool-quick-item:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.toolbox-page .tool-list-card { padding: 14px; }
+.toolbox-page .tool-list-card .grid { margin-top: 10px; }
+.toolbox-page .tool-list-card .tool-card.is-filtered { display: none !important; }
+.toolbox-page .tool-no-hit { margin-top: 10px; }
+.toolbox-page .tool-card .pin-pin,
+.toolbox-page .tool-card .float-pin { opacity: 0; pointer-events: none; transition: opacity .15s ease; }
+.toolbox-page .tool-card:hover .pin-pin,
+.toolbox-page .tool-card:hover .float-pin,
+.toolbox-page .tool-card:focus-within .pin-pin,
+.toolbox-page .tool-card:focus-within .float-pin { opacity: 1; pointer-events: auto; }
+.toolbox-page .tool-card .tool-open { padding: 13px 42px 12px 14px; min-height: 98px; }
+.toolbox-page .lab-banner-slim { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; margin: 12px 0 0; }
+.toolbox-page .lab-banner-slim .lab-banner-text { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.toolbox-page .lab-banner-slim .lab-banner-text b { font-family: var(--display); font-size: 14px; letter-spacing: .02em; }
+.fn-catalog h2 { margin: 4px 0 10px; }
+.fn-search { margin: 10px 0 12px; }
+.fn-search input { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); color: var(--tx); font: inherit; font-size: 13px; }
+.fn-search input:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+.fn-group { margin-top: 14px; }
+.fn-group h3 { margin: 0 0 8px; font-size: 12px; color: var(--tx2); letter-spacing: .08em; }
+.fn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.fn-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fn-item { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); color: var(--tx); text-align: left; text-decoration: none; font: inherit; cursor: pointer; }
+.fn-item b { font-size: 12.5px; font-weight: 600; }
+.fn-item span { font-size: 10.5px; color: var(--tx3); line-height: 1.45; }
+.fn-item:hover { border-color: var(--acc); background: var(--panel); }
+.fn-item:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.fn-item.is-filtered, .fn-group.is-filtered { display: none; }

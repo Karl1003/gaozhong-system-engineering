@@ -255,7 +255,7 @@
     }).join('')}</div>
     <div class="pr-actions">
       <button class="btn small" data-pr-act="submit"${(!st.selected.length || locked) ? ' disabled' : ''}>提交答案${multi ? '（多选）' : ''}</button>
-      <span class="pr-hint">${multi ? '可选多个选项，提交后判定。' : '选择后提交，立刻判定并给解析。'}</span>
+      <span class="pr-hint" data-ex>${multi ? '可选多个选项，提交后判定。' : '选择后提交，立刻判定并给解析。'}</span>
     </div>`;
   }
 
@@ -310,7 +310,7 @@
         <div>
           <div class="kicker">练习 · 真实题库</div>
           <h1>做题，不背自造题</h1>
-          <div class="sub">只收高考真题、教材原题与教辅原题；自产题永久隔离、不回流。题目按来源与学科分片按需加载。</div>
+          <div class="sub" data-ex>只收高考真题、教材原题与教辅原题；自产题永久隔离、不回流。题目按来源与学科分片按需加载。</div>
         </div>
         <div class="actions"><button class="btn ghost small" data-nav="knowledge">回解行相应</button><button class="btn ghost small" data-nav="progress">看学情</button></div>
       </div>

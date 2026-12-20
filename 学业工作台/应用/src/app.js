@@ -814,7 +814,7 @@ function moduleCtx(){
 function captureFocusKey(host){ const a = document.activeElement; if (!a || !host.contains(a) || !a.dataset) return ''; const esc = v => (window.CSS && CSS.escape) ? CSS.escape(String(v)) : String(v).replace(/["\\]/g, '\\$&'); const at = (k, v) => '[' + k + '="' + esc(v) + '"]'; if (a.dataset.action) return at('data-action', a.dataset.action) + (a.dataset.id ? at('data-id', a.dataset.id) : ''); if (a.dataset.prAct) return at('data-pr-act', a.dataset.prAct) + (a.dataset.key ? at('data-key', a.dataset.key) : '') + (a.dataset.source ? at('data-source', a.dataset.source) : ''); return a.id ? '#' + esc(a.id) : ''; }
 function motionBehavior(){ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }
 function render(){
-  setActiveNav();
+  setActiveNav(); if (state.view !== 'toolbox') state.toolInline = '';
   document.querySelector('.app').classList.toggle('overview-mode', state.view === 'today');
   const host = document.getElementById('view');
   const routeSig = location.hash || state.view, routeChanged = lastRenderedView !== state.view || lastRenderedSig !== routeSig, refocus = routeChanged ? '' : captureFocusKey(host); if (!routeChanged) host.classList.remove('view-enter');

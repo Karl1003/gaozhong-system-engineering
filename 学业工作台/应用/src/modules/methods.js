@@ -88,10 +88,7 @@
     const list = filtered();
     return `
   <section class="page">
-    <div class="page-head">
-      <div><div class="kicker">方法层 · 想全 / 拆清 / 验收</div><h1>方法</h1><div class="sub">不是第四位产品，是守中致通的认知元层：把“想全、拆清、验收”变成可执行的动作。</div></div>
-      <div class="actions"><span class="pill teal">${methods.length} 条</span><span class="pill blue">三动作</span><span class="pill amber">可路由</span><button class="btn ghost small" data-action="next-method">换一个</button></div>
-    </div>
+    <div class="page-tools"><span class="pill teal">${methods.length} 条</span><span class="pill blue">三动作</span><span class="pill amber">可路由</span><button type="button" class="btn ghost small" data-action="next-method">换一个</button></div>
     <div class="flow">
       <div class="step"><b>想全</b><span>DIVERGE</span><em>系统 / 辩证 / 创新 / 模型：先生产候选，避免漏项。</em></div>
       <div class="step"><b>拆清</b><span>STRUCTURE</span><em>五步 / 三刀 / 七要素 / N²：把问题拆到能动手。</em></div>

@@ -92,7 +92,7 @@ pwsh 本地AGENTS\工具\auto-run.ps1 -Mode report   # 看状态与指纹
 
 Skill 源 `本地AGENTS\.skills\`；未自动加载时直接读对应 `SKILL.md`。
 
-- 操作入口：`gaozhong-system-workbench`（开发/构建/排障/目录定位）、`workbench-fx`（外观动效，带 `check-fx.mjs`）、`workbench-bridge`（桥接）、`workbench-evolve`（复盘、扫描提案、受控变更与回滚）。
+- 操作入口：`gaozhong-system-workbench`（开发/构建/排障/目录定位）、`workbench-fx`（外观动效，带 `check-fx.mjs`）、`workbench-bridge`（桥接）、`workbench-usability`（页面实用性/人性化契约，带 `check-usability.mjs`，改任何页面或操作前先读）、`workbench-evolve`（复盘、扫描提案、受控变更与回滚）。
 - 工程自动化：`engineering-playbook`（工程经验与交付手册）、`workflow-automation`（能力注册表、工作流与条件自动运行；先看「技能与工作流选择表」）、`skill-packager`（项目 Skill 校验、分包打包到 `发布/技能包/`）、`workspace-upkeep`（清理废料、归档旧件、压缩上下文、更新现状）、`topic-build`（内容线专题生产）。
 - 通用教材处理（不属于工作台产品技能，不进自动巡检）：`textbook-symbols`（符号清洗）、`textbook-figures`（教材配图抽取回插）。
 - 规则/内容：`gongkai-hexian`（开工法治三件套）、`project-memory-keeper`、`legislation-drafting`、`study-backfill`、`waibao-dispatch`、`workbench-content`。
@@ -102,9 +102,9 @@ Skill 源 `本地AGENTS\.skills\`；未自动加载时直接读对应 `SKILL.md`
 ## 仓库与库（GitHub + Obsidian）
 
 - 一个根两工具：`E:\高中系统工程` 同时是 git 工作区与 Obsidian 库；不建第二份副本、不双写。
-- GitHub：`Karl1003/gaozhong-system-engineering`，私有，`main`。提交时机 = 一轮做完 + 21 项闸门 FAIL 0 + 构建通过；提交信息 `M5Dxx：动词短语`，正文写闸门数字；推送 `git -c http.version=HTTP/1.1 push origin main`（失败重试 3–4 次；`index.lock` 等几秒再来，不删锁）。
+- GitHub：`Karl1003/gaozhong-system-engineering`，公开，`main`。提交时机 = 一轮做完 + 21 项闸门 FAIL 0 + 构建通过；提交信息 `M5Dxx：动词短语`，正文写闸门数字；推送 `git -c http.version=HTTP/1.1 push origin main`（失败重试 3–4 次；`index.lock` 等几秒再来，不删锁）。
 - 入库只放源、法、账、文档与脚本；`料/`、`数据收集/`、`归档/`、`网页版/`、`发布/`、`本地工程总集/`、`.app-profile`、`入口/启动日志.txt`、`.obsidian/workspace*.json` 不入库；永不入库密钥/令牌/账号/本机绝对路径（`check-paths` FAIL 清零，白名单写 why）。交付件留证进 `归档\`。
 - Obsidian：库根=项目根；附件 `总档案\附件`；新笔记 `学业工作台\收件箱`；索引排除 `料/数据收集/归档/网页版/发布/本地工程总集/node_modules`；内链用 `[[双链]]`；库配置入库，`workspace*.json` 不入库；目录改名另立迁移。
-- 多工具同步（2026-12-18）：工程根同时挂 GitHub、Obsidian、CodeBuddy（`CODEBUDDY.md` + `.codebuddy\rules\project.md` 指针）、GitHub Desktop 与桌面快捷方式；只维护一个根，不建第二副本。详见 `本地AGENTS\主线与支线.md`。
+- 多工具同步（2026-12-20）：工程根同时挂 GitHub、Obsidian、VS Code（`.vscode/tasks.json`）、CodeBuddy（`CODEBUDDY.md` + `.codebuddy\rules\project.md` 指针）、GitHub Desktop、桌面快捷方式与 Notion 导航索引（只作导航，不作事实源）；只维护一个根，不建第二副本。公开说明只认根 `README.md` 与 `CONTRIBUTING.md`；工具明细见 `本地AGENTS\主线与支线.md`。
 - 收尾三条：`git status --short` 只余本轮该提交文件；`git log --oneline -1` 与 `origin/main` 对得上；`git rev-parse HEAD` 与 `origin/main` 相等。
 - 换机跑 `本地AGENTS\工具\配置另一台机器.ps1`，以 GitHub 为唯一同步点。子智能体默认看不到本机 `E:\高中系统工程`，不派「改本机文件、跑本机闸门」的活。

@@ -24,6 +24,14 @@
       "options": { "cwd": "${workspaceFolder}/学业工作台/应用" },
       "group": "test",
       "problemMatcher": []
+    },
+    {
+      "label": "工程：仓库导航校验（库同步）",
+      "type": "shell",
+      "command": "node scripts/check-library-sync.mjs",
+      "options": { "cwd": "${workspaceFolder}/学业工作台/应用" },
+      "group": "test",
+      "problemMatcher": []
     }
   ]
 }

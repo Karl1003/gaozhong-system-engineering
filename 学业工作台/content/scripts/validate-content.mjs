@@ -103,7 +103,13 @@ if (!fs.existsSync(quizManifestFile)) {
       if ((it.kind === 'choice' || it.kind === 'multi') && (!Array.isArray(it.options) || it.options.length < 2 || !/^[A-D]+$/.test(it.answer || ''))) errors.push('选择题答案/选项非法：' + it.id);
       if (/^gk\d{4}-hb$/.test(it.source) && (!it.answer || !it.solution)) errors.push('高考真题缺答案或解析：' + it.id);
       if (it.kind === 'fill' && !it.answer) errors.push('填空题缺参考答案：' + it.id);
-      if ((it.source === 'guide' || it.source === 'textbook') && it.ocr !== true) errors.push('OCR 题源必须标记 ocr=true：' + it.id);
+      if ((it.source === 'guide' || it.source === 'textbook' || it.source === 'textbook-b') && it.ocr !== true) errors.push('OCR 题源必须标记 ocr=true：' + it.id);
+      if (it.source === 'textbook-b') {
+        if (it.edition !== '人教B版') errors.push('人教B版教材题必须标注 edition=人教B版：' + it.id);
+        if (!String(it.sourceTitle || '').includes('人教B版')) errors.push('人教B版教材题 sourceTitle 必须含「人教B版」：' + it.id);
+        if (!it.volume || !it.chapter || !it.section || !it.block || !it.qNo) errors.push('人教B版教材题缺少册/章/节/题号标注：' + it.id);
+        if (!String(it.sourceRef || '').includes('人教B版')) errors.push('人教B版教材题 sourceRef 必须注明人教B版册/章/节/题号：' + it.id);
+      }
     }
     total += (b.items || []).length;
     bySource[f.source] = (bySource[f.source] || 0) + (b.items || []).length;

@@ -466,7 +466,7 @@
     }
     if (!item) {
       const msg = st.filter ? '当前筛选下没有题目，换一个筛选看看。' : '这个来源暂时没有可显示的题目。';
-      return head + `<div class="card pr-loading">${msg}<div class="sub" style="margin-top:8px">快捷键：按 1–6 切换视图，按 ? 查看全部快捷键。</div></div></section>`;
+      return head + `<div class="card pr-loading">${msg}<div class="sub" style="margin-top:8px">快捷键：1–4 / A–D 选选项，Enter 提交或下一题，← → 切题；按 ? 查看全部快捷键。</div></div></section>`;
     }
     const kindLabel = item.kind === 'fill' ? '填空题' : kindLabelOf(item);
     const metaBits = [kindLabel];
@@ -479,7 +479,8 @@
       <div class="pr-side-card" data-px-id="practice-info" data-px-name="本题信息">
         <div class="pr-side-title">本题信息</div>
         ${metaRow(ctx, '来源', item.sourceTitle || '')}
-        ${metaRow(ctx, '题号', item.n ? '第 ' + item.n + ' 题' : '')}
+        ${metaRow(ctx, '出处', item.sourceRef || '')}
+        ${metaRow(ctx, '题号', item.qNo ? '第 ' + item.qNo + ' 题' + (item.block ? '（' + item.block + '）' : '') : (item.n ? '第 ' + item.n + ' 题' : ''))}
         ${metaRow(ctx, '题型', item.type || kindLabel)}
         ${item.score ? metaRow(ctx, '分值', item.score) : ''}
         ${item.page ? metaRow(ctx, '页码', item.page) : ''}

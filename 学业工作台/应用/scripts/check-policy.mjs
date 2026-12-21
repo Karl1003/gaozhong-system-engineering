@@ -21,9 +21,34 @@ if (!regionText.includes('湖北')) fails.push('region.province 必须为湖北�
 if (!regionText.includes('武汉')) fails.push('region.city 必须为武汉市');
 const math = policy.math || {};
 if (!String(math.primary || '').includes('人教A版')) fails.push('math.primary 必须是人教A版');
-if (!Array.isArray(math.supplementary) || !math.supplementary.some((x) => String(x).includes('B版'))) fails.push('math.supplementary 必须登记人教B版仅作补充');
+if (!Array.isArray(math.supplementary) || !math.supplementary.some((x) => String(x).includes('B版'))) fails.push('math.supplementary 必须登记人教B版为方法补充＋习题来源');
+if (!math.supplementary.some((x) => String(x).includes('B版') && String(x).includes('习题'))) fails.push('math.supplementary 必须写明人教B版教材习题可入题库');
 const chapters = Array.isArray(math.chapters) ? math.chapters : [];
 if (chapters.length < 5 || !chapters.some((x) => String(x).includes('三角函数'))) fails.push('math.chapters 缺少人教A版必修第一册核心章节');
+const bPol = math.bExercisePolicy || {};
+if (bPol.sourceId !== 'textbook-b' || bPol.edition !== '人教B版') fails.push('math.bExercisePolicy 必须登记人教B版习题来源 textbook-b / edition=人教B版');
+let bQuizCount = 0;
+const quizManifestPath = path.join(product, 'content', 'quiz', 'manifest.json');
+if (!fs.existsSync(quizManifestPath)) fails.push('缺少真实题库清单 content/quiz/manifest.json');
+else {
+  const qm = JSON.parse(fs.readFileSync(quizManifestPath, 'utf8').replace(/^\uFEFF/, ''));
+  const bSrc = (qm.sources || []).find((s) => s.id === 'textbook-b');
+  if (!bSrc) fails.push('题库清单缺少人教B版教材习题来源 textbook-b');
+  else {
+    if (!String(bSrc.title || '').includes('人教B版')) fails.push('textbook-b 来源标题必须标注「人教B版」');
+    if (bSrc.kind !== 'textbook') fails.push('textbook-b 来源 kind 应为 textbook');
+    for (const f of bSrc.files || []) {
+      const fp = path.join(product, 'content', 'quiz', 'banks', f.file);
+      if (!fs.existsSync(fp)) { fails.push('textbook-b 分片缺失：' + f.file); continue; }
+      const bank = JSON.parse(fs.readFileSync(fp, 'utf8').replace(/^\uFEFF/, ''));
+      for (const it of bank.items || []) {
+        if (it.edition !== '人教B版' || !String(it.sourceTitle || '').includes('人教B版') || !String(it.sourceRef || '').includes('人教B版') || !it.volume) fails.push('B版教材题未按口径标注来源：' + it.id);
+        bQuizCount++;
+      }
+    }
+    if (!bQuizCount) fails.push('textbook-b 来源没有题目');
+  }
+}
 
 const rec = policy.chineseRecitation || {};
 const required = Array.isArray(rec.required) ? rec.required : [];
@@ -252,5 +277,5 @@ try {
 for (const f of fails) console.log('FAIL ' + f);
 if (bRefs) console.log(`WARN 答题格式来源含人教B版表述 ${bRefs} 条（按A版口径标待核复核，不阻断）`);
 console.log(`check-policy：FAIL ${fails.length}`);
-if (!fails.length) console.log(`PASS 教材口径：${regionText} · 数学${math.primary} · 语文必背${required.length}篇（文言${wen}/诗词${shi}，古诗词诵读${reciteSection.length}在列）· 工作台已收全文${covered}/${required.length}篇 · 课内拓展${extra.length}篇 · 教材同步${sync.length}篇 · 教材其他${otherTextbook.length}篇 · 事实层：答题格式${formatCount}/考点${contrastCount}/知识表${tableCount}（学科${subjectTables}）· 考试分栏闸门：${scopeSummary}`);
+if (!fails.length) console.log(`PASS 教材口径：${regionText} · 数学${math.primary} · 人教B版习题${bQuizCount}题 · 语文必背${required.length}篇（文言${wen}/诗词${shi}，古诗词诵读${reciteSection.length}在列）· 工作台已收全文${covered}/${required.length}篇 · 课内拓展${extra.length}篇 · 教材同步${sync.length}篇 · 教材其他${otherTextbook.length}篇 · 事实层：答题格式${formatCount}/考点${contrastCount}/知识表${tableCount}（学科${subjectTables}）· 考试分栏闸门：${scopeSummary}`);
 process.exit(fails.length ? 1 : 0);

@@ -383,6 +383,203 @@ function parseTextbook() {
   return out;
 }
 
+function parseTextbookB() {
+  const base = path.join(LIAO, '电子书域', '电子书库-AI阅读版-MD-2026-11-30', 'books', '高中教材', '数学B版');
+  const books = [
+    { file: '数学B版必修第一册.md', volume: '必修第一册', chapters: ['第一章', '第二章', '第三章'], extraSections: [] },
+    { file: '数学B版必修第二册.md', volume: '必修第二册', chapters: ['第四章'], extraSections: [] },
+    { file: '数学B版必修第三册.md', volume: '必修第三册', chapters: ['第七章'], extraSections: ['8.2'] }
+  ];
+  const stripPua = (s) => String(s || '').replace(/[\uE000-\uF8FF\u0000-\u001F]/g, '');
+  const normB = (s) => stripPua(s)
+    .replace(/[\uFF10-\uFF19\uFF21-\uFF3A\uFF41-\uFF5A]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+    .replace(/［/g, '[')
+    .replace(/］/g, ']')
+    .replace(/｛/g, '{')
+    .replace(/｝/g, '}')
+    .replace(/｜/g, '|')
+    .replace(/槡/g, '√')
+    .replace(/瓓/g, '∁');
+  const markerOf = (line) => {
+    if (line.includes('ܭ˸ᮥA组')) return '复习题A组';
+    if (line.includes('ጷ˸"')) return '练习A';
+    if (line.includes('ጷ˸#')) return '练习B';
+    if (line.includes('˸ᮥ"')) return '习题A';
+    if (line.includes('˸ᮥ#')) return '习题B';
+    if (line.includes('˸ᮥ$')) return '习题C';
+    if (/(^|\s)B组/.test(line)) return '复习题B组';
+    if (/(^|\s)C组/.test(line)) return '复习题C组';
+    return '';
+  };
+  const isJunkB = (line) => {
+    if (!line) return true;
+    if (/^<!--/.test(line) || /^<a id=/.test(line)) return true;
+    if (/^-\s*\[/.test(line)) return true;
+    if (/^\d+[．.]\d+\s*[\u4e00-\u9fff]*\d*$/.test(line)) return true;
+    if (/^第[一二三四五六七八九十]+章/.test(line) || /^\d+\s*第[一二三四五六七八九十]+章/.test(line)) return true;
+    if (/^数学B版/.test(line) || /^本章小结/.test(line)) return true;
+    if (/^[①②③④⑤⑥]/.test(line)) return true;
+    return false;
+  };
+  const out = [];
+  for (const def of books) {
+    const fp = path.join(base, def.file);
+    if (!fs.existsSync(fp)) continue;
+    const lines = fs.readFileSync(fp, 'utf8').replace(/\r/g, '').split('\n');
+    const sourceTitle = `数学·${def.file.replace(/\.md$/, '')}（人教B版）`;
+    let chapter = '';
+    let section = '';
+    let page = '';
+    let inScope = false;
+    let inReview = false;
+    let block = '';
+    let blockQ = 0;
+    let cur = null;
+
+    const flush = () => {
+      if (!cur) return;
+      const rawStem = cur.lines.filter((l) => !/^[①②③④⑤⑥]/.test(l)).join('\n');
+      let stem = normB(rawStem).replace(/\n{2,}/g, '\n').trim();
+      stem = stem.replace(/(?:ጷ˸["#]|ܭ˸ᮥA组|˸ᮥ["#$])$/g, '').trim();
+      const garble = stem.search(/[\u0700-\u074F\u1200-\u137F\u1760-\u177F]/);
+      if (garble >= 0) stem = stem.slice(0, garble).trim();
+      stem = stem.replace(/[\s，；：、]+$/, '').trim();
+      const chinese = (stem.match(/[\u4e00-\u9fff]/g) || []).length;
+      if (stem.length >= 8 && chinese >= 2) {
+        const n = out.filter((x) => x.subject === 'SX').length + 1;
+        out.push({
+          id: `TEXTBOOK-B-SX-${n}`,
+          source: 'textbook-b',
+          subject: 'SX',
+          n,
+          kind: 'exercise',
+          type: '教材习题（人教B版）',
+          edition: '人教B版',
+          volume: cur.volume,
+          stem,
+          hasAnswer: false,
+          hasSolution: false,
+          ocr: true,
+          quality: '教材原题（人教B版 · OCR 摘录）',
+          chapter: cur.chapter,
+          section: cur.section,
+          block: cur.block,
+          qNo: cur.q,
+          page: cur.page || undefined,
+          knowledge: cur.section,
+          sourceTitle,
+          sourceFile: path.relative(LIAO, fp),
+          sourceRef: `人教B版${cur.volume} ${cur.chapter} ${cur.section} ${cur.block} 第${cur.q}题`,
+          note: '人教B版教材原题，由 AI 阅读版电子书 OCR 摘录；符号、公式与图形可能缺失或失真，请对照课本原题核对，答案以课本或教师为准。'
+        });
+      }
+      cur = null;
+    };
+
+    const startReview = (text, vol, chap, sec) => {
+      const t = stripPua(text).trim();
+      const rest = t.replace(/^.*?(?:ܭ˸ᮥA组|A组|B组|C组)\s*/, '');
+      const m = rest.match(/^(\d{1,2})[．.]?\s*([《C\s]*[\u4e00-\u9fff].*)$/);
+      if (!m) return;
+      lastReviewNo = Number(m[1]);
+      cur = { volume: vol, chapter: chap, section: sec, block, q: lastReviewNo, page, lines: [m[2]] };
+    };
+    let lastReviewNo = 0;
+
+    for (let i = 0; i < lines.length; i++) {
+      const rawLine = lines[i];
+      const line = stripPua(rawLine).trim();
+      const pm = line.match(/^<!--\s*p=(\d+)\s*-->/);
+      if (pm) { page = `PDF p${Number(pm[1])}`; continue; }
+
+      if (line.startsWith('## ')) {
+        flush();
+        block = '';
+        blockQ = 0;
+        inReview = false;
+        inScope = false;
+        section = '';
+        chapter = line.slice(3).trim();
+        continue;
+      }
+      if (line.startsWith('### ')) {
+        flush();
+        block = '';
+        blockQ = 0;
+        const head = line.slice(4).trim();
+        const target = def.chapters.some((c) => chapter.startsWith(c));
+        if (/本章小结与复习题/.test(head)) {
+          inReview = true;
+          section = target ? `${chapter} 复习题` : '';
+          inScope = target;
+        } else {
+          inReview = false;
+          section = head;
+          inScope = target || def.extraSections.some((x) => head.startsWith(x + ' '));
+        }
+        continue;
+      }
+      if (!inScope) continue;
+      if (!line) continue;
+      if (/^补遗：/.test(line)) { flush(); inScope = false; continue; }
+
+      const puaLead = rawLine.length > 0 && rawLine.charCodeAt(0) >= 0xE000 && rawLine.charCodeAt(0) <= 0xF8FF;
+      if (puaLead) {
+        flush();
+        const mk = markerOf(rawLine);
+        block = mk;
+        blockQ = 0;
+        lastReviewNo = 0;
+        if (mk && inReview) startReview(rawLine, def.volume, chapter, section);
+        continue;
+      }
+
+      const mk = markerOf(line);
+      if (mk) {
+        flush();
+        block = mk;
+        blockQ = 0;
+        lastReviewNo = 0;
+        if (inReview) startReview(line, def.volume, chapter, section);
+        continue;
+      }
+      if (isJunkB(line)) continue;
+
+      if (inReview) {
+        if (!block) continue;
+        const qm = line.match(/^(\d{1,2})[．.]?\s*([《C\s]*[\u4e00-\u9fff].*)$/);
+        if (qm) {
+          const num = Number(qm[1]);
+          if (num >= 1 && num <= 40) {
+            flush();
+            lastReviewNo = num;
+            cur = { volume: def.volume, chapter, section, block, q: num, page, lines: [qm[2]] };
+            continue;
+          }
+        }
+        if (cur) cur.lines.push(line);
+        continue;
+      }
+
+      if (line.startsWith('? ')) {
+        flush();
+        blockQ += 1;
+        cur = { volume: def.volume, chapter, section, block: block || '练习', q: blockQ, page, lines: [line.slice(2).trim()] };
+        continue;
+      }
+      if (/^[﹣−]/.test(line) && block) {
+        flush();
+        blockQ += 1;
+        cur = { volume: def.volume, chapter, section, block, q: blockQ, page, lines: [line.replace(/^[﹣−]\s*/, '')] };
+        continue;
+      }
+      if (cur) cur.lines.push(line);
+    }
+    flush();
+  }
+  return out;
+}
+
 function writeBanks(groups, sourceMeta) {
   fs.mkdirSync(BANKS, { recursive: true });
   for (const f of fs.readdirSync(BANKS)) fs.unlinkSync(path.join(BANKS, f));
@@ -418,12 +615,14 @@ function main() {
   const past = loadCuratedExam();
   const guide = parseGuide();
   const textbook = parseTextbook();
-  const all = [...exam, ...past.items, ...guide, ...textbook];
+  const textbookB = parseTextbookB();
+  const all = [...exam, ...past.items, ...guide, ...textbook, ...textbookB];
   const sourceMeta = {
     'gk2026-hb': { title: '2026年湖北高考（新高考 I 卷）', kind: 'exam', authority: 'A', note: '官方真题原卷与解析（网页打印版）' },
     'gk2025-hb': { title: (past.meta && past.meta.title) || '2025年湖北高考（新高考 I 卷）', kind: 'exam', authority: 'A', note: (past.meta && past.meta.sourceNote) || '原卷网页正文人工整理' },
     guide: { title: '《高中思想方法导引》例题集', kind: 'example', authority: 'B', note: '数学/物理/化学/英语方法例题；OCR 转录，公式/图形以原页为准' },
-    textbook: { title: '教材例题与习题（必修一/必修上）', kind: 'textbook', authority: 'A', note: '数理生化教材习题 OCR 摘录，无答案；语文/英语教材活动题以课本任务为准' }
+    textbook: { title: '教材例题与习题（人教A版 · 必修一/必修上）', kind: 'textbook', authority: 'A', note: '人教A版教材习题 OCR 摘录，无答案；语文/英语教材活动题以课本任务为准' },
+    'textbook-b': { title: '人教B版教材习题（数学 · 必修一对应主题）', kind: 'textbook', authority: 'A', note: '人教B版必修第一册、必修第二册第四章、必修第三册第七章与8.2的教材习题；来源标注「人教B版」，只作习题补充，不作教材目录与范围判定；OCR 摘录，以原书为准' }
   };
   const groups = {};
   for (const it of all) {
@@ -446,7 +645,8 @@ function main() {
     policy: {
       rule: '只收真实来源题目：高考真题、正式联考/期中真题、教材原题、教辅原题；禁止自造题与自产题库回流。',
       defaultSource: 'gk2026-hb',
-      notice: '题目均标明来源与质量口径；OCR 摘录件以原书/原页为准。'
+      textbookEditionRule: '教材习题按版本分源入库并标注：人教A版=textbook，人教B版=textbook-b（题目标注 edition=人教B版、sourceTitle 含「人教B版」及册/章/节/题号）；人教B版只作习题补充，不参与教材目录与必修一范围判定。',
+      notice: '题目均标明来源与质量口径；教材习题须标注版本（人教A版／人教B版）；OCR 摘录件以原书/原页为准。'
     },
     sources: Object.entries(sourceMeta).map(([id, m]) => ({
       id,

@@ -4,7 +4,8 @@
   "policy": {
     "rule": "只收真实来源题目：高考真题、正式联考/期中真题、教材原题、教辅原题；禁止自造题与自产题库回流。",
     "defaultSource": "gk2026-hb",
-    "notice": "题目均标明来源与质量口径；OCR 摘录件以原书/原页为准。"
+    "textbookEditionRule": "教材习题按版本分源入库并标注：人教A版=textbook，人教B版=textbook-b（题目标注 edition=人教B版、sourceTitle 含「人教B版」及册/章/节/题号）；人教B版只作习题补充，不参与教材目录与必修一范围判定。",
+    "notice": "题目均标明来源与质量口径；教材习题须标注版本（人教A版／人教B版）；OCR 摘录件以原书/原页为准。"
   },
   "sources": [
     {
@@ -111,10 +112,10 @@
     },
     {
       "id": "textbook",
-      "title": "教材例题与习题（必修一/必修上）",
+      "title": "教材例题与习题（人教A版 · 必修一/必修上）",
       "kind": "textbook",
       "authority": "A",
-      "note": "数理生化教材习题 OCR 摘录，无答案；语文/英语教材活动题以课本任务为准",
+      "note": "人教A版教材习题 OCR 摘录，无答案；语文/英语教材活动题以课本任务为准",
       "count": 245,
       "files": [
         {
@@ -142,19 +143,36 @@
           "count": 8
         }
       ]
+    },
+    {
+      "id": "textbook-b",
+      "title": "人教B版教材习题（数学 · 必修一对应主题）",
+      "kind": "textbook",
+      "authority": "A",
+      "note": "人教B版必修第一册、必修第二册第四章、必修第三册第七章与8.2的教材习题；来源标注「人教B版」，只作习题补充，不作教材目录与范围判定；OCR 摘录，以原书为准",
+      "count": 740,
+      "files": [
+        {
+          "source": "textbook-b",
+          "subject": "SX",
+          "file": "textbook-b-SX.json",
+          "count": 740
+        }
+      ]
     }
   ],
   "counts": {
-    "total": 1332,
+    "total": 2072,
     "bySource": {
       "gk2026-hb": 163,
       "gk2025-hb": 5,
       "guide": 919,
-      "textbook": 245
+      "textbook": 245,
+      "textbook-b": 740
     },
     "bySubject": {
       "HX": 366,
-      "SX": 334,
+      "SX": 1074,
       "WL": 307,
       "SW": 34,
       "YY": 268,
@@ -166,7 +184,7 @@
       "multi": 5,
       "subjective": 29,
       "example": 919,
-      "exercise": 245
+      "exercise": 985
     }
   },
   "files": [
@@ -265,6 +283,12 @@
       "subject": "SW",
       "file": "textbook-SW.json",
       "count": 8
+    },
+    {
+      "source": "textbook-b",
+      "subject": "SX",
+      "file": "textbook-b-SX.json",
+      "count": 740
     }
   ]
 }

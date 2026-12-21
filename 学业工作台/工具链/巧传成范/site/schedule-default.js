@@ -50,9 +50,9 @@
   ]);
   var weekend = build([
     [0, 'fixed', 'ALL', '★补背', '错字篇目／易忘概念', '★补背 错字·易忘'],
-    [2, 'open', 'ALL', '机动 · 自行安排', '建议：章末综合／错题重做／补最没底一科', '机动 自行安排', '07:30', '10:20'],
+    [2, 'open', 'ALL', '机动 · 自行安排', '建议：章末综合／错题重做／补最没底一科', '机动 自行安排', '07:30', '11:30'],
     [6, 'close', 'ALL', '★收口', '合书默写 5 题＋标错因＋存下午课', '★收口 默写5·标错因'],
-    [7, 'open', 'ALL', '机动 · 自行安排', '建议：整篇范文＋两篇默写／20′ 补弱', '机动 范文+默写', '13:10', '16:00'],
+    [7, 'open', 'ALL', '机动 · 自行安排', '建议：整篇范文＋两篇默写／20′ 补弱', '机动 范文+默写', '13:10', '17:10'],
     [11, 'close', 'ALL', '★三项账', '节数／验收／错题＋定下周', '★三项账 定下周']
   ]);
   var week = { 1: weekday, 2: weekday, 3: weekday, 4: weekday, 5: friday, 6: weekend, 7: weekend };
@@ -62,7 +62,7 @@
     week[day].forEach(function (s) { if (s.cell) map[s.p] = s.cell; });
     cells[day] = map;
   });
-  var seed = { version: '2026-12-21', source: '课表 · 一周通用（周一至周四／周五／周六周日）', periods: periods, week: week, cells: cells };
+  var seed = { version: '2026-12-21.2', source: '课表 · 一周通用（周一至周四／周五／周六周日）', periods: periods, week: week, cells: cells };
   root.SZ_SCHEDULE_DEFAULT = seed;
   root.WB = root.WB || {};
   root.WB.timetableSeed = seed;

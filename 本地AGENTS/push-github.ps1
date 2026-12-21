@@ -7,7 +7,7 @@ param(
 $ErrorActionPreference = 'Continue'
 Set-Location -LiteralPath $Repo
 for ($i = 1; $i -le $MaxAttempts; $i++) {
-  $out = & git push $Remote $Branch 2>&1
+  $out = & git -c http.connectTimeout=20 -c http.version=HTTP/1.1 push $Remote $Branch 2>&1
   if ($LASTEXITCODE -eq 0) {
     $sha = (& git rev-parse --short HEAD).Trim()
     Write-Output "PUSH_OK attempt=$i head=$sha"

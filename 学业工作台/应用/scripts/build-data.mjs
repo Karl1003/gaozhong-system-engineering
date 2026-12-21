@@ -60,7 +60,7 @@ const CARD_FIELDS = ['id', 'bid', 'subject', 'board', 'title', 'tools'];
 /** 台账计数（数据契约.md），仅用于 --check 报告与 --strict-counts */
 const LEDGER = {
   boards: 43,
-  cards: 1868,
+  cards: 1919,
   questions: null,
   methods: 18,
   tools: 21
@@ -467,7 +467,7 @@ function buildCore({ contentDir, root, manifest, boardIndex, toolIndex, methodsD
       subject: p.subject,
       sourceFile: p.sourceFile,
       sourcePath: p.sourcePath,
-      items: (p.items || []).map((m) => pick(m, ['id', 'name', 'oneLine', 'useIn', 'steps', 'sourcePage', 'sourceFile']))
+      items: (p.items || []).map((m) => pick(m, ['id', 'name', 'oneLine', 'useIn', 'steps', 'sourcePage', 'sourceFile', 'origin', 'type', 'recognition', 'stepsDetail', 'decisionPoints', 'pitfalls', 'formula', 'relatedConcepts', 'relatedExamples', 'sourceAnchor']))
     }))
   };
 
@@ -606,7 +606,8 @@ function toCardContent(card, boardMeta) {
       src: term.src || ''
     },
     kind: card.kind || '',
-    level: card.glv || card.level || ''
+    level: card.glv || card.level || '',
+    origin: card.intake && card.intake.pack ? '课堂整理稿' : ''
   };
 }
 

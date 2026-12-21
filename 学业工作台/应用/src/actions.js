@@ -53,14 +53,24 @@ function handleAction(el){
       return;
     }
     if (typeof openDrawer === 'function') {
+      const r = m.recognition || {};
+      const detailSteps = Array.isArray(m.stepsDetail) && m.stepsDetail.length ? m.stepsDetail : null;
+      const stepsHtml = detailSteps
+        ? `<ol>${detailSteps.map(x => `<li>${esc(x.action || '')}${x.key_point ? `<span class="footnote">（${esc(x.key_point)}）</span>` : ''}</li>`).join('')}</ol>`
+        : ((m.steps || []).length ? `<ol>${m.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : '');
+      const howTo = [m.type, r.force_pattern].filter(Boolean).join('；');
       openDrawer(`<button class="close" data-action="close-drawer">关闭</button>
         <div class="kicker">本科方法${SUBJECT_CODE[code] ? ' · ' + esc(SUBJECT_CODE[code]) : ''}</div>
         <h2>${esc(m.name || '')}</h2>
         <p>${esc(m.oneLine || '')}</p>
+        ${(howTo || r.decision_rule) ? `<h3>怎么认</h3>${howTo ? `<p>${esc(howTo)}</p>` : ''}${r.decision_rule ? `<p class="footnote">判定：${esc(r.decision_rule)}</p>` : ''}` : ''}
         ${(m.useIn || []).length ? `<h3>什么时候用</h3><ul>${m.useIn.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-        ${(m.steps || []).length ? `<h3>照做步骤</h3><ol>${m.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
-        ${m.failure ? `<h3>避坑</h3><p>${esc(m.failure)}</p>` : ''}
-        ${m.sourcePage ? `<p class="footnote">出处：${esc(m.sourcePage)}</p>` : ''}`);
+        ${stepsHtml ? `<h3>照做步骤</h3>${stepsHtml}` : ''}
+        ${(m.decisionPoints || []).length ? `<h3>判据</h3><ul>${m.decisionPoints.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+        ${m.formula ? `<h3>公式</h3><p>${esc(m.formula)}</p>` : ''}
+        ${(r.distinguish_from || []).length ? `<h3>易混</h3><ul>${r.distinguish_from.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+        ${(m.pitfalls || []).length ? `<h3>避坑</h3><ul>${m.pitfalls.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : (m.failure ? `<h3>避坑</h3><p>${esc(m.failure)}</p>` : '')}
+        ${m.sourcePage ? `<p class="footnote">出处：${esc(m.sourcePage)}${m.sourceAnchor ? ' · ' + esc(m.sourceAnchor) : ''}</p>` : ''}`);
     }
     return;
   }

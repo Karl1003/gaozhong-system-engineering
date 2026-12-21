@@ -1,7 +1,7 @@
 {
   "schema": "board-index/v1",
   "generatedFrom": "content/knowledge/boards/*.json",
-  "updated": "2026-12-21",
+  "updated": "2026-12-06",
   "total": 43,
   "boards": [
     {
@@ -71,7 +71,7 @@
       "id": "SW-B01",
       "subject": "生物",
       "title": "细胞生物学",
-      "count": 120,
+      "count": 138,
       "template": "concept",
       "status": "active",
       "route": "knowledge://board/SW-B01"
@@ -215,7 +215,7 @@
       "id": "WL-B01",
       "subject": "物理",
       "title": "力学",
-      "count": 154,
+      "count": 187,
       "template": "concept",
       "status": "active",
       "route": "knowledge://board/WL-B01"

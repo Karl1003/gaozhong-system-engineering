@@ -115,7 +115,7 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "知识卡",
-          "value": 1884
+          "value": 1935
         },
         {
           "label": "隔离题",
@@ -155,7 +155,7 @@ window.WB_TRI_BRIDGE = {
       "metrics": [
         {
           "label": "未完成",
-          "value": 46
+          "value": 45
         },
         {
           "label": "已关闭",
@@ -206,11 +206,11 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "运行记录",
-          "value": 33
+          "value": 44
         },
         {
           "label": "失败运行",
-          "value": 4
+          "value": 7
         }
       ]
     },
@@ -249,8 +249,8 @@ window.WB_TRI_BRIDGE = {
   "projections": {
     "knowledge": {
       "boards": 43,
-      "cardsInBoards": 1868,
-      "cardsTotal": 1884,
+      "cardsInBoards": 1919,
+      "cardsTotal": 1935,
       "quiz": 1332,
       "quizQuarantined": 1123,
       "topics": 20,
@@ -268,10 +268,10 @@ window.WB_TRI_BRIDGE = {
     },
     "governance": {
       "gates": 22,
-      "openTasks": 46,
+      "openTasks": 45,
       "closedTasks": 19,
-      "workflowRuns": 33,
-      "workflowFailed": 4,
+      "workflowRuns": 44,
+      "workflowFailed": 7,
       "records": 0,
       "recordV2": 0
     }
@@ -286,14 +286,14 @@ window.WB_TRI_BRIDGE = {
       "subjects": []
     },
     "workflow": {
-      "count": 33,
-      "ok": 29,
-      "failed": 4,
-      "lastAt": "2026-12-21T10:27:03.703Z",
+      "count": 44,
+      "ok": 37,
+      "failed": 7,
+      "lastAt": "2026-12-21T11:24:20.745Z",
       "lastOk": true
     },
     "tasks": {
-      "open": 46,
+      "open": 45,
       "closed": 19
     }
   },

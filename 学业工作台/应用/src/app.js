@@ -633,7 +633,7 @@ function cardBodyHtml(c, item, loaded){
       <div class="kicker">定义</div>
       <h3>${esc(item.title || c.title)}</h3>
       <p style="line-height:1.9;color:var(--tx2);margin:0">${cardText(item.definition)}</p>
-      <p class="footnote" style="margin-top:10px">来源：教材原文 · V5.1.4 · ${esc(item.textbook || c.board)}</p>
+      <p class="footnote" style="margin-top:10px">来源：${item.origin ? esc(item.origin) : '教材原文 · V5.1.4'} · ${esc(item.textbook || c.board)}</p>
     </div>
     ${posRows.length ? `<div class="card"><div class="kicker">知识位置</div><div class="mini">${posRows.map(r => `<div class="mini-row"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}</div></div>` : ''}
     ${termRows.length ? `<div class="card"><div class="kicker">术语</div><div class="mini">${termRows.map(r => `<div class="mini-row"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}</div></div>` : ''}

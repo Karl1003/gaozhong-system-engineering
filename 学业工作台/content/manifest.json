@@ -1,7 +1,7 @@
 {
   "schemaVersion": "content/v1",
   "kind": "content-manifest",
-  "generatedAt": "2026-12-21T09:19:53.206Z",
+  "generatedAt": "2026-12-21T11:15:14.406Z",
   "source": {
     "knowledge": "学业工作台-数据-v3.8.11.json",
     "build": "建设区/AI主题全景.html",
@@ -10,9 +10,9 @@
   },
   "counts": {
     "boards": 43,
-    "cardsInBoards": 1868,
+    "cardsInBoards": 1919,
     "unassigned": 16,
-    "cardsTotal": 1884,
+    "cardsTotal": 1935,
     "quiz": 1332,
     "terms": 656,
     "models": 88,
@@ -39,7 +39,7 @@
     "HX-B05": "sha256:a62f7941ff3d210fc40ac74439f7854996eb9bda2a7465d3498939a15b09607e",
     "HX-B06": "sha256:f7b8675e040bd85d1bc06870c7ed69d5af2297230911d1fa115db688878da314",
     "HX-B07": "sha256:8cf7a645d473c14a26f78da87f0a5ac7a2d12931d22d43c6761f4134cb11618f",
-    "SW-B01": "sha256:e6b4ecd767410d7eebbf6b83550797401d139e564c51d24d4f7d866a0745e749",
+    "SW-B01": "sha256:bad6377d041f44aa7023497d2555ff4127f2a2671e2cf7a67c3dcb24c34f67c8",
     "SW-B02": "sha256:bba212d1ba94d57759dec3d67b09c684531bc133887aa14fad9a4d5fc12765f9",
     "SW-B03": "sha256:48d1f866e8d21a1f853adb9c2ff2dc8f406cebe7ad25b1863d1853886ea72a47",
     "SW-B04": "sha256:658f5be136522ca5bc5792650ef8ee3f0342ef75a526261832a754f74fba18b8",
@@ -55,7 +55,7 @@
     "SX-B07": "sha256:0709f16a6cae135b9b34cc79465fc3fa6951a0628a50739a25228faf51a75108",
     "SX-B08": "sha256:ef80e3388b42aed4032d4643f4515dd0853cb9b70531c60c4e1ea2020ad224eb",
     "SX-B09": "sha256:f8307b430c63982a3084ea1f307182540b198b30794c6f0b7947911cc6744a59",
-    "WL-B01": "sha256:651c696d83eb27cb7c6f5073c18f2efa4f6eb119b32bbbebc597a61b447a6bae",
+    "WL-B01": "sha256:97f27d771e901efa5ffd8a1e84ea0897bef81281871cf20f86e5cee569bae05d",
     "WL-B02": "sha256:d3ec98fc17bce07bdc90b806ab70dd8a91bf970148b5a188a5c43e1d0915e87e",
     "WL-B03": "sha256:a5a6d69a06473900aac848c085348dba0b638cdc37f2b9883a24377eb13bd9f4",
     "WL-B04": "sha256:3538d86d5ceb3cc4a68b256d65412af671d55333a99b4509c99746bcc9a35322",

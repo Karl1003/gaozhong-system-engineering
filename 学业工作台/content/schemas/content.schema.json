@@ -107,6 +107,30 @@
       },
       "additionalProperties": true
     },
+    "subjectMethodItem": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string" },
+        "oneLine": { "type": "string" },
+        "useIn": { "type": "array", "items": { "type": "string" } },
+        "steps": { "type": "array", "items": { "type": "string" } },
+        "sourcePage": { "type": "string" },
+        "sourceFile": { "type": "string" },
+        "origin": { "enum": ["knowledge-pack"] },
+        "type": { "type": "string" },
+        "recognition": { "type": "object" },
+        "stepsDetail": { "type": "array", "items": { "type": "object" } },
+        "decisionPoints": { "type": "array", "items": { "type": "string" } },
+        "pitfalls": { "type": "array", "items": { "type": "string" } },
+        "formula": { "type": "string" },
+        "relatedConcepts": { "type": "array", "items": { "type": "string" } },
+        "relatedExamples": { "type": "array", "items": { "type": "object" } },
+        "sourceAnchor": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
     "manifest": {
       "type": "object",
       "required": ["schemaVersion", "kind", "counts", "status"],

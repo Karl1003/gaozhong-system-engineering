@@ -6,11 +6,13 @@ function subjectMethodsHtml(code){
   return `
     <div class="grid g3">
       ${pack.items.map(m => `<div class="card">
-        <div class="top"><span class="pill teal">应试</span><span class="pill">${esc(m.sourcePage || '出处待核')}</span></div>
+        <div class="top"><span class="pill teal">应试</span>${m.type ? `<span class="pill">${esc(m.type)}</span>` : ''}<span class="pill">${esc(m.sourcePage || '出处待核')}</span></div>
         <h3>${esc(m.name)}</h3>
         <p class="footnote" style="margin:6px 0">${esc(m.oneLine || '')}</p>
         <div class="meta"><span>${(m.steps || []).slice(0, 4).map(esc).join(' · ')}</span></div>
+        ${(m.decisionPoints || []).length ? `<p class="footnote" style="margin:8px 0 0">判据：${esc(m.decisionPoints.join('；'))}</p>` : ''}
         <p class="footnote" style="margin:8px 0 0;color:var(--amber)">用在：${esc((m.useIn || []).join('；'))}</p>
+        <div style="margin-top:8px"><button type="button" class="btn ghost small" data-action="open-kn-method" data-code="${esc(code)}" data-id="${esc(m.id)}">方法详情 →</button></div>
       </div>`).join('')}
     </div>`;
 }

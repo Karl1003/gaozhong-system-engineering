@@ -213,7 +213,18 @@
 #view .build-lib-path li span,
 #view .build-lib-foot,
 #view .hero-actions span,
-#view .build-eng summary span {
+#view .build-eng summary span,
+#view .bd-showing,
+#view .bd-card-foot,
+#view .bd-card-go,
+#view .bd-state,
+#view .bd-tool-go,
+#view .bd-tool-main small,
+#view .bd-summary::after,
+#view .bd-exam-item > span,
+#view .bd-sec-title,
+#view .tp-card-meta,
+#view .km-num {
   font-size: 12px;
 }
 

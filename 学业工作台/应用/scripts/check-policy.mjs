@@ -137,6 +137,17 @@ try {
   if (!es.updated || !es.basis) fails.push('examScope 缺少 updated 或 basis');
   const subjects = es.subjects || {};
   const summary = [];
+  const boardIndex = JSON.parse(fs.readFileSync(path.join(product, 'content', 'indexes', 'board-index.json'), 'utf8').replace(/^\uFEFF/, ''));
+  const boardById = new Map((boardIndex.boards || []).map((b) => [b.id, b]));
+  const cbm = es.contrastBoards || {};
+  if (!cbm.updated || !cbm.basis || !cbm.rule) fails.push('examScope.contrastBoards 缺少 updated/basis/rule');
+  const cbg = cbm.groups || {};
+  const SUBJ_CN = { SX: '数学', WL: '物理', HX: '化学', SW: '生物' };
+  const mappedGroups = new Set();
+  const boardText = (id) => {
+    const b = boardById.get(id);
+    return b ? b.title : '';
+  };
   for (const code of ['SX', 'WL', 'HX', 'SW']) {
     const sc = subjects[code];
     const all = {
@@ -160,6 +171,20 @@ try {
       for (const id of all[kind]) if (!seen.has(id)) fails.push(`examScope ${code}.${kind} 未归类：${id}`);
       cls[kind] = seen;
     }
+    const inGroupIds = [...new Set((contrast.rows || []).filter((x) => x.subjectCode === code && cls.contrast.get(x.id) === 'in').map((x) => x.id))];
+    const otherGroupIds = [...new Set((contrast.rows || []).filter((x) => x.subjectCode === code && cls.contrast.get(x.id) !== 'in').map((x) => x.id))];
+    for (const gid of inGroupIds) {
+      mappedGroups.add(gid);
+      const arr = cbg[gid];
+      if (!Array.isArray(arr) || !arr.length || arr.length > 2) { fails.push(`examScope.contrastBoards ${gid} 应挂 1–2 个板块`); continue; }
+      if (new Set(arr).size !== arr.length) fails.push(`examScope.contrastBoards ${gid} 板块重复`);
+      for (const bid of arr) {
+        const b = boardById.get(bid);
+        if (!b) fails.push(`examScope.contrastBoards ${gid} 板块不存在：${bid}`);
+        else if (b.subject !== SUBJ_CN[code]) fails.push(`examScope.contrastBoards ${gid} 板块学科不符：${bid}/${b.subject}`);
+      }
+    }
+    for (const gid of otherGroupIds) if (cbg[gid]) fails.push(`examScope.contrastBoards 只挂必修一，不应挂 ${gid}`);
     const file = path.join(app, 'data', 'subview', 'exam-' + code + '.js');
     let mod = null;
     try {
@@ -185,6 +210,27 @@ try {
     const modBdCon = ((byId.get('exam-contrast-boundary') || {}).rows || []).length;
     if (modCon !== inCon.length) fails.push(`exam-${code} 考点辨析主组条数不一致：${modCon}/${inCon.length}`);
     if (modBdCon !== bdCon.length) fails.push(`exam-${code} 考点辨析边界组条数不一致：${modBdCon}/${bdCon.length}`);
+    const conGroup = byId.get('exam-contrast') || {};
+    const conCols = conGroup.cols || [];
+    if (inCon.length) {
+      if (conCols[conCols.length - 1] !== '对应板块') fails.push(`exam-${code} 考点辨析主组缺「对应板块」列`);
+      const conRows = conGroup.rows || [];
+      for (let i = 0; i < inCon.length; i++) {
+        const r = conRows[i] || [];
+        const exp = (cbg[inCon[i].id] || []).map(boardText).join(' / ') || '—';
+        if (r.length !== conCols.length) fails.push(`exam-${code} 考点辨析第 ${i + 1} 行列数与表头不一致：${r.length}/${conCols.length}`);
+        if (r[r.length - 1] !== exp) fails.push(`exam-${code} 考点辨析第 ${i + 1} 行对应板块不一致：${r[r.length - 1] || '空'}/${exp}`);
+      }
+    }
+    if (bdCon.length) {
+      const bdGroup = byId.get('exam-contrast-boundary') || {};
+      const bdCols = bdGroup.cols || [];
+      if (bdCols[bdCols.length - 1] !== '对应板块') fails.push(`exam-${code} 考点辨析边界组缺「对应板块」列`);
+      for (const r of (bdGroup.rows || [])) {
+        if (r.length !== bdCols.length) fails.push(`exam-${code} 考点辨析边界组列数与表头不一致：${r.length}/${bdCols.length}`);
+        if (r[r.length - 1] !== '—') fails.push(`exam-${code} 考点辨析边界组不应挂板块`);
+      }
+    }
     const inTab = (tables.tables || []).filter((x) => x.code === code && cls.tables.get(x.id) === 'in');
     const bdTab = (tables.tables || []).filter((x) => x.code === code && cls.tables.get(x.id) === 'boundary');
     const outTab = (tables.tables || []).filter((x) => x.code === code && cls.tables.get(x.id) === 'out');
@@ -196,6 +242,8 @@ try {
     if (JSON.stringify(mod.stats || []) !== expectStats) fails.push(`exam-${code} stats 与闸门口径不一致：${JSON.stringify(mod.stats || [])}/${expectStats}`);
     summary.push(`${code} 答题格式${inFmt.length}/边界${bdFmt.length} 考点${inCon.length}/边界${bdCon.length} 知识表${inTab.length}/边界${bdTab.length}`);
   }
+  for (const gid of Object.keys(cbg)) if (!mappedGroups.has(gid)) fails.push(`examScope.contrastBoards 含非必修一或不存在的考点组：${gid}`);
+  summary.push(`板块映射${mappedGroups.size}组`);
   scopeSummary = summary.join('；');
 } catch (e) {
   fails.push('考试事实层不可读：' + e.message + '（先跑 node content/scripts/extract-exam.mjs）');

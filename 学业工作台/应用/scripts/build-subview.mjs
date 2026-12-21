@@ -536,8 +536,16 @@ function examView(code) {
   const contrastBoundary = contrastAll.filter((r) => bucket('contrast', r.id) === 'boundary');
   const contrastOut = contrastAll.filter((r) => bucket('contrast', r.id) === 'out');
   const groupCount = (rows) => new Set(rows.map((r) => r.id)).size;
-  const contrastCols = ['对比对象', '差异维度', '本考点表现', '对比对象表现', '怎么判', '来源'];
-  const contrastRow = (r) => [r.object, r.dimension, r.self, r.other, r.judge, r.source];
+  const boardIndex = JSON.parse(fs.readFileSync(path.join(product, 'content', 'indexes', 'board-index.json'), 'utf8').replace(/^\uFEFF/, ''));
+  const boardById = new Map((boardIndex.boards || []).map((b) => [b.id, b]));
+  const contrastBoards = (((policy.examScope || {}).contrastBoards || {}).groups) || {};
+  const boardLabel = (id) => {
+    const b = boardById.get(id);
+    return b ? b.title : '';
+  };
+  const boardsOf = (id) => (Array.isArray(contrastBoards[id]) ? contrastBoards[id] : []);
+  const contrastCols = ['对比对象', '差异维度', '本考点表现', '对比对象表现', '怎么判', '来源', '对应板块'];
+  const contrastRow = (r) => [r.object, r.dimension, r.self, r.other, r.judge, r.source, boardsOf(r.id).map(boardLabel).join(' / ') || '—'];
   const contrastScopeNote = scope
     ? '已按人教A版必修一主题闸门收口：只列必修一范围考点组，边界待核单列且不计入必修一，非必修一已隔离；'
     : '含必修一与后续册次，按来源列区分，当前进度只取必修一者；';
@@ -545,7 +553,7 @@ function examView(code) {
     groups.push({
       id: 'exam-contrast',
       title: '考点辨析（' + contrast.length + ' 条）',
-      note: '原始表无逐条核验列，整表按待核参考查阅，结论以教材/真题为准；' + contrastScopeNote + '本页必修一 ' + groupCount(contrast) + ' 组' + (contrastBoundary.length ? '，边界待核 ' + groupCount(contrastBoundary) + ' 组另列' : '') + (contrastOut.length ? '，非必修一 ' + groupCount(contrastOut) + ' 组已隔离' : '') + '；资料查阅，不进入今日推进。',
+      note: '原始表无逐条核验列，整表按待核参考查阅，结论以教材/真题为准；' + contrastScopeNote + '本页必修一 ' + groupCount(contrast) + ' 组' + (contrastBoundary.length ? '，边界待核 ' + groupCount(contrastBoundary) + ' 组另列' : '') + (contrastOut.length ? '，非必修一 ' + groupCount(contrastOut) + ' 组已隔离' : '') + '；末列「对应板块」按考点组挂知识板块（初判，主板块在前），卡级链接后续批次；资料查阅，不进入今日推进。',
       cols: contrastCols,
       rows: contrast.map(contrastRow),
     });

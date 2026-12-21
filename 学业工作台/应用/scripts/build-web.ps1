@@ -380,6 +380,7 @@ $publicReadme = @'
 
 - 打包时已扫描并清除 Windows 本机绝对路径；包内 `[A-Z]:\` 计数必须为 0。
 - 发布包只含静态文件，不含账号、密钥、数据库或服务端配置。
+- 学情页上传的课表、课堂转写与周报只在浏览器本地读取，不上传服务器；识别结果写入本机 `localStorage`（课堂记录可能含原文姓名等，建议课前自行脱敏），清除浏览器站点数据即清除。
 '@
 $publicReadme = $publicReadme.Replace('__VERSION__', $version)
 Write-Utf8 (Join-Path $webRoot 'README.md') $publicReadme

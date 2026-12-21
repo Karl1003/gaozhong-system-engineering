@@ -85,6 +85,15 @@ function splitPassage(stem) {
   return { passage: '', question: stem };
 }
 
+function classifyExamKind(type, stem, knowledge) {
+  const t = type || '';
+  const blanks = (String(stem || '').match(/_{2,}/g) || []).length;
+  if (/填空/.test(t) && !/七选五/.test(knowledge || '')) return 'fill';
+  if (/实验题|解答题/.test(t) && blanks >= 3) return 'fill';
+  if (/简答/.test(t) && /默写/.test(knowledge || '') && blanks >= 2) return 'fill';
+  return 'subjective';
+}
+
 function parseExam() {
   const dir = path.join(LIAO, '题库', '2026湖北新高考I卷-A级打印版');
   const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.html')) : [];
@@ -121,7 +130,8 @@ function parseExam() {
       const qtext = opt ? (opt.prefix || '根据材料选择正确选项。') : sp.question;
       const answer = (a.answer || '').trim();
       const isChoice = /单选|多选|单项选择|多项选择/.test(a.type || '') || (opt && /^[A-G]+$/.test(answer));
-      const kind = isChoice ? (answer.length > 1 ? 'multi' : 'choice') : 'subjective';
+      const knowledge = tm ? tm[4].trim() : undefined;
+      const kind = isChoice ? (answer.length > 1 ? 'multi' : 'choice') : classifyExamKind(a.type, qtext, knowledge);
       if (!answer || !a.solution || /待补/.test(answer)) continue;
       if (isChoice && (!opt || !/^[A-G]+$/.test(answer))) continue;
       const id = `GK2026-${subject}-${String(n).padStart(2, '0')}`;
@@ -139,7 +149,7 @@ function parseExam() {
         solution: a.solution || undefined,
         score: tm ? tm[2].trim() : undefined,
         page: tm ? tm[3].trim() : undefined,
-        knowledge: tm ? tm[4].trim() : undefined,
+        knowledge,
         hasAnswer: Boolean(answer),
         hasSolution: Boolean(a.solution),
         ocr: false,
@@ -396,13 +406,22 @@ function writeBanks(groups, sourceMeta) {
   return files;
 }
 
+function loadCuratedExam() {
+  const fp = path.join(CONTENT, 'quiz', 'fixtures', 'gk2025-hb.json');
+  if (!fs.existsSync(fp)) return { items: [], meta: null };
+  const doc = JSON.parse(fs.readFileSync(fp, 'utf8'));
+  return { items: Array.isArray(doc.items) ? doc.items : [], meta: doc };
+}
+
 function main() {
   const exam = parseExam();
+  const past = loadCuratedExam();
   const guide = parseGuide();
   const textbook = parseTextbook();
-  const all = [...exam, ...guide, ...textbook];
+  const all = [...exam, ...past.items, ...guide, ...textbook];
   const sourceMeta = {
     'gk2026-hb': { title: '2026年湖北高考（新高考 I 卷）', kind: 'exam', authority: 'A', note: '官方真题原卷与解析（网页打印版）' },
+    'gk2025-hb': { title: (past.meta && past.meta.title) || '2025年湖北高考（新高考 I 卷）', kind: 'exam', authority: 'A', note: (past.meta && past.meta.sourceNote) || '原卷网页正文人工整理' },
     guide: { title: '《高中思想方法导引》例题集', kind: 'example', authority: 'B', note: '数学/物理/化学/英语方法例题；OCR 转录，公式/图形以原页为准' },
     textbook: { title: '教材例题与习题（必修一/必修上）', kind: 'textbook', authority: 'A', note: '数理生化教材习题 OCR 摘录，无答案；语文/英语教材活动题以课本任务为准' }
   };

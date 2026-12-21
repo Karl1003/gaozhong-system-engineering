@@ -74,8 +74,19 @@
     saveMem();
   }
   function restoreScroll(hash) {
-    var k = routeKey(hash), y = (mem().pos || {})[k] || 0;
-    var apply = function () { window.scrollTo(0, y); };
+    var k = routeKey(hash), m = mem(), target = resolve(hash);
+    if (!target || VIEWS.indexOf(target.view) < 0) {
+      if (m.pos) delete m.pos[k];
+      saveMem();
+      requestAnimationFrame(function () { window.scrollTo(0, 0); });
+      return;
+    }
+    var y = (m.pos || {})[k] || 0;
+    var apply = function () {
+      var max = Math.max(0, (document.documentElement.scrollHeight || 0) - (window.innerHeight || 0));
+      var safe = Math.max(0, Math.min(y, max));
+      window.scrollTo(0, safe);
+    };
     requestAnimationFrame(function () { requestAnimationFrame(apply); });
     if (y > 0) setTimeout(apply, 150);
   }
@@ -86,6 +97,7 @@
     return m.last || null;
   }
   function last() { return mem().last || null; }
+  function clearLast() { var m = mem(); delete m.last; saveMem(); }
   function resetMemory() { memCache = {}; saveMem(); }
 
   WB.router = {
@@ -100,6 +112,7 @@
     restoreScroll: restoreScroll,
     markLast: markLast,
     last: last,
+    clearLast: clearLast,
     resetMemory: resetMemory
   };
 })(window.WB = window.WB || {});

@@ -11,6 +11,8 @@
   const GSIZES = ['auto', 'narrow', 'half', 'full'];
   const GSIZE_LABEL = { auto: '自适应', narrow: '窄', half: '半宽', full: '整行' };
   const NO_DRAG = 'button,a,input,textarea,select,label,summary,[contenteditable],[role="button"],.dash-menu,.dash-name,.px-tools,.px-menu';
+  const DASH_ROW_UNIT = 4;
+  const DASH_GAP = 15;
   const TEXT_TAGS = /^(P|H1|H2|H3|H4|H5|H6|LI|TD|TH|BLOCKQUOTE|PRE|CODE|SPAN|B|STRONG|EM|SMALL|I|TIME)$/;
   const reduced = () => typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function readMap(key) {
@@ -76,6 +78,92 @@
     const persistSize = () => { if (generic) { if (opts.saveSizes) opts.saveSizes(sizes); } else writeMap(SIZE_KEY, sizes); };
     const persistSkin = () => { if (opts.skins) writeMap(SKIN_KEY, skins); };
     const defaultOrder = opts.defaultOrder ? opts.defaultOrder.slice() : getPanels().map(idOf);
+    const isTodayDash = !generic && opts.mode === 'today';
+    let masonryRaf = 0;
+    let masonrySpans = new Map();
+    const masonryBase = block => {
+      const w = dash.clientWidth || 0;
+      const s = SIZES.includes(sizes[idOf(block)]) ? sizes[idOf(block)] : 'auto';
+      if (block.classList.contains(colClass)) {
+        return { span: w < 700 ? 12 : w < 1040 ? 6 : 4, flex: false };
+      }
+      if (block.classList.contains('is-collapsed')) return { span: w < 760 ? 12 : 4, flex: true };
+      const key = block.dataset.block || '';
+      if (s === 'full') return { span: 12, flex: false };
+      if (s === 'half') return { span: 6, flex: false };
+      if (s === 'third') return { span: 4, flex: false };
+      if (key === 'notes' || w < 680) return { span: 12, flex: false };
+      if (w < 1040) return { span: key === 'rec' ? 12 : 6, flex: true };
+      return { span: key === 'rec' ? 8 : 4, flex: true };
+    };
+    const packMasonrySpans = blocks => {
+      const w = dash.clientWidth || 0;
+      const map = new Map();
+      const visible = blocks.filter(b => !b.classList.contains('is-collapsed'));
+      if (w < 760) {
+        visible.forEach(b => map.set(b, 12));
+        return map;
+      }
+      const rows = [];
+      let cur = [];
+      let used = 0;
+      const flush = () => {
+        if (!cur.length) return;
+        let left = 12 - used;
+        let flex = cur.filter(x => x.flex);
+        let guard = 0;
+        while (left > 0 && flex.length && guard < 48) {
+          for (let i = 0; i < flex.length && left > 0; i += 1) {
+            if (flex[i].span < 12) { flex[i].span += 1; left -= 1; }
+          }
+          guard += 1;
+        }
+        rows.push(cur);
+        cur = [];
+        used = 0;
+      };
+      blocks.forEach(block => {
+        if (block.classList.contains('is-collapsed')) return;
+        const base = masonryBase(block);
+        let span = base.span;
+        const flex = base.flex;
+        if (used > 0 && used + span > 12) {
+          const rem = 12 - used;
+          if (flex && rem >= 4) span = rem;
+          else flush();
+        }
+        if (span > 12) span = 12;
+        cur.push({ block: block, span: span, flex: flex });
+        used += span;
+        if (used >= 12) flush();
+      });
+      flush();
+      rows.forEach(row => row.forEach(x => map.set(x.block, x.span)));
+      return map;
+    };
+    const layoutMasonryBlock = block => {
+      if (!isTodayDash || !block) return;
+      if (block.classList.contains('is-collapsed')) { block.style.gridColumn = ''; block.style.gridRowEnd = ''; block.__msCol = ''; block.__msRows = ''; return; }
+      const span = masonrySpans.get(block) || masonryBase(block).span;
+      const col = 'span ' + span + ' / span ' + span;
+      if (block.__msCol !== col) { block.style.gridColumn = col; block.__msCol = col; }
+      const h = block.getBoundingClientRect().height;
+      if (!h) return;
+      const rows = Math.max(1, Math.ceil((h + DASH_GAP) / DASH_ROW_UNIT));
+      if (block.__msRows !== rows) { block.style.gridRowEnd = 'span ' + rows; block.__msRows = rows; }
+    };
+    const layoutMasonry = () => {
+      if (!isTodayDash) return;
+      const blocks = getPanels();
+      masonrySpans = packMasonrySpans(blocks);
+      blocks.forEach(layoutMasonryBlock);
+    };
+    const scheduleMasonry = () => {
+      if (!isTodayDash || masonryRaf) return;
+      masonryRaf = requestAnimationFrame(() => { masonryRaf = 0; layoutMasonry(); });
+    };
+    if (dash.__masonryRO) { dash.__masonryRO.disconnect(); dash.__masonryRO = null; }
+    if (dash.__masonryRaf) { cancelAnimationFrame(dash.__masonryRaf); dash.__masonryRaf = 0; }
 
     const applySkin = block => {
       if (!opts.skins) return;
@@ -126,6 +214,8 @@
         if (s === 'auto') block.removeAttribute('data-size'); else block.dataset.size = s;
         const b = block.querySelector('[data-dash-size]');
         if (b) b.textContent = SIZE_LABEL[s];
+        layoutMasonryBlock(block);
+        scheduleMasonry();
       }
     };
     const paintBar = () => {
@@ -153,6 +243,7 @@
       const run = () => {
         block.classList.toggle(colClass, on);
         updateHideControl(block, on);
+        if (!generic) { layoutMasonryBlock(block); scheduleMasonry(); }
       };
       if (doAnimate) animatePanels(getPanels(), run); else run();
       paintBar();
@@ -267,7 +358,7 @@
         setCollapsed(block, !block.classList.contains(colClass), true);
         return;
       }
-      const expandBtn = t.closest('[data-dash-expand]');
+      const expandBtn = t.closest('[data-dash-expand], .dash-mini');
       if (expandBtn) {
         e.stopPropagation();
         const block = panelOf(expandBtn); if (!block) return;
@@ -364,6 +455,23 @@
         dash.__pxRaf = requestAnimationFrame(() => { dash.__pxRaf = 0; getPanels().forEach(applySize); });
       });
       dash.__pxRO.observe(dash);
+    }
+    if (isTodayDash && typeof ResizeObserver === 'function') {
+      const ro = new ResizeObserver(entries => {
+        if (!dash.isConnected) { ro.disconnect(); dash.__masonryRO = null; return; }
+        for (const entry of entries) {
+          const el = entry.target;
+          if (el === dash) scheduleMasonry();
+          else if (el.classList && el.classList.contains('dash-block')) layoutMasonryBlock(el);
+        }
+      });
+      ro.observe(dash);
+      getPanels().forEach(block => ro.observe(block));
+      dash.__masonryRO = ro;
+      layoutMasonry();
+      scheduleMasonry();
+      setTimeout(scheduleMasonry, 180);
+      setTimeout(scheduleMasonry, 520);
     }
     paintBar();
   }

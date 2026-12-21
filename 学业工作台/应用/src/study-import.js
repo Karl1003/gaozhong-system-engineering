@@ -139,6 +139,13 @@
       return s.replace(/\\n/g, '\n').replace(/\\r/g, '').replace(/\\t/g, '\t').replace(/\\\(/g, '(').replace(/\\\)/g, ')').replace(/\\\\/g, '\\')
         .replace(/\\([0-7]{1,3})/g, function (_, o) { return String.fromCharCode(parseInt(o, 8)); });
     };
+    var decodeHex = function (hex) {
+      var h = String(hex || '').replace(/\s+/g, '');
+      if (!h || h.length % 4 !== 0) return '';
+      var s = '';
+      for (var i = 0; i < h.length; i += 4) s += String.fromCharCode(parseInt(h.slice(i, i + 4), 16));
+      return s.replace(/^\uFEFF/, '');
+    };
     chunks.forEach(function (c) {
       var t, reText = /\(((?:\\.|[^\\)])*)\)\s*Tj|\[((?:[^\]\\]|\\.)*)\]\s*TJ/g;
       while ((t = reText.exec(c))) {
@@ -146,17 +153,12 @@
         else {
           var arr = t[2], mm, reStr = /\(((?:\\.|[^\\)])*)\)/g;
           while ((mm = reStr.exec(arr))) out.push(decodePdfString(mm[1]));
+          var reArrHex = /<([0-9A-Fa-f\s]+)>/g;
+          while ((mm = reArrHex.exec(arr))) out.push(decodeHex(mm[1]));
         }
       }
       var reHex = /<([0-9A-Fa-f\s]+)>\s*Tj/g;
-      while ((t = reHex.exec(c))) {
-        var hex = t[1].replace(/\s+/g, '');
-        if (hex.length % 4 === 0) {
-          var str = '';
-          for (var i = 0; i < hex.length; i += 4) str += String.fromCharCode(parseInt(hex.slice(i, i + 4), 16));
-          out.push(str);
-        }
-      }
+      while ((t = reHex.exec(c))) out.push(decodeHex(t[1]));
     });
     return out.join(' ').replace(/\s+/g, ' ').trim();
   }

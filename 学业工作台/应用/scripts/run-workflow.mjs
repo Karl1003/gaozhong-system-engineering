@@ -15,6 +15,8 @@ const reportOnly = args.includes('--report');
 const allowManual = args.includes('--allow-manual');
 const validateOnly = args.includes('--validate');
 const listOnly = args.includes('--list');
+const planIdx = args.indexOf('--plan');
+const planTarget = planIdx >= 0 ? args[planIdx + 1] || '' : '';
 const argValue = (name) => {
   const i = args.indexOf(name);
   return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : '';
@@ -84,17 +86,45 @@ function resolveCommand(cmd) {
   return cmd;
 }
 
+function snapshotOutputs(skill) {
+  if (!Array.isArray(skill.outputs) || !skill.outputs.length) return [];
+  return skill.outputs.map((out) => {
+    const p = path.resolve(root, out);
+    if (!fs.existsSync(p)) return { out, exists: false, size: 0 };
+    const st = fs.statSync(p);
+    if (st.isDirectory()) {
+      let files = 0;
+      let bytes = 0;
+      const stack = [p];
+      while (stack.length) {
+        const cur = stack.pop();
+        let entries = [];
+        try { entries = fs.readdirSync(cur, { withFileTypes: true }); } catch { continue; }
+        for (const e of entries) {
+          const q = path.join(cur, e.name);
+          let qs; try { qs = fs.lstatSync(q); } catch { continue; }
+          if (qs.isSymbolicLink()) continue;
+          if (qs.isDirectory()) stack.push(q);
+          else if (qs.isFile()) { files++; bytes += qs.size; }
+        }
+      }
+      return { out, exists: true, dir: true, files, size: bytes };
+    }
+    return { out, exists: true, size: st.size };
+  });
+}
+
 function runStep(step) {
   const skill = skillById.get(step.skill);
-  if (!skill) return { skill: step.skill, status: 'missing', ms: 0, detail: 'skill 未注册' };
-  if (skill.manual && !allowManual) return { skill: skill.id, status: 'skipped', ms: 0, detail: '手动步骤，加 --allow-manual 才执行' };
+  if (!skill) return { skill: step.skill, status: 'missing', ms: 0, detail: 'skill 未注册', command: '' };
+  if (skill.manual && !allowManual) return { skill: skill.id, status: 'skipped', ms: 0, detail: '手动步骤，加 --allow-manual 才执行', command: skill.command.join(' ') };
   const started = Date.now();
   const cmd = resolveCommand(skill.command);
   const r = spawnSync(cmd[0], cmd.slice(1), { cwd: root, encoding: 'utf8', timeout: 300000 });
   const ms = Date.now() - started;
   const output = ((r.stdout || '') + (r.stderr || '') + (r.error ? '\n' + r.error.message : '')).trim();
   const tail = output.split(/\r?\n/).filter((line) => line.trim()).slice(-3).join(' | ');
-  return { skill: skill.id, status: !r.error && r.status === 0 ? 'pass' : 'fail', ms, detail: tail };
+  return { skill: skill.id, status: !r.error && r.status === 0 ? 'pass' : 'fail', ms, exitCode: r.status, detail: tail, command: skill.command.join(' '), outputs: snapshotOutputs(skill) };
 }
 
 function writeReport() {
@@ -150,6 +180,12 @@ function writeReport() {
   lines.push('', '## 规则', '', '- 新能力先登记 `config/skills.json`，给命令、产出与验收；工作流只引用 id。', '- 每次运行都落一行 JSONL；没有记录的“自动化”不算数。', '- 失败一次就停，不自动重试掩盖问题；重试由人决定。', '- 提案生成与受控应用见 `workbench-evolve`；不自动改规则，不自动部署。');
   fs.writeFileSync(feedbackFile, lines.join('\n') + '\n', 'utf8');
   console.log(`报告已写 ${path.relative(root, feedbackFile)}；记录 ${rows.length} 条`);
+  const transparencyScript = path.join(root, 'scripts', 'build-transparency.mjs');
+  if (fs.existsSync(transparencyScript)) {
+    const t = spawnSync(process.execPath, [transparencyScript], { cwd: root, encoding: 'utf8' });
+    if (t.status === 0) console.log('透明度看板已刷新：盘点/工作流透明度.html');
+    else console.log('WARN 透明度看板刷新失败：' + ((t.stderr || t.stdout || '').trim().split(/\r?\n/).slice(-1)[0] || ''));
+  }
 }
 
 if (validateOnly) {
@@ -167,6 +203,26 @@ if (listOnly) {
   console.log('能力：' + skills.map((s) => s.id).join(', '));
   console.log('工作流：');
   workflows.forEach((w) => console.log(`- ${w.id} · ${w.name} · ${w.steps.map((s) => s.skill).join(' → ')}`));
+  process.exit(0);
+}
+
+if (planTarget) {
+  const wf = workflows.find((w) => w.id === planTarget);
+  if (!wf) {
+    console.log('未找到工作流：' + planTarget);
+    process.exit(1);
+  }
+  console.log(`工作流 ${wf.id} · ${wf.name}`);
+  if (wf.description) console.log('目标：' + wf.description);
+  wf.steps.forEach((step, i) => {
+    const sk = skillById.get(step.skill);
+    console.log(`${i + 1}. ${step.skill}${step.optional ? '（可选）' : ''} · ${sk?.name || '未注册'}`);
+    if (sk) {
+      console.log(`   命令：${sk.command.join(' ')}`);
+      console.log(`   验收：${sk.accept}`);
+      if (sk.outputs?.length) console.log(`   产出：${sk.outputs.join(', ')}`);
+    }
+  });
   process.exit(0);
 }
 

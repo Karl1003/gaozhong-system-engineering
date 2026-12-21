@@ -101,7 +101,8 @@ if (!fs.existsSync(quizManifestFile)) {
       seen.add(it.id);
       if (!it.source || !it.subject || !it.kind || !it.stem) errors.push('题库条目缺字段：' + it.id);
       if ((it.kind === 'choice' || it.kind === 'multi') && (!Array.isArray(it.options) || it.options.length < 2 || !/^[A-D]+$/.test(it.answer || ''))) errors.push('选择题答案/选项非法：' + it.id);
-      if (it.source === 'gk2026-hb' && (!it.answer || !it.solution)) errors.push('高考真题缺答案或解析：' + it.id);
+      if (/^gk\d{4}-hb$/.test(it.source) && (!it.answer || !it.solution)) errors.push('高考真题缺答案或解析：' + it.id);
+      if (it.kind === 'fill' && !it.answer) errors.push('填空题缺参考答案：' + it.id);
       if ((it.source === 'guide' || it.source === 'textbook') && it.ocr !== true) errors.push('OCR 题源必须标记 ocr=true：' + it.id);
     }
     total += (b.items || []).length;

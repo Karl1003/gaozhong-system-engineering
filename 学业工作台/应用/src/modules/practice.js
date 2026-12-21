@@ -28,6 +28,96 @@
       .join('');
   }
 
+  function fillBlankCount(item) {
+    return (String(item.stem || '').match(/_{2,}/g) || []).length;
+  }
+
+  function isSelfFill(item) {
+    const ans = String(item.answer || '');
+    return item.fillMode === 'self' || fillBlankCount(item) > 1 || ans.length > 24 || /（\d+）|①|；/.test(ans);
+  }
+
+  function normFill(s) {
+    return String(s || '')
+      .trim()
+      .toLowerCase()
+      .replace(/[$\s]/g, '')
+      .replace(/\\left|\\right/g, '')
+      .replace(/\\[dt]?frac/g, 'frac')
+      .replace(/\\sqrt\[3\]\{([^{}]+)\}/g, '∛($1)')
+      .replace(/\\sqrt\{([^{}]+)\}/g, '√($1)')
+      .replace(/\\pi/g, 'π')
+      .replace(/[（）]/g, function (c) { return c === '（' ? '(' : ')'; })
+      .replace(/，/g, ',')
+      .replace(/÷/g, '/')
+      .replace(/／/g, '/')
+      .replace(/√\((\d+)\)/g, '√$1')
+      .replace(/∛\((\d+)\)/g, '∛$1')
+      .replace(/\((√\d+|∛\d+)\)/g, '$1')
+      .replace(/\((\d+)\)/g, '$1')
+      .replace(/[.,。]$/g, '');
+  }
+
+  function fillAcceptTexts(item, value) {
+    const base = normFill(value);
+    const out = [base];
+    const m = base.match(/^frac\{([^{}]+)\}\{([^{}]+)\}$/);
+    if (m) out.push(m[1] + '/' + m[2]);
+    return out;
+  }
+
+  function fillCorrect(item, input, blankIndex) {
+    const got = normFill(input);
+    if (!got) return false;
+    const accept = (item.fillAccept && item.fillAccept[blankIndex]) || [];
+    const pool = [item.answer].concat(accept);
+    for (let i = 0; i < pool.length; i += 1) {
+      const variants = fillAcceptTexts(item, pool[i]);
+      for (let j = 0; j < variants.length; j += 1) if (variants[j] === got) return true;
+    }
+    return false;
+  }
+
+  function fillStemHtml(ctx, st, item) {
+    const esc = ctx.helpers.esc, blanks = fillBlankCount(item), locked = isAnswered(st), vals = st.fillInputs || [];
+    if (!blanks) {
+      const prompt = /^\d+$/.test(String(item.stem || '').trim()) ? ('请填写第 ' + item.n + ' 空') : item.stem;
+      return `<div class="pr-stem pr-rich" data-pr-stem><p>${esc(prompt)}</p><div class="pr-fill-single"><input class="pr-blank" data-pr-fill="0" type="text" autocomplete="off" placeholder="填入答案" value="${esc(vals[0] || '')}"${locked ? ' disabled' : ''} aria-label="第 1 空"></div></div>`;
+    }
+    const parts = String(item.stem || '').split(/_{2,}/g);
+    let html = '';
+    for (let i = 0; i < parts.length; i += 1) {
+      html += esc(parts[i]).replace(/\n/g, '<br>');
+      if (i < parts.length - 1) {
+        html += `<input class="pr-blank" data-pr-fill="${i}" type="text" autocomplete="off" placeholder="第 ${i + 1} 空" value="${esc(vals[i] || '')}"${locked ? ' disabled' : ''} aria-label="第 ${i + 1} 空">`;
+      }
+    }
+    return `<div class="pr-stem pr-rich" data-pr-stem><p>${html}</p></div>`;
+  }
+
+  function interleaveExam(items) {
+    const buckets = { fill: [], choice: [], multi: [], subjective: [] };
+    items.forEach(function (x) {
+      const k = buckets[x.kind] ? x.kind : 'subjective';
+      buckets[k].push(x);
+    });
+    const order = ['fill', 'choice', 'multi', 'subjective'];
+    const out = [];
+    let more = true;
+    while (more) {
+      more = false;
+      for (let i = 0; i < order.length; i += 1) {
+        const b = buckets[order[i]];
+        if (b.length) { out.push(b.shift()); more = true; }
+      }
+    }
+    return out;
+  }
+
+  function kindLabelOf(item) {
+    return item.kind === 'choice' ? '单项选择' : item.kind === 'multi' ? '多项选择' : item.kind === 'fill' ? '填空题' : item.kind === 'subjective' ? (item.type || '解答题') : item.kind === 'example' ? '方法例题' : '教材习题';
+  }
+
   const scriptLoads = new Map();
 
   function loadScript(doc, src) {
@@ -133,10 +223,13 @@
       subject: (store.last && store.last.subject) || 'SX',
       method: '',
       filter: '',
+      kindFilter: '',
       idx: 0,
       selected: [],
       phase: 'idle',
       revealed: {},
+      fillInputs: [],
+      fillResult: null,
       loading: true,
       error: ''
     };
@@ -156,7 +249,16 @@
   }
 
   function filtered(st) {
-    const items = baseFiltered(st);
+    let items = baseFiltered(st);
+    if (st.source === 'gk2026-hb' || st.source === 'gk2025-hb') {
+      if (!st.kindFilter && !st.filter) items = interleaveExam(items);
+    }
+    if (st.kindFilter) {
+      items = items.filter(function (x) {
+        if (st.kindFilter === 'choice') return x.kind === 'choice' || x.kind === 'multi';
+        return x.kind === st.kindFilter;
+      });
+    }
     if (!st.filter) return items;
     return items.filter(function (x) {
       const d = st.store.done[x.id] || '';
@@ -164,6 +266,17 @@
       if (st.filter === 'wrong') return d === 'wrong';
       return true;
     });
+  }
+
+  function kindCounts(st) {
+    const c = { all: 0, choice: 0, fill: 0, subjective: 0 };
+    baseFiltered(st).forEach(function (x) {
+      c.all += 1;
+      if (x.kind === 'choice' || x.kind === 'multi') c.choice += 1;
+      else if (x.kind === 'fill') c.fill += 1;
+      else if (x.kind === 'subjective') c.subjective += 1;
+    });
+    return c;
   }
 
   function groupStats(st) {
@@ -203,10 +316,7 @@
   }
 
   function resetQuestion(st) {
-    st.idx = 0;
-    st.selected = [];
-    st.phase = 'idle';
-    st.revealed = {};
+    st.idx = 0; st.selected = []; st.phase = 'idle'; st.revealed = {}; st.fillInputs = []; st.fillResult = null;
   }
 
   function sourceCards(st, ctx) {
@@ -275,6 +385,30 @@
         <div class="pr-actions"><button class="btn small" data-pr-act="mark" data-status="viewed">${statusOf(st, item) === 'viewed' ? '已对照课本' : '对照课本后标记'}</button></div>`;
     }
     const done = isAnswered(st);
+    if (item.kind === 'fill') {
+      const self = isSelfFill(item);
+      if (!self && done) {
+        const ok = st.phase === 'right';
+        const vals = (st.fillInputs || []).filter(function (v) { return v != null; });
+        return `<div class="pr-result ${ok ? 'is-right' : 'is-wrong'}"><b>${ok ? '回答正确' : '回答有误'}</b><span>你的作答：${esc(vals.join(' / ') || '未填')}　参考答案：${esc(item.answer || '')}</span></div>
+          ${item.solution ? `<div class="pr-answer"><div class="pr-answer-label">解析</div><div class="pr-rich">${elText(ctx, item.solution)}</div></div>` : ''}
+          <div class="pr-actions"><button class="btn ghost small" data-pr-act="reset">再做一次</button><button class="btn ghost small" data-pr-act="note">记到速记</button><button class="btn small" data-pr-act="mark" data-status="viewed">标记已看解析</button></div>`;
+      }
+      if (!self) {
+        const blanks = fillBlankCount(item) || 1;
+        const filled = (st.fillInputs || []).slice(0, blanks).filter(function (v) { return String(v || '').trim(); }).length;
+        return `<div class="pr-actions">
+            <button class="btn small" data-pr-act="fill-check"${filled < blanks ? ' disabled' : ''}>提交答案</button>
+            <button class="btn ghost small" data-pr-act="reveal" data-key="answer">${st.revealed.answer ? '收起答案' : '查看答案'}</button>
+            <span class="pr-hint" data-ex>${filled < blanks ? '填完所有空后提交，回车也可提交。' : '提交后立刻判定。'}</span>
+          </div>
+          ${st.revealed.answer ? `<div class="pr-answer"><div class="pr-answer-label">参考答案</div><div class="pr-rich">${elText(ctx, item.answer || '')}</div></div>` : ''}`;
+      }
+      const show = st.revealed.answer;
+      return `<div class="pr-actions"><button class="btn small" data-pr-act="reveal" data-key="answer">${show ? '收起答案与解析' : '对照参考答案'}</button><span class="pr-hint" data-ex>先在横线上填写，再对照答案自评。</span></div>
+        ${show ? `<div class="pr-answer"><div class="pr-answer-label">参考答案</div><div class="pr-rich">${elText(ctx, item.answer || '见解析')}</div>${item.solution ? `<div class="pr-answer-label">解析</div><div class="pr-rich">${elText(ctx, item.solution)}</div>` : ''}</div>
+        <div class="pr-actions"><button class="btn small" data-pr-act="self" data-ok="1">会了</button><button class="btn ghost small" data-pr-act="self" data-ok="0">还需巩固</button></div>` : ''}`;
+    }
     if (item.kind === 'subjective') {
       const show = st.revealed.answer;
       return `<div class="pr-actions"><button class="btn small" data-pr-act="reveal" data-key="answer">${show ? '收起答案与解析' : '查看答案与解析'}</button></div>
@@ -305,6 +439,7 @@
     const base = baseFiltered(st);
     const list = cur ? cur.list : [];
     const stats = groupStats(st);
+    const kc = kindCounts(st);
     const hasGuide = st.source === 'guide';
     const head = `<section class="page pr-page">
       <div class="pr-head">
@@ -321,7 +456,8 @@
           return `<button class="pr-chip${c === st.subject ? ' is-on' : ''}" data-pr-act="subject" data-subject="${c}" role="tab" aria-selected="${c === st.subject}">${esc(SUBJECT_NAME[c] || c)}</button>`;
         }).join('')}</div>
         ${hasGuide ? `<label class="pr-select"><span>方法</span><select data-pr-act="method">${methodOptions(st, ctx)}</select></label>` : ''}
-        <label class="pr-select"><span>筛选</span><select data-pr-act="filter"><option value=""${!st.filter ? ' selected' : ''}>全部（${base.length}）</option><option value="unseen"${st.filter === 'unseen' ? ' selected' : ''}>只看未做（${stats.unseen}）</option><option value="wrong"${st.filter === 'wrong' ? ' selected' : ''}>只看待巩固（${stats.wrong}）</option></select></label>
+        ${(kc.fill || kc.choice) ? `<label class="pr-select"><span>题型</span><select data-pr-act="kind"><option value=""${!st.kindFilter ? ' selected' : ''}>全部题型（${kc.all}）</option>${kc.fill ? `<option value="fill"${st.kindFilter === 'fill' ? ' selected' : ''}>填空题（${kc.fill}）</option>` : ''}${kc.choice ? `<option value="choice"${st.kindFilter === 'choice' ? ' selected' : ''}>选择题（${kc.choice}）</option>` : ''}${kc.subjective ? `<option value="subjective"${st.kindFilter === 'subjective' ? ' selected' : ''}>解答题（${kc.subjective}）</option>` : ''}</select></label>` : ''}
+        <label class="pr-select"><span>状态</span><select data-pr-act="filter"><option value=""${!st.filter ? ' selected' : ''}>全部（${base.length}）</option><option value="unseen"${st.filter === 'unseen' ? ' selected' : ''}>只看未做（${stats.unseen}）</option><option value="wrong"${st.filter === 'wrong' ? ' selected' : ''}>只看待巩固（${stats.wrong}）</option></select></label>
         <div class="pr-progress"><span>本组已练 <b>${stats.right + stats.wrong}</b> / ${base.length}${st.filter ? ' · 当前 ' + list.length + ' 题' : ''}</span><span>答对 <b>${stats.right}</b> · 答错 <b>${stats.wrong}</b> · 答对率 <b>${stats.rate}</b></span><span>累计已练 <b>${totalPracticed}</b> / ${counts.total || quiz.count || 0}</span></div>
       </div>`;
 
@@ -332,7 +468,7 @@
       const msg = st.filter ? '当前筛选下没有题目，换一个筛选看看。' : '这个来源暂时没有可显示的题目。';
       return head + `<div class="card pr-loading">${msg}<div class="sub" style="margin-top:8px">快捷键：按 1–6 切换视图，按 ? 查看全部快捷键。</div></div></section>`;
     }
-    const kindLabel = item.kind === 'choice' ? '单项选择' : item.kind === 'multi' ? '多项选择' : item.kind === 'subjective' ? (item.type || '主观题') : item.kind === 'example' ? '方法例题' : '教材习题';
+    const kindLabel = item.kind === 'fill' ? '填空题' : kindLabelOf(item);
     const metaBits = [kindLabel];
     if (item.score) metaBits.push(item.score);
     if (item.knowledge) metaBits.push(item.knowledge);
@@ -369,7 +505,7 @@
       <div class="card pr-question">
         <div class="pr-q-head"><div class="pr-q-meta">${meta}</div><div class="pr-q-num">第 ${item.n} 题</div></div>
         ${passage}
-        <div class="pr-stem pr-rich" data-pr-stem>${elText(ctx, item.stem)}</div>
+        ${item.kind === 'fill' ? fillStemHtml(ctx, st, item) : `<div class="pr-stem pr-rich" data-pr-stem>${elText(ctx, item.stem)}</div>`}
         ${answerHtml(st, ctx, item)}
       </div>
     </main>`;
@@ -438,6 +574,7 @@
         st.source = t.getAttribute('data-source');
         st.method = '';
         st.filter = '';
+        st.kindFilter = '';
         resetQuestion(st);
         loadCurrent(root, ctx);
         return;
@@ -445,6 +582,7 @@
       if (act === 'subject') {
         st.subject = t.getAttribute('data-subject');
         st.filter = '';
+        st.kindFilter = '';
         resetQuestion(st);
         loadCurrent(root, ctx);
         return;
@@ -469,6 +607,25 @@
         const ok = normAnswer(st.selected.join('')) === normAnswer(cur.item.answer);
         st.phase = ok ? 'right' : 'wrong';
         markDone(st, cur.item, ok ? 'right' : 'wrong');
+        paint(root, ctx);
+        return;
+      }
+      if (act === 'fill-check') {
+        const cur = current(st);
+        if (!cur || cur.item.kind !== 'fill') return;
+        const blanks = fillBlankCount(cur.item) || 1;
+        const vals = (st.fillInputs || []).slice(0, blanks);
+        if (vals.filter(function (v) { return String(v || '').trim(); }).length < blanks) return;
+        const checks = [];
+        let allOk = true;
+        for (let i = 0; i < blanks; i += 1) {
+          const ok = fillCorrect(cur.item, vals[i], i);
+          checks.push(ok);
+          if (!ok) allOk = false;
+        }
+        st.fillResult = checks;
+        st.phase = allOk ? 'right' : 'wrong';
+        markDone(st, cur.item, allOk ? 'right' : 'wrong');
         paint(root, ctx);
         return;
       }
@@ -503,6 +660,9 @@
       if (act === 'reset') {
         st.phase = 'idle';
         st.selected = [];
+        st.fillInputs = [];
+        st.fillResult = null;
+        st.revealed = {};
         paint(root, ctx);
         return;
       }
@@ -516,6 +676,8 @@
           st.selected = [];
           st.phase = 'idle';
           st.revealed = {};
+          st.fillInputs = [];
+          st.fillResult = null;
           saveLast(st);
           paint(root, ctx);
         }
@@ -526,6 +688,8 @@
         st.selected = [];
         st.phase = 'idle';
         st.revealed = {};
+        st.fillInputs = [];
+        st.fillResult = null;
         saveLast(st);
         paint(root, ctx);
         root.querySelector('.pr-page') && root.querySelector('.pr-page').scrollIntoView({ block: 'start', behavior: motionBehavior() });
@@ -540,6 +704,12 @@
     }
     if (ev.target && ev.target.getAttribute && ev.target.getAttribute('data-pr-act') === 'filter') {
       st.filter = ev.target.value || '';
+      resetQuestion(st);
+      saveLast(st);
+      paint(root, ctx);
+    }
+    if (ev.target && ev.target.getAttribute && ev.target.getAttribute('data-pr-act') === 'kind') {
+      st.kindFilter = ev.target.value || '';
       resetQuestion(st);
       saveLast(st);
       paint(root, ctx);
@@ -562,13 +732,40 @@
     root.dataset.wbSlot = manifest.styleSlot;
     if (root._prHandler) root.removeEventListener('click', root._prHandler);
     if (root._prChange) root.removeEventListener('change', root._prChange);
+    if (root._prInput) root.removeEventListener('input', root._prInput);
+    if (root._prKey) root.removeEventListener('keydown', root._prKey);
     root._prHandler = function (ev) { handle(root, ctx, ev); };
     root._prChange = function (ev) {
       const act = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-pr-act');
-      if (act === 'method' || act === 'filter' || (ev.target && ev.target.hasAttribute && ev.target.hasAttribute('data-pr-jump'))) handle(root, ctx, ev);
+      if (act === 'method' || act === 'filter' || act === 'kind' || (ev.target && ev.target.hasAttribute && ev.target.hasAttribute('data-pr-jump'))) handle(root, ctx, ev);
+    };
+    root._prInput = function (ev) {
+      const t = ev.target;
+      if (!t || !t.hasAttribute || !t.hasAttribute('data-pr-fill')) return;
+      const st = stateFor(root, ctx);
+      const i = parseInt(t.getAttribute('data-pr-fill'), 10);
+      if (isNaN(i)) return;
+      st.fillInputs[i] = t.value;
+      const cur = current(st);
+      const blanks = cur && cur.item ? (fillBlankCount(cur.item) || 1) : 1;
+      const vals = (st.fillInputs || []).slice(0, blanks);
+      const ready = vals.filter(function (v) { return String(v || '').trim(); }).length >= blanks;
+      const btn = root.querySelector('[data-pr-act="fill-check"]');
+      if (btn) btn.disabled = !ready;
+      const hint = root.querySelector('.pr-actions .pr-hint');
+      if (hint && cur && cur.item && cur.item.kind === 'fill' && !isSelfFill(cur.item)) hint.textContent = ready ? '提交后立刻判定，回车也可提交。' : '填完所有空后提交，回车也可提交。';
+    };
+    root._prKey = function (ev) {
+      const t = ev.target;
+      if (ev.key !== 'Enter' || !t || !t.hasAttribute || !t.hasAttribute('data-pr-fill')) return;
+      ev.preventDefault();
+      const btn = root.querySelector('[data-pr-act="fill-check"]');
+      if (btn && !btn.disabled) btn.click();
     };
     root.addEventListener('click', root._prHandler);
     root.addEventListener('change', root._prChange);
+    root.addEventListener('input', root._prInput);
+    root.addEventListener('keydown', root._prKey);
     if (st.index) {
       st.loading = false;
       paint(root, ctx);
@@ -581,8 +778,12 @@
     if (!root) return;
     if (root._prHandler) root.removeEventListener('click', root._prHandler);
     if (root._prChange) root.removeEventListener('change', root._prChange);
+    if (root._prInput) root.removeEventListener('input', root._prInput);
+    if (root._prKey) root.removeEventListener('keydown', root._prKey);
     root._prHandler = null;
     root._prChange = null;
+    root._prInput = null;
+    root._prKey = null;
     root.innerHTML = '';
     delete root.dataset.wbModule;
     delete root.dataset.wbSlot;

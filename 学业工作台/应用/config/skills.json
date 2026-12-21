@@ -394,6 +394,73 @@
       "outputs": [
         "zones/lab"
       ]
+    },
+    {
+      "id": "audit.data",
+      "name": "全工作台数据体检",
+      "kind": "gate",
+      "command": [
+        "node",
+        "scripts/audit-workbench.mjs"
+      ],
+      "accept": "生成盘点/数据体检.json 与数据体检报告.md，收件箱、重复文件、知识包、发现项均有输出",
+      "outputs": [
+        "../盘点/数据体检.json",
+        "../盘点/数据体检报告.md"
+      ]
+    },
+    {
+      "id": "gate.content",
+      "name": "内容源校验闸门",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../content/scripts/validate-content.mjs"
+      ],
+      "accept": "输出 errors 0 / warnings 0",
+      "outputs": []
+    },
+    {
+      "id": "gate.labs",
+      "name": "实验卡派生一致闸门",
+      "kind": "gate",
+      "command": [
+        "node",
+        "scripts/sync-labs.mjs",
+        "--check"
+      ],
+      "accept": "PASS labs.js 与 zones/lab 必修一子集一致",
+      "outputs": []
+    },
+    {
+      "id": "intake.knowledge",
+      "name": "课堂知识包试跑与候选 staging",
+      "kind": "generate",
+      "command": [
+        "node",
+        "../content/scripts/knowledge-pack-intake.mjs",
+        "--check",
+        "--stage",
+        "../收件箱/20261221-知识包转内容dryrun"
+      ],
+      "accept": "输出 check PASS；概念 id/标题与方法 id 冲突均为 0",
+      "outputs": [
+        "../收件箱/20261221-知识包转内容dryrun/staging-candidates.json"
+      ]
+    },
+    {
+      "id": "report.transparency",
+      "name": "生成工作流透明度看板",
+      "kind": "generate",
+      "command": [
+        "node",
+        "scripts/build-transparency.mjs"
+      ],
+      "accept": "生成盘点/工作流透明度.html 与工作流透明度.md",
+      "outputs": [
+        "../盘点/工作流透明度.html",
+        "../盘点/工作流透明度.md"
+      ]
     }
   ]
 }

@@ -198,15 +198,15 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "能力",
-          "value": 31
+          "value": 36
         },
         {
           "label": "工作流",
-          "value": 12
+          "value": 15
         },
         {
           "label": "运行记录",
-          "value": 27
+          "value": 29
         },
         {
           "label": "失败运行",
@@ -237,11 +237,11 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "工作流",
-          "value": 12
+          "value": 15
         },
         {
           "label": "能力",
-          "value": 31
+          "value": 36
         }
       ]
     }
@@ -251,7 +251,7 @@ window.WB_TRI_BRIDGE = {
       "boards": 43,
       "cardsInBoards": 1868,
       "cardsTotal": 1884,
-      "quiz": 1327,
+      "quiz": 1332,
       "quizQuarantined": 1123,
       "topics": 20,
       "topicCells": 507,
@@ -263,14 +263,14 @@ window.WB_TRI_BRIDGE = {
       "toolsWithTopicEdges": 14,
       "topicEdges": 66,
       "topicNeeds": 5,
-      "skills": 31,
-      "workflows": 12
+      "skills": 36,
+      "workflows": 15
     },
     "governance": {
       "gates": 22,
       "openTasks": 46,
       "closedTasks": 19,
-      "workflowRuns": 27,
+      "workflowRuns": 29,
       "workflowFailed": 4,
       "records": 0,
       "recordV2": 0
@@ -286,10 +286,10 @@ window.WB_TRI_BRIDGE = {
       "subjects": []
     },
     "workflow": {
-      "count": 27,
-      "ok": 23,
+      "count": 29,
+      "ok": 25,
       "failed": 4,
-      "lastAt": "2026-12-21T06:49:26.728Z",
+      "lastAt": "2026-12-21T09:17:13.985Z",
       "lastOk": true
     },
     "tasks": {

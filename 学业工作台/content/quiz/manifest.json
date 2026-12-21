@@ -54,6 +54,28 @@
       ]
     },
     {
+      "id": "gk2025-hb",
+      "title": "2025年湖北高考（新高考 I 卷）",
+      "kind": "exam",
+      "authority": "A",
+      "note": "从已落盘原卷网页正文人工整理；题面与答案保持原卷口径。",
+      "count": 5,
+      "files": [
+        {
+          "source": "gk2025-hb",
+          "subject": "SW",
+          "file": "gk2025-hb-SW.json",
+          "count": 4
+        },
+        {
+          "source": "gk2025-hb",
+          "subject": "YW",
+          "file": "gk2025-hb-YW.json",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "guide",
       "title": "《高中思想方法导引》例题集",
       "kind": "example",
@@ -123,9 +145,10 @@
     }
   ],
   "counts": {
-    "total": 1327,
+    "total": 1332,
     "bySource": {
       "gk2026-hb": 163,
+      "gk2025-hb": 5,
       "guide": 919,
       "textbook": 245
     },
@@ -133,14 +156,15 @@
       "HX": 366,
       "SX": 334,
       "WL": 307,
-      "SW": 30,
+      "SW": 34,
       "YY": 268,
-      "YW": 22
+      "YW": 23
     },
     "byKind": {
       "choice": 107,
-      "subjective": 51,
+      "fill": 27,
       "multi": 5,
+      "subjective": 29,
       "example": 919,
       "exercise": 245
     }
@@ -181,6 +205,18 @@
       "subject": "YW",
       "file": "gk2026-hb-YW.json",
       "count": 22
+    },
+    {
+      "source": "gk2025-hb",
+      "subject": "SW",
+      "file": "gk2025-hb-SW.json",
+      "count": 4
+    },
+    {
+      "source": "gk2025-hb",
+      "subject": "YW",
+      "file": "gk2025-hb-YW.json",
+      "count": 1
     },
     {
       "source": "guide",

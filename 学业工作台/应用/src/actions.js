@@ -131,10 +131,17 @@ function handleAction(el){
     return;
   }
   if (action === 'carry-all') {
-    const day = wbTodayKey(); let n = 0;
-    state.tasks.forEach(t => { if (!t.done && wbTaskDay(t) < day) { t.day = day; n += 1; } });
-    if (n) saveTasks();
-    render(); toast(n ? '已带入今天的遗留任务 ' + n + ' 项' : '没有遗留任务');
+    const day = wbTodayKey();
+    const old = state.tasks.filter(t => !t.done && wbTaskDay(t) < day);
+    if (!old.length) return toast('没有遗留任务');
+    if (old.length > 10 && el.dataset.carryConfirm !== '1') {
+      el.dataset.carryConfirm = '1';
+      el.textContent = '确认带入全部 ' + old.length + ' 项';
+      toast('遗留任务有 ' + old.length + ' 项，建议先挑 2–3 件；再点一次可全部带入');
+      return;
+    }
+    old.forEach(t => { t.day = day; });
+    saveTasks(); render(); toast('已带入今天的遗留任务 ' + old.length + ' 项');
     return;
   }
   if (action === 'rec-to-task') {
@@ -385,8 +392,15 @@ function handleAction(el){
     return;
   }
   if (action === 'resume-last') {
-    const last = window.WB && window.WB.router && WB.router.last ? WB.router.last() : null;
+    const R = window.WB && window.WB.router;
+    const last = R && R.last ? R.last() : null;
     if (!last || !last.hash) return toast('没有可继续的上次位置');
+    const target = R.resolve ? R.resolve(last.hash) : null;
+    if (!target || target.view === 'missing' || (R.VIEWS && R.VIEWS.indexOf(target.view) < 0)) {
+      if (R.clearLast) R.clearLast();
+      toast('上次位置已失效，已留在总览；请从下面重新进入');
+      return;
+    }
     location.hash = last.hash;
     return;
   }

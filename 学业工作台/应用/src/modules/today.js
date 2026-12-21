@@ -21,7 +21,7 @@ function wbTaskSpent(t){ if (!t || !t.startedAt) return 0; return Math.max(0, Ma
   const QN_KEY = 'wb-quick-notes-v1';
   const PLAN_KEY = 'wb-day-plan-v1';
   const BLOCK_NAME = { notes: '学习速记', plan: '今日课表', rec: '今日推进', tasks: '今日任务', dock: '总览快捷', method: '今日方法' };
-  const DEFAULT_ORDER = ['notes', 'plan', 'rec', 'tasks', 'dock', 'method'];
+  const DEFAULT_ORDER = ['notes', 'plan', 'rec', 'dock', 'tasks', 'method'];
   const SUBJECT_NAME = { YW: '语文', SX: '数学', YY: '英语', WL: '物理', HX: '化学', SW: '生物', LJ: '逻辑与思维' };
   const QN_SUBJECTS = [['SX', '数学'], ['YW', '语文'], ['YY', '英语'], ['WL', '物理'], ['HX', '化学'], ['SW', '生物'], ['ALL', '通用']];
   const QN_KINDS = [['point', '要点'], ['wrong', '错题'], ['question', '疑问'], ['todo', '待办'], ['review', '复盘']];
@@ -730,7 +730,7 @@ function mount(root, ctx) {
           <div class="section-title"><p data-ex>数量由你定 · 只放日循环</p></div>
           <div class="progress"><i style="width:${p.pct}%"></i></div>
           <div class="progress-meta"><span>${oldDone ? '更早完成 ' + oldDone + ' 件 · ' : ''}已完成 ${p.done} 件</span><span>${p.pct}%</span></div>
-          ${carryTasks.length ? `<div class="task-carry"><div class="progress-meta"><span>以前遗留 ${carryTasks.length} 项</span><button class="btn ghost small" data-action="carry-all">全部带入今天</button></div>${carryTasks.map(t => `
+          ${carryTasks.length ? `<div class="task-carry"><div class="progress-meta"><span>以前遗留 ${carryTasks.length} 项${carryTasks.length > 10 ? ' · 建议先挑 2–3 件，其余留这里不会丢' : ''}</span><button class="btn ghost small" data-action="carry-all">全部带入今天（${carryTasks.length}）</button></div>${carryTasks.map(t => `
             <div class="task carry" style="opacity:.78">
               <span class="tag">${ctx.helpers.esc(wbTaskDay(t).slice(5))}</span>
               <div class="task-main"><b>${ctx.helpers.esc(t.title)}</b><span>${ctx.helpers.esc(t.note || '')} · ${t.minutes || 15} 分钟</span></div>

@@ -375,7 +375,7 @@ ${repHtml}
       : (pendingImport ? importResultHtml(pendingImport, esc)
         : `<div class="pg-drop" data-pg-drop data-pg="pick-any" role="button" tabindex="0">
             把文件拖到这里，或点击选择文件
-            <small>任意格式都先读一遍：xlsx/csv/tsv 课表会变成可排课的每周课表；课堂语音转写稿（txt/md/docx/pdf）会记为已上课堂并更新学习进度；study-report.json 作为台账周报导入。</small>
+            <small>任意格式都先读一遍：xlsx/csv/tsv 课表会变成可排课的每周课表；课堂语音转写稿（txt/md/docx/pdf）会记为已上课堂并更新学习进度；study-report.json 作为台账周报导入。文件只在浏览器本地读取，不上传服务器；识别结果只写入本机浏览器存储。</small>
           </div>`);
     return `<div class="card pg-import">
       <div class="pg-import-head">

@@ -234,6 +234,54 @@
           "skill": "lab.sync"
         }
       ]
+    },
+    {
+      "id": "data-health",
+      "name": "数据体检与接入回归",
+      "description": "只读体检数据区 → 实验卡派生一致 → 知识包候选试跑 → 内容源校验；每一步都留运行记录并刷新透明度看板。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "audit.data"
+        },
+        {
+          "skill": "gate.labs"
+        },
+        {
+          "skill": "intake.knowledge"
+        },
+        {
+          "skill": "gate.content"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-intake",
+      "name": "课堂知识包接入预演",
+      "description": "知识包试跑与候选 staging → 内容源校验 → 刷新数据体检；不写 content/。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "intake.knowledge"
+        },
+        {
+          "skill": "gate.content"
+        },
+        {
+          "skill": "audit.data"
+        }
+      ]
+    },
+    {
+      "id": "transparency-report",
+      "name": "刷新透明度看板",
+      "description": "只读重算工作流透明度 HTML / Markdown，不跑业务闸门。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "report.transparency"
+        }
+      ]
     }
   ]
 }

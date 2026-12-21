@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-21",
-  "version": "5.0.0-M5D148",
+  "version": "5.0.0-M5D150",
   "gates": [
     {
       "id": "generated",
@@ -494,7 +494,7 @@ window.WB_ENGINEERING =
       "id": "U-98",
       "title": "信息处理统一方案未建立（2026-12-21 立，2026-12-21 修订）",
       "tag": "开",
-      "checkedAt": "2026-12-21（Junction 三个可枚举；`validate-content.mjs` errors 0；`check-generated.mjs` FAIL 0；`合宪自检.mjs` SC-01~05 全过；`sync-labs.mjs --check` PASS；`merge-labs.mjs --check` PASS；`knowledge-pack-intake.mjs --check` PASS：7 包/51 概念候选/22 表/26 例题/7 方法）"
+      "checkedAt": ""
     }
   ],
   "decisions": [

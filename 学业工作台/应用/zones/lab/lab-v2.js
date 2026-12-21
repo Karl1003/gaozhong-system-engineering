@@ -266,7 +266,7 @@
     if(!head||document.getElementById('v2InfoStrip')) return;
     var blocks=window.LabInfo&&window.LabInfo.blocks?window.LabInfo.blocks:[];
     var items=blocks.map(function(b){ return [b.id,b.label]; });
-    if(!items.length) items=[['purpose','实验目的'],['object','实验对象'],['equip','器材药品'],['formula','公式·方程式'],['essence','实验本质'],['extension','拓展延伸'],['points','考点落点'],['traps','易错提醒']];
+    if(!items.length) items=[['purpose','实验目的'],['object','实验对象'],['equip','器材药品'],['formula','公式·方程式'],['essence','实验本质'],['extension','拓展延伸'],['points','考点落点'],['traps','易错提醒'],['basis','科学依据']];
     items=items.concat([['steps','标准流程']]);
     var strip=document.createElement('div');
     strip.id='v2InfoStrip';

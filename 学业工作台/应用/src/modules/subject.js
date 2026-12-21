@@ -147,7 +147,15 @@ function recitePaneHtml(t, no, total, selected, isEn, voice){
       </div>
       <div class="recite-actions">${recitePill(t)}${reciteBtn(t)}<button type="button" class="btn ghost small" data-action="speak-tpl" data-title="${encodeURIComponent(t.title || '')}">▶ 本机朗读</button></div>
     </header>
-    ${t.audio ? `<div class="recite-audio"><span class="recite-audio-tag">朗读音频</span><audio controls preload="${selected ? 'metadata' : 'none'}" src="${esc(t.audio)}"></audio></div>` : ''}
+    ${t.audio ? `<div class="recite-audio" data-recite-audio>
+      <div class="recite-audio-head"><span class="recite-audio-tag">朗读音频</span><span class="recite-audio-time" data-audio-time>00:00 / --:--</span></div>
+      <div class="recite-audio-ctl">
+        <button type="button" class="btn ghost small recite-audio-btn" data-action="recite-audio-toggle" aria-label="播放朗读音频" aria-pressed="false">▶ 播放</button>
+        <input type="range" class="recite-audio-seek" data-audio-seek min="0" max="100" step="0.1" value="0" aria-label="朗读音频进度" disabled>
+        <span class="recite-audio-pct" data-audio-pct>0%</span>
+      </div>
+      <audio preload="${selected ? 'metadata' : 'none'}" src="${esc(t.audio)}" data-recite-audio-el></audio>
+    </div>` : ''}
     ${tabs.length > 1 ? `<div class="recite-tabs" role="tablist" aria-label="篇目内容">${tabBtn}</div>` : ''}
     <div class="recite-tabpanes">${body}</div>
   </article>`;
@@ -213,7 +221,7 @@ function tplsHtml(code, kind){
     let selTitle = focusTitle || window.__reciteSel || '';
     if (!shown.some(t => t.title === selTitle)) selTitle = ordered.length ? ordered[0].title : '';
     window.__reciteSel = selTitle;
-    const voice = typeof voiceBarHtml === 'function' ? voiceBarHtml() : '';
+    const voice = typeof voiceBarHtml === 'function' ? voiceBarHtml(isEn ? 'en' : 'zh') : '';
     const side = `<aside class="card recite-side">
       <div class="recite-side-head">
         <div class="recite-side-title"><b>${isEn ? '句块' : '篇目'}</b><span class="footnote" data-recite-count>共 ${total} ${unit}</span></div>
@@ -392,6 +400,81 @@ function viewSubject(){
     });
     pane.querySelectorAll('.rtab-pane').forEach(p => { p.hidden = p.dataset.rtab !== target.dataset.tab; });
   }
+  function fmtAudioTime(sec){
+    if (!isFinite(sec) || sec < 0) return '--:--';
+    const s = Math.floor(sec);
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+  function syncAudio(box){
+    if (!box) return;
+    const audio = box.querySelector('[data-recite-audio-el]');
+    if (!audio) return;
+    const btn = box.querySelector('[data-action="recite-audio-toggle"]');
+    const seek = box.querySelector('[data-audio-seek]');
+    const time = box.querySelector('[data-audio-time]');
+    const pct = box.querySelector('[data-audio-pct]');
+    const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+    const cur = Math.min(audio.currentTime || 0, dur || 0);
+    const playing = !audio.paused && !audio.ended;
+    const ratio = dur ? Math.min(1, cur / dur) : 0;
+    if (btn) {
+      const label = playing ? '⏸ 暂停' : '▶ 播放';
+      if (btn.textContent !== label) btn.textContent = label;
+      const al = playing ? '暂停朗读音频' : '播放朗读音频';
+      if (btn.getAttribute('aria-label') !== al) btn.setAttribute('aria-label', al);
+      btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    }
+    box.classList.toggle('is-playing', playing);
+    if (seek) {
+      const canSeek = dur > 0 && audio.seekable && audio.seekable.length > 0 && audio.seekable.end(0) > 0;
+      seek.disabled = !canSeek;
+      const tip = canSeek ? '拖动调整朗读进度' : '当前静态服务不支持拖动，仅显示进度';
+      if (seek.title !== tip) seek.title = tip;
+      if (document.activeElement !== seek || !canSeek) seek.value = String(ratio * 100);
+    }
+    if (time) time.textContent = fmtAudioTime(cur) + ' / ' + (dur ? fmtAudioTime(dur) : '--:--');
+    if (pct) pct.textContent = Math.round(ratio * 100) + '%';
+  }
+  function initReciteAudio(root){
+    root.querySelectorAll('[data-recite-audio]').forEach(box => {
+      const audio = box.querySelector('[data-recite-audio-el]');
+      if (!audio || box.__audioBound) return;
+      box.__audioBound = true;
+      audio.addEventListener('loadedmetadata', () => syncAudio(box));
+      audio.addEventListener('durationchange', () => syncAudio(box));
+      audio.addEventListener('timeupdate', () => syncAudio(box));
+      audio.addEventListener('play', () => syncAudio(box));
+      audio.addEventListener('playing', () => syncAudio(box));
+      audio.addEventListener('pause', () => syncAudio(box));
+      audio.addEventListener('ended', () => { try { audio.currentTime = 0; } catch (e) {} syncAudio(box); });
+      audio.addEventListener('error', () => syncAudio(box));
+      syncAudio(box);
+    });
+  }
+  function pauseAllReciteAudio(except){
+    document.querySelectorAll('[data-recite-audio]').forEach(box => {
+      const audio = box.querySelector('[data-recite-audio-el]');
+      if (audio && audio !== except && !audio.paused) { try { audio.pause(); } catch (e) {} syncAudio(box); }
+    });
+  }
+  function toggleAudio(el){
+    const box = el && el.closest ? el.closest('[data-recite-audio]') : null;
+    if (!box) return;
+    const audio = box.querySelector('[data-recite-audio-el]');
+    if (!audio) return;
+    if (audio.paused) {
+      pauseAllReciteAudio(audio);
+      if (window.WBReader && typeof WBReader.state === 'function' && WBReader.state().active) {
+        try { WBReader.stop({ silent: true }); } catch (e) {}
+      }
+      if (audio.ended || (isFinite(audio.duration) && audio.duration > 0 && audio.currentTime >= audio.duration - 0.05)) { try { audio.currentTime = 0; } catch (e) {} }
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') p.catch(() => { syncAudio(box); if (typeof toast === 'function') toast('朗读音频无法播放：检查文件是否在本机'); });
+    } else {
+      try { audio.pause(); } catch (e) {}
+    }
+    syncAudio(box);
+  }
   function pickRecite(el){
     const title = decodeURIComponent(el.dataset.title || '');
     const sec = el.closest('.bibei-section');
@@ -405,10 +488,19 @@ function viewSubject(){
     sec.querySelectorAll('.recite-pane').forEach(p => {
       const on = p.dataset.title === el.dataset.title;
       p.hidden = !on;
-      if (!on) p.querySelectorAll('audio').forEach(a => { try { a.pause(); } catch (e) {} });
+      if (!on) {
+        p.querySelectorAll('audio').forEach(a => { try { a.pause(); } catch (e) {} });
+        p.querySelectorAll('[data-recite-audio]').forEach(syncAudio);
+      }
       if (on) {
         const first = p.querySelector('.rtab');
         showReciteTab(p, first ? first.dataset.tab : 'text');
+        const audio = p.querySelector('[data-recite-audio-el]');
+        if (audio) {
+          audio.preload = 'metadata';
+          if (audio.readyState === 0) { try { audio.load(); } catch (e) {} }
+        }
+        p.querySelectorAll('[data-recite-audio]').forEach(syncAudio);
       }
     });
   }
@@ -441,6 +533,15 @@ function viewSubject(){
     root.addEventListener('input', e => {
       const input = e.target && e.target.closest ? e.target.closest('[data-recite-search]') : null;
       if (input) applyReciteSearch(input.closest('.bibei-section'));
+      const seek = e.target && e.target.closest ? e.target.closest('[data-audio-seek]') : null;
+      if (seek) {
+        const box = seek.closest('[data-recite-audio]');
+        const audio = box && box.querySelector('[data-recite-audio-el]');
+        if (audio && !seek.disabled && audio.seekable && audio.seekable.length > 0 && isFinite(audio.duration) && audio.duration > 0) {
+          try { audio.currentTime = audio.duration * (Number(seek.value) || 0) / 100; } catch (e) {}
+        }
+        if (box) syncAudio(box);
+      }
     });
     root.addEventListener('click', e => {
       const btn = e.target && e.target.closest ? e.target.closest('[data-recite-clear]') : null;
@@ -455,6 +556,8 @@ function viewSubject(){
     const focus = window.__reciteFocusTitle || '';
     root.innerHTML = viewSubject();
     bindRecite(root);
+    initReciteAudio(root);
+    if (typeof window.syncReaderButtons === 'function') window.syncReaderButtons();
     if (focus) {
       window.__reciteFocusTitle = '';
       const pane = root.querySelector('.recite-pane:not([hidden])');
@@ -463,10 +566,11 @@ function viewSubject(){
   }
   function unmount(root) {
     if (!root) return;
+    root.querySelectorAll('audio').forEach(a => { try { a.pause(); } catch (e) {} });
     root.innerHTML = '';
     delete root.dataset.wbModule;
     delete root.dataset.wbSlot;
   }
-  WB.reciteUi = { pick: pickRecite, tab: el => showReciteTab(el.closest('.recite-pane'), el.dataset.tab), showTab: showReciteTab };
+  WB.reciteUi = { pick: pickRecite, tab: el => showReciteTab(el.closest('.recite-pane'), el.dataset.tab), showTab: showReciteTab, toggleAudio, syncAudio, pauseAllAudio: pauseAllReciteAudio };
   WB.register(manifest, { mount: mount, unmount: unmount });
 })(window.WB = window.WB || {});

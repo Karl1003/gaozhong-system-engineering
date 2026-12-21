@@ -8,7 +8,8 @@
     {id:'essence',label:'实验本质',en:'Essence'},
     {id:'extension',label:'拓展延伸',en:'Extension'},
     {id:'points',label:'考点落点',en:'Exam Points'},
-    {id:'traps',label:'易错提醒',en:'Pitfalls'}
+    {id:'traps',label:'易错提醒',en:'Pitfalls'},
+    {id:'basis',label:'科学依据',en:'Scientific Basis'}
   ];
   var BY_ID={};
   BLOCKS.forEach(function(b){BY_ID[b.id]=b;});
@@ -264,7 +265,7 @@
       return '<div class="info-formula"><b>'+esc(f.name||'')+'</b><div class="info-expr">'+esc(f.expr||'')+'</div>'+(f.note?'<p class="info-note">'+esc(f.note)+'</p>':'')+'</div>';
     }).join('')+'</div>';
   }
-  function blockBody(d,id){
+  function blockBody(d,id,key){
     if(id==='purpose') return list(d.purpose);
     if(id==='object') return list(d.object);
     if(id==='equip') return '<div class="info-sub">仪器设备</div>'+chips(d.equip)+'<div class="info-sub">药品 / 材料</div>'+chips(d.materials);
@@ -276,6 +277,7 @@
       return list(d.points)+extra;
     }
     if(id==='traps') return list(d.traps);
+    if(id==='basis') return window.LabBasis?window.LabBasis.renderLab(key):'<p class="info-empty">科学依据模块未加载</p>';
     return '';
   }
   function get(key){
@@ -289,7 +291,7 @@
     return '<section class="info-block" data-info-key="'+esc(key)+'" data-info-block="'+esc(b.id)+'" aria-label="'+esc((d.title||key)+' · '+b.label)+'">'+
       '<div class="info-head"><div><h3>'+esc(b.label)+'</h3><span class="info-en">'+esc(b.en)+'</span></div>'+
       '<button type="button" class="info-copy" data-info-copy title="复制当前模块内容">复制本模块</button></div>'+
-      '<div class="info-body">'+blockBody(d,b.id)+'</div></section>';
+      '<div class="info-body">'+blockBody(d,b.id,key)+'</div></section>';
   }
   function blockPlain(key,blockId){
     var d=get(key); var b=BY_ID[blockId]; if(!d||!b) return '';
@@ -302,6 +304,7 @@
     else if(blockId==='extension') text+='\n'+(d.extension||[]).map(function(x){return '· '+x}).join('\n');
     else if(blockId==='points') text+='\n'+(d.points||[]).map(function(x){return '· '+x}).join('\n')+(d.see?'\n现象：'+d.see:'');
     else if(blockId==='traps') text+='\n'+(d.traps||[]).map(function(x){return '· '+x}).join('\n');
+    else if(blockId==='basis') text+='\n'+(window.LabBasis?window.LabBasis.labText(key):'');
     return text;
   }
   function copyText(text,btn){

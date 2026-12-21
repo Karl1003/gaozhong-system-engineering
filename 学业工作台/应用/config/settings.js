@@ -25,7 +25,7 @@
     // 通用
     taskMinutes: 15, showDock: true, showMethod: true, showStatus: true,
     // 声音：三层分开、默认安静；事件级 sfxEvents 先留键，首发界面只露总开关 / 音色套 / 总档位
-    voice: '', voiceRate: 1, duckOthers: true,
+    voice: '', voiceEn: '', voiceRate: 1, duckOthers: true,
     sfx: false, sfxKit: 'auto', sfxLevel: 'mid', sfxEvents: {},
     bgm: false, bgmPick: 'auto', bgmTrack: 'auto', bgmLevel: 'low', bgmDuck: 'mute'
   };
@@ -103,9 +103,10 @@
         persist(s);
       }
       /* 朗读音色/语速旧键迁入总表；之后由 apply 反向镜像回旧键 */
-      if (raw.voice === undefined || raw.voiceRate === undefined) {
+      if (raw.voice === undefined || raw.voiceEn === undefined || raw.voiceRate === undefined) {
         try {
           if (raw.voice === undefined) s.voice = localStorage.getItem('wb-voice-v1') || '';
+          if (raw.voiceEn === undefined) s.voiceEn = localStorage.getItem('wb-voice-en-v1') || '';
           if (raw.voiceRate === undefined) s.voiceRate = Number(localStorage.getItem('wb-voice-rate-v1')) || 1;
         } catch (e) {}
       }
@@ -287,6 +288,7 @@
     /* 声音：朗读音色/语速镜像回旧键（朗读引擎读旧键，预览即生效）；提示音与 BGM 挂到 html，素材入库后由播放层读同一份 */
     try {
       localStorage.setItem('wb-voice-v1', s.voice || '');
+      localStorage.setItem('wb-voice-en-v1', s.voiceEn || '');
       localStorage.setItem('wb-voice-rate-v1', String(s.voiceRate || 1));
     } catch (e) {}
     html.setAttribute('data-voice-rate', String(s.voiceRate || 1));
@@ -543,10 +545,15 @@
     pane('sound',
       '<h3>声音</h3><p class="d">三层分开、默认安静：朗读优先级最高，提示音与背景音乐默认关闭；全部只在本机播放，不接云端。</p>' +
       '<div class="wb-sound-group">朗读（最高优先级）</div>' +
-      row('朗读音色', '只列本机音色；选完立即用该音色念示例句。朗读条上的弹出层改的是同一个值。',
-        '<select id="wbVoice">' + voiceOptionsHtml(DRAFT.voice) + '</select>' +
+      row('中文朗读音色', '列出浏览器可见的中文音色，本机优先排在前面，远程音色也保留可选；选完立即用中文示例句试读。必背页「本机朗读设置」改的是同一个值。',
+        '<select id="wbVoice" data-voice-lang="zh">' + voiceOptionsHtml(DRAFT.voice, 'zh') + '</select>' +
         '<button class="wb-btn" type="button" id="wbVoiceTry">▶ 试听</button>') +
-      row('语速', '朗读条弹出层里的四档与这里同步。', seg('voiceRate', VOICE_RATES)) +
+      row('英语朗读音色', '单独给英语必背用；英语句子只用这一档，不与中文音色混用。选完立即用英文示例句试读。',
+        '<select id="wbVoiceEn" data-voice-lang="en">' + voiceOptionsHtml(DRAFT.voiceEn, 'en') + '</select>' +
+        '<button class="wb-btn" type="button" id="wbVoiceEnTry">▶ 试听</button>') +
+      row('语速', '两档音色共用同一个语速；朗读条弹出层里的四档与这里同步。', seg('voiceRate', VOICE_RATES)) +
+      row('音色清单', '浏览器会异步加载系统音色；若下拉暂时为空，点刷新，或先在必背页点一次「本机朗读」。',
+        '<button class="wb-btn" type="button" id="wbVoiceRefresh">↻ 刷新音色列表</button>') +
       row('朗读时压低其他声音', '朗读一开始，提示音与背景音乐自动让位。', sw('duckOthers')) +
       '<div class="wb-sound-group">界面提示音</div>' +
       row('提示音', '总开关，默认关；开启后只在状态变化时短响，悬停不出声。',
@@ -635,20 +642,22 @@
   function rowInline(label, ctl) {
     return '<span class="wb-inline"><b>' + label + '</b>' + ctl + '</span>';
   }
-  /* 本机音色：与 store.js 的 zhVoices/localFirst 同口径，只读浏览器清单 */
-  function soundVoices() {
+  /* 本机音色：与 store.js 的 voicesFor/localFirst 同口径，只读浏览器清单 */
+  function soundVoices(lang) {
     var vs = [];
     try { vs = window.speechSynthesis.getVoices() || []; } catch (e) { vs = []; }
-    var zh = vs.filter(function (v) {
+    var wantEn = lang === 'en';
+    vs = vs.filter(function (v) {
+      if (wantEn) return /^en([-_]|$)/i.test(v.lang || '') || /English/i.test(v.name || '');
       return /^(zh|cmn|yue|wuu|zhs|zht)/i.test(v.lang || '') || /中文|普通话|国语|Chinese/i.test(v.name || '');
     });
-    vs = zh.length ? zh : vs;
     return vs.slice().sort(function (a, b) { return Number(a.localService === false) - Number(b.localService === false); });
   }
-  function voiceOptionsHtml(sel) {
-    var vs = soundVoices();
-    if (!vs.length) return '<option value="">系统默认（音色清单加载中）</option>';
-    return '<option value="">系统默认</option>' + vs.map(function (v) {
+  function voiceOptionsHtml(sel, lang) {
+    var wantEn = lang === 'en';
+    var vs = soundVoices(lang || 'zh');
+    if (!vs.length) return '<option value="">' + (wantEn ? '暂无英语音色（点刷新列表）' : '暂无中文音色（点刷新列表）') + '</option>';
+    return '<option value="">' + (wantEn ? '系统默认英语音色' : '系统默认中文音色') + '</option>' + vs.map(function (v) {
       var name = String(v.name || '').replace(/"/g, '&quot;');
       return '<option value="' + name + '"' + (v.name === sel ? ' selected' : '') + '>' + name + '（' + v.lang + (v.localService === false ? ' · 远程' : ' · 本机') + '）</option>';
     }).join('');
@@ -656,10 +665,12 @@
   function soundSay(msg) {
     if (typeof window.toast === 'function') window.toast(msg);
   }
-  function tryVoice() {
+  function tryVoice(lang) {
     if (!('speechSynthesis' in window)) { soundSay('这个浏览器不支持朗读'); return; }
     if (typeof window.WBSpeakSample === 'function') {
-      window.WBSpeakSample('先听这一句，再开始读。', DRAFT.voice || '', Number(DRAFT.voiceRate) || 1);
+      var wantEn = lang === 'en';
+      var sample = wantEn ? 'Listen carefully, then start reading.' : '先听这一句，再开始读。';
+      window.WBSpeakSample(sample, wantEn ? (DRAFT.voiceEn || '') : (DRAFT.voice || ''), Number(DRAFT.voiceRate) || 1, lang || 'zh');
     } else soundSay('朗读引擎未就绪');
   }
   function previewSound(kind, extra) {
@@ -734,7 +745,7 @@
         if (k === 'bgmPick') DRAFT.bgmTrack = (v === 'manual') ? (DRAFT.bgmTrack && DRAFT.bgmTrack !== 'auto' ? DRAFT.bgmTrack : (bgmTracks()[0] || ['coldlight-sector'])[0]) : 'auto';
         if (k === 'bgmPick') { rerenderPanes(); } else { paintDraft(); }
         markDirty();
-        if (k === 'voiceRate') tryVoice();
+        if (k === 'voiceRate') tryVoice('zh');
       });
     });
     wrap.querySelectorAll('[data-sw]').forEach(function (el) {
@@ -754,10 +765,24 @@
     var wbVoice = document.getElementById('wbVoice');
     if (wbVoice) wbVoice.addEventListener('change', function (e) {
       DRAFT.voice = e.target.value; paintDraft(); markDirty(true);
-      tryVoice();
+      tryVoice('zh');
+    });
+    var wbVoiceEn = document.getElementById('wbVoiceEn');
+    if (wbVoiceEn) wbVoiceEn.addEventListener('change', function (e) {
+      DRAFT.voiceEn = e.target.value; paintDraft(); markDirty(true);
+      tryVoice('en');
     });
     var wbVoiceTry = document.getElementById('wbVoiceTry');
-    if (wbVoiceTry) wbVoiceTry.addEventListener('click', tryVoice);
+    if (wbVoiceTry) wbVoiceTry.addEventListener('click', function () { tryVoice('zh'); });
+    var wbVoiceEnTry = document.getElementById('wbVoiceEnTry');
+    if (wbVoiceEnTry) wbVoiceEnTry.addEventListener('click', function () { tryVoice('en'); });
+    var wbVoiceRefresh = document.getElementById('wbVoiceRefresh');
+    if (wbVoiceRefresh) wbVoiceRefresh.addEventListener('click', function () {
+      var n = 0;
+      try { n = (window.speechSynthesis.getVoices() || []).length; } catch (e) {}
+      rerenderPanes();
+      soundSay(n ? '已刷新音色列表：浏览器共返回 ' + n + ' 个音色' : '浏览器还没返回音色；先在必背页点一次「本机朗读」再回来刷新');
+    });
     var wbSfxTry = document.getElementById('wbSfxTry');
     if (wbSfxTry) wbSfxTry.addEventListener('click', function () { previewSound('sfx'); });
     wrap.querySelectorAll('[data-sfx-cat]').forEach(function (b) {
@@ -826,6 +851,8 @@
     root.querySelector('#wbTaskMin').value = d.taskMinutes;
     var wbVoiceSel = root.querySelector('#wbVoice');
     if (wbVoiceSel) wbVoiceSel.value = d.voice || '';
+    var wbVoiceEnSel = root.querySelector('#wbVoiceEn');
+    if (wbVoiceEnSel) wbVoiceEnSel.value = d.voiceEn || '';
     var wbBgmSel = root.querySelector('#wbBgmTrack');
     if (wbBgmSel) wbBgmSel.value = (d.bgmTrack && d.bgmTrack !== 'auto') ? d.bgmTrack : (bgmTracks()[0] || ['coldlight-sector'])[0];
     var usage = 0;

@@ -166,6 +166,7 @@ body[data-theme="light"] #cursorFx,html[data-theme="light"] #cursorFx{mix-blend-
 .vb-rate{font:inherit;font-size:12px;padding:3px 8px;border:1px solid var(--line2);border-radius:var(--r,8px);background:var(--panel);color:var(--tx2);cursor:pointer}
 .vb-rate.on{background:var(--tx);color:var(--bg);border-color:var(--tx);font-weight:600}
 .vb-now{margin-left:auto}
+.vb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .wb-is-speaking{background:color-mix(in srgb,var(--acc) 12%,var(--panel2,var(--panel)));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 22%,transparent);border-radius:6px}
 .bibei-card .bc-state .btn{margin-left:6px}
 /* ---------- 14. 实验器材 SVG（2026-12-12） ---------- */
@@ -4694,6 +4695,18 @@ html::after{content:'';position:fixed;inset:0;z-index:2147483640;pointer-events:
 .recite-voice-fold>summary::before{content:'▸ ';color:var(--tx3)}
 .recite-voice-fold[open]>summary::before{content:'▾ '}
 .recite-voice-fold .recite-voice{margin:8px 0 0;padding:8px}
+.recite-voice .bibei-voice{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0;padding:8px;min-width:0}
+.recite-voice .bibei-voice>*{min-width:0}
+.recite-voice .vb-trigger{width:100%;justify-content:space-between}
+.recite-voice .vb-pop{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:0;padding-top:8px}
+.recite-voice .vb-pop[hidden]{display:none}
+.recite-voice .vb-field{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;width:100%}
+.recite-voice .vb-field--end{margin-left:0}
+.recite-voice .vb-field select{width:100%;max-width:100%;min-width:0;text-overflow:ellipsis}
+.recite-voice .vb-rates{flex-wrap:wrap}
+.recite-voice .vb-now{margin-left:0;font-size:11.5px;line-height:1.45;overflow-wrap:anywhere}
+.recite-voice .vb-actions{gap:6px}
+.recite-audio-seek:disabled{opacity:.72;cursor:default}
 .recite-list{display:grid;gap:4px}
 .recite-pick{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;padding:8px;border:1px solid transparent;border-radius:9px;background:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer;transition:background .15s ease,border-color .15s ease}
 .recite-pick:hover{background:var(--panel2)}
@@ -4719,9 +4732,16 @@ html::after{content:'';position:fixed;inset:0;z-index:2147483640;pointer-events:
 .recite-pane h2{font-family:var(--display);font-size:22px;line-height:1.35;margin:3px 0}
 .recite-pane .recite-hook{margin:0;font-size:13px;line-height:1.6;color:var(--tx2)}
 .recite-pane .recite-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.recite-audio{display:grid;gap:5px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.recite-audio{display:grid;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.recite-audio.is-playing{border-color:color-mix(in srgb,var(--acc) 48%,var(--line))}
+.recite-audio-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .recite-audio-tag{font-size:12px;color:var(--tx2)}
-.recite-audio audio{width:100%;height:36px}
+.recite-audio-time{font:12px var(--mono,monospace);color:var(--tx2);white-space:nowrap}
+.recite-audio-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.recite-audio-btn{min-width:76px;justify-content:center}
+.recite-audio-seek{flex:1 1 180px;min-width:120px;height:18px;accent-color:var(--acc);cursor:pointer}
+.recite-audio-seek:disabled{opacity:.45;cursor:default}
+.recite-audio-pct{font:12px var(--mono,monospace);color:var(--tx2);min-width:38px;text-align:right;white-space:nowrap}
 .recite-tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:9px}
 .rtab{font:inherit;font-size:12.5px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--tx2);cursor:pointer}
 .rtab:hover{color:var(--tx);border-color:var(--line2)}

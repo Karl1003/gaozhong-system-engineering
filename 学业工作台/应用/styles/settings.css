@@ -284,7 +284,7 @@ body.rail-compact .nav{padding-top:2px}
 /* 声音页（2026-12-19）：分组小标题 + 音色下拉限宽 */
 .wb-sound-group { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 11px; letter-spacing: .08em; color: var(--tx3); font-weight: 600; }
 .wb-sound-group:first-of-type { margin-top: 4px; padding-top: 0; border-top: 0; }
-#wbVoice { max-width: 260px; }
+#wbVoice, #wbVoiceEn { max-width: 260px; text-overflow: ellipsis; }
 
 /* 侧栏图标态：主面板与顶栏吃满释放出的宽度，搜索条随顶栏弹性铺开，不再留大片空位 */
 @media (min-width: 761px) {

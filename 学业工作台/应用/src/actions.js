@@ -479,6 +479,15 @@ function handleAction(el){
     stopSpeaking();
     return;
   }
+  if (action === 'toggle-speak') {
+    toggleSpeaking();
+    return;
+  }
+  if (action === 'recite-audio-toggle') {
+    const ui = window.WB && WB.reciteUi;
+    if (ui && ui.toggleAudio) ui.toggleAudio(el);
+    return;
+  }
   if (action === 'recite-pick') {
     const ui = window.WB && WB.reciteUi;
     if (ui) ui.pick(el);

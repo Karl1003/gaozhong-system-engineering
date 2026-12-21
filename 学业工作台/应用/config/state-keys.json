@@ -128,6 +128,15 @@
       "note": "空值表示浏览器默认音色；由设置 apply 写入，朗读条弹出层经 WBSettings.set 同步回总表"
     },
     {
+      "key": "wb-voice-en-v1",
+      "layer": "prefs",
+      "owner": "X-PRACTICE",
+      "format": "string",
+      "content": "英语必背朗读音色偏好",
+      "clearable": true,
+      "note": "英语必背本机朗读选择 English 语音时的记忆值；空值沿用默认英语音色"
+    },
+    {
       "key": "wb-voice-rate-v1",
       "layer": "prefs",
       "owner": "X-PRACTICE",

@@ -36,8 +36,8 @@
     <div class="page-head">
       <div>
         <div class="kicker">模型 · 化学 · 物理 · 生物</div>
-        <h1>微观粒子、晶体、生物结构与电场模型</h1>
-        <p class="sub">化学分子与晶体、物理 2.5D 电场与电势、生物膜 / DNA / 蛋白质 / 细胞器与细胞显微视野同页联动；配球棍、比例、棍状、叠层与电子式/结构式表示法；植物细胞、动物细胞、原核细胞可切换“示意 / 光镜 / 电镜 · 亚显微结构”，对应当考显微与亚显微辨析。拼分子练组成，反应组合看断键成键、电子转移与电荷偏移，元素周期表查 118 种元素的 Bohr 结构、常见化合物与反应。</p>
+        <h1>微观粒子、晶体、生物结构与场模型</h1>
+        <p class="sub">化学分子与晶体、物理 2.5D 电场与电势及气体分子动理论、生物膜 / DNA / 蛋白质 / 细胞器与细胞显微视野同页联动；配球棍、比例、棍状、叠层与电子式/结构式表示法；植物细胞、动物细胞、原核细胞可切换“示意 / 光镜 / 电镜 · 亚显微结构”，对应当考显微与亚显微辨析。拼分子练组成，反应组合看断键成键、电子转移与电荷偏移，元素周期表查 118 种元素的 Bohr 结构、常见化合物与反应；每个模型附“科学依据 · 模型边界”与可追溯来源。</p>
       </div>
       <div class="row" id="modelHeadActions"><button class="btn small" id="modelSave">保存到记录本</button><button class="btn" id="modelReset">复位视角</button></div>
     </div>
@@ -60,14 +60,14 @@
     <div class="model-groups" id="modelGroups" role="tablist" aria-label="模型分组">
       <button class="model-chip on" data-group="all">全部</button>
       <button class="model-chip" data-group="chem">化学 · 分子与晶体</button>
-      <button class="model-chip" data-group="phys">物理 · 电场与电势</button>
+      <button class="model-chip" data-group="phys">物理 · 电场与气体动理论</button>
       <button class="model-chip" data-group="bio">生物 · 微观结构</button>
     </div>
     <div class="grid g2">
       <div class="card">
         <div class="model-bar" id="modelChips"></div>
         <div class="canvas-wrap">
-          <canvas id="modelCanvas" aria-label="分子、晶体、生物或 2.5D 电场模型"></canvas>
+          <canvas id="modelCanvas" aria-label="分子、晶体、生物、2.5D 电场或气体分子动理论模型"></canvas>
           <div class="legend" id="modelLegend"></div>
         </div>
         <div class="model-bar" id="modelProjBar" style="margin-top:12px">
@@ -123,6 +123,7 @@
           <h3>观察要点</h3>
           <p class="note" id="modelWatch" style="margin:0"></p>
         </div>
+        <div class="card soft basis-card" id="modelBasisCard" style="margin-top:12px" hidden></div>
         <div class="card soft crystal-card" id="crystalCard" hidden>
           <div class="card-head" style="margin-bottom:6px"><h3 style="margin:0">晶体解析</h3><span class="pill" id="crystalPill">NaCl · 面心立方</span></div>
           <div class="crystal-stats" id="crystalStats">
@@ -299,6 +300,7 @@
 <script src="lab-v2.js"></script>
 <script src="lab-sci.js"></script>
 <script src="lab-scope.js"></script>
+<script src="lab-basis.js"></script>
 <script src="lab-app.js"></script>
 <script src="periodic-data.js"></script>
 <script src="periodic.js"></script>

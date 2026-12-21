@@ -1119,6 +1119,7 @@
       efield:{name:'点电荷的电场与电势',group:'phys',en:'Electric field and potential of a point charge',kind:'静电场 · 2.5D 空间模型',geometry:'以点电荷为中心的球对称三维电场',polarity:'正电荷向外 / 负电荷向内',bondType:'库仑场（E = kQ/r²，φ = kQ/r）',note:'点电荷的电场沿半径方向、球对称分布：正电荷电场向外、电势为正且随距离降低；负电荷电场向内、电势为负并随距离趋近 0。等势面是以点电荷为球心的球面（投影为同心圆），图中地板网格与 X/Y/Z 轴标出三维空间。',watch:'E = kQ/r²，φ = kQ/r（k = 9.0×10⁹ N·m²/C²）；试探电荷受力 F = q₀E（同号相斥、异号相吸），电势能 Ep = q₀φ。拖动空白处旋转三维视角，滚轮缩放，按住黄色探针拖动读数。',custom:'efield',probe:[0.55,-0.25],srx:0.34,sry:-0.55,params:[{key:'q',label:'场源电荷 Q',min:-6,max:6,step:0.5,value:2,unit:'nC',signed:true},{key:'q0',label:'试探电荷 q₀',min:-2,max:2,step:0.5,value:1,unit:'nC',signed:true},{key:'showEq',label:'显示等势面',type:'check',value:true}],legend:['红：正电荷 · 蓝：负电荷 · 黄：探针与 E','粉：受力 F · 紫虚线：等势面'],terms:[{zh:'电场强度',en:'electric field strength',note:'E=F/q，矢量，方向为正电荷受力方向；点电荷场 E=kQ/r²。'},{zh:'电势',en:'electric potential',note:'φ=Ep/q，标量；点电荷场 φ=kQ/r，正电荷周围为正、负电荷周围为负。'},{zh:'等势面',en:'equipotential surface',note:'电势相等的点构成的面；沿电场线方向电势逐渐降低，等势面与电场线垂直。'},{zh:'电场线',en:'electric field line',note:'为描述电场人为画出的曲线，疏密表示场强大小，切线方向表示场强方向。'},{zh:'电势能',en:'electric potential energy',note:'Ep=qφ，标量；电场力做正功电势能减少，做负功电势能增加。'},{zh:'试探电荷',en:'test charge',note:'电量很小的点电荷，用来探测电场；所受电场力 F=q₀E。'}]},
       cap:{name:'平行板电容器中的匀强电场',group:'phys',en:'Uniform electric field in a parallel-plate capacitor',kind:'匀强电场 · 2.5D 空间模型',geometry:'两平行金属板之间的三维板间区域',polarity:'左板高电势、右板低电势',bondType:'匀强电场（E = U/d）',note:'两平行金属板间形成匀强电场：电场线由带正电的极板指向带负电的极板，等势面与极板平行且等间距（紫色半透明面），板间电势沿电场线方向均匀降低；板外为非匀强区。',watch:'E = U/d：增大电压 U 或减小板间距 d 都会使场强 E 增大；板间某点电势 φ = U·(d−x)/d（以负极板为零势面），板外为非匀强区。拖动空白处旋转三维视角，滚轮缩放，按住黄色探针拖动读数。',custom:'cap',probe:[0.1,-0.08],srx:0.3,sry:-0.62,params:[{key:'u',label:'电压 U',min:2,max:12,step:1,value:6,unit:'V'},{key:'d',label:'板间距 d',min:1,max:4,step:0.5,value:2,unit:'cm'}],legend:['红板 +U · 蓝板 0 V · 紫面：等势面','绿箭头：电场线 · 黄球：探针'],terms:[{zh:'匀强电场',en:'uniform electric field',note:'各点场强大小相等、方向相同的电场，电场线是等间距的平行直线。'},{zh:'电势差',en:'potential difference',note:'U=Ed（匀强电场），沿电场线方向电势降低。'},{zh:'电容',en:'capacitance',note:'C=Q/U，形容电容器容纳电荷的本领；平行板电容器 C=εS/(4πkd)。'},{zh:'电势能',en:'electric potential energy',note:'Ep=qφ；正电荷在电势高处电势能大，负电荷相反。'}]},
       deflect:{name:'带电粒子在匀强电场中的偏转',group:'phys',en:'Deflection of a charged particle in a uniform electric field',kind:'偏转电场 · 2.5D 空间模型',geometry:'两平行极板间的偏转电场与粒子轨迹',polarity:'上板高电势（红）、下板低电势（蓝）',bondType:'类平抛运动（a = eU₂/(md)）',note:'电子经加速电压 U₁ 加速后以 v₀ 垂直进入偏转电场；板间只受竖直方向电场力，做类平抛运动：沿板方向匀速，垂直板方向初速度为 0 的匀加速。纵向位移按比例放大显示。',watch:'qU₁ = ½mv₀²；a = eU₂/(md)；t = L/v₀；偏转位移 y = U₂L²/(4U₁d)；偏转角 tanθ = U₂L/(2U₁d)。增大 U₂ 或减小 U₁、d 都会使偏转增大；若 y > d/2 则打在极板上。',custom:'deflect',srx:0.32,sry:-0.52,params:[{key:'u1',label:'加速电压 U₁',min:200,max:2000,step:100,value:800,unit:'V'},{key:'u2',label:'偏转电压 U₂',min:10,max:200,step:10,value:80,unit:'V'},{key:'len',label:'板长 L',min:2,max:8,step:1,value:4,unit:'cm'},{key:'d',label:'板间距 d',min:1,max:4,step:0.5,value:2,unit:'cm'}],legend:['红板 + · 蓝板 − · 绿箭头：偏转电场','青线：电子轨迹 · 黄虚线：出射方向'],terms:[{zh:'带电粒子的加速',en:'acceleration of a charged particle',note:'qU=½mv²，电场力做功等于动能变化；v₀=√(2qU/m)。'},{zh:'类平抛运动',en:'projectile-like motion in a uniform field',note:'初速度与受力方向垂直：沿初速度方向匀速，沿受力方向匀加速。'},{zh:'偏转位移',en:'deflection displacement',note:'y=qUL²/(2mv₀²d)=U₂L²/(4U₁d)（由 qU₁=½mv₀² 代入）。'},{zh:'偏转角',en:'deflection angle',note:'tanθ=v_y/v₀=qUL/(mv₀²d)=U₂L/(2U₁d)；出射速度反向延长线过板长中点。'}]},
+      kinetic:{name:'气体分子动理论 · 压强与温度',group:'phys',en:'Kinetic molecular theory · pressure and temperature (He)',kind:'气体动理论 · 微观统计模型',geometry:'二维投影粒子盒 + 三维 Maxwell–Boltzmann 速率分布',polarity:'理想气体（氦 He，M = 4.00 g·mol⁻¹）',bondType:'弹性碰撞（理想气体，忽略分子间作用力）',note:'理想气体分子做无规则热运动：压强来自分子与器壁的弹性碰撞，平均平动动能与热力学温度成正比。画布显示 He 粒子在正方形视窗内的二维投影与等质量弹性碰撞；速率分布按三维 Maxwell–Boltzmann 解析式绘制。宏观压强按 p = nRT/V 计算，n = N × 5.00×10⁻⁴ mol，N 为视觉采样粒子数。',watch:'升高温度 T：分子平均动能增大，v_rms = √(3RT/M) 增大，速率分布峰值右移并变宽；等温减小体积 V：压强 p 增大、壁碰撞更频繁，但平均速率不变；增加粒子数 N：n 增大，压强正比增大。图中速度按比例缩放，读数使用真实 SI 值。',custom:'kinetic',animated:true,params:[{key:'T',label:'温度 T',min:100,max:900,step:10,value:300,unit:'K'},{key:'V',label:'体积 V',min:1,max:3,step:0.1,value:2,unit:'L'},{key:'N',label:'粒子数 N',min:20,max:100,step:5,value:60,unit:'个',signed:false},{key:'showVec',label:'显示速度矢量',type:'check',value:true},{key:'showDist',label:'显示速率分布',type:'check',value:true}],legend:['浅蓝点：He 代表粒子 · 黄闪：器壁弹性碰撞','箭头：速度矢量（示意）· 曲线：三维速率分布（解析）'],terms:[{zh:'理想气体',en:'ideal gas',note:'分子体积与分子间相互作用可忽略、满足 pV = nRT 的气体模型；低压高温时真实气体近似符合。'},{zh:'分子动理论',en:'kinetic molecular theory',note:'用大量分子的无规则运动与弹性碰撞解释压强、温度等宏观性质的理论。'},{zh:'麦克斯韦-玻尔兹曼速率分布',en:'Maxwell–Boltzmann speed distribution',note:'平衡态理想气体分子速率服从的统计分布；温度升高时峰值右移且分布变宽。'},{zh:'方均根速率',en:'root-mean-square speed',note:'v_rms = √(3RT/M)，描述分子速率平方的平均值的平方根；同温下摩尔质量越小越大。'},{zh:'热力学温度',en:'thermodynamic temperature',note:'以开尔文（K）为单位的绝对温度，T = t + 273.15；理想气体公式中必须使用 K。'},{zh:'弹性碰撞',en:'elastic collision',note:'碰撞前后总动能不变的碰撞；理想气体分子之间及分子与器壁的碰撞按弹性碰撞处理。'}]},
       mito:{name:'线粒体（有氧呼吸场所）',group:'bio',en:'Mitochondrion',kind:'细胞器结构',geometry:'双层膜细胞器（内膜折叠成嵴）',polarity:'有氧呼吸的主要场所',bondType:'磷脂双分子层（外膜 · 内膜）',note:'线粒体由双层膜包被：外膜平整，内膜向内折叠形成嵴，嵴增大了内膜面积；内部为线粒体基质，含有少量 DNA、RNA 和核糖体。',watch:'有氧呼吸第二阶段在线粒体基质进行，第三阶段在线粒体内膜上进行；线粒体普遍存在于真核细胞中。',custom:'mito',legend:['外膜 · 内膜（嵴）· 基质','双层膜细胞器'],terms:[{zh:'线粒体',en:'mitochondrion',note:'真核细胞中进行有氧呼吸的主要场所，双层膜细胞器。'},{zh:'嵴',en:'cristae',note:'线粒体内膜向内折叠形成的褶皱，增大了内膜面积。'},{zh:'线粒体基质',en:'mitochondrial matrix',note:'内膜包围的腔内液体，含与丙酮酸和水反应相关的酶。'},{zh:'有氧呼吸',en:'aerobic respiration',note:'细胞在氧的参与下，通过多种酶的催化，把葡萄糖彻底氧化分解成 CO₂ 和 H₂O 并释放大量能量的过程。'}]}
     };
     
@@ -1374,7 +1375,7 @@
       model.params={}; model.probe=models[k].probe?models[k].probe.slice():null;
       model.srx=models[k].srx!==undefined?models[k].srx:0; model.sry=models[k].sry!==undefined?models[k].sry:0;
       if(model.spin){ model.spin=false; $('#modelSpin').classList.remove('primary'); cancelAnimationFrame(model.raf); }
-      model.t=0; model._bt=0;
+      model.t=0; model._bt=0; model._dt=0; model._kin=null;
       if(model.bioRaf){ cancelAnimationFrame(model.bioRaf); model.bioRaf=0; }
       $('#modelZoom').value='1';
       $('#modelAngle').textContent='显示键角/键长';
@@ -1424,7 +1425,8 @@
       so2:['O=S=O','SO2','SO₂','sulfur dioxide','二氧化硫'],
       bf3:['FB(F)F','B(F)(F)F','BF3','BF₃','boron trifluoride','三氟化硼'],
       diamond:['diamond','金刚石','金刚石晶体','金刚石（结构片段）','diamond cubic','金刚石晶胞'],
-      nacl:['[Na+].[Cl-]','[Na+][Cl-]','NaCl','nacl','sodium chloride','氯化钠','氯化钠晶体']
+      nacl:['[Na+].[Cl-]','[Na+][Cl-]','NaCl','nacl','sodium chloride','氯化钠','氯化钠晶体'],
+      kinetic:['气体分子动理论','气体动理论','气体压强','kinetic theory','kinetic molecular theory','gas properties','ideal gas','理想气体','压强与温度']
     };
     function bindSmilesCopy(root){
       if(!root) return;
@@ -1546,6 +1548,21 @@
       $('#modelProjBar').style.display=m.custom?'none':'flex';
       syncRepUI();
       syncScopeUI();
+      var hc=$('#modelCanvasHint');
+      if(hc){
+        if(model.key==='kinetic'){
+          if(!hc.dataset.generalHint) hc.dataset.generalHint=hc.innerHTML;
+          hc.innerHTML='<b>气体动理论</b>：拖动下方 T / V / N 观察压强、平均速率、壁碰撞与速率分布；勾选可显示速度矢量与分布曲线。';
+          var lgk=$('#modelLegend'); if(lgk) lgk.style.display='none';
+        }else if(hc.dataset.generalHint){
+          hc.innerHTML=hc.dataset.generalHint; delete hc.dataset.generalHint;
+        }
+      }
+      var bc=$('#modelBasisCard');
+      if(bc){
+        var bh=window.LabBasis?window.LabBasis.renderModel(model.key):'';
+        bc.innerHTML=bh; bc.hidden=!bh;
+      }
       var ph=$('#modelParams');
       if(m.params&&m.params.length){
         ph.innerHTML=m.params.map(function(p){
@@ -1555,9 +1572,11 @@
         }).join('');
         ph.hidden=false;
       }else{ ph.hidden=true; ph.innerHTML=''; }
-      $('#modelBondNote').innerHTML=m.group==='phys'
+      $('#modelBondNote').innerHTML=m.custom==='kinetic'
+        ? '<i class="dot" style="background:#7fd3ff"></i>浅蓝点：He 代表粒子&nbsp;&nbsp;<i class="dot" style="background:#ffd166"></i>黄闪：器壁弹性碰撞&nbsp;&nbsp;曲线：三维 Maxwell–Boltzmann 速率分布（解析）'
+        : (m.group==='phys'
         ? '<i class="dot" style="background:#7ee787"></i>实线带箭头：电场线&nbsp;&nbsp;<i class="dot" style="background:#a78bfa"></i>紫色虚线/面：等势面&nbsp;&nbsp;<i class="dot" style="background:#ffd166"></i>黄球：探针（按住拖动）&nbsp;&nbsp;空白处拖动旋转 · 滚轮缩放'
-        : (m.group==='bio'?'键型与相互作用见信息卡“键型”一栏（氢键、磷酸二酯键、肽键、高能磷酸键等）。':'<i class="dot" style="background:#8b9bb0"></i>共价键（原子间共用电子对）&nbsp;&nbsp;<i class="dot" style="background:#e0a84f"></i>离子键（阴阳离子间静电作用，示意为虚线感）');
+        : (m.group==='bio'?'键型与相互作用见信息卡“键型”一栏（氢键、磷酸二酯键、肽键、高能磷酸键等）。':'<i class="dot" style="background:#8b9bb0"></i>共价键（原子间共用电子对）&nbsp;&nbsp;<i class="dot" style="background:#e0a84f"></i>离子键（阴阳离子间静电作用，示意为虚线感）'));
     }
     function rotPt(p){
       var cy=Math.cos(model.ry), sy=Math.sin(model.ry), cx=Math.cos(model.rx), sx=Math.sin(model.rx);
@@ -2477,10 +2496,217 @@
       });
       ctx.restore();
     }
+    function kinGauss(){
+      var u=0,v=0;
+      while(!u) u=Math.random();
+      while(!v) v=Math.random();
+      return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);
+    }
+    function kinMB(v,T){
+      var M=0.004,R=8.314,a=M/(2*R*T);
+      return 4*Math.PI*Math.pow(a/Math.PI,1.5)*v*v*Math.exp(-a*v*v);
+    }
+    function drawKinChart(ctx,x,y,cw,ch,T,vp,vr,small,showDist){
+      ctx.save();
+      var bg=ctx.createLinearGradient(x,y,x,y+ch);
+      bg.addColorStop(0,'rgba(15,30,48,.86)'); bg.addColorStop(1,'rgba(8,16,27,.9)');
+      ctx.fillStyle=bg; ctx.strokeStyle='rgba(127,211,255,.24)'; ctx.lineWidth=1;
+      ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(x,y,cw,ch,8); else ctx.rect(x,y,cw,ch); ctx.fill(); ctx.stroke();
+      ctx.textAlign='left'; ctx.textBaseline='alphabetic'; ctx.fillStyle='#a9c4df';
+      ctx.font=(small?'9.5px ':'10.5px ')+'"Microsoft YaHei",sans-serif';
+      ctx.fillText(small?'速率分布 f(v)':'速率分布 f(v) · 三维 Maxwell–Boltzmann',x+8,y+14);
+      var gx=x+9, gy=y+22, gw=cw-18, gh=ch-(small?33:37);
+      if(!showDist){
+        ctx.fillStyle='#7f94ad'; ctx.font=(small?'9.5px ':'11px ')+'"Microsoft YaHei",sans-serif'; ctx.textAlign='center';
+        ctx.fillText('已隐藏 · 勾选“显示速率分布”恢复',gx+gw/2,gy+gh/2);
+        ctx.restore(); return;
+      }
+      var xMax=4000, i;
+      ctx.strokeStyle='rgba(143,176,210,.45)'; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(gx,gy); ctx.lineTo(gx,gy+gh); ctx.lineTo(gx+gw,gy+gh); ctx.stroke();
+      var ticks=small?[0,2000,4000]:[0,1000,2000,3000,4000];
+      ctx.font=(small?'8.8px ':'9.5px ')+'"Microsoft YaHei",sans-serif'; ctx.fillStyle='#7f94ad'; ctx.textAlign='center';
+      ticks.forEach(function(tk){
+        var tx=gx+tk/xMax*gw;
+        ctx.strokeStyle='rgba(143,176,210,.16)'; ctx.beginPath(); ctx.moveTo(tx,gy); ctx.lineTo(tx,gy+gh); ctx.stroke();
+        ctx.fillText(String(tk),tx,gy+gh+11);
+      });
+      ctx.save();
+      ctx.beginPath(); ctx.rect(gx,gy,gw,gh); ctx.clip();
+      var vals=[], fmax=0, samples=110;
+      for(i=0;i<=samples;i++){ var vv=xMax*i/samples, ff=kinMB(vv,T); vals.push(ff); if(ff>fmax) fmax=ff; }
+      ctx.beginPath();
+      for(i=0;i<=samples;i++){
+        var vx=gx+xMax*i/samples/xMax*gw, vy=gy+gh-(fmax?vals[i]/fmax:0)*(gh-5);
+        if(i===0) ctx.moveTo(vx,vy); else ctx.lineTo(vx,vy);
+      }
+      var fill=ctx.createLinearGradient(0,gy,0,gy+gh);
+      fill.addColorStop(0,'rgba(127,211,255,.28)'); fill.addColorStop(1,'rgba(127,211,255,.02)');
+      ctx.lineTo(gx+gw,gy+gh); ctx.lineTo(gx,gy+gh); ctx.closePath(); ctx.fillStyle=fill; ctx.fill();
+      ctx.beginPath();
+      for(i=0;i<=samples;i++){
+        var vx2=gx+xMax*i/samples/xMax*gw, vy2=gy+gh-(fmax?vals[i]/fmax:0)*(gh-5);
+        if(i===0) ctx.moveTo(vx2,vy2); else ctx.lineTo(vx2,vy2);
+      }
+      ctx.strokeStyle='#7fd3ff'; ctx.lineWidth=1.8; ctx.stroke();
+      var xp=gx+Math.min(1,vp/xMax)*gw, xr=gx+Math.min(1,vr/xMax)*gw;
+      ctx.setLineDash([3,3]); ctx.lineWidth=1.2;
+      ctx.strokeStyle='rgba(255,209,102,.9)'; ctx.beginPath(); ctx.moveTo(xp,gy); ctx.lineTo(xp,gy+gh); ctx.stroke();
+      ctx.strokeStyle='rgba(255,138,122,.9)'; ctx.beginPath(); ctx.moveTo(xr,gy); ctx.lineTo(xr,gy+gh); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+      ctx.textAlign='left'; ctx.font=(small?'8.5px ':'9.3px ')+'"Microsoft YaHei",sans-serif';
+      ctx.fillStyle='#ffd166'; ctx.fillText('v_p',Math.min(gx+gw-14,xp+3),gy+9);
+      ctx.fillStyle='#ff8a7a'; ctx.fillText('v_rms',Math.min(gx+gw-24,xr+3),gy+20);
+      ctx.fillStyle='#7f94ad'; ctx.textAlign='right'; ctx.font=(small?'8.5px ':'9.3px ')+'"Microsoft YaHei",sans-serif';
+      ctx.fillText('m·s⁻¹',x+cw-8,y+14);
+      ctx.restore();
+    }
+    function drawKinetic(ctx,w,h){
+      var T=model.params.T!==undefined?+model.params.T:300;
+      var V=model.params.V!==undefined?+model.params.V:2;
+      var N=Math.round(model.params.N!==undefined?+model.params.N:60);
+      T=Math.max(100,Math.min(900,T)); V=Math.max(1,Math.min(3,V)); N=Math.max(20,Math.min(100,N));
+      var showVec=model.params.showVec!==false, showDist=model.params.showDist!==false;
+      var st=model._kin;
+      if(!st) st=model._kin={p:[],wall:[],T:T,V:V,N:0};
+      var sig=0.22*Math.sqrt(T/300);
+      if(st.T!==T){
+        if(st.p.length){ var sc=Math.sqrt(T/st.T); st.p.forEach(function(q){ q.vx*=sc; q.vy*=sc; }); }
+        st.T=T;
+      }
+      if(st.N!==N){
+        if(N<st.N) st.p.length=N;
+        while(st.p.length<N){
+          var q={x:Math.random(),y:Math.random(),vx:kinGauss()*sig,vy:kinGauss()*sig};
+          st.p.push(q);
+        }
+        st.N=N;
+      }
+      st.V=V;
+      var small=w<540, pad=small?12:20, top=small?34:44, footH=small?30:22;
+      var availH=h-top-footH-4;
+      var side=Math.max(120,Math.min(w*0.50,availH));
+      var bx=pad+(small?2:8), by=top+Math.max(0,(availH-side)/2-2);
+      var pr=small?2.0:2.6, rN=pr/side;
+      var tnow=model.t||0;
+      var dt=Math.min(0.045,model._dt||0.016);
+      var i,j,p=st.p;
+      for(i=0;i<p.length;i++){
+        var a=p[i];
+        a.x+=a.vx*dt; a.y+=a.vy*dt;
+        if(a.x<rN){ a.x=rN; if(a.vx<0){ a.vx=-a.vx; st.wall.push({s:0,u:a.y,t:tnow}); } }
+        else if(a.x>1-rN){ a.x=1-rN; if(a.vx>0){ a.vx=-a.vx; st.wall.push({s:1,u:a.y,t:tnow}); } }
+        if(a.y<rN){ a.y=rN; if(a.vy<0){ a.vy=-a.vy; st.wall.push({s:2,u:a.x,t:tnow}); } }
+        else if(a.y>1-rN){ a.y=1-rN; if(a.vy>0){ a.vy=-a.vy; st.wall.push({s:3,u:a.x,t:tnow}); } }
+      }
+      var diam=rN*2;
+      for(i=0;i<p.length;i++) for(j=i+1;j<p.length;j++){
+        var pa=p[i], pb=p[j], dx=pb.x-pa.x, dy=pb.y-pa.y, d2=dx*dx+dy*dy;
+        if(d2>1e-12 && d2<diam*diam){
+          var d=Math.sqrt(d2), nx=dx/d, ny=dy/d;
+          var vn=(pb.vx-pa.vx)*nx+(pb.vy-pa.vy)*ny;
+          if(vn<0){ pa.vx+=vn*nx; pa.vy+=vn*ny; pb.vx-=vn*nx; pb.vy-=vn*ny; }
+          var push=(diam-d)*0.5;
+          pa.x-=nx*push; pa.y-=ny*push; pb.x+=nx*push; pb.y+=ny*push;
+        }
+      }
+      for(i=0;i<p.length;i++){
+        var pc=p[i]; pc.x=Math.max(rN,Math.min(1-rN,pc.x)); pc.y=Math.max(rN,Math.min(1-rN,pc.y));
+      }
+      while(st.wall.length && tnow-st.wall[0].t>0.45) st.wall.shift();
+      var R=8.314, M=0.004, n=N*5e-4;
+      var pVal=n*R*T/V, vr=Math.sqrt(3*R*T/M), vmean=Math.sqrt(8*R*T/(Math.PI*M)), vp=Math.sqrt(2*R*T/M);
+      var vmeanNorm=0.22*Math.sqrt(T/300)*Math.sqrt(Math.PI/2);
+      var rate=Math.round(4*N*vmeanNorm/(Math.PI*Math.sqrt(V/3)));
+      ctx.save();
+      var bg=ctx.createLinearGradient(0,0,0,h); bg.addColorStop(0,'#0b1420'); bg.addColorStop(1,'#070c13');
+      ctx.fillStyle=bg; ctx.fillRect(0,0,w,h);
+      ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+      ctx.fillStyle='#e8f2ff'; ctx.font=(small?'600 12.5px ':'600 15px ')+'"Microsoft YaHei",sans-serif';
+      ctx.fillText('气体分子动理论 · 压强与温度（He，二维投影）',pad,small?17:22);
+      ctx.fillStyle='#8fa8c4'; ctx.font=(small?'9.8px ':'11.5px ')+'"Microsoft YaHei",sans-serif';
+      ctx.fillText(small?'p = nRT/V · v_rms = √(3RT/M) · 三维 Maxwell–Boltzmann 分布':'p = nRT/V · v_rms = √(3RT/M) · 平均平动动能 ∝ T · 速率分布为三维 Maxwell–Boltzmann 解析曲线',pad,small?31:38);
+      var boxBg=ctx.createLinearGradient(bx,by,bx+side,by+side);
+      boxBg.addColorStop(0,'rgba(20,44,68,.88)'); boxBg.addColorStop(1,'rgba(8,18,30,.94)');
+      ctx.fillStyle=boxBg; ctx.strokeStyle='rgba(127,211,255,.5)'; ctx.lineWidth=1.5;
+      ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(bx,by,side,side,8); else ctx.rect(bx,by,side,side); ctx.fill(); ctx.stroke();
+      ctx.save(); ctx.strokeStyle='rgba(127,211,255,.07)'; ctx.lineWidth=1;
+      for(i=1;i<6;i++){
+        ctx.beginPath(); ctx.moveTo(bx+side*i/6,by+1); ctx.lineTo(bx+side*i/6,by+side-1); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(bx+1,by+side*i/6); ctx.lineTo(bx+side-1,by+side*i/6); ctx.stroke();
+      }
+      ctx.restore();
+      for(i=0;i<p.length;i++){
+        var q2=p[i], X=bx+q2.x*side, Y=by+q2.y*side;
+        ctx.strokeStyle='rgba(127,211,255,.22)'; ctx.lineWidth=1;
+        ctx.beginPath(); ctx.moveTo(X-q2.vx*side*0.04,Y-q2.vy*side*0.04); ctx.lineTo(X,Y); ctx.stroke();
+        if(showVec){
+          var vxPx=q2.vx*side*0.13, vyPx=q2.vy*side*0.13;
+          if(vxPx*vxPx+vyPx*vyPx>6){
+            var ex=X+vxPx, ey=Y+vyPx, ang=Math.atan2(vyPx,vxPx);
+            ctx.strokeStyle='rgba(255,209,102,.56)'; ctx.lineWidth=1;
+            ctx.beginPath(); ctx.moveTo(X,Y); ctx.lineTo(ex,ey); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ex,ey); ctx.lineTo(ex-4*Math.cos(ang-0.5),ey-4*Math.sin(ang-0.5)); ctx.lineTo(ex-4*Math.cos(ang+0.5),ey-4*Math.sin(ang+0.5)); ctx.closePath(); ctx.fillStyle='rgba(255,209,102,.62)'; ctx.fill();
+          }
+        }
+        ctx.beginPath(); ctx.arc(X,Y,pr,0,Math.PI*2); ctx.fillStyle='#7fd3ff'; ctx.fill();
+        ctx.strokeStyle='rgba(230,247,255,.76)'; ctx.lineWidth=0.8; ctx.stroke();
+      }
+      st.wall.forEach(function(wf){
+        var age=tnow-wf.t; if(age<0||age>0.45) return;
+        var al=Math.max(0,1-age/0.45), len=side*0.055;
+        var u=(wf.s===2||wf.s===3)?bx+wf.u*side:by+wf.u*side;
+        ctx.strokeStyle='rgba(255,209,102,'+al.toFixed(3)+')'; ctx.lineWidth=3.2; ctx.lineCap='round';
+        ctx.beginPath();
+        if(wf.s===0){ ctx.moveTo(bx,Math.max(by+4,u-len)); ctx.lineTo(bx,Math.min(by+side-4,u+len)); }
+        else if(wf.s===1){ ctx.moveTo(bx+side,Math.max(by+4,u-len)); ctx.lineTo(bx+side,Math.min(by+side-4,u+len)); }
+        else if(wf.s===2){ ctx.moveTo(Math.max(bx+4,u-len),by); ctx.lineTo(Math.min(bx+side-4,u+len),by); }
+        else { ctx.moveTo(Math.max(bx+4,u-len),by+side); ctx.lineTo(Math.min(bx+side-4,u+len),by+side); }
+        ctx.stroke();
+      });
+      var lf=(small?'9px ':'10px ')+'"Microsoft YaHei",sans-serif';
+      ctx.font=lf; ctx.textAlign='left';
+      var l1='He · 理想气体', l2='T = '+Math.round(T)+' K', l3='V = '+V.toFixed(1)+' L';
+      var lw=Math.max(ctx.measureText(l1).width,ctx.measureText(l2).width)+12;
+      ctx.fillStyle='rgba(8,18,30,.78)'; ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(bx+5,by+4,lw,small?27:30,5); else ctx.rect(bx+5,by+4,lw,small?27:30); ctx.fill();
+      ctx.fillStyle='rgba(214,234,252,.86)'; ctx.fillText(l1,bx+11,by+15); ctx.fillText(l2,bx+11,by+27);
+      var vw=ctx.measureText(l3).width+12;
+      ctx.fillStyle='rgba(8,18,30,.78)'; ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(bx+side-vw-5,by+side-22,vw,18,5); else ctx.rect(bx+side-vw-5,by+side-22,vw,18); ctx.fill();
+      ctx.fillStyle='rgba(214,234,252,.86)'; ctx.fillText(l3,bx+side-vw+1,by+side-8);
+      var rx0=bx+side+(small?12:22), rw=Math.max(96,w-rx0-pad);
+      var chartH=small?84:130;
+      drawKinChart(ctx,rx0,by,rw,chartH,T,vp,vr,small,showDist);
+      var sy0=by+chartH+8, sh=Math.max(small?132:110,h-footH-sy0-2);
+      ctx.fillStyle='rgba(10,21,34,.62)'; ctx.strokeStyle='rgba(127,211,255,.18)'; ctx.lineWidth=1;
+      ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(rx0,sy0,rw,sh,8); else ctx.rect(rx0,sy0,rw,sh); ctx.fill(); ctx.stroke();
+      ctx.textAlign='left'; ctx.fillStyle='#a9c4df'; ctx.font=(small?'9.5px ':'10.5px ')+'"Microsoft YaHei",sans-serif';
+      ctx.fillText('状态与读数 · State',rx0+8,sy0+14);
+      var rows=small?[['p',pVal.toFixed(2)+' kPa'],['v_rms',Math.round(vr)+' m·s⁻¹'],['v̄',Math.round(vmean)+' m·s⁻¹'],['v_p',Math.round(vp)+' m·s⁻¹'],['n',n.toFixed(4)+' mol'],['pV/nRT',(pVal*V/(n*R*T)).toFixed(3)],['壁碰撞',rate+' 次·s⁻¹*']]:[['p = nRT/V',pVal.toFixed(2)+' kPa'],['v_rms = √(3RT/M)',Math.round(vr)+' m·s⁻¹'],['v̄ = √(8RT/πM)',Math.round(vmean)+' m·s⁻¹'],['v_p = √(2RT/M)',Math.round(vp)+' m·s⁻¹'],['n = N × 5.00×10⁻⁴',n.toFixed(4)+' mol'],['pV/(nRT) 校验',(pVal*V/(n*R*T)).toFixed(3)],['壁碰撞频率（示意）',rate+' 次·s⁻¹']];
+      var rowH=Math.min(small?17:25,(sh-28)/rows.length);
+      for(i=0;i<rows.length;i++){
+        var ry=sy0+28+i*rowH;
+        if(i%2===0){ ctx.fillStyle='rgba(127,211,255,.04)'; ctx.fillRect(rx0+5,ry-8,rw-10,rowH-1); }
+        ctx.textAlign='left'; ctx.fillStyle='#8fa8c4'; ctx.font=(small?'9.3px ':'10.8px ')+'"Microsoft YaHei",sans-serif';
+        ctx.fillText(rows[i][0],rx0+8,ry);
+        ctx.textAlign='right'; ctx.fillStyle='#e8f2ff'; ctx.font=(small?'600 9.5px ':'600 11px ')+'"Microsoft YaHei",sans-serif';
+        ctx.fillText(rows[i][1],rx0+rw-8,ry);
+      }
+      ctx.textAlign='left';
+      if(small){
+        ctx.fillStyle='#7f94ad'; ctx.font='8.8px "Microsoft YaHei",sans-serif';
+        ctx.fillText('1 粒子 = 5.00×10⁻⁴ mol He · 画布为二维投影',pad,h-19);
+        ctx.fillText('屏幕速度按比例缩放 · 读数按真实 SI 值 · *壁碰撞为示意',pad,h-7);
+      }else{
+        ctx.fillStyle='#7f94ad'; ctx.font='10px "Microsoft YaHei",sans-serif';
+        ctx.fillText('1 粒子 = 5.00×10⁻⁴ mol He · 画布为二维投影 · 屏幕速度按比例缩放；读数按真实 SI 值',pad,h-8);
+      }
+      ctx.restore();
+    }
     function drawModel(){
       if(!$('#view-model').classList.contains('on')) return;
       var m0=models[model.key];
-      if(m0 && m0.group==='bio' && m0.custom){
+      if(m0 && m0.custom && (m0.group==='bio' || m0.animated)){
         if(!model.bioRaf){ model._bt=0; model.bioRaf=requestAnimationFrame(bioLoop); }
       }else if(model.bioRaf){ cancelAnimationFrame(model.bioRaf); model.bioRaf=0; }
       var size=fitCanvas(mCanvas), w=size.w, h=size.h, ctx=mCtx;
@@ -2491,6 +2717,7 @@
         window.LabScope.draw(ctx,w,h,model.key,model.scope,model.t||0,{small:w<560,zoom:model.scopeZoom||1,panX:model.scopePanX||0,panY:model.scopePanY||0,pick:model.scopePick?model.scopePick.id:null});
         return;
       }
+      if(m.custom==='kinetic'){ drawKinetic(ctx,w,h); return; }
       if(m.custom==='membrane'){ drawMembrane(ctx,w,h); return; }
       if(m.custom==='dna'){ drawDna(ctx,w,h); return; }
       if(m.custom==='enzyme'){ drawEnzyme(ctx,w,h); return; }
@@ -2753,12 +2980,13 @@
     }
     function bioLoop(ts){
       var mk=models[model.key];
-      if(!mk || mk.group!=='bio' || !mk.custom || !$('#view-model').classList.contains('on') || document.hidden){
-        model.bioRaf=0; model._bt=0; return;
+      if(!mk || !mk.custom || (mk.group!=='bio' && !mk.animated) || !$('#view-model').classList.contains('on') || document.hidden){
+        model.bioRaf=0; model._bt=0; model._dt=0; return;
       }
       if(!model._bt) model._bt=ts;
-      var dt=Math.min(80,Math.max(0,ts-model._bt)); model._bt=ts;
-      model.t=(model.t||0)+dt/1000;
+      var ms=Math.min(80,Math.max(0,ts-model._bt)); model._bt=ts;
+      model._dt=ms/1000;
+      model.t=(model.t||0)+model._dt;
       drawModel();
       model.bioRaf=requestAnimationFrame(bioLoop);
     }
@@ -2840,11 +3068,13 @@
     }
     $('#modelReset').addEventListener('click',function(){
       var mk=models[model.key];
-      if(mk.probe){
+      if(mk.params&&mk.params.length){
         (mk.params||[]).forEach(function(p){ model.params[p.key]=p.value; });
-        model.probe=mk.probe.slice();
-        (mk.params||[]).forEach(function(p){ var el=document.querySelector('#modelParams [data-pkey="'+p.key+'"]'); if(el){ if(p.type==='check') el.checked=!!p.value; else el.value=p.value; var o=document.querySelector('#modelParams [data-pout="'+p.key+'"]'); if(o) o.textContent=fmtParam(p,p.value); } });
-        resetView(); syncModelInfo(); return;
+        var phEl=$('#modelParams');
+        (mk.params||[]).forEach(function(p){ var el=phEl.querySelector('[data-pkey="'+p.key+'"]'); if(el){ if(p.type==='check') el.checked=!!p.value; else el.value=p.value; var o=phEl.querySelector('[data-pout="'+p.key+'"]'); if(o) o.textContent=fmtParam(p,p.value); } });
+        if(mk.probe) model.probe=mk.probe.slice();
+        if(mk.custom==='kinetic') model._kin=null;
+        resetView(); drawModel(); return;
       }
       resetView();
     });

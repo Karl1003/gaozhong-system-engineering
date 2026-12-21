@@ -160,3 +160,12 @@ html[data-lab-embedded] .tabs{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflo
 html[data-lab-embedded] .tabs::-webkit-scrollbar{display:none}
 html[data-lab-embedded] .tab{flex:0 0 auto;white-space:nowrap}
 html[data-lab-embedded] .top-in>.btn,html[data-lab-embedded] .top-in>.lab-base-btn{flex:0 0 auto;white-space:nowrap}
+
+/* 总览首屏只留一句主说明；长说明收进第二层折叠 */
+.v2-hero-more{margin:8px 0 0;max-width:760px;color:var(--muted);font-size:12.5px;line-height:1.7}
+.v2-hero-more summary{cursor:pointer;width:max-content;max-width:100%;color:var(--acc);font-size:12.5px;font-weight:600;list-style:none;padding:2px 0}
+.v2-hero-more summary::-webkit-details-marker{display:none}
+.v2-hero-more summary::after{content:" +";font-family:var(--mono);font-size:12px}
+.v2-hero-more[open] summary::after{content:" −"}
+.v2-hero-more summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:2px}
+.v2-hero-more p{margin:8px 0 0;line-height:1.75}

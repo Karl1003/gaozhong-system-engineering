@@ -79,35 +79,55 @@ function reciteBtn(t){
   return `<button class="btn ghost small" data-action="bibei-mark" data-key="${key}" data-title="${encodeURIComponent(t.title || '')}">${r ? '再背一遍' : '已背'}</button>`;
 }
 const VOICE_KEY = 'wb-voice-v1';
+const VOICE_EN_KEY = 'wb-voice-en-v1';
 const VOICE_RATE_KEY = 'wb-voice-rate-v1';
 const READER_SELECTOR = '#view .bibei-text p, #view .bibei-trans p, #view [data-reading] p, #view .card p, #view .sec-card p';
-const readerState = { active: false, title: '', el: null, queue: [], index: 0, utter: null };
+const readerState = { active: false, paused: false, title: '', el: null, queue: [], index: 0, utter: null };
 
 function allVoices(){
   try { return (window.speechSynthesis.getVoices() || []); } catch (e) { return []; }
 }
+function voiceFilter(lang, list){
+  const vs = list || allVoices();
+  if (lang === 'en') return vs.filter(v => /^en([-_]|$)/i.test(v.lang || '') || /English/i.test(v.name || ''));
+  return vs.filter(v => /^(zh|cmn|yue|wuu|zhs|zht)/i.test(v.lang || '') || /中文|普通话|国语|Chinese/i.test(v.name || ''));
+}
+function voiceList(lang){ return voiceFilter(lang, allVoices()); }
 function zhVoices(){
   const vs = allVoices();
-  const zh = vs.filter(v => /^(zh|cmn|yue|wuu|zhs|zht)/i.test(v.lang || '') || /中文|普通话|国语|Chinese/i.test(v.name || ''));
+  const zh = voiceFilter('zh', vs);
   return zh.length ? zh : vs;
 }
 function isLocalVoice(v){ return !!v && v.localService !== false; }
 function localFirst(vs){ return vs.slice().sort((a, b) => Number(!isLocalVoice(a)) - Number(!isLocalVoice(b))); }
-function voiceName(){ try { return localStorage.getItem(VOICE_KEY) || ''; } catch (e) { return ''; } }
+function voiceName(lang){
+  const key = lang === 'en' ? VOICE_EN_KEY : VOICE_KEY;
+  try {
+    const api = window.WBSettings;
+    if (api && typeof api.get === 'function') {
+      const s = api.get() || {};
+      const v = lang === 'en' ? s.voiceEn : s.voice;
+      if (v) return v;
+    }
+  } catch (e) {}
+  try { return localStorage.getItem(key) || ''; } catch (e) { return ''; }
+}
 function voiceRate(){ try { return Number(localStorage.getItem(VOICE_RATE_KEY)) || 1; } catch (e) { return 1; } }
 function pickVoice(lang){
-  const want = voiceName();
-  if (lang === 'en') {
-    const en = allVoices().filter(v => /^en([-_]|$)/i.test(v.lang || ''));
-    const vs = localFirst(en.length ? en : allVoices());
-    return vs.find(isLocalVoice) || vs[0] || null;
-  }
-  const vs = localFirst(zhVoices());
-  if (!vs.length) return null;
-  return vs.find(v => v.name === want && isLocalVoice(v)) || vs.find(v => v.name === want) || vs.find(isLocalVoice) || vs[0];
+  const isEn = lang === 'en';
+  const filtered = localFirst(voiceList(lang));
+  const pool = filtered.length ? filtered : localFirst(isEn ? allVoices() : zhVoices());
+  if (!pool.length) return null;
+  const want = voiceName(lang);
+  return (want && pool.find(v => v.name === want)) || pool.find(isLocalVoice) || pool[0];
 }
-function splitChunks(text){
-  const clean = String(text || '').replace(/\r?\n+/g, ' ').replace(/\s+/g, ' ').trim();
+function splitChunks(text, lang){
+  const src = String(text || '').trim();
+  if (!src) return [];
+  if (lang === 'en') {
+    return src.split(/\r?\n+/).map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  }
+  const clean = src.replace(/\r?\n+/g, ' ').replace(/\s+/g, ' ').trim();
   if (!clean) return [];
   return (clean.match(/[^。！？!?；;]+[。！？!?；;]?/g) || []).map(s => s.trim()).filter(Boolean);
 }
@@ -120,11 +140,12 @@ function signalNarration(on){
 function readText(text, opts){
   opts = opts || {};
   if (!('speechSynthesis' in window)) { toast('这个浏览器不支持朗读，可查看已有音频'); return false; }
-  const queue = splitChunks(text);
-  if (!queue.length) { toast('没有可朗读的文本'); return false; }
   const lang = opts.lang === 'en' ? 'en' : 'zh';
+  const queue = splitChunks(text, lang);
+  if (!queue.length) { toast('没有可朗读的文本'); return false; }
   stopSpeaking({ silent: true });
   readerState.active = true;
+  readerState.paused = false;
   readerState.title = opts.title || '';
   readerState.el = opts.el || null;
   readerState.lang = lang;
@@ -141,7 +162,10 @@ function speakNextChunk(){
   const en = readerState.lang === 'en';
   const v = pickVoice(readerState.lang);
   const u = new SpeechSynthesisUtterance(readerState.queue[readerState.index]);
-  if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = en ? 'en-US' : 'zh-CN'; }
+  if (v) {
+    try { u.voice = v; u.lang = v.lang || (en ? 'en-US' : 'zh-CN'); }
+    catch (e) { u.lang = v.lang || (en ? 'en-US' : 'zh-CN'); }
+  } else { u.lang = en ? 'en-US' : 'zh-CN'; }
   if (en && !/^en([-_]|$)/i.test(u.lang || '')) u.lang = 'en-US';
   u.rate = voiceRate();
   u.onend = () => {
@@ -150,33 +174,103 @@ function speakNextChunk(){
   };
   u.onerror = () => {
     readerState.active = false;
+    readerState.paused = false;
     readerState.utter = null;
     clearReaderHighlight();
     signalNarration(false);
+    updateReaderButtons();
     toast('朗读中断：本机音色或浏览器中断');
   };
   readerState.utter = u;
   if (readerState.el) { clearReaderHighlight(); readerState.el.classList.add('wb-is-speaking'); }
-  window.speechSynthesis.speak(u);
+  updateReaderButtons();
+  try { window.speechSynthesis.speak(u); }
+  catch (e) {
+    readerState.active = false;
+    readerState.paused = false;
+    readerState.utter = null;
+    clearReaderHighlight();
+    signalNarration(false);
+    updateReaderButtons();
+    toast('朗读中断：本机音色不可用，可在设置里换一个音色');
+    return;
+  }
   const title = readerState.title ? readerState.title + ' · ' : '';
   toast(`${title}朗读中 ${readerState.index + 1}/${readerState.queue.length}`);
 }
 function finishReader(){
   readerState.active = false;
+  readerState.paused = false;
   readerState.utter = null;
   clearReaderHighlight();
   signalNarration(false);
+  updateReaderButtons();
   toast(readerState.title ? readerState.title + ' 朗读完成' : '朗读完成');
 }
 function stopSpeaking(opts){
   opts = opts || {};
   readerState.active = false;
+  readerState.paused = false;
   readerState.utter = null;
   try { window.speechSynthesis.cancel(); } catch (e) {}
   clearReaderHighlight();
   signalNarration(false);
+  updateReaderButtons();
   if (!opts.silent) toast('已停');
 }
+function pauseSpeaking(){
+  if (!readerState.active || readerState.paused) return false;
+  try { window.speechSynthesis.pause(); } catch (e) {}
+  readerState.paused = true;
+  signalNarration(false);
+  updateReaderButtons();
+  toast((readerState.title ? readerState.title + ' · ' : '') + '已暂停');
+  return true;
+}
+function resumeSpeaking(){
+  if (!readerState.active || !readerState.paused) return false;
+  try { window.speechSynthesis.resume(); } catch (e) {}
+  readerState.paused = false;
+  signalNarration(true);
+  updateReaderButtons();
+  toast((readerState.title ? readerState.title + ' · ' : '') + '继续朗读');
+  return true;
+}
+function toggleSpeaking(){
+  if (!readerState.active) return false;
+  return readerState.paused ? resumeSpeaking() : pauseSpeaking();
+}
+function updateReaderButtons(){
+  document.querySelectorAll('[data-action="speak-tpl"]').forEach(btn => {
+    const title = decodeURIComponent(btn.dataset.title || '');
+    const mine = readerState.active && title && title === readerState.title;
+    const label = mine ? (readerState.paused ? '▶ 继续' : '⏸ 暂停') : '▶ 本机朗读';
+    if (btn.textContent !== label) btn.textContent = label;
+    btn.classList.toggle('is-reading', !!mine && !readerState.paused);
+    btn.classList.toggle('is-paused', !!mine && readerState.paused);
+    const pressed = mine && !readerState.paused ? 'true' : 'false';
+    if (btn.getAttribute('aria-pressed') !== pressed) btn.setAttribute('aria-pressed', pressed);
+    const al = mine ? (readerState.paused ? '继续本机朗读' : '暂停本机朗读') : '本机朗读';
+    if (btn.getAttribute('aria-label') !== al) btn.setAttribute('aria-label', al);
+  });
+  document.querySelectorAll('[data-reader-toggle]').forEach(btn => {
+    const on = !!readerState.active;
+    const label = on ? (readerState.paused ? '▶ 继续' : '⏸ 暂停') : '⏸ 暂停';
+    if (btn.textContent !== label) btn.textContent = label;
+    btn.disabled = !on;
+    const pressed = on && !readerState.paused ? 'true' : 'false';
+    if (btn.getAttribute('aria-pressed') !== pressed) btn.setAttribute('aria-pressed', pressed);
+  });
+}
+window.syncReaderButtons = updateReaderButtons;
+window.WBReader = {
+  pause: pauseSpeaking,
+  resume: resumeSpeaking,
+  toggle: toggleSpeaking,
+  stop: stopSpeaking,
+  update: updateReaderButtons,
+  state: () => ({ active: readerState.active, paused: readerState.paused, title: readerState.title, lang: readerState.lang, index: readerState.index, total: readerState.queue.length })
+};
 function readableText(el){ return String(el && el.textContent || '').replace(/\s+/g, ' ').trim(); }
 function readElement(el){
   if (!el) return;
@@ -224,16 +318,39 @@ function initReaderClicks(){
       return;
     }
     const rateBtn = t.closest('[data-vb-rate]');
-    if (rateBtn) { saveVoicePref({ voiceRate: Number(rateBtn.dataset.vbRate) || 1 }); syncVoiceBars(); speakSample(); return; }
-    if (t.closest('[data-vb-try]')) { speakSample(); return; }
+    if (rateBtn) {
+      const bar = rateBtn.closest('.bibei-voice');
+      const lang = bar && bar.dataset.vbLang === 'en' ? 'en' : 'zh';
+      saveVoicePref({ voiceRate: Number(rateBtn.dataset.vbRate) || 1 });
+      syncVoiceBars();
+      speakSample(lang === 'en' ? 'Listen carefully, then start reading.' : undefined, undefined, undefined, lang);
+      return;
+    }
+    const refreshBtn = t.closest('[data-vb-refresh]');
+    if (refreshBtn) {
+      const bar = refreshBtn.closest('.bibei-voice');
+      const lang = bar && bar.dataset.vbLang === 'en' ? 'en' : 'zh';
+      try { allVoices(); } catch (e) {}
+      syncVoiceBars();
+      toast(voiceList(lang).length ? '音色列表已刷新' : '浏览器还没返回音色，先在设置里刷新或稍后再试');
+      return;
+    }
+    if (t.closest('[data-vb-try]')) {
+      const bar = t.closest('.bibei-voice');
+      const lang = bar && bar.dataset.vbLang === 'en' ? 'en' : 'zh';
+      speakSample(lang === 'en' ? 'Listen carefully, then start reading.' : undefined, undefined, undefined, lang);
+      return;
+    }
     if (!t.closest('[data-vb-pop]')) closeVoicePops();
   });
   document.addEventListener('change', e => {
     const sel = e.target && e.target.closest && e.target.closest('[data-vb-voice]');
     if (!sel) return;
-    saveVoicePref({ voice: sel.value });
+    const bar = sel.closest('.bibei-voice');
+    const lang = bar && bar.dataset.vbLang === 'en' ? 'en' : 'zh';
+    saveVoicePref(lang === 'en' ? { voiceEn: sel.value } : { voice: sel.value });
     syncVoiceBars();
-    speakSample();
+    speakSample(lang === 'en' ? 'Listen carefully, then start reading.' : undefined, sel.value, undefined, lang);
   });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
@@ -244,6 +361,8 @@ function initReaderClicks(){
   }
 }
 function speakTpl(t){
+  const title = t.title || '';
+  if (readerState.active && title && readerState.title === title) { toggleSpeaking(); return; }
   const isEn = t.s === 'YY';
   let text = (t.text || []).join('\n');
   if (!text && isEn) {
@@ -268,22 +387,38 @@ function saveVoicePref(patch){
   if (api && typeof api.set === 'function') { api.set(patch, { quiet: true }); return; }
   try {
     if ('voice' in patch) localStorage.setItem(VOICE_KEY, patch.voice || '');
+    if ('voiceEn' in patch) localStorage.setItem(VOICE_EN_KEY, patch.voiceEn || '');
     if ('voiceRate' in patch) localStorage.setItem(VOICE_RATE_KEY, String(patch.voiceRate || 1));
   } catch (e) {}
 }
-function voiceLabel(){
-  const v = pickVoice();
+function voiceLabel(lang){
+  const wantEn = lang === 'en';
+  const v = pickVoice(wantEn ? 'en' : 'zh');
   return (v ? v.name : '系统默认') + ' · ' + voiceRate() + '×';
 }
-function speakSample(text, voiceOverride, rateOverride){
+function voiceOptions(lang, want){
+  const wantEn = lang === 'en';
+  const vs = localFirst(voiceList(wantEn ? 'en' : 'zh'));
+  const head = '<option value="">' + (wantEn ? '系统默认英语音色' : '系统默认中文音色') + '</option>';
+  if (!vs.length) return '<option value="">' + (wantEn ? '暂无英语音色（点刷新）' : '暂无中文音色（点刷新）') + '</option>';
+  return head + vs.map(v => `<option value="${esc(v.name)}"${v.name === (want || '') ? ' selected' : ''}>${esc(v.name)}（${esc(v.lang)}${v.localService === false ? ' · 远程' : ' · 本机'}）</option>`).join('');
+}
+function speakSample(text, voiceOverride, rateOverride, lang){
   if (!('speechSynthesis' in window)) { toast('这个浏览器不支持朗读'); return false; }
+  const wantEn = lang === 'en';
   signalNarration(false);
   try { window.speechSynthesis.cancel(); } catch (e) {}
-  const u = new SpeechSynthesisUtterance(text || '先听这一句，再开始读。');
-  const want = voiceOverride != null ? voiceOverride : voiceName();
-  const vs = localFirst(zhVoices());
-  const v = want ? (vs.find(x => x.name === want && isLocalVoice(x)) || vs.find(x => x.name === want)) : (vs.find(isLocalVoice) || vs[0]);
-  if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'zh-CN'; }
+  const sample = text || (wantEn ? 'Listen carefully, then start reading.' : '先听这一句，再开始读。');
+  const u = new SpeechSynthesisUtterance(sample);
+  const want = voiceOverride != null ? voiceOverride : voiceName(wantEn ? 'en' : 'zh');
+  const filtered = localFirst(voiceList(wantEn ? 'en' : 'zh'));
+  const vs = filtered.length ? filtered : localFirst(wantEn ? allVoices() : zhVoices());
+  const v = want ? (vs.find(x => x.name === want) || vs.find(x => x.name === want && isLocalVoice(x))) : (vs.find(isLocalVoice) || vs[0]);
+  if (v) {
+    try { u.voice = v; u.lang = v.lang || (wantEn ? 'en-US' : 'zh-CN'); }
+    catch (e) { u.lang = v.lang || (wantEn ? 'en-US' : 'zh-CN'); }
+  } else { u.lang = wantEn ? 'en-US' : 'zh-CN'; }
+  if (wantEn && !/^en([-_]|$)/i.test(u.lang || '')) u.lang = 'en-US';
   u.rate = Number(rateOverride) || voiceRate();
   u.onend = () => signalNarration(false);
   u.onerror = () => signalNarration(false);
@@ -292,28 +427,43 @@ function speakSample(text, voiceOverride, rateOverride){
   return true;
 }
 window.WBSpeakSample = speakSample;
-function voicePopHtml(){
-  const vs = localFirst(zhVoices());
-  const want = voiceName();
-  const opts = ['<option value="">系统默认</option>'].concat(vs.map(v => `<option value="${esc(v.name)}"${v.name === want ? ' selected' : ''}>${esc(v.name)}（${esc(v.lang)}${v.localService === false ? ' · 远程' : ' · 本机'}）</option>`)).join('');
+function voicePopHtml(lang){
+  const wantEn = lang === 'en';
+  const vs = localFirst(voiceList(wantEn ? 'en' : 'zh'));
+  const want = voiceName(wantEn ? 'en' : 'zh');
   const rates = VOICE_RATES.map(r => `<button type="button" class="vb-rate${Math.abs(voiceRate() - r) < 0.01 ? ' on' : ''}" data-vb-rate="${r}">${r}×</button>`).join('');
   const local = vs.filter(isLocalVoice).length;
-  const status = vs.length ? `${local} 本机 · ${vs.length - local} 远程` : '点一下朗读再选，浏览器会异步加载音色';
-  return `<div class="vb-pop" data-vb-pop hidden role="group" aria-label="朗读音色与语速">` +
-    `<label class="vb-field"><span class="footnote">朗读音色</span><select data-vb-voice>${opts}</select></label>` +
+  const status = vs.length ? `${local} 本机 · ${vs.length - local} 远程` : `暂无${wantEn ? '英语' : '中文'}音色，点刷新`;
+  return `<div class="vb-pop" data-vb-pop hidden role="group" aria-label="${wantEn ? '英语' : '中文'}朗读音色与语速">` +
+    `<label class="vb-field"><span class="footnote">${wantEn ? '英语' : '中文'}朗读音色</span><select data-vb-voice data-vb-count="${vs.length}">${voiceOptions(wantEn ? 'en' : 'zh', want)}</select></label>` +
     `<span class="vb-field"><span class="footnote">语速</span><span class="vb-rates">${rates}</span></span>` +
-    `<span class="vb-field vb-field--end"><button type="button" class="btn ghost small" data-vb-try>▶ 试听</button><span class="footnote">${status}</span></span>` +
+    `<span class="vb-field vb-field--end"><button type="button" class="btn ghost small" data-vb-try>▶ 试听</button><button type="button" class="btn ghost small" data-vb-refresh>↻ 刷新</button><span class="footnote vb-status">${status}</span></span>` +
   `</div>`;
 }
 function syncVoiceBars(){
   document.querySelectorAll('.bibei-voice').forEach(bar => {
-    const now = bar.querySelector('.vb-now'); if (now) now.textContent = voiceLabel();
-    const sel = bar.querySelector('[data-vb-voice]'); if (sel) sel.value = voiceName();
+    const lang = bar.dataset.vbLang === 'en' ? 'en' : 'zh';
+    const wantEn = lang === 'en';
+    const now = bar.querySelector('.vb-now'); if (now) now.textContent = voiceLabel(lang);
+    const sel = bar.querySelector('[data-vb-voice]');
+    const vs = localFirst(voiceList(lang));
+    if (sel && sel.dataset.vbCount !== String(vs.length)) {
+      sel.innerHTML = voiceOptions(lang, voiceName(lang));
+      sel.dataset.vbCount = String(vs.length);
+    }
+    if (sel) sel.value = voiceName(lang);
+    const status = bar.querySelector('.vb-status');
+    if (status) {
+      const local = vs.filter(isLocalVoice).length;
+      status.textContent = vs.length ? `${local} 本机 · ${vs.length - local} 远程` : `暂无${wantEn ? '英语' : '中文'}音色，点刷新`;
+    }
     bar.querySelectorAll('[data-vb-rate]').forEach(b => b.classList.toggle('on', Math.abs(voiceRate() - Number(b.dataset.vbRate)) < 0.01));
   });
+  updateReaderButtons();
 }
-function voiceBarHtml(){
-  return `<div class="bibei-voice"><button type="button" class="btn ghost small vb-trigger" data-vb-toggle aria-expanded="false" aria-haspopup="true">音色 · 语速 ▾</button>${voicePopHtml()}<button class="btn ghost small" data-action="speak-selection">读选中</button><button class="btn ghost small" data-action="stop-speak">停止</button><span class="footnote vb-now">${esc(voiceLabel())}</span></div>`;
+function voiceBarHtml(lang){
+  const wantEn = lang === 'en';
+  return `<div class="bibei-voice" data-vb-lang="${wantEn ? 'en' : 'zh'}"><button type="button" class="btn ghost small vb-trigger" data-vb-toggle aria-expanded="false" aria-haspopup="true">音色 · 语速 ▾</button>${voicePopHtml(wantEn ? 'en' : 'zh')}<div class="vb-actions"><button class="btn ghost small" data-action="toggle-speak" data-reader-toggle aria-pressed="false" disabled>⏸ 暂停</button><button class="btn ghost small" data-action="stop-speak">停止</button><button class="btn ghost small" data-action="speak-selection">读选中</button></div><span class="footnote vb-now">${esc(voiceLabel(wantEn ? 'en' : 'zh'))}</span></div>`;
 }
 if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initReaderClicks); } else { initReaderClicks(); }
 let reviewQueue = [];

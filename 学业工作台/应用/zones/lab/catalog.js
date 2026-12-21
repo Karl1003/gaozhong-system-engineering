@@ -90,7 +90,7 @@
       var infoKey='';
       if(l.visual.type!=='model'){ var vk=l.visual.key; infoKey=['incline','spring','projectile','circuit'].indexOf(vk)>=0?'phy:'+vk:(['bench','co2','prep','titration','balance','limit'].indexOf(vk)>=0?'chem:'+vk:((['microscope','plasmolysis','respiration','pigments'].indexOf(vk)>=0)?'bio:'+vk:'')); }
       if(infoKey){
-        var mods=[['purpose','目的'],['object','对象'],['equip','器材'],['formula','公式/方程式'],['essence','本质'],['extension','拓展'],['points','考点'],['traps','易错'],['steps','流程']];
+        var mods=[['purpose','目的'],['object','对象'],['equip','器材'],['formula','公式/方程式'],['essence','本质'],['extension','拓展'],['points','考点'],['traps','易错'],['basis','依据'],['steps','流程']];
         modBar='<div class="cat-mods" aria-label="实验信息模块直达"><span>信息模块</span>'+mods.map(function(m){return '<a href="'+href.slice(0,href.indexOf('#'))+'#'+l.visual.key+'@info-'+m[0]+'">'+m[1]+'</a>'}).join('')+'</div>';
       }
     }

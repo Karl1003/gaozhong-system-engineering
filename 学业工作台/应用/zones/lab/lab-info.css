@@ -10,6 +10,11 @@
 .info-body li{margin-bottom:4px}
 .info-body p{margin:0}
 .info-empty{color:var(--muted)}
+.basis-block p{margin:0;line-height:1.75}
+.basis-refs{margin:0;padding-left:17px;font-size:12.5px;line-height:1.65}
+.basis-refs li{margin-bottom:5px;overflow-wrap:anywhere}
+.basis-refs a{color:var(--teal);text-decoration:underline;text-underline-offset:2px}
+.basis-ref-kind{display:inline-block;margin-left:6px;color:var(--muted);font-size:11px;white-space:nowrap}
 .info-note{color:var(--muted);font-size:12px;line-height:1.65;margin-top:6px}
 .info-see{margin-top:8px;padding:7px 9px;border-left:2px solid var(--teal);background:var(--panel3);border-radius:0 var(--r-control) var(--r-control) 0}
 .info-see b{color:var(--text)}

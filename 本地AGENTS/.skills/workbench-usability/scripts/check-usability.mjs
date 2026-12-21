@@ -26,6 +26,7 @@ const files = {
   dashLayout: join(APP, 'src', 'dash-layout.js'),
   toolBridge: join(APP, 'src', 'modules', 'tool-bridge.js'),
   labApp: join(APP, 'zones', 'lab', 'lab-app.js'),
+  labPortal: join(APP, 'zones', 'lab', '演示总台.html'),
   panelCss: join(APP, 'styles', 'panel-layout.css'),
   readabilityCss: join(APP, 'styles', 'readability.css'),
   skill: resolve(fileURLToPath(new URL('../SKILL.md', import.meta.url)))
@@ -121,6 +122,8 @@ if (!errors.length) {
   if (!toolBridge.includes('.lab-embed-main iframe') || !toolBridge.includes('--stage-bg') || !toolBridge.includes('data-lab-embedded')) errors.push('tool-bridge.js 必须把工作台基底/主题同步进实验室嵌入 iframe');
   if (!toolBridge.includes('跟随工作台')) errors.push('tool-bridge.js 内嵌实验室必须显示「基底 · 跟随工作台」');
   if (!labApp.includes('轨道控制') || !labApp.includes('跟随工作台') || labApp.includes('冷光核')) errors.push('lab-app.js 基底名必须与工作台统一为轨道控制/苏维埃波，嵌入态跟随工作台');
+  const labPortal = read(files.labPortal);
+  if (!labPortal.includes('class="v2-hero-more"') || !labPortal.includes('<summary>完整说明</summary>')) errors.push('演示总台首屏不得平铺大段说明，必须收进 <details>「完整说明」第二层');
   if (!/<link rel="stylesheet" href="styles\/readability\.css\?v=[a-f0-9]{8}"/.test(html)) errors.push('index.html 必须以内容哈希加载 styles/readability.css');
   if (!readabilityCss.includes('#view') || !readabilityCss.includes('font-size: 12px')) errors.push('readability.css 必须以 #view 作用域提供 12px 可读性下限');
   if (/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/.test(readabilityCss)) errors.push('readability.css 只调字号行高，不得写裸色值');

@@ -544,3 +544,158 @@ html[data-base="soviet"][data-theme="night"] :is(.card, .panel, .method-card) {
     repeating-linear-gradient(0deg, rgba(246,228,190,.015) 0 1px, transparent 1px 5px);
   background-size: 13px 15px, auto;
 }
+/* ============================================================
+   2026-12-21 M5D137 二次打磨：轨道控制降高光补细读色 · 苏维埃波加深海报年代
+   轨道控制：再压一档白度与青绿亮度；新增琥珀高光/钢蓝高光两组读数色，统计数值分区着色
+   苏维埃波：纸面颗粒、油墨横纹、边缘氧化与旧纸斑略加深，红墨与旧金再收一档
+   ============================================================ */
+html[data-base="coldlight"][data-theme="day"] {
+  --cl-frame:#132f37; --cl-frame-2:#0a1c24;
+  --cl-deck-a:#bdced3; --cl-deck-b:#a6bcc2;
+  --cl-tray-a:#89a2a8; --cl-tray-b:#789198;
+  --cl-plate-a:#dfebec; --cl-plate-b:#cddfe2; --cl-plate-c:#bcd1d6;
+  --cl-well-a:#d2e2e5; --cl-well-b:#c2d5da;
+  --cl-glow:#0a8e86; --cl-neon:#10aa9b; --cl-glow-2:#2a70b4;
+  --cl-amber:#a57432; --cl-steel:#286589;
+  --cl-amber-hi:#ddb06a; --cl-steel-hi:#7db7e2;
+  --cl-bevel-hi:rgba(240,250,250,.44); --cl-rivet-hi:rgba(232,248,248,.34);
+}
+html[data-base="coldlight"][data-theme="night"] {
+  --cl-glow:#35d9c2; --cl-neon:#5fe5d5;
+  --cl-amber-hi:#e6b877; --cl-steel-hi:#84bde6;
+}
+html[data-base="coldlight"][data-theme] .rail .rail-main.active {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cl-glow) 88%, #d8f5f0) 0%, var(--cl-glow) 62%, color-mix(in srgb, var(--cl-glow) 48%, var(--cl-steel)) 100%);
+  border-left-color: color-mix(in srgb, var(--cl-glow) 45%, #dff5f2);
+  box-shadow: 2px 2px 0 #031417, 0 0 0 1px color-mix(in srgb, var(--cl-glow) 30%, transparent);
+}
+html[data-base="coldlight"][data-theme] .section-title h2 {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--cl-frame) 76%, var(--cl-steel) 24%) 0%, var(--cl-frame-2) 55%, color-mix(in srgb, var(--cl-frame-2) 70%, var(--cl-amber) 30%) 100%);
+  border-bottom-color: color-mix(in srgb, var(--cl-amber) 46%, var(--cl-frame-2));
+}
+html[data-base="coldlight"][data-theme] .overview-stat:nth-child(3n) > b { color: var(--cl-amber-hi); }
+html[data-base="coldlight"][data-theme] .overview-stat:nth-child(4n) > span { color: var(--cl-steel-hi); }
+html[data-base="coldlight"][data-theme] .overview-copy .kicker {
+  border-left-color: var(--cl-glow-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 2px 0 color-mix(in srgb, var(--cl-glow-2) 48%, #000);
+}
+html[data-base="coldlight"][data-theme="day"] .page {
+  box-shadow:
+    inset 0 3px 0 var(--cl-glow),
+    inset 0 5px 0 color-mix(in srgb, var(--cl-glow) 22%, transparent),
+    inset 0 6px 0 var(--cl-frame),
+    inset 0 0 0 1px color-mix(in srgb, var(--cl-bevel-lo) 50%, transparent),
+    0 3px 0 color-mix(in srgb, var(--cl-frame) 82%, #000),
+    0 0 0 1px color-mix(in srgb, var(--cl-glow) 32%, transparent),
+    0 22px 36px -24px var(--cl-shadow);
+}
+
+html[data-base="soviet"][data-theme="day"] { --sv-gold:#d0a44e; }
+html[data-base="soviet"][data-theme="night"] { --sv-gold:#d1a756; }
+html[data-base="soviet"][data-theme="day"] .page {
+  background-image:
+    radial-gradient(ellipse at 10% 8%, rgba(112,78,38,.075), transparent 52%),
+    radial-gradient(ellipse at 90% 94%, rgba(112,78,38,.085), transparent 55%),
+    radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--tx) 7%, transparent) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 70% 65%, color-mix(in srgb, var(--tx) 5.5%, transparent) 0 1px, transparent 1.5px),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--tx) 2.8%, transparent) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--tx) 2.2%, transparent) 0 1px, transparent 1px 6px);
+  background-size: auto, auto, 11px 13px, 17px 19px, auto, auto;
+  box-shadow: 9px 9px 0 var(--tx), inset 0 0 0 1px color-mix(in srgb, var(--bg) 70%, transparent), inset 0 0 96px rgba(88,60,28,.15);
+}
+html[data-base="soviet"][data-theme="day"] :is(.card, .panel, .method-card) {
+  background-image:
+    radial-gradient(circle at 20% 30%, color-mix(in srgb, var(--tx) 5%, transparent) 0 1px, transparent 1.3px),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--tx) 2.3%, transparent) 0 1px, transparent 1px 5px);
+  background-size: 13px 15px, auto;
+}
+html[data-base="soviet"][data-theme="night"] .page {
+  background-image:
+    radial-gradient(ellipse at 12% 10%, rgba(150,98,42,.10), transparent 50%),
+    radial-gradient(ellipse at 88% 92%, rgba(130,82,34,.10), transparent 52%),
+    radial-gradient(circle at 30% 20%, rgba(246,228,190,.055) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 70% 65%, rgba(246,228,190,.042) 0 1px, transparent 1.5px),
+    repeating-linear-gradient(0deg, rgba(246,228,190,.022) 0 1px, transparent 1px 4px);
+  background-size: auto, auto, 11px 13px, 17px 19px, auto;
+  box-shadow: 9px 9px 0 var(--tx), inset 0 0 0 1px color-mix(in srgb, var(--bg) 70%, transparent), inset 0 0 100px rgba(0,0,0,.40);
+}
+html[data-base="soviet"][data-theme="night"] :is(.card, .panel, .method-card) {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(246,228,190,.045) 0 1px, transparent 1.3px),
+    repeating-linear-gradient(0deg, rgba(246,228,190,.018) 0 1px, transparent 1px 5px);
+  background-size: 13px 15px, auto;
+}
+/* ============================================================
+   2026-12-21 M5D138 三档柔光护眼（外观 → 柔光护眼：标准 / 柔和 / 深柔）
+   不做改色：只压亮面、霓虹、网格密度与四周光晕；默认「柔和」，深柔供长时间/夜间
+   ============================================================ */
+html[data-eye]::after {
+  background:
+    radial-gradient(ellipse at 50% 44%, transparent 0 56%, var(--eye-edge, transparent) 100%),
+    linear-gradient(180deg, var(--eye-veil, transparent), var(--eye-veil, transparent));
+}
+
+/* 轨道控制 · 柔和（默认） */
+html[data-base="coldlight"][data-theme="day"][data-eye="soft"] {
+  --cl-deck-a:#b2c5ca; --cl-deck-b:#9cb3b9;
+  --cl-plate-a:#d7e4e6; --cl-plate-b:#c7d9dc; --cl-plate-c:#b7ccd1;
+  --cl-well-a:#cddfe2; --cl-well-b:#bed2d7;
+  --cl-glow:#0a847c; --cl-neon:#0e9d90; --cl-glow-2:#2a6aa8;
+  --cl-amber:#9b6e2f; --cl-steel:#255f82;
+  --cl-grid-major:rgba(10,110,104,.22); --cl-grid-minor:rgba(10,110,104,.10);
+  --cl-line-soft:rgba(16,44,51,.18);
+  --cl-bevel-hi:rgba(238,248,248,.36); --cl-rivet-hi:rgba(230,246,246,.28);
+  --eye-veil:rgba(188,202,204,.20); --eye-edge:rgba(98,120,126,.16);
+}
+html[data-base="coldlight"][data-theme="night"][data-eye="soft"] {
+  --bg:#050f16; --panel:#0a1b23; --tx:#dcebe9; --tx2:#92acaf; --tx3:#7e989c;
+  --cl-deck-a:#081720; --cl-deck-b:#050f16;
+  --cl-plate-a:#0e232d; --cl-plate-b:#0a1b24; --cl-plate-c:#06131b;
+  --cl-well-a:#0c1f28; --cl-well-b:#07161e;
+  --cl-glow:#30cfb9; --cl-neon:#55ded0; --cl-glow-2:#68a9e6;
+  --cl-grid-major:rgba(61,242,212,.15); --cl-grid-minor:rgba(61,242,212,.06);
+  --cl-line-soft:rgba(61,242,212,.12);
+  --eye-veil:rgba(3,10,14,.12); --eye-edge:rgba(0,0,0,.34);
+}
+
+/* 轨道控制 · 深柔 */
+html[data-base="coldlight"][data-theme="day"][data-eye="deep"] {
+  --cl-deck-a:#a8bbc1; --cl-deck-b:#92aab0;
+  --cl-plate-a:#cfdee1; --cl-plate-b:#c0d3d7; --cl-plate-c:#b1c7cd;
+  --cl-well-a:#c5d8dc; --cl-well-b:#b6cbd0;
+  --cl-glow:#087970; --cl-neon:#0c9184; --cl-glow-2:#26629c;
+  --cl-grid-major:rgba(10,110,104,.15); --cl-grid-minor:rgba(10,110,104,.07);
+  --cl-line-soft:rgba(16,44,51,.12);
+  --cl-bevel-hi:rgba(236,246,246,.26); --cl-rivet-hi:rgba(226,242,242,.20);
+  --eye-veil:rgba(182,197,199,.27); --eye-edge:rgba(82,104,110,.22);
+}
+html[data-base="coldlight"][data-theme="night"][data-eye="deep"] {
+  --bg:#07141c; --panel:#0c1e27; --tx:#d2e2e0; --tx2:#8da7aa; --tx3:#7a9498;
+  --cl-deck-a:#0a1b25; --cl-deck-b:#06131b;
+  --cl-plate-a:#102630; --cl-plate-b:#0c1e28; --cl-plate-c:#08161e;
+  --cl-well-a:#0e222c; --cl-well-b:#091a22;
+  --cl-glow:#2dc2ad; --cl-neon:#4fd0c2; --cl-glow-2:#5f9bd4;
+  --cl-grid-major:rgba(61,242,212,.10); --cl-grid-minor:rgba(61,242,212,.04);
+  --cl-line-soft:rgba(61,242,212,.08);
+  --eye-veil:rgba(3,10,14,.18); --eye-edge:rgba(0,0,0,.46);
+}
+
+/* 苏维埃波 · 柔和（默认） */
+html[data-base="soviet"][data-theme="day"][data-eye="soft"] {
+  --bg:#dfd2b8; --panel:#e7dbc3; --mut:#d3c3a5; --sv-gold:#c99d49;
+  --eye-veil:rgba(180,166,140,.22); --eye-edge:rgba(108,82,46,.18);
+}
+html[data-base="soviet"][data-theme="night"][data-eye="soft"] {
+  --bg:#120f0d; --panel:#191613; --tx:#e0d5bf; --tx2:#b9ac96; --tx3:#9a8e7b; --sv-gold:#c99d4d;
+  --eye-veil:rgba(8,6,5,.16); --eye-edge:rgba(0,0,0,.34);
+}
+
+/* 苏维埃波 · 深柔 */
+html[data-base="soviet"][data-theme="day"][data-eye="deep"] {
+  --bg:#d8caaf; --panel:#e0d4ba; --mut:#cbbb9b; --sv-gold:#bf923f;
+  --eye-veil:rgba(172,156,128,.28); --eye-edge:rgba(92,68,36,.24);
+}
+html[data-base="soviet"][data-theme="night"][data-eye="deep"] {
+  --bg:#0f0d0b; --panel:#151210; --tx:#d5c9b2; --tx2:#ada08b; --tx3:#918574; --sv-gold:#bd9244;
+  --eye-veil:rgba(8,6,5,.22); --eye-edge:rgba(0,0,0,.46);
+}

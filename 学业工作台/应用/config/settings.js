@@ -12,7 +12,7 @@
   var KEY = 'wb-settings-v1';
   var DEFAULTS = {
     // 外观
-    base: 'coldlight', theme: 'auto',
+    base: 'coldlight', theme: 'auto', eye: 'soft',
     wallpaper: '', wallpaperOpacity: 0.14,
     // 阅读（全局默认；每个阅读面板可就地覆盖）
     zoom: 1, lineHeight: 1.72, density: 'normal', contentMax: 1180,
@@ -50,6 +50,7 @@
     if (Object.prototype.hasOwnProperty.call(LEGACY, s.base)) s.base = 'coldlight';
     ['skel', 'palette', 'noAiColor', 'accent'].forEach(function (k) { delete s[k]; });
     s.voiceRate = snapRate(s.voiceRate);
+    if (['std', 'soft', 'deep'].indexOf(s.eye) < 0) s.eye = 'soft';
     if (s.bgmTrack && BGM_LEGACY[s.bgmTrack]) s.bgmTrack = BGM_LEGACY[s.bgmTrack];
     if (s.bgmPick === 'classic' || s.bgmPick === 'classical') s.bgmPick = 'auto';
     for (var i = 0; i < BASES.length; i++) if (BASES[i].k === s.base) return s;
@@ -176,12 +177,14 @@
       app.setAttribute('data-base', s.base);
       app.setAttribute('data-theme', night ? 'night' : 'day');
       app.setAttribute('data-inc', [s.micro ? 'micro' : '', s.kinetic ? 'kinetic' : '', s.parallax ? 'parallax' : ''].filter(Boolean).join(' '));
+      app.setAttribute('data-eye', s.eye || 'soft');
     }
     html.setAttribute('data-base', s.base);
     html.setAttribute('data-font-body', s.fontBody || 'noto-sans-sc');
     html.setAttribute('data-font-display', s.fontDisplay || 'noto-serif-sc');
     html.setAttribute('data-font-mono', s.fontMono || 'jetbrains-mono');
     html.setAttribute('data-theme', night ? 'night' : 'day');
+    html.setAttribute('data-eye', s.eye || 'soft');
     html.setAttribute('data-inc', [s.micro ? 'micro' : '', s.kinetic ? 'kinetic' : '', s.parallax ? 'parallax' : ''].filter(Boolean).join(' '));
     body.dataset.wbBase = s.base;
     body.dataset.theme = night ? 'dark' : 'light';
@@ -507,6 +510,8 @@
       baseDocHtml(DRAFT.base) +
       row('明暗', '与顶栏 ☾/☀ 同一套状态：在这里改，顶栏图标立刻跟着变；选「自动」时按 19:00–7:00 判夜。',
         seg('theme', [['auto', '自动'], ['day', '昼'], ['night', '夜']])) +
+      row('柔光护眼', '只压亮部、网格与四周光晕，不改色相。「标准」对比最清，「柔和」为默认，「深柔」适合长时间或夜间阅读。',
+        seg('eye', [['std', '标准'], ['soft', '柔和'], ['deep', '深柔']])) +
       row('正文字体', '自托管 woff2，断网也能显示一致；中文按区段分片，缺字回退系统栈。',
         seg('fontBody', FONTS.body)) +
       row('标题字体', '只作用于标题与眉标。', seg('fontDisplay', FONTS.display)) +

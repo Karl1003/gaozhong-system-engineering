@@ -463,6 +463,7 @@
     '<button class="cd-btn" id="coachSteps" title="标准流程分步引导（S）">📋 标准流程</button>'+
     '<button class="cd-btn" id="coachPredict" title="实验前先预测：做完再对照（P）">🎯 先预测</button>'+
     '<button class="cd-btn" id="coachSticky" title="旁边贴一张实验便签：当前步骤 + 易错提醒（N）">📌 便签</button>'+
+    '<button class="cd-btn" id="coachFocus" title="专注演示（F）：画面放到最大，右侧并排多板块便签墙">⛶ 专注<span class="cd-long">演示</span></button>'+
     '<button class="cd-btn" id="coachLens" title="放大细节与读数（Z；也可双击实验画面）">🔍 细节放大</button>'+
     '<button class="cd-btn" id="coachExam" title="打开实验信息模块（E）">🧩 实验信息</button>'+
     '<button class="cd-btn" id="coachReset" title="重置当前实验（R）">↺ 重置</button>'+
@@ -481,6 +482,8 @@
     '<div><span>标准流程分步引导</span><kbd>S</kbd></div>'+
     '<div><span>先预测 / 揭晓对照</span><kbd>P</kbd></div>'+
     '<div><span>旁边实验便签（当前步骤）</span><kbd>N</kbd></div>'+
+    '<div><span>专注演示：放大画面 + 多板块便签墙</span><kbd>F</kbd></div>'+
+    '<div><span>专注内：便签墙开关 / 操作台</span><kbd>N</kbd><kbd>C</kbd></div>'+
     '<div><span>放大细节 / 读数</span><kbd>Z</kbd></div>'+
     '<div><span>打开实验信息模块（目的/对象/器材/公式/本质/拓展/考点/易错）</span><kbd>E</kbd></div>'+
     '<div><span>重置当前实验</span><kbd>R</kbd></div>'+
@@ -491,7 +494,7 @@
     '<div><span>放大镜内平移</span><span>按住拖动 / 方向键</span></div>'+
     '<div><span>模型画布缩放</span><span>鼠标移入画布后滚轮</span></div>'+
     '<div><span>模型画布旋转</span><span>空白处拖动 / 方向键</span></div>'+
-    '<div><span>器材热区</span><span>点击画面上的 <b>i</b> 圆点看细节</span></div>'+
+    '<div><span>器材热区</span><span>悬停 / 点击画面上的小圆点，展开后显示 <b>i</b> 与说明</span></div>'+
     '<div><span>术语解释</span><span>悬停看注，点击/右键深读</span></div>';
   document.body.appendChild(help);
 
@@ -709,6 +712,7 @@
     return null;
   }
   function refresh(){
+    if(focusOpen) closeFocus(true);
     var key=activeKey(); var def=LABS[key];
     q('#coachName').textContent=def?def.name:'';
     syncPredictButton();
@@ -844,6 +848,7 @@
       else { syncSticky(); var allDone=proc.steps.every(function(_,i){return ps.done[i]}); toast(allDone?'标准流程全部完成，可打开考点速查复盘':'已标记完成'); if(allDone) revealIfComplete(key); }
     });
     q('#lsFull').addEventListener('click',function(){ openExam('steps'); });
+    if(focusOpen) renderFocusChrome();
   }
   q('#coachSticky').addEventListener('click',function(){ stickySetOpen(!stickyOpen); });
   q('#lsToggle').addEventListener('click',function(){ stickySetOpen(!stickyOpen); });
@@ -863,6 +868,269 @@
     stickyEl.style.left=x+'px'; stickyEl.style.top=y+'px';
   });
   document.addEventListener('pointerup',function(){ if(lsDrag){ lsDrag=null; stickyEl.classList.remove('dragging'); } });
+
+  
+  var FOCUS_NOTE_DEFS=[
+    {id:'step',label:'当前步骤',en:'Step'},
+    {id:'purpose',label:'实验目的',en:'Purpose'},
+    {id:'object',label:'实验对象',en:'Object'},
+    {id:'equip',label:'器材药品',en:'Apparatus'},
+    {id:'formula',label:'公式·方程式',en:'Formula'},
+    {id:'essence',label:'实验本质',en:'Essence'},
+    {id:'extension',label:'拓展延伸',en:'Extension'},
+    {id:'points',label:'考点落点',en:'Exam Points'},
+    {id:'traps',label:'易错提醒',en:'Pitfalls'}
+  ];
+  var focusEl=null, focusOpen=false, focusKey=null, focusSaved=null, focusCtrlOpen=false;
+  var focusNotesOpen=true;
+  try{ focusNotesOpen=localStorage.getItem('labFocusNotesOpen')!=='0'; }catch(err){}
+  var focusNotes=(function(){
+    var fallback=['step','formula','essence','points','traps'];
+    try{
+      var raw=JSON.parse(localStorage.getItem('labFocusNotes')||'null');
+      if(Array.isArray(raw)){
+        var valid=raw.filter(function(id){ return FOCUS_NOTE_DEFS.some(function(d){ return d.id===id; }); });
+        if(valid.length) return valid.slice(0,6);
+      }
+    }catch(err){}
+    return fallback;
+  })();
+  function saveFocusNotes(){ try{ localStorage.setItem('labFocusNotes',JSON.stringify(focusNotes)); }catch(err){} }
+  function fsClip(s,n){ s=String(s==null?'':s); return s.length>n?s.slice(0,n).replace(/[，。；、\s]+$/,'')+'…':s; }
+  function fsList(arr,max){
+    arr=Array.isArray(arr)?arr:(arr?[arr]:[]);
+    if(!arr.length) return '<p class="fs-empty">暂无</p>';
+    var out='<ul>'+arr.slice(0,max).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>';
+    if(arr.length>max) out+='<p class="fs-more">另有 '+(arr.length-max)+' 条，点「全部 ↗」查看完整模块。</p>';
+    return out;
+  }
+  function fsChips(arr){
+    arr=Array.isArray(arr)?arr:(arr?[arr]:[]);
+    if(!arr.length) return '<span class="fs-empty">—</span>';
+    var max=8, out=arr.slice(0,max).map(function(x){ return '<span class="fs-chip">'+esc(x)+'</span>'; }).join('');
+    if(arr.length>max) out+='<span class="fs-chip">+'+(arr.length-max)+'</span>';
+    return out;
+  }
+  function focusNoteBody(id,key,data){
+    var proc=PROCEDURES[key], ps=proc?getProc(key):null, st=proc&&proc.steps&&proc.steps.length?proc.steps[Math.min(ps.cur,proc.steps.length-1)]:null;
+    if(id==='step'){
+      if(!st) return '<p class="fs-empty">当前实验暂无标准流程便签。</p>';
+      var total=proc.steps.length, doneN=proc.steps.filter(function(_,i){ return ps.done[i]; }).length;
+      var P=PREDICT[key], savedP=P?getPred(key):null, predHtml='';
+      if(savedP){
+        var okP=savedP.choice===P.answer;
+        predHtml='<div class="fs-pred'+(savedP.revealed?(okP?' ok':' bad'):'')+'"><b>我的预测</b>'+esc(P.options[savedP.choice])+(savedP.revealed?' · '+(okP?'正确':'与正解不同'):' · 做完揭晓')+'</div>';
+      }
+      return '<div class="fs-step-meta"><span>第 '+(ps.cur+1)+' / '+total+' 步</span><span>已完成 '+doneN+' / '+total+'</span></div>'+predHtml+
+        '<h4>'+esc(st.t)+'</h4>'+
+        '<div class="fs-row do"><b>标准操作</b><p>'+esc(st.do)+'</p></div>'+
+        '<div class="fs-row why"><b>为什么这样做</b><p>'+esc(st.why||'按标准操作完成，减少系统误差与安全隐患。')+'</p></div>'+
+        '<div class="fs-row trap"><b>易错提醒</b><p>'+esc(st.trap)+'</p></div>'+
+        '<div class="fs-ops">'+
+          '<button type="button" class="btn small" data-fs-op="prev"'+(ps.cur<=0?' disabled':'')+'>‹ 上一步</button>'+
+          '<button type="button" class="btn small primary" data-fs-op="done">'+(ps.done[ps.cur]?'下一步 →':'完成本步 ✓')+'</button>'+
+          '<button type="button" class="btn small" data-fs-op="next"'+(ps.cur>=total-1?' disabled':'')+'>下一步 ›</button>'+
+          '<button type="button" class="btn small" data-fs-op="full">完整流程</button>'+
+        '</div>';
+    }
+    if(id==='purpose') return fsList(data.purpose,2);
+    if(id==='object') return fsList(data.object,2);
+    if(id==='equip') return '<div class="fs-sub">仪器设备</div><div class="fs-chips">'+fsChips(data.equip)+'</div><div class="fs-sub">药品 / 材料</div><div class="fs-chips">'+fsChips(data.materials)+'</div>';
+    if(id==='formula'){
+      var fs=Array.isArray(data.formulas)?data.formulas:[];
+      if(!fs.length) return '<p class="fs-empty">暂无</p>';
+      var out=fs.slice(0,2).map(function(f){
+        return '<div class="fs-formula"><div class="fs-formula-name">'+esc(f.name||'')+'</div><div class="fs-expr">'+esc(f.expr||'')+'</div>'+(f.note?'<p class="fs-note-note">'+esc(fsClip(f.note,88))+'</p>':'')+'</div>';
+      }).join('');
+      if(fs.length>2) out+='<p class="fs-more">另有 '+(fs.length-2)+' 组公式 / 方程式，点「全部 ↗」查看。</p>';
+      return out;
+    }
+    if(id==='essence'){
+      var text=data.essence||'';
+      if(!text) return '<p class="fs-empty">暂无</p>';
+      var long=text.length>240;
+      return '<p>'+esc(long?fsClip(text,240):text)+'</p>'+(long?'<p class="fs-more">点「全部 ↗」查看完整实验本质。</p>':'');
+    }
+    if(id==='extension') return fsList(data.extension,2);
+    if(id==='points'){
+      var pOut=fsList(data.points,3);
+      if(data.see) pOut+='<p class="fs-note-note"><b>应看到：</b>'+esc(fsClip(data.see,110))+'</p>';
+      return pOut;
+    }
+    if(id==='traps') return fsList(data.traps,3);
+    return '';
+  }
+  function renderFocusChrome(){
+    if(!focusOpen||!focusEl) return;
+    var key=focusKey||activeKey(), def=LABS[key], data=examData(key)||{};
+    q('#fsTitle').textContent=def?def.name:'';
+    q('#fsStep').textContent=def?'':'';
+    var proc=PROCEDURES[key];
+    if(proc&&proc.steps&&proc.steps.length){
+      var ps=getProc(key), cur=Math.max(0,Math.min(ps.cur,proc.steps.length-1));
+      q('#fsStep').textContent='第 '+(cur+1)+' / '+proc.steps.length+' 步 · '+proc.steps[cur].t;
+    } else if(def&&def.catalog) q('#fsStep').textContent='实验卡 '+def.catalog;
+    q('#fsPins').innerHTML=FOCUS_NOTE_DEFS.map(function(d){
+      var on=focusNotes.indexOf(d.id)>=0;
+      return '<button type="button" class="fs-pin'+(on?' on':'')+'" data-fs-pin="'+d.id+'" aria-pressed="'+(on?'true':'false')+'">'+esc(d.label)+'</button>';
+    }).join('');
+    var html='';
+    FOCUS_NOTE_DEFS.forEach(function(d){
+      if(focusNotes.indexOf(d.id)<0) return;
+      html+='<section class="fs-note fs-note-'+d.id+'" data-note="'+d.id+'" aria-label="'+esc(d.label)+'">'+
+        '<header class="fs-note-head"><span class="fs-note-tag">'+esc(d.en)+'</span><b>'+esc(d.label)+'</b>'+
+        '<button type="button" class="fs-note-open" data-fs-open="'+(d.id==='step'?'steps':d.id)+'" title="在实验信息中查看完整内容">全部 ↗</button></header>'+
+        '<div class="fs-note-body">'+focusNoteBody(d.id,key,data)+'</div></section>';
+    });
+    if(!html) html='<p class="fs-empty fs-notes-empty">还没有贴便签。点上方板块名即可添加（最多 6 张，至少 1 张）。</p>';
+    q('#fsNotesList').innerHTML=html;
+  }
+  function focusStepOp(op){
+    var key=focusKey||activeKey(), proc=PROCEDURES[key]; if(!proc||!proc.steps||!proc.steps.length) return;
+    var ps=getProc(key), total=proc.steps.length;
+    if(op==='prev'){ if(ps.cur>0) ps.cur--; }
+    else if(op==='next'){ if(ps.cur<total-1) ps.cur++; }
+    else if(op==='done'){
+      ps.done[ps.cur]=true;
+      if(ps.cur<total-1){ ps.cur++; toast('已完成本步，自动进入下一步'); }
+      else {
+        var allDone=proc.steps.every(function(_,i){ return ps.done[i]; });
+        toast(allDone?'标准流程全部完成，可打开考点速查复盘':'已标记完成');
+        if(allDone) revealIfComplete(key);
+      }
+    } else if(op==='full'){ openExam('steps'); return; }
+    syncSticky(); syncPredictButton();
+  }
+  function toggleFocusPin(id){
+    var idx=focusNotes.indexOf(id);
+    if(idx>=0){
+      if(focusNotes.length<=1){ toast('至少保留 1 张便签'); return; }
+      focusNotes.splice(idx,1);
+    } else {
+      if(focusNotes.length>=6){ toast('最多同时贴 6 张便签，先收一张再加'); return; }
+      focusNotes.push(id);
+    }
+    saveFocusNotes(); renderFocusChrome();
+  }
+  function toggleFocusNotes(force){
+    focusNotesOpen=typeof force==='boolean'?force:!focusNotesOpen;
+    try{ localStorage.setItem('labFocusNotesOpen',focusNotesOpen?'1':'0'); }catch(err){}
+    if(!focusEl) return;
+    focusEl.classList.toggle('notes-off',!focusNotesOpen);
+    var b=q('#fsNotesBtn'); if(b){ b.classList.toggle('on',focusNotesOpen); b.setAttribute('aria-pressed',focusNotesOpen?'true':'false'); }
+    if(focusOpen&&focusKey) redrawActive(focusKey);
+  }
+  function toggleFocusCtrl(force){
+    focusCtrlOpen=typeof force==='boolean'?force:!focusCtrlOpen;
+    if(!focusEl) return;
+    focusEl.classList.toggle('ctrl-open',focusCtrlOpen);
+    var b=q('#fsCtrl'); if(b){ b.classList.toggle('on',focusCtrlOpen); b.setAttribute('aria-pressed',focusCtrlOpen?'true':'false'); }
+  }
+  function ensureFocus(){
+    if(focusEl) return focusEl;
+    focusEl=document.createElement('div'); focusEl.className='focus-stage'; focusEl.id='labFocus';
+    focusEl.setAttribute('role','dialog'); focusEl.setAttribute('aria-modal','true'); focusEl.setAttribute('aria-label','专注演示：放大画面与多板块便签墙'); focusEl.setAttribute('tabindex','-1');
+    focusEl.innerHTML=
+      '<header class="fs-bar">'+
+        '<div class="fs-id"><span class="fs-kicker">FOCUS STAGE · 专注演示</span><b id="fsTitle"></b><span class="fs-step" id="fsStep"></span></div>'+
+        '<div class="fs-tools">'+
+          '<button type="button" class="fs-btn" id="fsDemo" title="按标准流程自动演示（D）">▶ 自动<span class="fs-long">演示</span></button>'+
+          '<button type="button" class="fs-btn" id="fsReset" title="重置当前实验（R）">↺ 重置</button>'+
+          '<button type="button" class="fs-btn" id="fsLens" title="放大细节与读数（Z）">🔍 细节<span class="fs-long">放大</span></button>'+
+          '<button type="button" class="fs-btn" id="fsCtrl" title="打开实验操作台（C）" aria-pressed="false">🎛 操作台</button>'+
+          '<button type="button" class="fs-btn on" id="fsNotesBtn" title="显示 / 隐藏多板块便签墙（N）" aria-pressed="true">📌 便签<span class="fs-long">墙</span></button>'+
+          '<button type="button" class="fs-btn fs-close" id="fsClose" title="退出专注演示（Esc）">✕ 退出<span class="fs-long"> Esc</span></button>'+
+        '</div>'+
+      '</header>'+
+      '<div class="fs-body">'+
+        '<section class="fs-stage" aria-label="放大的演示画面">'+
+          '<div class="fs-slot" id="fsSlot"></div>'+
+          '<div class="fs-caption"><span>悬停 / 点击画面上的小圆点看器材标注 · 双击画面打开细节放大 · 右上「操作台」调参数</span><span class="fs-keys">F 退出 · N 便签墙 · C 操作台</span></div>'+
+        '</section>'+
+        '<aside class="fs-notes" id="fsNotes" aria-label="多板块便签墙">'+
+          '<div class="fs-notes-head"><b>📌 多板块便签墙</b><span>点选板块增删 · 自动记住</span></div>'+
+          '<div class="fs-pins" id="fsPins"></div>'+
+          '<div class="fs-notes-list" id="fsNotesList"></div>'+
+        '</aside>'+
+        '<div class="fs-ctrl" id="fsCtrlPanel" aria-label="实验操作台">'+
+          '<div class="fs-ctrl-head"><b>🎛 实验操作台</b><button type="button" class="fs-btn" id="fsCtrlClose">收起</button></div>'+
+          '<div class="fs-ctrl-slot" id="fsCtrlSlot"></div>'+
+        '</div>'+
+      '</div>';
+    document.body.appendChild(focusEl);
+    q('#fsClose').addEventListener('click',function(){ closeFocus(); });
+    q('#fsDemo').addEventListener('click',function(){ demoActive(); });
+    q('#fsReset').addEventListener('click',function(){ resetActive(); });
+    q('#fsLens').addEventListener('click',function(){ openLens(); });
+    q('#fsCtrl').addEventListener('click',function(){ toggleFocusCtrl(); });
+    q('#fsCtrlClose').addEventListener('click',function(){ toggleFocusCtrl(false); });
+    q('#fsNotesBtn').addEventListener('click',function(){ toggleFocusNotes(); });
+    focusEl.addEventListener('click',function(e){
+      var pin=e.target.closest('[data-fs-pin]'); if(pin){ toggleFocusPin(pin.dataset.fsPin); return; }
+      var op=e.target.closest('[data-fs-op]'); if(op){ focusStepOp(op.dataset.fsOp); return; }
+      var open=e.target.closest('[data-fs-open]'); if(open){ openExam(open.dataset.fsOpen); }
+    });
+    return focusEl;
+  }
+  function redrawActive(key){
+    var fire=function(){
+      try{ window.dispatchEvent(new Event('resize')); }catch(err){}
+      if(activeKey()!==key) return;
+      var api=null;
+      if(key==='phy:circuit') api=window.PhyCircuit;
+      else if(key==='chem:balance') api=window.ChemBalance;
+      else if(key==='chem:limit') api=window.ChemLimit;
+      else if(key==='bio:microscope') api=window.BioMicroscope;
+      else if(key==='bio:plasmolysis') api=window.BioPlasmolysis;
+      else if(key==='bio:respiration') api=window.BioRespiration;
+      else if(key==='bio:pigments') api=window.BioPigments;
+      if(api&&api.draw){ try{ api.draw(); }catch(err){} }
+    };
+    setTimeout(fire,0); setTimeout(fire,120);
+  }
+  function openFocus(){
+    var key=activeKey(), def=LABS[key];
+    if(!key||!def){ toast('当前页面暂无可专注演示'); return; }
+    var host=q(def.host); if(!host){ toast('未找到当前演示画面'); return; }
+    ensureFocus();
+    if(focusOpen) closeFocus(true);
+    focusKey=key;
+    var leftCard=host.closest('.card'), ctrl=null;
+    if(leftCard&&leftCard.parentElement){
+      ctrl=Array.prototype.filter.call(leftCard.parentElement.children,function(c){ return c!==leftCard && c.classList.contains('card'); })[0]||null;
+    }
+    focusSaved={host:host,parent:host.parentNode,next:host.nextSibling,ctrl:ctrl,ctrlParent:ctrl?ctrl.parentNode:null,ctrlNext:ctrl?ctrl.nextSibling:null};
+    if(lens.classList.contains('open')) closeLens();
+    if(drawer.classList.contains('open')) closeExam();
+    help.classList.remove('open');
+    host.classList.add('fs-host');
+    q('#fsSlot').appendChild(host);
+    if(ctrl){ ctrl.classList.add('fs-ctrl-card'); q('#fsCtrlSlot').appendChild(ctrl); }
+    q('#fsCtrl').style.display=ctrl?'':'none';
+    focusOpen=true; focusCtrlOpen=false;
+    q('#fsTitle').textContent=def.name;
+    focusEl.classList.add('open');
+    document.body.classList.add('focus-open');
+    toggleFocusCtrl(false);
+    toggleFocusNotes(focusNotesOpen);
+    renderFocusChrome();
+    redrawActive(key);
+    setTimeout(function(){ if(focusOpen){ redrawActive(focusKey); focusEl.focus(); } },80);
+  }
+  function closeFocus(silent){
+    if(!focusOpen) return;
+    var key=focusKey, saved=focusSaved;
+    focusOpen=false; focusSaved=null; focusKey=null; focusCtrlOpen=false;
+    if(focusEl){ focusEl.classList.remove('open','ctrl-open','notes-off'); }
+    document.body.classList.remove('focus-open');
+    if(saved){
+      if(saved.host){ saved.host.classList.remove('fs-host'); if(saved.parent) saved.parent.insertBefore(saved.host,saved.next||null); }
+      if(saved.ctrl){ saved.ctrl.classList.remove('fs-ctrl-card'); if(saved.ctrlParent) saved.ctrlParent.insertBefore(saved.ctrl,saved.ctrlNext||null); }
+    }
+    if(key) redrawActive(key);
+    if(!silent){ var b=q('#coachFocus'); if(b) b.focus(); toast('已退出专注演示'); }
+  }
+  q('#coachFocus').addEventListener('click',function(){ if(focusOpen) closeFocus(); else openFocus(); });
 
   
   var lensState={scale:1,x:0,y:0,drag:null};
@@ -1145,10 +1413,17 @@
       if(k==='z'){ closeLens(); return; }
       return;
     }
+    if(focusOpen){
+      if(e.key==='Escape'){ e.preventDefault(); if(modal.classList.contains('open')){ closeDeep(); return; } if(drawer.classList.contains('open')){ closeExam(); return; } if(focusCtrlOpen) toggleFocusCtrl(false); else closeFocus(); return; }
+      if(k==='f'){ e.preventDefault(); closeFocus(); return; }
+      if(k==='n'){ e.preventDefault(); toggleFocusNotes(); return; }
+      if(k==='c'){ e.preventDefault(); toggleFocusCtrl(); return; }
+    }
     if(e.key==='Escape'){ closeExam(); closeDeep(); help.classList.remove('open'); hideTermTip(); return; }
     if(k==='e'){ e.preventDefault(); if(drawer.classList.contains('open')){ if(examTab==='steps'){ examTab='points'; renderExam(); } else closeExam(); } else { examTab='points'; openExam(); } }
     else if(k==='s'){ e.preventDefault(); if(drawer.classList.contains('open') && examTab==='steps') closeExam(); else openExam('steps'); }
     else if(k==='p'){ e.preventDefault(); if(modal.classList.contains('open') && q('#cmKicker').textContent.indexOf('预测')>=0){ closeDeep(); } else { closeDeep(); openPredictionModal(); } }
+    else if(k==='f'){ e.preventDefault(); openFocus(); }
     else if(k==='n'){ e.preventDefault(); stickySetOpen(!stickyOpen); }
     else if(k==='z'){ e.preventDefault(); openLens(); }
     else if(k==='d'){ e.preventDefault(); demoActive(); }
@@ -1167,7 +1442,7 @@
   }
   window.addEventListener('hashchange',function(){setTimeout(function(){refresh();openInfoFromHash();},60)});
 
-  window.LabCoach={openExam:openExam,closeExam:closeExam,examData:examData,render:renderExam,getActiveKey:function(){return activeKey()},getTab:function(){return examTab}};
+  window.LabCoach={openExam:openExam,closeExam:closeExam,examData:examData,render:renderExam,getActiveKey:function(){return activeKey()},getTab:function(){return examTab},openFocus:openFocus,closeFocus:closeFocus,isFocusOpen:function(){return focusOpen},getFocusNotes:function(){return focusNotes.slice()},toggleFocusNotes:toggleFocusNotes};
   document.addEventListener('lab-info-open',function(e){ if(e.detail&&e.detail.blockId) openExam(e.detail.blockId); });
   
   observeApparatus();

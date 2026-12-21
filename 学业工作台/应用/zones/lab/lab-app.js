@@ -579,7 +579,7 @@
     ['angle','mu','mass'].forEach(function(id){
       var el=$('#'+id);
       el.addEventListener('input',function(){
-        phy[id]=parseFloat(el.value);
+        phy[id==='angle'?'theta':id]=parseFloat(el.value);
         phyReset();
       });
     });

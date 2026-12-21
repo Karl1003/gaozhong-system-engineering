@@ -365,7 +365,7 @@
         <p class="pr-note">${hasGuide ? '导引例题为 OCR 转录，公式或图形以原页/原书为准。' : item.kind === 'exercise' ? '教材原题为 OCR 摘录，可能缺少公式或图形，答案以课本为准。' : '高考真题含原卷答案与解析，选择题可提交判定。'}</p>
       </div>
     </aside>`;
-    const q = `<main class="pr-main">
+    const q = `<main class="pr-main reading" data-reading="practice:${esc(st.subject || '')}:${esc(item.id || item.n || '')}">
       <div class="card pr-question">
         <div class="pr-q-head"><div class="pr-q-meta">${meta}</div><div class="pr-q-num">第 ${item.n} 题</div></div>
         ${passage}

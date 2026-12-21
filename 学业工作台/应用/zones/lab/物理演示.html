@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="lab-info.css">
 <link rel="stylesheet" href="lab-v2.css">
 <link rel="stylesheet" href="lab-sci.css">
+<link rel="stylesheet" href="phy-problem.css">
 </head>
 <body>
 <header class="top">
@@ -38,13 +39,14 @@
       <div>
         <div class="kicker">物理演示 · 力学与运动演示</div>
         <h1>物理演示</h1>
-        <p class="sub">按真实实验流程选器材、调条件、操作、采集数据并得到结论。当前开放「斜面小车」「探究弹簧形变」「探究平抛运动」；其余高中实验见实验目录的实验卡与模型/交互入口。</p>
+        <p class="sub">按真实实验流程选器材、调条件、操作、采集数据并得到结论。当前开放「斜面小车」「探究弹簧形变」「探究平抛运动」「电路 · 欧姆定律」与「题图转模拟」：上传力学题图或粘贴题干，自动/协议生成受力分析与连续运动演示，可用自然语言口令或拖动直接驱动。</p>
       </div>
       <div class="subtabs" role="tablist" aria-label="物理实验切换">
         <button class="subtab on" data-phy="incline" role="tab" aria-selected="true">斜面小车</button>
         <button class="subtab" data-phy="spring" role="tab" aria-selected="false">探究弹簧形变</button>
         <button class="subtab" data-phy="projectile" role="tab" aria-selected="false">探究平抛运动</button>
         <button class="subtab" data-phy="circuit" role="tab" aria-selected="false">电路 · 欧姆定律</button>
+        <button class="subtab" data-phy="problem" role="tab" aria-selected="false">题图转模拟</button>
       </div>
     </div>
 
@@ -328,6 +330,116 @@
       </div>
       <p class="footer-note">说明：导线电阻忽略不计；电池内阻 r 可调（默认 r = 0，即理想电源，路端电压等于电源电动势）；电流表、电压表视为理想电表；电表量程与读数按高中常见实验室量程简化显示。</p>
     </div>
+    <div id="phy-problem" style="display:none">
+      <div class="workflow" id="probFlow" aria-label="题图转模拟流程">
+        <span class="flow-step on"><b>1</b>导入题图或题文</span>
+        <span class="flow-step"><b>2</b>核对模型参数</span>
+        <span class="flow-step"><b>3</b>受力分析</span>
+        <span class="flow-step"><b>4</b>释放·口令驱动</span>
+        <span class="flow-step"><b>5</b>观察读数·保存</span>
+      </div>
+      <div class="grid g2 prob-top">
+        <div class="card prob-left">
+          <div class="card-head"><h2>科学视窗 · 受力图与运动场景</h2><span class="pill ok" id="probScenarioPill">斜面模型</span></div>
+          <div class="prob-scen-tabs" role="tablist" aria-label="力学模型选择">
+            <button type="button" class="prob-scen-btn on" role="tab" aria-selected="true" data-scen="incline">斜面 <small>Inclined plane</small></button>
+            <button type="button" class="prob-scen-btn" role="tab" aria-selected="false" data-scen="horizontal">水平面 <small>Horizontal plane</small></button>
+            <button type="button" class="prob-scen-btn" role="tab" aria-selected="false" data-scen="pulley">滑轮连接体 <small>Pulley system</small></button>
+            <button type="button" class="prob-scen-btn" role="tab" aria-selected="false" data-scen="projectile">抛体运动 <small>Projectile motion</small></button>
+          </div>
+          <div class="prob-art" id="probArt">
+            <div class="prob-stage"><canvas id="probCanvas" aria-label="题图转模拟科学视窗：受力图与力学场景"></canvas></div>
+            <div class="prob-hint" id="probCanvasHint">拖动 F 箭头端点改拉力 · 拖动物块改初始位置 · 滚轮缩放受力图</div>
+          </div>
+          <p class="sci-figcaption" id="probCaption"></p>
+          <div class="row prob-toolbar">
+            <button type="button" class="btn primary" id="probPlay">释放 / 播放</button>
+            <button type="button" class="btn" id="probPause" disabled>暂停</button>
+            <button type="button" class="btn" id="probReset">重置</button>
+            <label class="prob-speed"><span>倍速</span><input type="range" id="probSpeed" min="0.25" max="2" step="0.25" value="1" aria-label="运动播放倍速"><b id="probSpeedVal">1.00×</b></label>
+            <label class="prob-check"><input type="checkbox" id="probFbdToggle" checked> 受力图 FBD</label>
+            <label class="prob-check"><input type="checkbox" id="probVecToggle" checked> 速度 / 重力矢量</label>
+          </div>
+          <div class="metrics prob-metrics" id="probMetrics" aria-live="polite"></div>
+          <div class="prob-grid2">
+            <div class="prob-subcard">
+              <div class="card-head"><h3>实时状态与方程</h3><span class="pill" id="probRegime">—</span></div>
+              <div class="prob-eq" id="probEquation"></div>
+            </div>
+            <div class="prob-subcard">
+              <div class="card-head"><h3>隔离体受力清单</h3><span class="pill">SI · FBD</span></div>
+              <div class="prob-forces" id="probForceList"></div>
+            </div>
+          </div>
+          <p class="note prob-assum" id="probAssumption"></p>
+        </div>
+        <div class="card prob-right">
+          <div class="card-head"><h2>题图 / 题文导入</h2><span class="pill">lab-problem-spec/v1</span></div>
+          <div class="prob-drop" id="probDrop" role="button" tabindex="0" aria-label="拖入、选择或粘贴题图">
+            <input type="file" id="probImgInput" accept="image/*" hidden>
+            <b>拖入 / 选择 / 粘贴题图</b>
+            <span>PNG · JPEG · WebP · ≤ 8 MB · 仅作本机半透明参考底图，不上传、不自动猜测图片语义</span>
+            <em id="probImgName">尚未载入题图</em>
+          </div>
+          <div class="row prob-img-row">
+            <button type="button" class="btn small" id="probImageToggle" aria-pressed="false" disabled>显示题图底图</button>
+            <label class="prob-opacity"><span>透明度</span><input type="range" id="probImageOpacity" min="15" max="75" step="5" value="38" aria-label="题图底图透明度"><b id="probImageOpacityVal">38%</b></label>
+          </div>
+          <label class="prob-label" for="probText">题干文字（可粘贴，本地规则解析）</label>
+          <textarea id="probText" rows="4" placeholder="例：质量 2 kg 的物块在倾角 30° 的斜面上，动摩擦因数 0.25，从静止释放，求物块下滑的加速度。"></textarea>
+          <div class="row prob-import-row">
+            <button type="button" class="btn primary small" id="probParse">解析题文并载入</button>
+            <button type="button" class="btn small" id="probCopyPrompt">复制 AI 协议交接词</button>
+            <button type="button" class="btn small" id="probProtocolToggle" aria-expanded="false">协议 JSON</button>
+          </div>
+          <div class="prob-subcard" id="probProtocolBox" hidden>
+            <p class="note">把题图发给对话中的助手并粘贴交接词，助手会按 <code>lab-problem-spec/v1</code> 输出协议 JSON；粘贴到下框后点「导入协议 JSON」，或把当前场景导出交给助手。</p>
+            <textarea id="probProtocolText" rows="7" spellcheck="false" aria-label="题图转模拟协议 JSON"></textarea>
+            <div class="row">
+              <button type="button" class="btn small primary" id="probImport">导入协议 JSON</button>
+              <button type="button" class="btn small" id="probCopyProtocol">复制当前场景协议</button>
+              <button type="button" class="btn small" id="probExport">下载协议 JSON</button>
+            </div>
+          </div>
+          <div class="prob-subcard">
+            <div class="card-head"><h3>模型参数</h3><b class="prob-en" id="probParamsEn"></b></div>
+            <div class="prob-controls" id="probControls"></div>
+          </div>
+          <div class="prob-subcard">
+            <div class="card-head"><h3>动作口令</h3><span class="pill">自然语言驱动</span></div>
+            <div class="row prob-cmd-row">
+              <input type="text" id="probCmd" placeholder="例：把拉力调到 12 N，释放" aria-label="动作口令">
+              <button type="button" class="btn primary small" id="probCmdRun">执行</button>
+            </div>
+            <div class="prob-chips" id="probCmdChips"></div>
+          </div>
+          <div class="row prob-actions">
+            <button type="button" class="btn small" id="probSave">保存到记录本</button>
+            <button type="button" class="btn small" id="probCsv">导出 CSV</button>
+          </div>
+          <p class="note prob-msg" id="probMsg" role="status" aria-live="polite">导入题图、粘贴题干解析，或在对话中让助手读图生成协议 JSON 后导入。也可以直接调右侧参数并点「释放 / 播放」。</p>
+          <div class="prob-recent" id="probRecent" hidden></div>
+        </div>
+      </div>
+      <div class="grid g2 prob-knowledge">
+        <div class="card">
+          <div class="card-head"><h2>实验目的、本质与标准步骤</h2><span class="pill">科学内容层</span></div>
+          <div class="prob-kv"><h3>演示目标 / 实验目的</h3><p class="note" id="probPurpose"></p></div>
+          <div class="prob-kv"><h3>实验本质 · 受力与运动关系</h3><p class="note" id="probEssence"></p></div>
+          <h3>标准操作步骤</h3>
+          <ol class="prob-list" id="probSteps"></ol>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>考点落点与易错提醒</h2><span class="pill">衔接实验卡</span></div>
+          <h3>考点落点</h3>
+          <ul class="prob-list" id="probPoints"></ul>
+          <h3>易错提醒</h3>
+          <ul class="prob-list prob-traps" id="probTraps"></ul>
+          <p class="note">对应实验卡：<a href="实验目录.html#exp-WL-01">斜面小车</a> / <a href="实验目录.html#exp-WL-05">探究平抛运动</a> · 同主题标准流程可在 <a href="分步演示.html">分步演示</a> 查看。本工具用于模型演示与数值辅助，不替代规范实验测量。</p>
+        </div>
+      </div>
+      <p class="footer-note">说明：本地静态离线模块，不调用视觉大模型、不上传图片；题图只作为半透明参考底图，题干文字用本地规则解析（需核对），题图语义由助手在对话中读图后按 lab-problem-spec/v1 协议导入。物理模型采用质点 / 共点力 / 理想绳滑轮假设，受力为实时理论值；v0 的非零值与 F 的符号约定见各模型说明。</p>
+    </div>
   </section>
 </main>
   <aside class="nb-drawer" id="nbDrawer" aria-label="实验记录本">
@@ -344,6 +456,7 @@
 <script src="lab-app.js"></script>
 <script src="phy-projectile.js"></script>
 <script src="phy-circuit.js"></script>
+<script src="phy-problem.js"></script>
 
 <script src="experiments-data.js"></script>
 <script src="lab-basis.js"></script>

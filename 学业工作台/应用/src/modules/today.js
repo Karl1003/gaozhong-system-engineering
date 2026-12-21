@@ -634,13 +634,14 @@ function mount(root, ctx) {
         if (gap >= 5 && gap <= 180) rows.push(`<div class="plan-break">课间休息 ${gap} 分钟</div>`);
       }
     });
+    const LS = WB.learningState || null, weekSlots = LS ? LS.slotsForToday() : [], hasWeekPlan = !!(LS && Object.keys(LS.getWeekPlan()).some(k => (LS.getWeekPlan()[k] || []).length));
     return `
       <div class="dash-block" data-block="plan">
         ${head('plan')}
         <div class="card plan-card">
           <div class="section-title">
             <div><p data-ex>按自己的节奏排课；每节可转成今日任务，课间自动标出。</p></div>
-            <div class="plan-head-acts"><button class="btn ghost small" data-action="plan-to-tasks" title="把今天课表里还没转任务的节，一次加到今日任务">转任务</button><button class="btn ghost small" data-action="plan-copy-last" title="把最近一天排过的课复制到今天">沿用</button><span class="plan-now">现在 ${nowText}</span></div>
+            <div class="plan-head-acts">${hasWeekPlan ? `<button class="btn ghost small" data-action="plan-from-week" title="按每周课表把今天星期${'一二三四五六日'[(new Date().getDay() + 6) % 7]}的课排进今日课表">按周课表${weekSlots.length ? ' +' + weekSlots.length : ''}</button>` : ''}<button class="btn ghost small" data-action="plan-to-tasks" title="把今天课表里还没转任务的节，一次加到今日任务">转任务</button><button class="btn ghost small" data-action="plan-copy-last" title="把最近一天排过的课复制到今天">沿用</button><span class="plan-now">现在 ${nowText}</span></div>
           </div>
           <div class="plan-list">${rows.length ? rows.join('') : '<div class="plan-empty">今天还没排课。<span data-ex>先加一节 45 分钟的，把要学的内容写清楚。</span></div>'}</div>
           <div class="plan-form">
@@ -685,10 +686,12 @@ function mount(root, ctx) {
         </div>
       </div>
       <div class="dash-mini"><b>${BLOCK_NAME[k]}</b><button type="button" class="btn ghost small" data-dash-expand>展开</button></div>`;
+    const last = window.WB && WB.router && WB.router.last ? WB.router.last() : null;
+    const resume = last && last.hash && last.key !== 'today' ? `<button class="btn ghost" data-action="resume-last" title="回到上次离开的位置${last.title ? '：' + ctx.helpers.esc(last.title) : ''}">继续上次</button>` : '';
     return `
   <section class="page overview">
     <div class="overview-hero">
-      <span class="hero-ghost" aria-hidden="true">COLD // 01</span>
+      <span class="hero-ghost" aria-hidden="true">COLD //</span>
       <svg class="hero-flow" viewBox="0 0 640 220" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id="flowA" x1="0" y1="0" x2="1" y2="0">
@@ -703,7 +706,7 @@ function mount(root, ctx) {
         <h1>今天先做这一件</h1>
         <p data-ex>把今天的课表排好，卡点记进速记；完成下一件，再看复习和必背。</p>
         <div class="overview-actions">
-          <button class="btn" data-action="focus-next">开始下一件</button><button class="btn ghost" data-nav="progress">周报</button><button class="btn ghost" data-action="open-recite">背诵</button>
+          <button class="btn" data-action="focus-next">开始下一件</button><button class="btn ghost" data-nav="progress">周报</button><button class="btn ghost" data-action="open-recite">背诵</button>${resume}
         </div>
       </div>
       <div class="overview-stats">
@@ -767,7 +770,7 @@ function mount(root, ctx) {
           <div class="top"><span class="pill ${ctx.data.colors[m.action] || 'blue'}">${ctx.helpers.esc(ctx.data.labels[m.action] || m.action)}</span><span class="pill">今日方法</span></div>
           <div class="big">${ctx.helpers.esc(m.title)}</div>
           <p class="footnote" data-ex>${ctx.helpers.esc(m.when)}</p>
-          <div class="steps">${(m.steps || []).slice(0,3).map((s,i)=>`<div><i>0${i+1}</i><span>${ctx.helpers.esc(s)}</span></div>`).join('')}</div>
+          <div class="steps">${(m.steps || []).slice(0,3).map((s)=>`<div><i aria-hidden="true">·</i><span>${ctx.helpers.esc(s)}</span></div>`).join('')}</div>
           <div class="hero-actions" style="margin-top:4px">
             <button class="btn small" data-action="open-method" data-id="${ctx.helpers.esc(m.id)}">展开</button>
             <button class="btn ghost small" data-action="next-method">换一个</button>
@@ -777,22 +780,7 @@ function mount(root, ctx) {
     </div>
   </section>`;
   }
-  WB.quickNotes = {
-    list: readQuickNotes,
-    add: addQuickNote,
-    toggle: toggleQuickNote,
-    remove: removeQuickNote,
-    markdown: quickNotesMarkdown,
-    setPrefs: setQuickPrefs,
-    getAttachment
-  };
-  WB.dayPlan = {
-    list: readPlan,
-    add: addPlan,
-    copyLast: copyLastPlan,
-    toggle: togglePlan,
-    setDone: setPlanDone,
-    remove: removePlan
-  };
+  WB.quickNotes = { list: readQuickNotes, add: addQuickNote, toggle: toggleQuickNote, remove: removeQuickNote, markdown: quickNotesMarkdown, setPrefs: setQuickPrefs, getAttachment };
+  WB.dayPlan = { list: readPlan, add: addPlan, copyLast: copyLastPlan, toggle: togglePlan, setDone: setPlanDone, remove: removePlan };
   WB.register(manifest, { mount: mount, unmount: unmount });
 })(window.WB = window.WB || {});

@@ -115,15 +115,13 @@
     <h3 style="font-size:19px;font-weight:700;line-height:1.35;margin:7px 0 3px">${esc(name)}</h3>
     <div class="count" style="font-family:var(--body);font-size:12.5px;line-height:1.5;color:var(--tx2)"><b style="font-weight:600;color:var(--tx2)">${tables}</b> 张表 · ${tables ? '含决策表' : '词典动态'}</div>
     ${body}
-    <div class="hero-actions" style="margin-top:10px;align-items:center"><button class="btn ghost small" data-action="toggle-pin" data-pin="d:${esc(id)}" data-pin-short="1">${pinned ? '取消总览' : '固定总览'}</button><span style="margin-left:auto;color:var(--tx3);font-size:12px">${esc(id)}</span></div>
+    <div class="hero-actions" style="margin-top:10px;align-items:center"><button class="btn ghost small" data-action="toggle-pin" data-pin="d:${esc(id)}" data-pin-short="1">${pinned ? '取消总览' : '固定总览'}</button></div>
   </div>`;
   }
 
-  function decisionRow(esc, t, i) {
+  function decisionRow(esc, t) {
     return `<div class="table-row">
-          <span class="idx">${String(i + 1).padStart(2, '0')}</span>
           <b title="${esc(t.title || '')}">${esc(t.title || '')}</b>
-          <span class="tag">${esc(t.boardId || '')}</span>
           <span class="pill ${t.priority === 'P0' ? 'amber' : 'blue'}">${esc(t.priority || '')}</span>
           <button class="btn ghost small" data-action="open-table" data-dom="${esc(t.domSectionId || '')}">打开</button>
         </div>`;
@@ -142,7 +140,7 @@
       return `<span class="pill ${cls}" title="${esc(g.purpose || g.cmd || '')}">${esc(g.name)}${live ? ' · ' + esc(detail) : ''}</span>`;
     }).join('');
     const pending = Array.isArray(eng.pending) ? eng.pending : [];
-    const shown = pending.slice(0, 6).map((p) => `<li><b>${esc(p.id || '')}</b>${esc(p.title || '')}${p.checkedAt ? `<span>${esc(String(p.checkedAt).replace(/（.*$/, ''))}</span>` : ''}</li>`).join('');
+    const shown = pending.slice(0, 6).map((p) => `<li><b>${esc(p.title || '')}</b>${p.checkedAt ? `<span>${esc(String(p.checkedAt).replace(/（.*$/, ''))}</span>` : ''}</li>`).join('');
     const decisions = (Array.isArray(eng.decisions) ? eng.decisions : []).map((d) => `<li><b>${esc(d.date || '')}</b>${esc(d.title || '')}</li>`).join('');
     const at = eng.generatedAt ? String(eng.generatedAt).slice(0, 10) : '';
     return `<details class="card build-eng" open>
@@ -166,13 +164,13 @@
     const m = f.method || {};
     const cx = f.context || {};
     const dims = toArray(m.dimensions).map((d) => `<div class="face-dim">
-      <div class="face-dim-head"><b>${esc(d.id || '')} ${esc(d.name || '')}</b><span>${esc(d.metric || '')}</span></div>
+      <div class="face-dim-head"><b>${esc(d.name || '')}</b><span>${esc(d.metric || '')}</span></div>
       <p>${esc(d.how || '')}</p>
       ${d.example ? `<p class="face-eg">例：${esc(d.example)}</p>` : ''}
     </div>`).join('');
     const psy = toArray(m.psychology).map((p) => `<li><b>${esc(p.name || '')}</b>${esc(p.mechanism || '')}<span class="face-use">${esc(p.use || '')}</span></li>`).join('');
     const life = toArray(m.life).map((x) => `<li>${esc(x)}</li>`).join('');
-    const queue = toArray(plan.queue).map((q) => `<span class="pill blue">${esc(q.id || '')} ${esc(q.title || '')}</span>`).join('');
+    const queue = toArray(plan.queue).map((q) => `<span class="pill blue">${esc(q.title || '')}</span>`).join('');
     const nots = toArray(purpose.not).map((x) => `<li>${esc(x)}</li>`).join('');
     const signals = toArray(c.signals).map((x) => `<li>${esc(x)}</li>`).join('');
     const where = toArray(cx.where).map((x) => `<li>${esc(x)}</li>`).join('');
@@ -246,7 +244,7 @@
     });
     const groupText = [...groups.values()]
       .sort((a, b) => (b.count - a.count) || a.id.localeCompare(b.id))
-      .map((g) => `${g.id} ${g.name} ${g.count}`)
+      .map((g) => `${g.name} ${g.count}`)
       .join(' + ');
 
     const cards = boardDefs.map((b) => {
@@ -256,7 +254,7 @@
       return boardCard(esc, b.id, b.name, secs, mine.length, pinned, mine);
     }).join('');
 
-    const rows = decisionTables.map((t, i) => decisionRow(esc, t, i)).join('');
+    const rows = decisionTables.map((t) => decisionRow(esc, t)).join('');
 
     return `
   <section class="page build-page">

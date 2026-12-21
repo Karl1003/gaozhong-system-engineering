@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-21",
-  "version": "5.0.0-M5D145",
+  "version": "5.0.0-M5D148",
   "gates": [
     {
       "id": "generated",
@@ -33,7 +33,7 @@ window.WB_ENGINEERING =
       "cmd": "node scripts/check-paths.mjs",
       "purpose": "代码与页面无盘符绝对路径、无退场路径",
       "fail": 0,
-      "warn": 118,
+      "warn": 119,
       "ok": true
     },
     {
@@ -489,6 +489,12 @@ window.WB_ENGINEERING =
       "title": "BGM 听感确认与登高音频公开使用前复核（2026-12-20 立）",
       "tag": "开",
       "checkedAt": "2026-12-20（`check-sound` PASS、`check-all` 22 项 FAIL 0；详见 `学业工作台/收件箱/20261220-音频落地/说明.md` 与 `学业工作台/收件箱/20261220-必背音频/说明.md`）"
+    },
+    {
+      "id": "U-98",
+      "title": "信息处理统一方案未建立（2026-12-21 立，2026-12-21 修订）",
+      "tag": "开",
+      "checkedAt": "2026-12-21（Junction 三个可枚举；`validate-content.mjs` errors 0；`check-generated.mjs` FAIL 0；`合宪自检.mjs` SC-01~05 全过；`sync-labs.mjs --check` PASS；`merge-labs.mjs --check` PASS；`knowledge-pack-intake.mjs --check` PASS：7 包/51 概念候选/22 表/26 例题/7 方法）"
     }
   ],
   "decisions": [

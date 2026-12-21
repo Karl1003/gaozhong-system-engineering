@@ -23,6 +23,13 @@ if (!edge) {
 const base = 'file:///' + path.join(APP, 'index.html').replace(/\\/g, '/');
 const profileRoot = path.join(os.tmpdir(), 'wb-render-check');
 const ID_RE = /(?<![A-Za-z0-9])(?:YW|SX|YY|WL|HX|SW|QJ|LG)-[A-Z0-9]{1,6}(?:-[A-Z0-9]{1,6})*(?![A-Za-z0-9])/g;
+const ID_RES = [
+  ID_RE,
+  /(?<![A-Za-z0-9])(?:FE|SE|IC|R|I|TC|UI)-\d{1,3}(?![A-Za-z0-9])/g,
+  /(?<![A-Za-z0-9])U-\d{1,2}(?![A-Za-z0-9])/g
+];
+const BAD_CLASS_RE = /class="(?:km-num|knx-node-i|rp-no|idx|build-arch-no)(?:\s|")/;
+const CSS_BAD_RE = /\bcounter-(?:reset|increment)\s*:|\bcounter\s*\(|content\s*:\s*["'][^"']*\d+\s*\/[^"']*["']/;
 
 const ROUTES = [
   { hash: '', name: '首屏' },
@@ -102,6 +109,13 @@ function visibleText(html) {
 
 const fails = [];
 const rows = [];
+const cssBad = [];
+const styleDir = path.join(APP, 'styles');
+for (const f of fs.readdirSync(styleDir).filter((x) => x.endsWith('.css')).sort()) {
+  const css = fs.readFileSync(path.join(styleDir, f), 'utf8');
+  if (CSS_BAD_RE.test(css)) cssBad.push(f);
+}
+if (cssBad.length) fails.push('CSS 仍有可见编号规则：' + [...new Set(cssBad)].join(' '));
 for (const route of ROUTES) {
   const dom = dump(route.hash);
   const main = dom.match(/<main id="view"[^>]*>([\s\S]*?)<\/main>/);
@@ -111,8 +125,14 @@ for (const route of ROUTES) {
   if (emptyView) fails.push(`${route.name}（${route.hash || '无 hash'}）的 #view 是空的`);
   const text = visibleText(dom);
   if (route.hash && text.includes('这个地址没有对应页面')) fails.push(`${route.name}（${route.hash}）落到了「找不到」页`);
-  const ids = [...new Set(text.match(ID_RE) || [])];
+  const ids = [];
+  for (const re of ID_RES) {
+    re.lastIndex = 0;
+    for (const m of text.match(re) || []) if (!ids.includes(m)) ids.push(m);
+  }
   if (ids.length) fails.push(`${route.name}（${route.hash}）可见文本里有编号：${ids.slice(0, 6).join(' ')}`);
+  const badClass = inner.match(BAD_CLASS_RE);
+  if (badClass) fails.push(`${route.name}（${route.hash}）仍有编号类 DOM：${badClass[0]}`);
   if (route.hash === '#practice' && (!/真实题库/.test(text) || !/高考/.test(text) || !/方法例题/.test(text))) fails.push('真实题库页没有渲染真实题源与练习工作区');
   if (route.hash === '#practice' && /quiz-quarantined|自产题库已整体隔离/.test(text)) fails.push('真实题库页仍显示旧隔离占位文案');
   if ((route.hash === '' || route.hash === '#progress' || route.hash === '#knowledge') && /(开一组练习|练 5 题|开始一组|清错题)/.test(text)) fails.push(`${route.name}（${route.hash || '无 hash'}）仍出现练习入口文案`);
@@ -158,4 +178,4 @@ if (fails.length) {
   for (const f of fails) console.log(' - ' + f);
   process.exit(1);
 }
-console.log(`check-render：PASS（${ROUTES.length} 条路径：首屏有内容，可见文本 0 编号）`);
+console.log(`check-render：PASS（${ROUTES.length} 条路径：首屏有内容，可见文本与 CSS 均为 0 编号）`);

@@ -25,6 +25,7 @@ description: 维护学业工作台的 skill 注册表、工作流与自动运行
 | 改工作台源码、配置、构建、闸门 | `gaozhong-system-workbench`、`engineering-playbook` | `workbench-capability-loop`；收尾 `build-all -VerifyIdempotent` + `check-all` |
 | 写或并专题源 | `topic-build`、`workbench-content` | `gate.topics` → `content-intake` → 全量 `gate.all` |
 | 改内容卡、板块、引用 | `workbench-content`、`workbench-bridge` | `content-intake` → `workbench-capability-loop` |
+| 改虚拟实验室、实验卡、模型或数学模块 | `lab-automation`、`lab-interactive-builder` | `lab-delivery`（`lab.verify` 可单独巡检） |
 | 改项目 Skill / 打包 | `skill-packager`、`workflow-automation` | `skill-release`（校验→打包→扫描） |
 | 做复盘、提案、受控改 Skill | `workbench-evolve` | `weekly-evolve` 或 `run-workflow` 后 `apply-skill-change.mjs` |
 | 清理废料、压缩上下文、更新工程现状 | `workspace-upkeep` | `scan-waste.mjs` → 归档/删除 → 现状文档 → `build-all -VerifyIdempotent` + `check-all` |
@@ -80,3 +81,4 @@ pwsh 本地AGENTS\工具\auto-run.ps1 -UninstallTask    # 移除该任务
 - 2026-12-17：建立；把现有运行器升级为带校验、反馈报告与条件自动运行的工作流入口。
 - 2026-12-18：路由表加入 `workspace-upkeep`（清理废料、压缩上下文、更新工程现状）；平台资源线技能（`platform-*`、`resource-preset`）不属工作台产品技能，只在数据收集/平台资源任务使用。
 - 2026-12-18（M5D82）：资源线 5 个技能独立成 `platform-resources` 包并入库；路由表增加平台资源检索/接入预设入口，明确不进产品路由。
+- 2026-12-21：新增 `lab-automation` 与 `lab-delivery` 工作流；实验室交付改走 `lab-workflow.mjs` 一条命令链。

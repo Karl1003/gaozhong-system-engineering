@@ -48,6 +48,7 @@ description: 用于高中系统工程与学业工作台（守中致通）的任�
 | 任务 | Skill |
 |---|---|
 | 三维/视差/光标/昼夜/悬浮窗 | `workbench-fx` |
+| 虚拟实验室构建、回归、打包与同步 | `lab-automation`（入口）、`lab-interactive-builder`（领域规则） |
 | 地图→板块、公式→板块、课表导入、跨源消息 | `workbench-bridge` |
 | 内容源增删改、概念卡清理、章节边、卡↔工具 | `workbench-content` |
 | 收工复盘、批次规划、指标对比、改回 Skill | `workbench-evolve` |

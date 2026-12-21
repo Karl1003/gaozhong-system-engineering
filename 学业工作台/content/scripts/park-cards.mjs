@@ -11,7 +11,9 @@ const write = (rel, obj) => fs.writeFileSync(path.join(content, rel), JSON.strin
 const hash = (obj) => 'sha256:' + crypto.createHash('sha256').update(JSON.stringify(obj)).digest('hex');
 
 const parkDoc = read('indexes/concept-park.v1.json');
-const parkIds = new Set((parkDoc.cards || []).map((x) => x.id).filter(Boolean));
+const parkMap = new Map((parkDoc.cards || []).filter((x) => x && x.id).map((x) => [x.id, x]));
+const parkIds = new Set(parkMap.keys());
+const parkDate = parkDoc.updated || '2026-12-21';
 if (!parkIds.size) {
   console.log('concept-park：没有待移卡片');
   process.exit(0);
@@ -29,7 +31,7 @@ for (const f of boardFiles) {
   let hit = 0;
   for (const card of b.cards || []) {
     if (parkIds.has(card.id)) {
-      moved.push({ card, fromBoard: b.board.id });
+      moved.push({ card, fromBoard: b.board.id, reason: parkMap.get(card.id).reason });
       hit++;
     } else {
       keep.push(card);
@@ -52,7 +54,7 @@ if (!moved.length) {
 
 const unassigned = read('knowledge/unassigned.json');
 const existing = new Set((unassigned.cards || []).map((c) => c.id));
-for (const { card, fromBoard } of moved) {
+for (const { card, fromBoard, reason } of moved) {
   if (existing.has(card.id)) continue;
   unassigned.cards.push({
     ...card,
@@ -60,7 +62,7 @@ for (const { card, fromBoard } of moved) {
     bcode: '',
     board: '★非概念·视图层清除',
     noncon: true,
-    noncon_reason: '2026-12-15 概念卡清理：OCR/FRAG 残片，移出板块',
+    noncon_reason: `${parkDate} 概念卡清理：${reason || 'OCR/FRAG 残片，移出板块'}`,
     fromBoard
   });
   existing.add(card.id);
@@ -89,7 +91,7 @@ write('manifest.json', manifest);
 const index = read('indexes/board-index.json');
 const byId = new Map(changedBoards.map((b) => [b.id, b.count]));
 for (const b of index.boards) if (byId.has(b.id)) b.count = byId.get(b.id);
-index.updated = '2026-12-15';
+index.updated = parkDate;
 write('indexes/board-index.json', index);
 
 console.log(`concept-park：移出 ${moved.length} 张，blocks ${changedBoards.length} 个；板块 ${manifest.counts.cardsInBoards}，未归 ${manifest.counts.unassigned}，总 ${manifest.counts.cardsTotal}`);

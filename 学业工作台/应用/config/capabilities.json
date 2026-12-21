@@ -1,7 +1,7 @@
 {
   "schema": "workbench/capability-registry/v1",
   "generated": "2026-12-21",
-  "version": "5.0.0-M5D145",
+  "version": "5.0.0-M5D148",
   "counts": {
     "modules": 19,
     "zones": 3,
@@ -11,14 +11,14 @@
     "styles": 23,
     "skins": 0,
     "sharedApis": 8,
-    "skills": 26,
-    "projectSkills": 35,
-    "workflows": 9
+    "skills": 31,
+    "projectSkills": 36,
+    "workflows": 12
   },
   "content": {
     "boards": 43,
     "sections": 52,
-    "cards": 1884,
+    "cards": 1868,
     "quiz": 1327,
     "quizQuarantined": 1123,
     "tables": 64,
@@ -101,7 +101,7 @@
     },
     {
       "id": "practice",
-      "title": "练习说明",
+      "title": "真实题库",
       "route": "#practice",
       "kind": "view",
       "styleSlot": "K1",
@@ -637,6 +637,36 @@
       "name": "专题源闸门",
       "kind": "gate",
       "accept": "输出 check-topics：FAIL 0"
+    },
+    {
+      "id": "lab.build",
+      "name": "实验室清单与打包",
+      "kind": "build",
+      "accept": "build PASS；manifest 刷新、dist 重建且 missing refs none"
+    },
+    {
+      "id": "lab.regress.source",
+      "name": "实验室最新回归（源码）",
+      "kind": "gate",
+      "accept": "regress PASS 且最新版本测试 N/N PASS"
+    },
+    {
+      "id": "lab.regress.dist",
+      "name": "实验室最新回归（dist）",
+      "kind": "gate",
+      "accept": "regress PASS 且最新版本测试 N/N PASS"
+    },
+    {
+      "id": "lab.verify",
+      "name": "实验室静态契约与主线漂移",
+      "kind": "gate",
+      "accept": "verify PASS；核心闸门 FAIL 0；主线集成漂移仅 WARN"
+    },
+    {
+      "id": "lab.sync",
+      "name": "实验室同步主线（受保护）",
+      "kind": "generate",
+      "accept": "sync PASS；主线与 dist 全文件一致；有集成差异时默认拒绝覆盖"
     }
   ],
   "projectSkills": [
@@ -669,6 +699,11 @@
       "id": "gongkai-hexian",
       "name": "开工合宪",
       "description": "每轮开工前跑法治三件套并给出是否可开工的结论。用户说开工、开始干、接着做、合宪自检、跑三件套、法治检查时使用；也可在改完法条或执行器后自检。"
+    },
+    {
+      "id": "lab-automation",
+      "name": "lab-automation",
+      "description": "高中虚拟实验室的自动化交付与巡检：用 lab-workflow.mjs 和 lab-delivery 工作流完成构建、打包、契约校验、最新回归与主线同步保护，减少手工复读和 token 消耗。用于实验室改完后的验证、打包、同步、巡检或新增版…"
     },
     {
       "id": "legislation-drafting",
@@ -908,6 +943,30 @@
       "name": "外包优先分流",
       "steps": [
         "outsource.route"
+      ]
+    },
+    {
+      "id": "lab-delivery",
+      "name": "实验室交付闭环",
+      "steps": [
+        "lab.build",
+        "lab.regress.source",
+        "lab.regress.dist",
+        "lab.verify"
+      ]
+    },
+    {
+      "id": "lab-check",
+      "name": "实验室快速巡检",
+      "steps": [
+        "lab.verify"
+      ]
+    },
+    {
+      "id": "lab-sync",
+      "name": "实验室同步主线",
+      "steps": [
+        "lab.sync"
       ]
     }
   ]

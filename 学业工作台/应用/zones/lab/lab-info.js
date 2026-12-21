@@ -343,6 +343,7 @@
     renderBlock:renderBlock,
     blockText:blockPlain,
     mount:mount,
-    open:open
+    open:open,
+    register:function(key,data){ if(key&&data) INFO[key]=data; }
   };
 })();

@@ -14,12 +14,12 @@
     "title": "热学",
     "code": "RX",
     "displayPrefix": "WL-RX",
-    "declaredCount": 56,
+    "declaredCount": 54,
     "template": "concept",
     "status": "active",
     "route": "knowledge://board/WL-B03"
   },
-  "cardCount": 56,
+  "cardCount": 54,
   "cards": [
     {
       "id": "WL-GN-252",
@@ -917,7 +917,6 @@
       "kind": "OK",
       "glv": "B",
       "cat_lv": "C（册级粗分）",
-      "noncon": false,
       "term": {
         "en": "surface tension of a liquid",
         "abbr": "γ",
@@ -1246,7 +1245,6 @@
       "kind": "OK",
       "glv": "B",
       "cat_lv": "B（关键词规则）",
-      "noncon": false,
       "term": {
         "en": "internal energy of a body",
         "abbr": "U",
@@ -1982,52 +1980,6 @@
       }
     },
     {
-      "id": "WL-C-1179",
-      "anchor": "WL-C-1179",
-      "disp": "WL-RX-062",
-      "s": "物理",
-      "c": "内能",
-      "disp_name": "内能",
-      "board": "热学",
-      "bid": "WL-B03",
-      "bcode": "RX",
-      "old_big": "",
-      "old_mid": "",
-      "base": "物理/物理选择性必修第三册_按节拆分/物理选择性必修第三册/01_第一章_分子动理论/04_4_分子动能和分子势能.pdf",
-      "ex": "【教材原文回查还原|A（强）】物体中所有分子的热运动动能与分子势能的总和，叫作物体的内能（internal energy）。",
-      "kind": "主干概念",
-      "glv": "A",
-      "cat_lv": "概念",
-      "noncon": false,
-      "term": {
-        "en": "internal energy",
-        "abbr": "U",
-        "src": "物理选择性必修第三册\\01_第一章_分子动理论\\04_4_分子动能和分子势能.pdf 第2页",
-        "lv": "A",
-        "src_type": "权威百科并列",
-        "src_name": "Wikipedia EN: internal energy（单源待二次校核）"
-      },
-      "gsrc": {
-        "gaokao": "简答题常考；常考设问「判断内能变化」；关键一步=先分别考察分子动能与分子势能再合并判断",
-        "value": "教材位置：物理/物理选择性必修第三册_按节拆分/物理选择性必修第三册/第1章 分子动理论.old/04_分子动能和分子势能.pdf；条目类型：概念；前置后继与易混边界待精修包补全",
-        "src_type": "教材并列",
-        "src_name": "人教B版拆分库 物理/物理选择性必修第三册_按节拆分/物理选择性必修第三册/第1章 分子动理论.old/04_分子动能和分子势能.pdf",
-        "note": "主干概念补齐 1114"
-      },
-      "cls126": "",
-      "art19": "",
-      "cross": "",
-      "st": "done",
-      "bpath": "物理/物理选择性必修第三册_按节拆分/物理选择性必修第三册/01_第一章_分子动理论/04_4_分子动能和分子势能.pdf",
-      "blvl": "sec",
-      "prov": {
-        "st": "exact",
-        "cov": 1,
-        "defHit": true,
-        "rev": "v13-8gram-r52"
-      }
-    },
-    {
       "id": "WL-C-1180",
       "anchor": "WL-C-1180",
       "disp": "WL-RX-063",
@@ -2232,52 +2184,6 @@
         "rev": "m5d2-full-prov-20261207",
         "src": "物理/物理选择性必修第三册_按节拆分/物理选择性必修第三册/02_第二章_气体固体和液体/05_5_液体.pdf",
         "note": "主题卡：教材本节原文定位与引用，非单句定义（M5D2 全量补录）"
-      }
-    },
-    {
-      "id": "WL-C-1186",
-      "anchor": "WL-C-1186",
-      "disp": "WL-RX-069",
-      "s": "物理",
-      "c": "表面张力",
-      "disp_name": "表面张力",
-      "board": "热学",
-      "bid": "WL-B03",
-      "bcode": "RX",
-      "old_big": "",
-      "old_mid": "",
-      "base": "物理/物理选择性必修第三册_按节拆分/物理选择性必修第三册/02_第二章_气体固体和液体/05_5_液体.pdf",
-      "ex": "【教材原文回查还原|A（强）】这种力使液体表面绷紧，叫作液体的表面张力（surface tension）。",
-      "kind": "主干概念",
-      "glv": "A",
-      "cat_lv": "概念",
-      "noncon": false,
-      "term": {
-        "en": "surface tension",
-        "abbr": "无通用简写",
-        "src": "物理选择性必修第三册\\02_第二章_气体固体和液体\\05_5_液体.pdf 第2页",
-        "lv": "A",
-        "src_type": "权威百科并列",
-        "src_name": "Wikipedia EN: surface tension（单源待二次校核）"
-      },
-      "gsrc": {
-        "gaokao": "推断题常考；常见设问「解释液面收缩现象」；关键一步=先明确表面层分子分布较稀疏再说明张力沿液面切向",
-        "value": "教材位置：物理/物理选择性必修第三册_按节拆分/物理选择性必修第三册/02_第二章_气体固体和液体/05_5_液体.pdf；条目类型：概念；前置后继与易混边界待精修包补全",
-        "src_type": "教材并列",
-        "src_name": "人教B版拆分库 物理/物理选择性必修第三册_按节拆分/物理选择性必修第三册/02_第二章_气体固体和液体/05_5_液体.pdf",
-        "note": "主干概念补齐 1114"
-      },
-      "cls126": "",
-      "art19": "",
-      "cross": "",
-      "st": "done",
-      "bpath": "物理/物理选择性必修第三册_按节拆分/物理选择性必修第三册/02_第二章_气体固体和液体/05_5_液体.pdf",
-      "blvl": "sec",
-      "prov": {
-        "st": "exact",
-        "cov": 1,
-        "defHit": true,
-        "rev": "v13-8gram-r52"
       }
     },
     {
@@ -2529,5 +2435,5 @@
       }
     }
   ],
-  "contentHash": "sha256:96bfd0a925e0eb66199e174e47c1625f99ca71d39af6b383751d1961ce56a6f8"
+  "contentHash": "sha256:a5a6d69a06473900aac848c085348dba0b638cdc37f2b9883a24377eb13bd9f4"
 }

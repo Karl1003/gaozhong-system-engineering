@@ -8,7 +8,8 @@
     recent:'wb-lab-palette-recent-v1',
     predict:'labPredict:',
     visits:'wb-lab-v2-visits',
-    meta:'wb-lab-v2-meta'
+    meta:'wb-lab-v2-meta',
+    problemHistory:'wb-lab-problem-history-v1'
   });
   var listeners={};
   var resolvers=[];

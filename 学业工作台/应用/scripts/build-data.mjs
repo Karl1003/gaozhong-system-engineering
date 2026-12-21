@@ -60,10 +60,10 @@ const CARD_FIELDS = ['id', 'bid', 'subject', 'board', 'title', 'tools'];
 /** 台账计数（数据契约.md），仅用于 --check 报告与 --strict-counts */
 const LEDGER = {
   boards: 43,
-  cards: 1884,
+  cards: 1868,
   questions: null,
   methods: 18,
-  tools: 22
+  tools: 21
 };
 
 /* 盘符：前面不能是字母，避免把 https:// 里的 s:/ 误判为盘符 */

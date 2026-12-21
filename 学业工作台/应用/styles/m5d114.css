@@ -778,3 +778,26 @@ body { font-weight: 500; }
 .rail :where(nav a, button, .rail-sec, .rail-group) { font-weight: 550; }
 .topbar :where(button, input, .crumb b) { font-weight: 550; }
 b, strong, th { font-weight: 650; }
+.sd-cur { font-style: normal; font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--acc); color: var(--acc); background: var(--blue-weak); }
+.sd-ch.is-current { border-color: var(--acc); }
+.sd-sec.is-current { border-color: var(--acc); background: var(--blue-weak); }
+.tpl-hub-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); }
+.tpl-hub-bar > b { font-size: 13px; white-space: nowrap; color: var(--tx); }
+.tpl-hub-bar .tpl-hub-grid { flex: 1; min-width: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tpl-hub-bar .tpl-hub-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; }
+.tpl-hub-note { margin: -4px 0 10px; font-size: 12px; color: var(--tx2); }
+.tpl-hub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tpl-hub-btn { display: grid; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); color: var(--tx); text-align: left; cursor: pointer; font: inherit; }
+.tpl-hub-btn:hover { border-color: var(--acc); background: var(--blue-weak); }
+.tpl-hub-btn b { font-size: 14px; }
+.tpl-hub-btn span { font-size: 12px; color: var(--tx2); }
+.kn-lang-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.kn-lang-units { display: grid; gap: 10px; }
+.kn-lang-unit { padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); display: grid; gap: 8px; }
+.kn-lang-unit-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.kn-lang-unit-head b { font-size: 14px; color: var(--tx); }
+.kn-lang-secs { display: flex; flex-wrap: wrap; gap: 6px; }
+.kn-lang-sec { padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--tx2); font: inherit; font-size: 12px; cursor: pointer; }
+.kn-lang-sec:hover { border-color: var(--acc); color: var(--tx); }
+.kn-lang-sec.on { border-color: var(--acc); background: var(--blue-weak); color: var(--tx); }
+@media (max-width: 900px) { .tpl-hub-grid { grid-template-columns: 1fr; } }

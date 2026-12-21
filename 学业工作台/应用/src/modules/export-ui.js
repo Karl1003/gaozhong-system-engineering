@@ -509,7 +509,7 @@
         var isClone = !!m.cloneOf;
         var baseTaken = !!taken[m.id];
         return '<div class="xp-part">' +
-          '<div class="xp-part-main"><span class="xp-kind">' + esc(KIND_LABEL[m.kind] || m.kind) + '</span><b>' + esc(m.name) + '</b><small>' + esc(m.id) + ' · ' + esc(m.source || m.entry || '') + '</small></div>' +
+          '<div class="xp-part-main"><span class="xp-kind">' + esc(KIND_LABEL[m.kind] || m.kind) + '</span><b>' + esc(m.name) + '</b><small>' + esc(m.source || m.entry || '') + '</small></div>' +
           '<div class="xp-part-acts">' +
           (baseTaken
             ? '<span class="xp-taken">已取</span><button type="button" class="xp-mini" data-xp-put="' + esc(m.id) + '">装回</button>'

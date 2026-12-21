@@ -131,12 +131,24 @@ python 本地AGENTS\.skills\bilibili-course-notes\scripts\make_frames.py "<素�
 ![例题1题干](_素材/20261220-生物必修一-主动运输/course2md/note/frames/slide_0015.jpg)
 ```
 
-### 6. 归档与交付
+### 6. 知识转化与接入（必做）
+
+**必须完整阅读并执行** `references/knowledge-export.md`。课堂整理稿不是终点，每节课都要产出可被其他线/板块调用的结构化知识包：
+
+1. **例题图像**：把例题题面裁成独立图片，放 `学业工作台\料\知识资产\例题图像\YYYYMMDD-学科-课题\`，配 `例题图像索引.md/json`（编号、例号、题目、知识点、时间点、原抽帧、状态）。
+2. **表格数据**：把整理稿中的对比表/分类表转成 `tables.json`（`id/title/columns/rows/source_anchor`）并在 `README.md` 保留人读表格。
+3. **概念与规则**：把定义、判定顺序、解题模板、易错点转成 `concepts.json`，每条带 `id/title/summary/rules/pitfalls/source_anchor/related_examples`。
+4. **题型识别与解题步骤卡**：按“一题型/一考点一张卡”生成 `methods.json`，不按单题建卡；每卡必须有 `recognition`（keywords/force_pattern/decision_rule/distinguish_from）、`steps`（order/action/key_point）、`decision_points`、`pitfalls`、`related_concepts`、`related_examples`、`source_anchor`。跨包题面信号导航写入 `课堂知识包\方法卡索引.md`。
+5. **例题索引**：生成 `examples.json`，关联题面图、答案、知识点 id、方法卡 `method_ids`/`method_role`（核心/变式/反例）和整理稿锚点；题面以截图为准，答案以课堂核对结果为准；同型题共用方法卡，不复制步骤卡。
+6. **包入口**：在 `学业工作台\料\知识资产\课堂知识包\YYYYMMDD-学科-课题\` 写 `README.md` 与 `manifest.json`（`schema=course-knowledge-pack/v1`，计数与实际一致，`files.methods` 指向 `methods.json`），登记到 `知识资产索引.md`。
+7. **接入边界**：知识包状态先记 `converted` 或 `pending_intake`；需要进学业工作台内容卡/题库时另走 `content-intake`，不在课堂流程里直接改 `content\knowledge\boards` 或 `content\quiz`。
+
+### 7. 归档与交付
 
 - 整理稿落在 `课堂语稿\`，素材放在 `课堂语稿\_素材\...`；`course2md\` 是对齐底稿与原始输出，留在素材目录内，不入 README 索引表。
 - 更新 `数据收集\学科知识采集\课堂语稿\README.md` 的索引表（日期、学科、课题、文件、状态）。
 - 如内容与现有 `KJ-*` 资料卡相关，在整理稿里写关联卡号，不改原卡正文。
-- 交付给用户时说明：整理稿路径、截图数量与来源（course2md 自动 / 手动补帧）、主要纠错、待核项；用 `present_files` 交付整理稿。
+- 交付给用户时说明：整理稿路径、截图数量与来源（course2md 自动 / 手动补帧）、知识包与例题图像、题型方法卡数量、主要纠错、待核项；用 `present_files` 交付整理稿与知识包入口。
 - 不在未经用户要求时自动写入 `study-backfill` 学习台账、不改产品源码、不生成上线包。
 
 ## 红线
@@ -151,6 +163,7 @@ python 本地AGENTS\.skills\bilibili-course-notes\scripts\make_frames.py "<素�
 
 - 转写纠错五类检查表与证据优先级：`references/transcript-error-check.md`
 - 开源项目借鉴与对比：`references/open-source-options.md`
+- 课堂知识转化与接入规范：`references/knowledge-export.md`
 - course2md 使用路线图（2026-12-21）：`references/roadmap-20261221.md`
 - course2md 二进制来源与校验：`E:\高中系统工程\本地AGENTS\工具\course2md\SOURCE.txt`
 - 课堂语稿目录规范：`E:\高中系统工程\数据收集\学科知识采集\课堂语稿\README.md`

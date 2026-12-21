@@ -2037,7 +2037,7 @@ html[data-base="soviet"] .hero-ghost {
   user-select: none;
 }
 html[data-base="soviet"] .hero-ghost::after {
-  content: "ВПЕРЁД // 01";
+  content: "ВПЕРЁД //";
   position: absolute;
   right: 0;
   top: 0;
@@ -2068,19 +2068,7 @@ html[data-base="soviet"][data-theme="night"] .hero-ghost::after {
    第四轮：借鉴参考图的「仪器编号 / 状态读数 / 标语横带」，把几何拼装语言推到分区层
    ============================================================ */
 
-/* ---------- F. 冷光：分区铭牌编号 + 承力梁状态读数（对应参考图 01/02/03 编号系统与 HUD 细读数） ---------- */
-html[data-base="coldlight"] .dash { counter-reset: wbpanel; }
-html[data-base="coldlight"] .dash > .dash-block { counter-increment: wbpanel; }
-html[data-base="coldlight"] .dash-head .dash-name::before {
-  content: "0" counter(wbpanel) " / ";
-  margin-right: 3px;
-  font-family: var(--f-mono), var(--font-body);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  color: var(--acc);
-  opacity: .95;
-}
+/* ---------- F. 冷光：承力梁状态读数 ---------- */
 html[data-base="coldlight"] .page .dash-bar::after {
   content: "LOCAL // 离线就绪";
   margin-left: auto;
@@ -2180,111 +2168,16 @@ html[data-base="coldlight"] .page > .page-head::before {
   pointer-events: none;
 }
 
-/* ---------- I. 通用编号：网格卡编号牌、学情指标编号牌与微型刻度、右侧栏细竖线编号（两基底各自着色） ---------- */
-html[data-base="coldlight"] :is(.grid, .tool-common),
-html[data-base="soviet"] :is(.grid, .tool-common) { counter-reset: wbgridcard; }
-html[data-base="coldlight"] :is(.grid, .tool-common) > :is(.tool-card, .board-card, .method-card),
-html[data-base="soviet"] :is(.grid, .tool-common) > :is(.tool-card, .board-card, .method-card) { counter-increment: wbgridcard; }
-
-html[data-base="coldlight"] :is(.grid, .tool-common) > :is(.tool-card, .board-card, .method-card) .top::before,
-html[data-base="soviet"] :is(.grid, .tool-common) > :is(.tool-card, .board-card, .method-card) .top::before {
-  content: "0" counter(wbgridcard);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 22px;
-  padding: 1px 5px;
-  font-family: var(--f-mono), var(--font-body);
-  font-size: 9.5px;
-  font-weight: 800;
-  line-height: 1.45;
-  letter-spacing: .04em;
-  white-space: nowrap;
-}
-html[data-base="coldlight"] :is(.grid, .tool-common) > :is(.tool-card, .board-card, .method-card) .top::before {
-  color: color-mix(in srgb, var(--acc) 88%, var(--tx));
-  background: color-mix(in srgb, var(--acc) 12%, var(--panel));
-  border: 1px solid color-mix(in srgb, var(--acc) 46%, transparent);
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%);
-}
-html[data-base="soviet"] :is(.grid, .tool-common) > :is(.tool-card, .board-card, .method-card) .top::before {
-  color: var(--sv-gold);
-  background: #15110e;
-  border: 1px solid var(--sv-gold);
-  border-radius: 0;
-  box-shadow: 1px 1px 0 var(--acc);
-}
-
-html[data-base="coldlight"] .pg-hero,
-html[data-base="soviet"] .pg-hero { counter-reset: wbmetric; }
+/* ---------- I. 学情指标与看板：保留承力线，不显示装饰编号 ---------- */
 html[data-base="coldlight"] .pg-metric,
-html[data-base="soviet"] .pg-metric { counter-increment: wbmetric; position: relative; overflow: hidden; }
+html[data-base="soviet"] .pg-metric { position: relative; overflow: hidden; }
 
-html[data-base="coldlight"] .pg-metric .kicker::before,
-html[data-base="soviet"] .pg-metric .kicker::before {
-  content: "0" counter(wbmetric);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 21px;
-  padding: 1px 5px;
-  margin-right: 7px;
-  font-family: var(--f-mono), var(--font-body);
-  font-size: 9.5px;
-  font-weight: 800;
-  line-height: 1.4;
-  letter-spacing: .06em;
-  vertical-align: 1px;
-}
-html[data-base="coldlight"] .pg-metric .kicker::before {
-  color: var(--acc);
-  background: color-mix(in srgb, var(--acc) 10%, var(--panel));
-  border: 1px solid color-mix(in srgb, var(--acc) 42%, transparent);
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%);
-}
-html[data-base="soviet"] .pg-metric .kicker::before {
-  color: #fff8ea;
-  background: var(--acc);
-  border: 1px solid #15110e;
-  border-radius: 0;
-  box-shadow: 1px 1px 0 var(--sv-gold);
-}
-
-/* 第一张指标卡为重点：编号牌实心、大数字用强调色；其余三张保持轻量 */
-html[data-base="coldlight"] .pg-metric:first-child .kicker::before { color: #f5fbfb; background: var(--acc); border-color: var(--acc); }
+/* 第一张指标卡为重点：大数字用强调色；其余三张保持轻量 */
 html[data-base="coldlight"] .pg-metric:first-child > b { color: var(--acc); }
-html[data-base="soviet"] .pg-metric:first-child .kicker::before { color: #15110e; background: var(--sv-gold); border-color: #15110e; box-shadow: 1px 1px 0 var(--acc); }
 html[data-base="soviet"] .pg-metric:first-child > b { color: var(--acc); }
 
-/* 六科看板只保留右上巨型底纹编号，kicker 不再重复编号 */
-html[data-base="coldlight"] .pg-subs,
-html[data-base="soviet"] .pg-subs { counter-reset: wbsub; }
-html[data-base="coldlight"] .pg-sub,
-html[data-base="soviet"] .pg-sub { counter-increment: wbsub; }
-
 html[data-base="coldlight"] .right,
-html[data-base="soviet"] .right { counter-reset: wbrailcard; }
-html[data-base="coldlight"] .right .card,
-html[data-base="soviet"] .right .card { counter-increment: wbrailcard; }
-html[data-base="coldlight"] .right .card > h3::before,
-html[data-base="soviet"] .right .card > h3::before {
-  content: "0" counter(wbrailcard);
-  display: inline-block;
-  margin-right: 8px;
-  padding-right: 8px;
-  border-right: 1px solid color-mix(in srgb, var(--acc) 46%, transparent);
-  font-family: var(--f-mono), var(--font-body);
-  font-size: 10px;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: .08em;
-  color: var(--acc);
-  vertical-align: 1px;
-}
-html[data-base="soviet"] .right .card > h3::before {
-  border-right: 2px solid var(--sv-gold);
-  color: var(--acc);
-}
+html[data-base="soviet"] .right { position: relative; }
 
 /* ---------- J. 冷光指标卡：右上细刻度尺（轻量仪器读数，不再使用大圆环水印） ---------- */
 html[data-base="coldlight"] .pg-metric > .kicker::after {
@@ -2325,31 +2218,8 @@ html[data-base="soviet"][data-theme="night"] .pg-metric > .kicker::after {
     linear-gradient(90deg, rgba(230, 179, 60, .95), rgba(230, 179, 60, .2)) left bottom / 100% 2px no-repeat;
 }
 
-/* 六科看板：右上巨型底纹编号（标本卡语法） */
 html[data-base="coldlight"] .pg-sub-head,
 html[data-base="soviet"] .pg-sub-head { position: relative; }
-html[data-base="coldlight"] .pg-sub-head::after,
-html[data-base="soviet"] .pg-sub-head::after {
-  content: "0" counter(wbsub);
-  position: absolute;
-  right: 2px;
-  top: -12px;
-  z-index: 0;
-  font-family: var(--display);
-  font-size: 58px;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -.04em;
-  pointer-events: none;
-}
-html[data-base="coldlight"] .pg-sub-head::after {
-  color: color-mix(in srgb, var(--acc) 14%, transparent);
-  -webkit-text-stroke: 1px color-mix(in srgb, var(--acc) 34%, transparent);
-}
-html[data-base="soviet"] .pg-sub-head::after {
-  color: color-mix(in srgb, var(--acc) 14%, transparent);
-  -webkit-text-stroke: 1px color-mix(in srgb, var(--acc) 42%, transparent);
-}
 html[data-base="coldlight"] .pg-sub-head > *,
 html[data-base="soviet"] .pg-sub-head > * { position: relative; z-index: 1; }
 
@@ -4708,13 +4578,11 @@ html::after{content:'';position:fixed;inset:0;z-index:2147483640;pointer-events:
 .recite-voice .vb-actions{gap:6px}
 .recite-audio-seek:disabled{opacity:.72;cursor:default}
 .recite-list{display:grid;gap:4px}
-.recite-pick{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;padding:8px;border:1px solid transparent;border-radius:9px;background:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.recite-pick{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;padding:8px;border:1px solid transparent;border-radius:9px;background:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer;transition:background .15s ease,border-color .15s ease}
 .recite-pick:hover{background:var(--panel2)}
 .recite-pick.on{background:var(--blue-weak);border-color:var(--blue-line)}
 .recite-pick:focus-visible{outline:2px solid var(--blue-line);outline-offset:1px}
 .recite-pick[hidden]{display:none}
-.rp-no{font:12px var(--mono);color:var(--tx3)}
-.recite-pick.on .rp-no{color:var(--blue)}
 .rp-main{min-width:0;display:grid;gap:2px}
 .rp-main b{font-size:13.5px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
 .rp-main small{font-size:12px;line-height:1.4;color:var(--tx3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

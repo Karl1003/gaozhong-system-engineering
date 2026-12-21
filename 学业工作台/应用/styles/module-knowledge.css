@@ -76,7 +76,6 @@
 }
 .knx-node.has-card { cursor: pointer; }
 .knx-node.has-card:hover { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 8%, var(--panel)); }
-.knx-node-i { font: 10.5px/1.2 var(--f-mono); color: var(--acc); }
 .knx-node b { font-size: 13px; font-weight: 600; line-height: 1.4; }
 .knx-node small { font-size: 11.5px; color: var(--tx2); line-height: 1.5; }
 .knx-node em { margin-top: auto; padding-top: 2px; font-style: normal; font-size: 11px; color: var(--acc); }
@@ -180,7 +179,6 @@
 .km-edge { fill: none; stroke: color-mix(in srgb, var(--acc) 58%, var(--line)); stroke-width: 1.4; }
 .km-arrow { fill: color-mix(in srgb, var(--acc) 58%, var(--line)); }
 .km-label { fill: var(--tx); font-family: var(--f-sans); font-size: 12px; font-weight: 600; }
-.km-num { fill: var(--acc); font-family: var(--f-mono); font-size: 10px; font-weight: 700; }
 
 html[data-base="coldlight"][data-theme] :is(.knx-hero, .knx-card, .knx-side-card, .knx-catalog, .knx-more, .knx-topics, .knx-rail .tri-rail) {
   background: linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 100%) !important;

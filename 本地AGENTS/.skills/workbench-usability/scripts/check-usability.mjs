@@ -126,7 +126,7 @@ if (!errors.length) {
   if (!labPortal.includes('class="v2-hero-more"') || !labPortal.includes('<summary>完整说明</summary>')) errors.push('演示总台首屏不得平铺大段说明，必须收进 <details>「完整说明」第二层');
   if (!/<link rel="stylesheet" href="styles\/readability\.css\?v=[a-f0-9]{8}"/.test(html)) errors.push('index.html 必须以内容哈希加载 styles/readability.css');
   if (!readabilityCss.includes('#view') || !readabilityCss.includes('font-size: 12px')) errors.push('readability.css 必须以 #view 作用域提供 12px 可读性下限');
-  ['#view .bd-showing', '#view .bd-card-foot', '#view .bd-tool-go', '#view .bd-sec-title', '#view .tp-card-meta', '#view .km-num'].forEach(sel => {
+  ['#view .bd-showing', '#view .bd-card-foot', '#view .bd-tool-go', '#view .bd-sec-title', '#view .tp-card-meta', '#view .km-label'].forEach(sel => {
     if (!readabilityCss.includes(sel)) errors.push(`readability.css 缺少实测小字覆盖选择器 ${sel}`);
   });
   if (/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/.test(readabilityCss)) errors.push('readability.css 只调字号行高，不得写裸色值');

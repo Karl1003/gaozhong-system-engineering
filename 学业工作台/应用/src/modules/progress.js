@@ -8,7 +8,7 @@
     kind: 'view',
     styleSlot: 'K1',
     data: ['progress'],
-    version: '4.14.0'
+    version: '4.15.0'
   };
   const SUBJECTS = [['SX', '数学'], ['YW', '语文'], ['YY', '英语'], ['WL', '物理'], ['HX', '化学'], ['SW', '生物']];
   const SUBJECT_NAME = { YW: '语文', SX: '数学', YY: '英语', WL: '物理', HX: '化学', SW: '生物', ALL: '通用' };
@@ -66,11 +66,17 @@
     const review = read(KEYS.review, {}) || {};
     const recite = read(KEYS.recite, {}) || {};
     const report = normReport(read(KEYS.report, null));
+    const LS = WB.learningState || null;
+    const classes = LS ? LS.listClasses() : (Array.isArray(read('wb-class-log-v1', [])) ? read('wb-class-log-v1', []) : []);
     const dataObj = typeof DATA !== 'undefined' ? DATA : null;
     const cards = dataObj && Array.isArray(dataObj.cards) ? dataObj.cards : [];
     const cardSubject = Object.fromEntries(cards.map(c => [c.id, c.subject]));
     const wsMs = weekStart(new Date()).getTime();
     const weekNoteCount = notes.filter(n => n && Date.parse(n.createdAt || '') >= wsMs).length;
+    const wkKey = dayKey(weekStart(new Date()));
+    const weekTasks = tasks.filter(t => t && (String(t.day || '') >= wkKey || Date.parse(t.createdAt || '') >= wsMs || Date.parse(t.doneAt || '') >= wsMs));
+    const weekPlans = (Array.isArray(allPlan) ? allPlan : []).filter(p => p && String(p.day || '') >= wkKey);
+    const weekClasses = classes.filter(c => c && String(c.at || '').slice(0, 10) >= wkKey);
     const pendingNotes = notes.filter(n => n && !n.done).length;
     const dueList = Object.entries(review).filter(([id, r]) => r && r.due && r.due <= today && cardSubject[id]);
     const subjects = SUBJECTS.map(([code, name]) => {
@@ -82,7 +88,8 @@
         taskTotal: myTasks.length, taskDone: myTasks.filter(t => t.done).length,
         planTotal: myPlan.length, planDone: myPlan.filter(p => p.done).length,
         due: myDue.length,
-        recite: code === 'YW' ? Object.keys(recite).length : 0
+        recite: (code === 'YW' || code === 'YY') ? Object.keys(recite).length : 0,
+        pos: LS ? LS.describePos(code) : null
       };
     });
     const dayBars = [];
@@ -102,9 +109,22 @@
     return {
       today, tasks, plan, notes, review, recite, report, subjects, weakest, nextTask,
       week: { notes: weekNoteCount },
+      weekly: {
+        tasksDone: weekTasks.filter(t => t.done).length, tasksTotal: weekTasks.length,
+        planDone: weekPlans.filter(p => p.done).length, planTotal: weekPlans.length,
+        classes: weekClasses.length, notes: weekNoteCount
+      },
+      classes,
       totals: { taskDone, taskTotal: tasks.length, planDone, planTotal: plan.length, due: dueList.length, pendingNotes, recite: Object.keys(recite).length },
       dayBars, maxDay
     };
+  }
+  function buildTitle(code, ci, si) {
+    const LS = WB.learningState;
+    const subj = ((window.WB_MAP || {}).subjects || []).find(x => x.code === code);
+    const chap = subj && subj.chapters[ci] ? subj.chapters[ci].title : '';
+    const sec = subj && subj.chapters[ci] && subj.chapters[ci].sections[si] ? subj.chapters[ci].sections[si].title : '';
+    return [LS ? LS.SUBJECT_NAMES[code] : '', chap, sec].filter(Boolean).join(' · ') || String(code);
   }
   function suggestions(s) {
     const out = [];
@@ -121,7 +141,7 @@
   function summary(s) {
     const lines = ['# 学习摘要 · ' + s.today + '（V4 学情）', ''];
     lines.push('- 今日任务：' + s.totals.taskDone + '/' + s.totals.taskTotal + '；今日课表：' + s.totals.planDone + '/' + s.totals.planTotal);
-    lines.push('- 本周速记：' + s.week.notes + ' 条；到期复习：' + s.totals.due + ' 张；待补录速记：' + s.totals.pendingNotes + ' 条');
+    lines.push('- 本周速记：' + s.week.notes + ' 条；本周课堂：' + s.weekly.classes + ' 节；到期复习：' + s.totals.due + ' 张；待补录速记：' + s.totals.pendingNotes + ' 条');
     lines.push('- 必背记录：' + s.totals.recite + ' 条；真实题库 ' + ((typeof DATA !== 'undefined' && DATA.quiz && DATA.quiz.count) || 0) + ' 题（自产题隔离，不进入学情统计）');
     if (s.report) {
       const r = s.report;
@@ -130,7 +150,7 @@
       lines.push('- 台账周报：尚未导入（运行 study-report.mjs 后，在学情页点「导入周报 JSON」选择 study-report.json）');
     }
     lines.push('', '## 六科', '');
-    s.subjects.forEach(x => lines.push('- ' + x.name + '：今日任务 ' + x.taskDone + '/' + x.taskTotal + '；课表 ' + x.planDone + '/' + x.planTotal + '；到期复习 ' + x.due + '；必背记录 ' + x.recite));
+    s.subjects.forEach(x => lines.push('- ' + x.name + '：在学 ' + (x.pos && x.pos.chapterTitle ? x.pos.chapterTitle + (x.pos.sectionTitle ? ' · ' + x.pos.sectionTitle : '') : '未定位') + '；今日任务 ' + x.taskDone + '/' + x.taskTotal + '；课表 ' + x.planDone + '/' + x.planTotal + '；到期复习 ' + x.due + '；必背记录 ' + x.recite));
     lines.push('', '## 下一步', '');
     suggestions(s).forEach((x, i) => lines.push((i + 1) + '. [' + x.tag + '] ' + x.title + ' — ' + x.desc));
     lines.push('', '> 数据来自本机浏览器 localStorage；把这段发回对话，可按 study-backfill 补录并生成周报。');
@@ -149,14 +169,14 @@
       const x = Math.round(left + step * i + (step - barW) / 2);
       const y = top + plotH - h;
       return `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="5" fill="#0f766e"></rect>
-        <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="11" fill="#475569">${d.count}</text>
-        <text x="${x + barW / 2}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#64748b">${escHtml(d.label)}</text>`;
+        <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="12" fill="#475569">${d.count}</text>
+        <text x="${x + barW / 2}" y="${H - 12}" text-anchor="middle" font-size="12" fill="#64748b">${escHtml(d.label)}</text>`;
     }).join('');
     const base = top + plotH;
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="近 7 日速记条数柱状图" xmlns="http://www.w3.org/2000/svg">
       <title>近 7 日速记条数</title>
       <line x1="${left}" y1="${base}" x2="${W - right}" y2="${base}" stroke="#cbd5e1" stroke-width="1"></line>
-      <text x="${left}" y="14" font-size="11" fill="#64748b">条 / 日（峰值 ${s.maxDay}）</text>
+      <text x="${left}" y="14" font-size="12" fill="#64748b">条 / 日（峰值 ${s.maxDay}）</text>
       ${bars}
     </svg>`;
   }
@@ -172,7 +192,7 @@
       return `<text x="0" y="${y + 13}" font-size="12" fill="#334155">${escHtml(x.name)}</text>
         <rect x="${barX}" y="${y + 1}" width="${barW}" height="${barH}" rx="8" fill="#e2e8f0"></rect>
         <rect x="${barX}" y="${y + 1}" width="${Math.round(barW * Math.min(100, rate) / 100)}" height="${barH}" rx="8" fill="${fill}"></rect>
-        <text x="${barX + barW + 10}" y="${y + 13}" font-size="11" fill="#475569">${total ? done + '/' + total + '（' + rate + '%）' : '未排'}</text>`;
+        <text x="${barX + barW + 10}" y="${y + 13}" font-size="12" fill="#475569">${total ? done + '/' + total + '（' + rate + '%）' : '未排'}</text>`;
     }).join('');
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="六科今日任务与课表完成度条形图" xmlns="http://www.w3.org/2000/svg">
       <title>六科今日推进</title>
@@ -266,6 +286,126 @@ ${repHtml}
 </body>
 </html>`;
   }
+  let pendingImport = null;
+  let importBusy = false;
+  let importBusyName = '';
+  function fmtBytes(n) {
+    const x = Number(n) || 0;
+    if (x >= 1048576) return (x / 1048576).toFixed(1) + ' MB';
+    return Math.max(1, Math.round(x / 1024)) + ' KB';
+  }
+  function importResultHtml(pending, esc) {
+    if (!pending) return '';
+    if (pending.error) {
+      return `<div class="pg-import-result is-error">
+        <div class="pg-imp-head"><span class="tag">未识别</span><b>${esc(pending.name)}</b><small>${esc(fmtBytes(pending.size))}</small></div>
+        <p>${esc(pending.error)}</p>
+        ${pending.excerpt ? `<blockquote class="pg-imp-excerpt">${esc(pending.excerpt)}</blockquote>` : ''}
+        <div class="pg-imp-acts"><button class="btn ghost small" data-pg="cancel-import">关闭</button><button class="btn small" data-pg="pick-any">换一个文件</button></div>
+      </div>`;
+    }
+    const r = pending.result;
+    if (r.kind === 'report') {
+      const raw = r.report || {};
+      return `<div class="pg-import-result">
+        <div class="pg-imp-head"><span class="tag">识别结果</span><b>学习周报 JSON</b><small>${esc(pending.name)} · ${esc(fmtBytes(pending.size))}</small></div>
+        <p>Schema：<code>${esc(raw.schema || '未知')}</code> · 周次 ${esc(raw.week || '未写')} · ${esc(raw.from || '')} ~ ${esc(raw.to || '')} · 闭环率 ${fmtRate(normRate(raw.closedLoopRate))} · 首次正确率 ${fmtRate(normRate(raw.firstTryAccuracy))} · D7 ${fmtRate(normRate(raw.d7Retention))}</p>
+        <div class="pg-imp-acts"><button class="btn small" data-pg="apply-report">导入周报</button><button class="btn ghost small" data-pg="cancel-import">取消</button></div>
+      </div>`;
+    }
+    if (r.kind === 'schedule') {
+      const LS = WB.learningState;
+      const isWeek = r.scope === 'week';
+      const entries = r.entries || [];
+      let body = '';
+      if (isWeek) {
+        const groups = {};
+        entries.forEach(e => { (groups[e.weekday] = groups[e.weekday] || []).push(e); });
+        body = '<div class="pg-sched">' + Object.keys(groups).sort((a, b) => a - b).map(d => {
+          const day = (LS && LS.DAY_KEYS[d]) || ('周' + d);
+          const items = groups[d].sort((a, b) => String(a.start).localeCompare(String(b.start))).map(e => `<span><time>${esc(e.start)}–${esc(e.end)}</time>${esc(SUBJECT_NAME[e.subject] || '其他')} · ${esc(e.title)}</span>`).join('');
+          return `<div class="pg-sched-day"><b>${esc(day)}</b><div>${items}</div></div>`;
+        }).join('') + '</div>';
+      } else {
+        body = '<div class="pg-sched pg-sched-day">' + entries.sort((a, b) => String(a.start).localeCompare(String(b.start))).map(e => `<span><time>${esc(e.start)}–${esc(e.end)}</time>${esc(SUBJECT_NAME[e.subject] || '其他')} · ${esc(e.title)}</span>`).join('') + '</div>';
+      }
+      const today = LS ? (LS.DAY_KEYS[LS.todayWeekday()] || '今天') : '今天';
+      return `<div class="pg-import-result">
+        <div class="pg-imp-head"><span class="tag">识别结果</span><b>${isWeek ? '每周课表' : '单日课表'} · ${entries.length} 节</b><small>${esc(pending.name)} · ${esc(fmtBytes(pending.size))}</small></div>
+        <p>${isWeek ? `按星期分组；保存后成为每周课表，并把「${esc(today)}」的课自动排进今日课表。` : '确认后直接排进今日课表。'}重复时段会自动跳过。</p>
+        ${body}
+        <div class="pg-imp-acts"><button class="btn small" data-pg="apply-schedule">${isWeek ? '保存每周课表并排今天' : '排进今日课表'}</button><button class="btn ghost small" data-pg="cancel-import">取消</button></div>
+      </div>`;
+    }
+    if (r.kind === 'transcript') {
+      const tr = r.transcript || {};
+      const LS = WB.learningState;
+      const subjects = (LS && LS.SUBJECT_NAMES) || SUBJECT_NAME;
+      const codes = SUBJECTS.map(x => x[0]);
+      const subjCode = codes.includes(tr.subject) ? tr.subject : 'SX';
+      const mapSubj = ((window.WB_MAP || {}).subjects || []).find(x => x.code === subjCode) || { chapters: [] };
+      const ci = Math.max(0, Math.min(mapSubj.chapters.length - 1, Number(tr.ci) || 0));
+      const secs = (mapSubj.chapters[ci] && mapSubj.chapters[ci].sections) || [];
+      const si = Math.max(0, Math.min(Math.max(0, secs.length - 1), Number(tr.si) || 0));
+      const subjOpts = SUBJECTS.map(([c, n]) => `<option value="${c}" ${c === subjCode ? 'selected' : ''}>${esc(n)}</option>`).join('');
+      const chapOpts = mapSubj.chapters.map((ch, i) => `<option value="${i}" ${i === ci ? 'selected' : ''}>${esc(ch.title || ('第 ' + (i + 1) + ' 章'))}</option>`).join('');
+      const secOpts = secs.map((sec, i) => `<option value="${i}" ${i === si ? 'selected' : ''}>${esc(sec.title || ('第 ' + (i + 1) + ' 节'))}</option>`).join('');
+      return `<div class="pg-import-result">
+        <div class="pg-imp-head"><span class="tag">识别结果</span><b>课堂转写 · ${esc(fmtBytes(pending.size))}</b><small>${esc(pending.name)}</small></div>
+        <p>${tr.detectedPos ? '已从转写内容识别到科目与章节，下面可以改。' : '没有从转写里读到明确章节，请选择这节课对应的科目和章节。'}确认后会记为「已上课堂」，并把该科学习进度停到这里。</p>
+        <div class="pg-imp-fields">
+          <label>科目<select data-pg-field="subject">${subjOpts}</select></label>
+          <label>章节<select data-pg-field="chapter">${chapOpts}</select></label>
+          <label>小节<select data-pg-field="section">${secOpts}</select></label>
+        </div>
+        ${tr.excerpt ? `<blockquote class="pg-imp-excerpt">${esc(tr.excerpt)}</blockquote>` : ''}
+        <div class="pg-imp-acts"><button class="btn small" data-pg="apply-transcript">记为已上并更新进度</button><button class="btn ghost small" data-pg="cancel-import">取消</button></div>
+      </div>`;
+    }
+    return `<div class="pg-import-result is-error">
+      <div class="pg-imp-head"><span class="tag">识别结果</span><b>没认出类型</b><small>${esc(pending.name)} · ${esc(fmtBytes(pending.size))}</small></div>
+      <p>${esc((r && r.message) || '未知内容')}</p>
+      ${r && r.excerpt ? `<blockquote class="pg-imp-excerpt">${esc(r.excerpt)}</blockquote>` : ''}
+      <div class="pg-imp-acts"><button class="btn ghost small" data-pg="cancel-import">关闭</button><button class="btn small" data-pg="pick-any">换一个文件</button></div>
+    </div>`;
+  }
+  function importPanelHtml(esc) {
+    const body = importBusy
+      ? `<div class="pg-import-status">正在读取并识别 ${esc(importBusyName)}…</div>`
+      : (pendingImport ? importResultHtml(pendingImport, esc)
+        : `<div class="pg-drop" data-pg-drop data-pg="pick-any" role="button" tabindex="0">
+            把文件拖到这里，或点击选择文件
+            <small>任意格式都先读一遍：xlsx/csv/tsv 课表会变成可排课的每周课表；课堂语音转写稿（txt/md/docx/pdf）会记为已上课堂并更新学习进度；study-report.json 作为台账周报导入。</small>
+          </div>`);
+    return `<div class="card pg-import">
+      <div class="pg-import-head">
+        <div class="section-title"><h2>上传识别</h2><p>课表、课堂转写、周报，一个入口处理</p></div>
+        ${pendingImport || importBusy ? '' : '<button class="btn ghost small" data-pg="pick-any">选择文件</button>'}
+      </div>
+      ${body}
+    </div>`;
+  }
+  function refillImportSections(root) {
+    const fs = root.querySelector('[data-pg-field="subject"]');
+    const fc = root.querySelector('[data-pg-field="chapter"]');
+    const fsec = root.querySelector('[data-pg-field="section"]');
+    if (!fs || !fc || !fsec) return;
+    const mapSubj = ((window.WB_MAP || {}).subjects || []).find(x => x.code === fs.value) || { chapters: [] };
+    const ci = Number(fc.value) || 0;
+    const secs = (mapSubj.chapters[ci] && mapSubj.chapters[ci].sections) || [];
+    fsec.innerHTML = secs.map((sec, i) => `<option value="${i}">${escHtml(sec.title || ('第 ' + (i + 1) + ' 节'))}</option>`).join('');
+  }
+  function syncImportSelects(root) {
+    const fs = root.querySelector('[data-pg-field="subject"]');
+    if (!fs) return;
+    const code = fs.value;
+    const mapSubj = ((window.WB_MAP || {}).subjects || []).find(x => x.code === code) || { chapters: [] };
+    const fc = root.querySelector('[data-pg-field="chapter"]');
+    const fsec = root.querySelector('[data-pg-field="section"]');
+    if (!fc || !fsec) return;
+    fc.innerHTML = mapSubj.chapters.map((ch, i) => `<option value="${i}">${escHtml(ch.title || ('第 ' + (i + 1) + ' 章'))}</option>`).join('');
+    refillImportSections(root);
+  }
   function render(ctx) {
     const esc = ctx.helpers.esc;
     const s = buildSnapshot();
@@ -273,17 +413,23 @@ ${repHtml}
     const subjHtml = s.subjects.map(x => {
       const need = (x.taskTotal - x.taskDone) + (x.planTotal - x.planDone);
       const hw = pct(x.taskDone + x.planDone, x.taskTotal + x.planTotal);
+      const isLang = x.code === 'YW' || x.code === 'YY';
       const badge = s.weakest && s.weakest.code === x.code ? '<em class="pg-badge warn">先收这块</em>' : '';
+      const pos = x.pos || {};
+      const posHtml = `<div class="pg-pos"><span class="kicker">在学</span><b>${esc(pos.chapterTitle || '未定位')}</b>${pos.sectionTitle ? `<small>${esc(pos.sectionTitle)}</small>` : ''}</div>`;
       return `<article class="card pg-sub" data-subject="${x.code}">
         <div class="pg-sub-head"><div><span class="kicker">${esc(x.name)}</span><h2>${need ? need + '<small> 项待收</small>' : (x.taskTotal + x.planTotal ? '已收口' : '未排')}</h2></div>${badge}</div>
+        ${posHtml}
         <div class="pg-meter" aria-hidden="true"><i style="width:${hw}%"></i></div>
         <div class="pg-facts">
           <span><b>${x.taskDone}/${x.taskTotal}</b>今日任务</span><span><b>${x.planDone}/${x.planTotal}</b>今日课表</span>
-          <span><b>${x.due}</b>到期复习</span>${x.code === 'YW' ? `<span><b>${x.recite}</b>必背记录</span>` : ''}
+          <span><b>${x.due}</b>到期复习</span>${isLang ? `<span><b>${x.recite}</b>必背记录</span>` : ''}
         </div>
         <div class="pg-sub-foot">
-          <button class="btn small" data-action="open-subject" data-subject="${x.code}">看学科</button>
-          ${x.code === 'YW' ? '<button class="btn ghost small" data-action="open-recite">必背</button>' : ''}
+          <button class="btn small" data-action="open-subject" data-subject="${x.code}">${isLang ? '必背与模板' : '看学科'}</button>
+          ${isLang
+            ? `<button class="btn ghost small" data-action="open-recite" data-code="${x.code}">必背</button>`
+            : `<button class="btn ghost small" data-action="open-kn-sec" data-code="${x.code}" data-ci="${pos.ci == null ? 0 : pos.ci}" data-si="${pos.si == null ? 0 : pos.si}">继续这一节</button>`}
         </div>
         <div class="pg-taskbar"><i style="width:${hw}%"></i></div>
       </article>`;
@@ -295,6 +441,30 @@ ${repHtml}
       </div>`).join('') : '<div class="pg-empty">今天没有到期、没有待办——去总览排一节课，或打开解行相应回看一张卡。</div>';
     const dueText = s.totals.due ? s.totals.due + ' 张' : '无';
     const rep = s.report;
+    const weeklyHtml = `<div class="card pg-panel pg-weekly">
+      <div class="section-title"><h2>本周周报（本机）</h2><p>按本周一到今天汇总本机任务、课表、课堂与速记；与下方台账周报分开口径</p></div>
+      <div class="pg-rmetrics">
+        <div><span>本周任务</span><b>${s.weekly.tasksDone}<small>/${s.weekly.tasksTotal}</small></b><small>已完成 / 本周新建或完成</small></div>
+        <div><span>本周课表</span><b>${s.weekly.planDone}<small>/${s.weekly.planTotal}</small></b><small>本周已排时段</small></div>
+        <div><span>本周课堂</span><b>${s.weekly.classes}<small> 节</small></b><small>上传课堂转写自动记入</small></div>
+        <div><span>本周速记</span><b>${s.weekly.notes}<small> 条</small></b><small>待补录 ${s.totals.pendingNotes} 条</small></div>
+      </div>
+    </div>`;
+    const classes = s.classes || [];
+    const classList = classes.slice(-6).reverse().map(c => {
+      const desc = buildTitle(c.subject, c.ci, c.si);
+      const when = String(c.at || '').slice(0, 10);
+      return `<div class="pg-class-row">
+        <time>${esc(when)}</time>
+        <div><b>${esc(desc)}</b><small>${c.chars ? '转写约 ' + c.chars + ' 字' : '课堂记录'}${c.file ? ' · ' + esc(c.file) : ''}</small></div>
+        <button class="btn ghost small" data-action="open-kn-sec" data-code="${esc(c.subject)}" data-ci="${Number(c.ci) || 0}" data-si="${Number(c.si) || 0}">去这一节</button>
+      </div>`;
+    }).join('');
+    const classesHtml = `<div class="card pg-panel pg-classes">
+      <div class="section-title"><h2>刚上过的课</h2><p>上传课堂转写后自动记在这里，并同步对应学科的当前章节</p></div>
+      ${classList ? `<div class="pg-class-list">${classList}</div>` : '<div class="pg-empty">还没有课堂记录。上传一节课堂语音转写稿，确认科目和章节后，这里就会留下记录，解行相应也会停到这一节。</div>'}
+      ${classes.length > 6 ? `<p class="footnote">共 ${classes.length} 条课堂记录，已显示最近 6 条。</p>` : ''}
+    </div>`;
     const reportHtml = rep ? (() => {
       const subs = Object.entries(rep.subjects).sort((a, b) => b[1].total - a[1].total);
       const subHtml = subs.length ? `<div class="pg-rsubs">${subs.map(([code, x]) => `<span><b>${esc(SUBJECT_NAME[code] || code)}</b>${x.total} 条 · 测 ${x.tests} · 对 ${x.right} · 错 ${x.wrong}</span>`).join('')}</div>` : '';
@@ -315,13 +485,13 @@ ${repHtml}
       </div>`;
     })() : `<div class="card pg-report pg-report-empty">
       <div class="section-title"><h2>台账周报</h2><p>#progress 尚未读入工作台账周报</p></div>
-      <div class="pg-empty">还没有导入工作台账周报。先在对话里生成周报摘要，或导入已有的 study-report.json；本机作答与台账复盘分开口径，空样本不造数。</div>
+      <div class="pg-empty">还没有导入工作台账周报。可以在上方「上传识别」里拖入 study-report.json，或在对话里生成周报摘要；本机作答与台账复盘分开口径，空样本不造数。</div>
       <details class="pg-adv"><summary>高级：如何从工程生成周报文件</summary><p>在工程根运行 <code>node 学业工作台/应用/scripts/study-report.mjs</code> 生成 <code>study-report.json</code>，再点下方按钮导入。</p></details>
       <div class="pg-report-foot"><span data-ex>导入只写入本机浏览器键 sz-assets-study-report-v1，不改台账文件</span><button class="btn small" data-pg="import">导入周报 JSON</button></div>
     </div>`;
     return `<section class="page pg">
       <div class="page-head pg-head">
-        <div><div class="kicker">学习驾驶舱 · ${esc(s.today)}</div><h1>学情</h1><div class="sub" data-ex>把今日课表、任务、复习、必背与速记合成一张可行动的图；数据只在本机。</div></div>
+        <div><div class="kicker">学习驾驶舱 · ${esc(s.today)}</div><h1>学情</h1><div class="sub" data-ex>把上传的课表、课堂转写、今日任务、复习、必背与速记合成一张可行动的图；数据只在本机。</div></div>
         <div class="actions">
           <button class="btn ghost small" data-pg="html">导出离线报告</button>
           <button class="btn ghost small" data-pg="import">导入周报 JSON</button>
@@ -336,6 +506,7 @@ ${repHtml}
         <div class="pg-metric card"><span class="kicker">到期复习</span><b>${esc(dueText)}</b><span class="pg-meta">按 ${typeof reviewIntervalText === 'function' ? reviewIntervalText() : '1 / 3 / 7 / 21 / 60'} 天间隔</span></div>
         <div class="pg-metric card"><span class="kicker">真实题库</span><b>${(typeof DATA !== 'undefined' && DATA.quiz && DATA.quiz.count) || 0}<small> 题</small></b><span class="pg-meta">真题 / 导引 / 教材原题 · 按需加载</span></div>
       </div>
+      ${importPanelHtml(esc)}
       <div class="pg-grid">
         <div class="card pg-panel">
           <div class="section-title"><h2>下一步先做哪件</h2><p data-ex>按今日任务、到期复习、学科待办与未补录速记排优先级</p></div>
@@ -347,15 +518,17 @@ ${repHtml}
           <p class="footnote" data-ex>本周新增 ${s.week.notes} 条；卡点随手记，比事后回想省力。</p>
         </div>
       </div>
+      ${weeklyHtml}
       ${reportHtml}
-      <div class="section-title pg-sec-title"><h2>六科看板</h2><p data-ex>今日任务、课表进度、到期复习与必背记录；点「看学科」回本科页面</p></div>
+      ${classesHtml}
+      <div class="section-title pg-sec-title"><h2>六科看板</h2><p data-ex>在学章节、今日任务、课表进度、到期复习与必背记录；点「看学科」或「继续这一节」直接到位</p></div>
       <div class="pg-subs">${subjHtml}</div>
       <div class="card pg-foot">
-        <div class="section-title"><h2>学情怎么用</h2><p data-ex>数据闭环：看 → 做 → 记 → 回看</p></div>
+        <div class="section-title"><h2>学情怎么用</h2><p data-ex>数据闭环：传 → 看 → 做 → 记 → 回看</p></div>
         <div class="pg-steps" data-ex>
-          <div><i>1</i><b>看今日</b><span>六科里待收项最多的，先收一项再开新内容。</span></div>
-          <div><i>2</i><b>接到课表</b><span>总览里把课表转成任务；做完任务在学科页对照考试栏。</span></div>
-          <div><i>3</i><b>留回执</b><span>卡点立刻记学习速记；点「复制学习摘要」发回对话，按 study-backfill 补录并出周报。</span></div>
+          <div><i>1</i><b>传资料</b><span>课表拖进来变成每周课表并排今天；课堂转写确认后记为已上课堂并更新在学章节。</span></div>
+          <div><i>2</i><b>看今日</b><span>六科里待收项最多的，先收一项再开新内容；点继续这一节直接到在学小节。</span></div>
+          <div><i>3</i><b>留回执</b><span>卡点立刻记学习速记；点「复制摘要」发回对话，按 study-backfill 补录并出周报。</span></div>
         </div>
       </div>
     </section>`;
@@ -397,16 +570,106 @@ ${repHtml}
     root.appendChild(input);
     input.click();
   }
+  function pickAnyFile(root, ctx) {
+    const input = document.createElement('input');
+    input.type = 'file'; input.style.display = 'none';
+    input.onchange = () => {
+      const file = input.files && input.files[0];
+      input.remove();
+      if (file) handleImportFile(root, ctx, file);
+    };
+    root.appendChild(input);
+    input.click();
+  }
+  async function handleImportFile(root, ctx, file) {
+    importBusy = true; importBusyName = file && file.name ? file.name : '文件'; pendingImport = null;
+    if (root.isConnected) root.innerHTML = render(ctx);
+    try {
+      if (!WB.studyImport || typeof WB.studyImport.extractAndRecognize !== 'function') throw new Error('识别模块还没加载（请刷新页面）');
+      const res = await WB.studyImport.extractAndRecognize(file);
+      if (res.ok) pendingImport = { name: res.name, size: res.size, result: res.result };
+      else pendingImport = { name: res.name, size: res.size, error: res.error || (res.result && res.result.message) || '未能识别', excerpt: res.result && res.result.excerpt };
+    } catch (err) {
+      pendingImport = { name: file ? file.name : '文件', size: file ? file.size : 0, error: '识别失败：' + (err && err.message ? err.message : err) };
+    }
+    importBusy = false; importBusyName = '';
+    if (root.isConnected) root.innerHTML = render(ctx);
+  }
+  function applyPendingImport(root, ctx, act) {
+    if (!pendingImport || !pendingImport.result) return;
+    const r = pendingImport.result;
+    const LS = WB.learningState;
+    if (act === 'apply-report') {
+      const report = normReport(r.report);
+      if (!report) { if (typeof toast === 'function') toast('这是离线学情报告或旧格式，不是学习周报 JSON（需要 schema=workbench/study-report/v1）'); return; }
+      report.importedAt = new Date().toISOString();
+      localStorage.setItem(KEYS.report, JSON.stringify(report));
+      pendingImport = null;
+      if (root.isConnected) root.innerHTML = render(ctx);
+      if (typeof toast === 'function') toast('已导入 ' + (report.week || '学习周报'));
+      return;
+    }
+    if (act === 'apply-schedule') {
+      if (!LS) { if (typeof toast === 'function') toast('学习进度模块还没加载（请刷新页面）'); return; }
+      if (r.scope === 'week') {
+        const plan = LS.getWeekPlan();
+        const groups = {};
+        (r.entries || []).forEach(e => {
+          const d = Number(e.weekday) || 0;
+          if (d < 1 || d > 7) return;
+          (groups[d] = groups[d] || []).push({ start: e.start, end: e.end, subject: e.subject, title: e.title });
+        });
+        let saved = 0;
+        Object.keys(groups).forEach(k => { plan[k] = groups[k]; saved += groups[k].length; });
+        LS.saveWeekPlan(plan);
+        const res = LS.applySlotsToToday(plan[LS.todayWeekday()] || []);
+        pendingImport = null;
+        if (root.isConnected) root.innerHTML = render(ctx);
+        if (typeof toast === 'function') toast('已保存每周课表 ' + saved + ' 节；今日排入 ' + res.added + ' 节' + (res.skipped ? '，跳过重复 ' + res.skipped + ' 节' : ''));
+      } else {
+        const res = LS.applySlotsToToday(r.entries || []);
+        pendingImport = null;
+        if (root.isConnected) root.innerHTML = render(ctx);
+        if (typeof toast === 'function') toast('今日课表排入 ' + res.added + ' 节' + (res.skipped ? '，跳过重复 ' + res.skipped + ' 节' : ''));
+      }
+      return;
+    }
+    if (act === 'apply-transcript') {
+      if (!LS) { if (typeof toast === 'function') toast('学习进度模块还没加载（请刷新页面）'); return; }
+      const tr = r.transcript || {};
+      const fsub = root.querySelector('[data-pg-field="subject"]');
+      const fci = root.querySelector('[data-pg-field="chapter"]');
+      const fsi = root.querySelector('[data-pg-field="section"]');
+      const code = fsub ? fsub.value : (tr.subject || 'SX');
+      const ci = fci ? Number(fci.value) : Number(tr.ci) || 0;
+      const si = fsi ? Number(fsi.value) : Number(tr.si) || 0;
+      const fixed = LS.setPos(code, ci, si, 'class');
+      const title = buildTitle(code, fixed ? fixed.ci : ci, fixed ? fixed.si : si);
+      const item = LS.addClass({ subject: code, ci: fixed ? fixed.ci : ci, si: fixed ? fixed.si : si, title, file: pendingImport.name, chars: tr.chars, excerpt: tr.excerpt });
+      if (!item) { if (typeof toast === 'function') toast('保存失败：学科无效'); return; }
+      pendingImport = null;
+      if (root.isConnected) root.innerHTML = render(ctx);
+      if (typeof toast === 'function') toast('已记为已上课堂：' + title);
+    }
+  }
   function mount(root, ctx) {
     root.dataset.wbModule = manifest.id;
     root.dataset.wbSlot = manifest.styleSlot;
+    pendingImport = null; importBusy = false; importBusyName = '';
     root.innerHTML = render(ctx);
     if (root.__pgClick) root.removeEventListener('click', root.__pgClick);
     root.__pgClick = e => {
       const b = e.target.closest('[data-pg]');
       if (!b) return;
       const act = b.dataset.pg;
-      if (act === 'import') {
+      if (act === 'pick-any') {
+        pickAnyFile(root, ctx);
+      } else if (act === 'cancel-import') {
+        pendingImport = null;
+        if (root.isConnected) root.innerHTML = render(ctx);
+      } else if (act === 'apply-report' || act === 'apply-schedule' || act === 'apply-transcript') {
+        applyPendingImport(root, ctx, act);
+      } else if (act === 'import') {
         pickReportFile(root, ctx);
       } else if (act === 'html') {
         try {
@@ -430,11 +693,49 @@ ${repHtml}
         } catch (err) { if (typeof toast === 'function') toast('导出失败：浏览器不支持下载'); }
       }
     };
+    if (root.__pgChange) root.removeEventListener('change', root.__pgChange);
+    root.__pgChange = e => {
+      const f = e.target.closest('[data-pg-field]');
+      if (!f) return;
+      if (f.dataset.pgField === 'subject') syncImportSelects(root);
+      else if (f.dataset.pgField === 'chapter') refillImportSections(root);
+    };
+    if (root.__pgDragOver) root.removeEventListener('dragover', root.__pgDragOver);
+    root.__pgDragOver = e => {
+      const z = e.target.closest && e.target.closest('[data-pg-drop]');
+      if (!z) return;
+      e.preventDefault();
+      z.classList.add('is-over');
+    };
+    if (root.__pgDragLeave) root.removeEventListener('dragleave', root.__pgDragLeave);
+    root.__pgDragLeave = e => {
+      const z = e.target.closest && e.target.closest('[data-pg-drop]');
+      if (!z) return;
+      if (!z.contains(e.relatedTarget)) z.classList.remove('is-over');
+    };
+    if (root.__pgDrop) root.removeEventListener('drop', root.__pgDrop);
+    root.__pgDrop = e => {
+      const z = e.target.closest && e.target.closest('[data-pg-drop]');
+      if (!z) return;
+      e.preventDefault();
+      z.classList.remove('is-over');
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) handleImportFile(root, ctx, file);
+    };
     root.addEventListener('click', root.__pgClick);
+    root.addEventListener('change', root.__pgChange);
+    root.addEventListener('dragover', root.__pgDragOver);
+    root.addEventListener('dragleave', root.__pgDragLeave);
+    root.addEventListener('drop', root.__pgDrop);
   }
   function unmount(root) {
     if (root.__pgClick) root.removeEventListener('click', root.__pgClick);
-    delete root.__pgClick;
+    if (root.__pgChange) root.removeEventListener('change', root.__pgChange);
+    if (root.__pgDragOver) root.removeEventListener('dragover', root.__pgDragOver);
+    if (root.__pgDragLeave) root.removeEventListener('dragleave', root.__pgDragLeave);
+    if (root.__pgDrop) root.removeEventListener('drop', root.__pgDrop);
+    delete root.__pgClick; delete root.__pgChange; delete root.__pgDragOver; delete root.__pgDragLeave; delete root.__pgDrop;
+    pendingImport = null; importBusy = false; importBusyName = '';
     root.innerHTML = '';
     delete root.dataset.wbModule;
     delete root.dataset.wbSlot;

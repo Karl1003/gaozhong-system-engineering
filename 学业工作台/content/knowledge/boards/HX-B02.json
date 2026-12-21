@@ -14,12 +14,12 @@
     "title": "结构化学",
     "code": "JG",
     "displayPrefix": "HX-JG",
-    "declaredCount": 73,
+    "declaredCount": 72,
     "template": "concept",
     "status": "active",
     "route": "knowledge://board/HX-B02"
   },
-  "cardCount": 73,
+  "cardCount": 72,
   "cards": [
     {
       "id": "HX-GN-010",
@@ -1761,53 +1761,6 @@
       }
     },
     {
-      "id": "HX-GN-191",
-      "anchor": "HX-C-0191",
-      "disp": "HX-JG-038",
-      "s": "化学",
-      "c": "离子化合",
-      "disp_name": "离子化合",
-      "board": "结构化学",
-      "bid": "HX-B02",
-      "bcode": "JG",
-      "old_big": "物质结构",
-      "old_mid": "元素周期律",
-      "base": "化学必修一 第四章_物质结构元素周期律（P1，实测）",
-      "ex": "完全不同的氯化钠。人们把这种 带相反电荷离子之间的相互作用叫做离子键。 像氯化钠这样，由离子键构成的化合物叫做离子化合 物。例如，KCl、MgCl2、CaCl2、ZnSO4、NaOH 等都是 离子化合物。通常，活泼金属与活泼非金",
-      "kind": "OK",
-      "glv": "B",
-      "cat_lv": "B（关键词规则）",
-      "noncon": false,
-      "term": {
-        "en": "ionic compound",
-        "abbr": "无通用简写",
-        "src": "按英文 ionic compound 的词源直译，国际未为化合物类别设缩写",
-        "lv": "B",
-        "src_type": "代工补全",
-        "src_name": "英文术语-化学.csv",
-        "gaokao": "",
-        "value": ""
-      },
-      "gsrc": {
-        "gaokao": "以氯化钠的形成过程与电子式书写为载体；判断某物质是否属离子化合物属选择题；关键一步是看是否由阴阳离子通过静电作用结合且含离子键；常见易错是把含共价键的化合物一律判为共价化合物，或忽略氢氧化钠中同时含离子键与共价键",
-        "value": "位于化学必修第一册第四章第三节《化学键》离子键内容；前置后继：离子键是本条前置，后续延伸至离子化合物电子式与离子反应；需与「离子化合物」「共价化合物」「离子键」区分；掌握层级为必掌握层",
-        "src_type": "教材并列",
-        "src_name": "人教版化学必修一 第四章_物质结构元素周期律（P1，实测）教材定义句（HX-C-0191）",
-        "note": "概念名取自定义句片段，实指离子化合物，建议复核"
-      },
-      "cls126": "",
-      "art19": "",
-      "cross": "",
-      "bpath": "化学/化学必修第一册/第四章_物质结构元素周期律/第三节_化学键.pdf",
-      "blvl": "ch2sec",
-      "prov": {
-        "st": "exact",
-        "cov": 1,
-        "defHit": true,
-        "rev": "v13-8gram-r52"
-      }
-    },
-    {
       "id": "HX-GN-192",
       "anchor": "HX-C-0192",
       "disp": "HX-JG-039",
@@ -3193,5 +3146,5 @@
       }
     }
   ],
-  "contentHash": "sha256:3d76c5add93f55a033a0ef65506b521902c3ddcdef0079378095d0ef8c1328df"
+  "contentHash": "sha256:11341d86f23c31b5f014b059d9902807a0658bde7e287fc77fc85bb4e8e8a458"
 }

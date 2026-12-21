@@ -58,12 +58,48 @@
     return '#' + (view || 'today');
   }
 
+  var MEM_KEY = 'sz-session-last-route-v1';
+  var memCache = null;
+  function mem() {
+    if (memCache) return memCache;
+    try { memCache = JSON.parse(localStorage.getItem(MEM_KEY) || '{}') || {}; } catch (e) { memCache = {}; }
+    return memCache;
+  }
+  function saveMem() { try { localStorage.setItem(MEM_KEY, JSON.stringify(memCache || {})); } catch (e) {} }
+  function routeKey(hash) { return norm(hash) || 'today'; }
+  function saveScroll(hash) {
+    var k = routeKey(hash), m = mem(), pos = m.pos || (m.pos = {});
+    var y = Math.round(window.scrollY || window.pageYOffset || 0);
+    if (y > 0) pos[k] = y; else delete pos[k];
+    saveMem();
+  }
+  function restoreScroll(hash) {
+    var k = routeKey(hash), y = (mem().pos || {})[k] || 0;
+    var apply = function () { window.scrollTo(0, y); };
+    requestAnimationFrame(function () { requestAnimationFrame(apply); });
+    if (y > 0) setTimeout(apply, 150);
+  }
+  function markLast(hash, view, title) {
+    var h = hash || '#today', k = routeKey(h), m = mem();
+    if (k !== 'today') m.last = { hash: h, key: k, view: view || idFromHash(h), title: title || '', at: Date.now() };
+    saveMem();
+    return m.last || null;
+  }
+  function last() { return mem().last || null; }
+  function resetMemory() { memCache = {}; saveMem(); }
+
   WB.router = {
     VIEWS: VIEWS,
     SECTIONS: SECTIONS,
     ROUTES: ROUTES,
     resolve: resolve,
     idFromHash: idFromHash,
-    hashFor: hashFor
+    hashFor: hashFor,
+    key: routeKey,
+    saveScroll: saveScroll,
+    restoreScroll: restoreScroll,
+    markLast: markLast,
+    last: last,
+    resetMemory: resetMemory
   };
 })(window.WB = window.WB || {});

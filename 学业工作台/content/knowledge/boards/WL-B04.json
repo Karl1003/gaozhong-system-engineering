@@ -14,12 +14,12 @@
     "title": "电磁学",
     "code": "DC",
     "displayPrefix": "WL-DC",
-    "declaredCount": 152,
+    "declaredCount": 151,
     "template": "concept",
     "status": "active",
     "route": "knowledge://board/WL-B04"
   },
-  "cardCount": 152,
+  "cardCount": 151,
   "cards": [
     {
       "id": "WL-GN-069",
@@ -6232,51 +6232,6 @@
       }
     },
     {
-      "id": "WL-C-1206",
-      "anchor": "WL-C-1206",
-      "disp": "WL-DC-171",
-      "s": "物理",
-      "c": "涡流",
-      "disp_name": "涡流",
-      "board": "电磁学",
-      "bid": "WL-B04",
-      "bcode": "DC",
-      "old_big": "",
-      "old_mid": "",
-      "base": "物理/物理选择性必修第二册_按节拆分/物理选择性必修第二册/02_第二章_电磁感应/03_3_涡流_电磁阻尼和电磁驱动.pdf",
-      "ex": "如果用图表示这样的感应电流，看起来就像水中的漩涡，所以把它叫作涡电流，简称涡流（eddy current）。",
-      "kind": "主干概念",
-      "glv": "A",
-      "cat_lv": "概念",
-      "noncon": false,
-      "term": {
-        "en": "eddy current",
-        "abbr": "无通用简写",
-        "src": "物理选择性必修第二册\\02_第二章_电磁感应\\03_3_涡流_电磁阻尼和电磁驱动.pdf 第2页",
-        "lv": "A",
-        "src_type": "权威百科并列",
-        "src_name": "Wikipedia EN: eddy current（单源待二次校核）"
-      },
-      "gsrc": {
-        "gaokao": "压轴题常考；题干多问「判断涡流的利弊与应用」；关键一步=先分析块体内磁通变化再用楞次定律判断涡流方向",
-        "value": "教材位置：物理/物理选择性必修第二册_按节拆分/物理选择性必修第二册/第2章 电磁感应.old/03_涡流_电磁阻尼和电磁驱动.pdf；条目类型：概念；前置后继与易混边界待精修包补全",
-        "src_type": "教材并列",
-        "src_name": "人教B版拆分库 物理/物理选择性必修第二册_按节拆分/物理选择性必修第二册/第2章 电磁感应.old/03_涡流_电磁阻尼和电磁驱动.pdf",
-        "note": "主干概念补齐 1114"
-      },
-      "cls126": "",
-      "art19": "",
-      "cross": "",
-      "bpath": "物理/物理选择性必修第二册_按节拆分/物理选择性必修第二册/02_第二章_电磁感应/03_3_涡流_电磁阻尼和电磁驱动.pdf",
-      "blvl": "sec",
-      "prov": {
-        "st": "exact",
-        "cov": 1,
-        "defHit": true,
-        "rev": "v13-8gram-r52"
-      }
-    },
-    {
       "id": "WL-C-1207",
       "anchor": "WL-C-1207",
       "disp": "WL-DC-172",
@@ -6994,5 +6949,5 @@
       }
     }
   ],
-  "contentHash": "sha256:e9b5484486a06fee758e9c222f3560930e57fd60d43026913aca241064983acc"
+  "contentHash": "sha256:3538d86d5ceb3cc4a68b256d65412af671d55333a99b4509c99746bcc9a35322"
 }

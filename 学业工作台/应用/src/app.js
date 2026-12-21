@@ -344,7 +344,6 @@ function navigate(view, opts = {}){
   if (opts.boardFocus !== undefined) state.boardFocus = opts.boardFocus;
   location.hash = view;
   render();
-  window.scrollTo({top:0, behavior:motionBehavior()});
 }
 function setActiveNav(){
   const navView = (state.view === 'periodic' || state.view === 'subject' || state.view === 'subview' || state.view === 'board' || state.view === 'card' || state.view === 'lab' || state.view === 'map' || state.view === 'figures' || state.view === 'topic' || state.view === 'missing') ? 'knowledge' : state.view;
@@ -648,7 +647,6 @@ function openCardPage(id){
   state.view = 'card';
   location.hash = '#/card/' + id;
   render();
-  window.scrollTo({top:0, behavior:motionBehavior()});
 }
 function openBoardPage(id){
   if (!boardById(id)) return;
@@ -656,17 +654,16 @@ function openBoardPage(id){
   state.view = 'board';
   location.hash = '#/board/' + id;
   render();
-  window.scrollTo({top:0, behavior:motionBehavior()});
 }
 function openSubject(code){
   if (!SUBJECT_CODE[code]) return;
-  if (state.subjectPage !== code) state.secFocus = 'all';
-  state.subjectPage = code;
-  state.subject = SUBJECT_CODE[code];
-  state.view = 'subject';
-  location.hash = '#/subject/' + code;
+  const lang = code === 'YW' || code === 'YY';
+  state.secFocus = lang ? 'recite' : (state.subjectPage !== code ? 'all' : state.secFocus);
+  if (lang) { window.__reciteFocusTitle = ''; window.__bibeiFilter = 'all'; }
+  state.subjectPage = code; state.subject = SUBJECT_CODE[code]; state.view = 'subject';
+  if (WB.learningState) WB.learningState.setLastSubject(code);
+  location.hash = lang ? '#/subject/' + code + '/recite' : '#/subject/' + code;
   render();
-  window.scrollTo({top:0, behavior:motionBehavior()});
 }
 function renderRight(){
   const p = progress(), m = methodOfDay();
@@ -817,7 +814,7 @@ function render(){
   setActiveNav(); if (state.view !== 'toolbox') state.toolInline = '';
   document.querySelector('.app').classList.toggle('overview-mode', state.view === 'today');
   const host = document.getElementById('view');
-  const routeSig = location.hash || state.view, routeChanged = lastRenderedView !== state.view || lastRenderedSig !== routeSig, refocus = routeChanged ? '' : captureFocusKey(host); if (!routeChanged) host.classList.remove('view-enter');
+  const routeSig = location.hash || state.view, routeChanged = lastRenderedView !== state.view || lastRenderedSig !== routeSig, refocus = routeChanged ? '' : captureFocusKey(host); if (routeChanged && lastRenderedSig && window.WB && WB.router && WB.router.saveScroll) WB.router.saveScroll(lastRenderedSig); if (!routeChanged) host.classList.remove('view-enter');
   const mod = (window.WB && WB.registry && WB.registry.has(state.view)) ? WB.registry.get(state.view) : null;
   if (mod && mod.lifecycle && typeof mod.lifecycle.mount === 'function') {
     unmountCurrentModule(host);
@@ -833,6 +830,8 @@ function render(){
   if (routeChanged) {
     host.classList.remove('view-enter'); void host.offsetWidth; host.classList.add('view-enter');
     clearTimeout(host.__viewEnterTimer); host.__viewEnterTimer = setTimeout(() => host.classList.remove('view-enter'), 950); lastRenderedView = state.view; lastRenderedSig = routeSig;
+    if (window.WB && WB.router && WB.router.markLast) WB.router.markLast(location.hash || '#today', state.view, (document.getElementById('crumbTitle') || {}).textContent || '');
+    if (window.WB && WB.router && WB.router.restoreScroll) WB.router.restoreScroll(routeSig); else window.scrollTo(0, 0);
   }
   if (refocus) { const target = host.querySelector(refocus); if (target && typeof target.focus === 'function') target.focus({ preventScroll: true }); }
   renderRight();

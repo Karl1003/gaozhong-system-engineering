@@ -30,7 +30,11 @@ function handleAction(el){
   const action = el.dataset.action;
   if (action === 'close-drawer') return closeDrawer();
   if (action === 'open-kn-sec') {
-    window.__knState = { code: el.dataset.code || '', ci: el.dataset.ci, si: el.dataset.si };
+    const kCode = el.dataset.code || '';
+    const kCi = Number(el.dataset.ci) || 0;
+    const kSi = Number(el.dataset.si) || 0;
+    window.__knState = { code: kCode, ci: kCi, si: kSi };
+    if (WB.learningState) { WB.learningState.setPos(kCode, kCi, kSi, 'visit'); WB.learningState.setLastSubject(kCode); }
     if (state.view !== 'knowledge') {
       state.view = 'knowledge';
       try { if (location.hash !== '#knowledge') history.pushState(null, '', '#knowledge'); } catch (error) {}
@@ -50,7 +54,7 @@ function handleAction(el){
     }
     if (typeof openDrawer === 'function') {
       openDrawer(`<button class="close" data-action="close-drawer">关闭</button>
-        <div class="kicker">本科方法 · ${esc(SUBJECT_CODE[code] || code)}</div>
+        <div class="kicker">本科方法${SUBJECT_CODE[code] ? ' · ' + esc(SUBJECT_CODE[code]) : ''}</div>
         <h2>${esc(m.name || '')}</h2>
         <p>${esc(m.oneLine || '')}</p>
         ${(m.useIn || []).length ? `<h3>什么时候用</h3><ul>${m.useIn.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
@@ -73,6 +77,7 @@ function handleAction(el){
     state.subject = SUBJECT_CODE[code];
     state.secFocus = 'recite';
     state.view = 'subject';
+    if (WB.learningState) WB.learningState.setLastSubject(code);
     window.__reciteFocusTitle = title;
     window.__bibeiFilter = 'all';
     try { if (location.hash !== '#/subject/' + code + '/recite') history.pushState(null, '', '#/subject/' + code + '/recite'); } catch (error) {}
@@ -250,6 +255,16 @@ function handleAction(el){
     else toast(`已按课表加入 ${added} 项今日任务`);
     return;
   }
+  if (action === 'plan-from-week') {
+    const LS = WB.learningState;
+    if (!LS) { toast('学习进度模块还没加载（请刷新页面）'); return; }
+    const slots = LS.slotsForToday();
+    if (!slots.length) { toast('每周课表今天还没有课；先到学情页上传课表'); return; }
+    const res = LS.applySlotsToToday(slots);
+    toast('已按每周课表排入今日 ' + res.added + ' 节' + (res.skipped ? '，跳过重复 ' + res.skipped + ' 节' : ''));
+    render();
+    return;
+  }
   if (action === 'plan-add') {
     const start = document.getElementById('planStart')?.value || '';
     const end = document.getElementById('planEnd')?.value || '';
@@ -367,6 +382,12 @@ function handleAction(el){
     if (t.subject && t.subject !== 'ALL') { openSubject(t.subject); return; }
     openTaskEditor(t);
     toast('先补一个关联，之后点开始就能直达');
+    return;
+  }
+  if (action === 'resume-last') {
+    const last = window.WB && window.WB.router && WB.router.last ? WB.router.last() : null;
+    if (!last || !last.hash) return toast('没有可继续的上次位置');
+    location.hash = last.hash;
     return;
   }
   if (action === 'start-task') {

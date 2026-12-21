@@ -914,13 +914,6 @@ body[data-theme="light"] .pill.violet{background:var(--violet-weak);border-color
   font-family:var(--display);font-size:20px;font-weight:600;
   letter-spacing:.02em;border-left:0;padding-left:0;
 }
-.section-title h2::before{
-  font-family:var(--mono);font-size:9px;font-weight:400;
-  color:var(--clay);letter-spacing:.12em;margin-right:7px;
-  vertical-align:2px;
-}
-.page.overview .today-panel .section-title h2::before{content:"01 / "}
-.page.overview .shortcut-dock .section-title h2::before{content:"02 / "}
 .section-title p{font-size:11.5px;color:var(--tx3)}
 .page-head .kicker{
   font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--clay);
@@ -971,7 +964,6 @@ body[data-theme="light"] .pill.violet{background:var(--violet-weak);border-color
   display:grid;grid-template-columns:1fr;gap:0;
   border:1px solid var(--line);border-radius:9px;
   background:var(--panel2);overflow:hidden;
-  counter-reset:stat;
 }
 .overview-stat{
   display:grid;grid-template-columns:minmax(0,1fr) auto;
@@ -986,10 +978,6 @@ body[data-theme="light"] .pill.violet{background:var(--violet-weak);border-color
   grid-area:label;color:var(--tx3);
   font-family:var(--mono);font-size:9px;letter-spacing:.11em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.overview-stat>span::before{
-  counter-increment:stat;content:"0" counter(stat) " / ";
-  color:var(--clay);margin-right:5px;
 }
 .overview-stat>b{
   grid-area:value;text-align:right;white-space:nowrap;
@@ -1015,7 +1003,6 @@ body[data-theme="light"] .pill.violet{background:var(--violet-weak);border-color
 .today-panel .section-title{margin:0;padding-bottom:8px}
 .today-panel .tasks{
   gap:0;margin-top:6px;padding-right:2px;max-height:306px;
-  counter-reset:task;
 }
 .progress{height:3px;border-radius:0;margin-top:9px;background:var(--line)}
 .progress i{background:var(--clay);border-radius:0}
@@ -1026,7 +1013,7 @@ body[data-theme="light"] .pill.violet{background:var(--violet-weak);border-color
 .task{
   gap:9px;padding:8px 2px;
   border:0;border-bottom:1px solid var(--line);border-radius:0;
-  background:transparent;counter-increment:task;
+  background:transparent;
 }
 .task:last-child{border-bottom:0}
 .task:hover{background:var(--panel2);border-color:var(--line)}
@@ -1038,11 +1025,6 @@ body[data-theme="light"] .pill.violet{background:var(--violet-weak);border-color
 }
 .task.done .check{background:var(--teal);border-color:var(--teal);color:var(--paper)}
 .task-main b{font-size:13px;font-weight:600}
-.task-main b::before{
-  content:counter(task,decimal-leading-zero);
-  font-family:var(--mono);font-size:9px;font-weight:400;
-  color:var(--clay);margin-right:8px;letter-spacing:.04em;
-}
 .task-main span{font-family:var(--mono);font-size:9.5px;color:var(--tx3)}
 .task .tag{
   border:0;padding:0;background:transparent;
@@ -1074,11 +1056,6 @@ body[data-theme="dark"] .method-of-day{background:var(--panel);border-color:var(
 .method-of-day .pill.violet{background:color-mix(in srgb,#7a5fa8 11%,transparent);border-color:color-mix(in srgb,#7a5fa8 28%,transparent);color:#6a52a0}
 .method-of-day .pill.amber{background:color-mix(in srgb,#b07a2c 11%,transparent);border-color:color-mix(in srgb,#b07a2c 28%,transparent);color:#996a20}
 .method-of-day .big{color:var(--tx);font-size:20px;margin:5px 0 4px}
-.method-of-day .big::before{
-  content:"03 / ";font-family:var(--mono);font-size:9px;
-  color:var(--acc);letter-spacing:.12em;vertical-align:3px;
-  margin-right:6px;
-}
 .method-of-day .footnote{color:var(--tx3);font-size:10px;line-height:1.5}
 .method-of-day .steps{color:var(--tx2);gap:0;margin:6px 0;font-size:11px}
 .method-of-day .steps div{border-top:1px solid var(--line);padding:3px 0}
@@ -1101,12 +1078,11 @@ body[data-theme="dark"] .method-of-day{background:var(--panel);border-color:var(
 .shortcut-dock{padding:14px 16px}
 .shortcut-dock .section-title{padding-bottom:8px}
 .shortcut-dock .section-actions{font-family:var(--mono);font-size:9.5px;color:var(--tx3)}
-.pin-grid{gap:8px;counter-reset:pins}
+.pin-grid{gap:8px}
 .pin-tile{
   position:relative;overflow:hidden;
   border:1px solid var(--line);border-radius:8px;
   background:transparent;box-shadow:none;
-  counter-increment:pins;
 }
 .pin-tile::before{
   content:"";position:absolute;left:0;top:0;width:100%;height:2px;
@@ -1120,7 +1096,6 @@ body[data-theme="dark"] .method-of-day{background:var(--panel);border-color:var(
   font-family:var(--mono);font-size:8.5px;color:var(--tx3);
   letter-spacing:.08em;
 }
-.pin-top::before{content:counter(pins,decimal-leading-zero);color:var(--clay);margin-right:6px}
 .pin-tile b{font-family:var(--display);font-size:16px;font-weight:600}
 .pin-tile small{font-family:var(--mono);font-size:9px;color:var(--tx2)}
 .pin-x{opacity:0}

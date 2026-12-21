@@ -35,9 +35,8 @@
     }
     const boxes = items.map((it, i) => {
       const p = pos[i];
-      const num = String(i + 1).padStart(2, '0');
       const label = it.label.length > 9 ? it.label.slice(0, 9) + '…' : it.label;
-      return `<g><title>${e(num + ' ' + it.label)}</title><rect class="km-box${it.cardId ? ' has-card' : ''}" x="${p.x}" y="${p.y}" width="${boxW}" height="${boxH}"/><text class="km-label" x="${p.x + 10}" y="${p.y + 24}"><tspan class="km-num">${num}</tspan><tspan dx="6">${e(label)}</tspan></text></g>`;
+      return `<g><title>${e(it.label)}</title><rect class="km-box${it.cardId ? ' has-card' : ''}" x="${p.x}" y="${p.y}" width="${boxW}" height="${boxH}"/><text class="km-label" x="${p.x + 10}" y="${p.y + 24}">${e(label)}</text></g>`;
     }).join('');
     return `<details class="knx-card knx-map-fold">
       <summary><span class="kicker">结构图</span><b>本节 ${items.length} 个节点怎么连起来</b><i>展开</i></summary>
@@ -123,13 +122,89 @@
     const map = window.WB_MAP || { subjects: [] };
     const subs = map.subjects || [];
     const st = window.__knState || {};
-    const subj = subs.find(s => s.code === st.code) || subs[0] || null;
+    const LS = WB.learningState || null;
+    const last = LS ? LS.lastSubject() : 'SX';
+    const subj = subs.find(s => s.code === st.code) || subs.find(s => s.code === last) || subs[0] || null;
     if (!subj) return null;
-    const ci = st.code === subj.code && st.ci != null ? Number(st.ci) : 0;
-    const chap = subj.chapters[ci] || subj.chapters[0];
-    const si = st.code === subj.code && Number(st.ci) === ci && st.si != null ? Number(st.si) : 0;
-    const sec = chap.sections[si] || chap.sections[0];
-    return { subs, subj, ci, chap, si, sec };
+    const saved = LS ? LS.getPos(subj.code) : { ci: 0, si: 0 };
+    const ci = st.code === subj.code && st.ci != null ? Number(st.ci) : saved.ci;
+    const safeCi = Math.max(0, Math.min(subj.chapters.length - 1, ci));
+    const chap = subj.chapters[safeCi] || subj.chapters[0];
+    const si = st.code === subj.code && Number(st.ci) === safeCi && st.si != null ? Number(st.si) : (safeCi === saved.ci ? saved.si : 0);
+    const safeSi = Math.max(0, Math.min(Math.max(0, (chap.sections || []).length - 1), si));
+    const sec = chap.sections[safeSi] || chap.sections[0];
+    return { subs, subj, ci: safeCi, chap, si: safeSi, sec };
+  }
+  function knLangLanding(ctx, s) {
+    const e = ctx.helpers.esc;
+    const { subs, subj } = s;
+    const order = (ctx.data.knowledge.subjectOrder || []);
+    const orderedSubs = [...subs].sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
+    const LS = WB.learningState || null;
+    const saved = LS ? LS.getPos(subj.code) : { ci: 0, si: 0 };
+    const desc = LS ? LS.describePos(subj.code) : null;
+    const langName = subj.code === 'YW' ? '语文' : '英语';
+    const writeName = subj.code === 'YW' ? '作文模板' : '应用文与续写';
+    const posText = desc ? (desc.chapterTitle + (desc.sectionTitle ? ' · ' + desc.sectionTitle : '')) : '未定位';
+    const subjBtns = orderedSubs.map(x => {
+      const st = ctx.helpers.subjectStats(x.name);
+      const isLang = x.code === 'YW' || x.code === 'YY';
+      const xp = LS ? LS.getPos(x.code) : { ci: 0, si: 0 };
+      return isLang
+        ? `<button type="button" class="knx-sub ${x.code === subj.code ? 'on' : ''}" data-action="open-subject" data-subject="${e(x.code)}" title="${e(x.name)} · 必背与模板优先">${e(x.name)}</button>`
+        : `<button type="button" class="knx-sub ${x.code === subj.code ? 'on' : ''}" data-action="open-kn-sec" data-code="${e(x.code)}" data-ci="${xp.ci}" data-si="${xp.si}" title="${e(x.name)} · ${st.boards} 板块 · ${st.cards} 张卡">${e(x.name)}</button>`;
+    }).join('');
+    const pickIdx = subj.chapters.map((_, i) => i).filter(i => i === saved.ci || i === saved.ci + 1);
+    if (saved.ci > 0 && pickIdx.length < 2) pickIdx.unshift(saved.ci - 1);
+    const unitsHtml = pickIdx.map(i => {
+      const ch = subj.chapters[i];
+      const secs = (ch.sections || []).map((sec, j) => `<button type="button" class="kn-lang-sec ${i === saved.ci && j === saved.si ? 'on' : ''}" data-action="open-kn-sec" data-code="${e(subj.code)}" data-ci="${i}" data-si="${j}">${e(sec.title || ('第 ' + (j + 1) + ' 节'))}</button>`).join('');
+      return `<div class="kn-lang-unit"><div class="kn-lang-unit-head"><b>${e(ch.title || ('第 ' + (i + 1) + ' 单元'))}</b><span class="pill">${(ch.sections || []).length} 节</span>${i === saved.ci ? '<em class="sd-cur">在学</em>' : ''}</div><div class="kn-lang-secs">${secs}</div></div>`;
+    }).join('');
+    return `<div class="knx-page">
+      <div class="page-tools knx-top">
+        <div class="knx-subs" role="tablist" aria-label="选择学科">${subjBtns}</div>
+        <div class="knx-qlinks">
+          <button type="button" class="btn ghost small" data-action="open-recite" data-code="YW">语文必背</button>
+          <button type="button" class="btn ghost small" data-action="open-recite" data-code="YY">英语必背</button>
+          <a class="btn ghost small" href="#topic">专题总览</a>
+          <a class="btn ghost small" href="#figures">配图库</a>
+          <button type="button" class="btn ghost small" data-nav="practice">真实题库</button>
+        </div>
+      </div>
+      <header class="knx-hero">
+        <div class="knx-hero-top">
+          <div class="knx-id"><span class="pill teal">${langName}</span><span class="knx-chap">必背优先</span></div>
+        </div>
+        <div class="knx-title-row"><h1>先背，再套模板</h1><span class="knx-pos">当前在学：${e(posText)}</span></div>
+        <p class="knx-lead">${langName}打开解行相应时先展示必背篇目与模板；背完再按当前单元进节，把原文、注释、句式和写法带到题里。</p>
+      </header>
+      <div class="knx-grid">
+        <main class="knx-main">
+          <section class="knx-card knx-core">
+            <div class="knx-card-head"><span class="kicker">优先入口</span><h2>必背与模板</h2></div>
+            <div class="kn-lang-acts">
+              <button type="button" class="btn small" data-action="open-recite" data-code="${e(subj.code)}">打开${langName}必背 →</button>
+              <a class="btn ghost small" href="#/subject/${e(subj.code)}/write">${writeName} →</a>
+              <a class="btn ghost small" href="#/subject/${e(subj.code)}/read">阅读题型模板 →</a>
+              <a class="btn ghost small" href="#/subject/${e(subj.code)}/answer">答题模板 →</a>
+            </div>
+            <p class="knx-hint">当前进度：${e(posText)}。下面直接进在学单元；要改进度，可在学情页上传课堂转写或打开本科目录选节。</p>
+          </section>
+          <section class="knx-card">
+            <div class="knx-card-head"><span class="kicker">当前单元</span><h2>从在学的这一节继续</h2></div>
+            <div class="kn-lang-units">${unitsHtml || '<p class="knx-empty">这部教材的章节目录尚未接入。</p>'}</div>
+          </section>
+        </main>
+        <aside class="knx-side">
+          <section class="knx-card knx-do">
+            <div class="knx-side-head"><span class="kicker">马上做</span><span class="knx-do-meta">${langName} · ${e(posText)}</span></div>
+            <button type="button" class="btn small" data-action="open-recite" data-code="${e(subj.code)}">先过一遍必背</button>
+            <p class="knx-hint">背完再打开模板，把当前单元的写法套进一道题。</p>
+          </section>
+        </aside>
+      </div>
+    </div>`;
   }
 
   function knBriefCards(subj, sec) {
@@ -241,6 +316,8 @@
     const e = ctx.helpers.esc;
     const s = knState();
     if (!s) return '<div class="knx-card"><p>逻辑地图数据还没生成：跑 <code>node scripts/build-map.mjs</code>。</p></div>';
+    const explicitKn = window.__knState && window.__knState.code === s.subj.code;
+    if ((s.subj.code === 'YW' || s.subj.code === 'YY') && !explicitKn) return knLangLanding(ctx, s);
     const { subs, subj, ci, chap, si, sec } = s;
     const order = (ctx.data.knowledge.subjectOrder || []);
     const orderedSubs = [...subs].sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
@@ -271,9 +348,14 @@
       });
     const nodeText = (sec.nodes || []).slice(0, 4).map(n => n.k).filter(Boolean).join('、');
 
+    const LSx = WB.learningState || null;
     const subjBtns = orderedSubs.map(x => {
       const st = ctx.helpers.subjectStats(x.name);
-      return `<button type="button" class="knx-sub ${x.code === subj.code ? 'on' : ''}" data-action="open-kn-sec" data-code="${e(x.code)}" data-ci="0" data-si="0" title="${e(x.name)} · ${st.boards} 板块 · ${st.cards} 张卡">${e(x.name)}</button>`;
+      const isLang = x.code === 'YW' || x.code === 'YY';
+      const xp = LSx ? LSx.getPos(x.code) : { ci: 0, si: 0 };
+      return isLang
+        ? `<button type="button" class="knx-sub ${x.code === subj.code ? 'on' : ''}" data-action="open-subject" data-subject="${e(x.code)}" title="${e(x.name)} · 必背与模板优先">${e(x.name)}</button>`
+        : `<button type="button" class="knx-sub ${x.code === subj.code ? 'on' : ''}" data-action="open-kn-sec" data-code="${e(x.code)}" data-ci="${xp.ci}" data-si="${xp.si}" title="${e(x.name)} · ${st.boards} 板块 · ${st.cards} 张卡">${e(x.name)}</button>`;
     }).join('');
 
     const chapHtml = subj.chapters.map((c, k) => `<div class="knx-cat-ch ${k === Number(ci) ? 'on' : ''}">
@@ -287,12 +369,11 @@
     ].join('');
 
     const nodesHtml = nodeItems.length
-      ? nodeItems.map((n, i) => {
-        const idx = String(i + 1).padStart(2, '0');
+      ? nodeItems.map((n) => {
         const note = n.note ? `<small>${e(n.note)}</small>` : '';
         return n.cardId
-          ? `<button type="button" class="knx-node has-card" data-action="open-card-page" data-id="${e(n.cardId)}" title="${e(n.cardTitle || n.label)}"><span class="knx-node-i">${idx}</span><b>${e(n.label)}</b>${note}<em>打开卡 →</em></button>`
-          : `<div class="knx-node"><span class="knx-node-i">${idx}</span><b>${e(n.label)}</b>${note}</div>`;
+          ? `<button type="button" class="knx-node has-card" data-action="open-card-page" data-id="${e(n.cardId)}" title="${e(n.cardTitle || n.label)}"><b>${e(n.label)}</b>${note}<em>打开卡 →</em></button>`
+          : `<div class="knx-node"><b>${e(n.label)}</b>${note}</div>`;
       }).join('')
       : '<p class="knx-empty">这一节的结构节点还没抽出来。</p>';
 

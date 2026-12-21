@@ -619,14 +619,6 @@
       "kind": "OK"
     },
     {
-      "id": "HX-GN-212",
-      "bid": "HX-B01",
-      "subject": "化学",
-      "board": "无机化学",
-      "title": "标准状",
-      "kind": "OK"
-    },
-    {
       "id": "HX-GN-213",
       "bid": "HX-B01",
       "subject": "化学",
@@ -640,14 +632,6 @@
       "subject": "化学",
       "board": "无机化学",
       "title": "焰色试验",
-      "kind": "OK"
-    },
-    {
-      "id": "HX-GN-215",
-      "bid": "HX-B01",
-      "subject": "化学",
-      "board": "无机化学",
-      "title": "阿伏加德罗常",
       "kind": "OK"
     },
     {
@@ -1240,14 +1224,6 @@
       "subject": "化学",
       "board": "结构化学",
       "title": "碱金属元素",
-      "kind": "OK"
-    },
-    {
-      "id": "HX-GN-191",
-      "bid": "HX-B02",
-      "subject": "化学",
-      "board": "结构化学",
-      "title": "离子化合",
       "kind": "OK"
     },
     {
@@ -2883,14 +2859,6 @@
       "kind": "OK"
     },
     {
-      "id": "SW-GN-018",
-      "bid": "SW-B01",
-      "subject": "生物",
-      "board": "细胞生物学",
-      "title": "脱水缩",
-      "kind": "OK"
-    },
-    {
       "id": "SW-GN-019",
       "bid": "SW-B01",
       "subject": "生物",
@@ -2912,14 +2880,6 @@
       "subject": "生物",
       "board": "细胞生物学",
       "title": "饱和脂肪酸",
-      "kind": "OK"
-    },
-    {
-      "id": "SW-GN-022",
-      "bid": "SW-B01",
-      "subject": "生物",
-      "board": "细胞生物学",
-      "title": "凋亡",
       "kind": "OK"
     },
     {
@@ -5871,7 +5831,7 @@
       "bid": "SW-B07",
       "subject": "生物",
       "board": "代谢与能量",
-      "title": "氧化型辅酶",
+      "title": "氧化型辅酶Ⅰ",
       "kind": "OK"
     },
     {
@@ -5995,14 +5955,6 @@
       "kind": "OK"
     },
     {
-      "id": "SW-GN-294",
-      "bid": "SW-B07",
-      "subject": "生物",
-      "board": "代谢与能量",
-      "title": "氧化型",
-      "kind": "OK"
-    },
-    {
       "id": "SW-GN-295",
       "bid": "SW-B07",
       "subject": "生物",
@@ -6027,27 +5979,11 @@
       "kind": "OK"
     },
     {
-      "id": "SW-GN-298",
-      "bid": "SW-B07",
-      "subject": "生物",
-      "board": "代谢与能量",
-      "title": "类囊",
-      "kind": "OK"
-    },
-    {
       "id": "SW-GN-299",
       "bid": "SW-B07",
       "subject": "生物",
       "board": "代谢与能量",
       "title": "细胞代谢",
-      "kind": "OK"
-    },
-    {
-      "id": "SW-GN-301",
-      "bid": "SW-B07",
-      "subject": "生物",
-      "board": "代谢与能量",
-      "title": "自变",
       "kind": "OK"
     },
     {
@@ -6312,14 +6248,6 @@
       "subject": "数学",
       "board": "集合、逻辑与数系",
       "title": "充分条件",
-      "kind": "OK"
-    },
-    {
-      "id": "SX-GN-294",
-      "bid": "SX-B01",
-      "subject": "数学",
-      "board": "集合、逻辑与数系",
-      "title": "充要条件",
       "kind": "OK"
     },
     {
@@ -7839,7 +7767,7 @@
       "bid": "SX-B04",
       "subject": "数学",
       "board": "三角与向量",
-      "title": "空间中点到直线的距离",
+      "title": "点到直线的距离",
       "kind": "OK"
     },
     {
@@ -10035,14 +9963,6 @@
       "kind": "OK"
     },
     {
-      "id": "WL-GN-033",
-      "bid": "WL-B01",
-      "subject": "物理",
-      "board": "力学",
-      "title": "惯性系",
-      "kind": "OK"
-    },
-    {
       "id": "WL-GN-034",
       "bid": "WL-B01",
       "subject": "物理",
@@ -10923,14 +10843,6 @@
       "kind": "主干概念"
     },
     {
-      "id": "WL-C-1134",
-      "bid": "WL-B01",
-      "subject": "物理",
-      "board": "力学",
-      "title": "劲度系数",
-      "kind": "主干概念"
-    },
-    {
       "id": "WL-C-1135",
       "bid": "WL-B01",
       "subject": "物理",
@@ -11032,14 +10944,6 @@
       "subject": "物理",
       "board": "力学",
       "title": "动量",
-      "kind": "主干概念"
-    },
-    {
-      "id": "WL-C-1150",
-      "bid": "WL-B01",
-      "subject": "物理",
-      "board": "力学",
-      "title": "冲量",
       "kind": "主干概念"
     },
     {
@@ -11931,14 +11835,6 @@
       "kind": "主干概念"
     },
     {
-      "id": "WL-C-1179",
-      "bid": "WL-B03",
-      "subject": "物理",
-      "board": "热学",
-      "title": "内能",
-      "kind": "主干概念"
-    },
-    {
       "id": "WL-C-1180",
       "bid": "WL-B03",
       "subject": "物理",
@@ -11976,14 +11872,6 @@
       "subject": "物理",
       "board": "热学",
       "title": "液晶",
-      "kind": "主干概念"
-    },
-    {
-      "id": "WL-C-1186",
-      "bid": "WL-B03",
-      "subject": "物理",
-      "board": "热学",
-      "title": "表面张力",
       "kind": "主干概念"
     },
     {
@@ -13107,14 +12995,6 @@
       "kind": "主干概念"
     },
     {
-      "id": "WL-C-1206",
-      "bid": "WL-B04",
-      "subject": "物理",
-      "board": "电磁学",
-      "title": "涡流",
-      "kind": "主干概念"
-    },
-    {
       "id": "WL-C-1207",
       "bid": "WL-B04",
       "subject": "物理",
@@ -13936,14 +13816,6 @@
       "subject": "物理",
       "board": "近代物理",
       "title": "光电效应规律",
-      "kind": "主干概念"
-    },
-    {
-      "id": "WL-C-1232",
-      "bid": "WL-B06",
-      "subject": "物理",
-      "board": "近代物理",
-      "title": "光电效应方程",
       "kind": "主干概念"
     },
     {
@@ -15081,6 +14953,134 @@
       "board": "语言基础",
       "title": "主题×功能表达积累法",
       "kind": "英语条目"
+    },
+    {
+      "id": "HX-GN-212",
+      "bid": "",
+      "subject": "化学",
+      "board": "★非概念·视图层清除",
+      "title": "标准状",
+      "kind": "OK"
+    },
+    {
+      "id": "HX-GN-215",
+      "bid": "",
+      "subject": "化学",
+      "board": "★非概念·视图层清除",
+      "title": "阿伏加德罗常",
+      "kind": "OK"
+    },
+    {
+      "id": "HX-GN-191",
+      "bid": "",
+      "subject": "化学",
+      "board": "★非概念·视图层清除",
+      "title": "离子化合",
+      "kind": "OK"
+    },
+    {
+      "id": "SW-GN-018",
+      "bid": "",
+      "subject": "生物",
+      "board": "★非概念·视图层清除",
+      "title": "脱水缩",
+      "kind": "OK"
+    },
+    {
+      "id": "SW-GN-022",
+      "bid": "",
+      "subject": "生物",
+      "board": "★非概念·视图层清除",
+      "title": "凋亡",
+      "kind": "OK"
+    },
+    {
+      "id": "SW-GN-294",
+      "bid": "",
+      "subject": "生物",
+      "board": "★非概念·视图层清除",
+      "title": "氧化型",
+      "kind": "OK"
+    },
+    {
+      "id": "SW-GN-298",
+      "bid": "",
+      "subject": "生物",
+      "board": "★非概念·视图层清除",
+      "title": "类囊",
+      "kind": "OK"
+    },
+    {
+      "id": "SW-GN-301",
+      "bid": "",
+      "subject": "生物",
+      "board": "★非概念·视图层清除",
+      "title": "自变",
+      "kind": "OK"
+    },
+    {
+      "id": "SX-GN-294",
+      "bid": "",
+      "subject": "数学",
+      "board": "★非概念·视图层清除",
+      "title": "充要条件",
+      "kind": "OK"
+    },
+    {
+      "id": "WL-GN-033",
+      "bid": "",
+      "subject": "物理",
+      "board": "★非概念·视图层清除",
+      "title": "惯性系",
+      "kind": "OK"
+    },
+    {
+      "id": "WL-C-1134",
+      "bid": "",
+      "subject": "物理",
+      "board": "★非概念·视图层清除",
+      "title": "劲度系数",
+      "kind": "主干概念"
+    },
+    {
+      "id": "WL-C-1150",
+      "bid": "",
+      "subject": "物理",
+      "board": "★非概念·视图层清除",
+      "title": "冲量",
+      "kind": "主干概念"
+    },
+    {
+      "id": "WL-C-1179",
+      "bid": "",
+      "subject": "物理",
+      "board": "★非概念·视图层清除",
+      "title": "内能",
+      "kind": "主干概念"
+    },
+    {
+      "id": "WL-C-1186",
+      "bid": "",
+      "subject": "物理",
+      "board": "★非概念·视图层清除",
+      "title": "表面张力",
+      "kind": "主干概念"
+    },
+    {
+      "id": "WL-C-1206",
+      "bid": "",
+      "subject": "物理",
+      "board": "★非概念·视图层清除",
+      "title": "涡流",
+      "kind": "主干概念"
+    },
+    {
+      "id": "WL-C-1232",
+      "bid": "",
+      "subject": "物理",
+      "board": "★非概念·视图层清除",
+      "title": "光电效应方程",
+      "kind": "主干概念"
     }
   ]
 }

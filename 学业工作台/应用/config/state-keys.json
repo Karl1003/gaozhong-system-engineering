@@ -2,7 +2,7 @@
   "schema": "state-keys/v1",
   "schemaVersion": 1,
   "product": "守中致通",
-  "updated": "2026-12-18",
+  "updated": "2026-12-21",
   "rule": "新增记忆键先登记本文件；新键名用 sz-<层>-<名称>-v<主版本>；旧 xy-* 作为兼容别名保留，读取时先新后旧。",
   "layers": {
     "session": "现场：上次所在页面、筛选、展开状态",
@@ -80,7 +80,16 @@
       "format": "json",
       "content": "上次打开的入口、标题、视图、时间",
       "clearable": true,
-      "note": "当前只写入；恢复上次位置在 2.2 接入"
+      "note": "外部预览入口记录；内页返回与继续上次由 sz-session-last-route-v1 承担"
+    },
+    {
+      "key": "sz-session-last-route-v1",
+      "layer": "session",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "上次停留的内页路由（含标题）与各路由滚动位置",
+      "clearable": true,
+      "note": "由 src/router.js 维护；总览「继续上次」与返回定位读取，清空后回到各页顶部"
     },
     {
       "key": "xy-theme",
@@ -342,6 +351,33 @@
       "content": "取用器生成的壳子：按零件架保存的模块装配清单与壳副本",
       "clearable": true,
       "note": "每份壳子可下载为 JSON；清空只移除本机历史壳，不删除模块库"
+    },
+    {
+      "key": "wb-learn-pos-v1",
+      "layer": "assets",
+      "owner": "X-PRACTICE",
+      "format": "json",
+      "content": "六科当前在学章节、小节、最后打开学科与最近更新时间",
+      "clearable": true,
+      "note": "解行相应、学情六科卡与继续学习入口的唯一进度源；空态用默认当前进度（数/生第4章、物/化第3章、语/英第4/5单元）"
+    },
+    {
+      "key": "wb-week-plan-v1",
+      "layer": "assets",
+      "owner": "X-PRACTICE",
+      "format": "json",
+      "content": "每周课表模板：按星期一到星期日保存每天时段、学科与内容",
+      "clearable": true,
+      "note": "学情页上传课表识别后写入；总览今日课表可按周课表把当天课程排入"
+    },
+    {
+      "key": "wb-class-log-v1",
+      "layer": "assets",
+      "owner": "X-PRACTICE",
+      "format": "json",
+      "content": "已上课堂记录：日期、学科、章节、小节、转写文件名、字数与摘要",
+      "clearable": true,
+      "note": "学情页上传课堂转写确认后写入，并同步更新 wb-learn-pos-v1 对应学科进度"
     }
   ]
 }

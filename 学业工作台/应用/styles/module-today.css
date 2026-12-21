@@ -157,7 +157,6 @@
 /* src: app-inline.css L998-1001 | 置信度:高 */
 [data-wb-module="today"] .today-panel .tasks{
   gap:0;margin-top:6px;padding-right:2px;max-height:306px;
-  counter-reset:task;
 }
 
 /* src: app-inline.css L1002-1002 | 置信度:中 */
@@ -170,7 +169,7 @@
 [data-wb-module="today"] .task{
   gap:9px;padding:8px 2px;
   border:0;border-bottom:1px solid var(--line);border-radius:0;
-  background:transparent;counter-increment:task;
+  background:transparent;
 }
 
 /* src: app-inline.css L1013-1013 | 置信度:中 */
@@ -187,13 +186,6 @@
 
 /* src: app-inline.css L1022-1022 | 置信度:中 */
 [data-wb-module="today"] .task-main b{font-size:13px;font-weight:600}
-
-/* src: app-inline.css L1023-1027 | 置信度:中 */
-[data-wb-module="today"] .task-main b::before{
-  content:counter(task,decimal-leading-zero);
-  font-family:var(--mono);font-size:12px;font-weight:400;
-  color:var(--clay);margin-right:8px;letter-spacing:.04em;
-}
 
 /* src: app-inline.css L1028-1028 | 置信度:中 */
 [data-wb-module="today"] .task-main span{font-family:var(--mono);font-size:9.5px;color:var(--tx3)}

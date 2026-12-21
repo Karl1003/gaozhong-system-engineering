@@ -45,7 +45,6 @@
 #view .map-entry-go,
 #view .tri-zone-card > span,
 #view .tri-zone-card em,
-#view .knx-node-i,
 #view .knx-cat-meta,
 #view .knx-do-meta,
 #view .knx-pos,
@@ -224,7 +223,7 @@
 #view .bd-exam-item > span,
 #view .bd-sec-title,
 #view .tp-card-meta,
-#view .km-num {
+#view .km-label {
   font-size: 12px;
 }
 

@@ -116,7 +116,7 @@ function reciteStatus(t){
   if (reciteDue(t)) return { key: 'due', label: '今天该背' };
   return { key: 'done', label: '已背' };
 }
-function recitePaneHtml(t, no, total, selected, isEn, voice){
+function recitePaneHtml(t, selected, isEn, voice){
   const notes = t.notes || [];
   const trans = t.trans || [];
   const grams = t.gram || [];
@@ -141,7 +141,7 @@ function recitePaneHtml(t, no, total, selected, isEn, voice){
   return `<article class="card recite-pane" data-recite-pane data-title="${encodeURIComponent(t.title || '')}"${selected ? '' : ' hidden'}>
     <header class="recite-pane-head">
       <div class="recite-title">
-        <div class="kicker">${isEn ? '必背句块' : '必背'} ${no} / ${total}</div>
+        <div class="kicker">${isEn ? '必背句块' : '必背'}</div>
         <h2>${esc(t.title)}</h2>
         <p class="recite-hook">${esc(t.hook || '')}</p>
       </div>
@@ -157,14 +157,13 @@ function recitePaneHtml(t, no, total, selected, isEn, voice){
       <audio preload="${selected ? 'metadata' : 'none'}" src="${esc(t.audio)}" data-recite-audio-el></audio>
     </div>` : ''}
     ${tabs.length > 1 ? `<div class="recite-tabs" role="tablist" aria-label="篇目内容">${tabBtn}</div>` : ''}
-    <div class="recite-tabpanes">${body}</div>
+    <div class="recite-tabpanes reading" data-reading="recite:${esc(key)}">${body}</div>
   </article>`;
 }
-function recitePickHtml(t, no, selected, isEn){
+function recitePickHtml(t, selected, isEn){
   const st = reciteStatus(t);
   const search = (t.title + ' ' + (t.hook || '')).toLowerCase();
   return `<button type="button" class="recite-pick${selected ? ' on' : ''}" role="option" aria-selected="${selected}" data-action="recite-pick" data-title="${encodeURIComponent(t.title || '')}" data-search="${esc(search)}">
-    <span class="rp-no">${String(no).padStart(2, '0')}</span>
     <span class="rp-main"><b>${esc(t.title)}</b><small>${esc(t.hook || '')}</small></span>
     <span class="rp-state ${st.key}">${st.label}</span>
   </button>`;
@@ -238,12 +237,12 @@ function tplsHtml(code, kind){
       </div>
       ${voice ? `<details class="recite-voice-fold"><summary>本机朗读设置</summary><div class="recite-voice">${voice}</div></details>` : ''}
       <div class="recite-list" data-recite-list role="listbox" aria-label="必背${isEn ? '句块' : '篇目'}">
-        ${ordered.map(t => recitePickHtml(t, list.indexOf(t) + 1, t.title === selTitle, isEn)).join('')}
+        ${ordered.map(t => recitePickHtml(t, t.title === selTitle, isEn)).join('')}
         <div class="recite-empty" data-recite-empty${ordered.length ? ' hidden' : ''}><b>这个筛选下没有${isEn ? '句块' : '篇目'}</b><span>换个词，或切到「全部」。</span><button type="button" class="btn ghost small" data-recite-clear>清空筛选</button></div>
       </div>
     </aside>`;
     const panes = ordered.length
-      ? ordered.map(t => recitePaneHtml(t, list.indexOf(t) + 1, total, t.title === selTitle, isEn)).join('')
+      ? ordered.map(t => recitePaneHtml(t, t.title === selTitle, isEn)).join('')
       : `<div class="card recite-pane"><b>没有可显示的${isEn ? '句块' : '篇目'}</b><p class="footnote">切到「全部」或清空搜索。</p></div>`;
     return `<div class="bibei-section" data-recite-total="${total}" data-recite-unit="${isEn ? '组' : '篇'}"><div class="recite-app">${side}<div class="recite-panes">${panes}</div></div>${!isEn ? grammarHtml() : ''}</div>`;
   }
@@ -298,14 +297,21 @@ function subjectDirectoryHtml(code){
   const boards = subjectBoards(code);
   const cards = boards.reduce((n, b) => n + (b.count || 0), 0);
   const secCount = chapters.reduce((n, c) => n + ((c.sections || []).length), 0);
-  const chHtml = chapters.map((ch, ci) => `<article class="card sd-ch" data-px-id="subject-${esc(code)}-ch-${ci}" data-px-name="${esc(ch.title || ('第 ' + (ci + 1) + ' 章'))}">
-    <div class="sd-ch-head"><span class="kicker">第 ${ci + 1} 章</span><h2>${esc(ch.title || '')}</h2><span class="pill">${(ch.sections || []).length} 节</span></div>
-    <div class="sd-secs">${(ch.sections || []).map((sec, si) => `<button type="button" class="sd-sec" data-action="open-kn-sec" data-code="${esc(code)}" data-ci="${ci}" data-si="${si}"><i>${esc(sec.no || ((ci + 1) + '.' + (si + 1)))}</i><b>${esc(sdSecTitle(sec, ci, si))}</b><span>${(sec.nodes || []).length} 节点${(sec.errors || []).length ? ' · ' + (sec.errors || []).length + ' 易错' : ''} →</span></button>`).join('')}</div>
+  const LS = WB.learningState || null;
+  const pos = LS ? LS.getPos(code) : { ci: 0, si: 0 };
+  const desc = LS ? LS.describePos(code) : null;
+  const isLang = code === 'YW' || code === 'YY';
+  const chHtml = chapters.map((ch, ci) => `<article class="card sd-ch${ci === pos.ci ? ' is-current' : ''}" data-px-id="subject-${esc(code)}-ch-${ci}" data-px-name="${esc(ch.title || ('第 ' + (ci + 1) + ' 章'))}">
+    <div class="sd-ch-head"><span class="kicker">第 ${ci + 1} ${code === 'YW' || code === 'YY' ? '单元' : '章'}</span><h2>${esc(ch.title || '')}</h2><span class="pill">${(ch.sections || []).length} 节</span>${ci === pos.ci ? '<em class="sd-cur">在学</em>' : ''}</div>
+    <div class="sd-secs">${(ch.sections || []).map((sec, si) => `<button type="button" class="sd-sec${ci === pos.ci && si === pos.si ? ' is-current' : ''}" data-action="open-kn-sec" data-code="${esc(code)}" data-ci="${ci}" data-si="${si}"><i>${esc(sec.no || ((ci + 1) + '.' + (si + 1)))}</i><b>${esc(sdSecTitle(sec, ci, si))}</b><span>${(sec.nodes || []).length} 节点${(sec.errors || []).length ? ' · ' + (sec.errors || []).length + ' 易错' : ''} →</span></button>`).join('')}</div>
   </article>`).join('');
+  const mainAct = isLang
+    ? `<button class="btn small" data-action="open-recite" data-code="${esc(code)}">先看必背与模板 →</button><button class="btn ghost small" data-action="open-kn-sec" data-code="${esc(code)}" data-ci="${pos.ci}" data-si="${pos.si}">当前${code === 'YW' ? '单元' : '单元'}：${esc(desc && desc.sectionTitle || desc && desc.chapterTitle || '继续这一节')} →</button>`
+    : `<button class="btn small" data-action="open-kn-sec" data-code="${esc(code)}" data-ci="${pos.ci}" data-si="${pos.si}">继续在学：${esc(desc && (desc.sectionTitle || desc.chapterTitle) || '这一节')} →</button>`;
   return `<section class="page subject-dir">
     <div class="card subject-dir-hero">
-      <div class="sd-lead"><div class="kicker">知识库 · 本科目录</div><h1>${esc(name)}</h1><div class="sub">${chapters.length} 章 · ${secCount} 节 · ${boards.length} 板块 · ${cards} 张卡；内容都挂在每一节里，选节进入学习运行台，方法、板块、配图与考法在节内按需调用。</div></div>
-      <div class="actions"><button class="btn small" data-action="open-kn-sec" data-code="${esc(code)}" data-ci="0" data-si="0">进入第 1 节 →</button><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
+      <div class="sd-lead"><div class="kicker">知识库 · 本科目录</div><h1>${esc(name)}</h1><div class="sub">${chapters.length} ${isLang ? '个单元' : '章'} · ${secCount} 节 · ${boards.length} 板块 · ${cards} 张卡；内容都挂在每一节里，选节进入学习运行台，方法、板块、配图与考法在节内按需调用。当前在学：${esc(desc && (desc.chapterTitle + (desc.sectionTitle ? ' · ' + desc.sectionTitle : '')) || '未定位')}。</div></div>
+      <div class="actions">${mainAct}<button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
     </div>
     <div class="subject-dir-links card">
       <span class="kicker">本科资源</span>
@@ -355,7 +361,20 @@ function viewSubject(){
     if (labN && only('labs')) secs.push(secBlock(code, 'labs', '必修一实验卡', labN + ' 张 · 器材、步骤、现象、结论、易错', () => labCardsHtml(code), ''));
   }
   if (code === 'YW' || code === 'YY') {
-    if (reciteN && only('recite')) secs.push(secBlock(code, 'recite', '必背', reciteN + (code === 'YY' ? ' 组 · 应用文与读后续写句块' : ' 篇 · 原文、注释、译文、句式考点'), () => tplsHtml(code, '背诵'), ''));
+    const langPos = WB.learningState ? WB.learningState.getPos(code) : { ci: 0, si: 0 };
+    const langDesc = WB.learningState ? WB.learningState.describePos(code) : null;
+    const langChapter = ((window.WB_MAP || {}).subjects || []).find(x => x.code === code);
+    const chTitle = langChapter && langChapter.chapters[langPos.ci] ? langChapter.chapters[langPos.ci].title : '';
+    const tplBtns = [
+      writeN ? `<button type="button" class="tpl-hub-btn" data-action="subject-focus" data-sec="write"><b>${code === 'YW' ? '作文' : '应用文与续写'}</b><span>${writeN} 类模板 →</span></button>` : '',
+      readN ? `<button type="button" class="tpl-hub-btn" data-action="subject-focus" data-sec="read"><b>阅读题型模板</b><span>${readN} 类答法 →</span></button>` : '',
+      ansN ? `<button type="button" class="tpl-hub-btn" data-action="subject-focus" data-sec="answer"><b>答题模板</b><span>${ansN} 个题型 →</span></button>` : ''
+    ].join('');
+    const tplHub = tplBtns ? `<div class="tpl-hub-bar"><b>模板速达</b><div class="tpl-hub-grid">${tplBtns}</div></div>` : '';
+    if (reciteN && only('recite')) {
+      const curUnit = esc(langDesc && langDesc.chapterTitle || chTitle || '当前单元');
+      secs.push(secBlock(code, 'recite', '必背', reciteN + (code === 'YY' ? ' 组 · 应用文与读后续写句块' : ' 篇 · 原文、注释、译文、句式考点'), () => `${tplHub}<div class="tpl-hub-note" data-ex>当前在学：${curUnit}；必背之后接着用模板。</div>${tplsHtml(code, '背诵')}`, ''));
+    }
     if (writeN && only('write')) secs.push(secBlock(code, 'write', code === 'YW' ? '作文' : '应用文与续写', writeN + ' 类 · 只收必修一考法', () => tplsHtml(code, code === 'YW' ? '作文' : '应用文'), ''));
     if (readN && only('read')) secs.push(secBlock(code, 'read', '阅读题型模板', readN + ' 类 · 先按题型看怎么答', () => tplsHtml(code, '阅读'), ''));
     if (ansN && only('answer')) secs.push(secBlock(code, 'answer', '答题模板', ansN + ' 个题型 · 三步、模板句、例题、要点', () => answerBankHtml(code), ''));

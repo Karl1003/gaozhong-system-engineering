@@ -1,14 +1,14 @@
 {
   "schema": "board-index/v1",
   "generatedFrom": "content/knowledge/boards/*.json",
-  "updated": "2026-12-06",
+  "updated": "2026-12-21",
   "total": 43,
   "boards": [
     {
       "id": "HX-B01",
       "subject": "化学",
       "title": "无机化学",
-      "count": 117,
+      "count": 115,
       "template": "concept",
       "status": "active",
       "route": "knowledge://board/HX-B01"
@@ -17,7 +17,7 @@
       "id": "HX-B02",
       "subject": "化学",
       "title": "结构化学",
-      "count": 73,
+      "count": 72,
       "template": "concept",
       "status": "active",
       "route": "knowledge://board/HX-B02"
@@ -71,7 +71,7 @@
       "id": "SW-B01",
       "subject": "生物",
       "title": "细胞生物学",
-      "count": 122,
+      "count": 120,
       "template": "concept",
       "status": "active",
       "route": "knowledge://board/SW-B01"
@@ -125,7 +125,7 @@
       "id": "SW-B07",
       "subject": "生物",
       "title": "代谢与能量",
-      "count": 36,
+      "count": 33,
       "template": "concept",
       "status": "active",
       "route": "knowledge://board/SW-B07"
@@ -134,7 +134,7 @@
       "id": "SX-B01",
       "subject": "数学",
       "title": "集合、逻辑与数系",
-      "count": 72,
+      "count": 71,
       "template": "concept",
       "status": "active",
       "route": "knowledge://board/SX-B01"
@@ -215,7 +215,7 @@
       "id": "WL-B01",
       "subject": "物理",
       "title": "力学",
-      "count": 157,
+      "count": 154,
       "template": "concept",
       "status": "active",
       "route": "knowledge://board/WL-B01"
@@ -233,7 +233,7 @@
       "id": "WL-B03",
       "subject": "物理",
       "title": "热学",
-      "count": 56,
+      "count": 54,
       "template": "concept",
       "status": "active",
       "route": "knowledge://board/WL-B03"
@@ -242,7 +242,7 @@
       "id": "WL-B04",
       "subject": "物理",
       "title": "电磁学",
-      "count": 152,
+      "count": 151,
       "template": "concept",
       "status": "active",
       "route": "knowledge://board/WL-B04"
@@ -260,7 +260,7 @@
       "id": "WL-B06",
       "subject": "物理",
       "title": "近代物理",
-      "count": 91,
+      "count": 90,
       "template": "concept",
       "status": "active",
       "route": "knowledge://board/WL-B06"

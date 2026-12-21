@@ -14,12 +14,12 @@
     "title": "近代物理",
     "code": "JD",
     "displayPrefix": "WL-JD",
-    "declaredCount": 91,
+    "declaredCount": 90,
     "template": "concept",
     "status": "active",
     "route": "knowledge://board/WL-B06"
   },
-  "cardCount": 91,
+  "cardCount": 90,
   "cards": [
     {
       "id": "WL-GN-021",
@@ -3242,44 +3242,6 @@
       }
     },
     {
-      "id": "WL-C-1232",
-      "anchor": "WL-C-1232",
-      "disp": "WL-JD-096",
-      "s": "物理",
-      "c": "光电效应方程",
-      "disp_name": "光电效应方程",
-      "board": "近代物理",
-      "bid": "WL-B06",
-      "bcode": "JD",
-      "old_big": "",
-      "old_mid": "",
-      "base": "物理/物理选择性必修第三册_按节拆分/物理选择性必修第三册/04_第四章_原子结构和波粒二象性/02_2_光电效应.pdf",
-      "ex": "【教材原文回查还原|A（强）】hv＝Ek＋W0或Ek＝hv－W0（1）式中Ek为光电子的最大初动能，（1）式称为爱因斯坦光电效应方程。",
-      "kind": "主干概念",
-      "glv": "A",
-      "cat_lv": "概念",
-      "term": null,
-      "gsrc": {
-        "gaokao": "选择题与填空题并考；典型设问为「求最大初动能或遏止电压」；关键一步=先按入射光子能量减逸出功再用动能等于电荷乘电压换算",
-        "value": "教材位置：物理/物理选择性必修第三册_按节拆分/物理选择性必修第三册/第4章 原子结构和波粒二象性.old/02_光电效应.pdf；条目类型：规律；前置后继与易混边界待精修包补全",
-        "src_type": "教材并列",
-        "src_name": "人教B版拆分库 物理/物理选择性必修第三册_按节拆分/物理选择性必修第三册/第4章 原子结构和波粒二象性.old/02_光电效应.pdf",
-        "note": "主干概念补齐 1114"
-      },
-      "cls126": "",
-      "art19": "",
-      "cross": "",
-      "st": "done",
-      "bpath": "物理/物理选择性必修第三册_按节拆分/物理选择性必修第三册/04_第四章_原子结构和波粒二象性/02_2_光电效应.pdf",
-      "blvl": "sec",
-      "prov": {
-        "st": "fuzzy",
-        "cov": 0.8,
-        "defHit": true,
-        "rev": "v13-8gram-r52"
-      }
-    },
-    {
       "id": "WL-C-1233",
       "anchor": "WL-C-1233",
       "disp": "WL-JD-097",
@@ -4173,5 +4135,5 @@
       }
     }
   ],
-  "contentHash": "sha256:5fdd3f523f9ab0a8ce6d4afb66ecf01adefb3a53de18f056028c9ecb7b81bb55"
+  "contentHash": "sha256:688032c1dccb23b1029bfb1add0906322350b8511676441bab5a2fe1f0c8a446"
 }

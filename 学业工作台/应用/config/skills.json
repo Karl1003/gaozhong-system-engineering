@@ -1,6 +1,6 @@
 {
   "schema": "workbench/skill-registry/v1",
-  "updated": "2026-12-18",
+  "updated": "2026-12-21",
   "note": "一个 skill 等于一条可执行能力：给出命令、输入、产出与验收。工作流只按 id 引用，不复制命令。",
   "skills": [
     {
@@ -325,6 +325,75 @@
       ],
       "accept": "输出 check-topics：FAIL 0",
       "outputs": []
+    },
+    {
+      "id": "lab.build",
+      "name": "实验室清单与打包",
+      "kind": "build",
+      "command": [
+        "node",
+        "../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-workflow.mjs",
+        "build"
+      ],
+      "accept": "build PASS；manifest 刷新、dist 重建且 missing refs none",
+      "outputs": [
+        "../收件箱/20261217-专题化内容架构/实验室开源包/dist"
+      ]
+    },
+    {
+      "id": "lab.regress.source",
+      "name": "实验室最新回归（源码）",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-workflow.mjs",
+        "regress",
+        "--target",
+        "source"
+      ],
+      "accept": "regress PASS 且最新版本测试 N/N PASS",
+      "outputs": []
+    },
+    {
+      "id": "lab.regress.dist",
+      "name": "实验室最新回归（dist）",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-workflow.mjs",
+        "regress",
+        "--target",
+        "dist"
+      ],
+      "accept": "regress PASS 且最新版本测试 N/N PASS",
+      "outputs": []
+    },
+    {
+      "id": "lab.verify",
+      "name": "实验室静态契约与主线漂移",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-workflow.mjs",
+        "verify"
+      ],
+      "accept": "verify PASS；核心闸门 FAIL 0；主线集成漂移仅 WARN",
+      "outputs": []
+    },
+    {
+      "id": "lab.sync",
+      "name": "实验室同步主线（受保护）",
+      "kind": "generate",
+      "manual": true,
+      "command": [
+        "node",
+        "../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-workflow.mjs",
+        "sync"
+      ],
+      "accept": "sync PASS；主线与 dist 全文件一致；有集成差异时默认拒绝覆盖",
+      "outputs": [
+        "zones/lab"
+      ]
     }
   ]
 }

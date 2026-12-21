@@ -1,6 +1,6 @@
 {
   "schema": "workbench/workflow-registry/v1",
-  "updated": "2026-12-17",
+  "updated": "2026-12-21",
   "note": "工作流 = 有序 skill 链。step 只引用 skills.json 的 id，可声明 skipOn（workflow 名）与 failFast。运行记录写 学业工作台/工作台账/工作流运行.jsonl，反馈报告由同一脚本生成。",
   "workflows": [
     {
@@ -190,6 +190,48 @@
       "steps": [
         {
           "skill": "outsource.route"
+        }
+      ]
+    },
+    {
+      "id": "lab-delivery",
+      "name": "实验室交付闭环",
+      "description": "清单+打包 → 最新回归源码 → 最新回归 dist → 静态契约校验；改实验室后走这条。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "lab.build"
+        },
+        {
+          "skill": "lab.regress.source"
+        },
+        {
+          "skill": "lab.regress.dist"
+        },
+        {
+          "skill": "lab.verify"
+        }
+      ]
+    },
+    {
+      "id": "lab-check",
+      "name": "实验室快速巡检",
+      "description": "只跑静态契约与主线漂移报告，不重建、不跑浏览器回归。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "lab.verify"
+        }
+      ]
+    },
+    {
+      "id": "lab-sync",
+      "name": "实验室同步主线",
+      "description": "受保护的手动同步：默认遇主线集成差异即停；确认覆盖需显式 --allow-manual 并确认无集成改动。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "lab.sync"
         }
       ]
     }

@@ -12,14 +12,14 @@
     }[m]));
   }
 
-  function layerBlock(l, idx) {
+  function layerBlock(l) {
     const mods = toArray(l.modules).map((m) => `<li><b>${esc(m.name)}</b><code>${esc(m.path)}</code><span>${esc(m.duty)}</span></li>`).join('');
     const gates = toArray(l.gate).map((g) => `<span class="pill">${esc(g)}</span>`).join('');
     const io = (toArray(l.inputs).length || toArray(l.outputs).length)
       ? `<div class="build-arch-io"><span><b>输入</b>${esc(toArray(l.inputs).join(' · '))}</span><span><b>输出</b>${esc(toArray(l.outputs).join(' · '))}</span></div>`
       : '';
     return `<li class="build-arch-layer"><details open>
-      <summary><span class="build-arch-no">${idx + 1}</span><b>${esc(l.name)}</b>${l.role ? `<em class="build-arch-role">${esc(l.role)}</em>` : ''}<span class="fold-hint" aria-hidden="true"></span></summary>
+      <summary><b>${esc(l.name)}</b>${l.role ? `<em class="build-arch-role">${esc(l.role)}</em>` : ''}<span class="fold-hint" aria-hidden="true"></span></summary>
       <div class="build-arch-layer-body">
         <p class="build-arch-owns">${esc(l.owns || '')}</p>
         ${mods ? `<ul class="build-arch-mods">${mods}</ul>` : ''}
@@ -77,7 +77,7 @@
     const emers = toArray(whole.emergence).map((e) => `<li><b>${esc(e.name || '')}</b>${esc(e.why || '')}<small>检验：${esc(e.test || '')}</small></li>`).join('');
     const trades = toArray(whole.tradeoffs).map((t) => `<li><b>${esc(t.between || '')}</b><span>取舍：${esc(t.choice || '')}</span><span>代价承担：${esc(t.costBearer || '')}</span><span>判据：${esc(t.judge || '')}</span></li>`).join('');
     const resils = toArray(whole.resilience).map((r) => `<li><b>${esc(r.potential || '')}</b><span>${esc(r.carrier || '')}</span><small>检验：${esc(r.check || '')}</small></li>`).join('');
-    const cmap = toArray(whole.conceptMap).map((c) => `<span class="build-arch-cmap"><b>${esc(c.id || '')} ${esc(c.concept || '')}</b>${esc(c.landing || '')}</span>`).join('');
+    const cmap = toArray(whole.conceptMap).map((c) => `<span class="build-arch-cmap"><b>${esc(c.concept || '')}</b>${esc(c.landing || '')}</span>`).join('');
     return `<section class="build-arch-whole">
       <div class="build-arch-sys-head"><span class="pill amber">系统总体</span><b>${esc(whole.name)}</b></div>
       <p class="build-arch-def"><b>系统是什么</b>${esc(whole.definition || '')}</p>
@@ -160,13 +160,13 @@
 
   function integrationBlock(integ) {
     if (!integ || !integ.statement) return '';
-    const layers = toArray(integ.layers).map((l) => `<li><b>${esc(l.id)} · ${esc(l.name)}</b><em>${esc(l.owner || '')}</em><p>${esc(l.what || '')}</p><small>载体：${esc(l.carrier || '')}</small></li>`).join('');
+    const layers = toArray(integ.layers).map((l) => `<li><b>${esc(l.name)}</b><em>${esc(l.owner || '')}</em><p>${esc(l.what || '')}</p><small>载体：${esc(l.carrier || '')}</small></li>`).join('');
     const dims = toArray(integ.dimensions).map((d) => `<div class="build-arch-int-dim">
       <b>${esc(d.name || '')}</b><p>${esc(d.what || '')}</p>
       <dl><div><dt>载体</dt><dd>${esc(d.carrier || '')}</dd></div><div><dt>机制</dt><dd>${esc(d.mechanism || '')}</dd></div><div><dt>失联表现</dt><dd>${esc(d.failure || '')}</dd></div><div><dt>检验</dt><dd>${esc(d.check || '')}</dd></div></dl>
     </div>`).join('');
     const bridges = toArray(integ.bridges).map((b) => `<div class="build-arch-int-bridge">
-      <div class="build-arch-int-head"><span class="pill blue">${esc(b.pair || '')}</span><b>${esc(b.name || b.id)}</b></div>
+      <div class="build-arch-int-head"><span class="pill blue">${esc(b.pair || '')}</span><b>${esc(b.name || '')}</b></div>
       <p><b>载体</b>${esc(b.carrier || '')}</p><p><b>契约</b>${esc(b.contract || '')}</p><p><b>闸门</b>${esc(b.gate || '')}</p><p class="build-arch-hidden"><b>失联</b>${esc(b.failure || '')}</p>
     </div>`).join('');
     const loops = toArray(integ.endToEndLoops).map((lp) => `<div class="build-arch-e2e">
@@ -177,7 +177,7 @@
     const traces = toArray(integ.traces).map((t) => `<div class="build-arch-trace"><b>${esc(t.title || '')}</b><p class="build-arch-trace-line">${esc(t.oneLine || '')}</p><ol>${toArray(t.steps).map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>`).join('');
     const ids = toArray(integ.identifiers).map((x) => `<li><b>${esc(x.name || '')}</b><span>${esc(x.source || '')}</span><p>${esc(x.rule || '')}</p><small>被用于：${esc(x.usedBy || '')}</small></li>`).join('');
     const anti = toArray(integ.antiPatterns).map((a) => `<li><b>${esc(a.name || '')}</b><span>症状：${esc(a.sign || '')}</span><span>缺环：${esc(a.absence || '')}</span><span>修复：${esc(a.repair || '')}</span></li>`).join('');
-    const checks = toArray(integ.checks).map((c) => `<li><b>${esc(c.id || '')} ${esc(c.name || '')}</b><span>${esc(c.how || '')}</span><small>闸门：${esc(c.gate || '')}</small></li>`).join('');
+    const checks = toArray(integ.checks).map((c) => `<li><b>${esc(c.name || '')}</b><span>${esc(c.how || '')}</span><small>闸门：${esc(c.gate || '')}</small></li>`).join('');
     return `<section class="build-arch-integration">
       <div class="build-arch-sys-head"><span class="pill amber">总系统集成</span><b>三台子系统如何合成一台三位一体的大系统</b></div>
       <p class="build-arch-int-statement">${esc(integ.statement || '')}</p>
@@ -261,7 +261,7 @@
     const cards = toArray(data.principles).map((p) => {
       const link = p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source || '来源')} ↗</a>` : `<span>${esc(p.source || '本工程')}</span>`;
       return `<details class="build-lib-card">
-        <summary><span class="pill blue">${esc(p.id)} · ${esc(p.domain)}</span><b>${esc(p.title)}</b><span class="fold-hint" aria-hidden="true"></span></summary>
+        <summary><span class="pill blue">${esc(p.domain)}</span><b>${esc(p.title)}</b><span class="fold-hint" aria-hidden="true"></span></summary>
         <p>${esc(p.rule || '')}</p>
         <p class="build-lib-apply"><b>本工作台落点：</b>${esc(p.apply || '')}</p>
         <div class="build-lib-foot">${link}<span>验收：${esc(p.gate || '')}</span></div>

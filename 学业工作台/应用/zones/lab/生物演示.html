@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.setAttribute("data-base",localStorage.getItem("wb-lab-base-v1")==="soviet"?"soviet":"coldlight")}catch(e){document.documentElement.setAttribute("data-base","coldlight")}</script>
+<title>生物演示 · 显微镜、质壁分离、细胞呼吸与色素提取</title>
+<link rel="stylesheet" href="lab-shell.css">
+<link rel="stylesheet" href="lab-scene.css">
+<link rel="stylesheet" href="bio-microscope.css">
+<link rel="stylesheet" href="bio-plasmolysis.css">
+<link rel="stylesheet" href="bio-respiration.css">
+<link rel="stylesheet" href="bio-pigments.css">
+<link rel="stylesheet" href="lab-bases.css">
+<link rel="stylesheet" href="lab-info.css">
+<link rel="stylesheet" href="lab-v2.css">
+<link rel="stylesheet" href="lab-sci.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><i></i><span>高中虚拟演示</span></div>
+    <nav class="tabs" aria-label="演示导航">
+      <a class="tab" href="演示总台.html">总台</a>
+      <a class="tab" href="分步演示.html">分步演示</a>
+      <a class="tab" href="物理演示.html">物理演示</a>
+      <a class="tab" href="化学演示.html">化学演示</a>
+      <a class="tab on" href="生物演示.html">生物演示</a>
+      <a class="tab" href="数学演示.html">数学演示</a>
+      <a class="tab" href="模型演示.html">模型</a>
+      <a class="tab" href="实验目录.html">实验目录</a>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn small" id="nbToggle">实验记录本 <span id="nbCount">0</span></button>
+  </div>
+</header>
+<main>
+<section class="view on" id="view-bio">
+  <div class="page-head">
+    <div>
+      <div class="kicker">生物演示 · 分子与细胞 · 显微观察与探究实验</div>
+      <h1>生物演示</h1>
+      <p class="sub">四个生物交互演示：<b>高倍显微镜</b>（对光 → 放片 → 低倍调焦 → 移像 → 高倍镜 → 细准焦 → 记录）、<b>探究植物细胞的吸水和失水（质壁分离与复原）</b>、<b>探究酵母菌细胞呼吸的方式</b>（有氧/无氧对照、石灰水 CO₂ 检测与酸性重铬酸钾酒精检测的连续动画）以及<b>绿叶中色素的提取和分离</b>（研磨 → 过滤 → 画线 → 纸层析四条色素带连续分开）。</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+      <div class="subtabs" role="tablist" aria-label="生物实验切换">
+        <button class="subtab on" data-bio="microscope" role="tab" aria-selected="true">高倍显微镜</button>
+        <button class="subtab" data-bio="plasmolysis" role="tab" aria-selected="false">质壁分离与复原</button>
+        <button class="subtab" data-bio="respiration" role="tab" aria-selected="false">酵母菌细胞呼吸</button>
+        <button class="subtab" data-bio="pigments" role="tab" aria-selected="false">色素提取与分离</button>
+      </div>
+      <div class="row"><a class="btn small" href="实验目录.html">实验目录</a><a class="btn small primary" id="bioCardLink" href="实验目录.html#exp-SW-08">查看实验卡 SW-08</a></div>
+    </div>
+  </div>
+  <div id="bio-microscope">
+  <div class="workflow" id="microFlow" aria-label="显微镜观察流程">
+    <span class="flow-step on"><b>1</b>对光</span>
+    <span class="flow-step"><b>2</b>放装片</span>
+    <span class="flow-step"><b>3</b>低倍镜调焦</span>
+    <span class="flow-step"><b>4</b>移像至中央</span>
+    <span class="flow-step"><b>5</b>转高倍镜</span>
+    <span class="flow-step"><b>6</b>细准焦调焦</span>
+    <span class="flow-step"><b>7</b>观察记录</span>
+  </div>
+  <div class="apparatus-bar" aria-label="显微镜实验器材">
+    <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M20 3 L20 14"/><rect x="10" y="16" width="20" height="5" rx="2"/><path d="M28 13 L31 18"/></svg><b>光学显微镜</b></span>
+    <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="15" y="4" width="10" height="9" rx="2"/><path d="M20 13 L20 20"/></svg><b>目镜 10×</b></span>
+    <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M16 4 L24 4 L22 14 L18 14 Z"/><circle cx="20" cy="16" r="2.5"/></svg><b>物镜 10× / 40×</b></span>
+    <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="8" y="8" width="24" height="8" rx="2"/><path d="M12 16 L28 16"/></svg><b>洋葱表皮装片</b></span>
+    <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="7"/><path d="M20 5 L20 9"/></svg><b>反光镜</b></span>
+    <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="8"/><circle cx="20" cy="12" r="3"/></svg><b>遮光器 / 光圈</b></span>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <div class="apparatus" id="microArt" aria-label="光学显微镜与视野"><canvas id="microCanvas" aria-label="显微镜圆形视野"></canvas></div>
+      <div class="metrics" style="margin-top:12px">
+        <div class="metric"><span>放大倍数</span><b id="microMag" style="font-size:16px">10× × 10× = 100×</b></div>
+        <div class="metric"><span>当前物镜</span><b id="microObj" style="font-size:15px">10× 低倍镜</b></div>
+        <div class="metric"><span>视野</span><b id="microField" style="font-size:15px">未对光</b></div>
+        <div class="metric"><span>观察状态</span><b id="microState" style="font-size:15px">待对光</b></div>
+      </div>
+      <div class="card soft" style="margin-top:12px">
+        <div class="card-head" style="margin-bottom:6px"><h3 style="margin:0">操作提示</h3><span class="pill" id="microStatus">步骤 1 / 7</span></div>
+        <p class="note" id="microPosHint" style="margin:0"></p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>显微镜操作台</h2><span class="pill">按流程操作</span></div>
+      <div class="micro-sec">
+        <h3>① 对光 · ② 放装片</h3>
+        <div class="micro-row">
+          <button class="btn primary" id="microOn">对光（调光圈/反光镜）</button>
+          <button class="btn" id="microSlide">放置装片</button>
+        </div>
+      </div>
+      <div class="micro-sec">
+        <h3>③ / ⑥ 调焦 <span class="note" id="microFocusText" style="font-weight:400;margin-left:6px">焦距 0.12</span></h3>
+        <div class="focus-bar"><i id="microFocusFill"></i></div>
+        <div class="micro-row" style="margin-top:7px">
+          <button class="btn small" id="microCoarseUp">粗准焦 +</button>
+          <button class="btn small" id="microCoarseDown">粗准焦 −</button>
+          <button class="btn small" id="microFineUp">细准焦 +</button>
+          <button class="btn small" id="microFineDown">细准焦 −</button>
+        </div>
+      </div>
+      <div class="micro-sec">
+        <h3>④ 移动装片 <span class="note" style="font-weight:400">物像偏哪，装片向哪移</span></h3>
+        <div class="micro-row" style="align-items:center">
+          <div style="flex:1;min-width:120px">
+            <button class="btn small" id="microHigh" style="width:100%">转换器 → 高倍镜 40×</button>
+            <button class="btn small" id="microLow" style="width:100%;margin-top:6px" disabled>转换器 → 低倍镜 10×</button>
+            <button class="btn small" id="microBrightBtn" style="width:100%;margin-top:6px">光圈/反光镜：标准</button>
+          </div>
+          <div class="mv-pad" aria-label="移动装片方向">
+            <button class="mv-btn" data-mv="up" aria-label="装片向上移">↑</button>
+            <button class="mv-btn" data-mv="left" aria-label="装片向左移">←</button>
+            <button class="mv-btn" data-mv="down" aria-label="装片向下移">↓</button>
+            <button class="mv-btn" data-mv="right" aria-label="装片向右移">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="micro-sec">
+        <h3>⑦ 记录</h3>
+        <div class="micro-row">
+          <button class="btn small" id="microSave" disabled>保存到记录本</button>
+          <button class="btn small" id="microCsv" disabled>导出操作 CSV</button>
+          <button class="btn small" id="microReset">重置实验</button>
+        </div>
+      </div>
+      <div class="micro-sec">
+        <h3>细胞数目换算（100× → 400×）</h3>
+        <div class="micro-calc">
+          <label class="note">视野情形
+            <select id="calcMode" aria-label="细胞数目换算情形"><option value="row">一行相连（单行）</option><option value="full">充满整个视野</option></select>
+          </label>
+          <label class="note">100× 下看到细胞数
+            <input id="calcN" type="number" min="0" max="10000" value="16" aria-label="100 倍镜视野细胞数">
+          </label>
+        </div>
+        <p style="margin:8px 0 2px">换算结果：<span class="calc-result" id="calcResult">4 个</span></p>
+        <p class="note" id="calcFormula" style="margin:0"></p>
+      </div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card">
+      <div class="card-head"><h2>显微镜操作记录</h2><span class="pill" id="microCount">0 条</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>操作</th><th>结果</th><th>考点提示</th></tr></thead>
+          <tbody id="microRows"><tr><td colspan="4" class="note">还没有操作记录</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card soft">
+      <h3>高频考点 · 显微镜</h3>
+      <ul class="note" style="margin:0;padding-left:18px">
+        <li>放大倍数 = 目镜 × 物镜；放大倍数指长度或宽度，不是面积或体积。</li>
+        <li>目镜越长放大倍数越小；物镜越长放大倍数越大（有螺纹）。</li>
+        <li>显微镜成倒像：物像偏哪，装片向哪移；换高倍镜前先低倍镜把目标移到中央。</li>
+        <li>低倍镜：粗准焦 + 细准焦；高倍镜：只能用细准焦螺旋。</li>
+        <li>换物镜要转动转换器，不能直接掰物镜；听到“咔”声表示镜头到位。</li>
+        <li>高倍镜：视野变暗、细胞变大、数目变少；可换大光圈、凹面镜调亮。</li>
+        <li>单行细胞数目 ÷ 倍数；充满视野细胞数目 ÷ 倍数²。</li>
+      </ul>
+    </div>
+  </div>
+  <p class="footer-note">说明：本台以洋葱鳞片叶外表皮细胞装片为例，目镜取 10×，物镜 10× → 40×，放大倍数 100× → 400×；视野细胞为示意绘制，数量换算按考试口径计算。</p>
+  </div>
+  <div id="bio-plasmolysis" style="display:none">
+    <div class="workflow" id="plasFlow" aria-label="质壁分离与复原实验流程">
+      <span class="flow-step done"><b>1</b>制片（清水）</span>
+      <span class="flow-step on"><b>2</b>低倍观察初始</span>
+      <span class="flow-step"><b>3</b>引流加蔗糖</span>
+      <span class="flow-step"><b>4</b>观察质壁分离</span>
+      <span class="flow-step"><b>5</b>引流加清水</span>
+      <span class="flow-step"><b>6</b>观察质壁分离复原</span>
+    </div>
+    <div class="apparatus-bar" aria-label="质壁分离实验器材">
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M20 3 L20 14"/><rect x="10" y="16" width="20" height="5" rx="2"/><path d="M28 13 L31 18"/></svg><b>光学显微镜</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="10" y="6" width="20" height="12" rx="2"/><path d="M14 6 L14 3 M26 6 L26 3"/></svg><b>紫色洋葱鳞片叶外表皮</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="7" y="9" width="26" height="7" rx="2"/><path d="M11 9 L11 5 L29 5 L29 9"/></svg><b>载玻片 / 盖玻片</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M15 4 L25 4 L23 14 L17 14 Z"/><path d="M20 14 L20 20"/></svg><b>0.3 g·mL⁻¹ 蔗糖溶液</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M16 5 L24 5 L22 15 L18 15 Z"/><path d="M20 15 L20 20 M16 20 L24 20"/></svg><b>清水 / 滴管</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="9" y="8" width="22" height="10" rx="2"/><path d="M14 8 L14 18 M20 8 L20 18 M26 8 L26 18"/></svg><b>吸水纸</b></span>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="apparatus" id="plasArt" aria-label="紫色洋葱鳞片叶外表皮细胞群的显微视野">
+          <canvas id="plasCanvas" aria-label="质壁分离与复原动态显微视野：多细胞排列，水分子进出，原生质层与细胞壁分离及复原"></canvas>
+        </div>
+        <div class="metrics plas-metrics" style="margin-top:12px">
+          <div class="metric"><span>外界溶液</span><b id="plasMedium">清水</b></div>
+          <div class="metric"><span>水分子净流向</span><b id="plasFlowDir">动态平衡</b></div>
+          <div class="metric"><span>液泡体积（相对）</span><b id="plasVacuole">100%</b></div>
+          <div class="metric"><span>液泡颜色</span><b id="plasColor">浅紫</b></div>
+          <div class="metric"><span>原生质层位置</span><b id="plasProto">紧贴细胞壁</b></div>
+          <div class="metric"><span>细胞活性</span><b id="plasAlive">正常（具活性）</b></div>
+        </div>
+        <div class="card soft" style="margin-top:12px">
+          <div class="card-head" style="margin-bottom:6px"><h3 style="margin:0">观察提示</h3><span class="pill" id="plasStatus">初始状态</span></div>
+          <p class="note" id="plasHint" style="margin:0"></p>
+          <p class="note" style="margin:6px 0 0">细胞液相对浓度：<b id="plasConcVal">相对 100%</b> · 视野为 400× 示意，细胞成片排列，注意观察不同细胞开始分离的先后差异。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>质壁分离实验操作台</h2><span class="pill">按流程操作</span></div>
+        <div class="micro-sec">
+          <h3>① 观察初始装片 <span class="note" style="font-weight:400;margin-left:6px">紫色大液泡 · 原生质层紧贴细胞壁</span></h3>
+          <div class="micro-row">
+            <button class="btn small" id="plasReset">重置实验</button>
+            <button class="btn small" id="plasPause" aria-pressed="false">暂停动画</button>
+          </div>
+        </div>
+        <div class="micro-sec">
+          <h3>② 引流法更换外界溶液 <span class="note" style="font-weight:400;margin-left:6px">滴管滴加 · 吸水纸对侧吸引</span></h3>
+          <div class="micro-row">
+            <button class="btn primary" id="plasSucrose">滴加 0.3 g·mL⁻¹ 蔗糖（引流）</button>
+            <button class="btn" id="plasWater" disabled>滴加清水（引流）</button>
+          </div>
+          <div class="micro-row plas-conc" style="margin-top:8px" role="group" aria-label="蔗糖溶液浓度选择">
+            <button class="btn small" id="plasConcStd" aria-pressed="true">标准：0.3 g·mL⁻¹ 蔗糖</button>
+            <button class="btn small" id="plasConcHigh" aria-pressed="false">拓展对照：0.5 g·mL⁻¹（过高）</button>
+          </div>
+          <p class="note" style="margin:7px 0 0">引流操作：在盖玻片一侧滴加溶液，在另一侧用吸水纸吸引，重复 2～3 次，使盖玻片下液体充分替换。</p>
+        </div>
+        <div class="micro-sec">
+          <h3>③ 操作要点</h3>
+          <ul class="note" style="margin:0;padding-left:18px;line-height:1.7">
+            <li>选材：紫色洋葱鳞片叶<b>外表皮</b>——大液泡呈紫色，便于观察原生质层位置；洋葱内表皮液泡无色，不选作首选材料。</li>
+            <li>蔗糖浓度：标准用 0.3 g·mL⁻¹；浓度过低现象不明显，过高（如 0.5 g·mL⁻¹）会使细胞过度失水死亡而不能复原。</li>
+            <li>动态本质：外界浓度 &gt; 细胞液浓度 → 渗透失水；外界浓度 &lt; 细胞液浓度 → 渗透吸水。</li>
+          </ul>
+        </div>
+        <div class="micro-sec">
+          <h3>④ 记录</h3>
+          <div class="micro-row">
+            <button class="btn small" id="plasSave" disabled>保存到记录本</button>
+            <button class="btn small" id="plasCsv" disabled>导出操作 CSV</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <div class="card-head"><h2>实验现象记录</h2><span class="pill" id="plasCount">0 条</span></div>
+        <div class="table-wrap plas-rows">
+          <table>
+            <thead><tr><th>#</th><th>阶段</th><th>观察现象</th><th>本质解释</th></tr></thead>
+            <tbody id="plasRows"><tr><td colspan="4" class="note">还没有记录：完成一次引流操作后会自动记入。</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card soft">
+        <h3>高频考点与举一反三</h3>
+        <ul class="note plas-key">
+          <li><b>实验名称</b>：探究植物细胞的吸水和失水（观察质壁分离与复原）；选材需用成熟的植物细胞（有大液泡），紫色洋葱鳞片叶外表皮效果最好。</li>
+          <li><b>质壁分离</b>：外界溶液浓度大于细胞液浓度时，细胞渗透失水，原生质层与细胞壁分离；<b>细胞壁全透性、基本不变</b>，间隙充满外界溶液。</li>
+          <li><b>质壁分离复原</b>：滴加清水后，外界溶液浓度小于细胞液浓度，细胞渗透吸水，原生质层重新紧贴细胞壁。</li>
+          <li><b>原理</b>：原生质层（细胞膜 + 液泡膜 + 两层膜之间的细胞质）相当于半透膜，且具有选择透过性；膜两侧存在浓度差。</li>
+          <li><b>举一反三</b>：KNO₃、尿素、乙二醇等可透过膜进入细胞 → 质壁分离后自动复原；黑藻叶肉细胞可借助叶绿体观察；动物细胞无细胞壁，只会吸水涨破或失水皱缩，不发生质壁分离。</li>
+          <li><b>应用</b>：证明成熟植物细胞能通过渗透作用吸水或失水；判断细胞死活；粗略比较细胞液浓度大小。</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-note">说明：本台为标准教材实验的示意模拟，视野中 400× 下多细胞排列、原生质层收缩及水分子流向均为教学放大表达；颜色深浅随液泡体积与细胞液相对浓度变化，不代表真实吸光度测量。</p>
+  </div>
+  <div id="bio-respiration" style="display:none">
+    <div class="workflow" id="respFlow" aria-label="酵母菌细胞呼吸实验流程">
+      <span class="flow-step on"><b>1</b>配制培养液</span>
+      <span class="flow-step"><b>2</b>启动有氧组</span>
+      <span class="flow-step"><b>3</b>启动无氧组</span>
+      <span class="flow-step"><b>4</b>观察 CO₂</span>
+      <span class="flow-step"><b>5</b>检测酒精</span>
+      <span class="flow-step"><b>6</b>对比结论</span>
+    </div>
+    <div class="apparatus-bar" aria-label="酵母菌细胞呼吸实验器材">
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M16 4 L16 10 L8 21 L32 21 L24 10 L24 4 Z"/><path d="M14 4 L26 4"/></svg><b>锥形瓶</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="10" y="10" width="20" height="9" rx="2"/><path d="M14 10 L14 6 L26 6 L26 10"/></svg><b>酵母菌培养液</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M15 4 L25 4 L23 15 L17 15 Z"/><circle cx="20" cy="19" r="2"/></svg><b>质量分数 10% NaOH 溶液</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M14 5 L26 5 L23 17 L17 17 Z"/><path d="M17 17 L20 21 L23 17"/></svg><b>澄清石灰水</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="16" y="4" width="8" height="15" rx="3"/><path d="M16 10 L24 10"/></svg><b>酸性重铬酸钾溶液</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="8"/><path d="M20 12 L26 8"/></svg><b>气泵 · 导管</b></span>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="apparatus" id="respArt" aria-label="酵母菌有氧与无氧细胞呼吸对照装置">
+          <canvas id="respCanvas" aria-label="酵母菌细胞呼吸连续动画：有氧装置气泵经 NaOH 通入酵母菌培养液，无氧装置密封培养，两组分别通入澄清石灰水并检测酒精"></canvas>
+        </div>
+        <div class="metrics plas-metrics" style="margin-top:12px">
+          <div class="metric"><span>有氧组 · CO₂ 检测</span><b id="respCO2A">未检测</b></div>
+          <div class="metric"><span>无氧组 · CO₂ 检测</span><b id="respCO2N">未检测</b></div>
+          <div class="metric"><span>有氧组 · 酒精检测</span><b id="respAlcA">未检测</b></div>
+          <div class="metric"><span>无氧组 · 酒精检测</span><b id="respAlcN">未检测</b></div>
+          <div class="metric"><span>实验变量</span><b id="respVar">—</b></div>
+          <div class="metric"><span>反应进度</span><b id="respProg" style="font-size:13.5px">有氧 0% · 无氧 0%</b></div>
+        </div>
+        <div class="card soft" style="margin-top:12px">
+          <div class="card-head" style="margin-bottom:6px"><h3 style="margin:0">观察提示</h3><span class="pill" id="respStatus">待配制培养液</span></div>
+          <p class="note" id="respHint" style="margin:0"></p>
+          <p class="note" style="margin:6px 0 0">检测原理：CO₂ 可使澄清石灰水变浑浊（也可使溴麝香草酚蓝溶液由蓝变绿再变黄）；酒精在酸性条件下使重铬酸钾由橙色变为灰绿色。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>细胞呼吸对照操作台</h2><span class="pill">对比实验 · 相互对照</span></div>
+        <div class="micro-sec">
+          <h3>① 配制培养液 <span class="note" style="font-weight:400;margin-left:6px">酵母菌 + 质量分数 5% 葡萄糖溶液</span></h3>
+          <div class="micro-row resp-grid">
+            <button class="btn primary" id="respPrep">① 配制酵母菌培养液</button>
+            <button class="btn small" id="respReset">重置实验</button>
+          </div>
+        </div>
+        <div class="micro-sec">
+          <h3>② 两组对照反应 <span class="note" style="font-weight:400;margin-left:6px">唯一变量：氧气有无</span></h3>
+          <div class="micro-row resp-grid">
+            <button class="btn primary" id="respA" disabled>通气：启动有氧组</button>
+            <button class="btn" id="respN" disabled>密闭：启动无氧组</button>
+          </div>
+          <div class="micro-row resp-sub">
+            <button class="btn small" id="respBoth" disabled>两组同时对照运行</button>
+            <button class="btn small" id="respPause" aria-pressed="false" disabled>暂停动画</button>
+          </div>
+          <p class="note" style="margin:7px 0 0">有氧装置：气泵 → NaOH 溶液（吸收空气中的 CO₂）→ 酵母菌培养液 → 澄清石灰水。无氧装置：酵母菌培养液密封放置一段时间（耗尽瓶内 O₂）→ 澄清石灰水。</p>
+        </div>
+        <div class="micro-sec">
+          <h3>③ 检测酒精 <span class="note" style="font-weight:400;margin-left:6px">取滤液滴加酸性重铬酸钾</span></h3>
+          <div class="micro-row resp-grid">
+            <button class="btn" id="respTestA" disabled>有氧组滤液 + 酸性重铬酸钾</button>
+            <button class="btn" id="respTestN" disabled>无氧组滤液 + 酸性重铬酸钾</button>
+          </div>
+          <p class="note" style="margin:7px 0 0">橙色 → 灰绿色说明有酒精生成；有氧呼吸不产生酒精，重铬酸钾保持橙色。重铬酸钾与酒精的反应需在酸性条件下进行。</p>
+        </div>
+        <div class="micro-sec">
+          <h3>④ 记录</h3>
+          <div class="micro-row">
+            <button class="btn small" id="respSave" disabled>保存到记录本</button>
+            <button class="btn small" id="respCsv" disabled>导出操作 CSV</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <div class="card-head"><h2>实验现象与对照记录</h2><span class="pill" id="respCount">0 条</span></div>
+        <div class="table-wrap plas-rows">
+          <table>
+            <thead><tr><th>#</th><th>组别 / 操作</th><th>观察现象</th><th>结论与本质</th></tr></thead>
+            <tbody id="respRows"><tr><td colspan="4" class="note">还没有记录：配制培养液并启动实验后会自动记入。</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card soft">
+        <h3>高频考点与结论</h3>
+        <ul class="note plas-key">
+          <li><b>实验性质</b>：对比实验（相互对照）——两组都是实验组，互为对照；单一变量是氧气有无，其他条件（酵母菌培养液、葡萄糖浓度、温度、培养时间等）相同且适宜。</li>
+          <li><b>NaOH 溶液的作用</b>：吸收通入空气中的 CO₂，排除空气中 CO₂ 对检测结果的干扰，确保有氧组石灰水变浑浊来自酵母菌呼吸产生的 CO₂。</li>
+          <li><b>无氧装置为何密封放置一段时间</b>：先让酵母菌消耗瓶内原有的 O₂，耗尽 O₂ 形成无氧环境，再连通澄清石灰水检测。</li>
+          <li><b>CO₂ 检测</b>：澄清石灰水变浑浊程度越高、越快，说明 CO₂ 产生越多越快；也可用溴麝香草酚蓝溶液由蓝变绿再变黄的时间长短比较。有氧组变浑浊更快更明显，无氧组较慢、程度较轻。</li>
+          <li><b>酒精检测</b>：橙色重铬酸钾在酸性条件下与酒精反应变成灰绿色。有氧组保持橙色（无酒精），无氧组变灰绿色（产生酒精）。</li>
+          <li><b>反应式</b>：有氧呼吸 C₆H₁₂O₆ + 6O₂ + 6H₂O →(酶) 6CO₂ + 12H₂O + 大量能量；无氧呼吸（酒精发酵）C₆H₁₂O₆ →(酶) 2C₂H₅OH + 2CO₂ + 少量能量。</li>
+          <li><b>结论</b>：酵母菌是兼性厌氧菌——有氧条件下产生大量 CO₂ 和 H₂O；无氧条件下产生酒精和少量 CO₂；有氧呼吸释放的能量远多于无氧呼吸。</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-note">说明：本台为教材“探究酵母菌细胞呼吸的方式”的示意模拟，以气泡与光点连续表达气流和 CO₂ 产生、以石灰水浑浊度表达 CO₂ 产量；浑浊度为教学示意，不代表真实定量测量。</p>
+  </div>
+  <div id="bio-pigments" style="display:none">
+    <div class="workflow" id="pigFlow" aria-label="绿叶中色素的提取和分离实验流程">
+      <span class="flow-step on"><b>1</b>研磨提取</span>
+      <span class="flow-step"><b>2</b>单层尼龙布过滤</span>
+      <span class="flow-step"><b>3</b>画滤液细线</span>
+      <span class="flow-step"><b>4</b>插纸层析</span>
+      <span class="flow-step"><b>5</b>观察色素带</span>
+    </div>
+    <div class="apparatus-bar" aria-label="绿叶中色素提取和分离实验器材">
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M9 9 L31 9 Q29 19 20 20 Q11 19 9 9 Z"/><path d="M23 8 L30 2"/></svg><b>研钵 / 研杵</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M16 4 L24 4 L22 12 L18 12 Z"/><path d="M20 12 L20 20"/></svg><b>无水乙醇 · SiO₂ · CaCO₃</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M10 8 L30 8 L22 15 L22 20 L18 20 L18 15 Z"/></svg><b>单层尼龙布 / 漏斗</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="15" y="4" width="10" height="16" rx="4"/><path d="M15 12 L25 12"/></svg><b>试管 · 棉塞</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="16" y="3" width="8" height="18" rx="1"/><path d="M16 15 L24 15"/></svg><b>滤纸条 / 毛细吸管</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="12" y="4" width="16" height="17" rx="4"/><path d="M12 15 L28 15"/></svg><b>层析液 / 层析缸</b></span>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="apparatus" id="pigArt" aria-label="绿叶中色素的提取和分离装置与层析动态">
+          <canvas id="pigCanvas" aria-label="色素提取与纸层析连续动画：研磨、单层尼龙布过滤、画滤液细线，层析液沿滤纸条上移，四条色素带逐步分离"></canvas>
+        </div>
+        <div class="metrics plas-metrics" style="margin-top:12px">
+          <div class="metric"><span>提取质量</span><b id="pigQuality">—</b></div>
+          <div class="metric"><span>滤液颜色</span><b id="pigLiquid">—</b></div>
+          <div class="metric"><span>滤液细线</span><b id="pigSpots">0 / 3</b></div>
+          <div class="metric"><span>层析进度</span><b id="pigProg">0%</b></div>
+          <div class="metric"><span>色素带数</span><b id="pigBands">—</b></div>
+          <div class="metric"><span>最宽的色素带</span><b id="pigWide">—</b></div>
+        </div>
+        <div class="card soft" style="margin-top:12px">
+          <div class="card-head" style="margin-bottom:6px"><h3 style="margin:0">操作提示</h3><span class="pill" id="pigStatus">待提取色素</span></div>
+          <p class="note" id="pigHint" style="margin:0"></p>
+          <p class="note" style="margin:6px 0 0">异常对照：不加 CaCO₃ 会使叶绿素被破坏（滤液偏黄绿、叶绿素带变浅）；不加 SiO₂ 研磨不充分（滤液浅、色素带窄）；层析液没过滤液细线会导致几乎看不到色素带。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>色素提取与层析操作台</h2><span class="pill">按步骤操作</span></div>
+        <div class="micro-sec">
+          <h3>① 提取色素 <span class="note" style="font-weight:400;margin-left:6px">绿叶剪碎放入研钵</span></h3>
+          <div class="pig-reagents" role="group" aria-label="提取色素试剂选择">
+            <button class="btn small" id="pigSio2" aria-pressed="false">SiO₂</button>
+            <button class="btn small" id="pigCaco3" aria-pressed="false">CaCO₃</button>
+            <button class="btn small" id="pigEthanol" aria-pressed="false">无水乙醇</button>
+          </div>
+          <div class="micro-row" style="margin-top:8px">
+            <button class="btn primary small" id="pigGrind" disabled>① 加入试剂并研磨</button>
+            <button class="btn small" id="pigPause" aria-pressed="false" disabled>暂停动画</button>
+            <button class="btn small" id="pigReset">重置实验</button>
+          </div>
+          <p class="note" style="margin:7px 0 0">SiO₂ 使研磨更充分；CaCO₃ 防止研磨中色素（叶绿素）被破坏；无水乙醇溶解并提取色素。研磨要迅速、充分。</p>
+        </div>
+        <div class="micro-sec">
+          <h3>② 过滤 <span class="note" style="font-weight:400;margin-left:6px">单层尼龙布 · 试管口塞棉塞</span></h3>
+          <button class="btn small" id="pigFilter" disabled>② 单层尼龙布过滤</button>
+        </div>
+        <div class="micro-sec">
+          <h3>③ 制备滤纸条并画滤液细线</h3>
+          <p class="note" style="margin:0 0 7px">滤纸条一端剪去两角（使层析液同步扩散、防止边缘效应），距剪角端约 1 cm 处用铅笔画细线；用毛细吸管沿铅笔线画细、直、齐的滤液细线，干后重复画线 2～3 次以积累色素。</p>
+          <button class="btn small" id="pigSpot" disabled>③ 画滤液细线（细、直）</button>
+          <span class="note" style="margin-left:7px">至少画 2 次才可层析</span>
+        </div>
+        <div class="micro-sec">
+          <h3>④ 纸层析分离 <span class="note" style="font-weight:400;margin-left:6px">层析液不能没过滤液细线</span></h3>
+          <button class="btn primary small" id="pigStart" disabled>④ 插入层析液并分离</button>
+        </div>
+        <div class="micro-sec">
+          <h3>⑤ 记录</h3>
+          <div class="micro-row">
+            <button class="btn small" id="pigSave" disabled>保存到记录本</button>
+            <button class="btn small" id="pigCsv" disabled>导出操作 CSV</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <div class="card-head"><h2>实验步骤与现象记录</h2><span class="pill" id="pigCount">0 条</span></div>
+        <div class="table-wrap plas-rows">
+          <table>
+            <thead><tr><th>#</th><th>步骤</th><th>操作与现象</th><th>考点与解释</th></tr></thead>
+            <tbody id="pigRows"><tr><td colspan="4" class="note">还没有记录：按“研磨 → 过滤 → 画线 → 层析”操作后会自动记入。</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card soft">
+        <h3>高频考点与四条色素带</h3>
+        <ul class="note plas-key">
+          <li><b>实验原理</b>：绿叶中的色素能够溶解在有机溶剂无水乙醇中，可用无水乙醇提取色素；不同色素在层析液中的溶解度不同，溶解度高的随层析液在滤纸上扩散得快，溶解度低的扩散得慢。</li>
+          <li><b>试剂作用</b>：无水乙醇——溶解色素；SiO₂——使研磨更充分；CaCO₃——防止研磨过程中色素（叶绿素）被破坏；层析液——分离色素（由石油醚、丙酮、苯等混合，有毒易挥发）。</li>
+          <li><b>结果（从上到下）</b>：胡萝卜素（橙黄色，溶解度最高、扩散最快、色素带最窄）→ 叶黄素（黄色）→ 叶绿素 a（蓝绿色，含量最多、色素带最宽）→ 叶绿素 b（黄绿色，扩散最慢、紧靠滤液细线）。</li>
+          <li><b>滤液细线要求</b>：细、直、齐；干后重复画 2～3 次；层析液不能没过滤液细线（否则色素溶解到层析液中，滤纸条上看不到色素带）。</li>
+          <li><b>滤纸条处理</b>：一端剪去两角，防止层析液在滤纸边缘扩散过快造成边缘效应；层析时加盖培养皿盖，防止层析液挥发。</li>
+          <li><b>异常分析</b>：滤液绿色过浅——未加 SiO₂、未加 CaCO₃、叶片太老/不新鲜、无水乙醇加入过多、画线次数太少；色素带重叠——滤液细线太粗/不直；几乎无色素带——层析液没过滤液细线。</li>
+          <li><b>色素与光吸收</b>：叶绿素主要吸收蓝紫光和红光，类胡萝卜素主要吸收蓝紫光；叶绿素对绿光吸收最少，绿光被反射，叶片呈绿色；叶绿素约占色素总量 3/4，类胡萝卜素约占 1/4。</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-note">说明：本台为教材“绿叶中色素的提取和分离”的示意模拟，色素带的颜色、宽度与扩散位置按高中教材结论呈现；连续动画中滤纸条上四条色素带自上而下依次分开，带宽度反映色素相对含量。</p>
+  </div>
+</section>
+</main>
+<aside class="nb-drawer" id="nbDrawer" aria-label="实验记录本">
+  <div class="card-head"><h2 style="margin:0">实验记录本</h2><button class="btn small" id="nbClose">关闭</button></div>
+  <p class="note" style="margin-top:0">记录保存在本机浏览器；可导出 CSV，不自动写入工作台台账。</p>
+  <div class="table-wrap" style="max-height:280px">
+    <table><thead><tr><th>时间</th><th>模块</th><th>实验</th><th>记录摘要</th></tr></thead><tbody id="nbList"><tr><td colspan="4" class="note">还没有保存的实验记录</td></tr></tbody></table>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="btn small" id="nbExport">导出记录本 CSV</button><button class="btn small" id="nbClear">清空记录本</button></div>
+</aside>
+<script src="lab-manifest.js"></script>
+<script src="lab-v2.js"></script>
+<script src="lab-sci.js"></script>
+<script src="lab-app.js"></script>
+<script src="bio-microscope.js"></script>
+<script src="bio-plasmolysis.js"></script>
+<script src="bio-respiration.js"></script>
+<script src="bio-pigments.js"></script>
+<script src="bio-tabs.js"></script>
+<script src="experiments-data.js"></script>
+<script src="lab-info.js"></script>
+<script src="lab-coach.js"></script>
+</body>
+</html>

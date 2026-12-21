@@ -77,21 +77,21 @@
   function drawMicroscope(w,h,mx){
     var baseY=h*0.87, topY=h*0.11;
     ctx.save();
-    /* 底座 */
+    
     var bg=ctx.createLinearGradient(mx-88,baseY-22,mx+92,baseY);
     bg.addColorStop(0,'#2a3a4c'); bg.addColorStop(.5,'#516880'); bg.addColorStop(1,'#22303f');
     ctx.fillStyle=bg; roundRect(ctx,mx-88,baseY-20,180,20,9); ctx.fill();
     ctx.strokeStyle='rgba(180,205,225,.45)'; ctx.lineWidth=1.4; ctx.stroke();
-    /* 镜臂 */
+    
     ctx.strokeStyle='#41566b'; ctx.lineWidth=20; ctx.lineCap='round';
     ctx.beginPath(); ctx.moveTo(mx+44,baseY-20); ctx.bezierCurveTo(mx+88,baseY-76,mx+66,h*0.42,mx+32,h*0.23); ctx.stroke();
     ctx.strokeStyle='rgba(207,226,242,.35)'; ctx.lineWidth=3;
     ctx.beginPath(); ctx.moveTo(mx+47,baseY-24); ctx.bezierCurveTo(mx+84,baseY-78,mx+62,h*0.42,mx+29,h*0.25); ctx.stroke();
-    /* 载物台 */
+    
     var stageY=h*0.64;
     ctx.fillStyle='#263646'; ctx.strokeStyle='#6d869f'; ctx.lineWidth=1.5;
     roundRect(ctx,mx-78,stageY,146,12,4); ctx.fill(); ctx.stroke();
-    /* 装片与染色 */
+    
     if(st.slid){
       var sx=mx-60 - st.imageX*10, sy=stageY-10;
       ctx.fillStyle='rgba(176,222,205,.42)'; ctx.strokeStyle='rgba(159,216,255,.75)'; ctx.lineWidth=1.2;
@@ -103,7 +103,7 @@
       roundRect(ctx,mx-60,stageY-10,88,12,3); ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle='rgba(139,155,176,.7)'; ctx.font='9px "Microsoft YaHei"'; ctx.fillText('载物台（待放装片）',mx-62,stageY-15);
     }
-    /* 反光镜与光路 */
+    
     var mirY=h*0.77;
     ctx.beginPath(); ctx.ellipse(mx-4,mirY,24,9,0,0,Math.PI*2);
     ctx.fillStyle=st.lit?'rgba(255,224,150,.35)':'rgba(78,98,120,.45)'; ctx.fill();
@@ -113,19 +113,19 @@
       beam.addColorStop(0,'rgba(255,225,150,0)'); beam.addColorStop(1,'rgba(255,225,150,'+(st.bright?.34:.2)+')');
       ctx.fillStyle=beam; ctx.beginPath(); ctx.moveTo(mx-34,h*0.54); ctx.lineTo(mx+26,h*0.54); ctx.lineTo(mx+18,mirY); ctx.lineTo(mx-26,mirY); ctx.closePath(); ctx.fill();
     }
-    /* 镜筒 */
+    
     var tubeBot=h*0.42;
     var tg=ctx.createLinearGradient(mx-18,0,mx+14,0);
     tg.addColorStop(0,'#243343'); tg.addColorStop(.45,'#6c849c'); tg.addColorStop(1,'#2a3b4d');
     ctx.fillStyle=tg; roundRect(ctx,mx-18,topY+20,34,tubeBot-topY-20,8); ctx.fill();
     ctx.strokeStyle='rgba(190,214,236,.35)'; ctx.lineWidth=1; ctx.stroke();
-    /* 目镜 */
+    
     ctx.save(); ctx.translate(mx-2,topY+20); ctx.rotate(-0.32);
     ctx.fillStyle='#31465a'; ctx.strokeStyle='#89a4bd'; ctx.lineWidth=1.4;
     roundRect(ctx,-15,-24,30,26,6); ctx.fill(); ctx.stroke();
     ctx.fillStyle='#dce9f5'; ctx.font='bold 9px Consolas,monospace'; ctx.textAlign='center'; ctx.fillText('10×',0,-8);
     ctx.restore();
-    /* 转换器与物镜 */
+    
     var nosY=tubeBot+2;
     ctx.fillStyle='#2b3c4f'; ctx.strokeStyle='#7f99b3'; ctx.lineWidth=1.4;
     ctx.beginPath(); ctx.ellipse(mx,nosY,34,10,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
@@ -146,7 +146,7 @@
       objLens(0,0,34,true,'10×');
       objLens(24,0.45+0.35,50,false,'40×');
     }
-    /* 准焦螺旋 */
+    
     var ky=h*0.66;
     [['粗',mx+55,13],['细',mx+38,9]].forEach(function(k){
       ctx.beginPath(); ctx.arc(k[1],ky,k[2],0,Math.PI*2);
@@ -155,14 +155,14 @@
       ctx.beginPath(); ctx.moveTo(k[1],ky); ctx.lineTo(k[1]+Math.cos(ang)*k[2]*0.72,ky+Math.sin(ang)*k[2]*0.72); ctx.strokeStyle='#e8f4ff'; ctx.lineWidth=1.5; ctx.stroke();
       ctx.fillStyle='#8fa8bf'; ctx.font='8px "Microsoft YaHei"'; ctx.textAlign='center'; ctx.fillText(k[0],k[1],ky+k[2]+11);
     });
-    /* 标签 */
+    
     ctx.textAlign='center'; ctx.fillStyle='rgba(139,155,176,.8)'; ctx.font='10px "Microsoft YaHei"';
     ctx.fillText('光学显微镜（示意）',mx,baseY+14);
     ctx.restore();
   }
   function drawField(w,h,fx,fy,fr){
     ctx.save();
-    /* 镜筒外环 */
+    
     var rg=ctx.createRadialGradient(fx-fr*.3,fy-fr*.3,fr*.2,fx,fy,fr*1.07);
     rg.addColorStop(0,'#3d5368'); rg.addColorStop(.82,'#1c2836'); rg.addColorStop(1,'#0d141c');
     ctx.beginPath(); ctx.arc(fx,fy,fr+8,0,Math.PI*2); ctx.fillStyle=rg; ctx.fill();
@@ -188,7 +188,7 @@
       ctx.fillText('先换回低倍镜，把目标移到中央',fx,fy+16);
       ctx.restore(); return;
     }
-    /* 细胞层 */
+    
     var cellW=hi?fr*1.05:fr*0.48;
     var cw=cellW, ch=cellW*0.78;
     var ox=fx+st.imageX*cellW, oy=fy+st.imageY*cellW;
@@ -204,9 +204,9 @@
         ctx.fillStyle=isTarget?'rgba(210,235,222,.95)':'rgba(181,214,200,.82)';
         roundRect(ctx,x,y,cw*0.92,ch*0.86,Math.max(4,cw*0.08)); ctx.fill();
         ctx.strokeStyle=isTarget?'#ffd166':'rgba(104,160,138,.95)'; ctx.lineWidth=isTarget?2.2:1.4; ctx.stroke();
-        /* 液泡 */
+        
         ctx.fillStyle='rgba(126,183,160,.35)'; roundRect(ctx,x+cw*0.14,y+ch*0.22,cw*0.64,ch*0.44,5); ctx.fill();
-        /* 细胞核 */
+        
         var nx=x+cw*0.56, ny=y+ch*0.3, nr=Math.max(3,cw*0.1);
         ctx.fillStyle=isTarget?'#9b6cf2':'#7f62c9';
         ctx.beginPath(); ctx.arc(nx,ny,nr,0,Math.PI*2); ctx.fill();
@@ -217,17 +217,17 @@
       }
     }
     ctx.restore();
-    /* 高倍镜偏暗 */
+    
     if(hi && !st.bright && !st.badHigh){
       ctx.fillStyle='rgba(0,0,0,.22)'; ctx.fillRect(fx-fr,fy-fr,fr*2,fr*2);
     }
-    /* 中心十字 */
+    
     if(!hi || centered()){
       ctx.strokeStyle='rgba(255,209,102,.5)'; ctx.lineWidth=1;
       ctx.beginPath(); ctx.moveTo(fx-10,fy); ctx.lineTo(fx+10,fy); ctx.moveTo(fx,fy-10); ctx.lineTo(fx,fy+10); ctx.stroke();
     }
     ctx.restore();
-    /* 视野信息（画在圆形镜筒外，避免被 clip 裁掉） */
+    
     ctx.textAlign='center'; ctx.fillStyle='rgba(230,237,243,.82)'; ctx.font='10px "Microsoft YaHei"';
     ctx.fillText(hi?'高倍镜 400× · 细胞大、数目少、视野暗':'低倍镜 100× · 细胞小、数目多、视野亮',fx,fy+fr+22);
     if(hi && !st.bright && !st.badHigh){
@@ -278,7 +278,7 @@
       pushLog('移动装片','已阻止：高倍镜下不要移动装片','换高倍镜前必须先在低倍镜下把目标移到中央');
       sync(); return;
     }
-    /* 物像偏哪，装片向哪移：装片移动方向使物像向相反方向移动 */
+    
     var dx=0,dy=0;
     if(dir==='left') dx=0.25;
     else if(dir==='right') dx=-0.25;

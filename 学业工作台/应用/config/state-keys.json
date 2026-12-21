@@ -290,6 +290,15 @@
       "note": "清空后练习回到首题未作答状态；不影响题库内容与学习台账"
     },
     {
+      "key": "wb-panel-layout-v1",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "通用面板分组布局：各组面板顺序、收起状态与大小",
+      "clearable": true,
+      "note": "由 src/dash-layout.js 读取；清空后各面板组回到默认顺序与展开"
+    },
+    {
       "key": "wb-topbar-fold-v1",
       "layer": "prefs",
       "owner": "X-SHELL",

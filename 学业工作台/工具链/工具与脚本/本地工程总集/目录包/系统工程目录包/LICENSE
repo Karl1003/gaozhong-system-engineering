@@ -1,0 +1,57 @@
+# LICENSE · 系统工程目录包（systems-engineering）
+
+本包分两类内容，分别授权。二者互不覆盖：读文字按第一条，用脚本按第二条。
+
+---
+
+## 一、文字内容 —— CC BY-SA 4.0
+
+适用范围：`references/`、`applications/`、`patch/` 下全部 `.md` 文件，
+以及 `SKILL.md`、`AGENTS.md`、`README.md`、`QUICKSTART.md`、`CHANGELOG.md`、`.html` 交互件。
+
+本部分采用 **Creative Commons Attribution-ShareAlike 4.0 International（CC BY-SA 4.0）** 授权。
+你可以自由复制、分发、修改、商用，但须遵守：
+
+- **署名（BY）**：注明来源为「系统工程目录包（systems-engineering）」，并给出本许可链接；
+- **相同方式共享（SA）**：修改后的作品须以同一许可发布；
+- **无附加限制**：不得对他人依本许可取得的权利再加法律或技术限制。
+
+许可全文：https://creativecommons.org/licenses/by-sa/4.0/legalcode
+中文摘要（非正式文本，仅供理解）：https://creativecommons.org/licenses/by-sa/4.0/deed.zh
+
+包内引用的第三方文献、标准与著作，其权利仍归原作者与出版方，不在本许可授权范围内；
+引用只作定位与出处标注，转引时请自行核对原文。
+
+---
+
+## 二、脚本与代码 —— MIT
+
+适用范围：`scripts/` 下全部 `.py` 文件。
+
+Copyright (c) 2026 systems-engineering pack authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## 三、编号与出处的一条非许可约束
+
+包内编号（`ZZ/LW/JD/XY/CK/STD-nn`、`EN-nn`、`M1—M14`、`C1—C10`）只在包内有效。
+把内容抄到别处时，必须按 `references/00-编号总表.md` 展开为完整书名与卷期——
+这不是许可要求，是引用纪律；不展开就等于制造悬空引用。

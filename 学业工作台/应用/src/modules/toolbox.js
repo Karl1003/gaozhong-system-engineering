@@ -124,11 +124,11 @@
     const pinned = pins.indexOf(key) !== -1;
     const group = groupLabels[t.group] || t.group;
     const desc = t.desc || (t.embed ? '' : ((t.buttons || 0) + ' 控件' + (t.folds ? ' · ' + t.folds + ' 分区' : '')));
+    const titleText = desc ? `${t.title}（${desc}）` : t.title;
     return `<div class="card hover tool-card" data-tool-id="${esc(t.id)}" data-search="${esc(t.title + ' ' + group + ' ' + desc)}" style="position:relative">
     <button type="button" class="tool-open" data-action="open-tool" data-id="${esc(t.id)}">
       <div class="top"><span class="pill teal">${esc(group)}</span></div>
-      <h3>${esc(t.title)}</h3>
-      ${desc ? `<p>${esc(desc)}</p>` : ''}
+      <h3 title="${esc(titleText)}">${esc(titleText)}</h3>
       <div class="meta"><span>${esc(statusLabels[t.status] || t.status)}</span><span>打开 →</span></div>
     </button>
     <button type="button" class="pin-pin ${pinned ? 'on' : ''}" data-action="toggle-pin" data-pin="t:${esc(t.id)}" data-pin-icon="1" aria-pressed="${pinned ? 'true' : 'false'}" title="${pinned ? '取消总览固定' : '固定到总览'}" aria-label="${pinned ? '取消总览固定' : '固定到总览'}">${pinned ? '★' : '☆'}</button>
@@ -201,7 +201,13 @@
     const currentGroup = wanted !== '全部' && groups5.indexOf(wanted) !== -1 ? wanted : '全部';
     const shown = currentGroup === '全部' ? live : live.filter(function (t) { return gOf(t) === currentGroup; });
     const pinnedTools = live.filter(function (t) { return pins.indexOf('t:' + t.id) !== -1; });
-    const common = pinnedTools.concat(live.filter(function (t) { return pinnedTools.indexOf(t) === -1; })).slice(0, 8);
+    const fallbackQuick = ['todo', 'pomodoro', 'calc', 'formula', 'words', 'text', 'convert', 'ai']
+      .map(function (id) { return live.find(function (t) { return t.id === id; }); })
+      .filter(Boolean);
+    const common = pinnedTools
+      .concat(fallbackQuick.filter(function (t) { return pinnedTools.indexOf(t) === -1; }))
+      .concat(live.filter(function (t) { return pinnedTools.indexOf(t) === -1 && fallbackQuick.indexOf(t) === -1; }))
+      .slice(0, 8);
     const filterChips = [`<button type="button" class="tool-chip ${currentGroup === '全部' ? 'on' : ''}" data-action="filter-tool" data-group="全部">全部 <i>${live.length}</i></button>`]
       .concat(groups5.map(function (g) {
         const items = live.filter(function (t) { return gOf(t) === g; });

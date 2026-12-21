@@ -340,7 +340,7 @@
     const passage = item.passage ? `<details class="pr-passage" open><summary>阅读材料</summary><div class="pr-rich">${elText(ctx, item.passage)}</div></details>` : '';
     const status = statusOf(st, item);
     const side = `<aside class="pr-side">
-      <div class="pr-side-card">
+      <div class="pr-side-card" data-px-id="practice-info" data-px-name="本题信息">
         <div class="pr-side-title">本题信息</div>
         ${metaRow(ctx, '来源', item.sourceTitle || '')}
         ${metaRow(ctx, '题号', item.n ? '第 ' + item.n + ' 题' : '')}
@@ -351,7 +351,7 @@
         ${item.methodName ? metaRow(ctx, '方法', item.methodName) : ''}
         ${status ? `<div class="pr-meta-row"><span>状态</span><b>${esc(status === 'right' ? '已答对' : status === 'wrong' ? '待巩固' : '已练')}</b></div>` : ''}
       </div>
-      <div class="pr-side-card pr-nav-card">
+      <div class="pr-side-card pr-nav-card" data-px-id="practice-nav" data-px-name="题组导航">
         <div class="pr-side-title">题组导航</div>
         <div class="pr-nav-row">
           <button class="btn ghost small" data-pr-act="prev"${st.idx === 0 ? ' disabled' : ''}>上一题</button>

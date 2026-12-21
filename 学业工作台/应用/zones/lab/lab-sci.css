@@ -1,0 +1,139 @@
+:root{
+  --sci-paper:#f7f8f6;
+  --sci-surface:#ffffff;
+  --sci-panel:#eef2f5;
+  --sci-panel-2:#e2e8ee;
+  --sci-grid:#dfe5eb;
+  --sci-soft:#d5dde5;
+  --sci-line:#20303d;
+  --sci-ink:#15212b;
+  --sci-muted:#536476;
+  --sci-axis:#33475b;
+  --sci-accent:#0072b2;
+  --sci-accent-2:#56b4e9;
+  --sci-amber:#e69f00;
+  --sci-vermilion:#d55e00;
+  --sci-green:#009e73;
+  --sci-violet:#cc79a7;
+  --sci-yellow:#f0e442;
+  --sci-glass:#dbe8f0;
+  --sci-glass-line:#40596b;
+  --sci-water:#7fb8d9;
+  --sci-viewport:#0f1318;
+  --sci-viewport-2:#151b22;
+  --sci-viewport-line:#2a3643;
+  --sci-viewport-grid:#1c2731;
+  --sci-viewport-ink:#e6edf3;
+  --sci-viewport-muted:#9fb0c0;
+  --sci-cpk-h:#f4f6f8;
+  --sci-cpk-c:#2f343a;
+  --sci-cpk-n:#3050f8;
+  --sci-cpk-o:#e03131;
+  --sci-cpk-f:#67c95c;
+  --sci-cpk-na:#9b59d0;
+  --sci-cpk-cl:#2f9e44;
+  --sci-cpk-br:#a64b2a;
+  --sci-cpk-i:#7b3fa0;
+  --sci-cpk-s:#e0b400;
+  --sci-cpk-p:#f08c00;
+  --sci-cpk-fe:#d97706;
+  --sci-cpk-cu:#b45309;
+  --sci-cpk-zn:#7c8a99;
+  --sci-stain-onion:#8e5bb5;
+  --sci-stain-chlorophyll:#2e9b5f;
+  --sci-stain-methylene:#2b6cb0;
+  --sci-stain-gram:#6b3fa0;
+  --sci-stain-iodine:#a86a2a;
+}
+
+html[data-v2] .demo-stage-wrap{
+  background:var(--sci-paper);
+  border-color:color-mix(in srgb,var(--sci-line) 18%,transparent);
+}
+
+html[data-base] .canvas-wrap,
+html[data-base] .ll-stage,
+html[data-base] .rx-chart-wrap{
+  background-color:var(--sci-viewport);
+  background-image:
+    linear-gradient(color-mix(in srgb,var(--sci-viewport-grid) 82%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in srgb,var(--sci-viewport-grid) 82%,transparent) 1px,transparent 1px);
+  background-size:32px 32px;
+  border:1px solid var(--sci-viewport-line);
+  border-radius:0;
+  box-shadow:none;
+}
+
+html[data-base] #phy-incline .canvas-wrap,
+html[data-base] #phy-spring .canvas-wrap,
+html[data-base] #phy-projectile .canvas-wrap{
+  background-color:var(--sci-viewport);
+  background-image:
+    linear-gradient(color-mix(in srgb,var(--sci-viewport-grid) 82%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in srgb,var(--sci-viewport-grid) 82%,transparent) 1px,transparent 1px);
+  background-size:32px 32px;
+  border:1px solid var(--sci-viewport-line);
+  border-radius:0;
+  box-shadow:none;
+}
+
+html[data-base] .apparatus,
+html[data-base] #buildArt{
+  background-color:var(--sci-viewport);
+  background-image:
+    linear-gradient(color-mix(in srgb,var(--sci-viewport-grid) 76%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in srgb,var(--sci-viewport-grid) 76%,transparent) 1px,transparent 1px),
+    radial-gradient(circle at 50% 40%,var(--sci-viewport-2),var(--sci-viewport) 72%);
+  background-size:32px 32px,32px 32px,100% 100%;
+  border:1px solid var(--sci-viewport-line);
+  border-radius:0;
+  box-shadow:none;
+}
+
+html[data-base] .apparatus::before,
+html[data-base] .apparatus::after{
+  content:none;
+  display:none;
+}
+
+html[data-base] .apparatus svg{
+  filter:drop-shadow(0 6px 8px color-mix(in srgb,var(--sci-viewport) 72%,transparent));
+}
+
+html[data-base] .apparatus.pouring .pour-stream{
+  background:linear-gradient(180deg,color-mix(in srgb,var(--sci-water) 8%,transparent),var(--sci-water) 34%,var(--sci-glass-line));
+  filter:none;
+}
+
+html[data-base] .apparatus.pouring svg{
+  filter:drop-shadow(0 6px 8px color-mix(in srgb,var(--sci-viewport) 72%,transparent));
+}
+
+html[data-base] .canvas-wrap .legend{
+  background:color-mix(in srgb,var(--sci-viewport) 88%,transparent);
+  border:1px solid var(--sci-viewport-line);
+  border-radius:0;
+  color:var(--sci-viewport-ink);
+  font-family:Consolas,"Microsoft YaHei",monospace;
+  font-size:11px;
+}
+
+.sci-note{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+}
+
+.sci-figcaption{
+  margin:7px 0 0;
+  padding:2px 0 2px 10px;
+  border-left:2px solid var(--acc);
+  color:var(--muted);
+  font-size:11.5px;
+  line-height:1.55;
+}
+
+.sci-figcaption b{
+  color:var(--text);
+  font-weight:600;
+}

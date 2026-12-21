@@ -22,7 +22,8 @@ description: 八项原则之「实用性」：判断一项改动是否让用户�
 
 ## 执行顺序
 
-1. 读 `docs/八项原则执行清单.md` 和目标模块的 `contracts/module-contract.json` 条目。
+1. 界面、页面或操作类改动的唯一设计规程是 `workbench-usability`：先读它、改完跑 `check-usability.mjs` 与真实截图；本文件只保留原则级判据，不复制界面细则。
+2. 读 `docs/八项原则执行清单.md` 和目标模块的 `contracts/module-contract.json` 条目。
 2. 先跑机检和真实浏览器路径，确认现在卡在哪一步。
 3. 改最小一处，修根因，不留兼容补丁。
 4. 再跑机检与 `check-all.ps1`；页面可见改动记录截图或 DOM 证据。
@@ -42,3 +43,4 @@ description: 八项原则之「实用性」：判断一项改动是否让用户�
 ## 变更
 
 - 2026-12-17：建立；接入 `check-modules --only=实用性` 与总览学习闭环实测。
+- 2026-12-19：界面/操作细则收敛到 `workbench-usability`（唯一设计规程）；`check-modules --only=实用性` 增板块页体验契约（搜索/筛选/空态/开始学/排进今日）。

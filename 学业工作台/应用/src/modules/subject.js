@@ -29,7 +29,7 @@ function viewLogicSubject(){
   return `
   <section class="page">
     <div class="page-head">
-      <div><div class="kicker">知识库 · 学科</div><h1>逻辑与思维</h1><div class="sub" data-ex>它不是第七门考试科目，是每科都要用的工具：${logic.length} 套逻辑方法＋${think.length} 套思维方式。本体属建设区（法依程式）的判据库，这里是平时的练法入口。</div></div>
+      <div><div class="kicker">知识库 · 学科</div><h1>逻辑与思维</h1><div class="sub">它不是第七门考试科目，是每科都要用的工具：${logic.length} 套逻辑方法＋${think.length} 套思维方式。本体属建设区（法依程式）的判据库，这里是平时的练法入口。</div></div>
       <div class="actions"><span class="pill violet">${logic.length} 逻辑</span><span class="pill teal">${think.length} 思维</span><button class="btn ghost small" data-nav="methods">方法总表 →</button><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
     </div>
     <div class="subject-tabs">${Object.entries(SUBJECT_CODE).map(([c,n]) => `<button class="${c==='LJ'?'on':''}" data-action="open-subject" data-subject="${c}">${n}</button>`).join('')}</div>
@@ -110,55 +110,56 @@ function glossify(text, notes, key){
   });
   return out;
 }
-function tplFullHtml(t){
+function reciteStatus(t){
+  const r = reciteOf(t);
+  if (!r) return { key: 'new', label: '未背' };
+  if (reciteDue(t)) return { key: 'due', label: '今天该背' };
+  return { key: 'done', label: '已背' };
+}
+function recitePaneHtml(t, no, total, selected, isEn, voice){
   const notes = t.notes || [];
-  const key = t.id;
+  const trans = t.trans || [];
   const grams = t.gram || [];
-  return `<details class="bibei-card" data-bibei-title="${encodeURIComponent(t.title || '')}">
-    <summary>
-      <b>${esc(t.title)}</b>
-      <span class="bc-hook">${esc(t.hook || '')}</span>
-      <span class="bc-meta">${notes.length} 注释 · ${grams.length} 句式${t.audio ? ' · 有朗读' : ''}</span>
-      <span class="bc-state">${recitePill(t)}${reciteBtn(t)}<button class="btn ghost small" data-action="speak-tpl" data-title="${encodeURIComponent(t.title || '')}">▶ 朗读</button></span>
-    </summary>
-    <div class="bc-body">
-      ${notes.length ? `<details class="bibei-notes">
-        <summary>注释 ${notes.length} 条 · 点原文带下划线的词，会跳到这条</summary>
-        <ol class="note-list">${notes.map((n, i) => `<li id="n-${esc(key)}-${i}"><b>${esc(n.w)}</b>${esc(n.d)}</li>`).join('')}</ol>
-      </details>` : ''}
-      <div class="bibei-text">${(t.text || []).map(p => `<p>${glossify(p, notes, key)}</p>`).join('')}</div>
-      ${t.audio ? `<div class="bibei-audio"><audio controls preload="none" src="${esc(t.audio)}"></audio><span class="footnote">朗读样例（豆包 TTS，逐篇批量补）</span></div>` : ''}
-      ${(t.trans || []).length ? `<details class="bibei-more"><summary>译文</summary><div class="bibei-trans">${t.trans.map(p => `<p>${esc(p)}</p>`).join('')}</div></details>` : ''}
-      ${grams.length ? `<details class="bibei-more"><summary>特殊句式与翻译考点 ${grams.length} 条</summary>
-        <div class="bibei-gram">${grams.map(g => `<div class="gram-row"><div class="gq">${esc(g.q)}</div><div class="gk">${esc(g.g)}</div><div class="gx">${esc(g.x)}</div></div>`).join('')}</div>
-      </details>` : ''}
-      ${(t.items || []).length ? `<ul class="tpl-list">${t.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}
-    </div>
-  </details>`;
+  const items = t.items || [];
+  const key = t.id;
+  const tabs = [];
+  if ((t.text || []).length) tabs.push({ k: 'text', label: isEn ? '句块' : '原文' });
+  if (notes.length) tabs.push({ k: 'notes', label: `注释 ${notes.length}` });
+  if (trans.length) tabs.push({ k: 'trans', label: '译文' });
+  if (grams.length) tabs.push({ k: 'gram', label: `句式 ${grams.length}` });
+  if (items.length) tabs.push({ k: 'items', label: isEn ? `句块 ${items.length}` : `抓手 ${items.length}` });
+  if (!tabs.length) tabs.push({ k: 'items', label: '抓手' });
+  const tabBtn = tabs.map((x, i) => `<button type="button" class="rtab${i === 0 ? ' on' : ''}" role="tab" aria-selected="${i === 0}" data-action="recite-tab" data-tab="${x.k}">${esc(x.label)}</button>`).join('');
+  const body = tabs.map((x, i) => {
+    const hidden = i === 0 ? '' : ' hidden';
+    if (x.k === 'text') return `<section class="rtab-pane" data-rtab="text" role="tabpanel"${hidden}><div class="bibei-text">${t.text.map(p => `<p>${glossify(p, notes, key)}</p>`).join('')}</div></section>`;
+    if (x.k === 'notes') return `<section class="rtab-pane" data-rtab="notes" role="tabpanel"${hidden}><ol class="note-list">${notes.map((n, ni) => `<li id="n-${esc(key)}-${ni}"><b>${esc(n.w)}</b>${esc(n.d)}</li>`).join('')}</ol></section>`;
+    if (x.k === 'trans') return `<section class="rtab-pane" data-rtab="trans" role="tabpanel"${hidden}><div class="bibei-trans">${trans.map(p => `<p>${esc(p)}</p>`).join('')}</div></section>`;
+    if (x.k === 'gram') return `<section class="rtab-pane" data-rtab="gram" role="tabpanel"${hidden}><div class="bibei-gram">${grams.map(g => `<div class="gram-row"><div class="gq">${esc(g.q)}</div><div class="gk">${esc(g.g)}</div><div class="gx">${esc(g.x)}</div></div>`).join('')}</div></section>`;
+    return `<section class="rtab-pane" data-rtab="items" role="tabpanel"${hidden}><ul class="tpl-list">${items.length ? items.map(i => `<li>${esc(i)}</li>`).join('') : '<li>这一篇暂无抓手。</li>'}</ul></section>`;
+  }).join('');
+  return `<article class="card recite-pane" data-recite-pane data-title="${encodeURIComponent(t.title || '')}"${selected ? '' : ' hidden'}>
+    <header class="recite-pane-head">
+      <div class="recite-title">
+        <div class="kicker">${isEn ? '必背句块' : '必背'} ${no} / ${total}</div>
+        <h2>${esc(t.title)}</h2>
+        <p class="recite-hook">${esc(t.hook || '')}</p>
+      </div>
+      <div class="recite-actions">${recitePill(t)}${reciteBtn(t)}<button type="button" class="btn ghost small" data-action="speak-tpl" data-title="${encodeURIComponent(t.title || '')}">▶ 本机朗读</button></div>
+    </header>
+    ${t.audio ? `<div class="recite-audio"><span class="recite-audio-tag">朗读音频</span><audio controls preload="${selected ? 'metadata' : 'none'}" src="${esc(t.audio)}"></audio></div>` : ''}
+    ${tabs.length > 1 ? `<div class="recite-tabs" role="tablist" aria-label="篇目内容">${tabBtn}</div>` : ''}
+    <div class="recite-tabpanes">${body}</div>
+  </article>`;
 }
-function tplStubHtml(t){
-  const kind = t.kind || '';
-  return `<div class="card tpl-card">
-    <div class="top"><span class="pill ${kind === '背诵' ? 'amber' : 'teal'}">${esc(kind)}</span></div>
-    <h3>${esc(t.title)}</h3>
-    <p class="footnote">${esc(t.hook || '')}</p>
-    <ul class="tpl-list">${(t.items || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul>
-    ${t.todo ? `<p class="footnote tpl-todo">${esc(t.todo)}</p>` : ''}
-  </div>`;
-}
-function tplStubCard(t){
-  return `<details class="bibei-card" data-bibei-title="${encodeURIComponent(t.title || '')}">
-    <summary>
-      <b>${esc(t.title)}</b>
-      <span class="bc-hook">${esc(t.hook || '')}</span>
-      <span class="bc-meta">${(t.items || []).length} 条抓手</span>
-      <span class="bc-state">${recitePill(t)}${reciteBtn(t)}</span>
-    </summary>
-    <div class="bc-body">
-      <ul class="tpl-list">${(t.items || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul>
-      ${t.todo ? `<p class="footnote tpl-todo">${esc(t.todo)}</p>` : ''}
-    </div>
-  </details>`;
+function recitePickHtml(t, no, selected, isEn){
+  const st = reciteStatus(t);
+  const search = (t.title + ' ' + (t.hook || '')).toLowerCase();
+  return `<button type="button" class="recite-pick${selected ? ' on' : ''}" role="option" aria-selected="${selected}" data-action="recite-pick" data-title="${encodeURIComponent(t.title || '')}" data-search="${esc(search)}">
+    <span class="rp-no">${String(no).padStart(2, '0')}</span>
+    <span class="rp-main"><b>${esc(t.title)}</b><small>${esc(t.hook || '')}</small></span>
+    <span class="rp-state ${st.key}">${st.label}</span>
+  </button>`;
 }
 function grammarHtml(){
   const g = (window.WB_GRAMMAR && window.WB_GRAMMAR.list) || [];
@@ -199,7 +200,6 @@ function tplsHtml(code, kind){
   if (!list.length) return '';
   if (kind === '背诵') {
     const isEn = code === 'YY';
-    const subjName = (typeof SUBJECT_CODE !== 'undefined' && SUBJECT_CODE[code]) || code;
     const unit = isEn ? '组' : '篇';
     const filters = ['all', 'due', 'done'];
     const active = filters.includes(window.__bibeiFilter) ? window.__bibeiFilter : 'all';
@@ -209,26 +209,35 @@ function tplsHtml(code, kind){
     const pct = total ? Math.round(done.length / total * 100) : 0;
     const shown = active === 'due' ? due : active === 'done' ? done : list;
     const ordered = shown.slice().sort((a, b) => (reciteDue(a) ? 0 : 1) - (reciteDue(b) ? 0 : 1));
+    const focusTitle = decodeURIComponent(window.__reciteFocusTitle || '');
+    let selTitle = focusTitle || window.__reciteSel || '';
+    if (!shown.some(t => t.title === selTitle)) selTitle = ordered.length ? ordered[0].title : '';
+    window.__reciteSel = selTitle;
     const voice = typeof voiceBarHtml === 'function' ? voiceBarHtml() : '';
-    const guide = `<div class="card recite-guide">
-      <div class="recite-guide-steps">
-        <div><b>① 先读顺</b><span>${isEn ? '逐句朗读英文句块，注意语调与连读。' : '展开原文，点带下划线的词看注释，点「朗读」听一遍。'}</span></div>
-        <div><b>② 合上复述</b><span>${isEn ? '看中文场景提示，自己说出对应英文句块。' : '看一句译文或抓手，自己背出原文，卡住的地方再点开。'}</span></div>
-        <div><b>③ 点我已背</b><span>能独立背下来后点「已背」，到期的${isEn ? '句块' : '篇目'}会自动排到最前。</span></div>
+    const side = `<aside class="card recite-side">
+      <div class="recite-side-head">
+        <div class="recite-side-title"><b>${isEn ? '句块' : '篇目'}</b><span class="footnote" data-recite-count>共 ${total} ${unit}</span></div>
+        <div class="recite-progress"><span style="width:${pct}%"></span></div>
+        <div class="recite-side-sub"><span>已背 ${done.length} / ${total}</span><span>${due.length ? `今天该背 ${due.length}` : '今日已清'}</span></div>
       </div>
-      <div class="recite-progress"><span style="width:${pct}%"></span></div>
-      <div class="recite-guide-foot"><span>已背 ${done.length} / ${total} ${unit}（工作台已收录，完整必背清单见「考试」）</span><span>${due.length ? '先从「今天该背」开始' : '今天全部背过，明天再来'}</span></div>
-    </div>`;
-    const toolbar = `<div class="recite-toolbar">
-      <div class="chip-row">
-        <button class="chip ${active === 'all' ? 'on' : ''}" data-action="bibei-filter" data-filter="all">全部 ${total}</button>
-        <button class="chip ${active === 'due' ? 'on' : ''}" data-action="bibei-filter" data-filter="due">今天该背 ${due.length}</button>
-        <button class="chip ${active === 'done' ? 'on' : ''}" data-action="bibei-filter" data-filter="done">已背 ${done.length}</button>
+      <div class="recite-side-tools">
+        <input type="search" class="recite-search" data-recite-search placeholder="搜${isEn ? '句块' : '篇名'}或首句" aria-label="搜索必背${isEn ? '句块' : '篇目'}" autocomplete="off">
+        <div class="chip-row">
+          <button type="button" class="chip ${active === 'all' ? 'on' : ''}" data-action="bibei-filter" data-filter="all">全部 ${total}</button>
+          <button type="button" class="chip ${active === 'due' ? 'on' : ''}" data-action="bibei-filter" data-filter="due">今天该背 ${due.length}</button>
+          <button type="button" class="chip ${active === 'done' ? 'on' : ''}" data-action="bibei-filter" data-filter="done">已背 ${done.length}</button>
+        </div>
       </div>
-      <span class="footnote">按 1 / 2 / 4 / 7 / 15 天推下一次；状态存在本机。这一栏属于解行相应 · ${esc(subjName)}必背；高考必背清单见「考试」分栏。</span>
-    </div>`;
-    return `<div class="bibei-section">${guide}${voice ? `<div class="card recite-voice">${voice}</div>` : ''}${code === 'YW' ? grammarHtml() : ''}${toolbar}
-      <div class="recite-list bibei-list">${ordered.length ? ordered.map(t => t.text ? tplFullHtml(t) : tplStubCard(t)).join('') : '<div class="card recite-empty"><b>这个筛选下没有篇目</b><span>切到「全部」看所有必背篇目。</span></div>'}</div></div>`;
+      ${voice ? `<details class="recite-voice-fold"><summary>本机朗读设置</summary><div class="recite-voice">${voice}</div></details>` : ''}
+      <div class="recite-list" data-recite-list role="listbox" aria-label="必背${isEn ? '句块' : '篇目'}">
+        ${ordered.map(t => recitePickHtml(t, list.indexOf(t) + 1, t.title === selTitle, isEn)).join('')}
+        <div class="recite-empty" data-recite-empty${ordered.length ? ' hidden' : ''}><b>这个筛选下没有${isEn ? '句块' : '篇目'}</b><span>换个词，或切到「全部」。</span><button type="button" class="btn ghost small" data-recite-clear>清空筛选</button></div>
+      </div>
+    </aside>`;
+    const panes = ordered.length
+      ? ordered.map(t => recitePaneHtml(t, list.indexOf(t) + 1, total, t.title === selTitle, isEn)).join('')
+      : `<div class="card recite-pane"><b>没有可显示的${isEn ? '句块' : '篇目'}</b><p class="footnote">切到「全部」或清空搜索。</p></div>`;
+    return `<div class="bibei-section" data-recite-total="${total}" data-recite-unit="${isEn ? '组' : '篇'}"><div class="recite-app">${side}<div class="recite-panes">${panes}</div></div>${!isEn ? grammarHtml() : ''}</div>`;
   }
   return `<div class="grid g2">${list.map(tplStubHtml).join('')}</div>`;
 }
@@ -248,7 +257,7 @@ function viewLab(){
   return `<section class="page lab-page">
     <div class="page-head">
       <div><div class="kicker">必修一实验卡 · ${esc(name)}</div><h1>${esc(l.title)}</h1>
-        <div class="sub" data-ex>${esc(l.ch)} · 只收必修一必做实验</div></div>
+        <div class="sub">${esc(l.ch)} · 只收必修一必做实验</div></div>
       <div class="actions"><span class="pill blue">${esc(name)}</span><button class="btn ghost small" data-action="open-subject" data-subject="${esc(l.s)}">← 回${esc(name)}</button></div>
     </div>
     ${figureBlock(labFigId(l), l.title) ? `<details class="lab-fig-more"><summary>实验装置图（按需展开）</summary>${figureBlock(labFigId(l), l.title)}</details>` : ''}
@@ -268,9 +277,45 @@ function viewLab(){
       <ul class="tpl-list">${arr(l.traps).map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>
   </section>`;
 }
+function sdSecTitle(sec, ci, si){
+  const no = String(sec.no || ((ci + 1) + '.' + (si + 1)));
+  const t = String(sec.title || '');
+  const rest = t.startsWith(no) ? t.slice(no.length).replace(/^[\s·.、-]+/, '') : '';
+  return rest || t;
+}
+function subjectDirectoryHtml(code){
+  const name = SUBJECT_CODE[code] || code;
+  const mapSub = (((window.WB_MAP || {}).subjects) || []).find(s => s.code === code) || null;
+  const chapters = (mapSub && mapSub.chapters) || [];
+  const boards = subjectBoards(code);
+  const cards = boards.reduce((n, b) => n + (b.count || 0), 0);
+  const secCount = chapters.reduce((n, c) => n + ((c.sections || []).length), 0);
+  const chHtml = chapters.map((ch, ci) => `<article class="card sd-ch" data-px-id="subject-${esc(code)}-ch-${ci}" data-px-name="${esc(ch.title || ('第 ' + (ci + 1) + ' 章'))}">
+    <div class="sd-ch-head"><span class="kicker">第 ${ci + 1} 章</span><h2>${esc(ch.title || '')}</h2><span class="pill">${(ch.sections || []).length} 节</span></div>
+    <div class="sd-secs">${(ch.sections || []).map((sec, si) => `<button type="button" class="sd-sec" data-action="open-kn-sec" data-code="${esc(code)}" data-ci="${ci}" data-si="${si}"><i>${esc(sec.no || ((ci + 1) + '.' + (si + 1)))}</i><b>${esc(sdSecTitle(sec, ci, si))}</b><span>${(sec.nodes || []).length} 节点${(sec.errors || []).length ? ' · ' + (sec.errors || []).length + ' 易错' : ''} →</span></button>`).join('')}</div>
+  </article>`).join('');
+  return `<section class="page subject-dir">
+    <div class="card subject-dir-hero">
+      <div class="sd-lead"><div class="kicker">知识库 · 本科目录</div><h1>${esc(name)}</h1><div class="sub">${chapters.length} 章 · ${secCount} 节 · ${boards.length} 板块 · ${cards} 张卡；内容都挂在每一节里，选节进入学习运行台，方法、板块、配图与考法在节内按需调用。</div></div>
+      <div class="actions"><button class="btn small" data-action="open-kn-sec" data-code="${esc(code)}" data-ci="0" data-si="0">进入第 1 节 →</button><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
+    </div>
+    <div class="subject-dir-links card">
+      <span class="kicker">本科资源</span>
+      <a class="btn ghost small" href="#subject/${esc(code)}/logic">逻辑地图</a>
+      <a class="btn ghost small" href="#subject/${esc(code)}/methods">思维方法</a>
+      <a class="btn ghost small" href="#subject/${esc(code)}/topics">本科专题</a>
+      <a class="btn ghost small" href="#subject/${esc(code)}/views">本科视图</a>
+      <a class="btn ghost small" href="#subject/${esc(code)}/exam">考试资料</a>
+      <a class="btn ghost small" href="#figures/${esc(code)}">配图库</a>
+    </div>
+    <div class="subject-dir-chaps">${chHtml || '<div class="card"><h3>目录待接入</h3><p class="footnote">这一科还没有章节目录。</p></div>'}</div>
+  </section>`;
+}
 function viewSubject(){
   const code = state.subjectPage || 'SX';
   if (code === 'LJ') return viewLogicSubject();
+  const dirFocus = state.secFocus && state.secFocus !== 'all' ? state.secFocus : 'all';
+  if (dirFocus === 'all') return subjectDirectoryHtml(code);
   const name = SUBJECT_CODE[code] || '数学';
   const boards = subjectBoards(code).sort((a,b) => String(a.id).localeCompare(String(b.id)));
   const cards = boards.reduce((n, b) => n + (b.count || 0), 0);
@@ -335,22 +380,86 @@ function viewSubject(){
 (function (WB) {
   'use strict';
   const manifest = { id: 'subject', title: '学科', route: '#subject', kind: 'view', styleSlot: 'K1', version: '1.0.0' };
-  function focusBibei(root){
-    const title = window.__reciteFocusTitle || '';
-    if (!title) return;
-    window.__reciteFocusTitle = '';
-    const item = root.querySelector(`details.bibei-card[data-bibei-title="${encodeURIComponent(title)}"]`);
-    if (!item) return;
-    item.open = true;
-    const notes = item.querySelector('details.bibei-notes');
-    if (notes) notes.open = true;
-    if (typeof item.scrollIntoView === 'function') item.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  function showReciteTab(pane, name){
+    if (!pane) return;
+    const btns = Array.from(pane.querySelectorAll('.rtab'));
+    if (!btns.length) return;
+    const target = btns.find(b => b.dataset.tab === name) || btns[0];
+    btns.forEach(b => {
+      const on = b === target;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    pane.querySelectorAll('.rtab-pane').forEach(p => { p.hidden = p.dataset.rtab !== target.dataset.tab; });
+  }
+  function pickRecite(el){
+    const title = decodeURIComponent(el.dataset.title || '');
+    const sec = el.closest('.bibei-section');
+    if (!sec) return;
+    window.__reciteSel = title;
+    sec.querySelectorAll('.recite-pick').forEach(b => {
+      const on = b === el;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    sec.querySelectorAll('.recite-pane').forEach(p => {
+      const on = p.dataset.title === el.dataset.title;
+      p.hidden = !on;
+      if (!on) p.querySelectorAll('audio').forEach(a => { try { a.pause(); } catch (e) {} });
+      if (on) {
+        const first = p.querySelector('.rtab');
+        showReciteTab(p, first ? first.dataset.tab : 'text');
+      }
+    });
+  }
+  function applyReciteSearch(sec){
+    if (!sec) return;
+    const input = sec.querySelector('[data-recite-search]');
+    const q = String(input ? input.value : '').trim().toLowerCase();
+    const picks = Array.from(sec.querySelectorAll('.recite-pick'));
+    let shown = 0;
+    picks.forEach(p => {
+      const ok = !q || String(p.dataset.search || '').includes(q);
+      p.hidden = !ok;
+      if (ok) shown += 1;
+    });
+    const count = sec.querySelector('[data-recite-count]');
+    const unit = sec.dataset.reciteUnit || '篇';
+    if (count) count.textContent = q ? `显示 ${shown} / ${picks.length} ${unit}` : `共 ${picks.length} ${unit}`;
+    const empty = sec.querySelector('[data-recite-empty]');
+    if (empty) empty.hidden = shown !== 0;
+  }
+  function clearRecite(sec, input){
+    if (!sec) return;
+    const allChip = sec.querySelector('[data-action="bibei-filter"][data-filter="all"]');
+    if (allChip && !allChip.classList.contains('on')) { allChip.click(); return; }
+    if (input) { input.value = ''; applyReciteSearch(sec); input.focus(); }
+  }
+  function bindRecite(root){
+    if (!root || root.__reciteBound) return;
+    root.__reciteBound = true;
+    root.addEventListener('input', e => {
+      const input = e.target && e.target.closest ? e.target.closest('[data-recite-search]') : null;
+      if (input) applyReciteSearch(input.closest('.bibei-section'));
+    });
+    root.addEventListener('click', e => {
+      const btn = e.target && e.target.closest ? e.target.closest('[data-recite-clear]') : null;
+      if (!btn) return;
+      const sec = btn.closest('.bibei-section');
+      clearRecite(sec, sec ? sec.querySelector('[data-recite-search]') : null);
+    });
   }
   function mount(root) {
     root.dataset.wbModule = manifest.id;
     root.dataset.wbSlot = manifest.styleSlot;
+    const focus = window.__reciteFocusTitle || '';
     root.innerHTML = viewSubject();
-    focusBibei(root);
+    bindRecite(root);
+    if (focus) {
+      window.__reciteFocusTitle = '';
+      const pane = root.querySelector('.recite-pane:not([hidden])');
+      if (pane && typeof pane.scrollIntoView === 'function') pane.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
   }
   function unmount(root) {
     if (!root) return;
@@ -358,5 +467,6 @@ function viewSubject(){
     delete root.dataset.wbModule;
     delete root.dataset.wbSlot;
   }
+  WB.reciteUi = { pick: pickRecite, tab: el => showReciteTab(el.closest('.recite-pane'), el.dataset.tab), showTab: showReciteTab };
   WB.register(manifest, { mount: mount, unmount: unmount });
 })(window.WB = window.WB || {});

@@ -13,9 +13,9 @@
       btnRail.setAttribute('aria-label', s.railIcon ? '展开侧栏' : '切换侧栏紧凑或图标');
     }
     if (btnRight) {
-      const on = s.rightRail !== false;
+      const on = s.rightRail === true;
       btnRight.textContent = on ? '◫' : '◨';
-      btnRight.title = on ? '右栏：显示（点击隐藏）' : '右栏：隐藏（点击显示）';
+      btnRight.title = on ? '右栏便签：已显示（点击收起）' : '右栏便签：已收起（点击打开）';
       btnRight.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
   };
@@ -26,8 +26,23 @@
   });
   if (btnRight) btnRight.addEventListener('click', () => {
     const s = (window.WBSettings && window.WBSettings.get()) || {};
-    if (window.WBSettings) window.WBSettings.set({ rightRail: s.rightRail === false });
+    if (window.WBSettings) window.WBSettings.set({ rightRail: s.rightRail !== true });
     sync();
+  });
+  const closeRail = () => {
+    const s = (window.WBSettings && window.WBSettings.get()) || {};
+    if (s.rightRail !== true) return;
+    if (window.WBSettings) window.WBSettings.set({ rightRail: false });
+    sync();
+  };
+  document.addEventListener('click', ev => {
+    if (ev.target && ev.target.closest && ev.target.closest('#rightRail .right-close')) closeRail();
+  });
+  document.addEventListener('keydown', ev => {
+    if (ev.key !== 'Escape') return;
+    const t = ev.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || ''))) return;
+    closeRail();
   });
   sync();
   setTimeout(sync, 800);

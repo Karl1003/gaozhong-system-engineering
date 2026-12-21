@@ -1,7 +1,7 @@
 {
   "schema": "board-index/v1",
   "generatedFrom": "content/knowledge/boards/*.json",
-  "updated": "2026-12-15",
+  "updated": "2026-12-06",
   "total": 43,
   "boards": [
     {
@@ -11,16 +11,7 @@
       "count": 117,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/HX-B01",
-      "exam": {
-        "what": "必修一的分类、离子反应、氧化还原、钠氯铁与物质的量",
-        "how": [
-          "选择题判物质分类与离子方程式正误",
-          "计算题用物质的量、气体摩尔体积"
-        ],
-        "trap": "离子方程式错拆漏拆、氧化还原配平错",
-        "first": "先做物质分类与离子方程式选择题"
-      }
+      "route": "knowledge://board/HX-B01"
     },
     {
       "id": "HX-B02",
@@ -29,16 +20,7 @@
       "count": 73,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/HX-B02",
-      "exam": {
-        "what": "必修一第四章：原子结构、元素周期律、化学键",
-        "how": [
-          "选择题判微粒结构与周期律递变",
-          "填空题写电子式、判断键型"
-        ],
-        "trap": "共价键与离子键判错、电子式漏电子",
-        "first": "先做周期律递变规律的选择题"
-      }
+      "route": "knowledge://board/HX-B02"
     },
     {
       "id": "HX-B03",
@@ -47,16 +29,7 @@
       "count": 38,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/HX-B03",
-      "exam": {
-        "what": "该板块出处全在必修二与选必1，必修一无内容，待核",
-        "how": [
-          "必修一不设该板块题型，待核",
-          "册次归属待核"
-        ],
-        "trap": "待核",
-        "first": "待核"
-      }
+      "route": "knowledge://board/HX-B03"
     },
     {
       "id": "HX-B04",
@@ -65,16 +38,7 @@
       "count": 19,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/HX-B04",
-      "exam": {
-        "what": "该板块出处全在必修二与选必1，必修一无内容，待核",
-        "how": [
-          "必修一不设该板块题型，待核",
-          "册次归属待核"
-        ],
-        "trap": "待核",
-        "first": "待核"
-      }
+      "route": "knowledge://board/HX-B04"
     },
     {
       "id": "HX-B05",
@@ -83,16 +47,7 @@
       "count": 58,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/HX-B05",
-      "exam": {
-        "what": "该板块出处全在必修二与选必3，必修一无内容，待核",
-        "how": [
-          "必修一不设该板块题型，待核",
-          "册次归属待核"
-        ],
-        "trap": "待核",
-        "first": "待核"
-      }
+      "route": "knowledge://board/HX-B05"
     },
     {
       "id": "HX-B06",
@@ -101,16 +56,7 @@
       "count": 24,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/HX-B06",
-      "exam": {
-        "what": "该板块出处全在选必3，必修一仅1条疑似错挂，待核",
-        "how": [
-          "必修一不设该板块题型，待核",
-          "册次归属待核"
-        ],
-        "trap": "待核",
-        "first": "待核"
-      }
+      "route": "knowledge://board/HX-B06"
     },
     {
       "id": "HX-B07",
@@ -119,16 +65,7 @@
       "count": 13,
       "template": "experiment",
       "status": "active",
-      "route": "knowledge://board/HX-B07",
-      "exam": {
-        "what": "必修一只考配一定浓度溶液与铁的性质两个实验活动",
-        "how": [
-          "实验题考配制步骤与误差分析",
-          "性质实验题考现象与结论"
-        ],
-        "trap": "定容、洗涤、读数误差方向判反",
-        "first": "先做溶液配制的误差分析题"
-      }
+      "route": "knowledge://board/HX-B07"
     },
     {
       "id": "SW-B01",
@@ -137,16 +74,7 @@
       "count": 122,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/SW-B01",
-      "exam": {
-        "what": "必修一的分子组成、细胞结构、物质运输、增殖与分化",
-        "how": [
-          "选择题考结构与功能对应",
-          "图表题读运输与分裂数据"
-        ],
-        "trap": "把协助扩散与主动运输的条件记混",
-        "first": "先做细胞结构与功能匹配题"
-      }
+      "route": "knowledge://board/SW-B01"
     },
     {
       "id": "SW-B02",
@@ -155,64 +83,34 @@
       "count": 36,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/SW-B02",
-      "exam": {
-        "what": "该板块出处全在必修2，必修一无内容，待核",
-        "how": [
-          "必修一不设该板块题型，待核",
-          "册次归属待核"
-        ],
-        "trap": "待核",
-        "first": "待核"
-      }
+      "route": "knowledge://board/SW-B02"
     },
     {
       "id": "SW-B03",
       "subject": "生物",
       "title": "进化生物学",
-      "count": 58,
+      "count": 59,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/SW-B03",
-      "exam": {
-        "what": "该板块出处全在必修2与选必2，必修一无内容，待核",
-        "how": [
-          "必修一不设该板块题型，待核",
-          "册次归属待核"
-        ],
-        "trap": "待核",
-        "first": "待核"
-      }
+      "route": "knowledge://board/SW-B03"
     },
     {
       "id": "SW-B04",
       "subject": "生物",
       "title": "生理学",
-      "count": 82,
+      "count": 83,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/SW-B04",
-      "exam": {
-        "what": "考人体稳态与神经体液调节，选择题考机制判断，非选择题多以实验情境考调节过程与曲线分析。",
-        "how": "先明确刺激与感受器，再按反射弧或反馈路径推变量，最后结合曲线拐点写出调节结果与原因。",
-        "trap": "把负反馈写成正反馈，激素分级调节层次颠倒，效应器与感受器位置混淆。",
-        "first": "先画出这条调节通路的箭头图，把刺激、中枢、效应标全再逐问作答。"
-      }
+      "route": "knowledge://board/SW-B04"
     },
     {
       "id": "SW-B05",
       "subject": "生物",
       "title": "生态学",
-      "count": 37,
+      "count": 38,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/SW-B05",
-      "exam": {
-        "what": "考种群群落与生态系统功能，选择题考概念辨析，非选择题常以图表考能量流动与数量变化。",
-        "how": "先定研究对象是种群还是群落，再按能量或数量关系列式，最后结合图表趋势说明原因。",
-        "trap": "能量传递效率的分母用错，环境容纳量当成最大捕获量，初生与次生演替判反。",
-        "first": "先看图表横纵坐标的含义，确定考的是数量变化还是能量流动，再读数。"
-      }
+      "route": "knowledge://board/SW-B05"
     },
     {
       "id": "SW-B06",
@@ -221,13 +119,7 @@
       "count": 50,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/SW-B06",
-      "exam": {
-        "what": "考发酵工程、细胞工程与基因工程流程，选择题考操作细节，非选择题以流程图考步骤与原理。",
-        "how": "先按流程图还原每一步目的，再判断筛选与检测手段，最后说明工具酶或培养基成分的作用。",
-        "trap": "限制酶与连接酶作用位点混淆，选择培养基与鉴别培养基用途搞反，灭菌与消毒手段用错。",
-        "first": "先把流程图每一步翻译成一句话，找出其中缺失、颠倒或多余的环节。"
-      }
+      "route": "knowledge://board/SW-B06"
     },
     {
       "id": "SW-B07",
@@ -236,13 +128,7 @@
       "count": 36,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/SW-B07",
-      "exam": {
-        "what": "考光合与呼吸的过程、影响因素与测定，选择题考场所与物质变化，非选择题考曲线与实验设计。",
-        "how": "先写总反应式定位场所与产物，再分析单一因素变化对速率的影响，最后按对照组写出观测指标。",
-        "trap": "光补偿点与光饱和点混淆，净光合与总光合不区分，测呼吸速率时未做遮光对照。",
-        "first": "先写出光合与呼吸的总反应式，标出物质与能量的去向，再逐问作答。"
-      }
+      "route": "knowledge://board/SW-B07"
     },
     {
       "id": "SX-B01",
@@ -251,28 +137,16 @@
       "count": 72,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/SX-B01",
-      "exam": {
-        "what": "考集合的交并补运算、充要条件判断与全称存在量词的否定，多为一道五分单选题，位置靠前。",
-        "how": "先把集合化简成区间或列举形式，再画数轴定端点开闭，最后按定义核对推出方向并检验端点能否取到。",
-        "trap": "端点开闭取错，充要条件把小范围推大范围的方向判反，量词否定只改结论不改条件。",
-        "first": "先把集合化成最简区间或列举形式，再动笔判断选项里的包含关系。"
-      }
+      "route": "knowledge://board/SX-B01"
     },
     {
       "id": "SX-B02",
       "subject": "数学",
       "title": "函数与分析",
-      "count": 77,
+      "count": 76,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/SX-B02",
-      "exam": {
-        "what": "考函数性质、指对幂运算与导数应用，小题考图像与零点，解答题考单调性、极值与不等式证明。",
-        "how": "先定定义域并看奇偶周期，再求导或换元化为基本函数，最后结合图像与端点比较得出结论。",
-        "trap": "定义域漏写导致单调区间错，导数符号表跳步，含参讨论漏掉判别式为零的情形。",
-        "first": "先写出定义域并在草稿上标出端点，再判断能不能用对称性把问题简化。"
-      }
+      "route": "knowledge://board/SX-B02"
     },
     {
       "id": "SX-B03",
@@ -281,13 +155,7 @@
       "count": 20,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/SX-B03",
-      "exam": {
-        "what": "考等差等比通项与求和、递推转化及数列不等式，小题考性质，解答题常与函数或放缩结合设问。",
-        "how": "先由条件定基本量或写递推式，再用累加累乘、错位相减或裂项求通项与和，最后验首项是否吻合。",
-        "trap": "错位相减时中间项符号算错，裂项后剩余项数不对，忽略n等于一时通项不成立。",
-        "first": "先算出前两三项，用它们反查通项或求和公式是否写对，再往下推。"
-      }
+      "route": "knowledge://board/SX-B03"
     },
     {
       "id": "SX-B04",
@@ -296,13 +164,7 @@
       "count": 85,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/SX-B04",
-      "exam": {
-        "what": "考三角恒等变换、解三角形与平面向量运算，小题考化简求值与数量积，解答题考边角互化。",
-        "how": "先用和差倍角公式化成一个角的函数，再由正余弦定理把边角互换，最后代值并检验角的范围。",
-        "trap": "开方漏负根或角范围判错，向量夹角未验证共起点，三角形解的个数没有讨论。",
-        "first": "先把已知条件统一成边或统一成角，定下一条主线再动笔计算，不要边角混用。"
-      }
+      "route": "knowledge://board/SX-B04"
     },
     {
       "id": "SX-B05",
@@ -311,13 +173,7 @@
       "count": 42,
       "template": "problem",
       "status": "active",
-      "route": "knowledge://board/SX-B05",
-      "exam": {
-        "what": "考空间线面位置关系证明与空间角计算，通常一道小题加一道解答题，解答题第二问用向量法求角。",
-        "how": "先证平行垂直所需条件，再建坐标系写出各点坐标，最后求法向量代入夹角公式并注明角范围。",
-        "trap": "证明漏写线在面内等关键条件，建系时垂直关系未验证，二面角取成补角。",
-        "first": "先把图上能直接看出的垂直关系描出来，据此确定建系的原点与坐标轴。"
-      }
+      "route": "knowledge://board/SX-B05"
     },
     {
       "id": "SX-B06",
@@ -326,13 +182,7 @@
       "count": 50,
       "template": "problem",
       "status": "active",
-      "route": "knowledge://board/SX-B06",
-      "exam": {
-        "what": "考直线与圆锥曲线的位置关系、定点定值与最值，小题考离心率与焦半径，解答题分值最高。",
-        "how": "先设直线方程并联立消元，再用韦达定理写两根和与积，最后代回目标式化简并检验判别式。",
-        "trap": "联立后漏验判别式大于零，斜率不存在的情形未单独讨论，弦长公式记错系数。",
-        "first": "先判断直线斜率是否存在，把两种情况分开设好方程再联立求解，先算判别式。"
-      }
+      "route": "knowledge://board/SX-B06"
     },
     {
       "id": "SX-B07",
@@ -341,13 +191,7 @@
       "count": 57,
       "template": "problem",
       "status": "active",
-      "route": "knowledge://board/SX-B07",
-      "exam": {
-        "what": "考随机变量分布、期望方差与统计图表分析，小题考抽样与回归，解答题考分布列与方案比较。",
-        "how": "先辨明是古典、独立重复还是条件概率，再列分布列或算统计量，最后按题意比较大小并作答。",
-        "trap": "有放回与无放回混用，独立性未验证就相乘，期望方差公式套错或漏乘概率。",
-        "first": "先写清样本空间或试验次数，确认属于哪种概率模型之后，再列式并标出所求事件。"
-      }
+      "route": "knowledge://board/SX-B07"
     },
     {
       "id": "SX-B08",
@@ -356,13 +200,7 @@
       "count": 33,
       "template": "method",
       "status": "active",
-      "route": "knowledge://board/SX-B08",
-      "exam": {
-        "what": "考基本不等式求最值、一元二次不等式解法与含参恒成立，多以小题出现，也作解答题的一步。",
-        "how": "先配凑成积定或和定的形式，再验证等号成立条件，最后用分离参数或判别式处理恒成立。",
-        "trap": "连续使用不等式时方向错，等号条件不成立仍取最值，含参时未讨论二次项系数为零。",
-        "first": "先写出目标式的正数条件与定值条件，判断能否直接用基本不等式。"
-      }
+      "route": "knowledge://board/SX-B08"
     },
     {
       "id": "SX-B09",
@@ -371,13 +209,7 @@
       "count": 26,
       "template": "method",
       "status": "active",
-      "route": "knowledge://board/SX-B09",
-      "exam": {
-        "what": "考排列组合与二项式定理、复数的四则运算与几何意义，基本是五分小题，偶尔与概率合并。",
-        "how": "先判断分类还是分步并安顿特殊元素，再用通项求指定项系数，复数先化标准形再运算。",
-        "trap": "重复与遗漏同时出现，捆绑与插空条件用反，复数除法未乘共轭或虚部符号算错。",
-        "first": "先圈出题干里的特殊限制条件，如相邻、不邻、至少，再决定分类还是分步。"
-      }
+      "route": "knowledge://board/SX-B09"
     },
     {
       "id": "WL-B01",
@@ -386,13 +218,7 @@
       "count": 157,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/WL-B01",
-      "exam": {
-        "what": "考匀变速运动规律、牛顿定律与功能关系，选择题占多数，计算题常以多过程或图像形式压轴。",
-        "how": "先选研究对象并画受力图，再按加速度变化分段列牛顿定律或能量方程，最后代入数据验单位。",
-        "trap": "摩擦力方向判反，多过程漏掉转折点速度，动能定理漏掉某个力做功或符号写错。",
-        "first": "先把运动过程按加速度变化切成几段，标出每段初末状态再列方程。"
-      }
+      "route": "knowledge://board/WL-B01"
     },
     {
       "id": "WL-B02",
@@ -401,13 +227,7 @@
       "count": 63,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/WL-B02",
-      "exam": {
-        "what": "考简谐运动规律、波的图像与传播、干涉衍射，多为选择题，偶尔在实验题里考单摆测量。",
-        "how": "先由图像读周期振幅与波长，再用同侧法或上下坡法判传播方向，最后结合周期性写出多解。",
-        "trap": "振动图像与波形图混看，时间与空间周期性漏解，质点振动方向与波传播方向判反。",
-        "first": "先看横轴是时间还是位置，确认图像类型之后再读数，标出质点振动方向。"
-      }
+      "route": "knowledge://board/WL-B02"
     },
     {
       "id": "WL-B03",
@@ -416,28 +236,16 @@
       "count": 56,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/WL-B03",
-      "exam": {
-        "what": "考分子动理论、气体实验定律与热力学第一定律，选择题为主，多选题常考图像与做功判断。",
-        "how": "先确定气体状态参量并找出不变的量，再列相应定律方程，最后用做功与热传递符号判内能变化。",
-        "trap": "温度未换成开尔文，压强与体积关系用反，绝热与等温过程的条件混淆。",
-        "first": "先把各状态的压强、体积、温度列成表，标出其中不变的量，再选定律。"
-      }
+      "route": "knowledge://board/WL-B03"
     },
     {
       "id": "WL-B04",
       "subject": "物理",
       "title": "电磁学",
-      "count": 151,
+      "count": 152,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/WL-B04",
-      "exam": {
-        "what": "考电场磁场性质、电路分析与电磁感应，选择题覆盖概念，计算题多考带电粒子运动与导轨问题。",
-        "how": "先画场的方向或等效电路，再列力平衡、牛顿定律或法拉第定律，最后定方向并用能量守恒校验。",
-        "trap": "安培力与洛伦兹力方向判错，感应电流方向未用楞次定律复核，含源电路把路端电压当电动势。",
-        "first": "先标出磁场与电流的方向，用定则确定受力方向，再按方向的正负列方程。"
-      }
+      "route": "knowledge://board/WL-B04"
     },
     {
       "id": "WL-B05",
@@ -446,13 +254,7 @@
       "count": 17,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/WL-B05",
-      "exam": {
-        "what": "考折射定律、全反射与光的波动性，多为一道选择题，有时与几何作图结合考光路分析。",
-        "how": "先在界面处画法线与光路，再由折射率关系定量角，最后判断能否全反射并检查临界角条件。",
-        "trap": "全反射只发生在光密到光疏这一点记混，入射角与折射角对应错，条纹间距公式用错。",
-        "first": "先在界面处画出法线并标出入射角，再判断两侧介质哪边更密，定能否全反射。"
-      }
+      "route": "knowledge://board/WL-B05"
     },
     {
       "id": "WL-B06",
@@ -461,13 +263,7 @@
       "count": 91,
       "template": "concept",
       "status": "active",
-      "route": "knowledge://board/WL-B06",
-      "exam": {
-        "what": "考光电效应、原子能级与核反应方程，基本是一道五分选择题，题干多为图像或方程判断。",
-        "how": "先写光电方程或能级差关系，再用守恒核对核反应方程，最后判断选项是否与图像截距斜率一致。",
-        "trap": "遏止电压与最大初动能关系弄反，质量亏损算成质量数之差，核反应方程未配平电荷数。",
-        "first": "先写出本题涉及的守恒式或核反应方程，配平后再拿它逐项对照四个选项。"
-      }
+      "route": "knowledge://board/WL-B06"
     },
     {
       "id": "YW-B01",
@@ -476,13 +272,7 @@
       "count": 5,
       "template": "reading",
       "status": "active",
-      "route": "knowledge://board/YW-B01",
-      "exam": {
-        "what": "考信息筛选整合、论证分析与观点推断，三道选择题加两道简答，共约十九分，位于卷首。",
-        "how": "先读题干定位区间，再回原文比对概念与范围，最后按论证结构分点写简答并回扣文本。",
-        "trap": "把原文的可能改成必然、部分改成整体，选项因果倒置，简答只抄原文不作概括。",
-        "first": "先浏览各题题干圈出关键词与设问角度，再带着这些问题回原文逐段定位。"
-      }
+      "route": "knowledge://board/YW-B01"
     },
     {
       "id": "YW-B02",
@@ -491,13 +281,7 @@
       "count": 10,
       "template": "reading",
       "status": "active",
-      "route": "knowledge://board/YW-B02",
-      "exam": {
-        "what": "考小说散文的内容理解、手法鉴赏与意蕴探究，一道选择题加两道简答，共约十六分。",
-        "how": "先通读全文理清情节与情感线，再定位题干所指段落辨析手法，最后分点作答并引用原文词句支撑。",
-        "trap": "手法名称与作用不对应，答成内容复述，探究题只答一层意思不分角度。",
-        "first": "先读标题与结尾判断文体和情感基调，再逐段标出关键情节与转折。"
-      }
+      "route": "knowledge://board/YW-B02"
     },
     {
       "id": "YW-B03",
@@ -506,13 +290,7 @@
       "count": 8,
       "template": "reading",
       "status": "active",
-      "route": "knowledge://board/YW-B03",
-      "exam": {
-        "what": "考断句、文化常识、内容概括与翻译，四道题约二十分，两句翻译各占四分左右。",
-        "how": "先通读全文圈出人名地名与官职，再用语法切分断句，最后逐字对应翻译并补出省略成分。",
-        "trap": "断句只凭语感不看主谓，翻译漏掉词类活用与宾语前置，概括题张冠李戴。",
-        "first": "先看最后一题的内容概括选项摸清大意，再回头读原文逐句断句并标点。"
-      }
+      "route": "knowledge://board/YW-B03"
     },
     {
       "id": "YW-B04",
@@ -521,13 +299,7 @@
       "count": 9,
       "template": "reading",
       "status": "active",
-      "route": "knowledge://board/YW-B04",
-      "exam": {
-        "what": "考诗歌形象语言与技巧情感，一道选择题加一道简答，默写三句共六分，范围在课标推荐篇目。",
-        "how": "先读题目与注释定题材，再抓意象与关键词还原画面，最后按手法加分析加情感的结构作答。",
-        "trap": "默写写错同音字或添漏字，鉴赏只贴标签不结合诗句，情感判断脱离注释背景。",
-        "first": "先把三道默写题一次默完并检查错别字，再留时间做鉴赏的选择与简答。"
-      }
+      "route": "knowledge://board/YW-B04"
     },
     {
       "id": "YW-B05",
@@ -536,13 +308,7 @@
       "count": 7,
       "template": "method",
       "status": "active",
-      "route": "knowledge://board/YW-B05",
-      "exam": {
-        "what": "考成语病句、语句衔接与修辞改写，两道大题约二十分，常设情境化语段。",
-        "how": "先通读语段把握话题与逻辑，再逐句查搭配与语序，最后按字数句式要求改写并回读校验。",
-        "trap": "病句只改一处漏掉第二处，衔接题只看代词不看话题一致，改写超字数或改变原意。",
-        "first": "先数清题目对字数、句式的硬性要求，再动笔改写并回读检查通顺。"
-      }
+      "route": "knowledge://board/YW-B05"
     },
     {
       "id": "YW-B06",
@@ -551,13 +317,7 @@
       "count": 7,
       "template": "writing",
       "status": "active",
-      "route": "knowledge://board/YW-B06",
-      "exam": {
-        "what": "考材料作文的立意与论证，六十分，是语文分值最高的一题，要求自选角度自拟标题。",
-        "how": "先抓材料的核心矛盾与关键词，再确立一个可论证的观点，最后搭三层分论点并配例证与析理。",
-        "trap": "立意偏题或大而空，分论点重复同一层意思，通篇举例不作分析，套作痕迹明显。",
-        "first": "先用一句话写出材料在争什么，据此确定立场，再拟标题与三层提纲。"
-      }
+      "route": "knowledge://board/YW-B06"
     },
     {
       "id": "YY-B01",
@@ -566,13 +326,7 @@
       "count": 8,
       "template": "reading",
       "status": "active",
-      "route": "knowledge://board/YY-B01",
-      "exam": {
-        "what": "考对话与独白的信息获取，二十小题共三十分，前五题只读一遍，后十五题读两遍。",
-        "how": "先看题干与选项预测场景，再抓数字时间地点与转折词，最后按听到的先后核对选项差异。",
-        "trap": "被先出现的干扰数字带走，忽略but之后的更正信息，长对话漏听第二问对应段落。",
-        "first": "先利用读题时间圈出选项里的差异词，预判这段要听的信息类型与数字。"
-      }
+      "route": "knowledge://board/YY-B01"
     },
     {
       "id": "YY-B02",
@@ -581,13 +335,7 @@
       "count": 12,
       "template": "reading",
       "status": "active",
-      "route": "knowledge://board/YY-B02",
-      "exam": {
-        "what": "考细节理解、推理判断、主旨与词义猜测，四篇文章共约三十七分，是全卷占分最多的一题。",
-        "how": "先读题干定位段落，再用同义替换比对选项，最后回原文核对范围与程度词是否一致。",
-        "trap": "把原文未提的内容补成常识，绝对化选项未排除，主旨题选成某一细节。",
-        "first": "先扫读各段首尾句标出文章结构与话题，再按题干关键词定位细节句。"
-      }
+      "route": "knowledge://board/YY-B02"
     },
     {
       "id": "YY-B03",
@@ -596,13 +344,7 @@
       "count": 6,
       "template": "reading",
       "status": "active",
-      "route": "knowledge://board/YY-B03",
-      "exam": {
-        "what": "考语篇衔接与逻辑，五个空共十二分左右，选项里含两个干扰项，须按上下文匹配。",
-        "how": "先读首段定话题与结构，再看空前后句的代词与逻辑词，最后用排除法处理剩余两空。",
-        "trap": "只看单句不看段落主旨，代词指代对象找错，把总结句填进过渡位置。",
-        "first": "先把线索最明显的空填掉，剩下两空用排除法在剩余选项里逐个比对。"
-      }
+      "route": "knowledge://board/YY-B03"
     },
     {
       "id": "YY-B04",
@@ -611,13 +353,7 @@
       "count": 6,
       "template": "reading",
       "status": "active",
-      "route": "knowledge://board/YY-B04",
-      "exam": {
-        "what": "考语境中的词义辨析与逻辑连贯，十五小题共十五分，以记叙文为主，半数空靠上下文。",
-        "how": "先通读全文把握情节与情感走向，再逐空按上下文逻辑选词，最后回读检查前后是否一致。",
-        "trap": "只看本句不看上下文，忽略转折与因果连词，同义词辨析只凭中文意思。",
-        "first": "先跳过空格通读一遍全文，弄清人物关系与事件结局，再逐空动笔填。"
-      }
+      "route": "knowledge://board/YY-B04"
     },
     {
       "id": "YY-B05",
@@ -626,13 +362,7 @@
       "count": 10,
       "template": "method",
       "status": "active",
-      "route": "knowledge://board/YY-B05",
-      "exam": {
-        "what": "考词形变化、非谓语与从句引导词，十空共十五分，七空有提示词三空无提示。",
-        "how": "先判断空格在句中作什么成分，再决定词性或从句类型，最后检查时态语态与主谓一致。",
-        "trap": "有提示词只变词性不看形式，无提示词漏填介词或冠词，非谓语的主动被动判反。",
-        "first": "先通读全文定下时态基调，再逐空判断它在句中作什么成分、该填什么词性。"
-      }
+      "route": "knowledge://board/YY-B05"
     },
     {
       "id": "YY-B06",
@@ -641,13 +371,7 @@
       "count": 9,
       "template": "writing",
       "status": "active",
-      "route": "knowledge://board/YY-B06",
-      "exam": {
-        "what": "考书信通知等实用文体，十五分，要求八十词左右并写全题干给出的要点。",
-        "how": "先列要点清单定三段结构，再写开头目的句与主体要点句，最后检查格式称呼与字数。",
-        "trap": "漏掉题干要求的要点，格式缺称呼或落款，全篇简单句缺少连接词。",
-        "first": "先把题干给出的要点逐条编号，确认一个不漏，再按三段式动笔成文。"
-      }
+      "route": "knowledge://board/YY-B06"
     },
     {
       "id": "YY-B07",
@@ -656,13 +380,7 @@
       "count": 9,
       "template": "writing",
       "status": "active",
-      "route": "knowledge://board/YY-B07",
-      "exam": {
-        "what": "考续写两段故事，二十五分，要求与原文情节逻辑和人物性格衔接，并有两处画线句。",
-        "how": "先读原文找人物关系与伏笔，再为两段各定一个转折，最后用动作心理描写收尾并呼应开头。",
-        "trap": "另起炉灶脱离原文人物，两段之间没有推进，只叙事不描写导致语言分低。",
-        "first": "先圈出原文结尾的悬念与人物情绪，定下第一段解决哪个矛盾、第二段如何收。"
-      }
+      "route": "knowledge://board/YY-B07"
     },
     {
       "id": "YY-B08",
@@ -671,13 +389,7 @@
       "count": 15,
       "template": "method",
       "status": "active",
-      "route": "knowledge://board/YY-B08",
-      "exam": {
-        "what": "不单独设题，词汇与语法基础分散在语法填空、完形与写作中考查，直接影响语言准确性得分。",
-        "how": "先归类错题属于词法还是句法，再按固定搭配与结构排除，最后把易错点抄进自己的清单反复看。",
-        "trap": "凭语感不看句子结构，固定搭配记混，写作中时态与人称前后不一致。",
-        "first": "先标出句子的主干成分，确认空格处在什么位置，再判断该填什么词性。"
-      }
+      "route": "knowledge://board/YY-B08"
     }
   ]
 }

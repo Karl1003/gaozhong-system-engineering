@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-09T14:04:37.062Z",
+  "generatedAt": "2026-12-20T05:32:08.871Z",
   "indexes": {
     "boards": {
       "total": 43,
       "file": "indexes/board-index.json"
     },
     "tools": {
-      "total": 17,
+      "total": 22,
       "file": "indexes/tool-index.json"
     },
     "sections": {
@@ -22,7 +22,7 @@
   "methods": 18,
   "sourceCounts": {
     "boards": 43,
-    "tools": 17,
+    "tools": 22,
     "sections": 52,
     "tables": 64
   }

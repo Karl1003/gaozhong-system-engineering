@@ -1,8 +1,8 @@
 {
   "schema": "tool-index/v1",
   "generatedFrom": "content/toolbox/registry.json",
-  "updated": "2026-12-19",
-  "total": 22,
+  "updated": "2026-12-21",
+  "total": 21,
   "groups": [
     "entry",
     "lab",
@@ -13,16 +13,6 @@
     "ai"
   ],
   "tools": [
-    {
-      "id": "console",
-      "title": "控制台",
-      "group": "entry",
-      "status": "active",
-      "folds": 0,
-      "buttons": 97,
-      "tables": 0,
-      "route": "toolbox://tool/console"
-    },
     {
       "id": "lab-catalog",
       "title": "实验目录",
@@ -37,50 +27,50 @@
     },
     {
       "id": "lab-phy",
-      "title": "物理实验室",
+      "title": "物理演示",
       "group": "lab",
       "status": "active",
       "folds": 0,
       "buttons": 0,
       "tables": 0,
       "route": "toolbox://tool/lab-phy",
-      "embed": "zones/lab/物理实验室.html",
+      "embed": "zones/lab/物理演示.html",
       "desc": "斜面、弹簧、平抛、电路四套交互实验台"
     },
     {
       "id": "lab-chem",
-      "title": "化学实验室",
+      "title": "化学演示",
       "group": "lab",
       "status": "active",
       "folds": 0,
       "buttons": 0,
       "tables": 0,
       "route": "toolbox://tool/lab-chem",
-      "embed": "zones/lab/化学实验室.html",
+      "embed": "zones/lab/化学演示.html",
       "desc": "实验台、气体制取、溶液配制、滴定、天平与限量计算"
     },
     {
       "id": "lab-bio",
-      "title": "生物实验室",
+      "title": "生物演示",
       "group": "lab",
       "status": "active",
       "folds": 0,
       "buttons": 0,
       "tables": 0,
       "route": "toolbox://tool/lab-bio",
-      "embed": "zones/lab/生物实验室.html",
+      "embed": "zones/lab/生物演示.html",
       "desc": "显微镜结构与高倍镜操作交互实验"
     },
     {
       "id": "lab-model",
-      "title": "模型工具",
+      "title": "模型演示",
       "group": "lab",
       "status": "active",
       "folds": 0,
       "buttons": 0,
       "tables": 0,
       "route": "toolbox://tool/lab-model",
-      "embed": "zones/lab/模型工具.html",
+      "embed": "zones/lab/模型演示.html",
       "desc": "20 个模型图、分子构建器、16 个反应式与元素周期表"
     },
     {

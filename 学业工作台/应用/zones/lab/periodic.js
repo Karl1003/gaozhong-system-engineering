@@ -1,4 +1,4 @@
-/* 模型页 · 元素周期表视图（离线自包含；数据见 periodic-data.js） */
+
 (function(){
   'use strict';
   var DATA=window.PERIODIC_TABLE;
@@ -128,7 +128,7 @@
     var pos='第 '+e.p+' 周期 · '+e.gl+(e.b?' · '+e.b+' 区':'');
     var vals=(e.v&&e.v.length)?e.v.join('、'):'—';
     var shells=(e.sh||[]).map(function(n,i){ return (SHELL_NAMES[i]||('n'+(i+1)))+'层 '+n; }).join(' · ');
-    var melt=(e.mc==null?'—':e.mc+' °C'), boil=(e.bc==null?'—':e.bc+' °C');
+    var melt=(e.mc==null?'—':e.mc+' ℃'), boil=(e.bc==null?'—':e.bc+' ℃');
     var dens=(e.de?e.de+' g/cm³':'—');
     detailEl.innerHTML=''
       +'<div class="pt-dhead"><div class="pt-symbol" style="--c:'+cat.color+'">'+esc(e.s)+'</div>'

@@ -478,52 +478,52 @@
     {
       "id": "tool.lab-model",
       "kind": "tool",
-      "name": "模型工具",
+      "name": "模型演示",
       "role": "#toolbox",
-      "source": "应用/zones/lab/模型工具.html",
+      "source": "应用/zones/lab/模型演示.html",
       "style": "应用/styles/app-inline.css",
       "data": "content/indexes/tool-index.json",
       "acceptance": [
-        "zones/lab/模型工具.html 可打开",
+        "zones/lab/模型演示.html 可打开",
         "经 tool-index embed 字段在工作台内嵌"
       ]
     },
     {
       "id": "tool.lab-bio",
       "kind": "tool",
-      "name": "生物实验室",
+      "name": "生物演示",
       "role": "#toolbox",
-      "source": "应用/zones/lab/生物实验室.html",
+      "source": "应用/zones/lab/生物演示.html",
       "style": "应用/styles/app-inline.css",
       "data": "content/indexes/tool-index.json",
       "acceptance": [
-        "zones/lab/生物实验室.html 可打开",
+        "zones/lab/生物演示.html 可打开",
         "经 tool-index embed 字段在工作台内嵌"
       ]
     },
     {
       "id": "tool.lab-chem",
       "kind": "tool",
-      "name": "化学实验室",
+      "name": "化学演示",
       "role": "#toolbox",
-      "source": "应用/zones/lab/化学实验室.html",
+      "source": "应用/zones/lab/化学演示.html",
       "style": "应用/styles/app-inline.css",
       "data": "content/indexes/tool-index.json",
       "acceptance": [
-        "zones/lab/化学实验室.html 可打开",
+        "zones/lab/化学演示.html 可打开",
         "经 tool-index embed 字段在工作台内嵌"
       ]
     },
     {
       "id": "tool.lab-phy",
       "kind": "tool",
-      "name": "物理实验室",
+      "name": "物理演示",
       "role": "#toolbox",
-      "source": "应用/zones/lab/物理实验室.html",
+      "source": "应用/zones/lab/物理演示.html",
       "style": "应用/styles/app-inline.css",
       "data": "content/indexes/tool-index.json",
       "acceptance": [
-        "zones/lab/物理实验室.html 可打开",
+        "zones/lab/物理演示.html 可打开",
         "经 tool-index embed 字段在工作台内嵌"
       ]
     },
@@ -550,7 +550,7 @@
       "data": "应用/src/data.js",
       "acceptance": [
         "今日任务可增删改、开始计时与完成",
-        "总览面板可按住手柄即时拖动排序、点尺寸切换自适应/窄/半宽/整行、点版式切换默认/冷光/台账/苏式、收起成小条并自动重排",
+        "总览面板可按住手柄即时拖动排序、点尺寸切换自适应/窄/半宽/整行、点版式切换默认/轨道控制/台账/苏式、收起成小条并自动重排",
         "今日课表按天保存，可加课/沿用上次/勾完成，课间自动标出",
         "学习速记可记录、选学科类型、收录文件附件（类别/大小/文本摘录/下载）、标记处理、复制给 AI 与导出 JSON",
         "root 写入 data-wb-module/data-wb-slot"

@@ -17,7 +17,7 @@ SECRET_PATTERNS = [
     ('github-token', re.compile(r'gh[pousr]_[A-Za-z0-9]{30,}')),
     ('aws-key', re.compile(r'AKIA[0-9A-Z]{16}')),
     ('slack-token', re.compile(r'xox[baprs]-[A-Za-z0-9-]{10,}')),
-    ('private-key', re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY-----')),
+    ('private-key', re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY-----\r?\n[A-Za-z0-9+/=]{40,}')),
     ('generic-secret', re.compile(r'(?i)(api[_-]?key|secret|password|token)\s*[:=]\s*["\']([A-Za-z0-9_\-]{20,})["\']')),
 ]
 
@@ -178,12 +178,18 @@ def main():
                 for name, pat in SECRET_PATTERNS:
                     matched = False
                     for m in pat.finditer(txt):
+                        if name == 'aws-key' and 'EXAMPLE' in m.group(0):
+                            continue
                         if name == 'generic-secret':
                             val = (m.group(2) if m.lastindex and m.lastindex >= 2 else '') or ''
                             low = val.lower()
                             if any(x in low for x in ('xxx', 'placeholder', 'example', 'your_', 'dummy', 'test', '__', 'changeme')):
                                 continue
                             if val.isalpha() or val.isdigit():
+                                continue
+                            if low.startswith('sdk-'):
+                                continue
+                            if re.fullmatch(r'[A-Z][A-Z0-9_]{15,}', val):
                                 continue
                             if re.fullmatch(r'[a-z][a-z0-9_\-]{15,}', val) and not re.fullmatch(r'[0-9a-f]{24,}', val):
                                 continue

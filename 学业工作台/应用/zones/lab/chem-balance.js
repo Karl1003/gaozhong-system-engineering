@@ -127,31 +127,31 @@
     var cx=w/2, cy=h*0.28, beamL=Math.min(w*0.56,430), panDrop=Math.min(120,h*0.36);
     var a=st.angle;
     var e=eq(), r=evaluate();
-    /* 支柱与底座 */
+    
     ctx.save();
     ctx.fillStyle='#203044'; ctx.strokeStyle='#4a607a'; ctx.lineWidth=2;
     ctx.beginPath(); ctx.moveTo(cx-14,h-28); ctx.lineTo(cx+14,h-28); ctx.lineTo(cx+7,cy+12); ctx.lineTo(cx-7,cy+12); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(cx-78,h-26); ctx.lineTo(cx+78,h-26); ctx.lineTo(cx+62,h-46); ctx.lineTo(cx-62,h-46); ctx.closePath(); ctx.fill(); ctx.stroke();
-    /* 刻度弧 */
+    
     ctx.strokeStyle='rgba(139,155,176,.35)'; ctx.lineWidth=1.2;
     ctx.beginPath(); ctx.arc(cx,cy+2,54,Math.PI*0.35,Math.PI*0.65); ctx.stroke();
     for(var k=-3;k<=3;k++){
       var ang=Math.PI/2 + k*0.18;
       ctx.beginPath(); ctx.moveTo(cx+Math.cos(ang)*48,cy+2+Math.sin(ang)*48); ctx.lineTo(cx+Math.cos(ang)*58,cy+2+Math.sin(ang)*58); ctx.stroke();
     }
-    /* 横梁 */
+    
     var lx=cx-Math.cos(a)*beamL/2, ly=cy+Math.sin(a)*beamL/2;
     var rx=cx+Math.cos(a)*beamL/2, ry=cy-Math.sin(a)*beamL/2;
     var grad=ctx.createLinearGradient(lx,ly,rx,ry);
     grad.addColorStop(0,'#8fa7c0'); grad.addColorStop(.5,'#d6e2ee'); grad.addColorStop(1,'#8fa7c0');
     ctx.strokeStyle=grad; ctx.lineWidth=7; ctx.lineCap='round';
     ctx.beginPath(); ctx.moveTo(lx,ly); ctx.lineTo(rx,ry); ctx.stroke();
-    /* 支点 */
+    
     ctx.fillStyle='#d6e2ee'; ctx.beginPath(); ctx.arc(cx,cy,8,0,Math.PI*2); ctx.fill();
-    /* 指针 */
+    
     ctx.save(); ctx.translate(cx,cy); ctx.rotate(a); ctx.strokeStyle=r.balanced?'#4ecb8f':'#e0a84f'; ctx.lineWidth=2.4;
     ctx.beginPath(); ctx.moveTo(0,2); ctx.lineTo(0,62); ctx.stroke(); ctx.restore();
-    /* 两盘 */
+    
     function pan(px,py,side){
       var stringTop=py+2, panY=py+panDrop;
       ctx.strokeStyle='rgba(190,205,220,.6)'; ctx.lineWidth=1.4;
@@ -159,7 +159,7 @@
       ctx.fillStyle='rgba(32,48,68,.9)'; ctx.strokeStyle='#6c829a'; ctx.lineWidth=2;
       ctx.beginPath(); ctx.ellipse(px,panY,62,12,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
       ctx.fillStyle='rgba(63,182,168,.16)'; ctx.beginPath(); ctx.ellipse(px,panY-3,54,8,0,0,Math.PI*2); ctx.fill();
-      /* 盘上物质标签 */
+      
       var parts=[];
       e.species.forEach(function(s,i){ if(s.side===side){ var c=st.coeffs[i]||1; parts.push((c===1?'':c)+fmtFormula(s.f)); } });
       ctx.font='bold 13px "Microsoft YaHei"'; ctx.textAlign='center';
@@ -173,13 +173,13 @@
       ctx.textAlign='left';
     }
     pan(lx,ly,0); pan(rx,ry,1);
-    /* 状态提示 */
+    
     ctx.textAlign='center';
     ctx.font='bold 14px "Microsoft YaHei"';
     ctx.fillStyle=r.balanced&&r.reduced?'#4ecb8f':'rgba(230,237,243,.85)';
     var label=r.balanced&&r.reduced?'天平平衡 · 原子守恒':(r.balanced?'已配平，但系数需化为最简整数比':'天平倾斜 · 左右原子数不相等');
     ctx.fillText(label,cx,h-10);
-    /* 顶部说明 */
+    
     ctx.textAlign='left'; ctx.font='11px "Microsoft YaHei"'; ctx.fillStyle='rgba(139,155,176,.75)';
     ctx.fillText('左：反应物',16,20); ctx.textAlign='right'; ctx.fillText('右：生成物',w-16,20);
     ctx.restore();
@@ -269,5 +269,5 @@
   bind();
   resetCurrent();
   window.ChemBalance={draw:draw, reset:resetCurrent, demo:function(){ autoBalance(); }, onShow:function(){ sync(undefined); draw(); }};
-  if(location.hash==='#balance'){ /* lab-app handles subtab click */ }
+  if(location.hash==='#balance'){  }
 })();

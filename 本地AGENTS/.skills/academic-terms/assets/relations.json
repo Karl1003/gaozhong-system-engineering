@@ -1,0 +1,3432 @@
+{
+  "schema": "workbench/academic-relations/v1",
+  "generatedAt": "2026-12-19T04:06:21.877202+00:00",
+  "stats": {
+    "entries": 111,
+    "withSource": 67,
+    "crossSubject": 62,
+    "byKind": {
+      "set-relation": 16,
+      "set-operation": 4,
+      "set-notation": 1,
+      "logic-quantifier": 3,
+      "logic-connective": 4,
+      "logic-implication": 4,
+      "logic-notation": 2,
+      "relation": 20,
+      "geometry-relation": 5,
+      "geometry-notation": 6,
+      "unit-symbol": 2,
+      "notation": 10,
+      "operation": 16,
+      "chemistry-notation": 2,
+      "chemistry-relation": 1,
+      "enumeration": 10,
+      "note-shorthand": 5
+    },
+    "byStatus": {
+      "formal": 106,
+      "informal-shorthand": 5
+    }
+  },
+  "entries": [
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∈",
+      "phrases": [
+        "属于",
+        "元素属于集合"
+      ],
+      "kind": "set-relation",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "标准集合记号，读作「属于」",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 40,
+          "page": 9,
+          "snippet": "(belongto)集合A,记作a∈A;如果a不是"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 65,
+          "page": 46,
+          "snippet": "a2+b2≥2ab.一般地,∀a,b∈R,有"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 64,
+          "page": 69,
+          "snippet": "y=f(x),x∈A."
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∉",
+      "phrases": [
+        "不属于",
+        "元素不属于集合"
+      ],
+      "kind": "set-relation",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "标准集合记号，读作「不属于」",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 45,
+          "page": 10,
+          "snippet": "中的元素,就说a不属于集合A,记作a∉A.例如,若用A 表示前面例 (1"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/01-分类加法计数原理与分步乘法计数原理.md",
+          "line": 377,
+          "page": 18,
+          "snippet": "S1中,有2种可能(a1∈S1,a1∉S1);"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∋",
+      "phrases": [
+        "包含（集合包含元素）",
+        "含有元素"
+      ],
+      "kind": "set-relation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "A∋a 读作「集合 A 包含元素 a」，是 ∈ 的反向写法；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∌",
+      "phrases": [
+        "不包含（集合不包含元素）"
+      ],
+      "kind": "set-relation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "∋ 的否定写法；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⊆",
+      "phrases": [
+        "包含于",
+        "子集",
+        "含于",
+        "是…的子集"
+      ],
+      "kind": "set-relation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "B",
+      "note": "标准集合记号，读作「包含于」；教材 OCR 常丢字形，回看原页复核",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 173,
+          "page": 14,
+          "snippet": "A⊆B (或B⊇A), 读作 “A包含"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 347,
+          "page": 58,
+          "snippet": "x<10}.因为{x|2<x<10}⊆{x|0<x<12},因此当围成的"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 583,
+          "page": 84,
+          "snippet": ",设函数f(x)的定义域为D,区间I⊆D: 如果∀x1,x2∈I,当x1"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⊂",
+      "phrases": [
+        "真包含于",
+        "真子集",
+        "直线在平面内",
+        "平面经过直线"
+      ],
+      "kind": "set-relation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "B",
+      "note": "集合中作子集/真包含于记号（教材真子集另用 ⫋）；立体几何中 l⊂α 表示直线 l 在平面 α 内",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/11-空间点、直线、平面之间的位置关系.md",
+          "line": 55,
+          "page": 132,
+          "snippet": "l⊂α;否则,就说直线l不在平面α内,"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/12-空间直线、平面的平行.md",
+          "line": 186,
+          "page": 143,
+          "snippet": "a⊄α,b⊂α,且a∥b⇒a∥α."
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/13-空间直线、平面的垂直.md",
+          "line": 240,
+          "page": 157,
+          "snippet": "m⊂α,n⊂α,m∩n=P,l⊥m,l"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⊇",
+      "phrases": [
+        "包含",
+        "超集"
+      ],
+      "kind": "set-relation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "B",
+      "note": "标准集合记号，读作「包含」",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 173,
+          "page": 14,
+          "snippet": "A⊆B (或B⊇A), 读作 “A包含于B”(或"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/15-概率.md",
+          "line": 158,
+          "page": 239,
+          "snippet": "件A(或事件A包含于事件B),记作B⊇A(或A⊆"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⊃",
+      "phrases": [
+        "真包含"
+      ],
+      "kind": "set-relation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "标准集合记号，读作「真包含」；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⊊",
+      "phrases": [
+        "真包含于",
+        "严格子集"
+      ],
+      "kind": "set-relation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "严格子集记号，与 ⊂ 同义，国际通用写法；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⊋",
+      "phrases": [
+        "真包含",
+        "严格超集"
+      ],
+      "kind": "set-relation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "严格超集记号，与 ⊃ 同义，国际通用写法；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⊄",
+      "phrases": [
+        "不包含于",
+        "不是子集"
+      ],
+      "kind": "set-relation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "B",
+      "note": "⊆ 的否定",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/11-空间点、直线、平面之间的位置关系.md",
+          "line": 55,
+          "page": 132,
+          "snippet": "否则,就说直线l不在平面α内,记作l⊄α."
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/12-空间直线、平面的平行.md",
+          "line": 186,
+          "page": 143,
+          "snippet": "a⊄α,b⊂α,且a∥b⇒a∥α."
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/13-空间直线、平面的垂直.md",
+          "line": 613,
+          "page": 167,
+          "snippet": ",已知平面α⊥平面β,直线a⊥β,a⊄α,"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⫋",
+      "phrases": [
+        "真包含于",
+        "真子集"
+      ],
+      "kind": "set-relation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "B",
+      "note": "真子集记号（人教A版教材口径，同 ⊊）",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 190,
+          "page": 15,
+          "snippet": "A⫋B (或B⫌A), 读作 “A真包"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/05-复数.md",
+          "line": 73,
+          "page": 76,
+          "snippet": "然,实数集R是复数集C的真子集,即R⫋C."
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⫌",
+      "phrases": [
+        "真包含",
+        "真超集"
+      ],
+      "kind": "set-relation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "B",
+      "note": "真包含记号（人教A版教材口径，同 ⊋）",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 190,
+          "page": 15,
+          "snippet": "A⫋B (或B⫌A), 读作 “A真包含于B”(或"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/09-函数的应用-（二）.md",
+          "line": 113,
+          "page": 152,
+          "snippet": ".5,2.75)内.由于 (2,3)⫌(2.5,3)⫌(2.5,2.75"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⊅",
+      "phrases": [
+        "不包含（超集否定）"
+      ],
+      "kind": "set-relation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "⊇ 的否定；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⊈",
+      "phrases": [
+        "不包含于（含相等）"
+      ],
+      "kind": "set-relation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "⊆ 的否定（不子集）；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⊉",
+      "phrases": [
+        "不包含（含相等）"
+      ],
+      "kind": "set-relation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "⊇ 的否定；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∪",
+      "phrases": [
+        "并集",
+        "并"
+      ],
+      "kind": "set-operation",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "标准集合记号，读作「并」",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 251,
+          "page": 17,
+          "snippet": "的并集 (unionset),记作A∪B (读作 “A并B”),即"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 525,
+          "page": 62,
+          "snippet": "M∩N,M∪N."
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 147,
+          "page": 72,
+          "snippet": "3,且x≠-2}, 即[-3,-2)∪(-2,+∞)."
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∩",
+      "phrases": [
+        "交集",
+        "交"
+      ],
+      "kind": "set-operation",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "标准集合记号，读作「交」",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 281,
+          "page": 18,
+          "snippet": "tersectionset),记作A∩B (读作 “A交B”),即"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 525,
+          "page": 62,
+          "snippet": "M∩N,M∪N."
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 147,
+          "page": 72,
+          "snippet": "这个函数的定义域是 {x|x≥-3}∩{x|x≠-2}={x|x≥-3,"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∅",
+      "phrases": [
+        "空集"
+      ],
+      "kind": "set-notation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "B",
+      "note": "标准集合记号，读作「空集」；教材 OCR 常丢字形",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 192,
+          "page": 15,
+          "snippet": "set),记为∅,并规定:空集是任何集合的子集."
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 372,
+          "page": 58,
+          "snippet": "的解集 {x|x1<x<x2} ∅ ∅"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/09-函数的应用-（二）.md",
+          "line": 604,
+          "page": 167,
+          "snippet": "(C){y|12<y<1}  (D)∅"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∁",
+      "phrases": [
+        "补集",
+        "余集"
+      ],
+      "kind": "set-operation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "记作 ∁U A，读作「A 在 U 中的补集」；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∖",
+      "phrases": [
+        "差集",
+        "除去",
+        "减去集合"
+      ],
+      "kind": "set-operation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "差集 A∖B，读作「A 减 B」或「除去 B」；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∀",
+      "phrases": [
+        "任意",
+        "对任意",
+        "对所有"
+      ],
+      "kind": "logic-quantifier",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "全称量词「对任意」",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 637,
+          "page": 33,
+          "snippet": "quantifier),并用符号 “∀”表示.含有全称 量词的命题,叫做"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 65,
+          "page": 46,
+          "snippet": "于是就有a2+b2≥2ab.一般地,∀a,b∈R,有"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 583,
+          "page": 84,
+          "snippet": "x)的定义域为D,区间I⊆D: 如果∀x1,x2∈I,当x1<x2时,都"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∃",
+      "phrases": [
+        "存在",
+        "存在一个",
+        "至少有一个"
+      ],
+      "kind": "logic-quantifier",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "存在量词「存在」",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 667,
+          "page": 34,
+          "snippet": "quantifier),并用符号 “∃”表示.含有存在 量词的命题,叫做"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 674,
+          "page": 87,
+          "snippet": "∀x∈D,都有f(x)≤M; (2)∃x0∈D,使得f(x0)=M.那么"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/05-空间向量的应用.md",
+          "line": 193,
+          "page": 34,
+          "snippet": "l1∥l2⇔u1∥u2⇔∃λ∈R,使得u1=λu2."
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∄",
+      "phrases": [
+        "不存在"
+      ],
+      "kind": "logic-quantifier",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "存在量词的否定「不存在」；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "¬",
+      "phrases": [
+        "非",
+        "否定"
+      ],
+      "kind": "logic-connective",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "C",
+      "note": "逻辑否定「非 p」；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∧",
+      "phrases": [
+        "且",
+        "并且",
+        "合取"
+      ],
+      "kind": "logic-connective",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "C",
+      "note": "逻辑合取「p 且 q」；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∨",
+      "phrases": [
+        "或",
+        "或者",
+        "析取"
+      ],
+      "kind": "logic-connective",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "C",
+      "note": "逻辑析取「p 或 q」；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⊕",
+      "phrases": [
+        "异或",
+        "不重叠并"
+      ],
+      "kind": "logic-connective",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "逻辑异或；集合中表示对称差；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⇒",
+      "phrases": [
+        "推出",
+        "蕴含",
+        "所以",
+        "因此",
+        "充分条件"
+      ],
+      "kind": "logic-implication",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "p⇒q 读作「p 推出 q」；笔记中也可代替「所以/因此」；教材印刷体多用 ⇒，OCR 常写作 → 或丢失",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 421,
+          "page": 24,
+          "snippet": "p⇒q, 并且说,p是q的充分条件 ("
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 108,
+          "page": 48,
+          "snippet": "a>b,b>c⇒a>c.我们来证明性质2:"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/11-空间点、直线、平面之间的位置关系.md",
+          "line": 57,
+          "page": 132,
+          "snippet": "A∈l,B∈l,且A∈α,B∈α⇒l⊂α."
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⇐",
+      "phrases": [
+        "由…推出",
+        "被推出"
+      ],
+      "kind": "logic-implication",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "C",
+      "note": "⇒ 的反向，p⇐q 读作「p 由 q 推出」；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⇔",
+      "phrases": [
+        "等价于",
+        "当且仅当",
+        "充要条件"
+      ],
+      "kind": "logic-implication",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "p⇔q 读作「p 等价于 q」或「p 当且仅当 q」；OCR 常丢字形",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 509,
+          "page": 28,
+          "snippet": "p⇔q.此时,p既是q的充分条件,也是"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 28,
+          "page": 45,
+          "snippet": "a>b⇔a-b>0;"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/07-对数.md",
+          "line": 26,
+          "page": 129,
+          "snippet": "当a>0,a≠1时,ax=N⇔x=logaN.由指数与对数的这个"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "↔",
+      "phrases": [
+        "等价于",
+        "对应",
+        "双向",
+        "互为",
+        "相互"
+      ],
+      "kind": "logic-implication",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "C",
+      "note": "双向对应或等价；与 ⇔ 同义，书写更常用；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∵",
+      "phrases": [
+        "因为"
+      ],
+      "kind": "logic-notation",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "读作「因为」；跨学科笔记可代替「因为」",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/10-简单几何体的表面积与体积.md",
+          "line": 191,
+          "page": 126,
+          "snippet": "∵ V球=43πR3,V圆柱=πR2"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/12-空间直线、平面的平行.md",
+          "line": 66,
+          "page": 141,
+          "snippet": "∵ EH是△ABD的中位线,"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/13-空间直线、平面的垂直.md",
+          "line": 111,
+          "page": 154,
+          "snippet": "∵ ABCD-A1B1C1D1是正方"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∴",
+      "phrases": [
+        "所以",
+        "因此"
+      ],
+      "kind": "logic-notation",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "读作「所以」；跨学科笔记可代替「所以/因此」",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/10-简单几何体的表面积与体积.md",
+          "line": 192,
+          "page": 126,
+          "snippet": "∴ V球∶V圆柱=43πR3∶2πR"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/12-空间直线、平面的平行.md",
+          "line": 70,
+          "page": 141,
+          "snippet": "∴ EH∥BD,且EH=12BD."
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/13-空间直线、平面的垂直.md",
+          "line": 115,
+          "page": 155,
+          "snippet": "∴ BB1瓚DD1."
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "=",
+      "phrases": [
+        "等于",
+        "相等",
+        "就是"
+      ],
+      "kind": "relation",
+      "subjects": [
+        "通用",
+        "数学",
+        "物理",
+        "化学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "等号",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/00-前言与目录.md",
+          "line": 101,
+          "page": 6,
+          "snippet": "探究与发现 探究函数y=x+1x的图象与性质 92……"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 15,
+          "page": 8,
+          "snippet": "我们知道,方程x2=2在有理数范围内无解,但在实数范围"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 27,
+          "page": 45,
+          "snippet": "那么a>b;如果a-b等于0,那么a=b;如果a-b是负数, 那么a<b"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "≠",
+      "phrases": [
+        "不等于",
+        "不相等",
+        "不是"
+      ],
+      "kind": "relation",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "不等号",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 87,
+          "page": 11,
+          "snippet": "限循环小数都具有qp(p,q∈Z,p≠0)的形式,这些数组成有理数集,我"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 62,
+          "page": 46,
+          "snippet": "b (a≠b),那么正方形的边长为a2+b√"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 78,
+          "page": 70,
+          "snippet": "我们所熟悉的一次函数y=ax+b(a≠0)的定义域是R,值域也是R.对应"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "≈",
+      "phrases": [
+        "约等于",
+        "大约",
+        "近似于",
+        "差不多"
+      ],
+      "kind": "relation",
+      "subjects": [
+        "通用",
+        "数学",
+        "物理",
+        "化学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "约等号",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 523,
+          "page": 62,
+          "snippet": "中g≈10m/s2."
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 689,
+          "page": 87,
+          "snippet": "18-14.72 4×(-4.9) ≈29. 于是,烟花冲出后1.5s是"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/06-指数.md",
+          "line": 231,
+          "page": 119,
+          "snippet": "人次2001年游客人次=309278≈1.11,"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "≡",
+      "phrases": [
+        "恒等于",
+        "同余",
+        "全等",
+        "定义为"
+      ],
+      "kind": "relation",
+      "subjects": [
+        "通用",
+        "数学",
+        "化学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "恒等/同余记号；化学中也有三键用法，按语境区分",
+      "sources": [
+        {
+          "subject": "化学",
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/16-有机合成.md",
+          "line": 13,
+          "page": 90,
+          "snippet": "CH≡CH CH₂=CHCN CH₂=C"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "≢",
+      "phrases": [
+        "不恒等于",
+        "不同余"
+      ],
+      "kind": "relation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "≡ 的否定；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "≤",
+      "phrases": [
+        "小于或等于",
+        "不大于",
+        "小于等于"
+      ],
+      "kind": "relation",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "不等号「≤」",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 122,
+          "page": 12,
+          "snippet": "(4)若C={x∈N|1≤x≤10},则8   C,9.1"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/02-第二章.md",
+          "line": 38,
+          "page": 44,
+          "snippet": "就是v的大小不能超过40,于是0<v≤40."
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 193,
+          "page": 51,
+          "snippet": "√ab≤a+b2 , (1)"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "≥",
+      "phrases": [
+        "大于或等于",
+        "不小于",
+        "大于等于"
+      ],
+      "kind": "relation",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "不等号「≥」",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 142,
+          "page": 13,
+          "snippet": "(3)不等式3x≥4-2x的解集."
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/02-第二章.md",
+          "line": 39,
+          "page": 44,
+          "snippet": "对于 (2),由题意,得f≥2.5%, p≥2.3%.烅烄 烆"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 17,
+          "page": 45,
+          "snippet": "(8-x-2.50.1 ×0.2)x≥20. ① 求出不等式①的解集,就"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "<",
+      "phrases": [
+        "小于"
+      ],
+      "kind": "relation",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "小于号",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 68,
+          "page": 10,
+          "snippet": "(2)你能用列举法表示不等式x-7<3的解集吗?"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/02-第二章.md",
+          "line": 38,
+          "page": 44,
+          "snippet": "h”就是v的大小不能超过40,于是0<v≤40."
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 20,
+          "page": 45,
+          "snippet": "B.那 么,当点A在点B的左边时,a<b;当点A在点B的右边时,a>b."
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": ">",
+      "phrases": [
+        "大于"
+      ],
+      "kind": "relation",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "大于号",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 161,
+          "page": 14,
+          "snippet": "5=5,5<7,5>3,等等.两个集合之间是否也有类似"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/02-第二章.md",
+          "line": 40,
+          "page": 44,
+          "snippet": "ABC的三条边为a,b,c,则a+b>"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 20,
+          "page": 45,
+          "snippet": "时,a<b;当点A在点B的右边时,a>b."
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "≪",
+      "phrases": [
+        "远小于"
+      ],
+      "kind": "relation",
+      "subjects": [
+        "数学",
+        "物理"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "远小于记号；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "≫",
+      "phrases": [
+        "远大于"
+      ],
+      "kind": "relation",
+      "subjects": [
+        "数学",
+        "物理"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "远大于记号；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "±",
+      "phrases": [
+        "正负",
+        "正或负",
+        "加减",
+        "误差"
+      ],
+      "kind": "relation",
+      "subjects": [
+        "通用",
+        "数学",
+        "物理",
+        "化学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "正负号；误差或两解写法",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 96,
+          "page": 47,
+          "snippet": "a=c; 性质3 如果a=b,那么a±c=b±c; 性质4 如果a=b,"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/06-指数.md",
+          "line": 22,
+          "page": 111,
+          "snippet": "2=a,那么x叫做a的平方根.例如,±2就是4的平方根.如果x3=a,那"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/14-三角函数的图象与性质.md",
+          "line": 19,
+          "page": 203,
+          "snippet": "sin(x±2π)=sinx,cos(x±2π"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∓",
+      "phrases": [
+        "负正",
+        "反号"
+      ],
+      "kind": "relation",
+      "subjects": [
+        "数学",
+        "物理"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "与 ± 相反的下号（如 ∓）；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∝",
+      "phrases": [
+        "正比于",
+        "正比",
+        "成正比",
+        "与…成正比"
+      ],
+      "kind": "relation",
+      "subjects": [
+        "通用",
+        "数学",
+        "物理"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "正比记号 y∝x",
+      "sources": [
+        {
+          "subject": "物理",
+          "file": "学业工作台/料/教材资产/markdown/物理/04-匀变速直线运动的研究.md",
+          "line": 503,
+          "page": 56,
+          "snippet": "而且速度随时间的变化是均匀的，即 v∝t，它通过的位移就与所用时间的二次"
+        },
+        {
+          "subject": "物理",
+          "file": "学业工作台/料/教材资产/markdown/物理/06-运动和力的关系.md",
+          "line": 353,
+          "page": 100,
+          "snippet": "ma ∝"
+        },
+        {
+          "subject": "物理",
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/01-静电场及其应用.md",
+          "line": 145,
+          "page": 12,
+          "snippet": "F ∝ r₂"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∶",
+      "phrases": [
+        "比",
+        "比例",
+        "比号"
+      ],
+      "kind": "relation",
+      "subjects": [
+        "数学",
+        "化学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "B",
+      "note": "比号 a∶b；化学式比例中也常用",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/04-平面向量的应用.md",
+          "line": 1291,
+          "page": 72,
+          "snippet": "心分每条中线为1∶2的两条线段,即三角形的重心是中线"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/10-简单几何体的表面积与体积.md",
+          "line": 192,
+          "page": 126,
+          "snippet": "∴ V球∶V圆柱=43πR3∶2πR3=23"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/14-统计.md",
+          "line": 1600,
+          "page": 225,
+          "snippet": "际上,“大师”就是2016年3月以4∶1的总比分战胜围棋世界冠军李世石九"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∼",
+      "phrases": [
+        "等价于",
+        "相似于",
+        "服从分布"
+      ],
+      "kind": "relation",
+      "subjects": [
+        "数学",
+        "物理"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "等价关系或渐变等价；概率统计中「服从分布」也常用 ∼；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "≃",
+      "phrases": [
+        "约等于",
+        "渐近等于"
+      ],
+      "kind": "relation",
+      "subjects": [
+        "数学",
+        "物理"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "渐近或近似相等；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "≅",
+      "phrases": [
+        "同构于",
+        "全等于"
+      ],
+      "kind": "relation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "同构/全等记号；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∽",
+      "phrases": [
+        "相似于",
+        "相似"
+      ],
+      "kind": "geometry-relation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "B",
+      "note": "相似记号 △ABC∽△DEF",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 216,
+          "page": 52,
+          "snippet": "如图2.2-1,可证△ACD ∽△DCB,因而CD=√ab.由于C"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/13-三角函数的概念.md",
+          "line": 77,
+          "page": 186,
+          "snippet": "分析:观察图5.2-5,由△OMP∽△OM0P0,根据三角 函数的定义"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "≌",
+      "phrases": [
+        "全等于",
+        "全等"
+      ],
+      "kind": "geometry-relation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "B",
+      "note": "全等记号；另有 ≅ 写法",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/12-空间直线、平面的平行.md",
+          "line": 116,
+          "page": 142,
+          "snippet": "∴ △ADE≌△A′D′E′."
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∥",
+      "phrases": [
+        "平行于",
+        "平行"
+      ],
+      "kind": "geometry-relation",
+      "subjects": [
+        "数学",
+        "物理"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "B",
+      "note": "平行记号 a∥b；OCR 常与「//」混写",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 417,
+          "page": 24,
+          "snippet": "内两条直线a和b均垂直于直线l,则a∥b."
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/17-三角函数的应用.md",
+          "line": 468,
+          "page": 263,
+          "snippet": "25.如图,已知直线l1∥l2,A是l1,l2之间的一定点,"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/01-平面向量及其应用.md",
+          "line": 98,
+          "page": 10,
+          "snippet": "向量a与b平行,记作a∥b."
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∦",
+      "phrases": [
+        "不平行于",
+        "不平行"
+      ],
+      "kind": "geometry-relation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "平行记号的否定；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⊥",
+      "phrases": [
+        "垂直于",
+        "垂直",
+        "正交"
+      ],
+      "kind": "geometry-relation",
+      "subjects": [
+        "数学",
+        "物理"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "B",
+      "note": "垂直记号 a⊥b",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 536,
+          "page": 29,
+          "snippet": "(p⇒q):如图1.4-2,作OP⊥l于点P,则"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/17-三角函数的应用.md",
+          "line": 469,
+          "page": 263,
+          "snippet": "B是直线l2上一动点,作AC⊥AB,且使AC与直线l1交于点C."
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/02-平面向量的运算.md",
+          "line": 577,
+          "page": 24,
+          "snippet": "夹角是π2,我们说a与b垂直,记作a⊥b."
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∠",
+      "phrases": [
+        "角"
+      ],
+      "kind": "geometry-notation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "B",
+      "note": "角记号 ∠ABC",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 496,
+          "page": 27,
+          "snippet": ",直线a与b被直线l所截,分别得到了∠1,∠2,∠3和∠4.请根 据这些"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/12-任意角和弧度制.md",
+          "line": 33,
+          "page": 175,
+          "snippet": "α”或 “∠α”可以简记成 “α”.我们规定,"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/13-三角函数的概念.md",
+          "line": 63,
+          "page": 185,
+          "snippet": "解:在直角坐标系中,作∠AOB=5π3 (图5.2-3)."
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "△",
+      "phrases": [
+        "三角形",
+        "加热"
+      ],
+      "kind": "geometry-notation",
+      "subjects": [
+        "通用",
+        "数学",
+        "化学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "数学作三角形记号 △ABC；化学作「加热」条件；按语境区分",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 537,
+          "page": 29,
+          "snippet": "点Q (异于点P),连接OQ.在Rt△OPQ中,OQ>OP=r.所以,"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/02-第二章.md",
+          "line": 40,
+          "page": 44,
+          "snippet": "对于 (3),设△ABC的三条边为a,b,c,则a+"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 216,
+          "page": 52,
+          "snippet": "如图2.2-1,可证△ACD ∽△DCB,因而CD=√a"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⊙",
+      "phrases": [
+        "圆",
+        "以…为圆心的圆"
+      ],
+      "kind": "geometry-notation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "B",
+      "note": "圆记号 ⊙O",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 494,
+          "page": 27,
+          "snippet": "(1)若直线l与⊙O有且仅有一个交点,则l为⊙O的一"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/12-任意角和弧度制.md",
+          "line": 22,
+          "page": 175,
+          "snippet": "⊙O上的点P 以A 为起点做逆时针方"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/13-三角函数的概念.md",
+          "line": 22,
+          "page": 184,
+          "snippet": "如图5.2-1,单位圆⊙O 上的点P 以A 为起点做逆时"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "▱",
+      "phrases": [
+        "平行四边形"
+      ],
+      "kind": "geometry-notation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "B",
+      "note": "平行四边形记号 ▱ABCD",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/01-平面向量及其应用.md",
+          "line": 217,
+          "page": 12,
+          "snippet": "2.如图,点O是▱ABCD的对角线的交点,且OA→"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/02-平面向量的运算.md",
+          "line": 73,
+          "page": 15,
+          "snippet": "b,以OA,OB为邻边作▱OACB,则以O为起点的向量"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/03-平面向量基本定理及坐标表示.md",
+          "line": 367,
+          "page": 37,
+          "snippet": "例5 如图6.3-13,已知▱ABCD的三个顶点A,B,C的坐标"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "□",
+      "phrases": [
+        "四边形",
+        "正方形"
+      ],
+      "kind": "geometry-notation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "四边形/矩形记号，按教材口径标注；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⌒",
+      "phrases": [
+        "弧",
+        "圆弧"
+      ],
+      "kind": "geometry-notation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "弧记号 ⌒AB；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "°",
+      "phrases": [
+        "度"
+      ],
+      "kind": "unit-symbol",
+      "subjects": [
+        "通用",
+        "数学",
+        "物理",
+        "化学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "角度或温度单位符号",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 681,
+          "page": 35,
+          "snippet": "(1)每个四边形的内角和都是360°;"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 539,
+          "page": 62,
+          "snippet": "气象部门预报,在距离某码头南偏东45°方向600km"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/07-对数.md",
+          "line": 175,
+          "page": 135,
+          "snippet": "然对数的底.利用对数,纳皮尔制作了0°~90°每隔1′的八位三角函 数表"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "′",
+      "phrases": [
+        "分",
+        "导数",
+        "角分"
+      ],
+      "kind": "notation",
+      "subjects": [
+        "数学",
+        "物理"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "B",
+      "note": "角的分或导数撇号",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/07-对数.md",
+          "line": 175,
+          "page": 135,
+          "snippet": "对数,纳皮尔制作了0°~90°每隔1′的八位三角函 数表,但是这种方法不"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/12-任意角和弧度制.md",
+          "line": 30,
+          "page": 175,
+          "snippet": "这样,OA绕点O 旋 转所成的角与O′B绕点O′旋转所成的角就会有不同的"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/13-三角函数的概念.md",
+          "line": 160,
+          "page": 188,
+          "snippet": "函数值: (1)sin1480°10′(精确到0.001);"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "″",
+      "phrases": [
+        "秒",
+        "二阶导",
+        "同上"
+      ],
+      "kind": "notation",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "角的秒、二阶导撇号；笔记中可作「同上」记号",
+      "sources": [
+        {
+          "subject": "化学",
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/22-蛋白质.md",
+          "line": 62,
+          "page": 118,
+          "snippet": "R R′ R″ R′″"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "√",
+      "phrases": [
+        "根号",
+        "算术平方根",
+        "平方根"
+      ],
+      "kind": "operation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "B",
+      "note": "根号记号",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 94,
+          "page": 11,
+          "snippet": "方程x2-2=0有两个实数根√2,-√2,因此,用列举法表示为"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 62,
+          "page": 46,
+          "snippet": "a≠b),那么正方形的边长为a2+b√ 2.这样,4个直角三角形 的面积"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 122,
+          "page": 71,
+          "snippet": "情境,使其中的变量关系能用解析式y=√x来描述."
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∛",
+      "phrases": [
+        "立方根"
+      ],
+      "kind": "operation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "立方根记号；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "+",
+      "phrases": [
+        "加",
+        "加上",
+        "正"
+      ],
+      "kind": "operation",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "加号/正号",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/00-前言与目录.md",
+          "line": 101,
+          "page": 6,
+          "snippet": "探究与发现 探究函数y=x+1x的图象与性质 92……"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 33,
+          "page": 9,
+          "snippet": "(5)方程x2-3x+2=0的所有实数根;"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/02-第二章.md",
+          "line": 40,
+          "page": 44,
+          "snippet": "设△ABC的三条边为a,b,c,则a+b>"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "−",
+      "phrases": [
+        "减",
+        "减去",
+        "负"
+      ],
+      "kind": "operation",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "减号/负号",
+      "sources": [
+        {
+          "subject": "物理",
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/03-电路及其应用.md",
+          "line": 486,
+          "page": 72,
+          "snippet": "−"
+        },
+        {
+          "subject": "物理",
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/02-动量守恒定律.md",
+          "line": 391,
+          "page": 25,
+          "snippet": "ᾎ⯛−"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "×",
+      "phrases": [
+        "乘号",
+        "乘以",
+        "叉乘",
+        "外积"
+      ],
+      "kind": "operation",
+      "subjects": [
+        "通用",
+        "数学",
+        "物理",
+        "化学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "乘法/叉乘符号",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 439,
+          "page": 25,
+          "snippet": "(6)√2为无理数,但√2×√2=2为有理数,p⇒/q,所 以"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 15,
+          "page": 45,
+          "snippet": "销售总收入为(8-x-2.50.1 ×0.2)x万元.于是,"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 42,
+          "page": 68,
+          "snippet": "系数r(r=食物支出金额总支出金额 ×"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "÷",
+      "phrases": [
+        "除",
+        "除以"
+      ],
+      "kind": "operation",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "除号",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/06-指数.md",
+          "line": 91,
+          "page": 114,
+          "snippet": "3b 12)(-6a 12b 13)÷(-3a 16b 56);"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/07-对数.md",
+          "line": 70,
+          "page": 131,
+          "snippet": "样地,同学们可以仿照上述过程,由am÷an=am-n和 (am)n=am"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/05-复数.md",
+          "line": 437,
+          "page": 85,
+          "snippet": "(a+bi)÷(c+di)=ac+bd"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "·",
+      "phrases": [
+        "点乘",
+        "乘号",
+        "结晶水",
+        "中点"
+      ],
+      "kind": "operation",
+      "subjects": [
+        "通用",
+        "数学",
+        "物理",
+        "化学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "点乘 a·b；化学表示结晶水 CuSO4·5H2O；几何表示中点",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 142,
+          "page": 49,
+          "snippet": "于是 a·1ab>b·1ab,"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 1291,
+          "page": 108,
+          "snippet": ".某地区上年度电价为0.8元/(kW·h),年用电量为akW·h,本年度"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/06-指数.md",
+          "line": 85,
+          "page": 113,
+          "snippet": "(1)a2·3a√2;      (2) a3"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∑",
+      "phrases": [
+        "求和",
+        "求和符号",
+        "连加"
+      ],
+      "kind": "operation",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "求和记号，也写作 Σ",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/14-统计.md",
+          "line": 150,
+          "page": 185,
+          "snippet": "∑为求和符号,读音"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/15-概率.md",
+          "line": 1331,
+          "page": 272,
+          "snippet": "为基本事件,那么∑^n"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/05-条件概率与全概率公式.md",
+          "line": 225,
+          "page": 54,
+          "snippet": "P(B)=∑^n"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∏",
+      "phrases": [
+        "求积",
+        "连乘",
+        "求积符号"
+      ],
+      "kind": "operation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "B",
+      "note": "连乘记号，也写作 Π",
+      "sources": [
+        {
+          "subject": "物理",
+          "file": "学业工作台/料/教材资产/markdown/物理/03-运动的描述.md",
+          "line": 389,
+          "page": 30,
+          "snippet": "䊲ฝ∏ 䓽ߕ᫦ा"
+        },
+        {
+          "subject": "物理",
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第一册/03-机械波.md",
+          "line": 134,
+          "page": 74,
+          "snippet": "∏"
+        },
+        {
+          "subject": "化学",
+          "file": "学业工作台/料/教材资产/markdown/化学/01-绪言.md",
+          "line": 20,
+          "page": 7,
+          "snippet": "∏Ͷ㕠"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∫",
+      "phrases": [
+        "积分",
+        "积分符号"
+      ],
+      "kind": "operation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "积分记号；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∮",
+      "phrases": [
+        "环积分",
+        "闭合曲线积分"
+      ],
+      "kind": "operation",
+      "subjects": [
+        "数学",
+        "物理"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "闭合曲线积分记号；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∞",
+      "phrases": [
+        "无穷大",
+        "无穷",
+        "趋于无穷"
+      ],
+      "kind": "operation",
+      "subjects": [
+        "通用",
+        "数学",
+        "物理"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "无穷记号",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 130,
+          "page": 71,
+          "snippet": "实数集R可以用区间表示为(-∞,+∞),“∞”读作 “无穷大”,"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/06-指数.md",
+          "line": 250,
+          "page": 120,
+          "snippet": "y=1.11x(x∈[0,+∞)). ①这是一个函数,其中指数x"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/08-对数函数.md",
+          "line": 32,
+          "page": 137,
+          "snippet": "log573012√y,在 [0,+∞)上 都有唯一确定的数x和它对应,"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "Δ",
+      "phrases": [
+        "变化量",
+        "增量",
+        "改变量",
+        "加热",
+        "变化"
+      ],
+      "kind": "notation",
+      "subjects": [
+        "通用",
+        "物理",
+        "化学",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "物理读「变化量」；化学反应条件读「加热」；数学读「增量」",
+      "sources": [
+        {
+          "subject": "物理",
+          "file": "学业工作台/料/教材资产/markdown/物理/03-运动的描述.md",
+          "line": 109,
+          "page": 22,
+          "snippet": "由于常用Δx表示坐标之差，所以在研究直线运动"
+        },
+        {
+          "subject": "物理",
+          "file": "学业工作台/料/教材资产/markdown/物理/04-匀变速直线运动的研究.md",
+          "line": 101,
+          "page": 44,
+          "snippet": "Δ"
+        },
+        {
+          "subject": "物理",
+          "file": "学业工作台/料/教材资产/markdown/物理/06-运动和力的关系.md",
+          "line": 491,
+          "page": 104,
+          "snippet": "v ＝ Δt Δx"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∂",
+      "phrases": [
+        "偏导数",
+        "偏导"
+      ],
+      "kind": "operation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "B",
+      "note": "偏导数记号 ∂f/∂x",
+      "sources": [
+        {
+          "subject": "化学",
+          "file": "学业工作台/料/教材资产/markdown/化学/01-绪言.md",
+          "line": 49,
+          "page": 7,
+          "snippet": "∂పࡃ႓უ"
+        },
+        {
+          "subject": "化学",
+          "file": "学业工作台/料/教材资产/markdown/化学/必修第二册/10-化学反应的速率与限度.md",
+          "line": 265,
+          "page": 56,
+          "snippet": "丌⩕᫦∂喟ᐭ㶸ࢠज丌⩕喑ߍ☚丌⩕ᰡҠ喑"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "∇",
+      "phrases": [
+        "梯度",
+        "梯度算子",
+        "哈密顿算子"
+      ],
+      "kind": "operation",
+      "subjects": [
+        "数学",
+        "物理"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "梯度算子；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "| |",
+      "phrases": [
+        "绝对值",
+        "模",
+        "行列式"
+      ],
+      "kind": "operation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "绝对值或模，如 |x|、|z|；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "‖ ‖",
+      "phrases": [
+        "范数",
+        "模长"
+      ],
+      "kind": "operation",
+      "subjects": [
+        "数学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "范数或模长记号；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "%",
+      "phrases": [
+        "百分号",
+        "百分之"
+      ],
+      "kind": "notation",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "百分号",
+      "sources": [
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/必修下册/06-信息时代的语文生活.md",
+          "line": 107,
+          "page": 82,
+          "snippet": "56 亿，互联网普及率达到 51.7%，超过全球平均水平 3.1 个百分"
+        },
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/选择性必修上册/01-第一单元.md",
+          "line": 437,
+          "page": 34,
+          "snippet": "78 120 例，治愈率超过 94%。"
+        },
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/选择性必修上册/04-逻辑的力量.md",
+          "line": 53,
+          "page": 100,
+          "snippet": "欢和较喜欢京剧的只占被调查人数的14%”，这是以偏概全；……它们都违背了"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "‰",
+      "phrases": [
+        "千分号",
+        "千分之"
+      ],
+      "kind": "notation",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "千分号",
+      "sources": [
+        {
+          "subject": "生物学",
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/16-免疫失调.md",
+          "line": 15,
+          "page": 88,
+          "snippet": "于年轻女性，我国的发病率约为0.75‰。系统性红斑狼疮的病因至今尚未完全"
+        },
+        {
+          "subject": "生物学",
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修2-生物与环境/02-种群的数量特征.md",
+          "line": 55,
+          "page": 12,
+          "snippet": "国大陆人口在这一年的出生率约为 12‰。死亡率是指在单位时间内死亡的个体"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "℃",
+      "phrases": [
+        "摄氏度",
+        "℃"
+      ],
+      "kind": "unit-symbol",
+      "subjects": [
+        "物理",
+        "化学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "B",
+      "note": "摄氏温度单位",
+      "sources": [
+        {
+          "subject": "物理",
+          "file": "学业工作台/料/教材资产/markdown/物理/06-运动和力的关系.md",
+          "line": 1127,
+          "page": 127,
+          "snippet": "排除干扰，“天线”置于－ 270 ℃ 左右的超低温环境中。当时参加工作"
+        },
+        {
+          "subject": "物理",
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/03-电路及其应用.md",
+          "line": 228,
+          "page": 64,
+          "snippet": "表   几种导体材料在 20 ℃ 时的电阻率 ①"
+        },
+        {
+          "subject": "物理",
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/05-电能-能量守恒定律.md",
+          "line": 592,
+          "page": 105,
+          "snippet": "加热装置把 2 kg 的水从 20 ℃ 加热到 100 ℃，用了 10"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "→",
+      "phrases": [
+        "推出",
+        "趋于",
+        "映射到",
+        "转化为",
+        "生成",
+        "导致",
+        "变成"
+      ],
+      "kind": "relation",
+      "subjects": [
+        "通用",
+        "数学",
+        "化学",
+        "物理",
+        "生物学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "数学读「趋于/映射到」；化学读「生成」；生物学读「变成」；笔记中可作「导致/变为」",
+      "sources": [
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 63,
+          "page": 69,
+          "snippet": "一确定的数y和它对应,那么就称f:A→B为从 集合A到集合B的一个函数"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/14-三角函数的图象与性质.md",
+          "line": 339,
+          "page": 215,
+          "snippet": "1→0→-1→0→1… 的规律连续地、"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/01-平面向量及其应用.md",
+          "line": 56,
+          "page": 10,
+          "snippet": "A为起点、B为终点的有向线段记作AB→"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "←",
+      "phrases": [
+        "由…来",
+        "反向推出",
+        "反向"
+      ],
+      "kind": "relation",
+      "subjects": [
+        "通用",
+        "数学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "C",
+      "note": "反向箭头；笔记中可作「来自/反向」；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "↑",
+      "phrases": [
+        "生成气体",
+        "气体逸出",
+        "上升",
+        "增加",
+        "提高"
+      ],
+      "kind": "chemistry-notation",
+      "subjects": [
+        "通用",
+        "化学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "化学方程式读「生成气体」；笔记中作「上升/增加/提高」",
+      "sources": [
+        {
+          "subject": "化学",
+          "file": "学业工作台/料/教材资产/markdown/化学/04-离子反应.md",
+          "line": 211,
+          "page": 24,
+          "snippet": "+ H2 ↑"
+        },
+        {
+          "subject": "化学",
+          "file": "学业工作台/料/教材资产/markdown/化学/05-氧化还原反应.md",
+          "line": 165,
+          "page": 32,
+          "snippet": "HCl = CaCl₂ + CO₂ ↑ + H₂O"
+        },
+        {
+          "subject": "化学",
+          "file": "学业工作台/料/教材资产/markdown/化学/06-整理与提升.md",
+          "line": 113,
+          "page": 36,
+          "snippet": "3 + 3C = K₂S + N2 ↑ + 3CO2 ↑"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "↓",
+      "phrases": [
+        "生成沉淀",
+        "沉淀析出",
+        "下降",
+        "减少",
+        "降低"
+      ],
+      "kind": "chemistry-notation",
+      "subjects": [
+        "通用",
+        "化学"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "化学方程式读「生成沉淀」；笔记中作「下降/减少/降低」",
+      "sources": [
+        {
+          "subject": "化学",
+          "file": "学业工作台/料/教材资产/markdown/化学/04-离子反应.md",
+          "line": 152,
+          "page": 23,
+          "snippet": "l₂ = 2NaCl + BaSO₄↓"
+        },
+        {
+          "subject": "化学",
+          "file": "学业工作台/料/教材资产/markdown/化学/05-氧化还原反应.md",
+          "line": 203,
+          "page": 33,
+          "snippet": "+ H₂S = 2H2O + S ↓"
+        },
+        {
+          "subject": "化学",
+          "file": "学业工作台/料/教材资产/markdown/化学/06-整理与提升.md",
+          "line": 65,
+          "page": 35,
+          "snippet": "= BaSO₄ ↓"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⇌",
+      "phrases": [
+        "可逆反应",
+        "可逆"
+      ],
+      "kind": "chemistry-relation",
+      "subjects": [
+        "化学"
+      ],
+      "crossSubject": false,
+      "status": "formal",
+      "confidence": "C",
+      "note": "化学方程式可逆号 ⇌；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "①",
+      "phrases": [
+        "一",
+        "第一",
+        "第一点",
+        "序号1"
+      ],
+      "kind": "enumeration",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "圈号序号，①–⑳ 代替「一二三…」用于分条笔记",
+      "sources": [
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/06-单元学习任务.md",
+          "line": 80,
+          "page": 80,
+          "snippet": "① 家乡文化遗产保护传承情况调查"
+        },
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/12-词语积累与词语解释.md",
+          "line": 30,
+          "page": 133,
+          "snippet": "①全班分成若干小组，梳理所学成语，以"
+        },
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/必修下册/01-第一单元.md",
+          "line": 782,
+          "page": 26,
+          "snippet": "，把观点的若一词多义实  词义 项 ①"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "②",
+      "phrases": [
+        "二",
+        "第二",
+        "第二点",
+        "序号2"
+      ],
+      "kind": "enumeration",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "圈号序号，用法同 ①",
+      "sources": [
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/06-单元学习任务.md",
+          "line": 81,
+          "page": 80,
+          "snippet": "② 家乡群众性业余文化活动调查"
+        },
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/08-第六单元.md",
+          "line": 442,
+          "page": 107,
+          "snippet": "②〔西蒙娜·德·波伏瓦（1908—1"
+        },
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/12-词语积累与词语解释.md",
+          "line": 31,
+          "page": 133,
+          "snippet": "②成语深植于中华民族的文化土壤，包含"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "③",
+      "phrases": [
+        "三",
+        "第三",
+        "第三点",
+        "序号3"
+      ],
+      "kind": "enumeration",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "圈号序号，用法同 ①",
+      "sources": [
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/06-单元学习任务.md",
+          "line": 82,
+          "page": 80,
+          "snippet": "③ 家乡图书室藏书与借阅情况调查"
+        },
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/12-词语积累与词语解释.md",
+          "line": 45,
+          "page": 134,
+          "snippet": "③自富阳至桐庐一百许里，奇山异水，天"
+        },
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/必修下册/01-第一单元.md",
+          "line": 786,
+          "page": 26,
+          "snippet": "义 项 ③"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "④",
+      "phrases": [
+        "四",
+        "第四",
+        "第四点",
+        "序号4"
+      ],
+      "kind": "enumeration",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "圈号序号，用法同 ①",
+      "sources": [
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/06-单元学习任务.md",
+          "line": 83,
+          "page": 80,
+          "snippet": "④ 家乡商家招牌体现的商业文化调查"
+        },
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/12-词语积累与词语解释.md",
+          "line": 46,
+          "page": 134,
+          "snippet": "④至于夏水襄陵，沿溯阻绝。（郦道元《"
+        },
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/必修下册/01-第一单元.md",
+          "line": 788,
+          "page": 26,
+          "snippet": "义 项 ④"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⑤",
+      "phrases": [
+        "五",
+        "第五",
+        "第五点",
+        "序号5"
+      ],
+      "kind": "enumeration",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "圈号序号，用法同 ①",
+      "sources": [
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/06-单元学习任务.md",
+          "line": 84,
+          "page": 80,
+          "snippet": "⑤ 家乡文化习俗、生活方式的变化调查"
+        },
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/12-词语积累与词语解释.md",
+          "line": 47,
+          "page": 134,
+          "snippet": "⑤会当凌绝顶，一览众山小。（杜甫《望"
+        },
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/选择性必修上册/04-逻辑的力量.md",
+          "line": 45,
+          "page": 100,
+          "snippet": "⑤  在法国某地，一个耍戏法的人招揽"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⑥",
+      "phrases": [
+        "六",
+        "第六",
+        "第六点",
+        "序号6"
+      ],
+      "kind": "enumeration",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "圈号序号，用法同 ①",
+      "sources": [
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/12-词语积累与词语解释.md",
+          "line": 48,
+          "page": 134,
+          "snippet": "⑥大雪三日，湖中人鸟声俱绝。（张岱《"
+        },
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/选择性必修上册/04-逻辑的力量.md",
+          "line": 47,
+          "page": 100,
+          "snippet": "⑥  有人说《红楼梦》值得读，有人说"
+        },
+        {
+          "subject": "数学",
+          "file": "学业工作台/料/教材资产/markdown/数学/13-三角函数的概念.md",
+          "line": 179,
+          "page": 189,
+          "snippet": ",④cosθ<0,⑤tanθ>0与 ⑥tanθ<0,选择恰当的关系 式序"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⑦",
+      "phrases": [
+        "七",
+        "第七",
+        "第七点",
+        "序号7"
+      ],
+      "kind": "enumeration",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "圈号序号，用法同 ①",
+      "sources": [
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/选择性必修上册/04-逻辑的力量.md",
+          "line": 48,
+          "page": 100,
+          "snippet": "⑦  不薄之谓厚，不白之谓黑。"
+        },
+        {
+          "subject": "化学",
+          "file": "学业工作台/料/教材资产/markdown/化学/03-物质的分类及转化.md",
+          "line": 142,
+          "page": 17,
+          "snippet": "⑤ ⑥          ⑦"
+        },
+        {
+          "subject": "化学",
+          "file": "学业工作台/料/教材资产/markdown/化学/19-实验活动-2.md",
+          "line": 16,
+          "page": 94,
+          "snippet": "；⑦"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⑧",
+      "phrases": [
+        "八",
+        "第八",
+        "第八点",
+        "序号8"
+      ],
+      "kind": "enumeration",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "圈号序号，用法同 ①",
+      "sources": [
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/选择性必修上册/04-逻辑的力量.md",
+          "line": 49,
+          "page": 100,
+          "snippet": "⑧《祝福》中，鲁四老爷知道祥林嫂的死"
+        },
+        {
+          "subject": "化学",
+          "file": "学业工作台/料/教材资产/markdown/化学/03-物质的分类及转化.md",
+          "line": 175,
+          "page": 18,
+          "snippet": "⑧    ⑨ ⑩"
+        },
+        {
+          "subject": "化学",
+          "file": "学业工作台/料/教材资产/markdown/化学/19-实验活动-2.md",
+          "line": 16,
+          "page": 94,
+          "snippet": "；⑧"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⑨",
+      "phrases": [
+        "九",
+        "第九",
+        "第九点",
+        "序号9"
+      ],
+      "kind": "enumeration",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "圈号序号，用法同 ①",
+      "sources": [
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/08-第六单元.md",
+          "line": 394,
+          "page": 103,
+          "snippet": "六月四日 a 。 ⑨"
+        },
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/选择性必修上册/04-逻辑的力量.md",
+          "line": 50,
+          "page": 100,
+          "snippet": "⑨  你是否已经停止了对我的毁谤？请"
+        },
+        {
+          "subject": "化学",
+          "file": "学业工作台/料/教材资产/markdown/化学/03-物质的分类及转化.md",
+          "line": 175,
+          "page": 18,
+          "snippet": "⑧    ⑨ ⑩"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "⑩",
+      "phrases": [
+        "十",
+        "第十",
+        "第十点",
+        "序号10"
+      ],
+      "kind": "enumeration",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "圈号序号，用法同 ①",
+      "sources": [
+        {
+          "subject": "化学",
+          "file": "学业工作台/料/教材资产/markdown/化学/03-物质的分类及转化.md",
+          "line": 175,
+          "page": 18,
+          "snippet": "⑧    ⑨ ⑩"
+        },
+        {
+          "subject": "生物学",
+          "file": "学业工作台/料/教材资产/markdown/生物学/必修2-遗传与进化/11-第2节.md",
+          "line": 150,
+          "page": 61,
+          "snippet": "⑨       ； ⑩       。"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "…",
+      "phrases": [
+        "省略",
+        "等等",
+        "继续",
+        "以至"
+      ],
+      "kind": "notation",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "B",
+      "note": "省略号，笔记中可代替「等等」",
+      "sources": [
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/01-第一单元.md",
+          "line": 82,
+          "page": 10,
+          "snippet": "时的军阀官僚看得同粪土一样。粪土，视……如粪土，表鄙视。万户侯，本指食邑"
+        },
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/03-第二单元.md",
+          "line": 54,
+          "page": 40,
+          "snippet": "稻株进行研究，高的、矮的、早熟、迟熟……一一做了详尽记录。经过反复统计计"
+        },
+        {
+          "subject": "语文",
+          "file": "学业工作台/料/教材资产/markdown/语文/04-单元学习任务.md",
+          "line": 28,
+          "page": 63,
+          "snippet": "保洁阿姨，春耕秋收辛勤劳作的农民……生活中，有很多平凡的劳动者值得我"
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "§",
+      "phrases": [
+        "节",
+        "条款",
+        "分节"
+      ],
+      "kind": "notation",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "C",
+      "note": "节号/条款号（如 §1.2）；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "¶",
+      "phrases": [
+        "段",
+        "段落"
+      ],
+      "kind": "notation",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "C",
+      "note": "段落记号；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "〃",
+      "phrases": [
+        "同上",
+        "重复"
+      ],
+      "kind": "notation",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "C",
+      "note": "同上符号（亦作 ″）；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "※",
+      "phrases": [
+        "注意",
+        "备注"
+      ],
+      "kind": "notation",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "formal",
+      "confidence": "C",
+      "note": "注释/参考记号，出版规范常作「注」用；本地教材 Markdown 未检出该字形（需回看原页或按通用规范记号待核）",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "★",
+      "phrases": [
+        "重点",
+        "重点内容"
+      ],
+      "kind": "note-shorthand",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "informal-shorthand",
+      "confidence": "C",
+      "note": "个人笔记速记，非规范符号",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "✓",
+      "phrases": [
+        "正确",
+        "是",
+        "通过"
+      ],
+      "kind": "note-shorthand",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "informal-shorthand",
+      "confidence": "C",
+      "note": "个人笔记速记，非规范符号",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "✗",
+      "phrases": [
+        "错误",
+        "否",
+        "不成立"
+      ],
+      "kind": "note-shorthand",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "informal-shorthand",
+      "confidence": "C",
+      "note": "个人笔记速记，非规范符号",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "?",
+      "phrases": [
+        "疑问",
+        "待查证",
+        "未懂"
+      ],
+      "kind": "note-shorthand",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "informal-shorthand",
+      "confidence": "C",
+      "note": "个人笔记速记，非规范符号",
+      "sources": []
+    },
+    {
+      "schema": "workbench/academic-relations/v1",
+      "symbol": "!",
+      "phrases": [
+        "重要",
+        "警告",
+        "易错"
+      ],
+      "kind": "note-shorthand",
+      "subjects": [
+        "通用"
+      ],
+      "crossSubject": true,
+      "status": "informal-shorthand",
+      "confidence": "C",
+      "note": "个人笔记速记，非规范符号",
+      "sources": []
+    }
+  ]
+}

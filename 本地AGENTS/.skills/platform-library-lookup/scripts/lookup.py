@@ -142,6 +142,28 @@ def collect():
                              "path": "数据收集/平台资源库/WorkBuddy/" + rel, "entry": "接入说明"})
         except Exception:
             pass
+    tab = DC / "平台资源库" / "Tabbit"
+    try:
+        for f in sorted(tab.glob("0*.md")):
+            txt = f.read_text(encoding="utf-8", errors="ignore")
+            headings = [x.strip().lstrip("#").strip() for x in txt.splitlines() if x.startswith("## ")]
+            ds = re.sub(r"\s+", " ", "；".join(headings[:6]))[:220] if headings else f.stem
+            rows.append({"type": "tabbit-doc", "platform": "Tabbit", "sub": "平台资源",
+                         "name": f.stem, "text": f.stem + " " + txt, "desc": ds,
+                         "path": "数据收集/平台资源库/Tabbit/" + f.name, "entry": "平台文档"})
+    except Exception:
+        pass
+    mv = DC / "平台资源库" / "马维斯"
+    try:
+        for f in sorted(mv.glob("0*.md")):
+            txt = f.read_text(encoding="utf-8", errors="ignore")
+            headings = [x.strip().lstrip("#").strip() for x in txt.splitlines() if x.startswith("## ")]
+            ds = re.sub(r"\s+", " ", "；".join(headings[:6]))[:220] if headings else f.stem
+            rows.append({"type": "marvis-doc", "platform": "马维斯", "sub": "平台资源",
+                         "name": f.stem, "text": f.stem + " " + txt, "desc": ds,
+                         "path": "数据收集/平台资源库/马维斯/" + f.name, "entry": "平台文档"})
+    except Exception:
+        pass
     return rows
 
 def main():

@@ -1,8 +1,8 @@
-/* 实验室场景层 · 真实实验台观感 + 交互热区 + 速查抽屉 */
+
 :root{--scene-warm:#e0a84f;--scene-glass:#9fd8ff;--scene-bench:#3a2a20}
 body{padding-bottom:86px}
 
-/* ---------- 场景化实验台 ---------- */
+
 .apparatus{
   position:relative;overflow:hidden;min-height:320px;
   background:
@@ -32,7 +32,7 @@ body{padding-bottom:86px}
 }
 #phy-incline .canvas-wrap canvas,#phy-spring .canvas-wrap canvas,#phy-projectile .canvas-wrap canvas{position:relative;z-index:1}
 
-/* 倾倒液流动画 */
+
 .pour-stream{
   display:none;position:absolute;z-index:2;left:46%;top:16%;width:3px;height:42%;
   background:linear-gradient(180deg,rgba(159,216,255,.05),rgba(159,216,255,.75) 30%,rgba(120,190,245,.95));
@@ -42,7 +42,7 @@ body{padding-bottom:86px}
 .apparatus.pouring svg{filter:drop-shadow(0 14px 12px rgba(0,0,0,.46)) drop-shadow(0 0 10px rgba(120,190,245,.25))}
 @keyframes pourFall{0%{transform:scaleY(.25);opacity:.35}50%{opacity:.95}100%{transform:scaleY(1);opacity:.2}}
 
-/* ---------- 器材热区 ---------- */
+
 .hot-layer{position:absolute;inset:0;z-index:3;pointer-events:none}
 .hot{
   position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;
@@ -65,7 +65,7 @@ body{padding-bottom:86px}
 .hot.right .hot-tip{left:auto;right:0;transform:translateX(0) translateY(4px)}
 .hot.right:hover .hot-tip,.hot.right:focus-visible .hot-tip{transform:translateX(0) translateY(0)}
 
-/* ---------- 学术术语：悬停括号注 / 点击深读 ---------- */
+
 .term{
   color:#f3d39a;border-bottom:1px dashed rgba(224,168,79,.65);cursor:help;padding:0 1px;
 }
@@ -79,7 +79,7 @@ body{padding-bottom:86px}
 .term-tip b{display:block;color:#f3d39a;margin-bottom:2px;font-size:13px}
 .term-tip small{display:block;color:#8b9bb0;margin-top:4px;font-size:11.5px}
 
-/* ---------- 底部教练栏 ---------- */
+
 .coach-dock{
   position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:55;
   display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
@@ -108,7 +108,7 @@ body{padding-bottom:86px}
 }
 .coach-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* ---------- 实验速查抽屉 ---------- */
+
 .exam-drawer{
   position:fixed;top:0;right:0;bottom:0;width:min(470px,100vw);z-index:75;
   background:linear-gradient(180deg,#111a25,#0d141d);border-left:1px solid #2a3644;
@@ -133,7 +133,7 @@ body{padding-bottom:86px}
 .exam-chips span{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #2a3644;color:#b9c7d6;background:#111a25}
 .exam-drawer .exam-close{border:1px solid #2a3644;background:#18222e;color:#c9d6e4;border-radius:var(--r-control);padding:5px 10px;font-size:12px;flex:none}
 
-/* ---------- 标准流程分步引导 ---------- */
+
 .proc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
 .proc-top b{display:block;font-size:14px;color:#e6f0fa;margin-bottom:2px}
 .proc-top span{display:block;font-size:11.5px;color:#8b9bb0;line-height:1.5}
@@ -159,7 +159,7 @@ body{padding-bottom:86px}
 .proc-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .proc-src{margin:10px 0 0;font-size:11px;color:#7e8ea1;line-height:1.6}
 
-/* ---------- 深读弹层 ---------- */
+
 .coach-modal{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(3,6,10,.62);backdrop-filter:blur(4px);padding:18px}
 .coach-modal.open{display:grid}
 .cm-card{width:min(560px,100%);max-height:82vh;overflow:auto;background:linear-gradient(180deg,#131e2a,#0e161f);border:1px solid #33465c;border-radius:var(--r-card);padding:18px 20px;box-shadow:0 24px 70px rgba(0,0,0,.65)}
@@ -169,7 +169,7 @@ body{padding-bottom:86px}
 .cm-card .cm-tag{display:inline-block;font-size:12px;color:#bff3df;background:rgba(78,203,143,.1);border:1px solid rgba(78,203,143,.35);border-radius:999px;padding:2px 9px;margin:0 6px 6px 0}
 .cm-foot{display:flex;justify-content:flex-end;margin-top:8px}
 
-/* 快捷键弹层 */
+
 .coach-help{position:fixed;right:18px;bottom:78px;z-index:76;width:min(340px,calc(100vw - 36px));max-height:calc(100vh - 100px);overflow:auto;background:#111a25;border:1px solid #33465c;border-radius:var(--r-soft);padding:12px 14px;box-shadow:0 18px 46px rgba(0,0,0,.55);display:none}
 .coach-help.open{display:block}
 .coach-help h3{margin:0 0 8px;font-size:13px;color:#9fd8ff}
@@ -179,7 +179,7 @@ body{padding-bottom:86px}
 .coach-help kbd{background:#1b2838;border:1px solid #33465c;border-radius:5px;padding:1px 6px;font:11px Consolas,monospace;color:#e6edf3}
 .cd-btn.on{border-color:rgba(224,168,79,.55);background:rgba(224,168,79,.14);color:#ffe8bf}
 
-/* ---------- 实验便签（旁边贴纸） ---------- */
+
 .lab-sticky{
   position:fixed;right:16px;bottom:88px;z-index:58;width:292px;max-height:min(50vh,400px);
   display:flex;flex-direction:column;transform:rotate(.35deg);
@@ -189,7 +189,11 @@ body{padding-bottom:86px}
   transition:transform .16s,box-shadow .16s;
 }
 .lab-sticky.dragging{transform:none;box-shadow:0 20px 46px rgba(0,0,0,.58);cursor:grabbing}
-.lab-sticky.collapsed{max-height:none}
+.lab-sticky.collapsed{max-height:none;width:auto;min-width:0;max-width:240px;border-radius:999px;transform:rotate(.35deg) scale(.96)}
+.lab-sticky.collapsed .ls-tape{display:none}
+.lab-sticky.collapsed .ls-head{padding:6px 10px;gap:6px}
+.lab-sticky.collapsed .ls-head b{font-size:11.5px}
+.lab-sticky.collapsed .ls-pos{font-size:10px;padding:0 6px}
 .lab-sticky.collapsed .ls-body{display:none}
 .ls-tape{position:absolute;top:-9px;left:50%;width:74px;height:18px;transform:translateX(-50%) rotate(-2deg);background:rgba(255,250,222,.62);border-left:1px dashed rgba(120,100,40,.32);border-right:1px dashed rgba(120,100,40,.32);box-shadow:0 2px 5px rgba(0,0,0,.18);pointer-events:none}
 .ls-head{display:flex;align-items:center;gap:8px;padding:13px 12px 8px;cursor:grab;user-select:none}
@@ -217,7 +221,7 @@ body{padding-bottom:86px}
 .lab-sticky .btn.small.primary:hover{background:#248076}
 .lab-sticky .btn.small:disabled{opacity:.45;cursor:not-allowed}
 
-/* ---------- 细节放大镜 ---------- */
+
 .lab-lens{position:fixed;inset:0;z-index:92;display:none;place-items:center;background:rgba(3,6,10,.72);backdrop-filter:blur(5px);padding:18px}
 .lab-lens.open{display:grid}
 .ll-card{width:min(880px,100%);max-height:92vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#121c28,#0d141d);border:1px solid #33465c;border-radius:16px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.65)}
@@ -258,7 +262,7 @@ body{padding-bottom:86px}
 .ll-tip kbd{background:#1b2838;border:1px solid #33465c;border-radius:4px;padding:0 4px;font:10.5px Consolas,monospace;color:#e6edf3}
 
 @media(min-width:1320px){
-  body.has-sticky{padding-right:316px}
+  body.has-sticky:not(.sticky-collapsed){padding-right:316px}
 }
 @media(max-width:720px){
   .coach-dock{bottom:10px;padding:7px 8px;gap:6px}
@@ -266,6 +270,7 @@ body{padding-bottom:86px}
   .cd-btn{padding:6px 9px;font-size:11.5px}
   body{padding-bottom:96px}
   .lab-sticky{left:10px;right:10px;top:76px;bottom:auto;width:auto;max-height:36vh;transform:none}
+  .lab-sticky.collapsed{left:auto;right:10px;top:auto;bottom:82px;width:auto;max-width:calc(100vw - 20px);max-height:none;border-radius:999px}
   .lab-lens{padding:8px}
   .ll-card{max-height:96vh}
   .ll-head{flex-wrap:wrap}
@@ -274,7 +279,7 @@ body{padding-bottom:86px}
   .ll-controls{padding:8px 10px}
   .ll-foot{padding:8px 10px}
 }
-/* ---------- 先预测（v1.1.0） ---------- */
+
 .ls-pred{margin:0 0 7px;padding:6px 8px;border:1px dashed rgba(110,80,20,.45);border-radius:7px;background:rgba(255,255,255,.36);font-size:11.5px;line-height:1.5;color:#3d321b}
 .ls-pred b{display:block;font-size:11px;color:#6b5220;margin-bottom:1px}
 .ls-pred p{margin:0;font-size:11.5px;color:#3d321b}
@@ -304,22 +309,3 @@ body{padding-bottom:86px}
   .cm-card{padding:14px}
   .pred-opt{font-size:12.5px;padding:8px 10px}
 }
-/* 收起态：只留一枚小图钉，不遮挡实验区 */
-.lab-sticky.collapsed{
-  width:26px;height:26px;min-height:0;max-height:26px;right:10px;bottom:72px;
-  border-radius:50%;transform:none;overflow:hidden;opacity:.52;
-  background:linear-gradient(180deg,#fbf0c9 0%,#f1df9f 100%);
-  border:1px solid #d3bc78;box-shadow:0 2px 8px rgba(0,0,0,.32);
-  transition:opacity .15s ease,transform .15s ease;
-}
-.lab-sticky.collapsed:hover,.lab-sticky.collapsed:focus-within{opacity:1;transform:scale(1.08)}
-.lab-sticky.collapsed .ls-tape,
-.lab-sticky.collapsed .ls-head b,
-.lab-sticky.collapsed .ls-pos,
-.lab-sticky.collapsed .ls-body{display:none}
-.lab-sticky.collapsed .ls-head{width:100%;height:100%;padding:0;gap:0;justify-content:center;cursor:pointer}
-.lab-sticky.collapsed .ls-mini{
-  width:100%;height:100%;padding:0;border:0;border-radius:50%;background:transparent;
-  display:grid;place-items:center;font-size:12px;line-height:1;color:#3b3018;
-}
-.lab-sticky.collapsed.dragging{opacity:.9;transform:scale(1.05)}

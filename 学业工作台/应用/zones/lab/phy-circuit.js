@@ -91,7 +91,7 @@
   function line(x1,y1,x2,y2){ ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); }
   function maskBox(x,y,w,h,r){ ctx.save(); ctx.fillStyle='#0b131c'; roundRect(ctx,x-w/2,y-h/2,w,h,r||4); ctx.fill(); ctx.restore(); }
   function drawDotPath(pts,frac){
-    /* frac 0..1 沿折线取点 */
+    
     var total=0, segs=[];
     for(var i=1;i<pts.length;i++){
       var dx=pts[i][0]-pts[i-1][0], dy=pts[i][1]-pts[i-1][1], len=Math.hypot(dx,dy);
@@ -117,7 +117,7 @@
     var parR1Y=topY, parR2Y=parY2;
     var battY=(topY+B)/2;
 
-    /* 实验板背景 */
+    
     ctx.save();
     roundRect(ctx,8,8,w-16,h-16,14);
     var bg=ctx.createLinearGradient(0,8,0,h-8); bg.addColorStop(0,'rgba(13,22,31,.94)'); bg.addColorStop(1,'rgba(8,13,19,.96)');
@@ -132,7 +132,7 @@
     ctx.fillText(c.r>0?'I = E / (R + r)':'I = U / R',w-22,24);
     ctx.restore();
 
-    /* 导线基础路径 */
+    
     ctx.save();
     ctx.lineWidth=3.4; ctx.lineCap='round'; ctx.lineJoin='round';
     ctx.strokeStyle=st.closed&&c.I>0.0001?'rgba(255,213,125,.92)':'#9fb4c8';
@@ -141,7 +141,7 @@
     if(st.mode==='parallel') wire([[parA,topY],[parA,parY2],[parBN,parY2],[parBN,topY]]);
     ctx.restore();
 
-    /* 电流方向移动光点（常规电流：正极→外电路→负极） */
+    
     if(st.closed && c.I>0.0001){
       var outer=[[L,B],[L,topY],[R,topY],[R,B],[L,B]];
       var totalLen=2*((R-L)+(B-topY));
@@ -162,7 +162,7 @@
       ctx.restore();
     }
 
-    /* 元件遮罩（让光点/导线从元件后面穿过） */
+    
     maskBox(L,battY,52,52,8);
     maskBox((swL+swR)/2,topY,swR-swL+22,30,6);
     if(st.mode==='series'){
@@ -175,7 +175,7 @@
     var vy=st.mode==='series'?h*0.50:(st.target==='R1'?h*0.40:h*0.73);
     maskBox(vx,vy,58,52,10);
 
-    /* 电压表接线（虚线） */
+    
     ctx.save();
     var targetY=st.mode==='series'?topY:(st.target==='R1'?parR1Y:parR2Y);
     ctx.strokeStyle='#b48cff'; ctx.lineWidth=1.7; ctx.setLineDash([5,4]);
@@ -187,7 +187,7 @@
     ctx.beginPath(); ctx.arc(vx+34,targetY,3.3,0,Math.PI*2); ctx.fill();
     ctx.restore();
 
-    /* 电源 */
+    
     ctx.save();
     ctx.strokeStyle='#ffe0a3'; ctx.fillStyle='#ffe0a3';
     line(L-17,battY-9,L+17,battY-9); ctx.lineWidth=2.5;
@@ -202,7 +202,7 @@
     }
     ctx.restore();
 
-    /* 开关 S */
+    
     ctx.save();
     var swMidX=(swL+swR)/2;
     ctx.fillStyle='#cfe0f2'; ctx.strokeStyle='#cfe0f2'; ctx.lineWidth=2.2;
@@ -217,7 +217,7 @@
     ctx.fillText(st.closed?'闭合':'断开',swMidX,topY-14);
     ctx.restore();
 
-    /* 电阻 */
+    
     function drawRes(label,x,y,val,isTarget){
       ctx.save();
       var pw=val*val/ (st.mode==='series'?1:1);
@@ -247,7 +247,7 @@
       ctx.restore();
     }
 
-    /* 电流表 */
+    
     ctx.save();
     ctx.beginPath(); ctx.arc(ammX,B,21,0,Math.PI*2);
     ctx.fillStyle='#0c151e'; ctx.fill(); ctx.strokeStyle='#ffd166'; ctx.lineWidth=2; ctx.stroke();
@@ -258,7 +258,7 @@
     ctx.fillText('电流表串联在干路',ammX,B-29);
     ctx.restore();
 
-    /* 电压表 */
+    
     ctx.save();
     ctx.beginPath(); ctx.arc(vx,vy,21,0,Math.PI*2);
     ctx.fillStyle='#0c151e'; ctx.fill(); ctx.strokeStyle='#b48cff'; ctx.lineWidth=2; ctx.stroke();
@@ -269,7 +269,7 @@
     ctx.fillText('电压表并联',vx,vy-28);
     ctx.restore();
 
-    /* 底部提示 */
+    
     ctx.save();
     ctx.textAlign='center'; ctx.font='10px "Microsoft YaHei"';
     ctx.fillStyle=st.closed?'rgba(169,240,205,.85)':'rgba(255,215,154,.85)';
@@ -343,7 +343,7 @@
     var c=calc();
     window.LabNotebook.add({lab:'物理',experiment:'探究电流与电压、电阻的关系（欧姆定律）',summary:modeName()+'；U='+fmt(st.E,1)+' V；r='+fmt(c.r,1)+' Ω；R₁='+st.R1+' Ω，R₂='+st.R2+' Ω；R总='+fmt(c.Rtot,2)+' Ω；I='+fmt(c.I,2)+' A；电压表U_V='+fmt(c.Uv,2)+' V；路端电压U路='+fmt(c.Uterm,2)+' V'});
   });
-  $('#circReset').addEventListener('click',function(){ reset(); $('#circHint').textContent='已重置电路实验台：开关断开，默认 3.0 V / 10 Ω / 20 Ω 串联。'; });
+  $('#circReset').addEventListener('click',function(){ reset(); $('#circHint').textContent='已重置电路演示：开关断开，默认 3.0 V / 10 Ω / 20 Ω 串联。'; });
   window.addEventListener('resize',function(){ draw(); });
   window.PhyCircuit={draw:draw,reset:reset,demo:demo,onShow:function(){ sync(); }};
   reset(); startAnim();

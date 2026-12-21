@@ -1,0 +1,19 @@
+course2md CLI（项目白名单副本）
+================================
+
+文件：course2md.exe（= 上游发布件 course2md-windows-x86_64.exe，仅改名）
+来源：https://github.com/mizorewww/course2md/releases/tag/v3.0.3
+版本：course2md 3.0.3 (d84ebdee1a15) · tag 提交 d84ebdee1a15794330c18d3ae0d71216e34d4421
+大小：17,798,656 字节
+SHA-256：e35bb8dca28bd63fdc73fe2d4628d4aa609649e00c57476cf28b39b4cbb12b0c
+       （与官方 v3.0.3 SHA256SUMS 一致；校验文件见 _开源试跑\course2md\tools\SHA256SUMS）
+许可证：MIT（Copyright (c) 2026 mizorewww）
+放入日期：2026-12-20
+
+说明
+- 本目录是 bilibili-course-notes 技能查找 course2md CLI 的「白名单」首选位置
+  （见 本地AGENTS\.skills\bilibili-course-notes\scripts\course2md_align.py 的 cli_candidates()）。
+- .gitignore 含 *.exe，二进制不入库；换机/新环境请按上面来源重新下载并放回本目录
+  （或设置环境变量 COURSE2MD_BIN、或用 --course2md 显式指定）。
+- 只做本地视频 + 同名 .srt/.vtt 字幕的「自动截图 + 语稿对齐」；不调用云端 ASR / LLM
+  （脚本固定传 --no-llm --no-summarize；要用 AI 校对需另配 llm 并显式传 --llm）。

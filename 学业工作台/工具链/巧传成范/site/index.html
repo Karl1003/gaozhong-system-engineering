@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#1f766e" />
+<meta name="theme-color" content="#0a6e68" />
 
 <script>
   (function () {
@@ -71,7 +71,7 @@
   html[data-embed="1"] .bg-glow,
   html[data-embed="1"] .notice { display: none !important; }
   html[data-embed="1"] .stage { width: 100%; max-width: none; padding: 0; margin: 0; }
-  html[data-embed="1"] .card { box-shadow: none; border-radius: 12px; }
+  html[data-embed="1"] .card { box-shadow: none; border-radius: var(--radius-card, 2px); }
 </style>
 <title>巧传成范</title>
 <meta name="description" content="巧传成范：效率、计算、文本、格式、逻辑与 AI 工具，全部在本机运行，数据不出设备。" />
@@ -251,7 +251,7 @@
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5L5.2 18.1A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.9L14 8V3"/><path d="M7 15h10"/></svg>
           <span class="tab-label">反应类型</span>
         </button>
-        <button class="tab" role="tab" aria-selected="false" data-tool="guide" data-group="text" type="button">
+        <button class="tab active" role="tab" aria-selected="true" data-tool="guide" data-group="text" type="button">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
           <span class="tab-label">使用说明</span>
         </button>
@@ -269,10 +269,6 @@
     <section class="tab-group" data-group="data">
       <h3 class="tab-group-title">数据与表格</h3>
       <div class="tab-group-list">
-        <button class="tab" role="tab" aria-selected="false" data-tool="console" data-group="data" type="button">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>
-          <span class="tab-label">控制台</span>
-        </button>
         <button class="tab" role="tab" aria-selected="false" data-tool="todo" data-group="data" type="button">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1.5 1.5L8 5"/><path d="M4 12l1.5 1.5L8 11"/></svg>
           <span class="tab-label">待办清单</span>
@@ -318,7 +314,7 @@
 <main class="stage">
 
   <!-- 控制台 -->
-  <section class="panel active" id="panel-console" role="tabpanel" aria-label="控制台">
+  <section class="panel" id="panel-console" role="tabpanel" aria-label="控制台">
     <div class="card console-card">
       <div class="card-head console-head">
         <div>
@@ -3246,7 +3242,7 @@
   </section>
 
   <!-- 使用说明 -->
-  <section class="panel" id="panel-guide" role="tabpanel" aria-label="使用说明">
+  <section class="panel active" id="panel-guide" role="tabpanel" aria-label="使用说明">
     <div class="card guide-card">
       <div class="card-head">
         <div>

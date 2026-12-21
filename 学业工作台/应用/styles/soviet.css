@@ -1140,7 +1140,7 @@ html[data-base="soviet"] .overview-stats {
 html[data-base="soviet"] .overview-stats::before {
   content: ""; position: absolute; left: -158px; top: 50%; width: 142px; height: 124px;
   transform: translateY(-50%); z-index: 0; pointer-events: none;
-  background: url("../assets/symbols/soviet-wreath-star.png") center / contain no-repeat;
+  background: url("../assets/symbols/soviet-cap-badge.svg") center / contain no-repeat;
   filter: drop-shadow(4px 4px 0 color-mix(in srgb, var(--tx) 88%, transparent));
 }
 html[data-base="soviet"] .overview-stat:nth-child(2)::before,
@@ -3256,10 +3256,10 @@ html[data-base="soviet"][data-theme="night"] .drawer-panel .field textarea {
 
 /* 勋章加强：红珐琅牌面加斜向切光，尾部星标改为墨底勋章托 + 金边，星体更具立体感 */
 html[data-base="soviet"] .section-title h2 {
-  padding-left: 26px !important;
+  padding-left: 42px !important;
   background:
     linear-gradient(115deg, rgba(255, 255, 255, .15) 0 20px, transparent 20px calc(100% - 22px), rgba(0, 0, 0, .16) calc(100% - 22px)) ,
-    linear-gradient(90deg, #241f1a 0 3px, var(--sv-gold) 3px 6px, #241f1a 6px 9px, var(--sv-gold) 9px 11px, transparent 11px 17px, var(--sv-gold) 17px 19px, transparent 19px),
+    linear-gradient(90deg, #241f1a 0 2px, #b32218 2px 12px, #f4c84a 12px 20px, #241f1a 20px 25px, #fff4dd 25px 31px, #f4c84a 31px 33px, transparent 33px 38px),
     linear-gradient(90deg, var(--acc) 0 calc(100% - 9px), #241f1a calc(100% - 9px) calc(100% - 7px), var(--sv-gold) calc(100% - 7px) 100%) !important;
 }
 html[data-base="soviet"] .section-title h2::after {
@@ -3274,11 +3274,175 @@ html[data-base="soviet"] .section-title h2::after {
   filter: drop-shadow(0 0 0.8px var(--sv-gold)) !important;
 }
 
-/* 总览英雄区顶缘：红金黑斜纹改为横贯整条顶边的构成主义饰带，消除右上角孤立短条 */
+/* 苏维埃波 v13：红金荣誉英雄区——去红黄黑警示条/德旗配色，以红旗放射光、金麦穗勋章、金星眉标与无重影金字立“荣誉·前进·昂扬” */
 html[data-base="soviet"] body .overview-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 420px) !important;
+  padding: 20px 24px 18px 34px !important;
   background:
-    repeating-linear-gradient(135deg, var(--acc) 0 12px, var(--sv-gold) 12px 24px, #241f1a 24px 30px) left 0 top 0 / 100% 9px no-repeat,
-    linear-gradient(90deg, var(--tx) 0 6px, var(--acc) 6px 16px, var(--sv-gold) 16px 20px, transparent 20px),
-    repeating-linear-gradient(135deg, transparent 0 24px, color-mix(in srgb, var(--acc) 6%, transparent) 24px 26px),
-    var(--panel) !important;
+    radial-gradient(rgba(36, 31, 26, .13) .6px, transparent .85px),
+    repeating-linear-gradient(0deg, rgba(255, 244, 221, .045) 0 1px, transparent 1px 3px),
+    repeating-conic-gradient(from -8deg at 74% 46%, rgba(244, 200, 74, .20) 0 1.1deg, transparent 1.1deg 15deg),
+    repeating-conic-gradient(from -4deg at 74% 46%, rgba(125, 18, 12, .62) 0 6.4deg, transparent 6.4deg 15deg),
+    linear-gradient(118deg, transparent 0 61%, rgba(255, 240, 206, .10) 61% 62.4%, transparent 62.4% 100%),
+    linear-gradient(180deg, #b32218 0%, #a11a13 100%) !important;
+  background-size: 4px 4px, auto, auto, auto, auto, auto !important;
+  border: 2px solid #241f1a !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 244, 221, .26), inset 0 0 0 4px rgba(36, 31, 26, .22), 8px 8px 0 #f4c84a, 12px 12px 0 #241f1a !important;
 }
+html[data-base="soviet"][data-theme="night"] body .overview-hero {
+  background:
+    radial-gradient(rgba(0, 0, 0, .26) .6px, transparent .85px),
+    repeating-linear-gradient(0deg, rgba(255, 244, 221, .035) 0 1px, transparent 1px 3px),
+    repeating-conic-gradient(from -8deg at 74% 46%, rgba(244, 200, 74, .14) 0 1.1deg, transparent 1.1deg 15deg),
+    repeating-conic-gradient(from -4deg at 74% 46%, rgba(38, 6, 5, .70) 0 6.4deg, transparent 6.4deg 15deg),
+    linear-gradient(118deg, transparent 0 61%, rgba(255, 240, 206, .06) 61% 62.4%, transparent 62.4% 100%),
+    linear-gradient(180deg, #842018 0%, #5c0f0b 100%) !important;
+  background-size: 4px 4px, auto, auto, auto, auto, auto !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 224, 138, .22), inset 0 0 0 4px rgba(0, 0, 0, .30), 8px 8px 0 #c79a2e, 12px 12px 0 #0d0a08 !important;
+}
+html[data-base="soviet"] body .overview-hero::after { display: none !important; content: none !important; }
+html[data-base="soviet"] body .overview-copy {
+  position: relative !important;
+  padding-right: 210px !important;
+}
+html[data-base="soviet"] body .overview-copy::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 184px;
+  height: 168px;
+  transform: translateY(-50%);
+  background: url("../assets/symbols/soviet-cap-badge.svg") center / contain no-repeat;
+  filter: drop-shadow(3px 3px 0 #4a0907);
+  pointer-events: none;
+  z-index: 2;
+}
+html[data-base="soviet"] body .overview-copy .kicker {
+  background: #f4c84a !important;
+  color: #241f1a !important;
+  border: 2px solid #241f1a !important;
+  box-shadow: 3px 3px 0 #241f1a !important;
+  clip-path: none !important;
+  text-shadow: none !important;
+}
+html[data-base="soviet"] body .overview-copy .kicker::before {
+  filter: brightness(0) saturate(100%) !important;
+}
+html[data-base="soviet"] body .overview-copy .kicker::after {
+  filter: none !important;
+}
+html[data-base="soviet"][data-theme] body .overview-copy h1 {
+  color: #ffd86b !important;
+  -webkit-text-fill-color: #ffd86b !important;
+  background: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  font-size: clamp(38px, 3.9vw, 56px) !important;
+  font-weight: 900 !important;
+  line-height: 1.08 !important;
+}
+html[data-base="soviet"][data-theme="night"] body .overview-copy h1 {
+  color: #ffe7a3 !important;
+  -webkit-text-fill-color: #ffe7a3 !important;
+}
+html[data-base="soviet"] body .overview-copy h1::after {
+  width: 212px !important;
+  height: 14px !important;
+  margin-top: 12px !important;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .1) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, #b32218 0 34%, #f4c84a 34% 68%, #241f1a 68% 84%, #fff4dd 84% 100%) !important;
+  border: 2px solid #241f1a !important;
+  box-sizing: border-box !important;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .24), inset 0 -2px 0 rgba(0, 0, 0, .24), 3px 3px 0 rgba(36, 31, 26, .55) !important;
+  transform: none !important;
+}
+html[data-base="soviet"] body .overview-copy p {
+  color: #fff1d6 !important;
+  text-shadow: none !important;
+  font-weight: 500 !important;
+}
+html[data-base="soviet"] body .overview-hero .overview-actions .btn:first-child {
+  background: #f4c84a !important;
+  color: #241f1a !important;
+  border: 2px solid #241f1a !important;
+  box-shadow: 4px 4px 0 #241f1a, inset 0 -4px 0 #b32218 !important;
+  text-shadow: none !important;
+}
+html[data-base="soviet"] body .overview-hero .overview-actions .btn:first-child:hover {
+  background: #fff4dd !important;
+  color: #241f1a !important;
+}
+html[data-base="soviet"] body .overview-hero .overview-actions .btn.ghost {
+  background: transparent !important;
+  color: #fff4dd !important;
+  border: 2px solid #f4c84a !important;
+  box-shadow: 3px 3px 0 #241f1a !important;
+  text-shadow: none !important;
+}
+html[data-base="soviet"] body .overview-hero .overview-actions .btn.ghost:hover {
+  background: #f4c84a !important;
+  color: #241f1a !important;
+}
+html[data-base="soviet"] body .overview-stats {
+  padding: 15px 2px 2px !important;
+  background: #241f1a !important;
+  border: 2px solid #241f1a !important;
+  box-shadow: 6px 6px 0 #241f1a !important;
+}
+html[data-base="soviet"] body .overview-stats::before {
+  display: block !important;
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 0 !important;
+  width: auto !important;
+  height: 13px !important;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .1) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, #b32218 0 34%, #f4c84a 34% 68%, #241f1a 68% 84%, #fff4dd 84% 100%) !important;
+  border-bottom: 2px solid #f4c84a !important;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .22), inset 0 -2px 0 rgba(0, 0, 0, .25) !important;
+  box-sizing: border-box !important;
+  z-index: 3;
+  pointer-events: none;
+}
+html[data-base="soviet"] body :is(.main, .rail, .wb-set, .search-pop, .drawer, .toast, #wbAssist, #wb-export-panel),
+html[data-base="soviet"] body :is(.main, .rail, .wb-set, .search-pop, .drawer, .toast, #wbAssist, #wb-export-panel) * {
+  text-shadow: none !important;
+}
+@media (max-width: 1400px) {
+  html[data-base="soviet"] body .overview-copy { padding-right: 192px !important; }
+  html[data-base="soviet"] body .overview-copy::after { width: 172px !important; height: 157px !important; }
+}
+@media (max-width: 1320px) {
+  html[data-base="soviet"] body .overview-copy { padding-right: 0 !important; }
+  html[data-base="soviet"] body .overview-copy::after { display: none !important; content: none !important; }
+}
+@media (max-width: 980px) {
+  html[data-base="soviet"] body .overview-hero { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 760px) {
+  html[data-base="soviet"] body .overview-hero { padding: 14px 14px 14px 24px !important; }
+}
+
+/* v19 双基底复查：选中学科卡文字改浅色高对比；夜间红色小字与图标提亮，红色面底不变 */
+html[data-base="soviet"][data-theme] .kn-subj.on .kn-subj-main { color: #fff8e8 !important; }
+html[data-base="soviet"][data-theme] .kn-subj.on .kn-subj-main em { color: #fff8e8 !important; opacity: .85; }
+html[data-base="soviet"][data-theme] .kn-subj.on .kn-subj-go { color: #fff0c8 !important; }
+html[data-base="soviet"][data-theme] .kn-subj.on .kn-subj-go:hover { background: rgba(255, 248, 232, .16) !important; }
+html[data-base="soviet"][data-theme="night"] :is(.crumbKicker, .page-head .kicker, .subject-head-lead .kicker) { color: #ff8a74 !important; }
+html[data-base="soviet"][data-theme="night"] .topbar .theme-btn { color: #f4c84a !important; }
+html[data-base="soviet"][data-theme="night"] #wbDock .wb-dock-btn:not(.wb-dock-ask) .dock-ico { color: #f4c84a !important; }
+html[data-base="soviet"][data-theme="night"] .kn-ch.on .kn-ch-head,
+html[data-base="soviet"][data-theme="night"] .kn-ch[open] .kn-ch-head { color: #ff8a74 !important; }
+html[data-base="soviet"][data-theme="night"] .kn-ch[open] .kn-ch-head::before { color: #ff8a74 !important; }
+html[data-base="soviet"][data-theme="night"] .kn-step.is-x i,
+html[data-base="soviet"][data-theme="night"] .kn-step.is-x2 i { color: #ff8a74 !important; }
+html[data-base="soviet"][data-theme="night"] .wb-set .wb-seg button.on { color: #fff8e8 !important; }
+
+html[data-base="soviet"][data-theme="night"] .tp-subject-foot b { color: #ff8a74 !important; }

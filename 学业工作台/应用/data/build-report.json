@@ -1,12 +1,12 @@
 {
   "schema": "build-data-report/v1",
-  "generatedAt": "2026-12-19T12:02:23.403Z",
+  "generatedAt": "2026-12-21T02:37:20.757Z",
   "counts": {
     "boards": 43,
     "cards": 1884,
     "questions": 1327,
     "methods": 18,
-    "tools": 22
+    "tools": 21
   },
   "ledger": {
     "boards": 43,
@@ -18,7 +18,7 @@
   "outputs": [
     {
       "file": "src/data.js",
-      "bytes": 627099
+      "bytes": 608340
     },
     {
       "file": "data/card-content/HX-B01.js",

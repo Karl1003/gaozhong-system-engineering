@@ -9,6 +9,40 @@
 - 复核标记已写入条目 `note`：普通数字下标、缺平方上标、拉丁学名、英文句子冠词等条目保留来源并标注待核，不在台账内静默改写。
 - 类别分为：`standard-bilingual`、`standard-abbreviation`、`formula`、`standard-symbol`。
 
+## 简写台账（abbreviations.json）来源与边界
+
+由 `scripts/abbrs.py` 汇总四类来源，共 228 条候选（`candidate-source`）：
+
+| 来源 type | 内容 | 置信度 |
+| --- | --- | --- |
+| `knowledge-terms` | `学业工作台/content/knowledge/terms.json` 中带 `abbr` 且非「无通用简写」的 153 条 | 随原条目 lv（A/B） |
+| `unit-table` | 物理量单位与量纲表（物012）的物理量符号与单位符号 | B |
+| `textbook` | 教材 Markdown 显式缩写信号（括号代号、「简称/缩写为」「英文缩写：」「X 是…的缩写」「X（…的缩写）」、单位定义句），经清洗去脏词 | B |
+| `english-glossary` | 英语教材 `abbr.` 词表行，英文释义为原文片段 | B |
+
+- `kind` 六类：`abbreviation`、`quantity-symbol`、`unit-symbol`、`element-symbol`、`math-notation`、`chem-group`。
+- 合并规则：同 `subject|abbr` 且术语相同或互为子串时合并来源，置信度取高者；A 级条目术语不被 B 级更长条目覆盖。
+- 英语词表的 `abbr.` 行只收缩写与原文释义片段，释义为中文/英文原文或音标乱码时标注待核，不补造全称。
+- 与 `terms.json` 的边界：`terms.json` 记中英对照与类别候选；`abbreviations.json` 只记缩写、符号、记号与全称/释义的对应，两套数据独立，互不覆盖。
+
+## 关系与逻辑符号台账（relations.json）来源与边界
+
+由 `scripts/rels.py` 维护「表述→符号」对照，共 111 条：
+
+| 维度 | 说明 |
+| --- | --- |
+| kind | `set-relation` / `set-operation` / `set-notation` / `logic-quantifier` / `logic-connective` / `logic-implication` / `logic-notation` / `relation` / `geometry-relation` / `geometry-notation` / `unit-symbol` / `notation` / `operation` / `chemistry-relation` / `chemistry-notation` / `enumeration` / `note-shorthand` |
+| status | `formal` 规范符号（106 条）；`informal-shorthand` 个人速记（5 条：★ ✓ ✗ ? !，标注非规范） |
+| crossSubject | `true`＝可跨学科通用的关系/逻辑/笔记记号（62 条，`subjects` 含「通用」）；`false`＝数学/化学等学科专用 |
+| confidence | `B`＝本地教材 Markdown 检出字形并附文件行号页锚（67 条）；`C`＝未检出，按通用规范记号收录并标「待核」 |
+| phrases | 中文表述列表（如 ∈ → 属于；∝ → 正比于/正比/成正比；⇔ → 等价于/当且仅当/充要条件；⇒ → 推出/蕴含/所以/因此；①②… → 一/二/第一/第二…） |
+| sources | 最多 3 条本地教材出处（subject/file/line/page/snippet） |
+
+- 已知限制：数学、化学、语文、英语教材 Markdown 的 PUA 字形已于 2026-12-19 解码替换（18,404 处），⊆ ⊂ ⊇ ∅ ∀ ∃ ⇒ ⇔ ⊄ ∉ ⫋ ⫌ 等已检出并升为 B；≪ ≫ ∫ ∇ ⇌ ▱ ∦ ⌒ ∄ ∌ ∖ 等仍未在本地 Markdown 检出，保持 C 待核。数学教材 U+F8F5 仅存 1 处乱码未解。
+- 跨学科用法：∈ ∪ ∩ ⊆ ∅ ⇒ ⇔ ↔ ∵ ∴ ≈ ≠ ≤ ≥ ± ∝ → ← ↑ ↓ △ ° √ × ÷ · Δ ∞ % ‰ ①②③–⑩ … § ¶ 〃 ※ 等可直接替代笔记里的汉字关系词（「所以/因为/推出/约等于/正比于/属于/增加/减少/分条序号/同上」）。
+- 与 `abbreviations.json` 边界：本台账记「关系、逻辑、运算用语 ↔ 符号」；缩写、单位、数学记号别名归 `abbreviations.json`。
+- `note-shorthand` 个人速记仅作做笔记时的约定，不得写入学科规范表述或答题正文。
+
 ## 未自动并入的来源
 
 ### 英语学术待审包

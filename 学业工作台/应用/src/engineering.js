@@ -1,8 +1,8 @@
 /* 守中致通 · 工程推进数据（build-engineering-status.mjs 生成，勿手改） */
 window.WB_ENGINEERING =
 {
-  "generatedAt": "2026-12-20",
-  "version": "5.0.0-M5D115",
+  "generatedAt": "2026-12-21",
+  "version": "5.0.0-M5D135",
   "gates": [
     {
       "id": "generated",
@@ -33,7 +33,7 @@ window.WB_ENGINEERING =
       "cmd": "node scripts/check-paths.mjs",
       "purpose": "代码与页面无盘符绝对路径、无退场路径",
       "fail": 0,
-      "warn": 111,
+      "warn": 117,
       "ok": true
     },
     {
@@ -142,6 +142,13 @@ window.WB_ENGINEERING =
       "ok": null
     },
     {
+      "id": "sound",
+      "name": "声音策略",
+      "cmd": "node scripts/check-sound.mjs",
+      "purpose": "提示音与 BGM 清单、授权登记、逐曲增益、分基底选曲与实验音效桥接一致",
+      "ok": null
+    },
+    {
       "id": "library",
       "name": "库同步",
       "cmd": "node scripts/check-library-sync.mjs",
@@ -157,7 +164,7 @@ window.WB_ENGINEERING =
     }
   ],
   "liveGates": 2,
-  "totalGates": 21,
+  "totalGates": 22,
   "pending": [
     {
       "id": "U-02",
@@ -208,27 +215,15 @@ window.WB_ENGINEERING =
       "checkedAt": ""
     },
     {
-      "id": "U-20",
-      "title": "必背剩七篇原文与注释未补",
-      "tag": "开",
-      "checkedAt": ""
-    },
-    {
       "id": "U-21",
       "title": "必背朗读只做了一篇",
-      "tag": "开",
-      "checkedAt": "2026-12-11（首复审 65 项 0 失败、九组 245 项 0 失败"
+      "tag": "半",
+      "checkedAt": ""
     },
     {
       "id": "U-22",
       "title": "必背勾「已背」与复习联动未做",
       "tag": "半",
-      "checkedAt": "2026-12-11（首复审 65 项 0 失败、九组 245 项 0 失败、合宪 5/5）"
-    },
-    {
-      "id": "U-23",
-      "title": "只有三篇补了全类型句式，七篇仍是「待补原文」",
-      "tag": "开",
       "checkedAt": "2026-12-11（首复审 65 项 0 失败、九组 245 项 0 失败、合宪 5/5）"
     },
     {
@@ -400,12 +395,6 @@ window.WB_ENGINEERING =
       "checkedAt": ""
     },
     {
-      "id": "U-75",
-      "title": "学习速记附件文本摘录保存后需重绘才显示（2026-12-16 M5D60 记账）",
-      "tag": "开",
-      "checkedAt": "2026-12-16（CDP 实测摘录与文件内容一致）"
-    },
-    {
       "id": "U-76",
       "title": "百度搭子《学习闭环改造指令 v1》待评估取舍（2026-12-16 M5D60 记账）",
       "tag": "开",
@@ -473,9 +462,9 @@ window.WB_ENGINEERING =
     },
     {
       "id": "U-89",
-      "title": "语文必背覆盖不足（2026-12-17 立；2026-12-18 M5D86 推进，仍未关）",
-      "tag": "开",
-      "checkedAt": "2026-12-18（M5D86：必背卡与清单结构已补，余篇与音频待续；`check-policy` 工作台已收全文 15 篇，教材同步 12 篇单列）"
+      "title": "语文必背覆盖不足（2026-12-17 立；2026-12-18 M5D86 推进；2026-12-21 M5D131 范围澄清；2026-12-21 M5D135 音频补齐）",
+      "tag": "半",
+      "checkedAt": "2026-12-21（M5D135：必背页主从改版 + 16 篇朗读入库；`check-usability`、`build-all -VerifyIdempotent`、`check-all` 待本轮重跑）"
     },
     {
       "id": "U-90",
@@ -496,13 +485,18 @@ window.WB_ENGINEERING =
       "checkedAt": "2026-12-18（20 个专题 build-topics + check-topics FAIL 0）"
     },
     {
-      "id": "U-95",
-      "title": "显示大改后的模块级版式仍待逐页精修（2026-12-17 立）",
+      "id": "U-97",
+      "title": "BGM 听感确认与登高音频公开使用前复核（2026-12-20 立）",
       "tag": "开",
-      "checkedAt": "2026-12-17（V4.4 操作坞/动效/工具卡已落，余页目待做）"
+      "checkedAt": "2026-12-20（`check-sound` PASS、`check-all` 22 项 FAIL 0；详见 `学业工作台/收件箱/20261220-音频落地/说明.md` 与 `学业工作台/收件箱/20261220-必背音频/说明.md`）"
     }
   ],
   "decisions": [
+    {
+      "date": "2026-12-20",
+      "title": "全局面板布局补齐与异步自动接入（M5D123）",
+      "decision": "总览小面板拖动/大小/收起/重置/持久化能力继续全站通用；题库侧栏、专题列、学科目录章卡纳入 `AUTO_GROUPS`，不把总览专属「版式皮肤」全局下放以保持基底统一；整卡 `<a>/<button>`、答案选项、步骤条、逻辑导航不启拖（遵守规则 7 排除链接/按钮/文字标签）；`initAll` 在 `#view` 挂 `MutationObserver` 自动接入异步渲染与局部重绘的新面板组；`check-usability` 登记 15 个面板组与动态接入机检。"
+    },
     {
       "date": "2026-12-20",
       "title": "全站页面重排与题库加载修复（M5D113）",
@@ -512,11 +506,6 @@ window.WB_ENGINEERING =
       "date": "2026-12-20",
       "title": "基础可用性清理、全局功能清单与工具/解行布局收口（M5D112）",
       "decision": "页面按钮/统计格必须有真实动作（总览四格接学情/focus-next/start-review/`#practice`，侧栏补真实题库）；新增 `src/func-catalog.js` 与侧栏「功能」按钮作为全局功能总入口，列表项必须接真实路由或动作；工具列表卡不铺专题/板块关系碎字，关系只在工具详页显示；巧传成范改搜索 + 真过滤分组 chip + 紧凑常用行 + 单组工具卡，固定/悬浮图标悬停/聚焦才露；知识/工具/法依/方法/状态页头改 `.page-tools`，不留空白页头条；离开巧传成范清 `toolInline`。本轮未出上线包、未部署。"
-    },
-    {
-      "date": "2026-12-20",
-      "title": "桌面启动自愈、解释层默认收起与功能短标签（M5D111）",
-      "decision": "桌面启动器只以本 `.app-profile` 的可见 Edge 窗口为成功，先清本 profile 无窗口残留再带 `?v=VERSION&app=1` 重试，失败才回退默认浏览器；解释小字统一加 `data-ex` 默认隐藏，由顶栏 `?`/键盘 `?` 切换、`Esc` 收起，输入态不抢键；功能按钮用短标签，完整说法进 `title`/`aria-label`；卡片页用「同板块」折叠索引做 Notion 式关联。本轮未出上线包、未部署。"
     }
   ]
 };

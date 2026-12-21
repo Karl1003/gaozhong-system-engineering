@@ -58,17 +58,21 @@
 @media(max-width:760px){.m-grid{grid-template-columns:1fr}.cat-modal{padding:10px}.cat-grid{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="lab-bases.css">
+<link rel="stylesheet" href="lab-v2.css">
+<link rel="stylesheet" href="lab-sci.css">
 </head>
 <body>
 <header class="top">
   <div class="top-in">
-    <div class="brand"><i></i><span>高中虚拟实验室</span></div>
-    <nav class="tabs" aria-label="实验室导航">
-      <a class="tab" href="实验室总台.html">总台</a>
-      <a class="tab" href="物理实验室.html">物理实验室</a>
-      <a class="tab" href="化学实验室.html">化学实验室</a>
-      <a class="tab" href="生物实验室.html">生物实验室</a>
-      <a class="tab" href="模型工具.html">模型</a>
+    <div class="brand"><i></i><span>高中虚拟演示</span></div>
+    <nav class="tabs" aria-label="演示导航">
+      <a class="tab" href="演示总台.html">总台</a>
+      <a class="tab" href="分步演示.html">分步演示</a>
+      <a class="tab" href="物理演示.html">物理演示</a>
+      <a class="tab" href="化学演示.html">化学演示</a>
+      <a class="tab" href="生物演示.html">生物演示</a>
+      <a class="tab" href="数学演示.html">数学演示</a>
+      <a class="tab" href="模型演示.html">模型</a>
       <a class="tab on" href="实验目录.html">实验目录</a>
     </nav>
     <span class="spacer"></span>
@@ -81,17 +85,38 @@
     <div>
       <div class="kicker">高中全学段 · 必修 + 选择性必修</div>
       <h1>实验目录与实验卡</h1>
-      <p class="sub">覆盖物理、化学、生物全高中教材实验：每卡含实验目的、实验本质、反应类型、仪器设备、药品材料、步骤、现象、考点与易错；化学实验可直达对应反应微观演示，可交互/模型的实验直接跳转实验台或结构模型。</p>
+      <p class="sub">覆盖物理、化学、生物全高中教材实验（数学演示独立入口）：每卡含实验目的、实验本质、反应类型、仪器设备、药品材料、步骤、现象、考点与易错；化学实验可直达对应反应微观演示，可交互/模型的实验直接跳转演示或结构模型。</p>
     </div>
   </div>
   <div class="cat-stats" id="catStats"></div>
   <div class="cat-toolbar" id="catSubjects"></div>
   <div class="row" style="margin-bottom:12px">
-    <span class="note">交互实验台直达：</span>
-    <a class="btn small" href="化学实验室.html#balance">配平天平</a>
-    <a class="btn small" href="模型工具.html#build">拼分子工坊</a>
-    <a class="btn small" href="物理实验室.html#projectile">平抛 · 卷尺与轨迹对照</a>
-    <a class="btn small" href="生物实验室.html#microscope">高倍显微镜实验台</a>
+    <span class="note">交互演示直达：</span>
+    <a class="btn small" href="化学演示.html#balance">配平天平</a>
+    <a class="btn small" href="模型演示.html#build">拼分子工坊</a>
+    <a class="btn small" href="物理演示.html#projectile">平抛 · 卷尺与轨迹对照</a>
+    <a class="btn small" href="生物演示.html#microscope">高倍显微镜演示</a>
+    <a class="btn small" href="数学演示.html#ellipse">数学 · 椭圆定义与离心率</a>
+    <a class="btn small" href="数学演示.html#seq">数学 · 数列与求和</a>
+    <a class="btn small" href="数学演示.html#deriv">数学 · 导数与单调性</a>
+    <a class="btn small" href="数学演示.html#prob">数学 · 二项分布与概率</a>
+    <a class="btn small" href="数学演示.html#solid">数学 · 立体几何与 2.5D 投影</a>
+    <a class="btn small" href="数学演示.html#stats">数学 · 频率分布直方图与统计</a>
+    <a class="btn small" href="数学演示.html#hyper">数学 · 双曲线与渐近线</a>
+    <a class="btn small" href="数学演示.html#parabola">数学 · 抛物线与焦点准线</a>
+    <a class="btn small" href="数学演示.html#normal">数学 · 正态分布与 3σ 原则</a>
+    <a class="btn small" href="数学演示.html#regression">数学 · 线性回归与最小二乘</a>
+    <a class="btn small" href="数学演示.html#indep">数学 · 独立性检验与列联表</a>
+    <a class="btn small" href="数学演示.html#triangle">数学 · 解三角形与正余弦定理</a>
+    <a class="btn small" href="数学演示.html#binomial">数学 · 计数原理与二项式定理</a>
+    <a class="btn small" href="数学演示.html#perm">数学 · 排列与组合</a>
+    <a class="btn small" href="数学演示.html#hypergeo">数学 · 超几何分布与不放回抽样</a>
+        <a class="btn small" href="数学演示.html#condprob">数学 · 条件概率与事件独立性</a>
+        <a class="btn small" href="数学演示.html#bayes">数学 · 全概率公式与贝叶斯公式</a>
+        <a class="btn small" href="数学演示.html#explog">数学 · 指数函数与对数函数</a>
+        <a class="btn small" href="数学演示.html#complex">数学 · 复数与复平面</a>
+        <a class="btn small" href="数学演示.html#zero">数学 · 函数零点与二分法</a>
+        <a class="btn small" href="数学演示.html#ineq">数学 · 基本不等式与均值链</a>
   </div>
   <div class="cat-toolbar filter">
     <input class="cat-search" id="catSearch" aria-label="搜索实验、仪器、药品或考点" placeholder="搜索实验名、仪器、药品、考点…">
@@ -119,10 +144,13 @@
   <div class="card-head"><h2 style="margin:0">实验记录本</h2><button class="btn small" id="nbClose">关闭</button></div>
   <p class="note" style="margin-top:0">记录保存在本机浏览器；可导出 CSV，不自动写入工作台台账。</p>
   <div class="table-wrap" style="max-height:280px">
-    <table><thead><tr><th>时间</th><th>实验室</th><th>实验</th><th>记录摘要</th></tr></thead><tbody id="nbList"><tr><td colspan="4" class="note">还没有保存的实验记录</td></tr></tbody></table>
+    <table><thead><tr><th>时间</th><th>模块</th><th>实验</th><th>记录摘要</th></tr></thead><tbody id="nbList"><tr><td colspan="4" class="note">还没有保存的实验记录</td></tr></tbody></table>
   </div>
   <div class="row" style="margin-top:10px"><button class="btn small" id="nbExport">导出记录本 CSV</button><button class="btn small" id="nbClear">清空记录本</button></div>
 </aside>
+<script src="lab-manifest.js"></script>
+<script src="lab-v2.js"></script>
+<script src="lab-sci.js"></script>
 <script src="lab-app.js"></script>
 <script src="experiments-data.js"></script>
 <script src="catalog.js"></script>

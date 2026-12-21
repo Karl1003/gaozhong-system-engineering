@@ -1,0 +1,3372 @@
+{
+  "schema": "workbench/academic-zh-candidates/v1",
+  "generatedAt": "2026-12-19T07:30:40.203600+00:00",
+  "note": "仅抽取教材定义句中的中文单语术语候选；confidence=C，未逐条回看原页，不并入 terms.json 终稿。",
+  "stats": {
+    "entries": 230,
+    "bySubject": {
+      "数学": 225,
+      "语文": 5
+    }
+  },
+  "entries": [
+    {
+      "subject": "数学",
+      "term": "一般式",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/08-直线的方程.md",
+          "line": 263,
+          "page": 70,
+          "excerpt": "(其中A,B不同时为0)叫做直线的一般式方程,简称一般式(generalform)."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "三棱台",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 146,
+          "page": 107,
+          "excerpt": "B′C′D′.由三棱锥、四棱锥、五棱锥……截得的棱台分别叫做三棱台、四棱台、五棱台……"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "三棱柱",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 96,
+          "page": 106,
+          "excerpt": "面可以是三角形、四边形、五边形……,我们把这样的棱柱分别叫做三棱柱、四棱柱、五棱柱……"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "三棱锥",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 122,
+          "page": 107,
+          "excerpt": "面可以是三角形、四边形、五边形……,我们把这样的棱锥分别叫做三棱锥、四棱锥、五棱锥……,其中三棱锥又叫四面体.底面是正多边"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "三维向量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/04-空间向量及其运算的坐标表示.md",
+          "line": 484,
+          "page": 28,
+          "excerpt": "表示.空间向量又称为三维向量.二维向量、三维向量统称为几何向量."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "三角函数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/13-三角函数的概念.md",
+          "line": 50,
+          "page": 185,
+          "excerpt": "tfunction).我们将正弦函数、余弦函数和正切函数统称为三角函数 (trigonometricfunction),通 常"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "三角形式",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/05-复数.md",
+          "line": 678,
+          "page": 91,
+          "excerpt": "cosθ+isinθ)叫做复数z=a+bi的三角表示式,简称三角形式.为了与三角形式区分开来,a+bi叫做复数的代数表示式,"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "三角形数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/01-数-列.md",
+          "line": 288,
+          "page": 14,
+          "excerpt": "排列的形状把数分成许多类,如图中第一行的1,3,6,10称为三角形数,第二行的"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "不确定性现象",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/15-概率.md",
+          "line": 1310,
+          "page": 271,
+          "excerpt": "称为确定性现象;有些不能预知结果,称为不确定性现象.我们把在一定条件下不能事先预知结果,但在大量重复观测下"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "两点式",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/08-直线的方程.md",
+          "line": 148,
+          "page": 67,
+          "excerpt": "我们把它叫做直线的两点式方程,简称两点式(two-pointform)."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "个体",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/14-统计.md",
+          "line": 25,
+          "page": 180,
+          "excerpt": "组成总体的每一个调查对象称为个体(individual).为了强调调查目的,也可以把调查"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "个税",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 302,
+          "page": 77,
+          "excerpt": "照《中华人民共和国个 人所得税法》向国家缴纳个人所得税(简称个税).2019年1月1日起,个税税额根据应 纳税所得额、税"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "中周期运动",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/17-三角函数的应用.md",
+          "line": 274,
+          "page": 257,
+          "excerpt": "各种周期运动的生物体,医学上把周期为24小时的生理 运动称为中周期运动,如血压、血糖浓度的变化;小于24小时的叫短周期运动,"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "事件",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/15-概率.md",
+          "line": 68,
+          "page": 236,
+          "excerpt": "样本空间Ω的子集称为随机事件(randomevent),简称事件,并把只包含一个样本点的事件称为基本事件(element"
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/15-概率.md",
+          "line": 69,
+          "page": 236,
+          "excerpt": "C,…表示.在每次试验中,当且仅当A中某个样本点出现时,称为事件A发生."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "二分法",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/09-函数的应用-（二）.md",
+          "line": 140,
+          "page": 152,
+          "excerpt": "值的方法叫做二分法 (bisectionmethod)."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "二手数据",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/14-统计.md",
+          "line": 422,
+          "page": 194,
+          "excerpt": "以利用,从而减少收集数据的成本.我们往往把这样获得的数据叫做二手数据.国家统计局是我国最主要的统计数据收集和发布的部门,调查"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "二次函数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 347,
+          "page": 58,
+          "excerpt": "ax2+bx+c,我们把使ax2+ bx+c=0的实数x叫做二次函数y=ax2+bx+c的零点.于 是,二次函数y=x2-1"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "二维向量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/04-空间向量及其运算的坐标表示.md",
+          "line": 483,
+          "page": 28,
+          "excerpt": "都可以用二元有序实数对(a1,a2)表示.平面向量又称为二维向量.给定空间一个单位正交基底,任意一个空间向量,都可用三元"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "二面角",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/13-空间直线、平面的垂直.md",
+          "line": 451,
+          "page": 163,
+          "excerpt": "如图8.6-21,从一条直线出发的两个半平面所组成的图形叫做二面角(dihedralan-"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "二项式定理",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/03-二项式定理.md",
+          "line": 98,
+          "page": 35,
+          "excerpt": "公式(1)叫做二项式定理(binomialtheorem),右边的多项式叫做(a"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "二项式系数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/03-二项式定理.md",
+          "line": 98,
+          "page": 35,
+          "excerpt": "项展开式,其中各项的系数Ckn(k=0,1,2,…,n)叫做二项式系数.式中的Cknan-kbk叫做二项展开式的通项,用Tk+"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "互为共轭复数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/05-复数.md",
+          "line": 202,
+          "page": 79,
+          "excerpt": "般地,当两个复数的实部相等,虚部互为相反数时,这两个复数叫做互为共轭复数"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "互为相反角",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/12-任意角和弧度制.md",
+          "line": 53,
+          "page": 176,
+          "excerpt": "们 把射线OA绕端点O按不同方向旋转相同的量所成的两个角叫做互为相反角.角α的相反 角记为-α.于是,像实数减法的 “减去一个"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "五边形数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/01-数-列.md",
+          "line": 289,
+          "page": 14,
+          "excerpt": "1,4,9,16称为正方形数,第三行的1,5,12,22称为五边形数.请你分别写出三角形数、正方形数和五边形数所构成的数列的"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "代数形式",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/05-复数.md",
+          "line": 678,
+          "page": 91,
+          "excerpt": ".为了与三角形式区分开来,a+bi叫做复数的代数表示式,简称代数形式."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "伯努利试验",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/08-二项分布与超几何分布.md",
+          "line": 19,
+          "page": 77,
+          "excerpt": "学检验结果为阳性或阴性等.我们把只包含两个可能结果的试验叫做伯努利试验(Bernoullitrials)."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "余弦曲线",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/14-三角函数的图象与性质.md",
+          "line": 110,
+          "page": 206,
+          "excerpt": "余弦函数y=cosx,x∈R的图象叫做余弦曲线 (cosinecurve).它是与正弦曲线具 有相同形"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "倍角公式",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/15-三角恒等变换.md",
+          "line": 183,
+          "page": 228,
+          "excerpt": "以上这些公式都叫做倍角公式.倍角公式给出了α的三 角函数与2α的三角函数之间的关系"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "偶函数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 760,
+          "page": 90,
+          "excerpt": "f(x),那么函数f(x)就叫做偶函数 (evenfunction)."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "元素",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 37,
+          "page": 9,
+          "excerpt": "一般地,我们把研究对象统称为元素 (element),把一些元素组成的总体叫做集合"
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/02-排列与组合.md",
+          "line": 46,
+          "page": 19,
+          "excerpt": "如果把上面问题中被取出的对象叫做元素,那么问题可叙述为:"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "先验概率",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/05-条件概率与全概率公式.md",
+          "line": 280,
+          "page": 56,
+          "excerpt": "验之前就已知的概率,它是第i台车床加工的零件所占的比例,称为先验概率.当已知抽到的零件是次品(B发生),P(Ai|B)是这件"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "全称量词命题",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 637,
+          "page": 33,
+          "excerpt": "fier),并用符号 “∀”表示.含有全称 量词的命题,叫做全称量词命题.例如,命题 “对任意的"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "全面调查",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/14-统计.md",
+          "line": 24,
+          "page": 180,
+          "excerpt": "变量.像人口普查这样,对每一个调查对象都进行调查的方法,称为全面调查,又称普查.在一个调查中,我们把调查对象的全体称为总体("
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "共线向量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/01-平面向量及其应用.md",
+          "line": 113,
+          "page": 11,
+          "excerpt": "都可以平移到同一条直线上,因此,平行向量也叫做共线向量(collinearvectors).^a^b^c"
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/02-空间向量及其运算.md",
+          "line": 47,
+          "page": 7,
+          "excerpt": "空间向量的有向线段所在的直线互相平行或重合,那么这些向量叫做共线向量(collinearvectors)或平行向量(para"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "共轭虚数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/05-复数.md",
+          "line": 203,
+          "page": 79,
+          "excerpt": "omplexnumber).虚部不等于0的两个共轭复数也叫做共轭虚数.复数z的共轭复数用z-表示,即如果z=a+bi,那么z"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "共面向量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/02-空间向量及其运算.md",
+          "line": 157,
+          "page": 9,
+          "excerpt": "α内,那么称向量a平行于平面α.平行于同一个平面的向量,叫做共面向量"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "几何向量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/04-空间向量及其运算的坐标表示.md",
+          "line": 484,
+          "page": 28,
+          "excerpt": "表示.空间向量又称为三维向量.二维向量、三维向量统称为几何向量."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "函数值",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 71,
+          "page": 69,
+          "excerpt": "(domain);与x的值相对应的y值叫做函数值,函数值的 集合{f(x)|x∈A}叫做函数的值域 (r"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "分层随机抽样",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/14-统计.md",
+          "line": 279,
+          "page": 189,
+          "excerpt": "所有子总体中抽取的样本合在一起作为总样本,这样的抽样方法称为分层随机抽样"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "分布列",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/06-离散型随机变量及其分布列.md",
+          "line": 98,
+          "page": 63,
+          "excerpt": "为X的概率分布列,简称分布列."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "分段函数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 221,
+          "page": 75,
+          "excerpt": "5中y= -x,x<0, x,x≥0烅烄 烆 这样的函数称为分段函数.生活 中,有很多可以用分段函数描述的实际问题,如出租车"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "分类变量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/13-列联表与独立性检验.md",
+          "line": 16,
+          "page": 129,
+          "excerpt": "一种特殊的随机变量,以区别不同的现象或性质,这类随机变量称为分类变量.分类变量的取值可以用实数表示,例如,"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "列举法",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 56,
+          "page": 10,
+          "excerpt": "一列举出来,并用花括号 “{ }”括起来表示集合的方 法叫做列举法."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "初相",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/17-三角函数的应用.md",
+          "line": 56,
+          "page": 250,
+          "excerpt": "ωx+φ称为相位;x=0时的相位φ称为初相."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "刹车距离",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/03-一元二次函数、方程和不等式.md",
+          "line": 482,
+          "page": 61,
+          "excerpt": "刹车距离是指汽车刹 车后由于惯性往前滑行的"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "半平面",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/13-空间直线、平面的垂直.md",
+          "line": 457,
+          "page": 163,
+          "excerpt": "分通常称为半平面."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "半开半闭区间",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 123,
+          "page": 71,
+          "excerpt": "; (3)满足不等式a≤x<b或a<x≤b的实数x的集合叫做半开半闭区间,分别表 示为 [a,b),(a,b].这里的实数a与b"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "半焦距",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/12-椭圆.md",
+          "line": 28,
+          "page": 110,
+          "excerpt": "叫做椭圆的焦距(focusdistance),焦距的一半称为半焦距."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "单位向量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/01-平面向量及其应用.md",
+          "line": 76,
+          "page": 10,
+          "excerpt": "长度等于1个单位长度的向量,叫做单位向量(unitvector)."
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/02-空间向量及其运算.md",
+          "line": 42,
+          "page": 7,
+          "excerpt": "⃗=0.模为1的向量叫做单位向量(unitvec-"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "单位圆",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/12-任意角和弧度制.md",
+          "line": 169,
+          "page": 179,
+          "excerpt": ",弧度单位用符号rad表示,读作弧度.我们把半径为1的圆叫做单位圆.如图5.1-11,在单位 圆O中,AB︵的长等于1,∠"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "单位正交基底",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/03-空间向量基本定理.md",
+          "line": 63,
+          "page": 17,
+          "excerpt": "个基底中的三个基向量两两垂直,且长度都为1,那么这个基底叫做单位正交基底,常用{i,j,k}表示.由空间向量基本定理可知,对空间"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "原点",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/04-空间向量及其运算的坐标表示.md",
+          "line": 25,
+          "page": 21,
+          "excerpt": "做坐标轴.这时我们就建立了一个空间直角坐标系Oxyz,O叫做原点,i,j,k都叫做坐标向量,通过每两条坐标轴的平面叫做坐"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "参数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/08-直线的方程.md",
+          "line": 372,
+          "page": 73,
+          "excerpt": "在①中,实数t是对应点P的参变数,简称参数.由上可知,对于直线l上的任意一点P(x,y),存在唯一"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "双曲线",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/13-双曲线.md",
+          "line": 70,
+          "page": 124,
+          "excerpt": "F1F2)的点的轨迹叫做双曲线(hyperbola).这两个定点叫做双曲线的焦点,两焦"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "变量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/14-统计.md",
+          "line": 24,
+          "page": 180,
+          "excerpt": "调查对象的指标值往往不同,它是一个变化的量,所以常把指标称为变量.像人口普查这样,对每一个调查对象都进行调查的方法,称为"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "古典概型",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/15-概率.md",
+          "line": 308,
+          "page": 243,
+          "excerpt": "简称古典概型."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "古典概型试验",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/15-概率.md",
+          "line": 307,
+          "page": 243,
+          "excerpt": "我们将具有以上两个特征的试验称为古典概型试验,其数学模型称为古典概率模型,"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "古典概率模型",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/15-概率.md",
+          "line": 307,
+          "page": 243,
+          "excerpt": "我们将具有以上两个特征的试验称为古典概型试验,其数学模型称为古典概率模型,"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "台体",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 236,
+          "page": 110,
+          "excerpt": "中棱柱与圆柱统称为柱体,棱锥与圆锥统称为锥体,棱台与圆台统称为台体."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "后验概率",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/05-条件概率与全概率公式.md",
+          "line": 280,
+          "page": 56,
+          "excerpt": "Ai|B)是这件次品来自第i台车床加工的可能性大小,通常称为后验概率.如果对加工的次品,要求操作员承担相应的责任,那么贝叶斯"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "向量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/01-平面向量及其应用.md",
+          "line": 36,
+          "page": 9,
+          "excerpt": "在数学中,我们把既有大小又有方向的量叫做向量"
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/01-平面向量及其应用.md",
+          "line": 72,
+          "page": 10,
+          "excerpt": "⃗的大小称为向量AB→"
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/02-平面向量的运算.md",
+          "line": 574,
+          "page": 24,
+          "excerpt": "⃗=b,则∠AOB=θ (0≤θ≤π)叫做向量"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "周期函数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/14-三角函数的图象与性质.md",
+          "line": 176,
+          "page": 208,
+          "excerpt": "f(x+T)=f(x), 那么函数f(x)就叫做周期函数 (periodicfunction).非零常数T叫做这"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "周期性",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/11-三角函数.md",
+          "line": 16,
+          "page": 174,
+          "excerpt": "规律,这种变化规律称为周期性.例如:地球自转引起的昼夜交 替变化和公转引起的四季交替"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "四分位数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/14-统计.md",
+          "line": 1011,
+          "page": 210,
+          "excerpt": ".这三个分位数把一组由小到大排列后的数据分成四等份,因此称为四分位数.其中第25百分位数也称为第一四分位数或下四分位数等,第"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "回归分析",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/12-一元线性回归模型及其应用.md",
+          "line": 219,
+          "page": 115,
+          "excerpt": "化的方法称为回归分析."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "因变量或响应变量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/12-一元线性回归模型及其应用.md",
+          "line": 54,
+          "page": 111,
+          "excerpt": "Y称为因变量或响应变量,x称为自变量或解释变量;a和b为模型的未知参数,a称为"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "圆台",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 211,
+          "page": 109,
+          "excerpt": "似,用平行于圆锥底面的平面去截圆锥,底面与截面之间的部分叫做圆台(circulartruncatedcone).图8.1"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "圆心",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/10-圆的方程.md",
+          "line": 39,
+          "page": 87,
+          "excerpt": "心A间的距离为r,点M就在⊙A上.这时,我们把方程(1)称为圆心为A(a,b),半径为r的圆的标准方程(standarde"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "圆柱",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 179,
+          "page": 108,
+          "excerpt": "所在直线为旋转轴,其余三边旋转一周形成的面所围成的旋转体叫做圆柱(circularcylinder).旋转轴叫做圆柱的轴"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "圆锥",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 197,
+          "page": 109,
+          "excerpt": "所在直线为旋转轴,其余两边旋转一周形成的面所围成的旋转体叫做圆锥"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "圆锥曲线",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/11-直线与圆、圆与圆的位置关系.md",
+          "line": 477,
+          "page": 109,
+          "excerpt": "别是椭圆、抛物线和双曲线.我们通常把椭圆、抛物线、双曲线统称为圆锥曲线(conicsections)."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "坐标向量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/04-空间向量及其运算的坐标表示.md",
+          "line": 25,
+          "page": 21,
+          "excerpt": "立了一个空间直角坐标系Oxyz,O叫做原点,i,j,k都叫做坐标向量,通过每两条坐标轴的平面叫做坐标平面,分别称为Oxy平面"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "坐标平面",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/04-空间向量及其运算的坐标表示.md",
+          "line": 25,
+          "page": 21,
+          "excerpt": "做原点,i,j,k都叫做坐标向量,通过每两条坐标轴的平面叫做坐标平面,分别称为Oxy平面,Oyz平面,Ozx平面,它们把空间"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "坐标轴",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/04-空间向量及其运算的坐标表示.md",
+          "line": 25,
+          "page": 21,
+          "excerpt": "它们的长为单位长度建立三条数轴:x轴、y轴、z轴,它们都叫做坐标轴.这时我们就建立了一个空间直角坐标系Oxyz,O叫做原点"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "垂足",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/13-空间直线、平面的垂直.md",
+          "line": 195,
+          "page": 156,
+          "excerpt": "α叫做直线l的垂面.直线与平面垂直时,它们唯一的公共点P叫做垂足."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "基向量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/03-空间向量基本定理.md",
+          "line": 62,
+          "page": 17,
+          "excerpt": "c}叫做空间的一个基底(base),a,b,c都叫做基向量(basevectors).空间任意三个不共面的向量都可"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "基本事件",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/15-概率.md",
+          "line": 68,
+          "page": 236,
+          "excerpt": "domevent),简称事件,并把只包含一个样本点的事件称为基本事件(elementaryevent).随机事件一般用大写字"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "基线",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/04-平面向量的应用.md",
+          "line": 562,
+          "page": 56,
+          "excerpt": "定的线段叫做基线,如例9中的CD.为使测量具有较高的精确度,应根据实际需"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "复利",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/03-等比数列.md",
+          "line": 34,
+          "page": 32,
+          "excerpt": "?复利是指把前一期"
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/03-等比数列.md",
+          "line": 197,
+          "page": 36,
+          "excerpt": "分析:复利是指把前一期的利息与本金之和算作本金,再计算下一期的利息,所"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "复合音",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/17-三角函数的应用.md",
+          "line": 276,
+          "page": 257,
+          "excerpt": "我们平时听到的乐音不只是一个音在响,而是许多个音的结合,称为复合音.复合音的产生是因为发声体在全段振动,产生频率为f的基音"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "复平面",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/05-复数.md",
+          "line": 121,
+          "page": 77,
+          "excerpt": "点Z(a,b)表示.这个建立了直角坐标系来表示复数的平面叫做复平面,x轴叫做实轴,y轴叫做虚轴.显然,实轴上的点都表示实数"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "复数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/05-复数.md",
+          "line": 52,
+          "page": 76,
+          "excerpt": "我们把形如a+bi(a,b∈R)的数叫做复数(complexnumber),其中i叫做虚数单位(im"
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/05-复数.md",
+          "line": 57,
+          "page": 76,
+          "excerpt": "bi都有a,b∈R,其中的a与b分别叫做复数z的实部(realpart)与虚部(imaginary"
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/05-复数.md",
+          "line": 165,
+          "page": 78,
+          "excerpt": "⃗的模叫做复数z=a+bi的模(modu-"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "复数集",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/05-复数.md",
+          "line": 54,
+          "page": 76,
+          "excerpt": "}叫做复数集(setofcom-"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "多面体",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 34,
+          "page": 104,
+          "excerpt": "一般地,由若干个平面多边形围成的几何体叫做多面体"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "存在",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 666,
+          "page": 34,
+          "excerpt": "4)是命题.短语 “存在一个”“至少有一个”在逻辑中通常叫做存在"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "存在量词命题",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 667,
+          "page": 34,
+          "excerpt": "fier),并用符号 “∃”表示.含有存在 量词的命题,叫做存在量词命题.例如,命题 “有的平行四边形是菱形”“有一个素数不"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "实数集",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 52,
+          "page": 10,
+          "excerpt": "全体实数组成的集合称为实数集,记作R."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "实轴",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/05-复数.md",
+          "line": 121,
+          "page": 77,
+          "excerpt": "示.这个建立了直角坐标系来表示复数的平面叫做复平面,x轴叫做实轴,y轴叫做虚轴.显然,实轴上的点都表示实数;除了原点外,"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "对数函数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/08-对数函数.md",
+          "line": 33,
+          "page": 137,
+          "excerpt": "a≠1).一般地,函数y=logax(a>0,且a≠1)叫做对数函数 (logarithmicfunction),其中"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "对数换底公式",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/07-对数.md",
+          "line": 97,
+          "page": 132,
+          "excerpt": "我们把上式叫做对数换底公式.在4.2.1的问题1中,求经过多少年B地景区的游客人次"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "导数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/05-导数的概念及其意义.md",
+          "line": 484,
+          "page": 74,
+          "excerpt": "y=f(x)的导函数(derivedfunction)(简称导数).y=f(x)的导函数有时也记作y′,即"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "差角",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/15-三角恒等变换.md",
+          "line": 55,
+          "page": 223,
+          "excerpt": "任意角α,β的正弦、余弦与其差角α-β的余弦之间的关系,称为差角 的余弦公式,简记作C(α-β)."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "差角公式",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/15-三角恒等变换.md",
+          "line": 111,
+          "page": 225,
+          "excerpt": "公式.类似地,S(α-β),C(α-β),T(α-β)都叫做差角公式."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "帕斯卡三角",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/03-二项式定理.md",
+          "line": 610,
+          "page": 44,
+          "excerpt": "ascal,1623—1662)首先发现的,他们把这个表叫做帕斯卡三角.这就是说,杨辉三角的发现要比欧洲早600年左右,由此可"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "常数列",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/01-数-列.md",
+          "line": 108,
+          "page": 9,
+          "excerpt": "于它的前一项的数列叫做递减数列.特别地,各项都相等的数列叫做常数列."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "常用对数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/07-对数.md",
+          "line": 24,
+          "page": 129,
+          "excerpt": "通常,我们将以10为底的对数叫做常用对数 (common"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "幂函数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 955,
+          "page": 96,
+          "excerpt": "-1;它们都是形如y=xα的函数. 一般地,函数y=xα叫做幂函数 (powerfunction),其 中x是自变量,α是"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "平行六面体",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 98,
+          "page": 106,
+          "excerpt": "正棱柱(图8.1-6(3)).底面是平行四边形的四棱柱也叫做平行六面体"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "平行向量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/01-平面向量及其应用.md",
+          "line": 96,
+          "page": 10,
+          "excerpt": "方向相同或相反的非零向量叫做平行向量(parallelvectors)."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "平行四边形",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 518,
+          "page": 28,
+          "excerpt": "两组对边分别平行的四边形叫做平行四边形,"
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 521,
+          "page": 28,
+          "excerpt": "两组对边分别相等的四边形叫做平行四边形;"
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 522,
+          "page": 28,
+          "excerpt": "对角线互相平分的四边形叫做平行四边形.类似地,利用 “两个三角形全等”的充要条件,可以给出"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "平面向量基本定理",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/04-平面向量的应用.md",
+          "line": 892,
+          "page": 65,
+          "excerpt": "在解决几何问题时,这种表示发挥了基础性作用,因此我们把它叫做平面向量基本定理.特别地,我们以{i,j}为基底,建立了平面直角坐标系O"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "年衰变率",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/03-等比数列.md",
+          "line": 583,
+          "page": 46,
+          "excerpt": "核总数为N0,经过一年原子核总数衰变为N0q,常数1-q称为年衰变率.考古学中常利用死亡的生物体中碳14元素稳定持续衰变的现"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "开区间",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 123,
+          "page": 71,
+          "excerpt": "[a,b]; (2)满足不等式a<x<b的实数x的集合叫做开区间,表示为 (a,b); (3)满足不等式a≤x<b或a<"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "异面直线",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/11-空间点、直线、平面之间的位置关系.md",
+          "line": 180,
+          "page": 136,
+          "excerpt": "我们把不同在任何一个平面内的两条直线叫做异面直线.于是,空间两条直线的位置关系有三种:"
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/13-空间直线、平面的垂直.md",
+          "line": 55,
+          "page": 154,
+          "excerpt": "别作直线a′∥a,b′∥b,我们把直线a′与b′所成的角叫做异面直线a与b所成的角(或夹角)."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "总体",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/14-统计.md",
+          "line": 24,
+          "page": 180,
+          "excerpt": "为全面调查,又称普查.在一个调查中,我们把调查对象的全体称为总体(population),"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "截距参数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/12-一元线性回归模型及其应用.md",
+          "line": 54,
+          "page": 111,
+          "excerpt": "变量,x称为自变量或解释变量;a和b为模型的未知参数,a称为截距参数,b称为斜率参数;e是Y与bx+a之间的随机误差.模型中"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "截距式",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/08-直线的方程.md",
+          "line": 166,
+          "page": 68,
+          "excerpt": "与b确定,我们把方程xa+yb=1叫做直线的截距式方程,简称截距式(interceptform)."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "投资风险",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/07-离散型随机变量的数字特征.md",
+          "line": 374,
+          "page": 75,
+          "excerpt": "析:股票投资收益是随机变量,期望收益就是随机变量的均值.投资风险是指收益的不确定性,在两种股票期望收益相差不大的情况下,可以"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "抛物线",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/14-抛物线.md",
+          "line": 32,
+          "page": 135,
+          "excerpt": "定点F和一条定直线l(l不经过点F)的距离相等的点的轨迹叫做抛物线(parabola).点F叫做抛物线的焦点,直线l叫做抛"
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/05-导数的概念及其意义.md",
+          "line": 149,
+          "page": 67,
+          "excerpt": "P0P无限趋近于一个确定的位置,这个确定位置的直线P0T称为抛物线f(x)=x2在点P0(1,1)处的切线."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "抛物面",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/14-抛物线.md",
+          "line": 392,
+          "page": 145,
+          "excerpt": "个由抛物线绕它的对称轴旋转所得到的曲面(图2),这种曲面叫做抛物面.抛物线有一条重要性质:从焦点发出的光线,经过抛物线上的"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "抽样调查",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/14-统计.md",
+          "line": 27,
+          "page": 180,
+          "excerpt": "调查,并以此为依据对总体的情况作出估计和推断的调查方法,称为抽样调查(samplingsurvey).我们把从总体中抽取的那"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "指数函数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/06-指数.md",
+          "line": 276,
+          "page": 120,
+          "excerpt": "不等于1的常量.一般地,函数y=ax(a>0,且a≠1)叫做指数函数 (exponentialfunction),其中指 数"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "指数衰减",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/06-指数.md",
+          "line": 267,
+          "page": 120,
+          "excerpt": "减率衰减.像这样,衰减率为常数的变化方式,我们称为指数衰减.因此,死亡生物体内 碳14含量呈指数衰减."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "振子",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/17-三角函数的应用.md",
+          "line": 20,
+          "page": 249,
+          "excerpt": "问题1 某个弹簧振子 (简称振子)在完成一次全振动 的过程中,时间t (单位:s)与位移"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "排列数公式",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/02-排列与组合.md",
+          "line": 185,
+          "page": 23,
+          "excerpt": "这里,m,n∈N*,并且m≤n.这个公式叫做排列数公式."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "描述法",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 86,
+          "page": 11,
+          "excerpt": "{x∈A|P(x)}, 这种表示集合的方法称为描述法."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "放回简单随机抽样",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/14-统计.md",
+          "line": 50,
+          "page": 181,
+          "excerpt": "总体内的各个个体被抽到的概率都相等,我们把这样的抽样方法叫做放回简单随机抽样;如果抽取是不放回的,且每次抽取时总体内未进入样本的各个"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "放射性物质",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/06-指数.md",
+          "line": 326,
+          "page": 122,
+          "excerpt": "90、碘131、 铯137、镭226等也都是放射性物质.放射性物质是指那些能自然地向外辐射能 量,发出射线的物质.在一个给定的"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "散点图",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/11-成对数据的统计相关性.md",
+          "line": 54,
+          "page": 99,
+          "excerpt": "些点组成了如图8.1-1所示的统计图.我们把这样的统计图叫做散点图(scatterplot)."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "数列",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/01-数-列.md",
+          "line": 14,
+          "page": 6,
+          "excerpt": "事物,或者记录一个过程.像这样按照确定的顺序排列的一列数称为数列.如果用正整数表示事物发展过程的先后顺序,并且把这样的正"
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/01-数-列.md",
+          "line": 59,
+          "page": 8,
+          "excerpt": "一般地,我们把按照确定的顺序排列的一列数称为数列"
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/01-数-列.md",
+          "line": 215,
+          "page": 12,
+          "excerpt": "之一.我们把数列{an}从第1项起到第n项止的各项之和,称为数列{an}的前n项和,记作Sn,即"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "数学归纳法",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/03-等比数列.md",
+          "line": 721,
+          "page": 51,
+          "excerpt": "以断定命题对从n0开始的所有正整数n都成立,这种证明方法称为数学归纳法(mathematicalinduction)."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "数量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/01-平面向量及其应用.md",
+          "line": 37,
+          "page": 9,
+          "excerpt": "(vector),而把只有大小没有方向的量称为数量,如年龄、"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "整数集",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 50,
+          "page": 10,
+          "excerpt": "全体整数组成的集合称为整数集,记作Z;"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "斐波那契数列",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/01-数-列.md",
+          "line": 321,
+          "page": 15,
+          "excerpt": "这是一个由递推公式给出的数列,称为斐波那契数列."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "斜截式",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/08-直线的方程.md",
+          "line": 97,
+          "page": 66,
+          "excerpt": "kx+b叫做直线的斜截式方程,简称斜截式(slopeinter-"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "斜棱柱",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 98,
+          "page": 106,
+          "excerpt": "8.1-6(1)(3)),侧棱不垂直于底面的棱柱叫做斜棱柱(图8.1-6(2)(4)).底面是正多边形的直棱柱叫做"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "斜率参数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/12-一元线性回归模型及其应用.md",
+          "line": 54,
+          "page": 111,
+          "excerpt": "量或解释变量;a和b为模型的未知参数,a称为截距参数,b称为斜率参数;e是Y与bx+a之间的随机误差.模型中的Y也是随机变量"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "斜足",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/13-空间直线、平面的垂直.md",
+          "line": 264,
+          "page": 158,
+          "excerpt": "平面垂直,这条直线叫做这个平面的斜线,斜线和平面的交点A叫做斜足.过斜线上斜足以外的一点P向平面α引如果AB是平面α内的"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "旋转体",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 58,
+          "page": 105,
+          "excerpt": "直线旋转所形成的曲面叫做旋转面,封闭的旋转面围成的几何体叫做旋转体(solidofrotation).这条定直线叫做旋转体"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "旋转面",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 58,
+          "page": 105,
+          "excerpt": "线(包括直线)绕它所在平面内的一条定直线旋转所形成的曲面叫做旋转面,封闭的旋转面围成的几何体叫做旋转体(solidofro"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "无穷数列",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/01-数-列.md",
+          "line": 58,
+          "page": 8,
+          "excerpt": "列叫做无穷数列."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "最小二乘法",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/12-一元线性回归模型及其应用.md",
+          "line": 192,
+          "page": 115,
+          "excerpt": "这种求经验回归方程的方法叫做最小二乘法?,求得的^b,^a"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "期望",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/07-离散型随机变量的数字特征.md",
+          "line": 59,
+          "page": 68,
+          "excerpt": "athematicalexpectation),数学期望简称期望.均值是随机变量可能取值关于取值概率的加权平均数,它综合"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "条件概率",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/05-条件概率与全概率公式.md",
+          "line": 88,
+          "page": 50,
+          "excerpt": "为在事件A发生的条件下,事件B发生的条件概率,简称条件概率(conditionalproba-"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "极值",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/07-导数在研究函数中的应用.md",
+          "line": 259,
+          "page": 96,
+          "excerpt": "的极大值.极小值点、极大值点统称为极值点,极小值和极大值统称为极值(extremum)."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "极值点",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/07-导数在研究函数中的应用.md",
+          "line": 259,
+          "page": 96,
+          "excerpt": "f(b)叫做函数y=f(x)的极大值.极小值点、极大值点统称为极值点,极小值和极大值统称为极值(extremum)."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "柱体",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 236,
+          "page": 110,
+          "excerpt": "、圆柱、圆锥、圆台和球是常见的简单几何体.其中棱柱与圆柱统称为柱体,棱锥与圆锥统称为锥体,棱台与圆台统称为台体."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "样本",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/14-统计.md",
+          "line": 27,
+          "page": 180,
+          "excerpt": "plingsurvey).我们把从总体中抽取的那部分个体称为样本(sample),样本中包含的个体数称为样本容量,简称样"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "样本容量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/14-统计.md",
+          "line": 27,
+          "page": 180,
+          "excerpt": "的那部分个体称为样本(sample),样本中包含的个体数称为样本容量,简称样本量.调查样本获得的变量值称为样本的观测数据,简"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "样本数据",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/14-统计.md",
+          "line": 27,
+          "page": 180,
+          "excerpt": "量,简称样本量.调查样本获得的变量值称为样本的观测数据,简称样本数据."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "样本点",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/15-概率.md",
+          "line": 38,
+          "page": 235,
+          "excerpt": "我们把随机试验E的每个可能的基本结果称为样本点,"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "样本量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/14-统计.md",
+          "line": 27,
+          "page": 180,
+          "excerpt": "为样本(sample),样本中包含的个体数称为样本容量,简称样本量.调查样本获得的变量值称为样本的观测数据,简称样本数据."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "根式",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/06-指数.md",
+          "line": 31,
+          "page": 111,
+          "excerpt": "式子n√a叫做根式 (radical),这里n叫做根指数,a叫做 被开方数"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "根指数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/06-指数.md",
+          "line": 31,
+          "page": 111,
+          "excerpt": "式子n√a叫做根式 (radical),这里n叫做根指数,a叫做 被开方数.根据n次方根的意义,可得"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "棣莫弗定理",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/05-复数.md",
+          "line": 1013,
+          "page": 98,
+          "excerpt": "的模的n次幂,它的辐角等于这个复数的辐角的n倍,这个结论叫做棣莫弗定理."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "棱台",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 130,
+          "page": 107,
+          "excerpt": "我们把底面和截面之间那部分多面体叫做棱台(frustumof"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "棱柱",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 74,
+          "page": 105,
+          "excerpt": "相邻两个四边形的公共边都互相平行,由这些面所围成的多面体叫做棱柱(prism).图8.1-1中的茶叶盒所表示的多面体就是"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "棱锥",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 105,
+          "page": 106,
+          "excerpt": "由这些面所围成的多面体叫做棱锥(pyramid).这个多边形面叫做棱锥的底面;有公共顶"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "椭圆",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/12-椭圆.md",
+          "line": 28,
+          "page": 110,
+          "excerpt": "点F1,F2的距离的和等于常数(大于F1F2)的点的轨迹叫做椭圆(ellipse).这两个定点叫做椭圆的焦点(focus"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "正切函数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/13-三角函数的概念.md",
+          "line": 50,
+          "page": 185,
+          "excerpt": "量,以单位圆上点的纵坐标与横坐标的比值为函数值的 函数,称为正切函数 (tangentfunction).我们将正弦函数、余"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "正切曲线",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/14-三角函数的图象与性质.md",
+          "line": 419,
+          "page": 218,
+          "excerpt": "anx,x∈R,x≠π2+kπ,k∈Z 的图象,我们把它叫做正切曲线 (tangentcurve)(图5.4-11)."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "正弦曲线",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/14-三角函数的图象与性质.md",
+          "line": 66,
+          "page": 204,
+          "excerpt": "sinx,x∈R的图象 (图5.4-4).正弦函数的图象叫做正弦曲线 (sinecurve),是一条 “波浪起伏”的连续光滑"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "正态曲线",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/09-正态分布.md",
+          "line": 89,
+          "page": 89,
+          "excerpt": "f(x)为正态密度函数,称它的图象为正态密度曲线,简称正态曲线,如图7.5-4所示.若随机变量X的概率分布密度函数为f"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "正整数集",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 49,
+          "page": 10,
+          "excerpt": "全体正整数组成的集合称为正整数集,记作N*或N+;"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "正方形数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/01-数-列.md",
+          "line": 289,
+          "page": 14,
+          "excerpt": "1,4,9,16称为正方形数,第三行的1,5,12,22称为五边形数.请你分别写出三"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "正棱柱",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 98,
+          "page": 106,
+          "excerpt": "棱柱(图8.1-6(2)(4)).底面是正多边形的直棱柱叫做正棱柱(图8.1-6(3)).底面是平行四边形的四棱柱也叫做平"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "正棱锥",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 122,
+          "page": 107,
+          "excerpt": "底面是正多边形,并且顶点与底面中心的连线垂直于底面的棱锥叫做正棱锥."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "正角",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/12-任意角和弧度制.md",
+          "line": 33,
+          "page": 175,
+          "excerpt": "”.我们规定,一条射线绕其端点按逆时针方向旋转形 成的角叫做正角,按顺时针方向旋转形成的角叫做负角."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "残差",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/12-一元线性回归模型及其应用.md",
+          "line": 235,
+          "page": 116,
+          "excerpt": "验回归方程得到的^y称为预测值,观测值减去预测值所得的差称为残差.残差是随机误差的估计结果,通过对残差的分析可以判断模型"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "残差分析",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/12-一元线性回归模型及其应用.md",
+          "line": 235,
+          "page": 116,
+          "excerpt": "的效果,以及判断原始数据中是否存在可疑数据等,这方面工作称为残差分析."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "测量基点",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/04-平面向量的应用.md",
+          "line": 523,
+          "page": 56,
+          "excerpt": "分析:若测量者在A,B两点的对岸取定一点C(称作测量基点),则在点C处只能测出∠ACB的大小,因而无法解决问题."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "点斜式",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/08-直线的方程.md",
+          "line": 58,
+          "page": 65,
+          "excerpt": "0)及该直线的斜率k确定,我们把它叫做直线的点斜式方程,简称点斜式(pointslopeform)."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "独立",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/15-概率.md",
+          "line": 795,
+          "page": 257,
+          "excerpt": "成立,则称事件A与事件B相互独立,简称为独立."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "独立性检验",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/13-列联表与独立性检验.md",
+          "line": 484,
+          "page": 136,
+          "excerpt": "“卡方独立性检验”,简称独立性检验(testofindependence)."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "球体",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 221,
+          "page": 109,
+          "excerpt": "球面所围成的旋转体叫做球体(spheroid),简称球.半圆的圆心叫做球的球心;连"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "球面",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 220,
+          "page": 109,
+          "excerpt": "13,半圆以它的直径所在直线为旋转轴,旋转一周形成的曲面叫做球面,"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "直二面角",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/13-空间直线、平面的垂直.md",
+          "line": 475,
+          "page": 163,
+          "excerpt": "角是多少度,就说这个二面角是多少度.平面角是直角的二面角叫做直二面角.二面角的平面角α的取值范围是0°≤"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "直棱柱",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 97,
+          "page": 106,
+          "excerpt": "交线和地面的关系一样.一般地,我们把侧棱垂直于底面的棱柱叫做直棱柱(图"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "直线在平面外",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/11-空间点、直线、平面之间的位置关系.md",
+          "line": 203,
+          "page": 136,
+          "excerpt": "当直线与平面相交或平行时,直线不在平面内,也称为直线在平面外."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "相似三角形",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 588,
+          "page": 31,
+          "excerpt": "条边成比例的两个三角形叫做相似三角形.记p:三个角分别相等且三条边成比例.因为p⇒q,q⇒p"
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 608,
+          "page": 32,
+          "excerpt": "造出相似三角形的等价定义: (1)三边成比例的两个三角形叫做相似三角形;"
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 609,
+          "page": 32,
+          "excerpt": "(2)两边成比例且夹角相等的两个三角形叫做相似三角形;"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "相位",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/17-三角函数的应用.md",
+          "line": 56,
+          "page": 250,
+          "excerpt": "ωx+φ称为相位;x=0时的相位φ称为初相."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "相关关系",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/11-成对数据的统计相关性.md",
+          "line": 17,
+          "page": 98,
+          "excerpt": "有确切到可由其中的一个去精确地决定另一个的程度,这种关系称为相关关系(correlation)."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "相等向量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/01-平面向量及其应用.md",
+          "line": 106,
+          "page": 11,
+          "excerpt": "长度相等且方向相同的向量叫做相等向量(equalvectors).如图"
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/02-空间向量及其运算.md",
+          "line": 55,
+          "page": 8,
+          "excerpt": "方向相同且模相等的向量叫做相等向量(equalvectors).因此,在空间,同向且等长的"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "真数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/07-对数.md",
+          "line": 20,
+          "page": 129,
+          "excerpt": "x=logaN, 其中a叫做对数的底数,N 叫做真数.例如,由于2=1.11x,所以x就是以1.11为底2的"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "瞬时变化率",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/05-导数的概念及其意义.md",
+          "line": 257,
+          "page": 70,
+          "excerpt": "(也称为瞬时变化率),记作f′(x0)或y′|x=x0,即根据物体的路程关"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "瞬时速度",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/05-导数的概念及其意义.md",
+          "line": 44,
+          "page": 65,
+          "excerpt": "状态,需要引入瞬时速度的概念.我们把物体在某一时刻的速度称为瞬时速度(instantaneousvelocity)."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "矢量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/01-平面向量及其应用.md",
+          "line": 254,
+          "page": 13,
+          "excerpt": "向量最初应用于物理学,被称为矢量.很多物理量,如力、位移、速度、电场强度、磁感应强度等都"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "确定性现象",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/15-概率.md",
+          "line": 1310,
+          "page": 271,
+          "excerpt": "称为确定性现象;有些不能预知结果,称为不确定性现象.我们把在一定条件下"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "离散型随机变量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/06-离散型随机变量及其分布列.md",
+          "line": 69,
+          "page": 62,
+          "excerpt": ".像这样,可能取值为有限个或可以一一列举的随机变量,我们称为离散型随机变量(discreterandomvariable).通常用"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "空间几何体",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 15,
+          "page": 104,
+          "excerpt": "小,而不考虑其他因素,那么由这些物体抽象出来的空间图形就叫做空间几何体.本节我们主要从几何体的组成元素及其相互关系的角度,认识"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "空间向量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/02-空间向量及其运算.md",
+          "line": 21,
+          "page": 7,
+          "excerpt": "与平面向量一样,在空间,我们把具有大小和方向的量叫做空间向量(spacevector),空间向量的大小叫做空间向量的"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "空间平面",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/05-空间向量的应用.md",
+          "line": 99,
+          "page": 32,
+          "excerpt": "我们把③式称为空间平面ABC的向量表示式.由此可知,空间中任意平面由空间一点及"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "空集",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 191,
+          "page": 15,
+          "excerpt": "根组成的集合中没有元素.一般地,我们把不含任何元素的集合叫做空集 (empty"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "笛卡儿直角坐标系",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/09-直线的交点坐标与距离公式.md",
+          "line": 518,
+          "page": 86,
+          "excerpt": "出的第一步具有决定意义,所以人们仍然把后来的直角坐标系,叫做笛卡儿直角坐标系."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "第二数学归纳法",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/03-等比数列.md",
+          "line": 1123,
+          "page": 62,
+          "excerpt": "以断定命题对从n0开始的所有正整数n都成立.这种证明方法称为第二数学归纳法.试用第二数学归纳法证明如下命题:"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "等差数列",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/02-等差数列.md",
+          "line": 62,
+          "page": 18,
+          "excerpt": ",每一项与它的前一项的差都等于同一个常数,那么这个数列就叫做等差数列(arithmeticprogression),这个常数"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "等比数列",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/03-等比数列.md",
+          "line": 57,
+          "page": 33,
+          "excerpt": "起,每一项与它的前一项的比都等于同一个常数,那么这个数列叫做等比数列(geometricprogression),这个常数叫"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "等轴双曲线",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/13-双曲线.md",
+          "line": 289,
+          "page": 128,
+          "excerpt": "实轴和虚轴等长的双曲线叫做等轴双曲线."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "简单组合体",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 240,
+          "page": 110,
+          "excerpt": "外,还有大量的几何体是由简单几何体组合而成的,这些几何体称作简单组合体."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "简单随机抽样",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/14-统计.md",
+          "line": 57,
+          "page": 182,
+          "excerpt": "单随机抽样.放回简单随机抽样和不放回简单随机抽样统称为简单随机抽样(simpleran-"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "简单随机样本",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/14-统计.md",
+          "line": 58,
+          "page": 182,
+          "excerpt": "domsampling).通过简单随机抽样获得的样本称为简单随机样本."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "纯虚数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/05-复数.md",
+          "line": 63,
+          "page": 76,
+          "excerpt": "imaginarynumber);当a=0且b≠0时,它叫做纯虚数."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "组合数公式",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/02-排列与组合.md",
+          "line": 418,
+          "page": 29,
+          "excerpt": "这里n,m∈N*,并且m≤n.这个公式叫做组合数公式."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "经验回归直线",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/12-一元线性回归模型及其应用.md",
+          "line": 191,
+          "page": 115,
+          "excerpt": "x的经验回归方程,也称经验回归函数或经验回归公式,其图形称为经验回归直线."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "综合法",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/06-直线和圆的方程.md",
+          "line": 15,
+          "page": 55,
+          "excerpt": "算等方法研究几何图形的形状、大小和位置关系,这种方法通常称为综合法.本章我们采用坐标法研究几何图形的性质.坐标法是解析几何"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "自变量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 70,
+          "page": 69,
+          "excerpt": "其中,x叫做自变量,x的取值范围A 叫做函数的定义域"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "自变量或解释变量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/12-一元线性回归模型及其应用.md",
+          "line": 54,
+          "page": 111,
+          "excerpt": "Y称为因变量或响应变量,x称为自变量或解释变量;a和b为模型的未知参数,a称为截距参数,b称为斜率参数"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "自然对数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/07-对数.md",
+          "line": 25,
+          "page": 129,
+          "excerpt": "无理数e=2.71828…为底数的对 数,以e为底的对数称为自然对数 (naturallogarithm),并 把logeN"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "虚数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/05-复数.md",
+          "line": 63,
+          "page": 76,
+          "excerpt": "它是实数0;当b≠0时,它叫做虚数(imaginarynumber);当a=0且b≠0时,"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "虚数单位",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/05-复数.md",
+          "line": 52,
+          "page": 76,
+          "excerpt": "∈R)的数叫做复数(complexnumber),其中i叫做虚数单位(imaginaryunit).全体复数构成的集合C=a"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "虚轴",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/05-复数.md",
+          "line": 121,
+          "page": 77,
+          "excerpt": "直角坐标系来表示复数的平面叫做复平面,x轴叫做实轴,y轴叫做虚轴.显然,实轴上的点都表示实数;除了原点外,虚轴上的点都表"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "衰减",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/06-指数.md",
+          "line": 251,
+          "page": 120,
+          "excerpt": "生物死亡后,它机体内原有的碳14含量会按确定的比率衰减(称为衰减 率),大约每经过5730年衰减为原来的一半,这个时间称"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "观测值",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/12-一元线性回归模型及其应用.md",
+          "line": 235,
+          "page": 116,
+          "excerpt": "对于响应变量Y,通过观测得到的数据称为观测值,通过经验回归方程得到的^y称为预测值,观测值减去预测值"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "角度制",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/12-任意角和弧度制.md",
+          "line": 146,
+          "page": 179,
+          "excerpt": "角等于周角的1360.这种用度作为单 位来度量角的单位制叫做角度制.下面介绍在数学和其他科学研究中经常采用的另一种度量角的"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "解三角形",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/04-平面向量的应用.md",
+          "line": 290,
+          "page": 50,
+          "excerpt": "c叫做三角形的元素.已知三角形的几个元素求其他元素的过程叫做解三角形(solvingatriangle)."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "试验",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/15-概率.md",
+          "line": 27,
+          "page": 235,
+          "excerpt": "实现和对它的观察称为随机试验(randomtrial),简称试验,常用字母E表示.我们感兴趣的是具有以下特点的随机试验:"
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/15-概率.md",
+          "line": 39,
+          "page": 235,
+          "excerpt": "全体样本点的集合称为试验E的样本空间(samplespace)."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "诱导公式",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/13-三角函数的概念.md",
+          "line": 483,
+          "page": 199,
+          "excerpt": ",可以实现正弦函数与余弦函数的相互转化.公式一~公式六都叫做诱导公式."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "谢尔宾斯基三角形",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/01-数-列.md",
+          "line": 177,
+          "page": 11,
+          "excerpt": "例4 图4.1-3中的一系列三角形图案称为谢尔宾斯基三角形.在图中4个大三角形中,着色的三角形的个数依次构成一个数"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "贝叶斯方法",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/05-条件概率与全概率公式.md",
+          "line": 375,
+          "page": 58,
+          "excerpt": "努力,发展出了以贝叶斯公式为基础的系统的推理和决策方法,称为贝叶斯方法.该方法的基本程序是首先确定先验概率,然后利用贝叶斯公式"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "负角",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/12-任意角和弧度制.md",
+          "line": 33,
+          "page": 175,
+          "excerpt": "时针方向旋转形 成的角叫做正角,按顺时针方向旋转形成的角叫做负角."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "轨迹",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/10-圆的方程.md",
+          "line": 262,
+          "page": 92,
+          "excerpt": "足的关系式.轨迹是指点"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "递减数列",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/01-数-列.md",
+          "line": 108,
+          "page": 9,
+          "excerpt": "列叫做递增数列;从第2项起,每一项都小于它的前一项的数列叫做递减数列.特别地,各项都相等的数列叫做常数列."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "递增数列",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/01-数-列.md",
+          "line": 108,
+          "page": 9,
+          "excerpt": "义数列的单调性.从第2项起,每一项都大于它的前一项的数列叫做递增数列;从第2项起,每一项都小于它的前一项的数列叫做递减数列."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "量词",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 623,
+          "page": 33,
+          "excerpt": "可以使它们成为一个命题,我们把这样的短语称为量词.本 节将学习全称量词和存在量词,以及如何正确地对含有一"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "锥体",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/08-基本立体图形.md",
+          "line": 236,
+          "page": 110,
+          "excerpt": "是常见的简单几何体.其中棱柱与圆柱统称为柱体,棱锥与圆锥统称为锥体,棱台与圆台统称为台体."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "闭区间",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/04-函数的概念与性质.md",
+          "line": 123,
+          "page": 71,
+          "excerpt": "b.我们规定: (1)满足不等式a≤x≤b的实数x的集合叫做闭区间,表示为 [a,b]; (2)满足不等式a<x<b的实数"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "随机事件",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/15-概率.md",
+          "line": 68,
+          "page": 236,
+          "excerpt": "本空间的子集来表示.为了叙述方便,我们将样本空间Ω的子集称为随机事件(randomevent),简称事件,并把只包含一个样本"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "随机数",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/15-概率.md",
+          "line": 1074,
+          "page": 265,
+          "excerpt": "码就称为随机数.计算器"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "随机现象",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/15-概率.md",
+          "line": 14,
+          "page": 234,
+          "excerpt": "大量重复观测下,各个结果出现的频率却具有稳定性.这类现象叫做随机现象,它是概率论的研究对象."
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/15-概率.md",
+          "line": 1310,
+          "page": 271,
+          "excerpt": ",但在大量重复观测下,各个结果出现的频率具有稳定性的现象称为随机现象.概率论是研究随机现象规律性的数学分支."
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "随机试验",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/15-概率.md",
+          "line": 27,
+          "page": 235,
+          "excerpt": "我们把对随机现象的实现和对它的观察称为随机试验(randomtrial),简称试验,常用字母E表示.我"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "集合",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 37,
+          "page": 9,
+          "excerpt": "对象统称为元素 (element),把一些元素组成的总体叫做集合"
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 251,
+          "page": 17,
+          "excerpt": "般地,由所有属于集合A 或属于集合B的元素组成 的集合,称为集合A与B的并集 (unionset),记作A∪B (读作"
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 281,
+          "page": 18,
+          "excerpt": "地,由所有属于集合A 且属于集合B 的元素组成的集 合,称为集合A 与B 的交集 (intersectionset),记"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "零向量",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/必修第二册/01-平面向量及其应用.md",
+          "line": 75,
+          "page": 10,
+          "excerpt": "⃗.长度为0的向量叫做零向量(zerovector),记作0."
+        },
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第一册/02-空间向量及其运算.md",
+          "line": 40,
+          "page": 7,
+          "excerpt": "与平面向量一样,我们规定,长度为0的向量叫做零向量(zerovector),记为0.当有向线段的起点A与终"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "非负整数集",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/01-集合与常用逻辑用语.md",
+          "line": 48,
+          "page": 10,
+          "excerpt": "全体非负整数组成的集合称为非负整数集(或自然数集),记作N;"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "预测值",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第三册/12-一元线性回归模型及其应用.md",
+          "line": 235,
+          "page": 116,
+          "excerpt": "通过观测得到的数据称为观测值,通过经验回归方程得到的^y称为预测值,观测值减去预测值所得的差称为残差.残差是随机误差的估计"
+        }
+      ]
+    },
+    {
+      "subject": "数学",
+      "term": "首项",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/数学/选择性必修第二册/01-数-列.md",
+          "line": 62,
+          "page": 8,
+          "excerpt": "用an表示.其中第1项也叫做首项.①是按年龄从小到大的顺序排列的,②是按每月的日期从小到"
+        }
+      ]
+    },
+    {
+      "subject": "语文",
+      "term": "分野",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/语文/选择性必修下册/01-第一单元.md",
+          "line": 569,
+          "page": 19,
+          "excerpt": "二者邻近，分别是蜀和秦的分野（古人把地域与星宿分别对应，称为分野）。扪，摸。历，穿越。"
+        }
+      ]
+    },
+    {
+      "subject": "语文",
+      "term": "浑天说",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/语文/选择性必修下册/04-第四单元.md",
+          "line": 246,
+          "page": 113,
+          "excerpt": "是个圆球，天包着地，天大而地小。这种主张，后来被人们称为浑天说。浑天说与司马迁等信奉的盖天说本质上完全不同，盖天说主张"
+        }
+      ]
+    },
+    {
+      "subject": "语文",
+      "term": "访谈法",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/语文/06-单元学习任务.md",
+          "line": 155,
+          "page": 83,
+          "excerpt": "访谈法是指调查员同调查对象接触，通过有目的的谈话收集资料的方法。根"
+        }
+      ]
+    },
+    {
+      "subject": "语文",
+      "term": "词义的引申",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/语文/12-词语积累与词语解释.md",
+          "line": 296,
+          "page": 145,
+          "excerpt": "胫也。”），后来“脚”字变为指“足”，也就不再指小腿了。词义的引申是指某词产生了新的意义以后，并不排除原始意义。例如“道”字虽"
+        }
+      ]
+    },
+    {
+      "subject": "语文",
+      "term": "词义的更替",
+      "status": "candidate-source",
+      "confidence": "C",
+      "sources": [
+        {
+          "file": "学业工作台/料/教材资产/markdown/语文/12-词语积累与词语解释.md",
+          "line": 296,
+          "page": 145,
+          "excerpt": "词义的引申和词义的更替应该区别开来。词义的更替是指某词在产生新的意义的时候同时排斥了旧的意义，例如“脚”字"
+        }
+      ]
+    }
+  ]
+}

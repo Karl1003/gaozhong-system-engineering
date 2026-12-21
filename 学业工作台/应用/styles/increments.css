@@ -4620,3 +4620,125 @@ button.overview-stat:focus-visible { outline: 2px solid var(--acc); outline-offs
   .subject-page .subject-bar .secbar { margin-left: 0; }
   .toolbox-page .tb-chips { justify-content: flex-start; margin-left: 0; }
 }
+
+/* ---------- 31. 2026-12-20 双基底复查：冷光可读性、步骤强调色与工具卡装饰避让 ---------- */
+html[data-base="coldlight"][data-theme="day"],
+html[data-base="coldlight"][data-theme="day"] [data-base="coldlight"][data-theme="day"] { --teal: #0b4f86; --amber: #7a4a08; --violet: #4a3f86; }
+html[data-base="coldlight"][data-theme="night"],
+html[data-base="coldlight"][data-theme="night"] [data-base="coldlight"][data-theme="night"] { --tx2: #a8c2c5; --tx3: #88a5a9; --teal: #7cc0ff; --amber: #f0c078; --violet: #c2b8e8; }
+html[data-base="coldlight"][data-theme] .kn-subj-go { color: var(--tx2); }
+html[data-base="coldlight"][data-theme] .toolbox-page .tool-card::after {
+  background:
+    linear-gradient(var(--cl-glow), var(--cl-glow)) left 5px top 5px / 14px 2px no-repeat,
+    linear-gradient(var(--cl-glow), var(--cl-glow)) left 5px top 5px / 2px 14px no-repeat,
+    linear-gradient(var(--cl-glow), var(--cl-glow)) right 5px top 5px / 14px 2px no-repeat,
+    linear-gradient(var(--cl-glow), var(--cl-glow)) right 5px top 5px / 2px 14px no-repeat;
+}
+html[data-base="coldlight"][data-theme] .toolbox-page .tool-card .meta { color: var(--tx2); }
+html[data-base="coldlight"][data-theme] .toolbox-page .tool-card .meta span:last-child { color: var(--acc); font-weight: 700; }
+
+html[data-base="coldlight"][data-theme] .topic-page .tp-subject-card::after {
+  background:
+    linear-gradient(var(--cl-glow), var(--cl-glow)) left 5px top 5px / 14px 2px no-repeat,
+    linear-gradient(var(--cl-glow), var(--cl-glow)) left 5px top 5px / 2px 14px no-repeat,
+    linear-gradient(var(--cl-glow), var(--cl-glow)) right 5px top 5px / 14px 2px no-repeat,
+    linear-gradient(var(--cl-glow), var(--cl-glow)) right 5px top 5px / 2px 14px no-repeat;
+}
+
+/* ---------- 32. 2026-12-21 窄屏精修：周期表工具条换行、总览统计标签与快捷卡完整呈现 ---------- */
+.periodic-page .periodic-toolbar-row { align-items: center; }
+.periodic-page .periodic-toolbar .kind-tabs { flex: 1 1 600px; min-width: 0; flex-wrap: wrap; overflow: visible; max-width: 100%; }
+.periodic-page .periodic-toolbar .kind-tabs button { flex: none; }
+.shortcut-dock .pin-x { position: absolute; top: 4px; right: 4px; z-index: 1; background: var(--panel); }
+.shortcut-dock .pin-top { gap: 4px; justify-content: flex-start; letter-spacing: 0; padding-right: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shortcut-dock .pin-top span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shortcut-dock .pin-tile { padding-left: 11px; padding-right: 11px; }
+.shortcut-dock .pin-tile small { white-space: normal; overflow: visible; text-overflow: clip; padding-right: 0; overflow-wrap: anywhere; }
+.build-bt-list { min-width: 0; }
+.build-bt-list li { min-width: 0; align-items: flex-start; }
+.build-bt-list li b { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.5; }
+.build-bt-list li .btn { flex: none; }
+
+@media (max-width: 1180px) {
+  .overview-stat > span::before { display: none; }
+  .shortcut-dock .pin-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 1100px) {
+  [data-wb-module="topic"] .tp-matrix th,
+  [data-wb-module="topic"] .tp-matrix td { padding: 5px; }
+  [data-wb-module="topic"] .tp-ent { width: 144px; min-width: 132px; }
+}
+/* ============================================================
+   2026-12-21 M5D134 护眼柔光：不改配色，仅罩一层极淡薄纱压低亮部与高光
+   ============================================================ */
+html::after{content:'';position:fixed;inset:0;z-index:2147483640;pointer-events:none;background:var(--eye-veil,transparent);}
+/* ============================================================
+   2026-12-21 必背页改版：左侧篇目索引 + 右侧原文点读面板
+   ============================================================ */
+.recite-app{display:grid;grid-template-columns:minmax(236px,282px) minmax(0,1fr);gap:12px;align-items:start}
+.recite-side{padding:12px;display:grid;gap:10px;position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+.recite-side-head{display:grid;gap:6px}
+.recite-side-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.recite-side-title b{font-size:14px;color:var(--tx)}
+.recite-side-title .footnote{font-size:12px;color:var(--tx3)}
+.recite-side-sub{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--tx3)}
+.recite-side-tools{display:grid;gap:8px}
+.recite-search{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--tx);font:inherit;font-size:13px;min-width:0}
+.recite-search:focus-visible{outline:2px solid var(--blue-line);outline-offset:1px}
+.recite-side-tools .chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.recite-side-tools .chip{font-size:12px;padding:4px 9px}
+.recite-voice-fold{border-top:1px dashed var(--line);padding-top:8px}
+.recite-voice-fold>summary{cursor:pointer;list-style:none;font-size:12.5px;color:var(--tx2)}
+.recite-voice-fold>summary::-webkit-details-marker{display:none}
+.recite-voice-fold>summary::before{content:'▸ ';color:var(--tx3)}
+.recite-voice-fold[open]>summary::before{content:'▾ '}
+.recite-voice-fold .recite-voice{margin:8px 0 0;padding:8px}
+.recite-list{display:grid;gap:4px}
+.recite-pick{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;padding:8px;border:1px solid transparent;border-radius:9px;background:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.recite-pick:hover{background:var(--panel2)}
+.recite-pick.on{background:var(--blue-weak);border-color:var(--blue-line)}
+.recite-pick:focus-visible{outline:2px solid var(--blue-line);outline-offset:1px}
+.recite-pick[hidden]{display:none}
+.rp-no{font:12px var(--mono);color:var(--tx3)}
+.recite-pick.on .rp-no{color:var(--blue)}
+.rp-main{min-width:0;display:grid;gap:2px}
+.rp-main b{font-size:13.5px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.rp-main small{font-size:12px;line-height:1.4;color:var(--tx3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp-state{font-size:12px;padding:1px 6px;border-radius:999px;border:1px solid var(--line);color:var(--tx2);white-space:nowrap}
+.rp-state.done{color:var(--teal);border-color:var(--teal-line)}
+.rp-state.due{color:var(--amber);border-color:var(--amber-line)}
+.recite-empty{padding:12px 8px;display:grid;gap:6px;color:var(--tx2);font-size:12.5px}
+.recite-empty[hidden]{display:none}
+.recite-panes{min-width:0;display:grid}
+.recite-pane{padding:14px 16px 16px;display:grid;gap:12px;min-width:0}
+.recite-pane[hidden]{display:none}
+.recite-pane-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.recite-pane .recite-title{min-width:0}
+.recite-pane .kicker{font-size:12px}
+.recite-pane h2{font-family:var(--display);font-size:22px;line-height:1.35;margin:3px 0}
+.recite-pane .recite-hook{margin:0;font-size:13px;line-height:1.6;color:var(--tx2)}
+.recite-pane .recite-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.recite-audio{display:grid;gap:5px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.recite-audio-tag{font-size:12px;color:var(--tx2)}
+.recite-audio audio{width:100%;height:36px}
+.recite-tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:9px}
+.rtab{font:inherit;font-size:12.5px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--tx2);cursor:pointer}
+.rtab:hover{color:var(--tx);border-color:var(--line2)}
+.rtab.on{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.rtab:focus-visible{outline:2px solid var(--teal-line);outline-offset:1px}
+.rtab-pane{min-width:0;padding-top:2px}
+.rtab-pane[hidden]{display:none}
+.recite-pane .bibei-text{margin-top:0;font-size:15px;line-height:2.1}
+.recite-pane .note-list{max-height:none;overflow:visible;font-size:13px}
+.recite-pane .bibei-gram{margin-top:0}
+.recite-pane .bibei-trans p{font-size:13.5px}
+.recite-pane .tpl-list{margin-top:0;font-size:13.5px;line-height:1.9}
+@media (max-width:1100px){
+  .recite-app{grid-template-columns:minmax(210px,240px) minmax(0,1fr)}
+  .recite-pane{padding:12px 13px 14px}
+}
+@media (max-width:900px){
+  .recite-app{grid-template-columns:1fr}
+  .recite-side{position:static;max-height:260px}
+}

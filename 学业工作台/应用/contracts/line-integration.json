@@ -1,6 +1,6 @@
 {
   "schema": "line-integration/v1",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "productRoot": "学业工作台",
   "layer": "product-integration",
   "layerName": "产品接入线（四条跨目录成果接入域，不是仓库主线/支线）",
@@ -110,12 +110,12 @@
         {
           "id": "20261218-离线本地朗读方案",
           "status": "integrated",
-          "note": "本机音色优先、分段顺序朗读、点读/读选中与当前段落高亮已入 store.js/actions.js"
+          "note": "本机音色优先、分段顺序朗读、点读/读选中与当前段落高亮已入 store.js/actions.js；本线只负责播放器与朗读交互，必背篇目 MP3 素材由资源线供给"
         },
         {
           "id": "20261218-音效与BGM使用方案",
-          "status": "pending-assets",
-          "note": "方案已定三层边界，素材与授权未齐，不接代码"
+          "status": "integrated",
+          "note": "22 个音效与 30 首 BGM 已入 assets/audio 与 LICENSE.json；必背专属配乐 4 首与专属音效 8 个已接入（M5D119–M5D126），check-sound PASS"
         },
         {
           "id": "20261218-布局修复补丁建议",
@@ -176,12 +176,14 @@
         {
           "id": "20261217-教材PDF转MD方案",
           "status": "integrated",
-          "note": "六册必修一/必修上教材 Markdown 已进教材子视图"
+          "archived": true,
+          "note": "六册必修一/必修上教材 Markdown 已进教材子视图（原收件箱交付目录已清理）"
         },
         {
           "id": "20261217-马维斯配图并库",
           "status": "integrated",
-          "note": "133 张授权配图并入 figures.json 与 assets/figures"
+          "archived": true,
+          "note": "133 张授权配图并入 figures.json 与 assets/figures（原收件箱目录迁至 料/知识资产/配图源/20261217-马维斯配图并库）"
         },
         {
           "id": "20261218-开源辅助项目调研",
@@ -195,13 +197,18 @@
         },
         {
           "id": "20261218-音效与BGM使用方案",
-          "status": "pending-assets",
-          "note": "音频素材来源与授权待补，未入产品"
+          "status": "integrated",
+          "note": "22 个音效与 30 首 BGM 已入 assets/audio 与 LICENSE.json；必背专属配乐/音效已接入（M5D119–M5D126），check-sound PASS"
         },
         {
           "id": "20261219-符号与音频素材整理",
           "status": "partial",
-          "note": "7 枚符号 SVG 已入 assets/symbols 并清除旧 emoji 兜底；音频候选授权未核，未入 audio 与产品"
+          "note": "7 枚符号 SVG 已入 assets/symbols；音效/BGM 素材已入 assets/audio 并通过 check-sound；必背篇目朗读已由 20261221-必背朗读 补齐 16 篇"
+        },
+        {
+          "id": "20261221-必背朗读",
+          "status": "integrated",
+          "note": "语文必背 16 篇整篇朗读 MP3 已入 assets/audio/recite 并写入 LICENSE.json（68 条、0 unverified）；12 篇 text_to_audio_plus、4 篇 edge-tts；M5D135 接入必背页点读面板与主从索引"
         }
       ]
     },
@@ -233,11 +240,13 @@
         {
           "id": "20261211-架构-唯一源与契约",
           "status": "partial",
+          "archived": true,
           "note": "唯一源与契约缺口按批次收口；V5 已把三台并列 / 15 层 / 19 要素架构投影到侧栏、三台入口页与五层闭环条，四线交付状态在 line-integration 统一登记"
         },
         {
           "id": "20261212-架构-统一性判据",
           "status": "partial",
+          "archived": true,
           "note": "统一性十条中契约/数据检查已进闸门，历史文档口径仍按需清理"
         }
       ]

@@ -200,7 +200,7 @@ v1.1.0 起移除 `xy-mode`。旧值即使留在浏览器里也不会被读取，
 | `runtime/health.js` | `check.ps1` | 同上 |
 | `runtime/check.log` | `check.ps1` | 每次体检追加 |
 | `runtime/launch.log` | `launch.ps1` | 每次启动追加 |
-| `assets/app-icon*.png/.ico` | `make-icon.ps1` | 换图标时 |
+| `assets/app-icon*.png/.ico` | 设计终稿导出（512/256/192 PNG＋多尺寸 ICO） | 换图标时；`make-icon.ps1` 为旧版程序化字标脚本，不用于现行图标 |
 
 ## 7. 常见问题
 

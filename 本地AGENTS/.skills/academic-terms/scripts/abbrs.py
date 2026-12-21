@@ -112,7 +112,10 @@ def clean_zh(s: str) -> str:
 def english_from_inside(inside: str) -> str:
     m = re.match(r"\s*([A-Za-z][A-Za-z \-]+)", inside)
     if m:
-        return m.group(1).strip()
+        val = m.group(1).strip()
+        if val.lower() in {"images", "image", "png", "jpg"}:
+            return ""
+        return val
     return ""
 
 
@@ -142,20 +145,55 @@ class Doc:
 
 def tidy_term(term: str) -> str:
     t = clean_zh(term)
-    t = re.sub(r"^(?:年)?(?:我国|世界|全球|该国|本市|本地)?的?", "", t) if re.match(r"^(?:年)?(?:我国|世界|全球|该国|本市|本地)", t) else t
-    verb = re.compile(r"(?:称为|叫作|叫做|属于|包括|含有|缺乏|分泌|了解|使用|利用|采用|制成|生成|成为|是|称|叫|有)([\u4e00-\u9fa5]{2,12})$")
-    for _ in range(3):
+    t = re.sub(r"^年+(?=[\u4e00-\u9fa5])", "", t)
+    t = re.sub(r"^.*?单位(?:为|是)", "", t)
+    t = re.sub(r"^(?:单位为?|单位是|英文名称为?|中文名为?|学名为?|俗称|又称|又称为)", "", t)
+    t = re.sub(r"^(?:上述|该|此|其|这些|那些|一种|一类|片段|一段|部分)(?:的)?", "", t) if re.match(r"^(?:上述|该|此|其|这些|那些|一种|一类|片段|一段|部分)", t) else t
+    verb = re.compile(
+        r"(?:称之为|称为|叫作|叫做|又名|又称|也叫|分为|属于|包括|含有|缺乏|分泌|了解|使用|利用|采用|制成|生成|成为|宣布|对于|关于|通过|研究|还有|另有|是|称|叫|有)([\u4e00-\u9fa5]{2,12})$"
+    )
+    for _ in range(4):
         m = verb.search(t)
-        if m and m.group(1) != t:
-            t = m.group(1)
-        else:
+        if not m or m.group(1) == t:
             break
+        vtext = t[m.start():m.end() - len(m.group(1))]
+        if len(vtext) == 1 and m.start() == 0:
+            break
+        t = m.group(1)
+    if len(t) > 6:
+        u = re.sub(r"^.{0,10}?(?:常用|常常使用|经常使用|常使用|常作为|用作|作为|使用|采用|用)", "", t)
+        if len(u) >= 2:
+            t = u
     t = re.sub(r"^(?:的|和|与|及|或|如|以及|还有|等)+", "", t)
+    t = re.sub(r"(?:根据其?英文名|的?英文名|的?英文缩写)$", "", t)
+    marker = ("是", "某", "年", "我国", "该", "此", "能", "会", "使", "基于", "由于", "通过", "某市")
     if "的" in t:
-        tail = t.rsplit("的", 1)[1]
-        if len(tail) >= 2:
+        head, tail = t.rsplit("的", 1)
+        if len(tail) >= 2 and (any(mk in head for mk in marker) or (len(head) <= 5 and head[-1] in "中内上里下")):
             t = tail
     return clean_zh(t)
+
+
+LEAD_BAD = (
+    "那", "这", "它", "其", "该", "此", "每", "各", "通过", "研究", "如", "即", "构成", "形成", "包括", "主要",
+    "位于", "在", "提出", "实现", "一种", "一类", "分为", "属于", "对于", "关于", "随着", "根据", "表明", "说明",
+    "例如", "比如", "其中", "它们", "另一", "其他", "另外", "同时", "然后", "科学家", "技术", "常用", "定性",
+    "定量", "若", "如果", "当", "把", "被", "使", "让", "由", "可", "能", "保护", "增加", "异常", "的", "是", "有",
+    "和", "与", "或", "及",
+)
+INNER_BAD = ("称为", "叫做", "叫作", "属于", "分为", "包括", "含有", "简称", "缩写", "序列", "总是")
+
+
+def looks_valid_term(t: str) -> bool:
+    if not t or len(t) < 2 or len(t) > 16:
+        return False
+    if t.startswith(LEAD_BAD):
+        return False
+    if any(b in t for b in INNER_BAD):
+        return False
+    if not re.search(r"[\u4e00-\u9fa5]", t):
+        return False
+    return True
 
 
 def term_before(doc: Doc, idx: int, pos_in_line: int, window: int = 2):
@@ -183,7 +221,10 @@ def clean_abbr(code: str) -> str:
 
 def add_entry(entries: dict, subject: str, abbr: str, term: str, kind: str, source: dict, english: str = "", confidence: str = "B", note: str = "", status: str = "candidate-source") -> None:
     abbr = clean_abbr(abbr)
-    term = tidy_term(term) if term else ""
+    term = clean_zh(term) if term else ""
+    english = re.sub(r"\s+", " ", english or "").strip()
+    if english.strip(". ") == abbr:
+        english = ""
     if not abbr:
         return
     key = f"{subject}|{abbr}|{term}"
@@ -210,6 +251,40 @@ def add_entry(entries: dict, subject: str, abbr: str, term: str, kind: str, sour
             "note": note,
             "sources": [source],
         }
+
+
+def consolidate(items: list[dict]) -> list[dict]:
+    merged: list[dict] = []
+    for e in items:
+        target = None
+        for m in merged:
+            if m["subject"] != e["subject"] or m["abbr"] != e["abbr"]:
+                continue
+            a, b = m["term"], e["term"]
+            if a == b or not a or not b or a in b or b in a:
+                target = m
+                break
+        if target is None:
+            merged.append(dict(e))
+            continue
+        for s in e["sources"]:
+            if s not in target["sources"]:
+                target["sources"].append(s)
+        if e["confidence"] == "A":
+            target["confidence"] = "A"
+        if len(e.get("english", "")) > len(target.get("english", "")):
+            target["english"] = e["english"]
+        if (
+            len(e["term"]) > len(target["term"])
+            and (not target["term"] or target["term"] in e["term"])
+            and not (target["confidence"] == "A" and e["confidence"] != "A")
+        ):
+            target["term"] = e["term"]
+        if e["note"] and e["note"] not in target["note"]:
+            target["note"] = (target["note"] + "；" + e["note"]).strip("；")
+        if target["kind"] == "abbreviation" and e["kind"] not in ("abbreviation", ""):
+            target["kind"] = e["kind"]
+    return merged
 
 
 def guess_kind(subject: str, term: str, abbr: str) -> str:
@@ -343,8 +418,8 @@ def scan_textbook(entries: dict) -> int:
             if re.match(r"^[A-Z][a-z]?[0-9]", code):
                 continue
             idx = doc.line_index(m.start())
-            term = clean_zh(m.group(1))
-            if any(p in term for p in BAD_TERM_PARTS):
+            term = tidy_term(m.group(1))
+            if not looks_valid_term(term):
                 continue
             add_entry(entries, subj, code, term, "abbreviation", src(idx))
             count += 1
@@ -358,7 +433,7 @@ def scan_textbook(entries: dict) -> int:
             idx = doc.line_index(m.start())
             pos = m.start() - doc.line_starts[idx]
             term, english = term_before(doc, idx, pos)
-            if not term or any(p in term for p in BAD_TERM_PARTS):
+            if not looks_valid_term(term):
                 continue
             add_entry(entries, subj, code, term, "abbreviation", src(idx), english=english)
             count += 1
@@ -383,6 +458,9 @@ def scan_textbook(entries: dict) -> int:
                 english, term = pm.group(1).strip(), pm.group(2)
             elif re.search(r"[A-Za-z]", content) and not re.search(r"[\u4e00-\u9fa5]", content):
                 english, term = content, ""
+            term = tidy_term(term) if term else ""
+            if term and not looks_valid_term(term):
+                term = ""
             add_entry(entries, subj, code, term, "abbreviation", src(idx), english=english)
             count += 1
 
@@ -391,7 +469,9 @@ def scan_textbook(entries: dict) -> int:
             idx = doc.line_index(m.start())
             pos = m.start() - doc.line_starts[idx]
             _, english = term_before(doc, idx, pos)
-            term = m.group(2).strip("的 ")
+            term = tidy_term(m.group(2))
+            if not looks_valid_term(term):
+                continue
             add_entry(entries, subj, code, term, "abbreviation", src(idx), english=english)
             count += 1
 
@@ -402,9 +482,9 @@ def scan_textbook(entries: dict) -> int:
             count += 1
 
         for m in UNIT_DEF2.finditer(doc.text):
-            term, code = m.group(1), m.group(2)
+            term, code = tidy_term(m.group(1)), m.group(2)
             idx = doc.line_index(m.start())
-            if any(p in term for p in BAD_TERM_PARTS):
+            if not looks_valid_term(term):
                 continue
             add_entry(entries, subj, code, term, "quantity-symbol", src(idx))
             count += 1
@@ -444,7 +524,7 @@ def build() -> dict:
     scan_knowledge_terms(entries)
     scan_unit_table(entries)
     scan_textbook(entries)
-    items = list(entries.values())
+    items = consolidate(list(entries.values()))
     by_subject: dict[str, int] = {}
     by_kind: dict[str, int] = {}
     by_type: dict[str, int] = {}

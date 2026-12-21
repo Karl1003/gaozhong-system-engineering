@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.setAttribute("data-base",localStorage.getItem("wb-lab-base-v1")==="soviet"?"soviet":"coldlight")}catch(e){document.documentElement.setAttribute("data-base","coldlight")}</script>
+<title>高中虚拟演示 · 总台</title>
+<link rel="stylesheet" href="lab-shell.css">
+<link rel="stylesheet" href="lab-bases.css">
+<link rel="stylesheet" href="lab-v2.css">
+<link rel="stylesheet" href="lab-sci.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><i></i><span>高中虚拟演示</span></div>
+    <nav class="tabs" aria-label="演示导航">
+      <a class="tab on" href="演示总台.html">总台</a>
+      <a class="tab" href="分步演示.html">分步演示</a>
+      <a class="tab" href="物理演示.html">物理演示</a>
+      <a class="tab" href="化学演示.html">化学演示</a>
+      <a class="tab" href="生物演示.html">生物演示</a>
+      <a class="tab" href="数学演示.html">数学演示</a>
+      <a class="tab" href="模型演示.html">模型</a>
+      <a class="tab" href="实验目录.html">实验目录</a>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn small" id="nbToggle">实验记录本 <span id="nbCount">0</span></button>
+  </div>
+</header>
+<main>
+<section class="view on" id="view-portal">
+  <div class="v2-hero">
+    <div class="v2-hero-main">
+      <div class="v2-eyebrow"><span class="v2-tag">V2</span><span class="kicker">高中全学段 · 必修 + 选择性必修 · 数理化生</span></div>
+      <h1>七个入口，覆盖全高中数学理科演示</h1>
+      <p class="sub">统一演示总台：实验目录收录全高中物理、化学、生物教材实验卡，每卡含实验目的、实验对象、器材药品、公式与方程式、实验本质、拓展延伸、考点落点与易错提醒；全量分步演示覆盖 100 个实验，专属交互演示提供可调参数的实验操作，数学演示提供函数图像、单位圆与三角函数、平面向量、椭圆定义、数列与求和、导数与单调性、二项分布与概率、立体几何与 2.5D 投影、频率分布直方图与数字特征、双曲线与渐近线、抛物线与焦点准线、正态分布与 3σ 原则、线性回归与最小二乘、独立性检验与 2×2 列联表、解三角形与正余弦定理、计数原理与二项式定理、排列与组合、超几何分布与不放回抽样、条件概率与事件独立性、全概率公式与贝叶斯公式、指数函数与对数函数、复数与复平面、函数零点与二分法、基本不等式与均值链 24 个交互模块，模型演示提供结构、场与反应微观视图。全站共用同一内核、同一本实验记录本与冷光核 / 苏维埃波双基底，离线可用。</p>
+      <div class="v2-hero-actions">
+        <a class="btn primary v2-cta" href="分步演示.html">打开分步演示</a>
+        <a class="btn" href="实验目录.html">打开实验目录</a>
+        <a class="btn" href="模型演示.html">打开模型演示</a>
+        <button type="button" class="btn" id="v2PortalPalette">快捷搜索 <kbd>Ctrl K</kbd></button>
+      </div>
+    </div>
+    <div class="v2-kpis" id="v2PortalStats" aria-label="演示数据总览"></div>
+  </div>
+  <div class="v2-path" aria-label="实验学习路径">
+    <div class="v2-path-step"><span class="v2-path-n">1</span><div><b>选实验</b><small>按学科、册次、类型筛选实验卡</small></div></div>
+    <div class="v2-path-step"><span class="v2-path-n">2</span><div><b>进演示</b><small>分步演示连续播放，专属交互可调参数操作</small></div></div>
+    <div class="v2-path-step"><span class="v2-path-n">3</span><div><b>看信息模块</b><small>目的、本质、公式、考点逐块调取</small></div></div>
+    <div class="v2-path-step"><span class="v2-path-n">4</span><div><b>留记录</b><small>写入记录本，导出 CSV / JSON 迁移</small></div></div>
+  </div>
+  <div class="v2-section-head"><h2>七大分区</h2><span class="v2-muted" id="v2PortalModuleCount">V2 内核</span></div>
+  <div class="portal-grid">
+    <a class="card portal-card" href="分步演示.html">
+      <div class="portal-icon">▶</div>
+      <h2>分步演示</h2>
+      <p class="note">100 个物理 / 化学 / 生物实验全量覆盖 · 分步连续演示</p>
+      <ul><li>左栏按学科筛选、搜索实验名、器材与考点</li><li>画布连续动画 + 步骤播放 / 暂停 / 进度 / 倍速，滚轮切换步骤</li><li>每步同步观察现象、结论原理、目的本质、考点与易错</li><li>有专属交互演示或反应微观演示的实验卡一键直达</li></ul>
+    </a>
+    <a class="card portal-card" href="实验目录.html">
+      <div class="portal-icon">☰</div>
+      <h2>实验目录与实验卡</h2>
+      <p class="note">全高中物理 / 化学 / 生物实验卡与器材药品库</p>
+      <ul><li>按学科、册次、类型、模型/交互筛选与搜索</li><li>每卡：目的、对象、器材、公式、本质、拓展、考点、易错</li><li>信息模块可单块复制，可交互实验直接跳转演示或模型</li></ul>
+    </a>
+    <a class="card portal-card" href="物理演示.html">
+      <div class="portal-icon">⚙</div>
+      <h2>物理演示</h2>
+      <p class="note">斜面小车、弹簧形变、平抛运动、电路欧姆定律</p>
+      <ul><li>标准实验流程 + 器材栏 + 器材热区 + 实时读数</li><li>纸带 / 图像拟合 / 频闪轨迹 / 串联并联电路</li><li>教练层分步引导、先预测、实验信息模块抽屉</li><li>结论与 CSV、记录本保存</li></ul>
+    </a>
+    <a class="card portal-card" href="化学演示.html">
+      <div class="portal-icon">⚗</div>
+      <h2>化学演示</h2>
+      <p class="note">溶液混合演示、配制溶液、中和滴定、制取 CO₂、配平天平、限量反应演示</p>
+      <ul><li>酸碱滴定曲线、pH、颜色与终点判定</li><li>溶液配制步骤、稀释与反应现象</li><li>方程配平天平、原子计数、限量反应与数据导出</li><li>化学实验卡直达反应微观演示</li></ul>
+    </a>
+    <a class="card portal-card" href="模型演示.html">
+      <div class="portal-icon">⬡</div>
+      <h2>模型与元素周期表</h2>
+      <p class="note">化学分子/晶体 + 物理 2.5D 电场与电势 + 生物膜、DNA、酶—底物、肽链、ATP、线粒体、植物细胞 + 拼分子工坊</p>
+      <ul><li>球棍 / 比例 / 棍状 / 叠层四种表示法与双语术语讲解</li><li>物理模型以 X/Y/Z 透视投影呈现立体感，可调参数、旋转缩放、探针读 E、φ、F</li><li>反应组合呈现断键成键、反应本质、化合价升降与电荷偏移</li><li>元素周期表并入模型页：Bohr 结构、电子排布、常考化合物与反应，双向互链</li></ul>
+    </a>
+    <a class="card portal-card" href="生物演示.html">
+      <div class="portal-icon">◎</div>
+      <h2>生物演示</h2>
+      <p class="note">高倍显微镜、质壁分离与复原、酵母菌细胞呼吸、色素提取与分离</p>
+      <ul><li>高倍显微镜与圆形视野、倒像移像口诀、细胞计数换算</li><li>多细胞组织场连续渗透动画与 0.5 g·mL⁻¹ 蔗糖对照</li><li>有氧 / 无氧双装置连续浑浊度与酸性重铬酸钾变色</li><li>纸层析四条色素带连续分离与缺试剂异常对照</li></ul>
+    </a>
+    <a class="card portal-card" href="数学演示.html">
+      <div class="portal-icon">∑</div>
+      <h2>数学演示</h2>
+      <p class="note">函数图像与变换、单位圆与三角函数、平面向量与数量积、椭圆定义与离心率、数列与求和、导数与单调性、二项分布与概率、立体几何与 2.5D 投影、频率分布直方图与数字特征、双曲线与渐近线、抛物线与焦点准线、正态分布与 3σ 原则、线性回归与最小二乘、独立性检验与 2×2 列联表、解三角形与正余弦定理、计数原理与二项式定理、排列与组合、超几何分布与不放回抽样、条件概率与事件独立性、全概率公式与贝叶斯公式、指数函数与对数函数、复数与复平面、函数零点与二分法、基本不等式与均值链</p>
+      <ul><li>坐标网格、原点、刻度与图注按数学作图规范呈现</li><li>可调参数 + 画布拖动 / 点选 + 自动演示，读数保留标准有效数字</li><li>每个模块配数学本质、考点落点、易错提醒与中英双语术语</li><li>CSV 导出与记录本保存，全站共用双基底与命令面板</li></ul>
+    </a>
+  </div>
+  <div class="v2-portal-lower">
+    <section class="v2-panel" aria-label="最近使用">
+      <div class="v2-panel-head"><h2>最近使用</h2><span class="v2-muted">本机访问足迹</span></div>
+      <div id="v2Recent"></div>
+    </section>
+    <section class="v2-panel" aria-label="学习数据">
+      <div class="v2-panel-head"><h2>学习数据</h2><span class="v2-muted">V2 数据层</span></div>
+      <div id="v2StudyStats"></div>
+      <div class="row v2-panel-actions">
+        <button type="button" class="btn small" id="v2PortalOpenNb">打开实验记录本</button>
+        <button type="button" class="btn small" id="v2PortalExport">导出学习数据 JSON</button>
+      </div>
+      <p class="note" id="v2PortalMsg" role="status"></p>
+    </section>
+  </div>
+  <div class="grid g2 v2-principles">
+    <div class="card soft"><h3>V2 模块化演示</h3><p class="note" style="margin:0">实验信息模块独立注册、独立渲染、可单独复制；演示、模型、元素周期表、目录共用同一内核、同一记录本与双基底；页面按需分文件加载，离线打开不依赖外网。</p></div>
+    <div class="card soft"><h3>离线与数据口径</h3><p class="note" style="margin:0">记录本与学习数据只保存在本机浏览器，可导出 CSV 或 JSON；原型不自动上传，也不自动写入工作台学习记录台账。</p></div>
+  </div>
+</section>
+</main>
+  <aside class="nb-drawer" id="nbDrawer" aria-label="实验记录本">
+    <div class="card-head"><h2 style="margin:0">实验记录本</h2><button class="btn small" id="nbClose">关闭</button></div>
+    <p class="note" style="margin-top:0">记录保存在本机浏览器；可导出 CSV，也可在下方导出 / 导入学习数据 JSON，不自动写入工作台台账。</p>
+    <div class="table-wrap" style="max-height:280px">
+      <table><thead><tr><th>时间</th><th>模块</th><th>实验</th><th>记录摘要</th></tr></thead><tbody id="nbList"><tr><td colspan="4" class="note">还没有保存的实验记录</td></tr></tbody></table>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn small" id="nbExport">导出记录本 CSV</button><button class="btn small" id="nbClear">清空记录本</button></div>
+  </aside>
+<script src="lab-manifest.js"></script>
+<script src="lab-v2.js"></script>
+<script src="lab-sci.js"></script>
+<script src="lab-app.js"></script>
+</body>
+</html>

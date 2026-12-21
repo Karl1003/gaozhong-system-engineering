@@ -42,10 +42,11 @@ function wbTaskSpent(t){ if (!t || !t.startedAt) return 0; return Math.max(0, Ma
   let recTimer = 0;
   let taskTimer = 0;
   let fileDbPromise = null;
+  let qnRoot = null;
 function mount(root, ctx) {
     const doc = root.ownerDocument, win = doc.defaultView;
     root.dataset.wbModule = manifest.id; root.dataset.wbSlot = manifest.styleSlot;
-    root.innerHTML = render(ctx); root.__qnEsc = ctx.helpers.esc; root.__qnFiles = [];
+    root.innerHTML = render(ctx); root.__qnEsc = ctx.helpers.esc; root.__qnFiles = []; qnRoot = root;
     initDash(root, ctx);
     clearInterval(taskTimer);
     taskTimer = setInterval(() => { root.querySelectorAll('.task-elapsed').forEach(el => { const s = Number(el.dataset.taskStarted) || 0; if (!s) return; const end = Number(el.dataset.taskDone) || Date.now(); el.textContent = '已学 ' + Math.max(0, Math.floor((end - s) / 60000)) + ' 分钟'; }); }, 30000);
@@ -318,25 +319,26 @@ function mount(root, ctx) {
     });
   }
   function updateAttachment(noteId, attId, patch) {
-    const list = readQuickNotes();
-    const note = list.find(n => n.id === noteId);
-    if (!note) return;
-    const att = (note.attachments || []).find(a => a.id === attId);
+    const list = readQuickNotes(), note = list.find(n => n.id === noteId), att = note && (note.attachments || []).find(a => a.id === attId);
     if (!att) return;
-    Object.assign(att, patch || {});
-    saveQuickNotes(list);
+    Object.assign(att, patch || {}); saveQuickNotes(list); syncAttachmentDom(noteId, attId, att);
+  }
+  function syncAttachmentDom(noteId, attId, att) {
+    const btn = qnRoot && Array.from(qnRoot.querySelectorAll('[data-action="qn-open-file"]')).find(b => b.dataset.id === noteId && b.dataset.file === attId);
+    const wrap = btn && btn.closest('.qn-att'); if (!wrap) return;
+    if (att.preview) {
+      let img = wrap.querySelector('.qn-thumb'); if (!img) { img = wrap.ownerDocument.createElement('img'); img.className = 'qn-thumb'; img.alt = ''; const ico = wrap.querySelector('.qn-file-ico'); if (ico) ico.replaceWith(img); }
+      if (img.getAttribute('src') !== att.preview) img.src = att.preview;
+    }
+    let det = wrap.querySelector('.qn-file-text'); if (!att.text) return det && det.remove();
+    if (!det) { const d = wrap.ownerDocument; det = d.createElement('details'); det.className = 'qn-file-text'; const s = d.createElement('summary'); s.textContent = '看文本摘录'; det.append(s, d.createElement('pre')); wrap.appendChild(det); }
+    const pre = det.querySelector('pre'); if (pre && pre.textContent !== att.text) pre.textContent = att.text;
   }
   function storeQuickFile(noteId, att, file) {
     if (!att || !file) return;
-    idbPut(att.id, file).then(ok => {
-      if (!ok) return;
-      if (att.kind === 'text' && file.size <= 200 * 1024) {
-        readFileText(file).then(txt => updateAttachment(noteId, att.id, { text: txt.slice(0, TEXT_PREVIEW_MAX) })).catch(() => {});
-      }
-      if (att.kind === 'image' && file.size <= 350 * 1024) {
-        readFileDataUrl(file).then(url => { if (url && url.length <= 480000) updateAttachment(noteId, att.id, { preview: url }); }).catch(() => {});
-      }
-    });
+    idbPut(att.id, file);
+    if (att.kind === 'text' && file.size <= 200 * 1024) readFileText(file).then(txt => updateAttachment(noteId, att.id, { text: txt.slice(0, TEXT_PREVIEW_MAX) })).catch(() => {});
+    if (att.kind === 'image' && file.size <= 350 * 1024) readFileDataUrl(file).then(url => { if (url && url.length <= 480000) updateAttachment(noteId, att.id, { preview: url }); }).catch(() => {});
   }
   /* ---------- 学习速记 ---------- */
   function noteStamp(iso) {
@@ -675,7 +677,7 @@ function mount(root, ctx) {
             <summary title="面板设置" aria-label="面板设置：${BLOCK_NAME[k]}">⋯</summary>
             <div class="dash-menu-pop">
               <button type="button" class="dash-btn dash-size" data-dash-size title="面板大小：自适应 → 窄 → 半宽 → 整行">自适应</button>
-              <button type="button" class="dash-btn dash-skin" data-dash-skin title="面板版式：默认 → 冷光 → 台账 → 苏式">默认</button>
+              <button type="button" class="dash-btn dash-skin" data-dash-skin title="面板版式：默认 → 轨道控制 → 台账 → 苏式">默认</button>
               <button type="button" class="dash-btn dash-x" data-dash-hide title="收起成小条">收起</button>
               <button type="button" class="dash-btn dash-reset" data-dash-reset title="恢复默认顺序、大小、版式并全部展开">重置</button>
             </div>

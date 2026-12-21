@@ -1,18 +1,18 @@
 {
   "schema": "workbench/capability-registry/v1",
-  "generated": "2026-12-20",
-  "version": "5.0.0-M5D115",
+  "generated": "2026-12-21",
+  "version": "5.0.0-M5D135",
   "counts": {
     "modules": 19,
     "zones": 3,
-    "tools": 22,
-    "toolButtons": 896,
+    "tools": 21,
+    "toolButtons": 799,
     "toolTables": 4,
-    "styles": 20,
+    "styles": 23,
     "skins": 0,
     "sharedApis": 8,
     "skills": 26,
-    "projectSkills": 34,
+    "projectSkills": 35,
     "workflows": 9
   },
   "content": {
@@ -224,15 +224,6 @@
   ],
   "tools": [
     {
-      "id": "console",
-      "title": "控制台",
-      "group": "entry",
-      "route": "toolbox://tool/console",
-      "buttons": 97,
-      "tables": 0,
-      "folds": 0
-    },
-    {
       "id": "lab-catalog",
       "title": "实验目录",
       "group": "lab",
@@ -243,7 +234,7 @@
     },
     {
       "id": "lab-phy",
-      "title": "物理实验室",
+      "title": "物理演示",
       "group": "lab",
       "route": "toolbox://tool/lab-phy",
       "buttons": 0,
@@ -252,7 +243,7 @@
     },
     {
       "id": "lab-chem",
-      "title": "化学实验室",
+      "title": "化学演示",
       "group": "lab",
       "route": "toolbox://tool/lab-chem",
       "buttons": 0,
@@ -261,7 +252,7 @@
     },
     {
       "id": "lab-bio",
-      "title": "生物实验室",
+      "title": "生物演示",
       "group": "lab",
       "route": "toolbox://tool/lab-bio",
       "buttons": 0,
@@ -270,7 +261,7 @@
     },
     {
       "id": "lab-model",
-      "title": "模型工具",
+      "title": "模型演示",
       "group": "lab",
       "route": "toolbox://tool/lab-model",
       "buttons": 0,
@@ -433,6 +424,7 @@
     "mobile-app.css",
     "module-board.css",
     "module-build.css",
+    "module-knowledge.css",
     "module-labkit.css",
     "module-methods.css",
     "module-practice.css",
@@ -441,7 +433,9 @@
     "module-today.css",
     "module-toolbox.css",
     "module-topic.css",
+    "panel-layout.css",
     "read.css",
+    "readability.css",
     "settings.css",
     "soviet.css"
   ],
@@ -474,7 +468,7 @@
     {
       "id": "tool",
       "call": "toolbox://tool/<id> → #toolbox 内嵌 iframe",
-      "use": "22 个工具统一入口，不在各页复制实现"
+      "use": "21 个工具统一入口，不在各页复制实现"
     },
     {
       "id": "cursor",
@@ -657,6 +651,11 @@
       "description": "用于长任务、上下文变长、提示词不稳、模型选型、harness 设计与外包协作。用户说「上下文太长」「提示词工程」「harness」「换个模型」「外包」「让 agent 自动跑」时使用；先读本 Skill，再按其中的上下文分层与验证闭环执行。"
     },
     {
+      "id": "bilibili-course-notes",
+      "name": "bilibili-course-notes",
+      "description": "在 B 站上指定课程：采集视频元数据、字幕或音频，转写并按转写纠错检查表逐项校对；用 course2md 对本地视频自动截图并与语稿逐段对齐（本地离线、无需 LLM），按时间点手动抽帧（make_frames.py）作兜底，输出含转写纠错表…"
+    },
+    {
       "id": "engineering-playbook",
       "name": "engineering-playbook",
       "description": "高中系统工程的工程经验与交付手册：把真实故障、构建闸门、接口契约、提交推送和复盘沉淀成可复用规则。用户说工程经验、工作经验、交付经验、怎么改代码、怎么验收、怎么避免返工、把经验做成规则时使用；动工前也可先读。"
@@ -679,7 +678,7 @@
     {
       "id": "platform-library-lookup",
       "name": "platform-library-lookup",
-      "description": "跨平台资源检索：一条命令在 数据收集\\技能库（838 个技能索引）与 豆包/搭子/千问/Qoder/Trae CN/WorkBuddy 平台资源库的工作台、包、映射、实现原理与架构模板中按关键词查找可用技能与参考资料。工程搭建前要找技能、找…"
+      "description": "跨平台资源检索：一条命令在 数据收集\\技能库（840 个技能索引）与 豆包/搭子/千问/Qoder/Trae CN/WorkBuddy/Tabbit/马维斯 平台资源库的工作台、包、映射、实现原理、平台文档与架构模板中按关键词查找可用技能与…"
     },
     {
       "id": "platform-resource-archivist",
@@ -694,7 +693,7 @@
     {
       "id": "platform-workbench-blueprint",
       "name": "platform-workbench-blueprint",
-      "description": "跨平台工作台与智能体搭建蓝图：吸收豆包工作、千问办公、百度搭子、Qoder、Trae CN、WorkBuddy 六个平台，以及 Claude Code、Codex 的外部智能体模式，在新建或改造工作台（新场景、新模块、新首页/入口、技能+插…"
+      "description": "跨平台工作台与智能体搭建蓝图：吸收豆包工作、千问办公、百度搭子、Qoder、Trae CN、WorkBuddy 六个平台，以及 Claude Code、Codex、马维斯（Marvis）的外部智能体模式，在新建或改造工作台（新场景、新模块、…"
     },
     {
       "id": "principle-codeification",

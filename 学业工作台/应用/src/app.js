@@ -689,8 +689,8 @@ function renderRight(){
     figures: `<div class="card"><h3>配图库</h3><div class="mini"><div class="mini-row"><span>筛选</span><b>学科 · 搜索</b></div><div class="mini-row"><span>使用</span><b>点图看大图与说明</b></div><div class="mini-row"><span>范围</span><b>按学科与章节归档</b></div></div></div>`,
     map: `<div class="card"><h3>逻辑地图</h3><div class="mini"><div class="mini-row"><span>层级</span><b>学科 · 章 · 节</b></div><div class="mini-row"><span>操作</span><b>点节点逐层展开</b></div><div class="mini-row"><span>对应</span><b>解行相应章节</b></div></div></div>`
   };
-  document.getElementById('rightRail').innerHTML = `${map[state.view] || ''}`;
-  document.getElementById('rightRail').hidden = !map[state.view];
+  const rail = document.getElementById('rightRail'), card = map[state.view];
+  rail.innerHTML = card ? `<button type="button" class="right-close" aria-label="收起右栏便签" title="收起右栏便签（Esc）">×</button>${card}` : ''; rail.hidden = !card;
 }
 
 let lastRenderedView = null;
@@ -824,7 +824,7 @@ function render(){
     host.innerHTML = '';
     const mctx = window.__wbCtx = moduleCtx();
     mod.lifecycle.mount(host, mctx);
-    if (window.WBTriRail) window.WBTriRail.enhance(host, mctx);
+    if (window.WBTriRail) window.WBTriRail.enhance(host, mctx); if (window.WB.panelLayout) window.WB.panelLayout.initAll(host);
     mountedModuleId = state.view;
   } else {
     if (mountedModuleId) unmountCurrentModule(host);

@@ -1,28 +1,28 @@
 {
   "schema": "workbench/academic-abbreviations/v1",
-  "generatedAt": "2026-12-19T01:29:56.830662+00:00",
+  "generatedAt": "2026-12-19T01:33:06.991662+00:00",
   "stats": {
-    "entries": 235,
+    "entries": 228,
     "bySubject": {
-      "物理": 84,
-      "化学": 45,
-      "生物学": 35,
-      "数学": 55,
+      "物理": 79,
+      "化学": 46,
+      "生物学": 33,
+      "数学": 54,
       "英语": 15,
       "语文": 1
     },
     "byKind": {
-      "quantity-symbol": 43,
-      "unit-symbol": 29,
-      "abbreviation": 96,
+      "quantity-symbol": 41,
+      "unit-symbol": 27,
+      "abbreviation": 94,
       "element-symbol": 5,
-      "math-notation": 51,
+      "math-notation": 50,
       "chem-group": 11
     },
     "sourceRefs": {
       "knowledge-terms": 153,
       "unit-table": 36,
-      "textbook": 85,
+      "textbook": 87,
       "english-glossary": 27
     }
   },
@@ -50,7 +50,7 @@
       "subject": "物理",
       "abbr": "v",
       "term": "速度",
-      "english": "velocity",
+      "english": "linear velocity",
       "kind": "quantity-symbol",
       "status": "candidate-source",
       "confidence": "A",
@@ -65,6 +65,11 @@
           "type": "unit-table",
           "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
           "row": 8
+        },
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|线速度"
         }
       ]
     },
@@ -178,6 +183,16 @@
           "type": "knowledge-terms",
           "file": "学业工作台/content/knowledge/terms.json",
           "key": "物理|作用力"
+        },
+        {
+          "type": "knowledge-terms",
+          "file": "学业工作台/content/knowledge/terms.json",
+          "key": "物理|力"
+        },
+        {
+          "type": "unit-table",
+          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
+          "row": 10
         }
       ]
     },
@@ -219,6 +234,12 @@
           "type": "knowledge-terms",
           "file": "学业工作台/content/knowledge/terms.json",
           "key": "物理|单位制"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/06-运动和力的关系.md",
+          "line": 507,
+          "page": 105
         }
       ]
     },
@@ -237,24 +258,6 @@
           "type": "knowledge-terms",
           "file": "学业工作台/content/knowledge/terms.json",
           "key": "物理|引力常量"
-        }
-      ]
-    },
-    {
-      "schema": "workbench/academic-abbreviations/v1",
-      "subject": "物理",
-      "abbr": "v",
-      "term": "线速度",
-      "english": "linear velocity",
-      "kind": "quantity-symbol",
-      "status": "candidate-source",
-      "confidence": "B",
-      "note": "",
-      "sources": [
-        {
-          "type": "knowledge-terms",
-          "file": "学业工作台/content/knowledge/terms.json",
-          "key": "物理|线速度"
         }
       ]
     },
@@ -750,7 +753,7 @@
       "subject": "物理",
       "abbr": "C",
       "term": "电容器",
-      "english": "capacitor",
+      "english": "capacitance",
       "kind": "unit-symbol",
       "status": "candidate-source",
       "confidence": "A",
@@ -760,20 +763,7 @@
           "type": "knowledge-terms",
           "file": "学业工作台/content/knowledge/terms.json",
           "key": "物理|电容器"
-        }
-      ]
-    },
-    {
-      "schema": "workbench/academic-abbreviations/v1",
-      "subject": "物理",
-      "abbr": "C",
-      "term": "电容",
-      "english": "capacitance",
-      "kind": "unit-symbol",
-      "status": "candidate-source",
-      "confidence": "A",
-      "note": "",
-      "sources": [
+        },
         {
           "type": "knowledge-terms",
           "file": "学业工作台/content/knowledge/terms.json",
@@ -1082,7 +1072,7 @@
       "subject": "物理",
       "abbr": "n",
       "term": "中子",
-      "english": "n",
+      "english": "",
       "kind": "quantity-symbol",
       "status": "candidate-source",
       "confidence": "A",
@@ -1128,29 +1118,6 @@
           "type": "knowledge-terms",
           "file": "学业工作台/content/knowledge/terms.json",
           "key": "物理|半衰期"
-        }
-      ]
-    },
-    {
-      "schema": "workbench/academic-abbreviations/v1",
-      "subject": "物理",
-      "abbr": "F",
-      "term": "力",
-      "english": "force",
-      "kind": "unit-symbol",
-      "status": "candidate-source",
-      "confidence": "B",
-      "note": "",
-      "sources": [
-        {
-          "type": "knowledge-terms",
-          "file": "学业工作台/content/knowledge/terms.json",
-          "key": "物理|力"
-        },
-        {
-          "type": "unit-table",
-          "file": "学业工作台/料/知识表/物理-物理量单位与量纲表-物012.json",
-          "row": 10
         }
       ]
     },
@@ -1295,6 +1262,12 @@
           "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/21-糖类.md",
           "line": 70,
           "page": 109
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/22-蛋白质.md",
+          "line": 358,
+          "page": 127
         },
         {
           "type": "textbook",
@@ -1519,7 +1492,7 @@
       "subject": "化学",
       "abbr": "IUPAC",
       "term": "国际纯粹与应用化学联合会",
-      "english": "IUPAC",
+      "english": "",
       "kind": "abbreviation",
       "status": "candidate-source",
       "confidence": "A",
@@ -1529,6 +1502,12 @@
           "type": "knowledge-terms",
           "file": "学业工作台/content/knowledge/terms.json",
           "key": "化学|国际纯粹与应用化学联合会"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/03-原子结构与元素的性质.md",
+          "line": 160,
+          "page": 23
         }
       ]
     },
@@ -1537,7 +1516,7 @@
       "subject": "生物学",
       "abbr": "NADPH",
       "term": "还原型辅酶Ⅱ",
-      "english": "NADPH",
+      "english": "",
       "kind": "abbreviation",
       "status": "candidate-source",
       "confidence": "B",
@@ -1679,6 +1658,12 @@
           "type": "knowledge-terms",
           "file": "学业工作台/content/knowledge/terms.json",
           "key": "生物|聚乙二醇"
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修3-生物技术与工程/07-植物细胞工程.md",
+          "line": 159,
+          "page": 46
         }
       ]
     },
@@ -2129,20 +2114,7 @@
           "type": "knowledge-terms",
           "file": "学业工作台/content/knowledge/terms.json",
           "key": "数学|频率（三角函数）"
-        }
-      ]
-    },
-    {
-      "schema": "workbench/academic-abbreviations/v1",
-      "subject": "数学",
-      "abbr": "f",
-      "term": "函数",
-      "english": "function",
-      "kind": "math-notation",
-      "status": "candidate-source",
-      "confidence": "B",
-      "note": "",
-      "sources": [
+        },
         {
           "type": "knowledge-terms",
           "file": "学业工作台/content/knowledge/terms.json",
@@ -2352,7 +2324,7 @@
       "schema": "workbench/academic-abbreviations/v1",
       "subject": "数学",
       "abbr": "AP",
-      "term": "差数列",
+      "term": "等差数列",
       "english": "arithmetic progression",
       "kind": "math-notation",
       "status": "candidate-source",
@@ -2370,7 +2342,7 @@
       "schema": "workbench/academic-abbreviations/v1",
       "subject": "数学",
       "abbr": "GP",
-      "term": "比数列",
+      "term": "等比数列",
       "english": "geometric progression",
       "kind": "math-notation",
       "status": "candidate-source",
@@ -3402,19 +3374,19 @@
     {
       "schema": "workbench/academic-abbreviations/v1",
       "subject": "化学",
-      "abbr": "mol",
-      "term": "单位为摩尔",
+      "abbr": "GHS",
+      "term": "全球化学品统一分类和标签制度",
       "english": "",
-      "kind": "quantity-symbol",
+      "kind": "abbreviation",
       "status": "candidate-source",
       "confidence": "B",
       "note": "",
       "sources": [
         {
           "type": "textbook",
-          "file": "学业工作台/料/教材资产/markdown/化学/10-氯及其化合物.md",
-          "line": 311,
-          "page": 58
+          "file": "学业工作台/料/教材资产/markdown/化学/25-附录Ⅰ.md",
+          "line": 76,
+          "page": 129
         }
       ]
     },
@@ -3555,7 +3527,7 @@
       "schema": "workbench/academic-abbreviations/v1",
       "subject": "化学",
       "abbr": "MA",
-      "term": "对于强碱弱酸盐",
+      "term": "强碱弱酸盐",
       "english": "",
       "kind": "abbreviation",
       "status": "candidate-source",
@@ -3592,6 +3564,25 @@
     {
       "schema": "workbench/academic-abbreviations/v1",
       "subject": "化学",
+      "abbr": "ESR",
+      "term": "电子自旋共振",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/02-原子结构.md",
+          "line": 136,
+          "page": 18
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
       "abbr": "VSEPR",
       "term": "",
       "english": "Valence Shell Electron Pair Repulsion",
@@ -3605,6 +3596,25 @@
           "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/07-分子的空间结构.md",
           "line": 88,
           "page": 47
+        }
+      ]
+    },
+    {
+      "schema": "workbench/academic-abbreviations/v1",
+      "subject": "化学",
+      "abbr": "CVD",
+      "term": "化学气相沉积",
+      "english": "",
+      "kind": "abbreviation",
+      "status": "candidate-source",
+      "confidence": "B",
+      "note": "",
+      "sources": [
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/10-晶体结构与性质.md",
+          "line": 42,
+          "page": 74
         }
       ]
     },
@@ -3630,27 +3640,8 @@
     {
       "schema": "workbench/academic-abbreviations/v1",
       "subject": "化学",
-      "abbr": "DNA",
-      "term": "分为脱氧核糖核酸",
-      "english": "",
-      "kind": "abbreviation",
-      "status": "candidate-source",
-      "confidence": "B",
-      "note": "",
-      "sources": [
-        {
-          "type": "textbook",
-          "file": "学业工作台/料/教材资产/markdown/化学/选择性必修3-有机化学基础/22-蛋白质.md",
-          "line": 358,
-          "page": 127
-        }
-      ]
-    },
-    {
-      "schema": "workbench/academic-abbreviations/v1",
-      "subject": "化学",
       "abbr": "Gly",
-      "term": "甘氨酸根据其英文名",
+      "term": "甘氨酸",
       "english": "",
       "kind": "abbreviation",
       "status": "candidate-source",
@@ -3769,9 +3760,9 @@
     {
       "schema": "workbench/academic-abbreviations/v1",
       "subject": "物理",
-      "abbr": "SI",
-      "term": "国际单位制",
-      "english": "Le Syst",
+      "abbr": "eV",
+      "term": "电子伏特",
+      "english": "",
       "kind": "abbreviation",
       "status": "candidate-source",
       "confidence": "B",
@@ -3779,9 +3770,15 @@
       "sources": [
         {
           "type": "textbook",
-          "file": "学业工作台/料/教材资产/markdown/物理/06-运动和力的关系.md",
-          "line": 507,
-          "page": 105
+          "file": "学业工作台/料/教材资产/markdown/物理/必修第三册/02-静电场中的能量.md",
+          "line": 281,
+          "page": 39
+        },
+        {
+          "type": "textbook",
+          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/05-原子核.md",
+          "line": 466,
+          "page": 123
         }
       ]
     },
@@ -3865,7 +3862,7 @@
       "schema": "workbench/academic-abbreviations/v1",
       "subject": "物理",
       "abbr": "LIGO",
-      "term": "科学家宣布激光干涉引力波天文台",
+      "term": "激光干涉引力波天文台",
       "english": "",
       "kind": "abbreviation",
       "status": "candidate-source",
@@ -3884,7 +3881,7 @@
       "schema": "workbench/academic-abbreviations/v1",
       "subject": "物理",
       "abbr": "kW",
-      "term": "技术上常用千瓦",
+      "term": "千瓦",
       "english": "",
       "kind": "abbreviation",
       "status": "candidate-source",
@@ -3896,44 +3893,6 @@
           "file": "学业工作台/料/教材资产/markdown/物理/必修第二册/04-机械能守恒定律.md",
           "line": 51,
           "page": 81
-        }
-      ]
-    },
-    {
-      "schema": "workbench/academic-abbreviations/v1",
-      "subject": "物理",
-      "abbr": "LAMOST",
-      "term": "大天区面积多目标光纤光谱天文望远镜",
-      "english": "",
-      "kind": "abbreviation",
-      "status": "candidate-source",
-      "confidence": "B",
-      "note": "",
-      "sources": [
-        {
-          "type": "textbook",
-          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/04-原子结构和波粒二象性.md",
-          "line": 605,
-          "page": 95
-        }
-      ]
-    },
-    {
-      "schema": "workbench/academic-abbreviations/v1",
-      "subject": "物理",
-      "abbr": "eV",
-      "term": "电子伏特",
-      "english": "",
-      "kind": "abbreviation",
-      "status": "candidate-source",
-      "confidence": "B",
-      "note": "",
-      "sources": [
-        {
-          "type": "textbook",
-          "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第三册/05-原子核.md",
-          "line": 466,
-          "page": 123
         }
       ]
     },
@@ -4010,25 +3969,6 @@
           "file": "学业工作台/料/教材资产/markdown/物理/选择性必修第二册/04-电磁振荡与电磁波.md",
           "line": 369,
           "page": 89
-        }
-      ]
-    },
-    {
-      "schema": "workbench/academic-abbreviations/v1",
-      "subject": "生物学",
-      "abbr": "DNA",
-      "term": "脱氧核糖核酸",
-      "english": "deoxyribonucleic acid",
-      "kind": "abbreviation",
-      "status": "candidate-source",
-      "confidence": "B",
-      "note": "",
-      "sources": [
-        {
-          "type": "textbook",
-          "file": "学业工作台/料/教材资产/markdown/生物学/12-核酸是遗传信息的携带者.md",
-          "line": 24,
-          "page": 43
         }
       ]
     },
@@ -4149,25 +4089,6 @@
     {
       "schema": "workbench/academic-abbreviations/v1",
       "subject": "生物学",
-      "abbr": "RNA",
-      "term": "保护内部核酸",
-      "english": "",
-      "kind": "abbreviation",
-      "status": "candidate-source",
-      "confidence": "B",
-      "note": "",
-      "sources": [
-        {
-          "type": "textbook",
-          "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修1-稳态与调节/16-免疫失调.md",
-          "line": 132,
-          "page": 90
-        }
-      ]
-    },
-    {
-      "schema": "workbench/academic-abbreviations/v1",
-      "subject": "生物学",
       "abbr": "HIV",
       "term": "人类免疫缺陷病毒",
       "english": "human immunodeficiency virus",
@@ -4189,7 +4110,7 @@
       "subject": "生物学",
       "abbr": "HLA",
       "term": "人类白细胞抗原",
-      "english": "images",
+      "english": "",
       "kind": "abbreviation",
       "status": "candidate-source",
       "confidence": "B",
@@ -4207,7 +4128,7 @@
       "schema": "workbench/academic-abbreviations/v1",
       "subject": "生物学",
       "abbr": "GA",
-      "term": "之为赤霉素",
+      "term": "赤霉素",
       "english": "",
       "kind": "abbreviation",
       "status": "candidate-source",
@@ -4265,7 +4186,7 @@
       "subject": "生物学",
       "abbr": "Bt",
       "term": "抗虫蛋白基因",
-      "english": "Bt",
+      "english": "",
       "kind": "abbreviation",
       "status": "candidate-source",
       "confidence": "B",
@@ -4471,7 +4392,7 @@
       "schema": "workbench/academic-abbreviations/v1",
       "subject": "英语",
       "abbr": "WWF",
-      "term": "野生动植物基金会",
+      "term": "世界野生动植物基金会",
       "english": "",
       "kind": "abbreviation",
       "status": "candidate-source",
@@ -4541,7 +4462,7 @@
       "subject": "英语",
       "abbr": "UNICEF",
       "term": "",
-      "english": "United\tNations\tChildren’s",
+      "english": "United Nations Children’s",
       "kind": "abbreviation",
       "status": "candidate-source",
       "confidence": "B",

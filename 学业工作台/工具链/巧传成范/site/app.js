@@ -15135,7 +15135,7 @@
     { id: 'act-theme', name: '切换深色 / 浅色', kind: '设置', keywords: '深色 浅色 主题 外观 夜间 日间 dark light', run: function () { $('#themeToggle').click(); } },
     { id: 'act-profile', name: '本机档案 / 切换档案', kind: '设置', keywords: '本机 档案 切换 用户 profile', run: function () { $('#profileBtn').click(); } },
     { id: 'act-export', name: '导出本机数据', kind: '动作', keywords: '导出 备份 数据 本机', run: function () { $('#exportData').click(); } },
-    { id: 'act-top', name: '回到控制台', kind: '动作', keywords: '控制台 首页 回到 总览 console', run: function () { var tab = $('.tab[data-tool="console"]'); if (tab) tab.click(); } },
+    { id: 'act-top', name: '回到使用说明', kind: '动作', keywords: '使用说明 首页 开始 guide', run: function () { var tab = $('.tab[data-tool="guide"]'); if (tab) tab.click(); } },
     { id: 'act-words-en', name: '英语查词 / 单词', kind: '英语', keywords: '英语 英文 english 查词 单词 词汇 词典 词义', run: function () { openWordsPanel('input'); } },
     { id: 'act-words-sentence', name: '英语长难句拆解', kind: '英语', keywords: '英语 英文 english 长难句 句子 语法 结构 拆句', run: function () { openWordsPanel('input'); } },
     { id: 'act-words-roots', name: '英语词根 / 词缀', kind: '英语', keywords: '英语 英文 english 词根 词缀 构词 词源', run: function () { openWordsPanel('input'); } },
@@ -15876,7 +15876,7 @@
     navigate: function (tool) {
       var tab = $('.tab[data-tool="' + String(tool || '').replace(/"/g, '\\"') + '"]');
       if (!tab || tab.getAttribute('data-module-hidden') === '1') {
-        toast('这个模块还没启用，请先在控制台的「模块编排」里打开');
+        toast('这个模块暂未启用');
         return false;
       }
       tab.click();

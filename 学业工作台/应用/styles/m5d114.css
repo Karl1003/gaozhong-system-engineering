@@ -341,3 +341,88 @@ html[data-base][data-theme] body #wb-export-panel .xp-part-tools input,
 html[data-base][data-theme] body #wb-export-panel .xp-part-tools select {
   border-radius: 2px;
 }
+/* ==== 右栏便签化：正文始终两栏，右栏默认隐藏，开启时悬浮在右上 ==== */
+body .app,
+body .app.overview-mode,
+body.rail-icon .app,
+body.rail-icon .app.overview-mode { grid-template-columns: var(--rail-w, 232px) minmax(0, 1fr) !important; }
+body.no-right .right { display: none !important; }
+body:not(.no-right) .right { display: block; position: fixed; top: 84px; right: 16px; bottom: auto !important; width: 300px !important; height: auto !important; max-width: calc(100vw - 32px); max-height: calc(100vh - 172px); overflow: auto; overscroll-behavior: contain; z-index: 120; margin: 0; padding: 0; align-self: auto; border: 1px solid var(--line2); border-radius: 10px; background: color-mix(in srgb, var(--panel) 96%, transparent); backdrop-filter: blur(14px); box-shadow: 0 16px 44px rgb(0 0 0 / .28); }
+body:not(.no-right) .right .card { margin: 0; padding: 12px 38px 12px 14px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+body:not(.no-right) .right .card h3 { margin: 0 0 8px; font-size: 15px; }
+.right .right-close { position: absolute; top: 8px; right: 8px; z-index: 2; width: 24px; height: 24px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--panel2); color: var(--tx2); font: 16px/1 var(--body); cursor: pointer; }
+.right .right-close:hover { color: var(--tx); border-color: var(--line2); }
+.right[hidden] { display: none !important; }
+@media (max-width: 760px) {
+  body .app, body .app.overview-mode, body.rail-icon .app, body.rail-icon .app.overview-mode { grid-template-columns: 1fr !important; }
+  body:not(.no-right) .right { top: 72px; right: 10px; max-height: calc(100vh - 120px); }
+}
+
+/* ==== 巧传成范：计数回标题括号，卡片等高齐宽 ==== */
+.toolbox-page #toolGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; align-items: stretch; }
+.toolbox-page .tool-card { height: 100%; min-height: 0; }
+.toolbox-page .tool-open { height: 100%; min-height: 108px; padding: 14px 62px 14px 14px; gap: 5px; }
+.toolbox-page .tool-card h3 { margin: 0; font-size: 16px; line-height: 1.4; letter-spacing: 0; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.toolbox-page .tool-card .top { min-height: 24px; }
+.toolbox-page .tool-card .meta { gap: 6px; font-size: 12px; color: var(--tx2); white-space: nowrap; }
+@media (max-width: 1180px) { .toolbox-page #toolGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .toolbox-page #toolGrid { grid-template-columns: 1fr; } }
+
+/* ==== 法依程式：页头对齐，三台卡片与面板齐整 ==== */
+.build-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px 18px; flex-wrap: wrap; padding: 12px 14px; }
+.build-bar-lead { display: flex; flex-direction: column; gap: 3px; min-width: 240px; flex: 1 1 360px; }
+.build-bar-lead .kicker { color: var(--acc); font-size: 12px; }
+.build-bar-lead b { font-size: 14px; color: var(--tx); line-height: 1.5; }
+.build-bar-lead span { color: var(--tx2); font-size: 12.5px; line-height: 1.5; }
+.build-bar .actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; align-items: center; }
+.build-page .tri-overview { margin: 0 0 14px; }
+.build-page .tri-zone-grid { align-items: stretch; }
+.build-page .tri-zone-card { display: flex; flex-direction: column; height: 100%; }
+.build-page .tri-zone-card em { margin-top: auto; }
+.build-page .tri-chain { justify-content: flex-start; flex-wrap: wrap; }
+
+/* ==== 本科目录：取代旧本科主页，按章直达每节 ==== */
+.subject-dir-hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 18px; flex-wrap: wrap; margin-bottom: 10px; padding: 14px 16px; }
+.sd-lead { flex: 1 1 520px; min-width: 0; }
+.sd-lead .kicker { color: var(--acc); font-size: 12px; }
+.sd-lead h1 { margin: 2px 0 4px; font-size: 28px; line-height: 1.18; }
+.sd-lead .sub { color: var(--tx2); font-size: 12.5px; line-height: 1.65; }
+.subject-dir-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; padding: 10px 12px; }
+.subject-dir-links .kicker { margin-right: 4px; }
+.subject-dir-chaps { display: grid; gap: 12px; }
+.sd-ch { padding: 14px 16px; }
+.sd-ch-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.sd-ch-head h2 { margin: 0; font-size: 17px; }
+.sd-secs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sd-sec { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel2); color: var(--tx); text-align: left; cursor: pointer; font: inherit; }
+.sd-sec:hover { border-color: var(--acc); }
+.sd-sec i { flex: none; font-style: normal; font-family: var(--mono, monospace); font-size: 12px; color: var(--acc); }
+.sd-sec b { flex: 1; font-size: 14px; line-height: 1.4; }
+.sd-sec span { flex: none; font-size: 12px; color: var(--tx2); white-space: nowrap; }
+@media (max-width: 900px) { .sd-secs { grid-template-columns: 1fr; } }
+
+/* ==== 总览可读性：小字统一抬到 12px，浅色提示加深 ==== */
+.overview-copy .kicker { font-size: 12px; }
+.overview-stat > span, .overview-stat small { font-size: 12px; }
+.progress-meta { font-size: 12px; }
+[data-wb-module="today"] .dash-name { color: var(--tx2); letter-spacing: .02em; }
+[data-wb-module="today"] .dash-btn { color: var(--tx); opacity: 1; }
+[data-wb-module="today"] .footnote,
+[data-wb-module="today"] .rec-date,
+[data-wb-module="today"] .rec-sub,
+[data-wb-module="today"] .qn-count,
+[data-wb-module="today"] .plan-now,
+[data-wb-module="today"] .plan-time,
+[data-wb-module="today"] .plan-break,
+[data-wb-module="today"] .task-main span,
+[data-wb-module="today"] .task .tag { color: var(--tx2); }
+[data-wb-module="today"] .pill { font-size: 12px; }
+[data-wb-module="today"] .section-actions span { font-size: 12px; }
+[data-wb-module="today"] .steps i { font-size: 11.5px; }
+
+/* M5D117 总览可读性收尾：折叠链与今日方法步骤不再低于 12px */
+[data-wb-module="today"] .shortcut-dock .section-actions span,#pinCountInline{font-size:12px}
+[data-wb-module="today"] .chain-cap span{font-size:12px;color:var(--tx2)}
+[data-wb-module="today"] .chain-node .role{font-size:12px;color:var(--tx2)}
+[data-wb-module="today"] .chain-node small{font-size:12px;color:var(--tx2)}
+[data-wb-module="today"] .method-of-day .steps i{font-size:12px}

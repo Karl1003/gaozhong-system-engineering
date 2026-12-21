@@ -1,6 +1,6 @@
 {
   "schema": "workbench/academic-terms/v1",
-  "generatedAt": "2026-12-19T01:04:16.947521+00:00",
+  "generatedAt": "2026-12-19T07:28:13.090046+00:00",
   "stats": {
     "entries": 318,
     "byCategory": {
@@ -2199,12 +2199,12 @@
       "category": "formula",
       "term": "可燃冰",
       "english": "",
-      "code": "CH₄·8H2O",
+      "code": "CH₄·8H₂O",
       "meaning": "",
       "phonetic": "",
-      "status": "candidate-source",
-      "confidence": "B",
-      "note": "源文本数字/下标形态待按原页复核；规范下标可能需还原",
+      "status": "verified-source",
+      "confidence": "A",
+      "note": "已按教材PDF p.65核实：原文作 CH₄·8H₂O，源 Markdown 的 8H2O 缺数字下标",
       "sources": [
         {
           "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/08-分子结构与物质的性质.md",
@@ -2259,12 +2259,12 @@
       "category": "formula",
       "term": "氮气",
       "english": "",
-      "code": "N2",
+      "code": "N₂",
       "meaning": "",
       "phonetic": "",
-      "status": "candidate-source",
-      "confidence": "B",
-      "note": "源文本数字/下标形态待按原页复核；规范下标可能需还原",
+      "status": "verified-source",
+      "confidence": "A",
+      "note": "已按教材PDF p.81核实：原文作 N₂ 下标，源 Markdown 写作普通数字",
       "sources": [
         {
           "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/10-晶体结构与性质.md",
@@ -2279,12 +2279,12 @@
       "category": "formula",
       "term": "白磷",
       "english": "",
-      "code": "P4",
+      "code": "P₄",
       "meaning": "",
       "phonetic": "",
-      "status": "candidate-source",
-      "confidence": "B",
-      "note": "源文本数字/下标形态待按原页复核；规范下标可能需还原",
+      "status": "verified-source",
+      "confidence": "A",
+      "note": "已按教材PDF p.81核实：原文作 P₄ 下标，源 Markdown 写作普通数字",
       "sources": [
         {
           "file": "学业工作台/料/教材资产/markdown/化学/选择性必修2-物质结构与性质/10-晶体结构与性质.md",
@@ -3349,12 +3349,12 @@
       "category": "standard-symbol",
       "term": "米每二次方秒",
       "english": "",
-      "code": "m/s",
+      "code": "m/s²",
       "meaning": "",
       "phonetic": "",
-      "status": "candidate-source",
-      "confidence": "B",
-      "note": "源文本缺平方上标；规范单位应为 m/s²，待按原页复核",
+      "status": "verified-source",
+      "confidence": "A",
+      "note": "已按教材PDF p.100核实：原文作 m/s²，源 Markdown 缺平方上标",
       "sources": [
         {
           "file": "学业工作台/料/教材资产/markdown/物理/06-运动和力的关系.md",
@@ -5429,12 +5429,12 @@
       "category": "formula",
       "term": "秋水仙素",
       "english": "",
-      "code": "C22H25O6N",
+      "code": "C₂₂H₂₅O₆N",
       "meaning": "",
       "phonetic": "",
-      "status": "candidate-source",
-      "confidence": "B",
-      "note": "源文本数字/下标形态待按原页复核；规范下标可能需还原",
+      "status": "verified-source",
+      "confidence": "A",
+      "note": "已按教材PDF p.97核实：原文作 C₂₂H₂₅O₆N，源 Markdown 为普通数字",
       "sources": [
         {
           "file": "学业工作台/料/教材资产/markdown/生物学/必修2-遗传与进化/21-生物科技进展.md",
@@ -6132,9 +6132,9 @@
       "code": "",
       "meaning": "",
       "phonetic": "",
-      "status": "candidate-source",
-      "confidence": "B",
-      "note": "拉丁学名，不属于普通英文词汇",
+      "status": "verified-source",
+      "confidence": "A",
+      "note": "已按教材PDF p.85核实：原文为拉丁学名 Bacillus thuringiensis（斜体），非普通英文词汇",
       "sources": [
         {
           "file": "学业工作台/料/教材资产/markdown/生物学/选择性必修3-生物技术与工程/14-基因工程的基本操作程序.md",
@@ -6272,9 +6272,9 @@
       "code": "",
       "meaning": "",
       "phonetic": "",
-      "status": "candidate-source",
-      "confidence": "B",
-      "note": "英文含句子冠词；规范词形待按语法术语复核",
+      "status": "verified-source",
+      "confidence": "A",
+      "note": "已按教材PDF p.106核实：教材原文即 the predicative（带冠词）",
       "sources": [
         {
           "file": "学业工作台/料/教材资产/markdown/英语/必修第二册/06-UNIT-4-HIsTory-aNd-TradITIoNs.md",
@@ -6292,9 +6292,9 @@
       "code": "",
       "meaning": "",
       "phonetic": "",
-      "status": "candidate-source",
-      "confidence": "B",
-      "note": "英文含句子冠词；规范词形待按语法术语复核",
+      "status": "verified-source",
+      "confidence": "A",
+      "note": "已按教材PDF p.106核实：教材原文即 the adverbial（带冠词）",
       "sources": [
         {
           "file": "学业工作台/料/教材资产/markdown/英语/必修第二册/06-UNIT-4-HIsTory-aNd-TradITIoNs.md",
@@ -6392,9 +6392,9 @@
       "code": "",
       "meaning": "",
       "phonetic": "",
-      "status": "candidate-source",
-      "confidence": "B",
-      "note": "英文含句子冠词；规范词形待按语法术语复核",
+      "status": "verified-source",
+      "confidence": "A",
+      "note": "已按教材PDF p.110核实：教材原文即 an emergency call（带冠词）",
       "sources": [
         {
           "file": "学业工作台/料/教材资产/markdown/英语/选择性必修第二册/08-UNIT-5-FIRST-AID.md",

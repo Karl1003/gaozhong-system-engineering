@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var FAV = ['console', 'calc', 'formula', 'words', 'text', 'ledger', 'convert', 'ai'];
+  var FAV = ['calc', 'formula', 'words', 'text', 'ledger', 'convert', 'ai'];
   var VIEW_KEY = 'ut.navView';
 
   function $(sel, root) { return (root || document).querySelector(sel); }

@@ -418,10 +418,13 @@ function handleAction(el){
     return;
   }
   if (action === 'gloss') {
-    const card = el.closest('.bibei-card, .tpl-card');
+    const card = el.closest('.bibei-card, .tpl-card, .recite-pane');
     if (!card) return;
-    const det = card.querySelector('details.bibei-notes');
-    if (det) det.open = true;
+    if (card.classList.contains('recite-pane') && window.WB && WB.reciteUi) WB.reciteUi.showTab(card, 'notes');
+    else {
+      const det = card.querySelector('details.bibei-notes');
+      if (det) det.open = true;
+    }
     card.querySelectorAll('.note-list li.on').forEach(x => x.classList.remove('on'));
     const li = card.querySelector('#n-' + el.dataset.k + '-' + el.dataset.i);
     if (li) { li.classList.add('on'); li.scrollIntoView({ block: 'nearest', behavior: motionBehavior() }); }
@@ -474,6 +477,16 @@ function handleAction(el){
   }
   if (action === 'stop-speak') {
     stopSpeaking();
+    return;
+  }
+  if (action === 'recite-pick') {
+    const ui = window.WB && WB.reciteUi;
+    if (ui) ui.pick(el);
+    return;
+  }
+  if (action === 'recite-tab') {
+    const ui = window.WB && WB.reciteUi;
+    if (ui) ui.tab(el);
     return;
   }
   if (action === 'bibei-filter') {

@@ -6,7 +6,7 @@
   var SUBJ={WL:'物理',HX:'化学',SW:'生物'};
   var state={q:'',subject:'全部',book:'全部',type:'全部',visualOnly:false,tab:'cards'};
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-  function visualHref(v){return v.type==='model'?'模型工具.html#'+v.key:(v.key==='microscope'?'生物实验室.html#microscope':(['prep','bench','co2','titration','balance','limit'].indexOf(v.key)>=0?'化学实验室.html#':'物理实验室.html#')+v.key)}
+  function visualHref(v){return T.visualHref?T.visualHref(v):(v.type==='model'?'模型演示.html#'+v.key:((['microscope','plasmolysis','respiration','pigments'].indexOf(v.key)>=0)?'生物演示.html#'+v.key:(['prep','bench','co2','titration','balance','limit'].indexOf(v.key)>=0?'化学演示.html#':'物理演示.html#')+v.key))}
   function shortBook(b){return b.replace('选择性必修','选必').replace('必修第一册','必修一').replace('必修第二册','必修二').replace('必修第三册','必修三').replace('必修1 分子与细胞','必修1').replace('必修2 遗传与进化','必修2').replace('化学反应原理','').replace('物质结构与性质','').replace('有机化学基础','').replace('稳态与调节','').replace('生物与环境','').replace('生物技术与工程','').trim();}
   function uniq(arr){var o={},r=[];arr.forEach(function(x){if(x&&!o[x]){o[x]=1;r.push(x)}});return r}
   var allBooks=uniq(labs.map(function(l){return l.book})).sort();
@@ -22,7 +22,8 @@
       var n=labs.filter(function(l){return l.s===k}).length;
       html+='<div class="cat-stat" data-subj="'+k+'" style="cursor:pointer"><b>'+n+'</b><span>'+SUBJ[k]+' · 必修+选必</span></div>';
     });
-    html+='<div class="cat-stat"><b>'+visual+'</b><span>模型/交互入口</span></div>';
+    html+='<div class="cat-stat"><b>'+labs.length+'</b><span>全量分步演示</span></div>';
+    html+='<div class="cat-stat"><b>'+visual+'</b><span>模型/专属入口</span></div>';
     html+='<div class="cat-stat"><b>'+Object.keys(eq).length+'</b><span>仪器设备种类</span></div>';
     html+='<div class="cat-stat"><b>'+Object.keys(mat).length+'</b><span>药品材料种类</span></div>';
     $('#catStats').innerHTML=html;
@@ -67,7 +68,7 @@
         '<div class="lc-top"><span class="sub-tag s-'+l.s+'">'+SUBJ[l.s]+'</span><span class="pill">'+esc(shortBook(l.book))+'</span><span class="pill">'+esc(l.type)+'</span>'+v+'</div>'+
         '<div class="lc-title">'+esc(l.title)+'</div>'+
         '<div class="lc-meta">器材：'+esc(preview||'—')+'</div>'+
-        '<div class="lc-foot"><span class="t-count">器材 '+eqN+'</span><span class="t-count">药品材料 '+matN+'</span><span class="t-count">考点 '+ptN+'</span>'+(l.steps?'<span class="t-count">'+l.steps.length+' 步</span>':'')+(l.visual?'<a class="t-count v-open" href="'+visualHref(l.visual)+'">打开'+(l.visual.type==='model'?'结构模型':'实验台')+' →</a>':'')+(l.rx?'<a class="t-count v-open rx-link" href="模型工具.html#reaction-'+l.rx+'">反应微观 →</a>':'')+'</div>'+
+        '<div class="lc-foot"><span class="t-count">器材 '+eqN+'</span><span class="t-count">药品材料 '+matN+'</span><span class="t-count">考点 '+ptN+'</span>'+(l.steps?'<span class="t-count">'+l.steps.length+' 步</span>':'')+'<a class="t-count v-open demo-link" href="分步演示.html#'+esc(l.id)+'">分步演示 →</a>'+(l.visual?'<a class="t-count v-open" href="'+visualHref(l.visual)+'">打开'+(l.visual.type==='model'?'结构模型':'演示')+' →</a>':'')+(l.rx?'<a class="t-count v-open rx-link" href="模型演示.html#reaction-'+l.rx+'">反应微观 →</a>':'')+'</div>'+
         '</div>';
     }).join('');
     $$('#catGrid .lab-card').forEach(function(c){
@@ -87,18 +88,19 @@
       var href=visualHref(l.visual);
       vBtn='<a class="btn primary small" href="'+href+'">打开'+esc(l.visual.label||'交互实验')+' →</a>';
       var infoKey='';
-      if(l.visual.type!=='model'){ var vk=l.visual.key; infoKey=['incline','spring','projectile','circuit'].indexOf(vk)>=0?'phy:'+vk:(['bench','co2','prep','titration','balance','limit'].indexOf(vk)>=0?'chem:'+vk:(vk==='microscope'?'bio:microscope':'')); }
+      if(l.visual.type!=='model'){ var vk=l.visual.key; infoKey=['incline','spring','projectile','circuit'].indexOf(vk)>=0?'phy:'+vk:(['bench','co2','prep','titration','balance','limit'].indexOf(vk)>=0?'chem:'+vk:((['microscope','plasmolysis','respiration','pigments'].indexOf(vk)>=0)?'bio:'+vk:'')); }
       if(infoKey){
         var mods=[['purpose','目的'],['object','对象'],['equip','器材'],['formula','公式/方程式'],['essence','本质'],['extension','拓展'],['points','考点'],['traps','易错'],['steps','流程']];
         modBar='<div class="cat-mods" aria-label="实验信息模块直达"><span>信息模块</span>'+mods.map(function(m){return '<a href="'+href.slice(0,href.indexOf('#'))+'#'+l.visual.key+'@info-'+m[0]+'">'+m[1]+'</a>'}).join('')+'</div>';
       }
     }
-    var rxBtn=l.rx?'<a class="btn small rx-jump" href="模型工具.html#reaction-'+l.rx+'">看反应微观演示 →</a>':'';
+    var rxBtn=l.rx?'<a class="btn small rx-jump" href="模型演示.html#reaction-'+l.rx+'">看反应微观演示 →</a>':'';
+    var demoBtn='<a class="btn small" href="分步演示.html#'+esc(l.id)+'">看分步演示 →</a>';
     var essenceHtml='<div class="m-grid">'+
       '<div class="m-sec"><h3>实验本质</h3><p>'+esc(l.essence||'—')+'</p></div>'+
       '<div class="m-sec"><h3>反应类型 / 实验属性</h3><p>'+(l.rtype?esc(l.rtype):esc(SUBJ[l.s]+' · '+l.type))+'</p>'+rxBtn+'</div>'+
     '</div>';
-    var html='<div class="m-head"><div><h2>'+esc(l.title)+'</h2><div class="m-meta"><span class="sub-tag s-'+l.s+'">'+SUBJ[l.s]+'</span> &nbsp;'+esc(l.book)+' · '+esc(l.ch)+' · '+esc(l.type)+' · '+esc(l.id)+(l.rtype?' · <span class="rx-type">'+esc(l.rtype)+'</span>':'')+(vBtn?' &nbsp;'+vBtn:'')+'</div></div><button class="btn small" id="catClose">关闭</button></div>'+
+    var html='<div class="m-head"><div><h2>'+esc(l.title)+'</h2><div class="m-meta"><span class="sub-tag s-'+l.s+'">'+SUBJ[l.s]+'</span> &nbsp;'+esc(l.book)+' · '+esc(l.ch)+' · '+esc(l.type)+' · '+esc(l.id)+(l.rtype?' · <span class="rx-type">'+esc(l.rtype)+'</span>':'')+' &nbsp;'+demoBtn+(vBtn?' &nbsp;'+vBtn:'')+'</div></div><button class="btn small" id="catClose">关闭</button></div>'+
       '<div class="cat-dims">'+(l.dims||[]).map(function(d){return '<span>'+esc(d)+'</span>'}).join('')+'</div>'+modBar+
       '<div class="m-sec"><h3>实验目的</h3>'+ulHtml(l.purpose&&l.purpose.length?l.purpose:['—'])+'</div>'+
       essenceHtml+

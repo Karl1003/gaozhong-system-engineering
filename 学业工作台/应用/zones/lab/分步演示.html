@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.setAttribute("data-base",localStorage.getItem("wb-lab-base-v1")==="soviet"?"soviet":"coldlight")}catch(e){document.documentElement.setAttribute("data-base","coldlight")}</script>
+<title>分步演示 · 高中全学段实验演示</title>
+<link rel="stylesheet" href="lab-shell.css">
+<link rel="stylesheet" href="lab-bases.css">
+<link rel="stylesheet" href="lab-v2.css">
+<link rel="stylesheet" href="demo-player.css">
+<link rel="stylesheet" href="lab-sci.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><i></i><span>高中虚拟演示</span></div>
+    <nav class="tabs" aria-label="演示导航">
+      <a class="tab" href="演示总台.html">总台</a>
+      <a class="tab on" href="分步演示.html">分步演示</a>
+      <a class="tab" href="物理演示.html">物理演示</a>
+      <a class="tab" href="化学演示.html">化学演示</a>
+      <a class="tab" href="生物演示.html">生物演示</a>
+      <a class="tab" href="数学演示.html">数学演示</a>
+      <a class="tab" href="模型演示.html">模型演示</a>
+      <a class="tab" href="实验目录.html">实验目录</a>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn small" id="nbToggle">实验记录本 <span id="nbCount">0</span></button>
+  </div>
+</header>
+<main>
+<section class="view on" id="view-demo">
+  <div class="page-head">
+    <div>
+      <div class="kicker">全量实验演示 · 物理 / 化学 / 生物</div>
+      <h1>分步演示</h1>
+      <p class="sub">100 个高中教材实验全部纳入可播放的分步示意演示：左栏选实验，右侧按步骤连续观现象、读原理、看考点；有专属交互演示的实验卡同时提供直达入口。所有画面为原理示意，不按真实比例，具体口径以实验卡为准。</p>
+    </div>
+    <div class="demo-head-actions">
+      <a class="btn small" href="实验目录.html">回实验目录</a>
+      <button type="button" class="btn small" id="demoRandom">随机一个</button>
+    </div>
+  </div>
+  <div class="demo-layout">
+    <aside class="demo-side" aria-label="实验演示列表">
+      <div class="demo-side-head">
+        <input id="demoSearch" class="demo-search" type="search" placeholder="搜索实验名、器材、考点…" aria-label="搜索实验演示">
+        <div class="demo-filters" id="demoFilters" role="group" aria-label="按学科筛选">
+          <button type="button" class="demo-filter on" data-sub="ALL">全部 <span id="demoCountAll">100</span></button>
+          <button type="button" class="demo-filter" data-sub="WL">物理</button>
+          <button type="button" class="demo-filter" data-sub="HX">化学</button>
+          <button type="button" class="demo-filter" data-sub="SW">生物</button>
+        </div>
+      </div>
+      <div id="demoList" class="demo-list"></div>
+    </aside>
+    <div class="demo-main">
+      <div class="demo-titlebar">
+        <div class="demo-badges" id="demoBadges"></div>
+        <h2 id="demoTitle">加载中</h2>
+        <p class="note" id="demoMeta"></p>
+      </div>
+      <div class="demo-stage-wrap">
+        <canvas id="demoCanvas" aria-label="实验分步演示画布" tabindex="0"></canvas>
+        <div class="demo-lens" id="demoLens" hidden aria-hidden="true"><canvas id="demoLensCanvas" width="176" height="176"></canvas><span class="demo-lens-tag" id="demoLensTag">2.4×</span></div>
+        <div class="demo-stage-hint" id="demoStageHint">画布：点击播放 / 暂停 · 滚轮切步 · Z 细节放大</div>
+      </div>
+      <div class="demo-controls" aria-label="演示控制">
+        <button type="button" class="btn small" id="demoReset" title="回到第 1 步（R）">↺ 重置</button>
+        <button type="button" class="btn small" id="demoPrev" title="上一步（←）">‹ 上一步</button>
+        <button type="button" class="btn primary" id="demoPlay" title="播放 / 暂停（空格）">⏸ 暂停</button>
+        <button type="button" class="btn small" id="demoNext" title="下一步（→）">下一步 ›</button>
+        <button type="button" class="btn small" id="demoLensToggle" title="切换细节放大镜（Z）" aria-pressed="false">⌕ 细节放大</button>
+        <label class="demo-speed"><span>速度</span><select id="demoSpeed" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+        <span class="spacer"></span>
+        <span class="demo-stepcount" id="demoStepCount">1 / 1</span>
+      </div>
+      <div class="demo-progress" aria-hidden="true"><i id="demoProgress"></i></div>
+      <div class="demo-dots" id="demoDots" role="tablist" aria-label="实验步骤"></div>
+      <div class="demo-grid">
+        <section class="card soft demo-step-card">
+          <div class="demo-card-head"><span class="demo-step-no" id="demoStepNo">步骤 1</span><b id="demoStepTitle">准备</b></div>
+          <p class="demo-step-text" id="demoStepText">—</p>
+          <div class="demo-actions">
+            <button type="button" class="btn small" id="demoSave">保存到记录本</button>
+            <button type="button" class="btn small" id="demoCopy">复制本步</button>
+            <a class="btn small" id="demoSpecial" href="#" hidden>打开专属交互演示 →</a>
+            <a class="btn small" id="demoRx" href="#" hidden>看反应微观演示 →</a>
+          </div>
+          <aside class="demo-sticky" id="demoSticky" aria-label="操作便签">
+            <div class="demo-sticky-head"><b>操作便签</b><span id="demoStickyTag">步骤 1</span></div>
+            <p><span class="demo-sticky-k">细节</span><span id="demoStickyLabel">—</span></p>
+            <p><span class="demo-sticky-k">读数</span><span id="demoStickyRead">—</span></p>
+            <p><span class="demo-sticky-k">提醒</span><span id="demoStickyTip">—</span></p>
+            <p class="demo-sticky-trap"><span class="demo-sticky-k">易错</span><span id="demoStickyTrap">—</span></p>
+          </aside>
+        </section>
+        <section class="card soft demo-observe">
+          <h3>观察 / 现象</h3>
+          <p id="demoSee">—</p>
+          <h3>结论 / 原理</h3>
+          <p id="demoWhy">—</p>
+        </section>
+      </div>
+      <div class="demo-grid demo-grid-lower">
+        <section class="card soft"><h3>实验目的与本质</h3><ul id="demoPurpose" class="demo-list-plain"></ul><p id="demoEssence" class="demo-essence"></p></section>
+        <section class="card soft"><h3>器材与药品</h3><div class="demo-chips" id="demoEquip"></div><div class="demo-chips" id="demoMaterials"></div></section>
+        <section class="card soft"><h3>考点落点</h3><ul id="demoPoints" class="demo-list-plain"></ul></section>
+        <section class="card soft"><h3>易错提醒</h3><ul id="demoTraps" class="demo-list-plain"></ul></section>
+      </div>
+      <p class="footer-note" id="demoFoot">分步演示由实验卡数据驱动；步骤、现象与原理均来自实验卡原文，画布为原理示意。</p>
+    </div>
+  </div>
+</section>
+</main>
+<aside class="nb-drawer" id="nbDrawer" aria-label="实验记录本">
+  <div class="card-head"><h2 style="margin:0">实验记录本</h2><button class="btn small" id="nbClose">关闭</button></div>
+  <p class="note" style="margin-top:0">记录保存在本机浏览器；可导出 CSV，不自动写入工作台台账。</p>
+  <div class="table-wrap" style="max-height:280px">
+    <table><thead><tr><th>时间</th><th>模块</th><th>实验</th><th>记录摘要</th></tr></thead><tbody id="nbList"><tr><td colspan="4" class="note">还没有保存的实验记录</td></tr></tbody></table>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="btn small" id="nbExport">导出记录本 CSV</button><button class="btn small" id="nbClear">清空记录本</button></div>
+</aside>
+<script src="lab-manifest.js"></script>
+<script src="lab-v2.js"></script>
+<script src="lab-sci.js"></script>
+<script src="lab-app.js"></script>
+<script src="experiments-data.js"></script>
+<script src="demo-stage.js"></script>
+<script src="demo-player.js"></script>
+</body>
+</html>

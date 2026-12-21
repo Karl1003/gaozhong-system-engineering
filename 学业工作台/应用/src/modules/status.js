@@ -96,7 +96,7 @@
           <p data-ex>三线源已收回学业工作台；新产物先投「收件箱」由三位一体接入。出包只在用户明确要求时执行；下一步：内容债 ${cd.noProv ?? 122} 条等源题 / 教材 / 裁决。</p>
           <p class="status-next-line">内容债待源题 / 教材 / 裁决</p>
         </div>
-        <div class="card status-ledger">${ledger}</div>
+        <div class="card status-ledger" data-px-name="状态台账">${ledger}</div>
       </div>
     </div>
     <details class="card status-credits">

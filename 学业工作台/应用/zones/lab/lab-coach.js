@@ -9,7 +9,7 @@
   function qa(sel,root){return Array.prototype.slice.call((root||document).querySelectorAll(sel))}
   function click(sel){var el=q(sel); if(el && !el.disabled){el.click(); return true} return false}
 
-  /* ================= 实验定义：热区、名称、速查映射 ================= */
+  
   var LABS={
     'phy:incline':{
       name:'斜面小车 · 探究加速度与力、质量的关系', catalog:'WL-07', host:'#phy-incline .canvas-wrap',
@@ -26,7 +26,7 @@
         {x:27,y:45,side:'right',title:'铁架台 · 悬挂',text:'弹簧应竖直悬挂、静止后再读数，避免指针与刻度尺摩擦。弹簧自重会使原长测量略有偏差，可用“挂重后减原长”或图像法减小误差。',tags:['竖直悬挂','静置读数']},
         {x:38,y:38,side:'right',title:'弹簧与弹性限度',text:'在弹性限度内 F = kx，超过限度弹簧发生塑性形变不再满足胡克定律。本实验最多挂 4 个 50 g 钩码（200 g）。',tags:['胡克定律','弹性限度']},
         {x:55,y:55,side:'left',title:'指针 · 刻度尺',text:'x 是伸长量 Δl = l − l₀，不是弹簧总长。读数时视线与指针齐平；刻度尺要与弹簧平行。',tags:['伸长量','读数误差']},
-        {x:39,y:78,side:'right',title:'钩码（弹力 F = mg）',text:'每个钩码 50 g，取 g = 9.8 m/s² 时 F ≈ 0.49 N。F-x 图线是过原点的直线，斜率即劲度系数 k，单位 N/m。',tags:['F-x 图像','劲度系数']}
+        {x:39,y:78,side:'right',title:'钩码（弹力 F = mg）',text:'每个钩码 50 g，取 g = 9.8 m·s⁻² 时 F ≈ 0.49 N。F-x 图线是过原点的直线，斜率即劲度系数 k，单位 N/m。',tags:['F-x 图像','劲度系数']}
       ]
     },
     'phy:projectile':{
@@ -48,7 +48,7 @@
       ]
     },
     'chem:bench':{
-      name:'溶液台 · 混合与现象', custom:'bench', host:'#benchArt',
+      name:'溶液混合演示 · 混合与现象', custom:'bench', host:'#benchArt',
       hots:[
         {x:47,y:54,title:'烧杯与溶液',text:'烧杯用于配制、加热、混合液体，加热时需垫陶土网。加入液体后观察颜色、沉淀、气泡、温度变化——现象是推断反应的证据。',tags:['烧杯','现象证据']},
         {x:38,y:64,side:'right',title:'液面与体积',text:'本台为定性演示：体积只用于计算浓度趋势，不计算限量与产率。真实实验中量取液体用量筒，平视凹液面最低处（仰视读数偏小、俯视读数偏大）。',tags:['量筒读数','定性实验']},
@@ -92,7 +92,7 @@
       ]
     },
     'chem:limit':{
-      name:'限量反应台 · 过量与剩余计算', custom:'limit', host:'#limitArt',
+      name:'限量反应演示 · 过量与剩余计算', custom:'limit', host:'#limitArt',
       hots:[
         {x:16,y:52,side:'right',title:'电子天平 · 投料称量',text:'投料总质量 = Σ n·M（m = n × 摩尔质量）。反应前后元素种类、原子个数不变，总质量守恒；但生成物质量要用限量反应物来算，不能拿过量物的量直接算。',tags:['摩尔质量','质量守恒']},
         {x:32,y:56,side:'left',title:'烧杯 · 反应容器与现象',text:'溶液中的置换/复分解反应：看气泡、沉淀、颜色变化。铁与 CuSO₄ 溶液反应，蓝色变浅绿并析出红色 Cu；Na₂CO₃ 与盐酸产生 CO₂ 气泡；Al 与盐酸产生 H₂。',tags:['实验现象','限量反应物']},
@@ -108,19 +108,49 @@
         {x:22,y:76,side:'right',title:'反光镜与光圈',text:'对光：低倍物镜对准通光孔，遮光器选较大光圈，左眼注视目镜并转动反光镜看到明亮圆形视野。高倍镜视野较暗，可换大光圈或凹面镜。',tags:['对光','光圈']},
         {x:89,y:30,side:'left',title:'视野与倒像',text:'显微镜成倒像（上下左右均颠倒）：物像偏哪，装片向哪移。高倍镜下细胞大、数目少、视野暗；单行细胞数目 ÷ 倍数，充满视野 ÷ 倍数²。',tags:['倒像','高倍镜']}
       ]
+    },
+    'bio:plasmolysis':{
+      name:'探究植物细胞的吸水和失水 · 质壁分离与复原', custom:'plasmolysis', host:'#plasArt',
+      hots:[
+        {x:32,y:30,side:'right',title:'细胞壁（全透性）',text:'细胞壁主要成分是纤维素和果胶，具有全透性，水分子和蔗糖分子都能通过。质壁分离时细胞壁形状基本不变，原生质层与细胞壁之间逐渐被外界蔗糖溶液填充。视野中多个细胞成片排列，并非单个细胞。',tags:['细胞壁','全透性']},
+        {x:50,y:50,side:'left',title:'原生质层（半透膜）',text:'原生质层 = 细胞膜 + 液泡膜 + 两层膜之间的细胞质。它相当于一层半透膜，且具有选择透过性；外界浓度高于细胞液时细胞失水，原生质层从细胞壁分离；滴清水后细胞吸水复原。',tags:['原生质层','选择透过性']},
+        {x:68,y:66,side:'left',title:'液泡与细胞液',text:'紫色洋葱鳞片叶外表皮细胞中央有大液泡，液泡内的细胞液含紫色花青素，便于观察。失水时液泡变小、紫色加深（细胞液相对浓度升高）；吸水时液泡变大、紫色变浅。',tags:['液泡','细胞液']},
+        {x:22,y:72,side:'right',title:'水分子与引流法',text:'水分子从低浓度一侧向高浓度一侧净移动（渗透作用）。引流法：滴管在盖玻片一侧滴液，吸水纸在对侧吸引，重复 2～3 次。蓝色光点与箭头表示水分子净流向；蔗糖分子不能透过原生质层。',tags:['渗透作用','引流法']}
+      ]
+    },
+    'bio:respiration':{
+      name:'探究酵母菌细胞呼吸的方式 · 有氧与无氧对照', custom:'respiration', host:'#respArt',
+      hots:[
+        {x:14,y:32,side:'right',title:'NaOH 溶液（洗气）',text:'有氧装置中空气先经 NaOH 溶液：吸收空气中的 CO₂，排除外界 CO₂ 对实验结果的干扰。若不通入 NaOH，澄清石灰水变浑浊不能确定是酵母菌呼吸产生的 CO₂。',tags:['NaOH','排除空气 CO₂']},
+        {x:36,y:34,side:'right',title:'酵母菌培养液（5% 葡萄糖）',text:'酵母菌是兼性厌氧菌：有氧条件进行有氧呼吸（C₆H₁₂O₆+6O₂+6H₂O→酶→6CO₂+12H₂O+大量能量）；无氧条件进行酒精发酵（C₆H₁₂O₆→酶→2C₂H₅OH+2CO₂+少量能量）。两组培养液等量且条件相同。',tags:['兼性厌氧','葡萄糖底物']},
+        {x:60,y:34,side:'left',title:'澄清石灰水（检测 CO₂）',text:'CO₂ 使澄清石灰水变浑浊，浑浊程度越高、越快说明 CO₂ 产生越多越快；有氧组变浑浊更快更明显，无氧组较慢、程度较轻。也可用溴麝香草酚蓝溶液：由蓝变绿再变黄，变色时间越短说明 CO₂ 越多。',tags:['澄清石灰水','浑浊程度']},
+        {x:22,y:80,side:'right',title:'无氧密封与酒精检测',text:'无氧装置密封放置一段时间，先耗尽瓶内 O₂ 形成无氧环境，再连通澄清石灰水。取两组滤液分别滴加酸性重铬酸钾：橙色→灰绿色说明有酒精（无氧组）；有氧组保持橙色（无酒精）。重铬酸钾与酒精反应需酸性条件。',tags:['密封耗尽 O₂','重铬酸钾']}
+      ]
+    },
+    'bio:pigments':{
+      name:'绿叶中色素的提取和分离 · 色素提取与纸层析', custom:'pigments', host:'#pigArt',
+      hots:[
+        {x:16,y:38,side:'right',title:'研钵与提取试剂',text:'绿叶剪碎放入研钵，加入少许 SiO₂、CaCO₃ 和 10 mL 无水乙醇迅速充分研磨。SiO₂ 使研磨更充分；CaCO₃ 防止研磨中色素（叶绿素）被破坏；无水乙醇作为有机溶剂溶解色素。不加 CaCO₃ 滤液偏黄绿、叶绿素带变浅；不加 SiO₂ 滤液浅、色素带窄。',tags:['无水乙醇','SiO₂','CaCO₃']},
+        {x:37,y:38,side:'right',title:'单层尼龙布过滤与棉塞',text:'研磨液用单层尼龙布过滤到试管中，试管口用棉塞塞紧：棉塞防止无水乙醇挥发和滤液被污染。过滤后滤液呈鲜绿色，色素已溶解在无水乙醇中。',tags:['单层尼龙布','棉塞']},
+        {x:64,y:42,side:'left',title:'滤纸条与滤液细线',text:'滤纸条一端剪去两角（防止边缘效应，使层析液同步扩散）；距剪角端约 1 cm 处用铅笔画细线。用毛细吸管沿铅笔线画细、直、齐的滤液细线，干后重复画 2～3 次以积累色素。画线太粗或不直会造成色素带重叠。',tags:['剪两角','滤液细线','细直齐']},
+        {x:64,y:78,side:'left',title:'层析液与四条色素带',text:'层析液不能没过滤液细线，否则色素溶解在层析液中，滤纸条上看不到色素带；层析时加盖防止挥发。不同色素在层析液中溶解度不同，扩散速度不同：从上到下胡萝卜素（橙黄，最快最窄）、叶黄素（黄）、叶绿素 a（蓝绿，最宽最多）、叶绿素 b（黄绿，最慢）。',tags:['层析液','溶解度','纸层析']}
+      ]
     }
   };
 
   var CUSTOM={
-    bench:{title:'溶液台：混合与现象',book:'化学 · 必修第一册',ch:'离子反应与典型反应',type:'交互实验',rtype:'复分解反应 / 中和反应'},
+    bench:{title:'溶液混合演示：混合与现象',book:'化学 · 必修第一册',ch:'离子反应与典型反应',type:'交互实验',rtype:'复分解反应 / 中和反应'},
     co2:{title:'实验室制取 CO₂',book:'化学 · 必修第一册',ch:'常见气体的实验室制法',type:'交互实验',rtype:'复分解反应'},
     balance:{title:'化学方程式的配平 · 天平法',book:'化学 · 全高中',ch:'质量守恒定律与化学方程式',type:'交互工具',rtype:'化学方程式配平（质量守恒）'},
     microscope:{title:'用高倍显微镜观察多种细胞',book:'生物 · 必修1 分子与细胞',ch:'细胞是生命活动的基本单位 · 显微观察',type:'探究·实践',rtype:'显微观察（生物实验）'},
+    plasmolysis:{title:'探究植物细胞的吸水和失水',book:'生物 · 必修1 分子与细胞',ch:'第4章 物质的输入和输出 · 被动运输',type:'探究·实践',rtype:'渗透作用（生物实验）'},
+    respiration:{title:'探究酵母菌细胞呼吸的方式',book:'生物 · 必修1 分子与细胞',ch:'第5章 细胞的能量供应和利用 · 细胞呼吸',type:'探究·实践',rtype:'细胞呼吸（生物实验）'},
+    pigments:{title:'绿叶中色素的提取和分离',book:'生物 · 必修1 分子与细胞',ch:'第5章 细胞的能量供应和利用 · 光合作用',type:'探究·实践',rtype:'纸层析分离色素（生物实验）'},
     circuit:{title:'探究电流与电压、电阻的关系（欧姆定律）',book:'物理 · 必修第三册',ch:'电路及其应用 · 欧姆定律',type:'学生实验',rtype:'电路规律探究（物理实验）'},
     limit:{title:'探究限量反应物与过量计算',book:'化学 · 必修第一册',ch:'物质的量 · 化学方程式计算',type:'定量探究实验',rtype:'复分解 / 置换 / 化合反应（定量）'}
   };
 
-  /* ================= 标准流程（依据教材规范与标准演示视频整理） ================= */
+  
   var PROCEDURES={
     'phy:incline':{
       source:'教材“探究加速度与力、质量的关系”标准操作 + 打点计时器演示视频规范（纸带压复写纸下、先通电 1～2 s 再释放、及时关电）',
@@ -237,10 +267,43 @@
         {t:'高倍镜下细准焦并调光',do:'只能用细准焦螺旋微调至清晰，严禁使用粗准焦螺旋；视野变暗时可换大光圈或凹面镜。',why:'高倍镜物镜离装片很近，用粗准焦易压碎装片；高倍镜进光量少所以视野较暗。',trap:'高倍镜下用粗准焦；忘记调光圈；认为高倍镜视野细胞数目更多。'},
         {t:'观察、计数与记录',do:'观察细胞形态与分布，按“单行细胞数÷放大倍数、充满视野细胞数÷放大倍数²”换算，记录观察结果并保存。',why:'放大倍数指长度或宽度放大倍数，不是面积；记录要写倍数与观察现象。',trap:'把放大倍数当面积；计数换算方向错；未记录放大倍数。'}
       ]
+    },
+    'bio:plasmolysis':{
+      source:'教材“探究植物细胞的吸水和失水”标准操作 + 质壁分离与复原实验演示规范（紫色洋葱鳞片叶外表皮、0.3 g·mL⁻¹ 蔗糖、引流法、清水复原）',
+      steps:[
+        {t:'制作临时装片（选材与展平）',do:'取紫色洋葱鳞片叶外表皮，用镊子撕取一小块透明表皮；在载玻片中央滴一滴清水，把表皮展平后盖上盖玻片，避免产生气泡。',why:'外表皮细胞中央大液泡呈紫色，便于观察原生质层位置；清水使细胞保持正常形态和活性，展平可避免细胞重叠。',trap:'误用洋葱内表皮（液泡无色，不易观察）；表皮撕取过厚或折叠；盖玻片下大气泡遮挡视野。'},
+        {t:'低倍镜下观察初始状态',do:'先在低倍镜下找到紫色表皮细胞，再换高倍镜观察：细胞成片排列，紫色大液泡清晰，原生质层紧贴细胞壁。',why:'低倍镜视野大便于寻找目标，高倍镜能看清液泡、原生质层与细胞壁的相对位置，作为后续失水对照。',trap:'未先用低倍镜找到物像就直接上高倍镜；把视野中单个细胞当成装片只有少数细胞；忘记先记录初始状态。'},
+        {t:'引流加入 0.3 g·mL⁻¹ 蔗糖溶液',do:'在盖玻片一侧滴加 0.3 g·mL⁻¹ 蔗糖溶液，在另一侧用吸水纸吸引，重复 2～3 次，使盖玻片下液体充分替换。',why:'引流法可逐步替换细胞周围溶液，避免直接掀盖玻片导致细胞移位或干燥；外界浓度大于细胞液浓度，细胞开始渗透失水。',trap:'蔗糖浓度配错（过低现象不明显，过高如 0.5 g·mL⁻¹ 易使细胞死亡）；只滴一次不引流，溶液未充分替换。'},
+        {t:'观察并记录质壁分离现象',do:'持续观察多个细胞：水分子净流出细胞，液泡逐渐变小、紫色加深，原生质层逐渐从细胞壁分离，细胞壁与原生质层之间充满蔗糖溶液。',why:'原生质层相当于半透膜，具有选择透过性；细胞壁全透性且伸缩性小，原生质层伸缩性大，失水后两者分离。',trap:'误说“细胞壁缩小/细胞膜与细胞壁分离”；把质壁分离说成溶质扩散；忽略细胞成片排列、不同细胞分离略有先后差异。'},
+        {t:'引流加入清水',do:'在盖玻片一侧滴加清水，另一侧用吸水纸吸引，重复 2～3 次，使蔗糖溶液被清水替换。',why:'清水浓度低于细胞液浓度，水分子净流入细胞，保持活性的细胞会重新吸水膨胀，原生质层重新贴回细胞壁。',trap:'等待时间过长或蔗糖浓度过高导致细胞已死亡，再滴清水不能复原；未充分引流残留下高浓度蔗糖。'},
+        {t:'观察复原并分析对照',do:'观察液泡变大、紫色变浅、原生质层重新紧贴细胞壁；可对照 0.5 g·mL⁻¹ 高浓度蔗糖组，记录“过度失水死亡、不能复原”。',why:'质壁分离与复原证明原生质层具有选择透过性；也说明细胞保持活性是复原的前提。',trap:'把“自动复原”与 KNO₃/尿素等可透膜溶质混淆；误认为动物细胞也能发生质壁分离；忽略浓度差方向。'}
+      ]
+    },
+    'bio:respiration':{
+      source:'教材“探究酵母菌细胞呼吸的方式”标准操作 + 对照实验演示规范（NaOH 除 CO₂、无氧密封放置、澄清石灰水检测 CO₂、酸性重铬酸钾检测酒精）',
+      steps:[
+        {t:'配制酵母菌培养液并等量分装',do:'称取新鲜食用酵母菌，加入质量分数 5% 的葡萄糖溶液，混匀后等量分装到两组锥形瓶中；有氧组与无氧组除氧气有无外其他条件相同且适宜。',why:'酵母菌是兼性厌氧菌，葡萄糖提供呼吸底物；等量分装与控制相同条件遵循单一变量原则，两组互为对照。',trap:'葡萄糖溶液浓度过高抑制酵母菌；两组培养液量不等；用死亡或老化的酵母菌。'},
+        {t:'设置有氧装置（NaOH 溶液除 CO₂）',do:'按“气泵 → 盛 NaOH 溶液的锥形瓶 → 酵母菌培养液 → 澄清石灰水”连接装置，导管插入液面下形成液封并检查气密性。',why:'NaOH 溶液吸收空气中的 CO₂，排除外界 CO₂ 对检测结果的干扰，确保有氧组石灰水变浑浊来自酵母菌呼吸产生的 CO₂。',trap:'不接 NaOH 溶液；把 NaOH 与酵母菌培养液位置接反；导管未插入液面下或装置漏气。'},
+        {t:'设置无氧装置并密封放置一段时间',do:'将无氧组锥形瓶密封（橡皮塞）放置一段时间，耗尽瓶内 O₂ 后，再连接盛澄清石灰水的锥形瓶。',why:'密封放置一段时间使酵母菌先消耗瓶内原有 O₂，形成无氧环境，确保后续检测到的是无氧呼吸产物。',trap:'未密封或密封不严；密封后立即连通检测，瓶内仍有 O₂；两组培养时间不一致。'},
+        {t:'观察并比较 CO₂ 检测结果',do:'持续通入（或连接）澄清石灰水，比较两组石灰水变浑浊的快慢和程度；也可用溴麝香草酚蓝溶液，比较由蓝变绿再变黄的时间。',why:'CO₂ 使澄清石灰水变浑浊；浑浊程度越高、越快说明 CO₂ 产生越多越快。有氧组变浑浊更快更明显，无氧组较慢、程度较轻。',trap:'只看是否变浑浊而不比较程度和快慢；用燃着木条伸入石灰水；同时只做一组无法对照。'},
+        {t:'取滤液检测酒精',do:'反应一段时间后，取有氧组和无氧组锥形瓶中的滤液各适量，分别滴加酸性重铬酸钾溶液（重铬酸钾与浓硫酸配制），观察颜色变化。',why:'橙色的重铬酸钾溶液在酸性条件下与酒精反应变成灰绿色；有氧呼吸不产生酒精，无氧呼吸（酒精发酵）产生酒精。',trap:'未在酸性条件下使用重铬酸钾；用澄清石灰水代替重铬酸钾检测酒精；不做有氧组对照。'},
+        {t:'分析对照结果并得出结论',do:'比较两组 CO₂ 检测、酒精检测结果，得出有氧、无氧条件下酵母菌细胞呼吸的产物和反应式，指出两组都是实验组、互为对照。',why:'有氧呼吸产生大量 CO₂ 和 H₂O，不产生酒精；无氧呼吸产生酒精和少量 CO₂。酵母菌是兼性厌氧菌；有氧呼吸释放能量远多于无氧呼吸。',trap:'把无氧组 CO₂ 写成“大量”；认为有氧组也能使重铬酸钾变灰绿；误把对比实验中的对照组当成只有一组。'}
+      ]
+    },
+    'bio:pigments':{
+      source:'教材“绿叶中色素的提取和分离”标准操作 + 纸层析演示规范（剪两角、画细直齐滤液细线、层析液不没及细线、加盖）',
+      steps:[
+        {t:'研磨提取色素',do:'取 5 g 新鲜绿叶（如菠菜叶），去掉主脉后剪碎放入研钵，加入少许 SiO₂、少许 CaCO₃ 和 10 mL 无水乙醇，迅速、充分研磨。',why:'无水乙醇是有机溶剂，能溶解绿叶中的色素；SiO₂ 使研磨更充分；CaCO₃ 中和有机酸，防止研磨中色素（叶绿素）被破坏。',trap:'未加 SiO₂ 或 CaCO₃；用清水代替无水乙醇；叶片太老、发黄或不新鲜；研磨不迅速不充分。'},
+        {t:'单层尼龙布过滤',do:'将研磨液倒入垫有单层尼龙布的漏斗中过滤，滤液收集到试管内，立即用棉塞塞紧试管口。',why:'单层尼龙布过滤可滤去残渣、透过滤液；棉塞防止无水乙醇挥发和滤液污染；滤液呈鲜绿色。',trap:'用滤纸代替尼龙布（色素被吸附）；不塞棉塞导致乙醇挥发；滤液放置过久或暴晒。'},
+        {t:'制备滤纸条并画滤液细线',do:'将干燥的定性滤纸剪成滤纸条，一端剪去两角；在距剪角端约 1 cm 处用铅笔画一条细线。用毛细吸管沿铅笔线画一条细、直、齐的滤液细线，干后再重复画 2～3 次。',why:'剪去两角使层析液同步扩散、防止边缘效应；画线细直齐防止色素带重叠；重复画线积累更多色素，使色素带更清晰。',trap:'不剪两角；滤液细线太粗、太淡或弯曲；只画一次不重复；滤纸条干燥程度不够或手触摸污染。'},
+        {t:'层析液分离色素',do:'将层析液倒入层析缸（或大试管）中，将滤纸条有滤液细线的一端朝下插入层析液中，注意层析液不能没过滤液细线；盖上培养皿盖，静置观察。',why:'层析液不能没过滤液细线，否则色素会溶解在层析液中；不同色素在层析液中溶解度不同，溶解度高的随层析液在滤纸上扩散得快，从而分离；加盖防止层析液挥发。',trap:'层析液没过滤液细线；滤纸条贴靠容器壁；不加盖导致层析液挥发；层析液溅到皮肤或吸入有害气体。'},
+        {t:'观察记录四条色素带',do:'观察滤纸条上色素带的颜色、数量和排列顺序：从上到下依次为胡萝卜素（橙黄色）、叶黄素（黄色）、叶绿素 a（蓝绿色）、叶绿素 b（黄绿色）；比较各带宽度。',why:'色素带自 上而下按溶解度由高到低排列：胡萝卜素溶解度最高、扩散最快；叶绿素 a 含量最多、色素带最宽；胡萝卜素含量最少、色素带最窄。',trap:'把最上方写成叶绿素 a；把最宽的写成胡萝卜素；认为扩散最慢的是叶黄素；忽略叶绿素 b 紧靠滤液细线。'},
+        {t:'异常分析与实验结论',do:'分析滤液绿色过浅、色素带较淡、色素带重叠或几乎看不到色素带的原因，归纳试剂作用并写出叶片呈绿色的原因。',why:'滤液浅多因未加 SiO₂/CaCO₃、叶片不新鲜或乙醇过多；带重叠因细线太粗/不直；几乎无带因层析液没及细线。叶绿素主要吸收蓝紫光和红光，几乎不吸收绿光，绿光被反射使叶片呈绿色。',trap:'混淆 SiO₂ 与 CaCO₃ 的作用；说叶绿素吸收绿光最多；忘记叶绿素约占色素总量 3/4、类胡萝卜素约 1/4。'}
+      ]
     }
   };
 
-  /* ================= 实验前预测（先想后做，完成后对照） ================= */
+  
   var PREDICT={
     'phy:incline':{q:'同一斜面上，已平衡摩擦力（或忽略摩擦）后，仅增大小车质量，小车的加速度如何变化？',options:['变大','变小','不变','无法判断'],answer:2,explain:'a = g(sinθ − μcosθ)，质量 m 在分子分母中被约去；同一斜面上质量不同的小车加速度相同。只有改变拉力 F 并保持 m 不变时，才用 a = F/m 讨论加速度与质量的关系。'},
     'phy:spring':{q:'若 F-x 图像的横轴误用“弹簧总长 l”而不是“伸长量 x”，图线与横轴的交点表示什么？',options:['劲度系数 k','0','弹簧原长 l₀','弹性限度'],answer:2,explain:'F = k(l − l₀)：当 F = 0 时 l = l₀，所以图线与横轴交点是原长；图线斜率仍是劲度系数 k。用伸长量 x 作横轴时图线才过原点。'},
@@ -252,7 +315,10 @@
     'chem:titration':{q:'酸式滴定管未用标准盐酸润洗（其他操作正确），测得待测 NaOH 浓度将如何？',options:['偏高','偏低','不变','先高后低'],answer:0,explain:'滴定管内残留的水会稀释标准盐酸，使 c(HCl) 实际变小，消耗的 V(HCl) 偏大；按 c(NaOH)=c(HCl)V(HCl)/V(NaOH) 计算，结果偏高。'},
     'chem:balance':{q:'某方程式配平后左右系数为 4、2、4（其他均正确），应如何判断？',options:['已配平且最简','已配平但未约简','未配平','不是反应'],answer:1,explain:'4、2、4 是 2、1、2 的 2 倍，原子个数相等但系数有公因数，必须约成最简整数比 2、1、2。'},
     'chem:limit':{q:'判断限量反应物时，应比较什么？',options:['投料物质的量 n 的大小','n 与化学计量数 ν 的比值 n/ν','投料质量的大小','容器体积的大小'],answer:1,explain:'反应按化学计量数之比消耗：n(A)/ν(A) 与 n(B)/ν(B) 中比值较小者先耗尽，是限量反应物；不能直接比较 n 或质量。'},
-    'bio:microscope':{q:'视野中物像偏左上方，要把它移到视野中央，装片应向哪个方向移动？',options:['右下方','左上方','右上方','左下方'],answer:1,explain:'显微镜成上下左右均颠倒的倒像，移动口诀是“偏哪移哪”：物像偏左上方，装片就向左上方移动。'}
+    'bio:microscope':{q:'视野中物像偏左上方，要把它移到视野中央，装片应向哪个方向移动？',options:['右下方','左上方','右上方','左下方'],answer:1,explain:'显微镜成上下左右均颠倒的倒像，移动口诀是“偏哪移哪”：物像偏左上方，装片就向左上方移动。'},
+    'bio:plasmolysis':{q:'用 0.5 g·mL⁻¹ 蔗糖溶液处理紫色洋葱鳞片叶外表皮时间过长，再滴加清水后最可能观察到的现象是？',options:['质壁分离不能复原（细胞失水过多死亡）','质壁分离迅速复原','不发生质壁分离','细胞吸水涨破'],answer:0,explain:'0.5 g·mL⁻¹ 蔗糖浓度过高，细胞失水过多而死亡，原生质层失去选择透过性；再滴清水也不能渗透吸水复原。标准实验用 0.3 g·mL⁻¹ 蔗糖，现象明显且可复原。'},
+    'bio:respiration':{q:'有氧装置中，气泵与酵母菌培养液之间锥形瓶内盛有 NaOH 溶液，其作用是？',options:['吸收空气中的 CO₂，排除外界 CO₂ 对实验的干扰','给酵母菌提供氧气','检验酵母菌是否产生酒精','使葡萄糖分解为酒精和 CO₂'],answer:0,explain:'NaOH 溶液吸收通入空气中的 CO₂，排除空气中 CO₂ 对澄清石灰水检测结果的干扰；提供氧气的是气泵，检测酒精用酸性重铬酸钾，无氧条件才产生酒精。'},
+    'bio:pigments':{q:'纸层析时，如果层析液没过了滤液细线，最可能出现的结果是？',options:['几乎看不到色素带，因为色素溶解在层析液中','四条色素带分离得更清晰','只影响胡萝卜素，其他色素带正常','滤液细线变粗但不影响色素带'],answer:0,explain:'层析液不能没过滤液细线，否则滤液细线上的色素会溶解到层析液中，滤纸条上几乎看不到色素带。正确操作是滤液细线朝下插入层析液，但细线要高于层析液面。'}
   };
   var PRED_PREFIX='labPredict:';
   function getPred(key){
@@ -321,7 +387,7 @@
     });
   }
 
-  /* ================= 术语词典 ================= */
+  
   var TERMS={
     '润洗':{tip:'用待装液少量多次冲洗仪器内壁，防止残留水稀释溶液。',detail:'滴定管、移液管使用前必须用待装液润洗 2～3 次；锥形瓶只用水洗净，绝不能润洗。考点：酸式滴定管未润洗 → 标准液被稀释 → 消耗体积偏大 → 待测浓度偏大。',tags:['滴定','误差分析']},
     '半滴':{tip:'使液滴悬而未落，用锥形瓶内壁靠下，再用少量蒸馏水冲下。',detail:'接近终点时改用半滴（约 0.02 mL）加入并摇匀。终点判断：红色恰好褪去且 30 s 内不恢复。考点：半滴操作是减小滴定误差的关键操作。',tags:['滴定终点','操作规范']},
@@ -343,7 +409,7 @@
     '凹液面':{tip:'水溶液在玻璃管内呈凹形液面，平视时读凹液面最低处；汞呈凸液面读最高处。',detail:'量筒刻度自下而上增大：平视凹液面最低处，仰视读数偏小、俯视读数偏大。滴定管刻度自上而下增大：平视凹液面最低处，仰视读数偏大、俯视读数偏小；深色溶液读液面上沿。容量瓶定容：平视凹液面最低处与刻度线相切，仰视 V 偏大 c 偏低、俯视 V 偏小 c 偏高。',tags:['读数','量筒','滴定管','容量瓶']},
     '量筒读数':{tip:'量筒放平，平视凹液面最低处；仰视读数偏小、俯视读数偏大。',detail:'量筒刻度自下而上增大，只能粗略量取，不能加热或作反应容器。读数时量筒放平稳，视线、刻度线与凹液面最低处三者水平；水溶液读凹液面最低处，汞读凸液面最高处。记录到最小分度值：10 mL 量筒 0.1 mL，100 mL 量筒 1 mL。',tags:['量筒','读数','误差分析']},
     '滴定管读数':{tip:'平视凹液面最低处，精确到 0.01 mL；俯视读数偏小、仰视读数偏大。',detail:'滴定管刻度自上而下增大（0 在上），读数前静置 0.5～1 min 待管壁液体流下、液面稳定；无色/浅色溶液读凹液面最低点，KMnO₄、I₂ 等深色溶液读液面上沿；蓝带滴定管读两边凹液面交点。',tags:['滴定管','读数','误差分析']},
-    '物质的量浓度':{tip:'单位体积溶液中所含溶质的物质的量，c = n/V。',detail:'c = n/V，单位 mol/L。配制溶液：计算 n = cV → 称量 m = nM → 溶解 → 转移 → 洗涤 → 定容 → 摇匀。误差分析依据 c = n/V 判断 n 和 V 的偏大偏小。',tags:['配制溶液','c = n/V']},
+    '物质的量浓度':{tip:'单位体积溶液中所含溶质的物质的量，c = n/V。',detail:'c = n/V，单位 mol·L⁻¹。配制溶液：计算 n = cV → 称量 m = nM → 溶解 → 转移 → 洗涤 → 定容 → 摇匀。误差分析依据 c = n/V 判断 n 和 V 的偏大偏小。',tags:['配制溶液','c = n/V']},
     '中和反应':{tip:'酸与碱反应生成盐和水，本质是 H⁺ + OH⁻ = H₂O。',detail:'中和反应放热，属于复分解反应。酸碱中和滴定：c(待测) = c(标准)·V(标准)/V(待测)（按化学计量数比）。',tags:['离子反应','滴定']},
     '静摩擦':{tip:'物体未相对滑动时受到的摩擦力，大小随外力变化。',detail:'斜面问题：当 tanθ ≤ μ 时，重力沿斜面的分力不足以克服最大静摩擦，小车保持静止；当 tanθ > μ 时开始下滑，加速度 a = g(sinθ − μcosθ)。',tags:['斜面','摩擦力']},
     '配平':{tip:'调整化学式前的系数，使反应前后各元素原子个数相等。',detail:'配平依据是质量守恒定律。只能改系数不能改角标；一般顺序：先配原子种类多、个数复杂的物质，再配单质，最后检查 H、O；系数必须化为最简整数比。常见方法：最小公倍数法、奇数配偶法、观察法、化合价升降法。',tags:['化学方程式','质量守恒']},
@@ -364,12 +430,32 @@
     '限量反应物':{tip:'按化学计量数之比先完全耗尽的那种反应物，决定生成物的量。',detail:'判断：比较 n(A)/ν(A) 与 n(B)/ν(B)，比值较小者为限量反应物。生成物 n(产物) = ν(产物) × 最小比值；剩余物只有过量反应物。典型题：Fe 与 CuSO₄、Na₂CO₃ 与 HCl、H₂ 与 O₂ 按系数比反应。',tags:['化学计量','限量物']},
     '过量反应物':{tip:'反应结束后有剩余的反应物，其投料量大于按系数比所需的量。',detail:'过量反应物不决定生成物量，只能用限量反应物算产物。剩余量 = 投料量 − 限量反应物消耗的比例量。若两者 n/系数 相等，则恰好完全反应，无过量物。',tags:['化学计量','剩余物']},
     '化学计量数':{tip:'化学方程式中各化学式前面的系数，之比等于物质的量之比。',detail:'如 2H₂ + O₂ → 2H₂O 中，ν(H₂):ν(O₂):ν(H₂O)=2:1:2；同温同压下气体体积比、分子个数比都等于化学计量数之比。计算前先把系数比化到最简。',tags:['化学方程式','系数比']},
-    '摩尔质量':{tip:'单位物质的量的物质所具有的质量，M = m/n，单位 g/mol。',detail:'M 在数值上等于相对分子（原子）质量，如 M(H₂O)=18 g/mol、M(Fe)=56 g/mol。质量与物质的量换算：m = n·M，n = m/M。注意摩尔质量有单位，相对分子质量无单位。',tags:['物质的量','m=n·M']},
-    '气体摩尔体积':{tip:'单位物质的量的气体所占的体积，标准状况（0 ℃、101 kPa）下 Vm ≈ 22.4 L/mol。',detail:'V = n·Vm，仅适用于气体且必须在标准状况。标况下 H₂、O₂、CO₂ 等可用 22.4 L/mol；水在标况下是液体，不能用；非标况需用 pV=nRT 或题给条件换算。',tags:['标准状况','22.4 L/mol']}
+    '摩尔质量':{tip:'单位物质的量的物质所具有的质量，M = m/n，单位 g·mol⁻¹。',detail:'M 在数值上等于相对分子（原子）质量，如 M(H₂O)=18 g·mol⁻¹、M(Fe)=56 g·mol⁻¹。质量与物质的量换算：m = n·M，n = m/M。注意摩尔质量有单位，相对分子质量无单位。',tags:['物质的量','m=n·M']},
+    '气体摩尔体积':{tip:'单位物质的量的气体所占的体积，标准状况（0 ℃、101 kPa）下 Vm ≈ 22.4 L/mol。',detail:'V = n·Vm，仅适用于气体且必须在标准状况。标况下 H₂、O₂、CO₂ 等可用 22.4 L/mol；水在标况下是液体，不能用；非标况需用 pV=nRT 或题给条件换算。',tags:['标准状况','22.4 L/mol']},
+    '质壁分离与复原':{tip:'成熟植物细胞在浓度差作用下失水时原生质层与细胞壁分离，滴清水后重新贴回的动态过程。',detail:'质壁分离：外界溶液浓度 > 细胞液浓度 → 细胞渗透失水，液泡变小、颜色加深，原生质层与细胞壁分离（细胞壁全透性、基本不变，间隙充满外界溶液）。复原：外界溶液浓度 < 细胞液浓度 → 细胞渗透吸水，原生质层重新紧贴细胞壁。实验用紫色洋葱鳞片叶外表皮 + 0.3 g·mL⁻¹ 蔗糖，浓度过高（如 0.5 g·mL⁻¹）会使细胞死亡不能复原。',tags:['渗透作用','原生质层','质壁分离']},
+    '质壁分离':{tip:'外界溶液浓度高于细胞液浓度时，植物细胞渗透失水，原生质层与细胞壁分离的现象。',detail:'发生条件：成熟的植物细胞（有大液泡）且原生质层相当于半透膜，膜两侧存在浓度差。现象：液泡变小、紫色加深，原生质层与细胞壁分离，细胞壁与原生质层之间充满外界溶液。注意“原生质层”不是“细胞膜”，细胞壁也不会随原生质层一起收缩。',tags:['原生质层','渗透失水','成熟植物细胞']},
+    '原生质层':{tip:'细胞膜、液泡膜以及两层膜之间的细胞质，相当于一层半透膜，具有选择透过性。',detail:'原生质层是植物细胞渗透系统的“半透膜”：水分子可自由通过，蔗糖等溶质不能自由通过，K⁺、NO₃⁻ 等部分小分子/离子可被选择吸收。质壁分离时原生质层收缩并与细胞壁分离；动物细胞没有细胞壁，不会发生质壁分离。',tags:['半透膜','选择透过性','细胞膜']},
+    '细胞液':{tip:'植物细胞液泡内的液体，含糖类、无机盐、色素等，具有一定浓度。',detail:'紫色洋葱鳞片叶外表皮细胞的液泡含紫色花青素，所以细胞液呈紫色，便于观察质壁分离。失水时液泡体积变小、细胞液浓度升高、颜色加深；吸水时相反。外界溶液浓度与细胞液浓度的相对大小决定细胞吸水还是失水。',tags:['液泡','渗透作用','花青素']},
+    '引流法':{tip:'在盖玻片一侧滴加溶液，在另一侧用吸水纸吸引，使盖玻片下液体充分替换的操作。',detail:'质壁分离实验中，滴加蔗糖溶液和清水都要用引流法并重复 2～3 次，使细胞周围溶液充分替换；不能直接掀开盖玻片，否则细胞易移位、干燥或产生气泡。',tags:['临时装片','蔗糖溶液','清水']},
+    '渗透作用':{tip:'水分子（或其他溶剂分子）通过半透膜从低浓度一侧向高浓度一侧的扩散。',detail:'渗透作用条件：有半透膜且膜两侧存在浓度差。植物细胞中，原生质层相当于半透膜：外界浓度高 → 细胞渗透失水（质壁分离）；外界浓度低 → 细胞渗透吸水（质壁分离复原或膨胀）。注意“浓度”指溶质相对含量，水分子净移动方向是从低浓度溶液一侧到高浓度溶液一侧。',tags:['半透膜','浓度差','吸水与失水']},
+    '细胞呼吸':{tip:'有机物在细胞内经过一系列氧化分解，释放能量并生成 CO₂ 或其他产物的过程。',detail:'细胞呼吸包括有氧呼吸和无氧呼吸。有氧呼吸：C₆H₁₂O₆ + 6O₂ + 6H₂O →(酶) 6CO₂ + 12H₂O + 大量能量；无氧呼吸（酒精发酵）：C₆H₁₂O₆ →(酶) 2C₂H₅OH + 2CO₂ + 少量能量。酵母菌是兼性厌氧菌，有氧、无氧条件下都能进行细胞呼吸。',tags:['有氧呼吸','无氧呼吸','酵母菌']},
+    '有氧呼吸':{tip:'在氧气参与下，有机物彻底氧化分解，产生 CO₂ 和 H₂O，释放大量能量。',detail:'有氧呼吸总反应式：C₆H₁₂O₆ + 6O₂ + 6H₂O →(酶) 6CO₂ + 12H₂O + 大量能量。探究酵母菌实验中，有氧组通入经 NaOH 除 CO₂ 的空气，澄清石灰水变浑浊更快更明显，酸性重铬酸钾保持橙色（不产生酒精）。',tags:['CO₂ 与 H₂O','大量能量','NaOH 除 CO₂']},
+    '无氧呼吸':{tip:'在无氧条件下，有机物不彻底分解为酒精和 CO₂ 或乳酸，释放少量能量。',detail:'酵母菌无氧呼吸为酒精发酵：C₆H₁₂O₆ →(酶) 2C₂H₅OH + 2CO₂ + 少量能量。实验中无氧组密封放置一段时间耗尽 O₂，石灰水变浑浊较慢、程度较轻，滤液使酸性重铬酸钾由橙色变灰绿色。葡萄糖中的能量大部分储存在酒精中。',tags:['酒精发酵','少量能量','重铬酸钾']},
+    '对比实验':{tip:'设置两个或两个以上实验组，通过对结果的比较分析探究某种因素对实验对象的影响。',detail:'探究酵母菌细胞呼吸方式属于对比实验（相互对照）：有氧组与无氧组都是实验组，互为对照，唯一变量是氧气有无。两组培养液等量、葡萄糖浓度和培养时间等相同且适宜，结论更有说服力。',tags:['相互对照','单一变量','氧气有无']},
+    '溴麝香草酚蓝':{tip:'检测 CO₂ 的试剂：CO₂ 使其溶液由蓝变绿再变黄，变色时间越短说明 CO₂ 越多。',detail:'溴麝香草酚蓝水溶液可用于检测 CO₂：通入 CO₂ 后颜色由蓝→绿→黄，变色越快/时间越短说明 CO₂ 产生越多越快。也可用澄清石灰水检测 CO₂，变浑浊程度反映 CO₂ 产量。两种方法都是检测 CO₂，不能用于检测酒精。',tags:['CO₂ 检测','变色时间']},
+    '重铬酸钾':{tip:'在酸性条件下与酒精反应由橙色变为灰绿色，用于检测酒精。',detail:'检测酒精用酸性重铬酸钾溶液：重铬酸钾与浓硫酸配制，橙色；与酒精反应变为灰绿色。探究酵母菌细胞呼吸实验中，无氧组滤液使重铬酸钾变灰绿色，有氧组保持橙色。注意必须在酸性条件下使用；重铬酸钾有强氧化性，注意安全。',tags:['酒精检测','酸性条件','灰绿色']},
+    '纸层析':{tip:'利用不同色素在层析液中溶解度不同，随层析液在滤纸上扩散速度不同而分离的方法。',detail:'绿叶中色素的提取和分离用纸层析法：色素能溶解在无水乙醇中用于提取；不同色素在层析液中溶解度不同，溶解度高的随层析液在滤纸上扩散得快。结果从上到下：胡萝卜素、叶黄素、叶绿素 a、叶绿素 b。层析液不能没过滤液细线。',tags:['色素分离','溶解度','滤纸条']},
+    '层析液':{tip:'用于分离色素的有机溶剂混合液（石油醚、丙酮、苯等），有毒易挥发。',detail:'层析液是纸层析分离色素的展开剂。滤纸条有滤液细线的一端朝下插入层析液，但层析液不能没过滤液细线，否则色素溶解在层析液中；层析时加盖培养皿盖防止层析液挥发；实验应在通风处进行。',tags:['石油醚','防止挥发','不能没及细线']},
+    '无水乙醇':{tip:'有机溶剂，用于溶解并提取绿叶中的色素。',detail:'绿叶中的色素能够溶解在有机溶剂无水乙醇中，所以可用无水乙醇提取色素。过滤后试管口用棉塞塞紧，防止无水乙醇挥发。注意不能用清水提取色素（色素不溶于水）。',tags:['提取色素','有机溶剂']},
+    '叶绿素 a':{tip:'蓝绿色色素，在四种色素中含量最多，纸层析色素带最宽；主要吸收蓝紫光和红光。',detail:'叶绿素 a 呈蓝绿色，在四条色素带中位于第三条（从上到下），色素带最宽，说明含量最多；扩散速度比叶绿素 b 快、比类胡萝卜素慢。叶绿素 a 与叶绿素 b 主要吸收蓝紫光和红光，几乎不吸收绿光。',tags:['蓝绿色','色素带最宽','含量最多']},
+    '叶绿素 b':{tip:'黄绿色色素，在层析液中溶解度最低、扩散最慢，色素带最靠下。',detail:'叶绿素 b 呈黄绿色，位于四条色素带最下方，紧靠滤液细线，扩散最慢，说明在层析液中溶解度最低。叶绿素 a 与叶绿素 b 合称叶绿素，约占绿叶色素总量的 3/4。',tags:['黄绿色','扩散最慢','溶解度最低']},
+    '胡萝卜素':{tip:'橙黄色色素，层析液中溶解度最高、扩散最快，色素带位于最上方且最窄。',detail:'胡萝卜素呈橙黄色，是四条色素带中最上面的一条，扩散最快，说明在层析液中溶解度最高；色素带最窄，说明含量最少。胡萝卜素与叶黄素合称类胡萝卜素，主要吸收蓝紫光。',tags:['橙黄色','扩散最快','最窄']},
+    '叶黄素':{tip:'黄色色素，位于胡萝卜素下方、叶绿素 a 上方。',detail:'叶黄素呈黄色，在四条色素带中位于第二条（从上到下）；扩散速度比叶绿素快、比胡萝卜素慢。叶黄素与胡萝卜素合称类胡萝卜素，主要吸收蓝紫光，约占色素总量的 1/4。',tags:['黄色','类胡萝卜素']},
+    '类胡萝卜素':{tip:'包括胡萝卜素和叶黄素，约占绿叶色素总量的 1/4，主要吸收蓝紫光。',detail:'绿叶中的色素分为叶绿素（约占 3/4，包括叶绿素 a 和 b）和类胡萝卜素（约占 1/4，包括胡萝卜素和叶黄素）。叶绿素主要吸收蓝紫光和红光，类胡萝卜素主要吸收蓝紫光；叶绿素对绿光吸收最少，绿光被反射，所以叶片呈绿色。',tags:['胡萝卜素','叶黄素','蓝紫光']}
   };
   var TERM_KEYS=Object.keys(TERMS).sort(function(a,b){return b.length-a.length});
 
-  /* ================= 底部教练栏 ================= */
+  
   var dock=document.createElement('div');
   dock.className='coach-dock'; dock.id='coachDock'; dock.setAttribute('aria-label','实验教练栏');
   dock.innerHTML='<i class="cd-dot"></i><span class="cd-name" id="coachName"></span>'+
@@ -409,7 +495,7 @@
     '<div><span>术语解释</span><span>悬停看注，点击/右键深读</span></div>';
   document.body.appendChild(help);
 
-  /* ================= 实验速查抽屉 ================= */
+  
   var drawer=document.createElement('aside'); drawer.className='exam-drawer'; drawer.id='examDrawer'; drawer.setAttribute('aria-label','实验信息模块');
   drawer.innerHTML='<div class="exam-head"><div><div class="kicker">实验信息模块 · 可单独取用</div><h2 id="examTitle"></h2><small id="examSub"></small></div><button class="exam-close" id="examClose">关闭 Esc</button></div>'+
     '<div class="exam-tabs" id="examTabs"></div><div class="exam-body" id="examBody"></div>';
@@ -498,7 +584,7 @@
       }
     }
 
-    if(data.rx && (examTab==='formula' || examTab==='essence')) body+='<div class="exam-block"><a class="btn small" href="模型工具.html#reaction-'+data.rx+'">看反应微观演示 →</a></div>';
+    if(data.rx && (examTab==='formula' || examTab==='essence')) body+='<div class="exam-block"><a class="btn small" href="模型演示.html#reaction-'+data.rx+'">看反应微观演示 →</a></div>';
     if(data.safety && examTab==='essence') body+='<div class="exam-block"><h3>安全提示</h3><p>'+esc(data.safety)+'</p></div>';
     q('#examBody').innerHTML=body;
     if(examTab==='steps' && PROCEDURES[key] && PROCEDURES[key].steps){
@@ -523,7 +609,7 @@
   q('#coachReset').addEventListener('click',resetActive);
   q('#coachDemo').addEventListener('click',demoActive);
 
-  /* ================= 热区与倾倒动画 ================= */
+  
   function ensurePour(host){
     if(!host || q(':scope > .pour-stream',host)) return;
     var s=document.createElement('span'); s.className='pour-stream'; s.setAttribute('aria-hidden','true'); host.appendChild(s);
@@ -557,7 +643,7 @@
     clearTimeout(host._pourT); host._pourT=setTimeout(function(){host.classList.remove('pouring')},900);
   }
 
-  /* ================= 术语括号注与深读 ================= */
+  
   function decorateTerms(){
     var roots=qa('#view-phy .note, #view-phy .formula, #view-phy .footer-note, #view-chem .note, #view-chem .formula, #view-chem .footer-note, #view-chem .m-sec p, #view-bio .note, #view-bio .footer-note, #view-bio .card.soft li');
     roots.forEach(function(root){
@@ -608,7 +694,7 @@
     var el=e.target.closest && e.target.closest('.term'); if(el){e.preventDefault(); hideTermTip(); openTerm(el.dataset.term);}
   });
 
-  /* ================= 当前实验识别 ================= */
+  
   function activeKey(){
     if(document.getElementById('view-phy')){
       var b=q('.subtab[data-phy].on'); if(b) return 'phy:'+b.dataset.phy;
@@ -616,7 +702,10 @@
     if(document.getElementById('view-chem')){
       var c=q('.subtab[data-chem].on'); if(c) return 'chem:'+c.dataset.chem;
     }
-    if(document.getElementById('view-bio')) return 'bio:microscope';
+    if(document.getElementById('view-bio')){
+      var bb=q('.subtab[data-bio].on'); if(bb) return 'bio:'+bb.dataset.bio;
+      return 'bio:microscope';
+    }
     return null;
   }
   function refresh(){
@@ -629,7 +718,7 @@
     if(drawer.classList.contains('open')) renderExam();
   }
 
-  /* ================= 自动演示 / 重置 ================= */
+  
   var demoTimers=[];
   function later(fn,ms){demoTimers.push(setTimeout(fn,ms))}
   function clearDemo(){demoTimers.forEach(clearTimeout); demoTimers=[];}
@@ -646,6 +735,9 @@
     else if(key==='chem:balance') click('#balReset');
     else if(key==='chem:limit'){ if(window.ChemLimit) window.ChemLimit.reset(); else click('#limitReset'); }
     else if(key==='bio:microscope') click('#microReset');
+    else if(key==='bio:plasmolysis'){ if(window.BioPlasmolysis) window.BioPlasmolysis.reset(); else click('#plasReset'); }
+    else if(key==='bio:respiration'){ if(window.BioRespiration) window.BioRespiration.reset(); else click('#respReset'); }
+    else if(key==='bio:pigments'){ if(window.BioPigments) window.BioPigments.reset(); else click('#pigReset'); }
     else if(key==='phy:circuit'){ if(window.PhyCircuit) window.PhyCircuit.reset(); else click('#circReset'); }
     toast('已重置当前实验');
   }
@@ -676,7 +768,7 @@
         click('#titStart'); var k=0;
         var iv3=setInterval(function(){
           if(k<4){click('#titDrop5'); k++;}
-          else {click('#titDropHalf'); k++; if(k>=44){clearInterval(iv3); later(function(){click('#titFinish'); toast('自动演示：V(HCl)=20.80 mL，c(NaOH)=0.1040 mol/L（终点：红色恰好褪去）');},180);} }
+          else {click('#titDropHalf'); k++; if(k>=44){clearInterval(iv3); later(function(){click('#titFinish'); toast('自动演示：V(HCl)=20.80 mL，c(NaOH)=0.1040 mol·L⁻¹（终点：红色恰好褪去）');},180);} }
         },60);
       },160);
     }else if(key==='chem:balance'){
@@ -688,15 +780,24 @@
     }else if(key==='bio:microscope'){
       if(window.BioMicroscope){ window.BioMicroscope.demo(); toast('自动演示：对光 → 放片 → 低倍调焦 → 移像居中 → 高倍镜 → 细准焦 → 清晰观察'); }
       else { click('#microReset'); }
+    }else if(key==='bio:plasmolysis'){
+      if(window.BioPlasmolysis){ window.BioPlasmolysis.demo(); toast('自动演示：滴加 0.3 g·mL⁻¹ 蔗糖 → 质壁分离 → 滴加清水 → 质壁分离复原'); }
+      else { click('#plasReset'); }
+    }else if(key==='bio:respiration'){
+      if(window.BioRespiration){ window.BioRespiration.demo(); toast('自动演示：配制培养液 → 有氧/无氧同时反应 → 石灰水变浑浊对比 → 酸性重铬酸钾检测酒精'); }
+      else { click('#respReset'); }
+    }else if(key==='bio:pigments'){
+      if(window.BioPigments){ window.BioPigments.demo(); toast('自动演示：加 SiO₂/CaCO₃/无水乙醇 → 研磨 → 过滤 → 画线 3 次 → 纸层析四条色素带分开'); }
+      else { click('#pigReset'); }
     }else if(key==='phy:circuit'){
       if(window.PhyCircuit){ window.PhyCircuit.demo(); toast('自动演示：闭合开关 → 串联读数 → 改变电源电压 → 并联对比'); }
       else { click('#circReset'); }
     }else{ toast('当前页面暂无可演示的实验'); }
   }
 
-  /* ================= 实验便签（贴在旁边） ================= */
-  var stickyOpen=false;
-  try{ stickyOpen=localStorage.getItem('labStickyOpen')==='1'; }catch(err){}
+  
+  var stickyOpen=true;
+  try{ stickyOpen=localStorage.getItem('labStickyOpen')!=='0'; }catch(err){}
   function stickySetOpen(open){
     stickyOpen=!!open;
     try{ localStorage.setItem('labStickyOpen',stickyOpen?'1':'0'); }catch(err){}
@@ -706,15 +807,17 @@
   function renderSticky(){
     var el=q('#labSticky'); if(!el) return;
     var key=activeKey(), proc=PROCEDURES[key];
-    if(!proc || !proc.steps || !proc.steps.length){ el.style.display='none'; document.body.classList.remove('has-sticky'); if(q('#coachSticky')) q('#coachSticky').classList.remove('on'); return; }
+    if(!proc || !proc.steps || !proc.steps.length){ el.style.display='none'; document.body.classList.remove('has-sticky','sticky-collapsed'); if(q('#coachSticky')) q('#coachSticky').classList.remove('on'); return; }
     el.style.display='';
     el.classList.toggle('collapsed',!stickyOpen);
     document.body.classList.add('has-sticky');
+    document.body.classList.toggle('sticky-collapsed',!stickyOpen);
     if(q('#coachSticky')) q('#coachSticky').classList.toggle('on',stickyOpen);
+    var headTitle=q('#lsHead b'); if(headTitle) headTitle.textContent=stickyOpen?'📌 实验便签':'📌 便签';
     var ps=getProc(key), total=proc.steps.length; if(ps.cur>=total) ps.cur=total-1; if(ps.cur<0) ps.cur=0;
     var cur=ps.cur, st=proc.steps[cur], doneN=proc.steps.filter(function(_,i){return ps.done[i]}).length;
     q('#lsPos').textContent=doneN+' / '+total;
-    var lsBtn=q('#lsToggle'); if(lsBtn){ lsBtn.textContent=stickyOpen?'收起':'📌'; lsBtn.setAttribute('aria-label',stickyOpen?'收起实验便签':'展开实验便签'); lsBtn.title=stickyOpen?'收起实验便签（N）':'展开实验便签（N）'; }
+    q('#lsToggle').textContent=stickyOpen?'收起':'展开';
     var P=PREDICT[key], savedP=P?getPred(key):null, predHtml='';
     if(savedP){
       var okP=savedP.choice===P.answer;
@@ -761,7 +864,7 @@
   });
   document.addEventListener('pointerup',function(){ if(lsDrag){ lsDrag=null; stickyEl.classList.remove('dragging'); } });
 
-  /* ================= 细节放大镜（读数/关键部位） ================= */
+  
   var lensState={scale:1,x:0,y:0,drag:null};
   function applyLens(){
     q('#llPan').style.transform='translate('+lensState.x+'px,'+lensState.y+'px) scale('+lensState.scale+')';
@@ -950,12 +1053,15 @@
     'phy:incline':{t:'打点计时器纸带放大',sel:'#phyTape',cap:function(){return (tx('#phyTapeInfo')||'纸带')+' · 舍去开头密集点，每 5 个时间间隔取 1 个计数点（中间隔 4 个点，T=0.1 s）；毫米刻度尺一次读数再作差，cm 换成 m。';}},
     'phy:projectile':{t:'平抛轨迹与测量卷尺放大',sel:'#projCanvas',cap:function(){return 'v₀ '+(tx('#projV0'))+' · h '+(tx('#projH'))+' · t '+(tx('#projT'))+' · x '+(tx('#projX'))+'；频闪点间隔 0.1 s，可对照速度分解与上次轨迹虚线。';}},
     'phy:circuit':{t:'电路实验板细节放大',sel:'#circCanvas',cap:function(){return '干路电流 I = '+(tx('#circI'))+' · 电压表 U = '+(tx('#circV'))+' · 总电阻 '+(tx('#circR'))+' · '+(tx('#circModeMetric'))+'；读数前确认电路通路、量程与电压表测量对象。';}},
-    'chem:bench':{t:'溶液台烧杯与量筒细节放大',sel:'#benchArt',cap:function(){return '烧杯内液体 '+(tx('#benchVol'))+' · 量筒量取 '+(tx('#benchCylText'))+' · 温度 '+(tx('#benchTemp'))+' · '+(tx('#benchLook'))+'；量筒平视凹液面最低处，仰视读数偏小、俯视读数偏大；双击或按 Z 打开量筒读数放大示意。';}},
+    'chem:bench':{t:'溶液混合演示烧杯与量筒细节放大',sel:'#benchArt',cap:function(){return '烧杯内液体 '+(tx('#benchVol'))+' · 量筒量取 '+(tx('#benchCylText'))+' · 温度 '+(tx('#benchTemp'))+' · '+(tx('#benchLook'))+'；量筒平视凹液面最低处，仰视读数偏小、俯视读数偏大；双击或按 Z 打开量筒读数放大示意。';}},
     'chem:co2':{t:'CO₂ 制取装置细节放大',sel:'#chemArt',cap:function(){return '状态：'+(tx('#chemState')||'未开始')+'。先检查气密性，再装药品；长颈漏斗下端必须液封，导管口刚过橡皮塞即可。';}},
     'chem:prep':{t:'容量瓶与定容细节放大',sel:'#prepArt',cap:function(){return (tx('#prepMsg')||'配制溶液')+' · 定容时视线与凹液面最低处相平；玻璃棒紧靠刻度线以下引流。';}},
     'chem:balance':{t:'配平天平细节放大',sel:'#balCanvas',cap:function(){return '左盘 '+(tx('#balMassL'))+' · 右盘 '+(tx('#balMassR'))+' · '+(tx('#balConserve'))+'；指针居中表示两边质量相等，先配平再改系数。';}},
     'chem:limit':{t:'限量反应粒子细节放大',sel:'#limitCanvas',cap:function(){return '限量反应物 '+(tx('#limitLim'))+' · '+(tx('#limitProdLabel')||'生成物')+' '+(tx('#limitProd'))+' · '+(tx('#limitMass'))+'；按 n/系数 最小者判断限量。';}},
-    'bio:microscope':{t:'显微镜视野细节放大',sel:'#microCanvas',cap:function(){return '放大倍数 '+(tx('#microMag'))+' · 物镜 '+(tx('#microObj'))+' · '+(tx('#microField'))+' · '+(tx('#microState'))+'；物像偏哪，装片向哪移；换高倍后只用细准焦。';}}
+    'bio:microscope':{t:'显微镜视野细节放大',sel:'#microCanvas',cap:function(){return '放大倍数 '+(tx('#microMag'))+' · 物镜 '+(tx('#microObj'))+' · '+(tx('#microField'))+' · '+(tx('#microState'))+'；物像偏哪，装片向哪移；换高倍后只用细准焦。';}},
+    'bio:plasmolysis':{t:'质壁分离显微视野细节放大',sel:'#plasCanvas',cap:function(){return '状态：'+(tx('#plasStatus')||'初始状态')+' · 外界：'+(tx('#plasMedium'))+' · 液泡体积 '+(tx('#plasVacuole'))+' · '+(tx('#plasProto'))+'；观察原生质层与细胞壁的间隙及水分子流向。';}},
+    'bio:respiration':{t:'酵母菌细胞呼吸对照装置细节放大',sel:'#respCanvas',cap:function(){return '有氧组：CO₂ '+(tx('#respCO2A')||'未检测')+' / 酒精 '+(tx('#respAlcA')||'未检测')+'；无氧组：CO₂ '+(tx('#respCO2N')||'未检测')+' / 酒精 '+(tx('#respAlcN')||'未检测')+'。NaOH 吸收空气中 CO₂；石灰水浑浊程度反映 CO₂ 产量；酸性重铬酸钾橙色→灰绿色说明有酒精。';}},
+    'bio:pigments':{t:'纸层析色素带细节放大',sel:'#pigCanvas',cap:function(){return '提取质量 '+(tx('#pigQuality')||'—')+' · 滤液 '+(tx('#pigLiquid')||'—')+' · 滤液细线 '+(tx('#pigSpots')||'0 / 3')+' · 层析进度 '+(tx('#pigProg')||'0%')+'；从上到下：胡萝卜素（橙黄，最快最窄）→ 叶黄素（黄）→ 叶绿素 a（蓝绿，最宽最多）→ 叶绿素 b（黄绿，最慢）。';}}
   };
   function cloneTarget(sel){
     var el=q(sel); if(!el) return null;
@@ -1024,7 +1130,7 @@
     e.preventDefault(); openLens();
   });
 
-  /* ================= 快捷键 ================= */
+  
   document.addEventListener('keydown',function(e){
     if(e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     var k=e.key.toLowerCase();
@@ -1050,10 +1156,10 @@
     else if(k==='?' || k==='h'){ e.preventDefault(); help.classList.toggle('open'); }
   });
 
-  /* 子页切换时刷新教练栏与热区 */
+  
   document.addEventListener('click',function(e){
     if(e.target.closest('.subtab')) setTimeout(refresh,30);
-    if(e.target.closest('#benchAdd,#titDrop5,#titDrop1,#titDropHalf,#prepNext')) setTimeout(pulsePour,0);
+    if(e.target.closest('#benchAdd,#titDrop5,#titDrop1,#titDropHalf,#prepNext,#plasSucrose,#plasWater,#respA,#respN,#respBoth,#respTestN,#pigGrind,#pigFilter,#pigStart')) setTimeout(pulsePour,0);
   },true);
   function openInfoFromHash(){
     var h=location.hash||''; var m=/^#[a-z0-9]+@info-([a-z]+)$/.exec(h)||/^#info-([a-z]+)$/.exec(h);
@@ -1061,9 +1167,9 @@
   }
   window.addEventListener('hashchange',function(){setTimeout(function(){refresh();openInfoFromHash();},60)});
 
-  window.LabCoach={openExam:openExam,closeExam:closeExam,examData:examData,render:renderExam,getTab:function(){return examTab}};
+  window.LabCoach={openExam:openExam,closeExam:closeExam,examData:examData,render:renderExam,getActiveKey:function(){return activeKey()},getTab:function(){return examTab}};
   document.addEventListener('lab-info-open',function(e){ if(e.detail&&e.detail.blockId) openExam(e.detail.blockId); });
-  /* ================= 初始化 ================= */
+  
   observeApparatus();
   decorateTerms();
   refresh();

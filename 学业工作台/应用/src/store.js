@@ -109,6 +109,9 @@ function splitChunks(text){
 function clearReaderHighlight(){
   document.querySelectorAll('.wb-is-speaking').forEach(x => x.classList.remove('wb-is-speaking'));
 }
+function signalNarration(on){
+  try { window.dispatchEvent(new CustomEvent('wb:narration', { detail: { on: !!on } })); } catch (e) {}
+}
 function readText(text, opts){
   opts = opts || {};
   if (!('speechSynthesis' in window)) { toast('这个浏览器不支持朗读，可查看已有音频'); return false; }
@@ -121,6 +124,7 @@ function readText(text, opts){
   readerState.queue = queue;
   readerState.index = 0;
   readerState.utter = null;
+  signalNarration(true);
   speakNextChunk();
   return true;
 }
@@ -139,6 +143,7 @@ function speakNextChunk(){
     readerState.active = false;
     readerState.utter = null;
     clearReaderHighlight();
+    signalNarration(false);
     toast('朗读中断：本机音色或浏览器中断');
   };
   readerState.utter = u;
@@ -151,6 +156,7 @@ function finishReader(){
   readerState.active = false;
   readerState.utter = null;
   clearReaderHighlight();
+  signalNarration(false);
   toast(readerState.title ? readerState.title + ' 朗读完成' : '朗读完成');
 }
 function stopSpeaking(opts){
@@ -159,6 +165,7 @@ function stopSpeaking(opts){
   readerState.utter = null;
   try { window.speechSynthesis.cancel(); } catch (e) {}
   clearReaderHighlight();
+  signalNarration(false);
   if (!opts.silent) toast('已停');
 }
 function readableText(el){ return String(el && el.textContent || '').replace(/\s+/g, ' ').trim(); }
@@ -247,6 +254,7 @@ function voiceLabel(){
 }
 function speakSample(text, voiceOverride, rateOverride){
   if (!('speechSynthesis' in window)) { toast('这个浏览器不支持朗读'); return false; }
+  signalNarration(false);
   try { window.speechSynthesis.cancel(); } catch (e) {}
   const u = new SpeechSynthesisUtterance(text || '先听这一句，再开始读。');
   const want = voiceOverride != null ? voiceOverride : voiceName();
@@ -254,6 +262,9 @@ function speakSample(text, voiceOverride, rateOverride){
   const v = want ? (vs.find(x => x.name === want && isLocalVoice(x)) || vs.find(x => x.name === want)) : (vs.find(isLocalVoice) || vs[0]);
   if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'zh-CN'; }
   u.rate = Number(rateOverride) || voiceRate();
+  u.onend = () => signalNarration(false);
+  u.onerror = () => signalNarration(false);
+  signalNarration(true);
   window.speechSynthesis.speak(u);
   return true;
 }

@@ -23,6 +23,9 @@ const files = {
   assistant: join(APP, 'src', 'assistant.js'),
   deviceInput: join(APP, 'src', 'device-input.js'),
   html: join(APP, 'index.html'),
+  dashLayout: join(APP, 'src', 'dash-layout.js'),
+  panelCss: join(APP, 'styles', 'panel-layout.css'),
+  readabilityCss: join(APP, 'styles', 'readability.css'),
   skill: resolve(fileURLToPath(new URL('../SKILL.md', import.meta.url)))
 };
 const errors = [];
@@ -97,6 +100,23 @@ if (!errors.length) {
   if (toolCardPart.includes('topicUseHtml')) errors.push('工具卡片不得铺「用于专题」等细碎小字');
   if (!html.includes('id="funcBtn"') || !/<script src="src\/func-catalog\.js/.test(html)) errors.push('侧栏/入口必须提供全部功能清单（func-catalog.js + funcBtn）');
   if (!funcCatalog.includes('全部功能') || !funcCatalog.includes('open-tool') || !funcCatalog.includes('data-fn-act')) errors.push('func-catalog.js 必须能从任意页调起全功能清单并接通动作');
+  const dashLayout = read(files.dashLayout);
+  const panelCss = read(files.panelCss);
+  if (!app.includes('window.WB.panelLayout') || !app.includes('panelLayout.initAll(host)')) errors.push('app.js 必须在每次挂载后调用 WB.panelLayout.initAll(host)');
+  ['progress.hero', 'progress.grid', 'progress.subjects', 'status.kpis', 'status.side', 'knowledge.main', 'knowledge.duo', 'knowledge.side', 'practice.side', 'topic.cols', 'subject.chapters', 'build.faces', 'build.bridges', 'build.human', 'build.boards'].forEach(k => {
+    if (!dashLayout.includes(`key: '${k}'`)) errors.push(`dash-layout.js 缺少全局面板组 ${k}`);
+  });
+  if (!dashLayout.includes('wb-panel-layout-v1') || !dashLayout.includes('MutationObserver') || !dashLayout.includes('watchHost(host)')) errors.push('dash-layout.js 缺少通用面板持久化或动态内容自动接入（MutationObserver）');
+  ['data-px-move', 'data-dash-size', 'data-dash-hide', 'data-dash-expand', 'data-dash-reset'].forEach(h => {
+    if (!dashLayout.includes(h)) errors.push(`dash-layout.js 缺少通用面板能力 ${h}`);
+  });
+  if (!/<link rel="stylesheet" href="styles\/panel-layout\.css\?v=[a-f0-9]{8}"/.test(html)) errors.push('index.html 必须以内容哈希加载 styles/panel-layout.css');
+  if (!panelCss.includes('.wb-px.is-px-collapsed') || !panelCss.includes('.px-mini')) errors.push('panel-layout.css 缺少收起态或迷你条样式');
+  if (/onpointerdown|data-px-grip|dash-grip/.test(dashLayout + panelCss)) errors.push('通用面板不得用六点手柄或专用拖块，须全区域空白处拖动');
+  const readabilityCss = read(files.readabilityCss);
+  if (!/<link rel="stylesheet" href="styles\/readability\.css\?v=[a-f0-9]{8}"/.test(html)) errors.push('index.html 必须以内容哈希加载 styles/readability.css');
+  if (!readabilityCss.includes('#view') || !readabilityCss.includes('font-size: 12px')) errors.push('readability.css 必须以 #view 作用域提供 12px 可读性下限');
+  if (/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/.test(readabilityCss)) errors.push('readability.css 只调字号行高，不得写裸色值');
 }
 
 errors.forEach(e => console.log('FAIL ' + e));
@@ -108,4 +128,6 @@ console.log('PASS [板块页] 搜索/筛选/空态/开始学/排进今日/按钮
 console.log('PASS [样式] 卡片网格、聚焦可见、隐藏态与防溢出样式 齐备');
 console.log('PASS [知识卡便签] 点按/右键调取、待加载态、打开/取走、Esc/外点关闭、助手与取用接通 齐备');
 console.log('PASS [说明层] data-ex 默认隐藏、? 切换、短标签与卡片同板块索引入口 齐备');
+console.log('PASS [全局面板布局] app 自动接入、15 组面板容器、拖动/大小/收起/重置/持久化与内容哈希样式 齐备');
+console.log('PASS [可读性下限] readability.css 接入、#view 作用域 12px 下限且无裸色值 齐备');
 console.log('check-usability：FAIL 0');

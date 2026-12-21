@@ -1,7 +1,7 @@
 {
   "schema": "workbench/gate-catalog/v1",
-  "updated": "2026-12-17",
-  "note": "21 项全量闸门的唯一目录；构建期只实测非递归且快的项目，其余由 check-all.ps1 顺序跑完。",
+  "updated": "2026-12-20",
+  "note": "22 项全量闸门的唯一目录；构建期只实测非递归且快的项目，其余由 check-all.ps1 顺序跑完。",
   "gates": [
     {
       "id": "generated",
@@ -116,6 +116,12 @@
       "name": "教材口径",
       "cmd": "node scripts/check-policy.mjs",
       "purpose": "湖北新高考语文必背篇目、人教A版数学口径、背诵模板不越界"
+    },
+    {
+      "id": "sound",
+      "name": "声音策略",
+      "cmd": "node scripts/check-sound.mjs",
+      "purpose": "提示音与 BGM 清单、授权登记、逐曲增益、分基底选曲与实验音效桥接一致"
     },
     {
       "id": "library",

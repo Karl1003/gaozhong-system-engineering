@@ -28,6 +28,7 @@ $steps = @(
   @{ name = '内容契约'; needsLocal = $true; exe = 'node'; args = @('..\content\scripts\validate-content.mjs'); cwd = $app },
   @{ name = '专题源'; exe = 'node'; args = @('scripts\check-topics.mjs'); cwd = $app },
   @{ name = '教材口径'; exe = 'node'; args = @('scripts\check-policy.mjs'); cwd = $app },
+  @{ name = '声音策略'; exe = 'node'; args = @('scripts\check-sound.mjs'); cwd = $app },
   @{ name = '库同步'; exe = 'node'; args = @('学业工作台\应用\scripts\check-library-sync.mjs'); cwd = $root }
 )
 

@@ -13,24 +13,29 @@
       v = v ? v.trim() : '';
       return v || fb || '';
     }
-    var bg = pick('--bg', dark ? '#0d1117' : '#eff3f7');
-    var bg2 = pick('--bg2', 'color-mix(in srgb, ' + bg + ' 82%, ' + pick('--panel', bg) + ')');
-    var panel = pick('--panel', dark ? '#151a22' : '#ffffff');
-    var tx = pick('--tx', dark ? '#f0f3f7' : '#1c2026');
+    var bg = pick('--bg', dark ? '#02060b' : '#dce7e9');
+    var panel = pick('--panel', dark ? '#061018' : '#f5f9f9');
+    var bg2 = 'color-mix(in srgb, ' + bg + ' 72%, ' + panel + ')';
+    var tx = pick('--tx', dark ? '#e7f6f4' : '#0e242b');
     var tx2 = pick('--tx2', tx);
     var tx3 = pick('--tx3', tx2);
-    var line = pick('--line', dark ? '#2a323d' : '#c9d2dc');
+    var line = pick('--line', dark ? '#132b35' : '#b3c7cc');
     var line2 = pick('--line2', line);
-    var acc = pick('--acc', base === 'soviet' ? '#c92b1f' : '#48d6b0');
-    var acc2 = pick('--acc2', base === 'soviet' ? '#f4c84a' : '#7fb8ff');
-    var on = pick('--on', base === 'soviet' ? '#f7f0dd' : (dark ? '#06110f' : '#ffffff'));
+    var acc = pick('--acc', base === 'soviet' ? '#b2261b' : '#0a6e68');
+    var acc2 = pick('--acc2', base === 'soviet' ? '#1c1613' : '#1f5f9c');
+    var on = pick('--on', base === 'soviet' ? '#f7f0dd' : (dark ? '#021310' : '#f7fbfb'));
     var gold = base === 'soviet' ? pick('--sv-gold', '#c9952c') : acc2;
     var goldHi = base === 'soviet' ? pick('--sv-gold-hi', '#f9dd86') : acc2;
-    var radius = base === 'soviet' ? '0px' : (base === 'paper' ? '2px' : pick('--radius', pick('--r', '4px')));
+    var radius = base === 'soviet' ? '0px' : (base === 'paper' ? '2px' : pick('--r', '2px'));
+    var fontUi = pick('--f-sans', pick('--body', cs.fontFamily || 'system-ui, sans-serif'));
+    var fontDisplay = pick('--fd', pick('--f-serif', fontUi));
+    var fontMono = pick('--f-mono', pick('--mono', 'ui-monospace, monospace'));
     var vars = {
       '--bg': bg,
+      '--bg2': bg2,
       '--bg-soft': bg2,
       '--panel': panel,
+      '--panel2': 'color-mix(in srgb, ' + panel + ' 86%, ' + bg + ')',
       '--card': panel,
       '--tx': tx,
       '--text': tx,
@@ -88,14 +93,14 @@
       '--card-soft': 'color-mix(in srgb, ' + panel + ' 85%, ' + bg + ')',
       '--card-pure': panel,
       '--shadow': base === 'soviet' ? 'none' : pick('--shadow', '0 8px 24px rgba(0,0,0,.25)'),
-      '--shadow-soft': '0 2px 10px rgba(0,0,0,.14)',
+      '--shadow-soft': base === 'soviet' ? 'none' : pick('--shadow', '0 2px 10px rgba(0,0,0,.14)'),
       '--ring-track': 'color-mix(in srgb, ' + line + ' 60%, transparent)',
-      '--font-ui': pick('--body', pick('--font-body', cs.fontFamily || 'system-ui, sans-serif')),
-      '--font-display': pick('--display', pick('--fd', pick('--body', cs.fontFamily || 'system-ui, sans-serif'))),
-      '--font-mono': pick('--mono', pick('--f-mono', 'ui-monospace, monospace')),
-      '--f-sans': pick('--body', cs.fontFamily || 'system-ui, sans-serif'),
-      '--f-serif': pick('--display', pick('--fd', cs.fontFamily || 'serif')),
-      '--f-mono': pick('--mono', pick('--f-mono', 'ui-monospace, monospace')),
+      '--font-ui': fontUi,
+      '--font-display': fontDisplay,
+      '--font-mono': fontMono,
+      '--f-sans': fontUi,
+      '--f-serif': fontDisplay,
+      '--f-mono': fontMono,
       '--type-base': '14px',
       '--type-leading': '1.65'
     };

@@ -78,7 +78,7 @@ window.WB_TRI_BRIDGE = {
       "metrics": [
         {
           "label": "工具",
-          "value": 22
+          "value": 21
         },
         {
           "label": "已挂专题的工具",
@@ -155,11 +155,11 @@ window.WB_TRI_BRIDGE = {
       "metrics": [
         {
           "label": "未完成",
-          "value": 50
+          "value": 45
         },
         {
           "label": "已关闭",
-          "value": 15
+          "value": 19
         },
         {
           "label": "专题",
@@ -194,7 +194,7 @@ window.WB_TRI_BRIDGE = {
       "metrics": [
         {
           "label": "工具",
-          "value": 22
+          "value": 21
         },
         {
           "label": "能力",
@@ -206,7 +206,7 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "运行记录",
-          "value": 19
+          "value": 22
         },
         {
           "label": "失败运行",
@@ -233,7 +233,7 @@ window.WB_TRI_BRIDGE = {
       "metrics": [
         {
           "label": "闸门",
-          "value": 21
+          "value": 22
         },
         {
           "label": "工作流",
@@ -259,7 +259,7 @@ window.WB_TRI_BRIDGE = {
       "topicGaps": 693
     },
     "toolbox": {
-      "tools": 22,
+      "tools": 21,
       "toolsWithTopicEdges": 14,
       "topicEdges": 66,
       "topicNeeds": 5,
@@ -267,10 +267,10 @@ window.WB_TRI_BRIDGE = {
       "workflows": 9
     },
     "governance": {
-      "gates": 21,
-      "openTasks": 50,
-      "closedTasks": 15,
-      "workflowRuns": 19,
+      "gates": 22,
+      "openTasks": 45,
+      "closedTasks": 19,
+      "workflowRuns": 22,
       "workflowFailed": 4,
       "records": 0,
       "recordV2": 0
@@ -286,15 +286,15 @@ window.WB_TRI_BRIDGE = {
       "subjects": []
     },
     "workflow": {
-      "count": 19,
-      "ok": 15,
+      "count": 22,
+      "ok": 18,
       "failed": 4,
-      "lastAt": "2026-12-19T12:34:28.140Z",
+      "lastAt": "2026-12-20T12:35:22.121Z",
       "lastOk": true
     },
     "tasks": {
-      "open": 50,
-      "closed": 15
+      "open": 45,
+      "closed": 19
     }
   },
   "gaps": {

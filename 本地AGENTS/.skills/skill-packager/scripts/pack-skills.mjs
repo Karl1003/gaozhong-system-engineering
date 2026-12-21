@@ -21,6 +21,7 @@ const outDir = path.resolve(argValue('--out') || defaultOut);
 const packArg = argValue('--pack') || (validateOnly ? '' : 'all');
 
 const failures = [];
+const descriptionRows = [];
 const fail = (msg) => failures.push(msg);
 const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 const today = new Date().toISOString().slice(0, 10);
@@ -71,6 +72,10 @@ function validateSkill(name) {
     if (!fm.name) fail(`${name}: frontmatter 缺少 name`);
     else if (asciiName && fm.name !== name) fail(`${name}: frontmatter name=${fm.name} 与目录名不一致`);
     if (!fm.description || fm.description.length < 10) fail(`${name}: frontmatter description 过短或为空`);
+    else {
+      descriptionRows.push({ name, length: fm.description.length });
+      if (fm.description.length > 400) fail(`${name}: frontmatter description 超过 400 字符`);
+    }
   }
   for (const entry of fs.readdirSync(dir).sort()) {
     if (forbiddenTop.has(entry)) fail(`${name}: 不应保留 ${entry}`);
@@ -164,6 +169,8 @@ function writePack(pack) {
 
 const skills = listSkills();
 skills.forEach(validateSkill);
+const descriptionTotal = descriptionRows.reduce((sum, row) => sum + row.length, 0);
+if (descriptionTotal > 8000) fail(`技能描述总长 ${descriptionTotal} 超出 8000 字符预算`);
 const packs = loadPacks(skills);
 
 if (failures.length) {
@@ -171,7 +178,7 @@ if (failures.length) {
   console.log(`技能校验：PASS ${skills.length} / FAIL ${failures.length}`);
   process.exit(1);
 }
-console.log(`技能校验：PASS ${skills.length} / FAIL 0`);
+console.log(`技能校验：PASS ${skills.length} / FAIL 0（描述 ${descriptionTotal}/8000 字符）`);
 console.log(`分包定义：PASS ${packs.length} / FAIL 0`);
 
 if (validateOnly) process.exit(0);

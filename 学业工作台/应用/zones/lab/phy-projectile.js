@@ -1,7 +1,7 @@
 (function(){
   'use strict';
   if(!document.getElementById('view-phy') || !document.getElementById('projCanvas')) return;
-  var T=window.LabTools, $=T.$, G=9.8, MAX_TRAILS=5, TRAIL_COLORS=['#a78bfa','#f59e0b','#38bdf8','#f472b6','#34d399'];
+  var T=window.LabTools, $=T.$, S=window.LabSci, V=S.viewport, O=S.okabeIto, G=9.8, MAX_TRAILS=5, TRAIL_COLORS=[O.orange,O.purple,O.sky,O.vermilion,O.yellow];
   var cv=$('#projCanvas'), ctx=cv.getContext('2d');
   var st={v0:4,h:5,t:0,tf:1.01,finished:false,running:false,raf:0,rows:[],
     runId:0,lastRun:null,trails:[],keep:true,measure:false,measurePos:null,measureLocked:false,layout:null};
@@ -40,7 +40,7 @@
   function drawTrails(startX,startY,scale,Tp,R,w,groundY){
     var prev=previousTrails(); if(!prev.length) return;
     for(var idx=0;idx<prev.length;idx++){
-      var s=prev[idx], col=s.color||'#a78bfa';
+      var s=prev[idx], col=s.color||O.blue;
       ctx.save();
       ctx.setLineDash([6,6]); ctx.strokeStyle=col; ctx.globalAlpha=.78; ctx.lineWidth=1.8;
       ctx.beginPath();
@@ -56,13 +56,13 @@
         ctx.beginPath(); ctx.arc(startX+r.x*scale,startY+r.y*scale,2.6,0,Math.PI*2); ctx.fill();
       }
       var tm=s.tf*0.45, ex=startX+s.v0*tm*scale, ey=startY+0.5*G*tm*tm*scale;
-      var label='v₀='+s.v0.toFixed(1)+' m/s · h='+s.h.toFixed(1)+' m';
+      var label='v₀='+s.v0.toFixed(1)+' m·s⁻¹ · h='+s.h.toFixed(1)+' m';
       ctx.font='11px Consolas,monospace'; ctx.textAlign='left';
       var tw=ctx.measureText(label).width;
       var lx=Math.max(startX+6,Math.min(ex+8,w-R-tw-8)), ly=Math.max(Tp+14,Math.min(groundY-10,ey-8));
-      ctx.fillStyle='rgba(10,14,20,.72)'; ctx.beginPath();
+      ctx.fillStyle=V.bg; ctx.globalAlpha=.82; ctx.beginPath();
       if(ctx.roundRect) ctx.roundRect(lx-4,ly-11,tw+8,15,4); else ctx.rect(lx-4,ly-11,tw+8,15);
-      ctx.fill(); ctx.fillStyle=col; ctx.fillText(label,lx,ly);
+      ctx.fill(); ctx.globalAlpha=1; ctx.fillStyle=col; ctx.fillText(label,lx,ly);
       ctx.restore();
     }
   }
@@ -71,13 +71,13 @@
     var p=st.measurePos;
     var mx=startX+p.x*scale, my=startY+p.y*scale;
     ctx.save();
-    ctx.strokeStyle='#ffd166'; ctx.fillStyle='#ffd166'; ctx.lineWidth=1.5;
+    ctx.strokeStyle=O.orange; ctx.fillStyle=O.orange; ctx.lineWidth=1.5;
     ctx.setLineDash([3,4]);
     ctx.beginPath(); ctx.moveTo(startX,my); ctx.lineTo(mx,my); ctx.moveTo(mx,startY); ctx.lineTo(mx,my); ctx.stroke();
     ctx.setLineDash([]);
     ctx.lineWidth=2;
     ctx.beginPath(); ctx.moveTo(startX,startY); ctx.lineTo(mx,my); ctx.stroke();
-    /* 卷尺刻度 */
+    
     var dx=mx-startX, dy=my-startY, len=Math.hypot(dx,dy);
     if(len>20){
       var ux=dx/len, uy=dy/len, nx=-uy, ny=ux;
@@ -86,14 +86,14 @@
         ctx.beginPath(); ctx.moveTo(tx+nx*tick,ty+ny*tick); ctx.lineTo(tx-nx*tick,ty-ny*tick); ctx.stroke();
       }
     }
-    ctx.beginPath(); ctx.arc(mx,my,5,0,Math.PI*2); ctx.fillStyle='rgba(255,209,102,.25)'; ctx.fill();
-    ctx.strokeStyle='#ffd166'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(mx,my,5,0,Math.PI*2); ctx.fillStyle=V.bg; ctx.fill();
+    ctx.strokeStyle=O.orange; ctx.stroke();
     ctx.font='bold 11px Consolas,monospace'; ctx.textAlign='center';
-    ctx.fillStyle='rgba(10,14,20,.82)';
+    ctx.fillStyle=V.bg;
     function tag(text,x,y){
       var tw=ctx.measureText(text).width+10;
-      ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(x-tw/2,y-12,tw,17,5); else ctx.rect(x-tw/2,y-12,tw,17); ctx.fill();
-      ctx.fillStyle='#ffd166'; ctx.fillText(text,x,y); ctx.fillStyle='rgba(10,14,20,.82)';
+      ctx.globalAlpha=.86; ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(x-tw/2,y-12,tw,17,5); else ctx.rect(x-tw/2,y-12,tw,17); ctx.fill();
+      ctx.globalAlpha=1; ctx.fillStyle=O.orange; ctx.fillText(text,x,y); ctx.fillStyle=V.bg;
     }
     tag('x = '+p.x.toFixed(2)+' m',(startX+mx)/2,my-8);
     ctx.textAlign='left'; tag('y = '+p.y.toFixed(2)+' m',mx+44,(startY+my)/2+4);
@@ -110,33 +110,37 @@
     var scale=Math.min(plotW/maxX, plotH/maxY);
     var groundY=h-B, startX=L+8, startY=groundY-st.h*scale;
     st.layout={startX:startX,startY:startY,scale:scale,maxX:maxX,maxY:maxY,groundY:groundY};
-    /* 网格 */
-    ctx.save(); ctx.strokeStyle='rgba(42,54,68,.7)'; ctx.lineWidth=1;
+    
+    ctx.save(); ctx.strokeStyle=V.grid; ctx.lineWidth=1;
+    ctx.font='10px Consolas,monospace';
     for(var gx=1;gx*scale<=plotW+1 && gx<=Math.ceil(maxX);gx++){
       var xx=startX+gx*scale;
       if(xx>w-R) break;
       ctx.beginPath(); ctx.moveTo(xx,Tp); ctx.lineTo(xx,groundY); ctx.stroke();
-      ctx.fillStyle='#5d7189'; ctx.font='10px Consolas,monospace'; ctx.fillText(gx+' m',xx-9,groundY+15);
+      ctx.fillStyle=V.muted; ctx.textAlign='center'; ctx.fillText(gx+'',xx,groundY+14);
     }
     for(var gy=1;gy*scale<=plotH+1 && gy<=Math.ceil(maxY);gy++){
       var yy=groundY-gy*scale;
       if(yy<Tp) break;
       ctx.beginPath(); ctx.moveTo(L,yy); ctx.lineTo(w-R,yy); ctx.stroke();
-      ctx.fillStyle='#5d7189'; ctx.fillText(gy+' m',4,yy+3);
+      ctx.fillStyle=V.muted; ctx.textAlign='right'; ctx.fillText(gy+'',L-6,yy+3);
     }
+    ctx.fillStyle=V.muted; ctx.font='10px "Microsoft YaHei",sans-serif';
+    ctx.textAlign='left'; ctx.fillText('y / m',4,Tp-10);
+    ctx.textAlign='right'; ctx.fillText('x / m',w-R,Tp-10);
     ctx.restore();
-    /* 地面与平台 */
-    ctx.strokeStyle='#44576d'; ctx.lineWidth=2;
+    
+    ctx.strokeStyle=V.axis; ctx.lineWidth=1.6;
     ctx.beginPath(); ctx.moveTo(L,groundY); ctx.lineTo(w-R,groundY); ctx.stroke();
-    ctx.strokeStyle='#6c829a'; ctx.lineWidth=3;
+    ctx.strokeStyle=V.soft; ctx.lineWidth=3;
     ctx.beginPath(); ctx.moveTo(startX-8,startY); ctx.lineTo(startX,startY); ctx.stroke();
-    ctx.setLineDash([4,5]); ctx.strokeStyle='rgba(108,130,154,.7)'; ctx.lineWidth=1.4;
+    ctx.setLineDash([4,5]); ctx.strokeStyle=V.muted; ctx.lineWidth=1.2;
     ctx.beginPath(); ctx.moveTo(startX,startY); ctx.lineTo(startX,groundY); ctx.stroke(); ctx.setLineDash([]);
-    /* 历史对照轨迹（最多 5 条，含当前） */
+    
     drawTrails(startX,startY,scale,Tp,R,w,groundY);
-    /* 轨迹与频闪点 */
+    
     var tNow=st.finished?tf:st.t;
-    ctx.strokeStyle='rgba(63,182,168,.85)'; ctx.lineWidth=2.2;
+    ctx.strokeStyle=O.green; ctx.lineWidth=2.4;
     ctx.beginPath();
     for(var i=0;i<=40;i++){
       var tt=tNow*i/40, px=startX+st.v0*tt*scale, py=startY+0.5*G*tt*tt*scale;
@@ -146,41 +150,41 @@
     for(var k=0;k<st.rows.length;k++){
       var r=st.rows[k]; if(r.t>tNow+1e-6) break;
       var px2=startX+r.x*scale, py2=startY+r.y*scale;
-      /* 竖直自由落体对照点 */
-      ctx.fillStyle='rgba(139,155,176,.55)';
+      
+      ctx.fillStyle=V.soft;
       ctx.beginPath(); ctx.arc(startX,py2,3.2,0,Math.PI*2); ctx.fill();
-      ctx.strokeStyle='rgba(79,156,249,.35)'; ctx.lineWidth=1;
+      ctx.strokeStyle=V.soft; ctx.lineWidth=1;
       ctx.beginPath(); ctx.moveTo(startX,py2); ctx.lineTo(px2,py2); ctx.stroke();
-      ctx.fillStyle='#3fb6a8';
+      ctx.fillStyle=O.green;
       ctx.beginPath(); ctx.arc(px2,py2,4.2,0,Math.PI*2); ctx.fill();
     }
-    /* 当前小球与速度分解 */
+    
     var bx=startX+st.v0*tNow*scale, by=startY+0.5*G*tNow*tNow*scale;
     var grd=ctx.createRadialGradient(bx-3,by-4,1,bx,by,9);
-    grd.addColorStop(0,'#fff'); grd.addColorStop(.35,'#ffb86b'); grd.addColorStop(1,'#a05b16');
+    grd.addColorStop(0,V.ink); grd.addColorStop(.35,O.orange); grd.addColorStop(1,O.vermilion);
     ctx.fillStyle=grd; ctx.beginPath(); ctx.arc(bx,by,8,0,Math.PI*2); ctx.fill();
     if(tNow>0.02){
       var vx=st.v0, vy=G*tNow;
       var vs=Math.min(16,(w-R-12-bx)/Math.max(vx,0.1),(h-10-by)/Math.max(vy,0.1));
       vs=Math.max(1.5,vs);
-      arrow(bx,by,bx+vx*vs,by,'#4f9cf9','vx');
-      arrow(bx,by,bx,by+vy*vs,'#ef6b6b','vy');
-      ctx.save(); ctx.setLineDash([3,3]); ctx.strokeStyle='rgba(230,237,243,.55)';
+      arrow(bx,by,bx+vx*vs,by,O.blue,'vx');
+      arrow(bx,by,bx,by+vy*vs,O.vermilion,'vy');
+      ctx.save(); ctx.setLineDash([3,3]); ctx.strokeStyle=V.soft;
       ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(bx+vx*vs,by+vy*vs); ctx.stroke(); ctx.restore();
     }
-    ctx.fillStyle='#8b9bb0'; ctx.font='11px "Microsoft YaHei",sans-serif';
+    ctx.fillStyle=V.muted; ctx.font='11px "Microsoft YaHei",sans-serif';
     ctx.fillText('抛出点 O（斜槽末端水平）',startX+10,Math.max(14,startY-8));
     ctx.fillText('竖直分运动对照',startX+8,groundY-8);
-    /* 测量卷尺 */
+    
     drawMeasure(startX,startY,scale);
   }
   function updateKv(){
     var t=st.finished?st.tf:st.t;
     var vx=st.v0, vy=G*t, v=Math.hypot(vx,vy), ang=Math.atan2(vy,vx)*180/Math.PI;
     $('#projKv').innerHTML='<span>时间 t</span><span>'+t.toFixed(2)+' s</span>'+
-      '<span>水平速度 vx</span><span>'+vx.toFixed(2)+' m/s（恒定）</span>'+
-      '<span>竖直速度 vy</span><span>'+vy.toFixed(2)+' m/s</span>'+
-      '<span>合速度 v</span><span>'+v.toFixed(2)+' m/s</span>'+
+      '<span>水平速度 vx</span><span>'+vx.toFixed(2)+' m·s⁻¹（恒定）</span>'+
+      '<span>竖直速度 vy</span><span>'+vy.toFixed(2)+' m·s⁻¹</span>'+
+      '<span>合速度 v</span><span>'+v.toFixed(2)+' m·s⁻¹</span>'+
       '<span>速度方向</span><span>'+ang.toFixed(1)+'°（与水平方向夹角）</span>';
   }
   function updateTable(){
@@ -198,11 +202,11 @@
     T.setFlow('projFlow',active,done);
   }
   function updateHeader(){
-    $('#projV0').textContent=st.v0.toFixed(1)+' m/s';
+    $('#projV0').textContent=st.v0.toFixed(1)+' m·s⁻¹';
     $('#projH').textContent=st.h.toFixed(1)+' m';
     $('#projT').textContent=Math.sqrt(2*st.h/G).toFixed(2)+' s';
     $('#projX').textContent=(st.v0*Math.sqrt(2*st.h/G)).toFixed(2)+' m';
-    $('#lblProjV0').textContent=st.v0.toFixed(1)+' m/s';
+    $('#lblProjV0').textContent=st.v0.toFixed(1)+' m·s⁻¹';
     $('#lblProjH').textContent=st.h.toFixed(1)+' m';
   }
   function setMeasureInfo(){
@@ -314,7 +318,7 @@
     T.downloadCsv('平抛运动-频闪数据.csv',lines);
   });
   $('#projSave').addEventListener('click',function(){
-    window.LabNotebook.add({lab:'物理',experiment:'探究平抛运动的特点',summary:'v₀='+st.v0.toFixed(1)+' m/s，h='+st.h.toFixed(1)+' m；t='+Math.sqrt(2*st.h/G).toFixed(2)+' s，射程 x='+(st.v0*Math.sqrt(2*st.h/G)).toFixed(2)+' m；频闪点 '+st.rows.length+' 个'+(st.finished?'（已完成）':'（未完成）')});
+    window.LabNotebook.add({lab:'物理',experiment:'探究平抛运动的特点',summary:'v₀='+st.v0.toFixed(1)+' m·s⁻¹，h='+st.h.toFixed(1)+' m；t='+Math.sqrt(2*st.h/G).toFixed(2)+' s，射程 x='+(st.v0*Math.sqrt(2*st.h/G)).toFixed(2)+' m；频闪点 '+st.rows.length+' 个'+(st.finished?'（已完成）':'（未完成）')});
   });
   window.addEventListener('resize',function(){draw()});
   function activateFromHash(){

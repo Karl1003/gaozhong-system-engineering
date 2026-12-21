@@ -6,7 +6,7 @@
    改基底口径只改这里；settings.js 只读不写，闸门 scripts/check-bases.mjs 机检。 */
 window.WB_BASES = [
   {
-    id: 'coldlight', name: '冷光', c: '#48d6b0', tier: 'core', feature: null, semantic: '核心',
+    id: 'coldlight', name: '轨道控制', c: '#48d6b0', tier: 'core', feature: null, semantic: '核心',
     doctrine: '工程控制舱：直角切角、刻度切线、等宽读数、分层接缝，冷蓝青辉光只收在边廓与读数窗口。',
     spec: [
       '面板走直角与切角，接缝、焊缝、导轨、编号铭牌和刻度成组出现，避免软圆片感',

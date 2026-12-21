@@ -725,7 +725,7 @@ window.WB_TOPIC_TOOLS = {
     },
     "lab-bio": {
       "id": "lab-bio",
-      "title": "生物实验室",
+      "title": "生物演示",
       "group": "lab",
       "edges": [
         {
@@ -835,7 +835,7 @@ window.WB_TOPIC_TOOLS = {
     },
     "lab-chem": {
       "id": "lab-chem",
-      "title": "化学实验室",
+      "title": "化学演示",
       "group": "lab",
       "edges": [
         {
@@ -890,7 +890,7 @@ window.WB_TOPIC_TOOLS = {
     },
     "lab-model": {
       "id": "lab-model",
-      "title": "模型工具",
+      "title": "模型演示",
       "group": "lab",
       "edges": [
         {
@@ -993,7 +993,7 @@ window.WB_TOPIC_TOOLS = {
     },
     "lab-phy": {
       "id": "lab-phy",
-      "title": "物理实验室",
+      "title": "物理演示",
       "group": "lab",
       "edges": [
         {

@@ -59,7 +59,7 @@
 ```powershell
 pwsh scripts\build-all.ps1                    # 按 contracts/build-dag.json 重建（14 节点）
 pwsh scripts\build-all.ps1 -VerifyIdempotent  # 构建 + 两次产物哈希比对
-pwsh scripts\check-all.ps1                    # 21 项闸门，末行 FAIL 0 才可交付
+pwsh scripts\check-all.ps1                    # 22 项闸门，末行 FAIL 0 才可交付
 .\scripts\build-web.ps1                       # 仅用户明确要求部署导出包时运行
 ```
 
@@ -72,7 +72,7 @@ pwsh 本地AGENTS\工具\auto-run.ps1 -Mode report   # 看状态与指纹
 
 `料` 更新后重刷考试事实层：在 `学业工作台` 目录运行 `node content\scripts\extract-exam.mjs`。
 
-- 闸门目录唯一源 `contracts\gate-catalog.json`，执行顺序看 `scripts\check-all.ps1`；现行 21 项。红项先修根因，不抬阈值；`check-payload` 硬上限只降不升。`build-config.ps1` 构建期同步校验 `config/skills.json`/`workflows.json` 与项目 Skill 格式；新增能力先登记 `config/skills.json`，工作流只引用 id。
+- 闸门目录唯一源 `contracts\gate-catalog.json`，执行顺序看 `scripts\check-all.ps1`；现行 22 项。红项先修根因，不抬阈值；`check-payload` 硬上限只降不升。`build-config.ps1` 构建期同步校验 `config/skills.json`/`workflows.json` 与项目 Skill 格式；新增能力先登记 `config/skills.json`，工作流只引用 id。
 - 生成物不手改：`src/data.js`（约 612 KB）、`data/subview/*`、`data/card-book.js`、`data/quiz-index.js`、`data/quiz/*` 等由 `build-*` 生成；旧 `data/quiz-bank*` 不再生成，自产题隔离不回流。改内容改 `content/`，改口径改 `contracts/`，改考试资料改 `料` 后跑抽取。
 - `check-generated` 校验三份文档版本头：`本地AGENTS/现在.md` 前 24 行、`学业工作台/更新日志.md` 前 24 行、`本地AGENTS/工程现状.md` 前 16 行须含当前版本；改这些文件保留版本号。
 - 启动器：`启动学业工作台.cmd` 唯一桌面入口；`.cmd` 必须 CRLF 无 BOM 纯 ASCII；`.ps1` 必须 UTF8 带 BOM。
@@ -102,7 +102,7 @@ Skill 源 `本地AGENTS\.skills\`；未自动加载时直接读对应 `SKILL.md`
 ## 仓库与库（GitHub + Obsidian）
 
 - 一个根两工具：`E:\高中系统工程` 同时是 git 工作区与 Obsidian 库；不建第二份副本、不双写。
-- GitHub：`Karl1003/gaozhong-system-engineering`，公开，`main`。提交时机 = 一轮做完 + 21 项闸门 FAIL 0 + 构建通过；提交信息 `M5Dxx：动词短语`，正文写闸门数字；推送 `git -c http.version=HTTP/1.1 push origin main`（失败重试 3–4 次；`index.lock` 等几秒再来，不删锁）。
+- GitHub：`Karl1003/gaozhong-system-engineering`，公开，`main`。提交时机 = 一轮做完 + 22 项闸门 FAIL 0 + 构建通过；提交信息 `M5Dxx：动词短语`，正文写闸门数字；推送 `git -c http.version=HTTP/1.1 push origin main`（失败重试 3–4 次；`index.lock` 等几秒再来，不删锁）。
 - 入库只放源、法、账、文档与脚本；`料/`、`数据收集/`、`归档/`、`网页版/`、`发布/`、`本地工程总集/`、`.app-profile`、`入口/启动日志.txt`、`.obsidian/workspace*.json` 不入库；永不入库密钥/令牌/账号/本机绝对路径（`check-paths` FAIL 清零，白名单写 why）。交付件留证进 `归档\`。
 - Obsidian：库根=项目根；附件 `总档案\附件`；新笔记 `学业工作台\收件箱`；索引排除 `料/数据收集/归档/网页版/发布/本地工程总集/node_modules`；内链用 `[[双链]]`；库配置入库，`workspace*.json` 不入库；目录改名另立迁移。
 - 多工具同步（2026-12-20）：工程根同时挂 GitHub、Obsidian、VS Code（`.vscode/tasks.json`）、CodeBuddy（`CODEBUDDY.md` + `.codebuddy\rules\project.md` 指针）、GitHub Desktop、桌面快捷方式与 Notion 导航索引（只作导航，不作事实源）；只维护一个根，不建第二副本。公开说明只认根 `README.md` 与 `CONTRIBUTING.md`；工具明细见 `本地AGENTS\主线与支线.md`。

@@ -132,8 +132,8 @@
     $('#limitBLabel').textContent='n('+r.B.sym+')';
     $('#limitAVal').textContent=fmt(am.a)+' mol';
     $('#limitBVal').textContent=fmt(am.b)+' mol';
-    $('#limitASub').textContent=r.A.label+'：M = '+r.A.M+' g/mol，m = n·M = '+fmt(am.a*r.A.M)+' g';
-    $('#limitBSub').textContent=r.B.label+'：M = '+r.B.M+' g/mol，m = n·M = '+fmt(am.b*r.B.M)+' g';
+    $('#limitASub').textContent=r.A.label+'：M = '+r.A.M+' g·mol⁻¹，m = n·M = '+fmt(am.a*r.A.M)+' g';
+    $('#limitBSub').textContent=r.B.label+'：M = '+r.B.M+' g·mol⁻¹，m = n·M = '+fmt(am.b*r.B.M)+' g';
     $('#limitA').value=am.a; $('#limitB').value=am.b;
   }
   function updateEquation(){
@@ -226,7 +226,7 @@
     draw();
   }
 
-  /* ================= Canvas 实验场景 ================= */
+  
   function roundRect(x,y,w,h,r){
     ctx.beginPath();
     ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
@@ -304,7 +304,7 @@
     var liqTop=topY+(botY-topY)*0.30, half=wBot/2-8;
     var p=st.progress;
     drawBeakerBase(cx,topY,botY,wTop,wBot);
-    // liquid
+    
     ctx.save();
     ctx.beginPath();
     ctx.moveTo(cx-(wTop/2-4),liqTop); ctx.lineTo(cx-(wBot/2-2),botY-10);
@@ -326,11 +326,11 @@
       ctx.fillStyle='#fde68a'; ctx.globalAlpha=0.30; ctx.fill();
     }
     ctx.restore();
-    // surface line
+    
     ctx.save(); ctx.beginPath(); ctx.ellipse(cx,liqTop,wBot/2-8,4,0,0,Math.PI*2);
     ctx.strokeStyle='rgba(224,242,254,.45)'; ctx.lineWidth=1.2; ctx.stroke(); ctx.restore();
     if(r.scene==='fe'){
-      // iron nail + copper deposit
+      
       ctx.save(); ctx.translate(cx,0); ctx.rotate(0.16);
       var nailTop=topY-18, nailBot=liqTop+12;
       ctx.strokeStyle='#9aa8b8'; ctx.lineWidth=7; ctx.lineCap='round';
@@ -369,7 +369,7 @@
         ctx.fillText('H₂ ↑', cx+wTop/2+12, liqTop+10);
       }
     }
-    // labels after
+    
     if(st.phase===2){
       ctx.textAlign='center'; ctx.font='11.5px system-ui,sans-serif';
       if(c.r.scene==='fe'){
@@ -399,7 +399,7 @@
     else gasCol='#cbd5e1';
     ctx.fillStyle=gasCol; ctx.globalAlpha=st.phase===2 && c.leftA===0 && c.leftB===0?0.16:0.30; ctx.fill();
     ctx.globalAlpha=1;
-    // gas molecules dots
+    
     if(st.phase!==2 || c.leftA>0 || c.leftB>0){
       for(var i=0;i<14;i++){
         var dx=cx-ww/2+18+((i*37)%(ww-36));
@@ -417,7 +417,7 @@
       ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,gasTop+hh*0.22,38,0,Math.PI*2); ctx.fill();
     }
     if(st.phase===2){
-      // water droplets on wall
+      
       for(var k=0;k<10;k++){
         var wx=cx-ww/2+12+((k*31)%(ww-24));
         var wy=topY+18+((k*47)%(hh-60));
@@ -440,16 +440,16 @@
     if(w<20 || h<20) return;
     var c=compute(), r=c.r;
     ctx.clearRect(0,0,w,h);
-    // background bench
+    
     ctx.fillStyle='#0d141d'; ctx.fillRect(0,0,w,h);
     ctx.strokeStyle='rgba(80,120,150,.08)'; ctx.lineWidth=1;
     for(var gx=20;gx<w;gx+=28){ ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,h); ctx.stroke(); }
     for(var gy=20;gy<h;gy+=28){ ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(w,gy); ctx.stroke(); }
     ctx.fillStyle='#1b2a38'; ctx.fillRect(0,h*0.79,w,h*0.21);
     ctx.fillStyle='#24384a'; ctx.fillRect(0,h*0.79,w,3);
-    // title & state
+    
     ctx.textAlign='left'; ctx.fillStyle='#8fd9c8'; ctx.font='700 12px system-ui,sans-serif';
-    ctx.fillText('化学实验台 · '+r.name, 16, 22);
+    ctx.fillText('化学演示 · '+r.name, 16, 22);
     ctx.textAlign='right'; ctx.fillStyle=st.phase===2?'#9fe3c1':(st.phase===1?'#fde68a':'#93a8bb');
     ctx.font='600 11.5px system-ui,sans-serif';
     ctx.fillText(st.phase===0?'待反应':(st.phase===1?'反应中…':'已反应'), w-14, 22);
@@ -460,7 +460,7 @@
     ctx.fillText('提示：先看投料比，再点“开始反应”；记录后可用粒子示意图核对剩余与生成', w*0.5, h-8);
   }
 
-  /* ================= 交互 ================= */
+  
   function startReaction(){
     if(st.phase===1) return;
     st.phase=1; st.start=performance.now(); st.progress=0; st.recorded=false;
@@ -509,7 +509,7 @@
     var id=st.rx;
     st.a=RX[id].A.def; st.b=RX[id].B.def; st.phase=0; st.progress=0; st.recorded=false; st.rows=[];
     renderRows(); updateSliders(); updateEquation();
-    $('#limitHint').textContent='已重置实验台：恢复默认投料，清空记录；先按化学计量数之比判断限量反应物与过量反应物，再点击“开始反应”。';
+    $('#limitHint').textContent='已重置演示：恢复默认投料，清空记录；先按化学计量数之比判断限量反应物与过量反应物，再点击“开始反应”。';
     sync();
   }
   function demo(){
@@ -523,7 +523,7 @@
     setTimeout(function(){ $('#limitHint').textContent='自动演示完成：完成“恰好 / 过量”对比，并记录 2 组数据；可切换反应或导出 CSV。'; },3420);
   }
 
-  // bind reaction chips
+  
   function initChips(){
     var box=$('#limitRxChips'), html='';
     Object.keys(RX).forEach(function(k){ html+='<button class="btn small'+(k===st.rx?' on':'')+'" data-rx="'+k+'">'+RX[k].short+'</button>'; });
@@ -557,7 +557,7 @@
       var pSym=r.prod.split(' ')[0], pMol=(r.prod.match(/([\d.]+) mol/)||[])[1]||'';
       lines.push([r.n,r.name,aSym,fmt(r.a),bSym,fmt(r.b),r.lim,pSym,pMol,r.mass,r.left,r.phen].map(function(v){ return '"'+String(v).replace(/"/g,'""')+'"'; }).join(','));
     });
-    Tools.downloadCsv('限量反应台-实验数据.csv',lines);
+    Tools.downloadCsv('限量反应演示-实验数据.csv',lines);
   });
   $('#limitSave').addEventListener('click',function(){
     if(st.phase!==2){ $('#limitHint').textContent='先完成反应并记录数据，再保存到记录本。'; return; }

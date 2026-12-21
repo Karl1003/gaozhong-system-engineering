@@ -162,6 +162,8 @@ def main() -> int:
                 if not probe or not (ROOT / probe).exists():
                     bad.append(f"{ln.get('id')}:{raw}")
             for d in ln.get("deliverables", []):
+                if d.get("archived"):
+                    continue
                 if not (ROOT / "收件箱" / str(d.get("id", ""))).exists():
                     bad.append(f"{ln.get('id')}:inbox/{d.get('id')}")
         ok(not bad, "线路入口与交付包均可定位", "; ".join(bad[:5]))

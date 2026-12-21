@@ -1,6 +1,6 @@
 ---
 name: platform-skill-craft
-description: 经验转化为 skill 的编写与跨平台适配规范：把一次任务经验或多平台资源库里的做法沉淀成项目 Skill（什么该做成 skill、SKILL.md 写法、脚本/参考件放置、校验打包、名册登记、豆包/千问/搭子/Qoder/Trae/WorkBuddy 的工具差异替换）。用户说“做成 skill”“沉淀经验”“写个技能”“把工作流变成 skill”“skill 怎么适配不同平台”时使用。
+description: 经验转化为 skill 的编写与跨平台适配规范：把一次任务经验或多平台资源库里的做法沉淀成项目 Skill（什么该做成 skill、SKILL.md 写法、脚本/参考件放置、校验打包、名册登记、豆包/千问/搭子/Qoder/Trae/WorkBuddy/马维斯 的工具差异替换）。用户说“做成 skill”“沉淀经验”“写个技能”“把工作流变成 skill”“skill 怎么适配不同平台”时使用。
 ---
 
 # 经验转化为 Skill
@@ -38,7 +38,7 @@ description: 经验转化为 skill 的编写与跨平台适配规范：把一次
 
 ## 四、从多平台经验提炼 skill 的方法
 
-1. **按主题聚合，不按来源平台建 skill**：把千问/豆包/搭子/Qoder/Trae/WorkBuddy 的同类做法合成一个（例：工作台搭建 → `platform-workbench-blueprint`；资源检索 → `platform-library-lookup`；资源入库 → `resource-preset`）。
+1. **按主题聚合，不按来源平台建 skill**：把千问/豆包/搭子/Qoder/Trae/WorkBuddy/马维斯的同类做法合成一个（例：工作台搭建 → `platform-workbench-blueprint`；资源检索 → `platform-library-lookup`；资源入库 → `resource-preset`）。
 2. **平台差异进 references**：工具名、安装路径、专有依赖写入 `references\cross-platform-adaptation.md`，正文只留通用步骤。
 3. **保留出处**：在 SKILL.md 末尾列参考路径（`数据收集\平台资源库\...`），便于回溯核验；不把平台快照拷贝进 skill。
 4. **写清红线**：只做必修一/必修上、自产题库隔离、不自动部署、手机版不主动处理、不改旧工具箱。
@@ -47,5 +47,6 @@ description: 经验转化为 skill 的编写与跨平台适配规范：把一次
 
 - `references\cross-platform-adaptation.md`：六平台技能格式、路径与工具替换表
 - `references\office-routing-pattern.md`：WorkBuddy 办公技能“先路由再执行”与插件 skills/agents/hooks 分工，含本工程落地与自检（写文档/表格/教材处理类技能前读）
+- `references\operation-to-skill-pattern.md`：马维斯“操作录制→技能沉淀”的本地化用法（重复任务事件流→技能草稿→校验登记；不接录屏工具）
 - `本地AGENTS\.skills\skill-packager\SKILL.md`：校验与打包命令
 - `数据收集\技能库\README.md`：835 个技能统一入口

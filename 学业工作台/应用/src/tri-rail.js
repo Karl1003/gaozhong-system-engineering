@@ -193,7 +193,7 @@
     if (mod === 'knowledge') {
       var st = window.__knState || {};
       if (st.code) return st.code;
-      var head = root.querySelector('.kn-node-head .pill.teal');
+      var head = root.querySelector('.knx-id .pill.teal, .kn-node-head .pill.teal');
       var name = head ? head.textContent.trim() : '';
       if (SUBJ_CODE[name]) return SUBJ_CODE[name];
       var map = window.WB_MAP || { subjects: [] };
@@ -309,17 +309,18 @@
   }
 
   function enhanceKnowledge(host, ctx) {
-    var tri = host.querySelector('.kn-tri');
+    var tri = host.querySelector('.knx-page') || host.querySelector('.kn-tri');
     if (!tri) return;
     var st = knowState(ctx);
     if (!st || !st.sec) return;
-    var node = tri.querySelector('.kn-node');
+    var isKnx = tri.classList.contains('knx-page');
+    var node = isKnx ? tri.querySelector('.knx-main') : tri.querySelector('.kn-node');
     if (!node) return;
     clearInjected(host);
     var sec = st.sec;
-    var domBoardIds = arr(node.querySelectorAll('.kn-board-links [data-action="open-board-page"]')).map(function (b) { return b.dataset.id; });
+    var domBoardIds = arr(node.querySelectorAll('.knx-board-links [data-action="open-board-page"], .kn-board-links [data-action="open-board-page"]')).map(function (b) { return b.dataset.id; });
     var boardIds = domBoardIds.slice();
-    var relCards = arr(node.querySelectorAll('.kn-related .kn-card[data-id]')).map(function (b) { return b.dataset.id; });
+    var relCards = arr(node.querySelectorAll('.knx-related [data-action="open-card-page"][data-id], .kn-related .kn-card[data-id]')).map(function (b) { return b.dataset.id; });
     relCards.forEach(function (cid) {
       var c = cardsOf(ctx).find(function (x) { return x.id === cid; });
       if (c && c.bid && boardIds.indexOf(c.bid) === -1) boardIds.push(c.bid);
@@ -339,10 +340,10 @@
       refreshTopicChip(host, list);
       fillKnTopics(host, list, topicBoardIds);
     });
-    var methodName = ((node.querySelector('.kn-method-tip summary b') || {}).textContent || '').trim() || '本节的思维方法';
-    var judgeEl = node.querySelector('.kn-judge');
-    var judgeText = judgeEl ? judgeEl.textContent.replace(/^判据\s*/, '').trim() : '';
-    var recBtn = node.querySelector('.kn-study [data-action="open-recite"]');
+    var methodName = ((node.querySelector('.knx-method summary b, .kn-method-tip summary b') || {}).textContent || '').trim() || '本节的思维方法';
+    var judgeEl = node.querySelector('.kn-judge, .knx-judge');
+    var judgeText = judgeEl ? judgeEl.textContent.replace(/^(学会判据|判据)\s*/, '').trim() : '';
+    var recBtn = node.querySelector('.kn-study [data-action="open-recite"], .knx-do [data-action="open-recite"]');
     var practiceBtn = recBtn
       ? '<button type="button" class="kn-step is-x" data-action="open-recite" data-title="' + esc(recBtn.dataset.title || '') + '"><i>② 行</i><b>先背本篇</b><span>背原文，再对照翻译与默写</span></button>'
       : (firstBoard
@@ -379,6 +380,11 @@
       '<a class="tri-link-btn" href="#build"><b>法依程式</b></a>';
     rail.innerHTML = railHtml({ title: kTitle, desc: kDesc, acts: kActs }, { title: toolTitle, desc: toolDesc, acts: toolActs }, { title: gTitle, desc: gDesc, acts: gActs },
       '解行相应（学这一节）· 巧传成范（动手用工具）· 法依程式（依方法与口径）｜三台并列');
+    if (isKnx) {
+      var railSlot = tri.querySelector('[data-kn-rail-slot]');
+      if (railSlot) railSlot.appendChild(rail); else node.insertBefore(rail, node.firstChild);
+      return;
+    }
     node.insertBefore(path, study || node.children[1] || null);
     var foot = path.querySelector('[data-tri-foot]');
     if (studyActs && foot) foot.appendChild(studyActs.cloneNode(true));
@@ -492,7 +498,7 @@
       desc: '方法在章节里用，专题把章节与题型串起来，考试查阅只作规范参考。',
       acts: '<a class="tri-link-btn" href="#subject/' + esc(code) + '/methods"><b>本科方法</b></a><button type="button" class="tri-link-btn" data-tri-scroll="[data-subject-topics]"><b>本科专题</b></button><a class="tri-link-btn" href="#subject/' + esc(code) + '/exam"><b>考试查阅</b></a><a class="tri-link-btn" href="#build"><b>法依程式</b></a>'
     }, '解行相应（学本科）· 巧传成范（用工具）· 法依程式（依方法与口径）｜三台并列');
-    var anchor = page.querySelector('.page-head');
+    var anchor = page.querySelector('.page-head, .subject-dir-hero');
     if (anchor) anchor.insertAdjacentElement('afterend', rail); else page.insertBefore(rail, page.firstChild);
     subjectTopics(code, function (list) {
       var box = host.querySelector('[data-subject-topics]');
@@ -601,7 +607,7 @@
       '<div class="tri-zone-card tri-g"><span>法依程式 · 治理控制机</span><b>' + gateList.length + ' 项闸门（构建期实测 ' + live + ' 项）</b><small data-ex>五层闭环：规则约束 → 证据感知 → 规划决策 → 变更闸门 → 方法回写。未完成 ' + pending + ' 条 · 最近决策 ' + decisions + ' 条。</small><em>本页即治理区</em></div>' +
       '</div>' +
       '<div class="tri-chain"><span>解行相应 · 学</span><i>⇄</i><span>巧传成范 · 用</span><i>⇄</i><span>法依程式 · 依</span><i>⇄</i><span>共享底座</span></div>';
-    var anchor = page.querySelector('.page-head');
+    var anchor = page.querySelector('.page-head, .build-bar');
     if (anchor) anchor.insertAdjacentElement('afterend', ov); else page.insertBefore(ov, page.firstChild);
     var tri = window.WB_TRI_BRIDGE || null;
     if (tri && arr(tri.bridges).length) {

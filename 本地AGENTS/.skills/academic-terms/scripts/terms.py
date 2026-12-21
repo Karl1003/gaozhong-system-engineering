@@ -29,6 +29,33 @@ PLAIN_BAD_PARTS = ["被", "则", "未", "除去", "鉴定", "阴极", "阳极", 
 PLAIN_BAD_CODES = re.compile(r"^(Fe|OH|Ag|Cu|Na|Cl|K|Ca|Mg|Al|Zn|Hg|Pb|Au|Pt|NH4|SO4|NO3|CO3|PO4|HCO3|H|O|N|C|S|P|Si)\d*[+-]?$|^p[A-Z]")
 SKIP_PREFIX = ("![", "<!--", "subject:", "book:", "section:", "pdfPage", "sourcePdf", "extractedAt")
 
+VERIFIED = {
+    ("化学", "可燃冰"): {"code": "CH₄·8H₂O", "note": "已按教材PDF p.65核实：原文作 CH₄·8H₂O，源 Markdown 的 8H2O 缺数字下标"},
+    ("化学", "氮气"): {"code": "N₂", "note": "已按教材PDF p.81核实：原文作 N₂ 下标，源 Markdown 写作普通数字"},
+    ("化学", "白磷"): {"code": "P₄", "note": "已按教材PDF p.81核实：原文作 P₄ 下标，源 Markdown 写作普通数字"},
+    ("物理", "米每二次方秒"): {"code": "m/s²", "note": "已按教材PDF p.100核实：原文作 m/s²，源 Markdown 缺平方上标"},
+    ("生物学", "秋水仙素"): {"code": "C₂₂H₂₅O₆N", "note": "已按教材PDF p.97核实：原文作 C₂₂H₂₅O₆N，源 Markdown 为普通数字"},
+    ("生物学", "苏云金杆菌"): {"note": "已按教材PDF p.85核实：原文为拉丁学名 Bacillus thuringiensis（斜体），非普通英文词汇"},
+    ("英语", "表语"): {"note": "已按教材PDF p.106核实：教材原文即 the predicative（带冠词）"},
+    ("英语", "状语"): {"note": "已按教材PDF p.106核实：教材原文即 the adverbial（带冠词）"},
+    ("英语", "急救电话"): {"note": "已按教材PDF p.110核实：教材原文即 an emergency call（带冠词）"},
+}
+
+
+def apply_verified(entries: dict) -> None:
+    for entry in entries.values():
+        fix = VERIFIED.get((entry["subject"], entry["term"]))
+        if not fix:
+            continue
+        if "code" in fix:
+            if entry["category"] == "standard-bilingual":
+                entry["english"] = fix["code"]
+            else:
+                entry["code"] = fix["code"]
+        entry["note"] = fix["note"]
+        entry["status"] = "verified-source"
+        entry["confidence"] = "A"
+
 
 def rel(path: Path) -> str:
     return path.relative_to(ROOT).as_posix()
@@ -188,6 +215,7 @@ def scan_markdown(entries: dict) -> None:
 def build() -> dict:
     entries: dict = {}
     scan_markdown(entries)
+    apply_verified(entries)
     items = list(entries.values())
     by_category: dict[str, int] = {}
     by_subject: dict[str, int] = {}

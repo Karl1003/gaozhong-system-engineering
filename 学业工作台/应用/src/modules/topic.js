@@ -431,9 +431,9 @@
     const methods = t.archetype === 'method-variant' ? '' : arr(t.methods).map(function (m) { return itemCard(t, 'method', m, byAt, slotsAt); }).join('');
     if (combos || exams || methods) {
       body += '<div class="tp-cols' + (combos && exams && methods ? '' : ' tp-cols-2') + '">' +
-        (combos ? '<div class="card tp-col"><div class="section-title"><h2>综合与专项</h2><p>' + arr(t.combos).length + ' 类组合考法</p></div><div class="tp-items">' + combos + '</div></div>' : '') +
-        (exams ? '<div class="card tp-col"><div class="section-title"><h2>应试题型</h2><p>' + arr(t.exam).length + ' 类题型</p></div><div class="tp-items">' + exams + '</div></div>' : '') +
-        (methods ? '<div class="card tp-col"><div class="section-title"><h2>方法</h2><p>' + arr(t.methods).length + ' 条方法</p></div><div class="tp-items">' + methods + '</div></div>' : '') +
+        (combos ? '<div class="card tp-col" data-px-id="tp-col-combo" data-px-name="综合与专项"><div class="section-title"><h2>综合与专项</h2><p>' + arr(t.combos).length + ' 类组合考法</p></div><div class="tp-items">' + combos + '</div></div>' : '') +
+        (exams ? '<div class="card tp-col" data-px-id="tp-col-exam" data-px-name="应试题型"><div class="section-title"><h2>应试题型</h2><p>' + arr(t.exam).length + ' 类题型</p></div><div class="tp-items">' + exams + '</div></div>' : '') +
+        (methods ? '<div class="card tp-col" data-px-id="tp-col-method" data-px-name="方法"><div class="section-title"><h2>方法</h2><p>' + arr(t.methods).length + ' 条方法</p></div><div class="tp-items">' + methods + '</div></div>' : '') +
         '</div>';
     }
 

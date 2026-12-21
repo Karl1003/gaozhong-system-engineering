@@ -1,6 +1,4 @@
-/* 实验室双基底：冷光核 coldlight / 苏维埃波 soviet
-   仅两种基底；组件只引用令牌；画布统一使用深色实验场（--stage-bg）保证科学绘图可读。
-   同心圆角：外圆角 4px 时，内层距外缘超过 4px 的内圆角取 0；苏维埃全 0 直角。 */
+
 
 html[data-base="coldlight"]{
   color-scheme:dark;
@@ -15,6 +13,9 @@ html[data-base="coldlight"]{
   --shadow:inset 0 1px 0 rgba(72,214,176,.10),inset 0 0 0 1px rgba(72,214,176,.05),0 10px 26px rgba(0,0,0,.34);
   --focus:0 0 0 3px rgba(111,183,217,.24);
   --stage-bg:#07141c;
+  --stage-panel:#0e1b22; --stage-panel2:#12242e; --stage-line:#2d5062; --stage-soft:#172b35;
+  --stage-text:#e6f2f4; --stage-muted:#9ab2bc;
+  --stage-acc:#48d6b0; --stage-acc2:#6fb7d9; --stage-amber:#e0b85f; --stage-red:#ef6b6b; --stage-green:#4ecb8f; --stage-violet:#a78bfa;
   --mono:ui-monospace,"Cascadia Code",Consolas,"Microsoft YaHei",monospace;
 }
 html[data-base="soviet"]{
@@ -28,10 +29,13 @@ html[data-base="soviet"]{
   --gap:16px;
   --shadow-sm:none; --shadow:none; --focus:0 0 0 3px rgba(178,58,43,.28);
   --stage-bg:#171410;
+  --stage-panel:#241f1a; --stage-panel2:#33271f; --stage-line:#b8a58a; --stage-soft:#4a3a2e;
+  --stage-text:#f7f0dd; --stage-muted:#c9b69a;
+  --stage-acc:#e25443; --stage-acc2:#7ea2cc; --stage-amber:#e0b55a; --stage-red:#ee6a5a; --stage-green:#8fb98a; --stage-violet:#c3a4cf;
   --mono:ui-monospace,"Cascadia Code",Consolas,"Microsoft YaHei",monospace;
 }
 
-/* ===== 冷光核：工程蓝图 + HUD 读数 ===== */
+
 html[data-base="coldlight"] body{
   background-color:var(--bg);
   background-image:
@@ -195,7 +199,7 @@ html[data-base="coldlight"] .smiles-copy{border-radius:2px;background:var(--pane
 html[data-base="coldlight"] .crystal-card,
 html[data-base="coldlight"] .crystal-pill{border-radius:2px}
 
-/* ===== 苏维埃波：海报纸 + 硬边构成 ===== */
+
 html[data-base="soviet"] body{
   background-color:var(--bg);
   background-image:
@@ -418,7 +422,7 @@ html[data-base="soviet"] .hot{border-radius:0}
 html[data-base="soviet"] .hot .hot-tip{border-radius:0;border:2px solid var(--line);background:var(--panel);color:var(--text)}
 html[data-base="soviet"] .hot .hot-tip b{color:var(--acc)}
 
-/* ===== 双基底共用：焦点可见与动效降级 ===== */
+
 html[data-base="coldlight"] :focus-visible,
 html[data-base="soviet"] :focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
 @media (prefers-reduced-motion: reduce){

@@ -115,7 +115,7 @@
     <h3 style="font-size:19px;font-weight:700;line-height:1.35;margin:7px 0 3px">${esc(name)}</h3>
     <div class="count" style="font-family:var(--body);font-size:12.5px;line-height:1.5;color:var(--tx2)"><b style="font-weight:600;color:var(--tx2)">${tables}</b> 张表 · ${tables ? '含决策表' : '词典动态'}</div>
     ${body}
-    <div class="hero-actions" style="margin-top:10px;align-items:center"><button class="btn ghost small" data-action="toggle-pin" data-pin="d:${esc(id)}" data-pin-short="1">${pinned ? '取消总览' : '固定总览'}</button><span style="margin-left:auto;color:var(--tx3);font-size:11.5px">${esc(id)}</span></div>
+    <div class="hero-actions" style="margin-top:10px;align-items:center"><button class="btn ghost small" data-action="toggle-pin" data-pin="d:${esc(id)}" data-pin-short="1">${pinned ? '取消总览' : '固定总览'}</button><span style="margin-left:auto;color:var(--tx3);font-size:12px">${esc(id)}</span></div>
   </div>`;
   }
 
@@ -259,8 +259,11 @@
     const rows = decisionTables.map((t, i) => decisionRow(esc, t, i)).join('');
 
     return `
-  <section class="page">
-    <div class="page-tools"><a class="btn small" href="全景图.html" target="_blank" rel="noopener">工程面貌总图 ↗</a><button type="button" class="btn ghost small" data-nav="status">系统状态</button><span class="pill violet">${boardCount} 板块</span><span class="pill blue">${sectionCount} 节</span><span class="pill amber">${tableCount} 表</span><span class="pill teal">${decisionCount} 决策表</span></div>
+  <section class="page build-page">
+    <div class="card build-bar">
+      <div class="build-bar-lead"><div class="kicker">法依程式 · 治理控制机</div><b>规则约束 · 证据感知 · 规划决策 · 变更闸门 · 方法回写</b><span>三台并列，共用一套底座；数字取自仓库，构建期实测。</span></div>
+      <div class="actions"><a class="btn small" href="全景图.html" target="_blank" rel="noopener">工程面貌总图 ↗</a><button type="button" class="btn ghost small" data-nav="status">系统状态</button><span class="pill violet">${boardCount} 板块</span><span class="pill blue">${sectionCount} 节</span><span class="pill amber">${tableCount} 表</span><span class="pill teal">${decisionCount} 决策表</span></div>
+    </div>
     ${faceBlock(esc, build.face)}
     <div data-build-arch></div>
     <div data-build-lib></div>
@@ -272,7 +275,7 @@
     </div>
     <div class="card">
       <div class="section-title"><h2>决策关键表</h2><p>${esc(groupText)}</p></div>
-      <div>
+      <div class="build-dec-grid">
         ${rows}
       </div>
     </div>

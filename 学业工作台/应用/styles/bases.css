@@ -42,36 +42,38 @@
 
 /* ---------- 6. 冷光·合（极光 + HUD + 工程蓝图 + 维度层叠） ---------- */
 [data-base="coldlight"][data-theme="day"] {
-  --bg:#dce7e9; --panel:#f5f9f9; --tx:#0e242b; --tx2:#32525b; --tx3:#3f5c63;
+  --bg:#dae3e4; --panel:#eef3f2; --tx:#0e242b; --tx2:#32525b; --tx3:#3f5c63;
   --line:#b3c7cc; --acc:#0a6e68; --acc2:#1f5f9c; --on:#f7fbfb;
   --r:2px; --bw:1px; --shadow:0 8px 22px rgba(15,45,52,.20);
-  --grid:.45; --halo:.35; --fd:var(--f-sans); --mut:#d4e0e3;
-  --hue:176; --depth:.35;
+  --grid:.32; --halo:.22; --fd:var(--f-sans); --mut:#cfdbdc;
+  --hue:176; --depth:.35; --eye-veil:rgba(205,215,216,.14);
 }
 [data-base="coldlight"][data-theme="night"] {
   --bg:#02060b; --panel:#061018; --tx:#e7f6f4; --tx2:#92aeaf; --tx3:#6d898d;
   --line:#132b35; --acc:#3df2d4; --acc2:#6fb4ff; --on:#021310;
   --r:2px; --bw:1px; --shadow:0 12px 30px rgba(0,0,0,.55);
-  --grid:.7; --halo:.75; --fd:var(--f-sans); --mut:#0a141b;
-  --hue:172; --depth:.7;
+  --grid:.52; --halo:.50; --fd:var(--f-sans); --mut:#0a141b;
+  --hue:172; --depth:.7; --eye-veil:rgba(2,8,12,.10);
 }
 
 /* ---------- 7. 苏维埃波（构成主义海报） ---------- */
 [data-base="soviet"][data-theme="day"] {
-  --bg:#efe6d2; --panel:#f7f0dd; --tx:#1c1613; --tx2:#4f463b; --tx3:#5f564a;
+  --bg:#e8ddc8; --panel:#f0e8d5; --tx:#1c1613; --tx2:#4f463b; --tx3:#5f564a;
   --line:#1c1613; --acc:#b2261b; --acc2:#1c1613; --on:#f7f0dd;
   --r:0px; --bw:2px; --shadow:none;
-  --grid:0; --halo:0; --fd:var(--f-sans); --mut:#e3d6bb;
+  --grid:0; --halo:0; --fd:var(--f-sans); --mut:#ddcfb4;
+  --eye-veil:rgba(190,178,154,.16);
   --blue:var(--acc); --teal:var(--acc2); --amber:var(--acc); --violet:var(--tx); --rose:var(--acc);
   --blue-weak:color-mix(in srgb, var(--acc) 10%, transparent); --blue-line:color-mix(in srgb, var(--acc) 30%, transparent);
   --amber-weak:color-mix(in srgb, var(--acc) 10%, transparent); --amber-line:color-mix(in srgb, var(--acc) 30%, transparent);
   --rose-weak:color-mix(in srgb, var(--acc) 10%, transparent); --violet-weak:transparent;
 }
 [data-base="soviet"][data-theme="night"] {
-  --bg:#14110f; --panel:#1d1916; --tx:#f0e8d8; --tx2:#c2b59f; --tx3:#a19582;
+  --bg:#14110f; --panel:#1d1916; --tx:#ebe2d0; --tx2:#c2b59f; --tx3:#a19582;
   --line:#4a4035; --acc:#c93628; --acc2:#e8dcc6; --on:#f7f0dd;
   --r:0px; --bw:2px; --shadow:none;
   --grid:0; --halo:0; --fd:var(--f-sans); --mut:#2a231b;
+  --eye-veil:rgba(10,8,7,.10);
   --blue:var(--acc); --teal:var(--acc2); --amber:var(--acc); --violet:var(--tx); --rose:var(--acc);
   --blue-weak:color-mix(in srgb, var(--acc) 16%, transparent); --blue-line:color-mix(in srgb, var(--acc) 40%, transparent);
   --amber-weak:color-mix(in srgb, var(--acc) 16%, transparent); --amber-line:color-mix(in srgb, var(--acc) 40%, transparent);

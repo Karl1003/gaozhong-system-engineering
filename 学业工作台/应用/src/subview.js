@@ -113,9 +113,12 @@ function svLessonHtml(L) {
     ${pit ? `<div class="sv-lblock"><span class="sv-tag warn">易错</span><ul class="sv-pit">${pit}</ul></div>` : ''}
   </div>`;
 }
+function svEmph(s) {
+  return esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+}
 function svBlocksHtml(blocks) {
   if (!Array.isArray(blocks) || !blocks.length) return '';
-  return `<div class="sv-blocks">${blocks.filter((b) => b && b.text).map((b) => `<div class="sv-lblock"><span class="sv-tag">${esc(b.tag || '')}</span><p>${esc(b.text)}</p></div>`).join('')}</div>`;
+  return `<div class="sv-blocks">${blocks.filter((b) => b && b.text).map((b) => `<div class="sv-lblock"><span class="sv-tag">${esc(b.tag || '')}</span><p>${svEmph(b.text)}</p></div>`).join('')}</div>`;
 }
 function svItemHtml(x) {
   const isModel = !!(x.svg || x.url);
@@ -136,10 +139,10 @@ function svItemHtml(x) {
     ${figHtml ? `<details class="sv-figs"><summary>配图 · ${figIds.length} 张（按需展开）</summary>${figHtml}</details>` : ''}
     <div class="sv-item-body">
       <b>${esc(x.title)}</b>
-      ${x.text ? `<p>${esc(x.text)}</p>` : ''}
+      ${x.text ? `<p>${svEmph(x.text)}</p>` : ''}
       ${x.blocks ? svBlocksHtml(x.blocks) : ''}
       ${x.lesson ? svLessonHtml(x.lesson) : ''}
-      ${x.ans ? `<p class="sv-ans">${esc(x.ans)}</p>` : ''}
+      ${x.ans ? `<p class="sv-ans">${svEmph(x.ans)}</p>` : ''}
       ${x.inter ? `<p class="sv-inter">交互：${esc(x.inter)}</p>` : ''}
       ${x.meta ? `<div class="meta">${esc(x.meta)}</div>` : ''}
       ${link}

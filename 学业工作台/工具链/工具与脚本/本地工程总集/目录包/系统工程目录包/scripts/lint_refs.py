@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-lint_refs.py  —  系统工程目录包 引用机检脚本（v0.9.2）
-用法：
-    python lint_refs.py <包根目录>
-例：
-    python lint_refs.py E:\\高中系统工程\\本地工程总集\\目录包\\系统工程目录包
+lint_refs.py  —  系统工程目录包 引用机检脚本（v0.9.3）
+用法（在包根目录执行）：
+    python scripts/lint_refs.py .
 
 检查七项（对应 SKILL.md 第三节自检第 2、3、4、5 条与 00 册第十一节）：
     0. 编号重号：同一编号在 00 册出现两条定义行（严格判定，见 find_duplicate_defs）

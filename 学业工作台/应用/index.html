@@ -26,18 +26,18 @@
 <link rel="stylesheet" href="styles/module-labkit.css?v=a7f35ecc">
 <link rel="stylesheet" href="styles/module-board.css?v=35ec3cfa">
 <link rel="stylesheet" href="styles/module-build.css?v=28d3f1eb">
-<link rel="stylesheet" href="styles/bases.css?v=473a5f6d">
+<link rel="stylesheet" href="styles/bases.css?v=3f6b4565">
 <link rel="stylesheet" href="styles/increments.css?v=2d700ca7">
 <link rel="stylesheet" href="styles/depth.css?v=ef4f7bd6">
 <link rel="stylesheet" href="styles/settings.css?v=2f4ef5fa">
 <link rel="stylesheet" href="styles/soviet.css?v=d9ed5460">
 <link rel="stylesheet" href="styles/read.css?v=36512862">
 <link rel="stylesheet" href="styles/mobile-app.css?v=3839398d">
-<link rel="stylesheet" href="styles/m5d114.css?v=e11851ed">
+<link rel="stylesheet" href="styles/m5d114.css?v=01d914c2">
 <link rel="stylesheet" href="styles/module-knowledge.css?v=cbbe78a9">
 <link rel="stylesheet" href="styles/panel-layout.css?v=30c510b5">
 <link rel="stylesheet" href="styles/readability.css?v=7505ac4c">
-<script>window.APP_VERSION="5.0.0-M5D135";window.APP_DISPLAY_VERSION="v5.0.0";</script></head>
+<script>window.APP_VERSION="5.0.0-M5D136";window.APP_DISPLAY_VERSION="v5.0.0";</script></head>
 <body data-theme="light" data-wb-base="coldlight">
 <script>
 /* 首帧前定主题与基底，避免先亮后暗/先冷后纸的闪跳 */
@@ -56,6 +56,7 @@
     <div class="rail-resizer" id="railResizer" role="separator" aria-orientation="vertical" aria-label="拖动调整侧栏宽度，双击复位" tabindex="0" title="拖动调整侧栏宽度，双击复位"></div>
     <div class="rail-tools">
       <button class="theme-btn rail-density" id="railDensityBtn" title="侧栏：紧凑（点击切图标）" aria-label="切换侧栏紧凑或图标">▤</button>
+      <button class="theme-btn rail-hide" id="railHideBtn" type="button" title="收起侧栏（Alt+S）" aria-label="收起侧栏" aria-expanded="true">«</button>
     </div>
     <div class="brand">
       <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="守中致通"><circle cx="24" cy="24" r="19"/><rect x="11.35" y="11.35" width="25.3" height="25.3"/><path d="M24 0.8V9.15M24 13.55V19.2M24 28.8V34.45M24 38.85V47.2"/><circle class="mark-pin" cx="24" cy="24" r="2.6"/></svg>
@@ -120,6 +121,7 @@
       <span id="railStatus">系统状态读取中</span>
     </button>
   </aside>
+  <button class="rail-restore" id="railRestoreBtn" type="button" title="展开侧栏（Alt+S）" aria-label="展开侧栏">» 侧栏</button>
   <div class="main">
     <header class="topbar">
       <button class="theme-btn mobile-nav-btn" id="mobileNavBtn" type="button" title="打开导航" aria-label="打开导航" aria-expanded="false" aria-controls="nav">☰</button>
@@ -159,7 +161,7 @@
 <script defer src="data/module-contract.js?v=6e300845"></script>
 <script src="src/data.js?v=a42b8dd2"></script>
 <script src="src/counts.js?v=1abbb135"></script>
-<script src="src/engineering.js?v=04116fc7"></script>
+<script src="src/engineering.js?v=8ec47ca8"></script>
 <script src="data/face.js?v=154848d0"></script>
 <script src="src/lab-icons.js?v=499ed4f1"></script>
 <script src="src/registry.js?v=981d9c06"></script>
@@ -195,19 +197,19 @@
 <script defer src="src/modules/labkit.js?v=5ae7dfe1"></script>
 <script src="src/actions.js?v=08c863d4"></script>
 <script src="src/func-catalog.js?v=c48dc1e5"></script>
-<script src="src/chrome.js?v=4bfa1fa8"></script>
+<script src="src/chrome.js?v=55e9478b"></script>
 <script defer src="src/reading.js?v=f67fa1fb"></script>
 <script defer src="src/modules/pack-render.js?v=b35a28d7"></script>
 <script defer src="src/modules/export-ui.js?v=d7c5065f"></script>
 <script defer src="src/glossary.js?v=2d83d2a9"></script>
 <script defer src="src/explain.js?v=c761c07e"></script>
-<script src="src/app-boot.js?v=dc2440e0"></script>
+<script src="src/app-boot.js?v=b6cc9065"></script>
 <script defer src="src/assistant.js?v=dbf7f611"></script>
 <script defer src="src/tri-rail.js?v=6ec5753b"></script>
 
 <script src="config/bases.js?v=fcd9f1e5"></script>
 <script defer src="config/sound.js?v=1a77b627"></script>
-<script src="config/settings.js?v=62d9b844"></script>
+<script src="config/settings.js?v=7c80bafc"></script>
 <script defer src="src/modules/sound.js?v=db8ef548"></script>
 <script defer src="src/device-input.js?v=1784e453"></script>
 <script defer src="src/build-arch.js?v=a3aed847"></script>

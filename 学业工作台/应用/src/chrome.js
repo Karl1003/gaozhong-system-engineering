@@ -124,6 +124,35 @@
   if (window.WBSettings && window.WBSettings.ready) paint();
   setTimeout(paint, 300);
 })();
+(function bindRailFold(){
+  const KEY = 'wb-rail-hidden-v1';
+  const hide = document.getElementById('railHideBtn');
+  const restore = document.getElementById('railRestoreBtn');
+  const body = document.body;
+  if (!hide && !restore) return;
+  const apply = on => {
+    body.classList.toggle('rail-hidden', !!on);
+    if (on) body.classList.remove('nav-open');
+    if (hide) hide.setAttribute('aria-expanded', on ? 'false' : 'true');
+    if (restore) restore.setAttribute('aria-expanded', on ? 'false' : 'true');
+  };
+  let on = false;
+  try { on = localStorage.getItem(KEY) === '1'; } catch (error) {}
+  apply(on);
+  const set = next => {
+    on = !!next;
+    apply(on);
+    try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (error) {}
+  };
+  if (hide) hide.addEventListener('click', () => set(true));
+  if (restore) restore.addEventListener('click', () => set(false));
+  document.addEventListener('keydown', event => {
+    if (!event.altKey || event.ctrlKey || event.metaKey) return;
+    if (String(event.key || '').toLowerCase() !== 's') return;
+    set(!on);
+    event.preventDefault();
+  });
+})();
 (function bindTopbarFold(){
   const KEY = 'wb-topbar-fold-v1';
   const fold = document.getElementById('topbarFoldBtn');

@@ -299,6 +299,15 @@
       "note": "由 src/dash-layout.js 读取；清空后各面板组回到默认顺序与展开"
     },
     {
+      "key": "wb-rail-hidden-v1",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "string",
+      "content": "左侧导航栏是否整体收起（1=收起，0/空=展开）",
+      "clearable": true,
+      "note": "壳层偏好，仅影响左栏显隐，可由顶部 « 钮、左缘展开条或 Alt+S 切换"
+    },
+    {
       "key": "wb-topbar-fold-v1",
       "layer": "prefs",
       "owner": "X-SHELL",

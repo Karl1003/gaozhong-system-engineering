@@ -122,6 +122,42 @@ body .main .topbar-restore:focus-visible { opacity: 1; border-color: var(--acc);
 body.topbar-folded .main .topbar-restore { display: inline-flex; }
 body.topbar-folded .main { padding-top: 2px; }
 
+/* 左侧栏整体收起：顶部 « / Alt+S 收起，左缘 » 侧栏展开 */
+body .rail-tools { gap: 4px; }
+body .rail-restore {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 46;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 6px;
+  border: 1px solid var(--line2);
+  border-left: 0;
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--panel) 96%, transparent);
+  color: var(--tx);
+  font: 12px/1.1 var(--body);
+  letter-spacing: .12em;
+  writing-mode: vertical-rl;
+  cursor: pointer;
+  opacity: .9;
+  transition: opacity .15s ease, border-color .15s ease, color .15s ease;
+}
+body .rail-restore:hover,
+body .rail-restore:focus-visible { opacity: 1; border-color: var(--acc); color: var(--tx); }
+body.rail-hidden .rail,
+body.rail-hidden .rail-resizer,
+body.rail-hidden .rail-overlay { display: none !important; }
+body.rail-hidden .app,
+body.rail-hidden .app.overview-mode,
+body.rail-hidden.rail-icon .app,
+body.rail-hidden.rail-icon .app.overview-mode { grid-template-columns: minmax(0, 1fr) !important; }
+body.rail-hidden .rail-restore { display: inline-flex; }
+body.rail-icon .rail-tools { flex-direction: column; align-items: center; }
+
 /* 右侧栏跟随更紧凑 */
 body .right { min-width: 0; }
 
@@ -346,6 +382,8 @@ body .app,
 body .app.overview-mode,
 body.rail-icon .app,
 body.rail-icon .app.overview-mode { grid-template-columns: var(--rail-w, 232px) minmax(0, 1fr) !important; }
+body.rail-icon .app,
+body.rail-icon .app.overview-mode { grid-template-columns: 56px minmax(0, 1fr) !important; }
 body.no-right .right { display: none !important; }
 body:not(.no-right) .right { display: block; position: fixed; top: 84px; right: 16px; bottom: auto !important; width: 300px !important; height: auto !important; max-width: calc(100vw - 32px); max-height: calc(100vh - 172px); overflow: auto; overscroll-behavior: contain; z-index: 120; margin: 0; padding: 0; align-self: auto; border: 1px solid var(--line2); border-radius: 10px; background: color-mix(in srgb, var(--panel) 96%, transparent); backdrop-filter: blur(14px); box-shadow: 0 16px 44px rgb(0 0 0 / .28); }
 body:not(.no-right) .right .card { margin: 0; padding: 12px 38px 12px 14px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
@@ -426,3 +464,83 @@ body:not(.no-right) .right .card h3 { margin: 0 0 8px; font-size: 15px; }
 [data-wb-module="today"] .chain-node .role{font-size:12px;color:var(--tx2)}
 [data-wb-module="today"] .chain-node small{font-size:12px;color:var(--tx2)}
 [data-wb-module="today"] .method-of-day .steps i{font-size:12px}
+
+/* ============================================================
+   2026-12-21 M5D136 昼间降眩 · 色阶丰富 · 苏维埃波年代感
+   轨道控制：保留青蓝冷光身份，降低高光白与霓虹亮度，新增钢蓝/琥珀读数色与分层色块
+   苏维埃波：纸面细颗粒、内收暗角、旧金与微暗红墨，不改变几何与版式
+   ============================================================ */
+html[data-base="coldlight"][data-theme="day"] {
+  --cl-frame:#15313a; --cl-frame-2:#0c1f27;
+  --cl-deck-a:#c4d3d7; --cl-deck-b:#adc2c8;
+  --cl-tray-a:#8fa7ad; --cl-tray-b:#7d969d;
+  --cl-plate-a:#e4eeef; --cl-plate-b:#d2e1e4; --cl-plate-c:#c0d4d9;
+  --cl-well-a:#d8e6e8; --cl-well-b:#c8d9dd;
+  --cl-line:#25515d; --cl-bracket:#16323a;
+  --cl-bevel-hi:rgba(240,250,250,.52); --cl-rivet-hi:rgba(232,248,248,.40);
+  --cl-glow:#0c978e; --cl-neon:#12b5a5; --cl-glow-2:#2b77bd;
+  --cl-amber:#ad7a33; --cl-steel:#2c6d96;
+}
+html[data-base="coldlight"][data-theme="night"] {
+  --cl-plate-a:#0f242e; --cl-plate-b:#091922; --cl-plate-c:#051017;
+  --cl-glow:#38ddc5; --cl-neon:#62e8d8;
+  --cl-amber:#e0b070; --cl-steel:#5b9bd5;
+}
+html[data-base="coldlight"][data-theme] :is(.overview-hero, .hero, .periodic-hero) {
+  background:
+    linear-gradient(90deg, var(--cl-glow) 0 6px, var(--cl-glow-2) 6px 9px, transparent 9px) left top / 100% 100% no-repeat,
+    linear-gradient(112deg, transparent 0 46%, color-mix(in srgb, var(--cl-glow-2) 11%, transparent) 46% 60%, transparent 60% 100%),
+    linear-gradient(112deg, transparent 0 68%, color-mix(in srgb, var(--cl-amber) 9%, transparent) 68% 75%, transparent 75% 100%),
+    repeating-linear-gradient(90deg, transparent 0 23px, var(--cl-line-soft) 23px 24px) right 8px top 10px / 44% 58% no-repeat,
+    repeating-linear-gradient(180deg, color-mix(in srgb, var(--cl-frame) 4%, transparent) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, var(--cl-plate-a) 0%, var(--cl-plate-b) 55%, var(--cl-plate-c) 100%);
+}
+html[data-base="coldlight"][data-theme] .section-title h2 {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--cl-frame) 82%, var(--cl-steel) 18%) 0%, var(--cl-frame-2) 58%, color-mix(in srgb, var(--cl-frame-2) 78%, var(--cl-amber) 22%) 100%);
+}
+html[data-base="coldlight"][data-theme="day"] .overview-stat {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 14px, color-mix(in srgb, var(--cl-glow) 18%, transparent) 14px 15px) left bottom / 100% 8px no-repeat,
+    linear-gradient(180deg, #12303a 0%, #091c24 100%);
+}
+html[data-base="coldlight"][data-theme] .overview-stat:nth-child(3n) { border-left-color: var(--cl-amber); }
+html[data-base="coldlight"][data-theme] .overview-stat:nth-child(4n) { border-left-color: var(--cl-steel); }
+html[data-base="coldlight"][data-theme] .overview-stat:nth-child(3n)::after { background: linear-gradient(225deg, var(--cl-amber) 0 48%, transparent 50%); }
+html[data-base="coldlight"][data-theme] .overview-stat:nth-child(4n)::after { background: linear-gradient(225deg, var(--cl-steel) 0 48%, transparent 50%); }
+html[data-base="coldlight"][data-theme] .rail .rail-main.active {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cl-glow) 84%, #fff) 0%, var(--cl-glow) 58%, color-mix(in srgb, var(--cl-glow) 56%, var(--cl-steel)) 100%);
+  border-left-color: color-mix(in srgb, var(--cl-glow) 32%, #fff);
+}
+
+/* 苏维埃波：纸纤维颗粒与边缘氧化暗角，旧金/暗红墨，少量年代感 */
+html[data-base="soviet"][data-theme="day"] { --sv-gold:#d6ac58; }
+html[data-base="soviet"][data-theme="night"] { --sv-gold:#dab25e; }
+html[data-base="soviet"][data-theme="day"] .page {
+  background-image:
+    radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--tx) 5%, transparent) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 70% 65%, color-mix(in srgb, var(--tx) 4%, transparent) 0 1px, transparent 1.5px),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--tx) 2.2%, transparent) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--tx) 1.8%, transparent) 0 1px, transparent 1px 6px);
+  background-size: 11px 13px, 17px 19px, auto, auto;
+  box-shadow: 9px 9px 0 var(--tx), inset 0 0 0 1px color-mix(in srgb, var(--bg) 70%, transparent), inset 0 0 80px rgba(88,60,28,.11);
+}
+html[data-base="soviet"][data-theme="day"] :is(.card, .panel, .method-card) {
+  background-image:
+    radial-gradient(circle at 20% 30%, color-mix(in srgb, var(--tx) 4%, transparent) 0 1px, transparent 1.3px),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--tx) 1.8%, transparent) 0 1px, transparent 1px 5px);
+  background-size: 13px 15px, auto;
+}
+html[data-base="soviet"][data-theme="night"] .page {
+  background-image:
+    radial-gradient(circle at 30% 20%, rgba(246,228,190,.045) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 70% 65%, rgba(246,228,190,.035) 0 1px, transparent 1.5px),
+    repeating-linear-gradient(0deg, rgba(246,228,190,.018) 0 1px, transparent 1px 4px);
+  background-size: 11px 13px, 17px 19px, auto;
+  box-shadow: 9px 9px 0 var(--tx), inset 0 0 0 1px color-mix(in srgb, var(--bg) 70%, transparent), inset 0 0 90px rgba(0,0,0,.34);
+}
+html[data-base="soviet"][data-theme="night"] :is(.card, .panel, .method-card) {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(246,228,190,.035) 0 1px, transparent 1.3px),
+    repeating-linear-gradient(0deg, rgba(246,228,190,.015) 0 1px, transparent 1px 5px);
+  background-size: 13px 15px, auto;
+}

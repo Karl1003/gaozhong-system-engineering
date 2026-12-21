@@ -47,7 +47,7 @@
   if(rail) rail.addEventListener('click',(e)=>{
     const hit=e.target.closest('button');
     if(!hit) return;
-    if(hit.classList.contains('rail-caret')||hit.id==='railDensityBtn'||hit.id==='installAppBtn') return;
+    if(hit.classList.contains('rail-caret')||hit.id==='railDensityBtn'||hit.id==='railHideBtn'||hit.id==='installAppBtn') return;
     setNav(false);
   });
   document.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&body.classList.contains('nav-open'))setNav(false);});

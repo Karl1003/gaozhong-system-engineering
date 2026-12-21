@@ -117,6 +117,18 @@ if (!errors.length) {
   if (!/<link rel="stylesheet" href="styles\/readability\.css\?v=[a-f0-9]{8}"/.test(html)) errors.push('index.html 必须以内容哈希加载 styles/readability.css');
   if (!readabilityCss.includes('#view') || !readabilityCss.includes('font-size: 12px')) errors.push('readability.css 必须以 #view 作用域提供 12px 可读性下限');
   if (/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/.test(readabilityCss)) errors.push('readability.css 只调字号行高，不得写裸色值');
+  const chrome = read(join(APP, 'src', 'chrome.js'));
+  const m5dCss = read(join(APP, 'styles', 'm5d114.css'));
+  const appBoot = read(join(APP, 'src', 'app-boot.js'));
+  const stateKeys = read(join(APP, 'config', 'state-keys.json'));
+  ['railHideBtn', 'railRestoreBtn', 'topbarFoldBtn', 'topbarRestoreBtn', 'rightRailBtn'].forEach(id => {
+    if (!html.includes(`id="${id}"`)) errors.push(`index.html 缺少外壳折叠钩子 ${id}`);
+  });
+  if (!chrome.includes('rail-hidden') || !chrome.includes('wb-rail-hidden-v1') || !chrome.includes('altKey')) errors.push('chrome.js 必须接通左栏收起/展开与快捷键');
+  if (!chrome.includes('topbar-folded') || !chrome.includes("toLowerCase() !== 't'")) errors.push('chrome.js 必须保留顶栏收起/展开');
+  if (!m5dCss.includes('body.rail-hidden .rail') || !m5dCss.includes('body.rail-hidden .app') || !m5dCss.includes('body.rail-icon .rail-tools')) errors.push('m5d114.css 必须处理左栏收起后主区占满与图标态工具钮');
+  if (!stateKeys.includes('wb-rail-hidden-v1')) errors.push('state-keys.json 必须登记 wb-rail-hidden-v1');
+  if (!appBoot.includes('railHideBtn')) errors.push('app-boot.js 点击左栏收起钮不得关闭其他状态');
 }
 
 errors.forEach(e => console.log('FAIL ' + e));
@@ -130,4 +142,5 @@ console.log('PASS [知识卡便签] 点按/右键调取、待加载态、打开/
 console.log('PASS [说明层] data-ex 默认隐藏、? 切换、短标签与卡片同板块索引入口 齐备');
 console.log('PASS [全局面板布局] app 自动接入、15 组面板容器、拖动/大小/收起/重置/持久化与内容哈希样式 齐备');
 console.log('PASS [可读性下限] readability.css 接入、#view 作用域 12px 下限且无裸色值 齐备');
+console.log('PASS [外壳折叠] 左栏/顶栏/右栏均可收起展开，恢复入口与状态键齐备');
 console.log('check-usability：FAIL 0');

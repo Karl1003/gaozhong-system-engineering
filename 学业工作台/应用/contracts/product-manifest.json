@@ -1,7 +1,7 @@
 {
   "schema": "product-manifest/v1",
   "updated": "2026-12-21",
-  "status": "production-m5d135",
+  "status": "production-m5d136",
   "products": [
     {
       "id": "knowledge",
@@ -80,7 +80,7 @@
       "id": "workbench",
       "name": "守中致通",
       "displayName": "守中致通",
-      "version": "5.0.0-M5D135",
+      "version": "5.0.0-M5D136",
       "entry": "应用/index.html",
       "productionVersion": "3.9.0-M5D18",
       "productionEntry": "应用/index.html",

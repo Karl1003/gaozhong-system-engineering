@@ -490,47 +490,98 @@ function examView(code) {
     if (!fs.existsSync(file)) throw new Error('缺少考试事实层 content/exam/' + name + '，先运行 node content/scripts/extract-exam.mjs');
     return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
   };
+  const scope = ((policy.examScope || {}).subjects || {})[code] || null;
+  const bucket = (kind, id) => {
+    if (!scope) return 'in';
+    const b = scope[kind] || {};
+    if ((b.in || []).includes(id)) return 'in';
+    if ((b.boundary || []).includes(id)) return 'boundary';
+    return 'out';
+  };
+  const formatGroup = (id, title, list, note, collapsed) => ({
+    id,
+    title,
+    note,
+    items: list.map((r) => ({
+      title: r.type,
+      meta: r.status === '已核' ? '已核 · 可直接照此练' : '待核 · 参考模板，以老师/评分细则为准',
+      blocks: [
+        { tag: '卷面格式', text: r.layout || '' },
+        { tag: '答题路径', text: r.path || '' },
+        { tag: '逻辑要求', text: r.logic || '' },
+        { tag: '评分点', text: r.points || '' },
+        { tag: '常见失分', text: r.lose || '' },
+        { tag: '依据来源', text: r.basis || '' },
+      ].filter((b) => b.text),
+    })),
+    ...(collapsed ? { collapsed: true } : {}),
+  });
   const formatFact = readExam('format.json');
-  const formats = (formatFact.items || []).filter((x) => x.code === code);
+  const formatsAll = (formatFact.items || []).filter((x) => x.code === code);
+  const formats = formatsAll.filter((r) => bucket('format', r.id) === 'in');
+  const formatsBoundary = formatsAll.filter((r) => bucket('format', r.id) === 'boundary');
+  const formatsOut = formatsAll.filter((r) => bucket('format', r.id) === 'out');
   if (formats.length) {
-    groups.push({
-      id: 'exam-format',
-      title: '答题格式与路径（' + formats.length + ' 类题型）',
-      note: '来自《答题格式与路径库 v3.0》：卷面格式、答题路径、逻辑要求、评分点、常见失分分块给出；标「待核」的只作练习参考' + (code === 'SX' ? '；数学以人教A版为准，来源引B版者按待核复核' : '') + '。',
-      items: formats.map((r) => ({
-        title: r.type,
-        meta: r.status === '已核' ? '已核 · 可直接照此练' : '待核 · 参考模板，以老师/评分细则为准',
-        blocks: [
-          { tag: '卷面格式', text: r.layout || '' },
-          { tag: '答题路径', text: r.path || '' },
-          { tag: '逻辑要求', text: r.logic || '' },
-          { tag: '评分点', text: r.points || '' },
-          { tag: '常见失分', text: r.lose || '' },
-          { tag: '依据来源', text: r.basis || '' },
-        ].filter((b) => b.text),
-      })),
-    });
+    groups.push(formatGroup('exam-format', '答题格式与路径（' + formats.length + ' 类题型）', formats,
+      '来自《答题格式与路径库 v3.0》：卷面格式、答题路径、逻辑要求、评分点、常见失分分块给出；标「待核」的只作练习参考' + (formatsOut.length ? '；另有 ' + formatsOut.length + ' 类非必修一题型已隔离另册，不进本页' : '') + '。', false));
+  }
+  if (formatsBoundary.length) {
+    groups.push(formatGroup('exam-format-boundary', '答题格式 · 边界待核（' + formatsBoundary.length + ' 类，不计入必修一范围）', formatsBoundary,
+      '来源含人教B版表述、待补必修一真题或跨册混合，按人教A版口径作待核参考，不计入必修一范围、不进入今日推进' + (formatsOut.length ? '；另有 ' + formatsOut.length + ' 类非必修一题型已隔离另册' : '') + '。', true));
   }
 
   const contrastFact = readExam('contrast.json');
-  const contrast = (contrastFact.rows || []).filter((x) => x.subjectCode === code);
+  const contrastAll = (contrastFact.rows || []).filter((x) => x.subjectCode === code);
+  const contrast = contrastAll.filter((r) => bucket('contrast', r.id) === 'in');
+  const contrastBoundary = contrastAll.filter((r) => bucket('contrast', r.id) === 'boundary');
+  const contrastOut = contrastAll.filter((r) => bucket('contrast', r.id) === 'out');
+  const groupCount = (rows) => new Set(rows.map((r) => r.id)).size;
+  const contrastCols = ['对比对象', '差异维度', '本考点表现', '对比对象表现', '怎么判', '来源'];
+  const contrastRow = (r) => [r.object, r.dimension, r.self, r.other, r.judge, r.source];
+  const contrastScopeNote = scope
+    ? '已按人教A版必修一主题闸门收口：只列必修一范围考点组，边界待核单列且不计入必修一，非必修一已隔离；'
+    : '含必修一与后续册次，按来源列区分，当前进度只取必修一者；';
   if (contrast.length) {
     groups.push({
       id: 'exam-contrast',
       title: '考点辨析（' + contrast.length + ' 条）',
-      note: '原始表无逐条核验列，整表按待核参考查阅，结论以教材/真题为准；含必修一与后续册次，按来源列区分，当前进度只取必修一者；资料查阅，不进入今日推进。',
-      cols: ['对比对象', '差异维度', '本考点表现', '对比对象表现', '怎么判', '来源'],
-      rows: contrast.map((r) => [r.object, r.dimension, r.self, r.other, r.judge, r.source]),
+      note: '原始表无逐条核验列，整表按待核参考查阅，结论以教材/真题为准；' + contrastScopeNote + '本页必修一 ' + groupCount(contrast) + ' 组' + (contrastBoundary.length ? '，边界待核 ' + groupCount(contrastBoundary) + ' 组另列' : '') + (contrastOut.length ? '，非必修一 ' + groupCount(contrastOut) + ' 组已隔离' : '') + '；资料查阅，不进入今日推进。',
+      cols: contrastCols,
+      rows: contrast.map(contrastRow),
+    });
+  }
+  if (contrastBoundary.length) {
+    groups.push({
+      id: 'exam-contrast-boundary',
+      title: '考点辨析 · 边界待核（' + contrastBoundary.length + ' 条，不计入必修一）',
+      note: 'A版必修一章节归属逐条确认前挂待核，不计入必修一范围、不参与必修一推送；资料查阅。',
+      cols: contrastCols,
+      rows: contrastBoundary.map(contrastRow),
+      collapsed: true,
     });
   }
 
   const tablesFact = readExam('tables.json');
-  const tables = (tablesFact.tables || []).filter((x) => x.code === code);
+  const tablesAll = (tablesFact.tables || []).filter((x) => x.code === code);
+  const tables = tablesAll.filter((x) => bucket('tables', x.id) === 'in');
+  const tablesBoundary = tablesAll.filter((x) => bucket('tables', x.id) === 'boundary');
+  const tablesOut = tablesAll.filter((x) => bucket('tables', x.id) === 'out');
+  const tableNotes = (policy.examScope || {}).tableNotes || {};
   tables.forEach((j, i) => {
     groups.push({
       id: 'kt-' + (i + 1),
       title: j.name + '（' + j.rows.length + ' 行）',
-      note: [j.kind, j.grade, j.checkFlag ? '待核 · 以教材/真题为准' : '', '知识表'].filter(Boolean).join(' · '),
+      note: [j.kind, scope ? '必修一' : j.grade, tableNotes[j.id] || '', j.checkFlag ? '待核 · 以教材/真题为准' : '', '知识表'].filter(Boolean).join(' · '),
+      cols: j.cols.map(trim),
+      rows: j.rows,
+      collapsed: true,
+    });
+  });
+  tablesBoundary.forEach((j, i) => {
+    groups.push({
+      id: 'kt-b' + (i + 1),
+      title: j.name + '（边界待核 · ' + j.rows.length + ' 行）',
+      note: [j.kind, '边界待核 · 不计入必修一范围', j.checkFlag ? '待核 · 以教材/真题为准' : '', '知识表'].filter(Boolean).join(' · '),
       cols: j.cols.map(trim),
       rows: j.rows,
       collapsed: true,
@@ -541,13 +592,14 @@ function examView(code) {
 
   const stats = [['答题格式', formats.length], ['考点辨析', contrast.length], ['知识表', tables.length]];
   if (code === 'YW') stats.unshift(['必背篇目', required.length]);
-  const total = formats.length + contrast.length + tables.length;
+  const total = formats.length + contrast.length + tables.length + formatsBoundary.length + contrastBoundary.length + tablesBoundary.length;
   if (!total && code !== 'YW') return null;
+  const isolated = formatsOut.length + contrastOut.length + tablesOut.length;
   return {
     id: 'exam-' + code,
     title: '考试',
     subject: [code],
-    note: cn + '考试资料：答题格式 ' + formats.length + ' 类 · 考点辨析 ' + contrast.length + ' 条 · 知识表 ' + tables.length + ' 张' + (code === 'YW' ? ' · 高考必背篇目与教材同步清单' : '') + '；资料查阅，不进入今日推进。',
+    note: cn + '考试资料' + (scope ? '（必修一范围）' : '') + '：答题格式 ' + formats.length + ' 类 · 考点辨析 ' + contrast.length + ' 条 · 知识表 ' + tables.length + ' 张' + (code === 'YW' ? ' · 高考必背篇目与教材同步清单' : '') + (scope && isolated ? '；非必修一 ' + isolated + ' 项已隔离另册，不进本页' : '') + '；资料查阅，不进入今日推进。',
     stats: stats.slice(0, 5),
     groups,
   };

@@ -70,6 +70,13 @@ const ROUTES = [
   { hash: '#lab/HX-LAB-3.5b', name: '实验卡·同号图' , figs: true }
 ];
 
+const EXAM_SCOPE_GATE = {
+  '#subject/SX/exam': { need: ['必修一范围', '边界待核'], ban: ['圆锥曲线统一定义', '导数公式与求导法则', '常见概率分布对照表'] },
+  '#subject/WL/exam': { need: ['必修一范围', '边界待核'], ban: ['圆周运动模型对照表', '电学实验电路选择表', '电磁感应三大定则对照表'] },
+  '#subject/HX/exam': { need: ['必修一范围', '边界待核'], ban: ['官能团性质与反应条件表', '电化学装置对照表', '工业流程题', '原理综合题', '有机推断题'] },
+  '#subject/SW/exam': { need: ['必修一范围', '边界待核'], ban: ['遗传规律与分离比表', '激素功能与调节对照表', '免疫细胞功能表', '生态系统成分与功能表', '遗传推断与概率计算题', '图表信息题'] }
+};
+
 let dumpSeq = 0;
 function dump(hash) {
   const profile = path.join(profileRoot, 'p' + process.pid + '-' + (dumpSeq++));
@@ -140,6 +147,10 @@ for (const route of ROUTES) {
   if (route.hash === '#progress' && (!/台账周报/.test(text) || !/导入周报 JSON/.test(text) || !/sz-assets-study-report-v1/.test(text) || !/导出离线报告/.test(text))) fails.push('学情页缺少台账周报面板、导入入口或离线报告入口');
   if (route.hash === '#subject/SX/topics' && !/data-subject-topics[\s\S]*topic-inline-card/.test(inner)) fails.push('学科页本科专题内嵌块没有渲染专题卡');
   if (route.hash === '#subject/YW/exam' && (!/册次/.test(text) || !/教材同步/.test(text) || !/目录框架/.test(text))) fails.push('语文考试页缺少必背册次、教材同步或书目录框架分组');
+  if (EXAM_SCOPE_GATE[route.hash]) {
+    for (const k of EXAM_SCOPE_GATE[route.hash].need) if (!text.includes(k)) fails.push(`${route.name}（${route.hash}）考试分栏缺范围闸门标识：${k}`);
+    for (const k of EXAM_SCOPE_GATE[route.hash].ban) if (text.includes(k)) fails.push(`${route.name}（${route.hash}）考试分栏出现越界资料：${k}`);
+  }
   if (route.hash === '#build' && ['三位一体内部架构', '工程方法库', '系统总体', '系统是什么', '系统主体', '总系统集成', '集成维度', '双向桥', '端到端闭环', '失联反模式', '整体性检验', '法依程式', '一级要素', '要素关系', '系统要素', '运行回路', '负反馈', '涌现性质', '权衡', '系统工程概念落点', '一次运行', '失败路径', '层内闸门', '区内铁律'].some((k) => !text.includes(k))) fails.push('法依程式页缺少系统总体、总系统集成、三台子系统要素关系或工程方法库面板');
   if (route.hash === '#subject/YW/recite' && (!/静女/.test(text) || !/涉江采芙蓉/.test(text) || !/虞美人/.test(text) || !/鹊桥仙/.test(text) || !/师说/.test(text) || !/赤壁赋/.test(text))) fails.push('语文必背页缺少新增必背卡或补全篇目');
 

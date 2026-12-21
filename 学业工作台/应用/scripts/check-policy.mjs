@@ -115,6 +115,7 @@ try {
 
 let bRefs = 0;
 let formatCount = 0, contrastCount = 0, tableCount = 0, subjectTables = 0;
+let scopeSummary = '';
 try {
   const examDir = path.join(product, 'content', 'exam');
   const format = JSON.parse(fs.readFileSync(path.join(examDir, 'format.json'), 'utf8').replace(/^\uFEFF/, ''));
@@ -131,6 +132,71 @@ try {
   if (typeof tables.subjectTables === 'number' && tables.subjectTables !== subjectTables) fails.push('tables.json subjectTables 与学科表数不一致：' + tables.subjectTables + '/' + subjectTables);
   if (typeof tables.crossTables === 'number' && typeof tables.count === 'number' && tables.crossTables !== tables.count - subjectTables) fails.push('tables.json crossTables 与总数差不一致：' + tables.crossTables + '/' + (tables.count - subjectTables));
   if (format.sourceSha256 && !/^[0-9a-f]{64}$/.test(format.sourceSha256)) fails.push('format.json 缺少源哈希');
+
+  const es = policy.examScope || {};
+  if (!es.updated || !es.basis) fails.push('examScope 缺少 updated 或 basis');
+  const subjects = es.subjects || {};
+  const summary = [];
+  for (const code of ['SX', 'WL', 'HX', 'SW']) {
+    const sc = subjects[code];
+    const all = {
+      tables: new Set((tables.tables || []).filter((x) => x.code === code).map((x) => x.id)),
+      contrast: new Set((contrast.rows || []).filter((x) => x.subjectCode === code).map((x) => x.id)),
+      format: new Set((format.items || []).filter((x) => x.code === code).map((x) => x.id)),
+    };
+    if (!sc) { fails.push('examScope.subjects 缺少 ' + code); continue; }
+    const cls = {};
+    for (const kind of ['tables', 'contrast', 'format']) {
+      const b = sc[kind] || {};
+      const seen = new Map();
+      for (const bucket of ['in', 'boundary', 'out']) {
+        const arr = Array.isArray(b[bucket]) ? b[bucket] : [];
+        for (const id of arr) {
+          if (seen.has(id)) fails.push(`examScope ${code}.${kind} 重复归类：${id}（${seen.get(id)}/${bucket}）`);
+          seen.set(id, bucket);
+          if (!all[kind].has(id)) fails.push(`examScope ${code}.${kind} 含事实层不存在的编号：${id}`);
+        }
+      }
+      for (const id of all[kind]) if (!seen.has(id)) fails.push(`examScope ${code}.${kind} 未归类：${id}`);
+      cls[kind] = seen;
+    }
+    const file = path.join(app, 'data', 'subview', 'exam-' + code + '.js');
+    let mod = null;
+    try {
+      const line = fs.readFileSync(file, 'utf8').split('\n').find((l) => l.startsWith('window.__SUBVIEW__["exam-' + code + '"] = '));
+      if (line) mod = JSON.parse(line.replace(/^window\.__SUBVIEW__\["exam-[A-Z]+"\] = /, '').replace(/;\s*$/, ''));
+    } catch (e) {
+      fails.push('exam-' + code + ' 生成物不可解析：' + e.message);
+    }
+    if (!mod) { fails.push('exam-' + code + ' 生成物缺失或格式变化'); continue; }
+    const groups = mod.groups || [];
+    const byId = new Map(groups.map((g) => [g.id, g]));
+    const inFmt = (format.items || []).filter((x) => x.code === code && cls.format.get(x.id) === 'in').map((x) => x.type);
+    const bdFmt = (format.items || []).filter((x) => x.code === code && cls.format.get(x.id) === 'boundary').map((x) => x.type);
+    const outFmt = (format.items || []).filter((x) => x.code === code && cls.format.get(x.id) === 'out').map((x) => x.type);
+    const modFmt = ((byId.get('exam-format') || {}).items || []).map((x) => x.title);
+    const modBdFmt = ((byId.get('exam-format-boundary') || {}).items || []).map((x) => x.title);
+    if (JSON.stringify(modFmt) !== JSON.stringify(inFmt)) fails.push(`exam-${code} 答题格式主组与 in 分类不一致：${modFmt.length}/${inFmt.length}`);
+    if (JSON.stringify(modBdFmt) !== JSON.stringify(bdFmt)) fails.push(`exam-${code} 答题格式边界组与 boundary 分类不一致：${modBdFmt.length}/${bdFmt.length}`);
+    for (const t of outFmt) if (modFmt.includes(t) || modBdFmt.includes(t)) fails.push(`exam-${code} 越界答题格式漏进分栏：${t}`);
+    const inCon = (contrast.rows || []).filter((x) => x.subjectCode === code && cls.contrast.get(x.id) === 'in');
+    const bdCon = (contrast.rows || []).filter((x) => x.subjectCode === code && cls.contrast.get(x.id) === 'boundary');
+    const modCon = ((byId.get('exam-contrast') || {}).rows || []).length;
+    const modBdCon = ((byId.get('exam-contrast-boundary') || {}).rows || []).length;
+    if (modCon !== inCon.length) fails.push(`exam-${code} 考点辨析主组条数不一致：${modCon}/${inCon.length}`);
+    if (modBdCon !== bdCon.length) fails.push(`exam-${code} 考点辨析边界组条数不一致：${modBdCon}/${bdCon.length}`);
+    const inTab = (tables.tables || []).filter((x) => x.code === code && cls.tables.get(x.id) === 'in');
+    const bdTab = (tables.tables || []).filter((x) => x.code === code && cls.tables.get(x.id) === 'boundary');
+    const outTab = (tables.tables || []).filter((x) => x.code === code && cls.tables.get(x.id) === 'out');
+    const ktTitles = groups.filter((g) => String(g.id).startsWith('kt-')).map((g) => g.title);
+    for (const t of inTab) if (!ktTitles.some((s) => s.startsWith(t.name + '（'))) fails.push(`exam-${code} 缺必修一知识表：${t.name}`);
+    for (const t of bdTab) if (!ktTitles.includes(t.name + '（边界待核 · ' + t.rows.length + ' 行）')) fails.push(`exam-${code} 缺边界待核知识表：${t.name}`);
+    for (const t of outTab) if (ktTitles.some((s) => s.startsWith(t.name + '（'))) fails.push(`exam-${code} 越界知识表漏进分栏：${t.name}`);
+    const expectStats = JSON.stringify([['答题格式', inFmt.length], ['考点辨析', inCon.length], ['知识表', inTab.length]]);
+    if (JSON.stringify(mod.stats || []) !== expectStats) fails.push(`exam-${code} stats 与闸门口径不一致：${JSON.stringify(mod.stats || [])}/${expectStats}`);
+    summary.push(`${code} 答题格式${inFmt.length}/边界${bdFmt.length} 考点${inCon.length}/边界${bdCon.length} 知识表${inTab.length}/边界${bdTab.length}`);
+  }
+  scopeSummary = summary.join('；');
 } catch (e) {
   fails.push('考试事实层不可读：' + e.message + '（先跑 node content/scripts/extract-exam.mjs）');
 }
@@ -138,5 +204,5 @@ try {
 for (const f of fails) console.log('FAIL ' + f);
 if (bRefs) console.log(`WARN 答题格式来源含人教B版表述 ${bRefs} 条（按A版口径标待核复核，不阻断）`);
 console.log(`check-policy：FAIL ${fails.length}`);
-if (!fails.length) console.log(`PASS 教材口径：${regionText} · 数学${math.primary} · 语文必背${required.length}篇（文言${wen}/诗词${shi}，古诗词诵读${reciteSection.length}在列）· 工作台已收全文${covered}/${required.length}篇 · 课内拓展${extra.length}篇 · 教材同步${sync.length}篇 · 教材其他${otherTextbook.length}篇 · 事实层：答题格式${formatCount}/考点${contrastCount}/知识表${tableCount}（学科${subjectTables}）`);
+if (!fails.length) console.log(`PASS 教材口径：${regionText} · 数学${math.primary} · 语文必背${required.length}篇（文言${wen}/诗词${shi}，古诗词诵读${reciteSection.length}在列）· 工作台已收全文${covered}/${required.length}篇 · 课内拓展${extra.length}篇 · 教材同步${sync.length}篇 · 教材其他${otherTextbook.length}篇 · 事实层：答题格式${formatCount}/考点${contrastCount}/知识表${tableCount}（学科${subjectTables}）· 考试分栏闸门：${scopeSummary}`);
 process.exit(fails.length ? 1 : 0);

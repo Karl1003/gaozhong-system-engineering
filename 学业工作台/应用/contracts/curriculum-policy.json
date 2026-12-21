@@ -527,5 +527,84 @@
         }
       ]
     }
+  },
+  "examScope": {
+    "updated": "2026-12-21",
+    "status": "初判：按审计报告的主题判定收口，逐条复核后可调整分类",
+    "basis": "收件箱/20261217-V4.1架构升级/内容理科线-A版与资源质量.md（人教A版必修第一册五章口径）",
+    "rule": "学科「考试」分栏只把 in 列为必修一范围；boundary 单列挂「待核·不计入必修一」；out 不进分栏，事实层原表保留。语文、英语不在本闸门内。",
+    "tableNotes": {
+      "TB-生020": "必修一（部分）：光合作用与细胞呼吸对应必修一第五章"
+    },
+    "subjects": {
+      "SX": {
+        "tables": {
+          "in": ["TB-数001", "TB-数002", "TB-数003"],
+          "boundary": [],
+          "out": ["TB-数004", "TB-数005", "TB-数006"]
+        },
+        "contrast": {
+          "in": ["SX-K01", "SX-K03", "SX-K04", "SX-K08"],
+          "boundary": ["SX-K02"],
+          "out": ["SX-K05", "SX-K06", "SX-K07", "SX-K09", "SX-K10", "SX-K11", "SX-K12", "SX-K13", "SX-K14"]
+        },
+        "format": {
+          "in": ["DT-SX-003", "DT-SX-004"],
+          "boundary": ["DT-SX-001"],
+          "out": []
+        }
+      },
+      "WL": {
+        "tables": {
+          "in": ["TB-物007", "TB-物008"],
+          "boundary": ["TB-物012"],
+          "out": ["TB-物009", "TB-物010", "TB-物011"]
+        },
+        "contrast": {
+          "in": ["WL-K01", "WL-K02"],
+          "boundary": [],
+          "out": ["WL-K03", "WL-K04", "WL-K05", "WL-K06", "WL-K07", "WL-K08", "WL-K09", "WL-K10", "WL-K11"]
+        },
+        "format": {
+          "in": ["DT-WL-003"],
+          "boundary": ["DT-WL-001", "DT-WL-030"],
+          "out": []
+        }
+      },
+      "HX": {
+        "tables": {
+          "in": ["TB-化013", "TB-化014", "TB-化015"],
+          "boundary": ["TB-化018", "TB-化019"],
+          "out": ["TB-化016", "TB-化017"]
+        },
+        "contrast": {
+          "in": ["HX-K01", "HX-K02", "HX-K06", "HX-K09"],
+          "boundary": [],
+          "out": ["HX-K03", "HX-K04", "HX-K05", "HX-K07", "HX-K08", "HX-K10"]
+        },
+        "format": {
+          "in": [],
+          "boundary": ["DT-HX-003", "DT-HX-030"],
+          "out": ["DT-HX-001", "DT-HX-004", "DT-HX-005"]
+        }
+      },
+      "SW": {
+        "tables": {
+          "in": ["TB-生020"],
+          "boundary": ["TB-生021"],
+          "out": ["TB-生022", "TB-生023", "TB-生024", "TB-生025"]
+        },
+        "contrast": {
+          "in": ["SW-K01", "SW-K02", "SW-K08"],
+          "boundary": [],
+          "out": ["SW-K03", "SW-K04", "SW-K05", "SW-K06", "SW-K07", "SW-K09"]
+        },
+        "format": {
+          "in": [],
+          "boundary": ["DT-SW-001", "DT-SW-003", "DT-SW-030"],
+          "out": ["DT-SW-004", "DT-SW-005"]
+        }
+      }
+    }
   }
 }

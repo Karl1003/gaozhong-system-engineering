@@ -505,6 +505,8 @@
     if (act) setTimeout(syncBgm, 60);
     if (name === 'bibei-mark' && reciteSubject()) { emitRecite('mark'); return; }
     if (name === 'bibei-filter' && reciteSubject()) { emitRecite('page'); return; }
+    if (name === 'recite-pick' && reciteSubject()) { emitRecite('page'); return; }
+    if (name === 'recite-tab' && reciteSubject()) { emit('select'); return; }
     if (name === 'open-recite' || (name === 'subject-focus' && act.getAttribute('data-sec') === 'recite')) {
       setTimeout(function () { emitRecite('open'); }, 50);
       return;

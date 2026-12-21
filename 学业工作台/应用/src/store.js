@@ -95,8 +95,13 @@ function isLocalVoice(v){ return !!v && v.localService !== false; }
 function localFirst(vs){ return vs.slice().sort((a, b) => Number(!isLocalVoice(a)) - Number(!isLocalVoice(b))); }
 function voiceName(){ try { return localStorage.getItem(VOICE_KEY) || ''; } catch (e) { return ''; } }
 function voiceRate(){ try { return Number(localStorage.getItem(VOICE_RATE_KEY)) || 1; } catch (e) { return 1; } }
-function pickVoice(){
+function pickVoice(lang){
   const want = voiceName();
+  if (lang === 'en') {
+    const en = allVoices().filter(v => /^en([-_]|$)/i.test(v.lang || ''));
+    const vs = localFirst(en.length ? en : allVoices());
+    return vs.find(isLocalVoice) || vs[0] || null;
+  }
   const vs = localFirst(zhVoices());
   if (!vs.length) return null;
   return vs.find(v => v.name === want && isLocalVoice(v)) || vs.find(v => v.name === want) || vs.find(isLocalVoice) || vs[0];
@@ -117,10 +122,12 @@ function readText(text, opts){
   if (!('speechSynthesis' in window)) { toast('这个浏览器不支持朗读，可查看已有音频'); return false; }
   const queue = splitChunks(text);
   if (!queue.length) { toast('没有可朗读的文本'); return false; }
+  const lang = opts.lang === 'en' ? 'en' : 'zh';
   stopSpeaking({ silent: true });
   readerState.active = true;
   readerState.title = opts.title || '';
   readerState.el = opts.el || null;
+  readerState.lang = lang;
   readerState.queue = queue;
   readerState.index = 0;
   readerState.utter = null;
@@ -131,9 +138,11 @@ function readText(text, opts){
 function speakNextChunk(){
   if (!readerState.active) return;
   if (readerState.index >= readerState.queue.length) { finishReader(); return; }
-  const v = pickVoice();
+  const en = readerState.lang === 'en';
+  const v = pickVoice(readerState.lang);
   const u = new SpeechSynthesisUtterance(readerState.queue[readerState.index]);
-  if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'zh-CN'; }
+  if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = en ? 'en-US' : 'zh-CN'; }
+  if (en && !/^en([-_]|$)/i.test(u.lang || '')) u.lang = 'en-US';
   u.rate = voiceRate();
   u.onend = () => {
     readerState.index += 1;
@@ -235,9 +244,23 @@ function initReaderClicks(){
   }
 }
 function speakTpl(t){
-  const text = (t.text || []).join('\n').replace(/[（(][^）)]*[）)]/g, '');
+  const isEn = t.s === 'YY';
+  let text = (t.text || []).join('\n');
+  if (!text && isEn) {
+    text = (t.items || []).map(item => {
+      let s = String(item || '').trim();
+      if (/[\u4e00-\u9fff]/.test(s)) {
+        const m = s.match(/^[^:：]*[：:]\s*(.+)$/);
+        if (m && /[A-Za-z]{2,}/.test(m[1])) s = m[1].trim(); else return '';
+      }
+      if (!/[A-Za-z]{3,}/.test(s)) return '';
+      return s.replace(/…/g, '...').replace(/\s*\/\s*/g, ', ');
+    }).filter(Boolean).join('\n');
+  } else if (!isEn) {
+    text = text.replace(/[（(][^）)]*[）)]/g, '');
+  }
   if (!text) { toast('这篇还没补原文，先看抓手'); return; }
-  readText(text, { title: t.title });
+  readText(text, { title: t.title, lang: isEn ? 'en' : 'zh' });
 }
 const VOICE_RATES = [0.8, 1, 1.5, 2];
 function saveVoicePref(patch){

@@ -2,6 +2,7 @@
    8090 与 8772/file 不同源，contentDocument 拿不到，必须两条路都留着。 */
 (function () {
   'use strict';
+  var FRAME_SEL = '#toolEmbed iframe, #floatBound iframe, .lab-embed-main iframe';
   function payload() {
     var app = document.querySelector('.app');
     var cs = getComputedStyle(app || document.body);
@@ -33,23 +34,34 @@
     var vars = {
       '--bg': bg,
       '--bg2': bg2,
+      '--bg-2': bg2,
       '--bg-soft': bg2,
       '--panel': panel,
       '--panel2': 'color-mix(in srgb, ' + panel + ' 86%, ' + bg + ')',
+      '--panel3': 'color-mix(in srgb, ' + panel + ' 78%, ' + bg + ')',
       '--card': panel,
       '--tx': tx,
       '--text': tx,
+      '--muted': tx2,
       '--tx2': tx2,
       '--text-soft': tx2,
       '--tx3': tx3,
       '--text-soft2': tx3,
       '--line': line,
       '--border': line,
+      '--line-soft': 'color-mix(in srgb, ' + line + ' 72%, transparent)',
       '--line2': line2,
       '--border-strong': line2,
       '--acc': acc,
       '--acc2': acc2,
       '--on': on,
+      '--teal': acc,
+      '--teal-soft': 'color-mix(in srgb, ' + acc + ' 14%, transparent)',
+      '--blue': acc2,
+      '--amber': gold,
+      '--red': pick('--danger', acc),
+      '--green': pick('--success', acc),
+      '--violet': acc2,
       '--primary': acc,
       '--primary-deep': acc,
       '--primary-fill': acc,
@@ -94,6 +106,21 @@
       '--card-pure': panel,
       '--shadow': base === 'soviet' ? 'none' : pick('--shadow', '0 8px 24px rgba(0,0,0,.25)'),
       '--shadow-soft': base === 'soviet' ? 'none' : pick('--shadow', '0 2px 10px rgba(0,0,0,.14)'),
+      '--shadow-sm': base === 'soviet' ? 'none' : pick('--shadow', '0 2px 10px rgba(0,0,0,.14)'),
+      '--focus': '0 0 0 3px color-mix(in srgb, ' + acc + ' 24%, transparent)',
+      '--stage-bg': bg,
+      '--stage-panel': panel,
+      '--stage-panel2': 'color-mix(in srgb, ' + panel + ' 86%, ' + bg + ')',
+      '--stage-line': line2,
+      '--stage-soft': 'color-mix(in srgb, ' + panel + ' 78%, ' + bg + ')',
+      '--stage-text': tx,
+      '--stage-muted': tx2,
+      '--stage-acc': acc,
+      '--stage-acc2': acc2,
+      '--stage-amber': gold,
+      '--stage-red': pick('--danger', acc),
+      '--stage-green': pick('--success', acc),
+      '--stage-violet': acc2,
       '--ring-track': 'color-mix(in srgb, ' + line + ' 60%, transparent)',
       '--font-ui': fontUi,
       '--font-display': fontDisplay,
@@ -113,15 +140,26 @@
       var doc = frame.contentDocument;
       if (doc && doc.documentElement) {
         var root = doc.documentElement;
+        var isLab = !!(frame.closest && frame.closest('.lab-embed-main'));
         root.setAttribute('data-theme', data.theme);
         root.setAttribute('data-base', data.base);
+        if (isLab) root.setAttribute('data-lab-embedded', '1');
+        root.style.colorScheme = data.theme === 'dark' ? 'dark' : 'light';
         Object.keys(data.vars).forEach(function (k) { root.style.setProperty(k, data.vars[k]); });
+        if (isLab) {
+          var labBtn = doc.getElementById('labBaseBtn');
+          if (labBtn) {
+            labBtn.textContent = '基底 · 跟随工作台';
+            labBtn.title = '嵌入工作台时基底由外壳统一控制';
+            labBtn.disabled = true;
+          }
+        }
       }
     } catch (e) {}
     try { frame.contentWindow.postMessage(data, '*'); } catch (e2) {}
   }
   function syncToolFrames() {
-    document.querySelectorAll('#toolEmbed iframe, #floatBound iframe').forEach(function (f) {
+    document.querySelectorAll(FRAME_SEL).forEach(function (f) {
       if (!f.__wbBridge) {
         f.__wbBridge = 1;
         f.addEventListener('load', function () { syncToolFrame(f); });
@@ -134,6 +172,7 @@
   if (window.MutationObserver) {
     new MutationObserver(syncToolFrames).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'data-theme', 'data-base'] });
     new MutationObserver(syncToolFrames).observe(document.body, { attributes: true, attributeFilter: ['data-theme', 'style'] });
+    new MutationObserver(syncToolFrames).observe(document.body, { childList: true, subtree: true });
   }
   document.addEventListener('wb-theme', syncToolFrames);
   window.addEventListener('wb:apply', function () { setTimeout(syncToolFrames, 60); });
@@ -153,7 +192,7 @@
     '电化学': 'HX-B04', '物质结构': 'HX-B02', '有机化学': 'HX-B05', '流体与压强': 'WL-B01'
   };
   function fromToolFrame(source) {
-    var frames = document.querySelectorAll('#toolEmbed iframe, #floatBound iframe');
+    var frames = document.querySelectorAll(FRAME_SEL);
     for (var i = 0; i < frames.length; i++) {
       if (frames[i].contentWindow === source) return true;
     }
@@ -162,7 +201,7 @@
   window.addEventListener('message', function (event) {
     var data = event.data || {};
     if (data.type === 'wb-ready') {
-      var frames = document.querySelectorAll('#toolEmbed iframe, #floatBound iframe');
+      var frames = document.querySelectorAll(FRAME_SEL);
       for (var i = 0; i < frames.length; i++) {
         if (frames[i].contentWindow === event.source) { syncToolFrame(frames[i]); break; }
       }

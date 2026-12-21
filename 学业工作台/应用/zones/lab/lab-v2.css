@@ -153,3 +153,10 @@ html[data-v2] .palette-trigger kbd{background:var(--panel3);border-color:var(--l
   html[data-v2] .portal-card,html[data-v2] .v2-progress i{transition:none}
   html[data-v2] .portal-card:hover{transform:none}
 }
+/* 嵌入工作台：顶部保持单行，窄宽度时标签横滚而不换行 */
+html[data-lab-embedded] .top-in{flex-wrap:nowrap;gap:10px;padding:8px 14px}
+html[data-lab-embedded] .brand{flex:0 0 auto;min-width:0}
+html[data-lab-embedded] .tabs{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+html[data-lab-embedded] .tabs::-webkit-scrollbar{display:none}
+html[data-lab-embedded] .tab{flex:0 0 auto;white-space:nowrap}
+html[data-lab-embedded] .top-in>.btn,html[data-lab-embedded] .top-in>.lab-base-btn{flex:0 0 auto;white-space:nowrap}

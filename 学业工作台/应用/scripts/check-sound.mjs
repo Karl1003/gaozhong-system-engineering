@@ -97,6 +97,24 @@ if (P) {
   }
 }
 
+const tplPath = path.join(APP, 'data', 'templates.js');
+if (fs.existsSync(tplPath)) {
+  const sb = { window: {} };
+  vm.runInNewContext(fs.readFileSync(tplPath, 'utf8'), sb);
+  const tplList = (sb.window.WB_TEMPLATES || { list: [] }).list || [];
+  for (const [code, need] of [['YW', 16], ['YY', 26]]) {
+    const rows = tplList.filter((t) => t.s === code && t.kind === '背诵');
+    if (rows.length !== need) fail.push(`必背 ${code} 篇目数 ${rows.length}，应为 ${need}`);
+    for (const row of rows) {
+      if (!row.audio) { fail.push(`必背 ${row.id} 缺朗读音频字段`); continue; }
+      const rel = path.relative(path.join(APP, 'assets', 'audio'), path.join(APP, row.audio)).replace(/\\/g, '/');
+      const full = path.join(APP, row.audio);
+      if (!fs.existsSync(full) || fs.statSync(full).size <= 0) fail.push(`必背朗读缺失 ${row.id} → ${row.audio}`);
+      used.add(rel);
+    }
+  }
+}
+
 const licPath = path.join(APP, 'assets', 'audio', 'LICENSE.json');
 let licCount = 0;
 if (!fs.existsSync(licPath)) fail.push('缺 assets/audio/LICENSE.json');
@@ -104,7 +122,7 @@ else {
   const lic = JSON.parse(fs.readFileSync(licPath, 'utf8').replace(/^\uFEFF/, ''));
   const items = lic.items || [];
   licCount = items.length;
-  if (items.length !== 68) fail.push(`LICENSE 条目 ${items.length}，应为 68`);
+  if (items.length !== 94) fail.push(`LICENSE 条目 ${items.length}，应为 94`);
   const seen = new Set();
   for (const it of items) {
     seen.add(it.installed);
@@ -152,5 +170,5 @@ for (const page of ['分步演示.html', '物理演示.html', '化学演示.html
   if (!fs.existsSync(full)) fail.push(`实验室页面缺失：${page}`);
 }
 for (const f of fail) console.log('FAIL ' + f);
-console.log(`check-sound：${fail.length ? 'FAIL ' : 'PASS '}${fail.length}（UI ${used.size - (P ? P.bgm.tracks.length : 0)}（含必背专属 8）/ BGM ${P ? P.bgm.tracks.length : 0}（含必背专属 4）/ 授权 ${licCount} / 实验桥接 / 必备专属配乐与音效 / 引擎钩子）`);
+console.log(`check-sound：${fail.length ? 'FAIL ' : 'PASS '}${fail.length}（UI ${used.size - (P ? P.bgm.tracks.length : 0) - 42}（含必背专属 8）/ BGM ${P ? P.bgm.tracks.length : 0}（含必背专属 4）/ 必背朗读 42（语文 16 + 英语 26）/ 授权 ${licCount} / 实验桥接 / 必备专属配乐与音效 / 引擎钩子）`);
 process.exit(fail.length ? 1 : 0);

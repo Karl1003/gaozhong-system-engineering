@@ -24,6 +24,8 @@ const files = {
   deviceInput: join(APP, 'src', 'device-input.js'),
   html: join(APP, 'index.html'),
   dashLayout: join(APP, 'src', 'dash-layout.js'),
+  toolBridge: join(APP, 'src', 'modules', 'tool-bridge.js'),
+  labApp: join(APP, 'zones', 'lab', 'lab-app.js'),
   panelCss: join(APP, 'styles', 'panel-layout.css'),
   readabilityCss: join(APP, 'styles', 'readability.css'),
   skill: resolve(fileURLToPath(new URL('../SKILL.md', import.meta.url)))
@@ -114,6 +116,11 @@ if (!errors.length) {
   if (!panelCss.includes('.wb-px.is-px-collapsed') || !panelCss.includes('.px-mini')) errors.push('panel-layout.css 缺少收起态或迷你条样式');
   if (/onpointerdown|data-px-grip|dash-grip/.test(dashLayout + panelCss)) errors.push('通用面板不得用六点手柄或专用拖块，须全区域空白处拖动');
   const readabilityCss = read(files.readabilityCss);
+  const toolBridge = read(files.toolBridge);
+  const labApp = read(files.labApp);
+  if (!toolBridge.includes('.lab-embed-main iframe') || !toolBridge.includes('--stage-bg') || !toolBridge.includes('data-lab-embedded')) errors.push('tool-bridge.js 必须把工作台基底/主题同步进实验室嵌入 iframe');
+  if (!toolBridge.includes('跟随工作台')) errors.push('tool-bridge.js 内嵌实验室必须显示「基底 · 跟随工作台」');
+  if (!labApp.includes('轨道控制') || !labApp.includes('跟随工作台') || labApp.includes('冷光核')) errors.push('lab-app.js 基底名必须与工作台统一为轨道控制/苏维埃波，嵌入态跟随工作台');
   if (!/<link rel="stylesheet" href="styles\/readability\.css\?v=[a-f0-9]{8}"/.test(html)) errors.push('index.html 必须以内容哈希加载 styles/readability.css');
   if (!readabilityCss.includes('#view') || !readabilityCss.includes('font-size: 12px')) errors.push('readability.css 必须以 #view 作用域提供 12px 可读性下限');
   if (/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/.test(readabilityCss)) errors.push('readability.css 只调字号行高，不得写裸色值');

@@ -1,0 +1,61 @@
+{
+  "report": {
+    "coldlight-day": {
+      "eye": "soft",
+      "base": "coldlight",
+      "theme": "day",
+      "bg": "#d6e1e3",
+      "panel": "#e9f0f1",
+      "tx": "#0c2027",
+      "tx2": "#29474f",
+      "tx3": "#335159",
+      "acc": "#0a6e68",
+      "acc2": "#1f5f9c",
+      "bodyBg": "rgb(146, 170, 176)",
+      "bodyColor": "rgb(12, 32, 39)"
+    },
+    "coldlight-night": {
+      "eye": "soft",
+      "base": "coldlight",
+      "theme": "night",
+      "bg": "#07141c",
+      "panel": "#0c1e27",
+      "tx": "#d2e2e0",
+      "tx2": "#a8c2c5",
+      "tx3": "#88a5a9",
+      "acc": "#3df2d4",
+      "acc2": "#6fb4ff",
+      "bodyBg": "rgb(6, 19, 27)",
+      "bodyColor": "rgb(210, 226, 224)"
+    },
+    "soviet-day": {
+      "eye": "soft",
+      "base": "soviet",
+      "theme": "day",
+      "bg": "#d8caaf",
+      "panel": "#e0d4ba",
+      "tx": "#261d15",
+      "tx2": "#332c25",
+      "tx3": "#4e463c",
+      "acc": "#a93426",
+      "acc2": "#261d15",
+      "bodyBg": "rgb(239, 230, 210)",
+      "bodyColor": "rgb(28, 22, 19)"
+    },
+    "soviet-night": {
+      "eye": "soft",
+      "base": "soviet",
+      "theme": "night",
+      "bg": "#0f0d0b",
+      "panel": "#151210",
+      "tx": "#d5c9b2",
+      "tx2": "#d6c9b3",
+      "tx3": "#b9ad9a",
+      "acc": "#c93628",
+      "acc2": "#e8dcc6",
+      "bodyBg": "rgb(20, 17, 15)",
+      "bodyColor": "rgb(240, 232, 216)"
+    }
+  },
+  "errors": []
+}

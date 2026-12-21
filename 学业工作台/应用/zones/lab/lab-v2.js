@@ -212,7 +212,7 @@
   }
   function baseName(base){
     if(window.LabBase&&window.LabBase.names&&window.LabBase.names[base]) return window.LabBase.names[base];
-    return base==='soviet'?'苏维埃波':'冷光核';
+    return base==='soviet'?'苏维埃波':'轨道控制';
   }
   function renderStoreStats(){
     var host=document.getElementById('v2StoreStats');
@@ -417,7 +417,7 @@
   function registerV2Commands(){
     if(!window.LabPalette||!window.LabPalette.register) return;
     var cmds=[
-      {id:'v2:theme',cat:'v2',catLabel:'V2 命令',badge:'基',title:'切换设计基底：冷光核 / 苏维埃波',sub:'V2 主题服务 · 全站双基底同步',exact:['基底','theme','冷光核','苏维埃波'],hay:'切换 设计基底 冷光核 苏维埃波 主题 v2',run:function(){ if(window.LabBase) window.LabBase.set(window.LabBase.get()==='soviet'?'coldlight':'soviet'); }},
+      {id:'v2:theme',cat:'v2',catLabel:'V2 命令',badge:'基',title:'切换设计基底：轨道控制 / 苏维埃波',sub:'V2 主题服务 · 全站双基底同步',exact:['基底','theme','轨道控制','苏维埃波'],hay:'切换 设计基底 轨道控制 苏维埃波 主题 v2',run:function(){ if(window.LabBase) window.LabBase.set(window.LabBase.get()==='soviet'?'coldlight':'soviet'); }},
       {id:'v2:notebook',cat:'v2',catLabel:'V2 命令',badge:'本',title:'打开实验记录本',sub:'查看记录 · 导出 CSV / JSON · 导入学习数据',exact:['记录本','notebook'],hay:'打开 实验记录本 导出 导入 学习数据 v2',run:function(){ var t=document.getElementById('nbToggle'); if(t) t.click(); }},
       {id:'v2:export',cat:'v2',catLabel:'V2 命令',badge:'数',title:'导出本机学习数据 JSON',sub:'记录本 · 预测 · 访问足迹 · 设计基底',exact:['导出','export','json','学习数据'],hay:'导出 本机 学习数据 JSON 备份 迁移 v2',run:function(){ Store.downloadSnapshot(); }}
     ];

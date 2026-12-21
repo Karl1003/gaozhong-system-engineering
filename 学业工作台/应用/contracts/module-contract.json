@@ -703,7 +703,7 @@
     {
       "id": "view.labkit",
       "kind": "view",
-      "name": "实验室与模型",
+      "name": "实验目录与交互台",
       "role": "#labkit",
       "source": "应用/src/modules/labkit.js",
       "style": "应用/styles/module-labkit.css",

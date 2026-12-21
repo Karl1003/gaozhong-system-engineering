@@ -484,7 +484,7 @@
     rail.setAttribute('data-tri-rail', '1');
     rail.setAttribute('data-tri-injected', '1');
     var labId = { WL: 'lab-phy', HX: 'lab-chem', SW: 'lab-bio' }[code] || '';
-    var labAct = labId ? '<button type="button" class="tri-link-btn" data-action="open-tool" data-id="' + labId + '"><b>本科实验台</b></button><a class="tri-link-btn" href="#labkit"><b>实验室与模型</b></a>' : '';
+    var labAct = labId ? '<button type="button" class="tri-link-btn" data-action="open-tool" data-id="' + labId + '"><b>本科实验台</b></button><a class="tri-link-btn" href="#labkit"><b>实验目录与交互台</b></a>' : '';
     rail.innerHTML = railHtml({
       title: esc(name) + ' · 章节、方法、专题合一',
       desc: subs.length + ' 个板块 · ' + subs.reduce(function (n, b) { return n + (b.count || 0); }, 0) + ' 张卡；教材章节是骨架，方法挂到章节里用，专题把板块与题型串起来。',
@@ -573,8 +573,8 @@
         acts: '<a class="tri-link-btn" href="#knowledge"><b>去解行相应</b></a>'
       }, {
         title: toolList.length + ' 个工具 · ' + groupCount + ' 组',
-        desc: '常用工具按内容高度排开；点开在本页内嵌，不跳独立站。实验室与模型同时在专门入口与科学专题里出现。',
-        acts: '<button type="button" class="tri-link-btn" data-tri-scroll=".tool-common-card"><b>看常用工具</b></button><a class="tri-link-btn" href="#labkit"><b>实验室与模型</b></a>'
+        desc: '常用工具按内容高度排开；点开在本页内嵌，不跳独立站。实验目录与交互台同时在专门入口与科学专题里出现。',
+        acts: '<button type="button" class="tri-link-btn" data-tri-scroll=".tool-common-card"><b>看常用工具</b></button><a class="tri-link-btn" href="#labkit"><b>实验目录与交互台</b></a>'
       }, {
         title: '产出只落候选稿',
         desc: '工具产出经收件箱与主线审后并入 content；工具页不直接改事实源。',
@@ -603,7 +603,7 @@
     ov.innerHTML = '<div class="tri-ov-head"><span class="kicker">三位一体 · 三台同层并列</span><b>解行相应（学）· 巧传成范（用）· 法依程式（依）</b><span class="tri-ov-sub" data-ex>三台互不隶属，按三对双向桥协作，共用一套底座。</span></div>' +
       '<div class="tri-zone-grid">' +
       '<a class="tri-zone-card tri-k" href="#knowledge"><span>解行相应 · 学习运行系统</span><b>' + esc(String(k.subjects != null ? k.subjects : '—')) + ' 科 · ' + esc(String(k.boards != null ? k.boards : '—')) + ' 板块 · ' + esc(String(k.cards != null ? k.cards : '—')) + ' 卡</b><small data-ex>五层闭环：内容事实 → 索引投影 → 会话编排 → 学习执行 → 证据回流。教材章节打底，专题、方法与配图回嵌到章节与学科。</small><em>进入解行相应 →</em></a>' +
-      '<a class="tri-zone-card tri-t" href="#toolbox"><span>巧传成范 · 工具执行系统</span><b>' + esc(String(tools || '—')) + ' 个工具 · 含实验室与模型</b><small data-ex>五层闭环：能力目录 → 调度编排 → 执行适配 → 回执回收 → 进化登记。工具与实验台反挂板块与专题，产出只作候选稿。</small><em>打开巧传成范 →</em></a>' +
+      '<a class="tri-zone-card tri-t" href="#toolbox"><span>巧传成范 · 工具执行系统</span><b>' + esc(String(tools || '—')) + ' 个工具 · 含实验目录与交互台</b><small data-ex>五层闭环：能力目录 → 调度编排 → 执行适配 → 回执回收 → 进化登记。工具与实验台反挂板块与专题，产出只作候选稿。</small><em>打开巧传成范 →</em></a>' +
       '<div class="tri-zone-card tri-g"><span>法依程式 · 治理控制机</span><b>' + gateList.length + ' 项闸门（构建期实测 ' + live + ' 项）</b><small data-ex>五层闭环：规则约束 → 证据感知 → 规划决策 → 变更闸门 → 方法回写。未完成 ' + pending + ' 条 · 最近决策 ' + decisions + ' 条。</small><em>本页即治理区</em></div>' +
       '</div>' +
       '<div class="tri-chain"><span>解行相应 · 学</span><i>⇄</i><span>巧传成范 · 用</span><i>⇄</i><span>法依程式 · 依</span><i>⇄</i><span>共享底座</span></div>';
@@ -637,7 +637,7 @@
     var mod = host.dataset.wbModule || '';
     if (!mod) return;
     var navTools = document.querySelector('.rail-sub-tools');
-    if (navTools && !navTools.querySelector('[data-nav="labkit"]')) navTools.insertAdjacentHTML('afterbegin', '<button data-nav="labkit">实验室与模型</button>');
+    if (navTools && !navTools.querySelector('[data-nav="labkit"]')) navTools.insertAdjacentHTML('afterbegin', '<button data-nav="labkit">实验目录与交互台</button>');
     if (!host.__triObs && window.MutationObserver) {
       host.__triObs = new MutationObserver(function () {
         if (timer) return;

@@ -238,8 +238,8 @@
       <div class="empty tool-no-hit" id="toolNoHit" hidden><b>没有匹配的工具</b><span>换个词，或切到「全部」</span></div>
     </div>
     ${hasLab ? `<div class="card lab-banner lab-banner-slim">
-      <div class="lab-banner-text"><span class="pill teal">实验室与模型</span><b>物理 · 化学 · 生物交互实验台</b></div>
-      <div class="actions"><a class="btn ghost small" href="#labkit">进入实验室 →</a></div>
+      <div class="lab-banner-text"><span class="pill teal">实验目录与交互台</span><b>物理 · 化学 · 生物交互实验台与实验目录</b></div>
+      <div class="actions"><a class="btn ghost small" href="#labkit">打开实验目录与交互台 →</a></div>
     </div>` : ''}
   </section>`;
   }

@@ -93,8 +93,8 @@ function figureBlock(id, fallbackAlt){
 function labCardsHtml(code){
   const list = labsOf(code);
   if (!list.length) return '';
-  return `<div class="grid g3">${list.map(l => `<button class="card hover lab-card" data-action="open-lab" data-id="${esc(l.id)}" style="text-align:left;width:100%;font:inherit;color:inherit">
-      <div class="top"><span class="pill blue">实验卡</span></div>
+  return `<p class="footnote" data-ex>必修一实验卡（${list.length} 张）只收教材必做实验的器材、步骤、现象、结论与易错；百余条实验目录与物理／化学／生物交互演示台在 <a href="#labkit">实验目录与交互台</a>。</p><div class="grid g3">${list.map(l => `<button class="card hover lab-card" data-action="open-lab" data-id="${esc(l.id)}" style="text-align:left;width:100%;font:inherit;color:inherit">
+      <div class="top"><span class="pill blue">实验卡 · 必修一</span></div>
       <h3>${esc(l.title)}</h3>
       <div class="footnote">${esc(l.ch)}</div>
       <div class="lab-gear">${gearRow(l.gear, l.gearIcons)}</div>
@@ -248,7 +248,16 @@ function tplsHtml(code, kind){
       : `<div class="card recite-pane"><b>没有可显示的${isEn ? '句块' : '篇目'}</b><p class="footnote">切到「全部」或清空搜索。</p></div>`;
     return `<div class="bibei-section" data-recite-total="${total}" data-recite-unit="${isEn ? '组' : '篇'}"><div class="recite-app">${side}<div class="recite-panes">${panes}</div></div>${!isEn ? grammarHtml() : ''}</div>`;
   }
-  return `<div class="grid g2">${list.map(tplStubHtml).join('')}</div>`;
+  return `<div class="grid g2">${list.map(tplCardHtml).join('')}</div>`;
+}
+function tplCardHtml(t){
+  const items = Array.isArray(t.items) ? t.items : [];
+  return `<article class="card tpl-card">
+    <div class="top"><span class="pill teal">${esc(t.kind || '模板')}</span></div>
+    <h3>${esc(t.title || '')}</h3>
+    ${t.hook ? `<p class="footnote" style="margin:4px 0 0">${esc(t.hook)}</p>` : ''}
+    ${items.length ? `<ul class="tpl-list">${items.map(v => `<li>${esc(v)}</li>`).join('')}</ul>` : ''}
+  </article>`;
 }
 function openLabPage(id){
   if (!labById(id)) return;
@@ -349,7 +358,7 @@ function viewSubject(){
   const ansN = answerBankOf(code).length;
   const secs = [];
   const avail = [{k:'logic',n:'逻辑地图'},{k:'methods',n:'思维方法'},{k:'topics',n:'本科专题'},{k:'views',n:'本科视图'}];
-  if (labN) avail.push({k:'labs',n:'实验卡'});
+  if (labN) avail.push({k:'labs',n:'实验卡（必修一）'});
   if (reciteN) avail.push({k:'recite',n:'必背'});
   if (writeN) avail.push({k:'write',n:code==='YW'?'作文':'应用文'});
   if (readN) avail.push({k:'read',n:'阅读模板'});

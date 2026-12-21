@@ -3,7 +3,7 @@
 
   const manifest = {
     id: 'labkit',
-    title: '实验室与模型',
+    title: '实验目录与交互台',
     route: '#labkit',
     kind: 'view',
     styleSlot: 'K2',
@@ -40,7 +40,7 @@
     const help = tools.map(function (t) { return `${t.title}：${DESC[t.id] || t.desc || '工作台内直接打开'}`; }).join('；');
     return `<section class="page labkit-page">
       <div class="card labkit-bar">
-        <div class="labkit-bar-lead"><span class="pill teal">${tools.length} 个入口</span><b>实验室与模型</b><span class="labkit-sub" data-ex>点入口直达单个演示台；下方为演示总台。</span></div>
+        <div class="labkit-bar-lead"><span class="pill teal">${tools.length} 个入口</span><b>实验目录与交互台</b><span class="labkit-sub" data-ex>点入口直达单个演示台；下方为演示总台。</span></div>
         <div class="labkit-quick-row">${quick || '<span class="footnote">实验室入口尚未登记</span>'}</div>
         <div class="labkit-bar-acts"><a class="btn ghost small" href="#toolbox">← 巧传成范</a><a class="btn ghost small" href="${PORTAL}" target="_blank" rel="noopener">新窗口 ↗</a></div>
       </div>
@@ -59,15 +59,15 @@
     let navBtn = document.querySelector('#nav [data-nav="labkit"]');
     if (!navBtn) {
       const box = document.querySelector('.rail-sub-tools');
-      if (box) { box.insertAdjacentHTML('afterbegin', '<button data-nav="labkit">实验室与模型</button>'); navBtn = box.querySelector('[data-nav="labkit"]'); }
+      if (box) { box.insertAdjacentHTML('afterbegin', '<button data-nav="labkit">实验目录与交互台</button>'); navBtn = box.querySelector('[data-nav="labkit"]'); }
     }
     document.querySelectorAll('#nav button, #railSys button').forEach(function (b) { b.classList.toggle('active', b.dataset.nav === 'labkit'); });
     const group = navBtn && navBtn.closest('.rail-group');
     if (group) { group.classList.add('has-active'); group.open = true; }
     const kicker = document.getElementById('crumbKicker');
     const title = document.getElementById('crumbTitle');
-    if (kicker) kicker.textContent = '巧传成范 · 实验室与模型';
-    if (title) title.textContent = '实验室与模型';
+    if (kicker) kicker.textContent = '巧传成范 · 实验目录与交互台';
+    if (title) title.textContent = '实验目录与交互台';
   }
 
   function unmount(host) {

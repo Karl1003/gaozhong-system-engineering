@@ -474,7 +474,7 @@ const SEC_CHAIN = {
   YY: '输入（读听）→ 规则（语法词汇）→ 输出（写说）；输出按题型套模板',
   LJ: '概念 → 判断 → 推理 → 论证；每一步都要能指出前提'
 };
-const SEC_NAME = { logic:'逻辑地图', methods:'思维方法', topics:'本科专题', views:'本科视图', labs:'实验卡', recite:'必背', write:'作文', read:'阅读模板', answer:'答题模板', tax:'目录与板块' };
+const SEC_NAME = { logic:'逻辑地图', methods:'思维方法', topics:'本科专题', views:'本科视图', labs:'实验卡（必修一）', recite:'必背', write:'作文', read:'阅读模板', answer:'答题模板', tax:'目录与板块' };
 function secOpenMap(){
   try { return JSON.parse(localStorage.getItem('wb-sec-open') || '{}') || {}; } catch (e) { return {}; }
 }
@@ -682,7 +682,7 @@ function renderRight(){
     status: `<div class="card"><h3>健康</h3><div class="mini"><div class="mini-row"><span>断链</span><b><span class="status-dot"></span> 0</b></div><div class="mini-row"><span>计数</span><b>${COUNT.buildTables}</b></div><div class="mini-row"><span>内容债</span><b style="color:var(--amber)">剩余 ${DATA.contentDebt?.totals?.noProv ?? 0} 条</b></div></div></div>`,
     periodic: `<div class="card"><h3>元素周期</h3><div class="mini"><div class="mini-row"><span>元素</span><b>${PERIODIC.elements.length}</b></div><div class="mini-row"><span>高中重点</span><b>${PERIODIC.elements.filter(e=>e.focus).length}</b></div><div class="mini-row"><span>快速打开</span><b>H · C · O · Fe · Cu</b></div></div></div>`,
     topic: `<div class="card"><h3>专题</h3><div class="mini"><div class="mini-row"><span>组织</span><b>六科专题 · 按板块聚合</b></div><div class="mini-row"><span>内容</span><b>逻辑链 / 方法 / 工具边</b></div><div class="mini-row"><span>入口</span><b>点专题卡进入</b></div></div></div>`,
-    labkit: `<div class="card"><h3>实验室与模型</h3><div class="mini"><div class="mini-row"><span>实验台</span><b>物理 · 化学 · 生物</b></div><div class="mini-row"><span>模型工具</span><b>函数 / 公式 / 几何</b></div><div class="mini-row"><span>入口</span><b>实验目录与模型工具</b></div></div></div>`,
+    labkit: `<div class="card"><h3>实验目录与交互台</h3><div class="mini"><div class="mini-row"><span>实验台</span><b>物理 · 化学 · 生物</b></div><div class="mini-row"><span>模型工具</span><b>函数 / 公式 / 几何</b></div><div class="mini-row"><span>实验目录</span><b>百余条目录 · 交互演示台</b></div></div></div>`,
     figures: `<div class="card"><h3>配图库</h3><div class="mini"><div class="mini-row"><span>筛选</span><b>学科 · 搜索</b></div><div class="mini-row"><span>使用</span><b>点图看大图与说明</b></div><div class="mini-row"><span>范围</span><b>按学科与章节归档</b></div></div></div>`,
     map: `<div class="card"><h3>逻辑地图</h3><div class="mini"><div class="mini-row"><span>层级</span><b>学科 · 章 · 节</b></div><div class="mini-row"><span>操作</span><b>点节点逐层展开</b></div><div class="mini-row"><span>对应</span><b>解行相应章节</b></div></div></div>`
   };

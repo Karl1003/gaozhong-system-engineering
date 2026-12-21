@@ -46,7 +46,7 @@
             ${viewItem('#topic', '专题总览', '跨科专题')}
             ${viewItem('#figures', '配图库', '按学科看图')}
             ${viewItem('#map', '逻辑地图', '章节先后结构')}
-            ${viewItem('#labkit', '实验室与模型', '实验台与模型工具')}
+            ${viewItem('#labkit', '实验目录与交互台', '百余条实验目录与交互演示')}
             ${viewItem('#status', '系统状态', '健康与内容债')}
           </div>
         </section>

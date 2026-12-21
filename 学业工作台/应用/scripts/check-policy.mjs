@@ -274,8 +274,49 @@ try {
   fails.push('考试事实层不可读：' + e.message + '（先跑 node content/scripts/extract-exam.mjs）');
 }
 
+let cardScopeSummary = '';
+try {
+  const cs = policy.examScope && policy.examScope.cards;
+  if (!cs || !cs.updated || !cs.rule || !cs.subjects) fails.push('examScope.cards 缺少 updated/rule/subjects');
+  else if (!String(cs.sourceNote || '').includes('base/bpath') || !cs.sourceNote.includes('不参与') || !cs.sourceNote.includes('习题')) fails.push('examScope.cards.sourceNote 必须注明 B版 base/bpath 只作来源、人教B版为方法补充＋习题来源、不参与范围判定');
+  if (cs && cs.updated && cs.rule && cs.subjects) {
+    const scol = cs.subjects.SX;
+    if (!scol || !Array.isArray(scol.in) || !Array.isArray(scol.out) || !scol.archiveFile) fails.push('examScope.cards.SX 缺少 in/out/archiveFile');
+    else {
+      const inSet = new Set(scol.in);
+      const outSet = new Set(scol.out);
+      if (inSet.size !== scol.in.length) fails.push('examScope.cards.SX.in 有重复');
+      if (outSet.size !== scol.out.length) fails.push('examScope.cards.SX.out 有重复');
+      for (const id of inSet) if (outSet.has(id)) fails.push('examScope.cards.SX 重复归类：' + id);
+      const bdir = path.join(product, 'content', 'knowledge', 'boards');
+      const active = new Map();
+      for (const f of fs.readdirSync(bdir).filter((x) => /^SX-B\d+\.json$/.test(x))) {
+        const b = JSON.parse(fs.readFileSync(path.join(bdir, f), 'utf8').replace(/^\uFEFF/, ''));
+        for (const c of b.cards || []) active.set(c.id, b.board.id);
+      }
+      const archFile = path.join(product, scol.archiveFile);
+      if (!fs.existsSync(archFile)) fails.push('数学另册文件缺失：' + scol.archiveFile);
+      else {
+        const archDoc = JSON.parse(fs.readFileSync(archFile, 'utf8').replace(/^\uFEFF/, ''));
+        if (archDoc.kind !== 'knowledge-out-of-scope') fails.push('数学另册 kind 非法：' + archDoc.kind);
+        const archived = new Map((archDoc.cards || []).map((c) => [c.id, c]));
+        if (archDoc.count !== archived.size) fails.push('数学另册 count 与 cards 不一致：' + archDoc.count + '/' + archived.size);
+        for (const id of active.keys()) if (!inSet.has(id)) fails.push('活动板块含判据外卡片：' + id);
+        for (const id of inSet) if (!active.has(id)) fails.push('in 卡片不在活动板块：' + id);
+        for (const id of archived.keys()) if (!outSet.has(id)) fails.push('另册含判据外卡片：' + id);
+        for (const id of outSet) if (!archived.has(id)) fails.push('out 卡片未入另册：' + id);
+        for (const id of outSet) if (active.has(id)) fails.push('out 卡片仍在活动板块：' + id);
+        for (const id of inSet) if (archived.has(id)) fails.push('in 卡片误入另册：' + id);
+        cardScopeSummary = `数学卡片活动${active.size}/另册${archived.size}`;
+      }
+    }
+  }
+} catch (e) {
+  fails.push('卡片范围判据不可读：' + e.message);
+}
+
 for (const f of fails) console.log('FAIL ' + f);
 if (bRefs) console.log(`WARN 答题格式来源含人教B版表述 ${bRefs} 条（按A版口径标待核复核，不阻断）`);
 console.log(`check-policy：FAIL ${fails.length}`);
-if (!fails.length) console.log(`PASS 教材口径：${regionText} · 数学${math.primary} · 人教B版习题${bQuizCount}题 · 语文必背${required.length}篇（文言${wen}/诗词${shi}，古诗词诵读${reciteSection.length}在列）· 工作台已收全文${covered}/${required.length}篇 · 课内拓展${extra.length}篇 · 教材同步${sync.length}篇 · 教材其他${otherTextbook.length}篇 · 事实层：答题格式${formatCount}/考点${contrastCount}/知识表${tableCount}（学科${subjectTables}）· 考试分栏闸门：${scopeSummary}`);
+if (!fails.length) console.log(`PASS 教材口径：${regionText} · 数学${math.primary} · 人教B版习题${bQuizCount}题 · 语文必背${required.length}篇（文言${wen}/诗词${shi}，古诗词诵读${reciteSection.length}在列）· 工作台已收全文${covered}/${required.length}篇 · 课内拓展${extra.length}篇 · 教材同步${sync.length}篇 · 教材其他${otherTextbook.length}篇 · 事实层：答题格式${formatCount}/考点${contrastCount}/知识表${tableCount}（学科${subjectTables}）· 考试分栏闸门：${scopeSummary}${cardScopeSummary ? ' · 卡片范围闸门：' + cardScopeSummary : ''}`);
 process.exit(fails.length ? 1 : 0);

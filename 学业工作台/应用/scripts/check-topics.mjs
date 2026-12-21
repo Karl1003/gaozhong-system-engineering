@@ -42,6 +42,12 @@ for (const f of fs.existsSync(path.join(CONTENT, 'knowledge', 'boards')) ? fs.re
   for (const c of b.cards || []) if (c.id) cardIds.add(c.id);
 }
 for (const c of (readJson(path.join(CONTENT, 'knowledge', 'unassigned.json')).cards || [])) if (c.id) cardIds.add(c.id);
+const archiveDir = path.join(CONTENT, 'knowledge', 'out-of-scope');
+if (fs.existsSync(archiveDir)) {
+  for (const f of fs.readdirSync(archiveDir).filter(x => x.endsWith('.json'))) {
+    for (const c of (readJson(path.join(archiveDir, f)).cards || [])) if (c.id) cardIds.add(c.id);
+  }
+}
 const figureIds = new Set((readJson(path.join(CONTENT, 'knowledge', 'figures.json')).items || []).map(f => f.id).filter(Boolean));
 const methodIds = new Set();
 const methods = readJson(path.join(CONTENT, 'methods', 'registry.json'));

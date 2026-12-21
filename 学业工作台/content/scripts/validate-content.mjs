@@ -55,7 +55,35 @@ for (const c of unassigned.cards || []) {
   checkCard(c, c.s, 'unassigned');
   indexExpected.push({ id: c.id, bid: '', subject: c.s, board: c.board || '', title: c.disp_name || c.c, kind: c.kind || 'OK' });
 }
-counts.cardsTotal = cardCount + counts.unassigned;
+const archiveDir = path.join(content, 'knowledge/out-of-scope');
+const archivedIds = new Set();
+let archivedCount = 0;
+if (fs.existsSync(archiveDir)) {
+  for (const f of fs.readdirSync(archiveDir).filter(x => x.endsWith('.json')).sort()) {
+    const where = `knowledge/out-of-scope/${f}`;
+    let a;
+    try { a = read(`knowledge/out-of-scope/${f}`); } catch (e) { errors.push(`${where}: 无法解析 ${e.message}`); continue; }
+    if (a.schemaVersion !== 'content/v1' || a.kind !== 'knowledge-out-of-scope') errors.push(`${where}: schemaVersion/kind 非法`);
+    if (!Array.isArray(a.cards)) { errors.push(`${where}: cards 不是数组`); continue; }
+    if (a.count !== a.cards.length) errors.push(`${where}: count ${a.count} != ${a.cards.length}`);
+    const { contentHash, ...payload } = a;
+    if (contentHash !== hash(payload)) errors.push(`${where}: contentHash mismatch`);
+    const byBoard = {};
+    for (const c of a.cards) {
+      if (!c.id) errors.push(`${where}: card without id`);
+      if (cardIds.has(c.id) || archivedIds.has(c.id)) errors.push(`${where}: duplicate card id ${c.id}`);
+      if (!c.archivedFrom) errors.push(`${where}: ${c.id} 缺少 archivedFrom`);
+      archivedIds.add(c.id);
+      if (c.archivedFrom) byBoard[c.archivedFrom] = (byBoard[c.archivedFrom] || 0) + 1;
+      archivedCount++;
+    }
+    const got = Object.fromEntries(Object.entries(a.byBoard || {}).sort(([x], [y]) => x.localeCompare(y)));
+    const exp = Object.fromEntries(Object.entries(byBoard).sort(([x], [y]) => x.localeCompare(y)));
+    if (JSON.stringify(got) !== JSON.stringify(exp)) errors.push(`${where}: byBoard 与卡片不一致`);
+  }
+}
+counts.cardsOutOfScope = archivedCount;
+counts.cardsTotal = cardCount + counts.unassigned + archivedCount;
 
 const cardIndex = read('knowledge/card-index.json');
 if (cardIndex.count !== indexExpected.length) errors.push(`card-index count ${cardIndex.count} != ${indexExpected.length}`);

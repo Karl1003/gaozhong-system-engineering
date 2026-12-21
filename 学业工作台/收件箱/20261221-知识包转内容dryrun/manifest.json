@@ -1,0 +1,46 @@
+{
+  "title": "课堂知识包转内容转换器 dry-run",
+  "created": "2026-12-21",
+  "target": "content",
+  "source": "主线助手（只读试跑）",
+  "summary": "对 7 个课堂知识包做只读转换预演并落位正式试跑脚本 content/scripts/knowledge-pack-intake.mjs：51 概念候选卡（目标 WL-B01/SW-B01，无 id/标题冲突）；7 张方法卡字段结构与 registry 不一致；26 道例题均不满足 quiz 契约；22 张表格均不满足 buildTable 契约；生物被动运输 2 道例题无图属预期。未改 content 内容/题库，未提交 git。",
+  "target_note": "只读试跑产物，位于收件箱；正式写入 content 的 --apply 需用户确认板块归属与方法 schema 后再做。",
+  "files": [
+    {
+      "path": "dry_run.py",
+      "kind": "script"
+    },
+    {
+      "path": "dry-run-result.json",
+      "kind": "data"
+    },
+    {
+      "path": "dry-run-report.md",
+      "kind": "report"
+    },
+    {
+      "path": "staging-candidates.json",
+      "kind": "data",
+      "producer": "content/scripts/knowledge-pack-intake.mjs --stage"
+    }
+  ],
+  "related": [
+    "E:\\高中系统工程\\学业工作台\\盘点\\信息处理现状基线-20261221.md",
+    "E:\\高中系统工程\\学业工作台\\工作台账\\未完成.md"
+  ],
+  "verified": [
+    "dry_run.py EXIT=0",
+    "7 packs / 51 concepts / 22 tables / 26 examples / 7 methods",
+    "concept id_collision=0 title_collision_on_board=0",
+    "method id_collision=0",
+    "quiz_eligible=0 build_table_eligible=0",
+    "example_images_missing=2（EX-20261220-SW-09、EX-20261220-SW-10，生物被动运输无画面）"
+  ],
+  "next": [
+    "用户确认概念卡目标板块与 id/disp 规则",
+    "用户确认 methods schema 扩展或 v2 兼容层",
+    "批准后再做 --apply 转换器写入 content 并刷新 manifest"
+  ],
+  "status": "已接入",
+  "manifest_updated": "2026-12-21"
+}

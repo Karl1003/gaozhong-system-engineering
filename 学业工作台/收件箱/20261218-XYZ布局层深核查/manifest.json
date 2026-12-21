@@ -1,0 +1,25 @@
+{
+  "title": "X/Y/Z 布局核查与三维层深优化包",
+  "created": "2026-12-18",
+  "target": "app",
+  "source": "人机连接线（会话 38460478996214530）",
+  "summary": "静态核查主布局横向栅格、纵向吸顶、叠放层级与三维层深；识别右栏吸顶覆盖、栅格重复规则、三维错层作用范围、双基底深度分流等问题，并给出建议样式。",
+  "files": [
+    "README.md",
+    "证据-XYZ布局层深.json",
+    "manifest.json",
+    "proposed-source/styles/layout-depth.css"
+  ],
+  "merge": [
+    "主线验收后先恢复 .right 吸顶定位，复核三栏纵向起点与滚动容器",
+    "确认 .g4 调用意图，统一无右栏栅格与移动端导航列数规则",
+    "冷光核三维错层限定门厅与总览卡片墙；苏维埃波保持二维硬边平面",
+    "拖拽重排期间取消卡片悬停抬升，保留拖拽轮廓提示",
+    "并入样式前在真实浏览器复核双基底、断点、触屏、长文本/表格/题库页与内嵌 iframe"
+  ],
+  "verified": "证据 JSON/manifest 解析通过；建议 CSS 括号平衡 32/32；视差变量写入 0 处；临时副本 check-motion PASS、check-bases PASS、check-contrast 20/20 PASS。未运行全量构建与 check-all，未做浏览器截图和真机实测。",
+  "constraint": "本包未改主线应用；未部署；未处理手机版专项改动；未新增素材或音效；基线 4.17.0-M5D87。",
+  "status": "待验收",
+  "status_raw": "待主线验收并库",
+  "manifest_updated": "2026-12-21"
+}

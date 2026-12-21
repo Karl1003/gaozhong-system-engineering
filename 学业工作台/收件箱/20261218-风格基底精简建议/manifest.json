@@ -1,0 +1,22 @@
+{
+  "title": "风格基底精简建议：6 套平行材质收口到 3–4 套现役",
+  "created": "2026-12-18",
+  "target": "app",
+  "source": "人机连接线（会话 38460478996214530）",
+  "summary": "评估现役六套材质基底的维护负担与场景不可替代性。推荐方案 A：保留 coldlight/paper/ledger/glass 四套现役，归档 kraft/soviet；极简方案 B：只保留 coldlight/paper/ledger，glass 一并归档。AI 原生保留为骨架开关，不并入材质基底；Claude/DeepSeek/GPT/Gemini 仅为 AI 配色组。",
+  "files": [
+    "README.md",
+    "证据-基底分层评估.json",
+    "manifest.json"
+  ],
+  "merge": [
+    "主线决定采用方案 A 或方案 B 后，再在 bases.js 增加 active/archived 状态并调整设置网格展示",
+    "归档基底先隐藏出设置网格，保留旧存储兼容与休眠样式；观察真实使用后再清理 CSS 与登记册",
+    "并库后跑 node scripts/check-bases.mjs 与全量 check-all.ps1，在设置面板核对现役/归档/AI 配色组分层"
+  ],
+  "verified": "只读核对 bases.js、settings.js、bases.css、style-registry.json、风格契约.md；记录 bases.css 选择器出现次数：coldlight 34、paper 13、soviet 7、glass 8、ledger 14、kraft 15；legacy AI 配色 claude/deepseek/gpt 各 2、gemini 7、ainative 2。本机 check-bases.mjs PASS。未读取真实保存基底分布，未浏览器逐项截图，未跑全量闸门。",
+  "constraint": "本包未改应用源码；不删除归档基底 CSS；不把 AI 原生并入材质基底；不部署、不处理手机版；基线 4.17.0-M5D87。",
+  "status": "待验收",
+  "status_raw": "待主线验收并库",
+  "manifest_updated": "2026-12-21"
+}

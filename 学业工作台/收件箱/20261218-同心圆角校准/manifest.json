@@ -1,0 +1,30 @@
+{
+  "title": "同心圆角校准：内圆角 = 外圆角 − 边距（页面板补丁 + 规范）",
+  "created": "2026-12-18",
+  "target": "app",
+  "source": "人机连接线（会话 38460478996214530）",
+  "summary": "按用户硬规则“内圆角 = 外圆角 − 边距”校准页面板与直接主容器：depth.css 的 .page 原为 calc(var(--radius)+6px)、padding 16px、border 1px，与内层 12px 主容器不满足公式；补丁改为 --wb-page-pad 16px（手机 12px）并令外圈 = calc(var(--radius) + var(--wb-page-pad) + 1px)（默认 29px），同时将贴合 .page 内容边的主容器统一为 var(--radius)（12px），29 − 17 = 12 严格成立；设置 radius=8 时自动联动为外 25、内 8。附同心圆角规范与建议并入风格契约的条款，13 个视图直接子元素与 4 种基底组合实测通过。",
+  "files": [
+    "同心圆角补丁.diff",
+    "同心圆角规范.md",
+    "证据-圆角计算值-radius12.json",
+    "证据-圆角计算值-radius8.json",
+    "证据-各视图直接子元素圆角.json",
+    "截图/01-补丁前-总览.png",
+    "截图/02-补丁后-总览.png",
+    "截图/03-补丁后-题库.png",
+    "截图/04-补丁后-解行相应.png",
+    "README.md",
+    "manifest.json"
+  ],
+  "merge": [
+    "审阅 同心圆角补丁.diff，合入 应用/styles/depth.css（与动效补丁.diff 的 depth.css 改动位于不同节，按上下文对齐）",
+    "可选：把 同心圆角规范.md 第六节并入 应用/docs/风格契约.md",
+    "跑 pwsh scripts\\check-all.ps1、node scripts\\check-motion.mjs；强刷后核对总览外框与内部卡片同心"
+  ],
+  "verified": "临时副本 app-final + 无头 Edge 1280×860 实测：radius=12 时 .page 29px、padding 16px、border 1px、直接主容器 12px（29−17=12），coldlight/paper/glass 等 4 组基底组合一致；radius=8 时 .page 25px、主容器 8px（25−17=8）；13 个视图（today/progress/methods/practice/periodic/knowledge/figures/topic/board/toolbox/build/status/map）的 .page 直接圆角子元素全部为 12px；补丁 git apply --check 通过；截图 4 张。未跑完整 build-all/check-all（副本缺兄弟目录），未测手机真机与浅色主题截图。",
+  "constraint": "本包仅改临时副本，原 应用/ 未改；只改 styles/depth.css，不碰 --r/--radius 定义与设置逻辑；不强制更深层按钮/胶囊/选项等独立控件圆角；不改 content/、本地AGENTS/、工具链/、法/；未部署；基线 4.17.0-M5D87。",
+  "status": "待验收",
+  "status_raw": "待主线验收并库",
+  "manifest_updated": "2026-12-21"
+}

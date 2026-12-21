@@ -1,0 +1,28 @@
+{
+  "title": "真实设备互联层 v1.0：快捷键小抄 + 右键菜单 + 练习/卡片键盘",
+  "created": "2026-12-18",
+  "target": "app",
+  "source": "人机连接线（会话 38460478996214530）",
+  "summary": "新增独立脚本 device-input.js（v1.0.0，31,700 B），不改应用其它文件即可并入：顶栏 ⌨ 按钮与 ?/F1/Ctrl+/ 打开快捷键小抄（6 组 25 行）；Alt+1~6 页内导航、Alt+N 聚焦速记；练习页 1–4/A–D 选选项、Enter 提交/下一题、←/→ 切题、Shift+Enter 上一题，卡片页 1 记住了/2 没记住，课表标题 Enter 加课，Shift+F10 打开右键菜单；右键菜单覆盖今日任务、学习速记、课表、题库题目（含记到速记）、知识卡、站内链接；保留输入框/中文输入法/Shift+右键/侧键原生行为。承接场景提案 I-02 与 I-10。",
+  "files": [
+    "device-input.js",
+    "index-patch.md",
+    "README.md",
+    "manifest.json",
+    "测试-设备交互.json",
+    "截图/01-快捷键小抄.png",
+    "截图/02-右键菜单-任务.png",
+    "截图/03-右键菜单-题目.png",
+    "截图/04-题库键盘提示.png"
+  ],
+  "merge": [
+    "device-input.js → 应用/src/device-input.js（新增）",
+    "应用/index.html 末尾加一行 <script defer src=\"src/device-input.js?v=1.0.0\"></script>（v= 按主线缓存参数规则生成），详见 index-patch.md",
+    "强刷页面，跑 build-all.ps1 与 check-all.ps1；更新日志记「人机连接线并库：真实设备互联层 v1.0」"
+  ],
+  "verified": "无头 Edge 1280x860 + CDP 真实键鼠事件端到端 44/44 通过，pageErrors 0，consoleErrors 0：小抄键盘/按钮/遮罩开关、Ctrl+/ 捕获阶段不被搜索拦截；任务/速记/课表/题目/知识卡/链接右键菜单及动作生效、阻止原生；Shift+右键、输入框右键保留原生；Alt+1..6 导航、Alt+N 聚焦速记、Alt+3 知识页 12 个站内链接；#planTitle Enter 加课；速记 Enter 换行、Ctrl+Enter 保存；练习页 ←/→、1/b 选项、Enter 提交与下一题、Shift+Enter 上一题、记到速记写入 kind=wrong 与 SX 学科；卡片 1/2 盒位变化且提示不重复；截图 4 张。",
+  "constraint": "本包不改 应用/、content/、本地AGENTS/、工具链/；基线为主线 4.16.0-M5D86；样式全部走现有主题变量，未单独在浅色主题与手机端验证；未测 Firefox/Safari/macOS；未劫持鼠标侧键与中键（保留浏览器原生）；测试临时目录与进程已清理。",
+  "status": "待验收",
+  "status_raw": "待主线验收并库",
+  "manifest_updated": "2026-12-21"
+}

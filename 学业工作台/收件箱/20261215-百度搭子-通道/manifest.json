@@ -1,0 +1,15 @@
+{
+  "title": "百度搭子 DM 通道脚本",
+  "created": "2026-12-15",
+  "target": "build",
+  "status": "证据保留",
+  "source": "百度搭子",
+  "summary": "百度搭子私信轮询/推送脚本，当前未被应用运行链调用；保留作通道实现证据。",
+  "note": "历史过程证据，不并入产品。",
+  "files": [
+    "dm-poll.mjs",
+    "dm-push.mjs"
+  ],
+  "manifest_updated": "2026-12-21",
+  "status_raw": "过程证据"
+}

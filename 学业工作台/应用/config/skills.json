@@ -461,6 +461,19 @@
         "../盘点/工作流透明度.html",
         "../盘点/工作流透明度.md"
       ]
+    },
+    {
+      "id": "inbox.check",
+      "name": "收件箱状态机与淘汰巡检",
+      "kind": "gate",
+      "command": [
+        "node",
+        "scripts/inbox-check.mjs"
+      ],
+      "accept": "收件箱目录全部具备 manifest 且 status 属 5 态，FAIL 0；超期与大件仅 WARN",
+      "outputs": [
+        "../盘点/收件箱状态.json"
+      ]
     }
   ]
 }

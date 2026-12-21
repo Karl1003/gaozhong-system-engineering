@@ -1,0 +1,29 @@
+{
+  "title": "页内助手 v0.4：本机离线语音 + 三层降级 + 听到可改 + 一键回报",
+  "created": "2026-12-18",
+  "target": "app",
+  "source": "人机连接线（会话 38460478996214530）",
+  "summary": "按业界语音助手做法完善页内助手：本机 faster-whisper 离线语音优先（8090 /api/asr 常驻 worker）→ 浏览器语音 → 打字；点一下自动判停/按住说松手停/Esc 取消；转写可见可改可重说；最近重发与「返回」撤回；自检 10 项；失败归因环境/助手/网站并可一键回报。",
+  "files": [
+    "assistant.js",
+    "server/lib/asr.js",
+    "server/lib/asr_worker.py",
+    "server-patch.md",
+    "README.md",
+    "截图/01-助手面板-本机语音已就绪.png",
+    "截图/02-语音跳转-化学第三章第二节.png",
+    "截图/03-语音搜索-哪有离子反应.png",
+    "截图/04-语音自检-十项全过.png"
+  ],
+  "merge": [
+    "assistant.js → 应用/src/assistant.js（覆盖）",
+    "server/lib/asr.js → 工具链/巧传成范/server/lib/asr.js",
+    "server/lib/asr_worker.py → 工具链/巧传成范/server/lib/asr_worker.py",
+    "按 server-patch.md 在 工具链/巧传成范/server/server.js 追加 require/2 路由/2 handler"
+  ],
+  "verified": "无头 Edge 1280x820 + 假麦克风实测：打开化学第三章第二节→#map/HX/3/2（转写 2.15s）；哪有离子反应→知识卡 1 条（1.94s）；帮我检查一下→10 项自检全过（1.90s）；打开→返回 #today；8090 停掉时归因环境并可回报；误识别「他有离子反应」走输入框保留+重说；控制台异常 0。",
+  "constraint": "本包不改 应用/；依赖本机 D:\\Tools\\asr-venv 与 D:\\Tools\\models\\fw-small（已装）；未用真实麦克风/真人语音验证；未在原 server.js 上直接改，主线合并后跑 check-all 与 build-all。",
+  "status": "待验收",
+  "status_raw": "待主线验收并库",
+  "manifest_updated": "2026-12-21"
+}

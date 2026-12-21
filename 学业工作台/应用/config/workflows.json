@@ -238,11 +238,14 @@
     {
       "id": "data-health",
       "name": "数据体检与接入回归",
-      "description": "只读体检数据区 → 实验卡派生一致 → 知识包候选试跑 → 内容源校验；每一步都留运行记录并刷新透明度看板。",
+      "description": "只读体检数据区 → 收件箱状态机巡检 → 实验卡派生一致 → 知识包候选试跑 → 内容源校验；每一步都留运行记录并刷新透明度看板。",
       "failFast": true,
       "steps": [
         {
           "skill": "audit.data"
+        },
+        {
+          "skill": "inbox.check"
         },
         {
           "skill": "gate.labs"
@@ -280,6 +283,17 @@
       "steps": [
         {
           "skill": "report.transparency"
+        }
+      ]
+    },
+    {
+      "id": "inbox-check",
+      "name": "收件箱状态机巡检",
+      "description": "按《状态机与淘汰规则》校验收件箱 54 目录的 manifest 与 5 态，出超期/大件 WARN 并写盘点/收件箱状态.json；不改目录内容。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "inbox.check"
         }
       ]
     }

@@ -1,0 +1,24 @@
+{
+  "title": "苏维埃波文化母题补充：从构成主义到苏维埃文艺气质",
+  "created": "2026-12-18",
+  "target": "app",
+  "source": "人机连接线（会话 38460478996214530）",
+  "summary": "补充苏维埃波的文化情感与文艺作品气质：昂扬、朴素、团结、纪律、纪念性与劳动史诗感；定义红星、锤镰、麦穗、齿轮、红旗/行列等母题的含义、位置、尺寸、预算与组件细节。",
+  "files": [
+    "README.md",
+    "证据-母题补充.json",
+    "manifest.json",
+    "proposed-source/config/bases.js"
+  ],
+  "merge": [
+    "主线验收后更新 bases.js 的 soviet doctrine、spec 与 recipe 配方",
+    "母题优先用内联 SVG 符号，硬边平涂、2px 线宽、无圆角无渐变无阴影",
+    "按场景映射落到任务、方法、复习、进度、导航、空状态位置",
+    "母题只做历史海报视觉语言，不复刻具体作品或现实组织标识"
+  ],
+  "verified": "只读核对 bases.js、soviet.css、bases.css 与风格/排版规范；仓库未发现独立 SVG 母题资产。建议配置在临时副本跑 check-bases.mjs PASS，配方条目 25 条。浏览器截图、真机视觉复核与母题比例微调未完成。",
+  "constraint": "本包未改主线应用；不新增 SVG 资产；不部署；不处理手机版；基线 4.17.0-M5D87。",
+  "status": "待验收",
+  "status_raw": "待主线验收并库",
+  "manifest_updated": "2026-12-21"
+}

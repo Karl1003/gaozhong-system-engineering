@@ -1,0 +1,25 @@
+{
+  "title": "双基底残留样式核查包",
+  "created": "2026-12-18",
+  "target": "app",
+  "source": "人机连接线（会话 38460478996214530）",
+  "summary": "核查冷光核昼档令牌、苏维埃波夜间次级色、全局圆角覆盖、通用蓝紫/玻璃残留与硬编码分布，并给出令牌片段和候选清理样式。",
+  "files": [
+    "README.md",
+    "证据-残留样式核查.json",
+    "manifest.json",
+    "proposed-source/config/bases-token-overrides.css",
+    "proposed-source/styles/residual-cleanup.css"
+  ],
+  "merge": [
+    "先验收 bases-token-overrides.css 中的冷光核昼间与苏维埃波夜间令牌",
+    "residual-cleanup.css 需浏览器复核侧栏、卡片、英雄区、按钮、进度条后分批并库",
+    "苏维埃全局圆角规则优先落到显式组件，避免继续用全局 * 兜底",
+    "母题素材入库后再接入角标，不在 CSS 硬画复杂母题"
+  ],
+  "verified": "临时副本 check-contrast 20/20 PASS、check-bases PASS、check-motion PASS；证据 JSON/manifest 解析通过；两份候选 CSS 括号平衡。未运行全量构建与 check-all，未做浏览器截图和真机实测。",
+  "constraint": "本包未改主线应用；未部署；未处理手机版专项；未新增素材；基线 4.17.0-M5D87。",
+  "status": "待验收",
+  "status_raw": "待主线验收并库",
+  "manifest_updated": "2026-12-21"
+}

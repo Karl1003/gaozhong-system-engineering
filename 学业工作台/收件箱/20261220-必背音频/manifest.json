@@ -1,0 +1,30 @@
+{
+  "title": "必背音频原始素材（BGM 与音效）",
+  "created": "2026-12-20",
+  "target": "应用/assets/audio",
+  "status": "已接入",
+  "source": "音频素材采集",
+  "summary": "raw/ 含 4 首 BGM 与 8 个音效原始文件；已接入应用音频库并登记许可，保留原件用于追溯。",
+  "note": "活跃许可与生成链来源，保留。",
+  "files": [
+    "必背-英语-苏维埃波.png",
+    "必背-语文-轨道控制.png",
+    "说明.md",
+    "append-license.mjs",
+    "check-all-M5D124.log",
+    "smoke-recite-audio.mjs",
+    "raw/recite-coldlight-mark.wav",
+    "raw/recite-coldlight-open.wav",
+    "raw/recite-coldlight-page.wav",
+    "raw/recite-coldlight-read.wav",
+    "raw/recite-soviet-mark.wav",
+    "raw/recite-soviet-open.wav",
+    "raw/recite-soviet-page.wav",
+    "raw/recite-soviet-read.wav",
+    "raw/recite-yw-coldlight.m4a",
+    "raw/recite-yw-soviet.m4a",
+    "raw/recite-yy-coldlight.m4a",
+    "raw/recite-yy-soviet.m4a"
+  ],
+  "manifest_updated": "2026-12-21"
+}

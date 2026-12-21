@@ -1,7 +1,7 @@
 {
   "schema": "workbench/capability-registry/v1",
   "generated": "2026-12-21",
-  "version": "5.0.0-M5D152",
+  "version": "5.0.0-M5D155",
   "counts": {
     "modules": 19,
     "zones": 3,
@@ -11,14 +11,14 @@
     "styles": 23,
     "skins": 0,
     "sharedApis": 8,
-    "skills": 36,
+    "skills": 37,
     "projectSkills": 36,
-    "workflows": 15
+    "workflows": 16
   },
   "content": {
     "boards": 43,
     "sections": 52,
-    "cards": 1868,
+    "cards": 1919,
     "quiz": 1332,
     "quizQuarantined": 1123,
     "tables": 64,
@@ -697,6 +697,12 @@
       "name": "生成工作流透明度看板",
       "kind": "generate",
       "accept": "生成盘点/工作流透明度.html 与工作流透明度.md"
+    },
+    {
+      "id": "inbox.check",
+      "name": "收件箱状态机与淘汰巡检",
+      "kind": "gate",
+      "accept": "收件箱目录全部具备 manifest 且 status 属 5 态，FAIL 0；超期与大件仅 WARN"
     }
   ],
   "projectSkills": [
@@ -1004,6 +1010,7 @@
       "name": "数据体检与接入回归",
       "steps": [
         "audit.data",
+        "inbox.check",
         "gate.labs",
         "intake.knowledge",
         "gate.content"
@@ -1023,6 +1030,13 @@
       "name": "刷新透明度看板",
       "steps": [
         "report.transparency"
+      ]
+    },
+    {
+      "id": "inbox-check",
+      "name": "收件箱状态机巡检",
+      "steps": [
+        "inbox.check"
       ]
     }
   ]

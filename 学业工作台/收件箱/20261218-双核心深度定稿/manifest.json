@@ -1,0 +1,24 @@
+{
+  "title": "双核心深度定稿：冷光核 / 苏维埃波",
+  "created": "2026-12-18",
+  "target": "app",
+  "source": "人机连接线（会话 38460478996214530）",
+  "summary": "为 P1 双核心补齐令牌、字族、圆角、线宽、阴影、签名母题、组件表现、局部特征融合规则和验收清单。标出冷光昼档深底矛盾、苏维埃次级色偏差、字体别名重复、硬编码与 important 等待实现问题。",
+  "files": [
+    "README.md",
+    "证据-双核心定稿.json",
+    "manifest.json",
+    "proposed-source/config/bases.css"
+  ],
+  "merge": [
+    "主线验收后按 README 令牌表校准 coldlight/soviet 昼夜令牌",
+    "优先处理 C-01 冷光昼档深底矛盾与 C-02 苏维埃次级色偏差",
+    "局部特征继续复用核心令牌，不另起整套配色板",
+    "核心定稿后再同步登记册、文档与预览页旧口径"
+  ],
+  "verified": "当前基线 check-bases PASS、check-motion PASS、check-fx 14 PASS/0 FAIL、check-contrast 20/20 PASS、强调矩阵 144/144 ≥3:1。建议令牌在临时副本复验：昼档 tx3 初版不达标，已加深为 #526874，复验 20/20 PASS。浏览器截图未完成，原因是 Playwright 本机缺少 Chromium。",
+  "constraint": "本包未改主线应用；不触发归档基底物理删除；不部署；不处理手机版；基线 4.17.0-M5D87。",
+  "status": "待验收",
+  "status_raw": "待主线验收并库",
+  "manifest_updated": "2026-12-21"
+}

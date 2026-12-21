@@ -1,0 +1,22 @@
+{
+  "title": "基底保留与融合方案：双核心必保，特征拆池后再归档",
+  "created": "2026-12-18",
+  "target": "app",
+  "source": "人机连接线（会话 38460478996214530）",
+  "summary": "按用户优先级修订：冷光、苏维埃波为必保核心；牛皮作为复古/未来对照条件保留观察；纸、台账、自然先拆高价值特征再评估归档。推荐 P2 三核心：coldlight/soviet/kraft；P1 双核心与 P3 四核心作为成本与场景覆盖的备选。各基底特征应抽成令牌/模式/装饰件，融合到保留基底，不与原基底绑定去留。",
+  "files": [
+    "README.md",
+    "证据-保留融合评估.json",
+    "manifest.json"
+  ],
+  "merge": [
+    "主线确认采用 P1/P2/P3 后，再在 bases.js 增加 active/conditional/archived 状态并调整设置网格",
+    "先拆阅读排版、数据表格、柔感面板、复古印章便签等特征，再决定归档；归档基底保留旧值兼容",
+    "并库后跑 node scripts/check-bases.mjs 与全量 check-all.ps1，在设置面板核对核心、补位、待拆特征分层"
+  ],
+  "verified": "只读核对 bases.js、settings.js、bases.css、style-registry.json、风格契约.md；记录 CSS 选择器出现次数：coldlight 34、paper 13、soviet 7、glass 8、ledger 14、kraft 15。本机 check-bases.mjs PASS。未读取真实保存基底分布，未浏览器逐项截图，未跑全量闸门。",
+  "constraint": "本包未改应用源码；不删除归档基底 CSS；不把 AI 原生并入材质基底；不部署、不处理手机版；基线 4.17.0-M5D87。",
+  "status": "待验收",
+  "status_raw": "待主线验收并库",
+  "manifest_updated": "2026-12-21"
+}

@@ -1,0 +1,16 @@
+{
+  "title": "教材 Markdown OCR 与质量复核清单",
+  "created": "2026-12-18",
+  "target": "knowledge",
+  "source": "学业工作台/料/教材资产/markdown 全量只读审计",
+  "summary": "对 449 份教材 Markdown 按页锚只读审计，输出 8,185 条待人工复核问题（high 7,872 / medium 262 / low 51）：PUA 字形 7,818、疑似字体映射乱码 257、空页 48、语文脚注缺口 51、替换字符 6、仅图片页 5；另含按文件与页聚合的优先回看表。",
+  "files": [
+    "ocr-review.md",
+    "ocr-review.csv",
+    "ocr-review.json"
+  ],
+  "verified": "ocr_audit.py 只读运行，未修改原 Markdown 或 PDF；问题默认待人工复核，不猜符号/不补格；修复后需重跑审计与符号处理。",
+  "status": "待验收",
+  "status_raw": "待人工复核",
+  "manifest_updated": "2026-12-21"
+}

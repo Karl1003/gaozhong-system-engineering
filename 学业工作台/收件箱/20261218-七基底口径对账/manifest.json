@@ -1,0 +1,22 @@
+{
+  "title": "七基底口径对账：六项材质基底 + AI 原生骨架",
+  "created": "2026-12-18",
+  "target": "app",
+  "source": "人机连接线（会话 38460478996214530）",
+  "summary": "按用户清单核对七项外观基底：冷光=coldlight、纸=paper、苏埃波=soviet、牛皮=kraft、台帐=ledger、自然=glass、AI 原生=skel=ai（legacy base=ainative）。当前运行时已有六个材质基底加 AI 原生骨架；主要差异为口径分层、展示顺序、旧名/暂留状态与首帧 legacy 令牌。本包只给只读对账证据与文件级建议，未直接改应用。",
+  "files": [
+    "README.md",
+    "证据-七基底映射.json",
+    "manifest.json"
+  ],
+  "merge": [
+    "主线按 README D1–D5 收口 bases.js、settings.js、bases.css、style-registry.json、风格契约.md 与 check-bases.mjs 的口径",
+    "材质基底顺序建议为 coldlight/paper/soviet/kraft/ledger/glass；AI 原生保留在骨架层，不并入 WB_BASES",
+    "并库后跑 node scripts/check-bases.mjs 与全量 check-all.ps1，再在设置面板逐项核对七项外观基底"
+  ],
+  "verified": "只读核对 config/bases.js、config/settings.js、styles/bases.css、config/style-registry.json、docs/风格契约.md、index.html；本机 node scripts/check-bases.mjs PASS，输出 6 条材质基底（冷光核/纸/苏维埃波/自然/台账/牛皮）、24 条配方、自然改名 OK、令牌越权扫描 16 份 CSS。未在浏览器逐项切换七项基底截图，未跑 build-all.ps1/check-all.ps1。",
+  "constraint": "本包未改应用源码；不把 AI 四家配色计入材质基底；不删除 legacy ainative CSS 令牌；不部署、不处理手机版；基线 4.17.0-M5D87。",
+  "status": "待验收",
+  "status_raw": "待主线验收并库",
+  "manifest_updated": "2026-12-21"
+}

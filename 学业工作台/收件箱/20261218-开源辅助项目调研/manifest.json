@@ -1,0 +1,24 @@
+{
+  "title": "开源辅助项目调研包",
+  "created": "2026-12-18",
+  "target": "app",
+  "source": "人机连接线（会话 38460478996214530）",
+  "summary": "核对现有 vanilla JS/CSS/HTML 工程现状，检索并筛选检索、图标、Markdown、拖拽、图表、状态、令牌、离线缓存、可访问性与浏览器验收方向的开源项目，给出优先级、接入边界与暂缓原因。",
+  "files": [
+    "README.md",
+    "证据-开源候选调研.json",
+    "manifest.json"
+  ],
+  "merge": [
+    "P0 先落地 Playwright + axe-core 验收链路，不进入应用运行时",
+    "检索方向先评估 MiniSearch 与 Fuse.js 的字段分工；中文分词与别名口径需复用现有检索口径",
+    "图标在 Tabler 与 Lucide 之间二选一，按需内联 SVG，不全量打包",
+    "Markdown 展示必须搭配 DOMPurify；未净化 HTML 不插入页面",
+    "图表、状态、令牌构建、Workbox 与交互组件库均按真实需求后置评估"
+  ],
+  "verified": "证据 JSON 与 manifest 解析通过；候选条目 22 条。未安装候选依赖，未运行新增自动化脚本，未做浏览器/真机实测。",
+  "constraint": "本包未改主线应用；未部署；未处理手机版专项；未新增素材；基线 4.19.0-M5D89。",
+  "status": "待验收",
+  "status_raw": "待主线验收并库",
+  "manifest_updated": "2026-12-21"
+}

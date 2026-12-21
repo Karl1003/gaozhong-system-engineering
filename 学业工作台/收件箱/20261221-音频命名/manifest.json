@@ -1,0 +1,21 @@
+{
+  "title": "音频命名与试听脚本",
+  "created": "2026-12-21",
+  "target": "应用/assets/audio",
+  "status": "已接入",
+  "source": "音频线",
+  "summary": "音频总表、重命名脚本、试听黑板与 smoke 测试脚本；应用音频命名改动过程证据。",
+  "note": "保留脚本与总表作追溯。",
+  "files": [
+    "check-all-M5D126.log",
+    "check-all-M5D132.log",
+    "rename-audio.mjs",
+    "smoke-audio-names.mjs",
+    "smoke-sfx-board.mjs",
+    "设置声音-新命名-轨道控制.png",
+    "设置声音-音效试听黑板.png",
+    "音频总表.md"
+  ],
+  "manifest_updated": "2026-12-21",
+  "status_raw": "已完成"
+}

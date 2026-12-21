@@ -1,0 +1,25 @@
+{
+  "title": "音效与 BGM 使用方案包",
+  "created": "2026-12-18",
+  "target": "app",
+  "source": "人机连接线（会话 38460478996214530）",
+  "summary": "把朗读/跟读、短 UI 提示音、BGM 分成三层，给出事件映射、曲目场景、音量闪避、静音降级、加载策略与资产登记边界。",
+  "files": [
+    "README.md",
+    "证据-音效BGM方案核查.json",
+    "manifest.json",
+    "proposed-source/config/sound-policy.json"
+  ],
+  "merge": [
+    "先导入并核验素材授权、响度、循环点与试听结果，再接入播放引擎",
+    "UI 提示音与 BGM 首发默认关闭；BGM 独立开关，必须由用户手势触发",
+    "朗读音频优先级最高；BGM 与 UI 音效必须按规则闪避",
+    "march2.ogg 只做结算短片段，禁循环、禁与朗读同放、减弱动效禁用",
+    "FLAC 转 OGG/AAC 后再进网页资产，并登记原始素材与 web 转码版本"
+  ],
+  "verified": "证据 JSON、manifest 与 sound-policy.json 解析通过；本地仅发现 denggao.mp3 朗读样例，未发现目标 UI/BGM 素材；未接入播放代码，未做浏览器与真机音频实测。",
+  "constraint": "本包未改主线应用；未部署；未处理手机版专项；未新增素材；基线 4.19.0-M5D89。",
+  "status": "待验收",
+  "status_raw": "待主线验收并库",
+  "manifest_updated": "2026-12-21"
+}

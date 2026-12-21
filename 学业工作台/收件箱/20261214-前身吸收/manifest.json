@@ -13,5 +13,7 @@
   ],
   "verified": "2026-12-14 本机只读扫描实测：知识库 index.html 3,939 行 / 10,121,542 B，D.cards 1,901、D.boards 43、D.terms 616、D.quiz 970、D.visual_models 80（A24/B17/C39）、CLUES 1,138；工具箱 site index.html 3,365 行，JS 25 个，content.json 16 工具登记；AI 主题全景 2,462 行 / 482,718 B，99 标题，词典 DATA 12 模块 370 条，PRICES 9 模型，SCENES 7 场景。主表行数与各前身行数由校验脚本复核。",
   "constraint": "未修改 应用\\ 下任何文件，未复制前身全文进收件箱，未跑构建，未提交 git、未推送；改动建议交由主线裁决执行。",
-  "status": "待主线裁决"
+  "status": "待验收",
+  "status_raw": "待主线裁决",
+  "manifest_updated": "2026-12-21"
 }

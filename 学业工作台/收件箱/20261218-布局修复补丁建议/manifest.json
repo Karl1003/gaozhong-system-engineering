@@ -1,0 +1,25 @@
+{
+  "title": "布局修复补丁建议包",
+  "created": "2026-12-18",
+  "target": "app",
+  "source": "人机连接线（会话 38460478996214530）",
+  "summary": "针对右栏吸顶、g4 全局覆盖、无右栏栅格重复口径、冷光/苏维埃深度分流等问题形成根因补丁建议与覆盖样式。",
+  "files": [
+    "README.md",
+    "证据-布局修复补丁.json",
+    "manifest.json",
+    "proposed-source/styles/layout-depth.css",
+    "proposed-source/patches/layout-root-fixes.diff"
+  ],
+  "merge": [
+    "主线验收后先并 root-fixes.diff：恢复右栏 sticky、删除 g4 全局三列覆盖、清理无右栏单列重复口径",
+    "1380px 断点与苏维埃二维/拖拽/降级规则由 layout-depth.css 接入对应样式层",
+    "冷光三维仅限门厅与总览卡片墙；苏维埃波保持硬边二维",
+    "并库后跑 build-all.ps1、check-all.ps1，并做双基底浏览器截图复核"
+  ],
+  "verified": "临时副本 check-motion PASS、check-bases PASS、check-contrast 20/20 PASS；证据 JSON/manifest 解析通过；skill-packager 全量校验 PASS 31/0。未运行全量构建与 check-all，未做浏览器截图和真机实测。",
+  "constraint": "本包未改主线应用；未部署；未处理手机版专项；未新增素材或音效；基线 4.17.0-M5D87。",
+  "status": "待验收",
+  "status_raw": "待主线验收并库",
+  "manifest_updated": "2026-12-21"
+}

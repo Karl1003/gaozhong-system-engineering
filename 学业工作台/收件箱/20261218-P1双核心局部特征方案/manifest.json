@@ -1,0 +1,22 @@
+{
+  "title": "P1 双核心方案：冷光/苏维埃波现役，台账与纸特征局部保留",
+  "created": "2026-12-18",
+  "target": "app",
+  "source": "人机连接线（会话 38460478996214530）",
+  "summary": "按用户决策采用 P1 双核心：coldlight/soviet 为现役完整基底；paper/ledger 整套归档但阅读与表格特征局部保留；glass/kraft 归档且暂不迁局部特征。台账特征挂到真实表格、数据面板和数字块；纸阅读特征挂到必背篇目与长文阅读容器。归档按先移出网格、观察兼容、最后物理清理的顺序推进。",
+  "files": [
+    "README.md",
+    "证据-P1局部特征.json",
+    "manifest.json"
+  ],
+  "merge": [
+    "主线确认后在 bases.js 标记 core/archived，设置网格只展示 coldlight/soviet",
+    "先把台账表格特征和纸阅读特征拆成局部类，挂到证据 JSON 列出的表格与阅读容器",
+    "兼容观察一个周期后，再删除归档基底 CSS、登记册条目和文档旧行；旧 AI 配色令牌另作遗留清理"
+  ],
+  "verified": "只读核对 subview.js、progress.js、topic.js、subject.js、app.js 与 bases/app-inline/increments 样式；定位表格目标 .sv-table/#progress table/.tp-matrix/.logic-table，阅读目标 .recite-page/.bibei-section/.reading。本机 check-bases.mjs PASS。未读取真实保存基底分布，未浏览器逐项截图，未跑全量闸门。",
+  "constraint": "本包未改应用源码；不立即物理删除归档基底 CSS；不把 AI 原生并入材质基底；不部署、不处理手机版；基线 4.17.0-M5D87。",
+  "status": "待验收",
+  "status_raw": "待主线验收并库",
+  "manifest_updated": "2026-12-21"
+}

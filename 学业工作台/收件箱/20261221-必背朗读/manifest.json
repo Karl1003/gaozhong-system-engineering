@@ -1,0 +1,33 @@
+{
+  "title": "必背朗读原始音频与文本",
+  "created": "2026-12-21",
+  "target": "应用/assets/audio",
+  "status": "已接入",
+  "source": "朗读生成链",
+  "summary": "raw/ 为 16 篇必背朗读原始音频，text/ 为对应文本；音频已接入应用 assets/audio，原始音频作为生成链来源保留，不再重复归档。",
+  "note": "活跃生成链来源，保留原始音频；如需淘汰先核对 LICENSE.json 的 source_raw。",
+  "files": [
+    "说明.md",
+    "raw/01-沁园春·长沙.mp3",
+    "raw/02-短歌行.wav",
+    "raw/03-归园田居（其一）.wav",
+    "raw/04-梦游天姥吟留别.wav",
+    "raw/05-登高.wav",
+    "raw/06-琵琶行（并序）.mp3",
+    "raw/07-念奴娇·赤壁怀古.wav",
+    "raw/08-永遇乐·京口北固亭怀古.wav",
+    "raw/09-声声慢.wav",
+    "raw/10-劝学（节选）.mp3",
+    "raw/11-师说.mp3",
+    "raw/12-赤壁赋.wav",
+    "raw/13-静女.wav",
+    "raw/14-涉江采芙蓉.wav",
+    "raw/15-虞美人.wav",
+    "raw/16-鹊桥仙.wav",
+    "text/pipaxing.txt",
+    "text/qinyuanchun.txt",
+    "text/quanxue.txt",
+    "text/shishuo.txt"
+  ],
+  "manifest_updated": "2026-12-21"
+}

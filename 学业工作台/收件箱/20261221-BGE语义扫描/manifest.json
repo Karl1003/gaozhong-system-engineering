@@ -1,0 +1,28 @@
+{
+  "title": "BGE 语义扫描与重复卡核验",
+  "created": "2026-12-21",
+  "target": "content/knowledge",
+  "status": "已接入",
+  "source": "内容线",
+  "summary": "BGE 语义相似卡扫描、候选清单与核验修复记录；向量缓存 vectors-bge-small.json 已于 2026-12-21 清理，可由 scan-bge.mjs 重建，保留报告、候选与脚本。",
+  "note": "已完成任务，向量缓存可重建，报告/候选保留。",
+  "files": [
+    "核验与修复清单.md",
+    "扫描报告.md",
+    "analyze-candidates.mjs",
+    "check-all-概念修复.log",
+    "contrast-card-candidates.json",
+    "duplicate-card-candidates.json",
+    "fix-unassigned-reasons.mjs",
+    "payload-diff.mjs",
+    "related-card-all.json",
+    "related-card-candidates.json",
+    "restore-sx147-sync.mjs",
+    "scan-bge.mjs",
+    "scan-summary.json",
+    "scan.log",
+    "synonym-term-candidates.json"
+  ],
+  "manifest_updated": "2026-12-21",
+  "status_raw": "已完成"
+}

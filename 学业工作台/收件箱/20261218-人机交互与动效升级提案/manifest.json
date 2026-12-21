@@ -1,0 +1,29 @@
+{
+  "title": "人机交互与动效升级提案：动效热修 v1 + 前端界面与后端服务建议",
+  "created": "2026-12-18",
+  "target": "app",
+  "source": "人机连接线（会话 38460478996214530）",
+  "summary": "基线 4.17.0-M5D87 实测发现 5 类动效问题：同视图操作重播整页进场并丢焦点、光标拖尾不随动效开关/减弱动效停止、抽屉与题库判定缺反馈且 toast 无读屏语义、关键帧分散重复且机检漏拦、smooth 滚动未降级。已在临时副本应用并实测一套 8 文件补丁（diff 交付，原应用未改）：勾任务进场动画 20→0、焦点保留原按钮、减弱动效下光标非透明像素 2986→0、抽屉/题库判定获得编排、toast 补 role=status；check-motion PASS。另给出 10 条前端场景建议（继续上次、撤销 toast、题号网格、首访提示、动效预设与光标开关、背诵模式、周报下一步、版式精修、无障碍焦点、首屏拆包）与 6 条后端本机服务建议（一键回报落盘、localStorage 快照、静态压缩缓存、语音错误分层、SW 隔离 /api、本机健康摘要），以及动效第二阶段路线与机检补强。",
+  "files": [
+    "动效补丁.diff",
+    "depth-第15节增补.css",
+    "证据-动效基线.json",
+    "证据-动效补丁后.json",
+    "截图/01-补丁后-总览.png",
+    "截图/02-补丁后-题库判定.png",
+    "README.md",
+    "manifest.json"
+  ],
+  "merge": [
+    "审阅 动效补丁.diff，按文件合入 应用/：src/app.js、src/actions.js、src/modules/practice.js、src/modules/cursor-fx.js、styles/depth.css、styles/app-inline.css、styles/increments.css、config/settings.js",
+    "若只需 CSS 部分，可将 depth-第15节增补.css 内容追加到 styles/depth.css 末尾，其余按 diff 合入",
+    "合并后跑 pwsh scripts\\build-all.ps1、pwsh scripts\\check-all.ps1、node scripts\\check-motion.mjs",
+    "手动验收五件事（勾任务不重播/焦点保留、切页进场保留、关动效无光标拖尾、减弱动效无滑动、题库判定淡入）",
+    "与 20261218-真实设备互联 包无文件冲突，可同批或分批并库"
+  ],
+  "verified": "无头 Edge 1280×860 + CDP 真实鼠标事件，对 4.17.0-M5D87 原版与补丁副本同探针实测：原版勾任务 runningCount=36（含 wbPageIn1/wbBlockIn3/wbCardIn8/wbNodeIn4/rise-in4）且 activeTag=BODY；补丁后 runningCount=22（仅颜色/阴影/位移过渡与门厅装饰，进场编排 0）、activeTag=BUTTON 且 data-action=toggle-task；路由 #progress 进场动画保留且约 1 秒后 view-enter 摘除；抽屉正常 wbScrimIn+wbDrawerIn、减弱动效均 none；题库判定 wbVerdictIn、解析 wbDetailIn；光标 motion off / reduced 时 nonzeroAlpha 0/0 且 host 隐藏；toast role=status、aria-live=polite；depth.css 的 wbBlockIn 重复消除；补丁副本 node scripts/check-motion.mjs PASS；两张补丁后截图。未在副本跑完整 build-all/check-all（副本缺兄弟目录），未测浅色主题/真机掉帧/Firefox/Safari/手机端。",
+  "constraint": "本包不改 应用/、content/、本地AGENTS/、工具链/、法/；补丁仅在 D:\\Temp\\wb-fx\\app-patched 副本应用并验证；基线版本 4.17.0-M5D87；未自动部署；后端建议未实施；临时目录与端口释放情况见交付说明。",
+  "status": "待验收",
+  "status_raw": "待主线验收并库",
+  "manifest_updated": "2026-12-21"
+}

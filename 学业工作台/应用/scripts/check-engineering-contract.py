@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -182,6 +183,25 @@ def main() -> int:
     if not (APP / "zones" / "lab" / "LICENSE").exists():
         lab_bad.append("zones/lab/LICENSE")
     ok(not lab_bad, "实验室与模型静态资源与许可可定位", "; ".join(lab_bad))
+
+    zone_bad = []
+    zone_refs = 0
+    for src_file in sorted((APP / "src").rglob("*.js")):
+        for ref in re.findall(r"zones/[A-Za-z0-9_\-./\u4e00-\u9fff]+\.html", read(src_file)):
+            zone_refs += 1
+            if not (APP / ref).exists():
+                zone_bad.append(f"{src_file.relative_to(APP)}->{ref}")
+    ok(not zone_bad, "模块内嵌静态页引用均可定位", f"N={zone_refs}; " + "; ".join(zone_bad[:5]))
+
+    project = ROOT.parent
+    skills_dir = project / "本地AGENTS" / ".skills"
+    packs_path = project / "本地AGENTS" / "skill-packs.json"
+    if skills_dir.exists() and packs_path.exists():
+        real_skills = {p.name for p in skills_dir.iterdir() if p.is_dir() and not p.name.startswith(".")}
+        packs = json.loads(read(packs_path)).get("packs", [])
+        packed_skills = {s for pk in packs for s in pk.get("skills", [])}
+        ok(not (real_skills - packed_skills), "项目技能均已归入分包", ",".join(sorted(real_skills - packed_skills)))
+        ok(not (packed_skills - real_skills), "技能分包条目均存在", ",".join(sorted(packed_skills - real_skills)))
 
     print(f"学业工作台工程契约检查 | version={version} | 模块={len(modules)}")
     for p in PASSES:

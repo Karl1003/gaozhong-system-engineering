@@ -1,6 +1,6 @@
 {
   "schema": "workbench/gate-catalog/v1",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "note": "22 项全量闸门的唯一目录；构建期只实测非递归且快的项目，其余由 check-all.ps1 顺序跑完。",
   "gates": [
     {
@@ -19,7 +19,7 @@
       "id": "contract",
       "name": "模块契约",
       "cmd": "python scripts/check-engineering-contract.py",
-      "purpose": "每个模块 source/style/data/acceptance 齐全且文件存在"
+      "purpose": "每个模块 source/style/data/acceptance 齐全且文件存在；模块内嵌静态页引用与项目技能分包可定位"
     },
     {
       "id": "paths",

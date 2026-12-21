@@ -510,15 +510,15 @@
       baseDocHtml(DRAFT.base) +
       row('明暗', '与顶栏 ☾/☀ 同一套状态：在这里改，顶栏图标立刻跟着变；选「自动」时按 19:00–7:00 判夜。',
         seg('theme', [['auto', '自动'], ['day', '昼'], ['night', '夜']])) +
-      row('柔光护眼', '只压亮部、网格与四周光晕，不改色相。「标准」对比最清，「柔和」为默认，「深柔」适合长时间或夜间阅读。',
+      row('柔光护眼', '只压亮部、网格与四周光晕，不改色相。「标准」为上一轮柔和观感，「柔和」为默认并再压一档，「深柔」薄纱最厚，适合长时间或夜间阅读。三档的辅助文字均由运行时钳制在 ≥4.5:1。',
         seg('eye', [['std', '标准'], ['soft', '柔和'], ['deep', '深柔']])) +
-      row('正文字体', '自托管 woff2，断网也能显示一致；中文按区段分片，缺字回退系统栈。',
+      row('正文字体', '自托管 woff2，断网也能显示一致；中文按区段分片，缺字回退系统栈。正文默认 500 字重、小字 550，柔光下更清楚。',
         seg('fontBody', FONTS.body)) +
       row('标题字体', '只作用于标题与眉标。', seg('fontDisplay', FONTS.display)) +
       row('等宽字体', '代码、公式、数字表用这一档。', seg('fontMono', FONTS.mono)) +
       row('壁纸', '只做背景，不压正文；透明度 4%–30%。',
         '<input type="text" id="wbWallpaper" placeholder="图片地址或本地路径，留空关闭" style="min-width:260px">') +
-      row('壁纸透明度', '默认 14%。',
+      row('壁纸透明度', '默认 14%。壁纸会自动降低亮度与饱和度并叠一层主题中性遮罩，避免干扰正文。',
         '<input type="range" id="wbWpOp" min="4" max="30" step="1"><span id="wbWpOpVal" style="font:11px var(--mono,monospace);color:var(--tx3)"></span>')
     ) +
     pane('reading',

@@ -2,7 +2,7 @@
 window.WB_ENGINEERING =
 {
   "generatedAt": "2026-12-21",
-  "version": "5.0.0-M5D138",
+  "version": "5.0.0-M5D141",
   "gates": [
     {
       "id": "generated",
@@ -22,8 +22,8 @@ window.WB_ENGINEERING =
       "id": "contract",
       "name": "模块契约",
       "cmd": "python scripts/check-engineering-contract.py",
-      "purpose": "每个模块 source/style/data/acceptance 齐全且文件存在",
-      "pass": 68,
+      "purpose": "每个模块 source/style/data/acceptance 齐全且文件存在；模块内嵌静态页引用与项目技能分包可定位",
+      "pass": 71,
       "fail": 0,
       "ok": true
     },
@@ -33,7 +33,7 @@ window.WB_ENGINEERING =
       "cmd": "node scripts/check-paths.mjs",
       "purpose": "代码与页面无盘符绝对路径、无退场路径",
       "fail": 0,
-      "warn": 117,
+      "warn": 118,
       "ok": true
     },
     {

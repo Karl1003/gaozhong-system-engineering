@@ -12,6 +12,7 @@
   };
 
   let root = null;
+  const PORTAL = 'zones/lab/演示总台.html';
   const DESC = {
     'lab-catalog': '100 张实验卡与器材药品检索',
     'lab-phy': '斜面、弹簧、平抛、电路交互台',
@@ -39,13 +40,13 @@
     const help = tools.map(function (t) { return `${t.title}：${DESC[t.id] || t.desc || '工作台内直接打开'}`; }).join('；');
     return `<section class="page labkit-page">
       <div class="card labkit-bar">
-        <div class="labkit-bar-lead"><span class="pill teal">${tools.length} 个入口</span><b>实验室与模型</b><span class="labkit-sub" data-ex>点入口直达单个实验台；下方为实验室总台。</span></div>
+        <div class="labkit-bar-lead"><span class="pill teal">${tools.length} 个入口</span><b>实验室与模型</b><span class="labkit-sub" data-ex>点入口直达单个演示台；下方为演示总台。</span></div>
         <div class="labkit-quick-row">${quick || '<span class="footnote">实验室入口尚未登记</span>'}</div>
-        <div class="labkit-bar-acts"><a class="btn ghost small" href="#toolbox">← 巧传成范</a><a class="btn ghost small" href="zones/lab/实验室总台.html" target="_blank" rel="noopener">新窗口 ↗</a></div>
+        <div class="labkit-bar-acts"><a class="btn ghost small" href="#toolbox">← 巧传成范</a><a class="btn ghost small" href="${PORTAL}" target="_blank" rel="noopener">新窗口 ↗</a></div>
       </div>
-      <p class="labkit-help" data-ex>${esc(help)}。实验目录可检索上百张实验卡与器材药品；物理实验台含斜面、弹簧、平抛与电路交互；化学实验台含气体制取、溶液配制、滴定与天平；生物实验台含显微镜结构与高倍镜操作；模型台含分子模型、反应式与元素周期表。每个入口对应一个独立实验台，点开后可返回本页切换；实验卡适合查器材与步骤，交互台适合演示变量变化，模型台适合观察分子与反应式对应关系。物理、化学、生物交互实验台与实验目录、模型工具接入同一条工具链：从学科页、专题页或本页进入，都在工作台内打开，运行回执回到巧传成范。实验室开源包随应用分发，许可与来源保留在 zones/lab/LICENSE 与 zones/lab/README.md；若嵌入页没有加载，可点“新窗口 ↗”单独打开总台。</p>
+      <p class="labkit-help" data-ex>${esc(help)}。实验目录可检索上百张实验卡与器材药品；物理演示含斜面、弹簧、平抛与电路交互；化学演示含气体制取、溶液配制、滴定与天平；生物演示含显微镜结构与高倍镜操作；模型演示含分子模型、反应式与元素周期表。每个入口对应一个独立演示台，点开后可返回本页切换；实验卡适合查器材与步骤，交互台适合演示变量变化，模型台适合观察分子与反应式对应关系。物理、化学、生物交互演示台与实验目录、模型工具接入同一条工具链：从学科页、专题页或本页进入，都在工作台内打开，运行回执回到巧传成范。实验室开源包随应用分发，许可与来源保留在 zones/lab/LICENSE 与 zones/lab/README.md；若嵌入页没有加载，可点“新窗口 ↗”单独打开总台。</p>
       <div class="tool-embed lab-embed lab-embed-main">
-        <iframe src="zones/lab/实验室总台.html?embed=1" title="高中虚拟实验室 · 总台" loading="eager" allow="clipboard-read; clipboard-write"></iframe>
+        <iframe src="${PORTAL}?embed=1" title="高中虚拟演示 · 总台" loading="eager" allow="clipboard-read; clipboard-write"></iframe>
       </div>
     </section>`;
   }

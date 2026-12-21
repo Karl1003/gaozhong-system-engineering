@@ -78,7 +78,7 @@ pwsh scripts\check-all.ps1                                             # 全量�
 
 ```powershell
 pwsh scripts\build-all.ps1 -VerifyIdempotent
-pwsh scripts\check-all.ps1              # 现行 21 项，末行 FAIL 0 才可交付
+pwsh scripts\check-all.ps1              # 项数以末行输出为准，末行 FAIL 0 才可交付
 ```
 
 `scripts\build-web.ps1` 仅在用户明确要求部署导出包时运行，不自动部署。

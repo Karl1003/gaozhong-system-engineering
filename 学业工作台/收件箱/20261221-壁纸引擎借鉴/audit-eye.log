@@ -1,0 +1,13 @@
+coldlight day std tx2=#2b4a53 tx3=#36545c panel=#e9f0f1 min=6.10 PASS
+coldlight day soft tx2=#29474f tx3=#335159 panel=#e9f0f1 min=6.39 PASS
+coldlight day deep tx2=#27444c tx3=#304d55 panel=#e9f0f1 min=6.79 PASS
+coldlight night std tx2=#a8c2c5 tx3=#88a5a9 panel=#0a1b23 min=6.70 PASS
+coldlight night soft tx2=#a8c2c5 tx3=#88a5a9 panel=#0c1e27 min=6.50 PASS
+coldlight night deep tx2=#a8c2c5 tx3=#88a5a9 panel=#0e232d min=6.17 PASS
+soviet day std tx2=#332c25 tx3=#4e463c panel=#e7dbc3 min=6.20 PASS
+soviet day soft tx2=#332c25 tx3=#4e463c panel=#e0d4ba min=5.73 PASS
+soviet day deep tx2=#332c25 tx3=#4e463c panel=#d9ccb0 min=5.33 PASS
+soviet night std tx2=#d6c9b3 tx3=#b9ad9a panel=#191613 min=8.16 PASS
+soviet night soft tx2=#d6c9b3 tx3=#b9ad9a panel=#151210 min=8.44 PASS
+soviet night deep tx2=#d6c9b3 tx3=#b9ad9a panel=#12100e min=8.59 PASS
+AUDIT rows=12 FAIL=0

@@ -626,17 +626,17 @@ html[data-base="soviet"][data-theme="night"] :is(.card, .panel, .method-card) {
   background-size: 13px 15px, auto;
 }
 /* ============================================================
-   2026-12-21 M5D138 三档柔光护眼（外观 → 柔光护眼：标准 / 柔和 / 深柔）
-   不做改色：只压亮面、霓虹、网格密度与四周光晕；默认「柔和」，深柔供长时间/夜间
+   2026-12-21 M5D139 柔光三档重排：标准＝上一版柔和 · 柔和＝上一版深柔 · 深柔＝加强薄纱
+   薄纱罩：平铺薄纱 + 三段式椭圆径向收光（中心清、过渡柔、四周收）
    ============================================================ */
 html[data-eye]::after {
   background:
-    radial-gradient(ellipse at 50% 44%, transparent 0 56%, var(--eye-edge, transparent) 100%),
+    radial-gradient(ellipse at 50% 46%, transparent 0 44%, color-mix(in srgb, var(--eye-edge) 45%, transparent) 72%, var(--eye-edge) 100%),
     linear-gradient(180deg, var(--eye-veil, transparent), var(--eye-veil, transparent));
 }
 
-/* 轨道控制 · 柔和（默认） */
-html[data-base="coldlight"][data-theme="day"][data-eye="soft"] {
+/* 轨道控制 · 标准（原柔和） */
+[data-base="coldlight"][data-theme="day"][data-eye="std"] {
   --cl-deck-a:#b2c5ca; --cl-deck-b:#9cb3b9;
   --cl-plate-a:#d7e4e6; --cl-plate-b:#c7d9dc; --cl-plate-c:#b7ccd1;
   --cl-well-a:#cddfe2; --cl-well-b:#bed2d7;
@@ -647,7 +647,7 @@ html[data-base="coldlight"][data-theme="day"][data-eye="soft"] {
   --cl-bevel-hi:rgba(238,248,248,.36); --cl-rivet-hi:rgba(230,246,246,.28);
   --eye-veil:rgba(188,202,204,.20); --eye-edge:rgba(98,120,126,.16);
 }
-html[data-base="coldlight"][data-theme="night"][data-eye="soft"] {
+[data-base="coldlight"][data-theme="night"][data-eye="std"] {
   --bg:#050f16; --panel:#0a1b23; --tx:#dcebe9; --tx2:#92acaf; --tx3:#7e989c;
   --cl-deck-a:#081720; --cl-deck-b:#050f16;
   --cl-plate-a:#0e232d; --cl-plate-b:#0a1b24; --cl-plate-c:#06131b;
@@ -658,8 +658,8 @@ html[data-base="coldlight"][data-theme="night"][data-eye="soft"] {
   --eye-veil:rgba(3,10,14,.12); --eye-edge:rgba(0,0,0,.34);
 }
 
-/* 轨道控制 · 深柔 */
-html[data-base="coldlight"][data-theme="day"][data-eye="deep"] {
+/* 轨道控制 · 柔和（原深柔） */
+[data-base="coldlight"][data-theme="day"][data-eye="soft"] {
   --cl-deck-a:#a8bbc1; --cl-deck-b:#92aab0;
   --cl-plate-a:#cfdee1; --cl-plate-b:#c0d3d7; --cl-plate-c:#b1c7cd;
   --cl-well-a:#c5d8dc; --cl-well-b:#b6cbd0;
@@ -669,7 +669,7 @@ html[data-base="coldlight"][data-theme="day"][data-eye="deep"] {
   --cl-bevel-hi:rgba(236,246,246,.26); --cl-rivet-hi:rgba(226,242,242,.20);
   --eye-veil:rgba(182,197,199,.27); --eye-edge:rgba(82,104,110,.22);
 }
-html[data-base="coldlight"][data-theme="night"][data-eye="deep"] {
+[data-base="coldlight"][data-theme="night"][data-eye="soft"] {
   --bg:#07141c; --panel:#0c1e27; --tx:#d2e2e0; --tx2:#8da7aa; --tx3:#7a9498;
   --cl-deck-a:#0a1b25; --cl-deck-b:#06131b;
   --cl-plate-a:#102630; --cl-plate-b:#0c1e28; --cl-plate-c:#08161e;
@@ -680,22 +680,101 @@ html[data-base="coldlight"][data-theme="night"][data-eye="deep"] {
   --eye-veil:rgba(3,10,14,.18); --eye-edge:rgba(0,0,0,.46);
 }
 
-/* 苏维埃波 · 柔和（默认） */
-html[data-base="soviet"][data-theme="day"][data-eye="soft"] {
+/* 轨道控制 · 深柔（加强薄纱） */
+[data-base="coldlight"][data-theme="day"][data-eye="deep"] {
+  --cl-deck-a:#9cb0b6; --cl-deck-b:#869fa5;
+  --cl-plate-a:#c6d6da; --cl-plate-b:#b8ccd1; --cl-plate-c:#aac1c7;
+  --cl-well-a:#bdd1d6; --cl-well-b:#afc5cb;
+  --cl-glow:#076e66; --cl-neon:#0b877b; --cl-glow-2:#23598c;
+  --cl-amber:#8e652b; --cl-steel:#215675;
+  --cl-grid-major:rgba(10,110,104,.10); --cl-grid-minor:rgba(10,110,104,.045);
+  --cl-line-soft:rgba(16,44,51,.08);
+  --cl-bevel-hi:rgba(232,244,244,.18); --cl-rivet-hi:rgba(222,240,240,.14);
+  --eye-veil:rgba(176,192,194,.34); --eye-edge:rgba(66,88,94,.28);
+}
+[data-base="coldlight"][data-theme="night"][data-eye="deep"] {
+  --bg:#091821; --panel:#0e232d; --tx:#c9d9d7; --tx2:#86a0a3; --tx3:#738d91;
+  --cl-deck-a:#0b202a; --cl-deck-b:#07161e;
+  --cl-plate-a:#122b36; --cl-plate-b:#0e222c; --cl-plate-c:#0a1922;
+  --cl-well-a:#102631; --cl-well-b:#0b1d26;
+  --cl-glow:#28b5a2; --cl-neon:#48c4b8; --cl-glow-2:#548fc4;
+  --cl-grid-major:rgba(61,242,212,.07); --cl-grid-minor:rgba(61,242,212,.03);
+  --cl-line-soft:rgba(61,242,212,.06);
+  --eye-veil:rgba(4,10,14,.16); --eye-edge:rgba(0,0,0,.55);
+}
+
+/* 苏维埃波 · 标准（原柔和） */
+[data-base="soviet"][data-theme="day"][data-eye="std"] {
   --bg:#dfd2b8; --panel:#e7dbc3; --mut:#d3c3a5; --sv-gold:#c99d49;
   --eye-veil:rgba(180,166,140,.22); --eye-edge:rgba(108,82,46,.18);
 }
-html[data-base="soviet"][data-theme="night"][data-eye="soft"] {
+[data-base="soviet"][data-theme="night"][data-eye="std"] {
   --bg:#120f0d; --panel:#191613; --tx:#e0d5bf; --tx2:#b9ac96; --tx3:#9a8e7b; --sv-gold:#c99d4d;
   --eye-veil:rgba(8,6,5,.16); --eye-edge:rgba(0,0,0,.34);
 }
 
-/* 苏维埃波 · 深柔 */
-html[data-base="soviet"][data-theme="day"][data-eye="deep"] {
+/* 苏维埃波 · 柔和（原深柔） */
+[data-base="soviet"][data-theme="day"][data-eye="soft"] {
   --bg:#d8caaf; --panel:#e0d4ba; --mut:#cbbb9b; --sv-gold:#bf923f;
   --eye-veil:rgba(172,156,128,.28); --eye-edge:rgba(92,68,36,.24);
 }
-html[data-base="soviet"][data-theme="night"][data-eye="deep"] {
+[data-base="soviet"][data-theme="night"][data-eye="soft"] {
   --bg:#0f0d0b; --panel:#151210; --tx:#d5c9b2; --tx2:#ada08b; --tx3:#918574; --sv-gold:#bd9244;
   --eye-veil:rgba(8,6,5,.22); --eye-edge:rgba(0,0,0,.46);
 }
+
+/* 苏维埃波 · 深柔（加强薄纱） */
+[data-base="soviet"][data-theme="day"][data-eye="deep"] {
+  --bg:#d1c3a6; --panel:#d9ccb0; --mut:#c4b392; --sv-gold:#b58939; --tx:#201810; --line:#241b13; --acc:#8f2c20;
+  --eye-veil:rgba(164,148,120,.36); --eye-edge:rgba(76,55,28,.32);
+}
+[data-base="soviet"][data-theme="night"][data-eye="deep"] {
+  --bg:#0d0b09; --panel:#12100e; --tx:#cdc0a8; --tx2:#a39681; --tx3:#8a7f70; --sv-gold:#b0853d;
+  --eye-veil:rgba(8,6,5,.28); --eye-edge:rgba(0,0,0,.55);
+}
+/* ============================================================
+   2026-12-21 M5D140 借鉴 DSH 壁纸引擎（elysia395/dsh-wallpaper-engine）的可读性做法
+   ① 可读性地板：浅色灰阶压深、夜间灰阶提亮，tx2/tx3 在薄纱面板上保持 ≥4.5:1
+   ② 边框对比提升（edgeCompat）：低对比柔光下结构线/输入槽仍然看得见
+   ③ 壁纸模式：壁纸层降低亮度与饱和 + 主题中性遮罩 scrim，防止自定义壁纸干扰正文
+   ============================================================ */
+[data-base="coldlight"][data-theme="day"][data-eye="std"] { --tx:#0c2027; --tx2:#2b4a53; --tx3:#36545c; --cl-line:#234d59; --cl-rivet:#1d3d45; }
+[data-base="coldlight"][data-theme="day"][data-eye="soft"] { --tx:#0c2027; --tx2:#29474f; --tx3:#335159; --cl-line:#214a55; --cl-rivet:#1c3b43; }
+[data-base="coldlight"][data-theme="day"][data-eye="deep"] { --tx:#0b1e25; --tx2:#27444c; --tx3:#304d55; --cl-line:#1f4651; --cl-rivet:#1b3941; }
+[data-base="coldlight"][data-theme="night"][data-eye="std"] { --tx2:#9bb4b7; --tx3:#89a3a7; --cl-line:#2f5d6b; --cl-rivet:#7ab2b7; }
+[data-base="coldlight"][data-theme="night"][data-eye="soft"] { --tx2:#96b0b3; --tx3:#85a0a4; --cl-line:#32616f; --cl-rivet:#7fb8bd; }
+[data-base="coldlight"][data-theme="night"][data-eye="deep"] { --tx2:#93adb0; --tx3:#879fa3; --cl-line:#356675; --cl-rivet:#84bdc2; }
+
+[data-base="soviet"][data-theme="day"][data-eye="std"] { --tx2:#453b2f; --tx3:#53493c; }
+[data-base="soviet"][data-theme="day"][data-eye="soft"] { --tx2:#43392d; --tx3:#51473a; }
+[data-base="soviet"][data-theme="day"][data-eye="deep"] { --tx:#1f170f; --tx2:#40362b; --tx3:#4d4337; --line:#241b13; }
+[data-base="soviet"][data-theme="night"][data-eye="std"] { --tx2:#c3b6a1; --tx3:#aa9d8a; --line:#564a3c; }
+[data-base="soviet"][data-theme="night"][data-eye="soft"] { --tx2:#c0b39e; --tx3:#a69986; --line:#5c4f41; }
+[data-base="soviet"][data-theme="night"][data-eye="deep"] { --tx:#d2c5ae; --tx2:#bcaf9a; --tx3:#a29582; --line:#625546; }
+
+/* 壁纸模式（body.wp）：背景柔化 + 主题中性 scrim，只压壁纸不压正文 */
+[data-base="coldlight"][data-theme="day"] { --wp-scrim:rgba(198,212,214,.24); }
+[data-base="coldlight"][data-theme="night"] { --wp-scrim:rgba(3,9,13,.46); }
+[data-base="soviet"][data-theme="day"] { --wp-scrim:rgba(226,211,184,.30); }
+[data-base="soviet"][data-theme="night"] { --wp-scrim:rgba(9,7,5,.52); }
+[data-base="coldlight"][data-theme="day"] body.wp::before,
+[data-base="soviet"][data-theme="day"] body.wp::before { filter:brightness(.93) saturate(.82); }
+[data-base="coldlight"][data-theme="night"] body.wp::before,
+[data-base="soviet"][data-theme="night"] body.wp::before { filter:brightness(.72) saturate(.78); }
+[data-base="coldlight"] body.wp::after,
+[data-base="soviet"] body.wp::after {
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:var(--wp-scrim, transparent);
+}
+/* ============================================================
+   2026-12-21 M5D141 字体加显试验（护眼）
+   思源黑体为 400–700 变量字重：正文由 400 抬到 500，小字/标签抬到 550，
+   粗体抬到 650；不加大字号、不加描边、不加阴影，先验证字重能否让柔光下更省眼。
+   ============================================================ */
+body { font-weight: 500; }
+.app, #view { font-weight: 500; letter-spacing: .003em; }
+#view :where(p, li, td, dd, dt, blockquote) { font-weight: 500; }
+#view :where(small, .meta, .footnote, .kicker, .pill, .rd-btn, .chip, .pr-tag, .pr-source-meta, .pr-note, .tp-row-k, .tp-item-k, .sv-tag, .foot) { font-weight: 550; }
+.rail :where(nav a, button, .rail-sec, .rail-group) { font-weight: 550; }
+.topbar :where(button, input, .crumb b) { font-weight: 550; }
+b, strong, th { font-weight: 650; }

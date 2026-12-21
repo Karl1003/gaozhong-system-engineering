@@ -913,6 +913,24 @@
     return fallback;
   })();
   function saveFocusNotes(){ try{ localStorage.setItem('labFocusNotes',JSON.stringify(focusNotes)); }catch(err){} }
+  var focusNoteOpen=(function(){
+    try{
+      var raw=JSON.parse(localStorage.getItem('labFocusOpenNotes')||'null');
+      if(Array.isArray(raw)) return raw.filter(function(id){ return FOCUS_NOTE_DEFS.some(function(d){ return d.id===id; }); });
+    }catch(err){}
+    return focusNotes.length?[focusNotes[0]]:['step'];
+  })();
+  function saveFocusNoteOpen(){ try{ localStorage.setItem('labFocusOpenNotes',JSON.stringify(focusNoteOpen)); }catch(err){} }
+  function toggleFocusNoteOpen(id){
+    var idx=focusNoteOpen.indexOf(id), open=idx<0;
+    if(open) focusNoteOpen.push(id); else focusNoteOpen.splice(idx,1);
+    saveFocusNoteOpen();
+    var section=focusEl?focusEl.querySelector('.fs-note[data-note="'+id+'"]'):null;
+    if(!section) return;
+    section.classList.toggle('collapsed',!open);
+    var btn=section.querySelector('.fs-note-fold');
+    if(btn){ btn.setAttribute('aria-expanded',open?'true':'false'); btn.title=open?'收起便签':'展开便签'; btn.textContent=open?'▾':'▸'; }
+  }
   function fsClip(s,n){ s=String(s==null?'':s); return s.length>n?s.slice(0,n).replace(/[，。；、\s]+$/,'')+'…':s; }
   function fsList(arr,max){
     arr=Array.isArray(arr)?arr:(arr?[arr]:[]);
@@ -994,8 +1012,11 @@
     var html='';
     FOCUS_NOTE_DEFS.forEach(function(d){
       if(focusNotes.indexOf(d.id)<0) return;
-      html+='<section class="fs-note fs-note-'+d.id+'" data-note="'+d.id+'" aria-label="'+esc(d.label)+'">'+
-        '<header class="fs-note-head"><span class="fs-note-tag">'+esc(d.en)+'</span><b>'+esc(d.label)+'</b>'+
+      var open=focusNoteOpen.indexOf(d.id)>=0;
+      html+='<section class="fs-note fs-note-'+d.id+(open?'':' collapsed')+'" data-note="'+d.id+'" aria-label="'+esc(d.label)+'">'+
+        '<header class="fs-note-head" data-fs-fold="'+d.id+'">'+
+        '<button type="button" class="fs-note-fold" data-fs-fold="'+d.id+'" aria-expanded="'+(open?'true':'false')+'" title="'+(open?'收起便签':'展开便签')+'">'+(open?'▾':'▸')+'</button>'+
+        '<span class="fs-note-tag">'+esc(d.en)+'</span><b>'+esc(d.label)+'</b>'+
         '<button type="button" class="fs-note-open" data-fs-open="'+(d.id==='step'?'steps':d.id)+'" title="在实验信息中查看完整内容">全部 ↗</button></header>'+
         '<div class="fs-note-body">'+focusNoteBody(d.id,key,data)+'</div></section>';
     });
@@ -1023,11 +1044,13 @@
     if(idx>=0){
       if(focusNotes.length<=1){ toast('至少保留 1 张便签'); return; }
       focusNotes.splice(idx,1);
+      var oi=focusNoteOpen.indexOf(id); if(oi>=0) focusNoteOpen.splice(oi,1);
     } else {
       if(focusNotes.length>=6){ toast('最多同时贴 6 张便签，先收一张再加'); return; }
       focusNotes.push(id);
+      if(focusNoteOpen.indexOf(id)<0) focusNoteOpen.push(id);
     }
-    saveFocusNotes(); renderFocusChrome();
+    saveFocusNotes(); saveFocusNoteOpen(); renderFocusChrome();
   }
   function toggleFocusNotes(force){
     focusNotesOpen=typeof force==='boolean'?force:!focusNotesOpen;
@@ -1065,7 +1088,7 @@
           '<div class="fs-caption"><span>悬停 / 点击画面上的小圆点看器材标注 · 双击画面打开细节放大 · 右上「操作台」调参数</span><span class="fs-keys">F 退出 · N 便签墙 · C 操作台</span></div>'+
         '</section>'+
         '<aside class="fs-notes" id="fsNotes" aria-label="多板块便签墙">'+
-          '<div class="fs-notes-head"><b>📌 多板块便签墙</b><span>点选板块增删 · 自动记住</span></div>'+
+          '<div class="fs-notes-head"><b>📌 多板块便签墙</b><span title="点板块增删 · 点卡片折叠展开 · 自动记住">点板块增删 · 可折叠</span></div>'+
           '<div class="fs-pins" id="fsPins"></div>'+
           '<div class="fs-notes-list" id="fsNotesList"></div>'+
         '</aside>'+
@@ -1085,7 +1108,8 @@
     focusEl.addEventListener('click',function(e){
       var pin=e.target.closest('[data-fs-pin]'); if(pin){ toggleFocusPin(pin.dataset.fsPin); return; }
       var op=e.target.closest('[data-fs-op]'); if(op){ focusStepOp(op.dataset.fsOp); return; }
-      var open=e.target.closest('[data-fs-open]'); if(open){ openExam(open.dataset.fsOpen); }
+      var open=e.target.closest('[data-fs-open]'); if(open){ openExam(open.dataset.fsOpen); return; }
+      var fold=e.target.closest('[data-fs-fold]'); if(fold){ toggleFocusNoteOpen(fold.dataset.fsFold); }
     });
     return focusEl;
   }

@@ -97,7 +97,9 @@
 #view .own-lv,
 #view .own-count,
 #view .knx-cat-ch-head span,
+#view .tri-link-btn,
 #view .tri-link-btn b,
+#view .topic-inline-card em,
 #view .tri-tag,
 #view .tri-desc,
 #view .knx-rel span,
@@ -235,3 +237,8 @@
 #view .tp-tool-dot {
   line-height: 1.4;
 }
+.checkin-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin:8px 0}
+.checkin-bar .checkin-input{flex:1 1 260px;min-width:0;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--tx);font-size:13px}
+.checkin-bar .checkin-input:focus{outline:none;border-color:var(--teal)}
+.checkin-bar .btn{border-radius:6px;flex:none}
+.checkin-bar .footnote{margin:0;font-size:12px;color:var(--tx2)}

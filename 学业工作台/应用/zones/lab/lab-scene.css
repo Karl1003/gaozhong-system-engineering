@@ -98,10 +98,10 @@ html[data-base="soviet"] .hot .hot-tip{border-width:2px;box-shadow:none}
 .coach-dock{
   position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:55;
   display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
+  width:max-content;max-width:calc(100vw - 24px);
   padding:8px 12px;border-radius:16px;border:1px solid rgba(63,182,168,.28);
   background:rgba(13,19,27,.94);backdrop-filter:blur(14px);
   box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.03) inset;
-  max-width:calc(100vw - 24px);
 }
 .coach-dock .cd-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(63,182,168,.15);flex:none}
 .coach-dock .cd-name{font-size:12px;color:#9fb0c4;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:4px}
@@ -402,16 +402,21 @@ body.focus-open{padding-right:0!important;overflow:hidden}
 .fs-note-extension{border-left-color:var(--teal)}
 .fs-note-points{border-left-color:var(--amber)}
 .fs-note-traps{border-left-color:var(--red)}
-.fs-note-head{display:flex;align-items:center;gap:6px;margin-bottom:5px;min-width:0}
+.fs-note-head{display:flex;align-items:center;gap:6px;margin-bottom:5px;min-width:0;cursor:pointer}
+.fs-note-fold{flex:none;border:0;background:transparent;color:var(--muted);font:700 11px var(--mono);line-height:1;padding:2px 1px;border-radius:3px;cursor:pointer}
+.fs-note-fold:hover{color:var(--acc)}
+.fs-note-fold:focus-visible{outline:none;box-shadow:var(--focus)}
 .fs-note-tag{flex:none;font:700 9.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .fs-note-head b{font-size:12.5px;color:var(--text);white-space:nowrap}
+.fs-note.collapsed .fs-note-head{margin-bottom:0}
+.fs-note.collapsed .fs-note-body{max-height:0;opacity:0;padding-top:0;padding-bottom:0;margin:0}
 .fs-note-open{
   margin-left:auto;flex:none;border:0;background:transparent;color:var(--acc2);
   font-size:11px;padding:2px 3px;cursor:pointer;border-radius:var(--r-soft);
 }
 .fs-note-open:hover{color:var(--acc);text-decoration:underline}
 .fs-note-open:focus-visible{outline:none;box-shadow:var(--focus)}
-.fs-note-body{font-size:12px;line-height:1.66;color:var(--text)}
+.fs-note-body{font-size:12px;line-height:1.66;color:var(--text);max-height:1400px;overflow:hidden;opacity:1;transition:max-height .22s ease,opacity .16s ease}
 .fs-note-body ul{margin:0;padding-left:16px}
 .fs-note-body li{margin:0 0 3px}
 .fs-note-body p{margin:0 0 4px}
@@ -479,6 +484,7 @@ html[data-base="soviet"] .fs-expr{border-width:2px}
   .fs-notes{border-left:0;border-top:1px solid var(--line)}
   .fs-notes-list{flex-direction:row;align-items:flex-start;overflow-x:auto;overflow-y:hidden}
   .fs-note{flex:0 0 min(300px,78vw)}
+  .fs-note.collapsed{flex:0 0 auto;min-width:168px}
 }
 @media(max-width:720px){
   body{padding-bottom:108px}

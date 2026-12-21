@@ -262,6 +262,18 @@ function handleAction(el){
     else toast(`已按课表加入 ${added} 项今日任务`);
     return;
   }
+  if (action === 'checkin-submit') {
+    const LS = WB.learningState;
+    if (!LS || typeof LS.checkin !== 'function') { toast('学习进度模块还没加载（请刷新页面）'); return; }
+    const wrap = el.closest('[data-checkin-wrap]') || document;
+    const input = wrap.querySelector('.checkin-input');
+    const raw = (input?.value || '').trim();
+    const res = LS.checkin(raw);
+    if (!res || !res.ok) return toast('没记上，请再试一次');
+    render();
+    toast('已打卡：' + (LS.SUBJECT_NAMES[res.subject] || '') + ' · ' + res.pos + (res.marked ? '（今日课表已勾完成）' : ''));
+    return;
+  }
   if (action === 'plan-from-week') {
     const LS = WB.learningState;
     if (!LS) { toast('学习进度模块还没加载（请刷新页面）'); return; }

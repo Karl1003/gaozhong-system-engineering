@@ -147,7 +147,7 @@ const rootSummary = {
   logical_mb: mb(inventory.reduce((a, f) => a + f.size, 0)),
   physical_mb: mb(statsFor(ROOT).physical_bytes),
   hardlinked_files: statsFor(ROOT).hardlinked_files,
-  hardlink_saved_mb: mb(statsFor(ROOT).hardlinked_bytes - (statsFor(ROOT).physical_bytes - (statsFor(ROOT).bytes - statsFor(ROOT).hardlinked_bytes))),
+  hardlink_saved_mb: mb(statsFor(ROOT).bytes - statsFor(ROOT).physical_bytes),
   scanned_at: new Date(now).toISOString(),
   skipped: ['.git（单列）', 'node_modules（统计口径跳过）'],
 };
@@ -156,6 +156,8 @@ const brokenLinks = links.filter((l) => l.broken);
 const linkSummary = {
   total: links.length,
   broken: brokenLinks.length,
+  broken_active: brokenLinks.filter((l) => !l.path.startsWith('归档/')).length,
+  broken_archive: brokenLinks.filter((l) => l.path.startsWith('归档/')).length,
   items: links.slice(0, 80),
 };
 
@@ -463,6 +465,29 @@ try {
   contentManifest = { schema: m.schema || '', updated: m.updated || m.generated || '', keys: Object.keys(m) };
 } catch {}
 
+function readEdgeHash(f, headLen, tailLen = 0) {
+  let fd;
+  try {
+    fd = fs.openSync(f.p, 'r');
+    const h = crypto.createHash('sha256');
+    h.update(String(f.size));
+    const head = Buffer.alloc(Math.min(headLen, f.size));
+    fs.readSync(fd, head, 0, head.length, 0);
+    h.update(head);
+    if (tailLen > 0 && f.size > head.length) {
+      const tlen = Math.min(tailLen, f.size - head.length);
+      const tail = Buffer.alloc(tlen);
+      fs.readSync(fd, tail, 0, tlen, f.size - tlen);
+      h.update(tail);
+    }
+    return h.digest('hex');
+  } catch {
+    return '';
+  } finally {
+    if (fd !== undefined) try { fs.closeSync(fd); } catch {}
+  }
+}
+
 function fileFingerprint(f) {
   if (f.size <= 8 * 1024 * 1024) {
     try {
@@ -471,30 +496,24 @@ function fileFingerprint(f) {
       return '';
     }
   }
-  let fd;
-  try {
-    fd = fs.openSync(f.p, 'r');
-    const len = 1024 * 1024;
-    const head = Buffer.alloc(len);
-    const tail = Buffer.alloc(len);
-    fs.readSync(fd, head, 0, len, 0);
-    fs.readSync(fd, tail, 0, len, f.size - len);
-    return crypto.createHash('sha256').update(String(f.size)).update(head).update(tail).digest('hex');
-  } catch {
-    return '';
-  } finally {
-    if (fd !== undefined) try { fs.closeSync(fd); } catch {}
-  }
+  return readEdgeHash(f, 1024 * 1024, 1024 * 1024);
 }
 
 function hashDuplicates() {
+  const hashSkipPrefixes = ['数据收集/平台资源库/', '数据收集/Surfcore/'];
+  const skippedFiles = inventory.filter((f) => hashSkipPrefixes.some((p) => f.rel.startsWith(p)));
+  const skippedByPrefix = hashSkipPrefixes.map((prefix) => {
+    const rows = skippedFiles.filter((f) => f.rel.startsWith(prefix));
+    return { path: prefix.replace(/\/$/, ''), files: rows.length, mb: mb(rows.reduce((a, f) => a + f.size, 0)) };
+  });
+  const all = inventory.filter((f) => f.size >= 1024 && !hashSkipPrefixes.some((p) => f.rel.startsWith(p)));
   const bySize = new Map();
-  const all = inventory.filter((f) => f.size >= 1024);
   for (const f of all) {
     if (!bySize.has(f.size)) bySize.set(f.size, []);
     bySize.get(f.size).push(f);
   }
   const groups = [];
+  let quickCandidates = 0;
   let hashCandidates = 0;
   for (const [size, files] of bySize) {
     if (files.length < 2) continue;
@@ -505,33 +524,45 @@ function hashDuplicates() {
       byInode.get(key).push(f);
     }
     if (byInode.size < 2) continue;
-    hashCandidates += files.length;
-    const byFp = new Map();
+    quickCandidates += files.length;
+    const byQuick = new Map();
     for (const f of files) {
-      const fp = fileFingerprint(f);
-      if (!fp) continue;
-      if (!byFp.has(fp)) byFp.set(fp, []);
-      byFp.get(fp).push(f);
+      const q = size <= 64 * 1024 ? fileFingerprint(f) : readEdgeHash(f, 16 * 1024, 8 * 1024);
+      if (!q) continue;
+      if (!byQuick.has(q)) byQuick.set(q, []);
+      byQuick.get(q).push(f);
     }
-    for (const [, paths] of byFp) {
-      if (paths.length < 2) continue;
-      const inodeGroups = new Map();
-      for (const f of paths) {
-        const key = f.nlink > 1 && f.ino && f.ino !== '0' ? `${f.dev}:${f.ino}` : f.p;
-        if (!inodeGroups.has(key)) inodeGroups.set(key, []);
-        inodeGroups.get(key).push(f);
+    for (const [, quickPaths] of byQuick) {
+      if (quickPaths.length < 2) continue;
+      hashCandidates += quickPaths.length;
+      const byFp = new Map();
+      for (const f of quickPaths) {
+        const fp = fileFingerprint(f);
+        if (!fp) continue;
+        if (!byFp.has(fp)) byFp.set(fp, []);
+        byFp.get(fp).push(f);
       }
-      if (inodeGroups.size < 2) continue;
-      const rels = paths.map((f) => f.rel).sort();
-      const copies = inodeGroups.size;
-      const method = size > 8 * 1024 * 1024 ? '头尾1MB指纹（删除前需全量SHA256复核）' : 'SHA256全文';
-      let category = '跨区/其他重复';
-      if (rels.every((p) => p.includes('教材Markdown拆分-v1/'))) category = '教材双视图镜像（按教材/按类型）';
-      else if (rels.every((p) => p.includes('20261217-专题化内容架构/') && (p.includes('实验室开源包/') || p.includes('实验室原型/')))) category = '实验室原型与打包镜像';
-      else if (rels.every((p) => p.startsWith('学业工作台/收件箱/'))) category = '收件箱内重复';
-      else if (rels.every((p) => p.startsWith('归档/'))) category = '归档历史内重复';
-      else if (rels.every((p) => p.startsWith('数据收集/Surfcore/'))) category = 'Surfcore历史归档内重复';
-      groups.push({ size, copies, wasted_bytes: (copies - 1) * size, category, method, paths: rels });
+      for (const [, paths] of byFp) {
+        if (paths.length < 2) continue;
+        const inodeGroups = new Map();
+        for (const f of paths) {
+          const key = f.nlink > 1 && f.ino && f.ino !== '0' ? `${f.dev}:${f.ino}` : f.p;
+          if (!inodeGroups.has(key)) inodeGroups.set(key, []);
+          inodeGroups.get(key).push(f);
+        }
+        if (inodeGroups.size < 2) continue;
+        const rels = [...inodeGroups.values()].map((g) => g.map((x) => x.rel).sort()[0]).sort();
+        const copies = inodeGroups.size;
+        const method = size > 8 * 1024 * 1024 ? '头尾1MB指纹（删除前需全量SHA256复核）' : 'SHA256全文';
+        let category = '跨区/其他重复';
+        if (rels.every((p) => p.includes('教材Markdown拆分-v1/'))) category = '教材双视图镜像（按教材/按类型）';
+        else if (rels.every((p) => p.includes('20261217-专题化内容架构/') && (p.includes('实验室开源包/') || p.includes('实验室原型/')))) category = '实验室原型与打包镜像';
+        else if (rels.every((p) => p.includes('高中教材-AI阅读版-MD'))) category = '教材AI阅读版按页重复图（保留）';
+        else if (rels.every((p) => p.startsWith('学业工作台/收件箱/'))) category = '收件箱内重复';
+        else if (rels.every((p) => p.startsWith('归档/'))) category = '归档历史内重复';
+        else if (rels.some((p) => p.startsWith('归档/'))) category = '活跃区与归档重复（归档保留）';
+        groups.push({ size, copies, wasted_bytes: (copies - 1) * size, category, method, paths: rels });
+      }
     }
   }
   const byCategory = {};
@@ -543,13 +574,34 @@ function hashDuplicates() {
   }
   const actionable = groups.filter((g) => g.category === '收件箱内重复' || g.category === '跨区/其他重复');
   const actionableBytes = actionable.reduce((a, g) => a + g.wasted_bytes, 0);
+  const scopeKey = (p) => {
+    const parts = p.split('/');
+    if (parts[0] === '学业工作台' && parts[1] === '料') return parts.slice(0, 4).join('/');
+    if (parts[0] === '学业工作台') return parts.slice(0, 3).join('/');
+    if (parts[0] === '数据收集') return parts.slice(0, 3).join('/');
+    if (parts[0] === '本地工程总集') return parts.slice(0, 4).join('/');
+    if (parts[0] === '本地AGENTS') return parts.slice(0, 3).join('/');
+    return parts[0];
+  };
+  const patternMap = new Map();
+  for (const g of actionable) {
+    const keys = [...new Set(g.paths.map(scopeKey))].sort();
+    const key = keys.join(' ↔ ');
+    if (!patternMap.has(key)) patternMap.set(key, { pattern: key, groups: 0, wasted_bytes: 0, example: g.paths.slice(0, 2) });
+    const p = patternMap.get(key);
+    p.groups++;
+    p.wasted_bytes += g.wasted_bytes;
+  }
+  const patterns = [...patternMap.values()].sort((a, b) => b.wasted_bytes - a.wasted_bytes).map((p) => ({ ...p, wasted_mb: mb(p.wasted_bytes) }));
   const largeGroups = groups.filter((g) => g.size > 2 * 1024 * 1024);
   actionable.sort((a, b) => b.wasted_bytes - a.wasted_bytes || b.size - a.size);
   groups.sort((a, b) => b.wasted_bytes - a.wasted_bytes || b.size - a.size);
   const slim = (g) => ({ ...g, size_mb: mb(g.size), wasted_mb: mb(g.wasted_bytes), paths: g.paths.slice(0, 6), path_count: g.paths.length });
   return {
-    scope: '全工程（跳过 .git、node_modules；≤8MB 全文 SHA256，>8MB 头尾 1MB 指纹）',
+    scope: '全工程（跳过 .git、node_modules；不哈希平台资源库/Surfcore 快照；≤8MB 全文 SHA256，>8MB 头尾 1MB 指纹）；清理建议仅针对学习区，个人生活储备线只盘点不处理',
     scanned_files: all.length,
+    skipped_roots: skippedByPrefix,
+    quick_candidates: quickCandidates,
     hash_candidates: hashCandidates,
     groups: groups.length,
     duplicate_files: groups.reduce((a, g) => a + g.copies, 0),
@@ -558,6 +610,7 @@ function hashDuplicates() {
     beyond_2mb_mb: mb(largeGroups.reduce((a, g) => a + g.wasted_bytes, 0)),
     actionable_groups: actionable.length,
     actionable_mb: mb(actionableBytes),
+    patterns: patterns.slice(0, 25),
     by_category: Object.fromEntries(Object.entries(byCategory).map(([k, v]) => [k, { groups: v.groups, files: v.files, wasted_mb: mb(v.wasted_bytes) }])),
     top: groups.slice(0, 25).map(slim),
     top_actionable: actionable.slice(0, 25).map(slim),
@@ -590,13 +643,24 @@ if (fs.existsSync(CLEANUP_LOG)) {
 }
 
 const findings = [];
-if (brokenLinks.length > 0) {
+const activeBroken = brokenLinks.filter((l) => !l.path.startsWith('归档/'));
+const archiveBroken = brokenLinks.filter((l) => l.path.startsWith('归档/'));
+if (activeBroken.length > 0) {
   findings.push({
     severity: 'P1',
     id: 'broken-links',
-    title: `发现 ${brokenLinks.length} 个失效目录联接/符号链接`,
-    evidence: brokenLinks.slice(0, 10).map((l) => `${l.path} → ${l.target}`),
+    title: `发现 ${activeBroken.length} 个活跃区失效目录联接/符号链接`,
+    evidence: activeBroken.slice(0, 10).map((l) => `${l.path} → ${l.target}`),
     action: '修复目标或确认废弃后移除联接；不要让入口指向不存在目录。',
+  });
+}
+if (archiveBroken.length > 0) {
+  findings.push({
+    severity: 'P2',
+    id: 'archive-broken-links',
+    title: `归档历史副本内有 ${archiveBroken.length} 个失效联接（不影响现行入口）`,
+    evidence: archiveBroken.slice(0, 4).map((l) => `${l.path} → ${l.target}`),
+    action: '属于旧快照，按“旧快照不回改”保留；仅作透明记录，不按现行故障处理。',
   });
 }
 if (inboxTotal.without_manifest > 0) {
@@ -654,19 +718,6 @@ if (browserProfile && browserProfile.cache_mb > 20) {
     evidence: browserProfile.cache_dirs.map((c) => `${c.name} ${c.mb} MB`).slice(0, 8),
     action: '只清缓存目录；Default 用户数据与 Local State 必须保留（含今日任务/错题本 localStorage）。',
   });
-}
-const surfDir = path.join(ROOT, '数据收集', 'Surfcore');
-if (fs.existsSync(surfDir)) {
-  const s = statsFor(surfDir);
-  if (s.bytes > 5 * 1024 * 1024 * 1024) {
-    findings.push({
-      severity: 'P2',
-      id: 'surfcore-pending-decision',
-      title: `数据收集/Surfcore 占用 ${mb(s.bytes)} MB，README 标注整包清退待用户决定`,
-      evidence: [`${s.files} 个文件`, `物理约 ${mb(s.physical_bytes)} MB`],
-      action: '属旧 QQ 群历史归档，未动；是否整包清退/迁出需用户明确拍板。内部重复项需全量校验后再谈。',
-    });
-  }
 }
 const deskArchive = path.join(ROOT, '归档', 'desktop-20261211');
 if (fs.existsSync(deskArchive)) {
@@ -762,7 +813,7 @@ for (const [name, rows] of Object.entries(breakdowns)) {
   md.push('');
 }
 md.push('## 四、目录联接与硬链接', '');
-md.push(`- 联接/符号链接共 ${linkSummary.total} 个，失效 ${linkSummary.broken} 个；扫描时跳过链接本身，避免重复计体积。`);
+md.push(`- 联接/符号链接共 ${linkSummary.total} 个，失效 ${linkSummary.broken} 个（活跃区 ${linkSummary.broken_active} / 归档历史副本 ${linkSummary.broken_archive}）；扫描时跳过链接本身，避免重复计体积。`);
 if (linkSummary.items.length) {
   md.push('', '| 链接 | 指向 | 状态 |', '| --- | --- | --- |');
   for (const l of linkSummary.items.slice(0, 40)) md.push(`| ${l.path} | ${l.target || '—'} | ${l.broken ? '失效' : '正常'} |`);
@@ -803,11 +854,16 @@ for (const x of bigInbox) md.push(`| ${x.name} | ${x.files} | ${x.mb} |`);
 md.push('', '## 八、课堂知识包', '', '| 包 | 学科 | 状态 | 概念 | 方法 | 例题 | 表格 | 缺图 |', '| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |');
 for (const p of packs) md.push(`| ${p.pack} | ${p.subject} | ${p.status || '—'} | ${p.counts.concepts} | ${p.counts.methods} | ${p.counts.examples} | ${p.counts.tables} | ${p.missing_images.length} |`);
 md.push('', '## 九、全工程重复文件', '');
-md.push(`- 范围：${duplicates.scope}；扫描 ${duplicates.scanned_files} 个 ≥1KB 文件，进入同尺寸哈希候选 ${duplicates.hash_candidates} 个。`);
+md.push(`- 范围：${duplicates.scope}；扫描 ${duplicates.scanned_files} 个 ≥1KB 文件；同尺寸候选 ${duplicates.quick_candidates} 个，经头尾快筛后全文/指纹复核 ${duplicates.hash_candidates} 个。`);
+if (duplicates.skipped_roots?.length) md.push(`- 未纳入哈希的外部/历史根：${duplicates.skipped_roots.map((r) => `${r.path}（${r.files} 文件 / ${r.mb} MB）`).join('；')}。`);
 md.push(`- 结果：${duplicates.groups} 组重复、${duplicates.duplicate_files} 个独立副本，可回收 ${duplicates.wasted_mb} MB；其中 >2MB 的重复 ${duplicates.beyond_2mb_groups} 组 / ${duplicates.beyond_2mb_mb} MB。`);
-md.push(`- 结构镜像（教材双视图/实验室打包/历史归档）不计垃圾；待复核的“收件箱内重复/跨区其他重复”${duplicates.actionable_groups} 组、约 ${duplicates.actionable_mb} MB。`);
+md.push(`- 结构镜像、教材AI阅读版按页图、平台/归档保留项不计垃圾；真正待复核的“收件箱内重复/跨区其他重复”${duplicates.actionable_groups} 组、约 ${duplicates.actionable_mb} MB。`);
 md.push('', '| 分类 | 组数 | 独立副本数 | 可回收 |', '| --- | ---: | ---: | ---: |');
 for (const [k, v] of Object.entries(duplicates.by_category)) md.push(`| ${k} | ${v.groups} | ${v.files} | ${v.wasted_mb} MB |`);
+if (duplicates.patterns?.length) {
+  md.push('', '### 待复核重复的目录组合（前 25）', '', '| 目录组合 | 组数 | 可回收 | 样例 |', '| --- | ---: | ---: | --- |');
+  for (const p of duplicates.patterns) md.push(`| ${p.pattern} | ${p.groups} | ${p.wasted_mb} MB | ${p.example.join(' ↔ ')} |`);
+}
 md.push('', '### 待复核重复（前 25 组）', '', '| 分类 | 独立副本 | 单文件 | 可回收 | 校验 | 样例路径 |', '| --- | ---: | ---: | ---: | --- | --- |');
 if (!duplicates.top_actionable.length) md.push('| — | — | — | — | — | — |');
 for (const g of duplicates.top_actionable) md.push(`| ${g.category} | ${g.copies} | ${g.size_mb} MB | ${g.wasted_mb} MB | ${g.method} | ${g.paths[0]}${g.paths[1] ? ' ↔ ' + g.paths[1] : ''} |`);

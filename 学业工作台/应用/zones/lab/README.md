@@ -44,6 +44,7 @@
 | `docs/逆向拆解-开源电路与限量反应参考.md` | PhET Circuit Construction Kit: DC / PhET Reactants Products Leftovers / CircuitJS1 的证据、映射与许可边界 |
 | `docs/标准实验流程-视频吸收与落地.md` | 演示视频来源、规范操作要点摘录，以及落到 14 个实验台「标准流程」分步引导的映射 |
 | `docs/读数规范速查.md` | 量筒 / 滴定管 / 容量瓶读数规范与误差方向速查（平视凹液面最低处、分仪器方向表、精度与来源） |
+| `docs/界面布局与信息密度基准.md` | NN/g 渐进披露、PhET 界面研究、Apple HIG 浮层与 Excalidraw 悬浮/停靠侧栏的布局基准、落地判据与悬浮层验收清单 |
 | `docs/逆向拆解-v0.9.9-读数放大镜与开源参考.md` | 读数规范核对、量筒放大镜三视线设计、PhET Molarity / Projectile Motion 文档与 Tracker 源码模式提取 |
 | `docs/逆向拆解-v1.0.0-多轨迹对照与交互读数.md` | 平抛多轨迹对照（5 条上限、参数签名去重、清空/列表）与量筒视线滑块视差计算 |
 | `docs/逆向拆解-v1.1.0-先预测与开源方法.md` | PhET 电路/配平/原子/分子构型/基因表达官方模型文档、LabXchange 七段式与 Predictions、OpenStax 章节结构的可落地结论与边界 |

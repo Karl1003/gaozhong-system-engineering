@@ -366,18 +366,36 @@
       "layer": "assets",
       "owner": "X-PRACTICE",
       "format": "json",
-      "content": "每周课表模板：按星期一到星期日保存每天时段、学科与内容",
+      "content": "每周课表模板：按星期一到星期日保存每天时段、学科、内容、类型与要点",
       "clearable": true,
-      "note": "学情页上传课表识别后写入；总览今日课表可按周课表把当天课程排入"
+      "note": "首次为空时预置终版「课表·一周通用」；学情页上传课表识别后可覆盖，总览今日课表按周课表排入"
     },
     {
       "key": "wb-class-log-v1",
       "layer": "assets",
       "owner": "X-PRACTICE",
       "format": "json",
-      "content": "已上课堂记录：日期、学科、章节、小节、转写文件名、字数与摘要",
+      "content": "已上课堂与打卡记录：日期、学科、章节、小节、来源文件、字数与摘要",
       "clearable": true,
-      "note": "学情页上传课堂转写确认后写入，并同步更新 wb-learn-pos-v1 对应学科进度"
+      "note": "学情页上传课堂转写确认或直接输入打卡后写入，并同步更新 wb-learn-pos-v1 对应学科进度"
+    },
+    {
+      "key": "wb-timetable-seed-v1",
+      "layer": "session",
+      "owner": "X-PRACTICE",
+      "format": "string",
+      "content": "终版一周通用课表已写入每周课表的种子版本号",
+      "clearable": true,
+      "note": "版本一致时不再覆盖用户上传或修改后的每周课表"
+    },
+    {
+      "key": "wb-week-autoplan-v1",
+      "layer": "session",
+      "owner": "X-PRACTICE",
+      "format": "json",
+      "content": "按周课表自动排入今日课表的日期标记",
+      "clearable": true,
+      "note": "同一天只自动排一次，避免用户清空今日课表后又被自动加回"
     }
   ]
 }

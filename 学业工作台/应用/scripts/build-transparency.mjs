@@ -95,6 +95,8 @@ const latestRun = substantiveRuns.length ? substantiveRuns[substantiveRuns.lengt
 const totalRuns = runs.length;
 const passRuns = runs.filter((r) => r.ok).length;
 const dataFindings = audit?.findings || [];
+const cleanup = audit?.cleanup_log || null;
+const cleanupFreed = cleanup ? Number(cleanup.summary?.deleted_bytes || 0) + Number(cleanup.summary?.hardlinked_bytes || 0) : 0;
 
 const html = [];
 html.push(`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">`);
@@ -133,6 +135,8 @@ html.push(`<div class="grid">
 <div class="card kpi"><b>${totalRuns}</b><span>运行记录</span></div>
 <div class="card kpi"><b>${passRuns}/${totalRuns}</b><span>通过 / 总运行</span></div>
 <div class="card kpi"><b>${audit ? audit.inbox_summary.dirs : '—'}</b><span>收件箱目录</span></div>
+<div class="card kpi"><b>${audit?.root_summary ? esc(audit.root_summary.physical_mb) + ' MB' : '—'}</b><span>全工程物理体积</span></div>
+<div class="card kpi"><b>${cleanup ? esc(fmtBytes(cleanupFreed)) : '—'}</b><span>本轮清理释放</span></div>
 <div class="card kpi"><b>${dataFindings.length}</b><span>数据体检发现</span></div>
 </div>`);
 
@@ -183,7 +187,18 @@ html.push(`<h2>数据体检摘要</h2>`);
 if (!audit) {
   html.push(`<div class="panel">还没有数据体检结果，先运行 <code>node 学业工作台/应用/scripts/audit-workbench.mjs</code>。</div>`);
 } else {
-  html.push(`<div class="panel"><div class="meta">体检时间 ${esc(timeText(audit.generated_at))} · 只读扫描 · <a href="./数据体检报告.md">数据体检报告.md</a> · <a href="./数据体检.json">数据体检.json</a></div>`);
+  html.push(`<div class="panel"><div class="meta">体检时间 ${esc(timeText(audit.generated_at))} · 全工程扫描 · <a href="./数据体检报告.md">数据体检报告.md</a> · <a href="./数据体检.json">数据体检.json</a> · <a href="./数据清理执行记录.json">数据清理执行记录.json</a></div>`);
+  if (audit.root_summary) {
+    const rs = audit.root_summary;
+    html.push(`<div class="grid" style="margin-top:12px">
+  <div class="card kpi"><b>${esc(rs.files)}</b><span>全工程文件（跳过 .git/node_modules）</span></div>
+  <div class="card kpi"><b>${esc(rs.logical_mb)} MB</b><span>逻辑体积</span></div>
+  <div class="card kpi"><b>${esc(rs.physical_mb)} MB</b><span>去重后物理体积</span></div>
+  <div class="card kpi"><b>${esc(audit.hardlinks?.saved_mb ?? 0)} MB</b><span>硬链接节省</span></div>
+  <div class="card kpi"><b>${esc(audit.links?.broken_active ?? audit.links?.broken ?? 0)}</b><span>活跃区失效联接 / 共 ${esc(audit.links?.total ?? 0)} 链接</span></div>
+  <div class="card kpi"><b>${esc(audit.temp_dirs?.length ?? 0)}</b><span>临时候选（保留项含分类）</span></div>
+  </div>`);
+  }
   html.push(`<div class="grid" style="margin-top:12px">
   <div class="card kpi"><b>${esc(audit.inbox_summary.files)}</b><span>收件箱文件</span></div>
   <div class="card kpi"><b>${esc(audit.inbox_summary.mb)} MB</b><span>收件箱体积</span></div>
@@ -192,9 +207,39 @@ if (!audit) {
   <div class="card kpi"><b>${esc(audit.duplicates.groups)}</b><span>重复文件组</span></div>
   <div class="card kpi"><b>${esc(audit.duplicates.actionable_mb)} MB</b><span>待复核重复（${esc(audit.duplicates.actionable_groups)} 组）</span></div>
   </div></div>`);
-  html.push(`<div class="panel"><h3>重复文件分类</h3><table><thead><tr><th>分类</th><th>组数</th><th>副本文件数</th><th>涉及体积</th></tr></thead><tbody>`);
+  if (cleanup) {
+    const cs = cleanup.summary;
+    html.push(`<div class="panel"><h3>本轮清理执行（做了什么、释放多少）</h3>
+    <div class="meta">执行时间 ${esc(timeText(cs.generated_at))} · 动作 ${esc(cs.actions)} 条 · 删除 ${esc(cs.deleted_files)} 文件 / ${esc(fmtBytes(Number(cs.deleted_bytes)))} · 硬链接释放 ${esc(fmtBytes(Number(cs.hardlinked_bytes)))} · 有效释放合计 ${esc(fmtBytes(cleanupFreed))}</div>
+    <table style="margin-top:10px"><thead><tr><th>类别</th><th>动作数</th><th>文件</th><th>MB</th></tr></thead><tbody>`);
+    for (const [k, v] of Object.entries(cs.by_category || {})) html.push(`<tr><td>${esc(k)}</td><td>${v.actions}</td><td>${v.files}</td><td>${v.mb}</td></tr>`);
+    html.push(`</tbody></table><details><summary>逐条动作（最近 30 条）</summary><table><thead><tr><th>动作</th><th>类别</th><th>路径</th><th>MB</th><th>原因</th></tr></thead><tbody>`);
+    for (const a of cleanup.recent || []) html.push(`<tr><td>${esc(a.action)}</td><td>${esc(a.category)}</td><td class="mono">${esc(a.path)}</td><td>${a.mb}</td><td>${esc(a.reason)}</td></tr>`);
+    html.push(`</tbody></table></details></div>`);
+  }
+  html.push(`<div class="panel"><h3>重复文件分类</h3><table><thead><tr><th>分类</th><th>组数</th><th>独立副本数</th><th>涉及体积</th></tr></thead><tbody>`);
   for (const [k, v] of Object.entries(audit.duplicates.by_category || {})) html.push(`<tr><td>${esc(k)}</td><td>${v.groups}</td><td>${v.files}</td><td>${v.wasted_mb} MB</td></tr>`);
-  html.push(`</tbody></table><div class="meta">结构镜像（教材双视图、实验室打包）不按垃圾处理；待复核项仍需逐组确认。</div></div>`);
+  html.push(`</tbody></table><div class="meta">结构镜像、教材AI阅读版按页图、平台/归档保留项不按垃圾处理；待复核项仍需逐组确认。${audit.duplicates.skipped_roots?.length ? ' 未哈希的外部/历史根：' + esc(audit.duplicates.skipped_roots.map((r) => `${r.path}（${r.files} 文件 / ${r.mb} MB）`).join('；')) : ''}</div></div>`);
+  if (audit.duplicates.patterns?.length) {
+    html.push(`<div class="panel"><h3>待复核重复的目录组合</h3><table><thead><tr><th>目录组合</th><th>组数</th><th>可回收</th><th>样例</th></tr></thead><tbody>`);
+    for (const p of audit.duplicates.patterns) html.push(`<tr><td>${esc(p.pattern)}</td><td>${p.groups}</td><td>${p.wasted_mb} MB</td><td class="mono">${esc(p.example.join(' ↔ '))}</td></tr>`);
+    html.push(`</tbody></table></div>`);
+  }
+  if (audit.temp_dirs?.length) {
+    html.push(`<details class="panel"><summary>全工程临时/缓存候选（${audit.temp_dirs.length}）</summary><table><thead><tr><th>目录</th><th>文件</th><th>MB</th><th>分类</th><th>活跃引用命中</th></tr></thead><tbody>`);
+    for (const t of audit.temp_dirs) html.push(`<tr><td class="mono">${esc(t.path)}</td><td>${t.files}</td><td>${t.mb}</td><td>${esc(t.classification)}</td><td>${t.active_references}</td></tr>`);
+    html.push(`</tbody></table></details>`);
+  }
+  if (audit.root_top?.length) {
+    html.push(`<details class="panel"><summary>根目录一级条目（含隐藏配置）</summary><table><thead><tr><th>条目</th><th>类型</th><th>文件</th><th>逻辑 MB</th><th>物理 MB</th><th>硬链接文件</th></tr></thead><tbody>`);
+    for (const x of audit.root_top) html.push(`<tr><td class="mono">${esc(x.name)}</td><td>${esc(x.type)}</td><td>${x.files}</td><td>${x.mb}</td><td>${x.physical_mb}</td><td>${x.hardlinked_files || 0}</td></tr>`);
+    html.push(`</tbody></table></details>`);
+  }
+  if (audit.large_files?.length) {
+    html.push(`<details class="panel"><summary>大文件（≥20MB，前 40）</summary><table><thead><tr><th>路径</th><th>MB</th><th>硬链接</th></tr></thead><tbody>`);
+    for (const f of audit.large_files) html.push(`<tr><td class="mono">${esc(f.path)}</td><td>${f.mb}</td><td>${f.hardlinked ? '是' : '否'}</td></tr>`);
+    html.push(`</tbody></table></details>`);
+  }
 
   html.push(`<div class="panel"><h3>体检发现</h3>`);
   if (!dataFindings.length) html.push(`<div class="meta">暂无发现。</div>`);
@@ -255,8 +300,10 @@ for (const sk of skills) {
 }
 md.push('', '## 四、数据体检摘要', '');
 if (audit) {
+  if (audit.root_summary) md.push(`- 全工程：${audit.root_summary.files} 文件，逻辑 ${audit.root_summary.logical_mb} MB，去重后物理 ${audit.root_summary.physical_mb} MB；硬链接节省 ${audit.hardlinks?.saved_mb ?? 0} MB；联接 ${audit.links?.total ?? 0} 个（活跃失效 ${audit.links?.broken_active ?? 0}，归档历史失效 ${audit.links?.broken_archive ?? 0}）；临时候选 ${audit.temp_dirs?.length ?? 0} 个。`);
   md.push(`- 收件箱：${audit.inbox_summary.dirs} 目录 / ${audit.inbox_summary.files} 文件 / ${audit.inbox_summary.mb} MB；有 manifest ${audit.inbox_summary.with_manifest}，无 manifest ${audit.inbox_summary.without_manifest}，零引用 ${audit.inbox_summary.unreferenced}`);
-  md.push(`- 重复文件：${audit.duplicates.groups} 组；其中待复核的收件箱内/跨区重复 ${audit.duplicates.actionable_groups} 组（约 ${audit.duplicates.actionable_mb} MB），教材双视图与实验室打包镜像不计入垃圾`);
+  md.push(`- 重复文件：${audit.duplicates.groups} 组；其中待复核的收件箱内/跨区重复 ${audit.duplicates.actionable_groups} 组（约 ${audit.duplicates.actionable_mb} MB），结构镜像、教材AI阅读版按页图、平台/归档保留项不计入垃圾`);
+  if (cleanup) md.push(`- 本轮清理：${cleanup.summary.actions} 条动作，删除 ${cleanup.summary.deleted_files} 文件 / ${fmtBytes(Number(cleanup.summary.deleted_bytes))}，硬链接释放 ${fmtBytes(Number(cleanup.summary.hardlinked_bytes))}，合计 ${fmtBytes(cleanupFreed)}；明细见 \`盘点/数据清理执行记录.json\``);
   md.push(`- 知识包：${audit.knowledge_packs.length} 个`);
   md.push('', '### 体检发现', '');
   for (const f of dataFindings) md.push(`- **[${f.severity}] ${f.title}**：${f.action}`);

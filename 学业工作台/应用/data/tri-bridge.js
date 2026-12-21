@@ -206,7 +206,7 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "运行记录",
-          "value": 29
+          "value": 33
         },
         {
           "label": "失败运行",
@@ -270,7 +270,7 @@ window.WB_TRI_BRIDGE = {
       "gates": 22,
       "openTasks": 46,
       "closedTasks": 19,
-      "workflowRuns": 29,
+      "workflowRuns": 33,
       "workflowFailed": 4,
       "records": 0,
       "recordV2": 0
@@ -286,10 +286,10 @@ window.WB_TRI_BRIDGE = {
       "subjects": []
     },
     "workflow": {
-      "count": 29,
-      "ok": 25,
+      "count": 33,
+      "ok": 29,
       "failed": 4,
-      "lastAt": "2026-12-21T09:17:13.985Z",
+      "lastAt": "2026-12-21T10:27:03.703Z",
       "lastOk": true
     },
     "tasks": {

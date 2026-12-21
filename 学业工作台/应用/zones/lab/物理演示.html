@@ -378,12 +378,13 @@
           <div class="prob-drop" id="probDrop" role="button" tabindex="0" aria-label="拖入、选择或粘贴题图">
             <input type="file" id="probImgInput" accept="image/*" hidden>
             <b>拖入 / 选择 / 粘贴题图</b>
-            <span>PNG · JPEG · WebP · ≤ 8 MB · 仅作本机半透明参考底图，不上传、不自动猜测图片语义</span>
+            <span>PNG · JPEG · WebP · ≤ 8 MB · 自动转为参考线稿，浅色底透明；仅保存在本机，不上传、不猜测语义</span>
             <em id="probImgName">尚未载入题图</em>
           </div>
+          <div class="prob-ref-preview" id="probImagePreview" hidden><img id="probImagePreviewImg" alt="题图参考预览"></div>
           <div class="row prob-img-row">
-            <button type="button" class="btn small" id="probImageToggle" aria-pressed="false" disabled>显示题图底图</button>
-            <label class="prob-opacity"><span>透明度</span><input type="range" id="probImageOpacity" min="15" max="75" step="5" value="38" aria-label="题图底图透明度"><b id="probImageOpacityVal">38%</b></label>
+            <button type="button" class="btn small" id="probImageToggle" aria-pressed="false" disabled>显示参考线稿</button>
+            <label class="prob-opacity"><span>线稿浓度</span><input type="range" id="probImageOpacity" min="10" max="60" step="5" value="30" aria-label="题图线稿浓度"><b id="probImageOpacityVal">30%</b></label>
           </div>
           <label class="prob-label" for="probText">题干文字（可粘贴，本地规则解析）</label>
           <textarea id="probText" rows="4" placeholder="例：质量 2 kg 的物块在倾角 30° 的斜面上，动摩擦因数 0.25，从静止释放，求物块下滑的加速度。"></textarea>

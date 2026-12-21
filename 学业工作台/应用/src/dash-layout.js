@@ -11,8 +11,6 @@
   const GSIZES = ['auto', 'narrow', 'half', 'full'];
   const GSIZE_LABEL = { auto: '自适应', narrow: '窄', half: '半宽', full: '整行' };
   const NO_DRAG = 'button,a,input,textarea,select,label,summary,[contenteditable],[role="button"],.dash-menu,.dash-name,.px-tools,.px-menu';
-  const DASH_ROW_UNIT = 4;
-  const DASH_GAP = 15;
   const TEXT_TAGS = /^(P|H1|H2|H3|H4|H5|H6|LI|TD|TH|BLOCKQUOTE|PRE|CODE|SPAN|B|STRONG|EM|SMALL|I|TIME)$/;
   const reduced = () => typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function readMap(key) {
@@ -79,7 +77,6 @@
     const persistSkin = () => { if (opts.skins) writeMap(SKIN_KEY, skins); };
     const defaultOrder = opts.defaultOrder ? opts.defaultOrder.slice() : getPanels().map(idOf);
     const isTodayDash = !generic && opts.mode === 'today';
-    let masonryRaf = 0;
     let masonrySpans = new Map();
     const masonryBase = block => {
       const w = dash.clientWidth || 0;
@@ -141,29 +138,18 @@
       rows.forEach(row => row.forEach(x => map.set(x.block, x.span)));
       return map;
     };
-    const layoutMasonryBlock = block => {
-      if (!isTodayDash || !block) return;
-      if (block.classList.contains('is-collapsed')) { block.style.gridColumn = ''; block.style.gridRowEnd = ''; block.__msCol = ''; block.__msRows = ''; return; }
-      const span = masonrySpans.get(block) || masonryBase(block).span;
-      const col = 'span ' + span + ' / span ' + span;
-      if (block.__msCol !== col) { block.style.gridColumn = col; block.__msCol = col; }
-      const h = block.getBoundingClientRect().height;
-      if (!h) return;
-      const rows = Math.max(1, Math.ceil((h + DASH_GAP) / DASH_ROW_UNIT));
-      if (block.__msRows !== rows) { block.style.gridRowEnd = 'span ' + rows; block.__msRows = rows; }
-    };
     const layoutMasonry = () => {
       if (!isTodayDash) return;
       const blocks = getPanels();
       masonrySpans = packMasonrySpans(blocks);
-      blocks.forEach(layoutMasonryBlock);
-    };
-    const scheduleMasonry = () => {
-      if (!isTodayDash || masonryRaf) return;
-      masonryRaf = requestAnimationFrame(() => { masonryRaf = 0; layoutMasonry(); });
+      blocks.forEach(block => {
+        if (block.classList.contains('is-collapsed')) { block.style.gridColumn = ''; block.__msCol = ''; return; }
+        const span = masonrySpans.get(block) || masonryBase(block).span;
+        const col = 'span ' + span + ' / span ' + span;
+        if (block.__msCol !== col) { block.style.gridColumn = col; block.__msCol = col; }
+      });
     };
     if (dash.__masonryRO) { dash.__masonryRO.disconnect(); dash.__masonryRO = null; }
-    if (dash.__masonryRaf) { cancelAnimationFrame(dash.__masonryRaf); dash.__masonryRaf = 0; }
 
     const applySkin = block => {
       if (!opts.skins) return;
@@ -214,8 +200,7 @@
         if (s === 'auto') block.removeAttribute('data-size'); else block.dataset.size = s;
         const b = block.querySelector('[data-dash-size]');
         if (b) b.textContent = SIZE_LABEL[s];
-        layoutMasonryBlock(block);
-        scheduleMasonry();
+        layoutMasonry();
       }
     };
     const paintBar = () => {
@@ -243,7 +228,7 @@
       const run = () => {
         block.classList.toggle(colClass, on);
         updateHideControl(block, on);
-        if (!generic) { layoutMasonryBlock(block); scheduleMasonry(); }
+        if (!generic) layoutMasonry();
       };
       if (doAnimate) animatePanels(getPanels(), run); else run();
       paintBar();
@@ -457,21 +442,13 @@
       dash.__pxRO.observe(dash);
     }
     if (isTodayDash && typeof ResizeObserver === 'function') {
-      const ro = new ResizeObserver(entries => {
+      const ro = new ResizeObserver(() => {
         if (!dash.isConnected) { ro.disconnect(); dash.__masonryRO = null; return; }
-        for (const entry of entries) {
-          const el = entry.target;
-          if (el === dash) scheduleMasonry();
-          else if (el.classList && el.classList.contains('dash-block')) layoutMasonryBlock(el);
-        }
+        layoutMasonry();
       });
       ro.observe(dash);
-      getPanels().forEach(block => ro.observe(block));
       dash.__masonryRO = ro;
       layoutMasonry();
-      scheduleMasonry();
-      setTimeout(scheduleMasonry, 180);
-      setTimeout(scheduleMasonry, 520);
     }
     paintBar();
   }

@@ -1237,6 +1237,7 @@ document.getElementById('globalSearch').addEventListener('keydown', e => {
   if (e.key === 'Enter') { e.preventDefault(); runSearchHit(state.searchIndex >= 0 ? state.searchIndex : 0); }
 });
 document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('checkin-input')) { e.preventDefault(); const w=e.target.closest('[data-checkin-wrap]'), b=w&&w.querySelector('[data-action="checkin-submit"]'); if (b) handleAction(b); return; }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
     const input = document.getElementById('globalSearch');

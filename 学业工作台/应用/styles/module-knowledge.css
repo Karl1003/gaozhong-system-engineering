@@ -58,6 +58,7 @@
 
 .knx-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 12px; align-items: start; }
 .knx-main, .knx-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.knx-side { position: sticky; top: 72px; }
 
 .knx-card { padding: 12px 14px; min-width: 0; }
 .knx-card-head, .knx-side-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
@@ -220,7 +221,7 @@ html[data-base="soviet"][data-theme] .knx-cat-sec.on { background: color-mix(in 
 
 @media (max-width: 1120px) {
   .knx-grid { grid-template-columns: minmax(0, 1fr); }
-  .knx-side { order: -1; }
+  .knx-side { order: -1; position: static; }
 }
 @media (max-width: 760px) {
   .knx-duo, .knx-linkcols { grid-template-columns: minmax(0, 1fr); }

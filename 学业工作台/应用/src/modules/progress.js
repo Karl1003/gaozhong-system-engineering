@@ -385,6 +385,43 @@ ${repHtml}
       ${body}
     </div>`;
   }
+  function toDayMin(t) { const m = /^(\d{1,2}):(\d{2})$/.exec(String(t || '')); return m ? Number(m[1]) * 60 + Number(m[2]) : -1; }
+  function weekTableHtml() {
+    const LS = WB.learningState;
+    if (!LS) return '';
+    const plan = LS.getWeekPlan();
+    const all = [];
+    for (let d = 1; d <= 7; d++) (plan[d] || []).forEach(s => all.push(s));
+    if (!all.length) return '';
+    const seed = WB.timetableSeed || {};
+    let rows = (seed.periods || []).map(p => ({ no: p.no, start: p.start, end: p.end }));
+    const covered = all.every(s => rows.some(r => r.start === s.start));
+    if (!covered) {
+      const map = {};
+      all.forEach(s => { const k = s.start + '|' + s.end; if (!map[k]) map[k] = { no: s.start, start: s.start, end: s.end }; });
+      rows = Object.values(map).sort((a, b) => toDayMin(a.start) - toDayMin(b.start));
+    }
+    const todayW = typeof LS.todayWeekday === 'function' ? LS.todayWeekday() : 0;
+    const now = new Date(); const nowMin = now.getHours() * 60 + now.getMinutes();
+    const days = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+    const head = `<tr><th class="pg-tt-corner">节次</th>${days.map((name, i) => `<th class="${i + 1 === todayW ? 'is-today' : ''}${i >= 5 ? ' is-weekend' : ''}">${name}${i + 1 === todayW ? '<small>今天</small>' : ''}</th>`).join('')}</tr>`;
+    const body = rows.map(row => {
+      const isNow = nowMin >= toDayMin(row.start) && nowMin < toDayMin(row.end);
+      const cells = days.map((_, i) => {
+        const d = i + 1;
+        const slots = (plan[d] || []).filter(x => x.start === row.start);
+        const inner = slots.map(x => `<div class="pg-tt-slot${x.kind && x.kind !== 'class' ? ' is-' + escHtml(x.kind) : ''}"><b>${SUBJECT_NAME[x.subject] && x.subject !== 'ALL' ? `<span class="pg-tt-subj">${escHtml(SUBJECT_NAME[x.subject])}</span>` : ''}${escHtml(x.title)}</b>${x.note ? `<small>${escHtml(x.note)}</small>` : ''}</div>`).join('');
+        return `<td class="${d === todayW ? 'is-today' : ''}${d >= 6 ? ' is-weekend' : ''}${d === todayW && isNow ? ' is-now' : ''}">${inner}</td>`;
+      }).join('');
+      return `<tr class="${isNow ? 'is-now' : ''}"><th><b>${escHtml(row.no)}</b><small>${escHtml(row.start)}–${escHtml(row.end)}</small></th>${cells}</tr>`;
+    }).join('');
+    const todayCount = (plan[todayW] || []).length;
+    return `<div class="card pg-panel pg-timetable">
+      <div class="section-title"><h2>每周课表</h2><p>终版「课表·一周通用」已记入学情；今天列高亮，可直接输入打卡</p></div>
+      <div class="checkin-bar" data-checkin-wrap><input class="checkin-input" type="text" maxlength="80" placeholder="输入打卡：数学 4.1 指数；只写「打卡」按当前课表" autocomplete="off" aria-label="输入打卡内容"><button class="btn small" type="button" data-action="checkin-submit">打卡</button><span class="footnote">今天已排 ${todayCount} 节</span></div>
+      <div class="pg-tt-scroll"><table class="pg-tt"><thead>${head}</thead><tbody>${body}</tbody></table></div>
+    </div>`;
+  }
   function refillImportSections(root) {
     const fs = root.querySelector('[data-pg-field="subject"]');
     const fc = root.querySelector('[data-pg-field="chapter"]');
@@ -507,6 +544,7 @@ ${repHtml}
         <div class="pg-metric card"><span class="kicker">真实题库</span><b>${(typeof DATA !== 'undefined' && DATA.quiz && DATA.quiz.count) || 0}<small> 题</small></b><span class="pg-meta">真题 / 导引 / 教材原题 · 按需加载</span></div>
       </div>
       ${importPanelHtml(esc)}
+      ${weekTableHtml()}
       <div class="pg-grid">
         <div class="card pg-panel">
           <div class="section-title"><h2>下一步先做哪件</h2><p data-ex>按今日任务、到期复习、学科待办与未补录速记排优先级</p></div>

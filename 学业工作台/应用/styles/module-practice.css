@@ -20,7 +20,12 @@
 [data-wb-module="practice"] .pr-select select{max-width:250px;border:1px solid var(--line);border-radius:9px;padding:5px 8px;background:var(--panel);color:var(--tx);font:inherit;font-size:12px}
 [data-wb-module="practice"] .pr-progress{margin-left:auto;display:flex;gap:14px;color:var(--tx3);font-size:11px;flex-wrap:wrap}
 [data-wb-module="practice"] .pr-layout{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:14px;align-items:start}
-[data-wb-module="practice"] .pr-question{padding:20px 22px;display:grid;gap:14px}
+[data-wb-module="practice"] .pr-main{display:flex;flex-direction:column;min-width:0;align-self:stretch}
+[data-wb-module="practice"] .pr-question{padding:20px 22px;display:flex;flex-direction:column;gap:14px;flex:1 1 auto}
+[data-wb-module="practice"] .pr-question > .pr-actions{margin-top:auto}
+[data-wb-module="practice"] .pr-question > .pr-actions ~ .pr-actions{margin-top:0}
+[data-wb-module="practice"] .pr-question.pr-q-fill > .pr-stem{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+[data-wb-module="practice"] .pr-question.pr-q-fill:has(> .pr-answer) > .pr-stem{flex:0 1 auto;display:block}
 [data-wb-module="practice"] .pr-q-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 [data-wb-module="practice"] .pr-q-meta{display:flex;gap:6px;flex-wrap:wrap}
 [data-wb-module="practice"] .pr-q-num{color:var(--tx3);font-family:var(--mono);font-size:11px;letter-spacing:.03em}
@@ -58,7 +63,7 @@
 [data-wb-module="practice"] .pr-result b{font-size:14px}
 [data-wb-module="practice"] .pr-result span{color:var(--tx2)}
 [data-wb-module="practice"] .pr-note{margin:0;color:var(--tx3);font-size:11.5px;line-height:1.7}
-[data-wb-module="practice"] .pr-side{display:grid;gap:10px}
+[data-wb-module="practice"] .pr-side{display:grid;gap:10px;align-self:start;min-width:0}
 [data-wb-module="practice"] .pr-side-card{padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
 [data-wb-module="practice"] .pr-side-title{margin-bottom:8px;color:var(--tx3);font-size:11px;letter-spacing:.08em}
 [data-wb-module="practice"] .pr-meta-row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:12px}

@@ -573,14 +573,14 @@ function validateProtocol(obj){
   if(cmds.length) protocol.commands=cmds;
   return {ok:true,protocol:protocol,warnings:[]};
 }
-var st={scenario:'incline',params:{},sim:null,playing:false,speed:1,raf:0,visible:false,lastTs:0,lastUi:0,fbdScale:1,showFbd:true,showVec:true,image:null,showImage:false,imageOpacity:0.38,drag:null,hover:null,title:'',parser:'manual',lastA:null,layout:null,zoomUntil:0,hintTimer:0,probeMsg:''};
+var st={scenario:'incline',params:{},sim:null,playing:false,speed:1,raf:0,visible:false,lastTs:0,lastUi:0,fbdScale:1,showFbd:true,showVec:true,image:null,showImage:false,imageOpacity:0.3,drag:null,hover:null,title:'',parser:'manual',lastA:null,layout:null,zoomUntil:0,hintTimer:0,probeMsg:''};
 Object.keys(SCENARIOS).forEach(function(k){ st.params[k]=clone(SCENARIOS[k].defaults); });
 var elPlay=$('#probPlay'), elPause=$('#probPause'), elReset=$('#probReset'), elSpeed=$('#probSpeed'), elSpeedVal=$('#probSpeedVal');
 var elMetrics=$('#probMetrics'), elRegime=$('#probRegime'), elEq=$('#probEquation'), elForces=$('#probForceList'), elAssum=$('#probAssumption');
 var elPill=$('#probScenarioPill'), elMsg=$('#probMsg'), elCmdChips=$('#probCmdChips'), elControls=$('#probControls'), elRecent=$('#probRecent'), elText=$('#probText');
 var elHint=$('#probCanvasHint'), elCaption=$('#probCaption'), elDrop=$('#probDrop'), elImgInput=$('#probImgInput'), elImgName=$('#probImgName');
 var elProtoBox=$('#probProtocolBox'), elProtoText=$('#probProtocolText'), elProtoToggle=$('#probProtocolToggle');
-var elFbdToggle=$('#probFbdToggle'), elVecToggle=$('#probVecToggle'), elImgToggle=$('#probImageToggle'), elImgOpacity=$('#probImageOpacity'), elImgOpacityVal=$('#probImageOpacityVal');
+var elFbdToggle=$('#probFbdToggle'), elVecToggle=$('#probVecToggle'), elImgToggle=$('#probImageToggle'), elImgOpacity=$('#probImageOpacity'), elImgOpacityVal=$('#probImageOpacityVal'), elImgPreview=$('#probImagePreview'), elImgPreviewImg=$('#probImagePreviewImg');
 var cv=$('#probCanvas'), ctx=cv?cv.getContext('2d'):null;
 function curParams(){ return st.params[st.scenario]; }
 function storeGet(){
@@ -830,9 +830,10 @@ function setParam(key,val,opts){
   return true;
 }
 function syncImageUI(){
-  if(elImgToggle){ elImgToggle.classList.toggle('on',st.showImage&&!!st.image); elImgToggle.setAttribute('aria-pressed',st.showImage&&!!st.image?'true':'false'); elImgToggle.disabled=!st.image; }
+  if(elImgToggle){ elImgToggle.classList.toggle('on',st.showImage&&!!st.image); elImgToggle.setAttribute('aria-pressed',st.showImage&&!!st.image?'true':'false'); elImgToggle.disabled=!st.image; elImgToggle.textContent=st.showImage&&st.image?'隐藏参考线稿':'显示参考线稿'; }
   if(elImgOpacity){ elImgOpacity.disabled=!st.image; elImgOpacity.value=String(Math.round(st.imageOpacity*100)); }
   if(elImgOpacityVal) elImgOpacityVal.textContent=Math.round(st.imageOpacity*100)+'%';
+  if(elImgPreview){ if(st.image){ elImgPreview.hidden=false; if(elImgPreviewImg) elImgPreviewImg.src=st.image.dataUrl||''; } else { elImgPreview.hidden=true; if(elImgPreviewImg) elImgPreviewImg.removeAttribute('src'); } }
   if(elImgName&&st.image) elImgName.textContent=st.image.name+' · '+st.image.w+'×'+st.image.h+' · 仅作参考底图';
 }
 function loadImageFile(file){
@@ -843,12 +844,11 @@ function loadImageFile(file){
   fr.onload=function(){
     var img=new Image();
     img.onload=function(){
-      st.image={img:img,dataUrl:String(fr.result),name:file.name||'剪贴板题图',w:img.naturalWidth,h:img.naturalHeight};
-      st.showImage=true;
-      if(elImgOpacity){ var pct=parseFloat(elImgOpacity.value); st.imageOpacity=isFinite(pct)?clamp(pct/100,0.15,0.75):0.38; }
+      setProblemImage(img,String(fr.result),file.name||'剪贴板题图');
+      if(elImgOpacity){ var pct=parseFloat(elImgOpacity.value); st.imageOpacity=isFinite(pct)?clamp(pct/100,0.1,0.6):0.3; }
       syncImageUI();
       flow('import');
-      setMsg('已载入题图「'+st.image.name+'」：本地只作参考底图，不会自动猜测图片语义；请粘贴题干自动解析，或在对话中把题图交给助手生成 '+SPEC+' 协议后导入。','ok');
+      setMsg('已载入题图「'+st.image.name+'」：右侧为原图预览，演示画布保持干净；需要对照时点「显示参考线稿」，即可把浅色底透明后的冷色线稿淡淡叠在画布上（不参与自动配准）；请粘贴题干自动解析，或在对话中把题图交给助手生成 '+SPEC+' 协议后导入。','ok');
       draw();
     };
     img.onerror=function(){ setMsg('题图读取失败：请换一张 PNG / JPEG / WebP 图片。','bad'); };
@@ -1365,10 +1365,10 @@ function bindUi(){
   if(elImgToggle) elImgToggle.addEventListener('click',function(){
     if(!st.image){ setMsg('尚未载入题图：把图片拖到题图工位，或粘贴截图。','warn'); return; }
     st.showImage=!st.showImage; syncImageUI(); draw();
-    setMsg(st.showImage?'已显示题图底图（半透明参考，不参与自动配准）。':'已隐藏题图底图。','');
+    setMsg(st.showImage?'已显示题图参考线稿（浅色底透明、只保留线条，不参与自动配准）。':'已隐藏题图参考线稿。','');
   });
   if(elImgOpacity) elImgOpacity.addEventListener('input',function(){
-    st.imageOpacity=clamp(parseFloat(elImgOpacity.value)/100,0.05,0.8);
+    st.imageOpacity=clamp(parseFloat(elImgOpacity.value)/100,0.1,0.6);
     if(elImgOpacityVal) elImgOpacityVal.textContent=Math.round(st.imageOpacity*100)+'%';
     draw();
   });
@@ -1848,15 +1848,55 @@ function drawProjectileScene(layout,p,A,sim){
   st.handles={f:null,block:null};
   st.geom={type:'projectile'};
 }
+function buildImageLayer(img){
+  try{
+    var sw=img.naturalWidth||img.width||1, sh=img.naturalHeight||img.height||1;
+    var scale=Math.min(1,520/Math.max(sw,sh));
+    var w=Math.max(1,Math.round(sw*scale)), h=Math.max(1,Math.round(sh*scale));
+    var c=document.createElement('canvas'); c.width=w; c.height=h;
+    var x=c.getContext('2d',{willReadFrequently:true});
+    x.drawImage(img,0,0,w,h);
+    var d=x.getImageData(0,0,w,h), a=d.data;
+    var rs=[], gs=[], bs=[], sx=Math.max(1,Math.floor(w/32)), sy=Math.max(1,Math.floor(h/32)), px, py;
+    for(px=0;px<w;px+=sx){ var ti=px*4, bi=((h-1)*w+px)*4; rs.push(a[ti],a[bi]); gs.push(a[ti+1],a[bi+1]); bs.push(a[ti+2],a[bi+2]); }
+    for(py=0;py<h;py+=sy){ var li=py*w*4, ri=(py*w+w-1)*4; rs.push(a[li],a[ri]); gs.push(a[li+1],a[ri+1]); bs.push(a[li+2],a[ri+2]); }
+    function med(arr){ arr.sort(function(m,n){return m-n;}); return arr[Math.floor(arr.length/2)]; }
+    var br=med(rs), bg=med(gs), bb=med(bs);
+    for(var i=0;i<a.length;i+=4){
+      var r=a[i], g=a[i+1], b=a[i+2], al=a[i+3]/255;
+      var dr=r-br, dg=g-bg, db=b-bb;
+      var dist=Math.sqrt(dr*dr+dg*dg+db*db)/441.67;
+      var ink=Math.max(0,Math.min(1,(dist-0.07)/0.5));
+      if(ink<=0){ a[i+3]=0; continue; }
+      ink=Math.min(1,Math.pow(ink,0.85)*1.16);
+      var cr=Math.round(166+70*ink), cg=Math.round(203+36*ink), cb=Math.round(224+22*ink);
+      var mx=Math.max(r,g,b), mn=Math.min(r,g,b), sat=mx>0?(mx-mn)/mx:0;
+      if(sat>0.24){
+        cr=Math.min(248,Math.round(92+0.58*r)); cg=Math.min(248,Math.round(92+0.58*g)); cb=Math.min(248,Math.round(92+0.58*b));
+      }
+      a[i]=cr; a[i+1]=cg; a[i+2]=cb; a[i+3]=Math.round(Math.min(1,ink*1.05)*al*255);
+    }
+    x.putImageData(d,0,0);
+    return c;
+  }catch(err){ return null; }
+}
+function setProblemImage(img,dataUrl,name){
+  st.image={img:img,dataUrl:dataUrl,name:name,w:img.naturalWidth,h:img.naturalHeight,layer:buildImageLayer(img)};
+  st.showImage=false;
+  syncImageUI();
+}
 function drawImageBg(w,h){
-  var img=st.image.img; if(!img) return;
-  var m=10, s=Math.min((w-2*m)/img.width,(h-2*m)/img.height), dw=img.width*s, dh=img.height*s, dx=(w-dw)/2, dy=(h-dh)/2;
-  ctx.save(); ctx.globalAlpha=st.imageOpacity; ctx.drawImage(img,dx,dy,dw,dh);
-  ctx.globalAlpha=1; ctx.strokeStyle=V.line; ctx.lineWidth=1; ctx.strokeRect(dx+.5,dy+.5,dw,dh); ctx.restore();
+  var img=st.image.layer||st.image.img; if(!img) return;
+  var iw=img.width, ih=img.height;
+  var m=10, s=Math.min((w-2*m)/iw,(h-2*m)/ih), dw=iw*s, dh=ih*s, dx=(w-dw)/2, dy=(h-dh)/2;
+  ctx.save();
+  ctx.globalAlpha=st.imageOpacity; ctx.imageSmoothingEnabled=true; ctx.drawImage(img,dx,dy,dw,dh);
+  ctx.globalAlpha=Math.min(.55,st.imageOpacity+.15); ctx.strokeStyle=V.line; ctx.lineWidth=1; ctx.setLineDash([5,4]); ctx.strokeRect(dx+.5,dy+.5,dw,dh);
+  ctx.restore();
 }
 function drawImageBadge(w,h){
   if(!st.image||!st.showImage) return;
-  chipLabel(ctx,'题图底图 · '+Math.round(st.imageOpacity*100)+'%',w-8,h-8,V.muted,'right',{x:0,y:0,w:w,h:h},V.bg);
+  chipLabel(ctx,'参考线稿 · '+Math.round(st.imageOpacity*100)+'%',w-8,h-8,V.muted,'right',{x:0,y:0,w:w,h:h},V.bg);
 }
 function draw(){
   if(!ctx||!cv) return;
@@ -1865,7 +1905,7 @@ function draw(){
   ctx.setTransform(Math.min(2,window.devicePixelRatio||1),0,0,Math.min(2,window.devicePixelRatio||1),0,0);
   ctx.clearRect(0,0,size.w,size.h);
   if(st.image&&st.showFbd===undefined) st.showFbd=true;
-  if(st.image&&st.showImage) drawImageBg(size.w,size.h);
+  if(st.image&&st.showImage){ ctx.save(); ctx.globalAlpha=.5; ctx.fillStyle=V.bg; ctx.fillRect(0,0,size.w,size.h); ctx.restore(); drawImageBg(size.w,size.h); }
   var layout=computeLayout(size.w,size.h);
   st.layout=layout; st.handles={f:null,block:null};
   var p=curParams(), A=getAnalysis();
@@ -1993,8 +2033,8 @@ function onHide(){
 function setImageDataUrl(dataUrl,name){
   var img=new Image();
   img.onload=function(){
-    st.image={img:img,dataUrl:String(dataUrl),name:name||'题图',w:img.naturalWidth,h:img.naturalHeight};
-    st.showImage=true; syncImageUI(); flow('import'); draw();
+    setProblemImage(img,String(dataUrl),name||'题图');
+    flow('import'); draw();
   };
   img.src=dataUrl;
 }

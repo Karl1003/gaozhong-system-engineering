@@ -117,7 +117,7 @@ const payload = {
 };
 
 const banner = '/* 守中致通 · 工程推进数据（build-engineering-status.mjs 生成，勿手改） */\n';
-const body = `window.WB_ENGINEERING =\n${JSON.stringify(payload, null, 2)};\n`;
+const body = `window.WB_ENGINEERING =\n${JSON.stringify(payload)};\n`;
 writeFileSync(join(app, 'src', 'engineering.js'), banner + body, 'utf8');
 
 const live = payload.gates.filter((x) => x.ok === true || x.ok === false).map((x) => `${x.name} ${x.ok ? 'PASS' : 'FAIL'}`).join(' / ');

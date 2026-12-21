@@ -1,7 +1,7 @@
 (function (WB) {
   'use strict';
 
-  var KEYS = { pos: 'wb-learn-pos-v1', week: 'wb-week-plan-v1', classes: 'wb-class-log-v1' };
+  var KEYS = { pos: 'wb-learn-pos-v1', week: 'wb-week-plan-v1', classes: 'wb-class-log-v1', autoplan: 'wb-week-autoplan-v1', seed: 'wb-timetable-seed-v1' };
   var SUBJECT_NAMES = { SX: '数学', YW: '语文', YY: '英语', WL: '物理', HX: '化学', SW: '生物' };
   var SUBJECT_ALIASES = [
     ['数学', 'SX'], ['语文', 'YW'], ['英语', 'YY'], ['英文', 'YY'],
@@ -9,7 +9,7 @@
   ];
   var DEFAULT_POS = { SX: { ci: 3, si: 0 }, YW: { ci: 3, si: 0 }, YY: { ci: 4, si: 0 }, WL: { ci: 2, si: 0 }, HX: { ci: 2, si: 0 }, SW: { ci: 3, si: 0 } };
   var DAY_KEYS = ['', '周一', '周二', '周三', '周四', '周五', '周六', '周日'];
-  var PERIOD_TIMES = [['08:00', '08:45'], ['08:55', '09:40'], ['10:00', '10:45'], ['10:55', '11:40'], ['14:00', '14:45'], ['14:55', '15:40'], ['16:00', '16:45'], ['16:55', '17:40'], ['19:00', '19:45'], ['19:55', '20:40']];
+  var PERIOD_TIMES = [['07:30', '08:20'], ['08:30', '09:20'], ['09:30', '10:20'], ['10:40', '11:30'], ['13:10', '14:00'], ['14:10', '15:00'], ['15:10', '16:00'], ['16:20', '17:10']];
   var CN_NUM = { '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '十': 10, '十一': 11, '十二': 12, '十三': 13, '十四': 14, '十五': 15, '十六': 16, '十七': 17, '十八': 18, '十九': 19, '二十': 20 };
 
   function readJson(key, fallback) {
@@ -164,7 +164,12 @@
     var pad = function (t) { var a = t.split(':'); return String(Number(a[0])).padStart(2, '0') + ':' + a[1]; };
     start = pad(start); end = pad(end);
     if (start >= end) return null;
-    return { start: start, end: end, subject: SUBJECT_NAMES[x.subject] ? x.subject : 'ALL', title: String(x.title || '').slice(0, 120) };
+    return {
+      start: start, end: end, subject: SUBJECT_NAMES[x.subject] ? x.subject : 'ALL',
+      title: String(x.title || '').slice(0, 120),
+      kind: String(x.kind || '').slice(0, 12),
+      note: String(x.note || '').slice(0, 240)
+    };
   }
   function getWeekPlan() {
     var raw = readJson(KEYS.week, {});
@@ -193,7 +198,9 @@
     (slots || []).forEach(function (s) {
       var slot = normalizeSlot(s);
       if (!slot) { skipped++; return; }
-      var title = slot.title || ((SUBJECT_NAMES[slot.subject] || '学习') + '课');
+      if (slot.kind === 'buffer') { skipped++; return; }
+      var title = (slot.title || ((SUBJECT_NAMES[slot.subject] || '学习') + '课')) + (slot.note ? ' · ' + slot.note : '');
+      title = title.slice(0, 120);
       var key = slot.start + '|' + slot.end + '|' + title;
       if (have.has(key)) { skipped++; return; }
       if (!WB.dayPlan || typeof WB.dayPlan.add !== 'function') { skipped++; return; }
@@ -208,7 +215,8 @@
   }
   function addClass(rec) {
     if (!rec || !SUBJECT_NAMES[rec.subject]) return null;
-    var p = clampPos(rec.subject, rec.ci, rec.si);
+    var base = getPos(rec.subject);
+    var p = clampPos(rec.subject, rec.ci == null ? base.ci : rec.ci, rec.si == null ? base.si : rec.si);
     var item = {
       id: 'cls-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 5),
       at: new Date().toISOString(),
@@ -225,6 +233,78 @@
     setPos(item.subject, item.ci, item.si, 'class');
     return item;
   }
+  function todayDateKey() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function seedWeekPlan() {
+    try {
+      var seed = WB.timetableSeed;
+      if (!seed || !seed.week) return false;
+      var marker = readJson(KEYS.seed, '');
+      if (marker === seed.version && localStorage.getItem(KEYS.week) != null) return false;
+      var plan = {};
+      for (var d = 1; d <= 7; d++) {
+        plan[d] = (seed.week[d] || []).map(function (s) { return { start: s.start, end: s.end, subject: s.subject, title: s.title, kind: s.kind, note: s.note }; });
+      }
+      saveWeekPlan(plan);
+      writeJson(KEYS.seed, seed.version);
+      try { localStorage.removeItem(KEYS.autoplan); } catch (e) {}
+      return true;
+    } catch (e) { return false; }
+  }
+  function autoApplyToday() {
+    if (!WB.dayPlan || typeof WB.dayPlan.list !== 'function') return 0;
+    try {
+      var day = todayDateKey();
+      var flag = readJson(KEYS.autoplan, {});
+      if (WB.dayPlan.list().length) {
+        if (!flag || flag.day !== day) writeJson(KEYS.autoplan, { day: day, added: 0, existing: true });
+        return 0;
+      }
+      if (flag && flag.day === day) return 0;
+      var slots = slotsForToday().filter(function (s) { return s.kind !== 'buffer'; });
+      if (!slots.length) return 0;
+      var res = applySlotsToToday(slots);
+      writeJson(KEYS.autoplan, { day: day, added: res.added, at: Date.now() });
+      return res.added;
+    } catch (e) { return 0; }
+  }
+  function posTitle(code, ci, si) {
+    var subj = findSubject(code);
+    if (!subj) return '';
+    var chap = (subj.chapters || [])[ci] || {};
+    var sec = (chap.sections || [])[si] || {};
+    return [chap.title || '', sec.title || ''].filter(Boolean).join(' · ');
+  }
+  function checkin(raw) {
+    var text = String(raw == null ? '' : raw).trim().replace(/^打卡[\s:：]*/, '');
+    var slots = slotsForToday().filter(function (s) { return SUBJECT_NAMES[s.subject]; });
+    var now = new Date();
+    var nowMin = now.getHours() * 60 + now.getMinutes();
+    function toMin(t) { var a = String(t || '').split(':'); return a.length === 2 ? Number(a[0]) * 60 + Number(a[1]) : -1; }
+    var active = null, next = null;
+    slots.forEach(function (s) {
+      var a = toMin(s.start), b = toMin(s.end);
+      if (!active && nowMin >= a && nowMin < b) active = s;
+      if (!next && nowMin < a) next = s;
+    });
+    var subject = detectSubject(text);
+    if (!subject) subject = (active && active.subject) || (next && next.subject) || lastSubject();
+    var pos = detectPosition(subject, text);
+    var base = getPos(subject);
+    var ci = pos ? pos.ci : base.ci, si = pos ? pos.si : base.si;
+    var title = text || (active && active.title) || '课堂打卡';
+    var item = addClass({ subject: subject, ci: ci, si: si, title: title, file: '手动打卡', chars: text.length, excerpt: text || ((active && active.title) || '手动打卡') });
+    if (!item) return { ok: false };
+    var marked = false;
+    if (WB.dayPlan && typeof WB.dayPlan.list === 'function') {
+      var open = WB.dayPlan.list().filter(function (x) { return !x.done && x.subject === subject; });
+      var hit = open.filter(function (x) { return nowMin >= toMin(x.start) && nowMin < toMin(x.end); })[0] || open[0];
+      if (hit && typeof WB.dayPlan.setDone === 'function') marked = !!WB.dayPlan.setDone(hit.id, true);
+    }
+    return { ok: true, item: item, subject: subject, marked: marked, pos: posTitle(subject, ci, si) || title, title: title };
+  }
   function weekStartKey() {
     var d = new Date(); var off = (d.getDay() + 6) % 7; d.setDate(d.getDate() - off);
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -235,6 +315,9 @@
     describePos: describePos, detectSubject: detectSubject, detectChapter: detectChapter, detectPosition: detectPosition,
     todayWeekday: todayWeekday, weekdayFromText: weekdayFromText, periodTime: periodTime,
     getWeekPlan: getWeekPlan, saveWeekPlan: saveWeekPlan, slotsForWeekday: slotsForWeekday, slotsForToday: slotsForToday,
-    applySlotsToToday: applySlotsToToday, listClasses: listClasses, addClass: addClass, weekStartKey: weekStartKey
+    applySlotsToToday: applySlotsToToday, listClasses: listClasses, addClass: addClass, weekStartKey: weekStartKey,
+    seedWeekPlan: seedWeekPlan, autoApplyToday: autoApplyToday, checkin: checkin, posTitle: posTitle
   };
+  seedWeekPlan();
+  if (WB.dayPlan) autoApplyToday();
 })(window.WB = window.WB || {});

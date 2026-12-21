@@ -123,3 +123,4 @@ description: 学业工作台界面实用性与人性化设计规程。改板块�
 - 2026-12-20：M5D125 增加第 13 条「可读性下限」与可读性基准；新增 `styles/readability.css`，全站主视图非豁免小字巡检归零；机检补 CSS 哈希接入、`#view` 作用域与无裸色值。触发信号：用户多次指出「很多页面的小字看不清」。
 - 2026-12-21：M5D136 增加第 14 条「侧栏、顶栏可收起/展开」与外壳折叠基准；左栏补整体收起与左缘展开条（`#railHideBtn/#railRestoreBtn`、`wb-rail-hidden-v1`、`Alt+S`），与既有顶栏 `Alt+T`、右栏便签开关统一；机检补五个外壳折叠钩子与样式检查。触发信号：用户要求所有侧栏、顶栏都可收起、展开。
 - 2026-12-21：M5D146 全路由浏览器巡检补漏：`styles/readability.css` 补 `.bd-showing/.bd-card-foot/.bd-tool-go/.bd-sec-title/.tp-card-meta/.km-num` 等选择器（板块页卡脚注与「未学」、工具入口与折叠标题、专题卡统计、知识结构图节点编号），`check-usability.mjs` 登记这些选择器防止回归；36 条路由复检可见小字 <12px 为 0。
+- 2026-12-21：M5D152 可读性补漏：`readability.css` 补 `#view .tri-link-btn`（三台链接按钮 11.5px）与 `#view .topic-inline-card em`（知识页专题内联统计 11px），并登记进 `check-usability.mjs`；知识页 `.knx-side` 改滚动吸附（≤1120px 单列 static），总览课表滚动条显式可见。

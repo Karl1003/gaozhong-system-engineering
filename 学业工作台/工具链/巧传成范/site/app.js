@@ -1123,7 +1123,9 @@
   var SCHEDULE_KEY = 'ut.schedule';
   var SCHEDULE_PERIOD_KEY = 'ut.schedulePeriods';
   var SCHEDULE_TEMPLATE_KEY = 'ut.scheduleTemplates';
-  var SCHEDULE_PERIOD_DEFAULT = [
+  var SCHEDULE_PERIOD_DEFAULT = (window.SZ_SCHEDULE_DEFAULT && Array.isArray(window.SZ_SCHEDULE_DEFAULT.periods) && window.SZ_SCHEDULE_DEFAULT.periods.length)
+    ? window.SZ_SCHEDULE_DEFAULT.periods.slice(0, 12)
+    : [
     { no: '1', start: '08:00', end: '08:45' }, { no: '2', start: '08:55', end: '09:40' },
     { no: '3', start: '10:00', end: '10:45' }, { no: '4', start: '10:55', end: '11:40' },
     { no: '5', start: '14:00', end: '14:45' }, { no: '6', start: '14:55', end: '15:40' },
@@ -1186,7 +1188,8 @@
     };
   });
   var SCHEDULE_DAYS = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
-  var SCHEDULE_DATA = store.get(SCHEDULE_KEY, {});
+  var SCHEDULE_DATA = store.get(SCHEDULE_KEY, null);
+  if (!SCHEDULE_DATA || typeof SCHEDULE_DATA !== 'object' || Array.isArray(SCHEDULE_DATA)) SCHEDULE_DATA = {};
   var SCHEDULE_WEEK = null;
 
   function scheduleISO(date) {
@@ -1210,6 +1213,25 @@
     if (!SCHEDULE_WEEK) SCHEDULE_WEEK = scheduleISO(scheduleMonday(new Date()));
     return SCHEDULE_WEEK;
   }
+  function scheduleSeedDefault() {
+    var seed = window.SZ_SCHEDULE_DEFAULT;
+    if (!seed || !seed.cells) return;
+    if (store.get('ut.scheduleSeed', '') === seed.version) return;
+    if (seed.periods && seed.periods.length) { SCHEDULE_PERIODS = seed.periods.map(scheduleNormalizePeriod); scheduleSavePeriods(); }
+    var weekKey = scheduleCurrentWeek();
+    SCHEDULE_DATA[weekKey] = {};
+    Object.keys(seed.cells).forEach(function (day) {
+      var dIndex = Number(day) - 1;
+      if (dIndex < 0 || dIndex > 6) return;
+      Object.keys(seed.cells[day]).forEach(function (pIndex) {
+        var value = seed.cells[day][pIndex];
+        if (value) SCHEDULE_DATA[weekKey][dIndex + '-' + pIndex] = String(value).slice(0, 24);
+      });
+    });
+    store.set(SCHEDULE_KEY, SCHEDULE_DATA);
+    store.set('ut.scheduleSeed', seed.version);
+  }
+  scheduleSeedDefault();
   function scheduleWeekData(create) {
     var key = scheduleCurrentWeek();
     if (!SCHEDULE_DATA[key] && create) SCHEDULE_DATA[key] = {};
@@ -1308,7 +1330,7 @@
     var result = [];
     SCHEDULE_PERIODS.forEach(function (period, index) {
       var value = String(cells[dayIndex + '-' + index] || '').trim();
-      if (value) result.push({ period: period, text: value });
+      if (value && value !== '缓冲') result.push({ period: period, text: value });
     });
     return result;
   }
@@ -13499,7 +13521,7 @@
     if (items.length > 3) {
       var more = document.createElement('li');
       more.className = 'is-empty';
-      more.textContent = '本周还有 ' + (items.length - 3) + ' 节';
+      more.textContent = '今天还有 ' + (items.length - 3) + ' 节';
       list.appendChild(more);
     }
   }

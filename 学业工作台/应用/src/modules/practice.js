@@ -502,7 +502,7 @@
       </div>
     </aside>`;
     const q = `<main class="pr-main reading" data-reading="practice:${esc(st.subject || '')}:${esc(item.id || item.n || '')}">
-      <div class="card pr-question">
+      <div class="card pr-question pr-q-${esc(item.kind || 'subjective')}">
         <div class="pr-q-head"><div class="pr-q-meta">${meta}</div><div class="pr-q-num">第 ${item.n} 题</div></div>
         ${passage}
         ${item.kind === 'fill' ? fillStemHtml(ctx, st, item) : `<div class="pr-stem pr-rich" data-pr-stem>${elText(ctx, item.stem)}</div>`}

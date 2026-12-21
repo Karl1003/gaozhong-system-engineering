@@ -644,6 +644,7 @@ function mount(root, ctx) {
             <div class="plan-head-acts">${hasWeekPlan ? `<button class="btn ghost small" data-action="plan-from-week" title="按每周课表把今天星期${'一二三四五六日'[(new Date().getDay() + 6) % 7]}的课排进今日课表">按周课表${weekSlots.length ? ' +' + weekSlots.length : ''}</button>` : ''}<button class="btn ghost small" data-action="plan-to-tasks" title="把今天课表里还没转任务的节，一次加到今日任务">转任务</button><button class="btn ghost small" data-action="plan-copy-last" title="把最近一天排过的课复制到今天">沿用</button><span class="plan-now">现在 ${nowText}</span></div>
           </div>
           <div class="plan-list">${rows.length ? rows.join('') : '<div class="plan-empty">今天还没排课。<span data-ex>先加一节 45 分钟的，把要学的内容写清楚。</span></div>'}</div>
+          <div class="checkin-bar" data-checkin-wrap><input class="checkin-input" id="wbCheckinInput" type="text" maxlength="80" placeholder="输入打卡：数学 4.1 指数；只写「打卡」按当前课表" autocomplete="off" aria-label="输入打卡内容"><button class="btn small" type="button" data-action="checkin-submit">打卡</button></div>
           <div class="plan-form">
             <input type="time" id="planStart" value="${defStart}" title="开始时间">
             <span class="plan-dash">至</span>

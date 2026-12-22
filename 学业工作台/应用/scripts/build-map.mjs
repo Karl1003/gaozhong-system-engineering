@@ -93,7 +93,7 @@ function sectionNodes(md) {
       const k = t.indexOf(':');
       out.push(k > 0 ? { k: clean(t.slice(0, k)), v: clean(t.slice(k + 1)) } : { k: clean(t), v: '' });
     }
-    return out;
+    return out.map(n => (/^阶段\s*\d+$/.test(n.k) && n.v) ? { k: n.v, v: '' } : n);
   }
   if (/^\s*mindmap/m.test(block)) {
     return mindmapLevels(block).filter(r => r.depth === 1).map(r => ({ k: r.text, v: '' }));

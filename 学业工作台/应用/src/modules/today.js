@@ -634,7 +634,7 @@ function mount(root, ctx) {
         if (gap >= 5 && gap <= 180) rows.push(`<div class="plan-break">课间休息 ${gap} 分钟</div>`);
       }
     });
-    const LS = WB.learningState || null, weekSlots = LS ? LS.slotsForToday() : [], hasWeekPlan = !!(LS && Object.keys(LS.getWeekPlan()).some(k => (LS.getWeekPlan()[k] || []).length));
+    const LS = WB.learningState || null, weekSlots = (LS ? LS.slotsForToday() : []).filter(s => s && s.kind !== 'buffer'), hasWeekPlan = !!(LS && Object.keys(LS.getWeekPlan()).some(k => (LS.getWeekPlan()[k] || []).length));
     return `
       <div class="dash-block" data-block="plan">
         ${head('plan')}
@@ -688,6 +688,9 @@ function mount(root, ctx) {
       </div>
       <div class="dash-mini"><b>${BLOCK_NAME[k]}</b><button type="button" class="btn ghost small" data-dash-expand>展开</button></div>`;
     const last = window.WB && WB.router && WB.router.last ? WB.router.last() : null;
+    const best = window.WB && WB.nextBest && WB.nextBest.peek ? WB.nextBest.peek() : null;
+    const heroNext = next ? next.title : (best ? best.label : (todayTasks.length ? '今日已收口' : '先加一项'));
+    const heroNextSmall = next ? (next.startedAt ? '已学 ' + wbTaskSpent(next) + ' 分钟 · 点继续' : (next.minutes || 15) + ' 分钟 · 点开始即计时') : (best ? '点一下自动继续' : '任务由你定');
     const resume = last && last.hash && last.key !== 'today' ? `<button class="btn ghost" data-action="resume-last" title="回到上次离开的位置${last.title ? '：' + ctx.helpers.esc(last.title) : ''}">继续上次</button>` : '';
     return `
   <section class="page overview">
@@ -712,7 +715,7 @@ function mount(root, ctx) {
       </div>
       <div class="overview-stats">
         <button type="button" class="overview-stat" data-nav="progress" title="打开学情周报" aria-label="打开学情周报"><span>今日进度</span><b>${p.pct}%</b><i class="progress-line"><em style="width:${p.pct}%"></em></i><small>已完成 ${p.done} / ${p.total} 件</small></button>
-        <button type="button" class="overview-stat" data-action="focus-next" title="${next ? '开始或继续下一件' : '查看下一件'}" aria-label="${next ? '开始或继续下一件' : '查看下一件'}"><span>下一件</span><b class="stat-text">${next ? ctx.helpers.esc(next.title) : (todayTasks.length ? '今日已收口' : '先加一项')}</b><small>${next ? (next.startedAt ? '已学 ' + wbTaskSpent(next) + ' 分钟 · 点继续' : (next.minutes || 15) + ' 分钟 · 点开始即计时') : '任务由你定'}</small></button>
+        <button type="button" class="overview-stat" data-action="focus-next" title="${ctx.helpers.esc(best ? '一键下一步：' + best.label : (next ? '开始或继续下一件' : '查看下一件'))}" aria-label="${ctx.helpers.esc(best ? '一键下一步：' + best.label : (next ? '开始或继续下一件' : '查看下一件'))}"><span>下一件</span><b class="stat-text">${ctx.helpers.esc(heroNext)}</b><small>${ctx.helpers.esc(heroNextSmall)}</small></button>
         <button type="button" class="overview-stat" data-action="start-review" title="${due.length ? '开始今日到期复习' : '查看今日复习状态'}" aria-label="${due.length ? '开始今日到期复习' : '查看今日复习状态'}"><span>到期复习</span><b>${due.length ? due.length + ' 张' : '无'}</b><small>${due.length ? '先复习再开新课' : '今天没有到期卡'}</small></button>
         <button type="button" class="overview-stat" data-nav="practice" title="打开真实题库" aria-label="打开真实题库"><span>真实题库</span><b class="stat-text">${(ctx.data.quiz && ctx.data.quiz.count) || 0} 题</b><small data-ex>真题 / 导引 / 教材原题 · 自产题隔离</small></button>
       </div>

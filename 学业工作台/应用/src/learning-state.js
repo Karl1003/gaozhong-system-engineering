@@ -300,7 +300,13 @@
     var marked = false;
     if (WB.dayPlan && typeof WB.dayPlan.list === 'function') {
       var open = WB.dayPlan.list().filter(function (x) { return !x.done && x.subject === subject; });
-      var hit = open.filter(function (x) { return nowMin >= toMin(x.start) && nowMin < toMin(x.end); })[0] || open[0];
+      function dist(x) {
+        var a = toMin(x.start), b = toMin(x.end);
+        if (a < 0 || b < 0) return 1e9;
+        if (nowMin >= a && nowMin < b) return 0;
+        return nowMin < a ? a - nowMin : nowMin - b;
+      }
+      var hit = open.slice().sort(function (a, b) { return dist(a) - dist(b); })[0];
       if (hit && typeof WB.dayPlan.setDone === 'function') marked = !!WB.dayPlan.setDone(hit.id, true);
     }
     return { ok: true, item: item, subject: subject, marked: marked, pos: posTitle(subject, ci, si) || title, title: title };

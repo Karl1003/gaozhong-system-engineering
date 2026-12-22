@@ -242,3 +242,13 @@
 .checkin-bar .checkin-input:focus{outline:none;border-color:var(--teal)}
 .checkin-bar .btn{border-radius:6px;flex:none}
 .checkin-bar .footnote{margin:0;font-size:12px;color:var(--tx2)}
+
+/* 设置弹层与抽屉打开时收起悬浮坞，避免遮住底部操作按钮或触发后台快捷键 */
+body:has(.wb-set.open) #wbDock,
+body:has(.wb-set.open) #wbAssist,
+body:has(.wb-set.open) #wb-export-panel,
+body:has(.drawer.show) #wbDock,
+body:has(.drawer.show) #wbAssist,
+body:has(.drawer.show) #wb-export-panel {
+  display: none !important;
+}

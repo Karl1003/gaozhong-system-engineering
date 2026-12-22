@@ -331,22 +331,28 @@
     const boardList = knBoardsFor(d, subj, sec, related);
     const firstBoard = boardList[0] || null;
     const firstBoardCards = firstBoard ? (d.cards || []).filter(c => c.bid === firstBoard.id) : [];
-    const firstCard = firstBoardCards[0] || related[0] || null;
-    const firstCardId = firstCard ? (firstCard.id || '') : '';
-    const briefs = knBriefCards(subj, sec);
-    const res = knResources(subj, sec);
-    const secMethods = knSectionMethods(d, ctx, subj, sec);
-    const reciteHit = knReciteFor(subj, sec);
     const secKey = knNorm(secTitle);
     const nodeItems = (sec.nodes || [])
-      .map(n => ({ label: String(n.k || '').trim(), note: String(n.v || '').trim() }))
+      .map(n => {
+        const rawK = String(n.k || '').trim();
+        const rawV = String(n.v || '').trim();
+        const placeholder = /^阶段\s*\d+$/.test(rawK);
+        return { label: placeholder && rawV ? rawV : rawK, note: placeholder ? '' : rawV };
+      })
       .filter(n => n.label && knNorm(n.label) !== secKey)
       .slice(0, 16)
       .map(n => {
         const card = knNodeCard(d, subj, n.label);
         return { label: n.label, note: n.note, cardId: card ? card.id : '', cardTitle: card ? card.title : '' };
       });
-    const nodeText = (sec.nodes || []).slice(0, 4).map(n => n.k).filter(Boolean).join('、');
+    const firstNodeCard = nodeItems.find(n => n.cardId);
+    const firstCard = (firstNodeCard && (d.cards || []).find(c => c.id === firstNodeCard.cardId)) || related[0] || firstBoardCards[0] || null;
+    const firstCardId = firstCard ? (firstCard.id || '') : '';
+    const briefs = knBriefCards(subj, sec);
+    const res = knResources(subj, sec);
+    const secMethods = knSectionMethods(d, ctx, subj, sec);
+    const reciteHit = knReciteFor(subj, sec);
+    const nodeText = nodeItems.slice(0, 4).map(n => n.label).join('、');
 
     const LSx = WB.learningState || null;
     const subjBtns = orderedSubs.map(x => {
@@ -482,7 +488,7 @@
           <h1>${e(secTitle)}</h1>
           <span class="knx-pos">第 ${Number(ci) + 1} 章 · 第 ${Number(si) + 1} 节 / 本章 ${chap.sections.length} 节</span>
         </div>
-        <p class="knx-lead">这一节讲：<b>${e(nodeText || '（节点待抽）')}</b>${(sec.nodes || []).length > 4 ? ` 等 ${(sec.nodes || []).length} 个节点` : ''}。先在这里把结构说清楚，再打开卡与考法。</p>
+        <p class="knx-lead">这一节讲：<b>${e(nodeText || '（节点待抽）')}</b>${nodeItems.length > 4 ? ` 等 ${nodeItems.length} 个节点` : ''}。先在这里把结构说清楚，再打开卡与考法。</p>
       </header>
 
       <details class="knx-catalog">
@@ -495,7 +501,7 @@
           <section class="knx-card knx-core">
             <div class="knx-card-head"><span class="kicker">核心知识</span><h2>这一节要掌握的 ${nodeItems.length} 个节点</h2><span class="knx-hint">带「打开卡」的节点可直达知识卡</span></div>
             <div class="knx-nodes">${nodesHtml}</div>
-            <div class="knx-judge"><span class="kicker">学会判据</span><p>合上地图能说出这一节 ${(sec.nodes || []).length} 个节点谁先谁后，并各举一例，算学会。</p></div>
+            <div class="knx-judge"><span class="kicker">学会判据</span><p>合上地图能说出这一节 ${nodeItems.length} 个节点谁先谁后，并各举一例，算学会。</p></div>
             ${briefHtml}
           </section>
 

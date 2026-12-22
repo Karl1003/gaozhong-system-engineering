@@ -224,7 +224,7 @@
       method: '',
       filter: '',
       kindFilter: '',
-      idx: 0,
+      idx: (store.last && Number.isFinite(+store.last.idx)) ? Math.max(0, Math.floor(+store.last.idx)) : 0, loadSeq: 0,
       selected: [],
       phase: 'idle',
       revealed: {},
@@ -541,11 +541,13 @@
 
   function loadCurrent(root, ctx) {
     const st = stateFor(root, ctx);
-    st.loading = true;
-    st.error = '';
+    const seq = (st.loadSeq = (st.loadSeq || 0) + 1);
+    function alive() { return root.dataset.wbModule === 'practice' && root._pr === st && st.loadSeq === seq; }
+    st.loading = true; st.error = ''; st.bank = null;
     paint(root, ctx);
-    ensureKatex(st.doc);
+    ensureKatex(st.doc).then(function () { if (alive() && !st.loading) renderMath(root); });
     ensureIndex(st.doc).then(function (index) {
+      if (!alive()) return null;
       st.index = index;
       const meta = index.sources.find(function (s) { return s.id === st.source; });
       const subjects = SUBJECT_ORDER.filter(function (c) { return meta && meta.bySubject && meta.bySubject[c] > 0; });
@@ -554,12 +556,14 @@
       if (st.source !== 'guide') st.method = '';
       return ensureBank(st.doc, st.source, st.subject);
     }).then(function (bank) {
+      if (!alive() || bank === null) return;
       st.loading = false;
       st.bank = bank;
       if (!bank) st.error = '未找到对应题库分片';
       saveLast(st);
       paint(root, ctx);
     }).catch(function (err) {
+      if (!alive()) return;
       st.loading = false;
       st.error = (err && err.message) || '网络或分片错误';
       paint(root, ctx);
@@ -777,6 +781,7 @@
 
   function unmount(root) {
     if (!root) return;
+    if (root._pr) root._pr.loadSeq = (root._pr.loadSeq || 0) + 1;
     if (root._prHandler) root.removeEventListener('click', root._prHandler);
     if (root._prChange) root.removeEventListener('change', root._prChange);
     if (root._prInput) root.removeEventListener('input', root._prInput);

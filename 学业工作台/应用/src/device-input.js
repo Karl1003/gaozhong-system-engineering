@@ -609,6 +609,7 @@
   function onDocumentKeydown(e) {
     if (e.isComposing || e.keyCode === 229) return;
     if (menuOpen || sheetOpen) return;
+    if (document.querySelector('.wb-set.open, .drawer.show')) return;
     var t = e.target && e.target.nodeType === 1 ? e.target : document.activeElement;
     if (!e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey && e.key === 'Enter' && t && t.id) {
       if (t.id === 'planTitle') { e.preventDefault(); clickAction('[data-action="plan-add"]'); return; }

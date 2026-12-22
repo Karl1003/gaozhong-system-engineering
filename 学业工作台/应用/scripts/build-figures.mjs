@@ -76,7 +76,7 @@ for (const it of items) {
     license: it.license,
     attribution: it.attribution,
     source: it.source || '',
-    source_url: it.source_url || '',
+    source_url: /^https?:\/\//i.test(String(it.source_url || '').trim()) ? String(it.source_url).trim() : '',
     internalOnly: it.internalOnly === true
   };
 }

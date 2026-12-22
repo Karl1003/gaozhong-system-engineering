@@ -1,0 +1,58 @@
+{
+  "schema": "workbench/sites/v1",
+  "note": "一源多站单一清单：同一源码树与同一 VERSION 生成总站与各子站；子站各自带入口、VERSION、site.json，可整体部署也可单站部署。新增子站先改本表，再由 scripts/build-web.ps1 构建与校验。",
+  "portal": {
+    "id": "portal",
+    "name": "守中致通",
+    "title": "守中致通 · 运营总站",
+    "path": ".",
+    "entry": "index.html"
+  },
+  "sites": [
+    {
+      "id": "workbench",
+      "order": 1,
+      "name": "学业工作台",
+      "badge": "主产品",
+      "tagline": "解行相应 · 巧传成范 · 法依程式",
+      "description": "三位一体的学习总装面：六科知识、真实题库、方法工具、实验室入口、学情与建设治理，共用同一套数据与路由。",
+      "path": "workbench/",
+      "entry": "workbench/index.html",
+      "kind": "spa",
+      "shareable": true,
+      "accent": "#7cc8ff",
+      "tags": ["三位一体", "六科学习", "可安装 PWA"],
+      "source": "."
+    },
+    {
+      "id": "lab",
+      "order": 2,
+      "name": "实验室",
+      "badge": "可单独分享",
+      "tagline": "高中虚拟演示与实验目录",
+      "description": "物理、化学、生物、数学交互演示与实验卡；独立入口、独立版本，适合只把实验室链接发给老师或同学。",
+      "path": "lab/",
+      "entry": "lab/index.html",
+      "kind": "static",
+      "shareable": true,
+      "accent": "#49d7c5",
+      "tags": ["实验目录", "交互演示", "独立子站"],
+      "source": "zones/lab"
+    },
+    {
+      "id": "tools",
+      "order": 3,
+      "name": "巧传成范",
+      "badge": "工具子站",
+      "tagline": "计算、求解、文本与效率工具",
+      "description": "独立工具链入口：计算器、单位换算、公式与模型、解题台、格式处理、学习效率工具；本地优先，数据留在浏览器。",
+      "path": "tools/",
+      "entry": "tools/index.html",
+      "kind": "static",
+      "shareable": true,
+      "accent": "#f0c36a",
+      "tags": ["工具链", "本地优先", "独立子站"],
+      "source": "../工具链/巧传成范/site"
+    }
+  ]
+}

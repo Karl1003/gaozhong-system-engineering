@@ -1,6 +1,4 @@
-﻿
-
-param([switch]$WithHandoff)
+﻿param([switch]$WithHandoff)
 $ErrorActionPreference = 'Stop'
 $app = Split-Path -Parent $PSScriptRoot
 $productRoot = Split-Path -Parent $app
@@ -12,6 +10,8 @@ function Read-Utf8([string]$path) {
   return [System.IO.File]::ReadAllText($path, [System.Text.Encoding]::UTF8)
 }
 function Write-Utf8([string]$path, [string]$text) {
+  $dir = Split-Path -Parent $path
+  if ($dir -and -not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
   [System.IO.File]::WriteAllText($path, $text, $utf8NoBom)
 }
 function Check-File([string]$path, [string]$label) {
@@ -22,13 +22,22 @@ function Resolve-AppPath([string]$path) {
   if ([System.IO.Path]::IsPathRooted($path)) { return $path }
   return (Join-Path $app $path)
 }
+function Esc-Html([string]$s) {
+  return [System.Net.WebUtility]::HtmlEncode([string]$s)
+}
+function Assert-SiteRelativePath([string]$p, [string]$label) {
+  if ([string]::IsNullOrWhiteSpace($p)) { throw "站点清单缺路径：$label" }
+  if ($p.StartsWith('/') -or $p.StartsWith('\') -or $p -match '^[A-Za-z]:') { throw "站点路径必须为站点内相对路径：$label=$p" }
+  if ($p -match '(^|[\\/])\.\.([\\/]|$)') { throw "站点路径不得越出站点根：$label=$p" }
+}
 
 $versionPath = Join-Path $app 'VERSION'
 $configPath = Join-Path $app 'config\workbench.json'
 $version = (Read-Utf8 $versionPath).Trim()
+$displayVersion = 'v' + ($version -replace '-.*$', '')
 $cfg = Read-Utf8 $configPath | ConvertFrom-Json
 if ($cfg.product.version -ne $version) { throw "版本不一致：VERSION=$version，workbench.json=$($cfg.product.version)" }
-if (-not $cfg.zones -or $cfg.zones.Count -ne 3) { throw "配置必须正好 3 个区" }
+if (-not $cfg.zones -or $cfg.zones.Count -ne 3) { throw '配置必须正好 3 个区' }
 
 $knowledgeZone = $cfg.zones | Where-Object { $_.id -eq 'knowledge' } | Select-Object -First 1
 $toolboxZone = $cfg.zones | Where-Object { $_.id -eq 'toolbox' } | Select-Object -First 1
@@ -45,6 +54,33 @@ Check-File $buildSource '建设区原件' | Out-Null
 Check-File (Join-Path $app 'config\layout.js') '布局生成物（先运行 build-layout.ps1）' | Out-Null
 if (-not (Test-Path -LiteralPath $toolboxSite)) { throw "缺少工具箱站点目录：$toolboxSite" }
 
+$sitesPath = Join-Path $app 'contracts\sites.json'
+Check-File $sitesPath '一源多站清单 contracts/sites.json' | Out-Null
+$sitesCfg = Read-Utf8 $sitesPath | ConvertFrom-Json
+if ($sitesCfg.schema -ne 'workbench/sites/v1') { throw "sites.json schema 必须为 workbench/sites/v1，当前=$($sitesCfg.schema)" }
+if (-not $sitesCfg.portal -or -not $sitesCfg.portal.id) { throw 'sites.json 缺少 portal' }
+$sites = @($sitesCfg.sites | Sort-Object { [int]$_.order })
+if ($sites.Count -lt 2) { throw "sites.json 至少需要 2 个子站，当前=$($sites.Count)" }
+$siteIds = @{}
+$siteOrders = @{}
+$siteByPath = @{}
+foreach ($s in $sites) {
+  if (-not $s.id -or -not $s.name -or -not $s.entry -or -not $s.path) { throw 'sites.json 子站字段不完整（id/name/entry/path）' }
+  Assert-SiteRelativePath ([string]$s.path) "sites.$($s.id).path"
+  Assert-SiteRelativePath ([string]$s.entry) "sites.$($s.id).entry"
+  if ($siteIds.ContainsKey($s.id)) { throw "sites.json id 重复：$($s.id)" }
+  $siteIds[$s.id] = $true
+  if ($siteOrders.ContainsKey([string]$s.order)) { throw "sites.json order 重复：$($s.order)" }
+  $siteOrders[[string]$s.order] = $true
+  $entryPath = [string]$s.entry
+  if (-not $entryPath.EndsWith('/index.html')) { throw "sites.$($s.id).entry 必须指向 index.html（当前：$entryPath）" }
+  if (-not $entryPath.StartsWith(([string]$s.path).TrimEnd('/') + '/')) { throw "sites.$($s.id).entry 必须位于 path 内" }
+  $srcPath = Resolve-AppPath ([string]$s.source)
+  if (-not (Test-Path -LiteralPath $srcPath)) { throw "sites.$($s.id) 源目录不存在：$srcPath" }
+  $siteByPath[$s.id] = $s
+}
+if (-not $siteByPath.ContainsKey('lab')) { throw 'sites.json 必须包含 lab 子站（实验室独立分享）' }
+
 if (Test-Path -LiteralPath $webRoot) {
   $resolvedWeb = (Resolve-Path -LiteralPath $webRoot).Path
   if ($resolvedWeb -ne $webRoot) { throw "网页版目录解析异常：$resolvedWeb" }
@@ -52,47 +88,160 @@ if (Test-Path -LiteralPath $webRoot) {
 }
 New-Item -ItemType Directory -Path $webRoot -Force | Out-Null
 New-Item -ItemType Directory -Path (Join-Path $webRoot 'assets') -Force | Out-Null
+foreach ($name in @('app-icon-192.png', 'app-icon-512.png', 'app-icon.ico')) {
+  $assetSrc = Join-Path $app "assets\$name"
+  Check-File $assetSrc "站点图标 $name" | Out-Null
+  Copy-Item -LiteralPath $assetSrc -Destination (Join-Path $webRoot "assets\$name") -Force
+}
+Copy-Item -LiteralPath $versionPath -Destination (Join-Path $webRoot 'VERSION') -Force
+
+# ── 1. 总站（母站）──────────────────────────────────────────────
+$portalTplPath = Join-Path $app 'portal\index.html'
+Check-File $portalTplPath '总站模板 portal/index.html' | Out-Null
+$portalTpl = Read-Utf8 $portalTplPath
+
+function Get-SiteCardsHtml($siteList) {
+  $cards = @()
+  foreach ($s in $siteList) {
+    $tags = (@($s.tags) | Where-Object { $_ } | ForEach-Object { '<span class="tag">' + (Esc-Html ([string]$_)) + '</span>' }) -join ''
+    $orderText = ([int]$s.order).ToString('00')
+    $accent = if ($s.accent) { Esc-Html ([string]$s.accent) } else { '#7cc8ff' }
+    $badge = Esc-Html ([string]$s.badge)
+    $name = Esc-Html ([string]$s.name)
+    $tagline = Esc-Html ([string]$s.tagline)
+    $desc = Esc-Html ([string]$s.description)
+    $href = './' + [string]$s.entry
+    $copyRel = './' + ([string]$s.path).TrimEnd('/') + '/'
+    $cards += @"
+<article class="site-card" style="--accent: $accent" data-site-id="$([string]$s.id)">
+  <div class="site-card-top"><span class="site-order">$orderText</span><span class="site-badge">$badge</span></div>
+  <h3>$name</h3>
+  <p class="site-tagline">$tagline</p>
+  <p class="site-desc">$desc</p>
+  <div class="site-tags">$tags</div>
+  <div class="site-actions">
+    <a class="site-enter" href="$href">进入子站 <span>→</span></a>
+    <button class="site-copy" type="button" data-copy-site="$copyRel" title="复制这个子站的完整链接">复制链接</button>
+  </div>
+</article>
+"@
+  }
+  return ($cards -join "`r`n")
+}
+
+$primarySite = $sites | Select-Object -First 1
+$labSite = $siteByPath['lab']
+$portalHtml = $portalTpl
+$portalHtml = $portalHtml.Replace('__VERSION__', $version)
+$portalHtml = $portalHtml.Replace('__DISPLAY_VERSION__', $displayVersion)
+$portalHtml = $portalHtml.Replace('__SITE_COUNT__', [string]$sites.Count)
+$portalHtml = $portalHtml.Replace('__SITE_CARDS__', (Get-SiteCardsHtml $sites))
+$portalHtml = $portalHtml.Replace('__PRIMARY_NAME__', (Esc-Html ([string]$primarySite.name)))
+$portalHtml = $portalHtml.Replace('__PRIMARY_HREF__', [string]$primarySite.entry)
+$portalHtml = $portalHtml.Replace('__LAB_HREF__', [string]$labSite.entry)
+Write-Utf8 (Join-Path $webRoot 'index.html') $portalHtml
+
+$portalManifest = [ordered]@{
+  id = './'
+  name = '守中致通 · 运营总站'
+  short_name = '守中致通'
+  description = '守中致通一源多站总站：学业工作台、实验室与巧传成范子站入口。'
+  lang = 'zh-CN'
+  start_url = './index.html'
+  scope = './'
+  display = 'standalone'
+  display_override = @('standalone', 'minimal-ui')
+  background_color = '#071019'
+  theme_color = '#071019'
+  icons = @(
+    [ordered]@{ src = 'assets/app-icon-192.png'; sizes = '192x192'; type = 'image/png'; purpose = 'any' },
+    [ordered]@{ src = 'assets/app-icon-512.png'; sizes = '512x512'; type = 'image/png'; purpose = 'any' }
+  )
+}
+Write-Utf8 (Join-Path $webRoot 'manifest.webmanifest') (($portalManifest | ConvertTo-Json -Depth 10) + "`r`n")
+
+# 旧根地址过渡页：统一指到 workbench 子站，旧书签不 404
+$subtabRedirects = [ordered]@{
+  '词汇台.html' = '../workbench/index.html#/subject/YY/vocab'
+  '语法台.html' = '../workbench/index.html#/subject/YY/grammar'
+  '古文台.html' = '../workbench/index.html#/subject/YW/guwen'
+  '写作台.html' = '../workbench/index.html#/subject/YW/writing'
+  '概念台.html' = '../workbench/index.html#/subject/SX/concept'
+  '方法台.html' = '../workbench/index.html#/subject/SX/method'
+  '实验台.html' = '../workbench/index.html#/subject/WL/experiment'
+  '模型台.html' = '../workbench/index.html#/subject/SX/model'
+  '实验模型台-v1.0.html' = '../workbench/index.html#/subject/SX/model'
+}
+$oldPaths = [ordered]@{
+  'legacy/解行相应.html' = '../workbench/index.html#knowledge'
+  'legacy/学业知识库.html' = '../workbench/index.html#knowledge'
+  '知识库/解行相应.html' = '../workbench/index.html#knowledge'
+  '知识库/index.html' = '../workbench/index.html#knowledge'
+  '总档案/index.html' = '../workbench/index.html'
+  '总档案/解行相应.html' = '../workbench/index.html#knowledge'
+  '总档案/学业知识库.html' = '../workbench/index.html#knowledge'
+  '应用/index.html' = '../workbench/index.html'
+  '工具箱/index.html' = '../workbench/index.html#toolbox'
+  '巧传成范/index.html' = '../workbench/index.html#toolbox'
+  '建设区/建设区.html' = '../workbench/index.html#build'
+  '建设区/index.html' = '../workbench/index.html#build'
+  '守中致通-手机版.html' = 'workbench/index.html'
+  'zones/knowledge/index.html' = '../../workbench/index.html#knowledge'
+  'zones/toolbox/index.html' = '../../workbench/index.html#toolbox'
+  'zones/build/index.html' = '../../workbench/index.html#build'
+  'zones/build/AI主题全景.html' = '../../../workbench/index.html#build'
+}
+foreach ($k in $subtabRedirects.Keys) { $oldPaths['子台/' + $k] = $subtabRedirects[$k] }
+foreach ($rel in $oldPaths.Keys) {
+  $to = $oldPaths[$rel]
+  $page = "<!doctype html><html lang=""zh-CN""><head><meta charset=""utf-8""><meta name=""robots"" content=""noindex""><meta http-equiv=""refresh"" content=""0;url=$to""><title>入口已迁移</title></head><body><p>该地址已迁移到 <a href=""$to"">现行入口</a>。</p></body></html>"
+  Write-Utf8 (Join-Path $webRoot ($rel -replace '/', '\')) $page
+}
+
+# ── 2. 工作台子站 ──────────────────────────────────────────────
+$wbRoot = Join-Path $webRoot 'workbench'
+New-Item -ItemType Directory -Path $wbRoot -Force | Out-Null
+New-Item -ItemType Directory -Path (Join-Path $wbRoot 'assets') -Force | Out-Null
 if (Test-Path -LiteralPath (Join-Path $app 'assets\audio')) {
-  New-Item -ItemType Directory -Path (Join-Path $webRoot 'assets\audio') -Force | Out-Null
+  New-Item -ItemType Directory -Path (Join-Path $wbRoot 'assets\audio') -Force | Out-Null
   Get-ChildItem -LiteralPath (Join-Path $app 'assets\audio') -File | ForEach-Object {
-    Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $webRoot 'assets\audio') -Force
+    Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $wbRoot 'assets\audio') -Force
   }
 }
 if (Test-Path -LiteralPath (Join-Path $app 'assets\lab-icons')) {
-  New-Item -ItemType Directory -Path (Join-Path $webRoot 'assets\lab-icons') -Force | Out-Null
+  New-Item -ItemType Directory -Path (Join-Path $wbRoot 'assets\lab-icons') -Force | Out-Null
   Get-ChildItem -LiteralPath (Join-Path $app 'assets\lab-icons') -File | ForEach-Object {
-    Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $webRoot 'assets\lab-icons') -Force
+    Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $wbRoot 'assets\lab-icons') -Force
   }
 }
-New-Item -ItemType Directory -Path (Join-Path $webRoot 'config') -Force | Out-Null
-New-Item -ItemType Directory -Path (Join-Path $webRoot 'runtime') -Force | Out-Null
-New-Item -ItemType Directory -Path (Join-Path $webRoot 'zones') -Force | Out-Null
-New-Item -ItemType Directory -Path (Join-Path $webRoot 'zones\knowledge') -Force | Out-Null
-New-Item -ItemType Directory -Path (Join-Path $webRoot 'zones\toolbox') -Force | Out-Null
-New-Item -ItemType Directory -Path (Join-Path $webRoot 'zones\build') -Force | Out-Null
-New-Item -ItemType Directory -Path (Join-Path $webRoot 'docs') -Force | Out-Null
+New-Item -ItemType Directory -Path (Join-Path $wbRoot 'config') -Force | Out-Null
+New-Item -ItemType Directory -Path (Join-Path $wbRoot 'runtime') -Force | Out-Null
+New-Item -ItemType Directory -Path (Join-Path $wbRoot 'zones') -Force | Out-Null
+New-Item -ItemType Directory -Path (Join-Path $wbRoot 'zones\knowledge') -Force | Out-Null
+New-Item -ItemType Directory -Path (Join-Path $wbRoot 'zones\toolbox') -Force | Out-Null
+New-Item -ItemType Directory -Path (Join-Path $wbRoot 'zones\build') -Force | Out-Null
+New-Item -ItemType Directory -Path (Join-Path $wbRoot 'docs') -Force | Out-Null
 
-Copy-Item -LiteralPath (Join-Path $app 'index.html') -Destination (Join-Path $webRoot 'index.html') -Force
-Copy-Item -LiteralPath $versionPath -Destination (Join-Path $webRoot 'VERSION') -Force
-Copy-Item -LiteralPath (Join-Path $app 'manifest.webmanifest') -Destination (Join-Path $webRoot 'manifest.webmanifest') -Force
+Copy-Item -LiteralPath (Join-Path $app 'index.html') -Destination (Join-Path $wbRoot 'index.html') -Force
+Copy-Item -LiteralPath $versionPath -Destination (Join-Path $wbRoot 'VERSION') -Force
+Copy-Item -LiteralPath (Join-Path $app 'manifest.webmanifest') -Destination (Join-Path $wbRoot 'manifest.webmanifest') -Force
 $swSrc = Join-Path $app 'sw.js'
 Check-File $swSrc 'Service Worker 离线缓存脚本' | Out-Null
-Copy-Item -LiteralPath $swSrc -Destination (Join-Path $webRoot 'sw.js') -Force
-Copy-Item -LiteralPath (Join-Path $app 'assets\app-icon.ico') -Destination (Join-Path $webRoot 'favicon.ico') -Force
+Copy-Item -LiteralPath $swSrc -Destination (Join-Path $wbRoot 'sw.js') -Force
+Copy-Item -LiteralPath (Join-Path $app 'assets\app-icon.ico') -Destination (Join-Path $wbRoot 'favicon.ico') -Force
 Get-ChildItem -LiteralPath (Join-Path $app 'config') -File | Where-Object { $_.Extension -in '.js', '.css', '.json' } | ForEach-Object {
-  Copy-Item -LiteralPath $_.FullName -Destination (Join-Path (Join-Path $webRoot 'config') $_.Name) -Force
+  Copy-Item -LiteralPath $_.FullName -Destination (Join-Path (Join-Path $wbRoot 'config') $_.Name) -Force
 }
-New-Item -ItemType Directory -Path (Join-Path $webRoot 'styles') -Force | Out-Null
+New-Item -ItemType Directory -Path (Join-Path $wbRoot 'styles') -Force | Out-Null
 Get-ChildItem -LiteralPath (Join-Path $app 'styles') -File | Where-Object { $_.Extension -in '.css', '.js' } | ForEach-Object {
-  Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $webRoot 'styles') -Force
+  Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $wbRoot 'styles') -Force
 }
-# P0-1 拆分产物：src/ 下的 data.js / app.js / app-boot.js 必须随包复制
 $srcDir = Join-Path $app 'src'
 if (Test-Path -LiteralPath $srcDir) {
-  New-Item -ItemType Directory -Path (Join-Path $webRoot 'src') -Force | Out-Null
+  New-Item -ItemType Directory -Path (Join-Path $wbRoot 'src') -Force | Out-Null
   Get-ChildItem -LiteralPath $srcDir -Recurse -File | Where-Object { $_.Extension -eq '.js' } | ForEach-Object {
     $rel = $_.FullName.Substring($srcDir.Length).TrimStart('\')
-    $dest = Join-Path (Join-Path $webRoot 'src') $rel
+    $dest = Join-Path (Join-Path $wbRoot 'src') $rel
     New-Item -ItemType Directory -Path (Split-Path -Parent $dest) -Force | Out-Null
     Copy-Item -LiteralPath $_.FullName -Destination $dest -Force
   }
@@ -100,115 +249,69 @@ if (Test-Path -LiteralPath $srcDir) {
 foreach ($name in @('app-icon-192.png', 'app-icon-512.png')) {
   $assetSrc = Join-Path $app "assets\$name"
   Check-File $assetSrc "网页图标 $name" | Out-Null
-  Copy-Item -LiteralPath $assetSrc -Destination (Join-Path $webRoot "assets\$name") -Force
+  Copy-Item -LiteralPath $assetSrc -Destination (Join-Path $wbRoot "assets\$name") -Force
 }
 if (-not (Test-Path -LiteralPath (Join-Path $app 'assets\figures'))) { throw '缺少应用配图目录：assets/figures' }
-Copy-Item -LiteralPath (Join-Path $app 'assets\figures') -Destination (Join-Path $webRoot 'assets\figures') -Recurse -Force
+Copy-Item -LiteralPath (Join-Path $app 'assets\figures') -Destination (Join-Path $wbRoot 'assets\figures') -Recurse -Force
 $figSrcCount = @(Get-ChildItem -LiteralPath (Join-Path $app 'assets\figures') -Recurse -File).Count
-$figDstCount = @(Get-ChildItem -LiteralPath (Join-Path $webRoot 'assets\figures') -Recurse -File).Count
-if ($figSrcCount -ne $figDstCount) { throw "网页版配图复制不完整：源 $figSrcCount 张，包内 $figDstCount 张" }
+$figDstCount = @(Get-ChildItem -LiteralPath (Join-Path $wbRoot 'assets\figures') -Recurse -File).Count
+if ($figSrcCount -ne $figDstCount) { throw "工作台配图复制不完整：源 $figSrcCount 张，包内 $figDstCount 张" }
 if (Test-Path -LiteralPath (Join-Path $app 'assets\fonts')) {
-  New-Item -ItemType Directory -Path (Join-Path $webRoot 'assets\fonts') -Force | Out-Null
+  New-Item -ItemType Directory -Path (Join-Path $wbRoot 'assets\fonts') -Force | Out-Null
   Get-ChildItem -LiteralPath (Join-Path $app 'assets\fonts') -File | ForEach-Object {
-    Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $webRoot 'assets\fonts') -Force
+    Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $wbRoot 'assets\fonts') -Force
   }
 }
 $dataDir = Join-Path $app 'data'
 if (Test-Path -LiteralPath $dataDir) {
-  Copy-Item -LiteralPath $dataDir -Destination (Join-Path $webRoot 'data') -Recurse -Force
+  Copy-Item -LiteralPath $dataDir -Destination (Join-Path $wbRoot 'data') -Recurse -Force
 }
 $vendorDir = Join-Path $app 'vendor'
 if (Test-Path -LiteralPath $vendorDir) {
-  Copy-Item -LiteralPath $vendorDir -Destination (Join-Path $webRoot 'vendor') -Recurse -Force
+  Copy-Item -LiteralPath $vendorDir -Destination (Join-Path $wbRoot 'vendor') -Recurse -Force
 }
+Copy-Item -LiteralPath (Join-Path $app 'docs\三位合一体与逆熵系统观.md') -Destination (Join-Path $wbRoot 'docs\三位合一体与逆熵系统观.md') -Force
 
-Copy-Item -LiteralPath (Join-Path $app 'docs\三位合一体与逆熵系统观.md') -Destination (Join-Path $webRoot 'docs\三位合一体与逆熵系统观.md') -Force
-
-# 统一外壳：知识库不再作为独立单体进包，旧地址一律回工作台内 #knowledge
 $knowledgeShim = @'
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../../index.html#knowledge"><title>解行相应已并入学业工作台</title></head><body style="font-family:system-ui,sans-serif;padding:32px;line-height:1.8"><p>解行相应已收进学业工作台内部视图，正在回到 <a href="../../index.html#knowledge">工作台 · 解行相应</a>。</p></body></html>
 '@
-Write-Utf8 (Join-Path $webRoot 'zones\knowledge\index.html') $knowledgeShim
-Copy-Item -LiteralPath $buildSource -Destination (Join-Path $webRoot 'zones\build\index.html') -Force
+Write-Utf8 (Join-Path $wbRoot 'zones\knowledge\index.html') $knowledgeShim
+Copy-Item -LiteralPath $buildSource -Destination (Join-Path $wbRoot 'zones\build\index.html') -Force
 $buildCompanion = Join-Path (Split-Path -Parent $buildSource) 'model-landscape.html'
 Check-File $buildCompanion '建设区底层模型全景页' | Out-Null
-Copy-Item -LiteralPath $buildCompanion -Destination (Join-Path $webRoot 'zones\build\model-landscape.html') -Force
-
-Copy-Item -LiteralPath (Join-Path (Split-Path -Parent $buildSource) 'AI主题全景.html') -Destination (Join-Path $webRoot 'zones\build\AI主题全景.html') -Force
-
-# 本科视图的模型图：只带 24 个 SVG，不再整包搬九个子台
+Copy-Item -LiteralPath $buildCompanion -Destination (Join-Path $wbRoot 'zones\build\model-landscape.html') -Force
+Copy-Item -LiteralPath (Join-Path (Split-Path -Parent $buildSource) 'AI主题全景.html') -Destination (Join-Path $wbRoot 'zones\build\AI主题全景.html') -Force
 $modelSvgDir = Join-Path $app 'zones\model-svg'
 if (Test-Path -LiteralPath $modelSvgDir) {
-  Copy-Item -LiteralPath $modelSvgDir -Destination (Join-Path $webRoot 'zones\model-svg') -Recurse -Force
+  Copy-Item -LiteralPath $modelSvgDir -Destination (Join-Path $wbRoot 'zones\model-svg') -Recurse -Force
 }
-
+$labSource = Join-Path $app 'zones\lab'
+if (Test-Path -LiteralPath $labSource) {
+  Copy-Item -LiteralPath $labSource -Destination (Join-Path $wbRoot 'zones\lab') -Recurse -Force
+}
 Get-ChildItem -LiteralPath $toolboxSite -Force | Where-Object { $_.Name -notmatch '\.bak' -and $_.Name -notmatch '~$' } | ForEach-Object {
-  Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $webRoot 'zones\toolbox') -Recurse -Force
+  Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $wbRoot 'zones\toolbox') -Recurse -Force
 }
 
-# 影子视图已并入主应用：不再复制 shadow/，避免同一内容两份
-
-# 旧地址过渡页：M5D16 之前的外部书签不直接 404，逐个指回现行入口
-$oldPaths = [ordered]@{
-  'legacy/解行相应.html'    = '../zones/knowledge/index.html'
-  'legacy/学业知识库.html'   = '../index.html#knowledge'
-  '知识库/解行相应.html'     = '../index.html#knowledge'
-  '知识库/index.html'        = '../index.html#knowledge'
-  '总档案/index.html'        = '../index.html'
-  '总档案/解行相应.html'     = '../index.html#knowledge'
-  '总档案/学业知识库.html'   = '../index.html#knowledge'
-  '应用/index.html'          = '../index.html'
-  '工具箱/index.html'        = '../index.html#toolbox'
-  '巧传成范/index.html'      = '../index.html#toolbox'
-  '建设区/建设区.html'       = '../index.html#build'
-  '建设区/index.html'        = '../index.html#build'
-  '守中致通-手机版.html'      = 'index.html'
-}
-# 九个子台的旧书签：一律回工作台对应本科视图，不再保留独立页
-$subtabRedirects = [ordered]@{
-  '词汇台.html' = '../index.html#/subject/YY/vocab'
-  '语法台.html' = '../index.html#/subject/YY/grammar'
-  '古文台.html' = '../index.html#/subject/YW/guwen'
-  '写作台.html' = '../index.html#/subject/YW/writing'
-  '概念台.html' = '../index.html#/subject/SX/concept'
-  '方法台.html' = '../index.html#/subject/SX/method'
-  '实验台.html' = '../index.html#/subject/WL/experiment'
-  '模型台.html' = '../index.html#/subject/SX/model'
-  '实验模型台-v1.0.html' = '../index.html#/subject/SX/model'
-}
-foreach ($k in $subtabRedirects.Keys) {
-  $oldPaths['子台/' + $k] = $subtabRedirects[$k]
-}
-foreach ($rel in $oldPaths.Keys) {
-  $to = $oldPaths[$rel]
-  $dir = Split-Path -Parent $rel
-  if ($dir) { New-Item -ItemType Directory -Path (Join-Path $webRoot ($dir -replace '/', '\')) -Force | Out-Null }
-  $page = "<!doctype html><html lang=""zh-CN""><head><meta charset=""utf-8""><meta name=""robots"" content=""noindex""><meta http-equiv=""refresh"" content=""0;url=$to""><title>入口已迁移</title></head><body><p>该地址已迁移到 <a href=""$to"">现行入口</a>。</p></body></html>"
-  Write-Utf8 (Join-Path $webRoot ($rel -replace '/', '\')) $page
-}
-
-# M1：入口静态资源查询参数按构建产物内容哈希生成，避免手抬 ?v=
-$webIndex = Join-Path $webRoot 'index.html'
-function Update-AssetStamps {
-  $html = Read-Utf8 $webIndex
+$wbIndex = Join-Path $wbRoot 'index.html'
+function Update-AssetStamps([string]$indexFile, [string]$siteRoot) {
+  $html = Read-Utf8 $indexFile
   $stamp = [System.Text.RegularExpressions.MatchEvaluator]{
     param($m)
     $rel = $m.Groups['path'].Value
     if ($rel -match '^(?:https?:)?//' -or $rel.StartsWith('data:')) { return $m.Value }
-    $assetPath = Join-Path $webRoot ($rel -replace '/', '\')
+    $assetPath = Join-Path $siteRoot ($rel -replace '/', '\')
     if (-not (Test-Path -LiteralPath $assetPath)) { return $m.Value }
     $hash = (Get-FileHash -LiteralPath $assetPath -Algorithm SHA256).Hash.Substring(0, 8).ToLowerInvariant()
     return $m.Groups['pre'].Value + $rel + '?v=' + $hash + $m.Groups['suf'].Value
   }
   $html = [regex]::Replace($html, '(?<pre>(?<![\w-])(?:href|src)=")(?<path>[^"?]+)\?v=[^"]+(?<suf>")', $stamp)
-  Write-Utf8 $webIndex $html
+  Write-Utf8 $indexFile $html
 }
-Update-AssetStamps
 
-# 旧根路径 / 主题页路径改写。P0-1 后 DATA 与主逻辑已迁到 src/，必须等严处理同一组引用。
-$mainRuntimeFiles = @($webIndex)
+$mainRuntimeFiles = @($wbIndex)
 foreach ($rel in @('src\data.js', 'src\app.js', 'src\app-boot.js')) {
-  $candidate = Join-Path $webRoot $rel
+  $candidate = Join-Path $wbRoot $rel
   if (Test-Path -LiteralPath $candidate) { $mainRuntimeFiles += $candidate }
 }
 foreach ($mainFile in $mainRuntimeFiles) {
@@ -226,11 +329,10 @@ foreach ($mainFile in $mainRuntimeFiles) {
   [System.IO.File]::WriteAllText($mainFile, $t, (New-Object System.Text.UTF8Encoding($false)))
 }
 
-foreach ($rel in @('zones\build\index.html','zones\build\AI主题全景.html','zones\knowledge\index.html','zones\toolbox\index.html')) {
-  $fp = Join-Path $webRoot $rel
+foreach ($rel in @('zones\build\index.html','zones\build\AI主题全景.html','zones\knowledge\index.html','zones\toolbox\index.html','zones\lab\演示总台.html','zones\lab\实验目录.html')) {
+  $fp = Join-Path $wbRoot $rel
   if (Test-Path -LiteralPath $fp) {
     $x = Get-Content -LiteralPath $fp -Raw -Encoding UTF8
-    # 知识库源在“源/知识库”，到应用与子台是上两级；网页版在“zones/knowledge”，是上一级。
     $x = $x.Replace('../../应用/styles/', '../../styles/')
     $x = $x.Replace('../../应用/index.html', '../../index.html')
     $x = $x.Replace('../../子台/', '../子台/')
@@ -246,18 +348,17 @@ foreach ($rel in @('zones\build\index.html','zones\build\AI主题全景.html','z
   }
 }
 
-# 知识库已改页内视图：旧单体的实时件空壳不再进包。
-# 发布包隐私硬门禁：本机绝对路径必须为 0
-$sanitizer = Join-Path $PSScriptRoot 'sanitize_release.py'
-& python $sanitizer $webRoot
-if ($LASTEXITCODE -ne 0) { throw "发布包隐私门禁失败：$webRoot 仍含本机绝对路径" }
-
-# 脱敏会改写文件内容：戳必须在脱敏后重算，否则缓存键与文件内容对不上
-Update-AssetStamps
+# 工作台子站返回总站入口（只注入构建产物，不改源 index.html）
+$wbIndexHtml = Read-Utf8 $wbIndex
+$wbBackCss = '<style>.portal-back{display:flex;align-items:center;gap:6px;margin:8px 12px 2px;padding:6px 10px;border:1px solid rgba(124,200,255,.22);border-radius:6px;background:rgba(124,200,255,.07);color:var(--muted,#8fa8bd);font-size:12px;text-decoration:none;line-height:1.4}.portal-back:hover{color:var(--text,#e8f2fb);border-color:rgba(124,200,255,.55)}</style>'
+$wbIndexHtml = $wbIndexHtml.Replace('</head>', $wbBackCss + '</head>')
+$wbIndexHtml = $wbIndexHtml.Replace('<nav class="nav" id="nav">', '<a class="portal-back" href="../index.html" title="返回守中致通运营总站">← 返回总站</a>' + "`r`n" + '<nav class="nav" id="nav">')
+Write-Utf8 $wbIndex $wbIndexHtml
 
 $webCfg = [ordered]@{
   schema = 'workbench/v1'
   web = $true
+  site = [ordered]@{ id = 'workbench'; name = '学业工作台'; parent = '../index.html'; standalone = $true }
   product = [ordered]@{
     name = $cfg.product.name
     displayName = $cfg.product.displayName
@@ -280,7 +381,7 @@ $webCfg = [ordered]@{
   links = @{}
   webBuild = [ordered]@{
     builtAt = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
-    note = '静态网页版；不包含本地配置、桌面启动参数、账号或凭据。'
+    note = '静态网页版 · 一源多站工作台子站；不包含本地配置、桌面启动参数、账号或凭据。'
   }
 }
 foreach ($z in $cfg.zones) {
@@ -294,17 +395,17 @@ foreach ($z in $cfg.zones) {
 }
 $cfgJson = $webCfg | ConvertTo-Json -Depth 30
 $cfgJs = "/* 守中致通 · 学业工作台 · 网页版配置（自动生成，勿手改）`r`n   源：config/workbench.json；仅保留网页所需字段`r`n   生成：$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')`r`n*/`r`nwindow.WORKBENCH =`r`n" + $cfgJson + ";`r`n"
-Write-Utf8 (Join-Path $webRoot 'config\workbench.js') $cfgJs
+Write-Utf8 (Join-Path $wbRoot 'config\workbench.js') $cfgJs
 
 $healthZones = @()
 $zoneSources = [ordered]@{
-  knowledge = (Join-Path $webRoot 'zones\knowledge\index.html')
-  toolbox = (Join-Path $webRoot 'zones\toolbox\index.html')
-  build = (Join-Path $webRoot 'zones\build\index.html')
+  knowledge = (Join-Path $wbRoot 'zones\knowledge\index.html')
+  toolbox = (Join-Path $wbRoot 'zones\toolbox\index.html')
+  build = (Join-Path $wbRoot 'zones\build\index.html')
 }
 foreach ($z in $webCfg.zones) {
   $src = $zoneSources[$z.id]
-  if (-not $src -or -not (Test-Path -LiteralPath $src)) { throw "网页版缺少 $($z.id) 入口" }
+  if (-not $src -or -not (Test-Path -LiteralPath $src)) { throw "工作台子站缺少 $($z.id) 入口" }
   $item = Get-Item -LiteralPath $src
   $hash = (Get-FileHash -LiteralPath $src -Algorithm SHA256).Hash
   $healthZones += [ordered]@{
@@ -330,7 +431,7 @@ $health = [ordered]@{
 }
 $healthJson = $health | ConvertTo-Json -Depth 20
 $healthJs = "/* 守中致通 · 网页版 · 打包时校验（自动生成，勿手改）`r`n   生成：$($health.checkedAt)`r`n*/`r`nwindow.WORKBENCH_HEALTH =`r`n" + $healthJson + ";`r`n"
-Write-Utf8 (Join-Path $webRoot 'runtime\health.js') $healthJs
+Write-Utf8 (Join-Path $wbRoot 'runtime\health.js') $healthJs
 $healthAlias = [ordered]@{
   ok = $true
   appVersion = $version
@@ -338,49 +439,192 @@ $healthAlias = [ordered]@{
   health = 'runtime/health.js'
   note = '兼容别名：新体检点是 runtime/health.js；本 JSON 仅用于旧监控探测。'
 } | ConvertTo-Json -Depth 5
-Write-Utf8 (Join-Path $webRoot 'runtime\health.json') $healthAlias
+Write-Utf8 (Join-Path $wbRoot 'runtime\health.json') $healthAlias
 
+$wbReadme = @'
+# 守中致通 · 学业工作台（工作台子站）
+
+- 版本：__VERSION__
+- 入口：`index.html`
+- 返回总站：`../index.html`
+- 结构：解行相应（学什么）· 巧传成范（怎么做）· 法依程式（怎么建）
+- 本目录由同一套源与总站一起生成；可以整体随总站部署在 `/workbench/`，也可以把本目录全部文件单独上传到独立子域名。
+- `manifest.webmanifest` + `sw.js` 提供 PWA 安装与离线壳；Service Worker 作用域仅限本目录（`/workbench/`），不会接管总站或实验室子站。
+- 三位以副本形式放在 `zones/` 下；`zones/lab/` 为工作台内嵌实验台副本，独立实验室入口在 `../lab/`。
+- 体检点：`runtime/health.js` 为准；`runtime/health.json` 为兼容别名。
+- 旧根地址过渡页由总站目录生成并统一指向本目录；全局校验见总站根目录 `SHA256SUMS.txt`。
+'@
+Write-Utf8 (Join-Path $wbRoot 'README.md') $wbReadme.Replace('__VERSION__', $version)
+
+# ── 3. 实验室子站 ──────────────────────────────────────────────
+$labRoot = Join-Path $webRoot 'lab'
+New-Item -ItemType Directory -Path $labRoot -Force | Out-Null
+$labSourceRoot = Join-Path $app 'zones\lab'
+Check-File (Join-Path $labSourceRoot '演示总台.html') '实验室演示总台' | Out-Null
+Get-ChildItem -LiteralPath $labSourceRoot -Force | ForEach-Object {
+  Copy-Item -LiteralPath $_.FullName -Destination $labRoot -Recurse -Force
+}
+$labBackNav = '<a class="tab" href="../index.html" title="返回守中致通运营总站">← 守中致通</a>'
+foreach ($f in Get-ChildItem -LiteralPath $labRoot -Filter '*.html' -File) {
+  $html = Read-Utf8 $f.FullName
+  if ($html -notmatch '← 守中致通') {
+    $html = $html.Replace('<nav class="tabs" aria-label="演示导航">', '<nav class="tabs" aria-label="演示导航">' + $labBackNav)
+  }
+  if ($f.Name -eq '演示总台.html') {
+    $html = $html.Replace('<title>高中虚拟演示 · 总台</title>', '<title>守中致通 · 实验室 · 高中虚拟演示</title>')
+    $html = $html.Replace('<div class="brand"><i></i><span>高中虚拟演示</span></div>', '<div class="brand"><i></i><span>守中致通 · 实验室</span></div>')
+  }
+  [System.IO.File]::WriteAllText($f.FullName, $html, (New-Object System.Text.UTF8Encoding($false)))
+}
+Copy-Item -LiteralPath (Join-Path $labRoot '演示总台.html') -Destination (Join-Path $labRoot 'index.html') -Force
+Copy-Item -LiteralPath $versionPath -Destination (Join-Path $labRoot 'VERSION') -Force
+
+# ── 4. 巧传成范工具子站 ────────────────────────────────────────
+$toolsRoot = Join-Path $webRoot 'tools'
+New-Item -ItemType Directory -Path $toolsRoot -Force | Out-Null
+Get-ChildItem -LiteralPath $toolboxSite -Force | Where-Object { $_.Name -notmatch '\.bak' -and $_.Name -notmatch '~$' } | ForEach-Object {
+  Copy-Item -LiteralPath $_.FullName -Destination $toolsRoot -Recurse -Force
+}
+$toolsIndex = Join-Path $toolsRoot 'index.html'
+if (Test-Path -LiteralPath $toolsIndex) {
+  $th = Read-Utf8 $toolsIndex
+  if ($th -notmatch '返回守中致通运营总站') {
+    $toolsBack = '<a href="../index.html" title="返回守中致通运营总站" style="display:inline-flex;align-items:center;gap:6px;padding:0 12px;height:36px;border:1px solid var(--line,rgba(126,176,214,.3));border-radius:8px;color:inherit;text-decoration:none;font-size:13px;white-space:nowrap">← 总站</a>'
+    $th = $th.Replace('<div class="topbar-actions">', '<div class="topbar-actions">' + $toolsBack)
+  }
+  Write-Utf8 $toolsIndex $th
+}
+Copy-Item -LiteralPath $versionPath -Destination (Join-Path $toolsRoot 'VERSION') -Force
+
+# 通用子站回退：后续在 contracts/sites.json 新增 kind=static 的子站并给出 source，即可自动复制出独立入口
+foreach ($s in $sites) {
+  if ($s.id -eq 'workbench') { continue }
+  $destRoot = Join-Path $webRoot (([string]$s.path).TrimEnd('/') -replace '/', '\')
+  $destIndex = Join-Path $destRoot 'index.html'
+  if (-not (Test-Path -LiteralPath $destIndex)) {
+    $srcRoot = Resolve-AppPath ([string]$s.source)
+    Check-File $srcRoot "子站 $($s.id) 源目录" | Out-Null
+    New-Item -ItemType Directory -Path $destRoot -Force | Out-Null
+    Get-ChildItem -LiteralPath $srcRoot -Force | Where-Object { $_.Name -notmatch '\.bak' -and $_.Name -notmatch '~$' } | ForEach-Object {
+      Copy-Item -LiteralPath $_.FullName -Destination $destRoot -Recurse -Force
+    }
+    if (-not (Test-Path -LiteralPath $destIndex)) {
+      $entryName = Split-Path -Leaf ([string]$s.entry)
+      $entrySrc = Join-Path $destRoot $entryName
+      if (Test-Path -LiteralPath $entrySrc) { Copy-Item -LiteralPath $entrySrc -Destination $destIndex -Force }
+      else { throw "子站 $($s.id) 源目录缺少入口 $entryName" }
+    }
+  }
+  if (Test-Path -LiteralPath $destIndex) {
+    $gh = Read-Utf8 $destIndex
+    if ($gh -notmatch '返回守中致通运营总站' -and $gh -notmatch '← 守中致通' -and $gh -notmatch '← 总站') {
+      $chip = '<a href="../index.html" title="返回守中致通运营总站" style="position:fixed;left:12px;top:12px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid rgba(126,176,214,.35);border-radius:8px;background:rgba(7,16,25,.85);color:#e8f2fb;text-decoration:none;font-size:12px">← 总站</a>'
+      if ($gh -match '</body>') { $gh = ([regex]'</body>').Replace($gh, ($chip + '</body>'), 1) }
+      else { $gh = $chip + $gh }
+      Write-Utf8 $destIndex $gh
+    }
+  }
+  if (-not (Test-Path -LiteralPath (Join-Path $destRoot 'VERSION'))) {
+    Copy-Item -LiteralPath $versionPath -Destination (Join-Path $destRoot 'VERSION') -Force
+  }
+}
+
+# ── 5. 子站元数据、脱敏、戳、总清单 ─────────────────────────────
+foreach ($s in $sites) {
+  $siteRoot = Join-Path $webRoot (([string]$s.path).TrimEnd('/') -replace '/', '\')
+  $meta = [ordered]@{
+    schema = 'workbench/site/v1'
+    id = [string]$s.id
+    name = [string]$s.name
+    version = $version
+    kind = [string]$s.kind
+    entry = 'index.html'
+    path = [string]$s.path
+    standalone = $true
+    parent = '../index.html'
+    source = [string]$s.source
+    note = '由同一套源与 VERSION 构建；本目录可随总站部署，也可单独上传到独立子域名。'
+  }
+  Write-Utf8 (Join-Path $siteRoot 'site.json') (($meta | ConvertTo-Json -Depth 10) + "`r`n")
+}
+
+$sanitizer = Join-Path $PSScriptRoot 'sanitize_release.py'
+& python $sanitizer $webRoot
+if ($LASTEXITCODE -ne 0) { throw "发布包隐私门禁失败：$webRoot 仍含本机绝对路径" }
+Update-AssetStamps $wbIndex $wbRoot
+
+$siteEntries = @()
+foreach ($s in $sites) {
+  $siteRel = ([string]$s.path).TrimEnd('/') -replace '/', '\'
+  $siteRoot = Join-Path $webRoot $siteRel
+  $siteFiles = @(Get-ChildItem -LiteralPath $siteRoot -Recurse -File)
+  $siteEntries += [ordered]@{
+    id = [string]$s.id
+    order = [int]$s.order
+    name = [string]$s.name
+    badge = [string]$s.badge
+    tagline = [string]$s.tagline
+    description = [string]$s.description
+    path = [string]$s.path
+    entry = [string]$s.entry
+    kind = [string]$s.kind
+    standalone = $true
+    version = $version
+    tags = @($s.tags)
+    files = $siteFiles.Count
+    bytes = [int64](($siteFiles | Measure-Object Length -Sum).Sum)
+  }
+}
+$siteMap = [ordered]@{
+  schema = 'workbench/sites-build/v1'
+  version = $version
+  displayVersion = $displayVersion
+  portal = [ordered]@{ id = [string]$sitesCfg.portal.id; name = [string]$sitesCfg.portal.name; title = [string]$sitesCfg.portal.title; path = '.'; entry = 'index.html' }
+  sites = $siteEntries
+  builtAt = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
+  note = '一源多站发布清单；每个子站目录含 index.html、VERSION、site.json，可单独部署。'
+}
+Write-Utf8 (Join-Path $webRoot 'sites.json') (($siteMap | ConvertTo-Json -Depth 20) + "`r`n")
 
 $publicReadme = @'
-# 守中致通 · 学业工作台（网页版）
+# 守中致通 · 一源多站上线包（__VERSION__）
 
-这是学业工作台的静态网页版，可安装到手机与电脑并从桌面/主屏幕独立打开。入口是 `index.html`，一个总装面 + 三位能力域：
+本包由同一套源码与同一个版本源构建，根目录是运营总站，下面是可独立访问、也可单独部署的子站：
 
-- 解行相应（产品：学业知识库）：学什么
-- 巧传成范（产品：巧传成范 / 工具箱）：怎么做
-- 法依程式（产品：建设区 / AI 主题全景）：怎么建
+| 路径 | 站点 | 入口 | 说明 |
+| --- | --- | --- | --- |
+| `/` | 运营总站 | `index.html` | 导航门户、子站目录、版本与站点清单 |
+| `/workbench/` | 学业工作台 | `workbench/index.html` | 解行相应 / 巧传成范 / 法依程式；PWA 与离线缓存作用域仅限本目录 |
+| `/lab/` | 实验室 | `lab/index.html` | 物理、化学、生物、数学交互演示与实验目录；可直接只分享此链接 |
+| `/tools/` | 巧传成范 | `tools/index.html` | 独立工具链入口；本地优先，数据留在浏览器 |
 
-本包不包含账号、密码、域名、证书、托管配置或本机启动脚本。三位以副本形式放在 `zones/` 下，原件未被修改。网页版状态是打包时校验，不是运行时探测。
+每个子站都有自己的 `VERSION`、`site.json`，完整清单见根目录 `sites.json`；总清单 `SHA256SUMS.txt` 覆盖除自身外的全部文件。
 
-## 本版变更（__VERSION__）
+## 一源怎么落地
 
-- **前台零编号与接续**：可见界面不再显示编号牌，编号只留在后端与地址；总览「继续上次」回到上次页面与滚动位置，必背原文与真实题库接入阅读条。
-- **学情上传识别**：学情页可拖拽或选择任意文件；课表（CSV/TSV/XLSX）保存为每周课表并可按周排进今日课表，课堂转写（TXT/MD/DOCX/PDF）识别科目章节、记为已上课堂并更新该科在学进度，周报 JSON 兼容导入。
-- **学习进度优先**：解行相应记住六科正在学的章节/小节并优先打开，默认数学/生物第 4 章、物理/化学第 3 章、语文第 4 单元、英语第 4 单元。
-- **语言科必背与模板**：语文、英语优先展示必背内容与模板入口，必背区顶部新增「模板速达」。
-- **离线本地朗读**：本机音色优先、按句分段顺序朗读、点读/读选中与当前段落高亮，音频与音效全部本地化。
-- **契约与许可**：`contracts/line-integration.json` 属于源仓工程契约，由 `check-engineering-contract` 在打包前校验，不随网页包发布，运行时不需要；`vendor/katex/LICENSE` 随包保留。
+- 单一拓扑：`学业工作台/应用/contracts/sites.json` 登记总站与子站；新增子站先改这一处。
+- 单次构建：在 `学业工作台/应用` 运行 `pwsh -NoProfile -File scripts/build-web.ps1 -WithHandoff`，同时生成总站、各子站、契约校验、隐私脱敏与发布卫生门禁。
+- 单一版本：所有站点共享 `学业工作台/应用/VERSION`；子站目录各有同版本 `VERSION` 与 `site.json`，不会版本分叉。
+- 可单站部署：`lab/` 目录本身就是完整实验室站点；把目录内全部文件上传到独立子域名根目录即可（不要多套一层 `lab`）。
 
-## 安装与离线
+## 部署到 TRAE / 静态托管
 
-- 手机浏览器（Safari / Chrome / Edge）打开站点，选择「添加到主屏幕 / 安装应用」，以独立窗口运行。
-- 电脑浏览器（Edge / Chrome）打开站点，地址栏或菜单选择「安装应用」；也可继续用本地 `启动学业工作台.cmd` 以独立窗口启动。
-- `manifest.webmanifest` + `sw.js` 提供离线应用壳与运行时缓存：首次访问只预缓存应用壳（入口 HTML 及其引用的脚本/样式、manifest 与 VERSION），不预载约 10.6 MiB 配图库；浏览过的页面数据、专题与配图按需进入 `szt-shell-<版本>` 缓存（上限 420 条），断网可打开工作台和已访问内容；联网时后台更新，版本切换清理旧缓存。
-- 首次使用语音等浏览器能力时仍需按浏览器提示授权；离线时不可用的网络能力会自动退回本地文字交互。
+1. 解压上线包，把根目录内全部内容作为站点根目录上传；保留目录结构，不要只上传 `index.html`，不要多套一层 `网页版` 目录。
+2. 上传后先访问 `/VERSION` 核对返回 `__VERSION__`，再依次检查 `/index.html`、`/workbench/index.html`、`/lab/`、`/tools/`。
+3. `/workbench/` 的 PWA 安装与离线缓存依赖 HTTPS；`sw.js` 位于 `/workbench/sw.js`，作用域不会覆盖总站和实验室。
+4. 只把实验室给老师看时，发送 `/lab/` 链接即可；同一域名下其他子站仍然存在但不会被链接暴露。需要真正权限隔离时，把 `lab/` 目录单独部署到独立子域名或单独托管项目。
 
-## 地址与兼容
+## 兼容与边界
 
-- 解行相应地址：`zones/knowledge/index.html` 只放过渡页，正文在工作台 `index.html#knowledge`。
-- 旧地址 `legacy/`、`知识库/`、`子台/` 一律放过渡页，自动跳回工作台对应视图。
-- 旧手机版书签 `守中致通-手机版.html` 保留过渡页，自动回到 `index.html`；现行手机入口就是工作台本身。
-- 影子视图已取消：同一份板块与卡片只保留工作台内一处，不再打 `shadow/`。
-- 体检点：以 `runtime/health.js` 为准；`runtime/health.json` 为兼容别名。
+- 旧根地址（`知识库/`、`工具箱/`、`建设区/`、`子台/`、`legacy/` 等）保留过渡页，统一跳回 `/workbench/index.html` 对应视图；旧 `#knowledge` 等 hash 由总站脚本转交工作台。
+- 纯静态包，不需要 Node、数据库、重写规则或构建命令。
+- 包内不含账号、密码、域名、证书、托管配置或本机启动脚本；学情等浏览器本地数据只存访问者本机。
+- 上线前复核：知识库教材原文与题库的版权/隐私边界；语文必背朗读音频的来源与平台条款；工具箱数据只应留在浏览器本地；域名、备案与证书由用户或托管平台掌握。
 
 ## 隐私
 
-- 打包时已扫描并清除 Windows 本机绝对路径；包内 `[A-Z]:\` 计数必须为 0。
-- 发布包只含静态文件，不含账号、密钥、数据库或服务端配置。
-- 学情页上传的课表、课堂转写与周报只在浏览器本地读取，不上传服务器；识别结果写入本机 `localStorage`（课堂记录可能含原文姓名等，建议课前自行脱敏），清除浏览器站点数据即清除。
+- 打包时已扫描并清除 Windows 本机绝对路径；包内 `[A-Z]:\` 计数为 0。
+- 发布卫生门禁要求：0 隐私残留、0 临时文件、0 零字节文件、0 本地引用断链。
 '@
 $publicReadme = $publicReadme.Replace('__VERSION__', $version)
 Write-Utf8 (Join-Path $webRoot 'README.md') $publicReadme
@@ -412,61 +656,62 @@ if ($WithHandoff) {
 }
 
 if ($WithHandoff) {
-$handoff = @"
-# 守中致通 · 学业工作台 上线交接
+$handoffTpl = @'
+# 守中致通 · 一源多站上线交接
 
-- 版本：$version
-- 打包时间：$builtAt
-- 上线包：$zipPath
-- 上线包 SHA256：$zipHash
-- 线上地址：https://centeredflow.traesite.cn/（TRAE 托管）
-- 可上传内容：上线包解压后的根目录（等价于网页版目录内全部文件），入口 index.html
-- 三位路由：zones/toolbox/index.html、zones/build/index.html 为页内核；知识库回 index.html#knowledge
-- 建设区扩展：zones/build/model-landscape.html（由 AI 主题全景顶栏与模型对照节进入）
-- 网页版状态：打包时校验 3/3；不是运行时探测
-- 体检点：runtime/health.js 为准；runtime/health.json 为兼容别名
-- 包内校验：SHA256SUMS.txt 覆盖除自身外的全部文件
+- 版本：__VERSION__
+- 打包时间：__BUILT__
+- 上线包：__ZIP__
+- 上线包 SHA256：__HASH__
+- 线上地址：TRAE 托管（旧站参考 `https://centeredflow.traesite.cn/`，以本次 TRAE 部署返回地址为准）
+- 可上传内容：上线包解压后的根目录（等价于 `网页版/` 内全部文件），入口 `index.html`
+- 站点结构：总站 `/`、工作台 `/workbench/`、实验室 `/lab/`、巧传成范 `/tools/`
+- 站点清单：根 `sites.json`、各子站 `site.json` / `VERSION`；总校验 `SHA256SUMS.txt`
 
-## 本版改动（$version）
+## 本版改动（__VERSION__）
 
-1. 前台零编号与接续：总览新增「继续上次」并恢复原滚动位置；必背原文与真实题库接入阅读条；可见编号牌清除，编号只留后端与地址。
-2. 学情上传识别与学习进度：学情页新增任意格式上传/拖拽识别（课表保存为周课表并可排进今日课表，课堂转写识别科目章节并记为已上课堂、更新在学进度，周报 JSON 兼容导入），解行相应默认打开六科正在学的章节/小节。
-3. 语文/英语优先展示必背与模板，必背区顶部新增「模板速达」；必背与配乐、音效、朗读音频全部本地化。
-4. 离线本地朗读：本机音色优先、按句分段顺序朗读、点读/读选中、当前段落高亮，支持暂停/继续/停止。
-5. 全站可读性下限 12px、支持基本侧栏/顶栏收起展开；全局面板布局支持空白处拖动排序、收起与按组持久化。契约与许可：`contracts/line-integration.json` 为源仓校验契约，不随网页包发布；`vendor/katex/LICENSE` 随包保留。
-6. 发布：`build-web.ps1 -WithHandoff` 生成网页版、上线交接与当前版本 zip；发布卫生门禁要求 0 隐私残留、0 临时文件、0 本地断链。
+1. **一源多站落地**：新增 `contracts/sites.json` 站点清单，`build-web.ps1` 从同一套源码生成「总站 + 工作台 + 实验室 + 巧传成范」多站包。
+2. **总站门户**：根 `index.html` 为运营总站，卡片进入各子站，支持复制子站链接；旧根 hash（`#knowledge` 等）自动转交工作台。
+3. **子站独立可部署**：`workbench/`、`lab/`、`tools/` 各有 `index.html`、`VERSION`、`site.json`；`lab/` 可单独上传到子域名，只把 `/lab/` 发给老师即可。
+4. **旧地址兼容**：`知识库/`、`工具箱/`、`建设区/`、`子台/`、`legacy/` 过渡页统一指向 `/workbench/index.html` 对应视图。
+5. **发布门禁**：继续执行本机路径脱敏、发布卫生检查与全包 SHA256；`workbench/sw.js` 仅作用于 `/workbench/`。
 
 ## 给 TRAE / 静态托管
 
-1. 解压上线包，把根目录内全部文件作为站点根目录上传（等价于上传网页版目录内的全部文件）。
-2. 保留目录结构，不要只上传 index.html；不要多套一层网页版目录；sw.js 与 manifest.webmanifest 必须在站点根可访问。
-3. 需要 HTTPS 与正确 MIME；Service Worker、安装到主屏幕与离线缓存依赖 HTTPS（localhost 除外）。
+1. 解压上线包，把根目录内全部文件作为站点根目录上传（等价于上传 `网页版/` 目录内全部文件）。
+2. 保留目录结构，不要只上传 `index.html`；不要多套一层 `网页版` 目录；总站 `index.html`、`sites.json`、`VERSION` 与 `SHA256SUMS.txt` 必须在站点根可访问。
+3. 需要 HTTPS 与正确 MIME；`/workbench/` 的 Service Worker、安装到桌面与离线缓存依赖 HTTPS（localhost 除外）。
 4. 纯静态包，不需要 Node、数据库、重写规则或构建命令；构建产物就是当前目录。
-5. 上传后先打开 /VERSION 确认返回 $version，再打开 /index.html 与移动端主屏幕安装验证；若仍看到旧版先排查 CDN/浏览器缓存。
+5. 上传后依次打开：`/VERSION` 应为 `__VERSION__`；`/index.html` 显示总站与三个子站卡片；`/workbench/index.html` 正常进入工作台；`/lab/` 正常进入实验室且顶部有「← 守中致通」；`/tools/` 正常进入工具子站；旧地址如 `/知识库/index.html` 跳回工作台对应视图。
+
+## 单独分享 / 独立部署实验室
+
+- 只把实验室给老师看：发送部署地址下的 `/lab/` 链接即可。
+- 需要真正与其他站点隔离：把上线包里的 `lab/` 目录内全部文件上传到独立子域名（或单独 TRAE 项目）的站点根目录，不要多套一层 `lab/`；目录内相对路径可直接工作。
+- 同一域名下的 `/workbench/`、`/tools/` 仍可被知道地址的人访问；如需权限隔离，请使用独立子域名、平台访问控制或私有部署。
 
 ## 上线前必须确认
 
 1. 访问范围：建议先做私有访问或密码保护；知识库含教材原文、题目与来源元数据，公开访问前确认版权与隐私边界。
-2. 音频来源：`assets/audio/recite/` 下语文必背 16 篇朗读为 AI 合成语音（青年男声，`text_to_audio_plus` / `edge-tts`），来源、时长与哈希登记在 `assets/audio/LICENSE.json`；公开部署前复核生成平台内容条款。
-3. 本机路径：打包时已扫描并清除本机绝对路径；公开包内不应出现盘符路径。
-3. 工具箱密码面板：数据只应留在访问者浏览器，不应上传服务器；上线前确认没有默认密码、演示数据或调试数据。
-4. 域名与备案：域名、DNS、备案、证书、托管账号由你或 TRAE 持有和操作；本包不包含这些凭据。
-5. 不要上传应用、发布、原始产品目录或任何本地配置文件；只上传网页版的内容或上线包解压后的内容。
+2. 音频来源：`assets/audio/recite/` 下语文必背 16 篇朗读为 AI 合成语音，来源、时长与哈希登记在 `assets/audio/LICENSE.json`；公开部署前复核生成平台内容条款。
+3. 工具箱数据：密码面板等数据只应留在访问者浏览器，不应上传服务器；上线前确认没有默认密码、演示数据或调试数据。
+4. 域名与备案：域名、DNS、备案、证书、托管账号由用户或 TRAE 平台持有和操作；本包不包含这些凭据。
+5. 不要上传 `应用/`、`发布/`、原始产品目录或任何本地配置文件；只上传上线包解压后的根目录内容。
 
 ## 边界
 
 - 本包是静态发布包，不含运行时服务端探测；health 是打包时校验快照。
-- 影子视图已取消（不再生成 shadow/）；旧 legacy/ 与 知识库/ 入口只放过渡页，不复制旧单体。
-- 真实题库按需加载：题库清单在 data/quiz-index.js，题目在 data/quiz/ 分片，导引公式库在 vendor/katex/；自产题隔离在 content/quarantine/quiz/，不打包、不回流。
+- 真实题库按需加载：题库清单在 `data/quiz-index.js`，题目在 `data/quiz/` 分片，导引公式库在 `vendor/katex/`；自产题隔离在 `content/quarantine/quiz/`，不打包、不回流。
+- 各子站共享同一版本号 `__VERSION__`；后续新增子站只改 `contracts/sites.json` 并重跑构建。
 
 ## 验收
 
-- 打开 /VERSION：应返回 $version。
-- 打开 /index.html：页脚显示 V$version；桌面端 Edge/Chrome 可安装应用；本地启动器仍以独立应用窗口打开。
-- 手机访问：窄屏出现抽屉导航按钮；侧栏不占首屏；可添加到主屏幕，独立窗口无浏览器地址栏。
-- 离线：首次完整打开后断网刷新仍能进入工作台；恢复联网后内容后台更新。
-- 体检点：显示 3/3（打包时校验）；计数以 status.json 为准；真实题库按需分片，自产题隔离。
-"@
+- `/VERSION` 返回 `__VERSION__`；总站页脚显示 `__VERSION__`。
+- 总站三个子站卡片均可进入；`workbench` 页脚显示 `v__DISPLAY__` 对应版本号；`lab` 与 `tools` 顶部有返回总站入口。
+- 工作台首次完整打开后断网刷新仍可进入，恢复联网后台更新；实验室与工具子站不注册根 Service Worker。
+- 体检点：工作台 `runtime/health.js` 显示 3/3（打包时校验）；计数以 `status.json` 为准。
+'@
+$handoff = $handoffTpl.Replace('__VERSION__', $version).Replace('__DISPLAY__', $displayVersion.TrimStart('v')).Replace('__BUILT__', $builtAt).Replace('__ZIP__', $zipPath).Replace('__HASH__', $zipHash)
 Write-Utf8 (Join-Path $releaseRoot '上线交接.md') $handoff
 } else {
   $handoffPath = Join-Path $releaseRoot '上线交接.md'
@@ -474,8 +719,8 @@ Write-Utf8 (Join-Path $releaseRoot '上线交接.md') $handoff
 }
 
 $size = (Get-ChildItem -LiteralPath $webRoot -Recurse -File | Measure-Object -Property Length -Sum).Sum
-Write-Host "OK  网页版已生成：$webRoot"
+Write-Host "OK  一源多站网页版已生成：$webRoot"
+Write-Host "OK  总站=1 · 子站=$($sites.Count)（$((($sites | ForEach-Object { $_.id }) -join ' / '))） 文件数=$(@(Get-ChildItem -LiteralPath $webRoot -Recurse -File).Count)  大小=$([math]::Round($size / 1MB, 1)) MB  版本=$version"
 if ($WithHandoff) { Write-Host "OK  已生成上线包：$zipPath（SHA256=$zipHash）与上线交接.md" }
 else { Write-Host "NOTE 本轮只生成网页版；未生成交接说明或上线包，等用户明确要求。" }
-Write-Host ("OK  文件数={0}  大小={1:N1} MB  版本={2}" -f (Get-ChildItem -LiteralPath $webRoot -Recurse -File).Count, ($size / 1MB), $version)
 Write-Host "NOTE 交付时只上传「网页版」内容或上线包解压后的根目录；不要上传应用、发布或原始产品目录。"

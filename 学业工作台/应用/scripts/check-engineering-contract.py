@@ -112,16 +112,70 @@ def main() -> int:
     for p in (ROOT / "content" / "indexes").glob("*.json"):
         ok("legacy/" not in read(p), f"索引无 legacy：{p.name}")
 
-    web = ROOT / "网页版"
-    ok((web / "index.html").exists(), "网页版已生成")
-    ok((web / "config" / "theme.css").exists(), "网页版含 theme.css")
-    ok(not (web / "zones" / "子台").exists(), "网页版无子台单体目录")
-    ok(not (web / "zones" / "子台数据").exists(), "网页版无子台数据整包")
-    ok(not (web / "shadow").exists(), "网页版无影子副本")
+    sites_path = APP / "contracts" / "sites.json"
+    ok(sites_path.exists(), "一源多站清单存在")
+    sites_src = {}
+    if sites_path.exists():
+        sites_src = json.loads(read(sites_path))
+        ok(sites_src.get("schema") == "workbench/sites/v1", "一源多站清单 schema")
+        src_sites = sites_src.get("sites", [])
+        src_ids = [s.get("id") for s in src_sites]
+        ok(len(src_sites) >= 2 and len(src_ids) == len(set(src_ids)), "一源多站 id 唯一且至少 2 个子站", str(src_ids))
+        ok({"workbench", "lab", "tools"} <= set(src_ids), "一源多站含 workbench/lab/tools", str(src_ids))
+        src_bad = []
+        for s in src_sites:
+            sp = s.get("path", "")
+            en = s.get("entry", "")
+            if not sp.endswith("/") or not en.startswith(sp) or not (APP / s.get("source", "")).resolve().exists():
+                src_bad.append(f"{s.get('id')}:{sp}|{en}|{s.get('source')}")
+        ok(not src_bad, "一源多站路径与源目录可定位", "; ".join(src_bad[:5]))
+        ok(bool(sites_src.get("portal", {}).get("id")), "一源多站总站声明存在")
+    ok("sites.json" in build and "一源多站" in build, "构建脚本读取一源多站清单")
+
+    portal = ROOT / "网页版"
+    web = portal / "workbench"
+    ok((portal / "index.html").exists(), "网页版总站已生成")
+    ok((portal / "VERSION").exists() and (portal / "sites.json").exists(), "总站含 VERSION 与 sites.json")
+    portal_map = {}
+    if (portal / "sites.json").exists():
+        portal_map = json.loads(read(portal / "sites.json"))
+        ok(portal_map.get("schema") == "workbench/sites-build/v1", "发布站点清单 schema")
+    runtime_version = version
+    built_bad = []
+    for s in sites_src.get("sites", []):
+        sroot = portal / str(s.get("path", "")).rstrip("/")
+        sid = s.get("id")
+        if not (sroot / "index.html").is_file() or not (sroot / "VERSION").is_file() or not (sroot / "site.json").is_file():
+            built_bad.append(f"{sid}:entry/version/site.json")
+            continue
+        if read(sroot / "VERSION").strip() != runtime_version:
+            built_bad.append(f"{sid}:version")
+        try:
+            sm = json.loads(read(sroot / "site.json"))
+            if sm.get("id") != sid or sm.get("version") != runtime_version:
+                built_bad.append(f"{sid}:site.json")
+        except Exception:
+            built_bad.append(f"{sid}:site.json-json")
+    ok(not built_bad, "各子站入口/VERSION/site.json 与版本同源", "; ".join(built_bad[:5]))
+    built_ids = [s.get("id") for s in portal_map.get("sites", [])]
+    ok(["workbench", "lab", "tools"] == built_ids or {"workbench", "lab", "tools"} <= set(built_ids), "发布清单覆盖全部子站", str(built_ids))
+    portal_html = read(portal / "index.html") if (portal / "index.html").exists() else ""
+    ok("守中致通 · 运营总站" in portal_html and "workbench/index.html" in portal_html and "lab/index.html" in portal_html and "tools/index.html" in portal_html, "总站含子站入口")
+    ok("location.replace('workbench/index.html'" in portal_html, "总站兼容旧根 hash 转交")
+    lab_index = read(portal / "lab" / "index.html") if (portal / "lab" / "index.html").exists() else ""
+    ok("../index.html" in lab_index and "守中致通" in lab_index, "实验室子站含返回总站入口")
+    tools_index = read(portal / "tools" / "index.html") if (portal / "tools" / "index.html").exists() else ""
+    ok("../index.html" in tools_index, "工具子站含返回总站入口")
+
+    ok((web / "index.html").exists(), "工作台子站已生成")
+    ok((web / "config" / "theme.css").exists(), "工作台子站含 theme.css")
+    ok(not (web / "zones" / "子台").exists(), "工作台子站无子台单体目录")
+    ok(not (web / "zones" / "子台数据").exists(), "工作台子站无子台数据整包")
+    ok(not (web / "shadow").exists(), "工作台子站无影子副本")
     subview_files = list((web / "data" / "subview").glob("*.js")) if (web / "data" / "subview").exists() else []
     ok(len(subview_files) >= 6, "本科视图数据齐全", f"当前 {len(subview_files)}")
-    legacy_tabs = [web / "子台" / n for n in ("词汇台.html", "概念台.html", "实验模型台-v1.0.html")]
-    ok(all(x.exists() and "index.html#/subject/" in read(x) for x in legacy_tabs), "旧子台地址均有页内过渡页")
+    legacy_tabs = [portal / "子台" / n for n in ("词汇台.html", "概念台.html", "实验模型台-v1.0.html")]
+    ok(all(x.exists() and "workbench/index.html#/subject/" in read(x) for x in legacy_tabs), "旧子台地址均有页内过渡页")
     ok(len(list((web / "zones" / "model-svg").glob("*.svg"))) >= 20, "模型 SVG 随包")
     web_index = read(web / "index.html") if (web / "index.html").exists() else ""
     web_src_data = read(web / "src" / "data.js") if (web / "src" / "data.js").exists() else ""
@@ -130,6 +184,8 @@ def main() -> int:
     ok("zones/子台/" not in web_runtime and "zones/子台数据/" not in web_runtime, "网页版主应用不再指向子台单体")
     subview_js = read(web / "src" / "subview.js") if (web / "src" / "subview.js").exists() else ""
     ok("src/subview.js" in web_index and "data/subview/" in subview_js, "网页版主应用按需加载本科视图数据")
+    ok("返回总站" in web_index and "portal-back" in web_index, "工作台子站含返回总站入口")
+    ok((web / "zones" / "lab" / "index.html").exists() or (web / "zones" / "lab" / "演示总台.html").exists(), "工作台内嵌实验室副本齐全")
 
     modules = json.loads(read(APP / "contracts" / "module-contract.json"))["modules"]
     missing = []

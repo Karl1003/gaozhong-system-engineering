@@ -302,10 +302,12 @@ function sdSecTitle(sec, ci, si){
   return rest || t;
 }
 function compulsoryOnlyCard(code, c){
-  if (code === 'SX' || code === 'YW' || code === 'YY') return true;
+  if (code === 'YY') return true;
   const bk = (window.__CARD_BOOK__ || {})[c.id];
-  const book = String((bk && bk.book) || '');
-  return !!book && !/选择性必修/.test(book) && /必修(?:第一册|1)/.test(book);
+  const vol = String((bk && bk.volume) || '');
+  if (!vol) return false;
+  if (code === 'YW') return /^必修上/.test(vol);
+  return vol === '必修第一册';
 }
 function subjectBoardCardHtml(b){
   const total = (DATA.cards || []).filter(c => c.bid === b.id).length;

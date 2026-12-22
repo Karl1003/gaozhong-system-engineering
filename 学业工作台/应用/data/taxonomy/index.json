@@ -1,60 +1,60 @@
 {
- "schema": "subject-taxonomy/v1",
- "generatedAt": "2026-12-22",
- "subjects": {
-  "YW": {
-   "subject": "语文",
-   "system": "统编版（2019）",
-   "status": "catalog-ready",
-   "books": 5,
-   "mapped": 46,
-   "unmapped": 0,
-   "boards": 6
-  },
-  "SX": {
-   "subject": "数学",
-   "system": "人教A版（2019）",
-   "status": "chapter-mapped",
-   "books": 5,
-   "mapped": 200,
-   "unmapped": 1,
-   "boards": 9
-  },
-  "YY": {
-   "subject": "英语",
-   "system": "文章类型（高考语篇）",
-   "status": "mapped",
-   "books": 5,
-   "mapped": 75,
-   "unmapped": 0,
-   "boards": 8
-  },
-  "WL": {
-   "subject": "物理",
-   "system": "人教版（2019）",
-   "status": "source-mapped",
-   "books": 6,
-   "mapped": 536,
-   "unmapped": 0,
-   "boards": 6
-  },
-  "HX": {
-   "subject": "化学",
-   "system": "人教版（2019）",
-   "status": "source-mapped",
-   "books": 5,
-   "mapped": 342,
-   "unmapped": 0,
-   "boards": 7
-  },
-  "SW": {
-   "subject": "生物",
-   "system": "人教版（2019）",
-   "status": "source-mapped",
-   "books": 5,
-   "mapped": 424,
-   "unmapped": 0,
-   "boards": 7
+  "schema": "subject-taxonomy/v1",
+  "generatedAt": "2026-12-22",
+  "subjects": {
+    "HX": {
+      "subject": "化学",
+      "system": "人教版（2019）",
+      "status": "source-mapped",
+      "books": 5,
+      "mapped": 341,
+      "unmapped": 0,
+      "boards": 7
+    },
+    "SW": {
+      "subject": "生物",
+      "system": "人教版（2019）",
+      "status": "source-mapped",
+      "books": 5,
+      "mapped": 444,
+      "unmapped": 0,
+      "boards": 7
+    },
+    "SX": {
+      "subject": "数学",
+      "system": "人教A版（2019）",
+      "status": "chapter-mapped",
+      "books": 5,
+      "mapped": 200,
+      "unmapped": 0,
+      "boards": 9
+    },
+    "WL": {
+      "subject": "物理",
+      "system": "人教版（2019）",
+      "status": "source-mapped",
+      "books": 6,
+      "mapped": 564,
+      "unmapped": 0,
+      "boards": 6
+    },
+    "YW": {
+      "subject": "语文",
+      "system": "统编版（2019）",
+      "status": "catalog-ready",
+      "books": 6,
+      "mapped": 46,
+      "unmapped": 0,
+      "boards": 6
+    },
+    "YY": {
+      "subject": "英语",
+      "system": "文章类型（高考语篇）",
+      "status": "mapped",
+      "books": 6,
+      "mapped": 75,
+      "unmapped": 0,
+      "boards": 8
+    }
   }
- }
 }

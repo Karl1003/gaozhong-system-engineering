@@ -164,6 +164,14 @@ const terms = read('knowledge/terms.json');
 counts.terms = Object.keys(terms.terms || {}).length;
 const models = read('knowledge/models.json');
 counts.models = (models.models?.aLine?.length || 0) + (models.models?.bLine?.length || 0) + (models.models?.cLine?.length || 0);
+for (const line of ['aLine', 'bLine', 'cLine']) {
+  for (const m of models.models?.[line] || []) {
+    for (const id of m.concepts || []) {
+      if (archivedIds.has(id)) errors.push(`knowledge/models.json: ${m.id} 的 concepts 引用另册卡 ${id}`);
+      else if (!cardIds.has(id)) errors.push(`knowledge/models.json: ${m.id} 的 concepts 悬空 ${id}`);
+    }
+  }
+}
 const tables = read('build/tables.json');
 counts.buildTables = tables.tables?.length || 0;
 for (const t of tables.tables || []) {

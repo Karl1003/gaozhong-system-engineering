@@ -3,10 +3,12 @@
 > 面向高中自学的**本地学习工作台**：一个外壳承载三台并列系统——**解行相应**（学习运行）、**巧传成范**（工具执行）、**法依程式**（治理演化）。
 > 它不是网站：默认本地运行，只做桌面版；线上静态页只是可选出口。
 >
-> **当前版本：`5.0.0-M5D163`**（2026-12-22，唯一版本源 `学业工作台/应用/VERSION`）
+> **当前版本：`5.0.0-M5D164`**（2026-12-22，唯一版本源 `学业工作台/应用/VERSION`）
 > 开源仓库：[Karl1003/gaozhong-system-engineering](https://github.com/Karl1003/gaozhong-system-engineering)
 
 ## 本版变更
+
+- 架构真源与口径收口（本版，M5D164）：`工程现状.md` 改为现行摘要、`现在.md` 只留最近两条；`上下文入口.md`／`重启包.md`／`治理索引.md`／`资源与内容架构.md`／`八项原则执行清单.md` 对齐现行版本与计数；`check-modules` 代码优先闸门扩到 `上下文入口.md` 与 `重启包.md`（含 JSON `ver`）；专题页过滤不在活动卡目录的卡片引用、`check-topics` 汇总另册卡引用、`models.json` 清 15 个模型另册概念锚点并入 `validate-content` 校验、`repair-cards.mjs` 识别另册卡且幂等；`workspace-upkeep` Skill 八项原则口径受控修正。
 
 - 数学卡片范围另册归档（本版，U-90 第三批）：按人教A版必修第一册主题，把 261 张越界数学卡从活动板块移入 `content/knowledge/out-of-scope/SX.json` 另册保留（不删卡、保留来源），SX 活动卡 200 张（整板越界 SX-B03/B05/B07 清零）；6 张三角恒等变换卡核定留活动、SX-GN-087 入另册；in/out 逐卡判据写入 `curriculum-policy.json` 的 `examScope.cards.SX`（B版 base/bpath 只作来源，不参与范围判定）；新增 `content/scripts/archive-cards.mjs`，活动卡总计 1,670 张（另册 261／未归类 16，总卡 1,947），三闸门校验另册。
 

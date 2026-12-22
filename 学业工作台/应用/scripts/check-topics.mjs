@@ -36,6 +36,7 @@ if (!fs.existsSync(path.join(CONTENT, 'schemas', 'topic.schema.json'))) fails.pu
 
 const boardIds = new Set();
 const cardIds = new Set();
+const archivedCardIds = new Set();
 for (const f of fs.existsSync(path.join(CONTENT, 'knowledge', 'boards')) ? fs.readdirSync(path.join(CONTENT, 'knowledge', 'boards')).filter(x => x.endsWith('.json')) : []) {
   const b = readJson(path.join(CONTENT, 'knowledge', 'boards', f));
   if (b.board && b.board.id) boardIds.add(b.board.id);
@@ -45,7 +46,7 @@ for (const c of (readJson(path.join(CONTENT, 'knowledge', 'unassigned.json')).ca
 const archiveDir = path.join(CONTENT, 'knowledge', 'out-of-scope');
 if (fs.existsSync(archiveDir)) {
   for (const f of fs.readdirSync(archiveDir).filter(x => x.endsWith('.json'))) {
-    for (const c of (readJson(path.join(archiveDir, f)).cards || [])) if (c.id) cardIds.add(c.id);
+    for (const c of (readJson(path.join(archiveDir, f)).cards || [])) if (c.id) { cardIds.add(c.id); archivedCardIds.add(c.id); }
   }
 }
 const figureIds = new Set((readJson(path.join(CONTENT, 'knowledge', 'figures.json')).items || []).map(f => f.id).filter(Boolean));
@@ -74,6 +75,7 @@ function checkGap(g, where) {
   if (g == null) return;
   if (!Array.isArray(g) || g.some(x => typeof x !== 'string' || !x.trim())) fails.push(`${where}.gap 必须是非空字符串数组`);
 }
+let archivedCardRefs = 0;
 function checkRefs(refs, where) {
   if (!refs || typeof refs !== 'object' || Array.isArray(refs)) { fails.push(`${where}.refs 缺失或不是对象`); return; }
   for (const k of Object.keys(refs)) if (!REF_KEYS.has(k)) fails.push(`${where}.refs 含未知键 ${k}`);
@@ -81,7 +83,10 @@ function checkRefs(refs, where) {
   for (const [k, set] of Object.entries(sets)) {
     if (refs[k] == null) continue;
     if (!Array.isArray(refs[k])) { fails.push(`${where}.refs.${k} 不是数组`); continue; }
-    for (const id of refs[k]) if (!set.has(id)) fails.push(`${where}.refs.${k} 悬空：${id}`);
+    for (const id of refs[k]) {
+      if (!set.has(id)) fails.push(`${where}.refs.${k} 悬空：${id}`);
+      else if (k === 'cards' && archivedCardIds.has(id)) archivedCardRefs++;
+    }
   }
   if (refs.quiz != null) {
     if (!Array.isArray(refs.quiz)) fails.push(`${where}.refs.quiz 不是数组`);
@@ -241,7 +246,7 @@ for (const file of files) {
 if (fails.length) {
   for (const f of fails) console.log('FAIL ' + f);
 } else {
-  console.log(`PASS 专题源：${files.length} 个专题（active ${active}） / ${cellCount} 格 / ${gapCount} 条缺口 / ${slotCount} 个具名槽位 / ${topicIds.size} 个专题 id；引用、深读字段与工具边全部可解析`);
+  console.log(`PASS 专题源：${files.length} 个专题（active ${active}） / ${cellCount} 格 / ${gapCount} 条缺口 / ${slotCount} 个具名槽位 / ${topicIds.size} 个专题 id；引用、深读字段与工具边全部可解析（另册卡引用 ${archivedCardRefs} 条，专题页不渲染）`);
 }
 console.log(`check-topics：FAIL ${fails.length}`);
 process.exit(fails.length ? 1 : 0);

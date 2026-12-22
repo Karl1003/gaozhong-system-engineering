@@ -26,9 +26,7 @@
     "id": "VIS-SX-101",
     "name": "抛物线（二次函数与判别式）",
     "subject": "数学",
-    "concepts": [
-     "SX-GN-192"
-    ],
+    "concepts": [],
     "kind": "自建SVG（参数化程序自绘·静态矢量）",
     "desc": "三条二次曲线同屏对比 Δ>0/=0/<0 三种判别式情形",
     "inter": "点击曲线高亮对应判别式说明与两交点坐标（建议·本批未实现交互）",
@@ -111,9 +109,7 @@
     "id": "VIS-SX-106",
     "name": "椭圆定义与焦点",
     "subject": "数学",
-    "concepts": [
-     "SX-GN-197"
-    ],
+    "concepts": [],
     "kind": "自建SVG（参数化程序自绘·静态矢量）",
     "desc": "椭圆+两焦点 F₁F₂·c=√(a²−b²) 实算·标注定义式",
     "inter": "拖动 P 点验证 |PF₁|+|PF₂|=2a 动态求和（建议·本批未实现交互）",
@@ -128,9 +124,7 @@
     "id": "VIS-SX-107",
     "name": "双曲线与渐近线",
     "subject": "数学",
-    "concepts": [
-     "SX-GN-181"
-    ],
+    "concepts": [],
     "kind": "自建SVG（参数化程序自绘·静态矢量）",
     "desc": "双曲线两支+渐近线虚线·顶点标注",
     "inter": "调 a/b 滑块看渐近线斜率变化（建议·本批未实现交互）",
@@ -162,9 +156,7 @@
     "id": "VIS-SX-109",
     "name": "二项式系数三角",
     "subject": "数学",
-    "concepts": [
-     "SX-GN-231"
-    ],
+    "concepts": [],
     "kind": "自建SVG（参数化程序自绘·静态矢量）",
     "desc": "六行杨辉三角系数圆点阵",
     "inter": "悬停节点显示 C(n,k) 数值与展开项（建议·本批未实现交互）",
@@ -179,9 +171,7 @@
     "id": "VIS-SX-110",
     "name": "杨辉三角递推关系",
     "subject": "数学",
-    "concepts": [
-     "SX-C-1353"
-    ],
+    "concepts": [],
     "kind": "自建SVG（参数化程序自绘·静态矢量）",
     "desc": "同图版式·高亮左右肩两数之和=下数（C(n+1,k)=C(n,k-1)+C(n,k))·递推实例标红圈",
     "inter": "点击任意节点闪烁其两肩（建议·本批未实现交互）",
@@ -196,9 +186,7 @@
     "id": "VIS-SX-111",
     "name": "等差数列与求和",
     "subject": "数学",
-    "concepts": [
-     "SX-GN-219"
-    ],
+    "concepts": [],
     "kind": "自建SVG（参数化程序自绘·静态矢量）",
     "desc": "柱高=项值·通项连线成直线（斜率d）·Sn=梯形面积标注",
     "inter": "拖动公差 d 滑块看直线斜率变化（建议·本批未实现交互）",
@@ -213,9 +201,7 @@
     "id": "VIS-SX-112",
     "name": "导数与切线",
     "subject": "数学",
-    "concepts": [
-     "SX-C-1231"
-    ],
+    "concepts": [],
     "kind": "自建SVG（参数化程序自绘·静态矢量）",
     "desc": "f(x)=0.12x²·P 点切线实线·割线极限说明",
     "inter": "拖动 P 点重算斜率并显示 f′值（建议·本批未实现交互）",
@@ -608,9 +594,7 @@
     "kind": "GeoGebra官方嵌入模型（iframe）",
     "desc": "拖动系数b的滑块时抛物线顶点沿一条特定路径平移，专解“b变化为何让图象整体左移右移”的困惑，对应二次函数系数几何意义",
     "inter": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
-    "concepts": [
-     "SX-GN-192"
-    ],
+    "concepts": [],
     "url": "https://www.geogebra.org/m/sa32XMUk?embed",
     "page": "https://www.geogebra.org/m/sa32XMUk",
     "cred": "B",
@@ -625,10 +609,7 @@
     "kind": "GeoGebra官方嵌入模型（iframe）",
     "desc": "拖蓝色点切换正方体不同展开图案、拖红色点控制立方体开合过程，对应立体几何展开图",
     "inter": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
-    "concepts": [
-     "SX-GN-130",
-     "SX-C-1286"
-    ],
+    "concepts": [],
     "url": "https://www.geogebra.org/m/kVpX4fsS?embed",
     "page": "https://geogebra.org/m/kVpX4fsS",
     "cred": "B",
@@ -643,10 +624,7 @@
     "kind": "GeoGebra官方嵌入模型（iframe）",
     "desc": "用滑块合拢/打开正方体的前8种及9-11种展开图，并用紫绿面色块标出上下底与四个侧面，对应展开图判定",
     "inter": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
-    "concepts": [
-     "SX-GN-130",
-     "SX-C-1286"
-    ],
+    "concepts": [],
     "url": "https://www.geogebra.org/m/gseRgjxp?embed",
     "page": "https://geogebra.org/m/gseRgjxp",
     "cred": "B",
@@ -661,10 +639,7 @@
     "kind": "GeoGebra官方嵌入模型（iframe）",
     "desc": "中文作品页演示正方体展开图（含11种展开的切棱方式），对应立体几何展开图作图",
     "inter": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
-    "concepts": [
-     "SX-GN-130",
-     "SX-C-1286"
-    ],
+    "concepts": [],
     "url": "https://www.geogebra.org/m/neuwbhtn?embed",
     "page": "https://geogebra.org/m/neuwbhtn",
     "cred": "B",
@@ -679,10 +654,7 @@
     "kind": "GeoGebra官方嵌入模型（iframe）",
     "desc": "以目录式合集把正方体展开、六连方展开与棱柱圆柱圆锥体积归在一页，对应展开图与体积计算",
     "inter": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
-    "concepts": [
-     "SX-GN-130",
-     "SX-C-1286"
-    ],
+    "concepts": [],
     "url": "https://www.geogebra.org/m/s4a2jwud?embed",
     "page": "https://geogebra.org/m/s4a2jwud",
     "cred": "B",
@@ -697,9 +669,7 @@
     "kind": "GeoGebra官方嵌入模型（iframe）",
     "desc": "固定两焦点、用定长绳拉紧笔尖拖动描点，逐点描出到两焦点距离之和为定值的曲线，对应椭圆定义与轨迹生成",
     "inter": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
-    "concepts": [
-     "SX-GN-197"
-    ],
+    "concepts": [],
     "url": "https://www.geogebra.org/m/musnygnp?embed",
     "page": "https://geogebra.org/m/musnygnp",
     "cred": "B",
@@ -714,9 +684,7 @@
     "kind": "GeoGebra官方嵌入模型（iframe）",
     "desc": "调焦点位置、准线与离心率，e<1得椭圆、e=1得抛物线、e>1得双曲线，对应圆锥曲线统一定义与轨迹",
     "inter": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
-    "concepts": [
-     "SX-GN-188"
-    ],
+    "concepts": [],
     "url": "https://www.geogebra.org/m/kb5bzsjZ?embed",
     "page": "https://mat.geogebra.org/m/kb5bzsjZ",
     "cred": "B",
@@ -731,9 +699,7 @@
     "kind": "GeoGebra官方嵌入模型（iframe）",
     "desc": "以“园丁画椭圆”方式演示行星轨道为以太阳为一焦点的椭圆，对应椭圆轨迹与开普勒第一定律",
     "inter": "GeoGebra原生交互（滑块/拖拽由作品自身提供）",
-    "concepts": [
-     "SX-GN-197"
-    ],
+    "concepts": [],
     "url": "https://www.geogebra.org/m/TUR5kTkA?embed",
     "page": "https://geogebra.org/m/TUR5kTkA",
     "cred": "B",

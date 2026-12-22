@@ -27,21 +27,41 @@ for (const f of fs.readdirSync(boardDir).filter((x) => x.endsWith('.json'))) {
   for (const card of b.cards || []) {
     const patch = wanted.get(card.id);
     if (!patch) continue;
+    const before = JSON.stringify([card.c, card.disp_name, card.ex, card.kind, card.noncon, card.noncon_reason]);
     card.c = patch.title;
     card.disp_name = patch.title;
     if (patch.ex) card.ex = patch.ex;
     card.kind = 'OK';
     delete card.noncon;
     delete card.noncon_reason;
+    if (JSON.stringify([card.c, card.disp_name, card.ex, card.kind, card.noncon, card.noncon_reason]) !== before) {
+      dirty = true;
+      fixed++;
+    }
     wanted.delete(card.id);
-    dirty = true;
-    fixed++;
   }
   if (!dirty) continue;
   const payload = { schemaVersion: b.schemaVersion, kind: b.kind, source: b.source, board: b.board, cardCount: b.cardCount, cards: b.cards };
   b.contentHash = hash(payload);
   write(path.join('knowledge/boards', f), b);
   touched.set(b.board.id, b.contentHash);
+}
+
+if (wanted.size) {
+  const archiveDir = path.join(content, 'knowledge/out-of-scope');
+  let archived = 0;
+  if (fs.existsSync(archiveDir)) {
+    for (const f of fs.readdirSync(archiveDir).filter((x) => x.endsWith('.json'))) {
+      const a = JSON.parse(fs.readFileSync(path.join(archiveDir, f), 'utf8'));
+      for (const card of a.cards || []) {
+        if (wanted.has(card.id)) {
+          wanted.delete(card.id);
+          archived++;
+        }
+      }
+    }
+  }
+  if (archived) console.log(`concept-repair：${archived} 张已在另册，跳过`);
 }
 
 if (wanted.size) {

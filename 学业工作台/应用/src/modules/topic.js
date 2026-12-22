@@ -114,9 +114,11 @@
     }
     return { name: '方法', openable: false };
   }
+  function cardById(id) {
+    return arr(ctxRef && ctxRef.data && ctxRef.data.cards).find(function (x) { return x.id === id; });
+  }
   function cardTitle(id) {
-    const cards = arr(ctxRef && ctxRef.data && ctxRef.data.cards);
-    const c = cards.find(function (x) { return x.id === id; });
+    const c = cardById(id);
     return c ? (c.title || '知识卡') : '知识卡';
   }
   function boardTitle(id) {
@@ -195,6 +197,7 @@
     const r = refs || {};
     const out = [];
     arr(r.cards).forEach(function (id) {
+      if (!cardById(id)) return;
       out.push('<button class="own-chip sm" data-action="open-card-page" data-id="' + esc(id) + '">卡 · ' + esc(cardTitle(id)) + '</button>');
     });
     arr(r.figures).forEach(function (id, i) {

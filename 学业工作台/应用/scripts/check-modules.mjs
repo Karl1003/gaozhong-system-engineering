@@ -380,9 +380,13 @@ if (!only || only === '代码优先') {
   const mustHave = [
     ['本地AGENTS/现在.md', join(ROOT, '本地AGENTS', '现在.md')],
     ['本地AGENTS/工程现状.md', join(ROOT, '本地AGENTS', '工程现状.md')],
-    ['学业工作台/规划/治理索引.md', join(ROOT, '学业工作台', '规划', '治理索引.md')]
+    ['学业工作台/规划/治理索引.md', join(ROOT, '学业工作台', '规划', '治理索引.md')],
+    ['本地AGENTS/上下文入口.md', join(ROOT, '本地AGENTS', '上下文入口.md')],
+    ['本地AGENTS/重启包.md', join(ROOT, '本地AGENTS', '重启包.md')]
   ];
   mustHave.forEach(([label, p]) => { if (!readMaybe(p).includes(version)) issues.push(`${label} 未包含当前版本 ${version}`); });
+  const restartVer = (readMaybe(join(ROOT, '本地AGENTS', '重启包.md')).match(/"ver"\s*:\s*"([^"]+)"/) || [])[1] || '';
+  if (restartVer !== version) issues.push(`重启包.json ver ${restartVer || '空'} ≠ VERSION ${version}`);
   const logText = readMaybe(join(ROOT, '学业工作台', '更新日志.md'));
   const latestLog = (logText.match(/^##\s+.*?(\d+\.\d+\.\d+-M5D\d+)/m) || [])[1] || '';
   if (latestLog !== version) issues.push(`更新日志最新条 ${latestLog || '空'} ≠ VERSION ${version}`);

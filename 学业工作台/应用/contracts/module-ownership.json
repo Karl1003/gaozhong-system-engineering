@@ -16,7 +16,13 @@
     "content/**",
     "scripts/**",
     "styles/increments.css",
-    "content/exam/**"
+    "content/exam/**",
+    "src/learning-store.js",
+    "src/learning-selectors.js",
+    "src/learning-session.js",
+    "src/today-start.js",
+    "src/progress-status.js",
+    "styles/learning.css"
   ],
   "packages": [
     {
@@ -34,7 +40,8 @@
         "src/assistant.js",
         "src/glossary.js",
         "src/explain.js",
-        "src/tri-rail.js"
+        "src/tri-rail.js",
+        "src/modules/lesson.js"
       ]
     },
     {

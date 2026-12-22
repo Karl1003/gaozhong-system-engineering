@@ -29,6 +29,186 @@ function planToTask(planId, deferSave){
 function handleAction(el){
   const action = el.dataset.action;
   if (action === 'close-drawer') return closeDrawer();
+  if (action === 'ls-start') {
+    if (!window.WB || !WB.LS) return;
+    const res = WB.LS.command.startAction(el.dataset.id || '');
+    if (!res.ok) { toast(res.error || '这一步暂时不能启动'); render(); return; }
+    closeDrawer(); navigate('lesson'); toast((res.resumed ? '继续：' : '开始：') + res.block.title);
+    return;
+  }
+  if (action === 'ls-start-sec') {
+    if (!window.WB || !WB.LS) return;
+    const res = WB.LS.command.startSection(el.dataset.sec || '', el.dataset.mode || 'lesson');
+    if (!res.ok) { toast(res.error || '这一节暂时不能启动'); return; }
+    closeDrawer(); navigate('lesson'); toast('开始：' + res.block.title);
+    return;
+  }
+  if (action === 'ls-resume-block') {
+    if (!window.WB || !WB.LS) return;
+    const res = WB.LS.command.resumeBlock(el.dataset.id || '');
+    if (!res.ok) { toast(res.error || '这个学习块暂时不能继续'); return; }
+    closeDrawer(); navigate('lesson'); toast('继续：' + res.block.title);
+    return;
+  }
+  if (action === 'ls-quick') {
+    if (!window.WB || !WB.LS) return;
+    const kind = el.dataset.kind || '';
+    if (kind === 'resume' && !WB.LS.query.quickAction('resume')) {
+      const last = WB.router && WB.router.last ? WB.router.last() : null;
+      if (last && last.view && last.key !== 'today' && last.key !== 'lesson' && last.hash) { location.hash = last.key; toast('回到上次：' + (last.title || last.hash)); return; }
+      toast('还没有上次的学习记录，先选上面一件开始');
+      return;
+    }
+    const res = WB.LS.command.startQuick(kind);
+    if (!res.ok) {
+      if (kind === 'error') { closeDrawer(); navigate('practice'); toast('当前没有错题记录，先练几题'); return; }
+      toast(res.error || '这一项暂时不能开始'); return;
+    }
+    closeDrawer(); navigate('lesson'); toast(res.block.title);
+    return;
+  }
+  if (action === 'ls-review-only') {
+    if (!window.WB || !WB.LS) return;
+    const target = WB.LS.query.nextActions({ limit: 12 }).find(function (a) { return a.kind === 'review'; });
+    if (!target) { toast('今天没有到期复习'); return; }
+    const res = WB.LS.command.startBlock(target);
+    if (!res.ok) { toast(res.error || '暂时不能开始复习'); return; }
+    closeDrawer(); navigate('lesson'); toast(target.title);
+    return;
+  }
+  if (action === 'ls-low') {
+    if (!window.WB || !WB.LS) return;
+    const res = WB.LS.command.startQuick('low');
+    if (!res.ok) { toast(res.error || '暂时不能开始'); return; }
+    closeDrawer(); navigate('lesson'); toast('低精力模式：' + res.block.title);
+    return;
+  }
+  if (action === 'ls-minutes') {
+    if (!window.WB || !WB.LS) return;
+    WB.LS.command.setPrefs({ minutes: Number(el.dataset.value) || 25 }); render(); toast('可用时长：' + (el.dataset.value || 25) + ' 分钟');
+    return;
+  }
+  if (action === 'ls-energy') {
+    if (!window.WB || !WB.LS) return;
+    WB.LS.command.setPrefs({ energy: el.dataset.value || 'mid' }); render(); toast('精力：' + ({ low: '低', mid: '一般', high: '好' }[el.dataset.value] || '一般'));
+    return;
+  }
+  if (action === 'ls-shuffle') {
+    if (!window.WB || !WB.LS) return;
+    WB.LS.command.swap(); render();
+    return;
+  }
+  if (action === 'ls-dismiss') {
+    if (!window.WB || !WB.LS) return;
+    const st = WB.LS.store(); if (!st) return;
+    const day = st.localDateStr();
+    const prefs = st.readPrefs();
+    const map = Object.assign({}, prefs.dismissed || {});
+    const list = (map[day] || []).slice();
+    if (list.indexOf(el.dataset.id) < 0) list.push(el.dataset.id);
+    map[day] = list.slice(-30);
+    st.savePrefs({ dismissed: map }); render(); toast('今天先移除这一块');
+    return;
+  }
+  if (action === 'ls-move') {
+    if (!window.WB || !WB.LS) return;
+    const ids = Array.from(document.querySelectorAll('[data-action-id]')).map(function (x) { return x.dataset.actionId; });
+    const id = el.dataset.id || '';
+    const i = ids.indexOf(id);
+    const j = i + (Number(el.dataset.dir) || 0);
+    if (i < 0 || j < 0 || j >= ids.length) return;
+    const tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp;
+    WB.LS.command.setPrefs({ mainOrder: ids }); render();
+    return;
+  }
+  if (action === 'ls-quick-note') {
+    if (!window.WB || !WB.LS) return;
+    const input = document.getElementById('lsQuickNote');
+    const text = input ? String(input.value || '').trim() : '';
+    if (!text) { toast('先写一句再记'); if (input) input.focus(); return; }
+    WB.LS.command.quickNote(text, { source: 'quick' }, 'ALL');
+    if (window.WB.quickNotes && WB.quickNotes.add) WB.quickNotes.add(text, 'ALL', 'point', []);
+    if (input) input.value = '';
+    render(); toast('已记到速记本');
+    return;
+  }
+  if (action === 'ls-step') {
+    if (!window.WB || !WB.LS) return;
+    const res = WB.LS.command.step(Number(el.dataset.step) || 0);
+    if (!res.ok) { toast(res.error || '不能切换步骤'); return; }
+    render();
+    return;
+  }
+  if (action === 'ls-node') {
+    if (!window.WB || !WB.LS) return;
+    const res = WB.LS.command.nodeCheck(el.dataset.node || '', el.dataset.state || '');
+    if (!res.ok) { toast(res.error || '标记失败'); return; }
+    render();
+    return;
+  }
+  if (action === 'ls-card-recall') {
+    if (!window.WB || !WB.LS) return;
+    const id = el.dataset.card || '', value = el.dataset.value || '';
+    const item = WB.LS.query.dueQueue({}).find(function (d) { return d.cardId === id; }) || {};
+    const res = WB.LS.command.cardRecall(id, value, { secId: item.secId || '', subject: item.subjectCode || '' });
+    if (!res.ok) { toast(res.error || '标记失败'); return; }
+    render(); toast('已标：' + ({ remembered: '记住了', fuzzy: '模糊', forgot: '没记住' }[value] || value));
+    return;
+  }
+  if (action === 'ls-finish') {
+    if (!window.WB || !WB.LS) return;
+    const block = WB.LS.query.current();
+    if (!block) { toast('没有进行中的学习'); return; }
+    const closeEl = document.getElementById('lessonCloseNote');
+    const qEl = document.getElementById('lessonQuestion');
+    const q = qEl ? String(qEl.value || '').trim() : '';
+    const note = (closeEl && String(closeEl.value || '').trim()) || q;
+    const refs = block.targetRefs || {};
+    if (q) {
+      WB.LS.command.quickNote(q, { secId: refs.secId || '', source: 'question' }, refs.subject || 'ALL');
+      if (window.WB.quickNotes && WB.quickNotes.add) WB.quickNotes.add(q, refs.subject || 'ALL', 'point', []);
+    }
+    if (note && block.kind === 'maintain' && window.WB.quickNotes && WB.quickNotes.add) WB.quickNotes.add(note, refs.subject || 'ALL', 'review', []);
+    const res = WB.LS.command.finishBlock({ result: el.dataset.result || 'done', note: note });
+    if (!res.ok) { toast(res.error || '收口失败'); return; }
+    const nextLabel = res.next ? ' 下一步：' + res.next.title : '';
+    navigate('today');
+    toast((res.block.status === 'done' ? '已收口：' : '已记下：') + res.block.title + nextLabel);
+    return;
+  }
+  if (action === 'toggle-focus') {
+    document.body.classList.toggle('focus-mode');
+    render();
+    toast(document.body.classList.contains('focus-mode') ? '专注模式已开；按 Esc 退出' : '已退出专注模式');
+    return;
+  }
+  if (action === 'open-global-note') {
+    openDrawer('<button class="close" data-action="close-drawer">关闭</button><div class="kicker">快速记一笔</div><h2>一句话就够</h2><p class="footnote">记卡点、错因、待办或复盘；会同时写入速记本与学习证据。</p><textarea id="globalNoteText" class="ls-textarea" rows="4" maxlength="500" placeholder="例如：数学 4.1 分数指数幂互化总是颠倒位置" autocomplete="off"></textarea><div class="actions" style="margin-top:10px"><button class="btn" data-action="global-note-save">记下</button></div>');
+    setTimeout(function () { const n = document.getElementById('globalNoteText'); if (n) n.focus(); }, 30);
+    return;
+  }
+  if (action === 'global-note-save') {
+    if (!window.WB || !WB.LS) return;
+    const box = document.getElementById('globalNoteText');
+    const text = box ? String(box.value || '').trim() : '';
+    if (!text) { toast('先写一句再记'); if (box) box.focus(); return; }
+    WB.LS.command.quickNote(text, { source: 'global' }, 'ALL');
+    if (window.WB.quickNotes && WB.quickNotes.add) WB.quickNotes.add(text, 'ALL', 'point', []);
+    closeDrawer();
+    if (state.view === 'today' || state.view === 'progress') render();
+    toast('已记到速记本');
+    return;
+  }
+  if (action === 'progress-tab') {
+    if (window.WB && WB.LS) WB.LS.command.setPrefs({ progressTab: el.dataset.tab === 'archive' ? 'archive' : 'status' });
+    render(); return;
+  }
+  if (action === 'progress-subject') {
+    const code = el.dataset.code || 'SX';
+    if (window.WB && WB.LS) WB.LS.command.setPrefs({ progressSubject: code });
+    if (window.WB && WB.learningState) WB.learningState.setLastSubject(code);
+    render(); return;
+  }
   if (action === 'open-kn-sec') {
     const kCode = el.dataset.code || '';
     const kCi = Number(el.dataset.ci) || 0;
@@ -331,7 +511,7 @@ function handleAction(el){
     if (window.WB.dayPlan.remove(id)) { render(); toast('已删除这节安排'); }
     return;
   }
-  if (action === 'review-remember' || action === 'review-forget') { reviewCard(el.dataset.id, action === 'review-remember'); return; }
+  if (action === 'review-remember' || action === 'review-forget') { const remembered = action === 'review-remember'; if (window.WB && WB.LS && WB.LS.events) { try { WB.LS.events.append({ kind: 'card_recall', refs: { cardId: el.dataset.id }, value: { result: remembered ? 'remembered' : 'forgot' } }); } catch (e) {} } reviewCard(el.dataset.id, remembered); return; }
   if (action === 'review-skip') { if (!reviewSkip(el.dataset.id)) toast('这张卡不在今日复习队列里'); return; }
   if (action === 'review-again') { reviewAgain(el.dataset.id); return; }
   if (action === 'card-to-note') {
@@ -403,6 +583,13 @@ function handleAction(el){
     return;
   }
   if (action === 'focus-next') {
+    if (window.WB && WB.LS && WB.LS.query) {
+      var lsNext = WB.LS.query.nextActions({ limit: 4, swap: true });
+      if (lsNext && lsNext.length) {
+        var lsRes = WB.LS.command.startBlock(lsNext[0]);
+        if (lsRes.ok) { closeDrawer(); navigate('lesson'); toast((lsRes.resumed ? '继续：' : '开始：') + lsRes.block.title); return; }
+      }
+    }
     const day = wbTodayKey(), t = state.tasks.find(x => !x.done && wbTaskDay(x) === day);
     if (!t) return toast(state.tasks.some(x => wbTaskDay(x) === day) ? '今日已收口' : '先加一项任务');
     if (t.method) { openMethod(t.method, t.id); return; }

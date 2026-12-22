@@ -237,3 +237,25 @@ function backFallback(hash){
   }
   apply();
 })();
+
+(function bindLearningKeys(){
+  function editable(t){ return !!(t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || ''))); }
+  function modalOpen(){ return !!document.querySelector('.wb-set.open, .drawer.show, .wbd-sheet:not([hidden])'); }
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || !event.altKey || event.ctrlKey || event.metaKey) return;
+    if (String(event.key || '').toLowerCase() !== 'm') return;
+    if (editable(event.target) || modalOpen()) return;
+    event.preventDefault();
+    const qb = document.getElementById('quickNoteBtn');
+    if (qb) qb.click();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.key !== 'Escape' || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (!document.body.classList.contains('focus-mode')) return;
+    if (document.querySelector('.drawer.show')) return;
+    event.preventDefault();
+    document.body.classList.remove('focus-mode');
+    if (typeof render === 'function') render();
+    if (typeof toast === 'function') toast('已退出专注模式');
+  });
+})();

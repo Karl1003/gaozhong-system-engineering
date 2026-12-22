@@ -47,7 +47,7 @@ function mount(root, ctx) {
     const doc = root.ownerDocument, win = doc.defaultView;
     root.dataset.wbModule = manifest.id; root.dataset.wbSlot = manifest.styleSlot;
     root.innerHTML = render(ctx); root.__qnEsc = ctx.helpers.esc; root.__qnFiles = []; qnRoot = root;
-    initDash(root, ctx);
+    if (WB.todayStart) WB.todayStart.bind(root, ctx); else initDash(root, ctx);
     clearInterval(taskTimer);
     taskTimer = setInterval(() => { root.querySelectorAll('.task-elapsed').forEach(el => { const s = Number(el.dataset.taskStarted) || 0; if (!s) return; const end = Number(el.dataset.taskDone) || Date.now(); el.textContent = '已学 ' + Math.max(0, Math.floor((end - s) / 60000)) + ' 分钟'; }); }, 30000);
     recIdx = recSeed(); clearInterval(recTimer);
@@ -146,6 +146,7 @@ function mount(root, ctx) {
     if (root.__qnSlashClick) root.removeEventListener('click', root.__qnSlashClick);
     if (root.__qnChangeHandler) root.removeEventListener('change', root.__qnChangeHandler);
     if (root.__recClickHandler) root.removeEventListener('click', root.__recClickHandler);
+    if (root.__lsKey) root.removeEventListener('keydown', root.__lsKey);
     for (const k of ['__qnKeyHandler', '__qnInputHandler', '__qnSlashClick', '__qnChangeHandler', '__qnDocClick', '__qnScroll', '__recClickHandler', '__qnFiles', '__qnSlash', '__qnEsc']) delete root[k];
     root.innerHTML = ''; delete root.dataset.wbModule; delete root.dataset.wbSlot;
   }
@@ -663,126 +664,10 @@ function mount(root, ctx) {
       onReset: () => mount(root, ctx)
     });
   }
+  const legacyApi = { readQuickNotes, addQuickNote, readPlan, togglePlan, setPlanDone, removePlan, planHtml, quickNotesHtml, recHtml, recSeed, wbTodayKey, wbTaskDay, wbTaskSpent };
   function render(ctx){
-    const p = ctx.data.progress(), m = ctx.data.methodOfDay;
-    const day = wbTodayKey();
-    const allTasks = ctx.data.tasks || [];
-    const todayTasks = allTasks.filter(t => wbTaskDay(t) === day);
-    const carryTasks = allTasks.filter(t => wbTaskDay(t) < day && !t.done);
-    const oldDone = allTasks.filter(t => wbTaskDay(t) < day && t.done).length;
-    const next = todayTasks.find(t => !t.done);
-    const due = ctx.data.reviewDue();
-    const head = k => `<div class="dash-head">
-        <span class="dash-name">${BLOCK_NAME[k]}</span>
-        <div class="dash-tools">
-          <details class="dash-menu">
-            <summary title="面板设置" aria-label="面板设置：${BLOCK_NAME[k]}">⋯</summary>
-            <div class="dash-menu-pop">
-              <button type="button" class="dash-btn dash-size" data-dash-size title="面板大小：自适应 → 窄 → 半宽 → 整行">自适应</button>
-              <button type="button" class="dash-btn dash-skin" data-dash-skin title="面板版式：默认 → 轨道控制 → 台账 → 苏式">默认</button>
-              <button type="button" class="dash-btn dash-x" data-dash-hide title="收起成小条">收起</button>
-              <button type="button" class="dash-btn dash-reset" data-dash-reset title="恢复默认顺序、大小、版式并全部展开">重置</button>
-            </div>
-          </details>
-        </div>
-      </div>
-      <div class="dash-mini"><b>${BLOCK_NAME[k]}</b><button type="button" class="btn ghost small" data-dash-expand>展开</button></div>`;
-    const last = window.WB && WB.router && WB.router.last ? WB.router.last() : null;
-    const best = window.WB && WB.nextBest && WB.nextBest.peek ? WB.nextBest.peek() : null;
-    const heroNext = next ? next.title : (best ? best.label : (todayTasks.length ? '今日已收口' : '先加一项'));
-    const heroNextSmall = next ? (next.startedAt ? '已学 ' + wbTaskSpent(next) + ' 分钟 · 点继续' : (next.minutes || 15) + ' 分钟 · 点开始即计时') : (best ? '点一下自动继续' : '任务由你定');
-    const resume = last && last.hash && last.key !== 'today' ? `<button class="btn ghost" data-action="resume-last" title="回到上次离开的位置${last.title ? '：' + ctx.helpers.esc(last.title) : ''}">继续上次</button>` : '';
-    return `
-  <section class="page overview">
-    <div class="overview-hero">
-      <span class="hero-ghost" aria-hidden="true">COLD //</span>
-      <svg class="hero-flow" viewBox="0 0 640 220" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="flowA" x1="0" y1="0" x2="1" y2="0">
-            <stop class="flow-stop-a" offset="0" stop-opacity="0"/><stop class="flow-stop-a" offset=".28" stop-opacity=".62"/><stop class="flow-stop-b" offset=".72" stop-opacity=".62"/><stop class="flow-stop-b" offset="1" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path class="flow-line" d="M-10 170 C 90 130, 170 198, 275 158 S 440 80, 545 122 S 610 165, 660 138"/>
-        <path class="flow-line flow-b" d="M-10 196 C 100 160, 200 210, 320 172 S 480 110, 580 146 S 625 176, 660 158"/>
-      </svg>
-      <div class="overview-copy">
-        <div class="kicker">一体 · 总览 · ${ctx.helpers.esc(ctx.helpers.todayText())}</div>
-        <h1>今天先做这一件</h1>
-        <p data-ex>把今天的课表排好，卡点记进速记；完成下一件，再看复习和必背。</p>
-        <div class="overview-actions">
-          <button class="btn" data-action="focus-next">开始下一件</button><button class="btn ghost" data-nav="progress">周报</button><button class="btn ghost" data-action="open-recite">背诵</button>${resume}
-        </div>
-      </div>
-      <div class="overview-stats">
-        <button type="button" class="overview-stat" data-nav="progress" title="打开学情周报" aria-label="打开学情周报"><span>今日进度</span><b>${p.pct}%</b><i class="progress-line"><em style="width:${p.pct}%"></em></i><small>已完成 ${p.done} / ${p.total} 件</small></button>
-        <button type="button" class="overview-stat" data-action="focus-next" title="${ctx.helpers.esc(best ? '一键下一步：' + best.label : (next ? '开始或继续下一件' : '查看下一件'))}" aria-label="${ctx.helpers.esc(best ? '一键下一步：' + best.label : (next ? '开始或继续下一件' : '查看下一件'))}"><span>下一件</span><b class="stat-text">${ctx.helpers.esc(heroNext)}</b><small>${ctx.helpers.esc(heroNextSmall)}</small></button>
-        <button type="button" class="overview-stat" data-action="start-review" title="${due.length ? '开始今日到期复习' : '查看今日复习状态'}" aria-label="${due.length ? '开始今日到期复习' : '查看今日复习状态'}"><span>到期复习</span><b>${due.length ? due.length + ' 张' : '无'}</b><small>${due.length ? '先复习再开新课' : '今天没有到期卡'}</small></button>
-        <button type="button" class="overview-stat" data-nav="practice" title="打开真实题库" aria-label="打开真实题库"><span>真实题库</span><b class="stat-text">${(ctx.data.quiz && ctx.data.quiz.count) || 0} 题</b><small data-ex>真题 / 导引 / 教材原题 · 自产题隔离</small></button>
-      </div>
-    </div>
-    <div class="dash-bar" id="dashBar"></div>
-    <div class="dash" id="wbDash">
-      ${quickNotesHtml(ctx, head)}
-      ${planHtml(ctx, head)}
-      <div class="dash-block" data-block="rec">
-        ${head('rec')}
-        <section class="rec-card" id="recCard">${recHtml(ctx, recSeed())}</section>
-      </div>
-      <div class="dash-block" data-block="tasks">
-        ${head('tasks')}
-        <div class="card today-panel">
-          <div class="section-title"><p data-ex>数量由你定 · 只放日循环</p></div>
-          <div class="progress"><i style="width:${p.pct}%"></i></div>
-          <div class="progress-meta"><span>${oldDone ? '更早完成 ' + oldDone + ' 件 · ' : ''}已完成 ${p.done} 件</span><span>${p.pct}%</span></div>
-          ${carryTasks.length ? `<div class="task-carry"><div class="progress-meta"><span>以前遗留 ${carryTasks.length} 项${carryTasks.length > 10 ? ' · 建议先挑 2–3 件，其余留这里不会丢' : ''}</span><button class="btn ghost small" data-action="carry-all">全部带入今天（${carryTasks.length}）</button></div>${carryTasks.map(t => `
-            <div class="task carry" style="opacity:.78">
-              <span class="tag">${ctx.helpers.esc(wbTaskDay(t).slice(5))}</span>
-              <div class="task-main"><b>${ctx.helpers.esc(t.title)}</b><span>${ctx.helpers.esc(t.note || '')} · ${t.minutes || 15} 分钟</span></div>
-              <button class="btn ghost small" data-action="carry-task" data-id="${ctx.helpers.esc(t.id)}">带入今天</button>
-              <button class="del" data-action="delete-task" data-id="${ctx.helpers.esc(t.id)}" title="删除这项">×</button>
-            </div>`).join('')}</div>` : ''}
-          <div class="tasks">
-            ${todayTasks.length ? todayTasks.map(t => `
-              <div class="task ${t.done ? 'done' : ''}">
-                <button class="check" data-action="toggle-task" data-id="${ctx.helpers.esc(t.id)}" title="完成">✓</button>
-                <div class="task-main"><b>${ctx.helpers.esc(t.title)}</b><span>${ctx.helpers.esc(t.note || '')}${t.cardId ? ' · 卡：' + ctx.helpers.esc(((ctx.data.cards || []).find(c => c.id === t.cardId) || {}).title || '已归档的卡') : ''} · ${t.minutes || 15} 分钟${t.startedAt ? ` · <em class="task-elapsed" data-task-started="${t.startedAt}" data-task-done="${t.doneAt || 0}">已学 ${wbTaskSpent(t)} 分钟</em>` : ''}</span></div>
-                <span class="tag">${ctx.helpers.esc(SUBJECT_NAME[t.subject] || ctx.data.labels[(ctx.data.methodById(t.method)||{}).action] || '任务')}</span>
-                <button class="btn ghost small" data-action="start-task" data-id="${ctx.helpers.esc(t.id)}">${t.startedAt ? '继续' : '开始'}</button>
-                <button class="btn ghost small" data-action="edit-task" data-id="${ctx.helpers.esc(t.id)}" title="编辑任务">编辑</button>
-                <button class="del" data-action="delete-task" data-id="${ctx.helpers.esc(t.id)}" title="删除这项">×</button>
-              </div>`).join('') : `<div class="empty"><b>今天还没有任务</b><span data-ex>先加一件十五分钟能收口的事，做完再添下一件。</span></div>`}
-          </div>
-          <div class="task-add"><button class="btn ghost small" data-action="add-task">＋ 新增</button><span class="footnote" data-ex>任务按天结算；没做完的会留在「以前遗留」，可随时带入今天。</span></div>
-          <div class="today-foot">
-            ${due.length ? `<div class="mini-row"><span>复习</span><b>到期 ${due.length} 张</b><button class="btn ghost small" data-action="start-review">先复习</button></div>` : ''}
-          </div>
-        </div>
-      </div>
-      <div class="dash-block" data-block="dock">
-        ${head('dock')}
-        <div class="card shortcut-dock">
-          <div class="section-title">
-            <div><p data-ex>常用工具、本科视图与板块，固定后出现在最前面</p></div>
-            <div class="section-actions"><span id="pinCountInline">${ctx.data.pins.length} 项</span><button class="btn ghost small" data-action="manage-pins">管理</button></div>
-          </div>
-          <div class="pin-grid" id="pinDockInner">${ctx.helpers.pinGridHtml()}</div>
-        </div>
-      </div>
-      <div class="dash-block" data-block="method">
-        ${head('method')}
-        <div class="card method-of-day">
-          <div class="top"><span class="pill ${ctx.data.colors[m.action] || 'blue'}">${ctx.helpers.esc(ctx.data.labels[m.action] || m.action)}</span><span class="pill">今日方法</span></div>
-          <div class="big">${ctx.helpers.esc(m.title)}</div>
-          <p class="footnote" data-ex>${ctx.helpers.esc(m.when)}</p>
-          <div class="steps">${(m.steps || []).slice(0,3).map((s)=>`<div><i aria-hidden="true">·</i><span>${ctx.helpers.esc(s)}</span></div>`).join('')}</div>
-          <div class="hero-actions" style="margin-top:4px">
-            <button class="btn small" data-action="open-method" data-id="${ctx.helpers.esc(m.id)}">展开</button>
-            <button class="btn ghost small" data-action="next-method">换一个</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>`;
+    if (WB.todayStart) return WB.todayStart.render(ctx, legacyApi);
+    return '<section class="page overview"><div class="card"><h1>今日启动台未加载</h1></div></section>';
   }
   WB.quickNotes = { list: readQuickNotes, add: addQuickNote, toggle: toggleQuickNote, remove: removeQuickNote, markdown: quickNotesMarkdown, setPrefs: setQuickPrefs, getAttachment };
   WB.dayPlan = { list: readPlan, add: addPlan, copyLast: copyLastPlan, toggle: togglePlan, setDone: setPlanDone, remove: removePlan };

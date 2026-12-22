@@ -1,7 +1,7 @@
 {
   "schema": "workbench/gate-catalog/v1",
-  "updated": "2026-12-21",
-  "note": "22 项全量闸门的唯一目录；构建期只实测非递归且快的项目，其余由 check-all.ps1 顺序跑完。",
+  "updated": "2026-12-22",
+  "note": "23 项全量闸门的唯一目录；构建期只实测非递归且快的项目，其余由 check-all.ps1 顺序跑完。",
   "gates": [
     {
       "id": "generated",
@@ -128,6 +128,12 @@
       "name": "库同步",
       "cmd": "node scripts/check-library-sync.mjs",
       "purpose": ".gitignore 与 Obsidian 隐藏同一批目录"
+    },
+    {
+      "id": "learning",
+      "name": "学习运行层",
+      "cmd": "node scripts/check-learning.mjs",
+      "purpose": "P0 存储/选择器/命令、P1 启动台/会话/专注/速记、P2 学情状态页与学科起点静态闸门"
     },
     {
       "id": "topics",

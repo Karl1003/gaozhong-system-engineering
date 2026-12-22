@@ -1,6 +1,6 @@
 {
   "schema": "workbench/module-contract/v1",
-  "updated": "2026-12-19",
+  "updated": "2026-12-22",
   "version": "5.0.0-M5D107",
   "note": "每个模块必须同时有 source/style/data/acceptance 四项；缺一项即不得宣称可替换。",
   "modules": [
@@ -824,6 +824,20 @@
         "Alt+Q 或右下角圆点可打开助手",
         "找 / 去 / 推荐 / 检查 / 回报五类口令各出一次结果",
         "语音可用时走浏览器 SpeechRecognition，不可用时退回打字并说明原因"
+      ]
+    },
+    {
+      "id": "view.lesson",
+      "kind": "view",
+      "name": "学习会话",
+      "role": "学习运行台：目标—步骤—证据—收口",
+      "source": "应用/src/modules/lesson.js",
+      "style": "应用/styles/learning.css",
+      "data": "应用/src/learning-store.js",
+      "acceptance": [
+        "无活跃块显示空态与回总览入口，有活跃块显示标题、原因、建议时长、步骤与专注模式",
+        "知识点按四态记证据、到期卡三键回忆、收口支持完成/部分完成/卡住并写事件",
+        "root 写入 data-wb-module/data-wb-slot"
       ]
     }
   ]

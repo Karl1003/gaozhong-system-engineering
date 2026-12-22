@@ -443,7 +443,7 @@ ${repHtml}
     fc.innerHTML = mapSubj.chapters.map((ch, i) => `<option value="${i}">${escHtml(ch.title || ('第 ' + (i + 1) + ' 章'))}</option>`).join('');
     refillImportSections(root);
   }
-  function render(ctx) {
+  function renderArchive(ctx) {
     const esc = ctx.helpers.esc;
     const s = buildSnapshot();
     const bars = s.dayBars.map(d => '<div class="pg-day"><span class="pg-day-n">' + d.count + '</span><i><b style="height:' + Math.round(d.count / s.maxDay * 100) + '%"></b></i><small>' + esc(d.label) + '</small></div>').join('');
@@ -526,7 +526,7 @@ ${repHtml}
       <details class="pg-adv"><summary>高级：如何从工程生成周报文件</summary><p>在工程根运行 <code>node 学业工作台/应用/scripts/study-report.mjs</code> 生成 <code>study-report.json</code>，再点下方按钮导入。</p></details>
       <div class="pg-report-foot"><span data-ex>导入只写入本机浏览器键 sz-assets-study-report-v1，不改台账文件</span><button class="btn small" data-pg="import">导入周报 JSON</button></div>
     </div>`;
-    return `<section class="page pg">
+    return `<div class="pg-archive">
       <div class="page-head pg-head">
         <div><div class="kicker">学习驾驶舱 · ${esc(s.today)}</div><h1>学情</h1><div class="sub" data-ex>把上传的课表、课堂转写、今日任务、复习、必背与速记合成一张可行动的图；数据只在本机。</div></div>
         <div class="actions">
@@ -569,7 +569,22 @@ ${repHtml}
           <div><i>3</i><b>留回执</b><span>卡点立刻记学习速记；点「复制摘要」发回对话，按 study-backfill 补录并出周报。</span></div>
         </div>
       </div>
-    </section>`;
+    </div>`;
+  }
+  function render(ctx) {
+    if (!WB.progressStatus || !WB.LS) return renderArchive(ctx);
+    var prefs = WB.LS.store().readPrefs();
+    var tab = prefs.progressTab === 'archive' ? 'archive' : 'status';
+    var status = WB.progressStatus.render(ctx);
+    var archive = renderArchive(ctx);
+    return '<section class="page pg">' +
+      '<div class="pg-tabs" role="tablist" aria-label="学情页签">' +
+      '<button type="button" role="tab" aria-selected="' + (tab === 'status') + '" class="pg-tab' + (tab === 'status' ? ' on' : '') + '" data-action="progress-tab" data-tab="status">状态</button>' +
+      '<button type="button" role="tab" aria-selected="' + (tab === 'archive') + '" class="pg-tab' + (tab === 'archive' ? ' on' : '') + '" data-action="progress-tab" data-tab="archive">计划与档案</button>' +
+      '<span class="pg-tab-note">状态＝先看会了什么、欠什么、先做哪件；档案＝周报、导入导出、课表与课堂记录</span></div>' +
+      '<div data-pg-panel="status"' + (tab === 'status' ? '' : ' hidden') + '>' + status + '</div>' +
+      '<div data-pg-panel="archive"' + (tab === 'archive' ? '' : ' hidden') + '>' + archive + '</div>' +
+      '</section>';
   }
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));

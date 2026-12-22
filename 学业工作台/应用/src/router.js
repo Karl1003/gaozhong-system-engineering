@@ -1,12 +1,13 @@
 (function (WB) {
   'use strict';
-  var VIEWS = ['today', 'progress', 'methods', 'practice', 'periodic', 'knowledge', 'figures', 'topic', 'board', 'toolbox', 'labkit', 'build', 'status', 'map'];
+  var VIEWS = ['today', 'progress', 'methods', 'practice', 'periodic', 'knowledge', 'figures', 'topic', 'board', 'toolbox', 'labkit', 'build', 'status', 'map', 'lesson'];
   var SECTIONS = ['logic', 'methods', 'topics', 'views', 'labs', 'recite', 'write', 'read', 'answer', 'tax'];
 
   var ROUTES = VIEWS.map(function (id) {
     return { kind: 'static', view: id, re: new RegExp('^' + id + '$'), args: [] };
   }).concat([
     { kind: 'card', view: 'card', re: /^card\/([A-Z0-9][A-Z0-9-]*)$/, args: ['card'] },
+    { kind: 'lesson', view: 'lesson', re: /^lesson\/([A-Z]{2}-\d+-\d+)$/, args: ['sec'] },
     { kind: 'board', view: 'board', re: /^board\/([A-Z]{2}-B\d{2})$/, args: ['board'] },
     { kind: 'lab', view: 'lab', re: /^lab\/([A-Z]{2}-[A-Za-z0-9.-]+)$/, args: ['lab'] },
     { kind: 'subject', view: 'subject', re: /^subject\/([A-Z]{2})$/, args: ['subject'] },
@@ -49,6 +50,7 @@
   function hashFor(view, params) {
     var p = params || {};
     if (view === 'card' && p.card) return '#card/' + p.card;
+    if (view === 'lesson') return '#lesson' + (p.sec ? '/' + p.sec : '');
     if (view === 'board' && p.board) return '#board/' + p.board;
     if (view === 'lab' && p.lab) return '#lab/' + p.lab;
     if (view === 'subview' && p.subject && p.subview) return '#subject/' + p.subject + '/' + p.subview;

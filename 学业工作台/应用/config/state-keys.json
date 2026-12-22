@@ -2,7 +2,7 @@
   "schema": "state-keys/v1",
   "schemaVersion": 1,
   "product": "守中致通",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "rule": "新增记忆键先登记本文件；新键名用 sz-<层>-<名称>-v<主版本>；旧 xy-* 作为兼容别名保留，读取时先新后旧。",
   "layers": {
     "session": "现场：上次所在页面、筛选、展开状态",
@@ -396,6 +396,60 @@
       "content": "按周课表自动排入今日课表的日期标记",
       "clearable": true,
       "note": "同一天只自动排一次，避免用户清空今日课表后又被自动加回"
+    },
+    {
+      "key": "sz-learn-events-v1",
+      "layer": "assets",
+      "owner": "X-LEARN",
+      "format": "json",
+      "content": "学习运行事件流水（append-only，最多 6000 条）",
+      "clearable": true,
+      "note": "学习运行唯一事实源：课时步骤、卡片回忆、答题、速记、预习与课次收口事件"
+    },
+    {
+      "key": "sz-learn-blocks-v1",
+      "layer": "assets",
+      "owner": "X-LEARN",
+      "format": "json",
+      "content": "学习块列表（预习、课次、复习、背记等）",
+      "clearable": true,
+      "note": "每个学习块含目标、分钟、步骤与收口状态；损坏自动备份"
+    },
+    {
+      "key": "sz-learn-session-v1",
+      "layer": "session",
+      "owner": "X-LEARN",
+      "format": "json",
+      "content": "当前活跃学习块与会话",
+      "clearable": true,
+      "note": "指向当前进行中的学习块，收口后清空"
+    },
+    {
+      "key": "sz-learn-prefs-v1",
+      "layer": "prefs",
+      "owner": "X-LEARN",
+      "format": "json",
+      "content": "学习运行偏好：可用时长、精力、模式、轮换、学情页签与学科",
+      "clearable": true,
+      "note": "总览启动台与学情决策台直接读取；清空回到默认 25 分钟中精力"
+    },
+    {
+      "key": "sz-learn-projection-v1",
+      "layer": "session",
+      "owner": "X-LEARN",
+      "format": "json",
+      "content": "学习运行事件摘要投影",
+      "clearable": true,
+      "note": "由事件重建的轻量投影，只读缓存，清空后可按事件重算"
+    },
+    {
+      "key": "sz-learn-corrupt-v1",
+      "layer": "session",
+      "owner": "X-LEARN",
+      "format": "json",
+      "content": "损坏状态备份",
+      "clearable": true,
+      "note": "当 localStorage JSON 损坏时保存原文，供排查，清空不影响学习记录"
     }
   ]
 }

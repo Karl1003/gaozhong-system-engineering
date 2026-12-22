@@ -413,6 +413,233 @@
     };
   }
 
+  function examInfo(ctx) {
+    var prefs = ctx.prefs || {};
+    var plan = prefs.examPlan && typeof prefs.examPlan === 'object' ? prefs.examPlan : {};
+    var raw = String(plan.date || '');
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+    var date = '', daysLeft = null, active = false;
+    if (m) {
+      var target = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      if (target.getFullYear() === Number(m[1]) && target.getMonth() === Number(m[2]) - 1 && target.getDate() === Number(m[3])) {
+        date = raw;
+        var today = new Date(ctx.now.getFullYear(), ctx.now.getMonth(), ctx.now.getDate());
+        daysLeft = Math.round((target.getTime() - today.getTime()) / DAY);
+        active = daysLeft >= 0 && daysLeft <= 60;
+      }
+    }
+    return { plan: plan, date: date, daysLeft: daysLeft, active: active, hasPlan: !!date };
+  }
+  function examState(opts) {
+    opts = opts || {};
+    var ctx = opts._ctx || gather(opts);
+    var idx = opts._idx || withQueues(ctx);
+    var info = examInfo(ctx);
+    var plan = info.plan || {};
+    var weights = plan.weights || {};
+    var configured = toArray(plan.subjects).filter(function (c) { return !!subjectByCode(ctx, c); });
+    var subs = configured.length ? configured : ctx.subjects.map(function (s) { return s.code; });
+    var shared = { _ctx: ctx, _idx: idx };
+    var order = {};
+    ctx.subjects.forEach(function (s, i) { order[s.code] = i; });
+    var subjectRows = [], allSections = [], typeRows = [];
+    var totals = { subjects: 0, sections: 0, unlearned: 0, learning: 0, passed: 0, due: 0, errors: 0, types: 0, typesPassed: 0, typesPending: 0 };
+    subs.forEach(function (code) {
+      var st = subjectState(code, shared);
+      if (!st || !st.subject) return;
+      totals.subjects += 1;
+      var weight = Number(weights[code]) || 1;
+      var rows = toArray(st.sections).map(function (s) {
+        var pending = toArray(s.types).filter(function (t) { return !t.done; });
+        var row = {
+          subjectCode: code, subjectName: st.name, weight: weight,
+          id: s.id, no: s.no, title: s.title, chapterTitle: s.chapterTitle, state: s.state, label: s.label,
+          passed: s.passed, nodeCount: s.nodeCount, seen: s.seen, weak: s.weak, due: s.due, errors: s.errors,
+          typeCount: s.typeCount, typePassed: s.typePassed, types: s.types, topType: pending[0] || null, pendingCount: pending.length,
+          isCurrent: s.isCurrent
+        };
+        allSections.push(row);
+        totals.sections += 1;
+        totals.types += s.typeCount || 0;
+        totals.typesPassed += s.typePassed || 0;
+        if (s.state === '未学') totals.unlearned += 1;
+        else if (s.state === '已过关') totals.passed += 1;
+        else totals.learning += 1;
+        pending.forEach(function (t) {
+          typeRows.push({
+            subjectCode: code, subjectName: st.name, weight: weight,
+            secId: s.id, secTitle: s.title, chapterTitle: s.chapterTitle, state: s.state,
+            typeId: t.id, typeName: t.name, count: t.count, passed: t.passed, attempted: t.attempted, wrong: t.wrong,
+            errors: s.errors || 0, due: s.due || 0,
+            score: weight * 10 + (t.wrong ? 4 : 0) + (s.errors ? 2 : 0) + (t.attempted ? 1 : 0)
+          });
+        });
+        return row;
+      });
+      rows.sort(function (a, b) {
+        var ra = a.state === '已过关' ? 1 : 0, rb = b.state === '已过关' ? 1 : 0;
+        if (ra !== rb) return ra - rb;
+        var sa = a.errors * 3 + a.weak * 2 + a.due + (a.state === '待巩固' ? 3 : a.state === '在学' ? 2 : 0);
+        var sb = b.errors * 3 + b.weak * 2 + b.due + (b.state === '待巩固' ? 3 : b.state === '在学' ? 2 : 0);
+        if (sa !== sb) return sb - sa;
+        return 0;
+      });
+      subjectRows.push({
+        code: code, name: st.name, weight: weight, sections: rows, stats: st.stats,
+        typeCount: rows.reduce(function (n, r) { return n + r.typeCount; }, 0),
+        typePassed: rows.reduce(function (n, r) { return n + r.typePassed; }, 0)
+      });
+    });
+    totals.errors = (idx.errors || []).filter(function (e) { return subs.indexOf(e.subjectCode) >= 0; }).length;
+    totals.due = (idx.due || []).filter(function (d) { return subs.indexOf(d.subjectCode) >= 0; }).length;
+    totals.typesPending = Math.max(0, totals.types - totals.typesPassed);
+    typeRows.sort(function (a, b) {
+      if (b.score !== a.score) return b.score - a.score;
+      var oa = order[a.subjectCode] == null ? 9 : order[a.subjectCode], ob = order[b.subjectCode] == null ? 9 : order[b.subjectCode];
+      if (oa !== ob) return oa - ob;
+      return String(a.typeId).localeCompare(String(b.typeId));
+    });
+    return {
+      info: info, hasPlan: info.hasPlan, active: info.active, date: info.date, daysLeft: info.daysLeft,
+      subjects: subjectRows, sections: allSections, types: typeRows, topTypes: typeRows.slice(0, 10), totals: totals
+    };
+  }
+  function examChecklist(opts) {
+    opts = opts || {};
+    var ctx = opts._ctx || gather(opts);
+    var idx = opts._idx || withQueues(ctx);
+    var ex = examState({ _ctx: ctx, _idx: idx });
+    var lines = [];
+    lines.push('# 考前清单 · ' + (ex.date || '未设日期'));
+    lines.push('');
+    if (ex.hasPlan) {
+      if (ex.daysLeft > 0) lines.push('- 还有 **' + ex.daysLeft + ' 天**');
+      else if (ex.daysLeft === 0) lines.push('- **今天就是考试日**');
+      else lines.push('- 考试日期已过（' + Math.abs(ex.daysLeft) + ' 天前），可在学情「备考模式」更新');
+      lines.push('- 范围：当前册（必修一）· 学科：' + ex.subjects.map(function (s) { return s.name + '（权重 ' + s.weight + '）'; }).join('、'));
+    } else {
+      lines.push('- 尚未设置考试日期；以下按当前册全部学科汇总');
+    }
+    lines.push('- 总览：已过关 ' + ex.totals.passed + '/' + ex.totals.sections + ' 节 · 未学 ' + ex.totals.unlearned + ' 节 · 在学/待巩固 ' + ex.totals.learning + ' 节 · 未过关题型 ' + ex.totals.typesPending + ' 个 · 错题 ' + ex.totals.errors + ' 题 · 到期卡 ' + ex.totals.due + ' 张');
+    lines.push('');
+    ex.subjects.forEach(function (sub) {
+      lines.push('## ' + sub.name + '（权重 ' + sub.weight + '）');
+      lines.push('');
+      var passedSec = sub.sections.filter(function (s) { return s.state === '已过关'; }).length;
+      var unlearned = sub.sections.filter(function (s) { return s.state === '未学'; }).length;
+      lines.push('- 节进度：已过关 ' + passedSec + '/' + sub.sections.length + ' · 未学 ' + unlearned + ' · 题型已过关 ' + sub.typePassed + '/' + sub.typeCount);
+      lines.push('');
+      lines.push('### 未过关题型');
+      var pending = ex.types.filter(function (t) { return t.subjectCode === sub.code; });
+      if (pending.length) {
+        pending.slice(0, 12).forEach(function (t) {
+          lines.push('- ' + t.secTitle + ' · ' + t.typeName + '：共 ' + t.count + ' 题，已对 ' + t.passed + '，已练 ' + t.attempted + (t.wrong ? '，错 ' + t.wrong + ' 题' : ''));
+        });
+        if (pending.length > 12) lines.push('- …另有 ' + (pending.length - 12) + ' 个，见学情掌握地图');
+      } else {
+        lines.push('- 暂无未过关题型（关系索引尚未覆盖或已全部过关）');
+      }
+      lines.push('');
+      lines.push('### 易错与错题');
+      var errList = (idx.errors || []).filter(function (e) { return e.subjectCode === sub.code; });
+      if (errList.length) {
+        var tagCounts = {};
+        errList.forEach(function (e) { var tg = e.tag || '错因未标'; tagCounts[tg] = (tagCounts[tg] || 0) + 1; });
+        lines.push('- 错因分布：' + Object.keys(tagCounts).sort(function (a, b) { return tagCounts[b] - tagCounts[a]; }).map(function (k) { return k + ' ' + tagCounts[k] + ' 题'; }).join(' · '));
+        errList.slice(0, 12).forEach(function (e) {
+          var rel = questionRelation(ctx, e.questionId) || {};
+          var rec = idx.lookup && idx.lookup.byId ? idx.lookup.byId[e.secId || rel.secId || ''] : null;
+          lines.push('- ' + ((rec && (rec.sec.title || rec.sec.no)) || '未归节') + ' · 错因：' + (e.tag || '错因未标'));
+        });
+        if (errList.length > 12) lines.push('- …另有 ' + (errList.length - 12) + ' 题在回炉队列');
+      } else {
+        lines.push('- 暂无错题证据');
+      }
+      lines.push('');
+      lines.push('### 公式与要点（只取本节节点与已关联卡片）');
+      var pointCount = 0;
+      var skipped = sub.sections.filter(function (s) { return s.state === '已过关'; });
+      sub.sections.forEach(function (s) {
+        if (s.state === '已过关' && sub.sections.length > 3) return;
+        var rec = idx.lookup && idx.lookup.byId ? idx.lookup.byId[s.id] : null;
+        var nodes = toArray(rec && rec.sec && rec.sec.nodes).map(function (n) { return n && n.k; }).filter(Boolean).slice(0, 6);
+        var rel = relationFor(ctx, s.id);
+        var relSec = rel && rel.sections && rel.sections[s.id];
+        var cardTitles = [];
+        if (relSec) {
+          Object.keys(relSec.nodeCards || {}).forEach(function (node) {
+            toArray(relSec.nodeCards[node]).forEach(function (cid) {
+              var c = cardById(ctx, cid);
+              if (c && c.title && cardTitles.indexOf(c.title) < 0 && cardTitles.length < 2) cardTitles.push(c.title);
+            });
+          });
+        }
+        if (!nodes.length && !cardTitles.length) return;
+        pointCount += 1;
+        if (pointCount <= 14) lines.push('- ' + s.title + '：' + (nodes.length ? '节点 ' + nodes.join('、') : '') + (cardTitles.length ? (nodes.length ? '；' : '') + '卡《' + cardTitles.join('》《') + '》' : ''));
+      });
+      if (!pointCount) lines.push('- 暂无节点或已关联卡片');
+      if (skipped.length && pointCount > 14) lines.push('- …其余节点与卡片见解行相应');
+      lines.push('');
+      lines.push('### 还没碰 / 还没过');
+      var notPassed = sub.sections.filter(function (s) { return s.state !== '已过关'; });
+      if (notPassed.length) {
+        lines.push('- ' + notPassed.slice(0, 24).map(function (s) { return s.title + '（' + s.state + '）'; }).join('；') + (notPassed.length > 24 ? '；…等 ' + notPassed.length + ' 节' : ''));
+      } else {
+        lines.push('- 全部节已过关');
+      }
+      lines.push('');
+    });
+    lines.push('---');
+    lines.push('由本地学习证据生成；不编题、不补事实，题源与答案以原书/原卷为准。');
+    var fname = '考前清单-' + (ex.date || dateStr(ctx.now)) + '.md';
+    return { filename: fname, markdown: lines.join('\n') + '\n', state: ex };
+  }
+  function examPaper(opts) {
+    opts = opts || {};
+    var ctx = opts._ctx || gather(opts);
+    var idx = opts._idx || withQueues(ctx);
+    var info = examInfo(ctx);
+    var wanted = toArray(opts.subjects);
+    if (!wanted.length) wanted = toArray(info.plan && info.plan.subjects);
+    if (!wanted.length) wanted = ctx.subjects.map(function (s) { return s.code; });
+    var limit = Math.max(1, Math.min(20, Number(opts.limit) || 5));
+    var picked = [], seen = {};
+    function take(id, from, extra) {
+      if (!id || seen[id] || picked.length >= limit) return;
+      seen[id] = true;
+      picked.push(Object.assign({ id: id, from: from }, extra || {}));
+    }
+    var errors = (idx.errors || []).filter(function (e) { return wanted.indexOf(e.subjectCode) >= 0; });
+    errors.forEach(function (e) {
+      take(e.questionId, 'error', { subjectCode: e.subjectCode, secId: e.secId, typeId: e.typeId, source: e.source, tag: e.tag });
+    });
+    var fromErrors = picked.length;
+    if (picked.length < limit) {
+      var shared = { _ctx: ctx, _idx: idx };
+      var pool = [];
+      wanted.forEach(function (code, ci) {
+        var st = subjectState(code, shared);
+        if (!st) return;
+        toArray(st.sections).forEach(function (s) {
+          toArray(s.types).forEach(function (t) {
+            if (t.done) return;
+            toArray(t.questionIds).forEach(function (qid) {
+              var rel = questionRelation(ctx, qid) || {};
+              pool.push({
+                id: qid, subjectCode: code, secId: s.id, typeId: t.id, source: rel.source || '', level: rel.level || '',
+                score: (rel.level === 'A' ? 3 : rel.level === 'B' ? 2 : 1) + (rel.source === 'textbook-b' ? 1 : 0), ci: ci
+              });
+            });
+          });
+        });
+      });
+      pool.sort(function (a, b) { return (b.score - a.score) || (a.ci - b.ci) || String(a.id).localeCompare(String(b.id)); });
+      pool.forEach(function (q) { take(q.id, 'type', q); });
+    }
+    return { limit: limit, ids: picked.map(function (x) { return x.id; }), items: picked, fromErrors: fromErrors, fromTypes: picked.length - fromErrors };
+  }
+
   function sectionAction(rec, mode, minutes, reason) {
     var nodes = toArray(rec.sec.nodes).map(function (n) { return n.k; });
     var isPreview = mode === 'preview';
@@ -492,6 +719,7 @@
     var cap = Number(opts.minutes || prefs.minutes) || 25;
     var nowMin = ctx.now.getHours() * 60 + ctx.now.getMinutes();
     var today = dateStr(ctx.now);
+    var examNow = examInfo(ctx);
     var candidates = [];
 
     if (ctx.active) {
@@ -556,6 +784,24 @@
         candidates.push(act);
       }
     });
+    if (examNow.active) {
+      var exNow = examState({ _ctx: ctx, _idx: idx });
+      exNow.topTypes.slice(0, 2).forEach(function (top, i) {
+        candidates.push({
+          id: 'exam:type:' + top.typeId, kind: 'lesson', exam: true,
+          title: '备考 · ' + top.subjectName + ' · ' + top.secTitle + ' · ' + top.typeName,
+          reason: '离考试 ' + examNow.daysLeft + ' 天，先清未过关题型（权重 ' + top.weight + (top.wrong ? '，错过 ' + top.wrong + ' 题' : '') + '）',
+          minutes: 15, primaryLabel: '练这个题型',
+          steps: [
+            { id: 'orient', title: '定向：看这一题型对应节点', minutes: 2 },
+            { id: 'types', title: '练这个题型', minutes: 11 },
+            { id: 'close', title: '收口', minutes: 2 }
+          ],
+          targetRefs: { subject: top.subjectCode, secId: top.secId, typeId: top.typeId, exam: true },
+          priority: 14 + i
+        });
+      });
+    }
     if (idx.due.length) {
       var dueMins = Math.max(5, Math.min(25, Math.ceil(idx.due.length * 1.5 / 5) * 5));
       candidates.push({
@@ -581,7 +827,12 @@
     if (ea) candidates.push(ea);
     var pa = previewActionFor(ctx, {});
     if (pa) candidates.push(pa);
-    candidates.push(reciteAction(ctx));
+    var rec = reciteAction(ctx);
+    candidates.push(rec);
+    if (examNow.active) {
+      if (pa) pa.priority = 50;
+      rec.priority = 40;
+    }
     candidates.push(maintainAction(ctx, energy === 'low' ? Math.min(5, cap) : 10));
 
     if (energy === 'low') candidates = candidates.filter(function (c) {
@@ -718,6 +969,7 @@
     nextActions: nextActions, overview: overview, summary: summary,
     subjectState: subjectState, sectionState: sectionState, dueQueue: dueQueue,
     errorQueue: errorQueue, prepPack: prepPack, quickAction: quickAction,
+    examState: examState, examChecklist: examChecklist, examPaper: examPaper,
     sectionAction: sectionAction
   };
 })(typeof window !== 'undefined' ? window : globalThis);

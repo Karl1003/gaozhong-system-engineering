@@ -250,10 +250,22 @@
       st.index = index;
       api.paint(root, ctx);
     }).catch(function () { /* 来源摘要加载失败不阻断跟课练 */ });
+    const meta = st.customMeta || {};
     if (st.mode === 'review') {
       const LS = win.WB && win.WB.LS;
-      const queue = LS && LS.query && LS.query.errorQueue ? (LS.query.errorQueue({}) || []) : [];
-      st.customMeta = { secId: '', title: '错题回炉', typeId: '', types: [] };
+      const wantedIds = Array.isArray(meta.ids) ? meta.ids.slice() : [];
+      const isPaper = !!meta.paper || wantedIds.length > 0;
+      meta.ids = [];
+      let queue = LS && LS.query && LS.query.errorQueue ? (LS.query.errorQueue(meta.subject ? { subject: meta.subject } : {}) || []) : [];
+      if (wantedIds.length) {
+        const byId = {};
+        queue.forEach(function (x) { byId[x.questionId] = x; });
+        queue = wantedIds.map(function (id) { return byId[id] || { questionId: id, subjectCode: meta.subject || '', source: '', tag: '', _paperNew: true }; });
+      } else if (Number(meta.limit) > 0) {
+        queue = queue.slice(0, Number(meta.limit));
+      }
+      st.customMeta = Object.assign({}, meta, { secId: '', title: meta.title || (isPaper ? '备考回炉卷' : '错题回炉'), typeId: '', types: [], ids: [], paper: isPaper, limit: 0 });
+      st.paperSettled = null;
       if (!queue.length) {
         st.custom = []; st.customLoading = false; api.paint(root, ctx); return;
       }
@@ -281,7 +293,6 @@
     const LS = win.WB && win.WB.LS;
     const block = LS && LS.query && LS.query.current ? LS.query.current() : null;
     const refs = (block && block.targetRefs) || {};
-    const meta = st.customMeta || {};
     const activeSec = refs.secId || '';
     const subject = activeSec ? String(activeSec).slice(0, 2) : (meta.subject || refs.subject || st.subject || 'SX');
     st.subject = subject;
@@ -323,6 +334,49 @@
       if (!alive()) return;
       st.customLoading = false; st.custom = []; st.customError = (err && err.message) || '加载跟课练失败'; api.paint(root, ctx);
     });
+  }
+
+  function reviewHead(st, meta, count, progressHtml) {
+    const esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
+    const tagCounts = {};
+    (st.custom || []).forEach(function (it) {
+      const tag = it._err && it._err.tag;
+      if (tag) tagCounts[tag] = (tagCounts[tag] || 0) + 1;
+    });
+    const tagLine = Object.keys(tagCounts).length ? `<span class="pr-hint">错因分布：${Object.keys(tagCounts).map(function (k) { return esc(k) + ' ' + tagCounts[k]; }).join(' · ')}</span>` : '';
+    const title = meta.title || (meta.paper ? '备考回炉卷' : '错题回炉');
+    const settled = st.paperSettled;
+    const settleHtml = meta.paper ? (settled ? `<span class="pill teal">已结算：对 ${settled.right} · 错 ${settled.wrong} · 未做 ${settled.unseen} · 还需回炉 ${settled.need}</span>` : '<button type="button" class="btn small" data-pr-act="paper-settle">结算本卷</button>') : '';
+    return `<div class="pr-follow-head card">
+        <div class="pr-follow-top"><div><span class="kicker">${meta.paper ? '备考回炉卷' : '错题回炉'}</span><b>${esc(title)} · ${count} 题待巩固</b><span class="pr-hint">最新一次答对即移出队列；做错就标错因。</span>${tagLine}</div><div class="pr-paper-act">${settleHtml}</div>${progressHtml}</div>
+      </div>`;
+  }
+
+  function settlePaper(st) {
+    const items = st.custom || [];
+    const counts = { right: 0, wrong: 0, unseen: 0 };
+    items.forEach(function (it) {
+      const d = (st.store && st.store.done && st.store.done[it.id]) || '';
+      if (d === 'right') counts.right += 1;
+      else if (d === 'wrong') counts.wrong += 1;
+      else counts.unseen += 1;
+    });
+    const win = st.doc.defaultView || globalThis;
+    const LS = win.WB && win.WB.LS;
+    const total = items.length;
+    const answered = counts.right + counts.wrong;
+    const need = total - counts.right;
+    const summary = { total: total, right: counts.right, wrong: counts.wrong, unseen: counts.unseen, need: need, answered: answered, at: Date.now() };
+    if (LS && LS.events && LS.events.append) {
+      try {
+        LS.events.append({
+          kind: 'note', refs: { source: 'exam-paper', subject: st.subject || '' },
+          value: { subject: '', text: '回炉卷结算：已做 ' + answered + '/' + total + '，答对 ' + counts.right + '，答错 ' + counts.wrong + '，还需回炉 ' + need, kind: 'exam_paper', total: total, right: counts.right, wrong: counts.wrong, unseen: counts.unseen }
+        });
+      } catch (e) { /* 结算记录失败不阻断练习 */ }
+    }
+    st.paperSettled = summary;
+    return summary;
   }
 
   function readStore(doc, key) {
@@ -404,7 +458,7 @@
     inferSubject: inferSubject,
     resolveItems: resolveItems,
     findQuestionRel: findQuestionRel,
-    loadCustom: loadCustom,
+    loadCustom: loadCustom, reviewHead: reviewHead, settlePaper: settlePaper,
     readStore: readStore,
     writeStore: writeStore,
     normAnswer: normAnswer,

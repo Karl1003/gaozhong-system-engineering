@@ -255,6 +255,9 @@
     errorQueue: function (opts) { return selectors() ? selectors().errorQueue(opts) : []; },
     prepPack: function (secId, opts) { return selectors() ? selectors().prepPack(secId, opts) : null; },
     quickAction: function (kind, opts) { return selectors() ? selectors().quickAction(kind, opts) : null; },
+    examState: function (opts) { return selectors() ? selectors().examState(opts) : null; },
+    examChecklist: function (opts) { return selectors() ? selectors().examChecklist(opts) : null; },
+    examPaper: function (opts) { return selectors() ? selectors().examPaper(opts) : null; },
     current: current
   };
   var command = {

@@ -209,6 +209,74 @@ function handleAction(el){
     toast('已记到速记本');
     return;
   }
+  if (action === 'exam-toggle') {
+    if (!window.WB || !WB.LS) return;
+    const before = WB.LS.store().readPrefs();
+    WB.LS.command.setPrefs({ examOpen: !before.examOpen });
+    render();
+    if (!before.examOpen) {
+      requestAnimationFrame(function () { const p = document.querySelector('[data-exam-panel]'); if (p) p.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+    }
+    return;
+  }
+  if (action === 'exam-save') {
+    if (!window.WB || !WB.LS) return;
+    const root = el.closest('[data-exam-panel]') || document;
+    const dateEl = root.querySelector('#examDate');
+    const date = dateEl ? String(dateEl.value || '').trim() : '';
+    if (!date) { toast('先选考试日期'); if (dateEl) dateEl.focus(); return; }
+    const subjects = Array.from(root.querySelectorAll('input[name="examSubject"]:checked')).map(function (x) { return x.value; });
+    if (!subjects.length) { toast('至少选一科'); return; }
+    const weights = {};
+    subjects.forEach(function (c) {
+      const sel = root.querySelector('select[name="examWeight-' + c + '"]');
+      weights[c] = sel ? (Number(sel.value) || 1) : 1;
+    });
+    WB.LS.command.setPrefs({ examPlan: { date: date, subjects: subjects, weights: weights, scope: 'required' }, examOpen: true });
+    render();
+    const dl = WB.examMode && WB.examMode.daysLeft ? WB.examMode.daysLeft(date) : null;
+    toast(dl != null ? (dl >= 0 ? '备考计划已保存：还有 ' + dl + ' 天' : '备考计划已保存') : '备考计划已保存');
+    return;
+  }
+  if (action === 'exam-practice') {
+    if (!window.WB) return;
+    window.WB.practiceIntent = { mode: 'follow', secId: el.dataset.sec || '', typeId: el.dataset.type || '' };
+    navigate('practice');
+    return;
+  }
+  if (action === 'exam-paper') {
+    if (!window.WB || !WB.LS) return;
+    const limit = Math.max(1, Math.min(20, Number(el.dataset.limit) || 5));
+    const res = WB.LS.query.examPaper({ limit: limit });
+    if (!res || !res.ids || !res.ids.length) { toast('当前范围内没有可组成回炉卷的题：先做几题跟课练或错题'); return; }
+    window.WB.practiceIntent = { mode: 'review', ids: res.ids, title: '备考回炉卷', paper: true, subject: '' };
+    navigate('practice');
+    return;
+  }
+  if (action === 'exam-checklist') {
+    if (!window.WB || !WB.LS || !WB.LS.query) return;
+    const res = WB.LS.query.examChecklist({});
+    if (!res || !res.markdown) { toast('清单暂时生成失败'); return; }
+    const blob = new Blob([res.markdown], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = res.filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+    toast('已导出 ' + res.filename);
+    return;
+  }
+  if (action === 'exam-copy-checklist') {
+    if (!window.WB || !WB.LS || !WB.LS.query) return;
+    const res = WB.LS.query.examChecklist({});
+    if (!res || !res.markdown) { toast('清单暂时生成失败'); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(res.markdown).then(function () { toast('已复制考前清单 Markdown'); }, function () { toast('复制失败，请改用「导出清单」'); });
+    } else {
+      toast('当前环境不能直接复制，请改用「导出清单」');
+    }
+    return;
+  }
   if (action === 'progress-tab') {
     if (window.WB && WB.LS) WB.LS.command.setPrefs({ progressTab: el.dataset.tab === 'archive' ? 'archive' : 'status' });
     render(); return;

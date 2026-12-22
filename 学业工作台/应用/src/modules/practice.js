@@ -73,7 +73,8 @@
       customSeq: 0,
       customLoading: false,
       customError: '',
-      customMeta: { secId: '', title: '', typeId: '', types: [] },
+      customMeta: { secId: '', title: '', typeId: '', types: [], ids: [], limit: 0, subject: '', paper: false },
+      paperSettled: null,
       errTags: {}
     };
     root._pr = st;
@@ -171,7 +172,7 @@
     if (!LS || !LS.events || !LS.events.append) return;
     const rel = item._rel || {};
     const refs = {
-      questionId: item.id, subject: st.subject, source: item.source || st.source || '',
+      questionId: item.id, subject: rel.subject || item.subject || st.subject, source: item.source || st.source || '',
       secId: rel.secId || (st.customMeta && st.customMeta.secId) || '',
       typeId: rel.typeId || '', level: rel.level || '',
       title: item.id, errorTag: ok ? '' : '错因未标'
@@ -387,16 +388,7 @@
         }).join('')}</div>` : ''}
       </div>`;
     } else if (st.mode === 'review') {
-      const errs = st.custom || [];
-      const tagCounts = {};
-      errs.forEach(function (it) {
-        const tag = (it._err && it._err.tag) || '错因未标';
-        tagCounts[tag] = (tagCounts[tag] || 0) + 1;
-      });
-      const tagLine = Object.keys(tagCounts).length ? `<span class="pr-hint">错因分布：${Object.keys(tagCounts).map(function (k) { return esc(k) + ' ' + tagCounts[k]; }).join(' · ')}</span>` : '';
-      bar = `<div class="pr-follow-head card">
-        <div class="pr-follow-top"><div><span class="kicker">错题回炉</span><b>${base.length} 题待巩固</b><span class="pr-hint">最新一次答对即移出队列；做错就标错因。</span>${tagLine}</div>${progress}</div>
-      </div>`;
+      bar = PB.reviewHead(st, meta, base.length, progress);
     }
     if (st.customLoading) return bar + src + `<div class="card pr-loading">正在按题型关系加载题目…</div>`;
     if (st.customError) return bar + src + `<div class="card"><div class="pr-result is-wrong"><b>加载失败</b><span>${esc(st.customError)}</span></div></div>`;
@@ -525,11 +517,11 @@
         if (next === st.mode) return;
         st.mode = next; st.filter = ''; st.kindFilter = ''; st.method = ''; st.error = '';
         resetQuestion(st); st.customSeq = (st.customSeq || 0) + 1;
-        if (next === 'follow') {
-          st.customMeta = { secId: (st.customMeta && st.customMeta.secId) || '', typeId: '', types: [], title: '' };
+        if (next === 'follow' || next === 'review') {
+          st.customMeta = { secId: next === 'follow' ? ((st.customMeta && st.customMeta.secId) || '') : '', typeId: '', types: [], title: '', ids: [], limit: 0, subject: '', paper: false };
+          st.paperSettled = null;
           loadCustom(root, ctx); return;
         }
-        if (next === 'review') { loadCustom(root, ctx); return; }
         if (next === 'paper') {
           st.custom = null;
           st.source = st.source || 'gk2026-hb';
@@ -541,6 +533,9 @@
         const ty = t.getAttribute('data-type') || '';
         st.customMeta = Object.assign({}, st.customMeta || {}, { typeId: ty });
         st.idx = 0; resetQuestion(st); paint(root, ctx); return;
+      }
+      if (act === 'paper-settle') {
+        const s = PB.settlePaper(st); paint(root, ctx); if (typeof toast === 'function') toast('已结算：对 ' + s.right + ' · 错 ' + s.wrong + ' · 还需回炉 ' + s.need); return;
       }
       if (act === 'errtag') {
         const cur = current(st);
@@ -725,7 +720,8 @@
     if (intent) {
       delete win.WB.practiceIntent;
       st.mode = intent.mode || 'follow';
-      st.customMeta = { secId: intent.secId || '', typeId: intent.typeId || '', types: [], title: '' };
+      st.customMeta = { secId: intent.secId || '', typeId: intent.typeId || '', types: [], title: intent.title || '', ids: Array.isArray(intent.ids) ? intent.ids.slice() : [], limit: Number(intent.limit) || 0, subject: intent.subject || '', paper: !!intent.paper };
+      st.paperSettled = null;
       st.custom = null; st.customSeq = (st.customSeq || 0) + 1;
       st.filter = ''; st.kindFilter = ''; st.error = '';
       resetQuestion(st); st.idx = 0;

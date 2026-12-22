@@ -25,10 +25,12 @@
     var refs = block.targetRefs || {};
     if (refs.secId) {
       var pack = WB.LS.query.prepPack(refs.secId, {});
+      var focusType = refs.typeId ? (pack.types || []).filter(function (t) { return t.id === refs.typeId; })[0] : null;
       var errs = (pack.errors || []).length ? '<ul class="ls-list ls-errors">' + pack.errors.slice(0, 3).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p class="footnote">本节暂无易错记录。</p>';
-      return '<div class="ls-panel"><h3>先看清这一节要往哪走</h3>' + sectionHeader(block, ctx) +
+      return '<div class="ls-panel"><h3>' + (focusType ? '备考优先：先练「' + esc(focusType.name) + '」' : '先看清这一节要往哪走') + '</h3>' + sectionHeader(block, ctx) +
         '<div class="ls-orient-grid"><div><span class="kicker">节点</span><div class="ls-node-chips">' + (pack.nodes || []).map(function (n) { return '<span>' + esc(n.k) + '</span>'; }).join('') + '</div></div>' +
         '<div><span class="kicker">易错提醒</span>' + errs + '</div></div>' +
+        (refs.typeId ? '<div class="ls-link-row"><button type="button" class="btn small" data-action="ls-practice" data-type="' + esc(refs.typeId) + '">直接练：' + esc(focusType ? focusType.name : '这一题型') + ' →</button><button type="button" class="btn ghost small" data-action="ls-step" data-step="1">先过节点</button></div>' : '') +
         '<p class="footnote">只做一件事：知道这一节讲什么、连接哪一节；不用现在就会。</p></div>';
     }
     if (block.kind === 'task' && refs.taskId) {

@@ -2,19 +2,1737 @@
   "schema": "learning/question-map/v1",
   "note": "由 scripts/build-relations.mjs 确定性生成，勿手改；人工覆盖请改 content/learning/types.json。",
   "counts": {
-    "mapped": 42,
+    "mapped": 213,
     "byLevel": {
-      "A": 30,
+      "A": 201,
       "B": 12,
       "C": 0
     },
     "unmapped": 19,
     "bySection": {
+      "SX-1-1": 14,
+      "SX-1-2": 16,
+      "SX-1-3": 32,
+      "SX-1-4": 13,
+      "SX-1-5": 30,
+      "SX-2-1": 14,
+      "SX-2-2": 22,
+      "SX-2-3": 30,
       "SX-4-1": 20,
       "SX-4-2": 22
     }
   },
   "entries": [
+    {
+      "id": "TEXTBOOK-B-SX-1",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-1",
+      "typeId": "SX-1-1-T1",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-1（B 版合节，按默认节归属）；题型「元素与集合关系、常用数集」（关键词 ∈）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-2",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-1",
+      "typeId": "SX-1-1-T1",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-1（B 版合节，按默认节归属）；题型「元素与集合关系、常用数集」（关键词 有限集）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-28",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-1",
+      "typeId": "SX-1-1-T1",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-1（B 版合节，按默认节归属）；题型「元素与集合关系、常用数集」（关键词 ∈）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-30",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-1",
+      "typeId": "SX-1-1-T1",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-1（B 版合节，按默认节归属）；题型「元素与集合关系、常用数集」（关键词 ∈）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-31",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-1",
+      "typeId": "SX-1-1-T1",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-1（B 版合节，按默认节归属）；题型「元素与集合关系、常用数集」（关键词 ∈）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-6",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-1",
+      "typeId": "SX-1-1-T1",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-1（B 版合节，按默认节归属）；题型「元素与集合关系、常用数集」（关键词 ∈）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-SX-1",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-1",
+      "typeId": "SX-1-1-T1",
+      "level": "A",
+      "reason": "textbook「1.1 集合的概念」→ SX-1-1（节标题直接命中）；题型「元素与集合关系、常用数集」（关键词 ∈）",
+      "knowledge": "1.1 集合的概念"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-29",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-1",
+      "typeId": "SX-1-1-T2",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-1（B 版合节，按默认节归属）；题型「集合的表示（列举法、描述法）」（关键词 写出集合）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-3",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-1",
+      "typeId": "SX-1-1-T2",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-1（B 版合节，按默认节归属）；题型「集合的表示（列举法、描述法）」（关键词 列举法）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-4",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-1",
+      "typeId": "SX-1-1-T2",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-1（B 版合节，按默认节归属）；题型「集合的表示（列举法、描述法）」（关键词 描述法）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-5",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-1",
+      "typeId": "SX-1-1-T2",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-1（B 版合节，按默认节归属）；题型「集合的表示（列举法、描述法）」（关键词 表示下列集合）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-7",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-1",
+      "typeId": "SX-1-1-T2",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-1（B 版合节，按默认节归属）；题型「集合的表示（列举法、描述法）」（关键词 表示下列集合）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-SX-2",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-1",
+      "typeId": "SX-1-1-T2",
+      "level": "A",
+      "reason": "textbook「1.1 集合的概念」→ SX-1-1（节标题直接命中）；题型「集合的表示（列举法、描述法）」（关键词 列举法）",
+      "knowledge": "1.1 集合的概念"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-9",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-1",
+      "typeId": "SX-1-1-T3",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-1（B 版合节，按默认节归属）；题型「元素特性与含参求值」（关键词 求.*的值）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-10",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-2",
+      "typeId": "SX-1-2-T1",
+      "level": "A",
+      "reason": "人工覆盖：B版1.1集合合节：集合间关系符号填空（OCR 丢失 ⊆/⫋ 符号）；题型「子集、真子集与集合相等判断」",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-11",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-2",
+      "typeId": "SX-1-2-T1",
+      "level": "A",
+      "reason": "人工覆盖：B版1.1集合合节：常用数集包含关系（OCR 丢失 ⊆ 符号）；题型「子集、真子集与集合相等判断」",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-12",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-2",
+      "typeId": "SX-1-2-T1",
+      "level": "A",
+      "reason": "人工覆盖：B版1.1集合合节：区间包含关系（OCR 丢失 ⊆ 符号）；题型「子集、真子集与集合相等判断」",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-14",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-2",
+      "typeId": "SX-1-2-T1",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-2（B 版合节，按关键词「之间的关系」分流）；题型「子集、真子集与集合相等判断」（关键词 之间的关系）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-17",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-2",
+      "typeId": "SX-1-2-T1",
+      "level": "A",
+      "reason": "人工覆盖：B版1.1集合合节：证明集合包含关系 BA；题型「子集、真子集与集合相等判断」",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-35",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-2",
+      "typeId": "SX-1-2-T1",
+      "level": "A",
+      "reason": "人工覆盖：B版1.1集合合节：由 A∩B=A / A∪B=A 写集合间关系；题型「子集、真子集与集合相等判断」",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-45",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-2",
+      "typeId": "SX-1-2-T1",
+      "level": "A",
+      "reason": "人工覆盖：B版1.1集合合节：用集合语言描述四边形类型关系图；题型「子集、真子集与集合相等判断」",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-SX-3",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-2",
+      "typeId": "SX-1-2-T1",
+      "level": "A",
+      "reason": "textbook「1.2 集合间的基本关系」→ SX-1-2（节标题直接命中）；题型「子集、真子集与集合相等判断」（默认归型）",
+      "knowledge": "1.2 集合间的基本关系"
+    },
+    {
+      "id": "TEXTBOOK-SX-6",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-2",
+      "typeId": "SX-1-2-T1",
+      "level": "A",
+      "reason": "textbook「1.2 集合间的基本关系」→ SX-1-2（节标题直接命中）；题型「子集、真子集与集合相等判断」（默认归型）",
+      "knowledge": "1.2 集合间的基本关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-13",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-2",
+      "typeId": "SX-1-2-T2",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-2（B 版合节，按关键词「子集」分流）；题型「子集个数与构造子集」（关键词 所有子集）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-15",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-2",
+      "typeId": "SX-1-2-T2",
+      "level": "A",
+      "reason": "人工覆盖：B版1.1集合合节：列举所有满足包含关系的集合 A；题型「子集个数与构造子集」",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-41",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-2",
+      "typeId": "SX-1-2-T2",
+      "level": "A",
+      "reason": "人工覆盖：B版1.1集合合节：C⊆A 且 C⊆B 构造所有集合 C（OCR 丢失 ⊆ 符号）；题型「子集个数与构造子集」",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-SX-5",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-2",
+      "typeId": "SX-1-2-T2",
+      "level": "A",
+      "reason": "textbook「1.2 集合间的基本关系」→ SX-1-2（节标题直接命中）；题型「子集个数与构造子集」（关键词 举出）",
+      "knowledge": "1.2 集合间的基本关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-16",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-2",
+      "typeId": "SX-1-2-T3",
+      "level": "A",
+      "reason": "人工覆盖：B版1.1集合合节：由区间包含求参数（OCR 丢失 ⊆ 符号）；题型「空集、Venn 图与含参包含关系」",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-SX-4",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-2",
+      "typeId": "SX-1-2-T3",
+      "level": "A",
+      "reason": "textbook「1.2 集合间的基本关系」→ SX-1-2（节标题直接命中）；题型「空集、Venn 图与含参包含关系」（关键词 Venn）",
+      "knowledge": "1.2 集合间的基本关系"
+    },
+    {
+      "id": "TEXTBOOK-SX-7",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-2",
+      "typeId": "SX-1-2-T3",
+      "level": "A",
+      "reason": "textbook「1.2 集合间的基本关系」→ SX-1-2（节标题直接命中）；题型「空集、Venn 图与含参包含关系」（关键词 求.*的值）",
+      "knowledge": "1.2 集合间的基本关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-18",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T1",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「∩」分流）；题型「交集与并集运算」（关键词 A∩B）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-20",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T1",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「∩」分流）；题型「交集与并集运算」（关键词 A∩B）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-23",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T1",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「∩」分流）；题型「交集与并集运算」（关键词 A∩B）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-24",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T1",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「∩」分流）；题型「交集与并集运算」（关键词 A∪B）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-32",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T1",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「∩」分流）；题型「交集与并集运算」（关键词 A∩B）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-33",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T1",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「∩」分流）；题型「交集与并集运算」（关键词 A∩B）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-34",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T1",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「∩」分流）；题型「交集与并集运算」（关键词 A∩B）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-38",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T1",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「∩」分流）；题型「交集与并集运算」（关键词 A∩B）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-42",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T1",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「∩」分流）；题型「交集与并集运算」（关键词 A∩B）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-46",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T1",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「∪」分流）；题型「交集与并集运算」（关键词 A∪B）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-SX-10",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T1",
+      "level": "A",
+      "reason": "textbook「1.3 集合的基本运算」→ SX-1-3（节标题直接命中）；题型「交集与并集运算」（关键词 A∪B）",
+      "knowledge": "1.3 集合的基本运算"
+    },
+    {
+      "id": "TEXTBOOK-SX-12",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T1",
+      "level": "A",
+      "reason": "textbook「1.3 集合的基本运算」→ SX-1-3（节标题直接命中）；题型「交集与并集运算」（关键词 A∩B）",
+      "knowledge": "1.3 集合的基本运算"
+    },
+    {
+      "id": "TEXTBOOK-SX-8",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T1",
+      "level": "A",
+      "reason": "textbook「1.3 集合的基本运算」→ SX-1-3（节标题直接命中）；题型「交集与并集运算」（关键词 A∩B）",
+      "knowledge": "1.3 集合的基本运算"
+    },
+    {
+      "id": "TEXTBOOK-SX-9",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T1",
+      "level": "A",
+      "reason": "textbook「1.3 集合的基本运算」→ SX-1-3（节标题直接命中）；题型「交集与并集运算」（关键词 A∩B）",
+      "knowledge": "1.3 集合的基本运算"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-21",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T2",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「∁」分流）；题型「补集与全集运算」（关键词 ∁）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-22",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T2",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「全集」分流）；题型「补集与全集运算」（关键词 ∁）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-25",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T2",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「全集」分流）；题型「补集与全集运算」（关键词 ∁）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-26",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T2",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「全集」分流）；题型「补集与全集运算」（关键词 ∁）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-37",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T2",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「∁」分流）；题型「补集与全集运算」（关键词 ∁）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-39",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T2",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「全集」分流）；题型「补集与全集运算」（关键词 ∁）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-40",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T2",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「全集」分流）；题型「补集与全集运算」（关键词 ∁）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-43",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T2",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「∁」分流）；题型「补集与全集运算」（关键词 ∁）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-48",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T2",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「∁」分流）；题型「补集与全集运算」（关键词 ∁）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-49",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T2",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「全集」分流）；题型「补集与全集运算」（关键词 ∁）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-SX-11",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T2",
+      "level": "A",
+      "reason": "textbook「1.3 集合的基本运算」→ SX-1-3（节标题直接命中）；题型「补集与全集运算」（关键词 ∁）",
+      "knowledge": "1.3 集合的基本运算"
+    },
+    {
+      "id": "TEXTBOOK-SX-13",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T2",
+      "level": "A",
+      "reason": "textbook「1.3 集合的基本运算」→ SX-1-3（节标题直接命中）；题型「补集与全集运算」（关键词 ∁）",
+      "knowledge": "1.3 集合的基本运算"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-19",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T3",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「∩」分流）；题型「数轴、区间与含参集合运算」（关键词 区间）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-27",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T3",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「∩」分流）；题型「数轴、区间与含参集合运算」（关键词 区间）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-36",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T3",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「∩」分流）；题型「数轴、区间与含参集合运算」（关键词 区间）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-44",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T3",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「阴影」分流）；题型「数轴、区间与含参集合运算」（关键词 阴影）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-47",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T3",
+      "level": "A",
+      "reason": "textbook-b「1.1 集合」→ SX-1-3（B 版合节，按关键词「∪」分流）；题型「数轴、区间与含参集合运算」（关键词 取值范围）",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-8",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-3",
+      "typeId": "SX-1-3-T3",
+      "level": "A",
+      "reason": "人工覆盖：B版1.1集合合节：区间交集（题干缺失 ∩ 符号）；题型「数轴、区间与含参集合运算」",
+      "knowledge": "1.1 集合"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-65",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-4",
+      "typeId": "SX-1-4-T1",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-4（B 版合节，按关键词「充分」分流）；题型「充分、必要、充要条件判断」（关键词 什么条件）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-73",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-4",
+      "typeId": "SX-1-4-T1",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-4（B 版合节，按关键词「充分」分流）；题型「充分、必要、充要条件判断」（关键词 充分）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-75",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-4",
+      "typeId": "SX-1-4-T1",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-4（B 版合节，按关键词「充要」分流）；题型「充分、必要、充要条件判断」（关键词 充要）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-77",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-4",
+      "typeId": "SX-1-4-T1",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-4（B 版合节，按关键词「什么条件」分流）；题型「充分、必要、充要条件判断」（关键词 什么条件）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-SX-15",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-4",
+      "typeId": "SX-1-4-T1",
+      "level": "A",
+      "reason": "textbook「1.4 充分条件与必要条件」→ SX-1-4（节标题直接命中）；题型「充分、必要、充要条件判断」（关键词 什么条件）",
+      "knowledge": "1.4 充分条件与必要条件"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-63",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-4",
+      "typeId": "SX-1-4-T2",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-4（B 版合节，按关键词「充分」分流）；题型「用集合包含判断条件」（关键词 x∈A）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-67",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-4",
+      "typeId": "SX-1-4-T2",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-4（B 版合节，按关键词「什么条件」分流）；题型「用集合包含判断条件」（关键词 x∈A）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-68",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-4",
+      "typeId": "SX-1-4-T2",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-4（B 版合节，按关键词「什么条件」分流）；题型「用集合包含判断条件」（关键词 B=）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-79",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-4",
+      "typeId": "SX-1-4-T2",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-4（B 版合节，按关键词「充分」分流）；题型「用集合包含判断条件」（关键词 x∈A）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-64",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-4",
+      "typeId": "SX-1-4-T3",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-4（B 版合节，按关键词「充分」分流）；题型「举例、证明与定义中的条件」（关键词 判定定理）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-66",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-4",
+      "typeId": "SX-1-4-T3",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-4（B 版合节，按关键词「定义」分流）；题型「举例、证明与定义中的条件」（关键词 定义）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-69",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-4",
+      "typeId": "SX-1-4-T3",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-4（B 版合节，按关键词「充分」分流）；题型「举例、证明与定义中的条件」（关键词 写出.*条件）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-SX-14",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-4",
+      "typeId": "SX-1-4-T3",
+      "level": "A",
+      "reason": "textbook「1.4 充分条件与必要条件」→ SX-1-4（节标题直接命中）；题型「举例、证明与定义中的条件」（关键词 举例）",
+      "knowledge": "1.4 充分条件与必要条件"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-50",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T1",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-5（B 版合节，按默认节归属）；题型「全称、存在量词命题真假判断」（关键词 真假）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-51",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T1",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-5（B 版合节，按默认节归属）；题型「全称、存在量词命题真假判断」（关键词 量词）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-52",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T1",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-5（B 版合节，按默认节归属）；题型「全称、存在量词命题真假判断」（关键词 真假）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-53",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T1",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-5（B 版合节，按默认节归属）；题型「全称、存在量词命题真假判断」（关键词 存在）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-54",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T1",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-5（B 版合节，按默认节归属）；题型「全称、存在量词命题真假判断」（关键词 真假）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-55",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T1",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-5（B 版合节，按默认节归属）；题型「全称、存在量词命题真假判断」（关键词 真假）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-71",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T1",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-5（B 版合节，按默认节归属）；题型「全称、存在量词命题真假判断」（关键词 存在）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-76",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T1",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-5（B 版合节，按默认节归属）；题型「全称、存在量词命题真假判断」（关键词 真假）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-80",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T1",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-5（B 版合节，按默认节归属）；题型「全称、存在量词命题真假判断」（关键词 真假）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-81",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T1",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-5（B 版合节，按默认节归属）；题型「全称、存在量词命题真假判断」（关键词 真假）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-82",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T1",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-5（B 版合节，按默认节归属）；题型「全称、存在量词命题真假判断」（关键词 真假）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-SX-16",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T1",
+      "level": "A",
+      "reason": "textbook「1.5 全称量词与存在量词」→ SX-1-5（节标题直接命中）；题型「全称、存在量词命题真假判断」（关键词 全称）",
+      "knowledge": "1.5 全称量词与存在量词"
+    },
+    {
+      "id": "TEXTBOOK-SX-17",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T1",
+      "level": "A",
+      "reason": "textbook「1.5 全称量词与存在量词」→ SX-1-5（节标题直接命中）；题型「全称、存在量词命题真假判断」（关键词 存在）",
+      "knowledge": "1.5 全称量词与存在量词"
+    },
+    {
+      "id": "TEXTBOOK-SX-19",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T1",
+      "level": "A",
+      "reason": "textbook「1.5 全称量词与存在量词」→ SX-1-5（节标题直接命中）；题型「全称、存在量词命题真假判断」（默认归型）",
+      "knowledge": "1.5 全称量词与存在量词"
+    },
+    {
+      "id": "TEXTBOOK-SX-20",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T1",
+      "level": "A",
+      "reason": "textbook「1.5 全称量词与存在量词」→ SX-1-5（节标题直接命中）；题型「全称、存在量词命题真假判断」（默认归型）",
+      "knowledge": "1.5 全称量词与存在量词"
+    },
+    {
+      "id": "TEXTBOOK-SX-21",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T1",
+      "level": "A",
+      "reason": "textbook「1.5 全称量词与存在量词」→ SX-1-5（节标题直接命中）；题型「全称、存在量词命题真假判断」（默认归型）",
+      "knowledge": "1.5 全称量词与存在量词"
+    },
+    {
+      "id": "TEXTBOOK-SX-22",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T1",
+      "level": "A",
+      "reason": "textbook「1.5 全称量词与存在量词」→ SX-1-5（节标题直接命中）；题型「全称、存在量词命题真假判断」（默认归型）",
+      "knowledge": "1.5 全称量词与存在量词"
+    },
+    {
+      "id": "TEXTBOOK-SX-23",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T1",
+      "level": "A",
+      "reason": "textbook「1.5 全称量词与存在量词」→ SX-1-5（节标题直接命中）；题型「全称、存在量词命题真假判断」（关键词 真假）",
+      "knowledge": "1.5 全称量词与存在量词"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-57",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T2",
+      "level": "A",
+      "reason": "人工覆盖：B版1.2常用逻辑用语合节：命题否定的真假（OCR 丢失否定符号）；题型「命题的否定」",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-58",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T2",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-5（B 版合节，按默认节归属）；题型「命题的否定」（关键词 否定）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-59",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T2",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-5（B 版合节，按默认节归属）；题型「命题的否定」（关键词 q：）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-60",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T2",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-5（B 版合节，按默认节归属）；题型「命题的否定」（关键词 否定）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-61",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T2",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-5（B 版合节，按默认节归属）；题型「命题的否定」（关键词 否定）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-72",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T2",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-5（B 版合节，按默认节归属）；题型「命题的否定」（关键词 p：）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-74",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T2",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-5（B 版合节，按默认节归属）；题型「命题的否定」（关键词 否定）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-SX-18",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T2",
+      "level": "A",
+      "reason": "textbook「1.5 全称量词与存在量词」→ SX-1-5（节标题直接命中）；题型「命题的否定」（关键词 否定）",
+      "knowledge": "1.5 全称量词与存在量词"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-56",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T3",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-5（B 版合节，按默认节归属）；题型「举反例与由真假求参数」（关键词 取值范围）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-62",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T3",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-5（B 版合节，按默认节归属）；题型「举反例与由真假求参数」（关键词 取值范围）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-70",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T3",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-5（B 版合节，按默认节归属）；题型「举反例与由真假求参数」（关键词 是真命题）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-78",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-1-5",
+      "typeId": "SX-1-5-T3",
+      "level": "A",
+      "reason": "textbook-b「1.2 常用逻辑用语」→ SX-1-5（B 版合节，按默认节归属）；题型「举反例与由真假求参数」（关键词 反例）",
+      "knowledge": "1.2 常用逻辑用语"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-162",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-1",
+      "typeId": "SX-2-1-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-1（B 版合节，按默认节归属）；题型「不等式性质判断与填空」（关键词 性质）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-163",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-1",
+      "typeId": "SX-2-1-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-1（B 版合节，按默认节归属）；题型「不等式性质判断与填空」（关键词 判断下列命题的真假）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-164",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-1",
+      "typeId": "SX-2-1-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-1（B 版合节，按默认节归属）；题型「不等式性质判断与填空」（关键词 填空）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-167",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-1",
+      "typeId": "SX-2-1-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-1（B 版合节，按默认节归属）；题型「不等式性质判断与填空」（关键词 性质）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-168",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-1",
+      "typeId": "SX-2-1-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-1（B 版合节，按默认节归属）；题型「不等式性质判断与填空」（关键词 填空）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-195",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-1",
+      "typeId": "SX-2-1-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-1（B 版合节，按默认节归属）；题型「不等式性质判断与填空」（默认归型）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-203",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-1",
+      "typeId": "SX-2-1-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-1（B 版合节，按默认节归属）；题型「不等式性质判断与填空」（默认归型）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-165",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-1",
+      "typeId": "SX-2-1-T2",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-1（B 版合节，按默认节归属）；题型「作差比较大小与证明」（关键词 求证）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-166",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-1",
+      "typeId": "SX-2-1-T2",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-1（B 版合节，按默认节归属）；题型「作差比较大小与证明」（关键词 证明）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-170",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-1",
+      "typeId": "SX-2-1-T2",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-1（B 版合节，按默认节归属）；题型「作差比较大小与证明」（关键词 求证）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-194",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-1",
+      "typeId": "SX-2-1-T2",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-1（B 版合节，按默认节归属）；题型「作差比较大小与证明」（关键词 比较）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-201",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-1",
+      "typeId": "SX-2-1-T2",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-1（B 版合节，按默认节归属）；题型「作差比较大小与证明」（关键词 比较）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-SX-24",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-2-1",
+      "typeId": "SX-2-1-T3",
+      "level": "A",
+      "reason": "textbook「2.1 等式性质与不等式性质」→ SX-2-1（节标题直接命中）；题型「实际情境与不等式建模」（关键词 现实生活）",
+      "knowledge": "2.1 等式性质与不等式性质"
+    },
+    {
+      "id": "TEXTBOOK-SX-25",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-2-1",
+      "typeId": "SX-2-1-T3",
+      "level": "A",
+      "reason": "textbook「2.1 等式性质与不等式性质」→ SX-2-1（节标题直接命中）；题型「实际情境与不等式建模」（关键词 投资）",
+      "knowledge": "2.1 等式性质与不等式性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-186",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-2",
+      "typeId": "SX-2-2-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-2（B 版合节，按关键词「最小值」分流）；题型「直接用基本不等式求最值」（关键词 最小值）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-188",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-2",
+      "typeId": "SX-2-2-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-2（B 版合节，按关键词「最小」分流）；题型「直接用基本不等式求最值」（关键词 最小）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-189",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-2",
+      "typeId": "SX-2-2-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-2（B 版合节，按关键词「最大值」分流）；题型「直接用基本不等式求最值」（关键词 最大值）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-190",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-2",
+      "typeId": "SX-2-2-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-2（B 版合节，按关键词「最大值」分流）；题型「直接用基本不等式求最值」（关键词 最大值）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-199",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-2",
+      "typeId": "SX-2-2-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-2（B 版合节，按关键词「最小值」分流）；题型「直接用基本不等式求最值」（关键词 最小值）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-200",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-2",
+      "typeId": "SX-2-2-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-2（B 版合节，按关键词「最小值」分流）；题型「直接用基本不等式求最值」（关键词 最小值）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-209",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-2",
+      "typeId": "SX-2-2-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-2（B 版合节，按关键词「最小值」分流）；题型「直接用基本不等式求最值」（关键词 最小值）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-211",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-2",
+      "typeId": "SX-2-2-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-2（B 版合节，按关键词「最大值」分流）；题型「直接用基本不等式求最值」（关键词 最大值）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-214",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-2",
+      "typeId": "SX-2-2-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-2（B 版合节，按关键词「最小值」分流）；题型「直接用基本不等式求最值」（关键词 最小值）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-216",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-2",
+      "typeId": "SX-2-2-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-2（B 版合节，按关键词「最小值」分流）；题型「直接用基本不等式求最值」（关键词 最小值）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-SX-26",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-2-2",
+      "typeId": "SX-2-2-T1",
+      "level": "A",
+      "reason": "textbook「2.2 基本不等式」→ SX-2-2（节标题直接命中）；题型「直接用基本不等式求最值」（关键词 最小值）",
+      "knowledge": "2.2 基本不等式"
+    },
+    {
+      "id": "TEXTBOOK-SX-27",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-2-2",
+      "typeId": "SX-2-2-T1",
+      "level": "A",
+      "reason": "textbook「2.2 基本不等式」→ SX-2-2（节标题直接命中）；题型「直接用基本不等式求最值」（关键词 最小）",
+      "knowledge": "2.2 基本不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-169",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-2",
+      "typeId": "SX-2-2-T2",
+      "level": "A",
+      "reason": "人工覆盖：B版2.2不等式合节：证明 a²+9b²≥6ab 并说明等号条件；题型「配凑定值与等号条件」",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-187",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-2",
+      "typeId": "SX-2-2-T2",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-2（B 版合节，按关键词「等号成立」分流）；题型「配凑定值与等号条件」（关键词 等号）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-191",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-2",
+      "typeId": "SX-2-2-T2",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-2（B 版合节，按关键词「正数」分流）；题型「配凑定值与等号条件」（关键词 求证）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-205",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-2",
+      "typeId": "SX-2-2-T2",
+      "level": "A",
+      "reason": "人工覆盖：B版2.2不等式合节：证明 a²+3b²≥2b(a+b)；题型「配凑定值与等号条件」",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-208",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-2",
+      "typeId": "SX-2-2-T2",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-2（B 版合节，按关键词「等号成立」分流）；题型「配凑定值与等号条件」（关键词 等号）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-212",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-2",
+      "typeId": "SX-2-2-T2",
+      "level": "A",
+      "reason": "人工覆盖：B版2.2不等式合节：a,b,c 正实数证明不等式；题型「配凑定值与等号条件」",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-192",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-2",
+      "typeId": "SX-2-2-T3",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-2（B 版合节，按关键词「最大值」分流）；题型「实际优化问题」（关键词 面积）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-215",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-2",
+      "typeId": "SX-2-2-T3",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-2（B 版合节，按关键词「最大」分流）；题型「实际优化问题」（关键词 面积）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-217",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-2",
+      "typeId": "SX-2-2-T3",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-2（B 版合节，按关键词「最大」分流）；题型「实际优化问题」（关键词 面积）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-SX-28",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-2-2",
+      "typeId": "SX-2-2-T3",
+      "level": "A",
+      "reason": "textbook「2.2 基本不等式」→ SX-2-2（节标题直接命中）；题型「实际优化问题」（关键词 造价）",
+      "knowledge": "2.2 基本不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-171",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-3（B 版合节，按关键词「解集」分流）；题型「解一元二次不等式」（关键词 解集）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-172",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-3（B 版合节，按关键词「解集」分流）；题型「解一元二次不等式」（关键词 解集）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-173",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-3（B 版合节，按关键词「解集」分流）；题型「解一元二次不等式」（关键词 解集）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-174",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-3（B 版合节，按关键词「数轴」分流）；题型「解一元二次不等式」（默认归型）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-175",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-3（B 版合节，按关键词「解集」分流）；题型「解一元二次不等式」（关键词 解集）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-178",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-3（B 版合节，按关键词「解集」分流）；题型「解一元二次不等式」（关键词 解集）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-179",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-3（B 版合节，按关键词「解集」分流）；题型「解一元二次不等式」（关键词 解集）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-180",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-3（B 版合节，按关键词「解集」分流）；题型「解一元二次不等式」（关键词 解集）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-181",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-3（B 版合节，按关键词「x2」分流）；题型「解一元二次不等式」（关键词 x2）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-182",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-3（B 版合节，按关键词「解集」分流）；题型「解一元二次不等式」（关键词 解集）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-183",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-3（B 版合节，按关键词「解集」分流）；题型「解一元二次不等式」（关键词 解集）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-184",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-3（B 版合节，按关键词「解集」分流）；题型「解一元二次不等式」（关键词 解集）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-193",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-3（B 版合节，按关键词「解集」分流）；题型「解一元二次不等式」（关键词 解集）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-196",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-3（B 版合节，按关键词「解集」分流）；题型「解一元二次不等式」（关键词 解集）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-197",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-3（B 版合节，按关键词「解集」分流）；题型「解一元二次不等式」（关键词 解集）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-198",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T1",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-3（B 版合节，按关键词「解集」分流）；题型「解一元二次不等式」（关键词 解集）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-SX-29",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T1",
+      "level": "A",
+      "reason": "textbook「2.3 二次函数与一元二次方程、 不等式」→ SX-2-3（节标题直接命中）；题型「解一元二次不等式」（关键词 解集）",
+      "knowledge": "2.3 二次函数与一元二次方程、 不等式"
+    },
+    {
+      "id": "TEXTBOOK-SX-33",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T1",
+      "level": "A",
+      "reason": "textbook「2.3 二次函数与一元二次方程、 不等式」→ SX-2-3（节标题直接命中）；题型「解一元二次不等式」（关键词 解集）",
+      "knowledge": "2.3 二次函数与一元二次方程、 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-176",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T2",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-3（B 版合节，按关键词「数轴」分流）；题型「含参不等式与性质综合」（关键词 取值范围）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-177",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T2",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-3（B 版合节，按关键词「解集」分流）；题型「含参不等式与性质综合」（关键词 关于x的不等式）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-185",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T2",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-3（B 版合节，按关键词「解集」分流）；题型「含参不等式与性质综合」（关键词 关于x的不等式）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-202",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T2",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-3（B 版合节，按关键词「解集」分流）；题型「含参不等式与性质综合」（关键词 解集为.*求）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-204",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T2",
+      "level": "A",
+      "reason": "人工覆盖：B版2.2不等式合节：由集合包含关系 2x+1<a 求参数范围；题型「含参不等式与性质综合」",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-207",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T2",
+      "level": "A",
+      "reason": "人工覆盖：B版2.2不等式合节：由已知解集反求参数再解新不等式；题型「含参不等式与性质综合」",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-210",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T2",
+      "level": "A",
+      "reason": "人工覆盖：B版2.2不等式合节：分式不等式已知解集求参数；题型「含参不等式与性质综合」",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-213",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T2",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-3（B 版合节，按关键词「x2」分流）；题型「含参不等式与性质综合」（关键词 取值范围）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-SX-31",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T2",
+      "level": "A",
+      "reason": "textbook「2.3 二次函数与一元二次方程、 不等式」→ SX-2-3（节标题直接命中）；题型「含参不等式与性质综合」（关键词 用不等号）",
+      "knowledge": "2.3 二次函数与一元二次方程、 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-206",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T3",
+      "level": "A",
+      "reason": "textbook-b「2.2 不等式」→ SX-2-3（B 版合节，按关键词「解集」分流）；题型「二次不等式实际应用与恒成立」（关键词 解集为R）",
+      "knowledge": "2.2 不等式"
+    },
+    {
+      "id": "TEXTBOOK-SX-30",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T3",
+      "level": "A",
+      "reason": "textbook「2.3 二次函数与一元二次方程、 不等式」→ SX-2-3（节标题直接命中）；题型「二次不等式实际应用与恒成立」（关键词 帐篷）",
+      "knowledge": "2.3 二次函数与一元二次方程、 不等式"
+    },
+    {
+      "id": "TEXTBOOK-SX-32",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T3",
+      "level": "A",
+      "reason": "textbook「2.3 二次函数与一元二次方程、 不等式」→ SX-2-3（节标题直接命中）；题型「二次不等式实际应用与恒成立」（关键词 扇形）",
+      "knowledge": "2.3 二次函数与一元二次方程、 不等式"
+    },
     {
       "id": "TEXTBOOK-B-SX-368",
       "source": "textbook-b",

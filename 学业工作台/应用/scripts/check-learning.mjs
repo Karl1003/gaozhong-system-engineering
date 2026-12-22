@@ -15,6 +15,7 @@ const files = {
   session: 'src/learning-session.js',
   todayStart: 'src/today-start.js',
   progressStatus: 'src/progress-status.js',
+  examMode: 'src/exam-mode.js',
   lesson: 'src/modules/lesson.js',
   progress: 'src/modules/progress.js',
   subject: 'src/modules/subject.js',
@@ -36,7 +37,7 @@ const missing = Object.entries(files).filter(([, p]) => !fs.existsSync(path.join
 ok('学习运行文件齐全', missing.length === 0, missing.length ? '缺失：' + missing.join('、') : `${Object.keys(files).length} 个文件`);
 
 const html = read(files.html);
-const refs = ['styles/learning.css', 'src/learning-store.js', 'src/learning-selectors.js', 'src/learning-session.js', 'src/today-start.js', 'src/progress-status.js', 'src/modules/lesson.js', 'data/learning-index.js', 'data/learning-index-SX.js', 'id="quickNoteBtn"'];
+const refs = ['styles/learning.css', 'src/learning-store.js', 'src/learning-selectors.js', 'src/learning-session.js', 'src/today-start.js', 'src/progress-status.js', 'src/exam-mode.js', 'src/modules/lesson.js', 'data/learning-index.js', 'data/learning-index-SX.js', 'id="quickNoteBtn"'];
 const missRefs = refs.filter((x) => !html.includes(x));
 ok('入口已挂载学习运行层与快捷记', missRefs.length === 0, missRefs.length ? '缺：' + missRefs.join('、') : `${refs.length} 项引用`);
 
@@ -82,6 +83,10 @@ const pg = read(files.progress);
 const pgStatus = read(files.progressStatus);
 ok('学情双页签（状态默认 + 计划与档案）', /progressStatus/.test(pg) && /renderArchive/.test(pg) && /progress-tab/.test(pg) && /data-tab="status"/.test(pg) && /data-tab="archive"/.test(pg), '状态/计划与档案');
 ok('学情三问与掌握地图', ['会了', '还欠', '先做'].every((x) => pgStatus.includes(x)) && /subjectState/.test(pgStatus) && /dueQueue/.test(pgStatus) && /errorQueue/.test(pgStatus) && /pg-map-row/.test(pgStatus), '三问卡 + 节点证据 + 薄弱 + 节律 + 最近课次');
+const examMode = read(files.examMode);
+ok('备考模式选择器完整', ['examState', 'examChecklist', 'examPaper'].every((x) => new RegExp('function\\s+' + x + '\\s*\\(').test(sel)) && /examPlan/.test(store) && /examOpen/.test(store), 'examState/examChecklist/examPaper + prefs');
+ok('备考模式入口、范围地图与每日排序', /exam-toggle/.test(pgStatus) && /exam-mode\.js/.test(html) && /data-exam-panel/.test(examMode) && /exam-save/.test(examMode) && /exam-top/.test(examMode) && /exam-subjects-map/.test(examMode) && /examNow\.active/.test(sel), '学情入口 + 设置/地图/优先排序');
+ok('备考回炉卷可做可结算、清单可导出', /exam-paper/.test(examMode) && /exam-checklist/.test(examMode) && /exam-paper/.test(read(files.actions)) && /exam-checklist/.test(read(files.actions)) && /exam-copy-checklist/.test(read(files.actions)) && /paper-settle/.test(practice) && /settlePaper/.test(practiceBank) && /exam_paper/.test(practiceBank), '回炉卷/结算事件/清单导出/复制');
 ok('旧周报与离线报告仍在档案页签', ['台账周报', '导入周报 JSON', 'sz-assets-study-report-v1', '导出离线报告'].every((x) => pg.includes(x)), '旧入口未丢');
 
 const subj = read(files.subject);

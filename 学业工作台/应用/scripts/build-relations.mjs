@@ -76,6 +76,12 @@ for (const [source, secMap] of Object.entries(typesFile.sectionAliases || {})) {
   }
 }
 
+const itemOverrides = typesFile.itemOverrides || {};
+for (const [itemId, ov] of Object.entries(itemOverrides)) {
+  if (!ov || !ov.secId || !sections[ov.secId]) fail(`itemOverrides ${itemId} 指向未定义节：${ov && ov.secId}`);
+  else if (ov.typeId && (!typeById[ov.typeId] || typeById[ov.typeId].secId !== ov.secId)) fail(`itemOverrides ${itemId} 的 typeId 不属于 ${ov.secId}：${ov.typeId}`);
+}
+
 const aliasRules = {};
 for (const subCode of subjectCodes) {
   aliasRules[subCode] = toArray((typesFile.aliases || {})[subCode]).map((a, i) => {
@@ -153,10 +159,20 @@ for (const subCode of subjectCodes) {
       for (const item of items) {
         if (!item || !item.id) { fail(`${sourceId}/${subCode} 存在缺 id 题目`); continue; }
         const key = normKey(item.section);
-        const aliasRule = aliasMap[key];
-        if (!aliasRule) continue;
         const stemText = String(item.stem || '');
         const text = [stemText, item.type, item.block].join(' ');
+        const override = itemOverrides[item.id];
+        if (override) {
+          const pick = override.typeId ? { typeId: override.typeId, matched: true, keyword: '人工覆盖' } : chooseType(override.secId, text);
+          if (pick) addEntry({
+            id: item.id, source: sourceId, subject: subCode, secId: override.secId, typeId: pick.typeId, level: 'A',
+            knowledge: item.knowledge || '',
+            reason: `人工覆盖：${override.note || (key + ' → ' + override.secId)}；题型「${typeById[pick.typeId].type.name}」`
+          });
+          continue;
+        }
+        const aliasRule = aliasMap[key];
+        if (!aliasRule) continue;
         let secId = '';
         let routeNote = '';
         if (aliasRule.secId) {

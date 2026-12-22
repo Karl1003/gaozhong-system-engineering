@@ -16,6 +16,7 @@
   ];
   var MAX_EVENTS = 6000;
   var MAX_BLOCKS = 240;
+  var EXAM_SUBJECTS = ['SX', 'WL', 'HX', 'SW', 'YW', 'YY'];
   var DEFAULT_PREFS = {
     minutes: 25,
     energy: 'mid',
@@ -25,8 +26,22 @@
     progressSubject: 'SX',
     dismissed: {},
     mainOrder: [],
+    examOpen: false,
+    examPlan: { date: '', subjects: EXAM_SUBJECTS.slice(), weights: {}, scope: 'required' },
     updatedAt: ''
   };
+  function normalizeExamPlan(v) {
+    v = v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+    var date = /^\d{4}-\d{2}-\d{2}$/.test(String(v.date || '')) ? String(v.date) : '';
+    var subs = Array.isArray(v.subjects) ? v.subjects.filter(function (c, i, a) { return EXAM_SUBJECTS.indexOf(c) >= 0 && a.indexOf(c) === i; }) : EXAM_SUBJECTS.slice();
+    if (!subs.length) subs = EXAM_SUBJECTS.slice();
+    var weights = {};
+    EXAM_SUBJECTS.forEach(function (c) {
+      var w = Number(v.weights && v.weights[c]);
+      weights[c] = w > 0 ? Math.max(0.5, Math.min(2, Math.round(w * 10) / 10)) : 1;
+    });
+    return { date: date, subjects: subs, weights: weights, scope: 'required' };
+  }
   var REVIEW_INTERVALS = [1, 1, 3, 7, 21, 60];
   var memory = {};
 
@@ -89,6 +104,8 @@
     out.progressSubject = typeof out.progressSubject === 'string' && out.progressSubject ? out.progressSubject : 'SX';
     out.dismissed = out.dismissed && typeof out.dismissed === 'object' && !Array.isArray(out.dismissed) ? clone(out.dismissed) : {};
     out.mainOrder = Array.isArray(out.mainOrder) ? out.mainOrder.slice(0, 12) : [];
+    out.examOpen = !!out.examOpen;
+    out.examPlan = normalizeExamPlan(out.examPlan);
     return out;
   }
   function savePrefs(patch) {
@@ -102,6 +119,8 @@
     cur.progressTab = cur.progressTab === 'archive' ? 'archive' : 'status';
     cur.dismissed = cur.dismissed && typeof cur.dismissed === 'object' && !Array.isArray(cur.dismissed) ? clone(cur.dismissed) : {};
     cur.mainOrder = Array.isArray(cur.mainOrder) ? cur.mainOrder.slice(0, 12) : [];
+    cur.examOpen = !!cur.examOpen;
+    cur.examPlan = normalizeExamPlan(cur.examPlan);
     cur.updatedAt = isoNow();
     lsSet(KEYS.prefs, JSON.stringify(cur));
     return cur;

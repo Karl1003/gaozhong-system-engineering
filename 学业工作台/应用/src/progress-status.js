@@ -66,9 +66,13 @@
       return '<div class="pg-recent-row"><div><b>' + esc(b.title || '学习块') + '</b><small> · ' + statusText + (when ? ' · ' + esc(when) : '') + '</small></div>' + (b.status === 'active' || b.status === 'paused' ? '<button class="btn ghost small" data-action="ls-resume-block" data-id="' + esc(b.id) + '">继续</button>' : '') + '</div>';
     }).join('');
     var weakCount = Math.max(0, sum.nodesSeen - sum.nodesPassed);
+    var examDate = prefs.examPlan && prefs.examPlan.date;
+    var examDl = WB.examMode && WB.examMode.daysLeft ? WB.examMode.daysLeft(examDate) : null;
+    var examLabel = examDl == null ? '备考模式' : (examDl >= 0 ? '备考模式 · 剩 ' + examDl + ' 天' : '备考模式');
     return '<div class="pg-status">' +
       '<div class="pg-topline"><div><div class="kicker">学习决策台 · ' + esc(new Date().toLocaleDateString('zh-CN')) + '</div><h1>学情</h1><p>先回答三件事：会了什么、还欠什么、现在先做哪件。细账与导出在「计划与档案」。</p></div>' +
-      '<div class="actions"><button class="btn ghost small" data-nav="today">回今天</button></div></div>' +
+      '<div class="actions"><button class="btn ghost small" data-action="exam-toggle">' + esc(examLabel) + '</button><button class="btn ghost small" data-nav="today">回今天</button></div></div>' +
+      (prefs.examOpen && WB.examMode ? WB.examMode.renderPanel(ctx) : '') +
       '<div class="pg-ask">' + ask1 + ask2 + ask3 + '</div>' +
       '<div class="pg-status-grid">' +
       '  <div class="card pg-map-card"><div class="pg-map-head"><div><span class="kicker">掌握地图 · ' + esc(st.name || code) + '</span><h2>按章 / 节看证据，不编百分比</h2></div><div class="pg-map-subjects">' + chips + '</div></div>' +

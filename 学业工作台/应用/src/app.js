@@ -503,7 +503,7 @@ function loadSubjectSubtablesIndex(){
   document.head.appendChild(s);
 }
 function boardPageCards(id){
-  return (DATA.cards || []).filter(c => c.bid === id);
+  const list = (DATA.cards || []).filter(c => c.bid === id); return state.onlyCompulsory ? list.filter(c => compulsoryOnlyCard(String(id || '').slice(0, 2), c)) : list;
 }
 function boardPageCard(b){
   const cards = boardPageCards(b.id).length;
@@ -711,7 +711,7 @@ function boardModuleCtx(){
   const cards = b ? boardPageCards(b.id) : [];
   const today = wbTodayKey();
   const linked = b ? state.tasks.find(t => !t.done && t.boardId === b.id && wbTaskDay(t) === today) : null;
-  return { id, board: b, cards, subjectCode: b ? (SUBJECT_CODE_BY_NAME[b.subject] || '') : '', boards: DATA.boards.boards, review: state.review || {}, today, linkedTask: linked ? { id: linked.id, title: linked.title } : null, templateLabel: b ? (TEMPLATE_LABEL[b.template] || '') : '' };
+  return { id, board: b, cards, subjectCode: b ? (SUBJECT_CODE_BY_NAME[b.subject] || '') : '', boards: DATA.boards.boards, review: state.review || {}, today, linkedTask: linked ? { id: linked.id, title: linked.title } : null, templateLabel: b ? (TEMPLATE_LABEL[b.template] || '') : '', scopeOnly: !!state.onlyCompulsory };
 }
 function moduleCtx(){
   const knowledgeCounts = ((DATA.manifest.products || []).find(p => p.id === 'knowledge') || {}).counts || {};

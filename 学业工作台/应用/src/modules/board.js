@@ -42,7 +42,8 @@
       review: (d.review && typeof d.review === 'object') ? d.review : {},
       today: d.today || '',
       linkedTask: d.linkedTask || null,
-      templateLabel: d.templateLabel || '知识板块'
+      templateLabel: d.templateLabel || '知识板块',
+      scopeOnly: !!d.scopeOnly
     };
   }
 
@@ -92,8 +93,8 @@
     const cards = d.cards;
     if (!cards.length) {
       return `<section class="card bd-panel bd-cards" data-board-cards aria-labelledby="bd-cards-title">
-        <div class="section-title"><h2 id="bd-cards-title">知识卡</h2><p>本板块暂无卡片</p></div>
-        <p class="bd-empty">这张板块还没有归入知识卡；回学科页看其他板块，或到考试栏看答题格式。</p>
+        <div class="section-title"><h2 id="bd-cards-title">知识卡</h2><p>${d.scopeOnly ? '只看必修一 · 本板块暂无命中卡' : '本板块暂无卡片'}</p></div>
+        <p class="bd-empty">${d.scopeOnly ? '当前筛法下这张板块没有必修一卡；回学科页点「只看必修一」可取消筛选。' : '这张板块还没有归入知识卡；回学科页看其他板块，或到考试栏看答题格式。'}</p>
       </section>`;
     }
     const counts = { all: cards.length, new: 0, due: 0, seen: 0 };
@@ -106,7 +107,7 @@
     if (counts.seen) filters.push(filterBtn('seen', '已学', counts.seen, false));
     return `<section class="card bd-panel bd-cards" data-board-cards aria-labelledby="bd-cards-title">
       <div class="bd-panel-head bd-cards-head">
-        <div class="section-title"><h2 id="bd-cards-title">知识卡</h2><p data-ex>点一张卡打开正文；学习标记会自动进入复习队列</p></div>
+        <div class="section-title"><h2 id="bd-cards-title">知识卡</h2><p data-ex>${d.scopeOnly ? '只看必修一 · 非必修一卡已隐藏；回学科页点「只看必修一」可恢复全部' : '点一张卡打开正文；学习标记会自动进入复习队列'}</p></div>
         <label class="bd-search"><input type="search" class="bd-search-input" data-board-search placeholder="搜本板块 ${cards.length} 张卡…" aria-label="搜本板块卡片" autocomplete="off"></label>
       </div>
       <div class="bd-filter-row">

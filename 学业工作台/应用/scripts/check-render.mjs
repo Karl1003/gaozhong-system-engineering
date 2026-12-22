@@ -146,6 +146,7 @@ for (const route of ROUTES) {
   if (route.hash === '#knowledge' && /课本线|思想方法线|专题线/.test(text)) fails.push('解行相应仍出现并列分线文案');
   if (route.hash === '#progress' && (!/台账周报/.test(text) || !/导入周报 JSON/.test(text) || !/sz-assets-study-report-v1/.test(text) || !/导出离线报告/.test(text))) fails.push('学情页缺少台账周报面板、导入入口或离线报告入口');
   if (route.hash === '#subject/SX/topics' && !/data-subject-topics[\s\S]*topic-inline-card/.test(inner)) fails.push('学科页本科专题内嵌块没有渲染专题卡');
+  if (route.hash === '#subject/HX' && !/data-action="subject-scope"/.test(inner)) fails.push('学科页目录缺少「只看必修一」快捷入口');
   if (route.hash === '#subject/YW/exam' && (!/册次/.test(text) || !/教材同步/.test(text) || !/目录框架/.test(text))) fails.push('语文考试页缺少必背册次、教材同步或书目录框架分组');
   if (EXAM_SCOPE_GATE[route.hash]) {
     for (const k of EXAM_SCOPE_GATE[route.hash].need) if (!text.includes(k)) fails.push(`${route.name}（${route.hash}）考试分栏缺范围闸门标识：${k}`);

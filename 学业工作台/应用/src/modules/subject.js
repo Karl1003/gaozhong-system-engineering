@@ -301,6 +301,22 @@ function sdSecTitle(sec, ci, si){
   const rest = t.startsWith(no) ? t.slice(no.length).replace(/^[\s·.、-]+/, '') : '';
   return rest || t;
 }
+function compulsoryOnlyCard(code, c){
+  if (code === 'SX' || code === 'YW' || code === 'YY') return true;
+  const bk = (window.__CARD_BOOK__ || {})[c.id];
+  const book = String((bk && bk.book) || '');
+  return !!book && !/选择性必修/.test(book) && /必修(?:第一册|1)/.test(book);
+}
+function subjectBoardCardHtml(b){
+  const total = (DATA.cards || []).filter(c => c.bid === b.id).length;
+  const cards = state.onlyCompulsory ? boardPageCards(b.id).length : total;
+  return `<button class="card hover board-card" data-action="open-board-page" data-id="${esc(b.id)}" style="text-align:left;width:100%;font:inherit;color:inherit">
+    <div class="top"><span class="pill blue">${esc(b.subject)}</span>${state.onlyCompulsory ? '<span class="pill teal">必修一</span>' : ''}</div>
+    <h3>${esc(b.title)}</h3>
+    <div class="count"><b>${cards}</b> 卡${state.onlyCompulsory ? `<span class="footnote"> / 全板块 ${total}</span>` : ''}</div>
+    <div class="meta"><span>${cards ? cards + ' 张卡' : (state.onlyCompulsory ? '本板块暂无必修一卡' : '本板块暂无卡')}</span><span>进入板块 →</span></div>
+  </button>`;
+}
 function subjectDirectoryHtml(code){
   const name = SUBJECT_CODE[code] || code;
   const mapSub = (((window.WB_MAP || {}).subjects) || []).find(s => s.code === code) || null;
@@ -322,7 +338,7 @@ function subjectDirectoryHtml(code){
   return `<section class="page subject-dir">
     <div class="card subject-dir-hero">
       <div class="sd-lead"><div class="kicker">知识库 · 本科目录</div><h1>${esc(name)}</h1><div class="sub">${chapters.length} ${isLang ? '个单元' : '章'} · ${secCount} 节 · ${boards.length} 板块 · ${cards} 张卡；内容都挂在每一节里，选节进入学习运行台，方法、板块、配图与考法在节内按需调用。当前在学：${esc(desc && (desc.chapterTitle + (desc.sectionTitle ? ' · ' + desc.sectionTitle : '')) || '未定位')}。</div></div>
-      <div class="actions">${mainAct}<button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
+      <div class="actions">${mainAct}<button class="${state.onlyCompulsory ? 'btn small' : 'btn ghost small'}" data-action="subject-scope">只看必修一</button><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
     </div>
     <div class="subject-dir-links card">
       <span class="kicker">本科资源</span>
@@ -340,14 +356,16 @@ function viewSubject(){
   const code = state.subjectPage || 'SX';
   if (code === 'LJ') return viewLogicSubject();
   const dirFocus = state.secFocus && state.secFocus !== 'all' ? state.secFocus : 'all';
-  if (dirFocus === 'all') return subjectDirectoryHtml(code);
+  const scopeTax = !!state.onlyCompulsory && (dirFocus === 'all' || dirFocus === 'tax' || dirFocus === 'recite');
+  if (dirFocus === 'all' && !state.onlyCompulsory) return subjectDirectoryHtml(code);
   const name = SUBJECT_CODE[code] || '数学';
-  const boards = subjectBoards(code).sort((a,b) => String(a.id).localeCompare(String(b.id)));
-  const cards = boards.reduce((n, b) => n + (b.count || 0), 0);
+  const allBoards = subjectBoards(code).sort((a,b) => String(a.id).localeCompare(String(b.id)));
+  const boards = state.onlyCompulsory ? allBoards.filter(b => boardPageCards(b.id).length > 0) : allBoards;
+  const cards = boards.reduce((n, b) => n + (state.onlyCompulsory ? boardPageCards(b.id).length : (b.count || 0)), 0);
   if (!TAXONOMY[code]) loadTaxonomy(code);
   if (!window.__SUBJECT_SUBTABLE_INDEX__) loadSubjectSubtablesIndex();
-  const mode = state.subjectMode === 'textbook' ? 'textbook' : 'knowledge';
-  const focus = state.secFocus && state.secFocus !== 'all' ? state.secFocus : 'all';
+  const mode = scopeTax ? 'knowledge' : (state.subjectMode === 'textbook' ? 'textbook' : 'knowledge');
+  const focus = scopeTax ? 'tax' : (state.secFocus && state.secFocus !== 'all' ? state.secFocus : 'all');
   const only = key => focus === 'all' || focus === key;
   const labN = labsOf(code).length;
   const tplN = tplsOf(code);
@@ -390,8 +408,8 @@ function viewSubject(){
     if (readN && only('read')) secs.push(secBlock(code, 'read', '阅读题型模板', readN + ' 类 · 先按题型看怎么答', () => tplsHtml(code, '阅读'), ''));
     if (ansN && only('answer')) secs.push(secBlock(code, 'answer', '答题模板', ansN + ' 个题型 · 三步、模板句、例题、要点', () => answerBankHtml(code), ''));
   }
-  if (only('tax')) secs.push(secBlock(code, 'tax', mode === 'textbook' ? (code === 'YY' ? '按文章类型' : '按课本目录') : '知识板块', mode === 'textbook' ? '按册、章、节定位；点节看卡片或篇目' : boards.length + ' 个板块 · 点板块看卡片；右上角 ☆ 固定到总览',
-    () => `${mode === 'textbook' ? textbookTreeHtml(code) : `<div class="grid g4">${boards.length ? boards.map(boardPageCard).join('') : `<div class="card"><h3>本科目板块待建</h3><p class="footnote">卡片尚未归入板块，先在解行相应看总台。</p></div>`}</div>`}
+  if (only('tax')) secs.push(secBlock(code, 'tax', mode === 'textbook' ? (code === 'YY' ? '按文章类型' : '按课本目录') : '知识板块', mode === 'textbook' ? '按册、章、节定位；点节看卡片或篇目' : (state.onlyCompulsory ? '只看必修一 · ' + boards.length + ' 个板块命中 · 点板块看卡；再点「只看必修一」取消筛选' : boards.length + ' 个板块 · 点板块看卡片；右上角 ☆ 固定到总览'),
+    () => `${mode === 'textbook' ? textbookTreeHtml(code) : `<div class="grid g4">${boards.length ? boards.map(subjectBoardCardHtml).join('') : (state.onlyCompulsory ? `<div class="card"><h3>暂无必修一卡</h3><p class="footnote">这一科在当前册次筛法下没有命中必修一卡片；点「只看必修一」可取消筛选。</p></div>` : `<div class="card"><h3>本科目板块待建</h3><p class="footnote">卡片尚未归入板块，先在解行相应看总台。</p></div>`)}</div>`}
       <div class="taxonomy-switch">
         <button class="btn small ${mode==='knowledge'?'on':'ghost'}" data-action="taxonomy-mode" data-mode="knowledge">按知识板块</button>
         <button class="btn small ${mode==='textbook'?'on':'ghost'}" data-action="taxonomy-mode" data-mode="textbook">${code==='YY'?'按文章类型':'按课本目录'}</button>
@@ -408,6 +426,7 @@ function viewSubject(){
       <div class="secbar">
         <span class="secbar-k">只看</span>
         <button class="chip ${focus==='all'?'on':''}" data-action="subject-focus" data-sec="all">全部</button>
+        <button class="chip ${state.onlyCompulsory?'on':''}" data-action="subject-scope">只看必修一</button>
         ${avail.map(x => `<button class="chip ${focus===x.k?'on':''}" data-action="subject-focus" data-sec="${x.k}">${esc(x.n)}</button>`).join('')}
       </div>
     </div>

@@ -466,11 +466,18 @@ function handleAction(el){
   if (action === 'subject-focus') {
     const sec = el.dataset.sec || 'all';
     state.secFocus = sec;
+    if (sec !== 'tax') state.onlyCompulsory = false;
     if (sec !== 'all') {
       const m = secOpenMap();
       m[(state.subjectPage || 'SX') + ':' + sec] = 1;
       try { localStorage.setItem('wb-sec-open', JSON.stringify(m)); } catch (e) {}
     }
+    render();
+    return;
+  }
+  if (action === 'subject-scope') {
+    state.onlyCompulsory = !state.onlyCompulsory;
+    if (state.onlyCompulsory) { state.secFocus = 'tax'; state.subjectMode = 'knowledge'; } else { state.secFocus = 'all'; }
     render();
     return;
   }
@@ -646,7 +653,7 @@ function handleAction(el){
     } else toast(p);
     return;
   }
-  if (action === 'taxonomy-mode') { state.subjectMode = el.dataset.mode === 'textbook' ? 'textbook' : 'knowledge'; render(); return; }
+  if (action === 'taxonomy-mode') { state.subjectMode = el.dataset.mode === 'textbook' ? 'textbook' : 'knowledge'; if (state.subjectMode === 'textbook') state.onlyCompulsory = false; render(); return; }
   if (action === 'open-taxon-cards') { openTaxonCards(el.dataset.code, el.dataset.book, el.dataset.ch, el.dataset.sec || ''); return; }
   if (action === 'open-taxon-entries') { openTaxonEntries(el.dataset.code, el.dataset.book, el.dataset.ch, el.dataset.sec || ''); return; }
   if (action === 'taxon-card') { closeDrawer(); openCardPage(el.dataset.id); return; }

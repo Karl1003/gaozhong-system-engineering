@@ -434,6 +434,15 @@
       "note": "总览启动台与学情决策台直接读取；清空回到默认 25 分钟中精力"
     },
     {
+      "key": "sz-learn-metrics-v1",
+      "layer": "session",
+      "owner": "X-LEARN",
+      "format": "json",
+      "content": "本机学习指标样本：定向时间、启动点击数、首屏决策数、备课包打开点击数、恢复检查与页面耗时",
+      "clearable": true,
+      "note": "仅本机自我观察、不上传；可在指标报告里关闭或清空；不参与排名与验收打分"
+    },
+    {
       "key": "sz-learn-projection-v1",
       "layer": "session",
       "owner": "X-LEARN",

@@ -28,6 +28,7 @@
     mainOrder: [],
     examOpen: false,
     examPlan: { date: '', subjects: EXAM_SUBJECTS.slice(), weights: {}, scope: 'required' },
+    metricsOn: true,
     updatedAt: ''
   };
   function normalizeExamPlan(v) {
@@ -106,6 +107,7 @@
     out.mainOrder = Array.isArray(out.mainOrder) ? out.mainOrder.slice(0, 12) : [];
     out.examOpen = !!out.examOpen;
     out.examPlan = normalizeExamPlan(out.examPlan);
+    out.metricsOn = out.metricsOn !== false;
     return out;
   }
   function savePrefs(patch) {
@@ -117,6 +119,7 @@
     cur.energy = ['low', 'mid', 'high'].indexOf(cur.energy) >= 0 ? cur.energy : 'mid';
     cur.swap = Math.max(0, Number(cur.swap) || 0);
     cur.progressTab = cur.progressTab === 'archive' ? 'archive' : 'status';
+    cur.metricsOn = cur.metricsOn !== false;
     cur.dismissed = cur.dismissed && typeof cur.dismissed === 'object' && !Array.isArray(cur.dismissed) ? clone(cur.dismissed) : {};
     cur.mainOrder = Array.isArray(cur.mainOrder) ? cur.mainOrder.slice(0, 12) : [];
     cur.examOpen = !!cur.examOpen;

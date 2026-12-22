@@ -391,7 +391,7 @@
       bar = PB.reviewHead(st, meta, base.length, progress);
     }
     if (st.customLoading) return bar + src + `<div class="card pr-loading">正在按题型关系加载题目…</div>`;
-    if (st.customError) return bar + src + `<div class="card"><div class="pr-result is-wrong"><b>加载失败</b><span>${esc(st.customError)}</span></div></div>`;
+    if (st.customError) return bar + src + `<div class="card"><div class="pr-result is-wrong"><b>加载失败</b><span>${esc(st.customError)}</span></div><div class="pr-empty-acts"><button class="btn small" data-pr-act="retry">重新加载</button><button class="btn ghost small" data-pr-act="mode" data-mode="free">去自由选题</button><button class="btn ghost small" data-nav="today">回总览</button></div></div>`;
     if (!item) {
       const msg = st.mode === 'review'
         ? '当前没有待巩固错题。先在跟课练或自由选题里做题，答错会自动进入回炉队列。'
@@ -404,7 +404,7 @@
   function render(st, ctx) {
     const esc = ctx.helpers.esc;
     if (st.error) {
-      return `<section class="page pr-page"><div class="card"><div class="pr-result is-wrong"><b>题库加载失败</b><span>${esc(st.error)}</span></div></div></section>`;
+      return `<section class="page pr-page"><div class="card"><div class="pr-result is-wrong"><b>题库加载失败</b><span>${esc(st.error)}</span></div><div class="pr-empty-acts"><button class="btn small" data-pr-act="retry">重新加载</button><button class="btn ghost small" data-nav="today">回总览</button></div></div></section>`;
     }
     const quiz = st.quiz || {};
     const index = st.index || { counts: {}, sources: [] };
@@ -512,6 +512,10 @@
     const t = ev.target && ev.target.closest ? ev.target.closest('[data-pr-act]') : null;
     const act = t && t.getAttribute('data-pr-act');
     if (act) {
+      if (act === 'retry') {
+        if (st.mode === 'follow' || st.mode === 'review') loadCustom(root, ctx); else loadCurrent(root, ctx);
+        return;
+      }
       if (act === 'mode') {
         const next = t.getAttribute('data-mode') || 'free';
         if (next === st.mode) return;

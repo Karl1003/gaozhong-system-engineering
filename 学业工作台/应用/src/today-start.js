@@ -64,10 +64,11 @@
   }
 
   function render(ctx, legacy) {
-    if (!WB.LS || !WB.LS.query) return '<section class="page overview"><div class="card"><h1>学习运行层加载中</h1><p class="footnote">刷新页面后重试。</p></div></section>';
-    var ov = WB.LS.query.overview({});
+    if (!WB.LS || !WB.LS.query) return '<section class="page overview"><div class="card ls-empty"><h1>学习运行层暂时不可用</h1><p class="footnote">本机存储可能被拦截或脚本未加载完；可重新加载，或先回总览。</p><div class="ls-link-row"><button class="btn small" data-action="reload-page">重新加载</button><button class="btn ghost small" data-nav="today">返回总览</button></div></div></section>';
+    var ov = null;
+    try { ov = WB.LS.query.overview({}); } catch (e) { ov = null; }
+    if (!ov) return '<section class="page overview"><div class="card ls-empty"><h1>学习运行层暂时不可用</h1><p class="footnote">读取本机学习证据失败；可重新加载，原有数据不会被清空。</p><div class="ls-link-row"><button class="btn small" data-action="reload-page">重新加载</button><button class="btn ghost small" data-nav="knowledge">去解行相应</button></div></div></section>';
     var prefs = WB.LS.store().readPrefs();
-    if (!ov) return '<section class="page overview"><div class="card"><h1>学习运行层暂不可用</h1></div></section>';
     var e = ctx.helpers.esc;
     var p = ov.primary;
     var now = ov.now;
@@ -79,9 +80,14 @@
       '<h2>' + e(p.title) + '</h2><p>' + e(p.reason || '') + ' · 建议 ' + (p.minutes || now.minutes) + ' 分钟 · ' + ((p.steps || []).length || 1) + ' 步</p>' +
       '<div class="lp-primary-acts"><button class="btn lp-go" data-action="ls-start" data-id="' + e(p.id) + '">' + e(p.primaryLabel || '开始') + ' →</button>' +
       (ov.alternates && ov.alternates.length ? '<button class="btn ghost" data-action="ls-shuffle">换一个</button>' : '') +
-      '<button class="btn ghost" data-action="ls-review-only"' + (ov.counts.due ? '' : ' disabled') + '>只复习' + (ov.counts.due ? ' ' + ov.counts.due : '') + '</button>' +
+      '<button class="btn ghost" data-action="ls-review-only"' + (ov.counts.due ? '' : ' disabled') + ' title="' + (ov.counts.due ? '只做过期复习' : '今天没有到期复习') + '">只复习' + (ov.counts.due ? ' ' + ov.counts.due : '') + '</button>' +
       '<button class="btn ghost" data-action="ls-low">低精力 5 分钟</button></div></div>' : '<div class="lp-primary-main"><h2>今天想先做哪一件？</h2><p>先选可用时长，下面会给出下一步。</p></div>';
-    var sideHtml = '<div class="lp-now-side"><div><span>今天</span><b>' + now.at + '</b><small>' + e(now.weekday) + '</small></div><div class="lp-side-facts"><span>到期复习 <b>' + ov.counts.due + '</b></span><span>错题待回炉 <b>' + ov.counts.errors + '</b></span><span>未完成任务 <b>' + ov.counts.tasks + '</b></span><span>速记 <b>' + ov.counts.notes + ' 条</b></span></div><button class="btn ghost small" data-nav="progress">看学情 →</button></div>';
+    var sideHtml = '<div class="lp-now-side"><div><span>今天</span><b>' + now.at + '</b><small>' + e(now.weekday) + '</small></div><div class="lp-side-facts">' +
+      '<button type="button" class="lp-fact" data-action="ls-review-only" title="' + (ov.counts.due ? '只看到期复习' : '今天没有到期复习') + '">到期复习 <b>' + ov.counts.due + '</b></button>' +
+      '<button type="button" class="lp-fact" data-action="ls-quick" data-kind="error" title="错题回炉">错题待回炉 <b>' + ov.counts.errors + '</b></button>' +
+      '<button type="button" class="lp-fact" data-action="ls-open-fold" data-fold="tasks" title="展开全部任务与遗留">未完成任务 <b>' + ov.counts.tasks + '</b></button>' +
+      '<button type="button" class="lp-fact" data-action="ls-open-fold" data-fold="notes" title="展开学习速记本">速记 <b>' + ov.counts.notes + ' 条</b></button>' +
+      '</div><button class="btn ghost small" data-nav="progress">看学情 →</button></div>';
     var notes = legacy.readQuickNotes();
     var lastNote = notes.length ? notes[notes.length - 1] : null;
     var quickEntries = [

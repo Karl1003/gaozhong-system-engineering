@@ -54,6 +54,7 @@
         '<details class="pg-sub-details"><summary>节点与证据</summary><div class="pg-node-mini">' + mini + '</div></details></div>' +
         '<div class="pg-map-acts">' + (s.due ? '<span class="pill amber">到期 ' + s.due + '</span>' : '') + (s.errors ? '<span class="pill rose">错 ' + s.errors + '</span>' : '') +
         '<span class="pill ' + statePillClass(s.label) + '">' + esc(s.label) + '</span>' +
+        '<button class="btn ghost small" data-action="prep-open" data-sec="' + esc(s.id) + '" data-from="progress" title="这一节的备课包">备</button>' +
         '<button class="btn ' + (s.isCurrent ? '' : 'ghost') + ' small" data-action="ls-start-sec" data-sec="' + esc(s.id) + '" data-mode="' + (s.state === '未学' ? 'preview' : 'lesson') + '">' + (s.state === '未学' ? '预习' : '继续') + ' →</button></div></div>');
     });
     var weakHtml = '';
@@ -71,7 +72,7 @@
     var examLabel = examDl == null ? '备考模式' : (examDl >= 0 ? '备考模式 · 剩 ' + examDl + ' 天' : '备考模式');
     return '<div class="pg-status">' +
       '<div class="pg-topline"><div><div class="kicker">学习决策台 · ' + esc(new Date().toLocaleDateString('zh-CN')) + '</div><h1>学情</h1><p>先回答三件事：会了什么、还欠什么、现在先做哪件。细账与导出在「计划与档案」。</p></div>' +
-      '<div class="actions"><button class="btn ghost small" data-action="exam-toggle">' + esc(examLabel) + '</button><button class="btn ghost small" data-nav="today">回今天</button></div></div>' +
+      '<div class="actions"><button class="btn ghost small" data-action="metrics-open">指标报告</button><button class="btn ghost small" data-action="exam-toggle">' + esc(examLabel) + '</button><button class="btn ghost small" data-nav="today">回今天</button></div></div>' +
       (prefs.examOpen && WB.examMode ? WB.examMode.renderPanel(ctx) : '') +
       '<div class="pg-ask">' + ask1 + ask2 + ask3 + '</div>' +
       '<div class="pg-status-grid">' +

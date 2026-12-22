@@ -19,7 +19,8 @@
     opts = opts || {};
     var store = opts.store || WB.LearningStore;
     var map = opts.map || root.WB_MAP || { subjects: [] };
-    var cards = opts.cards || (root.DATA && root.DATA.cards) || [];
+    var dataRef = root.DATA || (typeof DATA !== 'undefined' ? DATA : null);
+    var cards = opts.cards || (dataRef && dataRef.cards) || [];
     var labs = opts.labs || (root.WB_LABS && root.WB_LABS.labs) || toArray(opts.labsArr);
     var events = opts.events || (store ? store.readEvents() : []);
     var prefs = opts.prefs || (store ? store.readPrefs() : { minutes: 25, energy: 'mid', swap: 0 });
@@ -350,26 +351,43 @@
     if (opts && Number(opts.limit) > 0) list = list.slice(0, Number(opts.limit));
     return list;
   }
+  var SOURCE_NAMES = { 'textbook-b': '人教B版教材', textbook: '教材原题', guide: '思想方法导引', 'gk2026-hb': '2026 湖北高考', 'gk2025-hb': '2025 湖北高考' };
+  function sourceName(code) { return SOURCE_NAMES[code] || code || '来源未标'; }
+  function oneLine(s, n) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, n || 120); }
+  function inferSourceOf(id) {
+    var s = String(id || '');
+    if (s.indexOf('TEXTBOOK-B-') === 0) return 'textbook-b';
+    if (s.indexOf('TEXTBOOK-') === 0) return 'textbook';
+    if (s.indexOf('GUIDE-') === 0) return 'guide';
+    if (s.indexOf('GK2026-') === 0) return 'gk2026-hb';
+    if (s.indexOf('GK2025-') === 0) return 'gk2025-hb';
+    return '';
+  }
   function prepPack(secId, opts) {
+    opts = opts || {};
     var ctx = gather(opts);
     var idx = withQueues(ctx);
     var rec = idx.lookup.byId[secId];
-    if (!rec) return { secId: secId, section: null, nodes: [], cards: [], labs: [], errors: [], up: [], down: [], types: [], questionCount: 0 };
+    if (!rec) return { secId: secId, section: null, nodes: [], cards: [], labs: [], errors: [], up: [], down: [], types: [], methods: [], examples: [], exampleTotal: 0, selfTest: null, questionCount: 0 };
     var rel = relationFor(ctx, secId);
     var relSec = rel && rel.sections && rel.sections[secId];
+    var briefs = opts.cardBrief || root.WB_CARD_BRIEF || {};
     var cards = [];
+    function pushCard(c, node) {
+      var existing = cards.find(function (x) { return x.id === c.id; });
+      var brief = briefs[c.id] || {};
+      if (!existing) {
+        existing = { id: c.id, title: c.title || c.id, kind: c.kind || '', board: c.board || '', nodes: [], brief: toArray(brief.lines).slice(0, 3), judge: brief.judge || '', secId: brief.secId || '' };
+        cards.push(existing);
+      }
+      if (node && existing.nodes.indexOf(node) < 0) existing.nodes.push(node);
+    }
     if (relSec) {
       var nodeCards = relSec.nodeCards || {};
-      var seenCard = {};
       Object.keys(nodeCards).forEach(function (node) {
         toArray(nodeCards[node]).forEach(function (id) {
           var c = cardById(ctx, id);
-          if (!c) return;
-          if (!seenCard[id]) {
-            seenCard[id] = { id: c.id, title: c.title || id, kind: c.kind || '', board: c.board || '', nodes: [] };
-            cards.push(seenCard[id]);
-          }
-          if (seenCard[id].nodes.indexOf(node) < 0) seenCard[id].nodes.push(node);
+          if (c) pushCard(c, node);
         });
       });
     } else {
@@ -383,10 +401,10 @@
         if (subjectName(rec.sub) !== c.subject && rec.sub.code !== c.subject) return;
         var ct = norm(c.title);
         var hit = terms.some(function (t) { return ct.indexOf(t) >= 0 || t.indexOf(ct) >= 0; });
-        if (hit) matches.push({ id: c.id, title: c.title, kind: c.kind || '', board: c.board || '', score: ct.length });
+        if (hit) matches.push({ card: c, score: ct.length });
       });
       matches.sort(function (a, b) { return a.score - b.score; });
-      cards = matches.slice(0, 8);
+      matches.slice(0, 8).forEach(function (m) { pushCard(m.card); });
     }
     var labs;
     if (relSec) {
@@ -403,15 +421,141 @@
         return lc && ch && (lc === ch || lc.indexOf(ch) >= 0 || ch.indexOf(lc) >= 0);
       }).map(function (l) { return { id: l.id, title: l.title || l.id, scope: '本章', steps: l.steps || [], why: l.why || '' }; });
     }
-    var types = toArray(relSec && relSec.types).map(function (t) {
-      return { id: t.id, name: t.name, count: (t.questionIds || []).length, nodeIds: toArray(t.nodeIds) };
+    var dataObj = null;
+    try { if (typeof DATA !== 'undefined' && DATA) dataObj = DATA; } catch (e) { dataObj = null; }
+    var methodsAll = toArray(opts.methods);
+    if (!methodsAll.length && dataObj && dataObj.methods) methodsAll = toArray(dataObj.methods.methods);
+    var methodById = {};
+    methodsAll.forEach(function (m) { if (m && m.id) methodById[m.id] = m; });
+    var relTypes = toArray(relSec && relSec.types);
+    var methods = [], seenMethod = {};
+    var qMeta = {};
+    var guideNo = {};
+    var quizItems = toArray(opts.quizItems);
+    var itemById = {};
+    Object.keys(ctx.shards || {}).forEach(function (code) {
+      toArray(ctx.shards[code] && ctx.shards[code].questions).forEach(function (q) {
+        if (!q) return;
+        if (q.id) qMeta[q.id] = q;
+      });
     });
+    quizItems.forEach(function (it) {
+      if (!it || !it.id) return;
+      itemById[it.id] = it;
+      if (it.source === 'guide' && it.methodNo && it.subject) {
+        guideNo[it.subject] = guideNo[it.subject] || {};
+        if (!guideNo[it.subject][it.methodNo]) guideNo[it.subject][it.methodNo] = it.methodName || ('方法 ' + it.methodNo);
+      }
+    });
+    var subCode = rec.sub && rec.sub.code;
+    var types = relTypes.map(function (t) {
+      var refs = toArray(t.methodRefs);
+      refs.forEach(function (mid) {
+        if (seenMethod[mid]) return;
+        var m = methodById[mid];
+        var title = m ? (m.title || mid) : ((guideNo[subCode] && guideNo[subCode][mid]) || ('方法 ' + mid));
+        seenMethod[mid] = true;
+        methods.push({ id: mid, title: title, when: m ? (m.when || m.oneLine || '') : '导引方法' });
+      });
+      var qids = toArray(t.questionIds);
+      return { id: t.id, name: t.name, count: qids.length, nodeIds: toArray(t.nodeIds), methodRefs: refs, exampleIds: qids.slice(0, 3) };
+    });
+    var examples = [];
+    relTypes.forEach(function (t) {
+      toArray(t.questionIds).forEach(function (qid) {
+        var q = qMeta[qid] || {};
+        var item = itemById[qid] || null;
+        var source = q.source || (item && item.source) || inferSourceOf(qid);
+        var level = q.level || (item && item.level) || '';
+        var stem = item && item.stem ? oneLine(item.stem, 160) : '';
+        var ref = item ? (item.sourceRef || item.sourceTitle || '') : '';
+        examples.push({ id: qid, typeId: t.id, typeName: t.name, source: source, sourceName: sourceName(source), level: level, stem: stem, ref: ref });
+      });
+    });
+    function exRank(x) { var b = x.source === 'textbook-b'; var a = x.level === 'A'; return a && b ? 0 : (b ? 1 : (a ? 2 : 3)); }
+    examples.sort(function (a, b) { return exRank(a) - exRank(b); });
+    var exampleTotal = examples.length;
+    var selfTest = null;
+    for (var i = 0; i < examples.length && !selfTest; i += 1) {
+      if (examples[i].source !== 'gk2026-hb' && examples[i].source !== 'gk2025-hb') continue;
+      var it = itemById[examples[i].id];
+      if (it && (it.answer || it.solution)) {
+        selfTest = { id: it.id, source: examples[i].source, sourceName: examples[i].sourceName, level: examples[i].level, typeName: examples[i].typeName, stem: oneLine(it.stem, 220), answer: it.answer || '', solution: oneLine(it.solution || it.idea || '', 260) };
+      }
+    }
     return {
       secId: secId, section: rec.sec, chapter: rec.ch, subject: rec.sub,
       nodes: toArray(rec.sec.nodes).map(function (n) { return { k: n.k, v: n.v || '' }; }),
       cards: cards, labs: labs, errors: toArray(rec.sec.errors), up: toArray(rec.sec.up), down: toArray(rec.sec.down),
-      types: types, questionCount: relSec ? toArray(relSec.types).reduce(function (n, t) { return n + toArray(t.questionIds).length; }, 0) : 0
+      types: types, methods: methods, examples: examples.slice(0, 8), exampleTotal: exampleTotal, selfTest: selfTest,
+      questionCount: relSec ? relTypes.reduce(function (n, t) { return n + toArray(t.questionIds).length; }, 0) : 0
     };
+  }
+  function prepPackMarkdown(secId, opts) {
+    opts = opts || {};
+    var pack = prepPack(secId, opts);
+    if (!pack.section) return { secId: secId, filename: '备课包-' + secId + '.md', markdown: '# 备课包\n\n- 本节暂无（没有找到这一节）\n' };
+    var subName = pack.subject ? subjectName(pack.subject) : '';
+    var no = pack.section.no || '';
+    var rawTitle = pack.section.title || secId;
+    var title = (no && rawTitle.indexOf(no) !== 0) ? no + ' ' + rawTitle : rawTitle;
+    var lines = [];
+    lines.push('# ' + title + ' · 备课包');
+    lines.push('');
+    lines.push('> ' + subName + ' · ' + ((pack.chapter && pack.chapter.title) || '章节未标') + ' · 生成日期 ' + dateStr(new Date()));
+    lines.push('> 由本地关系索引、节点卡与已有题库拼装；不新编事实、不编题，题源与答案以原书/原卷为准。');
+    lines.push('');
+    lines.push('## 1. 本节目标与前后衔接');
+    if (pack.nodes.length) lines.push('- 核心节点：' + pack.nodes.map(function (n) { return n.k + (n.v ? '（' + n.v + '）' : ''); }).join('；'));
+    else lines.push('- 本节暂无节点数据');
+    lines.push('- 前置：' + (pack.up.length ? pack.up.join('、') : '本节暂无'));
+    lines.push('- 后续：' + (pack.down.length ? pack.down.join('、') : '本节暂无'));
+    lines.push('');
+    lines.push('## 2. 核心概念卡');
+    if (pack.cards.length) {
+      pack.cards.forEach(function (c) {
+        lines.push('- 《' + c.title + '》（卡号 ' + c.id + '）' + (c.brief && c.brief.length ? '：' + c.brief.join(' ') : '：摘要见原卡'));
+        if (c.judge) lines.push('  - 判定：' + c.judge);
+      });
+    } else lines.push('- 本节暂无已关联的概念卡');
+    lines.push('');
+    lines.push('## 3. 易错点');
+    if (pack.errors.length) pack.errors.forEach(function (e) { lines.push('- ' + e); });
+    else lines.push('- 本节暂无易错记录');
+    lines.push('');
+    lines.push('## 4. 方法与题型');
+    if (pack.types.length) {
+      pack.types.forEach(function (t) {
+        var mrefs = (t.methodRefs || []).map(function (id) { var m = pack.methods.find(function (x) { return x.id === id; }); return m ? m.title : id; });
+        lines.push('- ' + t.name + '：' + t.count + ' 题' + (t.nodeIds.length ? ' · 节点 ' + t.nodeIds.join('、') : '') + (mrefs.length ? ' · 方法 ' + mrefs.join('、') : ''));
+      });
+      if (pack.methods.length) lines.push('- 本节方法：' + pack.methods.map(function (m) { return m.title + (m.when ? '（' + m.when + '）' : ''); }).join('；'));
+    } else lines.push('- 本节暂无题型关系（关系索引尚未覆盖）');
+    lines.push('');
+    lines.push('## 5. 例题与练习题');
+    if (pack.examples.length) {
+      pack.examples.forEach(function (x, i) {
+        lines.push((i + 1) + '. [' + x.sourceName + (x.level ? ' · ' + x.level + '级' : '') + '] ' + x.id + ' · ' + x.typeName + (x.stem ? '：' + x.stem : '（题干未载入，可在题库查看）') + (x.ref ? '（' + x.ref + '）' : ''));
+      });
+      if (pack.exampleTotal > pack.examples.length) lines.push('- 本节共 ' + pack.exampleTotal + ' 道关联题，其余见题库跟课练');
+    } else lines.push('- 本节暂无已挂接题目');
+    lines.push('');
+    lines.push('## 6. 实验/模型');
+    if (pack.labs.length) pack.labs.forEach(function (l) { lines.push('- ' + l.title + '（' + (l.scope || '本节') + '）' + (l.why ? '：' + l.why : '')); });
+    else lines.push('- 本节暂无绑定实验或模型');
+    lines.push('');
+    lines.push('## 7. 30 秒自测');
+    if (pack.selfTest) {
+      lines.push('- 题：' + pack.selfTest.stem);
+      if (pack.selfTest.answer) lines.push('- 答案：' + pack.selfTest.answer);
+      if (pack.selfTest.solution) lines.push('- 解析：' + pack.selfTest.solution);
+      lines.push('- 出处：' + pack.selfTest.sourceName + (pack.selfTest.level ? ' · ' + pack.selfTest.level + '级' : '') + ' · ' + pack.selfTest.id);
+    } else lines.push('- 本节暂无带答案的自测题（不编答案；先用上面的例题自测）');
+    lines.push('');
+    lines.push('---');
+    lines.push('备课包由守中致通本机生成；仅作给老师看/自己讲一遍的素材包。');
+    var safeTitle = String(title).replace(/[\\/:*?"<>|\s]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || secId;
+    return { secId: secId, filename: '备课包-' + safeTitle + '.md', markdown: lines.join('\n') + '\n', pack: pack };
   }
 
   function examInfo(ctx) {
@@ -1000,7 +1144,7 @@
     findSectionByText: findSectionByText, matchCardSection: matchCardSection,
     nextActions: nextActions, overview: overview, summary: summary,
     subjectState: subjectState, sectionState: sectionState, dueQueue: dueQueue,
-    errorQueue: errorQueue, prepPack: prepPack, quickAction: quickAction, reciteEvidence: reciteEvidence,
+    errorQueue: errorQueue, prepPack: prepPack, prepPackMarkdown: prepPackMarkdown, quickAction: quickAction, reciteEvidence: reciteEvidence,
     examState: examState, examChecklist: examChecklist, examPaper: examPaper,
     sectionAction: sectionAction
   };

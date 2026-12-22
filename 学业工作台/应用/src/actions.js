@@ -25,10 +25,219 @@ function planToTask(planId, deferSave){
   if (!deferSave) saveTasks();
   return { task };
 }
+const WBUndo = (() => {
+  let pending = null, timer = 0;
+  function dropExpired(fire) {
+    const p = pending; pending = null; clearTimeout(timer);
+    if (fire && p && p.onExpire) { try { p.onExpire(); } catch (e) {} }
+  }
+  function offer(msg, undo, onExpire) {
+    dropExpired(true);
+    pending = { undo, onExpire };
+    toast(msg, {
+      label: '撤销',
+      run: () => {
+        if (!pending) return;
+        const p = pending; pending = null; clearTimeout(timer);
+        try { p.undo(); } catch (e) {}
+        toast('已撤销');
+      }
+    });
+    timer = setTimeout(() => dropExpired(true), 7200);
+  }
+  document.addEventListener('keydown', e => {
+    if (!pending || !e.ctrlKey || e.altKey || e.metaKey || String(e.key).toLowerCase() !== 'z') return;
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    e.preventDefault();
+    const p = pending; pending = null; clearTimeout(timer);
+    try { p.undo(); } catch (err) {}
+    toast('已撤销');
+  });
+  return { offer };
+})();
 
+function launchTask(t, options){
+  if (!t.startedAt) { t.startedAt = Date.now(); if (!t.day) t.day = wbTodayKey(); saveTasks(); }
+  if (t.method) { openMethod(t.method, t.id); return true; }
+  if (t.cardId) { closeDrawer(); openCardPage(t.cardId); return true; }
+  if (t.boardId) { closeDrawer(); openBoardPage(t.boardId); return true; }
+  if (t.subject && t.subject !== 'ALL') { closeDrawer(); openSubject(t.subject); return true; }
+  if (options && options.allowExplore) { closeDrawer(); navigate('knowledge'); return true; }
+  openTaskEditor(t);
+  toast('先补一个关联，之后点开始就能直达');
+  return false;
+}
+function nextBestPick(){
+  if (window.WB && WB.LS && WB.LS.query) {
+    var lsList = WB.LS.query.nextActions({ limit: 4, swap: true });
+    if (lsList && lsList.length) {
+      var a = lsList[0];
+      return { kind: 'ls', label: (a.primaryLabel || '开始') + '：' + a.title, action: a };
+    }
+  }
+  const day = wbTodayKey();
+  const task = state.tasks.find(x => !x.done && wbTaskDay(x) === day);
+  if (task) return { kind: 'task', label: (task.startedAt ? '继续' : '开始') + '：' + task.title, task };
+  const due = typeof reviewDue === 'function' ? reviewDue() : [];
+  if (due.length) return { kind: 'review', label: '到期复习 ' + due.length + ' 张', count: due.length };
+  const R = window.WB && window.WB.router;
+  const last = R && R.last ? R.last() : null;
+  if (last && last.hash && last.key !== 'today') {
+    const target = R.resolve ? R.resolve(last.hash) : null;
+    if (target && target.view !== 'missing' && (!R.VIEWS || R.VIEWS.indexOf(target.view) >= 0)) {
+      return { kind: 'resume', label: '继续上次：' + (last.title || last.hash), last };
+    }
+  }
+  return { kind: 'explore', label: '去解行相应挑一块开始' };
+}
+function nextBestSummary(){
+  const pick = nextBestPick();
+  return { kind: pick.kind, label: pick.label };
+}
+function runNextBest(){
+  const pick = nextBestPick();
+  if (pick.kind === 'ls') {
+    const res = WB.LS.command.startBlock(pick.action);
+    if (!res.ok) { toast(res.error || '这一步暂时不能启动'); return false; }
+    closeDrawer();
+    navigate('lesson');
+    toast((res.resumed ? '继续：' : '开始：') + res.block.title);
+    return true;
+  }
+  if (pick.kind === 'task') {
+    const cont = !!pick.task.startedAt;
+    launchTask(pick.task);
+    toast((cont ? '继续：' : '开始：') + pick.task.title);
+    return true;
+  }
+  if (pick.kind === 'review') {
+    closeDrawer();
+    if (typeof reviewStart === 'function' && reviewStart()) { toast('开始复习 ' + pick.count + ' 张到期卡'); return true; }
+  }
+  if (pick.kind === 'resume') {
+    closeDrawer();
+    location.hash = pick.last.hash;
+    toast(pick.label);
+    return true;
+  }
+  closeDrawer();
+  navigate('knowledge');
+  toast('今天没有待办，已打开解行相应；挑一块开始');
+  return true;
+}
+var prepState = { secId: '', filename: '备课包.md', markdown: '', title: '' };
+function prepDownload(filename, text){
+  const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+}
+function prepLoadItems(secId){
+  try {
+    if (!window.WB || !WB.practiceBank || !WB.LS || !WB.LS.query) return Promise.resolve([]);
+    const pack = WB.LS.query.prepPack(secId, {});
+    const subject = pack.subject && pack.subject.code;
+    const needGuide = (pack.types || []).some(function (t) { return t.methodRefs && t.methodRefs.length; });
+    const entries = (pack.examples || []).map(function (x) { return { id: x.id, source: x.source }; });
+    function loadGuide(){
+      if (!needGuide || !subject || !WB.practiceBank.ensureBank || !WB.practiceBank.ensureIndex) return Promise.resolve([]);
+      return WB.practiceBank.ensureIndex(document).then(function () { return WB.practiceBank.ensureBank(document, 'guide', subject); }).then(function () {
+        const b = (window.WB_QUIZ_BANKS || {})['guide|' + subject];
+        return b ? (Array.isArray(b) ? b : (b.items || b.questions || [])) : [];
+      }).catch(function () { return []; });
+    }
+    const examples = entries.length && typeof WB.practiceBank.resolveItems === 'function'
+      ? WB.practiceBank.resolveItems(document, entries).catch(function () { return []; })
+      : Promise.resolve([]);
+    return Promise.all([examples, loadGuide()]).then(function (pair) { return (pair[0] || []).concat(pair[1] || []); });
+  } catch (e) { return Promise.resolve([]); }
+}
+function prepPrintMarkdown(){
+  if (!prepState.markdown) { toast('先打开一份备课包'); return; }
+  const old = document.getElementById('prepPrintHost');
+  if (old) old.remove();
+  const host = document.createElement('div');
+  host.id = 'prepPrintHost';
+  host.className = 'prep-print-host';
+  host.innerHTML = '<h1>' + esc(prepState.title || '备课包') + '</h1><pre>' + esc(prepState.markdown) + '</pre>';
+  document.body.appendChild(host);
+  document.body.classList.add('prep-printing');
+  const cleanup = function () {
+    document.body.classList.remove('prep-printing');
+    if (host.parentNode) host.parentNode.removeChild(host);
+    window.removeEventListener('afterprint', cleanup);
+  };
+  window.addEventListener('afterprint', cleanup);
+  setTimeout(function () { try { window.print(); } catch (e) { cleanup(); toast('当前环境不支持打印，请用「复制 Markdown」'); } }, 30);
+}
+function openPrepDrawer(secId, from){
+  if (!window.WB || !WB.LS || !WB.LS.query || !WB.LS.query.prepPackMarkdown) { toast('备课包暂时不可用'); return; }
+  const pack = WB.LS.query.prepPack(secId, {});
+  if (!pack || !pack.section) { toast('没有找到这一节'); return; }
+  const title = ((pack.section.no ? pack.section.no + ' ' : '') + (pack.section.title || secId)) + ' · 备课包';
+  openDrawer('<button class="close" data-action="close-drawer">关闭</button><div class="kicker">备课包</div><h2>' + esc(title) + '</h2><p class="footnote">正在从本地关系索引与题库分片拼装（不新编内容）…</p>');
+  prepLoadItems(secId).then(function (items) {
+    const res = WB.LS.query.prepPackMarkdown(secId, { quizItems: items || [] });
+    if (!res || !res.markdown) { toast('备课包生成失败'); return; }
+    prepState = { secId: secId, filename: res.filename || '备课包.md', markdown: res.markdown, title: title };
+    const loaded = (items || []).length;
+    openDrawer('<button class="close" data-action="close-drawer">关闭</button>' +
+      '<div class="kicker">备课包 · 给老师看 / 自己讲一遍</div><h2>' + esc(title) + '</h2>' +
+      '<p class="footnote">结构固定七段；卡的摘要取节点卡简报，题取已有题库（B 版 A 级优先），缺项如实写「本节暂无」。本次已载入题目详情 ' + loaded + ' 条。</p>' +
+      '<div class="prep-acts"><button type="button" class="btn small" data-action="prep-copy">复制 Markdown</button><button type="button" class="btn ghost small" data-action="prep-export">导出 .md</button><button type="button" class="btn ghost small" data-action="prep-print">打印</button></div>' +
+      '<pre class="prep-md" data-prep-md>' + esc(res.markdown) + '</pre>');
+    if (window.WB && WB.LearningMetrics && WB.LearningMetrics.record) WB.LearningMetrics.record('prep_open', { clicks: from === 'palette' ? 2 : 1, from: from || '' });
+  });
+}
 function handleAction(el){
   const action = el.dataset.action;
   if (action === 'close-drawer') return closeDrawer();
+  if (action === 'reload-page') { location.reload(); return; }
+  if (action === 'prep-open') { openPrepDrawer(el.dataset.sec || '', el.dataset.from || ''); return; }
+  if (action === 'prep-copy') {
+    if (!prepState.markdown) { toast('先打开一份备课包'); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(prepState.markdown).then(function () { toast('已复制备课包 Markdown'); }, function () { toast('复制失败，请改用「导出 .md」'); });
+    } else toast('当前环境不能直接复制，请改用「导出 .md」');
+    return;
+  }
+  if (action === 'prep-export') {
+    if (!prepState.markdown) { toast('先打开一份备课包'); return; }
+    prepDownload(prepState.filename, prepState.markdown);
+    toast('已导出 ' + prepState.filename);
+    return;
+  }
+  if (action === 'prep-print') { prepPrintMarkdown(); return; }
+  if (action === 'metrics-open') {
+    if (window.WB && WB.LearningMetrics && WB.LearningMetrics.openPanel) WB.LearningMetrics.openPanel();
+    else toast('指标报告尚未加载');
+    return;
+  }
+  if (action === 'metrics-toggle') {
+    if (window.WB && WB.LearningMetrics && WB.LearningMetrics.toggle) { WB.LearningMetrics.toggle(); }
+    return;
+  }
+  if (action === 'metrics-reset') {
+    if (window.WB && WB.LearningMetrics && WB.LearningMetrics.reset) { WB.LearningMetrics.reset(); if (WB.LearningMetrics.openPanel) WB.LearningMetrics.openPanel(); toast('已清空本机指标样本'); }
+    return;
+  }
+  if (action === 'metrics-export') {
+    if (!(window.WB && WB.LearningMetrics && WB.LearningMetrics.markdown)) { toast('指标报告尚未加载'); return; }
+    const m = WB.LearningMetrics.markdown({});
+    prepDownload(m.filename, m.markdown);
+    toast('已导出 ' + m.filename);
+    return;
+  }
+  if (action === 'metrics-copy') {
+    if (!(window.WB && WB.LearningMetrics && WB.LearningMetrics.markdown)) { toast('指标报告尚未加载'); return; }
+    const m = WB.LearningMetrics.markdown({});
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(m.markdown).then(function () { toast('已复制指标报告 Markdown'); }, function () { toast('复制失败，请改用「导出 .md」'); });
+    else toast('当前环境不能直接复制，请改用「导出 .md」');
+    return;
+  }
   if (action === 'ls-start') {
     if (!window.WB || !WB.LS) return;
     const res = WB.LS.command.startAction(el.dataset.id || '');
@@ -85,12 +294,16 @@ function handleAction(el){
   }
   if (action === 'ls-minutes') {
     if (!window.WB || !WB.LS) return;
-    WB.LS.command.setPrefs({ minutes: Number(el.dataset.value) || 25 }); render(); toast('可用时长：' + (el.dataset.value || 25) + ' 分钟');
+    const val = String(Number(el.dataset.value) || 25);
+    WB.LS.command.setPrefs({ minutes: Number(val) }); render(); toast('可用时长：' + val + ' 分钟');
+    requestAnimationFrame(function () { const b = document.querySelector('[data-action="ls-minutes"][data-value="' + val + '"]'); if (b) b.focus(); });
     return;
   }
   if (action === 'ls-energy') {
     if (!window.WB || !WB.LS) return;
-    WB.LS.command.setPrefs({ energy: el.dataset.value || 'mid' }); render(); toast('精力：' + ({ low: '低', mid: '一般', high: '好' }[el.dataset.value] || '一般'));
+    const val = el.dataset.value || 'mid';
+    WB.LS.command.setPrefs({ energy: val }); render(); toast('精力：' + ({ low: '低', mid: '一般', high: '好' }[val] || '一般'));
+    requestAnimationFrame(function () { const b = document.querySelector('[data-action="ls-energy"][data-value="' + val + '"]'); if (b) b.focus(); });
     return;
   }
   if (action === 'ls-shuffle') {
@@ -101,24 +314,49 @@ function handleAction(el){
   if (action === 'ls-dismiss') {
     if (!window.WB || !WB.LS) return;
     const st = WB.LS.store(); if (!st) return;
+    const id = el.dataset.id || '';
     const day = st.localDateStr();
     const prefs = st.readPrefs();
+    const ov = WB.LS.query.overview({});
+    const item = (ov.mainline || []).find(function (x) { return x.id === id; });
     const map = Object.assign({}, prefs.dismissed || {});
     const list = (map[day] || []).slice();
-    if (list.indexOf(el.dataset.id) < 0) list.push(el.dataset.id);
+    if (list.indexOf(id) < 0) list.push(id);
     map[day] = list.slice(-30);
-    st.savePrefs({ dismissed: map }); render(); toast('今天先移除这一块');
+    st.savePrefs({ dismissed: map }); render();
+    WBUndo.offer('今天先移除「' + (item ? item.title : '这一块') + '」', () => {
+      const cur = st.readPrefs();
+      const m2 = Object.assign({}, cur.dismissed || {});
+      const l2 = (m2[day] || []).filter(function (x) { return x !== id; });
+      if (l2.length) m2[day] = l2; else delete m2[day];
+      st.savePrefs({ dismissed: m2 }); render();
+    });
+    return;
+  }
+  if (action === 'ls-open-fold') {
+    const fold = el.dataset.fold || '';
+    const d = document.querySelector('.lp-details[data-fold="' + fold + '"]');
+    if (!d) { toast('这里暂时没有可展开的内容'); return; }
+    d.open = true;
+    const sum = d.querySelector('summary');
+    if (sum) sum.focus({ preventScroll: true });
+    d.scrollIntoView({ behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
     return;
   }
   if (action === 'ls-move') {
     if (!window.WB || !WB.LS) return;
     const ids = Array.from(document.querySelectorAll('[data-action-id]')).map(function (x) { return x.dataset.actionId; });
     const id = el.dataset.id || '';
+    const dir = String(Number(el.dataset.dir) || 0);
     const i = ids.indexOf(id);
-    const j = i + (Number(el.dataset.dir) || 0);
+    const j = i + Number(dir);
     if (i < 0 || j < 0 || j >= ids.length) return;
     const tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp;
     WB.LS.command.setPrefs({ mainOrder: ids }); render();
+    requestAnimationFrame(function () {
+      const btn = Array.from(document.querySelectorAll('[data-action="ls-move"]')).find(function (b) { return b.dataset.id === id && b.dataset.dir === dir; });
+      if (btn) btn.focus();
+    });
     return;
   }
   if (action === 'ls-quick-note') {
@@ -130,6 +368,7 @@ function handleAction(el){
     if (window.WB.quickNotes && WB.quickNotes.add) WB.quickNotes.add(text, 'ALL', 'point', []);
     if (input) input.value = '';
     render(); toast('已记到速记本');
+    requestAnimationFrame(function () { const n = document.getElementById('lsQuickNote'); if (n) n.focus(); });
     return;
   }
   if (action === 'ls-step') {
@@ -353,18 +592,6 @@ function handleAction(el){
     window.scrollTo({ top: 0, behavior: motionBehavior() });
     return;
   }
-  if (action === 'toggle-kn-browse') {
-    const tri = el.closest('.kn-tri');
-    const browse = tri && tri.querySelector('.kn-browse');
-    if (!browse) return;
-    const folded = browse.classList.toggle('is-nav-folded');
-    if (tri) tri.classList.toggle('is-nav-folded', folded);
-    el.textContent = folded ? '›' : '‹';
-    el.setAttribute('aria-expanded', String(!folded));
-    el.title = folded ? '展开目录' : '收起目录';
-    try { localStorage.setItem('sz-prefs-kn-browse-fold-v1', folded ? '1' : '0'); } catch (error) {}
-    return;
-  }
   if (action === 'open-map') {
     const code = el.dataset.code || '';
     const ci = el.dataset.ci, si = el.dataset.si;
@@ -467,11 +694,13 @@ function handleAction(el){
   if (action === 'qn-del') {
     const id = el.dataset.id || '';
     const notes = window.WB?.quickNotes ? window.WB.quickNotes.list() : [];
-    if (!notes.some(n => n.id === id)) return;
-    if (!confirm('删除这条速记？')) return;
-    window.WB.quickNotes.remove(id);
+    const note = notes.find(n => n.id === id);
+    if (!note || !window.WB.quickNotes.remove(id, true)) return;
     render();
-    toast('已删除速记');
+    WBUndo.offer('已删除速记', () => {
+      if (window.WB.quickNotes.restore) window.WB.quickNotes.restore(note);
+      render();
+    }, () => { if (window.WB.quickNotes.purgeFiles) window.WB.quickNotes.purgeFiles(note.attachments); });
     return;
   }
   if (action === 'qn-copy') {
@@ -585,8 +814,13 @@ function handleAction(el){
   if (action === 'plan-del') {
     const id = el.dataset.id || '';
     if (!window.WB?.dayPlan) return;
-    if (!confirm('删除这节安排？')) return;
-    if (window.WB.dayPlan.remove(id)) { render(); toast('已删除这节安排'); }
+    const plan = (window.WB.dayPlan.list?.() || []).find(x => x.id === id);
+    if (!plan || !window.WB.dayPlan.remove(id)) return;
+    render();
+    WBUndo.offer('已删除这节安排', () => {
+      if (window.WB.dayPlan.restore) window.WB.dayPlan.restore(plan);
+      render();
+    });
     return;
   }
   if (action === 'review-remember' || action === 'review-forget') { const remembered = action === 'review-remember'; if (window.WB && WB.LS && WB.LS.events) { try { WB.LS.events.append({ kind: 'card_recall', refs: { cardId: el.dataset.id }, value: { result: remembered ? 'remembered' : 'forgot' } }); } catch (e) {} } reviewCard(el.dataset.id, remembered); return; }
@@ -657,31 +891,18 @@ function handleAction(el){
     return;
   }
   if (action === 'delete-task') {
-    const t = state.tasks.find(x => x.id === el.dataset.id);
-    if (!t) return;
-    if (!confirm('删除「' + t.title + '」？')) return;
-    state.tasks = state.tasks.filter(x => x.id !== t.id);
-    saveTasks(); render(); toast('已删除');
+    const idx = state.tasks.findIndex(x => x.id === el.dataset.id);
+    if (idx < 0) return;
+    const t = state.tasks[idx];
+    state.tasks.splice(idx, 1);
+    saveTasks(); render();
+    WBUndo.offer('已删除任务「' + t.title + '」', () => {
+      if (!state.tasks.some(x => x.id === t.id)) { state.tasks.splice(Math.min(idx, state.tasks.length), 0, t); saveTasks(); render(); }
+    });
     return;
   }
-  if (action === 'focus-next') {
-    if (window.WB && WB.LS && WB.LS.query) {
-      var lsNext = WB.LS.query.nextActions({ limit: 4, swap: true });
-      if (lsNext && lsNext.length) {
-        var lsRes = WB.LS.command.startBlock(lsNext[0]);
-        if (lsRes.ok) { closeDrawer(); navigate('lesson'); toast((lsRes.resumed ? '继续：' : '开始：') + lsRes.block.title); return; }
-      }
-    }
-    const day = wbTodayKey(), t = state.tasks.find(x => !x.done && wbTaskDay(x) === day);
-    if (!t) return toast(state.tasks.some(x => wbTaskDay(x) === day) ? '今日已收口' : '先加一项任务');
-    if (t.method) { openMethod(t.method, t.id); return; }
-    if (t.cardId) { closeDrawer(); openCardPage(t.cardId); return; }
-    if (t.boardId) { closeDrawer(); openBoardPage(t.boardId); return; }
-    if (t.subject && t.subject !== 'ALL') { openSubject(t.subject); return; }
-    openTaskEditor(t);
-    toast('先补一个关联，之后点开始就能直达');
-    return;
-  }
+  if (action === 'next-best') { runNextBest(); return; }
+  if (action === 'focus-next') { runNextBest(); return; }
   if (action === 'resume-last') {
     const R = window.WB && window.WB.router;
     const last = R && R.last ? R.last() : null;
@@ -856,11 +1077,6 @@ function handleAction(el){
   if (action === 'rail-toggle') { const n = el.dataset.node; const cur = el.closest('.rail-node'); const open = cur ? !cur.classList.contains('is-open') : true; setRailOpen(n, open); return; }
   if (action === 'open-tool') return openTool(el.dataset.id);
   if (action === 'open-logic-full') return openLogicFull();
-  if (action === 'toggle-tool-groups') {
-    const open = el.dataset.open === '1';
-    document.querySelectorAll('.tool-group-stack > details.tool-group').forEach(d => { d.open = open; });
-    return;
-  }
   if (action === 'toggle-logic-tree') {
     const open = el.dataset.open === '1';
     const scope = el.closest('.logic-card, .logic-four, .logic-embed') || document;
@@ -915,13 +1131,6 @@ function handleAction(el){
   if (action === 'open-subview') { openSubjectView(el.dataset.code || 'SX', el.dataset.view || 'concept'); return; }
   if (action === 'sv-more') { svMore(el.dataset.group || ''); return; }
   if (action === 'close-tool-embed') { state.toolInline = null; render(); return; }
-  if (action === 'copy-toolbox') {
-    const p = toolboxBase();
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(p).then(()=>toast('巧传成范路径已复制')).catch(()=>toast(p));
-    } else toast(p);
-    return;
-  }
   if (action === 'taxonomy-mode') { state.subjectMode = el.dataset.mode === 'textbook' ? 'textbook' : 'knowledge'; if (state.subjectMode === 'textbook') state.onlyCompulsory = false; render(); return; }
   if (action === 'open-taxon-cards') { openTaxonCards(el.dataset.code, el.dataset.book, el.dataset.ch, el.dataset.sec || ''); return; }
   if (action === 'open-taxon-entries') { openTaxonEntries(el.dataset.code, el.dataset.book, el.dataset.ch, el.dataset.sec || ''); return; }
@@ -935,4 +1144,5 @@ function handleAction(el){
   if (window.console && console.warn) console.warn('[action] 未接上', dead, el);
   if (typeof toast === 'function') toast('这个按钮还没接上：' + dead);
 }
+(window.WB = window.WB || {}).nextBest = { run: runNextBest, peek: nextBestSummary };
 

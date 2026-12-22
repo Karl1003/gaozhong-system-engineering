@@ -88,6 +88,7 @@
         if (s.due) acts += '<span class="pill amber">到期 ' + s.due + '</span>';
         acts += '<span class="pill ' + statePillClass(s.label) + '">' + esc(s.label) + '</span>';
         if (s.topType) acts += '<button type="button" class="btn ghost small" data-action="exam-practice" data-sec="' + esc(s.id) + '" data-type="' + esc(s.topType.id) + '">练题型</button>';
+        acts += '<button type="button" class="btn ghost small" data-action="prep-open" data-sec="' + esc(s.id) + '" data-from="exam" title="这一节的备课包">备</button>';
         acts += '<button type="button" class="btn ' + (s.state === '未学' ? 'ghost' : '') + ' small" data-action="ls-start-sec" data-sec="' + esc(s.id) + '" data-mode="' + (s.state === '未学' ? 'preview' : 'lesson') + '">' + (s.state === '未学' ? '预习' : '继续') + ' →</button>';
         return '<div class="exam-sec-row"><div class="exam-sec-main"><b>' + esc(s.title) + '</b><small>' + esc(s.chapterTitle || '') + ' · 过关 ' + s.passed + '/' + s.nodeCount + ' 节点' + (s.typeCount ? ' · 题型 ' + s.typePassed + '/' + s.typeCount : '') + '</small></div>' +
           '<div class="exam-sec-acts">' + acts + '</div></div>';

@@ -18,7 +18,7 @@
     }).join('');
     return '<div class="card ls-sec-head"><div><span class="kicker">' + esc((pack.subject && pack.subject.name) || '') + ' · ' + esc(pack.chapter && pack.chapter.title || '') + '</span><h2>' + esc(pack.section.title || secId) + '</h2>' +
       '<p class="footnote">' + ((pack.nodes || []).length) + ' 个节点' + (st && st.typeCount ? ' · 题型 ' + st.typePassed + '/' + st.typeCount + ' 已过关' : '') + ' · 状态 ' + esc(st ? st.label : '未学') + (pack.up && pack.up.length ? ' · 前置：' + esc(pack.up.join('、')) : '') + '</p></div>' +
-      '<div class="ls-sec-acts"><button class="btn ghost small" data-action="open-kn-sec" data-code="' + esc(refs.subject || '') + '" data-ci="' + (refs.ci == null ? 0 : refs.ci) + '" data-si="' + (refs.si == null ? 0 : refs.si) + '">打开这一节</button></div>' +
+      '<div class="ls-sec-acts"><button class="btn ghost small" data-action="prep-open" data-sec="' + esc(secId) + '" data-from="lesson">备课包</button><button class="btn ghost small" data-action="open-kn-sec" data-code="' + esc(refs.subject || '') + '" data-ci="' + (refs.ci == null ? 0 : refs.ci) + '" data-si="' + (refs.si == null ? 0 : refs.si) + '">打开这一节</button></div>' +
       (cards ? '<div class="ls-card-links"><span class="kicker">相关卡</span>' + cards + '</div>' : '') + '</div>';
   }
   function renderOrient(block, ctx) {

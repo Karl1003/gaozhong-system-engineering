@@ -52,6 +52,11 @@ function loadRecite(){
 function saveRecite(){ try { localStorage.setItem(RECITE_KEY, JSON.stringify(state.recite)); } catch(e){} }
 function reciteKeyOf(t){ return encodeURIComponent(t.title || ''); }
 function reciteOf(t){ return state.recite[reciteKeyOf(t)] || null; }
+function reciteSubjectOf(title){
+  const list = (window.WB_TEMPLATES && window.WB_TEMPLATES.list) || [];
+  const hit = list.find(x => x && x.title === title);
+  return (hit && hit.s) || 'YW';
+}
 function reciteMark(t){
   const k = reciteKeyOf(t);
   const old = state.recite[k] || { n: 0, due: '', seen: '' };
@@ -59,6 +64,11 @@ function reciteMark(t){
   const days = RECITE_INTERVALS[Math.min(n, RECITE_INTERVALS.length) - 1];
   state.recite[k] = { n, due: shiftDate(localDateStr(), days), seen: localDateStr() };
   saveRecite();
+  try {
+    if (window.WB && WB.LearningStore && typeof WB.LearningStore.append === 'function') {
+      WB.LearningStore.append({ kind: 'recite_done', refs: { subject: reciteSubjectOf(t.title || ''), sec: 'recite', title: t.title || '', reciteKey: k }, value: { n, days, due: state.recite[k].due } });
+    }
+  } catch (e) {}
   toast(`已记一篇，${days} 天后再背：${t.title}`);
   render();
 }

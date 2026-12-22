@@ -72,9 +72,10 @@
     return null;
   }
   function deriveIndex(ctx) {
-    var idx = { node: {}, nodeQuiz: {}, nodeCard: {}, quiz: [], quizLatest: {}, quizByQid: {}, errTag: {}, card: {}, secBlocks: {}, secEvents: {}, errors: null, due: null };
+    var idx = { node: {}, nodeQuiz: {}, nodeCard: {}, quiz: [], quizLatest: {}, quizByQid: {}, errTag: {}, card: {}, secBlocks: {}, secEvents: {}, errors: null, due: null, recite: [] };
     ctx.events.forEach(function (ev) {
       var refs = ev.refs || {};
+      if (ev.kind === 'recite_done') idx.recite.push(ev);
       if (ev.kind === 'block_step' && refs.nodeId) {
         var v = ev.value || {};
         var state = v.state || v.result || '';
@@ -556,6 +557,13 @@
         lines.push('- 暂无错题证据');
       }
       lines.push('');
+      if (sub.code === 'YW' || sub.code === 'YY') {
+        var rvSub = reciteEvidence(ctx).titlesOf(sub.code);
+        lines.push('### 必背篇目（背诵证据）');
+        if (rvSub.length) rvSub.slice(0, 12).forEach(function (t) { lines.push('- ' + t.title + '：已背 ' + t.count + ' 次，最近 ' + (t.last || '—')); });
+        else lines.push('- 暂无背诵证据（在必背页点「已背」后写入 recite_done）');
+        lines.push('');
+      }
       lines.push('### 公式与要点（只取本节节点与已关联卡片）');
       var pointCount = 0;
       var skipped = sub.sections.filter(function (s) { return s.state === '已过关'; });
@@ -695,9 +703,33 @@
       targetRefs: { questionIds: top.map(function (e) { return e.questionId; }), subject: top[0].subjectCode || '' }, priority: 30
     };
   }
-  function reciteAction(ctx) {
+  function reciteEvidence(ctx) {
+    var list = toArray(ctx.events).filter(function (e) { return e && e.kind === 'recite_done'; });
+    var today = dateStr(ctx.now);
+    var byTitle = {};
+    list.forEach(function (e) {
+      var r = e.refs || {};
+      var title = String(r.title || '');
+      if (!title) return;
+      var d = e.ts ? dateStr(new Date(e.ts)) : '';
+      var cur = byTitle[title];
+      if (!cur) byTitle[title] = { title: title, subject: r.subject || 'YW', last: d, count: 1 };
+      else { cur.count += 1; if (d >= cur.last) cur.last = d; }
+    });
+    var titles = Object.keys(byTitle).map(function (k) { return byTitle[k]; }).sort(function (a, b) { return String(b.last).localeCompare(String(a.last)); });
     return {
-      id: 'recite:today', kind: 'recite', title: '背 1 段', reason: '低门槛进入语言记忆，5 分钟就能收口', minutes: 10,
+      total: list.length,
+      today: list.filter(function (e) { return e.ts && dateStr(new Date(e.ts)) === today; }).length,
+      titles: titles,
+      titlesOf: function (code) { return titles.filter(function (t) { return t.subject === code; }); }
+    };
+  }
+  function reciteAction(ctx) {
+    var rv = reciteEvidence(ctx);
+    var title = rv.today ? '再背 1 段' : '背 1 段';
+    var reason = rv.today ? ('今天已背 ' + rv.today + ' 次，再背一段就巩固') : (rv.total ? ('已有 ' + rv.total + ' 次背诵证据，今天还没背') : '低门槛进入语言记忆，5 分钟就能收口');
+    return {
+      id: 'recite:today', kind: 'recite', title: title, reason: reason, minutes: 10,
       primaryLabel: '去背一段', steps: [{ id: 'pick', title: '选一段必背', minutes: 2 }, { id: 'recite', title: '读背 3 遍', minutes: 6 }, { id: 'close', title: '收口', minutes: 2 }],
       targetRefs: { subject: 'YW', sec: 'recite' }, priority: 45
     };
@@ -968,7 +1000,7 @@
     findSectionByText: findSectionByText, matchCardSection: matchCardSection,
     nextActions: nextActions, overview: overview, summary: summary,
     subjectState: subjectState, sectionState: sectionState, dueQueue: dueQueue,
-    errorQueue: errorQueue, prepPack: prepPack, quickAction: quickAction,
+    errorQueue: errorQueue, prepPack: prepPack, quickAction: quickAction, reciteEvidence: reciteEvidence,
     examState: examState, examChecklist: examChecklist, examPaper: examPaper,
     sectionAction: sectionAction
   };

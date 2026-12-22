@@ -2,14 +2,28 @@
   "schema": "learning/question-map/v1",
   "note": "由 scripts/build-relations.mjs 确定性生成，勿手改；人工覆盖请改 content/learning/types.json。",
   "counts": {
-    "mapped": 213,
+    "mapped": 815,
     "byLevel": {
-      "A": 201,
+      "A": 800,
       "B": 12,
-      "C": 0
+      "C": 3
     },
-    "unmapped": 19,
+    "unmapped": 75,
     "bySection": {
+      "HX-1-1": 3,
+      "HX-1-2": 9,
+      "HX-1-3": 4,
+      "HX-2-1": 6,
+      "HX-2-2": 8,
+      "HX-2-3": 4,
+      "HX-3-1": 17,
+      "HX-3-2": 0,
+      "HX-4-1": 11,
+      "HX-4-2": 10,
+      "HX-4-3": 0,
+      "SW-1-2": 5,
+      "SW-5-1": 1,
+      "SW-5-4": 2,
       "SX-1-1": 14,
       "SX-1-2": 16,
       "SX-1-3": 32,
@@ -17,12 +31,846 @@
       "SX-1-5": 30,
       "SX-2-1": 14,
       "SX-2-2": 22,
-      "SX-2-3": 30,
+      "SX-2-3": 37,
+      "SX-3-1": 33,
+      "SX-3-2": 43,
+      "SX-3-3": 16,
+      "SX-3-4": 10,
       "SX-4-1": 20,
-      "SX-4-2": 22
+      "SX-4-2": 23,
+      "SX-4-3": 31,
+      "SX-4-4": 38,
+      "SX-4-5": 44,
+      "SX-5-1": 34,
+      "SX-5-2": 47,
+      "SX-5-3": 17,
+      "SX-5-4": 64,
+      "SX-5-5": 53,
+      "SX-5-6": 15,
+      "SX-5-7": 6,
+      "SX-6-1": 0,
+      "WL-1-1": 3,
+      "WL-1-2": 4,
+      "WL-1-3": 1,
+      "WL-1-4": 5,
+      "WL-2-1": 2,
+      "WL-2-2": 4,
+      "WL-2-3": 6,
+      "WL-2-4": 2,
+      "WL-3-1": 5,
+      "WL-3-2": 4,
+      "WL-3-3": 4,
+      "WL-3-4": 7,
+      "WL-3-5": 2,
+      "WL-4-1": 3,
+      "WL-4-2": 2,
+      "WL-4-3": 3,
+      "WL-4-4": 1,
+      "WL-4-5": 5,
+      "WL-4-6": 0
     }
   },
   "entries": [
+    {
+      "id": "TEXTBOOK-HX-175",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-1-1",
+      "typeId": "HX-1-1-T1",
+      "level": "A",
+      "reason": "人工覆盖：四组物质分类（误标氧化还原反应）；题型「物质分类方法（树状与交叉）」",
+      "knowledge": "第三节 氧化还原反应"
+    },
+    {
+      "id": "TEXTBOOK-HX-180",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-1-1",
+      "typeId": "HX-1-1-T1",
+      "level": "A",
+      "reason": "人工覆盖：化合物单质混合物排序（误标氧化还原反应）；题型「物质分类方法（树状与交叉）」",
+      "knowledge": "第三节 氧化还原反应"
+    },
+    {
+      "id": "TEXTBOOK-HX-166",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-1-1",
+      "typeId": "HX-1-1-T3",
+      "level": "A",
+      "reason": "textbook「第一节 物质的分类及转化」→ HX-1-1（节标题直接命中）；题型「酸碱盐性质与物质转化」（关键词 转化）",
+      "knowledge": "第一节 物质的分类及转化"
+    },
+    {
+      "id": "TEXTBOOK-HX-167",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-1-2",
+      "typeId": "HX-1-2-T1",
+      "level": "A",
+      "reason": "textbook「第二节 离子反应」→ HX-1-2（节标题直接命中）；题型「电解质与电离」（关键词 电解质）",
+      "knowledge": "第二节 离子反应"
+    },
+    {
+      "id": "TEXTBOOK-HX-168",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-1-2",
+      "typeId": "HX-1-2-T1",
+      "level": "A",
+      "reason": "textbook「第二节 离子反应」→ HX-1-2（节标题直接命中）；题型「电解质与电离」（关键词 电解质）",
+      "knowledge": "第二节 离子反应"
+    },
+    {
+      "id": "TEXTBOOK-HX-171",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-1-2",
+      "typeId": "HX-1-2-T1",
+      "level": "A",
+      "reason": "textbook「第二节 离子反应」→ HX-1-2（节标题直接命中）；题型「电解质与电离」（关键词 电离）",
+      "knowledge": "第二节 离子反应"
+    },
+    {
+      "id": "TEXTBOOK-HX-181",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-1-2",
+      "typeId": "HX-1-2-T2",
+      "level": "A",
+      "reason": "人工覆盖：离子方程式正误（误标氧化还原反应）；题型「离子方程式书写与正误」",
+      "knowledge": "第三节 氧化还原反应"
+    },
+    {
+      "id": "TEXTBOOK-HX-169",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-1-2",
+      "typeId": "HX-1-2-T3",
+      "level": "A",
+      "reason": "textbook「第二节 离子反应」→ HX-1-2（节标题直接命中）；题型「离子共存判断」（关键词 离子）",
+      "knowledge": "第二节 离子反应"
+    },
+    {
+      "id": "TEXTBOOK-HX-170",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-1-2",
+      "typeId": "HX-1-2-T3",
+      "level": "A",
+      "reason": "textbook「第二节 离子反应」→ HX-1-2（节标题直接命中）；题型「离子共存判断」（关键词 共存）",
+      "knowledge": "第二节 离子反应"
+    },
+    {
+      "id": "TEXTBOOK-HX-172",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-1-2",
+      "typeId": "HX-1-2-T3",
+      "level": "A",
+      "reason": "textbook「第二节 离子反应」→ HX-1-2（节标题直接命中）；题型「离子共存判断」（关键词 离子）",
+      "knowledge": "第二节 离子反应"
+    },
+    {
+      "id": "TEXTBOOK-HX-173",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-1-2",
+      "typeId": "HX-1-2-T3",
+      "level": "A",
+      "reason": "textbook「第二节 离子反应」→ HX-1-2（节标题直接命中）；题型「离子共存判断」（关键词 离子）",
+      "knowledge": "第二节 离子反应"
+    },
+    {
+      "id": "TEXTBOOK-HX-174",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-1-2",
+      "typeId": "HX-1-2-T3",
+      "level": "A",
+      "reason": "textbook「第二节 离子反应」→ HX-1-2（节标题直接命中）；题型「离子共存判断」（关键词 离子）",
+      "knowledge": "第二节 离子反应"
+    },
+    {
+      "id": "TEXTBOOK-HX-176",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-1-3",
+      "typeId": "HX-1-3-T2",
+      "level": "A",
+      "reason": "textbook「第三节 氧化还原反应」→ HX-1-3（节标题直接命中）；题型「氧化剂、还原剂与电子转移」（关键词 氧化性）",
+      "knowledge": "第三节 氧化还原反应"
+    },
+    {
+      "id": "TEXTBOOK-HX-177",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-1-3",
+      "typeId": "HX-1-3-T2",
+      "level": "A",
+      "reason": "textbook「第三节 氧化还原反应」→ HX-1-3（节标题直接命中）；题型「氧化剂、还原剂与电子转移」（关键词 氧化剂）",
+      "knowledge": "第三节 氧化还原反应"
+    },
+    {
+      "id": "TEXTBOOK-HX-178",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-1-3",
+      "typeId": "HX-1-3-T2",
+      "level": "A",
+      "reason": "textbook「第三节 氧化还原反应」→ HX-1-3（节标题直接命中）；题型「氧化剂、还原剂与电子转移」（关键词 氧化剂）",
+      "knowledge": "第三节 氧化还原反应"
+    },
+    {
+      "id": "TEXTBOOK-HX-179",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-1-3",
+      "typeId": "HX-1-3-T2",
+      "level": "A",
+      "reason": "textbook「第三节 氧化还原反应」→ HX-1-3（节标题直接命中）；题型「氧化剂、还原剂与电子转移」（关键词 还原剂）",
+      "knowledge": "第三节 氧化还原反应"
+    },
+    {
+      "id": "TEXTBOOK-HX-182",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-2-1",
+      "typeId": "HX-2-1-T1",
+      "level": "A",
+      "reason": "textbook「第一节 钠及其化合物」→ HX-2-1（节标题直接命中）；题型「钠的性质与保存」（默认归型）",
+      "knowledge": "第一节 钠及其化合物"
+    },
+    {
+      "id": "TEXTBOOK-HX-184",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-2-1",
+      "typeId": "HX-2-1-T1",
+      "level": "A",
+      "reason": "textbook「第一节 钠及其化合物」→ HX-2-1（节标题直接命中）；题型「钠的性质与保存」（关键词 钠）",
+      "knowledge": "第一节 钠及其化合物"
+    },
+    {
+      "id": "TEXTBOOK-HX-185",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-2-1",
+      "typeId": "HX-2-1-T1",
+      "level": "A",
+      "reason": "textbook「第一节 钠及其化合物」→ HX-2-1（节标题直接命中）；题型「钠的性质与保存」（关键词 变质）",
+      "knowledge": "第一节 钠及其化合物"
+    },
+    {
+      "id": "TEXTBOOK-HX-183",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-2-1",
+      "typeId": "HX-2-1-T2",
+      "level": "A",
+      "reason": "textbook「第一节 钠及其化合物」→ HX-2-1（节标题直接命中）；题型「过氧化钠与焰色试验」（关键词 呼吸面具）",
+      "knowledge": "第一节 钠及其化合物"
+    },
+    {
+      "id": "TEXTBOOK-HX-186",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-2-1",
+      "typeId": "HX-2-1-T3",
+      "level": "A",
+      "reason": "textbook「第一节 钠及其化合物」→ HX-2-1（节标题直接命中）；题型「碳酸钠与碳酸氢钠的性质与除杂」（关键词 混合物）",
+      "knowledge": "第一节 钠及其化合物"
+    },
+    {
+      "id": "TEXTBOOK-HX-187",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-2-1",
+      "typeId": "HX-2-1-T3",
+      "level": "A",
+      "reason": "textbook「第一节 钠及其化合物」→ HX-2-1（节标题直接命中）；题型「碳酸钠与碳酸氢钠的性质与除杂」（关键词 探究）",
+      "knowledge": "第一节 钠及其化合物"
+    },
+    {
+      "id": "TEXTBOOK-HX-189",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-2-2",
+      "typeId": "HX-2-2-T1",
+      "level": "A",
+      "reason": "textbook「第二节 氯及其化合物」→ HX-2-2（节标题直接命中）；题型「氯气性质（与金属、非金属、水反应）」（关键词 燃烧）",
+      "knowledge": "第二节 氯及其化合物"
+    },
+    {
+      "id": "TEXTBOOK-HX-192",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-2-2",
+      "typeId": "HX-2-2-T1",
+      "level": "A",
+      "reason": "textbook「第二节 氯及其化合物」→ HX-2-2（节标题直接命中）；题型「氯气性质（与金属、非金属、水反应）」（默认归型）",
+      "knowledge": "第二节 氯及其化合物"
+    },
+    {
+      "id": "TEXTBOOK-HX-194",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-2-2",
+      "typeId": "HX-2-2-T1",
+      "level": "A",
+      "reason": "人工覆盖：单质直接化合产物（误标物质的量）；题型「氯气性质（与金属、非金属、水反应）」",
+      "knowledge": "第三节 物质的量"
+    },
+    {
+      "id": "TEXTBOOK-HX-199",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-2-2",
+      "typeId": "HX-2-2-T1",
+      "level": "A",
+      "reason": "人工覆盖：元素推断：H2 在 Cl2 中燃烧（误标物质的量）；题型「氯气性质（与金属、非金属、水反应）」",
+      "knowledge": "第三节 物质的量"
+    },
+    {
+      "id": "TEXTBOOK-HX-188",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-2-2",
+      "typeId": "HX-2-2-T2",
+      "level": "A",
+      "reason": "textbook「第二节 氯及其化合物」→ HX-2-2（节标题直接命中）；题型「氯水、漂白液与漂白粉」（关键词 漂白粉）",
+      "knowledge": "第二节 氯及其化合物"
+    },
+    {
+      "id": "TEXTBOOK-HX-190",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-2-2",
+      "typeId": "HX-2-2-T2",
+      "level": "A",
+      "reason": "textbook「第二节 氯及其化合物」→ HX-2-2（节标题直接命中）；题型「氯水、漂白液与漂白粉」（关键词 干燥）",
+      "knowledge": "第二节 氯及其化合物"
+    },
+    {
+      "id": "TEXTBOOK-HX-193",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-2-2",
+      "typeId": "HX-2-2-T2",
+      "level": "A",
+      "reason": "人工覆盖：氯水与漂白粉成分（误标物质的量）；题型「氯水、漂白液与漂白粉」",
+      "knowledge": "第三节 物质的量"
+    },
+    {
+      "id": "TEXTBOOK-HX-191",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-2-2",
+      "typeId": "HX-2-2-T3",
+      "level": "A",
+      "reason": "textbook「第二节 氯及其化合物」→ HX-2-2（节标题直接命中）；题型「氯离子检验与氯气实验室制法」（关键词 检验）",
+      "knowledge": "第二节 氯及其化合物"
+    },
+    {
+      "id": "TEXTBOOK-HX-198",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-2-3",
+      "typeId": "HX-2-3-T2",
+      "level": "A",
+      "reason": "textbook「第三节 物质的量」→ HX-2-3（节标题直接命中）；题型「摩尔质量与气体摩尔体积」（关键词 标准状况）",
+      "knowledge": "第三节 物质的量"
+    },
+    {
+      "id": "TEXTBOOK-HX-195",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-2-3",
+      "typeId": "HX-2-3-T3",
+      "level": "A",
+      "reason": "textbook「第三节 物质的量」→ HX-2-3（节标题直接命中）；题型「物质的量浓度与溶液配制」（关键词 物质的量浓度）",
+      "knowledge": "第三节 物质的量"
+    },
+    {
+      "id": "TEXTBOOK-HX-196",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-2-3",
+      "typeId": "HX-2-3-T3",
+      "level": "A",
+      "reason": "textbook「第三节 物质的量」→ HX-2-3（节标题直接命中）；题型「物质的量浓度与溶液配制」（关键词 物质的量浓度）",
+      "knowledge": "第三节 物质的量"
+    },
+    {
+      "id": "TEXTBOOK-HX-197",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-2-3",
+      "typeId": "HX-2-3-T3",
+      "level": "A",
+      "reason": "textbook「第三节 物质的量」→ HX-2-3（节标题直接命中）；题型「物质的量浓度与溶液配制」（关键词 溶液）",
+      "knowledge": "第三节 物质的量"
+    },
+    {
+      "id": "TEXTBOOK-HX-200",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-3-1",
+      "typeId": "HX-3-1-T1",
+      "level": "A",
+      "reason": "textbook「第一节 铁及其化合物」→ HX-3-1（节标题直接命中）；题型「铁的单质与氧化物」（关键词 铁）",
+      "knowledge": "第一节 铁及其化合物"
+    },
+    {
+      "id": "TEXTBOOK-HX-202",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-3-1",
+      "typeId": "HX-3-1-T1",
+      "level": "A",
+      "reason": "textbook「第一节 铁及其化合物」→ HX-3-1（节标题直接命中）；题型「铁的单质与氧化物」（关键词 铁）",
+      "knowledge": "第一节 铁及其化合物"
+    },
+    {
+      "id": "TEXTBOOK-HX-206",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-3-1",
+      "typeId": "HX-3-1-T1",
+      "level": "A",
+      "reason": "人工覆盖：铁及其化合物习题（误标第二节 金属材料）；题型「铁的单质与氧化物」",
+      "knowledge": "第二节 金属材料"
+    },
+    {
+      "id": "TEXTBOOK-HX-212",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-3-1",
+      "typeId": "HX-3-1-T1",
+      "level": "A",
+      "reason": "人工覆盖：铁及其化合物习题（误标第二节 金属材料）；题型「铁的单质与氧化物」",
+      "knowledge": "第二节 金属材料"
+    },
+    {
+      "id": "TEXTBOOK-HX-213",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-3-1",
+      "typeId": "HX-3-1-T1",
+      "level": "A",
+      "reason": "人工覆盖：铁及其化合物习题（误标第二节 金属材料）；题型「铁的单质与氧化物」",
+      "knowledge": "第二节 金属材料"
+    },
+    {
+      "id": "TEXTBOOK-HX-203",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-3-1",
+      "typeId": "HX-3-1-T2",
+      "level": "A",
+      "reason": "textbook「第一节 铁及其化合物」→ HX-3-1（节标题直接命中）；题型「铁的氢氧化物与 Fe3+/Fe2+ 转化」（关键词 离子方程式）",
+      "knowledge": "第一节 铁及其化合物"
+    },
+    {
+      "id": "TEXTBOOK-HX-204",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-3-1",
+      "typeId": "HX-3-1-T2",
+      "level": "A",
+      "reason": "textbook「第一节 铁及其化合物」→ HX-3-1（节标题直接命中）；题型「铁的氢氧化物与 Fe3+/Fe2+ 转化」（关键词 氧化性）",
+      "knowledge": "第一节 铁及其化合物"
+    },
+    {
+      "id": "TEXTBOOK-HX-205",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-3-1",
+      "typeId": "HX-3-1-T2",
+      "level": "A",
+      "reason": "textbook「第一节 铁及其化合物」→ HX-3-1（节标题直接命中）；题型「铁的氢氧化物与 Fe3+/Fe2+ 转化」（关键词 转化）",
+      "knowledge": "第一节 铁及其化合物"
+    },
+    {
+      "id": "TEXTBOOK-HX-207",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-3-1",
+      "typeId": "HX-3-1-T2",
+      "level": "A",
+      "reason": "人工覆盖：铁及其化合物习题（误标第二节 金属材料）；题型「铁的氢氧化物与 Fe3+/Fe2+ 转化」",
+      "knowledge": "第二节 金属材料"
+    },
+    {
+      "id": "TEXTBOOK-HX-208",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-3-1",
+      "typeId": "HX-3-1-T2",
+      "level": "A",
+      "reason": "人工覆盖：铁及其化合物习题（误标第二节 金属材料）；题型「铁的氢氧化物与 Fe3+/Fe2+ 转化」",
+      "knowledge": "第二节 金属材料"
+    },
+    {
+      "id": "TEXTBOOK-HX-210",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-3-1",
+      "typeId": "HX-3-1-T2",
+      "level": "A",
+      "reason": "人工覆盖：铁及其化合物习题（误标第二节 金属材料）；题型「铁的氢氧化物与 Fe3+/Fe2+ 转化」",
+      "knowledge": "第二节 金属材料"
+    },
+    {
+      "id": "TEXTBOOK-HX-201",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-3-1",
+      "typeId": "HX-3-1-T3",
+      "level": "A",
+      "reason": "textbook「第一节 铁及其化合物」→ HX-3-1（节标题直接命中）；题型「铁盐、亚铁盐与 Fe3+ 检验」（关键词 除杂）",
+      "knowledge": "第一节 铁及其化合物"
+    },
+    {
+      "id": "TEXTBOOK-HX-209",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-3-1",
+      "typeId": "HX-3-1-T3",
+      "level": "A",
+      "reason": "人工覆盖：铁及其化合物习题（误标第二节 金属材料）；题型「铁盐、亚铁盐与 Fe3+ 检验」",
+      "knowledge": "第二节 金属材料"
+    },
+    {
+      "id": "TEXTBOOK-HX-211",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-3-1",
+      "typeId": "HX-3-1-T3",
+      "level": "A",
+      "reason": "人工覆盖：铁及其化合物习题（误标第二节 金属材料）；题型「铁盐、亚铁盐与 Fe3+ 检验」",
+      "knowledge": "第二节 金属材料"
+    },
+    {
+      "id": "TEXTBOOK-HX-214",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-3-1",
+      "typeId": "HX-3-1-T3",
+      "level": "A",
+      "reason": "人工覆盖：铁及其化合物习题（误标第二节 金属材料）；题型「铁盐、亚铁盐与 Fe3+ 检验」",
+      "knowledge": "第二节 金属材料"
+    },
+    {
+      "id": "TEXTBOOK-HX-215",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-3-1",
+      "typeId": "HX-3-1-T3",
+      "level": "A",
+      "reason": "人工覆盖：铁及其化合物习题（误标第二节 金属材料）；题型「铁盐、亚铁盐与 Fe3+ 检验」",
+      "knowledge": "第二节 金属材料"
+    },
+    {
+      "id": "TEXTBOOK-HX-216",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-3-1",
+      "typeId": "HX-3-1-T3",
+      "level": "A",
+      "reason": "人工覆盖：工业废水 FeSO4 与 Cu2+ 回收（误标金属材料）；题型「铁盐、亚铁盐与 Fe3+ 检验」",
+      "knowledge": "第二节 金属材料"
+    },
+    {
+      "id": "TEXTBOOK-HX-217",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-4-1",
+      "typeId": "HX-4-1-T1",
+      "level": "A",
+      "reason": "textbook「第一节 原子结构与元素周期表」→ HX-4-1（节标题直接命中）；题型「原子结构与核素、同位素」（关键词 质子）",
+      "knowledge": "第一节 原子结构与元素周期表"
+    },
+    {
+      "id": "TEXTBOOK-HX-218",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-4-1",
+      "typeId": "HX-4-1-T1",
+      "level": "A",
+      "reason": "textbook「第一节 原子结构与元素周期表」→ HX-4-1（节标题直接命中）；题型「原子结构与核素、同位素」（关键词 中子）",
+      "knowledge": "第一节 原子结构与元素周期表"
+    },
+    {
+      "id": "TEXTBOOK-HX-230",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-4-1",
+      "typeId": "HX-4-1-T1",
+      "level": "A",
+      "reason": "人工覆盖：超重元素 Og 核反应（误标元素周期律）；题型「原子结构与核素、同位素」",
+      "knowledge": "第二节 元素周期律"
+    },
+    {
+      "id": "TEXTBOOK-HX-234",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-4-1",
+      "typeId": "HX-4-1-T1",
+      "level": "A",
+      "reason": "人工覆盖：O2 与 O3 同位素/同素异形体（误标化学键）；题型「原子结构与核素、同位素」",
+      "knowledge": "第三节 化学键"
+    },
+    {
+      "id": "TEXTBOOK-HX-235",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-4-1",
+      "typeId": "HX-4-1-T1",
+      "level": "A",
+      "reason": "人工覆盖：Se-78 与 Se-80 同位素（误标化学键）；题型「原子结构与核素、同位素」",
+      "knowledge": "第三节 化学键"
+    },
+    {
+      "id": "TEXTBOOK-HX-221",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-4-1",
+      "typeId": "HX-4-1-T2",
+      "level": "A",
+      "reason": "textbook「第一节 原子结构与元素周期表」→ HX-4-1（节标题直接命中）；题型「元素周期表结构与位置」（关键词 周期表）",
+      "knowledge": "第一节 原子结构与元素周期表"
+    },
+    {
+      "id": "TEXTBOOK-HX-222",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-4-1",
+      "typeId": "HX-4-1-T2",
+      "level": "A",
+      "reason": "textbook「第一节 原子结构与元素周期表」→ HX-4-1（节标题直接命中）；题型「元素周期表结构与位置」（关键词 周期表）",
+      "knowledge": "第一节 原子结构与元素周期表"
+    },
+    {
+      "id": "TEXTBOOK-HX-223",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-4-1",
+      "typeId": "HX-4-1-T2",
+      "level": "A",
+      "reason": "textbook「第一节 原子结构与元素周期表」→ HX-4-1（节标题直接命中）；题型「元素周期表结构与位置」（关键词 周期表）",
+      "knowledge": "第一节 原子结构与元素周期表"
+    },
+    {
+      "id": "TEXTBOOK-HX-219",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-4-1",
+      "typeId": "HX-4-1-T3",
+      "level": "A",
+      "reason": "textbook「第一节 原子结构与元素周期表」→ HX-4-1（节标题直接命中）；题型「碱金属与卤族元素性质」（关键词 F、）",
+      "knowledge": "第一节 原子结构与元素周期表"
+    },
+    {
+      "id": "TEXTBOOK-HX-220",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-4-1",
+      "typeId": "HX-4-1-T3",
+      "level": "A",
+      "reason": "textbook「第一节 原子结构与元素周期表」→ HX-4-1（节标题直接命中）；题型「碱金属与卤族元素性质」（关键词 I）",
+      "knowledge": "第一节 原子结构与元素周期表"
+    },
+    {
+      "id": "TEXTBOOK-HX-224",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-4-1",
+      "typeId": "HX-4-1-T3",
+      "level": "A",
+      "reason": "textbook「第一节 原子结构与元素周期表」→ HX-4-1（节标题直接命中）；题型「碱金属与卤族元素性质」（关键词 钠）",
+      "knowledge": "第一节 原子结构与元素周期表"
+    },
+    {
+      "id": "TEXTBOOK-HX-226",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-4-2",
+      "typeId": "HX-4-2-T2",
+      "level": "A",
+      "reason": "textbook「第二节 元素周期律」→ HX-4-2（节标题直接命中）；题型「元素位置、结构与性质推断」（关键词 元素）",
+      "knowledge": "第二节 元素周期律"
+    },
+    {
+      "id": "TEXTBOOK-HX-227",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-4-2",
+      "typeId": "HX-4-2-T2",
+      "level": "A",
+      "reason": "textbook「第二节 元素周期律」→ HX-4-2（节标题直接命中）；题型「元素位置、结构与性质推断」（关键词 半导体）",
+      "knowledge": "第二节 元素周期律"
+    },
+    {
+      "id": "TEXTBOOK-HX-231",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-4-2",
+      "typeId": "HX-4-2-T2",
+      "level": "A",
+      "reason": "textbook「第二节 元素周期律」→ HX-4-2（节标题直接命中）；题型「元素位置、结构与性质推断」（关键词 元素）",
+      "knowledge": "第二节 元素周期律"
+    },
+    {
+      "id": "TEXTBOOK-HX-233",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-4-2",
+      "typeId": "HX-4-2-T2",
+      "level": "A",
+      "reason": "人工覆盖：周期表位置推元素（误标化学键）；题型「元素位置、结构与性质推断」",
+      "knowledge": "第三节 化学键"
+    },
+    {
+      "id": "TEXTBOOK-HX-237",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-4-2",
+      "typeId": "HX-4-2-T2",
+      "level": "A",
+      "reason": "人工覆盖：短周期元素单质化合物转化推断（误标化学键）；题型「元素位置、结构与性质推断」",
+      "knowledge": "第三节 化学键"
+    },
+    {
+      "id": "TEXTBOOK-HX-225",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-4-2",
+      "typeId": "HX-4-2-T3",
+      "level": "A",
+      "reason": "textbook「第二节 元素周期律」→ HX-4-2（节标题直接命中）；题型「酸碱性比较与周期表应用」（关键词 酸性）",
+      "knowledge": "第二节 元素周期律"
+    },
+    {
+      "id": "TEXTBOOK-HX-228",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-4-2",
+      "typeId": "HX-4-2-T3",
+      "level": "A",
+      "reason": "textbook「第二节 元素周期律」→ HX-4-2（节标题直接命中）；题型「酸碱性比较与周期表应用」（关键词 比较）",
+      "knowledge": "第二节 元素周期律"
+    },
+    {
+      "id": "TEXTBOOK-HX-229",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-4-2",
+      "typeId": "HX-4-2-T3",
+      "level": "A",
+      "reason": "textbook「第二节 元素周期律」→ HX-4-2（节标题直接命中）；题型「酸碱性比较与周期表应用」（关键词 碱性）",
+      "knowledge": "第二节 元素周期律"
+    },
+    {
+      "id": "TEXTBOOK-HX-232",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-4-2",
+      "typeId": "HX-4-2-T3",
+      "level": "A",
+      "reason": "textbook「第二节 元素周期律」→ HX-4-2（节标题直接命中）；题型「酸碱性比较与周期表应用」（关键词 门捷列夫）",
+      "knowledge": "第二节 元素周期律"
+    },
+    {
+      "id": "TEXTBOOK-HX-236",
+      "source": "textbook",
+      "subject": "HX",
+      "secId": "HX-4-2",
+      "typeId": "HX-4-2-T3",
+      "level": "A",
+      "reason": "人工覆盖：最高价含氧酸酸性比较（误标化学键）；题型「酸碱性比较与周期表应用」",
+      "knowledge": "第三节 化学键"
+    },
+    {
+      "id": "TEXTBOOK-SW-238",
+      "source": "textbook",
+      "subject": "SW",
+      "secId": "SW-1-2",
+      "typeId": "SW-1-2-T1",
+      "level": "A",
+      "reason": "textbook「第2节 细胞的多样性和统一性」→ SW-1-2（节标题直接命中）；题型「原核细胞与真核细胞的比较」（关键词 原核）",
+      "knowledge": "第2节 细胞的多样性和统一性"
+    },
+    {
+      "id": "TEXTBOOK-SW-239",
+      "source": "textbook",
+      "subject": "SW",
+      "secId": "SW-1-2",
+      "typeId": "SW-1-2-T1",
+      "level": "A",
+      "reason": "textbook「第2节 细胞的多样性和统一性」→ SW-1-2（节标题直接命中）；题型「原核细胞与真核细胞的比较」（关键词 细菌）",
+      "knowledge": "第2节 细胞的多样性和统一性"
+    },
+    {
+      "id": "TEXTBOOK-SW-240",
+      "source": "textbook",
+      "subject": "SW",
+      "secId": "SW-1-2",
+      "typeId": "SW-1-2-T1",
+      "level": "A",
+      "reason": "textbook「第2节 细胞的多样性和统一性」→ SW-1-2（节标题直接命中）；题型「原核细胞与真核细胞的比较」（关键词 细菌）",
+      "knowledge": "第2节 细胞的多样性和统一性"
+    },
+    {
+      "id": "TEXTBOOK-SW-241",
+      "source": "textbook",
+      "subject": "SW",
+      "secId": "SW-1-2",
+      "typeId": "SW-1-2-T2",
+      "level": "A",
+      "reason": "textbook「第2节 细胞的多样性和统一性」→ SW-1-2（节标题直接命中）；题型「细胞的多样性与统一性」（关键词 多样）",
+      "knowledge": "第2节 细胞的多样性和统一性"
+    },
+    {
+      "id": "TEXTBOOK-SW-242",
+      "source": "textbook",
+      "subject": "SW",
+      "secId": "SW-1-2",
+      "typeId": "SW-1-2-T3",
+      "level": "A",
+      "reason": "textbook「第2节 细胞的多样性和统一性」→ SW-1-2（节标题直接命中）；题型「显微镜观察与细胞结构辨析」（关键词 据图）",
+      "knowledge": "第2节 细胞的多样性和统一性"
+    },
+    {
+      "id": "TEXTBOOK-SW-243",
+      "source": "textbook",
+      "subject": "SW",
+      "secId": "SW-5-1",
+      "typeId": "SW-5-1-T2",
+      "level": "A",
+      "reason": "textbook「第1节 降低化学反应活化能的酶」→ SW-5-1（节标题直接命中）；题型「酶的特性与影响因素」（关键词 温度）",
+      "knowledge": "第1节 降低化学反应活化能的酶"
+    },
+    {
+      "id": "TEXTBOOK-SW-244",
+      "source": "textbook",
+      "subject": "SW",
+      "secId": "SW-5-4",
+      "typeId": "SW-5-4-T2",
+      "level": "A",
+      "reason": "textbook「第4节 光合作用与能量转化」→ SW-5-4（节标题直接命中）；题型「影响光合作用的因素与曲线」（关键词 曲线）",
+      "knowledge": "第4节 光合作用与能量转化"
+    },
+    {
+      "id": "TEXTBOOK-SW-245",
+      "source": "textbook",
+      "subject": "SW",
+      "secId": "SW-5-4",
+      "typeId": "SW-5-4-T3",
+      "level": "A",
+      "reason": "textbook「第4节 光合作用与能量转化」→ SW-5-4（节标题直接命中）；题型「光合作用与呼吸作用综合」（关键词 玻璃瓶）",
+      "knowledge": "第4节 光合作用与能量转化"
+    },
     {
       "id": "TEXTBOOK-B-SX-1",
       "source": "textbook-b",
@@ -1594,6 +2442,26 @@
       "knowledge": "2.2 不等式"
     },
     {
+      "id": "TEXTBOOK-B-SX-316",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T1",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-2-3（B 版合节，按默认节归属）；题型「解一元二次不等式」（关键词 解集）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-317",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T1",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-2-3（B 版合节，按默认节归属）；题型「解一元二次不等式」（关键词 解集）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
       "id": "TEXTBOOK-SX-29",
       "source": "textbook",
       "subject": "SX",
@@ -1694,6 +2562,46 @@
       "knowledge": "2.2 不等式"
     },
     {
+      "id": "TEXTBOOK-B-SX-320",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T2",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-2-3（B 版合节，按默认节归属）；题型「含参不等式与性质综合」（关键词 求实数）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-326",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T2",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-2-3（B 版合节，按默认节归属）；题型「含参不等式与性质综合」（关键词 求实数）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-333",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T2",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-2-3（B 版合节，按默认节归属）；题型「含参不等式与性质综合」（关键词 二次函数）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-335",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T2",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-2-3（B 版合节，按默认节归属）；题型「含参不等式与性质综合」（关键词 取值范围）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
       "id": "TEXTBOOK-SX-31",
       "source": "textbook",
       "subject": "SX",
@@ -1714,6 +2622,16 @@
       "knowledge": "2.2 不等式"
     },
     {
+      "id": "TEXTBOOK-B-SX-336",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-2-3",
+      "typeId": "SX-2-3-T3",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-2-3（B 版合节，按默认节归属）；题型「二次不等式实际应用与恒成立」（关键词 恒成立）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
       "id": "TEXTBOOK-SX-30",
       "source": "textbook",
       "subject": "SX",
@@ -1732,6 +2650,1026 @@
       "level": "A",
       "reason": "textbook「2.3 二次函数与一元二次方程、 不等式」→ SX-2-3（节标题直接命中）；题型「二次不等式实际应用与恒成立」（关键词 扇形）",
       "knowledge": "2.3 二次函数与一元二次方程、 不等式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-248",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「函数概念判断与同一个函数」（关键词 是否为.*函数）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-249",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「函数概念判断与同一个函数」（关键词 是否为.*函数）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-256",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「函数概念判断与同一个函数」（关键词 是否为.*函数）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-257",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「函数概念判断与同一个函数」（关键词 是否为.*函数）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-259",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「函数概念判断与同一个函数」（关键词 同一个函数）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-261",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「函数概念判断与同一个函数」（默认归型）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-264",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「函数概念判断与同一个函数」（关键词 是.*的函数）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-296",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「函数概念判断与同一个函数」（关键词 函数的图象）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-301",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「函数概念判断与同一个函数」（关键词 对应关系）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-305",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「函数概念判断与同一个函数」（关键词 函数的图象）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-SX-35",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T1",
+      "level": "A",
+      "reason": "textbook「3.1 函数的概念及其表示」→ SX-3-1（节标题直接命中）；题型「函数概念判断与同一个函数」（关键词 同一个函数）",
+      "knowledge": "3.1 函数的概念及其表示"
+    },
+    {
+      "id": "TEXTBOOK-SX-36",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T1",
+      "level": "A",
+      "reason": "textbook「3.1 函数的概念及其表示」→ SX-3-1（节标题直接命中）；题型「函数概念判断与同一个函数」（关键词 函数的图象）",
+      "knowledge": "3.1 函数的概念及其表示"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-251",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T2",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「定义域与值域」（关键词 值域）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-252",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T2",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「定义域与值域」（关键词 定义域）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-254",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T2",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「定义域与值域」（关键词 定义域）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-255",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T2",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「定义域与值域」（关键词 定义域）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-258",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T2",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「定义域与值域」（关键词 定义域）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-260",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T2",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「定义域与值域」（关键词 值域）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-275",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T2",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「定义域与值域」（关键词 定义域）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-294",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T2",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「定义域与值域」（关键词 定义域）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-303",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T2",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「定义域与值域」（关键词 定义域）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-304",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T2",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「定义域与值域」（关键词 定义域）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-SX-34",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T2",
+      "level": "A",
+      "reason": "textbook「3.1 函数的概念及其表示」→ SX-3-1（节标题直接命中）；题型「定义域与值域」（关键词 定义域）",
+      "knowledge": "3.1 函数的概念及其表示"
+    },
+    {
+      "id": "TEXTBOOK-SX-46",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T2",
+      "level": "A",
+      "reason": "人工覆盖：第三章复习题误标 3.4：求函数定义域；题型「定义域与值域」",
+      "knowledge": "3.4 函数的应用 (一 )"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-250",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「解析式、分段函数与函数值」（关键词 f（）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-262",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「解析式、分段函数与函数值」（关键词 f（）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-263",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「解析式、分段函数与函数值」（关键词 f（）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-265",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「解析式、分段函数与函数值」（关键词 图象）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-266",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「解析式、分段函数与函数值」（关键词 图象）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-276",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「解析式、分段函数与函数值」（关键词 图象）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-293",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「解析式、分段函数与函数值」（关键词 f（）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-302",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-1（B 版合节，按默认节归属）；题型「解析式、分段函数与函数值」（关键词 f（）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-SX-47",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-3-1",
+      "typeId": "SX-3-1-T3",
+      "level": "A",
+      "reason": "人工覆盖：第三章复习题误标 3.4：求函数值 f(a)+1 与 f(a+1)；题型「解析式、分段函数与函数值」",
+      "knowledge": "3.4 函数的应用 (一 )"
+    },
+    {
+      "id": "GK2026-SX-19",
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T1",
+      "level": "C",
+      "reason": "knowledge「函数综合（集合定义、奇偶性、单调性与抽象函数证明）」命中别名「抽象函数证明」→ SX-3-2-T1（C 级，先试点待确认）",
+      "knowledge": "函数综合（集合定义、奇偶性、单调性与抽象函数证明）"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-253",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「性质」分流）；题型「单调性判断、证明与单调区间」（关键词 性质）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-267",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「增函数」分流）；题型「单调性判断、证明与单调区间」（关键词 增函数）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-268",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「单调」分流）；题型「单调性判断、证明与单调区间」（关键词 单调）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-270",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「单调」分流）；题型「单调性判断、证明与单调区间」（关键词 单调）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-271",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「单调」分流）；题型「单调性判断、证明与单调区间」（关键词 单调）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-274",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「单调」分流）；题型「单调性判断、证明与单调区间」（关键词 单调）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-278",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「单调」分流）；题型「单调性判断、证明与单调区间」（关键词 单调）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-279",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「增函数」分流）；题型「单调性判断、证明与单调区间」（关键词 增函数）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-280",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「增函数」分流）；题型「单调性判断、证明与单调区间」（关键词 增函数）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-291",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「性质」分流）；题型「单调性判断、证明与单调区间」（关键词 性质）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-292",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「性质」分流）；题型「单调性判断、证明与单调区间」（关键词 性质）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-297",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「增函数」分流）；题型「单调性判断、证明与单调区间」（关键词 增函数）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-306",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「单调」分流）；题型「单调性判断、证明与单调区间」（关键词 单调）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-310",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T1",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「性质」分流）；题型「单调性判断、证明与单调区间」（关键词 性质）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-SX-37",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T1",
+      "level": "A",
+      "reason": "textbook「3.2 函数的基本性质」→ SX-3-2（节标题直接命中）；题型「单调性判断、证明与单调区间」（关键词 单调）",
+      "knowledge": "3.2 函数的基本性质"
+    },
+    {
+      "id": "TEXTBOOK-SX-49",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T1",
+      "level": "A",
+      "reason": "人工覆盖：第三章复习题误标 3.4：二次函数在区间上单调求参数；题型「单调性判断、证明与单调区间」",
+      "knowledge": "3.4 函数的应用 (一 )"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-269",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T2",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「单调」分流）；题型「最大值、最小值与最值求法」（关键词 最值）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-272",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T2",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「增函数」分流）；题型「最大值、最小值与最值求法」（关键词 最值）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-273",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T2",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「单调」分流）；题型「最大值、最小值与最值求法」（关键词 最大值）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-277",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T2",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「单调」分流）；题型「最大值、最小值与最值求法」（关键词 最值）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-299",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T2",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「最值」分流）；题型「最大值、最小值与最值求法」（关键词 最值）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-311",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T2",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「最大值」分流）；题型「最大值、最小值与最值求法」（关键词 最大值）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-314",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T2",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「最值」分流）；题型「最大值、最小值与最值求法」（关键词 最值）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-281",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「奇函数」分流）；题型「奇偶性与对称性」（关键词 奇函数）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-282",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「奇偶」分流）；题型「奇偶性与对称性」（关键词 奇偶）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-283",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「奇函数」分流）；题型「奇偶性与对称性」（关键词 奇函数）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-284",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「奇函数」分流）；题型「奇偶性与对称性」（关键词 奇函数）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-285",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「对称」分流）；题型「奇偶性与对称性」（关键词 对称）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-286",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「f（-2）」分流）；题型「奇偶性与对称性」（关键词 f（-2））",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-287",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「奇偶」分流）；题型「奇偶性与对称性」（关键词 奇偶）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-288",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「奇偶」分流）；题型「奇偶性与对称性」（关键词 奇偶）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-289",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「单调」分流）；题型「奇偶性与对称性」（关键词 对称）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-290",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「奇函数」分流）；题型「奇偶性与对称性」（关键词 奇函数）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-295",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「f（-2）」分流）；题型「奇偶性与对称性」（关键词 f（-2））",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-298",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「单调」分流）；题型「奇偶性与对称性」（关键词 奇函数）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-300",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「奇偶」分流）；题型「奇偶性与对称性」（关键词 奇偶）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-307",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「性质」分流）；题型「奇偶性与对称性」（关键词 f（-2））",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-308",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「偶函数」分流）；题型「奇偶性与对称性」（关键词 偶函数）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-309",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「偶函数」分流）；题型「奇偶性与对称性」（关键词 偶函数）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-312",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「减函数」分流）；题型「奇偶性与对称性」（关键词 偶函数）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-313",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T3",
+      "level": "A",
+      "reason": "textbook-b「3.1 函数的概念与性质」→ SX-3-2（B 版合节，按关键词「对称」分流）；题型「奇偶性与对称性」（关键词 对称）",
+      "knowledge": "3.1 函数的概念与性质"
+    },
+    {
+      "id": "TEXTBOOK-SX-48",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T3",
+      "level": "A",
+      "reason": "人工覆盖：第三章复习题误标 3.4：求证 f(-x)=f(x) 与 f(1/x)=-f(x)；题型「奇偶性与对称性」",
+      "knowledge": "3.4 函数的应用 (一 )"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-452",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-3",
+      "typeId": "SX-3-3-T1",
+      "level": "A",
+      "reason": "textbook-b「4.4 幂函数」→ SX-3-3（节标题直接命中）；题型「幂函数定义与解析式」（关键词 幂函数）",
+      "knowledge": "4.4 幂函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-455",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-3",
+      "typeId": "SX-3-3-T1",
+      "level": "A",
+      "reason": "textbook-b「4.4 幂函数」→ SX-3-3（节标题直接命中）；题型「幂函数定义与解析式」（关键词 幂函数）",
+      "knowledge": "4.4 幂函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-456",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-3",
+      "typeId": "SX-3-3-T1",
+      "level": "A",
+      "reason": "textbook-b「4.4 幂函数」→ SX-3-3（节标题直接命中）；题型「幂函数定义与解析式」（关键词 xα）",
+      "knowledge": "4.4 幂函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-457",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-3",
+      "typeId": "SX-3-3-T1",
+      "level": "A",
+      "reason": "textbook-b「4.4 幂函数」→ SX-3-3（节标题直接命中）；题型「幂函数定义与解析式」（关键词 幂函数）",
+      "knowledge": "4.4 幂函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-458",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-3",
+      "typeId": "SX-3-3-T1",
+      "level": "A",
+      "reason": "textbook-b「4.4 幂函数」→ SX-3-3（节标题直接命中）；题型「幂函数定义与解析式」（关键词 幂函数）",
+      "knowledge": "4.4 幂函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-461",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-3",
+      "typeId": "SX-3-3-T1",
+      "level": "A",
+      "reason": "textbook-b「4.4 幂函数」→ SX-3-3（节标题直接命中）；题型「幂函数定义与解析式」（关键词 幂函数）",
+      "knowledge": "4.4 幂函数"
+    },
+    {
+      "id": "TEXTBOOK-SX-39",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-3-3",
+      "typeId": "SX-3-3-T1",
+      "level": "A",
+      "reason": "textbook「3.3 幂函数」→ SX-3-3（节标题直接命中）；题型「幂函数定义与解析式」（关键词 解析式）",
+      "knowledge": "3.3 幂函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-453",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-3",
+      "typeId": "SX-3-3-T2",
+      "level": "A",
+      "reason": "textbook-b「4.4 幂函数」→ SX-3-3（节标题直接命中）；题型「幂函数图象与性质」（关键词 奇偶）",
+      "knowledge": "4.4 幂函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-454",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-3",
+      "typeId": "SX-3-3-T2",
+      "level": "A",
+      "reason": "textbook-b「4.4 幂函数」→ SX-3-3（节标题直接命中）；题型「幂函数图象与性质」（关键词 定义域）",
+      "knowledge": "4.4 幂函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-459",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-3",
+      "typeId": "SX-3-3-T2",
+      "level": "A",
+      "reason": "textbook-b「4.4 幂函数」→ SX-3-3（节标题直接命中）；题型「幂函数图象与性质」（关键词 奇偶）",
+      "knowledge": "4.4 幂函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-460",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-3",
+      "typeId": "SX-3-3-T2",
+      "level": "A",
+      "reason": "textbook-b「4.4 幂函数」→ SX-3-3（节标题直接命中）；题型「幂函数图象与性质」（关键词 单调）",
+      "knowledge": "4.4 幂函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-462",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-3",
+      "typeId": "SX-3-3-T2",
+      "level": "A",
+      "reason": "textbook-b「4.4 幂函数」→ SX-3-3（节标题直接命中）；题型「幂函数图象与性质」（关键词 图象）",
+      "knowledge": "4.4 幂函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-463",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-3",
+      "typeId": "SX-3-3-T2",
+      "level": "A",
+      "reason": "textbook-b「4.4 幂函数」→ SX-3-3（节标题直接命中）；题型「幂函数图象与性质」（关键词 图象）",
+      "knowledge": "4.4 幂函数"
+    },
+    {
+      "id": "TEXTBOOK-SX-38",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-3-3",
+      "typeId": "SX-3-3-T2",
+      "level": "A",
+      "reason": "textbook「3.3 幂函数」→ SX-3-3（节标题直接命中）；题型「幂函数图象与性质」（关键词 图象）",
+      "knowledge": "3.3 幂函数"
+    },
+    {
+      "id": "TEXTBOOK-SX-40",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-3-3",
+      "typeId": "SX-3-3-T2",
+      "level": "A",
+      "reason": "textbook「3.3 幂函数」→ SX-3-3（节标题直接命中）；题型「幂函数图象与性质」（关键词 图象）",
+      "knowledge": "3.3 幂函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-464",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-3",
+      "typeId": "SX-3-3-T3",
+      "level": "A",
+      "reason": "textbook-b「4.4 幂函数」→ SX-3-3（节标题直接命中）；题型「幂函数综合与增长建模」（关键词 方程）",
+      "knowledge": "4.4 幂函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-339",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-4",
+      "typeId": "SX-3-4-T1",
+      "level": "A",
+      "reason": "textbook-b「3.3 函数的应用（一）」→ SX-3-4（节标题直接命中）；题型「一次、二次函数模型与最值优化」（关键词 售价）",
+      "knowledge": "3.3 函数的应用（一）"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-340",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-4",
+      "typeId": "SX-3-4-T1",
+      "level": "A",
+      "reason": "textbook-b「3.3 函数的应用（一）」→ SX-3-4（节标题直接命中）；题型「一次、二次函数模型与最值优化」（关键词 产值）",
+      "knowledge": "3.3 函数的应用（一）"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-342",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-4",
+      "typeId": "SX-3-4-T1",
+      "level": "A",
+      "reason": "textbook-b「3.3 函数的应用（一）」→ SX-3-4（节标题直接命中）；题型「一次、二次函数模型与最值优化」（关键词 利润）",
+      "knowledge": "3.3 函数的应用（一）"
+    },
+    {
+      "id": "TEXTBOOK-SX-42",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-3-4",
+      "typeId": "SX-3-4-T1",
+      "level": "A",
+      "reason": "textbook「3.4 函数的应用 (一 )」→ SX-3-4（节标题直接命中）；题型「一次、二次函数模型与最值优化」（关键词 造价）",
+      "knowledge": "3.4 函数的应用 (一 )"
+    },
+    {
+      "id": "TEXTBOOK-SX-41",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-3-4",
+      "typeId": "SX-3-4-T2",
+      "level": "A",
+      "reason": "textbook「3.4 函数的应用 (一 )」→ SX-3-4（节标题直接命中）；题型「分段函数模型（阶梯计费与行程）」（关键词 停留）",
+      "knowledge": "3.4 函数的应用 (一 )"
+    },
+    {
+      "id": "TEXTBOOK-SX-43",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-3-4",
+      "typeId": "SX-3-4-T2",
+      "level": "A",
+      "reason": "textbook「3.4 函数的应用 (一 )」→ SX-3-4（节标题直接命中）；题型「分段函数模型（阶梯计费与行程）」（关键词 阶梯）",
+      "knowledge": "3.4 函数的应用 (一 )"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-341",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-4",
+      "typeId": "SX-3-4-T3",
+      "level": "A",
+      "reason": "textbook-b「3.3 函数的应用（一）」→ SX-3-4（节标题直接命中）；题型「读图取数与数据拟合」（关键词 图）",
+      "knowledge": "3.3 函数的应用（一）"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-343",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-3-4",
+      "typeId": "SX-3-4-T3",
+      "level": "A",
+      "reason": "textbook-b「3.3 函数的应用（一）」→ SX-3-4（节标题直接命中）；题型「读图取数与数据拟合」（关键词 表格）",
+      "knowledge": "3.3 函数的应用（一）"
+    },
+    {
+      "id": "TEXTBOOK-SX-44",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-3-4",
+      "typeId": "SX-3-4-T3",
+      "level": "A",
+      "reason": "textbook「3.4 函数的应用 (一 )」→ SX-3-4（节标题直接命中）；题型「读图取数与数据拟合」（关键词 图象）",
+      "knowledge": "3.4 函数的应用 (一 )"
+    },
+    {
+      "id": "TEXTBOOK-SX-45",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-3-4",
+      "typeId": "SX-3-4-T3",
+      "level": "A",
+      "reason": "textbook「3.4 函数的应用 (一 )」→ SX-3-4（节标题直接命中）；题型「读图取数与数据拟合」（关键词 图象）",
+      "knowledge": "3.4 函数的应用 (一 )"
     },
     {
       "id": "TEXTBOOK-B-SX-368",
@@ -1994,6 +3932,16 @@
       "knowledge": "4.1 指数与指数函数"
     },
     {
+      "id": "GK2026-SX-06",
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T2",
+      "level": "C",
+      "reason": "knowledge「函数最值与恒成立（含参指数型分式函数）」命中别名「函数最值与恒成立」→ SX-4-2-T2（C 级，先试点待确认）",
+      "knowledge": "函数最值与恒成立（含参指数型分式函数）"
+    },
+    {
       "id": "TEXTBOOK-B-SX-376",
       "source": "textbook-b",
       "subject": "SX",
@@ -2152,9 +4100,4444 @@
       "level": "A",
       "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-2（B 版合节，按关键词「漂洗」分流）；题型「指数增长与实际应用」（关键词 漂洗）",
       "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-391",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T1",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「对数概念与指数对数互化」（关键词 对数式）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-393",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T1",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「对数概念与指数对数互化」（关键词 对数的）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-394",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T1",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「对数概念与指数对数互化」（关键词 对数的）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-395",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T1",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「对数概念与指数对数互化」（关键词 对数式）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-407",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T1",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「对数概念与指数对数互化」（关键词 对数的）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-423",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T1",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「对数概念与指数对数互化」（关键词 对数式）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-SX-56",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T1",
+      "level": "A",
+      "reason": "textbook「4.3 对数」→ SX-4-3（节标题直接命中）；题型「对数概念与指数对数互化」（关键词 对数式）",
+      "knowledge": "4.3 对数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-392",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T2",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「对数运算法则与化简求值」（关键词 判断下列）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-396",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T2",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「对数运算法则与化简求值」（关键词 判断下列）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-397",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T2",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「对数运算法则与化简求值」（关键词 求下列）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-398",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T2",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「对数运算法则与化简求值」（关键词 求下列）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-399",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T2",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「对数运算法则与化简求值」（关键词 lg）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-400",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T2",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「对数运算法则与化简求值」（关键词 求.*的值）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-401",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T2",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「对数运算法则与化简求值」（关键词 计算）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-405",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T2",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「对数运算法则与化简求值」（关键词 近似值）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-406",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T2",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「对数运算法则与化简求值」（关键词 求下列）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-408",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T2",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「对数运算法则与化简求值」（关键词 计算）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-410",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T2",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「对数运算法则与化简求值」（关键词 化简）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-424",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T2",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「对数运算法则与化简求值」（关键词 求下列）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-430",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T2",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「对数运算法则与化简求值」（关键词 求下列）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-431",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T2",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「对数运算法则与化简求值」（关键词 求下列）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-432",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T2",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「对数运算法则与化简求值」（关键词 近似值）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-402",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T3",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「换底公式与条件求值」（关键词 用.*表示）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-403",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T3",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「换底公式与条件求值」（关键词 用.*表示）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-404",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T3",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「换底公式与条件求值」（关键词 求证）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-409",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T3",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「换底公式与条件求值」（关键词 求证）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-425",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T3",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「换底公式与条件求值」（关键词 求证）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-426",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T3",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「换底公式与条件求值」（关键词 求证）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-427",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T3",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「换底公式与条件求值」（关键词 用.*表示）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-428",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T3",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「换底公式与条件求值」（关键词 求证）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-433",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-3",
+      "typeId": "SX-4-3-T3",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-3（B 版合节，按默认节归属）；题型「换底公式与条件求值」（关键词 求证）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-412",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T1",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「图象」分流）；题型「对数函数定义与解析式」（关键词 解析式）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-437",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T1",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「解集」分流）；题型「对数函数定义与解析式」（关键词 解析式）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-413",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T2",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「定义域」分流）；题型「定义域值域与图象性质」（关键词 定义域）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-416",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T2",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「值域」分流）；题型「定义域值域与图象性质」（关键词 值域）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-419",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T2",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「定义域」分流）；题型「定义域值域与图象性质」（关键词 定义域）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-420",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T2",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「值域」分流）；题型「定义域值域与图象性质」（关键词 值域）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-429",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T2",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「定义域」分流）；题型「定义域值域与图象性质」（关键词 定义域）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-434",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T2",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「定义域」分流）；题型「定义域值域与图象性质」（关键词 定义域）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-436",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T2",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「定义域」分流）；题型「定义域值域与图象性质」（关键词 定义域）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-444",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T2",
+      "level": "A",
+      "reason": "textbook-b「4.3 指数函数与对数函数的关系」→ SX-4-4（节标题直接命中）；题型「定义域值域与图象性质」（关键词 图象）",
+      "knowledge": "4.3 指数函数与对数函数的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-448",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T2",
+      "level": "A",
+      "reason": "textbook-b「4.3 指数函数与对数函数的关系」→ SX-4-4（节标题直接命中）；题型「定义域值域与图象性质」（关键词 图象）",
+      "knowledge": "4.3 指数函数与对数函数的关系"
+    },
+    {
+      "id": "TEXTBOOK-SX-57",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T2",
+      "level": "A",
+      "reason": "textbook「4.4 对数函数」→ SX-4-4（节标题直接命中）；题型「定义域值域与图象性质」（关键词 定义域）",
+      "knowledge": "4.4 对数函数"
+    },
+    {
+      "id": "TEXTBOOK-SX-60",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T2",
+      "level": "A",
+      "reason": "textbook「4.4 对数函数」→ SX-4-4（节标题直接命中）；题型「定义域值域与图象性质」（关键词 图象）",
+      "knowledge": "4.4 对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-411",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T3",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「比较」分流）；题型「比较大小与解对数方程不等式」（关键词 比较）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-414",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T3",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「比较」分流）；题型「比较大小与解对数方程不等式」（关键词 比较）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-415",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T3",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「大小」分流）；题型「比较大小与解对数方程不等式」（关键词 大小）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-417",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T3",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「比较」分流）；题型「比较大小与解对数方程不等式」（关键词 比较）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-418",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T3",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「取值范围」分流）；题型「比较大小与解对数方程不等式」（关键词 取值范围）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-421",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T3",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「图象」分流）；题型「比较大小与解对数方程不等式」（关键词 解集）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-435",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T3",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「比较」分流）；题型「比较大小与解对数方程不等式」（关键词 比较）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-438",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T3",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「比较」分流）；题型「比较大小与解对数方程不等式」（关键词 比较）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-SX-58",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T3",
+      "level": "A",
+      "reason": "textbook「4.4 对数函数」→ SX-4-4（节标题直接命中）；题型「比较大小与解对数方程不等式」（关键词 比较）",
+      "knowledge": "4.4 对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-439",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T4",
+      "level": "A",
+      "reason": "textbook-b「4.3 指数函数与对数函数的关系」→ SX-4-4（节标题直接命中）；题型「反函数与图象对称」（关键词 反函数）",
+      "knowledge": "4.3 指数函数与对数函数的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-440",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T4",
+      "level": "A",
+      "reason": "textbook-b「4.3 指数函数与对数函数的关系」→ SX-4-4（节标题直接命中）；题型「反函数与图象对称」（关键词 反函数）",
+      "knowledge": "4.3 指数函数与对数函数的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-441",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T4",
+      "level": "A",
+      "reason": "textbook-b「4.3 指数函数与对数函数的关系」→ SX-4-4（节标题直接命中）；题型「反函数与图象对称」（关键词 反函数）",
+      "knowledge": "4.3 指数函数与对数函数的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-442",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T4",
+      "level": "A",
+      "reason": "textbook-b「4.3 指数函数与对数函数的关系」→ SX-4-4（节标题直接命中）；题型「反函数与图象对称」（关键词 反函数）",
+      "knowledge": "4.3 指数函数与对数函数的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-443",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T4",
+      "level": "A",
+      "reason": "textbook-b「4.3 指数函数与对数函数的关系」→ SX-4-4（节标题直接命中）；题型「反函数与图象对称」（关键词 反函数）",
+      "knowledge": "4.3 指数函数与对数函数的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-445",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T4",
+      "level": "A",
+      "reason": "textbook-b「4.3 指数函数与对数函数的关系」→ SX-4-4（节标题直接命中）；题型「反函数与图象对称」（关键词 反函数）",
+      "knowledge": "4.3 指数函数与对数函数的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-446",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T4",
+      "level": "A",
+      "reason": "textbook-b「4.3 指数函数与对数函数的关系」→ SX-4-4（节标题直接命中）；题型「反函数与图象对称」（关键词 反函数）",
+      "knowledge": "4.3 指数函数与对数函数的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-447",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T4",
+      "level": "A",
+      "reason": "textbook-b「4.3 指数函数与对数函数的关系」→ SX-4-4（节标题直接命中）；题型「反函数与图象对称」（关键词 反函数）",
+      "knowledge": "4.3 指数函数与对数函数的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-449",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T4",
+      "level": "A",
+      "reason": "textbook-b「4.3 指数函数与对数函数的关系」→ SX-4-4（节标题直接命中）；题型「反函数与图象对称」（关键词 反函数）",
+      "knowledge": "4.3 指数函数与对数函数的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-450",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T4",
+      "level": "A",
+      "reason": "textbook-b「4.3 指数函数与对数函数的关系」→ SX-4-4（节标题直接命中）；题型「反函数与图象对称」（关键词 反函数）",
+      "knowledge": "4.3 指数函数与对数函数的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-451",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T4",
+      "level": "A",
+      "reason": "textbook-b「4.3 指数函数与对数函数的关系」→ SX-4-4（节标题直接命中）；题型「反函数与图象对称」（关键词 反函数）",
+      "knowledge": "4.3 指数函数与对数函数的关系"
+    },
+    {
+      "id": "TEXTBOOK-SX-63",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T4",
+      "level": "A",
+      "reason": "textbook「4.4 对数函数」→ SX-4-4（节标题直接命中）；题型「反函数与图象对称」（关键词 反函数）",
+      "knowledge": "4.4 对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-422",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T5",
+      "level": "A",
+      "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「位数」分流）；题型「对数函数实际应用」（关键词 位数）",
+      "knowledge": "4.2 对数与对数函数"
+    },
+    {
+      "id": "TEXTBOOK-SX-59",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T5",
+      "level": "A",
+      "reason": "textbook「4.4 对数函数」→ SX-4-4（节标题直接命中）；题型「对数函数实际应用」（关键词 火箭）",
+      "knowledge": "4.4 对数函数"
+    },
+    {
+      "id": "TEXTBOOK-SX-61",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T5",
+      "level": "A",
+      "reason": "textbook「4.4 对数函数」→ SX-4-4（节标题直接命中）；题型「对数函数实际应用」（关键词 鲑鱼）",
+      "knowledge": "4.4 对数函数"
+    },
+    {
+      "id": "TEXTBOOK-SX-62",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-4",
+      "typeId": "SX-4-4-T5",
+      "level": "A",
+      "reason": "textbook「4.4 对数函数」→ SX-4-4（节标题直接命中）；题型「对数函数实际应用」（关键词 药物）",
+      "knowledge": "4.4 对数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-315",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T1",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-4-5（B 版合节，按关键词「零点」分流）；题型「零点定义与零点存在定理」（关键词 零点）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-319",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T1",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-4-5（B 版合节，按关键词「零点」分流）；题型「零点定义与零点存在定理」（关键词 零点）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-321",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T1",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-4-5（B 版合节，按关键词「零点」分流）；题型「零点定义与零点存在定理」（关键词 零点）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-322",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T1",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-4-5（B 版合节，按关键词「零点」分流）；题型「零点定义与零点存在定理」（关键词 零点）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-323",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T1",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-4-5（B 版合节，按关键词「零点」分流）；题型「零点定义与零点存在定理」（关键词 零点）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-325",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T1",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-4-5（B 版合节，按关键词「零点」分流）；题型「零点定义与零点存在定理」（关键词 零点）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-327",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T1",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-4-5（B 版合节，按关键词「零点」分流）；题型「零点定义与零点存在定理」（关键词 零点）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-329",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T1",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-4-5（B 版合节，按关键词「零点」分流）；题型「零点定义与零点存在定理」（关键词 零点）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-330",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T1",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-4-5（B 版合节，按关键词「零点」分流）；题型「零点定义与零点存在定理」（关键词 零点）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-334",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T1",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-4-5（B 版合节，按关键词「实根」分流）；题型「零点定义与零点存在定理」（关键词 实根）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-337",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T1",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-4-5（B 版合节，按关键词「实数根」分流）；题型「零点定义与零点存在定理」（关键词 实数根）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-338",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T1",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-4-5（B 版合节，按关键词「零点」分流）；题型「零点定义与零点存在定理」（关键词 零点）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-469",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T1",
+      "level": "A",
+      "reason": "textbook-b「4.5 增长速度的比较」→ SX-4-5（节标题直接命中）；题型「零点定义与零点存在定理」（默认归型）",
+      "knowledge": "4.5 增长速度的比较"
+    },
+    {
+      "id": "TEXTBOOK-SX-66",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T1",
+      "level": "A",
+      "reason": "textbook「4.5 函数的应用 (二 )」→ SX-4-5（节标题直接命中）；题型「零点定义与零点存在定理」（关键词 实数解）",
+      "knowledge": "4.5 函数的应用 (二 )"
+    },
+    {
+      "id": "TEXTBOOK-SX-70",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T1",
+      "level": "A",
+      "reason": "textbook「4.5 函数的应用 (二 )」→ SX-4-5（节标题直接命中）；题型「零点定义与零点存在定理」（关键词 零点）",
+      "knowledge": "4.5 函数的应用 (二 )"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-331",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T2",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-4-5（B 版合节，按关键词「零点」分流）；题型「二分法与区间减半」（关键词 二分法）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
+      "id": "TEXTBOOK-SX-64",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T2",
+      "level": "A",
+      "reason": "textbook「4.5 函数的应用 (二 )」→ SX-4-5（节标题直接命中）；题型「二分法与区间减半」（关键词 二分法）",
+      "knowledge": "4.5 函数的应用 (二 )"
+    },
+    {
+      "id": "TEXTBOOK-SX-67",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T2",
+      "level": "A",
+      "reason": "textbook「4.5 函数的应用 (二 )」→ SX-4-5（节标题直接命中）；题型「二分法与区间减半」（关键词 二分法）",
+      "knowledge": "4.5 函数的应用 (二 )"
+    },
+    {
+      "id": "TEXTBOOK-SX-68",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T2",
+      "level": "A",
+      "reason": "textbook「4.5 函数的应用 (二 )」→ SX-4-5（节标题直接命中）；题型「二分法与区间减半」（关键词 二分法）",
+      "knowledge": "4.5 函数的应用 (二 )"
+    },
+    {
+      "id": "TEXTBOOK-SX-71",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T2",
+      "level": "A",
+      "reason": "textbook「4.5 函数的应用 (二 )」→ SX-4-5（节标题直接命中）；题型「二分法与区间减半」（关键词 精确度）",
+      "knowledge": "4.5 函数的应用 (二 )"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-318",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-4-5（B 版合节，按关键词「零点」分流）；题型「指数、对数模型与增长趋势比较」（关键词 图象）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-324",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-4-5（B 版合节，按关键词「实根」分流）；题型「指数、对数模型与增长趋势比较」（关键词 图象）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-328",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-4-5（B 版合节，按关键词「零点」分流）；题型「指数、对数模型与增长趋势比较」（关键词 图象）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-332",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook-b「3.2 函数与方程、不等式之间的关系」→ SX-4-5（B 版合节，按关键词「零点」分流）；题型「指数、对数模型与增长趋势比较」（关键词 图象）",
+      "knowledge": "3.2 函数与方程、不等式之间的关系"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-465",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook-b「4.5 增长速度的比较」→ SX-4-5（节标题直接命中）；题型「指数、对数模型与增长趋势比较」（关键词 变化率）",
+      "knowledge": "4.5 增长速度的比较"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-466",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook-b「4.5 增长速度的比较」→ SX-4-5（节标题直接命中）；题型「指数、对数模型与增长趋势比较」（关键词 变化率）",
+      "knowledge": "4.5 增长速度的比较"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-467",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook-b「4.5 增长速度的比较」→ SX-4-5（节标题直接命中）；题型「指数、对数模型与增长趋势比较」（关键词 变化率）",
+      "knowledge": "4.5 增长速度的比较"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-468",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook-b「4.5 增长速度的比较」→ SX-4-5（节标题直接命中）；题型「指数、对数模型与增长趋势比较」（关键词 变化率）",
+      "knowledge": "4.5 增长速度的比较"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-470",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook-b「4.5 增长速度的比较」→ SX-4-5（节标题直接命中）；题型「指数、对数模型与增长趋势比较」（关键词 变化率）",
+      "knowledge": "4.5 增长速度的比较"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-471",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook-b「4.5 增长速度的比较」→ SX-4-5（节标题直接命中）；题型「指数、对数模型与增长趋势比较」（关键词 变化率）",
+      "knowledge": "4.5 增长速度的比较"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-472",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook-b「4.5 增长速度的比较」→ SX-4-5（节标题直接命中）；题型「指数、对数模型与增长趋势比较」（关键词 变化率）",
+      "knowledge": "4.5 增长速度的比较"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-473",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook-b「4.5 增长速度的比较」→ SX-4-5（节标题直接命中）；题型「指数、对数模型与增长趋势比较」（关键词 变化率）",
+      "knowledge": "4.5 增长速度的比较"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-474",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook-b「4.6 函数的应用（二）」→ SX-4-5（节标题直接命中）；题型「指数、对数模型与增长趋势比较」（关键词 湖水）",
+      "knowledge": "4.6 函数的应用（二）"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-475",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook-b「4.6 函数的应用（二）」→ SX-4-5（节标题直接命中）；题型「指数、对数模型与增长趋势比较」（关键词 排放）",
+      "knowledge": "4.6 函数的应用（二）"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-476",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook-b「4.6 函数的应用（二）」→ SX-4-5（节标题直接命中）；题型「指数、对数模型与增长趋势比较」（关键词 臭氧）",
+      "knowledge": "4.6 函数的应用（二）"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-477",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook-b「4.6 函数的应用（二）」→ SX-4-5（节标题直接命中）；题型「指数、对数模型与增长趋势比较」（关键词 应用）",
+      "knowledge": "4.6 函数的应用（二）"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-478",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook-b「4.6 函数的应用（二）」→ SX-4-5（节标题直接命中）；题型「指数、对数模型与增长趋势比较」（关键词 组装）",
+      "knowledge": "4.6 函数的应用（二）"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-479",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook-b「4.6 函数的应用（二）」→ SX-4-5（节标题直接命中）；题型「指数、对数模型与增长趋势比较」（关键词 增长）",
+      "knowledge": "4.6 函数的应用（二）"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-480",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook-b「4.6 函数的应用（二）」→ SX-4-5（节标题直接命中）；题型「指数、对数模型与增长趋势比较」（关键词 冷却）",
+      "knowledge": "4.6 函数的应用（二）"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-481",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook-b「4.6 函数的应用（二）」→ SX-4-5（节标题直接命中）；题型「指数、对数模型与增长趋势比较」（关键词 农药）",
+      "knowledge": "4.6 函数的应用（二）"
+    },
+    {
+      "id": "TEXTBOOK-SX-65",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook「4.5 函数的应用 (二 )」→ SX-4-5（节标题直接命中）；题型「指数、对数模型与增长趋势比较」（关键词 图象）",
+      "knowledge": "4.5 函数的应用 (二 )"
+    },
+    {
+      "id": "TEXTBOOK-SX-69",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook「4.5 函数的应用 (二 )」→ SX-4-5（节标题直接命中）；题型「指数、对数模型与增长趋势比较」（关键词 病毒）",
+      "knowledge": "4.5 函数的应用 (二 )"
+    },
+    {
+      "id": "TEXTBOOK-SX-72",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook「4.5 函数的应用 (二 )」→ SX-4-5（节标题直接命中）；题型「指数、对数模型与增长趋势比较」（关键词 增长）",
+      "knowledge": "4.5 函数的应用 (二 )"
+    },
+    {
+      "id": "TEXTBOOK-SX-73",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-5",
+      "typeId": "SX-4-5-T3",
+      "level": "A",
+      "reason": "textbook「4.5 函数的应用 (二 )」→ SX-4-5（节标题直接命中）；题型「指数、对数模型与增长趋势比较」（关键词 图象）",
+      "knowledge": "4.5 函数的应用 (二 )"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-512",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T1",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「任意角与终边相同的角」（默认归型）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-513",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T1",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「任意角与终边相同的角」（关键词 终边）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-514",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T1",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「任意角与终边相同的角」（关键词 终边）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-515",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T1",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「任意角与终边相同的角」（关键词 终边）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-516",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T1",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「任意角与终边相同的角」（关键词 终边）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-517",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T1",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「任意角与终边相同的角」（关键词 终边）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-518",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T1",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「任意角与终边相同的角」（关键词 终边）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-519",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T1",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「任意角与终边相同的角」（关键词 终边）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-520",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T1",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「任意角与终边相同的角」（关键词 终边）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-521",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T1",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「任意角与终边相同的角」（关键词 象限）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-522",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T1",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「任意角与终边相同的角」（关键词 终边）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-528",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T1",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「任意角与终边相同的角」（关键词 象限）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-530",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T1",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「任意角与终边相同的角」（关键词 象限）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-533",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T1",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「任意角与终边相同的角」（关键词 终边）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-534",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T1",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「任意角与终边相同的角」（关键词 终边）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-539",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T1",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「任意角与终边相同的角」（默认归型）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-541",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T1",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「任意角与终边相同的角」（关键词 象限）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-542",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T1",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「任意角与终边相同的角」（关键词 终边）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-SX-74",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T1",
+      "level": "A",
+      "reason": "textbook「5.1 任意角和弧度制」→ SX-5-1（节标题直接命中）；题型「任意角与终边相同的角」（关键词 终边）",
+      "knowledge": "5.1 任意角和弧度制"
+    },
+    {
+      "id": "TEXTBOOK-SX-98",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T1",
+      "level": "A",
+      "reason": "人工覆盖：第五章复习题误标 5.7：写出终边相同角的集合并取元素；题型「任意角与终边相同的角」",
+      "knowledge": "5.7 三角函数的应用"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-524",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T2",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「角度与弧度换算」（关键词 弧度）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-525",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T2",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「角度与弧度换算」（关键词 弧度）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-527",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T2",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「角度与弧度换算」（关键词 rad）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-535",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T2",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「角度与弧度换算」（关键词 弧度）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-523",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T3",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「弧长公式与扇形面积」（关键词 扇形）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-526",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T3",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「弧长公式与扇形面积」（关键词 弧长）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-529",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T3",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「弧长公式与扇形面积」（关键词 弧长）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-531",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T3",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「弧长公式与扇形面积」（关键词 半径）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-532",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T3",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「弧长公式与扇形面积」（关键词 扇形）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-536",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T3",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「弧长公式与扇形面积」（关键词 圆心角）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-537",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T3",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「弧长公式与扇形面积」（关键词 扇形）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-538",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T3",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「弧长公式与扇形面积」（关键词 弧长）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-540",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T3",
+      "level": "A",
+      "reason": "textbook-b「7.1 任意角的概念与弧度制」→ SX-5-1（节标题直接命中）；题型「弧长公式与扇形面积」（关键词 弧长）",
+      "knowledge": "7.1 任意角的概念与弧度制"
+    },
+    {
+      "id": "TEXTBOOK-SX-99",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-1",
+      "typeId": "SX-5-1-T3",
+      "level": "A",
+      "reason": "人工覆盖：第五章复习题误标 5.7：扇形弧长与面积求圆心角；题型「弧长公式与扇形面积」",
+      "knowledge": "5.7 三角函数的应用"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-543",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T1",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「任意角三角函数定义与求值」（关键词 终边）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-544",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T1",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「任意角三角函数定义与求值」（关键词 正弦值）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-553",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T1",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「任意角三角函数定义与求值」（关键词 正弦线）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-554",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T1",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「任意角三角函数定义与求值」（关键词 三角函数线）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-555",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T1",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「任意角三角函数定义与求值」（关键词 sinα）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-557",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T1",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「任意角三角函数定义与求值」（关键词 正弦值）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-558",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T1",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「任意角三角函数定义与求值」（关键词 sinα）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-578",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T1",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「任意角三角函数定义与求值」（默认归型）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-582",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T1",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「任意角三角函数定义与求值」（关键词 sinα）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-592",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T1",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「任意角三角函数定义与求值」（关键词 sinα）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-595",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T1",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「任意角三角函数定义与求值」（默认归型）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-SX-75",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T1",
+      "level": "A",
+      "reason": "textbook「5.2 三角函数的概念」→ SX-5-2（节标题直接命中）；题型「任意角三角函数定义与求值」（关键词 定义）",
+      "knowledge": "5.2 三角函数的概念"
+    },
+    {
+      "id": "TEXTBOOK-SX-77",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T1",
+      "level": "A",
+      "reason": "textbook「5.2 三角函数的概念」→ SX-5-2（节标题直接命中）；题型「任意角三角函数定义与求值」（默认归型）",
+      "knowledge": "5.2 三角函数的概念"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-546",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T2",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「三角函数值符号与象限定号」（关键词 符号）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-547",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T2",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「三角函数值符号与象限定号」（关键词 象限）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-549",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T2",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「三角函数值符号与象限定号」（关键词 负值）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-550",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T2",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「三角函数值符号与象限定号」（关键词 象限）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-559",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T2",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「三角函数值符号与象限定号」（关键词 象限）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-560",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T2",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「三角函数值符号与象限定号」（关键词 象限）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-583",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T2",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「三角函数值符号与象限定号」（关键词 象限）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-584",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T2",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「三角函数值符号与象限定号」（关键词 象限）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-591",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T2",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「三角函数值符号与象限定号」（关键词 象限）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-548",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「同角三角函数基本关系」（关键词 已知.*求）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-551",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「同角三角函数基本关系」（关键词 已知.*求）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-552",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「同角三角函数基本关系」（关键词 已知.*求）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-556",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「同角三角函数基本关系」（关键词 已知.*求）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-561",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「同角三角函数基本关系」（关键词 化简）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-562",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「同角三角函数基本关系」（关键词 求证）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-563",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「同角三角函数基本关系」（关键词 化简）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-564",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「同角三角函数基本关系」（关键词 已知.*求）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-565",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「同角三角函数基本关系」（关键词 已知.*求）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-566",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「同角三角函数基本关系」（关键词 已知.*求）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-567",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「同角三角函数基本关系」（关键词 已知.*求）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-568",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「同角三角函数基本关系」（关键词 化简）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-569",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「同角三角函数基本关系」（关键词 求证）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-579",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「同角三角函数基本关系」（关键词 化简）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-580",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「同角三角函数基本关系」（关键词 已知.*求）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-585",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「同角三角函数基本关系」（关键词 化简）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-586",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「同角三角函数基本关系」（关键词 证明）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-588",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「同角三角函数基本关系」（关键词 已知.*求）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-589",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「同角三角函数基本关系」（关键词 已知.*求）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-590",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「同角三角函数基本关系」（关键词 已知.*求）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-594",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-2（B 版合节，按默认节归属）；题型「同角三角函数基本关系」（关键词 求.*cos）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-SX-100",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "人工覆盖：第五章复习题误标 5.7：同角三角函数关系求值；题型「同角三角函数基本关系」",
+      "knowledge": "5.7 三角函数的应用"
+    },
+    {
+      "id": "TEXTBOOK-SX-101",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "人工覆盖：第五章复习题误标 5.7：已知 tanα 求齐次式；题型「同角三角函数基本关系」",
+      "knowledge": "5.7 三角函数的应用"
+    },
+    {
+      "id": "TEXTBOOK-SX-76",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook「5.2 三角函数的概念」→ SX-5-2（节标题直接命中）；题型「同角三角函数基本关系」（关键词 已知.*求）",
+      "knowledge": "5.2 三角函数的概念"
+    },
+    {
+      "id": "TEXTBOOK-SX-78",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-2",
+      "typeId": "SX-5-2-T3",
+      "level": "A",
+      "reason": "textbook「5.2 三角函数的概念」→ SX-5-2（节标题直接命中）；题型「同角三角函数基本关系」（关键词 化简）",
+      "knowledge": "5.2 三角函数的概念"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-545",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-3",
+      "typeId": "SX-5-3-T1",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-3（B 版合节，按关键词「180°」分流）；题型「诱导公式化简求值」（关键词 cos）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-570",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-3",
+      "typeId": "SX-5-3-T1",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-3（B 版合节，按关键词「求下列各值」分流）；题型「诱导公式化简求值」（关键词 求下列）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-571",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-3",
+      "typeId": "SX-5-3-T1",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-3（B 版合节，按关键词「求下列各值」分流）；题型「诱导公式化简求值」（关键词 求下列）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-572",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-3",
+      "typeId": "SX-5-3-T1",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-3（B 版合节，按关键词「化为」分流）；题型「诱导公式化简求值」（关键词 cos）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-573",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-3",
+      "typeId": "SX-5-3-T1",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-3（B 版合节，按关键词「化为」分流）；题型「诱导公式化简求值」（关键词 cos）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-574",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-3",
+      "typeId": "SX-5-3-T1",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-3（B 版合节，按关键词「（π+」分流）；题型「诱导公式化简求值」（关键词 化简）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-575",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-3",
+      "typeId": "SX-5-3-T1",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-3（B 版合节，按关键词「求下列各值」分流）；题型「诱导公式化简求值」（关键词 求下列）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-577",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-3",
+      "typeId": "SX-5-3-T1",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-3（B 版合节，按关键词「180°」分流）；题型「诱导公式化简求值」（关键词 化简）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-581",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-3",
+      "typeId": "SX-5-3-T1",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-3（B 版合节，按关键词「180°」分流）；题型「诱导公式化简求值」（关键词 计算）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-587",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-3",
+      "typeId": "SX-5-3-T1",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-3（B 版合节，按关键词「180°」分流）；题型「诱导公式化简求值」（关键词 化简）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-593",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-3",
+      "typeId": "SX-5-3-T1",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-3（B 版合节，按关键词「（π-」分流）；题型「诱导公式化简求值」（关键词 sin）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-SX-102",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-3",
+      "typeId": "SX-5-3-T1",
+      "level": "A",
+      "reason": "人工覆盖：第五章复习题误标 5.7：诱导公式求值；题型「诱导公式化简求值」",
+      "knowledge": "5.7 三角函数的应用"
+    },
+    {
+      "id": "TEXTBOOK-SX-79",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-3",
+      "typeId": "SX-5-3-T1",
+      "level": "A",
+      "reason": "textbook「5.3 诱导公式」→ SX-5-3（节标题直接命中）；题型「诱导公式化简求值」（关键词 诱导）",
+      "knowledge": "5.3 诱导公式"
+    },
+    {
+      "id": "TEXTBOOK-SX-81",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-3",
+      "typeId": "SX-5-3-T1",
+      "level": "A",
+      "reason": "textbook「5.3 诱导公式」→ SX-5-3（节标题直接命中）；题型「诱导公式化简求值」（关键词 化简）",
+      "knowledge": "5.3 诱导公式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-576",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-3",
+      "typeId": "SX-5-3-T2",
+      "level": "A",
+      "reason": "textbook-b「7.2 任意角的三角函数」→ SX-5-3（B 版合节，按关键词「α-π」分流）；题型「诱导公式证明与对称性」（关键词 证明）",
+      "knowledge": "7.2 任意角的三角函数"
+    },
+    {
+      "id": "TEXTBOOK-SX-80",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-3",
+      "typeId": "SX-5-3-T2",
+      "level": "A",
+      "reason": "textbook「5.3 诱导公式」→ SX-5-3（节标题直接命中）；题型「诱导公式证明与对称性」（关键词 求证）",
+      "knowledge": "5.3 诱导公式"
+    },
+    {
+      "id": "TEXTBOOK-SX-82",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-3",
+      "typeId": "SX-5-3-T2",
+      "level": "A",
+      "reason": "textbook「5.3 诱导公式」→ SX-5-3（节标题直接命中）；题型「诱导公式证明与对称性」（关键词 终边）",
+      "knowledge": "5.3 诱导公式"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-600",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T1",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「周期与五点法作图」（关键词 五点法）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-607",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T1",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「周期与五点法作图」（关键词 五点法）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-611",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T1",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「周期与五点法作图」（关键词 周期）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-623",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T1",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「周期与五点法作图」（关键词 周期）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-627",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T1",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「周期与五点法作图」（关键词 图象）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-630",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T1",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「周期与五点法作图」（关键词 五点法）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-634",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T1",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「周期与五点法作图」（关键词 图象）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-641",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T1",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「周期与五点法作图」（默认归型）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-645",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T1",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「周期与五点法作图」（默认归型）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-650",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T1",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「周期与五点法作图」（关键词 周期）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-653",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T1",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「周期与五点法作图」（关键词 作出）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-655",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T1",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「周期与五点法作图」（默认归型）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-660",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T1",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「周期与五点法作图」（关键词 周期）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-661",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T1",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「周期与五点法作图」（关键词 周期）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-SX-83",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T1",
+      "level": "A",
+      "reason": "textbook「5.4 三角函数的图象与性质」→ SX-5-4（节标题直接命中）；题型「周期与五点法作图」（关键词 周期）",
+      "knowledge": "5.4 三角函数的图象与性质"
+    },
+    {
+      "id": "TEXTBOOK-SX-84",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T1",
+      "level": "A",
+      "reason": "textbook「5.4 三角函数的图象与性质」→ SX-5-4（节标题直接命中）；题型「周期与五点法作图」（默认归型）",
+      "knowledge": "5.4 三角函数的图象与性质"
+    },
+    {
+      "id": "TEXTBOOK-SX-89",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T1",
+      "level": "A",
+      "reason": "textbook「5.4 三角函数的图象与性质」→ SX-5-4（节标题直接命中）；题型「周期与五点法作图」（关键词 周期）",
+      "knowledge": "5.4 三角函数的图象与性质"
+    },
+    {
+      "id": "GK2026-SX-13",
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "C",
+      "reason": "knowledge「三角函数的奇偶性与单调性（含参求值）」命中别名「三角函数的奇偶性与单调性」→ SX-5-4-T2（C 级，先试点待确认）",
+      "knowledge": "三角函数的奇偶性与单调性（含参求值）"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-596",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 取值范围）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-598",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 单调）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-599",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 最大值）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-602",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 对称）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-603",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 成立）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-604",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 单调）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-605",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 最大值）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-608",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 对称）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-609",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 单调）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-610",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 对称）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-613",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 最大值）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-618",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 最大值）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-619",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 单调）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-621",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 成立）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-624",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 最大值）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-625",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 单调）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-629",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 单调）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-631",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 定义域）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-635",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 定义域）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-637",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 最大值）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-638",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 奇偶）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-639",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 单调）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-644",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 范围）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-649",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 定义域）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-651",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 最大值）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-652",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 奇偶）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-658",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 值域）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-659",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 最大值）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-662",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「单调区间、最值与对称性」（关键词 单调）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-SX-85",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook「5.4 三角函数的图象与性质」→ SX-5-4（节标题直接命中）；题型「单调区间、最值与对称性」（关键词 最大值）",
+      "knowledge": "5.4 三角函数的图象与性质"
+    },
+    {
+      "id": "TEXTBOOK-SX-87",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook「5.4 三角函数的图象与性质」→ SX-5-4（节标题直接命中）；题型「单调区间、最值与对称性」（关键词 单调）",
+      "knowledge": "5.4 三角函数的图象与性质"
+    },
+    {
+      "id": "TEXTBOOK-SX-88",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "A",
+      "reason": "textbook「5.4 三角函数的图象与性质」→ SX-5-4（节标题直接命中）；题型「单调区间、最值与对称性」（关键词 定义域）",
+      "knowledge": "5.4 三角函数的图象与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-597",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T3",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「比较大小与解三角不等式」（关键词 比较）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-601",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T3",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「比较大小与解三角不等式」（关键词 零点）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-606",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T3",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「比较大小与解三角不等式」（关键词 零点）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-622",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T3",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「比较大小与解三角不等式」（关键词 比较）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-626",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T3",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「比较大小与解三角不等式」（关键词 比较）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-632",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T3",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「比较大小与解三角不等式」（关键词 比较）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-636",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T3",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「比较大小与解三角不等式」（关键词 比较）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-640",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T3",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「比较大小与解三角不等式」（关键词 是否存在）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-642",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T3",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「比较大小与解三角不等式」（关键词 满足条件）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-643",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T3",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「比较大小与解三角不等式」（关键词 满足条件）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-646",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T3",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「比较大小与解三角不等式」（关键词 满足条件）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-647",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T3",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「比较大小与解三角不等式」（关键词 满足条件）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-648",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T3",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-4（B 版合节，按默认节归属）；题型「比较大小与解三角不等式」（关键词 解集）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-SX-86",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T3",
+      "level": "A",
+      "reason": "textbook「5.4 三角函数的图象与性质」→ SX-5-4（节标题直接命中）；题型「比较大小与解三角不等式」（关键词 比较）",
+      "knowledge": "5.4 三角函数的图象与性质"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-689",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T1",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「两角和差公式求值与化简」（关键词 求.*值）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-691",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T1",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「两角和差公式求值与化简」（关键词 cos（α）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-692",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T1",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「两角和差公式求值与化简」（默认归型）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-695",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T1",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「两角和差公式求值与化简」（关键词 cos（α）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-696",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T1",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「两角和差公式求值与化简」（关键词 求.*值）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-699",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T1",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「两角和差公式求值与化简」（关键词 求.*值）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-700",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T1",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「两角和差公式求值与化简」（默认归型）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-701",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T1",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「两角和差公式求值与化简」（关键词 tan（）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-702",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T1",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「两角和差公式求值与化简」（默认归型）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-704",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T1",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「两角和差公式求值与化简」（默认归型）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-705",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T1",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「两角和差公式求值与化简」（默认归型）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-707",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T1",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「两角和差公式求值与化简」（关键词 求.*值）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-716",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T1",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「两角和差公式求值与化简」（关键词 求.*值）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-718",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T1",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「两角和差公式求值与化简」（关键词 求.*值）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-719",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T1",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「两角和差公式求值与化简」（关键词 cos（α）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-720",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T1",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「两角和差公式求值与化简」（关键词 sin（α）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-728",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T1",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「两角和差公式求值与化简」（关键词 sin（α）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-729",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T1",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「两角和差公式求值与化简」（关键词 cos（α）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-730",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T1",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「两角和差公式求值与化简」（关键词 sin（α）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-732",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T1",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「两角和差公式求值与化简」（关键词 化简）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-737",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T1",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「两角和差公式求值与化简」（关键词 求.*值）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-SX-90",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T1",
+      "level": "A",
+      "reason": "textbook「5.5 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「两角和差公式求值与化简」（关键词 求.*值）",
+      "knowledge": "5.5 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-693",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T2",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「二倍角与降幂公式」（关键词 cos2）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-694",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T2",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「二倍角与降幂公式」（关键词 cos2）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-703",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T2",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「二倍角与降幂公式」（关键词 cos2）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-708",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T2",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「二倍角与降幂公式」（关键词 2sin）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-709",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T2",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「二倍角与降幂公式」（关键词 2α）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-710",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T2",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「二倍角与降幂公式」（关键词 2cos）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-711",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T2",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「二倍角与降幂公式」（关键词 2α）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-712",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T2",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「二倍角与降幂公式」（关键词 2α）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-714",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T2",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「二倍角与降幂公式」（关键词 2α）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-715",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T2",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「二倍角与降幂公式」（关键词 cos2）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-725",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T2",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「二倍角与降幂公式」（关键词 cos2）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-731",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T2",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「二倍角与降幂公式」（关键词 cos2）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-735",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T2",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「二倍角与降幂公式」（关键词 2cos）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-736",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T2",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「二倍角与降幂公式」（关键词 2θ）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-739",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T2",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「二倍角与降幂公式」（关键词 2α）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-690",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T3",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「辅助角、半角与恒等证明」（关键词 证明）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-697",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T3",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「辅助角、半角与恒等证明」（关键词 证明）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-698",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T3",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「辅助角、半角与恒等证明」（关键词 证明）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-706",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T3",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「辅助角、半角与恒等证明」（关键词 周期）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-713",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T3",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「辅助角、半角与恒等证明」（关键词 周期）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-717",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T3",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「辅助角、半角与恒等证明」（关键词 周期）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-721",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T3",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「辅助角、半角与恒等证明」（关键词 证明）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-722",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T3",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「辅助角、半角与恒等证明」（关键词 周期）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-723",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T3",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「辅助角、半角与恒等证明」（关键词 周期）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-724",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T3",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「辅助角、半角与恒等证明」（关键词 半角）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-726",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T3",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「辅助角、半角与恒等证明」（关键词 求证）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-727",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T3",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「辅助角、半角与恒等证明」（关键词 证明）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-733",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T3",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「辅助角、半角与恒等证明」（关键词 求证）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-734",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T3",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「辅助角、半角与恒等证明」（关键词 求证）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-738",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T3",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「辅助角、半角与恒等证明」（关键词 周期）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-740",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-5",
+      "typeId": "SX-5-5-T3",
+      "level": "A",
+      "reason": "textbook-b「8.2 三角恒等变换」→ SX-5-5（节标题直接命中）；题型「辅助角、半角与恒等证明」（关键词 最值）",
+      "knowledge": "8.2 三角恒等变换"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-614",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-6",
+      "typeId": "SX-5-6-T1",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-6（B 版合节，按关键词「得到函数」分流）；题型「图象变换（平移与伸缩）」（关键词 得到）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-616",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-6",
+      "typeId": "SX-5-6-T1",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-6（B 版合节，按关键词「得到函数」分流）；题型「图象变换（平移与伸缩）」（关键词 得到）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-617",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-6",
+      "typeId": "SX-5-6-T1",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-6（B 版合节，按关键词「变换」分流）；题型「图象变换（平移与伸缩）」（关键词 变换）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-628",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-6",
+      "typeId": "SX-5-6-T1",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-6（B 版合节，按关键词「变换」分流）；题型「图象变换（平移与伸缩）」（关键词 变换）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-654",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-6",
+      "typeId": "SX-5-6-T1",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-6（B 版合节，按关键词「得到函数」分流）；题型「图象变换（平移与伸缩）」（关键词 得到）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-656",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-6",
+      "typeId": "SX-5-6-T1",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-6（B 版合节，按关键词「变换」分流）；题型「图象变换（平移与伸缩）」（关键词 变换）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-657",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-6",
+      "typeId": "SX-5-6-T1",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-6（B 版合节，按关键词「变换」分流）；题型「图象变换（平移与伸缩）」（关键词 变换）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-SX-91",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-6",
+      "typeId": "SX-5-6-T1",
+      "level": "A",
+      "reason": "textbook「5.6 函数$y=Asin$(ω$x+$)」→ SX-5-6（节标题直接命中）；题型「图象变换（平移与伸缩）」（关键词 得到）",
+      "knowledge": "5.6 函数$y=Asin$(ω$x+$)"
+    },
+    {
+      "id": "TEXTBOOK-SX-93",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-6",
+      "typeId": "SX-5-6-T1",
+      "level": "A",
+      "reason": "textbook「5.6 函数$y=Asin$(ω$x+$)」→ SX-5-6（节标题直接命中）；题型「图象变换（平移与伸缩）」（关键词 变换）",
+      "knowledge": "5.6 函数$y=Asin$(ω$x+$)"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-612",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-6",
+      "typeId": "SX-5-6-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-6（B 版合节，按关键词「Asin」分流）；题型「由图象或条件求解析式」（关键词 解析式）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-663",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-6",
+      "typeId": "SX-5-6-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-6（B 版合节，按关键词「Asin」分流）；题型「由图象或条件求解析式」（关键词 解析式）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-665",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-6",
+      "typeId": "SX-5-6-T2",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-6（B 版合节，按关键词「振幅」分流）；题型「由图象或条件求解析式」（关键词 求.*式）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-615",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-6",
+      "typeId": "SX-5-6-T3",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-6（B 版合节，按关键词「振幅」分流）；题型「振幅、周期、频率与性质」（关键词 振幅）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-633",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-6",
+      "typeId": "SX-5-6-T3",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-6（B 版合节，按关键词「ω」分流）；题型「振幅、周期、频率与性质」（关键词 周期）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-SX-92",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-6",
+      "typeId": "SX-5-6-T3",
+      "level": "A",
+      "reason": "textbook「5.6 函数$y=Asin$(ω$x+$)」→ SX-5-6（节标题直接命中）；题型「振幅、周期、频率与性质」（关键词 周期）",
+      "knowledge": "5.6 函数$y=Asin$(ω$x+$)"
+    },
+    {
+      "id": "TEXTBOOK-SX-94",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-7",
+      "typeId": "SX-5-7-T1",
+      "level": "A",
+      "reason": "textbook「5.7 三角函数的应用」→ SX-5-7（节标题直接命中）；题型「周期现象与三角函数模型刻画」（关键词 周期）",
+      "knowledge": "5.7 三角函数的应用"
+    },
+    {
+      "id": "TEXTBOOK-SX-97",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-7",
+      "typeId": "SX-5-7-T1",
+      "level": "A",
+      "reason": "textbook「5.7 三角函数的应用」→ SX-5-7（节标题直接命中）；题型「周期现象与三角函数模型刻画」（关键词 周期）",
+      "knowledge": "5.7 三角函数的应用"
+    },
+    {
+      "id": "TEXTBOOK-SX-96",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-7",
+      "typeId": "SX-5-7-T2",
+      "level": "A",
+      "reason": "textbook「5.7 三角函数的应用」→ SX-5-7（节标题直接命中）；题型「实际数据拟合与近似模型」（关键词 散点）",
+      "knowledge": "5.7 三角函数的应用"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-620",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-7",
+      "typeId": "SX-5-7-T3",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-7（B 版合节，按关键词「弹簧」分流）；题型「振动与简谐运动实例」（关键词 小球）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-664",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-5-7",
+      "typeId": "SX-5-7-T3",
+      "level": "A",
+      "reason": "textbook-b「7.3 三角函数的性质与图象」→ SX-5-7（B 版合节，按关键词「电流」分流）；题型「振动与简谐运动实例」（关键词 电流）",
+      "knowledge": "7.3 三角函数的性质与图象"
+    },
+    {
+      "id": "TEXTBOOK-SX-95",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-5-7",
+      "typeId": "SX-5-7-T3",
+      "level": "A",
+      "reason": "textbook「5.7 三角函数的应用」→ SX-5-7（节标题直接命中）；题型「振动与简谐运动实例」（关键词 振动）",
+      "knowledge": "5.7 三角函数的应用"
+    },
+    {
+      "id": "TEXTBOOK-WL-103",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-1-1",
+      "typeId": "WL-1-1-T1",
+      "level": "A",
+      "reason": "textbook「质点参考系」→ WL-1-1（节标题直接命中）；题型「质点与理想化模型」（关键词 质点）",
+      "knowledge": "质点参考系"
+    },
+    {
+      "id": "TEXTBOOK-WL-104",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-1-1",
+      "typeId": "WL-1-1-T2",
+      "level": "A",
+      "reason": "textbook「质点参考系」→ WL-1-1（节标题直接命中）；题型「参考系与运动的描述」（关键词 参考系）",
+      "knowledge": "质点参考系"
+    },
+    {
+      "id": "TEXTBOOK-WL-105",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-1-1",
+      "typeId": "WL-1-1-T3",
+      "level": "A",
+      "reason": "textbook「质点参考系」→ WL-1-1（节标题直接命中）；题型「概念辨析与易错判断」（关键词 说法）",
+      "knowledge": "质点参考系"
+    },
+    {
+      "id": "TEXTBOOK-WL-106",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-1-2",
+      "typeId": "WL-1-2-T1",
+      "level": "A",
+      "reason": "textbook「时间位移」→ WL-1-2（节标题直接命中）；题型「时刻与时间间隔」（关键词 时刻）",
+      "knowledge": "时间位移"
+    },
+    {
+      "id": "TEXTBOOK-WL-107",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-1-2",
+      "typeId": "WL-1-2-T1",
+      "level": "A",
+      "reason": "textbook「时间位移」→ WL-1-2（节标题直接命中）；题型「时刻与时间间隔」（默认归型）",
+      "knowledge": "时间位移"
+    },
+    {
+      "id": "TEXTBOOK-WL-108",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-1-2",
+      "typeId": "WL-1-2-T2",
+      "level": "A",
+      "reason": "textbook「时间位移」→ WL-1-2（节标题直接命中）；题型「路程与位移」（关键词 路程）",
+      "knowledge": "时间位移"
+    },
+    {
+      "id": "TEXTBOOK-WL-112",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-1-2",
+      "typeId": "WL-1-2-T2",
+      "level": "A",
+      "reason": "人工覆盖：位移与路程说法判断（误标在第一章加速度节名）；题型「路程与位移」",
+      "knowledge": "速度变化快慢的描述--加速度"
+    },
+    {
+      "id": "TEXTBOOK-WL-113",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-1-3",
+      "typeId": "WL-1-3-T2",
+      "level": "A",
+      "reason": "人工覆盖：两半位移的平均速度（误标在加速度节名）；题型「平均速度的计算」",
+      "knowledge": "速度变化快慢的描述--加速度"
+    },
+    {
+      "id": "TEXTBOOK-WL-111",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-1-4",
+      "typeId": "WL-1-4-T1",
+      "level": "A",
+      "reason": "textbook「0.15 物体运动的速度随时间变化的情况可以用图像来直观」→ WL-1-4（节标题直接命中）；题型「加速度概念与方向」（默认归型）",
+      "knowledge": "0.15 物体运动的速度随时间变化的情况可以用图像来直观"
+    },
+    {
+      "id": "TEXTBOOK-WL-114",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-1-4",
+      "typeId": "WL-1-4-T1",
+      "level": "A",
+      "reason": "textbook「速度变化快慢的描述--加速度」→ WL-1-4（A 版合节，按默认节归属）；题型「加速度概念与方向」（关键词 加速度）",
+      "knowledge": "速度变化快慢的描述--加速度"
+    },
+    {
+      "id": "TEXTBOOK-WL-115",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-1-4",
+      "typeId": "WL-1-4-T1",
+      "level": "A",
+      "reason": "textbook「速度变化快慢的描述--加速度」→ WL-1-4（A 版合节，按默认节归属）；题型「加速度概念与方向」（关键词 加速度）",
+      "knowledge": "速度变化快慢的描述--加速度"
+    },
+    {
+      "id": "TEXTBOOK-WL-110",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-1-4",
+      "typeId": "WL-1-4-T2",
+      "level": "A",
+      "reason": "textbook「0.15 物体运动的速度随时间变化的情况可以用图像来直观」→ WL-1-4（节标题直接命中）；题型「v-t 图像与速度变化描述」（关键词 图像）",
+      "knowledge": "0.15 物体运动的速度随时间变化的情况可以用图像来直观"
+    },
+    {
+      "id": "TEXTBOOK-WL-109",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-1-4",
+      "typeId": "WL-1-4-T3",
+      "level": "A",
+      "reason": "textbook「0.15 物体运动的速度随时间变化的情况可以用图像来直观」→ WL-1-4（节标题直接命中）；题型「标量矢量与概念辨析」（关键词 理由）",
+      "knowledge": "0.15 物体运动的速度随时间变化的情况可以用图像来直观"
+    },
+    {
+      "id": "TEXTBOOK-WL-116",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-2-1",
+      "typeId": "WL-2-1-T2",
+      "level": "A",
+      "reason": "textbook「实验:探究小车速度随时间变化的规律」→ WL-2-1（节标题直接命中）；题型「数据处理与 v-t 图像」（关键词 数据）",
+      "knowledge": "实验:探究小车速度随时间变化的规律"
+    },
+    {
+      "id": "TEXTBOOK-WL-117",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-2-1",
+      "typeId": "WL-2-1-T2",
+      "level": "A",
+      "reason": "textbook「实验:探究小车速度随时间变化的规律」→ WL-2-1（节标题直接命中）；题型「数据处理与 v-t 图像」（关键词 图像）",
+      "knowledge": "实验:探究小车速度随时间变化的规律"
+    },
+    {
+      "id": "TEXTBOOK-WL-118",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-2-2",
+      "typeId": "WL-2-2-T1",
+      "level": "A",
+      "reason": "textbook「匀变速直线运动的速度与时间的关系」→ WL-2-2（节标题直接命中）；题型「速度公式 v=v0+at 的应用」（关键词 速度）",
+      "knowledge": "匀变速直线运动的速度与时间的关系"
+    },
+    {
+      "id": "TEXTBOOK-WL-121",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-2-2",
+      "typeId": "WL-2-2-T2",
+      "level": "A",
+      "reason": "textbook「匀变速直线运动的速度与时间的关系」→ WL-2-2（节标题直接命中）；题型「v-t 图像分析」（关键词 图像）",
+      "knowledge": "匀变速直线运动的速度与时间的关系"
+    },
+    {
+      "id": "TEXTBOOK-WL-119",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-2-2",
+      "typeId": "WL-2-2-T3",
+      "level": "A",
+      "reason": "textbook「匀变速直线运动的速度与时间的关系」→ WL-2-2（节标题直接命中）；题型「刹车与多过程问题」（关键词 减速）",
+      "knowledge": "匀变速直线运动的速度与时间的关系"
+    },
+    {
+      "id": "TEXTBOOK-WL-120",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-2-2",
+      "typeId": "WL-2-2-T3",
+      "level": "A",
+      "reason": "textbook「匀变速直线运动的速度与时间的关系」→ WL-2-2（节标题直接命中）；题型「刹车与多过程问题」（关键词 着陆）",
+      "knowledge": "匀变速直线运动的速度与时间的关系"
+    },
+    {
+      "id": "TEXTBOOK-WL-122",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-2-3",
+      "typeId": "WL-2-3-T1",
+      "level": "A",
+      "reason": "textbook「匀变速直线运动的位移与时间的关系」→ WL-2-3（节标题直接命中）；题型「位移公式 x=v0t+½at² 的应用」（关键词 下坡）",
+      "knowledge": "匀变速直线运动的位移与时间的关系"
+    },
+    {
+      "id": "TEXTBOOK-WL-125",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-2-3",
+      "typeId": "WL-2-3-T1",
+      "level": "A",
+      "reason": "textbook「匀变速直线运动的位移与时间的关系」→ WL-2-3（节标题直接命中）；题型「位移公式 x=v0t+½at² 的应用」（关键词 位移）",
+      "knowledge": "匀变速直线运动的位移与时间的关系"
+    },
+    {
+      "id": "TEXTBOOK-WL-126",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-2-3",
+      "typeId": "WL-2-3-T1",
+      "level": "A",
+      "reason": "textbook「匀变速直线运动的位移与时间的关系」→ WL-2-3（节标题直接命中）；题型「位移公式 x=v0t+½at² 的应用」（关键词 匀减速）",
+      "knowledge": "匀变速直线运动的位移与时间的关系"
+    },
+    {
+      "id": "TEXTBOOK-WL-123",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-2-3",
+      "typeId": "WL-2-3-T2",
+      "level": "A",
+      "reason": "textbook「匀变速直线运动的位移与时间的关系」→ WL-2-3（节标题直接命中）；题型「速度—位移关系与刹车痕迹」（关键词 制动）",
+      "knowledge": "匀变速直线运动的位移与时间的关系"
+    },
+    {
+      "id": "TEXTBOOK-WL-127",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-2-3",
+      "typeId": "WL-2-3-T2",
+      "level": "A",
+      "reason": "textbook「匀变速直线运动的位移与时间的关系」→ WL-2-3（节标题直接命中）；题型「速度—位移关系与刹车痕迹」（关键词 磨痕）",
+      "knowledge": "匀变速直线运动的位移与时间的关系"
+    },
+    {
+      "id": "TEXTBOOK-WL-124",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-2-3",
+      "typeId": "WL-2-3-T3",
+      "level": "A",
+      "reason": "textbook「匀变速直线运动的位移与时间的关系」→ WL-2-3（节标题直接命中）；题型「追及相遇与多过程问题」（关键词 同时）",
+      "knowledge": "匀变速直线运动的位移与时间的关系"
+    },
+    {
+      "id": "TEXTBOOK-WL-128",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-2-4",
+      "typeId": "WL-2-4-T1",
+      "level": "A",
+      "reason": "textbook「自由落体运动」→ WL-2-4（节标题直接命中）；题型「自由落体运动规律」（关键词 自由落体）",
+      "knowledge": "自由落体运动"
+    },
+    {
+      "id": "TEXTBOOK-WL-129",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-2-4",
+      "typeId": "WL-2-4-T2",
+      "level": "A",
+      "reason": "textbook「自由落体运动」→ WL-2-4（节标题直接命中）；题型「比例关系与连续相等时间」（关键词 前 1 s）",
+      "knowledge": "自由落体运动"
+    },
+    {
+      "id": "TEXTBOOK-WL-132",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-3-1",
+      "typeId": "WL-3-1-T1",
+      "level": "A",
+      "reason": "textbook「重力与弹力」→ WL-3-1（节标题直接命中）；题型「力与重力、重心」（关键词 重心）",
+      "knowledge": "重力与弹力"
+    },
+    {
+      "id": "TEXTBOOK-WL-130",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-3-1",
+      "typeId": "WL-3-1-T3",
+      "level": "A",
+      "reason": "textbook「重力与弹力」→ WL-3-1（节标题直接命中）；题型「受力分析与微小形变」（关键词 形变）",
+      "knowledge": "重力与弹力"
+    },
+    {
+      "id": "TEXTBOOK-WL-131",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-3-1",
+      "typeId": "WL-3-1-T3",
+      "level": "A",
+      "reason": "textbook「重力与弹力」→ WL-3-1（节标题直接命中）；题型「受力分析与微小形变」（关键词 几个力）",
+      "knowledge": "重力与弹力"
+    },
+    {
+      "id": "TEXTBOOK-WL-133",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-3-1",
+      "typeId": "WL-3-1-T3",
+      "level": "A",
+      "reason": "textbook「重力与弹力」→ WL-3-1（节标题直接命中）；题型「受力分析与微小形变」（关键词 几个力）",
+      "knowledge": "重力与弹力"
+    },
+    {
+      "id": "TEXTBOOK-WL-134",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-3-1",
+      "typeId": "WL-3-1-T3",
+      "level": "A",
+      "reason": "textbook「重力与弹力」→ WL-3-1（节标题直接命中）；题型「受力分析与微小形变」（关键词 微小形变）",
+      "knowledge": "重力与弹力"
+    },
+    {
+      "id": "TEXTBOOK-WL-135",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-3-2",
+      "typeId": "WL-3-2-T1",
+      "level": "A",
+      "reason": "textbook「摩擦力」→ WL-3-2（节标题直接命中）；题型「滑动摩擦力」（关键词 压力）",
+      "knowledge": "摩擦力"
+    },
+    {
+      "id": "TEXTBOOK-WL-136",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-3-2",
+      "typeId": "WL-3-2-T2",
+      "level": "A",
+      "reason": "textbook「摩擦力」→ WL-3-2（节标题直接命中）；题型「静摩擦力与方向判断」（关键词 静止）",
+      "knowledge": "摩擦力"
+    },
+    {
+      "id": "TEXTBOOK-WL-138",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-3-2",
+      "typeId": "WL-3-2-T2",
+      "level": "A",
+      "reason": "textbook「摩擦力」→ WL-3-2（节标题直接命中）；题型「静摩擦力与方向判断」（关键词 匀速）",
+      "knowledge": "摩擦力"
+    },
+    {
+      "id": "TEXTBOOK-WL-137",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-3-2",
+      "typeId": "WL-3-2-T3",
+      "level": "A",
+      "reason": "textbook「摩擦力」→ WL-3-2（节标题直接命中）；题型「摩擦力计算与临界问题」（关键词 至少）",
+      "knowledge": "摩擦力"
+    },
+    {
+      "id": "TEXTBOOK-WL-139",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-3-3",
+      "typeId": "WL-3-3-T1",
+      "level": "A",
+      "reason": "textbook「牛顿第三定律」→ WL-3-3（节标题直接命中）；题型「作用力与反作用力」（关键词 弹簧秤）",
+      "knowledge": "牛顿第三定律"
+    },
+    {
+      "id": "TEXTBOOK-WL-140",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-3-3",
+      "typeId": "WL-3-3-T2",
+      "level": "A",
+      "reason": "textbook「牛顿第三定律」→ WL-3-3（节标题直接命中）；题型「相互作用与平衡力的辨析」（关键词 平衡）",
+      "knowledge": "牛顿第三定律"
+    },
+    {
+      "id": "TEXTBOOK-WL-141",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-3-3",
+      "typeId": "WL-3-3-T2",
+      "level": "A",
+      "reason": "textbook「牛顿第三定律」→ WL-3-3（节标题直接命中）；题型「相互作用与平衡力的辨析」（关键词 平衡）",
+      "knowledge": "牛顿第三定律"
+    },
+    {
+      "id": "TEXTBOOK-WL-142",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-3-3",
+      "typeId": "WL-3-3-T3",
+      "level": "A",
+      "reason": "textbook「牛顿第三定律」→ WL-3-3（节标题直接命中）；题型「多物体受力分析」（关键词 木块）",
+      "knowledge": "牛顿第三定律"
+    },
+    {
+      "id": "TEXTBOOK-WL-143",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-3-4",
+      "typeId": "WL-3-4-T1",
+      "level": "A",
+      "reason": "textbook「力的合成和分解」→ WL-3-4（节标题直接命中）；题型「合力与分力的范围」（关键词 合力）",
+      "knowledge": "力的合成和分解"
+    },
+    {
+      "id": "TEXTBOOK-WL-144",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-3-4",
+      "typeId": "WL-3-4-T2",
+      "level": "A",
+      "reason": "textbook「力的合成和分解」→ WL-3-4（节标题直接命中）；题型「平行四边形定则作图与计算」（关键词 方向）",
+      "knowledge": "力的合成和分解"
+    },
+    {
+      "id": "TEXTBOOK-WL-145",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-3-4",
+      "typeId": "WL-3-4-T2",
+      "level": "A",
+      "reason": "textbook「力的合成和分解」→ WL-3-4（节标题直接命中）；题型「平行四边形定则作图与计算」（关键词 作图）",
+      "knowledge": "力的合成和分解"
+    },
+    {
+      "id": "TEXTBOOK-WL-146",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-3-4",
+      "typeId": "WL-3-4-T2",
+      "level": "A",
+      "reason": "textbook「力的合成和分解」→ WL-3-4（节标题直接命中）；题型「平行四边形定则作图与计算」（关键词 分解）",
+      "knowledge": "力的合成和分解"
+    },
+    {
+      "id": "TEXTBOOK-WL-147",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-3-4",
+      "typeId": "WL-3-4-T2",
+      "level": "A",
+      "reason": "textbook「力的合成和分解」→ WL-3-4（节标题直接命中）；题型「平行四边形定则作图与计算」（关键词 夹角）",
+      "knowledge": "力的合成和分解"
+    },
+    {
+      "id": "TEXTBOOK-WL-148",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-3-4",
+      "typeId": "WL-3-4-T3",
+      "level": "A",
+      "reason": "textbook「力的合成和分解」→ WL-3-4（节标题直接命中）；题型「斜面与正交分解」（关键词 斜面）",
+      "knowledge": "力的合成和分解"
+    },
+    {
+      "id": "TEXTBOOK-WL-149",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-3-4",
+      "typeId": "WL-3-4-T3",
+      "level": "A",
+      "reason": "textbook「力的合成和分解」→ WL-3-4（节标题直接命中）；题型「斜面与正交分解」（关键词 斜面）",
+      "knowledge": "力的合成和分解"
+    },
+    {
+      "id": "TEXTBOOK-WL-151",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-3-5",
+      "typeId": "WL-3-5-T2",
+      "level": "A",
+      "reason": "textbook「共点力的平衡」→ WL-3-5（节标题直接命中）；题型「三力平衡与动态平衡」（关键词 对称）",
+      "knowledge": "共点力的平衡"
+    },
+    {
+      "id": "TEXTBOOK-WL-150",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-3-5",
+      "typeId": "WL-3-5-T3",
+      "level": "A",
+      "reason": "textbook「共点力的平衡」→ WL-3-5（节标题直接命中）；题型「劈与斜面平衡综合」（关键词 劈）",
+      "knowledge": "共点力的平衡"
+    },
+    {
+      "id": "TEXTBOOK-WL-152",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-4-1",
+      "typeId": "WL-4-1-T3",
+      "level": "A",
+      "reason": "textbook「牛顿第一定律」→ WL-4-1（节标题直接命中）；题型「力与运动关系辨析」（关键词 投弹）",
+      "knowledge": "牛顿第一定律"
+    },
+    {
+      "id": "TEXTBOOK-WL-153",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-4-1",
+      "typeId": "WL-4-1-T3",
+      "level": "A",
+      "reason": "textbook「牛顿第一定律」→ WL-4-1（节标题直接命中）；题型「力与运动关系辨析」（关键词 理由）",
+      "knowledge": "牛顿第一定律"
+    },
+    {
+      "id": "TEXTBOOK-WL-154",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-4-1",
+      "typeId": "WL-4-1-T3",
+      "level": "A",
+      "reason": "textbook「牛顿第一定律」→ WL-4-1（节标题直接命中）；题型「力与运动关系辨析」（关键词 说法）",
+      "knowledge": "牛顿第一定律"
+    },
+    {
+      "id": "TEXTBOOK-WL-165",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-4-2",
+      "typeId": "WL-4-2-T1",
+      "level": "A",
+      "reason": "人工覆盖：探究加速度与力关系实验装置（误标超重和失重）；题型「实验原理与控制变量」",
+      "knowledge": "超重和失重"
+    },
+    {
+      "id": "TEXTBOOK-WL-155",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-4-2",
+      "typeId": "WL-4-2-T2",
+      "level": "A",
+      "reason": "textbook「实验:探究加速度与力、质量的关系」→ WL-4-2（节标题直接命中）；题型「纸带数据处理与图像」（关键词 数据）",
+      "knowledge": "实验:探究加速度与力、质量的关系"
+    },
+    {
+      "id": "TEXTBOOK-WL-157",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-4-3",
+      "typeId": "WL-4-3-T1",
+      "level": "A",
+      "reason": "textbook「牛顿第二定律」→ WL-4-3（节标题直接命中）；题型「牛顿第二定律表达式与计算」（关键词 加速度）",
+      "knowledge": "牛顿第二定律"
+    },
+    {
+      "id": "TEXTBOOK-WL-156",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-4-3",
+      "typeId": "WL-4-3-T2",
+      "level": "A",
+      "reason": "textbook「牛顿第二定律」→ WL-4-3（节标题直接命中）；题型「力的瞬时性与合力分析」（关键词 提不动）",
+      "knowledge": "牛顿第二定律"
+    },
+    {
+      "id": "TEXTBOOK-WL-158",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-4-3",
+      "typeId": "WL-4-3-T3",
+      "level": "A",
+      "reason": "textbook「牛顿第二定律」→ WL-4-3（节标题直接命中）；题型「比例关系与图像」（关键词 几倍）",
+      "knowledge": "牛顿第二定律"
+    },
+    {
+      "id": "TEXTBOOK-WL-163",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-4-4",
+      "typeId": "WL-4-4-T2",
+      "level": "A",
+      "reason": "人工覆盖：由 W=Fl 推功的单位（误标在力学单位制节内但归导出单位）；题型「导出单位与单位制运算」",
+      "knowledge": "力学单位制"
+    },
+    {
+      "id": "TEXTBOOK-WL-159",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-4-5",
+      "typeId": "WL-4-5-T2",
+      "level": "A",
+      "reason": "textbook「力学单位制」→ WL-4-5（A 版合节，按关键词「阻力」分流）；题型「已知运动求受力」（关键词 减速）",
+      "knowledge": "力学单位制"
+    },
+    {
+      "id": "TEXTBOOK-WL-160",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-4-5",
+      "typeId": "WL-4-5-T2",
+      "level": "A",
+      "reason": "textbook「力学单位制」→ WL-4-5（A 版合节，按关键词「阻力」分流）；题型「已知运动求受力」（关键词 停下）",
+      "knowledge": "力学单位制"
+    },
+    {
+      "id": "TEXTBOOK-WL-161",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-4-5",
+      "typeId": "WL-4-5-T2",
+      "level": "A",
+      "reason": "textbook「力学单位制」→ WL-4-5（A 版合节，按关键词「推力」分流）；题型「已知运动求受力」（关键词 时间）",
+      "knowledge": "力学单位制"
+    },
+    {
+      "id": "TEXTBOOK-WL-162",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-4-5",
+      "typeId": "WL-4-5-T2",
+      "level": "A",
+      "reason": "textbook「力学单位制」→ WL-4-5（A 版合节，按关键词「刹车」分流）；题型「已知运动求受力」（关键词 刹车）",
+      "knowledge": "力学单位制"
+    },
+    {
+      "id": "TEXTBOOK-WL-164",
+      "source": "textbook",
+      "subject": "WL",
+      "secId": "WL-4-5",
+      "typeId": "WL-4-5-T3",
+      "level": "A",
+      "reason": "textbook「牛顿运动定律的应用」→ WL-4-5（节标题直接命中）；题型「多力合成与斜面综合」（关键词 互成）",
+      "knowledge": "牛顿运动定律的应用"
     }
   ],
   "unmapped": [
+    {
+      "id": "GK2026-HX-01",
+      "source": "gk2026-hb",
+      "subject": "HX",
+      "knowledge": "化学与生活（合理饮食与营养物质）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-HX-02",
+      "source": "gk2026-hb",
+      "subject": "HX",
+      "knowledge": "物质的分类（无机物与有机物辨析）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-HX-03",
+      "source": "gk2026-hb",
+      "subject": "HX",
+      "knowledge": "化学用语（核素符号、加聚方程式、电子式、离子方程式）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-HX-04",
+      "source": "gk2026-hb",
+      "subject": "HX",
+      "knowledge": "化学实验基本操作与装置评价",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-HX-05",
+      "source": "gk2026-hb",
+      "subject": "HX",
+      "knowledge": "元素周期律与元素推断（短周期主族元素）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-HX-06",
+      "source": "gk2026-hb",
+      "subject": "HX",
+      "knowledge": "晶体结构与性质（晶胞计算）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-HX-07",
+      "source": "gk2026-hb",
+      "subject": "HX",
+      "knowledge": "超分子与分子间作用力",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-HX-08",
+      "source": "gk2026-hb",
+      "subject": "HX",
+      "knowledge": "分子结构与性质（空间结构、杂化、键角、极性）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-HX-09",
+      "source": "gk2026-hb",
+      "subject": "HX",
+      "knowledge": "有机化合物结构与性质（力致变色、四元环开环、酰胺键）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-HX-10",
+      "source": "gk2026-hb",
+      "subject": "HX",
+      "knowledge": "无机物转化（铜及其化合物、配合物、ds 区元素）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-HX-11",
+      "source": "gk2026-hb",
+      "subject": "HX",
+      "knowledge": "化学平衡与催化剂（反应机理分析）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-HX-12",
+      "source": "gk2026-hb",
+      "subject": "HX",
+      "knowledge": "有机实验（黄酮醇制备：装置、氛围、产率分析）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-HX-13",
+      "source": "gk2026-hb",
+      "subject": "HX",
+      "knowledge": "物质结构与性质（事实与结构因素对应）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-HX-14",
+      "source": "gk2026-hb",
+      "subject": "HX",
+      "knowledge": "电化学（光电化学还原硝酸根制铵、脉冲偏压）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-HX-15",
+      "source": "gk2026-hb",
+      "subject": "HX",
+      "knowledge": "水溶液中的离子平衡（分布系数图、电离常数、物料守恒）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-HX-16",
+      "source": "gk2026-hb",
+      "subject": "HX",
+      "knowledge": "化工流程（赤铁矿制备电池级磷酸铁）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-HX-17",
+      "source": "gk2026-hb",
+      "subject": "HX",
+      "knowledge": "有机合成推断（某类激酶抑制剂的合成中间体 E）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-HX-18",
+      "source": "gk2026-hb",
+      "subject": "HX",
+      "knowledge": "实验制备（无水三氟甲磺酸镁的制备与产率计算）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-HX-19",
+      "source": "gk2026-hb",
+      "subject": "HX",
+      "knowledge": "反应热与化学平衡（球磨反应制高纯度氢气）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2025-SW-19",
+      "source": "gk2025-hb",
+      "subject": "SW",
+      "knowledge": "病毒的结构、增殖与基因表达",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2025-SW-20",
+      "source": "gk2025-hb",
+      "subject": "SW",
+      "knowledge": "mRNA 疫苗与体液免疫",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2025-SW-21",
+      "source": "gk2025-hb",
+      "subject": "SW",
+      "knowledge": "群落物种组成、种群增长与生态系统稳定性",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2025-SW-22",
+      "source": "gk2025-hb",
+      "subject": "SW",
+      "knowledge": "基因表达调控与植物激素调节",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SW-01",
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "knowledge": "生态工程与绿色低碳生产（十五五规划要求）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SW-02",
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "knowledge": "细胞间信息交流（信号分子与膜受体）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SW-03",
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "knowledge": "类器官（干细胞分化与培养条件）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SW-04",
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "knowledge": "生物固定与光合作用（光反应与暗反应的关系）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SW-05",
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "knowledge": "细胞信号传导（线粒体 DNA 与 cGAMP）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SW-06",
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "knowledge": "免疫细胞分化与吞噬作用",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SW-07",
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "knowledge": "酶活性探究（底物浓度、温度、酶浓度的影响）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SW-08",
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "knowledge": "基因表达调控与果实成熟（转录因子与激素）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SW-09",
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "knowledge": "产前检查（NIPT 与遗传病筛查）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SW-10",
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "knowledge": "群落演替与光合特性（芒萁的光饱和点与净光合速率）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SW-11",
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "knowledge": "细胞衰老与基因改造（FOXO3 与 SRCs）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SW-12",
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "knowledge": "免疫治疗（工程菌表达新抗原与特异性免疫）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SW-13",
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "knowledge": "寄生与根际微生物群落（菟丝子—大豆关系）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SW-14",
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "knowledge": "染色体结构变异（易位）与细胞分裂",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SW-15",
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "knowledge": "植物系统获得性抗性（SAR）与 NHP 信号分子",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SW-16",
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "knowledge": "脑机接口（BCI）与神经调节、语言中枢",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SW-17",
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "knowledge": "遗传规律（基因互作与连锁互换）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SW-18",
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "knowledge": "基因工程（PCR 引物设计与限制酶选择）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SW-19",
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "knowledge": "基因定位（人—鼠体细胞杂交与荧光原位杂交）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SW-20",
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "knowledge": "种间关系与生态位（黑背鸥与南露脊鲸）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SW-21",
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "knowledge": "泛素连接酶 Ubl 调控玉米低温响应与磷吸收",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SW-22",
+      "source": "gk2026-hb",
+      "subject": "SW",
+      "knowledge": "碱基编辑器（ABE）与基因编辑治疗",
+      "reason": "knowledge 未命中别名表"
+    },
     {
       "id": "GK2026-SX-01",
       "source": "gk2026-hb",
@@ -2188,13 +8571,6 @@
       "source": "gk2026-hb",
       "subject": "SX",
       "knowledge": "抛物线的焦点与两点间距离",
-      "reason": "knowledge 未命中别名表"
-    },
-    {
-      "id": "GK2026-SX-06",
-      "source": "gk2026-hb",
-      "subject": "SX",
-      "knowledge": "函数最值与恒成立（含参指数型分式函数）",
       "reason": "knowledge 未命中别名表"
     },
     {
@@ -2240,13 +8616,6 @@
       "reason": "knowledge 未命中别名表"
     },
     {
-      "id": "GK2026-SX-13",
-      "source": "gk2026-hb",
-      "subject": "SX",
-      "knowledge": "三角函数的奇偶性与单调性（含参求值）",
-      "reason": "knowledge 未命中别名表"
-    },
-    {
       "id": "GK2026-SX-14",
       "source": "gk2026-hb",
       "subject": "SX",
@@ -2282,10 +8651,101 @@
       "reason": "knowledge 未命中别名表"
     },
     {
-      "id": "GK2026-SX-19",
+      "id": "GK2026-WL-01",
       "source": "gk2026-hb",
-      "subject": "SX",
-      "knowledge": "函数综合（集合定义、奇偶性、单调性与抽象函数证明）",
+      "subject": "WL",
+      "knowledge": "原子核/核反应方程的配平（中子俘获）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-WL-02",
+      "source": "gk2026-hb",
+      "subject": "WL",
+      "knowledge": "光电效应/太阳能电池的发电条件与功率",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-WL-03",
+      "source": "gk2026-hb",
+      "subject": "WL",
+      "knowledge": "理想气体状态方程/温度与分子平均动能、碰撞频率",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-WL-04",
+      "source": "gk2026-hb",
+      "subject": "WL",
+      "knowledge": "电场/由 v-t 图像分析场强与电势、电势能",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-WL-05",
+      "source": "gk2026-hb",
+      "subject": "WL",
+      "knowledge": "共点力平衡/弹簧弹力与几何关系（圆环上套球）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-WL-06",
+      "source": "gk2026-hb",
+      "subject": "WL",
+      "knowledge": "万有引力/椭圆轨道半长轴与周期（开普勒第三定律）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-WL-08",
+      "source": "gk2026-hb",
+      "subject": "WL",
+      "knowledge": "理想变压器/多副线圈、功率与电流有效值最大值",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-WL-09",
+      "source": "gk2026-hb",
+      "subject": "WL",
+      "knowledge": "竖直圆环内圆周运动/机械能与对称性、向心力与支持力",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-WL-10",
+      "source": "gk2026-hb",
+      "subject": "WL",
+      "knowledge": "平抛/斜抛运动的包络（安全抛物线）与落到圆弧的最小速率",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-WL-11",
+      "source": "gk2026-hb",
+      "subject": "WL",
+      "knowledge": "实验：测量铅笔芯电阻率（螺旋测微器读数、ρ 表达式、图像求值、误差分析）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-WL-12",
+      "source": "gk2026-hb",
+      "subject": "WL",
+      "knowledge": "实验：验证牛顿第二定律（光电门测加速度、平衡摩擦、图像分析）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-WL-13",
+      "source": "gk2026-hb",
+      "subject": "WL",
+      "knowledge": "机械波/波形图判断传播方向、波长周期与质点振动时间",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-WL-14",
+      "source": "gk2026-hb",
+      "subject": "WL",
+      "knowledge": "带电粒子在电场中的加速与有界磁场中的圆周运动/几何关系",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-WL-15",
+      "source": "gk2026-hb",
+      "subject": "WL",
+      "knowledge": "机械能与动量/弹性正碰、斜面往返与多次碰撞的条件分析",
       "reason": "knowledge 未命中别名表"
     }
   ]

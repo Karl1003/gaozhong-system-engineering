@@ -1,5 +1,359 @@
 {
   "schema": "learning/section-labs/v1",
-  "note": "实验 → 节/节点人工映射（先物化生必修一）。P3 数学试点暂无绑定实验；其余学科待内容线补齐，不按章名猜。",
-  "links": []
+  "note": "必修一先行：实验挂接到节与节点；实验源头为应用/zones/lab/experiments-data.js（LAB_CATALOG）",
+  "links": [
+    {
+      "secId": "WL-1-3",
+      "labId": "WL-01",
+      "nodeIds": [],
+      "note": "打点计时器测速度"
+    },
+    {
+      "secId": "WL-2-1",
+      "labId": "WL-02",
+      "nodeIds": [],
+      "note": "探究小车速度随时间变化的规律"
+    },
+    {
+      "secId": "WL-2-4",
+      "labId": "WL-03",
+      "nodeIds": [],
+      "note": "测自由落体加速度"
+    },
+    {
+      "secId": "WL-3-1",
+      "labId": "WL-04",
+      "nodeIds": [
+        "弹力",
+        "胡克定律"
+      ],
+      "note": "探究弹簧弹力与形变量的关系"
+    },
+    {
+      "secId": "WL-3-2",
+      "labId": "WL-05",
+      "nodeIds": [],
+      "note": "探究滑动摩擦力的大小"
+    },
+    {
+      "secId": "WL-3-4",
+      "labId": "WL-06",
+      "nodeIds": [],
+      "note": "验证力的平行四边形定则"
+    },
+    {
+      "secId": "WL-4-2",
+      "labId": "WL-07",
+      "nodeIds": [],
+      "note": "探究加速度与力、质量的关系"
+    },
+    {
+      "secId": "WL-4-6",
+      "labId": "WL-08",
+      "nodeIds": [
+        "超重",
+        "失重",
+        "完全失重"
+      ],
+      "note": "超重与失重的观察"
+    },
+    {
+      "secId": "HX-1-1",
+      "labId": "HX-LAB-1.1",
+      "nodeIds": [
+        "分散系与胶体"
+      ],
+      "note": "氢氧化铁胶体制备与丁达尔效应"
+    },
+    {
+      "secId": "HX-1-2",
+      "labId": "HX-LAB-1.2",
+      "nodeIds": [
+        "电解质",
+        "电离",
+        "自由移动的离子"
+      ],
+      "note": "电解质溶液导电性"
+    },
+    {
+      "secId": "HX-1-2",
+      "labId": "HX-LAB-1.3",
+      "nodeIds": [
+        "离子反应",
+        "离子方程式"
+      ],
+      "note": "硫酸钠与氯化钡的离子反应"
+    },
+    {
+      "secId": "HX-2-1",
+      "labId": "HX-LAB-2.1",
+      "nodeIds": [
+        "保存",
+        "常温与氧气"
+      ],
+      "note": "钠的取用、切割与表面氧化"
+    },
+    {
+      "secId": "HX-2-1",
+      "labId": "HX-LAB-2.2",
+      "nodeIds": [
+        "加热与氧气"
+      ],
+      "note": "钠在空气中加热"
+    },
+    {
+      "secId": "HX-2-1",
+      "labId": "HX-LAB-2.3",
+      "nodeIds": [
+        "过氧化钠",
+        "与水反应"
+      ],
+      "note": "过氧化钠与水反应"
+    },
+    {
+      "secId": "HX-2-1",
+      "labId": "HX-LAB-2.4",
+      "nodeIds": [
+        "碳酸钠与碳酸氢钠"
+      ],
+      "note": "碳酸钠与碳酸氢钠性质对比"
+    },
+    {
+      "secId": "HX-2-1",
+      "labId": "HX-LAB-2.5",
+      "nodeIds": [
+        "碳酸钠与碳酸氢钠"
+      ],
+      "note": "碳酸钠与碳酸氢钠热稳定性"
+    },
+    {
+      "secId": "HX-2-1",
+      "labId": "HX-LAB-2.6",
+      "nodeIds": [
+        "焰色试验"
+      ],
+      "note": "焰色试验"
+    },
+    {
+      "secId": "HX-2-2",
+      "labId": "HX-LAB-2.7",
+      "nodeIds": [
+        "与非金属单质反应"
+      ],
+      "note": "氢气在氯气中燃烧"
+    },
+    {
+      "secId": "HX-2-2",
+      "labId": "HX-LAB-2.8",
+      "nodeIds": [
+        "与水反应",
+        "次氯酸 HClO：消毒与漂白"
+      ],
+      "note": "干燥氯气与湿润有色纸条"
+    },
+    {
+      "secId": "HX-2-2",
+      "labId": "HX-LAB-2.9",
+      "nodeIds": [
+        "氯离子的检验"
+      ],
+      "note": "氯离子的检验"
+    },
+    {
+      "secId": "HX-2-3",
+      "labId": "HX-LAB-2.10",
+      "nodeIds": [
+        "物质的量浓度",
+        "配制一定物质的量浓度的溶液"
+      ],
+      "note": "配制 100 mL 1.00 mol/L NaCl 溶液"
+    },
+    {
+      "secId": "HX-2-3",
+      "labId": "HX-LAB-1",
+      "nodeIds": [
+        "配制一定物质的量浓度的溶液"
+      ],
+      "note": "实验活动1 配制一定物质的量浓度的溶液"
+    },
+    {
+      "secId": "HX-3-1",
+      "labId": "HX-LAB-3.1",
+      "nodeIds": [
+        "铁的氢氧化物：Fe(OH)₂、Fe(OH)₃"
+      ],
+      "note": "氢氧化铁与氢氧化亚铁的生成"
+    },
+    {
+      "secId": "HX-3-1",
+      "labId": "HX-LAB-3.2",
+      "nodeIds": [
+        "KSCN 溶液检验 Fe³⁺"
+      ],
+      "note": "KSCN 检验 Fe3+"
+    },
+    {
+      "secId": "HX-3-1",
+      "labId": "HX-LAB-3.3",
+      "nodeIds": [
+        "Fe²⁺ 与 Fe³⁺ 相互转化",
+        "铁盐和亚铁盐"
+      ],
+      "note": "Fe3+ 与 Fe2+ 的相互转化"
+    },
+    {
+      "secId": "HX-3-1",
+      "labId": "HX-LAB-3.5b",
+      "nodeIds": [
+        "铁的单质"
+      ],
+      "note": "铁与水蒸气的反应（图 3-5，非编号实验）"
+    },
+    {
+      "secId": "HX-3-1",
+      "labId": "HX-LAB-2",
+      "nodeIds": [
+        "铁的单质",
+        "KSCN 溶液检验 Fe³⁺"
+      ],
+      "note": "实验活动2 铁及其化合物的性质"
+    },
+    {
+      "secId": "HX-3-2",
+      "labId": "HX-LAB-3.4",
+      "nodeIds": [
+        "铝和铝合金"
+      ],
+      "note": "铝与盐酸的反应"
+    },
+    {
+      "secId": "HX-3-2",
+      "labId": "HX-LAB-3.5",
+      "nodeIds": [
+        "铝和铝合金",
+        "Al₂O₃ 与 Al(OH)₃ 的两性"
+      ],
+      "note": "铝、氧化铝与氢氧化钠溶液的反应"
+    },
+    {
+      "secId": "HX-4-1",
+      "labId": "HX-LAB-4.1",
+      "nodeIds": [
+        "卤族元素"
+      ],
+      "note": "卤素单质间的置换反应"
+    },
+    {
+      "secId": "HX-4-2",
+      "labId": "HX-LAB-3",
+      "nodeIds": [
+        "元素性质随原子序数递增呈周期性变化",
+        "同周期从左到右"
+      ],
+      "note": "实验活动3 同周期、同主族元素性质的递变"
+    },
+    {
+      "secId": "SW-1-2",
+      "labId": "SW-01",
+      "nodeIds": [],
+      "note": "用高倍显微镜观察多种细胞"
+    },
+    {
+      "secId": "SW-2-1",
+      "labId": "SW-02",
+      "nodeIds": [],
+      "note": "检测生物组织中的糖类、脂肪、蛋白质"
+    },
+    {
+      "secId": "SW-2-5",
+      "labId": "SW-03",
+      "nodeIds": [],
+      "note": "观察 DNA 和 RNA 在细胞中的分布"
+    },
+    {
+      "secId": "SW-2-2",
+      "labId": "SW-04",
+      "nodeIds": [
+        "自由水：溶剂、参与代谢、运输",
+        "结合水：细胞结构组成成分",
+        "无机盐：离子形式"
+      ],
+      "note": "检测细胞中的无机盐与水分"
+    },
+    {
+      "secId": "SW-3-1",
+      "labId": "SW-05",
+      "nodeIds": [],
+      "note": "体验制备细胞膜的方法"
+    },
+    {
+      "secId": "SW-3-2",
+      "labId": "SW-06",
+      "nodeIds": [
+        "叶绿体：光合作用场所"
+      ],
+      "note": "观察叶绿体和细胞质流动"
+    },
+    {
+      "secId": "SW-3-3",
+      "labId": "SW-07",
+      "nodeIds": [],
+      "note": "制作真核细胞三维结构模型"
+    },
+    {
+      "secId": "SW-4-1",
+      "labId": "SW-08",
+      "nodeIds": [
+        "渗透作用",
+        "半透膜"
+      ],
+      "note": "探究植物细胞的吸水和失水"
+    },
+    {
+      "secId": "SW-5-1",
+      "labId": "SW-09",
+      "nodeIds": [],
+      "note": "比较过氧化氢在不同条件下的分解"
+    },
+    {
+      "secId": "SW-5-3",
+      "labId": "SW-10",
+      "nodeIds": [],
+      "note": "探究酵母菌细胞呼吸的方式"
+    },
+    {
+      "secId": "SW-5-4",
+      "labId": "SW-11",
+      "nodeIds": [
+        "色素：类囊体薄膜"
+      ],
+      "note": "绿叶中色素的提取和分离"
+    },
+    {
+      "secId": "SW-6-1",
+      "labId": "SW-12",
+      "nodeIds": [],
+      "note": "观察根尖分生组织细胞的有丝分裂"
+    },
+    {
+      "secId": "SW-5-1",
+      "labId": "SW-37",
+      "nodeIds": [],
+      "note": "淀粉酶对淀粉和蔗糖的水解作用"
+    },
+    {
+      "secId": "SW-5-1",
+      "labId": "SW-38",
+      "nodeIds": [],
+      "note": "影响酶活性的条件"
+    },
+    {
+      "secId": "SW-5-4",
+      "labId": "SW-39",
+      "nodeIds": [
+        "叶绿体：双层膜、基粒、基质"
+      ],
+      "note": "探究环境因素对光合作用强度的影响"
+    }
+  ]
 }

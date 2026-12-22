@@ -180,7 +180,7 @@ for (const subCode of subjectCodes) {
         } else {
           const routed = routeTextbookB(aliasRule, stemText);
           secId = routed.secId;
-          routeNote = routed.keyword ? `B 版合节，按关键词「${routed.keyword}」分流` : 'B 版合节，按默认节归属';
+          routeNote = routed.keyword ? `${sourceId === 'textbook' ? 'A' : 'B'} 版合节，按关键词「${routed.keyword}」分流` : `${sourceId === 'textbook' ? 'A' : 'B'} 版合节，按默认节归属`;
         }
         if (!sections[secId]) { skippedOutOfScope += 1; continue; }
         const pick = chooseType(secId, text);
@@ -198,7 +198,7 @@ for (const subCode of subjectCodes) {
         if (!item || !item.id) { fail(`guide/${subCode} 存在缺 id 题目`); continue; }
         const methodNo = String(item.methodNo || '').trim();
         if (!methodNo) continue;
-        const hits = sectionIds.flatMap((sid) => toArray(sections[sid].types)
+        const hits = sectionIds.filter((sid) => sections[sid].subject === subCode).flatMap((sid) => toArray(sections[sid].types)
           .filter((t) => toArray(t.methodRefs).includes(methodNo))
           .map((t) => ({ sid, tid: t.id, name: t.name })));
         if (!hits.length) continue;

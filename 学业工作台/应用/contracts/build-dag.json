@@ -108,6 +108,25 @@
       ]
     },
     {
+      "id": "relations",
+      "name": "学习关系索引",
+      "cmd": [
+        "node",
+        "scripts/build-relations.mjs"
+      ],
+      "deps": [
+        "map",
+        "card-brief",
+        "quiz"
+      ],
+      "outputs": [
+        "../content/learning/question-map.json",
+        "../content/learning/node-card.json",
+        "data/learning-index.js",
+        "data/learning-index-SX.js"
+      ]
+    },
+    {
       "id": "status",
       "name": "状态源",
       "cmd": [
@@ -160,7 +179,8 @@
         "status",
         "engineering",
         "topics",
-        "tri-bridge"
+        "tri-bridge",
+        "relations"
       ],
       "outputs": [
         "config/workbench.js",

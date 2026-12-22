@@ -155,6 +155,16 @@ function handleAction(el){
     render(); toast('已标：' + ({ remembered: '记住了', fuzzy: '模糊', forgot: '没记住' }[value] || value));
     return;
   }
+  if (action === 'ls-practice' || action === 'ls-practice-review') {
+    if (!window.WB) return;
+    const block = WB.LS && WB.LS.query && WB.LS.query.current ? WB.LS.query.current() : null;
+    const refs = block && block.targetRefs ? block.targetRefs : {};
+    window.WB.practiceIntent = action === 'ls-practice-review'
+      ? { mode: 'review' }
+      : { mode: 'follow', secId: refs.secId || '', typeId: el.dataset.type || '' };
+    navigate('practice');
+    return;
+  }
   if (action === 'ls-finish') {
     if (!window.WB || !WB.LS) return;
     const block = WB.LS.query.current();
@@ -520,7 +530,11 @@ function handleAction(el){
     const add = window.WB?.quickNotes?.add;
     if (!add) return toast('速记接口还没加载');
     const code = typeof SUBJECT_CODE_BY_NAME !== 'undefined' ? (SUBJECT_CODE_BY_NAME[c.subject] || 'ALL') : 'ALL';
-    add(`错题｜${c.subject}｜${c.title}｜错因：`, code, 'wrong', []);
+    const text = `错题｜${c.subject}｜${c.title}｜错因：`;
+    if (window.WB && WB.LS && WB.LS.command && WB.LS.command.quickNote) {
+      try { WB.LS.command.quickNote(text, { source: 'card', cardId: c.id }, code); } catch (e) {}
+    }
+    add(text, code, 'wrong', []);
     toast('已记到速记，去总览可补录');
     return;
   }

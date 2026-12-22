@@ -26,13 +26,17 @@ const files = {
   stateKeys: 'config/state-keys.json',
   index: 'src/modules.index.js',
   contract: 'contracts/module-contract.json',
-  ownership: 'contracts/module-ownership.json'
+  ownership: 'contracts/module-ownership.json',
+  practice: 'src/modules/practice.js',
+  practiceBank: 'src/practice-bank.js',
+  buildRelations: 'scripts/build-relations.mjs',
+  checkRelations: 'scripts/check-relations.mjs'
 };
 const missing = Object.entries(files).filter(([, p]) => !fs.existsSync(path.join(APP, p))).map(([k]) => k);
 ok('学习运行文件齐全', missing.length === 0, missing.length ? '缺失：' + missing.join('、') : `${Object.keys(files).length} 个文件`);
 
 const html = read(files.html);
-const refs = ['styles/learning.css', 'src/learning-store.js', 'src/learning-selectors.js', 'src/learning-session.js', 'src/today-start.js', 'src/progress-status.js', 'src/modules/lesson.js', 'id="quickNoteBtn"'];
+const refs = ['styles/learning.css', 'src/learning-store.js', 'src/learning-selectors.js', 'src/learning-session.js', 'src/today-start.js', 'src/progress-status.js', 'src/modules/lesson.js', 'data/learning-index.js', 'data/learning-index-SX.js', 'id="quickNoteBtn"'];
 const missRefs = refs.filter((x) => !html.includes(x));
 ok('入口已挂载学习运行层与快捷记', missRefs.length === 0, missRefs.length ? '缺：' + missRefs.join('、') : `${refs.length} 项引用`);
 
@@ -50,7 +54,8 @@ const selApi = ['gather', 'deriveIndex', 'sectionLookup', 'matchCardSection', 'n
 const selMiss = selApi.filter((x) => !new RegExp('function\\s+' + x + '\\s*\\(').test(sel));
 ok('选择器 API 完整', selMiss.length === 0, selMiss.length ? '缺：' + selMiss.join('、') : `${selApi.length} 个纯函数`);
 ok('低精力与移除轮换可用', /energy === 'low'/.test(sel) && /dismissed/.test(sel) && /swap/.test(sel), '低精力过滤、移除清单、换一个偏移');
-ok('无虚假题型证据', /typeCount:\s*0/.test(sel) && /types:\s*\[\]/.test(sel), '题型计数保持 0 与空数组，待题型索引接入');
+ok('题型由关系索引派生、计算真实证据', /quizLatest/.test(sel) && /typePassed/.test(sel) && /relSec/.test(sel) && /questionRelation/.test(sel) && /nodeCards/.test(sel) && !/types:\s*\[\],\s*typeCount:\s*0/.test(sel), '题型计数/过关来自关系索引与答题事件');
+ok('答题与错因事件入存储白名单', /'quiz_attempt'/.test(store) && /'quiz_error_tag'/.test(store), 'quiz_attempt + quiz_error_tag');
 
 const ses = read(files.session);
 const sesApi = ['startBlock', 'startAction', 'startQuick', 'startSection', 'resumeBlock', 'step', 'nodeCheck', 'cardRecall', 'finishBlock', 'quickNote', 'setPrefs', 'swap', 'switchMode'];
@@ -63,8 +68,14 @@ ok('总览 2.0 启动台骨架', /WB\.todayStart/.test(todayStart) && /lp-start/
 ok('五格轻入口与折叠区', ['继续上次', '预习下一节', '错题回炉', '背 1 段'].every((x) => todayStart.includes(x)) && /<details/.test(todayStart), '四个轻入口 + details 折叠');
 
 const lesson = read(files.lesson);
+const practice = read(files.practice);
+const practiceBank = read(files.practiceBank);
 ok('学习会话模块登记', /id:\s*'lesson'/.test(lesson) && /route:\s*'#lesson'/.test(lesson) && /styleSlot:\s*'K1'/.test(lesson) && /wbModule\s*=\s*manifest\.id/.test(lesson), 'lesson/#lesson/K1');
-ok('会话步骤覆盖', ['ls-node', 'ls-card-recall', 'ls-finish', 'lessonQuestion', 'lessonCloseNote', 'toggle-focus'].every((x) => lesson.includes(x)) && /下一批接入/.test(lesson), '节点四态/卡片回忆/收口/问题/专注/题型诚实提示');
+ok('会话步骤覆盖', ['ls-node', 'ls-card-recall', 'ls-finish', 'lessonQuestion', 'lessonCloseNote', 'toggle-focus'].every((x) => lesson.includes(x)) && /下一批/.test(lesson) === false && /不伪造题型数量/.test(lesson), '节点四态/卡片回忆/收口/问题/专注/题型空态诚实');
+ok('课次题型步骤接关系索引', /ls-practice/.test(lesson) && /ls-practice-review/.test(lesson) && /ls-type-row/.test(lesson) && /题型已对/.test(lesson) && /ls-practice-review/.test(read(files.actions)) && /practiceIntent/.test(read(files.actions)), '题型行/练这个题型/去回炉/意图传递');
+ok('题库四模式与跟课练闭环', ['follow', 'review', 'paper', 'free'].every((x) => practice.includes("'" + x + "'")) && /pr-modes/.test(practice) && /loadCustom/.test(practice) && /quiz_attempt/.test(practice) && /quiz_error_tag/.test(practice) && /errtag/.test(practice) && /errorQueue\(/.test(practiceBank) && /ensureLearningIndex/.test(practiceBank), '四模式/跟课练/回炉/写事件/错因');
+ok('卡片三键写事件', /card_recall/.test(read(files.actions)) && /review-remember/.test(read(files.actions)) && /review-forget/.test(read(files.actions)) && /quickNote/.test(read(files.actions)), '记住了/没记住/card-to-note 均写学习事件');
+ok('关系索引构建与检查脚本齐全', /WB_LEARNING_SHARDS/.test(read(files.buildRelations)) && /unmapped/.test(read(files.buildRelations)) && /check-relations/.test(read(files.checkRelations)), '确定性构建 + 覆盖率闸门');
 ok('路由与标题接入', /lesson/.test(read(files.router)) && /learning-session\.js/.test(read(files.router)) === false && /learning-session/.test(html), 'router + 入口挂载');
 
 const pg = read(files.progress);

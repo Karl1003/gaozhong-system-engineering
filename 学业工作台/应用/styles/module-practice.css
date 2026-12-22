@@ -88,3 +88,25 @@
 @media(prefers-reduced-motion:reduce){
   [data-wb-module="practice"] .pr-source,[data-wb-module="practice"] .pr-opt,[data-wb-module="practice"] .pr-chip{transition:none}
 }
+/* P3：四模式 tab、跟课练/回炉头部、错因标签 */
+[data-wb-module="practice"] .pr-modes{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:4px}
+[data-wb-module="practice"] .pr-mode{border:0;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;padding:7px 14px;background:transparent;color:var(--tx2);font:inherit;font-size:13px;cursor:pointer;transition:color .16s ease,border-color .16s ease,background-color .16s ease}
+[data-wb-module="practice"] .pr-mode:hover{color:var(--tx);background:var(--panel2)}
+[data-wb-module="practice"] .pr-mode.is-on{color:var(--tx);border-bottom-color:var(--deepseek-line);font-weight:650;background:var(--deepseek-weak)}
+[data-wb-module="practice"] .pr-follow-head{display:grid;gap:10px;padding:14px 16px}
+[data-wb-module="practice"] .pr-follow-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+[data-wb-module="practice"] .pr-follow-top>div{display:grid;gap:4px;min-width:0}
+[data-wb-module="practice"] .pr-follow-top b{font-size:16px;line-height:1.35}
+[data-wb-module="practice"] .pr-type-chips{margin-top:2px}
+[data-wb-module="practice"] .pr-empty-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+[data-wb-module="practice"] .pr-errtags{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 10px;border:1px dashed var(--rose-line);border-radius:10px;font-size:12px;color:var(--tx3)}
+[data-wb-module="practice"] .pr-errtags .chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:transparent;color:var(--tx2);font:inherit;font-size:11.5px;cursor:pointer}
+[data-wb-module="practice"] .pr-errtags .chip:hover{border-color:var(--rose-line);color:var(--tx)}
+[data-wb-module="practice"] .pr-errtags .chip.on{border-color:var(--rose-line);background:var(--rose-weak,rgba(169,93,93,.10));color:var(--tx)}
+[data-wb-module="practice"] .pr-errtags b{color:var(--rose);font-weight:650}
+[data-wb-module="practice"] .pr-source-summary{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 4px 0;font-size:11.5px;color:var(--tx3);line-height:1.6}
+[data-wb-module="practice"] .pr-source-summary-item b{color:var(--tx2);font-weight:600}
+@media(max-width:560px){
+  [data-wb-module="practice"] .pr-mode{padding:6px 10px;font-size:12px}
+  [data-wb-module="practice"] .pr-follow-top{display:grid}
+}

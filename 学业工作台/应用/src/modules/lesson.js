@@ -17,7 +17,7 @@
       return '<span class="ls-card-link">' + esc(c.title) + '</span>';
     }).join('');
     return '<div class="card ls-sec-head"><div><span class="kicker">' + esc((pack.subject && pack.subject.name) || '') + ' · ' + esc(pack.chapter && pack.chapter.title || '') + '</span><h2>' + esc(pack.section.title || secId) + '</h2>' +
-      '<p class="footnote">' + ((pack.nodes || []).length) + ' 个节点 · 状态 ' + esc(st ? st.label : '未学') + (pack.up && pack.up.length ? ' · 前置：' + esc(pack.up.join('、')) : '') + '</p></div>' +
+      '<p class="footnote">' + ((pack.nodes || []).length) + ' 个节点' + (st && st.typeCount ? ' · 题型 ' + st.typePassed + '/' + st.typeCount + ' 已过关' : '') + ' · 状态 ' + esc(st ? st.label : '未学') + (pack.up && pack.up.length ? ' · 前置：' + esc(pack.up.join('、')) : '') + '</p></div>' +
       '<div class="ls-sec-acts"><button class="btn ghost small" data-action="open-kn-sec" data-code="' + esc(refs.subject || '') + '" data-ci="' + (refs.ci == null ? 0 : refs.ci) + '" data-si="' + (refs.si == null ? 0 : refs.si) + '">打开这一节</button></div>' +
       (cards ? '<div class="ls-card-links"><span class="kicker">相关卡</span>' + cards + '</div>' : '') + '</div>';
   }
@@ -43,7 +43,7 @@
     }
     if (block.kind === 'practice') {
       var errs2 = WB.LS.query.errorQueue({});
-      return '<div class="ls-panel"><h3>回炉要打的位置</h3>' + (errs2.length ? '<div class="ls-err-list">' + errs2.slice(0, 8).map(function (x) { return '<div class="ls-err-row"><span class="pill rose">' + esc(x.tag || '错题') + '</span><b>' + esc(x.title) + '</b></div>'; }).join('') + '</div>' : '<p class="footnote">当前没有错题记录；可以先去题库自由练。</p>') + '<div class="ls-link-row"><button class="btn small" data-nav="practice">去题库</button></div></div>';
+      return '<div class="ls-panel"><h3>回炉要打的位置</h3>' + (errs2.length ? '<div class="ls-err-list">' + errs2.slice(0, 8).map(function (x) { return '<div class="ls-err-row"><span class="pill rose">' + esc(x.tag || '错题') + '</span><b>' + esc(x.title) + '</b></div>'; }).join('') + '</div>' : '<p class="footnote">当前没有错题记录；可以先去题库自由练。</p>') + '<div class="ls-link-row"><button class="btn small" data-action="ls-practice-review">打开回炉队列</button><button class="btn ghost small" data-nav="practice">去题库</button></div></div>';
     }
     if (block.kind === 'recite') {
       return '<div class="ls-panel"><h3>背 1 段，能复述就收口</h3><p class="ls-lead">打开必背，挑一段读三遍，再合上复述一遍。</p><div class="ls-link-row"><button class="btn small" data-action="open-recite" data-code="YW">打开必背</button></div></div>';
@@ -69,22 +69,34 @@
   }
   function renderTypes(block, ctx) {
     var refs = block.targetRefs || {};
-    return '<div class="ls-panel"><h3>过题型</h3><p class="ls-lead">题型关系索引还在下一批接入；现在先明确本节要练什么，不伪造题型数量。</p>' +
-      '<div class="ls-empty-soft"><b>这一节要练的动作</b><span>把节点里的关键结论，拿一道题验证；做对 → 过关证据，做错 → 进错题回炉。</span></div>' +
-      '<div class="ls-link-row"><button class="btn small" data-nav="practice">去题库跟课练</button><button class="btn ghost small" data-action="ls-step" data-step="3">去实验/收口 →</button></div></div>';
+    var st = refs.secId ? WB.LS.query.sectionState(refs.secId, {}) : null;
+    if (!st || !st.typeCount) {
+      return '<div class="ls-panel"><h3>过题型</h3><p class="ls-lead">这一节的题型关系还没接入索引；可以先去题库自由选题，不伪造题型数量。</p>' +
+        '<div class="ls-empty-soft"><b>这一节要练的动作</b><span>把节点里的关键结论，拿一道题验证；做对 → 过关证据，做错 → 进错题回炉。</span></div>' +
+        '<div class="ls-link-row"><button class="btn small" data-nav="practice">去题库自由练</button><button class="btn ghost small" data-action="ls-step" data-step="3">去实验/收口 →</button></div></div>';
+    }
+    var totalQ = st.types.reduce(function (n, t) { return n + t.count; }, 0);
+    return '<div class="ls-panel"><div class="ls-panel-head"><h3>按题型过，做完写回证据</h3><span class="pill teal">题型已对 ' + st.typePassed + '/' + st.typeCount + '</span></div>' +
+      '<p class="ls-lead">本节共 <b>' + totalQ + '</b> 道可用题（A/B 版教材与导引方法挂节），点一个题型直接进跟课练；答对写为题型证据，答错自动进回炉。</p>' +
+      '<div class="ls-types">' + st.types.map(function (t) {
+        return '<div class="ls-type-row' + (t.done ? ' is-done' : '') + '"><div class="ls-type-main"><b>' + esc(t.name) + '</b><small>' + t.count + ' 题 · 已对 ' + t.passed + (t.attempted ? ' / 已练 ' + t.attempted : '') + (t.nodeIds.length ? ' · 对应节点：' + esc(t.nodeIds.join('、')) : '') + '</small></div>' +
+          '<div class="ls-type-acts"><button type="button" class="btn small" data-action="ls-practice" data-type="' + esc(t.id) + '">' + (t.done ? '再练这型' : '练这个题型') + ' →</button></div></div>';
+      }).join('') + '</div>' +
+      '<div class="ls-link-row"><button type="button" class="btn ghost small" data-action="ls-practice" data-type="">本节全部跟课练</button><button class="btn ghost small" data-action="ls-step" data-step="3">去实验/收口 →</button></div>' +
+      '<p class="footnote">做题后才算证据；没做过的题型保持未过关，不自动标会。</p></div>';
   }
   function renderLabs(block) {
     var labs = WB.LS.query.prepPack(block.targetRefs && block.targetRefs.secId, {}).labs || [];
     return '<div class="ls-panel"><h3>看实验</h3>' + (labs.length ? '<div class="ls-labs">' + labs.map(function (l) {
       return '<div class="ls-lab-row"><div><b>' + esc(l.title) + '</b><small>' + esc(l.scope || '本章') + (l.why ? ' · ' + esc(l.why) : '') + '</small></div><button class="btn ghost small" data-action="open-lab" data-id="' + esc(l.id) + '">打开实验</button></div>';
-    }).join('') + '</div>' : '<div class="ls-empty-soft"><b>本节暂无绑定实验</b><span>可以先跳过，直接去收口；后续关系索引接上会出现在这里。</span></div>') + '</div>';
+    }).join('') + '</div>' : '<div class="ls-empty-soft"><b>本节暂无绑定实验</b><span>按关系索引为空，不按章名猜；可以先跳过，直接去收口。</span></div>') + '</div>';
   }
   function renderClose(block, ctx) {
     var st = block.targetRefs && block.targetRefs.secId ? WB.LS.query.sectionState(block.targetRefs.secId, {}) : null;
     var marked = Object.keys(block.nodeStates || {}).filter(function (k) { return block.nodeStates[k] === 'known'; }).length;
     var cards = Object.keys(block.cardResults || {}).length;
     return '<div class="ls-panel"><h3>收口：留一句真实状态</h3>' +
-      '<div class="ls-close-facts"><span>过关节点 <b>' + marked + '</b>' + (st ? '/' + st.nodes.length : '') + '</span><span>已标卡片 <b>' + cards + '</b></span><span>用时 <b>' + (block.minutes || 25) + ' 分钟计划</b></span></div>' +
+      '<div class="ls-close-facts"><span>过关节点 <b>' + marked + '</b>' + (st ? '/' + st.nodes.length : '') + '</span>' + (st && st.typeCount ? '<span>题型过关 <b>' + st.typePassed + '</b>/' + st.typeCount + '</span>' : '') + '<span>已标卡片 <b>' + cards + '</b></span><span>用时 <b>' + (block.minutes || 25) + ' 分钟计划</b></span></div>' +
       '<textarea id="lessonCloseNote" class="ls-textarea" rows="3" maxlength="500" placeholder="今天到哪了？哪里还卡？（可留空，直接收口）"></textarea>' +
       '<div class="ls-finish-row"><button class="btn" data-action="ls-finish" data-result="done">完成这一块</button><button class="btn ghost" data-action="ls-finish" data-result="partial">只做了一部分</button><button class="btn ghost" data-action="ls-finish" data-result="stuck">卡住了</button></div>' +
       '<p class="footnote">结束后会写入学习证据，并给出下一步；不会把没验证的说成掌握。</p></div>';

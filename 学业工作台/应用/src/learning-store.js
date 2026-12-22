@@ -11,7 +11,7 @@
   };
   var KINDS = [
     'session_start', 'session_end', 'block_start', 'block_step', 'block_end',
-    'card_recall', 'quiz_attempt', 'note', 'lab_seen', 'lab_done',
+    'card_recall', 'quiz_attempt', 'quiz_error_tag', 'note', 'lab_seen', 'lab_done',
     'recite_done', 'preview_done', 'lesson_close'
   ];
   var MAX_EVENTS = 6000;

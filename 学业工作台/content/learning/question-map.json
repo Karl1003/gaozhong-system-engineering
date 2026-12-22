@@ -1,0 +1,574 @@
+{
+  "schema": "learning/question-map/v1",
+  "note": "由 scripts/build-relations.mjs 确定性生成，勿手改；人工覆盖请改 content/learning/types.json。",
+  "counts": {
+    "mapped": 42,
+    "byLevel": {
+      "A": 30,
+      "B": 12,
+      "C": 0
+    },
+    "unmapped": 19,
+    "bySection": {
+      "SX-4-1": 20,
+      "SX-4-2": 22
+    }
+  },
+  "entries": [
+    {
+      "id": "TEXTBOOK-B-SX-368",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-1",
+      "typeId": "SX-4-1-T1",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-1（B 版合节，按默认节归属）；题型「根式与分数指数幂」（关键词 分数指数幂）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-369",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-1",
+      "typeId": "SX-4-1-T1",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-1（B 版合节，按默认节归属）；题型「根式与分数指数幂」（关键词 √）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-370",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-1",
+      "typeId": "SX-4-1-T1",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-1（B 版合节，按默认节归属）；题型「根式与分数指数幂」（关键词 √）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-382",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-1",
+      "typeId": "SX-4-1-T1",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-1（B 版合节，按默认节归属）；题型「根式与分数指数幂」（关键词 √）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-384",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-1",
+      "typeId": "SX-4-1-T1",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-1（B 版合节，按默认节归属）；题型「根式与分数指数幂」（关键词 求下列各式的值）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-SX-50",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-1",
+      "typeId": "SX-4-1-T1",
+      "level": "A",
+      "reason": "textbook「4.1 指数」→ SX-4-1（节标题直接命中）；题型「根式与分数指数幂」（关键词 求下列各式的值）",
+      "knowledge": "4.1 指数"
+    },
+    {
+      "id": "TEXTBOOK-SX-53",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-1",
+      "typeId": "SX-4-1-T1",
+      "level": "A",
+      "reason": "textbook「4.1 指数」→ SX-4-1（节标题直接命中）；题型「根式与分数指数幂」（关键词 分数指数幂）",
+      "knowledge": "4.1 指数"
+    },
+    {
+      "id": "GUIDE-SX-M01-E01",
+      "source": "guide",
+      "subject": "SX",
+      "secId": "SX-4-1",
+      "typeId": "SX-4-1-T2",
+      "level": "B",
+      "reason": "guide 方法 01 公式法 → SX-4-1-T2（方法挂节，待人工确认）",
+      "knowledge": "公式法"
+    },
+    {
+      "id": "GUIDE-SX-M01-E02",
+      "source": "guide",
+      "subject": "SX",
+      "secId": "SX-4-1",
+      "typeId": "SX-4-1-T2",
+      "level": "B",
+      "reason": "guide 方法 01 公式法 → SX-4-1-T2（方法挂节，待人工确认）",
+      "knowledge": "公式法"
+    },
+    {
+      "id": "GUIDE-SX-M01-E03",
+      "source": "guide",
+      "subject": "SX",
+      "secId": "SX-4-1",
+      "typeId": "SX-4-1-T2",
+      "level": "B",
+      "reason": "guide 方法 01 公式法 → SX-4-1-T2（方法挂节，待人工确认）",
+      "knowledge": "公式法"
+    },
+    {
+      "id": "GUIDE-SX-M01-E04",
+      "source": "guide",
+      "subject": "SX",
+      "secId": "SX-4-1",
+      "typeId": "SX-4-1-T2",
+      "level": "B",
+      "reason": "guide 方法 01 公式法 → SX-4-1-T2（方法挂节，待人工确认）",
+      "knowledge": "公式法"
+    },
+    {
+      "id": "GUIDE-SX-M01-E05",
+      "source": "guide",
+      "subject": "SX",
+      "secId": "SX-4-1",
+      "typeId": "SX-4-1-T2",
+      "level": "B",
+      "reason": "guide 方法 01 公式法 → SX-4-1-T2（方法挂节，待人工确认）",
+      "knowledge": "公式法"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-367",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-1",
+      "typeId": "SX-4-1-T2",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-1（B 版合节，按默认节归属）；题型「指数幂运算与化简求值」（关键词 化简）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-371",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-1",
+      "typeId": "SX-4-1-T2",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-1（B 版合节，按默认节归属）；题型「指数幂运算与化简求值」（关键词 化简）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-373",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-1",
+      "typeId": "SX-4-1-T2",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-1（B 版合节，按默认节归属）；题型「指数幂运算与化简求值」（关键词 证明）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-380",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-1",
+      "typeId": "SX-4-1-T2",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-1（B 版合节，按默认节归属）；题型「指数幂运算与化简求值」（关键词 化简）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-385",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-1",
+      "typeId": "SX-4-1-T2",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-1（B 版合节，按默认节归属）；题型「指数幂运算与化简求值」（关键词 化简）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-SX-51",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-1",
+      "typeId": "SX-4-1-T2",
+      "level": "A",
+      "reason": "textbook「4.1 指数」→ SX-4-1（节标题直接命中）；题型「指数幂运算与化简求值」（关键词 运算）",
+      "knowledge": "4.1 指数"
+    },
+    {
+      "id": "TEXTBOOK-SX-54",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-1",
+      "typeId": "SX-4-1-T2",
+      "level": "A",
+      "reason": "textbook「4.1 指数」→ SX-4-1（节标题直接命中）；题型「指数幂运算与化简求值」（关键词 计算）",
+      "knowledge": "4.1 指数"
+    },
+    {
+      "id": "TEXTBOOK-SX-52",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-1",
+      "typeId": "SX-4-1-T3",
+      "level": "A",
+      "reason": "textbook「4.1 指数」→ SX-4-1（节标题直接命中）；题型「指数式比较大小」（关键词 从小到大）",
+      "knowledge": "4.1 指数"
+    },
+    {
+      "id": "GUIDE-SX-M05-E01",
+      "source": "guide",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T1",
+      "level": "B",
+      "reason": "guide 方法 05 定义法 → SX-4-2-T1（方法挂节，待人工确认）",
+      "knowledge": "定义法"
+    },
+    {
+      "id": "GUIDE-SX-M05-E02",
+      "source": "guide",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T1",
+      "level": "B",
+      "reason": "guide 方法 05 定义法 → SX-4-2-T1（方法挂节，待人工确认）",
+      "knowledge": "定义法"
+    },
+    {
+      "id": "GUIDE-SX-M05-E03",
+      "source": "guide",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T1",
+      "level": "B",
+      "reason": "guide 方法 05 定义法 → SX-4-2-T1（方法挂节，待人工确认）",
+      "knowledge": "定义法"
+    },
+    {
+      "id": "GUIDE-SX-M05-E04",
+      "source": "guide",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T1",
+      "level": "B",
+      "reason": "guide 方法 05 定义法 → SX-4-2-T1（方法挂节，待人工确认）",
+      "knowledge": "定义法"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-374",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T1",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-2（B 版合节，按关键词「指数函数」分流）；题型「指数函数定义与解析式」（关键词 解析式）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-386",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T1",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-2（B 版合节，按关键词「从小到大」分流）；题型「指数函数定义与解析式」（默认归型）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-376",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T2",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-2（B 版合节，按关键词「值域」分流）；题型「定义域值域与图象性质」（关键词 值域）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-387",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T2",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-2（B 版合节，按关键词「值域」分流）；题型「定义域值域与图象性质」（关键词 定义域）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-SX-55",
+      "source": "textbook",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T2",
+      "level": "A",
+      "reason": "textbook「4.2 指数函数」→ SX-4-2（节标题直接命中）；题型「定义域值域与图象性质」（关键词 定义域）",
+      "knowledge": "4.2 指数函数"
+    },
+    {
+      "id": "GUIDE-SX-M09-E01",
+      "source": "guide",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T3",
+      "level": "B",
+      "reason": "guide 方法 09 比较法 → SX-4-2-T3（方法挂节，待人工确认）",
+      "knowledge": "比较法"
+    },
+    {
+      "id": "GUIDE-SX-M09-E02",
+      "source": "guide",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T3",
+      "level": "B",
+      "reason": "guide 方法 09 比较法 → SX-4-2-T3（方法挂节，待人工确认）",
+      "knowledge": "比较法"
+    },
+    {
+      "id": "GUIDE-SX-M09-E03",
+      "source": "guide",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T3",
+      "level": "B",
+      "reason": "guide 方法 09 比较法 → SX-4-2-T3（方法挂节，待人工确认）",
+      "knowledge": "比较法"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-372",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T3",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-2（B 版合节，按关键词「比较」分流）；题型「比较大小与解指数方程不等式」（关键词 比较）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-375",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T3",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-2（B 版合节，按关键词「比较」分流）；题型「比较大小与解指数方程不等式」（关键词 比较）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-377",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T3",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-2（B 版合节，按关键词「比较」分流）；题型「比较大小与解指数方程不等式」（关键词 比较）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-378",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T3",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-2（B 版合节，按关键词「比较」分流）；题型「比较大小与解指数方程不等式」（关键词 比较）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-379",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T3",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-2（B 版合节，按关键词「指数函数」分流）；题型「比较大小与解指数方程不等式」（关键词 解集）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-381",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T3",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-2（B 版合节，按关键词「图象」分流）；题型「比较大小与解指数方程不等式」（关键词 解集）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-383",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T3",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-2（B 版合节，按关键词「比较」分流）；题型「比较大小与解指数方程不等式」（关键词 比较）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-389",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T3",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-2（B 版合节，按关键词「比较」分流）；题型「比较大小与解指数方程不等式」（关键词 比较）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-390",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T3",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-2（B 版合节，按关键词「比较」分流）；题型「比较大小与解指数方程不等式」（关键词 比较）",
+      "knowledge": "4.1 指数与指数函数"
+    },
+    {
+      "id": "TEXTBOOK-B-SX-388",
+      "source": "textbook-b",
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T4",
+      "level": "A",
+      "reason": "textbook-b「4.1 指数与指数函数」→ SX-4-2（B 版合节，按关键词「漂洗」分流）；题型「指数增长与实际应用」（关键词 漂洗）",
+      "knowledge": "4.1 指数与指数函数"
+    }
+  ],
+  "unmapped": [
+    {
+      "id": "GK2026-SX-01",
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "knowledge": "统计（中位数）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SX-02",
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "knowledge": "平面向量基本定理",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SX-03",
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "knowledge": "集合运算与三角函数求值",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SX-04",
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "knowledge": "导数的几何意义（切线方程）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SX-05",
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "knowledge": "抛物线的焦点与两点间距离",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SX-06",
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "knowledge": "函数最值与恒成立（含参指数型分式函数）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SX-07",
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "knowledge": "等差数列与数列分组（实际问题建模）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SX-08",
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "knowledge": "离散型随机变量的期望（古典概型与对称性）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SX-09",
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "knowledge": "复数（共轭、模、运算、实数判定）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SX-10",
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "knowledge": "空间点线面的位置关系（二面角与距离）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SX-11",
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "knowledge": "直线与圆的位置关系（弦长公式与最值）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SX-12",
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "knowledge": "双曲线的离心率",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SX-13",
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "knowledge": "三角函数的奇偶性与单调性（含参求值）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SX-14",
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "knowledge": "数列与等比数列（存在性探究与最值）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SX-15",
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "knowledge": "立体几何（线面平行证明与点到平面距离）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SX-16",
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "knowledge": "解三角形（余弦定理）与坐标法求线段长",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SX-17",
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "knowledge": "概率与分布列、条件概率",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SX-18",
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "knowledge": "椭圆（方程、直线与椭圆、三角形面积与夹角最值）",
+      "reason": "knowledge 未命中别名表"
+    },
+    {
+      "id": "GK2026-SX-19",
+      "source": "gk2026-hb",
+      "subject": "SX",
+      "knowledge": "函数综合（集合定义、奇偶性、单调性与抽象函数证明）",
+      "reason": "knowledge 未命中别名表"
+    }
+  ]
+}

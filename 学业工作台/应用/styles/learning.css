@@ -21,6 +21,10 @@
 .lp-now-side>div:first-child span,.lp-now-side small{color:var(--tx3);font-size:12px}
 .lp-side-facts{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:12px;color:var(--tx3)}
 .lp-side-facts b{color:var(--tx);font-variant-numeric:tabular-nums}
+.lp-fact{appearance:none;display:inline-flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:2px 4px;margin:-2px -4px;border:1px solid transparent;border-radius:6px;background:none;color:var(--tx3);font:inherit;text-align:left;cursor:pointer}
+.lp-fact:hover{border-color:var(--line);background:var(--panel2);color:var(--tx)}
+.lp-fact:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.lp-details{scroll-margin-top:72px}
 .lp-section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .lp-section-head h2{margin:0;font-size:18px}
 .lp-section-head p{margin:2px 0 0;font-size:12px;color:var(--tx3)}
@@ -199,4 +203,17 @@ body.focus-mode .ls-page{max-width:920px}
 }
 @media (prefers-reduced-motion:reduce){
   .lp-start *,.ls-page *{scroll-behavior:auto!important;transition:none!important}
+}
+
+/* P3：课次题型步骤 */
+.ls-types{display:grid;gap:8px}
+.ls-type-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.ls-type-row.is-done{border-color:var(--teal-line);background:var(--teal-weak,rgba(79,118,104,.10))}
+.ls-type-main{display:grid;gap:3px;min-width:0}
+.ls-type-main b{font-size:14px;line-height:1.4}
+.ls-type-main small{color:var(--tx3);font-size:11.5px;line-height:1.6}
+.ls-type-acts{flex:none}
+@media (max-width:640px){
+  .ls-type-row{display:grid}
+  .ls-type-acts .btn{width:100%}
 }

@@ -25,6 +25,7 @@ $steps = @(
   @{ name = '引用'; exe = 'node'; args = @('scripts\check-refs.mjs'); cwd = $app },
   @{ name = '载荷'; exe = 'node'; args = @('scripts\check-payload.mjs'); cwd = $app },
   @{ name = '学习运行层'; exe = 'node'; args = @('scripts\check-learning.mjs'); cwd = $app },
+  @{ name = '关系索引'; exe = 'node'; args = @('scripts\check-relations.mjs'); cwd = $app },
   @{ name = '状态源'; exe = 'node'; args = @('scripts\check-state.mjs'); cwd = $app },
   @{ name = '内容契约'; needsLocal = $true; exe = 'node'; args = @('..\content\scripts\validate-content.mjs'); cwd = $app },
   @{ name = '专题源'; exe = 'node'; args = @('scripts\check-topics.mjs'); cwd = $app },

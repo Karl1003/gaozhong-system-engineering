@@ -33,8 +33,9 @@
     var ls = root.WB && root.WB.learningState;
     var weekSlots = [];
     try { weekSlots = ls && typeof ls.slotsForToday === 'function' ? toArray(ls.slotsForToday()) : []; } catch (e) { weekSlots = []; }
+    var shards = opts.shards || root.WB_LEARNING_SHARDS || {};
     return {
-      store: store, map: map, subjects: toArray(map && map.subjects), cards: toArray(cards), labs: toArray(labs),
+      store: store, map: map, subjects: toArray(map && map.subjects), cards: toArray(cards), labs: toArray(labs), shards: shards,
       events: toArray(events), prefs: prefs, now: now, tasks: toArray(tasks),
       plan: toArray(planAll).filter(function (x) { return x && x.day === dateStr(now) && timeMin(x.start) >= 0 && timeMin(x.end) > timeMin(x.start); }).sort(function (a, b) { return timeMin(a.start) - timeMin(b.start); }),
       weekSlots: weekSlots, review: reviewRaw && typeof reviewRaw === 'object' && !Array.isArray(reviewRaw) ? reviewRaw : {},
@@ -48,8 +49,30 @@
   function cardById(ctx, id) {
     return ctx.cards.find(function (c) { return c.id === id; }) || null;
   }
+  function shardFor(ctx, subjectCode) {
+    return (ctx.shards && ctx.shards[subjectCode]) || null;
+  }
+  function relationFor(ctx, secId) {
+    if (!secId) return null;
+    var codes = Object.keys(ctx.shards || {});
+    for (var i = 0; i < codes.length; i += 1) {
+      var shard = ctx.shards[codes[i]];
+      if (shard && shard.sections && shard.sections[secId]) return shard;
+    }
+    return null;
+  }
+  function questionRelation(ctx, qid) {
+    if (!qid) return null;
+    var codes = Object.keys(ctx.shards || {});
+    for (var i = 0; i < codes.length; i += 1) {
+      var shard = ctx.shards[codes[i]];
+      var hit = toArray(shard && shard.questions).find(function (q) { return q.id === qid; });
+      if (hit) return hit;
+    }
+    return null;
+  }
   function deriveIndex(ctx) {
-    var idx = { node: {}, nodeQuiz: {}, nodeCard: {}, quiz: [], card: {}, secBlocks: {}, secEvents: {}, errors: null, due: null };
+    var idx = { node: {}, nodeQuiz: {}, nodeCard: {}, quiz: [], quizLatest: {}, quizByQid: {}, errTag: {}, card: {}, secBlocks: {}, secEvents: {}, errors: null, due: null };
     ctx.events.forEach(function (ev) {
       var refs = ev.refs || {};
       if (ev.kind === 'block_step' && refs.nodeId) {
@@ -60,6 +83,16 @@
       if (ev.kind === 'quiz_attempt') {
         idx.quiz.push(ev);
         if (refs.nodeId) { (idx.nodeQuiz[refs.nodeId] = idx.nodeQuiz[refs.nodeId] || []).push(ev); }
+        var qid = refs.questionId || refs.qid || (ev.value && ev.value.questionId) || '';
+        if (qid) {
+          idx.quizLatest[qid] = ev;
+          (idx.quizByQid[qid] = idx.quizByQid[qid] || []).push(ev);
+        }
+      }
+      if (ev.kind === 'quiz_error_tag') {
+        var tagQid = refs.questionId || (ev.value && ev.value.questionId) || '';
+        var tag = ev.value && (ev.value.tag || ev.value.value);
+        if (tagQid && tag) idx.errTag[tagQid] = String(tag);
       }
       if (ev.kind === 'card_recall' && refs.cardId) {
         var r = ev.value && (ev.value.result || ev.value.value);
@@ -169,7 +202,22 @@
     }
     var due = (idx.due || []).filter(function (d) { return d.secId === rec.id; }).length;
     var errors = (idx.errors || []).filter(function (e) { return e.secId === rec.id; }).length;
-    return { rec: rec, id: rec.id, no: rec.sec.no || (rec.ci + 1) + '.' + (rec.si + 1), title: rec.sec.title || rec.sec.no || '', state: state, label: label, nodes: nodes, nodeCount: nodes.length, passed: passed, seen: seen, weak: weak, due: due, errors: errors, types: [], typeCount: 0, typePassed: 0 };
+    var rel = relationFor(ctx, rec.id);
+    var relSec = rel && rel.sections && rel.sections[rec.id];
+    var types = toArray(relSec && relSec.types).map(function (t) {
+      var qids = toArray(t.questionIds);
+      var passed = 0, attempted = 0, wrong = 0;
+      qids.forEach(function (qid) {
+        var ev = idx.quizLatest && idx.quizLatest[qid];
+        if (!ev) return;
+        attempted += 1;
+        var v = ev.value || {};
+        var good = v.correct === true || v.result === 'correct' || v.correct === 'correct';
+        if (good) passed += 1; else wrong += 1;
+      });
+      return { id: t.id, name: t.name, count: qids.length, questionIds: qids, nodeIds: toArray(t.nodeIds), attempted: attempted, passed: passed, wrong: wrong, done: passed > 0 };
+    });
+    return { rec: rec, id: rec.id, no: rec.sec.no || (rec.ci + 1) + '.' + (rec.si + 1), title: rec.sec.title || rec.sec.no || '', state: state, label: label, nodes: nodes, nodeCount: nodes.length, passed: passed, seen: seen, weak: weak, due: due, errors: errors, types: types, typeCount: types.length, typePassed: types.filter(function (t) { return t.done; }).length };
   }
 
   function readDue(ctx) {
@@ -192,8 +240,15 @@
     return sub ? sub.code : '';
   }
   function readErrors(ctx) {
-    var latest = {};
+    var latest = {}, tags = {};
     ctx.events.forEach(function (ev) {
+      if (ev.kind === 'quiz_error_tag') {
+        var tr = ev.refs || {};
+        var tq = tr.questionId || (ev.value && ev.value.questionId) || '';
+        var tval = ev.value && (ev.value.tag || ev.value.value);
+        if (tq && tval) tags[tq] = String(tval);
+        return;
+      }
       if (ev.kind !== 'quiz_attempt') return;
       var refs = ev.refs || {};
       var qid = refs.questionId || refs.qid || (ev.value && ev.value.questionId) || '';
@@ -207,8 +262,18 @@
       var wrong = val.correct === false || val.result === 'wrong' || val.correct === 'wrong';
       if (!wrong) return;
       var refs = ev.refs || {};
-      out.push({ questionId: qid, title: refs.title || val.title || qid, subjectCode: refs.subject || '', secId: refs.secId || '', typeId: refs.typeId || '', tag: refs.errorTag || val.errorTag || '错因未标', ts: ev.ts });
+      var rel = questionRelation(ctx, qid) || {};
+      var secId = refs.secId || val.secId || rel.secId || '';
+      var typeId = refs.typeId || val.typeId || rel.typeId || '';
+      out.push({
+        questionId: qid, title: refs.title || val.title || qid,
+        subjectCode: refs.subject || val.subject || rel.subject || '',
+        source: refs.source || val.source || rel.source || '',
+        secId: secId, typeId: typeId, level: rel.level || refs.level || val.level || '',
+        tag: tags[qid] || refs.errorTag || val.errorTag || '错因未标', ts: ev.ts
+      });
     });
+    out.sort(function (a, b) { return String(b.ts).localeCompare(String(a.ts)); });
     return out;
   }
   function withQueues(ctx) {
@@ -280,38 +345,71 @@
     var ctx = gather(opts);
     var list = readErrors(ctx);
     if (opts && opts.subject) list = list.filter(function (x) { return x.subjectCode === opts.subject; });
+    if (opts && opts.secId) list = list.filter(function (x) { return x.secId === opts.secId; });
+    if (opts && Number(opts.limit) > 0) list = list.slice(0, Number(opts.limit));
     return list;
   }
   function prepPack(secId, opts) {
     var ctx = gather(opts);
     var idx = withQueues(ctx);
     var rec = idx.lookup.byId[secId];
-    if (!rec) return { secId: secId, section: null, nodes: [], cards: [], labs: [], errors: [], up: [], down: [] };
-    var terms = [];
-    toArray(rec.sec.nodes).forEach(function (nd) { var k = norm(nd && nd.k); if (k.length >= 2) terms.push(k); });
-    var st = norm(rec.sec.title || '');
-    if (st.length >= 2) terms.push(st);
-    var matches = [];
-    ctx.cards.forEach(function (c) {
-      if (!c || !c.title) return;
-      if (subjectName(rec.sub) !== c.subject && rec.sub.code !== c.subject) return;
-      var ct = norm(c.title);
-      var hit = terms.some(function (t) { return ct.indexOf(t) >= 0 || t.indexOf(ct) >= 0; });
-      if (hit) matches.push({ id: c.id, title: c.title, kind: c.kind || '', board: c.board || '', score: ct.length });
+    if (!rec) return { secId: secId, section: null, nodes: [], cards: [], labs: [], errors: [], up: [], down: [], types: [], questionCount: 0 };
+    var rel = relationFor(ctx, secId);
+    var relSec = rel && rel.sections && rel.sections[secId];
+    var cards = [];
+    if (relSec) {
+      var nodeCards = relSec.nodeCards || {};
+      var seenCard = {};
+      Object.keys(nodeCards).forEach(function (node) {
+        toArray(nodeCards[node]).forEach(function (id) {
+          var c = cardById(ctx, id);
+          if (!c) return;
+          if (!seenCard[id]) {
+            seenCard[id] = { id: c.id, title: c.title || id, kind: c.kind || '', board: c.board || '', nodes: [] };
+            cards.push(seenCard[id]);
+          }
+          if (seenCard[id].nodes.indexOf(node) < 0) seenCard[id].nodes.push(node);
+        });
+      });
+    } else {
+      var terms = [];
+      toArray(rec.sec.nodes).forEach(function (nd) { var k = norm(nd && nd.k); if (k.length >= 2) terms.push(k); });
+      var st = norm(rec.sec.title || '');
+      if (st.length >= 2) terms.push(st);
+      var matches = [];
+      ctx.cards.forEach(function (c) {
+        if (!c || !c.title) return;
+        if (subjectName(rec.sub) !== c.subject && rec.sub.code !== c.subject) return;
+        var ct = norm(c.title);
+        var hit = terms.some(function (t) { return ct.indexOf(t) >= 0 || t.indexOf(ct) >= 0; });
+        if (hit) matches.push({ id: c.id, title: c.title, kind: c.kind || '', board: c.board || '', score: ct.length });
+      });
+      matches.sort(function (a, b) { return a.score - b.score; });
+      cards = matches.slice(0, 8);
+    }
+    var labs;
+    if (relSec) {
+      labs = toArray(relSec.labs).map(function (link) {
+        var hit = ctx.labs.find(function (l) { return l && l.id === link.id; });
+        return { id: link.id, title: (hit && hit.title) || link.id, scope: '本节', steps: (hit && hit.steps) || [], why: (hit && hit.why) || link.note || '', nodeIds: toArray(link.nodeIds) };
+      });
+    } else {
+      labs = ctx.labs.filter(function (l) {
+        if (!l) return false;
+        if (l.s && l.s !== rec.sub.code) return false;
+        var lc = norm(l.ch || '');
+        var ch = norm(rec.ch.title || '');
+        return lc && ch && (lc === ch || lc.indexOf(ch) >= 0 || ch.indexOf(lc) >= 0);
+      }).map(function (l) { return { id: l.id, title: l.title || l.id, scope: '本章', steps: l.steps || [], why: l.why || '' }; });
+    }
+    var types = toArray(relSec && relSec.types).map(function (t) {
+      return { id: t.id, name: t.name, count: (t.questionIds || []).length, nodeIds: toArray(t.nodeIds) };
     });
-    matches.sort(function (a, b) { return a.score - b.score; });
-    var cards = matches.slice(0, 8);
-    var labs = ctx.labs.filter(function (l) {
-      if (!l) return false;
-      if (l.s && l.s !== rec.sub.code) return false;
-      var lc = norm(l.ch || '');
-      var ch = norm(rec.ch.title || '');
-      return lc && ch && (lc === ch || lc.indexOf(ch) >= 0 || ch.indexOf(lc) >= 0);
-    }).map(function (l) { return { id: l.id, title: l.title || l.id, scope: '本章', steps: l.steps || [], why: l.why || '' }; });
     return {
       secId: secId, section: rec.sec, chapter: rec.ch, subject: rec.sub,
       nodes: toArray(rec.sec.nodes).map(function (n) { return { k: n.k, v: n.v || '' }; }),
-      cards: cards, labs: labs, errors: toArray(rec.sec.errors), up: toArray(rec.sec.up), down: toArray(rec.sec.down)
+      cards: cards, labs: labs, errors: toArray(rec.sec.errors), up: toArray(rec.sec.up), down: toArray(rec.sec.down),
+      types: types, questionCount: relSec ? toArray(relSec.types).reduce(function (n, t) { return n + toArray(t.questionIds).length; }, 0) : 0
     };
   }
 

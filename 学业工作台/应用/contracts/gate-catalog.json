@@ -133,7 +133,13 @@
       "id": "learning",
       "name": "学习运行层",
       "cmd": "node scripts/check-learning.mjs",
-      "purpose": "P0 存储/选择器/命令、P1 启动台/会话/专注/速记、P2 学情状态页与学科起点静态闸门"
+      "purpose": "P0 存储/选择器/命令、P1 启动台/会话/专注/速记、P2 学情状态页与学科起点、P3 跟课练/回炉与题型接线静态闸门"
+    },
+    {
+      "id": "relations",
+      "name": "关系索引",
+      "cmd": "node scripts/check-relations.mjs",
+      "purpose": "P3 题型/题目/节点卡/实验映射引用有效、无跨科、无静默丢弃与覆盖率报告"
     },
     {
       "id": "topics",

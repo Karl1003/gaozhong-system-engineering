@@ -342,6 +342,7 @@ if (!only || only === '工程化') {
   try { statusVer = JSON.parse(readFileSync(join(APP, 'status.json'), 'utf8')).version || ''; } catch (e) { statusVer = ''; }
   const verIssues = [];
   if (!version) verIssues.push('VERSION 为空');
+  if (version && !/^\d+\.\d+\.\d+-M\d+D\d+$/.test(version)) verIssues.push(`VERSION 格式须为 主.次.修订-M里程碑：${version}`);
   if ((wb.product || {}).version !== version) verIssues.push(`workbench.json ${(wb.product || {}).version || '空'} ≠ VERSION ${version}`);
   if (idxVer !== version) verIssues.push(`index.html ${idxVer || '空'} ≠ VERSION ${version}`);
   if (statusVer !== version) verIssues.push(`status.json ${statusVer || '空'} ≠ VERSION ${version}`);

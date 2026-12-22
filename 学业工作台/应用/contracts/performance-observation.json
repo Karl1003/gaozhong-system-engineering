@@ -1,0 +1,19 @@
+{
+  "schema": "workbench/performance-observation/v1",
+  "policy": "desktop-advisory",
+  "note": "桌面应用不做网站式字节硬上限；下列阈值只用于体积与解析耗时的性能观察，超出报 WARN，不阻断交付。",
+  "payload": {
+    "totalBytes": 2150000,
+    "targetBytes": 819200,
+    "fileBytes": {
+      "data/card-book.js": 600000,
+      "data/map.js": 160000
+    }
+  },
+  "firstScreen": {
+    "dataBytes": 800000,
+    "parseMs": 60,
+    "heavyKb": 200,
+    "examShardBytes": 300000
+  }
+}

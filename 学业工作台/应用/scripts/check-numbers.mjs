@@ -68,6 +68,7 @@ for (const [label, v] of Object.entries(source)) {
 const pattern = new RegExp(`(?<![0-9A-Za-z_.])(${[...forms.keys()].map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![0-9A-Za-z_])`, 'g');
 
 const hits = [];
+const literalMeta = /(?<![\w.-])\d[\d,]*\s*(?:个|张|条|类)?\s*模型/g;
 for (const dir of SCAN_DIRS) {
   for (const rel of walk(dir)) {
     if (SKIP_FILES.has(rel)) continue;
@@ -77,6 +78,10 @@ for (const dir of SCAN_DIRS) {
       let m;
       while ((m = pattern.exec(line))) {
         hits.push({ file: rel, line: i + 1, text: m[0], label: forms.get(m[0]), snippet: line.trim().slice(0, 120) });
+      }
+      literalMeta.lastIndex = 0;
+      while ((m = literalMeta.exec(line))) {
+        hits.push({ file: rel, line: i + 1, text: m[0], label: '模型数（应由 COUNT.models 派生）', snippet: line.trim().slice(0, 120) });
       }
     });
   }

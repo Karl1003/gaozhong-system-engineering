@@ -422,7 +422,8 @@ function svEntryCards(code){
     if (!n && !isChemExp && id !== 'model' && id !== 'textbook' && id !== 'exam') {
       return `<span class="sv-entry off"><b>${esc(title)}</b><span>${esc(def.note)}</span><em>并入板块 · 不单独开</em></span>`;
     }
-    const meta = isChemExp ? (n ? n + ' 张 · 现象/操作/结论' : '待接入') : (id === 'model' ? '80 模型' : (id === 'exam' ? '答题格式/辨析/知识表' : (n ? n + ' 条' : '并入板块')));
+    const modelMeta = (typeof COUNT !== 'undefined' && COUNT.models) ? COUNT.models + ' 模型' : '模型';
+    const meta = isChemExp ? (n ? n + ' 张 · 现象/操作/结论' : '待接入') : (id === 'model' ? modelMeta : (id === 'exam' ? '答题格式/辨析/知识表' : (id === 'textbook' ? '教材原文' : (n ? n + ' 条' : '并入板块'))));
     return `<button class="sv-entry" data-action="open-subview" data-code="${code}" data-view="${esc(id)}">
       <b>${esc(title)}</b>
       <span>${esc(def.note)}</span>

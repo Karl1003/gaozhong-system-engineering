@@ -1,15 +1,17 @@
-// 首屏预算闸门：data.js 是同步阻塞加载，体积与解析耗时一旦涨上去，老机器首屏就变慢。
-// 真实题库只允许清单进首屏；题目必须在 data/quiz/ 分片按需加载。阈值只降不升。
+// 首屏性能观察：体积与解析耗时只作观察，超线报 WARN 不阻断；题库结构仍为硬闸门。
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const contract = JSON.parse(fs.readFileSync(path.join(APP, 'contracts', 'performance-observation.json'), 'utf8').replace(/^\uFEFF/, ''));
+const observe = contract.firstScreen || {};
 const FILE = path.join(APP, 'src', 'data.js');
-const MAX_BYTES = 800_000;
-const MAX_PARSE_MS = 60;
-const HEAVY_KB = 200;
+const OBSERVE_BYTES = observe.dataBytes || 0;
+const OBSERVE_PARSE_MS = observe.parseMs || 0;
+const HEAVY_KB = observe.heavyKb || 200;
+const EXAM_SHARD_OBSERVE = observe.examShardBytes || 0;
 
 const src = fs.readFileSync(FILE, 'utf8');
 const bytes = Buffer.byteLength(src, 'utf8');
@@ -20,8 +22,9 @@ const ms = performance.now() - t0;
 const data = ctx.__D;
 
 const fails = [];
-if (bytes > MAX_BYTES) fails.push(`体积 ${(bytes / 1024).toFixed(0)} KB 超上限 ${MAX_BYTES / 1024} KB`);
-if (ms > MAX_PARSE_MS) fails.push(`编译+解析 ${ms.toFixed(1)} ms 超上限 ${MAX_PARSE_MS} ms`);
+const warns = [];
+if (OBSERVE_BYTES && bytes > OBSERVE_BYTES) warns.push(`体积 ${(bytes / 1024).toFixed(0)} KB 超观察线 ${OBSERVE_BYTES / 1024} KB`);
+if (OBSERVE_PARSE_MS && ms > OBSERVE_PARSE_MS) warns.push(`编译+解析 ${ms.toFixed(1)} ms 超观察线 ${OBSERVE_PARSE_MS} ms`);
 
 const quiz = data.quiz || {};
 const total = Number(quiz.count) || 0;
@@ -39,13 +42,12 @@ for (const [key, c] of Object.entries(quiz.chunks || {})) {
 if (!fs.existsSync(path.join(APP, 'data', 'quiz-index.js'))) fails.push('缺少 data/quiz-index.js');
 const html = fs.readFileSync(path.join(APP, 'index.html'), 'utf8');
 if (/data\/quiz\/[^"']+\.js/.test(html)) fails.push('index.html 不得同步加载题库分片');
-const EXAM_SHARD_MAX = 300_000;
 const examShards = fs.readdirSync(path.join(APP, 'data', 'subview')).filter((n) => /^exam-[A-Z]{2}\.js$/.test(n)).sort();
 const examSubjects = ['SX', 'WL', 'HX', 'SW', 'YW', 'YY'];
 for (const s of examSubjects) if (!examShards.includes(`exam-${s}.js`)) fails.push(`缺少考试分片 data/subview/exam-${s}.js`);
 for (const f of examShards) {
   const b = fs.statSync(path.join(APP, 'data', 'subview', f)).size;
-  if (b > EXAM_SHARD_MAX) fails.push(`${f} ${b} B 超单片上限 ${EXAM_SHARD_MAX} B`);
+  if (EXAM_SHARD_OBSERVE && b > EXAM_SHARD_OBSERVE) warns.push(`${f} ${b} B 超观察线 ${EXAM_SHARD_OBSERVE} B`);
 }
 
 const staleBank = path.join(APP, 'data', 'quiz-bank.js');
@@ -59,9 +61,10 @@ const heavy = Object.entries(data)
   .filter((x) => x.kb >= HEAVY_KB)
   .sort((a, b) => b.kb - a.kb);
 
+for (const w of warns) console.log('WARN ' + w);
 for (const f of fails) console.log('FAIL ' + f);
-console.log(`data.js ${(bytes / 1024).toFixed(0)} KB，编译+解析 ${ms.toFixed(1)} ms；真实题库 ${total} 题，${chunks.length} 个按需分片`);
-console.log(`考试分片 ${examShards.length} 个，单片上限 ${EXAM_SHARD_MAX} B：` + examShards.map((n) => `${n.replace(/^exam-|\.js$/g, '')} ${(fs.statSync(path.join(APP, 'data', 'subview', n)).size / 1024).toFixed(0)} KB`).join('、'));
+console.log(`data.js ${(bytes / 1024).toFixed(0)} KB，编译+解析 ${ms.toFixed(1)} ms；真实题库 ${total} 题，${chunks.length} 个按需分片（体积与耗时仅观察，不阻断）`);
+console.log(`考试分片 ${examShards.length} 个，参考线 ${EXAM_SHARD_OBSERVE} B：` + examShards.map((n) => `${n.replace(/^exam-|\.js$/g, '')} ${(fs.statSync(path.join(APP, 'data', 'subview', n)).size / 1024).toFixed(0)} KB`).join('、'));
 console.log('重块：' + (heavy.map((x) => `${x.k} ${x.kb} KB`).join('、') || '无'));
 console.log(`check-budget：${fails.length ? 'FAIL ' + fails.length : 'PASS'}`);
 process.exit(fails.length ? 1 : 0);

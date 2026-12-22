@@ -1,7 +1,7 @@
 {
   "schema": "product-manifest/v1",
   "updated": "2026-12-22",
-  "status": "production-m5d169",
+  "status": "production-m5d170",
   "products": [
     {
       "id": "knowledge",
@@ -80,7 +80,7 @@
       "id": "workbench",
       "name": "守中致通",
       "displayName": "守中致通",
-      "version": "5.2.0-M5D169",
+      "version": "5.3.0-M5D170",
       "entry": "应用/index.html",
       "productionVersion": "3.9.0-M5D18",
       "productionEntry": "应用/index.html",
@@ -100,7 +100,7 @@
       "taskCountRule": "用户自定：可增可删，不设固定件数",
       "overviewPinRule": "产品、六科本科视图、43 知识板块、17 工具、7 法依程式板块均可单独固定到总览；板块卡、工具卡、本科视图卡带 ☆ 入口；元素周期表只从化学本科视图进入",
       "countsNote": "计数以 content/manifest.json 与 status.json 为单一事实源；六科为一级，每科保留知识板块与课本目录两套分类；巧传成范工具支持悬浮；自产题库与板块题组已隔离，不判分、不推荐、不进进度；元素周期表归化学，不单列固定项。",
-      "displayVersion": "v5.2.0"
+      "displayVersion": "v5.3.0"
     }
   ],
   "global": {

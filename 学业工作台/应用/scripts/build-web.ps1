@@ -1,4 +1,4 @@
-﻿param([switch]$WithHandoff)
+﻿param([switch]$WithHandoff, [string]$PortalUrl = '', [string]$PortalLabel = '')
 $ErrorActionPreference = 'Stop'
 $app = Split-Path -Parent $PSScriptRoot
 $productRoot = Split-Path -Parent $app
@@ -81,6 +81,15 @@ foreach ($s in $sites) {
 }
 if (-not $siteByPath.ContainsKey('lab')) { throw 'sites.json 必须包含 lab 子站（实验室独立分享）' }
 
+if ($PortalUrl -and $PortalUrl -notmatch '^(https?://[^"''<>\s]+|(?:\.\.?/|/)[^"''<>\s]*)$') { throw "PortalUrl 只接受 http(s) 绝对地址或站内相对路径：$PortalUrl" }
+if ($PortalLabel -match '[<>"'']') { throw 'PortalLabel 不得包含 HTML 标签或引号' }
+$portalBackHref = if ($PortalUrl) { $PortalUrl } else { '../index.html' }
+$portalBackHrefAttr = Esc-Html $portalBackHref
+$portalLabelWb = if ($PortalLabel) { $PortalLabel } else { '← 返回总站' }
+$portalLabelLab = if ($PortalLabel) { $PortalLabel } else { '← 守中致通' }
+$portalLabelTools = if ($PortalLabel) { $PortalLabel } else { '← 总站' }
+$builtAt = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
+
 if (Test-Path -LiteralPath $webRoot) {
   $resolvedWeb = (Resolve-Path -LiteralPath $webRoot).Path
   if ($resolvedWeb -ne $webRoot) { throw "网页版目录解析异常：$resolvedWeb" }
@@ -99,6 +108,9 @@ Copy-Item -LiteralPath $versionPath -Destination (Join-Path $webRoot 'VERSION') 
 $portalTplPath = Join-Path $app 'portal\index.html'
 Check-File $portalTplPath '总站模板 portal/index.html' | Out-Null
 $portalTpl = Read-Utf8 $portalTplPath
+$portalSwPath = Join-Path $app 'portal\sw.js'
+Check-File $portalSwPath '根 Service Worker 注销垫片模板 portal/sw.js' | Out-Null
+Copy-Item -LiteralPath $portalSwPath -Destination (Join-Path $webRoot 'sw.js') -Force
 
 function Get-SiteCardsHtml($siteList) {
   $cards = @()
@@ -134,6 +146,7 @@ $labSite = $siteByPath['lab']
 $portalHtml = $portalTpl
 $portalHtml = $portalHtml.Replace('__VERSION__', $version)
 $portalHtml = $portalHtml.Replace('__DISPLAY_VERSION__', $displayVersion)
+$portalHtml = $portalHtml.Replace('__BUILT_AT__', $builtAt)
 $portalHtml = $portalHtml.Replace('__SITE_COUNT__', [string]$sites.Count)
 $portalHtml = $portalHtml.Replace('__SITE_CARDS__', (Get-SiteCardsHtml $sites))
 $portalHtml = $portalHtml.Replace('__PRIMARY_NAME__', (Esc-Html ([string]$primarySite.name)))
@@ -194,7 +207,8 @@ $oldPaths = [ordered]@{
 foreach ($k in $subtabRedirects.Keys) { $oldPaths['子台/' + $k] = $subtabRedirects[$k] }
 foreach ($rel in $oldPaths.Keys) {
   $to = $oldPaths[$rel]
-  $page = "<!doctype html><html lang=""zh-CN""><head><meta charset=""utf-8""><meta name=""robots"" content=""noindex""><meta http-equiv=""refresh"" content=""0;url=$to""><title>入口已迁移</title></head><body><p>该地址已迁移到 <a href=""$to"">现行入口</a>。</p></body></html>"
+  $toAttr = Esc-Html $to
+  $page = "<!doctype html><html lang=""zh-CN""><head><meta charset=""utf-8""><meta name=""robots"" content=""noindex""><link rel=""canonical"" href=""$toAttr""><meta http-equiv=""refresh"" content=""0;url=$toAttr""><title>入口已迁移</title></head><body><p>该地址已迁移到 <a href=""$toAttr"">现行入口</a>。</p></body></html>"
   Write-Utf8 (Join-Path $webRoot ($rel -replace '/', '\')) $page
 }
 
@@ -352,7 +366,8 @@ foreach ($rel in @('zones\build\index.html','zones\build\AI主题全景.html','z
 $wbIndexHtml = Read-Utf8 $wbIndex
 $wbBackCss = '<style>.portal-back{display:flex;align-items:center;gap:6px;margin:8px 12px 2px;padding:6px 10px;border:1px solid rgba(124,200,255,.22);border-radius:6px;background:rgba(124,200,255,.07);color:var(--muted,#8fa8bd);font-size:12px;text-decoration:none;line-height:1.4}.portal-back:hover{color:var(--text,#e8f2fb);border-color:rgba(124,200,255,.55)}</style>'
 $wbIndexHtml = $wbIndexHtml.Replace('</head>', $wbBackCss + '</head>')
-$wbIndexHtml = $wbIndexHtml.Replace('<nav class="nav" id="nav">', '<a class="portal-back" href="../index.html" title="返回守中致通运营总站">← 返回总站</a>' + "`r`n" + '<nav class="nav" id="nav">')
+$wbBackLink = '<a class="portal-back" href="' + $portalBackHrefAttr + '" title="返回守中致通运营总站">' + (Esc-Html $portalLabelWb) + '</a>'
+$wbIndexHtml = $wbIndexHtml.Replace('<nav class="nav" id="nav">', $wbBackLink + "`r`n" + '<nav class="nav" id="nav">')
 Write-Utf8 $wbIndex $wbIndexHtml
 
 $webCfg = [ordered]@{
@@ -380,7 +395,7 @@ $webCfg = [ordered]@{
   search = $cfg.search
   links = @{}
   webBuild = [ordered]@{
-    builtAt = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
+    builtAt = $builtAt
     note = '静态网页版 · 一源多站工作台子站；不包含本地配置、桌面启动参数、账号或凭据。'
   }
 }
@@ -394,7 +409,7 @@ foreach ($z in $cfg.zones) {
   $webCfg.zones += $zone
 }
 $cfgJson = $webCfg | ConvertTo-Json -Depth 30
-$cfgJs = "/* 守中致通 · 学业工作台 · 网页版配置（自动生成，勿手改）`r`n   源：config/workbench.json；仅保留网页所需字段`r`n   生成：$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')`r`n*/`r`nwindow.WORKBENCH =`r`n" + $cfgJson + ";`r`n"
+$cfgJs = "/* 守中致通 · 学业工作台 · 网页版配置（自动生成，勿手改）`r`n   源：config/workbench.json；仅保留网页所需字段`r`n   生成：$builtAt`r`n*/`r`nwindow.WORKBENCH =`r`n" + $cfgJson + ";`r`n"
 Write-Utf8 (Join-Path $wbRoot 'config\workbench.js') $cfgJs
 
 $healthZones = @()
@@ -421,7 +436,7 @@ foreach ($z in $webCfg.zones) {
 }
 $health = [ordered]@{
   ok = $true
-  checkedAt = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
+  checkedAt = $builtAt
   appVersion = $version
   total = 3
   connected = 3
@@ -464,7 +479,7 @@ Check-File (Join-Path $labSourceRoot '演示总台.html') '实验室演示总台
 Get-ChildItem -LiteralPath $labSourceRoot -Force | ForEach-Object {
   Copy-Item -LiteralPath $_.FullName -Destination $labRoot -Recurse -Force
 }
-$labBackNav = '<a class="tab" href="../index.html" title="返回守中致通运营总站">← 守中致通</a>'
+$labBackNav = '<a class="tab" href="' + $portalBackHrefAttr + '" title="返回守中致通运营总站">' + (Esc-Html $portalLabelLab) + '</a>'
 foreach ($f in Get-ChildItem -LiteralPath $labRoot -Filter '*.html' -File) {
   $html = Read-Utf8 $f.FullName
   if ($html -notmatch '← 守中致通') {
@@ -489,7 +504,7 @@ $toolsIndex = Join-Path $toolsRoot 'index.html'
 if (Test-Path -LiteralPath $toolsIndex) {
   $th = Read-Utf8 $toolsIndex
   if ($th -notmatch '返回守中致通运营总站') {
-    $toolsBack = '<a href="../index.html" title="返回守中致通运营总站" style="display:inline-flex;align-items:center;gap:6px;padding:0 12px;height:36px;border:1px solid var(--line,rgba(126,176,214,.3));border-radius:8px;color:inherit;text-decoration:none;font-size:13px;white-space:nowrap">← 总站</a>'
+    $toolsBack = '<a href="' + $portalBackHrefAttr + '" title="返回守中致通运营总站" style="display:inline-flex;align-items:center;gap:6px;padding:0 12px;height:36px;border:1px solid var(--line,rgba(126,176,214,.3));border-radius:8px;color:inherit;text-decoration:none;font-size:13px;white-space:nowrap">' + (Esc-Html $portalLabelTools) + '</a>'
     $th = $th.Replace('<div class="topbar-actions">', '<div class="topbar-actions">' + $toolsBack)
   }
   Write-Utf8 $toolsIndex $th
@@ -518,7 +533,7 @@ foreach ($s in $sites) {
   if (Test-Path -LiteralPath $destIndex) {
     $gh = Read-Utf8 $destIndex
     if ($gh -notmatch '返回守中致通运营总站' -and $gh -notmatch '← 守中致通' -and $gh -notmatch '← 总站') {
-      $chip = '<a href="../index.html" title="返回守中致通运营总站" style="position:fixed;left:12px;top:12px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid rgba(126,176,214,.35);border-radius:8px;background:rgba(7,16,25,.85);color:#e8f2fb;text-decoration:none;font-size:12px">← 总站</a>'
+      $chip = '<a href="' + $portalBackHrefAttr + '" title="返回守中致通运营总站" style="position:fixed;left:12px;top:12px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid rgba(126,176,214,.35);border-radius:8px;background:rgba(7,16,25,.85);color:#e8f2fb;text-decoration:none;font-size:12px">' + (Esc-Html $portalLabelTools) + '</a>'
       if ($gh -match '</body>') { $gh = ([regex]'</body>').Replace($gh, ($chip + '</body>'), 1) }
       else { $gh = $chip + $gh }
       Write-Utf8 $destIndex $gh
@@ -532,6 +547,12 @@ foreach ($s in $sites) {
 # ── 5. 子站元数据、脱敏、戳、总清单 ─────────────────────────────
 foreach ($s in $sites) {
   $siteRoot = Join-Path $webRoot (([string]$s.path).TrimEnd('/') -replace '/', '\')
+  $siteBackLabel = switch ([string]$s.id) {
+    'workbench' { $portalLabelWb }
+    'lab' { $portalLabelLab }
+    'tools' { $portalLabelTools }
+    default { $portalLabelTools }
+  }
   $meta = [ordered]@{
     schema = 'workbench/site/v1'
     id = [string]$s.id
@@ -541,7 +562,8 @@ foreach ($s in $sites) {
     entry = 'index.html'
     path = [string]$s.path
     standalone = $true
-    parent = '../index.html'
+    parent = $portalBackHref
+    portalBack = [ordered]@{ href = $portalBackHref; label = $siteBackLabel }
     source = [string]$s.source
     note = '由同一套源与 VERSION 构建；本目录可随总站部署，也可单独上传到独立子域名。'
   }
@@ -581,7 +603,7 @@ $siteMap = [ordered]@{
   displayVersion = $displayVersion
   portal = [ordered]@{ id = [string]$sitesCfg.portal.id; name = [string]$sitesCfg.portal.name; title = [string]$sitesCfg.portal.title; path = '.'; entry = 'index.html' }
   sites = $siteEntries
-  builtAt = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
+  builtAt = $builtAt
   note = '一源多站发布清单；每个子站目录含 index.html、VERSION、site.json，可单独部署。'
 }
 Write-Utf8 (Join-Path $webRoot 'sites.json') (($siteMap | ConvertTo-Json -Depth 20) + "`r`n")
@@ -611,12 +633,15 @@ $publicReadme = @'
 
 1. 解压上线包，把根目录内全部内容作为站点根目录上传；保留目录结构，不要只上传 `index.html`，不要多套一层 `网页版` 目录。
 2. 上传后先访问 `/VERSION` 核对返回 `__VERSION__`，再依次检查 `/index.html`、`/workbench/index.html`、`/lab/`、`/tools/`。
-3. `/workbench/` 的 PWA 安装与离线缓存依赖 HTTPS；`sw.js` 位于 `/workbench/sw.js`，作用域不会覆盖总站和实验室。
+3. `/workbench/` 的 PWA 安装与离线缓存依赖 HTTPS；现行 Service Worker 位于 `/workbench/sw.js`，作用域不会覆盖总站和实验室。根目录 `/sw.js` 是一次性注销垫片，用于清理旧根作用域 PWA 遗留。
 4. 只把实验室给老师看时，发送 `/lab/` 链接即可；同一域名下其他子站仍然存在但不会被链接暴露。需要真正权限隔离时，把 `lab/` 目录单独部署到独立子域名或单独托管项目。
+5. 独立部署实验室且需要返回总站时，在应用目录追加 `-PortalUrl https://总站地址/`（可选 `-PortalLabel "← 守中致通"`）重新构建，再上传 `lab/` 目录；默认不指定时返回链接为相对路径 `../index.html`。
 
 ## 兼容与边界
 
-- 旧根地址（`知识库/`、`工具箱/`、`建设区/`、`子台/`、`legacy/` 等）保留过渡页，统一跳回 `/workbench/index.html` 对应视图；旧 `#knowledge` 等 hash 由总站脚本转交工作台。
+- 旧根地址（`知识库/`、`工具箱/`、`建设区/`、`子台/`、`legacy/`、`zones/` 等）保留过渡页，统一跳回 `/workbench/index.html` 对应视图；过渡页带 `<link rel="canonical">` 指向新入口，至少保留一学期；旧 `#knowledge` 等 hash 由总站脚本转交工作台。
+- 根目录 `sw.js` 是旧根作用域 PWA 的一次性注销垫片：旧设备检查 `/sw.js` 更新后会注销旧 Service Worker、清理旧根缓存并保留 `/workbench/` 缓存；保留一至两个版本后删除。
+- 总站页脚显示当前版本与构建时间（与 `sites.json` 的 `builtAt` 同一次构建）。
 - 纯静态包，不需要 Node、数据库、重写规则或构建命令。
 - 包内不含账号、密码、域名、证书、托管配置或本机启动脚本；学情等浏览器本地数据只存访问者本机。
 - 上线前复核：知识库教材原文与题库的版权/隐私边界；语文必背朗读音频的来源与平台条款；工具箱数据只应留在浏览器本地；域名、备案与证书由用户或托管平台掌握。
@@ -630,7 +655,6 @@ $publicReadme = $publicReadme.Replace('__VERSION__', $version)
 Write-Utf8 (Join-Path $webRoot 'README.md') $publicReadme
 
 if (-not (Test-Path -LiteralPath $releaseRoot)) { New-Item -ItemType Directory -Path $releaseRoot -Force | Out-Null }
-$builtAt = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
 $sums = @()
 foreach ($f in (Get-ChildItem -LiteralPath $webRoot -Recurse -File | Sort-Object FullName)) {
   if ($f.Name -eq 'SHA256SUMS.txt') { continue }
@@ -670,10 +694,10 @@ $handoffTpl = @'
 
 ## 本版改动（__VERSION__）
 
-1. **一源多站落地**：新增 `contracts/sites.json` 站点清单，`build-web.ps1` 从同一套源码生成「总站 + 工作台 + 实验室 + 巧传成范」多站包。
-2. **总站门户**：根 `index.html` 为运营总站，卡片进入各子站，支持复制子站链接；旧根 hash（`#knowledge` 等）自动转交工作台。
-3. **子站独立可部署**：`workbench/`、`lab/`、`tools/` 各有 `index.html`、`VERSION`、`site.json`；`lab/` 可单独上传到子域名，只把 `/lab/` 发给老师即可。
-4. **旧地址兼容**：`知识库/`、`工具箱/`、`建设区/`、`子台/`、`legacy/` 过渡页统一指向 `/workbench/index.html` 对应视图。
+1. **旧根 PWA 迁移垫片**：根目录新增一次性 `sw.js`，旧根作用域安装设备检查更新时注销旧 Service Worker、清理旧根缓存并保留 `/workbench/` 缓存；保留一至两个版本后删除。
+2. **自定义返回总站链接**：`build-web.ps1` 支持 `-PortalUrl` 与 `-PortalLabel`，独立部署实验室或子站时可将返回总站链接改为实际总站地址与自定义文案。
+3. **旧地址 canonical**：`知识库/`、`工具箱/`、`建设区/`、`子台/`、`legacy/`、`zones/` 等旧地址过渡页加入指向新入口的 `<link rel="canonical">`，过渡页至少保留一学期。
+4. **总站页脚构建信息**：总站页脚显示版本与构建时间（与 `sites.json` 的 `builtAt` 同源），无需开发者工具核对当前在线版本。
 5. **发布门禁**：继续执行本机路径脱敏、发布卫生检查与全包 SHA256；`workbench/sw.js` 仅作用于 `/workbench/`。
 
 ## 给 TRAE / 静态托管
@@ -688,6 +712,7 @@ $handoffTpl = @'
 
 - 只把实验室给老师看：发送部署地址下的 `/lab/` 链接即可。
 - 需要真正与其他站点隔离：把上线包里的 `lab/` 目录内全部文件上传到独立子域名（或单独 TRAE 项目）的站点根目录，不要多套一层 `lab/`；目录内相对路径可直接工作。
+- 若独立实验室需要返回总站：在应用目录用 `pwsh -NoProfile -File scripts/build-web.ps1 -PortalUrl https://你的总站地址/ -PortalLabel "← 守中致通"` 重新生成网页版，再只上传 `lab/` 目录；不指定时默认返回相对路径 `../index.html`。
 - 同一域名下的 `/workbench/`、`/tools/` 仍可被知道地址的人访问；如需权限隔离，请使用独立子域名、平台访问控制或私有部署。
 
 ## 上线前必须确认
@@ -706,8 +731,10 @@ $handoffTpl = @'
 
 ## 验收
 
-- `/VERSION` 返回 `__VERSION__`；总站页脚显示 `__VERSION__`。
+- `/VERSION` 返回 `__VERSION__`；总站页脚显示版本 `__VERSION__` 与构建时间，且与 `sites.json` 的 `builtAt` 一致。
 - 总站三个子站卡片均可进入；`workbench` 页脚显示 `v__DISPLAY__` 对应版本号；`lab` 与 `tools` 顶部有返回总站入口。
+- 旧根 PWA：`/sw.js` 返回一次性注销垫片；已装旧根 PWA 的设备刷新后注销旧 SW、清理旧根缓存；`/workbench/sw.js` 独立注册并保留自身缓存。
+- 旧地址如 `/legacy/解行相应.html` 含 `<link rel="canonical">` 指向 `../workbench/index.html#knowledge` 并跳转工作台；过渡页至少保留一学期。
 - 工作台首次完整打开后断网刷新仍可进入，恢复联网后台更新；实验室与工具子站不注册根 Service Worker。
 - 体检点：工作台 `runtime/health.js` 显示 3/3（打包时校验）；计数以 `status.json` 为准。
 '@

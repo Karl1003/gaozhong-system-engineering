@@ -142,6 +142,7 @@ def main() -> int:
         ok(portal_map.get("schema") == "workbench/sites-build/v1", "发布站点清单 schema")
     runtime_version = version
     built_bad = []
+    back_bad = []
     for s in sites_src.get("sites", []):
         sroot = portal / str(s.get("path", "")).rstrip("/")
         sid = s.get("id")
@@ -154,14 +155,32 @@ def main() -> int:
             sm = json.loads(read(sroot / "site.json"))
             if sm.get("id") != sid or sm.get("version") != runtime_version:
                 built_bad.append(f"{sid}:site.json")
+            pb = sm.get("portalBack") or {}
+            if pb.get("href") != "../index.html" or not pb.get("label"):
+                back_bad.append(f"{sid}:portalBack")
         except Exception:
             built_bad.append(f"{sid}:site.json-json")
     ok(not built_bad, "各子站入口/VERSION/site.json 与版本同源", "; ".join(built_bad[:5]))
+    ok(not back_bad, "各子站 site.json 记录返回总站配置", "; ".join(back_bad[:5]))
     built_ids = [s.get("id") for s in portal_map.get("sites", [])]
     ok(["workbench", "lab", "tools"] == built_ids or {"workbench", "lab", "tools"} <= set(built_ids), "发布清单覆盖全部子站", str(built_ids))
     portal_html = read(portal / "index.html") if (portal / "index.html").exists() else ""
     ok("守中致通 · 运营总站" in portal_html and "workbench/index.html" in portal_html and "lab/index.html" in portal_html and "tools/index.html" in portal_html, "总站含子站入口")
     ok("location.replace('workbench/index.html'" in portal_html, "总站兼容旧根 hash 转交")
+    built_at = str(portal_map.get("builtAt", ""))
+    ok(bool(built_at) and f"版本 {version}" in portal_html and f"构建于 {built_at}" in portal_html, "总站页脚显示版本与构建时间且与 sites.json 同源")
+    root_sw_path = portal / "sw.js"
+    root_sw = read(root_sw_path) if root_sw_path.exists() else ""
+    ok(root_sw_path.exists() and "self.registration.unregister()" in root_sw and "caches.delete" in root_sw and "szt-shell-" in root_sw and "workbench/" in root_sw, "根目录旧 PWA 注销垫片存在且只清理根作用域缓存")
+    wb_sw_path = web / "sw.js"
+    wb_sw = read(wb_sw_path) if wb_sw_path.exists() else ""
+    ok(wb_sw_path.exists() and "self.registration.unregister()" not in wb_sw and "clients.claim" in wb_sw, "工作台 Service Worker 独立保留且不注销")
+    legacy_page = read(portal / "legacy" / "解行相应.html") if (portal / "legacy" / "解行相应.html").exists() else ""
+    ok('<link rel="canonical" href="../workbench/index.html#knowledge">' in legacy_page and 'name="robots"' in legacy_page, "旧地址过渡页含 canonical 指向新入口")
+    subtab_vocab = read(portal / "子台" / "词汇台.html") if (portal / "子台" / "词汇台.html").exists() else ""
+    zone_toolbox = read(portal / "zones" / "toolbox" / "index.html") if (portal / "zones" / "toolbox" / "index.html").exists() else ""
+    ok('<link rel="canonical" href="../workbench/index.html#/subject/YY/vocab">' in subtab_vocab, "旧子台过渡页 canonical 指向对应视图")
+    ok('<link rel="canonical" href="../../workbench/index.html#toolbox">' in zone_toolbox, "旧 zones 过渡页 canonical 指向对应视图")
     lab_index = read(portal / "lab" / "index.html") if (portal / "lab" / "index.html").exists() else ""
     ok("../index.html" in lab_index and "守中致通" in lab_index, "实验室子站含返回总站入口")
     tools_index = read(portal / "tools" / "index.html") if (portal / "tools" / "index.html").exists() else ""

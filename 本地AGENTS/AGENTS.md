@@ -80,7 +80,7 @@ pwsh 本地AGENTS\工具\auto-run.ps1 -Mode report   # 看状态与指纹
 
 ## 目录与文件
 
-- **代码优先（2026-12-18）**：狭义架构与功能 100% 由代码呈现（页面/路由/交互/图表/动效/流程/闸门），广义产品至少 80% 功能与呈现靠代码；非代码只允许原料（教材/题库/采集卡/图片/音频/台账），原料必须经代码构建与闸门后才进产品，禁止用截图或静态文档冒充功能。详见 `本地AGENTS\主线与支线.md`。
+- **工程化（含代码优先，2026-12-23 合并）**：狭义架构与功能 100% 由代码呈现（页面/路由/交互/图表/动效/流程/闸门），广义产品至少 80% 功能与呈现靠代码；非代码只允许原料（教材/题库/采集卡/图片/音频/台账），原料必须经代码构建与闸门后才进产品，禁止用截图或静态文档冒充功能。详见 `本地AGENTS\主线与支线.md` 与 `学业工作台\应用\docs\五项原则执行清单.md`。
 - 顶层目录职责与编辑边界只认 `应用\docs\目录总账.md`；仓库/Obsidian 目录口径认根 `目录树.md`；主线/支线分工认 `本地AGENTS\主线与支线.md`；工程规划现行入口与历史边界认 `学业工作台\规划\治理索引.md`；改结构先改账。
 - 唯一源：知识库 `源\知识库\index.html`；建设区 `源\建设区\建设区.html`；工具箱 `工具链\巧传成范\site\index.html`（`127.0.0.1:8090`）；八台 `子台\` + `子台数据\`。`#toolbox` 在工作台内嵌 `toolEmbed` iframe（`?embed=1`），不跳独立站。
 - 新对话、新工具、新资料先落 `学业工作台\收件箱\YYYYMMDD-主题\`，带 `manifest.json`（`target`: knowledge/toolbox/build/app），由主线统一接入；不直接改旧工具箱，不另起产品目录。
@@ -96,7 +96,7 @@ Skill 源 `本地AGENTS\.skills\`；未自动加载时直接读对应 `SKILL.md`
 - 工程自动化：`engineering-playbook`（工程经验与交付手册）、`workflow-automation`（能力注册表、工作流与条件自动运行；先看「技能与工作流选择表」）、`skill-packager`（项目 Skill 校验、分包打包到 `发布/技能包/`）、`workspace-upkeep`（清理废料、归档旧件、压缩上下文、更新现状）、`topic-build`（内容线专题生产）。
 - 通用教材处理（不属于工作台产品技能，不进自动巡检）：`textbook-symbols`（符号清洗）、`textbook-figures`（教材配图抽取回插）。
 - 规则/内容：`gongkai-hexian`（开工法治三件套）、`project-memory-keeper`、`legislation-drafting`、`study-backfill`、`waibao-dispatch`、`workbench-content`。
-- 八项原则：`principle-practicality / systematic / modularity / minimalism / integration / unification / engineering / codeification`；反馈改哪条先读哪条。
+- 五项原则：`principle-practicality / systematic / modularity / integration / engineering`（模块化含小型化，一体化含集成与统一，工程化含可执行单一源；原 `principle-minimalism`、`principle-unification`、`principle-codeification` 均已合并退场）；反馈改哪条先读哪条。
 - 外部平台与资源参考（资源线，非产品技能；原型/说明不参与产品构建）：`platform-library-lookup`、`platform-resource-archivist`、`platform-workbench-blueprint`、`platform-skill-craft`、`resource-preset`；索引与模板在 `数据收集\README.md`、`数据收集\平台资源库\_架构模板库\`、`数据收集\技能库\`（本地平台无关，任意模型直接读）。
 
 ## 仓库与库（GitHub + Obsidian）

@@ -103,12 +103,9 @@ const toolBytes = sizeOf(resolve(work, '工具链/巧传成范/site/app.js'));
 const PRINCIPLES = [
   ['principle-practicality', '实用性'],
   ['principle-systematic', '体系化'],
-  ['principle-modularity', '模块化'],
-  ['principle-minimalism', '小型化'],
-  ['principle-integration', '集成化'],
-  ['principle-unification', '统一性'],
-  ['principle-engineering', '工程化'],
-  ['principle-codeification', '代码优先']
+  ['principle-modularity', '模块化（含小型化）'],
+  ['principle-integration', '一体化（集成＋统一）'],
+  ['principle-engineering', '工程化（含可执行单一源）']
 ];
 const principleSkills = PRINCIPLES.map(([id, name]) => {
   const file = resolve(skillsRoot, id, 'SKILL.md');
@@ -200,7 +197,7 @@ for (const d of docDrift) {
     target: d.skill,
     severity: 'medium',
     evidence: { terms: d.terms },
-    action: '把 Skill 口径同步到现行闸门与八项原则，再跑 skill-packager --validate。'
+    action: '把 Skill 口径同步到现行闸门与五项原则，再跑 skill-packager --validate。'
   });
 }
 for (const st of stepStats.values()) {
@@ -290,7 +287,7 @@ const md = [
   `| data.js / app.js / 工具站 | ${kb(dataBytes)} / ${appLines} 行 / ${kb(toolBytes)} |`,
   `| 项目 Skill | ${allSkills.length} 个 |`,
   '',
-  '## 八项原则 Skill',
+  '## 五项原则 Skill',
   '',
   '| 原则 | Skill | 最近变更 |',
   '| --- | --- | --- |',

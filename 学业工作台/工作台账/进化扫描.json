@@ -1,6 +1,6 @@
 {
   "schema": "workbench/evolution-scan/v1",
-  "generatedAt": "2026-12-22T00:01:33.533Z",
+  "generatedAt": "2026-12-23T06:27:30.179Z",
   "signals": {
     "openItems": 54,
     "openIssueCount": 0,
@@ -37,11 +37,11 @@
       "report": "",
       "data": ""
     },
-    "workflowRuns": 51,
-    "workflowFailed": 9,
+    "workflowRuns": 71,
+    "workflowFailed": 14,
     "sizes": {
       "dataKB": 628,
-      "appLines": 1338,
+      "appLines": 1339,
       "toolKB": 702
     },
     "skillsTotal": 36,
@@ -50,49 +50,31 @@
         "id": "principle-practicality",
         "name": "实用性",
         "exists": true,
-        "last": "2026-12-19"
+        "last": "2026-12-23"
       },
       {
         "id": "principle-systematic",
         "name": "体系化",
         "exists": true,
-        "last": "2026-12-17"
+        "last": "2026-12-23"
       },
       {
         "id": "principle-modularity",
-        "name": "模块化",
+        "name": "模块化（含小型化）",
         "exists": true,
-        "last": "2026-12-17"
-      },
-      {
-        "id": "principle-minimalism",
-        "name": "小型化",
-        "exists": true,
-        "last": "2026-12-17"
+        "last": "2026-12-23"
       },
       {
         "id": "principle-integration",
-        "name": "集成化",
+        "name": "一体化（集成＋统一）",
         "exists": true,
-        "last": "2026-12-17"
-      },
-      {
-        "id": "principle-unification",
-        "name": "统一性",
-        "exists": true,
-        "last": "2026-12-17"
+        "last": "2026-12-23"
       },
       {
         "id": "principle-engineering",
-        "name": "工程化",
+        "name": "工程化（含可执行单一源）",
         "exists": true,
-        "last": "2026-12-17"
-      },
-      {
-        "id": "principle-codeification",
-        "name": "代码优先",
-        "exists": true,
-        "last": "2026-12-19"
+        "last": "2026-12-23"
       }
     ],
     "docDrift": []
@@ -117,8 +99,8 @@
       "target": "skills.pack",
       "severity": "low",
       "evidence": {
-        "avgMs": 9833,
-        "runs": 6
+        "avgMs": 11271,
+        "runs": 7
       },
       "action": "检查是否可缓存或拆步；不为了快而删闸门。",
       "status": "pending"
@@ -129,8 +111,8 @@
       "target": "lab.regress.source",
       "severity": "low",
       "evidence": {
-        "avgMs": 22870,
-        "runs": 15
+        "avgMs": 36875,
+        "runs": 34
       },
       "action": "检查是否可缓存或拆步；不为了快而删闸门。",
       "status": "pending"
@@ -141,8 +123,8 @@
       "target": "lab.regress.dist",
       "severity": "low",
       "evidence": {
-        "avgMs": 28301,
-        "runs": 12
+        "avgMs": 41667,
+        "runs": 29
       },
       "action": "检查是否可缓存或拆步；不为了快而删闸门。",
       "status": "pending"

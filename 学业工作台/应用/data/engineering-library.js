@@ -1217,7 +1217,7 @@ window.WB_ENGINEERING_LIBRARY = {
               "用户提出三区必须有像小系统一样的架构 → 规划决策台记为变更单。",
               "规划决策台读取规则与工程方法库原则（先边界后实现）。",
               "变更闸门流水线更新 engineering-library.json（protocol + system×3）、执行 build-face 校验与 docs 同步。",
-              "变更闸门流水线按 build-dag 重建并跑 21 项与八项原则机检。",
+              "变更闸门流水线按 build-dag 重建并跑 24 项与五项原则机检。",
               "若 FAIL → 回流水线修复；若 PASS → 基线与交接写 VERSION / 更新日志 / 重启包 / 接手卡。",
               "提交并推送；发布边界保持休眠（用户未要求出包或部署）。"
             ],
@@ -1317,7 +1317,7 @@ window.WB_ENGINEERING_LIBRARY = {
               "id": "change",
               "name": "变更闸门流水线",
               "class": "闸门要素",
-              "role": "按定义→实现→构建→闸门→留痕推进变更：按 DAG 构建、跑 21 项全量闸门与八项原则机检；FAIL 退回修复，PASS 交基线；发布边界默认休眠，仅用户明确要求时放行",
+              "role": "按定义→实现→构建→闸门→留痕推进变更：按 DAG 构建、跑 24 项全量闸门与五项原则机检；FAIL 退回修复，PASS 交基线；发布边界默认休眠，仅用户明确要求时放行",
               "reads": [
                 "变更单",
                 "方法卡",
@@ -1611,7 +1611,7 @@ window.WB_ENGINEERING_LIBRARY = {
               {
                 "name": "回写规则",
                 "path": "docs/三位一体架构.md · 本地AGENTS/.skills/principle-*",
-                "duty": "记录方法回写口径与八项原则 Skill，承接经验入库与自查"
+                "duty": "记录方法回写口径与五项原则 Skill，承接经验入库与自查"
               }
             ]
           }
@@ -2164,7 +2164,7 @@ window.WB_ENGINEERING_LIBRARY = {
           "id": "gate",
           "name": "闸门统一",
           "what": "无论内容、工具还是工程变更，放行标准统一收口到同一套闸门与同一条红线（未过闸不提交、不自动部署、未明确要求不出包）。",
-          "carrier": "check-all 21 项、check-modules 八项原则、发布边界红线",
+          "carrier": "check-all 24 项、check-modules 五项原则、发布边界红线",
           "mechanism": "验收台复用闸门；法依程式变更闸门流水线统一裁判；FAIL 回流线",
           "failure": "工具产物绕过验收进内容，口子一多事实源被污染",
           "check": "check-all  FAIL 0；验收台须复跑 check-refs/validate-content"
@@ -2450,7 +2450,7 @@ window.WB_ENGINEERING_LIBRARY = {
       "url": "https://media.nngroup.com/media/articles/attachments/Heuristic_Evaluation_Workbook_-_Nielsen_Norman_Group.pdf",
       "rule": "同一概念用同一名称与控件；不堆无关信息，让主要内容先被看见。",
       "apply": "界面统一用雅号、代码与配置统一用功能名；信息显示按 read.css 规范降噪；同心圆角按「内圆角 = 外圆角 − 边距」计算。",
-      "gate": "check-modules 统一性 · check-bases"
+      "gate": "check-modules 一体化 · check-bases"
     },
     {
       "id": "FE-01",
@@ -2480,7 +2480,7 @@ window.WB_ENGINEERING_LIBRARY = {
       "url": "https://web.developers.google.cn/articles/how-we-build-webdev-and-use-web-components?hl=zh_tw",
       "rule": "颜色、间距、圆角、动效、字号先落令牌；组件不写裸色值、不各建一套变量。",
       "apply": "令牌只定义在 config/theme.css；module-*.css 裸 hex 必须为 0；双基底只切令牌与局部皮肤。",
-      "gate": "check-modules 集成化 / 统一性 · check-contrast"
+      "gate": "check-modules 一体化 · check-contrast"
     },
     {
       "id": "FE-04",
@@ -2509,8 +2509,8 @@ window.WB_ENGINEERING_LIBRARY = {
       "source": "12factor · Codebase / Config",
       "url": "https://www.12factor.net/",
       "rule": "同一事实只存一处，其他层只投影；配置与契约显式化，能机检就不靠记忆。",
-      "apply": "content/ 为内容唯一源；契约放 contracts/；check-modules 机检八项原则与版本同源；本轮把三区内部架构与方法库也收进单一 JSON。",
-      "gate": "check-generated · check-modules 代码优先"
+      "apply": "content/ 为内容唯一源；契约放 contracts/；check-modules 机检五项原则与版本同源；本轮把三区内部架构与方法库也收进单一 JSON。",
+      "gate": "check-generated · check-modules 工程化"
     },
     {
       "id": "SE-02",
@@ -2529,7 +2529,7 @@ window.WB_ENGINEERING_LIBRARY = {
       "source": "Martin Fowler · Building Evolutionary Architectures",
       "url": "https://martinfowler.com/articles/evo-arch-forward.html",
       "rule": "架构不能靠一次性设计守住；把关键约束写成自动检查，每次小步改动都跑反馈环。",
-      "apply": "21 项 check-all、八项原则机检、载荷预算、模块行数上限都是适应度函数；先有基线 PASS，再改一处，再全量跑。",
+      "apply": "24 项 check-all、五项原则机检、载荷预算、模块行数上限都是适应度函数；先有基线 PASS，再改一处，再全量跑。",
       "gate": "check-all.ps1 · check-modules"
     },
     {

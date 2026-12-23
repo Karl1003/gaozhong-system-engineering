@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* check-modules.mjs · M1/M2/M3/M4 模块化最小门禁 + 八项原则机检（无依赖） */
+/* check-modules.mjs · M1/M2/M3/M4 模块化最小门禁 + 五项原则机检（无依赖） */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +13,7 @@ const files = {
   status: join(APP, 'src', 'modules', 'status.js'),
   methods: join(APP, 'src', 'modules', 'methods.js'),
   practice: join(APP, 'src', 'modules', 'practice.js'),
+  practiceBank: join(APP, 'src', 'practice-bank.js'),
   board: join(APP, 'src', 'modules', 'board.js'),
   toolbox: join(APP, 'src', 'modules', 'toolbox.js'),
   build: join(APP, 'src', 'modules', 'build.js'),
@@ -57,6 +58,7 @@ const today = read(files.today);
 const status = read(files.status);
 const methods = read(files.methods);
 const practice = read(files.practice);
+const practiceBank = read(files.practiceBank) || '';
 const board = read(files.board);
 const toolbox = read(files.toolbox);
 const build = read(files.build);
@@ -94,7 +96,7 @@ ok(practice.includes('function mount(') && practice.includes('function unmount('
 ok(practice.includes("root.dataset.wbModule") && practice.includes("root.dataset.wbSlot"), 'practice root contract');
 ok(!practice.includes('document.'), 'practice no direct document access');
 ok(practice.includes("data: ['practice']"), 'practice declared ctx data');
-ok(practice.includes('真实题库') && practice.includes('WB_QUIZ_INDEX') && !practice.includes('quarantine/quiz'), 'practice authentic bank');
+ok(practice.includes('真实题库') && (practice.includes('WB_QUIZ_INDEX') || practiceBank.includes('WB_QUIZ_INDEX')) && !practice.includes('quarantine/quiz') && !practiceBank.includes('quarantine/quiz'), 'practice authentic bank');
 ok(index.includes("id: 'board'") && index.includes("styleSlot: 'K1'"), 'modules.index board/K1');
 ok(board.includes("id: 'board'") && board.includes("route: '#board'") && board.includes("styleSlot: 'K1'"), 'board manifest');
 ok(board.includes('function mount(') && board.includes('function unmount('), 'board lifecycle');
@@ -156,14 +158,17 @@ if (m1m4Fail) {
   console.log('check-modules：M1/M2/M3/M4 module contract PASS');
 }
 
-// ---------- 八项原则机检 ----------
+// ---------- 五项原则机检 ----------
 // 阈值理由：
 //  模块文件 ≤ 800 行——一个模块只回答一个主问题，沿用 M1-M4 today<800 口径；
 //  顶层业务文件 ≤ 1500 行——认知负荷上限；src/data.js 为 build-data.mjs 生成物，不参与行数考核；
 //  模块级样式（module-*.css）裸 hex 必须为 0——令牌唯一源在 config/theme.css；全局基底遗留双源另列 WARN；
 //  模块 id 命名：小写字母开头，仅小写字母/数字，无下划线、无连字符。
 const argv = process.argv.slice(2);
-const only = (argv.find(a => a.startsWith('--only=')) || '').slice(7) || null;
+const rawOnly = (argv.find(a => a.startsWith('--only=')) || '').slice(7) || null;
+/* 兼容旧命令：小型化→模块化；集成化/统一性→一体化；代码优先→工程化 */
+const ONLY_ALIAS = { '小型化': '模块化', '集成化': '一体化', '统一性': '一体化', '代码优先': '工程化' };
+const only = rawOnly ? (ONLY_ALIAS[rawOnly] || rawOnly) : null;
 const SRC = join(APP, 'src');
 const STYLES = join(APP, 'styles');
 const CONTRACT = join(APP, 'contracts', 'module-contract.json');
@@ -193,8 +198,8 @@ function moduleManifestId(text) {
   return id ? id[1] : null;
 }
 
-const six = [];
-function record(name, pass, count, lines) { six.push({ name, pass, count, lines }); }
+const five = [];
+function record(name, pass, count, lines) { five.push({ name, pass, count, lines }); }
 
 // 1 实用性：注册视图必须在 index.html 侧栏/总览有可达按钮或入口
 if (!only || only === '实用性') {
@@ -243,11 +248,25 @@ if (!only || only === '体系化') {
   record('体系化', gaps.length === 0 && unmatched.length === 0, `契约缺口 ${gaps.length} 项；未挂契约 ${unmatched.length} 个`, lines);
 }
 
-// 3 模块化：一个模块文件只注册一个 id；不读写别的模块内部状态
+// 全局跨模块引用扫描（模块化与一体化共用）
 const crossRefs = [];
+{
+  const refRe = /WB\.get\(\s*['"]([^'"]+)['"]\s*\)|WB\.registry\.get\(\s*['"]([^'"]+)['"]\s*\)|WB\.modules\.([A-Za-z0-9_]+)/g;
+  for (const f of srcFiles) {
+    const text = readFileSync(f, 'utf8');
+    const own = moduleManifestId(text);
+    text.split('\n').forEach((line, i) => {
+      for (const m of line.matchAll(refRe)) {
+        const target = m[1] || m[2] || m[3];
+        if (target && target !== own && target !== 'index') crossRefs.push(`${rel(f)}:${i + 1} 引用 WB.${target}`);
+      }
+    });
+  }
+}
+
+// 3 模块化（含原小型化）：一模块一 id、不跨模块引用；+ 认知预算：单文件行数上限，超限列清单
 if (!only || only === '模块化') {
   const idViolations = [];
-  const refRe = /WB\.get\(\s*['"]([^'"]+)['"]\s*\)|WB\.registry\.get\(\s*['"]([^'"]+)['"]\s*\)|WB\.modules\.([A-Za-z0-9_]+)/g;
   for (const f of srcFiles) {
     const text = readFileSync(f, 'utf8');
     const registers = (text.match(/WB\.register\(/g) || []).length;
@@ -258,20 +277,7 @@ if (!only || only === '模块化') {
       const manifestIds = [...manifestBlock[1].matchAll(/id:\s*'([^']+)'/g)].map(m => m[1]);
       if (manifestIds.length !== 1) idViolations.push(`${rel(f)} manifest 内 id 数=${manifestIds.length}`);
     }
-    const lines = text.split('\n');
-    lines.forEach((line, i) => {
-      for (const m of line.matchAll(refRe)) {
-        const target = m[1] || m[2] || m[3];
-        if (target && target !== own && target !== 'index') crossRefs.push(`${rel(f)}:${i + 1} 引用 WB.${target}`);
-      }
-    });
   }
-  record('模块化', idViolations.length === 0 && crossRefs.length === 0,
-    `多注册/多 id 违规 ${idViolations.length}；跨模块引用 ${crossRefs.length}`, [...idViolations, ...crossRefs]);
-}
-
-// 4 小型化：单文件行数上限，超限列清单
-if (!only || only === '小型化') {
   const over = [];
   const debt = [];
   let max = { file: '', lines: 0 };
@@ -283,11 +289,13 @@ if (!only || only === '小型化') {
     if (lines > limit) over.push(`${rel(f)} ${lines} 行（上限 ${limit}）`);
     else if (isApp && lines > TOP_LIMIT) debt.push(`${rel(f)} ${lines} 行，超目标 ${TOP_LIMIT}（U-40 待拆）`);
   }
-  record('小型化', over.length === 0, `超限文件 ${over.length}；最大文件 ${max.file} ${max.lines} 行；欠账 ${debt.length} 条不卡闸门`, [...over, ...debt]);
+  record('模块化', idViolations.length === 0 && crossRefs.length === 0 && over.length === 0,
+    `多注册/多 id 违规 ${idViolations.length}；跨模块引用 ${crossRefs.length}；超限文件 ${over.length}；最大文件 ${max.file} ${max.lines} 行；欠账 ${debt.length} 条不卡闸门`,
+    [...idViolations, ...crossRefs, ...over, ...debt]);
 }
 
-// 5 集成化：同一能力只留一套实现（路由表 / 主题令牌 / 跨模块全局状态）
-if (!only || only === '集成化') {
+// 4 一体化（集成＋统一）：同一能力只留一套实现（路由 / 令牌 / 跨模块）；模块 id 命名统一；模块级样式只从令牌取色
+if (!only || only === '一体化') {
   const routeHits = [];
   for (const f of srcFiles) {
     if (/router\.js$/.test(f)) continue;
@@ -310,12 +318,6 @@ if (!only || only === '集成化') {
     if (set.size) tokenByFile.set(rel(f), set);
   }
   const tokenHits = [...tokenByFile].map(([file, set]) => `${file} 重定义令牌 ${[...set].join(', ')}`);
-  const hits = [...routeHits, ...tokenHits, ...crossRefs];
-  record('集成化', hits.length === 0, `重复实现命中 ${hits.length}（路由 ${routeHits.length} / 令牌 ${tokenByFile.size} 文件 / 跨模块 ${crossRefs.length}）`, hits);
-}
-
-// 6 统一性：模块 id 命名规则；模块级样式只从令牌取色
-if (!only || only === '统一性') {
   const idBad = indexEntries.filter(e => !/^[a-z][a-z0-9]*$/.test(e.id))
     .map(e => `${e.id} 不符合 小写字母+数字 命名`);
   const moduleHex = [];
@@ -329,11 +331,13 @@ if (!only || only === '统一性') {
     if (/^module-/.test(f.split(/[\\/]/).pop())) moduleHex.push(`${rel(f)} 裸 hex ${n} 处`);
     else legacyHex.push(`${rel(f)} 裸 hex ${n} 处（全局基底遗留，另列）`);
   }
-  record('统一性', idBad.length === 0 && moduleHex.length === 0,
-    `id 违规 ${idBad.length}；模块级裸 hex ${moduleHex.length}`, [...idBad, ...moduleHex, ...legacyHex]);
+  const hits = [...routeHits, ...tokenHits, ...crossRefs, ...idBad, ...moduleHex];
+  record('一体化', hits.length === 0,
+    `重复实现 ${routeHits.length + tokenByFile.size + crossRefs.length}（路由 ${routeHits.length} / 令牌 ${tokenByFile.size} 文件 / 跨模块 ${crossRefs.length}）；id 违规 ${idBad.length}；模块级裸 hex ${moduleHex.length}`,
+    [...hits, ...legacyHex]);
 }
 
-// 7 工程化：版本四处同源；构建 DAG 与闸门目录脚本可定位；模块归属登记完整
+// 5 工程化（含原代码优先/可执行单一源）：版本同源、DAG/闸门脚本、模块归属；状态文档版本同源；check-numbers 入闸门；五项清单与 5 个 Skill 已登记、旧 3 个已退场
 if (!only || only === '工程化') {
   const version = readFileSync(join(APP, 'VERSION'), 'utf8').trim();
   const wb = JSON.parse(readFileSync(join(APP, 'config', 'workbench.json'), 'utf8'));
@@ -364,20 +368,12 @@ if (!only || only === '工程化') {
   const moduleDir = join(APP, 'src', 'modules');
   const moduleFiles = existsSync(moduleDir) ? readdirSync(moduleDir).filter(n => n.endsWith('.js')).map(n => `src/modules/${n}`) : [];
   const unowned = moduleFiles.filter(f => !owned.has(f));
-  const engLines = [...verIssues, ...scriptIssues, ...unowned.map(f => `模块未登记归属 ${f}`)];
-  record('工程化', verIssues.length === 0 && scriptIssues.length === 0 && unowned.length === 0,
-    `版本同源 ${verIssues.length === 0 ? '是' : '否'}；构建节点 ${nodes.length} / 闸门 ${gates.length} 脚本有效；未登记模块 ${unowned.length}`, engLines);
-}
-
-// 8 代码优先：当前状态文档版本同源；check-numbers 入闸门；原则清单与新 Skill 已登记
-if (!only || only === '代码优先') {
   const ROOT = resolve(APP, '..', '..');
-  const version = readFileSync(join(APP, 'VERSION'), 'utf8').trim();
-  const issues = [];
   const readMaybe = p => existsSync(p) ? readFileSync(p, 'utf8') : '';
+  const codeIssues = [];
   let cardVer = '';
   try { cardVer = JSON.parse(readMaybe(join(ROOT, '本地AGENTS', '接手卡.json')) || '{}').meta?.version || ''; } catch (e) { cardVer = ''; }
-  if (cardVer !== version) issues.push(`接手卡.json ${cardVer || '空'} ≠ VERSION ${version}`);
+  if (cardVer !== version) codeIssues.push(`接手卡.json ${cardVer || '空'} ≠ VERSION ${version}`);
   const mustHave = [
     ['本地AGENTS/现在.md', join(ROOT, '本地AGENTS', '现在.md')],
     ['本地AGENTS/工程现状.md', join(ROOT, '本地AGENTS', '工程现状.md')],
@@ -385,30 +381,36 @@ if (!only || only === '代码优先') {
     ['本地AGENTS/上下文入口.md', join(ROOT, '本地AGENTS', '上下文入口.md')],
     ['本地AGENTS/重启包.md', join(ROOT, '本地AGENTS', '重启包.md')]
   ];
-  mustHave.forEach(([label, p]) => { if (!readMaybe(p).includes(version)) issues.push(`${label} 未包含当前版本 ${version}`); });
+  mustHave.forEach(([label, p]) => { if (!readMaybe(p).includes(version)) codeIssues.push(`${label} 未包含当前版本 ${version}`); });
   const restartVer = (readMaybe(join(ROOT, '本地AGENTS', '重启包.md')).match(/"ver"\s*:\s*"([^"]+)"/) || [])[1] || '';
-  if (restartVer !== version) issues.push(`重启包.json ver ${restartVer || '空'} ≠ VERSION ${version}`);
+  if (restartVer !== version) codeIssues.push(`重启包.json ver ${restartVer || '空'} ≠ VERSION ${version}`);
   const logText = readMaybe(join(ROOT, '学业工作台', '更新日志.md'));
   const latestLog = (logText.match(/^##\s+.*?(\d+\.\d+\.\d+-M5D\d+)/m) || [])[1] || '';
-  if (latestLog !== version) issues.push(`更新日志最新条 ${latestLog || '空'} ≠ VERSION ${version}`);
-  const listText = readMaybe(join(APP, 'docs', '八项原则执行清单.md'));
-  if (!listText.includes('代码优先')) issues.push('八项原则执行清单缺少「代码优先」');
-  if (!existsSync(join(ROOT, '本地AGENTS', '.skills', 'principle-codeification', 'SKILL.md'))) issues.push('缺少 principle-codeification Skill');
-  const gates = JSON.parse(readFileSync(join(APP, 'contracts', 'gate-catalog.json'), 'utf8')).gates || [];
-  if (!gates.some(g => /check-numbers\.mjs/.test(g.cmd || ''))) issues.push('gate-catalog 未登记 check-numbers.mjs');
+  if (latestLog !== version) codeIssues.push(`更新日志最新条 ${latestLog || '空'} ≠ VERSION ${version}`);
+  const listText = readMaybe(join(APP, 'docs', '五项原则执行清单.md'));
+  if (!listText.includes('工程化')) codeIssues.push('五项原则执行清单缺少「工程化」');
+  if (!listText.includes('可执行单一源')) codeIssues.push('五项原则执行清单未写明工程化含可执行单一源');
+  for (const k of ['principle-practicality', 'principle-systematic', 'principle-modularity', 'principle-integration', 'principle-engineering']) {
+    if (!existsSync(join(ROOT, '本地AGENTS', '.skills', k, 'SKILL.md'))) codeIssues.push(`缺少 ${k} Skill`);
+  }
+  for (const old of ['principle-codeification', 'principle-minimalism', 'principle-unification']) {
+    if (existsSync(join(ROOT, '本地AGENTS', '.skills', old, 'SKILL.md'))) codeIssues.push(`${old} 应已合并退场，不得保留双源`);
+  }
+  if (!gates.some(g => /check-numbers\.mjs/.test(g.cmd || ''))) codeIssues.push('gate-catalog 未登记 check-numbers.mjs');
   ['build-all.ps1', 'check-all.ps1', 'check-numbers.mjs', 'check-generated.mjs'].forEach(n => {
-    if (!existsSync(join(APP, 'scripts', n))) issues.push(`缺脚本 scripts/${n}`);
+    if (!existsSync(join(APP, 'scripts', n))) codeIssues.push(`缺脚本 scripts/${n}`);
   });
-  record('代码优先', issues.length === 0,
-    `状态文档版本同源 ${issues.filter(x => /≠|未包含/.test(x)).length === 0 ? '是' : '否'}；check-numbers 入闸门 ${gates.some(g => /check-numbers\.mjs/.test(g.cmd || '')) ? '是' : '否'}；原则清单与 Skill 已登记`, issues);
+  const engLines = [...verIssues, ...scriptIssues, ...unowned.map(f => `模块未登记归属 ${f}`), ...codeIssues];
+  record('工程化', engLines.length === 0,
+    `版本同源 ${verIssues.length === 0 ? '是' : '否'}；构建节点 ${nodes.length} / 闸门 ${gates.length} 脚本有效；未登记模块 ${unowned.length}；状态文档版本同源 ${codeIssues.filter(x => /≠|未包含/.test(x)).length === 0 ? '是' : '否'}；check-numbers 入闸门 ${gates.some(g => /check-numbers\.mjs/.test(g.cmd || '')) ? '是' : '否'}`, engLines);
 }
 
-let eightFail = 0;
-for (const r of six) {
+let principleFail = 0;
+for (const r of five) {
   const head = `${r.pass ? 'PASS' : 'FAIL'} [${r.name}] ${r.count}`;
   console.log(r.lines.length ? head + '；' : head);
   r.lines.forEach(l => console.log('    - ' + l));
-  if (!r.pass) eightFail++;
+  if (!r.pass) principleFail++;
 }
-console.log(`八项原则：${six.length - eightFail}/${six.length} PASS`);
-if (m1m4Fail > 0 || eightFail > 0) process.exit(1);
+console.log(`五项原则：${five.length - principleFail}/${five.length} PASS`);
+if (m1m4Fail > 0 || principleFail > 0) process.exit(1);

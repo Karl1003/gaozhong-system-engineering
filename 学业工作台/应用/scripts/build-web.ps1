@@ -80,6 +80,36 @@ foreach ($s in $sites) {
   $siteByPath[$s.id] = $s
 }
 if (-not $siteByPath.ContainsKey('lab')) { throw 'sites.json 必须包含 lab 子站（实验室独立分享）' }
+$changelog = @($sitesCfg.changelog)
+if (-not $changelog.Count) { throw 'sites.json 缺少 changelog（上线总站版本变更说明）' }
+if ([string]$changelog[0].version -ne $version) { throw "changelog 最新条必须对应当前版本 $version，当前=$([string]$changelog[0].version)" }
+foreach ($c in $changelog) {
+  if (-not $c.version -or -not $c.title -or -not @($c.items).Count) { throw 'changelog 每条必须含 version/title/items' }
+}
+function Get-ChangelogHtml($items) {
+  $html = ''
+  foreach ($c in @($items)) {
+    $li = (@($c.items) | ForEach-Object { '<li>' + (Esc-Html ([string]$_)) + '</li>' }) -join ''
+    $html += '<section class="chg"><div class="chg-head"><b>' + (Esc-Html ([string]$c.version)) + '</b><span>' + (Esc-Html ([string]$c.date)) + '</span></div><h3>' + (Esc-Html ([string]$c.title)) + '</h3><ul>' + $li + '</ul></section>'
+  }
+  return $html
+}
+$changelogHtml = Get-ChangelogHtml $changelog
+$changelogMd = (@($changelog | ForEach-Object {
+  $head = '### ' + $_.version + ' · ' + $_.date + ' — ' + $_.title
+  $body = (@($_.items) | ForEach-Object { '- ' + [string]$_ }) -join "`n"
+  return $head + "`n`n" + $body
+}) -join "`n`n")
+$shimRetire = [ordered]@{
+  file = 'sw.js'
+  status = 'active'
+  criteria = @(
+    '根目录 sw.js 垫片自首次随包上线起至少部署满两周',
+    '旧根作用域 PWA 流量连续 14 天为 0（托管平台统计或可观测日志）',
+    '至少跨过两个完整发布版本，且确认无旧根缓存设备滞留'
+  )
+  action = '三项同时满足后，才由发布流程删除根 sw.js 并同步移除本验收项；缺少流量证据时继续保留'
+}
 
 if ($PortalUrl -and $PortalUrl -notmatch '^(https?://[^"''<>\s]+|(?:\.\.?/|/)[^"''<>\s]*)$') { throw "PortalUrl 只接受 http(s) 绝对地址或站内相对路径：$PortalUrl" }
 if ($PortalLabel -match '[<>"'']') { throw 'PortalLabel 不得包含 HTML 标签或引号' }
@@ -152,6 +182,7 @@ $portalHtml = $portalHtml.Replace('__SITE_CARDS__', (Get-SiteCardsHtml $sites))
 $portalHtml = $portalHtml.Replace('__PRIMARY_NAME__', (Esc-Html ([string]$primarySite.name)))
 $portalHtml = $portalHtml.Replace('__PRIMARY_HREF__', [string]$primarySite.entry)
 $portalHtml = $portalHtml.Replace('__LAB_HREF__', [string]$labSite.entry)
+$portalHtml = $portalHtml.Replace('__CHANGELOG_HTML__', $changelogHtml)
 Write-Utf8 (Join-Path $webRoot 'index.html') $portalHtml
 
 $portalManifest = [ordered]@{
@@ -604,6 +635,9 @@ $siteMap = [ordered]@{
   portal = [ordered]@{ id = [string]$sitesCfg.portal.id; name = [string]$sitesCfg.portal.name; title = [string]$sitesCfg.portal.title; path = '.'; entry = 'index.html' }
   sites = $siteEntries
   builtAt = $builtAt
+  checksums = [ordered]@{ file = 'SHA256SUMS.txt'; href = 'SHA256SUMS.txt'; algorithm = 'SHA256'; covers = '除 SHA256SUMS.txt 自身外的全部文件' }
+  changelog = $changelog
+  shimRetire = $shimRetire
   note = '一源多站发布清单；每个子站目录含 index.html、VERSION、site.json，可单独部署。'
 }
 Write-Utf8 (Join-Path $webRoot 'sites.json') (($siteMap | ConvertTo-Json -Depth 20) + "`r`n")
@@ -621,6 +655,12 @@ $publicReadme = @'
 | `/tools/` | 巧传成范 | `tools/index.html` | 独立工具链入口；本地优先，数据留在浏览器 |
 
 每个子站都有自己的 `VERSION`、`site.json`，完整清单见根目录 `sites.json`；总清单 `SHA256SUMS.txt` 覆盖除自身外的全部文件。
+
+## 变更记录
+
+__CHANGELOG_MD__
+
+版本号可在总站页脚点开查看同一份变更记录；完整校验入口见总站页脚「校验文件」与 `sites.json.checksums`。
 
 ## 一源怎么落地
 
@@ -640,8 +680,8 @@ $publicReadme = @'
 ## 兼容与边界
 
 - 旧根地址（`知识库/`、`工具箱/`、`建设区/`、`子台/`、`legacy/`、`zones/` 等）保留过渡页，统一跳回 `/workbench/index.html` 对应视图；过渡页带 `<link rel="canonical">` 指向新入口，至少保留一学期；旧 `#knowledge` 等 hash 由总站脚本转交工作台。
-- 根目录 `sw.js` 是旧根作用域 PWA 的一次性注销垫片：旧设备检查 `/sw.js` 更新后会注销旧 Service Worker、清理旧根缓存并保留 `/workbench/` 缓存；保留一至两个版本后删除。
-- 总站页脚显示当前版本与构建时间（与 `sites.json` 的 `builtAt` 同一次构建）。
+- 根目录 `sw.js` 是旧根作用域 PWA 的一次性注销垫片：旧设备检查 `/sw.js` 更新后会注销旧 Service Worker、清理旧根缓存并保留 `/workbench/` 缓存。退场判据写入 `sites.json.shimRetire`：垫片部署满两周、旧根作用域流量连续 14 天为 0、且至少跨过两个完整发布版本；三项同时满足才可删除，缺少流量证据时继续保留。
+- 总站页脚显示当前版本与构建时间（与 `sites.json` 的 `builtAt` 同一次构建）；版本号可点开查看 `sites.json.changelog`，旁边的「校验文件」直达 `SHA256SUMS.txt`。
 - 纯静态包，不需要 Node、数据库、重写规则或构建命令。
 - 包内不含账号、密码、域名、证书、托管配置或本机启动脚本；学情等浏览器本地数据只存访问者本机。
 - 上线前复核：知识库教材原文与题库的版权/隐私边界；语文必背朗读音频的来源与平台条款；工具箱数据只应留在浏览器本地；域名、备案与证书由用户或托管平台掌握。
@@ -651,7 +691,7 @@ $publicReadme = @'
 - 打包时已扫描并清除 Windows 本机绝对路径；包内 `[A-Z]:\` 计数为 0。
 - 发布卫生门禁要求：0 隐私残留、0 临时文件、0 零字节文件、0 本地引用断链。
 '@
-$publicReadme = $publicReadme.Replace('__VERSION__', $version)
+$publicReadme = $publicReadme.Replace('__VERSION__', $version).Replace('__CHANGELOG_MD__', $changelogMd)
 Write-Utf8 (Join-Path $webRoot 'README.md') $publicReadme
 
 if (-not (Test-Path -LiteralPath $releaseRoot)) { New-Item -ItemType Directory -Path $releaseRoot -Force | Out-Null }
@@ -694,11 +734,12 @@ $handoffTpl = @'
 
 ## 本版改动（__VERSION__）
 
-1. **旧根 PWA 迁移垫片**：根目录新增一次性 `sw.js`，旧根作用域安装设备检查更新时注销旧 Service Worker、清理旧根缓存并保留 `/workbench/` 缓存；保留一至两个版本后删除。
-2. **自定义返回总站链接**：`build-web.ps1` 支持 `-PortalUrl` 与 `-PortalLabel`，独立部署实验室或子站时可将返回总站链接改为实际总站地址与自定义文案。
-3. **旧地址 canonical**：`知识库/`、`工具箱/`、`建设区/`、`子台/`、`legacy/`、`zones/` 等旧地址过渡页加入指向新入口的 `<link rel="canonical">`，过渡页至少保留一学期。
-4. **总站页脚构建信息**：总站页脚显示版本与构建时间（与 `sites.json` 的 `builtAt` 同源），无需开发者工具核对当前在线版本。
-5. **发布门禁**：继续执行本机路径脱敏、发布卫生检查与全包 SHA256；`workbench/sw.js` 仅作用于 `/workbench/`。
+1. **五项原则落地强化**：下一步建议显示依据并支持「换一个」（按钮 / `Alt+Shift+N` / 命令面板）；法依程式新增五项原则单一源面板，页面、校验脚本与 `engineering-library.json` 同源。
+2. **变更记录与校验入口**：`sites.json.changelog` 记录各版变更，总站页脚版本号可点开查看；版本旁「校验文件」直达 `SHA256SUMS.txt`，`sites.json.checksums` 与包内 README 同步。
+3. **发布口径校准**：修正发布说明、工程现状、接手卡与版本状态中的过期记录，统一现行五项原则与 `check-all` 25 项口径；版本升至 `6.0.1-M5D178`。
+4. **一源多站结构保持**：总站 `/`、工作台 `/workbench/`、实验室 `/lab/`、巧传成范 `/tools/`；各子站可单独部署，旧地址过渡页带 canonical。
+5. **承接 Windows 桌面版 6.0.0**：桌面壳与线上静态页共用同一套单源页面；桌面版继续使用 `学业工作台/应用`，线上包仍为纯静态一源多站。
+6. **发布门禁与垫片退场**：执行本机路径脱敏、发布卫生检查（0 隐私残留、0 临时文件、0 零字节文件、0 本地引用断链）与全包 SHA256；`workbench/sw.js` 仅作用于 `/workbench/`；根 `sw.js` 垫片按 `sites.json.shimRetire` 三项判据同时满足才删除。
 
 ## 给 TRAE / 静态托管
 
@@ -706,7 +747,7 @@ $handoffTpl = @'
 2. 保留目录结构，不要只上传 `index.html`；不要多套一层 `网页版` 目录；总站 `index.html`、`sites.json`、`VERSION` 与 `SHA256SUMS.txt` 必须在站点根可访问。
 3. 需要 HTTPS 与正确 MIME；`/workbench/` 的 Service Worker、安装到桌面与离线缓存依赖 HTTPS（localhost 除外）。
 4. 纯静态包，不需要 Node、数据库、重写规则或构建命令；构建产物就是当前目录。
-5. 上传后依次打开：`/VERSION` 应为 `__VERSION__`；`/index.html` 显示总站与三个子站卡片；`/workbench/index.html` 正常进入工作台；`/lab/` 正常进入实验室且顶部有「← 守中致通」；`/tools/` 正常进入工具子站；旧地址如 `/知识库/index.html` 跳回工作台对应视图。
+5. 上传后依次打开：`/VERSION` 应为 `__VERSION__`；`/index.html` 显示总站与三个子站卡片，页脚版本号可打开变更记录且「校验文件」可打开 `SHA256SUMS.txt`；`/workbench/index.html` 正常进入工作台；`/lab/` 正常进入实验室且顶部有「← 守中致通」；`/tools/` 正常进入工具子站；旧地址如 `/知识库/index.html` 跳回工作台对应视图。
 
 ## 单独分享 / 独立部署实验室
 

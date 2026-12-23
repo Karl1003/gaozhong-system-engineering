@@ -76,6 +76,26 @@ a{color:inherit;text-decoration:none}
 .steps span{color:var(--muted);font-size:13px;line-height:1.75}
 code{font-family:var(--mono);font-size:.92em;color:#cfe8ff;background:rgba(124,200,255,.09);border:1px solid rgba(124,200,255,.16);border-radius:4px;padding:1px 5px}
 .foot{position:relative;z-index:1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:44px 0 30px;color:var(--muted);font:11px/1.6 var(--mono);letter-spacing:.04em}
+.foot-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ver-open,.checksum-link{font:inherit;letter-spacing:inherit;color:var(--cyan);background:none;border:0;border-bottom:1px dotted rgba(124,200,255,.55);padding:0;cursor:pointer}
+.ver-open:hover,.checksum-link:hover{color:#f4fbff;border-bottom-style:solid}
+.checksum-link{color:var(--muted);text-decoration:none}
+.checksum-link:hover{color:var(--cyan)}
+.chg-dialog{width:min(720px,calc(100vw - 32px));max-height:min(72vh,720px);border:1px solid var(--line2);border-radius:12px;background:var(--panel);color:var(--text);padding:0;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.chg-dialog::backdrop{background:rgba(3,8,14,.72);backdrop-filter:blur(4px)}
+.chg-dialog-inner{padding:22px 24px 24px}
+.chg-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:6px}
+.chg-dialog-head h2{margin:0;font-size:20px;letter-spacing:.01em}
+.chg-dialog-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.chg-close{border:1px solid var(--line2);background:transparent;color:var(--muted);border-radius:6px;padding:5px 10px;font:12px/1.4 var(--sans);cursor:pointer}
+.chg-close:hover{color:var(--text);border-color:var(--cyan)}
+.chg-list{display:grid;gap:18px;margin-top:16px}
+.chg{border-top:1px solid var(--line);padding-top:14px}
+.chg-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.chg-head b{font:13px/1.4 var(--mono);color:var(--cyan)}
+.chg-head span{font:11px/1.4 var(--mono);color:var(--muted)}
+.chg h3{margin:6px 0 8px;font-size:15px}
+.chg ul{margin:0;padding-left:18px;display:grid;gap:5px;color:#b7cada;font-size:13px;line-height:1.7}
 @media(max-width:920px){.site-grid{grid-template-columns:1fr 1fr}.deploy-card{grid-template-columns:1fr}.hero{padding-top:48px}}
 @media(max-width:640px){.wrap{padding:0 16px}.top{padding-top:18px}.ver-sub{display:none}.hero{padding:42px 0 26px}.hero-meta{grid-template-columns:1fr 1fr}.site-grid{grid-template-columns:1fr}.site-card{min-height:0}.deploy-card{padding:20px}.foot{padding-top:30px}}
 </style>
@@ -141,14 +161,36 @@ code{font-family:var(--mono);font-size:.92em;color:#cfe8ff;background:rgba(124,2
 
   <footer class="foot">
     <span>守中致通 · 运营总站</span>
-    <span>版本 __VERSION__ · 构建于 __BUILT_AT__</span>
+    <span class="foot-right">
+      <button type="button" class="ver-open" id="verOpen" aria-haspopup="dialog" aria-controls="verDialog">版本 __VERSION__ · 构建于 __BUILT_AT__</button>
+      <a class="checksum-link" href="SHA256SUMS.txt" download>校验文件</a>
+    </span>
   </footer>
 </div>
+<dialog class="chg-dialog" id="verDialog" aria-labelledby="verDialogTitle">
+  <div class="chg-dialog-inner">
+    <div class="chg-dialog-head">
+      <div><h2 id="verDialogTitle">变更记录</h2><p>数据源：sites.json.changelog；当前版本 __VERSION__</p></div>
+      <button type="button" class="chg-close" id="verClose" aria-label="关闭变更记录">关闭</button>
+    </div>
+    <div class="chg-list">__CHANGELOG_HTML__</div>
+  </div>
+</dialog>
 <script>
 (function(){
   var h = location.hash || '';
   var appHash = /^#(?:today|progress|methods|practice|periodic|knowledge|figures|topic|board|toolbox|labkit|build|status|map|recite|card\/|board\/|lab\/|subject\/|subview\/|topic\/)/.test(h);
   if (appHash) { location.replace('workbench/index.html' + h); return; }
+  var dlg = document.getElementById('verDialog');
+  var opener = document.getElementById('verOpen');
+  if (dlg && opener && dlg.showModal) {
+    opener.addEventListener('click', function(){ dlg.showModal(); });
+    var close = document.getElementById('verClose');
+    if (close) close.addEventListener('click', function(){ dlg.close(); });
+    dlg.addEventListener('click', function(ev){ if (ev.target === dlg) dlg.close(); });
+  } else if (dlg && opener) {
+    opener.addEventListener('click', function(){ dlg.setAttribute('open',''); });
+  }
   document.querySelectorAll('[data-copy-site]').forEach(function(btn){
     btn.addEventListener('click', function(){
       var rel = btn.getAttribute('data-copy-site') || '';

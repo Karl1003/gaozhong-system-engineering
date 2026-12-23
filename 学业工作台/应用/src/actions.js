@@ -68,47 +68,78 @@ function launchTask(t, options){
   toast('先补一个关联，之后点开始就能直达');
   return false;
 }
-function nextBestPick(){
-  if (window.WB && WB.LS && WB.LS.query) {
-    var lsList = WB.LS.query.nextActions({ limit: 4, swap: true });
-    if (lsList && lsList.length) {
-      var a = lsList[0];
-      return { kind: 'ls', label: (a.primaryLabel || '开始') + '：' + a.title, action: a };
-    }
+var nextBestCursor = 0;
+function nextBestPrefsSwap(span){
+  try {
+    var st = window.WB && WB.LS && WB.LS.store && WB.LS.store();
+    var p = st && typeof st.readPrefs === 'function' ? st.readPrefs() : null;
+    return p && span ? Math.max(0, Number(p.swap) || 0) % span : 0;
+  } catch (e) { return 0; }
+}
+function nextBestList(){
+  if (window.WB && WB.LS && WB.LS.query && typeof WB.LS.query.nextActions === 'function') {
+    try {
+      var list = WB.LS.query.nextActions({ limit: 4, swap: false });
+      if (list && list.length) return list;
+    } catch (e) { void e; }
+  }
+  return [];
+}
+function nextBestPick(step){
+  var list = nextBestList();
+  if (list.length) {
+    var span = Math.min(3, list.length);
+    var stored = nextBestPrefsSwap(span);
+    if (step === true) nextBestCursor = (stored + 1) % span;
+    else if (typeof step === 'number') nextBestCursor = ((step % span) + span) % span;
+    else nextBestCursor = stored;
+    nextBestCursor = nextBestCursor % span;
+    var a = list[nextBestCursor] || list[0];
+    var lead = a.primaryLabel || '开始';
+    var title = a.title || '下一步';
+    return {
+      kind: 'ls',
+      label: title.indexOf(lead) === 0 ? title : lead + '：' + title,
+      reason: a.reason || '',
+      action: a,
+      index: nextBestCursor,
+      total: span,
+      canSwap: span > 1
+    };
   }
   const day = wbTodayKey();
   const task = state.tasks.find(x => !x.done && wbTaskDay(x) === day);
-  if (task) return { kind: 'task', label: (task.startedAt ? '继续' : '开始') + '：' + task.title, task };
+  if (task) return { kind: 'task', label: (task.startedAt ? '继续' : '开始') + '：' + task.title, task, reason: task.startedAt ? '做到一半，接着收口' : '你今天排的任务', canSwap: false };
   const due = typeof reviewDue === 'function' ? reviewDue() : [];
-  if (due.length) return { kind: 'review', label: '到期复习 ' + due.length + ' 张', count: due.length };
+  if (due.length) return { kind: 'review', label: '到期复习 ' + due.length + ' 张', count: due.length, reason: '今天到期的卡先清掉，再学新的', canSwap: false };
   const R = window.WB && window.WB.router;
   const last = R && R.last ? R.last() : null;
   if (last && last.hash && last.key !== 'today') {
     const target = R.resolve ? R.resolve(last.hash) : null;
     if (target && target.view !== 'missing' && (!R.VIEWS || R.VIEWS.indexOf(target.view) >= 0)) {
-      return { kind: 'resume', label: '继续上次：' + (last.title || last.hash), last };
+      return { kind: 'resume', label: '继续上次：' + (last.title || last.hash), last, reason: '接着上次停下的位置', canSwap: false };
     }
   }
-  return { kind: 'explore', label: '去解行相应挑一块开始' };
+  return { kind: 'explore', label: '去解行相应挑一块开始', reason: '今天没有待办，先去挑一块', canSwap: false };
 }
 function nextBestSummary(){
   const pick = nextBestPick();
-  return { kind: pick.kind, label: pick.label };
+  return { kind: pick.kind, label: pick.label, reason: pick.reason || '', canSwap: !!pick.canSwap, index: pick.index || 0, total: pick.total || 1 };
 }
-function runNextBest(){
-  const pick = nextBestPick();
+function runNextBest(step){
+  const pick = nextBestPick(step);
   if (pick.kind === 'ls') {
     const res = WB.LS.command.startBlock(pick.action);
     if (!res.ok) { toast(res.error || '这一步暂时不能启动'); return false; }
     closeDrawer();
     navigate('lesson');
-    toast((res.resumed ? '继续：' : '开始：') + res.block.title);
+    toast((res.resumed ? '继续：' : '开始：') + res.block.title + (pick.reason ? ' · ' + pick.reason : ''));
     return true;
   }
   if (pick.kind === 'task') {
     const cont = !!pick.task.startedAt;
     launchTask(pick.task);
-    toast((cont ? '继续：' : '开始：') + pick.task.title);
+    toast((cont ? '继续：' : '开始：') + pick.task.title + (pick.reason ? ' · ' + pick.reason : ''));
     return true;
   }
   if (pick.kind === 'review') {
@@ -124,6 +155,32 @@ function runNextBest(){
   closeDrawer();
   navigate('knowledge');
   toast('今天没有待办，已打开解行相应；挑一块开始');
+  return true;
+}
+function cycleNextBest(){
+  var list = nextBestList();
+  var span = Math.min(3, list.length);
+  if (span < 2) {
+    var one = nextBestPick();
+    toast('当前只有这一条建议：' + one.label + (one.reason ? ' · ' + one.reason : ''));
+    return false;
+  }
+  if (!window.WB || !WB.LS || !WB.LS.command || typeof WB.LS.command.swap !== 'function') {
+    toast('暂时不能切换建议，请稍后再试');
+    return false;
+  }
+  WB.LS.command.swap();
+  if (typeof render === 'function') render();
+  return runNextBest();
+}
+function dismissNextBest(){
+  var pick = nextBestPick();
+  if (!pick || pick.kind !== 'ls' || !pick.action || !pick.action.id) {
+    toast('当前没有可暂缓的建议；可先完成或换一个');
+    return false;
+  }
+  if (typeof handleAction === 'function') handleAction({ dataset: { action: 'ls-dismiss', id: pick.action.id } });
+  try { window.dispatchEvent(new Event('wb:apply')); } catch (e) {}
   return true;
 }
 var prepState = { secId: '', filename: '备课包.md', markdown: '', title: '' };
@@ -902,7 +959,16 @@ function handleAction(el){
     return;
   }
   if (action === 'next-best') { runNextBest(); return; }
+  if (action === 'next-best-alt') { cycleNextBest(); return; }
+  if (action === 'next-best-dismiss') { dismissNextBest(); return; }
   if (action === 'focus-next') { runNextBest(); return; }
+  if (action === 'focus-dash') {
+    const block = el.dataset.block || '';
+    const box = document.querySelector('#wbDash [data-block="' + block + '"]');
+    if (!box) { toast('这个面板暂时收起了，可在面板栏重新展开'); return; }
+    box.scrollIntoView({ behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    return;
+  }
   if (action === 'resume-last') {
     const R = window.WB && window.WB.router;
     const last = R && R.last ? R.last() : null;
@@ -1144,5 +1210,5 @@ function handleAction(el){
   if (window.console && console.warn) console.warn('[action] 未接上', dead, el);
   if (typeof toast === 'function') toast('这个按钮还没接上：' + dead);
 }
-(window.WB = window.WB || {}).nextBest = { run: runNextBest, peek: nextBestSummary };
+(window.WB = window.WB || {}).nextBest = { run: runNextBest, peek: nextBestSummary, cycle: cycleNextBest, dismiss: dismissNextBest, list: nextBestList };
 

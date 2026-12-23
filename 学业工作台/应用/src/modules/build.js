@@ -263,6 +263,7 @@
       <div class="actions"><a class="btn small" href="全景图.html" target="_blank" rel="noopener">工程面貌总图 ↗</a><button type="button" class="btn ghost small" data-nav="status">系统状态</button><span class="pill violet">${boardCount} 板块</span><span class="pill blue">${sectionCount} 节</span><span class="pill amber">${tableCount} 表</span><span class="pill teal">${decisionCount} 决策表</span></div>
     </div>
     ${faceBlock(esc, build.face)}
+    <div data-build-principles></div>
     <div data-build-arch></div>
     <div data-build-lib></div>
     ${triBridgePanel(esc, tri)}

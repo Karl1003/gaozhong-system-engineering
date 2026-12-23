@@ -221,7 +221,7 @@
       '<div class="wa-head"><b>页内助手</b><span id="wbAssistCtx">找 · 去 · 记 · 推荐 · 检查</span>' +
       '<button type="button" data-wa-report-head title="遇到问题，一键回报" aria-label="回报问题" style="font-size:12px">报</button>' +
       '<button type="button" data-wa-close aria-label="关闭">×</button></div>' +
-      '<div class="wa-in"><input id="wbAssistIn" aria-label="对助手说一句话" placeholder="说一句：哪有离子反应 / 记速记 化学 错题 … / 检查一下" autocomplete="off">' +
+      '<div class="wa-in"><input id="wbAssistIn" aria-label="对助手说一句话" placeholder="说一句：下一步 / 哪有离子反应 / 记速记 化学 错题 …" autocomplete="off">' +
       '<button type="button" class="wa-mic" data-wa-mic title="语音输入"><span class="wa-wave"><i></i><i></i><i></i></span><span class="wa-mic-tx">听</span></button><button type="button" class="wa-go" data-wa-go>办</button></div>' +
       '<div class="wa-chips"><button type="button" data-wa-chip="今天该干什么">今天该干什么</button><button type="button" data-wa-chip="检查一下">检查一下</button><button type="button" data-wa-chip="哪有离子反应">哪有离子反应</button><button type="button" data-wa-chip="记速记">记速记</button></div>' +
       '<div class="wa-chips" id="wbAssistRecent" style="display:none"></div>' +
@@ -330,6 +330,7 @@
     out('<div class="wa-t">现在是「' + esc(page) + '」，直接说，不必记口令：</div>' +
       '<div class="wa-row" data-wa-hint>找内容 / 去页面<small>例：哪有离子反应、打开化学第三章</small></div>' +
       '<div class="wa-row" data-wa-hint>取走零件或卡片<small>例：取走 view.map、取走 离子反应；也可说「取用模块」</small></div>' +
+      '<div class="wa-row" data-wa-hint>下一步 · 快速记一笔<small>例：说「下一步」直接开最该做的；说「记一笔」开速记抽屉</small></div>' +
       '<div class="wa-row" data-wa-hint>记速记 · 检查一下 · 今天该干什么<small>语音点「听」；Alt+Q 开关</small></div>');
   }
 
@@ -541,6 +542,10 @@
         return;
       }
     }
+    if (/^(下一步|开始下一步|一键下一步|继续下一步)$/.test(t)) return doNextBest();
+    if (/^(换一个|换一条|换个建议|换一个下一步|下一条建议)$/.test(t)) return doNextBestAlt();
+    if (/^(先不做|暂不做|暂时不做|跳过这条|今天先不做|这条先不做|先不做这条)$/.test(t)) return doDismissBest();
+    if (/^(快速记一笔|记一笔|打开速记)$/.test(t)) return openQuickNote();
     if (/^(记速记|记笔记|记一条|记个速记|速记一下|速记|记到速记|写条速记)/.test(t)) return quickNote(t);
     if (/^(记一下|记录|报一下|反馈一下|反馈|上报|回报)/.test(t)) return reportUi(t.replace(/^(记一下|记录|报一下|反馈一下|反馈|上报|回报)/, ''));
     if (/(检查|自检|有没有问题|坏了|报错|打不开|白屏|没反应|不动了|出问题)/.test(t)) return runCheck(text);
@@ -568,7 +573,9 @@
     out('<div class="wa-t">直接说，不必记口令</div>' +
       '<div class="wa-row" data-wa-hint>「哪有离子反应」<small>在工作台里找内容；出列表后说「第一个」直达</small></div>' +
       '<div class="wa-row" data-wa-hint>「取走 view.map / 取走 离子反应」<small>取模块零件或知识卡</small></div>' +
-      '<div class="wa-row" data-wa-hint>「记速记 化学 错题 …」<small>写进总览「学习速记」，可撤回</small></div>' +
+      '<div class="wa-row" data-wa-hint>「下一步」<small>直接执行顶栏下一步：开始最该做的学习块</small></div>' +
+      '<div class="wa-row" data-wa-hint>「换一个 / 今天先不做」<small>切换下一条可执行建议，或把这条从今天优先里移出（可撤销）</small></div>' +
+      '<div class="wa-row" data-wa-hint>「快速记一笔 / 记速记 化学 错题 …」<small>开速记抽屉，或直接写进「学习速记」</small></div>' +
       '<div class="wa-row" data-wa-hint>「今天该干什么 / 检查一下」<small>给三件先做的事 / 逐项自检</small></div>' +
       '<div class="wa-t">Alt+Q 开关；语音点「听」开始，说完自动停。</div>');
   }
@@ -695,19 +702,43 @@
     return '左侧栏随时可换页，顶栏 ← 回上一层；说「返回」可退回刚才那页。';
   }
 
+  function doNextBest() {
+    var nb = window.WB && WB.nextBest;
+    if (!nb || typeof nb.run !== 'function') return out('<div class="wa-t">下一步功能还没加载，刷新页面再试。</div>');
+    var pick = nb.peek ? nb.peek() : null;
+    var ok = nb.run();
+    if (ok === false) return out('<div class="wa-t">这一步暂时没启动起来，看顶部提示或稍后再试。</div>');
+    out('<div class="wa-t">已执行下一步：' + esc((pick && pick.label) || '直接开始') + (pick && pick.reason ? '<br><small>依据：' + esc(pick.reason) + '</small>' : '') + '</div>');
+  }
+
+  function doNextBestAlt() {
+    var nb = window.WB && WB.nextBest;
+    if (!nb || typeof nb.cycle !== 'function') return out('<div class="wa-t">换一个功能还没加载，刷新页面再试。</div>');
+    if (nb.cycle() === false) return out('<div class="wa-t">当前只有这一条建议，先做它；或说「今天先不做」。</div>');
+    var next = nb.peek ? nb.peek() : null;
+    out('<div class="wa-t">已换到并开始：' + esc((next && next.label) || '下一条建议') + (next && next.reason ? '<br><small>依据：' + esc(next.reason) + '</small>' : '') + '</div>');
+  }
+
+  function doDismissBest() {
+    var nb = window.WB && WB.nextBest;
+    if (!nb || typeof nb.dismiss !== 'function') return out('<div class="wa-t">暂不做功能还没加载，刷新页面再试。</div>');
+    var pick = nb.peek ? nb.peek() : null;
+    if (nb.dismiss() === false) return out('<div class="wa-t">现在这条是任务或复习类直接动作，暂时不能跳过；可先完成，或说「换一个」。</div>');
+    out('<div class="wa-t">今天先不做：' + esc((pick && pick.label) || '这条建议') + '<br><small>已从今天的优先建议里移除；可在提示条撤销，说「下一步」会重新挑一条。</small></div>');
+  }
+
+  function openQuickNote() {
+    var qb = document.getElementById('quickNoteBtn');
+    if (!qb) return out('<div class="wa-t">快速记一笔入口还没加载，刷新页面再试。</div>');
+    qb.click();
+    out('<div class="wa-t">已打开「快速记一笔」，写完点「记下」。</div>');
+  }
+
   function recommend() {
-    var s = {};
-    try { s = state || {}; } catch (e) { s = {}; }
-    var undone = 0;
-    try { undone = (s.tasks || []).filter(function (t) { return !t.done; }).length; } catch (e) {}
-    var due = 0;
-    try {
-      var td = today();
-      due = Object.keys(s.review || {}).filter(function (k) { return (s.review[k].due || '') && s.review[k].due <= td; }).length;
-    } catch (e) {}
+    var nb = window.WB && WB.nextBest;
+    var pick = nb && nb.peek ? nb.peek() : null;
     var rows = [];
-    rows.push({ h: '#today', t: undone ? '先把今天的 ' + undone + ' 件任务收掉' : '今天任务已收口，看「今日推进」换一章', m: '总览 → 开始下一件' });
-    if (due) rows.push({ h: '#today', t: '复习到期 ' + due + ' 张卡', m: '总览 → 今日复习（1/2/4/7/15 天推）' });
+    rows.push({ h: '#today', t: pick && pick.label ? '下一步：' + pick.label : '先处理今天最该做的一件', m: '说「下一步」或点顶栏 ▶ 直接开始' });
     if (rows.length < 3) rows.push({ h: '#knowledge', t: '先看这一节的结构图，再回知识卡与考试栏', m: '解行相应 → 点节 → 这一节的图' });
     if (rows.length < 3) rows.push({ h: '#progress', t: '看六科待办与到期复习，排下一件', m: '学情 → 六科看板' });
 
@@ -716,7 +747,7 @@
     top.forEach(function (r, i) {
       html += '<div class="wa-row" data-wa-go="' + esc(r.h) + '"><i>0' + (i + 1) + '</i>' + esc(r.t) + '<small>' + esc(r.m) + '</small></div>';
     });
-    html += '<div class="wa-ask"><button type="button" class="wa-btn" data-wa-check>先检查一下环境</button></div>';
+    html += '<div class="wa-ask">' + (nb && typeof nb.run === 'function' ? '<button type="button" class="wa-btn" data-wa-next>▶ 直接下一步</button>' : '') + '<button type="button" class="wa-btn" data-wa-check>先检查一下环境</button></div>';
     out(html);
     lastChoices = top.map(function (r) {
       return { label: r.t, run: function () { nav(r.h); } };
@@ -724,6 +755,8 @@
     document.querySelectorAll('#wbAssistOut [data-wa-go]').forEach(function (el) {
       wireChoice(el, function () { nav(el.getAttribute('data-wa-go')); });
     });
+    var nbBtn = document.querySelector('#wbAssistOut [data-wa-next]');
+    if (nbBtn) nbBtn.addEventListener('click', function () { doNextBest(); });
     var cb = document.querySelector('#wbAssistOut [data-wa-check]');
     if (cb) cb.addEventListener('click', function () { runCheck('检查一下'); });
   }

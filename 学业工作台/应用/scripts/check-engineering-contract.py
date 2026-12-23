@@ -169,6 +169,12 @@ def main() -> int:
     ok("location.replace('workbench/index.html'" in portal_html, "总站兼容旧根 hash 转交")
     built_at = str(portal_map.get("builtAt", ""))
     ok(bool(built_at) and f"版本 {version}" in portal_html and f"构建于 {built_at}" in portal_html, "总站页脚显示版本与构建时间且与 sites.json 同源")
+    changelog = portal_map.get("changelog") or []
+    ok(bool(changelog) and changelog[0].get("version") == runtime_version and len(changelog[0].get("items") or []) >= 1, "发布清单含 changelog 且最新条对应当前版本")
+    ok((portal_map.get("checksums") or {}).get("file") == "SHA256SUMS.txt" and (portal / "SHA256SUMS.txt").exists(), "发布清单登记 SHA256SUMS.txt 且校验文件存在")
+    shim_retire = portal_map.get("shimRetire") or {}
+    ok(shim_retire.get("file") == "sw.js" and len(shim_retire.get("criteria") or []) >= 3, "发布清单登记根 sw.js 垫片退场判据")
+    ok('id="verOpen"' in portal_html and '__CHANGELOG_HTML__' not in portal_html and 'SHA256SUMS.txt' in portal_html, "总站页脚提供变更记录入口与校验文件链接")
     root_sw_path = portal / "sw.js"
     root_sw = read(root_sw_path) if root_sw_path.exists() else ""
     ok(root_sw_path.exists() and "self.registration.unregister()" in root_sw and "caches.delete" in root_sw and "szt-shell-" in root_sw and "workbench/" in root_sw, "根目录旧 PWA 注销垫片存在且只清理根作用域缓存")

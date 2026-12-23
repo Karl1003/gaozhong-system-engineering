@@ -251,7 +251,14 @@ for (const p of principles) {
   if (seenP.has(p.id)) fail(`原则 id 重复：${p.id}`);
   seenP.add(p.id);
 }
+const fivePrinciples = Array.isArray(libDoc.fivePrinciples) ? libDoc.fivePrinciples : [];
+if (fivePrinciples.length !== 5) fail(`engineering-library.fivePrinciples 必须正好 5 条，当前 ${fivePrinciples.length}`);
+const FIVE_NAMES = ['实用性', '体系化', '模块化', '一体化', '工程化'];
+fivePrinciples.forEach((p, i) => {
+  for (const k of ['no', 'name', 'en', 'goal', 'what', 'how', 'fail', 'gate']) need(p, k, 'fivePrinciples[]');
+  if (p.name !== FIVE_NAMES[i]) fail(`fivePrinciples[${i}] 名称应为 ${FIVE_NAMES[i]}，当前 ${p.name}`);
+});
 const libText = 'window.WB_ENGINEERING_LIBRARY = ' + JSON.stringify(libDoc, null, 2) + ';\n';
 const oldLib = fs.existsSync(LIB_OUT) ? fs.readFileSync(LIB_OUT, 'utf8') : '';
 if (oldLib !== libText) fs.writeFileSync(LIB_OUT, libText, 'utf8');
-console.log(`build-face：${dims.length} 个维度、${(doc.plan.queue || []).length} 项队列 → data/face.js；${zones.length} 区 / ${layerCount} 层 / ${moduleCount} 模块 / ${elementCount} 要素 / ${relationCount} 关系 / ${loopCount} 回路、${principles.length} 条原则 → data/engineering-library.js`);
+console.log(`build-face：${dims.length} 个维度、${(doc.plan.queue || []).length} 项队列 → data/face.js；${zones.length} 区 / ${layerCount} 层 / ${moduleCount} 模块 / ${elementCount} 要素 / ${relationCount} 关系 / ${loopCount} 回路、${principles.length} 条方法原则 + ${fivePrinciples.length} 条产品原则 → data/engineering-library.js`);

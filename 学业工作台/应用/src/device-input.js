@@ -126,7 +126,7 @@
     btn.type = 'button';
     btn.id = 'wbKbdBtn';
     btn.className = 'theme-btn wbd-kbd-btn';
-    btn.title = '快捷键小抄（?）';
+    btn.title = '快捷键小抄（F1 / Ctrl+/）';
     btn.setAttribute('aria-label', '打开快捷键小抄');
     btn.setAttribute('aria-haspopup', 'dialog');
     btn.setAttribute('aria-expanded', 'false');
@@ -138,9 +138,24 @@
   function sheetGroups() {
     return [
       {
+        name: '全局动作（任意页面）',
+        rows: [
+          { keys: ['Alt', 'N'], text: '一键下一步（自动选当前最该做的一件）' },
+          { keys: ['Alt', 'Shift+N'], text: '换一个下一步（在可执行的建议间切换）' },
+          { keys: ['Alt', 'F'], text: '打开全部功能（命令面板）' },
+          { keys: ['Alt', 'L'], text: '打开连接面板（当前可用的工具 / 面板 / 实验室）' },
+          { keys: ['Alt', 'H'], text: '回到今日总览' },
+          { keys: ['Alt', 'M'], text: '快速记一笔（打开速记抽屉）' },
+          { keys: ['Alt', 'Q'], text: '页内助手' },
+          { keys: ['Alt', 'S'], text: '收起 / 展开左侧栏' },
+          { keys: ['Alt', 'T'], text: '收起 / 展开顶栏' },
+          { keys: ['Ctrl', ','], text: '打开设置' }
+        ]
+      },
+      {
         name: '页内导航',
         rows: NAV_KEYS.map(function (x) { return { keys: ['Alt', x.key], text: x.label }; }).concat([
-          { keys: ['Ctrl', 'K'], text: '聚焦搜索（/ 也行）' }
+          { keys: ['Ctrl', 'K'], text: '聚焦搜索（/ 也行，输入框内不抢键）' }
         ])
       },
       {
@@ -163,7 +178,7 @@
       {
         name: '速记 · 课表 · 搜索',
         rows: [
-          { keys: ['Alt', 'N'], text: '跳到今日速记输入框' },
+          { keys: ['Alt', 'M'], text: '快速记一笔（打开速记抽屉）' },
           { keys: ['Ctrl', 'Enter'], text: '保存速记（输入框内）' },
           { keys: ['Enter'], text: '课表标题输入后加课' },
           { keys: ['Shift', 'Enter'], text: '输入框内换行；练习页 = 上一题' }
@@ -181,9 +196,9 @@
       {
         name: '帮助与助手',
         rows: [
-          { keys: ['?'], text: '打开 / 关掉本小抄（F1、Ctrl+/ 也行）' },
-          { keys: ['Esc'], text: '关闭菜单 / 小抄 / 取消搜索' },
-          { keys: ['Alt', 'Q'], text: '页内语音助手（已有）' }
+          { keys: ['F1'], text: '打开 / 关掉本小抄（Ctrl+/ 也行）' },
+          { keys: ['?'], text: '显示 / 隐藏页面说明（顶栏 ? 同源）' },
+          { keys: ['Esc'], text: '关闭菜单 / 小抄 / 取消搜索' }
         ]
       }
     ];
@@ -223,7 +238,7 @@
     });
     sheet.addEventListener('keydown', function (e) {
       if (!sheetOpen) return;
-      if (e.key === 'Escape' || e.key === '?' || e.key === 'F1') {
+      if (e.key === 'Escape' || e.key === 'F1' || ((e.ctrlKey || e.metaKey) && e.key === '/')) {
         e.preventDefault();
         e.stopPropagation();
         closeSheet();
@@ -580,6 +595,8 @@
   }
 
   function focusQuickNote() {
+    var globalBtn = document.getElementById('quickNoteBtn');
+    if (globalBtn) { globalBtn.click(); return; }
     var box = document.getElementById('qnText');
     if (box) {
       box.focus();
@@ -617,7 +634,7 @@
     }
     if (e.defaultPrevented) return;
     if (isEditable(t) || isEditable(document.activeElement)) return;
-    if (e.key === '?' || e.key === 'F1') {
+    if (e.key === 'F1' || ((e.ctrlKey || e.metaKey) && e.key === '/')) {
       e.preventDefault();
       toggleSheet();
       return;
@@ -630,7 +647,7 @@
         if (nav) goView(nav.view);
         return;
       }
-      if (e.code === 'KeyN' || String(e.key || '').toLowerCase() === 'n') {
+      if (e.code === 'KeyM' || String(e.key || '').toLowerCase() === 'm') {
         e.preventDefault();
         focusQuickNote();
         return;

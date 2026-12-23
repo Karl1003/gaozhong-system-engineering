@@ -227,6 +227,10 @@ if (!only || only === '实用性') {
   const exportText = readFileSync(join(SRC, 'modules', 'export-ui.js'), 'utf8');
   if (!exportText.includes('function takeCard') || !exportText.includes('fab.hidden = false')) uxIssues.push('取用器缺 takeCard 或仍在普通页面隐藏');
   if (!/replace\(\/\^#\\\/\?\/, ''\)/.test(exportText)) uxIssues.push('取用器路由解析未兼容 #/ 前缀');
+  const actionsText = readFileSync(join(SRC, 'actions.js'), 'utf8');
+  const chromeText = readFileSync(join(SRC, 'chrome.js'), 'utf8');
+  if (!/nextBestCursor/.test(actionsText) || !/reason:/.test(actionsText) || !/cycleNextBest/.test(actionsText)) uxIssues.push('actions.js 缺少下一步依据/换一个实现');
+  if (!chromeText.includes('Alt+Shift+N') || !chromeText.includes('pick.reason')) uxIssues.push('chrome.js 缺少下一步依据提示或换一个快捷键');
   const uxPass = UX_HOOKS.length - uxMissing.length;
   record('实用性', missing.length === 0 && uxIssues.length === 0, `注册视图 ${indexEntries.length} / 有入口 ${indexEntries.length - missing.length}；板块页体验契约 ${uxPass}/${UX_HOOKS.length}；术语便签契约 ${GLOSS_HOOKS.length - glossMissing.length}/${GLOSS_HOOKS.length}`, [...missing, ...uxIssues]);
 }
@@ -400,6 +404,15 @@ if (!only || only === '工程化') {
   ['build-all.ps1', 'check-all.ps1', 'check-numbers.mjs', 'check-generated.mjs'].forEach(n => {
     if (!existsSync(join(APP, 'scripts', n))) codeIssues.push(`缺脚本 scripts/${n}`);
   });
+  let libFive = [];
+  try { libFive = JSON.parse(readFileSync(join(APP, '..', 'content', 'face', 'engineering-library.json'), 'utf8')).fivePrinciples || []; } catch (e) { libFive = []; }
+  if (!Array.isArray(libFive) || libFive.length !== 5) codeIssues.push('engineering-library.fivePrinciples 必须正好 5 条');
+  const archText = readFileSync(join(SRC, 'build-arch.js'), 'utf8');
+  const buildText = readFileSync(join(SRC, 'modules', 'build.js'), 'utf8');
+  if (!archText.includes('fivePrinciplesPanel') || !archText.includes('data-build-principles') || !buildText.includes('data-build-principles')) codeIssues.push('法依程式缺少五项原则页面面板');
+  let sitesDoc = {};
+  try { sitesDoc = JSON.parse(readFileSync(join(APP, 'contracts', 'sites.json'), 'utf8')); } catch (e) { sitesDoc = {}; }
+  if (!Array.isArray(sitesDoc.changelog) || !sitesDoc.changelog.length || sitesDoc.changelog[0].version !== version) codeIssues.push('sites.json changelog 最新条未对齐当前版本');
   const engLines = [...verIssues, ...scriptIssues, ...unowned.map(f => `模块未登记归属 ${f}`), ...codeIssues];
   record('工程化', engLines.length === 0,
     `版本同源 ${verIssues.length === 0 ? '是' : '否'}；构建节点 ${nodes.length} / 闸门 ${gates.length} 脚本有效；未登记模块 ${unowned.length}；状态文档版本同源 ${codeIssues.filter(x => /≠|未包含/.test(x)).length === 0 ? '是' : '否'}；check-numbers 入闸门 ${gates.some(g => /check-numbers\.mjs/.test(g.cmd || '')) ? '是' : '否'}`, engLines);

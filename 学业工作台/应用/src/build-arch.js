@@ -255,6 +255,23 @@
     </details>`;
   }
 
+  function fivePrinciplesPanel(esc, data) {
+    const list = data && toArray(data.fivePrinciples);
+    if (!list.length) return '';
+    const cards = list.map((p) => `<article class="build-principle">
+      <div class="build-principle-head"><span class="pill amber">${esc(p.no)}</span><b>${esc(p.name)}</b><em>${esc(p.en)}</em></div>
+      <p class="build-principle-goal">${esc(p.goal)}</p>
+      <p><b>落点</b>${esc(p.what)}</p>
+      <p><b>执行</b>${esc(p.how)}</p>
+      <p class="build-principle-fail"><b>失败信号</b>${esc(p.fail)}</p>
+      <small>验收：${esc(p.gate)}</small>
+    </article>`).join('');
+    return `<details class="card build-principles" open>
+      <summary><b>五项原则 · 现行口径</b><span>${list.length} 条 · 目标 → 落点 → 执行 → 失败信号；页面只引用，判据以执行清单与机检为准</span><span class="fold-hint" aria-hidden="true"></span></summary>
+      <div class="build-principles-body"><div class="build-principles-grid">${cards}</div></div>
+    </details>`;
+  }
+
   function methodLibraryPanel(esc, data) {
     if (!data || !toArray(data.principles).length) return '';
     const path = toArray(data.learningPath).map((s) => `<li><b>${esc(s.step)} · ${esc(s.title)}</b><span>${esc(s.source || '')}</span><em>${esc(s.takeaway || '')}</em></li>`).join('');
@@ -277,10 +294,12 @@
   }
 
   function fill() {
+    const hostP = document.querySelector('[data-build-principles]');
     const hostA = document.querySelector('[data-build-arch]');
     const hostB = document.querySelector('[data-build-lib]');
-    if (!hostA && !hostB) return;
+    if (!hostP && !hostA && !hostB) return;
     if (!lib) { load(); return; }
+    if (hostP) hostP.outerHTML = fivePrinciplesPanel(esc, lib);
     if (hostA) hostA.outerHTML = archPanel(esc, lib);
     if (hostB) hostB.outerHTML = methodLibraryPanel(esc, lib);
   }
@@ -293,7 +312,7 @@
     s.async = true;
     s.onload = function () {
       loading = false;
-      lib = window.WB_ENGINEERING_LIBRARY || { architecture: {}, learningPath: [], principles: [] };
+      lib = window.WB_ENGINEERING_LIBRARY || { architecture: {}, learningPath: [], principles: [], fivePrinciples: [] };
       fill();
     };
     s.onerror = function () { loading = false; };

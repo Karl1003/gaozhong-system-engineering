@@ -1,0 +1,73 @@
+{
+  "schema": "workbench/exam-catalog-run/v1",
+  "runId": "fls1-wh111-g1s-2025-2026-hg-yy-20261227T064218Z",
+  "paperId": "wh111-g1s-2025-2026-hg-yy",
+  "operator": "专项线（商汤小浣熊）",
+  "startedAt": "",
+  "finishedAt": "2026-12-27T06:42:18+00:00",
+  "status": "success",
+  "pdfCount": 1,
+  "pageCount": 17,
+  "itemCount": 67,
+  "scoreTotal": 150.0,
+  "textLayerPages": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "localRenderedPages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "ocrEngine": null,
+  "ocrVersion": null,
+  "validationStatus": "PASS",
+  "validationErrors": [],
+  "sourceOnlyAnswerCount": 67,
+  "independentlyReviewedCount": 0,
+  "crossPageItems": 0,
+  "figureItems": 0,
+  "handwritingPages": [],
+  "unclearPages": [],
+  "issues": [
+    {
+      "code": "audio_material_missing",
+      "pdfPage": 1,
+      "questionNo": null,
+      "detail": "听力 20 题题干为音频材料，本目录无音频文件，题干未转写；答案取自答案页，听力原文在答案页第16—17页（可作听读材料，但不是题干）",
+      "severity": "medium"
+    },
+    {
+      "code": "writing_answer_is_model",
+      "pdfPage": 13,
+      "questionNo": 66,
+      "detail": "66/67 答案页给的是参考范文，不是评分细则；本批只记范文指针与要点，未代写",
+      "severity": "low"
+    },
+    {
+      "code": "audio_material_missing",
+      "pdfPage": 1,
+      "detail": "听力题干为音频材料，本目录无音频、题干未转写；答案取自答案页 1—20 答案行，听力原文见答案页第16—17页",
+      "severity": "medium",
+      "questionNo": 1,
+      "itemId": "wh111-g1s-2025-2026-hg-yy-q01"
+    }
+  ],
+  "elapsedSec": null,
+  "blocker": null,
+  "samplePath": "flash-batches/wh111-g1s-2025-2026-hg-yy/paper.json",
+  "nextAction": "hold",
+  "validationNote": "全部检查通过"
+}

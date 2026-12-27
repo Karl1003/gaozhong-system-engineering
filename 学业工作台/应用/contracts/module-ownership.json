@@ -20,6 +20,8 @@
     "src/learning-store.js",
     "src/learning-selectors.js",
     "src/learning-session.js",
+    "src/deep-link.js",
+    "src/assistant-draft.js",
     "src/today-start.js",
     "src/progress-status.js",
     "src/exam-mode.js",
@@ -39,10 +41,14 @@
         "src/modules.index.js",
         "src/modules/missing.js",
         "src/modules/sound.js",
+        "src/modules/sound-sfx.js",
         "src/assistant.js",
+        "src/connect.js",
+        "src/func-catalog.js",
         "src/glossary.js",
         "src/explain.js",
         "src/tri-rail.js",
+        "src/onboarding.js",
         "src/modules/lesson.js"
       ]
     },

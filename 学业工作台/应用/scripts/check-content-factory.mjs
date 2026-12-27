@@ -87,8 +87,8 @@ ok(hashOk, '50 题 sourceSha256 / itemSha256 / 答案哈希 / 解析哈希与题
 ok(batch.audit && batch.audit.sampleSize === 10 && batch.audit.sampleIds.length === 10 && batch.audit.passed === 10 && batch.audit.failed === 0, '抽检 10 题全部 PASS（failed 0）');
 ok(batch.audit.sampleIds.every((id, i) => batch.items[i * 5] && batch.items[i * 5].id === id), '抽检按每 5 题抽 1 题可复核');
 ok(Array.isArray(batch.skippedExistingActive) && batch.skippedExistingActive.length === 3, '记录跳过存量 active 3 题');
-ok(legacy.active === 3 && legacy['needs-repair'] === 800 && legacy.quarantined === 12, '存量挂节题分布保持 active 3 / needs-repair 800 / quarantined 12（未批量造假激活）');
-ok(batch.legacy.needsRepair === 800 && batch.legacy.active === 3 && batch.legacy.total === 815, '批次 legacy 字段与 admission-status 同源一致');
+ok(legacy.active === admission.counts.byStatus.active && legacy['needs-repair'] === admission.counts.byStatus['needs-repair'] && legacy.quarantined === 12 && legacy.active + legacy['needs-repair'] + legacy.quarantined === 815 && legacy.active >= 3, '存量挂节题分布与 admission-status 同源一致（active ' + legacy.active + ' / needs-repair ' + legacy['needs-repair'] + ' / quarantined ' + legacy.quarantined + '，未批量造假激活）');
+ok(batch.legacy.needsRepair === legacy['needs-repair'] && batch.legacy.active === legacy.active && batch.legacy.total === 815 && batch.legacy.quarantined === legacy.quarantined, '批次 legacy 字段与 admission-status 同源一致');
 
 const cf = loadEngine();
 ok(!!cf && cf.SCHEMA === 'workbench/content-factory/v1' && cf.VERSION === '1.0.0', '引擎 WB.ContentFactory schema/version');
@@ -111,10 +111,11 @@ ok(data.items.length === 50 && data.items.every((x) => x.state === 'active' && x
 const expectDigest = sha256(Buffer.from(JSON.stringify(batch), 'utf8')).slice(0, 16);
 ok(data.digest === expectDigest, '数据 digest 与源批次哈希一致（源→数据单一链）');
 const sum = cf.summarize(data);
-ok(sum.activeStock === 50 && sum.repairQueue === 800 && sum.weeklyActiveDelta === 50, '指标 activeStock 50 / repairQueue 800 / weeklyActiveDelta +50');
-ok(sum.audit.passed === 10 && sum.audit.sampleSize === 10 && sum.stateCounts.active === 50 && sum.stateCounts['needs-repair'] === 800, '指标含抽检 10/10 与六态计数');
+const rep = legacy['needs-repair'];
+ok(sum.activeStock === 50 && sum.repairQueue === rep && sum.weeklyActiveDelta === 50, '指标 activeStock 50 / repairQueue ' + rep + ' / weeklyActiveDelta +50');
+ok(sum.audit.passed === 10 && sum.audit.sampleSize === 10 && sum.stateCounts.active === 50 && sum.stateCounts['needs-repair'] === rep, '指标含抽检 10/10 与六态计数');
 const html = cf.renderPanel();
-ok(html.includes('data-cf-panel') && html.includes('data-cf-batch="2026-12-27-A"') && html.includes('data-cf-active="50"') && html.includes('data-cf-repair="800"') && html.includes('data-cf-week="50"'), '内容工厂面板渲染 data 属性（active 50/repair 800/week 50）');
+ok(html.includes('data-cf-panel') && html.includes('data-cf-batch="2026-12-27-A"') && html.includes('data-cf-active="50"') && html.includes('data-cf-repair="' + rep + '"') && html.includes('data-cf-week="50"'), '内容工厂面板渲染 data 属性（active 50/repair ' + rep + '/week 50）');
 ok(html.includes('内容工厂 · 第一批 50 题准入') && html.includes('activeStock') && html.includes('repairQueue') && html.includes('weeklyActiveDelta') && html.includes('抽检'), '内容工厂面板含标题/三指标/抽检');
 ok(html.includes('data-cf-item="' + batch.items[0].id + '"') && html.includes('raw') && html.includes('retired'), '内容工厂面板含样例题与六态流');
 

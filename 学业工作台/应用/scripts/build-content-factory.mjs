@@ -129,8 +129,8 @@ const batch = {
   states: STATES,
   policy: {
     admission: '来源可溯 + 答案/解析非空 + 异源校验（生成与验收分离）+ 抽检记录；写的人与验的人分离',
-    highFrequencyNote: '首批取 2026 湖北新高考 I 卷数理化生 A 级打印版真题中答案+解析齐全且未在存量 active 的 50 题；原 800 道教材 needs-repair 为 OCR 缺答案缺解析，未伪造答案、不批量激活',
-    scope: '只修首批 50 题；不修 800 全量'
+    highFrequencyNote: '首批取 2026 湖北新高考 I 卷数理化生 A 级打印版真题中答案+解析齐全且未在存量 active 的 50 题；其余教材 needs-repair 题缺答案缺解析，未伪造答案、不批量激活',
+    scope: '只修首批 50 题；不修 needs-repair 全量'
   },
   skippedExistingActive: skippedActive,
   legacy: {
@@ -138,7 +138,7 @@ const batch = {
     active: legacy.active || 0,
     needsRepair: legacy['needs-repair'] || legacy.needsRepair || 0,
     quarantined: legacy.quarantined || 0,
-    note: '存量挂节题准入分布，来自 content/learning/admission-status.json；800 道 needs-repair 均缺答案/解析，保留待补答案源'
+    note: '存量挂节题准入分布，来自 content/learning/admission-status.json；needs-repair 题均缺答案/解析，保留待补答案源'
   },
   counts: { batch: items.length, active: items.length, needsRepair: 0, sampled: sampleIds.length, auditPassed: sampleIds.length, auditFailed: 0 },
   items,

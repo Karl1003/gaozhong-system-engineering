@@ -1,0 +1,236 @@
+{
+  "schema": "inbox-manifest/v1",
+  "package": "20261227-主线-H1合入",
+  "title": "接力清第 23 批红灯＋H1 29 道 SX-4-4 候选合入置 active",
+  "target": "app",
+  "status": "待验收",
+  "date": "2026-12-27",
+  "manifest_updated": "2026-12-27",
+  "tokens": [
+    "ML-20261227-35"
+  ],
+  "task": "接力-H1合入",
+  "summary": "清验收线第23批两项红灯（sound.js 927→779 行抽 sound-sfx.js；check-learning 排除 desktop/build 生成副本）＋H1 29 道 SX-4-4 候选主线异源复核 29/29 合入题库置 active（SX-4-4 active 0→29/38，全库 active 3→32、needs-repair 800→771），TEXTBOOK-B-SX-411 更正 4.1.2 对数运算并保持挂 SX-4-4；check-all 28/0、build-all 16 节点 344 产物幂等 PASS（d8efc5baea64）、Electron 拆分探针 PASS、合宪自检 PASS；RC-5 前置 ③⑤ 齐、②④ 不齐 → 仍不出包不覆盖安装不碰 D 盘。",
+  "files": [
+    {
+      "path": "学业工作台/收件箱/20261227-主线-H1合入/交付回执.md",
+      "bytes": 9616,
+      "sha256": "d77c446d011dbc18249c2a43a0c8e83e59b2cd9a09f35361fd69766202b95d24"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/H1合入/H1异源复核记录.md",
+      "bytes": 4552,
+      "sha256": "599e9402b76f4426d86bbd2704a119cb8a1630ca66eb0c1d570d6b39a7a4c12c"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/H1合入/merge_h1.mjs",
+      "bytes": 4349,
+      "sha256": "8da3efd705d3d51ec97c8ffb38fc5a0f445e50e073c00641ba01a3c04c73cf8d"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/H1合入/register_token_35.mjs",
+      "bytes": 2601,
+      "sha256": "a198ec8d09e5536f099b6a8a3b341d143c303c15cce22c7025d90a9da4df23e4"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/H1合入/release_token_35.mjs",
+      "bytes": 2638,
+      "sha256": "1fabe39d8cb565d85d1578bc7507df5afb6c45dbf810dbf39b95db1be93acd14"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/H1合入/probe-sound-split.cjs",
+      "bytes": 6972,
+      "sha256": "a8dbaf218b211fe7fde17e4050f4df8ff4030d2b304ba5bac7844420baafb972"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/H1合入/sound-split-probe-result.json",
+      "bytes": 8765,
+      "sha256": "50188108ba768848e530e49737f7e32b2aaf368ef1a7e85d01db902a17663514"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/H1合入/sound-split-electron.log",
+      "bytes": 102,
+      "sha256": "ff40033bb17dc9ecf3b6afcd20a71abe5010593a8efa9240a15b8e64a7a34eec"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/H1合入/build-all.log",
+      "bytes": 19835,
+      "sha256": "73d8104ac31165604154ca9e5b6acd5e9909cfaaecd81c14f6644aaaa39f6a32"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/H1合入/check-all.log",
+      "bytes": 2824,
+      "sha256": "7f233f570fcf95d8029f355eccf091f5ed640a5d5a5746eb961e611f2675d085"
+    },
+    {
+      "path": "学业工作台/应用/src/modules/sound.js",
+      "bytes": 31962,
+      "sha256": "d224441b85047238801e7f8b00d9999ad5d901d75d91968d83c060de133acf28"
+    },
+    {
+      "path": "学业工作台/应用/src/modules/sound-sfx.js",
+      "bytes": 8213,
+      "sha256": "fd64ad9767e034eebf80c1c00412ce3a0c437a57a9ab581ca6049a948b5b2d8a"
+    },
+    {
+      "path": "学业工作台/应用/index.html",
+      "bytes": 19594,
+      "sha256": "6bf65876bfb9801244f836d3423fa2f8e02d2cbd370a961b46fc82ec5eadc763"
+    },
+    {
+      "path": "学业工作台/应用/contracts/module-ownership.json",
+      "bytes": 2919,
+      "sha256": "d0df12e67f145c78fdbe402abbc944a27bc5246269b2b2c7358d25872543bcf4"
+    },
+    {
+      "path": "学业工作台/应用/scripts/check-sound.mjs",
+      "bytes": 15017,
+      "sha256": "8fafaa723b7f56b118aa3d0e40e28084d5198567c91c3c44d2af16fd4a9845de"
+    },
+    {
+      "path": "学业工作台/应用/scripts/check-learning.mjs",
+      "bytes": 64355,
+      "sha256": "a949b0fc2defdcbf88f5f16b96c672a7c3508f593188b307a1933451eb89d68f"
+    },
+    {
+      "path": "学业工作台/应用/scripts/build-content-factory.mjs",
+      "bytes": 8830,
+      "sha256": "3f9798bca6197165380174abbf531015838d09abde7469be3614bff18b6fb703"
+    },
+    {
+      "path": "学业工作台/应用/scripts/check-content-factory.mjs",
+      "bytes": 10113,
+      "sha256": "0dc35b87018f6c58d2f859692e83ba50ebade360b57e1e7ee3156b1cd8dfb1c2"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/textbook-SX.json",
+      "bytes": 111966,
+      "sha256": "fd7cb3c228f36a1b38ffc790adc83c848abc20b5048a51663cae319140d70247"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/textbook-b-SX.json",
+      "bytes": 958539,
+      "sha256": "7da978d1abc3ba4c5cdf9a310f8af6c02e3d0972b866842baf86715e92d4a204"
+    },
+    {
+      "path": "学业工作台/content/learning/types.json",
+      "bytes": 141159,
+      "sha256": "f37fa37dfe9f924e36c5d88faf11c629da237ad22ff8bf17f26c8b5587190ffe"
+    },
+    {
+      "path": "学业工作台/content/learning/admission-status.json",
+      "bytes": 291961,
+      "sha256": "75394570581f3e7bc725da930c44a6b2bebd59d97e3e39d9c7a655eadbb95d8e"
+    },
+    {
+      "path": "学业工作台/content/learning/question-map.json",
+      "bytes": 601821,
+      "sha256": "ee3decb7a09c19968d52a92967acfefacce3ad53ebea13f511bd5c6e1c31153e"
+    },
+    {
+      "path": "学业工作台/content/content-factory/batch-20261227-A.json",
+      "bytes": 101286,
+      "sha256": "bffbf99507fbc5b308fa4b6b1f09285b616715c907adef0c72f97452fa95a0e3"
+    },
+    {
+      "path": "学业工作台/应用/data/content-factory.js",
+      "bytes": 46169,
+      "sha256": "2ae802e3ce0c4efddb609504086d2166b8b5ae2793a544fe61e3126fd084cf38"
+    },
+    {
+      "path": "学业工作台/应用/data/quiz/textbook-SX.js",
+      "bytes": 96733,
+      "sha256": "8cb90b177c5d384537cc83154e70b0fc7e61edfeaffcc6399be01eeb09571d45"
+    },
+    {
+      "path": "学业工作台/应用/data/quiz/textbook-b-SX.js",
+      "bytes": 814148,
+      "sha256": "6a543b4d829ebe092171259a543f67047f99b8618fe0c6d19f75578e0b1cb3cb"
+    },
+    {
+      "path": "学业工作台/应用/data/assistant-admission.js",
+      "bytes": 27814,
+      "sha256": "909320f7db37ca95f6ba82e05f68320c1162335718e2f3ac826cf51fd9ce8f48"
+    },
+    {
+      "path": "学业工作台/应用/data/learning-index-SX.js",
+      "bytes": 441651,
+      "sha256": "051d9faeef0fc7ffe2a1ca5de5a5ddc2b4f88ba7e6e0222b8b8eb7a61459d4b2"
+    },
+    {
+      "path": "学业工作台/应用/data/learning-index-HX.js",
+      "bytes": 61545,
+      "sha256": "ba8fb8c63e0f9466f6f7d0b969b3f3605cd7457c77c607a98d556c5bc0f90538"
+    },
+    {
+      "path": "学业工作台/应用/data/learning-index-SW.js",
+      "bytes": 12486,
+      "sha256": "69ad76ecb8c81eff7d470fdee24da7727cca5f6db465f03cf8b8b3db7f9815cb"
+    },
+    {
+      "path": "学业工作台/应用/data/learning-index-WL.js",
+      "bytes": 54456,
+      "sha256": "e5d1636a9ebdedf20ec630126dffc1ffd126532966dd7bb52418895b94082915"
+    },
+    {
+      "path": "学业工作台/应用/data/quiz-index.js",
+      "bytes": 3737,
+      "sha256": "26a186d724d2e1dfc7439613a10a2def5d761872acbffcc9f87145434fb7bfce"
+    },
+    {
+      "path": "学业工作台/应用/data/recitation-policy.js",
+      "bytes": 9965,
+      "sha256": "54872c7c6eacccbc72984bd8ec1da5743c00ddc44b471dce2755263dd4b63335"
+    },
+    {
+      "path": "学业工作台/盘点/改革接力台/状态-主线.md",
+      "bytes": 117665,
+      "sha256": "21b6ecbbaad2e59a42d248b97d74d9dc77f573368b55d7ba52a46adc138931fe"
+    },
+    {
+      "path": "本地AGENTS/现在.md",
+      "bytes": 14408,
+      "sha256": "93ecf0a35d90c991acdb17091f1a8432b5c1ab685e726a7d81229792f7b39076"
+    },
+    {
+      "path": "本地AGENTS/决策台账.md",
+      "bytes": 238626,
+      "sha256": "ed36b2da6759e6ffc838ce2f42c1c474ef64815f132d58989d3a404c741efbb6"
+    },
+    {
+      "path": "学业工作台/盘点/四线任务分配体系-20261227.md",
+      "bytes": 26609,
+      "sha256": "822cf1e1f4823108024733688392a8b53fde97ea4c6d633d5c88356901fe14cb"
+    },
+    {
+      "path": "学业工作台/盘点/改革执行台账-20261224.md",
+      "bytes": 159499,
+      "sha256": "6c05521395e6d58896c204265592646f26ee8e5e54c9e710dbba73b595c96a16"
+    },
+    {
+      "path": "学业工作台/更新日志.md",
+      "bytes": 687651,
+      "sha256": "1bc4c4d8b1d0309713105c7c60015e20a1963b27afb5b18c8e1c2c495d7a4630"
+    },
+    {
+      "path": "学业工作台/规划/基底与配乐保留基线-20261226.md",
+      "bytes": 4996,
+      "sha256": "99e3cf04e8b4bcd70afbf80e71d16096752d2962e92a2630aaf2228ff96eafd8"
+    },
+    {
+      "path": "本地AGENTS/工作总线/锁表.md",
+      "bytes": 43313,
+      "sha256": "6b36bd83dee06d129af96986594646ceaa39f53e53c13cb77a747e4d179d3d92"
+    },
+    {
+      "path": "本地AGENTS/工作总线/总控台.md",
+      "bytes": 36560,
+      "sha256": "5362a8de9ebb7990fe6f06884ac300d7431e2b8f57416aa67aa3a5377aabf101"
+    },
+    {
+      "path": "本地AGENTS/工作总线/流水.jsonl",
+      "bytes": 74655,
+      "sha256": "16ab792248570dfa96c97e8f201f7f33cfb1ac7ec78eb10114ba9c2d33b8b5a4"
+    }
+  ]
+}

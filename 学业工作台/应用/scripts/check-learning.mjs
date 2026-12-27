@@ -445,7 +445,7 @@ try {
   const literalFiles = [];
   (function walk(dir, rel) {
     for (const name of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (name.name === 'node_modules' || name.name === 'scripts' || name.name === 'dist') continue;
+      if (name.name === 'node_modules' || name.name === 'scripts' || name.name === 'dist' || name.name === 'build') continue;
       const full = path.join(dir, name.name);
       const r = rel ? rel + '/' + name.name : name.name;
       if (name.isDirectory()) { walk(full, r); continue; }

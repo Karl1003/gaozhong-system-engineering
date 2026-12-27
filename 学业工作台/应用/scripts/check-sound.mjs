@@ -166,12 +166,14 @@ else {
 
 const html = fs.readFileSync(path.join(APP, 'index.html'), 'utf8');
 const iCfg = html.indexOf('config/sound.js');
+const iSfx = html.indexOf('src/modules/sound-sfx.js');
 const iEngine = html.indexOf('src/modules/sound.js');
-if (iCfg < 0 || iEngine < 0) fail.push('index.html 缺 sound 脚本入口');
+if (iCfg < 0 || iSfx < 0 || iEngine < 0) fail.push('index.html 缺 sound 脚本入口');
 else {
   if (!/defer\s+src="config\/sound\.js/.test(html)) fail.push('config/sound.js 需 defer');
+  if (!/defer\s+src="src\/modules\/sound-sfx\.js/.test(html)) fail.push('src/modules/sound-sfx.js 需 defer');
   if (!/defer\s+src="src\/modules\/sound\.js/.test(html)) fail.push('src/modules/sound.js 需 defer');
-  if (iCfg > iEngine) fail.push('config/sound.js 应先于 src/modules/sound.js');
+  if (iCfg > iSfx || iSfx > iEngine) fail.push('sound 加载顺序应为 config/sound.js → sound-sfx.js → sound.js');
 }
 const settings = fs.readFileSync(path.join(APP, 'config', 'settings.js'), 'utf8');
 if (!settings.includes('window.WBSOUND')) fail.push('settings.js 未接入 window.WBSOUND');
@@ -179,9 +181,14 @@ if (!settings.includes('BGM_LEGACY')) fail.push('settings.js 缺旧曲目 id 迁
 if (settings.includes('素材尚未入库')) fail.push('settings.js 仍保留未入库占位文案');
 const owners = fs.readFileSync(path.join(APP, 'contracts', 'module-ownership.json'), 'utf8');
 if (!owners.includes('src/modules/sound.js')) fail.push('module-ownership.json 未登记 sound.js');
+if (!owners.includes('src/modules/sound-sfx.js')) fail.push('module-ownership.json 未登记 sound-sfx.js');
 const engine = fs.readFileSync(path.join(APP, 'src', 'modules', 'sound.js'), 'utf8');
+if (!engine.includes('window.WBSoundSfx.create')) fail.push('sound.js 未接入 window.WBSoundSfx');
+if ((engine.match(/\n/g) || []).length + 1 > 800) fail.push('sound.js 超过 800 行模块上限');
+const sfxSrc = fs.readFileSync(path.join(APP, 'src', 'modules', 'sound-sfx.js'), 'utf8');
+const engineAll = engine + '\n' + sfxSrc;
 for (const hook of ['data-wb-bgm', 'wb:apply', 'wb:narration', 'prefers-reduced-motion', 'visibilitychange', 'previewBgm', 'previewSfx', 'opts.recite', 'wb-lab', 'lab-sfx', 'pickForBase', 'soviet-victory', 'classical-wagner-valkyrie', 'wireLabFrame', 'lab-sound.js', 'reciteSubject', 'reciteTrack', 'emitRecite', 'bibei-mark', 'nextTrackFor', 'crossfadeSecFor', 'preloadNext', 'advanceBgm', 'trackCategory']) {
-  if (!engine.includes(hook)) fail.push(`sound.js 缺关键钩子 ${hook}`);
+  if (!engineAll.includes(hook)) fail.push(`sound.js 缺关键钩子 ${hook}`);
 }
 const labSound = path.join(APP, 'zones', 'lab', 'lab-sound.js');
 if (!fs.existsSync(labSound)) fail.push('缺 zones/lab/lab-sound.js');

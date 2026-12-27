@@ -1,0 +1,201 @@
+{
+  "schema": "inbox-manifest/v1",
+  "package": "20261227-主线-WP4内容工厂首单",
+  "title": "内容工厂首单 WP-4（T-071）",
+  "target": "app",
+  "status": "待验收",
+  "date": "2026-12-27",
+  "manifest_updated": "2026-12-27",
+  "tokens": [
+    "ML-20261227-31"
+  ],
+  "task": "T-071",
+  "summary": "主线 WP-4 内容工厂首单：新增 应用/src/content-factory.js（WB.ContentFactory，schema workbench/content-factory/v1，VERSION 1.0.0，六态 raw/drafted/needs-repair/active/quarantined/retired、canTransition/transition、validateCard、admit 不达标回退 needs-repair 且不改原对象、summarize、getModel、renderPanel）；新增 应用/scripts/build-content-factory.mjs 从答案+解析齐全的 2026 湖北卷数理化生真题按序取 50 题（SX 16＋HX 19＋WL 14＋SW 1，排除既有 active 3 题）生成 学业工作台/content/content-factory/batch-20261227-A.json（schema content-factory/batch/v1，ruleId CF-ADMIT-01，version 1.0.0，每题独立准入卡 sourceRef/sourceSha256/itemSha256/answerSha256/solutionSha256/readable/hasAnswer/hasSolution/attached/verifiedBy，抽检 10 题）与 应用/data/content-factory.js（schema workbench/content-factory/v1，digest a9ed5debb43bf81e，50 条精简题卡）；新增 应用/scripts/check-content-factory.mjs 35 项机检（独立读源批次、题库哈希、数据 digest、引擎六态与非法题回退 needs-repair、指标、渲染 data 属性、build.js/index 顺序/CSS 接线）；应用/src/modules/build.js 在法依程式首屏 rolesPanel 后接入内容工厂面板（六态流、activeStock 50 / repairQueue 800 / weeklyActiveDelta +50 / 抽检 10/10、样本 6 题、可见文本不显示题号 ID）；应用/styles/module-build.css 增 .cf-* 样式与窄屏适配；应用/index.html 加载 data/content-factory.js 与 src/content-factory.js；原 800 道 needs-repair 全为教材/textbook-b OCR 缺答案缺解析，不伪造答案、不批量激活；check-content-factory 35/0、check-learning 58/0、verify-learning-loop 9/9 PASS、check-all 28/28 PASS、build-all -VerifyIdempotent 16 节点幂等 PASS（344 产物 cad56d54a05a）、Electron 内容工厂探针 8/8 PASS（#build 页 .cf-panel、data-cf-active=50/repair=800/week=50/audit=10/10、六态、6 样本、不泄题号、1440/390 无横向溢出、pageErrors/consoleErrors 0）、截图 electron-build-1440.png 与 electron-build-390.png、合宪自检 SC-01～SC-05 PASS；同步主线文档与停点；不打包不部署不动安装版与用户数据。",
+  "files": [
+    {
+      "path": "学业工作台/应用/src/content-factory.js",
+      "bytes": 6388,
+      "sha256": "ccffce38fe9904d734e4b03d7c552233a048ca7dc81fc32e3344b243d756b85e"
+    },
+    {
+      "path": "学业工作台/应用/scripts/build-content-factory.mjs",
+      "bytes": 8836,
+      "sha256": "3853e333beee0c742bf0afcaf0528472b27214764f7aae902ad83855c17193d4"
+    },
+    {
+      "path": "学业工作台/应用/scripts/check-content-factory.mjs",
+      "bytes": 9345,
+      "sha256": "b635f78ae2ae64fcbd78eef4d4da0e0624ac800fd8df3ca4cb7cb33725f1fcec"
+    },
+    {
+      "path": "学业工作台/content/content-factory/batch-20261227-A.json",
+      "bytes": 101291,
+      "sha256": "08c62fe60738b8c75bf1d342eca5708a9fff13daeb4ea4e5d5252d3488079327"
+    },
+    {
+      "path": "学业工作台/应用/data/content-factory.js",
+      "bytes": 46173,
+      "sha256": "7f349b4295ab96f6ef4b9af2176aeffe783b4476e368dce3eff938e3325cc742"
+    },
+    {
+      "path": "学业工作台/应用/src/modules/build.js",
+      "bytes": 18671,
+      "sha256": "014fb80b2eb774dd3dc8e012122c5d0a2b12e85642c04018c7cd81fe63ff6f93"
+    },
+    {
+      "path": "学业工作台/应用/styles/module-build.css",
+      "bytes": 47107,
+      "sha256": "18025c75c924e4b03fbc01d7298cb75d1420fdc8b21196acedeebae432a4715f"
+    },
+    {
+      "path": "学业工作台/应用/index.html",
+      "bytes": 19470,
+      "sha256": "ad0f62128a02bbfbe93afc86e4b2071a4c0ff183da7ef0464900a6cccc904d0f"
+    },
+    {
+      "path": "本地AGENTS/现在.md",
+      "bytes": 9839,
+      "sha256": "d956521b20fe03000779e22f318ee909c9189d4dcc01eeaecc7b95bca3f3ad22"
+    },
+    {
+      "path": "本地AGENTS/工程现状.md",
+      "bytes": 17633,
+      "sha256": "103c5f9acb072eddfa453d962c3c21b7d2cfcd8666fc097d2dddb6cf578e0b80"
+    },
+    {
+      "path": "本地AGENTS/重启包.md",
+      "bytes": 13640,
+      "sha256": "0682b85b2a86c37d31df3fc644eedf1a347d5e1377935422e28e9c2a8e56dcd2"
+    },
+    {
+      "path": "本地AGENTS/接手卡.json",
+      "bytes": 12074,
+      "sha256": "f958a38690b87b314880e14e47a96090bc898975c803e319e513f21864e404dc"
+    },
+    {
+      "path": "本地AGENTS/上下文入口.md",
+      "bytes": 10956,
+      "sha256": "3c2f7b73b02d284841b3f08fe7b89c343fcac6bf4bf09422e45d8c4477fa94ee"
+    },
+    {
+      "path": "本地AGENTS/决策台账.md",
+      "bytes": 231050,
+      "sha256": "9398b17214e778d526d934bb8b1fba4ee8e31c89b36fbd9fd2da63c56f3d1e88"
+    },
+    {
+      "path": "本地AGENTS/工作总线/锁表.md",
+      "bytes": 38474,
+      "sha256": "1af194ce3b1fb79a966f0915ba11a8f88f70752f8675148b793abb6c330934d7"
+    },
+    {
+      "path": "本地AGENTS/工作总线/总控台.md",
+      "bytes": 31283,
+      "sha256": "bfb1d8d18be80f93327441a481c1726d3b3d5b0b8160d7f1aec67242dfdea941"
+    },
+    {
+      "path": "本地AGENTS/工作总线/流水.jsonl",
+      "bytes": 68185,
+      "sha256": "2a0efb6c5a767cd2b93a83d77e4bd187fbb39b3bda5d6ac05106ef52d2d8b15e"
+    },
+    {
+      "path": "学业工作台/更新日志.md",
+      "bytes": 677951,
+      "sha256": "5599a58b74199e4cbd6641ce5c65348f50384e887ef7ce6d12ac991f36e330e1"
+    },
+    {
+      "path": "学业工作台/盘点/改革成果验收清单-20261226.md",
+      "bytes": 31685,
+      "sha256": "ec368c3ed495efb7cef7347750640218bc8795b5e6dae48f43d6352d2a4f739a"
+    },
+    {
+      "path": "学业工作台/盘点/改革执行台账-20261224.md",
+      "bytes": 147364,
+      "sha256": "41c6a9529d8b269b4adac6c3da3ea5100b1dc418734b27c1694db0f29c60eeba"
+    },
+    {
+      "path": "学业工作台/盘点/改革接力台/接力台.md",
+      "bytes": 50202,
+      "sha256": "487d6713a553e5e416c148cfc2aea4eaf835c449451d32fe434c89dc9059be8b"
+    },
+    {
+      "path": "学业工作台/盘点/改革接力台/状态-主线.md",
+      "bytes": 109798,
+      "sha256": "3ac3e82cd3f769ae6d542399423d3b81c752439f370c689cf610801d1084fe06"
+    },
+    {
+      "path": "学业工作台/收件箱/20261227-主线-WP4内容工厂首单/交付回执.md",
+      "bytes": 11250,
+      "sha256": "d1eeda0d68888e64fa2125737b7c356efd7a6c8587279bea5ccae1ae98cb4c93"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-071-WP4内容工厂首单/backup/build.js",
+      "bytes": 18476,
+      "sha256": "3068046180f22833a692cda5656efda5c115a9c5c6069e07980e30d42ae4146a"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-071-WP4内容工厂首单/backup/index.html",
+      "bytes": 19351,
+      "sha256": "950640b722412ea621a5bd696e09a2c370ee1fca5e170b6d51e01bdbc4669819"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-071-WP4内容工厂首单/backup/module-build.css",
+      "bytes": 44111,
+      "sha256": "6d220cc7c9a35a8c3038e95f22e04c077e532cab66b14f37bf30d64f05f1f4ea"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-071-WP4内容工厂首单/build-all.log",
+      "bytes": 17013,
+      "sha256": "9fd4ce89d01d3efd221337b3d96c2ca8b3ba6b81652d06b2f59aa85a3c32e2bc"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-071-WP4内容工厂首单/check-all.log",
+      "bytes": 2831,
+      "sha256": "d50d0d09ebd84770df108872c5a5b94f985cd8a139ef9b21fc7aef8a3332c3c1"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-071-WP4内容工厂首单/check-content-factory.log",
+      "bytes": 1969,
+      "sha256": "70e4a2b4da1f0d7effd6b7cb87d9e22878d40f89aafcc7b0d861f3f74fcfcc01"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-071-WP4内容工厂首单/constitution-check.log",
+      "bytes": 803,
+      "sha256": "f4d3fa3882c6dd265d4c6f95823b4354116dff09b1612d9809c391151e6fd143"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-071-WP4内容工厂首单/electron-build-1440.png",
+      "bytes": 792790,
+      "sha256": "7de3fa0b40e314a20f1a54129de8d8f6b739eeee645e9bce71fc6d0c441aba32"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-071-WP4内容工厂首单/electron-build-390.png",
+      "bytes": 360870,
+      "sha256": "14d0114b38929c1e1e4156173d94adf56a535bf3e4a3cb57b63c632431d3f9f3"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-071-WP4内容工厂首单/make_manifest.mjs",
+      "bytes": 4823,
+      "sha256": "72b14826f662e8469a0516218b5f49f300a846c45c8acceea947039ec1a570b8"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-071-WP4内容工厂首单/register_token.mjs",
+      "bytes": 3537,
+      "sha256": "720fa3b0206ca69136a273d774fdf72fc0e343f6c68d19c6014d4f6d03026789"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-071-WP4内容工厂首单/sync_docs.mjs",
+      "bytes": 47193,
+      "sha256": "0e5e906ef84904dbb7461bb2a6e2436ec4ee05f24fb412b3fd0b920a13c44941"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-071-WP4内容工厂首单/verify-console.log",
+      "bytes": 5904,
+      "sha256": "25729ad07f21d5bad7c169fab45b1f3d34461562e5d19eac495e46b710613ab8"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-071-WP4内容工厂首单/verify_console.cjs",
+      "bytes": 6526,
+      "sha256": "f2b1318e134a1388f5cebd03a85e790176e38fe02bda77aa99d7ed4185713751"
+    }
+  ]
+}

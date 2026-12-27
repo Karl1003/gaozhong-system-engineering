@@ -1,0 +1,38 @@
+内容工厂首单检查（T-071 / WP-4）
+  ✓ 文件齐全（批次源/数据/引擎/build/index/css）
+  ✓ 批次 schema = content-factory/batch/v1
+  ✓ 批次编号与准入规则 CF-ADMIT-01
+  ✓ 六态状态机顺序正确
+  ✓ 批次恰好 50 题
+  ✓ 50 题 id 无重复
+  ✓ 50 题全部 active
+  ✓ 不与存量 3 道 active 重复占位
+  ✓ 科目分布 SX 16 / HX 19 / WL 14 / SW 1
+  ✓ 每題准入卡四要素（可读/有答案/有解析/归属）+ 规则版本 + 写验分离
+  ✓ 50 题 sourceSha256 / itemSha256 / 答案哈希 / 解析哈希与题库一致
+  ✓ 抽检 10 题全部 PASS（failed 0）
+  ✓ 抽检按每 5 题抽 1 题可复核
+  ✓ 记录跳过存量 active 3 题
+  ✓ 存量挂节题分布保持 active 3 / needs-repair 800 / quarantined 12（未批量造假激活）
+  ✓ 批次 legacy 字段与 admission-status 同源一致
+  ✓ 引擎 WB.ContentFactory schema/version
+  ✓ 引擎暴露六态
+  ✓ 合法流转 raw→drafted→active
+  ✓ 非法流转 active→raw / retired→active 被拒
+  ✓ validateCard 对合规准入卡通过
+  ✓ 缺答案/解析的题被 validateCard 判缺陷
+  ✓ admit 不达标回退 needs-repair 且不改原对象
+  ✓ admit 达标进入 active
+  ✓ 数据文件 schema/batchId（生成物）
+  ✓ 数据文件 50 题 active 且带准入卡
+  ✓ 数据 digest 与源批次哈希一致（源→数据单一链）
+  ✓ 指标 activeStock 50 / repairQueue 800 / weeklyActiveDelta +50
+  ✓ 指标含抽检 10/10 与六态计数
+  ✓ 内容工厂面板渲染 data 属性（active 50/repair 800/week 50）
+  ✓ 内容工厂面板含标题/三指标/抽检
+  ✓ 内容工厂面板含样例题与六态流
+  ✓ build.js 法依程式接入内容工厂面板
+  ✓ index.html 加载顺序 data/content-factory < src/content-factory < modules/build
+  ✓ module-build.css 含内容工厂样式与窄屏适配
+
+结果：35 PASS / 0 FAIL

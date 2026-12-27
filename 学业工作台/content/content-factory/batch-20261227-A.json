@@ -1,0 +1,2463 @@
+{
+  "schema": "content-factory/batch/v1",
+  "batchId": "2026-12-27-A",
+  "title": "内容工厂第一批 50 题（2026 湖北卷 A 级真题 · 数理化生）",
+  "createdAt": "2026-12-27",
+  "ruleId": "CF-ADMIT-01",
+  "version": "1.0.0",
+  "states": [
+    "raw",
+    "drafted",
+    "needs-repair",
+    "active",
+    "quarantined",
+    "retired"
+  ],
+  "policy": {
+    "admission": "来源可溯 + 答案/解析非空 + 异源校验（生成与验收分离）+ 抽检记录；写的人与验的人分离",
+    "highFrequencyNote": "首批取 2026 湖北新高考 I 卷数理化生 A 级打印版真题中答案+解析齐全且未在存量 active 的 50 题；原 800 道教材 needs-repair 为 OCR 缺答案缺解析，未伪造答案、不批量激活",
+    "scope": "只修首批 50 题；不修 800 全量"
+  },
+  "skippedExistingActive": [
+    "GK2026-SX-06",
+    "GK2026-SX-13",
+    "GK2026-SX-19"
+  ],
+  "legacy": {
+    "total": 815,
+    "active": 3,
+    "needsRepair": 800,
+    "quarantined": 12,
+    "note": "存量挂节题准入分布，来自 content/learning/admission-status.json；800 道 needs-repair 均缺答案/解析，保留待补答案源"
+  },
+  "counts": {
+    "batch": 50,
+    "active": 50,
+    "needsRepair": 0,
+    "sampled": 10,
+    "auditPassed": 10,
+    "auditFailed": 0
+  },
+  "items": [
+    {
+      "id": "GK2026-SX-01",
+      "subject": "SX",
+      "subjectName": "SX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+      "n": 1,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "统计（中位数）",
+      "answerChars": 1,
+      "solutionChars": 66,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-SX.json#GK2026-SX-01",
+        "sourceSha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89",
+        "itemSha256": "b7b9c7f14e9a5ccf800493f83db731e01523b8e762d34a0fe7fc512e6163c11c",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 66,
+          "solutionSha256": "68e868ee0e1bfa0140c4494404618a8cdb93ac32c6b700859a20a91326f2d746"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-SX-02",
+      "subject": "SX",
+      "subjectName": "SX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+      "n": 2,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "平面向量基本定理",
+      "answerChars": 1,
+      "solutionChars": 154,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-SX.json#GK2026-SX-02",
+        "sourceSha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89",
+        "itemSha256": "cf073a9c971dfa0827460c1e3b8342860fa60bd9a77648f210384a8d35cddf69",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 154,
+          "solutionSha256": "f8ab226984b3dec328469ed117b733de9ef5fe97b52731b33cb8c1892ca223a4"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-SX-03",
+      "subject": "SX",
+      "subjectName": "SX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+      "n": 3,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "集合运算与三角函数求值",
+      "answerChars": 1,
+      "solutionChars": 435,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-SX.json#GK2026-SX-03",
+        "sourceSha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89",
+        "itemSha256": "bc14e8bd3322c5e2580318ec8a8026fcc88e2acdb2bd02e394bd212c8d6ac864",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 435,
+          "solutionSha256": "d17b2d10b6726021f38dcd5f67bdecb74ad69c6cf7c4a84bf55f9904883110c5"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-SX-04",
+      "subject": "SX",
+      "subjectName": "SX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+      "n": 4,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "导数的几何意义（切线方程）",
+      "answerChars": 1,
+      "solutionChars": 136,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-SX.json#GK2026-SX-04",
+        "sourceSha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89",
+        "itemSha256": "9f25f88ed3b62516195cc7529fa4143aa4dadc10151a806f7137f3ded1f17bfa",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "3f39d5c348e5b79d06e842c114e6cc571583bbf44e4b0ebfda1a01ec05745d43"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 136,
+          "solutionSha256": "dc851dc3a63c1ec40c15806425dbb379dd153584fc287fe0ed53827bbb6fd5c6"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-SX-05",
+      "subject": "SX",
+      "subjectName": "SX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+      "n": 5,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "抛物线的焦点与两点间距离",
+      "answerChars": 1,
+      "solutionChars": 568,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-SX.json#GK2026-SX-05",
+        "sourceSha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89",
+        "itemSha256": "80da15edf3787c0d887cee7efb8bd239f1336a31e7fc2568e6f19492a9d19ad6",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "3f39d5c348e5b79d06e842c114e6cc571583bbf44e4b0ebfda1a01ec05745d43"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 568,
+          "solutionSha256": "847b2272e62cce930e7344d26cc626d58d5d13eaaeaa7204c334ea3e9149ba5e"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-SX-07",
+      "subject": "SX",
+      "subjectName": "SX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+      "n": 7,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "等差数列与数列分组（实际问题建模）",
+      "answerChars": 1,
+      "solutionChars": 595,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-SX.json#GK2026-SX-07",
+        "sourceSha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89",
+        "itemSha256": "f267a0aede800eddb8beff01894b8412c09cf3a0dcb705a30a6b29fe67494b94",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 595,
+          "solutionSha256": "d1da97400f640db10295020d7f53c183fb68c47f2bc1f99ad6bd77a395160f28"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-SX-08",
+      "subject": "SX",
+      "subjectName": "SX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+      "n": 8,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "离散型随机变量的期望（古典概型与对称性）",
+      "answerChars": 1,
+      "solutionChars": 1120,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-SX.json#GK2026-SX-08",
+        "sourceSha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89",
+        "itemSha256": "ccb1860992aba0d9b15c3b41e52a3f0837ae3a42b1a88312b2d3a72847e44442",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 1120,
+          "solutionSha256": "384d539541faabf6417b50458773b3494b12a53f145b77c8a35aa7755be920c8"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-SX-09",
+      "subject": "SX",
+      "subjectName": "SX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+      "n": 9,
+      "kind": "multi",
+      "type": "多选题",
+      "knowledge": "复数（共轭、模、运算、实数判定）",
+      "answerChars": 3,
+      "solutionChars": 462,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-SX.json#GK2026-SX-09",
+        "sourceSha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89",
+        "itemSha256": "66b25caa8e5a89f87d64b3d76d4aa8591bd502b1bcbb12efab0c72d7e2462024",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "00e66854ddc46722ac3db985136265f4a24bcbbf0b45103d80cfea510e9217bf"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 462,
+          "solutionSha256": "208a204bede8fbbf9d6ef8561d4fb30de2db7e4004f59ab874dafd963bfa3d3c"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-SX-10",
+      "subject": "SX",
+      "subjectName": "SX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+      "n": 10,
+      "kind": "multi",
+      "type": "多选题",
+      "knowledge": "空间点线面的位置关系（二面角与距离）",
+      "answerChars": 2,
+      "solutionChars": 1407,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-SX.json#GK2026-SX-10",
+        "sourceSha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89",
+        "itemSha256": "9af07b517af65db640a075df5407bb833d27c4a424a407b554e4d9a03ae309f1",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "768921a22b8e190c2cfafeb0688f0d58a5f76ee4c7fb369758a208c7ba5e9acb"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 1407,
+          "solutionSha256": "5682a0fce104bee26c86ee95098f339cbff0db93a5322a75fc55e32ad6cf7b86"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-SX-11",
+      "subject": "SX",
+      "subjectName": "SX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+      "n": 11,
+      "kind": "multi",
+      "type": "多选题",
+      "knowledge": "直线与圆的位置关系（弦长公式与最值）",
+      "answerChars": 3,
+      "solutionChars": 2522,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-SX.json#GK2026-SX-11",
+        "sourceSha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89",
+        "itemSha256": "dc9152f77fa816d4f838e3d95688f379708666fe4f1d04091ac9776df5909242",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "eff1f7c83bd8f6918571a75d6e1905cc97c246c5d4cf5f16efaeeb9a0141edbb"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 2522,
+          "solutionSha256": "27bea0e4724cf3d7cbf980c40e9eabb79dd7e21c0920a80573c3b0b0c4d176ba"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-SX-12",
+      "subject": "SX",
+      "subjectName": "SX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+      "n": 12,
+      "kind": "fill",
+      "type": "填空题",
+      "knowledge": "双曲线的离心率",
+      "answerChars": 22,
+      "solutionChars": 416,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-SX.json#GK2026-SX-12",
+        "sourceSha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89",
+        "itemSha256": "9266253afaf01b6e0a59c3b99eb644f4a3f5c0efb89cff7f91f1b761c1214bc9",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "cf874ea9cda2614e6c443f7a6020f55640bf4fbf78c4a2a2fc17e050138cd62f"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 416,
+          "solutionSha256": "716295730f749957bfee5f2901ac1f3cb52e6ec70273d6adf47699ed8dca533b"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-SX-14",
+      "subject": "SX",
+      "subjectName": "SX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+      "n": 14,
+      "kind": "fill",
+      "type": "填空题",
+      "knowledge": "数列与等比数列（存在性探究与最值）",
+      "answerChars": 25,
+      "solutionChars": 825,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-SX.json#GK2026-SX-14",
+        "sourceSha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89",
+        "itemSha256": "5508db92cc42cafb9960220658bc1ac493d63df0ea38f1e01caa8c238d316622",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "43b3a59e9b1b5b274df3b2b032ae08310648de34dec940a730c05b4ed294ece1"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 825,
+          "solutionSha256": "bac1de28c251a3a25ac7e89b6435068099ce6510291342ec3461fdb6b10dce9f"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-SX-15",
+      "subject": "SX",
+      "subjectName": "SX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+      "n": 15,
+      "kind": "subjective",
+      "type": "解答题",
+      "knowledge": "立体几何（线面平行证明与点到平面距离）",
+      "answerChars": 169,
+      "solutionChars": 1795,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-SX.json#GK2026-SX-15",
+        "sourceSha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89",
+        "itemSha256": "5be94e970b7ead09bf0a168cd17cd03dc980d5a2ff68034c29c514e44356ac0d",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "363b7d01c264d0a0b5ec9998e5e5dca7265d6a37967b1e7afacca3711ed2a370"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 1795,
+          "solutionSha256": "ddc91946374686dd00c818ac0fd2e0a8efb57d350e172f24184815b0095d2328"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-SX-16",
+      "subject": "SX",
+      "subjectName": "SX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+      "n": 16,
+      "kind": "subjective",
+      "type": "解答题",
+      "knowledge": "解三角形（余弦定理）与坐标法求线段长",
+      "answerChars": 34,
+      "solutionChars": 1406,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-SX.json#GK2026-SX-16",
+        "sourceSha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89",
+        "itemSha256": "a404826f164fc3932122a40b3a4e1fdec1b96a60e63497647cbd22eb1cb9fcdd",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "902c6dc20dc2bcaeae52250a4ae8845e62e6869b19b2788a49525d5ffbd34382"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 1406,
+          "solutionSha256": "2de0487fcbf010535e92dbaa24d9d9c7a16b57d7083a6f647c5962fc0f9f3845"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-SX-17",
+      "subject": "SX",
+      "subjectName": "SX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+      "n": 17,
+      "kind": "subjective",
+      "type": "解答题",
+      "knowledge": "概率与分布列、条件概率",
+      "answerChars": 132,
+      "solutionChars": 1075,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-SX.json#GK2026-SX-17",
+        "sourceSha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89",
+        "itemSha256": "bf73e8d377cbbf0a6141280be74954be530a1ca3c8c4ea5da376c2d3b31eb014",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "a74bb4975553cef1c6644f8ef37a7ae63f9254b4dd0cc4deacb66c85d861e955"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 1075,
+          "solutionSha256": "be306ce358f2f7372016babda8890531cf8578a751ecfdc009e17bd4228c69a7"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-SX-18",
+      "subject": "SX",
+      "subjectName": "SX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+      "n": 18,
+      "kind": "subjective",
+      "type": "解答题",
+      "knowledge": "椭圆（方程、直线与椭圆、三角形面积与夹角最值）",
+      "answerChars": 90,
+      "solutionChars": 4151,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-SX.json#GK2026-SX-18",
+        "sourceSha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89",
+        "itemSha256": "5e34158d0d7e613ef6147f912d168b0d202a692229945e6a7713830049bed5c3",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-数学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "932b8c08ff86b91550407a6d869150c52dbc21bce136917449eb3e1302d50071"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 4151,
+          "solutionSha256": "9fdd03be89946cd211f7a76cdf6e750548848cc06a54d3e92ee1a4e8acfb0daf"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-HX-01",
+      "subject": "HX",
+      "subjectName": "HX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+      "n": 1,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "化学与生活（合理饮食与营养物质）",
+      "answerChars": 1,
+      "solutionChars": 223,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-HX.json#GK2026-HX-01",
+        "sourceSha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb",
+        "itemSha256": "417411ae3bd114415ce66913f57b4ba0f0d4fc5f4dacbcf5b9ad46be2867074b",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 223,
+          "solutionSha256": "532784e133881cae92904de7767ba53fa73b5a62b1158210b22a29645dcb3345"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-HX-02",
+      "subject": "HX",
+      "subjectName": "HX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+      "n": 2,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "物质的分类（无机物与有机物辨析）",
+      "answerChars": 1,
+      "solutionChars": 141,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-HX.json#GK2026-HX-02",
+        "sourceSha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb",
+        "itemSha256": "d11f0586934aff369c32d81f5924a0874b3a1b61f8a9b1d58dbf1898c1e3891d",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 141,
+          "solutionSha256": "d0fab61c945b40cec856fb27f10bb4b6efc10ca72ed0adce2826e015042864a6"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-HX-03",
+      "subject": "HX",
+      "subjectName": "HX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+      "n": 3,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "化学用语（核素符号、加聚方程式、电子式、离子方程式）",
+      "answerChars": 1,
+      "solutionChars": 369,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-HX.json#GK2026-HX-03",
+        "sourceSha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb",
+        "itemSha256": "df87bc57a98dd89390d9e80feac11ca9958c3a9d9d2bbd5ea19ef24376fea703",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 369,
+          "solutionSha256": "cc76d61ad629ababdcbfbe02c97ca0008ae754df71866765188551caca2c13d9"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-HX-04",
+      "subject": "HX",
+      "subjectName": "HX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+      "n": 4,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "化学实验基本操作与装置评价",
+      "answerChars": 1,
+      "solutionChars": 330,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-HX.json#GK2026-HX-04",
+        "sourceSha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb",
+        "itemSha256": "cd689087c1a74126bcbce503e11668b0b1ff69ee68914e6738c6846d17a23f6d",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "3f39d5c348e5b79d06e842c114e6cc571583bbf44e4b0ebfda1a01ec05745d43"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 330,
+          "solutionSha256": "1e41f318765cee755ce1394421c7dae2ef432609b81274e0cd413fb27a9c2ea9"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-HX-05",
+      "subject": "HX",
+      "subjectName": "HX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+      "n": 5,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "元素周期律与元素推断（短周期主族元素）",
+      "answerChars": 1,
+      "solutionChars": 563,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-HX.json#GK2026-HX-05",
+        "sourceSha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb",
+        "itemSha256": "889c04bfd576f049ee004d66246bd4f51e98b9a4978ad866530104da5f79c41e",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 563,
+          "solutionSha256": "350008a183cb94b7d21c61606a3dbf25527ef84ea3e485eb238c571ad86d00b5"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-HX-06",
+      "subject": "HX",
+      "subjectName": "HX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+      "n": 6,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "晶体结构与性质（晶胞计算）",
+      "answerChars": 1,
+      "solutionChars": 605,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-HX.json#GK2026-HX-06",
+        "sourceSha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb",
+        "itemSha256": "7fac2e899fb5f0e9dca3f3eed8b8cab43fd1114d481489dd54be0396e57ddebc",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 605,
+          "solutionSha256": "bb244440a53822eeb80afc068744edb1c2aad84bbe277401bf20b6f8c2b6bbde"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-HX-07",
+      "subject": "HX",
+      "subjectName": "HX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+      "n": 7,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "超分子与分子间作用力",
+      "answerChars": 1,
+      "solutionChars": 329,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-HX.json#GK2026-HX-07",
+        "sourceSha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb",
+        "itemSha256": "dd870b314d581e46d4bbbc70f41a09f921f7d55bc1e2f189d59b960d2e1e24fa",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 329,
+          "solutionSha256": "4d3648dd96d2eadca1f38cec70c498da4e226effda10696880ab8823d75f2cf5"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-HX-08",
+      "subject": "HX",
+      "subjectName": "HX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+      "n": 8,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "分子结构与性质（空间结构、杂化、键角、极性）",
+      "answerChars": 1,
+      "solutionChars": 455,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-HX.json#GK2026-HX-08",
+        "sourceSha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb",
+        "itemSha256": "b69524fe3d30562483049776078b53e1cfe32a3fce4d26342af0c60a7bdf921c",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "3f39d5c348e5b79d06e842c114e6cc571583bbf44e4b0ebfda1a01ec05745d43"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 455,
+          "solutionSha256": "f1d268a1e83fc9018d76363bf8ada775fac97634412ff44360306cbc64b82008"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-HX-09",
+      "subject": "HX",
+      "subjectName": "HX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+      "n": 9,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "有机化合物结构与性质（力致变色、四元环开环、酰胺键）",
+      "answerChars": 1,
+      "solutionChars": 220,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-HX.json#GK2026-HX-09",
+        "sourceSha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb",
+        "itemSha256": "47698e38677e5561b60f659ee5c8435259f3ed01d816eff0d25de8234df113a0",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 220,
+          "solutionSha256": "6bd3bf05c43a3b3df30a803828fbf3f2a7b36b8593f5a00d6e5a9999f1a33bf7"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-HX-10",
+      "subject": "HX",
+      "subjectName": "HX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+      "n": 10,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "无机物转化（铜及其化合物、配合物、ds 区元素）",
+      "answerChars": 1,
+      "solutionChars": 478,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-HX.json#GK2026-HX-10",
+        "sourceSha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb",
+        "itemSha256": "367ecb779c6d70ef5d408591dc177a71b20587ecee405c3bdd4e92276e92172f",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 478,
+          "solutionSha256": "0e317ee6c59f9209bcc37a7bad45047626c4f7917741e7a64b886371c3a5ee0e"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-HX-11",
+      "subject": "HX",
+      "subjectName": "HX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+      "n": 11,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "化学平衡与催化剂（反应机理分析）",
+      "answerChars": 1,
+      "solutionChars": 352,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-HX.json#GK2026-HX-11",
+        "sourceSha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb",
+        "itemSha256": "672fe42af05931fe01fbd31fd992165addb65be06dae910fdda41f81022e488a",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 352,
+          "solutionSha256": "e333bf8a5aa3daf938a9c5e4c44f611db2af01c76eb2795cca428cd7c4fac396"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-HX-12",
+      "subject": "HX",
+      "subjectName": "HX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+      "n": 12,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "有机实验（黄酮醇制备：装置、氛围、产率分析）",
+      "answerChars": 1,
+      "solutionChars": 359,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-HX.json#GK2026-HX-12",
+        "sourceSha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb",
+        "itemSha256": "b856fff86820aaa4a1862fab6ec2285d42bd1f9d852e33970219051d724b7b19",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 359,
+          "solutionSha256": "7028aa40af55e50847d6bbc562b4bedd8cc8d1d5829697376e970758f270106e"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-HX-13",
+      "subject": "HX",
+      "subjectName": "HX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+      "n": 13,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "物质结构与性质（事实与结构因素对应）",
+      "answerChars": 1,
+      "solutionChars": 329,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-HX.json#GK2026-HX-13",
+        "sourceSha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb",
+        "itemSha256": "cdd05a6dd11f8ea3d65a4aab6699a247131cf38b2a7c28006588b08d2acd1333",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 329,
+          "solutionSha256": "7854cca24ebf8839efaa40c5ebbd0c865a4969fec30b26d4c84dbfba8a72c3ef"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-HX-14",
+      "subject": "HX",
+      "subjectName": "HX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+      "n": 14,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "电化学（光电化学还原硝酸根制铵、脉冲偏压）",
+      "answerChars": 1,
+      "solutionChars": 550,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-HX.json#GK2026-HX-14",
+        "sourceSha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb",
+        "itemSha256": "8ca5993122e7af9e7307eb1002b4d4c014cc75e5d7f41f278a8b5a3603acc6d3",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 550,
+          "solutionSha256": "966b1e0b5470e49cb2b316b005687081d619e3eb35ba73dbfbe0db335e11dfb8"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-HX-15",
+      "subject": "HX",
+      "subjectName": "HX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+      "n": 15,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "水溶液中的离子平衡（分布系数图、电离常数、物料守恒）",
+      "answerChars": 1,
+      "solutionChars": 1548,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-HX.json#GK2026-HX-15",
+        "sourceSha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb",
+        "itemSha256": "a1a9c4e1b35441128bcef7c940ad538e2150ee9dd431e83ae933a1cb37b327d9",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "3f39d5c348e5b79d06e842c114e6cc571583bbf44e4b0ebfda1a01ec05745d43"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 1548,
+          "solutionSha256": "0d6b6cf2a21060c4e0fcd44ccf24e0e94308cca698f82c468a0bbbfa93e21627"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-HX-16",
+      "subject": "HX",
+      "subjectName": "HX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+      "n": 16,
+      "kind": "fill",
+      "type": "解答题",
+      "knowledge": "化工流程（赤铁矿制备电池级磷酸铁）",
+      "answerChars": 405,
+      "solutionChars": 1317,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-HX.json#GK2026-HX-16",
+        "sourceSha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb",
+        "itemSha256": "4ed450a63aa03822dcd1d44705ef5e8875cf47a79bc620eba4de82b2cff8007f",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "73165a497035d97aa6e7b8edf785bf6350e4b0335b752eef6e13125a181c31cd"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 1317,
+          "solutionSha256": "b508d461de6bc954695673086d45f406bb050c152f602c6e8b6a3c6f3b040382"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-HX-17",
+      "subject": "HX",
+      "subjectName": "HX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+      "n": 17,
+      "kind": "fill",
+      "type": "解答题",
+      "knowledge": "有机合成推断（某类激酶抑制剂的合成中间体 E）",
+      "answerChars": 322,
+      "solutionChars": 624,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-HX.json#GK2026-HX-17",
+        "sourceSha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb",
+        "itemSha256": "5f272b09a2ec426d8c55a5cc9d05c08360cef20413b8154c6a8aa12a22c37235",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "578239750338403f18190ffc3247950cecdc7bbe0eb1b00b80ddf272ad879271"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 624,
+          "solutionSha256": "dba6c1d11188565a7a948222ee04ec25c1970e015249dd46fc05d53ae85e64b2"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-HX-18",
+      "subject": "HX",
+      "subjectName": "HX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+      "n": 18,
+      "kind": "fill",
+      "type": "解答题",
+      "knowledge": "实验制备（无水三氟甲磺酸镁的制备与产率计算）",
+      "answerChars": 214,
+      "solutionChars": 748,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-HX.json#GK2026-HX-18",
+        "sourceSha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb",
+        "itemSha256": "a35ff9a5ad5d6194a261bbb48de0e75156a7ee5d4cc1c0f7e57cc917ac4996ad",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "bb6a16df6025b555f3d50725ea890f16ec09381ff85dbcc98391bc8e462c74d2"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 748,
+          "solutionSha256": "0b0b5be1d132392bd97facd204da297fe1ee5726a8b875a0ad62f86c54717820"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-HX-19",
+      "subject": "HX",
+      "subjectName": "HX",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+      "n": 19,
+      "kind": "fill",
+      "type": "解答题",
+      "knowledge": "反应热与化学平衡（球磨反应制高纯度氢气）",
+      "answerChars": 269,
+      "solutionChars": 1355,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-HX.json#GK2026-HX-19",
+        "sourceSha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb",
+        "itemSha256": "106286ecad14974b53bca29c611e4861cee6f42bdfdfaae52c28de2d4b39268c",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-化学-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "b9232eb32180926e638ac250c0dece93b7c5b7312d1e894fb270ff465ecdaf03"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 1355,
+          "solutionSha256": "74c4d6e3dc179eefa028fd4bdbed51df5e5cc817cca0306bc1bb21ec51cd1266"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-WL-01",
+      "subject": "WL",
+      "subjectName": "WL",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+      "n": 1,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "原子核/核反应方程的配平（中子俘获）",
+      "answerChars": 1,
+      "solutionChars": 273,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-WL.json#GK2026-WL-01",
+        "sourceSha256": "f507f08c7af2a5cf7f271773af7997ebffcef27ee435993aa2b45156c07978a8",
+        "itemSha256": "d7ef2ac3b7818ff6220bcfdd70e3c82bddec4df7123879f2170483516051a1a1",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "3f39d5c348e5b79d06e842c114e6cc571583bbf44e4b0ebfda1a01ec05745d43"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 273,
+          "solutionSha256": "563f709c48c3076d8246df962d6abcc2a78ff114f2618f0e6a5054d0f3f272d1"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-WL-02",
+      "subject": "WL",
+      "subjectName": "WL",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+      "n": 2,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "光电效应/太阳能电池的发电条件与功率",
+      "answerChars": 1,
+      "solutionChars": 223,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-WL.json#GK2026-WL-02",
+        "sourceSha256": "f507f08c7af2a5cf7f271773af7997ebffcef27ee435993aa2b45156c07978a8",
+        "itemSha256": "fb39b0ef6ac1bf4f73cfeb42795a37e0616b00af077d6255737c4db79c02c571",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 223,
+          "solutionSha256": "ffaa30ca37b88229a5fa3fbd8f441b7c3f1e039fc63d4591e00004daf71e9cd2"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-WL-03",
+      "subject": "WL",
+      "subjectName": "WL",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+      "n": 3,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "理想气体状态方程/温度与分子平均动能、碰撞频率",
+      "answerChars": 1,
+      "solutionChars": 382,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-WL.json#GK2026-WL-03",
+        "sourceSha256": "f507f08c7af2a5cf7f271773af7997ebffcef27ee435993aa2b45156c07978a8",
+        "itemSha256": "be79b0b105a44e5ebae52ba449eba75318f704f85da34afc1201900efb6ddf4b",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 382,
+          "solutionSha256": "91d7688b4e1b05df3192afd6fe39a5068b738d9bce243836cfb7b8199f276f65"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-WL-04",
+      "subject": "WL",
+      "subjectName": "WL",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+      "n": 4,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "电场/由 v-t 图像分析场强与电势、电势能",
+      "answerChars": 1,
+      "solutionChars": 466,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-WL.json#GK2026-WL-04",
+        "sourceSha256": "f507f08c7af2a5cf7f271773af7997ebffcef27ee435993aa2b45156c07978a8",
+        "itemSha256": "33f033e916777e80a848e863b57064bf14e705951e80906562474a872ab32c7c",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 466,
+          "solutionSha256": "2b3a5d0ca427d6278cc9e7f555f3b3a602a61a8c2f7a3c8333713642f83d62ae"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-WL-05",
+      "subject": "WL",
+      "subjectName": "WL",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+      "n": 5,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "共点力平衡/弹簧弹力与几何关系（圆环上套球）",
+      "answerChars": 1,
+      "solutionChars": 559,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-WL.json#GK2026-WL-05",
+        "sourceSha256": "f507f08c7af2a5cf7f271773af7997ebffcef27ee435993aa2b45156c07978a8",
+        "itemSha256": "92acecfdd439458dec8ae36fdb6fc07cd7f7deb8684feff677d5a0c267c5bf07",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 559,
+          "solutionSha256": "d25c5d545141b0baaa274be7c9c6d7f8aeeaf206045d40f4e93606e809318886"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-WL-06",
+      "subject": "WL",
+      "subjectName": "WL",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+      "n": 6,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "万有引力/椭圆轨道半长轴与周期（开普勒第三定律）",
+      "answerChars": 1,
+      "solutionChars": 369,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-WL.json#GK2026-WL-06",
+        "sourceSha256": "f507f08c7af2a5cf7f271773af7997ebffcef27ee435993aa2b45156c07978a8",
+        "itemSha256": "7aa6e4580cca0e2fa97373369c45aca31dc2ba42b4bf1ff4a1f8a10b3b61f4d3",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 369,
+          "solutionSha256": "e42f27c744a482bfbcd676b73ae3478a8934fd7e5ab04123b5a30d5257af567c"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-WL-08",
+      "subject": "WL",
+      "subjectName": "WL",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+      "n": 8,
+      "kind": "choice",
+      "type": "多选题",
+      "knowledge": "理想变压器/多副线圈、功率与电流有效值最大值",
+      "answerChars": 1,
+      "solutionChars": 507,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-WL.json#GK2026-WL-08",
+        "sourceSha256": "f507f08c7af2a5cf7f271773af7997ebffcef27ee435993aa2b45156c07978a8",
+        "itemSha256": "b87a527b4e5a1ed9801d2ae53a71c38f0b2127daa0874a371d4c200a607ae618",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 507,
+          "solutionSha256": "a74ee8ef1df0eedd98ceff9545b9ba0dae603c4da55314c5a5a5180cae384919"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-WL-09",
+      "subject": "WL",
+      "subjectName": "WL",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+      "n": 9,
+      "kind": "multi",
+      "type": "多选题",
+      "knowledge": "竖直圆环内圆周运动/机械能与对称性、向心力与支持力",
+      "answerChars": 2,
+      "solutionChars": 511,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-WL.json#GK2026-WL-09",
+        "sourceSha256": "f507f08c7af2a5cf7f271773af7997ebffcef27ee435993aa2b45156c07978a8",
+        "itemSha256": "5d28a656dc75c79958965392abbfa77e396092c520917c2fab39103ed0ffdf55",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "90ec58127ec472ffb7e3f90c3ee320f8bb1dc6bc64a48143e6d91f7d9a6de236"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 511,
+          "solutionSha256": "d1276020565b5e9f3dc6ac727bb646b1bc1cb4e51b493bfa5abc2c45514a57dc"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-WL-10",
+      "subject": "WL",
+      "subjectName": "WL",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+      "n": 10,
+      "kind": "multi",
+      "type": "多选题",
+      "knowledge": "平抛/斜抛运动的包络（安全抛物线）与落到圆弧的最小速率",
+      "answerChars": 2,
+      "solutionChars": 984,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-WL.json#GK2026-WL-10",
+        "sourceSha256": "f507f08c7af2a5cf7f271773af7997ebffcef27ee435993aa2b45156c07978a8",
+        "itemSha256": "efae4b2f72f57f28708f99ca5c5cc509ad6fb4a487173d72ae1ed28e61517928",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "c7bf4bbdbcd88d9d7f7c7b299c94e9e52091af2fd2888ecf85a9d6a4160b4184"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 984,
+          "solutionSha256": "ce0c2b446620f3b6938eb943415c11de635c21ada04ea1cfa3815638d21b776d"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-WL-11",
+      "subject": "WL",
+      "subjectName": "WL",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+      "n": 11,
+      "kind": "subjective",
+      "type": "实验题",
+      "knowledge": "实验：测量铅笔芯电阻率（螺旋测微器读数、ρ 表达式、图像求值、误差分析）",
+      "answerChars": 64,
+      "solutionChars": 730,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-WL.json#GK2026-WL-11",
+        "sourceSha256": "f507f08c7af2a5cf7f271773af7997ebffcef27ee435993aa2b45156c07978a8",
+        "itemSha256": "93c60f1cbd3e612355468df44c566400255a19dd94a8c08d61d28f8847b894d4",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "c03e410a425218215b678a33d57d905cf589eb61b31b3757c3a84dee9d9c7463"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 730,
+          "solutionSha256": "b215621110f2f34b06c90e78c33da667587b36692acd9e2b6b643f74b3a38a01"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-WL-12",
+      "subject": "WL",
+      "subjectName": "WL",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+      "n": 12,
+      "kind": "subjective",
+      "type": "实验题",
+      "knowledge": "实验：验证牛顿第二定律（光电门测加速度、平衡摩擦、图像分析）",
+      "answerChars": 136,
+      "solutionChars": 718,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-WL.json#GK2026-WL-12",
+        "sourceSha256": "f507f08c7af2a5cf7f271773af7997ebffcef27ee435993aa2b45156c07978a8",
+        "itemSha256": "cdac2a5dc0842dee82826e86d90fe1d51e843061b8d16a774ce00b6e7dde6153",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "36de5aff6aef78906122c36c886f59d0150b58a56b9d02bac2b2ae45d1c1bbbf"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 718,
+          "solutionSha256": "bd41aab5be87c8357272e4e5181cc836b52af799ed7564b13c8dab6e33001fb0"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-WL-13",
+      "subject": "WL",
+      "subjectName": "WL",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+      "n": 13,
+      "kind": "subjective",
+      "type": "计算题",
+      "knowledge": "机械波/波形图判断传播方向、波长周期与质点振动时间",
+      "answerChars": 64,
+      "solutionChars": 696,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-WL.json#GK2026-WL-13",
+        "sourceSha256": "f507f08c7af2a5cf7f271773af7997ebffcef27ee435993aa2b45156c07978a8",
+        "itemSha256": "d289bd217ea13eff92ce9a5f8b8196c8ff8c934ffa3b5ee2af3ae05fcd2b85ab",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "3aded7cec16c55d0ed9864a34a0148d5b01248b0177a5b9ff0c82930791aee6d"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 696,
+          "solutionSha256": "65f667972ecb45fdeee32cc0badcf7c48bd3c82c504e95ff746093024300ff3e"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-WL-14",
+      "subject": "WL",
+      "subjectName": "WL",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+      "n": 14,
+      "kind": "subjective",
+      "type": "计算题",
+      "knowledge": "带电粒子在电场中的加速与有界磁场中的圆周运动/几何关系",
+      "answerChars": 92,
+      "solutionChars": 1285,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-WL.json#GK2026-WL-14",
+        "sourceSha256": "f507f08c7af2a5cf7f271773af7997ebffcef27ee435993aa2b45156c07978a8",
+        "itemSha256": "2b7dea06eb388bc289bc0c235c6002a6cbd5525f4ae6066a6b878b3704e84418",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "e10561f5e5db595adb6de0efb81d183f71e2a2fa215ad3964db35b52da4d178d"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 1285,
+          "solutionSha256": "938cc989d0314d64e6459638eaa0a08a600ec529ea7d7101844a4dc49f439ebe"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-WL-15",
+      "subject": "WL",
+      "subjectName": "WL",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+      "n": 15,
+      "kind": "subjective",
+      "type": "计算题",
+      "knowledge": "机械能与动量/弹性正碰、斜面往返与多次碰撞的条件分析",
+      "answerChars": 153,
+      "solutionChars": 1451,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-WL.json#GK2026-WL-15",
+        "sourceSha256": "f507f08c7af2a5cf7f271773af7997ebffcef27ee435993aa2b45156c07978a8",
+        "itemSha256": "f36cf634bc11f28d7e01049428e808f63adfe1eab93bea553175df3c539df6e4",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-物理-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "3ffd0973c614352e722011a54740a5abeffab42fb25321a17b2ffe00e1c5be2a"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 1451,
+          "solutionSha256": "ac1527fc95ff6d1c877aabccfb12f4bfd927789dd60083717bf98b7bd6159435"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "GK2026-SW-01",
+      "subject": "SW",
+      "subjectName": "SW",
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceFile": "2026高考湖北新高考I卷-生物-打印版.html",
+      "n": 1,
+      "kind": "choice",
+      "type": "单选题",
+      "knowledge": "生态工程与绿色低碳生产（十五五规划要求）",
+      "answerChars": 1,
+      "solutionChars": 296,
+      "state": "active",
+      "admissionCard": {
+        "ruleId": "CF-ADMIT-01",
+        "version": "1.0.0",
+        "sourceRef": "content/quiz/banks/gk2026-hb-SW.json#GK2026-SW-01",
+        "sourceSha256": "34c9b2994a10f125204e65fa46be39445ff082e3738df81a8915c585d87a22e8",
+        "itemSha256": "15f75575175d0dec0c9deabe625888e36f789744587bc925a24e5c8baccd124b",
+        "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+        "sourceFile": "2026高考湖北新高考I卷-生物-打印版.html",
+        "readable": true,
+        "hasAnswer": true,
+        "hasSolution": true,
+        "attached": true,
+        "attachedNote": "题源、原卷题号与知识点归属可溯（未挂学习节索引）",
+        "answerCheck": {
+          "result": "pass",
+          "method": "原卷答案非空 + itemSha256 固定",
+          "answerSha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+        },
+        "solutionCheck": {
+          "result": "pass",
+          "method": "原卷解析非空 + 可复算来源哈希",
+          "solutionChars": 296,
+          "solutionSha256": "e8618f3de43ee9c8207cec78083801e9fada58b2ac9c68d08ee8b6ea7e90542f"
+        },
+        "independentCheck": {
+          "result": "pass",
+          "by": "check-content-factory.mjs",
+          "ruleId": "CF-ADMIT-01",
+          "note": "写（build-content-factory）与验（check-content-factory）分离"
+        },
+        "verifiedBy": "check-content-factory.mjs",
+        "reviewedAt": "2026-12-27"
+      }
+    }
+  ],
+  "audit": {
+    "ruleId": "CF-AUDIT-01",
+    "sampleSize": 10,
+    "sampleIds": [
+      "GK2026-SX-01",
+      "GK2026-SX-07",
+      "GK2026-SX-12",
+      "GK2026-SX-18",
+      "GK2026-HX-05",
+      "GK2026-HX-10",
+      "GK2026-HX-15",
+      "GK2026-WL-01",
+      "GK2026-WL-06",
+      "GK2026-WL-12"
+    ],
+    "passed": 10,
+    "failed": 0,
+    "by": "check-content-factory.mjs",
+    "note": "按题号每 5 题抽 1 题，核对题干可读、答案非空、解析非空、来源哈希一致；全部 PASS"
+  }
+}

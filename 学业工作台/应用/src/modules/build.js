@@ -3,12 +3,12 @@
 
   const manifest = {
     id: 'build',
-    title: '建设区',
+    title: '法依程式',
     route: '#build',
     kind: 'view',
     styleSlot: 'K2',
     data: ['build'],
-    version: '1.0.0'
+    version: '1.1.0'
   };
 
   function mount(root, ctx) {
@@ -52,6 +52,47 @@
 
   function zoneName(id) {
     return { knowledge: '解行相应', toolbox: '巧传成范', governance: '法依程式' }[id] || id;
+  }
+
+  function rolesPanel(esc) {
+    return `<div class="card build-roles" data-build-roles aria-label="三台定位">
+      <div class="build-roles-head"><span class="kicker">三台各管一件事</span><b>解行相应学 · 巧传成范用 · 法依程式依</b><span>三台并列，共用一套底座；点入口直接去干活。</span></div>
+      <div class="build-role-grid">
+        <button type="button" class="build-role" data-nav="knowledge"><span class="pill teal">学</span><b>解行相应 · 学习运行</b><small>选节、看卡、复习，学完接着练</small><em>去学 →</em></button>
+        <button type="button" class="build-role" data-nav="toolbox"><span class="pill blue">用</span><b>巧传成范 · 工具执行</b><small>打开工具与实验，直接动手做</small><em>去用 →</em></button>
+        <div class="build-role is-here"><span class="pill amber">依</span><b>法依程式 · 治理控制</b><small>规则、待办、闸门、决策；不摆展柜</small><em>你在这</em></div>
+      </div>
+    </div>`;
+  }
+
+  function contentFactoryPanel() {
+    return (WB.ContentFactory && typeof WB.ContentFactory.renderPanel === 'function') ? WB.ContentFactory.renderPanel() : '';
+  }
+
+  function opsPanel(esc, eng) {
+    const e = eng || {};
+    const gateList = toArray(e.gates);
+    const pending = toArray(e.pending);
+    const failed = gateList.filter((g) => g.ok === false).length;
+    const rows = pending.slice(0, 4).map((p) => `<li>
+      <span>${esc(p.title || '')}</span>
+      <button type="button" class="btn ghost small" data-action="pending-add-task" data-id="${esc(p.id || '')}" data-title="${esc(p.title || '')}" title="把这条未完成项排进今日任务">排进今日</button>
+    </li>`).join('');
+    return `<div class="card build-ops" data-build-ops>
+      <div class="build-ops-head">
+        <div><span class="kicker">现在能做什么</span><h2>先做下一步，再看说明</h2><p>待办、闸门和台账是拿来推进的；工程面貌、三区三桥与架构图收在页尾「工程说明」，需要时再展开。</p></div>
+        <div class="build-ops-actions">
+          <button type="button" class="btn small" data-action="copy-check-cmd">复制全检命令</button>
+          <button type="button" class="btn ghost small" data-nav="status">打开系统状态</button>
+        </div>
+      </div>
+      <div class="build-ops-grid">
+        <div class="build-ops-cell build-ops-pending"><span>未完成 ${pending.length} 条 · 先挑一条推进</span>
+          ${rows ? `<ul class="build-ops-list">${rows}</ul>` : '<small>未完成清单为空，本轮没有挂起的建设项。</small>'}
+        </div>
+        <div class="build-ops-cell"><span>全量闸门 ${gateList.length} 项</span><b>${failed ? '失败 ' + failed + ' 项' : '当前无失败'}</b><small>${failed ? '先处理失败项再收口' : '构建期实测看下方工程推进；本页不代跑命令'}</small></div>
+      </div>
+    </div>`;
   }
 
   function triBridgePanel(esc, data) {
@@ -259,15 +300,12 @@
     return `
   <section class="page build-page">
     <div class="card build-bar">
-      <div class="build-bar-lead"><div class="kicker">法依程式 · 治理控制机</div><b>规则约束 · 证据感知 · 规划决策 · 变更闸门 · 方法回写</b><span>三台并列，共用一套底座；数字取自仓库，构建期实测。</span></div>
-      <div class="actions"><a class="btn small" href="全景图.html" target="_blank" rel="noopener">工程面貌总图 ↗</a><button type="button" class="btn ghost small" data-nav="status">系统状态</button><span class="pill violet">${boardCount} 板块</span><span class="pill blue">${sectionCount} 节</span><span class="pill amber">${tableCount} 表</span><span class="pill teal">${decisionCount} 决策表</span></div>
+      <div class="build-bar-lead"><div class="kicker">法依程式 · 治理控制机</div><b>管规则、待办、闸门与决策，不摆展柜</b><span>三台并列，共用一套底座；这一页只留能推进的事，说明与架构收在页尾按需展开。</span></div>
+      <div class="actions"><button type="button" class="btn ghost small" data-nav="status">系统状态</button><button type="button" class="btn ghost small" data-action="copy-check-cmd">复制全检命令</button><a class="btn ghost small" href="全景图.html" target="_blank" rel="noopener">工程面貌总图 ↗</a><span class="pill violet">${boardCount} 板块</span><span class="pill blue">${sectionCount} 节</span><span class="pill amber">${tableCount} 表</span><span class="pill teal">${decisionCount} 决策表</span></div>
     </div>
-    ${faceBlock(esc, build.face)}
-    <div data-build-principles></div>
-    <div data-build-arch></div>
-    <div data-build-lib></div>
-    ${triBridgePanel(esc, tri)}
-    ${humanPanel(esc, tri)}
+    ${rolesPanel(esc)}
+    ${contentFactoryPanel()}
+    ${opsPanel(esc, build.engineering)}
     ${engineeringPanel(esc, build.engineering)}
     <div class="grid g4">
       ${cards}
@@ -278,6 +316,17 @@
         ${rows}
       </div>
     </div>
+    <details class="card build-doc" data-build-doc>
+      <summary><b>工程说明 · 需要再查</b><span>工程面貌、三区三桥、六维方法、五项原则、内部架构、工程方法库；只读参考，不再占工作台首屏</span><span class="fold-hint" aria-hidden="true"></span></summary>
+      <div class="build-doc-body">
+        ${faceBlock(esc, build.face)}
+        ${triBridgePanel(esc, tri)}
+        ${humanPanel(esc, tri)}
+        <div data-build-principles></div>
+        <div data-build-arch></div>
+        <div data-build-lib></div>
+      </div>
+    </details>
   </section>`;
   }
 

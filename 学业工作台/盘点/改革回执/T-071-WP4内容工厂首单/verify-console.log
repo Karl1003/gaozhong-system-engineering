@@ -1,0 +1,83 @@
+{
+  "desktop": {
+    "hash": "#build",
+    "schema": "workbench/content-factory/v1",
+    "dataSchema": "workbench/content-factory/v1",
+    "active": "50",
+    "repair": "800",
+    "week": "50",
+    "audit": "10/10",
+    "batch": "2026-12-27-A",
+    "states": [
+      "raw:raw0",
+      "drafted:drafted0",
+      "needs-repair:needs-repair800",
+      "active:active50",
+      "quarantined:quarantined12",
+      "retired:retired0"
+    ],
+    "metrics": [
+      "activeStock:50",
+      "repairQueue:800",
+      "weeklyActiveDelta:+50",
+      "audit:10/10"
+    ],
+    "items": 6,
+    "panelText": "法依程式 · 内容工厂内容工厂 · 第一批 50 题准入 2026-12-27-A状态机 raw → drafted → needs-repair → active → quarantined → retired；准入卡＝来源可溯＋答案/解析非空＋异源校验（生成与验收分离）＋抽检记录。activeStock50本批已准入repairQueue800存量缺答案待修weeklyActiveDelta+50本周 active 增量抽检10/10每 5 题抽 1 题raw0→drafted0→needs-repair800→active50→quarantined12→retired0批次：内容工厂第一批 50 题（2026 湖北卷 A 级真题 · 数理化生）（SX 16 · HX 19 · WL 14 · SW 1）存量挂节题 815：active 3 / needs-repair 800 / quarantined 12digest a9ed5debb43bf81e题 01SX · 统计（中位数）样本数据 6, 8, 4, 5, 12 的中位数为（ ）答案 B · 解析 66 字题 02SX · 平面向量基本定理已知平面向量 $vec{a}$、$vec{b}$ 不共线，且 $2vec{a}+yvec{b}=xvec{a}-3vec{b}$，则（ ）答案 A · 解析 154 字题 03SX · 集合运算与三角函数求值已知集合 $A=left\\{sindfrac{7pi}{6},cosdfrac{5pi}{3},tandfrac{5pi}{4}right\\}$，$B=left\\{-dfrac{sqrt{3}}{2},dfrac{1}{2},1right…答案 C · 解析 435 字题 04SX · 导数的几何意义（切线方程）曲线 $y=5x+8ln x$ 在点 $(1,5)$ 处的切线方程为（ ）答案 D · 解析 136 字题 05SX · 抛物线的焦点与两点间距离已知抛物线 $C_1:y^2=2p_1x\\ (p_1>0)$ 和 $C_2:x^2=2p_2y\\ (p_2>0)$ 均经过点 $(4,8)$，则 $C_1$ 的焦点与 $C_2$ 的焦点之间的距离为（ ）答案 D · 解析 568 字题 06SX · 等差数列与数列分组（实际问题建模）一百零八塔位于宁夏回族自治区青铜峡市，以其独特的建筑格局和深远的历史文化闻名遐迩。该塔群共有 108 座塔，依山势自上而下排成 12 行，将第 $i$ 行中塔的座数记为 $a_i(i=1,2,cdots,12)$，其中 $a_1=1$，$…答案 B · 解析 595 字抽检 10 题全过（按每 5 题抽 1 题可复核）；原 800 道教材 needs-repair 缺答案缺解析，未伪造答案、不批量激活。Aa",
+    "leakId": false,
+    "innerWidth": 1427,
+    "scrollWidth": 1417,
+    "overflow": false,
+    "elLeft": 197,
+    "elRight": 1389,
+    "elWidth": 1192,
+    "panelOverflow": false
+  },
+  "mobile": {
+    "hash": "#build",
+    "schema": "workbench/content-factory/v1",
+    "dataSchema": "workbench/content-factory/v1",
+    "active": "50",
+    "repair": "800",
+    "week": "50",
+    "audit": "10/10",
+    "batch": "2026-12-27-A",
+    "states": [
+      "raw:raw0",
+      "drafted:drafted0",
+      "needs-repair:needs-repair800",
+      "active:active50",
+      "quarantined:quarantined12",
+      "retired:retired0"
+    ],
+    "metrics": [
+      "activeStock:50",
+      "repairQueue:800",
+      "weeklyActiveDelta:+50",
+      "audit:10/10"
+    ],
+    "items": 6,
+    "panelText": "法依程式 · 内容工厂内容工厂 · 第一批 50 题准入 2026-12-27-A状态机 raw → drafted → needs-repair → active → quarantined → retired；准入卡＝来源可溯＋答案/解析非空＋异源校验（生成与验收分离）＋抽检记录。activeStock50本批已准入repairQueue800存量缺答案待修weeklyActiveDelta+50本周 active 增量抽检10/10每 5 题抽 1 题raw0→drafted0→needs-repair800→active50→quarantined12→retired0批次：内容工厂第一批 50 题（2026 湖北卷 A 级真题 · 数理化生）（SX 16 · HX 19 · WL 14 · SW 1）存量挂节题 815：active 3 / needs-repair 800 / quarantined 12digest a9ed5debb43bf81e题 01SX · 统计（中位数）样本数据 6, 8, 4, 5, 12 的中位数为（ ）答案 B · 解析 66 字题 02SX · 平面向量基本定理已知平面向量 $vec{a}$、$vec{b}$ 不共线，且 $2vec{a}+yvec{b}=xvec{a}-3vec{b}$，则（ ）答案 A · 解析 154 字题 03SX · 集合运算与三角函数求值已知集合 $A=left\\{sindfrac{7pi}{6},cosdfrac{5pi}{3},tandfrac{5pi}{4}right\\}$，$B=left\\{-dfrac{sqrt{3}}{2},dfrac{1}{2},1right…答案 C · 解析 435 字题 04SX · 导数的几何意义（切线方程）曲线 $y=5x+8ln x$ 在点 $(1,5)$ 处的切线方程为（ ）答案 D · 解析 136 字题 05SX · 抛物线的焦点与两点间距离已知抛物线 $C_1:y^2=2p_1x\\ (p_1>0)$ 和 $C_2:x^2=2p_2y\\ (p_2>0)$ 均经过点 $(4,8)$，则 $C_1$ 的焦点与 $C_2$ 的焦点之间的距离为（ ）答案 D · 解析 568 字题 06SX · 等差数列与数列分组（实际问题建模）一百零八塔位于宁夏回族自治区青铜峡市，以其独特的建筑格局和深远的历史文化闻名遐迩。该塔群共有 108 座塔，依山势自上而下排成 12 行，将第 $i$ 行中塔的座数记为 $a_i(i=1,2,cdots,12)$，其中 $a_1=1$，$…答案 B · 解析 595 字抽检 10 题全过（按每 5 题抽 1 题可复核）；原 800 道教材 needs-repair 缺答案缺解析，未伪造答案、不批量激活。Aa",
+    "leakId": false,
+    "innerWidth": 391,
+    "scrollWidth": 381,
+    "overflow": false,
+    "elLeft": 35,
+    "elRight": 349,
+    "elWidth": 314,
+    "panelOverflow": false
+  },
+  "checks": {
+    "boot": true,
+    "metrics": true,
+    "states": true,
+    "items": true,
+    "noLeak": true,
+    "desktop1440": true,
+    "mobile390": true,
+    "errors": true
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "profile": "D:\\Temp\\szt-t071-TmxXpM"
+}

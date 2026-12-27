@@ -1,0 +1,50 @@
+动作：页面发出 146 个，登记 156 个；导航目标 12 个
+WARN 动作无人发出 "open-onboarding"（可能有死分支）
+WARN 动作无人发出 "open-onboarding-current"（可能有死分支）
+WARN 动作无人发出 "next-best-alt"（可能有死分支）
+WARN 动作无人发出 "next-best-dismiss"（可能有死分支）
+WARN 动作无人发出 "focus-next"（可能有死分支）
+WARN 动作无人发出 "subject-scope"（可能有死分支）
+WARN 动作无人发出 "open-build"（可能有死分支）
+WARN 动作无人发出 "open-toolbox"（可能有死分支）
+WARN 无钩子按钮 src\app.js :: <button type="button" class="right-close" aria-label="收起右栏便签" title="收起右栏便签（Esc）">
+WARN 无钩子按钮 src\assistant-draft.js :: <button type="button" class="wa-btn wa-btn-main" data-wa-draft-save>
+WARN 无钩子按钮 src\assistant-draft.js :: <button type="button" class="wa-btn" data-wa-draft-redo>
+WARN 无钩子按钮 src\assistant-draft.js :: <button type="button" class="wa-btn" data-wa-draft-search>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-qn-open>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-qn-undo>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-qn-open>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-qn-open>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-qn-undo>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-mem-open>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-qn-open>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-qn-undo>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn wa-btn-main" data-wa-draft-fallback>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-report>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-mic-retry>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-mic-retry>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-next>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-check>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-report>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-report>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-save>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-copy>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-mic-retry>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-mic-retry>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-mic-retry>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-report>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-mic-retry>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-report>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-mic-retry>
+WARN 无钩子按钮 src\assistant.js :: <button type="button" class="wa-btn" data-wa-report>
+WARN 无钩子按钮 src\dash-layout.js :: <button type="button" class="btn ghost small" data-dash-expand>
+WARN 无钩子按钮 src\modules\export-ui.js :: <button type="button" class="xp-go" id="xp-go">
+WARN 无钩子按钮 src\modules\export-ui.js :: <button type="button" class="xp-copy" id="xp-copy">
+WARN 无钩子按钮 src\modules\export-ui.js :: <button type="button" id="xp-shell-save">
+WARN 无钩子按钮 src\modules\export-ui.js :: <button type="button" id="xp-shell-clone">
+WARN 无钩子按钮 src\modules\lesson.js :: <button type="button" class="btn small" disabled aria-disabled="true">
+WARN 无钩子按钮 src\modules\lesson.js :: <button type="button" class="btn small" disabled aria-disabled="true" title="这个题型当前可做 0 题">
+WARN 无钩子按钮 src\modules\lesson.js :: <button type="button" class="btn ghost small" disabled aria-disabled="true" title="本节当前没有可做题">
+WARN 无钩子按钮 src\today-start.js :: <button type="button" class="btn ghost small" data-dash-expand>
+
+结果：FAIL 0 / WARN 47

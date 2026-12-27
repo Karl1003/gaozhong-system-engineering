@@ -1,0 +1,231 @@
+{
+  "schema": "inbox-manifest/v1",
+  "package": "20261227-主线-WP0阶段包最小切片",
+  "title": "阶段包最小切片 WP-0（T-068）",
+  "target": "app",
+  "status": "待验收",
+  "date": "2026-12-27",
+  "manifest_updated": "2026-12-27",
+  "tokens": [
+    "ML-20261227-28"
+  ],
+  "task": "T-068",
+  "summary": "主线阶段包最小切片 WP-0：新建 应用/data/stage-pack.js（考试日 2027-01-25 估算、数学 4.4 对数函数范围、过关线 20 道基础题≥16/正确率≥80%/会不会要回炉/自评不计）与 应用/src/stage-pack.js（纯函数：证据统计只认 quiz_attempt 客观答题、自评不计、容量 1—2 件调度与 R1—R5 reasonCode、顺延不记失败）；today-start.js 英雄区首屏新增「阶段包 · WP-0」slide（1—2 件＋reasonCode＋当前判定＋开始按钮，容量/精力 chips 即时重排）；final-exam.js 倒计时改读阶段包单源；index.html 挂载两脚本；check-learning.mjs 增阶段包 11 项夹具至 56/0；check-all 28/28 PASS、build-all 幂等 344 产物 2ef4138dd392、Electron 隔离档案探针 12/12 PASS、合宪自检 SC-01～SC-05 PASS；同步主线文档与停点；不打包不部署不动安装版与用户数据。",
+  "files": [
+    {
+      "path": "学业工作台/应用/data/stage-pack.js",
+      "bytes": 2359,
+      "sha256": "526871d61c39a35d8538af3319f4fc13c92b29a36297755f8d8dfb4bbf1af627"
+    },
+    {
+      "path": "学业工作台/应用/src/stage-pack.js",
+      "bytes": 10529,
+      "sha256": "f06a3e43e1c9a5bc8d743b366da9fcb73beb3cf14341b7d62bbdec9e6c876ff4"
+    },
+    {
+      "path": "学业工作台/应用/src/today-start.js",
+      "bytes": 38263,
+      "sha256": "5915240185d26c8d1ad240edbb8a608359857a1e829a07e1a0375eeffb383b92"
+    },
+    {
+      "path": "学业工作台/应用/src/final-exam.js",
+      "bytes": 10808,
+      "sha256": "133483ab502cbedf6ed861a66986b2229c66268e1d124c561a4801d70e7fe291"
+    },
+    {
+      "path": "学业工作台/应用/index.html",
+      "bytes": 19233,
+      "sha256": "86b93dd1bace3ed37a9518804e8b57b5955c9fb3b3d1af8baf8b059af9a92f49"
+    },
+    {
+      "path": "学业工作台/应用/scripts/check-learning.mjs",
+      "bytes": 43006,
+      "sha256": "22da0124aa6d1da94f13c571ef2e0b90d713dff2556c8221eac9a4ee95c33ac7"
+    },
+    {
+      "path": "本地AGENTS/现在.md",
+      "bytes": 8497,
+      "sha256": "b8925e7531e2cfba6d534eda9d7e3c0c9c821ee7876709fe9aa4d7cf8e8df3ac"
+    },
+    {
+      "path": "本地AGENTS/工程现状.md",
+      "bytes": 15658,
+      "sha256": "f8473c33699499583a212707772974e5d478a08c7a94bab355e902edc4001d57"
+    },
+    {
+      "path": "本地AGENTS/重启包.md",
+      "bytes": 12579,
+      "sha256": "ffaeb669eb3fce2525decb035b28e61ca664d690b5d03bde440dcee27e87a058"
+    },
+    {
+      "path": "本地AGENTS/接手卡.json",
+      "bytes": 7869,
+      "sha256": "856d67f34200a65eace3dfcbf886c711be2d096f91f3c425793fe990c60b51ff"
+    },
+    {
+      "path": "本地AGENTS/上下文入口.md",
+      "bytes": 9696,
+      "sha256": "b0f3e7ff71b60c3b8667006992ac8f1826726a58e32d86576b3a5bbc80765db5"
+    },
+    {
+      "path": "本地AGENTS/决策台账.md",
+      "bytes": 226040,
+      "sha256": "c01cba47bc6db8b2200d9498b67aac3680e7acb05bcbed7d517b3f39458ddc44"
+    },
+    {
+      "path": "本地AGENTS/工作总线/锁表.md",
+      "bytes": 33236,
+      "sha256": "eb98d6eb7f42be58a5d0fe465049c74311407a60ccf08bd99572ca915a46b9fa"
+    },
+    {
+      "path": "本地AGENTS/工作总线/总控台.md",
+      "bytes": 25805,
+      "sha256": "7dab7e132d5550597367e431ce10ae41277cf1fed2c972c7e01b61163205641f"
+    },
+    {
+      "path": "本地AGENTS/工作总线/流水.jsonl",
+      "bytes": 59364,
+      "sha256": "2c80b2ad554ec3f2a662e9c6b7fb80e3ecff8e7ff5ea30f86a5c0173016b9cef"
+    },
+    {
+      "path": "学业工作台/更新日志.md",
+      "bytes": 670046,
+      "sha256": "dcd3d876bd35003d19f37f7f5418a996b854bed823ec3f8774cb69c3b6c7061e"
+    },
+    {
+      "path": "学业工作台/盘点/改革成果验收清单-20261226.md",
+      "bytes": 20023,
+      "sha256": "c9c8bd9990c3dc55b8d62508b882e008dcc82f29d2e42b6758e71fee1f0e39ba"
+    },
+    {
+      "path": "学业工作台/盘点/改革执行台账-20261224.md",
+      "bytes": 139312,
+      "sha256": "76c1945a0f9d47579103aa7eb93b8f9c1736f3680d98f1916d038e8fb024a3de"
+    },
+    {
+      "path": "学业工作台/盘点/改革接力台/接力台.md",
+      "bytes": 43848,
+      "sha256": "08a2f262cc696c1731a4321f476a8d4c3c68a568cd25386ce3945adc307fb9da"
+    },
+    {
+      "path": "学业工作台/盘点/改革接力台/状态-主线.md",
+      "bytes": 95078,
+      "sha256": "1a05fbf886c49b774e557bf1acdbca839e7c800c13d27522fd0ff550a9920a47"
+    },
+    {
+      "path": "学业工作台/收件箱/20261227-主线-WP0阶段包最小切片/交付回执.md",
+      "bytes": 9910,
+      "sha256": "7edce4489d0c0528a10fcf7c8b773155c90026bce4fbc9e10734191f2b481662"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-068-WP0阶段包最小切片/backup/应用__index.html",
+      "bytes": 19126,
+      "sha256": "72568ddd3a7f855037e1d706c7f219c6db339dd272ebb959c74067f4ab77b6c6"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-068-WP0阶段包最小切片/backup/应用__scripts__check-learning.mjs",
+      "bytes": 38254,
+      "sha256": "ffa568f28571c3f85246510e5f97eb7ae9450d5d36c950aef8c75b3fa23715ed"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-068-WP0阶段包最小切片/backup/应用__src__final-exam.js",
+      "bytes": 10262,
+      "sha256": "ac58bed9beaee6c7b4159f3c3029075c43997783109aff6dab47e3c683a90d1d"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-068-WP0阶段包最小切片/backup/应用__src__today-start.js",
+      "bytes": 35785,
+      "sha256": "0d85ae1872ea5b05d58a578cd25db67e2fca5dc27f04c141979dbadf33261e6b"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-068-WP0阶段包最小切片/build-all.log",
+      "bytes": 17013,
+      "sha256": "ab680f85ac7e63a55b0701a998f82ac2960093cb0215d5acd3056da2825ff876"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-068-WP0阶段包最小切片/check-actions.log",
+      "bytes": 4653,
+      "sha256": "fc677f913f5abb664439e7832949bf386767198678ec7c03836d6509964b5733"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-068-WP0阶段包最小切片/check-all.log",
+      "bytes": 2831,
+      "sha256": "278d1ff995bb6c1f17711f4954623dd9d0c9ed90b360eac9135e634c859e2548"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-068-WP0阶段包最小切片/check-architecture.log",
+      "bytes": 1199,
+      "sha256": "ecb09971459e087d5080f274621104e7b6e9c8c21c53e3c7498793252028149e"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-068-WP0阶段包最小切片/check-generated.log",
+      "bytes": 732,
+      "sha256": "34d3e234e1c00307f99d6d8d5680b8e9bee78a08d95f56dc37fda721d5201e84"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-068-WP0阶段包最小切片/check-learning.log",
+      "bytes": 6630,
+      "sha256": "3855a626daf0ba0d4c74cc039c4cae9127fc81b5832c20dcc3690f9fc9f440bd"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-068-WP0阶段包最小切片/check-modules.log",
+      "bytes": 1505,
+      "sha256": "698eb8bb41176d0ed90b342f36e85f82774d9f051f7bcc65ce556bc20aec79e8"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-068-WP0阶段包最小切片/check-policy.log",
+      "bytes": 804,
+      "sha256": "c80b3b2e1cda08cdc9e21929b050c85b52b046eba2a482c91952bd16f5a91a13"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-068-WP0阶段包最小切片/constitution-check.log",
+      "bytes": 803,
+      "sha256": "f4d3fa3882c6dd265d4c6f95823b4354116dff09b1612d9809c391151e6fd143"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-068-WP0阶段包最小切片/electron-stage-today.png",
+      "bytes": 1247234,
+      "sha256": "632332a7a4cfb0f578a09c7cbe006dbbe3ae8c54e407234397af6c073b6a534d"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-068-WP0阶段包最小切片/finish_bus.mjs",
+      "bytes": 8132,
+      "sha256": "a35f0fed29806fcca92ea072f03d7d9dd3ed99312fff95b8bff20c72b487a89e"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-068-WP0阶段包最小切片/make_manifest.mjs",
+      "bytes": 3359,
+      "sha256": "9436a7f49626ce6c270a5c40b6a9c8c72eabc8678ac98e44c14024009ff70002"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-068-WP0阶段包最小切片/patch_index.mjs",
+      "bytes": 728,
+      "sha256": "08bf4fa97d6b6922b055df0a54cd4af599d61f9cbbc24a9ff06287b8edb1b7a6"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-068-WP0阶段包最小切片/register_token.mjs",
+      "bytes": 2955,
+      "sha256": "80ded986ed02af68cdb676b5a5a7ffd053865ff28b39393c9f1360e055d3cd48"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-068-WP0阶段包最小切片/sync_docs.mjs",
+      "bytes": 16899,
+      "sha256": "713eb7da87786c106f01eefc2d755176eda0e84c5c84b7c8d703d8dad8fda51e"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-068-WP0阶段包最小切片/verify-stage.log",
+      "bytes": 12149,
+      "sha256": "b346a8c34de077a6b638374f95acef9663d3abc6d0fe929048e695628f215c14"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-068-WP0阶段包最小切片/verify-stage.out.txt",
+      "bytes": 12256,
+      "sha256": "9a0fc569d4f0e0ff7a8ba725a7f6e6a213604d08fd8539d9281e8490e542974c"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-068-WP0阶段包最小切片/verify_stage.cjs",
+      "bytes": 10267,
+      "sha256": "1dfc393b156ba523e858d17a78fb911c21f9dd515de0ee7cffcb00facd1a6be8"
+    }
+  ]
+}

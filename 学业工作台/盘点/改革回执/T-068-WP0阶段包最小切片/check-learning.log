@@ -1,0 +1,57 @@
+PASS 学习运行文件齐全：26 个文件
+PASS 入口已挂载学习运行层与快捷记：13 项引用
+PASS 学习运行记忆键命名与登记：7 键均登记且在存储层使用
+PASS 事件流水 append-only 与上限：append/6000/wb:learning-change
+PASS 旧键只读适配与损坏备份：旧键适配、复习与任务回写、损坏备份
+PASS 选择器 API 完整：15 个纯函数
+PASS 低精力与移除轮换可用：低精力过滤、移除清单、换一个偏移
+PASS 题型由关系索引派生、计算真实证据：题型计数/过关来自关系索引与答题事件
+PASS 答题与错因事件入存储白名单：quiz_attempt + quiz_error_tag
+PASS 必背到期证据合并事件与旧键：事件+wb-recite-v1 去重合并，识别到期与下次日期
+PASS 学习运行层按必背到期给出精确下一步：到期给出篇目与深链目标；未到期理由带下次日期
+PASS 必背会话按目标篇目直达：lesson 目标篇目深链 + 学科码
+PASS 模板自查事件入存储白名单：template_check 已加入 KINDS
+PASS 模板自查证据按模板汇总并支持取消与清空：按索引记勾选、取消、reset 清空、忽略越界与背诵篇目，支持直接传 store 选项
+PASS 模板自查接入学习运行层与总览计数：query.templateEvidence + counts/summary 三计数
+PASS 模板卡片可勾选自查、显示完成与清空：subject 渲染 + actions 写事件
+PASS 运行命令 API 完整：13 个命令
+PASS 收口写入四态与事件：四态 + preview_done/lesson_close/block_end
+PASS 总览动态下一步 + 可编排面板骨架：hero 动态下一步 + 可编排面板
+PASS 总览不把任务定死：单步 + 动态面板 + 可换：单步可换 + 动态面板
+PASS 学习会话模块登记：lesson/#lesson/K1
+PASS 会话步骤覆盖：节点四态/卡片回忆/收口/问题/专注/题型空态诚实
+PASS 课次题型步骤接关系索引：题型行/练这个题型/去回炉/意图传递
+PASS 题库四模式与跟课练闭环：四模式/跟课练/回炉/写事件/错因
+PASS 卡片三键写事件：记住了/没记住/card-to-note 均写学习事件
+PASS 关系索引构建与检查脚本齐全：确定性构建 + 覆盖率闸门
+PASS 路由与标题接入：router + 入口挂载
+PASS 学情双页签（状态默认 + 计划与档案）：状态/计划与档案
+PASS 学情三问与掌握地图：三问卡 + 节点证据 + 薄弱 + 节律 + 最近课次
+PASS 备考模式选择器完整：examState/examChecklist/examPaper + prefs
+PASS 备考模式入口、范围地图与每日排序：学情入口 + 设置/地图/优先排序
+PASS 备考回炉卷可做可结算、清单可导出：回炉卷/结算事件/清单导出/复制
+PASS 旧周报与离线报告仍在档案页签：旧入口未丢
+PASS 备课包七段结构与缺项诚实：七段固定 + 缺项写本节暂无
+PASS 备课包导出/复制/打印链路：抽屉预览 + 复制 + 导出 .md + 打印
+PASS 备课包入口三处可达：课次页「备」/学情节行「备」/备考模式「备」
+PASS 命令面板学习动作：Ctrl+K 默认动作 + 节/题型/题号直达
+PASS 本机指标埋点可关且不上传：可开关 + 可清空 + 本地存储
+PASS 指标报告覆盖八项验收口径：八项指标 + 不做排名
+PASS 空态与错误态有重试和返回：学习运行层不可用/题库加载失败可重试或回总览
+PASS 学科目录移除重复只看必修一筛选：无 subject-scope / 只看必修一按钮
+PASS 学科起点卡与节状态：当前起点卡 + 节状态标签
+PASS 快捷记 Alt+M 与 Esc 退出专注：chrome 全局快捷键
+PASS 模块登记三处一致：modules.index / ownership / module-contract
+PASS 行为夹具：self 不计答对（旧/新写法，客观题回归锁）：旧写法 correct:true+self 与新写法 result:self 均不计 attempted/passed/errorQueue；客观答对照常过关
+PASS 行为夹具：known 不等过关（known+自评节点待验证）：block_step known + 自评：节点待验证、nodeSelfMarked=1、nodePassed=0、typePassed=0；客观答对后才过关
+PASS 行为夹具：整节状态看证据（0 题/部分证据不算已过关）：{"wl":{"typeCount":3,"nodeSelfMarked":6,"nodePassed":0,"typePassed":0,"state":"在学"},"sx":{"typePassed":1,"state":"待巩固"}}
+PASS 行为夹具：严格 active（非 active 题答对不得推进）：SX-4-2 全 needs-repair 时 T2.count=0、typePassed=0、非已过关
+PASS 行为夹具：双入口 ctx/opts 一致且不读全局：opts / {_ctx:gather(opts)} / 直传 ctx 深度相等；毒化 localStorage/learningState 的 {_ctx} 结果一致
+PASS 行为夹具：metrics 不把 self 当答对/重试：{"legacySelf":"0 / 1（0%）","newSelf":"0 / 1（0%）","objective":"1 / 1（100%）","onlySelf":"暂无样本"}
+PASS 行为夹具：旧实现判别会失败（对照）：旧判别 correct===true 会把 legacy self 计为答对，新夹具断言其 typePassed=0/errorQueue=0，故旧实现必失败
+PASS 行为夹具：事件写入后 progress 快照即时一致（events/blocks）：{"day":"2026-12-27","activityCount":5,"objectiveCorrectQuestions":1,"eventsToday":5,"blocksToday":1,"eventsCount":5,"blocksCount":1,"activityCountTotal":5,"objectiveCorrectQuestionsTotal":1}
+PASS 行为夹具：exportAll/exportData 含全量字段且可校验回读：{"events":5,"blocks":1,"schema":"workbench/learning-export/v1"}
+PASS 行为夹具：追加事件后快照/导出即时刷新且 self 不抬高答对数：{"live":{"day":"2026-12-27","activityCount":6,"objectiveCorrectQuestions":1,"eventsToday":6,"blocksToday":1,"eventsCount":6,"blocksCount":1,"activityCountTotal":6,"objectiveCorrectQuestionsTotal":1},"offline":{"events":6,"blocks":1,"schema":"workbench/progress-offline-report/v1"}}
+PASS 行为夹具：metrics 在 self 场景下不显示答对/回炉虚高：{"ledger":{"day":"2026-12-27","activityCount":6,"objectiveCorrectQuestions":1,"eventsToday":6,"blocksToday":1,"blocksClosedToday":1,"eventsCount":6,"blocksCount":1,"activityCountTotal":6,"objectiveCorrectQuestionsTotal":1},"retry":"0 / 1（0%）"}
+PASS 阶段包最小切片：单一源、纯函数判定与容量调度（WP-0）：{"checks":{"files":true,"order":true,"consumers":true,"selfIgnored":true,"passRule":true,"relearnRule":true,"insufficient":true,"capacity":true,"deterministic":true,"states":true,"examSource":true},"p25":["R3_NEXT_STEP","R3_NEXT_STEP"],"p15":["R3_NEXT_STEP"],"p5":["R5_MIN_LOOP"],"pass":["R1_DUE_REVIEW"],"relearn":["R2_RELEARN"],"self":"不会","examDays":29}
+check-learning：56 项，FAIL 0

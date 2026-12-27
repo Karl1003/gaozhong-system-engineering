@@ -1,0 +1,34 @@
+
+项                 结果 末行
+--                 ---- ----
+渲染               PASS check-render：PASS（37 条路径，渲染器=edge：首屏有内容，可见文本与 CSS 均为 0 编号）
+生成物与源一致     PASS check-generated：16 项生成物，FAIL 0
+配置同步与缓存哈希 PASS OK  workbench.js / 入口版本 / product-manifest 已同步  version=6.0.1-M5D178  display=v6.0.1  milestone=M5D178  zones=3
+契约               PASS 结果：PASS 100 / FAIL 0
+架构层单一源       PASS   PASS 模块化框架已登记 v2 字段
+路径               PASS check-paths：FAIL 0；WARN 130 处（文档里的绝对路径引用，不影响运行），PASS
+数字               PASS check-numbers：PASS（扫描 src+config + index 侧栏 5 数，跳过 11 个生成物）
+基底               PASS check-bases：PASS
+风格差异           PASS check-style-diff：PASS
+动效               PASS check-motion：PASS（单一实现 depth.css + settings.js；三维层次、按压回弹、减弱动效复位均在场；29 份样式表无重复视差变量）
+归属               PASS check-subview-attribution：PASS
+动作               PASS 结果：FAIL 0 / WARN 47
+对比度             PASS check-contrast：12/12 PASS
+模块大小           PASS 五项原则：5/5 PASS
+首屏预算           PASS check-budget：PASS
+引用               PASS check-refs：悬空 0，FAIL 0
+载荷               PASS check-payload：FAIL 0
+学习运行层         PASS check-learning：56 项，FAIL 0
+学习闭环           PASS verify-learning-loop：9/9 步 PASS，FAIL 0
+关系索引           PASS check-relations：PASS 13 项
+对象连接           PASS PASS check-connect：全局连接层、29 个节绑定、上下文连接与目标校验全部通过
+导出模型           PASS PASS 学科 6 个 / 板块 40/43 个 / 单卡 / 合订（无题库导出）
+状态源             PASS check-state：7 项，登记 58 键，FAIL 0
+内容契约           PASS }
+专题源             PASS check-topics：FAIL 0
+教材口径           PASS PASS 教材口径：湖北省武汉市 · 数学人教A版（2019） · 人教B版习题740题 · 语文必背60篇（文言20/诗词40，古诗词诵读19在列）· 工作台已收全文60/60篇 · 课内拓展1篇 · 教材同步12篇 · 教材其他7篇 · 事实层：答题格式27/考点396/…
+声音策略           PASS check-sound：PASS 0（UI 22（含必背专属 8）/ BGM 29（含必背专属 4）/ 必背朗读 42（语文 16 + 英语 26）/ 授权 93 / 实验桥接 / 必备专属配乐与音效 / 引擎钩子）
+库同步             PASS PASS 目录 7 项两边一致；附件=总档案/附件；新笔记=学业工作台/收件箱；导航入口/书签/链接通过；版本=6.0.1-M5D178
+
+
+check-all：28 项，FAIL 0

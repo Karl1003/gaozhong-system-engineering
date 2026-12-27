@@ -1,0 +1,236 @@
+
+(electron) 'console-message' arguments are deprecated and will be removed. Please use Event<WebContentsConsoleMessageEventParams> object instead.
+{
+  "boot": {
+    "version": "6.0.1-M5D178",
+    "displayVersion": "v6.0.1",
+    "packSchema": "workbench/stage-pack/v1",
+    "packVersion": "2026-12-27.1",
+    "engineSchema": "workbench/stage-pack-engine/v1",
+    "lessonViewFn": "function"
+  },
+  "steps": {
+    "default25": {
+      "active": true,
+      "title": "数学 4.4 对数函数 · 今天 2 件",
+      "meta": "容量 25 分钟 · 精力 一般 · 离估算考试日还有 29 天（2027-01-25 · 估算 · 待学校通知）｜这一节：人教 A 版必修一 4.4 对数函数（概念、图象与性质）｜过关线：20 道基础题 ≥16（正确率 ≥80%）；判定只有 会 / 不会 / 要回炉；自评不计｜今日 2 件：1. [R3_NEXT_STEP] 读课本 4.4 + 例题，说出定义域与图象要点（10 分钟）；2. [R3_NEXT_STEP] 遮答案重做例题 + 基础题 5—8 道（15 分钟）",
+      "judge": "不会",
+      "reason": "EVIDENCE_MISSING",
+      "detail": "无客观作答；自评不计",
+      "btns": [
+        {
+          "id": "SX-4-4-read",
+          "code": "R3_NEXT_STEP",
+          "text": "开始：读课本 + 例题 →"
+        },
+        {
+          "id": "SX-4-4-drill",
+          "code": "R3_NEXT_STEP",
+          "text": "第 2 件：重做例题 + 基础题 →"
+        }
+      ],
+      "slideCount": 12
+    },
+    "cap15": {
+      "active": true,
+      "title": "数学 4.4 对数函数 · 今天 1 件",
+      "meta": "容量 15 分钟 · 精力 一般 · 离估算考试日还有 29 天（2027-01-25 · 估算 · 待学校通知）｜这一节：人教 A 版必修一 4.4 对数函数（概念、图象与性质）｜过关线：20 道基础题 ≥16（正确率 ≥80%）；判定只有 会 / 不会 / 要回炉；自评不计｜今日 1 件：1. [R3_NEXT_STEP] 读课本 4.4 + 例题，说出定义域与图象要点（10 分钟）｜顺延 1 件（不记失败）",
+      "judge": "不会",
+      "reason": "EVIDENCE_MISSING",
+      "detail": "无客观作答；自评不计",
+      "btns": [
+        {
+          "id": "SX-4-4-read",
+          "code": "R3_NEXT_STEP",
+          "text": "开始：读课本 + 例题 →"
+        }
+      ],
+      "slideCount": 12
+    },
+    "cap5": {
+      "active": true,
+      "title": "数学 4.4 对数函数 · 今天 1 件",
+      "meta": "容量 5 分钟 · 精力 一般 · 离估算考试日还有 29 天（2027-01-25 · 估算 · 待学校通知）｜这一节：人教 A 版必修一 4.4 对数函数（概念、图象与性质）｜过关线：20 道基础题 ≥16（正确率 ≥80%）；判定只有 会 / 不会 / 要回炉；自评不计｜今日 1 件：1. [R5_MIN_LOOP] 最小闭环：看 1 道例题，合书说出 1 条规则（5 分钟）｜顺延 2 件（不记失败）",
+      "judge": "不会",
+      "reason": "EVIDENCE_MISSING",
+      "detail": "无客观作答；自评不计",
+      "btns": [
+        {
+          "id": "SX-4-4-min",
+          "code": "R5_MIN_LOOP",
+          "text": "开始：5 分钟最小闭环 →"
+        }
+      ],
+      "slideCount": 12
+    },
+    "energyLow": {
+      "active": true,
+      "title": "数学 4.4 对数函数 · 今天 1 件",
+      "meta": "容量 25 分钟 · 精力 低精力 · 离估算考试日还有 29 天（2027-01-25 · 估算 · 待学校通知）｜这一节：人教 A 版必修一 4.4 对数函数（概念、图象与性质）｜过关线：20 道基础题 ≥16（正确率 ≥80%）；判定只有 会 / 不会 / 要回炉；自评不计｜今日 1 件：1. [R5_MIN_LOOP] 最小闭环：看 1 道例题，合书说出 1 条规则（5 分钟）｜顺延 2 件（不记失败）",
+      "judge": "不会",
+      "reason": "EVIDENCE_MISSING",
+      "detail": "无客观作答；自评不计",
+      "btns": [
+        {
+          "id": "SX-4-4-min",
+          "code": "R5_MIN_LOOP",
+          "text": "开始：5 分钟最小闭环 →"
+        }
+      ],
+      "slideCount": 11
+    },
+    "back25": {
+      "active": true,
+      "title": "数学 4.4 对数函数 · 今天 2 件",
+      "meta": "容量 25 分钟 · 精力 一般 · 离估算考试日还有 29 天（2027-01-25 · 估算 · 待学校通知）｜这一节：人教 A 版必修一 4.4 对数函数（概念、图象与性质）｜过关线：20 道基础题 ≥16（正确率 ≥80%）；判定只有 会 / 不会 / 要回炉；自评不计｜今日 2 件：1. [R3_NEXT_STEP] 读课本 4.4 + 例题，说出定义域与图象要点（10 分钟）；2. [R3_NEXT_STEP] 遮答案重做例题 + 基础题 5—8 道（15 分钟）",
+      "judge": "不会",
+      "reason": "EVIDENCE_MISSING",
+      "detail": "无客观作答；自评不计",
+      "btns": [
+        {
+          "id": "SX-4-4-read",
+          "code": "R3_NEXT_STEP",
+          "text": "开始：读课本 + 例题 →"
+        },
+        {
+          "id": "SX-4-4-drill",
+          "code": "R3_NEXT_STEP",
+          "text": "第 2 件：重做例题 + 基础题 →"
+        }
+      ],
+      "slideCount": 12
+    },
+    "afterSelfOnly": {
+      "active": true,
+      "title": "数学 4.4 对数函数 · 今天 2 件",
+      "meta": "容量 25 分钟 · 精力 一般 · 离估算考试日还有 29 天（2027-01-25 · 估算 · 待学校通知）｜这一节：人教 A 版必修一 4.4 对数函数（概念、图象与性质）｜过关线：20 道基础题 ≥16（正确率 ≥80%）；判定只有 会 / 不会 / 要回炉；自评不计｜今日 2 件：1. [R3_NEXT_STEP] 读课本 4.4 + 例题，说出定义域与图象要点（10 分钟）；2. [R3_NEXT_STEP] 遮答案重做例题 + 基础题 5—8 道（15 分钟）",
+      "judge": "不会",
+      "reason": "EVIDENCE_MISSING",
+      "detail": "仅自评 1 条，不计过关；尚无客观作答",
+      "btns": [
+        {
+          "id": "SX-4-4-read",
+          "code": "R3_NEXT_STEP",
+          "text": "开始：读课本 + 例题 →"
+        },
+        {
+          "id": "SX-4-4-drill",
+          "code": "R3_NEXT_STEP",
+          "text": "第 2 件：重做例题 + 基础题 →"
+        }
+      ],
+      "slideCount": 12
+    },
+    "afterSelfOnlyStats": {
+      "unitId": "SX-4-4",
+      "attempts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "ratio": 0,
+      "uniqueQuestions": 0,
+      "selfCount": 1,
+      "selfPassCount": 1
+    },
+    "after20Objective": {
+      "active": true,
+      "title": "数学 4.4 对数函数 · 今天 1 件",
+      "meta": "容量 25 分钟 · 精力 一般 · 离估算考试日还有 29 天（2027-01-25 · 估算 · 待学校通知）｜这一节：人教 A 版必修一 4.4 对数函数（概念、图象与性质）｜过关线：20 道基础题 ≥16（正确率 ≥80%）；判定只有 会 / 不会 / 要回炉；自评不计｜今日 1 件：1. [R1_DUE_REVIEW] 复测：2 道基础题 + 默写对数运算法则（5 分钟）",
+      "judge": "会",
+      "reason": "PASS_OBJECTIVE",
+      "detail": "客观作答 16/20（80%）",
+      "btns": [
+        {
+          "id": "SX-4-4-review",
+          "code": "R1_DUE_REVIEW",
+          "text": "开始：到期复测 →"
+        }
+      ],
+      "slideCount": 12
+    },
+    "afterExtraWrongCap15": {
+      "active": true,
+      "title": "数学 4.4 对数函数 · 今天 1 件",
+      "meta": "容量 15 分钟 · 精力 一般 · 离估算考试日还有 29 天（2027-01-25 · 估算 · 待学校通知）｜这一节：人教 A 版必修一 4.4 对数函数（概念、图象与性质）｜过关线：20 道基础题 ≥16（正确率 ≥80%）；判定只有 会 / 不会 / 要回炉；自评不计｜今日 1 件：1. [R2_RELEARN] 回炉：读课本 4.4 + 例题，说出定义域与图象要点（10 分钟）｜顺延 1 件（不记失败）",
+      "judge": "要回炉",
+      "reason": "KEEP_RELEARN",
+      "detail": "客观作答 16/21（76%），错 5 题，未过线",
+      "btns": [
+        {
+          "id": "SX-4-4-read",
+          "code": "R2_RELEARN",
+          "text": "开始：读课本 + 例题 →"
+        }
+      ],
+      "slideCount": 12
+    },
+    "afterExtraWrongCap25": {
+      "active": true,
+      "title": "数学 4.4 对数函数 · 今天 2 件",
+      "meta": "容量 25 分钟 · 精力 一般 · 离估算考试日还有 29 天（2027-01-25 · 估算 · 待学校通知）｜这一节：人教 A 版必修一 4.4 对数函数（概念、图象与性质）｜过关线：20 道基础题 ≥16（正确率 ≥80%）；判定只有 会 / 不会 / 要回炉；自评不计｜今日 2 件：1. [R2_RELEARN] 回炉：读课本 4.4 + 例题，说出定义域与图象要点（10 分钟）；2. [R3_NEXT_STEP] 遮答案重做例题 + 基础题 5—8 道（15 分钟）",
+      "judge": "要回炉",
+      "reason": "KEEP_RELEARN",
+      "detail": "客观作答 16/21（76%），错 5 题，未过线",
+      "btns": [
+        {
+          "id": "SX-4-4-read",
+          "code": "R2_RELEARN",
+          "text": "开始：读课本 + 例题 →"
+        },
+        {
+          "id": "SX-4-4-drill",
+          "code": "R3_NEXT_STEP",
+          "text": "第 2 件：重做例题 + 基础题 →"
+        }
+      ],
+      "slideCount": 12
+    },
+    "afterExamDateOverride": {
+      "stage": {
+        "active": true,
+        "title": "数学 4.4 对数函数 · 今天 2 件",
+        "meta": "容量 25 分钟 · 精力 一般 · 离估算考试日还有 32 天（2027-01-28 · 估算 · 待学校通知）｜这一节：人教 A 版必修一 4.4 对数函数（概念、图象与性质）｜过关线：20 道基础题 ≥16（正确率 ≥80%）；判定只有 会 / 不会 / 要回炉；自评不计｜今日 2 件：1. [R2_RELEARN] 回炉：读课本 4.4 + 例题，说出定义域与图象要点（10 分钟）；2. [R3_NEXT_STEP] 遮答案重做例题 + 基础题 5—8 道（15 分钟）",
+        "judge": "要回炉",
+        "reason": "KEEP_RELEARN",
+        "detail": "客观作答 16/21（76%），错 5 题，未过线",
+        "btns": [
+          {
+            "id": "SX-4-4-read",
+            "code": "R2_RELEARN",
+            "text": "开始：读课本 + 例题 →"
+          },
+          {
+            "id": "SX-4-4-drill",
+            "code": "R3_NEXT_STEP",
+            "text": "第 2 件：重做例题 + 基础题 →"
+          }
+        ],
+        "slideCount": 12
+      },
+      "countdown": {
+        "days": 32,
+        "date": "2027-01-28",
+        "dateLabel": "2027-01-28（周四）",
+        "confirmed": false,
+        "note": "估算 · 待学校通知",
+        "window": "2027-01-19 至 01-29",
+        "likely": "最可能 2027-01-25（周一）至 01-27（周三）",
+        "official": "普通高中期末考试由各区统筹安排，未公布具体日期；2027-01-30 放寒假",
+        "rule": "学校通知若是 1/21 或 1/29，只改考试周，不改复习顺序",
+        "sourceName": "武汉市人民政府门户网站《武汉中小学寒假时间确定！》（2026-11-18）",
+        "sourceUrl": "https://www.wuhan.gov.cn/hdjl/rdhy/202611/t20261118_2881739.shtml",
+        "updated": "2026-12-25"
+      },
+      "examSlideMeta": "估算 2027-01-28（估算 · 待学校通知）· 窗口 2027-01-19 至 01-29。普通高中期末考试由各区统筹安排，未公布具体日期；2027-01-30 放寒假｜真实进度：数学：对数（4.3）已学完，开始 4.4 对数函数 · 物理：刚开始牛顿第二定律（4.3） · 化学：第 3 单元物质的量处打断 · 生物：第 4 章主动运输、胞吞胞吐学完｜今天（12.26—1.1 周）：4.4 对数函数：读课本+例题 → 遮答案重做 → 基础题 5—8 道 → 记错因"
+    },
+    "afterClickItem": {
+      "hash": "#lesson",
+      "hasLessonView": true,
+      "activeBlockSecId": "SX-4-4",
+      "activeBlockTitle": "学习 4.4 对数函数",
+      "bodyHas4_4": true
+    }
+  },
+  "profile": "D:\\Temp\\szt-t068-1X9G3F",
+  "pageErrors": [],
+  "consoleErrors": []
+}

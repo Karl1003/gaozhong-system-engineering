@@ -1,0 +1,30 @@
+check-architecture：PASS（通过 29 / 失败 0）
+  PASS 契约 schema=v2
+  PASS 契约 56 模块
+  PASS 模块 id 唯一
+  PASS 契约字段/归属/来源齐全
+  PASS 视图 20 项
+  PASS 视图排序 1..20
+  PASS 视图元数据齐全
+  PASS 静态路由视图 15 项
+  PASS 生成物与契约一致
+  PASS modules.index 只读注册表
+  PASS router 无手写 VIEWS
+  PASS dash-layout 无手写 AUTO_GROUPS
+  PASS view-registry 覆盖静态视图
+  PASS 架构总览数据完整
+  PASS 架构总览计数与契约一致
+  PASS 导出用 module-contract.js 为 v2 且版本同步
+  PASS 面板槽位契约 16 组
+  PASS 槽位 key 唯一且字段齐全
+  PASS data/panel-slots.js 与契约同步
+  PASS index.html 已加载架构生成物
+  PASS view-registry 先于 router 加载
+  PASS panel-slots 先于 dash-layout 加载
+  PASS 巧传成范 index 壳化无内联 panel
+  PASS 巧传成范 18 面板槽位与片段齐全
+  PASS 巧传成范 18 片段含原 panel DOM
+  PASS 巧传成范面板片段先于原脚本按序装配
+  PASS 巧传成范 index.html 壳化小于 100KB
+  PASS 架构总纲已登记 v2 单一源
+  PASS 模块化框架已登记 v2 字段

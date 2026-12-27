@@ -1,0 +1,17 @@
+PASS card-brief + resources：与源一致
+PASS figures：与源一致
+PASS map：与源一致
+PASS card-book：与源一致
+PASS topics：与源一致
+PASS quiz：与源一致
+PASS tri-bridge：与源一致
+PASS subview：与源一致
+PASS face：与源一致
+PASS status：与源一致
+PASS engineering：与源一致
+PASS architecture（契约单一源注册表）：与契约一致
+PASS relations：与源一致
+PASS relations（清单、四学科分片与 DAG 声明）：清单 4 学科（HX/SW/SX/WL）、分片与 DAG outputs 一致
+PASS data（data.js / card-content）：与源一致，旧题库无残留
+PASS status 与现行文档一致：version 6.0.1-M5D178
+check-generated：16 项生成物，FAIL 0

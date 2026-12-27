@@ -2,7 +2,7 @@
   "package": "20261227-专项线-FL-S1试卷编目",
   "line": "专项线（商汤小浣熊）",
   "date": "2026-12-27",
-  "task": "FL-S1 照 EXT-C 交接包批量编目高一上期末替代卷（第1—3批）",
+  "task": "FL-S1 照 EXT-C 交接包批量编目高一上期末替代卷（第1—3批＋语文组收口）",
   "corpus": {
     "pdfFiles": 32,
     "pages": 226,
@@ -15,19 +15,31 @@
     "items": 191,
     "scoreTotal": 1050
   },
-  "notStarted": {
-    "count": 15
+  "global": {
+    "paperPacks": 25,
+    "done": 9,
+    "sampleByExtC": 1,
+    "blockedRemaining": 15,
+    "blockedReasons": {
+      "cid_garbled_yw": 3,
+      "no_answer_yw": 2,
+      "english_audio": 3,
+      "math_no_answer": 3,
+      "math_handwriting": 2,
+      "physics_missing_page": 1,
+      "biology_no_answer": 1
+    }
   },
   "files": [
     {
       "path": "README-交付说明.md",
-      "bytes": 9508,
-      "sha256": "3c7b61a16b8a48637926832df2770b03e0059e8812879183787fe38dd10e629f"
+      "bytes": 11441,
+      "sha256": "5c0b280da019fc13e3418f6125bb51e7ef2b6665fe438aed497ecd1da6ffb790"
     },
     {
       "path": "flash-batches/feedback.jsonl",
-      "bytes": 12105,
-      "sha256": "44d03bc985196ef71a7334e4dfd209825d2de83aae5dab9c56f0a32177948829"
+      "bytes": 12395,
+      "sha256": "94243efb87ad55860edf076084303a56ecd2be14ed7a060b005feafff5ba8e85"
     },
     {
       "path": "flash-batches/index.jsonl",
@@ -196,13 +208,13 @@
     },
     {
       "path": "flash-batches/wh111-g1s-2024-2025-lx-yw/issues.jsonl",
-      "bytes": 1480,
-      "sha256": "59bc0963060d56f84a0c235467399d104f18e6257dce672a28bf692cf11e6f7d"
+      "bytes": 1770,
+      "sha256": "7b44b815fa839c521a4dd24c56ff353d943c005b2aec3d3d870bd8eb9d77cebc"
     },
     {
       "path": "flash-batches/wh111-g1s-2024-2025-lx-yw/items.jsonl",
-      "bytes": 16461,
-      "sha256": "ace920afe4748a374e33be3188c9df213156d6eee96d686baee5e7b09c33bd01"
+      "bytes": 16751,
+      "sha256": "ead24ba92d4cd0c1e1b9b1a73e806cefab61b161646953727bb997998104d5ce"
     },
     {
       "path": "flash-batches/wh111-g1s-2024-2025-lx-yw/paper.json",
@@ -211,8 +223,8 @@
     },
     {
       "path": "flash-batches/wh111-g1s-2024-2025-lx-yw/run.json",
-      "bytes": 2775,
-      "sha256": "9baee6b573d507602bbd22f207d91d73be700eb1f02b4cb57dbb7c637e6a0339"
+      "bytes": 3065,
+      "sha256": "affe8ccb00410f357adfd2542c58daaf7f231587e578b3c03452375f3aa2a639"
     },
     {
       "path": "flash-batches/_specs/wh111-g1s-2022-2023-ja-hx.json",
@@ -256,8 +268,8 @@
     },
     {
       "path": "flash-batches/_specs/wh111-g1s-2024-2025-lx-yw.json",
-      "bytes": 15336,
-      "sha256": "722a9137dba0a80d0c4989bd35dce7434b48768c66a69eb917e3ac7a7c9ccfd4"
+      "bytes": 20945,
+      "sha256": "4c6c9e084b29f2ac2374c971dac2ed778945a83ffccb18dccbb513ff171c4f04"
     },
     {
       "path": "scripts/make_batch.py",

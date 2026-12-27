@@ -1,6 +1,6 @@
 {"code": "answer_numbering_mismatch", "pdfPage": 11, "questionNo": 18, "detail": "答案页「18.（1）邂逅新的树种（2）彼此保持距离」按空号与字数限制对应卷面第20题（1）（2）空，已重挂到20题；卷面18题（甲）（乙）成语答案在答案页缺失，记待核", "severity": "medium"}
 {"code": "answer_line_unattributed", "pdfPage": 11, "questionNo": 20, "detail": "答案页「20.①而温带、寒带的树则相反②但对异种树却比较包容」与卷面18/20题号均不能可靠对应，未强行归属，记待核", "severity": "medium"}
 {"code": "writing_prompt_absent", "pdfPage": 11, "questionNo": 23, "detail": "答案页未给写作提示或评分示例，第23题只记材料要点与评分口径，未代写范文", "severity": "low"}
-{"code": "answer_numbering_mismatch", "pdfPage": 11, "detail": "（甲）（乙）成语答案在答案页缺失，记待核", "severity": "medium", "questionNo": 18, "itemId": "wh111-g1s-2024-2025-lx-yw-q18"}
-{"code": "answer_reassigned", "pdfPage": 11, "detail": "答案页标为「18.（1）（2）」的两空按空号与字数限制对应本题（1）（2）空，已重挂并留痕", "severity": "medium", "questionNo": 20, "itemId": "wh111-g1s-2024-2025-lx-yw-q20"}
+{"code": "answer_numbering_mismatch", "pdfPage": 11, "detail": "卷面第8页18题为（甲）（乙）成语空；答案页「18.（1）邂逅新的树种（2）彼此保持距离」按空号属20题（1）（2），故18题成语答案在答案页缺失，记待核", "severity": "medium", "questionNo": 18, "itemId": "wh111-g1s-2024-2025-lx-yw-q18"}
+{"code": "answer_reassigned", "pdfPage": 11, "detail": "卷面横线标号为（1）（第7页）（2）（第8页）；答案页该两空答案误标为「18.」，已按空号重挂到本题；答案页另有「20.①而温带、寒带的树则相反②但对异种树却比较包容」无法与任何题对应，记待核", "severity": "medium", "questionNo": 20, "itemId": "wh111-g1s-2024-2025-lx-yw-q20"}
 {"code": "writing_prompt_absent", "pdfPage": 11, "detail": "答案页无写作提示，只记材料要点与评分口径", "severity": "low", "questionNo": 23, "itemId": "wh111-g1s-2024-2025-lx-yw-q23"}

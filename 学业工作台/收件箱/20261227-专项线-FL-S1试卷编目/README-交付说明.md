@@ -159,3 +159,22 @@ python scripts/summarize.py    # 重算 index.jsonl / feedback.jsonl
 
 - **数学·华师一 2024**：逐页看过 4 页，PDF 是**空白卷**——无手写作答痕迹、无印刷答案。此前按文件名记为「手写答案卷」，实测应归入「无答案」。
 - **数学·外校 2025**：确有独立「手写答案」PDF 4 页；选择题 1—11 的手写字母可辨，填空 12—14 与解答 15—18 为手写推导，**需逐题人工核对**才能定答案。本线不把「看图猜」当答案，等主线给「手写答案核对」口径后再做。
+
+## 十七、合并交接包（2026-12-27 晚 · 交主线 FL-M2）
+
+主线要合并时不必再翻 16 节，直接看两份新件：
+
+| 文件 | 内容 |
+|---|---|
+| `merge/merge-plan.json` | 机器可读计划：25 个卷包逐行 `listRow → paperId → status → note`，附 `itemCount/scoreTotal/validationStatus/candidateDir`；汇总字段 `paperPacks=25, done=11, blocked=13, extCSample=1` |
+| `merge/合并清单.md` | 人读版：一、10 卷 PASS 可进合并评审；二、1 卷待契约（化学·六校 2024，仅 answer 必填一项 FAIL）；三、13 卷 blocked 与各自所需输入；四、25 卷包对照表；五、合并口径 5 条；六、复跑命令 |
+| `scripts/gen_merge_handoff.py` | 生成上两件（只读 `index.jsonl` 与卷库清单，不写 `flash-batches/`） |
+| `scripts/check_merge_ready.py` | 自检：25 卷全覆盖、`paperId` 不重复、done 与 `index.jsonl` 对齐、四件齐、题号连续、`contentState=raw`、分值和一致、标 done 必 PASS；本次输出 `errors: []` |
+
+**给主线的三条提醒**（也写进 `合并清单.md` §五）：
+
+1. 11 个卷包全部 `contentState=raw`、`unitRefs=[]`＋`unmapped`，合并时**不得直接 active**，也不得凭题意造 `secId`。
+2. 语文主观题是参考答案要点摘录、英语写作两题是范文指针，**不是可机判答案**；英语听力 40 题（两卷各 20）有答案无音频、题干未转写，**不能据此判定已听懂**。
+3. 单卷复跑：`python scripts/validate_catalog.py --batch flash-batches/<paperId> --verify-source`；`done_pending_contract` 那卷（化学·六校 2024）在契约落地前复跑会稳定报 `answer-null`，属预期。
+
+**口径归属**：本包只出候选与计划，不改 `content/`、不决定 active；合并、去重、Unit 映射的写权在主线 FL-M2，实质判断（无答案卷契约、OCR 授权、手写核对口径、缺页补卷）待 Ultra/用户拍板。

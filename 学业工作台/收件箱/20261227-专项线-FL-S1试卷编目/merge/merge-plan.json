@@ -1,0 +1,204 @@
+{
+  "schema": "workbench/fls1-merge-plan/v1",
+  "generatedAt": "2026-12-27",
+  "paperPacks": 25,
+  "done": 11,
+  "blocked": 13,
+  "extCSample": 1,
+  "rows": [
+    {
+      "listRow": "2024-2025_武汉市统考_语文",
+      "paperId": "wh111-g1s-2024-2025-tk-yw",
+      "status": "blocked",
+      "note": "文本层 CID 乱码，需可读文本或 OCR 授权"
+    },
+    {
+      "listRow": "2024-2025_武汉六校_语文",
+      "paperId": "wh111-g1s-2024-2025-lx-yw",
+      "status": "done",
+      "note": "第 2 批 PASS",
+      "itemCount": 23,
+      "scoreTotal": 150,
+      "validationStatus": "PASS",
+      "candidateDir": "flash-batches/wh111-g1s-2024-2025-lx-yw"
+    },
+    {
+      "listRow": "2024-2025_江岸区_语文",
+      "paperId": "wh111-g1s-2024-2025-ja-yw",
+      "status": "blocked",
+      "note": "目录内无答案文件"
+    },
+    {
+      "listRow": "2023-2024_华师一_语文",
+      "paperId": "wh111-g1s-2023-2024-hsy-yw",
+      "status": "blocked",
+      "note": "8 页全试题、无答案页"
+    },
+    {
+      "listRow": "2023-2024_黄冈市_语文",
+      "paperId": "wh111-g1s-2023-2024-hg-yw",
+      "status": "blocked",
+      "note": "文本层 CID 乱码"
+    },
+    {
+      "listRow": "2022-2023_江岸区_语文",
+      "paperId": "wh111-g1s-2022-2023-ja-yw",
+      "status": "done",
+      "note": "第 3 批 PASS",
+      "itemCount": 23,
+      "scoreTotal": 150,
+      "validationStatus": "PASS",
+      "candidateDir": "flash-batches/wh111-g1s-2022-2023-ja-yw"
+    },
+    {
+      "listRow": "2022-2023_荆州八县市_语文",
+      "paperId": "wh111-g1s-2022-2023-jz-yw",
+      "status": "done",
+      "note": "第 2 批 PASS",
+      "itemCount": 23,
+      "scoreTotal": 150,
+      "validationStatus": "PASS",
+      "candidateDir": "flash-batches/wh111-g1s-2022-2023-jz-yw"
+    },
+    {
+      "listRow": "2021-2022_武汉六校_语文",
+      "paperId": "wh111-g1s-2021-2022-lx-yw",
+      "status": "blocked",
+      "note": "文本层 CID 乱码"
+    },
+    {
+      "listRow": "2025-2026_武汉外校_数学",
+      "paperId": "wh111-g1s-2025-2026-wx-sx",
+      "status": "blocked",
+      "note": "手写答案 4 页，需人工核对口径"
+    },
+    {
+      "listRow": "2024-2025_武汉六校_数学",
+      "paperId": "wh111-g1s-2024-2025-lx-sx",
+      "status": "blocked",
+      "note": "无答案"
+    },
+    {
+      "listRow": "2024-2025_江岸区_数学",
+      "paperId": "wh111-g1s-2024-2025-ja-sx",
+      "status": "blocked",
+      "note": "无答案"
+    },
+    {
+      "listRow": "2024-2025_华师一_数学",
+      "paperId": "wh111-g1s-2024-2025-hsy-sx",
+      "status": "blocked",
+      "note": "空白卷（无手写无印刷答案）"
+    },
+    {
+      "listRow": "2023-2024_常青联合体_数学",
+      "paperId": "wh111-g1s-2023-2024-cj-sx",
+      "status": "ext_c_sample",
+      "note": "EXT-C 小样已覆盖，本线不重复"
+    },
+    {
+      "listRow": "2023-2024_华师一_数学",
+      "paperId": "wh111-g1s-2023-2024-hsy-sx",
+      "status": "blocked",
+      "note": "无答案"
+    },
+    {
+      "listRow": "2025-2026_黄冈市_英语",
+      "paperId": "wh111-g1s-2025-2026-hg-yy",
+      "status": "done",
+      "note": "第 5 批 PASS",
+      "itemCount": 67,
+      "scoreTotal": 150.0,
+      "validationStatus": "PASS",
+      "candidateDir": "flash-batches/wh111-g1s-2025-2026-hg-yy"
+    },
+    {
+      "listRow": "2024-2025_武汉六校_英语",
+      "paperId": "wh111-g1s-2024-2025-lx-yy",
+      "status": "done",
+      "note": "第 4 批 PASS",
+      "itemCount": 67,
+      "scoreTotal": 150.0,
+      "validationStatus": "PASS",
+      "candidateDir": "flash-batches/wh111-g1s-2024-2025-lx-yy"
+    },
+    {
+      "listRow": "2024-2025_江岸区_英语",
+      "paperId": "wh111-g1s-2024-2025-ja-yy",
+      "status": "blocked",
+      "note": "无答案且 12 页全扫描"
+    },
+    {
+      "listRow": "2022-2023_江岸区_物理",
+      "paperId": "wh111-g1s-2022-2023-ja-wl",
+      "status": "blocked",
+      "note": "PDF 缺卷面第 5 页（13、14 题）"
+    },
+    {
+      "listRow": "2024-2025_武汉六校_化学",
+      "paperId": "wh111-g1s-2024-2025-lx-hx",
+      "status": "done_pending_contract",
+      "note": "已编 19 题 raw（答案全缺失），机检仅 answer 必填一项 FAIL，等契约",
+      "itemCount": 19,
+      "scoreTotal": 100,
+      "validationStatus": "FAIL",
+      "candidateDir": "flash-batches/wh111-g1s-2024-2025-lx-hx"
+    },
+    {
+      "listRow": "2023-2024_武汉六校_化学",
+      "paperId": "wh111-g1s-2023-2024-lx-hx",
+      "status": "done",
+      "note": "第 1 批 PASS",
+      "itemCount": 19,
+      "scoreTotal": 100,
+      "validationStatus": "PASS",
+      "candidateDir": "flash-batches/wh111-g1s-2023-2024-lx-hx"
+    },
+    {
+      "listRow": "2022-2023_江岸区_化学",
+      "paperId": "wh111-g1s-2022-2023-ja-hx",
+      "status": "done",
+      "note": "第 1 批 PASS",
+      "itemCount": 19,
+      "scoreTotal": 100,
+      "validationStatus": "PASS",
+      "candidateDir": "flash-batches/wh111-g1s-2022-2023-ja-hx"
+    },
+    {
+      "listRow": "2022-2023_荆州八县市_化学",
+      "paperId": "wh111-g1s-2022-2023-jz-hx",
+      "status": "done",
+      "note": "第 1 批 PASS",
+      "itemCount": 19,
+      "scoreTotal": 100,
+      "validationStatus": "PASS",
+      "candidateDir": "flash-batches/wh111-g1s-2022-2023-jz-hx"
+    },
+    {
+      "listRow": "2024-2025_武汉六校_生物",
+      "paperId": "wh111-g1s-2024-2025-lx-sw",
+      "status": "blocked",
+      "note": "无答案"
+    },
+    {
+      "listRow": "2023-2024_武汉六校_生物",
+      "paperId": "wh111-g1s-2023-2024-lx-sw",
+      "status": "done",
+      "note": "第 1 批 PASS",
+      "itemCount": 22,
+      "scoreTotal": 100,
+      "validationStatus": "PASS",
+      "candidateDir": "flash-batches/wh111-g1s-2023-2024-lx-sw"
+    },
+    {
+      "listRow": "2022-2023_江岸区_生物",
+      "paperId": "wh111-g1s-2022-2023-ja-sw",
+      "status": "done",
+      "note": "第 1 批 PASS",
+      "itemCount": 24,
+      "scoreTotal": 100,
+      "validationStatus": "PASS",
+      "candidateDir": "flash-batches/wh111-g1s-2022-2023-ja-sw"
+    }
+  ]
+}

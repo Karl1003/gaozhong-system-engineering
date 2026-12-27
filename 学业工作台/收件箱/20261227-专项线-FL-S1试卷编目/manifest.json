@@ -2,7 +2,7 @@
   "package": "20261227-专项线-FL-S1试卷编目",
   "line": "专项线（商汤小浣熊）",
   "date": "2026-12-27",
-  "task": "FL-S1 批量编目高一上期末替代卷（第1—5批，收口＋手写答案实况更正）",
+  "task": "FL-S1 批量编目高一上期末替代卷（第1—5批收口＋实况更正＋合并交接包）",
   "corpus": {
     "pdfFiles": 32,
     "pages": 226,
@@ -34,9 +34,59 @@
   },
   "files": [
     {
-      "path": "README-交付说明.md",
-      "bytes": 15661,
-      "sha256": "0e719622a8632ff95efd20eed0ab14584a75b98b8fc279ef7ad88b513f22e05b"
+      "path": "flash-batches/_specs/wh111-g1s-2022-2023-ja-hx.json",
+      "bytes": 9450,
+      "sha256": "810a3962e7928f230c636ed982eb17735dcf59d2171bed8b8357c021c9c303cc"
+    },
+    {
+      "path": "flash-batches/_specs/wh111-g1s-2022-2023-ja-sw.json",
+      "bytes": 10532,
+      "sha256": "2b2e67c1c33b5e11c17892214d498d272fae6a2759afd1cdb862fddee3de7833"
+    },
+    {
+      "path": "flash-batches/_specs/wh111-g1s-2022-2023-ja-yw.json",
+      "bytes": 15127,
+      "sha256": "9e10fad0a4cba714610241467f7813f9a95e303ff663a20acad1a05a486e29bd"
+    },
+    {
+      "path": "flash-batches/_specs/wh111-g1s-2022-2023-jz-hx.json",
+      "bytes": 9298,
+      "sha256": "5f37d5c068b3ea9144ccbe14bf38f7dbb971300605b99b944e05f12255731597"
+    },
+    {
+      "path": "flash-batches/_specs/wh111-g1s-2022-2023-jz-yw.json",
+      "bytes": 13586,
+      "sha256": "6b9bbb66d3d382f16c52f3ffa726ed03bf5973d616ebcb8957df1401892f3f9d"
+    },
+    {
+      "path": "flash-batches/_specs/wh111-g1s-2023-2024-lx-hx.json",
+      "bytes": 9686,
+      "sha256": "b7658e7a24c3202240b4b9df11399f83a7cc9df98d9d65538794aecb2a9eefc3"
+    },
+    {
+      "path": "flash-batches/_specs/wh111-g1s-2023-2024-lx-sw.json",
+      "bytes": 10145,
+      "sha256": "527bcd32e122b56f69fea671b57ab7efb84466d116e020bc0f7c655b9201635f"
+    },
+    {
+      "path": "flash-batches/_specs/wh111-g1s-2024-2025-lx-hx.json",
+      "bytes": 7995,
+      "sha256": "0a2e239045466aa688972138feaeb91865eb8b10e5170fff52ba31f21b096c54"
+    },
+    {
+      "path": "flash-batches/_specs/wh111-g1s-2024-2025-lx-yw.json",
+      "bytes": 20945,
+      "sha256": "4c6c9e084b29f2ac2374c971dac2ed778945a83ffccb18dccbb513ff171c4f04"
+    },
+    {
+      "path": "flash-batches/_specs/wh111-g1s-2024-2025-lx-yy.json",
+      "bytes": 33380,
+      "sha256": "b90aaffaf7019cb095d0a7d1060bf3013d80ee8d4d4857735731f6597572bc11"
+    },
+    {
+      "path": "flash-batches/_specs/wh111-g1s-2025-2026-hg-yy.json",
+      "bytes": 33068,
+      "sha256": "b744fa0706c1f586d2c07a9e28f2247ebb0097f05a153a721399a6f10964e5ac"
     },
     {
       "path": "flash-batches/feedback.jsonl",
@@ -269,59 +319,29 @@
       "sha256": "e53b789c2f07884260a85160b1a8595242e74c283efd8f094ff8cdd4bcf306d7"
     },
     {
-      "path": "flash-batches/_specs/wh111-g1s-2022-2023-ja-hx.json",
-      "bytes": 9450,
-      "sha256": "810a3962e7928f230c636ed982eb17735dcf59d2171bed8b8357c021c9c303cc"
+      "path": "merge/merge-plan.json",
+      "bytes": 6375,
+      "sha256": "95851c89ce7e3117c7c910e3387245b2a29e2abb52311f156bb17247ae09abe7"
     },
     {
-      "path": "flash-batches/_specs/wh111-g1s-2022-2023-ja-sw.json",
-      "bytes": 10532,
-      "sha256": "2b2e67c1c33b5e11c17892214d498d272fae6a2759afd1cdb862fddee3de7833"
+      "path": "merge/合并清单.md",
+      "bytes": 7800,
+      "sha256": "85f11f55358136f987aa83903b10f0e86a81c67458ce524b9640ec05e276b9d9"
     },
     {
-      "path": "flash-batches/_specs/wh111-g1s-2022-2023-ja-yw.json",
-      "bytes": 15127,
-      "sha256": "9e10fad0a4cba714610241467f7813f9a95e303ff663a20acad1a05a486e29bd"
+      "path": "README-交付说明.md",
+      "bytes": 17610,
+      "sha256": "e25bb59b7e4d17c498c128e2f089ccaf2e2a293d8619258a4642eece02242ef9"
     },
     {
-      "path": "flash-batches/_specs/wh111-g1s-2022-2023-jz-hx.json",
-      "bytes": 9298,
-      "sha256": "5f37d5c068b3ea9144ccbe14bf38f7dbb971300605b99b944e05f12255731597"
+      "path": "scripts/check_merge_ready.py",
+      "bytes": 3018,
+      "sha256": "7b9d8e0d61443a70ad67d078a996bfb23d740f089cfd32bde7db78b12a3ca756"
     },
     {
-      "path": "flash-batches/_specs/wh111-g1s-2022-2023-jz-yw.json",
-      "bytes": 13586,
-      "sha256": "6b9bbb66d3d382f16c52f3ffa726ed03bf5973d616ebcb8957df1401892f3f9d"
-    },
-    {
-      "path": "flash-batches/_specs/wh111-g1s-2023-2024-lx-hx.json",
-      "bytes": 9686,
-      "sha256": "b7658e7a24c3202240b4b9df11399f83a7cc9df98d9d65538794aecb2a9eefc3"
-    },
-    {
-      "path": "flash-batches/_specs/wh111-g1s-2023-2024-lx-sw.json",
-      "bytes": 10145,
-      "sha256": "527bcd32e122b56f69fea671b57ab7efb84466d116e020bc0f7c655b9201635f"
-    },
-    {
-      "path": "flash-batches/_specs/wh111-g1s-2024-2025-lx-hx.json",
-      "bytes": 7995,
-      "sha256": "0a2e239045466aa688972138feaeb91865eb8b10e5170fff52ba31f21b096c54"
-    },
-    {
-      "path": "flash-batches/_specs/wh111-g1s-2024-2025-lx-yw.json",
-      "bytes": 20945,
-      "sha256": "4c6c9e084b29f2ac2374c971dac2ed778945a83ffccb18dccbb513ff171c4f04"
-    },
-    {
-      "path": "flash-batches/_specs/wh111-g1s-2024-2025-lx-yy.json",
-      "bytes": 33380,
-      "sha256": "b90aaffaf7019cb095d0a7d1060bf3013d80ee8d4d4857735731f6597572bc11"
-    },
-    {
-      "path": "flash-batches/_specs/wh111-g1s-2025-2026-hg-yy.json",
-      "bytes": 33068,
-      "sha256": "b744fa0706c1f586d2c07a9e28f2247ebb0097f05a153a721399a6f10964e5ac"
+      "path": "scripts/gen_merge_handoff.py",
+      "bytes": 8358,
+      "sha256": "3d0d9c93cee272503740686299b3ae070b3f8ffc6f88cee334df65b2bc2055c7"
     },
     {
       "path": "scripts/gen_spec_yy_hg2025.py",
@@ -353,5 +373,18 @@
       "bytes": 4944,
       "sha256": "7e1966bd8f2108faa608b30a8e7e281ffb9696cb349d587722f0ff30cd8ac317"
     }
-  ]
+  ],
+  "mergeHandoff": {
+    "dir": "merge/",
+    "plan": "merge/merge-plan.json",
+    "list": "merge/合并清单.md",
+    "selfCheck": "scripts/check_merge_ready.py",
+    "result": "errors: []",
+    "paperPacks": 25,
+    "done": 11,
+    "pass": 10,
+    "pendingContract": 1,
+    "blocked": 13,
+    "extCSample": 1
+  }
 }

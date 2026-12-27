@@ -1,0 +1,376 @@
+{
+  "schema": "reform/confirm-five-step/v1",
+  "at": "2026-12-27T08:14:28.597Z",
+  "today": "2026-12-27",
+  "nextDay": "2026-12-28",
+  "checks": {
+    "step1_openToday": true,
+    "step2_seeItems": true,
+    "step3_enterLesson": true,
+    "step3_enterPractice": true,
+    "step4_doRecorded": true,
+    "step4_finishBlock": true,
+    "step4_todayUpdated": true,
+    "step5_nextDayPreview": true
+  },
+  "evidence": {
+    "today": {
+      "hash": "#today",
+      "plan": {
+        "items": [
+          {
+            "unitId": "SX-4-4",
+            "taskId": "SX-4-4-read",
+            "title": "读课本 4.4 + 例题，说出定义域与图象要点",
+            "reasonCode": "R3_NEXT_STEP",
+            "minutes": 10
+          },
+          {
+            "unitId": "SX-4-4",
+            "taskId": "SX-4-4-drill",
+            "title": "遮答案重做例题 + 基础题 5—8 道",
+            "reasonCode": "R3_NEXT_STEP",
+            "minutes": 15
+          }
+        ],
+        "capacityMin": 120,
+        "subjectName": "数学",
+        "sliceTitle": "4.4 对数函数",
+        "judgement": {
+          "state": "未学",
+          "reasonCode": "EVIDENCE_MISSING",
+          "detail": "无客观作答；自评不计",
+          "stats": {
+            "unitId": "SX-4-4",
+            "attempts": 0,
+            "correct": 0,
+            "wrong": 0,
+            "ratio": 0,
+            "uniqueQuestions": 0,
+            "selfCount": 0,
+            "selfPassCount": 0,
+            "anonCount": 0,
+            "inactiveCount": 0,
+            "relearnPending": 0,
+            "relearnPassed": 0,
+            "passedAt": "",
+            "lastEvidenceDay": "",
+            "evidenceRefs": []
+          },
+          "rule": {
+            "minAttempts": 20,
+            "minRatio": 0.8,
+            "requireRelearnPass": true,
+            "relearnWindowHours": 48
+          },
+          "passedAt": "",
+          "evidenceRefs": []
+        }
+      },
+      "btns": [
+        {
+          "text": "",
+          "sec": "SX-4-4",
+          "item": "SX-4-4-read",
+          "code": "R3_NEXT_STEP",
+          "engine": "workbench/schedule-engine/v1",
+          "disabled": false
+        },
+        {
+          "text": "",
+          "sec": "SX-4-4",
+          "item": "SX-4-4-drill",
+          "code": "R3_NEXT_STEP",
+          "engine": "workbench/schedule-engine/v1",
+          "disabled": false
+        }
+      ],
+      "hero": "一体 · 总览 · 2026年12月27日星期日 · 16:14 周日 今日页设置 这一步，做什么 Aa 期末作战台 高一上期末 · 数据源 00 §1—§3 · 2026-12-25 期末作战台 · 离估算考试日还有 29 天 估算 2027-01-25（估算 · 待学校通知（官方只公布 01-30 放寒假））· 窗口 2027-01-19 至 01-29。普通高中期末考试由各区统筹安排，未公布具体日期；2027-01-30 放寒假｜真实进度：数学：对数（4.3）已学完，开始 4.4 对数函数 · 物理：刚开始牛顿第二定律（4.3） · 化学：第 3 单元物质的量处打断 · 生物：第 4 章主动运输、胞吞胞吐学完｜今天（12.26—1.1 周）：4.4 对数函数：读课本+例题 → 遮答案重做 → 基础题 5—8 道 → 记错因 看今天六科（已勾 0/6）↓ 到学情备考模式 进数学 02 / 12 ‹ › Ⅱ Aa 可用 5 分 15 分 25 分 45 分 90 分 精力 低精力 一般 状态好 今日进度 0 次学习活动 今日任务 0 / 0 件 · 客观答对 0 题 到期复习 无 今天没有到期卡 错题回炉 无 暂无错题，去题库练几题 未完成任务 0 件 今天还没排任务 学习账本今日学习活动与掌握证据 来自 sz-learn-events-v1 与 sz-learn-blocks-",
+      "progress": {
+        "activity": 0,
+        "objective": 0,
+        "text": "今日进度 0 次学习活动 今日任务 0 / 0 件 · 客观答对 0 题"
+      }
+    },
+    "startClick": {
+      "ok": true,
+      "text": "开始：读课本 + 例题 →",
+      "sec": "SX-4-4",
+      "item": "SX-4-4-read",
+      "code": "R3_NEXT_STEP"
+    },
+    "lesson": {
+      "hash": "#lesson",
+      "active": {
+        "id": "blk_my5kowv2_y918",
+        "title": "学习 4.4 对数函数",
+        "kind": "lesson",
+        "status": "active",
+        "secId": "SX-4-4"
+      },
+      "chips": [
+        "1\n定向：本节目标\n3′",
+        "2\n过节点\n18′",
+        "3\n过题型\n14′",
+        "4\n看实验\n4′",
+        "5\n收口\n6′"
+      ],
+      "actions": [
+        "rail-toggle",
+        "open-kn-sec",
+        "open-recite",
+        "open-subject",
+        "open-tool",
+        "open-build-board",
+        "open-settings",
+        "next-best",
+        "open-global-note",
+        "toggle-focus",
+        "ls-step",
+        "prep-open",
+        "open-card",
+        "ls-finish",
+        "onboarding-skip",
+        "onboarding-continue",
+        "onboarding-prev",
+        "onboarding-next"
+      ],
+      "body": "学习会话 · 课次 学习 4.4 对数函数 按节推进：目标、节点、题型、实验、收口 · 建议 45 分钟 专注模式 回总览 1 定向：本节目标 3′ 2 过节点 18′ 3 过题型 14′ 4 看实验 4′ 5 收口 6′ 先看清这一节要往哪走 数学 · 第四章 指数函数与对数函数 4.4 对数函数 7 个节点 · 题型过关 0/5 · 状态 在学 · 前置：4.3 对数运算、4.2 指数函数 备课包 打开这一节 相关卡 对数函数 反函数 Aa 节点 y=logₐx 定义 a>1 递增 0<a<1 递减 过定点 (1,0) 定义域 (0,+∞) 反函数 关于 y=x 对称 易错提醒 定义域是 (0,+∞)，图象只在 y 轴右侧 a>1 时递增，0<a<1 时递减，方向与对应指数函数一致 反函数定义域值域互换，两图象关于 y=x 对称 只做一件事：知道这一节讲什么、连接哪一节；不用现在就会。"
+    },
+    "practiceButton": {
+      "ok": true,
+      "text": "练这个题型 →"
+    },
+    "practice": {
+      "ok": true,
+      "hash": "#practice",
+      "reading": "practice:SX:TEXTBOOK-B-SX-412",
+      "subject": "SX",
+      "qid": "TEXTBOOK-B-SX-412",
+      "follow": true,
+      "options": [],
+      "stem": "已知对数函数的图象过点（9，2），求这个对数函数的解析式．"
+    },
+    "doItem": {
+      "before": {
+        "events": 3,
+        "block": {
+          "id": "blk_my5kowv2_y918",
+          "status": "active"
+        },
+        "section": {
+          "state": "在学",
+          "passed": 0,
+          "typePassed": 0,
+          "typeCount": 5
+        },
+        "progress": null
+      },
+      "click": {
+        "ok": true,
+        "text": "对照课本后会了"
+      },
+      "after": {
+        "resultText": "",
+        "resultClass": "",
+        "events": 4,
+        "tail": [
+          {
+            "kind": "block_start",
+            "value": {
+              "kind": "lesson",
+              "title": "学习 4.4 对数函数",
+              "minutes": 45,
+              "steps": 5,
+              "sourceId": "lesson:SX-4-4"
+            },
+            "refs": {
+              "subject": "SX",
+              "secId": "SX-4-4",
+              "ci": 3,
+              "si": 3,
+              "nodes": [
+                "y=logₐx 定义",
+                "a>1 递增",
+                "0<a<1 递减",
+                "过定点 (1,0)",
+                "定义域 (0,+∞)",
+                "反函数",
+                "关于 y=x 对称"
+              ]
+            },
+            "ts": "2026-12-27T08:14:55.070Z"
+          },
+          {
+            "kind": "block_step",
+            "value": {
+              "step": 2,
+              "stepId": "types",
+              "stepTitle": "过题型",
+              "action": "step"
+            },
+            "refs": {
+              "subject": "SX",
+              "secId": "SX-4-4",
+              "ci": 3,
+              "si": 3,
+              "nodes": [
+                "y=logₐx 定义",
+                "a>1 递增",
+                "0<a<1 递减",
+                "过定点 (1,0)",
+                "定义域 (0,+∞)",
+                "反函数",
+                "关于 y=x 对称"
+              ]
+            },
+            "ts": "2026-12-27T08:14:56.812Z"
+          },
+          {
+            "kind": "quiz_attempt",
+            "value": {
+              "correct": null,
+              "result": "self",
+              "selfVerdict": "pass",
+              "mode": "follow",
+              "self": true
+            },
+            "refs": {
+              "questionId": "TEXTBOOK-B-SX-412",
+              "subject": "SX",
+              "source": "textbook-b",
+              "secId": "SX-4-4",
+              "typeId": "SX-4-4-T1",
+              "level": "A",
+              "title": "TEXTBOOK-B-SX-412",
+              "errorTag": "",
+              "unitId": "SX-4-4"
+            },
+            "ts": "2026-12-27T08:14:59.475Z"
+          }
+        ],
+        "section": {
+          "state": "在学",
+          "passed": 0,
+          "typePassed": 0,
+          "typeCount": 5
+        },
+        "body": "A− A＋ 字族 行距 字宽 对比 复位 教材习题 4.2 对数与对数函数 第 1 题 已知对数函数的图象过点（9，2），求这个对数函数的解析式． 人教B版教材原题，由 AI 阅读版电子书 OCR 摘录；符号、公式与图形可能缺失或失真，请对照课本原题核对，答案以课本或教师为准。 对照课本后会了 还需巩固 自评：会了（未验证） Aa Aa"
+      }
+    },
+    "finish": {
+      "click": {
+        "ok": true,
+        "text": "收口完成"
+      },
+      "after": {
+        "hash": "#today",
+        "active": null,
+        "blocks": [
+          {
+            "id": "blk_my5kowv2_y918",
+            "title": "学习 4.4 对数函数",
+            "status": "done",
+            "secId": "SX-4-4"
+          }
+        ],
+        "events": 7,
+        "tail": [
+          {
+            "kind": "block_end",
+            "value": {
+              "result": "done",
+              "note": "",
+              "minutes": 1,
+              "kind": "lesson",
+              "title": "学习 4.4 对数函数"
+            },
+            "refs": {
+              "subject": "SX",
+              "secId": "SX-4-4",
+              "ci": 3,
+              "si": 3,
+              "nodes": [
+                "y=logₐx 定义",
+                "a>1 递增",
+                "0<a<1 递减",
+                "过定点 (1,0)",
+                "定义域 (0,+∞)",
+                "反函数",
+                "关于 y=x 对称"
+              ]
+            }
+          },
+          {
+            "kind": "session_end",
+            "value": {
+              "result": "done",
+              "blockId": "blk_my5kowv2_y918"
+            },
+            "refs": {
+              "subject": "SX"
+            }
+          }
+        ]
+      }
+    },
+    "todayAfter": {
+      "hash": "#today",
+      "progress": {
+        "activity": 7,
+        "objective": 0,
+        "text": "今日进度 7 次学习活动 今日任务 0 / 0 件 · 客观答对 0 题"
+      },
+      "events": 7,
+      "plan": {
+        "items": [
+          {
+            "unitId": "SX-4-4",
+            "taskId": "SX-4-4-read",
+            "title": "读课本 4.4 + 例题，说出定义域与图象要点",
+            "reasonCode": "R3_NEXT_STEP"
+          },
+          {
+            "unitId": "SX-4-4",
+            "taskId": "SX-4-4-drill",
+            "title": "遮答案重做例题 + 基础题 5—8 道",
+            "reasonCode": "R3_NEXT_STEP"
+          }
+        ]
+      },
+      "todayProgressApi": null
+    },
+    "nextDayPreview": {
+      "section": {
+        "state": "在学",
+        "passed": 0,
+        "typePassed": 0,
+        "typeCount": 5
+      },
+      "plan": {
+        "items": [
+          {
+            "unitId": "SX-4-4",
+            "taskId": "SX-4-4-read",
+            "title": "读课本 4.4 + 例题，说出定义域与图象要点",
+            "reasonCode": "R3_NEXT_STEP",
+            "minutes": 10
+          },
+          {
+            "unitId": "SX-4-4",
+            "taskId": "SX-4-4-drill",
+            "title": "遮答案重做例题 + 基础题 5—8 道",
+            "reasonCode": "R3_NEXT_STEP",
+            "minutes": 15
+          }
+        ]
+      },
+      "due": []
+    }
+  },
+  "errors": [],
+  "nextDayPreviewOnly": true,
+  "nextDayConfirmed": false,
+  "nextDayNote": "第 5 步已用选择器注入 2026-12-28 做结构预览，未到真实次日；不得当作已确认的次日真用证据。",
+  "pass": true
+}

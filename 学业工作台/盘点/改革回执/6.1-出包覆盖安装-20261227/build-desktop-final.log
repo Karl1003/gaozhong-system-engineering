@@ -1,0 +1,52 @@
+sanitized files: 10; remaining leaks: 0
+release hygiene | root=网页版 files=1195 size=383.54 MB
+PASS 盘符残留扫描（1195 个文本文件）
+PASS 家目录/用户名扫描
+PASS 临时/备份文件
+PASS 目录黑名单
+PASS 0 字节文件
+PASS 入口文件齐全
+PASS 本地引用无断链（HTML 57 个）
+OK  一源多站网页版已生成：E:\高中系统工程\学业工作台\网页版
+OK  总站=1 · 子站=3（workbench / lab / tools） 文件数=1195  大小=383.5 MB  版本=6.1.0-M5D179
+OK  软件安装入口=已接入（download/守中致通-6.1.0-setup.exe，234.4 MB）
+NOTE 本轮只生成网页版；未生成交接说明或上线包，等用户明确要求。
+NOTE 交付时只上传「网页版」内容或上线包解压后的根目录；不要上传应用、发布或原始产品目录。
+  • electron-builder  version=26.18.0 os=10.0.26300
+  • loaded configuration  file=package.json ("build" field)
+  • executing @electron/rebuild  electronVersion=45.8.2 arch=x64 buildFromSource=false workspaceRoot=E:\高中系统工程\学业工作台\应用\desktop projectDir=./ appDir=./
+  • installing native dependencies  arch=x64
+  • completed installing native dependencies
+  • packaging       platform=win32 arch=x64 electron=45.8.2 appOutDir=D:\Temp\shouzhong-desktop-dist\win-unpacked
+  • using custom unpacked Electron distribution  electronDist=node_modules\electron\dist
+  • copying unpacked Electron  source=E:\高中系统工程\学业工作台\应用\desktop\node_modules\electron\dist destination=D:\Temp\shouzhong-desktop-dist\win-unpacked
+  • searching for node modules  pm=npm searchDir=E:\高中系统工程\学业工作台\应用\desktop
+  • no node modules found in collection, trying next search directory  pm=npm searchDir=E:\高中系统工程\学业工作台\应用\desktop
+  • searching for node modules  pm=traversal searchDir=E:\高中系统工程\学业工作台\应用\desktop
+  • using manual traversal of node_modules to build dependency tree
+  • no node modules found in collection, trying next search directory  pm=traversal searchDir=E:\高中系统工程\学业工作台\应用\desktop
+  • no node modules returned while searching directories  searchDirectories=[""]
+  • updating asar integrity executable resource  executablePath=D:\Temp\shouzhong-desktop-dist\win-unpacked\守中致通.exe
+  • no code signing certificate configured, signing is skipped  path=D:\Temp\shouzhong-desktop-dist\win-unpacked\守中致通.exe
+  • building        target=nsis file=D:\Temp\shouzhong-desktop-dist\守中致通-6.1.0-setup.exe archs=x64 oneClick=false perMachine=false
+  • no code signing certificate configured, signing is skipped  path=D:\Temp\t-dlEbOP\elevate-staging-1\resources\elevate.exe
+  • no code signing certificate configured, signing is skipped  path=D:\Temp\shouzhong-desktop-dist\守中致通-6.1.0-setup.__uninstaller.exe
+  • no code signing certificate configured, signing is skipped  path=D:\Temp\shouzhong-desktop-dist\守中致通-6.1.0-setup.exe
+  • building block map  blockMapFile=D:\Temp\shouzhong-desktop-dist\守中致通-6.1.0-setup.exe.blockmap
+sanitized files: 10; remaining leaks: 0
+release hygiene | root=网页版 files=1195 size=383.70 MB
+PASS 盘符残留扫描（1195 个文本文件）
+PASS 家目录/用户名扫描
+PASS 临时/备份文件
+PASS 目录黑名单
+PASS 0 字节文件
+PASS 入口文件齐全
+PASS 本地引用无断链（HTML 57 个）
+OK  一源多站网页版已生成：E:\高中系统工程\学业工作台\网页版
+OK  总站=1 · 子站=3（workbench / lab / tools） 文件数=1195  大小=383.7 MB  版本=6.1.0-M5D179
+OK  软件安装入口=已接入（download/守中致通-6.1.0-setup.exe，234.6 MB）
+NOTE 本轮只生成网页版；未生成交接说明或上线包，等用户明确要求。
+NOTE 交付时只上传「网页版」内容或上线包解压后的根目录；不要上传应用、发布或原始产品目录。
+OK 桌面版安装包：D:\Temp\shouzhong-desktop-dist\守中致通-6.1.0-setup.exe（234.6 MB，版本 6.1.0-M5D179）
+OK 安装包已归档并可随网页版下载：E:\高中系统工程\学业工作台\发布\桌面安装包\守中致通-6.1.0-setup.exe
+NOTE 安装位置与数据目录均按用户偏好放 D 盘；安装包已内置网页版工作台内容（resources/web）；本脚本不自动安装、不出上线包、不部署。

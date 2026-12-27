@@ -102,6 +102,12 @@ foreach ($sf in $sourceFiles) {
   $dstHash = (Get-FileHash -LiteralPath $dst -Algorithm SHA256).Hash
   if ($srcHash -ne $dstHash) { throw "build/web-runtime 暂存与网页版源不一致：$rel（疑似旧暂存混入）" }
 }
+$stageIconDir = Join-Path $webStage 'assets'
+New-Item -ItemType Directory -Force -Path $stageIconDir | Out-Null
+$iconSrc = Join-Path $appDir 'assets\app-icon.ico'
+if (-not (Test-Path -LiteralPath $iconSrc)) { throw "缺少桌面托盘图标源：$iconSrc" }
+Copy-Item -LiteralPath $iconSrc -Destination (Join-Path $stageIconDir 'app-icon.ico') -Force
+$stageFiles = @(Get-ChildItem -LiteralPath $webStage -Recurse -File -Force)
 $freshnessPath = Join-Path $buildDir 'web-runtime-freshness.json'
 $freshnessRecord = [ordered]@{
   schema = 'desktop-web-runtime-freshness/v1'

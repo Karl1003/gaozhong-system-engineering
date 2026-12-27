@@ -592,6 +592,7 @@ function createTray() {
     tray.on('double-click', () => showMain());
   } catch (err) {
     tray = null;
+    logLine('ERROR', 'tray create failed: ' + String((err && err.message) || err));
   }
 }
 

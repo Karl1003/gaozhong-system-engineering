@@ -423,6 +423,14 @@ try {
     qEv('hit-1', true, '2026-12-20T11:00:00+08:00'),
     qEv('hit-1', false, '2026-12-21T10:00:00+08:00')
   ], 'SX-4-4');
+  const explicitClean = SP.evidenceStats([
+    qEv('ec-1', false, '2026-12-20T10:00:00+08:00'),
+    { id: 'ec-1-retest', kind: 'quiz_attempt', ts: '2026-12-25T10:00:00+08:00', refs: { secId: 'SX-4-4', questionId: 'ec-1' }, value: { correct: true, result: 'correct', mode: 'relearn' } }
+  ], 'SX-4-4');
+  const retryClean = SP.evidenceStats([
+    qEv('rc-1', false, '2026-12-20T10:00:00+08:00'),
+    qEv('rc-1', true, '2026-12-20T11:00:00+08:00')
+  ], 'SX-4-4');
   const p25a = SP.plan(PACK, { events: [], minutes: 25, energy: 'mid', today: '2026-12-27' });
   const p25b = SP.plan(PACK, { events: [], minutes: 25, energy: 'mid', today: '2026-12-27' });
   const p15 = SP.plan(PACK, { events: [], minutes: 15, energy: 'mid', today: '2026-12-27' });
@@ -470,7 +478,7 @@ try {
     passRule: pass20.state === '已过关' && pass20.reasonCode === 'PASS_OBJECTIVE' && pass20.stats.wrong === 0 && pass20.stats.relearnPending === 0 && pass20.passedAt === '2026-12-20' && pass20.evidenceRefs.length === 20 && pass20.evidenceRefs.every((x) => /^ev-obj-/.test(x)),
     relearnRule: relearn5.state === '需回炉' && relearn5.reasonCode === 'KEEP_RELEARN',
     insufficient: oneRight.state === '在学' && oneRight.reasonCode === 'IN_PROGRESS',
-    retryWindow: retryLate.relearnPending === 1 && retryLate.relearnPassed === 0 && explicitRelearn.relearnPending === 0 && explicitRelearn.relearnPassed === 1 && retryHit.relearnPending === 0 && retryHit.relearnPassed === 1,
+    retryWindow: retryLate.relearnPending === 1 && retryLate.relearnPassed === 0 && explicitRelearn.relearnPending === 1 && explicitRelearn.relearnPassed === 0 && retryHit.relearnPending === 1 && retryHit.relearnPassed === 0 && explicitClean.relearnPending === 0 && explicitClean.wrong === 0 && explicitClean.correct === 1 && retryClean.relearnPending === 0 && retryClean.wrong === 0 && retryClean.correct === 1,
     capacity: p25a.items.length === 2 && p25a.capacityMin === 25 && p15.items.length === 1 && p5.items.length === 1 && p5.items[0].reasonCode === 'R5_MIN_LOOP' && plow.items.length === 1 && plow.items[0].reasonCode === 'R5_MIN_LOOP',
     deterministic: JSON.stringify(p25a) === JSON.stringify(p25b) && p25a.items.every((x) => !!x.reasonCode),
     states: pPass.items.length === 1 && pPass.items[0].reasonCode === 'R1_DUE_REVIEW' && pRelearn.items.length === 1 && pRelearn.items[0].reasonCode === 'R2_RELEARN',
@@ -531,7 +539,7 @@ try {
     order: scOrder,
     wired: /WB\.StageConsole/.test(scProgress) && /stage-view/.test(scActions) && /stageView/.test(scStore) && /\[data-wb-module="progress"\] \.pg-console/.test(scCss),
     noNav: !/data-nav="[^"]*stage/.test(hero) && !/rail-main/.test(hero),
-    model: m25.schema === 'workbench/stage-console/v1' && m25.baseline.total === 112 && m25.baseline.learned === 47 && m25.baseline.pct === 42 && m25.branches.length === 3 && m25.branches[0].total === 82 && m25.branches[1].total === 22 && m25.branches[2].total === 8 && m25.examDays === 29 && m25.itemCount === 2 && m25.capacityMin === 25 && m25.finalExam.progress.rows.length === 6,
+    model: m25.schema === 'workbench/stage-console/v1' && m25.baseline.total === 112 && m25.baseline.learned === 47 && m25.baseline.pct === 42 && m25.branches.length === 3 && m25.branches[0].total === 82 && m25.branches[1].total === 22 && m25.branches[2].total === 8 && m25.examDays === SPack.daysUntil(P.window.examDate, '2026-12-27') && m25.itemCount === 2 && m25.capacityMin === 25 && m25.finalExam.progress.rows.length === 6,
     defaults: m25.activeView === 'overview' && mInvalid.activeView === 'overview' && mToday.activeView === 'today' && mToday.dueCount === 2 && mToday.errorCount === 1 && mToday.eventCount === 3,
     heroBase: /data-pg-console/.test(hero) && /data-stage-view="overview"/.test(hero) && /data-branch="sections"/.test(hero) && /data-branch="yuwen"/.test(hero) && /data-branch="yingyu"/.test(hero) && /data-stage-ledger="capacity"/.test(hero) && (hero.match(/data-action="stage-view"/g) || []).length === 5 && /阶段作战台/.test(hero),
     overview: /data-stage-subject="SX"/.test(heroOver) && /data-stage-subject="YY"/.test(heroOver) && /看全科/.test(heroOver) && /六科总览/.test(heroOver),
@@ -607,7 +615,7 @@ try {
   const seChk = {
     files: seMissing.length === 0,
     schema: SE.schema === 'workbench/schedule-engine/v1' && cap15.engineSchema === 'workbench/schedule-engine/v1' && cap15.engineVersion === '1.0.0',
-    cap15OnlyR1: cap15.items.length === 1 && cap15.items[0].reasonCode === 'R1_DUE_REVIEW' && cap15.items.every((x) => x.reasonCode === 'R1_DUE_REVIEW') && cap15.deferred.length === 2 && cap15.deferred.every((x) => x.reason === 'CAPACITY' && x.reasonCode !== 'R1_DUE_REVIEW'),
+    cap15OnlyR1: cap15.items.length === 1 && cap15.items[0].reasonCode === 'R1_DUE_REVIEW' && cap15.items.every((x) => x.reasonCode === 'R1_DUE_REVIEW') && cap15.deferred.length === 2 && cap15.deferred.every((x) => x.reason === 'CAPACITY_FULL' && x.reasonCode !== 'R1_DUE_REVIEW'),
     cap25Two: cap25.items.length === 2 && cap25.items[0].reasonCode === 'R1_DUE_REVIEW' && cap25.items[1].reasonCode === 'R3_NEXT_STEP' && new Set(cap25.items.map((x) => x.taskId)).size === 2,
     deterministic: JSON.stringify(cap15) === JSON.stringify(cap15b) && JSON.stringify({ stage2, masteryU1Not, reviewDue }) === before,
     deferredKeepsMastery: JSON.stringify(masteryU1Not) === '{"U1":{"state":"不会","reasonCode":"EVIDENCE_MISSING","detail":"无客观作答"}}' && cap15.deferred.some((x) => x.taskId === 'U1-read' && x.reasonCode === 'R3_NEXT_STEP'),
@@ -636,7 +644,7 @@ try {
   rvBox.WB = {};
   fixtureRun(rvBox, 'src/review-engine.js');
   const RV = rvBox.WB.ReviewEngine;
-  const rvEv = (day, ok, mode) => ({ id: 'rv-' + day + '-' + (ok ? 'c' : 'w') + '-' + (mode || 'review'), kind: 'quiz_attempt', ts: day + 'T10:00:00+08:00', refs: { unitId: 'U1' }, value: { correct: ok, result: ok ? 'correct' : 'wrong', mode: mode || 'review' } });
+  const rvEv = (day, ok, mode) => ({ id: 'rv-' + day + '-' + (ok ? 'c' : 'w') + '-' + (mode || 'review'), kind: 'quiz_attempt', ts: day + 'T10:00:00+08:00', refs: { unitId: 'U1', questionId: 'rv-q-' + day + '-' + (ok ? 'c' : 'w') + '-' + (mode || 'review') }, value: { correct: ok, result: ok ? 'correct' : 'wrong', mode: mode || 'review' } });
   const mPassed = { U1: { state: '已过关', passedAt: '2026-12-01' } };
   const baseQ = RV.buildQueue({ mastery: mPassed, events: [], today: '2026-12-01' });
   const nextDay = RV.buildQueue({ mastery: mPassed, events: [], today: '2026-12-02' });

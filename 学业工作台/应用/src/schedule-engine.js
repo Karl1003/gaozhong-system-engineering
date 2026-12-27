@@ -226,7 +226,7 @@
         title: it.title,
         minutes: it.minutes,
         reasonCode: it.reasonCode,
-        reason: 'CAPACITY'
+        reason: 'CAPACITY_FULL'
       });
     }
 

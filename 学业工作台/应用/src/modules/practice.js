@@ -171,12 +171,15 @@
     const LS = win.WB && win.WB.LS;
     if (!LS || !LS.events || !LS.events.append) return;
     const rel = item._rel || {};
+    const followLike = st.mode === 'follow' || st.mode === 'review';
+    const metaSec = followLike && st.customMeta ? (st.customMeta.secId || '') : '';
     const refs = {
       questionId: item.id, subject: rel.subject || item.subject || st.subject, source: item.source || st.source || '',
       secId: rel.secId || (st.customMeta && st.customMeta.secId) || '',
       typeId: rel.typeId || '', level: rel.level || '',
       title: item.id, errorTag: ok ? '' : '错因未标'
     };
+    if (followLike) { const uid = rel.secId || metaSec || ''; if (uid) refs.unitId = uid; }
     const selfReported = item.kind === 'example' || item.kind === 'exercise' || item.kind === 'subjective' || (item.kind === 'fill' && isSelfFill(item));
     try { LS.events.append({ kind: 'quiz_attempt', refs: refs, value: { correct: !!ok, result: ok ? 'correct' : 'wrong', mode: st.mode, self: selfReported } }); } catch (e) { /* 记录失败不阻断练习 */ }
   }

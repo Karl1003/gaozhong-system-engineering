@@ -1,0 +1,181 @@
+{
+  "schema": "inbox-manifest/v1",
+  "package": "20261227-主线-BA1收口合并",
+  "title": "BA-1 学习回路 12 缺陷合并＋阶段包 scope/weeks 数据回填",
+  "target": "app",
+  "status": "待验收",
+  "date": "2026-12-27",
+  "manifest_updated": "2026-12-27",
+  "tokens": [
+    "ML-20261227-36"
+  ],
+  "task": "接力-BA1收口合并",
+  "summary": "BA-1 12 项学习回路缺陷合并（stage-pack／review-engine／schedule-engine／stage-console／final-exam／exam-mode／practice），learning-evidence.json 升 1.1.1，data/stage-pack.js 升 2026-12-27.5 并回填四科 scope／必修上 16 篇必背／语文英语题型／198 词／5 周 weeks；主线独立修旧 check-learning 夹具与 F-C 冲突断言，新增 verify-ba1-learning 18/18；check-learning 59/0、check-all 28/0、build-all 16 节点 344 产物幂等 PASS（47820df2a757）、合宪 PASS；stage-pack-lite 7 错 6 警→1 错 2 警（D5 已知）；RC-5 前置 ①②⑤⑥ 齐，④ 确认五步无真用证据、桌面基础未补 → 不出包不覆盖安装不碰 D 盘。",
+  "files": [
+    {
+      "path": "学业工作台/收件箱/20261227-主线-BA1收口合并/交付回执.md",
+      "bytes": 9593,
+      "sha256": "034478b3d7019b3a659fe97d8c316c19ade05da22c612b1d9bf34c476458e9b9"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/BA1-合并/BA1合并复核记录.md",
+      "bytes": 6754,
+      "sha256": "0933b06983dba96363d3c4af945c8ee78d6b821365faf443124487217fcc6762"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/BA1-合并/register_token_36.mjs",
+      "bytes": 2415,
+      "sha256": "752bc68c75d8f3ebecf3c5932a544ad4515b7960506b0f9d4444c9e202c12c5b"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/BA1-合并/release_token_36.mjs",
+      "bytes": 3218,
+      "sha256": "afa2078396a9bbc07e91f416af5119e34b3da0447f9527fba046599122e4c0d5"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/BA1-合并/make_manifest.mjs",
+      "bytes": 3700,
+      "sha256": "66c24d7af98369a9b4387b49dbf06a3dd3ca19f910ad4b3b5d1882eeb163664e"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/BA1-合并/verify-ba1-learning.log",
+      "bytes": 775,
+      "sha256": "6ef88630db6d62594473a73a2f5914e699106a8478fa5a7f5ce26d6be45bd29b"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/BA1-合并/stage-pack-lite.log",
+      "bytes": 533,
+      "sha256": "fd913fc913cb2600a8d52a67966d9be42909de4507ef7419b3d12eae158dc58a"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/BA1-合并/check-learning.log",
+      "bytes": 8832,
+      "sha256": "36365fd259b9eae6d6c8022c6f1c7b90fa186ac28ee71a42a68575330e448363"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/BA1-合并/check-all.log",
+      "bytes": 2824,
+      "sha256": "a4dd752fa4216aae7e5e511eb159f22aa062c8d6ae36a3bc4cf9bf6a7c5c5d55"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/BA1-合并/build-all.log",
+      "bytes": 19839,
+      "sha256": "5b414a3b8b6c31e9006178437a89888bf7ee136743c6f56875c412930789fc52"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/BA1-合并/合宪自检.log",
+      "bytes": 803,
+      "sha256": "f4d3fa3882c6dd265d4c6f95823b4354116dff09b1612d9809c391151e6fd143"
+    },
+    {
+      "path": "学业工作台/应用/src/stage-pack.js",
+      "bytes": 19437,
+      "sha256": "e8638da9a2ad181783a3fa87ee35fa66e73ba81df5185fded5b1f4f92feac410"
+    },
+    {
+      "path": "学业工作台/应用/src/review-engine.js",
+      "bytes": 7114,
+      "sha256": "7e872a994226b7eecffa57e0798975cd95a0930221e325e72b79ef8782c7c88e"
+    },
+    {
+      "path": "学业工作台/应用/src/schedule-engine.js",
+      "bytes": 11684,
+      "sha256": "d790677ff5cb4a806bab744816e2bc49bc83d61a9236d93074de15b5feb1fb5f"
+    },
+    {
+      "path": "学业工作台/应用/src/stage-console.js",
+      "bytes": 20678,
+      "sha256": "af0c5ca85563f5395ba4261d4a52ed0eea4fad42630b86ac16f2747c27401d5f"
+    },
+    {
+      "path": "学业工作台/应用/src/final-exam.js",
+      "bytes": 12604,
+      "sha256": "6bafeb6eab1fe3ce241ec3489a53c20a58dcba999a4b869d81b73e13e8b95c2e"
+    },
+    {
+      "path": "学业工作台/应用/src/exam-mode.js",
+      "bytes": 10199,
+      "sha256": "c131dbec4dc6dc3381a597db6cc00db2e07725535b8be3bba387c7739aca03ee"
+    },
+    {
+      "path": "学业工作台/应用/src/modules/practice.js",
+      "bytes": 45460,
+      "sha256": "a054c43fee7e242fadec6f9ea30a0633015918e9a0f12e3420ff949b0eff7978"
+    },
+    {
+      "path": "学业工作台/应用/data/stage-pack.js",
+      "bytes": 9861,
+      "sha256": "6cad68add91edd4fa820f2f6bce67fc256b5a9704d0fcb00e6b720daa9e19ef3"
+    },
+    {
+      "path": "学业工作台/应用/contracts/learning-evidence.json",
+      "bytes": 57113,
+      "sha256": "a5298fabf6f62aed5934b3a4c711c20d2251d3e38cf58f0c864384f9b53576c9"
+    },
+    {
+      "path": "学业工作台/应用/scripts/check-learning.mjs",
+      "bytes": 65142,
+      "sha256": "4355e290eccb3cfc666a36e04a417e745be8de6a8081b179252bc43a70f7a16d"
+    },
+    {
+      "path": "学业工作台/应用/scripts/verify-ba1-learning.mjs",
+      "bytes": 10948,
+      "sha256": "2ad02342caf95545b6e88826bc0f102c3e5f08732f54d0e19c87f927ba6baa70"
+    },
+    {
+      "path": "学业工作台/应用/index.html",
+      "bytes": 19594,
+      "sha256": "7b4c15d2106e0f04051e2582f60850a42405876027a3978b0e4539ce638a270b"
+    },
+    {
+      "path": "学业工作台/盘点/改革接力台/状态-主线.md",
+      "bytes": 119648,
+      "sha256": "d03f6501aefc51e48202904a17f16869678e993f9e758bb2a93969650b5f15fa"
+    },
+    {
+      "path": "本地AGENTS/现在.md",
+      "bytes": 18398,
+      "sha256": "ff993bbf74d948346dc70c9702fabcbe66f72831dd901d1ea67194cd3e739036"
+    },
+    {
+      "path": "本地AGENTS/决策台账.md",
+      "bytes": 240748,
+      "sha256": "b088a3468e2818080d2d55182465c0177ba0644ed642811ec64ffd8e1d085eae"
+    },
+    {
+      "path": "学业工作台/盘点/四线任务分配体系-20261227.md",
+      "bytes": 30037,
+      "sha256": "91933c1f20c257a8ffee472057e3ab52644f2aa5dba165a1039c924ac1b1e7f9"
+    },
+    {
+      "path": "学业工作台/盘点/新版守中致通-6.1-版本计划-20261227.md",
+      "bytes": 8189,
+      "sha256": "35485129c5d2f8cd93a4a37b9a2c1abb337e42ecfe23b4e054ded0ef19629b52"
+    },
+    {
+      "path": "学业工作台/盘点/改革执行台账-20261224.md",
+      "bytes": 162127,
+      "sha256": "e8f1f1caba6bf398efeff75f28ef388c05ff1346107a6d97a564aae011320a81"
+    },
+    {
+      "path": "学业工作台/更新日志.md",
+      "bytes": 691930,
+      "sha256": "61d9a9334f81e3e6c2e5f6eaa8debcf34d9ad635a5f3d986c4378a8418c526a0"
+    },
+    {
+      "path": "本地AGENTS/工作总线/锁表.md",
+      "bytes": 44023,
+      "sha256": "87f1c9998f2baf6d77f2653e3ed0dbdf57a851cb90d9c389ee0f0b90e4e8db5a"
+    },
+    {
+      "path": "本地AGENTS/工作总线/总控台.md",
+      "bytes": 37521,
+      "sha256": "86fc4dbcda6d6f9d2bd109277ec94b85f5e993bcc741eaa575659400cedc25bd"
+    },
+    {
+      "path": "本地AGENTS/工作总线/流水.jsonl",
+      "bytes": 75874,
+      "sha256": "ef656a2cbd2011d5c4181b4d40239a3a73e621799d3590911e6d2bbb78703d89"
+    }
+  ]
+}

@@ -1,0 +1,945 @@
+{
+  "schema": "workbench/learning-evidence-contract/v1",
+  "contractId": "B-01",
+  "title": "学习证据模型与状态派生契约（自评/客观题/节点/整节/回流/导出）",
+  "version": "1.1.1",
+  "date": "2026-12-27",
+  "status": "merged",
+  "mergeTarget": "学业工作台/应用/contracts/learning-evidence.json",
+  "revision": {
+    "rev": "1.1.1",
+    "issuedAt": "2026-12-27",
+    "previous": "1.1.0（status=merged；Q6=A 已确认，2026-12-24 22:24）",
+    "basis": "用户 2026-12-24 22:18 确认 Q6=A（自评硬规则入契约并硬执行）；接力台「现在这一棒 · 给 B 学习闭环」；A《复核-契约修订-20261224》待办",
+    "confirmedDecisions": { "Q1": "A", "Q2": "A", "Q4": "A", "Q6": "A（2026-12-24 22:18 用户确认）" },
+    "history": [
+      { "rev": "1.0.0-candidate", "token": "T-003", "mergedAt": "2026-12-24 20:57", "sha256": "f70dbf91def0c8b8dbdf4a668d74929dc302a7f9a3ac6c2b90c6bf5bce3b7531" },
+      { "rev": "1.0.0", "token": "T-006", "mergedAt": "2026-12-24 22:20", "sha256": "3bb1c496a0e93aa53c39e6f0a8c782a2d759dca6c03e9631a319b9ecdc9a844a" },
+      { "rev": "1.1.1", "token": "ML-20261227-36", "mergedAt": "2026-12-27 15:21", "note": "BA-1 合并：quiz_attempt 增可选 refs.unitId／reviewId；mode 增 relearn／review；practice 复盘模式补写 unitId" }
+    ],
+    "changes": [
+      "version: 1.1.0 → 1.1.1（BA-1 合并；历史 1.1.0 变更保留于下）",
+      "decisions.Q6: 待确认 → A（自评硬规则入契约并硬执行，2026-12-24 22:18 用户确认）",
+      "待确认段 → q6Confirmed：候选条款改为正式硬规则（self:true 不得 correct:true/result:'correct'；不计 typePassed/整节过关/答对率/错题回炉；可计学习活动；旧 self 记录读时归一化不改 localStorage）",
+      "DR-01、DR-02、DR-06、DR-07：status 由待确认改为 agreed；DR-02 selfWriteIfQ6A/forbiddenIfQ6A → selfWrite/forbidden",
+      "quizAttemptFieldTable.selfIfQ6A → self（status=confirmed）；eventKinds.quiz_attempt.selfProposedIfQ6A → selfWrite",
+      "preface、evidenceClasses.self_report、fixtures.postFixExpectation、acceptanceMapping、openItems.OI-01 同步；questionAdmission 补 gateConsumption 闸门消费说明"
+    ]
+  },
+  "preface": "本契约是 W0 的 B-01 交付（v1.1.0；Q6=A 已确认）：定义事件模型、派生规则、Q4 题目准入状态必填字段表、UI 文案口径、反例与夹具，不改实现代码。Q6=A 已于 2026-12-24 22:18 由用户确认：自评硬规则入契约并硬执行——self:true 不得写 correct:true / result:'correct'；自评不计 typePassed、整节过关、答对率、错题回炉；可计学习活动；旧 self 记录读时归一化，不静默改写用户 localStorage。B-02 起按本契约落地，仍须等 W0 复验通过后启动。",
+  "decisions": {
+    "Q1": {
+      "value": "A",
+      "effect": "当前只做 W0；W0 未通过不启动 W1–W3；本包只交 B-01。"
+    },
+    "Q2": {
+      "value": "A",
+      "positiveSample": {
+        "secId": "SX-4-2",
+        "questionId": "GK2026-SX-06",
+        "typeId": "SX-4-2-T2"
+      },
+      "emptySample": {
+        "secId": "WL-3-1",
+        "types": ["WL-3-1-T1", "WL-3-1-T2", "WL-3-1-T3"],
+        "activeQuestionsUnderQ4": 0
+      }
+    },
+    "Q4": {
+      "value": "A",
+      "effect": "严格 active：挂节题必须 status === 'active' 才可练、才计证据；needs-repair / quarantined / 缺省 status 一律不可练、不计证据。"
+    },
+    "Q6": {
+      "value": "A",
+      "confirmedAt": "2026-12-24 22:18",
+      "effect": "自评硬规则入契约并硬执行：self:true 不得写 correct:true / result:'correct'；自评不计 typePassed、整节过关、答对率、错题回炉；可计学习活动；旧 self 记录读时归一化，不静默改写用户 localStorage。B-02 起落地，仍等 W0 复验通过后启动。"
+    }
+  },
+  "questionAdmission": {
+    "decision": "Q4=A（严格 active）",
+    "addedBy": "B-01 修订（2026-12-24；E W0 首验 §4 条件 3 / E2 A-2-4 / B-2-2）",
+    "purpose": "把 Q4 的三个准入状态词写成必填字段表，供 A-04 输出、B-03/C-01 运行时消费、D-03/D-04 闸门校验共同引用。改前词表只在 decisions.Q4.effect 里提及，无字段、无闸门消费。",
+    "fieldLocation": {
+      "runtimeRead": "应用/data/learning-index-<学科>.js → WB_LEARNING_SHARDS.<学科>.questions[] 每条上的 status 及同族字段（唯一运行时读点）",
+      "relationIndex": "content/learning/question-map.json → entries[] 的 status 及同族字段（build-relations.mjs 同源输出，值必须与分片一致）",
+      "humanSource": "content/learning/ 内由 A-04 定义的源文件（本契约不限定文件名；A-04 负责写入并在 content/README.md 说明）",
+      "appliesTo": "每条进入 shard.questions 的题（所有 source：textbook / textbook-b / guide / gk*-hb 等）；unmapped 未挂节题不要求"
+    },
+    "enum": [
+      "active",
+      "needs-repair",
+      "quarantined"
+    ],
+    "defaultWhenMissing": "非 active：运行时按 DR-04 不计 count、不可练、不计证据；闸门 D-04 对挂节题缺 status 报错（errors+1，exit 1）。未标记不得伪装 active。",
+    "unknownValueRule": "任何不在 enum 内的值（如 'active-ish'、'ACTIVE'、''、null、true、数字、对象）均为非法：运行时按非 active 处理；闸门 D-04 / D-03 报错并输出题 id 与非法值；不得静默忽略或降级为合法状态。",
+    "requiredFieldTable": [
+      {
+        "status": "active",
+        "label": "可学",
+        "meaning": "严格 Q4=A 放行：可读 + 有答案 + 有解析 + 归属正确；可练、可计客观证据。",
+        "required": {
+          "status": "'active'",
+          "statusReason": "非空字符串：放行依据（写明满足四项口径的证据）",
+          "statusUpdatedAt": "YYYY-MM-DD",
+          "statusEvidence": {
+            "readable": true,
+            "hasAnswer": true,
+            "hasSolution": true,
+            "attached": true
+          }
+        },
+        "forbidden": [
+          "statusEvidence 任一键缺失或为 false",
+          "statusReason 为空或仅空白",
+          "同时带非空 statusDefects 或 statusQuarantineRef（与 active 矛盾）"
+        ],
+        "recomputeByGate": [
+          "readable：题库条目 stem 非空；choice/multi 的 options 为 ≥2 个非空项；题干/解析无抽取损伤（数学 < 被吞、截断——由 D-04 抽取完整性断言复算）",
+          "hasAnswer：answer 非空；choice/multi 满足 ^[A-D]+$；fill 有参考答案",
+          "hasSolution：solution 非空；gk 题源（^gk\\d{4}-hb$）必须有解析",
+          "attached：secId 与 typeId 非空；题 id 出现在该题型 questionIds 中；且该题在 shard.questions 中存在"
+        ],
+        "runtimeEffect": "计入 DR-04 的 count/attempted/passed/done/canPractice；可产生 DR-03 节点过关证据。"
+      },
+      {
+        "status": "needs-repair",
+        "label": "待修（不可练）",
+        "meaning": "已知有缺陷、可修待修；保留题源不删；不进入可练列表，不计证据。",
+        "required": {
+          "status": "'needs-repair'",
+          "statusReason": "非空字符串：缺陷摘要",
+          "statusDefects": "非空字符串数组，至少 1 项（推荐值见 defectVocabulary）",
+          "statusUpdatedAt": "YYYY-MM-DD"
+        },
+        "forbidden": [
+          "statusDefects 缺失或为空数组",
+          "statusEvidence 四键全为 true（与 needs-repair 矛盾）"
+        ],
+        "runtimeEffect": "不计入 count；canPractice=false；不计 attempted/passed/done；不计节点证据。"
+      },
+      {
+        "status": "quarantined",
+        "label": "已隔离（不可练）",
+        "meaning": "已隔离：不再作为学习内容呈现；保留历史题源与隔离记录；不可练、不计证据。",
+        "required": {
+          "status": "'quarantined'",
+          "statusReason": "非空字符串：隔离原因",
+          "statusQuarantineRef": "非空字符串：隔离记录引用（路径或条目 id，例 content/quarantine/quiz/summary.json）",
+          "statusUpdatedAt": "YYYY-MM-DD"
+        },
+        "forbidden": [
+          "statusQuarantineRef 缺失或为空",
+          "statusEvidence 四键全为 true（与 quarantined 矛盾）"
+        ],
+        "runtimeEffect": "不计入 count；canPractice=false；不计证据；check-relations 允许隔离并逐条打印（id + status + statusReason）。"
+      }
+    ],
+    "defectVocabulary": {
+      "note": "statusDefects 推荐词（开放词表：允许其他非空字符串，但不得为空数组）",
+      "values": {
+        "extract-damage": "抽取损伤：数学 < 被吞、题干/解析截断等",
+        "missing-answer": "无答案（如 OCR 教材习题）",
+        "missing-solution": "无解析或缺解析",
+        "mis-attached": "错挂/归属待确认",
+        "ocr-unusable": "OCR 文本不可读",
+        "other": "其他（须在 statusReason 说明）"
+      }
+    },
+    "gateAssertions": {
+      "D-03_checkRelations": [
+        "枚举校验：挂节题 status 缺失或不在 enum → FAIL（打印题 id 与值）",
+        "active 必须已挂载且归属一致；active 缺挂载或挂载与 secId/typeId 不一致 → FAIL",
+        "needs-repair / quarantined 允许不挂载/隔离：PASS，并在输出逐条打印 id + status + statusReason",
+        "未知状态不得静默忽略"
+      ],
+      "D-04_validateContent": [
+        "枚举校验：挂节题 status 缺失或不在 enum → errors+1（注入 status:'active-ish' 必须被抓）",
+        "必填字段校验：按 requiredFieldTable 的对应状态逐项检查，缺任一必填字段 → errors+1（输出题 id）",
+        "active 复算校验：statusEvidence 四键必须全为 true，且能由题库源数据复算为真；任一项复算为假 → errors+1（不得自证放行）",
+        "矛盾校验：needs-repair 必须有非空 statusDefects；quarantined 必须有非空 statusQuarantineRef；active 不得携带 defects/quarantineRef → errors+1",
+        "errors>0 → validate-content exit 1"
+      ]
+    },
+    "gateConsumption": "D-03 check-relations 与 D-04 validate-content 按 gateAssertions 读取本必填字段表（status 枚举 + 对应状态必填字段 + active 复算）；D-04 对挂节题缺 status / 非法值 / 必填字段缺项一律 errors+1（exit 1）。在 D-03/D-04 落地前，本表只是口径，不能宣称 Q4=A 已由闸门守住（见 OI-05）。",
+    "currentState": "2026-12-24 实测（E2 A-2-4 / B-2-2 + 本包复核）：2072 道题库条目 0 条带 status；content/learning 四文件无 status 词；check-all 26 项无一读取本契约；注入 status:\"active-ish\" 两闸门均不抓。待 A-04 落字段、D-03/D-04 落闸门用例后闭合。",
+    "examples": {
+      "active": {
+        "id": "GK2026-SX-06",
+        "status": "active",
+        "statusReason": "（示例）A-01 重抽后解析恢复 <、答案 B、归属 SX-4-2-T2",
+        "statusUpdatedAt": "2026-12-24",
+        "statusEvidence": {
+          "readable": true,
+          "hasAnswer": true,
+          "hasSolution": true,
+          "attached": true
+        }
+      },
+      "needs-repair": {
+        "id": "TEXTBOOK-WL-132",
+        "status": "needs-repair",
+        "statusReason": "（示例）OCR 教材题，无答案无解析",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution",
+          "ocr-unusable"
+        ],
+        "statusUpdatedAt": "2026-12-24"
+      },
+      "quarantined": {
+        "id": "<题 id>",
+        "status": "quarantined",
+        "statusReason": "（示例）错挂导引，移出可练面",
+        "statusQuarantineRef": "content/quarantine/quiz/summary.json",
+        "statusUpdatedAt": "2026-12-24"
+      }
+    },
+    "examplesNote": "示例只示意字段形状，不代表真实落盘状态；实际状态由 A-04 按证据写入。"
+  },
+  "quizAttemptFieldTable": {
+    "purpose": "E2 C-5 要求的第 4 步 quiz_attempt 事件必填字段表，供 D-01/D-02/D-05 判据共同引用；Q6=A 已确认（2026-12-24 22:18），self 事件写入形状为正式硬规则（DR-02）。",
+    "envelope": "eventEnvelope 六键齐全：id、ts(ISO)、kind='quiz_attempt'、refs、value、sessionId（缺失由 store.append 补齐）",
+    "fields": {
+      "refs.questionId": "必填，非空题号字符串；缺失则该条不进入任何题/题型/节点/整节派生（DR-01），只计学习活动",
+      "refs.secId": "参与节级派生时必填：非空且与题组关系一致；为空或不一致时该条不进入节级派生",
+      "refs.unitId": "可选：单元级复盘/复测（mode=review 或 relearn）所用单元 id；缺省时读侧可回退 refs.secId",
+      "refs.reviewId": "可选：复盘队列项 id（如有）；不得替代 questionId",
+      "refs.typeId": "参与题型派生时必填：非空且该题在该题型 questionIds 内；为空或不一致时该条不进入题型派生",
+      "refs.subject": "必填：SX|WL|HX|SW|YW|YY|''",
+      "value.mode": "必填，非空字符串（practice 当前模式；复测固定写 relearn，单元复盘写 review）",
+      "value.self": "必填，boolean；true=自评，false=客观；缺失按 false 兼容早期记录（DR-01）"
+    },
+    "objective": {
+      "required": {
+        "value.self": false,
+        "value.correct": "boolean",
+        "value.result": "'correct' | 'wrong'"
+      },
+      "consistency": "correct===true ⇔ result==='correct'；correct===false ⇔ result==='wrong'；两者矛盾即非法。"
+    },
+    "selfLegacyObserved": {
+      "required": {
+        "value.self": true,
+        "value.correct": "boolean（旧写法）",
+        "value.result": "'correct' | 'wrong'（旧写法）"
+      },
+      "normalization": "读时归一化为 self_report（DR-01），不改 localStorage 原文。"
+    },
+    "self": {
+      "status": "confirmed",
+      "confirmedBy": "Q6=A（用户 2026-12-24 22:18 确认；DR-02 硬规则）",
+      "required": {
+        "value.self": true,
+        "value.correct": null,
+        "value.result": "'self'",
+        "value.selfVerdict": "'pass' | 'keep'",
+        "value.mode": "非空字符串"
+      },
+      "forbidden": "self===true 时不得写 correct:true/false 或 result:'correct'/'wrong'（DR-02）。",
+      "legacyRead": "旧 self 记录（self:true 且带 correct/result）读时归一化为 self_report，不改 localStorage 原文（DR-01）。"
+    },
+    "gateUse": "D-01/D-02 断言事件字面量时按本表逐字段核对：进入节/题型派生的 quiz_attempt 缺 questionId、secId、typeId 或与题组不一致即不可作为证据；客观事件 correct 与 result 矛盾即非法；self 事件（self:true）不得计入客观派生（Q6=A 已确认，硬规则）。"
+  },
+  "consumers": {
+    "binding": "C1（B-02/B-03/B-04/B-05/B-06/B-07）、C4（C-02/C-03/C-04）、C6（D-01/D-02）以本契约为准；闸门或实现与契约冲突时，以契约条号登记差异，不静默各说各话。",
+    "packages": {
+      "B-02": "写 quiz_attempt 按 DR-02；读侧按 DR-01/DR-03/DR-04/DR-06/DR-07 排除自评。",
+      "B-03": "节点按 DR-03、题型按 DR-04、整节按 DR-05；节点客观证据经题组关系推导。",
+      "B-04": "文案按 uiCopy；known 不再显示为“过关/掌握”。",
+      "B-05": "今日/学情快照按 DR-08 分开报告学习活动与掌握证据。",
+      "B-06": "导出按 exportContract。",
+      "B-07": "主行动与默认起点以 DR-05 的 sectionState/state 为准。",
+      "C-01": "分片加载后题型/题数按 DR-04，缺失分片不得当成 0 题通过的证据。",
+      "C-02/C-03/C-04": "卡片、0 题禁用、题库跟课练按 DR-04 与 uiCopy。",
+      "A-04": "题目准入按 questionAdmission.requiredFieldTable 输出 status 与同族必填字段（active / needs-repair / quarantined）；未标记或非法值按非 active，不得伪装 active。",
+      "D-01/D-02": "行为夹具逐条对应 counterExamples 与 fixtures.expectedOldFailures。",
+      "D-03": "check-relations 状态化按 questionAdmission.gateAssertions.D-03_checkRelations 消费状态词表：枚举校验、active 必挂载、needs-repair/quarantined 允许隔离并打印、未知状态报错。",
+      "D-04": "validate-content 按 questionAdmission.gateAssertions.D-04_validateContent 消费状态词表与必填字段表：注入 active-ish 必被拒；active 必填字段缺项或与题库源数据复算不符必报错。"
+    },
+    "nonGoals": [
+      "不改实现代码；不改 content/；不改闸门。",
+      "不改用户数据，不静默改写用户 localStorage；旧 self 记录读时归一化。",
+      "不引入无法机检的新概念；不造答案、不改题库。"
+    ]
+  },
+  "evidenceBasis": [
+    {
+      "file": "学业工作台/应用/src/learning-store.js",
+      "lines": "4-17,132-174,281-291",
+      "fact": "学习键 sz-learn-*；KINDS 15 种；append 校验 kind、补齐 id/ts/refs/value/sessionId、上限 6000；exportAll 返回 schema=workbench/learning-export/v1。"
+    },
+    {
+      "file": "学业工作台/应用/src/modules/practice.js",
+      "lines": "169-197,244-251,277-285,625-634",
+      "fact": "logAttempt 现写 value={correct:!!ok,result:ok?'correct':'wrong',mode,self}；self 来源为 example/exercise/subjective 及 isSelfFill(fill)；点“会了”走 markDone→logAttempt；界面提示“已记为会做/还需巩固”。"
+    },
+    {
+      "file": "学业工作台/应用/src/learning-selectors.js",
+      "lines": "77-116,172-225,246-282,291-336",
+      "fact": "deriveIndex 的 quizLatest 不看 self；nodeStateFor 中 known 直接判过关，题目证据只读 refs.nodeId（practice 从不写 nodeId）；sectionSummary 的题型 passed 不看 self、不看 status，done=passed>0；整节已过关=passed===nodes.length；readErrors 把 self:true 的 wrong 当错题；只有 subjectState 支持 _ctx，sectionState 只调 gather(opts)。"
+    },
+    {
+      "file": "学业工作台/应用/src/learning-metrics.js",
+      "lines": "114-135",
+      "fact": "attempts 只按 value.correct 判 ok，不看 self；wrongQ 含自评标错的题；retry48 的 hit 只要求 48 小时内后续有任意 attempt，不要求客观答对且不排除 self。"
+    },
+    {
+      "file": "学业工作台/应用/src/learning-session.js",
+      "lines": "54,63,84,142,146-158,199-203",
+      "fact": "session/block/step/node 事件写入形状；nodeCheck 写 block_step{nodeId,state}；finishBlock 写 preview_done/lesson_close/block_end/session_end。"
+    },
+    {
+      "file": "学业工作台/应用/src/modules/lesson.js",
+      "lines": "6,20,72-80,94-101,111-117",
+      "fact": "节点 known 标签写“过关”；第 80 行脚注又说“过关需要以后有题目证据”；收口按 known 计“过关节点”；0 题题型不给禁用态。"
+    },
+    {
+      "file": "学业工作台/应用/src/modules/progress.js",
+      "lines": "58-119",
+      "fact": "buildSnapshot 只读旧键 tasks/plan/notes/review/recite，不读 sz-learn-events-v1 / sz-learn-blocks-v1。"
+    },
+    {
+      "file": "学业工作台/应用/data/learning-index-SX.js ; learning-index-WL.js ; data/map.js",
+      "lines": "SX-4-2 / WL-3-1",
+      "fact": "SX-4-2 共 7 节点 4 题型（T1 6 题 / T2 4 题 / T3 12 题 / T4 1 题），GK2026-SX-06 属 SX-4-2-T2；WL-3-1 共 6 节点 3 题型（T1 1 题 / T2 0 题 / T3 4 题）。"
+    },
+    {
+      "file": "学业工作台/应用/docs/学习运行总架构.md",
+      "lines": "140-182,266-274,490-503",
+      "fact": "架构文档已确立 append-only、自评“会了”只算弱证据、诚实规则、状态枚举；文档示例里的 schema 字段与 ms 时间戳与现行存储形状不一致，以本契约 eventEnvelope 为准。"
+    }
+  ],
+  "q6Confirmed": {
+    "decision": "Q6 = 自评硬规则是否入契约并硬执行？",
+    "value": "A",
+    "confirmedAt": "2026-12-24 22:18",
+    "confirmedBy": "用户（已记入改革执行台账 Q1–Q6 确认栏）",
+    "summary": "自评硬规则入契约并硬执行。",
+    "hardRules": [
+      "self:true 不得写 correct:true / result:'correct'（也不得写 correct:false / result:'wrong'）；自评写入 value={correct:null,result:'self',selfVerdict:'pass'|'keep',mode,self:true}（DR-02）。",
+      "自评不计 typePassed、整节过关、答对率、错题回炉；可计学习活动（DR-03/DR-04/DR-05/DR-06/DR-07/DR-08）。",
+      "旧 self 记录（self:true 且带 correct/result）读时归一化为 self_report：既不算客观对，也不算客观错；不静默改写用户 localStorage。"
+    ],
+    "scope": {
+      "notCounted": ["typePassed", "整节已过关", "答对率（DR-07 attempts 池）", "错题回流 errorQueue（DR-06）", "retry48 错题回炉（DR-07）"],
+      "counted": ["学习活动计数与今日/学情“学习活动 N 次”栏（DR-08）", "self_report 属 weak_evidence，可影响卡片盒队列与弱状态，永不计掌握证据"],
+      "readNormalization": "旧 self 记录读侧归一化；不迁移、不删除、不改写 localStorage 事件原文。"
+    },
+    "effective": "B-02 起按本契约落地；仍须等 W0 复验通过后启动（B-02 及之后写实现包）。",
+    "supersedes": "1.0.0 的待确认候选段（已随本修订作废）"
+  },
+  "storage": {
+    "eventLogKey": "sz-learn-events-v1",
+    "blocksKey": "sz-learn-blocks-v1",
+    "sessionKey": "sz-learn-session-v1",
+    "prefsKey": "sz-learn-prefs-v1",
+    "projectionKey": "sz-learn-projection-v1",
+    "corruptKey": "sz-learn-corrupt-v1",
+    "metricsKey": "sz-learn-metrics-v1",
+    "appendOnly": true,
+    "maxEvents": 6000,
+    "maxBlocks": 240,
+    "unknownKind": "throw Error('未知学习事件：' + kind)",
+    "legacyKeysReadOnly": [
+      "xy-v2-card-review-v1",
+      "xy-v2-tasks-v1",
+      "wb-recite-v1",
+      "wb-quick-notes-v1",
+      "wb-day-plan-v1"
+    ],
+    "localStoragePolicy": "只读归一化旧记录，不静默改写用户 localStorage；任何迁移必须显式、可回滚、不删旧键。",
+    "metricsSamplesAreNotEvidence": "sz-learn-metrics-v1 的 samples（orient/start_clicks/decisions/prep_open/restore/perf）是体验埋点，不是学习证据，不参与掌握派生。"
+  },
+  "eventEnvelope": {
+    "shape": {
+      "id": "string，默认 evt_<毫秒>_<序号>",
+      "ts": "ISO 8601 字符串（写入方必须写 ISO）；读取方必须同时接受 ISO 字符串与 epoch 毫秒；ts 缺失或非法的事件不进入任何时间窗指标",
+      "kind": "枚举，必须属于 eventKinds 的 15 种之一",
+      "refs": "object；常用键：subject, secId, nodeId, typeId, questionId, cardId, blockId, tplId, taskId, planId, title, source, level, errorTag, reciteKey；允许携带 targetRefs 快照的额外键，读取方忽略未知键",
+      "value": "JSON 值或 null；各 kind 的形状见 eventKinds",
+      "sessionId": "string；无会话时为 ''"
+    },
+    "idRules": {
+      "secId": "^[A-Z]{2}-\\d+-\\d+$ 例：SX-4-2",
+      "typeId": "^[A-Z]{2}-\\d+-\\d+-T\\d+$ 例：WL-3-1-T2",
+      "questionId": "题源题号字符串，例：GK2026-SX-06 / TEXTBOOK-WL-132",
+      "subject": "SX|WL|HX|SW|YW|YY|ALL|''"
+    },
+    "docDrift": "docs/学习运行总架构.md §4.2 示例含顶层 schema 且 ts 为毫秒；现行 append 不存顶层 schema、ts 为 ISO 字符串。本契约按现行实现定义信封，文档示例视为示意；如需对齐由文档线另行修。"
+  },
+  "eventKinds": [
+    {
+      "kind": "session_start",
+      "class": "activity",
+      "writer": "src/learning-session.js:54",
+      "refs": { "required": ["subject"], "optional": [] },
+      "value": { "mode": "preview|review|self|lesson|practice|recite|prep|exam" },
+      "notes": "仅当本地没有会话时创建新会话并写一条。"
+    },
+    {
+      "kind": "session_end",
+      "class": "activity",
+      "writer": "src/learning-session.js:203",
+      "refs": { "required": ["subject"], "optional": [] },
+      "value": { "result": "done|partial|stuck|skipped", "blockId": "string" }
+    },
+    {
+      "kind": "block_start",
+      "class": "activity",
+      "writer": "src/learning-session.js:63,84",
+      "refs": { "required": [], "optional": ["subject", "secId", "nodeId", "typeId", "cardId", "cardIds", "taskId", "planId", "title", "ci", "si", "low", "exam"] },
+      "value": { "start": { "kind": "block kind", "title": "string", "minutes": "number", "steps": "number", "sourceId": "string" }, "resume": { "kind": "block kind", "title": "string", "resumed": true } }
+    },
+    {
+      "kind": "block_step",
+      "class": "activity|state_mark",
+      "writer": "src/learning-session.js:142,156（ls-node 经 actions.js:429 nodeCheck）",
+      "refs": { "required": [], "optional": ["targetRefs", "nodeId", "blockId"] },
+      "value": {
+        "stepChanged": { "step": "int", "stepId": "string", "stepTitle": "string", "action": "step" },
+        "nodeMark": { "step": 1, "nodeId": "string", "state": "seen|fuzzy|known|stuck" }
+      },
+      "notes": "nodeMark 是学生自报的节点状态（弱证据）：known 只能到“待验证”，永不当“过关”。"
+    },
+    {
+      "kind": "block_end",
+      "class": "activity",
+      "writer": "src/learning-session.js:201",
+      "refs": { "required": [], "optional": ["targetRefs"] },
+      "value": { "result": "done|partial|stuck|skipped", "note": "string", "minutes": "number", "kind": "string", "title": "string" }
+    },
+    {
+      "kind": "card_recall",
+      "class": "activity|weak_evidence",
+      "writer": "src/learning-session.js:166 ; src/actions.js:888",
+      "refs": { "required": ["cardId"], "optional": ["nodeId", "secId", "subject"] },
+      "value": { "result": "remembered|fuzzy|forgot|known|stuck" },
+      "notes": "只作弱证据与卡片盒队列依据；永不让节点或整节“过关”。"
+    },
+    {
+      "kind": "quiz_attempt",
+      "class": "evidence",
+      "writer": "src/modules/practice.js:169-182",
+      "refs": { "required": ["questionId"], "optional": ["subject", "source", "secId", "unitId", "reviewId", "typeId", "level", "title", "errorTag"] },
+      "value": {
+        "objectiveObserved": { "correct": "boolean", "result": "correct|wrong", "mode": "string（practice|review|relearn 等）", "self": false },
+        "selfLegacyObserved": { "correct": "boolean", "result": "correct|wrong", "mode": "string", "self": true },
+        "selfWrite": { "correct": null, "result": "self", "selfVerdict": "pass|keep", "mode": "string", "self": true }
+      },
+      "notes": "只有非 self 且 questionId 非空的 attempt 才是客观答题证据；selfLegacyObserved 读时归一化为自评活动；selfWrite 为 Q6=A 确认后的正式自评写入形状（DR-02）。复盘/复测事件须带 questionId（匿名复测不计入队列）；单元级复盘可带 refs.unitId（真机 follow/review 模式由 practice.js 写入 secId/unitId 桥接）。"
+    },
+    {
+      "kind": "quiz_error_tag",
+      "class": "activity|annotation",
+      "writer": "src/modules/practice.js:184-191",
+      "refs": { "required": ["questionId"], "optional": [] },
+      "value": { "tag": "概念|运算|审题|方法|错因未标|其他字符串" },
+      "notes": "只给题贴错因标签，本身不制造“错题”身份。"
+    },
+    {
+      "kind": "note",
+      "class": "activity",
+      "writer": "src/learning-session.js:215",
+      "refs": { "required": ["subject"], "optional": ["secId", "questionId", "source"] },
+      "value": { "text": "string<=1000", "subject": "string" }
+    },
+    {
+      "kind": "lab_seen",
+      "class": "activity",
+      "writer": null,
+      "refs": { "required": [], "optional": ["labId"] },
+      "value": {},
+      "notes": "存储白名单已保留，当前无写入方；不得据此造实验证据。"
+    },
+    {
+      "kind": "lab_done",
+      "class": "activity",
+      "writer": null,
+      "refs": { "required": [], "optional": ["labId"] },
+      "value": {},
+      "notes": "存储白名单已保留，当前无写入方；不得据此造实验证据。"
+    },
+    {
+      "kind": "recite_done",
+      "class": "activity",
+      "writer": "src/store.js:69",
+      "refs": { "required": ["subject", "sec", "title", "reciteKey"], "optional": [] },
+      "value": { "n": "int", "days": "int", "due": "YYYY-MM-DD" }
+    },
+    {
+      "kind": "template_check",
+      "class": "activity",
+      "writer": "src/actions.js:1136,1144",
+      "refs": { "required": ["tplId", "subject"], "optional": [] },
+      "value": { "check": { "index": "int", "done": true }, "reset": { "reset": true } }
+    },
+    {
+      "kind": "preview_done",
+      "class": "activity",
+      "writer": "src/learning-session.js:199",
+      "refs": { "required": [], "optional": ["targetRefs"] },
+      "value": { "result": "done|partial|stuck|skipped", "note": "string" }
+    },
+    {
+      "kind": "lesson_close",
+      "class": "activity",
+      "writer": "src/learning-session.js:200",
+      "refs": { "required": [], "optional": ["targetRefs"] },
+      "value": { "result": "done|partial|stuck|skipped", "note": "string" }
+    }
+  ],
+  "evidenceClasses": {
+    "objective_attempt": "quiz_attempt 且 value.self !== true 且 refs.questionId 非空。唯一可产生“答对/答错/掌握”的答题证据。",
+    "self_report": "quiz_attempt 且 value.self === true（含旧写法 correct/result）。只算学习活动；Q6=A 已确认：永不计答对/答错/typePassed/整节/答对率/回炉。",
+    "state_mark": "block_step 且 value.nodeId 非空。学生自报节点状态；known 最多到“待验证”。",
+    "weak_evidence": "card_recall 与 self_report。可影响卡片盒队列与弱状态（见过/会一点/待复习），永不计掌握证据。",
+    "activity": "其余事件（会话、块、步骤、速记、错因标签、背诵、模板、预习/课节收口、lab_*）。只计学习活动，不计掌握。",
+    "mastery_evidence": "objective_attempt 且客观答对的题（按 questionId 去重）。"
+  },
+  "derivationRules": [
+    {
+      "id": "DR-01",
+      "name": "答题事件分类与旧记录归一化",
+      "status": "agreed",
+      "q6Dependent": true,
+      "definition": {
+        "isSelfAttempt": "ev.kind === 'quiz_attempt' && ev.value && ev.value.self === true",
+        "isObjectiveAttempt": "ev.kind === 'quiz_attempt' && !!ev.refs.questionId && !isSelfAttempt(ev)",
+        "objectiveCorrect": "isObjectiveAttempt(ev) && (ev.value.correct === true || ev.value.result === 'correct')",
+        "objectiveWrong": "isObjectiveAttempt(ev) && (ev.value.correct === false || ev.value.result === 'wrong')",
+        "legacySelf": "isSelfAttempt(ev) && (ev.value.correct === true || ev.value.result === 'correct' || ev.value.correct === false || ev.value.result === 'wrong')"
+      },
+      "rules": [
+        "self 缺失（undefined）按客观题处理，兼容早期记录与测试夹具。",
+        "旧 self 记录（self:true 且带 correct/result）读时归一化为 self_report：既不算客观对，也不算客观错；不静默改写 localStorage。",
+        "自评只进入学习活动计数，永不进入 objectiveCorrect / objectiveWrong。"
+      ],
+      "currentImplementation": "src/modules/practice.js:180-181 写 self 为 correct/result；src/learning-selectors.js:178-179,219,266 与 src/learning-metrics.js:114-116 不看 self。"
+    },
+    {
+      "id": "DR-02",
+      "name": "quiz_attempt 写入形状",
+      "status": "agreed",
+      "q6Dependent": true,
+      "objectiveWrite": {
+        "correct": "boolean",
+        "result": "correct|wrong",
+        "mode": "string",
+        "self": false
+      },
+      "selfWrite": {
+        "correct": null,
+        "result": "self",
+        "selfVerdict": "pass|keep",
+        "mode": "string",
+        "self": true
+      },
+      "forbidden": "self === true 时不得写 correct:true / result:'correct' / correct:false / result:'wrong'。",
+      "preserve": "自评记录不得删除；自评不被伪装成客观题。",
+      "currentImplementation": "src/modules/practice.js:181 写 {correct:!!ok,result:ok?'correct':'wrong',mode,self}。"
+    },
+    {
+      "id": "DR-03",
+      "name": "节点状态派生：known≠过关，过关要有客观题证据",
+      "status": "agreed",
+      "q6Dependent": true,
+      "inputs": {
+        "stepMark": "最近的 block_step，满足 refs.nodeId === nodeId 且 value.state ∈ seen|fuzzy|known|stuck",
+        "linkedQuestions": "本节题型中 type.nodeIds 包含该 nodeId 的所有题型下的题目，且（Q4=A 严格 active）question.status === 'active'",
+        "objectiveAttempts": "linkedQuestions 上的 objectiveAttempt（按 DR-01）",
+        "latestObjectivePerQuestion": "每个 questionId 取 ts 最大的 objectiveAttempt",
+        "cardRecall": "最近 card_recall，满足 refs.nodeId === nodeId"
+      },
+      "stateOrder": [
+        { "state": "未学", "label": "未学", "when": "无 stepMark、无 objectiveAttempt、无 cardRecall、无 selfAttempt" },
+        { "state": "待复习", "label": "待复习", "when": "所有 latestObjective 中 ts 最大者为 objectiveWrong，或 stepMark.state === 'stuck'，或最近 cardRecall.result === 'forgot'" },
+        { "state": "过关", "label": "过关", "when": "latestObjective 非空且为 objectiveCorrect（该题最近一次客观作答答对，且没有被更晚的客观错/卡住覆盖）" },
+        { "state": "待验证", "label": "待验证", "when": "stepMark.state === 'known' 且无 objectiveCorrect" },
+        { "state": "会一点", "label": "会一点", "when": "stepMark.state === 'fuzzy' 或最近 cardRecall.result === 'fuzzy'" },
+        { "state": "见过", "label": "见过", "when": "stepMark.state === 'seen'，或最近 cardRecall.result 为 remembered/known，或仅有 selfAttempt" }
+      ],
+      "prohibitions": [
+        "block_step known 永远不能直接产生“过关”。",
+        "self:true 的 quiz_attempt 永远不能产生“过关”。",
+        "card_recall 永远不能单独产生“过关”。",
+        "过关必须能追溯到至少一个 objectiveCorrect 的 questionId（证据可追溯）。"
+      ],
+      "nodeOutput": {
+        "id": "节点 id（nd.k）",
+        "title": "nd.k",
+        "note": "nd.v",
+        "state": "未学|见过|会一点|待验证|待复习|过关",
+        "label": "同 state 的中文标签",
+        "evidence": "number，证据条数（stepMark+objectiveAttempts+cardRecall+selfAttempts）",
+        "evidenceDetail": { "objectiveCorrect": "number", "objectiveWrong": "number", "selfAttempts": "number", "cardRecalls": "number", "stepMark": "string" }
+      },
+      "currentImplementation": "src/learning-selectors.js:172-188：known→过关；题目证据只查 idx.nodeQuiz[nodeId]（practice 不写 refs.nodeId，实际永远为空）；未用题组 nodeIds 关系。"
+    },
+    {
+      "id": "DR-04",
+      "name": "题型状态派生：严格 active、自评不计、0 题不可过关",
+      "status": "agreed",
+      "q6Dependent": true,
+      "activeQuestion": "shard.questions 中该题 status === 'active' 且带齐 questionAdmission.requiredFieldTable 的 active 必填字段（statusReason、statusUpdatedAt、statusEvidence 四键全 true）；status 缺失或不在 active|needs-repair|quarantined 内一律非 active（不得静默放行）。",
+      "admissionSchema": "questionAdmission.requiredFieldTable",
+      "typeFields": {
+        "count": "该题型下 active 题目数",
+        "attempted": "active 题目中有 latestObjectiveAttempt 的题数",
+        "passed": "active 题目中 latestObjectiveAttempt 为 objectiveCorrect 的题数",
+        "wrong": "active 题目中 latestObjectiveAttempt 为 objectiveWrong 的题数",
+        "done": "count > 0 && passed > 0",
+        "canPractice": "count > 0",
+        "label": "count === 0 时为“暂无可用题（不可过关）”"
+      },
+      "sectionAggregates": {
+        "typeCount": "本节题型总数（结构计数，含 0 题题型）",
+        "typePassed": "done === true 的题型数（0 题题型永不计入）",
+        "typesWithQuestions": "count > 0 的题型数"
+      },
+      "prohibitions": [
+        "0 题题型 done 必须为 false；canPractice 必须为 false；不得显示可点的“练这个题型”。",
+        "self 尝试不计 attempted/passed/wrong/done。",
+        "非 active 题不得作为可练题或过关证据。"
+      ],
+      "currentImplementation": "src/learning-selectors.js:211-224：题目池用 t.questionIds 全量，不看 status、不看 self；done=passed>0；未输出 canPractice。"
+    },
+    {
+      "id": "DR-05",
+      "name": "整节状态派生：已过关看证据",
+      "status": "agreed",
+      "q6Dependent": true,
+      "states": ["未学", "在学", "待巩固", "已过关"],
+      "rules": [
+        "未学：无任何 refs.secId 事件，且所有节点为未学，且无题型证据。",
+        "在学：有 active/paused 块指向本节；或仅有活动/自评证据，尚无客观进展。",
+        "待巩固：有客观进展（typePassed > 0 或客观过关节点数 >= ceil(nodeCount * 0.6)）但未达已过关。",
+        "已过关（全部满足）：nodeCount > 0；所有节点 state === '过关'；typesWithQuestions > 0；所有 count > 0 的题型 done === true；本节至少 1 条 objectiveCorrect。"
+      ],
+      "exposedFields": {
+        "state": "未学|在学|待巩固|已过关",
+        "label": "同 state",
+        "nodeSelfMarked": "有 stepMark 或 selfAttempt 的节点数（自评口径）",
+        "nodePassed": "state === '过关' 的节点数（= 兼容字段 passed，掌握口径，绝不含自评）",
+        "passed": "alias of nodePassed",
+        "typePassed": "见 DR-04",
+        "typeCount": "见 DR-04",
+        "activityCount": "本节活动事件条数（含自评）",
+        "objectiveCorrectCount": "本节 objectiveCorrect 条数"
+      },
+      "prohibitions": [
+        "6 节点全部 known、不点卡不做题时：nodeSelfMarked=6、nodePassed=0、typePassed=0、state≠已过关。",
+        "0 个 active 题的节永远不能“已过关”。",
+        "自评答对不能推进已过关。"
+      ],
+      "currentImplementation": "src/learning-selectors.js:189-225：passed 统计 state==='过关'（known 会变过关）；passed===nodes.length 即已过关；无 nodeSelfMarked/activityCount/objectiveCorrectCount。"
+    },
+    {
+      "id": "DR-06",
+      "name": "错题回流队列（errorQueue）",
+      "status": "agreed",
+      "q6Dependent": true,
+      "rules": [
+        "题目进入 errorQueue 当且仅当该 questionId 的 latestObjectiveAttempt（按 DR-01，忽略 self）为 objectiveWrong。",
+        "之后出现 objectiveCorrect 即离开队列；self 尝试既不加入也不清除错题身份。",
+        "quiz_error_tag 只提供错因标签（默认“错因未标”），不单独制造错题。"
+      ],
+      "currentImplementation": "src/learning-selectors.js:246-282：latest[qid] 取所有 quiz_attempt（含 self），wrong 判定包含 self wrong。"
+    },
+    {
+      "id": "DR-07",
+      "name": "指标口径：答对率与错题回炉（retry48）",
+      "status": "agreed",
+      "q6Dependent": true,
+      "rules": [
+        "attempts 池只含 objectiveAttempt（self 全部排除）。",
+        "答对率 = objectiveCorrect 次数 ÷ objectiveAttempt 次数；分母为 0 显示“暂无样本”，不得显示 0% 或 100%。",
+        "retry48：wrongQ = 有至少 1 次 objectiveWrong 的 questionId；firstWrong = 该题最早 objectiveWrong；hit 当且仅当存在 objectiveCorrect 且 firstWrong.t < t <= firstWrong.t + 48h。",
+        "self 尝试不计答对率、不计 wrongQ、不计 hit，也不计入“再次答对”。"
+      ],
+      "currentImplementation": "src/learning-metrics.js:114-135：attempts 按 value.correct 判 ok（不看 self）；retry48 的 hit 只要 48h 内有任意 attempt；报告尚未列答对率行，本条给出未来展示的统一公式。"
+    },
+    {
+      "id": "DR-08",
+      "name": "学习活动 vs 掌握证据（今日/学情口径）",
+      "status": "agreed",
+      "q6Dependent": true,
+      "rules": [
+        "学习活动：activity 类事件计数（含自评、卡片回忆、速记、块收口等）。",
+        "掌握证据：objectiveCorrect 的 distinct questionId 数（不含自评）。",
+        "今日/学情必须同时、分栏报告“学习活动 N 次”与“客观答对 M 题”，不得合并成一个“掌握/完成率”数字。",
+        "旧 tasks 仍兼容展示；无数据时显示 0，不造数。"
+      ],
+      "currentImplementation": "src/modules/progress.js:58-119 buildSnapshot 不读学习事件/块；src/app.js progress() 只统计 tasks；src/today-start.js:205 只显示旧 tasks。"
+    },
+    {
+      "id": "DR-09",
+      "name": "查询双入口：opts 与 ctx 等价",
+      "status": "agreed",
+      "q6Dependent": false,
+      "rules": [
+        "WB.LS.query.* 与 WB.LearningSelectors.* 的派生函数必须同时接受两种入口：(a) opts 原始输入对象 {store?, map?, events?, blocks?, prefs?, now?, shards?, cards?, labs?, tasks?, plan?, review?, recite?, notes?, active? ...}；(b) ctx 上下文对象（gather(opts) 的返回值），可直接作为 opts 传入，或以 {_ctx: ctx} / {_ctx: ctx, _idx: idx} 传入。",
+        "同一数据下两种入口返回结果深度相等。",
+        "传入了 ctx/opts 时不得回退读 localStorage、root.WB_MAP 或其他全局态；派生函数为纯函数，不写存储。"
+      ],
+      "currentImplementation": "src/learning-selectors.js:292 subjectState 支持 _ctx；320-321 sectionState 只调 gather(opts)，{_ctx} 会回退到空全局态返回 null；dueQueue/errorQueue/prepPack/nextActions/overview/summary 通过 gather(opts) 支持 ctx 字段直传但不识别 _ctx。"
+    },
+    {
+      "id": "DR-10",
+      "name": "导出契约（learning-export/v1）",
+      "status": "agreed",
+      "q6Dependent": false,
+      "shape": {
+        "schema": "workbench/learning-export/v1",
+        "exportedAt": "ISO 8601 字符串",
+        "prefs": "readPrefs() 结果",
+        "session": "当前会话或 null",
+        "blocks": "全部块（含 active/paused）",
+        "events": "完整事件流水（与 sz-learn-events-v1 一致，不超过 MAX_EVENTS）",
+        "projection": "投影缓存或 null"
+      },
+      "rules": [
+        "导出为纯读：不得写入或清空 localStorage，不得改写事件。",
+        "只导出学习运行层自有数据与上述旧键只读快照所需字段，不带入无关本机键或隐私信息。",
+        "B-06 将 exportAll() 接入导出/复制/离线报告；exportAll() 保持单一来源，视图层不自行拼装事件。",
+        "导出内 events 每条必须符合 eventEnvelope；条数与 events.length 一致。"
+      ],
+      "currentImplementation": "src/learning-store.js:281-291 exportAll 已按该形状返回；当前无 UI 调用者（B-06 负责接入）。"
+    },
+    {
+      "id": "DR-11",
+      "name": "事件流水 append-only 与信封不变量",
+      "status": "agreed",
+      "q6Dependent": false,
+      "rules": [
+        "append 校验 kind 必须属于 eventKinds，否则抛错“未知学习事件：<kind>”。",
+        "append 补齐 id、ISO ts、refs 默认 {}、value 默认 null、sessionId 取当前会话或 ''；返回已存事件。",
+        "既有事件不可修改；超过 6000 条从最旧裁剪；每次 append 更新投影缓存并派发 wb:learning-change。",
+        "readEvents 过滤非对象或无 kind 的条目；JSON 损坏时备份到 sz-learn-corrupt-v1 并回退空数组。"
+      ],
+      "currentImplementation": "src/learning-store.js:132-174 与契约一致。"
+    }
+  ],
+  "sampleBindings": {
+    "positive": {
+      "secId": "SX-4-2",
+      "title": "4.2 指数函数",
+      "nodes": ["定义 y=aˣ", "a>1 递增", "0<a<1 递减", "过定点 (0,1)", "值域 (0,+∞)", "指数爆炸", "中间量 1 比较"],
+      "types": [
+        { "id": "SX-4-2-T1", "name": "指数函数定义与解析式", "questions": 6, "nodeIds": ["定义 y=aˣ", "过定点 (0,1)"] },
+        { "id": "SX-4-2-T2", "name": "定义域值域与图象性质", "questions": 4, "nodeIds": ["定义 y=aˣ", "a>1 递增", "0<a<1 递减", "过定点 (0,1)", "值域 (0,+∞)"] },
+        { "id": "SX-4-2-T3", "name": "比较大小与解指数方程不等式", "questions": 12, "nodeIds": ["a>1 递增", "0<a<1 递减", "中间量 1 比较"] },
+        { "id": "SX-4-2-T4", "name": "指数增长与实际应用", "questions": 1, "nodeIds": ["指数爆炸", "定义 y=aˣ"] }
+      ],
+      "question": { "id": "GK2026-SX-06", "typeId": "SX-4-2-T2", "statusFixture": "active" }
+    },
+    "empty": {
+      "secId": "WL-3-1",
+      "title": "1 重力与弹力",
+      "nodes": ["接触力", "重力", "重心", "弹力", "胡克定律", "易错"],
+      "types": [
+        { "id": "WL-3-1-T1", "name": "力与重力、重心", "questions": 1, "questionIds": ["TEXTBOOK-WL-132"], "nodeIds": ["重力", "重心"] },
+        { "id": "WL-3-1-T2", "name": "弹力与胡克定律", "questions": 0, "questionIds": [], "nodeIds": ["弹力", "胡克定律"] },
+        { "id": "WL-3-1-T3", "name": "受力分析与微小形变", "questions": 4, "questionIds": ["TEXTBOOK-WL-130", "TEXTBOOK-WL-131", "TEXTBOOK-WL-133", "TEXTBOOK-WL-134"], "nodeIds": ["接触力", "易错"] }
+      ],
+      "underQ4Active": "5 道题均 OCR 无答案 → 0 道 active；typeCount 仍为 3，typePassed=0，全部题型 count=0、canPractice=false。"
+    }
+  },
+  "uiCopy": {
+    "nodeStateLabels": {
+      "未学": "未学",
+      "见过": "见过",
+      "会一点": "会一点",
+      "待验证": "待验证（自评会了，未验证）",
+      "待复习": "待复习",
+      "过关": "过关"
+    },
+    "nodeButtons": {
+      "seen": "见过",
+      "fuzzy": "会一点",
+      "known": "自评会了（待验证）",
+      "stuck": "卡住",
+      "forbidden": "不得再把 known 按钮叫“过关”"
+    },
+    "selfAttempt": {
+      "pass": "自评：会了（未验证）",
+      "keep": "自评：还需巩固（未验证）",
+      "forbidden": ["已记为会做", "已记为答对", "已过关"]
+    },
+    "objectiveAttempt": {
+      "correct": "答对",
+      "wrong": "答错"
+    },
+    "typeRow": {
+      "normal": "{name} · {count} 题 · 已对 {passed} · 已练 {attempted}",
+      "zeroQuestion": "暂无可用题（不可过关）",
+      "zeroQuestionAction": "练习按钮禁用/不显示，不写“练这个题型”"
+    },
+    "sectionFooter": "节点自评 {nodeSelfMarked}/{nodeCount} · 客观掌握 {nodePassed}/{nodeCount} · 题型过关 {typePassed}/{typeCount} · 状态 {state}",
+    "lessonClose": "节点自评 {nodeSelfMarked}/{nodeCount} · 客观掌握 {nodePassed}/{nodeCount} · 题型过关 {typePassed}/{typeCount}",
+    "todayProgress": "学习活动 {activityCount} 次 · 客观答对 {objectiveCorrectQuestions} 题（分栏，不合并为掌握率）",
+    "forbiddenGlobal": [
+      "无证据时出现“掌握/已过关/已答对”",
+      "点 known 即显示“过关”",
+      "自评通过显示为“已记为会做”",
+      "把 0 题题型显示为可练或已过关"
+    ],
+    "currentViolations": [
+      "src/modules/lesson.js:6,77 known 按钮与标签为“过关”",
+      "src/modules/lesson.js:72-73 过关计数把 known 计入",
+      "src/modules/lesson.js:111-117 收口“过关节点”按 known 计",
+      "src/modules/practice.js:244,250,277,284 自评后提示“已记为会做/已记为还需巩固”"
+    ]
+  },
+  "exportContract": {
+    "schema": "workbench/learning-export/v1",
+    "requiredKeys": ["schema", "exportedAt", "prefs", "session", "blocks", "events", "projection"],
+    "purity": "exportAll() 必须零写入：调用前后 localStorage 快照逐键相等。",
+    "eventIntegrity": "events 条数等于 sz-learn-events-v1 中的有效事件数；每条含 id/ts/kind/refs/value/sessionId。",
+    "noExtraKeys": "不得把 sz-learn-metrics-v1、sz-learn-corrupt-v1 或无关本机键混入导出对象；如需附指标报告由视图层另存文件。",
+    "scopeOfB06": "把 exportAll() 接入导出、复制与离线报告；视图层不得另起第二套事件拼装。"
+  },
+  "counterExamples": [
+    {
+      "id": "CE-01",
+      "fixture": "F-01",
+      "q6Dependent": true,
+      "title": "旧写法自评答对（self:true + correct:true）",
+      "events": "SX-4-2：quiz_attempt{refs:{questionId:'GK2026-SX-06',secId:'SX-4-2',typeId:'SX-4-2-T2'}, value:{correct:true,result:'correct',mode:'follow',self:true}}",
+      "must": "T2 attempted=0, passed=0, done=false；typePassed=0；nodePassed=0；整节≠已过关",
+      "oldBehavior": "T2 passed=1, done=true；typePassed=1"
+    },
+    {
+      "id": "CE-02",
+      "fixture": "F-02",
+      "q6Dependent": true,
+      "title": "旧写法自评还需巩固（self:true + correct:false）",
+      "events": "SX-4-2：quiz_attempt{value:{correct:false,result:'wrong',self:true}}",
+      "must": "errorQueue 不含该题（自评不制造错题）",
+      "oldBehavior": "errorQueue 含该题（长度 1）"
+    },
+    {
+      "id": "CE-03",
+      "fixture": "F-03",
+      "q6Dependent": false,
+      "title": "WL-3-1 六节点全部点 known，不点卡不做题",
+      "events": "WL-3-1：6 条 block_step{refs:{secId:'WL-3-1',nodeId},value:{nodeId,state:'known'}}",
+      "must": "nodeSelfMarked=6；nodePassed=0；typePassed=0；typeCount=3；state=在学；无节点标签为过关",
+      "oldBehavior": "passed=6；state=已过关；节点标签过关"
+    },
+    {
+      "id": "CE-04",
+      "fixture": "F-04",
+      "q6Dependent": false,
+      "title": "严格 active 下 WL-3-1 空态（0 道 active）",
+      "events": "无事件；questions 全部 status=needs-repair（或缺失）",
+      "must": "typeCount=3；各题型 count=0；typePassed=0；T2.done=false；T2.canPractice=false；state=未学",
+      "oldBehavior": "题型 count=[1,0,4]（不看 status）"
+    },
+    {
+      "id": "CE-05",
+      "fixture": "F-05",
+      "q6Dependent": false,
+      "title": "正样板：GK2026-SX-06 客观答对（active）",
+      "events": "SX-4-2：quiz_attempt{refs:{questionId:'GK2026-SX-06',secId:'SX-4-2',typeId:'SX-4-2-T2'},value:{correct:true,result:'correct',self:false}}",
+      "must": "T2 attempted=1,passed=1,done=true；typePassed=1；T2.nodeIds 覆盖的节点（如 定义 y=aˣ、值域 (0,+∞)）过关；非 T2 节点（指数爆炸）仍未学；整节≠已过关（其余题型未达）",
+      "oldBehavior": "题型统计正确，但节点仍为未学（nodeQuiz 只认 refs.nodeId）"
+    },
+    {
+      "id": "CE-06",
+      "fixture": "F-06",
+      "q6Dependent": false,
+      "title": "客观错→48h 内客观对",
+      "events": "SX-4-2：t0 客观错；t0+2h 客观对（同题）",
+      "must": "errorQueue 空；T2 done=true；retry48='1 / 1（100%）'",
+      "oldBehavior": "同样通过（锁住正确路径）"
+    },
+    {
+      "id": "CE-07",
+      "fixture": "F-07",
+      "q6Dependent": true,
+      "title": "客观错后 1 小时出现自评答对",
+      "events": "SX-4-2：t0 客观错；t0+1h 旧写法自评 correct:true,self:true",
+      "must": "errorQueue 仍含该题（自评不清错题身份）；retry48='0 / 1（0%）'",
+      "oldBehavior": "errorQueue 空（自评当最新正确）；retry48='1 / 1（100%）'"
+    },
+    {
+      "id": "CE-08",
+      "fixture": "F-08",
+      "q6Dependent": true,
+      "title": "客观错后 1 小时又客观错",
+      "events": "SX-4-2：t0 客观错；t0+1h 客观错",
+      "must": "retry48='0 / 1（0%）'（回炉要求再次答对，不是任意再作答）",
+      "oldBehavior": "retry48='1 / 1（100%）'（任意 attempt 即算 hit）"
+    },
+    {
+      "id": "CE-09",
+      "fixture": "F-09",
+      "q6Dependent": false,
+      "title": "查询双入口：opts 与 {_ctx}",
+      "events": "同一份 map/events/shards，对比 sectionState(secId, opts) 与 sectionState(secId, {_ctx: gather(opts)})",
+      "must": "两次返回深度一致，{_ctx} 不得回退到全局",
+      "oldBehavior": "sectionState(secId,{_ctx}) 返回 null"
+    },
+    {
+      "id": "CE-10",
+      "fixture": "F-10",
+      "q6Dependent": false,
+      "title": "导出与事件信封",
+      "events": "append 一条 quiz_attempt 后调用 exportAll()",
+      "must": "信封 6 键；KINDS=15；未知 kind 抛错；export schema=workbench/learning-export/v1 且含 7 个必需键与完整 events；exportAll 前后 localStorage 逐键相等",
+      "oldBehavior": "同样通过（锁住现状）"
+    },
+    {
+      "id": "CE-11",
+      "fixture": "F-11",
+      "q6Dependent": true,
+      "title": "整节最小样例：known + 自评不能已过关；必须客观答对",
+      "events": "单节点单题型单 active 题：阶段 A=block_step known + 旧写法自评答对；阶段 B 再追加客观答对",
+      "must": "阶段 A：节点待验证、nodePassed=0、done=false、typePassed=0、state=在学；阶段 B：节点过关、nodePassed=1、done=true、typePassed=1、state=已过关",
+      "oldBehavior": "阶段 A 即已过关（known 过关 + 自评 done）"
+    }
+  ],
+  "fixtures": {
+    "script": "测试/learning-evidence-fixtures.mjs",
+    "command": "node 测试/learning-evidence-fixtures.mjs --out 测试/fixture-results.json",
+    "expectedOldFailures": ["F-01", "F-02", "F-03", "F-04", "F-05", "F-07", "F-08", "F-09", "F-11"],
+    "expectedCurrentPasses": ["F-00", "F-06", "F-10"],
+    "postFixExpectation": "Q6=A 已确认（2026-12-24 22:18）：B-02/B-03 落地后重跑，F-01..F-11 全部 PASS。"
+  },
+  "acceptanceMapping": {
+    "契约列出事件类型/字段/派生规则/反例": ["eventKinds（15）", "eventEnvelope", "derivationRules（DR-01..DR-11）", "counterExamples（CE-01..CE-11）"],
+    "Q6 规则写入": ["q6Confirmed（原待确认段；Q6=A 已确认 2026-12-24 22:18）", "DR-01、DR-02、DR-06、DR-07（status=agreed）", "DR-03/DR-04/DR-05/DR-08 与 uiCopy 的 Q6=A 口径", "quizAttemptFieldTable.self（status=confirmed）"],
+    "C1/C4/C6 以该契约为准": ["consumers.packages"],
+    "可用夹具描述旧行为失败": ["counterExamples[*].oldBehavior", "fixtures.expectedOldFailures", "测试/fixture-results.json"],
+    "E W0 首验 §4 条件 3（B-01 修订）": ["status=merged、version 无 candidate 后缀", "questionAdmission.requiredFieldTable：active / needs-repair / quarantined 逐状态必填字段表", "questionAdmission.gateAssertions：D-03 / D-04 消费口径（注入 active-ish 必被拒）", "quizAttemptFieldTable：第 4 步 quiz_attempt 事件必填字段清单"],
+    "Q6=A 确认修订（2026-12-24 22:18）": ["decisions.Q6.value=A", "q6Confirmed 硬规则：self:true 不得 correct:true/result:'correct'；不计 typePassed/整节过关/答对率/错题回炉；可计学习活动；旧 self 读时归一化不改 localStorage", "quizAttemptFieldTable.self（status=confirmed）；DR-01/DR-02/DR-06/DR-07 status=agreed", "全契约无待确认条款残留（原待确认段已作废）"]
+  },
+  "openItems": [
+    {
+      "id": "OI-01",
+      "owner": "用户（已确认 2026-12-24 22:18）",
+      "state": "closed",
+      "item": "Q6=A 已确认：自评硬规则入契约并硬执行；B-02 起落地，仍等 W0 复验通过后启动。"
+    },
+    {
+      "id": "OI-02",
+      "owner": "A-04（输出）+ C6（D-03/D-04 闸门）",
+      "item": "必填字段表已写入 questionAdmission.requiredFieldTable；分片 status 尚未落盘（2026-12-24 实测 0/2072 条）、闸门尚无一项消费本契约。分片未带 status 前，任何“已过关”都不得成立。"
+    },
+    {
+      "id": "OI-03",
+      "owner": "C1(B-03)",
+      "item": "节点客观证据从题组 type.nodeIds 关系推导；practice 当前不写 refs.nodeId，契约不要求改写 refs，读取方按关系索引取。"
+    },
+    {
+      "id": "OI-04",
+      "owner": "文档线",
+      "item": "docs/学习运行总架构.md §4.2 的事件示例（顶层 schema、毫秒 ts）与现行存储形状不一致，建议后续对齐到本契约 eventEnvelope。"
+    },
+    {
+      "id": "OI-05",
+      "owner": "A / C6（D-03、D-04）",
+      "item": "E2 A-2-4：check-all 26 项无一读取本契约，注入 status:'active-ish' 两闸门均不抓；按 questionAdmission.gateAssertions 落闸门用例，由 D-01/D-02 与 E 复验。"
+    }
+  ]
+}

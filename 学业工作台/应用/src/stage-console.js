@@ -128,7 +128,7 @@
     var examDays = plan ? plan.examDays : (WB.StagePack && exam.examDate && opts.today ? WB.StagePack.daysUntil(exam.examDate, opts.today) : null);
     var range = Array.isArray(exam.expectedRange) ? exam.expectedRange : [];
     var rangeText = range.length === 2 ? (String(range[0]).slice(5) + '—' + String(range[1]).slice(5)) : '';
-    var examName = exam.examDateLabel || exam.examDate || '';
+    var examName = (WB.StagePack && typeof WB.StagePack.examLabelOf === 'function') ? WB.StagePack.examLabelOf(exam.examDate) : (exam.examDate || '');
     var examShort = examName.replace(/（[^）]*）/g, '');
     var examStatus = exam.examDateStatus === 'confirmed' ? 'confirmed' : 'estimate';
     var datePrefix = examStatus === 'confirmed' ? '离考试还有' : '离估算考试还有';
@@ -145,7 +145,7 @@
       packId: pack && pack.id || '',
       packVersion: pack && pack.version || '',
       packName: pack && pack.name || '阶段作战台',
-      examNote: exam.examDateNote || '',
+      examNote: exam.note || exam.examDateNote || '',
       examStatus: examStatus,
       examDate: exam.examDate || '',
       examShort: examShort,

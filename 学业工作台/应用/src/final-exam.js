@@ -52,9 +52,9 @@
     if (!w) return ex;
     return {
       date: w.examDate || ex.date,
-      dateLabel: w.examDateLabel || ex.dateLabel || w.examDate || ex.date,
-      confirmed: w.examDateStatus === 'official',
-      note: w.examDateNote || ex.dateNote,
+      dateLabel: (WB.StagePack && typeof WB.StagePack.examLabelOf === 'function') ? WB.StagePack.examLabelOf(w.examDate) : (w.examDate || ex.dateLabel || ex.date),
+      confirmed: w.examDateStatus === 'confirmed',
+      note: w.note || w.examDateNote || ex.dateNote,
       window: ex.window, likely: likelyText(w.examDate || ex.date) || ex.likely, official: ex.official, rule: ex.rule,
       sourceName: ex.sourceName, sourceUrl: ex.sourceUrl, updated: d.updated
     };

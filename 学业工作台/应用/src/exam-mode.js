@@ -61,8 +61,8 @@
       else if (dl === 0) countdown = '<b>今天就是考试日</b>';
       else countdown = '考试日期已过 <b>' + Math.abs(dl) + '</b> 天';
     } else if (feDl != null) {
-      if (feDl > 0) countdown = '未设日期，按估算日 ' + esc(feDate) + '（' + esc(feExam.dateNote || '估算') + '）还有 <b>' + feDl + '</b> 天';
-      else if (feDl === 0) countdown = '<b>今天是估算考试日</b>（' + esc(feExam.dateNote || '估算') + '）';
+      if (feDl > 0) countdown = '未设日期，按估算日 ' + esc(feDate) + '（' + esc((feExam && feExam.dateNote) || '估算') + '）还有 <b>' + feDl + '</b> 天';
+      else if (feDl === 0) countdown = '<b>今天是估算考试日</b>（' + esc((feExam && feExam.dateNote) || '估算') + '）';
       else countdown = '估算考试日已过 <b>' + Math.abs(feDl) + '</b> 天';
     }
     var head = '<div class="exam-head"><div><span class="kicker">备考模式 · 大考倒计时</span><h2>' +

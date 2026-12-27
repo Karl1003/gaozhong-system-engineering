@@ -1,0 +1,181 @@
+{
+  "schema": "inbox-manifest/v1",
+  "package": "20261227-主线-技能分包收口",
+  "title": "技能分包与目录收口（T-067）",
+  "target": "app",
+  "status": "已接入",
+  "date": "2026-12-27",
+  "manifest_updated": "2026-12-27",
+  "tokens": [
+    "ML-20261227-27"
+  ],
+  "task": "T-067",
+  "summary": "主线技能分包与目录收口：dev-quality-kit 登记进 本地AGENTS/skill-packs.json 的 core-engineering（核心包 14→15），清掉 check-all 唯一契约项 FAIL；build_capability_catalog.py 补中文名并重生成 能力总目录.md/.csv（项目技能 37→38、总条目 412→413），platform-skill-router 描述同步；活跃文档与验收清单同步 T-067、38/413 与 check-all 28/28 PASS；check-engineering-contract PASS 100/0、check-modules PASS、check-architecture 29/0、check-all 28/28 FAIL 0、合宪自检 PASS；未改产品代码、不打包不部署不动安装版与用户数据。",
+  "files": [
+    {
+      "path": "本地AGENTS/skill-packs.json",
+      "bytes": 3309,
+      "sha256": "dca4c4a6a1d9d539cf362be2842c06357252fcc3fe3902e7d2adeb0eedead51f"
+    },
+    {
+      "path": "本地AGENTS/能力总目录.md",
+      "bytes": 99877,
+      "sha256": "3acf608f0c774ea3a31fe28786cbf0eb3ac30321fd43a87f8321815b7de9d97b"
+    },
+    {
+      "path": "本地AGENTS/能力总目录.csv",
+      "bytes": 168008,
+      "sha256": "e4f9b1792af849efa2add5a3e634d2c17ce9dd8b96477db981b58143880186de"
+    },
+    {
+      "path": "本地AGENTS/工具/build_capability_catalog.py",
+      "bytes": 15248,
+      "sha256": "b4d31ca05dc291c86029d534ec970de45209d321f47f4729d5e903b88b2238c1"
+    },
+    {
+      "path": "本地AGENTS/.skills/platform-skill-router/SKILL.md",
+      "bytes": 3782,
+      "sha256": "02b51c77f68468a878afe6a9137092d5d05777963152a394940d02b8fe3dc34f"
+    },
+    {
+      "path": "本地AGENTS/现在.md",
+      "bytes": 7867,
+      "sha256": "46fb1bb4c3a9a055ac62a5e313ebfe50211e716e174b8f9988ef31c3f57d4d0c"
+    },
+    {
+      "path": "本地AGENTS/重启包.md",
+      "bytes": 12244,
+      "sha256": "c1720ffcf1166cdbff3d4b6b970919ccb60b8f21371abd1577ab362744986884"
+    },
+    {
+      "path": "本地AGENTS/接手卡.json",
+      "bytes": 7624,
+      "sha256": "199fbf2662204cc25c10579974c594f82b8b7ab95bd734efa8f20a5e43f55cb7"
+    },
+    {
+      "path": "本地AGENTS/工程现状.md",
+      "bytes": 15481,
+      "sha256": "c5d9230bb33ca5d703d6402240a2602bee07eb08a67366eb3cfa280eef4a606f"
+    },
+    {
+      "path": "本地AGENTS/上下文入口.md",
+      "bytes": 9548,
+      "sha256": "36a7589d92ce301d58f6e1503744dc039686daf32e6e6caaad7ea32c177183bd"
+    },
+    {
+      "path": "本地AGENTS/决策台账.md",
+      "bytes": 224914,
+      "sha256": "69efd8631e54bf52572dfbf38d99076785ba20507a274bf0be8574055802d465"
+    },
+    {
+      "path": "本地AGENTS/工作总线/锁表.md",
+      "bytes": 31702,
+      "sha256": "d4e887e2095baaab63b378826ed7c1c4bd696d22f39443fd4aba348b0f7e1ceb"
+    },
+    {
+      "path": "本地AGENTS/工作总线/总控台.md",
+      "bytes": 24460,
+      "sha256": "e392d117d6ceb9a544e88a9e1fdd7788d9ce08e5bb518a88a869f7e0ef3d39be"
+    },
+    {
+      "path": "本地AGENTS/工作总线/流水.jsonl",
+      "bytes": 56932,
+      "sha256": "cbdb78badd19211c2beec85d12598c7aa1eb601ea117bdff670f0187b2c28572"
+    },
+    {
+      "path": "学业工作台/更新日志.md",
+      "bytes": 668221,
+      "sha256": "883f630bdf3c229db16757a3560032c07fb501e89e8b8c821569c8306e711c03"
+    },
+    {
+      "path": "学业工作台/规划/治理索引.md",
+      "bytes": 8237,
+      "sha256": "a537ab0c6eee17b2c3d6fc8e963e4c8a80cdb19eb795bc4ebeeac179116c4057"
+    },
+    {
+      "path": "学业工作台/盘点/改革成果验收清单-20261226.md",
+      "bytes": 17857,
+      "sha256": "25c99d8f48218a43922568d09df2f4bc0a3df9ea4a4bacd3c80df61b584aeeca"
+    },
+    {
+      "path": "学业工作台/盘点/改革执行台账-20261224.md",
+      "bytes": 137318,
+      "sha256": "9456ebc446b998059ef59649a2d17f60fe6cd49d734c66c82dc99e96943f3067"
+    },
+    {
+      "path": "学业工作台/盘点/改革接力台/接力台.md",
+      "bytes": 42813,
+      "sha256": "31d6c9663bf16825b9241962b54b17a67c3056f4b9181b7e1b4838b846d9ef12"
+    },
+    {
+      "path": "学业工作台/盘点/改革接力台/状态-主线.md",
+      "bytes": 92199,
+      "sha256": "99ad85181418f5d65ce181e0863ef7ac9c745036a6bc47069aa1ef13004197f1"
+    },
+    {
+      "path": "学业工作台/盘点/改革接力台/文件与分工-主线整理-20261226.md",
+      "bytes": 6565,
+      "sha256": "85c51071f6d17ef4c85291f596a4967a3f807e141cc08635af42b79bd09c879d"
+    },
+    {
+      "path": "学业工作台/收件箱/20261227-主线-技能分包收口/交付回执.md",
+      "bytes": 5075,
+      "sha256": "388a7fe10bc8470e4639068c046e92316c45eddbe60f12f940f3d5e5b22367bc"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-067-技能分包收口/register_token.mjs",
+      "bytes": 2282,
+      "sha256": "a395ac725b633c539a75fa4f7dd592d1cbd5fcd0480d43dea77f4b96f27deaec"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-067-技能分包收口/patch_skill_packs.mjs",
+      "bytes": 600,
+      "sha256": "3d1e7919c1d35fc7935ff25134e7af511e77d687956dd848a68c7953a87fb552"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-067-技能分包收口/sync_docs.mjs",
+      "bytes": 26300,
+      "sha256": "76ff705a93764947ca717292e3920baba71d21a16b1712ee70b13378b28918c6"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-067-技能分包收口/sync_docs2.mjs",
+      "bytes": 8041,
+      "sha256": "3981e42216991eccfc36e5c9dbf3ebb7e98f6fc272fda0612b43e7850ef67f9b"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-067-技能分包收口/finish.mjs",
+      "bytes": 4052,
+      "sha256": "cba1678795ce2bb81ecfef4f4de7c42bccb9ae094d2ca004d496e6a5bae1243b"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-067-技能分包收口/make_manifest.mjs",
+      "bytes": 3598,
+      "sha256": "54dc69089cbc120e38d6565a7670315a06e7753bbd9636ec14f130d1f35ab248"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-067-技能分包收口/check-contract.log",
+      "bytes": 4600,
+      "sha256": "5cd3a76b48002c4aa71f8a64c6f6440aad984a6ec8068c370d5b37b0378cdf85"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-067-技能分包收口/check-modules.log",
+      "bytes": 1505,
+      "sha256": "698eb8bb41176d0ed90b342f36e85f82774d9f051f7bcc65ce556bc20aec79e8"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-067-技能分包收口/check-architecture.log",
+      "bytes": 1199,
+      "sha256": "ecb09971459e087d5080f274621104e7b6e9c8c21c53e3c7498793252028149e"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-067-技能分包收口/check-all.log",
+      "bytes": 2831,
+      "sha256": "b223b437bfe9bdbd62cf12ef948c53e6cf03518e0d56f5a8146b960e87d9e690"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-067-技能分包收口/constitution-check.log",
+      "bytes": 803,
+      "sha256": "f4d3fa3882c6dd265d4c6f95823b4354116dff09b1612d9809c391151e6fd143"
+    }
+  ]
+}

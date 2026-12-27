@@ -1,0 +1,102 @@
+学业工作台工程契约检查 | version=6.0.1-M5D178 | 模块=56
+PASS 版本单一源
+PASS 活动目录存在：应用
+PASS 活动目录存在：源
+PASS 活动目录存在：子台
+PASS 活动目录存在：子台数据
+PASS 活动目录存在：工具链
+PASS 活动目录存在：content
+PASS 退场对象已移除：可视化模型
+PASS 退场对象已移除：说明文档
+PASS 退场对象已移除：.git
+PASS 退场对象已移除：工具链/巧传成范/server/data/convert/c_mxfmfprl019e5239
+PASS 关键文件存在：应用\index.html
+PASS 关键文件存在：应用\config\theme.css
+PASS 关键文件存在：应用\config\workbench.json
+PASS 关键文件存在：源\知识库\index.html
+PASS 关键文件存在：源\建设区\建设区.html
+PASS 关键文件存在：子台\模型台.html
+PASS 关键文件存在：子台数据\model.json
+PASS 关键文件存在：工具链\巧传成范\site\index.html
+PASS 关键文件存在：工具链\巧传成范\server\server.js
+PASS 拆分产物存在：src/data.js、src/app.js、src/app-boot.js
+PASS 主应用加载 theme.css
+PASS 主应用不再内联 :root 令牌
+PASS 工具箱内嵌与主题桥接代码存在
+PASS 主应用无 可视化模型 死引用
+PASS 主应用不再声明子台数据源
+PASS theme.css 含日/夜令牌
+PASS P0-2 静态 token 对比度
+PASS 构建脚本不再复制子台单体与子台数据
+PASS 构建脚本为旧子台书签写过渡页
+PASS 构建脚本复制并等严重写 src 拆分产物
+PASS 知识库源指向 子台/
+PASS 知识库源无 可视化模型 死引用
+PASS 知识库源无旧档案壳引用
+PASS 索引无 legacy：board-chapters.json
+PASS 索引无 legacy：board-index.json
+PASS 索引无 legacy：build-section-index.json
+PASS 索引无 legacy：build-table-index.json
+PASS 索引无 legacy：concept-disposition.v1.json
+PASS 索引无 legacy：concept-park.v1.json
+PASS 索引无 legacy：concept-repair.v1.json
+PASS 索引无 legacy：exam-chain.v1.json
+PASS 索引无 legacy：knowledge-chain.v1.json
+PASS 索引无 legacy：link-overrides.json
+PASS 索引无 legacy：model-tool-crosswalk.v1.json
+PASS 索引无 legacy：subtables.json
+PASS 索引无 legacy：three-domain-architecture.v2.json
+PASS 索引无 legacy：three-domain-modules.v1.json
+PASS 索引无 legacy：tool-index.json
+PASS 一源多站清单存在
+PASS 一源多站清单 schema
+PASS 一源多站 id 唯一且至少 2 个子站
+PASS 一源多站含 workbench/lab/tools
+PASS 一源多站路径与源目录可定位
+PASS 一源多站总站声明存在
+PASS 构建脚本读取一源多站清单
+PASS 网页版总站已生成
+PASS 总站含 VERSION 与 sites.json
+PASS 发布站点清单 schema
+PASS 各子站入口/VERSION/site.json 与版本同源
+PASS 各子站 site.json 记录返回总站配置
+PASS 发布清单覆盖全部子站
+PASS 总站含子站入口
+PASS 总站兼容旧根 hash 转交
+PASS 总站页脚显示版本与构建时间且与 sites.json 同源
+PASS 发布清单含 changelog 且最新条对应当前版本
+PASS 发布清单登记 SHA256SUMS.txt 且校验文件存在
+PASS 发布清单登记根 sw.js 垫片退场判据
+PASS 总站页脚提供变更记录入口与校验文件链接
+PASS 根目录旧 PWA 注销垫片存在且只清理根作用域缓存
+PASS 工作台 Service Worker 独立保留且不注销
+PASS 旧地址过渡页含 canonical 指向新入口
+PASS 旧子台过渡页 canonical 指向对应视图
+PASS 旧 zones 过渡页 canonical 指向对应视图
+PASS 实验室子站含返回总站入口
+PASS 工具子站含返回总站入口
+PASS 工作台子站已生成
+PASS 工作台子站含 theme.css
+PASS 工作台子站无子台单体目录
+PASS 工作台子站无子台数据整包
+PASS 工作台子站无影子副本
+PASS 本科视图数据齐全
+PASS 旧子台地址均有页内过渡页
+PASS 模型 SVG 随包
+PASS 网页版主应用不再指向子台单体
+PASS 网页版主应用按需加载本科视图数据
+PASS 工作台子站含返回总站入口
+PASS 工作台内嵌实验室副本齐全
+PASS 模块契约 source/data 均存在
+PASS 转换测试残留已清
+PASS 空 .git 已移除
+PASS 线路接入契约存在
+PASS 线路接入契约 schema
+PASS 四条线接入声明完整
+PASS 线路入口与交付包均可定位
+PASS 工具 canonical 计数与 total 一致
+PASS 实验室与模型静态资源与许可可定位
+PASS 模块内嵌静态页引用均可定位
+PASS 项目技能均已归入分包
+PASS 技能分包条目均存在
+结果：PASS 100 / FAIL 0

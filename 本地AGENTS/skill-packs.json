@@ -1,6 +1,6 @@
 {
   "schema": "workbench/skill-packs/v1",
-  "updated": "2026-12-22",
+  "updated": "2026-12-27",
   "note": "项目 Skill 分包唯一清单；技能本体在 本地AGENTS/.skills/，打包输出到 学业工作台/发布/技能包/（不入库）。",
   "packs": [
     {
@@ -21,7 +21,8 @@
         "gongkai-hexian",
         "legislation-drafting",
         "workbench-fx",
-        "ai-workflow-engineering"
+        "ai-workflow-engineering",
+        "dev-quality-kit"
       ]
     },
     {
@@ -53,6 +54,7 @@
       "description": "资源线的平台资源深挖归档、跨平台技能库检索、工作台搭建蓝图、外部资源接入预设与经验写 Skill 规范；只在资源研究/外部资料接入时使用，不属学业工作台产品技能，不进产品路由与自动巡检。",
       "skills": [
         "platform-library-lookup",
+        "platform-skill-router",
         "platform-resource-archivist",
         "platform-workbench-blueprint",
         "platform-skill-craft",

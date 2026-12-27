@@ -14,7 +14,7 @@
 | 本批可 active 候选 | **33**（B 版 28／A 版 5） |
 | 暂缓（hold，逐条写原因） | 5（另有 4 道 OCR 待核已按教材页实读更正转候选，见 §九） |
 | 覆盖清单 | `candidates/coverage-38.jsonl`，38/38 |
-| 答案独立复算 | `scripts/verify_answers.py` → **33/33 PASS**；另 `scripts/verify_domains.py` → **11/11 PASS** |
+| 答案独立复算 | `scripts/verify_answers.py` → **33/33 PASS**；另 `scripts/verify_domains.py` → **14/14 PASS** |
 | 结构机检 | `scripts/check_candidates.py` → **0 错误** |
 
 ## 二、口径（按第三轮新口径执行）
@@ -60,6 +60,9 @@ cd 学业工作台/收件箱/20261227-专项线-H1-SX44题源修复
 python scripts/verify_answers.py      # 29/29 PASS
 python scripts/check_candidates.py    # 0 错误
 python scripts/gen_coverage.py        # 重算 coverage-38.jsonl
+python scripts/verify_domains.py      # 14/14 PASS（定义域/不等式/反函数数值复核）
+python scripts/verify_holds.py        # 18/18 PASS（5 道 hold 草稿的结论复核）
+python scripts/check_docs.py          # 本说明里的数字与回执对账，0 错误
 ```
 
 ## 七、RA 朗读批量（第三轮任务 2）：已作废（主线按授权口径下掉整条链路）

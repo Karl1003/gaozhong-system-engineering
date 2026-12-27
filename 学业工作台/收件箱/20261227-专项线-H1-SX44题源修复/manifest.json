@@ -100,8 +100,8 @@
     },
     {
       "path": "README-交付说明.md",
-      "bytes": 16546,
-      "sha256": "63c101272299b4765fe1c717aa4008396611ffe2f09586231c868e851468e43e"
+      "bytes": 16824,
+      "sha256": "184776710f05619719d3791d7136a969f9b8ea91addec9eb2d764a6af971219d"
     },
     {
       "path": "receipts/check-report.json",
@@ -137,6 +137,11 @@
       "path": "scripts/check_candidates.py",
       "bytes": 4949,
       "sha256": "58d29a0aaa6e8ad2eb91d588a261f4ad35643890ee8712ce37b689d0ee88b05f"
+    },
+    {
+      "path": "scripts/check_docs.py",
+      "bytes": 3177,
+      "sha256": "5d99f5dd6443cb9ccc4977acf2c8df1978253e576a0db1fa5f0b79363e85b53e"
     },
     {
       "path": "scripts/fix_answer_parts.py",
@@ -256,5 +261,18 @@
     "rule": "题面≥2 小问必须有 answerParts 且等长（check_candidates.py 硬规则）",
     "script": "scripts/fix_answer_parts.py",
     "multiPartItems": 15
+  },
+  "docAudit": {
+    "script": "scripts/check_docs.py",
+    "result": "errors: []",
+    "checks": [
+      "候选数",
+      "覆盖 38",
+      "hold 5",
+      "verify_answers 33/33",
+      "verify_domains 14/14",
+      "verify_holds 18/18",
+      "多小问 15 条"
+    ]
   }
 }

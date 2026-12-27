@@ -1,0 +1,90 @@
+{
+  "name": "20261227-百度搭子-架构地基包",
+  "task": "EXT-A 架构地基（对话 A｜Ultra 专业版｜外援专业席）",
+  "date": "2026-12-27",
+  "author": "百度搭子 DuMate（外援专业模型，无项目记忆，靠入口包文件开工）",
+  "target": "build",
+  "rootPurpose": "帮用户更好地自学、真正掌握知识，向高考至少 700 分推进；期末等考试只是阶段包实例，不是工程根目的",
+  "authority": "用户 2026-12-27 架构口径修订（一壳＋2 日常分支＋3 台同层；内容治理归法依程式；书→单元→节；无内容·治理独立面；验证≠确认）",
+  "files": [
+    {
+      "path": "交付说明.md",
+      "role": "决策入口：结论/证据/不确定处＋文件索引＋成熟度",
+      "maturity": "—"
+    },
+    {
+      "path": "01-架构审计报告.md",
+      "role": "任务 1：文档 30 条＋实现 20 缺口＋8 反例实测＋最小修法 P0/P1/P2＋一票否决母表 12 条＋决策 D1—D6",
+      "maturity": "试跑（证据已实测，待验收线复核）"
+    },
+    {
+      "path": "02-stage-pack.schema.json",
+      "role": "任务 2：阶段包通用 schema v1（JSON Schema draft 2020-12，上位化，不写死考试）",
+      "maturity": "草稿（待 D1—D6 拍板）"
+    },
+    {
+      "path": "02-stage-pack-说明与迁移.md",
+      "role": "schema 收口要点＋逐字段迁移对照＋五条规矩＋tripwire 语义/主人＋引擎适配清单",
+      "maturity": "草稿"
+    },
+    {
+      "path": "02-示例-高一上期末.stage-pack.json",
+      "role": "目标态实例（换阶段＝换文件的样板；范围清单空位待主线回填，不编造）",
+      "maturity": "试跑（已过机检 PASS）"
+    },
+    {
+      "path": "03-四台机器规格.md",
+      "role": "任务 3：定位/调度/巩固/内容工厂×输入/输出/判定规则/边界反例/验收断言/接口缺口＋开源借鉴映射",
+      "maturity": "草稿（待拍板＋施工）"
+    },
+    {
+      "path": "04-开源许可与借鉴.md",
+      "role": "4 仓 LICENSE 实取核实＋借鉴处置＋ODbL 条文依据＋署名清单",
+      "maturity": "试跑（goralcao 代码许可待核）"
+    },
+    {
+      "path": "05-SKILL草案.md",
+      "role": "沉淀：ext-arch-groundwork SKILL 草案（判断活留 Ultra，机械子技能拆 Flash）",
+      "maturity": "草稿"
+    },
+    {
+      "path": "06-工作流编排.md",
+      "role": "沉淀：wf-arch-groundwork 7 步流水线＋自动触发规则＋负增长配对＋失败回退",
+      "maturity": "草稿"
+    },
+    {
+      "path": "07-Flash交接包.md",
+      "role": "沉淀：stage-pack-lint 字段表＋正例 1＋反例 1（实测照录）＋验收命令＋卡点上报",
+      "maturity": "草稿（脚本已试跑，Flash 首跑未做）"
+    },
+    {
+      "path": "08-数据反馈字段.json",
+      "role": "沉淀：Flash 回传字段（成功/失败/卡点/样例/耗时＋机检结果＋周报四数 null 不造数＋升级/成熟度）",
+      "maturity": "草稿"
+    },
+    {
+      "path": "check-stage-pack-lite.mjs",
+      "role": "候选机检脚本（纯 node 无依赖；主线合并时按负增长配退项：退役 check-learning.mjs:414 日期断言）",
+      "maturity": "试跑（2 夹具实测：示例 PASS／生产包 FAIL 7 errors 可复现）"
+    },
+    {
+      "path": "manifest.json",
+      "role": "本清单",
+      "maturity": "—"
+    }
+  ],
+  "decisionsForUser": [
+    "D1 budget 默认/最低容量：25/5（现行）vs 45/15（方案）；建议保留 25/5 试点校准",
+    "D2 掌握状态词表：采纳统一映射（Mastery 四态上位，未测并入未学，STALE 不降级，judge 三词退役为别名）",
+    "D3 quarantined→drafted 是否算回流：建议限真实来源题；自产隔离题永不回流",
+    "D4 passLine 数值唯一主人＝阶段包（§3.1 只留派生规则；五格:219 删改过关线）",
+    "D5 slice/branches 退场时点：WP-6；过渡期 x-deprecated，先修 SC:77 读错源",
+    "D6 一票否决母表 12 条合并稿：方案 §8.4 为唯一主人，展望/速记改引用"
+  ],
+  "boundaries": "只读工程；只写本收件箱；未改产品/内容/法/本地AGENTS；未打包/部署/删文件/git 操作/联网上传项目资料；未跑 build-all/check-all",
+  "evidence": "3 子代理并行取证（文档/实现/许可）＋主代理 node 夹具实测（I-01…I-08）＋关键行号抽查；机检脚本 2 夹具试跑",
+  "pending": "见 交付说明.md §不确定处（budget 批准记录、admission-status.json、00/全景HTML 字面量、815vs1327、goralcao 代码许可等 11 项）",
+  "title": "EXT-A 架构地基包",
+  "status": "待验收",
+  "manifest_updated": "2026-12-27"
+}

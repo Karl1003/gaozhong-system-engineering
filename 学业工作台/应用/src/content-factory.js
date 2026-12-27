@@ -19,8 +19,19 @@
     });
   }
 
-  function canTransition(from, to) {
-    return !!(TRANSITIONS[from] && TRANSITIONS[from].indexOf(to) >= 0);
+  function isRealSource(item) {
+    var x = item || {};
+    var c = x.card || x.admissionCard || x;
+    var src = String(c.sourceRef || x.sourceRef || x.source || '').trim();
+    var origin = String(x.sourceKind || x.origin || c.sourceKind || c.origin || '').toLowerCase();
+    if (origin === 'self' || origin === 'self-generated' || origin === 'self-produced' || origin === 'generated' || origin === 'ai') return false;
+    return src.length > 0;
+  }
+
+  function canTransition(from, to, item) {
+    if (!(TRANSITIONS[from] && TRANSITIONS[from].indexOf(to) >= 0)) return false;
+    if (from === 'quarantined' && to === 'drafted') return isRealSource(item);
+    return true;
   }
 
   function validateCard(item) {
@@ -105,6 +116,7 @@
     VERSION: VERSION,
     STATES: STATES,
     TRANSITIONS: TRANSITIONS,
+    isRealSource: isRealSource,
     canTransition: canTransition,
     validateCard: validateCard,
     admit: admit,

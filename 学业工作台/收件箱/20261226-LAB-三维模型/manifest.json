@@ -1,0 +1,999 @@
+{
+  "schema": "lab-atom/manifest/v1",
+  "task": "LAB-三维模型·原子模型演进线（5 个历史模型 × 5 种表征）",
+  "line": "专项线（资源与实验室）",
+  "generated": "2026-12-26",
+  "write_scope": "学业工作台/收件箱/20261226-LAB-三维模型/",
+  "status": "待验收",
+  "counts": {
+    "models": 5,
+    "elements": 10,
+    "assertions": 21,
+    "checks": 21,
+    "molecules": 12,
+    "representations": 5,
+    "assertions_mol": 38,
+    "checks_mol": 24,
+    "builder_assertions": 46,
+    "fixer_assertions": 32,
+    "builder_checks": 38,
+    "notation_assertions": 49,
+    "flat_assertions": 27,
+    "notation_checks": 60,
+    "alias_assertions": 45,
+    "beaker_assertions": 17,
+    "arch_checks": 51,
+    "gear_batch_assertions": 471,
+    "gear_gate": 216,
+    "core_checks": 53,
+    "battery_assertions": 32,
+    "circuit_assertions": 32,
+    "bench_assertions": 43,
+    "ammeter_assertions": 31,
+    "switch_assertions": 27,
+    "bulb_assertions": 29,
+    "paper_assertions": 28,
+    "match_assertions": 40,
+    "slide_assertions": 31,
+    "coverslip_assertions": 28,
+    "incubator_assertions": 43,
+    "assertions_all": 735,
+    "gears_all": 26,
+    "const_assertions": 47,
+    "objects_assertions": 44,
+    "visual_assertions": 33,
+    "readings_assertions": 35,
+    "tubeclamp_assertions": 43,
+    "assertions_total": 942,
+    "gears_total": 31,
+    "candidates": 19,
+    "representations_all": 9,
+    "screenshots": 72,
+    "modules": 6
+  },
+  "files": [
+    {
+      "file": "lab-atom-model.js",
+      "bytes": 6836,
+      "sha256": "12beafe215a04c63"
+    },
+    {
+      "file": "lab-atom-draw.js",
+      "bytes": 7857,
+      "sha256": "88ecaf8d705781f0"
+    },
+    {
+      "file": "_atom-template.html",
+      "bytes": 10136,
+      "sha256": "ed141dcd95e44926"
+    },
+    {
+      "file": "_test.js",
+      "bytes": 2352,
+      "sha256": "b8a45a79750dc838"
+    },
+    {
+      "file": "_build_atom.py",
+      "bytes": 786,
+      "sha256": "1816dacac23c7ab5"
+    },
+    {
+      "file": "_check.py",
+      "bytes": 3086,
+      "sha256": "44399dd534934a22"
+    },
+    {
+      "file": "_manifest.py",
+      "bytes": 5872,
+      "sha256": "5154f8ff59fd73e0"
+    },
+    {
+      "file": "lab-mol-model.js",
+      "bytes": 9515,
+      "sha256": "e8fe3132f1245ff4"
+    },
+    {
+      "file": "lab-mol-draw.js",
+      "bytes": 10352,
+      "sha256": "828569690de1648c"
+    },
+    {
+      "file": "_mol-template.html",
+      "bytes": 9461,
+      "sha256": "ff001a28de72811c"
+    },
+    {
+      "file": "_test_mol.js",
+      "bytes": 3813,
+      "sha256": "c226dc99dc9f24ee"
+    },
+    {
+      "file": "_build_mol.py",
+      "bytes": 819,
+      "sha256": "ab0b3b024b85814f"
+    },
+    {
+      "file": "_check_mol.py",
+      "bytes": 2702,
+      "sha256": "2be9658835b27cf0"
+    },
+    {
+      "file": "lab-mol-builder.js",
+      "bytes": 7185,
+      "sha256": "d05c34d99e981152"
+    },
+    {
+      "file": "lab-mol-fixer.js",
+      "bytes": 8722,
+      "sha256": "0e8cb050dea2af5f"
+    },
+    {
+      "file": "_builder-template.html",
+      "bytes": 29209,
+      "sha256": "c672e56f93331a24"
+    },
+    {
+      "file": "_test_builder.js",
+      "bytes": 4006,
+      "sha256": "e34f364fe3b4fd18"
+    },
+    {
+      "file": "_test_fixer.js",
+      "bytes": 4200,
+      "sha256": "fe77c784ba21288d"
+    },
+    {
+      "file": "_build_builder.py",
+      "bytes": 888,
+      "sha256": "fbe05751854773a3"
+    },
+    {
+      "file": "_check_builder.py",
+      "bytes": 3729,
+      "sha256": "2862cc1251e08a7d"
+    },
+    {
+      "file": "lab-mol-notation.js",
+      "bytes": 8356,
+      "sha256": "a87a9ad74ebe4879"
+    },
+    {
+      "file": "lab-mol-flat.js",
+      "bytes": 8000,
+      "sha256": "5ea5425f53b1dfa9"
+    },
+    {
+      "file": "_notation-template.html",
+      "bytes": 14814,
+      "sha256": "82789ec1fcd67bd8"
+    },
+    {
+      "file": "_test_notation.js",
+      "bytes": 5389,
+      "sha256": "b54be7750b3c44de"
+    },
+    {
+      "file": "_test_flat.js",
+      "bytes": 4664,
+      "sha256": "a96b58b36f04b311"
+    },
+    {
+      "file": "_build_notation.py",
+      "bytes": 877,
+      "sha256": "57f51dd5955e079e"
+    },
+    {
+      "file": "_check_notation.py",
+      "bytes": 4508,
+      "sha256": "b56fe30da80a1213"
+    },
+    {
+      "file": "lab-gear-alias.js",
+      "bytes": 5674,
+      "sha256": "0701da7afd96b7ce"
+    },
+    {
+      "file": "_test_alias.js",
+      "bytes": 3756,
+      "sha256": "8e65ee8ab6cef981"
+    },
+    {
+      "file": "lab-gear-beaker.js",
+      "bytes": 4378,
+      "sha256": "1a79e645ad226896"
+    },
+    {
+      "file": "_test_beaker.js",
+      "bytes": 3139,
+      "sha256": "217380fc4c23451e"
+    },
+    {
+      "file": "_check_arch.py",
+      "bytes": 6284,
+      "sha256": "969e68edb5bbb3f7"
+    },
+    {
+      "file": "lab-gear-tweezers.js",
+      "bytes": 4412,
+      "sha256": "6567a8a95cd3858f"
+    },
+    {
+      "file": "_test_tweezers.js",
+      "bytes": 2091,
+      "sha256": "1799fc976d77aaa0"
+    },
+    {
+      "file": "lab-gear-spatula.js",
+      "bytes": 4593,
+      "sha256": "1bfa43e85acef038"
+    },
+    {
+      "file": "_test_spatula.js",
+      "bytes": 2086,
+      "sha256": "a7671e2b26e0abb2"
+    },
+    {
+      "file": "lab-gear-rod.js",
+      "bytes": 4383,
+      "sha256": "d27f78a05a133d3b"
+    },
+    {
+      "file": "_test_rod.js",
+      "bytes": 2075,
+      "sha256": "91b4b504a9226e27"
+    },
+    {
+      "file": "lab-gear-stand.js",
+      "bytes": 5348,
+      "sha256": "cc2e997230ab311f"
+    },
+    {
+      "file": "_test_stand.js",
+      "bytes": 3257,
+      "sha256": "221ed012c2f48906"
+    },
+    {
+      "file": "lab-gear-lead.js",
+      "bytes": 3394,
+      "sha256": "f70861f337c7ffc3"
+    },
+    {
+      "file": "_test_lead.js",
+      "bytes": 2727,
+      "sha256": "b31ce2d08876d0cd"
+    },
+    {
+      "file": "lab-gear-ruler.js",
+      "bytes": 4179,
+      "sha256": "1c8ba774f51b749a"
+    },
+    {
+      "file": "_test_ruler.js",
+      "bytes": 3065,
+      "sha256": "aff52417275209e7"
+    },
+    {
+      "file": "lab-gear-rack.js",
+      "bytes": 3904,
+      "sha256": "a0b5f94ebfa0aa46"
+    },
+    {
+      "file": "_test_rack.js",
+      "bytes": 2181,
+      "sha256": "f389a0e00c773284"
+    },
+    {
+      "file": "lab-gear-dish.js",
+      "bytes": 4352,
+      "sha256": "232f9d28b02723fc"
+    },
+    {
+      "file": "_test_dish.js",
+      "bytes": 2209,
+      "sha256": "f1552ab25c004b0b"
+    },
+    {
+      "file": "回执-器材批D.md",
+      "bytes": 4096,
+      "sha256": "89b0e5dbe0ffb61d"
+    },
+    {
+      "file": "lab-const.js",
+      "bytes": 6536,
+      "sha256": "a5264b03413c978a"
+    },
+    {
+      "file": "_test_const.js",
+      "bytes": 4526,
+      "sha256": "d1bb54f8d335920d"
+    },
+    {
+      "file": "lab-gear-tubeclamp.js",
+      "bytes": 7889,
+      "sha256": "3b16b0ebaba64fcd"
+    },
+    {
+      "file": "_test_tubeclamp.js",
+      "bytes": 5062,
+      "sha256": "bab036f118f93c07"
+    },
+    {
+      "file": "lab-geom.js",
+      "bytes": 4262,
+      "sha256": "3c4b7d133b0f9450"
+    },
+    {
+      "file": "lab-object-registry.js",
+      "bytes": 5862,
+      "sha256": "8a0b0d9f7d5f86d5"
+    },
+    {
+      "file": "_test_objects.js",
+      "bytes": 4906,
+      "sha256": "848e5ccb48b31926"
+    },
+    {
+      "file": "_check_core.py",
+      "bytes": 5417,
+      "sha256": "5a761c39963d4671"
+    },
+    {
+      "file": "lab-visual-map.js",
+      "bytes": 4289,
+      "sha256": "5a81932a59abc2b0"
+    },
+    {
+      "file": "_test_visual.js",
+      "bytes": 5615,
+      "sha256": "3c70ef97d5498f73"
+    },
+    {
+      "file": "lab-card-readings.js",
+      "bytes": 5020,
+      "sha256": "fed416796611df96"
+    },
+    {
+      "file": "_test_readings.js",
+      "bytes": 4992,
+      "sha256": "9357da36089cc164"
+    },
+    {
+      "file": "建成度核对.md",
+      "bytes": 7661,
+      "sha256": "e8c2f01d02566b20"
+    },
+    {
+      "file": "回执-架构批CD.md",
+      "bytes": 6830,
+      "sha256": "fcc8cc75cc4db1ac"
+    },
+    {
+      "file": "lab-gear-match.js",
+      "bytes": 5472,
+      "sha256": "3686f2f4f73f401f"
+    },
+    {
+      "file": "_test_match.js",
+      "bytes": 4277,
+      "sha256": "64ad553cf6c18ff7"
+    },
+    {
+      "file": "lab-gear-slide.js",
+      "bytes": 5360,
+      "sha256": "d4b303553c5b3ba3"
+    },
+    {
+      "file": "_test_slide.js",
+      "bytes": 3908,
+      "sha256": "75276c7090b383fe"
+    },
+    {
+      "file": "lab-gear-coverslip.js",
+      "bytes": 4643,
+      "sha256": "d77d35018a4f09b8"
+    },
+    {
+      "file": "_test_coverslip.js",
+      "bytes": 3580,
+      "sha256": "bb8b03353293935d"
+    },
+    {
+      "file": "lab-gear-incubator.js",
+      "bytes": 7652,
+      "sha256": "a2a0b0e8a84dae82"
+    },
+    {
+      "file": "_test_incubator.js",
+      "bytes": 5240,
+      "sha256": "bfe1db50866659b3"
+    },
+    {
+      "file": "回执-器材批E.md",
+      "bytes": 4624,
+      "sha256": "e41ed4a99518d433"
+    },
+    {
+      "file": "lab-gear-ammeter.js",
+      "bytes": 6614,
+      "sha256": "793f56bd8cb9ce68"
+    },
+    {
+      "file": "_test_ammeter.js",
+      "bytes": 4464,
+      "sha256": "5cfaf2722309ebd2"
+    },
+    {
+      "file": "lab-gear-switch.js",
+      "bytes": 5265,
+      "sha256": "610df4aebe96c2eb"
+    },
+    {
+      "file": "_test_switch.js",
+      "bytes": 4084,
+      "sha256": "87f6885ae2b7df76"
+    },
+    {
+      "file": "lab-gear-bulb.js",
+      "bytes": 5934,
+      "sha256": "52dff525951947d7"
+    },
+    {
+      "file": "_test_bulb.js",
+      "bytes": 4109,
+      "sha256": "a8b91471e0327ddc"
+    },
+    {
+      "file": "lab-gear-paper.js",
+      "bytes": 4361,
+      "sha256": "c9214710ec3d52bc"
+    },
+    {
+      "file": "_test_paper.js",
+      "bytes": 3711,
+      "sha256": "6ebd34f042fb9357"
+    },
+    {
+      "file": "回执-器材批F.md",
+      "bytes": 3778,
+      "sha256": "b1ca33a5c804dcb6"
+    },
+    {
+      "file": "lab-gear-battery.js",
+      "bytes": 5853,
+      "sha256": "02d7fcaa1bc9b8e4"
+    },
+    {
+      "file": "_test_battery.js",
+      "bytes": 3997,
+      "sha256": "65cc9443bbf55d6b"
+    },
+    {
+      "file": "lab-circuit.js",
+      "bytes": 5641,
+      "sha256": "6f5e494af9a6ebe6"
+    },
+    {
+      "file": "_test_circuit.js",
+      "bytes": 4895,
+      "sha256": "397c7214bc6eb2a5"
+    },
+    {
+      "file": "lab-bench.js",
+      "bytes": 11073,
+      "sha256": "8bd6398dc3d48f01"
+    },
+    {
+      "file": "_test_bench.js",
+      "bytes": 7091,
+      "sha256": "58f38fa08954621d"
+    },
+    {
+      "file": "_circuit-template.html",
+      "bytes": 4674,
+      "sha256": "01c9e8d0dfd412bd"
+    },
+    {
+      "file": "_circuit-app.js",
+      "bytes": 7720,
+      "sha256": "712d9d514ceb7337"
+    },
+    {
+      "file": "_build_circuit.py",
+      "bytes": 1791,
+      "sha256": "c89ac93213e99dfe"
+    },
+    {
+      "file": "演示-电学回路.html",
+      "bytes": 56042,
+      "sha256": "d866409bdde578e0"
+    },
+    {
+      "file": "_probe_circuit.html",
+      "bytes": 56498,
+      "sha256": "7d1b1b95ef20b823"
+    },
+    {
+      "file": "工作重点-复盘与下一步.md",
+      "bytes": 6599,
+      "sha256": "cd4732bbd83277e6"
+    },
+    {
+      "file": "回执-装配台P0.md",
+      "bytes": 4221,
+      "sha256": "aae3fc8a25187f8f"
+    },
+    {
+      "file": "coverage.json",
+      "bytes": 1253,
+      "sha256": "4067721c13f90104"
+    },
+    {
+      "file": "coverage-baseline.json",
+      "bytes": 1253,
+      "sha256": "4067721c13f90104"
+    },
+    {
+      "file": "回执-器材批C.md",
+      "bytes": 2540,
+      "sha256": "29889ca457e2fd06"
+    },
+    {
+      "file": "skills/lab-gear-batch/SKILL.md",
+      "bytes": 5870,
+      "sha256": "f7535d2488c854e2"
+    },
+    {
+      "file": "skills/lab-gear-batch/tools/gear_scaffold.py",
+      "bytes": 14364,
+      "sha256": "118287a8712de2b6"
+    },
+    {
+      "file": "skills/lab-gear-batch/tools/coverage.py",
+      "bytes": 2541,
+      "sha256": "00c1cdbe26140065"
+    },
+    {
+      "file": "skills/lab-gear-batch/tools/gear_gate.py",
+      "bytes": 4749,
+      "sha256": "772ed859e76b5665"
+    },
+    {
+      "file": "skills/lab-gear-batch/tools/measure.js",
+      "bytes": 2141,
+      "sha256": "0877a244df8df5e9"
+    },
+    {
+      "file": "回执-器材批B.md",
+      "bytes": 3457,
+      "sha256": "8bf33991ee834a2f"
+    },
+    {
+      "file": "体系设计-实验室.md",
+      "bytes": 5848,
+      "sha256": "e99dde5d67580045"
+    },
+    {
+      "file": "体系架构-实验室.md",
+      "bytes": 10342,
+      "sha256": "d06f6024de5a4f12"
+    },
+    {
+      "file": "参考-专业做法核对.md",
+      "bytes": 3855,
+      "sha256": "07f53ff87cd9e12d"
+    },
+    {
+      "file": "回执.md",
+      "bytes": 4265,
+      "sha256": "165ad6fa9c174acf"
+    },
+    {
+      "file": "回执-分子.md",
+      "bytes": 3590,
+      "sha256": "a6da56dd5f915a98"
+    },
+    {
+      "file": "回执-拼装.md",
+      "bytes": 5232,
+      "sha256": "4a1786c904b50332"
+    },
+    {
+      "file": "回执-表示法.md",
+      "bytes": 6628,
+      "sha256": "36b3fe0b0523252b"
+    },
+    {
+      "file": "回执-架构.md",
+      "bytes": 5877,
+      "sha256": "a25e3f8deb279946"
+    },
+    {
+      "file": "演示-原子模型.html",
+      "bytes": 35749,
+      "sha256": "a69ea25beb567434"
+    },
+    {
+      "file": "演示-分子模型.html",
+      "bytes": 39705,
+      "sha256": "a3c86ac9908ed9d6"
+    },
+    {
+      "file": "演示-电子式拼装.html",
+      "bytes": 74644,
+      "sha256": "a831d9d0acbd2565"
+    },
+    {
+      "file": "演示-分子表示法.html",
+      "bytes": 61419,
+      "sha256": "9318dfbe67be204b"
+    },
+    {
+      "file": "验收截图/01-道尔顿.png",
+      "bytes": 156838,
+      "sha256": "e1a4ad56945bf776"
+    },
+    {
+      "file": "验收截图/02-枣糕.png",
+      "bytes": 167503,
+      "sha256": "ef65e356cf1ca9e4"
+    },
+    {
+      "file": "验收截图/03-核式.png",
+      "bytes": 141203,
+      "sha256": "4e5b39e3d5d93852"
+    },
+    {
+      "file": "验收截图/04-玻尔.png",
+      "bytes": 146584,
+      "sha256": "b2ad36bb229be1a7"
+    },
+    {
+      "file": "验收截图/05-电子云.png",
+      "bytes": 180629,
+      "sha256": "96441829a4f7ed0e"
+    },
+    {
+      "file": "验收截图/06-钙-玻尔.png",
+      "bytes": 168531,
+      "sha256": "0831dd37606d1a9f"
+    },
+    {
+      "file": "验收截图/07-整页.png",
+      "bytes": 144891,
+      "sha256": "d4c48a79f03c5345"
+    },
+    {
+      "file": "验收截图/08-窄屏.png",
+      "bytes": 58526,
+      "sha256": "8cfec9a07db99caf"
+    },
+    {
+      "file": "验收截图/09-画布特写-核式.png",
+      "bytes": 33910,
+      "sha256": "af8954e5242b6591"
+    },
+    {
+      "file": "验收截图/10-水-电子式.png",
+      "bytes": 91638,
+      "sha256": "9e7d1b8d2a8cd91e"
+    },
+    {
+      "file": "验收截图/11-水-球棍.png",
+      "bytes": 111273,
+      "sha256": "38c1701b28d02f2e"
+    },
+    {
+      "file": "验收截图/12-水-比例.png",
+      "bytes": 134632,
+      "sha256": "11d5fce72d7e40d2"
+    },
+    {
+      "file": "验收截图/13-甲烷-线框.png",
+      "bytes": 101863,
+      "sha256": "b1bc690a20e77a19"
+    },
+    {
+      "file": "验收截图/14-苯-球棍.png",
+      "bytes": 123903,
+      "sha256": "ffd36874b701e82e"
+    },
+    {
+      "file": "验收截图/15-氯化钠-晶体.png",
+      "bytes": 181418,
+      "sha256": "c6bd785214f8d259"
+    },
+    {
+      "file": "验收截图/16-整页.png",
+      "bytes": 185766,
+      "sha256": "6fc8fa98908df578"
+    },
+    {
+      "file": "验收截图/17-窄屏.png",
+      "bytes": 59684,
+      "sha256": "38f095e12afebc1f"
+    },
+    {
+      "file": "验收截图/18-乙烯-球棍.png",
+      "bytes": 120685,
+      "sha256": "e275e2a82caeacfa"
+    },
+    {
+      "file": "验收截图/20-拼装-空.png",
+      "bytes": 106923,
+      "sha256": "60d5b1cbb0a709f0"
+    },
+    {
+      "file": "验收截图/21-拼装-水.png",
+      "bytes": 132990,
+      "sha256": "0df8efa76f5a3ce8"
+    },
+    {
+      "file": "验收截图/22-拼装-半成品.png",
+      "bytes": 112216,
+      "sha256": "3950061836a379dd"
+    },
+    {
+      "file": "验收截图/22-拼装-连不上.png",
+      "bytes": 108226,
+      "sha256": "1d90456cfb34c8c5"
+    },
+    {
+      "file": "验收截图/23-拼装-甲烷.png",
+      "bytes": 138035,
+      "sha256": "94bb5bc1a6c495d4"
+    },
+    {
+      "file": "验收截图/24-拼装-乙烯.png",
+      "bytes": 166992,
+      "sha256": "48de4140271f5e76"
+    },
+    {
+      "file": "验收截图/25-拼装-整页.png",
+      "bytes": 174566,
+      "sha256": "a388e0370a2c2279"
+    },
+    {
+      "file": "验收截图/26-拼装-窄屏.png",
+      "bytes": 78063,
+      "sha256": "e0080bcd49615c51"
+    },
+    {
+      "file": "验收截图/27-演示模式-CO2.png",
+      "bytes": 126089,
+      "sha256": "d6e9a5f1161e880b"
+    },
+    {
+      "file": "验收截图/27-演示模式-水.png",
+      "bytes": 119522,
+      "sha256": "a7c00f3fd463d31c"
+    },
+    {
+      "file": "验收截图/28-纠错-修正前.png",
+      "bytes": 179791,
+      "sha256": "7bedb13d4bcb0865"
+    },
+    {
+      "file": "验收截图/29-纠错-修正后.png",
+      "bytes": 174838,
+      "sha256": "845eee302bb5548f"
+    },
+    {
+      "file": "验收截图/30-模式切换-窄屏.png",
+      "bytes": 105946,
+      "sha256": "44094dec3b2b4d60"
+    },
+    {
+      "file": "验收截图/31-演示模式-空画布.png",
+      "bytes": 159332,
+      "sha256": "9e91f91b120b703d"
+    },
+    {
+      "file": "验收截图/32-预览-球棍.png",
+      "bytes": 149759,
+      "sha256": "ff3c925e709fff89"
+    },
+    {
+      "file": "验收截图/33-预览-比例.png",
+      "bytes": 154751,
+      "sha256": "6d3809c081cec680"
+    },
+    {
+      "file": "验收截图/_dbg-canvas.png",
+      "bytes": 10683,
+      "sha256": "534dcf1241015cc9"
+    },
+    {
+      "file": "验收截图/beaker-01.png",
+      "bytes": 21897,
+      "sha256": "b6d1bd74efbe0341"
+    },
+    {
+      "file": "验收截图/circuit-01.png",
+      "bytes": 146511,
+      "sha256": "46a1323c8ebefde1"
+    },
+    {
+      "file": "验收截图/circuit-02-开路.png",
+      "bytes": 141189,
+      "sha256": "a53aff21e6148f5e"
+    },
+    {
+      "file": "验收截图/circuit-03-窄屏.png",
+      "bytes": 47709,
+      "sha256": "3ffa91cbd1445f47"
+    },
+    {
+      "file": "验收截图/gear-ammeter.png",
+      "bytes": 12473,
+      "sha256": "538670c4c4db1508"
+    },
+    {
+      "file": "验收截图/gear-battery.png",
+      "bytes": 17220,
+      "sha256": "a5f3fcd7c3803f5c"
+    },
+    {
+      "file": "验收截图/gear-beaker.png",
+      "bytes": 10297,
+      "sha256": "1228bbcac230f1c8"
+    },
+    {
+      "file": "验收截图/gear-bulb.png",
+      "bytes": 15245,
+      "sha256": "4aac01b4b8bfb8be"
+    },
+    {
+      "file": "验收截图/gear-coverslip.png",
+      "bytes": 8756,
+      "sha256": "91b303430009edee"
+    },
+    {
+      "file": "验收截图/gear-dish.png",
+      "bytes": 9669,
+      "sha256": "ace091c597408a7d"
+    },
+    {
+      "file": "验收截图/gear-incubator.png",
+      "bytes": 8924,
+      "sha256": "6d83819bdb2c36a2"
+    },
+    {
+      "file": "验收截图/gear-lead.png",
+      "bytes": 7766,
+      "sha256": "d7b85c58d8be047d"
+    },
+    {
+      "file": "验收截图/gear-match.png",
+      "bytes": 7578,
+      "sha256": "894c490967e8adee"
+    },
+    {
+      "file": "验收截图/gear-paper.png",
+      "bytes": 18327,
+      "sha256": "337144cab5b23cbb"
+    },
+    {
+      "file": "验收截图/gear-rack.png",
+      "bytes": 11835,
+      "sha256": "c2cd9734508c8855"
+    },
+    {
+      "file": "验收截图/gear-rod.png",
+      "bytes": 8187,
+      "sha256": "73a04c122a250061"
+    },
+    {
+      "file": "验收截图/gear-ruler.png",
+      "bytes": 14369,
+      "sha256": "8b7ebb90c3ac2b0c"
+    },
+    {
+      "file": "验收截图/gear-slide.png",
+      "bytes": 8922,
+      "sha256": "2d96f02d975eb95a"
+    },
+    {
+      "file": "验收截图/gear-spatula.png",
+      "bytes": 7505,
+      "sha256": "574eb3db63f96936"
+    },
+    {
+      "file": "验收截图/gear-stand.png",
+      "bytes": 9457,
+      "sha256": "0a39f8cacf090c40"
+    },
+    {
+      "file": "验收截图/gear-switch.png",
+      "bytes": 5718,
+      "sha256": "885753462b6ddc80"
+    },
+    {
+      "file": "验收截图/gear-tubeclamp.png",
+      "bytes": 9853,
+      "sha256": "0fa7dac57ac6b238"
+    },
+    {
+      "file": "验收截图/gear-tweezers.png",
+      "bytes": 10218,
+      "sha256": "4b9bc4d9b1e77159"
+    },
+    {
+      "file": "验收截图/lmn-01-molecular.png",
+      "bytes": 174065,
+      "sha256": "2259f5d89400ab0e"
+    },
+    {
+      "file": "验收截图/lmn-02-struct.png",
+      "bytes": 176938,
+      "sha256": "43e85d0e124c50ae"
+    },
+    {
+      "file": "验收截图/lmn-03-skel.png",
+      "bytes": 196574,
+      "sha256": "368384d67b4b6f87"
+    },
+    {
+      "file": "验收截图/lmn-04-lewis.png",
+      "bytes": 167343,
+      "sha256": "e438306e5fae0918"
+    },
+    {
+      "file": "验收截图/lmn-05-ball.png",
+      "bytes": 227473,
+      "sha256": "8bb902069144e77f"
+    },
+    {
+      "file": "验收截图/lmn-06-lattice.png",
+      "bytes": 188582,
+      "sha256": "9ad3e07264cff015"
+    },
+    {
+      "file": "验收截图/lmn-07-narrow.png",
+      "bytes": 56428,
+      "sha256": "5405b2ef622652f8"
+    },
+    {
+      "file": "验收截图/lmn-08-hill.png",
+      "bytes": 174217,
+      "sha256": "9d76ed5f34c889cf"
+    },
+    {
+      "file": "验收截图/lmn-09-skel-na.png",
+      "bytes": 200942,
+      "sha256": "ead98499b34f5a61"
+    },
+    {
+      "file": "验收截图/qa-atom-const.png",
+      "bytes": 116269,
+      "sha256": "8fcea67dc4008c6d"
+    },
+    {
+      "file": "验收截图/qa-builder-const.png",
+      "bytes": 65644,
+      "sha256": "ee40ec2ee8b09320"
+    },
+    {
+      "file": "验收截图/qa-mol-const.png",
+      "bytes": 112293,
+      "sha256": "058ad0d79f08710e"
+    },
+    {
+      "file": "验收截图/qa-mol-const2.png",
+      "bytes": 88635,
+      "sha256": "4ed7b56e28df71f2"
+    },
+    {
+      "file": "验收截图/qa-notation-const.png",
+      "bytes": 93299,
+      "sha256": "5bd83cc4472eca29"
+    }
+  ],
+  "demo_sha256_prefix": "a69ea25beb567434",
+  "demo_mol_sha256_prefix": "a3c86ac9908ed9d6",
+  "demo_lab_sha256_prefix": "a831d9d0acbd2565",
+  "demo_notation_sha256_prefix": "9318dfbe67be204b",
+  "demo_circuit_sha256_prefix": "d866409bdde578e0",
+  "title": "LAB 三维模型（原子模型演进线）",
+  "target": "app",
+  "manifest_updated": "2026-12-27"
+}

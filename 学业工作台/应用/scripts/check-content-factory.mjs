@@ -95,6 +95,7 @@ ok(!!cf && cf.SCHEMA === 'workbench/content-factory/v1' && cf.VERSION === '1.0.0
 ok(cf.states === undefined && cf.STATES.length === 6, '引擎暴露六态');
 ok(cf.canTransition('raw', 'drafted') === true && cf.canTransition('drafted', 'active') === true, '合法流转 raw→drafted→active');
 ok(cf.canTransition('active', 'raw') === false && cf.canTransition('retired', 'active') === false, '非法流转 active→raw / retired→active 被拒');
+ok(cf.canTransition('quarantined', 'drafted', { card: { sourceRef: 'content/quiz/banks/x.json#Q1' } }) === true && cf.canTransition('quarantined', 'drafted', { sourceKind: 'self', sourceRef: 'x' }) === false && cf.canTransition('quarantined', 'drafted') === false, 'D3：quarantined→drafted 限真实来源题可重入，自产隔离题/无来源永不回流');
 ok(cf.validateCard(batch.items[0]).ok === true, 'validateCard 对合规准入卡通过');
 const bad = { id: 'BAD-1', stem: '题干', card: { ruleId: 'CF-ADMIT-01', version: '1.0.0', sourceRef: 'x', readable: true, hasAnswer: false, hasSolution: false, attached: false } };
 const v = cf.validateCard(bad);

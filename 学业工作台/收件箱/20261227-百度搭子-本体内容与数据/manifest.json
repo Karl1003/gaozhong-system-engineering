@@ -1,0 +1,91 @@
+{
+  "schema": "workbench/inbox-delivery/v1",
+  "id": "EXT-C-20261227",
+  "title": "EXT-C 本体、内容工厂与数据",
+  "topic": "本体11对象、内容准入、试卷OCR编目小样与Flash交接",
+  "target": "build",
+  "createdAt": "2026-12-27",
+  "owner": "百度搭子 EXT-C 外援专业席",
+  "status": "待验收",
+  "writeScope": "学业工作台/收件箱/20261227-百度搭子-本体内容与数据",
+  "productChanged": false,
+  "batchContentProduced": false,
+  "files": [
+    {
+      "path": "交付说明.md",
+      "kind": "summary"
+    },
+    {
+      "path": "01-本体11对象与写权状态机.md",
+      "kind": "ontology-draft"
+    },
+    {
+      "path": "02-内容准入机制.md",
+      "kind": "admission-draft"
+    },
+    {
+      "path": "03-OCR编目小样.md",
+      "kind": "sample-report"
+    },
+    {
+      "path": "04-Flash批量交接包.md",
+      "kind": "handoff"
+    },
+    {
+      "path": "05-SKILL草案.md",
+      "kind": "skill-draft"
+    },
+    {
+      "path": "06-工作流编排与数据反馈.md",
+      "kind": "workflow"
+    },
+    {
+      "path": "07-开源许可对照.md",
+      "kind": "license-review"
+    },
+    {
+      "path": "sample/paper.json",
+      "kind": "sample-paper"
+    },
+    {
+      "path": "sample/items.jsonl",
+      "kind": "sample-items"
+    },
+    {
+      "path": "scripts/validate_catalog.py",
+      "kind": "validator"
+    }
+  ],
+  "sample": {
+    "paperId": "wh111-g1s-2023-2024-cj-sx",
+    "pdfPages": 8,
+    "items": 22,
+    "scoreTotal": 150,
+    "contentState": "raw",
+    "activeEligible": false
+  },
+  "validation": {
+    "command": "python scripts/validate_catalog.py --batch sample --verify-source",
+    "status": "PASS",
+    "items": 22,
+    "scoreTotal": 150,
+    "errors": []
+  },
+  "maturity": {
+    "ontology": "草稿",
+    "admission": "草稿",
+    "catalogSample": "试跑",
+    "flashCatalogHandoff": "可交接",
+    "formulaOCR": "草稿/未试跑"
+  },
+  "pending": [
+    "Evidence契约和Mastery状态词表需主线核对",
+    "首批高频证据及T-071与needs-repair修复口径需统一",
+    "题源许可和active题节归属待核",
+    "公式级OCR、异源验收、Unit映射未试跑",
+    "部分开源模型权重和LICENSE正文待核",
+    "一次PDF Skill调用产生cloud_requests=1，结果未采用，回执留待核查"
+  ],
+  "status_raw": "ready-for-mainline-review",
+  "manifest_updated": "2026-12-27"
+}

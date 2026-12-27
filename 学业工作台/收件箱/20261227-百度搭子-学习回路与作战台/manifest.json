@@ -1,0 +1,107 @@
+{
+  "task": "EXT-B 学习回路与作战台",
+  "date": "2026-12-27",
+  "author": "百度搭子 Ultra（外援专业任务席）",
+  "outputDir": "E:\\高中系统工程\\学业工作台\\收件箱\\20261227-百度搭子-学习回路与作战台",
+  "rootPurpose": "帮用户更好自学、真正掌握知识，向高考≥700 推进；期末只是当前阶段包实例",
+  "files": [
+    {
+      "path": "交付说明.md",
+      "role": "主报告：结论/关键取舍/证据/不确定处",
+      "maturity": "可交接"
+    },
+    {
+      "path": "01-收口评估-稳定覆盖版.md",
+      "role": "出包判断/四层缺口/8风险/放行判据/最短路径",
+      "maturity": "可交接"
+    },
+    {
+      "path": "02-阶段作战台v1-设计.md",
+      "role": "英雄位设计六问+四数口径+17态兜底+13机检+4工单",
+      "maturity": "试跑"
+    },
+    {
+      "path": "03-数据反馈字段.json",
+      "role": "6项事件字段提案+四数口径+兼容性",
+      "maturity": "草稿"
+    },
+    {
+      "path": "04-SKILL草案-stage-console-loop-review.md",
+      "role": "可复用评审工作流 SKILL 草案",
+      "maturity": "草稿"
+    },
+    {
+      "path": "05-工作流编排.md",
+      "role": "本单实际编排与复用模板",
+      "maturity": "试跑"
+    },
+    {
+      "path": "06-Flash交接包.md",
+      "role": "给主线 Flash 的工单与收口交接",
+      "maturity": "可交接"
+    },
+    {
+      "path": "manifest.json",
+      "role": "产物清单与边界声明",
+      "maturity": "-"
+    }
+  ],
+  "inputsRead": [
+    "学业工作台/盘点/外援入口包-20261227/00-给外援-先读我.md",
+    "学业工作台/盘点/外援入口包-20261227/01-项目一页速览.md",
+    "学业工作台/盘点/外援入口包-20261227/02-术语与架构速记.md",
+    "学业工作台/盘点/守中致通-学习系统总体设计与改革方案-v2-20261227.md（子代理A全文）",
+    "学业工作台/盘点/版本预览-20261227/守中致通-系统总图与产品展望.html（子代理A全文）",
+    "学业工作台/应用/src/stage-console.js",
+    "学业工作台/应用/src/stage-pack.js",
+    "学业工作台/应用/data/stage-pack.js",
+    "学业工作台/盘点/改革成果验收清单-20261226.md（子代理B全文）",
+    "本地AGENTS/现在.md（子代理B全文）",
+    "补读：src/schedule-engine.js、src/modules/progress.js、src/actions.js、src/modules/practice.js、src/practice-bank.js、src/learning-store.js、src/learning-selectors.js、data/final-exam.js、data/quiz-index.js、data/learning-index-SX.js、content/learning/question-map.json、contracts/gate-catalog.json、contracts/build-dag.json、config/workbench.js、T-062/T-070 回执（子代理B抽查）"
+  ],
+  "subagents": [
+    {
+      "id": "subtask_20261227_EPYnK6tu",
+      "type": "explore",
+      "role": "设计v2+展望HTML取证与反例",
+      "state": "completed"
+    },
+    {
+      "id": "subtask_20261227_nkNWtt2x",
+      "type": "explore",
+      "role": "验收清单+现在.md独立核查与声称vs实际",
+      "state": "completed"
+    }
+  ],
+  "keyFindings": [
+    "稳定覆盖版不能出包：机器条件具备（28/28、16节点、344产物b9ace6b73ae3，复核属实），流程硬门槛三缺（用户9条确认/验收线T-066–T-070复核/出包口令）",
+    "R1实测：SX-4-4挂节38题全needs-repair，active可做题0（SX全分片active仅3）→判定永久EVIDENCE_MISSING→确认五步第3步断",
+    "作战台v1瓶颈在题源供给与四数/tripwires口径，不在视图；视图需去硬编码（:266/:277）与可见兜底（:350–370静默返回''）",
+    "文档过期：AGENTS.md 412/37→413/38、1327/14→2072/17；清单L54/L129、现在.md L15、M:383四面残留"
+  ],
+  "licenses": {
+    "CAHLR/OATutor": "MIT（GitHub官方页+CHI'23论文双源）；内容CC BY；借鉴掌握反馈/提示脚手架思想，不引入BKT",
+    "jangviktor-web/GongkaoNaoku": "代码Apache-2.0（gitee镜像raw LICENSE全文已读）；真题内容版权归原作者仅供个人学习，不复制内容；借队列形态不借SM-2自评计掌握",
+    "OpenRaiser/EduGraph": "仓库未定位，许可待核；只借鉴arXiv 2611.37200论文思想（append-only/可重放/双角色/弃权），不复制代码；edugraph.io为另一项目不混同"
+  },
+  "boundariesHonored": [
+    "整个E:\\高中系统工程只读（除本收件箱输出）",
+    "未改应用/content/法/本地AGENTS/闸门脚本/工作台账",
+    "未打包/未部署/未动D:\\Apps与D:\\Data/未改手机版/未git操作/未删文件/未联网上传项目资料",
+    "结论带路径+行号；事实与推断分开；查不到标待核",
+    "用户硬门槛与外援建议判据分栏，未擅自升级"
+  ],
+  "pendingVerification": [
+    "SX-4-4 38题A/B版精确构成与B版计入判定裁定",
+    "lesson模式客观题入口",
+    "contracts/learning-evidence.json A级定义与新增kind许可",
+    "yuwen 22 vs 23差1口径",
+    "815与1327/2072包含关系",
+    "OpenRaiser/EduGraph仓库许可",
+    "T-070全绿日志出包构建需重跑"
+  ],
+  "title": "EXT-B 学习回路与作战台",
+  "target": "build",
+  "status": "待验收",
+  "manifest_updated": "2026-12-27"
+}

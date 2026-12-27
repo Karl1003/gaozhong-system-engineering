@@ -1,0 +1,121 @@
+{
+  "schema": "inbox-manifest/v1",
+  "package": "20261227-主线-RC1收口",
+  "title": "RC-1 收口（FL-Q2 结论执行：打回先修、放行合并、D1—D6 默认生效、manifest 归一）",
+  "target": "app",
+  "status": "待验收",
+  "date": "2026-12-27",
+  "manifest_updated": "2026-12-27",
+  "tokens": [
+    "ML-20261227-34"
+  ],
+  "task": "RC-1-收口",
+  "summary": "按验收线 FL-Q2 第 21 批结论收口：EXT-A／EXT-B 放行合并（P0 建议已落 RC-3）；EXT-C 打回项先修三项（ocr-work/text-only 只留证不引用；04-Flash批量交接包补 §9 硬断言默认仅本机严禁 cloud；FL-S1 批量 cloud 扫描 0 命中）；D1—D6 按默认生效（D3 落 content-factory quarantined→drafted 限真实来源，check-content-factory 36/0）；5 个收件箱 manifest 归一 → inbox-check PASS FAIL 0。RC-5 前置不齐，暂不出包。",
+  "files": [
+    {
+      "path": "学业工作台/应用/index.html",
+      "bytes": 19527,
+      "sha256": "27ceabd417eab65768caeaf837215df82d0baf357efce9cf671e8b7b434f5da4"
+    },
+    {
+      "path": "学业工作台/应用/scripts/check-content-factory.mjs",
+      "bytes": 9709,
+      "sha256": "ef9078fbdfea7815d6bf2e2633999d4180b44e6a2b334dd6d58a789401281951"
+    },
+    {
+      "path": "学业工作台/应用/src/content-factory.js",
+      "bytes": 6985,
+      "sha256": "6d87cf7cbf1a561503fb4d7ef5ffc66ce337cbe17b87eefb41a20dc79d917e43"
+    },
+    {
+      "path": "学业工作台/收件箱/20261227-主线-RC1三包收口/D1-D6决策一页.md",
+      "bytes": 2027,
+      "sha256": "cdd797e93999a7a6891ee734fe72014685c04ddf4e274fcbb2c5ee53ae5553bd"
+    },
+    {
+      "path": "学业工作台/收件箱/20261227-主线-RC1收口/交付回执.md",
+      "bytes": 6552,
+      "sha256": "83e86a47c27f33c3a424adfcf78d530c500c288ba9328e466c9b4651dd594a46"
+    },
+    {
+      "path": "学业工作台/收件箱/20261227-百度搭子-本体内容与数据/04-Flash批量交接包.md",
+      "bytes": 6765,
+      "sha256": "a4c09d2128ecc34d089dfde9b4b1656c82245f9c5acb4d1903db950cb726640e"
+    },
+    {
+      "path": "学业工作台/收件箱/20261227-百度搭子-本体内容与数据/ocr-work/text-only/只留证不引用.md",
+      "bytes": 1142,
+      "sha256": "8c3a9ef07891a23b20cd9a0b5cf4e0a23c543e285394dd630c7986c2772092ca"
+    },
+    {
+      "path": "学业工作台/更新日志.md",
+      "bytes": 678171,
+      "sha256": "0fe6b798f77a9fd156fc79e510950429656449c5eca38659939b422a0ae11cf5"
+    },
+    {
+      "path": "学业工作台/盘点/四线任务分配体系-20261227.md",
+      "bytes": 23052,
+      "sha256": "93fb0f64c9d69574fe724a2786d1cadc576f80ed67b73eaa5f62d2736e6a470d"
+    },
+    {
+      "path": "学业工作台/盘点/收件箱状态.json",
+      "bytes": 81674,
+      "sha256": "380ef1699c65a7645de5b01aed2b32c042e1b40ee1c0dee33775099d85d85193"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/RC1-收口/fl-s1-cloud-grep.log",
+      "bytes": 31,
+      "sha256": "194724a5c17a6b61d23743a887aa4fb0b86041a54476408dae5db686f68c5be7"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/RC1-收口/inbox-check.log",
+      "bytes": 526,
+      "sha256": "e9e9569889dfa74815c935f2f24c4d022f7cd59deef6edfadc9e5b017d8f5bad"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/RC1-收口/make_manifest.mjs",
+      "bytes": 3259,
+      "sha256": "18dbde882322fffaf663c3ac651e2a56945d606ecdd098e0d30daaee67374943"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/RC1-收口/normalize_manifests.mjs",
+      "bytes": 1609,
+      "sha256": "3aa471ef7967b9b6fdebef000793bc1c36a95b9324621fb5ef22d4e20037ba52"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/RC1-收口/register_token.mjs",
+      "bytes": 2727,
+      "sha256": "3f1efd61a35e36fcfc33f37d72458d2ab21c8d5e51ffc1ac2b844122c95069cc"
+    },
+    {
+      "path": "学业工作台/盘点/改革执行台账-20261224.md",
+      "bytes": 152889,
+      "sha256": "acae8392590c6d6e7691d208c3174b8bd1c359c46089fa5807ce1545c2bf503e"
+    },
+    {
+      "path": "学业工作台/盘点/改革接力台/状态-主线.md",
+      "bytes": 113595,
+      "sha256": "95546fbb4afcaf502d566d98aba18caf258802b27281be149bfc894494f3be5b"
+    },
+    {
+      "path": "本地AGENTS/工作总线/总控台.md",
+      "bytes": 33877,
+      "sha256": "8726bbb481b6ba7eda3ac52ffd3c28b238dddb531d4e035e6dfc3bb8312b45bc"
+    },
+    {
+      "path": "本地AGENTS/工作总线/流水.jsonl",
+      "bytes": 72432,
+      "sha256": "b0827452e2f949535d96d67d66b26c8bfcc15af8418c4b884f64b70629ada084"
+    },
+    {
+      "path": "本地AGENTS/工作总线/锁表.md",
+      "bytes": 42435,
+      "sha256": "079c640118529517fe431674815f17c928a0bd5e2e34e9b3354cafc4e9fda0c1"
+    },
+    {
+      "path": "本地AGENTS/现在.md",
+      "bytes": 11483,
+      "sha256": "28bb3e72a9bf1f6e96df01c4c27b13fb668934c2823e6051b82a4bafb2f8daf8"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "paperId": "wh111-g1s-2024-2025-lx-yw",
+  "title": "武汉市部分重点中学2024—2025学年度上学期期末联考高一语文试卷",
+  "subjectCode": "YW",
+  "academicYear": "2024-2025",
+  "region": "武汉市（部分重点中学联考）",
+  "source": {
+    "site": "武汉教育资源网（wh111.com）",
+    "pageUrl": "https://www.wh111.com/yuwen/jingxuanshiti/gaozhongyuwen/gaoyiyuwenqimo/2025-01-18/77861.html",
+    "rightsNote": "本地个人学习编目；可下载≠可再发布，公开传播与再授权范围待核",
+    "files": [
+      {"role": "questions+answers", "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/语文/2024-2025_武汉六校_语文_试题+答案.pdf"}
+    ]
+  },
+  "exam": {
+    "date": "2025-01-15",
+    "dateStatus": "seen",
+    "durationMin": 150,
+    "durationStatus": "seen",
+    "totalScore": 150,
+    "scoreBasis": "卷面第1页「本试卷共8页,23题。满分150分。考试用时150分钟」；一35＋二37＋三18＋四60＝150",
+    "timeText": "考试时间：2025年1月15日上午8:00—10:30",
+    "setter": "武汉六中语文学科组",
+    "reviewer": "圆创教育研究中心 武汉市第一中学"
+  },
+  "pages": {
+    "questionPages": [1, 8],
+    "answerPages": [9, 11],
+    "pageLabel": "高一语文试卷 第N页(共8页)；答案页无页码标注",
+    "pageNumberBasis": "pdf_page（试题页脚与 PDF 页一致；答案接续为 9—11）"
+  },
+  "structure": [
+    {"section": "一（一）", "kind": "single_choice", "questionNos": [1, 3], "scoreEach": 3, "subtotal": 9, "basis": "卷面第2—3页"},
+    {"section": "一（一）", "kind": "solution", "questionNos": [4, 5], "subtotal": 10, "scoreRule": "4题4分、5题6分", "basis": "卷面第3页"},
+    {"section": "一（二）", "kind": "single_choice", "questionNos": [6, 7], "scoreEach": 3, "subtotal": 6, "basis": "卷面第5页"},
+    {"section": "一（二）", "kind": "solution", "questionNos": [8, 9], "subtotal": 10, "scoreRule": "8题4分、9题6分", "basis": "卷面第5页"},
+    {"section": "二（一）", "kind": "multiple_choice", "questionNos": [10, 10], "subtotal": 3, "basis": "卷面第6页（断句三处，每处1分）"},
+    {"section": "二（一）", "kind": "single_choice", "questionNos": [11, 12], "scoreEach": 3, "subtotal": 6, "basis": "卷面第6页"},
+    {"section": "二（一）", "kind": "solution", "questionNos": [13, 14], "subtotal": 13, "scoreRule": "13题8分、14题5分", "basis": "卷面第6页"},
+    {"section": "二（二）", "kind": "single_choice", "questionNos": [15, 15], "subtotal": 3, "basis": "卷面第7页"},
+    {"section": "二（二）", "kind": "solution", "questionNos": [16, 16], "subtotal": 6, "basis": "卷面第7页"},
+    {"section": "二（三）", "kind": "fill_blank", "questionNos": [17, 17], "subtotal": 6, "basis": "卷面第7页"},
+    {"section": "三", "kind": "fill_blank", "questionNos": [18, 18], "subtotal": 2, "basis": "卷面第8页"},
+    {"section": "三", "kind": "solution", "questionNos": [19, 19], "subtotal": 4, "basis": "卷面第8页"},
+    {"section": "三", "kind": "fill_blank", "questionNos": [20, 20], "subtotal": 4, "basis": "卷面第8页"},
+    {"section": "三", "kind": "solution", "questionNos": [21, 22], "scoreEach": 4, "subtotal": 8, "basis": "卷面第8页"},
+    {"section": "四", "kind": "solution", "questionNos": [23, 23], "subtotal": 60, "basis": "卷面第8页"}
+  ],
+  "method": "local_render_visual_catalog_v1",
+  "catalogStatus": "visual_indexed",
+  "catalogNotes": "试题 8 页为扫描页（文本层 58 字符/页），本机 PyMuPDF 130dpi 渲染后逐页视觉核对结构与分值；答案 3 页有可用文字层，答案值取自文本层；未做 OCR、未联网。",
+  "textLayerPages": [9, 10, 11],
+  "localRenderedPages": [1, 2, 3, 4, 5, 6, 7, 8],
+  "issues": [
+    {"code": "answer_numbering_mismatch", "pdfPage": 11, "questionNo": 18, "detail": "答案页「18.（1）邂逅新的树种（2）彼此保持距离」按空号与字数限制对应卷面第20题（1）（2）空，已重挂到20题；卷面18题（甲）（乙）成语答案在答案页缺失，记待核", "severity": "medium"},
+    {"code": "answer_line_unattributed", "pdfPage": 11, "questionNo": 20, "detail": "答案页「20.①而温带、寒带的树则相反②但对异种树却比较包容」与卷面18/20题号均不能可靠对应，未强行归属，记待核", "severity": "medium"},
+    {"code": "writing_prompt_absent", "pdfPage": 11, "questionNo": 23, "detail": "答案页未给写作提示或评分示例，第23题只记材料要点与评分口径，未代写范文", "severity": "low"}
+  ],
+  "items": [
+    {"questionNo": 1, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一（一）/1", "topicTags": ["筛选整合信息", "人工智能与文学"], "answer": {"value": "D", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 2, "pdfPage": 3, "kind": "single_choice", "score": 3, "locator": "一（一）/2", "topicTags": ["根据文本推断", "观点态度"], "answer": {"value": "D", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 3, "pdfPage": 3, "kind": "single_choice", "score": 3, "locator": "一（一）/3", "topicTags": ["论点与论据", "论证分析"], "answer": {"value": "D", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 4, "pdfPage": 3, "kind": "solution", "score": 4, "locator": "一（一）/4", "subparts": ["①", "②", "③", "④"], "topicTags": ["归纳概括", "人工智能写作"], "answer": {"value": "人工智能在写作领域的辅助功能：①收集、整合资料；②撰写情节大纲；③激发叙事灵感；④承担各类制式写作任务。", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 5, "pdfPage": 3, "kind": "solution", "score": 6, "locator": "一（一）/5", "subparts": ["①", "②", "③"], "topicTags": ["归纳概括", "文学独特价值"], "answer": {"value": "人工智能发展背景下文学的独特价值：①文学具有独特的审美意识属性和情感表现方式，能反映社会道德伦理风貌，对读者产生潜移默化的影响；②文学创作源于人的复杂感性经验，作品蕴含个体对世界的认知和自我心灵感受，是人工智能无法复制的；③文学可以让人类反思自身，在科技时代思考文学的独特价值，促使人类不断探索文学与科技的关系。", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 6, "pdfPage": 5, "kind": "single_choice", "score": 3, "locator": "一（二）/6", "topicTags": ["小说内容理解", "分析鉴赏"], "answer": {"value": "C", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 7, "pdfPage": 5, "kind": "single_choice", "score": 3, "locator": "一（二）/7", "topicTags": ["小说艺术特色", "叙事结构"], "answer": {"value": "C", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 8, "pdfPage": 5, "kind": "solution", "score": 4, "locator": "一（二）/8", "subparts": ["①", "②", "③", "④"], "topicTags": ["人物心理", "结合文本分析"], "answer": {"value": "不同人对慢先生“慢”的反应及心理状态：①游人围观议论，以看新奇、滑稽的眼光看待慢先生模仿鹤的行为，表现出好奇心理；②老艺人理解并肯定慢先生的“慢”，认为这是一种修行，体现出理解和欣赏的心理；③主任持嘲讽态度，反映出他对慢先生行为的不理解和轻视；④一些人想向慢先生学习“慢动作”，认为慢动作是生活的仪式，能让人发现内心需求，表现出对当下快节奏生活的反思和对慢生活的向往。", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 9, "pdfPage": 5, "kind": "solution", "score": 6, "locator": "一（二）/9", "subparts": ["①", "②", "③"], "topicTags": ["创意分析", "小说技法"], "answer": {"value": "本文体现创意的方面：①情节创意，真鹤死去、机器鹤出现，以及机器人模仿慢先生的情节设置新奇，打破常规思维；②主题创意，通过慢先生追求“慢”的故事，探讨快节奏生活下人们对慢生活的追求，以及科技与人性、自然关系的主题，富有新意；③人物创意，塑造了慢先生这一独特的人物形象，以其对“慢”的追求展现别样的生活态度，同时机器人的行为也为故事增添独特性。", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 10, "pdfPage": 6, "kind": "multiple_choice", "score": 3, "locator": "二（一）/10", "subparts": ["A", "C", "E"], "topicTags": ["文言断句"], "answer": {"value": ["A", "C", "E"], "pdfPage": 10, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 11, "pdfPage": 6, "kind": "single_choice", "score": 3, "locator": "二（一）/11", "topicTags": ["文言实词", "词语含义比较"], "answer": {"value": "B", "pdfPage": 10, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 12, "pdfPage": 6, "kind": "single_choice", "score": 3, "locator": "二（一）/12", "topicTags": ["内容概述", "筛选整合信息"], "answer": {"value": "D", "pdfPage": 10, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 13, "pdfPage": 6, "kind": "solution", "score": 8, "locator": "二（一）/13", "subparts": ["(1)", "(2)"], "topicTags": ["文言翻译"], "answer": {"value": {"(1)": "夏天适宜听急雨，雨声如同瀑布飞溅的声音；冬天适宜听密雪飘落，声音如同碎玉落地。", "(2)": "我也不禁感到忧伤，感到恐惧，害怕得不敢停留。"}, "pdfPage": 10, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 14, "pdfPage": 6, "kind": "solution", "score": 5, "locator": "二（一）/14", "subparts": ["①", "②"], "topicTags": ["观点印证", "文本互证"], "answer": {"value": "观点在材料中的印证：①王禹偁在竹楼中借赏景、焚香默坐、读书等活动，在江山之外感悟到谪居生活的乐趣，排解了世俗忧虑；②苏轼夜游赤壁，见江山景色变化，在孤鹤、道士的虚幻情境中寄寓复杂情感，在江山之外另有感触。", "pdfPage": 10, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 15, "pdfPage": 7, "kind": "single_choice", "score": 3, "locator": "二（二）/15", "topicTags": ["诗歌鉴赏", "语言与情感"], "answer": {"value": "C", "pdfPage": 10, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 16, "pdfPage": 7, "kind": "solution", "score": 6, "locator": "二（二）/16", "subparts": ["①", "②", "③"], "topicTags": ["诗歌比较阅读", "描写内容"], "answer": {"value": "两首诗描写内容的不同：①《琵琶行》（节选）详细描写琵琶女的弹奏过程，包括弹奏前的准备、弹奏的指法、曲调变化以及音乐效果等，而《夜筝》仅通过“弦凝指咽声停处”简单暗示弹奏过程；②《琵琶行》（节选）对琵琶女的身世经历进行了叙述，展现了她的人生遭遇，《夜筝》则未涉及；③《琵琶行》（节选）通过描写周围环境如“东船西舫悄无言，唯见江心秋月白”侧面烘托音乐效果，《夜筝》主要通过“别有深情一万重”直接表达音乐蕴含的情感。", "pdfPage": 10, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 17, "pdfPage": 7, "kind": "fill_blank", "score": 6, "locator": "二（三）/17", "subparts": ["(1)", "(2)", "(3)"], "topicTags": ["名篇名句默写"], "answer": {"value": {"(1)": "驽马十驾　功在不舍", "(2)": "四十五里　道皆砌石为磴　其级七千有余", "(3)": "人非生而知之者　孰能无惑"}, "pdfPage": 10, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 18, "pdfPage": 8, "kind": "fill_blank", "score": 2, "locator": "三/18", "subparts": ["甲", "乙"], "topicTags": ["成语使用", "语言运用"], "answer": {"value": "待核：答案页未给出（甲）（乙）两空的成语答案（该行内容实为第20题补写答案），不自行拟答", "pdfPage": 11, "basis": "missing", "independentReview": false}, "issues": [{"code": "answer_numbering_mismatch", "pdfPage": 11, "detail": "（甲）（乙）成语答案在答案页缺失，记待核", "severity": "medium"}]},
+    {"questionNo": 19, "pdfPage": 8, "kind": "solution", "score": 4, "locator": "三/19", "subparts": ["②", "⑤"], "topicTags": ["语病修改", "语言运用"], "answer": {"value": "②句中“独立各自”语义重复，可改为“各自独立”；⑤句中“吃掉”缺少主语，可改为“被吃掉”。", "pdfPage": 11, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 20, "pdfPage": 8, "kind": "fill_blank", "score": 4, "locator": "三/20", "subparts": ["(1)", "(2)"], "topicTags": ["语句补写", "语意连贯"], "answer": {"value": {"(1)": "邂逅新的树种", "(2)": "彼此保持距离"}, "pdfPage": 11, "basis": "embedded_reference", "independentReview": false}, "issues": [{"code": "answer_reassigned", "pdfPage": 11, "detail": "答案页标为「18.（1）（2）」的两空按空号与字数限制对应本题（1）（2）空，已重挂并留痕", "severity": "medium"}]},
+    {"questionNo": 21, "pdfPage": 8, "kind": "solution", "score": 4, "locator": "三/21", "subparts": ["①", "②"], "topicTags": ["表达效果", "拟人手法"], "answer": {"value": "①运用拟人手法，将大树赋予人的社交特征，形象生动地描绘出热带森林中大树对同种树和异种树不同的生长关系；②使语言更加活泼有趣，增强了文章的可读性，易于读者理解和接受。", "pdfPage": 11, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 22, "pdfPage": 8, "kind": "solution", "score": 4, "locator": "三/22", "subparts": ["①", "②"], "topicTags": ["整本书阅读", "乡土中国"], "answer": {"value": "①乡土社会是熟人社会，重人情轻契约。②乡土社会中长老具有绝对权威。", "pdfPage": 11, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 23, "pdfPage": 8, "kind": "solution", "score": 60, "locator": "四/23", "subparts": ["写作"], "topicTags": ["材料作文", "书本阅读与短视频"], "answer": {"value": "写作（60分）。材料：媒介技术发展、短视频获取知识便捷，许多人越来越不爱读书；要求思考书本阅读是否还有独特意义与价值，选准角度、明确文体、自拟标题、不少于800字。答案页未给写作提示，按高考作文评分标准评分，未代写范文。", "pdfPage": 11, "basis": "missing", "independentReview": false}, "issues": [{"code": "writing_prompt_absent", "pdfPage": 11, "detail": "答案页无写作提示，只记材料要点与评分口径", "severity": "low"}]}
+  ]
+}

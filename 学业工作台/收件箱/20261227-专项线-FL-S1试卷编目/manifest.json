@@ -2,55 +2,48 @@
   "package": "20261227-专项线-FL-S1试卷编目",
   "line": "专项线（商汤小浣熊）",
   "date": "2026-12-27",
-  "task": "FL-S1 照 EXT-C 小样与交接包批量编目高一上期末替代卷（第1批）",
-  "inputRoot": "学业工作台/收件箱/20261227-百度搭子-本体内容与数据",
-  "inputValidatorSha256": "7e1966bd8f2108faa608b30a8e7e281ffb9696cb349d587722f0ff30cd8ac317",
+  "task": "FL-S1 照 EXT-C 交接包批量编目高一上期末替代卷（第1—2批）",
   "corpus": {
     "pdfFiles": 32,
     "pages": 226,
-    "paperPacks": 25,
-    "note": "32 个 PDF 按试题+答案归并为 25 个卷包；EXT-C 小样已覆盖 数学·常青 2023-2024，本批未重复计入"
+    "paperPacks": 25
   },
   "batches": {
-    "total": 6,
-    "pass": 5,
+    "total": 8,
+    "pass": 7,
     "blocked": 1,
-    "items": 122,
-    "scoreTotal": 600,
-    "passItems": 103,
-    "passScore": 500
+    "items": 168,
+    "scoreTotal": 900
   },
   "notStarted": {
-    "count": 18,
-    "reason": "无答案契约冲突 5、缺页 1、手写答案 2、语文英语结构口径待定 10"
-  },
-  "boundaries": [
-    "只写本收件包",
-    "不改应用/content/法/AGENTS/契约",
-    "未联网",
-    "未安装 OCR 引擎",
-    "未打包未部署未动安装版与用户数据"
-  ],
-  "scripts": {
-    "validate_catalog.py": "EXT-C 原件副本，未改动",
-    "make_batch.py": "本线新增",
-    "summarize.py": "本线新增"
+    "count": 16,
+    "reasons": {
+      "cid_garbled": 3,
+      "scan_no_answer": 1,
+      "pending_visual": 2,
+      "feasible_next": 2,
+      "audio_dependency": 2,
+      "no_answer": 1,
+      "handwriting": 2,
+      "missing_page": 1,
+      "no_answer_2": 2
+    }
   },
   "files": [
     {
       "path": "README-交付说明.md",
-      "bytes": 6386,
-      "sha256": "4416d5fa1a8a98de634a735a391894828d1b2633ea93cd709bb38fcfe0b50c5e"
+      "bytes": 8674,
+      "sha256": "f9bf9821927a93dbcd43aa685481759c5f33f60cecb16f4734fe43aa87cd4b9d"
     },
     {
       "path": "flash-batches/feedback.jsonl",
-      "bytes": 7626,
-      "sha256": "96fb1a303af91afcee8ba9990c0edfc8b22ca5b0e4dabdf3040548fdb300cea1"
+      "bytes": 10842,
+      "sha256": "e34f558250ca2c965a658f2ee5ed75431b59bde8e1755583a83699183574c932"
     },
     {
       "path": "flash-batches/index.jsonl",
-      "bytes": 2756,
-      "sha256": "baed8834bc085537f73ba6eba6cf5f48e4b0b79cf68f259bc9b79f3aecc8eae9"
+      "bytes": 3669,
+      "sha256": "f70fe4c5bc45ffd0f9de22e215c7fea8a613c4b886b8ba4d1136eda1f71eb918"
     },
     {
       "path": "flash-batches/wh111-g1s-2022-2023-ja-hx/issues.jsonl",
@@ -113,6 +106,26 @@
       "sha256": "3dd002bc2b68d06deafe522649c34225fcc1ade69859791bd2ee031b740c7156"
     },
     {
+      "path": "flash-batches/wh111-g1s-2022-2023-jz-yw/issues.jsonl",
+      "bytes": 472,
+      "sha256": "eed2c6e6455e44e4aff55ab57f86d2e4fa392bf61e4520e0085c074e01e2ce5a"
+    },
+    {
+      "path": "flash-batches/wh111-g1s-2022-2023-jz-yw/items.jsonl",
+      "bytes": 15365,
+      "sha256": "5b776bb643e76b1a6a0f3e03bfa16564655dbfce344faa7880c0de5c702b492f"
+    },
+    {
+      "path": "flash-batches/wh111-g1s-2022-2023-jz-yw/paper.json",
+      "bytes": 5449,
+      "sha256": "773198f8862492dbe1ba8cf642dc04f7e8a570ccd96791e1c34b19ffe84cbcb8"
+    },
+    {
+      "path": "flash-batches/wh111-g1s-2022-2023-jz-yw/run.json",
+      "bytes": 1573,
+      "sha256": "de9486898f16c47e47264a4443b77ab40f079f0d47989f44f545c912e3e3ff1c"
+    },
+    {
       "path": "flash-batches/wh111-g1s-2023-2024-lx-hx/issues.jsonl",
       "bytes": 743,
       "sha256": "fb58324a28ab18d2ba8a50c36da4d643a856a15d42fc1848afd686cf5605d1c9"
@@ -173,9 +186,74 @@
       "sha256": "f3cc5a43f595a114ebd123508c7ff73cd9120211936d6e384065cd72fed7a2c4"
     },
     {
+      "path": "flash-batches/wh111-g1s-2024-2025-lx-yw/issues.jsonl",
+      "bytes": 1480,
+      "sha256": "59bc0963060d56f84a0c235467399d104f18e6257dce672a28bf692cf11e6f7d"
+    },
+    {
+      "path": "flash-batches/wh111-g1s-2024-2025-lx-yw/items.jsonl",
+      "bytes": 16461,
+      "sha256": "ace920afe4748a374e33be3188c9df213156d6eee96d686baee5e7b09c33bd01"
+    },
+    {
+      "path": "flash-batches/wh111-g1s-2024-2025-lx-yw/paper.json",
+      "bytes": 5669,
+      "sha256": "3b7d7f8c6de43ea6d7df77b71739cec81151c7e7bba223e1ff29268a2a26801e"
+    },
+    {
+      "path": "flash-batches/wh111-g1s-2024-2025-lx-yw/run.json",
+      "bytes": 2775,
+      "sha256": "9baee6b573d507602bbd22f207d91d73be700eb1f02b4cb57dbb7c637e6a0339"
+    },
+    {
+      "path": "flash-batches/_specs/wh111-g1s-2022-2023-ja-hx.json",
+      "bytes": 9450,
+      "sha256": "810a3962e7928f230c636ed982eb17735dcf59d2171bed8b8357c021c9c303cc"
+    },
+    {
+      "path": "flash-batches/_specs/wh111-g1s-2022-2023-ja-sw.json",
+      "bytes": 10532,
+      "sha256": "2b2e67c1c33b5e11c17892214d498d272fae6a2759afd1cdb862fddee3de7833"
+    },
+    {
+      "path": "flash-batches/_specs/wh111-g1s-2022-2023-jz-hx.json",
+      "bytes": 9298,
+      "sha256": "5f37d5c068b3ea9144ccbe14bf38f7dbb971300605b99b944e05f12255731597"
+    },
+    {
+      "path": "flash-batches/_specs/wh111-g1s-2022-2023-jz-yw.json",
+      "bytes": 13586,
+      "sha256": "6b9bbb66d3d382f16c52f3ffa726ed03bf5973d616ebcb8957df1401892f3f9d"
+    },
+    {
+      "path": "flash-batches/_specs/wh111-g1s-2023-2024-lx-hx.json",
+      "bytes": 9686,
+      "sha256": "b7658e7a24c3202240b4b9df11399f83a7cc9df98d9d65538794aecb2a9eefc3"
+    },
+    {
+      "path": "flash-batches/_specs/wh111-g1s-2023-2024-lx-sw.json",
+      "bytes": 10145,
+      "sha256": "527bcd32e122b56f69fea671b57ab7efb84466d116e020bc0f7c655b9201635f"
+    },
+    {
+      "path": "flash-batches/_specs/wh111-g1s-2024-2025-lx-hx.json",
+      "bytes": 7995,
+      "sha256": "0a2e239045466aa688972138feaeb91865eb8b10e5170fff52ba31f21b096c54"
+    },
+    {
+      "path": "flash-batches/_specs/wh111-g1s-2024-2025-lx-yw.json",
+      "bytes": 15336,
+      "sha256": "722a9137dba0a80d0c4989bd35dce7434b48768c66a69eb917e3ac7a7c9ccfd4"
+    },
+    {
       "path": "scripts/make_batch.py",
       "bytes": 6686,
       "sha256": "311cbdab5b1c9d5250864aa34cf6917040ac54a985b3470980988bafda99bed5"
+    },
+    {
+      "path": "scripts/revalidate.py",
+      "bytes": 943,
+      "sha256": "73630fce18fb660c646b54f2f89c210d3c5e954ffbf0e11d9163c3b6782c638a"
     },
     {
       "path": "scripts/summarize.py",
@@ -187,9 +265,5 @@
       "bytes": 4944,
       "sha256": "7e1966bd8f2108faa608b30a8e7e281ffb9696cb349d587722f0ff30cd8ac317"
     }
-  ],
-  "title": "FL-S1 试卷编目（第1批：6 卷包）",
-  "target": "app",
-  "status": "待验收",
-  "manifest_updated": "2026-12-27"
+  ]
 }

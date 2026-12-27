@@ -1,0 +1,220 @@
+{
+  "schema": "workbench/exam-catalog/v1",
+  "paperId": "wh111-g1s-2024-2025-lx-yw",
+  "title": "武汉市部分重点中学2024—2025学年度上学期期末联考高一语文试卷",
+  "subjectCode": "YW",
+  "grade": "高一上",
+  "academicYear": "2024-2025",
+  "term": "第一学期",
+  "region": "武汉市（部分重点中学联考）",
+  "paperRole": "期末替代卷",
+  "source": {
+    "site": "武汉教育资源网（wh111.com）",
+    "pageUrl": "https://www.wh111.com/yuwen/jingxuanshiti/gaozhongyuwen/gaoyiyuwenqimo/2025-01-18/77861.html",
+    "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/语文/2024-2025_武汉六校_语文_试题+答案.pdf",
+    "sha256": "44c4d4849a71aacbdaf59a988ed4fd1dc505f518e250195be7146532f307a0f0",
+    "bytes": 2077313,
+    "rightsNote": "本地个人学习编目；可下载≠可再发布，公开传播与再授权范围待核",
+    "files": [
+      {
+        "role": "questions+answers",
+        "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/语文/2024-2025_武汉六校_语文_试题+答案.pdf",
+        "sha256": "44c4d4849a71aacbdaf59a988ed4fd1dc505f518e250195be7146532f307a0f0",
+        "bytes": 2077313,
+        "pdfPages": 11
+      }
+    ]
+  },
+  "exam": {
+    "date": "2025-01-15",
+    "dateStatus": "seen",
+    "durationMin": 150,
+    "durationStatus": "seen",
+    "totalScore": 150,
+    "scoreBasis": "卷面第1页「本试卷共8页,23题。满分150分。考试用时150分钟」；一35＋二37＋三18＋四60＝150",
+    "timeText": "考试时间：2025年1月15日上午8:00—10:30",
+    "setter": "武汉六中语文学科组",
+    "reviewer": "圆创教育研究中心 武汉市第一中学"
+  },
+  "pages": {
+    "questionPages": [
+      1,
+      8
+    ],
+    "answerPages": [
+      9,
+      11
+    ],
+    "pageLabel": "高一语文试卷 第N页(共8页)；答案页无页码标注",
+    "pageNumberBasis": "pdf_page（试题页脚与 PDF 页一致；答案接续为 9—11）",
+    "pdfTotal": 11
+  },
+  "structure": [
+    {
+      "section": "一（一）",
+      "kind": "single_choice",
+      "questionNos": [
+        1,
+        3
+      ],
+      "scoreEach": 3,
+      "subtotal": 9,
+      "basis": "卷面第2—3页"
+    },
+    {
+      "section": "一（一）",
+      "kind": "solution",
+      "questionNos": [
+        4,
+        5
+      ],
+      "subtotal": 10,
+      "scoreRule": "4题4分、5题6分",
+      "basis": "卷面第3页"
+    },
+    {
+      "section": "一（二）",
+      "kind": "single_choice",
+      "questionNos": [
+        6,
+        7
+      ],
+      "scoreEach": 3,
+      "subtotal": 6,
+      "basis": "卷面第5页"
+    },
+    {
+      "section": "一（二）",
+      "kind": "solution",
+      "questionNos": [
+        8,
+        9
+      ],
+      "subtotal": 10,
+      "scoreRule": "8题4分、9题6分",
+      "basis": "卷面第5页"
+    },
+    {
+      "section": "二（一）",
+      "kind": "multiple_choice",
+      "questionNos": [
+        10,
+        10
+      ],
+      "subtotal": 3,
+      "basis": "卷面第6页（断句三处，每处1分）"
+    },
+    {
+      "section": "二（一）",
+      "kind": "single_choice",
+      "questionNos": [
+        11,
+        12
+      ],
+      "scoreEach": 3,
+      "subtotal": 6,
+      "basis": "卷面第6页"
+    },
+    {
+      "section": "二（一）",
+      "kind": "solution",
+      "questionNos": [
+        13,
+        14
+      ],
+      "subtotal": 13,
+      "scoreRule": "13题8分、14题5分",
+      "basis": "卷面第6页"
+    },
+    {
+      "section": "二（二）",
+      "kind": "single_choice",
+      "questionNos": [
+        15,
+        15
+      ],
+      "subtotal": 3,
+      "basis": "卷面第7页"
+    },
+    {
+      "section": "二（二）",
+      "kind": "solution",
+      "questionNos": [
+        16,
+        16
+      ],
+      "subtotal": 6,
+      "basis": "卷面第7页"
+    },
+    {
+      "section": "二（三）",
+      "kind": "fill_blank",
+      "questionNos": [
+        17,
+        17
+      ],
+      "subtotal": 6,
+      "basis": "卷面第7页"
+    },
+    {
+      "section": "三",
+      "kind": "fill_blank",
+      "questionNos": [
+        18,
+        18
+      ],
+      "subtotal": 2,
+      "basis": "卷面第8页"
+    },
+    {
+      "section": "三",
+      "kind": "solution",
+      "questionNos": [
+        19,
+        19
+      ],
+      "subtotal": 4,
+      "basis": "卷面第8页"
+    },
+    {
+      "section": "三",
+      "kind": "fill_blank",
+      "questionNos": [
+        20,
+        20
+      ],
+      "subtotal": 4,
+      "basis": "卷面第8页"
+    },
+    {
+      "section": "三",
+      "kind": "solution",
+      "questionNos": [
+        21,
+        22
+      ],
+      "scoreEach": 4,
+      "subtotal": 8,
+      "basis": "卷面第8页"
+    },
+    {
+      "section": "四",
+      "kind": "solution",
+      "questionNos": [
+        23,
+        23
+      ],
+      "subtotal": 60,
+      "basis": "卷面第8页"
+    }
+  ],
+  "expectedItemCount": 23,
+  "catalog": {
+    "method": "local_render_visual_catalog_v1",
+    "contentState": "raw",
+    "catalogStatus": "visual_indexed",
+    "independentReview": false,
+    "activeEligible": false,
+    "notes": "试题 8 页为扫描页（文本层 58 字符/页），本机 PyMuPDF 130dpi 渲染后逐页视觉核对结构与分值；答案 3 页有可用文字层，答案值取自文本层；未做 OCR、未联网。"
+  }
+}

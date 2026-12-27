@@ -1,0 +1,60 @@
+{
+  "schema": "workbench/exam-catalog-run/v1",
+  "runId": "fls1-wh111-g1s-2022-2023-jz-yw-20261227T051758Z",
+  "paperId": "wh111-g1s-2022-2023-jz-yw",
+  "operator": "专项线（商汤小浣熊）",
+  "startedAt": "",
+  "finishedAt": "2026-12-27T05:17:58+00:00",
+  "status": "success",
+  "pdfCount": 1,
+  "pageCount": 13,
+  "itemCount": 23,
+  "scoreTotal": 150,
+  "textLayerPages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "localRenderedPages": [],
+  "ocrEngine": null,
+  "ocrVersion": null,
+  "validationStatus": "PASS",
+  "validationErrors": [],
+  "sourceOnlyAnswerCount": 23,
+  "independentlyReviewedCount": 0,
+  "crossPageItems": 0,
+  "figureItems": 0,
+  "handwritingPages": [],
+  "unclearPages": [],
+  "issues": [
+    {
+      "code": "subjective_answer_condensed",
+      "pdfPage": 11,
+      "questionNo": null,
+      "detail": "主观题答案为参考答案要点摘录（分点与评分说明保留），非逐字全文；第23题作文只给立意示例与评分口径，未生成范文",
+      "severity": "low"
+    },
+    {
+      "code": "answer_page_split",
+      "pdfPage": 12,
+      "questionNo": 15,
+      "detail": "参考答案第1页覆盖1—14题，第2页覆盖15—23题；跨页处按题号归属记 answer.pdfPage",
+      "severity": "low"
+    }
+  ],
+  "elapsedSec": null,
+  "blocker": null,
+  "samplePath": "flash-batches/wh111-g1s-2022-2023-jz-yw/paper.json",
+  "nextAction": "hold",
+  "validationNote": "全部检查通过"
+}

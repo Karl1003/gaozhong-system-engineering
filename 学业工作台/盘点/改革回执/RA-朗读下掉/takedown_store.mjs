@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+const fp = 'E:/高中系统工程/学业工作台/应用/src/store.js';
+const raw = fs.readFileSync(fp, 'utf8');
+const lines = raw.split(/\n/);
+const i = lines.findIndex(l => l.startsWith("const VOICE_KEY = 'wb-voice-v1';"));
+const j = lines.findIndex(l => l.startsWith('if (document.readyState === \'loading\') { document.addEventListener(\'DOMContentLoaded\', initReaderClicks)'));
+if (i !== 90 || j < 0) throw new Error('boundaries unexpected ' + i + ' ' + j + ' :: ' + lines[i] + ' :: ' + lines[j]);
+const before = lines.length;
+const out = lines.slice(0, i).concat(lines.slice(j + 1));
+fs.writeFileSync(fp, out.join('\n'), 'utf8');
+console.log(JSON.stringify({ removedLines: j + 1 - i, before, after: out.length, line91After: out[i] }));

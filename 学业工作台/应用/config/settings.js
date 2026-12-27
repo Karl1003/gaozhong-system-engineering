@@ -22,12 +22,13 @@
     // 布局
     railIcon: false, rightRail: false, startView: 'today',
     fontBody: 'noto-sans-sc', fontDisplay: 'noto-serif-sc', fontMono: 'jetbrains-mono',
+    fontReading: 'noto-serif-sc', fontUi: 'inter', fontData: 'jetbrains-mono', fontAccent: 'lxgw-wenkai',
     // 通用
     taskMinutes: 15, showDock: true, showMethod: true, showStatus: true,
     // 声音：三层分开、默认安静；事件级 sfxEvents 先留键，首发界面只露总开关 / 音色套 / 总档位
-    voice: '', voiceEn: '', voiceRate: 1, duckOthers: true,
+    voice: '', voiceEn: '', voiceTemplate: 'xiaoxiao', voiceEnTemplate: 'ava', voiceRate: 1, duckOthers: true,
     sfx: false, sfxKit: 'auto', sfxLevel: 'mid', sfxEvents: {},
-    bgm: false, bgmPick: 'auto', bgmTrack: 'auto', bgmLevel: 'low', bgmDuck: 'mute'
+    bgm: false, bgmPick: 'auto', bgmTrack: 'auto', bgmLevel: 'low', bgmDuck: 'mute', bgmFlow: 'rotate'
   };
   /* 基底＝配色、材质与结构的完整底子；现役 core 只进设置网格，archived 仅兼容旧存储。 */
   /* 基底语义唯一源在 config/bases.js（window.WB_BASES）；这里只取用，不复制文案 */
@@ -39,20 +40,27 @@
     for (var i = 0; i < BASES.length; i++) if (BASES[i].k === k) return BASES[i];
     return BASES[0] || { k: 'coldlight', n: '轨道控制', c: '#48d6b0', d: '', doc: '', recipe: [] };
   }
-  /* 三档字体：id 与 config/fonts-catalog.json 对应；契约与 @font-face 在 config/fonts.css */
+  /* 字体档位：id 与 config/fonts-catalog.json 对应；契约与 @font-face 在 config/fonts.css */
   var FONTS = {
-    body: [['noto-sans-sc', '思源黑体'], ['lxgw-wenkai', '霞鹜文楷'], ['inter', 'Inter'], ['ibm-plex-sans', 'IBM Plex Sans']],
-    display: [['noto-serif-sc', '思源宋体'], ['newsreader', 'Newsreader'], ['lxgw-wenkai', '霞鹜文楷'], ['inter', 'Inter']],
-    mono: [['jetbrains-mono', 'JetBrains Mono'], ['ibm-plex-mono', 'IBM Plex Mono']]
+    body: [['noto-sans-sc', '思源黑体 + DM Sans'], ['lxgw-neoxihei', '霞鹜新晰黑'], ['lxgw-wenkai', '霞鹜文楷'], ['inter', 'Inter'], ['ibm-plex-sans', 'IBM Plex Sans']],
+    display: [['noto-serif-sc', '思源宋体 + Playfair'], ['smiley-sans', '得意黑'], ['lxgw-wenkai', '霞鹜文楷'], ['newsreader', 'Newsreader'], ['playfair-display', 'Playfair'], ['inter', 'Inter'], ['space-grotesk', 'Space Grotesk'], ['oswald', 'Oswald']],
+    mono: [['jetbrains-mono', 'JetBrains Mono'], ['fira-code', 'Fira Code'], ['ibm-plex-mono', 'IBM Plex Mono'], ['space-grotesk', 'Space Grotesk']],
+    reading: [['noto-serif-sc', '思源宋体 + Libre Baskerville'], ['libre-baskerville', 'Libre Baskerville'], ['source-serif-4', 'Source Serif 4'], ['newsreader', 'Newsreader'], ['lxgw-wenkai', '霞鹜文楷'], ['lxgw-neoxihei', '霞鹜新晰黑'], ['noto-sans-sc', '思源黑体']],
+    ui: [['inter', 'Inter + 新晰黑'], ['lxgw-neoxihei', '霞鹜新晰黑'], ['dm-sans', 'DM Sans'], ['manrope', 'Manrope'], ['ibm-plex-sans', 'IBM Plex Sans'], ['noto-sans-sc', '思源黑体']],
+    data: [['jetbrains-mono', 'JetBrains Mono'], ['space-grotesk', 'Space Grotesk'], ['bebas-neue', 'Bebas Neue'], ['fira-code', 'Fira Code'], ['ibm-plex-mono', 'IBM Plex Mono'], ['inter', 'Inter']],
+    accent: [['lxgw-wenkai', '霞鹜文楷 + Cormorant'], ['cormorant-garamond', 'Cormorant'], ['playfair-display', 'Playfair'], ['smiley-sans', '得意黑'], ['bebas-neue', 'Bebas Neue'], ['noto-serif-sc', '思源宋体 + Playfair'], ['oswald', 'Oswald'], ['space-grotesk', 'Space Grotesk']]
   };
   function normalize(s) {
     var LEGACY = { ainative: 1, claude: 1, deepseek: 1, gpt: 1, gemini: 1 };
     if (Object.prototype.hasOwnProperty.call(LEGACY, s.base)) s.base = 'coldlight';
     ['skel', 'palette', 'noAiColor', 'accent'].forEach(function (k) { delete s[k]; });
     s.voiceRate = snapRate(s.voiceRate);
+    if (!s.voiceTemplate) s.voiceTemplate = 'xiaoxiao';
+    if (!s.voiceEnTemplate) s.voiceEnTemplate = 'ava';
     if (['std', 'soft', 'deep'].indexOf(s.eye) < 0) s.eye = 'soft';
     if (s.bgmTrack && BGM_LEGACY[s.bgmTrack]) s.bgmTrack = BGM_LEGACY[s.bgmTrack];
     if (s.bgmPick === 'classic' || s.bgmPick === 'classical') s.bgmPick = 'auto';
+    if (s.bgmFlow !== 'loop') s.bgmFlow = 'rotate';
     for (var i = 0; i < BASES.length; i++) if (BASES[i].k === s.base) return s;
     s.base = 'coldlight';
     return s;
@@ -62,7 +70,7 @@
   var SOUND_LEVELS = [['off', '关'], ['low', '低'], ['mid', '中'], ['high', '高']];
   var SOUND_KITS = [['auto', '跟随基底'], ['coldlight', '轨道控制'], ['soviet', '苏维埃波']];
   var SFX_UI_CATS = [['select', '轻触'], ['confirm', '确认'], ['panel-open', '面板打开'], ['panel-close', '面板关闭'], ['complete', '完成'], ['alert', '告警'], ['nav', '导航']];
-  var SFX_RECITE_CATS = [['open', '开页'], ['page', '翻页'], ['read', '朗读开始'], ['mark', '已背确认']];
+  var SFX_RECITE_CATS = [['open', '开页'], ['page', '翻页'], ['read', '背诵开始'], ['mark', '已背确认']];
   var VOICE_RATES = [['0.8', '0.8×'], ['1', '1×'], ['1.5', '1.5×'], ['2', '2×']];
   function snapRate(r) {
     r = Number(r) || 1;
@@ -70,11 +78,106 @@
     VOICE_RATES.forEach(function (p) { var v = +p[0]; var d = Math.abs(v - r); if (d <= diff) { diff = d; best = v; } });
     return best;
   }
-  var BGM_LEGACY = { 'coldlight-main-reading': 'coldlight-sector', 'coldlight-focus-practice': 'coldlight-pulse', 'coldlight-engineering-console': 'coldlight-data-packet' };
+  var BGM_LEGACY = {
+    'coldlight-main-reading': 'coldlight-sector', 'coldlight-focus-practice': 'coldlight-pulse', 'coldlight-engineering-console': 'coldlight-data-packet',
+    'classical-mozart-piano': 'classical-mozart-40', 'classical-ode': 'classical-beethoven-5', 'classical-elise': 'classical-canon',
+    'classical-wagner-pilgrim': 'classical-wagner-valkyrie', 'classical-newworld': 'classical-swan', 'classical-spring': 'classical-nutcracker',
+    'classical-radetzky': 'classical-beethoven-5', 'classical-dawn': 'classical-mozart-nacht',
+    'soviet-moscow-nights': 'soviet-victory', 'soviet-sacred-war': 'soviet-stalingrad', 'soviet-kalinka': 'soviet-katyusha', 'soviet-red-army': 'soviet-army-march'
+  };
+  var bgmFilter = { base: 'all', cat: 'all', q: '' };
+  var BGM_BASE_TABS = [['all', '全部基底'], ['coldlight', '轨道控制'], ['soviet', '苏维埃波']];
+  var BGM_CAT_TABS = [['all', '全部类别'], ['ordinary', '普通 BGM'], ['recite', '必背配乐'], ['legacy', '旧版 / 短段']];
+  function allBgmTracks() {
+    return (window.WBSOUND && window.WBSOUND.bgm && window.WBSOUND.bgm.tracks) || [];
+  }
+  function bgmDurationText(s) {
+    var n = Number(s);
+    if (!isFinite(n) || n <= 0) return '';
+    var sec = Math.round(n), m = Math.floor(sec / 60), r = sec % 60;
+    return m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function bgmMeta(t) {
+    var label = String(t.label || t.id || '');
+    var parts = label.split(/\s*·\s*/);
+    var rawKind = parts.length > 2 ? parts[1] : '';
+    var title = parts.length > 2 ? parts.slice(2).join(' · ') : label;
+    var cat = 'ordinary';
+    if (String(t.id).indexOf('recite-') === 0 || rawKind.indexOf('必背') >= 0) cat = 'recite';
+    else if (rawKind.indexOf('旧版') >= 0 || t.id === 'soviet-march') cat = 'legacy';
+    var composer = String(t.composer || '');
+    if (composer === '—') composer = '';
+    var performer = String(t.performer || '');
+    var tags = Array.isArray(t.tags) ? t.tags.join(' ') : '';
+    var scene = String(t.scene || '');
+    var durationText = bgmDurationText(t.duration);
+    var detail = [composer, performer, durationText].filter(Boolean).join(' · ');
+    var baseName = baseOf(t.base).n;
+    var catLabel = cat === 'recite' ? '必背配乐' : cat === 'legacy' ? '旧版 / 短段' : '普通 BGM';
+    return {
+      id: t.id, base: t.base, baseName: baseName, title: title,
+      kind: rawKind || 'BGM', cat: cat, catLabel: catLabel,
+      composer: composer, performer: performer, tags: tags, scene: scene, durationText: durationText,
+      detail: detail, source: String(t.source || ''),
+      search: [title, label, baseName, catLabel, composer, performer, tags, scene].join(' ').toLowerCase(),
+      raw: t
+    };
+  }
+  function bgmTrackById(id) {
+    var list = allBgmTracks();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
   function bgmTracks() {
-    var list = (window.WBSOUND && window.WBSOUND.bgm && window.WBSOUND.bgm.tracks) || [];
-    var base = DRAFT && DRAFT.base;
-    return list.filter(function (t) { return !base || t.base === base; }).map(function (t) { return [t.id, t.label]; });
+    return allBgmTracks().map(function (t) { return [t.id, t.label]; });
+  }
+  function bgmFiltered() {
+    var q = String(bgmFilter.q || '').trim().toLowerCase();
+    return allBgmTracks().map(bgmMeta).filter(function (t) {
+      if (bgmFilter.base !== 'all' && t.base !== bgmFilter.base) return false;
+      if (bgmFilter.cat !== 'all' && t.cat !== bgmFilter.cat) return false;
+      if (q && t.search.indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+  function bgmNowTitle() {
+    if (!DRAFT) return '';
+    if (DRAFT.bgmPick === 'manual') {
+      var t = bgmTrackById(DRAFT.bgmTrack);
+      return t ? bgmMeta(t).title : '尚未选择固定曲目';
+    }
+    return '跟随基底自动切曲';
+  }
+  function bgmFlowLabel() { return DRAFT && DRAFT.bgmFlow === 'loop' ? '单曲循环' : '播完轮播下一首'; }
+  function bgmNowSub() {
+    if (!DRAFT) return '';
+    if (DRAFT.bgmPick === 'manual') {
+      var t = bgmTrackById(DRAFT.bgmTrack);
+      if (!t) return '在曲库点「选用」，或切回跟随基底';
+      var m = bgmMeta(t);
+      return m.baseName + ' · ' + bgmFlowLabel();
+    }
+    return bgmFlowLabel() + ' · 可在曲库点「选用」固定';
+  }
+  function bgmLibraryHtml() {
+    var list = bgmFiltered();
+    if (!list.length) return '<div class="wb-track-empty">没有匹配的曲目。清空搜索或切回「全部基底 / 全部类别」。</div>';
+    return list.map(function (t) {
+      var sel = DRAFT.bgmPick === 'manual' && DRAFT.bgmTrack === t.id;
+      return '<article class="wb-track' + (sel ? ' on' : '') + '" data-track-id="' + t.id + '"' + (t.source ? ' title="来源：' + t.source + '"' : '') + '>' +
+        '<div class="wb-track__meta">' +
+          '<span class="wb-track__tag wb-track__tag--base ' + (t.base === 'soviet' ? 'is-soviet' : 'is-coldlight') + '">' + t.baseName + '</span>' +
+          '<span class="wb-track__tag">' + t.catLabel + '</span>' +
+          (t.scene ? '<span class="wb-track__tag">' + t.scene + '</span>' : '') +
+        '</div>' +
+        '<b class="wb-track__title">' + t.title + '</b>' +
+        '<small class="wb-track__sub">' + (t.detail ? t.kind + ' · ' + t.detail : t.kind + (t.cat === 'legacy' ? ' · 仅手动试听' : '')) + '</small>' +
+        '<div class="wb-track__acts">' +
+          '<button class="wb-btn wb-track__preview" type="button" data-bgm-preview="' + t.id + '">▶ 试听</button>' +
+          '<button class="wb-btn wb-track__pick' + (sel ? ' on' : '') + '" type="button" data-bgm-pick="' + t.id + '">' + (sel ? '✓ 已选' : '选用') + '</button>' +
+        '</div>' +
+      '</article>';
+    }).join('');
   }
 
   var S = load();
@@ -102,13 +205,20 @@
         s.parallax = true; s.cursor = true; s.fxTuned = 1;
         persist(s);
       }
-      /* 朗读音色/语速旧键迁入总表；之后由 apply 反向镜像回旧键 */
+      /* 旧朗读音色/语速键仅作存档兼容（2026-12-27 朗读功能已下掉，不再有朗读引擎读取） */
       if (raw.voice === undefined || raw.voiceEn === undefined || raw.voiceRate === undefined) {
         try {
           if (raw.voice === undefined) s.voice = localStorage.getItem('wb-voice-v1') || '';
           if (raw.voiceEn === undefined) s.voiceEn = localStorage.getItem('wb-voice-en-v1') || '';
           if (raw.voiceRate === undefined) s.voiceRate = Number(localStorage.getItem('wb-voice-rate-v1')) || 1;
         } catch (e) {}
+      }
+      /* 旧版默认把本机机械音排在前面；首次升级改用自然声音模板，已有明确选择仍保留 */
+      if (raw.voiceTemplate === undefined) {
+        if (/Huihui|Kangkang|Yaoyao/i.test(String(s.voice || ''))) s.voice = '';
+      }
+      if (raw.voiceEnTemplate === undefined) {
+        if (/Huihui|Kangkang|Yaoyao/i.test(String(s.voiceEn || ''))) s.voiceEn = '';
       }
       return normalize(s);
     } catch (e) { return normalize(Object.assign({}, DEFAULTS)); }
@@ -184,6 +294,10 @@
     html.setAttribute('data-font-body', s.fontBody || 'noto-sans-sc');
     html.setAttribute('data-font-display', s.fontDisplay || 'noto-serif-sc');
     html.setAttribute('data-font-mono', s.fontMono || 'jetbrains-mono');
+    html.setAttribute('data-font-reading', s.fontReading || 'noto-serif-sc');
+    html.setAttribute('data-font-ui', s.fontUi || 'inter');
+    html.setAttribute('data-font-data', s.fontData || 'jetbrains-mono');
+    html.setAttribute('data-font-accent', s.fontAccent || 'lxgw-wenkai');
     html.setAttribute('data-theme', night ? 'night' : 'day');
     html.setAttribute('data-eye', s.eye || 'soft');
     html.setAttribute('data-inc', [s.micro ? 'micro' : '', s.kinetic ? 'kinetic' : '', s.parallax ? 'parallax' : ''].filter(Boolean).join(' '));
@@ -231,7 +345,7 @@
       if (!h) return;
       ['--acc', '--acc2', '--accent', '--accent-ink', '--brand', '--clay', '--clay-strong', '--clay-ink', '--clay-weak', '--on'].forEach(function (k) { h.style.removeProperty(k); });
     });
-    if (!opts.noEvent) { try { window.dispatchEvent(new CustomEvent('wb:apply')); } catch (e) {} }
+    if (!opts.noEvent) { try { window.dispatchEvent(new CustomEvent('wb:apply', { detail: { preview: !!opts.preview } })); } catch (e) {} }
 
     /* 阅读全局默认：就地阅读条读这组令牌，面板内覆盖只写面板自己 */
     [html, body].forEach(function (h) {
@@ -281,14 +395,13 @@
     body.classList.toggle('no-right', s.rightRail === false);
 
     /* 今日页版块显隐 */
-    body.classList.toggle('hide-dock', s.showDock === false);
-    body.classList.toggle('hide-method', s.showMethod === false);
-    body.classList.toggle('hide-status', s.showStatus === false);
-
-    /* 声音：朗读音色/语速镜像回旧键（朗读引擎读旧键，预览即生效）；提示音与 BGM 挂到 html，素材入库后由播放层读同一份 */
+    
+    /* 声音：提示音与 BGM 挂到 html，素材入库后由播放层读同一份；旧朗读键仅保留存档镜像（2026-12-27 朗读功能已下掉） */
     try {
       localStorage.setItem('wb-voice-v1', s.voice || '');
       localStorage.setItem('wb-voice-en-v1', s.voiceEn || '');
+      localStorage.setItem('wb-voice-tpl-v1', s.voiceTemplate || 'xiaoxiao');
+      localStorage.setItem('wb-voice-en-tpl-v1', s.voiceEnTemplate || 'ava');
       localStorage.setItem('wb-voice-rate-v1', String(s.voiceRate || 1));
     } catch (e) {}
     html.setAttribute('data-voice-rate', String(s.voiceRate || 1));
@@ -437,8 +550,9 @@
   /* ---------- 面板 ---------- */
   var PANES = [
     ['appearance', '外观', '◐'], ['reading', '阅读', 'A'], ['motion', '动效', '≈'], ['sound', '声音', '♪'],
-    ['layout', '布局', '▤'], ['general', '通用', '⌘'], ['data', '数据', '⤓'], ['about', '关于', 'i']
+    ['general', '通用', '⌘']
   ];
+    PANES.push(['data', '数据', '⤓'], ['about', '关于', 'i']);
 
   function buildUI() {
     var wrap = document.createElement('div');
@@ -512,14 +626,20 @@
       baseDocHtml(DRAFT.base) +
       row('明暗', '与顶栏 ☾/☀ 同一套状态：在这里改，顶栏图标立刻跟着变；选「自动」时按 19:00–7:00 判夜。',
         seg('theme', [['auto', '自动'], ['day', '昼'], ['night', '夜']])) +
-      row('柔光护眼', '只压亮部、网格与四周光晕，不改色相。「标准」为上一轮柔和观感，「柔和」为默认并再压一档，「深柔」薄纱最厚，适合长时间或夜间阅读。三档的辅助文字均由运行时钳制在 ≥4.5:1。',
+      row('护眼组合', '借鉴设备级护眼、不靠整屏灰雾：①白点封顶（亮面、纸面、输入面按档压亮）②去毛玻璃减透明（顶栏与浮层改实底）③中心清晰、四周径向收光 ④压低网格/高光/霓虹与红旗金饰峰值 ⑤夜间深底控白 ⑥辅助文字对比度钳制 ≥4.5:1，并跟随系统「减少透明度」偏好。薄纱仅留极轻基底同温收边，不改色相。三档：标准 → 柔和（默认）→ 深柔。',
         seg('eye', [['std', '标准'], ['soft', '柔和'], ['deep', '深柔']])) +
-      row('正文字体', '自托管 woff2，断网也能显示一致；中文按区段分片，缺字回退系统栈。正文默认 500 字重、小字 550，柔光下更清楚。',
+      row('正文字体', '自托管 woff2，断网也能显示一致；中文按区段分片，缺字回退系统栈。默认中文思源黑体 + 英文 DM Sans。', 
         seg('fontBody', FONTS.body)) +
-      row('标题字体', '只作用于标题与眉标。', seg('fontDisplay', FONTS.display)) +
-      row('等宽字体', '代码、公式、数字表用这一档。', seg('fontMono', FONTS.mono)) +
-      row('壁纸', '只做背景，不压正文；透明度 4%–30%。',
-        '<input type="text" id="wbWallpaper" placeholder="图片地址或本地路径，留空关闭" style="min-width:260px">') +
+      row('标题字体', '只作用于标题与眉标。默认中文思源宋体 + 英文 Playfair Display；苏维埃大字可取得意黑。', seg('fontDisplay', FONTS.display)) +
+      row('等宽字体', '代码、公式、数字表用这一档；Fira Code 带连字。', seg('fontMono', FONTS.mono)) +
+      '<details class="set-font-roles"><summary>分场景字体 · 阅读 / 界面 / 数据 / 引文</summary><p class="d">不同场景用不同字族；这里只定全局默认。具体卡片、标题、段落、表格可就地改，改哪块只作用哪块，自动记住。</p>' +
+        row('阅读字体', '长文、教材、古诗文与现代文阅读；默认中文思源宋体 + 英文 Libre Baskerville。', seg('fontReading', FONTS.reading)) +
+        row('界面字体', '侧栏、导航、标签、按钮与表单；默认英文 Inter + 中文霞鹜新晰黑。', seg('fontUi', FONTS.ui)) +
+        row('数据字体', '数字、编号、指标、表格与大号计数；默认 JetBrains Mono，可换 Bebas Neue 大数字。', seg('fontData', FONTS.data)) +
+        row('引文字体', '眉标、引文、古诗文题引与主题口号；默认英文 Cormorant Garamond + 中文霞鹜文楷。', seg('fontAccent', FONTS.accent)) +
+      '</details>' +
+      row('壁纸', '只做背景，不压正文；透明度 4%–30%。请填可访问的图片 URL 或站内相对路径（如 assets/壁纸.jpg），留空关闭。',
+        '<input type="text" id="wbWallpaper" placeholder="图片 URL 或站内相对路径，留空关闭" style="min-width:260px">') +
       row('壁纸透明度', '默认 14%。壁纸会自动降低亮度与饱和度并叠一层主题中性遮罩，避免干扰正文。',
         '<input type="range" id="wbWpOp" min="4" max="30" step="1"><span id="wbWpOpVal" style="font:11px var(--mono,monospace);color:var(--tx3)"></span>')
     ) +
@@ -543,63 +663,64 @@
       ''
     ) +
     pane('sound',
-      '<h3>声音</h3><p class="d">三层分开、默认安静：朗读优先级最高，提示音与背景音乐默认关闭；全部只在本机播放，不接云端。</p>' +
-      '<div class="wb-sound-group">朗读（最高优先级）</div>' +
-      row('中文朗读音色', '列出浏览器可见的中文音色，本机优先排在前面，远程音色也保留可选；选完立即用中文示例句试读。必背页「本机朗读设置」改的是同一个值。',
-        '<select id="wbVoice" data-voice-lang="zh">' + voiceOptionsHtml(DRAFT.voice, 'zh') + '</select>' +
-        '<button class="wb-btn" type="button" id="wbVoiceTry">▶ 试听</button>') +
-      row('英语朗读音色', '单独给英语必背用；英语句子只用这一档，不与中文音色混用。选完立即用英文示例句试读。',
-        '<select id="wbVoiceEn" data-voice-lang="en">' + voiceOptionsHtml(DRAFT.voiceEn, 'en') + '</select>' +
-        '<button class="wb-btn" type="button" id="wbVoiceEnTry">▶ 试听</button>') +
-      row('语速', '两档音色共用同一个语速；朗读条弹出层里的四档与这里同步。', seg('voiceRate', VOICE_RATES)) +
-      row('音色清单', '浏览器会异步加载系统音色；若下拉暂时为空，点刷新，或先在必背页点一次「本机朗读」。',
-        '<button class="wb-btn" type="button" id="wbVoiceRefresh">↻ 刷新音色列表</button>') +
-      row('朗读时压低其他声音', '朗读一开始，提示音与背景音乐自动让位。', sw('duckOthers')) +
+      '<h3>声音</h3><p class="d">先看当前背景音乐与规则；要换曲再展开曲库，不让一长串曲目压住开关。</p>' +
+      '<div class="wb-sound-group">背景音乐</div>' +
+      '<div class="wb-sound-hero" id="wbBgmHero">' +
+        '<div class="wb-sound-hero__main">' +
+          '<span class="wb-sound-kicker">BGM / 当前方案 <em class="wb-sound-state" id="wbBgmState"></em></span>' +
+          '<b id="wbBgmNow">' + bgmNowTitle() + '</b>' +
+          '<small id="wbBgmNowSub">' + bgmNowSub() + '</small>' +
+        '</div>' +
+        '<div class="wb-sound-hero__acts">' +
+          '<button class="wb-btn" type="button" id="wbBgmTry">▶ 试听当前</button>' +
+          '<button class="wb-btn" type="button" id="wbBgmPickOpen">挑曲目</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="wb-sound-rules">' +
+        row('背景音乐', '关闭后不加载曲目，也不占资源。', sw('bgm')) +
+        row('选曲方式', '跟随基底自动匹配；手动固定后从曲库选用。', seg('bgmPick', [['auto', '跟随基底'], ['manual', '手动固定']])) +
+        row('播完衔接', '轮播会接同基底下一首；循环只放当前这首。', seg('bgmFlow', [['rotate', '轮播下一首'], ['loop', '单曲循环']])) +
+        row('音量', '按环境调总音量。', seg('bgmLevel', SOUND_LEVELS)) +
+      '</div>' +
+      '<details class="wb-sound-lib" id="wbBgmLib">' +
+        '<summary><span class="wb-sound-lib__title">全部曲库</span><span class="wb-sound-count">' + allBgmTracks().length + ' 首</span><small>按需展开：筛选 · 搜曲名 · 试听 · 选用</small></summary>' +
+        '<div class="wb-sound-lib__body">' +
+          '<div class="wb-bgm-toolbar">' +
+            '<div class="wb-bgm-chips" id="wbBgmBaseTabs" role="group" aria-label="按基底筛选">' + BGM_BASE_TABS.map(function (t) {
+              return '<button class="wb-chip' + (bgmFilter.base === t[0] ? ' on' : '') + '" type="button" data-bgm-filter-base="' + t[0] + '">' + t[1] + '</button>';
+            }).join('') + '</div>' +
+            '<div class="wb-bgm-chips" id="wbBgmCatTabs" role="group" aria-label="按类别筛选">' + BGM_CAT_TABS.map(function (t) {
+              return '<button class="wb-chip' + (bgmFilter.cat === t[0] ? ' on' : '') + '" type="button" data-bgm-filter-cat="' + t[0] + '">' + t[1] + '</button>';
+            }).join('') + '</div>' +
+            '<label class="wb-bgm-search"><span>⌕</span><input type="search" id="wbBgmSearch" placeholder="搜曲名 / 作曲家 / 演奏者 / 标签 / 场景" autocomplete="off" aria-label="搜索曲库"><span class="wb-bgm-count" id="wbBgmCount">' + bgmFiltered().length + ' / ' + allBgmTracks().length + '</span></label>' +
+          '</div>' +
+          '<div class="wb-track-grid" id="wbBgmList">' + bgmLibraryHtml() + '</div>' +
+        '</div>' +
+      '</details>' +
+      '<div class="wb-actions-row"><button class="wb-btn" type="button" id="wbSoundReset">只恢复声音默认</button></div>' +
       '<div class="wb-sound-group">界面提示音</div>' +
-      row('提示音', '总开关，默认关；开启后只在状态变化时短响，悬停不出声。',
-        sw('sfx') + '<button class="wb-btn" type="button" id="wbSfxTry">▶ 试听</button>') +
-      row('音色套', '跟随基底＝轨道控制与苏维埃波各自一套；切换基底自动换套并按该套增益重算。', seg('sfxKit', SOUND_KITS)) +
-      row('总档位', '四档分段；低 / 中 / 高落在既定音量曲线上，不新增未校准数值。', seg('sfxLevel', SOUND_LEVELS)) +
-      '<div class="wb-sound-group">界面音效试听（7 类）</div>' +
+      row('提示音', '', sw('sfx') + '<button class="wb-btn" type="button" id="wbSfxTry">▶ 试听</button>') +
+      row('音色套', '', seg('sfxKit', SOUND_KITS)) +
+      row('总档位', '', seg('sfxLevel', SOUND_LEVELS)) +
+      '<div class="wb-sound-group">提示音试听</div>' +
       '<div class="wb-actions-row" id="wbSfxBoard">' + SFX_UI_CATS.map(function (c) {
         return '<button class="wb-btn" type="button" data-sfx-cat="' + c[0] + '">▶ ' + c[1] + '</button>';
       }).join('') + '</div>' +
-      '<div class="wb-note">文件名：音效-基底-界面-动作.wav；点哪个动作就只播哪一类，用当前音色套与总档位。</div>' +
-      '<div class="wb-sound-group">必背音效试听（4 类）</div>' +
       '<div class="wb-actions-row" id="wbReciteBoard">' + SFX_RECITE_CATS.map(function (c) {
         return '<button class="wb-btn" type="button" data-sfx-recite="' + c[0] + '">▶ ' + c[1] + '</button>';
-      }).join('') + '</div>' +
-      '<div class="wb-note">文件名：音效-基底-必背-动作.wav；必背页的 4 类动作音效，同样按当前音色套与总档位播放。</div>' +
-      '<div class="wb-sound-group">背景音乐</div>' +
-      row('背景音乐', '独立开关，默认关；开启前不加载任何曲目。',
-        sw('bgm') + '<button class="wb-btn" type="button" id="wbBgmTry">▶ 试听</button>') +
-      row('选曲', '跟随基底＝轨道控制走维也纳/慕尼黑古典，苏维埃波走军歌、革命老歌与苏俄金曲的纯器乐；语文/英语必背自动换对应学科专属配乐（有呼吸、有顿挫）。手动＝在当前基底曲库里固定一首。', seg('bgmPick', [['auto', '跟随基底'], ['manual', '手动选择']])) +
-      (DRAFT.bgmPick === 'manual'
-        ? row('曲目', '只列当前基底的曲库；切换基底后手动曲目会回落到新基底的自动选曲。', '<select id="wbBgmTrack">' + bgmTracks().map(function (t) {
-            return '<option value="' + t[0] + '">' + t[1] + '</option>';
-          }).join('') + '</select>')
-        : '') +
-      row('音量', '四档分段；低 / 中 / 高落在 BGM 的低存在感区间。', seg('bgmLevel', SOUND_LEVELS)) +
-      row('朗读时', '读到哪一段，背景音乐按这里让位。', seg('bgmDuck', [['mute', '静音'], ['low', '压低']])) +
-      '<div class="wb-actions-row"><button class="wb-btn" type="button" id="wbSoundReset">只恢复声音默认</button></div>' +
-      '<div class="wb-note">背景音乐已入库，曲名统一为「基底 · 类别 · 曲名」：BGM＝普通背景音乐，必背配乐＝语文/英语必背页专属，标「旧版」的只留作手动选曲；文件名同名（BGM-基底-曲名.ogg）。轨道控制走古典纯器乐，苏维埃波走苏俄军歌、革命老歌与金曲纯器乐；朗读、失焦与减弱动效按策略自动闪避或停播。</div>'
+      }).join('') + '</div>'
     ) +
-    pane('layout',
-      '<h3>布局</h3><p class="d">把常看的东西留在第一屏。</p>' +
-      row('侧栏', '紧凑 156 可拖宽到 320；图标态只留图标，悬停看名称；顶部 « 或 Alt+S 整体收起，左缘「» 侧栏」或 Alt+S 展开。', seg('railIcon', [['0', '紧凑'], ['1', '图标']])) +
-      row('右栏便签', '状态与快捷面板，改为右上悬浮便签，默认关闭；点顶栏右栏按钮可随时打开，Esc 或便签右上 × 收起。正文始终占满，不留空列。', seg('rightRail', [['1', '显示'], ['0', '隐藏']])) +
-      row('启动视图', '下次打开直接进入。', '<select id="wbStartView">' + VIEWS.map(function (v) {
+        pane('general',
+      '<h3>通用</h3><p class="d">软件层面的日常行为都在这里：启动进入哪一页、界面语言、助手记忆、窗口与后台、通知与数据备份。侧栏、右栏便签、总览面板与任务时长都在各自页面或顶栏就地改，不再放进设置页。</p>' +
+      row('启动时打开', '下次打开工作台直接进入这一页；日常临时切换仍点左侧导航。', '<select id="wbStartView">' + VIEWS.map(function (v) {
         return '<option value="' + v[0] + '">' + v[1] + '</option>';
-      }).join('') + '</select>')
-    ) +
-    pane('general',
-      '<h3>通用</h3><p class="d">不属于外观，但会改变日常用法。改动点保存后立即生效。</p>' +
-      row('新任务默认时长', '新增任务时预填的分钟数。', '<input type="number" id="wbTaskMin" min="5" max="120" step="5" style="min-width:96px">') +
-      row('显示总览快捷', '关掉后今日页不再出现「总览快捷」整块。', sw('showDock')) +
-      row('显示今日方法', '关掉后今日页右列不再出现方法卡。', sw('showMethod')) +
-      row('显示系统状态', '关掉后今日页右列不再出现状态卡。', sw('showStatus')) +
-      row('数据口径', '外观不改任何内容：板块、卡片、题库、门禁数字均只读。', '<span class="wb-tag" style="font:11px var(--mono,monospace);color:var(--tx3)">只读</span>') +
-      '<div class="wb-note">这一版设置只作用于本机浏览器（localStorage）。换机器或换浏览器需要重新设置，可用「数据」页导出配置带走。</div>'
+      }).join('') + '</select>') +
+      row('界面语言', '当前版本只提供简体中文，选择器保留为后续多语言入口。', '<span class="wb-tag" style="font:11px var(--mono,monospace);color:var(--tx3)">简体中文（中国）· 固定</span>') +
+      row('新手引导', '第一次打开会自动出现，教你认识主架构与各板块；随时可跳过或按 Esc 退出。这里可以随时重看，网页版同样可用。', '<div class="wb-actions-row"><button class="wb-btn" type="button" data-action="open-onboarding">从头看架构</button><button class="wb-btn" type="button" data-action="open-onboarding-current">看当前板块</button></div>') +
+      '<div class="wb-sound-group">助手记忆</div>' +
+      '<div class="wb-assist-mem" id="wbAssistMemBox"></div>' +
+      '<div class="wb-note">设置只作用于本机浏览器（localStorage）。换机器或换浏览器可到「数据」页导出配置带走；任务、笔记等学习数据请用桌面版的备份。</div>' +
+      (window.WBDesktop ? softwareSection() : '')
     ) +
     pane('data',
       '<h3>数据</h3><p class="d">配置只在本地；导出的是一个 JSON，可带到别的机器。</p>' +
@@ -615,7 +736,7 @@
     pane('about',
       '<h3>关于</h3><p class="d">当前运行状态，用于排查「看起来没生效」的问题。</p>' +
       '<dl class="wb-kv">' +
-        '<dt>产品版本</dt><dd>2.1.0-M5D9</dd>' +
+        '<dt>产品版本</dt><dd>' + (window.APP_VERSION || '—') + '</dd>' +
         '<dt>样式库</dt><dd>A1.4 · bases + depth + increments</dd>' +
         '<dt>当前基底</dt><dd id="wbAbBase">—</dd>' +
         '<dt>当前明暗</dt><dd id="wbAbTheme">—</dd>' +
@@ -627,6 +748,31 @@
     );
   }
 
+  function softwareSection() {
+    return '<div class="wb-sound-group" id="wbDeskSection">桌面软件 · 窗口与后台</div>' +
+      row('关闭窗口时', '开启后关闭主窗口只收进系统托盘，学习计时、到期检查与背景音乐继续在后台运行；从托盘菜单「退出」才完全结束。',
+        '<span class="wb-sw"><input type="checkbox" data-dpref="closeToTray"><i></i></span>') +
+      row('开机自启', '随 Windows 登录静默启动到托盘；关闭后不写入启动项。',
+        '<span class="wb-sw"><input type="checkbox" data-dpref="autoStart"><i></i></span>') +
+      row('到期通知', '后台发现到期卡片时发系统通知；主窗口正在前台时不打扰。',
+        '<span class="wb-sw"><input type="checkbox" data-dpref="notifications"><i></i></span>') +
+      '<div class="wb-sound-group">数据备份</div>' +
+      '<div class="wb-actions-row">' +
+        '<button class="wb-btn" type="button" id="wbDeskBackup">立即备份到 JSON</button>' +
+        '<button class="wb-btn" type="button" id="wbDeskRestore">从备份恢复…</button>' +
+        '<button class="wb-btn" type="button" id="wbDeskDataDir">打开数据目录</button>' +
+      '</div>' +
+      '<div class="wb-note" id="wbDeskMsg">备份包含本机学习数据（任务、笔记、进度、偏好与速记附件）；只备份配置可到「数据」页导出 JSON。</div>' +
+      '<div class="wb-sound-group">运行信息</div>' +
+      '<dl class="wb-kv">' +
+        '<dt>软件版本</dt><dd id="wbDeskVer">—</dd>' +
+        '<dt>运行内核</dt><dd id="wbDeskKernel">—</dd>' +
+        '<dt>数据目录</dt><dd id="wbDeskData">—</dd>' +
+        '<dt>工作台目录</dt><dd id="wbDeskRoot">—</dd>' +
+        '<dt>旧版迁移</dt><dd id="wbDeskMig">—</dd>' +
+      '</dl>' +
+      '<div class="wb-note">后台播放：窗口最小化、失焦、被遮挡或收进托盘时，背景音乐保持播放；可用托盘菜单「背景音乐」或键盘媒体键播放/暂停、上一首、下一首。桌面软件区改动即时生效，不随底部「恢复默认」重置。单击托盘图标切换主窗口，双击直接显示主窗口。</div>';
+  }
   function pane(id, html) { return '<section class="wb-pane' + (id === 'appearance' ? ' on' : '') + '" data-pane="' + id + '">' + html + '</section>'; }
   function row(label, hint, ctl, full) {
     return '<div class="wb-row' + (full ? ' wb-row--full' : '') + '"><label>' + label + (hint ? '<span>' + hint + '</span>' : '') + '</label><div class="ctl">' + ctl + '</div></div>';
@@ -639,39 +785,8 @@
   function sw(key) {
     return '<span class="wb-sw"><input type="checkbox" data-sw="' + key + '"><i></i></span>';
   }
-  function rowInline(label, ctl) {
-    return '<span class="wb-inline"><b>' + label + '</b>' + ctl + '</span>';
-  }
-  /* 本机音色：与 store.js 的 voicesFor/localFirst 同口径，只读浏览器清单 */
-  function soundVoices(lang) {
-    var vs = [];
-    try { vs = window.speechSynthesis.getVoices() || []; } catch (e) { vs = []; }
-    var wantEn = lang === 'en';
-    vs = vs.filter(function (v) {
-      if (wantEn) return /^en([-_]|$)/i.test(v.lang || '') || /English/i.test(v.name || '');
-      return /^(zh|cmn|yue|wuu|zhs|zht)/i.test(v.lang || '') || /中文|普通话|国语|Chinese/i.test(v.name || '');
-    });
-    return vs.slice().sort(function (a, b) { return Number(a.localService === false) - Number(b.localService === false); });
-  }
-  function voiceOptionsHtml(sel, lang) {
-    var wantEn = lang === 'en';
-    var vs = soundVoices(lang || 'zh');
-    if (!vs.length) return '<option value="">' + (wantEn ? '暂无英语音色（点刷新列表）' : '暂无中文音色（点刷新列表）') + '</option>';
-    return '<option value="">' + (wantEn ? '系统默认英语音色' : '系统默认中文音色') + '</option>' + vs.map(function (v) {
-      var name = String(v.name || '').replace(/"/g, '&quot;');
-      return '<option value="' + name + '"' + (v.name === sel ? ' selected' : '') + '>' + name + '（' + v.lang + (v.localService === false ? ' · 远程' : ' · 本机') + '）</option>';
-    }).join('');
-  }
   function soundSay(msg) {
     if (typeof window.toast === 'function') window.toast(msg);
-  }
-  function tryVoice(lang) {
-    if (!('speechSynthesis' in window)) { soundSay('这个浏览器不支持朗读'); return; }
-    if (typeof window.WBSpeakSample === 'function') {
-      var wantEn = lang === 'en';
-      var sample = wantEn ? 'Listen carefully, then start reading.' : '先听这一句，再开始读。';
-      window.WBSpeakSample(sample, wantEn ? (DRAFT.voiceEn || '') : (DRAFT.voice || ''), Number(DRAFT.voiceRate) || 1, lang || 'zh');
-    } else soundSay('朗读引擎未就绪');
   }
   function previewSound(kind, extra) {
     var api = window.WBSound;
@@ -682,23 +797,87 @@
         : { kit: DRAFT.sfxKit, level: DRAFT.sfxLevel };
       if (extra) Object.keys(extra).forEach(function (k) { arg[k] = extra[k]; });
       var ok = fn(arg);
-      if (ok === false) soundSay(kind === 'bgm' ? '先在音量里选低 / 中 / 高再试听' : '先在总档位里选低 / 中 / 高再试听');
+      if (ok === false) soundSay(kind === 'bgm' ? '当前没有可试听的曲目；先检查曲库加载或切回跟随基底' : '先在总档位里选低 / 中 / 高再试听');
       return;
     }
     soundSay(kind === 'bgm' ? 'BGM 引擎尚未就绪' : '提示音引擎尚未就绪');
+  }
+  function paintBgmSummary() {
+    if (!root || !DRAFT) return;
+    var now = document.getElementById('wbBgmNow');
+    if (now) now.textContent = bgmNowTitle();
+    var sub = document.getElementById('wbBgmNowSub');
+    if (sub) sub.textContent = bgmNowSub();
+    var stateEl = document.getElementById('wbBgmState');
+    if (stateEl) {
+      var on = !!(DRAFT && DRAFT.bgm);
+      stateEl.textContent = on ? '已开启' : '已关闭';
+      stateEl.classList.toggle('is-on', on);
+      stateEl.classList.toggle('is-off', !on);
+    }
+    var hero = document.getElementById('wbBgmHero');
+    if (hero) hero.classList.toggle('is-off', !(DRAFT && DRAFT.bgm));
+  }
+  function syncBgmFilterUI() {
+    if (!root) return;
+    root.querySelectorAll('[data-bgm-filter-base]').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-bgm-filter-base') === bgmFilter.base);
+    });
+    root.querySelectorAll('[data-bgm-filter-cat]').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-bgm-filter-cat') === bgmFilter.cat);
+    });
+    var q = document.getElementById('wbBgmSearch');
+    if (q && q.value !== bgmFilter.q) q.value = bgmFilter.q;
+  }
+  function syncBgmPreviewUI() {
+    if (!root || !root.classList.contains('open')) return;
+    var st = (window.WBSound && typeof window.WBSound.state === 'function') ? window.WBSound.state() : null;
+    var pid = st && st.preview ? st.bgmTrack : '';
+    root.querySelectorAll('#wbBgmList [data-bgm-preview]').forEach(function (btn) {
+      var on = !!pid && btn.getAttribute('data-bgm-preview') === pid;
+      btn.classList.toggle('is-on', on);
+      btn.textContent = on ? '■ 停止' : '▶ 试听';
+      var card = btn.closest('.wb-track');
+      if (card) card.classList.toggle('is-previewing', on);
+    });
+    var heroId = '';
+    if (DRAFT && DRAFT.bgmPick === 'manual') heroId = DRAFT.bgmTrack || '';
+    else if (window.WBSound && typeof window.WBSound.resolveTrack === 'function') {
+      var rt = window.WBSound.resolveTrack();
+      heroId = rt && rt.id || '';
+    }
+    var heroOn = !!pid && pid === heroId;
+    var hero = document.getElementById('wbBgmHero');
+    if (hero) hero.classList.toggle('is-previewing', heroOn);
+    var tryBtn = document.getElementById('wbBgmTry');
+    if (tryBtn) tryBtn.textContent = heroOn ? '■ 停止试听' : '▶ 试听当前';
+  }
+  function renderBgmLibrary() {
+    var box = document.getElementById('wbBgmList');
+    if (!box) return;
+    box.innerHTML = bgmLibraryHtml();
+    var c = document.getElementById('wbBgmCount');
+    if (c) c.textContent = bgmFiltered().length + ' / ' + allBgmTracks().length;
+    syncBgmFilterUI();
+    syncBgmPreviewUI();
   }
 
   /* ---------- 绑定 ---------- */
   function rerenderPanes() {
     var box = document.getElementById('wbSetPanes');
     if (!box) return;
-    /* 重绘保留当前页签：切音色套 / 选曲方式 / 音色异步加载后不能跳回外观页 */
+    /* 重绘保留当前页签与滚动位置：切音色套 / 选曲方式 / 选用曲目后不跳回顶部 */
     var navOn = root && root.querySelector('.wb-set__nav button.on');
     var active = navOn ? navOn.dataset.pane : '';
+    var sc = box.scrollTop;
+    var lib = box.querySelector('#wbBgmLib');
+    var libOpen = !!(lib && lib.open);
     box.innerHTML = panesHTML();
     if (active) box.querySelectorAll('.wb-pane').forEach(function (p) { p.classList.toggle('on', p.dataset.pane === active); });
+    if (active === 'sound' && libOpen) { var keepLib = box.querySelector('#wbBgmLib'); if (keepLib) keepLib.open = true; }
     bindUI();
     paintDraft();
+    box.scrollTop = sc;
   }
   function bindUI() {
     var wrap = root;
@@ -710,9 +889,19 @@
       document.getElementById('wbSetNav').addEventListener('click', function (e) {
         var b = e.target.closest('[data-pane]');
         if (!b) return;
-        wrap.querySelectorAll('.wb-set__nav button').forEach(function (x) { x.classList.toggle('on', x === b); });
-        wrap.querySelectorAll('.wb-pane').forEach(function (p) { p.classList.toggle('on', p.dataset.pane === b.dataset.pane); });
-        document.getElementById('wbSetPanes').scrollTop = 0;
+        activatePane(b.dataset.pane);
+        if (b.dataset.pane === 'general') hydrateSoftwarePane();
+      });
+      /* 页脚按钮不随页签重绘，只在建面板时绑定一次，避免多次点击叠加 */
+      document.getElementById('wbSave').addEventListener('click', saveAndApply);
+      window.addEventListener('wb:sound-state', function () {
+        if (root && root.classList.contains('open')) syncBgmPreviewUI();
+      });
+      document.getElementById('wbReset').addEventListener('click', function () {
+        DRAFT = normalize(Object.assign({}, DEFAULTS));
+        persist(DRAFT); S = Object.assign({}, DRAFT);
+        apply(S, { announce: true, syncLegacy: true });
+        paintDraft(); markDirty(false); refreshMeta();
       });
     }
 
@@ -720,11 +909,6 @@
       var b = e.target.closest('[data-base]');
       if (!b) return;
       DRAFT.base = b.dataset.base;
-      if (DRAFT.bgmPick === 'manual') {
-        var list = bgmTracks();
-        var keep = list.some(function (t) { return t[0] === DRAFT.bgmTrack; });
-        if (!keep) { DRAFT.bgmPick = 'auto'; DRAFT.bgmTrack = 'auto'; }
-      }
       rerenderPanes(); markDirty();
     });
     document.getElementById('wbWallpaper').addEventListener('change', function (e) {
@@ -741,11 +925,19 @@
         if (!b) return;
         var k = g.dataset.seg;
         var v = b.dataset.v;
-        DRAFT[k] = (k === 'zoom' || k === 'lineHeight' || k === 'contentMax' || k === 'rdSize' || k === 'rdLine' || k === 'rdMeasure' || k === 'rdContrast' || k === 'voiceRate') ? +v : (k === 'railIcon' || k === 'rightRail') ? (v === '1') : v;
-        if (k === 'bgmPick') DRAFT.bgmTrack = (v === 'manual') ? (DRAFT.bgmTrack && DRAFT.bgmTrack !== 'auto' ? DRAFT.bgmTrack : (bgmTracks()[0] || ['coldlight-sector'])[0]) : 'auto';
-        if (k === 'bgmPick') { rerenderPanes(); } else { paintDraft(); }
+        DRAFT[k] = (k === 'zoom' || k === 'lineHeight' || k === 'contentMax' || k === 'rdSize' || k === 'rdLine' || k === 'rdMeasure' || k === 'rdContrast') ? +v : (k === 'railIcon' || k === 'rightRail') ? (v === '1') : v;
+        if (k === 'bgmPick') {
+          if (v === 'manual' && (!DRAFT.bgmTrack || DRAFT.bgmTrack === 'auto' || !bgmTrackById(DRAFT.bgmTrack))) {
+            var firstOrd = allBgmTracks().filter(function (t) { return bgmMeta(t).cat === 'ordinary'; })[0] || allBgmTracks()[0];
+            DRAFT.bgmTrack = firstOrd ? firstOrd.id : 'auto';
+          }
+          rerenderPanes();
+          if (v === 'manual') {
+            var openLib = document.querySelector('#wbBgmLib');
+            if (openLib) { openLib.open = true; try { openLib.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
+          }
+        } else { paintDraft(); }
         markDirty();
-        if (k === 'voiceRate') tryVoice('zh');
       });
     });
     wrap.querySelectorAll('[data-sw]').forEach(function (el) {
@@ -757,32 +949,12 @@
     document.getElementById('wbStartView').addEventListener('change', function (e) {
       DRAFT.startView = e.target.value; markDirty();
     });
-    document.getElementById('wbTaskMin').addEventListener('input', function (e) {
+    var wbTaskMinEl = document.getElementById('wbTaskMin');
+    if (wbTaskMinEl) wbTaskMinEl.addEventListener('input', function (e) {
       DRAFT.taskMinutes = Math.max(5, Math.min(120, +e.target.value || 15)); markDirty();
     });
 
     /* 声音页：各控件按存在与否绑定，重绘（切音色套/选曲方式）后可重复挂载 */
-    var wbVoice = document.getElementById('wbVoice');
-    if (wbVoice) wbVoice.addEventListener('change', function (e) {
-      DRAFT.voice = e.target.value; paintDraft(); markDirty(true);
-      tryVoice('zh');
-    });
-    var wbVoiceEn = document.getElementById('wbVoiceEn');
-    if (wbVoiceEn) wbVoiceEn.addEventListener('change', function (e) {
-      DRAFT.voiceEn = e.target.value; paintDraft(); markDirty(true);
-      tryVoice('en');
-    });
-    var wbVoiceTry = document.getElementById('wbVoiceTry');
-    if (wbVoiceTry) wbVoiceTry.addEventListener('click', function () { tryVoice('zh'); });
-    var wbVoiceEnTry = document.getElementById('wbVoiceEnTry');
-    if (wbVoiceEnTry) wbVoiceEnTry.addEventListener('click', function () { tryVoice('en'); });
-    var wbVoiceRefresh = document.getElementById('wbVoiceRefresh');
-    if (wbVoiceRefresh) wbVoiceRefresh.addEventListener('click', function () {
-      var n = 0;
-      try { n = (window.speechSynthesis.getVoices() || []).length; } catch (e) {}
-      rerenderPanes();
-      soundSay(n ? '已刷新音色列表：浏览器共返回 ' + n + ' 个音色' : '浏览器还没返回音色；先在必背页点一次「本机朗读」再回来刷新');
-    });
     var wbSfxTry = document.getElementById('wbSfxTry');
     if (wbSfxTry) wbSfxTry.addEventListener('click', function () { previewSound('sfx'); });
     wrap.querySelectorAll('[data-sfx-cat]').forEach(function (b) {
@@ -792,22 +964,61 @@
       b.addEventListener('click', function () { previewSound('sfx', { recite: b.dataset.sfxRecite }); });
     });
     var wbBgmTry = document.getElementById('wbBgmTry');
-    if (wbBgmTry) wbBgmTry.addEventListener('click', function () { previewSound('bgm'); });
-    var wbBgmTrack = document.getElementById('wbBgmTrack');
-    if (wbBgmTrack) wbBgmTrack.addEventListener('change', function (e) { DRAFT.bgmTrack = e.target.value; markDirty(); });
+    if (wbBgmTry) wbBgmTry.addEventListener('click', function () {
+      previewSound('bgm');
+      setTimeout(syncBgmPreviewUI, 40);
+    });
+    var wbBgmPickOpen = document.getElementById('wbBgmPickOpen');
+    if (wbBgmPickOpen) wbBgmPickOpen.addEventListener('click', function () {
+      var lib = document.getElementById('wbBgmLib');
+      if (!lib) return;
+      lib.open = true;
+      try { lib.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+      var q = document.getElementById('wbBgmSearch');
+      if (q) setTimeout(function () { q.focus(); }, 80);
+    });
+    var wbBgmBaseTabs = document.getElementById('wbBgmBaseTabs');
+    if (wbBgmBaseTabs) wbBgmBaseTabs.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-bgm-filter-base]');
+      if (!b) return;
+      bgmFilter.base = b.getAttribute('data-bgm-filter-base');
+      renderBgmLibrary();
+    });
+    var wbBgmCatTabs = document.getElementById('wbBgmCatTabs');
+    if (wbBgmCatTabs) wbBgmCatTabs.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-bgm-filter-cat]');
+      if (!b) return;
+      bgmFilter.cat = b.getAttribute('data-bgm-filter-cat');
+      renderBgmLibrary();
+    });
+    var wbBgmSearch = document.getElementById('wbBgmSearch');
+    if (wbBgmSearch) wbBgmSearch.addEventListener('input', function (e) {
+      bgmFilter.q = e.target.value || '';
+      renderBgmLibrary();
+    });
+    var wbBgmList = document.getElementById('wbBgmList');
+    if (wbBgmList) wbBgmList.addEventListener('click', function (e) {
+      var pv = e.target.closest('[data-bgm-preview]');
+      if (pv) {
+        previewSound('bgm', { pick: 'manual', track: pv.getAttribute('data-bgm-preview') });
+        setTimeout(syncBgmPreviewUI, 40);
+        return;
+      }
+      var pk = e.target.closest('[data-bgm-pick]');
+      if (pk) {
+        DRAFT.bgmPick = 'manual';
+        DRAFT.bgmTrack = pk.getAttribute('data-bgm-pick');
+        markDirty();
+        rerenderPanes();
+      }
+    });
     var wbSoundReset = document.getElementById('wbSoundReset');
     if (wbSoundReset) wbSoundReset.addEventListener('click', function () {
+      if (window.WBSound && typeof window.WBSound.stopPreview === 'function') window.WBSound.stopPreview();
       Object.keys(DEFAULTS).forEach(function (k) { if (/^(voice|voiceRate|duckOthers|sfx|bgm)/.test(k)) DRAFT[k] = DEFAULTS[k]; });
       rerenderPanes(); markDirty(true);
     });
 
-    document.getElementById('wbSave').addEventListener('click', saveAndApply);
-    document.getElementById('wbReset').addEventListener('click', function () {
-      DRAFT = normalize(Object.assign({}, DEFAULTS));
-      persist(DRAFT); S = Object.assign({}, DRAFT);
-      apply(S, { announce: true, syncLegacy: true });
-      paintDraft(); markDirty(false); refreshMeta();
-    });
     document.getElementById('wbExport').addEventListener('click', exportCfg);
     document.getElementById('wbImportBtn').addEventListener('click', function () {
       document.getElementById('wbImport').click();
@@ -815,6 +1026,108 @@
     document.getElementById('wbImport').addEventListener('change', importCfg);
     document.getElementById('wbWipe').addEventListener('click', wipe);
     document.getElementById('wbDiag').addEventListener('click', diag);
+    bindDesktopPane();
+  }
+
+  function bindDesktopPane() {
+    if (!window.WBDesktop) return;
+    var pane = root.querySelector('.wb-pane[data-pane="general"]');
+    if (!pane) return;
+    var msg = pane.querySelector('#wbDeskMsg');
+    function say(text) { if (msg) msg.textContent = text; }
+    pane.querySelectorAll('[data-dpref]').forEach(function (el) {
+      el.addEventListener('change', function () {
+        var key = el.dataset.dpref;
+        el.disabled = true;
+        WBDesktop.setPref(key, el.checked).then(function (p) {
+          el.disabled = false;
+          if (key === 'autoStart') el.checked = !!(p && p.autoStart);
+          else el.checked = !!(p && p[key]);
+          say('已更新：' + (key === 'closeToTray' ? '关闭窗口时收进托盘' : key === 'autoStart' ? '开机自启' : '到期通知') + '。');
+        }).catch(function (err) {
+          el.disabled = false; el.checked = !el.checked;
+          say('设置失败：' + String((err && err.message) || err));
+        });
+      });
+    });
+    var bk = pane.querySelector('#wbDeskBackup');
+    if (bk) bk.addEventListener('click', function () {
+      bk.disabled = true; say('正在打包本机学习数据…');
+      WBDesktop.backup().then(function (r) {
+        bk.disabled = false;
+        if (!r || r.canceled) { say('已取消备份。'); return; }
+        if (!r.ok) { say('备份失败：' + (r.error || '未知错误')); return; }
+        say('已备份到 ' + r.path + '（配置 ' + (r.keys || 0) + ' 项，速记附件 ' + (r.files || 0) + ' 个）。');
+      }).catch(function (err) { bk.disabled = false; say('备份失败：' + String((err && err.message) || err)); });
+    });
+    var rs = pane.querySelector('#wbDeskRestore');
+    if (rs) rs.addEventListener('click', function () {
+      rs.disabled = true; say('请选择要恢复的备份文件；确认后会覆盖当前本机学习数据。');
+      WBDesktop.restore().then(function (r) {
+        rs.disabled = false;
+        if (!r || r.canceled) { say('已取消恢复。'); return; }
+        if (!r.ok) { say('恢复失败：' + (r.error || '未知错误')); return; }
+        say('已恢复，正在重新加载工作台…');
+      }).catch(function (err) { rs.disabled = false; say('恢复失败：' + String((err && err.message) || err)); });
+    });
+    var dir = pane.querySelector('#wbDeskDataDir');
+    if (dir) dir.addEventListener('click', function () { WBDesktop.openDataDir(); });
+  }
+
+  function memEsc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+  function hydrateAssistMemBox() {
+    var box = root && root.querySelector('#wbAssistMemBox');
+    if (!box) return;
+    var A = window.WBAssist;
+    if (!A || typeof A.memories !== 'function') {
+      box.innerHTML = '<div class="wb-note">助手加载后显示记忆；语音说「记住…」或「以后…」会先出改写稿，确认后保存在这里。</div>';
+      return;
+    }
+    var arr = A.memories() || [];
+    if (!arr.length) {
+      box.innerHTML = '<div class="wb-note">还没有记忆约定。在问一问里说「记住… / 以后…」，确认改写稿后会出现在这里。</div>';
+      return;
+    }
+    var names = { SX: '数学', WL: '物理', HX: '化学', SW: '生物', YW: '语文', YY: '英语', ALL: '通用' };
+    box.innerHTML = arr.map(function (it) {
+      return '<div class="wb-mem-item"><span class="wb-tag">' + memEsc(names[it.subject] || '通用') + '</span><span class="wb-mem-text">' + memEsc(it.text) + '</span><button class="wb-btn" type="button" data-wb-mem-del="' + memEsc(it.id) + '">删除</button></div>';
+    }).join('');
+    box.querySelectorAll('[data-wb-mem-del]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        try { A.removeMemory(btn.getAttribute('data-wb-mem-del')); } catch (e) {}
+        hydrateAssistMemBox();
+      });
+    });
+  }
+
+  function hydrateSoftwarePane() {
+    hydrateAssistMemBox();
+    if (!window.WBDesktop || !root || !root.classList.contains('open')) return;
+    var pane = root.querySelector('.wb-pane[data-pane="general"]');
+    if (!pane) return;
+    WBDesktop.info().then(function (info) {
+      if (!root || !root.classList.contains('open')) return;
+      var p = (info && info.prefs) || {};
+      pane.querySelectorAll('[data-dpref]').forEach(function (el) {
+        var k = el.dataset.dpref;
+        el.checked = k === 'autoStart' ? !!info.autoStart : !!p[k];
+      });
+      var ver = pane.querySelector('#wbDeskVer');
+      if (ver) ver.textContent = 'v' + (info.version || '—') + '（' + (info.appName || '守中致通') + '）';
+      var kernel = pane.querySelector('#wbDeskKernel');
+      if (kernel) kernel.textContent = 'Electron ' + (info.electron || '—') + ' / Chromium ' + (info.chrome || '—');
+      var data = pane.querySelector('#wbDeskData');
+      if (data) data.textContent = info.dataDir || '—';
+      var wr = pane.querySelector('#wbDeskRoot');
+      if (wr) wr.textContent = info.webRoot || '—';
+      var mig = pane.querySelector('#wbDeskMig');
+      if (mig) {
+        var m = info.migration || {};
+        mig.textContent = m.done ? ('已从旧版迁移' + (m.copied && m.copied.length ? '（' + m.copied.length + ' 项）' : '')) : '无需迁移';
+      }
+    }).catch(function () {});
   }
 
   /* 键盘入口独立于面板构建：Ctrl/⌘+, 在面板未建过之前也要能用 */
@@ -822,6 +1135,7 @@
     if (bindKeys.done) return;
     bindKeys.done = true;
     document.addEventListener('keydown', function (e) {
+      if (document.querySelector('#wbOnboard.open')) return;
       if ((e.ctrlKey || e.metaKey) && e.key === ',') {
         e.preventDefault();
         /* 已打开时不重置草稿，避免误触丢弃未保存改动 */
@@ -848,13 +1162,10 @@
     });
     root.querySelectorAll('[data-sw]').forEach(function (el) { el.checked = !!d[el.dataset.sw]; });
     root.querySelector('#wbStartView').value = d.startView;
-    root.querySelector('#wbTaskMin').value = d.taskMinutes;
-    var wbVoiceSel = root.querySelector('#wbVoice');
-    if (wbVoiceSel) wbVoiceSel.value = d.voice || '';
-    var wbVoiceEnSel = root.querySelector('#wbVoiceEn');
-    if (wbVoiceEnSel) wbVoiceEnSel.value = d.voiceEn || '';
-    var wbBgmSel = root.querySelector('#wbBgmTrack');
-    if (wbBgmSel) wbBgmSel.value = (d.bgmTrack && d.bgmTrack !== 'auto') ? d.bgmTrack : (bgmTracks()[0] || ['coldlight-sector'])[0];
+    var wbTaskMinPaint = root.querySelector('#wbTaskMin');
+    if (wbTaskMinPaint) wbTaskMinPaint.value = d.taskMinutes;
+    paintBgmSummary();
+    syncBgmPreviewUI();
     var usage = 0;
     try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); usage += (k.length + String(localStorage.getItem(k) || '').length); } } catch (e) {}
     var u = root.querySelector('#wbUsage'); if (u) u.textContent = (usage / 1024).toFixed(1) + ' KB';
@@ -908,16 +1219,39 @@
     var app = document.querySelector('.app');
     if (app && 'inert' in app) app.inert = !!on;
   }
-  function open() {
+  function activatePane(id) {
+    if (!root || !id) return;
+    var btn = root.querySelector('.wb-set__nav button[data-pane="' + id + '"]');
+    var pane = root.querySelector('.wb-pane[data-pane="' + id + '"]');
+    if (!btn || !pane) return;
+    root.querySelectorAll('.wb-set__nav button').forEach(function (x) { x.classList.toggle('on', x === btn); });
+    root.querySelectorAll('.wb-pane').forEach(function (p) { p.classList.toggle('on', p === pane); });
+    root.dataset.pane = id;
+    var panes = document.getElementById('wbSetPanes');
+    if (panes) panes.scrollTop = 0;
+  }
+  function open(paneId) {
+    var wantDesk = paneId === 'software';
+    if (wantDesk) paneId = 'general';
+    if (paneId === 'layout') paneId = 'appearance';
     if (!root) buildUI();
     lastFocus = document.activeElement;
     DRAFT = Object.assign({}, S);
     rerenderPanes(); markDirty(false);
+    if (paneId) activatePane(paneId);
     root.classList.add('open');
     root.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     setBackgroundInert(true);
-    setTimeout(function () { var f = root.querySelector('.wb-base.on') || root.querySelector('#wbSave'); if (f) f.focus({ preventScroll: true }); }, 60);
+    hydrateSoftwarePane();
+    setTimeout(function () {
+      var f = root.querySelector('.wb-pane.on .wb-base.on') || root.querySelector('#wbSave');
+      if (f) f.focus({ preventScroll: true });
+      if (wantDesk) {
+        var sec = root.querySelector('#wbDeskSection');
+        if (sec) sec.scrollIntoView({ block: 'start' });
+      }
+    }, 60);
   }
   function close() {
     if (!root) return;
@@ -997,7 +1331,7 @@
   /* ---------- 公共 API：脚本一执行就挂上，不等 boot ---------- */
   window.WBSettings = {
     get: function () { return Object.assign({}, S); },
-    /* quiet=true：只改状态不等同「保存并应用」，不广播 wb:apply，避免在朗读中换音色/语速时打断当前朗读 */
+    /* quiet=true：只改状态不等同「保存并应用」，不广播 wb:apply，避免预览试听被打断 */
     set: function (patch, opts) { S = normalize(Object.assign({}, S, patch)); persist(S); apply(S, { syncLegacy: true, noEvent: !!(opts && opts.quiet) }); },
     toggleTheme: toggleTheme,
     open: open,
@@ -1038,12 +1372,6 @@
           refreshMotion();
         });
       }).observe(view, { childList: true, subtree: true });
-    }
-    /* 浏览器异步加载音色后，若设置面板开着则重绘声音页 */
-    if ('speechSynthesis' in window && window.speechSynthesis.addEventListener) {
-      window.speechSynthesis.addEventListener('voiceschanged', function () {
-        if (root && root.classList.contains('open')) rerenderPanes();
-      });
     }
     /* 首屏启动视图 */
     if (S.startView && S.startView !== 'today' && !location.hash && typeof window.navigate === 'function') {

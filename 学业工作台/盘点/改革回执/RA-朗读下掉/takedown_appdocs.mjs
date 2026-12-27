@@ -1,0 +1,7 @@
+import fs from 'node:fs';
+const base = 'E:/高中系统工程/学业工作台/应用/docs/';
+function rep(file, a, b) { const fp = base + file; let t = fs.readFileSync(fp, 'utf8'); if (!t.includes(a)) throw new Error('missing ' + file + ' :: ' + a.slice(0, 30)); t = t.replace(a, b); fs.writeFileSync(fp, t, 'utf8'); console.log('ok', file); }
+rep('对象连接总表.md', '原文/注释/译文/句式 `gloss`、朗读 `speak-tpl`/`speak-selection`/`stop-speak`、今天该背/已背筛选 `bibei-filter`、间隔打卡 `bibei-mark`（`wb-recite-v1`）', '原文/注释/译文/句式 `gloss`、今天该背/已背筛选 `bibei-filter`、间隔打卡 `bibei-mark`（`wb-recite-v1`）；朗读功能已于 2026-12-27 下掉（原 `speak-tpl`/`speak-selection`/`stop-speak` 与朗读音频已移除）');
+rep('学习运行总架构.md', '必背页保留现有遮罩/朗读/音频，完成写 `recite_done`', '必背页保留现有遮罩/原文/译文/句式/打卡（朗读与音频已于 2026-12-27 下掉），完成写 `recite_done`');
+rep('资源与内容架构.md', '离线本地朗读（本机音色优先、分段顺序朗读、点读/读选中、当前段落高亮）；双基底视觉语言深化。', '离线本地朗读（本机音色优先、分段顺序朗读、点读/读选中、当前段落高亮；该功能已于 2026-12-27 因音源公开授权未取得而下掉）；双基底视觉语言深化。');
+rep('资源与内容架构.md', '音频 93 条登记记录（22 音效 + 29 BGM + 42 必背朗读等；BGM 含 19 首真实演奏古典／苏俄军乐与 4 首必背配乐、5 首旧版环境曲、1 首结算短段，以 `assets/audio/LICENSE.json` 与 `config/sound.js` 为准）', '音频 51 条登记记录（22 音效 + 29 BGM；另有 42 条必背朗读已于 2026-12-27 下掉并删除；BGM 含 19 首真实演奏古典／苏俄军乐与 4 首必背配乐、5 首旧版环境曲、1 首结算短段，以 `assets/audio/LICENSE.json` 与 `config/sound.js` 为准）');

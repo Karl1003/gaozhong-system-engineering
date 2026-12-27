@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+const fp = 'E:/高中系统工程/学业工作台/应用/data/templates.js';
+let txt = fs.readFileSync(fp, 'utf8');
+const before = (txt.match(/audio:\s*'assets\/audio\/recite\/[^']*'/g) || []).length;
+txt = txt.replace(/, audio:\s*'assets\/audio\/recite\/[^']*'/g, '');
+const after = (txt.match(/assets\/audio\/recite/g) || []).length;
+fs.writeFileSync(fp, txt, 'utf8');
+const sb = { window: {} };
+vm.runInNewContext(txt, sb);
+const list = (sb.window.WB_TEMPLATES && sb.window.WB_TEMPLATES.list) || [];
+const withAudio = list.filter(x => x.audio).length;
+console.log(JSON.stringify({ removedAudioFields: before, residueMentions: after, templates: list.length, withAudio }));

@@ -1,0 +1,19 @@
+PASS T1_passedAt_firstPass_stable(F-A)
+PASS T2_unpassed_not_in_due_queue(F-B)
+PASS T3_relearn_reopen_on_later_wrong(F-C)
+PASS T4_STALE_idle_marks_and_R1(F-D)
+PASS T5_interval_complete_then_idle_R1(F-D)
+PASS T6_wrong_after_complete_reopens(F-E)
+PASS T7_review_wrong_unitId_only_R2(F-F)
+PASS T8_deferred_CAPACITY_FULL(F-H)
+PASS T9_examLabel_derived(F-G)
+PASS T10_note_schema(F-I)
+PASS T11_determinism_no_mutation
+PASS T12_ts_tiebreak_order_independent(L4)
+PASS T13_anon_self_empty_inactive_filters
+PASS T14_explicit_relearn_pass
+PASS T15_retry48_window_pass
+PASS T16_data_four_fields_present
+PASS T17_realdevice_secId_bridge_advances(newP0)
+PASS T18_C6_anonymous_review_rejected
+SUMMARY: PASS 18 / FAIL 0  (base=E:\高中系统工程\学业工作台\收件箱\20261227-百度搭子-学习回路复核收口包\candidates)

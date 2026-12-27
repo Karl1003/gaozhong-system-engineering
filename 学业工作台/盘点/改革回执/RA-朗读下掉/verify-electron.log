@@ -1,0 +1,44 @@
+{
+  "recite": {
+    "hash": "#subject/YW/recite",
+    "textLen": 40813,
+    "hasDengGao": true,
+    "speaks": 0,
+    "audioCount": 0,
+    "voiceBar": 0,
+    "textBad": [],
+    "api": {
+      "WBReader": "undefined",
+      "WBVoice": "undefined",
+      "WBSpeakSample": "undefined",
+      "reciteUiPick": true,
+      "toggleAudio": false
+    },
+    "picks": 60,
+    "switched": true,
+    "tabOk": true,
+    "apiCount": []
+  },
+  "settings": {
+    "open": true,
+    "textLen": 1926,
+    "hasBgm": true,
+    "hasSfx": true,
+    "hasSfxBoard": true,
+    "voiceNodes": 0,
+    "badWords": [],
+    "speakGroup": false
+  },
+  "checks": {
+    "reciteBoot": true,
+    "noReciteNodes": true,
+    "noVoiceApi": true,
+    "reciteWorks": true,
+    "settingsBoot": true,
+    "settingsNoVoice": true,
+    "errors": true
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "profile": "D:\\Temp\\szt-ra-jauBXc"
+}

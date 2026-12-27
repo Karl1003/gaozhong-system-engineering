@@ -1,0 +1,19 @@
+FAIL T1_passedAt_firstPass_stable(F-A)  {"pass":false,"got":["2026-12-20","2026-12-26","2026-12-21","2026-12-27"]}
+FAIL T2_unpassed_not_in_due_queue(F-B)  {"pass":false,"got":["需回炉","2026-12-20",1,["R1_DUE_REVIEW","R2_RELEARN"]]}
+FAIL T3_relearn_reopen_on_later_wrong(F-C)  {"pass":false,"got":["已过关",0]}
+FAIL T4_STALE_idle_marks_and_R1(F-D)  {"pass":false,"got":["PASS_OBJECTIVE",["R1_DUE_REVIEW"]]}
+FAIL T5_interval_complete_then_idle_R1(F-D)  {"pass":false,"got":[1,"PASS_OBJECTIVE",["R5_MIN_LOOP"]]}
+FAIL T6_wrong_after_complete_reopens(F-E)  {"pass":false,"got":[1,[]]}
+FAIL T7_review_wrong_unitId_only_R2(F-F)  {"pass":false,"got":["R5_MIN_LOOP"]}
+FAIL T8_deferred_CAPACITY_FULL(F-H)  {"pass":false,"got":["CAPACITY"]}
+FAIL T9_examLabel_derived(F-G)  {"pass":false,"got":["2027-01-25（周一）","2027-02-01"]}
+FAIL T10_note_schema(F-I)  {"pass":false,"got":[null,"估算 · 待学校通知","2027-01-25（周一）"]}
+PASS T11_determinism_no_mutation
+PASS T12_ts_tiebreak_order_independent(L4)
+PASS T13_anon_self_empty_inactive_filters
+PASS T14_explicit_relearn_pass
+PASS T15_retry48_window_pass
+FAIL T16_data_four_fields_present  false
+FAIL T17_realdevice_secId_bridge_advances(newP0)  {"pass":false,"got":[[0,0]]}
+PASS T18_C6_anonymous_review_rejected
+SUMMARY: PASS 6 / FAIL 12  (base=E:\高中系统工程\学业工作台\应用)

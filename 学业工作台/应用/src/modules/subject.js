@@ -31,7 +31,7 @@ function viewLogicSubject(){
   return `
   <section class="page">
     <div class="page-head">
-      <div><div class="kicker">知识库 · 学科</div><h1>逻辑与思维</h1><div class="sub">它不是第七门考试科目，是每科都要用的工具：${logic.length} 套逻辑方法＋${think.length} 套思维方式。本体属建设区（法依程式）的判据库，这里是平时的练法入口。</div></div>
+      <div><div class="kicker">解行相应 · 学科</div><h1>逻辑与思维</h1><div class="sub">它不是第七门考试科目，是每科都要用的工具：${logic.length} 套逻辑方法＋${think.length} 套思维方式。本体属法依程式（治理控制机）的判据库，这里是平时的练法入口。</div></div>
       <div class="actions"><span class="pill violet">${logic.length} 逻辑</span><span class="pill teal">${think.length} 思维</span><button class="btn ghost small" data-nav="methods">方法总表 →</button><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
     </div>
     <div class="subject-tabs">${Object.entries(SUBJECT_CODE).map(([c,n]) => `<button class="${c==='LJ'?'on':''}" data-action="open-subject" data-subject="${c}">${n}</button>`).join('')}</div>
@@ -64,6 +64,54 @@ const GEAR_NAME = {
 };
 function labsOf(code){ return ((window.WB_LABS || {}).labs || []).filter(x => x.s === code); }
 function labById(id){ return ((window.WB_LABS || {}).labs || []).find(x => x.id === id); }
+function labBridgeOf(l){ return (l && l.lab) || null; }
+function labKitHref(id, raw) {
+  if (!id) return '#labkit';
+  const h = '#labkit/' + encodeURIComponent(id);
+  return raw ? h + '?href=' + String(raw).replace(/\s/g, '%20').replace(/&/g, '%26').replace(/"/g, '%22') : h;
+}
+function labBridgeHtml(l){
+  const b = labBridgeOf(l);
+  if (!b) return '';
+  const visual = b.visual;
+  const related = (b.related || []).filter(x => x && x.href);
+  const ext = b.external;
+  const openRaw = visual ? visual.href : (related[0] ? related[0].href : (b.demo && b.demo.href) || '');
+  const openHref = openRaw ? labKitHref(l.id, openRaw) : '';
+  const openLabel = visual ? '在实验台看：' + esc(visual.label || '交互演示') : (related[0] ? '在实验台看：' + esc(related[0].label || '相关入口') : '看分步演示');
+  const relatedHtml = related.length
+    ? `<div class="lab-bridge-rel"><span>相关入口</span>${related.map(r => `<a class="lab-rel-chip" href="${esc(labKitHref(l.id, r.href))}" title="${esc(r.note || '')}">${esc(r.label)}</a>`).join('')}</div>`
+    : '';
+  const previewHtml = b.preview && b.preview.href
+    ? `<details class="lab-preview" data-lab-preview data-src="${esc(b.preview.href)}"><summary>在这里展开实验室预览 · ${esc(b.preview.label || '实验台')}（按需加载）</summary><div class="lab-preview-frame"><iframe data-lab-frame title="${esc(l.title)} · ${esc(b.preview.label || '实验室预览')}" loading="lazy" allow="clipboard-read; clipboard-write"></iframe></div><p class="footnote">预览帧按需加载本工程实验室页面；完整操作点上方入口在实验台内打开，不换页找实验。</p></details>`
+    : '';
+  const extHtml = ext
+    ? `<p class="lab-bridge-ext">外部拓展 · ${esc(ext.label)}：WeduLab 为独立站点，只给官网链接，不内嵌、不复制；引用须标注“来源：WeduLab（wedulab.com），作者 WY”，非商业使用。</p>`
+    : '';
+  return `<section class="card lab-bridge" data-lab-bridge="${esc(l.id)}">
+    <div class="section-title"><h2>实验室联动</h2><p>先在卡片里看，再跳完整实验台</p></div>
+    ${b.note ? `<p class="lab-bridge-note">${esc(b.note)}</p>` : ''}
+    <div class="lab-bridge-acts">
+      ${openHref ? `<a class="btn primary small" href="${esc(openHref)}">${openLabel}</a>` : ''}
+      ${b.demo && b.demo.href ? `<a class="btn ghost small" href="${esc(labKitHref(l.id, b.demo.href))}">看分步演示</a>` : ''}
+      ${b.catalog && b.catalog.href ? `<a class="btn ghost small" href="${esc(labKitHref(l.id, b.catalog.href))}">在实验目录看这一项</a>` : ''}
+      ${ext ? `<a class="btn ghost small" href="${esc(ext.href)}" target="_blank" rel="noopener noreferrer">外部拓展 · ${esc(ext.label)} ↗</a>` : ''}
+    </div>
+    ${relatedHtml}
+    ${previewHtml}
+    ${extHtml}
+    <p class="footnote lab-bridge-foot">实验卡负责器材、步骤、现象、结论与易错；实验室负责交互演示、分步动画与模型联动。两者同源，不复制外部站点素材。</p>
+  </section>`;
+}
+document.addEventListener('toggle', e => {
+  const d = e.target;
+  if (!d || !d.matches || !d.matches('details[data-lab-preview]') || !d.open || d.dataset.loaded) return;
+  const f = d.querySelector('iframe[data-lab-frame]');
+  if (f && !f.getAttribute('src')) {
+    f.src = d.dataset.src || '';
+    d.dataset.loaded = '1';
+  }
+}, true);
 function tplExtra(t){
   const ex = (window.WB_RECITE_EXTRA || {})[t.title];
   if (!ex) return t;
@@ -93,12 +141,12 @@ function figureBlock(id, fallbackAlt){
 function labCardsHtml(code){
   const list = labsOf(code);
   if (!list.length) return '';
-  return `<p class="footnote" data-ex>必修一实验卡（${list.length} 张）只收教材必做实验的器材、步骤、现象、结论与易错；百余条实验目录与物理／化学／生物交互演示台在 <a href="#labkit">实验目录与交互台</a>。</p><div class="grid g3">${list.map(l => `<button class="card hover lab-card" data-action="open-lab" data-id="${esc(l.id)}" style="text-align:left;width:100%;font:inherit;color:inherit">
-      <div class="top"><span class="pill blue">实验卡 · 必修一</span></div>
+  return `<p class="footnote" data-ex>必修一实验卡（${list.length} 张）只收教材必做实验的器材、步骤、现象、结论与易错；卡片内已接实验室联动（分步演示、可用的交互/模型入口与按需预览），百余条实验目录与演示台在 <a href="#labkit">实验目录与交互台</a>。</p><div class="grid g3">${list.map(l => `<button class="card hover lab-card" data-action="open-lab" data-id="${esc(l.id)}" style="text-align:left;width:100%;font:inherit;color:inherit">
+      <div class="top"><span class="pill blue">实验卡 · 必修一</span>${l.lab ? `<span class="pill teal">${l.lab.visual ? '可看交互/模型' : '可看分步演示'}</span>` : ''}</div>
       <h3>${esc(l.title)}</h3>
       <div class="footnote">${esc(l.ch)}</div>
       <div class="lab-gear">${gearRow(l.gear, l.gearIcons)}</div>
-      <div class="meta"><span>看步骤与易错 →</span></div>
+      <div class="meta"><span>${l.lab ? '看实验卡 · 实验室联动 →' : '看步骤与易错 →'}</span></div>
     </button>`).join('')}</div>`;
 }
 function glossify(text, notes, key){
@@ -118,7 +166,7 @@ function reciteStatus(t){
   if (reciteDue(t)) return { key: 'due', label: '今天该背' };
   return { key: 'done', label: '已背' };
 }
-function recitePaneHtml(t, selected, isEn, voice){
+function recitePaneHtml(t, selected, isEn){
   const notes = t.notes || [];
   const trans = t.trans || [];
   const grams = t.gram || [];
@@ -147,17 +195,8 @@ function recitePaneHtml(t, selected, isEn, voice){
         <h2>${esc(t.title)}</h2>
         <p class="recite-hook">${esc(t.hook || '')}</p>
       </div>
-      <div class="recite-actions">${recitePill(t)}${reciteBtn(t)}<button type="button" class="btn ghost small" data-action="speak-tpl" data-title="${encodeURIComponent(t.title || '')}">▶ 本机朗读</button></div>
+      <div class="recite-actions">${recitePill(t)}${reciteBtn(t)}</div>
     </header>
-    ${t.audio ? `<div class="recite-audio" data-recite-audio>
-      <div class="recite-audio-head"><span class="recite-audio-tag">朗读音频</span><span class="recite-audio-time" data-audio-time>00:00 / --:--</span></div>
-      <div class="recite-audio-ctl">
-        <button type="button" class="btn ghost small recite-audio-btn" data-action="recite-audio-toggle" aria-label="播放朗读音频" aria-pressed="false">▶ 播放</button>
-        <input type="range" class="recite-audio-seek" data-audio-seek min="0" max="100" step="0.1" value="0" aria-label="朗读音频进度" disabled>
-        <span class="recite-audio-pct" data-audio-pct>0%</span>
-      </div>
-      <audio preload="${selected ? 'metadata' : 'none'}" src="${esc(t.audio)}" data-recite-audio-el></audio>
-    </div>` : ''}
     ${tabs.length > 1 ? `<div class="recite-tabs" role="tablist" aria-label="篇目内容">${tabBtn}</div>` : ''}
     <div class="recite-tabpanes reading" data-reading="recite:${esc(key)}">${body}</div>
   </article>`;
@@ -222,7 +261,6 @@ function tplsHtml(code, kind){
     let selTitle = focusTitle || window.__reciteSel || '';
     if (!shown.some(t => t.title === selTitle)) selTitle = ordered.length ? ordered[0].title : '';
     window.__reciteSel = selTitle;
-    const voice = typeof voiceBarHtml === 'function' ? voiceBarHtml(isEn ? 'en' : 'zh') : '';
     const side = `<aside class="card recite-side">
       <div class="recite-side-head">
         <div class="recite-side-title"><b>${isEn ? '句块' : '篇目'}</b><span class="footnote" data-recite-count>共 ${total} ${unit}</span></div>
@@ -237,7 +275,6 @@ function tplsHtml(code, kind){
           <button type="button" class="chip ${active === 'done' ? 'on' : ''}" data-action="bibei-filter" data-filter="done">已背 ${done.length}</button>
         </div>
       </div>
-      ${voice ? `<details class="recite-voice-fold"><summary>本机朗读设置</summary><div class="recite-voice">${voice}</div></details>` : ''}
       <div class="recite-list" data-recite-list role="listbox" aria-label="必背${isEn ? '句块' : '篇目'}">
         ${ordered.map(t => recitePickHtml(t, t.title === selTitle, isEn)).join('')}
         <div class="recite-empty" data-recite-empty${ordered.length ? ' hidden' : ''}><b>这个筛选下没有${isEn ? '句块' : '篇目'}</b><span>换个词，或切到「全部」。</span><button type="button" class="btn ghost small" data-recite-clear>清空筛选</button></div>
@@ -248,15 +285,26 @@ function tplsHtml(code, kind){
       : `<div class="card recite-pane"><b>没有可显示的${isEn ? '句块' : '篇目'}</b><p class="footnote">切到「全部」或清空搜索。</p></div>`;
     return `<div class="bibei-section" data-recite-total="${total}" data-recite-unit="${isEn ? '组' : '篇'}"><div class="recite-app">${side}<div class="recite-panes">${panes}</div></div>${!isEn ? grammarHtml() : ''}</div>`;
   }
-  return `<div class="grid g2">${list.map(tplCardHtml).join('')}</div>`;
+  const evidence = (window.WB && WB.LS && typeof WB.LS.query.templateEvidence === 'function') ? WB.LS.query.templateEvidence({}) : null;
+  const checks = evidence && evidence.byId ? evidence.byId : {};
+  return `<div class="grid g2">${list.map(t => tplCardHtml(t, checks[t.id])).join('')}</div>`;
 }
-function tplCardHtml(t){
+function tplCardHtml(t, check){
   const items = Array.isArray(t.items) ? t.items : [];
-  return `<article class="card tpl-card">
-    <div class="top"><span class="pill teal">${esc(t.kind || '模板')}</span></div>
+  const done = check && Array.isArray(check.done) ? check.done : [];
+  const count = check ? check.count : 0;
+  const all = !!check && check.all;
+  const hasCheck = items.length > 0 && t.kind !== '背诵';
+  const tplId = esc(t.id || '');
+  return `<article class="card tpl-card" data-tpl-id="${tplId}">
+    <div class="top"><span class="pill teal">${esc(t.kind || '模板')}</span>${hasCheck ? `<span class="tpl-check-count${all ? ' is-all' : ''}" data-tpl-check-count>自查 ${count}/${items.length}${all ? ' · 已完成' : ''}</span>` : ''}</div>
     <h3>${esc(t.title || '')}</h3>
     ${t.hook ? `<p class="footnote" style="margin:4px 0 0">${esc(t.hook)}</p>` : ''}
-    ${items.length ? `<ul class="tpl-list">${items.map(v => `<li>${esc(v)}</li>`).join('')}</ul>` : ''}
+    ${items.length ? (hasCheck
+      ? `<ul class="tpl-list tpl-check-list">${items.map((v, i) => `<li class="tpl-check-item${done.includes(i) ? ' is-done' : ''}"><label class="tpl-check"><input type="checkbox" data-action="tpl-check" data-tpl-id="${tplId}" data-idx="${i}"${done.includes(i) ? ' checked' : ''} aria-label="自查：${esc(v)}"><span>${esc(v)}</span></label></li>`).join('')}</ul>
+        ${all ? '<p class="tpl-check-done" role="status">全部核对完毕，可以整篇落笔了。</p>' : ''}
+        ${count > 0 ? `<button type="button" class="link-btn tpl-check-reset" data-action="tpl-check-reset" data-tpl-id="${tplId}">清空自查</button>` : ''}`
+      : `<ul class="tpl-list">${items.map(v => `<li>${esc(v)}</li>`).join('')}</ul>`) : ''}
   </article>`;
 }
 function openLabPage(id){
@@ -275,9 +323,10 @@ function viewLab(){
   return `<section class="page lab-page">
     <div class="page-head">
       <div><div class="kicker">必修一实验卡 · ${esc(name)}</div><h1>${esc(l.title)}</h1>
-        <div class="sub">${esc(l.ch)} · 只收必修一必做实验</div></div>
+        <div class="sub">${esc(l.ch)} · 只收必修一必做实验 · 已接实验室联动</div></div>
       <div class="actions"><span class="pill blue">${esc(name)}</span><button class="btn ghost small" data-action="open-subject" data-subject="${esc(l.s)}">← 回${esc(name)}</button></div>
     </div>
+    ${labBridgeHtml(l)}
     ${figureBlock(labFigId(l), l.title) ? `<details class="lab-fig-more"><summary>实验装置图（按需展开）</summary>${figureBlock(labFigId(l), l.title)}</details>` : ''}
     <div class="card lab-gear-card">
       <div class="section-title"><h2>器材</h2><p>${arr(l.gear).length} 件 · 图标按器材特征画，认形状不认品牌</p></div>
@@ -330,6 +379,7 @@ function subjectDirectoryHtml(code){
   const pos = LS ? LS.getPos(code) : { ci: 0, si: 0 };
   const desc = LS ? LS.describePos(code) : null;
   const isLang = code === 'YW' || code === 'YY';
+  const RO = WB.ReadingOnly || null;
   const secMap = {};
   let startCard = '';
   if (WB.LS && WB.LS.query) {
@@ -338,21 +388,27 @@ function subjectDirectoryHtml(code){
     const cur = (st.sections || []).find(x => x.isCurrent) || (st.sections || []).find(x => x.state !== '未学') || (st.sections || [])[0];
     if (cur) {
       const pcls = cur.label === '已过关' ? 'teal' : cur.label === '待巩固' ? 'amber' : cur.label === '在学' ? 'blue' : '';
-      startCard = `<div class="card sd-start"><div><span class="kicker">学习运行 · 当前起点</span><h2>${esc(cur.title)}</h2><small>${esc(cur.chapterTitle || '')} · 过关 ${cur.passed}/${cur.nodeCount} 节点 · ${cur.label}</small></div><div class="sd-start-acts"><span class="pill ${pcls}">${esc(cur.label)}</span><button class="btn small" data-action="ls-start-sec" data-sec="${esc(cur.id)}" data-mode="lesson">继续学习 →</button><button class="btn ghost small" data-action="ls-start-sec" data-sec="${esc(cur.id)}" data-mode="preview">先预习 10 分钟</button></div></div>`;
+      const roCur = RO ? RO.of(cur.id) : null;
+      const curActs = roCur
+        ? `<button class="btn small" data-action="open-kn-sec" data-code="${esc(code)}" data-ci="${roCur.ci}" data-si="${roCur.si}">读这一节（仅阅读） →</button>`
+        : `<button class="btn small" data-action="ls-start-sec" data-sec="${esc(cur.id)}" data-mode="lesson">继续学习 →</button><button class="btn ghost small" data-action="ls-start-sec" data-sec="${esc(cur.id)}" data-mode="preview">先预习 10 分钟</button>`;
+      startCard = `<div class="card sd-start"><div><span class="kicker">学习运行 · 当前起点</span><h2>${esc(cur.title)}</h2><small>${esc(cur.chapterTitle || '')} · 过关 ${cur.passed}/${cur.nodeCount} 节点 · ${cur.label}</small></div><div class="sd-start-acts"><span class="pill ${pcls}">${esc(cur.label)}</span>${curActs}</div></div>`;
     }
   }
   const chHtml = chapters.map((ch, ci) => `<article class="card sd-ch${ci === pos.ci ? ' is-current' : ''}" data-px-id="subject-${esc(code)}-ch-${ci}" data-px-name="${esc(ch.title || ('第 ' + (ci + 1) + ' 章'))}">
     <div class="sd-ch-head"><span class="kicker">第 ${ci + 1} ${code === 'YW' || code === 'YY' ? '单元' : '章'}</span><h2>${esc(ch.title || '')}</h2><span class="pill">${(ch.sections || []).length} 节</span>${ci === pos.ci ? '<em class="sd-cur">在学</em>' : ''}</div>
-    <div class="sd-secs">${(ch.sections || []).map((sec, si) => `<button type="button" class="sd-sec${ci === pos.ci && si === pos.si ? ' is-current' : ''}" data-action="open-kn-sec" data-code="${esc(code)}" data-ci="${ci}" data-si="${si}"><i>${esc(sec.no || ((ci + 1) + '.' + (si + 1)))}</i><b>${esc(sdSecTitle(sec, ci, si))}</b><span>${(sec.nodes || []).length} 节点${(sec.errors || []).length ? ' · ' + (sec.errors || []).length + ' 易错' : ''}${secMap[sec.id] && secMap[sec.id].label && secMap[sec.id].label !== '未学' ? ' · ' + secMap[sec.id].label : ''} →</span></button>`).join('')}</div>
+    <div class="sd-secs">${(ch.sections || []).map((sec, si) => `<button type="button" class="sd-sec${ci === pos.ci && si === pos.si ? ' is-current' : ''}" data-action="open-kn-sec" data-code="${esc(code)}" data-ci="${ci}" data-si="${si}"><i>${esc(sec.no || ((ci + 1) + '.' + (si + 1)))}</i><b>${esc(sdSecTitle(sec, ci, si))} ${RO ? RO.badge(sec.id) : ''}</b><span>${(sec.nodes || []).length} 节点${(sec.errors || []).length ? ' · ' + (sec.errors || []).length + ' 易错' : ''}${secMap[sec.id] && secMap[sec.id].label && secMap[sec.id].label !== '未学' ? ' · ' + secMap[sec.id].label : ''} →</span></button>`).join('')}</div>
   </article>`).join('');
   const mainAct = isLang
     ? `<button class="btn small" data-action="open-recite" data-code="${esc(code)}">先看必背与模板 →</button><button class="btn ghost small" data-action="open-kn-sec" data-code="${esc(code)}" data-ci="${pos.ci}" data-si="${pos.si}">当前${code === 'YW' ? '单元' : '单元'}：${esc(desc && desc.sectionTitle || desc && desc.chapterTitle || '继续这一节')} →</button>`
     : `<button class="btn small" data-action="open-kn-sec" data-code="${esc(code)}" data-ci="${pos.ci}" data-si="${pos.si}">继续在学：${esc(desc && (desc.sectionTitle || desc.chapterTitle) || '这一节')} →</button>`;
+  const shardBanner = (WB.subjectShardUi && WB.subjectShardUi.banner) ? WB.subjectShardUi.banner(code, name) : '';
   return `<section class="page subject-dir">
     <div class="card subject-dir-hero">
-      <div class="sd-lead"><div class="kicker">知识库 · 本科目录</div><h1>${esc(name)}</h1><div class="sub">${chapters.length} ${isLang ? '个单元' : '章'} · ${secCount} 节 · ${boards.length} 板块 · ${cards} 张卡；内容都挂在每一节里，选节进入学习运行台，方法、板块、配图与考法在节内按需调用。当前在学：${esc(desc && (desc.chapterTitle + (desc.sectionTitle ? ' · ' + desc.sectionTitle : '')) || '未定位')}。</div></div>
+      <div class="sd-lead"><div class="kicker">解行相应 · 本科目录</div><h1>${esc(name)}</h1><div class="sub">${chapters.length} ${isLang ? '个单元' : '章'} · ${secCount} 节 · ${boards.length} 板块 · ${cards} 张卡；内容都挂在每一节里，选节进入学习运行台，方法、板块、配图与考法在节内按需调用。当前在学：${esc(desc && (desc.chapterTitle + (desc.sectionTitle ? ' · ' + desc.sectionTitle : '')) || '未定位')}。</div></div>
       <div class="actions">${mainAct}<button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
     </div>
+    ${shardBanner}
     <div class="subject-dir-links card">
       <span class="kicker">本科资源</span>
       <a class="btn ghost small" href="#subject/${esc(code)}/logic">逻辑地图</a>
@@ -415,7 +471,11 @@ function viewSubject(){
     const tplHub = tplBtns ? `<div class="tpl-hub-bar"><b>模板速达</b><div class="tpl-hub-grid">${tplBtns}</div></div>` : '';
     if (reciteN && only('recite')) {
       const curUnit = esc(langDesc && langDesc.chapterTitle || chTitle || '当前单元');
-      secs.push(secBlock(code, 'recite', '必背', reciteN + (code === 'YY' ? ' 组 · 应用文与读后续写句块' : ' 篇 · 原文、注释、译文、句式考点'), () => `${tplHub}<div class="tpl-hub-note" data-ex>当前在学：${curUnit}；必背之后接着用模板。</div>${tplsHtml(code, '背诵')}`, ''));
+      const roList = (code === 'YW' && WB.ReadingOnly) ? WB.ReadingOnly.list().filter(x => x.code === code) : [];
+      const roBlock = roList.length ? `<div class="card subject-ro-all"><span class="kicker">仅阅读</span><h2>仅阅读 ${roList.length} 节</h2><p class="footnote">${esc(WB.ReadingOnly.NOTE)} · 读节点即可，暂无挂节题</p><div class="kn-lang-secs">${roList.map(x => `<button type="button" class="kn-lang-sec" data-action="open-kn-sec" data-code="${esc(x.code)}" data-ci="${x.ci}" data-si="${x.si}">${esc(x.title)} ${WB.ReadingOnly.badge(x.id)}</button>`).join('')}</div></div>` : '';
+      const reciteTextN = tplN.filter(t => t.kind === '背诵' && (t.text || []).length).length;
+      const reciteDesc = code === 'YY' ? ' 组 · 应用文与读后续写句块' : ` 篇 · 已收原文 ${reciteTextN} / ${reciteN} 篇` + (reciteTextN < reciteN ? `，余 ${reciteN - reciteTextN} 篇原文待补` : '');
+      secs.push(secBlock(code, 'recite', '必背', reciteDesc, () => `${tplHub}<div class="tpl-hub-note" data-ex>当前在学：${curUnit}；必背之后接着用模板。</div>${tplsHtml(code, '背诵')}${roBlock}`, ''));
     }
     if (writeN && only('write')) secs.push(secBlock(code, 'write', code === 'YW' ? '作文' : '应用文与续写', writeN + ' 类 · 只收必修一考法', () => tplsHtml(code, code === 'YW' ? '作文' : '应用文'), ''));
     if (readN && only('read')) secs.push(secBlock(code, 'read', '阅读题型模板', readN + ' 类 · 先按题型看怎么答', () => tplsHtml(code, '阅读'), ''));
@@ -431,7 +491,7 @@ function viewSubject(){
   return `
   <section class="page subject-page">
     <div class="subject-head">
-      <div class="subject-head-lead"><div class="kicker">知识库 · 学科</div><h1>${esc(name)}</h1><span class="subject-sub" data-ex>${boards.length} 个知识板块 · ${cards} 张卡；以教材章节为骨架，方法挂到章节里用，专题把板块与题型串起来；考法与答题格式在考试资料栏。</span></div>
+      <div class="subject-head-lead"><div class="kicker">解行相应 · 学科</div><h1>${esc(name)}</h1><span class="subject-sub" data-ex>${boards.length} 个知识板块 · ${cards} 张卡；以教材章节为骨架，方法挂到章节里用，专题把板块与题型串起来；考法与答题格式在考试资料栏。</span></div>
       <div class="subject-head-acts">${reciteN ? `<button class="btn small" data-action="subject-focus" data-sec="recite">必背 ${reciteN}</button>` : ''}<span class="pill teal">${boards.length} 板块</span><span class="pill violet">考试栏可查</span><button class="btn ghost small" data-action="subject-focus" data-sec="topics">本科专题</button><a class="btn ghost small" href="#subject/${esc(code)}/exam">考试资料 →</a><a class="btn ghost small" href="#figures/${esc(code)}">本科配图 →</a><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
     </div>
     <div class="subject-bar">
@@ -461,81 +521,6 @@ function viewSubject(){
     });
     pane.querySelectorAll('.rtab-pane').forEach(p => { p.hidden = p.dataset.rtab !== target.dataset.tab; });
   }
-  function fmtAudioTime(sec){
-    if (!isFinite(sec) || sec < 0) return '--:--';
-    const s = Math.floor(sec);
-    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
-  }
-  function syncAudio(box){
-    if (!box) return;
-    const audio = box.querySelector('[data-recite-audio-el]');
-    if (!audio) return;
-    const btn = box.querySelector('[data-action="recite-audio-toggle"]');
-    const seek = box.querySelector('[data-audio-seek]');
-    const time = box.querySelector('[data-audio-time]');
-    const pct = box.querySelector('[data-audio-pct]');
-    const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
-    const cur = Math.min(audio.currentTime || 0, dur || 0);
-    const playing = !audio.paused && !audio.ended;
-    const ratio = dur ? Math.min(1, cur / dur) : 0;
-    if (btn) {
-      const label = playing ? '⏸ 暂停' : '▶ 播放';
-      if (btn.textContent !== label) btn.textContent = label;
-      const al = playing ? '暂停朗读音频' : '播放朗读音频';
-      if (btn.getAttribute('aria-label') !== al) btn.setAttribute('aria-label', al);
-      btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-    }
-    box.classList.toggle('is-playing', playing);
-    if (seek) {
-      const canSeek = dur > 0 && audio.seekable && audio.seekable.length > 0 && audio.seekable.end(0) > 0;
-      seek.disabled = !canSeek;
-      const tip = canSeek ? '拖动调整朗读进度' : '当前静态服务不支持拖动，仅显示进度';
-      if (seek.title !== tip) seek.title = tip;
-      if (document.activeElement !== seek || !canSeek) seek.value = String(ratio * 100);
-    }
-    if (time) time.textContent = fmtAudioTime(cur) + ' / ' + (dur ? fmtAudioTime(dur) : '--:--');
-    if (pct) pct.textContent = Math.round(ratio * 100) + '%';
-  }
-  function initReciteAudio(root){
-    root.querySelectorAll('[data-recite-audio]').forEach(box => {
-      const audio = box.querySelector('[data-recite-audio-el]');
-      if (!audio || box.__audioBound) return;
-      box.__audioBound = true;
-      audio.addEventListener('loadedmetadata', () => syncAudio(box));
-      audio.addEventListener('durationchange', () => syncAudio(box));
-      audio.addEventListener('timeupdate', () => syncAudio(box));
-      audio.addEventListener('play', () => syncAudio(box));
-      audio.addEventListener('playing', () => syncAudio(box));
-      audio.addEventListener('pause', () => syncAudio(box));
-      audio.addEventListener('ended', () => { try { audio.currentTime = 0; } catch (e) {} syncAudio(box); });
-      audio.addEventListener('error', () => syncAudio(box));
-      syncAudio(box);
-    });
-  }
-  function pauseAllReciteAudio(except){
-    document.querySelectorAll('[data-recite-audio]').forEach(box => {
-      const audio = box.querySelector('[data-recite-audio-el]');
-      if (audio && audio !== except && !audio.paused) { try { audio.pause(); } catch (e) {} syncAudio(box); }
-    });
-  }
-  function toggleAudio(el){
-    const box = el && el.closest ? el.closest('[data-recite-audio]') : null;
-    if (!box) return;
-    const audio = box.querySelector('[data-recite-audio-el]');
-    if (!audio) return;
-    if (audio.paused) {
-      pauseAllReciteAudio(audio);
-      if (window.WBReader && typeof WBReader.state === 'function' && WBReader.state().active) {
-        try { WBReader.stop({ silent: true }); } catch (e) {}
-      }
-      if (audio.ended || (isFinite(audio.duration) && audio.duration > 0 && audio.currentTime >= audio.duration - 0.05)) { try { audio.currentTime = 0; } catch (e) {} }
-      const p = audio.play();
-      if (p && typeof p.catch === 'function') p.catch(() => { syncAudio(box); if (typeof toast === 'function') toast('朗读音频无法播放：检查文件是否在本机'); });
-    } else {
-      try { audio.pause(); } catch (e) {}
-    }
-    syncAudio(box);
-  }
   function pickRecite(el){
     const title = decodeURIComponent(el.dataset.title || '');
     const sec = el.closest('.bibei-section');
@@ -549,19 +534,9 @@ function viewSubject(){
     sec.querySelectorAll('.recite-pane').forEach(p => {
       const on = p.dataset.title === el.dataset.title;
       p.hidden = !on;
-      if (!on) {
-        p.querySelectorAll('audio').forEach(a => { try { a.pause(); } catch (e) {} });
-        p.querySelectorAll('[data-recite-audio]').forEach(syncAudio);
-      }
       if (on) {
         const first = p.querySelector('.rtab');
         showReciteTab(p, first ? first.dataset.tab : 'text');
-        const audio = p.querySelector('[data-recite-audio-el]');
-        if (audio) {
-          audio.preload = 'metadata';
-          if (audio.readyState === 0) { try { audio.load(); } catch (e) {} }
-        }
-        p.querySelectorAll('[data-recite-audio]').forEach(syncAudio);
       }
     });
   }
@@ -594,15 +569,6 @@ function viewSubject(){
     root.addEventListener('input', e => {
       const input = e.target && e.target.closest ? e.target.closest('[data-recite-search]') : null;
       if (input) applyReciteSearch(input.closest('.bibei-section'));
-      const seek = e.target && e.target.closest ? e.target.closest('[data-audio-seek]') : null;
-      if (seek) {
-        const box = seek.closest('[data-recite-audio]');
-        const audio = box && box.querySelector('[data-recite-audio-el]');
-        if (audio && !seek.disabled && audio.seekable && audio.seekable.length > 0 && isFinite(audio.duration) && audio.duration > 0) {
-          try { audio.currentTime = audio.duration * (Number(seek.value) || 0) / 100; } catch (e) {}
-        }
-        if (box) syncAudio(box);
-      }
     });
     root.addEventListener('click', e => {
       const btn = e.target && e.target.closest ? e.target.closest('[data-recite-clear]') : null;
@@ -611,14 +577,59 @@ function viewSubject(){
       clearRecite(sec, sec ? sec.querySelector('[data-recite-search]') : null);
     });
   }
+  var sdShard = { code: '', status: 'idle', error: '' };
+  var sdLiveRoot = null;
+  function sdSubjectReady(code) {
+    return !!(code && window.WB_LEARNING_SHARDS && window.WB_LEARNING_SHARDS[code]);
+  }
+  function sdSubjectRefresh() {
+    if (!sdLiveRoot || !sdLiveRoot.isConnected || sdLiveRoot.dataset.wbModule !== 'subject') return;
+    sdLiveRoot.innerHTML = viewSubject();
+    bindRecite(sdLiveRoot);
+  }
+  function sdEnsureShard(code) {
+    if (!code || code === 'LJ' || code === 'YW' || code === 'YY') return 'skip';
+    if (sdSubjectReady(code)) { if (sdShard.code === code && sdShard.status !== 'ready') sdShard = { code: code, status: 'ready', error: '' }; return 'ready'; }
+    if (sdShard.code === code && (sdShard.status === 'loading' || sdShard.status === 'error' || sdShard.status === 'missing')) return sdShard.status;
+    var idx = window.WB_LEARNING_INDEX && window.WB_LEARNING_INDEX.subjects && window.WB_LEARNING_INDEX.subjects[code];
+    if (!idx || !idx.file) { sdShard = { code: code, status: 'missing', error: '' }; return 'missing'; }
+    if (!WB.practiceBank || !WB.practiceBank.ensureLearningIndex) { sdShard = { code: code, status: 'error', error: '加载器尚未就绪' }; return 'error'; }
+    sdShard = { code: code, status: 'loading', error: '' };
+    Promise.resolve().then(function () { return WB.practiceBank.ensureLearningIndex(document, code); }).then(function (shard) {
+      if (!shard) throw new Error('分片未返回');
+      sdShard = { code: code, status: 'ready', error: '' };
+      sdSubjectRefresh();
+    }).catch(function (err) {
+      sdShard = { code: code, status: 'error', error: (err && err.message) || '网络或分片错误' };
+      sdSubjectRefresh();
+    });
+    return 'loading';
+  }
+  function sdShardBanner(code, name) {
+    if (!code || code === 'LJ' || code === 'YW' || code === 'YY') return '';
+    if (sdSubjectReady(code)) return '';
+    var s = sdEnsureShard(code);
+    if (s === 'skip' || s === 'ready') return '';
+    if (s === 'missing') return '<div class="card"><span class="kicker">学习关系索引</span><b>' + esc(name) + '的学习关系索引尚未接入</b><p class="footnote">目录与卡片仍可浏览；题型/节点要等索引接入后再显示，不伪造数量。</p></div>';
+    if (s === 'error') return '<div class="card"><span class="kicker">学习关系索引</span><b>' + esc(name) + '的学习关系索引加载失败</b><p class="footnote">' + esc(sdShard.error || '网络或分片错误') + '；可重试，或先去题库自由练。</p><div class="ls-link-row"><button type="button" class="btn small" data-subject-retry-shard="1">重新加载</button><button class="btn ghost small" data-nav="practice">去题库</button></div></div>';
+    return '<div class="card" aria-busy="true"><span class="kicker">学习关系索引</span><b>正在加载' + esc(name) + '的学习关系索引…</b><p class="footnote">首屏只载数学索引；其他学科按需加载，加载完会自动补上题型与节点。</p></div>';
+  }
   function mount(root) {
     root.dataset.wbModule = manifest.id;
     root.dataset.wbSlot = manifest.styleSlot;
+    sdLiveRoot = root;
+    if (root._sdRetryHandler) root.removeEventListener('click', root._sdRetryHandler);
+    root._sdRetryHandler = function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('[data-subject-retry-shard]') : null;
+      if (!b) return;
+      ev.preventDefault();
+      sdShard = { code: sdShard.code, status: 'idle', error: '' };
+      sdSubjectRefresh();
+    };
+    root.addEventListener('click', root._sdRetryHandler);
     const focus = window.__reciteFocusTitle || '';
     root.innerHTML = viewSubject();
     bindRecite(root);
-    initReciteAudio(root);
-    if (typeof window.syncReaderButtons === 'function') window.syncReaderButtons();
     if (focus) {
       window.__reciteFocusTitle = '';
       const pane = root.querySelector('.recite-pane:not([hidden])');
@@ -627,11 +638,11 @@ function viewSubject(){
   }
   function unmount(root) {
     if (!root) return;
-    root.querySelectorAll('audio').forEach(a => { try { a.pause(); } catch (e) {} });
     root.innerHTML = '';
     delete root.dataset.wbModule;
     delete root.dataset.wbSlot;
   }
-  WB.reciteUi = { pick: pickRecite, tab: el => showReciteTab(el.closest('.recite-pane'), el.dataset.tab), showTab: showReciteTab, toggleAudio, syncAudio, pauseAllAudio: pauseAllReciteAudio };
+  WB.reciteUi = { pick: pickRecite, tab: el => showReciteTab(el.closest('.recite-pane'), el.dataset.tab), showTab: showReciteTab };
+  WB.subjectShardUi = { banner: sdShardBanner, ready: sdSubjectReady };
   WB.register(manifest, { mount: mount, unmount: unmount });
 })(window.WB = window.WB || {});

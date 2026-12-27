@@ -33,38 +33,37 @@ if (P) {
     }
   }
   const wantBgm = {
-    'coldlight-sector': { base: 'coldlight', gainDb: 0, loop: true, crossfade: true },
-    'coldlight-pulse': { base: 'coldlight', gainDb: -0.5, loop: true, crossfade: true },
-    'coldlight-data-packet': { base: 'coldlight', gainDb: -13.5, loop: true, crossfade: false },
-    'soviet-machines': { base: 'soviet', gainDb: -14, loop: true, crossfade: false },
-    'soviet-streets': { base: 'soviet', gainDb: -14.5, loop: true, crossfade: false },
-    'soviet-march': { base: 'soviet', gainDb: -14, loop: false, crossfade: false, maxSeconds: 30 },
-    'classical-ode': { base: 'coldlight', gainDb: -14.6, loop: true, crossfade: true },
-    'classical-newworld': { base: 'coldlight', gainDb: -10.5, loop: true, crossfade: true },
-    'classical-swan': { base: 'coldlight', gainDb: -13.3, loop: true, crossfade: true },
-    'classical-elise': { base: 'coldlight', gainDb: -13.6, loop: true, crossfade: true },
-    'classical-radetzky': { base: 'coldlight', gainDb: -14.4, loop: true, crossfade: true },
-    'classical-spring': { base: 'coldlight', gainDb: -11.8, loop: true, crossfade: true },
-    'classical-dawn': { base: 'coldlight', gainDb: -15, loop: true, crossfade: true },
-    'classical-mozart-nacht': { base: 'coldlight', gainDb: -10, loop: true, crossfade: true },
-    'classical-mozart-piano': { base: 'coldlight', gainDb: -8.1, loop: true, crossfade: true },
-    'classical-moonlight': { base: 'coldlight', gainDb: -12.4, loop: true, crossfade: true },
-    'classical-wagner-pilgrim': { base: 'coldlight', gainDb: -14.6, loop: true, crossfade: true },
-    'classical-wagner-valkyrie': { base: 'coldlight', gainDb: -11.8, loop: true, crossfade: true },
-    'classical-beethoven-5': { base: 'coldlight', gainDb: -14.2, loop: true, crossfade: true },
-    'soviet-katyusha': { base: 'soviet', gainDb: -12.8, loop: true, crossfade: true },
-    'soviet-moscow-nights': { base: 'soviet', gainDb: -9.9, loop: true, crossfade: true },
-    'soviet-slavianka': { base: 'soviet', gainDb: -15.3, loop: true, crossfade: true },
-    'soviet-internationale': { base: 'soviet', gainDb: -13.9, loop: true, crossfade: true },
-    'soviet-sacred-war': { base: 'soviet', gainDb: -14.8, loop: true, crossfade: true },
-    'soviet-kalinka': { base: 'soviet', gainDb: -15.3, loop: true, crossfade: true },
-    'soviet-red-army': { base: 'soviet', gainDb: -14.6, loop: true, crossfade: true },
+    'classical-beethoven-5': { base: 'coldlight', gainDb: -11.6, loop: true, crossfade: true },
+    'classical-moonlight': { base: 'coldlight', gainDb: -12, loop: true, crossfade: true },
+    'classical-mozart-40': { base: 'coldlight', gainDb: -11.4, loop: true, crossfade: true },
+    'classical-mozart-nacht': { base: 'coldlight', gainDb: -11, loop: true, crossfade: true },
+    'classical-swan': { base: 'coldlight', gainDb: -13.2, loop: true, crossfade: true },
+    'classical-nutcracker': { base: 'coldlight', gainDb: -12.7, loop: true, crossfade: true },
+    'classical-wagner-valkyrie': { base: 'coldlight', gainDb: -10, loop: true, crossfade: true },
+    'classical-canon': { base: 'coldlight', gainDb: -12.4, loop: true, crossfade: true },
     'recite-yw-coldlight': { base: 'coldlight', gainDb: -15, loop: true, crossfade: true },
     'recite-yy-coldlight': { base: 'coldlight', gainDb: -13.9, loop: true, crossfade: true },
+    'coldlight-sector': { base: 'coldlight', gainDb: 0, loop: true, crossfade: true },
+    'coldlight-pulse': { base: 'coldlight', gainDb: -0.5, loop: true, crossfade: true },
+    'coldlight-data-packet': { base: 'coldlight', gainDb: -13.5, loop: true, crossfade: true },
+    'soviet-katyusha': { base: 'soviet', gainDb: -11.9, loop: true, crossfade: true },
+    'soviet-slavianka': { base: 'soviet', gainDb: -11.3, loop: true, crossfade: true },
+    'soviet-army-march': { base: 'soviet', gainDb: -11.1, loop: true, crossfade: true },
+    'soviet-stalingrad': { base: 'soviet', gainDb: -11.4, loop: true, crossfade: true },
+    'soviet-black-sea': { base: 'soviet', gainDb: -11.2, loop: true, crossfade: true },
+    'soviet-guards-glory': { base: 'soviet', gainDb: -11.1, loop: true, crossfade: true },
+    'soviet-guards-cavalry': { base: 'soviet', gainDb: -10.5, loop: true, crossfade: true },
+    'soviet-v-path': { base: 'soviet', gainDb: -10.7, loop: true, crossfade: true },
+    'soviet-victory': { base: 'soviet', gainDb: -11.8, loop: true, crossfade: true },
+    'soviet-anthem': { base: 'soviet', gainDb: -11.3, loop: true, crossfade: true },
+    'soviet-internationale': { base: 'soviet', gainDb: -11.7, loop: true, crossfade: true },
+    'soviet-machines': { base: 'soviet', gainDb: -14, loop: true, crossfade: true },
+    'soviet-streets': { base: 'soviet', gainDb: -14.5, loop: true, crossfade: true },
+    'soviet-march': { base: 'soviet', gainDb: -14, loop: false, crossfade: false, maxSeconds: 30 },
     'recite-yw-soviet': { base: 'soviet', gainDb: -11.7, loop: true, crossfade: true },
     'recite-yy-soviet': { base: 'soviet', gainDb: -14.1, loop: true, crossfade: true }
   };
-  if (!Array.isArray(P.bgm.tracks) || P.bgm.tracks.length !== 30) fail.push(`BGM 曲目数 ${P.bgm.tracks && P.bgm.tracks.length}，应为 30`);
+  if (!Array.isArray(P.bgm.tracks) || P.bgm.tracks.length !== 29) fail.push(`BGM 曲目数 ${P.bgm.tracks && P.bgm.tracks.length}，应为 29`);
   for (const t of P.bgm.tracks || []) {
     const want = wantBgm[t.id];
     if (!want) { fail.push(`未知 BGM id ${t.id}`); continue; }
@@ -76,6 +75,20 @@ if (P) {
     used.add('bgm/' + t.file);
   }
   for (const id of Object.keys(wantBgm)) if (!(P.bgm.tracks || []).some((t) => t.id === id)) fail.push(`BGM 缺曲目 ${id}`);
+
+  /* 用户 2026-12-26 保留基线：轨道控制=古典音乐、苏维埃波=苏俄金曲，核心曲目不可删换。 */
+  const keepClassical = ['classical-beethoven-5', 'classical-moonlight', 'classical-mozart-40', 'classical-mozart-nacht', 'classical-swan', 'classical-nutcracker', 'classical-wagner-valkyrie', 'classical-canon'];
+  const keepSoviet = ['soviet-katyusha', 'soviet-slavianka', 'soviet-army-march', 'soviet-stalingrad', 'soviet-black-sea', 'soviet-guards-glory', 'soviet-guards-cavalry', 'soviet-v-path', 'soviet-victory', 'soviet-anthem', 'soviet-internationale'];
+  for (const id of keepClassical) {
+    const tr = (P.bgm.tracks || []).find((t) => t.id === id);
+    if (!tr) fail.push(`保留古典 BGM 缺失 ${id}`);
+    else if (tr.base !== 'coldlight' || !Array.isArray(tr.tags) || !tr.tags.includes('古典')) fail.push(`保留古典 BGM 基底或标签异常 ${id}`);
+  }
+  for (const id of keepSoviet) {
+    const tr = (P.bgm.tracks || []).find((t) => t.id === id);
+    if (!tr) fail.push(`保留苏俄 BGM 缺失 ${id}`);
+    else if (tr.base !== 'soviet' || !Array.isArray(tr.tags) || !tr.tags.includes('苏俄')) fail.push(`保留苏俄 BGM 基底或标签异常 ${id}`);
+  }
   const R = P.recitation || {};
   for (const base of ['coldlight', 'soviet']) {
     for (const subj of ['YW', 'YY']) {
@@ -102,16 +115,19 @@ if (fs.existsSync(tplPath)) {
   const sb = { window: {} };
   vm.runInNewContext(fs.readFileSync(tplPath, 'utf8'), sb);
   const tplList = (sb.window.WB_TEMPLATES || { list: [] }).list || [];
-  for (const [code, need] of [['YW', 16], ['YY', 26]]) {
-    const rows = tplList.filter((t) => t.s === code && t.kind === '背诵');
-    if (rows.length !== need) fail.push(`必背 ${code} 篇目数 ${rows.length}，应为 ${need}`);
-    for (const row of rows) {
-      if (!row.audio) { fail.push(`必背 ${row.id} 缺朗读音频字段`); continue; }
-      const rel = path.relative(path.join(APP, 'assets', 'audio'), path.join(APP, row.audio)).replace(/\\/g, '/');
-      const full = path.join(APP, row.audio);
-      if (!fs.existsSync(full) || fs.statSync(full).size <= 0) fail.push(`必背朗读缺失 ${row.id} → ${row.audio}`);
-      used.add(rel);
-    }
+  const audioRows = tplList.filter((t) => t.audio);
+  if (audioRows.length !== 0) fail.push(`朗读功能已下掉（2026-12-27），templates.js 仍挂朗读音频 ${audioRows.length} 条`);
+  if (fs.existsSync(path.join(APP, 'assets', 'audio', 'recite'))) fail.push('朗读功能已下掉（2026-12-27），assets/audio/recite 目录应已删除');
+  for (const [rel, banned] of [
+    ['src/store.js', ['WBVoice', 'WBReader', 'speechSynthesis', 'voiceBarHtml', 'readSelection', 'initReaderClicks']],
+    ['src/modules/subject.js', ['speak-tpl', 'recite-audio', 'voiceBarHtml', 'syncReaderButtons']],
+    ['src/actions.js', ['speak-tpl', 'speak-selection', 'stop-speak', 'toggle-speak', 'recite-audio-toggle']],
+    ['config/settings.js', ['WBVoice', 'voiceTemplateBlock', 'speechSynthesis', 'tryVoice']],
+    ['desktop/main.js', ['msedge-tts', 'desktop:tts', 'synthesizeDesktopTts']],
+    ['desktop/preload.js', ['desktop:tts']]
+  ]) {
+    const src = fs.readFileSync(path.join(APP, rel), 'utf8');
+    for (const b of banned) if (src.includes(b)) fail.push(`朗读已下掉却仍有残留：${rel} 含 ${b}`);
   }
 }
 
@@ -122,7 +138,8 @@ else {
   const lic = JSON.parse(fs.readFileSync(licPath, 'utf8').replace(/^\uFEFF/, ''));
   const items = lic.items || [];
   licCount = items.length;
-  if (items.length !== 94) fail.push(`LICENSE 条目 ${items.length}，应为 94`);
+  if (items.length !== 51) fail.push(`LICENSE 条目 ${items.length}，应为 51（朗读 42 条已于 2026-12-27 下掉）`);
+  if (items.some((x) => x.kind === 'recite')) fail.push('LICENSE 仍含 recite 条目（朗读已下掉）');
   const seen = new Set();
   for (const it of items) {
     seen.add(it.installed);
@@ -131,7 +148,16 @@ else {
     const buf = fs.readFileSync(full);
     if (buf.length !== it.bytes) fail.push(`文件大小与 LICENSE 不符 ${it.installed}`);
     if (sha(buf) !== it.sha256) fail.push(`文件哈希与 LICENSE 不符 ${it.installed}`);
-    if (!/^(CC0 1\.0|AI-generated original)/i.test(it.license || '')) fail.push(`授权口径不符 ${it.installed}`);
+    if (!/^(CC0 1\.0|AI-generated original|Local personal use \(classical \/ Soviet repertoire\))/i.test(it.license || '')) fail.push(`授权口径不符 ${it.installed}`);
+    if (/^Local personal use/i.test(it.license || '') && it.loop !== true) fail.push(`本机自用录音登记异常 ${it.installed}`);
+  }
+  const localUse = items.filter((x) => /^Local personal use/i.test(x.license || ''));
+  if (localUse.length !== 19) fail.push(`真实演奏本机自用条目 ${localUse.length}，应为 19`);
+  const metaIds = ['classical-beethoven-5', 'classical-moonlight', 'classical-mozart-40', 'classical-mozart-nacht', 'classical-swan', 'classical-nutcracker', 'classical-wagner-valkyrie', 'classical-canon', 'soviet-katyusha', 'soviet-slavianka', 'soviet-army-march', 'soviet-stalingrad', 'soviet-black-sea', 'soviet-guards-glory', 'soviet-guards-cavalry', 'soviet-v-path', 'soviet-victory', 'soviet-anthem', 'soviet-internationale'];
+  for (const id of metaIds) {
+    const tr = (P.bgm.tracks || []).find((t) => t.id === id);
+    if (!tr) { fail.push(`BGM 缺真实录音曲目 ${id}`); continue; }
+    if (!tr.composer || !tr.performer || !(tr.duration > 0) || !Array.isArray(tr.tags) || !tr.tags.length || !tr.source || !tr.scene) fail.push(`BGM 元数据不完整 ${id}`);
   }
   for (const u of used) if (!seen.has(u)) fail.push(`音频未登记 LICENSE：${u}`);
   const march = items.find((x) => x.installed === 'bgm/BGM-苏维埃波-结算短段-仅播一次.ogg');
@@ -154,7 +180,7 @@ if (settings.includes('素材尚未入库')) fail.push('settings.js 仍保留未
 const owners = fs.readFileSync(path.join(APP, 'contracts', 'module-ownership.json'), 'utf8');
 if (!owners.includes('src/modules/sound.js')) fail.push('module-ownership.json 未登记 sound.js');
 const engine = fs.readFileSync(path.join(APP, 'src', 'modules', 'sound.js'), 'utf8');
-for (const hook of ['data-wb-bgm', 'wb:apply', 'wb:narration', 'prefers-reduced-motion', 'visibilitychange', 'previewBgm', 'previewSfx', 'opts.recite', 'wb-lab', 'lab-sfx', 'pickForBase', 'soviet-moscow-nights', 'classical-wagner-pilgrim', 'wireLabFrame', 'lab-sound.js', 'reciteSubject', 'reciteTrack', 'emitRecite', 'bibei-mark']) {
+for (const hook of ['data-wb-bgm', 'wb:apply', 'wb:narration', 'prefers-reduced-motion', 'visibilitychange', 'previewBgm', 'previewSfx', 'opts.recite', 'wb-lab', 'lab-sfx', 'pickForBase', 'soviet-victory', 'classical-wagner-valkyrie', 'wireLabFrame', 'lab-sound.js', 'reciteSubject', 'reciteTrack', 'emitRecite', 'bibei-mark', 'nextTrackFor', 'crossfadeSecFor', 'preloadNext', 'advanceBgm', 'trackCategory']) {
   if (!engine.includes(hook)) fail.push(`sound.js 缺关键钩子 ${hook}`);
 }
 const labSound = path.join(APP, 'zones', 'lab', 'lab-sound.js');
@@ -170,5 +196,5 @@ for (const page of ['分步演示.html', '物理演示.html', '化学演示.html
   if (!fs.existsSync(full)) fail.push(`实验室页面缺失：${page}`);
 }
 for (const f of fail) console.log('FAIL ' + f);
-console.log(`check-sound：${fail.length ? 'FAIL ' : 'PASS '}${fail.length}（UI ${used.size - (P ? P.bgm.tracks.length : 0) - 42}（含必背专属 8）/ BGM ${P ? P.bgm.tracks.length : 0}（含必背专属 4）/ 必背朗读 42（语文 16 + 英语 26）/ 授权 ${licCount} / 实验桥接 / 必备专属配乐与音效 / 引擎钩子）`);
+console.log(`check-sound：${fail.length ? 'FAIL ' : 'PASS '}${fail.length}（UI ${used.size - (P ? P.bgm.tracks.length : 0)}（含必背专属 8）/ BGM ${P ? P.bgm.tracks.length : 0}（含必背专属 4）/ 朗读 已下掉（0 条） / 授权 ${licCount} / 实验桥接 / 必备专属配乐与音效 / 引擎钩子）`);
 process.exit(fail.length ? 1 : 0);

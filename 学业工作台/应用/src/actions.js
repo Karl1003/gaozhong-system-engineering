@@ -138,13 +138,14 @@ function runNextBest(step){
   }
   if (pick.kind === 'task') {
     const cont = !!pick.task.startedAt;
-    launchTask(pick.task);
+    if (!launchTask(pick.task)) return false;
     toast((cont ? '继续：' : '开始：') + pick.task.title + (pick.reason ? ' · ' + pick.reason : ''));
     return true;
   }
   if (pick.kind === 'review') {
     closeDrawer();
     if (typeof reviewStart === 'function' && reviewStart()) { toast('开始复习 ' + pick.count + ' 张到期卡'); return true; }
+    return false;
   }
   if (pick.kind === 'resume') {
     closeDrawer();
@@ -304,6 +305,7 @@ function handleAction(el){
   }
   if (action === 'ls-start-sec') {
     if (!window.WB || !WB.LS) return;
+    if (WB.ReadingOnly && WB.ReadingOnly.has(el.dataset.sec || '')) { toast(WB.ReadingOnly.BLOCKED); return; }
     const res = WB.LS.command.startSection(el.dataset.sec || '', el.dataset.mode || 'lesson');
     if (!res.ok) { toast(res.error || '这一节暂时不能启动'); return; }
     closeDrawer(); navigate('lesson'); toast('开始：' + res.block.title);
@@ -388,16 +390,6 @@ function handleAction(el){
       if (l2.length) m2[day] = l2; else delete m2[day];
       st.savePrefs({ dismissed: m2 }); render();
     });
-    return;
-  }
-  if (action === 'ls-open-fold') {
-    const fold = el.dataset.fold || '';
-    const d = document.querySelector('.lp-details[data-fold="' + fold + '"]');
-    if (!d) { toast('这里暂时没有可展开的内容'); return; }
-    d.open = true;
-    const sum = d.querySelector('summary');
-    if (sum) sum.focus({ preventScroll: true });
-    d.scrollIntoView({ behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
     return;
   }
   if (action === 'ls-move') {
@@ -662,6 +654,20 @@ function handleAction(el){
     location.hash = '#map' + (code ? '/' + code + (ci !== undefined && ci !== '' ? '/' + (Number(ci) + 1) + (si !== undefined && si !== '' ? '/' + (Number(si) + 1) : '') : '') : '');
     return;
   }
+  if (action === 'open-onboarding' || action === 'open-onboarding-current') {
+    if (typeof closeDrawer === 'function') closeDrawer();
+    try { if (window.WBSettings && typeof WBSettings.close === 'function') WBSettings.close(); } catch (err) {}
+    if (window.WB && WB.onboarding) {
+      WB.onboarding.start(action === 'open-onboarding' ? 'arch' : 'current');
+    } else if (typeof toast === 'function') {
+      toast('新手引导还在加载，稍等再点一次');
+    }
+    return;
+  }
+  if (action === 'onboarding-next' || action === 'onboarding-prev' || action === 'onboarding-continue' || action === 'onboarding-skip') {
+    if (window.WB && WB.onboarding) WB.onboarding.action(action, el);
+    return;
+  }
   if (action === 'open-settings') { closeDrawer(); openStyleSettings(); return; }
   if (action === 'element-open' || action === 'element-step') { openElement(el.dataset.z); return; }
   if (action === 'periodic-cat') {
@@ -671,6 +677,14 @@ function handleAction(el){
   if (action === 'periodic-focus') {
     state.periodic.focus = !state.periodic.focus;
     render(); return;
+  }
+  if (action === 'fe-toggle') {
+    const code = el.dataset.code || '';
+    if (!code || !window.WB || !WB.finalExam) return;
+    const res = WB.finalExam.toggle(code);
+    render();
+    if (res && res.done) toast('已勾：今天这一科记下了');
+    return;
   }
   if (action === 'toggle-task') {
     const t = state.tasks.find(x => x.id === el.dataset.id);
@@ -799,7 +813,7 @@ function handleAction(el){
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = '学习速记-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.download = '学习速记-' + wbTodayKey(new Date()) + '.json';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     toast('已导出速记 JSON');
@@ -1057,6 +1071,46 @@ function handleAction(el){
     if (li) { li.classList.add('on'); li.scrollIntoView({ block: 'nearest', behavior: motionBehavior() }); }
     return;
   }
+  if (action === 'copy-check-cmd') {
+    const cmd = 'pwsh -File 学业工作台/应用/scripts/check-all.ps1';
+    const ok = function () { toast('已复制全检命令，到工程根目录运行'); };
+    const fallback = function () {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = cmd; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        const copied = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (copied) ok(); else toast('复制失败，请手写：' + cmd);
+      } catch (e) { toast('复制失败，请手写：' + cmd); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cmd).then(ok, fallback);
+    else fallback();
+    return;
+  }
+  if (action === 'pending-add-task') {
+    const pid = el.dataset.id || '';
+    const ptitle = el.dataset.title || '';
+    if (!pid && !ptitle) return toast('这一条没有可排的标题');
+    const day = wbTodayKey();
+    if (state.tasks.some(t => !t.done && t.pendingId === pid && wbTaskDay(t) === day)) return toast('这一条已在今日任务里');
+    state.tasks.push({ id: 'u-' + Date.now().toString(36), title: '推进 ' + (ptitle || '一项未完成事项'), subject: '', boardId: '', cardId: '', method: '', minutes: 20, note: '来自法依程式未完成清单', pendingId: pid, day: day, startedAt: 0, doneAt: 0, done: false });
+    saveTasks(); render();
+    toast('已排进今日任务，去总览就能看到');
+    return;
+  }
+  if (action === 'card-add-task') {
+    const c = cardById(el.dataset.id || '');
+    if (!c) return toast('卡片不存在');
+    const day = wbTodayKey();
+    if (state.tasks.some(t => !t.done && t.cardId === c.id && wbTaskDay(t) === day)) return toast('这张卡已在今日任务里');
+    const subject = SUBJECT_CODE_BY_NAME[c.subject] || (c.bid || '').slice(0, 2);
+    state.tasks.push({ id: 'c-' + Date.now().toString(36), title: '回看「' + c.title + '」', subject: subject, boardId: c.bid || '', cardId: c.id, method: '', minutes: 10, note: '先自测一遍，再决定是否用工具或做练习', day: day, startedAt: 0, doneAt: 0, done: false });
+    saveTasks(); render();
+    toast('已把这张卡排进今日任务');
+    return;
+  }
   if (action === 'board-start') {
     const cid = el.dataset.card || '';
     if (!cid) return toast('这一块还没有卡片');
@@ -1090,29 +1144,22 @@ function handleAction(el){
     reciteMark({ title });
     return;
   }
-  if (action === 'speak-tpl') {
-    const title = decodeURIComponent(el.dataset.title || '');
-    const all = ['YW', 'YY', 'SX', 'WL', 'HX', 'SW'].reduce((arr, code) => arr.concat(typeof tplsOf === 'function' ? tplsOf(code) : []), []);
-    const t = all.find(x => x.title === title);
-    if (!t) return;
-    speakTpl(t);
+  if (action === 'tpl-check') {
+    const tplId = String(el.dataset.tplId || '');
+    const idx = Number(el.dataset.idx);
+    if (!tplId || !isFinite(idx) || idx < 0 || !window.WB || !WB.LS || !WB.LS.events) return;
+    const done = !!el.checked;
+    WB.LS.events.append({ kind: 'template_check', refs: { tplId: tplId, subject: tplId.split('-')[0] || '' }, value: { index: idx, done: done } });
+    render();
+    toast(done ? '已勾选一条，整篇核对完再落笔' : '已取消这条自查');
     return;
   }
-  if (action === 'speak-selection') {
-    readSelection();
-    return;
-  }
-  if (action === 'stop-speak') {
-    stopSpeaking();
-    return;
-  }
-  if (action === 'toggle-speak') {
-    toggleSpeaking();
-    return;
-  }
-  if (action === 'recite-audio-toggle') {
-    const ui = window.WB && WB.reciteUi;
-    if (ui && ui.toggleAudio) ui.toggleAudio(el);
+  if (action === 'tpl-check-reset') {
+    const tplId = String(el.dataset.tplId || '');
+    if (!tplId || !window.WB || !WB.LS || !WB.LS.events) return;
+    WB.LS.events.append({ kind: 'template_check', refs: { tplId: tplId, subject: tplId.split('-')[0] || '' }, value: { reset: true } });
+    render();
+    toast('已清空这篇模板的自查');
     return;
   }
   if (action === 'recite-pick') {
@@ -1218,4 +1265,5 @@ function handleAction(el){
   if (typeof toast === 'function') toast('这个按钮还没接上：' + dead);
 }
 (window.WB = window.WB || {}).nextBest = { run: runNextBest, peek: nextBestSummary, cycle: cycleNextBest, dismiss: dismissNextBest, list: nextBestList };
+window.WB.WBUndo = WBUndo;
 

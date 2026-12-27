@@ -1,0 +1,385 @@
+{
+  "schema": "ra/takedown/v1",
+  "at": "2026-12-27",
+  "count": 42,
+  "files": [
+    {
+      "installed": "recite/朗读-必背语文-01-登泰山记.mp3",
+      "source": "edge-tts 7.4.2（zh-CN-YunxiNeural，-20% 语速，-3Hz 音高，2026-12-25；青年男声中文朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 2040730,
+      "sha256": "1afa13dfa86d28a854a1c286e419db00fcd9e6bdeb65fb400b113db7884f398b",
+      "display_name": "必背语文｜朗读 · 登泰山记"
+    },
+    {
+      "installed": "recite/朗读-必背语文-02-短歌行.mp3",
+      "source": "text_to_audio_plus 生成（2026-12-21；青年男声中文朗读，按篇目情绪刻画节奏与停顿，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 544227,
+      "sha256": "ad64c57cdf00c402983df247200403b8c470c632e04dec77ae154b8af2f714a7",
+      "display_name": "必背语文｜朗读 · 短歌行"
+    },
+    {
+      "installed": "recite/朗读-必背语文-03-归园田居（其一）.mp3",
+      "source": "text_to_audio_plus 生成（2026-12-21；青年男声中文朗读，按篇目情绪刻画节奏与停顿，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 383104,
+      "sha256": "96a664910577f5f2225035b23efd4af0575c7f83d41167db451cd6984d41cbcb",
+      "display_name": "必背语文｜朗读 · 归园田居（其一）"
+    },
+    {
+      "installed": "recite/朗读-必背语文-04-梦游天姥吟留别.mp3",
+      "source": "text_to_audio_plus 生成（2026-12-21；青年男声中文朗读，按篇目情绪刻画节奏与停顿，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 996877,
+      "sha256": "a7aff1a41dd92515a5857a7c003ea9dd0e8c4b0285dd7cfcb066577032f9c8ad",
+      "display_name": "必背语文｜朗读 · 梦游天姥吟留别"
+    },
+    {
+      "installed": "recite/朗读-必背语文-05-登高.mp3",
+      "source": "text_to_audio_plus 生成（2026-12-21；青年男声中文朗读，按篇目情绪刻画节奏与停顿，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 345801,
+      "sha256": "c4dc0f11e0e418178f88fa5bcee12b1df2c01b18070dcdf29c89640e808b99ea",
+      "display_name": "必背语文｜朗读 · 登高"
+    },
+    {
+      "installed": "recite/朗读-必背语文-06-琵琶行（并序）.mp3",
+      "source": "edge-tts 7.4.2（zh-CN-YunxiNeural，-20% 语速，-3Hz 音高，2026-12-25；青年男声中文朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 3280188,
+      "sha256": "0888299b00162bb79972ecbe11139b870d994fe3a1aade11429acfc4dcdf8eeb",
+      "display_name": "必背语文｜朗读 · 琵琶行（并序）"
+    },
+    {
+      "installed": "recite/朗读-必背语文-07-念奴娇·赤壁怀古.mp3",
+      "source": "text_to_audio_plus 生成（2026-12-21；青年男声中文朗读，按篇目情绪刻画节奏与停顿，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 472756,
+      "sha256": "f917b206636a9b2c5eb99d011e9f8c459a05cd74af0614339476a45b7c4b7a00",
+      "display_name": "必背语文｜朗读 · 念奴娇·赤壁怀古"
+    },
+    {
+      "installed": "recite/朗读-必背语文-08-永遇乐·京口北固亭怀古.mp3",
+      "source": "text_to_audio_plus 生成（2026-12-21；青年男声中文朗读，按篇目情绪刻画节奏与停顿，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 524165,
+      "sha256": "7199a84145a808b40aea3da49f1e44ab8c368dff1ff498861a02237bd95764c3",
+      "display_name": "必背语文｜朗读 · 永遇乐·京口北固亭怀古"
+    },
+    {
+      "installed": "recite/朗读-必背语文-09-声声慢.mp3",
+      "source": "text_to_audio_plus 生成（2026-12-21；青年男声中文朗读，按篇目情绪刻画节奏与停顿，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 428871,
+      "sha256": "eb38022ef7fa1532c2e7bc3680b8b1d43d1d42662adaee3b15b8b273aa664d58",
+      "display_name": "必背语文｜朗读 · 声声慢"
+    },
+    {
+      "installed": "recite/朗读-必背语文-10-劝学（节选）.mp3",
+      "source": "edge-tts 7.4.2（zh-CN-YunxiNeural，-20% 语速，-3Hz 音高，2026-12-25；青年男声中文朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 1342320,
+      "sha256": "fbd1082acf4540478d59658f02fcbdb2ce5f3a5a24596983e4c51d2af06cb2c1",
+      "display_name": "必背语文｜朗读 · 劝学（节选）"
+    },
+    {
+      "installed": "recite/朗读-必背语文-11-师说.mp3",
+      "source": "edge-tts 7.4.2（zh-CN-YunxiNeural，-20% 语速，-3Hz 音高，2026-12-25；青年男声中文朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 2031953,
+      "sha256": "135892b703dbf982f63226d0735fbc0382ac2716dee63b3c7a7153ebbec5962b",
+      "display_name": "必背语文｜朗读 · 师说"
+    },
+    {
+      "installed": "recite/朗读-必背语文-12-赤壁赋.mp3",
+      "source": "text_to_audio_plus 生成（2026-12-21；青年男声中文朗读，按篇目情绪刻画节奏与停顿，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 1708453,
+      "sha256": "05d6b6b74297a73283bf0d9bad8b9981da96a2aaa3affa44039e0cb05c8f918f",
+      "display_name": "必背语文｜朗读 · 赤壁赋"
+    },
+    {
+      "installed": "recite/朗读-必背语文-13-静女.mp3",
+      "source": "text_to_audio_plus 生成（2026-12-21；青年男声中文朗读，按篇目情绪刻画节奏与停顿，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 308498,
+      "sha256": "d2a88239ef4bb239fb683a2094ac00f2a664dd9ea06b81e13ad6248c058a378a",
+      "display_name": "必背语文｜朗读 · 静女"
+    },
+    {
+      "installed": "recite/朗读-必背语文-14-涉江采芙蓉.mp3",
+      "source": "text_to_audio_plus 生成（2026-12-21；青年男声中文朗读，按篇目情绪刻画节奏与停顿，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 315395,
+      "sha256": "cc811e2f0f7fc3442c574ee167e37194744c4acc7e0e63a958d67abc5239f4a9",
+      "display_name": "必背语文｜朗读 · 涉江采芙蓉"
+    },
+    {
+      "installed": "recite/朗读-必背语文-15-虞美人.mp3",
+      "source": "text_to_audio_plus 生成（2026-12-21；青年男声中文朗读，按篇目情绪刻画节奏与停顿，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 276838,
+      "sha256": "241a00e9bd21ab0ad68a72e54812b26ca1532dbae0da77c9e35a36510d25d6eb",
+      "display_name": "必背语文｜朗读 · 虞美人"
+    },
+    {
+      "installed": "recite/朗读-必背语文-16-鹊桥仙.mp3",
+      "source": "text_to_audio_plus 生成（2026-12-21；青年男声中文朗读，按篇目情绪刻画节奏与停顿，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 290004,
+      "sha256": "06a1a5ef0d73536f557900487a800ba969726533cc27a45470bec29bae60cba5",
+      "display_name": "必背语文｜朗读 · 鹊桥仙"
+    },
+    {
+      "installed": "recite/朗读-必背英语-01-应用文开头句块.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 140792,
+      "sha256": "aeed16dd781c60ec74d3c447a9dee7b5e1dfa717968ae00ee10324770e861c90",
+      "display_name": "必背英语｜朗读 · 应用文开头句块"
+    },
+    {
+      "installed": "recite/朗读-必背英语-02-应用文正文衔接句块.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 141106,
+      "sha256": "ca2a32d1f28d17b67496aa5cbfa53ba6535f7e04bb46285d1967593bb58306d9",
+      "display_name": "必背英语｜朗读 · 应用文正文衔接句块"
+    },
+    {
+      "installed": "recite/朗读-必背英语-03-应用文收尾句块.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 156152,
+      "sha256": "1822c769342842f407253adf7c3200b129a8007ca48f4310a3a385956c5e9c4f",
+      "display_name": "必背英语｜朗读 · 应用文收尾句块"
+    },
+    {
+      "installed": "recite/朗读-必背英语-04-读后续写三类句块.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 125432,
+      "sha256": "c6f7c95c4a6392b2b9a4382411668ae976b8fa4deedd6e9e2b152e85cc18a99c",
+      "display_name": "必背英语｜朗读 · 读后续写三类句块"
+    },
+    {
+      "installed": "recite/朗读-必背英语-05-邀请信模板.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 210383,
+      "sha256": "ae9a10f81753ea254ec0d222b28529bfc4172b7201c4b1c454b79f57d05860b3",
+      "display_name": "必背英语｜朗读 · 邀请信模板"
+    },
+    {
+      "installed": "recite/朗读-必背英语-06-建议信模板.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 228250,
+      "sha256": "55f987b12fe9e54d244500efe7a4afbd8741f161ab7615fc80be4fce1d8523d5",
+      "display_name": "必背英语｜朗读 · 建议信模板"
+    },
+    {
+      "installed": "recite/朗读-必背英语-07-感谢信模板.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 174020,
+      "sha256": "0dcbbd8fae27e58ca08f98857c78fdef735ff0f0b8590edd5f4101e8e02be2e1",
+      "display_name": "必背英语｜朗读 · 感谢信模板"
+    },
+    {
+      "installed": "recite/朗读-必背英语-08-道歉信模板.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 157406,
+      "sha256": "f6eb93333c5f1e5cee38541b381b6ca33ce604071dcd18d06fd78538f42a180f",
+      "display_name": "必背英语｜朗读 · 道歉信模板"
+    },
+    {
+      "installed": "recite/朗读-必背英语-09-申请信模板.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 228564,
+      "sha256": "b0c914ffc9baa4a2577f23e2ae328e9f9b02bbd8114b5f2c70c8da3aff9813a8",
+      "display_name": "必背英语｜朗读 · 申请信模板"
+    },
+    {
+      "installed": "recite/朗读-必背英语-10-通知模板.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 221040,
+      "sha256": "980e7ed32a3292c34a2802a8277d7396028941cdbd9b7386a5f6f3067bc25f60",
+      "display_name": "必背英语｜朗读 · 通知模板"
+    },
+    {
+      "installed": "recite/朗读-必背英语-11-演讲稿模板.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 269001,
+      "sha256": "9a87d9c90e4ca80bf913990a6903e597cedb3a90828a1358f110e68601e10ff0",
+      "display_name": "必背英语｜朗读 · 演讲稿模板"
+    },
+    {
+      "installed": "recite/朗读-必背英语-12-倡议书模板.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 244551,
+      "sha256": "0b9608001b942af96524e9a04bee15a3c15214fce17e53983b3892cc60d98bc4",
+      "display_name": "必背英语｜朗读 · 倡议书模板"
+    },
+    {
+      "installed": "recite/朗读-必背英语-13-求助信模板.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 196590,
+      "sha256": "a494c0fefe02e062374e29bcbc8e30b2f348e91973bf3a2b8749fd74f8a699dd",
+      "display_name": "必背英语｜朗读 · 求助信模板"
+    },
+    {
+      "installed": "recite/朗读-必背英语-14-介绍信模板.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 174647,
+      "sha256": "586602d19b739d7935ecffaac89e247e1f4e3e388b989bf1b6d01605063884b6",
+      "display_name": "必背英语｜朗读 · 介绍信模板"
+    },
+    {
+      "installed": "recite/朗读-必背英语-15-咨询信模板.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 152077,
+      "sha256": "ef9db20dcdb1e1bbf61bed99c6d837b44d0e1c2e3d6dd8e4a41035c946e85384",
+      "display_name": "必背英语｜朗读 · 咨询信模板"
+    },
+    {
+      "installed": "recite/朗读-必背英语-16-投诉信模板.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 150823,
+      "sha256": "1ce6f49e0ab494d98672454c256c698ebc38e96bee12e37ae65acaa4a6de4251",
+      "display_name": "必背英语｜朗读 · 投诉信模板"
+    },
+    {
+      "installed": "recite/朗读-必背英语-17-祝贺信模板.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 198784,
+      "sha256": "4f7012bda46915e71819f35a0bc2969c2e61ea9f90d3eb38b58c470549d78306",
+      "display_name": "必背英语｜朗读 · 祝贺信模板"
+    },
+    {
+      "installed": "recite/朗读-必背英语-18-投稿征文模板.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 181543,
+      "sha256": "a6804cfc447e057fe62874b8a5a02e112fe7d5f6b682a78a154af244835ce5ca",
+      "display_name": "必背英语｜朗读 · 投稿 / 征文模板"
+    },
+    {
+      "installed": "recite/朗读-必背英语-19-续写衔接与时间过渡.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 208815,
+      "sha256": "67cc41f57c6b48fd977a9a5bf17f2b8a991f113ca703e376a6178b532d29393f",
+      "display_name": "必背英语｜朗读 · 续写衔接与时间过渡"
+    },
+    {
+      "installed": "recite/朗读-必背英语-20-续写金句·紧张与恐惧.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 157720,
+      "sha256": "2d63f42dc663cb6e4661e544a4e7aebad566571f65fa8a85bdec4788cb8e0c18",
+      "display_name": "必背英语｜朗读 · 续写金句 · 紧张与恐惧"
+    },
+    {
+      "installed": "recite/朗读-必背英语-21-续写金句·勇气与决心.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 167437,
+      "sha256": "ac2ac1a2dfc5d9a47e4bb23588c84a34e027e56c2797d788f9bcc59ecab65edf",
+      "display_name": "必背英语｜朗读 · 续写金句 · 勇气与决心"
+    },
+    {
+      "installed": "recite/朗读-必背英语-22-续写金句·温暖与感动.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 143614,
+      "sha256": "6a613ddb60d27bcc0c31f76fba1a96a61b70f756fbd7a64ce9f2529ee2cfd63e",
+      "display_name": "必背英语｜朗读 · 续写金句 · 温暖与感动"
+    },
+    {
+      "installed": "recite/朗读-必背英语-23-续写金句·愧疚与失落.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 176528,
+      "sha256": "0d1261cb4f68a28d6686c16b4ad99124ecd689b2125528dd8da52bc3262aceea",
+      "display_name": "必背英语｜朗读 · 续写金句 · 愧疚与失落"
+    },
+    {
+      "installed": "recite/朗读-必背英语-24-续写金句·环境烘托.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 247058,
+      "sha256": "21534ca7d9c33c819e701a0ab95acf06391263657ce9e4c2917b0f3ba2f85867",
+      "display_name": "必背英语｜朗读 · 续写金句 · 环境烘托"
+    },
+    {
+      "installed": "recite/朗读-必背英语-25-续写金句·对话与动作链.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 207561,
+      "sha256": "e254c1efaff2dd7c0d1bb199b860a6da94d839314285aab95c8a0d8422e4d194",
+      "display_name": "必背英语｜朗读 · 续写金句 · 对话与动作链"
+    },
+    {
+      "installed": "recite/朗读-必背英语-26-续写金句·结尾升华.mp3",
+      "source": "edge-tts 7.4.2（en-US-AriaNeural，-8% 语速，-2Hz 音高，2026-12-21；英语必背句块示范朗读，统一 -16 LUFS）",
+      "license": "AI-generated original",
+      "restrictions": "仅本地使用；公开部署前复核生成平台生成内容条款",
+      "bytes": 237341,
+      "sha256": "df9c79f944d0b8c85c89d9540ca9d78270612a3e27896707adf3c31398f8cccf",
+      "display_name": "必背英语｜朗读 · 续写金句 · 结尾升华"
+    }
+  ]
+}

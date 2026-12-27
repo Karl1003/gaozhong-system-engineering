@@ -1,4 +1,4 @@
-﻿param([switch]$WithHandoff, [string]$PortalUrl = '', [string]$PortalLabel = '')
+﻿param([switch]$WithHandoff, [switch]$KeepExistingHandoff, [string]$PortalUrl = '', [string]$PortalLabel = '', [string]$InstallerPath = '')
 $ErrorActionPreference = 'Stop'
 $app = Split-Path -Parent $PSScriptRoot
 $productRoot = Split-Path -Parent $app
@@ -35,6 +35,13 @@ $versionPath = Join-Path $app 'VERSION'
 $configPath = Join-Path $app 'config\workbench.json'
 $version = (Read-Utf8 $versionPath).Trim()
 $displayVersion = 'v' + ($version -replace '-.*$', '')
+$semver = ($version -split '-')[0]
+$installerName = "守中致通-$semver-setup.exe"
+$installerCandidates = @()
+if ($InstallerPath) { $installerCandidates += $InstallerPath }
+$installerCandidates += (Join-Path (Join-Path $releaseRoot '桌面安装包') $installerName)
+$installerCandidates += (Join-Path (Join-Path $env:TEMP 'shouzhong-desktop-dist') $installerName)
+$installerSrc = $installerCandidates | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -First 1
 $cfg = Read-Utf8 $configPath | ConvertFrom-Json
 if ($cfg.product.version -ne $version) { throw "版本不一致：VERSION=$version，workbench.json=$($cfg.product.version)" }
 if (-not $cfg.zones -or $cfg.zones.Count -ne 3) { throw '配置必须正好 3 个区' }
@@ -134,6 +141,20 @@ foreach ($name in @('app-icon-192.png', 'app-icon-512.png', 'app-icon.ico')) {
 }
 Copy-Item -LiteralPath $versionPath -Destination (Join-Path $webRoot 'VERSION') -Force
 
+$desktopHref = ''
+$desktopLabel = ''
+$desktopSize = ''
+if ($installerSrc) {
+  $downloadDir = Join-Path $webRoot 'download'
+  New-Item -ItemType Directory -Path $downloadDir -Force | Out-Null
+  Copy-Item -LiteralPath $installerSrc -Destination (Join-Path $downloadDir $installerName) -Force
+  $desktopHref = 'download/' + $installerName
+  $desktopSize = ([math]::Round((Get-Item -LiteralPath $installerSrc).Length / 1MB, 1)).ToString('0.0') + ' MB'
+  $desktopLabel = '安装 Windows 桌面版（' + $desktopSize + '）'
+} else {
+  Write-Host "WARN 未找到桌面安装包（$installerName）；网页版暂不显示「安装软件」入口。先运行 scripts/build-desktop.ps1 或放入 发布/桌面安装包。"
+}
+
 # ── 1. 总站（母站）──────────────────────────────────────────────
 $portalTplPath = Join-Path $app 'portal\index.html'
 Check-File $portalTplPath '总站模板 portal/index.html' | Out-Null
@@ -183,6 +204,11 @@ $portalHtml = $portalHtml.Replace('__PRIMARY_NAME__', (Esc-Html ([string]$primar
 $portalHtml = $portalHtml.Replace('__PRIMARY_HREF__', [string]$primarySite.entry)
 $portalHtml = $portalHtml.Replace('__LAB_HREF__', [string]$labSite.entry)
 $portalHtml = $portalHtml.Replace('__CHANGELOG_HTML__', $changelogHtml)
+$desktopHrefAttr = Esc-Html $desktopHref
+$desktopTopHtml = if ($installerSrc) { '<a class="top-link top-download" href="' + $desktopHrefAttr + '" download>安装软件 ↓</a>' } else { '' }
+$desktopBtnHtml = if ($installerSrc) { '<a class="btn desktop-download" href="' + $desktopHrefAttr + '" download><span>⤓</span>' + (Esc-Html $desktopLabel) + '</a>' } else { '' }
+$portalHtml = $portalHtml.Replace('__DESKTOP_INSTALL_TOP__', $desktopTopHtml)
+$portalHtml = $portalHtml.Replace('__DESKTOP_INSTALL_BUTTON__', $desktopBtnHtml)
 Write-Utf8 (Join-Path $webRoot 'index.html') $portalHtml
 
 $portalManifest = [ordered]@{
@@ -247,16 +273,17 @@ foreach ($rel in $oldPaths.Keys) {
 $wbRoot = Join-Path $webRoot 'workbench'
 New-Item -ItemType Directory -Path $wbRoot -Force | Out-Null
 New-Item -ItemType Directory -Path (Join-Path $wbRoot 'assets') -Force | Out-Null
-if (Test-Path -LiteralPath (Join-Path $app 'assets\audio')) {
-  New-Item -ItemType Directory -Path (Join-Path $wbRoot 'assets\audio') -Force | Out-Null
-  Get-ChildItem -LiteralPath (Join-Path $app 'assets\audio') -File | ForEach-Object {
-    Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $wbRoot 'assets\audio') -Force
-  }
-}
-if (Test-Path -LiteralPath (Join-Path $app 'assets\lab-icons')) {
-  New-Item -ItemType Directory -Path (Join-Path $wbRoot 'assets\lab-icons') -Force | Out-Null
-  Get-ChildItem -LiteralPath (Join-Path $app 'assets\lab-icons') -File | ForEach-Object {
-    Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $wbRoot 'assets\lab-icons') -Force
+foreach ($assetDirName in @('audio','lab-icons','symbols')) {
+  $assetSrcDir = Join-Path $app "assets\$assetDirName"
+  if (Test-Path -LiteralPath $assetSrcDir) {
+    $assetDstDir = Join-Path $wbRoot "assets\$assetDirName"
+    New-Item -ItemType Directory -Path $assetDstDir -Force | Out-Null
+    Get-ChildItem -LiteralPath $assetSrcDir -Force | ForEach-Object {
+      Copy-Item -LiteralPath $_.FullName -Destination $assetDstDir -Recurse -Force
+    }
+    $assetSrcCount = @(Get-ChildItem -LiteralPath $assetSrcDir -Recurse -File).Count
+    $assetDstCount = @(Get-ChildItem -LiteralPath $assetDstDir -Recurse -File).Count
+    if ($assetSrcCount -ne $assetDstCount) { throw "工作台资源复制不完整：assets/$assetDirName 源 $assetSrcCount 个，包内 $assetDstCount 个" }
   }
 }
 New-Item -ItemType Directory -Path (Join-Path $wbRoot 'config') -Force | Out-Null
@@ -399,6 +426,10 @@ $wbBackCss = '<style>.portal-back{display:flex;align-items:center;gap:6px;margin
 $wbIndexHtml = $wbIndexHtml.Replace('</head>', $wbBackCss + '</head>')
 $wbBackLink = '<a class="portal-back" href="' + $portalBackHrefAttr + '" title="返回守中致通运营总站">' + (Esc-Html $portalLabelWb) + '</a>'
 $wbIndexHtml = $wbIndexHtml.Replace('<nav class="nav" id="nav">', $wbBackLink + "`r`n" + '<nav class="nav" id="nav">')
+if ($installerSrc) {
+  $wbInstallAttr = '../download/' + $installerName
+  $wbIndexHtml = $wbIndexHtml.Replace('data-desktop-install=""', 'data-desktop-install="' + (Esc-Html $wbInstallAttr) + '" data-desktop-install-size="' + $desktopSize + '"')
+}
 Write-Utf8 $wbIndex $wbIndexHtml
 
 $webCfg = [ordered]@{
@@ -682,9 +713,10 @@ __CHANGELOG_MD__
 - 旧根地址（`知识库/`、`工具箱/`、`建设区/`、`子台/`、`legacy/`、`zones/` 等）保留过渡页，统一跳回 `/workbench/index.html` 对应视图；过渡页带 `<link rel="canonical">` 指向新入口，至少保留一学期；旧 `#knowledge` 等 hash 由总站脚本转交工作台。
 - 根目录 `sw.js` 是旧根作用域 PWA 的一次性注销垫片：旧设备检查 `/sw.js` 更新后会注销旧 Service Worker、清理旧根缓存并保留 `/workbench/` 缓存。退场判据写入 `sites.json.shimRetire`：垫片部署满两周、旧根作用域流量连续 14 天为 0、且至少跨过两个完整发布版本；三项同时满足才可删除，缺少流量证据时继续保留。
 - 总站页脚显示当前版本与构建时间（与 `sites.json` 的 `builtAt` 同一次构建）；版本号可点开查看 `sites.json.changelog`，旁边的「校验文件」直达 `SHA256SUMS.txt`。
+- Windows 桌面版安装包放在 `download/` 目录；总站首页与工作台侧栏提供「安装软件」入口，与该目录同批上线。
 - 纯静态包，不需要 Node、数据库、重写规则或构建命令。
 - 包内不含账号、密码、域名、证书、托管配置或本机启动脚本；学情等浏览器本地数据只存访问者本机。
-- 上线前复核：知识库教材原文与题库的版权/隐私边界；语文必背朗读音频的来源与平台条款；工具箱数据只应留在浏览器本地；域名、备案与证书由用户或托管平台掌握。
+- 上线前复核：知识库教材原文与题库的版权/隐私边界；工具箱数据只应留在浏览器本地；域名、备案与证书由用户或托管平台掌握。朗读功能已于 2026-12-27 下掉（音源公开授权未取得），不再含朗读音频。
 
 ## 隐私
 
@@ -711,6 +743,7 @@ $zipName = ''
 $zipPath = ''
 $zipHash = ''
 if ($WithHandoff) {
+  if (-not $installerSrc) { throw '缺少 Windows 桌面安装包：网页版上线前必须有「安装软件」下载入口与安装包，先运行 scripts/build-desktop.ps1。' }
   Add-Type -AssemblyName System.IO.Compression.FileSystem
   $zipName = "守中致通-v$version-上线包-$(Get-Date -Format 'yyyyMMdd').zip"
   $zipPath = Join-Path $releaseRoot $zipName
@@ -747,7 +780,7 @@ $handoffTpl = @'
 2. 保留目录结构，不要只上传 `index.html`；不要多套一层 `网页版` 目录；总站 `index.html`、`sites.json`、`VERSION` 与 `SHA256SUMS.txt` 必须在站点根可访问。
 3. 需要 HTTPS 与正确 MIME；`/workbench/` 的 Service Worker、安装到桌面与离线缓存依赖 HTTPS（localhost 除外）。
 4. 纯静态包，不需要 Node、数据库、重写规则或构建命令；构建产物就是当前目录。
-5. 上传后依次打开：`/VERSION` 应为 `__VERSION__`；`/index.html` 显示总站与三个子站卡片，页脚版本号可打开变更记录且「校验文件」可打开 `SHA256SUMS.txt`；`/workbench/index.html` 正常进入工作台；`/lab/` 正常进入实验室且顶部有「← 守中致通」；`/tools/` 正常进入工具子站；旧地址如 `/知识库/index.html` 跳回工作台对应视图。
+5. 上传后依次打开：`/VERSION` 应为 `__VERSION__`；`/index.html` 显示总站与三个子站卡片，页脚版本号可打开变更记录且「校验文件」可打开 `SHA256SUMS.txt`，首页「安装 Windows 桌面版」或顶栏「安装软件」可下载 `/download/守中致通-__SEMVER__-setup.exe`；`/workbench/index.html` 正常进入工作台且侧栏有「安装软件」入口；`/lab/` 正常进入实验室且顶部有「← 守中致通」；`/tools/` 正常进入工具子站；旧地址如 `/知识库/index.html` 跳回工作台对应视图。
 
 ## 单独分享 / 独立部署实验室
 
@@ -759,7 +792,7 @@ $handoffTpl = @'
 ## 上线前必须确认
 
 1. 访问范围：建议先做私有访问或密码保护；知识库含教材原文、题目与来源元数据，公开访问前确认版权与隐私边界。
-2. 音频来源：`assets/audio/recite/` 下语文必背 16 篇朗读为 AI 合成语音，来源、时长与哈希登记在 `assets/audio/LICENSE.json`；公开部署前复核生成平台内容条款。
+2. 音频来源：朗读功能已于 2026-12-27 下掉（`assets/audio/recite/` 与 42 条朗读授权条目均已删除；原 edge-tts 与 text_to_audio_plus 音源公开授权未取得）；剩余 `assets/audio/` 仅 BGM 29 首与界面/必背专属音效 22 条，来源、时长与哈希登记在 `assets/audio/LICENSE.json`，公开部署前仍按该文件复核。
 3. 工具箱数据：密码面板等数据只应留在访问者浏览器，不应上传服务器；上线前确认没有默认密码、演示数据或调试数据。
 4. 域名与备案：域名、DNS、备案、证书、托管账号由用户或 TRAE 平台持有和操作；本包不包含这些凭据。
 5. 不要上传 `应用/`、`发布/`、原始产品目录或任何本地配置文件；只上传上线包解压后的根目录内容。
@@ -779,9 +812,9 @@ $handoffTpl = @'
 - 工作台首次完整打开后断网刷新仍可进入，恢复联网后台更新；实验室与工具子站不注册根 Service Worker。
 - 体检点：工作台 `runtime/health.js` 显示 3/3（打包时校验）；计数以 `status.json` 为准。
 '@
-$handoff = $handoffTpl.Replace('__VERSION__', $version).Replace('__DISPLAY__', $displayVersion.TrimStart('v')).Replace('__BUILT__', $builtAt).Replace('__ZIP__', $zipPath).Replace('__HASH__', $zipHash)
+$handoff = $handoffTpl.Replace('__VERSION__', $version).Replace('__SEMVER__', $semver).Replace('__DISPLAY__', $displayVersion.TrimStart('v')).Replace('__BUILT__', $builtAt).Replace('__ZIP__', $zipPath).Replace('__HASH__', $zipHash)
 Write-Utf8 (Join-Path $releaseRoot '上线交接.md') $handoff
-} else {
+} elseif (-not $KeepExistingHandoff) {
   $handoffPath = Join-Path $releaseRoot '上线交接.md'
   if (Test-Path -LiteralPath $handoffPath) { Remove-Item -LiteralPath $handoffPath -Force }
 }
@@ -789,6 +822,7 @@ Write-Utf8 (Join-Path $releaseRoot '上线交接.md') $handoff
 $size = (Get-ChildItem -LiteralPath $webRoot -Recurse -File | Measure-Object -Property Length -Sum).Sum
 Write-Host "OK  一源多站网页版已生成：$webRoot"
 Write-Host "OK  总站=1 · 子站=$($sites.Count)（$((($sites | ForEach-Object { $_.id }) -join ' / '))） 文件数=$(@(Get-ChildItem -LiteralPath $webRoot -Recurse -File).Count)  大小=$([math]::Round($size / 1MB, 1)) MB  版本=$version"
+if ($installerSrc) { Write-Host "OK  软件安装入口=已接入（download/$installerName，$desktopSize）" } else { Write-Host 'NOTE 软件安装入口暂未接入（缺少桌面安装包）' }
 if ($WithHandoff) { Write-Host "OK  已生成上线包：$zipPath（SHA256=$zipHash）与上线交接.md" }
 else { Write-Host "NOTE 本轮只生成网页版；未生成交接说明或上线包，等用户明确要求。" }
 Write-Host "NOTE 交付时只上传「网页版」内容或上线包解压后的根目录；不要上传应用、发布或原始产品目录。"

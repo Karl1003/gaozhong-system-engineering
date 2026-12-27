@@ -209,7 +209,7 @@ function pinMeta(key){
   }
   if (kind === 's') {
     const def = SUBVIEW_DEFS[id]; if (!def) return null;
-    return { label:'知识库 · 本科视图', title:def.name, meta:`${def.scope.length} 科可用 · 页内路由`, action:'open-subview', kind, id, key, code:SUBVIEW_HOME[id] || 'SX' };
+    return { label:'解行相应 · 本科视图', title:def.name, meta:`${def.scope.length} 科可用 · 页内路由`, action:'open-subview', kind, id, key, code:SUBVIEW_HOME[id] || 'SX' };
   }
   if (kind === 'g' && id === 'periodic') {
     return null;
@@ -289,13 +289,17 @@ function methodOfDay(){
   return list[(day + state.methodCursor) % list.length];
 }
 function progress(){
-  const day = wbTodayKey(), list = state.tasks.filter(t => (t.day || day) === day), done = list.filter(t => t.done).length;
-  return {done, total: list.length, pct: list.length ? Math.round(done / list.length * 100) : 0};
+  const day = wbTodayKey(), list = state.tasks.filter(t => (t.day || day) === day), done = list.filter(t => t.done).length, base = {done, total: list.length, pct: list.length ? Math.round(done / list.length * 100) : 0};
+  try { const q = WB.LearningSelectors && WB.LearningSelectors.todayProgress ? WB.LearningSelectors.todayProgress({}) : null; return q ? Object.assign(base, q) : base; } catch (e) { return base; }
 }
-function toast(msg){
+function toast(msg, action){
   const el = document.getElementById('toast'); if (!el.hasAttribute('aria-live')) { el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); }
-  el.textContent = msg; el.classList.add('show');
-  clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2600);
+  el.textContent = msg;
+  const canUndo = !!(action && action.label && typeof action.run === 'function');
+  el.classList.toggle('has-act', canUndo);
+  if (canUndo) { const b = document.createElement('button'); b.type = 'button'; b.className = 'toast-act'; b.textContent = action.label; b.addEventListener('click', () => { clearTimeout(toast._t); el.classList.remove('show'); action.run(); }); el.appendChild(b); }
+  el.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => { el.classList.remove('show', 'has-act'); }, canUndo ? 7200 : 2600);
 }
 function openPreview(url, label){
   openDrawer(`
@@ -353,7 +357,7 @@ function setActiveNav(){
     g.classList.toggle('has-active', on);
     if (on) g.open = true;
   });
-  const titles = {today:['一体 · 总览','总览'],progress:['学习决策台','学情'],lesson:['学习运行 · 会话','学习会话'],recite:['解行相应 · 背诵','背诵'],methods:['方法层','方法'],practice:['练习 · 真实题库','真实题库'],periodic:['化学 · 本科工具','元素周期表'],subject:['知识库 · 学科','学科'],subview:['知识库 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['知识库 · 板块','板块'],card:['知识库 · 卡片','卡片'],lab:['知识库 · 实验卡',(labById(state.labPage)||{}).title || '实验卡'],missing:['地址栏 · 找不到','找不到'],knowledge:['解行相应','解行相应'],figures:['解行相应 · 配图库','配图库'],topic:['解行相应 · 专题','专题'],toolbox:['巧传成范','巧传成范'],map:['解行相应 · 逻辑地图','逻辑地图'],build:['法依程式','法依程式'],status:['状态','状态']};
+  const titles = {today:['一体 · 总览','总览'],progress:['学习决策台','学情'],lesson:['学习运行 · 会话','学习会话'],recite:['解行相应 · 背诵','背诵'],methods:['方法层','方法'],practice:['练习 · 真实题库','真实题库'],periodic:['化学 · 本科工具','元素周期表'],subject:['解行相应 · 学科','学科'],subview:['解行相应 · 本科视图',(SUBVIEW_DEFS[state.subView]||{}).name || '本科视图'],board:['解行相应 · 板块','板块'],card:['解行相应 · 卡片','卡片'],lab:['解行相应 · 实验卡',(labById(state.labPage)||{}).title || '实验卡'],missing:['地址栏 · 找不到','找不到'],knowledge:['解行相应','解行相应'],figures:['解行相应 · 配图库','配图库'],topic:['解行相应 · 专题','专题'],toolbox:['巧传成范','巧传成范'],map:['解行相应 · 逻辑地图','逻辑地图'],build:['法依程式','法依程式'],status:['状态','状态']};
   const t = titles[state.view] || titles.today;
   document.getElementById('crumbKicker').textContent = t[0];
   document.getElementById('crumbTitle').textContent = t[1];
@@ -631,9 +635,9 @@ function cardBodyHtml(c, item, loaded){
   ].filter(r => norm(r[1]));
   return `
     <div class="card" style="grid-column:1/-1">
-      <div class="kicker">定义</div>
+      <div class="kicker">${norm(item.definition) ? '定义' : '卡片'}</div>
       <h3>${esc(item.title || c.title)}</h3>
-      <p style="line-height:1.9;color:var(--tx2);margin:0">${cardText(item.definition)}</p>
+      ${norm(item.definition) ? `<p style="line-height:1.9;color:var(--tx2);margin:0">${cardText(item.definition)}</p>` : ''}
       <p class="footnote" style="margin-top:10px">来源：${item.origin ? esc(item.origin) : '教材原文 · V5.1.4'} · ${esc(item.textbook || c.board)}</p>
     </div>
     ${posRows.length ? `<div class="card"><div class="kicker">知识位置</div><div class="mini">${posRows.map(r => `<div class="mini-row"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}</div></div>` : ''}
@@ -669,8 +673,8 @@ function openSubject(code){
 function renderRight(){
   const p = progress(), m = methodOfDay();
   const map = {
-    today: `<div class="card"><h3>今日</h3><div class="mini"><div class="mini-row"><span>任务进度</span><b>${p.pct}%</b></div><div class="mini-row"><span>到期复习</span><b>${reviewDue().length} 张</b></div><div class="mini-row"><span>下一件</span><b>${esc((state.tasks.find(t=>!t.done)||{}).title||(state.tasks.length?'已收口':'先加一项'))}</b></div></div></div>`,
-    progress: `<div class="card"><h3>学情 · 本机</h3><div class="mini"><div class="mini-row"><span>任务进度</span><b>${p.pct}%</b></div><div class="mini-row"><span>未完成</span><b>${p.total - p.done} 项</b></div><div class="mini-row"><span>下一步</span><b>看六科看板</b></div></div></div>`,
+    today: `<div class="card"><h3>今日</h3><div class="mini"><div class="mini-row"><span>任务进度</span><b>${p.pct}%</b></div><div class="mini-row"><span>学习活动</span><b>${p.activityCount || 0} 次</b></div><div class="mini-row"><span>客观答对</span><b>${p.objectiveCorrectQuestions || 0} 题</b></div><div class="mini-row"><span>事件 / 块</span><b>${p.eventsCount || 0} 条 / ${p.blocksCount || 0} 块</b></div><div class="mini-row"><span>到期复习</span><b>${reviewDue().length} 张</b></div><div class="mini-row"><span>下一件</span><b>${esc((state.tasks.find(t=>!t.done)||{}).title||(state.tasks.length?'已收口':'先加一项'))}</b></div></div></div>`,
+    progress: `<div class="card"><h3>学情 · 本机</h3><div class="mini"><div class="mini-row"><span>任务进度</span><b>${p.pct}%</b></div><div class="mini-row"><span>学习活动</span><b>${p.activityCount || 0} 次</b></div><div class="mini-row"><span>客观答对</span><b>${p.objectiveCorrectQuestions || 0} 题</b></div><div class="mini-row"><span>事件 / 块</span><b>${p.eventsCount || 0} 条 / ${p.blocksCount || 0} 块</b></div><div class="mini-row"><span>未完成</span><b>${p.total - p.done} 项</b></div><div class="mini-row"><span>下一步</span><b>看六科看板</b></div></div></div>`,
     methods: `<div class="card"><h3>三动作</h3><div class="mini"><div class="mini-row"><span>想全</span><b>${DATA.methods.methods.filter(x=>x.action==='diverge').length} 条</b></div><div class="mini-row"><span>拆清</span><b>${DATA.methods.methods.filter(x=>x.action==='structure').length} 条</b></div><div class="mini-row"><span>验收</span><b>${DATA.methods.methods.filter(x=>x.action==='validate').length} 条</b></div></div></div>`,
     practice: `<div class="card"><h3>真实题库</h3><div class="mini"><div class="mini-row"><span>题目</span><b>${DATA.quiz.count} 题</b></div><div class="mini-row"><span>来源</span><b>${Object.keys(DATA.quiz.bySource || {}).length} 类真实题源</b></div><div class="mini-row"><span>自产题</span><b>隔离 · 不回流</b></div></div></div>`,
     knowledge: `<div class="card"><h3>解行相应</h3><div class="mini"><div class="mini-row"><span>本科视图</span><b>${COUNT.views}</b></div><div class="mini-row"><span>板块</span><b>${COUNT.boards}</b></div><div class="mini-row"><span>化学工具</span><b>元素周期 · ${PERIODIC.elements.length}</b></div><div class="mini-row"><span>考试栏</span><b>答题格式 · 考点辨析</b></div><div class="mini-row"><span>断链</span><b><span class="status-dot"></span> 0</b></div></div></div>`,
@@ -822,7 +826,7 @@ function render(){
     host.innerHTML = '';
     const mctx = window.__wbCtx = moduleCtx();
     mod.lifecycle.mount(host, mctx);
-    if (window.WBTriRail) window.WBTriRail.enhance(host, mctx); if (window.WB.panelLayout) window.WB.panelLayout.initAll(host);
+    if (window.WB && window.WB.triRail) window.WB.triRail.enhance(host, mctx); if (window.WB.panelLayout) window.WB.panelLayout.initAll(host);
     mountedModuleId = state.view;
   } else {
     if (mountedModuleId) unmountCurrentModule(host);
@@ -1031,7 +1035,7 @@ function openBoard(id, hitCardId, taskId){
     </details>
   `);
 }
-function toolboxBase(){
+function toolboxBase(){ if (window.WBDesktop && window.WBDesktop.isDesktop) return 'zones/toolbox/';
   const h = location.hostname;
   /* 本地一律走 8090：/api/* 只在那台服务上，嵌静态副本会把接口打到 8772 变 404 */
   if (h === '127.0.0.1' || h === 'localhost') return 'http://127.0.0.1:8090/';
@@ -1119,7 +1123,7 @@ const VIEW_SEARCH = [
   {type:'视图', title:'法依程式', meta:`法依程式 · ${COUNT.buildBoards} 板块 · ${COUNT.buildTables} 表`, view:'build'},
   {type:'视图', title:'状态', meta:'健康与内容债', view:'status'}
 ];
-VIEW_SEARCH.push({type:'视图', title:'学情 · 周报', meta:'学习驾驶舱 · 周报导入 · 六科看板', view:'progress'}, {type:'视图', title:'速记', meta:'今日速记 · 待补录 · 复制给 AI', view:'today'}, {type:'入口', title:'必背', meta:'语文必背篇目 · 朗读 · 已背', action:'open-recite'});
+VIEW_SEARCH.push({type:'视图', title:'学情 · 周报', meta:'学习驾驶舱 · 周报导入 · 六科看板', view:'progress'}, {type:'视图', title:'速记', meta:'今日速记 · 待补录 · 复制给 AI', view:'today'}, {type:'入口', title:'必背', meta:'语文必背篇目 · 已背', action:'open-recite'});
 function buildSearch(){
   const items = [];
   (DATA.cards || []).forEach(c => items.push({type:'知识卡', title:c.title, meta:`${c.subject} · ${c.board} · ${c.id}`, view:'knowledge', cardId:c.id, boardId:c.bid}));
@@ -1149,14 +1153,14 @@ function searchHits(q){
   const items = [
     ...VIEW_SEARCH,
     ...state.tasks.map(t => ({type:'任务', title:t.title, meta:`${t.done?'已完成':'进行中'} · ${t.minutes||15} 分钟`, view:'today', taskId:t.id, note:t.note||''})),
-    ...((window.WB && WB.quickNotes && WB.quickNotes.list) ? WB.quickNotes.list() : []).map(n => ({type:'速记', title:String(n.text||'').replace(/\s+/g,' ').slice(0,36), meta:`${n.done?'已补录':'待补录'} · 今日速记`, view:'today', note:String(n.text||'')})),
+    ...((window.WB && WB.quickNotes && WB.quickNotes.list) ? WB.quickNotes.list() : []).map(n => ({type:'速记', title:String(n.text||'').replace(/\s+/g,' ').slice(0,36), meta:`${n.done?'已补录':'待补录'} · 今日速记`, view:'today', note:String(n.text||''), noteId:n.id})),
     ...SEARCH
   ];
   return items
     .map(x => ({x, score: searchScore(x, qq)}))
     .filter(v => v.score < 99)
     .sort((a,b) => a.score - b.score || (SEARCH_TYPE_ORDER[a.x.type] ?? 9) - (SEARCH_TYPE_ORDER[b.x.type] ?? 9))
-    .slice(0, 10)
+    .slice(0, 24)
     .map(v => v.x);
 }
 function renderSearch(q){
@@ -1193,13 +1197,11 @@ function runSearchHit(i){
   } else if (x.type === '入口' && x.action === 'open-recite') {
     handleAction({dataset:{action:'open-recite', title:''}});
   } else if (x.type === '速记') {
-    navigate('today');
+    navigate('today'); if (x.noteId) focusTodayTarget('.qn-note[data-qn-id="' + attrSafe(x.noteId) + '"]');
   } else if (x.type === '元素') {
     navigate('periodic'); openElement(x.z);
   } else if (x.type === '任务') {
-    navigate('today');
-    const t = state.tasks.find(v => v.id === x.taskId);
-    if (t) { if (t.method) openMethod(t.method); else if (t.boardId) openBoard(t.boardId); }
+    navigate('today'); if (x.taskId) focusTodayTarget('.task[data-task-id="' + attrSafe(x.taskId) + '"]');
   } else if (x.type === '知识卡') {
     openCardPage(x.cardId);
   } else if (x.type === '板块') {
@@ -1208,19 +1210,17 @@ function runSearchHit(i){
     navigate('toolbox'); openTool(x.id);
   } else if (x.type === '方法') {
     navigate('methods'); openMethod(x.id);
-  } else {
-    openBuildTable(x.dom);
-  }
+  } else { openBuildTable(x.dom); }
 }
 
 document.addEventListener('click', e => {
+  const a = e.target.closest('[data-action]');
+  if (a) { handleAction(a); return; }
   const nav = e.target.closest('[data-nav]');
   if (nav) {
     if (nav.closest('#drawer')) closeDrawer();
-        navigate(nav.dataset.nav); return;
+    navigate(nav.dataset.nav); return;
   }
-  const a = e.target.closest('[data-action]');
-  if (a) { handleAction(a); return; }
   if (e.target.id === 'drawer') closeDrawer();
 });
 
@@ -1239,13 +1239,9 @@ document.getElementById('globalSearch').addEventListener('keydown', e => {
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('checkin-input')) { e.preventDefault(); const w=e.target.closest('[data-checkin-wrap]'), b=w&&w.querySelector('[data-action="checkin-submit"]'); if (b) handleAction(b); return; }
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-    e.preventDefault();
-    const input = document.getElementById('globalSearch');
-    input.focus(); input.select();
-    return;
-  }
-  if (e.key === '/' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); document.getElementById('globalSearch').focus(); }
+  const modal = document.querySelector('.drawer.show, .wb-set.open, .wbd-sheet:not([hidden]), #wbOnboard.open'), ae = document.activeElement || {}, typing = ae.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName || '');
+  if (!modal && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); const input = document.getElementById('globalSearch'); input.focus(); input.select(); return; }
+  if (!modal && !typing && !e.ctrlKey && !e.metaKey && !e.altKey && e.key === '/') { e.preventDefault(); document.getElementById('globalSearch').focus(); }
   if (e.key === 'Escape') closeDrawer();
 });
 document.addEventListener('click', e => {
@@ -1292,6 +1288,11 @@ function applyRoute(desc){
     window.__mapState = { code, ci: d.ci, si: d.si };
     state.view = 'map'; return render();
   }
+  if (d.kind === 'lesson') { /* 学节直达：仅阅读节不建块；无 active 块才自动开始该节；已有 active 块一律保留 */
+    var curL = WB.LS && WB.LS.query && typeof WB.LS.query.current === 'function' ? WB.LS.query.current() : null;
+    if (!(window.WB && WB.ReadingOnly && WB.ReadingOnly.has(d.sec)) && !curL && WB.LS && WB.LS.command && typeof WB.LS.command.startSection === 'function') { var lr = WB.LS.command.startSection(d.sec); if (lr && lr.ok === false) return markMissing('这一节现在无法进入：' + (lr.error || '没有可启动的学习块')); }
+    state.view = 'lesson'; return render();
+  }
   if (d.kind === 'subject' || d.kind === 'subject-section') {
     if (!SUBJECT_CODE[d.subject]) return markMissing('没有这个学科：' + d.subject);
     state.subjectPage = d.subject; state.subject = SUBJECT_CODE[d.subject];
@@ -1305,6 +1306,10 @@ function applyRoute(desc){
     }
     return render();
   }
+  if (d.view === 'labkit') {
+    if (state.view === 'labkit' && document.querySelector('#view').childElementCount) return window.dispatchEvent(new CustomEvent('wb-labkit-target', {detail:{lab: d.lab || ''}}));
+    state.view = 'labkit'; return render();
+  }
   /* 首屏必须画：state.view 的初值就是 today，只比 id 会在首屏直接早退，整页空白 */
   const hostNow = document.getElementById('view');
   if (state.view === d.view && hostNow && hostNow.childElementCount && d.kind !== 'topic') return;
@@ -1312,18 +1317,13 @@ function applyRoute(desc){
   return render();
 }
 window.addEventListener('hashchange', () => applyRoute(window.WB.router.resolve(location.hash)));
-applyTheme();
-applyRoute(window.WB.router.resolve(location.hash));
-const bootParams = new URLSearchParams(location.search);
-const bootDone = bootParams.get('taskDone');
-if (bootDone) {
-  const bt = state.tasks.find(t => t.id === bootDone);
-  if (bt) { bt.done = true; saveTasks(); toast('已完成：' + bt.title); }
-  bootParams.delete('taskDone');
-  const cleanSearch = bootParams.toString();
-  try { history.replaceState(null, '', location.pathname + (cleanSearch ? '?' + cleanSearch : '') + location.hash); } catch(e){}
-  render();
+function bootApp(){
+  applyTheme(); applyRoute(window.WB.router.resolve(location.hash));
+  const bootParams = new URLSearchParams(location.search), bootDone = bootParams.get('taskDone');
+  if (bootDone) { const bt = state.tasks.find(t => t.id === bootDone); if (bt) { bt.done = true; saveTasks(); toast('已完成：' + bt.title); } bootParams.delete('taskDone'); const cleanSearch = bootParams.toString(); try { history.replaceState(null, '', location.pathname + (cleanSearch ? '?' + cleanSearch : '') + location.hash); } catch(e){} render(); }
 }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootApp); else bootApp();
+/* 初始路由延后到依赖脚本就绪后执行；不依赖 late-ready 补救，late-ready 仅作幂等兜底 */
 const qMethod = new URLSearchParams(location.search).get('m');
 if (qMethod && methodById(qMethod)) openMethod(qMethod);
 if (/^#\/?settings$/.test(location.hash)) {

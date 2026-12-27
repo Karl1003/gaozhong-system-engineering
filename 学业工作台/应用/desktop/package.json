@@ -1,0 +1,61 @@
+{
+  "name": "shouzhong-zhitong-desktop",
+  "productName": "守中致通",
+  "version": "6.0.1",
+  "description": "守中致通 Windows 桌面版：本地学习工作台（解行相应 / 巧传成范 / 法依程式）",
+  "main": "main.js",
+  "private": true,
+  "author": "高中系统工程",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "pwsh -NoProfile -ExecutionPolicy Bypass -File ../scripts/build-desktop.ps1"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.gaozhong.shouzhongzhitong",
+    "productName": "守中致通",
+    "electronDist": "node_modules/electron/dist",
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://example.invalid/shouzhong"
+      }
+    ],
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/web-runtime",
+        "to": "web"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "守中致通",
+      "uninstallDisplayName": "守中致通",
+      "runAfterFinish": true,
+      "artifactName": "守中致通-${version}-setup.${ext}"
+    }
+  }
+}

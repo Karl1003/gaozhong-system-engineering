@@ -54,6 +54,16 @@
       "sha256": "748540e086650a008d08f768ade93b476b1ed334d6bab476d83cfb956516fa5e"
     },
     {
+      "path": "holds/drafts.jsonl",
+      "bytes": 5146,
+      "sha256": "d98a52dbb0159a88dc5c591fd7bf3ba853b0c3b83cdbf749fdc2702ae6a4ffb1"
+    },
+    {
+      "path": "holds/drafts.md",
+      "bytes": 3560,
+      "sha256": "68ea9853395adb3cc23d1a1e7cc8883972f364be6f52b0eae689e462ca0cf6c0"
+    },
+    {
       "path": "qa-spotcheck/B版-p28.png",
       "bytes": 280884,
       "sha256": "9696be1701d3d8aba664fbecd96eeaf10ab9be4a9355902eec5ae80e448d89fc"
@@ -75,8 +85,8 @@
     },
     {
       "path": "README-交付说明.md",
-      "bytes": 13981,
-      "sha256": "159ada5d6b310d01fccaac5f8ae394f422af19c8fea119ecb89ce8ccaeb67d48"
+      "bytes": 15770,
+      "sha256": "cbc3543ae1548db9b6e2b9d9ba91ebe4b5b531704e7782d64b97eb609e897058"
     },
     {
       "path": "receipts/check-report.json",
@@ -87,6 +97,11 @@
       "path": "receipts/verify-domains.json",
       "bytes": 2321,
       "sha256": "478e55394940f16a95bda4d8bd75719d546348de144f389fc8cea722a9f701d5"
+    },
+    {
+      "path": "receipts/verify-holds.json",
+      "bytes": 1970,
+      "sha256": "ce5d0f8dddedc0b0cc0b070a7b6d72ada4084575e4cc76af5cb1b5aa8112d3f7"
     },
     {
       "path": "receipts/verify-report.json",
@@ -132,6 +147,11 @@
       "path": "scripts/verify_domains.py",
       "bytes": 6133,
       "sha256": "4dc571b985c4413db4acacd566841bfb34c8f8b0d1dfcc1fb2525474b40a99d8"
+    },
+    {
+      "path": "scripts/verify_holds.py",
+      "bytes": 3368,
+      "sha256": "ede59fa753911828690bbee1a9d9ab0d376274c2f248cb43c1d4d4794ada9d2d"
     }
   ],
   "unitMap": {
@@ -182,6 +202,25 @@
       28,
       30,
       33
+    ]
+  },
+  "holds": {
+    "count": 5,
+    "drafts": "holds/drafts.jsonl",
+    "readme": "holds/drafts.md",
+    "verified": {
+      "items": 18,
+      "pass": 18,
+      "report": "receipts/verify-holds.json"
+    },
+    "resolvableNow": [
+      "TEXTBOOK-B-SX-421（解集两问）",
+      "TEXTBOOK-B-SX-435（分类两种情形）",
+      "TEXTBOOK-B-SX-413（除作图部分）"
+    ],
+    "stillBlocked": [
+      "TEXTBOOK-SX-60（需图）",
+      "TEXTBOOK-SX-62（需图）"
     ]
   }
 }

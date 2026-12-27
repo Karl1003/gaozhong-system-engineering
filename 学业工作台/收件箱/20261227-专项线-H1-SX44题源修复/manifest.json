@@ -1,0 +1,88 @@
+{
+  "package": "20261227-专项线-H1-SX44题源修复",
+  "line": "专项线（商汤小浣熊）",
+  "date": "2026-12-27",
+  "task": "H1 SX-4-4 题源攻坚：38 道 needs-repair → ≥20 道可 active 候选（先 3 道小样）",
+  "scope": {
+    "unit": "SX-4-4",
+    "total": 38,
+    "editionA": 7,
+    "editionB": 31
+  },
+  "result": {
+    "sample": 3,
+    "candidates": 29,
+    "active": 29,
+    "hold": 9,
+    "coverage": 38,
+    "verifyPass": 29,
+    "verifyFail": 0,
+    "checkErrors": 0
+  },
+  "inputs": [
+    "学业工作台/content/learning/question-map.json（SX-4-4 38 条）",
+    "学业工作台/content/quiz/banks/textbook-SX.json / textbook-b-SX.json",
+    "归档/desktop-20261211/高中教材PDF/合并/数学B版_数学B版必修第二册.pdf（页 24/28/29/30/31/33）",
+    "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/数学/数学-必修第一册（人教A版）/04-第四章 指数函数与对数函数/05-4.4 对数函数/02-例题与习题.md"
+  ],
+  "boundaries": [
+    "只写本收件包",
+    "未改 content/应用/契约/题库",
+    "未联网",
+    "未打包未部署",
+    "未声称异源复核"
+  ],
+  "pending": [
+    "验收线/主线异源复核 29 题答案",
+    "主线裁定 TEXTBOOK-B-SX-411 题库 section 更正",
+    "A 版原书页码口径",
+    "图形答案与分类讨论解答题的准入写法"
+  ],
+  "files": [
+    {
+      "path": "README-交付说明.md",
+      "bytes": 5427,
+      "sha256": "d9f2bc79d1e988c5a1135bd3c42c3c63772eb2ad1d4e7a1b8acb2c79da3e1968"
+    },
+    {
+      "path": "candidates/coverage-38.jsonl",
+      "bytes": 18806,
+      "sha256": "0660518d1fd3c1c4995814bf5502a945412d1811d5403080d0ce85e7624ea37d"
+    },
+    {
+      "path": "candidates/sx44-candidates.jsonl",
+      "bytes": 40616,
+      "sha256": "13eff23f3d658d2d5bca1306fb425458d411a713d489563517a13cb192b0013b"
+    },
+    {
+      "path": "receipts/check-report.json",
+      "bytes": 88,
+      "sha256": "caeddb5cdb91e0a48fd769b5218c0ee0d4b83fc4258c1bef8a6aefd24fb6a5e8"
+    },
+    {
+      "path": "receipts/verify-report.json",
+      "bytes": 1877,
+      "sha256": "7b2218e2921afb6d25578860a108147908457594c3017c2bd52b7ce3b41cc2eb"
+    },
+    {
+      "path": "sample/sample-3.jsonl",
+      "bytes": 3657,
+      "sha256": "b86cd75221190400aad7b3af18259726cb623e768ac14a717e86c89f429468ae"
+    },
+    {
+      "path": "scripts/check_candidates.py",
+      "bytes": 4725,
+      "sha256": "1d93af56b494d378517fa00cf62e13bbda04374329914de894d52239c7a41a43"
+    },
+    {
+      "path": "scripts/gen_coverage.py",
+      "bytes": 2926,
+      "sha256": "bf192f96bdcd921809034b39b21107c0426d1c4f3f7c6d0bad3baac09c611d7f"
+    },
+    {
+      "path": "scripts/verify_answers.py",
+      "bytes": 7106,
+      "sha256": "569973f5cf571bd6f99c36bb4ac4148f76896ad2335ee2791ff40a77c3d94291"
+    }
+  ]
+}

@@ -5,6 +5,7 @@
   var root = document.documentElement;
   var CAN_PLAY = typeof Audio !== 'undefined';
   var gestureSeen = false;
+  var userPaused = false;
   var speechOn = false;
   var narrEls = [];
   var hidden = !!document.hidden;
@@ -65,7 +66,7 @@
     var set = P.sfx.levels[base] || P.sfx.levels.coldlight;
     return set && set[level] != null ? set[level] : set.mid;
   }
-  function fade(audio, target, ms, done) {
+  function fade(audio, target, ms, done, curve) {
     if (!audio) return;
     target = clamp(target, 0, 1);
     var id = (audio.__fade || 0) + 1;
@@ -80,7 +81,8 @@
     var timer = setInterval(function () {
       if (audio.__fade !== id) { clearInterval(timer); return; }
       var p = clamp((Date.now() - t0) / ms, 0, 1);
-      audio.volume = clamp(from + (target - from) * p, 0, 1);
+      var shaped = curve === 'in' ? Math.sin(p * Math.PI / 2) : curve === 'out' ? 1 - Math.cos(p * Math.PI / 2) : p;
+      audio.volume = clamp(from + (target - from) * shaped, 0, 1);
       if (p >= 1) {
         clearInterval(timer);
         if (done) done();
@@ -101,15 +103,34 @@
     a.addEventListener('ended', function () {
       if (current && current.audio === a) onTrackEnded();
     });
+    ['playing', 'pause'].forEach(function (ev) {
+      a.addEventListener(ev, function () {
+        if (current && current.audio === a) updateDiag();
+      });
+    });
     decks[name] = a;
     return a;
   }
   function deck(name) { return decks[name] || makeDeck(name); }
-  function stopDeck(audio, ms) {
+  function stopDeck(audio, ms, curve) {
     if (!audio) return;
     fade(audio, 0, ms == null ? 400 : ms, function () {
       try { audio.pause(); } catch (e) {}
-    });
+    }, curve === 'linear' ? 'linear' : 'out');
+  }
+  function seekLeadIn(audio, sec) {
+    if (!audio || !(sec > 0)) return;
+    var jump = function () {
+      try {
+        if (!isFinite(audio.duration) || audio.duration <= 1) return;
+        var t = Math.min(sec, Math.max(0, audio.duration - 1));
+        if (audio.currentTime < t - 0.05) audio.currentTime = t;
+      } catch (e) {}
+    };
+    if (audio.readyState >= 1) jump();
+    else {
+      try { audio.addEventListener('loadedmetadata', jump, { once: true }); } catch (e) {}
+    }
   }
   function computeBgmGain(track, s, opts) {
     opts = opts || {};
@@ -132,7 +153,6 @@
         if (track.noDuringNarration || duck === 'mute') return 0;
         g *= track.id === 'coldlight-pulse' ? 0.10 : 0.08;
       }
-      if (hidden || blurred) return 0;
       g *= sfxDuckFactor;
     }
     return clamp(g, 0, 1);
@@ -143,19 +163,29 @@
   function pickForBase(v, base) {
     var rt = reciteTrack(base);
     if (rt) return rt;
+    var night = root.getAttribute('data-theme') === 'night';
     if (base === 'soviet') {
-      if (readingView(v)) return trackById(root.getAttribute('data-theme') === 'night' ? 'soviet-moscow-nights' : 'soviet-katyusha');
-      if (v === 'practice' || v === 'recite') return trackById('soviet-moscow-nights');
+      if (v === 'progress') return trackById('soviet-stalingrad');
+      if (v === 'labkit') return trackById('soviet-internationale');
+      if (readingView(v)) return trackById(night ? 'soviet-victory' : 'soviet-katyusha');
+      if (v === 'practice') return trackById('soviet-v-path');
+      if (v === 'recite') return trackById('soviet-internationale');
       if (v === 'build') return trackById('soviet-slavianka');
+      if (v === 'toolbox') return trackById('soviet-black-sea');
+      if (v === 'status') return trackById('soviet-anthem');
       if (v === 'today') return trackById('soviet-katyusha');
-      return trackById('soviet-red-army');
+      return trackById('soviet-guards-glory');
     }
-    if (readingView(v)) return trackById(root.getAttribute('data-theme') === 'night' ? 'classical-moonlight' : 'classical-newworld');
-    if (v === 'practice') return trackById('classical-mozart-piano');
-    if (v === 'recite') return trackById('classical-elise');
-    if (v === 'build') return trackById('classical-wagner-pilgrim');
+    if (v === 'progress') return trackById('classical-nutcracker');
+    if (v === 'labkit') return trackById('classical-canon');
+    if (readingView(v)) return trackById(night ? 'classical-moonlight' : 'classical-mozart-nacht');
+    if (v === 'practice') return trackById('classical-mozart-40');
+    if (v === 'recite') return trackById('classical-canon');
+    if (v === 'build') return trackById('classical-wagner-valkyrie');
+    if (v === 'toolbox') return trackById('classical-swan');
+    if (v === 'status') return trackById('classical-beethoven-5');
     if (v === 'today') return trackById('classical-mozart-nacht');
-    return trackById('classical-ode');
+    return trackById('classical-beethoven-5');
   }
   function resolveTrack(s, base, opts) {
     opts = opts || {};
@@ -163,63 +193,125 @@
     var id = opts.track || s.bgmTrack;
     if (pick === 'manual') {
       var manual = trackById(id);
-      if (manual && (manual.base === base || manual.base === 'any')) return manual;
+      if (manual) return manual;
     }
     return pickForBase(viewNow(), base);
+  }
+  function flowMode(s) { return s && s.bgmFlow === 'loop' ? 'loop' : 'rotate'; }
+  function trackCategory(t) {
+    if (!t) return 'ordinary';
+    if (t.loop === false || /仅播一次/.test(t.label || '')) return 'one-shot';
+    if (String(t.id).indexOf('recite-') === 0) return 'recite';
+    if (String(t.label || '').indexOf('旧版') >= 0) return 'legacy';
+    return 'ordinary';
+  }
+  function nextTrackFor(c) {
+    if (!c || c.preview) return null;
+    var s = settings();
+    if (flowMode(s) === 'loop') return null;
+    var cur = c.track, cat = trackCategory(cur);
+    if (!cur || cur.loop === false || !cur.crossfade || cat === 'recite' || cat === 'one-shot') return null;
+    var pick = c.pick || 'auto';
+    if (pick === 'auto' && cat !== 'ordinary') return null;
+    var tracks = P.bgm.tracks || [], idx = -1, wantCat = pick === 'auto' ? 'ordinary' : cat;
+    for (var i = 0; i < tracks.length; i++) if (tracks[i].id === cur.id) { idx = i; break; }
+    if (idx < 0) return null;
+    for (var step = 1; step <= tracks.length; step++) {
+      var t = tracks[(idx + step) % tracks.length];
+      if (t && t.id !== cur.id && t.base === cur.base && t.loop !== false && t.crossfade && trackCategory(t) === wantCat) return t;
+    }
+    return null;
+  }
+  function crossfadeSecFor(c, dur) {
+    var cfg = P.bgm.crossfadeSec || {}, d = isFinite(dur) && dur > 0 ? dur : 60;
+    var x = d >= (P.bgm.longSec || 240) ? (cfg.long == null ? 8 : cfg.long) : d >= 120 ? (cfg.song == null ? 5 : cfg.song) : (cfg.cue == null ? 4 : cfg.cue);
+    return Math.max(1, Math.min(x, Math.max(1, d - 2)));
+  }
+  function preloadNext(c, next) {
+    if (!c || !next || !CAN_PLAY) return;
+    var audio = deck(c.which === 'a' ? 'b' : 'a'), src = encodeURI(P.assets.bgmBase + next.file);
+    if (audio.__wbSrc === src) return;
+    fade(audio, 0, 0);
+    try { audio.pause(); } catch (e) {}
+    audio.__wbSrc = src; audio.preload = 'auto'; audio.src = src; audio.volume = 0;
+    try { audio.load(); } catch (e) {}
+  }
+  function advanceBgm(next, opts) {
+    opts = opts || {};
+    if (!current || current.transitioning || !next) return;
+    var c = current, dur = isFinite(c.audio.duration) && c.audio.duration > 0 ? c.audio.duration : 60;
+    var xf = crossfadeSecFor(c, dur);
+    c.transitioning = true;
+    playDeck(next, { preview: false, level: c.level, pick: c.pick, anchorId: opts.anchorId || c.anchorId, view: opts.view || c.view, rotated: opts.rotated == null ? true : !!opts.rotated, flowOverride: c.flow, afterOneShot: c.afterOneShot, afterOneShotId: c.afterOneShotId, fadeIn: Math.round(xf * 1000), fadeOut: Math.round(xf * 1000), equalPower: true });
   }
   function ensureTicker() {
     if (bgmTicker) return;
     bgmTicker = setInterval(function () {
       if (!current) return;
-      if (!current.preview) {
+      var cur = current;
+      var a = cur.audio;
+      if (!cur.preview) {
         var s = settings();
         if (!s.bgm) { stopBgm(300); return; }
-        var g = computeBgmGain(current.track, s, { level: current.level });
-        if (Math.abs((current.appliedGain || 0) - g) > 0.0005) {
-          current.appliedGain = g;
-          fade(current.audio, g, 180);
+        cur.flow = flowMode(s);
+        var g = computeBgmGain(cur.track, s, { level: cur.level });
+        if (Math.abs((cur.appliedGain || 0) - g) > 0.0005) {
+          cur.appliedGain = g;
+          fade(a, g, 180);
         }
       }
-      var a = current.audio;
-      if (current.track.loop && current.track.crossfade && !current.transitioning && !a.paused && isFinite(a.duration) && a.duration > 3) {
-        if (a.currentTime >= a.duration - 1.5) crossLoop();
+      if (cur.preview || cur.transitioning) return;
+      if (cur.track.maxSeconds && a.currentTime >= cur.track.maxSeconds - 0.2) { onTrackEnded(); return; }
+      var dur = a.duration;
+      var pending = cur.pendingId && cur.pendingId !== cur.track.id ? trackById(cur.pendingId) : null;
+      if (pending && (pending.base !== cur.base || !pending.crossfade || trackCategory(pending) !== 'ordinary')) pending = null;
+      var next = pending || ((cur.track.loop !== false && cur.track.crossfade) ? nextTrackFor(cur) : null);
+      var shouldLoop = !!cur.track.loop && (cur.flow === 'loop' || !next);
+      if (a.loop !== shouldLoop) { try { a.loop = shouldLoop; } catch (e) {} }
+      if (cur.flow !== 'rotate' || !next || a.paused) return;
+      if (!isFinite(dur) || dur <= 3) return;
+      var xf = crossfadeSecFor(cur, dur);
+      var remain = dur - a.currentTime;
+      var lead = xf + (P.bgm.preloadSec == null ? 15 : P.bgm.preloadSec);
+      if (remain <= lead) preloadNext(cur, next);
+      if (remain <= xf && remain > 0.05) {
+        cur.nextId = next.id;
+        advanceBgm(next, pending ? { anchorId: pending.id, view: cur.pendingView, rotated: false } : null);
       }
     }, 120);
-  }
-  function crossLoop() {
-    if (!current || current.transitioning) return;
-    var c = current;
-    c.transitioning = true;
-    playDeck(c.track, { preview: c.preview, level: c.level, pick: c.pick, fadeIn: 1500, fadeOut: 1500 });
   }
   function playDeck(track, opts) {
     opts = opts || {};
     if (!CAN_PLAY || !track) return false;
     var which = opts.which || (lastWhich === 'a' ? 'b' : 'a');
     var audio = deck(which);
-    if (current && current.audio !== audio) stopDeck(current.audio, opts.fadeOut == null ? 700 : opts.fadeOut);
+    var prev = current;
+    if (prev && prev.audio !== audio) stopDeck(prev.audio, opts.fadeOut == null ? 700 : opts.fadeOut);
     lastWhich = which;
     var s = settings();
     var level = opts.level || s.bgmLevel || 'low';
     var gain = computeBgmGain(track, s, { preview: !!opts.preview, level: level });
+    var flow = opts.flowOverride || flowMode(s);
+    var fadeMs = opts.fadeIn == null ? 600 : opts.fadeIn;
+    var src = encodeURI(P.assets.bgmBase + track.file);
     try { audio.pause(); } catch (e) {}
-    audio.src = encodeURI(P.assets.bgmBase + track.file);
-    audio.loop = !!track.loop && !track.crossfade;
-    audio.currentTime = 0;
+    if (audio.__wbSrc !== src) {
+      audio.__wbSrc = src;
+      audio.preload = 'auto';
+      audio.src = src;
+    }
+    audio.loop = !opts.preview && !!track.loop && flow === 'loop';
+    try { audio.currentTime = 0; } catch (e) {}
     audio.volume = 0;
+    seekLeadIn(audio, track.leadIn || 0);
     current = {
-      track: track,
-      base: track.base,
-      audio: audio,
-      which: which,
-      preview: !!opts.preview,
-      level: level,
-      pick: opts.pick || s.bgmPick || 'auto',
-      transitioning: false,
-      appliedGain: gain
+      track: track, base: track.base, audio: audio, which: which, preview: !!opts.preview, level: level,
+      pick: opts.pick || s.bgmPick || 'auto', anchorId: opts.anchorId || track.id, view: opts.view || viewNow(),
+      flow: flow, rotated: !!opts.rotated, afterOneShot: !!opts.afterOneShot, afterOneShotId: opts.afterOneShotId || '',
+      nextId: '', pendingId: '', pendingView: '', transitioning: false, appliedGain: gain
     };
     playEl(audio);
-    fade(audio, gain, opts.fadeIn == null ? 600 : opts.fadeIn);
+    fade(audio, gain, fadeMs, null, 'in');
     ensureTicker();
     updateDiag();
     return true;
@@ -227,17 +319,97 @@
   function stopBgm(ms) {
     clearTimeout(previewTimer);
     previewTimer = 0;
-    if (current) {
-      stopDeck(current.audio, ms == null ? 400 : ms);
-      current = null;
-    }
+    current = null;
+    userPaused = false;
+    Object.keys(decks).forEach(function (k) {
+      var a = decks[k];
+      if (a) stopDeck(a, ms == null ? 400 : ms);
+    });
     if (bgmTicker) { clearInterval(bgmTicker); bgmTicker = 0; }
     updateDiag();
   }
   function pauseBgm() {
+    Object.keys(decks).forEach(function (k) {
+      var a = decks[k];
+      if (a && !a.paused) { try { a.pause(); } catch (e) {} }
+    });
     if (current && current.audio && !current.audio.paused) {
       try { current.audio.pause(); } catch (e) {}
     }
+  }
+  function isPlayingBgm() {
+    return !!(current && !current.preview && !current.audio.paused && !userPaused);
+  }
+  function userPauseBgm() {
+    userPaused = true;
+    pauseBgm();
+    updateDiag();
+    return state();
+  }
+  function resumeBgm() {
+    var s = settings();
+    if (!s.bgm) return false;
+    userPaused = false;
+    gestureSeen = true;
+    syncBgm();
+    updateDiag();
+    return true;
+  }
+  function toggleBgm() {
+    if (isPlayingBgm()) return userPauseBgm();
+    if (userPaused || (current && !current.preview && current.audio.paused)) {
+      resumeBgm();
+      return state();
+    }
+    resumeBgm();
+    return state();
+  }
+  function stepTrackFor(c, dir) {
+    if (!c || c.preview) return null;
+    var s = settings();
+    var cur = c.track, cat = trackCategory(cur);
+    var pick = c.pick || s.bgmPick || 'auto';
+    var wantCat = pick === 'auto' ? 'ordinary' : cat;
+    var tracks = P.bgm.tracks || [], idx = -1;
+    for (var i = 0; i < tracks.length; i++) if (tracks[i].id === cur.id) { idx = i; break; }
+    if (idx < 0) return null;
+    var n = tracks.length, step = dir < 0 ? -1 : 1;
+    for (var k = 1; k <= n; k++) {
+      var t = tracks[(idx + k * step + n * k) % n];
+      if (t && t.id !== cur.id && t.base === cur.base && t.loop !== false && t.crossfade && trackCategory(t) === wantCat) return t;
+    }
+    return null;
+  }
+  function stepBgm(dir) {
+    if (!current || current.preview) { resumeBgm(); return state(); }
+    var next = stepTrackFor(current, dir);
+    if (!next) return state();
+    userPaused = false;
+    gestureSeen = true;
+    var c = current, s = settings();
+    playDeck(next, {
+      preview: false,
+      level: c.level || s.bgmLevel || 'low',
+      pick: c.pick || s.bgmPick || 'auto',
+      anchorId: next.id,
+      view: viewNow(),
+      rotated: false,
+      flowOverride: flowMode(s),
+      fadeIn: 420,
+      fadeOut: 420
+    });
+    return state();
+  }
+  function nextBgm() { return stepBgm(1); }
+  function prevBgm() { return stepBgm(-1); }
+  function desktopCommand(cmd) {
+    var name = String(cmd || '').toLowerCase();
+    if (name === 'play') { resumeBgm(); return state(); }
+    if (name === 'pause') return userPauseBgm();
+    if (name === 'toggle') return toggleBgm();
+    if (name === 'next') return nextBgm();
+    if (name === 'prev' || name === 'previous') return prevBgm();
+    return state();
   }
   function applyLive(ms) {
     if (!current || current.preview) return;
@@ -252,62 +424,87 @@
     if (current && current.preview) return;
     var s = settings();
     if (!s.bgm) { stopBgm(450); return; }
-    if (hidden || blurred) { pauseBgm(); applyBgm(); return; }
+    if (userPaused) return;
     if (!gestureSeen) return;
-    var base = baseNow();
+    var base = baseNow(), pick = s.bgmPick || 'auto', view = viewNow(), level = s.bgmLevel || 'low', flow = flowMode(s);
     var track = resolveTrack(s, base);
     if (!track) { stopBgm(300); return; }
     if (reduceNow() && track.id === 'soviet-march') { stopBgm(300); return; }
-    if (current && current.track.id === track.id) {
-      current.level = s.bgmLevel || 'low';
-      current.pick = s.bgmPick || 'auto';
-      if (current.audio.paused) playEl(current.audio);
-      applyLive(200);
-      return;
+    var c = current;
+    if (c && c.pick === pick && c.base === track.base && (c.track.id === track.id || flow === 'loop')) {
+      if (flow !== 'loop' && c.anchorId !== track.id) { c.anchorId = track.id; c.view = view; c.rotated = false; }
+      c.pendingId = ''; c.pendingView = ''; c.level = level; c.flow = flow;
+      var next = nextTrackFor(c);
+      try { c.audio.loop = !!c.track.loop && (flow === 'loop' || !next); } catch (e) {}
+      if (c.audio.paused) playEl(c.audio);
+      applyLive(200); ensureTicker(); return;
     }
-    playDeck(track, { preview: false, level: s.bgmLevel || 'low', pick: s.bgmPick || 'auto', fadeIn: 900, fadeOut: 900 });
+    if (c && c.pick === pick && c.base === track.base && flow === 'rotate' && pick === 'auto' && trackCategory(track) === 'ordinary' && c.track.loop !== false && c.track.crossfade) {
+      c.pendingId = track.id; c.pendingView = view; c.level = level; c.flow = flow;
+      if (c.audio.paused) playEl(c.audio);
+      applyLive(200); ensureTicker(); return;
+    }
+    if (c) { c.pendingId = ''; c.pendingView = ''; }
+    playDeck(track, { preview: false, level: level, pick: pick, anchorId: track.id, view: view, fadeIn: 900, fadeOut: 900 });
   }
   function onTrackEnded() {
-    var wasPreview = current && current.preview;
-    if (current) {
-      try { current.audio.pause(); } catch (e) {}
+    var c = current;
+    if (!c) return;
+    if (c.preview) {
+      try { c.audio.pause(); } catch (e) {}
       current = null;
-    }
-    if (wasPreview) {
       clearTimeout(previewTimer);
       previewTimer = 0;
       updateDiag();
       syncBgm();
-    } else {
-      updateDiag();
-      syncBgm();
+      return;
     }
+    var pending = c.pendingId && c.pendingId !== c.track.id ? trackById(c.pendingId) : null;
+    if (pending && (pending.base !== c.track.base || !pending.crossfade || trackCategory(pending) !== 'ordinary')) pending = null;
+    var next = pending || nextTrackFor(c);
+    if (next) {
+      c.transitioning = true;
+      playDeck(next, { preview: false, level: c.level, pick: c.pick, anchorId: pending ? pending.id : c.anchorId, view: pending ? c.pendingView : c.view, rotated: !pending, flowOverride: c.flow, afterOneShot: c.afterOneShot, afterOneShotId: c.afterOneShotId, fadeIn: 1200, fadeOut: 0, equalPower: true });
+      return;
+    }
+    if (c.track && c.track.loop === false) {
+      var fb = trackById(c.afterOneShotId || '') || pickForBase(viewNow(), c.track.base);
+      if (fb && fb.id !== c.track.id && !(reduceNow() && fb.id === 'soviet-march')) {
+        playDeck(fb, { preview: false, level: c.level, pick: 'manual', anchorId: c.anchorId, view: viewNow(), rotated: false, afterOneShot: true, afterOneShotId: c.track.id, fadeIn: 1200, fadeOut: 0, equalPower: true });
+        return;
+      }
+    }
+    if (c.track && c.track.loop) {
+      playDeck(c.track, { preview: false, level: c.level, pick: c.pick, anchorId: c.anchorId, view: c.view, rotated: c.rotated, flowOverride: c.flow, afterOneShot: c.afterOneShot, afterOneShotId: c.afterOneShotId, fadeIn: 900, fadeOut: 0, equalPower: true });
+      return;
+    }
+    try { c.audio.pause(); } catch (e) {}
+    current = null;
+    updateDiag();
+    syncBgm();
   }
   function previewBgm(opts) {
     opts = opts || {};
-    if (current && current.preview) {
+    var s = settings();
+    var pick = opts.pick || s.bgmPick || 'auto';
+    var merged = Object.assign({}, s, { bgmPick: pick, bgmTrack: opts.track || s.bgmTrack || 'auto' });
+    var track = resolveTrack(merged, baseNow(), opts);
+    if (!track) return false;
+    if (current && current.preview && current.track.id === track.id && !opts.restart) {
       stopBgm(250);
       setTimeout(syncBgm, 280);
       return true;
     }
-    var s = settings();
-    var merged = Object.assign({}, s, { bgmPick: opts.pick || s.bgmPick || 'auto', bgmTrack: opts.track || s.bgmTrack || 'auto' });
     var level = opts.level || s.bgmLevel || 'low';
-    if ((P.bgm.levelMul[level] || 0) <= 0) return false;
-    var track = resolveTrack(merged, baseNow(), opts);
-    if (!track) return false;
-    if (current) {
-      stopDeck(current.audio, 300);
-      current = null;
-      if (bgmTicker) { clearInterval(bgmTicker); bgmTicker = 0; }
-    }
+    if ((P.bgm.levelMul[level] || 0) <= 0) level = 'low';
+    clearTimeout(previewTimer);
     previewTimer = setTimeout(function () {
       if (current && current.preview) {
         stopBgm(300);
         setTimeout(syncBgm, 320);
       }
-    }, 8000);
-    return playDeck(track, { preview: true, level: level, pick: merged.bgmPick, fadeIn: 350, fadeOut: 350 });
+    }, 10000);
+    return playDeck(track, { preview: true, level: level, pick: pick, fadeIn: 300, fadeOut: 350 });
   }
   function playSfxEl(base, cat, variant, gain, onStart) {
     try {
@@ -479,12 +676,20 @@
       sfxLevel: s.sfxLevel || 'mid',
       bgm: !!s.bgm,
       bgmPick: s.bgmPick || 'auto',
+      bgmFlow: flowMode(s),
       bgmTrack: current ? current.track.id : null,
+      bgmAnchor: current ? current.anchorId : null,
+      bgmNext: current && current.nextId ? current.nextId : null,
+      bgmPending: current && current.pendingId ? current.pendingId : null,
+      bgmLoop: current ? !!current.audio.loop : false,
       preview: !!(current && current.preview),
       previewSfx: !!previewSfxEl,
       activeSfx: activeSfx.length,
       playing: !!(current && !current.audio.paused),
+      paused: userPaused,
+      hasTrack: !!(current && !current.preview),
       gain: current ? +current.audio.volume.toFixed(4) : 0,
+      time: current ? +current.audio.currentTime.toFixed(2) : 0,
       narration: isNarration(),
       reduced: reduceNow(),
       hidden: hidden || blurred,
@@ -493,8 +698,39 @@
       recite: reciteSubject()
     };
   }
+  function updateMediaSession() {
+    try {
+      if (!('mediaSession' in navigator)) return;
+      if (!current || current.preview) {
+        navigator.mediaSession.playbackState = 'none';
+        return;
+      }
+      var title = current.track.label || current.track.id;
+      var artist = current.base === 'soviet' ? '苏维埃波 · 苏俄金曲' : '轨道控制 · 古典';
+      if (typeof MediaMetadata !== 'undefined') {
+        if (!navigator.mediaSession.metadata || navigator.mediaSession.metadata.title !== title) {
+          navigator.mediaSession.metadata = new MediaMetadata({ title: title, artist: artist, album: '守中致通' });
+        }
+      }
+      navigator.mediaSession.playbackState = isPlayingBgm() ? 'playing' : 'paused';
+    } catch (e) {}
+  }
   function updateDiag() {
     root.setAttribute('data-sound', current ? current.track.id + (current.preview ? ':preview' : '') : 'idle');
+    var detail = {
+      id: current ? current.track.id : '',
+      label: current ? (current.track.label || current.track.id) : '',
+      preview: !!(current && current.preview),
+      playing: !!(current && !current.audio.paused && !userPaused),
+      paused: userPaused,
+      hasTrack: !!(current && !current.preview),
+      loop: current ? !!current.audio.loop : false
+    };
+    try { window.dispatchEvent(new CustomEvent('wb:sound-state', { detail: detail })); } catch (e) {}
+    try {
+      if (window.WBDesktop && typeof window.WBDesktop.reportSoundState === 'function') window.WBDesktop.reportSoundState(detail);
+    } catch (e) {}
+    updateMediaSession();
   }
   function handleActionClick(e) {
     var t = e.target;
@@ -553,6 +789,18 @@
   }
   function init() {
     root.setAttribute('data-sound-engine', '1');
+    try {
+      if ('mediaSession' in navigator) {
+        var setMedia = function (name, fn) {
+          try { navigator.mediaSession.setActionHandler(name, fn); } catch (e) {}
+        };
+        setMedia('play', function () { resumeBgm(); });
+        setMedia('pause', function () { userPauseBgm(); });
+        setMedia('stop', function () { userPauseBgm(); });
+        setMedia('nexttrack', function () { nextBgm(); });
+        setMedia('previoustrack', function () { prevBgm(); });
+      }
+    } catch (e) {}
     updateDiag();
     document.addEventListener('click', handleActionClick, true);
     document.addEventListener('load', function (e) {
@@ -570,7 +818,8 @@
         syncBgm();
       }, { passive: true, capture: true });
     });
-    window.addEventListener('wb:apply', function () {
+    window.addEventListener('wb:apply', function (e) {
+      if (e && e.detail && e.detail.preview) return;
       if (current && current.preview) stopBgm(250);
       syncBgm();
     });
@@ -607,7 +856,7 @@
     window.addEventListener('popstate', syncBgm);
     document.addEventListener('visibilitychange', function () {
       hidden = !!document.hidden;
-      if (hidden) { stopSfx(); pauseBgm(); }
+      if (hidden) stopSfx();
       else syncBgm();
       updateDiag();
     });
@@ -616,14 +865,14 @@
         var ae = document.activeElement;
         if (ae && ae.tagName === 'IFRAME') return;
         blurred = true;
-        pauseBgm();
-        applyBgm();
+        updateDiag();
       }, 30);
     });
     window.addEventListener('focus', function () {
       if (!blurred) return;
       blurred = false;
       syncBgm();
+      updateDiag();
     });
     document.addEventListener('play', function (e) {
       var el = e.target;
@@ -663,6 +912,12 @@
     stopPreview: function () {
       if (current && current.preview) { stopBgm(250); setTimeout(syncBgm, 280); }
     },
+    play: resumeBgm,
+    pause: userPauseBgm,
+    toggle: toggleBgm,
+    next: nextBgm,
+    prev: prevBgm,
+    desktopCommand: desktopCommand,
     sync: syncBgm,
     resolveTrack: function () { return resolveTrack(settings(), baseNow()); },
     state: state

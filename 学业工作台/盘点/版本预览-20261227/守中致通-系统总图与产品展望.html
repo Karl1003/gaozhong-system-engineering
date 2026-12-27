@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>守中致通 · 系统总图与产品展望（2026-12-27）</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<style>
+:root{
+  --bg:#061018; --bg2:#081720; --panel:#0c1b25; --panel2:#0f2430;
+  --line:rgba(134,196,206,.16); --line2:rgba(134,196,206,.30);
+  --text:#dbe8ea; --body:#b7c9cf; --muted:#8fa7b0; --dim:#7d97a1;
+  --cyan:#65e0c7; --cyan2:#a6f5e2; --amber:#f4b860; --amber2:#ffd79a;
+  --violet:#bdb6ff; --rose:#ff9d9d;
+  --sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --mono:"Cascadia Code","JetBrains Mono",Consolas,"SFMono-Regular",monospace;
+  --wrap:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{
+  margin:0;color:var(--text);font-size:16px;line-height:1.78;
+  font-family:var(--sans);-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1100px 600px at 82% -8%, rgba(101,224,199,.10), transparent 62%),
+    radial-gradient(900px 520px at 2% 30%, rgba(244,184,96,.05), transparent 60%),
+    var(--bg);
+}
+::selection{background:rgba(101,224,199,.28);color:#fff}
+a{color:inherit}
+button{font-family:inherit}
+code{font-family:var(--mono);font-size:.9em;color:var(--cyan2);padding:0 3px}
+.wrap{width:min(calc(100% - 40px),var(--wrap));margin:0 auto;position:relative}
+.skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--cyan);color:#03201c;padding:8px 14px;border-radius:6px;font-weight:700;text-decoration:none}
+.skip:focus{left:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== 顶部导航 ===== */
+.subnav{position:sticky;top:0;z-index:60;background:rgba(6,16,24,.92);backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+.subnav .wrap{display:flex;align-items:center;gap:2px;height:56px;overflow-x:auto;scrollbar-width:none}
+.subnav .wrap::-webkit-scrollbar{display:none}
+.nav-mark{flex:0 0 auto;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;color:var(--cyan);padding-right:13px;margin-right:5px;border-right:1px solid var(--line2);white-space:nowrap}
+.subnav a.navlink{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.82rem;padding:7px 11px;border-radius:999px;transition:color .18s,background .18s;white-space:nowrap}
+.subnav a.navlink:hover{color:var(--cyan2)}
+.subnav a.navlink.active{color:#04201c;background:var(--cyan);font-weight:700}
+
+/* ===== 首屏 ===== */
+.hero{position:relative;overflow:hidden;padding:44px 0 50px;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(134,196,206,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(134,196,206,.045) 1px,transparent 1px);
+  background-size:54px 54px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.2) 78%,transparent);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.2) 78%,transparent)}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;color:var(--cyan)}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(101,224,199,.16);display:inline-block}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border:1px solid var(--line2);border-radius:999px;font-size:.74rem;color:var(--muted);background:rgba(12,27,37,.6)}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--muted)}
+.badge.cyan{color:var(--cyan2);border-color:rgba(101,224,199,.4)}
+.badge.cyan .dot{background:var(--cyan)}
+.badge.amber{color:var(--amber2);border-color:rgba(244,184,96,.42)}
+.badge.amber .dot{background:var(--amber)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;color:var(--cyan);text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(2rem,4.6vw,3.5rem);line-height:1.2;letter-spacing:-.01em;margin:0 0 18px;max-width:14em}
+.hl{color:var(--cyan)}
+.lede{font-size:1.03rem;color:var(--body);max-width:62em;margin:0 0 18px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 30px}
+.pill{padding:5px 12px;border-radius:999px;border:1px solid var(--line2);font-size:.8rem;color:var(--body);background:rgba(12,27,37,.55)}
+.hero-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:6px 0 18px}
+a.fact{display:flex;flex-direction:column;gap:3px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:rgba(12,27,37,.7);text-decoration:none;transition:border-color .18s,transform .18s}
+a.fact:hover{border-color:rgba(101,224,199,.45);transform:translateY(-1px)}
+.fact-k{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;color:var(--muted)}
+.fact b{font-size:.98rem;color:var(--text)}
+.fact-d{font-size:.76rem;color:var(--muted);line-height:1.5}
+.hero-note{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin:8px 0 0}
+
+/* ===== 区块 ===== */
+.sec{padding:58px 0 60px;border-bottom:1px solid var(--line)}
+.sec.alt{background:linear-gradient(180deg,rgba(12,27,37,.35),rgba(6,16,24,0))}
+.sec-head{margin-bottom:26px;max-width:62em}
+.sec-head h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.55rem,3.2vw,2.15rem);line-height:1.3;margin:0 0 10px}
+.sec-lede{color:var(--body);margin:0;font-size:.98rem}
+h3.sub{font-size:1.08rem;font-weight:700;margin:30px 0 12px;color:var(--cyan2);display:flex;align-items:center;gap:8px}
+h3.sub::before{content:"";width:4px;height:14px;background:var(--cyan);border-radius:2px;display:inline-block}
+.small{font-size:.84rem;color:var(--muted)}
+.note{font-size:.84rem;color:var(--muted);margin-top:10px}
+
+/* ===== 网格与卡片 ===== */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}
+.card{background:rgba(12,27,37,.72);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card .card-t{margin:0 0 6px;font-size:1rem;color:var(--text);font-weight:700}
+.card p{margin:0;font-size:.88rem;color:var(--body)}
+.card .kicker{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;color:var(--cyan);display:block;margin-bottom:6px}
+.card ul{margin:6px 0 0;padding-left:1.1em;font-size:.86rem;color:var(--body)}
+.card li{margin:3px 0}
+.card.eng{border-top:2px solid rgba(101,224,199,.55)}
+.card.eng.amber{border-top-color:rgba(244,184,96,.65)}
+.card.eng.violet{border-top-color:rgba(189,182,255,.6)}
+.card.eng.rose{border-top-color:rgba(255,157,157,.55)}
+
+/* ===== 表格 ===== */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:rgba(12,27,37,.55)}
+table.tbl{width:100%;border-collapse:collapse;font-size:.84rem;min-width:620px}
+.tbl th{ text-align:left;font-weight:700;color:var(--cyan2);background:rgba(15,36,48,.9);padding:9px 12px;border-bottom:1px solid var(--line2);white-space:nowrap;font-size:.8rem}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);color:var(--body);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b{color:var(--text);font-weight:700}
+.tbl tr:hover td{background:rgba(101,224,199,.03)}
+.tbl .nowrap{white-space:nowrap}
+
+/* ===== 标签 ===== */
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.7rem;line-height:1.5;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
+.tag.ok{color:var(--cyan2);border-color:rgba(101,224,199,.45);background:rgba(101,224,199,.08)}
+.tag.warn{color:var(--amber2);border-color:rgba(244,184,96,.45);background:rgba(244,184,96,.08)}
+.tag.bad{color:var(--rose);border-color:rgba(255,157,157,.45);background:rgba(255,157,157,.08)}
+.tag.v{color:var(--violet);border-color:rgba(189,182,255,.45);background:rgba(189,182,255,.08)}
+
+/* ===== 系统总图 ===== */
+.sysmap{border:1px solid var(--line);border-radius:12px;padding:18px;background:rgba(8,23,32,.8);margin-bottom:14px}
+.map-cap{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;color:var(--muted);margin:0 0 8px}
+.map-row{display:grid;gap:10px}
+.map-row.faces{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.map-row.engines{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.map-row.buses{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.mbox{border:1px solid var(--line2);border-radius:9px;padding:10px 12px;background:rgba(12,27,37,.9)}
+.mbox b{display:block;font-size:.92rem}
+.mbox span{display:block;font-size:.76rem;color:var(--muted);line-height:1.55}
+.mbox.f{border-color:rgba(101,224,199,.42)}
+.mbox.e{border-color:rgba(244,184,96,.42)}
+.mbox.b{border-color:rgba(189,182,255,.42)}
+.map-arrow{text-align:center;font-family:var(--mono);font-size:.72rem;color:var(--muted);padding:7px 0;letter-spacing:.06em}
+.map-arrow b{color:var(--cyan2);font-weight:500}
+
+/* ===== 链路流程 ===== */
+.chain{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.chain li{flex:1 1 130px;min-width:122px;position:relative;background:rgba(12,27,37,.8);border:1px solid var(--line2);border-radius:9px;padding:10px 10px 9px}
+.chain li .cn{font-family:var(--mono);font-size:.64rem;color:var(--cyan);letter-spacing:.08em;display:block}
+.chain li b{display:block;font-size:.9rem;margin:1px 0 2px}
+.chain li span{display:block;font-size:.72rem;color:var(--muted);line-height:1.5}
+.chain li:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:var(--cyan);z-index:2;font-weight:700;font-size:.9rem}
+.chain.vert{flex-direction:column}
+.chain.vert li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-15px;transform:translateX(-50%)}
+.chain .split{border-style:dashed}
+
+.flowline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.flowline .fb{border:1px solid var(--line2);border-radius:8px;padding:7px 12px;font-size:.84rem;background:rgba(12,27,37,.85)}
+.flowline .fa{color:var(--cyan);font-weight:700}
+.flowline .fb.state{border-color:rgba(244,184,96,.5)}
+.flowline .fb.good{border-color:rgba(101,224,199,.55);color:var(--cyan2)}
+.flowline .fb.badx{border-color:rgba(255,157,157,.45);color:var(--rose)}
+
+/* ===== 版本块 ===== */
+.ver{border:1px solid var(--line);border-radius:14px;background:rgba(12,27,37,.66);padding:20px 22px;margin-bottom:16px}
+.ver-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px;margin-bottom:6px}
+.vnum{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;color:var(--cyan);border:1px solid rgba(101,224,199,.45);border-radius:6px;padding:2px 8px}
+.ver h3{margin:0;font-size:1.24rem;font-family:var(--serif)}
+.ver .vstatus{margin-left:auto}
+.ver-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+.ver .cell{background:rgba(8,23,32,.6);border:1px solid var(--line);border-radius:9px;padding:11px 13px}
+.ver .cell .cell-k{display:block;margin:0 0 4px;font-size:.74rem;font-family:var(--mono);letter-spacing:.08em;color:var(--muted);font-weight:500}
+.ver .cell p{margin:0;font-size:.86rem;color:var(--body)}
+.ver .cell ul{margin:0;padding-left:1.05em;font-size:.85rem;color:var(--body)}
+.ver .shot{margin:12px 0 6px;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#041319}
+.ver .shot img{display:block;width:100%;height:auto}
+.ver .shot figcaption{font-size:.76rem;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line);background:rgba(8,23,32,.6);display:flex;flex-wrap:wrap;gap:4px 12px}
+.ver .shot figcaption b{color:var(--cyan2);font-weight:700}
+.ver .scene{margin:4px 0 2px;font-size:.88rem;color:var(--body);border-left:2px solid rgba(101,224,199,.5);padding:2px 0 2px 11px}
+.ver .scene b{color:var(--cyan2)}
+.ver .cell.gate{border-color:rgba(244,184,96,.32);background:rgba(244,184,96,.04)}
+.ver .cell.gate .cell-k{color:var(--amber2)}
+
+/* ===== 时间线 ===== */
+.tl{list-style:none;margin:6px 0 0;padding:0 0 0 18px;border-left:2px solid var(--line2)}
+.tl li{position:relative;padding:0 0 18px 16px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan)}
+.tl li.now::before{background:var(--cyan);box-shadow:0 0 0 4px rgba(101,224,199,.18)}
+.tl .tl-date{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--cyan2)}
+.tl .tl-t{font-weight:700;font-size:.98rem;margin:1px 0 2px}
+.tl .tl-d{font-size:.85rem;color:var(--body);margin:0}
+
+/* ===== 问题/清单 ===== */
+.prob{border-left:3px solid var(--amber);padding:10px 14px;background:rgba(244,184,96,.05);border-radius:0 8px 8px 0;margin:8px 0;font-size:.88rem}
+.prob.bad{border-left-color:var(--rose);background:rgba(255,157,157,.05)}
+.prob b{color:var(--text)}
+.callout{border:1px solid rgba(101,224,199,.35);background:rgba(101,224,199,.06);border-radius:10px;padding:14px 16px;margin:12px 0;font-size:.9rem;color:var(--body)}
+.callout b{color:var(--cyan2)}
+ul.chk{list-style:none;margin:6px 0 0;padding:0}
+ul.chk li{position:relative;padding:6px 0 6px 26px;font-size:.87rem;color:var(--body);border-bottom:1px dashed var(--line)}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"";position:absolute;left:2px;top:12px;width:11px;height:11px;border-radius:3px;border:2px solid var(--rose)}
+ul.chk.ok li::before{border-color:var(--cyan)}
+ul.chk li b{color:var(--text)}
+
+/* ===== JSON ===== */
+pre.json{background:#07141c;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:.78rem;line-height:1.7;color:#c4dbdf;margin:8px 0 0}
+pre.json .k{color:var(--cyan)}
+pre.json .s{color:var(--amber2)}
+pre.json .n{color:var(--violet)}
+
+/* ===== 页脚 ===== */
+footer{padding:40px 0 60px;color:var(--muted);font-size:.84rem}
+footer .fnote{margin:0 0 14px}
+footer .stable{width:100%;border-collapse:collapse;font-size:.78rem}
+footer .stable td{border:1px solid var(--line);padding:6px 10px;vertical-align:top;color:var(--muted)}
+footer .stable td:first-child{color:var(--cyan2);white-space:nowrap;width:7em}
+.foot-brand{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:18px;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--dim)}
+
+@media (max-width:720px){
+  .sec{padding:44px 0}
+  .hero{padding:32px 0 36px}
+  .ver{padding:16px}
+  .chain li{flex:1 1 46%}
+  .chain li:not(:last-child)::after{display:none}
+  .chain.vert li:not(:last-child)::after{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  a.fact{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="subnav" aria-label="页面导航">
+  <div class="wrap">
+    <span class="nav-mark">守中致通 · 系统总图</span>
+    <a class="navlink" href="#overview">01 总图</a>
+    <a class="navlink" href="#se">02 五步三刀</a>
+    <a class="navlink" href="#arch">03 系统结构</a>
+    <a class="navlink" href="#chains">04 四条链路</a>
+    <a class="navlink" href="#versions">05 版本展望</a>
+    <a class="navlink" href="#method">06 工作方式</a>
+    <a class="navlink" href="#problems">07 问题清单</a>
+    <a class="navlink" href="#criteria">08 验收判据</a>
+    <a class="navlink" href="#now">09 现在</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================================================ 首屏 -->
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="wrap">
+    <div class="topline">
+      <div class="brand"><i aria-hidden="true"></i><span>守中致通 / SHOUZHONG ZHITONG</span></div>
+      <div class="badges">
+        <span class="badge cyan"><span class="dot"></span>系统工程视角</span>
+        <span class="badge amber"><span class="dot"></span>方案展示 · 未出包</span>
+        <span class="badge">2026-12-27</span>
+      </div>
+    </div>
+    <div class="eyebrow">SYSTEMS ENGINEERING VIEW · 一套本体 · 四台机器 · 一条阶段总线 · 四个面</div>
+    <h1 id="heroTitle">先把系统想清楚，<br><span class="hl">再把产品做出来</span></h1>
+    <p class="lede">这一页是 2026-12-27 的系统总图：用系统工程的<strong>五步、三刀</strong>，把守中致通从“构件台账”扳回“学习运行系统”；再讲清楚后面几个版本长什么样、每天 / 每周 / 每阶段的链路怎么转、现在卡在哪、拿什么验收。</p>
+    <div class="pills" aria-label="关键词">
+      <span class="pill">定边界</span><span class="pill">拆结构</span><span class="pill">找接口</span><span class="pill">看反馈</span><span class="pill">算权衡</span>
+      <span class="pill">目的论 · 定义论 · 层级论</span>
+      <span class="pill">验证 ≠ 确认</span>
+      <span class="pill">稳定内核 · 阶段可换 · 内容可换</span>
+    </div>
+    <div class="hero-facts" aria-label="路线速览">
+      <a class="fact" href="#method">
+        <span class="fact-k">NOW · 12/27—12/30</span>
+        <b>WP-0 三天打井</b>
+        <span class="fact-d">一节课的麻雀 · 3 天走通全回路</span>
+      </a>
+      <a class="fact" href="#v1">
+        <span class="fact-k">V1 · 待你口令</span>
+        <b>稳定覆盖版</b>
+        <span class="fact-d">吸收 6.0.1-M5D178 成果 · 未出包</span>
+      </a>
+      <a class="fact" href="#v2">
+        <span class="fact-k">V2 · 打井通过后</span>
+        <b>阶段作战台 v1</b>
+        <span class="fact-d">学情·周报顶部英雄位 · 同一份阶段包</span>
+      </a>
+      <a class="fact" href="#v3">
+        <span class="fact-k">V3 · 期末后—寒假</span>
+        <b>内容包</b>
+        <span class="fact-d">active 3 → 50+ · 必背 44 篇补全</span>
+      </a>
+      <a class="fact" href="#v4">
+        <span class="fact-k">V4 · 寒假起</span>
+        <b>长期阶段包</b>
+        <span class="fact-d">换阶段＝换一个文件</span>
+      </a>
+    </div>
+    <p class="hero-note">数据基线 2026-12-27：源码 6.0.1-M5D178 ｜ 安装版 6.0.0（12/24）｜ 线上 5.2.0。本页是方案与展望展示，不是契约源，不是上线包；实际以主线合入与验收结果为准。</p>
+  </div>
+</section>
+
+<!-- ============================================================ 01 总图 -->
+<section class="sec" id="overview" aria-labelledby="ovTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">01 / 总图</div>
+      <h2 id="ovTitle">一张图：系统怎么转</h2>
+      <p class="sec-lede">四台机器只做规则，视图只读结果；阶段包是唯一输入，证据是货币。所有链路从“用户的今天”出发，又回到“用户的明天”。</p>
+    </div>
+
+    <div class="sysmap" role="img" aria-label="系统总图：四个面在最上层只读；下面是四台机器：调度、定位、巩固、内容工厂；底层是阶段总线、证据账本和内容库。">
+      <p class="map-cap">LAYER 1 · 四个面（视图只读，不放规则）</p>
+      <div class="map-row faces">
+        <div class="mbox f"><b>今天</b><span>总览英雄区 · 今天 1—2 件</span></div>
+        <div class="mbox f"><b>学情 · 周报</b><span>阶段作战台＝顶部英雄位</span></div>
+        <div class="mbox f"><b>学习 · 练习</b><span>学科 · 节 · 题型 · 题库 · 必背</span></div>
+        <div class="mbox f"><b>内容 · 治理</b><span>内容工厂 · 闸门 · 状态</span></div>
+      </div>
+      <div class="map-arrow">▲ <b>只读</b> · 视图从不写任何事实</div>
+      <p class="map-cap">LAYER 2 · 四台机器（规则确定 · 可单测 · 不读 DOM）</p>
+      <div class="map-row engines">
+        <div class="mbox e"><b>调度引擎</b><span>阶段 + 掌握 + 复习 + 容量 → 今日 1—2 件 + 理由码</span></div>
+        <div class="mbox e"><b>定位引擎</b><span>证据 → 掌握（未学 / 在学 / 已过关 / 需回炉）</span></div>
+        <div class="mbox e"><b>巩固引擎</b><span>1 / 3 / 7 / 14 天复测 · 错题回炉</span></div>
+        <div class="mbox e"><b>内容工厂</b><span>raw → drafted → needs-repair → active</span></div>
+      </div>
+      <div class="map-arrow">▲ 按写权表 <b>各写各的</b>：定位写掌握 · 调度写今日 · 巩固写队列 · 工厂写准入</div>
+      <p class="map-cap">LAYER 3 · 总线与账本（唯一来源）</p>
+      <div class="map-row buses">
+        <div class="mbox b"><b>阶段总线 · 阶段包</b><span>窗口 · 范围（核心+安全值）· 过关线 · 预算 · 周计划 · tripwires</span></div>
+        <div class="mbox b"><b>证据账本 LearningStore</b><span>六类事件 · 只追加 · 证据契约 v1.1.0</span></div>
+        <div class="mbox b"><b>内容库 content</b><span>单元树 · 材料 · 题目（准入态）· 模板 · 实验</span></div>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <div class="card">
+        <span class="kicker">系统性质</span>
+        <p class="card-t">在有限容量下，把每天的劲用在得分效率最高的地方</p>
+        <p>并用证据称出有没有用。<strong>证据是秤，不是粮</strong>——称得出斤两，不替你长斤两。</p>
+      </div>
+      <div class="card">
+        <span class="kicker">每天只回答 4 问</span>
+        <p class="card-t">考什么 → 到哪了 → 今天做哪 1—2 件 → 做完有没有用</p>
+        <p>四个面就按这四问排；答不上的页面，不是工作台，是展柜。</p>
+      </div>
+      <div class="card">
+        <span class="kicker">三条纪律</span>
+        <p class="card-t">单一主人 · 入口预算 · 五格路由</p>
+        <p>同一个事实只有一个主人；一级入口 5 个封顶，加一退一；改东西只走五格（阶段包→内容→规则→视图→内核）。</p>
+      </div>
+    </div>
+
+    <h3 class="sub">按变化频率分五层（判断“一个改动放哪”只看这张表）</h3>
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead><tr><th>层</th><th>周期</th><th>装什么</th><th>改它的代价</th></tr></thead>
+        <tbody>
+          <tr><td><b>内核</b></td><td class="nowrap">学期—年</td><td>本体对象、四台机器规则、证据 / 过关规则、壳、路由、双基底</td><td>大：契约版本 + 迁移 + 你拍板</td></tr>
+          <tr><td><b>阶段包</b></td><td class="nowrap">几周</td><td>窗口、范围（核心 + 安全值）、过关线、预算、周计划、tripwires、内容引用</td><td>小：换一个文件 + 选当前阶段</td></tr>
+          <tr><td><b>内容</b></td><td class="nowrap">周—天</td><td>单元树、考点、材料、题、模板、实验</td><td>中：进内容库、过准入</td></tr>
+          <tr><td><b>当日</b></td><td class="nowrap">每次</td><td>容量、今日 1—2 件、计时、作答、证据</td><td>零：实时派生，不留包袱</td></tr>
+          <tr><td><b>视图</b></td><td class="nowrap">随用</td><td>四个面的展示</td><td>受入口预算约束：加一必退一</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">一句话纪律：<strong>当日不改长期，阶段不写内容，内容不碰内核，视图不放规则。</strong></p>
+  </div>
+</section>
+
+<!-- ============================================================ 02 系统工程五步三刀 -->
+<section class="sec alt" id="se" aria-labelledby="seTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">02 / 系统工程</div>
+      <h2 id="seTitle">五步三刀：先拆后查，查完再算账</h2>
+      <p class="sec-lede">系统工程管“结构怎么拆清楚”；辩证法管“每一步对不对、全不全”。这一节只写被这套方法改掉的结论。</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead><tr><th>五步</th><th>要回答的问题</th><th>守中致通的答案（2026-12-27）</th></tr></thead>
+        <tbody>
+          <tr><td><b>① 定边界</b></td><td>系统管到哪、不管到哪</td><td>管：工作台＋内容＋阶段＋人机协作。环境：考试日程（未定）、课表、教材课标；硬上限：每日容量 5—90 分钟。红线：双基底、安装版 / 用户数据、手机版不动，不自动部署。</td></tr>
+          <tr><td><b>② 拆结构</b></td><td>由哪些部分、按什么切</td><td>按变化频率五层；本体 11 对象；四台机器；四个面。不让“模块”一个词同时装软件构件、学习对象、阶段、工位四样东西。</td></tr>
+          <tr><td><b>③ 找接口</b></td><td>谁读谁、谁写什么</td><td>写权表（6 行）＋ ICD 5 条：阶段包字段、证据→定位、掌握→调度、调度→视图、内容准入→可练。接口要硬，目标要软。</td></tr>
+          <tr><td><b>④ 看反馈</b></td><td>回路怎么闭合</td><td>两次飞跃：证据→掌握（定位）→ 今日 1—2 件（调度）→ 新证据；再加巩固回流（1/3/7/14 天）。周报四数；tripwires 4 条。</td></tr>
+          <tr><td><b>⑤ 算权衡</b></td><td>争什么、怎么统一</td><td>六对关系（见下）：不折中，找更高一级的统一办法；容量就是余量，不排满。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">三刀：改掉三个错位</h3>
+    <div class="grid3">
+      <div class="card">
+        <span class="kicker">目的论</span>
+        <p class="card-t">中心从“构件可验收”改回“在每日容量内提分”</p>
+        <p>56 模块、20 视图、16 槽位、28 闸门是工具，不是成绩。闯关全绿而今天不知道该做什么，就是没做成。</p>
+      </div>
+      <div class="card">
+        <span class="kicker">定义论</span>
+        <p class="card-t">模块 ≠ 学习单元 ≠ 阶段 ≠ 工位</p>
+        <p>四样东西分开定义、分开存放：页面不是产品，页码不是进度，台账不是架构。</p>
+      </div>
+      <div class="card">
+        <span class="kicker">层级论</span>
+        <p class="card-t">按变化频率分层，不按软件层 S1–S6 分</p>
+        <p>快变的（当日、内容）和慢变的（内核、阶段包）不缠在一起；同一事实只在最稳的那一层存一份。</p>
+      </div>
+    </div>
+
+    <h3 class="sub">验证 ≠ 确认</h3>
+    <div class="grid2">
+      <div class="card">
+        <span class="kicker">验证 VERIFICATION · 造对了没有</span>
+        <p class="card-t">build 16 节点 · check 28 项（27 PASS / 1 FAIL）· pageErrors 0</p>
+        <p>必要，但不是标准。FAIL 一项来自并行线 <code>dev-quality-kit</code> 未登记 <code>skill-packs.json</code>，不是产品回归。</p>
+      </div>
+      <div class="card">
+        <span class="kicker">确认 VALIDATION · 造对的东西没有</span>
+        <p class="card-t">能用五步 ＋ 周报四数</p>
+        <p>打开 → 看到今天 1—2 件 → 点进去做 → 做完 → 第二天看到变化。闸门全绿 ≠ 有用。</p>
+      </div>
+    </div>
+
+    <h3 class="sub">六对关系：权衡不是折中</h3>
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead><tr><th>对立面</th><th>当前主要方面</th><th>统一办法</th></tr></thead>
+        <tbody>
+          <tr><td><b>稳定 ↔ 变化</b></td><td>稳定是前提（要的是每天能用的东西）</td><td>按变化频率分层：内核慢，阶段 / 内容快</td></tr>
+          <tr><td><b>通用 ↔ 专用</b></td><td>通用引擎</td><td>通用引擎 + 专用阶段包 / 内容</td></tr>
+          <tr><td><b>自动化 ↔ 人的判断</b></td><td>人的判断是终审</td><td>模型提出 → 脚本与逻辑验证 → 用户终判</td></tr>
+          <tr><td><b>数量 ↔ 质量</b></td><td>当前是质量（active 只有 3）</td><td>准入状态机：active 增量才算量变，量变必须过质变闸门（过关线）</td></tr>
+          <tr><td><b>集中 ↔ 分散</b></td><td>总体集中（契约、写权）</td><td>总体设计部 + 工位分散生产</td></tr>
+          <tr><td><b>外因 ↔ 内因</b></td><td>内因是根据（学会靠用户自己）</td><td>系统只提供条件：容量、地图、证据；不替学、不造假</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 03 系统结构 -->
+<section class="sec" id="arch" aria-labelledby="archTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">03 / 系统结构</div>
+      <h2 id="archTitle">一套本体 · 四台机器 · 一条总线 · 四个面</h2>
+      <p class="sec-lede">壳上仍是三台子站（解行相应 / 巧传成范 / 法依程式），双基底（轨道控制 / 苏维埃波）保留；本节讲壳里面的功能分工。</p>
+    </div>
+
+    <h3 class="sub">3.1 本体：11 个对象，各有唯一主人</h3>
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead><tr><th>对象</th><th>是什么</th><th>唯一主人（谁写）</th><th>现有落点</th></tr></thead>
+        <tbody>
+          <tr><td><b>Unit 学习单元</b></td><td>进度最小单位：节 / 题型 / 篇目 / 词表</td><td>内容工厂</td><td>章节树 · <code>templates</code> · <code>recitation-policy.js</code>（60 篇）</td></tr>
+          <tr><td><b>Point 考点</b></td><td>单元下的考点</td><td>内容工厂</td><td><code>curriculum.js</code></td></tr>
+          <tr><td><b>Material 材料</b></td><td>讲解、例题、模板、范文、图</td><td>内容工厂</td><td><code>content/</code> · <code>figures.js</code> · <code>templates.js</code></td></tr>
+          <tr><td><b>Item 题目</b></td><td>带准入状态的题</td><td>内容工厂</td><td>题库 815：active 3 / needs-repair 800 / quarantined 12</td></tr>
+          <tr><td><b>Evidence 证据</b></td><td>六类事件，只追加</td><td>用户行为</td><td><code>learning-evidence.json</code> v1.1.0</td></tr>
+          <tr><td><b>Mastery 掌握</b></td><td>未学 / 在学 / 已过关 / 需回炉</td><td>定位引擎</td><td>派生，不手改</td></tr>
+          <tr><td><b>Review 复习</b></td><td>到期 / 回炉队列</td><td>巩固引擎</td><td>复习队列 · 错题回炉</td></tr>
+          <tr><td><b>Stage 阶段</b></td><td>窗口 · 范围 · 过关线 · 预算 · 周计划</td><td>阶段包（唯一源）</td><td>现散 5 处 → 收成 1 份</td></tr>
+          <tr><td><b>Task 任务</b></td><td>今日 1—2 件 + 理由码 + 顺延</td><td>调度引擎</td><td>今日任务</td></tr>
+          <tr><td><b>Capacity 容量</b></td><td>今日分钟（上限不是待办）</td><td>用户</td><td>总览英雄区 chips 5 / 15 / 25 / 45 / 90</td></tr>
+          <tr><td><b>Signal 信号</b></td><td>tripwires 阈值与动作</td><td>阶段包定义 · 周报计算</td><td>新增</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">一句话：<strong>证据是货币，掌握是账本，阶段是预算，调度是花钱。</strong></p>
+
+    <h3 class="sub">3.2 四台机器（纯函数 · 可单测 · 各有反例）</h3>
+    <div class="grid2">
+      <div class="card eng">
+        <span class="kicker">定位引擎 · 第一次飞跃（感性 → 理性）</span>
+        <p class="card-t">证据 → 掌握</p>
+        <ul>
+          <li><b>过关线（草案）：</b>节＝基础题正确率 ≥ 0.8 且错题回炉通过；题型＝能复述思考角度 + 模板默出；篇目＝默写零错字；词表＝听读写全对。</li>
+          <li><b>红线：</b>只有 A 级客观证据能写“已过关”；自评永不计掌握（证据契约 Q6=A）。</li>
+          <li><b>输出：</b>mastery（state / passedAt / evidenceRefs）＋ weak（PASS_OBJECTIVE / EVIDENCE_MISSING / KEEP_RELEARN / STALE）。</li>
+          <li><b>反例：</b>自评能产生“已过关” → 不合格。</li>
+        </ul>
+      </div>
+      <div class="card eng amber">
+        <span class="kicker">调度引擎 · 第二次飞跃（理性 → 实践）</span>
+        <p class="card-t">阶段 + 掌握 + 复习 + 容量 → 今日 1—2 件</p>
+        <ul>
+          <li><b>排序：</b>① 到期复习 → ② 错题回炉 → ③ 在学下一小步 → ④ 新单元；按容量装填。</li>
+          <li><b>输出：</b>todayPlan = 1—2 件 + reasonCode + deferred；可解释、确定性、不惩罚（装不下就顺延，不记失败）。</li>
+          <li><b>理由码：</b>R1_DUE_REVIEW · R2_RELEARN · R3_NEXT_STEP · R4_NEW_UNIT · R5_MIN_LOOP（容量低时只做到期复习）。</li>
+          <li><b>反例：</b>容量 15 却排 3 件 → 不合格；顺延记成“失败” → 不合格。</li>
+        </ul>
+      </div>
+      <div class="card eng violet">
+        <span class="kicker">巩固引擎 · 再认识（每一循环高一级）</span>
+        <p class="card-t">间隔复测 + 错题回炉</p>
+        <ul>
+          <li>过关后进间隔：1 天 → 3 天 → 7 天 → 14 天；到期进 R1。</li>
+          <li>复测错 → 降为“需回炉”，进 R2；回炉通过 → 重回“已过关”。</li>
+          <li>反例：没过关就进间隔队列 → 不合格；自评产生到期任务 → 不合格。</li>
+        </ul>
+      </div>
+      <div class="card eng rose">
+        <span class="kicker">内容工厂 · 供给侧（量变必须过质变闸门）</span>
+        <p class="card-t">raw → drafted → needs-repair → active → quarantined → retired</p>
+        <ul>
+          <li><b>准入：</b>来源可溯 + 答案复算 / 原文比对 + 异源校验（写的人不验）+ 抽检记录（谁验、过哪条规则、版本）。</li>
+          <li><b>只认三个数：</b>activeStock（现 3）· repairQueue（800）· weeklyActiveDelta（待测）。</li>
+          <li><b>首批：</b>50 道高频题 needs-repair → active。</li>
+          <li><b>反例：</b>无来源的题进 drafted → 不合格；写的人自己验 → 不合格；“本周产出 200 篇”但 active 没涨 → 不算成绩。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub">3.3 阶段包（schema v0.1 草案）</h3>
+    <pre class="json" aria-label="阶段包 JSON 结构示例"><span class="k">"schema"</span>: <span class="s">"workbench/stage-pack/v1"</span>,
+<span class="k">"id"</span>: <span class="s">"g1-final-2027"</span>, <span class="k">"name"</span>: <span class="s">"高一上期末"</span>, <span class="k">"version"</span>: <span class="s">"2026-12-27.1"</span>,
+<span class="k">"window"</span>: { <span class="k">"start"</span>: <span class="s">"2026-12-27"</span>, <span class="k">"examDate"</span>: <span class="s">"2027-01-25"</span>, <span class="k">"examDateStatus"</span>: <span class="s">"estimate"</span>, <span class="k">"expectedRange"</span>: [<span class="s">"2027-01-19"</span>, <span class="s">"2027-01-29"</span>] },
+<span class="k">"scope"</span>: { <span class="k">"sections"</span>: { <span class="s">"SX"</span>: { <span class="k">"core"</span>: [], <span class="k">"safe"</span>: [] }, <span class="s">"WL"</span>: {}, <span class="s">"HX"</span>: {}, <span class="s">"SW"</span>: {} },
+             <span class="k">"recitation"</span>: { <span class="k">"policy"</span>: <span class="s">"60篇·高一上适用"</span> }, <span class="k">"questionTypes"</span>: { <span class="s">"YW"</span>: [], <span class="s">"YY"</span>: [] }, <span class="k">"wordlist"</span>: { <span class="k">"total"</span>: <span class="n">198</span> } },
+<span class="k">"passLine"</span>: { <span class="k">"section"</span>: <span class="s">"基础题正确率≥0.8且回炉通过"</span>, <span class="k">"questionType"</span>: <span class="s">"能复述思考角度+模板默出"</span>,
+               <span class="k">"recitation"</span>: <span class="s">"默写零错字"</span>, <span class="k">"wordlist"</span>: <span class="s">"听读写全对"</span> },
+<span class="k">"budget"</span>: { <span class="k">"defaultMin"</span>: <span class="n">45</span>, <span class="k">"minViableMin"</span>: <span class="n">15</span>, <span class="k">"levels"</span>: [<span class="n">5</span>, <span class="n">15</span>, <span class="n">25</span>, <span class="n">45</span>, <span class="n">90</span>] },
+<span class="k">"weeks"</span>: [ { <span class="k">"n"</span>: <span class="n">1</span>, <span class="k">"focus"</span>: [], <span class="k">"outputs"</span>: [] } ],
+<span class="k">"tripwires"</span>: [
+  { <span class="k">"id"</span>: <span class="s">"TW-01"</span>, <span class="k">"signal"</span>: <span class="s">"activeStockUnderCore"</span>, <span class="k">"op"</span>: <span class="s">"&lt;"</span>, <span class="k">"value"</span>: <span class="n">30</span>, <span class="k">"forDays"</span>: <span class="n">3</span>, <span class="k">"action"</span>: <span class="s">"REFILL_WEEK"</span> },
+  { <span class="k">"id"</span>: <span class="s">"TW-02"</span>, <span class="k">"signal"</span>: <span class="s">"dailyCapacityMin"</span>, <span class="k">"op"</span>: <span class="s">"&lt;"</span>, <span class="k">"value"</span>: <span class="n">15</span>, <span class="k">"forDays"</span>: <span class="n">3</span>, <span class="k">"action"</span>: <span class="s">"MIN_LOOP_ONLY"</span> },
+  { <span class="k">"id"</span>: <span class="s">"TW-03"</span>, <span class="k">"signal"</span>: <span class="s">"passedRatioDelta"</span>, <span class="k">"op"</span>: <span class="s">"=="</span>, <span class="k">"value"</span>: <span class="n">0</span>, <span class="k">"forDays"</span>: <span class="n">28</span>, <span class="k">"action"</span>: <span class="s">"REVIEW_LOOP"</span> },
+  { <span class="k">"id"</span>: <span class="s">"TW-04"</span>, <span class="k">"signal"</span>: <span class="s">"repairQueueNet"</span>, <span class="k">"op"</span>: <span class="s">"&gt;"</span>, <span class="k">"value"</span>: <span class="n">0</span>, <span class="k">"forDays"</span>: <span class="n">14</span>, <span class="k">"action"</span>: <span class="s">"STOP_NEW_REPAIR"</span> }
+],
+<span class="k">"frozen"</span>: <span class="n">false</span></pre>
+    <ul class="chk ok">
+      <li><b>只存一份、只算一次：</b>00 口述 → 阶段包 → 定位、调度、作战台、导出页全读同一份。</li>
+      <li><b>换阶段＝换一个文件＋选当前阶段：</b>阶段结束冻结快照（frozen: true），旧进度可回看。</li>
+      <li><b>边界数值一处定义：</b>tripwires 阈值只在这里，不在页面里。</li>
+      <li><b>阶段作战台只是阶段的一个视图：</b>学情·周报顶部英雄位，不是源头。</li>
+      <li><b>00 降为输入草稿：</b>工作台读阶段包；两份不一致以阶段包为准并回写 00。</li>
+    </ul>
+
+    <h3 class="sub">3.4 四个面：现有 20 个视图归位（不改壳）</h3>
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead><tr><th>面</th><th>回答</th><th>读谁</th><th>现有视图（20 个）</th></tr></thead>
+        <tbody>
+          <tr><td><b>今天</b></td><td>现在做什么</td><td>调度引擎</td><td><code>today</code>（总览英雄区＝今日 1—2 件）</td></tr>
+          <tr><td><b>学情 · 周报</b></td><td>考什么、到哪了</td><td>阶段包 + 定位引擎</td><td><code>progress</code> · <code>periodic</code> · <code>map</code>（<b>阶段作战台＝顶部英雄位</b>）</td></tr>
+          <tr><td><b>学习 · 练习</b></td><td>学这一步、做这题、默这篇</td><td>定位引擎 + 内容库</td><td><code>board</code> · <code>subject</code> · <code>subview</code> · <code>lesson</code> · <code>practice</code> · <code>knowledge</code> · <code>knowledge/card</code> · <code>topic</code> · <code>methods</code> · <code>figures</code> · <code>labkit</code> · <code>lab</code></td></tr>
+          <tr><td><b>内容 · 治理</b></td><td>够不够、有没有坏</td><td>内容工厂 + 闸门</td><td><code>toolbox</code>（巧传成范）· <code>build</code>（法依程式）· <code>status</code></td></tr>
+          <tr><td><b>壳</b></td><td>兜底</td><td>—</td><td><code>missing</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">3.5 写权表：谁写什么（视图只读）</h3>
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead><tr><th>引擎 / 视图</th><th>读</th><th>写</th><th>永不写</th></tr></thead>
+        <tbody>
+          <tr><td><b>定位引擎</b></td><td>Evidence · Stage.passLine · Unit</td><td>Mastery · weak</td><td>内容 · 阶段</td></tr>
+          <tr><td><b>调度引擎</b></td><td>Stage · Mastery · ReviewQueue · Capacity · 日期</td><td>todayPlan · deferred</td><td>Mastery · 内容</td></tr>
+          <tr><td><b>巩固引擎</b></td><td>Mastery · Evidence</td><td>ReviewQueue</td><td>内容 · 阶段</td></tr>
+          <tr><td><b>内容工厂</b></td><td>原料 · 校验记录</td><td>Item / Material 准入态</td><td>用户进度</td></tr>
+          <tr><td><b>视图（四个面）</b></td><td>以上全部输出</td><td>无</td><td>任何业务事实</td></tr>
+          <tr><td><b>阶段包</b></td><td>00 草稿</td><td>阶段字段</td><td>内容 · 引擎规则</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 04 四条链路 -->
+<section class="sec alt" id="chains" aria-labelledby="chTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">04 / 四条链路</div>
+      <h2 id="chTitle">学习回路 · 内容供给 · 需求变更 · 分工协作</h2>
+      <p class="sec-lede">链路就是接口串起来的骨架：数据怎么流、活怎么变、人怎么分工、阶段怎么换。</p>
+    </div>
+
+    <h3 class="sub">4.1 学习主回路（数据链）</h3>
+    <ol class="chain" aria-label="学习主回路：实践到证据到定位到阶段与容量到调度到今日行动再到巩固">
+      <li><span class="cn">01</span><b>实践</b><span>做题 · 默写 · 复述 · 听课</span></li>
+      <li><span class="cn">02</span><b>证据</b><span>LearningStore · 六类事件 · 只追加</span></li>
+      <li><span class="cn">03</span><b>定位</b><span>过关线 → 掌握 4 态 + 薄弱</span></li>
+      <li><span class="cn">04</span><b>阶段 + 容量</b><span>阶段包唯一输入 · 容量是上限</span></li>
+      <li><span class="cn">05</span><b>调度</b><span>R1→R4 · 1—2 件 · reasonCode · 顺延</span></li>
+      <li><span class="cn">06</span><b>今日行动</b><span>用户去做 · 计时 · 作答</span></li>
+      <li><span class="cn">07</span><b>巩固</b><span>1/3/7/14 天 · 错题回炉</span></li>
+    </ol>
+    <p class="note"><strong>第一次飞跃</strong> 02→03（感性 → 理性）；<strong>第二次飞跃</strong> 04→05→06（理性 → 实践，更重要）；<strong>再认识</strong> 07 回到 01/02。<strong>实践是检验标准：</strong>没有用户环节的“闸门全绿”不算数。</p>
+
+    <h3 class="sub">4.2 内容供给链（内容工厂）</h3>
+    <div class="flowline" aria-label="内容状态机">
+      <span class="fb">raw 原料</span><span class="fa">→</span>
+      <span class="fb">drafted 草案</span><span class="fa">→</span>
+      <span class="fb state">needs-repair</span><span class="fa">→</span>
+      <span class="fb good">active 可练</span><span class="fa">→</span>
+      <span class="fb badx">quarantined</span><span class="fa">/</span>
+      <span class="fb">retired</span>
+    </div>
+    <p class="note">准入四条件：来源可溯 ＋ 答案复算 / 原文比对 ＋ 异源校验（写的人不验）＋ 抽检记录（谁验、过哪条规则、版本）。三数：<strong>activeStock（现 3）· repairQueue（800）· weeklyActiveDelta（待测）</strong>。首批：50 道高频题 → active。</p>
+
+    <h3 class="sub">4.3 需求变更链（五格路由）</h3>
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead><tr><th>顺序</th><th>改哪里</th><th>典型需求</th><th>代价</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><b>阶段包加字段</b></td><td>换考试、改范围、改周计划</td><td>一个文件</td></tr>
+          <tr><td>2</td><td><b>内容进货</b></td><td>补题、补注译、补模板、补实验</td><td>过准入</td></tr>
+          <tr><td>3</td><td><b>引擎规则加一条</b></td><td>改排序、改过关线、改证据类型</td><td>单测 + 反例 + 回归</td></tr>
+          <tr><td>4</td><td><b>加视图</b></td><td>新展示（必须有旧入口退场）</td><td>入口预算</td></tr>
+          <tr><td>5</td><td><b>动内核</b></td><td>改对象模型 / 换壳 / 换基底</td><td>契约版本 + 迁移 + 你拍板</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><b>四条硬规矩：</b>同一个事实只有一个主人；一级入口 5 个封顶、加一退一；变更四步（提案＋反例 → 契约 → 迁移 → 退场）；每季度停用评审（连续 30 天没有真实使用的入口 / 规则下线或归档）。<br><b>负增长原则：</b>每提一条新闸门 / 新规矩，提案里必须写清“删哪一条或降哪一条为提醒”。</div>
+
+    <h3 class="sub">4.4 分工协作链（工位制）</h3>
+    <div class="flowline" aria-label="协作链">
+      <span class="fb">用户 · 方向与裁决</span><span class="fa">→</span>
+      <span class="fb">总体设计部（评审线）· 契约 + 反例</span><span class="fa">→</span>
+      <span class="fb">主力编码工位（主线）· 代码 + 真实渲染</span><span class="fa">→</span>
+      <span class="fb">异源验收（验收线）· 只读红队</span><span class="fa">→</span>
+      <span class="fb">用户终判</span>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <span class="kicker">12 个工位（按活类，不按平台）</span>
+        <p>方向与裁决 · 总体设计 · 代码实现 · 内容生产 · 内容校验 · 批量抽取 / 转写 · 视觉与体验 · 检索与收集 · 独立验收 / 红队 · 核算与对账 · 生活支持 · 整理与台账。<br><span class="small">先用 4 个在用工位 + 用户：主线编码 / 写作 / 校验 / 核算脚本。</span></p>
+      </div>
+      <div class="card">
+        <span class="kicker">五问定工位 · 回执 6 字段</span>
+        <p>改文件？看画面？查出处？产还是核？要不要独立？<br>回执只 6 字段：工位 / 输入 / 输出 / 验收证据 / 回滚点 / 待用户。<br><span class="small">写令牌＝唯一写者；四线只决定谁握写令牌，不决定谁擅长什么。</span></p>
+      </div>
+    </div>
+
+    <h3 class="sub">4.5 推进链：四窗口 × 持久战三阶段</h3>
+    <ul class="tl">
+      <li class="now">
+        <div class="tl-date">12/27 晚 — 12/30 · 战略防御</div>
+        <div class="tl-t">打井 · WP-0 三天麻雀试点</div>
+        <p class="tl-d">只碰 5 处，不碰 56 模块 / 800 题 / 内核；3 天走通“看 1—2 件 → 做 → 留证据 → 第二天看到变化”。</p>
+      </li>
+      <li>
+        <div class="tl-date">12/31 · 定稿</div>
+        <div class="tl-t">v2.1 留多少砍多少</div>
+        <p class="tl-d">拿三天结果表 + 三句话调查，定 v2 里哪些留、哪些砍。</p>
+      </li>
+      <li>
+        <div class="tl-date">1/1 — 1/25 · 战略防御</div>
+        <div class="tl-t">守土：扩到期末核心范围</div>
+        <p class="tl-d">active 3 → 50；每天安民告示 1—2 件；容量低走最小回路；不打 800 题、不重构。</p>
+      </li>
+      <li>
+        <div class="tl-date">寒假 — 开学 · 战略相持</div>
+        <div class="tl-t">换阶段包（寒假）· 按证据再启 v2 其余件</div>
+        <p class="tl-d">复盘 30 天四个数；定位统一、巩固引擎、确认面板；工位运转常态化。</p>
+      </li>
+      <li>
+        <div class="tl-date">高二 — 高三 · 战略反攻</div>
+        <div class="tl-t">以卷带练：真题 / 模拟 / 错题闭环</div>
+        <p class="tl-d">反对速胜论（一次焕新到 700），也反对悲观论（被 800 待修压垮）；集中优势兵力：日 1—2 件、批 50 题、一次一个工位。</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ 05 版本展望 -->
+<section class="sec" id="versions" aria-labelledby="verTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">05 / 版本展望</div>
+      <h2 id="verTitle">四个版本，同一个壳：每一版只换该换的那层</h2>
+      <p class="sec-lede">不是四套软件，是同一条产品线的四步：V1 补课 → V2 立回路 → V3 补货 → V4 换阶段。换阶段＝换一个文件；壳、本体、双基底不动。每版配一张<strong>界面示意预览图</strong>（按设计模拟绘制，非实拍；数字为示意，以真实数据为准），外加「一个普通的晚上怎么用它」与「进入下一版的门槛」。</p>
+    </div>
+
+    <!-- V1 -->
+    <article class="ver" id="v1" aria-labelledby="v1t">
+      <div class="ver-head">
+        <span class="vnum">V1</span>
+        <h3 id="v1t">稳定覆盖版</h3>
+        <span class="tag warn vstatus">待你口令 · 未出包</span>
+      </div>
+      <p class="small">目标：把 12/26 源码 6.0.1-M5D178 的既有成果装进你正在用的守中致通；只补课、不变架构。</p>
+      <figure class="shot">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XxXFbxBGqoR06rx84LgcAEMJnIh" alt="V1 稳定覆盖版界面示意：总览·今天，顶部是期末作战台与 29 天倒计时，下方是已装进来的既有成果与变化表" width="1440" height="900" loading="lazy">
+        <figcaption><b>V1 预览 · 总览 · 今天</b><span>界面示意，非实拍 · 数据为示意</span><span>位置不变：总览仍是「期末作战台」</span></figcaption>
+      </figure>
+      <p class="scene"><b>你打开时会看到：</b>还是原来的总览，最上面是期末作战台和 29 天倒计时；六科当前进度、今日六科、必背 60 篇全文、实验室与架构总览都在原位——变的只是底下的源码进了你手里的安装版，壳、本体、双基底与用户数据都不动。</p>
+      <div class="ver-grid">
+        <div class="cell"><span class="cell-k">你会看到</span><ul><li>期末作战台（旧版 · 总览 / 学情）</li><li>语文必背 60/60 全文</li><li>实验室模型与器材（K-01 · 滴定 · 图像 · 三维）</li><li>H 组助手 · 法依程式「实时架构总览」</li><li>巧传成范 18 面板（index 225.5 KB → 28.9 KB）</li></ul></div>
+        <div class="cell"><span class="cell-k">系统里变什么</span><p>版本号 6.0.0 → 6.0.1-M5D178；不动架构、不动数据、不动双基底。</p></div>
+        <div class="cell"><span class="cell-k">验收</span><p>核心 10 组巡检全过、pageErrors=0；你按《改革成果验收清单》逐项确认。</p></div>
+        <div class="cell"><span class="cell-k">卡点 / 问题</span><p>安装版 6.0.0（12/24）落后源码；要你一句「出包 / 覆盖安装」；不动用户数据。</p></div>
+        <div class="cell gate"><span class="cell-k">进入 V2 的门槛</span><p>你按《改革成果验收清单》逐项确认 OK，并说出「出包 / 覆盖安装」；装完能打开、能用、数据在。</p></div>
+      </div>
+    </article>
+
+    <!-- V2 -->
+    <article class="ver" id="v2" aria-labelledby="v2t">
+      <div class="ver-head">
+        <span class="vnum">V2</span>
+        <h3 id="v2t">阶段作战台 v1</h3>
+        <span class="tag vstatus">未开工 · 先 WP-0</span>
+      </div>
+      <p class="small">目标：「学情 · 周报」顶部英雄位（与总览英雄区同构），不新增一级导航；读同一份阶段包。</p>
+      <figure class="shot">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WCwzbSATloz8hBxn3jgcU9gunAe" alt="V2 阶段作战台 v1 界面示意：学情·周报顶部英雄位，29 天倒计时、112 项范围、容量档位、周报四数，五个视角切换，今天只做 1—2 件" width="1440" height="900" loading="lazy">
+        <figcaption><b>V2 预览 · 学情 · 周报</b><span>界面示意，非实拍 · 四数与进度为示意</span><span>位置：学情·周报顶部英雄位（与总览英雄区同构），不新增一级导航</span></figcaption>
+      </figure>
+      <p class="scene"><b>一个普通的晚上：</b>21:00 打开 → 学情 · 周报 → 顶部就是阶段作战台：离估算考试日 29 天、范围 112 项、容量选 45 分钟 → 今天只给两件：数学 4.4 第 1 讲（25′，R3_NEXT_STEP）＋英语应用文·建议信（15′，R4_NEW_UNIT）→ 点进去做完打勾 → 第二天回来看周报四数与进度变化。五个视角（六科总览 / 四科逐节 / 语文题型 / 英语题型 / 今日执行）在同一处切换，都读同一份阶段包。</p>
+      <div class="ver-grid">
+        <div class="cell"><span class="cell-k">你会看到</span><ul><li>五个视角可切：六科总览 / 四科逐节 / 语文题型 / 英语题型 / 今日执行</li><li>倒计时（估算 1/25 · 窗口 1/19—1/29 · 待学校通知）</li><li>范围 112 项：四科 82 节 + 语文 22 + 英语 8</li><li>今日 1—2 件带理由码 · 容量档位 5/15/25/45/90</li></ul></div>
+        <div class="cell"><span class="cell-k">系统里变什么</span><p>WP-1 阶段包单一源（考试日 5 处 → 1 处）；WP-3 调度引擎 v1；定位引擎最小切片；写权表落地。</p></div>
+        <div class="cell"><span class="cell-k">验收</span><p>能用五步：打开 → 看到 1—2 件 → 点进去做 → 做完 → 第二天看到变化；3 天里 ≥2 天真用。</p></div>
+        <div class="cell"><span class="cell-k">卡点 / 问题</span><p>过关线阈值是草案要试点校准；迁移要留回滚点；容量低时只保到期复习。</p></div>
+        <div class="cell gate"><span class="cell-k">进入 V3 的门槛</span><p>WP-0 三天 ≥2 天真用、第二天看得到变化；周报四数（到期复习完成率 / 回炉 3 天复错率 / 建议更换率 / 容量超支率）能读得出来。</p></div>
+      </div>
+    </article>
+
+    <!-- V3 -->
+    <article class="ver" id="v3" aria-labelledby="v3t">
+      <div class="ver-head">
+        <span class="vnum">V3</span>
+        <h3 id="v3t">内容包</h3>
+        <span class="tag ok vstatus">滚动 · 首批可开工</span>
+      </div>
+      <p class="small">目标：内容工厂出货——把可练的题和必背补到“够用”。</p>
+      <figure class="shot">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IesTbVdjKoDYgexuLWMcEkyYnQh" alt="V3 内容包界面示意：内容·治理 内容工厂准入看板，本周出货表、active/drafted/needs-repair 数量、每道题可查来源、谁验、过哪条规则、版本" width="1440" height="900" loading="lazy">
+        <figcaption><b>V3 预览 · 内容 · 治理</b><span>界面示意，非实拍 · 数字为示意</span><span>每件可查：来源 · 谁验 · 过哪条规则 · 版本</span></figcaption>
+      </figure>
+      <p class="scene"><b>今天建议的每一道题：</b>都来自 active 题库，点开可见来源（教材页码 / 题号）、谁验（写的人不验）、过哪条规则、版本号；语文必背 44 篇的注译 / 句式 / 朗读滚动补齐，英语应用文缺的 5 组模板按真题范文补。800 题待修不一次全修，先修期末用得到的高频。</p>
+      <div class="ver-grid">
+        <div class="cell"><span class="cell-k">你会看到</span><ul><li>首批 50 道高频题 active（active 3 → ≥50）</li><li>语文必背 44 篇注译 / 句式 / 朗读</li><li>英语词表与题型模板补全</li><li>每道题可查：来源、谁验、过哪条规则、版本</li></ul></div>
+        <div class="cell"><span class="cell-k">系统里变什么</span><p>内容工厂状态机 + 准入卡 + 异源校验（写的人不验）；工位表落地（写作 / 校验 / 核算）。</p></div>
+        <div class="cell"><span class="cell-k">验收</span><p>三数说话：activeStock ↑ · repairQueue ↓ · weeklyActiveDelta；抽检 10 题过。</p></div>
+        <div class="cell"><span class="cell-k">卡点 / 问题</span><p>800 题待修积压；AI 幻觉 / 无来源；不一次全修，先修期末用得到的高频。</p></div>
+        <div class="cell gate"><span class="cell-k">进入 V4 的门槛</span><p>active ≥50、抽检 10 题 0 错、三数（activeStock ↑ / repairQueue ↓ / weeklyActiveDelta）连续两周向好。</p></div>
+      </div>
+    </article>
+
+    <!-- V4 -->
+    <article class="ver" id="v4" aria-labelledby="v4t">
+      <div class="ver-head">
+        <span class="vnum">V4</span>
+        <h3 id="v4t">长期阶段包</h3>
+        <span class="tag vstatus">寒假起 · 换文件不换壳</span>
+      </div>
+      <p class="small">目标：同一个壳，每个阶段只换一个阶段包文件：寒假 → 高一下 → 高二 → 高三一轮 → 高考。</p>
+      <figure class="shot">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NGlmbXY5mo0aErxaw7Xc5vCCnSe" alt="V4 长期阶段包界面示意：学情·周报 阶段路线图，高一上期末到高考的七个台阶，当前阶段包与换到寒假阶段会发生什么" width="1440" height="900" loading="lazy">
+        <figcaption><b>V4 预览 · 学情 · 周报 · 阶段路线图</b><span>界面示意，非实拍</span><span>换阶段＝换一个 stage-pack 文件，旧阶段冻结快照</span></figcaption>
+      </figure>
+      <p class="scene"><b>1 月 30 日换寒假：</b>学情 · 周报的作战台与今日 1—2 件自动切到寒假阶段包，旧阶段冻结快照可回看；考试日、范围、过关线、周计划只改阶段包一处，壳、本体、四台机器、双基底与数据格式全部不动，不重装、不迁移数据。</p>
+      <div class="ver-grid">
+        <div class="cell"><span class="cell-k">你会看到</span><ul><li>换阶段时，作战台与今日 1—2 件自动切到新阶段</li><li>旧阶段可回看（冻结快照，不被新阶段覆盖）</li><li>每阶段自己的窗口、范围、过关线、周计划</li></ul></div>
+        <div class="cell"><span class="cell-k">系统里变什么</span><p>stage-pack 换文件（scope / passLine / weeks / budget / tripwires）；相持阶段启定位统一、巩固引擎、确认面板。</p></div>
+        <div class="cell"><span class="cell-k">验收</span><p>换阶段＝换文件；改考试日只改一处；旧数据能读、能导出。</p></div>
+        <div class="cell"><span class="cell-k">卡点 / 问题</span><p>学期口径变化（选科 / 走班）；内容扩容债；不许为单次考试另起架构。</p></div>
+        <div class="cell gate"><span class="cell-k">进入下一阶段的门槛</span><p>换阶段只动一个 stage-pack 文件；旧数据能读、能导出；不另起页面、不迁移数据。</p></div>
+      </div>
+    </article>
+
+    <h3 class="sub">版本总表</h3>
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead><tr><th>版本</th><th>换什么</th><th>不换什么</th><th>状态</th></tr></thead>
+        <tbody>
+          <tr><td><b>V1 稳定覆盖版</b></td><td>把 6.0.1-M5D178 的成果装进安装版（覆盖 6.0.0）</td><td>架构 · 数据 · 双基底</td><td><span class="tag warn">待你口令</span></td></tr>
+          <tr><td><b>V2 阶段作战台 v1</b></td><td>阶段包单一源 ＋ 调度引擎 v1 ＋ 作战台英雄位 ＋ 定位最小切片</td><td>壳 · 路由 · 双基底</td><td><span class="tag v">未开工 · 先 WP-0</span></td></tr>
+          <tr><td><b>V3 内容包</b></td><td>题库 active 增量 ＋ 必背 44 篇 ＋ 模板 / 词表 ＋ 准入流水线</td><td>引擎 · 壳</td><td><span class="tag ok">滚动 · 首批可开工</span></td></tr>
+          <tr><td><b>V4 长期阶段包</b></td><td>阶段包文件（寒假 → 高一下 → … → 高考）</td><td>全部内核与视图</td><td><span class="tag">寒假起</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><strong>退役：</strong>每季度一次停用评审——连续 30 天没有真实使用的入口、页面、规则下线或归档。上一版“总览旁作战台”已作废归档，不再迭代。</p>
+  </div>
+</section>
+
+<!-- ============================================================ 06 工作方式 -->
+<section class="sec alt" id="method" aria-labelledby="meTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">06 / 工作方式</div>
+      <h2 id="meTitle">四条工作方法 · 三天打井 · 三分支</h2>
+      <p class="sec-lede">从毛选方法里落下来、日常照做的四条；以及现在唯一要动手的 WP-0。</p>
+    </div>
+
+    <div class="grid2">
+      <div class="card"><span class="kicker">01 · 安民告示</span><p class="card-t">每天固定时刻把“今天 1—2 件 + 为什么 + 容量上限”摆出来</p><p>中途改要写“为什么改”；不突袭、不加码。</p></div>
+      <div class="card"><span class="kicker">02 · 胸中有数</span><p class="card-t">周报只四个数，空样本写 n/a</p><p>到期复习完成率 · 回炉 3 天复错率 · 建议更换率 · 容量超支率。没有数量就没有质量；不凑数。</p></div>
+      <div class="card"><span class="kicker">03 · 解剖麻雀</span><p class="card-t">任何新功能先在一个真实样例上打通</p><p>一节、一题、一篇；打透再谈批量，不“全面铺开”。</p></div>
+      <div class="card"><span class="kicker">04 · 精兵简政 ＋ 三问立项</span><p class="card-t">答不出三问，不立项</p><p>① 替用户解决今天的哪一个问题？② 没它，今天损失什么？③ 它让哪一件旧东西退场？</p></div>
+    </div>
+
+    <h3 class="sub">WP-0 三天打井（12/27 晚—12/30，唯一要动手的）</h3>
+    <div class="grid2">
+      <div class="card">
+        <span class="kicker">麻雀 · 走通</span>
+        <p><b>麻雀：</b>你正在学的那一节（建议数学 4.4 对数函数，你换也行）。<br>
+        <b>走通：</b>看今天 1—2 件（带理由）→ 点进去学 / 练 → 留下对错证据 → 第二天看到“过关 / 要回炉”。</p>
+      </div>
+      <div class="card">
+        <span class="kicker">只碰 5 处 · 不碰 7 项</span>
+        <p><b>只碰：</b>阶段包最小切片（考试日＋这一节范围＋过关线）；1—2 处改读它；这一节过关判定一条规则；today 显示 1—2 件 + 理由码；容量档位生效。<br>
+        <b>不碰：</b>别的模块与视图、题库全量、内核、契约大版本、双基底、打包部署、安装版、用户数据。</p>
+      </div>
+    </div>
+
+    <div class="tblwrap" style="margin-top:14px">
+      <table class="tbl">
+        <thead><tr><th>三天后三种结果</th><th>判读</th><th>下一步</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag ok">顺</span> 至少 2 天真用了，第二天看得到变化</td><td>路走通</td><td>按 v2.1 扩：阶段包单一源全科 → 调度 → 定位 → 巩固 → 确认面板</td></tr>
+          <tr><td><span class="tag warn">一般</span> 用了但有卡点</td><td>卡点就是下一刀</td><td>只修卡点，不扩面；修完再走三天</td></tr>
+          <tr><td><span class="tag bad">没成</span> 打不开 / 看不懂 / 没时间</td><td>先分清容量问题还是产品问题</td><td>停扩，回到调查（三句话里找答案）；不回去写新架构</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout"><b>三天调查（三句话）：</b>每天学完回三句——今天学了哪一节 / 卡在哪 / 工作台有没有帮上（帮上 / 没帮 / 没打开）。<br><b>每天—每周—每阶段：</b>日＝安民告示 → 做 → 证据 → 次日回看；周＝胸中有数 4 数 → tripwires → 调周计划；阶段＝换阶段包 / 冻结快照 / 复盘。</div>
+  </div>
+</section>
+
+<!-- ============================================================ 07 问题清单 -->
+<section class="sec" id="problems" aria-labelledby="prTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">07 / 问题清单</div>
+      <h2 id="prTitle">把问题摊开：现状硬伤 · 风险 · 反例</h2>
+      <p class="sec-lede">事实、预判分开列。问题不可怕，藏着才可怕——每一条都要落到“谁来治、怎么治”。</p>
+    </div>
+
+    <h3 class="sub">A. 现状硬伤（事实，截至 2026-12-27）</h3>
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead><tr><th>#</th><th>问题</th><th>证据</th><th>对策（落在哪）</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><b>可练题库见底</b></td><td>815 题：active 3 / needs-repair 800 / quarantined 12</td><td>内容工厂 · WP-4 首批 50 题</td></tr>
+          <tr><td>2</td><td><b>考试日五处主人</b></td><td>00 · final-exam.js · face.js · exam-mode.js · 全景 HTML</td><td>阶段总线 · WP-1 单一源</td></tr>
+          <tr><td>3</td><td><b>闸门只验证不确认</b></td><td>28 项全是“造对了没有”，无一条量“学会没有”</td><td>确认面板 · 周报四数</td></tr>
+          <tr><td>4</td><td><b>闸门只增不减</b></td><td>28 项无“拦过哪次事故”记录</td><td>上层建筑 · 负增长清单</td></tr>
+          <tr><td>5</td><td><b>check-all 1 项 FAIL</b></td><td>并行线 dev-quality-kit 未登记 skill-packs.json，非产品回归</td><td>并行线自己登记</td></tr>
+          <tr><td>6</td><td><b>按构件组织</b></td><td>56 模块 / 20 视图 / 16 槽位 / S1–S6 层</td><td>四面对位 + 入口预算</td></tr>
+          <tr><td>7</td><td><b>分工错配</b></td><td>主线在做抽文 / 口径；专项线混“实验室前端 / 六科内容”；验收靠顺位 + 人工</td><td>工位制 · 五问定工位</td></tr>
+          <tr><td>8</td><td><b>没有“用户的一天”一手数据</b></td><td>周报 U-92：按真实记录积累，空样本写 n/a</td><td>WP-0 三句话调查</td></tr>
+          <tr><td>9</td><td><b>三个版本号并存</b></td><td>安装版 6.0.0 / 源码 6.0.1-M5D178 / 线上 5.2.0</td><td>稳定覆盖版（待你口令）</td></tr>
+          <tr><td>10</td><td><b>必背余项待补</b></td><td>60/60 全文已齐；注译 / 句式 / 朗读余 44 篇</td><td>内容包 · V3</td></tr>
+          <tr><td>11</td><td><b>文档挤工程</b></td><td>近四轮：§14、§15、v2、§17 文档 4 份，产品 0 行</td><td>精兵简政 ＋ 三问立项</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">B. 设计与推进风险（预判）</h3>
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead><tr><th>风险</th><th>触发信号</th><th>预防 / 处置</th></tr></thead>
+        <tbody>
+          <tr><td><b>试点失败 / 没时间</b></td><td>3 天里使用 &lt;2 天</td><td>停扩 → 三句话找原因（容量还是产品）→ 最小回路（TW-02）</td></tr>
+          <tr><td><b>过关线定错</b></td><td>永远不过关 或 假过关</td><td>试点校准；只有 A 级客观证据；自评永不计</td></tr>
+          <tr><td><b>迁移断链</b></td><td>改考试日漏改一处</td><td>check-stage-pack（全库只剩一处字面量）；留回滚点</td></tr>
+          <tr><td><b>闸门惯性</b></td><td>新闸门只加不减</td><td>负增长：新闸门配一退；季度停用评审</td></tr>
+          <tr><td><b>工位惯性</b></td><td>又按窗口 / 平台派活</td><td>派单带工位字段；写令牌唯一写者</td></tr>
+          <tr><td><b>文档挤工程</b></td><td>又写大方案、不交付</td><td>三问立项；三天内只交 1 张施工卡</td></tr>
+          <tr><td><b>内容幻觉</b></td><td>题无来源 / 答案错</td><td>写的人不验、异源校验、抽检；不 active 不给练</td></tr>
+          <tr><td><b>容量崩</b></td><td>连续 3 天 &lt;15 分钟</td><td>TW-02 → 只保到期复习最小回路，不记失败</td></tr>
+          <tr><td><b>同一事实多主人</b></td><td>日期 / 范围 / 进度各写一份</td><td>阶段包单一源；写权表</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">C. 反例（一票否决 6 条）</h3>
+    <ul class="chk">
+      <li><b>换考试日要改 &gt;1 处</b> → 阶段总线不合格</li>
+      <li><b>自评能写“已过关”</b> → 定位引擎不合格</li>
+      <li><b>顺延记成“失败”</b> → 调度不合格</li>
+      <li><b>新视图没有旧入口退场</b> → 入口预算不合格</li>
+      <li><b>只加闸门不删闸门</b> → 上层建筑不合格</li>
+      <li><b>回执 / 台账比学习动作还多</b> → 生产力不合格</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ 08 验收判据 -->
+<section class="sec alt" id="criteria" aria-labelledby="crTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">08 / 验收判据</div>
+      <h2 id="crTitle">拿什么算合格：架构六条 · 确认四数 · 能用五步</h2>
+      <p class="sec-lede">实践是检验标准：能用五步是主判据，周报四数是辅助，架构六条是底线。</p>
+    </div>
+
+    <h3 class="sub">能用五步（主判据）</h3>
+    <div class="flowline" aria-label="能用五步">
+      <span class="fb">① 打开</span><span class="fa">→</span>
+      <span class="fb">② 看到今天 1—2 件</span><span class="fa">→</span>
+      <span class="fb">③ 点进去做</span><span class="fa">→</span>
+      <span class="fb">④ 做完</span><span class="fa">→</span>
+      <span class="fb good">⑤ 第二天回来看到变化</span>
+    </div>
+
+    <h3 class="sub">确认四数（周报）</h3>
+    <div class="grid4">
+      <div class="card"><span class="kicker">01</span><p class="card-t">到期复习完成率</p><p>到期队列里做完的比例；空样本写 n/a。</p></div>
+      <div class="card"><span class="kicker">02</span><p class="card-t">回炉 3 天复错率</p><p>回炉后 3 天再测还错的比例。</p></div>
+      <div class="card"><span class="kicker">03</span><p class="card-t">建议更换率</p><p>你点“换一个 / 今天不做”的比例——是反馈，不是失败。</p></div>
+      <div class="card"><span class="kicker">04</span><p class="card-t">容量超支率</p><p>建议时长超过你当日容量的比例。</p></div>
+    </div>
+
+    <h3 class="sub">架构六条（底线，可判定）</h3>
+    <ul class="chk ok">
+      <li>每个对象都能说出唯一主人（写权表无空格）</li>
+      <li>四台机器都是纯函数（不读 DOM 做决策），各有反例</li>
+      <li>阶段包只存一份；改考试日只改一处</li>
+      <li>视图不放规则，只读引擎输出</li>
+      <li>tripwires 可被计算、能触发动作</li>
+      <li>新入口必有旧入口退场</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ 09 现在 -->
+<section class="sec" id="now" aria-labelledby="nowTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">09 / 现在</div>
+      <h2 id="nowTitle">现在只做一件事：选这节的麻雀</h2>
+      <p class="sec-lede">从今天到高考：打井 → 定稿 → 守土 → 相持 → 反攻。一级一级走；生活容量＞期末学习＞工程支线，工程、期末、生活有机统一。</p>
+    </div>
+
+    <ul class="tl">
+      <li class="now">
+        <div class="tl-date">现在 · 2026-12-27</div>
+        <div class="tl-t">回两个词：「用数学 4.4」或「换 ×××」</div>
+        <p class="tl-d">然后每天 15—25 分钟用一次；学完回三句：今天学了哪一节 / 卡在哪 / 工作台有没有帮上。</p>
+      </li>
+      <li>
+        <div class="tl-date">12/30 · 三天结果表</div>
+        <div class="tl-t">看三天里用了几天、第二天有没有变化、还愿不愿打开</div>
+        <p class="tl-d">顺 → 扩；一般 → 修卡点；没成 → 停扩回调查。</p>
+      </li>
+      <li>
+        <div class="tl-date">12/31 · v2.1 定稿</div>
+        <div class="tl-t">评审线一页：留多少、砍多少</div>
+        <p class="tl-d">v2 地图冻结，除非试点给出反例。</p>
+      </li>
+      <li>
+        <div class="tl-date">1/25 · 高一上期末（估算）</div>
+        <div class="tl-t">守土：只扩已打通的回路，不打 800 题、不重构</div>
+        <p class="tl-d">考试日待学校通知；改日期只改阶段包一处。</p>
+      </li>
+      <li>
+        <div class="tl-date">寒假 — 高三 → 高考 700</div>
+        <div class="tl-t">换阶段包，一阶一阶走</div>
+        <p class="tl-d">相持：换寒假 / 学期阶段包，按证据启 v2 其余件；反攻：真题 / 模拟 / 错题闭环。远方是灯塔，行动从这一节开始。</p>
+      </li>
+    </ul>
+
+    <div class="callout" style="margin-top:20px">
+      <b>一句话收束：</b>先把这一节走通，再谈 56 个模块；先把一处日期收成一份，再谈整个阶段包；先让你第二天看到一个变化，再谈 700。<br>
+      <span class="small">本页由“产品评审与改革建议”线出品 · 2026-12-27 · 方案展示，非契约源；未动产品代码、安装版与用户数据；稳定覆盖版未出包，须用户明确口令；不自动部署、不改手机版。</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fnote">守中致通 · 系统总图与产品展望 · 状态块</p>
+    <table class="stable">
+      <tbody>
+        <tr><td>已用编号</td><td>无（评审建议与展望，不占 T 编号）</td></tr>
+        <tr><td>已定粒度</td><td>九节：总图 / 五步三刀 / 系统结构 / 四条链路 / 版本展望 V1–V4 / 工作方式 / 问题清单 / 验收判据 / 现在</td></tr>
+        <tr><td>已用词表</td><td>本体 11 对象、四台机器（定位/调度/巩固/内容工厂）、阶段总线、阶段包、tripwires、reasonCode、写权表、单一主人、入口预算、五格路由、负增长、工位制、五问定工位、能用五步、确认四数、验证 vs 确认、WP-0、三分支</td></tr>
+        <tr><td>已定边界</td><td>在内＝以系统工程为重的愿景总图、版本展望、链路、问题与判据展示；在外＝产品代码、契约改动、出包/安装/部署、各线文件、用户数据、手机版</td></tr>
+        <tr><td>对齐声明</td><td>用户 2026-12-27：以系统工程为重再想，给一个 HTML 把想法、后续几个版本的展望、工作方式与路径链路、问题都展示清楚。仍守：生活容量＞期末学习＞工程支线；AI 首责把工程做出来；稳定覆盖版未出包须用户明确口令；不自动部署、不动安装版与用户数据、不改手机版</td></tr>
+      </tbody>
+    </table>
+    <div class="foot-brand"><span>守中致通 / SHOUZHONG ZHITONG</span><span>2026-12-27 · 产品评审与改革建议线</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var links = [].slice.call(document.querySelectorAll('.subnav a.navlink'));
+  var map = {};
+  links.forEach(function(a){
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) map[id] = a;
+  });
+  if (!('IntersectionObserver' in window)) return;
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      links.forEach(function(a){ a.classList.remove('active'); a.removeAttribute('aria-current'); });
+      var a = map[e.target.id];
+      if (a) { a.classList.add('active'); a.setAttribute('aria-current','true'); }
+    });
+  }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+  Object.keys(map).forEach(function(id){ obs.observe(document.getElementById(id)); });
+})();
+</script>
+</body>
+</html>

@@ -5,7 +5,7 @@
 ## 开工卡（每次会话）
 
 0. 读 `本地AGENTS\上下文入口.md`：一页拿现状、只读三件、别读清单、当前队列。
-1. 读 `本地AGENTS\决策台账.md` 最新 3 条 + `学业工作台\工作台账\未完成.md`（只看 `[开]`/`[半]`）。
+1. 读 `本地AGENTS\工作框架.md`（总框架→子框架→小系统工程卡）、`本地AGENTS\避坑清单.md`、`本地AGENTS\决策台账.md` 最新 3 条 + `学业工作台\工作台账\未完成.md`（只看 `[开]`/`[半]`）。
 2. 读 `本地AGENTS\现在.md`：与它冲突的活推后。**回声确认**：一句话复述「今天做哪件真事、按哪份清单、怎么算做完」，等用户点头；用户已说连续自主执行时按 `现在.md` 直接推进。
    跨平台接手先读 `本地AGENTS\接管协议.md`，在工程根跑 `pwsh -NoProfile -File 本地AGENTS\工具\接管体检.ps1`；状态只认仓库文件，平台私有记忆只当缓存。
 3. **过票**：让明天哪件真事更快或更省力？答不出不做。
@@ -15,6 +15,7 @@
 
 任何结论前先给三行，缺一行不算交付：**目的**（为谁、解决哪件真事）／**判据**（可数、可查、可复核）／**证据**（跑了什么、看到什么数字）。
 方法根是五步三刀（定边界→拆结构→找接口→看反馈→算权衡；目的论／定义论／层级论），全文见 `项目指令.md` §三。逻辑是验收层，不是开场。
+架构与产品类任务再过「学习系统总体设计」：一套本体 · 四台机器 · 一条总线 · 四个面（方案见 `学业工作台\盘点\守中致通-学习系统总体设计与改革方案-v2-20261227.md`、总图见 `学业工作台\盘点\版本预览-20261227\守中致通-系统总图与产品展望.html`）；改动只走五格（阶段包→内容→引擎规则→视图→内核），视图不放规则，自评不计掌握，验证≠确认（能用五步＋周报四数才算确认）。
 
 ## 代码纪律
 
@@ -38,6 +39,7 @@
 - 范围：高中六科（必修、选择性必修、选修）全部在长期涉猎与覆盖范围内，不只做必修一；当前阶段先把必修一／必修上深化完善，沉淀 Skill 与工作流、用数据反馈迭代后再按批次拓展必修二、必修三、必修四、选择性必修与选修。已有非必修一内容与另册保留、后续逐步完善，不删已有积累。湖北武汉新高考全国卷口径。数学阶段范围以人教A版（2019）必修第一册为主，人教B版仅方法补充、不进教材目录/节归属/范围判定；语文必背以 `应用/contracts/curriculum-policy.json` 为单一源（必背考查篇目按统编册次归并，教材同步/课标选修与教材其他篇目单列，数量由数组派生、不写死），改口径须过 `check-policy`。
 - 目的A（提分、做真事）为主；目的B（skill、自动化、开源）是其沉淀，不单独立项；不做讲义、题海；必修一未深化前不抢跑铺非必修一内容。
 - 自产题库整体隔离于 `content/quarantine/quiz/`（1,123 题 + 99 条板块题组）：只作统计参考，不得作为练习、押题、答案依据或推荐，不回流活动区。活动区练习为 `content/quiz/` 真实题库（2026 湖北高考、思想方法导引例题、教材原题；1,327 题，14 分片按需加载；源由 `extract-quiz.mjs` 抽取、`validate-content` 校验、`build-quiz` 投影）。禁止自造题；新增题源须真实、对齐湖北卷口径并过闸门。
+- **桌面版可用性红线（2026-12-24 用户要求）**：正式安装版 `D:\Apps\守中致通` 是只读生产，用户数据 `D:\Data\ShouzhongZhitong` 不得动；施工期间只改 `应用/` 或收件箱，禁止覆盖、重装、改安装目录。全部修改完成并通过构建、28 项闸门与验收包后，且用户明确要求更新时，才允许先备份、退出进程、用 `scripts\build-desktop.ps1` 生成安装包覆盖安装并启动实测；失败恢复旧版。日常使用只认桌面「守中致通」，`启动学业工作台.cmd` 只是开发预览。
 - **上线包硬规则（用户 2026-12-19 强调）**：用户未明确要求「给上线包／出包／重新打包」时，不得生成、重建、重打、替换或交付上线包（含 zip、上线交接及同类发布产物），也不得运行 `build-web.ps1`；只在用户当次明确要求时出包，不得拿「上次要过」「版本收口」当理由。线上部署只在用户明确要求时执行，每周最多一次；手机版只在用户明确要求时处理；不自动部署。
 - `E:\Desktop` 不是输入源；要取料按 `料\知识资产\桌面消化\消化报告.md` 回指取单件，取完记一行。
 
@@ -57,9 +59,9 @@
 工作目录 `E:\高中系统工程\学业工作台\应用`：
 
 ```powershell
-pwsh scripts\build-all.ps1                    # 按 contracts/build-dag.json 重建（14 节点）
+pwsh scripts\build-all.ps1                    # 按 contracts/build-dag.json 重建（16 节点）
 pwsh scripts\build-all.ps1 -VerifyIdempotent  # 构建 + 两次产物哈希比对
-pwsh scripts\check-all.ps1                    # 22 项闸门，末行 FAIL 0 才可交付
+pwsh scripts\check-all.ps1                    # 28 项闸门，末行 FAIL 0 才可交付
 .\scripts\build-web.ps1                       # 仅用户明确要求部署导出包时运行
 ```
 
@@ -72,7 +74,7 @@ pwsh 本地AGENTS\工具\auto-run.ps1 -Mode report   # 看状态与指纹
 
 `料` 更新后重刷考试事实层：在 `学业工作台` 目录运行 `node content\scripts\extract-exam.mjs`。
 
-- 闸门目录唯一源 `contracts\gate-catalog.json`，执行顺序看 `scripts\check-all.ps1`；现行 22 项。红项先修根因，不抬阈值；`check-payload`／`check-budget` 的体积与解析耗时只作性能观察（阈值单一源 `contracts\performance-observation.json`，超观察线报 WARN 不阻断），桌面应用不设网站式字节硬上限。`build-config.ps1` 构建期同步校验 `config/skills.json`/`workflows.json` 与项目 Skill 格式；新增能力先登记 `config/skills.json`，工作流只引用 id。
+- 闸门目录唯一源 `contracts\gate-catalog.json`，执行顺序看 `scripts\check-all.ps1`；现行 28 项。红项先修根因，不抬阈值；`check-payload`／`check-budget` 的体积与解析耗时只作性能观察（阈值单一源 `contracts\performance-observation.json`，超观察线报 WARN 不阻断），桌面应用不设网站式字节硬上限。`build-config.ps1` 构建期同步校验 `config/skills.json`/`workflows.json` 与项目 Skill 格式；新增能力先登记 `config/skills.json`，工作流只引用 id。
 - 生成物不手改：`src/data.js`（约 612 KB）、`data/subview/*`、`data/card-book.js`、`data/quiz-index.js`、`data/quiz/*` 等由 `build-*` 生成；旧 `data/quiz-bank*` 不再生成，自产题隔离不回流。改内容改 `content/`，改口径改 `contracts/`，改考试资料改 `料` 后跑抽取。
 - `check-generated` 校验三份文档版本头：`本地AGENTS/现在.md` 前 24 行、`学业工作台/更新日志.md` 前 24 行、`本地AGENTS/工程现状.md` 前 16 行须含当前版本；改这些文件保留版本号。
 - 启动器：`启动学业工作台.cmd` 唯一桌面入口；`.cmd` 必须 CRLF 无 BOM 纯 ASCII；`.ps1` 必须 UTF8 带 BOM。
@@ -97,12 +99,13 @@ Skill 源 `本地AGENTS\.skills\`；未自动加载时直接读对应 `SKILL.md`
 - 通用教材处理（不属于工作台产品技能，不进自动巡检）：`textbook-symbols`（符号清洗）、`textbook-figures`（教材配图抽取回插）。
 - 规则/内容：`gongkai-hexian`（开工法治三件套）、`project-memory-keeper`、`legislation-drafting`、`study-backfill`、`waibao-dispatch`、`workbench-content`。
 - 五项原则：`principle-practicality / systematic / modularity / integration / engineering`（模块化含小型化，一体化含集成与统一，工程化含可执行单一源；原 `principle-minimalism`、`principle-unification`、`principle-codeification` 均已合并退场）；反馈改哪条先读哪条。
-- 外部平台与资源参考（资源线，非产品技能；原型/说明不参与产品构建）：`platform-library-lookup`、`platform-resource-archivist`、`platform-workbench-blueprint`、`platform-skill-craft`、`resource-preset`；索引与模板在 `数据收集\README.md`、`数据收集\平台资源库\_架构模板库\`、`数据收集\技能库\`（本地平台无关，任意模型直接读）。
+- 外部平台与资源参考（资源线，非产品技能；原型/说明不参与产品构建）：`platform-library-lookup`、`platform-skill-router`、`platform-resource-archivist`、`platform-workbench-blueprint`、`platform-skill-craft`、`resource-preset`；索引与模板在 `数据收集\README.md`、`数据收集\平台资源库\_架构模板库\`、`数据收集\技能库\`（本地平台无关，任意模型直接读）。**找任何技能/工作流/插件先过 `platform-skill-router`**：统一总目录 412 条（项目技能 37／平台技能 263／工作流 18／产品命令 41／插件 27／工作台 26），按中文别名、英文 ID 或 0 选题—6 复盘阶段定位并返回入口；人读版 `本地AGENTS\能力总目录.md`。
 
 ## 仓库与库（GitHub + Obsidian）
 
 - 一个根两工具：`E:\高中系统工程` 同时是 git 工作区与 Obsidian 库；不建第二份副本、不双写。
-- GitHub：`Karl1003/gaozhong-system-engineering`，公开，`main`。提交时机 = 一轮做完 + 22 项闸门 FAIL 0 + 构建通过；提交信息 `M5Dxx：动词短语`，正文写闸门数字；推送 `git -c http.version=HTTP/1.1 push origin main`（失败重试 3–4 次；`index.lock` 等几秒再来，不删锁）。
+- GitHub：`Karl1003/gaozhong-system-engineering`，公开，`main`。提交时机 = 一轮做完 + 28 项闸门 FAIL 0 + 构建通过；提交信息 `M5Dxx：动词短语`，正文写闸门数字；推送 `git -c http.version=HTTP/1.1 push origin main`（失败重试 3–4 次；`index.lock` 等几秒再来，不删锁）。
+- **改动即存档（2026-12-27 用户要求）**：每完成一轮改动，立刻只 `git add` 本轮改动路径并 `git commit`（不 `git add -A`，不代提交他人未提交改动）；提交信息写「改了什么 + 验证结果」；回执带 commit 短哈希。
 - 入库只放源、法、账、文档与脚本；`料/`、`数据收集/`、`归档/`、`网页版/`、`发布/`、`本地工程总集/`、`.app-profile`、`入口/启动日志.txt`、`.obsidian/workspace*.json` 不入库；永不入库密钥/令牌/账号/本机绝对路径（`check-paths` FAIL 清零，白名单写 why）。交付件留证进 `归档\`。
 - Obsidian：库根=项目根；附件 `总档案\附件`；新笔记 `学业工作台\收件箱`；索引排除 `料/数据收集/归档/网页版/发布/本地工程总集/node_modules`；内链用 `[[双链]]`；库配置入库，`workspace*.json` 不入库；目录改名另立迁移。
 - 多工具同步（2026-12-20）：工程根同时挂 GitHub、Obsidian、VS Code（`.vscode/tasks.json`）、CodeBuddy（`CODEBUDDY.md` + `.codebuddy\rules\project.md` 指针）、GitHub Desktop、桌面快捷方式与 Notion 导航索引（只作导航，不作事实源）；只维护一个根，不建第二副本。公开说明只认根 `README.md` 与 `CONTRIBUTING.md`；工具明细见 `本地AGENTS\主线与支线.md`。

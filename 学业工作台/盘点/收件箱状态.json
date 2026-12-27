@@ -19,19 +19,30 @@
     "大件MB": 20
   },
   "summary": {
-    "dirs": 217,
+    "dirs": 233,
     "by_state": {
-      "待验收": 62,
+      "待验收": 67,
       "待并入": 3,
       "已接入": 39,
-      "证据保留": 113,
+      "证据保留": 120,
       "已归档": 0
     },
-    "fails": 0,
+    "fails": 10,
     "warns": 6,
-    "status_raw_kept": 93
+    "status_raw_kept": 94
   },
-  "fails": [],
+  "fails": [
+    "20261227-专项线-FL-S1试卷编目：manifest 缺 title/topic",
+    "20261227-专项线-FL-S1试卷编目：manifest 缺 target",
+    "20261227-专项线-FL-S1试卷编目：status 不在 5 态内（空）",
+    "20261227-专项线-H1-SX44题源修复：manifest 缺 title/topic",
+    "20261227-专项线-H1-SX44题源修复：manifest 缺 target",
+    "20261227-专项线-H1-SX44题源修复：status 不在 5 态内（空）",
+    "20261227-商汤-LAB架构完善包：manifest 缺 title/topic",
+    "20261227-商汤-LAB架构完善包：manifest 缺 target",
+    "20261227-商汤-LAB架构完善包：status 不在 5 态内（candidate-only-not-merged）",
+    "20261227-百度搭子-学习回路复核收口包：缺 manifest.json"
+  ],
   "warns": [
     "20261217-专题化内容架构：体积 34.8 MB > 20 MB",
     "20261217-语文必背古诗文清单：待并入侵期 10 天",
@@ -1733,6 +1744,83 @@
       "flags": []
     },
     {
+      "name": "20261225-Q-期末第22批-RC1收口RC3与H1复核",
+      "status": "证据保留",
+      "title": "验收线·期末第22批（RC-1 收口／RC-3／H1／BA-1 复核）",
+      "target": "app",
+      "date": "2026-12-27",
+      "age_days": 0,
+      "references": null,
+      "mb": null,
+      "flags": []
+    },
+    {
+      "name": "20261225-Q-期末第23批-第三轮收口与桌面更新复核",
+      "status": "证据保留",
+      "title": "验收线·期末第23批（第三轮收口／朗读下掉／桌面更新复核）",
+      "target": "app",
+      "date": "2026-12-27",
+      "age_days": 0,
+      "references": null,
+      "mb": null,
+      "flags": []
+    },
+    {
+      "name": "20261225-Q-期末第24批-红灯关闭与商汤LAB复核",
+      "status": "证据保留",
+      "title": "验收线·期末第24批（红灯关闭复验与商汤 LAB 复核）",
+      "target": "app",
+      "date": "2026-12-27",
+      "age_days": 0,
+      "references": null,
+      "mb": null,
+      "flags": []
+    },
+    {
+      "name": "20261225-Q-期末第25批-H1合入后验收与自更正",
+      "status": "证据保留",
+      "title": "验收线·期末第25批（H1 合入后验收与第 24 批自更正）",
+      "target": "app",
+      "date": "2026-12-27",
+      "age_days": 0,
+      "references": null,
+      "mb": null,
+      "flags": []
+    },
+    {
+      "name": "20261225-Q-期末第26批-BA1合入在途与LAB更正跟踪",
+      "status": "证据保留",
+      "title": "验收线·期末第26批（BA-1 合入在途实测与 LAB 更正跟踪）",
+      "target": "app",
+      "date": "2026-12-27",
+      "age_days": 0,
+      "references": null,
+      "mb": null,
+      "flags": []
+    },
+    {
+      "name": "20261225-Q-期末第27批-BA1合并正式复核",
+      "status": "证据保留",
+      "title": "验收线·期末第27批（BA-1 合并正式复核）",
+      "target": "app",
+      "date": "2026-12-27",
+      "age_days": 0,
+      "references": null,
+      "mb": null,
+      "flags": []
+    },
+    {
+      "name": "20261225-Q-期末第28批-桌面基础6.1复核",
+      "status": "证据保留",
+      "title": "验收线·期末第28批（桌面基础 6.1 与版本收口复核）",
+      "target": "app",
+      "date": "2026-12-27",
+      "age_days": 0,
+      "references": null,
+      "mb": null,
+      "flags": []
+    },
+    {
       "name": "20261225-R01-资源与知识资产基线",
       "status": "证据保留",
       "title": "R-01",
@@ -2402,8 +2490,60 @@
     },
     {
       "name": "20261227-专项线-FL-S1试卷编目",
+      "status": "",
+      "title": "",
+      "target": "",
+      "date": "2026-12-27",
+      "age_days": 0,
+      "references": null,
+      "mb": null,
+      "flags": [
+        "缺title",
+        "缺target",
+        "status非法"
+      ]
+    },
+    {
+      "name": "20261227-专项线-H1-SX44题源修复",
+      "status": "",
+      "title": "",
+      "target": "",
+      "date": "2026-12-27",
+      "age_days": 0,
+      "references": null,
+      "mb": null,
+      "flags": [
+        "缺title",
+        "缺target",
+        "status非法"
+      ]
+    },
+    {
+      "name": "20261227-主线-6.1出包覆盖安装",
       "status": "待验收",
-      "title": "FL-S1 试卷编目（第1批：6 卷包）",
+      "title": "6.1 出包覆盖安装＋确认五步前四步＋托盘图标修复",
+      "target": "app",
+      "date": "2026-12-27",
+      "age_days": 0,
+      "references": null,
+      "mb": null,
+      "flags": []
+    },
+    {
+      "name": "20261227-主线-BA1收口合并",
+      "status": "待验收",
+      "title": "BA-1 学习回路 12 缺陷合并＋阶段包 scope/weeks 数据回填",
+      "target": "app",
+      "date": "2026-12-27",
+      "age_days": 0,
+      "references": null,
+      "mb": null,
+      "flags": []
+    },
+    {
+      "name": "20261227-主线-H1合入",
+      "status": "待验收",
+      "title": "接力清第 23 批红灯＋H1 29 道 SX-4-4 候选合入置 active",
       "target": "app",
       "date": "2026-12-27",
       "age_days": 0,
@@ -2416,6 +2556,17 @@
       "status": "待验收",
       "title": "RC-1 三包收口（EXT-A／B／C 机检＋D1—D6 一页）",
       "target": "doc",
+      "date": "2026-12-27",
+      "age_days": 0,
+      "references": null,
+      "mb": null,
+      "flags": []
+    },
+    {
+      "name": "20261227-主线-RC1收口",
+      "status": "待验收",
+      "title": "RC-1 收口（FL-Q2 结论执行：打回先修、放行合并、D1—D6 默认生效、manifest 归一）",
+      "target": "app",
       "date": "2026-12-27",
       "age_days": 0,
       "references": null,
@@ -2500,6 +2651,44 @@
       "flags": []
     },
     {
+      "name": "20261227-主线-桌面基础6.1",
+      "status": "待验收",
+      "title": "6.1 桌面基础 B1—B5 补全＋版本收口 6.1.0-M5D179",
+      "target": "app",
+      "date": "2026-12-27",
+      "age_days": 0,
+      "references": null,
+      "mb": null,
+      "flags": []
+    },
+    {
+      "name": "20261227-主线-第三轮收口",
+      "status": "待验收",
+      "title": "第三轮收口（RC-1／B 版口径改造／朗读下掉／BA-1 独立复核／RC-5 前置复查不出包）",
+      "target": "app",
+      "date": "2026-12-27",
+      "age_days": 0,
+      "references": null,
+      "mb": null,
+      "flags": []
+    },
+    {
+      "name": "20261227-商汤-LAB架构完善包",
+      "status": "",
+      "title": "",
+      "target": "",
+      "date": "2026-12-27",
+      "age_days": 0,
+      "references": null,
+      "mb": null,
+      "flags": [
+        "缺title",
+        "缺target",
+        "status非法"
+      ],
+      "status_raw": "candidate-only-not-merged"
+    },
+    {
       "name": "20261227-百度搭子-学习回路与作战台",
       "status": "待验收",
       "title": "EXT-B 学习回路与作战台",
@@ -2509,6 +2698,19 @@
       "references": null,
       "mb": null,
       "flags": []
+    },
+    {
+      "name": "20261227-百度搭子-学习回路复核收口包",
+      "status": "",
+      "title": "",
+      "target": "",
+      "date": "",
+      "age_days": null,
+      "references": null,
+      "mb": null,
+      "flags": [
+        "无manifest"
+      ]
     },
     {
       "name": "20261227-百度搭子-本体内容与数据",

@@ -46,13 +46,13 @@
     },
     {
       "path": "candidates/sx44-candidates.jsonl",
-      "bytes": 54796,
-      "sha256": "0859e0c952449d0031ca81e9418aaa7984e638ffd4309708c6dfe0ebc1e48cad"
+      "bytes": 55068,
+      "sha256": "3d4283e17b8c7ba5f8fda74ede34ae9883edf1d122dc497ccfa39d740cd01329"
     },
     {
       "path": "README-交付说明.md",
-      "bytes": 8400,
-      "sha256": "4484304570d0f6c968c5b0b6ddb256b8f776573ee1e333ee8b2f4166bae938bb"
+      "bytes": 8785,
+      "sha256": "f6f43d3ba18c8a1df59f28e78f8bd03711b98dc7aca54495bd3da36021359065"
     },
     {
       "path": "receipts/check-report.json",
@@ -71,8 +71,8 @@
     },
     {
       "path": "scripts/add_unit_map.py",
-      "bytes": 4497,
-      "sha256": "a1a66c12322c67ea0db1514c566fb86589c67d995795c9a799af3a5a7574e0ad"
+      "bytes": 4766,
+      "sha256": "f2fdc952c57a922738f2f9f3f969850afea29dab4fe187a594064b7dc2a84b17"
     },
     {
       "path": "scripts/check_candidates.py",
@@ -92,9 +92,12 @@
   ],
   "unitMap": {
     "candidates": 29,
-    "mapped": 26,
-    "pending": 3,
-    "rule": "B版题按知识点挂A版4.4节；A版小节标题文本层CID乱码，按节号+正文实读归属",
+    "mapped": 28,
+    "pending": 1,
+    "pendingIds": [
+      "TEXTBOOK-B-SX-422"
+    ],
+    "rule": "B版题按知识点挂A版节；A版小节标题文本层CID乱码，按节号+正文实读归属；奇偶性锚3.2.2",
     "aVersionPagesFilled": 5,
     "script": "scripts/add_unit_map.py"
   }

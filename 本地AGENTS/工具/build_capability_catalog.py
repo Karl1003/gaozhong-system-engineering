@@ -37,6 +37,7 @@ PROJECT_NAMES = {
     "principle-practicality": ("五项原则·实用性", "省力、真实使用、闭环"),
     "principle-systematic": ("五项原则·体系化", "层级、接口、验证矩阵、ADR"),
     "project-memory-keeper": ("项目记忆保管", "记住、规则、决策台账"),
+    "prompt-engineering": ("提示词工程", "提示词、写提示词、给提示词、派单、怎么发"),
     "resource-preset": ("外部资源接入预设", "资源入库、接入改造"),
     "skill-packager": ("技能校验打包", "打包技能、技能校验"),
     "study-backfill": ("学习补录", "记一下、错题、速记"),

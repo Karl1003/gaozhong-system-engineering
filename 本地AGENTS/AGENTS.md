@@ -100,9 +100,9 @@ Skill 源 `本地AGENTS\.skills\`；未自动加载时直接读对应 `SKILL.md`
 - 操作入口：`gaozhong-system-workbench`（开发/构建/排障/目录定位）、`workbench-fx`（外观动效，带 `check-fx.mjs`）、`workbench-bridge`（桥接）、`workbench-usability`（页面实用性/人性化契约，带 `check-usability.mjs`，改任何页面或操作前先读）、`workbench-evolve`（复盘、扫描提案、受控变更与回滚）。
 - 工程自动化：`engineering-playbook`（工程经验与交付手册）、`workflow-automation`（能力注册表、工作流与条件自动运行；先看「技能与工作流选择表」）、`skill-packager`（项目 Skill 校验、分包打包到 `发布/技能包/`）、`workspace-upkeep`（清理废料、归档旧件、压缩上下文、更新现状）、`topic-build`（内容线专题生产）。
 - 通用教材处理（不属于工作台产品技能，不进自动巡检）：`textbook-symbols`（符号清洗）、`textbook-figures`（教材配图抽取回插）。
-- 规则/内容：`gongkai-hexian`（开工法治三件套）、`project-memory-keeper`、`legislation-drafting`、`study-backfill`、`waibao-dispatch`、`workbench-content`。
+- 规则/内容：`gongkai-hexian`（开工法治三件套）、`project-memory-keeper`、`legislation-drafting`、`study-backfill`、`prompt-engineering`（提示词给什么、怎么给；用户要提示词/派单/写任务书先读）、`waibao-dispatch`、`workbench-content`。
 - 五项原则：`principle-practicality / systematic / modularity / integration / engineering`（模块化含小型化，一体化含集成与统一，工程化含可执行单一源；原 `principle-minimalism`、`principle-unification`、`principle-codeification` 均已合并退场）；反馈改哪条先读哪条。
-- 外部平台与资源参考（资源线，非产品技能；原型/说明不参与产品构建）：`platform-library-lookup`、`platform-skill-router`、`platform-resource-archivist`、`platform-workbench-blueprint`、`platform-skill-craft`、`resource-preset`；索引与模板在 `数据收集\README.md`、`数据收集\平台资源库\_架构模板库\`、`数据收集\技能库\`（本地平台无关，任意模型直接读）。**找任何技能/工作流/插件先过 `platform-skill-router`**：统一总目录 412 条（项目技能 37／平台技能 263／工作流 18／产品命令 41／插件 27／工作台 26），按中文别名、英文 ID 或 0 选题—6 复盘阶段定位并返回入口；人读版 `本地AGENTS\能力总目录.md`。
+- 外部平台与资源参考（资源线，非产品技能；原型/说明不参与产品构建）：`platform-library-lookup`、`platform-skill-router`、`platform-resource-archivist`、`platform-workbench-blueprint`、`platform-skill-craft`、`resource-preset`；索引与模板在 `数据收集\README.md`、`数据收集\平台资源库\_架构模板库\`、`数据收集\技能库\`（本地平台无关，任意模型直接读）。**找任何技能/工作流/插件先过 `platform-skill-router`**：统一总目录 414 条（项目技能 39／平台技能 263／工作流 18／产品命令 41／插件 27／工作台 26），按中文别名、英文 ID 或 0 选题—6 复盘阶段定位并返回入口；人读版 `本地AGENTS\能力总目录.md`。
 
 ## 仓库与库（GitHub + Obsidian）
 

@@ -2,28 +2,29 @@
   "package": "20261227-专项线-FL-S1试卷编目",
   "line": "专项线（商汤小浣熊）",
   "date": "2026-12-27",
-  "task": "FL-S1 照 EXT-C 交接包批量编目高一上期末替代卷（第1—3批＋语文组收口）",
+  "task": "FL-S1 批量编目高一上期末替代卷（第1—4批）",
   "corpus": {
     "pdfFiles": 32,
     "pages": 226,
     "paperPacks": 25
   },
   "batches": {
-    "total": 9,
-    "pass": 8,
+    "total": 10,
+    "pass": 9,
     "blocked": 1,
-    "items": 191,
-    "scoreTotal": 1050
+    "items": 258,
+    "scoreTotal": 1200.0
   },
   "global": {
     "paperPacks": 25,
-    "done": 9,
+    "done": 10,
     "sampleByExtC": 1,
-    "blockedRemaining": 15,
+    "blockedRemaining": 14,
     "blockedReasons": {
       "cid_garbled_yw": 3,
       "no_answer_yw": 2,
-      "english_audio": 3,
+      "no_answer_yy": 1,
+      "english_feasible": 1,
       "math_no_answer": 3,
       "math_handwriting": 2,
       "physics_missing_page": 1,
@@ -33,18 +34,18 @@
   "files": [
     {
       "path": "README-交付说明.md",
-      "bytes": 11441,
-      "sha256": "5c0b280da019fc13e3418f6125bb51e7ef2b6665fe438aed497ecd1da6ffb790"
+      "bytes": 12891,
+      "sha256": "258f096b53eff78b978e9f14219b625a17e11e036ce21578b2991a835a93f0b6"
     },
     {
       "path": "flash-batches/feedback.jsonl",
-      "bytes": 12395,
-      "sha256": "94243efb87ad55860edf076084303a56ecd2be14ed7a060b005feafff5ba8e85"
+      "bytes": 13786,
+      "sha256": "a237b493e434234a17d8df1c3570f246360ab57aaa003a3ee00bdc9e716a4600"
     },
     {
       "path": "flash-batches/index.jsonl",
-      "bytes": 4118,
-      "sha256": "1380ea1eda4ccdc7a105a942a538c7e91d03da2dff91e61ab2f6f45f4c240219"
+      "bytes": 4593,
+      "sha256": "7b1b55cfc4546a486c665b998619201348e279668ed1a351266ad911445b670e"
     },
     {
       "path": "flash-batches/wh111-g1s-2022-2023-ja-hx/issues.jsonl",
@@ -227,6 +228,26 @@
       "sha256": "affe8ccb00410f357adfd2542c58daaf7f231587e578b3c03452375f3aa2a639"
     },
     {
+      "path": "flash-batches/wh111-g1s-2024-2025-lx-yy/issues.jsonl",
+      "bytes": 746,
+      "sha256": "e276e898d14bc7aac65a9dbc5b9b7c59d72f268a0f98e704014e953920f50421"
+    },
+    {
+      "path": "flash-batches/wh111-g1s-2024-2025-lx-yy/items.jsonl",
+      "bytes": 34709,
+      "sha256": "bf426faf9a1795ebee6ba28fc62459e0abf82e52cc08203d733202d4bc8c569c"
+    },
+    {
+      "path": "flash-batches/wh111-g1s-2024-2025-lx-yy/paper.json",
+      "bytes": 4979,
+      "sha256": "f714173d052bd0ad09fa0f942db114fbcf9e528baec6ca8ac9f2486646a64547"
+    },
+    {
+      "path": "flash-batches/wh111-g1s-2024-2025-lx-yy/run.json",
+      "bytes": 1924,
+      "sha256": "3f903ae015e6bb76ef5cbaa50609604959609ee4466c07fbf2bcaf0f83eafe9c"
+    },
+    {
       "path": "flash-batches/_specs/wh111-g1s-2022-2023-ja-hx.json",
       "bytes": 9450,
       "sha256": "810a3962e7928f230c636ed982eb17735dcf59d2171bed8b8357c021c9c303cc"
@@ -270,6 +291,16 @@
       "path": "flash-batches/_specs/wh111-g1s-2024-2025-lx-yw.json",
       "bytes": 20945,
       "sha256": "4c6c9e084b29f2ac2374c971dac2ed778945a83ffccb18dccbb513ff171c4f04"
+    },
+    {
+      "path": "flash-batches/_specs/wh111-g1s-2024-2025-lx-yy.json",
+      "bytes": 33380,
+      "sha256": "b90aaffaf7019cb095d0a7d1060bf3013d80ee8d4d4857735731f6597572bc11"
+    },
+    {
+      "path": "scripts/gen_spec_yy_lx2024.py",
+      "bytes": 7791,
+      "sha256": "b48c177bd82dbb712eee6fefb3d5e0946c417b5f6e3e85dc1ddfbccfba6b14d2"
     },
     {
       "path": "scripts/make_batch.py",

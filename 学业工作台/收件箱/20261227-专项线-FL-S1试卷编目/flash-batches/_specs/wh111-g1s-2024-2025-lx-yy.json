@@ -1,0 +1,1393 @@
+{
+  "paperId": "wh111-g1s-2024-2025-lx-yy",
+  "title": "武汉市部分重点中学2024—2025学年度上学期期末联考高一英语试卷",
+  "subjectCode": "YY",
+  "academicYear": "2024-2025",
+  "region": "武汉市（部分重点中学联考）",
+  "source": {
+    "site": "武汉教育资源网（wh111.com）",
+    "pageUrl": "https://www.wh111.com/yingyu/jingxuanshiti/gaozhongyingyu/gaoyiyingyuqimo/2025-01-17/77800.html",
+    "rightsNote": "本地个人学习编目；可下载≠可再发布，公开传播与再授权范围待核",
+    "files": [
+      {
+        "role": "questions",
+        "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/英语/2024-2025_武汉六校_英语_试题.pdf"
+      },
+      {
+        "role": "answers",
+        "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/英语/2024-2025_武汉六校_英语_答案.pdf"
+      }
+    ]
+  },
+  "exam": {
+    "date": "2025-01-16",
+    "dateStatus": "seen",
+    "durationMin": 120,
+    "durationStatus": "seen",
+    "totalScore": 150,
+    "scoreBasis": "卷面第1页「本试卷共10页，满分150分。考试用时120分钟」；听力30＋阅读50＋语言运用30＋写作40＝150",
+    "timeText": "考试时间：2025年1月16日下午14:00—16:00"
+  },
+  "pages": {
+    "questionPages": [
+      1,
+      10
+    ],
+    "answerPages": [
+      11,
+      15
+    ],
+    "pageLabel": "高一英语试卷 第N页(共10页)；参考答案 第N页(共5页)",
+    "pageNumberBasis": "combined_index_two_files（试题PDF第1—10页记1—10，答案PDF第1—5页记11—15）"
+  },
+  "structure": [
+    {
+      "section": "第一部分（一）",
+      "kind": "single_choice",
+      "questionNos": [
+        1,
+        5
+      ],
+      "scoreEach": 1.5,
+      "subtotal": 7.5,
+      "basis": "卷面第1页（第一节 5小题 每小题1.5分）"
+    },
+    {
+      "section": "第一部分（二）",
+      "kind": "single_choice",
+      "questionNos": [
+        6,
+        20
+      ],
+      "scoreEach": 1.5,
+      "subtotal": 22.5,
+      "basis": "卷面第1—2页（第二节 15小题 每小题1.5分）"
+    },
+    {
+      "section": "第二部分（一）",
+      "kind": "single_choice",
+      "questionNos": [
+        21,
+        35
+      ],
+      "scoreEach": 2.5,
+      "subtotal": 37.5,
+      "basis": "卷面第3—6页（第一节 15小题 每小题2.5分）"
+    },
+    {
+      "section": "第二部分（二）",
+      "kind": "single_choice",
+      "questionNos": [
+        36,
+        40
+      ],
+      "scoreEach": 2.5,
+      "subtotal": 12.5,
+      "basis": "卷面第7页（第二节 5小题 每小题2.5分）"
+    },
+    {
+      "section": "第三部分（一）",
+      "kind": "single_choice",
+      "questionNos": [
+        41,
+        55
+      ],
+      "scoreEach": 1,
+      "subtotal": 15,
+      "basis": "卷面第8页（第一节 15小题 每小题1分）"
+    },
+    {
+      "section": "第三部分（二）",
+      "kind": "fill_blank",
+      "questionNos": [
+        56,
+        65
+      ],
+      "scoreEach": 1.5,
+      "subtotal": 15,
+      "basis": "卷面第9页（第二节 10小题 每小题1.5分）"
+    },
+    {
+      "section": "第四部分（一）",
+      "kind": "solution",
+      "questionNos": [
+        66,
+        66
+      ],
+      "subtotal": 15,
+      "basis": "卷面第9页（应用文 满分15分）"
+    },
+    {
+      "section": "第四部分（二）",
+      "kind": "solution",
+      "questionNos": [
+        67,
+        67
+      ],
+      "subtotal": 25,
+      "basis": "卷面第10页（读后续写 满分25分）"
+    }
+  ],
+  "method": "local_render_visual_catalog_v1",
+  "catalogStatus": "visual_indexed",
+  "catalogNotes": "试题 10 页为扫描页（文本层 117 字符/页），本机 PyMuPDF 100dpi 渲染后逐页核对部分与题号分布；答案 5 页有文字层，答案值取自文本层；听力 20 题有答案但无音频、题干未转写，已显式记录；未做 OCR、未联网。",
+  "textLayerPages": [
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "localRenderedPages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "issues": [
+    {
+      "code": "audio_material_missing",
+      "pdfPage": 1,
+      "questionNo": null,
+      "detail": "听力 20 题（1—20）题干为音频材料，本目录无音频文件，题干未转写；答案来自答案页 1—20 答案行，不能据此判断「已听懂」",
+      "severity": "medium"
+    },
+    {
+      "code": "writing_answer_is_model",
+      "pdfPage": 13,
+      "questionNo": 66,
+      "detail": "66/67 答案页给的是 Possible version 范文，不是评分细则；本批只记范文指针与要点，未代写",
+      "severity": "low"
+    }
+  ],
+  "items": [
+    {
+      "questionNo": 1,
+      "pdfPage": 1,
+      "kind": "single_choice",
+      "score": 1.5,
+      "locator": "题1",
+      "topicTags": [
+        "听力理解",
+        "短对话"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "C",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      },
+      "issues": [
+        {
+          "code": "audio_material_missing",
+          "pdfPage": 1,
+          "detail": "听力题干为音频材料，本 PDF 无音频、题干未转写；答案取自答案页 1—20 答案行",
+          "severity": "medium"
+        }
+      ]
+    },
+    {
+      "questionNo": 2,
+      "pdfPage": 1,
+      "kind": "single_choice",
+      "score": 1.5,
+      "locator": "题2",
+      "topicTags": [
+        "听力理解",
+        "短对话"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "A",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 3,
+      "pdfPage": 1,
+      "kind": "single_choice",
+      "score": 1.5,
+      "locator": "题3",
+      "topicTags": [
+        "听力理解",
+        "短对话"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "B",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 4,
+      "pdfPage": 1,
+      "kind": "single_choice",
+      "score": 1.5,
+      "locator": "题4",
+      "topicTags": [
+        "听力理解",
+        "短对话"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "B",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 5,
+      "pdfPage": 1,
+      "kind": "single_choice",
+      "score": 1.5,
+      "locator": "题5",
+      "topicTags": [
+        "听力理解",
+        "短对话"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "C",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 6,
+      "pdfPage": 1,
+      "kind": "single_choice",
+      "score": 1.5,
+      "locator": "题6",
+      "topicTags": [
+        "听力理解",
+        "长对话或独白"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "A",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 7,
+      "pdfPage": 2,
+      "kind": "single_choice",
+      "score": 1.5,
+      "locator": "题7",
+      "topicTags": [
+        "听力理解",
+        "长对话或独白"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "A",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 8,
+      "pdfPage": 2,
+      "kind": "single_choice",
+      "score": 1.5,
+      "locator": "题8",
+      "topicTags": [
+        "听力理解",
+        "长对话或独白"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "B",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 9,
+      "pdfPage": 2,
+      "kind": "single_choice",
+      "score": 1.5,
+      "locator": "题9",
+      "topicTags": [
+        "听力理解",
+        "长对话或独白"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "C",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 10,
+      "pdfPage": 2,
+      "kind": "single_choice",
+      "score": 1.5,
+      "locator": "题10",
+      "topicTags": [
+        "听力理解",
+        "长对话或独白"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "C",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 11,
+      "pdfPage": 2,
+      "kind": "single_choice",
+      "score": 1.5,
+      "locator": "题11",
+      "topicTags": [
+        "听力理解",
+        "长对话或独白"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "A",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 12,
+      "pdfPage": 2,
+      "kind": "single_choice",
+      "score": 1.5,
+      "locator": "题12",
+      "topicTags": [
+        "听力理解",
+        "长对话或独白"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "B",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 13,
+      "pdfPage": 2,
+      "kind": "single_choice",
+      "score": 1.5,
+      "locator": "题13",
+      "topicTags": [
+        "听力理解",
+        "长对话或独白"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "A",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 14,
+      "pdfPage": 2,
+      "kind": "single_choice",
+      "score": 1.5,
+      "locator": "题14",
+      "topicTags": [
+        "听力理解",
+        "长对话或独白"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "A",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 15,
+      "pdfPage": 2,
+      "kind": "single_choice",
+      "score": 1.5,
+      "locator": "题15",
+      "topicTags": [
+        "听力理解",
+        "长对话或独白"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "B",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 16,
+      "pdfPage": 2,
+      "kind": "single_choice",
+      "score": 1.5,
+      "locator": "题16",
+      "topicTags": [
+        "听力理解",
+        "长对话或独白"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "C",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 17,
+      "pdfPage": 2,
+      "kind": "single_choice",
+      "score": 1.5,
+      "locator": "题17",
+      "topicTags": [
+        "听力理解",
+        "长对话或独白"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "A",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 18,
+      "pdfPage": 2,
+      "kind": "single_choice",
+      "score": 1.5,
+      "locator": "题18",
+      "topicTags": [
+        "听力理解",
+        "长对话或独白"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "C",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 19,
+      "pdfPage": 2,
+      "kind": "single_choice",
+      "score": 1.5,
+      "locator": "题19",
+      "topicTags": [
+        "听力理解",
+        "长对话或独白"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "B",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 20,
+      "pdfPage": 2,
+      "kind": "single_choice",
+      "score": 1.5,
+      "locator": "题20",
+      "topicTags": [
+        "听力理解",
+        "长对话或独白"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "C",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 21,
+      "pdfPage": 3,
+      "kind": "single_choice",
+      "score": 2.5,
+      "locator": "题21",
+      "topicTags": [
+        "阅读理解",
+        "A篇"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "B",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 22,
+      "pdfPage": 3,
+      "kind": "single_choice",
+      "score": 2.5,
+      "locator": "题22",
+      "topicTags": [
+        "阅读理解",
+        "A篇"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "A",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 23,
+      "pdfPage": 3,
+      "kind": "single_choice",
+      "score": 2.5,
+      "locator": "题23",
+      "topicTags": [
+        "阅读理解",
+        "A篇"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "C",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 24,
+      "pdfPage": 4,
+      "kind": "single_choice",
+      "score": 2.5,
+      "locator": "题24",
+      "topicTags": [
+        "阅读理解",
+        "B篇"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "B",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 25,
+      "pdfPage": 4,
+      "kind": "single_choice",
+      "score": 2.5,
+      "locator": "题25",
+      "topicTags": [
+        "阅读理解",
+        "B篇"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "B",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 26,
+      "pdfPage": 4,
+      "kind": "single_choice",
+      "score": 2.5,
+      "locator": "题26",
+      "topicTags": [
+        "阅读理解",
+        "B篇"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "C",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 27,
+      "pdfPage": 4,
+      "kind": "single_choice",
+      "score": 2.5,
+      "locator": "题27",
+      "topicTags": [
+        "阅读理解",
+        "B篇"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "D",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 28,
+      "pdfPage": 5,
+      "kind": "single_choice",
+      "score": 2.5,
+      "locator": "题28",
+      "topicTags": [
+        "阅读理解",
+        "C篇"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "C",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 29,
+      "pdfPage": 5,
+      "kind": "single_choice",
+      "score": 2.5,
+      "locator": "题29",
+      "topicTags": [
+        "阅读理解",
+        "C篇"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "A",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 30,
+      "pdfPage": 5,
+      "kind": "single_choice",
+      "score": 2.5,
+      "locator": "题30",
+      "topicTags": [
+        "阅读理解",
+        "C篇"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "D",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 31,
+      "pdfPage": 5,
+      "kind": "single_choice",
+      "score": 2.5,
+      "locator": "题31",
+      "topicTags": [
+        "阅读理解",
+        "C篇"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "B",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 32,
+      "pdfPage": 6,
+      "kind": "single_choice",
+      "score": 2.5,
+      "locator": "题32",
+      "topicTags": [
+        "阅读理解",
+        "D篇"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "A",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 33,
+      "pdfPage": 6,
+      "kind": "single_choice",
+      "score": 2.5,
+      "locator": "题33",
+      "topicTags": [
+        "阅读理解",
+        "D篇"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "D",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 34,
+      "pdfPage": 6,
+      "kind": "single_choice",
+      "score": 2.5,
+      "locator": "题34",
+      "topicTags": [
+        "阅读理解",
+        "D篇"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "B",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 35,
+      "pdfPage": 6,
+      "kind": "single_choice",
+      "score": 2.5,
+      "locator": "题35",
+      "topicTags": [
+        "阅读理解",
+        "D篇"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "C",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 36,
+      "pdfPage": 7,
+      "kind": "single_choice",
+      "score": 2.5,
+      "locator": "题36",
+      "topicTags": [
+        "七选五",
+        "语篇衔接"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "C",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 37,
+      "pdfPage": 7,
+      "kind": "single_choice",
+      "score": 2.5,
+      "locator": "题37",
+      "topicTags": [
+        "七选五",
+        "语篇衔接"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "A",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 38,
+      "pdfPage": 7,
+      "kind": "single_choice",
+      "score": 2.5,
+      "locator": "题38",
+      "topicTags": [
+        "七选五",
+        "语篇衔接"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "B",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 39,
+      "pdfPage": 7,
+      "kind": "single_choice",
+      "score": 2.5,
+      "locator": "题39",
+      "topicTags": [
+        "七选五",
+        "语篇衔接"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "F",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 40,
+      "pdfPage": 7,
+      "kind": "single_choice",
+      "score": 2.5,
+      "locator": "题40",
+      "topicTags": [
+        "七选五",
+        "语篇衔接"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "E",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 41,
+      "pdfPage": 8,
+      "kind": "single_choice",
+      "score": 1.0,
+      "locator": "题41",
+      "topicTags": [
+        "完形填空",
+        "词汇辨析"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "B",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 42,
+      "pdfPage": 8,
+      "kind": "single_choice",
+      "score": 1.0,
+      "locator": "题42",
+      "topicTags": [
+        "完形填空",
+        "词汇辨析"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "A",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 43,
+      "pdfPage": 8,
+      "kind": "single_choice",
+      "score": 1.0,
+      "locator": "题43",
+      "topicTags": [
+        "完形填空",
+        "词汇辨析"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "C",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 44,
+      "pdfPage": 8,
+      "kind": "single_choice",
+      "score": 1.0,
+      "locator": "题44",
+      "topicTags": [
+        "完形填空",
+        "词汇辨析"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "C",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 45,
+      "pdfPage": 8,
+      "kind": "single_choice",
+      "score": 1.0,
+      "locator": "题45",
+      "topicTags": [
+        "完形填空",
+        "词汇辨析"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "C",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 46,
+      "pdfPage": 8,
+      "kind": "single_choice",
+      "score": 1.0,
+      "locator": "题46",
+      "topicTags": [
+        "完形填空",
+        "词汇辨析"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "A",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 47,
+      "pdfPage": 8,
+      "kind": "single_choice",
+      "score": 1.0,
+      "locator": "题47",
+      "topicTags": [
+        "完形填空",
+        "词汇辨析"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "A",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 48,
+      "pdfPage": 8,
+      "kind": "single_choice",
+      "score": 1.0,
+      "locator": "题48",
+      "topicTags": [
+        "完形填空",
+        "词汇辨析"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "B",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 49,
+      "pdfPage": 8,
+      "kind": "single_choice",
+      "score": 1.0,
+      "locator": "题49",
+      "topicTags": [
+        "完形填空",
+        "词汇辨析"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "B",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 50,
+      "pdfPage": 8,
+      "kind": "single_choice",
+      "score": 1.0,
+      "locator": "题50",
+      "topicTags": [
+        "完形填空",
+        "词汇辨析"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "D",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 51,
+      "pdfPage": 8,
+      "kind": "single_choice",
+      "score": 1.0,
+      "locator": "题51",
+      "topicTags": [
+        "完形填空",
+        "词汇辨析"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "D",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 52,
+      "pdfPage": 8,
+      "kind": "single_choice",
+      "score": 1.0,
+      "locator": "题52",
+      "topicTags": [
+        "完形填空",
+        "词汇辨析"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "D",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 53,
+      "pdfPage": 8,
+      "kind": "single_choice",
+      "score": 1.0,
+      "locator": "题53",
+      "topicTags": [
+        "完形填空",
+        "词汇辨析"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "A",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 54,
+      "pdfPage": 8,
+      "kind": "single_choice",
+      "score": 1.0,
+      "locator": "题54",
+      "topicTags": [
+        "完形填空",
+        "词汇辨析"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "B",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 55,
+      "pdfPage": 8,
+      "kind": "single_choice",
+      "score": 1.0,
+      "locator": "题55",
+      "topicTags": [
+        "完形填空",
+        "词汇辨析"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "C",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 56,
+      "pdfPage": 9,
+      "kind": "fill_blank",
+      "score": 1.5,
+      "locator": "题56",
+      "topicTags": [
+        "语法填空",
+        "词形变化"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "a",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 57,
+      "pdfPage": 9,
+      "kind": "fill_blank",
+      "score": 1.5,
+      "locator": "题57",
+      "topicTags": [
+        "语法填空",
+        "词形变化"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "dates",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 58,
+      "pdfPage": 9,
+      "kind": "fill_blank",
+      "score": 1.5,
+      "locator": "题58",
+      "topicTags": [
+        "语法填空",
+        "词形变化"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "specifically",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 59,
+      "pdfPage": 9,
+      "kind": "fill_blank",
+      "score": 1.5,
+      "locator": "题59",
+      "topicTags": [
+        "语法填空",
+        "词形变化"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "based",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 60,
+      "pdfPage": 9,
+      "kind": "fill_blank",
+      "score": 1.5,
+      "locator": "题60",
+      "topicTags": [
+        "语法填空",
+        "词形变化"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "increasing",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 61,
+      "pdfPage": 9,
+      "kind": "fill_blank",
+      "score": 1.5,
+      "locator": "题61",
+      "topicTags": [
+        "语法填空",
+        "词形变化"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "Despite",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 62,
+      "pdfPage": 9,
+      "kind": "fill_blank",
+      "score": 1.5,
+      "locator": "题62",
+      "topicTags": [
+        "语法填空",
+        "词形变化"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "but",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 63,
+      "pdfPage": 9,
+      "kind": "fill_blank",
+      "score": 1.5,
+      "locator": "题63",
+      "topicTags": [
+        "语法填空",
+        "词形变化"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "requirements",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 64,
+      "pdfPage": 9,
+      "kind": "fill_blank",
+      "score": 1.5,
+      "locator": "题64",
+      "topicTags": [
+        "语法填空",
+        "词形变化"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "allowing",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 65,
+      "pdfPage": 9,
+      "kind": "fill_blank",
+      "score": 1.5,
+      "locator": "题65",
+      "topicTags": [
+        "语法填空",
+        "词形变化"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "which",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      }
+    },
+    {
+      "questionNo": 66,
+      "pdfPage": 9,
+      "kind": "solution",
+      "score": 15,
+      "locator": "题66",
+      "topicTags": [
+        "写作",
+        "应用文",
+        "演讲稿"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "参考范文见答案页 Possible version（Dear fellow students,…），要点：①保护文化遗产的意义；②如何保护文化遗产的建议；词数 80 左右。",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      },
+      "subparts": [
+        "演讲稿"
+      ]
+    },
+    {
+      "questionNo": 67,
+      "pdfPage": 10,
+      "kind": "solution",
+      "score": 25,
+      "locator": "题67",
+      "topicTags": [
+        "写作",
+        "读后续写"
+      ],
+      "stemStatus": "not_transcribed",
+      "answer": {
+        "value": "参考范文见答案页；两段开头语为「Mike raised his head and found the other runners running at full speed.」「Full of happiness, Mike went home hurriedly.」，续写词数 150 左右。",
+        "pdfPage": 11,
+        "basis": "embedded_reference",
+        "independentReview": false
+      },
+      "subparts": [
+        "Paragraph 1",
+        "Paragraph 2"
+      ]
+    }
+  ]
+}

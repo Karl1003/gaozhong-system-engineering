@@ -87,8 +87,10 @@ def main():
             fail(bid in banks[fname], "%s 不在题库 %s 中" % (i, fname))
         # 小问条数
         parts = it.get("answerParts") or []
+        stems = re.findall(r"（[1-9]）", it["stem"])
+        fail(len(stems) < 2 or bool(parts),
+             "%s 题面有 %d 个小问但缺 answerParts" % (i, len(stems)))
         if parts:
-            stems = re.findall(r"（[1-9]）", it["stem"])
             fail(len(parts) == len(stems),
                  "%s answerParts=%d 与题面小问 %d 不一致" % (i, len(parts), len(stems)))
 

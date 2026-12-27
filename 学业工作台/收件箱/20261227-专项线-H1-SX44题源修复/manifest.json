@@ -50,8 +50,8 @@
     },
     {
       "path": "candidates/sx44-candidates.jsonl",
-      "bytes": 63736,
-      "sha256": "748540e086650a008d08f768ade93b476b1ed334d6bab476d83cfb956516fa5e"
+      "bytes": 64248,
+      "sha256": "a33535a954666fcce43c4d74fab265f4e5f8c0f6a15eb9311a4db1466baee832"
     },
     {
       "path": "holds/drafts.jsonl",
@@ -64,9 +64,24 @@
       "sha256": "68ea9853395adb3cc23d1a1e7cc8883972f364be6f52b0eae689e462ca0cf6c0"
     },
     {
+      "path": "qa-spotcheck/A版-p147.png",
+      "bytes": 376301,
+      "sha256": "a15eee11e8a3d2a7f4e4cab66009c467ced9556a7aa0249833c00024001b7382"
+    },
+    {
+      "path": "qa-spotcheck/B版-p24.png",
+      "bytes": 269754,
+      "sha256": "41e33a37aa36d841c36076f927f57cb131947ecc98f9c5213d0b60eee74c01c7"
+    },
+    {
       "path": "qa-spotcheck/B版-p28.png",
       "bytes": 280884,
       "sha256": "9696be1701d3d8aba664fbecd96eeaf10ab9be4a9355902eec5ae80e448d89fc"
+    },
+    {
+      "path": "qa-spotcheck/B版-p29.png",
+      "bytes": 258349,
+      "sha256": "a281cd518c534d8baad1da0b1ad0ef1d32cdac7c3c3b869b96b63def635d1b43"
     },
     {
       "path": "qa-spotcheck/B版-p30.png",
@@ -80,13 +95,13 @@
     },
     {
       "path": "qa-spotcheck/抽检清单.md",
-      "bytes": 2699,
-      "sha256": "a97b1a391a5fb08dee78d899467c8c533fa958cf6b424e6f0af0afd4d27c056a"
+      "bytes": 3528,
+      "sha256": "5664facebf6b17cd4bb5ef9b9ced788397245c1780401338d0b583932184292f"
     },
     {
       "path": "README-交付说明.md",
-      "bytes": 15770,
-      "sha256": "cbc3543ae1548db9b6e2b9d9ba91ebe4b5b531704e7782d64b97eb609e897058"
+      "bytes": 16546,
+      "sha256": "63c101272299b4765fe1c717aa4008396611ffe2f09586231c868e851468e43e"
     },
     {
       "path": "receipts/check-report.json",
@@ -120,8 +135,13 @@
     },
     {
       "path": "scripts/check_candidates.py",
-      "bytes": 4725,
-      "sha256": "1d93af56b494d378517fa00cf62e13bbda04374329914de894d52239c7a41a43"
+      "bytes": 4949,
+      "sha256": "58d29a0aaa6e8ad2eb91d588a261f4ad35643890ee8712ce37b689d0ee88b05f"
+    },
+    {
+      "path": "scripts/fix_answer_parts.py",
+      "bytes": 1700,
+      "sha256": "b21592dc63a75513cd23fdb8a7bd15c555d05fadb05aa2fecdae99e4193320e5"
     },
     {
       "path": "scripts/fix_root_misread.py",
@@ -199,10 +219,14 @@
     "dir": "qa-spotcheck/",
     "list": "qa-spotcheck/抽检清单.md",
     "pages": [
-      28,
-      30,
-      33
-    ]
+      "B版-p24",
+      "B版-p28",
+      "B版-p29",
+      "B版-p30",
+      "B版-p33",
+      "A版-p147"
+    ],
+    "covers": "33 条候选全部对到页图（清单 §四）"
   },
   "holds": {
     "count": 5,
@@ -222,5 +246,15 @@
       "TEXTBOOK-SX-60（需图）",
       "TEXTBOOK-SX-62（需图）"
     ]
+  },
+  "answerPartsAudit": {
+    "fixed": [
+      "TEXTBOOK-B-SX-429",
+      "TEXTBOOK-B-SX-434",
+      "TEXTBOOK-B-SX-446"
+    ],
+    "rule": "题面≥2 小问必须有 answerParts 且等长（check_candidates.py 硬规则）",
+    "script": "scripts/fix_answer_parts.py",
+    "multiPartItems": 15
   }
 }

@@ -110,13 +110,18 @@
     },
     {
       "path": "README-交付说明.md",
-      "bytes": 18537,
-      "sha256": "dfe233b4fc0c90f8b7508759ed98dac537c02c91b6f99a3129f0d9e9792e7011"
+      "bytes": 19042,
+      "sha256": "edca426084670f009e1b3d900ea05d1002c99c7b71a9cb7abf5a00aef2d3089b"
     },
     {
       "path": "receipts/check-report.json",
       "bytes": 88,
       "sha256": "95fb98a75fa30d73d0970b6ba2ad20a56f9f107f0e9592922c8899af9c469dee"
+    },
+    {
+      "path": "receipts/merged-diff.json",
+      "bytes": 4154,
+      "sha256": "8070ebadaa9a7651017c20d4230ec9487a3f51753827ec02cd765bdc06c0348d"
     },
     {
       "path": "receipts/verify-domains.json",
@@ -152,6 +157,11 @@
       "path": "scripts/check_docs.py",
       "bytes": 3177,
       "sha256": "5d99f5dd6443cb9ccc4977acf2c8df1978253e576a0db1fa5f0b79363e85b53e"
+    },
+    {
+      "path": "scripts/check_merged_vs_candidates.py",
+      "bytes": 2069,
+      "sha256": "0f533ced9fbe0f0fd8497b255c16edb816db6f9c690e2cfc7094f26197921f22"
     },
     {
       "path": "scripts/fix_answer_parts.py",
@@ -314,6 +324,23 @@
       "TEXTBOOK-B-SX-421",
       "TEXTBOOK-B-SX-435",
       "TEXTBOOK-B-SX-413"
-    ]
+    ],
+    "verifyScript": "scripts/check_merged_vs_candidates.py",
+    "currentDiff": {
+      "mergedTotal": 29,
+      "diffCount": 9,
+      "diffIds": [
+        "TEXTBOOK-B-SX-419",
+        "TEXTBOOK-SX-443",
+        "TEXTBOOK-SX-57"
+      ],
+      "notMerged": [
+        "TEXTBOOK-B-SX-429",
+        "TEXTBOOK-B-SX-434",
+        "TEXTBOOK-B-SX-438",
+        "TEXTBOOK-B-SX-446"
+      ],
+      "note": "其余 26 道合入内容与候选件逐字一致，无额外漂移"
+    }
   }
 }

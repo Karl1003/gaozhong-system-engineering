@@ -63,6 +63,7 @@ python scripts/gen_coverage.py        # 重算 coverage-38.jsonl
 python scripts/verify_domains.py      # 14/14 PASS（定义域/不等式/反函数数值复核）
 python scripts/verify_holds.py        # 18/18 PASS（5 道 hold 草稿的结论复核）
 python scripts/check_docs.py          # 本说明里的数字与回执对账，0 错误
+python scripts/check_merged_vs_candidates.py   # 已合入题库 vs 候选件：改完后应为 diffCount 0
 ```
 
 ## 七、RA 朗读批量（第三轮任务 2）：已作废（主线按授权口径下掉整条链路）
@@ -200,5 +201,7 @@ python scripts/check_docs.py          # 本说明里的数字与回执对账，0
 **顺带提醒**：合入的是 29 道，候选件现在 33 道——429、434、438、446 四道（新转，字段齐全、已过 33/33 复核）可直接走合入流程；421、435、413 见 `holds/drafts.md` 等口径。
 
 **状态字段不用改**：`question-map`／`admission-status` 仍 active、证据仍成立；这次只动题面/答案/解析三字段。
+
+**改完怎么验收**：跑 `python scripts/check_merged_vs_candidates.py`——现在输出 `mergedTotal 29 / diffCount 9 / diffIds [419, 443, 57] / notMerged [429, 434, 438, 446]`，主线照 patch 改完后应变成 `diffCount 0`（报告 `receipts/merged-diff.json`）。本轮已核对：除这 3 道，其余 26 道合入内容与候选件**逐字一致**，没有别的合并漂移。
 
 **一个过程提醒**：`statusReason` 写的是「答案/解析经专项线推导并由主线异源复核（29/29）」，但 419 与 57 的错读没被这次异源复核挡住——说明「异源复核」当时是对着同一份 OCR 题面做的。建议后续异源复核至少对含 √／分式／指数的题回教材页核题面。

@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -31,10 +32,10 @@ function decode(s) {
 }
 
 function stripHtml(s) {
-  return decode(s)
+  return decode(s
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/p>/gi, '\n')
-    .replace(/<[^>]+>/g, '')
+    .replace(/<[^>]+>/g, ''))
     .replace(/\r/g, '')
     .replace(/[ \t]+\n/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
@@ -160,6 +161,52 @@ function parseExam() {
     }
   }
   return out;
+}
+
+function buildExamSourceAudit(examItems) {
+  const dir = path.join(LIAO, '题库', '2026湖北新高考I卷-A级打印版');
+  const order = ['SX', 'WL', 'HX', 'SW', 'YY', 'YW'];
+  const bySubject = [];
+  let combined = '';
+  const filesAll = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.html')).sort() : [];
+  for (const subject of order) {
+    const subjectName = SUBJECTS[subject];
+    for (const file of filesAll.filter((f) => f.includes(`-${subjectName}-`))) {
+      const buf = fs.readFileSync(path.join(dir, file));
+      const sha = crypto.createHash('sha256').update(buf).digest('hex');
+      combined += `${subject}:${sha}\n`;
+      const html = buf.toString('utf8');
+      const qNums = [];
+      for (const m of html.matchAll(/<div class="q"><div class="stem">([\s\S]*?)<\/div><div class="tag">([\s\S]*?)<\/div><\/div>/g)) {
+        const tm = stripHtml(m[2]).match(/^(\d+)\s*·/);
+        qNums.push(tm ? Number(tm[1]) : null);
+      }
+      const extractedSet = new Set(examItems.filter((x) => x.source === 'gk2026-hb' && x.subject === subject).map((x) => x.n));
+      const ansByNum = new Map();
+      for (const m of html.matchAll(/<div class="q ans"><div class="stem">([\s\S]*?)<\/div><div class="sol">([\s\S]*?)<\/div><\/div>/g)) {
+        const head = stripHtml(m[1]);
+        const hm = head.match(/^(\d+)\s*[．.]/);
+        if (hm) ansByNum.set(Number(hm[1]), { head, sol: stripHtml(m[2]) });
+      }
+      const unextracted = [];
+      qNums.forEach((n, idx) => {
+        const no = n === null ? idx + 1 : n;
+        if (extractedSet.has(no)) return;
+        const a = ansByNum.get(no);
+        const reason = !a ? 'missing-answer-block' : /待补/.test(a.head) ? 'source-answer-pending' : !a.sol ? 'source-solution-empty' : 'answer-or-option-rule';
+        unextracted.push({ n: no, id: `GK2026-${subject}-${String(no).padStart(2, '0')}`, reason, sourceAnswerHead: a ? a.head.slice(0, 120) : '' });
+      });
+      bySubject.push({ subject, file, sha256: `sha256:${sha}`, sourceBlocks: qNums.length, extracted: extractedSet.size, unextracted });
+    }
+  }
+  return {
+    sourceDir: '料/题库/2026湖北新高考I卷-A级打印版',
+    combinedSha256: 'sha256:' + crypto.createHash('sha256').update(combined).digest('hex'),
+    sourceBlocksTotal: bySubject.reduce((s, x) => s + x.sourceBlocks, 0),
+    extractedTotal: bySubject.reduce((s, x) => s + x.extracted, 0),
+    unextractedTotal: bySubject.reduce((s, x) => s + x.unextracted.length, 0),
+    bySubject
+  };
 }
 
 function cleanMd(s) {
@@ -622,7 +669,7 @@ function main() {
     'gk2025-hb': { title: (past.meta && past.meta.title) || '2025年湖北高考（新高考 I 卷）', kind: 'exam', authority: 'A', note: (past.meta && past.meta.sourceNote) || '原卷网页正文人工整理' },
     guide: { title: '《高中思想方法导引》例题集', kind: 'example', authority: 'B', note: '数学/物理/化学/英语方法例题；OCR 转录，公式/图形以原页为准' },
     textbook: { title: '教材例题与习题（人教A版 · 必修一/必修上）', kind: 'textbook', authority: 'A', note: '人教A版教材习题 OCR 摘录，无答案；语文/英语教材活动题以课本任务为准' },
-    'textbook-b': { title: '人教B版教材习题（数学 · 必修一对应主题）', kind: 'textbook', authority: 'A', note: '人教B版必修第一册、必修第二册第四章、必修第三册第七章与8.2的教材习题；来源标注「人教B版」，只作习题补充，不作教材目录与范围判定；OCR 摘录，以原书为准' }
+    'textbook-b': { title: '人教B版教材习题（数学 · 必修一对应主题）', kind: 'textbook', authority: 'A', note: '人教B版必修第一册、必修第二册第四章、必修第三册第七章与8.2的教材习题；来源标注「人教B版」并保留原书册/章/节/题号定位；B版题可融进题库、按知识点挂接人教A版节、参与练习与过关判定；教材目录与学校教学范围仍以人教A版为准；OCR 摘录，以原书为准' }
   };
   const groups = {};
   for (const it of all) {
@@ -645,7 +692,7 @@ function main() {
     policy: {
       rule: '只收真实来源题目：高考真题、正式联考/期中真题、教材原题、教辅原题；禁止自造题与自产题库回流。',
       defaultSource: 'gk2026-hb',
-      textbookEditionRule: '教材习题按版本分源入库并标注：人教A版=textbook，人教B版=textbook-b（题目标注 edition=人教B版、sourceTitle 含「人教B版」及册/章/节/题号）；人教B版只作习题补充，不参与教材目录与必修一范围判定。',
+      textbookEditionRule: '教材习题按版本分源入库并标注：人教A版=textbook，人教B版=textbook-b（题目标注 edition=人教B版、sourceTitle 含「人教B版」及册/章/节/题号）；B版题可融进题库、按知识点挂接人教A版节、参与练习与过关判定；教材目录与学校教学范围仍以人教A版为准。',
       notice: '题目均标明来源与质量口径；教材习题须标注版本（人教A版／人教B版）；OCR 摘录件以原书/原页为准。'
     },
     sources: Object.entries(sourceMeta).map(([id, m]) => ({
@@ -654,6 +701,7 @@ function main() {
       kind: m.kind,
       authority: m.authority,
       note: m.note,
+      ...(id === 'gk2026-hb' ? { sourceAudit: buildExamSourceAudit(exam) } : {}),
       count: bySource[id] || 0,
       files: files.filter((f) => f.source === id)
     })),

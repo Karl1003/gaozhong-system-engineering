@@ -4,7 +4,7 @@
   "policy": {
     "rule": "只收真实来源题目：高考真题、正式联考/期中真题、教材原题、教辅原题；禁止自造题与自产题库回流。",
     "defaultSource": "gk2026-hb",
-    "textbookEditionRule": "教材习题按版本分源入库并标注：人教A版=textbook，人教B版=textbook-b（题目标注 edition=人教B版、sourceTitle 含「人教B版」及册/章/节/题号）；人教B版只作习题补充，不参与教材目录与必修一范围判定。",
+    "textbookEditionRule": "教材习题按版本分源入库并标注：人教A版=textbook，人教B版=textbook-b（题目标注 edition=人教B版、sourceTitle 含「人教B版」及册/章/节/题号）；B版题可融进题库、按知识点挂接人教A版节、参与练习与过关判定；教材目录与学校教学范围仍以人教A版为准。",
     "notice": "题目均标明来源与质量口径；教材习题须标注版本（人教A版／人教B版）；OCR 摘录件以原书/原页为准。"
   },
   "sources": [
@@ -14,6 +14,70 @@
       "kind": "exam",
       "authority": "A",
       "note": "官方真题原卷与解析（网页打印版）",
+      "sourceAudit": {
+        "sourceDir": "料/题库/2026湖北新高考I卷-A级打印版",
+        "combinedSha256": "sha256:467796a103e576041621a22f25e43464082346e81c60dfaafcd2bd6b8dbcf0a9",
+        "sourceBlocksTotal": 164,
+        "extractedTotal": 163,
+        "unextractedTotal": 1,
+        "bySubject": [
+          {
+            "subject": "SX",
+            "file": "2026高考湖北新高考I卷-数学-打印版.html",
+            "sha256": "sha256:a2cc2077e5c4f4a03336d8cc12383198c69cf01549bbed04834550f7c39e049b",
+            "sourceBlocks": 19,
+            "extracted": 19,
+            "unextracted": []
+          },
+          {
+            "subject": "WL",
+            "file": "2026高考湖北新高考I卷-物理-打印版.html",
+            "sha256": "sha256:e286e4502c20137d7f7ca5f3a290242c7fd65372dda2fcfaa336ed7335089b53",
+            "sourceBlocks": 15,
+            "extracted": 14,
+            "unextracted": [
+              {
+                "n": 7,
+                "id": "GK2026-WL-07",
+                "reason": "source-answer-pending",
+                "sourceAnswerHead": "7．单选题　答案：待补（自解未能与所给选项一致，见 solution）"
+              }
+            ]
+          },
+          {
+            "subject": "HX",
+            "file": "2026高考湖北新高考I卷-化学-打印版.html",
+            "sha256": "sha256:3be50f8fcc3df6f5580b3b574c6aa0c9764218a7c97774f457c3c9f133023204",
+            "sourceBlocks": 19,
+            "extracted": 19,
+            "unextracted": []
+          },
+          {
+            "subject": "SW",
+            "file": "2026高考湖北新高考I卷-生物-打印版.html",
+            "sha256": "sha256:0174425a71fafb456f36612f302be379895b1d230f39c8af887b7788a4be4f8f",
+            "sourceBlocks": 22,
+            "extracted": 22,
+            "unextracted": []
+          },
+          {
+            "subject": "YY",
+            "file": "2026高考湖北新高考I卷-英语-打印版.html",
+            "sha256": "sha256:ce02b256602e9cbc4c3c047e9318a25b60a0793573f58211a0ece57b0a7823da",
+            "sourceBlocks": 67,
+            "extracted": 67,
+            "unextracted": []
+          },
+          {
+            "subject": "YW",
+            "file": "2026高考湖北新高考I卷-语文-打印版.html",
+            "sha256": "sha256:0d391224013f6860a4b6354ee0b02c4eda5f83fe7f5f0bf991ecf15d5dee156f",
+            "sourceBlocks": 22,
+            "extracted": 22,
+            "unextracted": []
+          }
+        ]
+      },
       "count": 163,
       "files": [
         {
@@ -149,7 +213,7 @@
       "title": "人教B版教材习题（数学 · 必修一对应主题）",
       "kind": "textbook",
       "authority": "A",
-      "note": "人教B版必修第一册、必修第二册第四章、必修第三册第七章与8.2的教材习题；来源标注「人教B版」，只作习题补充，不作教材目录与范围判定；OCR 摘录，以原书为准",
+      "note": "人教B版必修第一册、必修第二册第四章、必修第三册第七章与8.2的教材习题；来源标注「人教B版」并保留原书册/章/节/题号定位；B版题可融进题库、按知识点挂接人教A版节、参与练习与过关判定；教材目录与学校教学范围仍以人教A版为准；OCR 摘录，以原书为准",
       "count": 740,
       "files": [
         {

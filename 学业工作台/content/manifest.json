@@ -84,5 +84,7 @@
   },
   "status": "m4-indexed",
   "errors": [],
-  "warnings": []
+  "warnings": [
+    "静默漏扫告警（不在 question-map entries/unmapped）：gk2026-hb-YY 未入索引 67/67（含答案且含解析 67，例 GK2026-YY-01、GK2026-YY-02、GK2026-YY-03）；gk2026-hb-YW 未入索引 22/22（含答案且含解析 22，例 GK2026-YW-01、GK2026-YW-02、GK2026-YW-03）；gk2025-hb-YW 未入索引 1/1（含答案且含解析 1，例 GK2025-YW-05）；guide-SX 未入索引 201/213（含答案且含解析 0）；guide-WL 未入索引 230/230（含答案且含解析 0）；guide-HX 未入索引 275/275（含答案且含解析 0）；guide-YY 未入索引 201/201（含答案且含解析 0）；textbook-b-SX 未入索引 185/740（含答案且含解析 0）"
+  ]
 }

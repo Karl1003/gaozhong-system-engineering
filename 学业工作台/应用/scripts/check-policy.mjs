@@ -21,12 +21,42 @@ if (!regionText.includes('湖北')) fails.push('region.province 必须为湖北�
 if (!regionText.includes('武汉')) fails.push('region.city 必须为武汉市');
 const math = policy.math || {};
 if (!String(math.primary || '').includes('人教A版')) fails.push('math.primary 必须是人教A版');
-if (!Array.isArray(math.supplementary) || !math.supplementary.some((x) => String(x).includes('B版'))) fails.push('math.supplementary 必须登记人教B版为方法补充＋习题来源');
-if (!math.supplementary.some((x) => String(x).includes('B版') && String(x).includes('习题'))) fails.push('math.supplementary 必须写明人教B版教材习题可入题库');
+const supText = (Array.isArray(math.supplementary) ? math.supplementary : []).join('；');
+if (!supText.includes('B版')) fails.push('math.supplementary 必须登记人教B版为方法补充＋题库来源');
+if (!(supText.includes('习题') && supText.includes('融进题库'))) fails.push('math.supplementary 必须写明人教B版教材习题可融进题库');
+if (!(supText.includes('挂接') && supText.includes('人教A版') && supText.includes('节'))) fails.push('math.supplementary 必须写明人教B版题按知识点挂接人教A版节');
+if (!(supText.includes('参与') && supText.includes('练习') && supText.includes('过关判定'))) fails.push('math.supplementary 必须写明人教B版题参与练习与过关判定');
+if (!(supText.includes('人教A版为准') && supText.includes('教材目录') && supText.includes('学校教学范围'))) fails.push('math.supplementary 必须写明教材目录与学校教学范围仍以人教A版为准');
+if (/只作习题来源|不进入教材目录|不参与教材目录/.test(supText)) fails.push('math.supplementary 仍含旧口径（B版只作习题来源／不参与教材目录），须改为可融进题库并挂接A版节');
 const chapters = Array.isArray(math.chapters) ? math.chapters : [];
 if (chapters.length < 5 || !chapters.some((x) => String(x).includes('三角函数'))) fails.push('math.chapters 缺少人教A版必修第一册核心章节');
 const bPol = math.bExercisePolicy || {};
 if (bPol.sourceId !== 'textbook-b' || bPol.edition !== '人教B版') fails.push('math.bExercisePolicy 必须登记人教B版习题来源 textbook-b / edition=人教B版');
+if (!String(bPol.allowed || '').includes('融进') || !String(bPol.allowed || '').includes('挂接') || !String(bPol.allowed || '').includes('过关判定')) fails.push('math.bExercisePolicy.allowed 必须写明 B版题可融进题库、按知识点挂接A版节、参与练习与过关判定');
+if (!String(bPol.attach || '').includes('人教A版') || !String(bPol.attach || '').includes('secId')) fails.push('math.bExercisePolicy.attach 必须写明挂接人教A版节（question-map secId/typeId）');
+if (!String(bPol.assessment || '').includes('过关判定')) fails.push('math.bExercisePolicy.assessment 必须写明参与练习与过关判定');
+if (!String(bPol.scopeBound || '').includes('人教A版为准') || !String(bPol.scopeBound || '').includes('学校教学范围')) fails.push('math.bExercisePolicy.scopeBound 必须写明教材目录与学校教学范围仍以人教A版为准');
+if (/只作习题来源|不参与教材目录|不参与.*节归属/.test(String(bPol.scopeBound || '') + String(bPol.allowed || ''))) fails.push('math.bExercisePolicy 仍含旧口径（只作习题来源／不参与教材目录或节归属）');
+let bAttachCount = 0;
+try {
+  const typesDoc = JSON.parse(fs.readFileSync(path.join(product, 'content', 'learning', 'types.json'), 'utf8').replace(/^\uFEFF/, ''));
+  const aSections = typesDoc.sections || {};
+  const qmapDoc = JSON.parse(fs.readFileSync(path.join(product, 'content', 'learning', 'question-map.json'), 'utf8').replace(/^\uFEFF/, ''));
+  for (const e of Array.isArray(qmapDoc.entries) ? qmapDoc.entries : []) {
+    if (e.source !== 'textbook-b') continue;
+    const ab = aSections[e.secId];
+    if (!ab) { fails.push('B版题未挂接人教A版节：' + e.id + ' secId=' + (e.secId || '（空）')); continue; }
+    if (ab.subject !== 'SX') fails.push('B版题挂到非数学节：' + e.id + ' → ' + e.secId);
+    if (!(Array.isArray(ab.types) ? ab.types : []).some((t) => t.id === e.typeId)) fails.push('B版题题型不属于所挂人教A版节：' + e.id + ' ' + e.typeId);
+    bAttachCount++;
+  }
+  if (!bAttachCount) fails.push('question-map 中没有人教B版题挂接人教A版节（B版题应参与练习与过关判定）');
+  const idxSx = path.join(app, 'data', 'learning-index-SX.js');
+  if (!fs.existsSync(idxSx)) fails.push('缺少学习关系索引 data/learning-index-SX.js');
+  else if (!fs.readFileSync(idxSx, 'utf8').includes('TEXTBOOK-B-')) fails.push('学习关系索引未收录人教B版题（B版题须参与练习与过关判定）');
+} catch (e) {
+  fails.push('B版题挂接人教A版节校验失败：' + e.message);
+}
 let bQuizCount = 0;
 const quizManifestPath = path.join(product, 'content', 'quiz', 'manifest.json');
 if (!fs.existsSync(quizManifestPath)) fails.push('缺少真实题库清单 content/quiz/manifest.json');
@@ -37,6 +67,11 @@ else {
   else {
     if (!String(bSrc.title || '').includes('人教B版')) fails.push('textbook-b 来源标题必须标注「人教B版」');
     if (bSrc.kind !== 'textbook') fails.push('textbook-b 来源 kind 应为 textbook');
+    const bNote = String(bSrc.note || '');
+    if (!bNote.includes('融进题库') || !bNote.includes('挂接') || !bNote.includes('过关判定')) fails.push('textbook-b 来源 note 必须写明新口径（B版题融进题库／挂接人教A版节／参与过关判定）');
+    const bRule = String((qm.policy && qm.policy.textbookEditionRule) || '');
+    if (!bRule.includes('融进题库') || !bRule.includes('挂接') || !bRule.includes('过关判定') || !bRule.includes('人教A版为准')) fails.push('quiz/manifest.json policy.textbookEditionRule 必须写明 B版题融进题库、挂接人教A版节、参与过关判定、目录与范围以人教A版为准');
+    if (/只作习题补充|不参与教材目录/.test(bRule + bNote)) fails.push('quiz/manifest.json 仍含旧口径（只作习题补充／不参与教材目录）');
     for (const f of bSrc.files || []) {
       const fp = path.join(product, 'content', 'quiz', 'banks', f.file);
       if (!fs.existsSync(fp)) { fails.push('textbook-b 分片缺失：' + f.file); continue; }
@@ -69,6 +104,21 @@ const usedVolumes = new Set(required.map((x) => x.volume));
 for (const v of volumeOrder) if (!usedVolumes.has(v)) fails.push('volumeOrder 声明了无篇目的册次：' + v);
 if (!wen) fails.push('required 缺少文言文篇目');
 if (!shi) fails.push('required 缺少诗词曲篇目');
+if (required.length !== 60) fails.push('语文必背考查篇目必须为课标 60 篇，当前 ' + required.length + ' 篇');
+if (Number(rec.requiredTotal) !== 60) fails.push('chineseRecitation.requiredTotal 必须为 60，当前 ' + rec.requiredTotal);
+for (const v of ['必修上', '必修下', '选必上', '选必中', '选必下']) if (!usedVolumes.has(v)) fails.push('60 篇必背考查清单缺少册次：' + v);
+const recScopeText = String(rec.examScope || '');
+if (!recScopeText.includes('60 篇')) fails.push('chineseRecitation.examScope 必须写明 60 篇必背考查篇目');
+if (!recScopeText.includes('不以教材')) fails.push('chineseRecitation.examScope 必须注明不以教材是否标「背诵」为界');
+try {
+  const rctx = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(app, 'data', 'recitation-policy.js'), 'utf8'), rctx);
+  const rp = rctx.window.WB_RECITATION_POLICY || {};
+  const rpTitles = (Array.isArray(rp.required) ? rp.required : []).map((x) => String(x.title || ''));
+  if (rp.requiredTotal !== 60 || rpTitles.length !== required.length || rpTitles.some((t, i) => t !== reqTitles[i])) fails.push('data/recitation-policy.js 与 curriculum-policy.json 的 60 篇清单不一致（需运行 build-recitation.mjs）');
+} catch (e) {
+  fails.push('无法读取 data/recitation-policy.js：' + e.message);
+}
 for (const needle of ['静女', '鹊桥仙', '赤壁赋', '劝学', '师说', '沁园春']) {
   const hit = [...reqNorm].some((x) => x.includes(needle));
   if (needle === '沁园春') { if (hit) fails.push('《沁园春·长沙》不应在必背考查篇目内'); }
@@ -100,42 +150,65 @@ const bookFramework = rec.bookFramework || {};
 if (!bookFramework.title || !Array.isArray(bookFramework.sections) || !bookFramework.sections.length) fails.push('bookFramework 缺少书名或分栏清单');
 else for (const s of bookFramework.sections) if (!s.key || !s.name || !s.state) fails.push('bookFramework 分栏字段不全：' + (s.key || '（空）'));
 
+const extraNorm = new Set(extra.map(norm));
+let tplRows = [];
 let tplTitles = [];
+let extraMap = {};
 try {
   const ctx = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(app, 'data', 'templates.js'), 'utf8'), ctx);
-  tplTitles = ((ctx.window.WB_TEMPLATES || {}).list || []).filter((x) => x.s === 'YW' && x.kind === '背诵').map((x) => String(x.title || ''));
+  tplRows = ((ctx.window.WB_TEMPLATES || {}).list || []).filter((x) => x.s === 'YW' && x.kind === '背诵');
+  tplTitles = tplRows.map((x) => String(x.title || ''));
 } catch (e) {
   fails.push('无法读取 data/templates.js：' + e.message);
 }
-const extraNorm = new Set(extra.map(norm));
-const partialNorm = new Set((Array.isArray(rec.partialTitles) ? rec.partialTitles : []).map(norm));
-const badTpl = [];
-let covered = 0;
-for (const t of tplTitles) {
-  const n = norm(t);
-  const hit = [...reqNorm].some((x) => x === n || x.startsWith(n) || n.startsWith(x));
-  if (hit) { if (![...partialNorm].some((p) => n === p || n.startsWith(p))) covered++; }
-  else if (!extraNorm.has(n) && ![...extraNorm].some((x) => x === n || x.startsWith(n) || n.startsWith(x))) badTpl.push(t);
-}
-if (partialNorm.size) {
-  const seen = new Set(tplTitles.map(norm));
-  for (const p of partialNorm) if (![...seen].some((x) => x === p || x.startsWith(p))) fails.push('partialTitles 无对应模板：' + p);
-}
-if (badTpl.length) fails.push('背诵模板不在必背考查篇目或 schoolExtra 内：' + badTpl.join('、'));
-
-let extraTpl = [];
 try {
   const ctx = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(app, 'data', 'recite-extra.js'), 'utf8'), ctx);
-  extraTpl = Object.keys(ctx.window.WB_RECITE_EXTRA || {});
-  for (const t of extraTpl) {
+  extraMap = ctx.window.WB_RECITE_EXTRA || {};
+  for (const t of Object.keys(extraMap)) {
     const n = norm(t);
     const hit = [...reqNorm].some((x) => x === n || x.startsWith(n) || n.startsWith(x)) || [...extraNorm].some((x) => x === n || x.startsWith(n) || n.startsWith(x));
     if (!hit) fails.push('recite-extra 篇目不在口径内：' + t);
   }
 } catch (e) {
   fails.push('无法读取 data/recite-extra.js：' + e.message);
+}
+const partialNorm = new Set((Array.isArray(rec.partialTitles) ? rec.partialTitles : []).map(norm));
+const badTpl = [];
+const hasFullText = (tpl) => {
+  if (Array.isArray(tpl && tpl.text) && tpl.text.length) return true;
+  const ex = extraMap[String((tpl && tpl.title) || '')];
+  return !!(ex && Array.isArray(ex.text) && ex.text.length);
+};
+for (const tpl of tplRows) {
+  const t = String(tpl.title || '');
+  const n = norm(t);
+  const hit = [...reqNorm].some((x) => x === n || x.startsWith(n) || n.startsWith(x));
+  if (!hit && !extraNorm.has(n) && ![...extraNorm].some((x) => x === n || x.startsWith(n) || n.startsWith(x))) badTpl.push(t);
+}
+if (partialNorm.size) {
+  const seen = new Set(tplTitles.map(norm));
+  for (const p of partialNorm) if (![...seen].some((x) => x === p || x.startsWith(p))) fails.push('partialTitles 无对应模板：' + p);
+}
+if (badTpl.length) fails.push('背诵模板不在必背考查篇目或 schoolExtra 内：' + badTpl.join('、'));
+/* 必修上必背 16 篇（课标 60 篇口径，用户 2026-12-25 裁定）：templates 语文必背必须全覆盖，不能混进课内拓展充数 */
+const bx1Req = required.filter((x) => x.volume === '必修上').map((x) => norm(x.title));
+const tplNorm = tplTitles.map(norm);
+for (const t of bx1Req) if (!tplNorm.some((x) => x === t || x.startsWith(t) || t.startsWith(x))) fails.push('必修上必背篇目缺 templates 语文背诵卡：' + t);
+
+/* 已收全文按真实原文计：templates 内联 text 或 recite-extra 同题 text 至少有一处，不能只数模板标题 */
+let covered = 0;
+for (const r of required) {
+  const n = norm(r.title);
+  const tpl = tplRows.find((t) => {
+    const tn = norm(t.title);
+    return tn === n || tn.startsWith(n) || n.startsWith(tn);
+  });
+  if (!tpl || !hasFullText(tpl)) continue;
+  const tn = norm(tpl.title);
+  if ([...partialNorm].some((p) => tn === p || tn.startsWith(p))) continue;
+  covered++;
 }
 
 let bRefs = 0;
@@ -196,6 +269,12 @@ try {
       for (const id of all[kind]) if (!seen.has(id)) fails.push(`examScope ${code}.${kind} 未归类：${id}`);
       cls[kind] = seen;
     }
+    /* 安全值（2026-12-25 用户口径「算考，安全空间」）：safety 里的 id 仍归 out（保持全覆盖归类），但在 exam 视图单列算考 */
+    const safeIds = { tables: new Set(), contrast: [], format: new Set() };
+    for (const x of ((sc.safety && sc.safety.tables) || [])) safeIds.tables.add(typeof x === 'string' ? x : (x && x.id));
+    for (const x of ((sc.safety && sc.safety.format) || [])) safeIds.format.add(typeof x === 'string' ? x : (x && x.id));
+    safeIds.contrast = ((sc.safety && sc.safety.contrast) || []);
+    const isSafeCon = (r) => safeIds.contrast.some((x) => (typeof x === 'string' ? x === r.id : (x && x.id === r.id && (!Array.isArray(x.objects) || x.objects.includes(r.object)))));
     const inGroupIds = [...new Set((contrast.rows || []).filter((x) => x.subjectCode === code && cls.contrast.get(x.id) === 'in').map((x) => x.id))];
     const otherGroupIds = [...new Set((contrast.rows || []).filter((x) => x.subjectCode === code && cls.contrast.get(x.id) !== 'in').map((x) => x.id))];
     for (const gid of inGroupIds) {
@@ -223,12 +302,15 @@ try {
     const byId = new Map(groups.map((g) => [g.id, g]));
     const inFmt = (format.items || []).filter((x) => x.code === code && cls.format.get(x.id) === 'in').map((x) => x.type);
     const bdFmt = (format.items || []).filter((x) => x.code === code && cls.format.get(x.id) === 'boundary').map((x) => x.type);
-    const outFmt = (format.items || []).filter((x) => x.code === code && cls.format.get(x.id) === 'out').map((x) => x.type);
+    const outFmt = (format.items || []).filter((x) => x.code === code && cls.format.get(x.id) === 'out' && !safeIds.format.has(x.id)).map((x) => x.type);
+    const safeFmt = (format.items || []).filter((x) => x.code === code && safeIds.format.has(x.id)).map((x) => x.type);
     const modFmt = ((byId.get('exam-format') || {}).items || []).map((x) => x.title);
     const modBdFmt = ((byId.get('exam-format-boundary') || {}).items || []).map((x) => x.title);
+    const modSafeFmt = ((byId.get('exam-safety-format') || {}).items || []).map((x) => x.title);
     if (JSON.stringify(modFmt) !== JSON.stringify(inFmt)) fails.push(`exam-${code} 答题格式主组与 in 分类不一致：${modFmt.length}/${inFmt.length}`);
     if (JSON.stringify(modBdFmt) !== JSON.stringify(bdFmt)) fails.push(`exam-${code} 答题格式边界组与 boundary 分类不一致：${modBdFmt.length}/${bdFmt.length}`);
-    for (const t of outFmt) if (modFmt.includes(t) || modBdFmt.includes(t)) fails.push(`exam-${code} 越界答题格式漏进分栏：${t}`);
+    if (JSON.stringify(modSafeFmt) !== JSON.stringify(safeFmt)) fails.push(`exam-${code} 答题格式安全值组与 safety 分类不一致：${modSafeFmt.length}/${safeFmt.length}`);
+    for (const t of outFmt) if (modFmt.includes(t) || modBdFmt.includes(t) || modSafeFmt.includes(t)) fails.push(`exam-${code} 越界答题格式漏进分栏：${t}`);
     const inCon = (contrast.rows || []).filter((x) => x.subjectCode === code && cls.contrast.get(x.id) === 'in');
     const bdCon = (contrast.rows || []).filter((x) => x.subjectCode === code && cls.contrast.get(x.id) === 'boundary');
     const modCon = ((byId.get('exam-contrast') || {}).rows || []).length;
@@ -256,16 +338,23 @@ try {
         if (r[r.length - 1] !== '—') fails.push(`exam-${code} 考点辨析边界组不应挂板块`);
       }
     }
+    const safeCon = (contrast.rows || []).filter((x) => x.subjectCode === code && isSafeCon(x));
+    const modSafeCon = ((byId.get('exam-safety-contrast') || {}).rows || []).length;
+    if (modSafeCon !== safeCon.length) fails.push(`exam-${code} 考点辨析安全值组条数不一致：${modSafeCon}/${safeCon.length}`);
     const inTab = (tables.tables || []).filter((x) => x.code === code && cls.tables.get(x.id) === 'in');
     const bdTab = (tables.tables || []).filter((x) => x.code === code && cls.tables.get(x.id) === 'boundary');
-    const outTab = (tables.tables || []).filter((x) => x.code === code && cls.tables.get(x.id) === 'out');
+    const outTab = (tables.tables || []).filter((x) => x.code === code && cls.tables.get(x.id) === 'out' && !safeIds.tables.has(x.id));
+    const safeTab = (tables.tables || []).filter((x) => x.code === code && safeIds.tables.has(x.id));
     const ktTitles = groups.filter((g) => String(g.id).startsWith('kt-')).map((g) => g.title);
     for (const t of inTab) if (!ktTitles.some((s) => s.startsWith(t.name + '（'))) fails.push(`exam-${code} 缺必修一知识表：${t.name}`);
     for (const t of bdTab) if (!ktTitles.includes(t.name + '（边界待核 · ' + t.rows.length + ' 行）')) fails.push(`exam-${code} 缺边界待核知识表：${t.name}`);
+    for (const t of safeTab) if (!ktTitles.includes(t.name + '（安全值 · ' + t.rows.length + ' 行）')) fails.push(`exam-${code} 缺安全值知识表：${t.name}`);
     for (const t of outTab) if (ktTitles.some((s) => s.startsWith(t.name + '（'))) fails.push(`exam-${code} 越界知识表漏进分栏：${t.name}`);
-    const expectStats = JSON.stringify([['答题格式', inFmt.length], ['考点辨析', inCon.length], ['知识表', inTab.length]]);
-    if (JSON.stringify(mod.stats || []) !== expectStats) fails.push(`exam-${code} stats 与闸门口径不一致：${JSON.stringify(mod.stats || [])}/${expectStats}`);
-    summary.push(`${code} 答题格式${inFmt.length}/边界${bdFmt.length} 考点${inCon.length}/边界${bdCon.length} 知识表${inTab.length}/边界${bdTab.length}`);
+    const safeTotal = safeFmt.length + safeCon.length + safeTab.length;
+    const expectStats = [['答题格式', inFmt.length], ['考点辨析', inCon.length], ['知识表', inTab.length]];
+    if (safeTotal) expectStats.push(['安全值条目', safeTotal]);
+    if (JSON.stringify(mod.stats || []) !== JSON.stringify(expectStats)) fails.push(`exam-${code} stats 与闸门口径不一致：${JSON.stringify(mod.stats || [])}/${JSON.stringify(expectStats)}`);
+    summary.push(`${code} 答题格式${inFmt.length}/边界${bdFmt.length} 考点${inCon.length}/边界${bdCon.length} 知识表${inTab.length}/边界${bdTab.length}${safeTotal ? ' 安全值' + safeTotal : ''}`);
   }
   for (const gid of Object.keys(cbg)) if (!mappedGroups.has(gid)) fails.push(`examScope.contrastBoards 含非必修一或不存在的考点组：${gid}`);
   summary.push(`板块映射${mappedGroups.size}组`);
@@ -278,7 +367,7 @@ let cardScopeSummary = '';
 try {
   const cs = policy.examScope && policy.examScope.cards;
   if (!cs || !cs.updated || !cs.rule || !cs.subjects) fails.push('examScope.cards 缺少 updated/rule/subjects');
-  else if (!String(cs.sourceNote || '').includes('base/bpath') || !cs.sourceNote.includes('不参与') || !cs.sourceNote.includes('习题')) fails.push('examScope.cards.sourceNote 必须注明 B版 base/bpath 只作来源、人教B版为方法补充＋习题来源、不参与范围判定');
+  else if (!String(cs.sourceNote || '').includes('base/bpath') || !cs.sourceNote.includes('in/out') || !cs.sourceNote.includes('人教A版为准') || !cs.sourceNote.includes('过关判定')) fails.push('examScope.cards.sourceNote 必须注明：卡片 B版 base/bpath 只作来源定位、范围归属只看 in/out、人教B版题挂人教A版节参与过关判定、教材目录与教学范围以人教A版为准');
   if (cs && cs.updated && cs.rule && cs.subjects) {
     const scol = cs.subjects.SX;
     if (!scol || !Array.isArray(scol.in) || !Array.isArray(scol.out) || !scol.archiveFile) fails.push('examScope.cards.SX 缺少 in/out/archiveFile');
@@ -315,8 +404,20 @@ try {
   fails.push('卡片范围判据不可读：' + e.message);
 }
 
+try {
+  const adm = JSON.parse(fs.readFileSync(path.join(product, 'content', 'learning', 'admission-status.json'), 'utf8').replace(/^\uFEFF/, ''));
+  const expected = {};
+  for (const id of Object.keys(adm.statuses || {}).sort()) expected[id] = adm.statuses[id].status;
+  const gen = fs.readFileSync(path.join(app, 'data', 'assistant-admission.js'), 'utf8');
+  const m = gen.match(/window\.WB_ASSIST_ADMISSION = (\{[\s\S]*\});/);
+  if (!m) fails.push('助手题准入映射生成物格式非法：data/assistant-admission.js');
+  else if (JSON.stringify(JSON.parse(m[1])) !== JSON.stringify(expected)) fails.push('助手题准入映射与 admission-status.json 不一致（先跑 build-assistant-admission.mjs）');
+} catch (e) {
+  fails.push('助手题准入映射不可读：' + e.message);
+}
+
 for (const f of fails) console.log('FAIL ' + f);
 if (bRefs) console.log(`WARN 答题格式来源含人教B版表述 ${bRefs} 条（按A版口径标待核复核，不阻断）`);
 console.log(`check-policy：FAIL ${fails.length}`);
-if (!fails.length) console.log(`PASS 教材口径：${regionText} · 数学${math.primary} · 人教B版习题${bQuizCount}题 · 语文必背${required.length}篇（文言${wen}/诗词${shi}，古诗词诵读${reciteSection.length}在列）· 工作台已收全文${covered}/${required.length}篇 · 课内拓展${extra.length}篇 · 教材同步${sync.length}篇 · 教材其他${otherTextbook.length}篇 · 事实层：答题格式${formatCount}/考点${contrastCount}/知识表${tableCount}（学科${subjectTables}）· 考试分栏闸门：${scopeSummary}${cardScopeSummary ? ' · 卡片范围闸门：' + cardScopeSummary : ''}`);
+if (!fails.length) console.log(`PASS 教材口径：${regionText} · 数学${math.primary} · 人教B版习题${bQuizCount}题（挂接人教A版节${bAttachCount}题） · 语文必背${required.length}篇（文言${wen}/诗词${shi}，古诗词诵读${reciteSection.length}在列）· 工作台已收全文${covered}/${required.length}篇 · 课内拓展${extra.length}篇 · 教材同步${sync.length}篇 · 教材其他${otherTextbook.length}篇 · 事实层：答题格式${formatCount}/考点${contrastCount}/知识表${tableCount}（学科${subjectTables}）· 考试分栏闸门：${scopeSummary}${cardScopeSummary ? ' · 卡片范围闸门：' + cardScopeSummary : ''}`);
 process.exit(fails.length ? 1 : 0);

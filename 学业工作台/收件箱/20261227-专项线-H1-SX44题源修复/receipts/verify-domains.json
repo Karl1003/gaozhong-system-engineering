@@ -1,0 +1,84 @@
+{
+ "items": 11,
+ "pass": 11,
+ "fail": 0,
+ "report": [
+  {
+   "id": "TEXTBOOK-B-SX-429(1) y=√(lg x)",
+   "check": "domain-grid",
+   "points": 3027,
+   "mismatch": [],
+   "status": "PASS"
+  },
+  {
+   "id": "TEXTBOOK-B-SX-429(2) y=ln(x−1)²",
+   "check": "domain-grid",
+   "points": 3027,
+   "mismatch": [],
+   "status": "PASS"
+  },
+  {
+   "id": "TEXTBOOK-B-SX-429(3) y=√(1−log₂x)",
+   "check": "domain-grid",
+   "points": 3027,
+   "mismatch": [],
+   "status": "PASS"
+  },
+  {
+   "id": "TEXTBOOK-B-SX-429(4) y=1/√(log_{1/2}x−1)",
+   "check": "domain-grid",
+   "points": 3027,
+   "mismatch": [],
+   "status": "PASS"
+  },
+  {
+   "id": "TEXTBOOK-B-SX-434(1) log₂x+log₂(3−x)",
+   "check": "domain-grid",
+   "points": 3027,
+   "mismatch": [],
+   "status": "PASS"
+  },
+  {
+   "id": "TEXTBOOK-B-SX-434(2) y=⁸√(log₂x)",
+   "check": "domain-grid",
+   "points": 3027,
+   "mismatch": [],
+   "status": "PASS"
+  },
+  {
+   "id": "TEXTBOOK-B-SX-434(3) y=√(log_{0.5}(4x−3))",
+   "check": "domain-grid",
+   "points": 3027,
+   "mismatch": [],
+   "status": "PASS"
+  },
+  {
+   "id": "TEXTBOOK-B-SX-434(4) √(x²−x+1)+log₂(3x)",
+   "check": "domain-grid",
+   "points": 3027,
+   "mismatch": [],
+   "status": "PASS"
+  },
+  {
+   "id": "TEXTBOOK-B-SX-438 比较大小（a>1 与 0<a<1 各 400 点＋取等）",
+   "check": "inequality-sampling",
+   "points": 2406,
+   "mismatch": [],
+   "status": "PASS"
+  },
+  {
+   "id": "TEXTBOOK-B-SX-446(1) y=1/(x+2)−1 存在反函数 y=1/(x+1)−2",
+   "check": "injective+inverse-roundtrip",
+   "points": 800,
+   "mismatch": [],
+   "status": "PASS"
+  },
+  {
+   "id": "TEXTBOOK-B-SX-446(2) y=x²+2x 不存在反函数（f(0)=f(−2)=0）",
+   "check": "non-injective-witness",
+   "points": 2,
+   "mismatch": [],
+   "status": "PASS"
+  }
+ ]
+}

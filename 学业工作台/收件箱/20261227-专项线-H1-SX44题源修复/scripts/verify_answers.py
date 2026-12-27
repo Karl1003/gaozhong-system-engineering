@@ -221,6 +221,75 @@ def c63():
     return same and comp
 
 
+def _lg(x, b):
+    return math.log(x) / math.log(b)
+
+
+def _dom_ok(fn, stated, lo=-3.0, hi=6.0):
+    """网格扫描「有定义的 x 集合」，与答案区间逐点比对（步长 0.001，含关键边界点）。"""
+    i, end = int(lo * 1000), int(hi * 1000)
+    while i <= end:
+        x = i / 1000.0
+        try:
+            v = fn(x)
+        except Exception:
+            v = None
+        if isinstance(v, complex):
+            v = None
+        good = v is not None and not (isinstance(v, float) and (math.isnan(v) or math.isinf(v)))
+        if good != stated(x):
+            return False
+        i += 1
+    return True
+
+
+def c429():
+    return (_dom_ok(lambda x: math.sqrt(math.log10(x)), lambda x: x >= 1)
+            and _dom_ok(lambda x: math.log((x - 1) ** 2), lambda x: x != 1)
+            and _dom_ok(lambda x: math.sqrt(1 - _lg(x, 2)), lambda x: 0 < x <= 2)
+            and _dom_ok(lambda x: 1 / math.sqrt(_lg(x, 0.5) - 1), lambda x: 0 < x < 0.5))
+
+
+def c434():
+    return (_dom_ok(lambda x: _lg(x, 2) + _lg(3 - x, 2), lambda x: 0 < x < 3)
+            and _dom_ok(lambda x: _lg(x, 2) ** (1 / 8), lambda x: x >= 1)
+            and _dom_ok(lambda x: math.sqrt(_lg(4 * x - 3, 0.5)), lambda x: 0.75 < x <= 1)
+            and _dom_ok(lambda x: math.sqrt(x * x - x + 1) + _lg(3 * x, 2), lambda x: x > 0))
+
+
+def c438():
+    for a in (2, 0.5, 3, 0.1):
+        for i in range(1, 200):
+            for j in range(1, 200, 7):
+                x1, x2 = i * 0.05, j * 0.05
+                lhs = (_lg(x1, a) + _lg(x2, a)) / 2
+                rhs = _lg((x1 + x2) / 2, a)
+                if a > 1 and lhs > rhs + 1e-12:
+                    return False
+                if a < 1 and lhs < rhs - 1e-12:
+                    return False
+    for a in (2, 0.5):
+        for x in (0.7, 3.0, 9.0):
+            if abs(_lg(x, a) - (_lg(x, a) + _lg(x, a)) / 2) > 1e-12:
+                return False
+    return True
+
+
+def c446():
+    f = lambda x: 1 / (x + 2) - 1
+    g = lambda y: 1 / (y + 1) - 2
+    xs = [-2 + 0.01 * i for i in range(1, 200)] + [-1.99, 0, 5, 8, -5, -1]
+    for i in range(len(xs)):
+        for j in range(i + 1, len(xs)):
+            if abs(xs[i] - xs[j]) > 1e-9 and abs(f(xs[i]) - f(xs[j])) < 1e-12:
+                return False
+    for x in xs:
+        if abs(f(g(f(x))) - f(x)) > 1e-9:
+            return False
+    h = lambda x: x * x + 2 * x
+    return abs(h(0) - h(-2)) < 1e-12 and abs(h(0) - h(-1)) > 1e-12
+
+
 CHECKS = {
     "TEXTBOOK-B-SX-411": c411, "TEXTBOOK-B-SX-412": c412, "TEXTBOOK-B-SX-414": c414,
     "TEXTBOOK-B-SX-415": c415, "TEXTBOOK-B-SX-416": c416, "TEXTBOOK-B-SX-417": c417,
@@ -232,6 +301,8 @@ CHECKS = {
     "TEXTBOOK-B-SX-449": c449, "TEXTBOOK-B-SX-450": c450, "TEXTBOOK-B-SX-451": c451,
     "TEXTBOOK-SX-57": c57, "TEXTBOOK-SX-58": c58, "TEXTBOOK-SX-59": c59,
     "TEXTBOOK-SX-61": c61, "TEXTBOOK-SX-63": c63,
+    "TEXTBOOK-B-SX-429": c429, "TEXTBOOK-B-SX-434": c434,
+    "TEXTBOOK-B-SX-438": c438, "TEXTBOOK-B-SX-446": c446,
 }
 
 

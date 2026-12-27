@@ -11,13 +11,18 @@
   },
   "result": {
     "sample": 3,
-    "candidates": 29,
-    "active": 29,
-    "hold": 9,
+    "candidates": 33,
+    "active": 33,
+    "hold": 5,
     "coverage": 38,
-    "verifyPass": 29,
+    "verifyPass": 33,
     "verifyFail": 0,
-    "checkErrors": 0
+    "checkErrors": 0,
+    "verifyDomains": {
+      "items": 11,
+      "pass": 11,
+      "report": "receipts/verify-domains.json"
+    }
   },
   "inputs": [
     "学业工作台/content/learning/question-map.json（SX-4-4 38 条）",
@@ -33,31 +38,35 @@
     "未声称异源复核"
   ],
   "pending": [
-    "验收线/主线异源复核 29 题答案",
+    "验收线/主线异源复核 33 题答案",
     "主线裁定 TEXTBOOK-B-SX-411 题库 section 更正",
-    "A 版原书页码口径",
-    "图形答案与分类讨论解答题的准入写法"
+    "图形答案与分类讨论解答题的准入写法（余 5 道 hold：413/421/435/60/62）"
   ],
   "files": [
     {
       "path": "candidates/coverage-38.jsonl",
-      "bytes": 18671,
-      "sha256": "876a84c7b99a8b62ca677648ccb58cff1c05adc42b724e9c3b5a238676ead243"
+      "bytes": 18520,
+      "sha256": "0ca7880b194795744e64304dd7c6c8c151697473de229ba6ef60930802e349fe"
     },
     {
       "path": "candidates/sx44-candidates.jsonl",
-      "bytes": 55068,
-      "sha256": "3d4283e17b8c7ba5f8fda74ede34ae9883edf1d122dc497ccfa39d740cd01329"
+      "bytes": 63119,
+      "sha256": "15dc8e4fc6edd27b7eddbb567b57ac6fa40ed8816c4f1406fc7c3b6c641311f9"
     },
     {
       "path": "README-交付说明.md",
-      "bytes": 8785,
-      "sha256": "f6f43d3ba18c8a1df59f28e78f8bd03711b98dc7aca54495bd3da36021359065"
+      "bytes": 10986,
+      "sha256": "f78a5ca96661d31933c6c55fa0a32a332494319797c1374a05af59ab6ad1b33e"
     },
     {
       "path": "receipts/check-report.json",
       "bytes": 88,
       "sha256": "caeddb5cdb91e0a48fd769b5218c0ee0d4b83fc4258c1bef8a6aefd24fb6a5e8"
+    },
+    {
+      "path": "receipts/verify-domains.json",
+      "bytes": 1869,
+      "sha256": "b629452f219a0789c18885bada230c0c3ec553cda35109773d18a89f21411a4a"
     },
     {
       "path": "receipts/verify-report.json",
@@ -85,20 +94,48 @@
       "sha256": "bf192f96bdcd921809034b39b21107c0426d1c4f3f7c6d0bad3baac09c611d7f"
     },
     {
+      "path": "scripts/repair_ocr_holds.py",
+      "bytes": 8185,
+      "sha256": "b40d9ca20b76971114ba1fd301cd4c9265358692806bdd96047514a392bc503b"
+    },
+    {
       "path": "scripts/verify_answers.py",
-      "bytes": 7106,
-      "sha256": "569973f5cf571bd6f99c36bb4ac4148f76896ad2335ee2791ff40a77c3d94291"
+      "bytes": 9979,
+      "sha256": "1779a0f8f4b9c8f1d8175bb34a6675562de4cf47df16e48013e7f0cf21d3a4da"
+    },
+    {
+      "path": "scripts/verify_domains.py",
+      "bytes": 5620,
+      "sha256": "7053fb5c9ba127d374a817f6afa11a538ca8a6da7b1da989abc7c867ee169f24"
     }
   ],
   "unitMap": {
-    "candidates": 29,
-    "mapped": 28,
+    "candidates": 33,
+    "mapped": 32,
     "pending": 1,
     "pendingIds": [
       "TEXTBOOK-B-SX-422"
     ],
-    "rule": "B版题按知识点挂A版节；A版小节标题文本层CID乱码，按节号+正文实读归属；奇偶性锚3.2.2",
+    "rule": "B版题按知识点挂A版节；奇偶性锚3.2.2",
     "aVersionPagesFilled": 5,
     "script": "scripts/add_unit_map.py"
+  },
+  "ocrRepairs": {
+    "count": 4,
+    "ids": [
+      "TEXTBOOK-B-SX-429",
+      "TEXTBOOK-B-SX-434",
+      "TEXTBOOK-B-SX-438",
+      "TEXTBOOK-B-SX-446"
+    ],
+    "pages": [
+      29,
+      30,
+      30,
+      33
+    ],
+    "evidence": "150dpi 整页＋300dpi 局部实读；第 434 题第(2)问确认 8 次根号",
+    "script": "scripts/repair_ocr_holds.py",
+    "verify": "scripts/verify_domains.py 11/11 PASS"
   }
 }

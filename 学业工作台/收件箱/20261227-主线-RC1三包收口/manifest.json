@@ -1,0 +1,101 @@
+{
+  "schema": "inbox-manifest/v1",
+  "package": "20261227-主线-RC1三包收口",
+  "title": "RC-1 三包收口（EXT-A／B／C 机检＋D1—D6 一页）",
+  "target": "doc",
+  "status": "待验收",
+  "date": "2026-12-27",
+  "manifest_updated": "2026-12-27",
+  "tokens": [
+    "ML-20261227-32"
+  ],
+  "task": "RC-1",
+  "summary": "三包收口（主线机检）：EXT-A／B／C manifest 与实际文件一致（13／8／11 交付件，JSON 全合法）；check-stage-pack-lite 示例 PASS、现行 data/stage-pack.js FAIL 7 errors＋6 warnings（与 EXT-A 自报一致）；EXT-C validate_catalog.py --batch sample --verify-source PASS（22 题／150 分）；复现 I-01（20 题 16 对 4 错仍判会）、I-03／I-04；SX-4-4 38 题全 needs-repair、考试日 5 文件 14 处属实；EXT-C 一次云端 OCR（cloud_requests:1／cloud_pages:1-8，未用于小样）边界事件已记；D1—D6 压成一页；未改产品代码、不合入产品、不打包不部署。",
+  "files": [
+    {
+      "path": "学业工作台/收件箱/20261227-主线-RC1三包收口/D1-D6决策一页.md",
+      "bytes": 2499,
+      "sha256": "d408b12708b31ca6848624061fc78d4b96cf629efe0c98271c586027a659b851"
+    },
+    {
+      "path": "学业工作台/收件箱/20261227-主线-RC1三包收口/交付回执.md",
+      "bytes": 5789,
+      "sha256": "d1ddbb3eddb796d807efd56bd297c051bae04b3ad62b0d3fceef964408b952fe"
+    },
+    {
+      "path": "学业工作台/盘点/四线任务分配体系-20261227.md",
+      "bytes": 18684,
+      "sha256": "991c501283aa7b39be822b53c3a79b2c2527c94f6eb1a6ffac305f95aae58366"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/RC1-三包收口/_check_packages.mjs",
+      "bytes": 2053,
+      "sha256": "c325a6f4e2c536c9345d775580133e53dc073a08e880c3454e83585880fe94a2"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/RC1-三包收口/ext-a-check-example.log",
+      "bytes": 138,
+      "sha256": "6e7a176cf78dd04d0e015c8416b6f25b90031e3f1696399e383eb5b55ede5826"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/RC1-三包收口/ext-a-check-production.log",
+      "bytes": 1437,
+      "sha256": "c5c3fb4a635af9e929518b58206a845f4f4605283d3009f253cf5c257a9d0206"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/RC1-三包收口/ext-c-validate.log",
+      "bytes": 81,
+      "sha256": "e5e1a8a014f97d5fd4f8adc22b49c00d3cbd1a880f92c2be36141733163df960"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/RC1-三包收口/make_manifest.mjs",
+      "bytes": 2379,
+      "sha256": "1192cfc5901feabfde09e621084f140fb7c63a5c7344e24187ebff6ff3b17984"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/RC1-三包收口/manifest-check.log",
+      "bytes": 461,
+      "sha256": "48d7f50caa76edf6044e6668592265081afd04912a6638927119548b31f9f579"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/RC1-三包收口/register_token.mjs",
+      "bytes": 2821,
+      "sha256": "ac9888b31add8e51748257ecd06bde98314ad73ae6afe8c0dbb5ad4a67349a4c"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/RC1-三包收口/release_token.mjs",
+      "bytes": 3700,
+      "sha256": "b414fb4b7c7eaa3086691bbc035cd71e0c8669b0f103e9baefbfb31ea5327ede"
+    },
+    {
+      "path": "学业工作台/盘点/改革执行台账-20261224.md",
+      "bytes": 149055,
+      "sha256": "c851386318ebd09b2d49d8efc98c81d638506e5141a4efc2d06c9e7653c09854"
+    },
+    {
+      "path": "学业工作台/盘点/改革接力台/状态-主线.md",
+      "bytes": 110746,
+      "sha256": "33d5ea9e34cf78e7f7452fb2672a6b83d56aa4f033792e0e45455b097b4c3832"
+    },
+    {
+      "path": "本地AGENTS/工作总线/总控台.md",
+      "bytes": 32364,
+      "sha256": "02daad3dd63c05062dd82056487db794beba608fbd15f2e2bb3607b1d013c6d6"
+    },
+    {
+      "path": "本地AGENTS/工作总线/流水.jsonl",
+      "bytes": 70152,
+      "sha256": "9bbd04acf6b550563fe43f461857137a4012c6590ecc8d435983740026e7f68c"
+    },
+    {
+      "path": "本地AGENTS/工作总线/锁表.md",
+      "bytes": 39781,
+      "sha256": "acbd41367e336cbbe3542924b8e721dcb0f3be3975c11a0c2431984ce953020f"
+    },
+    {
+      "path": "本地AGENTS/现在.md",
+      "bytes": 10453,
+      "sha256": "124bf6ac61481ce93e0c82108f7e853c70705e9e13d8331fab474fc1053e4cd8"
+    }
+  ]
+}

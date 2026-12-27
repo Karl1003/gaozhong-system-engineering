@@ -2,7 +2,7 @@
   "package": "20261227-专项线-FL-S1试卷编目",
   "line": "专项线（商汤小浣熊）",
   "date": "2026-12-27",
-  "task": "FL-S1 批量编目高一上期末替代卷（第1—5批，收口）",
+  "task": "FL-S1 批量编目高一上期末替代卷（第1—5批，收口＋手写答案实况更正）",
   "corpus": {
     "pdfFiles": 32,
     "pages": 226,
@@ -24,18 +24,19 @@
       "cid_garbled_yw": 3,
       "no_answer_yw": 2,
       "no_answer_yy": 1,
-      "math_no_answer": 3,
-      "math_handwriting": 2,
+      "math_no_answer": 4,
+      "math_handwriting": 1,
       "physics_missing_page": 1,
       "biology_no_answer": 1
     },
+    "correction": "数学·华师一2024 实为空白卷（无答案）；数学·外校2025 有手写答案4页，需人工核对口径",
     "conclusion": "有答案且文字可读/可核的卷包已全部编目；余 13 卷需主线/用户给口径或补料"
   },
   "files": [
     {
       "path": "README-交付说明.md",
-      "bytes": 14767,
-      "sha256": "01473ecef8b67d6cdd17402649defb71b786f4162737846637ada3e2f095d90a"
+      "bytes": 15661,
+      "sha256": "0e719622a8632ff95efd20eed0ab14584a75b98b8fc279ef7ad88b513f22e05b"
     },
     {
       "path": "flash-batches/feedback.jsonl",

@@ -40,19 +40,19 @@
   ],
   "files": [
     {
-      "path": "README-交付说明.md",
-      "bytes": 5427,
-      "sha256": "d9f2bc79d1e988c5a1135bd3c42c3c63772eb2ad1d4e7a1b8acb2c79da3e1968"
-    },
-    {
       "path": "candidates/coverage-38.jsonl",
-      "bytes": 18806,
-      "sha256": "0660518d1fd3c1c4995814bf5502a945412d1811d5403080d0ce85e7624ea37d"
+      "bytes": 18671,
+      "sha256": "876a84c7b99a8b62ca677648ccb58cff1c05adc42b724e9c3b5a238676ead243"
     },
     {
       "path": "candidates/sx44-candidates.jsonl",
-      "bytes": 40616,
-      "sha256": "13eff23f3d658d2d5bca1306fb425458d411a713d489563517a13cb192b0013b"
+      "bytes": 54796,
+      "sha256": "0859e0c952449d0031ca81e9418aaa7984e638ffd4309708c6dfe0ebc1e48cad"
+    },
+    {
+      "path": "README-交付说明.md",
+      "bytes": 8400,
+      "sha256": "4484304570d0f6c968c5b0b6ddb256b8f776573ee1e333ee8b2f4166bae938bb"
     },
     {
       "path": "receipts/check-report.json",
@@ -70,6 +70,11 @@
       "sha256": "b86cd75221190400aad7b3af18259726cb623e768ac14a717e86c89f429468ae"
     },
     {
+      "path": "scripts/add_unit_map.py",
+      "bytes": 4497,
+      "sha256": "a1a66c12322c67ea0db1514c566fb86589c67d995795c9a799af3a5a7574e0ad"
+    },
+    {
       "path": "scripts/check_candidates.py",
       "bytes": 4725,
       "sha256": "1d93af56b494d378517fa00cf62e13bbda04374329914de894d52239c7a41a43"
@@ -84,5 +89,13 @@
       "bytes": 7106,
       "sha256": "569973f5cf571bd6f99c36bb4ac4148f76896ad2335ee2791ff40a77c3d94291"
     }
-  ]
+  ],
+  "unitMap": {
+    "candidates": 29,
+    "mapped": 26,
+    "pending": 3,
+    "rule": "B版题按知识点挂A版4.4节；A版小节标题文本层CID乱码，按节号+正文实读归属",
+    "aVersionPagesFilled": 5,
+    "script": "scripts/add_unit_map.py"
+  }
 }

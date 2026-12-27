@@ -1,0 +1,63 @@
+{
+  "paperId": "wh111-g1s-2022-2023-jz-hx",
+  "title": "荆州八县市2022—2023学年度第一学期期末联考高一化学试题",
+  "subjectCode": "HX",
+  "academicYear": "2022-2023",
+  "region": "荆州八县市",
+  "source": {
+    "site": "武汉教育资源网（wh111.com）",
+    "pageUrl": "https://www.wh111.com/lihuasheng/jingxuanshiti/gaozhonghuaxue/gaoyihuaxueqimo/2023-01-07/57442.html",
+    "rightsNote": "本地个人学习编目；可下载≠可再发布，公开传播与再授权范围待核",
+    "files": [
+      {"role": "questions", "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/化学/2022-2023_荆州八县市_化学_试题.pdf"},
+      {"role": "answers", "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/化学/2022-2023_荆州八县市_化学_答案.pdf"}
+    ]
+  },
+  "exam": {
+    "date": null,
+    "dateStatus": "not_seen",
+    "durationMin": 75,
+    "durationStatus": "seen",
+    "totalScore": 100,
+    "scoreBasis": "卷面第1页「测试时间:75分钟 卷面总分:100分」"
+  },
+  "pages": {
+    "questionPages": [1, 6],
+    "answerPages": [7, 11],
+    "pageLabel": "高一化学试题 第N页 共6页；参考答案 第N页 共5页",
+    "pageNumberBasis": "combined_index_two_files（试题PDF第1—6页记1—6，答案PDF第1—5页记7—11）"
+  },
+  "structure": [
+    {"section": "一", "kind": "single_choice", "questionNos": [1, 15], "scoreEach": 3, "subtotal": 45, "basis": "试题第1页「本题共15小题,每小题3分,共45分」"},
+    {"section": "二", "kind": "solution", "questionNos": [16, 19], "subtotal": 55, "scoreRule": "16/17/18题各14分，19题13分", "basis": "试题第4页「本题共4小题,共55分」＋各题括注分值"}
+  ],
+  "method": "local_text_layer_catalog_v1",
+  "catalogStatus": "indexed",
+  "catalogNotes": "试题与答案均为可用文字层（PyMuPDF 逐页提取），结构、分值、答案均取自文本层，未做 OCR、未联网；18题答案行缺失、16题小问分值不闭合两处已入 issues。",
+  "textLayerPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+  "issues": [
+    {"code": "subpart_score_mismatch", "pdfPage": 9, "questionNo": 16, "detail": "答案页第16题小问分值标注合计 12 分（2+2+2+2+2+2），卷面该题 14 分，差额 2 分待核；本题分值按卷面 14 分记，不按答案页分项回推", "severity": "medium"},
+    {"code": "answer_line_missing", "pdfPage": 10, "questionNo": 18, "detail": "第18题【答案】行在答案PDF文本层缺失（第3页末直接接第4页解析），答案值取自同页【解析】，未自行推算", "severity": "medium"}
+  ],
+  "items": [
+    {"questionNo": 1, "pdfPage": 1, "kind": "single_choice", "score": 3, "locator": "一/1", "topicTags": ["化学与社会", "生活与技术"], "answer": {"value": "D", "pdfPage": 7, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 2, "pdfPage": 1, "kind": "single_choice", "score": 3, "locator": "一/2", "topicTags": ["化学用语", "原子结构表示"], "answer": {"value": "B", "pdfPage": 7, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 3, "pdfPage": 1, "kind": "single_choice", "score": 3, "locator": "一/3", "topicTags": ["胶体", "分散系"], "answer": {"value": "C", "pdfPage": 7, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 4, "pdfPage": 1, "kind": "single_choice", "score": 3, "locator": "一/4", "topicTags": ["阿伏加德罗定律", "气体压强"], "answer": {"value": "D", "pdfPage": 7, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 5, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一/5", "topicTags": ["Na2O2性质", "化学计算"], "answer": {"value": "B", "pdfPage": 7, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 6, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一/6", "topicTags": ["化学实验装置", "除杂", "胶体分离"], "hasFigure": true, "answer": {"value": "C", "pdfPage": 7, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 7, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一/7", "topicTags": ["氧化还原反应", "P4结构", "阿伏加德罗常数"], "answer": {"value": "C", "pdfPage": 7, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 8, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一/8", "topicTags": ["物质的量", "NA判断"], "answer": {"value": "C", "pdfPage": 7, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 9, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一/9", "topicTags": ["离子反应", "离子方程式"], "answer": {"value": "A", "pdfPage": 7, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 10, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一/10", "topicTags": ["离子共存", "离子反应"], "answer": {"value": "B", "pdfPage": 7, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 11, "pdfPage": 3, "kind": "single_choice", "score": 3, "locator": "一/11", "topicTags": ["物质的量浓度", "质量分数"], "answer": {"value": "B", "pdfPage": 8, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 12, "pdfPage": 3, "kind": "single_choice", "score": 3, "locator": "一/12", "topicTags": ["物质用途", "钠及其化合物"], "answer": {"value": "C", "pdfPage": 8, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 13, "pdfPage": 3, "kind": "single_choice", "score": 3, "locator": "一/13", "topicTags": ["工艺流程", "无机综合", "氧化还原"], "hasFigure": true, "answer": {"value": "C", "pdfPage": 8, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 14, "pdfPage": 3, "kind": "single_choice", "score": 3, "locator": "一/14", "topicTags": ["氧化性强弱", "氧化还原反应"], "answer": {"value": "B", "pdfPage": 8, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 15, "pdfPage": 3, "kind": "single_choice", "score": 3, "locator": "一/15", "topicTags": ["氧化还原反应", "离子反应", "图像分析"], "hasFigure": true, "answer": {"value": "C", "pdfPage": 8, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 16, "pdfPage": 4, "kind": "solution", "score": 14, "locator": "二/16", "subparts": ["(1)", "(2)", "(3)", "(4)①", "(4)②", "(4)③"], "topicTags": ["电解质与非电解质", "离子方程式", "化学计算"], "hasFigure": true, "answer": {"value": {"(1)": "电解质：③⑥⑧；非电解质：④⑤", "(2)": "OH− + HCO3− = CO3^2− + H2O", "(3)": "Ba2+ + OH− + H+ + SO4^2− = BaSO4↓ + H2O", "(4)①": "HCO3− + H+ = H2O + CO2↑", "(4)②": "448 mL", "(4)③": "NaOH 与 Na2CO3，物质的量之比 1:4"}, "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}, "issues": [{"code": "subpart_score_mismatch", "pdfPage": 9, "detail": "答案页小问分值合计 12 分 ≠ 卷面 14 分，差额待核", "severity": "medium"}]},
+    {"questionNo": 17, "pdfPage": 4, "endPdfPage": 5, "kind": "solution", "score": 14, "locator": "二/17", "subparts": ["(1)", "(2)", "(3)"], "topicTags": ["铁及其化合物", "实验探究", "化学计算"], "answer": {"value": {"(1)": "过滤；FeSO4 + 2NH4HCO3 = FeCO3↓ + (NH4)2SO4 + CO2↑ + H2O", "(2)": "4FeCO3 + O2 = 2Fe2O3 + 4CO2（高温）；①Fe3+ + 3SCN− = Fe(SCN)3；②D；③H2O2 + 2Fe2+ + 2H+ = 2Fe3+ + 2H2O", "(3)": "83.52%"}, "pdfPage": 9, "endPdfPage": 10, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 18, "pdfPage": 5, "endPdfPage": 6, "kind": "solution", "score": 14, "locator": "二/18", "subparts": ["(1)", "(2)", "(3)", "(4)"], "topicTags": ["氯气及其化合物", "漂白粉制备", "溶液配制", "实验装置"], "hasFigure": true, "answer": {"value": {"(1)": "约 5.2 mL（11.6 mol/L 稀释至 100 mL 0.6 mol/L，计算值 5.17 mL）；量筒规格 10 mL；浓度偏大的原因：B、C", "(2)": "A 为分液漏斗；D 的作用是吸收尾气，防止空气污染", "(3)": "6Cl2 + 6Ca(OH)2 = Ca(ClO3)2 + 5CaCl2 + 6H2O；措施：将 U 形管置于冷水浴中", "(4)": "a:b = 7:1"}, "pdfPage": 10, "basis": "embedded_reference", "independentReview": false}, "issues": [{"code": "answer_line_missing", "pdfPage": 10, "detail": "【答案】行缺失，值取自同页【解析】", "severity": "medium"}]},
+    {"questionNo": 19, "pdfPage": 6, "kind": "solution", "score": 13, "locator": "二/19", "subparts": ["(1)", "(2)", "(3)", "(4)", "(5)"], "topicTags": ["元素周期表", "元素周期律", "原子结构"], "hasFigure": true, "answer": {"value": {"(1)": "S2− 结构示意图（答案页为图形，未转写）", "(2)": "第三周期；VIIA 族；BCD", "(3)": "HClO4 > H2SO4 > H2CO3", "(4)": "离子化合物；电子式形成过程（答案页为图形，未转写）", "(5)": "O；O 与 S 最外层电子数相同，O 原子半径更小，更易得电子"}, "pdfPage": 10, "basis": "embedded_reference", "independentReview": false}}
+  ]
+}

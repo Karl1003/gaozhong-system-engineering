@@ -1,0 +1,87 @@
+{
+  "schema": "workbench/exam-catalog/v1",
+  "paperId": "wh111-g1s-2023-2024-lx-sw",
+  "title": "武汉市部分重点中学2023—2024学年度上学期期末联考高一生物学试卷",
+  "subjectCode": "SW",
+  "grade": "高一上",
+  "academicYear": "2023-2024",
+  "term": "第一学期",
+  "region": "武汉市（部分重点中学联考）",
+  "paperRole": "期末替代卷",
+  "source": {
+    "site": "武汉教育资源网（wh111.com）",
+    "pageUrl": "https://www.wh111.com/lihuasheng/jingxuanshiti/gaozhongshengwu/gaoyishengwuqimo/2024-01-27/68605.html",
+    "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/生物/2023-2024_武汉六校_生物_试题+答案.pdf",
+    "sha256": "b69da982d017c1024d4df655c0d8af0d45cefb1de57a3a568955ddd26bb1298f",
+    "bytes": 3370271,
+    "rightsNote": "本地个人学习编目；可下载≠可再发布，公开传播与再授权范围待核",
+    "files": [
+      {
+        "role": "questions+answers",
+        "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/生物/2023-2024_武汉六校_生物_试题+答案.pdf",
+        "sha256": "b69da982d017c1024d4df655c0d8af0d45cefb1de57a3a568955ddd26bb1298f",
+        "bytes": 3370271,
+        "pdfPages": 5
+      }
+    ]
+  },
+  "exam": {
+    "date": "2024-01-25",
+    "dateStatus": "seen",
+    "durationMin": 75,
+    "durationStatus": "seen",
+    "totalScore": 100,
+    "scoreBasis": "卷面第1页「本试卷共8页,22题。满分100分。考试用时75分钟」",
+    "timeText": "考试时间：2024年1月25日上午10:15—11:30",
+    "setter": "武钢三中生物学学科组",
+    "reviewer": "圆创教育研究中心 湖北省武昌实验中学"
+  },
+  "pages": {
+    "questionPages": [
+      1,
+      4
+    ],
+    "answerPages": [
+      5,
+      5
+    ],
+    "pageLabel": "高一生物学试卷 第N页(共8页)；参考答案与评分细则 第1页(共1页)",
+    "pageNumberBasis": "pdf_page；本 PDF 为双页拼版扫描：PDF第1页=卷面1—2、第2页=3—4、第3页=5—6、第4页=7—8；PDF第5页为答案",
+    "printedPageCount": 8,
+    "pdfTotalNote": "卷面印「共8页」，PDF 实际 5 页（含答案 1 页），差异由双页拼版造成",
+    "pdfTotal": 5
+  },
+  "structure": [
+    {
+      "section": "一",
+      "kind": "single_choice",
+      "questionNos": [
+        1,
+        18
+      ],
+      "scoreEach": 2,
+      "subtotal": 36,
+      "basis": "卷面第1页「本题共18小题,每题2分,共36分。在每小题给出的四个选项中,只有一项是符合题目要求的」"
+    },
+    {
+      "section": "二",
+      "kind": "solution",
+      "questionNos": [
+        19,
+        22
+      ],
+      "subtotal": 64,
+      "scoreRule": "19题14分、20题18分、21题17分、22题15分",
+      "basis": "卷面第5页「本题含4小题,共64分」＋各题括注分值"
+    }
+  ],
+  "expectedItemCount": 22,
+  "catalog": {
+    "method": "local_render_visual_catalog_v1",
+    "contentState": "raw",
+    "catalogStatus": "visual_indexed",
+    "independentReview": false,
+    "activeEligible": false,
+    "notes": "全 PDF 为扫描页（文本层 58 字符/页），本机 PyMuPDF 130dpi 渲染后逐页视觉核对；答案与评分细则同 PDF 末页，答案值取自该页；未做公式级 OCR、未联网。"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "workbench/exam-catalog-run/v1",
+  "runId": "fls1-wh111-g1s-2023-2024-lx-sw-20261227T042456Z",
+  "paperId": "wh111-g1s-2023-2024-lx-sw",
+  "operator": "专项线（商汤小浣熊）",
+  "startedAt": "",
+  "finishedAt": "2026-12-27T04:24:56+00:00",
+  "status": "success",
+  "pdfCount": 1,
+  "pageCount": 5,
+  "itemCount": 22,
+  "scoreTotal": 100,
+  "textLayerPages": [],
+  "localRenderedPages": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "ocrEngine": null,
+  "ocrVersion": null,
+  "validationStatus": "PASS",
+  "validationErrors": [],
+  "sourceOnlyAnswerCount": 22,
+  "independentlyReviewedCount": 0,
+  "crossPageItems": 1,
+  "figureItems": 14,
+  "handwritingPages": [],
+  "unclearPages": [],
+  "issues": [
+    {
+      "code": "two_up_scan_page_mapping",
+      "pdfPage": 1,
+      "questionNo": null,
+      "detail": "卷面印「共8页」，PDF 5 页，1 个 PDF 页含 2 个卷面页；题级页码记 PDF 页，回原卷按 pageNumberBasis 换算",
+      "severity": "medium"
+    }
+  ],
+  "elapsedSec": null,
+  "blocker": null,
+  "samplePath": "flash-batches/wh111-g1s-2023-2024-lx-sw/paper.json",
+  "nextAction": "hold",
+  "validationNote": "全部检查通过"
+}

@@ -1,0 +1,4 @@
+{"code": "subpart_score_mismatch", "pdfPage": 9, "questionNo": 16, "detail": "答案页第16题小问分值标注合计 12 分（2+2+2+2+2+2），卷面该题 14 分，差额 2 分待核；本题分值按卷面 14 分记，不按答案页分项回推", "severity": "medium"}
+{"code": "answer_line_missing", "pdfPage": 10, "questionNo": 18, "detail": "第18题【答案】行在答案PDF文本层缺失（第3页末直接接第4页解析），答案值取自同页【解析】，未自行推算", "severity": "medium"}
+{"code": "subpart_score_mismatch", "pdfPage": 9, "detail": "答案页小问分值合计 12 分 ≠ 卷面 14 分，差额待核", "severity": "medium", "questionNo": 16, "itemId": "wh111-g1s-2022-2023-jz-hx-q16"}
+{"code": "answer_line_missing", "pdfPage": 10, "detail": "【答案】行缺失，值取自同页【解析】", "severity": "medium", "questionNo": 18, "itemId": "wh111-g1s-2022-2023-jz-hx-q18"}

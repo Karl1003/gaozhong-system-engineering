@@ -1,0 +1,82 @@
+{
+  "schema": "workbench/exam-catalog/v1",
+  "paperId": "wh111-g1s-2024-2025-lx-hx",
+  "title": "武汉市部分重点中学2024—2025学年度上学期期末联考高一化学试卷",
+  "subjectCode": "HX",
+  "grade": "高一上",
+  "academicYear": "2024-2025",
+  "term": "第一学期",
+  "region": "武汉市（部分重点中学联考）",
+  "paperRole": "期末替代卷",
+  "source": {
+    "site": "武汉教育资源网（wh111.com）",
+    "pageUrl": "https://www.wh111.com/lihuasheng/jingxuanshiti/gaozhonghuaxue/gaoyihuaxueqimo/2025-01-18/77859.html",
+    "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/化学/2024-2025_武汉六校_化学_试题.pdf",
+    "sha256": "53a5445e54d2332bbcaf6c0f55e857147cedbe3e49b6cfbdefe5a70e272fdf66",
+    "bytes": 1186699,
+    "rightsNote": "本地个人学习编目；可下载≠可再发布，公开传播与再授权范围待核",
+    "files": [
+      {
+        "role": "questions",
+        "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/化学/2024-2025_武汉六校_化学_试题.pdf",
+        "sha256": "53a5445e54d2332bbcaf6c0f55e857147cedbe3e49b6cfbdefe5a70e272fdf66",
+        "bytes": 1186699,
+        "pdfPages": 8
+      }
+    ]
+  },
+  "exam": {
+    "date": "2025-01-15",
+    "dateStatus": "seen",
+    "durationMin": 75,
+    "durationStatus": "seen",
+    "totalScore": 100,
+    "scoreBasis": "卷面第1页「本试卷共7页,19题。满分100分。考试用时75分钟」",
+    "timeText": "考试时间：2025年1月15日上午11:00—12:15",
+    "setter": "湖北省武昌实验中学",
+    "reviewer": "圆创教育研究中心 武汉市第一中学"
+  },
+  "pages": {
+    "questionPages": [
+      1,
+      8
+    ],
+    "answerPages": [],
+    "pageLabel": "高一化学试卷 第N页(共8页)",
+    "pageNumberBasis": "pdf_page",
+    "pdfTotal": 8
+  },
+  "structure": [
+    {
+      "section": "一",
+      "kind": "single_choice",
+      "questionNos": [
+        1,
+        15
+      ],
+      "scoreEach": 3,
+      "subtotal": 45,
+      "basis": "卷面第1页「本题共15小题,每小题3分,共45分」"
+    },
+    {
+      "section": "二",
+      "kind": "solution",
+      "questionNos": [
+        16,
+        19
+      ],
+      "subtotal": 55,
+      "scoreRule": "16题13分、17题14分、18题14分、19题14分",
+      "basis": "卷面第5页「本题共4小题,共55分」＋各题括注分值"
+    }
+  ],
+  "expectedItemCount": 19,
+  "catalog": {
+    "method": "local_render_visual_catalog_v1",
+    "contentState": "raw",
+    "catalogStatus": "indexed_no_answer",
+    "independentReview": false,
+    "activeEligible": false,
+    "notes": "全 PDF 为扫描页（文本层 117 字符/页），本机 PyMuPDF 渲染后逐页视觉核对；卷内无答案页，16—19 题填空处为空白，1—15 题无答案；不自行推算答案。"
+  }
+}

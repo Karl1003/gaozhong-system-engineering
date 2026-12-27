@@ -1,0 +1,67 @@
+{
+  "paperId": "wh111-g1s-2024-2025-lx-hx",
+  "title": "武汉市部分重点中学2024—2025学年度上学期期末联考高一化学试卷",
+  "subjectCode": "HX",
+  "academicYear": "2024-2025",
+  "region": "武汉市（部分重点中学联考）",
+  "source": {
+    "site": "武汉教育资源网（wh111.com）",
+    "pageUrl": "https://www.wh111.com/lihuasheng/jingxuanshiti/gaozhonghuaxue/gaoyihuaxueqimo/2025-01-18/77859.html",
+    "rightsNote": "本地个人学习编目；可下载≠可再发布，公开传播与再授权范围待核",
+    "files": [
+      {"role": "questions", "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/化学/2024-2025_武汉六校_化学_试题.pdf"}
+    ]
+  },
+  "exam": {
+    "date": "2025-01-15",
+    "dateStatus": "seen",
+    "durationMin": 75,
+    "durationStatus": "seen",
+    "totalScore": 100,
+    "scoreBasis": "卷面第1页「本试卷共7页,19题。满分100分。考试用时75分钟」",
+    "timeText": "考试时间：2025年1月15日上午11:00—12:15",
+    "setter": "湖北省武昌实验中学",
+    "reviewer": "圆创教育研究中心 武汉市第一中学"
+  },
+  "pages": {
+    "questionPages": [1, 8],
+    "answerPages": [],
+    "pageLabel": "高一化学试卷 第N页(共8页)",
+    "pageNumberBasis": "pdf_page"
+  },
+  "structure": [
+    {"section": "一", "kind": "single_choice", "questionNos": [1, 15], "scoreEach": 3, "subtotal": 45, "basis": "卷面第1页「本题共15小题,每小题3分,共45分」"},
+    {"section": "二", "kind": "solution", "questionNos": [16, 19], "subtotal": 55, "scoreRule": "16题13分、17题14分、18题14分、19题14分", "basis": "卷面第5页「本题共4小题,共55分」＋各题括注分值"}
+  ],
+  "method": "local_render_visual_catalog_v1",
+  "catalogStatus": "indexed_no_answer",
+  "catalogNotes": "全 PDF 为扫描页（文本层 117 字符/页），本机 PyMuPDF 渲染后逐页视觉核对；卷内无答案页，16—19 题填空处为空白，1—15 题无答案；不自行推算答案。",
+  "localRenderedPages": [1, 2, 3, 4, 5, 6, 7, 8],
+  "blocker": "answer_missing_all_items：本卷无答案页，19 题 answer.value 均为 null；EXT-C 验收器 validate_catalog.py 要求每题 answer 非空，与交接包 §6.2「无答案仍可编目、answer 显式缺失」冲突，需主线裁定扩契约",
+  "nextAction": "hold",
+  "issues": [
+    {"code": "printed_page_count_conflict", "pdfPage": 1, "questionNo": null, "detail": "卷头印「本试卷共7页」，页脚印「第N页(共8页)」，PDF 实际 8 页；以 PDF 实测 8 页为准，卷头数字存疑待核", "severity": "low"},
+    {"code": "answer_missing_all", "pdfPage": null, "questionNo": null, "detail": "全卷无答案页且填空处空白，19 题答案全部缺失；按交接包 §6.2 显式记 null，进入补料队列，不自算答案", "severity": "high"}
+  ],
+  "items": [
+    {"questionNo": 1, "pdfPage": 1, "kind": "single_choice", "score": 3, "locator": "一/1", "topicTags": ["铝的性质", "合金", "稀土"], "answer": {"value": null, "pdfPage": null, "basis": "missing", "independentReview": false}},
+    {"questionNo": 2, "pdfPage": 1, "kind": "single_choice", "score": 3, "locator": "一/2", "topicTags": ["化学用语", "电子式", "结构示意图"], "answer": {"value": null, "pdfPage": null, "basis": "missing", "independentReview": false}},
+    {"questionNo": 3, "pdfPage": 1, "kind": "single_choice", "score": 3, "locator": "一/3", "topicTags": ["氮及其化合物"], "answer": {"value": null, "pdfPage": null, "basis": "missing", "independentReview": false}},
+    {"questionNo": 4, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一/4", "topicTags": ["物质的量", "阿伏加德罗常数"], "answer": {"value": null, "pdfPage": null, "basis": "missing", "independentReview": false}},
+    {"questionNo": 5, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一/5", "topicTags": ["元素周期律", "表格推断"], "answer": {"value": null, "pdfPage": null, "basis": "missing", "independentReview": false}},
+    {"questionNo": 6, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一/6", "topicTags": ["离子共存"], "answer": {"value": null, "pdfPage": null, "basis": "missing", "independentReview": false}},
+    {"questionNo": 7, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一/7", "topicTags": ["铝及其化合物", "转化关系", "两性"], "hasFigure": true, "answer": {"value": null, "pdfPage": null, "basis": "missing", "independentReview": false}},
+    {"questionNo": 8, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一/8", "topicTags": ["离子方程式正误"], "hasFigure": true, "answer": {"value": null, "pdfPage": null, "basis": "missing", "independentReview": false}},
+    {"questionNo": 9, "pdfPage": 3, "kind": "single_choice", "score": 3, "locator": "一/9", "topicTags": ["元素推断", "元素周期律"], "hasFigure": true, "answer": {"value": null, "pdfPage": null, "basis": "missing", "independentReview": false}},
+    {"questionNo": 10, "pdfPage": 3, "kind": "single_choice", "score": 3, "locator": "一/10", "topicTags": ["铜与铁盐", "氧化还原"], "answer": {"value": null, "pdfPage": null, "basis": "missing", "independentReview": false}},
+    {"questionNo": 11, "pdfPage": 3, "kind": "single_choice", "score": 3, "locator": "一/11", "topicTags": ["氯气性质", "新制氯水", "漂白性"], "hasFigure": true, "answer": {"value": null, "pdfPage": null, "basis": "missing", "independentReview": false}},
+    {"questionNo": 12, "pdfPage": 3, "kind": "single_choice", "score": 3, "locator": "一/12", "topicTags": ["浓硫酸", "铝的钝化"], "hasFigure": true, "answer": {"value": null, "pdfPage": null, "basis": "missing", "independentReview": false}},
+    {"questionNo": 13, "pdfPage": 3, "kind": "single_choice", "score": 3, "locator": "一/13", "topicTags": ["铝热反应", "镁铝合金", "化学计算"], "answer": {"value": null, "pdfPage": null, "basis": "missing", "independentReview": false}},
+    {"questionNo": 14, "pdfPage": 4, "kind": "single_choice", "score": 3, "locator": "一/14", "topicTags": ["硝酸铵", "氮肥", "离子方程式"], "hasFigure": true, "answer": {"value": null, "pdfPage": null, "basis": "missing", "independentReview": false}},
+    {"questionNo": 15, "pdfPage": 4, "kind": "single_choice", "score": 3, "locator": "一/15", "topicTags": ["侯氏制碱法", "纯碱制备", "流程图"], "hasFigure": true, "answer": {"value": null, "pdfPage": null, "basis": "missing", "independentReview": false}},
+    {"questionNo": 16, "pdfPage": 5, "kind": "solution", "score": 13, "locator": "二/16", "subparts": ["(1)", "(2)", "(3)", "(4)", "(5)"], "topicTags": ["KMnO4溶液配制", "滴定", "化学计算"], "hasFigure": true, "answer": {"value": null, "pdfPage": null, "basis": "missing", "independentReview": false}},
+    {"questionNo": 17, "pdfPage": 6, "kind": "solution", "score": 14, "locator": "二/17", "subparts": ["(1)", "(2)", "(3)", "(4)", "(5)", "(6)"], "topicTags": ["元素周期表", "元素周期律", "电子式", "离子半径"], "hasFigure": true, "answer": {"value": null, "pdfPage": null, "basis": "missing", "independentReview": false}},
+    {"questionNo": 18, "pdfPage": 7, "kind": "solution", "score": 14, "locator": "二/18", "subparts": ["(1)", "(2)", "(3)", "(4)", "(5)", "(6)", "(7)"], "topicTags": ["NaCl转化", "电解质", "侯氏制碱法", "氯气性质", "化学计算"], "hasFigure": true, "answer": {"value": null, "pdfPage": null, "basis": "missing", "independentReview": false}},
+    {"questionNo": 19, "pdfPage": 8, "kind": "solution", "score": 14, "locator": "二/19", "subparts": ["(1)", "(2)", "(3)", "(4)", "(5)", "(6)", "(7)"], "topicTags": ["ClO2制备", "硫铁矿", "氧化还原", "化学计算"], "hasFigure": true, "answer": {"value": null, "pdfPage": null, "basis": "missing", "independentReview": false}}
+  ]
+}

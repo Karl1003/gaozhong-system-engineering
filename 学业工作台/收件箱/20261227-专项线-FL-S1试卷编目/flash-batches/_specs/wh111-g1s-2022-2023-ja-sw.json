@@ -1,0 +1,68 @@
+{
+  "paperId": "wh111-g1s-2022-2023-ja-sw",
+  "title": "2022～2023学年度第一学期期末质量检测高一生物试卷（江岸区）",
+  "subjectCode": "SW",
+  "academicYear": "2022-2023",
+  "region": "武汉市江岸区",
+  "source": {
+    "site": "武汉教育资源网（wh111.com）",
+    "pageUrl": "https://www.wh111.com/lihuasheng/jingxuanshiti/gaozhongshengwu/gaoyishengwuqimo/2023-01-31/57923.html",
+    "rightsNote": "本地个人学习编目；可下载≠可再发布，公开传播与再授权范围待核",
+    "files": [
+      {"role": "questions", "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/生物/2022-2023_江岸区_生物_试题.pdf"},
+      {"role": "answers", "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/生物/2022-2023_江岸区_生物_答案.pdf"}
+    ]
+  },
+  "exam": {
+    "date": null,
+    "dateStatus": "not_seen",
+    "durationMin": null,
+    "durationStatus": "not_seen",
+    "totalScore": 100,
+    "scoreBasis": "第1页「一、选择题:本题共20小题,每小题2分,共40分」＋21题14分、22题16分、23题14分、24题16分＝60，合计100；卷面未印总分与时长"
+  },
+  "pages": {
+    "questionPages": [1, 8],
+    "answerPages": [9, 9],
+    "pageLabel": "·1·至·8·（试题）；答案页无页码标注",
+    "pageNumberBasis": "combined_index_two_files（试题PDF第1—8页记1—8，答案PDF第1页记9）"
+  },
+  "structure": [
+    {"section": "一", "kind": "single_choice", "questionNos": [1, 20], "scoreEach": 2, "subtotal": 40, "basis": "试题第1页「本题共20小题,每小题2分,共40分。每小题给出的四个选项中,只有一个选项符合题目要求」"},
+    {"section": "二", "kind": "solution", "questionNos": [21, 24], "subtotal": 60, "scoreRule": "21题14分、22题16分、23题14分、24题16分", "basis": "试题第6—8页各题括注分值"}
+  ],
+  "method": "local_render_visual_catalog_v1",
+  "catalogStatus": "visual_indexed",
+  "catalogNotes": "试题 8 页为扫描页（文本层 13 字符/页），本机 PyMuPDF 130dpi 渲染后逐页视觉核对；答案 1 页有文字层，答案值取自文本层；未做公式级 OCR、未联网。",
+  "textLayerPages": [9],
+  "localRenderedPages": [1, 2, 3, 4, 5, 6, 7, 8],
+  "issues": [
+    {"code": "duration_not_printed", "pdfPage": 1, "questionNo": null, "detail": "卷面未见考试时长与总分字样，时长 null＋not_seen，总分由分段分值相加得 100", "severity": "low"}
+  ],
+  "items": [
+    {"questionNo": 1, "pdfPage": 1, "kind": "single_choice", "score": 2, "locator": "一/1", "topicTags": ["原核细胞与真核细胞", "蓝细菌", "黏菌"], "answer": {"value": "C", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 2, "pdfPage": 1, "kind": "single_choice", "score": 2, "locator": "一/2", "topicTags": ["元素组成", "大量元素", "富营养化"], "answer": {"value": "C", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 3, "pdfPage": 1, "kind": "single_choice", "score": 2, "locator": "一/3", "topicTags": ["种子萌发", "脂肪与糖类转化", "曲线分析"], "hasFigure": true, "answer": {"value": "B", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 4, "pdfPage": 1, "kind": "single_choice", "score": 2, "locator": "一/4", "topicTags": ["蛋白质结构与功能", "胶原蛋白"], "answer": {"value": "A", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 5, "pdfPage": 2, "kind": "single_choice", "score": 2, "locator": "一/5", "topicTags": ["脂质体", "细胞膜流动性", "药物运载"], "hasFigure": true, "answer": {"value": "D", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 6, "pdfPage": 2, "kind": "single_choice", "score": 2, "locator": "一/6", "topicTags": ["分泌蛋白", "共翻译转运", "信号肽"], "hasFigure": true, "answer": {"value": "C", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 7, "pdfPage": 2, "endPdfPage": 3, "kind": "single_choice", "score": 2, "locator": "一/7", "topicTags": ["物质跨膜运输", "主动运输", "协同运输"], "hasFigure": true, "answer": {"value": "C", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 8, "pdfPage": 3, "kind": "single_choice", "score": 2, "locator": "一/8", "topicTags": ["酶促反应", "中间复合物学说"], "answer": {"value": "D", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 9, "pdfPage": 3, "kind": "single_choice", "score": 2, "locator": "一/9", "topicTags": ["细胞器功能", "分泌蛋白合成"], "answer": {"value": "C", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 10, "pdfPage": 3, "kind": "single_choice", "score": 2, "locator": "一/10", "topicTags": ["细胞器分离", "差速离心", "DNA分布"], "hasFigure": true, "answer": {"value": "C", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 11, "pdfPage": 3, "kind": "single_choice", "score": 2, "locator": "一/11", "topicTags": ["内质网钙通道", "TMCO1", "通道蛋白"], "answer": {"value": "D", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 12, "pdfPage": 4, "kind": "single_choice", "score": 2, "locator": "一/12", "topicTags": ["小肠上皮细胞", "物质进出方式", "转运蛋白"], "hasFigure": true, "answer": {"value": "B", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 13, "pdfPage": 4, "kind": "single_choice", "score": 2, "locator": "一/13", "topicTags": ["渗透作用", "质壁分离", "细胞液浓度"], "hasFigure": true, "answer": {"value": "C", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 14, "pdfPage": 4, "endPdfPage": 5, "kind": "single_choice", "score": 2, "locator": "一/14", "topicTags": ["渗透作用装置", "失水量曲线", "渗透平衡"], "hasFigure": true, "answer": {"value": "D", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 15, "pdfPage": 5, "kind": "single_choice", "score": 2, "locator": "一/15", "topicTags": ["细胞分裂", "线粒体分配", "细胞骨架"], "answer": {"value": "C", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 16, "pdfPage": 5, "kind": "single_choice", "score": 2, "locator": "一/16", "topicTags": ["细胞融合实验", "膜流动性", "温度影响"], "hasFigure": true, "answer": {"value": "B", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 17, "pdfPage": 5, "kind": "single_choice", "score": 2, "locator": "一/17", "topicTags": ["对照实验", "实验设计"], "answer": {"value": "A", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 18, "pdfPage": 5, "endPdfPage": 6, "kind": "single_choice", "score": 2, "locator": "一/18", "topicTags": ["光合细菌膜蛋白", "ATP合成", "重组囊泡"], "hasFigure": true, "answer": {"value": "A", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 19, "pdfPage": 6, "kind": "single_choice", "score": 2, "locator": "一/19", "topicTags": ["无氧呼吸", "乳酸发酵", "马铃薯块茎"], "answer": {"value": "B", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 20, "pdfPage": 6, "kind": "single_choice", "score": 2, "locator": "一/20", "topicTags": ["光合速率与呼吸速率", "密闭容器", "CO2变化"], "answer": {"value": "B", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 21, "pdfPage": 6, "endPdfPage": 7, "kind": "solution", "score": 14, "locator": "二/21", "subparts": ["(1)", "(2)", "(3)", "(4)"], "topicTags": ["细胞自噬", "溶酶体", "细胞器膜", "高尔基体"], "hasFigure": true, "answer": {"value": {"(1)": "脂质和蛋白质", "(2)": "[b]高尔基体", "(3)": "4 层磷脂分子；[a]内质网", "(4)": "留在细胞内再利用或排出细胞外；分解衰老、损伤的细胞器，分解错误折叠的蛋白质，使细胞重新获得物质和能量（4分）"}, "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 22, "pdfPage": 7, "kind": "solution", "score": 16, "locator": "二/22", "subparts": ["(1)", "(2)", "(3)", "(4)"], "topicTags": ["过氧化氢酶", "酶活性", "最适pH", "实验设计"], "hasFigure": true, "answer": {"value": {"(1)": "酶降低活化能的作用更显著", "(2)": "温度；pH", "(3)": "增大 H2O2 溶液的浓度", "(4)": "pH；酶活性（或反应速率、氧气生成速率）；酶活性最高（或最大反应速率、最大氧气生成速率）时对应的 pH 即为最适 pH（4分）"}, "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 23, "pdfPage": 7, "endPdfPage": 8, "kind": "solution", "score": 14, "locator": "二/23", "subparts": ["(1)", "(2)", "(3)", "(4)"], "topicTags": ["主动运输", "载体蛋白", "根细胞吸收", "呼吸速率"], "hasFigure": true, "answer": {"value": {"(1)": "主动运输；主动运输需要呼吸作用提供能量，氧气浓度小于 a 点，根细胞对 NO3− 的吸收速率与氧气浓度呈正相关（4分）", "(2)": "主动运输需要载体蛋白，此时载体蛋白达到饱和", "(3)": "甲的 NO3− 最大吸收速率大于乙，甲需要能量多，消耗氧气多（4分）", "(4)": "定期松土"}, "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 24, "pdfPage": 8, "kind": "solution", "score": 16, "locator": "二/24", "subparts": ["(1)", "(2)", "(3)"], "topicTags": ["光合作用", "C3/C4/CAM植物", "碳同化途径", "干旱适应"], "hasFigure": true, "answer": {"value": {"(1)": "叶绿体基质；NADPH 和 ATP；干旱炎热环境中植物为减少蒸腾作用气孔大量关闭，CO2 进入叶片组织大幅减少，光合作用强度明显减弱（4分）", "(2)": "更低浓度的 CO2", "(3)": "低；苹果酸分解和细胞呼吸；CO2 的固定"}, "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}}
+  ]
+}

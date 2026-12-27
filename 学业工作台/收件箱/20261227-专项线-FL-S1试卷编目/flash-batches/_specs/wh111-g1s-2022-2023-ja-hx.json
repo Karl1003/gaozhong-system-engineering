@@ -1,0 +1,65 @@
+{
+  "paperId": "wh111-g1s-2022-2023-ja-hx",
+  "title": "2022—2023学年度第一学期期末质量检测高一化学试卷（江岸区）",
+  "subjectCode": "HX",
+  "academicYear": "2022-2023",
+  "region": "武汉市江岸区",
+  "source": {
+    "site": "武汉教育资源网（wh111.com）",
+    "pageUrl": "https://www.wh111.com/lihuasheng/jingxuanshiti/gaozhonghuaxue/gaoyihuaxueqimo/2023-01-31/57922.html",
+    "rightsNote": "本地个人学习编目；可下载≠可再发布，公开传播与再授权范围待核",
+    "files": [
+      {"role": "questions", "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/化学/2022-2023_江岸区_化学_试题.pdf"},
+      {"role": "answers", "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/化学/2022-2023_江岸区_化学_答案.pdf"}
+    ]
+  },
+  "exam": {
+    "date": null,
+    "dateStatus": "not_seen",
+    "durationMin": null,
+    "durationStatus": "not_seen",
+    "totalScore": 100,
+    "scoreBasis": "第1页「一、选择题…3分×10=30分」＋第4页「二、选择题…4分×5=20分」＋第6页「三、非选择题(4个小题,共50分)」＝100；卷面未印总分与时长字样"
+  },
+  "pages": {
+    "questionPages": [1, 8],
+    "answerPages": [9, 9],
+    "pageLabel": "·1·至·8·（试题）；答案页无页码标注",
+    "pageNumberBasis": "combined_index_two_files（试题PDF第1—8页记1—8，答案PDF第1页记9）"
+  },
+  "structure": [
+    {"section": "一", "kind": "single_choice", "questionNos": [1, 10], "scoreEach": 3, "subtotal": 30, "basis": "试题第1页括注「3分×10=30分」"},
+    {"section": "二", "kind": "single_choice", "questionNos": [11, 15], "scoreEach": 4, "subtotal": 20, "basis": "试题第4页括注「4分×5=20分」"},
+    {"section": "三", "kind": "solution", "questionNos": [16, 19], "subtotal": 50, "scoreRule": "16题15分、17题11分、18题15分、19题9分", "basis": "试题第6页「三、非选择题(4个小题,共50分)」＋各题括注分值"}
+  ],
+  "method": "local_render_visual_catalog_v1",
+  "catalogStatus": "visual_indexed",
+  "catalogNotes": "试题 8 页为扫描页（文本层仅 13 字符/页），由本机 PyMuPDF 130dpi 渲染后逐页视觉核对；答案 1 页有文字层，答案值取自文本层；未做公式级 OCR、未联网。",
+  "textLayerPages": [9],
+  "localRenderedPages": [1, 2, 3, 4, 5, 6, 7, 8],
+  "issues": [
+    {"code": "duration_not_printed", "pdfPage": 1, "questionNo": null, "detail": "卷面未见考试时长与卷面总分字样，时长按 null＋not_seen 记录，总分由三段分值相加得 100", "severity": "low"},
+    {"code": "answer_figure_not_transcribed", "pdfPage": 9, "questionNo": 17, "detail": "17(2) 电子式答案为图形，未转写为文本，需人工看图核对", "severity": "low"}
+  ],
+  "items": [
+    {"questionNo": 1, "pdfPage": 1, "kind": "single_choice", "score": 3, "locator": "一/1", "topicTags": ["化学与社会", "生活与技术"], "answer": {"value": "B", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 2, "pdfPage": 1, "kind": "single_choice", "score": 3, "locator": "一/2", "topicTags": ["化学与职业"], "answer": {"value": "D", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 3, "pdfPage": 1, "kind": "single_choice", "score": 3, "locator": "一/3", "topicTags": ["氧化还原反应", "阿伏加德罗常数", "反应过程图"], "hasFigure": true, "answer": {"value": "C", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 4, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一/4", "topicTags": ["物质性质与用途", "合金", "焰色反应", "电子式"], "answer": {"value": "D", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 5, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一/5", "topicTags": ["元素周期表", "元素性质递变"], "hasFigure": true, "answer": {"value": "B", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 6, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一/6", "topicTags": ["元素周期律", "推断", "熔沸点"], "answer": {"value": "C", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 7, "pdfPage": 3, "kind": "single_choice", "score": 3, "locator": "一/7", "topicTags": ["实验操作与现象", "钠燃烧", "Fe2+检验", "氯水漂白", "胶体"], "answer": {"value": "A", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 8, "pdfPage": 3, "kind": "single_choice", "score": 3, "locator": "一/8", "topicTags": ["钠及其化合物", "铝及其化合物", "图像分析"], "hasFigure": true, "answer": {"value": "D", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 9, "pdfPage": 3, "kind": "single_choice", "score": 3, "locator": "一/9", "topicTags": ["铝的提取", "工艺流程", "离子方程式"], "hasFigure": true, "answer": {"value": "D", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 10, "pdfPage": 4, "kind": "single_choice", "score": 3, "locator": "一/10", "topicTags": ["元素推断", "周期律", "化学键"], "answer": {"value": "D", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 11, "pdfPage": 4, "kind": "single_choice", "score": 4, "locator": "二/11", "topicTags": ["离子方程式正误"], "answer": {"value": "B", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 12, "pdfPage": 4, "kind": "single_choice", "score": 4, "locator": "二/12", "topicTags": ["实验仪器选择", "分离提纯"], "hasFigure": true, "answer": {"value": "C", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 13, "pdfPage": 4, "endPdfPage": 5, "kind": "single_choice", "score": 4, "locator": "二/13", "topicTags": ["元素推断", "原子半径", "氧化还原"], "hasFigure": true, "answer": {"value": "A", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 14, "pdfPage": 5, "kind": "single_choice", "score": 4, "locator": "二/14", "topicTags": ["沉淀法除铁", "图像分析", "pH影响"], "hasFigure": true, "answer": {"value": "D", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 15, "pdfPage": 5, "kind": "single_choice", "score": 4, "locator": "二/15", "topicTags": ["铁的氧化物", "化学式计算", "氧化还原"], "hasFigure": true, "answer": {"value": "C", "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 16, "pdfPage": 6, "kind": "solution", "score": 15, "locator": "三/16", "subparts": ["(1)", "(2)", "(3)", "(4)①", "(4)②"], "topicTags": ["金属及其化合物", "离子共存", "溶液配制", "除杂", "离子方程式"], "answer": {"value": {"(1)": "C", "(2)": "铁粉（或铁钉）；防止 Fe2+ 被氧化", "(3)": "40.0 g；100 mL 容量瓶和胶头滴管；偏大", "(4)①": "Cl2 或 H2O2、稀盐酸；2Fe2+ + Cl2 = 2Fe3+ + 2Cl− 或 2Fe2+ + H2O2 + 2H+ = 2Fe3+ + 2H2O", "(4)②": "NaOH 溶液；2OH− + Al2O3 = 2AlO2− + H2O"}, "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 17, "pdfPage": 6, "kind": "solution", "score": 11, "locator": "三/17", "subparts": ["(1)", "(2)", "(3)", "(4)", "(5)"], "topicTags": ["元素周期律", "原子结构", "电子式"], "hasFigure": true, "answer": {"value": {"(1)": "第三周期第ⅢA族", "(2)": "电子式（答案页为图形，未转写）", "(3)": "HClO4", "(4)": "Na2CO3、NaHCO3；物质的量之比 1:1", "(5)": "Al3+ + 3NH3·H2O = Al(OH)3↓ + 3NH4+"}, "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}, "issues": [{"code": "answer_figure_not_transcribed", "pdfPage": 9, "detail": "(2) 答案为电子式图形，未转写", "severity": "low"}]},
+    {"questionNo": 18, "pdfPage": 7, "kind": "solution", "score": 15, "locator": "三/18", "subparts": ["(1)", "(2)", "(3)", "(4)a", "(4)b", "(5)"], "topicTags": ["氯化铁制备", "实验装置", "氯气性质", "化学计算"], "hasFigure": true, "answer": {"value": {"(1)": "检查装置的气密性", "(2)": "浓硫酸；防止水蒸气进入装置Ⅴ中", "(3)": "吸收未反应的氯气，防止污染空气", "(4)": "溶液变成血红色；a．SCN− 中硫元素为 −2 价，具有还原性，氯水具有氧化性；b．取少量褪色后的溶液于试管中，滴入 KSCN 溶液，溶液变红；或滴入 BaCl2 溶液，产生白色沉淀", "(5)": "16"}, "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 19, "pdfPage": 8, "kind": "solution", "score": 9, "locator": "三/19", "subparts": ["(1)", "(2)", "(3)"], "topicTags": ["金属与酸反应", "化学计算", "氢氧化铝沉淀"], "answer": {"value": {"(1)": "③；1.8 g＜m≤5.6 g", "(2)": "4.6 g＜m≤5.6 g；先无明显现象，后有白色沉淀生成，白色沉淀迅速变成灰绿色，最终变成红褐色", "(3)": "0.1 L 或 0.23 L"}, "pdfPage": 9, "basis": "embedded_reference", "independentReview": false}}
+  ]
+}

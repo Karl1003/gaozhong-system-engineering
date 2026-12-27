@@ -1,0 +1,2 @@
+{"code": "printed_page_count_conflict", "pdfPage": 1, "questionNo": null, "detail": "卷头印「本试卷共7页」，页脚印「第N页(共8页)」，PDF 实际 8 页；以 PDF 实测 8 页为准，卷头数字存疑待核", "severity": "low"}
+{"code": "answer_missing_all", "pdfPage": null, "questionNo": null, "detail": "全卷无答案页且填空处空白，19 题答案全部缺失；按交接包 §6.2 显式记 null，进入补料队列，不自算答案", "severity": "high"}

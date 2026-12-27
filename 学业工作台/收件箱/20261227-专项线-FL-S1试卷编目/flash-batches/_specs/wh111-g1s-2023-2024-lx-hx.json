@@ -1,0 +1,65 @@
+{
+  "paperId": "wh111-g1s-2023-2024-lx-hx",
+  "title": "武汉市部分重点中学2023—2024学年度上学期期末联考高一化学试卷",
+  "subjectCode": "HX",
+  "academicYear": "2023-2024",
+  "region": "武汉市（部分重点中学联考）",
+  "source": {
+    "site": "武汉教育资源网（wh111.com）",
+    "pageUrl": "https://www.wh111.com/lihuasheng/jingxuanshiti/gaozhonghuaxue/gaoyihuaxueqimo/2024-01-27/68604.html",
+    "rightsNote": "本地个人学习编目；可下载≠可再发布，公开传播与再授权范围待核",
+    "files": [
+      {"role": "questions+answers", "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/化学/2023-2024_武汉六校_化学_试题+答案.pdf"}
+    ]
+  },
+  "exam": {
+    "date": "2024-01-24",
+    "dateStatus": "seen",
+    "durationMin": 75,
+    "durationStatus": "seen",
+    "totalScore": 100,
+    "scoreBasis": "卷面第1页「本试卷共8页,19题。满分100分。考试用时75分钟」",
+    "timeText": "考试时间：2024年1月24日上午11:00—12:15"
+  },
+  "pages": {
+    "questionPages": [1, 4],
+    "answerPages": [5, 5],
+    "pageLabel": "高一化学试卷 第N页(共8页)；参考答案与评分细则 第1页(共1页)",
+    "pageNumberBasis": "pdf_page；本 PDF 为双页拼版扫描，1 个 PDF 页含 2 个卷面页：PDF第1页=卷面1—2、第2页=3—4、第3页=5—6、第4页=7—8；PDF第5页为答案",
+    "printedPageCount": 8,
+    "pdfTotalNote": "卷面印「共8页」，PDF 实际 5 页（含答案 1 页），差异由双页拼版造成，非缺页"
+  },
+  "structure": [
+    {"section": "一", "kind": "single_choice", "questionNos": [1, 15], "scoreEach": 3, "subtotal": 45, "basis": "卷面第1页「本题共15小题,每小题3分,共45分」"},
+    {"section": "二", "kind": "solution", "questionNos": [16, 19], "subtotal": 55, "scoreRule": "16题13分、17题14分、18题14分、19题14分", "basis": "卷面第5页「本题共4小题,共55分」＋各题括注分值"}
+  ],
+  "method": "local_render_visual_catalog_v1",
+  "catalogStatus": "visual_indexed",
+  "catalogNotes": "全 PDF 为扫描页（文本层 58 字符/页），本机 PyMuPDF 130dpi 渲染后逐页视觉核对；答案页与评分细则同 PDF 末页，答案值取自该页；未做公式级 OCR、未联网。",
+  "localRenderedPages": [1, 2, 3, 4, 5],
+  "issues": [
+    {"code": "two_up_scan_page_mapping", "pdfPage": 1, "questionNo": null, "detail": "卷面印「共8页」，PDF 仅 5 页：1 个 PDF 页为 2 个卷面页的拼版扫描；题级页码一律记 PDF 页（1—4 为试题，5 为答案），回原卷需按 pageNumberBasis 换算", "severity": "medium"},
+    {"code": "subpart_score_partial", "pdfPage": 5, "questionNo": 16, "detail": "答案页只给 16(2)② 标 3 分，其余小问未逐项标分；卷面总分 13 分已核对，小问分值不逐项回推", "severity": "low"}
+  ],
+  "items": [
+    {"questionNo": 1, "pdfPage": 1, "kind": "single_choice", "score": 3, "locator": "一/1", "topicTags": ["化学史", "元素周期表"], "answer": {"value": "D", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 2, "pdfPage": 1, "kind": "single_choice", "score": 3, "locator": "一/2", "topicTags": ["化学用语", "电子式", "电离方程式"], "hasFigure": true, "answer": {"value": "C", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 3, "pdfPage": 1, "kind": "single_choice", "score": 3, "locator": "一/3", "topicTags": ["物质的量", "阿伏加德罗常数"], "answer": {"value": "C", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 4, "pdfPage": 1, "kind": "single_choice", "score": 3, "locator": "一/4", "topicTags": ["离子共存"], "answer": {"value": "B", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 5, "pdfPage": 1, "kind": "single_choice", "score": 3, "locator": "一/5", "topicTags": ["氧化还原反应", "离子反应", "氧化性强弱"], "answer": {"value": "C", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 6, "pdfPage": 1, "kind": "single_choice", "score": 3, "locator": "一/6", "topicTags": ["实验操作与结论", "焰色反应", "离子检验"], "answer": {"value": "A", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 7, "pdfPage": 1, "kind": "single_choice", "score": 3, "locator": "一/7", "topicTags": ["离子推断", "流程图"], "hasFigure": true, "answer": {"value": "C", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 8, "pdfPage": 1, "kind": "single_choice", "score": 3, "locator": "一/8", "topicTags": ["脱硫", "催化循环", "离子方程式"], "hasFigure": true, "answer": {"value": "B", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 9, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一/9", "topicTags": ["印刷电路板废液回收", "工艺流程", "氧化还原"], "hasFigure": true, "answer": {"value": "C", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 10, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一/10", "topicTags": ["价类二维图", "氧化还原", "硫与氯"], "hasFigure": true, "answer": {"value": "D", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 11, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一/11", "topicTags": ["化学键", "离子键", "极性键与非极性键"], "answer": {"value": "B", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 12, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一/12", "topicTags": ["S2Cl2结构", "水解反应", "氧化还原"], "answer": {"value": "D", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 13, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一/13", "topicTags": ["元素推断", "元素周期律", "化学键"], "answer": {"value": "D", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 14, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一/14", "topicTags": ["Na2CO3与NaHCO3", "pH变化", "图像分析"], "hasFigure": true, "answer": {"value": "B", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 15, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一/15", "topicTags": ["海水提溴", "工艺流程", "氧化还原"], "hasFigure": true, "answer": {"value": "B", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 16, "pdfPage": 3, "kind": "solution", "score": 13, "locator": "二/16", "subparts": ["(1)", "(2)①", "(2)②", "(3)①", "(3)②", "(3)③"], "topicTags": ["84消毒液", "氯气与碱反应", "溶液配制", "离子方程式"], "hasFigure": true, "answer": {"value": {"(1)": "Cl2 + 2NaOH = NaCl + NaClO + H2O", "(2)①": "25.0 mL", "(2)②": "BCD", "(3)①": "CO2 + H2O + ClO− = HClO + HCO3−", "(3)②": "蓝色迅速褪去，并产生大量（黄绿色）刺激性气体", "(3)③": "加入少量酸，使溶液在弱酸性环境中使用（或不能与大量洁厕灵同时使用等）"}, "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 17, "pdfPage": 3, "kind": "solution", "score": 14, "locator": "二/17", "subparts": ["(1)", "(2)", "(3)", "(4)①", "(4)②", "(4)③", "(4)④"], "topicTags": ["硒及其化合物", "浓硫酸反应", "元素周期律", "电子式", "氧化还原"], "hasFigure": true, "answer": {"value": {"(1)": "第4周期VIA族", "(2)": "CuSe + 4H2SO4(浓) = CuSO4 + SeO2 + 3SO2↑ + 4H2O（条件加热）", "(3)": "B", "(4)①": "Al2S3", "(4)②": "电子式（答案页为图形，未转写）", "(4)③": "S2− 结构示意图（答案页为图形，未转写）", "(4)④": "H2O2 + CN− + OH− = CO3^2− + NH3↑"}, "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}, "issues": [{"code": "answer_figure_not_transcribed", "pdfPage": 5, "detail": "(4)②③ 答案为电子式与离子结构示意图，未转写", "severity": "low"}]},
+    {"questionNo": 18, "pdfPage": 4, "kind": "solution", "score": 14, "locator": "二/18", "subparts": ["(1)", "(2)", "(3)", "(4)", "(5)"], "topicTags": ["钛铁矿", "工艺流程", "化学计算", "结晶"], "hasFigure": true, "answer": {"value": {"(1)": "将钛铁矿粉碎、搅拌、适当升温等", "(2)": "1:10；160 ℃", "(3)": "2FeTiO3 + 6H2SO4(浓) = 2TiOSO4 + Fe2(SO4)3 + SO2↑ + 6H2O（条件加热）", "(4)": "蒸发浓缩、冷却结晶；洗去表面可溶性杂质，并减少绿矾的溶解", "(5)": "4.75 kg"}, "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 19, "pdfPage": 4, "kind": "solution", "score": 14, "locator": "二/19", "subparts": ["(1)", "(2)", "(3)", "(4)", "(5)"], "topicTags": ["SnCl4制备", "实验装置", "气密性", "氯气"], "hasFigure": true, "answer": {"value": {"(1)": "分液漏斗；MnO2 + 4H+ + 2Cl− = Mn2+ + 2H2O + Cl2↑（条件加热）", "(2)": "检查装置的气密性；A", "(3)": "杂质 HCl 可与 Sn 反应产生 H2，与 Cl2 混合加热时爆炸", "(4)": "将 SnCl4 冷却为液体，便于收集；SnCl4 中溶有 Cl2", "(5)": "浓硫酸"}, "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}}
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "workbench/exam-catalog/v1",
+  "paperId": "wh111-g1s-2022-2023-ja-sw",
+  "title": "2022～2023学年度第一学期期末质量检测高一生物试卷（江岸区）",
+  "subjectCode": "SW",
+  "grade": "高一上",
+  "academicYear": "2022-2023",
+  "term": "第一学期",
+  "region": "武汉市江岸区",
+  "paperRole": "期末替代卷",
+  "source": {
+    "site": "武汉教育资源网（wh111.com）",
+    "pageUrl": "https://www.wh111.com/lihuasheng/jingxuanshiti/gaozhongshengwu/gaoyishengwuqimo/2023-01-31/57923.html",
+    "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/生物/2022-2023_江岸区_生物_试题.pdf",
+    "sha256": "dbbc57a0fd6f41f5baabaeac77ca6b342d53a41a9d41077bcfc8121d37f28dbf",
+    "bytes": 3287768,
+    "rightsNote": "本地个人学习编目；可下载≠可再发布，公开传播与再授权范围待核",
+    "files": [
+      {
+        "role": "questions",
+        "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/生物/2022-2023_江岸区_生物_试题.pdf",
+        "sha256": "dbbc57a0fd6f41f5baabaeac77ca6b342d53a41a9d41077bcfc8121d37f28dbf",
+        "bytes": 3287768,
+        "pdfPages": 8
+      },
+      {
+        "role": "answers",
+        "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/生物/2022-2023_江岸区_生物_答案.pdf",
+        "sha256": "de838c3ab19c9cafb3ab2c2c77f391bb462fdb5ab71e5000ed5853b86440751b",
+        "bytes": 348250,
+        "pdfPages": 1
+      }
+    ]
+  },
+  "exam": {
+    "date": null,
+    "dateStatus": "not_seen",
+    "durationMin": null,
+    "durationStatus": "not_seen",
+    "totalScore": 100,
+    "scoreBasis": "第1页「一、选择题:本题共20小题,每小题2分,共40分」＋21题14分、22题16分、23题14分、24题16分＝60，合计100；卷面未印总分与时长"
+  },
+  "pages": {
+    "questionPages": [
+      1,
+      8
+    ],
+    "answerPages": [
+      9,
+      9
+    ],
+    "pageLabel": "·1·至·8·（试题）；答案页无页码标注",
+    "pageNumberBasis": "combined_index_two_files（试题PDF第1—8页记1—8，答案PDF第1页记9）",
+    "pdfTotal": 9
+  },
+  "structure": [
+    {
+      "section": "一",
+      "kind": "single_choice",
+      "questionNos": [
+        1,
+        20
+      ],
+      "scoreEach": 2,
+      "subtotal": 40,
+      "basis": "试题第1页「本题共20小题,每小题2分,共40分。每小题给出的四个选项中,只有一个选项符合题目要求」"
+    },
+    {
+      "section": "二",
+      "kind": "solution",
+      "questionNos": [
+        21,
+        24
+      ],
+      "subtotal": 60,
+      "scoreRule": "21题14分、22题16分、23题14分、24题16分",
+      "basis": "试题第6—8页各题括注分值"
+    }
+  ],
+  "expectedItemCount": 24,
+  "catalog": {
+    "method": "local_render_visual_catalog_v1",
+    "contentState": "raw",
+    "catalogStatus": "visual_indexed",
+    "independentReview": false,
+    "activeEligible": false,
+    "notes": "试题 8 页为扫描页（文本层 13 字符/页），本机 PyMuPDF 130dpi 渲染后逐页视觉核对；答案 1 页有文字层，答案值取自文本层；未做公式级 OCR、未联网。"
+  }
+}

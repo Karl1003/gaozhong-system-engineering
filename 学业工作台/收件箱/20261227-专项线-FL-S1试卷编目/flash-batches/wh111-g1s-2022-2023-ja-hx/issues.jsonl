@@ -1,0 +1,3 @@
+{"code": "duration_not_printed", "pdfPage": 1, "questionNo": null, "detail": "卷面未见考试时长与卷面总分字样，时长按 null＋not_seen 记录，总分由三段分值相加得 100", "severity": "low"}
+{"code": "answer_figure_not_transcribed", "pdfPage": 9, "questionNo": 17, "detail": "17(2) 电子式答案为图形，未转写为文本，需人工看图核对", "severity": "low"}
+{"code": "answer_figure_not_transcribed", "pdfPage": 9, "detail": "(2) 答案为电子式图形，未转写", "severity": "low", "questionNo": 17, "itemId": "wh111-g1s-2022-2023-ja-hx-q17"}

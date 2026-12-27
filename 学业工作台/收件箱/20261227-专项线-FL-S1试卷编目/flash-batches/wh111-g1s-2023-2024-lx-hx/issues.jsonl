@@ -1,0 +1,3 @@
+{"code": "two_up_scan_page_mapping", "pdfPage": 1, "questionNo": null, "detail": "卷面印「共8页」，PDF 仅 5 页：1 个 PDF 页为 2 个卷面页的拼版扫描；题级页码一律记 PDF 页（1—4 为试题，5 为答案），回原卷需按 pageNumberBasis 换算", "severity": "medium"}
+{"code": "subpart_score_partial", "pdfPage": 5, "questionNo": 16, "detail": "答案页只给 16(2)② 标 3 分，其余小问未逐项标分；卷面总分 13 分已核对，小问分值不逐项回推", "severity": "low"}
+{"code": "answer_figure_not_transcribed", "pdfPage": 5, "detail": "(4)②③ 答案为电子式与离子结构示意图，未转写", "severity": "low", "questionNo": 17, "itemId": "wh111-g1s-2023-2024-lx-hx-q17"}

@@ -1,0 +1,69 @@
+{
+  "paperId": "wh111-g1s-2023-2024-lx-sw",
+  "title": "武汉市部分重点中学2023—2024学年度上学期期末联考高一生物学试卷",
+  "subjectCode": "SW",
+  "academicYear": "2023-2024",
+  "region": "武汉市（部分重点中学联考）",
+  "source": {
+    "site": "武汉教育资源网（wh111.com）",
+    "pageUrl": "https://www.wh111.com/lihuasheng/jingxuanshiti/gaozhongshengwu/gaoyishengwuqimo/2024-01-27/68605.html",
+    "rightsNote": "本地个人学习编目；可下载≠可再发布，公开传播与再授权范围待核",
+    "files": [
+      {"role": "questions+answers", "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/生物/2023-2024_武汉六校_生物_试题+答案.pdf"}
+    ]
+  },
+  "exam": {
+    "date": "2024-01-25",
+    "dateStatus": "seen",
+    "durationMin": 75,
+    "durationStatus": "seen",
+    "totalScore": 100,
+    "scoreBasis": "卷面第1页「本试卷共8页,22题。满分100分。考试用时75分钟」",
+    "timeText": "考试时间：2024年1月25日上午10:15—11:30",
+    "setter": "武钢三中生物学学科组",
+    "reviewer": "圆创教育研究中心 湖北省武昌实验中学"
+  },
+  "pages": {
+    "questionPages": [1, 4],
+    "answerPages": [5, 5],
+    "pageLabel": "高一生物学试卷 第N页(共8页)；参考答案与评分细则 第1页(共1页)",
+    "pageNumberBasis": "pdf_page；本 PDF 为双页拼版扫描：PDF第1页=卷面1—2、第2页=3—4、第3页=5—6、第4页=7—8；PDF第5页为答案",
+    "printedPageCount": 8,
+    "pdfTotalNote": "卷面印「共8页」，PDF 实际 5 页（含答案 1 页），差异由双页拼版造成"
+  },
+  "structure": [
+    {"section": "一", "kind": "single_choice", "questionNos": [1, 18], "scoreEach": 2, "subtotal": 36, "basis": "卷面第1页「本题共18小题,每题2分,共36分。在每小题给出的四个选项中,只有一项是符合题目要求的」"},
+    {"section": "二", "kind": "solution", "questionNos": [19, 22], "subtotal": 64, "scoreRule": "19题14分、20题18分、21题17分、22题15分", "basis": "卷面第5页「本题含4小题,共64分」＋各题括注分值"}
+  ],
+  "method": "local_render_visual_catalog_v1",
+  "catalogStatus": "visual_indexed",
+  "catalogNotes": "全 PDF 为扫描页（文本层 58 字符/页），本机 PyMuPDF 130dpi 渲染后逐页视觉核对；答案与评分细则同 PDF 末页，答案值取自该页；未做公式级 OCR、未联网。",
+  "localRenderedPages": [1, 2, 3, 4, 5],
+  "issues": [
+    {"code": "two_up_scan_page_mapping", "pdfPage": 1, "questionNo": null, "detail": "卷面印「共8页」，PDF 5 页，1 个 PDF 页含 2 个卷面页；题级页码记 PDF 页，回原卷按 pageNumberBasis 换算", "severity": "medium"}
+  ],
+  "items": [
+    {"questionNo": 1, "pdfPage": 1, "kind": "single_choice", "score": 2, "locator": "一/1", "topicTags": ["肺炎支原体", "原核细胞"], "answer": {"value": "D", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 2, "pdfPage": 1, "kind": "single_choice", "score": 2, "locator": "一/2", "topicTags": ["脂质", "蛋白质", "胆固醇"], "answer": {"value": "C", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 3, "pdfPage": 1, "kind": "single_choice", "score": 2, "locator": "一/3", "topicTags": ["生物大分子", "水", "糖类", "脂质"], "hasFigure": true, "answer": {"value": "C", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 4, "pdfPage": 1, "kind": "single_choice", "score": 2, "locator": "一/4", "topicTags": ["新冠病毒", "囊膜", "胞吞", "信息交流"], "answer": {"value": "D", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 5, "pdfPage": 1, "kind": "single_choice", "score": 2, "locator": "一/5", "topicTags": ["分子伴侣", "蛋白质折叠", "环状肽"], "answer": {"value": "A", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 6, "pdfPage": 1, "kind": "single_choice", "score": 2, "locator": "一/6", "topicTags": ["分泌蛋白", "细胞器分工", "膜面积变化"], "hasFigure": true, "answer": {"value": "D", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 7, "pdfPage": 1, "kind": "single_choice", "score": 2, "locator": "一/7", "topicTags": ["蛋白质磷酸化", "ATP", "酶"], "hasFigure": true, "answer": {"value": "B", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 8, "pdfPage": 1, "kind": "single_choice", "score": 2, "locator": "一/8", "topicTags": ["尿酸", "溶酶体", "痛风"], "answer": {"value": "B", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 9, "pdfPage": 2, "kind": "single_choice", "score": 2, "locator": "一/9", "topicTags": ["核纤层", "核膜", "磷酸化"], "hasFigure": true, "answer": {"value": "A", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 10, "pdfPage": 2, "kind": "single_choice", "score": 2, "locator": "一/10", "topicTags": ["实验试剂与现象", "斐林试剂", "质壁分离", "叶绿体观察"], "answer": {"value": "B", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 11, "pdfPage": 2, "kind": "single_choice", "score": 2, "locator": "一/11", "topicTags": ["无氧呼吸", "酶专一性", "实验设计"], "hasFigure": true, "answer": {"value": "C", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 12, "pdfPage": 2, "kind": "single_choice", "score": 2, "locator": "一/12", "topicTags": ["吸水与失水", "质壁分离", "曲线分析"], "hasFigure": true, "answer": {"value": "C", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 13, "pdfPage": 2, "kind": "single_choice", "score": 2, "locator": "一/13", "topicTags": ["光合作用发现史", "同位素标记"], "answer": {"value": "A", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 14, "pdfPage": 2, "kind": "single_choice", "score": 2, "locator": "一/14", "topicTags": ["光合作用实验", "氧气传感器", "NaHCO3"], "hasFigure": true, "answer": {"value": "B", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 15, "pdfPage": 2, "kind": "single_choice", "score": 2, "locator": "一/15", "topicTags": ["细胞呼吸", "温度与氧气", "RQ"], "hasFigure": true, "answer": {"value": "B", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 16, "pdfPage": 3, "kind": "single_choice", "score": 2, "locator": "一/16", "topicTags": ["光抑制", "油菜素内酯", "光合速率"], "hasFigure": true, "answer": {"value": "D", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 17, "pdfPage": 3, "kind": "single_choice", "score": 2, "locator": "一/17", "topicTags": ["二甲双胍", "癌细胞增殖", "流式细胞术"], "hasFigure": true, "answer": {"value": "C", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 18, "pdfPage": 3, "kind": "single_choice", "score": 2, "locator": "一/18", "topicTags": ["神经干细胞", "细胞分化", "全能性"], "answer": {"value": "A", "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 19, "pdfPage": 3, "kind": "solution", "score": 14, "locator": "二/19", "subparts": ["(1)", "(2)", "(3)", "(4)"], "topicTags": ["分泌蛋白", "信号肽", "SRP受体", "内质网", "非经典分泌"], "hasFigure": true, "answer": {"value": {"(1)": "DP（或 SRP 受体）；肽键", "(2)": "参与内质网形成囊泡；参与囊泡与高尔基体的融合", "(3)": "acd（3分）", "(4)": "将该类型的细胞平均分为两组放在适宜的培养基中，一组加入布雷菲尔德菌素溶液，另一组加入等量生理盐水，测量并比较 FGF−2 的分泌量（3分）"}, "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 20, "pdfPage": 3, "endPdfPage": 4, "kind": "solution", "score": 18, "locator": "二/20", "subparts": ["(1)", "(2)", "(3)", "(4)"], "topicTags": ["盐碱蓬", "耐盐", "转运蛋白", "SOS1", "NHX"], "hasFigure": true, "answer": {"value": {"(1)": "主动运输；SOS1 和 NHX", "(2)": "抑制；激活；吸水", "(3)": "2 mL Ca2+ 转运蛋白抑制剂溶液（或等量的 Ca2+ 转运蛋白抑制剂溶液）；培养液中 Na+ 浓度较低，K+ 浓度较高", "(4)": "灌溉降低土壤溶液浓度、增施钙肥（4分）"}, "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 21, "pdfPage": 4, "kind": "solution", "score": 17, "locator": "二/21", "subparts": ["(1)", "(2)", "(3)", "(4)"], "topicTags": ["莲藕", "叶绿素", "净光合速率", "气孔导度"], "hasFigure": true, "answer": {"value": {"(1)": "减少氧气流入，降低呼吸作用，减少有机物损耗", "(2)": "突变体叶绿素含量较低", "(3)": "＞a；突变体（3分）；叶绿体基质；①②④（3分）", "(4)": "突变体的暗反应效率较高（3分）"}, "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 22, "pdfPage": 4, "kind": "solution", "score": 15, "locator": "二/22", "subparts": ["(1)", "(2)", "(3)", "(4)"], "topicTags": ["有丝分裂", "根尖分生区", "氯化镉", "姐妹染色单体"], "hasFigure": true, "answer": {"value": {"(1)": "细胞板", "(2)": "洗去药液，防止解离过度；否；根尖成熟区细胞不分裂，不存在姐妹染色单体结构", "(3)": "①③", "(4)": "分裂期占细胞周期的时间较短，处于分裂期的细胞数目较少；氯化镉能抑制根尖细胞有丝分裂，且随浓度升高抑制程度增大（3分）"}, "pdfPage": 5, "basis": "embedded_reference", "independentReview": false}}
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "workbench/exam-catalog/v1",
+  "paperId": "wh111-g1s-2022-2023-jz-hx",
+  "title": "荆州八县市2022—2023学年度第一学期期末联考高一化学试题",
+  "subjectCode": "HX",
+  "grade": "高一上",
+  "academicYear": "2022-2023",
+  "term": "第一学期",
+  "region": "荆州八县市",
+  "paperRole": "期末替代卷",
+  "source": {
+    "site": "武汉教育资源网（wh111.com）",
+    "pageUrl": "https://www.wh111.com/lihuasheng/jingxuanshiti/gaozhonghuaxue/gaoyihuaxueqimo/2023-01-07/57442.html",
+    "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/化学/2022-2023_荆州八县市_化学_试题.pdf",
+    "sha256": "3727d412b9d7ab1050fce6644c711f08fdf050fe6ee6ebd7ebb68b1b2ce4fbe2",
+    "bytes": 1182586,
+    "rightsNote": "本地个人学习编目；可下载≠可再发布，公开传播与再授权范围待核",
+    "files": [
+      {
+        "role": "questions",
+        "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/化学/2022-2023_荆州八县市_化学_试题.pdf",
+        "sha256": "3727d412b9d7ab1050fce6644c711f08fdf050fe6ee6ebd7ebb68b1b2ce4fbe2",
+        "bytes": 1182586,
+        "pdfPages": 6
+      },
+      {
+        "role": "answers",
+        "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/化学/2022-2023_荆州八县市_化学_答案.pdf",
+        "sha256": "2d2f9121151dbf89127cda6ec1d35557a0ed4e44c32cd2bc48163b3c495be40d",
+        "bytes": 328597,
+        "pdfPages": 5
+      }
+    ]
+  },
+  "exam": {
+    "date": null,
+    "dateStatus": "not_seen",
+    "durationMin": 75,
+    "durationStatus": "seen",
+    "totalScore": 100,
+    "scoreBasis": "卷面第1页「测试时间:75分钟 卷面总分:100分」"
+  },
+  "pages": {
+    "questionPages": [
+      1,
+      6
+    ],
+    "answerPages": [
+      7,
+      11
+    ],
+    "pageLabel": "高一化学试题 第N页 共6页；参考答案 第N页 共5页",
+    "pageNumberBasis": "combined_index_two_files（试题PDF第1—6页记1—6，答案PDF第1—5页记7—11）",
+    "pdfTotal": 11
+  },
+  "structure": [
+    {
+      "section": "一",
+      "kind": "single_choice",
+      "questionNos": [
+        1,
+        15
+      ],
+      "scoreEach": 3,
+      "subtotal": 45,
+      "basis": "试题第1页「本题共15小题,每小题3分,共45分」"
+    },
+    {
+      "section": "二",
+      "kind": "solution",
+      "questionNos": [
+        16,
+        19
+      ],
+      "subtotal": 55,
+      "scoreRule": "16/17/18题各14分，19题13分",
+      "basis": "试题第4页「本题共4小题,共55分」＋各题括注分值"
+    }
+  ],
+  "expectedItemCount": 19,
+  "catalog": {
+    "method": "local_text_layer_catalog_v1",
+    "contentState": "raw",
+    "catalogStatus": "indexed",
+    "independentReview": false,
+    "activeEligible": false,
+    "notes": "试题与答案均为可用文字层（PyMuPDF 逐页提取），结构、分值、答案均取自文本层，未做 OCR、未联网；18题答案行缺失、16题小问分值不闭合两处已入 issues。"
+  }
+}

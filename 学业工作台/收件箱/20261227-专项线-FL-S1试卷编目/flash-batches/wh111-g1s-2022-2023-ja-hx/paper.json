@@ -1,0 +1,100 @@
+{
+  "schema": "workbench/exam-catalog/v1",
+  "paperId": "wh111-g1s-2022-2023-ja-hx",
+  "title": "2022—2023学年度第一学期期末质量检测高一化学试卷（江岸区）",
+  "subjectCode": "HX",
+  "grade": "高一上",
+  "academicYear": "2022-2023",
+  "term": "第一学期",
+  "region": "武汉市江岸区",
+  "paperRole": "期末替代卷",
+  "source": {
+    "site": "武汉教育资源网（wh111.com）",
+    "pageUrl": "https://www.wh111.com/lihuasheng/jingxuanshiti/gaozhonghuaxue/gaoyihuaxueqimo/2023-01-31/57922.html",
+    "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/化学/2022-2023_江岸区_化学_试题.pdf",
+    "sha256": "48f88b3cb6174656999493a9c56085a36b35282bb731f649f015f43825bfb56c",
+    "bytes": 2039054,
+    "rightsNote": "本地个人学习编目；可下载≠可再发布，公开传播与再授权范围待核",
+    "files": [
+      {
+        "role": "questions",
+        "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/化学/2022-2023_江岸区_化学_试题.pdf",
+        "sha256": "48f88b3cb6174656999493a9c56085a36b35282bb731f649f015f43825bfb56c",
+        "bytes": 2039054,
+        "pdfPages": 8
+      },
+      {
+        "role": "answers",
+        "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/化学/2022-2023_江岸区_化学_答案.pdf",
+        "sha256": "6a48d30b732197f1bcd58168f4de29c398b56cc475be37ce2df7cc1a127a1435",
+        "bytes": 298737,
+        "pdfPages": 1
+      }
+    ]
+  },
+  "exam": {
+    "date": null,
+    "dateStatus": "not_seen",
+    "durationMin": null,
+    "durationStatus": "not_seen",
+    "totalScore": 100,
+    "scoreBasis": "第1页「一、选择题…3分×10=30分」＋第4页「二、选择题…4分×5=20分」＋第6页「三、非选择题(4个小题,共50分)」＝100；卷面未印总分与时长字样"
+  },
+  "pages": {
+    "questionPages": [
+      1,
+      8
+    ],
+    "answerPages": [
+      9,
+      9
+    ],
+    "pageLabel": "·1·至·8·（试题）；答案页无页码标注",
+    "pageNumberBasis": "combined_index_two_files（试题PDF第1—8页记1—8，答案PDF第1页记9）",
+    "pdfTotal": 9
+  },
+  "structure": [
+    {
+      "section": "一",
+      "kind": "single_choice",
+      "questionNos": [
+        1,
+        10
+      ],
+      "scoreEach": 3,
+      "subtotal": 30,
+      "basis": "试题第1页括注「3分×10=30分」"
+    },
+    {
+      "section": "二",
+      "kind": "single_choice",
+      "questionNos": [
+        11,
+        15
+      ],
+      "scoreEach": 4,
+      "subtotal": 20,
+      "basis": "试题第4页括注「4分×5=20分」"
+    },
+    {
+      "section": "三",
+      "kind": "solution",
+      "questionNos": [
+        16,
+        19
+      ],
+      "subtotal": 50,
+      "scoreRule": "16题15分、17题11分、18题15分、19题9分",
+      "basis": "试题第6页「三、非选择题(4个小题,共50分)」＋各题括注分值"
+    }
+  ],
+  "expectedItemCount": 19,
+  "catalog": {
+    "method": "local_render_visual_catalog_v1",
+    "contentState": "raw",
+    "catalogStatus": "visual_indexed",
+    "independentReview": false,
+    "activeEligible": false,
+    "notes": "试题 8 页为扫描页（文本层仅 13 字符/页），由本机 PyMuPDF 130dpi 渲染后逐页视觉核对；答案 1 页有文字层，答案值取自文本层；未做公式级 OCR、未联网。"
+  }
+}

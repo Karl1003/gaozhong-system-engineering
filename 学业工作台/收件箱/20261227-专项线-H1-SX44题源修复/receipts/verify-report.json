@@ -1,6 +1,6 @@
 {
- "items": 29,
- "pass": 29,
+ "items": 33,
+ "pass": 33,
  "fail": 0,
  "report": [
   {
@@ -44,11 +44,23 @@
    "status": "PASS"
   },
   {
+   "id": "TEXTBOOK-B-SX-429",
+   "status": "PASS"
+  },
+  {
+   "id": "TEXTBOOK-B-SX-434",
+   "status": "PASS"
+  },
+  {
    "id": "TEXTBOOK-B-SX-436",
    "status": "PASS"
   },
   {
    "id": "TEXTBOOK-B-SX-437",
+   "status": "PASS"
+  },
+  {
+   "id": "TEXTBOOK-B-SX-438",
    "status": "PASS"
   },
   {
@@ -77,6 +89,10 @@
   },
   {
    "id": "TEXTBOOK-B-SX-445",
+   "status": "PASS"
+  },
+  {
+   "id": "TEXTBOOK-B-SX-446",
    "status": "PASS"
   },
   {

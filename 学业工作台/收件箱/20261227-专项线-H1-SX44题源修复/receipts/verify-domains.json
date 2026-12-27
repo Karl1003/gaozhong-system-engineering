@@ -1,6 +1,6 @@
 {
- "items": 11,
- "pass": 11,
+ "items": 14,
+ "pass": 14,
  "fail": 0,
  "report": [
   {
@@ -54,6 +54,27 @@
   },
   {
    "id": "TEXTBOOK-B-SX-434(4) √(x²−x+1)+log₂(3x)",
+   "check": "domain-grid",
+   "points": 3027,
+   "mismatch": [],
+   "status": "PASS"
+  },
+  {
+   "id": "TEXTBOOK-B-SX-419(4) y=√(log₃x)",
+   "check": "domain-grid",
+   "points": 3027,
+   "mismatch": [],
+   "status": "PASS"
+  },
+  {
+   "id": "TEXTBOOK-SX-57(1) y=∛(log₂x)",
+   "check": "domain-grid",
+   "points": 3027,
+   "mismatch": [],
+   "status": "PASS"
+  },
+  {
+   "id": "TEXTBOOK-SX-57(2) y=√(log₀.₅(4x−3))",
    "check": "domain-grid",
    "points": 3027,
    "mismatch": [],

@@ -71,6 +71,15 @@ def main():
                lambda x: math.sqrt(x * x - x + 1) + log(3 * x, 2),
                lambda x: x > 0)
 
+    # 419(4) 与 57(1)(2)：本轮 400dpi 实读更正题面后的复核
+    cmp_domain("TEXTBOOK-B-SX-419(4) y=√(log₃x)", lambda x: math.sqrt(log(x, 3)),
+               lambda x: x >= 1)
+    cbrt = lambda v: math.copysign(abs(v) ** (1 / 3), v)
+    cmp_domain("TEXTBOOK-SX-57(1) y=∛(log₂x)", lambda x: cbrt(log(x, 2)),
+               lambda x: x > 0)
+    cmp_domain("TEXTBOOK-SX-57(2) y=√(log₀.₅(4x−3))", lambda x: math.sqrt(log(4 * x - 3, 0.5)),
+               lambda x: 0.75 < x <= 1)
+
     # 438：比较 [f(x₁)+f(x₂)]/2 与 f((x₁+x₂)/2)
     random.seed(20261227)
     bad438 = []

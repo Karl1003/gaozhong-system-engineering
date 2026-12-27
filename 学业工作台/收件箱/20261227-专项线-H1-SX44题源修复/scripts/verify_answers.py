@@ -83,7 +83,8 @@ def c419():
     for x in (-1.0, 0.0, 0.3):
         if not (1 - 3 * x > 0):
             return False
-    return all(math.sqrt(x) > 0 for x in (0.01, 1, 4))
+    # (4) y=√(log₃x)：需 x>0 且 log₃x≥0，即 x≥1（教材 p28 实读，原按 log₃√x 记错）
+    return all(LN(x) / LN(3) >= -EPS for x in (1, 3, 9)) and LN(0.5) / LN(3) < 0
 
 
 def c420():
@@ -192,8 +193,8 @@ def c451():
 
 
 def c57():
-    ok1 = all(math.sqrt(LN(x) / LN(2)) >= 0 for x in (1, 2, 10)) and LN(0.5) / LN(2) < 0
-    ok1 = bool(ok1)
+    # (1) y=∛(log₂x)：立方根对被开方数无符号限制，只需 x>0（A版 p147 实读为立方根）
+    ok1 = bool(all(x > 0 for x in (0.01, 1, 4)) and LN(0.5) / LN(2) < 0)
     ok2 = all(math.sqrt(LN(4 * x - 3) / LN(0.5)) >= 0 for x in (0.8, 0.9, 1.0))
     ok2 &= (4 * 0.7 - 3) <= 0  # x=0.7 在定义域外：真数非正，不取对数
     return ok1 and ok2

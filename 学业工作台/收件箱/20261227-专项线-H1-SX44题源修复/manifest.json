@@ -19,8 +19,8 @@
     "verifyFail": 0,
     "checkErrors": 0,
     "verifyDomains": {
-      "items": 11,
-      "pass": 11,
+      "items": 14,
+      "pass": 14,
       "report": "receipts/verify-domains.json"
     }
   },
@@ -50,28 +50,48 @@
     },
     {
       "path": "candidates/sx44-candidates.jsonl",
-      "bytes": 63119,
-      "sha256": "15dc8e4fc6edd27b7eddbb567b57ac6fa40ed8816c4f1406fc7c3b6c641311f9"
+      "bytes": 63506,
+      "sha256": "d8b9c98c8d3820ccee4e70433d12c5ae2308369140bbd240e74bc6cbdd2ef091"
+    },
+    {
+      "path": "qa-spotcheck/B版-p28.png",
+      "bytes": 280884,
+      "sha256": "9696be1701d3d8aba664fbecd96eeaf10ab9be4a9355902eec5ae80e448d89fc"
+    },
+    {
+      "path": "qa-spotcheck/B版-p30.png",
+      "bytes": 183428,
+      "sha256": "f3a97474294045a69ee5ecdd102a55f65b7c50a41a6d706410c1f823a636c335"
+    },
+    {
+      "path": "qa-spotcheck/B版-p33.png",
+      "bytes": 339564,
+      "sha256": "5a779f4c2b3d3ac2357090cf349168e2452dc6066a9bf69775e2f0e89d1f74d5"
+    },
+    {
+      "path": "qa-spotcheck/抽检清单.md",
+      "bytes": 2699,
+      "sha256": "a97b1a391a5fb08dee78d899467c8c533fa958cf6b424e6f0af0afd4d27c056a"
     },
     {
       "path": "README-交付说明.md",
-      "bytes": 10986,
-      "sha256": "f78a5ca96661d31933c6c55fa0a32a332494319797c1374a05af59ab6ad1b33e"
+      "bytes": 12806,
+      "sha256": "bdda44ef175f5e9191e902b6d6231ed907b9cdee719f3dec245e9ceefc2b161f"
     },
     {
       "path": "receipts/check-report.json",
       "bytes": 88,
-      "sha256": "caeddb5cdb91e0a48fd769b5218c0ee0d4b83fc4258c1bef8a6aefd24fb6a5e8"
+      "sha256": "95fb98a75fa30d73d0970b6ba2ad20a56f9f107f0e9592922c8899af9c469dee"
     },
     {
       "path": "receipts/verify-domains.json",
-      "bytes": 1869,
-      "sha256": "b629452f219a0789c18885bada230c0c3ec553cda35109773d18a89f21411a4a"
+      "bytes": 2321,
+      "sha256": "478e55394940f16a95bda4d8bd75719d546348de144f389fc8cea722a9f701d5"
     },
     {
       "path": "receipts/verify-report.json",
-      "bytes": 1877,
-      "sha256": "7b2218e2921afb6d25578860a108147908457594c3017c2bd52b7ce3b41cc2eb"
+      "bytes": 2129,
+      "sha256": "8e08e71b41bf0c52b9e86ee4616c1c744ce40de09251c4c42dc04d6267e3106c"
     },
     {
       "path": "sample/sample-3.jsonl",
@@ -89,6 +109,11 @@
       "sha256": "1d93af56b494d378517fa00cf62e13bbda04374329914de894d52239c7a41a43"
     },
     {
+      "path": "scripts/fix_root_misread.py",
+      "bytes": 3291,
+      "sha256": "d6b60f6dc3522d36f0b009d087130807826e6bf68a4f585328296180d036fc2c"
+    },
+    {
       "path": "scripts/gen_coverage.py",
       "bytes": 2926,
       "sha256": "bf192f96bdcd921809034b39b21107c0426d1c4f3f7c6d0bad3baac09c611d7f"
@@ -100,13 +125,13 @@
     },
     {
       "path": "scripts/verify_answers.py",
-      "bytes": 9979,
-      "sha256": "1779a0f8f4b9c8f1d8175bb34a6675562de4cf47df16e48013e7f0cf21d3a4da"
+      "bytes": 10197,
+      "sha256": "5d2d4324b7a2750b7eaed299fb85112a9acad71293818bd2ea7b02a6a45595e6"
     },
     {
       "path": "scripts/verify_domains.py",
-      "bytes": 5620,
-      "sha256": "7053fb5c9ba127d374a817f6afa11a538ca8a6da7b1da989abc7c867ee169f24"
+      "bytes": 6133,
+      "sha256": "4dc571b985c4413db4acacd566841bfb34c8f8b0d1dfcc1fb2525474b40a99d8"
     }
   ],
   "unitMap": {
@@ -137,5 +162,24 @@
     "evidence": "150dpi 整页＋300dpi 局部实读；第 434 题第(2)问确认 8 次根号",
     "script": "scripts/repair_ocr_holds.py",
     "verify": "scripts/verify_domains.py 11/11 PASS"
+  },
+  "rootMisreadFixes": {
+    "count": 2,
+    "ids": [
+      "TEXTBOOK-B-SX-419",
+      "TEXTBOOK-SX-57"
+    ],
+    "evidence": "B版 p28 400dpi、A版 p147 400dpi 实读",
+    "changes": "419(4) log₃√x→√(log₃x)，答案 (0,+∞)→[1,+∞)；57(1) √(log₂x)→∛(log₂x)，答案 [1,+∞)→(0,+∞)",
+    "script": "scripts/fix_root_misread.py"
+  },
+  "qaSpotcheck": {
+    "dir": "qa-spotcheck/",
+    "list": "qa-spotcheck/抽检清单.md",
+    "pages": [
+      28,
+      30,
+      33
+    ]
   }
 }

@@ -64,6 +64,16 @@
       "sha256": "68ea9853395adb3cc23d1a1e7cc8883972f364be6f52b0eae689e462ca0cf6c0"
     },
     {
+      "path": "merge/fix-merged-answers.jsonl",
+      "bytes": 4984,
+      "sha256": "240c7e2b8685da7cb20328f4e2b112523d9edbba7eded7e0ed3c933c31ff5f50"
+    },
+    {
+      "path": "merge/已合入答案更正-给主线.md",
+      "bytes": 6250,
+      "sha256": "aeb1c282faff4320ae8ff7993a5d632e404eea76e461f179da1e61b5920f1e19"
+    },
+    {
       "path": "qa-spotcheck/A版-p147.png",
       "bytes": 376301,
       "sha256": "a15eee11e8a3d2a7f4e4cab66009c467ced9556a7aa0249833c00024001b7382"
@@ -100,8 +110,8 @@
     },
     {
       "path": "README-交付说明.md",
-      "bytes": 16824,
-      "sha256": "184776710f05619719d3791d7136a969f9b8ea91addec9eb2d764a6af971219d"
+      "bytes": 18537,
+      "sha256": "dfe233b4fc0c90f8b7508759ed98dac537c02c91b6f99a3129f0d9e9792e7011"
     },
     {
       "path": "receipts/check-report.json",
@@ -157,6 +167,11 @@
       "path": "scripts/gen_coverage.py",
       "bytes": 2926,
       "sha256": "bf192f96bdcd921809034b39b21107c0426d1c4f3f7c6d0bad3baac09c611d7f"
+    },
+    {
+      "path": "scripts/gen_merged_fix_pack.py",
+      "bytes": 6217,
+      "sha256": "400831067cdab0a0268a8c2add5e18a932c2bc552a99ec02bf256963679cd4f9"
     },
     {
       "path": "scripts/repair_ocr_holds.py",
@@ -273,6 +288,32 @@
       "verify_domains 14/14",
       "verify_holds 18/18",
       "多小问 15 条"
+    ]
+  },
+  "mergedFixPack": {
+    "readme": "merge/已合入答案更正-给主线.md",
+    "patch": "merge/fix-merged-answers.jsonl",
+    "script": "scripts/gen_merged_fix_pack.py",
+    "items": 3,
+    "fieldChanges": 9,
+    "ids": [
+      "TEXTBOOK-B-SX-419",
+      "TEXTBOOK-SX-57",
+      "TEXTBOOK-B-SX-443"
+    ],
+    "reason": "主线 a55a93d7 合入的是更正前内容，产品中这 3 道题面/答案有误",
+    "mergedAtMerge": 29,
+    "candidatesNow": 33,
+    "notYetMerged": [
+      "TEXTBOOK-B-SX-429",
+      "TEXTBOOK-B-SX-434",
+      "TEXTBOOK-B-SX-438",
+      "TEXTBOOK-B-SX-446"
+    ],
+    "holdsAwaiting": [
+      "TEXTBOOK-B-SX-421",
+      "TEXTBOOK-B-SX-435",
+      "TEXTBOOK-B-SX-413"
     ]
   }
 }

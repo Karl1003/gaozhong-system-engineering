@@ -1,0 +1,66 @@
+
+(electron) 'console-message' arguments are deprecated and will be removed. Please use Event<WebContentsConsoleMessageEventParams> object instead.
+{
+  "pass": true,
+  "total": 9,
+  "passed": 9,
+  "failed": 0,
+  "fatal": null,
+  "steps": [
+    {
+      "id": "step1-cold-start",
+      "pass": true,
+      "failedChecks": [],
+      "failure": null
+    },
+    {
+      "id": "step2-start-block",
+      "pass": true,
+      "failedChecks": [],
+      "failure": null
+    },
+    {
+      "id": "step3-node-known-not-pass",
+      "pass": true,
+      "failedChecks": [],
+      "failure": null
+    },
+    {
+      "id": "step4-self-not-correct",
+      "pass": true,
+      "failedChecks": [],
+      "failure": null
+    },
+    {
+      "id": "step5-objective-evidence",
+      "pass": true,
+      "failedChecks": [],
+      "failure": null
+    },
+    {
+      "id": "step6-close-sync",
+      "pass": true,
+      "failedChecks": [],
+      "failure": null
+    },
+    {
+      "id": "step7-export-sync",
+      "pass": true,
+      "failedChecks": [],
+      "failure": null
+    },
+    {
+      "id": "step8-reload-restore",
+      "pass": true,
+      "failedChecks": [],
+      "failure": null
+    },
+    {
+      "id": "step9-deeplink-cold",
+      "pass": true,
+      "failedChecks": [],
+      "failure": null
+    }
+  ]
+}
+verify-learning-loop：9/9 步 PASS，FAIL 0

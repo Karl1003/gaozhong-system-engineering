@@ -583,6 +583,13 @@ function handleAction(el){
     if (window.WB && WB.learningState) WB.learningState.setLastSubject(code);
     render(); return;
   }
+  if (action === 'stage-view') {
+    const views = (window.WB && WB.StageConsole && WB.StageConsole.VIEWS) ? WB.StageConsole.VIEWS : [];
+    const want = el.dataset.stageView || 'overview';
+    const valid = views.some(v => v.id === want) ? want : 'overview';
+    if (window.WB && WB.LS) WB.LS.command.setPrefs({ stageView: valid });
+    render(); return;
+  }
   if (action === 'open-kn-sec') {
     const kCode = el.dataset.code || '';
     const kCi = Number(el.dataset.ci) || 0;

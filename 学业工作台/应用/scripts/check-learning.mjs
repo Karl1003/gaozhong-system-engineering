@@ -420,6 +420,73 @@ try {
 } catch (e) { spChecks.error = (e && e.message) || String(e); }
 ok('阶段包最小切片：单一源、纯函数判定与容量调度（WP-0）', spChecks.ok, spChecks.error || spChecks.detail);
 
+/* ---------- 阶段作战台英雄位（WP-2）：阶段包三支进度 + 定位 + 五视角渲染 ---------- */
+const scChecks = { ok: false, detail: '', error: '' };
+try {
+  const scFiles = ['data/stage-pack.js', 'src/stage-console.js', 'src/modules/progress.js', 'src/learning-store.js', 'src/actions.js', 'styles/module-progress.css', 'index.html'];
+  const scMissing = scFiles.filter((p) => !fs.existsSync(path.join(APP, p)));
+  const scHtml = read('index.html');
+  const scPos = scHtml.indexOf('src/stage-console.js');
+  const scOrder = scPos > 0 && scHtml.indexOf('src/stage-pack.js') < scPos && scPos < scHtml.indexOf('src/modules/progress.js');
+  const scProgress = read('src/modules/progress.js');
+  const scActions = read('src/actions.js');
+  const scStore = read('src/learning-store.js');
+  const scCss = read('styles/module-progress.css');
+  const scBox = fixtureBox();
+  scBox.WB = {};
+  fixtureRun(scBox, 'data/final-exam.js');
+  fixtureRun(scBox, 'data/stage-pack.js');
+  fixtureRun(scBox, 'src/stage-pack.js');
+  fixtureRun(scBox, 'src/stage-console.js');
+  const SC = scBox.WB.StageConsole;
+  const SPack = scBox.WB.StagePack;
+  const P = scBox.WB_STAGE_PACK;
+  const FE = scBox.WB_FINAL_EXAM;
+  const plan25 = SPack.plan(P, { events: [], minutes: 25, energy: 'mid', today: '2026-12-27' });
+  const m25 = SC.buildModel({ pack: P, finalExam: FE, plan: plan25, prefs: {}, summary: { eventCount: 0 }, due: [], errors: [], today: '2026-12-27' });
+  const mToday = SC.buildModel({ pack: P, finalExam: FE, plan: plan25, prefs: { stageView: 'today' }, summary: { eventCount: 3 }, due: [{ id: 'd1' }, { id: 'd2' }], errors: [{ id: 'e1' }], today: '2026-12-27' });
+  const mInvalid = SC.buildModel({ pack: P, finalExam: FE, plan: plan25, prefs: { stageView: 'nope' }, today: '2026-12-27' });
+  const mYw = SC.buildModel({ pack: P, finalExam: FE, plan: plan25, prefs: { stageView: 'yuwen' }, today: '2026-12-27' });
+  const mSec = SC.buildModel({ pack: P, finalExam: FE, plan: plan25, prefs: { stageView: 'sections' }, today: '2026-12-27' });
+  const mYy = SC.buildModel({ pack: P, finalExam: FE, plan: plan25, prefs: { stageView: 'yingyu' }, today: '2026-12-27' });
+  const mOver = SC.buildModel({ pack: P, finalExam: FE, plan: plan25, prefs: { stageView: 'overview' }, today: '2026-12-27' });
+  const hero = SC.renderHero(m25);
+  const heroToday = SC.renderHero(mToday);
+  const heroYw = SC.renderHero(mYw);
+  const heroSec = SC.renderHero(mSec);
+  const heroYy = SC.renderHero(mYy);
+  const heroOver = SC.renderHero(mOver);
+  const chk = {
+    files: scMissing.length === 0,
+    order: scOrder,
+    wired: /WB\.StageConsole/.test(scProgress) && /stage-view/.test(scActions) && /stageView/.test(scStore) && /\[data-wb-module="progress"\] \.pg-console/.test(scCss),
+    noNav: !/data-nav="[^"]*stage/.test(hero) && !/rail-main/.test(hero),
+    model: m25.schema === 'workbench/stage-console/v1' && m25.baseline.total === 112 && m25.baseline.learned === 47 && m25.baseline.pct === 42 && m25.branches.length === 3 && m25.branches[0].total === 82 && m25.branches[1].total === 22 && m25.branches[2].total === 8 && m25.examDays === 29 && m25.itemCount === 2 && m25.capacityMin === 25 && m25.finalExam.progress.rows.length === 6,
+    defaults: m25.activeView === 'overview' && mInvalid.activeView === 'overview' && mToday.activeView === 'today' && mToday.dueCount === 2 && mToday.errorCount === 1 && mToday.eventCount === 3,
+    heroBase: /data-pg-console/.test(hero) && /data-stage-view="overview"/.test(hero) && /data-branch="sections"/.test(hero) && /data-branch="yuwen"/.test(hero) && /data-branch="yingyu"/.test(hero) && /data-stage-ledger="capacity"/.test(hero) && (hero.match(/data-action="stage-view"/g) || []).length === 5 && /阶段作战台/.test(hero),
+    overview: /data-stage-subject="SX"/.test(heroOver) && /data-stage-subject="YY"/.test(heroOver) && /看全科/.test(heroOver) && /六科总览/.test(heroOver),
+    sections: /data-stage-subject="SX"/.test(heroSec) && /data-stage-item="SX-4-4-read"/.test(heroSec) && /待学 9 节/.test(heroSec) && /四科逐节/.test(heroSec),
+    yuwen: /data-subject="YW"/.test(heroYw) && /16 篇必背/.test(heroYw) && /信息类/.test(heroYw) && /语文题型/.test(heroYw),
+    yingyu: /data-subject="YY"/.test(heroYy) && /198 词/.test(heroYy) && /读后续写/.test(heroYy) && /英语题型/.test(heroYy),
+    today: /data-stage-judge="不会"/.test(heroToday) && /data-stage-reason="EVIDENCE_MISSING"/.test(heroToday) && /data-stage-item="SX-4-4-read"/.test(heroToday) && /先清到期 2 张/.test(heroToday) && /错题回炉 1 题/.test(heroToday)
+  };
+  const lsBox = fixtureBox();
+  const mem = {};
+  lsBox.localStorage = { getItem(k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; }, setItem(k, v) { mem[k] = String(v); }, removeItem(k) { delete mem[k]; } };
+  lsBox.WB = { register: () => {} };
+  fixtureRun(lsBox, 'src/learning-store.js');
+  const LST = lsBox.WB.LearningStore;
+  const pDefault = LST.readPrefs().stageView;
+  LST.savePrefs({ stageView: 'today' });
+  const pSaved = LST.readPrefs().stageView;
+  LST.savePrefs({ stageView: 'bad-value' });
+  const pBad = LST.readPrefs().stageView;
+  chk.prefs = pDefault === 'overview' && pSaved === 'today' && pBad === 'overview';
+  scChecks.ok = Object.values(chk).every(Boolean);
+  scChecks.detail = JSON.stringify({ checks: chk, baseline: m25.baseline, branches: m25.branches.map((b) => b.total), items: m25.items.map((x) => x.reasonCode) });
+} catch (e) { scChecks.error = (e && e.message) || String(e); }
+ok('阶段作战台英雄位：阶段包三支进度 + 五视角渲染 + 偏好持久（WP-2）', scChecks.ok, scChecks.error || scChecks.detail);
+
 const fails = results.filter((r) => !r.pass);
 for (const r of results) console.log(`${r.pass ? 'PASS' : 'FAIL'} ${r.name}：${r.detail}`);
 console.log(`check-learning：${results.length} 项，FAIL ${fails.length}`);

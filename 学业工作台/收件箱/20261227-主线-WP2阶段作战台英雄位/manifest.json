@@ -1,0 +1,231 @@
+{
+  "schema": "inbox-manifest/v1",
+  "package": "20261227-主线-WP2阶段作战台英雄位",
+  "title": "阶段作战台入「学情 · 周报」英雄位 WP-2（T-069）",
+  "target": "app",
+  "status": "待验收",
+  "date": "2026-12-27",
+  "manifest_updated": "2026-12-27",
+  "tokens": [
+    "ML-20261227-29"
+  ],
+  "task": "T-069",
+  "summary": "主线 WP-2 阶段作战台入「学情 · 周报」英雄位：data/stage-pack.js 升 2026-12-27.2 补三支进度基线（四科逐节 82／语文题型 22／英语题型 8，总 112·已学 47，asOf 2026-12-25）；新建 src/stage-console.js（WB.StageConsole，schema workbench/stage-console/v1），读阶段包＋WB_FINAL_EXAM＋学习账本合成模型，学情·周报默认页签顶部提供五视角英雄区（六科总览／四科逐节／语文题型／英语题型／今日执行）＋四本小账本（今日容量／今日执行／到期复习／错题回炉）＋分支条＋本周收口/证据条数（本机另计不并入基线）；progress.js 首屏接入且不新增一级导航（rail-main 仍 5）；learning-store.js prefs 增 stageView 默认 overview 并校验非法回退；actions.js 增 stage-view 切换并持久化；module-progress.css 响应式；index.html 加载脚本；check-learning.mjs 增 WP-2 夹具至 57/0；verify-learning-loop 9/9 PASS；check-all 28/28 PASS；build-all -VerifyIdempotent 16 节点幂等 PASS（344 产物 68bde328a0e9）；Electron 隔离档案探针 13/13 PASS（1440/390 无横向溢出、五视角、容量重排、stageView 持久化、点区块进 lesson SX-4-4、0 错误）；合宪自检 SC-01～SC-05 PASS；同步主线文档与停点；不打包不部署不动安装版与用户数据。",
+  "files": [
+    {
+      "path": "学业工作台/应用/data/stage-pack.js",
+      "bytes": 3211,
+      "sha256": "0e8184ac9dc6d261c8dad1804bd132b96c20f8d79486d1d8820fa02d3ae33b69"
+    },
+    {
+      "path": "学业工作台/应用/src/stage-console.js",
+      "bytes": 20434,
+      "sha256": "a7a40e6df5ba74c47fba6255121250cef8ff0d62e182ca1003bfb31a1422c850"
+    },
+    {
+      "path": "学业工作台/应用/src/modules/progress.js",
+      "bytes": 60140,
+      "sha256": "84032b1f49343d6e1eedfa95617d70b064ba8e3d5daad1f1b8dbd4a4e014d899"
+    },
+    {
+      "path": "学业工作台/应用/src/learning-store.js",
+      "bytes": 18843,
+      "sha256": "13d394b32dea6439d9b4464eb27bb8fb6c0d2de7c49fe62aa6ca6a70dd166f74"
+    },
+    {
+      "path": "学业工作台/应用/src/actions.js",
+      "bytes": 66583,
+      "sha256": "0d9fc704922e4cba56c5ee604827f1b0609f8e4d9ca3a3322ff6f59e3901eb11"
+    },
+    {
+      "path": "学业工作台/应用/styles/module-progress.css",
+      "bytes": 21315,
+      "sha256": "dc445d9591f582dcab389a4841e08112c6cfd0f9e0603b2f531338b001f60d1e"
+    },
+    {
+      "path": "学业工作台/应用/index.html",
+      "bytes": 19292,
+      "sha256": "afaf5e81971ae4a61ec4650fdb9fb9b04cee0d755a9ed11d66f2c120bee047c7"
+    },
+    {
+      "path": "学业工作台/应用/scripts/check-learning.mjs",
+      "bytes": 48774,
+      "sha256": "758ac692d60b96458d0def7b23783dc29289b510544f9355e1c2b269bc7fdd6f"
+    },
+    {
+      "path": "本地AGENTS/现在.md",
+      "bytes": 6970,
+      "sha256": "9bfd8f1bdb03039d2bd26d8f54f377686ee42df73532940baadbc2e593d02fe9"
+    },
+    {
+      "path": "本地AGENTS/工程现状.md",
+      "bytes": 16095,
+      "sha256": "36bf31c786f3e70bf50d0a4f33141c6c66a092a1f4d08ccc785189a5c1ab8857"
+    },
+    {
+      "path": "本地AGENTS/重启包.md",
+      "bytes": 12648,
+      "sha256": "13c598b758ee83cf56d7878cfd8f2f9c1be501ea47cdea1a8f534b988e4884fe"
+    },
+    {
+      "path": "本地AGENTS/接手卡.json",
+      "bytes": 8626,
+      "sha256": "185ff508f86f3e14ef3ec84ad41d10dc9ff4fda0296d0c36ffe8f0136ce5ea19"
+    },
+    {
+      "path": "本地AGENTS/上下文入口.md",
+      "bytes": 9961,
+      "sha256": "8b0eeb5030ff687d3f5bc4d0301f402a95520f426f41e32236765108d84f120f"
+    },
+    {
+      "path": "本地AGENTS/决策台账.md",
+      "bytes": 227469,
+      "sha256": "5f2910e1a066db53b21aa69e887cc5496d18eb7d4102980cb2308a87728e7608"
+    },
+    {
+      "path": "本地AGENTS/工作总线/锁表.md",
+      "bytes": 34259,
+      "sha256": "57d238f7800f6abcd115f7f7cdccc2ea2840a8389935c72bdbd8f6f20f724e96"
+    },
+    {
+      "path": "本地AGENTS/工作总线/总控台.md",
+      "bytes": 27431,
+      "sha256": "3cac5cd9d095f8f5d2404760b6b8169c3fee10b99db76d7e1fe01618bd58bfc1"
+    },
+    {
+      "path": "本地AGENTS/工作总线/流水.jsonl",
+      "bytes": 61979,
+      "sha256": "e8f0adf23c143da6f86a2586a241321f8d5f37a54a7babe8fa16035db7baafeb"
+    },
+    {
+      "path": "学业工作台/更新日志.md",
+      "bytes": 672446,
+      "sha256": "9ca853eb3783b7c848c21106c08b8b2d528a960912b533768beaf54b141160e9"
+    },
+    {
+      "path": "学业工作台/盘点/改革成果验收清单-20261226.md",
+      "bytes": 24068,
+      "sha256": "b56f0b6d363ff8e9f1bf96fd4a2e2e4d1f1334b93925254a00780feb1093a8ad"
+    },
+    {
+      "path": "学业工作台/盘点/改革执行台账-20261224.md",
+      "bytes": 141556,
+      "sha256": "f57a328dbef03da5b1cf8d166988210271dbe0d3eab8406afaa13fc4a42db521"
+    },
+    {
+      "path": "学业工作台/盘点/改革接力台/接力台.md",
+      "bytes": 45348,
+      "sha256": "0080306a1153cd750c3f5e1ed64caf0c50de82fd287216b8a0569ba0fb4edc25"
+    },
+    {
+      "path": "学业工作台/盘点/改革接力台/状态-主线.md",
+      "bytes": 98720,
+      "sha256": "05d57090996f32fd3f8f053a3b4b5a047953fe86e129167e332fda42e7873e4b"
+    },
+    {
+      "path": "学业工作台/收件箱/20261227-主线-WP2阶段作战台英雄位/交付回执.md",
+      "bytes": 12452,
+      "sha256": "b2d77121b73cba50e67f68f92e100c11b444a4f85899b47672cefc80fbd96fcb"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-069-WP2阶段作战台英雄位/backup/data__stage-pack.js",
+      "bytes": 2359,
+      "sha256": "526871d61c39a35d8538af3319f4fc13c92b29a36297755f8d8dfb4bbf1af627"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-069-WP2阶段作战台英雄位/backup/index.html",
+      "bytes": 19233,
+      "sha256": "86b93dd1bace3ed37a9518804e8b57b5955c9fb3b3d1af8baf8b059af9a92f49"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-069-WP2阶段作战台英雄位/backup/scripts__check-learning.mjs",
+      "bytes": 43006,
+      "sha256": "22da0124aa6d1da94f13c571ef2e0b90d713dff2556c8221eac9a4ee95c33ac7"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-069-WP2阶段作战台英雄位/backup/src__actions.js",
+      "bytes": 66216,
+      "sha256": "16e653470edbea4ff073e592412431196b720fce43f0b0121467a85a2ebec027"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-069-WP2阶段作战台英雄位/backup/src__learning-store.js",
+      "bytes": 18438,
+      "sha256": "2c3e4ed8524add4d151d5dbb96d75694f7f5274b6c40d83311fc5f9a2d46e847"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-069-WP2阶段作战台英雄位/backup/src__modules__progress.js",
+      "bytes": 60033,
+      "sha256": "af6a1fdc2f0faf635658e9b3555f90e7d015707e4e99acfc3638f8d15ef89ad9"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-069-WP2阶段作战台英雄位/backup/styles__module-progress.css",
+      "bytes": 13444,
+      "sha256": "63379b516c3b3b4ae0ae0b4be25a90194b76a855a3e38a14622ed4109f4cc43f"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-069-WP2阶段作战台英雄位/build-all.log",
+      "bytes": 17013,
+      "sha256": "434f4ccd8830c48a03625d8001b372ca18442bd6254d83302cc759e5651767a8"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-069-WP2阶段作战台英雄位/check-all.log",
+      "bytes": 2831,
+      "sha256": "2e1ec567e052ee60dc2a18d9100c58a22a55e1f5c06101fcb504730403e59807"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-069-WP2阶段作战台英雄位/check-learning.log",
+      "bytes": 7112,
+      "sha256": "af3f693ff3643f42fd5d4c6f2d859be8f62b9bd366dd8d1979392340bb2b5456"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-069-WP2阶段作战台英雄位/constitution-check.log",
+      "bytes": 803,
+      "sha256": "f4d3fa3882c6dd265d4c6f95823b4354116dff09b1612d9809c391151e6fd143"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-069-WP2阶段作战台英雄位/electron-stage-console-1440.png",
+      "bytes": 1345592,
+      "sha256": "7932736a35dce95bcb2468e5edfb758ad40c3d9dcc447da77eb0f533dfd6ea99"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-069-WP2阶段作战台英雄位/electron-stage-console-390.png",
+      "bytes": 488014,
+      "sha256": "5a43052d950e958d2b711661a6ad935a3a32541db4bfaefecfaa5bbc467558df"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-069-WP2阶段作战台英雄位/make_manifest.mjs",
+      "bytes": 3972,
+      "sha256": "ec371328b30656ecb0bf220af61ea4c8ff945d4b51618e0f4fb6578e9576bb44"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-069-WP2阶段作战台英雄位/register_token.mjs",
+      "bytes": 3272,
+      "sha256": "170c7afaf238a7b10ce269db27f2d87f0e1d54c1334d1bb45049d3755e8bb67a"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-069-WP2阶段作战台英雄位/stage_ours.mjs",
+      "bytes": 7020,
+      "sha256": "3599fb12eb4a40fe99c7263f8799dda77c5c067e8ff8f82ea16645705fd87db4"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-069-WP2阶段作战台英雄位/sync_docs.mjs",
+      "bytes": 37556,
+      "sha256": "40c6f35da6c2ef178d153ed667270ae2f5b2706c62dd285c51bf5fc509e0fe9c"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-069-WP2阶段作战台英雄位/verify-console.log",
+      "bytes": 24319,
+      "sha256": "272856446fd883af5a71c1780938a55f0839075fbadcb9789c191b4fd258ba4c"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-069-WP2阶段作战台英雄位/verify-learning-loop.log",
+      "bytes": 1404,
+      "sha256": "e95e7001f3ba1dd2fe6b2fd3424ba4d92551096d9a79db6ba03ca8072bb3b605"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-069-WP2阶段作战台英雄位/verify_console.cjs",
+      "bytes": 14086,
+      "sha256": "09702f1d167e8df6086af3cc1df8e764e253da730a28cf54df79f576b98dc3de"
+    }
+  ]
+}

@@ -582,6 +582,7 @@ ${repHtml}
       '<button type="button" role="tab" aria-selected="' + (tab === 'status') + '" class="pg-tab' + (tab === 'status' ? ' on' : '') + '" data-action="progress-tab" data-tab="status">状态</button>' +
       '<button type="button" role="tab" aria-selected="' + (tab === 'archive') + '" class="pg-tab' + (tab === 'archive' ? ' on' : '') + '" data-action="progress-tab" data-tab="archive">计划与档案</button>' +
       '<span class="pg-tab-note">状态＝先看会了什么、欠什么、先做哪件；档案＝周报、导入导出、课表与课堂记录</span></div>' +
+      (WB.StageConsole && typeof WB.StageConsole.render === 'function' ? WB.StageConsole.render() : '') +
       '<div data-pg-panel="status"' + (tab === 'status' ? '' : ' hidden') + '>' + status + '</div>' +
       '<div data-pg-panel="archive"' + (tab === 'archive' ? '' : ' hidden') + '>' + archive + '</div>' +
       '</section>';

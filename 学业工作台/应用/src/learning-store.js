@@ -17,6 +17,7 @@
   var MAX_EVENTS = 6000;
   var MAX_BLOCKS = 240;
   var EXAM_SUBJECTS = ['SX', 'WL', 'HX', 'SW', 'YW', 'YY'];
+  var STAGE_VIEWS = ['overview', 'sections', 'yuwen', 'yingyu', 'today'];
   var DEFAULT_PREFS = {
     minutes: 25,
     energy: 'mid',
@@ -24,6 +25,7 @@
     swap: 0,
     progressTab: 'status',
     progressSubject: 'SX',
+    stageView: 'overview',
     dismissed: {},
     mainOrder: [],
     examOpen: false,
@@ -103,6 +105,7 @@
     out.swap = Math.max(0, Number(out.swap) || 0);
     out.progressTab = out.progressTab === 'archive' ? 'archive' : 'status';
     out.progressSubject = typeof out.progressSubject === 'string' && out.progressSubject ? out.progressSubject : 'SX';
+    out.stageView = STAGE_VIEWS.indexOf(out.stageView) >= 0 ? out.stageView : 'overview';
     out.dismissed = out.dismissed && typeof out.dismissed === 'object' && !Array.isArray(out.dismissed) ? clone(out.dismissed) : {};
     out.mainOrder = Array.isArray(out.mainOrder) ? out.mainOrder.slice(0, 12) : [];
     out.examOpen = !!out.examOpen;
@@ -119,6 +122,8 @@
     cur.energy = ['low', 'mid', 'high'].indexOf(cur.energy) >= 0 ? cur.energy : 'mid';
     cur.swap = Math.max(0, Number(cur.swap) || 0);
     cur.progressTab = cur.progressTab === 'archive' ? 'archive' : 'status';
+    cur.progressSubject = typeof cur.progressSubject === 'string' && cur.progressSubject ? cur.progressSubject : 'SX';
+    cur.stageView = STAGE_VIEWS.indexOf(cur.stageView) >= 0 ? cur.stageView : 'overview';
     cur.metricsOn = cur.metricsOn !== false;
     cur.dismissed = cur.dismissed && typeof cur.dismissed === 'object' && !Array.isArray(cur.dismissed) ? clone(cur.dismissed) : {};
     cur.mainOrder = Array.isArray(cur.mainOrder) ? cur.mainOrder.slice(0, 12) : [];

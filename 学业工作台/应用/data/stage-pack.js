@@ -1,12 +1,12 @@
-/* stage-pack.js — 阶段包最小切片（WP-0，schema workbench/stage-pack/v1）
-   口径：只存一份、只算一次。当前只放：考试日估算、数学 4.4 这一节的范围、过关线。
-   源：盘点/守中致通-学习系统总体设计与改革方案-v2-20261227.md §4.2 + final-exam.js 估算日。
-   版本：2026-12-27.1（WP-0 麻雀：数学 4.4 对数函数） */
+/* stage-pack.js — 阶段包最小切片（WP-0 + WP-2，schema workbench/stage-pack/v1）
+   口径：只存一份、只算一次。当前放：考试日估算、数学 4.4 这一节的范围、过关线、三支核心进度基线。
+   源：盘点/守中致通-学习系统总体设计与改革方案-v2-20261227.md §4.2 + final-exam.js 估算日 + 00 §0 进度口径。
+   版本：2026-12-27.2（WP-2 阶段作战台：三支进度基线 82/22/8，总 112 · 已学 47 基线） */
 window.WB_STAGE_PACK = {
   schema: 'workbench/stage-pack/v1',
   id: 'g1-final-2027',
   name: '高一上期末',
-  version: '2026-12-27.1',
+  version: '2026-12-27.2',
   updated: '2026-12-27',
   window: {
     start: '2026-12-27',
@@ -70,6 +70,36 @@ window.WB_STAGE_PACK = {
       minRatio: 0.8,
       levels: ['会', '不会', '要回炉'],
       objectiveOnly: true
+    }
+  },
+  branches: {
+    baseline: {
+      asOf: '2026-12-25',
+      total: 112,
+      learned: 47,
+      note: '00 §0 核心进度基线；逐项打勾后更新'
+    },
+    sections: {
+      label: '四科逐节',
+      total: 82,
+      subjects: [
+        { code: 'SX', name: '数学', total: 24 },
+        { code: 'WL', name: '物理', total: 27 },
+        { code: 'HX', name: '化学', total: 12 },
+        { code: 'SW', name: '生物', total: 19 }
+      ]
+    },
+    yuwen: {
+      label: '语文题型',
+      total: 22,
+      detail: '7 类题型 + 16 篇必背',
+      note: '不按节打勾'
+    },
+    yingyu: {
+      label: '英语题型',
+      total: 8,
+      detail: '7 类题型 + 198 词',
+      note: '应用文 18 组 + 读后续写'
     }
   },
   budget: {

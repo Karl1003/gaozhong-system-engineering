@@ -1,0 +1,709 @@
+{
+  "boot": {
+    "version": "6.0.1-M5D178",
+    "displayVersion": "v6.0.1",
+    "consoleSchema": "workbench/stage-console/v1",
+    "packVersion": "2026-12-27.2",
+    "packBranches": [
+      82,
+      22,
+      8
+    ]
+  },
+  "steps": {
+    "desktop1440Default": {
+      "view": "overview",
+      "packVersion": "2026-12-27.2",
+      "title": "离估算考试还有 29 天",
+      "sub": "三条学习分支分开记，不混成一张表：四科逐节 82 · 语文题型 22 · 英语题型 8",
+      "branches": [
+        {
+          "key": "sections",
+          "text": "分支 A · 四科逐节82 项数学 24 · 物理 27 · 化学 12 · 生物 19教材小节，逐节打勾，不按章合并"
+        },
+        {
+          "key": "yuwen",
+          "text": "分支 B · 语文题型22 项7 类题型 + 16 篇必背不按节打勾"
+        },
+        {
+          "key": "yingyu",
+          "text": "分支 C · 英语题型8 项7 类题型 + 198 词应用文 18 组 + 读后续写"
+        }
+      ],
+      "tabs": [
+        {
+          "view": "overview",
+          "label": "六科总览",
+          "on": true
+        },
+        {
+          "view": "sections",
+          "label": "四科逐节",
+          "on": false
+        },
+        {
+          "view": "yuwen",
+          "label": "语文题型",
+          "on": false
+        },
+        {
+          "view": "yingyu",
+          "label": "英语题型",
+          "on": false
+        },
+        {
+          "view": "today",
+          "label": "今日执行",
+          "on": false
+        }
+      ],
+      "ledger": [
+        {
+          "key": "capacity",
+          "text": "今日容量25 分阶段包预算 · 5 档可切"
+        },
+        {
+          "key": "today",
+          "text": "今日执行2 件读课本 + 例题 · 重做例题 + 基础题"
+        },
+        {
+          "key": "due",
+          "text": "到期复习无今天没有到期卡"
+        },
+        {
+          "key": "errors",
+          "text": "错题回炉无暂无待回炉错题"
+        }
+      ],
+      "panel": "overview",
+      "rows": 6,
+      "tags": 0,
+      "items": [],
+      "judge": "",
+      "reason": "",
+      "panelText": "六科总览 · 每科现在停在哪期末总数据 2026-12-25数学看全科对数（4.3）已学完，开始 4.4 对数函数接下来4.4 对数函数 → 4.5 函数应用 → 第 5 章 5.1—5.7第 1—3 章、4.1—4.3 基本学完，不从头再学，只用错题回炉物理看全科刚开始牛顿第二定律（4.3）接下来4.3 牛顿第二定律 → 4.4 单位制 → 4.5 应用 → 4.6 超重失重 → 必修二 5.1—5.4 平抛 → 6.1—6.4 圆周 → 实验回炉第 1—3 章、4.1—4.2 基本学完化学看全科第 3 单元物质的量处打断接下来物质的量（含溶液配制）→ 第 3 章 铁 金属材料 → 第 4 章 周期律 + 化学键 → 硫前面分类/离子/氧化还原/钠/氯基本学完，不重学生物看全科第 4 章主动运输、胞吞胞吐学完接下来第 5 章 酶/ATP/呼吸/光合 → 第 6 章 细胞的生命历程第 1—4 章基本学完，只用错题和黑体字回炉语文看全科按题型进度：7 类题型 + 16 篇必背逐项打勾（见 04 题型总表）接下来先背 16 篇 + 阅读/古诗/文言/语用模板 + 作文周练每类题型能说出“考察角度 + 我的思考角度 + 模板 3 点”才算会英语看全科按题型进度：7 类题型 + 18 组应用文 + 读后续写逐项打勾（见 05 题型总表）接下来198 词 + 高频 8 组应用文 + 应用文范文 + 续写主题模板 + 必修二 U1—2 词汇安全值每个题型按步骤做；应用文能默骨架并套范文结构；续写能接段首句写两段",
+      "railMain": 5,
+      "overflow": false,
+      "innerWidth": 1427,
+      "scrollWidth": 1417
+    },
+    "sections": {
+      "view": "sections",
+      "packVersion": "2026-12-27.2",
+      "title": "离估算考试还有 29 天",
+      "sub": "三条学习分支分开记，不混成一张表：四科逐节 82 · 语文题型 22 · 英语题型 8",
+      "branches": [
+        {
+          "key": "sections",
+          "text": "分支 A · 四科逐节82 项数学 24 · 物理 27 · 化学 12 · 生物 19教材小节，逐节打勾，不按章合并"
+        },
+        {
+          "key": "yuwen",
+          "text": "分支 B · 语文题型22 项7 类题型 + 16 篇必背不按节打勾"
+        },
+        {
+          "key": "yingyu",
+          "text": "分支 C · 英语题型8 项7 类题型 + 198 词应用文 18 组 + 读后续写"
+        }
+      ],
+      "tabs": [
+        {
+          "view": "overview",
+          "label": "六科总览",
+          "on": false
+        },
+        {
+          "view": "sections",
+          "label": "四科逐节",
+          "on": true
+        },
+        {
+          "view": "yuwen",
+          "label": "语文题型",
+          "on": false
+        },
+        {
+          "view": "yingyu",
+          "label": "英语题型",
+          "on": false
+        },
+        {
+          "view": "today",
+          "label": "今日执行",
+          "on": false
+        }
+      ],
+      "ledger": [
+        {
+          "key": "capacity",
+          "text": "今日容量25 分阶段包预算 · 5 档可切"
+        },
+        {
+          "key": "today",
+          "text": "今日执行2 件读课本 + 例题 · 重做例题 + 基础题"
+        },
+        {
+          "key": "due",
+          "text": "到期复习无今天没有到期卡"
+        },
+        {
+          "key": "errors",
+          "text": "错题回炉无暂无待回炉错题"
+        }
+      ],
+      "panel": "sections",
+      "rows": 4,
+      "tags": 0,
+      "items": [
+        {
+          "id": "SX-4-4-read",
+          "text": "开始 4.4 对数函数"
+        }
+      ],
+      "judge": "",
+      "reason": "",
+      "panelText": "四科逐节 · 按教材小节推进核心 + 安全值分开标；不按章合并数学 待学 9 节开始 4.4 对数函数对数（4.3）已学完，开始 4.4 对数函数剩余4.4 对数函数 → 4.5 函数应用 → 5.1 任意角与弧度制 → 5.2 三角函数概念 → 5.3 诱导公式 → 5.4 图象与性质 → 5.5 三角恒等变换 → 5.6 y=Asin(ωx+φ) → 5.7 应用5.5—5.7 全按在范围，第 6 章数学建模只了解、不单独花时间物理 待学 13 节看全科刚开始牛顿第二定律（4.3）剩余4.3 牛顿第二定律 → 4.4 力学单位制 → 4.5 牛顿运动定律的应用 → 4.6 超重和失重 → 必修二 5.1 曲线运动 → 5.2 运动的合成与分解 → 5.3 实验：探究平抛运动的特点 → 5.4 抛体运动的规律 → 6.1 圆周运动 → 6.2 向心力 → 6.3 向心加速度 → 6.4 生活中的圆周运动 → 实验 4.2 与第 3 章实验回炉必修二第五章 抛体运动（5.1 曲线运动、5.2 运动的合成与分解、5.3 实验：探究平抛运动的特点、5.4 抛体运动的规律）+ 第六章 圆周运动（6.1 圆周运动、6.2 向心力、6.3 向心加速度、6.4 生活中的圆周运动）。平抛与圆周都按“基础模型 + 代表题”准备，不抠压轴化学 待学 4 节看全科第 3 单元物质的量处打断剩余物质的量（n=m/M=N/N_A=V/V_m=cV，配制一定物质的量浓度溶液及误差） → 第 3 章 铁 金属材料 → 第 4 章 物质结构 元素周期律（含 4.3 化学键） → 必修二 5.1 硫及其化合物（安全值）必修二 5.1 硫及其化合物（SO₂、浓硫酸），重点保基础方程式生物 待学 7 节看全科第 4 章主动运输、胞吞胞吐学完剩余5.1 酶 → 5.2 ATP → 5.3 细胞呼吸 → 5.4 光合作用（含相关实验） → 6.1 细胞周期和有丝分裂 → 6.2 分化 → 6.3 衰老和死亡6.2 分化 + 6.3 衰老死亡也按在范围保底",
+      "railMain": 5,
+      "overflow": false,
+      "innerWidth": 1427,
+      "scrollWidth": 1417
+    },
+    "yuwen": {
+      "view": "yuwen",
+      "packVersion": "2026-12-27.2",
+      "title": "离估算考试还有 29 天",
+      "sub": "三条学习分支分开记，不混成一张表：四科逐节 82 · 语文题型 22 · 英语题型 8",
+      "branches": [
+        {
+          "key": "sections",
+          "text": "分支 A · 四科逐节82 项数学 24 · 物理 27 · 化学 12 · 生物 19教材小节，逐节打勾，不按章合并"
+        },
+        {
+          "key": "yuwen",
+          "text": "分支 B · 语文题型22 项7 类题型 + 16 篇必背不按节打勾"
+        },
+        {
+          "key": "yingyu",
+          "text": "分支 C · 英语题型8 项7 类题型 + 198 词应用文 18 组 + 读后续写"
+        }
+      ],
+      "tabs": [
+        {
+          "view": "overview",
+          "label": "六科总览",
+          "on": false
+        },
+        {
+          "view": "sections",
+          "label": "四科逐节",
+          "on": false
+        },
+        {
+          "view": "yuwen",
+          "label": "语文题型",
+          "on": true
+        },
+        {
+          "view": "yingyu",
+          "label": "英语题型",
+          "on": false
+        },
+        {
+          "view": "today",
+          "label": "今日执行",
+          "on": false
+        }
+      ],
+      "ledger": [
+        {
+          "key": "capacity",
+          "text": "今日容量25 分阶段包预算 · 5 档可切"
+        },
+        {
+          "key": "today",
+          "text": "今日执行2 件读课本 + 例题 · 重做例题 + 基础题"
+        },
+        {
+          "key": "due",
+          "text": "到期复习无今天没有到期卡"
+        },
+        {
+          "key": "errors",
+          "text": "错题回炉无暂无待回炉错题"
+        }
+      ],
+      "panel": "yuwen",
+      "rows": 0,
+      "tags": 8,
+      "items": [],
+      "judge": "",
+      "reason": "",
+      "panelText": "语文题型 · 不按节打勾7 类题型 + 16 篇必背 · 每类过关看模板 3 点信息类文学类文言文古诗鉴赏名篇默写语言文字运用作文（以议论文为主）16 篇必背接下来先背 16 篇 + 阅读/古诗/文言/语用模板 + 作文周练每类题型能说出“考察角度 + 我的思考角度 + 模板 3 点”才算会打开语文必背与题型",
+      "railMain": 5,
+      "overflow": false,
+      "innerWidth": 1427,
+      "scrollWidth": 1417
+    },
+    "yingyu": {
+      "view": "yingyu",
+      "packVersion": "2026-12-27.2",
+      "title": "离估算考试还有 29 天",
+      "sub": "三条学习分支分开记，不混成一张表：四科逐节 82 · 语文题型 22 · 英语题型 8",
+      "branches": [
+        {
+          "key": "sections",
+          "text": "分支 A · 四科逐节82 项数学 24 · 物理 27 · 化学 12 · 生物 19教材小节，逐节打勾，不按章合并"
+        },
+        {
+          "key": "yuwen",
+          "text": "分支 B · 语文题型22 项7 类题型 + 16 篇必背不按节打勾"
+        },
+        {
+          "key": "yingyu",
+          "text": "分支 C · 英语题型8 项7 类题型 + 198 词应用文 18 组 + 读后续写"
+        }
+      ],
+      "tabs": [
+        {
+          "view": "overview",
+          "label": "六科总览",
+          "on": false
+        },
+        {
+          "view": "sections",
+          "label": "四科逐节",
+          "on": false
+        },
+        {
+          "view": "yuwen",
+          "label": "语文题型",
+          "on": false
+        },
+        {
+          "view": "yingyu",
+          "label": "英语题型",
+          "on": true
+        },
+        {
+          "view": "today",
+          "label": "今日执行",
+          "on": false
+        }
+      ],
+      "ledger": [
+        {
+          "key": "capacity",
+          "text": "今日容量25 分阶段包预算 · 5 档可切"
+        },
+        {
+          "key": "today",
+          "text": "今日执行2 件读课本 + 例题 · 重做例题 + 基础题"
+        },
+        {
+          "key": "due",
+          "text": "到期复习无今天没有到期卡"
+        },
+        {
+          "key": "errors",
+          "text": "错题回炉无暂无待回炉错题"
+        }
+      ],
+      "panel": "yingyu",
+      "rows": 0,
+      "tags": 8,
+      "items": [],
+      "judge": "",
+      "reason": "",
+      "panelText": "英语题型 · 不按节打勾7 类题型 + 198 词 · 应用文 18 组 + 读后续写听力阅读理解七选五完形填空语法填空应用文（18 组 / 19 类）读后续写198 词接下来198 词 + 高频 8 组应用文 + 应用文范文 + 续写主题模板 + 必修二 U1—2 词汇安全值每个题型按步骤做；应用文能默骨架并套范文结构；续写能接段首句写两段打开英语题型与词汇",
+      "railMain": 5,
+      "overflow": false,
+      "innerWidth": 1427,
+      "scrollWidth": 1417
+    },
+    "today25": {
+      "view": "today",
+      "packVersion": "2026-12-27.2",
+      "title": "离估算考试还有 29 天",
+      "sub": "三条学习分支分开记，不混成一张表：四科逐节 82 · 语文题型 22 · 英语题型 8",
+      "branches": [
+        {
+          "key": "sections",
+          "text": "分支 A · 四科逐节82 项数学 24 · 物理 27 · 化学 12 · 生物 19教材小节，逐节打勾，不按章合并"
+        },
+        {
+          "key": "yuwen",
+          "text": "分支 B · 语文题型22 项7 类题型 + 16 篇必背不按节打勾"
+        },
+        {
+          "key": "yingyu",
+          "text": "分支 C · 英语题型8 项7 类题型 + 198 词应用文 18 组 + 读后续写"
+        }
+      ],
+      "tabs": [
+        {
+          "view": "overview",
+          "label": "六科总览",
+          "on": false
+        },
+        {
+          "view": "sections",
+          "label": "四科逐节",
+          "on": false
+        },
+        {
+          "view": "yuwen",
+          "label": "语文题型",
+          "on": false
+        },
+        {
+          "view": "yingyu",
+          "label": "英语题型",
+          "on": false
+        },
+        {
+          "view": "today",
+          "label": "今日执行",
+          "on": true
+        }
+      ],
+      "ledger": [
+        {
+          "key": "capacity",
+          "text": "今日容量25 分阶段包预算 · 5 档可切"
+        },
+        {
+          "key": "today",
+          "text": "今日执行2 件读课本 + 例题 · 重做例题 + 基础题"
+        },
+        {
+          "key": "due",
+          "text": "到期复习无今天没有到期卡"
+        },
+        {
+          "key": "errors",
+          "text": "错题回炉无暂无待回炉错题"
+        }
+      ],
+      "panel": "today",
+      "rows": 0,
+      "tags": 0,
+      "items": [
+        {
+          "id": "SX-4-4-read",
+          "text": "开始 →"
+        },
+        {
+          "id": "SX-4-4-drill",
+          "text": "开始 →"
+        }
+      ],
+      "judge": "不会",
+      "reason": "EVIDENCE_MISSING",
+      "panelText": "今日执行 · 阶段包调度25 分钟 · 中精力判定 · 不会无客观作答；自评不计过关线：20 道基础题 ≥16（正确率 ≥80%）；判定只有 会 / 不会 / 要回炉；自评不计R3_NEXT_STEP · 在学下一小步读课本 4.4 + 例题，说出定义域与图象要点10 分钟开始 →R3_NEXT_STEP · 在学下一小步遮答案重做例题 + 基础题 5—8 道15 分钟开始 →",
+      "railMain": 5,
+      "overflow": false,
+      "innerWidth": 1427,
+      "scrollWidth": 1417
+    },
+    "today5": {
+      "view": "today",
+      "packVersion": "2026-12-27.2",
+      "title": "离估算考试还有 29 天",
+      "sub": "三条学习分支分开记，不混成一张表：四科逐节 82 · 语文题型 22 · 英语题型 8",
+      "branches": [
+        {
+          "key": "sections",
+          "text": "分支 A · 四科逐节82 项数学 24 · 物理 27 · 化学 12 · 生物 19教材小节，逐节打勾，不按章合并"
+        },
+        {
+          "key": "yuwen",
+          "text": "分支 B · 语文题型22 项7 类题型 + 16 篇必背不按节打勾"
+        },
+        {
+          "key": "yingyu",
+          "text": "分支 C · 英语题型8 项7 类题型 + 198 词应用文 18 组 + 读后续写"
+        }
+      ],
+      "tabs": [
+        {
+          "view": "overview",
+          "label": "六科总览",
+          "on": false
+        },
+        {
+          "view": "sections",
+          "label": "四科逐节",
+          "on": false
+        },
+        {
+          "view": "yuwen",
+          "label": "语文题型",
+          "on": false
+        },
+        {
+          "view": "yingyu",
+          "label": "英语题型",
+          "on": false
+        },
+        {
+          "view": "today",
+          "label": "今日执行",
+          "on": true
+        }
+      ],
+      "ledger": [
+        {
+          "key": "capacity",
+          "text": "今日容量5 分阶段包预算 · 5 档可切"
+        },
+        {
+          "key": "today",
+          "text": "今日执行1 件5 分钟最小闭环"
+        },
+        {
+          "key": "due",
+          "text": "到期复习无今天没有到期卡"
+        },
+        {
+          "key": "errors",
+          "text": "错题回炉无暂无待回炉错题"
+        }
+      ],
+      "panel": "today",
+      "rows": 0,
+      "tags": 0,
+      "items": [
+        {
+          "id": "SX-4-4-min",
+          "text": "开始 →"
+        }
+      ],
+      "judge": "不会",
+      "reason": "EVIDENCE_MISSING",
+      "panelText": "今日执行 · 阶段包调度5 分钟 · 中精力判定 · 不会无客观作答；自评不计过关线：20 道基础题 ≥16（正确率 ≥80%）；判定只有 会 / 不会 / 要回炉；自评不计R5_MIN_LOOP · 低容量最小闭环最小闭环：看 1 道例题，合书说出 1 条规则5 分钟开始 →容量顺延：读课本 4.4 + 例题，说出定义域与图象要点（10 分钟） · 遮答案重做例题 + 基础题 5—8 道（15 分钟）",
+      "railMain": 5,
+      "overflow": false,
+      "innerWidth": 1427,
+      "scrollWidth": 1417
+    },
+    "today15": {
+      "view": "today",
+      "packVersion": "2026-12-27.2",
+      "title": "离估算考试还有 29 天",
+      "sub": "三条学习分支分开记，不混成一张表：四科逐节 82 · 语文题型 22 · 英语题型 8",
+      "branches": [
+        {
+          "key": "sections",
+          "text": "分支 A · 四科逐节82 项数学 24 · 物理 27 · 化学 12 · 生物 19教材小节，逐节打勾，不按章合并"
+        },
+        {
+          "key": "yuwen",
+          "text": "分支 B · 语文题型22 项7 类题型 + 16 篇必背不按节打勾"
+        },
+        {
+          "key": "yingyu",
+          "text": "分支 C · 英语题型8 项7 类题型 + 198 词应用文 18 组 + 读后续写"
+        }
+      ],
+      "tabs": [
+        {
+          "view": "overview",
+          "label": "六科总览",
+          "on": false
+        },
+        {
+          "view": "sections",
+          "label": "四科逐节",
+          "on": false
+        },
+        {
+          "view": "yuwen",
+          "label": "语文题型",
+          "on": false
+        },
+        {
+          "view": "yingyu",
+          "label": "英语题型",
+          "on": false
+        },
+        {
+          "view": "today",
+          "label": "今日执行",
+          "on": true
+        }
+      ],
+      "ledger": [
+        {
+          "key": "capacity",
+          "text": "今日容量15 分阶段包预算 · 5 档可切"
+        },
+        {
+          "key": "today",
+          "text": "今日执行1 件读课本 + 例题"
+        },
+        {
+          "key": "due",
+          "text": "到期复习无今天没有到期卡"
+        },
+        {
+          "key": "errors",
+          "text": "错题回炉无暂无待回炉错题"
+        }
+      ],
+      "panel": "today",
+      "rows": 0,
+      "tags": 0,
+      "items": [
+        {
+          "id": "SX-4-4-read",
+          "text": "开始 →"
+        }
+      ],
+      "judge": "不会",
+      "reason": "EVIDENCE_MISSING",
+      "panelText": "今日执行 · 阶段包调度15 分钟 · 中精力判定 · 不会无客观作答；自评不计过关线：20 道基础题 ≥16（正确率 ≥80%）；判定只有 会 / 不会 / 要回炉；自评不计R3_NEXT_STEP · 在学下一小步读课本 4.4 + 例题，说出定义域与图象要点10 分钟开始 →容量顺延：遮答案重做例题 + 基础题 5—8 道（15 分钟）",
+      "railMain": 5,
+      "overflow": false,
+      "innerWidth": 1427,
+      "scrollWidth": 1417
+    },
+    "today25Again": {
+      "view": "today",
+      "packVersion": "2026-12-27.2",
+      "title": "离估算考试还有 29 天",
+      "sub": "三条学习分支分开记，不混成一张表：四科逐节 82 · 语文题型 22 · 英语题型 8",
+      "branches": [
+        {
+          "key": "sections",
+          "text": "分支 A · 四科逐节82 项数学 24 · 物理 27 · 化学 12 · 生物 19教材小节，逐节打勾，不按章合并"
+        },
+        {
+          "key": "yuwen",
+          "text": "分支 B · 语文题型22 项7 类题型 + 16 篇必背不按节打勾"
+        },
+        {
+          "key": "yingyu",
+          "text": "分支 C · 英语题型8 项7 类题型 + 198 词应用文 18 组 + 读后续写"
+        }
+      ],
+      "tabs": [
+        {
+          "view": "overview",
+          "label": "六科总览",
+          "on": false
+        },
+        {
+          "view": "sections",
+          "label": "四科逐节",
+          "on": false
+        },
+        {
+          "view": "yuwen",
+          "label": "语文题型",
+          "on": false
+        },
+        {
+          "view": "yingyu",
+          "label": "英语题型",
+          "on": false
+        },
+        {
+          "view": "today",
+          "label": "今日执行",
+          "on": true
+        }
+      ],
+      "ledger": [
+        {
+          "key": "capacity",
+          "text": "今日容量25 分阶段包预算 · 5 档可切"
+        },
+        {
+          "key": "today",
+          "text": "今日执行2 件读课本 + 例题 · 重做例题 + 基础题"
+        },
+        {
+          "key": "due",
+          "text": "到期复习无今天没有到期卡"
+        },
+        {
+          "key": "errors",
+          "text": "错题回炉无暂无待回炉错题"
+        }
+      ],
+      "panel": "today",
+      "rows": 0,
+      "tags": 0,
+      "items": [
+        {
+          "id": "SX-4-4-read",
+          "text": "开始 →"
+        },
+        {
+          "id": "SX-4-4-drill",
+          "text": "开始 →"
+        }
+      ],
+      "judge": "不会",
+      "reason": "EVIDENCE_MISSING",
+      "panelText": "今日执行 · 阶段包调度25 分钟 · 中精力判定 · 不会无客观作答；自评不计过关线：20 道基础题 ≥16（正确率 ≥80%）；判定只有 会 / 不会 / 要回炉；自评不计R3_NEXT_STEP · 在学下一小步读课本 4.4 + 例题，说出定义域与图象要点10 分钟开始 →R3_NEXT_STEP · 在学下一小步遮答案重做例题 + 基础题 5—8 道15 分钟开始 →",
+      "railMain": 5,
+      "overflow": false,
+      "innerWidth": 1427,
+      "scrollWidth": 1417
+    },
+    "persistedBeforeReload": "today"
+  },
+  "afterReload": {
+    "view": "overview",
+    "hash": "#progress",
+    "tabs": [
+      "overview:true",
+      "sections:false",
+      "yuwen:false",
+      "yingyu:false",
+      "today:false"
+    ],
+    "overflow": false,
+    "innerWidth": 1427,
+    "scrollWidth": 1417
+  },
+  "reloadedViewInitial": "today",
+  "clickResult": {
+    "hash": "#lesson",
+    "pageTextHas44": true,
+    "activeSec": "SX-4-4",
+    "activeTitle": "学习 4.4 对数函数"
+  },
+  "mobile390": {
+    "innerWidth": 391,
+    "docScrollWidth": 381,
+    "bodyScrollWidth": 381,
+    "elLeft": 35,
+    "elRight": 349,
+    "elWidth": 314,
+    "overflow": false,
+    "consoleOverflow": false,
+    "tabsWrap": true,
+    "branchesCols": "275px",
+    "statsCols": "271px"
+  },
+  "profile": "D:\\Temp\\szt-t069-FeKoQb",
+  "pageErrors": [],
+  "consoleErrors": [],
+  "checks": {
+    "boot": true,
+    "default1440": true,
+    "sections": true,
+    "yuwen": true,
+    "yingyu": true,
+    "today25": true,
+    "cap5": true,
+    "cap15": true,
+    "cap25Again": true,
+    "persisted": true,
+    "clickAction": true,
+    "mobile390": true,
+    "errors": true
+  }
+}

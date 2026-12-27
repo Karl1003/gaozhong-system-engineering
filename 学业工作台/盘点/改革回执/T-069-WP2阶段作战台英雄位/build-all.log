@@ -1,0 +1,185 @@
+[1/16] 逻辑地图 (map)
+map: 6 学科 / 35 章 / 158 节 / 947 节点
+[2/16] 卡片简报与资源 (card-brief)
+卡 35 条（在册 1670 张的 2.10%，其余卡片页显式降级「摘要待补」，不造 brief），资源 211 条，问题 0，提醒 1 → data/card-brief.js + data/resources.js
+ WARN 2 条无 secId，图视图不显示（U-51）：HX-C-0765 HX-C-0767
+[3/16] 配图并库 (figures)
+并入 214 张配图（复制 214 份）→ assets/figures；清单 → data/figures.js
+[4/16] 子视图数据 (subview)
+vocab: 416 KB | grammar: 20 KB | guwen: 23 KB | writing: 11 KB | experiment: 54 KB | model: 29 KB | method: 8 KB | map-YW: 17 KB | map-SX: 8 KB | map-YY: 25 KB | map-WL: 8 KB | map-HX: 6 KB | map-SW: 7 KB | teach-YW: 4 KB | teach-SX: 4 KB | teach-YY: 2 KB | teach-WL: 4 KB | teach-HX: 2 KB | teach-SW: 4 KB | deepen-YW: 21 KB | deepen-SX: 13 KB | deepen-YY: 32 KB | deepen-WL: 20 KB | deepen-HX: 19 KB | deepen-SW: 21 KB | exam-YW: 16 KB | exam-SX: 15 KB | exam-YY: 167 KB | exam-WL: 12 KB | exam-HX: 15 KB | exam-SW: 10 KB
+[5/16] 工程面貌 (face)
+build-face：6 个维度、5 项队列 → data/face.js；3 区 / 15 层 / 43 模块 / 19 要素 / 29 关系 / 9 回路、17 条方法原则 + 5 条产品原则 → data/engineering-library.js
+[6/16] 按册索引 (card-book)
+按册标记：33 册 / 128 章 / 389 节 → 1670/1670 张卡全部归册（未归册 0，volume 8 种）
+输出 E:\高中系统工程\学业工作台\应用\data\card-book.js（557.6 KB）
+[7/16] 事实源数据 (data)
+[8/16] 真实题库分片 (quiz)
+build-quiz：17 个分片 / 2072 题 / index 3540 B
+{"HX":366,"SX":1074,"WL":307,"SW":34,"YY":268,"YW":23}
+[9/16] 学习关系索引 (relations)
+relations：58 节 / 173 题型 / 挂题 815（A 800 / B 12 / C 3）/ 准入状态（active 3 / needs-repair 800 / quarantined 12 / unmarked 0）/ unmapped 75 / 节点有卡 231/327
+隔离 quarantined：GUIDE-SX-M01-E01 | quarantined | 错挂隔离（A-05）：导引方法 01《公式法》为跨章通用方法，E01–E05 例题为三角恒等变换、等比数列、三角求值、圆的最值等非指数内容，因 types.json 中 SX-4-1-T2 配 methodRefs=["01"] 被整组误挂到 4.1 指数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M01-E02 | quarantined | 错挂隔离（A-05）：导引方法 01《公式法》为跨章通用方法，E01–E05 例题为三角恒等变换、等比数列、三角求值、圆的最值等非指数内容，因 types.json 中 SX-4-1-T2 配 methodRefs=["01"] 被整组误挂到 4.1 指数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M01-E03 | quarantined | 错挂隔离（A-05）：导引方法 01《公式法》为跨章通用方法，E01–E05 例题为三角恒等变换、等比数列、三角求值、圆的最值等非指数内容，因 types.json 中 SX-4-1-T2 配 methodRefs=["01"] 被整组误挂到 4.1 指数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M01-E04 | quarantined | 错挂隔离（A-05）：导引方法 01《公式法》为跨章通用方法，E01–E05 例题为三角恒等变换、等比数列、三角求值、圆的最值等非指数内容，因 types.json 中 SX-4-1-T2 配 methodRefs=["01"] 被整组误挂到 4.1 指数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M01-E05 | quarantined | 错挂隔离（A-05）：导引方法 01《公式法》为跨章通用方法，E01–E05 例题为三角恒等变换、等比数列、三角求值、圆的最值等非指数内容，因 types.json 中 SX-4-1-T2 配 methodRefs=["01"] 被整组误挂到 4.1 指数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M05-E01 | quarantined | 错挂隔离（A-05）：导引方法 05《定义法》例题为抽象函数奇偶周期性、0-1 周期序列、函数存在性与圆锥曲线面积等，因 SX-4-2-T1 配 methodRefs=["05"] 被整组误挂到 4.2 指数函数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M05-E02 | quarantined | 错挂隔离（A-05）：导引方法 05《定义法》例题为抽象函数奇偶周期性、0-1 周期序列、函数存在性与圆锥曲线面积等，因 SX-4-2-T1 配 methodRefs=["05"] 被整组误挂到 4.2 指数函数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M05-E03 | quarantined | 错挂隔离（A-05）：导引方法 05《定义法》例题为抽象函数奇偶周期性、0-1 周期序列、函数存在性与圆锥曲线面积等，因 SX-4-2-T1 配 methodRefs=["05"] 被整组误挂到 4.2 指数函数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M05-E04 | quarantined | 错挂隔离（A-05）：导引方法 05《定义法》例题为抽象函数奇偶周期性、0-1 周期序列、函数存在性与圆锥曲线面积等，因 SX-4-2-T1 配 methodRefs=["05"] 被整组误挂到 4.2 指数函数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M09-E01 | quarantined | 错挂隔离（A-05）：导引方法 09《比较法》例题为无理不等式证明、对数比较与含对数方程比较，因 SX-4-2-T3 配 methodRefs=["09"] 被整组误挂到 4.2 指数函数 T3（非本节已核实例题）；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M09-E02 | quarantined | 错挂隔离（A-05）：导引方法 09《比较法》例题为无理不等式证明、对数比较与含对数方程比较，因 SX-4-2-T3 配 methodRefs=["09"] 被整组误挂到 4.2 指数函数 T3（非本节已核实例题）；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M09-E03 | quarantined | 错挂隔离（A-05）：导引方法 09《比较法》例题为无理不等式证明、对数比较与含对数方程比较，因 SX-4-2-T3 配 methodRefs=["09"] 被整组误挂到 4.2 指数函数 T3（非本节已核实例题）；保留题源与挂载溯源，隔离不可练、不计 count/证据
+节级缺口（map.json 存在且有实验挂接但未在 types.json 建题型索引，节挂题 0，禁止回退别节）：SW-2-1、SW-2-2、SW-2-5、SW-3-1、SW-3-2、SW-3-3、SW-4-1、SW-5-3、SW-6-1
+[10/16] 状态源 (status)
+status.json：6.0.1-M5D178 · 16 项计数
+[11/16] 法依程式推进 (engineering)
+OK 工程推进数据：6.0.1-M5D178 · 全量闸门 28 项（构建期实测 2 项：模块契约 PASS / 盘符路径 PASS）· 未完成 52 条 · 决策 3 条
+[12/16] 架构单一源注册表 (architecture)
+build-architecture：views 20 / static 15 / panelSlots 16 / modules 56 → src/view-registry.js、data/architecture.js、data/panel-slots.js、data/module-contract.js
+[13/16] 专题索引与工具边 (topics)
+{
+  "topics": 20,
+  "subjects": 6,
+  "tools": 14,
+  "edges": 66,
+  "needs": 6,
+  "gaps": 686
+}
+[14/16] 三区三桥投影 (tri-bridge)
+{
+  "bridges": 6,
+  "knowledge": {
+    "boards": 43,
+    "cardsInBoards": 1670,
+    "cardsTotal": 1947,
+    "quiz": 2072,
+    "quizQuarantined": 1123,
+    "topics": 20,
+    "topicCells": 507,
+    "topicFilledCells": 507,
+    "topicGaps": 686
+  },
+  "toolbox": {
+    "tools": 21,
+    "toolsWithTopicEdges": 14,
+    "topicEdges": 66,
+    "topicNeeds": 6,
+    "skills": 41,
+    "workflows": 18
+  },
+  "governance": {
+    "gates": 28,
+    "openTasks": 43,
+    "closedTasks": 26,
+    "workflowRuns": 86,
+    "workflowFailed": 20,
+    "records": 0,
+    "recordV2": 0
+  },
+  "records": 0,
+  "runs": 86
+}
+[15/16] 配置与缓存哈希 (config)
+工作流校验：skills 41 / workflows 18 / FAIL 0
+build-recitation：60 篇必背考查清单已同步 E:\高中系统工程\学业工作台\应用\data\recitation-policy.js
+build-assistant-admission：已同步 815 题准入映射
+技能校验：PASS 38 / FAIL 0（描述 4945/8000 字符）
+分包定义：PASS 7 / FAIL 0
+OK  workbench.js / 入口版本 / product-manifest 已同步  version=6.0.1-M5D178  display=v6.0.1  milestone=M5D178  zones=3
+[16/16] 能力注册表 (capabilities)
+modules=20 zones=3 tools=21 buttons=799 styles=29 skins=0
+[verify] 第二次重建并比对 344 个产物
+[1/16] 逻辑地图 (map)
+map: 6 学科 / 35 章 / 158 节 / 947 节点
+[2/16] 卡片简报与资源 (card-brief)
+卡 35 条（在册 1670 张的 2.10%，其余卡片页显式降级「摘要待补」，不造 brief），资源 211 条，问题 0，提醒 1 → data/card-brief.js + data/resources.js
+ WARN 2 条无 secId，图视图不显示（U-51）：HX-C-0765 HX-C-0767
+[3/16] 配图并库 (figures)
+并入 214 张配图（复制 214 份）→ assets/figures；清单 → data/figures.js
+[4/16] 子视图数据 (subview)
+vocab: 416 KB | grammar: 20 KB | guwen: 23 KB | writing: 11 KB | experiment: 54 KB | model: 29 KB | method: 8 KB | map-YW: 17 KB | map-SX: 8 KB | map-YY: 25 KB | map-WL: 8 KB | map-HX: 6 KB | map-SW: 7 KB | teach-YW: 4 KB | teach-SX: 4 KB | teach-YY: 2 KB | teach-WL: 4 KB | teach-HX: 2 KB | teach-SW: 4 KB | deepen-YW: 21 KB | deepen-SX: 13 KB | deepen-YY: 32 KB | deepen-WL: 20 KB | deepen-HX: 19 KB | deepen-SW: 21 KB | exam-YW: 16 KB | exam-SX: 15 KB | exam-YY: 167 KB | exam-WL: 12 KB | exam-HX: 15 KB | exam-SW: 10 KB
+[5/16] 工程面貌 (face)
+build-face：6 个维度、5 项队列 → data/face.js；3 区 / 15 层 / 43 模块 / 19 要素 / 29 关系 / 9 回路、17 条方法原则 + 5 条产品原则 → data/engineering-library.js
+[6/16] 按册索引 (card-book)
+按册标记：33 册 / 128 章 / 389 节 → 1670/1670 张卡全部归册（未归册 0，volume 8 种）
+输出 E:\高中系统工程\学业工作台\应用\data\card-book.js（557.6 KB）
+[7/16] 事实源数据 (data)
+[8/16] 真实题库分片 (quiz)
+build-quiz：17 个分片 / 2072 题 / index 3540 B
+{"HX":366,"SX":1074,"WL":307,"SW":34,"YY":268,"YW":23}
+[9/16] 学习关系索引 (relations)
+relations：58 节 / 173 题型 / 挂题 815（A 800 / B 12 / C 3）/ 准入状态（active 3 / needs-repair 800 / quarantined 12 / unmarked 0）/ unmapped 75 / 节点有卡 231/327
+隔离 quarantined：GUIDE-SX-M01-E01 | quarantined | 错挂隔离（A-05）：导引方法 01《公式法》为跨章通用方法，E01–E05 例题为三角恒等变换、等比数列、三角求值、圆的最值等非指数内容，因 types.json 中 SX-4-1-T2 配 methodRefs=["01"] 被整组误挂到 4.1 指数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M01-E02 | quarantined | 错挂隔离（A-05）：导引方法 01《公式法》为跨章通用方法，E01–E05 例题为三角恒等变换、等比数列、三角求值、圆的最值等非指数内容，因 types.json 中 SX-4-1-T2 配 methodRefs=["01"] 被整组误挂到 4.1 指数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M01-E03 | quarantined | 错挂隔离（A-05）：导引方法 01《公式法》为跨章通用方法，E01–E05 例题为三角恒等变换、等比数列、三角求值、圆的最值等非指数内容，因 types.json 中 SX-4-1-T2 配 methodRefs=["01"] 被整组误挂到 4.1 指数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M01-E04 | quarantined | 错挂隔离（A-05）：导引方法 01《公式法》为跨章通用方法，E01–E05 例题为三角恒等变换、等比数列、三角求值、圆的最值等非指数内容，因 types.json 中 SX-4-1-T2 配 methodRefs=["01"] 被整组误挂到 4.1 指数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M01-E05 | quarantined | 错挂隔离（A-05）：导引方法 01《公式法》为跨章通用方法，E01–E05 例题为三角恒等变换、等比数列、三角求值、圆的最值等非指数内容，因 types.json 中 SX-4-1-T2 配 methodRefs=["01"] 被整组误挂到 4.1 指数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M05-E01 | quarantined | 错挂隔离（A-05）：导引方法 05《定义法》例题为抽象函数奇偶周期性、0-1 周期序列、函数存在性与圆锥曲线面积等，因 SX-4-2-T1 配 methodRefs=["05"] 被整组误挂到 4.2 指数函数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M05-E02 | quarantined | 错挂隔离（A-05）：导引方法 05《定义法》例题为抽象函数奇偶周期性、0-1 周期序列、函数存在性与圆锥曲线面积等，因 SX-4-2-T1 配 methodRefs=["05"] 被整组误挂到 4.2 指数函数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M05-E03 | quarantined | 错挂隔离（A-05）：导引方法 05《定义法》例题为抽象函数奇偶周期性、0-1 周期序列、函数存在性与圆锥曲线面积等，因 SX-4-2-T1 配 methodRefs=["05"] 被整组误挂到 4.2 指数函数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M05-E04 | quarantined | 错挂隔离（A-05）：导引方法 05《定义法》例题为抽象函数奇偶周期性、0-1 周期序列、函数存在性与圆锥曲线面积等，因 SX-4-2-T1 配 methodRefs=["05"] 被整组误挂到 4.2 指数函数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M09-E01 | quarantined | 错挂隔离（A-05）：导引方法 09《比较法》例题为无理不等式证明、对数比较与含对数方程比较，因 SX-4-2-T3 配 methodRefs=["09"] 被整组误挂到 4.2 指数函数 T3（非本节已核实例题）；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M09-E02 | quarantined | 错挂隔离（A-05）：导引方法 09《比较法》例题为无理不等式证明、对数比较与含对数方程比较，因 SX-4-2-T3 配 methodRefs=["09"] 被整组误挂到 4.2 指数函数 T3（非本节已核实例题）；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M09-E03 | quarantined | 错挂隔离（A-05）：导引方法 09《比较法》例题为无理不等式证明、对数比较与含对数方程比较，因 SX-4-2-T3 配 methodRefs=["09"] 被整组误挂到 4.2 指数函数 T3（非本节已核实例题）；保留题源与挂载溯源，隔离不可练、不计 count/证据
+节级缺口（map.json 存在且有实验挂接但未在 types.json 建题型索引，节挂题 0，禁止回退别节）：SW-2-1、SW-2-2、SW-2-5、SW-3-1、SW-3-2、SW-3-3、SW-4-1、SW-5-3、SW-6-1
+[10/16] 状态源 (status)
+status.json：6.0.1-M5D178 · 16 项计数
+[11/16] 法依程式推进 (engineering)
+OK 工程推进数据：6.0.1-M5D178 · 全量闸门 28 项（构建期实测 2 项：模块契约 PASS / 盘符路径 PASS）· 未完成 52 条 · 决策 3 条
+[12/16] 架构单一源注册表 (architecture)
+build-architecture：views 20 / static 15 / panelSlots 16 / modules 56 → src/view-registry.js、data/architecture.js、data/panel-slots.js、data/module-contract.js
+[13/16] 专题索引与工具边 (topics)
+{
+  "topics": 20,
+  "subjects": 6,
+  "tools": 14,
+  "edges": 66,
+  "needs": 6,
+  "gaps": 686
+}
+[14/16] 三区三桥投影 (tri-bridge)
+{
+  "bridges": 6,
+  "knowledge": {
+    "boards": 43,
+    "cardsInBoards": 1670,
+    "cardsTotal": 1947,
+    "quiz": 2072,
+    "quizQuarantined": 1123,
+    "topics": 20,
+    "topicCells": 507,
+    "topicFilledCells": 507,
+    "topicGaps": 686
+  },
+  "toolbox": {
+    "tools": 21,
+    "toolsWithTopicEdges": 14,
+    "topicEdges": 66,
+    "topicNeeds": 6,
+    "skills": 41,
+    "workflows": 18
+  },
+  "governance": {
+    "gates": 28,
+    "openTasks": 43,
+    "closedTasks": 26,
+    "workflowRuns": 86,
+    "workflowFailed": 20,
+    "records": 0,
+    "recordV2": 0
+  },
+  "records": 0,
+  "runs": 86
+}
+[15/16] 配置与缓存哈希 (config)
+工作流校验：skills 41 / workflows 18 / FAIL 0
+build-recitation：60 篇必背考查清单已同步 E:\高中系统工程\学业工作台\应用\data\recitation-policy.js
+build-assistant-admission：已同步 815 题准入映射
+技能校验：PASS 38 / FAIL 0（描述 4945/8000 字符）
+分包定义：PASS 7 / FAIL 0
+OK  workbench.js / 入口版本 / product-manifest 已同步  version=6.0.1-M5D178  display=v6.0.1  milestone=M5D178  zones=3
+[16/16] 能力注册表 (capabilities)
+modules=20 zones=3 tools=21 buttons=799 styles=29 skins=0
+幂等校验 PASS：344 个产物 SHA256=68bde328a0e9
+build-all：完成，16 个构建节点

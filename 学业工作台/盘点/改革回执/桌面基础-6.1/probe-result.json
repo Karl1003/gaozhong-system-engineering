@@ -1,0 +1,275 @@
+{
+  "schema": "desktop-basics-probe/v1",
+  "at": "2026-12-27T08:06:13.526Z",
+  "appRoot": "E:\\高中系统工程\\学业工作台\\应用",
+  "checks": [
+    {
+      "name": "info.buildVersion",
+      "ok": true,
+      "detail": "6.1.0-M5D179"
+    },
+    {
+      "name": "info.version",
+      "ok": true,
+      "detail": "6.1.0"
+    },
+    {
+      "name": "info.electron/chrome",
+      "ok": true,
+      "detail": "45.8.2 / 156.0.8078.159"
+    },
+    {
+      "name": "info.dataDir",
+      "ok": true,
+      "detail": "D:\\Temp\\szt-desk-ja40bq"
+    },
+    {
+      "name": "info.logFile",
+      "ok": true,
+      "detail": "D:\\Temp\\szt-desk-ja40bq\\logs\\desktop.log"
+    },
+    {
+      "name": "tray.reload",
+      "ok": true,
+      "detail": "[{\"label\":\"打开守中致通\"},{\"label\":\"今日学习\"},{\"label\":\"学情与指标报告\"},{\"label\":\"软件设置…\"},{\"label\":\"软件\",\"submenu\":[\"重新加载界面\",\"重启守中致通\",\"关于守中致通\",\"打开数据目录\"]},{\"label\":\"背景音乐\",\"submenu\":[\"当前：未在播放\",\"播放背景音乐\",\"上一首\",\"下一首\"]},{\"label\":\"开机自动启动（后台）\"},{\"label\":\"退出守中致通\"}]"
+    },
+    {
+      "name": "tray.restart",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tray.about",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tray.openData",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "settings.version",
+      "ok": true,
+      "detail": "v6.1.0（守中致通）"
+    },
+    {
+      "name": "settings.build",
+      "ok": true,
+      "detail": "6.1.0-M5D179"
+    },
+    {
+      "name": "settings.kernel",
+      "ok": true,
+      "detail": "Electron 45.8.2 / Chromium 156.0.8078.159"
+    },
+    {
+      "name": "settings.dataDir",
+      "ok": true,
+      "detail": "D:\\Temp\\szt-desk-ja40bq"
+    },
+    {
+      "name": "settings.logFile",
+      "ok": true,
+      "detail": "D:\\Temp\\szt-desk-ja40bq\\logs\\desktop.log"
+    },
+    {
+      "name": "settings.about",
+      "ok": true,
+      "detail": "关于守中致通"
+    },
+    {
+      "name": "settings.notes",
+      "ok": true,
+      "detail": "本版更新说明"
+    },
+    {
+      "name": "settings.reload",
+      "ok": true,
+      "detail": "重新加载界面"
+    },
+    {
+      "name": "settings.restart",
+      "ok": true,
+      "detail": "重启软件"
+    },
+    {
+      "name": "settings.quit",
+      "ok": true,
+      "detail": "退出软件"
+    },
+    {
+      "name": "settings.logDir",
+      "ok": true,
+      "detail": "打开日志目录"
+    },
+    {
+      "name": "settings.diag",
+      "ok": true,
+      "detail": "复制诊断信息"
+    },
+    {
+      "name": "settings.backupKept",
+      "ok": true,
+      "detail": "立即备份到 JSON"
+    },
+    {
+      "name": "settings.restoreKept",
+      "ok": true,
+      "detail": "从备份恢复…"
+    },
+    {
+      "name": "diagnostics.version",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "diagnostics.kernel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "diagnostics.dataDir",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "copyDiagnostics",
+      "ok": true,
+      "detail": "{\"ok\":true}"
+    },
+    {
+      "name": "window.initialZoom",
+      "ok": true,
+      "detail": "{\"visible\":false,\"fullscreen\":false,\"zoomFactor\":1,\"zoomLevel\":0}"
+    },
+    {
+      "name": "window.initialFullscreen",
+      "ok": true,
+      "detail": "{\"visible\":false,\"fullscreen\":false,\"zoomFactor\":1,\"zoomLevel\":0}"
+    },
+    {
+      "name": "shortcut.F11.toggle",
+      "ok": true,
+      "detail": "{\"w0\":{\"visible\":false,\"fullscreen\":false,\"zoomFactor\":1,\"zoomLevel\":0},\"w1\":{\"visible\":false,\"fullscreen\":true,\"zoomFactor\":1,\"zoomLevel\":0},\"w2\":{\"visible\":true,\"fullscreen\":false,\"zoomFactor\":1,\"zoomLevel\":0}}"
+    },
+    {
+      "name": "shortcut.zoomIn",
+      "ok": true,
+      "detail": "{\"visible\":true,\"fullscreen\":false,\"zoomFactor\":1.0954451150103321,\"zoomLevel\":0.5}"
+    },
+    {
+      "name": "shortcut.zoomReset",
+      "ok": true,
+      "detail": "{\"visible\":true,\"fullscreen\":false,\"zoomFactor\":1,\"zoomLevel\":0}"
+    },
+    {
+      "name": "shortcut.zoomOut",
+      "ok": true,
+      "detail": "{\"visible\":true,\"fullscreen\":false,\"zoomFactor\":0.9128709291752769,\"zoomLevel\":-0.5}"
+    },
+    {
+      "name": "logFile.exists",
+      "ok": true,
+      "detail": "D:\\Temp\\szt-desk-ja40bq\\logs\\desktop.log"
+    },
+    {
+      "name": "logFile.start",
+      "ok": true,
+      "detail": "[2026-12-27T08:05:59.337Z] [INFO] start version=6.1.0-M5D179 packaged=false webRoot=E:\\高中系统工程\\学业工作台\\应用"
+    },
+    {
+      "name": "logFile.diagCopied",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "static.devToolsPackagedOff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "static.debugShortcutBlocked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "static.aboutDialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "static.updateNotesDialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "about.dialogInvoked",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "pass": 41,
+  "fail": 0,
+  "ui": {
+    "ver": "v6.1.0（守中致通）",
+    "build": "6.1.0-M5D179",
+    "kernel": "Electron 45.8.2 / Chromium 156.0.8078.159",
+    "data": "D:\\Temp\\szt-desk-ja40bq",
+    "log": "D:\\Temp\\szt-desk-ja40bq\\logs\\desktop.log",
+    "about": "关于守中致通",
+    "notes": "本版更新说明",
+    "reload": "重新加载界面",
+    "restart": "重启软件",
+    "quit": "退出软件",
+    "logDir": "打开日志目录",
+    "diag": "复制诊断信息",
+    "backup": "立即备份到 JSON",
+    "restore": "从备份恢复…"
+  },
+  "infoSummary": {
+    "buildVersion": "6.1.0-M5D179",
+    "version": "6.1.0",
+    "electron": "45.8.2",
+    "chrome": "156.0.8078.159",
+    "logFile": "D:\\Temp\\szt-desk-ja40bq\\logs\\desktop.log",
+    "trayMenu": [
+      {
+        "label": "打开守中致通"
+      },
+      {
+        "label": "今日学习"
+      },
+      {
+        "label": "学情与指标报告"
+      },
+      {
+        "label": "软件设置…"
+      },
+      {
+        "label": "软件",
+        "submenu": [
+          "重新加载界面",
+          "重启守中致通",
+          "关于守中致通",
+          "打开数据目录"
+        ]
+      },
+      {
+        "label": "背景音乐",
+        "submenu": [
+          "当前：未在播放",
+          "播放背景音乐",
+          "上一首",
+          "下一首"
+        ]
+      },
+      {
+        "label": "开机自动启动（后台）"
+      },
+      {
+        "label": "退出守中致通"
+      }
+    ]
+  }
+}

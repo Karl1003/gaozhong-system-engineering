@@ -1,7 +1,7 @@
 {
   "schema": "workbench/module-contract/v2",
-  "updated": "2026-12-26",
-  "version": "6.0.1-M5D178",
+  "updated": "2026-12-27",
+  "version": "6.1.0-M5D179",
   "note": "每个模块须有 source/style/data/acceptance 及 owner/layer/slot/entry/failState/retire/version；v2 由 T-065 补齐，check-modules 与 check-architecture 机检。",
   "owners": {
     "shell": "总装壳",

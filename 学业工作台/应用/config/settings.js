@@ -763,15 +763,29 @@
         '<button class="wb-btn" type="button" id="wbDeskDataDir">打开数据目录</button>' +
       '</div>' +
       '<div class="wb-note" id="wbDeskMsg">备份包含本机学习数据（任务、笔记、进度、偏好与速记附件）；只备份配置可到「数据」页导出 JSON。</div>' +
+      '<div class="wb-sound-group">软件操作</div>' +
+      '<div class="wb-actions-row">' +
+        '<button class="wb-btn" type="button" id="wbDeskAbout">关于守中致通</button>' +
+        '<button class="wb-btn" type="button" id="wbDeskNotes">本版更新说明</button>' +
+        '<button class="wb-btn" type="button" id="wbDeskReload">重新加载界面</button>' +
+        '<button class="wb-btn" type="button" id="wbDeskRestart">重启软件</button>' +
+        '<button class="wb-btn wb-btn--danger" type="button" id="wbDeskQuit">退出软件</button>' +
+      '</div>' +
+      '<div class="wb-actions-row">' +
+        '<button class="wb-btn" type="button" id="wbDeskLogDir">打开日志目录</button>' +
+        '<button class="wb-btn" type="button" id="wbDeskDiag">复制诊断信息</button>' +
+      '</div>' +
       '<div class="wb-sound-group">运行信息</div>' +
       '<dl class="wb-kv">' +
         '<dt>软件版本</dt><dd id="wbDeskVer">—</dd>' +
+        '<dt>构建号</dt><dd id="wbDeskBuild">—</dd>' +
         '<dt>运行内核</dt><dd id="wbDeskKernel">—</dd>' +
         '<dt>数据目录</dt><dd id="wbDeskData">—</dd>' +
         '<dt>工作台目录</dt><dd id="wbDeskRoot">—</dd>' +
+        '<dt>日志文件</dt><dd id="wbDeskLog">—</dd>' +
         '<dt>旧版迁移</dt><dd id="wbDeskMig">—</dd>' +
       '</dl>' +
-      '<div class="wb-note">后台播放：窗口最小化、失焦、被遮挡或收进托盘时，背景音乐保持播放；可用托盘菜单「背景音乐」或键盘媒体键播放/暂停、上一首、下一首。桌面软件区改动即时生效，不随底部「恢复默认」重置。单击托盘图标切换主窗口，双击直接显示主窗口。</div>';
+      '<div class="wb-note">快捷键：F11 全屏／退出全屏，Ctrl + + / − / 0 缩放，Ctrl + R 刷新界面。后台播放：窗口最小化、失焦、被遮挡或收进托盘时，背景音乐保持播放；可用托盘菜单「背景音乐」或键盘媒体键播放/暂停、上一首、下一首。桌面软件区改动即时生效，不随底部「恢复默认」重置。单击托盘图标切换主窗口，双击直接显示主窗口。</div>';
   }
   function pane(id, html) { return '<section class="wb-pane' + (id === 'appearance' ? ' on' : '') + '" data-pane="' + id + '">' + html + '</section>'; }
   function row(label, hint, ctl, full) {
@@ -1072,6 +1086,24 @@
     });
     var dir = pane.querySelector('#wbDeskDataDir');
     if (dir) dir.addEventListener('click', function () { WBDesktop.openDataDir(); });
+    var about = pane.querySelector('#wbDeskAbout');
+    if (about) about.addEventListener('click', function () { WBDesktop.about(); });
+    var notes = pane.querySelector('#wbDeskNotes');
+    if (notes) notes.addEventListener('click', function () { WBDesktop.updateNotes(); });
+    var reload = pane.querySelector('#wbDeskReload');
+    if (reload) reload.addEventListener('click', function () { WBDesktop.reload(); say('已重新加载界面。'); });
+    var restart = pane.querySelector('#wbDeskRestart');
+    if (restart) restart.addEventListener('click', function () { restart.disabled = true; say('正在重启软件…'); WBDesktop.restart(); });
+    var quit = pane.querySelector('#wbDeskQuit');
+    if (quit) quit.addEventListener('click', function () { quit.disabled = true; say('正在退出软件…'); WBDesktop.quit(); });
+    var logDir = pane.querySelector('#wbDeskLogDir');
+    if (logDir) logDir.addEventListener('click', function () { WBDesktop.openLogDir(); say('已请求打开日志目录。'); });
+    var diag = pane.querySelector('#wbDeskDiag');
+    if (diag) diag.addEventListener('click', function () {
+      WBDesktop.copyDiagnostics().then(function (r) {
+        say(r && r.ok ? '已复制诊断信息到剪贴板。' : '复制失败：' + ((r && r.error) || '未知错误'));
+      }).catch(function (err) { say('复制失败：' + String((err && err.message) || err)); });
+    });
   }
 
   function memEsc(s) {
@@ -1116,12 +1148,16 @@
       });
       var ver = pane.querySelector('#wbDeskVer');
       if (ver) ver.textContent = 'v' + (info.version || '—') + '（' + (info.appName || '守中致通') + '）';
+      var build = pane.querySelector('#wbDeskBuild');
+      if (build) build.textContent = info.buildVersion || '—';
       var kernel = pane.querySelector('#wbDeskKernel');
       if (kernel) kernel.textContent = 'Electron ' + (info.electron || '—') + ' / Chromium ' + (info.chrome || '—');
       var data = pane.querySelector('#wbDeskData');
       if (data) data.textContent = info.dataDir || '—';
       var wr = pane.querySelector('#wbDeskRoot');
       if (wr) wr.textContent = info.webRoot || '—';
+      var logPath = pane.querySelector('#wbDeskLog');
+      if (logPath) logPath.textContent = info.logFile || '—';
       var mig = pane.querySelector('#wbDeskMig');
       if (mig) {
         var m = info.migration || {};

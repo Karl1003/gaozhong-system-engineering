@@ -1,0 +1,211 @@
+{
+  "schema": "inbox-manifest/v1",
+  "package": "20261227-主线-桌面基础6.1",
+  "title": "6.1 桌面基础 B1—B5 补全＋版本收口 6.1.0-M5D179",
+  "target": "app",
+  "status": "待验收",
+  "date": "2026-12-27",
+  "manifest_updated": "2026-12-27",
+  "tokens": [
+    "ML-20261227-37"
+  ],
+  "task": "接力-6.1桌面基础",
+  "summary": "6.1 桌面基础 B1—B5：关于/版本构建号/更新说明（appInfo＋trayMenu＋window 状态）、F11/Esc/Ctrl+±0/Ctrl+R 快捷键（F12 与 Ctrl+Shift+I/J/C 屏蔽、打包态 devTools 关闭）、托盘「软件」子菜单（重新加载/重启/关于/打开数据目录）、设置内关于/更新说明/重载/重启/退出/日志目录/复制诊断、本地 desktop.log 轮转日志；版本统一 6.1.0-M5D179（display v6.1.0）并重建本地网页版（未生成上线包/未部署）。Electron 探针 41/41 PASS、check-all 28/0、build-all -VerifyIdempotent 16 节点 344 产物幂等 PASS（9e94473d6afd）、合宪 PASS。RC-5 前置 ①②③⑤⑥ 齐，④ 确认五步仍缺 → 未出包、未跑 build-desktop、未覆盖安装、未动 D:\\Apps\\守中致通 与 D:\\Data\\ShouzhongZhitong。",
+  "files": [
+    {
+      "path": "学业工作台/收件箱/20261227-主线-桌面基础6.1/交付回执.md",
+      "bytes": 9184,
+      "sha256": "8605e351ab11086339b62e75f461290261c938f124573c7f58f90f0bce46a5fb"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/桌面基础-6.1/桌面基础复核记录.md",
+      "bytes": 6479,
+      "sha256": "ec23a8d74098af72801ec3d58df62eb67834f79090b784ffc4eea3aff6c6f265"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/桌面基础-6.1/register_token_37.mjs",
+      "bytes": 2569,
+      "sha256": "9b6539ac5a356ecb7c45ec71caa6242ed3942a849fa3faff7442106fea0b5077"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/桌面基础-6.1/release_token_37.mjs",
+      "bytes": 3617,
+      "sha256": "6030cbfac9a2756f4f9ec0250b62b00e6a1500f4f6490a8f5d2da76250cdf09a"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/桌面基础-6.1/make_manifest.mjs",
+      "bytes": 4107,
+      "sha256": "522089528f922221dc38d85c08a6858c5df56ee5813432c7a1e3f46830c1f664"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/桌面基础-6.1/probe-desktop-basics.cjs",
+      "bytes": 10628,
+      "sha256": "f604307c775241daf36ed37037486ccc04530f65838975e686acd2201d0b4271"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/桌面基础-6.1/probe-result.json",
+      "bytes": 6863,
+      "sha256": "087703ada7ac909c3b2dfb19cd87156cb6eb7065355de64d677bba8aa82fc900"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/桌面基础-6.1/probe-desktop.log",
+      "bytes": 526,
+      "sha256": "282042204e59542a087a57d1ac7929ebfdcc2af591c763aa81cf4b57b72dc647"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/桌面基础-6.1/probe-electron.log",
+      "bytes": 102,
+      "sha256": "89c2b75c6f1db932b0fe8eb1392ebac630ad7b012dd61e5031b66e46322fad74"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/桌面基础-6.1/build-all.log",
+      "bytes": 19835,
+      "sha256": "39154c69df7bc7f577e31385fce8f73e15284930973b49ef374f8daa12501371"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/桌面基础-6.1/合宪自检.log",
+      "bytes": 803,
+      "sha256": "f4d3fa3882c6dd265d4c6f95823b4354116dff09b1612d9809c391151e6fd143"
+    },
+    {
+      "path": "学业工作台/应用/VERSION",
+      "bytes": 12,
+      "sha256": "b4d905acc776446a9228c74e5a8665a0ee9762f7dcc9804fabeb8417db213548"
+    },
+    {
+      "path": "学业工作台/应用/desktop/main.js",
+      "bytes": 37217,
+      "sha256": "447cf6872f3d5a662464a5cb6121b617985b647a29340c7c48c770d2b0e4b0e6"
+    },
+    {
+      "path": "学业工作台/应用/desktop/preload.js",
+      "bytes": 1358,
+      "sha256": "015723327a705107435c011a02d7d86e2f769a1296107ebef8f3c2125b3d21e7"
+    },
+    {
+      "path": "学业工作台/应用/desktop/package.json",
+      "bytes": 1542,
+      "sha256": "66c256dce90fb7c9d7be1ce0f3b94aff757e3c9cd9088c3e274c8a26e88fa86b"
+    },
+    {
+      "path": "学业工作台/应用/desktop/package-lock.json",
+      "bytes": 128555,
+      "sha256": "84ebb3779da6e15d580b457247d2833ffafd406c35859520a141dfa703283967"
+    },
+    {
+      "path": "学业工作台/应用/desktop/README.md",
+      "bytes": 6816,
+      "sha256": "afe18b1b8a0d0c8ed42f5d894346c222bf23c0a2e507551bbb455e8b9f08d256"
+    },
+    {
+      "path": "学业工作台/应用/desktop/更新说明.md",
+      "bytes": 2378,
+      "sha256": "42c7b778da725887c2e5fdd873171ad2b484e4f1e31005b613d2c15b9659bae6"
+    },
+    {
+      "path": "学业工作台/应用/config/workbench.json",
+      "bytes": 17859,
+      "sha256": "48140e599ab4c7e6f801b4b434ec86d3e5e0c41438fab84706462d237cadd672"
+    },
+    {
+      "path": "学业工作台/应用/config/workbench.js",
+      "bytes": 18293,
+      "sha256": "c532b972a7cf59ac8da9d6433dfb1a52483b9a87520e34cedf06661b331e1b9f"
+    },
+    {
+      "path": "学业工作台/应用/config/settings.js",
+      "bytes": 77700,
+      "sha256": "78272cbaf8800513666b775528531ed861cb1c4923f8083110f23d70f9e4a039"
+    },
+    {
+      "path": "学业工作台/应用/contracts/product-manifest.json",
+      "bytes": 5744,
+      "sha256": "8aa017d6e4243ab0af3bbe20c1767f7688982033e377d3001676eb73849eb4ce"
+    },
+    {
+      "path": "学业工作台/应用/contracts/module-contract.json",
+      "bytes": 53532,
+      "sha256": "3034a1e65f22043f1efbfd3236023971084874d014e8db51a97a6b3653379534"
+    },
+    {
+      "path": "学业工作台/应用/contracts/sites.json",
+      "bytes": 4526,
+      "sha256": "ef309858399c3d856e69c8077016dcc2334cfb9deb68079b1269b42aeb41a588"
+    },
+    {
+      "path": "学业工作台/应用/data/module-contract.js",
+      "bytes": 43298,
+      "sha256": "a50be964003ae2ae9d8689d03d68c567d7e081e6792e4073b47db6c74678fd4b"
+    },
+    {
+      "path": "学业工作台/应用/src/engineering.js",
+      "bytes": 14837,
+      "sha256": "c3336680de4e5d66377a70b4b16c5835bed49e5242102de81deae0101f376a4f"
+    },
+    {
+      "path": "学业工作台/应用/status.json",
+      "bytes": 557,
+      "sha256": "222ec42de4051ec77cec2e94334f9cf334b0c4c39368e12c6a80b31ec6c52513"
+    },
+    {
+      "path": "学业工作台/应用/index.html",
+      "bytes": 19594,
+      "sha256": "1249379b67a43b3aae9459a0d03fd825c838b02051af6b6eb112b508630d0991"
+    },
+    {
+      "path": "README.md",
+      "bytes": 22754,
+      "sha256": "0feb8de45f5ebf37eeabb194607a0b6153790e5f0b538a3a8f553bde0dee2770"
+    },
+    {
+      "path": "学业工作台/更新日志.md",
+      "bytes": 694802,
+      "sha256": "5965c665610d3c05c1e4d3c85cda42b91e5bb9355d097815e7c59564d9bdee4d"
+    },
+    {
+      "path": "学业工作台/盘点/改革接力台/状态-主线.md",
+      "bytes": 122029,
+      "sha256": "c1e92a8c489c6ac2aab252052661ae5c181040f23aeb12adeae3ef696b17053f"
+    },
+    {
+      "path": "本地AGENTS/现在.md",
+      "bytes": 19823,
+      "sha256": "1201efb5f8adad63dc16c9faf5bba6c590b3366cfafcc2f119b0eb5cf5b22f70"
+    },
+    {
+      "path": "本地AGENTS/决策台账.md",
+      "bytes": 243095,
+      "sha256": "f507b14f7d72100303a47e94787d8eb1815803db23922a5c3787174d3b99f964"
+    },
+    {
+      "path": "学业工作台/盘点/四线任务分配体系-20261227.md",
+      "bytes": 30708,
+      "sha256": "96628df7c75af6d1299ebe63079fb27df99e5ff1a5b70b2c3f1917f0dd52383d"
+    },
+    {
+      "path": "学业工作台/盘点/新版守中致通-6.1-版本计划-20261227.md",
+      "bytes": 8651,
+      "sha256": "0dc70c917c45335079931345f1468919bec0221ecfdcaee6dd63329a9f40d170"
+    },
+    {
+      "path": "学业工作台/盘点/改革执行台账-20261224.md",
+      "bytes": 164394,
+      "sha256": "68812d3972f6cfa438a09bac5d0e34cda16bda06d6c0001b5775414202384985"
+    },
+    {
+      "path": "本地AGENTS/工作总线/锁表.md",
+      "bytes": 45255,
+      "sha256": "860f7adad878d9a1a3cd37cf3d3164d3d5f59aa618b66dcf5de99f763d63c4d3"
+    },
+    {
+      "path": "本地AGENTS/工作总线/总控台.md",
+      "bytes": 38766,
+      "sha256": "deec41a8c09fb6b077929a30a2892b5784cbcdc41bbef419453a3951a8131cdb"
+    },
+    {
+      "path": "本地AGENTS/工作总线/流水.jsonl",
+      "bytes": 77176,
+      "sha256": "52087639017007786dd5655daeaced33efb63983ece2f7294a8dcc6f583aea10"
+    }
+  ]
+}

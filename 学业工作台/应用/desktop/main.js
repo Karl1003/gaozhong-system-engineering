@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Tray, Menu, nativeImage, dialog, ipcMain, shell, Notification, globalShortcut, session } = require('electron');
+const { app, BrowserWindow, Tray, Menu, nativeImage, dialog, ipcMain, shell, Notification, globalShortcut, session, clipboard } = require('electron');
 const fs = require('fs');
 const path = require('path');
 const http = require('http');
@@ -30,7 +30,231 @@ let saveTimer = null;
 let dueTimer = null;
 let soundState = { id: '', label: '', playing: false, paused: false, hasTrack: false };
 let mediaKeysRegistered = 0;
+let logDir = '';
+let logFile = '';
 
+function initLogging() {
+  logDir = path.join(dataDir, 'logs');
+  try { fs.mkdirSync(logDir, { recursive: true }); } catch (err) {}
+  logFile = path.join(logDir, 'desktop.log');
+  try {
+    if (fs.existsSync(logFile) && fs.statSync(logFile).size > 1024 * 1024) {
+      const old = logFile + '.1';
+      if (fs.existsSync(old)) fs.unlinkSync(old);
+      fs.renameSync(logFile, old);
+    }
+  } catch (err) {}
+}
+
+function logLine(level, message) {
+  if (!logFile) return;
+  const line = '[' + new Date().toISOString() + '] [' + level + '] ' + String(message == null ? '' : message) + '\n';
+  try { fs.appendFileSync(logFile, line, 'utf8'); } catch (err) {}
+}
+
+function readBuildVersion() {
+  try {
+    if (webRoot) return fs.readFileSync(path.join(webRoot, 'VERSION'), 'utf8').trim() || app.getVersion();
+  } catch (err) {}
+  return app.getVersion();
+}
+
+function readUpdateNotes() {
+  const candidates = [
+    path.join(app.getAppPath(), '更新说明.md'),
+    path.join(__dirname, '更新说明.md'),
+    webRoot ? path.join(webRoot, '更新说明.md') : ''
+  ].filter(Boolean);
+  for (const p of candidates) {
+    try { if (fs.existsSync(p)) return fs.readFileSync(p, 'utf8'); } catch (err) {}
+  }
+  return '本版更新说明未随安装包提供；完整历史见工程内 学业工作台/更新日志.md。';
+}
+
+function appInfo() {
+  return {
+    version: app.getVersion(),
+    buildVersion: readBuildVersion(),
+    appName: APP_NAME,
+    electron: process.versions.electron,
+    chrome: process.versions.chrome,
+    node: process.versions.node,
+    isPackaged: app.isPackaged,
+    dataDir,
+    webRoot,
+    logDir,
+    logFile,
+    updateNotesChars: readUpdateNotes().length,
+    windowStateFile: path.join(dataDir, 'window-state.json'),
+    autoStart: getAutoStart(),
+    migration: migrationInfo || { done: false, copied: [] },
+    backgroundPlayback: true,
+    mediaKeys: mediaKeysRegistered,
+    sound: { ...soundState },
+    prefs,
+    window: (() => {
+      try {
+        if (!mainWindow || mainWindow.isDestroyed()) return null;
+        return {
+          visible: mainWindow.isVisible(),
+          fullscreen: mainWindow.isFullScreen(),
+          zoomFactor: mainWindow.webContents.getZoomFactor(),
+          zoomLevel: mainWindow.webContents.getZoomLevel()
+        };
+      } catch (err) { return null; }
+    })(),
+    trayMenu: (() => {
+      try {
+        if (!tray) return [];
+        return buildTrayMenu().items.filter((it) => it.label).map((it) => ({
+          label: it.label,
+          submenu: it.submenu ? it.submenu.items.map((s) => s.label).filter(Boolean) : undefined
+        }));
+      } catch (err) { return []; }
+    })()
+  };
+}
+
+function reloadMainWindow() {
+  if (!mainWindow || mainWindow.isDestroyed()) return;
+  mainWindow.webContents.reload();
+  logLine('INFO', 'manual reload');
+}
+
+function setZoomBy(delta) {
+  if (!mainWindow || mainWindow.isDestroyed()) return;
+  const wc = mainWindow.webContents;
+  const next = Math.max(-3, Math.min(3, wc.getZoomLevel() + delta));
+  wc.setZoomLevel(next);
+  logLine('INFO', 'zoom level ' + next);
+}
+
+function setupWindowShortcuts(win) {
+  win.webContents.on('before-input-event', (event, input) => {
+    if (input.type !== 'keyDown' || input.isAutoRepeat) return;
+    const ctrl = input.control || input.meta;
+    const key = String(input.key || '');
+    if (key === 'F11') {
+      event.preventDefault();
+      win.setFullScreen(!win.isFullScreen());
+      logLine('INFO', 'fullscreen ' + win.isFullScreen());
+      return;
+    }
+    if (key === 'F12' || (ctrl && input.shift && ['I', 'J', 'C'].includes(key.toUpperCase()))) {
+      event.preventDefault();
+      return;
+    }
+    if (key === 'Escape' && win.isFullScreen()) {
+      event.preventDefault();
+      win.setFullScreen(false);
+      logLine('INFO', 'fullscreen false');
+      return;
+    }
+    if (ctrl && !input.alt && key.toLowerCase() === 'r') {
+      event.preventDefault();
+      reloadMainWindow();
+      return;
+    }
+    if (ctrl && !input.alt && (key === '+' || key === '=')) {
+      event.preventDefault();
+      setZoomBy(0.5);
+      return;
+    }
+    if (ctrl && !input.alt && (key === '-' || key === '_')) {
+      event.preventDefault();
+      setZoomBy(-0.5);
+      return;
+    }
+    if (ctrl && !input.alt && key === '0') {
+      event.preventDefault();
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.setZoomLevel(0);
+        logLine('INFO', 'zoom reset');
+      }
+    }
+  });
+}
+
+function restartApp() {
+  logLine('INFO', 'restart requested');
+  isQuitting = true;
+  saveWindowState();
+  try { app.relaunch({ args: process.argv.slice(1).filter((a) => a !== '--hidden') }); } catch (err) { logLine('ERROR', 'relaunch failed ' + String((err && err.message) || err)); }
+  app.quit();
+}
+
+function openLogDir() {
+  try { fs.mkdirSync(logDir, { recursive: true }); } catch (err) {}
+  return shell.openPath(logDir);
+}
+
+function getDiagnosticsText() {
+  const info = appInfo();
+  let logTail = '';
+  try {
+    if (logFile && fs.existsSync(logFile)) logTail = fs.readFileSync(logFile, 'utf8').split(/\r?\n/).slice(-60).join('\n');
+  } catch (err) {}
+  return [
+    '守中致通诊断信息',
+    '时间：' + new Date().toISOString(),
+    '构建号：' + info.buildVersion,
+    '运行内核：Electron ' + info.electron + ' / Chromium ' + info.chrome,
+    '安装态：' + (info.isPackaged ? '是' : '否'),
+    '数据目录：' + info.dataDir,
+    '工作台目录：' + info.webRoot,
+    '日志文件：' + info.logFile,
+    '迁移：' + JSON.stringify(info.migration),
+    '窗口：' + (info.window ? ((info.window.fullscreen ? '全屏' : '窗口') + ' / 缩放 ' + info.window.zoomLevel + ' / 因子 ' + info.window.zoomFactor) : '未知'),
+    '后台播放：' + info.backgroundPlayback + ' / 媒体键：' + info.mediaKeys,
+    '偏好：' + JSON.stringify(info.prefs),
+    '',
+    '最近日志：',
+    logTail
+  ].join('\n');
+}
+
+async function showUpdateNotesDialog() {
+  const notes = readUpdateNotes();
+  const res = await dialog.showMessageBox(mainWindow && !mainWindow.isDestroyed() ? mainWindow : undefined, {
+    type: 'info',
+    title: '更新说明',
+    message: APP_NAME + ' ' + readBuildVersion() + ' 更新说明',
+    detail: notes.slice(0, 12000),
+    buttons: ['确定', '复制更新说明'],
+    defaultId: 0,
+    cancelId: 0,
+    noLink: true
+  });
+  if (res.response === 1) {
+    try { clipboard.writeText(notes); logLine('INFO', 'update notes copied'); } catch (err) {}
+  }
+}
+
+async function showAboutDialog() {
+  logLine('INFO', 'about dialog opened');
+  const info = appInfo();
+  const notes = readUpdateNotes().split(/\r?\n/).map((s) => s.trim()).filter(Boolean).slice(0, 10).join('\n');
+  const res = await dialog.showMessageBox(mainWindow && !mainWindow.isDestroyed() ? mainWindow : undefined, {
+    type: 'info',
+    title: '关于' + APP_NAME,
+    message: APP_NAME,
+    detail: [
+      '构建号：' + info.buildVersion,
+      '运行内核：Electron ' + info.electron + ' / Chromium ' + info.chrome,
+      '数据目录：' + info.dataDir,
+      '工作台目录：' + info.webRoot,
+      '',
+      '本版更新说明：',
+      notes
+    ].join('\n'),
+    buttons: ['确定', '完整更新说明', '打开数据目录'],
+    defaultId: 0,
+    cancelId: 0,
+    noLink: true
+  });
+  if (res.response === 1) showUpdateNotesDialog();
+  else if (res.response === 2) shell.openPath(dataDir);
+}
 function pathForDrive(letter) {
   return letter + ':' + path.sep;
 }
@@ -252,7 +476,8 @@ function createMainWindow(startHidden) {
       nodeIntegration: false,
       sandbox: false,
       spellcheck: false,
-      backgroundThrottling: false
+      backgroundThrottling: false,
+      devTools: !app.isPackaged
     }
   });
   if (st.maximized) mainWindow.maximize();
@@ -282,6 +507,14 @@ function createMainWindow(startHidden) {
   mainWindow.webContents.on('will-navigate', (event, url) => {
     if (!url.startsWith(LOCAL_ORIGIN)) { event.preventDefault(); if (/^https?:\/\//i.test(url)) shell.openExternal(url); }
   });
+  mainWindow.webContents.on('did-fail-load', (event, code, desc, url, isMainFrame) => {
+    if (isMainFrame) logLine('ERROR', 'did-fail-load ' + code + ' ' + desc + ' ' + url);
+  });
+  mainWindow.webContents.on('render-process-gone', (event, details) => {
+    logLine('ERROR', 'render-process-gone ' + JSON.stringify(details));
+  });
+  mainWindow.on('unresponsive', () => logLine('WARN', 'window unresponsive'));
+  setupWindowShortcuts(mainWindow);
   mainWindow.loadURL(LOCAL_ORIGIN + '/');
 }
 
@@ -307,6 +540,16 @@ function buildTrayMenu() {
     { label: '今日学习', click: () => showMain('#today') },
     { label: '学情与指标报告', click: () => openMetricsReport() },
     { label: '软件设置…', click: () => openSoftwareSettings() },
+    {
+      label: '软件',
+      submenu: [
+        { label: '重新加载界面', click: () => reloadMainWindow() },
+        { label: '重启守中致通', click: () => restartApp() },
+        { label: '关于守中致通', click: () => { showMain(); showAboutDialog(); } },
+        { type: 'separator' },
+        { label: '打开数据目录', click: () => shell.openPath(dataDir) }
+      ]
+    },
     { type: 'separator' },
     {
       label: '背景音乐',
@@ -568,22 +811,15 @@ function startDueWatcher() {
 }
 
 function registerIpc() {
-  ipcMain.handle('desktop:info', () => ({
-    version: app.getVersion(),
-    appName: APP_NAME,
-    electron: process.versions.electron,
-    chrome: process.versions.chrome,
-    isPackaged: app.isPackaged,
-    dataDir,
-    webRoot,
-    windowStateFile: path.join(dataDir, 'window-state.json'),
-    autoStart: getAutoStart(),
-    migration: migrationInfo || { done: false, copied: [] },
-    backgroundPlayback: true,
-    mediaKeys: mediaKeysRegistered,
-    sound: { ...soundState },
-    prefs
-  }));
+  ipcMain.handle('desktop:info', () => appInfo());
+  ipcMain.handle('desktop:about', () => { showAboutDialog(); return true; });
+  ipcMain.handle('desktop:update-notes', () => { showUpdateNotesDialog(); return true; });
+  ipcMain.handle('desktop:open-logs', () => openLogDir());
+  ipcMain.handle('desktop:diagnostics', () => getDiagnosticsText());
+  ipcMain.handle('desktop:copy-diagnostics', () => {
+    try { clipboard.writeText(getDiagnosticsText()); logLine('INFO', 'diagnostics copied'); return { ok: true }; }
+    catch (err) { return { ok: false, error: String((err && err.message) || err) }; }
+  });
   ipcMain.handle('desktop:open-settings', () => { openSoftwareSettings(); return true; });
   ipcMain.handle('desktop:sound-command', (event, action) => { sendSound(action); return { ok: true }; });
   ipcMain.on('desktop:sound-state', (event, incoming) => {
@@ -612,7 +848,8 @@ function registerIpc() {
   });
   ipcMain.handle('desktop:backup', () => backupData());
   ipcMain.handle('desktop:restore', () => restoreData());
-  ipcMain.handle('desktop:reload', () => { if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.reload(); return true; });
+  ipcMain.handle('desktop:reload', () => { reloadMainWindow(); return true; });
+  ipcMain.handle('desktop:restart', () => { setTimeout(restartApp, 80); return true; });
   ipcMain.handle('desktop:quit', () => { isQuitting = true; saveWindowState(); app.quit(); return true; });
 }
 
@@ -640,6 +877,10 @@ async function start() {
   dataDir = resolveDataDir();
   app.setPath('userData', dataDir);
   prefsFile = path.join(dataDir, 'desktop-prefs.json');
+  initLogging();
+  logLine('INFO', 'start version=' + readBuildVersion() + ' packaged=' + app.isPackaged + ' webRoot=' + webRoot);
+  process.on('uncaughtException', (err) => { logLine('ERROR', 'uncaughtException ' + String((err && err.stack) || err)); });
+  process.on('unhandledRejection', (err) => { logLine('ERROR', 'unhandledRejection ' + String((err && err.stack) || err)); });
   readPrefs();
   migrationInfo = migrateLegacy(webRoot);
   if (prefs.autoStart || getAutoStart()) {
@@ -648,6 +889,7 @@ async function start() {
   try {
     httpServer = await startLocalServer(webRoot);
   } catch (err) {
+    logLine('ERROR', 'local server failed port=' + LOCAL_PORT + ' ' + String((err && err.message) || err));
     app.whenReady().then(() => {
       dialog.showErrorBox('守中致通启动失败', '本地端口 ' + LOCAL_PORT + ' 被占用或无法启动本地服务。请先退出旧版守中致通窗口或其他占用该端口的程序后再打开。');
       app.quit();
@@ -655,7 +897,7 @@ async function start() {
     return;
   }
   app.on('second-instance', () => { showMain(); });
-  app.on('before-quit', () => { isQuitting = true; saveWindowState(); });
+  app.on('before-quit', () => { isQuitting = true; saveWindowState(); logLine('INFO', 'before-quit'); });
   app.on('window-all-closed', () => { if (isQuitting) app.quit(); });
   app.on('activate', () => { showMain(); });
   await app.whenReady();
@@ -682,6 +924,7 @@ async function start() {
     } catch (err) {}
   });
   app.on('will-quit', () => {
+    logLine('INFO', 'will-quit');
     globalShortcut.unregisterAll();
     if (dueTimer) clearInterval(dueTimer);
     if (httpServer) { try { httpServer.close(); } catch (err) {} }
@@ -692,6 +935,7 @@ if (!gotLock) {
   app.quit();
 } else {
   start().catch((err) => {
+    logLine('ERROR', 'start failed ' + String((err && err.stack) || err));
     try {
       dialog.showErrorBox('守中致通启动失败', String((err && err.message) || err));
     } catch (e) {}

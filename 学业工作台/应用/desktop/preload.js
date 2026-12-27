@@ -14,7 +14,13 @@ const api = {
   soundCommand: (action) => ipcRenderer.invoke('desktop:sound-command', action),
   reportSoundState: (state) => ipcRenderer.send('desktop:sound-state', state),
   reload: () => ipcRenderer.invoke('desktop:reload'),
-  quit: () => ipcRenderer.invoke('desktop:quit')
+  restart: () => ipcRenderer.invoke('desktop:restart'),
+  quit: () => ipcRenderer.invoke('desktop:quit'),
+  about: () => ipcRenderer.invoke('desktop:about'),
+  updateNotes: () => ipcRenderer.invoke('desktop:update-notes'),
+  openLogDir: () => ipcRenderer.invoke('desktop:open-logs'),
+  diagnostics: () => ipcRenderer.invoke('desktop:diagnostics'),
+  copyDiagnostics: () => ipcRenderer.invoke('desktop:copy-diagnostics')
 };
 
 contextBridge.exposeInMainWorld('WBDesktop', api);

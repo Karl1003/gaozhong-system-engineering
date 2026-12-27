@@ -1,0 +1,46 @@
+{
+  "url": "http://127.0.0.1:62555/index.html#labkit",
+  "checks": {
+    "labkitInitialSrc": "zones/lab/演示总台.html?embed=1&labProtocol=1",
+    "frameUrls": [
+      "http://127.0.0.1:62555/index.html#labkit/ohm-law",
+      "http://127.0.0.1:62555/zones/lab/%E6%AC%A7%E5%A7%86%E5%AE%9A%E5%BE%8B%E9%97%AD%E7%8E%AF.html?embed=1&labProtocol=1"
+    ],
+    "sliceUrl": "http://127.0.0.1:62555/zones/lab/%E6%AC%A7%E5%A7%86%E5%AE%9A%E5%BE%8B%E9%97%AD%E7%8E%AF.html?embed=1&labProtocol=1",
+    "embeddedInKnownLabFrame": true,
+    "labDoneEvents": [
+      {
+        "id": "lab-lab-1798356730968-done",
+        "kind": "lab_done",
+        "value": {
+          "simulation": true,
+          "evidenceGrade": "B",
+          "masteryEligible": false,
+          "observations": 3,
+          "predictions": 3,
+          "predictionHits": 3,
+          "explanations": 1,
+          "engineVersion": "dc-mna-1.0.0"
+        },
+        "refs": {
+          "labId": "demo-ohm-law",
+          "secId": "WL-DEMO-OHM"
+        }
+      }
+    ],
+    "labDoneCount": 1,
+    "evidenceBoundaryOk": true,
+    "rejectedMastery": true,
+    "duplicateIdempotent": true,
+    "sliceMessage": "实验已完成并保存；只记 lab_done 活动，不判掌握。",
+    "observationRows": 3,
+    "graphViewPhysicsSrc": "http://127.0.0.1:8090/?embed=1&graphView=physics#graph",
+    "graphViewDefaultSrc": "http://127.0.0.1:8090/?embed=1&graphView=math#graph",
+    "graphViewOk": true,
+    "consoleErrors": [],
+    "envNoise": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ]
+  },
+  "ok": true
+}

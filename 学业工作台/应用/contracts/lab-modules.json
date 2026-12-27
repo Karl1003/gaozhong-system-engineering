@@ -1,0 +1,1297 @@
+{
+  "schema": "workbench/lab-module-contract/v3",
+  "updated": "2026-12-27",
+  "status": "active",
+  "versionSource": "zones/lab/plugin.json",
+  "acceptance": "scripts/check-lab-contract.mjs",
+  "runtimeSource": "zones/lab 顶层 .html/.js/.css 与 k01/*.js 的唯一文件并集（node scripts/check-lab-contract.mjs --list 可导出）",
+  "suites": {
+    "lab-model": "scripts/check-lab-model.cjs",
+    "lab-gear": "scripts/check-lab-gear.cjs",
+    "lab-csv": "scripts/check-lab-csv.cjs",
+    "lab-atom": "scripts/check-lab-atom.cjs"
+  },
+  "tokenSources": [
+    "lab-bases.css",
+    "lab-sci.css"
+  ],
+  "mainlineExtras": [
+    "课堂演示素材"
+  ],
+  "limits": {
+    "newFileMaxLines": 800,
+    "legacy": {
+      "math-lab.js": 3992,
+      "phy-problem.js": 3053,
+      "lab-app.js": 2198,
+      "lab-coach.js": 1273,
+      "full-lab.js": 876
+    }
+  },
+  "pages": [
+    {
+      "file": "演示总台.html",
+      "title": "演示总台",
+      "subject": ""
+    },
+    {
+      "file": "分步演示.html",
+      "title": "分步演示",
+      "subject": ""
+    },
+    {
+      "file": "实验目录.html",
+      "title": "实验目录",
+      "subject": ""
+    },
+    {
+      "file": "物理演示.html",
+      "title": "物理演示",
+      "subject": "物理"
+    },
+    {
+      "file": "化学演示.html",
+      "title": "化学演示",
+      "subject": "化学"
+    },
+    {
+      "file": "生物演示.html",
+      "title": "生物演示",
+      "subject": "生物"
+    },
+    {
+      "file": "数学演示.html",
+      "title": "数学演示",
+      "subject": "数学"
+    },
+    {
+      "file": "模型演示.html",
+      "title": "模型演示",
+      "subject": "模型"
+    },
+    {
+      "file": "全真实验室.html",
+      "title": "全真实验室",
+      "subject": ""
+    },
+    {
+      "file": "欧姆定律闭环.html",
+      "title": "欧姆定律闭环",
+      "subject": "物理"
+    }
+  ],
+  "modules": [
+    {
+      "id": "ohm-law-slice",
+      "title": "欧姆定律闭环",
+      "api": "OhmSlice",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "欧姆定律闭环.html",
+      "hash": "",
+      "compose": false,
+      "source": "ohm-law/ohm-app.js",
+      "style": "ohm-law/lab-vertical-slice.css",
+      "data": "ohm-law/ohm.definition.js"
+    },
+    {
+      "id": "tools",
+      "title": "实验工具",
+      "api": "LabTools",
+      "kind": "core",
+      "subject": "",
+      "page": "演示总台.html",
+      "hash": "",
+      "compose": false,
+      "source": "lab-tools.js",
+      "style": "lab-shell.css",
+      "data": "lab-manifest.js"
+    },
+    {
+      "id": "notebook",
+      "title": "实验记录本",
+      "api": "LabNotebook",
+      "kind": "core",
+      "subject": "",
+      "page": "实验目录.html",
+      "hash": "",
+      "compose": false,
+      "source": "lab-notebook.js",
+      "style": "lab-shell.css",
+      "data": "lab-manifest.js"
+    },
+    {
+      "id": "theme",
+      "title": "双基底主题",
+      "api": "LabBase",
+      "kind": "core",
+      "subject": "",
+      "page": "演示总台.html",
+      "hash": "",
+      "compose": false,
+      "source": "lab-base.js",
+      "style": "lab-bases.css",
+      "data": "lab-manifest.js"
+    },
+    {
+      "id": "palette",
+      "title": "命令面板",
+      "api": "LabPalette",
+      "kind": "core",
+      "subject": "",
+      "page": "演示总台.html",
+      "hash": "",
+      "compose": false,
+      "source": "lab-palette.js",
+      "style": "lab-shell.css",
+      "data": "lab-manifest.js"
+    },
+    {
+      "id": "info",
+      "title": "实验信息模块",
+      "api": "LabInfo",
+      "kind": "tool",
+      "subject": "",
+      "page": "实验目录.html",
+      "hash": "",
+      "compose": false,
+      "source": "lab-info.js",
+      "style": "lab-info.css",
+      "data": "lab-manifest.js"
+    },
+    {
+      "id": "coach",
+      "title": "实验教练与流程",
+      "api": "LabCoach",
+      "kind": "tool",
+      "subject": "",
+      "page": "生物演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "lab-coach.js",
+      "style": "lab-shell.css",
+      "data": "lab-coach-data.js"
+    },
+    {
+      "id": "catalog",
+      "title": "实验目录与实验卡",
+      "api": "ExpCatalog",
+      "kind": "tool",
+      "subject": "",
+      "page": "实验目录.html",
+      "hash": "",
+      "compose": false,
+      "source": "catalog.js",
+      "style": "lab-shell.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "compose",
+      "title": "我的实验组合与学习单",
+      "api": "LabCompose",
+      "kind": "tool",
+      "subject": "",
+      "page": "实验目录.html",
+      "hash": "",
+      "compose": false,
+      "source": "lab-compose.js",
+      "style": "lab-compose.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "model-lab",
+      "title": "模型与晶体显隐",
+      "api": "ModelLab",
+      "kind": "core",
+      "subject": "",
+      "page": "模型演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "model-builder.js",
+      "style": "model-builder.css",
+      "data": "lab-manifest.js",
+      "sharedWith": "model-builder"
+    },
+    {
+      "id": "model-reaction",
+      "title": "反应组合微观",
+      "api": "ModelReaction",
+      "kind": "model",
+      "subject": "HX",
+      "page": "模型演示.html",
+      "hash": "#reaction",
+      "compose": false,
+      "source": "model-reaction.js",
+      "style": "model-builder.css",
+      "data": "reaction-data.js"
+    },
+    {
+      "id": "model-builder",
+      "title": "拼分子工坊",
+      "api": "ModelBuilder",
+      "kind": "tool",
+      "subject": "HX",
+      "page": "模型演示.html",
+      "hash": "#build",
+      "compose": false,
+      "source": "model-builder.js",
+      "style": "model-builder.css",
+      "data": "lab-manifest.js",
+      "sharedWith": "model-lab"
+    },
+    {
+      "id": "model-periodic",
+      "title": "元素周期表",
+      "api": "ModelPeriodic",
+      "kind": "model",
+      "subject": "HX",
+      "page": "模型演示.html",
+      "hash": "#periodic",
+      "compose": false,
+      "source": "periodic.js",
+      "style": "periodic.css",
+      "data": "periodic-data.js"
+    },
+    {
+      "id": "model-compare",
+      "title": "多维对比模型",
+      "api": "ModelCompare",
+      "kind": "model",
+      "subject": "SW",
+      "page": "模型演示.html",
+      "hash": "#compare",
+      "compose": false,
+      "source": "model-compare.js",
+      "style": "model-compare.css",
+      "data": "model-compare-data.js"
+    },
+    {
+      "id": "phy-projectile",
+      "title": "平抛运动",
+      "api": "PhyProjectile",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "#projectile",
+      "compose": true,
+      "source": "phy-projectile.js",
+      "style": "lab-shell.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "phy-pendulum",
+      "title": "单摆测重力加速度",
+      "api": "PhyPendulum",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "#pendulum",
+      "compose": true,
+      "source": "phy-pendulum.js",
+      "style": "phy-pendulum.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "phy-equilibrium",
+      "title": "共点力动态平衡",
+      "api": "PhyEquilibrium",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "#equilibrium",
+      "compose": true,
+      "source": "phy-equilibrium.js",
+      "style": "phy-equilibrium.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "phy-circuit",
+      "title": "电路欧姆定律",
+      "api": "PhyCircuit",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "#circuit",
+      "compose": true,
+      "source": "phy-circuit.js",
+      "style": "phy-circuit.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "phy-problem",
+      "title": "题图转模拟器",
+      "api": "PhyProblem",
+      "kind": "tool",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "#problem",
+      "compose": false,
+      "source": "phy-problem.js",
+      "style": "phy-problem.css",
+      "data": "lab-manifest.js"
+    },
+    {
+      "id": "chem-prep",
+      "title": "溶液配制",
+      "api": "ChemPrep",
+      "kind": "experiment",
+      "subject": "HX",
+      "page": "化学演示.html",
+      "hash": "#prep",
+      "compose": true,
+      "source": "chem-prep.js",
+      "style": "lab-shell.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "chem-titration",
+      "title": "中和滴定",
+      "api": "ChemTitration",
+      "kind": "experiment",
+      "subject": "HX",
+      "page": "化学演示.html",
+      "hash": "#titration",
+      "compose": true,
+      "source": "chem-titration.js",
+      "style": "lab-shell.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "chem-balance",
+      "title": "配平天平",
+      "api": "ChemBalance",
+      "kind": "experiment",
+      "subject": "HX",
+      "page": "化学演示.html",
+      "hash": "#balance",
+      "compose": true,
+      "source": "chem-balance.js",
+      "style": "chem-balance.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "chem-limit",
+      "title": "限量反应演示",
+      "api": "ChemLimit",
+      "kind": "experiment",
+      "subject": "HX",
+      "page": "化学演示.html",
+      "hash": "#limit",
+      "compose": true,
+      "source": "chem-limit.js",
+      "style": "chem-limit.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "bio-tabs",
+      "title": "生物实验页签",
+      "api": "BioTabs",
+      "kind": "core",
+      "subject": "SW",
+      "page": "生物演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "bio-tabs.js",
+      "style": "lab-shell.css",
+      "data": "lab-manifest.js"
+    },
+    {
+      "id": "bio-microscope",
+      "title": "高倍显微镜",
+      "api": "BioMicroscope",
+      "kind": "experiment",
+      "subject": "SW",
+      "page": "生物演示.html",
+      "hash": "#microscope",
+      "compose": true,
+      "source": "bio-microscope.js",
+      "style": "bio-microscope.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "bio-plasmolysis",
+      "title": "质壁分离与复原",
+      "api": "BioPlasmolysis",
+      "kind": "experiment",
+      "subject": "SW",
+      "page": "生物演示.html",
+      "hash": "#plasmolysis",
+      "compose": true,
+      "source": "bio-plasmolysis.js",
+      "style": "bio-plasmolysis.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "bio-respiration",
+      "title": "酵母菌细胞呼吸",
+      "api": "BioRespiration",
+      "kind": "experiment",
+      "subject": "SW",
+      "page": "生物演示.html",
+      "hash": "#respiration",
+      "compose": true,
+      "source": "bio-respiration.js",
+      "style": "bio-respiration.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "bio-transport",
+      "title": "跨膜运输实验台",
+      "api": "BioTransport",
+      "kind": "experiment",
+      "subject": "SW",
+      "page": "生物演示.html",
+      "hash": "#transport",
+      "compose": true,
+      "source": "bio-transport.js",
+      "style": "bio-transport.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "bio-blood",
+      "title": "血型与输血相容性",
+      "api": "BioBlood",
+      "kind": "experiment",
+      "subject": "SW",
+      "page": "生物演示.html",
+      "hash": "#blood",
+      "compose": true,
+      "source": "bio-blood.js",
+      "style": "bio-blood.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "bio-pigments",
+      "title": "色素提取与分离",
+      "api": "BioPigments",
+      "kind": "experiment",
+      "subject": "SW",
+      "page": "生物演示.html",
+      "hash": "#pigments",
+      "compose": true,
+      "source": "bio-pigments.js",
+      "style": "bio-pigments.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "phy-exam",
+      "title": "教材核心实验台·物理",
+      "api": "PhyExam",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "#phy-exam",
+      "compose": false,
+      "source": "phy-exam.js",
+      "style": "exam-lab.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "chem-exam",
+      "title": "教材核心实验台·化学",
+      "api": "ChemExam",
+      "kind": "experiment",
+      "subject": "HX",
+      "page": "化学演示.html",
+      "hash": "#chem-exam",
+      "compose": false,
+      "source": "chem-exam.js",
+      "style": "exam-lab.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "bio-exam",
+      "title": "教材核心实验台·生物",
+      "api": "BioExam",
+      "kind": "experiment",
+      "subject": "SW",
+      "page": "生物演示.html",
+      "hash": "#bio-exam",
+      "compose": false,
+      "source": "bio-exam.js",
+      "style": "exam-lab.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "math-lab",
+      "title": "数学演示",
+      "api": "MathLab",
+      "kind": "tool",
+      "subject": "SX",
+      "page": "数学演示.html",
+      "hash": "#func",
+      "compose": false,
+      "source": "math-lab.js",
+      "style": "math-lab.css",
+      "data": "lab-manifest.js"
+    },
+    {
+      "id": "demo-player",
+      "title": "全量分步演示",
+      "api": "DemoPlayer",
+      "kind": "tool",
+      "subject": "WL",
+      "page": "分步演示.html",
+      "hash": "#WL-01",
+      "compose": false,
+      "source": "demo-player.js",
+      "style": "demo-player.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "fulllab",
+      "title": "全真实验室 · 自由实验台",
+      "api": "FullLab",
+      "kind": "tool",
+      "subject": "",
+      "page": "全真实验室.html",
+      "hash": "#chem",
+      "compose": false,
+      "source": "full-lab.js",
+      "style": "full-lab.css",
+      "data": "full-lab-data.js"
+    },
+    {
+      "id": "lab-model",
+      "title": "系统建模内核",
+      "api": "LabModel",
+      "kind": "core",
+      "subject": "",
+      "page": "",
+      "hash": "",
+      "suite": "lab-model",
+      "source": "lab-model.js"
+    },
+    {
+      "id": "lab-model-atom",
+      "title": "尺度桥（原子）",
+      "api": "LabModelAtom",
+      "kind": "core",
+      "subject": "",
+      "page": "",
+      "hash": "",
+      "suite": "lab-model",
+      "source": "lab-model-atom.js",
+      "data": "lab-model.js"
+    },
+    {
+      "id": "lab-model-equilibrium",
+      "title": "化学平衡层",
+      "api": "LabModelEq",
+      "kind": "core",
+      "subject": "HX",
+      "page": "",
+      "hash": "",
+      "suite": "lab-model",
+      "source": "lab-model-equilibrium.js",
+      "data": "lab-model.js"
+    },
+    {
+      "id": "lab-model-drop",
+      "title": "一滴·配制·误差",
+      "api": "LabModelDrop",
+      "kind": "core",
+      "subject": "HX",
+      "page": "",
+      "hash": "",
+      "suite": "lab-model",
+      "source": "lab-model-drop.js",
+      "data": "lab-model.js"
+    },
+    {
+      "id": "lab-model-titration",
+      "title": "滴定反演",
+      "api": "LabModelTitration",
+      "kind": "core",
+      "subject": "HX",
+      "page": "",
+      "hash": "",
+      "suite": "lab-model",
+      "source": "lab-model-titration.js",
+      "data": "lab-model-equilibrium.js"
+    },
+    {
+      "id": "lab-model-lab",
+      "title": "操作·安全·危废",
+      "api": "LabModelLab",
+      "kind": "core",
+      "subject": "",
+      "page": "",
+      "hash": "",
+      "suite": "lab-model",
+      "source": "lab-model-lab.js",
+      "data": "lab-model.js"
+    },
+    {
+      "id": "phy-graph",
+      "title": "物理图像（运动与电磁）",
+      "api": "PhyGraph",
+      "kind": "core",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "#graph",
+      "suite": "",
+      "source": "phy-graph.js",
+      "style": "phy-graph.css",
+      "data": "phy-graph-model.js"
+    },
+    {
+      "id": "lab-gear-geom",
+      "title": "器材读数几何",
+      "api": "LabGear",
+      "kind": "core",
+      "subject": "",
+      "page": "",
+      "hash": "",
+      "suite": "lab-gear",
+      "source": "lab-gear-geom.js"
+    },
+    {
+      "id": "lab-gear-draw",
+      "title": "器材绘制",
+      "api": "LabGearDraw",
+      "kind": "core",
+      "subject": "",
+      "page": "",
+      "hash": "",
+      "suite": "lab-gear",
+      "source": "lab-gear-draw.js",
+      "data": "lab-gear-geom.js"
+    },
+    {
+      "id": "lab-gear-registry",
+      "title": "器材注册表·端口·装配",
+      "api": "LabGearRegistry",
+      "kind": "core",
+      "subject": "",
+      "page": "",
+      "hash": "",
+      "suite": "lab-gear",
+      "source": "lab-gear-registry.js"
+    },
+    {
+      "id": "lab-gear-glass",
+      "title": "玻璃器皿 8 件",
+      "api": "LabGearGlass",
+      "kind": "core",
+      "subject": "HX",
+      "page": "",
+      "hash": "",
+      "suite": "lab-gear",
+      "source": "lab-gear-glass.js",
+      "data": "lab-gear-registry.js"
+    },
+    {
+      "id": "lab-gear-tool",
+      "title": "工具支架 4 件",
+      "api": "LabGearTool",
+      "kind": "core",
+      "subject": "",
+      "page": "",
+      "hash": "",
+      "suite": "lab-gear",
+      "source": "lab-gear-tool.js",
+      "data": "lab-gear-registry.js"
+    },
+    {
+      "id": "lab-apparatus",
+      "title": "装置装配 4 套",
+      "api": "LabApparatus",
+      "kind": "core",
+      "subject": "",
+      "page": "",
+      "hash": "",
+      "suite": "lab-gear",
+      "source": "lab-apparatus.js",
+      "data": "lab-gear-registry.js"
+    },
+    {
+      "id": "planar-models",
+      "title": "平面模型（化学速率/浓度·生物酶活性）",
+      "api": "PlanarModels",
+      "kind": "core",
+      "subject": "",
+      "page": "",
+      "hash": "",
+      "suite": "lab-csv",
+      "source": "planar-models.js"
+    },
+    {
+      "id": "csv-compare",
+      "title": "CSV 解析与比对",
+      "api": "CsvCompare",
+      "kind": "core",
+      "subject": "",
+      "page": "",
+      "hash": "",
+      "suite": "lab-csv",
+      "source": "csv-compare.js"
+    },
+    {
+      "id": "planar-csv-panel",
+      "title": "图｜表｜CSV 同源三视图卡",
+      "api": "PlanarCsvPanel",
+      "kind": "core",
+      "subject": "",
+      "page": "",
+      "hash": "",
+      "suite": "lab-csv",
+      "source": "planar-csv-panel.js",
+      "style": "planar-csv-panel.css",
+      "data": "planar-models.js"
+    },
+    {
+      "id": "lab-planar-host",
+      "title": "平面模型面板宿主",
+      "api": "LabPlanarHost",
+      "kind": "core",
+      "subject": "",
+      "page": "",
+      "hash": "",
+      "suite": "",
+      "source": "lab-planar-host.js",
+      "data": "planar-csv-panel.js"
+    },
+    {
+      "id": "lab-atom-model",
+      "title": "原子模型演进线",
+      "api": "LabAtomModel",
+      "kind": "core",
+      "subject": "HX",
+      "page": "",
+      "hash": "",
+      "suite": "lab-atom",
+      "source": "lab-atom-model.js"
+    },
+    {
+      "id": "lab-atom-draw",
+      "title": "原子模型五表征绘制",
+      "api": "LabAtomDraw",
+      "kind": "core",
+      "subject": "HX",
+      "page": "",
+      "hash": "",
+      "suite": "lab-atom",
+      "source": "lab-atom-draw.js",
+      "data": "lab-atom-model.js"
+    }
+  ],
+  "support": [
+    {
+      "id": "v2-core",
+      "api": "LabV2",
+      "kind": "core",
+      "source": "lab-v2.js",
+      "style": "lab-v2.css",
+      "data": "lab-manifest.js"
+    },
+    {
+      "id": "sci-layer",
+      "api": "LabSci",
+      "kind": "core",
+      "source": "lab-sci.js",
+      "style": "lab-sci.css",
+      "data": "lab-manifest.js"
+    },
+    {
+      "id": "basis",
+      "api": "LabBasis",
+      "kind": "data-service",
+      "source": "lab-basis.js",
+      "style": "lab-shell.css",
+      "data": "lab-basis.js"
+    },
+    {
+      "id": "procedures",
+      "api": "LabProcedures",
+      "kind": "data-service",
+      "source": "lab-procedures.js",
+      "style": "lab-shell.css",
+      "data": "lab-procedures.js"
+    },
+    {
+      "id": "scope",
+      "api": "LabScope",
+      "kind": "core",
+      "source": "lab-scope.js",
+      "style": "lab-sci.css",
+      "data": "lab-scope.js"
+    },
+    {
+      "id": "demo-stage",
+      "api": "DemoStage",
+      "kind": "engine",
+      "source": "demo-stage.js",
+      "style": "demo-player.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "shell",
+      "api": "",
+      "kind": "style",
+      "source": "lab-shell.css",
+      "style": "lab-shell.css",
+      "data": "lab-manifest.js",
+      "pages": [
+        "all"
+      ]
+    },
+    {
+      "id": "scene",
+      "api": "",
+      "kind": "style",
+      "source": "lab-scene.css",
+      "style": "lab-scene.css",
+      "data": "lab-manifest.js",
+      "pages": [
+        "物理演示.html",
+        "化学演示.html",
+        "生物演示.html",
+        "数学演示.html"
+      ]
+    },
+    {
+      "id": "boot",
+      "api": "LabBoot",
+      "kind": "runtime",
+      "source": "lab-boot.js",
+      "style": "lab-shell.css",
+      "data": "lab-manifest.js",
+      "pages": [
+        "all"
+      ]
+    },
+    {
+      "id": "phy-basics",
+      "api": "PhyBasics",
+      "kind": "runtime",
+      "source": "phy-basics.js",
+      "style": "lab-scene.css",
+      "data": "lab-manifest.js",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "chem-basics",
+      "api": "ChemBasics",
+      "kind": "runtime",
+      "source": "chem-basics.js",
+      "style": "lab-scene.css",
+      "data": "lab-manifest.js",
+      "pages": [
+        "化学演示.html"
+      ]
+    },
+    {
+      "id": "model-stage",
+      "api": "ModelCatalog",
+      "kind": "engine",
+      "source": "lab-app.js",
+      "style": "lab-scene.css",
+      "data": "model-builder.js",
+      "pages": [
+        "模型演示.html"
+      ]
+    },
+    {
+      "id": "full-lab-physics",
+      "api": "FullLabPhysics",
+      "kind": "support",
+      "source": "full-lab-physics.js",
+      "style": "full-lab.css",
+      "data": "full-lab-data.js",
+      "pages": [
+        "全真实验室.html"
+      ]
+    },
+    {
+      "id": "full-lab-icons",
+      "api": "FullLabIcons",
+      "kind": "support",
+      "source": "full-lab-icons.js",
+      "style": "full-lab.css",
+      "data": "full-lab-data.js",
+      "pages": [
+        "全真实验室.html"
+      ]
+    },
+    {
+      "id": "full-lab-chem",
+      "api": "FullLabChem",
+      "kind": "support",
+      "source": "full-lab-chem.js",
+      "style": "full-lab.css",
+      "data": "full-lab-data.js",
+      "pages": [
+        "全真实验室.html"
+      ]
+    },
+    {
+      "id": "full-lab-bio",
+      "api": "FullLabBio",
+      "kind": "support",
+      "source": "full-lab-bio.js",
+      "style": "full-lab.css",
+      "data": "full-lab-data.js",
+      "pages": [
+        "全真实验室.html"
+      ]
+    },
+    {
+      "id": "full-lab-phy",
+      "api": "FullLabPhy",
+      "kind": "support",
+      "source": "full-lab-phy.js",
+      "style": "full-lab.css",
+      "data": "full-lab-data.js",
+      "pages": [
+        "全真实验室.html"
+      ]
+    },
+    {
+      "id": "full-lab-fp",
+      "api": "FullLabFP",
+      "kind": "support",
+      "source": "full-lab-fp.js",
+      "style": "full-lab-fp.css",
+      "data": "full-lab-fp-data.js",
+      "pages": [
+        "全真实验室.html"
+      ]
+    },
+    {
+      "id": "full-lab-fp-art",
+      "api": "FullLabFPArt",
+      "kind": "support",
+      "source": "full-lab-fp-art.js",
+      "style": "full-lab-fp.css",
+      "data": "full-lab-fp-data.js",
+      "pages": [
+        "全真实验室.html"
+      ]
+    },
+    {
+      "id": "full-lab-fp-sprites",
+      "api": "FullLabFPSprites",
+      "kind": "support",
+      "source": "full-lab-fp-sprites.js",
+      "style": "full-lab-fp.css",
+      "data": "full-lab-fp-data.js",
+      "pages": [
+        "全真实验室.html"
+      ]
+    },
+    {
+      "id": "full-lab-fp-views",
+      "api": "FullLabFPViews",
+      "kind": "support",
+      "source": "full-lab-fp-views.js",
+      "style": "full-lab-fp.css",
+      "data": "full-lab-fp-data.js",
+      "pages": [
+        "全真实验室.html"
+      ]
+    },
+    {
+      "id": "full-lab-fp-stations",
+      "api": "FullLabFPStations",
+      "kind": "support",
+      "source": "full-lab-fp-stations.js",
+      "style": "full-lab-fp.css",
+      "data": "full-lab-fp-data.js",
+      "pages": [
+        "全真实验室.html"
+      ]
+    },
+    {
+      "id": "full-lab-bridge",
+      "api": "FullLabBridge",
+      "kind": "support",
+      "source": "full-lab-bridge.js",
+      "style": "full-lab.css",
+      "data": "experiments-data.js",
+      "pages": [
+        "全真实验室.html"
+      ]
+    },
+    {
+      "id": "lab-method-data",
+      "api": "LabMethodData",
+      "kind": "support",
+      "source": "lab-method-data.js",
+      "style": "lab-live-notes.css",
+      "data": "lab-method-data.js",
+      "pages": [
+        "分步演示.html",
+        "物理演示.html",
+        "化学演示.html",
+        "生物演示.html",
+        "模型演示.html"
+      ]
+    },
+    {
+      "id": "lab-live-notes",
+      "api": "LabLiveNotes",
+      "kind": "support",
+      "source": "lab-live-notes.js",
+      "style": "lab-live-notes.css",
+      "data": "lab-method-data.js",
+      "pages": [
+        "分步演示.html",
+        "物理演示.html",
+        "化学演示.html",
+        "生物演示.html",
+        "模型演示.html"
+      ]
+    },
+    {
+      "id": "lab-page-notes",
+      "api": "LabPageNotes",
+      "kind": "support",
+      "source": "lab-page-notes.js",
+      "style": "lab-live-notes.css",
+      "data": "lab-live-notes.js",
+      "pages": [
+        "物理演示.html",
+        "化学演示.html",
+        "生物演示.html",
+        "模型演示.html"
+      ]
+    },
+    {
+      "id": "demo-interact",
+      "api": "DemoInteract",
+      "kind": "support",
+      "source": "demo-interact.js",
+      "style": "demo-player.css",
+      "data": "lab-method-data.js",
+      "pages": [
+        "分步演示.html"
+      ]
+    },
+    {
+      "id": "demo-scenes-interactive",
+      "api": "DemoScenesInteractive",
+      "kind": "support",
+      "source": "demo-scenes-interactive.js",
+      "style": "demo-player.css",
+      "data": "demo-interact.js",
+      "pages": [
+        "分步演示.html"
+      ]
+    },
+    {
+      "id": "lab-exact",
+      "api": "LabExact",
+      "kind": "support",
+      "source": "lab-exact.js",
+      "style": "demo-player.css",
+      "data": "lab-exact.js",
+      "pages": [
+        "分步演示.html",
+        "物理演示.html",
+        "化学演示.html",
+        "生物演示.html",
+        "模型演示.html"
+      ],
+      "role": "exact-layer"
+    },
+    {
+      "id": "math-exact-bridge",
+      "title": "精确值桥",
+      "api": "WBExact",
+      "kind": "support",
+      "source": "math-exact-bridge.js",
+      "style": "demo-player.css",
+      "data": "math-exact-bridge.js",
+      "pages": [
+        "分步演示.html",
+        "物理演示.html",
+        "化学演示.html",
+        "生物演示.html",
+        "数学演示.html",
+        "模型演示.html"
+      ],
+      "role": "exact-layer"
+    },
+    {
+      "id": "math-exact-more",
+      "title": "精确值注册（21 模块）",
+      "api": "WBExact",
+      "kind": "support",
+      "source": "math-exact-more.js",
+      "style": "demo-player.css",
+      "data": "math-exact-bridge.js",
+      "pages": [
+        "分步演示.html",
+        "物理演示.html",
+        "化学演示.html",
+        "生物演示.html",
+        "数学演示.html",
+        "模型演示.html"
+      ],
+      "role": "exact-layer"
+    },
+    {
+      "id": "phy-graph-model",
+      "title": "物理图像数据",
+      "api": "PhyGraphModel",
+      "kind": "support",
+      "source": "phy-graph-model.js",
+      "style": "phy-graph.css",
+      "data": "phy-graph-model.js",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-graph-config",
+      "title": "物理图像预设",
+      "api": "PhyGraphPresets",
+      "kind": "support",
+      "source": "phy-graph-config.js",
+      "style": "phy-graph.css",
+      "data": "phy-graph-model.js",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "lab-exam-shell",
+      "title": "教材实验台外壳",
+      "api": "LabExamShell",
+      "kind": "support",
+      "source": "lab-exam-shell.js",
+      "pages": [
+        "物理演示.html",
+        "化学演示.html",
+        "生物演示.html"
+      ]
+    },
+    {
+      "id": "lab-exam-controls",
+      "title": "教材实验台控件",
+      "api": "LabExamControls",
+      "kind": "support",
+      "source": "lab-exam-controls.js",
+      "pages": [
+        "物理演示.html",
+        "化学演示.html",
+        "生物演示.html"
+      ]
+    },
+    {
+      "id": "lab-learn-loop",
+      "title": "学习闭环（预测→运行→命中）",
+      "api": "LabLearnLoop",
+      "kind": "support",
+      "source": "lab-learn-loop.js",
+      "pages": [
+        "物理演示.html",
+        "化学演示.html",
+        "生物演示.html"
+      ]
+    },
+    {
+      "id": "lab-sim-input",
+      "title": "模拟输入控件",
+      "api": "LabSimInput",
+      "kind": "support",
+      "source": "lab-sim-input.js",
+      "pages": [
+        "物理演示.html",
+        "化学演示.html",
+        "生物演示.html"
+      ]
+    },
+    {
+      "id": "lab-sound",
+      "title": "实验音效钩子",
+      "api": "WBLabSound",
+      "kind": "support",
+      "source": "lab-sound.js",
+      "pages": [
+        "物理演示.html",
+        "化学演示.html",
+        "生物演示.html"
+      ]
+    },
+    {
+      "id": "k01-base-core",
+      "title": "K-01 基座内核",
+      "api": "LabBaseCore",
+      "kind": "support",
+      "source": "k01/lab-base-core.js",
+      "pages": [
+        "物理演示.html",
+        "化学演示.html",
+        "生物演示.html"
+      ]
+    },
+    {
+      "id": "k01-lab-scene",
+      "title": "K-01 实验室场景",
+      "api": "LabScene",
+      "kind": "support",
+      "source": "k01/lab-scene.js",
+      "pages": [
+        "物理演示.html",
+        "化学演示.html",
+        "生物演示.html"
+      ]
+    },
+    {
+      "id": "k01-phy-scene",
+      "title": "K-01 物理场景",
+      "api": "LabScenePhy",
+      "kind": "support",
+      "source": "k01/phy-scene.js",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "k01-math-scene",
+      "title": "K-01 数学场景",
+      "api": "LabSceneMath",
+      "kind": "support",
+      "source": "k01/math-scene.js",
+      "pages": [
+        "数学演示.html"
+      ]
+    },
+    {
+      "id": "k01-phy-adapter",
+      "title": "K-01 物理适配器",
+      "api": "LabAdapterPhy",
+      "kind": "support",
+      "source": "k01/phy-adapter.js",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "k01-math-adapter",
+      "title": "K-01 数学适配器",
+      "api": "LabAdapterMath",
+      "kind": "support",
+      "source": "k01/math-adapter.js",
+      "pages": [
+        "数学演示.html"
+      ]
+    },
+    {
+      "id": "k01-demo-modes",
+      "title": "K-01 演示模式",
+      "api": "LabDemoModes",
+      "kind": "support",
+      "source": "k01/demo-modes.js",
+      "pages": [
+        "物理演示.html",
+        "化学演示.html",
+        "生物演示.html"
+      ]
+    }
+  ]
+}

@@ -1250,7 +1250,7 @@ function handleAction(el){
   if (action === 'open-url-raw') { const u = el.dataset.url || ''; if (u) window.open(u, '_blank', 'noopener'); return; }
   if (action === 'open-subview') { openSubjectView(el.dataset.code || 'SX', el.dataset.view || 'concept'); return; }
   if (action === 'sv-more') { svMore(el.dataset.group || ''); return; }
-  if (action === 'close-tool-embed') { state.toolInline = null; render(); return; }
+  if (action === 'close-tool-embed') { state.toolInline = null; state.toolGraphView = ''; render(); return; }
   if (action === 'taxonomy-mode') { state.subjectMode = el.dataset.mode === 'textbook' ? 'textbook' : 'knowledge'; if (state.subjectMode === 'textbook') state.onlyCompulsory = false; render(); return; }
   if (action === 'open-taxon-cards') { openTaxonCards(el.dataset.code, el.dataset.book, el.dataset.ch, el.dataset.sec || ''); return; }
   if (action === 'open-taxon-entries') { openTaxonEntries(el.dataset.code, el.dataset.book, el.dataset.ch, el.dataset.sec || ''); return; }

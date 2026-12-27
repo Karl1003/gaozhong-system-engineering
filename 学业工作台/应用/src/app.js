@@ -42,7 +42,7 @@ const GROUP_LABEL = {entry:'入口',lab:'实验室',learning:'学习',calculatio
 const state = {
   view: 'today', subject: '全部', toolGroup: '全部', methodKind: '全部',
   q: '', searchIndex: -1, searchHits: [], boardFocus: '', tasks: loadTasks(), methodCursor: 0, routes: loadRoutes(), pins: loadPins(), review: loadReview(), recite: loadRecite(),
-  periodic: {category:'all', focus:false, q:''}, knowledgeSub: null, subjectPage: null, boardPage: null, cardPage: null, floatTool: null, toolInline: null, subjectMode: 'textbook', subView: null, labPage: null, secFocus: 'all', figuresCode: ''
+  periodic: {category:'all', focus:false, q:''}, knowledgeSub: null, subjectPage: null, boardPage: null, cardPage: null, floatTool: null, toolInline: null, toolGraphView: '', subjectMode: 'textbook', subView: null, labPage: null, secFocus: 'all', figuresCode: ''
 };
 function safeParse(raw, fallback){ try { const v = JSON.parse(raw); return v == null ? fallback : v; } catch(e){ return fallback; } }
 function loadTasks(){
@@ -1041,12 +1041,12 @@ function toolboxBase(){ if (window.WBDesktop && window.WBDesktop.isDesktop) retu
   if (h === '127.0.0.1' || h === 'localhost') return 'http://127.0.0.1:8090/';
   return URLS.toolbox;
 }
-function toolEmbedUrl(id){ const t = toolById(id); return t && t.embed ? t.embed + '?embed=1' : toolboxBase().replace(/\?.*$/, '') + '?embed=1#' + encodeURIComponent(id); }
-function toolWindowUrl(id){ const t = toolById(id); const theme = document.body.dataset.theme === 'dark' ? 'dark' : 'light'; return t && t.embed ? t.embed : `${toolboxBase()}?theme=${theme}#${encodeURIComponent(id)}`; }
-function openTool(id){
+function toolEmbedUrl(id){ const t = toolById(id); if (!t) return ''; const q = window.WB.graphView.query(id, state.toolGraphView); return t.embed ? t.embed + (q ? '?' + q + '&' : '?') + 'embed=1' : toolboxBase().replace(/\?.*$/, '') + '?embed=1' + (q ? '&' + q : '') + '#' + encodeURIComponent(id); }
+function toolWindowUrl(id){ const t = toolById(id); if (!t) return ''; const theme = document.body.dataset.theme === 'dark' ? 'dark' : 'light'; const q = window.WB.graphView.query(id, state.toolGraphView); return t.embed ? t.embed + (q ? '?' + q : '') : `${toolboxBase()}?theme=${theme}${q ? '&' + q : ''}#${encodeURIComponent(id)}`; }
+function openTool(id, opts){
   const t = toolById(id); if (!t) return toast('未找到该工具');
   closeDrawer();
-  state.toolInline = id;
+  state.toolInline = id; state.toolGraphView = window.WB.graphView.normalize(id, opts && opts.view);
   if (state.view !== 'toolbox') state.view = 'toolbox';
   location.hash = 'toolbox';
   render();
@@ -1055,9 +1055,7 @@ function openTool(id){
     if (box) box.scrollIntoView({behavior:motionBehavior(), block:'start'});
   }, 60);
 }
-function floatToolUrl(id){
-  return toolEmbedUrl(id);
-}
+function floatToolUrl(id){ return toolEmbedUrl(id); }
 function openFloatTool(id){
   const t = toolById(id); if (!t) return toast('未找到该工具');
   const root = document.getElementById('floatBound');

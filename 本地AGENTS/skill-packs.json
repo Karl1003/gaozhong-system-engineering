@@ -79,11 +79,12 @@
     {
       "id": "lab-experiments",
       "name": "实验室 V3 包",
-      "description": "高中虚拟实验室 V3：教材实验缺口设计、开源实验侦察与总工作流。",
+      "description": "高中虚拟实验室 V3：教材实验缺口设计、开源实验侦察、总工作流与垂直切片会话/证据闭环。",
       "skills": [
         "lab-experiment-design",
         "lab-source-scout",
-        "lab-v3-workflow"
+        "lab-v3-workflow",
+        "lab-vertical-slice"
       ]
     },
     {

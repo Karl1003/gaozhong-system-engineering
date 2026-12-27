@@ -179,6 +179,18 @@
 
   var SUBJ = { math: 'SX', physics: 'WL', chemistry: 'HX', biology: 'SW', chinese: 'YW', english: 'YY' };
   var SUBJ_NAME = { SX: '数学', WL: '物理', HX: '化学', SW: '生物', YW: '语文', YY: '英语' };
+  function normalizeGraphView(id, view) {
+    if (id !== 'graph') return '';
+    var allowed = ['math', 'physics', 'biology', 'chemistry'];
+    var raw = String(view || '').trim().toLowerCase();
+    return allowed.indexOf(raw) >= 0 ? raw : 'math';
+  }
+  function graphViewQuery(id, view) {
+    var v = normalizeGraphView(id, view);
+    return v ? 'graphView=' + encodeURIComponent(v) : '';
+  }
+  window.WB = window.WB || {};
+  window.WB.graphView = { normalize: normalizeGraphView, query: graphViewQuery };
   var TOPIC_BOARD = {
     '方程与不等式': 'SX-B02', '函数': 'SX-B02', '三角': 'SX-B04', '数列': 'SX-B03',
     '排列组合': 'SX-B09', '集合': 'SX-B01', '平面几何': 'SX-B05', '立体几何': 'SX-B05',
@@ -191,6 +203,17 @@
     '化学计量': 'HX-B01', '溶液': 'HX-B03', '反应速率': 'HX-B03', '反应原理': 'HX-B03',
     '电化学': 'HX-B04', '物质结构': 'HX-B02', '有机化学': 'HX-B05', '流体与压强': 'WL-B01'
   };
+  function fromLabFrame(source) {
+    var frames = document.querySelectorAll('.lab-embed-main iframe');
+    for (var i = 0; i < frames.length; i++) {
+      if (frames[i].contentWindow === source) return true;
+    }
+    return false;
+  }
+  function labOriginAllowed(origin) {
+    if (window.location.protocol === 'file:') return origin === 'null' || origin === window.location.origin;
+    return origin === window.location.origin;
+  }
   function fromToolFrame(source) {
     var frames = document.querySelectorAll(FRAME_SEL);
     for (var i = 0; i < frames.length; i++) {
@@ -205,6 +228,40 @@
       for (var i = 0; i < frames.length; i++) {
         if (frames[i].contentWindow === event.source) { syncToolFrame(frames[i]); break; }
       }
+      return;
+    }
+    if (data.type === 'wb-connect') {
+      if (!fromToolFrame(event.source)) return;
+      if (window.WB && window.WB.connect && typeof window.WB.connect.open === 'function') {
+        var subj = /^(WL|HX|SW|SX)$/.test(String(data.subject || '')) ? String(data.subject) : '';
+        window.WB.connect.open(subj ? { hash: '#/subject/' + subj } : undefined);
+      }
+      return;
+    }
+    if (data.type === 'wb-open-tool') {
+      if (!fromToolFrame(event.source)) return;
+      var toolId = String(data.id || '');
+      if (!/^[a-z0-9-]{1,40}$/i.test(toolId)) return;
+      var view = String(data.view || data.graphView || '').trim().toLowerCase();
+      if (typeof window.openTool === 'function') window.openTool(toolId, view ? { view: view } : undefined);
+      return;
+    }
+    if (data.type === 'wb-lab-evidence') {
+      if (!fromLabFrame(event.source) || !labOriginAllowed(event.origin)) return;
+      var e = data.event || {};
+      if (['lab_seen', 'lab_done'].indexOf(e.kind) < 0 || typeof e.id !== 'string' || !/^[a-zA-Z0-9._:-]{1,160}$/.test(e.id)) return;
+      if (e.kind === 'lab_done') {
+        var ev = e.value || {};
+        if (ev.simulation !== true || ev.masteryEligible !== false || ev.evidenceGrade !== 'B') return;
+      }
+      var store = window.WB && window.WB.LearningStore;
+      if (!store || typeof store.append !== 'function') return;
+      var exists = typeof store.readEvents === 'function' && store.readEvents().some(function (x) { return x.id === e.id; });
+      if (exists) return;
+      try {
+        store.append(e);
+        if (typeof window.toast === 'function') window.toast('已记录实验活动（B 类模拟，不计掌握）');
+      } catch (err) {}
       return;
     }
     if (data.type !== 'wb-open-board') return;

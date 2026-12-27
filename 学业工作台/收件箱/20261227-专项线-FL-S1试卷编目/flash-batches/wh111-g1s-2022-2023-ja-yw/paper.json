@@ -1,0 +1,232 @@
+{
+  "schema": "workbench/exam-catalog/v1",
+  "paperId": "wh111-g1s-2022-2023-ja-yw",
+  "title": "2022～2023学年度第一学期期末质量检测高一语文试卷（江岸区）",
+  "subjectCode": "YW",
+  "grade": "高一上",
+  "academicYear": "2022-2023",
+  "term": "第一学期",
+  "region": "武汉市江岸区",
+  "paperRole": "期末替代卷",
+  "source": {
+    "site": "武汉教育资源网（wh111.com）",
+    "pageUrl": "https://www.wh111.com/yuwen/jingxuanshiti/gaozhongyuwen/gaoyiyuwenqimo/2023-01-31/57919.html",
+    "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/语文/2022-2023_江岸区_语文_试题.pdf",
+    "sha256": "ad1265465ed3cad1c64f60c809e273218e591b27765de873d868da84e48d9b9b",
+    "bytes": 3293240,
+    "rightsNote": "本地个人学习编目；可下载≠可再发布，公开传播与再授权范围待核",
+    "files": [
+      {
+        "role": "questions",
+        "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/语文/2022-2023_江岸区_语文_试题.pdf",
+        "sha256": "ad1265465ed3cad1c64f60c809e273218e591b27765de873d868da84e48d9b9b",
+        "bytes": 3293240,
+        "pdfPages": 10
+      },
+      {
+        "role": "answers",
+        "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/语文/2022-2023_江岸区_语文_答案.pdf",
+        "sha256": "7c4a62d7f5cc4842a7d371664cf19def44a0151daa138871bf67f7a5afa2fc02",
+        "bytes": 347246,
+        "pdfPages": 4
+      }
+    ]
+  },
+  "exam": {
+    "date": null,
+    "dateStatus": "not_seen",
+    "durationMin": null,
+    "durationStatus": "not_seen",
+    "totalScore": 150,
+    "scoreBasis": "卷面未印总分与时长；按一、现代文阅读35＋二、古代诗文阅读35＋三、语言文字运用20＋四、写作60＝150"
+  },
+  "pages": {
+    "questionPages": [
+      1,
+      10
+    ],
+    "answerPages": [
+      11,
+      14
+    ],
+    "pageLabel": "试题页无统一页脚（扫描）；答案页「试卷第N页，共3页」",
+    "pageNumberBasis": "combined_index_two_files（试题PDF第1—10页记1—10，答案PDF第1—4页记11—14）",
+    "pdfTotal": 14
+  },
+  "structure": [
+    {
+      "section": "一（一）",
+      "kind": "single_choice",
+      "questionNos": [
+        1,
+        3
+      ],
+      "scoreEach": 3,
+      "subtotal": 9,
+      "basis": "卷面第1—3页（一）现代文阅读Ⅰ（本题共5小题，17分）"
+    },
+    {
+      "section": "一（一）",
+      "kind": "solution",
+      "questionNos": [
+        4,
+        5
+      ],
+      "subtotal": 8,
+      "scoreRule": "4题4分、5题4分",
+      "basis": "卷面第3页"
+    },
+    {
+      "section": "一（二）",
+      "kind": "single_choice",
+      "questionNos": [
+        6,
+        7
+      ],
+      "scoreEach": 3,
+      "subtotal": 6,
+      "basis": "卷面第5—6页（二）现代文阅读Ⅱ（本题共4小题，18分）"
+    },
+    {
+      "section": "一（二）",
+      "kind": "solution",
+      "questionNos": [
+        8,
+        9
+      ],
+      "scoreEach": 6,
+      "subtotal": 12,
+      "basis": "卷面第6页"
+    },
+    {
+      "section": "二（一）",
+      "kind": "single_choice",
+      "questionNos": [
+        10,
+        12
+      ],
+      "scoreEach": 3,
+      "subtotal": 9,
+      "basis": "卷面第7页（一）文言文阅读（本题共5小题，20分）"
+    },
+    {
+      "section": "二（一）",
+      "kind": "solution",
+      "questionNos": [
+        13,
+        13
+      ],
+      "subtotal": 8,
+      "basis": "卷面第7页（13题翻译8分）"
+    },
+    {
+      "section": "二（一）",
+      "kind": "solution",
+      "questionNos": [
+        14,
+        14
+      ],
+      "subtotal": 3,
+      "basis": "卷面第7页"
+    },
+    {
+      "section": "二（二）",
+      "kind": "single_choice",
+      "questionNos": [
+        15,
+        15
+      ],
+      "subtotal": 3,
+      "basis": "卷面第8页（二）古代诗歌阅读（本题共2小题，9分）"
+    },
+    {
+      "section": "二（二）",
+      "kind": "solution",
+      "questionNos": [
+        16,
+        16
+      ],
+      "subtotal": 6,
+      "basis": "卷面第8页"
+    },
+    {
+      "section": "二（三）",
+      "kind": "fill_blank",
+      "questionNos": [
+        17,
+        17
+      ],
+      "subtotal": 6,
+      "basis": "卷面第8页（三）名篇名句默写（本题共1小题，6分）"
+    },
+    {
+      "section": "三（一）",
+      "kind": "fill_blank",
+      "questionNos": [
+        18,
+        18
+      ],
+      "subtotal": 3,
+      "basis": "卷面第9页（一）语言文字运用Ⅰ（本题共3小题，10分）"
+    },
+    {
+      "section": "三（一）",
+      "kind": "single_choice",
+      "questionNos": [
+        19,
+        19
+      ],
+      "subtotal": 3,
+      "basis": "卷面第9页"
+    },
+    {
+      "section": "三（一）",
+      "kind": "solution",
+      "questionNos": [
+        20,
+        20
+      ],
+      "subtotal": 4,
+      "basis": "卷面第9页"
+    },
+    {
+      "section": "三（二）",
+      "kind": "solution",
+      "questionNos": [
+        21,
+        21
+      ],
+      "subtotal": 4,
+      "basis": "卷面第10页（二）语言文字运用Ⅱ（本题共2小题，10分）"
+    },
+    {
+      "section": "三（二）",
+      "kind": "fill_blank",
+      "questionNos": [
+        22,
+        22
+      ],
+      "subtotal": 6,
+      "basis": "卷面第10页"
+    },
+    {
+      "section": "四",
+      "kind": "solution",
+      "questionNos": [
+        23,
+        23
+      ],
+      "subtotal": 60,
+      "basis": "卷面第10页（四、写作 60分）"
+    }
+  ],
+  "expectedItemCount": 23,
+  "catalog": {
+    "method": "local_render_visual_catalog_v1",
+    "contentState": "raw",
+    "catalogStatus": "visual_indexed",
+    "independentReview": false,
+    "activeEligible": false,
+    "notes": "试题 10 页为扫描页（文本层 0 字符），本机 PyMuPDF 125dpi 渲染后逐页视觉核对结构与分值；答案 4 页有可用文字层（学科网解析），答案值取自文本层；未做 OCR、未联网。"
+  }
+}

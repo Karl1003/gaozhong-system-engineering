@@ -1,0 +1,82 @@
+{
+  "paperId": "wh111-g1s-2022-2023-ja-yw",
+  "title": "2022～2023学年度第一学期期末质量检测高一语文试卷（江岸区）",
+  "subjectCode": "YW",
+  "academicYear": "2022-2023",
+  "region": "武汉市江岸区",
+  "source": {
+    "site": "武汉教育资源网（wh111.com）",
+    "pageUrl": "https://www.wh111.com/yuwen/jingxuanshiti/gaozhongyuwen/gaoyiyuwenqimo/2023-01-31/57919.html",
+    "rightsNote": "本地个人学习编目；可下载≠可再发布，公开传播与再授权范围待核",
+    "files": [
+      {"role": "questions", "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/语文/2022-2023_江岸区_语文_试题.pdf"},
+      {"role": "answers", "relativePath": "数据收集/题库与真题/题库/真题卷库/期末-2026-高一上/语文/2022-2023_江岸区_语文_答案.pdf"}
+    ]
+  },
+  "exam": {
+    "date": null,
+    "dateStatus": "not_seen",
+    "durationMin": null,
+    "durationStatus": "not_seen",
+    "totalScore": 150,
+    "scoreBasis": "卷面未印总分与时长；按一、现代文阅读35＋二、古代诗文阅读35＋三、语言文字运用20＋四、写作60＝150"
+  },
+  "pages": {
+    "questionPages": [1, 10],
+    "answerPages": [11, 14],
+    "pageLabel": "试题页无统一页脚（扫描）；答案页「试卷第N页，共3页」",
+    "pageNumberBasis": "combined_index_two_files（试题PDF第1—10页记1—10，答案PDF第1—4页记11—14）"
+  },
+  "structure": [
+    {"section": "一（一）", "kind": "single_choice", "questionNos": [1, 3], "scoreEach": 3, "subtotal": 9, "basis": "卷面第1—3页（一）现代文阅读Ⅰ（本题共5小题，17分）"},
+    {"section": "一（一）", "kind": "solution", "questionNos": [4, 5], "subtotal": 8, "scoreRule": "4题4分、5题4分", "basis": "卷面第3页"},
+    {"section": "一（二）", "kind": "single_choice", "questionNos": [6, 7], "scoreEach": 3, "subtotal": 6, "basis": "卷面第5—6页（二）现代文阅读Ⅱ（本题共4小题，18分）"},
+    {"section": "一（二）", "kind": "solution", "questionNos": [8, 9], "scoreEach": 6, "subtotal": 12, "basis": "卷面第6页"},
+    {"section": "二（一）", "kind": "single_choice", "questionNos": [10, 12], "scoreEach": 3, "subtotal": 9, "basis": "卷面第7页（一）文言文阅读（本题共5小题，20分）"},
+    {"section": "二（一）", "kind": "solution", "questionNos": [13, 13], "subtotal": 8, "basis": "卷面第7页（13题翻译8分）"},
+    {"section": "二（一）", "kind": "solution", "questionNos": [14, 14], "subtotal": 3, "basis": "卷面第7页"},
+    {"section": "二（二）", "kind": "single_choice", "questionNos": [15, 15], "subtotal": 3, "basis": "卷面第8页（二）古代诗歌阅读（本题共2小题，9分）"},
+    {"section": "二（二）", "kind": "solution", "questionNos": [16, 16], "subtotal": 6, "basis": "卷面第8页"},
+    {"section": "二（三）", "kind": "fill_blank", "questionNos": [17, 17], "subtotal": 6, "basis": "卷面第8页（三）名篇名句默写（本题共1小题，6分）"},
+    {"section": "三（一）", "kind": "fill_blank", "questionNos": [18, 18], "subtotal": 3, "basis": "卷面第9页（一）语言文字运用Ⅰ（本题共3小题，10分）"},
+    {"section": "三（一）", "kind": "single_choice", "questionNos": [19, 19], "subtotal": 3, "basis": "卷面第9页"},
+    {"section": "三（一）", "kind": "solution", "questionNos": [20, 20], "subtotal": 4, "basis": "卷面第9页"},
+    {"section": "三（二）", "kind": "solution", "questionNos": [21, 21], "subtotal": 4, "basis": "卷面第10页（二）语言文字运用Ⅱ（本题共2小题，10分）"},
+    {"section": "三（二）", "kind": "fill_blank", "questionNos": [22, 22], "subtotal": 6, "basis": "卷面第10页"},
+    {"section": "四", "kind": "solution", "questionNos": [23, 23], "subtotal": 60, "basis": "卷面第10页（四、写作 60分）"}
+  ],
+  "method": "local_render_visual_catalog_v1",
+  "catalogStatus": "visual_indexed",
+  "catalogNotes": "试题 10 页为扫描页（文本层 0 字符），本机 PyMuPDF 125dpi 渲染后逐页视觉核对结构与分值；答案 4 页有可用文字层（学科网解析），答案值取自文本层；未做 OCR、未联网。",
+  "textLayerPages": [11, 12, 13, 14],
+  "localRenderedPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  "issues": [
+    {"code": "duration_not_printed", "pdfPage": 1, "questionNo": null, "detail": "卷面未印满分与考试用时字样，时长记 null＋not_seen，总分由四段分值相加得 150", "severity": "low"},
+    {"code": "subjective_answer_from_analysis", "pdfPage": 11, "questionNo": null, "detail": "答案为学科网解析版答案，主观题保留分点与评分说明；选择题答案含括号内解析要点", "severity": "low"}
+  ],
+  "items": [
+    {"questionNo": 1, "pdfPage": 2, "kind": "single_choice", "score": 3, "locator": "一（一）/1", "topicTags": ["筛选整合信息", "文学趣味"], "answer": {"value": "D", "pdfPage": 11, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 2, "pdfPage": 3, "kind": "single_choice", "score": 3, "locator": "一（一）/2", "topicTags": ["根据文本推断", "论证分析"], "answer": {"value": "B", "pdfPage": 11, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 3, "pdfPage": 3, "kind": "single_choice", "score": 3, "locator": "一（一）/3", "topicTags": ["论点与论据", "论证方法"], "answer": {"value": "C", "pdfPage": 11, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 4, "pdfPage": 3, "kind": "solution", "score": 4, "locator": "一（一）/4", "subparts": ["①", "②", "③", "④"], "topicTags": ["行文思路", "论证结构"], "answer": {"value": "作者开篇引出文学领域中趣味的概念并说明趣味的重要性（1分），然后指出不仅是欣赏，在创作领域中纯正的趣味也同样被需要（1分），最后说明人在创作和欣赏时的趣味由性情、身世经历和传统习尚三个因素决定（1分），指出纯正的可凭的趣味是学问修养的结果（1分）。", "pdfPage": 11, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 5, "pdfPage": 3, "kind": "solution", "score": 4, "locator": "一（一）/5", "subparts": ["①", "②", "③"], "topicTags": ["归纳概括", "文学修养"], "answer": {"value": "①涉猎不同流派的文学作品，提升自己的文学修养；②根据固有的性情加以磨砺陶冶，接受多方面的传统习尚，扩充身世经历加以细心的体验；③脱离低级趣味，超越原始的好奇心，去探寻文学家对于人生世相的洞悉和观照，以及他们表达这种洞悉和观照的艺术技巧。（答出一点2分，两点4分）", "pdfPage": 11, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 6, "pdfPage": 5, "kind": "single_choice", "score": 3, "locator": "一（二）/6", "topicTags": ["小说内容理解", "分析鉴赏"], "answer": {"value": "C", "pdfPage": 11, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 7, "pdfPage": 6, "kind": "single_choice", "score": 3, "locator": "一（二）/7", "topicTags": ["小说主题", "分析鉴赏"], "answer": {"value": "C", "pdfPage": 11, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 8, "pdfPage": 6, "kind": "solution", "score": 6, "locator": "一（二）/8", "subparts": ["①", "②", "③"], "topicTags": ["词语含义", "语境分析"], "answer": {"value": "①“演双簧”本意是一种互相配合演出的曲艺形式，一人表演动作，一人藏在身后说或唱（或：比喻由一方出面，另一方在幕后操纵）。②文本语境中，秉义主持改造拆迁的工作，秉昆配合搬家迁户口；有人嘲讽秉义秉昆兄弟俩事先“串通合谋”，认为这是逢场作戏，演给群众看，希望群众纷纷效仿搬迁。③表明部分群众对搬迁希望新区一事并不信任，仍然心存疑虑，暗示改造城市面貌与改善民生的工作面临层层阻力与重重困难。（每点2分）", "pdfPage": 11, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 9, "pdfPage": 6, "kind": "solution", "score": 6, "locator": "一（二）/9", "subparts": ["①", "②", "③"], "topicTags": ["主题概括", "人物情感"], "answer": {"value": "①家人之间的亲情：周秉义从北京调回来，冬梅忍不住打听他调任回来的原因以及想干的实事，但能够充分理解和尊重丈夫的选择；秉昆一家人全力支持哥哥的工作，带头搬迁到希望新区并把户口落在那儿。②朋友之间的友情：当上副市长的周秉义回到军工厂家属区，看望并关怀曾经的同事常宇怀的遗孀，百感交集中情不自禁地流泪。③周秉义对群众的乡情（温情）：他心系乡亲，勤政为民，深知老百姓的疾苦，下定决心大刀阔斧改造棚户区，动员光字片的住户陆续搬迁。（每点2分）", "pdfPage": 11, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 10, "pdfPage": 7, "kind": "single_choice", "score": 3, "locator": "二（一）/10", "topicTags": ["文言断句"], "answer": {"value": "A", "pdfPage": 11, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 11, "pdfPage": 7, "kind": "single_choice", "score": 3, "locator": "二（一）/11", "topicTags": ["文化常识", "文言实词"], "answer": {"value": "C", "pdfPage": 11, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 12, "pdfPage": 7, "kind": "single_choice", "score": 3, "locator": "二（一）/12", "topicTags": ["内容概述", "筛选整合信息"], "answer": {"value": "D", "pdfPage": 11, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 13, "pdfPage": 7, "kind": "solution", "score": 8, "locator": "二（一）/13", "subparts": ["(1)", "(2)"], "topicTags": ["文言翻译"], "answer": {"value": {"(1)": "如果种下的时间短，树根还没有稳固，即使用肥土去陪护它，用春天般的阳光去温暖它，但只要有一个人去摇动它，就一定会导致枯萎。（句意2分，“虽”“致”各1分）", "(2)": "人民把国君当作性命，所以国君可爱。国君一旦丧失道义，人民就会背叛他，所以百姓可畏。（句意2分，“道”“叛”各1分）"}, "pdfPage": 11, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 14, "pdfPage": 7, "kind": "solution", "score": 3, "locator": "二（一）/14", "subparts": ["①—⑦"], "topicTags": ["概括要点", "治国常法"], "answer": {"value": "①以国家和人民的利益为重；②选拔贤能，奖罚分明；③从谏如流，闻过则改；④做善事果决，发布命令有诚信；⑤保养精神性情，减少游猎活动；⑥戒奢节俭，节省土木开支；⑦保持国内安定，做好军备。（答对任意三点即可）", "pdfPage": 11, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 15, "pdfPage": 8, "kind": "single_choice", "score": 3, "locator": "二（二）/15", "topicTags": ["诗歌鉴赏", "抒情手法"], "answer": {"value": "A", "pdfPage": 12, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 16, "pdfPage": 8, "kind": "solution", "score": 6, "locator": "二（二）/16", "subparts": ["手法", "情感"], "topicTags": ["用典", "诗歌比较", "思想情感"], "answer": {"value": "表现手法：用典。王诗尾联“燕然未勒”引用窦宪的典故，曹诗“周公吐哺”引用周公的典故，以周公自比。（2分）思想情感：王诗“燕然未勒胡雏在”表达外敌犹在、功业未就的不甘与忧愤，“不信吾无万古名”表现杀敌报国、建功立业的自信与豪情；曹诗“周公吐哺，天下归心”表明曹操会热切殷勤地接待贤才，表达为实现政治理想而求贤若渴的急切心情。（4分）", "pdfPage": 12, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 17, "pdfPage": 8, "kind": "fill_blank", "score": 6, "locator": "二（三）/17", "subparts": ["(1)", "(2)", "(3)"], "topicTags": ["名篇名句默写"], "answer": {"value": {"(1)": "譬如朝露　去日苦多", "(2)": "东船西舫悄无言　唯见江心秋月白", "(3)": "知不可乎骤得　托遗响于悲风"}, "pdfPage": 12, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 18, "pdfPage": 9, "kind": "fill_blank", "score": 3, "locator": "三（一）/18", "subparts": ["①", "②", "③"], "topicTags": ["成语使用", "语言运用"], "answer": {"value": {"①": "如饥似渴", "②": "如痴如醉", "③": "姹紫嫣红"}, "pdfPage": 13, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 19, "pdfPage": 9, "kind": "single_choice", "score": 3, "locator": "三（一）/19", "topicTags": ["语病辨析", "语序"], "answer": {"value": "A", "pdfPage": 13, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 20, "pdfPage": 9, "kind": "solution", "score": 4, "locator": "三（一）/20", "topicTags": ["比喻", "表达效果"], "answer": {"value": "比喻的本体为“对知识的求知欲和消化力”，喻体为“大旱的土地遇到时雨”。通过比喻，让抽象的现象得以具象化，通过人们常见的景象让人们对当时人们“对知识的求知欲和消化力”的旺盛有了更充分的了解。（4分）", "pdfPage": 13, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 21, "pdfPage": 10, "kind": "solution", "score": 4, "locator": "三（二）/21", "topicTags": ["人称作用", "第二人称"], "answer": {"value": "第二人称意在将读者拉入作者设置的哲思氛围中深入思考，拉近读者与作者思维之间的距离。（4分）", "pdfPage": 13, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 22, "pdfPage": 10, "kind": "fill_blank", "score": 6, "locator": "三（二）/22", "subparts": ["①", "②"], "topicTags": ["语句补写", "语意连贯"], "answer": {"value": {"①": "但世间并无全面价值的美", "②": "而是眼界的问题"}, "pdfPage": 13, "basis": "embedded_reference", "independentReview": false}},
+    {"questionNo": 23, "pdfPage": 10, "kind": "solution", "score": 60, "locator": "四/23", "subparts": ["写作"], "topicTags": ["材料作文", "评分标准"], "answer": {"value": "写作（60分）。答案页只写「参见2022年高考湖北省作文评分标准」，未给写作提示与范文；按高考作文评分标准评分，不代写范文。", "pdfPage": 13, "basis": "embedded_reference", "independentReview": false}, "issues": [{"code": "writing_prompt_absent", "pdfPage": 13, "detail": "答案页未给写作提示，只指评分标准", "severity": "low"}]}
+  ]
+}

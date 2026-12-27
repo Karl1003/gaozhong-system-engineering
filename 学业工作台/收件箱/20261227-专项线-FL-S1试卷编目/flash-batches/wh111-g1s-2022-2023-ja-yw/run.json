@@ -1,0 +1,70 @@
+{
+  "schema": "workbench/exam-catalog-run/v1",
+  "runId": "fls1-wh111-g1s-2022-2023-ja-yw-20261227T054449Z",
+  "paperId": "wh111-g1s-2022-2023-ja-yw",
+  "operator": "专项线（商汤小浣熊）",
+  "startedAt": "",
+  "finishedAt": "2026-12-27T05:44:49+00:00",
+  "status": "success",
+  "pdfCount": 2,
+  "pageCount": 14,
+  "itemCount": 23,
+  "scoreTotal": 150,
+  "textLayerPages": [
+    11,
+    12,
+    13,
+    14
+  ],
+  "localRenderedPages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "ocrEngine": null,
+  "ocrVersion": null,
+  "validationStatus": "PASS",
+  "validationErrors": [],
+  "sourceOnlyAnswerCount": 23,
+  "independentlyReviewedCount": 0,
+  "crossPageItems": 0,
+  "figureItems": 0,
+  "handwritingPages": [],
+  "unclearPages": [],
+  "issues": [
+    {
+      "code": "duration_not_printed",
+      "pdfPage": 1,
+      "questionNo": null,
+      "detail": "卷面未印满分与考试用时字样，时长记 null＋not_seen，总分由四段分值相加得 150",
+      "severity": "low"
+    },
+    {
+      "code": "subjective_answer_from_analysis",
+      "pdfPage": 11,
+      "questionNo": null,
+      "detail": "答案为学科网解析版答案，主观题保留分点与评分说明；选择题答案含括号内解析要点",
+      "severity": "low"
+    },
+    {
+      "code": "writing_prompt_absent",
+      "pdfPage": 13,
+      "detail": "答案页未给写作提示，只指评分标准",
+      "severity": "low",
+      "questionNo": 23,
+      "itemId": "wh111-g1s-2022-2023-ja-yw-q23"
+    }
+  ],
+  "elapsedSec": null,
+  "blocker": null,
+  "samplePath": "flash-batches/wh111-g1s-2022-2023-ja-yw/paper.json",
+  "nextAction": "hold",
+  "validationNote": "全部检查通过"
+}

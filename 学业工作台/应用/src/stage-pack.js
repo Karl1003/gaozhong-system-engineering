@@ -142,97 +142,55 @@
     return Math.round((target.getTime() - from.getTime()) / 86400000);
   }
 
-  function taskOf(slice, item, reasonCode, title) {
-    if (!item) return null;
-    return {
-      taskId: item.id,
-      unitId: slice.unitId,
-      kind: item.kind || 'learn',
-      title: title || item.title || item.id,
-      shortTitle: item.shortTitle || item.title || item.id,
-      minutes: num(item.minutes, 5),
-      reasonCode: reasonCode,
-      reasonLabel: REASON_LABEL[reasonCode] || reasonCode,
-      href: slice.href || ''
-    };
-  }
-
   function plan(pack, opts) {
     if (!pack || !pack.slice) return null;
+    if (!WB.ScheduleEngine || typeof WB.ScheduleEngine.todayPlan !== 'function') return null;
     opts = opts || {};
     var slice = pack.slice;
     var rule = pack.passLine && pack.passLine.section ? pack.passLine.section : null;
     var stats = evidenceStats(opts.events || [], slice.unitId);
     var judgement = judge(stats, rule);
-    var rawCap = opts.minutes != null ? opts.minutes : (pack.budget && pack.budget.defaultMin);
-    var cap = Math.round(clamp(rawCap, 5, 120));
-    var energy = ['low', 'mid', 'high'].indexOf(opts.energy) >= 0 ? opts.energy : 'mid';
-    var limit = (energy === 'low' || cap < 25) ? 1 : 2;
-    var items = [];
-    var deferred = [];
-    var candidates = [];
-    var minLoop = slice.minLoop || {
-      id: slice.unitId + '-min',
-      title: '最小闭环：看 1 道例题，合书说出 1 条规则',
-      shortTitle: '5 分钟最小闭环',
-      kind: 'min-loop',
-      minutes: 5
+    var mastery = {};
+    mastery[slice.unitId] = {
+      state: judgement.state,
+      reasonCode: judgement.reasonCode,
+      detail: judgement.detail,
+      stats: stats,
+      rule: judgement.rule
     };
-    var baseItems = Array.isArray(slice.items) ? slice.items : [];
-
-    function defer(list) {
-      list.forEach(function (it) {
-        if (!it) return;
-        deferred.push({
-          taskId: it.taskId,
-          title: it.title,
-          minutes: it.minutes,
-          reason: 'CAPACITY'
-        });
-      });
-    }
-
+    var review = { due: [], errors: [] };
     if (judgement.state === '会' && slice.review) {
-      var reviewItem = taskOf(slice, slice.review, 'R1_DUE_REVIEW');
-      reviewItem.minutes = Math.min(reviewItem.minutes, cap);
-      items.push(reviewItem);
-    } else if (energy === 'low' || cap <= 5) {
-      var minItem = taskOf(slice, minLoop, 'R5_MIN_LOOP');
-      minItem.minutes = Math.min(minItem.minutes, cap);
-      items.push(minItem);
-      baseItems.forEach(function (it) {
-        candidates.push(taskOf(slice, it, judgement.state === '要回炉' && it === baseItems[0] ? 'R2_RELEARN' : 'R3_NEXT_STEP'));
+      review.due.push({
+        unitId: slice.unitId,
+        taskId: slice.review.id,
+        title: slice.review.title,
+        shortTitle: slice.review.shortTitle,
+        kind: slice.review.kind || 'review',
+        minutes: slice.review.minutes,
+        href: slice.review.href || slice.href || ''
       });
-      defer(candidates);
-    } else {
-      if (baseItems[0]) {
-        var firstTitle = judgement.state === '要回炉' ? '回炉：' + baseItems[0].title : baseItems[0].title;
-        candidates.push(taskOf(slice, baseItems[0], judgement.state === '要回炉' ? 'R2_RELEARN' : 'R3_NEXT_STEP', firstTitle));
-      }
-      if (baseItems[1]) candidates.push(taskOf(slice, baseItems[1], 'R3_NEXT_STEP'));
-      var used = 0;
-      candidates.forEach(function (it) {
-        if (!it) return;
-        if (items.length < limit && used + it.minutes <= cap) {
-          items.push(it);
-          used += it.minutes;
-        } else {
-          deferred.push({ taskId: it.taskId, title: it.title, minutes: it.minutes, reason: 'CAPACITY' });
-        }
-      });
-      if (!items.length) {
-        var fallback = taskOf(slice, minLoop, 'R5_MIN_LOOP');
-        fallback.minutes = Math.min(fallback.minutes, cap);
-        items.push(fallback);
-        defer(candidates);
-      }
     }
-
+    if (opts.review && Array.isArray(opts.review.due)) review.due = review.due.concat(opts.review.due);
+    if (opts.review && Array.isArray(opts.review.errors)) review.errors = review.errors.concat(opts.review.errors);
+    var eng = WB.ScheduleEngine.todayPlan({
+      stage: { id: pack.id || '', version: pack.version || '', currentUnitId: slice.unitId, units: [slice] },
+      mastery: mastery,
+      review: review,
+      capacity: {
+        minutes: opts.minutes != null ? opts.minutes : (pack.budget && pack.budget.defaultMin),
+        energy: opts.energy
+      },
+      today: opts.today || ''
+    });
+    if (!eng) return null;
     var exam = pack.window || {};
     return {
       packId: pack.id || '',
       packVersion: pack.version || '',
+      engineSchema: eng.engineSchema,
+      engineVersion: eng.engineVersion,
       unitId: slice.unitId || '',
+      focusUnitId: eng.focusUnitId || slice.unitId || '',
       subjectCode: slice.subjectCode || '',
       subjectName: slice.subjectName || slice.subjectCode || '',
       sliceTitle: slice.title || '',
@@ -247,9 +205,9 @@
       },
       examDays: opts.today ? daysUntil(exam.examDate, opts.today) : null,
       today: opts.today || '',
-      capacityMin: cap,
-      energy: energy,
-      itemLimit: limit,
+      capacityMin: eng.capacityMin,
+      energy: eng.energy,
+      itemLimit: eng.itemLimit,
       judgement: judgement,
       passLine: {
         unitId: rule && rule.unitId || slice.unitId || '',
@@ -259,8 +217,9 @@
         levels: rule && Array.isArray(rule.levels) ? rule.levels.slice() : ['会', '不会', '要回炉'],
         objectiveOnly: true
       },
-      items: items,
-      deferred: deferred
+      items: eng.items,
+      deferred: eng.deferred,
+      reasonSummary: eng.reasonSummary
     };
   }
 
@@ -291,7 +250,8 @@
       events: events,
       minutes: minutes,
       energy: energy,
-      today: opts.today || ''
+      today: opts.today || '',
+      review: opts.review
     });
   }
 

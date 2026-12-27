@@ -130,20 +130,20 @@
       return (i + 1) + '. [' + it.reasonCode + '] ' + it.title + '（' + it.minutes + ' 分钟）';
     }).join('；');
     var daysTxt = p.examDays == null ? '' : (p.examDays > 0 ? ('离估算考试日还有 ' + p.examDays + ' 天') : (p.examDays === 0 ? '今天就是估算考试日' : '估算考试日已过 ' + Math.abs(p.examDays) + ' 天'));
-    var meta = '容量 ' + p.capacityMin + ' 分钟 · 精力 ' + energyLabel + (daysTxt ? ' · ' + daysTxt : '') +
+    var meta = '调度引擎 v1 · 容量 ' + p.capacityMin + ' 分钟 · 精力 ' + energyLabel + (daysTxt ? ' · ' + daysTxt : '') +
       '（' + p.exam.date + ' · ' + (p.exam.note || '估算') + '）｜这一节：' + p.range +
       '｜过关线：' + p.passLine.text + '｜今日 ' + p.items.length + ' 件：' + itemsTxt +
-      (p.deferred && p.deferred.length ? '｜顺延 ' + p.deferred.length + ' 件（不记失败）' : '');
+      (p.deferred && p.deferred.length ? '｜顺延 ' + p.deferred.length + ' 件（不记失败、不改掌握）' : '');
     var title = p.subjectName + ' ' + p.sliceTitle + ' · 今天 ' + p.items.length + ' 件';
     var acts = p.items.map(function (it, i) {
-      return '<button class="btn' + (i === 0 ? ' lp-go' : ' ghost') + '" data-action="ls-start-sec" data-sec="' + e(p.unitId) + '" data-stage-item="' + e(it.taskId) + '" data-stage-code="' + e(it.reasonCode) + '">' +
+      return '<button class="btn' + (i === 0 ? ' lp-go' : ' ghost') + '" data-action="ls-start-sec" data-sec="' + e(it.unitId || p.unitId) + '" data-stage-item="' + e(it.taskId) + '" data-stage-code="' + e(it.reasonCode) + '" data-stage-engine="' + e(p.engineSchema || '') + '">' +
         (i === 0 ? '开始：' : '第 ' + (i + 1) + ' 件：') + e(it.shortTitle || it.title) + ' →</button>';
     }).join('');
     acts += '<span class="pill ' + (j.state === '会' ? 'teal' : (j.state === '要回炉' ? 'amber' : 'blue')) + '" data-stage-judge="' + e(j.state) + '" data-stage-reason="' + e(j.reasonCode) + '" data-stage-detail="' + e(j.detail) + '">判定：' + e(j.state) + '（自评不计）</span>';
     return slideHtml({
       esc: e,
       tone: j.state === '会' ? 'teal' : (j.state === '要回炉' ? 'amber' : 'blue'),
-      pill: '阶段包 · WP-0',
+      pill: '阶段包 · 调度引擎 v1',
       kicker: '高一上期末 · 当前判定：' + j.state + ' · ' + (j.detail || ''),
       title: title,
       meta: meta,

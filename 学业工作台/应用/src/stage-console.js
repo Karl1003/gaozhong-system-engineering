@@ -292,8 +292,8 @@
         '</div>';
     }).join('') : '<div class="pg-console-empty">今天没有排进来的任务，切到 5 分钟或刷新容量。</div>';
     var deferHtml = m.deferred.length ? '<p class="pg-console-deferred">容量顺延：' + m.deferred.map(function (d) { return esc(d.title) + '（' + esc(d.minutes) + ' 分钟）'; }).join(' · ') + '</p>' : '';
-    return '<div class="pg-console-panelhead"><b>今日执行 · 阶段包调度</b><span class="pg-console-note">' + esc(m.capacityMin) + ' 分钟 · ' + esc(m.energyLabel) + '</span></div>' +
-      '<div class="pg-console-today" data-stage-judge="' + esc(j.state) + '" data-stage-reason="' + esc(j.reasonCode) + '">' +
+    return '<div class="pg-console-panelhead"><b>今日执行 · 调度引擎 v1</b><span class="pg-console-note">' + esc(m.capacityMin) + ' 分钟 · ' + esc(m.energyLabel) + '</span></div>' +
+      '<div class="pg-console-today" data-stage-judge="' + esc(j.state) + '" data-stage-reason="' + esc(j.reasonCode) + '" data-stage-engine="' + esc(p.engineSchema || 'workbench/schedule-engine/v1') + '">' +
       '<div class="pg-console-todaymeta"><span class="pill ' + pillCls + '">判定 · ' + esc(j.state) + '</span><span>' + esc(j.detail) + '</span></div>' +
       '<p class="pg-console-passline">过关线：' + esc(m.passLine.text || '阶段包未写过关线') + '</p>' +
       '<div class="pg-console-items">' + itemsHtml + '</div>' + deferHtml +

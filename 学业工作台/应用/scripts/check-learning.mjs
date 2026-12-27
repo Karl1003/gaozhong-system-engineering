@@ -359,17 +359,20 @@ ok('行为夹具：metrics 在 self 场景下不显示答对/回炉虚高', d02.
 /* ---------- 阶段包最小切片（WP-0）：纯函数判定、容量调度与单一源读取 ---------- */
 const spChecks = { ok: false, detail: '', error: '' };
 try {
-  const spFiles = ['data/stage-pack.js', 'src/stage-pack.js'];
+  const spFiles = ['data/stage-pack.js', 'src/schedule-engine.js', 'src/stage-pack.js'];
   const spMissing = spFiles.filter((p) => !fs.existsSync(path.join(APP, p)));
   const spHtml = read('index.html');
   const spTodayPos = spHtml.indexOf('src/today-start.js');
-  const spOrderOk = spHtml.indexOf('data/stage-pack.js') > 0 && spHtml.indexOf('src/stage-pack.js') > 0 &&
-    spHtml.indexOf('data/stage-pack.js') < spTodayPos && spHtml.indexOf('src/stage-pack.js') < spTodayPos;
+  const spEnginePos = spHtml.indexOf('src/schedule-engine.js');
+  const spStagePos = spHtml.indexOf('src/stage-pack.js');
+  const spOrderOk = spHtml.indexOf('data/stage-pack.js') > 0 && spStagePos > 0 && spEnginePos > 0 &&
+    spHtml.indexOf('data/stage-pack.js') < spEnginePos && spEnginePos < spStagePos && spStagePos < spTodayPos;
   const feSrc = read('src/final-exam.js');
   const tsSrc = read('src/today-start.js');
   const spBox = fixtureBox();
   spBox.WB = {};
   fixtureRun(spBox, 'data/stage-pack.js');
+  fixtureRun(spBox, 'src/schedule-engine.js');
   fixtureRun(spBox, 'src/stage-pack.js');
   const SP = spBox.WB.StagePack;
   const PACK = spBox.WB_STAGE_PACK;
@@ -423,7 +426,7 @@ ok('阶段包最小切片：单一源、纯函数判定与容量调度（WP-0）
 /* ---------- 阶段作战台英雄位（WP-2）：阶段包三支进度 + 定位 + 五视角渲染 ---------- */
 const scChecks = { ok: false, detail: '', error: '' };
 try {
-  const scFiles = ['data/stage-pack.js', 'src/stage-console.js', 'src/modules/progress.js', 'src/learning-store.js', 'src/actions.js', 'styles/module-progress.css', 'index.html'];
+  const scFiles = ['data/stage-pack.js', 'src/schedule-engine.js', 'src/stage-pack.js', 'src/stage-console.js', 'src/modules/progress.js', 'src/learning-store.js', 'src/actions.js', 'styles/module-progress.css', 'index.html'];
   const scMissing = scFiles.filter((p) => !fs.existsSync(path.join(APP, p)));
   const scHtml = read('index.html');
   const scPos = scHtml.indexOf('src/stage-console.js');
@@ -436,6 +439,7 @@ try {
   scBox.WB = {};
   fixtureRun(scBox, 'data/final-exam.js');
   fixtureRun(scBox, 'data/stage-pack.js');
+  fixtureRun(scBox, 'src/schedule-engine.js');
   fixtureRun(scBox, 'src/stage-pack.js');
   fixtureRun(scBox, 'src/stage-console.js');
   const SC = scBox.WB.StageConsole;
@@ -486,6 +490,78 @@ try {
   scChecks.detail = JSON.stringify({ checks: chk, baseline: m25.baseline, branches: m25.branches.map((b) => b.total), items: m25.items.map((x) => x.reasonCode) });
 } catch (e) { scChecks.error = (e && e.message) || String(e); }
 ok('阶段作战台英雄位：阶段包三支进度 + 五视角渲染 + 偏好持久（WP-2）', scChecks.ok, scChecks.error || scChecks.detail);
+
+/* ---------- 调度引擎 v1（WP-3）：Stage + Mastery + Review + Capacity → todayPlan ---------- */
+const seChecks = { ok: false, detail: '', error: '' };
+try {
+  const seFiles = ['src/schedule-engine.js', 'src/stage-pack.js', 'src/today-start.js', 'src/stage-console.js', 'index.html'];
+  const seMissing = seFiles.filter((p) => !fs.existsSync(path.join(APP, p)));
+  const enBox = fixtureBox();
+  enBox.WB = {};
+  fixtureRun(enBox, 'src/schedule-engine.js');
+  const SE = enBox.WB.ScheduleEngine;
+  const stage2 = {
+    id: 'g2-test', version: 'test', currentUnitId: 'U1',
+    units: [
+      {
+        unitId: 'U1', subjectCode: 'SX', subjectName: '数学', title: '4.4 对数函数', href: '#lesson/U1',
+        items: [
+          { id: 'U1-read', title: '读课本', shortTitle: '读', kind: 'learn', minutes: 10 },
+          { id: 'U1-drill', title: '基础题', shortTitle: '练', kind: 'practice', minutes: 15 }
+        ],
+        review: { id: 'U1-review', title: '复测', shortTitle: '复测', kind: 'review', minutes: 5 },
+        minLoop: { id: 'U1-min', title: '最小闭环', shortTitle: '5 分钟', kind: 'min-loop', minutes: 5 }
+      },
+      {
+        unitId: 'U2', subjectCode: 'SX', subjectName: '数学', title: '4.5 函数应用', href: '#lesson/U2',
+        items: [{ id: 'U2-read', title: '读 4.5 课本', shortTitle: '读 4.5', kind: 'learn', minutes: 10 }]
+      }
+    ]
+  };
+  const reviewDue = { due: [{ unitId: 'U1', taskId: 'U1-review', title: '复测：2 道基础题', shortTitle: '到期复测', kind: 'review', minutes: 15 }], errors: [] };
+  const masteryU1Not = { U1: { state: '不会', reasonCode: 'EVIDENCE_MISSING', detail: '无客观作答' } };
+  const before = JSON.stringify({ stage2, masteryU1Not, reviewDue });
+  const cap15 = SE.todayPlan({ stage: stage2, mastery: masteryU1Not, review: reviewDue, capacity: { minutes: 15, energy: 'mid' }, today: '2026-12-27' });
+  const cap15b = SE.todayPlan({ stage: stage2, mastery: masteryU1Not, review: reviewDue, capacity: { minutes: 15, energy: 'mid' }, today: '2026-12-27' });
+  const cap25 = SE.todayPlan({ stage: stage2, mastery: masteryU1Not, review: reviewDue, capacity: { minutes: 25, energy: 'mid' }, today: '2026-12-27' });
+  const errPlan = SE.todayPlan({ stage: stage2, mastery: masteryU1Not, review: { due: [], errors: [{ unitId: 'U1', questionId: 'q1' }] }, capacity: { minutes: 25, energy: 'mid' }, today: '2026-12-27' });
+  const nextPlan = SE.todayPlan({ stage: stage2, mastery: { U1: { state: '会' }, U2: { state: '不会' } }, review: { due: [], errors: [] }, capacity: { minutes: 25, energy: 'mid' }, today: '2026-12-27' });
+  const lowNoR1 = SE.todayPlan({ stage: stage2, mastery: masteryU1Not, review: { due: [], errors: [] }, capacity: { minutes: 5, energy: 'mid' }, today: '2026-12-27' });
+  const wp3Box = fixtureBox();
+  wp3Box.WB = {};
+  fixtureRun(wp3Box, 'data/stage-pack.js');
+  fixtureRun(wp3Box, 'src/schedule-engine.js');
+  fixtureRun(wp3Box, 'src/stage-pack.js');
+  const SP3 = wp3Box.WB.StagePack;
+  const P3 = wp3Box.WB_STAGE_PACK;
+  const p3cap15 = SP3.plan(P3, { events: [], minutes: 15, energy: 'mid', today: '2026-12-27', review: { due: [{ unitId: 'SX-4-4', taskId: 'SX-4-4-review-x', title: '到期复测', minutes: 10 }], errors: [] } });
+  const p3cap25 = SP3.plan(P3, { events: [], minutes: 25, energy: 'mid', today: '2026-12-27' });
+  const todaySrc = read('src/today-start.js');
+  const scSrc = read('src/stage-console.js');
+  const seChk = {
+    files: seMissing.length === 0,
+    schema: SE.schema === 'workbench/schedule-engine/v1' && cap15.engineSchema === 'workbench/schedule-engine/v1' && cap15.engineVersion === '1.0.0',
+    cap15OnlyR1: cap15.items.length === 1 && cap15.items[0].reasonCode === 'R1_DUE_REVIEW' && cap15.items.every((x) => x.reasonCode === 'R1_DUE_REVIEW') && cap15.deferred.length === 2 && cap15.deferred.every((x) => x.reason === 'CAPACITY' && x.reasonCode !== 'R1_DUE_REVIEW'),
+    cap25Two: cap25.items.length === 2 && cap25.items[0].reasonCode === 'R1_DUE_REVIEW' && cap25.items[1].reasonCode === 'R3_NEXT_STEP' && new Set(cap25.items.map((x) => x.taskId)).size === 2,
+    deterministic: JSON.stringify(cap15) === JSON.stringify(cap15b) && JSON.stringify({ stage2, masteryU1Not, reviewDue }) === before,
+    deferredKeepsMastery: JSON.stringify(masteryU1Not) === '{"U1":{"state":"不会","reasonCode":"EVIDENCE_MISSING","detail":"无客观作答"}}' && cap15.deferred.some((x) => x.taskId === 'U1-read' && x.reasonCode === 'R3_NEXT_STEP'),
+    errorRelearn: errPlan.items[0].reasonCode === 'R2_RELEARN' && errPlan.items.map((x) => x.reasonCode).join(',') === 'R2_RELEARN,R3_NEXT_STEP' && new Set(errPlan.items.map((x) => x.taskId)).size === 2,
+    nextUnitR4: nextPlan.items.length === 1 && nextPlan.items[0].reasonCode === 'R4_NEW_UNIT' && nextPlan.items[0].unitId === 'U2' && nextPlan.items[0].taskId === 'U2-read',
+    lowFallbackR5: lowNoR1.items.length === 1 && lowNoR1.items[0].reasonCode === 'R5_MIN_LOOP' && lowNoR1.items[0].minutes <= 5,
+    stagePackDelegates: p3cap25.engineSchema === 'workbench/schedule-engine/v1' && p3cap25.items.length === 2 && p3cap25.reasonSummary && p3cap25.reasonSummary.R3_NEXT_STEP === 2 && p3cap15.items.length === 1 && p3cap15.items[0].reasonCode === 'R1_DUE_REVIEW',
+    viewWired: /data-stage-engine=/.test(scSrc) && /调度引擎 v1/.test(scSrc) && /data-sec="' \+ e\(it\.unitId \|\| p\.unitId\)/.test(todaySrc) && /调度引擎 v1/.test(todaySrc)
+  };
+  seChecks.ok = Object.values(seChk).every(Boolean);
+  seChecks.detail = JSON.stringify({
+    checks: seChk,
+    cap15: cap15.items.map((x) => x.reasonCode + ':' + x.taskId),
+    cap25: cap25.items.map((x) => x.reasonCode + ':' + x.taskId),
+    err: errPlan.items.map((x) => x.reasonCode + ':' + x.taskId),
+    next: nextPlan.items.map((x) => x.reasonCode + ':' + x.taskId),
+    deferred: cap15.deferred.map((x) => x.reasonCode + ':' + x.taskId)
+  });
+} catch (e) { seChecks.error = (e && e.message) || String(e); }
+ok('调度引擎 v1：Stage + Mastery + Review + Capacity 纯函数调度与视图接入（WP-3）', seChecks.ok, seChecks.error || seChecks.detail);
 
 const fails = results.filter((r) => !r.pass);
 for (const r of results) console.log(`${r.pass ? 'PASS' : 'FAIL'} ${r.name}：${r.detail}`);

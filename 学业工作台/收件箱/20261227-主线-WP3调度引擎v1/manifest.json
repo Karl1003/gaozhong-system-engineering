@@ -1,0 +1,221 @@
+{
+  "schema": "inbox-manifest/v1",
+  "package": "20261227-主线-WP3调度引擎v1",
+  "title": "调度引擎 v1 WP-3（T-070）",
+  "target": "app",
+  "status": "待验收",
+  "date": "2026-12-27",
+  "manifest_updated": "2026-12-27",
+  "tokens": [
+    "ML-20261227-30"
+  ],
+  "task": "T-070",
+  "summary": "主线 WP-3 调度引擎 v1：新增 应用/src/schedule-engine.js（WB.ScheduleEngine，schema workbench/schedule-engine/v1，版本 1.0.0）纯函数 todayPlan({stage,mastery,review,capacity,today})：Stage（units 或 slice）+Mastery+Review（due/errors）+Capacity（minutes 5—120、energy low/mid/high）→ items（1—2 件）＋R1_DUE_REVIEW／R2_RELEARN／R3_NEXT_STEP／R4_NEW_UNIT／R5_MIN_LOOP reasonCode＋deferred（CAPACITY 顺延）＋reasonSummary；低精力或容量 ≤5 只排 1 件（有 R1 排 R1 否则 R5 最小闭环）；容量 <25（15）有 R1 只放 R1、无 R1 只放最高优先 1 件可装任务；≥25 按 R1→R2→R3→R4 最多 2 件；当前 unit 会→下一未会 unit 首任务 R4，错题单元/要回炉→R2；同输入同输出、不改输入与掌握；stage-pack.js 改委托引擎并保留 evidenceStats/judge/daysUntil 与 exam/passLine 元数据、opts.review 透传；today-start.js pill「阶段包 · 调度引擎 v1」、meta 顺延不记失败不改掌握、任务按钮按 it.unitId || p.unitId 进入并带 data-stage-engine；stage-console.js 今日执行标「今日执行 · 调度引擎 v1」并带 data-stage-engine；index.html 在 stage-pack 前加载 schedule-engine；check-learning.mjs 增 WP-3 11 断言夹具至 58/0；verify-learning-loop 9/9 PASS；check-all 28/28 PASS；build-all -VerifyIdempotent 16 节点幂等 PASS（344 产物 b9ace6b73ae3）；Electron 回归探针 13/13 PASS＋调度引擎探针 6/6 PASS（纯函数 schema／容量15只放R1／25两件／确定性／next R4、引擎加载/plan 委托、今日执行面板、点击进 lesson SX-4-4、总览阶段切片 pill/engine/2 按钮、pageErrors/consoleErrors 0）；截图 electron-stage-slide-1440.png；合宪自检 SC-01～SC-05 PASS；同步主线文档与停点；不打包不部署不动安装版与用户数据。",
+  "files": [
+    {
+      "path": "学业工作台/应用/src/schedule-engine.js",
+      "bytes": 11501,
+      "sha256": "2726bf25725983207d024091f3882626736119a67022229b963ecd5be4259383"
+    },
+    {
+      "path": "学业工作台/应用/src/stage-pack.js",
+      "bytes": 9192,
+      "sha256": "24a0fb9ab9b28e498c1e3430dd124cc1f3bd74f4397527b4558c367a369822f0"
+    },
+    {
+      "path": "学业工作台/应用/src/today-start.js",
+      "bytes": 38373,
+      "sha256": "b5f75e257d5be46634ae08c31404aeea39e1887aa7583e54f59cd237754a57c5"
+    },
+    {
+      "path": "学业工作台/应用/src/stage-console.js",
+      "bytes": 20516,
+      "sha256": "39cf719e0e94700320f12eb0c885abc43f773addc06eb90a5f59aeae3da7dca0"
+    },
+    {
+      "path": "学业工作台/应用/index.html",
+      "bytes": 19351,
+      "sha256": "950640b722412ea621a5bd696e09a2c370ee1fca5e170b6d51e01bdbc4669819"
+    },
+    {
+      "path": "学业工作台/应用/scripts/check-learning.mjs",
+      "bytes": 55267,
+      "sha256": "b81f4ebf859e1eaef802e4079a43689bcc89391a661d1442db20ef17d34cecda"
+    },
+    {
+      "path": "本地AGENTS/现在.md",
+      "bytes": 7720,
+      "sha256": "2c95d5c434d388f3bcedb18bda244e46fe46e7dc72d8089be3d8735fffe6d4eb"
+    },
+    {
+      "path": "本地AGENTS/工程现状.md",
+      "bytes": 16558,
+      "sha256": "0da5bc68322e432420222699a14263100f1d8d15b607ba22a0f6914c31ff26ed"
+    },
+    {
+      "path": "本地AGENTS/重启包.md",
+      "bytes": 12857,
+      "sha256": "0a561aedf99c66c8d1c5f092f8ad1488f43412cee304580c901d44c54ed1852b"
+    },
+    {
+      "path": "本地AGENTS/接手卡.json",
+      "bytes": 9785,
+      "sha256": "01edf5ec0a9a8e72d343da206c793abddf6b15dcc92cc471482028893a3c2332"
+    },
+    {
+      "path": "本地AGENTS/上下文入口.md",
+      "bytes": 10269,
+      "sha256": "b11a1fea5d0f4a9547f361722710ca7cc714c616b8b58e7844b6a40abf9ba24a"
+    },
+    {
+      "path": "本地AGENTS/决策台账.md",
+      "bytes": 228761,
+      "sha256": "a80fe082d30e9cc031ce5693ff39eb85fe82848b8850bf9a60cb63a97681fdda"
+    },
+    {
+      "path": "本地AGENTS/工作总线/锁表.md",
+      "bytes": 36544,
+      "sha256": "954ea011bf170c9d359d713a3f1684b5aedc41fbb5d65c03386be1ed36fd5be8"
+    },
+    {
+      "path": "本地AGENTS/工作总线/总控台.md",
+      "bytes": 29272,
+      "sha256": "86e2dd229abfa413e2532a1b2013175f49c1eeff0a50c820a97f88e4bf2f93b0"
+    },
+    {
+      "path": "本地AGENTS/工作总线/流水.jsonl",
+      "bytes": 65027,
+      "sha256": "5cc2e62690f4657e277d65c21e6e20254ea5aadc5463c64d6e8a336a1b2744c6"
+    },
+    {
+      "path": "学业工作台/更新日志.md",
+      "bytes": 675061,
+      "sha256": "4fab3a3cc68f329c61819c43be9d3323def1309a4414273cbfdb494f0c59dff5"
+    },
+    {
+      "path": "学业工作台/盘点/改革成果验收清单-20261226.md",
+      "bytes": 27669,
+      "sha256": "c1e1a7644ffa154aa0150bf66dc94eb1232bf85e9136dacfa708eaf3b434b96c"
+    },
+    {
+      "path": "学业工作台/盘点/改革执行台账-20261224.md",
+      "bytes": 144369,
+      "sha256": "89168e16e89948be819fc74f064f485fb22f81a5dfa1e081118334b6b51deae4"
+    },
+    {
+      "path": "学业工作台/盘点/改革接力台/接力台.md",
+      "bytes": 47328,
+      "sha256": "c5b02a1088edb275784360c670cd37e861cf0e75e073b1d80673ddbbe9c7110e"
+    },
+    {
+      "path": "学业工作台/盘点/改革接力台/状态-主线.md",
+      "bytes": 103215,
+      "sha256": "5cab27e68b08e034409f8f2f043e20fbc2d3b06049f68bcc24e41c9208c6488a"
+    },
+    {
+      "path": "学业工作台/收件箱/20261227-主线-WP3调度引擎v1/交付回执.md",
+      "bytes": 12463,
+      "sha256": "bc430dd9f7198cb1fe677e7a0265b27244baf79ae5393e4c26dc4481748c7e0e"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-070-WP3调度引擎v1/backup/index.html",
+      "bytes": 19292,
+      "sha256": "afaf5e81971ae4a61ec4650fdb9fb9b04cee0d755a9ed11d66f2c120bee047c7"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-070-WP3调度引擎v1/backup/scripts__check-learning.mjs",
+      "bytes": 48774,
+      "sha256": "758ac692d60b96458d0def7b23783dc29289b510544f9355e1c2b269bc7fdd6f"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-070-WP3调度引擎v1/backup/src__stage-console.js",
+      "bytes": 20434,
+      "sha256": "a7a40e6df5ba74c47fba6255121250cef8ff0d62e182ca1003bfb31a1422c850"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-070-WP3调度引擎v1/backup/src__stage-pack.js",
+      "bytes": 10529,
+      "sha256": "f06a3e43e1c9a5bc8d743b366da9fcb73beb3cf14341b7d62bbdec9e6c876ff4"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-070-WP3调度引擎v1/backup/src__today-start.js",
+      "bytes": 38263,
+      "sha256": "5915240185d26c8d1ad240edbb8a608359857a1e829a07e1a0375eeffb383b92"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-070-WP3调度引擎v1/build-all.log",
+      "bytes": 17013,
+      "sha256": "efd75dbb171ce820dc719b92c4c2272ff11db732d777aedc9b01af49da6d8c4b"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-070-WP3调度引擎v1/check-all.log",
+      "bytes": 2831,
+      "sha256": "d50d0d09ebd84770df108872c5a5b94f985cd8a139ef9b21fc7aef8a3332c3c1"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-070-WP3调度引擎v1/check-learning.log",
+      "bytes": 7680,
+      "sha256": "59a9ed25713a0b40227d9fca9c1474854964637a6ea9a33d1c63b733bf7c3380"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-070-WP3调度引擎v1/constitution-check.log",
+      "bytes": 803,
+      "sha256": "f4d3fa3882c6dd265d4c6f95823b4354116dff09b1612d9809c391151e6fd143"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-070-WP3调度引擎v1/electron-stage-slide-1440.png",
+      "bytes": 1245989,
+      "sha256": "645811d0b53424e7ac9e0ca2458ddc36ed6547833986421251e0193ff81a9e9c"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-070-WP3调度引擎v1/electron-today-1440.png",
+      "bytes": 1345592,
+      "sha256": "7932736a35dce95bcb2468e5edfb758ad40c3d9dcc447da77eb0f533dfd6ea99"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-070-WP3调度引擎v1/electron-today-390.png",
+      "bytes": 488014,
+      "sha256": "5a43052d950e958d2b711661a6ad935a3a32541db4bfaefecfaa5bbc467558df"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-070-WP3调度引擎v1/make_manifest.mjs",
+      "bytes": 4295,
+      "sha256": "540b71c2ccbefe2819f6bddd2d523f2697908673002de4ee1dbdf26014ab6cbf"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-070-WP3调度引擎v1/register_token.mjs",
+      "bytes": 3238,
+      "sha256": "e2fbea0489f8163c7469b2095d53646aa3d3009105cde60edde1e79f13fc52c4"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-070-WP3调度引擎v1/sync_docs.mjs",
+      "bytes": 41929,
+      "sha256": "7e38bf71de6b9a6f97ecbf13a9d675d33d5e74f61af6f501b31fbf610b657a7c"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-070-WP3调度引擎v1/verify-console.log",
+      "bytes": 24319,
+      "sha256": "ca05f626d78d2b39cec432033c5ea6cbbb5a6ed7c37a8791968cfacacd65906d"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-070-WP3调度引擎v1/verify-engine.log",
+      "bytes": 1865,
+      "sha256": "348573ddfbd872d1efedcf2a7d0c6f781fdae3644020eb4cad5bef920db991c1"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-070-WP3调度引擎v1/verify-learning-loop.log",
+      "bytes": 1404,
+      "sha256": "e95e7001f3ba1dd2fe6b2fd3424ba4d92551096d9a79db6ba03ca8072bb3b605"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-070-WP3调度引擎v1/verify_console.cjs",
+      "bytes": 14062,
+      "sha256": "d95d745f1ee1bb1353f5d842498d4c9b0c98c42fa985ef470c5e25d4662da32d"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/T-070-WP3调度引擎v1/verify_engine.cjs",
+      "bytes": 9028,
+      "sha256": "cb0e2e533cc22f554a7193c589a99dc3f70eb8c93ac74443665abccdf960861f"
+    }
+  ]
+}

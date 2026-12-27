@@ -5,9 +5,9 @@
     "version": "6.0.1-M5D178",
     "updated": "2026-12-27",
     "project": "高中系统工程 · 学业工作台（守中致通）",
-    "pushedBaseline": "5beb3020"
+    "pushedBaseline": "78d596bd"
   },
-  "desc": "高中系统工程·守中致通主线接手卡：M5D178 发布口径校准与线上部署包收口（按用户明确要求生成 6.0.1 一源多站上线包，未部署）；前承 M5D177 Windows 桌面版 6.0.0 与 U-100 P0–P5 全落地。版本 6.0.1-M5D178（显示 v6.0.1）。 2026-12-26 三线制改革主线 T-044～T-069 已落地：T-044～T-064 完成必背口径校正、基底与配乐保留基线、工程清理、H 组助手 UI＋815 题准入映射、K-01/LAB 建模/滴定会话真值/实验室路由与版本收口、全工作台口径对齐、核心学习流程巡检与验收清单、过期指向与碎屑清理、教材内 34 篇原文补齐；T-065 完成架构层升级（模块契约 v2 56/56、视图注册与面板槽位单一源、法依程式实时架构总览、build 16 节点、闸门 28 项）＋语文必背课标补充 10 篇入盘（全文 60/60），并清理过期 v1 契约与旧解析路径；用户 19:29 指示主线聚焦整个守中智通改革、实验室主要由专项线负责；用户审阅 T-065 架构成果与验收清单 OK 后再更新守中致通；T-066 完成巧传成范 18 面板拆分（U-99 收口：index 225.5KB→28.9KB、18 个 `site/panels/panel-*.js`、架构闸门 29 项）；T-067 完成技能分包与目录收口（dev-quality-kit 登记进 skill-packs.json 的 core-engineering，能力总目录项目技能 38/总条目 413，check-all 28/28 PASS）；T-068 阶段包最小切片 WP-0 落地；T-069 阶段作战台入「学情·周报」英雄位 WP-2 落地（阶段包补 82/22/8 三支基线、src/stage-console.js 五视角英雄区＋四本小账本、stageView 偏好、不新增一级导航、check-learning 57/0、Electron 13/13、check-all 28/28）。主线下一棒候选：WP-3 调度/定位引擎（同阶段包）／新增 44 篇注译/句式/朗读分批／U-94。",
+  "desc": "高中系统工程·守中致通主线接手卡：M5D178 发布口径校准与线上部署包收口（按用户明确要求生成 6.0.1 一源多站上线包，未部署）；前承 M5D177 Windows 桌面版 6.0.0 与 U-100 P0–P5 全落地。版本 6.0.1-M5D178（显示 v6.0.1）。 2026-12-26 三线制改革主线 T-044～T-070 已落地：T-044～T-064 完成必背口径校正、基底与配乐保留基线、工程清理、H 组助手 UI＋815 题准入映射、K-01/LAB 建模/滴定会话真值/实验室路由与版本收口、全工作台口径对齐、核心学习流程巡检与验收清单、过期指向与碎屑清理、教材内 34 篇原文补齐；T-065 完成架构层升级（模块契约 v2 56/56、视图注册与面板槽位单一源、法依程式实时架构总览、build 16 节点、闸门 28 项）＋语文必背课标补充 10 篇入盘（全文 60/60），并清理过期 v1 契约与旧解析路径；用户 19:29 指示主线聚焦整个守中智通改革、实验室主要由专项线负责；用户审阅 T-065 架构成果与验收清单 OK 后再更新守中致通；T-066 完成巧传成范 18 面板拆分（U-99 收口：index 225.5KB→28.9KB、18 个 `site/panels/panel-*.js`、架构闸门 29 项）；T-067 完成技能分包与目录收口（dev-quality-kit 登记进 skill-packs.json 的 core-engineering，能力总目录项目技能 38/总条目 413，check-all 28/28 PASS）；T-068 阶段包最小切片 WP-0 落地；T-069 阶段作战台入「学情·周报」英雄位 WP-2 落地（阶段包补 82/22/8 三支基线、src/stage-console.js 五视角英雄区＋四本小账本、stageView 偏好、不新增一级导航、check-learning 57/0、Electron 13/13、check-all 28/28）。T-070 调度引擎 v1 WP-3 落地（新增 src/schedule-engine.js 纯函数 Stage+Mastery+Review+Capacity→todayPlan，1—2 件＋R1—R5 reasonCode＋deferred，容量 15 只放 R1、同输入同输出、顺延不改掌握；stage-pack.js 委托引擎，today 英雄区与阶段作战台今日执行标「调度引擎 v1」并按任务 unitId 进入；check-learning 58/0、Electron 回归 13/13＋引擎探针 6/6、check-all 28/28）。主线下一棒候选：WP-4 第一批 50 高频题修复（内容工厂首单）／新增 44 篇注译/句式/朗读分批／U-94。",
   "n": [
     {
       "id": "n1",
@@ -19,7 +19,7 @@
       "id": "n2",
       "t": "F",
       "i": "h",
-      "s": "现场：应用 VERSION=6.0.1-M5D178（显示 v6.0.1），已按用户要求生成 6.0.1 一源多站上线包与交接说明（未部署）；Windows 桌面版 6.0.0 已安装到 D:\\Apps\\守中致通（Electron 45.8.2 薄壳，固定 8772 加载单源 学业工作台\\应用，数据目录 D:\\Data\\ShouzhongZhitong）；2026-12-27 三线制主线 T-044～T-069 已落地（T-069 阶段作战台入「学情·周报」英雄位 WP-2（data/stage-pack.js 补 82/22/8 三支基线总 112·已学 47、src/stage-console.js 五视角英雄区＋四本小账本、stageView 偏好、check-learning 57/0、Electron 13/13、check-all 28/28）；前承 T-068 阶段包最小切片 WP-0（data/stage-pack.js、纯函数调度/判定、today 英雄区 1—2 件＋reasonCode、容量 chips 生效）、T-067 技能分包与目录收口（dev-quality-kit 入 core-engineering、能力总目录 413 条/项目技能 38、check-all 28/28 PASS）；T-066 巧传成范 18 面板拆分收口 U-99：index 225.5KB→28.9KB、18 个 `site/panels/panel-*.js`、架构闸门 29 项；必背全文 60/60；架构层 T-065：模块契约 v2／视图与面板槽位单一源／实时架构总览／16 构建节点／28 项闸门；基底与配乐保留基线；工程清理；H 组助手；K-01/LAB 建模与契约；滴定会话真值；全工作台口径对齐；核心流程巡检与验收清单；过期指向与碎屑清理第三轮）；U-100 P0–P5 已关，关系索引 58 节/173 题型/挂题 815；线上仍为 5.2.0-M5D169；工作树仍有并行线与用户资料未提交，不 git add -A、不回滚、不代提交。"
+      "s": "现场：应用 VERSION=6.0.1-M5D178（显示 v6.0.1），已按用户要求生成 6.0.1 一源多站上线包与交接说明（未部署）；Windows 桌面版 6.0.0 已安装到 D:\\Apps\\守中致通（Electron 45.8.2 薄壳，固定 8772 加载单源 学业工作台\\应用，数据目录 D:\\Data\\ShouzhongZhitong）；2026-12-27 三线制主线 T-044～T-070 已落地（T-070 调度引擎 v1 WP-3：新增 src/schedule-engine.js 纯函数 Stage+Mastery+Review+Capacity→todayPlan，1—2 件＋R1—R5 reasonCode＋deferred，容量 15 只放 R1、同输入同输出、顺延不改掌握；stage-pack.js 委托引擎，today 英雄区与阶段作战台今日执行接入并标「调度引擎 v1」；check-learning 58/0、Electron 回归 13/13＋引擎探针 6/6、check-all 28/28；前承 T-069 阶段作战台入「学情·周报」英雄位 WP-2（data/stage-pack.js 补 82/22/8 三支基线总 112·已学 47、src/stage-console.js 五视角英雄区＋四本小账本、stageView 偏好、check-learning 57/0、Electron 13/13、check-all 28/28）；前承 T-068 阶段包最小切片 WP-0（data/stage-pack.js、纯函数调度/判定、today 英雄区 1—2 件＋reasonCode、容量 chips 生效）、T-067 技能分包与目录收口（dev-quality-kit 入 core-engineering、能力总目录 413 条/项目技能 38、check-all 28/28 PASS）；T-066 巧传成范 18 面板拆分收口 U-99：index 225.5KB→28.9KB、18 个 `site/panels/panel-*.js`、架构闸门 29 项；必背全文 60/60；架构层 T-065：模块契约 v2／视图与面板槽位单一源／实时架构总览／16 构建节点／28 项闸门；基底与配乐保留基线；工程清理；H 组助手；K-01/LAB 建模与契约；滴定会话真值；全工作台口径对齐；核心流程巡检与验收清单；过期指向与碎屑清理第三轮）；U-100 P0–P5 已关，关系索引 58 节/173 题型/挂题 815；线上仍为 5.2.0-M5D169；工作树仍有并行线与用户资料未提交，不 git add -A、不回滚、不代提交。"
     },
     {
       "id": "n3",
@@ -31,7 +31,7 @@
       "id": "n4",
       "t": "F",
       "i": "h",
-      "s": "验证：学业工作台\\应用 下 pwsh scripts\\check-all.ps1（28 项，FAIL 0 才交付；当前 28/28 PASS，dev-quality-kit 已入 core-engineering；check-learning 57/0 含 T-069 WP-2 五视角与 prefs 夹具；verify-learning-loop 9/9 与 Electron 探针 13/13 PASS；build-all 幂等 344 产物 68bde328a0e9）、check-architecture（29 项，含 T-066 巧传成范 18 面板 5 项契约）/check-bases/check-sound/check-contrast/check-policy 与合宪自检；build-all -VerifyIdempotent 16 节点 344 产物以当次输出为准；提交只暂存本轮路径，不 git add -A。"
+      "s": "验证：学业工作台\\应用 下 pwsh scripts\\check-all.ps1（28 项，FAIL 0 才交付；当前 28/28 PASS，dev-quality-kit 已入 core-engineering；check-learning 58/0 含 T-070 WP-3 调度引擎 11 断言夹具；verify-learning-loop 9/9 与 Electron 回归探针 13/13＋调度引擎探针 6/6 PASS；build-all 幂等 344 产物 b9ace6b73ae3）、check-architecture（29 项，含 T-066 巧传成范 18 面板 5 项契约）/check-bases/check-sound/check-contrast/check-policy 与合宪自检；build-all -VerifyIdempotent 16 节点 344 产物以当次输出为准；提交只暂存本轮路径，不 git add -A。"
     },
     {
       "id": "n5",
@@ -71,7 +71,7 @@
       "t": "X",
       "i": "m",
       "st": "open",
-      "s": "主线队列：U-100 学习运行总架构 [已关] → U-90 数理范围 [半] → U-89 [半，原文 60/60，注译/句式/朗读待补] → U-91 来源复核 → U-94 专题缺口 → U-87 余项；U-101 Windows 桌面版 [已关，用户按验收清单 OK 后覆盖安装新版]；U-93/U-95/U-96 已关；T-044～T-069 已落地（T-069 阶段作战台英雄位 WP-2：三支基线 82/22/8、五视角英雄区、四本小账本、stageView，check-learning 57/0、Electron 13/13、check-all 28/28；T-067 技能分包与目录收口：dev-quality-kit 入 core-engineering、能力总目录 413 条），改革成果验收清单已同步 T-066/T-067/T-068/T-069 待用户确认；下一棒候选：WP-3 调度/定位引擎（同阶段包）／新增 44 篇注译句式朗读分批／U-94。"
+      "s": "主线队列：U-100 学习运行总架构 [已关] → U-90 数理范围 [半] → U-89 [半，原文 60/60，注译/句式/朗读待补] → U-91 来源复核 → U-94 专题缺口 → U-87 余项；U-101 Windows 桌面版 [已关，用户按验收清单 OK 后覆盖安装新版]；U-93/U-95/U-96 已关；T-044～T-069 已落地（T-069 阶段作战台英雄位 WP-2：三支基线 82/22/8、五视角英雄区、四本小账本、stageView，check-learning 57/0、Electron 13/13、check-all 28/28；T-067 技能分包与目录收口：dev-quality-kit 入 core-engineering、能力总目录 413 条），T-070 调度引擎 v1 WP-3 落地（src/schedule-engine.js 纯函数 todayPlan＋stage-pack 委托＋today 英雄区/阶段作战台接入，check-learning 58/0、Electron 回归 13/13＋引擎探针 6/6、check-all 28/28），改革成果验收清单已同步 T-066/T-067/T-068/T-069/T-070 待用户确认；下一棒候选：WP-4 第一批 50 高频题修复（内容工厂首单）／新增 44 篇注译句式朗读分批／U-94。"
     }
   ],
   "rel": [

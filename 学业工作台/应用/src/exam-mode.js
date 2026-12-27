@@ -15,6 +15,12 @@
     return Math.round((target.getTime() - today.getTime()) / 86400000);
   }
   function statePillClass(label) { return label === '已过关' ? 'teal' : label === '待巩固' ? 'amber' : label === '在学' ? 'blue' : ''; }
+  function defaultExamDate() {
+    var sp = root.WB_STAGE_PACK;
+    if (sp && sp.window && sp.window.examDate) return sp.window.examDate;
+    var fe = root.WB_FINAL_EXAM;
+    return fe && fe.exam && fe.exam.date ? fe.exam.date : '';
+  }
 
   function setupHtml(plan) {
     var selected = Array.isArray(plan.subjects) && plan.subjects.length ? plan.subjects : CODES.slice();
@@ -31,8 +37,8 @@
     }).join('');
     return '<div class="exam-setup" data-exam-form>' +
       '<div class="exam-setup-row">' +
-      '<label class="exam-field"><span>考试日期</span><input type="date" id="examDate" class="exam-input" value="' + esc(plan.date || '') + '"></label>' +
-      '<div class="exam-field exam-field-note"><span>范围</span><b>当前册 · 必修一（六科已入图章节）</b><small>只改本机计划，不改课程内容；一科一权重，权重高的先排。</small></div>' +
+      '<label class="exam-field"><span>考试日期</span><input type="date" id="examDate" class="exam-input" value="' + esc(plan.date || defaultExamDate()) + '"></label>' +
+      '<div class="exam-field exam-field-note"><span>范围</span><b>当前册 · 必修一（六科已入图章节）</b><small>默认按估算日 ' + esc(defaultExamDate()) + '（估算 · 待学校通知，见总览「期末作战台」）；学校通知后在这里改日期，只改本机计划。</small></div>' +
       '</div>' +
       '<div class="exam-field exam-field-wide"><span>参加学科与权重</span><div class="exam-subj-picks">' + picks + '</div></div>' +
       '<div class="exam-setup-foot"><button type="button" class="btn small" data-action="exam-save">保存并生成计划</button><span class="footnote">不选日期也能用回炉卷与清单；保存后总览的「下一步」会按考前顺序重排。</span></div>' +
@@ -46,14 +52,21 @@
     var plan = prefs.examPlan || {};
     var setup = setupHtml(plan);
     var dl = ex.daysLeft;
+    var feExam = root.WB_FINAL_EXAM && root.WB_FINAL_EXAM.exam ? root.WB_FINAL_EXAM.exam : null;
+    var feDate = defaultExamDate();
+    var feDl = !ex.hasPlan && feDate ? daysLeft(feDate) : null;
     var countdown = '';
     if (ex.hasPlan) {
       if (dl > 0) countdown = '离考试还有 <b>' + dl + '</b> 天';
       else if (dl === 0) countdown = '<b>今天就是考试日</b>';
       else countdown = '考试日期已过 <b>' + Math.abs(dl) + '</b> 天';
+    } else if (feDl != null) {
+      if (feDl > 0) countdown = '未设日期，按估算日 ' + esc(feDate) + '（' + esc(feExam.dateNote || '估算') + '）还有 <b>' + feDl + '</b> 天';
+      else if (feDl === 0) countdown = '<b>今天是估算考试日</b>（' + esc(feExam.dateNote || '估算') + '）';
+      else countdown = '估算考试日已过 <b>' + Math.abs(feDl) + '</b> 天';
     }
     var head = '<div class="exam-head"><div><span class="kicker">备考模式 · 大考倒计时</span><h2>' +
-      (ex.hasPlan ? esc(ex.date) + ' · ' + countdown : '先设考试日期，按当前册排出「先补哪」') + '</h2>' +
+      (ex.hasPlan ? esc(ex.date) + ' · ' + countdown : (feDl != null ? esc(feDate) + ' 估算 · ' + countdown : '先设考试日期，按当前册排出「先补哪」')) + '</h2>' +
       '<p class="footnote">只排本机计划与回炉顺序，不编题、不补事实；题与卡都来自已有题库、关系索引和节点卡。</p></div>' +
       '<div class="exam-head-acts">' +
       (ex.hasPlan ? '<button type="button" class="btn ghost small" data-action="exam-paper" data-limit="5">回炉卷 5 题</button><button type="button" class="btn ghost small" data-action="exam-paper" data-limit="10">10 题</button><button type="button" class="btn ghost small" data-action="exam-checklist">导出清单</button><button type="button" class="btn ghost small" data-action="exam-copy-checklist">复制清单</button>' : '') +

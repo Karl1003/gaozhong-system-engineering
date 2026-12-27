@@ -1,5 +1,6 @@
 /* final-exam.js — 期末作战台（总览面板：倒计时 + 00 §2 当前进度 + 今日六科 + 本地打勾）
-   数据唯一源：data/final-exam.js（window.WB_FINAL_EXAM，来自 00-先读我.md §1—§4）
+   数据唯一源：data/final-exam.js（window.WB_FINAL_EXAM，来自 00-先读我.md §1—§4）；
+   考试日唯一源＝data/stage-pack.js window.examDate（RC-3 P0-3）：日期/标签/最可能区间都从它派生，周表考试周同类派生
    本地状态键：wb-final-exam-check-v1（已在 config/state-keys.json 登记） */
 (function (WB) {
   'use strict';
@@ -17,17 +18,44 @@
     return d.getFullYear() === Number(m[1]) && d.getMonth() === Number(m[2]) - 1 && d.getDate() === Number(m[3]) ? d : null;
   }
   function data() { return window.WB_FINAL_EXAM || null; }
+  function examDateOf() {
+    var sp = window.WB_STAGE_PACK;
+    var d = data();
+    if (sp && sp.window && parseDay(sp.window.examDate)) return sp.window.examDate;
+    return d && d.exam && parseDay(d.exam.date) ? d.exam.date : '';
+  }
+  function fmtMD(d) { return (d.getMonth() + 1) + '.' + pad(d.getDate()); }
+  function fmtYMD(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function likelyText(dateStr) {
+    var d = parseDay(dateStr);
+    if (!d) return '';
+    var e = new Date(d.getTime() + 2 * DAY);
+    return '最可能 ' + fmtYMD(d) + '（周' + '日一二三四五六'.charAt(d.getDay()) + '）至 ' + pad(e.getMonth() + 1) + '-' + pad(e.getDate()) + '（周' + '日一二三四五六'.charAt(e.getDay()) + '）';
+  }
+  function weekBounds(w) {
+    if (w && w.examWeek) {
+      var s = parseDay(examDateOf());
+      if (!s) return { start: null, end: null, range: '' };
+      var e = new Date(s.getTime() + 4 * DAY);
+      return { start: s, end: e, range: fmtMD(s) + '—' + fmtMD(e) };
+    }
+    return { start: parseDay(w && w.start), end: parseDay(w && w.end), range: (w && w.range) || '' };
+  }
+  function weekView(r) {
+    if (!r.src.examWeek) return r.src;
+    return { range: r.range, today: r.src.today, focus: r.src.focus, goal: r.src.goal, examWeek: true };
+  }
   function stageExam(d) {
     var sp = window.WB_STAGE_PACK;
     var ex = (d && d.exam) || {};
-    if (!sp || !sp.window) return ex;
-    var w = sp.window;
+    var w = sp && sp.window ? sp.window : null;
+    if (!w) return ex;
     return {
       date: w.examDate || ex.date,
       dateLabel: w.examDateLabel || ex.dateLabel || w.examDate || ex.date,
       confirmed: w.examDateStatus === 'official',
       note: w.examDateNote || ex.dateNote,
-      window: ex.window, likely: ex.likely, official: ex.official, rule: ex.rule,
+      window: ex.window, likely: likelyText(w.examDate || ex.date) || ex.likely, official: ex.official, rule: ex.rule,
       sourceName: ex.sourceName, sourceUrl: ex.sourceUrl, updated: d.updated
     };
   }
@@ -50,14 +78,18 @@
     var weeks = (subject && subject.weekly) || [];
     if (!weeks.length) return null;
     var n = now || new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime();
-    for (var i = 0; i < weeks.length; i++) {
-      var s = parseDay(weeks[i].start), e = parseDay(weeks[i].end);
-      if (s && e && t >= s.getTime() && t <= e.getTime()) return { week: weeks[i], idx: i, state: 'now' };
+    var resolved = weeks.map(function (w) {
+      var b = weekBounds(w);
+      return { src: w, range: b.range, start: b.start, end: b.end };
+    });
+    for (var i = 0; i < resolved.length; i++) {
+      var r = resolved[i];
+      if (r.start && r.end && t >= r.start.getTime() && t <= r.end.getTime()) return { week: weekView(r), idx: i, state: 'now' };
     }
-    var first = parseDay(weeks[0].start), last = parseDay(weeks[weeks.length - 1].end);
-    if (first && t < first.getTime()) return { week: weeks[0], idx: 0, state: 'before' };
-    if (last && t > last.getTime()) return { week: weeks[weeks.length - 1], idx: weeks.length - 1, state: 'after' };
-    return { week: weeks[0], idx: 0, state: 'now' };
+    var first = resolved[0].start, last = resolved[resolved.length - 1].end;
+    if (first && t < first.getTime()) return { week: weekView(resolved[0]), idx: 0, state: 'before' };
+    if (last && t > last.getTime()) return { week: weekView(resolved[resolved.length - 1]), idx: resolved.length - 1, state: 'after' };
+    return { week: weekView(resolved[0]), idx: 0, state: 'now' };
   }
   function todayList(now) {
     var d = data();

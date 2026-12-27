@@ -1,12 +1,12 @@
 /* stage-pack.js — 阶段包最小切片（WP-0 + WP-2，schema workbench/stage-pack/v1）
    口径：只存一份、只算一次。当前放：考试日估算、数学 4.4 这一节的范围、过关线、三支核心进度基线。
    源：盘点/守中致通-学习系统总体设计与改革方案-v2-20261227.md §4.2 + final-exam.js 估算日 + 00 §0 进度口径。
-   版本：2026-12-27.2（WP-2 阶段作战台：三支进度基线 82/22/8，总 112 · 已学 47 基线） */
+   版本：2026-12-27.3（RC-3 P0-1：passLine 补 requireRelearnPass／relearnWindowHours，去 unitId／levels；状态词表归内核） */
 window.WB_STAGE_PACK = {
   schema: 'workbench/stage-pack/v1',
   id: 'g1-final-2027',
   name: '高一上期末',
-  version: '2026-12-27.2',
+  version: '2026-12-27.3',
   updated: '2026-12-27',
   window: {
     start: '2026-12-27',
@@ -64,11 +64,11 @@ window.WB_STAGE_PACK = {
   },
   passLine: {
     section: {
-      unitId: 'SX-4-4',
-      text: '20 道基础题 ≥16（正确率 ≥80%）；判定只有 会 / 不会 / 要回炉；自评不计',
+      text: '20 道基础题 ≥16（正确率 ≥80%）且错题回炉通过；自评不计',
       minAttempts: 20,
       minRatio: 0.8,
-      levels: ['会', '不会', '要回炉'],
+      requireRelearnPass: true,
+      relearnWindowHours: 48,
       objectiveOnly: true
     }
   },

@@ -372,53 +372,118 @@ try {
   const spBox = fixtureBox();
   spBox.WB = {};
   fixtureRun(spBox, 'data/stage-pack.js');
+  fixtureRun(spBox, 'src/review-engine.js');
   fixtureRun(spBox, 'src/schedule-engine.js');
   fixtureRun(spBox, 'src/stage-pack.js');
   const SP = spBox.WB.StagePack;
   const PACK = spBox.WB_STAGE_PACK;
+  const qEv = (qid, correct, ts) => Object.assign({ id: 'ev-' + qid + '-' + (ts || 'nots'), kind: 'quiz_attempt', refs: { secId: 'SX-4-4', questionId: qid }, value: { correct: correct, result: correct ? 'correct' : 'wrong' } }, ts ? { ts: ts } : {});
   const selfOnly = SP.judge(SP.evidenceStats([
-    { kind: 'quiz_attempt', refs: { secId: 'SX-4-4', questionId: 'self-1' }, value: { self: true, correct: true } }
+    { kind: 'quiz_attempt', refs: { secId: 'SX-4-4', questionId: 'self-1' }, value: { self: true, correct: true, selfVerdict: 'pass' } }
   ], 'SX-4-4'), PACK.passLine.section);
   const ev20 = [];
-  for (let i = 0; i < 20; i++) ev20.push({ kind: 'quiz_attempt', refs: { secId: 'SX-4-4', questionId: 'obj-' + i }, value: { correct: i < 16, result: i < 16 ? 'correct' : 'wrong' } });
-  const pass20 = SP.judge(SP.evidenceStats(ev20, 'SX-4-4'), PACK.passLine.section);
-  const ev5 = [0, 1, 2, 3, 4].map((i) => ({ kind: 'quiz_attempt', refs: { secId: 'SX-4-4', questionId: 'w-' + i }, value: { correct: i < 3, result: i < 3 ? 'correct' : 'wrong' } }));
+  for (let i = 0; i < 20; i++) ev20.push(qEv('obj-' + i, i < 16, '2026-12-20T10:' + String(i).padStart(2, '0') + ':00+08:00'));
+  const i01 = SP.judge(SP.evidenceStats(ev20, 'SX-4-4'), PACK.passLine.section);
+  const i02 = SP.judge(SP.evidenceStats(ev20.slice().reverse(), 'SX-4-4'), PACK.passLine.section);
+  const ev10 = [];
+  for (let i = 0; i < 10; i++) ev10.push(qEv('ten-' + i, true, '2026-12-21T10:00:00+08:00'));
+  const i03 = SP.judge(SP.evidenceStats(ev10, 'SX-4-4'), PACK.passLine.section);
+  const i04 = SP.judge(SP.evidenceStats([], 'SX-4-4'), PACK.passLine.section);
+  const evSelfFalse = [];
+  for (let i = 0; i < 10; i++) evSelfFalse.push({ id: 'sf-' + i, kind: 'quiz_attempt', ts: '2026-12-21T11:00:00+08:00', refs: { secId: 'SX-4-4', questionId: 'sfq-' + i }, value: { self: false, selfVerdict: 'keep', correct: true, result: 'correct' } });
+  const i05 = SP.judge(SP.evidenceStats(evSelfFalse, 'SX-4-4'), PACK.passLine.section);
+  const evAnon = [];
+  for (let i = 0; i < 20; i++) evAnon.push({ id: 'an-' + i, kind: 'quiz_attempt', ts: '2026-12-21T12:00:00+08:00', refs: { secId: 'SX-4-4' }, value: { correct: true, result: 'correct' } });
+  const i06 = SP.judge(SP.evidenceStats(evAnon, 'SX-4-4'), PACK.passLine.section);
+  const statusHalf = {};
+  for (let i = 0; i < 20; i++) statusHalf['obj-' + i] = i < 5 ? 'active' : 'needs-repair';
+  const i07stats = SP.evidenceStats(ev20, 'SX-4-4', { itemStatus: statusHalf });
+  const i07 = SP.judge(i07stats, PACK.passLine.section);
+  const statusNone = {};
+  for (let i = 0; i < 20; i++) statusNone['obj-' + i] = 'quarantined';
+  const a10 = SP.judge(SP.evidenceStats(ev20, 'SX-4-4', { itemStatus: statusNone }), PACK.passLine.section);
+  const evRelearn = ev20.slice();
+  for (let i = 16; i < 20; i++) evRelearn.push(qEv('obj-' + i, true, '2026-12-20T12:00:00+08:00'));
+  const pass20 = SP.judge(SP.evidenceStats(evRelearn, 'SX-4-4'), PACK.passLine.section);
+  const ev5 = [0, 1, 2, 3, 4].map((i) => qEv('w-' + i, i < 3, null));
   const relearn5 = SP.judge(SP.evidenceStats(ev5, 'SX-4-4'), PACK.passLine.section);
-  const ev1 = [{ kind: 'quiz_attempt', refs: { secId: 'SX-4-4', questionId: 'one' }, value: { correct: true, result: 'correct' } }];
-  const oneRight = SP.judge(SP.evidenceStats(ev1, 'SX-4-4'), PACK.passLine.section);
+  const oneRight = SP.judge(SP.evidenceStats([qEv('one', true, null)], 'SX-4-4'), PACK.passLine.section);
+  const retryLate = SP.evidenceStats([
+    qEv('late-1', false, '2026-12-20T10:00:00+08:00'),
+    qEv('late-1', true, '2026-12-23T10:00:00+08:00'),
+    qEv('late-1', false, '2026-12-23T11:00:00+08:00')
+  ], 'SX-4-4');
+  const explicitRelearn = SP.evidenceStats([
+    qEv('er-1', false, '2026-12-20T10:00:00+08:00'),
+    { id: 'er-1-retest', kind: 'quiz_attempt', ts: '2026-12-25T10:00:00+08:00', refs: { secId: 'SX-4-4', questionId: 'er-1' }, value: { correct: true, result: 'correct', mode: 'relearn' } },
+    qEv('er-1', false, '2026-12-26T10:00:00+08:00')
+  ], 'SX-4-4');
+  const retryHit = SP.evidenceStats([
+    qEv('hit-1', false, '2026-12-20T10:00:00+08:00'),
+    qEv('hit-1', true, '2026-12-20T11:00:00+08:00'),
+    qEv('hit-1', false, '2026-12-21T10:00:00+08:00')
+  ], 'SX-4-4');
   const p25a = SP.plan(PACK, { events: [], minutes: 25, energy: 'mid', today: '2026-12-27' });
   const p25b = SP.plan(PACK, { events: [], minutes: 25, energy: 'mid', today: '2026-12-27' });
   const p15 = SP.plan(PACK, { events: [], minutes: 15, energy: 'mid', today: '2026-12-27' });
   const p5 = SP.plan(PACK, { events: [], minutes: 5, energy: 'mid', today: '2026-12-27' });
   const plow = SP.plan(PACK, { events: [], minutes: 25, energy: 'low', today: '2026-12-27' });
-  const pPass = SP.plan(PACK, { events: ev20, minutes: 25, energy: 'mid', today: '2026-12-27' });
+  const pPass = SP.plan(PACK, { events: evRelearn, minutes: 25, energy: 'mid', today: '2026-12-27' });
   const pRelearn = SP.plan(PACK, { events: ev5, minutes: 15, energy: 'mid', today: '2026-12-27' });
+  const ex0 = spBox.WB_STAGE_PACK.window.examDate;
+  const ex0Parts = ex0.split('-').map(Number);
+  const exShift = new Date(ex0Parts[0], ex0Parts[1] - 1, ex0Parts[2] + 3);
+  const ex1 = exShift.getFullYear() + '-' + String(exShift.getMonth() + 1).padStart(2, '0') + '-' + String(exShift.getDate()).padStart(2, '0');
   const pExam = (() => {
     const save = spBox.WB_STAGE_PACK.window.examDate;
-    spBox.WB_STAGE_PACK.window.examDate = '2027-01-28';
+    spBox.WB_STAGE_PACK.window.examDate = ex1;
     const v = SP.plan(spBox.WB_STAGE_PACK, { events: [], minutes: 25, energy: 'mid', today: '2026-12-27' });
     spBox.WB_STAGE_PACK.window.examDate = save;
     return v;
   })();
+  const examLiteral = spBox.WB_STAGE_PACK.window.examDate;
+  const literalFiles = [];
+  (function walk(dir, rel) {
+    for (const name of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (name.name === 'node_modules' || name.name === 'scripts' || name.name === 'dist') continue;
+      const full = path.join(dir, name.name);
+      const r = rel ? rel + '/' + name.name : name.name;
+      if (name.isDirectory()) { walk(full, r); continue; }
+      if (!/\.(js|mjs|html|json|css)$/.test(name.name)) continue;
+      const txt = fs.readFileSync(full, 'utf8');
+      if (txt.includes(examLiteral)) literalFiles.push(r);
+    }
+  })(APP, '');
   const checks = {
     files: spMissing.length === 0,
     order: spOrderOk,
     consumers: /WB_STAGE_PACK/.test(feSrc) && /WB\.StagePack/.test(tsSrc) && /stageSlide/.test(tsSrc) && /data-stage-code/.test(tsSrc),
-    selfIgnored: selfOnly.state === '不会' && selfOnly.stats.attempts === 0 && selfOnly.stats.selfCount === 1,
-    passRule: pass20.state === '会' && pass20.reasonCode === 'PASS_OBJECTIVE',
-    relearnRule: relearn5.state === '要回炉' && relearn5.reasonCode === 'KEEP_RELEARN',
-    insufficient: oneRight.state === '不会' && oneRight.reasonCode === 'EVIDENCE_MISSING',
+    selfIgnored: selfOnly.state === '未学' && selfOnly.stats.attempts === 0 && selfOnly.stats.selfCount === 1,
+    i01RelearnGate: i01.state === '需回炉' && i01.reasonCode === 'KEEP_RELEARN' && i01.stats.relearnPending === 4,
+    i02Order: JSON.stringify(i01) === JSON.stringify(i02),
+    i03Learning: i03.state === '在学' && i03.reasonCode === 'IN_PROGRESS',
+    i04Unlearned: i04.state === '未学' && i04.reasonCode === 'EVIDENCE_MISSING',
+    i05SelfFalse: i05.stats.attempts === 10 && i05.stats.selfCount === 0 && i05.state === '在学',
+    i06Anon: i06.state === '未学' && i06.stats.attempts === 0 && i06.stats.anonCount === 20,
+    i07Inactive: i07stats.attempts === 5 && i07stats.inactiveCount === 15 && i07.state === '在学',
+    a10ZeroActive: a10.state === '未学' && a10.stats.attempts === 0,
+    passRule: pass20.state === '已过关' && pass20.reasonCode === 'PASS_OBJECTIVE' && pass20.stats.wrong === 0 && pass20.stats.relearnPending === 0 && pass20.passedAt === '2026-12-20' && pass20.evidenceRefs.length === 20 && pass20.evidenceRefs.every((x) => /^ev-obj-/.test(x)),
+    relearnRule: relearn5.state === '需回炉' && relearn5.reasonCode === 'KEEP_RELEARN',
+    insufficient: oneRight.state === '在学' && oneRight.reasonCode === 'IN_PROGRESS',
+    retryWindow: retryLate.relearnPending === 1 && retryLate.relearnPassed === 0 && explicitRelearn.relearnPending === 0 && explicitRelearn.relearnPassed === 1 && retryHit.relearnPending === 0 && retryHit.relearnPassed === 1,
     capacity: p25a.items.length === 2 && p25a.capacityMin === 25 && p15.items.length === 1 && p5.items.length === 1 && p5.items[0].reasonCode === 'R5_MIN_LOOP' && plow.items.length === 1 && plow.items[0].reasonCode === 'R5_MIN_LOOP',
     deterministic: JSON.stringify(p25a) === JSON.stringify(p25b) && p25a.items.every((x) => !!x.reasonCode),
     states: pPass.items.length === 1 && pPass.items[0].reasonCode === 'R1_DUE_REVIEW' && pRelearn.items.length === 1 && pRelearn.items[0].reasonCode === 'R2_RELEARN',
-    examSource: p25a.exam.date === '2027-01-25' && p25a.examDays === 29 && pExam.exam.date === '2027-01-28' && pExam.examDays === 32
+    reviewQueue: pPass.reviewQueue.length === 1 && pPass.reviewQueue[0].due === '2026-12-21' && pPass.reviewQueue[0].kind === 'due' && p25a.reviewQueue.length === 0,
+    examSource: p25a.exam.date === ex0 && p25a.examDays === SP.daysUntil(ex0, '2026-12-27') && pExam.exam.date === ex1 && pExam.examDays === SP.daysUntil(ex1, '2026-12-27') && pExam.examDays === p25a.examDays + 3,
+    examSingleSource: literalFiles.length === 1 && literalFiles[0] === 'data/stage-pack.js'
   };
   spChecks.ok = Object.values(checks).every(Boolean);
   spChecks.detail = JSON.stringify({
     checks,
     p25: p25a.items.map((x) => x.reasonCode), p15: p15.items.map((x) => x.reasonCode),
     p5: p5.items.map((x) => x.reasonCode), pass: pPass.items.map((x) => x.reasonCode),
-    relearn: pRelearn.items.map((x) => x.reasonCode), self: selfOnly.state, examDays: p25a.examDays
+    relearn: pRelearn.items.map((x) => x.reasonCode), self: selfOnly.state, examDays: p25a.examDays, literalFiles
   });
 } catch (e) { spChecks.error = (e && e.message) || String(e); }
 ok('阶段包最小切片：单一源、纯函数判定与容量调度（WP-0）', spChecks.ok, spChecks.error || spChecks.detail);
@@ -439,6 +504,7 @@ try {
   scBox.WB = {};
   fixtureRun(scBox, 'data/final-exam.js');
   fixtureRun(scBox, 'data/stage-pack.js');
+  fixtureRun(scBox, 'src/review-engine.js');
   fixtureRun(scBox, 'src/schedule-engine.js');
   fixtureRun(scBox, 'src/stage-pack.js');
   fixtureRun(scBox, 'src/stage-console.js');
@@ -472,7 +538,7 @@ try {
     sections: /data-stage-subject="SX"/.test(heroSec) && /data-stage-item="SX-4-4-read"/.test(heroSec) && /待学 9 节/.test(heroSec) && /四科逐节/.test(heroSec),
     yuwen: /data-subject="YW"/.test(heroYw) && /16 篇必背/.test(heroYw) && /信息类/.test(heroYw) && /语文题型/.test(heroYw),
     yingyu: /data-subject="YY"/.test(heroYy) && /198 词/.test(heroYy) && /读后续写/.test(heroYy) && /英语题型/.test(heroYy),
-    today: /data-stage-judge="不会"/.test(heroToday) && /data-stage-reason="EVIDENCE_MISSING"/.test(heroToday) && /data-stage-item="SX-4-4-read"/.test(heroToday) && /先清到期 2 张/.test(heroToday) && /错题回炉 1 题/.test(heroToday)
+    today: /data-stage-judge="未学"/.test(heroToday) && /data-stage-reason="EVIDENCE_MISSING"/.test(heroToday) && /data-stage-item="SX-4-4-read"/.test(heroToday) && /先清到期 2 张/.test(heroToday) && /错题回炉 1 题/.test(heroToday)
   };
   const lsBox = fixtureBox();
   const mem = {};
@@ -562,6 +628,43 @@ try {
   });
 } catch (e) { seChecks.error = (e && e.message) || String(e); }
 ok('调度引擎 v1：Stage + Mastery + Review + Capacity 纯函数调度与视图接入（WP-3）', seChecks.ok, seChecks.error || seChecks.detail);
+
+/* ---------- 巩固引擎 v0.1（RC-3 P0-2）：间隔 1/3/7/14＋复测错转回炉＋回炉通过重置 ---------- */
+const rvChecks = { ok: false, detail: '', error: '' };
+try {
+  const rvBox = fixtureBox();
+  rvBox.WB = {};
+  fixtureRun(rvBox, 'src/review-engine.js');
+  const RV = rvBox.WB.ReviewEngine;
+  const rvEv = (day, ok, mode) => ({ id: 'rv-' + day + '-' + (ok ? 'c' : 'w') + '-' + (mode || 'review'), kind: 'quiz_attempt', ts: day + 'T10:00:00+08:00', refs: { unitId: 'U1' }, value: { correct: ok, result: ok ? 'correct' : 'wrong', mode: mode || 'review' } });
+  const mPassed = { U1: { state: '已过关', passedAt: '2026-12-01' } };
+  const baseQ = RV.buildQueue({ mastery: mPassed, events: [], today: '2026-12-01' });
+  const nextDay = RV.buildQueue({ mastery: mPassed, events: [], today: '2026-12-02' });
+  const day2 = RV.buildQueue({ mastery: mPassed, events: [], today: '2026-12-03' });
+  const afterOk = RV.buildQueue({ mastery: mPassed, events: [rvEv('2026-12-02', true)], today: '2026-12-03' });
+  const afterWrong = RV.buildQueue({ mastery: { U1: { state: '需回炉', passedAt: '2026-12-01' } }, events: [rvEv('2026-12-02', false)], today: '2026-12-03' });
+  const afterRelearn = RV.buildQueue({ mastery: mPassed, events: [rvEv('2026-12-02', false), rvEv('2026-12-03', true, 'relearn')], today: '2026-12-04' });
+  const selfEv = RV.buildQueue({ mastery: mPassed, events: [{ id: 'rv-self', kind: 'quiz_attempt', ts: '2026-12-02T10:00:00+08:00', refs: { unitId: 'U1' }, value: { self: true, correct: true, mode: 'review' } }], today: '2026-12-03' });
+  const notPassed = RV.buildQueue({ mastery: { U1: { state: '在学' } }, events: [], today: '2026-12-03' });
+  const full = RV.buildQueue({ mastery: mPassed, events: [rvEv('2026-12-02', true), rvEv('2026-12-05', true), rvEv('2026-12-12', true), rvEv('2026-12-26', true)], today: '2026-12-27' });
+  const fixedA = RV.buildQueue({ mastery: mPassed, events: [rvEv('2026-12-02', true)], today: '2026-12-04' });
+  const fixedB = RV.buildQueue({ mastery: mPassed, events: [rvEv('2026-12-02', true)], today: '2026-12-04' });
+  const rvChk = {
+    schema: RV.schema === 'workbench/review-engine/v1' && RV.INTERVALS.join(',') === '1,3,7,14',
+    a1NextDay: baseQ.reviewQueue.length === 1 && baseQ.reviewQueue[0].due === '2026-12-02' && baseQ.reviewQueue[0].kind === 'due' && baseQ.reviewQueue[0].intervalIndex === 0 && baseQ.reviewQueue[0].times === 0 && nextDay.reviewQueue[0].due === '2026-12-02',
+    a2NoDup: day2.reviewQueue.length === 1 && day2.reviewQueue[0].due === '2026-12-02',
+    a3NextInterval: afterOk.reviewQueue[0].due === '2026-12-05' && afterOk.reviewQueue[0].intervalIndex === 1 && afterOk.reviewQueue[0].times === 1,
+    a4WrongRelearn: afterWrong.reviewQueue[0].kind === 'relearn' && afterWrong.reviewQueue[0].due === '2026-12-02' && afterWrong.reviewQueue[0].intervalIndex === 0,
+    a5RelearnReset: afterRelearn.reviewQueue[0].kind === 'due' && afterRelearn.reviewQueue[0].intervalIndex === 0 && afterRelearn.reviewQueue[0].times === 1 && afterRelearn.reviewQueue[0].due === '2026-12-04',
+    a6SelfIgnored: JSON.stringify(selfEv.reviewQueue) === JSON.stringify(baseQ.reviewQueue),
+    a7NotPassed: notPassed.reviewQueue.length === 0 && notPassed.stale.length === 0,
+    a8Deterministic: JSON.stringify(fixedA) === JSON.stringify(fixedB),
+    finalStale: full.reviewQueue.length === 0 && full.stale.length === 1 && full.stale[0].unitId === 'U1' && full.stale[0].lastPassedAt === '2026-12-26'
+  };
+  rvChecks.ok = Object.values(rvChk).every(Boolean);
+  rvChecks.detail = JSON.stringify({ checks: rvChk, base: baseQ.reviewQueue, ok: afterOk.reviewQueue, wrong: afterWrong.reviewQueue, relearn: afterRelearn.reviewQueue, stale: full.stale });
+} catch (e) { rvChecks.error = (e && e.message) || String(e); }
+ok('巩固引擎 v0.1：间隔 1/3/7/14＋复测错转回炉＋回炉通过重置（RC-3 P0-2）', rvChecks.ok, rvChecks.error || rvChecks.detail);
 
 const fails = results.filter((r) => !r.pass);
 for (const r of results) console.log(`${r.pass ? 'PASS' : 'FAIL'} ${r.name}：${r.detail}`);

@@ -23,6 +23,14 @@
     return Math.max(lo, Math.min(hi, v));
   }
 
+  function isPassedState(s) {
+    return s === '已过关' || s === '会';
+  }
+
+  function isRelearnState(s) {
+    return s === '需回炉' || s === '要回炉';
+  }
+
   function normalizeStage(stage) {
     stage = stage || {};
     var list = Array.isArray(stage.units) && stage.units.length ? stage.units.slice() : (stage.slice ? [stage.slice] : []);
@@ -46,7 +54,7 @@
         out[unitId] = { state: v, reasonCode: '', detail: '', stats: null, rule: null };
       } else if (v && typeof v === 'object') {
         out[unitId] = {
-          state: v.state || '不会',
+          state: v.state || '未学',
           reasonCode: v.reasonCode || '',
           detail: v.detail || '',
           stats: v.stats && typeof v.stats === 'object' ? JSON.parse(JSON.stringify(v.stats)) : null,
@@ -59,7 +67,7 @@
 
   function masteryFor(mastery, unitId) {
     return mastery && mastery[unitId] ? mastery[unitId] : {
-      state: '不会',
+      state: '未学',
       reasonCode: 'EVIDENCE_MISSING',
       detail: '无客观作答；自评不计',
       stats: null,
@@ -158,12 +166,12 @@
     var baseItems = Array.isArray(focusUnit.items) ? focusUnit.items : [];
     var first = baseItems[0];
 
-    if (fm.state === '要回炉' && first) {
+    if (isRelearnState(fm.state) && first) {
       add(unitTask(focusUnit, first, 'R2_RELEARN', { title: '回炉：' + (first.title || '') }));
       r2First[focusUnit.unitId] = true;
     }
 
-    if (fm.state !== '会') {
+    if (!isPassedState(fm.state)) {
       baseItems.slice(0, 2).forEach(function (it, idx) {
         if (!it) return;
         if (idx === 0 && r2First[focusUnit.unitId]) return;
@@ -174,7 +182,7 @@
       for (var i = idx0 + 1; i < stage.units.length; i++) {
         var next = stage.units[i];
         if (!next || !Array.isArray(next.items) || !next.items.length) continue;
-        if (masteryFor(mastery, next.unitId).state === '会') continue;
+        if (isPassedState(masteryFor(mastery, next.unitId).state)) continue;
         add(unitTask(next, next.items[0], 'R4_NEW_UNIT'));
         break;
       }
@@ -203,7 +211,7 @@
     var focusUnit = findUnit(stage.units, stage.currentUnitId) || stage.units[0] || null;
     var focusId = focusUnit ? focusUnit.unitId : '';
     var judgement = focusUnit ? masteryFor(mastery, focusId) : {
-      state: '不会', reasonCode: 'EVIDENCE_MISSING', detail: '阶段包未加载', stats: null, rule: null
+      state: '未学', reasonCode: 'EVIDENCE_MISSING', detail: '阶段包未加载', stats: null, rule: null
     };
     var candidates = candidatesOf(stage, mastery, review, focusUnit);
     var r1s = candidates.filter(function (c) { return c.reasonCode === 'R1_DUE_REVIEW'; });

@@ -138,7 +138,7 @@
     else if (examDays === 0) headline = '今天就是' + (examStatus === 'confirmed' ? '考试日' : '估算考试日');
     else headline = (examStatus === 'confirmed' ? '考试日已过 ' : '估算考试日已过 ') + Math.abs(examDays) + ' 天';
     var items = plan && Array.isArray(plan.items) ? plan.items : [];
-    var judgement = plan && plan.judgement ? plan.judgement : { state: '不会', detail: '阶段包未加载', reasonCode: 'EVIDENCE_MISSING' };
+    var judgement = plan && plan.judgement ? plan.judgement : { state: '未学', detail: '阶段包未加载', reasonCode: 'EVIDENCE_MISSING' };
     var meta = '估算 ' + examShort + (rangeText ? ' · 窗口 ' + rangeText : '');
     return {
       schema: 'workbench/stage-console/v1',
@@ -284,7 +284,7 @@
     if (!m.todayPlan) return '<div class="pg-console-empty">阶段包调度未加载。</div>';
     var p = m.todayPlan;
     var j = m.judgement || {};
-    var pillCls = j.state === '会' ? 'teal' : j.state === '要回炉' ? 'amber' : 'blue';
+    var pillCls = (j.state === '已过关' || j.state === '会') ? 'teal' : ((j.state === '需回炉' || j.state === '要回炉') ? 'amber' : 'blue');
     var itemsHtml = m.items.length ? m.items.map(function (it) {
       return '<div class="pg-console-item" data-stage-item-row="' + esc(it.taskId) + '">' +
         '<div><span class="kicker">' + esc(it.reasonCode) + ' · ' + esc(it.reasonLabel) + '</span><b>' + esc(it.title) + '</b><small>' + esc(it.minutes) + ' 分钟</small></div>' +

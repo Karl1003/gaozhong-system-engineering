@@ -1,0 +1,81 @@
+{
+  "page": {
+    "judge": "未学",
+    "reason": "EVIDENCE_MISSING",
+    "judgeText": "判定 · 未学无客观作答；自评不计过关线：20 道基础题 ≥16（正确率 ≥80%）且错题回炉通过；自评不计R3_NEXT_STEP · 在学下一小步读课本 4.4 + 例题，说出定义域与图象要点10 分钟开始 →R3_NEXT_STEP · 在学下一小步遮答案重做例题 + 基础题 5—8 道15 分钟开始 →",
+    "packVersion": "2026-12-27.3",
+    "overflow": false
+  },
+  "runtime": {
+    "hasReviewEngine": true,
+    "states": {
+      "UNLEARNED": "未学",
+      "LEARNING": "在学",
+      "PASSED": "已过关",
+      "RELEARN": "需回炉"
+    },
+    "j01": {
+      "state": "需回炉",
+      "reason": "KEEP_RELEARN",
+      "pending": 4
+    },
+    "jPass": {
+      "state": "已过关",
+      "reason": "PASS_OBJECTIVE",
+      "passedAt": "2026-12-20",
+      "refs": 20
+    },
+    "planPass": {
+      "items": [
+        "R1_DUE_REVIEW"
+      ],
+      "queue": [
+        {
+          "unitId": "SX-4-4",
+          "due": "2026-12-21",
+          "kind": "due",
+          "times": 0,
+          "intervalIndex": 0,
+          "lastReviewedAt": "2026-12-20"
+        }
+      ]
+    },
+    "planEmpty": {
+      "state": "未学",
+      "items": [
+        "R3_NEXT_STEP",
+        "R3_NEXT_STEP"
+      ],
+      "queue": 0
+    },
+    "feRaw": {
+      "date": "",
+      "dateLabel": "",
+      "likely": ""
+    },
+    "examDate": "2027-01-25",
+    "cd": {
+      "date": "2027-01-25",
+      "dateLabel": "2027-01-25（周一）",
+      "days": 29,
+      "likely": "最可能 2027-01-25（周一）至 01-27（周三）"
+    },
+    "weekRange": "1.25—1.29"
+  },
+  "checks": {
+    "boot": true,
+    "pack": true,
+    "reviewEngine": true,
+    "i01": true,
+    "pass": true,
+    "planPass": true,
+    "planEmpty": true,
+    "examSingle": true,
+    "examWeek": true,
+    "noOverflow": true,
+    "errors": true
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "profile": "D:\\Temp\\szt-rc3-JLJGCQ"
+}

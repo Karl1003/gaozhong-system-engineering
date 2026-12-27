@@ -139,10 +139,12 @@
       return '<button class="btn' + (i === 0 ? ' lp-go' : ' ghost') + '" data-action="ls-start-sec" data-sec="' + e(it.unitId || p.unitId) + '" data-stage-item="' + e(it.taskId) + '" data-stage-code="' + e(it.reasonCode) + '" data-stage-engine="' + e(p.engineSchema || '') + '">' +
         (i === 0 ? '开始：' : '第 ' + (i + 1) + ' 件：') + e(it.shortTitle || it.title) + ' →</button>';
     }).join('');
-    acts += '<span class="pill ' + (j.state === '会' ? 'teal' : (j.state === '要回炉' ? 'amber' : 'blue')) + '" data-stage-judge="' + e(j.state) + '" data-stage-reason="' + e(j.reasonCode) + '" data-stage-detail="' + e(j.detail) + '">判定：' + e(j.state) + '（自评不计）</span>';
+    var judgePassed = j.state === '已过关' || j.state === '会';
+    var judgeRelearn = j.state === '需回炉' || j.state === '要回炉';
+    acts += '<span class="pill ' + (judgePassed ? 'teal' : (judgeRelearn ? 'amber' : 'blue')) + '" data-stage-judge="' + e(j.state) + '" data-stage-reason="' + e(j.reasonCode) + '" data-stage-detail="' + e(j.detail) + '">判定：' + e(j.state) + '（自评不计）</span>';
     return slideHtml({
       esc: e,
-      tone: j.state === '会' ? 'teal' : (j.state === '要回炉' ? 'amber' : 'blue'),
+      tone: judgePassed ? 'teal' : (judgeRelearn ? 'amber' : 'blue'),
       pill: '阶段包 · 调度引擎 v1',
       kicker: '高一上期末 · 当前判定：' + j.state + ' · ' + (j.detail || ''),
       title: title,

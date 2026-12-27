@@ -64,6 +64,7 @@ python scripts/verify_domains.py      # 14/14 PASS（定义域/不等式/反函�
 python scripts/verify_holds.py        # 18/18 PASS（5 道 hold 草稿的结论复核）
 python scripts/check_docs.py          # 本说明里的数字与回执对账，0 错误
 python scripts/check_merged_vs_candidates.py   # 已合入题库 vs 候选件：改完后应为 diffCount 0
+python scripts/gen_new_merge_pack.py           # 重生成 4 道未合入候选的字段级合入包
 ```
 
 ## 七、RA 朗读批量（第三轮任务 2）：已作废（主线按授权口径下掉整条链路）
@@ -205,3 +206,22 @@ python scripts/check_merged_vs_candidates.py   # 已合入题库 vs 候选件：
 **改完怎么验收**：跑 `python scripts/check_merged_vs_candidates.py`——现在输出 `mergedTotal 29 / diffCount 9 / diffIds [419, 443, 57] / notMerged [429, 434, 438, 446]`，主线照 patch 改完后应变成 `diffCount 0`（报告 `receipts/merged-diff.json`）。本轮已核对：除这 3 道，其余 26 道合入内容与候选件**逐字一致**，没有别的合并漂移。
 
 **一个过程提醒**：`statusReason` 写的是「答案/解析经专项线推导并由主线异源复核（29/29）」，但 419 与 57 的错读没被这次异源复核挡住——说明「异源复核」当时是对着同一份 OCR 题面做的。建议后续异源复核至少对含 √／分式／指数的题回教材页核题面。
+
+## 十五、4 道未合入候选的合入包（2026-12-27 晚）
+
+`merge/新候选合入包-给主线.md` ＋ `merge/new-candidates-patch.jsonl`（**28 条字段改动**），生成脚本 `scripts/gen_new_merge_pack.py`（只读 banks＋候选件）。
+
+范围：**429、434、438、446**——题库里已有同 id 的 needs-repair 条目，所以合入＝按 id 更新字段，不是新增。
+
+| id | 教材位置 | 改动字段 |
+|---|---|---|
+| TEXTBOOK-B-SX-429 | B版 p29 习题4-2A 第7题 | stem、answer、solution、hasAnswer、hasSolution、quality、answerSource |
+| TEXTBOOK-B-SX-434 | B版 p30 习题4-2B 第5题 | 同上 |
+| TEXTBOOK-B-SX-438 | B版 p30 习题4-2C 第2题 | 同上 |
+| TEXTBOOK-B-SX-446 | B版 p33 习题4-3B 第3题 | 同上 |
+
+旧值正好暴露了 OCR 失真：429 记作 `y=lg√x`／`y=ln（x-1）2`、434 记作 `y=8log2√x`、438 记作 `f（x1+x22）`、446 记作 `y=1x+2-1`——这些都已按教材页实读改写。
+
+**元数据（写权归主线）**：`question-map` 与 `admission-status` 里这 4 条仍是 `needs-repair`，合入时改 `active` 并补 `statusReason`／`statusEvidence`；生成物 `应用/data/quiz/*.js` 按流水线重生成。
+
+**合入后验收**：`check_merged_vs_candidates.py` 期望 `diffCount 0`、`notMerged []`；`verify_answers.py` 期望 33/33。

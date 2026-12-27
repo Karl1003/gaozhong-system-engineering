@@ -69,9 +69,19 @@
       "sha256": "240c7e2b8685da7cb20328f4e2b112523d9edbba7eded7e0ed3c933c31ff5f50"
     },
     {
+      "path": "merge/new-candidates-patch.jsonl",
+      "bytes": 8095,
+      "sha256": "9af70ce42475fe3488ca3e898ed4bae150b198a206da90c9884e4b9b05372ace"
+    },
+    {
       "path": "merge/已合入答案更正-给主线.md",
       "bytes": 6250,
       "sha256": "aeb1c282faff4320ae8ff7993a5d632e404eea76e461f179da1e61b5920f1e19"
+    },
+    {
+      "path": "merge/新候选合入包-给主线.md",
+      "bytes": 2665,
+      "sha256": "d95235b0ad3baf62e50e9d52c00f32be65a1451b5cf44040f05938ac6aa71afe"
     },
     {
       "path": "qa-spotcheck/A版-p147.png",
@@ -110,8 +120,8 @@
     },
     {
       "path": "README-交付说明.md",
-      "bytes": 19042,
-      "sha256": "edca426084670f009e1b3d900ea05d1002c99c7b71a9cb7abf5a00aef2d3089b"
+      "bytes": 20493,
+      "sha256": "fc9b1203f614db4960fa78ab686905840f473f24ab196d73f561725caf0bd732"
     },
     {
       "path": "receipts/check-report.json",
@@ -182,6 +192,11 @@
       "path": "scripts/gen_merged_fix_pack.py",
       "bytes": 6217,
       "sha256": "400831067cdab0a0268a8c2add5e18a932c2bc552a99ec02bf256963679cd4f9"
+    },
+    {
+      "path": "scripts/gen_new_merge_pack.py",
+      "bytes": 4767,
+      "sha256": "641066d80c748d9ff8f14013dfd577296d8b1b5b26b1f3c06bdcc43a3111ef12"
     },
     {
       "path": "scripts/repair_ocr_holds.py",
@@ -342,5 +357,18 @@
       ],
       "note": "其余 26 道合入内容与候选件逐字一致，无额外漂移"
     }
+  },
+  "newMergePack": {
+    "readme": "merge/新候选合入包-给主线.md",
+    "patch": "merge/new-candidates-patch.jsonl",
+    "script": "scripts/gen_new_merge_pack.py",
+    "ids": [
+      "TEXTBOOK-B-SX-429",
+      "TEXTBOOK-B-SX-434",
+      "TEXTBOOK-B-SX-438",
+      "TEXTBOOK-B-SX-446"
+    ],
+    "fieldChanges": 28,
+    "note": "题库已有同 id needs-repair 条目，合入＝按 id 更新字段；qm 状态改 active 归主线"
   }
 }

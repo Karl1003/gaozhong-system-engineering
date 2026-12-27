@@ -50,8 +50,8 @@
     },
     {
       "path": "candidates/sx44-candidates.jsonl",
-      "bytes": 63506,
-      "sha256": "d8b9c98c8d3820ccee4e70433d12c5ae2308369140bbd240e74bc6cbdd2ef091"
+      "bytes": 63736,
+      "sha256": "748540e086650a008d08f768ade93b476b1ed334d6bab476d83cfb956516fa5e"
     },
     {
       "path": "qa-spotcheck/B版-p28.png",
@@ -75,8 +75,8 @@
     },
     {
       "path": "README-交付说明.md",
-      "bytes": 12806,
-      "sha256": "bdda44ef175f5e9191e902b6d6231ed907b9cdee719f3dec245e9ceefc2b161f"
+      "bytes": 13981,
+      "sha256": "159ada5d6b310d01fccaac5f8ae394f422af19c8fea119ecb89ce8ccaeb67d48"
     },
     {
       "path": "receipts/check-report.json",
@@ -110,8 +110,8 @@
     },
     {
       "path": "scripts/fix_root_misread.py",
-      "bytes": 3291,
-      "sha256": "d6b60f6dc3522d36f0b009d087130807826e6bf68a4f585328296180d036fc2c"
+      "bytes": 4111,
+      "sha256": "0da1e76a890ef84f58cbfefe83d99ee15a3d288d29bc8b1d4cb82da81b3eab65"
     },
     {
       "path": "scripts/gen_coverage.py",
@@ -164,14 +164,16 @@
     "verify": "scripts/verify_domains.py 11/11 PASS"
   },
   "rootMisreadFixes": {
-    "count": 2,
+    "count": 3,
     "ids": [
       "TEXTBOOK-B-SX-419",
-      "TEXTBOOK-SX-57"
+      "TEXTBOOK-SX-57",
+      "TEXTBOOK-B-SX-443"
     ],
-    "evidence": "B版 p28 400dpi、A版 p147 400dpi 实读",
-    "changes": "419(4) log₃√x→√(log₃x)，答案 (0,+∞)→[1,+∞)；57(1) √(log₂x)→∛(log₂x)，答案 [1,+∞)→(0,+∞)",
-    "script": "scripts/fix_root_misread.py"
+    "evidence": "B版 p24/p28/p29/p30/p33 与 A版 p147 逐页实读（300—400dpi）",
+    "changes": "419(4) log₃√x→√(log₃x)，答案 (0,+∞)→[1,+∞)；57(1) √(log₂x)→∛(log₂x)，答案 [1,+∞)→(0,+∞)；443(1) −3x→−3/x（结论不变）",
+    "script": "scripts/fix_root_misread.py",
+    "stemReview": "33/33 题面已回教材页核过"
   },
   "qaSpotcheck": {
     "dir": "qa-spotcheck/",

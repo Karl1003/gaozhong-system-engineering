@@ -141,3 +141,4 @@
 {"event":"mainline-write-token-register","by":"主线(A 总控与施工)","ts":"2026-12-27T16:41:00+08:00","summary":"ML-20261227-38 登记：6.1 确认五步与出包覆盖安装（6.1.0-M5D179 出包并覆盖 D:\\Apps\\守中致通，数据目录不动）"}
 {"event":"mainline-fix-landed","by":"主线(A 总控与施工)","ts":"2026-12-27T16:41:00+08:00","summary":"ML-20261227-38 完成：6.1.0-M5D179 出包覆盖安装（退出码 0，resources/web/VERSION 6.1.0-M5D179，卸载项 6.1.0，数据目录未动）；确认五步前 4 步真用 PASS、第 5 步仅结构预览（nextDayConfirmed=false）；安装版托盘图标缺失修复（build-desktop.ps1 暂存复制 app-icon.ico＋main.js 记录 tray create failed），重建重装后安装版探针 29/0、后台播放通过；check-all 28/0、build-all 幂等 9e94473d6afd、合宪 PASS；6.1 可先用，不宣告完整验收通过"}
 {"event":"mainline-write-token-release","by":"主线(A 总控与施工)","ts":"2026-12-27T16:41:00+08:00","summary":"释放 ML-20261227-38（6.1 出包覆盖安装与确认五步留痕完成）"}
+{"event":"mainline-push-succeeded","by":"主线(A 总控与施工)","ts":"2026-12-27T16:42:00+08:00","summary":"主线推送成功：3339c2da..c689000c main -> main，回读 origin/main=c689000c（含 4b35de20、fc65bab6、c689000c）"}

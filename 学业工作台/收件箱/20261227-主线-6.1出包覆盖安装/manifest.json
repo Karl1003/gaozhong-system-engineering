@@ -21,8 +21,8 @@
   "files": [
     {
       "path": "学业工作台/收件箱/20261227-主线-6.1出包覆盖安装/交付回执.md",
-      "bytes": 7683,
-      "sha256": "6f0b3e7aeb35eff2e23484d8861540c861c961e6e247031bb76498bb3420a578"
+      "bytes": 7593,
+      "sha256": "861ac25b216dc2ed19a3532f3ad407cbc749d760c2106a569e4bf1114f3f3b61"
     },
     {
       "path": "学业工作台/盘点/改革回执/6.1-出包覆盖安装-20261227/build-all-idempotent.log",
@@ -38,6 +38,11 @@
       "path": "学业工作台/盘点/改革回执/6.1-出包覆盖安装-20261227/check-all-final.log",
       "bytes": 2824,
       "sha256": "bbe57b7b33c0eda7a000e4541429a6ba99c8d75eb3c97c73478a931dde1b2f9b"
+    },
+    {
+      "path": "学业工作台/盘点/改革回执/6.1-出包覆盖安装-20261227/fix_push_status.mjs",
+      "bytes": 4042,
+      "sha256": "8351247d03dd66b5a7822eb84bf3a4cc71a07a60c45392319fb6ce9c7db7b8a1"
     },
     {
       "path": "学业工作台/盘点/改革回执/6.1-出包覆盖安装-20261227/installed-61-desktop.log",
@@ -161,8 +166,8 @@
     },
     {
       "path": "学业工作台/盘点/改革接力台/状态-主线.md",
-      "bytes": 124682,
-      "sha256": "f3caa002b57833f5b5d6013f8adda7c8608b76735f083c03bee5a7db97496075"
+      "bytes": 124741,
+      "sha256": "366e8516c028c9272313b50d2b8bd5b821da945aac7911cb330db66a1407208a"
     },
     {
       "path": "学业工作台/更新日志.md",
@@ -171,33 +176,33 @@
     },
     {
       "path": "学业工作台/盘点/改革执行台账-20261224.md",
-      "bytes": 167772,
-      "sha256": "bbb6c66dfde82f62ba08f1c7861f2152569e26fd4451e3d6eaf26a7d2880c9df"
+      "bytes": 167807,
+      "sha256": "28c2e79169eaa3b1dd5fc71b458c0ee295f2d0f99e9ddf605ec8add986a5cdb3"
     },
     {
       "path": "本地AGENTS/决策台账.md",
-      "bytes": 245157,
-      "sha256": "6dbae1e9b57b4bc10b1b988db4b4697d81d26b68779c3760c35038f27663d49b"
+      "bytes": 245238,
+      "sha256": "e571a28b9d25f97041284bb6090c791ec61cd6877020af3da4ce13347e02bfb6"
     },
     {
       "path": "学业工作台/盘点/四线任务分配体系-20261227.md",
-      "bytes": 31370,
-      "sha256": "8b238b251047b46d407ab494a8ab0f122e5a22ee721f83a1de58fdad14c22b57"
+      "bytes": 31390,
+      "sha256": "9df7d6528fe7e7912e093e8051cd8aff17b43c2bb0d1673c1ae1bf70224eecc7"
     },
     {
       "path": "本地AGENTS/工作总线/锁表.md",
-      "bytes": 46984,
-      "sha256": "68ba7915d732f94bfcede7df3360bfb5fe1e1c978fbe8c19fe139ccd10fa4076"
+      "bytes": 47020,
+      "sha256": "45ecbc90963c3fe3fd1e7a6449790be7c8a2950586803de84ae0cb461bc06e9b"
     },
     {
       "path": "本地AGENTS/工作总线/总控台.md",
-      "bytes": 40038,
-      "sha256": "59f7a373945b2a1c8747f6cf44f0f50a788b822b4cd4078fe34227c49727e1ae"
+      "bytes": 40102,
+      "sha256": "cb69b5e51353d947caedad839c96e044ad396c1ea08d258a01801850f79fdf2f"
     },
     {
       "path": "本地AGENTS/工作总线/流水.jsonl",
-      "bytes": 78270,
-      "sha256": "d6d30c6e5feb0fb1b6c762d09d915eacea5bce73e286bc58ffb93fe4dbcf553c"
+      "bytes": 78507,
+      "sha256": "914506468bb9a6ab223a802925e3e84cf17f21fc7e7346027017f3e8651673e2"
     }
   ]
 }

@@ -1035,6 +1035,122 @@ function tableMarkdown() {
   return lines.join('\n');
 }
 
+function actionBoard() {
+  const lines = [];
+  lines.push('# 总装接力行动台（自动生成）');
+  lines.push('');
+  lines.push('> 生成规则：读取 `状态/*.json` 与 `项目总表.json`；任一窗口跑 `relay-dispatch.mjs` 时刷新。用户只需看「这一轮你只需做」，照着给窗口发「接力」，不用自己读回执判断。');
+  const now = new Date();
+  const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  lines.push(`> 更新时间：${stamp}`);
+  lines.push('');
+
+  const actions = [];
+  const noActions = [];
+  const pending = projects.filter((p) => stateOf(p).status === '待验收');
+  const mainIds = ['守中致通-大项目', '解行相应-大项目', '巧传成范-大项目', '法依程式-大项目'];
+  const mainProjectByConv = { '守中致通-大项目': 'P-100', '解行相应-大项目': 'P-200', '巧传成范-大项目': 'P-300', '法依程式-大项目': 'P-400' };
+
+  for (const cid of mainIds) {
+    const c = convById.get(cid);
+    if (!c) continue;
+    const main = projectById.get(mainProjectByConv[cid]) || projects.filter((p) => p.ownerConversation === cid).sort((a, b) => String(a.id).localeCompare(String(b.id)))[0];
+    if (!main) continue;
+    const s = stateOf(main);
+    const label = `${main.id} ${main.name}`;
+    const status = s.status;
+    let action = '不发';
+    let why = '';
+    if (status === '进行中' || status === '打回') {
+      const childPending = childrenOf(main.id).filter((p) => stateOf(p).status === '待验收');
+      if (/等用户开/.test(s.nextAction || '')) {
+        action = '暂不发（等小窗）';
+        why = '下一棒写着等用户开小窗；不想开就回总装让大窗收口';
+      } else if (childPending.length > 0) {
+        action = '发「接力」';
+        why = `有 ${childPending.length} 份子项目回执待验收：${childPending.map((p) => `${p.id} ${p.name}`).join('、')}`;
+      } else {
+        action = '发「接力」';
+        why = '按接力入口的下一棒继续推进';
+      }
+    } else if (status === '待启动') {
+      action = '首次启动：粘开工提示词';
+      why = `窗口「${cid}」`;
+    } else if (status === '待验收') {
+      action = '不发（等验收）';
+      why = '主项目待验收';
+    } else if (status === '已完成') {
+      action = '不发（等下一阶段）';
+      why = '主项目已完成';
+    } else if (status === '阻塞') {
+      action = '不发（找总装）';
+      why = (s.blockedBy || []).join('、') || '阻塞待处理';
+    } else if (status === '待命') {
+      action = '不发（待命）';
+      why = '等总装下一阶段调度';
+    }
+    const item = { label, action, why, status };
+    if (action.startsWith('发「接力」') || action.startsWith('首次启动')) actions.push(item);
+    else noActions.push(item);
+  }
+
+  if (convById.get('验收线')) {
+    if (pending.length > 0) {
+      actions.push({ label: '06-验收线', action: '发「接力」', why: `待验收 ${pending.length} 个：${pending.map((p) => `${p.id} ${p.name}`).join('、')}`, status: `${pending.length} 个待验收` });
+    } else {
+      noActions.push({ label: '06-验收线', action: '不发（空闲）', why: '当前无待验收项目', status: '空闲' });
+    }
+  }
+
+  const p407 = projectById.get('P-407');
+  if (p407) {
+    const s = stateOf(p407);
+    if (s.status === '进行中' || s.status === '打回') {
+      actions.push({ label: 'P-407 外部情报与资源采集', action: '按需发「接力」', why: '专门按需窗，不占常驻；也可由法依程式子智能体代做', status: s.status });
+    } else {
+      noActions.push({ label: 'P-407 外部情报与资源采集', action: '按需，不必现在发', why: `状态：${s.status}；要收外部资源时再开`, status: s.status });
+    }
+  }
+
+  lines.push('## 这一轮你只需做');
+  if (actions.length === 0) {
+    lines.push('暂无要发的接力；等总装或验收线回稿。');
+  } else {
+    actions.forEach((a, i) => lines.push(`${i + 1}. 给 **${a.label}** ${a.action}${a.why ? ` —— ${a.why}` : ''}`));
+  }
+  lines.push('');
+
+  lines.push('## 现在不用管');
+  if (noActions.length === 0) lines.push('无');
+  for (const a of noActions) lines.push(`- **${a.label}**（${a.status}）：${a.action}${a.why ? ` —— ${a.why}` : ''}`);
+  lines.push('');
+
+  lines.push('## 小项目窗口状态');
+  const activeSmalls = projects.filter((p) => {
+    const c = convById.get(p.ownerConversation);
+    const s = stateOf(p);
+    return c && c.windowPolicy === 'ephemeral' && ['进行中', '待验收', '打回', '阻塞'].includes(s.status);
+  });
+  if (activeSmalls.length === 0) {
+    lines.push('无');
+  } else {
+    for (const p of activeSmalls) {
+      const s = stateOf(p);
+      const hint = s.status === '待验收' ? '已回稿，等验收；不用发「接力」' : s.status === '进行中' ? '进行中，可发「接力」收尾' : s.status === '打回' ? '打回，按大项目调度处理' : '阻塞：找总装';
+      lines.push(`- ${p.id} ${p.name}（${p.ownerConversation}）：${s.status} —— ${hint}`);
+    }
+  }
+  lines.push('');
+
+  lines.push('## 总装判断规则');
+  lines.push('- 大项目「进行中」→ 给该窗口发「接力」；「待验收/已完成/阻塞/待启动」按上表。');
+  lines.push('- 验收线有待验收队列 → 给验收线发「接力」；没有就空闲。');
+  lines.push('- 小项目已回稿待验收 → 不再给它发「接力」，由大项目整合验收、验收线独立验收。');
+  lines.push('- 不想判断时，给总装发「巡检」即可刷新本表。');
+  lines.push('');
+  return lines.join('\n');
+}
+
 if (CHECK_ONLY) {
   const waveSummary = ['W0', 'W1', 'W2', 'W3'].map((w) => `${w} ${conversations.filter((c) => c.launchWave === w).length}`).join(' / ');
   const policySummary = ['resident', 'on-demand', 'ephemeral'].map((p) => `${windowLabel(p)} ${conversations.filter((c) => c.windowPolicy === p).length}`).join(' / ');
@@ -1059,5 +1175,6 @@ writeIfChanged(path.join(BASE, '项目总表.md'), tableMarkdown());
 writeIfChanged(path.join(DESK_DIR, '开窗台.md'), windowDesk());
 writeIfChanged(path.join(DESK_DIR, '对话入口索引.md'), entryIndex());
 writeIfChanged(path.join(DESK_DIR, '交接总入口.md'), handoverEntry());
+writeIfChanged(path.join(DESK_DIR, '接力行动台.md'), actionBoard());
 
-console.log(`项目体系已生成：立项卡 ${projects.length} 份；接力入口 ${conversations.length} 份；开工提示词 ${conversations.length} 份；开窗台 1 份；入口索引 1 份；交接总入口 1 份；元素 ${projects.reduce((n, p) => n + p.elements.length, 0)} 个。`);
+console.log(`项目体系已生成：立项卡 ${projects.length} 份；接力入口 ${conversations.length} 份；开工提示词 ${conversations.length} 份；开窗台 1 份；入口索引 1 份；交接总入口 1 份；接力行动台 1 份；元素 ${projects.reduce((n, p) => n + p.elements.length, 0)} 个。`);

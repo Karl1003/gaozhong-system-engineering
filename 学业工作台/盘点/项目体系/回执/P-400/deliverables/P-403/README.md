@@ -1,0 +1,10 @@
+# P-403 可验收成果（P-400 汇总）
+
+- 来源：子智能体 `p403-datacontract`（前棒，E01/E02）与 `p403-datacontract-r2`（续跑，E03/E04）只读草案；主对话复核并汇总到本目录。
+- 文件：`数据表与契约盘点.md`、`引用完整性与迁移缺口.md`、`skills/sz-data-contract-inventory/SKILL.md`。
+- 关键结论：
+  - 「64 张表」= `content/build/tables.json` 建设区 64 表（ID 唯一 64，无 owner/version，verifiedAt 0/64，status 全 title-extracted），不是运行数据表；`应用/data/` 实为 146 文件、`应用/contracts/` 14 JSON。
+  - 契约：3/14 有 version（module-contract 6.1.0-M5D179、learning-evidence 1.1.1、engineering-ledger 6.0.1-M5D178 落后）；11/14 无 version、11/14 无 owner；发现计数两套并存等不一致。
+  - 引用/迁移：11 项机检缺口；唯一状态迁移脚本 `migrate-state.mjs`（workbench-state/v1）无备份/回滚验收；内容层旧格式兼容待核。
+- 边界：未改 `data/`、`contracts/`、产品、法、状态；不删表、不改大版本。
+- 待核：部分 check-* 脚本全文、两套计数口径、迁移回滚方案。

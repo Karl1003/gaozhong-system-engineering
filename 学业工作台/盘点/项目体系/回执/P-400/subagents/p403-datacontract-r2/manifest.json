@@ -1,0 +1,39 @@
+{
+  "subagent": "p403-datacontract-r2",
+  "project": "P-403",
+  "parent": "P-400 法依程式-大项目",
+  "role": "续跑只读复核（引用完整性与迁移缺口）",
+  "date": "2026-12-28",
+  "wroteBy": "子智能体 p403-datacontract-r2 回报；工具预算耗尽未落盘，由主对话据回报代写",
+  "writeScope": "学业工作台/盘点/项目体系/回执/P-400/subagents/p403-datacontract-r2/",
+  "inputsRead": [
+    "学业工作台/盘点/项目体系/回执/P-400/subagents/p403-datacontract/数据表与契约盘点.md",
+    "学业工作台/应用/scripts/check-refs.mjs",
+    "学业工作台/应用/scripts/check-connect.mjs",
+    "学业工作台/应用/scripts/check-architecture.mjs",
+    "学业工作台/应用/scripts/check-modules.mjs",
+    "学业工作台/应用/scripts/check-relations.mjs",
+    "学业工作台/应用/scripts/check-state.mjs",
+    "学业工作台/应用/scripts/migrate-state.mjs",
+    "学业工作台/应用/docs/对象连接总表.md"
+  ],
+  "outputs": [
+    "引用完整性与迁移缺口.md",
+    "skills/sz-data-contract-inventory/SKILL.md",
+    "summary.md",
+    "manifest.json",
+    "HANDOFF.md"
+  ],
+  "keyFindings": [
+    "check-refs/check-connect/check-architecture 等覆盖多数引用，但 64 表 id 唯一、契约 version/owner、计数一致性等 11 项缺口无闸门",
+    "唯一状态迁移脚本 migrate-state.mjs（workbench-state/v1，v0→v1），无备份/回滚验收；内容层旧格式兼容待核",
+    "前棒已确认 64 表为 content/build/tables.json 建设区表，不是应用运行数据表"
+  ],
+  "outcome": "完成（只读草案，主对话代写落盘）",
+  "openItems": [
+    "未读部分 check-* 脚本全文",
+    "两套计数口径待裁",
+    "迁移回滚方案待有写权者定"
+  ],
+  "elapsed": "待核（子智能体未回报耗时）"
+}

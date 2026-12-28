@@ -1,0 +1,200 @@
+{
+  "schema": "shouzhong/content-health-snapshot/v1",
+  "generatedAt": "2026-12-28",
+  "baseline": {
+    "commit": "9387af27",
+    "date": "2026-12-21",
+    "note": "周增量基线；基线不可得时对应项为 null/待核"
+  },
+  "current": {
+    "learning": {
+      "total": 815,
+      "active": 32,
+      "needsRepair": 771,
+      "quarantined": 12
+    },
+    "factory": {
+      "batchId": "2026-12-27-A",
+      "createdAt": "2026-12-27",
+      "total": 50,
+      "active": 50,
+      "withoutSecId": 50
+    },
+    "questionMap": {
+      "mapped": 815,
+      "unmapped": 75
+    },
+    "quiz": {
+      "total": 2072,
+      "bySubject": {
+        "HX": 366,
+        "SX": 1074,
+        "WL": 307,
+        "SW": 34,
+        "YY": 268,
+        "YW": 23
+      },
+      "bySource": {
+        "gk2026-hb": 163,
+        "gk2025-hb": 5,
+        "guide": 919,
+        "textbook": 245,
+        "textbook-b": 740
+      }
+    },
+    "cards": {
+      "boards": 43,
+      "cardsInBoards": 1670,
+      "cardsTotal": 1947,
+      "unassigned": 16
+    },
+    "topics": {
+      "active": 20,
+      "gapQuiz": 398,
+      "gapQuizAll": 466,
+      "openSlots": 97,
+      "openSlotsOpen": 85,
+      "filledSlots": 12
+    },
+    "gaps": {
+      "silentMissed": 1182,
+      "noProv": 122,
+      "noBody": 143,
+      "noGsrc": 113,
+      "sectionLabs": 46
+    },
+    "bySubject": {
+      "YW": {
+        "code": "YW",
+        "name": "语文",
+        "chapters": 9,
+        "sections": 43,
+        "nodes": 319,
+        "entries": 0,
+        "active": 0,
+        "needsRepair": 0,
+        "quarantined": 0,
+        "unmapped": 0,
+        "quiz": 23,
+        "factoryActive": 0
+      },
+      "SX": {
+        "code": "SX",
+        "name": "数学",
+        "chapters": 6,
+        "sections": 25,
+        "nodes": 205,
+        "entries": 672,
+        "active": 32,
+        "needsRepair": 628,
+        "quarantined": 12,
+        "unmapped": 16,
+        "quiz": 1074,
+        "factoryActive": 16
+      },
+      "YY": {
+        "code": "YY",
+        "name": "英语",
+        "chapters": 6,
+        "sections": 41,
+        "nodes": 270,
+        "entries": 0,
+        "active": 0,
+        "needsRepair": 0,
+        "quarantined": 0,
+        "unmapped": 0,
+        "quiz": 268,
+        "factoryActive": 0
+      },
+      "WL": {
+        "code": "WL",
+        "name": "物理",
+        "chapters": 4,
+        "sections": 19,
+        "nodes": 39,
+        "entries": 63,
+        "active": 0,
+        "needsRepair": 63,
+        "quarantined": 0,
+        "unmapped": 14,
+        "quiz": 307,
+        "factoryActive": 14
+      },
+      "HX": {
+        "code": "HX",
+        "name": "化学",
+        "chapters": 4,
+        "sections": 11,
+        "nodes": 81,
+        "entries": 72,
+        "active": 0,
+        "needsRepair": 72,
+        "quarantined": 0,
+        "unmapped": 19,
+        "quiz": 366,
+        "factoryActive": 19
+      },
+      "SW": {
+        "code": "SW",
+        "name": "生物",
+        "chapters": 6,
+        "sections": 19,
+        "nodes": 33,
+        "entries": 8,
+        "active": 0,
+        "needsRepair": 8,
+        "quarantined": 0,
+        "unmapped": 26,
+        "quiz": 34,
+        "factoryActive": 1
+      }
+    }
+  },
+  "weeklyDelta": {
+    "active": {
+      "from": 3,
+      "to": 32,
+      "delta": 29,
+      "note": "按 statusUpdatedAt：2026-12-25 active 3 条；2026-12-27 H1 合入新增 29 条"
+    },
+    "needsRepair": {
+      "from": 800,
+      "to": 771,
+      "delta": -29
+    },
+    "quarantined": {
+      "from": 12,
+      "to": 12,
+      "delta": 0
+    },
+    "quizTotal": {
+      "from": 1332,
+      "to": 2072,
+      "delta": 740,
+      "note": "含 textbook-b 入题库 +740"
+    },
+    "cardsInBoards": {
+      "from": 1868,
+      "to": 1670,
+      "delta": -198,
+      "note": "口径/归档变化，非新增，不当作增长"
+    },
+    "cardsTotal": {
+      "from": 1884,
+      "to": 1947,
+      "delta": 63
+    },
+    "factoryActive": {
+      "from": 0,
+      "to": 50,
+      "delta": 50,
+      "note": "工厂首批 2026-12-27；基线无工厂账，不并入学习账"
+    }
+  },
+  "notes": [
+    "学习准入账与内容工厂账分列，禁止相加。",
+    "repairQueue 只含 needs-repair；quarantined 单列。",
+    "周增量基线 commit 9387af27（2026-12-21）；工厂账为首批，不并入学习账。",
+    "卡片数存在多套口径，首版只显示 content/manifest 口径。"
+  ]
+}

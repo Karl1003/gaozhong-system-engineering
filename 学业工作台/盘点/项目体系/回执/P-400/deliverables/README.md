@@ -31,3 +31,9 @@
 - 结论：三项目均**通过 P-400 父级集成复核**（非独立验收线终判），无阻断性缺陷；详见 `集成复核-第三轮.md`。
 - 已修正：P-402（SW-3 51→52、gap 398 注全量 466、board-chapters 10 板块/23 对、admission 文件级 12-27）；P-403（schema 37/146→45/146、无 schema 109→101、owner 名单、tri-bridge 生成投影、架构总纲陈旧版本）；P-405（7 处引述/行号偏差）。
 - 待有写权者：product-manifest 1881/1327 修正、契约 version/owner 统一、迁移回滚、法文件/执行器瑕疵、留痕缺口 G1—G6。
+
+## P-400-E04 内容健康度看板 v0.1（2026-12-28）
+
+- 目录：`P-400-E04/`；主件 `内容健康度看板-v0.1.html`；数据 `health-snapshot.json`；生成器 `build-health-snapshot.mjs`；Skill 草案 `skills/sz-content-health-dashboard/SKILL.md`。
+- 首版快照：学习 active 32 / 工厂 active 50（分列不合计）；repairQueue 771；quarantined 12；周增量 学习 +29、工厂 +50（基线 9387af27 · 2026-12-21）；题库 2072（+740）；cardsInBoards 1670（-198，口径/归档变化）；gap 398/466；openSlots 97；静默漏扫 1182。
+- 验收：顶部三数可读、两本账不混算、周增量带基线；浏览器全页截图目视无乱码/裁切/重叠。

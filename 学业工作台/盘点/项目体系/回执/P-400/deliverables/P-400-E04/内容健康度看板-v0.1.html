@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>内容健康度看板 v0.1 · P-400-E04</title>
+<style>
+:root{
+  --bg:#0f172a;--panel:#172033;--panel2:#1e293b;--line:#334155;--text:#e2e8f0;--muted:#94a3b8;
+  --good:#34d399;--warn:#fbbf24;--bad:#f87171;--info:#60a5fa;--violet:#a78bfa;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#1e3a5f 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.6 "Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 20px 56px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+h1{font-size:26px;margin:0;letter-spacing:.5px}
+.sub{color:var(--muted);font-size:13px}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted);font-size:12px;margin-left:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.03),transparent),var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.metric .label{color:var(--muted);font-size:13px}
+.metric .big{font-size:38px;font-weight:700;line-height:1.2;margin:6px 0}
+.metric .big small{font-size:15px;color:var(--muted);font-weight:400}
+.metric .split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.metric .split div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:10px}
+.metric .split b{display:block;font-size:22px}
+.muted{color:var(--muted)}
+.section{margin-top:22px}
+.section h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.section h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--info)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--muted);font-weight:500;background:rgba(255,255,255,.02)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12px;margin-right:6px;border:1px solid transparent}
+.tag.good{color:var(--good);border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.08)}
+.tag.warn{color:var(--warn);border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.08)}
+.tag.bad{color:var(--bad);border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.08)}
+.tag.info{color:var(--info);border-color:rgba(96,165,250,.35);background:rgba(96,165,250,.08)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.cards .card b{font-size:24px;display:block;margin-top:4px}
+.notes{color:var(--muted);font-size:13px;line-height:1.9;margin-top:14px;padding:14px 16px;border-left:3px solid var(--line);background:rgba(255,255,255,.02);border-radius:0 10px 10px 0}
+footer{color:var(--muted);font-size:12px;margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+@media (max-width:760px){.grid3{grid-template-columns:1fr}.metric .big{font-size:32px}th,td{padding:8px 7px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>内容健康度看板 <span class="badge">v0.1 · P-400-E04</span></h1>
+      <div class="sub">法依程式 · 只读快照｜数据截至 <span id="asof"></span>｜基线 <span id="baseline"></span></div>
+    </div>
+    <div class="sub">activeStock / repairQueue / 周增量</div>
+  </header>
+
+  <div class="grid3" id="topMetrics"></div>
+
+  <section class="section">
+    <h2>两本账（禁止相加）</h2>
+    <div id="ledgers"></div>
+  </section>
+
+  <section class="section">
+    <h2>按科分布</h2>
+    <div id="subjectTable"></div>
+  </section>
+
+  <section class="section">
+    <h2>周增量（2026-12-21 → 快照日）</h2>
+    <div id="weeklyTable"></div>
+  </section>
+
+  <section class="section">
+    <h2>缺口队列</h2>
+    <div class="cards" id="gapCards"></div>
+  </section>
+
+  <div class="notes" id="notes"></div>
+
+  <footer>
+    <span>来源：content/learning/admission-status.json · question-map.json · quiz/manifest.json · manifest.json · content-factory/batch-20261227-A.json · topics/* · content-debt.json</span>
+    <span>只读快照 · 不写产品/content/法 · 数字由 build-health-snapshot.mjs 派生</span>
+  </footer>
+</div>
+
+<script id="snapshot" type="application/json">{"schema":"shouzhong/content-health-snapshot/v1","generatedAt":"2026-12-28","baseline":{"commit":"9387af27","date":"2026-12-21","note":"周增量基线；基线不可得时对应项为 null/待核"},"current":{"learning":{"total":815,"active":32,"needsRepair":771,"quarantined":12},"factory":{"batchId":"2026-12-27-A","createdAt":"2026-12-27","total":50,"active":50,"withoutSecId":50},"questionMap":{"mapped":815,"unmapped":75},"quiz":{"total":2072,"bySubject":{"HX":366,"SX":1074,"WL":307,"SW":34,"YY":268,"YW":23},"bySource":{"gk2026-hb":163,"gk2025-hb":5,"guide":919,"textbook":245,"textbook-b":740}},"cards":{"boards":43,"cardsInBoards":1670,"cardsTotal":1947,"unassigned":16},"topics":{"active":20,"gapQuiz":398,"gapQuizAll":466,"openSlots":97,"openSlotsOpen":85,"filledSlots":12},"gaps":{"silentMissed":1182,"noProv":122,"noBody":143,"noGsrc":113,"sectionLabs":46},"bySubject":{"YW":{"code":"YW","name":"语文","chapters":9,"sections":43,"nodes":319,"entries":0,"active":0,"needsRepair":0,"quarantined":0,"unmapped":0,"quiz":23,"factoryActive":0},"SX":{"code":"SX","name":"数学","chapters":6,"sections":25,"nodes":205,"entries":672,"active":32,"needsRepair":628,"quarantined":12,"unmapped":16,"quiz":1074,"factoryActive":16},"YY":{"code":"YY","name":"英语","chapters":6,"sections":41,"nodes":270,"entries":0,"active":0,"needsRepair":0,"quarantined":0,"unmapped":0,"quiz":268,"factoryActive":0},"WL":{"code":"WL","name":"物理","chapters":4,"sections":19,"nodes":39,"entries":63,"active":0,"needsRepair":63,"quarantined":0,"unmapped":14,"quiz":307,"factoryActive":14},"HX":{"code":"HX","name":"化学","chapters":4,"sections":11,"nodes":81,"entries":72,"active":0,"needsRepair":72,"quarantined":0,"unmapped":19,"quiz":366,"factoryActive":19},"SW":{"code":"SW","name":"生物","chapters":6,"sections":19,"nodes":33,"entries":8,"active":0,"needsRepair":8,"quarantined":0,"unmapped":26,"quiz":34,"factoryActive":1}}},"weeklyDelta":{"active":{"from":3,"to":32,"delta":29,"note":"按 statusUpdatedAt：2026-12-25 active 3 条；2026-12-27 H1 合入新增 29 条"},"needsRepair":{"from":800,"to":771,"delta":-29},"quarantined":{"from":12,"to":12,"delta":0},"quizTotal":{"from":1332,"to":2072,"delta":740,"note":"含 textbook-b 入题库 +740"},"cardsInBoards":{"from":1868,"to":1670,"delta":-198,"note":"口径/归档变化，非新增，不当作增长"},"cardsTotal":{"from":1884,"to":1947,"delta":63},"factoryActive":{"from":0,"to":50,"delta":50,"note":"工厂首批 2026-12-27；基线无工厂账，不并入学习账"}},"notes":["学习准入账与内容工厂账分列，禁止相加。","repairQueue 只含 needs-repair；quarantined 单列。","周增量基线 commit 9387af27（2026-12-21）；工厂账为首批，不并入学习账。","卡片数存在多套口径，首版只显示 content/manifest 口径。"]}</script>
+<script>
+(function(){
+  const S = JSON.parse(document.getElementById('snapshot').textContent);
+  const C = S.current, W = S.weeklyDelta;
+  const n = (x) => x === null || x === undefined ? '待核' : Number(x).toLocaleString('zh-CN');
+  const signed = (x) => x === null || x === undefined ? '待核' : (x > 0 ? '+' : '') + Number(x).toLocaleString('zh-CN');
+  document.getElementById('asof').textContent = S.generatedAt;
+  document.getElementById('baseline').textContent = `${S.baseline.commit} · ${S.baseline.date}`;
+
+  document.getElementById('topMetrics').innerHTML = `
+    <div class="card metric">
+      <div class="label">activeStock（两本账分列，不合计）</div>
+      <div class="split">
+        <div><span class="muted">学习准入账</span><b>${n(C.learning.active)}</b><span class="muted">有 secId 32/32</span></div>
+        <div><span class="muted">内容工厂账</span><b>${n(C.factory.active)}</b><span class="muted">未挂节 50/50</span></div>
+      </div>
+    </div>
+    <div class="card metric">
+      <div class="label">repairQueue</div>
+      <div class="big">${n(C.learning.needsRepair)} <small>needs-repair</small></div>
+      <div class="muted">quarantined <b>${n(C.learning.quarantined)}</b> 单列，不计入 repairQueue</div>
+    </div>
+    <div class="card metric">
+      <div class="label">周增量（学习账 / 工厂账分列）</div>
+      <div class="split">
+        <div><span class="muted">学习 active</span><b>${signed(W.active.delta)}</b><span class="muted">${n(W.active.from)} → ${n(W.active.to)}</span></div>
+        <div><span class="muted">工厂 active</span><b>${signed(W.factoryActive.delta)}</b><span class="muted">首批，不并入学习账</span></div>
+      </div>
+    </div>`;
+
+  document.getElementById('ledgers').innerHTML = `
+    <table>
+      <thead><tr><th>账</th><th>来源</th><th class="num">总数</th><th class="num">active</th><th class="num">needs-repair</th><th class="num">quarantined</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag good">学习准入账</span></td><td>admission-status.json / question-map.json</td><td class="num">${n(C.learning.total)}</td><td class="num">${n(C.learning.active)}</td><td class="num">${n(C.learning.needsRepair)}</td><td class="num">${n(C.learning.quarantined)}</td><td>active 32/32 有 secId；mapped ${n(C.questionMap.mapped)} = 32+771+12</td></tr>
+        <tr><td><span class="tag warn">内容工厂账</span></td><td>content-factory/batch-20261227-A.json</td><td class="num">${n(C.factory.total)}</td><td class="num">${n(C.factory.active)}</td><td class="num">0</td><td class="num">0</td><td>工厂态 active；${n(C.factory.withoutSecId)}/50 无 secId，全在 unmapped，不属学习 active</td></tr>
+      </tbody>
+    </table>`;
+
+  const subs = Object.values(C.bySubject);
+  const sum = (k) => subs.reduce((a, b) => a + (b[k] || 0), 0);
+  document.getElementById('subjectTable').innerHTML = `
+    <table>
+      <thead><tr><th>科</th><th class="num">章</th><th class="num">节</th><th class="num">节点</th><th class="num">挂题</th><th class="num">active</th><th class="num">needs-repair</th><th class="num">quarantined</th><th class="num">unmapped</th><th class="num">题库</th><th class="num">工厂 active</th></tr></thead>
+      <tbody>
+        ${subs.map(s => `<tr><td><b>${s.name}</b> <span class="muted">${s.code}</span></td><td class="num">${n(s.chapters)}</td><td class="num">${n(s.sections)}</td><td class="num">${n(s.nodes)}</td><td class="num">${n(s.entries)}</td><td class="num">${n(s.active)}</td><td class="num">${n(s.needsRepair)}</td><td class="num">${n(s.quarantined)}</td><td class="num">${n(s.unmapped)}</td><td class="num">${n(s.quiz)}</td><td class="num">${n(s.factoryActive)}</td></tr>`).join('')}
+        <tr><td><b>合计</b></td><td class="num">${n(sum('chapters'))}</td><td class="num">${n(sum('sections'))}</td><td class="num">${n(sum('nodes'))}</td><td class="num">${n(sum('entries'))}</td><td class="num">${n(sum('active'))}</td><td class="num">${n(sum('needsRepair'))}</td><td class="num">${n(sum('quarantined'))}</td><td class="num">${n(sum('unmapped'))}</td><td class="num">${n(sum('quiz'))}</td><td class="num">${n(sum('factoryActive'))}</td></tr>
+      </tbody>
+    </table>`;
+
+  const wrow = (label, w, cls) => `<tr><td>${label}</td><td class="num">${n(w.from)}</td><td class="num">${n(w.to)}</td><td class="num"><span class="tag ${cls}">${signed(w.delta)}</span></td><td>${w.note || ''}</td></tr>`;
+  document.getElementById('weeklyTable').innerHTML = `
+    <table>
+      <thead><tr><th>指标</th><th class="num">基线 ${S.baseline.date}</th><th class="num">当前</th><th class="num">变化</th><th>注</th></tr></thead>
+      <tbody>
+        ${wrow('学习 active', W.active, 'good')}
+        ${wrow('学习 needs-repair', W.needsRepair, 'warn')}
+        ${wrow('quarantined', W.quarantined, 'info')}
+        ${W.quizTotal ? wrow('题库总量', W.quizTotal, 'good') : '<tr><td>题库总量</td><td colspan="4" class="muted">基线不可得（待核）</td></tr>'}
+        ${W.cardsInBoards ? wrow('cardsInBoards', W.cardsInBoards, 'warn') : '<tr><td>cardsInBoards</td><td colspan="4" class="muted">基线不可得（待核）</td></tr>'}
+        ${W.cardsTotal ? wrow('cardsTotal', W.cardsTotal, 'info') : ''}
+        ${wrow('工厂 active（首批）', W.factoryActive, 'info')}
+      </tbody>
+    </table>`;
+
+  const G = C.gaps, T = C.topics;
+  document.getElementById('gapCards').innerHTML = `
+    <div class="card"><span class="muted">静默漏扫（未入索引）</span><b>${n(G.silentMissed)}</b><span class="muted">题库 ${n(C.quiz.total)} − mapped ${n(C.questionMap.mapped)} − unmapped ${n(C.questionMap.unmapped)}</span></div>
+    <div class="card"><span class="muted">专题 gap quiz</span><b>${n(T.gapQuiz)}</b><span class="muted">全结构含 combos/cells ${n(T.gapQuizAll)}</span></div>
+    <div class="card"><span class="muted">专题 openSlots</span><b>${n(T.openSlots)}</b><span class="muted">open ${n(T.openSlotsOpen)} / filled ${n(T.filledSlots)}</span></div>
+    <div class="card"><span class="muted">内容债 noProv</span><b>${n(G.noProv)}</b><span class="muted">noBody ${n(G.noBody)} · noGsrc ${n(G.noGsrc)}</span></div>
+    <div class="card"><span class="muted">实验挂节</span><b>${n(G.sectionLabs)}</b><span class="muted">WL/HX/SW</span></div>
+    <div class="card"><span class="muted">专题数（active）</span><b>${n(T.active)}</b><span class="muted">refs.quiz 全空</span></div>`;
+
+  document.getElementById('notes').innerHTML = S.notes.map(x => '· ' + x).join('<br>');
+})();
+</script>
+</body>
+</html>

@@ -636,10 +636,40 @@ function entryFor(conversation) {
   return lines.join('\n');
 }
 
+const PROMPT_HEADLINES = {
+  '总装': 'P-000 守中致通总装（主要作用：项目总表、接口、排程、集成验收，兼管 P-500 工程交付与体系改革）',
+  '守中致通-大项目': 'P-100 守中致通总壳（主要作用：合并总台、导航品牌、界面规范、首次启动与双基底）',
+  '解行相应-大项目': 'P-200 解行相应（学习运行）（主要作用：今日调度、学习节、证据、回炉与六科学习运行）',
+  '巧传成范-大项目': 'P-300 巧传成范（工具执行）（主要作用：工具工作台、工具推荐、图像数形、回执与实验室）',
+  '法依程式-大项目': 'P-400 法依程式（治理演化）（主要作用：内容工厂、准入、六科内容包、契约、闸门、法治合宪与心志动力支持）',
+  '外部情报采集': 'P-407 外部情报与资源采集（主要作用：收集 GitHub/开源数据库、知识库、插件、Skill/Agent 等外部资源，核验许可并形成台账）',
+  '验收线': '06-验收线（主要作用：独立验收待验收项目，队列空即回空闲）'
+};
+
+function shortPurpose(text) {
+  const first = String(text || '').split(/[；。]/)[0].trim();
+  return first.length > 78 ? `${first.slice(0, 76)}…` : first;
+}
+
+function promptHeadlineFor(conversation) {
+  if (PROMPT_HEADLINES[conversation.id]) return PROMPT_HEADLINES[conversation.id];
+  const owned = projects
+    .filter((p) => p.ownerConversation === conversation.id)
+    .sort((a, b) => Number(String(a.level).replace(/\D/g, '') || 9) - Number(String(b.level).replace(/\D/g, '') || 9));
+  let p = owned[0];
+  if (!p) {
+    const m = String(conversation.role || '').match(/P-\d+/);
+    if (m) p = projectById.get(m[0]);
+  }
+  if (p) return `${p.id} ${p.name}（主要作用：${shortPurpose(p.purpose)}）`;
+  const role = String(conversation.role || '').replace(/^项目对话：/, '').split(/[；。]/)[0].trim();
+  return `${conversation.name}（主要作用：${role.length > 60 ? `${role.slice(0, 58)}…` : role}）`;
+}
+
 function promptFor(conversation) {
   const entryPath = path.join(ENTRY_DIR, `${conversation.id}.md`);
   const lines = [];
-  lines.push(`你是「守中致通」项目体系的「${conversation.name}」，对话代号「${conversation.id}」，窗口策略：${windowLabel(conversation.windowPolicy)}。`);
+  lines.push(`你是「守中致通」项目体系的「${promptHeadlineFor(conversation)}」，对话代号「${conversation.id}」，窗口策略：${windowLabel(conversation.windowPolicy)}。`);
   lines.push('');
   lines.push('第一次开工，只读这一个指定入口文件（不要先读全库，也不要让用户再贴第二份背景）：');
   lines.push(entryPath);

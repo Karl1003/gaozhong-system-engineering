@@ -1,0 +1,68 @@
+{
+  "subagent": "gate-inventory",
+  "project": "P-404",
+  "parent": "P-400 法依程式-大项目",
+  "role": "只读盘点（28 项闸门台账 + 缺口/一退一进提案 + 自动验收接口草案）",
+  "date": "2026-12-28",
+  "wroteBy": "gate-inventory 子智能体本体落盘",
+  "writeScope": "学业工作台/盘点/项目体系/回执/P-404/subagents/gate-inventory/",
+  "inputsRead": [
+    "学业工作台/盘点/项目体系/立项卡/P-404.md",
+    "学业工作台/盘点/项目体系/状态/P-404.json",
+    "学业工作台/盘点/项目体系/调度/P-404.md",
+    "学业工作台/盘点/项目体系/接力入口/闸门验收.md",
+    "学业工作台/盘点/项目体系/模板/子智能体任务书模板.md",
+    "学业工作台/应用/scripts/check-all.ps1",
+    "学业工作台/应用/contracts/gate-catalog.json",
+    "学业工作台/content/README.md（闸门消费/准入小节）",
+    "学业工作台/应用/scripts/check-content-factory.mjs（全文 133 行）",
+    "学业工作台/应用/scripts/check-relations.mjs（45—104 行）",
+    "学业工作台/content/scripts/validate-content.mjs（270—339 行）",
+    "学业工作台/应用/scripts/check-policy.mjs（admission-status 相关行）",
+    "学业工作台/应用/contracts/learning-evidence.json（140—169 行）",
+    "本地AGENTS/避坑清单.md（1—177 行）",
+    "学业工作台/更新日志.md（定点检索「闸门」「check-content-factory」）",
+    "学业工作台/盘点/守中致通-学习系统总体设计与改革方案-v2-20261227.md（定点检索「事故」）",
+    "学业工作台/盘点/产品评审与改革建议-20261226.md（定点检索「事故」）",
+    "学业工作台/应用/scripts/build-all.ps1（定点检索 check-all 调用）"
+  ],
+  "existenceChecks": [
+    "学业工作台/应用/scripts/*（search_files 列名，仅存在性）",
+    "学业工作台/content/scripts/*（search_files 列名，仅存在性）",
+    "search_files \"check-content-factory\"（全库定点检索）",
+    "search_files \"事故\"（盘点/项目体系、盘点、总档案/02-锚点）",
+    "search_files gateAssertions|admission-status|byStatus 等（脚本定点检索）"
+  ],
+  "outputs": [
+    "学业工作台/盘点/项目体系/回执/P-404/subagents/gate-inventory/闸门台账.md",
+    "学业工作台/盘点/项目体系/回执/P-404/subagents/gate-inventory/summary.md",
+    "学业工作台/盘点/项目体系/回执/P-404/subagents/gate-inventory/manifest.json",
+    "学业工作台/盘点/项目体系/回执/P-404/subagents/gate-inventory/HANDOFF.md"
+  ],
+  "keyFindings": [
+    "check-all.ps1 28 项与 gate-catalog.json 28 条脚本集合一致（28/28），顺序不同；5 项名称不一致；catalog cmd 不含 cwd",
+    "needsLocal 4 项：渲染、生成物与源一致、契约、内容契约；仅渲染有 2 次重试；末行 check-all：N 项，FAIL M；exit 1 表示有 FAIL",
+    "事故记录：有 8 项（1/6/12/14/18/20/22/24，其中 20/24 为缺口类）、待核 7 项、无记录 13 项；无独立闸门事故台账文件，证据源为 避坑清单.md K 编号与 更新日志.md",
+    "缺口：check-content-factory.mjs 存在（133 行，内容工厂首单验收）但不在 check-all.ps1 与 gate-catalog.json，也不在 run-workflow.mjs",
+    "缺口：D-04 未校 statusEvidence 复算/statusQuarantineRef/active 矛盾；D-03 未打印 statusReason（grep 无匹配）",
+    "口径滞后：content/README.md 89 行与 learning-evidence.json 164 行仍写「属后续包」「26 项无一读取契约」"
+  ],
+  "proposals": [
+    "提案-1：内容工厂闸门入列 check-all+gate-catalog，配退：载荷降 WARN 或并入首屏预算（备选退项：风格差异/动效）",
+    "提案-2：加固现有内容契约与关系索引的 D-04/D-03 断言（非新增闸门，无需配退）",
+    "提案-3：13 项无记录闸门先核事故来源，核实无事故再降 WARN（不一次删除）"
+  ],
+  "notModified": [
+    "未修改 check-all.ps1、任何 check-*.mjs、gate-catalog.json、learning-evidence.json",
+    "未修改任何产品文件、content、法、项目总表、状态/P-404.json、其他项目回执",
+    "未运行 check-all.ps1 或任何 check-* 脚本（只读盘点，无实测 runId）"
+  ],
+  "outcome": "完成（只读盘点最小可验收一步）；未替验收线作终判",
+  "openItems": [
+    "13 项无记录闸门的事故来源待核",
+    "D-04 第 ⑤ 条 exit 1 未读末尾段确认",
+    "check-modules 是否校验 check-content-factory 缺席待核",
+    "自动验收接口未取得实测 runId/退出码/末行"
+  ],
+  "elapsed": "待核（子智能体未回报耗时；按工具调用轮次估计 < 15 分钟）"
+}

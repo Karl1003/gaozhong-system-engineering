@@ -1,0 +1,76 @@
+{
+  "subagent": "intel-scan",
+  "project": "P-407",
+  "parent": "P-400 法依程式-大项目",
+  "role": "只读检索子智能体（外部情报台账与线索模板 + 3 条真实样例）",
+  "date": "2026-12-28",
+  "wroteBy": "intel-scan",
+  "writeScope": "学业工作台/盘点/项目体系/回执/P-407/subagents/intel-scan/",
+  "inputs": [
+    "学业工作台/盘点/项目体系/立项卡/P-407.md",
+    "学业工作台/盘点/项目体系/状态/P-407.json",
+    "学业工作台/盘点/开源项目借鉴清单-20261227.md"
+  ],
+  "externalSources": [
+    "https://github.com/open-spaced-repetition/ts-fsrs",
+    "https://api.github.com/repos/open-spaced-repetition/ts-fsrs",
+    "https://api.github.com/repos/open-spaced-repetition/ts-fsrs/releases?per_page=3",
+    "https://github.com/OpenRaiser/EduGraph",
+    "https://api.github.com/repos/OpenRaiser/EduGraph",
+    "https://api.github.com/repos/OpenRaiser/EduGraph/releases/latest (404)",
+    "https://api.github.com/repos/OpenRaiser/EduGraph/commits?per_page=1",
+    "https://github.com/microsoft/markitdown",
+    "https://api.github.com/repos/microsoft/markitdown",
+    "https://api.github.com/repos/microsoft/markitdown/releases/latest",
+    "https://api.github.com/repos/microsoft/markitdown/readme"
+  ],
+  "outputs": [
+    "外部情报台账.md",
+    "线索登记模板.md",
+    "summary.md",
+    "manifest.json",
+    "HANDOFF.md"
+  ],
+  "samples": [
+    {
+      "id": "INT-20261228-01",
+      "name": "ts-fsrs (open-spaced-repetition/ts-fsrs)",
+      "license": "MIT",
+      "relevance": "高",
+      "confidence": "A",
+      "destination": "解行相应（学习运行）· 巩固机器（Review 调度）"
+    },
+    {
+      "id": "INT-20261228-02",
+      "name": "EduGraph (OpenRaiser/EduGraph)",
+      "license": "Apache-2.0（代码）/ CC BY-SA 4.0（公开数据）",
+      "relevance": "高",
+      "confidence": "A",
+      "destination": "P-401 内容准入；P-501 总体架构"
+    },
+    {
+      "id": "INT-20261228-03",
+      "name": "MarkItDown (microsoft/markitdown)",
+      "license": "MIT",
+      "relevance": "中",
+      "confidence": "A",
+      "destination": "P-401 内容准入 / 内容工厂 raw→drafted（MinerU 对照候选）"
+    }
+  ],
+  "sideEffects": {
+    "downloaded": false,
+    "installed": false,
+    "modifiedProduct": false,
+    "modifiedContent": false,
+    "modifiedLaw": false,
+    "modifiedState": false,
+    "modifiedProjectTable": false
+  },
+  "pending": [
+    "ts-fsrs 需 Node.js >= 24.0.0，本项目运行时是否满足未核",
+    "EduGraph LICENSE 原文与数据包 v0.34.0 SHA-256 未逐字读取",
+    "MarkItDown OCR 插件与 Azure 服务费用/合规边界未展开",
+    "闭环第 3 步（交项目试用）需有写权者落正式回执并交办"
+  ],
+  "outcome": "草案完成，待 P-407 有写权者合并入正式回执与台账"
+}

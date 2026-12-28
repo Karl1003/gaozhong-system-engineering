@@ -1,0 +1,13 @@
+{
+  "schema": "shouzhong/project-state/v1",
+  "projectId": "P-401",
+  "status": "进行中",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "v0.1 已落盘：等待用户审阅；总装首次接力校验并发布，后续每次状态变化后重跑脚本刷新入口。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "notes": "",
+  "workItems": []
+}

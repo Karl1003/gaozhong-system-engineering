@@ -1,0 +1,44 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-505",
+  "status": "待命",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待命：等父级调度首棒或用户明确开窗；未开窗不开工。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-505-E01",
+      "name": "产品评审清单与五步三刀",
+      "acceptance": "评审报告能看出定边界/拆结构/找接口/看反馈/算权衡",
+      "status": "待启动"
+    },
+    {
+      "id": "P-505-E02",
+      "name": "实机走查",
+      "acceptance": "有真实界面点击链与截图/日志证据",
+      "status": "待启动"
+    },
+    {
+      "id": "P-505-E03",
+      "name": "确认五步验收",
+      "acceptance": "真实次日证据单独标注，不拿注入冒充",
+      "status": "待启动"
+    },
+    {
+      "id": "P-505-E04",
+      "name": "用户反馈问题台账",
+      "acceptance": "每条反馈有归口项目与状态",
+      "status": "待启动"
+    },
+    {
+      "id": "P-505-E05",
+      "name": "只读核查脚本",
+      "acceptance": "可一键输出关键数据证据",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

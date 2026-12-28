@@ -1,0 +1,50 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-503",
+  "status": "待命",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待命：等父级调度首棒或用户明确开窗；未开窗不开工。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-503-E01",
+      "name": "单实例/托盘/窗口记忆",
+      "acceptance": "启动与关闭到托盘符合设置",
+      "status": "待启动"
+    },
+    {
+      "id": "P-503-E02",
+      "name": "后台播放与媒体键",
+      "acceptance": "最小化/失焦/收托盘仍播放",
+      "status": "待启动"
+    },
+    {
+      "id": "P-503-E03",
+      "name": "快捷键/关于版本/设置",
+      "acceptance": "F11、缩放、关于对话框、版本构建号可见",
+      "status": "待启动"
+    },
+    {
+      "id": "P-503-E04",
+      "name": "本地日志与诊断",
+      "acceptance": "启动/端口/托盘异常写日志，不联网上传",
+      "status": "待启动"
+    },
+    {
+      "id": "P-503-E05",
+      "name": "备份恢复与数据目录",
+      "acceptance": "JSON 备份恢复可用，数据目录在 D 盘",
+      "status": "待启动"
+    },
+    {
+      "id": "P-503-E06",
+      "name": "离线本地服务",
+      "acceptance": "8772 本地单服务离线可用，外链走系统浏览器",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

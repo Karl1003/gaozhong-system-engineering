@@ -1,0 +1,47 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-400",
+  "status": "待启动",
+  "updatedAt": "2026-12-28",
+  "updatedBy": "v0.5.0 心志与动力支持",
+  "nextAction": "首次接力：读内容工厂/准入与法区总览；先给 P-401 内容准入写首棒；P-406 心志与动力支持可按迷茫/动力场景先试跑小样；P-404 闸门先盘点不删改。",
+  "blockedBy": [],
+  "focus": [
+    "P-401",
+    "P-406"
+  ],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-400-E01",
+      "name": "内容工厂/准入/治理一体",
+      "acceptance": "状态机与准入账本在同一台，不另立内容面",
+      "status": "待启动"
+    },
+    {
+      "id": "P-400-E02",
+      "name": "六科内容包接口",
+      "acceptance": "六科按书→单元→节供给，结构统一",
+      "status": "待启动"
+    },
+    {
+      "id": "P-400-E03",
+      "name": "规则/闸门/合宪统一",
+      "acceptance": "闸门、法条、自检互相引用同一判据",
+      "status": "待启动"
+    },
+    {
+      "id": "P-400-E04",
+      "name": "内容健康度看板",
+      "acceptance": "activeStock/repairQueue/周增量可读",
+      "status": "待启动"
+    },
+    {
+      "id": "P-400-E05",
+      "name": "心志与动力支持接口",
+      "acceptance": "P-406 在法依程式内可一次定位；不新增一级导航，不另立第二账本",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

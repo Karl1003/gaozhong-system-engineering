@@ -1,0 +1,41 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-500",
+  "status": "待启动",
+  "updatedAt": "2026-12-28",
+  "updatedBy": "项目体系迁移",
+  "nextAction": "总装兼管：先统筹 P-501 总体架构总图与 P-502 开窗闭环；P-503—P-505 等调度再开临时窗。",
+  "blockedBy": [],
+  "focus": [
+    "P-501",
+    "P-502"
+  ],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-500-E01",
+      "name": "总体规划到项目地图",
+      "acceptance": "5 大项目/34 小项目/元素与产品架构一一对应",
+      "status": "待启动"
+    },
+    {
+      "id": "P-500-E02",
+      "name": "项目制与自动接力",
+      "acceptance": "用户一次绑定，之后只发“接力”即可推进",
+      "status": "待启动"
+    },
+    {
+      "id": "P-500-E03",
+      "name": "桌面壳/构建/发布",
+      "acceptance": "桌面基本功能与安装回归有记录",
+      "status": "待启动"
+    },
+    {
+      "id": "P-500-E04",
+      "name": "独立评审与确认",
+      "acceptance": "每次产品评审有结论、证据与未通过项",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "shouzhong/project-state/v1",
+  "projectId": "P-200",
+  "status": "待启动",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "首次接力：读实验室分层、zones/lab/README 与 LAB 检查报告；冻结 6 个子项目边界和共用内核接口；先给 P-202 物理演示、P-206 全真实验室发首棒，其余按需。不要自己修代码。",
+  "blockedBy": [],
+  "focus": [
+    "P-201",
+    "P-202",
+    "P-206"
+  ],
+  "lastReceipt": null,
+  "notes": "",
+  "workItems": []
+}

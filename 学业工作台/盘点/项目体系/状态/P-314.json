@@ -1,0 +1,44 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-314",
+  "status": "待命",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待命：等父级调度首棒或用户明确开窗；未开窗不开工。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-314-E01",
+      "name": "生物 39 实验卡与分步演示",
+      "acceptance": "目录与分步页可打开",
+      "status": "待启动"
+    },
+    {
+      "id": "P-314-E02",
+      "name": "28 个教材核心实验模式",
+      "acceptance": "模式可切换、读数可用",
+      "status": "待启动"
+    },
+    {
+      "id": "P-314-E03",
+      "name": "生物交互台",
+      "acceptance": "显微镜/质壁/呼吸/色素/血型/跨膜可操作",
+      "status": "待启动"
+    },
+    {
+      "id": "P-314-E04",
+      "name": "生物深链与信息模块",
+      "acceptance": "深链有效，LabInfo 可取用",
+      "status": "待启动"
+    },
+    {
+      "id": "P-314-E05",
+      "name": "生物回归测试",
+      "acceptance": "生物页面无报错",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

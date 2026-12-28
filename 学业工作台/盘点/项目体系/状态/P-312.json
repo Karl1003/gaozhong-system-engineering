@@ -1,0 +1,50 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-312",
+  "status": "待启动",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待父级调度：先给 P-205 列出物理演示可用的稳定深链（含力的合成/共点力/动态平衡）；确认目标 id 与参数。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-312-E01",
+      "name": "物理 24 实验卡与分步演示",
+      "acceptance": "目录/分步页可打开，深链有效",
+      "status": "待启动"
+    },
+    {
+      "id": "P-312-E02",
+      "name": "15 个教材核心实验模式",
+      "acceptance": "模式可切换，读数与错误示范可用",
+      "status": "待启动"
+    },
+    {
+      "id": "P-312-E03",
+      "name": "物理交互台",
+      "acceptance": "斜面/弹簧/平抛/单摆/共点力等可操作",
+      "status": "待启动"
+    },
+    {
+      "id": "P-312-E04",
+      "name": "题图转模拟 7 类模型",
+      "acceptance": "斜面/水平面/传送带/倾斜传送带/板块/滑轮/抛体可运行",
+      "status": "待启动"
+    },
+    {
+      "id": "P-312-E05",
+      "name": "力的合成相关目标深链",
+      "acceptance": "对外提供稳定 targetId 与参数",
+      "status": "待启动"
+    },
+    {
+      "id": "P-312-E06",
+      "name": "物理回归测试",
+      "acceptance": "改动后物理测试无报错",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

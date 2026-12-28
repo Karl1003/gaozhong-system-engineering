@@ -1,0 +1,21 @@
+{
+  "schema": "shouzhong/project-state/v1",
+  "projectId": "P-100",
+  "status": "待启动",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "读 6.2 §9 与项目总表；先推 P-107（H1 补丁与 SX-4-4 客观题）和 P-101（今日单源），并排 P-102/P-103/P-104/P-105/P-106；把 focus 写进本状态文件。",
+  "blockedBy": [],
+  "focus": [
+    "P-107",
+    "P-101",
+    "P-102",
+    "P-103",
+    "P-104",
+    "P-105",
+    "P-106"
+  ],
+  "lastReceipt": null,
+  "notes": "",
+  "workItems": []
+}

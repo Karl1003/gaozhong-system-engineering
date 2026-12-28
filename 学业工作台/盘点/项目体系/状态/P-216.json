@@ -1,0 +1,44 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-216",
+  "status": "待启动",
+  "updatedAt": "2026-12-28",
+  "updatedBy": "v0.4.0 项目规划",
+  "nextAction": "待父级调度：先选生物必修一 1 个学习节与 1 个可用生物实验深链，核对 P-402/P-314 接口；只做运行适配。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-216-E01",
+      "name": "生物书→单元→节学习节映射",
+      "acceptance": "必修一先行，章节与学习节一一可定位",
+      "status": "待启动"
+    },
+    {
+      "id": "P-216-E02",
+      "name": "生物题型/考法与实验挂接",
+      "acceptance": "题型、考法、实验卡按节可打开",
+      "status": "待启动"
+    },
+    {
+      "id": "P-216-E03",
+      "name": "生物客观题证据与回炉",
+      "acceptance": "选择/填空自动判并写客观证据，错题进回炉",
+      "status": "待启动"
+    },
+    {
+      "id": "P-216-E04",
+      "name": "生物实验/模型深链验收",
+      "acceptance": "学习节→生物实验深链落到对应实验，不跳错",
+      "status": "待启动"
+    },
+    {
+      "id": "P-216-E05",
+      "name": "生物学习运行缺口清单",
+      "acceptance": "缺口逐项有来源、影响与下一次验收",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

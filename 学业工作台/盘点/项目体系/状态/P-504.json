@@ -1,0 +1,44 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-504",
+  "status": "待命",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待命：等父级调度首棒或用户明确开窗；未开窗不开工。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-504-E01",
+      "name": "check-all 闸门全绿",
+      "acceptance": "28 项检查通过再出包",
+      "status": "待启动"
+    },
+    {
+      "id": "P-504-E02",
+      "name": "build-all 幂等构建",
+      "acceptance": "16 节点幂等摘要一致",
+      "status": "待启动"
+    },
+    {
+      "id": "P-504-E03",
+      "name": "版本号与清单同步",
+      "acceptance": "VERSION/workbench/desktop 同步",
+      "status": "待启动"
+    },
+    {
+      "id": "P-504-E04",
+      "name": "安装包/覆盖安装/回滚",
+      "acceptance": "覆盖安装退出码 0，旧包保留",
+      "status": "待启动"
+    },
+    {
+      "id": "P-504-E05",
+      "name": "安装版探针回归",
+      "acceptance": "安装版与后台播放探针通过",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

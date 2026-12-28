@@ -1,0 +1,16 @@
+{
+  "schema": "shouzhong/project-state/v1",
+  "projectId": "P-000",
+  "status": "进行中",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "首次接力：校验并发布项目总表 v0.1；确认主工程与实验室两个大项目的首棒；此后只做总装统筹与接口裁决。",
+  "blockedBy": [],
+  "focus": [
+    "P-100",
+    "P-200"
+  ],
+  "lastReceipt": null,
+  "notes": "",
+  "workItems": []
+}

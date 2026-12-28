@@ -1,0 +1,44 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-212",
+  "status": "待启动",
+  "updatedAt": "2026-12-28",
+  "updatedBy": "v0.4.0 项目规划",
+  "nextAction": "待父级调度：先选数学必修一 1 个学习节（优先已有关系索引的节），核对 P-402 内容与 P-303/P-315 可用深链；只做运行适配。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-212-E01",
+      "name": "数学书→单元→节学习节映射",
+      "acceptance": "必修一先行，章节与学习节一一可定位",
+      "status": "待启动"
+    },
+    {
+      "id": "P-212-E02",
+      "name": "数学题型/考法与真题挂接",
+      "acceptance": "题型、考法、真题按节可打开，不落泛页",
+      "status": "待启动"
+    },
+    {
+      "id": "P-212-E03",
+      "name": "数学客观题证据与回炉",
+      "acceptance": "选择/填空自动判并写客观证据，错题进回炉",
+      "status": "待启动"
+    },
+    {
+      "id": "P-212-E04",
+      "name": "数学图像/数形工具深链",
+      "acceptance": "学习节→图像/数形深链落到对应模型，不跳错",
+      "status": "待启动"
+    },
+    {
+      "id": "P-212-E05",
+      "name": "数学学习运行缺口清单",
+      "acceptance": "缺口逐项有来源、影响与下一次验收",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

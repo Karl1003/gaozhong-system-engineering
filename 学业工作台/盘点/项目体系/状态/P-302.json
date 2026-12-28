@@ -1,0 +1,44 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-302",
+  "status": "待启动",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待父级调度：等 P-205 映射表首版，再做推荐规则与无配套提示；不要另写第二份资源映射。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-302-E01",
+      "name": "当前学习节上下文读取",
+      "acceptance": "能识别当前 sectionId 并随页面变化",
+      "status": "待启动"
+    },
+    {
+      "id": "P-302-E02",
+      "name": "推荐卡 1—3 个+理由",
+      "acceptance": "推荐有 targetId、params、理由",
+      "status": "待启动"
+    },
+    {
+      "id": "P-302-E03",
+      "name": "无配套明示",
+      "acceptance": "没有配套时不展示假工具，给出“本节暂无配套”",
+      "status": "待启动"
+    },
+    {
+      "id": "P-302-E04",
+      "name": "推荐与映射表同源",
+      "acceptance": "只读 P-205 映射，不另维护第二份",
+      "status": "待启动"
+    },
+    {
+      "id": "P-302-E05",
+      "name": "推荐效果本地记录",
+      "acceptance": "记录打开/完成/放弃（本地、不联网）",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

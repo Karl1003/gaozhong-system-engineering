@@ -1,0 +1,44 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-214",
+  "status": "待启动",
+  "updatedAt": "2026-12-28",
+  "updatedBy": "v0.4.0 项目规划",
+  "nextAction": "待父级调度：先以“力的合成与分解”为首条样板，联合 P-205/P-312 核对可用深链与目标 id，再落 1 个物理学习节；只做运行适配。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-214-E01",
+      "name": "物理书→单元→节学习节映射",
+      "acceptance": "必修一先行，章节与学习节一一可定位",
+      "status": "待启动"
+    },
+    {
+      "id": "P-214-E02",
+      "name": "物理题型/考法与实验挂接",
+      "acceptance": "题型、考法、实验卡按节可打开",
+      "status": "待启动"
+    },
+    {
+      "id": "P-214-E03",
+      "name": "物理客观题证据与回炉",
+      "acceptance": "选择/填空自动判并写客观证据，错题进回炉",
+      "status": "待启动"
+    },
+    {
+      "id": "P-214-E04",
+      "name": "物理实验/模型深链验收",
+      "acceptance": "“力的合成与分解”等学习节→物理演示/图像模型落到对应目标",
+      "status": "待启动"
+    },
+    {
+      "id": "P-214-E05",
+      "name": "物理学习运行缺口清单",
+      "acceptance": "缺口逐项有来源、影响与下一次验收",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

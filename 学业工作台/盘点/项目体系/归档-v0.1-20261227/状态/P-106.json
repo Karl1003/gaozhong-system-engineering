@@ -1,0 +1,13 @@
+{
+  "schema": "shouzhong/project-state/v1",
+  "projectId": "P-106",
+  "status": "待启动",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "先盘点 50 条 active 的挂节证据与缺口，逐条给挂节/隔离方案；不要硬编 sectionId。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "notes": "",
+  "workItems": []
+}

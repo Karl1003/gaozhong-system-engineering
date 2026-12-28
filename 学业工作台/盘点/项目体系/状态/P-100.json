@@ -1,0 +1,41 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-100",
+  "status": "待启动",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "首次接力：读总壳架构与 6.1 现状；给 P-101 合并总台、P-103 界面规范写首棒；汇总两项目接口。",
+  "blockedBy": [],
+  "focus": [
+    "P-101",
+    "P-103"
+  ],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-100-E01",
+      "name": "总壳集成与一级入口预算",
+      "acceptance": "一级入口不超过 5 个；新增入口必须登记退场旧入口",
+      "status": "待启动"
+    },
+    {
+      "id": "P-100-E02",
+      "name": "双基底与配乐资产保留",
+      "acceptance": "轨道控制/苏维埃波与既有 BGM、音效零删换，检查通过",
+      "status": "待启动"
+    },
+    {
+      "id": "P-100-E03",
+      "name": "日常分支与三台接口对齐",
+      "acceptance": "总壳只读引擎输出，不把规则写进视图",
+      "status": "待启动"
+    },
+    {
+      "id": "P-100-E04",
+      "name": "全壳界面审美与信息密度验收",
+      "acceptance": "总壳代表页截图评审通过，首屏无大段文字墙",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

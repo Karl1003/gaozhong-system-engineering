@@ -1,0 +1,38 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-211",
+  "status": "待启动",
+  "updatedAt": "2026-12-28",
+  "updatedBy": "v0.4.0 项目规划",
+  "nextAction": "待父级调度：先核对 P-402 语文内容包中篇目/题型/必背清单与 P-207 入口，选 1 个必背/学习节样板；只做运行适配，不改内容源。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-211-E01",
+      "name": "语文篇目/题型/必背学习入口映射",
+      "acceptance": "篇目、题型、必背在解行相应有独立可见入口，不混进章节页脚",
+      "status": "待启动"
+    },
+    {
+      "id": "P-211-E02",
+      "name": "语文必背背诵证据接入",
+      "acceptance": "背诵完成写 recite_done，在学情/周报可见",
+      "status": "待启动"
+    },
+    {
+      "id": "P-211-E03",
+      "name": "语文首个学习节/必背样板试跑",
+      "acceptance": "至少 1 条今日→学习/背诵→收口→次日可见链路跑通",
+      "status": "待启动"
+    },
+    {
+      "id": "P-211-E04",
+      "name": "语文学习运行缺口清单",
+      "acceptance": "缺内容/缺入口/缺证据逐项有来源、影响与下一次验收",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-104",
+  "status": "待命",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待命：等父级调度首棒或用户明确开窗；未开窗不开工。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-104-E01",
+      "name": "首次引导压缩到三步内",
+      "acceptance": "步数 ≤3，每步可跳过",
+      "status": "待启动"
+    },
+    {
+      "id": "P-104-E02",
+      "name": "首屏直达今天 1—2 件",
+      "acceptance": "引导结束后不落在空白页或工具墙",
+      "status": "待启动"
+    },
+    {
+      "id": "P-104-E03",
+      "name": "新用户空态与数据说明",
+      "acceptance": "无数据时不伪造任务，给出开始路径",
+      "status": "待启动"
+    },
+    {
+      "id": "P-104-E04",
+      "name": "首次启动回归检查",
+      "acceptance": "全新 profile 截图与点击链通过",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

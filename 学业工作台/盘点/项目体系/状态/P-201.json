@@ -1,0 +1,50 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-201",
+  "status": "待启动",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待父级调度：先读 6.1 今日/学情/总览三处账本与 FL-M3 证据，写同源数据契约和最小验收脚本。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-201-E01",
+      "name": "单一调度源",
+      "acceptance": "todayPlan 只存一份，三类视图只读它",
+      "status": "待启动"
+    },
+    {
+      "id": "P-201-E02",
+      "name": "今日 1—2 件与理由码",
+      "acceptance": "每件带 R1—R5 之一，可解释",
+      "status": "待启动"
+    },
+    {
+      "id": "P-201-E03",
+      "name": "容量与顺延 deferred",
+      "acceptance": "容量低只保留最小回路；顺延不记失败",
+      "status": "待启动"
+    },
+    {
+      "id": "P-201-E04",
+      "name": "三处数字一致",
+      "acceptance": "总览英雄区、今日任务、学情今日执行显示同数",
+      "status": "待启动"
+    },
+    {
+      "id": "P-201-E05",
+      "name": "完成状态即时回写",
+      "acceptance": "做完一件后进度/剩余/下一步同步更新",
+      "status": "待启动"
+    },
+    {
+      "id": "P-201-E06",
+      "name": "边界单测与实机证据",
+      "acceptance": "容量 15/45/90 与空/满场景均通过",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

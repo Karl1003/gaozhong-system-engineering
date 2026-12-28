@@ -1,0 +1,50 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-205",
+  "status": "待启动",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "第一棒：先修 WL-3-4 的 resource #71/#72/#73 与配图/0 节点；建立 unitId→targetId 映射总表，并打通“力的合成和分解→力的合成/向量演示/对应模型”第一条链；每个链接校验目标存在。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-205-E01",
+      "name": "学习节—工具—实验/模型映射总表",
+      "acceptance": "每个映射有 unitId、targetType、targetId、params、来源；可机检",
+      "status": "待启动"
+    },
+    {
+      "id": "P-205-E02",
+      "name": "深链协议与目标存在性校验",
+      "acceptance": "跳转前校验目标存在；禁止只打开泛总台",
+      "status": "待启动"
+    },
+    {
+      "id": "P-205-E03",
+      "name": "力的合成和分解定点打通",
+      "acceptance": "WL-3-4 点进对应力的合成/向量演示/模型，目标高亮或参数到位",
+      "status": "待启动"
+    },
+    {
+      "id": "P-205-E04",
+      "name": "资源坏挂载修复与清理",
+      "acceptance": "#71 错挂、#72/#73 指向不存在 WL-2-5 全部修正或降级",
+      "status": "待启动"
+    },
+    {
+      "id": "P-205-E05",
+      "name": "无配套降级与返回学习节",
+      "acceptance": "无配套明示；工具页可返回来源学习节",
+      "status": "待启动"
+    },
+    {
+      "id": "P-205-E06",
+      "name": "地毯式跳转验收脚本",
+      "acceptance": "自动遍历映射检查目标可达；三条真实点击链截图留证",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-401",
+  "status": "待启动",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-401-E01",
+      "name": "六态内容状态机",
+      "acceptance": "raw→drafted→needs-repair→active→quarantined→retired 可流转",
+      "status": "待启动"
+    },
+    {
+      "id": "P-401-E02",
+      "name": "准入账本三数",
+      "acceptance": "activeStock/repairQueue/weeklyActiveDelta 可读",
+      "status": "待启动"
+    },
+    {
+      "id": "P-401-E03",
+      "name": "首批 50 高频题转 active",
+      "acceptance": "50 条过来源与答案校验，抽检 10 条通过",
+      "status": "待启动"
+    },
+    {
+      "id": "P-401-E04",
+      "name": "异源校验与抽检记录",
+      "acceptance": "写题者不自验，记录校验人与规则",
+      "status": "待启动"
+    },
+    {
+      "id": "P-401-E05",
+      "name": "active⇒sectionId 与坏链门槛",
+      "acceptance": "缺节/坏链不得 active；问题内容可降级不删除",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

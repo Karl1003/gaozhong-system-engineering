@@ -1,0 +1,44 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-501",
+  "status": "待启动",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待父级调度：先在这份项目制总案中补齐架构总图/接口总表，再把接口表挂到相关项目卡。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-501-E01",
+      "name": "产品架构总图",
+      "acceptance": "总壳/日常分支/三台/内容工厂位置与图一致",
+      "status": "待启动"
+    },
+    {
+      "id": "P-501-E02",
+      "name": "模块地图 PBS/WBS",
+      "acceptance": "40 项目与元素均可追溯至架构模块",
+      "status": "待启动"
+    },
+    {
+      "id": "P-501-E03",
+      "name": "接口总表 ICD",
+      "acceptance": "学习节→工具→实验室→引擎接口有主人和验收",
+      "status": "待启动"
+    },
+    {
+      "id": "P-501-E04",
+      "name": "架构决策记录 ADR",
+      "acceptance": "关键取舍留日期、方案、理由、回滚",
+      "status": "待启动"
+    },
+    {
+      "id": "P-501-E05",
+      "name": "架构评审与取舍",
+      "acceptance": "每次架构变更过五步三刀，有不做项",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

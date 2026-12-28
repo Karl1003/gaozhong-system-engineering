@@ -1,0 +1,50 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-206",
+  "status": "待启动",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待父级调度：先读现有 exam 结构与超 150 字样例，定 schema 字段和 10 卡金样；迁移先 100 卡，不改全量。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-206-E01",
+      "name": "考法 schema 字段定义",
+      "acceptance": "字段覆盖考察角度、解题步骤、模板、易错、母题；可验证",
+      "status": "待启动"
+    },
+    {
+      "id": "P-206-E02",
+      "name": "825 条超长考法迁移脚本",
+      "acceptance": "只迁移试点批，保留原字段与回滚路径",
+      "status": "待启动"
+    },
+    {
+      "id": "P-206-E03",
+      "name": "100 卡试点",
+      "acceptance": "100 卡结构化完成，抽检通过",
+      "status": "待启动"
+    },
+    {
+      "id": "P-206-E04",
+      "name": "前端结构化分块渲染",
+      "acceptance": "不靠单段 p 展示；步骤/易错/模板可扫读",
+      "status": "待启动"
+    },
+    {
+      "id": "P-206-E05",
+      "name": "大段文字回归检查",
+      "acceptance": "随机抽 10 卡无超长单段；自动统计通过",
+      "status": "待启动"
+    },
+    {
+      "id": "P-206-E06",
+      "name": "内容验收与回滚",
+      "acceptance": "原数据可恢复，内容有来源",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

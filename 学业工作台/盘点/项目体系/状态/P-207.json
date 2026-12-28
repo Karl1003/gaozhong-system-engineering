@@ -1,0 +1,38 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-207",
+  "status": "待命",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待命：等父级调度首棒或用户明确开窗；未开窗不开工。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-207-E01",
+      "name": "书→单元→节三级导航",
+      "acceptance": "三级层级清晰，任意节可定位",
+      "status": "待启动"
+    },
+    {
+      "id": "P-207-E02",
+      "name": "知识卡/方法/配图挂载",
+      "acceptance": "挂载项来源明确、无坏链",
+      "status": "待启动"
+    },
+    {
+      "id": "P-207-E03",
+      "name": "语文英语题型/必背入口",
+      "acceptance": "题型与必背独立可见，不混进章节页脚",
+      "status": "待启动"
+    },
+    {
+      "id": "P-207-E04",
+      "name": "空态/坏资源处理",
+      "acceptance": "不展示假入口，不静默失败",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

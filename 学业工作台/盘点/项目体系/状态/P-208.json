@@ -1,0 +1,44 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-208",
+  "status": "待启动",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待父级调度：先列出现有考试日/阶段字段散落点，定阶段包 schema 与一处读取接口。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-208-E01",
+      "name": "阶段包 schema 唯一源",
+      "acceptance": "阶段窗口/范围/过关线/预算/周计划只存一份",
+      "status": "待启动"
+    },
+    {
+      "id": "P-208-E02",
+      "name": "换阶段与冻结快照",
+      "acceptance": "换文件即可切换；旧阶段可回看",
+      "status": "待启动"
+    },
+    {
+      "id": "P-208-E03",
+      "name": "tripwires 信号与动作",
+      "acceptance": "TW-01—TW-04 可计算、能触发预案",
+      "status": "待启动"
+    },
+    {
+      "id": "P-208-E04",
+      "name": "周报四数口径",
+      "acceptance": "到期复习完成率/回炉复错率/建议采纳率/容量超支率有口径",
+      "status": "待启动"
+    },
+    {
+      "id": "P-208-E05",
+      "name": "旧考试日收口",
+      "acceptance": "全库考试日字面量只剩阶段包一处",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

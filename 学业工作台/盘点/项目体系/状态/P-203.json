@@ -1,0 +1,50 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-203",
+  "status": "待启动",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "第一棒：先交 SX-4-4 的 5 道自动可判客观题小样（2 单选+2 填空+1 选择/填空），逐题写推导、来源和节点；不把主观题改 kind。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-203-E01",
+      "name": "SX-4-4 先补 5 道小样",
+      "acceptance": "2 单选+2 确定答案填空+1 道，逐题答案可复算、来源可追溯",
+      "status": "待启动"
+    },
+    {
+      "id": "P-203-E02",
+      "name": "SX-4-4 补足 ≥20 道 active 客观题",
+      "acceptance": "≥20 道自动可判题进入 active，覆盖该节主要题型",
+      "status": "待启动"
+    },
+    {
+      "id": "P-203-E03",
+      "name": "答案复算与异源校验",
+      "acceptance": "写题者不自验；验收线独立解 5/5；H1 现有题抽检答案",
+      "status": "待启动"
+    },
+    {
+      "id": "P-203-E04",
+      "name": "判分与 Evidence 事件",
+      "acceptance": "choice/fill 可自动判并写入 objective_attempt",
+      "status": "待启动"
+    },
+    {
+      "id": "P-203-E05",
+      "name": "自评与客观证据分离",
+      "acceptance": "自评只记 self_report，不产生已过关或假复习",
+      "status": "待启动"
+    },
+    {
+      "id": "P-203-E06",
+      "name": "做题后状态变化回归",
+      "acceptance": "答错/答对产生不同后续状态，不只增加活动次数",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

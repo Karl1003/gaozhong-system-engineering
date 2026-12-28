@@ -1,0 +1,38 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-403",
+  "status": "待命",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待命：等父级调度首棒或用户明确开窗；未开窗不开工。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-403-E01",
+      "name": "数据表与数据字典",
+      "acceptance": "64 表有 ID/字段/主人",
+      "status": "待启动"
+    },
+    {
+      "id": "P-403-E02",
+      "name": "模块契约与版本",
+      "acceptance": "contracts 与数据变更同步",
+      "status": "待启动"
+    },
+    {
+      "id": "P-403-E03",
+      "name": "资源引用完整性检查",
+      "acceptance": "坏 id/错挂可机检报告",
+      "status": "待启动"
+    },
+    {
+      "id": "P-403-E04",
+      "name": "数据迁移与旧版兼容",
+      "acceptance": "迁移脚本可回滚，旧数据可读",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

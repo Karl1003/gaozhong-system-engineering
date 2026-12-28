@@ -1,0 +1,44 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-313",
+  "status": "待命",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待命：等父级调度首棒或用户明确开窗；未开窗不开工。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-313-E01",
+      "name": "化学 40 实验卡与分步演示",
+      "acceptance": "目录与分步页可打开",
+      "status": "待启动"
+    },
+    {
+      "id": "P-313-E02",
+      "name": "26 个教材核心实验模式",
+      "acceptance": "模式可切换、读数可用",
+      "status": "待启动"
+    },
+    {
+      "id": "P-313-E03",
+      "name": "化学交互台/反应微观/滴定",
+      "acceptance": "关键实验台可操作并保存记录",
+      "status": "待启动"
+    },
+    {
+      "id": "P-313-E04",
+      "name": "化学深链与信息模块",
+      "acceptance": "深链有效，LabInfo 模块可取用",
+      "status": "待启动"
+    },
+    {
+      "id": "P-313-E05",
+      "name": "化学回归测试",
+      "acceptance": "化学页面无报错",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

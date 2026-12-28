@@ -1,0 +1,50 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-402",
+  "status": "待命",
+  "updatedAt": "2026-12-28",
+  "updatedBy": "v0.4.0 六科学习运行项目群",
+  "nextAction": "待命：等父级调度首棒；与 P-210 对齐六科内容缺口清单后再供内容，不代做学习运行适配。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-402-E01",
+      "name": "语文内容包",
+      "acceptance": "篇目/题型/必背按考纲与教材结构挂接",
+      "status": "待启动"
+    },
+    {
+      "id": "P-402-E02",
+      "name": "数学内容包",
+      "acceptance": "必修/选必章节与题库可定位",
+      "status": "待启动"
+    },
+    {
+      "id": "P-402-E03",
+      "name": "英语内容包",
+      "acceptance": "题型/词汇/阅读写作内容可定位",
+      "status": "待启动"
+    },
+    {
+      "id": "P-402-E04",
+      "name": "物理内容包",
+      "acceptance": "章节、实验卡与题库可定位",
+      "status": "待启动"
+    },
+    {
+      "id": "P-402-E05",
+      "name": "化学内容包",
+      "acceptance": "章节、实验卡与题库可定位",
+      "status": "待启动"
+    },
+    {
+      "id": "P-402-E06",
+      "name": "生物内容包",
+      "acceptance": "章节、实验卡与题库可定位",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

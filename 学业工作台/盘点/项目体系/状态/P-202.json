@@ -1,0 +1,44 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-202",
+  "status": "待启动",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待父级调度：走一遍 SX-4-4 现有课次，列出断点与入口对不上清单，再做最小接线修复。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-202-E01",
+      "name": "从今日任务进入学习节",
+      "acceptance": "点击今日任务落到对应节，不落到泛页面",
+      "status": "待启动"
+    },
+    {
+      "id": "P-202-E02",
+      "name": "教材/资料/工具挂载位",
+      "acceptance": "每节显示真正配套的材料与工具，不堆无关入口",
+      "status": "待启动"
+    },
+    {
+      "id": "P-202-E03",
+      "name": "跟课练与自评收口",
+      "acceptance": "自评可完成收口，但明确不计客观掌握",
+      "status": "待启动"
+    },
+    {
+      "id": "P-202-E04",
+      "name": "完成写回调度",
+      "acceptance": "收口后今日任务/进度即时变化",
+      "status": "待启动"
+    },
+    {
+      "id": "P-202-E05",
+      "name": "断点续学与返回总台",
+      "acceptance": "中途退出可继续，返回后状态不丢",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

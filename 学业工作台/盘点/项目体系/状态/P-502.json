@@ -1,0 +1,44 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-502",
+  "status": "进行中",
+  "updatedAt": "2026-12-28",
+  "updatedBy": "v0.5.0 心志与动力支持与平台分工",
+  "nextAction": "v0.5.0 已增补 P-406 心志与动力支持与平台分工（48 项目 / 240 元素 / 45 槽位）；待按用户最新平台开窗验证真实接力闭环与临时窗闸门；用户引导一次只做一步。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-502-E01",
+      "name": "项目总表 v0.3.0（开窗章法）",
+      "acceptance": "40 项目、38 对话槽位（常驻 5 / 按需 2 / 临时 31）、元素全部登记，校验 PASS",
+      "status": "已完成"
+    },
+    {
+      "id": "P-502-E02",
+      "name": "relay-dispatch.mjs 校验与生成",
+      "acceptance": "重复 id/层级/依赖/状态/focus 错误能拦住",
+      "status": "已完成"
+    },
+    {
+      "id": "P-502-E03",
+      "name": "唯一接力入口、开工提示词与开窗台",
+      "acceptance": "每个对话有唯一入口与开工提示词，开窗台与入口索引自动生成，父级调度可注入",
+      "status": "已完成"
+    },
+    {
+      "id": "P-502-E04",
+      "name": "首个真实接力闭环",
+      "acceptance": "至少一个项目按协议完成并更新状态/回执",
+      "status": "待启动"
+    },
+    {
+      "id": "P-502-E05",
+      "name": "项目制评审与改版记录",
+      "acceptance": "版本变化有日期、原因与不影响已完成项目的说明",
+      "status": "进行中"
+    }
+  ],
+  "notes": ""
+}

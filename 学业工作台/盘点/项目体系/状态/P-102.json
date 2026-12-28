@@ -1,0 +1,44 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-102",
+  "status": "待启动",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待父级调度：先盘点现有导航与路由，给出 4 入口图与品牌位配置点；不改基底资产。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-102-E01",
+      "name": "一级入口收敛为四个",
+      "acceptance": "顶栏只出现守中致通/解行相应/巧传成范/法依程式，数量 ≤5",
+      "status": "待启动"
+    },
+    {
+      "id": "P-102-E02",
+      "name": "品牌位改基底名配置",
+      "acceptance": "品牌位读配置，默认显示当前基底名；用户未定名前不写死新名",
+      "status": "待启动"
+    },
+    {
+      "id": "P-102-E03",
+      "name": "双基底切换保留",
+      "acceptance": "切换后导航、图标、对比度无回归",
+      "status": "待启动"
+    },
+    {
+      "id": "P-102-E04",
+      "name": "路由与旧链接兼容",
+      "acceptance": "旧入口和深链重定向到新入口，无 404",
+      "status": "待启动"
+    },
+    {
+      "id": "P-102-E05",
+      "name": "导航结构测试",
+      "acceptance": "脚本文本与实机点击均验证入口数量与顺序",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

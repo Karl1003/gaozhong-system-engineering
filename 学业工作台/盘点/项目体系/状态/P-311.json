@@ -1,0 +1,50 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-311",
+  "status": "待启动",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待父级调度：先盘点现有共用模块与重复实现，给 K-01—K-06 接口清单；优先物理与全真接入。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-311-E01",
+      "name": "K-01 题图转模型",
+      "acceptance": "题图解析到模型参数有稳定接口",
+      "status": "待启动"
+    },
+    {
+      "id": "P-311-E02",
+      "name": "K-02 图像与数形引擎",
+      "acceptance": "图像模型组件可被多科复用",
+      "status": "待启动"
+    },
+    {
+      "id": "P-311-E03",
+      "name": "K-03 模型画布与状态机",
+      "acceptance": "模型交互状态可复用、可复位",
+      "status": "待启动"
+    },
+    {
+      "id": "P-311-E04",
+      "name": "K-04 实验台内核",
+      "acceptance": "实验台基础交互、记录本、热区接口统一",
+      "status": "待启动"
+    },
+    {
+      "id": "P-311-E05",
+      "name": "K-05 安全规范与常量",
+      "acceptance": "固定教材常量单一源，安全边界明确",
+      "status": "待启动"
+    },
+    {
+      "id": "P-311-E06",
+      "name": "K-06 目录迁移验收",
+      "acceptance": "目录与旧入口迁移有清单且不丢路由",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

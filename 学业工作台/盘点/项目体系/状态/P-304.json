@@ -1,0 +1,38 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-304",
+  "status": "待命",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待命：等父级调度首棒或用户明确开窗；未开窗不开工。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-304-E01",
+      "name": "来源学习节上下文记录",
+      "acceptance": "回执含 sectionId、targetId、时间",
+      "status": "待启动"
+    },
+    {
+      "id": "P-304-E02",
+      "name": "工具使用回执与最近使用",
+      "acceptance": "本地记录打开/完成/放弃",
+      "status": "待启动"
+    },
+    {
+      "id": "P-304-E03",
+      "name": "返回学习节",
+      "acceptance": "工具页有返回来源节的入口",
+      "status": "待启动"
+    },
+    {
+      "id": "P-304-E04",
+      "name": "点击不等于掌握",
+      "acceptance": "工具回执不写已过关，遵守证据契约",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

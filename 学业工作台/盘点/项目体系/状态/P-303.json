@@ -1,0 +1,44 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-303",
+  "status": "待命",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待命：等父级调度首棒或用户明确开窗；未开窗不开工。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-303-E01",
+      "name": "图像模型四类视图",
+      "acceptance": "函数/物理/化学/生物视图均可打开",
+      "status": "待启动"
+    },
+    {
+      "id": "P-303-E02",
+      "name": "数形引擎与参数联动",
+      "acceptance": "参数改变图像/读数同步",
+      "status": "待启动"
+    },
+    {
+      "id": "P-303-E03",
+      "name": "曲线/游标/读数交互",
+      "acceptance": "关键曲线可拖动读数，数值正确",
+      "status": "待启动"
+    },
+    {
+      "id": "P-303-E04",
+      "name": "学习节/实验调用协议",
+      "acceptance": "接受 sectionId/参数，落到对应视图",
+      "status": "待启动"
+    },
+    {
+      "id": "P-303-E05",
+      "name": "双基底视觉一致性",
+      "acceptance": "图像科学视窗与界面基底解耦，对比度通过",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

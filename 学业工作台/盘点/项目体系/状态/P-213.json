@@ -1,0 +1,38 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-213",
+  "status": "待启动",
+  "updatedAt": "2026-12-28",
+  "updatedBy": "v0.4.0 项目规划",
+  "nextAction": "待父级调度：先核对 P-402 英语内容包与 P-207 题型/必背入口，选 1 个必背/学习节样板；只做运行适配，不改内容源。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-213-E01",
+      "name": "英语题型/词汇/阅读写作入口映射",
+      "acceptance": "题型/词汇/阅读写作入口可见，不混进章节页脚",
+      "status": "待启动"
+    },
+    {
+      "id": "P-213-E02",
+      "name": "英语必背/词汇证据接入",
+      "acceptance": "背诵/词汇完成证据进入学情与周报",
+      "status": "待启动"
+    },
+    {
+      "id": "P-213-E03",
+      "name": "英语首个学习节样板试跑",
+      "acceptance": "至少 1 条今日→学习节→收口→次日可见链路跑通",
+      "status": "待启动"
+    },
+    {
+      "id": "P-213-E04",
+      "name": "英语学习运行缺口清单",
+      "acceptance": "缺口逐项有来源、影响与下一次验收",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

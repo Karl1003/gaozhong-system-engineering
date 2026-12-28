@@ -1,0 +1,42 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-300",
+  "status": "待启动",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "首次接力：读巧传成范现状与实验室分层；先给 P-301 工具布局、P-310 实验室项目群写首棒；要求 P-302 与 P-205 对齐映射表。",
+  "blockedBy": [],
+  "focus": [
+    "P-301",
+    "P-310",
+    "P-302"
+  ],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-300-E01",
+      "name": "工具为学习服务主链路",
+      "acceptance": "从学习节入口→对应工具→回执→回学习节完整可走",
+      "status": "待启动"
+    },
+    {
+      "id": "P-300-E02",
+      "name": "实验室项目群接口",
+      "acceptance": "实验室隶属于巧传成范；六个子项目边界、接口、目录口径一致",
+      "status": "待启动"
+    },
+    {
+      "id": "P-300-E03",
+      "name": "工具/实验/图像跳转对应",
+      "acceptance": "每条工具入口有明确目标，不落泛总台",
+      "status": "待启动"
+    },
+    {
+      "id": "P-300-E04",
+      "name": "巧传首页布局与审美",
+      "acceptance": "默认不是整墙罗列，首屏能按当前学习开始用",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-405",
+  "status": "待命",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待命：等父级调度首棒或用户明确开窗；未开窗不开工。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-405-E01",
+      "name": "宪法守宪与版本检查",
+      "acceptance": "标题版本与结构标志通过 SC-01",
+      "status": "待启动"
+    },
+    {
+      "id": "P-405-E02",
+      "name": "项目指令/下位法登记",
+      "acceptance": "登记表与版本一致",
+      "status": "待启动"
+    },
+    {
+      "id": "P-405-E03",
+      "name": "合宪自检执行",
+      "acceptance": "SC-01—05 全过并留判定人/日期",
+      "status": "待启动"
+    },
+    {
+      "id": "P-405-E04",
+      "name": "决策与变更留痕",
+      "acceptance": "每次规则调整有案例、原话与回滚点",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

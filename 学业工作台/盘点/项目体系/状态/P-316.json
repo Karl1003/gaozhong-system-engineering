@@ -1,0 +1,44 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-316",
+  "status": "待启动",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待父级调度：先确认全真入口与现有深链，列出与实验目录/图像模型联动的可达目标；不重做全真。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-316-E01",
+      "name": "三科专业分区与自由台面",
+      "acceptance": "化学/生物/物理 15 分区可进入，器材可操作",
+      "status": "待启动"
+    },
+    {
+      "id": "P-316-E02",
+      "name": "PPE/危废/引导任务",
+      "acceptance": "穿戴门禁、危废分类、引导任务可判定",
+      "status": "待启动"
+    },
+    {
+      "id": "P-316-E03",
+      "name": "第一人称漫游",
+      "acceptance": "WASD/触屏可走、站点可交互、Esc 分层关闭",
+      "status": "待启动"
+    },
+    {
+      "id": "P-316-E04",
+      "name": "工程联动",
+      "acceptance": "按实验上下文可打开实验目录卡与图像模型",
+      "status": "待启动"
+    },
+    {
+      "id": "P-316-E05",
+      "name": "全真回归与安全边界",
+      "acceptance": "固定常量、测试通过，边界说明在原位",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

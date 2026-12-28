@@ -1,0 +1,38 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-317",
+  "status": "待命",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待命：等父级调度首棒或用户明确开窗；未开窗不开工。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-317-E01",
+      "name": "实验目录与覆盖矩阵",
+      "acceptance": "103 卡可筛选，覆盖/缺口数字如实",
+      "status": "待启动"
+    },
+    {
+      "id": "P-317-E02",
+      "name": "WeduLab 外链与许可边界",
+      "acceptance": "只链不镜像，许可与署名在位",
+      "status": "待启动"
+    },
+    {
+      "id": "P-317-E03",
+      "name": "目录↔实验卡↔实验室联动",
+      "acceptance": "双向链接可达，不出现死链",
+      "status": "待启动"
+    },
+    {
+      "id": "P-317-E04",
+      "name": "外链失效巡检",
+      "acceptance": "定期检查可报告失效链接",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

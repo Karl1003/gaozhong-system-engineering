@@ -1,0 +1,13 @@
+{
+  "schema": "shouzhong/project-state/v1",
+  "projectId": "P-102",
+  "status": "待启动",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "读 P-102 项目卡并复跑实机三链；先修数据映射，再让工具入口带 secId 上下文。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "notes": "",
+  "workItems": []
+}

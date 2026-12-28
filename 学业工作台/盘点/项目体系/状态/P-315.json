@@ -1,0 +1,44 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-315",
+  "status": "待命",
+  "updatedAt": "2026-12-27",
+  "updatedBy": "init",
+  "nextAction": "待命：等父级调度首棒或用户明确开窗；未开窗不开工。",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": null,
+  "workItems": [
+    {
+      "id": "P-315-E01",
+      "name": "数学 24 交互模块",
+      "acceptance": "模块可切换、可记录",
+      "status": "待启动"
+    },
+    {
+      "id": "P-315-E02",
+      "name": "函数/三角/向量等深链",
+      "acceptance": "每个模块有稳定 targetId",
+      "status": "待启动"
+    },
+    {
+      "id": "P-315-E03",
+      "name": "向量与力的合成接口",
+      "acceptance": "对外提供向量/数量积目标供 P-205 调用",
+      "status": "待启动"
+    },
+    {
+      "id": "P-315-E04",
+      "name": "图像数形联动",
+      "acceptance": "与 P-303 共用图像接口，参数同步",
+      "status": "待启动"
+    },
+    {
+      "id": "P-315-E05",
+      "name": "数学回归测试",
+      "acceptance": "数学页面无报错",
+      "status": "待启动"
+    }
+  ],
+  "notes": ""
+}

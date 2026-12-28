@@ -1,13 +1,13 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-303",
-  "status": "待命",
-  "updatedAt": "2026-12-27",
-  "updatedBy": "init",
-  "nextAction": "待命：等父级调度首棒或用户明确开窗；未开窗不开工。",
+  "status": "进行中",
+  "updatedAt": "2026-12-28",
+  "updatedBy": "巧传成范大窗（子智能体首棒，父级复核通过）",
+  "nextAction": "首棒已交并通过父级复核：回执/P-303/20261228-第一棒-图像数形-回执.md（现状盘点与 R-05 核对；R-05 消费点 0 落地；model-svg 数学 12+物理 20，化学/生物缺位；「力的合成」预设待定倾向不做；K-02 view 白名单一致、GraphEngine 待建）。下一棒：① R-05 候选补丁（graphView/preset/q 消费）；② 化学/生物图目录缺口；③ 与 P-312/P-315 对齐调用协议。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": null,
+  "lastReceipt": "回执/P-303/20261228-第一棒-图像数形-回执.md",
   "workItems": [
     {
       "id": "P-303-E01",
@@ -40,5 +40,5 @@
       "status": "待启动"
     }
   ],
-  "notes": ""
+  "notes": "复核通过：回执/P-300/20261228-第九次接力-工具回执与图像数形.md"
 }

@@ -1,0 +1,20 @@
+{
+  "subagent": "content-law-scan",
+  "project": "P-400",
+  "role": "只读资料梳理（3/3）",
+  "inputs": [
+    "学业工作台/法/下位法/法治总览.md",
+    "学业工作台/法/工程宪法.md",
+    "学业工作台/法/项目指令.md",
+    "学业工作台/content/README.md",
+    "学业工作台/content/learning/admission-status.json",
+    "学业工作台/content/content-factory/batch-20261227-A.json",
+    "学业工作台/应用/scripts/check-all.ps1"
+  ],
+  "outputs": [
+    "summary.md",
+    "manifest.json"
+  ],
+  "outcome": "子智能体回报未自行落盘，主对话落盘并抽核准入计数、50题批次、check-all 28项与无 sectionId 事实",
+  "elapsed": "待核"
+}

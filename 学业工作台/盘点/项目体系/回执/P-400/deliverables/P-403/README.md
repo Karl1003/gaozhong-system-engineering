@@ -6,5 +6,6 @@
   - 「64 张表」= `content/build/tables.json` 建设区 64 表（ID 唯一 64，无 owner/version，verifiedAt 0/64，status 全 title-extracted），不是运行数据表；`应用/data/` 实为 146 文件、`应用/contracts/` 14 JSON。
   - 契约：3/14 有 version（module-contract 6.1.0-M5D179、learning-evidence 1.1.1、engineering-ledger 6.0.1-M5D178 落后）；11/14 无 version、11/14 无 owner；发现计数两套并存等不一致。
   - 引用/迁移：11 项机检缺口；唯一状态迁移脚本 `migrate-state.mjs`（workbench-state/v1）无备份/回滚验收；内容层旧格式兼容待核。
+  - 第二轮复核（p403-verify）：39 项核对 PASS 37 / FAIL 2 / 待核 2；修正 schema 覆盖 37/146→45/146（18 种）、无 schema 109→101；owner 名单修正（module-ownership 无 owner 键、learning-evidence 有 openItems[].owner）；tri-bridge 为生成投影非等值；补记 `docs/架构总纲.md` 也停在 6.0.1-M5D178。现行计数口径 = content/manifest + status.json + src/data.js（1670/1947/2072），1881/1327 为陈旧孤儿值。
 - 边界：未改 `data/`、`contracts/`、产品、法、状态；不删表、不改大版本。
-- 待核：部分 check-* 脚本全文、两套计数口径、迁移回滚方案。
+- 待核：部分 check-* 脚本全文、迁移回滚方案；两套计数已判现行口径，修正 product-manifest 属有写权者。

@@ -1,13 +1,13 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-312",
-  "status": "待启动",
-  "updatedAt": "2026-12-27",
-  "updatedBy": "init",
-  "nextAction": "待父级调度：先给 P-205 列出物理演示可用的稳定深链（含力的合成/共点力/动态平衡）；确认目标 id 与参数。",
+  "status": "进行中",
+  "updatedAt": "2026-12-28",
+  "updatedBy": "巧传成范大窗（子智能体 p312-first，父级复核通过；回执主对话代写）",
+  "nextAction": "第一棒已交并通过父级复核：回执/P-312/20261228-第一棒-物理演示-回执.md（深链冻结表 v1 5 条、candidate-patch-R04.json）。下一棒：① 核 hash 解析实现（lab-boot/phy-equilibrium）与 WL-06 参数单位；② 回归 test-v3300.mjs（待主线/主对话跑）；③ 本体演示（#parallelogram）或按 模块化样板 接 #pendulum。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": null,
+  "lastReceipt": "回执/P-312/20261228-第一棒-物理演示-回执.md",
   "workItems": [
     {
       "id": "P-312-E01",

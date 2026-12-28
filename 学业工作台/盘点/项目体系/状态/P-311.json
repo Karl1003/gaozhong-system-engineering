@@ -1,13 +1,13 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-311",
-  "status": "待启动",
-  "updatedAt": "2026-12-27",
-  "updatedBy": "init",
-  "nextAction": "待父级调度：先盘点现有共用模块与重复实现，给 K-01—K-06 接口清单；优先物理与全真接入。",
+  "status": "进行中",
+  "updatedAt": "2026-12-28",
+  "updatedBy": "巧传成范大窗（子智能体 p311-first，父级复核通过）",
+  "nextAction": "第一棒已交并通过父级复核：回执/P-311/20261228-第一棒-共用内核-回执.md（K-01—K-06 接口清单、33 行共用模块盘点、check-catalog-migration 草案）。下一棒：① 补 K-02 panel-graph 导出名/签名、K-03 ModelLab.registerMode 行号、K-06 check-lab-contract 路径；② 核定 `dist/` 与 k01 归属；③ 按 K 接口清单接 P-312/P-315 调用方实测。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": null,
+  "lastReceipt": "回执/P-311/20261228-第一棒-共用内核-回执.md",
   "workItems": [
     {
       "id": "P-311-E01",
@@ -46,5 +46,5 @@
       "status": "待启动"
     }
   ],
-  "notes": ""
+  "notes": "Skill 名裁定：sz-lab-shared-kernel（调度里写的 sz-lab-kernel-contract 作废）"
 }

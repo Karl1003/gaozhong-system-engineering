@@ -3,11 +3,11 @@
   "projectId": "P-302",
   "status": "进行中",
   "updatedAt": "2026-12-28",
-  "updatedBy": "巧传成范大窗（父级集成复核通过，20261228）",
-  "nextAction": "第一棒通过父级集成复核（第六次接力）。下一棒：① 与 P-304 对齐回执字段（sectionId/targetId/action/timestamp）与「放弃」口径；② resource 跳转 URL 形态；③ 跟随 P-205 映射表 v1 更新推荐卡。",
+  "updatedBy": "巧传成范大窗（子智能体 p302-second，父级复核通过）",
+  "nextAction": "第二棒已交并通过父级复核：回执/P-302/推荐规则-v3.md（对齐 P-205 映射表 v1：clickable/clickCondition、无配套 targetId=null+suggestedTargets、原因码、返回路由 #lesson/<unitId>）。下一棒：① 与 P-304 对齐回执字段（sectionId/targetId/action/timestamp）与「放弃」口径；② resource 跳转 URL 形态；③ 待 P-205 E05/E06 运行态后复核降级文案。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": "回执/P-302/20261228-第一棒-工具推荐-回执.md",
+  "lastReceipt": "回执/P-302/20261228-第二棒-工具推荐-回执.md",
   "workItems": [
     {
       "id": "P-302-E01",

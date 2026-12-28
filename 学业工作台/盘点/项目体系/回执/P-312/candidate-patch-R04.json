@@ -1,0 +1,35 @@
+{
+  "schema": "shouzhongzhitong/candidate-patch/v1",
+  "project": "P-312 物理实验演示",
+  "date": "2026-12-28",
+  "note": "R-04 候选补丁（只交候选，不改产品；合入归主线/有写权者）",
+  "patches": [
+    {
+      "id": "R04-2",
+      "file": "学业工作台/应用/zones/lab/plugin.json",
+      "target": "hashRoutes['实验目录.html']",
+      "current": ["#exp-WL-01", "#exp-HX-LAB-1"],
+      "suggested": ["#exp-WL-01", "#exp-HX-LAB-1", "#exp-WL-06"],
+      "evidence": "plugin.json L192-195 只登记两个样本；catalog.js L218-223/L263 通用解析 #exp- 已可用",
+      "owner": "主线/有写权者合入；P-312 验收复跑"
+    },
+    {
+      "id": "R04-3",
+      "file": "学业工作台/应用/zones/lab/物理演示.html",
+      "target": "equilibrium 页签文案",
+      "current": "共点力动态平衡",
+      "suggested": "共点力动态平衡（拓展）",
+      "evidence": "P-205 R-04 ③：文案须区分「拓展」，不得写成「力的合成」本体演示",
+      "owner": "主线/有写权者合入"
+    },
+    {
+      "id": "R04-4",
+      "file": "学业工作台/应用/zones/lab/plugin.json",
+      "target": "hashRoutes['物理演示.html']",
+      "suggested_add": "#parallelogram",
+      "note": "若新增「力的合成」本体演示，用新 hash（如 #parallelogram），不复用 #equilibrium；新增后在 回执/P-312/ 登记 targetId + params schema",
+      "owner": "P-312 后续棒（需先做本体演示）"
+    }
+  ],
+  "notChanged": "未改 应用/zones/lab/plugin.json、物理演示.html 或任何产品文件"
+}

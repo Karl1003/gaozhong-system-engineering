@@ -1,13 +1,13 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-316",
-  "status": "待启动",
-  "updatedAt": "2026-12-27",
-  "updatedBy": "init",
-  "nextAction": "待父级调度：先确认全真入口与现有深链，列出与实验目录/图像模型联动的可达目标；不重做全真。",
+  "status": "进行中",
+  "updatedAt": "2026-12-28",
+  "updatedBy": "巧传成范大窗（子智能体 p316-entry/p316-bridge，父级复核通过）",
+  "nextAction": "第一棒已交并通过父级复核：回执/P-316/20261228-第一棒-全真实验室-回执.md（现状盘点与深链核对：15 分区/19 站点、PPE/危废/引导可判定、常量单一源、联动证据、回归未跑）。下一棒：① 运行态实测 #chem/#bio/#phy（浏览器）；② 找/补 check-full-lab 回归脚本路径并跑 38/38、27/27；③ 修 /dist/ 非嵌入态 wb-open-tool 打不开（owner P-316/P-303）；④ 建 LabConst.get 门面（K-05）。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": null,
+  "lastReceipt": "回执/P-316/20261228-第一棒-全真实验室-回执.md",
   "workItems": [
     {
       "id": "P-316-E01",
@@ -40,5 +40,5 @@
       "status": "待启动"
     }
   ],
-  "notes": ""
+  "notes": "复核通过：回执/P-300/20261228-第八次接力-全真实验室.md"
 }

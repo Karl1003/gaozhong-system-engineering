@@ -1,0 +1,25 @@
+{
+  "agent": "linkage-reader",
+  "project": "P-300",
+  "purpose": "为 P-302 调度与 P-205 对齐映射表提供只读依据",
+  "date": "2026-12-28",
+  "filesRead": [
+    "学业工作台/盘点/项目体系/立项卡/P-205.md",
+    "学业工作台/盘点/项目体系/状态/P-205.json",
+    "学业工作台/盘点/项目体系/调度/P-205.md（不存在，读取报 File not found）",
+    "学业工作台/content/learning/section-labs.json",
+    "学业工作台/应用/contracts/（目录：14 个文件；检索并读取 gate-catalog.json、lab-modules.json、module-contract.json、learning-evidence.json、sites.json、line-integration.json 相关段落）",
+    "学业工作台/应用/data/（目录：检索并读取 labs.js、topic-tools.js、map.js、resources.js 相关段落）",
+    "学业工作台/工作台账/20261213-核查/巧传成范链路.md"
+  ],
+  "filesWritten": [
+    "学业工作台/盘点/项目体系/回执/P-300/subagents/linkage-reader/findings.md",
+    "学业工作台/盘点/项目体系/回执/P-300/subagents/linkage-reader/manifest.json"
+  ],
+  "elapsed": "约 6 分钟（估算，未精确计时；共 8 轮工具调用）",
+  "evidenceGaps": [
+    "未见 P-205 映射表首版（授权范围内）",
+    "调度/P-205.md 不存在",
+    "未扩读 回执/P-205、应用/src、site、zones/lab 源码；深链实现结论为间接证据"
+  ]
+}

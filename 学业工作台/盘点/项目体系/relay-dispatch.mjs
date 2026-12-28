@@ -696,42 +696,16 @@ function smallWindowAdvice() {
   const prioRank = { P0: 0, P1: 1, P2: 2, 待定: 3 };
   const close = [];
   const keep = [];
-  const queue = [];
-  const deferred = [];
   for (const p of projects) {
     const c = convById.get(p.ownerConversation);
     if (!c || c.windowPolicy !== 'ephemeral') continue;
     const s = stateOf(p);
-    if (s.status === '待验收' || s.status === '已完成') {
-      close.push(p);
-      continue;
-    }
-    if (['进行中', '打回', '阻塞'].includes(s.status)) {
-      keep.push(p);
-      continue;
-    }
-    if (s.status !== '待启动' || !hasDispatch(p)) continue;
-    let cur = projectById.get(p.parentId);
-    let active = false;
-    let held = false;
-    let internal = false;
-    while (cur) {
-      const ancestorState = stateOf(cur);
-      if (ancestorState.status === '进行中' || ancestorState.status === '打回') active = true;
-      const next = String(ancestorState.nextAction || '');
-      if (cur.id === 'P-100' && /等用户开/.test(next)) held = true;
-      if (/不占用户窗口|不要求用户另开|不要求用户开|由本对话角色模拟|角色模拟先做/.test(next)) internal = true;
-      cur = projectById.get(cur.parentId);
-    }
-    if (!active || internal) continue;
-    if (held) deferred.push(p);
-    else queue.push(p);
+    if (s.status === '待验收' || s.status === '已完成') close.push(p);
+    else if (['进行中', '打回', '阻塞'].includes(s.status)) keep.push(p);
   }
   const byPriority = (a, b) => (prioRank[a.priority] ?? 9) - (prioRank[b.priority] ?? 9) || String(a.id).localeCompare(String(b.id));
-  queue.sort(byPriority);
   close.sort(byPriority);
-  deferred.sort(byPriority);
-  return { openNow: queue[0] || null, nextQueue: queue.slice(1), deferred, close, keep };
+  return { openNow: null, nextQueue: [], deferred: [], close, keep };
 }
 
 function windowDesk() {
@@ -776,45 +750,25 @@ function windowDesk() {
     lines.push(`| ${c.id} | ${c.platform || '不限'} | ${c.name} | ${when} | \`开工提示词/${c.id}.md\` | \`接力入口/${c.id}.md\` |`);
   }
   lines.push('');
-  lines.push('## 小项目窗口：现在开 1 个 / 排队 / 关窗');
+  lines.push('## 小项目窗口（一次性任务默认由大项目子智能体完成，不叫你开窗）');
   lines.push('');
   const advice = smallWindowAdvice();
-  lines.push('### 现在新开（只开这 1 个）');
-  if (advice.openNow) {
-    const c = convById.get(advice.openNow.ownerConversation);
-    lines.push(`- **${advice.openNow.id} ${advice.openNow.name}** → 对话「${c.id}」 · 平台：${c.platform || '不限'} · 调度：\`调度/${advice.openNow.id}.md\` · 粘贴 \`开工提示词/${c.id}.md\`（一次）后发「接力」；回执写完关窗。`);
-  } else {
-    lines.push('无。先给常驻大窗发「接力」，等调度落盘。');
-  }
+  lines.push('### 要新开');
+  lines.push('无。一次性小项目由对应大项目窗口用子智能体或角色模拟完成；确实必须独立窗口时由总装另行说明。');
   lines.push('');
-  lines.push('### 排队（现在不开，等当前小窗回执关窗后再看）');
-  if (advice.nextQueue.length === 0) lines.push('无');
-  for (const p of advice.nextQueue) {
-    const c = convById.get(p.ownerConversation);
-    lines.push(`- ${p.id} ${p.name}（对话「${c.id}」，${p.priority}）`);
-  }
-  if (advice.deferred.length > 0) {
-    lines.push('');
-    lines.push('### 暂缓（守中致通在等小窗；不想开就先停）');
-    for (const p of advice.deferred) {
-      const c = convById.get(p.ownerConversation);
-      lines.push(`- ${p.id} ${p.name}（对话「${c.id}」，${p.priority}）`);
+  if (advice.close.length > 0) {
+    lines.push('### 可以关掉/删除的临时对话窗（项目保留，只关平台对话）');
+    for (const p of advice.close) {
+      lines.push(`- ${p.id} ${p.name}（${stateOf(p).status}，对话「${p.ownerConversation}」）：回执已交，可关窗；不用删项目`);
     }
-  }
-  lines.push('');
-  lines.push('### 可以关掉/删除的临时对话窗（项目保留，只关平台对话）');
-  if (advice.close.length === 0) lines.push('无');
-  for (const p of advice.close) {
-    lines.push(`- ${p.id} ${p.name}（${stateOf(p).status}，对话「${p.ownerConversation}」）：回执已交，可关窗；不用删项目`);
+    lines.push('');
   }
   if (advice.keep.length > 0) {
-    lines.push('');
-    lines.push('### 进行中/阻塞，暂不关');
+    lines.push('### 还在用的临时窗（暂不关）');
     for (const p of advice.keep) lines.push(`- ${p.id} ${p.name}（${stateOf(p).status}，对话「${p.ownerConversation}」）`);
+    lines.push('');
   }
-  lines.push('');
-  lines.push('> 未列入上表、状态仍为「待启动」且没有调度的临时窗，当前一律不开；若误开过，直接关掉对话即可。同一时间最多开 1 个临时小窗。');
-  lines.push('');
+  lines.push('> 用户没打开的窗口不列入汇报；一次性任务不再开临时小窗。');
   lines.push('## 常驻窗当前下一棒（开窗后发「接力」即可）');
   lines.push('');
   lines.push('| 对话代号 | 主项目 | 当前状态 | 本次下一棒 |');
@@ -1102,7 +1056,7 @@ function actionBoard() {
   const lines = [];
   lines.push('# 总装接力行动台（自动生成）');
   lines.push('');
-  lines.push('> 生成规则：读取 `状态/*.json` 与 `项目总表.json`；任一窗口跑 `relay-dispatch.mjs` 时刷新。用户只需看「这一轮你只需做」，照着给窗口发「接力」，不用自己读回执判断。');
+  lines.push('> 生成规则：读取 `状态/*.json` 与 `项目总表.json`；任一窗口跑 `relay-dispatch.mjs` 时刷新。用户只需看「要发『接力』的窗口」和「不用发『接力』的窗口」，不用自己读回执判断。');
   const now = new Date();
   const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
   lines.push(`> 更新时间：${stamp}`);
@@ -1113,6 +1067,7 @@ function actionBoard() {
   const pending = projects.filter((p) => stateOf(p).status === '待验收');
   const mainIds = ['守中致通-大项目', '解行相应-大项目', '巧传成范-大项目', '法依程式-大项目'];
   const mainProjectByConv = { '守中致通-大项目': 'P-100', '解行相应-大项目': 'P-200', '巧传成范-大项目': 'P-300', '法依程式-大项目': 'P-400' };
+  const shortWindowName = { '守中致通-大项目': '01-守中致通', '解行相应-大项目': '02-解行相应', '巧传成范-大项目': '03-巧传成范', '法依程式-大项目': '04-法依程式' };
 
   for (const cid of mainIds) {
     const c = convById.get(cid);
@@ -1120,15 +1075,15 @@ function actionBoard() {
     const main = projectById.get(mainProjectByConv[cid]) || projects.filter((p) => p.ownerConversation === cid).sort((a, b) => String(a.id).localeCompare(String(b.id)))[0];
     if (!main) continue;
     const s = stateOf(main);
-    const label = `${main.id} ${main.name}`;
+    const label = `${shortWindowName[cid] || cid}（${main.id}）`;
     const status = s.status;
     let action = '不发';
     let why = '';
     if (status === '进行中' || status === '打回') {
       const childPending = childrenOf(main.id).filter((p) => stateOf(p).status === '待验收');
-      if (/等用户开/.test(s.nextAction || '')) {
-        action = '暂不发（等小窗）';
-        why = '下一棒写着等用户开小窗；不想开就回总装让大窗收口';
+      if (/待验收线|等验收线/.test(s.nextAction || '') && childPending.length > 0) {
+        action = '不发（等验收线）';
+        why = `已回稿，等 06-验收线独立验收 ${childPending.length} 个待验收项目`;
       } else if (childPending.length > 0) {
         action = '发「接力」';
         why = `有 ${childPending.length} 份子项目回执待验收：${childPending.map((p) => `${p.id} ${p.name}`).join('、')}`;
@@ -1165,17 +1120,7 @@ function actionBoard() {
     }
   }
 
-  const p407 = projectById.get('P-407');
-  if (p407) {
-    const s = stateOf(p407);
-    if (s.status === '进行中' || s.status === '打回') {
-      actions.push({ label: 'P-407 外部情报与资源采集', action: '按需发「接力」', why: '专门按需窗，不占常驻；也可由法依程式子智能体代做', status: s.status });
-    } else {
-      noActions.push({ label: 'P-407 外部情报与资源采集', action: '按需，不必现在发', why: `状态：${s.status}；要收外部资源时再开`, status: s.status });
-    }
-  }
-
-  lines.push('## 这一轮你只需做');
+  lines.push('## 要发「接力」的窗口');
   if (actions.length === 0) {
     lines.push('暂无要发的接力；等总装或验收线回稿。');
   } else {
@@ -1183,73 +1128,36 @@ function actionBoard() {
   }
   lines.push('');
 
-  lines.push('## 现在不用管');
+  lines.push('## 不用发「接力」的窗口');
   if (noActions.length === 0) lines.push('无');
   for (const a of noActions) lines.push(`- **${a.label}**（${a.status}）：${a.action}${a.why ? ` —— ${a.why}` : ''}`);
   lines.push('');
 
   const advice = smallWindowAdvice();
-  lines.push('## 小项目窗口：新开 / 关掉');
+  lines.push('## 小项目窗口');
   lines.push('');
-  lines.push('### 这一轮要新开（只开 1 个）');
-  if (advice.openNow) {
-    const c = convById.get(advice.openNow.ownerConversation);
-    lines.push(`- **${advice.openNow.id} ${advice.openNow.name}** → 对话「${c.id}」 · 平台：${c.platform || '不限'} · 复制 \`开工提示词/${c.id}.md\` 全文（首行已带项目号）一次，然后发「接力」；回执写完关窗。`);
-  } else {
-    lines.push('无。先给大项目发「接力」，等大项目写出调度再开。');
-  }
+  lines.push('**要新开：** 无。一次性小项目由对应大项目窗口开子智能体（或角色模拟）完成，不叫你开窗。');
   lines.push('');
-  lines.push('### 排队（现在不开，等当前小窗回执关窗后再看）');
-  if (advice.nextQueue.length === 0) lines.push('无');
-  for (const p of advice.nextQueue) {
-    const c = convById.get(p.ownerConversation);
-    lines.push(`- ${p.id} ${p.name}（对话「${c.id}」，${p.priority}）`);
-  }
-  if (advice.deferred.length > 0) {
-    lines.push('');
-    lines.push('### 暂缓（守中致通在等小窗；不想开就先停）');
-    for (const p of advice.deferred) {
-      const c = convById.get(p.ownerConversation);
-      lines.push(`- ${p.id} ${p.name}（对话「${c.id}」，${p.priority}）`);
+  if (advice.close.length > 0) {
+    lines.push('**要关掉/删除的临时对话窗（项目保留）：**');
+    for (const p of advice.close) {
+      lines.push(`- **${p.id} ${p.name}**（对话「${p.ownerConversation}」，${stateOf(p).status}）：已回稿待验收，删掉/关闭对话窗即可。`);
     }
-  }
-  lines.push('');
-  lines.push('### 可以关掉/删除临时对话窗（项目保留，只删平台对话窗）');
-  if (advice.close.length === 0) lines.push('无');
-  for (const p of advice.close) {
-    lines.push(`- **${p.id} ${p.name}**（${stateOf(p).status}，对话「${p.ownerConversation}」）：已回稿待验收，关掉对话窗即可，不用删项目。`);
+  } else {
+    lines.push('**要关掉/删除的临时对话窗：** 无');
   }
   if (advice.keep.length > 0) {
     lines.push('');
-    lines.push('### 进行中/阻塞，暂不关');
-    for (const p of advice.keep) lines.push(`- ${p.id} ${p.name}（${stateOf(p).status}，对话「${p.ownerConversation}」）`);
-  }
-  lines.push('');
-  lines.push('> 没列在这里、状态仍是「待启动」且没有调度的临时窗一律不开；如果误开过，直接关掉对话即可。');
-  lines.push('');
-
-  lines.push('## 小项目窗口状态');
-  const activeSmalls = projects.filter((p) => {
-    const c = convById.get(p.ownerConversation);
-    const s = stateOf(p);
-    return c && c.windowPolicy === 'ephemeral' && ['进行中', '待验收', '打回', '阻塞'].includes(s.status);
-  });
-  if (activeSmalls.length === 0) {
-    lines.push('无');
-  } else {
-    for (const p of activeSmalls) {
-      const s = stateOf(p);
-      const hint = s.status === '待验收' ? '已回稿，等验收；不用发「接力」' : s.status === '进行中' ? '进行中，可发「接力」收尾' : s.status === '打回' ? '打回，按大项目调度处理' : '阻塞：找总装';
-      lines.push(`- ${p.id} ${p.name}（${p.ownerConversation}）：${s.status} —— ${hint}`);
-    }
+    lines.push('**还在用的临时窗（暂不关）：**');
+    for (const p of advice.keep) lines.push(`- ${p.id} ${p.name}（对话「${p.ownerConversation}」，${stateOf(p).status}）`);
   }
   lines.push('');
 
   lines.push('## 总装判断规则');
-  lines.push('- 大项目「进行中」→ 给该窗口发「接力」；「待验收/已完成/阻塞/待启动」按上表。');
+  lines.push('- 大项目「进行中」→ 给该窗口发「接力」；其他状态按上表。');
   lines.push('- 验收线有待验收队列 → 给验收线发「接力」；没有就空闲。');
-  lines.push('- 小项目已回稿待验收 → 不再给它发「接力」，由大项目整合验收、验收线独立验收。');
-  lines.push('- 不想判断时，给总装发「巡检」即可刷新本表。');
+  lines.push('- 一次性、用完即弃的小项目不再开临时小窗，交给对应大项目用子智能体或角色模拟。');
+  lines.push('- 没打开的窗口不向用户汇报；不想判断时给总装发「巡检」。');
   lines.push('');
   return lines.join('\n');
 }

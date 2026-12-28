@@ -667,6 +667,7 @@ function windowDesk() {
   lines.push('');
   lines.push(`> 生成日期：${table.date}；版本：v${table.version}；唯一可编辑源：\`项目总表.json\`；不要手改。`);
   lines.push(`> 触发词：「${table.triggerWord}」；以后在已开的窗口里只发这两个字，状态、调度、回执都在磁盘。`);
+  lines.push('> 平台项目工作空间：`E:\\高中系统工程\\项目空间`（每个大项目/可独立小项目一个文件夹；绑定与开法见 `项目空间/README.md`、`项目空间/平台项目怎么开.md`）。');
   lines.push('');
   lines.push('## 用户只需做四步');
   lines.push('');
@@ -837,7 +838,7 @@ function handoverEntry() {
   lines.push('');
   lines.push('## 4. 开窗章法速记（详细看开窗台）');
   lines.push('');
-  lines.push('- **对接口径**：用户主要只对接 1 个主对话（当前对话：总装兼法依程式大项目）或最多 4 个大项目窗口；小项目/临时窗由大项目用子智能体或调度推进，用户最多在必须独立窗口时粘贴一次开工提示词，不管理过程、不逐项对接。');
+  lines.push('- **对接口径**：用户主要只对接 1 个主对话（当前对话：总装）或最多 4 个大项目窗口；小项目/临时窗由大项目用子智能体或调度推进，用户最多在必须独立窗口时粘贴一次开工提示词，不管理过程、不逐项对接。');
   lines.push(`- **常驻大窗 ${residents.length} 个**：${residents.join('、')}。`);
   const pp = table.conversationPolicy?.platformPolicy;
   if (pp) {

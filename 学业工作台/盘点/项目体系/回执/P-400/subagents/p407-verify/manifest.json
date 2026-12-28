@@ -1,0 +1,108 @@
+{
+  "subagent": "p407-verify",
+  "parentProject": "P-400",
+  "project": "P-407",
+  "role": "P-407 外部情报草案待核项第二轮只读补核（不下载/不安装/不改产品/content/法/状态）",
+  "date": "2026-12-28",
+  "status": "completed_readonly_review",
+  "writeScope": "学业工作台/盘点/项目体系/回执/P-400/subagents/p407-verify/",
+  "inputs": [
+    "学业工作台/盘点/项目体系/回执/P-407/subagents/intel-scan/外部情报台账.md",
+    "学业工作台/盘点/项目体系/回执/P-407/subagents/intel-scan/summary.md"
+  ],
+  "outputs": [
+    "summary.md",
+    "manifest.json",
+    "HANDOFF.md"
+  ],
+  "accessNotes": [
+    "raw.githubusercontent.com 域名解析失败；改走 github.com blob 页与 api.github.com contents API（base64 解码）",
+    "未下载 tarball/包体、未安装、未跑代码、未改产品/content/法/状态"
+  ],
+  "checkedItems": [
+    {
+      "id": "V-01",
+      "item": "EduGraph 许可：数据是否 CC BY-SA 4.0、代码是否 Apache-2.0",
+      "verdict": "已核",
+      "detail": "仓库根 LICENSE = Apache License 2.0 全文（202 行/11.1 KB）；LICENSE-DATA（20,138 字节，git blob sha 2d58298e6eda10e7204abb52722efbc840db2390）解码 = Creative Commons Attribution-ShareAlike 4.0 International 全文（含 3(a) 署名 / 3(b) 相同方式共享 / 第 4 条 Sui Generis Database Rights）；README『Licensing & Links』写 Code: Apache-2.0、Public data: CC BY-SA 4.0；DATA_CARD.md『License and Attribution』同口径，并注明教材正文与封面图仍归出版社（web/assets/covers/NOTICE.txt）。",
+      "readDate": "2026-12-28",
+      "sources": [
+        "https://github.com/OpenRaiser/EduGraph",
+        "https://github.com/OpenRaiser/EduGraph/blob/main/LICENSE",
+        "https://api.github.com/repos/OpenRaiser/EduGraph/contents/LICENSE-DATA",
+        "https://github.com/OpenRaiser/EduGraph/blob/main/DATA_CARD.md"
+      ]
+    },
+    {
+      "id": "V-02",
+      "item": "EduGraph 数据包 v0.34.0 是否有可核 SHA-256",
+      "verdict": "已核（值）；tarball 本地重算=待核",
+      "detail": "data/ 目录含 edugraph-v0.34.0.tar.gz、edugraph-v0.34.0.tar.gz.sha256、release.json。.sha256 文件（1 行/90 字节）内容为『8775f24aced94602d8295a4a7993add0ee2cf43f51336963dc712248dd555fbd  edugraph-v0.34.0.tar.gz』，与 DATA_CARD.md『Release Identity』一致；README 称 SHA-256-verified local data package，DATA_CARD 称 CLI/openRelease() 加载前校验归档 SHA-256；release.json 解码 = {version:0.34.0, sourceViews:source-views-v0.34.0, publicationStatus:public-preview, expansionStatus:machine-reviewed-resources}。未下载 tarball、未本地重算。",
+      "sha256": "8775f24aced94602d8295a4a7993add0ee2cf43f51336963dc712248dd555fbd",
+      "archive": "edugraph-v0.34.0.tar.gz",
+      "readDate": "2026-12-28",
+      "sources": [
+        "https://github.com/OpenRaiser/EduGraph/tree/main/data",
+        "https://github.com/OpenRaiser/EduGraph/blob/main/data/edugraph-v0.34.0.tar.gz.sha256",
+        "https://github.com/OpenRaiser/EduGraph/blob/main/DATA_CARD.md",
+        "https://api.github.com/repos/OpenRaiser/EduGraph/contents/data/release.json"
+      ]
+    },
+    {
+      "id": "V-03",
+      "item": "ts-fsrs 对 Node.js 版本要求是否 ≥ 24.0.0",
+      "verdict": "已核",
+      "detail": "README 原文：ts-fsrs v6 and @open-spaced-repetition/binding require Node.js >=24.0.0。根 package.json（monorepo，private）engines.node = >=24.0.0、license MIT；packages/fsrs/package.json（发布包 ts-fsrs 6.0.1）engine Node >=24.0.0、license MIT；packages/binding/package.json（@open-spaced-repetition/binding 0.6.3）engines.node = >=24、license MIT。本项目自身 Node 运行时版本未查（无 shell 权限），留待下一棒。",
+      "readDate": "2026-12-28",
+      "sources": [
+        "https://github.com/open-spaced-repetition/ts-fsrs",
+        "https://github.com/open-spaced-repetition/ts-fsrs/blob/main/package.json",
+        "https://api.github.com/repos/open-spaced-repetition/ts-fsrs/contents/packages/fsrs/package.json",
+        "https://api.github.com/repos/open-spaced-repetition/ts-fsrs/contents/packages/binding/package.json"
+      ]
+    },
+    {
+      "id": "V-04",
+      "item": "MarkItDown README 中 OCR 插件、Azure 服务/费用/合规边界原文要点",
+      "verdict": "已核（README 范围）；合规边界（数据驻留/服务条款/定价）=待核",
+      "detail": "README：markitdown-ocr 插件用 LLM Vision 为 PDF/DOCX/PPTX/XLSX 做 OCR，无需新 ML 库或二进制依赖；未提供 llm_client 时插件仍加载但 OCR 静默跳过并回退内置转换器；插件默认关闭（Plugins are disabled by default）。Azure：extra [az-doc-intel]/[az-content-understanding]；Cost 表 Built-in=Local compute only、Azure DI/Azure CU=Billable Azure API calls；Azure DI add-on 默认不启用，formulas/ocrHighResolution/styleFont 额外计费，queryFields 另行定价；Azure CU 每次 convert() 为可计费调用，可用 cu_file_types 限流控费。安全/合规边界原文：MarkItDown performs I/O with the privileges of the current process；Sanitize your inputs in untrusted environments, and call the narrowest convert_* function needed (convert_stream()/convert_local())；callers are responsible for configuring process or sandbox limits；Image captioning, speech transcription, Azure Document Intelligence, and Azure Content Understanding rely on web-hosted services；仓库不做 Web 服务器/REST API/托管转换服务。README 未含数据驻留/合规认证/服务条款表述。",
+      "readDate": "2026-12-28",
+      "sources": [
+        "https://github.com/microsoft/markitdown",
+        "https://api.github.com/repos/microsoft/markitdown/contents/packages/markitdown-ocr/README.md"
+      ]
+    }
+  ],
+  "verdictCounts": {
+    "verified": 3,
+    "verifiedWithPendingSubitem": 2,
+    "pending": 0
+  },
+  "pendingItems": [
+    {
+      "id": "P-01",
+      "item": "EduGraph tarball 本地重算 SHA-256",
+      "reason": "受『不下载』约束，未取 edugraph-v0.34.0.tar.gz 本体；值仅据仓库内 .sha256 与 DATA_CARD 两处一致",
+      "nextStep": "有写权者在隔离环境下载后按 8775f24aced94602d8295a4a7993add0ee2cf43f51336963dc712248dd555fbd 校验"
+    },
+    {
+      "id": "P-02",
+      "item": "本项目运行时 Node 版本是否 ≥ 24.0.0",
+      "reason": "本轮无 shell/运行时权限，未查",
+      "nextStep": "有写权者执行 node -v 并对照 ts-fsrs 6.x 的 engines 要求"
+    },
+    {
+      "id": "P-03",
+      "item": "Azure Document Intelligence / Content Understanding 的定价细则与数据驻留/合规边界",
+      "reason": "MarkItDown README 仅写 billable / additional charges / priced differently 与『rely on web-hosted services』，未载数据驻留、合规认证或服务条款",
+      "nextStep": "需查 Azure 官方定价页与服务条款/合规页，本轮未查"
+    }
+  ],
+  "constraints": {
+    "readonlyFormalFiles": true,
+    "noDownload": true,
+    "noInstall": true,
+    "noProductContentLawStateChange": true,
+    "rawGithubUnavailable": true
+  }
+}

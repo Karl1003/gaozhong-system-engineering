@@ -1,0 +1,149 @@
+{
+  "subagent": "p406-verify",
+  "parentProject": "P-400",
+  "project": "P-406",
+  "role": "P-406 草案来源第二轮只读核对（不修改产品/content/法/状态）",
+  "date": "2026-12-28",
+  "status": "completed_readonly_review",
+  "writeScope": "学业工作台/盘点/项目体系/回执/P-400/subagents/p406-verify/",
+  "inputs": [
+    "学业工作台/盘点/项目体系/回执/P-400/subagents/p406-support/方法卡第一版.md",
+    "学业工作台/盘点/项目体系/回执/P-400/subagents/p406-support/安全边界与案例.md"
+  ],
+  "outputs": [
+    "summary.md",
+    "manifest.json",
+    "HANDOFF.md"
+  ],
+  "checkedItems": [
+    {
+      "id": "V-01",
+      "item": "AAR / FM 7-0 公开版本与出处",
+      "verdict": "待核（部分可追溯）",
+      "detail": "二手转引称 FM 7-0《Training》HQDA 2021-06-14；另有 CAC-T《The Leader's Guide to After-Action Reviews》(2013-12) 与 TC 25-20 (1993-09)。官方 armypubs 一手 PDF 本轮未取到（usacac.army.mil 域名解析失败）。四问措辞随版本/转述有差异，不宜写成 FM 7-0 原文直引。",
+      "sources": [
+        "https://www.pahak.org/en/publications/ACTION-ANALYSIS",
+        "https://www.defensenews.com/digital-show-dailies/2021/10/11/training-records-on-soldiers-smartphones-and-a-revised-manual/",
+        "https://www.nasa.gov/wp-content/uploads/2025/09/after-action-review-v3.pdf"
+      ]
+    },
+    {
+      "id": "V-02",
+      "item": "Martela & Steger (2016) DOI / 期刊页码",
+      "verdict": "已核",
+      "detail": "The Journal of Positive Psychology, 11(5), 531-545; DOI 10.1080/17439760.2015.1137623。三维度 coherence/purpose/significance。",
+      "sources": [
+        "https://schlr.cnki.net/zn/Detail/index/GARJ2016/STJD0AC53A40B1FD88AD6779E356AD6BF048",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7605968/",
+        "https://www.nature.com/articles/s41562-021-01283-6",
+        "https://onlinelibrary.wiley.com/doi/abs/10.1002/smi.3464",
+        "https://pubmed.ncbi.nlm.nih.gov/35360581/"
+      ]
+    },
+    {
+      "id": "V-03",
+      "item": "Neff (2003) 页码 / DOI",
+      "verdict": "已核（附 DOI 歧义提示）",
+      "detail": "Self and Identity, 2(2), 85-101; T&F 官方 DOI 10.1080/15298860309032；另有来源（NSTL/UWindsor）记作 10.1080/15298860390129863。26 题 SCS 量表出自 Neff (2003b) Self and Identity 2(3) 223-250, DOI 10.1080/15298860309027。",
+      "sources": [
+        "https://www.tandfonline.com/doi/abs/10.1080/15298860309032",
+        "https://gz.nstl.gov.cn/paper_detail.html?doi=10.1080%2F15298860390129863",
+        "https://www.uwindsor.ca/wellness/370/self-compassion",
+        "https://journal.hep.com.cn/psychjournal/EN/10.1002/pchj.817"
+      ]
+    },
+    {
+      "id": "V-04",
+      "item": "Neff (2023) Annual Review 页码 / DOI",
+      "verdict": "已核",
+      "detail": "Annual Review of Psychology, 74, 193-218; DOI 10.1146/annurev-psych-032420-031047; PMID 35961039; Review in Advance 2022-08-12。六要素模型。",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/35961039/?dopt=Abstract",
+        "https://www.annualreviews.org/docserver/fulltext/psych/74/1/annurev-psych-032420-031047.pdf"
+      ]
+    },
+    {
+      "id": "V-05",
+      "item": "Frankl《Man's Search for Meaning》版本 / 页码",
+      "verdict": "版本/页码待核（书名、作者、初版年份可核）",
+      "detail": "Beacon Press 1959 英文初版题为 From Death-Camp to Existentialism；1962 起用今名；多版本页数互异（165/184/221 等），不得写具体页码。",
+      "sources": [
+        "https://www.viktorfrankl.org/books_by_vf.html",
+        "https://iucat.iu.edu/iusb/12000891"
+      ]
+    },
+    {
+      "id": "V-06",
+      "item": "12356 心理援助热线（2025-05-01 起）官方来源",
+      "verdict": "已核",
+      "detail": "国卫医政函〔2024〕259号（2024-12-06）设 12356 为全国统一心理援助热线，确保 2025-05-01 0 时前接通；国卫办函〔2025〕25号（2025-02-13）同口径。草案所引 2025-03-10 新华社报道本轮未单独核到。",
+      "sources": [
+        "https://www.gov.cn/zhengce/zhengceku/202412/content_6994470.htm",
+        "https://www.gov.cn/zhengce/zhengceku/202502/content_7003644.htm",
+        "https://www.gov.cn/zhengce/jiedu/tujie/202505/content_7023009.htm",
+        "https://www.nhc.gov.cn/xcs/c100122/202512/9731f93a7e0d451284a0da462527cbd2.shtml"
+      ]
+    }
+  ],
+  "verdictCounts": {
+    "verified": 3,
+    "verifiedWithCaveat": 1,
+    "pending": 2
+  },
+  "sourceRefs": [
+    {
+      "id": "SR-01",
+      "source": "Martela & Steger (2016)",
+      "locator": "DOI 10.1080/17439760.2015.1137623",
+      "licenseBoundary": "仅引用书目与摘要要点，不复制全文"
+    },
+    {
+      "id": "SR-02",
+      "source": "Neff (2003a)",
+      "locator": "DOI 10.1080/15298860309032 (另有 10.1080/15298860390129863 记载)",
+      "licenseBoundary": "仅引用书目与摘要要点"
+    },
+    {
+      "id": "SR-03",
+      "source": "Neff (2003b) SCS scale",
+      "locator": "DOI 10.1080/15298860309027",
+      "licenseBoundary": "仅引用书目"
+    },
+    {
+      "id": "SR-04",
+      "source": "Neff (2023) Annual Review of Psychology",
+      "locator": "DOI 10.1146/annurev-psych-032420-031047; PMID 35961039",
+      "licenseBoundary": "CC BY 4.0（据 Annual Reviews 首页）；仅引用要点"
+    },
+    {
+      "id": "SR-05",
+      "source": "国家卫生健康委 国卫医政函〔2024〕259号",
+      "locator": "https://www.gov.cn/zhengce/zhengceku/202412/content_6994470.htm",
+      "licenseBoundary": "政府公开文件，引用条文要点"
+    },
+    {
+      "id": "SR-06",
+      "source": "国家卫生健康委等 国卫办函〔2025〕25号",
+      "locator": "https://www.gov.cn/zhengce/zhengceku/202502/content_7003644.htm",
+      "licenseBoundary": "政府公开文件，引用条文要点"
+    },
+    {
+      "id": "SR-07",
+      "source": "Viktor Frankl Institute Vienna 书目页",
+      "locator": "https://www.viktorfrankl.org/books_by_vf.html",
+      "licenseBoundary": "仅引用版本与 ISBN 书目信息"
+    },
+    {
+      "id": "SR-08",
+      "source": "AAR / FM 7-0 二手线索（pahak.org; Defense News; NASA AAR 文档）",
+      "locator": "见 summary.md §1",
+      "licenseBoundary": "二手来源，不作一手证据"
+    }
+  ],
+  "constraints": {
+    "readonlyFormalFiles": true,
+    "noMedicalAdvice": true,
+    "noFabricatedPageOrDoi": true,
+    "officialFm70NotRetrieved": true
+  }
+}

@@ -672,6 +672,12 @@ function windowDesk() {
   lines.push('');
   lines.push(...numbered(table.conversationPolicy.userSteps));
   lines.push('');
+  const cm = table.conversationPolicy?.contactModel;
+  if (cm) {
+    lines.push(`> **对接口径**：${cm.userContact}`);
+    lines.push(`> **当前对话定位**：${cm.currentConversation}`);
+    lines.push('');
+  }
   lines.push(`## 常驻大窗（${resident.length} 个，先开这 ${resident.length} 个，长期留着）`);
   lines.push('');
   lines.push('| 顺序 | 对话代号 | 平台 | 名称 | 负责什么 | 首次粘这个（只粘一次） | 唯一指定入口 |');
@@ -796,8 +802,13 @@ function handoverEntry() {
   lines.push('## 1. 这是什么系统（一页看懂）');
   lines.push('');
   lines.push('- **上位目的**：让用户更好地自学、真正掌握知识，向高考至少 700 分推进；架构稳定、阶段包可替换，不围着某一次考试写死。');
-  lines.push('- **产品架构**：一壳三台 + 日常分支——守中致通总壳；解行相应（学习运行）、巧传成范（工具执行）、法依程式（治理演化）；总装 P-000 管项目边界、接口、排程与集成。');
+  lines.push('- **产品架构**：一壳三台 + 日常分支——守中致通总壳；解行相应（学习运行）、巧传成范（工具执行）、法依程式（治理演化，含内容治理与心志与动力支持）；总装 P-000 管项目边界、接口、排程与集成。心志与动力支持（P-406）是法依程式职责内的执行项目，不另立第四台、不新增一级入口。');
   lines.push(`- **项目体系**：${projects.length} 个项目 = L0 ${byLevel.L0} + L1 ${byLevel.L1} + L2 ${byLevel.L2} + L3 ${byLevel.L3}；${projects.reduce((n, p) => n + (p.elements || []).length, 0)} 个元素；${conversations.length} 个对话槽位（常驻大窗 ${residents.length} / 按需窗 ${onDemand.length} / 临时小窗 ${ephemeralCount}）。`);
+  const cm = table.conversationPolicy?.contactModel;
+  if (cm) {
+    lines.push(`- **当前对话定位**：${cm.currentConversation}`);
+    lines.push(`- **用户只对接两层**：${cm.userContact}`);
+  }
   const groupProjects = projects.filter((p) => p.level === 'L2' && projects.some((c) => c.parentId === p.id));
   const groupText = groupProjects.map((g) => {
     const kids = projects.filter((c) => c.parentId === g.id);
@@ -826,6 +837,7 @@ function handoverEntry() {
   lines.push('');
   lines.push('## 4. 开窗章法速记（详细看开窗台）');
   lines.push('');
+  lines.push('- **对接口径**：用户主要只对接 1 个主对话（当前对话：总装兼法依程式大项目）或最多 4 个大项目窗口；小项目/临时窗由大项目用子智能体或调度推进，用户最多在必须独立窗口时粘贴一次开工提示词，不管理过程、不逐项对接。');
   lines.push(`- **常驻大窗 ${residents.length} 个**：${residents.join('、')}。`);
   const pp = table.conversationPolicy?.platformPolicy;
   if (pp) {

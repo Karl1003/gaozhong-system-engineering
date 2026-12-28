@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-301 巧传成范工具工作台 · 线框（1440 / 390）</title>
+<style>
+:root{--line:#c9ced6;--ink:#1f2937;--muted:#6b7280;--bg:#f6f7f9;--card:#fff;--accent:#0f766e;--warn:#b45309}
+*{box-sizing:border-box}
+body{margin:0;padding:24px;font:14px/1.55 "Microsoft YaHei","Segoe UI",sans-serif;color:var(--ink);background:#eef1f5}
+.wrap{max-width:1520px;margin:0 auto}
+h1{font-size:20px;margin:0 0 6px}
+h2{font-size:16px;margin:0 0 8px}
+.note{color:var(--muted);font-size:12px}
+.frame{border:2px dashed #94a3b8;background:var(--bg);padding:16px;border-radius:8px;margin:16px 0}
+.frame-1440{width:1440px;max-width:100%;overflow:hidden}
+.frame-390{width:390px;max-width:100%;overflow:hidden}
+.lbl{display:inline-block;background:#1f2937;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;margin-bottom:10px}
+.box{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:10px;margin:8px 0}
+.box.tip{border-style:dashed;color:var(--muted);font-size:12px;background:transparent}
+.topbar{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.title{font-weight:700}
+.search{flex:0 1 300px;min-width:0;border:1px solid var(--line);border-radius:6px;padding:6px 10px;color:var(--muted);background:#fff;overflow:hidden;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;background:#fff;white-space:nowrap}
+.chip.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.chip small{color:var(--muted)}
+.reco{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.reco .card{border:1px solid var(--line);border-radius:6px;padding:10px;background:#fff;min-width:0}
+.reco .card b{display:block;margin-bottom:4px}
+.reco .card span{display:block;color:var(--muted);font-size:12px}
+.common{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+details.all{border:1px solid var(--line);background:#fff;border-radius:6px;padding:10px}
+details.all summary{cursor:pointer;font-weight:600}
+details.all .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.card-mini{border:1px solid var(--line);border-radius:6px;padding:8px;font-size:12px;background:#fafafa;min-width:0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+.flow .step{border:1px solid var(--line);background:#fff;border-radius:4px;padding:2px 6px}
+/* 390 专用 */
+.m390 .topbar{flex-direction:column;align-items:stretch}
+.m390 .search{flex:1 1 auto;width:100%}
+.m390 .reco{grid-template-columns:1fr}
+.m390 .common{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+.m390 .groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+table{border-collapse:collapse;width:100%;font-size:12px;margin-top:8px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f1f5f9}
+.risk{color:var(--warn);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>P-301 · 巧传成范工具工作台线框（1440 / 390）</h1>
+  <p class="note">低保真，无外网资源、无 JS；同页上下两块：① 1440 宽首屏 ② 390 宽首屏。对应 <code>P-301-信息架构-v1-草案.md</code> 的四区（推荐 / 常用 / 分组 / 搜索）。全部工具卡网格默认收起。</p>
+
+  <!-- ================= 1440 ================= -->
+  <div class="frame frame-1440">
+    <span class="lbl">① 1440 宽（桌面，≥1024）· 首屏结构</span>
+
+    <div class="box topbar">
+      <span class="title">巧传成范</span>
+      <span class="search">🔍 搜工具…（区④ 搜索，右置 280—320px）</span>
+    </div>
+
+    <div class="box">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <b>区① 当前学习推荐 · 本节配套工具</b>
+        <span class="chip">← 返回学习节（from=section 时显示）</span>
+      </div>
+      <div class="reco">
+        <div class="card"><b>公式库 <small>· 参考</small></b><span>理由：本节要用和差化积公式（≤24 字）</span><span>打开 →</span></div>
+        <div class="card"><b>图像模型</b><span>理由：配 v-t / x-t 图像</span><span>打开 →</span></div>
+        <div class="card"><b>解题台</b><span>理由：跟课练同步</span><span>打开 →</span></div>
+      </div>
+      <div class="flow"><span>1—3 张；无推荐→「本节暂无配套工具」空态 A；未带 sectionId→空态 B</span></div>
+    </div>
+
+    <div class="box">
+      <b>区② 常用（≤8）</b>
+      <div class="common" style="margin-top:6px">
+        <span class="chip on">待办清单</span><span class="chip">番茄钟</span><span class="chip">计算器</span><span class="chip">公式库</span>
+        <span class="chip">词句镜</span><span class="chip">文本处理</span><span class="chip">格式处理</span><span class="chip">AI 工坊</span>
+      </div>
+      <div class="flow"><span>pins → 最近使用 → fallbackQuick；1 次点击直达；任意分组视图下常驻</span></div>
+    </div>
+
+    <div class="box">
+      <b>区③ 分组导航（7 组，只显示导航，不铺卡）</b>
+      <div class="groups" style="margin-top:6px">
+        <span class="chip on">学习 <small>3</small></span>
+        <span class="chip">计算与模型 <small>5</small></span>
+        <span class="chip">实验与演示 <small>5 · 归 P-310</small></span>
+        <span class="chip">文本与格式 <small>2</small></span>
+        <span class="chip">效率 <small>4</small></span>
+        <span class="chip">AI 工坊 <small>1</small></span>
+        <span class="chip">入口 <small>1</small></span>
+        <span class="chip">全部 21（展开折叠区）</span>
+      </div>
+      <div class="flow"><span>2 次点击路径：分组 chip（第 1 次）→ 工具卡（第 2 次）</span></div>
+    </div>
+
+    <details class="all">
+      <summary>区④ 全部工具（21）· 默认收起 · 点击分组或「全部 21」后展开</summary>
+      <div class="grid">
+        <div class="card-mini">解题台 · solve</div>
+        <div class="card-mini">词句镜 · words</div>
+        <div class="card-mini">反应类型 · chem</div>
+        <div class="card-mini">计算器 · calc</div>
+        <div class="card-mini">单位换算 · unit</div>
+        <div class="card-mini">公式库 · formula</div>
+        <div class="card-mini">图像模型 · graph（参考）</div>
+        <div class="card-mini">权衡矩阵 · matrix（参考）</div>
+        <div class="card-mini">实验目录 · lab-catalog（P-310）</div>
+        <div class="card-mini">物理演示 · lab-phy（P-310）</div>
+        <div class="card-mini">化学演示 · lab-chem（P-310）</div>
+        <div class="card-mini">生物演示 · lab-bio（P-310）</div>
+        <div class="card-mini">模型演示 · lab-model（P-310）</div>
+        <div class="card-mini">文本处理 · text</div>
+        <div class="card-mini">格式处理 · convert</div>
+        <div class="card-mini">待办清单 · todo</div>
+        <div class="card-mini">番茄钟 · pomodoro</div>
+        <div class="card-mini">密码生成 · password（参考）</div>
+        <div class="card-mini">记账本 · ledger（参考）</div>
+        <div class="card-mini">AI 工坊 · ai</div>
+        <div class="card-mini">使用说明 · guide</div>
+      </div>
+      <div class="flow"><span>展开后才出现 21 卡；默认首屏不可见 → 满足「默认首屏不出现 21 卡整墙」</span></div>
+    </details>
+
+    <div class="box tip">页脚：实验目录与交互台 banner（现 L240-243）移入 lab 分组内 / 折叠区，不进首屏。单工具详情（有 activeId）仍为单 iframe + 顶栏「← 全部工具」。</div>
+  </div>
+
+  <!-- ================= 390 ================= -->
+  <div class="frame frame-390 m390">
+    <span class="lbl">② 390 宽（手机）· 首屏结构</span>
+
+    <div class="box topbar">
+      <span class="title">巧传成范</span>
+      <span class="search">🔍 搜工具…（独占一行，全宽）</span>
+    </div>
+
+    <div class="box">
+      <b>区① 当前学习推荐（纵向堆叠，1—3 张）</b>
+      <div class="reco" style="margin-top:6px">
+        <div class="card"><b>公式库</b><span>本节要用和差化积公式</span><span>打开 →</span></div>
+        <div class="card"><b>图像模型</b><span>配 v-t / x-t 图像</span><span>打开 →</span></div>
+      </div>
+      <div class="flow"><span>「← 返回学习节」放区标题行右侧，过长时截断</span></div>
+    </div>
+
+    <div class="box">
+      <b>区② 常用（≤8，单行横向滚动）</b>
+      <div class="common" style="margin-top:6px">
+        <span class="chip on">待办清单</span><span class="chip">番茄钟</span><span class="chip">计算器</span><span class="chip">公式库</span>
+        <span class="chip">词句镜</span><span class="chip">文本处理</span><span class="chip">格式处理</span><span class="chip">AI 工坊</span>
+      </div>
+      <div class="flow"><span>overflow-x:auto + scroll-snap；容器 max-width:100%，不撑破页面</span></div>
+    </div>
+
+    <div class="box">
+      <b>区③ 分组导航（2 列）</b>
+      <div class="groups" style="margin-top:6px">
+        <span class="chip on">学习 <small>3</small></span>
+        <span class="chip">计算与模型 <small>5</small></span>
+        <span class="chip">实验与演示 <small>5</small></span>
+        <span class="chip">文本与格式 <small>2</small></span>
+        <span class="chip">效率 <small>4</small></span>
+        <span class="chip">AI 工坊 <small>1</small></span>
+        <span class="chip">入口 <small>1</small></span>
+        <span class="chip">全部 21</span>
+      </div>
+    </div>
+
+    <details class="all">
+      <summary>区④ 全部工具（21）· 默认收起</summary>
+      <div class="grid" style="grid-template-columns:1fr">
+        <div class="card-mini">点分组后在此显示该组卡片（1 列）</div>
+      </div>
+    </details>
+
+    <div class="box tip">首屏（390×844）可见：顶栏搜索 + 推荐 1—3 + 常用条 + 分组 7—8 chip；全部工具折叠。</div>
+  </div>
+
+  <h2>横向溢出风险点（1440 / 390 验收前逐条查）</h2>
+  <table>
+    <tr><th>#</th><th>风险点</th><th>触发</th><th>规避 / 验收</th></tr>
+    <tr><td>1</td><td>顶栏：标题 + 搜索框固定 300px</td><td>390 宽，标题与搜索同行</td><td class="risk">390 下顶栏改纵向，搜索 width:100%；1440 下搜索 flex:0 1 300px + min-width:0</td></tr>
+    <tr><td>2</td><td>常用条 8 个 chip 换行/横滚</td><td>390 宽，8 个 chip 放不下</td><td>overflow-x:auto 单行 + scroll-snap；父容器 max-width:100%；不得出现 body 横向滚动条</td></tr>
+    <tr><td>3</td><td>工具卡网格 <code>.grid.g4</code> 固定 4 列</td><td>现 L237 在 390 下 4 列挤压</td><td>390/768 改 1 列（媒体查询）；1440 保留 4 列</td></tr>
+    <tr><td>4</td><td>卡片标题拼 <code>desc</code>（L127 <code>titleText</code>）</td><td>lab 描述很长（registry L30/L42…）</td><td>标题单行省略 + <code>min-width:0</code> + <code>overflow-wrap:anywhere</code>；卡片不显示 buttons/folds</td></tr>
+    <tr><td>5</td><td>分组 chip 文字长（「实验与演示 5 · 归 P-310」）</td><td>390 两列格子</td><td>chip 内计数用 <code>&lt;small&gt;</code>；允许换行或省略，不撑宽列</td></tr>
+    <tr><td>6</td><td>推荐卡 3 列 grid 在 390</td><td>390 下 3 列放不下</td><td>390 改 1 列纵向；1024 改 2 列（评审要求 1024/768 也查）</td></tr>
+    <tr><td>7</td><td>内嵌 iframe（toolEmbedHtml L170）</td><td>390 下工具页内部有固定最小宽度</td><td>本棒不改工具内部；风险记录，由工具负责人另案；工作台侧容器 <code>width:100%</code></td></tr>
+    <tr><td>8</td><td>实验目录 banner（L240-243）按钮 + 文案</td><td>390 宽一行放不下</td><td>390 下纵向堆叠；banner 只在分组/折叠区内</td></tr>
+    <tr><td>9</td><td>「← 返回学习节」+ 工具名过长</td><td>390 顶栏</td><td>工具名 <code>text-overflow:ellipsis</code>；返回按钮不换行</td></tr>
+    <tr><td>10</td><td>折叠区 <code>details</code> 展开后 21 卡</td><td>1440 展开时页高增加</td><td>展开按组呈现（每组 ≤5 卡），非一次 21 卡</td></tr>
+  </table>
+
+  <p class="note">约束：1440/1024/768/390 无横向溢出（评审 L804）；双基底内核不碰；不改工具内部页面。</p>
+</div>
+</body>
+</html>

@@ -1,41 +1,41 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-310",
-  "status": "待启动",
-  "updatedAt": "2026-12-27",
-  "updatedBy": "init",
-  "nextAction": "首次接力：读实验室分层、zones/lab/README 与 LAB 检查报告；冻结 P-311—P-317 边界和 K-01—K-06 接口；先给 P-311 共用内核、P-312 物理演示、P-316 全真实验室发首棒；按 P-205 要求提供力的合成目标深链。",
+  "status": "待验收",
+  "updatedAt": "2026-12-28",
+  "updatedBy": "巧传成范大窗（子智能体 p310-receipt-writer）",
+  "nextAction": "第一棒已交等验收：回执/P-310/20261228-第一棒-实验室-回执.md（边界与接口冻结 v2：七份边界、K-01—K-06 接口表、力的合成深链候选、目录 v0 骨架）+ 首棒调度 P-311/P-312/P-316。验收通过后下一棒：P-311/P-312/P-316 按调度推进（独立窗口待总装定）、待核 11 项逐条核。",
   "blockedBy": [],
   "focus": [
     "P-311",
     "P-312",
     "P-316"
   ],
-  "lastReceipt": null,
+  "lastReceipt": "回执/P-310/20261228-第一棒-实验室-回执.md",
   "workItems": [
     {
       "id": "P-310-E01",
       "name": "子项目边界与接口冻结",
       "acceptance": "P-311—P-317 各有独立范围/输入/输出/验收",
-      "status": "待启动"
+      "status": "待验收"
     },
     {
       "id": "P-310-E02",
       "name": "共用内核接口验收",
       "acceptance": "K-01—K-06 接口被各科演示按契约调用",
-      "status": "待启动"
+      "status": "进行中"
     },
     {
       "id": "P-310-E03",
       "name": "统一实验目录与深链清单",
       "acceptance": "每个实验有稳定 id 与可达深链",
-      "status": "待启动"
+      "status": "进行中"
     },
     {
       "id": "P-310-E04",
       "name": "对接数据互联与工具布局",
       "acceptance": "力和分解等目标由 P-205 校验后可定点打开",
-      "status": "待启动"
+      "status": "进行中"
     },
     {
       "id": "P-310-E05",

@@ -1,0 +1,61 @@
+{
+  "schema": "shouzhongzhitong/composable-module/v1",
+  "id": "lab.equipment.pendulum",
+  "name": "单摆测重力加速度",
+  "kind": "lab-equipment",
+  "version": "0.1.0",
+  "owner": "tooling",
+  "layer": "S2",
+  "purpose": "用单摆周期测重力加速度：给 L、θ、n，计时得 T 与 g测，并留一条测量记录。",
+  "contract": {
+    "inputs": [
+      { "name": "L", "type": "number", "unit": "m", "range": [0.3, 1.5], "default": 1 },
+      { "name": "angle", "type": "number", "unit": "deg", "range": [1, 10], "default": 4 },
+      { "name": "mass", "type": "number", "unit": "g", "range": [10, 200], "default": 50 },
+      { "name": "g", "type": "number", "unit": "m/s^2", "range": [1.6, 20], "default": 9.8 },
+      { "name": "n", "type": "integer", "unit": "次", "range": [10, 60], "default": 30 }
+    ],
+    "outputs": ["Tsmall", "Ttrue", "tMeas", "Tmeas", "gMeas", "error", "smallErr", "rows"],
+    "events": { "emits": ["run-finished", "record"], "listens": [] },
+    "state": {
+      "schema": ["L", "angle", "mass", "g", "n", "simT", "running", "rows", "runId", "lastRun"],
+      "storageKey": "sz.lab.equipment.pendulum.v1"
+    },
+    "params": ["sectionId", "from"]
+  },
+  "entry": {
+    "mount": "PendulumCore.createState(over) + PendulumView.render(state, {sectionId})",
+    "unmount": "PendulumCore.reset(state)；从组合根 unmount('lab.equipment.pendulum')",
+    "deepLink": "物理演示.html#pendulum"
+  },
+  "dependencies": {
+    "requires": [],
+    "optional": ["view.notebook（记录页，经组合根 records 读取）"],
+    "forbidden": ["直接读写其它器材模块内部状态", "依赖上层页面 DOM id（pendCanvas 等）"]
+  },
+  "reuse": {
+    "targets": ["学习节", "工具页", "实验室"],
+    "standalone": true,
+    "comboRoot": "scene-pendulum.json"
+  },
+  "acceptance": {
+    "selfCheck": [
+      "node accept.mjs standalone",
+      "node accept.mjs embed",
+      "node accept.mjs remove"
+    ],
+    "integration": [
+      "放进组合根 scene-pendulum.json 后可用：记录带 sectionId 与 targetId=物理演示.html#pendulum",
+      "拿掉本模块后：记录页与外壳仍渲染，缺件显示失败态「本器材未装载（缺件）」并有返回入口"
+    ],
+    "independentVerify": false,
+    "independentReason": ""
+  },
+  "failState": "显示「本器材未装载（缺件）」与「返回实验室」链接（fallback=#/lab）；记录页保留已有记录。",
+  "retire": "从组合根注册表 unregister('lab.equipment.pendulum') 并从 scene-pendulum.json modules 摘除；记录仍留在记录页（storageKey 数据保留，不迁移）。",
+  "sources": [
+    "学业工作台/应用/zones/lab/phy-pendulum.js（calc/thetaNow/tick/finishRun/fitSeries 原样抽离，SPEED=8）",
+    "学业工作台/盘点/项目体系/模板/可组合模块-模块契约模板.json",
+    "学业工作台/盘点/项目体系/回执/P-310/边界与接口冻结-v2.md §3（物理演示.html#pendulum 为物理演示页签）"
+  ]
+}

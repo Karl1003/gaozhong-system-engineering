@@ -1,10 +1,10 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-301",
-  "status": "待验收",
+  "status": "进行中",
   "updatedAt": "2026-12-28",
-  "updatedBy": "巧传成范大窗（子智能体 p301-receipt-writer）",
-  "nextAction": "第一棒已交等验收：回执/P-301/20261228-第一棒-工具布局-回执.md（信息架构 v2、线框 1440/390 v2、sz-tool-workbench-layout 草案）。验收通过后下一棒：R-01/R-02/R-07 交主线/FL-M4 实现、R-06 方案 A（登记 lab-math）待总装/主线、E06 实机 1440/390 截图验收、C 级待核逐条核。",
+  "updatedBy": "巧传成范大窗（父级集成复核通过，20261228）",
+  "nextAction": "第一棒通过父级集成复核（第六次接力）。下一棒：① E06 实机 1440/390 截图验收（归主线/FL-M4）；② R-01/R-02/R-07 交主线实现（openTool 扩参、chips data-from/data-hash、实验卡 ?from=）；③ R-06 方案 A（登记 lab-math，registry 21→22）待总装/主线；④ C 级待核逐条核。",
   "blockedBy": [],
   "focus": [],
   "lastReceipt": "回执/P-301/20261228-第一棒-工具布局-回执.md",
@@ -46,5 +46,5 @@
       "status": "待启动"
     }
   ],
-  "notes": ""
+  "notes": "集成复核通过：回执/P-300/20261228-第六次接力-集成复核与模块化样板.md"
 }

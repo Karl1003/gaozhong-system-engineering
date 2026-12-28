@@ -1,10 +1,10 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-302",
-  "status": "待验收",
+  "status": "进行中",
   "updatedAt": "2026-12-28",
-  "updatedBy": "巧传成范大窗（子智能体 p302-receipt-writer）",
-  "nextAction": "第一棒已交等验收：回执/P-302/20261228-第一棒-工具推荐-回执.md（推荐规则 v2 基于 P-205 映射表 v0 13 条、无配套、本地记录字段、对齐问题已答复、P-301 契约 v2、sz-learning-tool-recommend 草案）。验收通过后下一棒：P-304 字段对齐、resource 跳转 URL 形态、跟随 P-205 映射表 v1。",
+  "updatedBy": "巧传成范大窗（父级集成复核通过，20261228）",
+  "nextAction": "第一棒通过父级集成复核（第六次接力）。下一棒：① 与 P-304 对齐回执字段（sectionId/targetId/action/timestamp）与「放弃」口径；② resource 跳转 URL 形态；③ 跟随 P-205 映射表 v1 更新推荐卡。",
   "blockedBy": [],
   "focus": [],
   "lastReceipt": "回执/P-302/20261228-第一棒-工具推荐-回执.md",
@@ -40,5 +40,5 @@
       "status": "待验收"
     }
   ],
-  "notes": ""
+  "notes": "集成复核通过：回执/P-300/20261228-第六次接力-集成复核与模块化样板.md"
 }

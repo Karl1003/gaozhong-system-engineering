@@ -1,0 +1,23 @@
+{
+  "schema": "shouzhongzhitong/combo-scene/v1",
+  "id": "scene.pendulum.measure-g",
+  "name": "用单摆测量重力加速度",
+  "sectionId": null,
+  "note": "sectionId 由宿主（学习节）注入；单独打开时为 null。",
+  "modules": [
+    {
+      "id": "lab.equipment.pendulum",
+      "state": { "L": 1, "angle": 4, "mass": 50, "g": 9.8, "n": 30 },
+      "fallback": "#/lab"
+    },
+    { "id": "view.notebook" }
+  ],
+  "steps": [
+    "设置摆长 L 与摆角 θ（≤5° 小角条件）",
+    "开始计时（n 次全振动）",
+    "读总时间 t总 与周期 T，算 g测 = 4π²L/T²",
+    "改变摆长重测，看 T²–L 拟合",
+    "记入笔记（带来源学习节）"
+  ],
+  "records": ["L", "angle", "n", "tMeas", "T", "gMeas", "err"]
+}

@@ -271,6 +271,10 @@ function stateOf(p) {
   return stateByProject.get(p.id) || defaultState(p);
 }
 
+function independentPending() {
+  return projects.filter((p) => stateOf(p).status === '待验收' && stateOf(p).independentVerify === true);
+}
+
 function directiveFor(p) {
   const file = path.join(DISPATCH_DIR, `${p.id}.md`);
   if (!fs.existsSync(file)) return '';
@@ -522,7 +526,7 @@ function entryFor(conversation) {
   lines.push('');
   lines.push('1. **开窗闸门**：若自己是临时小窗（或按需窗），没有父级 `调度/<项目号>.md` 且状态不是 `进行中 / 待验收 / 打回`：停止，只回「无调度，待命」，不施工。');
   lines.push('2. **子智能体先行（先续跑、再新开）**：先查 `回执/<项目号>/subagents/_子智能体台账.md` 与各 `HANDOFF.md`；有「待续」就先续跑已有子智能体，不重复开新兵。需要新任务且能拆出 2 个及以上只读/独立子任务（读多份回执、多张项目卡、接口核对、验收复跑、资料检索）就开子智能体并行（最多 4 并发）；子智能体只写 `回执/<项目号>/subagents/` 草案，主对话合并、复核、验收。平台不支持就角色模拟并在回执注明。');
-  lines.push('3. 状态为 `阻塞` / `待命` / `待验收` / `已完成`：不做新活，只按阻塞或等待处理；`待验收` 等验收线，不自己写验收记录。');
+  lines.push('3. 状态为 `阻塞` / `待命` / `待验收` / `已完成`：不做新活，只按阻塞或等待处理；`待验收` 先由执行窗自验和父级大项目集成复核，只有状态里 `independentVerify=true` 才等验收线，不自己写验收记录。');
   lines.push('4. 有明确下一棒：只做本入口列出的项目，完成最小可验收一步；不碰别人的项目与状态文件。');
   lines.push(`5. 完成后：更新自己的 \`状态/<项目号>.json\`（status、nextAction、updatedAt、updatedBy、lastReceipt），把回执写进 \`回执/<项目号>/\`，运行 \`node "${path.join(BASE, 'relay-dispatch.mjs')}"\` 刷新本入口。`);
   lines.push('6. 回一句话：完成什么 / 证据在哪 / 下一棒是什么 / 有无阻塞。');
@@ -534,16 +538,36 @@ function entryFor(conversation) {
   lines.push('');
 
   if (owned.length === 0 && conversation.kind === 'verification') {
-    const pending = projects.filter((p) => stateOf(p).status === '待验收');
-    lines.push('## 待验收队列');
+    const pending = independentPending();
+    lines.push('## 验收分级（只验必要项）');
+    lines.push('');
+    const ap = table.acceptancePolicy;
+    if (ap) {
+      lines.push(`> ${ap.summary}`);
+      lines.push('');
+      lines.push('**才交给验收线的五类必要情况：**');
+      ap.independentTriggers.forEach((x, i) => lines.push(`${i + 1}. ${x}`));
+      lines.push('');
+      lines.push('**默认不交给验收线：**');
+      ap.notNeeded.forEach((x) => lines.push(`- ${x}`));
+      lines.push('');
+      lines.push('**必须停掉当前任务先验的四种情况：**');
+      ap.stopAndVerify.forEach((x) => lines.push(`- ${x}`));
+      lines.push('');
+      lines.push('机制：执行方自验 → 父级大项目集成复核 → 仅命中触发条件时在 `状态/<项目号>.json` 写 `independentVerify:true` 与 `independentReason` → 进本队列。');
+      lines.push('');
+    }
+    lines.push('## 待验收队列（仅 independentVerify=true）');
     lines.push('');
     if (pending.length === 0) {
-      lines.push('当前没有 `待验收` 项目。写「空闲」，不要预跑。');
+      lines.push('当前没有需要独立验收的项目。写「空闲」，不要预跑；`待验收` 但未标 `independentVerify:true` 的项目由大项目自验/集成复核后直接推进。');
     } else {
       for (const p of pending) {
+        const s = stateOf(p);
         lines.push(`### ${p.id} · ${p.name}`);
         lines.push('');
         lines.push(`- 项目对话：${p.ownerConversation || '无'}`);
+        lines.push(`- 独立验收原因：${s.independentReason || '未写（请补：命中哪条触发条件）'}`);
         lines.push(`- 项目卡：\`${path.join(CARD_DIR, `${p.id}.md`)}\``);
         lines.push(`- 验收判据：${p.acceptance.join('；')}；结项还须交付或登记至少 1 项可复用 Skill / 工作流 / 自动化（见项目卡「每项目通用交付标准」）`);
         lines.push(`- 验收记录写到：\`${path.join(BASE, '验收记录', `${p.id}.md`)}\``);
@@ -552,7 +576,7 @@ function entryFor(conversation) {
     }
     lines.push('## 验收服务动作');
     lines.push('');
-    lines.push('1. 对每个待验收项目只读复核：读项目卡、状态、回执与证据；不修改产品、内容、法与他人的状态。');
+    lines.push('1. 只对 `independentVerify=true` 的待验收项目只读复核：读项目卡、状态、回执与证据；不修改产品、内容、法与他人的状态；只验触发点，不把常规迭代当验收线任务。');
     lines.push('2. 逐条核对验收判据并写 `验收记录/<项目号>.md`：`PASS` / `FAIL` + 逐项证据 + 复跑命令与结果；并核对「每项目通用交付标准」里的复用资产、Skill 元信息与来源许可。');
     lines.push('3. 不代改项目状态；项目对话看到验收记录后自行改状态。需要用户终判的写「待用户裁定」。');
     lines.push('');
@@ -615,8 +639,8 @@ function entryFor(conversation) {
         lines.push('');
         lines.push('1. 先用子智能体并行读子项目状态与最近回执（多份回执、多张项目卡可拆 2—4 个子智能体），主对话只保留汇总与裁决；确认当前聚焦（focus）是否仍成立，如需调整只改自己状态文件的 `focus` 字段。');
         lines.push('2. 发首棒 / 改派：给直接子项目写 `调度/<子项目号>.md`（写清：本棒任务、边界、输入、验收命令、截止点、建议子智能体拆法），写完后运行本脚本刷新子项目接力入口；不改子项目状态文件。优先用子智能体起草并核对调度，再自己落盘。');
-        lines.push('3. 小项目不常驻：尽量用子智能体把可直接推进的读材料、核对、草案工作做掉；只有必须人窗接手或需要独立上下文时，才在调度里标「建议开临时窗」，用户在 `入口/开窗台.md` 看到该调度后再开。');
-        lines.push('4. 处理待验收/阻塞/接口冲突：子项目 `待验收` 提醒验收线接力；`阻塞` 先判是否自己可解，不能解写 `提案` 升级总装。');
+        lines.push('3. 小项目不常驻：一次性、用完即弃的任务一律用子智能体或角色模拟做掉，不叫用户开窗；确实必须用户多轮接手的独立窗才在调度里标「建议开临时窗」，由总装统一给位置和提示词。');
+        lines.push('4. 处理待验收/阻塞/接口冲突：子项目 `待验收` 先看父级自验与集成复核，通过后直接派下一棒；只有命中 `acceptancePolicy.independentTriggers` 时在子项目状态写 `independentVerify:true` 与 `independentReason`，才提醒验收线接力；`阻塞` 先判是否自己可解，不能解写 `提案` 升级总装。');
         lines.push('5. 只做统筹与集成，不代替子项目施工；不修改子项目状态文件与产品业务文件。');
         lines.push('6. 汇总写入自己的状态文件 `nextAction`，更新后运行 `relay-dispatch.mjs` 刷新所有入口。');
         lines.push('');
@@ -643,7 +667,7 @@ const PROMPT_HEADLINES = {
   '巧传成范-大项目': 'P-300 巧传成范（工具执行）（主要作用：工具工作台、工具推荐、图像数形、回执与实验室）',
   '法依程式-大项目': 'P-400 法依程式（治理演化）（主要作用：内容工厂、准入、六科内容包、契约、闸门、法治合宪与心志动力支持）',
   '外部情报采集': 'P-407 外部情报与资源采集（主要作用：收集 GitHub/开源数据库、知识库、插件、Skill/Agent 等外部资源，核验许可并形成台账）',
-  '验收线': '06-验收线（主要作用：独立验收待验收项目，队列空即回空闲）'
+  '验收线': '06-验收线（主要作用：只独立验收命中必要条件的项目，队列空即回空闲）'
 };
 
 function shortPurpose(text) {
@@ -683,8 +707,8 @@ function promptFor(conversation) {
 
 function conversationOpenState(conversation) {
   if (conversation.kind === 'verification') {
-    const pending = projects.filter((p) => stateOf(p).status === '待验收').length;
-    return pending > 0 ? `可开（待验收 ${pending} 项）` : '按需（当前空闲，不开）';
+    const pending = independentPending().length;
+    return pending > 0 ? `可开（需独立验收 ${pending} 项）` : '按需（当前空闲，不开）';
   }
   if (conversation.windowPolicy === 'resident') return '常驻（先开）';
   const owned = projects.filter((p) => p.ownerConversation === conversation.id);
@@ -745,7 +769,7 @@ function windowDesk() {
   lines.push('| --- | --- | --- | --- | --- | --- |');
   for (const c of onDemand) {
     const when = c.kind === 'verification'
-      ? '只在存在「待验收」项目时开；空队列不开，回「空闲」即关'
+      ? '只在有 `independentVerify:true` 的项目时开；空队列不开，回「空闲」即关'
       : '先由巧传成范大窗用子智能体处理；确实需要独立实验室窗口且已有调度时才开';
     lines.push(`| ${c.id} | ${c.platform || '不限'} | ${c.name} | ${when} | \`开工提示词/${c.id}.md\` | \`接力入口/${c.id}.md\` |`);
   }
@@ -895,7 +919,7 @@ function handoverEntry() {
   if (pp) {
     lines.push(`- **平台分工（用户指定）**：${Object.entries(pp.fixed || {}).map(([k, v]) => `${k} → ${v}`).join('；')}。${pp.rule}`);
   }
-  lines.push(`- **按需窗 ${onDemand.length} 个**：${onDemand.join('、')}（验收线有待验收才开；实验室先由巧传成范用子智能体覆盖不了且已有调度时才开）。`);
+  lines.push(`- **按需窗 ${onDemand.length} 个**：${onDemand.join('、')}（验收线仅在有 independentVerify=true 项目时开；实验室先由巧传成范用子智能体覆盖不了且已有调度时才开）。`);
   lines.push(`- **临时小窗 ${ephemeralCount} 个**：不常驻；有父级 \`调度/<项目号>.md\` 或项目已在进行/验收才开；同一时间最多 1 个；回执写完、状态更新、刷新入口后关窗。`);
   lines.push('- **用户动作**：新窗只粘一次对应 `开工提示词/<代号>.md`；以后只发「接力」；重开只再粘一次提示词；关窗后状态不丢。');
   lines.push('- **子智能体默认**：能拆 2 个及以上只读/独立子任务就先开（最多 4 并发）；子智能体只读项目文件或只写 `回执/<项目号>/subagents/` 草案；主对话保留任务书、合并、终判与验收；平台不支持则角色模拟并注明。');
@@ -1064,7 +1088,7 @@ function actionBoard() {
 
   const actions = [];
   const noActions = [];
-  const pending = projects.filter((p) => stateOf(p).status === '待验收');
+  const pending = independentPending();
   const mainIds = ['守中致通-大项目', '解行相应-大项目', '巧传成范-大项目', '法依程式-大项目'];
   const mainProjectByConv = { '守中致通-大项目': 'P-100', '解行相应-大项目': 'P-200', '巧传成范-大项目': 'P-300', '法依程式-大项目': 'P-400' };
   const shortWindowName = { '守中致通-大项目': '01-守中致通', '解行相应-大项目': '02-解行相应', '巧传成范-大项目': '03-巧传成范', '法依程式-大项目': '04-法依程式' };
@@ -1082,11 +1106,22 @@ function actionBoard() {
     if (status === '进行中' || status === '打回') {
       const childPending = childrenOf(main.id).filter((p) => stateOf(p).status === '待验收');
       if (/待验收线|等验收线/.test(s.nextAction || '') && childPending.length > 0) {
-        action = '不发（等验收线）';
-        why = `已回稿，等 06-验收线独立验收 ${childPending.length} 个待验收项目`;
+        const verified = childPending.filter((p) => fs.existsSync(path.join(BASE, '验收记录', `${p.id}.md`)));
+        if (verified.length === childPending.length) {
+          action = '发「接力」';
+          why = `验收线已出记录 ${childPending.length} 个，回大窗读记录、改状态并派下一棒`;
+        } else {
+          const need = childPending.filter((p) => !verified.includes(p));
+          action = '不发（等验收线）';
+          why = `等 06-验收线记录：${need.map((p) => `${p.id} ${p.name}`).join('、')}`;
+        }
       } else if (childPending.length > 0) {
+        const verified = childPending.filter((p) => fs.existsSync(path.join(BASE, '验收记录', `${p.id}.md`)));
+        const unverified = childPending.filter((p) => !verified.includes(p));
         action = '发「接力」';
-        why = `有 ${childPending.length} 份子项目回执待验收：${childPending.map((p) => `${p.id} ${p.name}`).join('、')}`;
+        why = unverified.length === 0
+          ? `验收记录已出 ${verified.length} 个，回大窗读记录、改状态并推进下一棒`
+          : `有 ${unverified.length} 份子项目回执待父级验收：${unverified.map((p) => `${p.id} ${p.name}`).join('、')}`;
       } else {
         action = '发「接力」';
         why = '按接力入口的下一棒继续推进';
@@ -1155,7 +1190,7 @@ function actionBoard() {
 
   lines.push('## 总装判断规则');
   lines.push('- 大项目「进行中」→ 给该窗口发「接力」；其他状态按上表。');
-  lines.push('- 验收线有待验收队列 → 给验收线发「接力」；没有就空闲。');
+  lines.push('- 验收线只在有 `independentVerify: true` 项目时发「接力」；没有就空闲。');
   lines.push('- 一次性、用完即弃的小项目不再开临时小窗，交给对应大项目用子智能体或角色模拟。');
   lines.push('- 没打开的窗口不向用户汇报；不想判断时给总装发「巡检」。');
   lines.push('');

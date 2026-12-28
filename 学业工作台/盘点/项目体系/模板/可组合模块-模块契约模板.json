@@ -1,0 +1,48 @@
+{
+  "schema": "shouzhongzhitong/composable-module/v1",
+  "note": "可组合模块（含实验室器材）契约模板：一块回答一个主问题；独立数据、视图、验收、替换；通过契约和组合根拼装。新模块先复制本模板，不直接塞进大文件。",
+  "id": "lab.equipment.<name>",
+  "name": "",
+  "kind": "lab-equipment | view | service | data | bridge",
+  "version": "0.1.0",
+  "owner": "learning | tooling | governance | shell | shared",
+  "layer": "S1 | S2 | S3 | S4 | S5 | S6",
+  "purpose": "一句话：这个模块只回答哪一个小问题",
+  "contract": {
+    "inputs": [],
+    "outputs": [],
+    "events": {
+      "emits": [],
+      "listens": []
+    },
+    "state": {
+      "schema": [],
+      "storageKey": ""
+    },
+    "params": []
+  },
+  "entry": {
+    "mount": "",
+    "unmount": "",
+    "deepLink": ""
+  },
+  "dependencies": {
+    "requires": [],
+    "optional": [],
+    "forbidden": []
+  },
+  "reuse": {
+    "targets": ["学习节", "工具页", "实验室"],
+    "standalone": true,
+    "comboRoot": ""
+  },
+  "acceptance": {
+    "selfCheck": ["可复跑命令或判据"],
+    "integration": ["放进组合根后可用；拿掉本模块外壳仍不塌"],
+    "independentVerify": false,
+    "independentReason": ""
+  },
+  "failState": "模块缺失或失败时显示什么、回退到哪",
+  "retire": "如何从注册表、组合根和入口摘除；数据保留或迁移办法",
+  "sources": []
+}

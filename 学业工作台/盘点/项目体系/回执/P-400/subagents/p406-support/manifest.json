@@ -1,0 +1,162 @@
+{
+  "subagent": "p406-support",
+  "parentProject": "P-400",
+  "project": "P-406",
+  "role": "P-406 第一棒可验收成果草案（6类自查/方法卡/入口一页/安全边界与案例/Skill草案）",
+  "date": "2026-12-28",
+  "status": "completed_draft_pending_parent_review",
+  "writeScope": "学业工作台/盘点/项目体系/回执/P-400/subagents/p406-support/",
+  "inputs": [
+    "学业工作台/盘点/项目体系/立项卡/P-406.md",
+    "学业工作台/盘点/项目体系/状态/P-406.json",
+    "学业工作台/盘点/项目体系/调度/P-406.md",
+    "学业工作台/盘点/项目体系/00-项目制与接力总案-20261227.md §4/§10",
+    "学业工作台/盘点/守中致通-学习系统总体设计与改革方案-v2-20261227.md 相关段",
+    "学业工作台/盘点/开源项目借鉴清单-20261227.md"
+  ],
+  "outputs": [
+    "6类迷茫自查清单.md",
+    "方法卡第一版.md",
+    "迷茫时入口一页草案.md",
+    "安全边界与案例.md",
+    "skills/sz-motivation-checkin/SKILL.md",
+    "manifest.json",
+    "HANDOFF.md",
+    "check-p406-draft.mjs"
+  ],
+  "keyNumbers": {
+    "selfCheckCategories": 6,
+    "questionsPerCategory": 4,
+    "totalSelfCheckQuestions": 24,
+    "methodCards": 10,
+    "stepsPerCardRange": "3-4",
+    "totalStepsExcludingPrecondition": 39,
+    "referenceRows": 16,
+    "traceableSourcesVerifiedAtLeast": 10,
+    "simulatedCases": 1,
+    "realOrAnonymizedCases": 0,
+    "entryBlocks": 5,
+    "newTopLevelNav": 0,
+    "secondLedger": 0
+  },
+  "acceptanceMapping": {
+    "6类自查每类>=3问": "6类×4问=24问，均含更像哪类/先做什么/不该做什么/方法卡",
+    ">=6张方法卡均有步骤/反例/来源/回退": "10张，每张含适用问题/3-4步/常见坑/来源/失败回退，并区分事实/推断/价值主张",
+    "入口一页不新增一级导航": "仅方案草案；法依程式现有页面1次点击可达；不新增一级导航/不另立第二账本",
+    "安全边界可见": "非心理治疗/不诊断/不贴标签；120/110/12356/可信赖的人/专业机构",
+    "案例四步完整且标明真实/模拟": "1个案例，标题明确标注【模拟案例，非真实用户】，含自查→选卡→1个小步→复盘",
+    "不冒充专业医疗/不写空泛鸡汤": "安全边界与每张卡均有反例与回退；无疗效承诺"
+  },
+  "sourceRefs": [
+    {
+      "id": "SR-01",
+      "source": "Gollwitzer & Sheeran (2006) Implementation intentions meta-analysis",
+      "locator": "DOI 10.1016/S0065-2601(06)38002-1",
+      "licenseBoundary": "论文引用，不复制全文；效应按平均/非保证表述"
+    },
+    {
+      "id": "SR-02",
+      "source": "Locke & Latham (2002) Goal setting theory",
+      "locator": "DOI 10.1037/0003-066X.57.9.705",
+      "licenseBoundary": "论文引用，不复制全文"
+    },
+    {
+      "id": "SR-03",
+      "source": "Martela & Steger (2016) Three meanings in life",
+      "locator": "Journal of Positive Psychology 11(5):531-545; DOI待核",
+      "licenseBoundary": "论文引用，不复制全文"
+    },
+    {
+      "id": "SR-04",
+      "source": "Ryan & Deci (2000) Self-determination theory",
+      "locator": "DOI 10.1037/0003-066X.55.1.68",
+      "licenseBoundary": "论文引用，不复制全文"
+    },
+    {
+      "id": "SR-05",
+      "source": "Paruthi et al. (2016) AASM pediatric sleep consensus",
+      "locator": "https://aasm.org/recharge-with-sleep-pediatric-sleep-recommendations-promoting-optimal-health/",
+      "licenseBoundary": "官方公开摘要引用"
+    },
+    {
+      "id": "SR-06",
+      "source": "Albulescu et al. (2022) Micro-breaks meta-analysis",
+      "locator": "DOI 10.1371/journal.pone.0272460",
+      "licenseBoundary": "开放获取论文；引用结论"
+    },
+    {
+      "id": "SR-07",
+      "source": "Ward et al. (2017) Brain drain",
+      "locator": "DOI 10.1086/691462",
+      "licenseBoundary": "论文引用，不复制全文"
+    },
+    {
+      "id": "SR-08",
+      "source": "Leroy (2009) Attention residue",
+      "locator": "DOI 10.1016/j.obhdp.2009.04.002",
+      "licenseBoundary": "论文引用，不复制全文"
+    },
+    {
+      "id": "SR-09",
+      "source": "Duckworth, Gendler & Gross (2016) Situational self-control",
+      "locator": "DOI 10.1177/1745691615623247",
+      "licenseBoundary": "论文引用，不复制全文"
+    },
+    {
+      "id": "SR-10",
+      "source": "Festinger (1954) Social comparison theory",
+      "locator": "DOI 10.1177/001872675400700202",
+      "licenseBoundary": "论文引用，不复制全文"
+    },
+    {
+      "id": "SR-11",
+      "source": "Neff (2003) Self-compassion; Neff (2023) review",
+      "locator": "Annual Review of Psychology 74:193-218; 原始页码待核",
+      "licenseBoundary": "论文引用；不复制量表全文"
+    },
+    {
+      "id": "SR-12",
+      "source": "Fogg (2019) Tiny Habits",
+      "locator": "ISBN 978-0358003328",
+      "licenseBoundary": "图书引用；不复制文本；强主张不采用"
+    },
+    {
+      "id": "SR-13",
+      "source": "Kolb (1984) Experiential Learning",
+      "locator": "ISBN 0132952610",
+      "licenseBoundary": "图书引用，不复制全文"
+    },
+    {
+      "id": "SR-14",
+      "source": "AAR / FM 7-0 four questions",
+      "locator": "官方版本/页码待核",
+      "licenseBoundary": "公开方法结构；不复制手册文本"
+    },
+    {
+      "id": "SR-15",
+      "source": "12356 全国统一心理援助热线",
+      "locator": "中国政府网 2025-05-08; 国家卫健委 2025-03-10",
+      "licenseBoundary": "政府公开信息；以当地最新公布为准"
+    },
+    {
+      "id": "SR-16",
+      "source": "开源项目借鉴清单-20261227",
+      "locator": "学业工作台/盘点/开源项目借鉴清单-20261227.md",
+      "licenseBoundary": "查重结论：未列心志/动力类开源项目；不引入外部代码"
+    }
+  ],
+  "checks": {
+    "manualReadback": "已完成：6类×4问=24；10张方法卡均含五字段；入口/安全/案例/Skill 关键词已回读",
+    "automated": "check-p406-draft.mjs 已生成；本轮运行时未提供 shell/Node 执行工具，未实际运行",
+    "projectCheck": "relay-dispatch.mjs --check 未运行（未改状态/总表，无 shell 工具）"
+  },
+  "openItems": [
+    "真实/匿名案例1个未取得；本轮仅模拟案例，未冒充真实",
+    "入口准确路由/区块名待P-101/P-103核对；未改产品代码/入口",
+    "check-p406-draft.mjs 与 relay-dispatch.mjs --check 待主对话执行",
+    "SKILL草案待主对话复核后落盘至 回执/P-406/skills/ 并登记名册",
+    "AAR/FM 7-0、Martela & Steger DOI、Neff 2003 页码、Frankl 版本页码待核"
+  ],
+  "outcome": "已交付 P-406 第一棒 7 件草案 + 1 个只读检查脚本；待 P-400 主对话复核/验收，不改产品、法、状态或总表",
+  "elapsed": "待核（未计时）"
+}

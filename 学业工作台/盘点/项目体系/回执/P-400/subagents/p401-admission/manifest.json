@@ -1,0 +1,60 @@
+{
+  "subagent": "p401-admission",
+  "project": "P-400",
+  "forProject": "P-401",
+  "role": "只读盘点内容准入现状，产出 P-401 首棒可验收成果草案",
+  "date": "2026-12-28",
+  "writeScope": "学业工作台/盘点/项目体系/回执/P-400/subagents/p401-admission/",
+  "inputs": [
+    "学业工作台/盘点/项目体系/立项卡/P-401.md",
+    "学业工作台/盘点/项目体系/状态/P-401.json",
+    "学业工作台/盘点/项目体系/调度/P-401.md",
+    "学业工作台/content/README.md",
+    "学业工作台/content/learning/admission-status.json",
+    "学业工作台/content/content-factory/batch-20261227-A.json",
+    "学业工作台/content/learning/question-map.json",
+    "学业工作台/content/learning/types.json",
+    "学业工作台/content/knowledge/map.json",
+    "学业工作台/content/learning/section-labs.json",
+    "学业工作台/应用/contracts/learning-evidence.json",
+    "学业工作台/应用/scripts/check-all.ps1",
+    "学业工作台/应用/scripts/check-content-factory.mjs",
+    "学业工作台/盘点/开源项目借鉴清单-20261227.md",
+    "学业工作台/盘点/项目体系/回执/P-203/evidence-interface-suggestion.md"
+  ],
+  "outputs": [
+    "一本账清单.md",
+    "50题准入方案.md",
+    "准入门槛与回滚.md",
+    "skills/sz-content-admission-ledger/SKILL.md",
+    "manifest.json",
+    "HANDOFF.md"
+  ],
+  "keyNumbers": {
+    "learningActive": 32,
+    "learningActiveMissingSecId": 0,
+    "factoryActive": 50,
+    "factoryActiveMissingSecId": 50,
+    "factoryInLearningAdmission": 0,
+    "quarantined": 12,
+    "unmappedBadQuestions": 2,
+    "sectionGap": "SW-4-1",
+    "batchDisposition": {
+      "可挂节候选": 3,
+      "需异源校验": 3,
+      "待补 sectionId": 42,
+      "暂不转学习 active": 2
+    },
+    "checkAllSteps": 28,
+    "checkContentFactoryInCheckAll": false
+  },
+  "modifiedFormalFiles": [],
+  "outcome": "完成：三张表、50 题逐题处置、门槛与回滚、Skill 草案、HANDOFF；未修改任何 content/产品/法/状态/总表",
+  "evidenceGaps": [
+    "教材册次归属为人工判读，待学科负责人终判",
+    "evidenceMode 未合入契约（P-203 建议），待核",
+    "学习 active 32 的异源复核记录落点未核",
+    "准入闸门（D-03/D-04）是否已消费契约本轮未运行核验，待核"
+  ],
+  "elapsed": "约 15 分钟（只读解析 + 6 个草案文件）"
+}

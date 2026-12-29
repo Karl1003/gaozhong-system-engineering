@@ -4,7 +4,7 @@
   "status": "进行中",
   "updatedAt": "2026-12-29",
   "updatedBy": "P-200 解行相应-大项目 第二十次接力（三窗复核PASS、P-201 v0.2、P-206预研）",
-  "nextAction": "P-203第五棒/P-204第四棒/P-205第六棒主对话复跑均 PASS（333/333、89/89、merged64+反扫+10/10）；P-201 v0.2 已补 source=phasePack 与 R4=阶段包任务；P-206 首棒预研 1083/1083 PASS 并写 调度/P-206.md，子智能体 o_000Su6xf8ft 正在产出 100 卡试点草案（回执/P-200/subagents/P206首棒-100卡试点/）",
+  "nextAction": "三窗复核 PASS：P-203第五棒333/333、P-204第四棒89/89、P-205第六棒 merged64+反扫+10/10；P-201 v0.2 已补 source=phasePack；P-206 首棒预研 1083/1083 + 100卡试点草案 9652/9652（schema.v0.1、sample-100、pilot-100、check-pilot 均已落盘于 回执/P-200/subagents/），并已写 调度/P-206.md。下一步：P-206 开窗验收草案并推 E04/E05；P-209/P-203/P-204/P-205 合入归 P-300/P-401/主线",
   "blockedBy": [],
   "focus": [
     "P-205",

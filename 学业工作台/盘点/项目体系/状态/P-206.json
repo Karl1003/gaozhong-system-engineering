@@ -4,7 +4,7 @@
   "status": "待启动",
   "updatedAt": "2026-12-27",
   "updatedBy": "init",
-  "nextAction": "待父级调度：先读现有 exam 结构与超 150 字样例，定 schema 字段和 10 卡金样；迁移先 100 卡，不改全量。",
+  "nextAction": "首棒草案已由 P-200 子智能体备好（回执/P-200/subagents/P206首棒-100卡试点/：schema.v0.1 + 100卡抽样 + dry-run 100条 + check-pilot 9652/9652 PASS）；开窗后按 调度/P-206.md 验收并向 content 主控确认落点，再推 E04 前端分块渲染与 E05 回归",
   "blockedBy": [],
   "focus": [],
   "lastReceipt": null,
@@ -46,5 +46,5 @@
       "status": "待启动"
     }
   ],
-  "notes": ""
+  "notes": "2026-12-29 P-200 预研+100卡试点草案已落盘（未写 content/）。"
 }

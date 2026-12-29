@@ -1,0 +1,1706 @@
+{
+  "schema": "shouzhong/p206/sample-100/v0.1",
+  "meta": {
+    "project": "P-206",
+    "date": "2026-12-29",
+    "seed": "P206-100-pilot-v0.1",
+    "population": 825,
+    "sampleSize": 100,
+    "populationRule": "content/knowledge/boards/*.json + unassigned.json 的 cards[].gsrc.gaokao.length > 150（825）",
+    "quotaRule": "按学科超长条数比例 Hamilton 分配，未分科保底 1",
+    "quotaBySubject": {
+      "物理": 44,
+      "生物": 30,
+      "数学": 9,
+      "英语": 8,
+      "语文": 6,
+      "化学": 2,
+      "未分科": 1
+    },
+    "forcedBoundary": [
+      {
+        "cardId": "SW-GN-313",
+        "reason": "边界强制：无「关键一步是」（12 条生物之一）；无「常见易错是」（用「易错：」段）"
+      },
+      {
+        "cardId": "SW-GN-315",
+        "reason": "边界强制：无「关键一步是」；无「常见易错是」（含「固定考法：」与「易错：」段）"
+      },
+      {
+        "cardId": "SW-GN-233",
+        "reason": "边界强制：无「关键一步是」；无「常见易错是」（SW-B06）"
+      },
+      {
+        "cardId": "WL-GN-416",
+        "reason": "边界强制：无「关键一步是」（物理唯一 1 条）；无「常见易错是」（用「边界：」段）"
+      },
+      {
+        "cardId": "SX-GN-075",
+        "reason": "边界强制：无「常见易错是」（数学 17 条用「易错在」措辞之一）"
+      }
+    ],
+    "boardAllocationMethod": "学科内按 board 超长条数比例最大余数分配，强制条目先占其所属板配额"
+  },
+  "summary": {
+    "bySubject": {
+      "物理": 44,
+      "生物": 30,
+      "数学": 9,
+      "英语": 8,
+      "语文": 6,
+      "化学": 2,
+      "未分科": 1
+    },
+    "byBoard": {
+      "WL-B01": 14,
+      "WL-B02": 4,
+      "WL-B03": 4,
+      "WL-B04": 13,
+      "WL-B05": 1,
+      "WL-B06": 8,
+      "SW-B01": 10,
+      "SW-B02": 2,
+      "SW-B03": 3,
+      "SW-B04": 6,
+      "SW-B05": 3,
+      "SW-B06": 3,
+      "SW-B07": 3,
+      "SX-B01": 2,
+      "SX-B02": 4,
+      "SX-B04": 2,
+      "SX-B08": 1,
+      "YY-B01": 1,
+      "YY-B02": 1,
+      "YY-B03": 1,
+      "YY-B04": 1,
+      "YY-B05": 1,
+      "YY-B06": 1,
+      "YY-B07": 1,
+      "YY-B08": 1,
+      "YW-B01": 1,
+      "YW-B02": 1,
+      "YW-B03": 1,
+      "YW-B04": 1,
+      "YW-B05": 1,
+      "YW-B06": 1,
+      "HX-B01": 1,
+      "HX-B02": 1,
+      "unassigned": 1
+    },
+    "top5Boards": {
+      "WL-B01": 14,
+      "WL-B04": 13,
+      "SW-B01": 10,
+      "WL-B06": 8,
+      "SW-B04": 6
+    },
+    "unassignedCount": 1,
+    "boundary": {
+      "noKeyStepPhrase": 5,
+      "noCommonPitfallPhrase": 7,
+      "noQuote": 37
+    }
+  },
+  "items": [
+    {
+      "slot": 1,
+      "cardId": "WL-GN-017",
+      "name": "匀变速直线运动",
+      "subject": "物理",
+      "boardId": "WL-B01",
+      "sourceFile": "content/knowledge/boards/WL-B01.json",
+      "gaokaoLen": 200,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B01 板配额 14（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 2,
+      "cardId": "WL-GN-027",
+      "name": "基本量",
+      "subject": "物理",
+      "boardId": "WL-B01",
+      "sourceFile": "content/knowledge/boards/WL-B01.json",
+      "gaokaoLen": 159,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B01 板配额 14（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 3,
+      "cardId": "WL-GN-029",
+      "name": "导出单位",
+      "subject": "物理",
+      "boardId": "WL-B01",
+      "sourceFile": "content/knowledge/boards/WL-B01.json",
+      "gaokaoLen": 183,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B01 板配额 14（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 4,
+      "cardId": "WL-GN-044",
+      "name": "机械运动",
+      "subject": "物理",
+      "boardId": "WL-B01",
+      "sourceFile": "content/knowledge/boards/WL-B01.json",
+      "gaokaoLen": 181,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B01 板配额 14（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 5,
+      "cardId": "WL-GN-118",
+      "name": "电荷守恒定律",
+      "subject": "物理",
+      "boardId": "WL-B01",
+      "sourceFile": "content/knowledge/boards/WL-B01.json",
+      "gaokaoLen": 159,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B01 板配额 14（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 6,
+      "cardId": "WL-GN-149",
+      "name": "严格的物理量",
+      "subject": "物理",
+      "boardId": "WL-B01",
+      "sourceFile": "content/knowledge/boards/WL-B01.json",
+      "gaokaoLen": 172,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B01 板配额 14（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 7,
+      "cardId": "WL-GN-170",
+      "name": "抛物线",
+      "subject": "物理",
+      "boardId": "WL-B01",
+      "sourceFile": "content/knowledge/boards/WL-B01.json",
+      "gaokaoLen": 183,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B01 板配额 14（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 8,
+      "cardId": "WL-GN-174",
+      "name": "曲线的割线",
+      "subject": "物理",
+      "boardId": "WL-B01",
+      "sourceFile": "content/knowledge/boards/WL-B01.json",
+      "gaokaoLen": 162,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B01 板配额 14（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 9,
+      "cardId": "WL-GN-183",
+      "name": "离心运动",
+      "subject": "物理",
+      "boardId": "WL-B01",
+      "sourceFile": "content/knowledge/boards/WL-B01.json",
+      "gaokaoLen": 169,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B01 板配额 14（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 10,
+      "cardId": "WL-GN-188",
+      "name": "行星的逆行",
+      "subject": "物理",
+      "boardId": "WL-B01",
+      "sourceFile": "content/knowledge/boards/WL-B01.json",
+      "gaokaoLen": 165,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B01 板配额 14（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 11,
+      "cardId": "WL-GN-194",
+      "name": "黑洞",
+      "subject": "物理",
+      "boardId": "WL-B01",
+      "sourceFile": "content/knowledge/boards/WL-B01.json",
+      "gaokaoLen": 160,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B01 板配额 14（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 12,
+      "cardId": "WL-GN-265",
+      "name": "原子核的质量数",
+      "subject": "物理",
+      "boardId": "WL-B01",
+      "sourceFile": "content/knowledge/boards/WL-B01.json",
+      "gaokaoLen": 155,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B01 板配额 14（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 13,
+      "cardId": "WL-GN-393",
+      "name": "绳系卫星",
+      "subject": "物理",
+      "boardId": "WL-B01",
+      "sourceFile": "content/knowledge/boards/WL-B01.json",
+      "gaokaoLen": 229,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B01 板配额 14（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 14,
+      "cardId": "WL-GN-416",
+      "name": "万有引力定律",
+      "subject": "物理",
+      "boardId": "WL-B01",
+      "sourceFile": "content/knowledge/boards/WL-B01.json",
+      "gaokaoLen": 156,
+      "forced": true,
+      "reason": "边界强制：无「关键一步是」（物理唯一 1 条）；无「常见易错是」（用「边界：」段）",
+      "flags": {
+        "noKeyStepPhrase": true,
+        "noCommonPitfallPhrase": true,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 15,
+      "cardId": "WL-GN-211",
+      "name": "单摆",
+      "subject": "物理",
+      "boardId": "WL-B02",
+      "sourceFile": "content/knowledge/boards/WL-B02.json",
+      "gaokaoLen": 158,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B02 板配额 4（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 16,
+      "cardId": "WL-GN-235",
+      "name": "波的干涉",
+      "subject": "物理",
+      "boardId": "WL-B02",
+      "sourceFile": "content/knowledge/boards/WL-B02.json",
+      "gaokaoLen": 156,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B02 板配额 4（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 17,
+      "cardId": "WL-GN-236",
+      "name": "波的衍射",
+      "subject": "物理",
+      "boardId": "WL-B02",
+      "sourceFile": "content/knowledge/boards/WL-B02.json",
+      "gaokaoLen": 155,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B02 板配额 4（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 18,
+      "cardId": "WL-GN-240",
+      "name": "物理光学",
+      "subject": "物理",
+      "boardId": "WL-B02",
+      "sourceFile": "content/knowledge/boards/WL-B02.json",
+      "gaokaoLen": 176,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B02 板配额 4（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 19,
+      "cardId": "WL-GN-252",
+      "name": "热力学系统",
+      "subject": "物理",
+      "boardId": "WL-B03",
+      "sourceFile": "content/knowledge/boards/WL-B03.json",
+      "gaokaoLen": 160,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B03 板配额 4（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 20,
+      "cardId": "WL-GN-282",
+      "name": "布朗运动",
+      "subject": "物理",
+      "boardId": "WL-B03",
+      "sourceFile": "content/knowledge/boards/WL-B03.json",
+      "gaokaoLen": 178,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B03 板配额 4（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 21,
+      "cardId": "WL-GN-291",
+      "name": "扩散",
+      "subject": "物理",
+      "boardId": "WL-B03",
+      "sourceFile": "content/knowledge/boards/WL-B03.json",
+      "gaokaoLen": 172,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B03 板配额 4（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 22,
+      "cardId": "WL-GN-303",
+      "name": "毛细现象",
+      "subject": "物理",
+      "boardId": "WL-B03",
+      "sourceFile": "content/knowledge/boards/WL-B03.json",
+      "gaokaoLen": 160,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B03 板配额 4（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 23,
+      "cardId": "WL-GN-073",
+      "name": "分压电阻",
+      "subject": "物理",
+      "boardId": "WL-B04",
+      "sourceFile": "content/knowledge/boards/WL-B04.json",
+      "gaokaoLen": 167,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B04 板配额 13（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 24,
+      "cardId": "WL-GN-074",
+      "name": "分流电阻",
+      "subject": "物理",
+      "boardId": "WL-B04",
+      "sourceFile": "content/knowledge/boards/WL-B04.json",
+      "gaokaoLen": 173,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B04 板配额 13（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 25,
+      "cardId": "WL-GN-091",
+      "name": "感应电流",
+      "subject": "物理",
+      "boardId": "WL-B04",
+      "sourceFile": "content/knowledge/boards/WL-B04.json",
+      "gaokaoLen": 180,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B04 板配额 13（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 26,
+      "cardId": "WL-GN-093",
+      "name": "扫描电压",
+      "subject": "物理",
+      "boardId": "WL-B04",
+      "sourceFile": "content/knowledge/boards/WL-B04.json",
+      "gaokaoLen": 164,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B04 板配额 13（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 27,
+      "cardId": "WL-GN-120",
+      "name": "电量",
+      "subject": "物理",
+      "boardId": "WL-B04",
+      "sourceFile": "content/knowledge/boards/WL-B04.json",
+      "gaokaoLen": 191,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B04 板配额 13（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 28,
+      "cardId": "WL-GN-353",
+      "name": "互感电动势",
+      "subject": "物理",
+      "boardId": "WL-B04",
+      "sourceFile": "content/knowledge/boards/WL-B04.json",
+      "gaokaoLen": 168,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B04 板配额 13（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 29,
+      "cardId": "WL-GN-357",
+      "name": "副线圈",
+      "subject": "物理",
+      "boardId": "WL-B04",
+      "sourceFile": "content/knowledge/boards/WL-B04.json",
+      "gaokaoLen": 169,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B04 板配额 13（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 30,
+      "cardId": "WL-GN-358",
+      "name": "动生电动势",
+      "subject": "物理",
+      "boardId": "WL-B04",
+      "sourceFile": "content/knowledge/boards/WL-B04.json",
+      "gaokaoLen": 184,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B04 板配额 13（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 31,
+      "cardId": "WL-GN-364",
+      "name": "地线",
+      "subject": "物理",
+      "boardId": "WL-B04",
+      "sourceFile": "content/knowledge/boards/WL-B04.json",
+      "gaokaoLen": 156,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B04 板配额 13（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 32,
+      "cardId": "WL-GN-373",
+      "name": "感生电场",
+      "subject": "物理",
+      "boardId": "WL-B04",
+      "sourceFile": "content/knowledge/boards/WL-B04.json",
+      "gaokaoLen": 191,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B04 板配额 13（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 33,
+      "cardId": "WL-GN-383",
+      "name": "涡电流",
+      "subject": "物理",
+      "boardId": "WL-B04",
+      "sourceFile": "content/knowledge/boards/WL-B04.json",
+      "gaokaoLen": 198,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B04 板配额 13（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 34,
+      "cardId": "WL-GN-388",
+      "name": "电流热效应的等效",
+      "subject": "物理",
+      "boardId": "WL-B04",
+      "sourceFile": "content/knowledge/boards/WL-B04.json",
+      "gaokaoLen": 214,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B04 板配额 13（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 35,
+      "cardId": "WL-GN-390",
+      "name": "电磁驱动",
+      "subject": "物理",
+      "boardId": "WL-B04",
+      "sourceFile": "content/knowledge/boards/WL-B04.json",
+      "gaokaoLen": 186,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B04 板配额 13（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 36,
+      "cardId": "WL-GN-198",
+      "name": "偏振光",
+      "subject": "物理",
+      "boardId": "WL-B05",
+      "sourceFile": "content/knowledge/boards/WL-B05.json",
+      "gaokaoLen": 157,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B05 板配额 1（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 37,
+      "cardId": "WL-GN-023",
+      "name": "相对误差",
+      "subject": "物理",
+      "boardId": "WL-B06",
+      "sourceFile": "content/knowledge/boards/WL-B06.json",
+      "gaokaoLen": 163,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B06 板配额 8（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 38,
+      "cardId": "WL-GN-301",
+      "name": "核裂变的链式反应",
+      "subject": "物理",
+      "boardId": "WL-B06",
+      "sourceFile": "content/knowledge/boards/WL-B06.json",
+      "gaokaoLen": 178,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B06 板配额 8（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 39,
+      "cardId": "WL-GN-323",
+      "name": "电磁相互作用",
+      "subject": "物理",
+      "boardId": "WL-B06",
+      "sourceFile": "content/knowledge/boards/WL-B06.json",
+      "gaokaoLen": 158,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B06 板配额 8（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 40,
+      "cardId": "WL-GN-325",
+      "name": "电离作用",
+      "subject": "物理",
+      "boardId": "WL-B06",
+      "sourceFile": "content/knowledge/boards/WL-B06.json",
+      "gaokaoLen": 167,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B06 板配额 8（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 41,
+      "cardId": "WL-GN-326",
+      "name": "矩阵力学",
+      "subject": "物理",
+      "boardId": "WL-B06",
+      "sourceFile": "content/knowledge/boards/WL-B06.json",
+      "gaokaoLen": 167,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B06 板配额 8（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 42,
+      "cardId": "WL-GN-334",
+      "name": "能级",
+      "subject": "物理",
+      "boardId": "WL-B06",
+      "sourceFile": "content/knowledge/boards/WL-B06.json",
+      "gaokaoLen": 170,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B06 板配额 8（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 43,
+      "cardId": "WL-GN-339",
+      "name": "质量亏损",
+      "subject": "物理",
+      "boardId": "WL-B06",
+      "sourceFile": "content/knowledge/boards/WL-B06.json",
+      "gaokaoLen": 157,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B06 板配额 8（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 44,
+      "cardId": "WL-GN-342",
+      "name": "跃迁",
+      "subject": "物理",
+      "boardId": "WL-B06",
+      "sourceFile": "content/knowledge/boards/WL-B06.json",
+      "gaokaoLen": 188,
+      "forced": false,
+      "reason": "分层抽样：物理/WL-B06 板配额 8（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 45,
+      "cardId": "SW-GN-007",
+      "name": "多肽",
+      "subject": "生物",
+      "boardId": "SW-B01",
+      "sourceFile": "content/knowledge/boards/SW-B01.json",
+      "gaokaoLen": 203,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B01 板配额 10（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 46,
+      "cardId": "SW-GN-015",
+      "name": "肽链",
+      "subject": "生物",
+      "boardId": "SW-B01",
+      "sourceFile": "content/knowledge/boards/SW-B01.json",
+      "gaokaoLen": 171,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B01 板配额 10（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 47,
+      "cardId": "SW-GN-026",
+      "name": "端粒学说",
+      "subject": "生物",
+      "boardId": "SW-B01",
+      "sourceFile": "content/knowledge/boards/SW-B01.json",
+      "gaokaoLen": 199,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B01 板配额 10（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 48,
+      "cardId": "SW-GN-030",
+      "name": "细胞增",
+      "subject": "生物",
+      "boardId": "SW-B01",
+      "sourceFile": "content/knowledge/boards/SW-B01.json",
+      "gaokaoLen": 196,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B01 板配额 10（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 49,
+      "cardId": "SW-GN-038",
+      "name": "器官",
+      "subject": "生物",
+      "boardId": "SW-B01",
+      "sourceFile": "content/knowledge/boards/SW-B01.json",
+      "gaokaoLen": 158,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B01 板配额 10（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 50,
+      "cardId": "SW-GN-273",
+      "name": "雄原核",
+      "subject": "生物",
+      "boardId": "SW-B01",
+      "sourceFile": "content/knowledge/boards/SW-B01.json",
+      "gaokaoLen": 166,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B01 板配额 10（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 51,
+      "cardId": "SW-GN-304",
+      "name": "拟核",
+      "subject": "生物",
+      "boardId": "SW-B01",
+      "sourceFile": "content/knowledge/boards/SW-B01.json",
+      "gaokaoLen": 157,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B01 板配额 10（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 52,
+      "cardId": "SW-GN-309",
+      "name": "原生质层",
+      "subject": "生物",
+      "boardId": "SW-B01",
+      "sourceFile": "content/knowledge/boards/SW-B01.json",
+      "gaokaoLen": 174,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B01 板配额 10（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 53,
+      "cardId": "SW-GN-313",
+      "name": "核酸",
+      "subject": "生物",
+      "boardId": "SW-B01",
+      "sourceFile": "content/knowledge/boards/SW-B01.json",
+      "gaokaoLen": 176,
+      "forced": true,
+      "reason": "边界强制：无「关键一步是」（12 条生物之一）；无「常见易错是」（用「易错：」段）",
+      "flags": {
+        "noKeyStepPhrase": true,
+        "noCommonPitfallPhrase": true,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 54,
+      "cardId": "SW-GN-315",
+      "name": "生物膜系统",
+      "subject": "生物",
+      "boardId": "SW-B01",
+      "sourceFile": "content/knowledge/boards/SW-B01.json",
+      "gaokaoLen": 200,
+      "forced": true,
+      "reason": "边界强制：无「关键一步是」；无「常见易错是」（含「固定考法：」与「易错：」段）",
+      "flags": {
+        "noKeyStepPhrase": true,
+        "noCommonPitfallPhrase": true,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 55,
+      "cardId": "SW-GN-083",
+      "name": "基因频率",
+      "subject": "生物",
+      "boardId": "SW-B02",
+      "sourceFile": "content/knowledge/boards/SW-B02.json",
+      "gaokaoLen": 198,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B02 板配额 2（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 56,
+      "cardId": "SW-GN-121",
+      "name": "转录",
+      "subject": "生物",
+      "boardId": "SW-B02",
+      "sourceFile": "content/knowledge/boards/SW-B02.json",
+      "gaokaoLen": 211,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B02 板配额 2（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 57,
+      "cardId": "SW-GN-079",
+      "name": "地理隔离",
+      "subject": "生物",
+      "boardId": "SW-B03",
+      "sourceFile": "content/knowledge/boards/SW-B03.json",
+      "gaokaoLen": 170,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B03 板配额 3（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 58,
+      "cardId": "SW-GN-127",
+      "name": "隐性性状",
+      "subject": "生物",
+      "boardId": "SW-B03",
+      "sourceFile": "content/knowledge/boards/SW-B03.json",
+      "gaokaoLen": 166,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B03 板配额 3（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 59,
+      "cardId": "SW-GN-197",
+      "name": "地球上的生境",
+      "subject": "生物",
+      "boardId": "SW-B03",
+      "sourceFile": "content/knowledge/boards/SW-B03.json",
+      "gaokaoLen": 192,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B03 板配额 3（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 60,
+      "cardId": "SW-GN-131",
+      "name": "体液免疫",
+      "subject": "生物",
+      "boardId": "SW-B04",
+      "sourceFile": "content/knowledge/boards/SW-B04.json",
+      "gaokaoLen": 194,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B04 板配额 6（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 61,
+      "cardId": "SW-GN-132",
+      "name": "体液调节",
+      "subject": "生物",
+      "boardId": "SW-B04",
+      "sourceFile": "content/knowledge/boards/SW-B04.json",
+      "gaokaoLen": 187,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B04 板配额 6（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 62,
+      "cardId": "SW-GN-140",
+      "name": "反射",
+      "subject": "生物",
+      "boardId": "SW-B04",
+      "sourceFile": "content/knowledge/boards/SW-B04.json",
+      "gaokaoLen": 179,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B04 板配额 6（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 63,
+      "cardId": "SW-GN-141",
+      "name": "反馈调节",
+      "subject": "生物",
+      "boardId": "SW-B04",
+      "sourceFile": "content/knowledge/boards/SW-B04.json",
+      "gaokaoLen": 177,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B04 板配额 6（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 64,
+      "cardId": "SW-GN-172",
+      "name": "突触小体",
+      "subject": "生物",
+      "boardId": "SW-B04",
+      "sourceFile": "content/knowledge/boards/SW-B04.json",
+      "gaokaoLen": 185,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B04 板配额 6（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 65,
+      "cardId": "SW-GN-176",
+      "name": "脊蛙",
+      "subject": "生物",
+      "boardId": "SW-B04",
+      "sourceFile": "content/knowledge/boards/SW-B04.json",
+      "gaokaoLen": 159,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B04 板配额 6（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 66,
+      "cardId": "SW-GN-201",
+      "name": "未被固定的太阳能",
+      "subject": "生物",
+      "boardId": "SW-B05",
+      "sourceFile": "content/knowledge/boards/SW-B05.json",
+      "gaokaoLen": 188,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B05 板配额 3（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 67,
+      "cardId": "SW-GN-210",
+      "name": "生态系统中能量的输入",
+      "subject": "生物",
+      "boardId": "SW-B05",
+      "sourceFile": "content/knowledge/boards/SW-B05.json",
+      "gaokaoLen": 204,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B05 板配额 3（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 68,
+      "cardId": "SW-GN-212",
+      "name": "生态系统的能量流动",
+      "subject": "生物",
+      "boardId": "SW-B05",
+      "sourceFile": "content/knowledge/boards/SW-B05.json",
+      "gaokaoLen": 169,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B05 板配额 3（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 69,
+      "cardId": "SW-GN-233",
+      "name": "灭菌",
+      "subject": "生物",
+      "boardId": "SW-B06",
+      "sourceFile": "content/knowledge/boards/SW-B06.json",
+      "gaokaoLen": 206,
+      "forced": true,
+      "reason": "边界强制：无「关键一步是」；无「常见易错是」（SW-B06）",
+      "flags": {
+        "noKeyStepPhrase": true,
+        "noCommonPitfallPhrase": true,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 70,
+      "cardId": "SW-GN-249",
+      "name": "外植体",
+      "subject": "生物",
+      "boardId": "SW-B06",
+      "sourceFile": "content/knowledge/boards/SW-B06.json",
+      "gaokaoLen": 184,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B06 板配额 3（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 71,
+      "cardId": "SW-GN-270",
+      "name": "胚胎分割",
+      "subject": "生物",
+      "boardId": "SW-B06",
+      "sourceFile": "content/knowledge/boards/SW-B06.json",
+      "gaokaoLen": 213,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B06 板配额 3（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": true,
+        "noCommonPitfallPhrase": true,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 72,
+      "cardId": "SW-GN-055",
+      "name": "自变量",
+      "subject": "生物",
+      "boardId": "SW-B07",
+      "sourceFile": "content/knowledge/boards/SW-B07.json",
+      "gaokaoLen": 192,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B07 板配额 3（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 73,
+      "cardId": "SW-GN-060",
+      "name": "酒精发酵",
+      "subject": "生物",
+      "boardId": "SW-B07",
+      "sourceFile": "content/knowledge/boards/SW-B07.json",
+      "gaokaoLen": 197,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B07 板配额 3（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 74,
+      "cardId": "SW-GN-299",
+      "name": "细胞代谢",
+      "subject": "生物",
+      "boardId": "SW-B07",
+      "sourceFile": "content/knowledge/boards/SW-B07.json",
+      "gaokaoLen": 168,
+      "forced": false,
+      "reason": "分层抽样：生物/SW-B07 板配额 3（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 75,
+      "cardId": "SX-GN-031",
+      "name": "列举法",
+      "subject": "数学",
+      "boardId": "SX-B01",
+      "sourceFile": "content/knowledge/boards/SX-B01.json",
+      "gaokaoLen": 163,
+      "forced": false,
+      "reason": "分层抽样：数学/SX-B01 板配额 2（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 76,
+      "cardId": "SX-GN-033",
+      "name": "命题的条件",
+      "subject": "数学",
+      "boardId": "SX-B01",
+      "sourceFile": "content/knowledge/boards/SX-B01.json",
+      "gaokaoLen": 208,
+      "forced": false,
+      "reason": "分层抽样：数学/SX-B01 板配额 2（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 77,
+      "cardId": "SX-GN-001",
+      "name": "乘数效应",
+      "subject": "数学",
+      "boardId": "SX-B02",
+      "sourceFile": "content/knowledge/boards/SX-B02.json",
+      "gaokaoLen": 261,
+      "forced": false,
+      "reason": "分层抽样：数学/SX-B02 板配额 4（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 78,
+      "cardId": "SX-GN-012",
+      "name": "因变量",
+      "subject": "数学",
+      "boardId": "SX-B02",
+      "sourceFile": "content/knowledge/boards/SX-B02.json",
+      "gaokaoLen": 211,
+      "forced": false,
+      "reason": "分层抽样：数学/SX-B02 板配额 4（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 79,
+      "cardId": "SX-GN-014",
+      "name": "奇函数",
+      "subject": "数学",
+      "boardId": "SX-B02",
+      "sourceFile": "content/knowledge/boards/SX-B02.json",
+      "gaokaoLen": 220,
+      "forced": false,
+      "reason": "分层抽样：数学/SX-B02 板配额 4（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 80,
+      "cardId": "SX-GN-075",
+      "name": "正弦函数的周期性",
+      "subject": "数学",
+      "boardId": "SX-B02",
+      "sourceFile": "content/knowledge/boards/SX-B02.json",
+      "gaokaoLen": 170,
+      "forced": true,
+      "reason": "边界强制：无「常见易错是」（数学 17 条用「易错在」措辞之一）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": true,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 81,
+      "cardId": "SX-GN-073",
+      "name": "正切曲线",
+      "subject": "数学",
+      "boardId": "SX-B04",
+      "sourceFile": "content/knowledge/boards/SX-B04.json",
+      "gaokaoLen": 225,
+      "forced": false,
+      "reason": "分层抽样：数学/SX-B04 板配额 2（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 82,
+      "cardId": "SX-GN-079",
+      "name": "角度制",
+      "subject": "数学",
+      "boardId": "SX-B04",
+      "sourceFile": "content/knowledge/boards/SX-B04.json",
+      "gaokaoLen": 179,
+      "forced": false,
+      "reason": "分层抽样：数学/SX-B04 板配额 2（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": true,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 83,
+      "cardId": "SX-GN-058",
+      "name": "作差法",
+      "subject": "数学",
+      "boardId": "SX-B08",
+      "sourceFile": "content/knowledge/boards/SX-B08.json",
+      "gaokaoLen": 185,
+      "forced": false,
+      "reason": "分层抽样：数学/SX-B08 板配额 1（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 84,
+      "cardId": "YY-B01-03",
+      "name": "要点捕捉",
+      "subject": "英语",
+      "boardId": "YY-B01",
+      "sourceFile": "content/knowledge/boards/YY-B01.json",
+      "gaokaoLen": 261,
+      "forced": false,
+      "reason": "分层抽样：英语/YY-B01 板配额 1（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 85,
+      "cardId": "YY-B02-05",
+      "name": "态度观点题",
+      "subject": "英语",
+      "boardId": "YY-B02",
+      "sourceFile": "content/knowledge/boards/YY-B02.json",
+      "gaokaoLen": 265,
+      "forced": false,
+      "reason": "分层抽样：英语/YY-B02 板配额 1（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 86,
+      "cardId": "YY-B03-01",
+      "name": "代词指代线索",
+      "subject": "英语",
+      "boardId": "YY-B03",
+      "sourceFile": "content/knowledge/boards/YY-B03.json",
+      "gaokaoLen": 196,
+      "forced": false,
+      "reason": "分层抽样：英语/YY-B03 板配额 1（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 87,
+      "cardId": "YY-B04-04",
+      "name": "完形词汇辨析",
+      "subject": "英语",
+      "boardId": "YY-B04",
+      "sourceFile": "content/knowledge/boards/YY-B04.json",
+      "gaokaoLen": 178,
+      "forced": false,
+      "reason": "分层抽样：英语/YY-B04 板配额 1（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 88,
+      "cardId": "YY-B05-07",
+      "name": "名词单复数与不可数名词",
+      "subject": "英语",
+      "boardId": "YY-B05",
+      "sourceFile": "content/knowledge/boards/YY-B05.json",
+      "gaokaoLen": 203,
+      "forced": false,
+      "reason": "分层抽样：英语/YY-B05 板配额 1（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 89,
+      "cardId": "YY-B06-01",
+      "name": "应用文格式规范",
+      "subject": "英语",
+      "boardId": "YY-B06",
+      "sourceFile": "content/knowledge/boards/YY-B06.json",
+      "gaokaoLen": 167,
+      "forced": false,
+      "reason": "分层抽样：英语/YY-B06 板配额 1（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 90,
+      "cardId": "YY-B07-04",
+      "name": "心理描写",
+      "subject": "英语",
+      "boardId": "YY-B07",
+      "sourceFile": "content/knowledge/boards/YY-B07.json",
+      "gaokaoLen": 196,
+      "forced": false,
+      "reason": "分层抽样：英语/YY-B07 板配额 1（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 91,
+      "cardId": "YY-B08-01",
+      "name": "强调句",
+      "subject": "英语",
+      "boardId": "YY-B08",
+      "sourceFile": "content/knowledge/boards/YY-B08.json",
+      "gaokaoLen": 219,
+      "forced": false,
+      "reason": "分层抽样：英语/YY-B08 板配额 1（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 92,
+      "cardId": "YW-B01-05",
+      "name": "情境化概括与转述",
+      "subject": "语文",
+      "boardId": "YW-B01",
+      "sourceFile": "content/knowledge/boards/YW-B01.json",
+      "gaokaoLen": 235,
+      "forced": false,
+      "reason": "分层抽样：语文/YW-B01 板配额 1（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 93,
+      "cardId": "YW-B02-07",
+      "name": "诗化小说特征与答题角度",
+      "subject": "语文",
+      "boardId": "YW-B02",
+      "sourceFile": "content/knowledge/boards/YW-B02.json",
+      "gaokaoLen": 262,
+      "forced": false,
+      "reason": "分层抽样：语文/YW-B02 板配额 1（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 94,
+      "cardId": "YW-B03-08",
+      "name": "多材料对照阅读",
+      "subject": "语文",
+      "boardId": "YW-B03",
+      "sourceFile": "content/knowledge/boards/YW-B03.json",
+      "gaokaoLen": 197,
+      "forced": false,
+      "reason": "分层抽样：语文/YW-B03 板配额 1（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 95,
+      "cardId": "YW-B04-03",
+      "name": "情感主旨",
+      "subject": "语文",
+      "boardId": "YW-B04",
+      "sourceFile": "content/knowledge/boards/YW-B04.json",
+      "gaokaoLen": 202,
+      "forced": false,
+      "reason": "分层抽样：语文/YW-B04 板配额 1（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 96,
+      "cardId": "YW-B05-06",
+      "name": "修辞与句式变换",
+      "subject": "语文",
+      "boardId": "YW-B05",
+      "sourceFile": "content/knowledge/boards/YW-B05.json",
+      "gaokaoLen": 209,
+      "forced": false,
+      "reason": "分层抽样：语文/YW-B05 板配额 1（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 97,
+      "cardId": "YW-B06-01",
+      "name": "作文题型分析",
+      "subject": "语文",
+      "boardId": "YW-B06",
+      "sourceFile": "content/knowledge/boards/YW-B06.json",
+      "gaokaoLen": 254,
+      "forced": false,
+      "reason": "分层抽样：语文/YW-B06 板配额 1（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 98,
+      "cardId": "HX-GN-003",
+      "name": "电解质",
+      "subject": "化学",
+      "boardId": "HX-B01",
+      "sourceFile": "content/knowledge/boards/HX-B01.json",
+      "gaokaoLen": 226,
+      "forced": false,
+      "reason": "分层抽样：化学/HX-B01 板配额 1（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    },
+    {
+      "slot": 99,
+      "cardId": "HX-GN-012",
+      "name": "共价键",
+      "subject": "化学",
+      "boardId": "HX-B02",
+      "sourceFile": "content/knowledge/boards/HX-B02.json",
+      "gaokaoLen": 202,
+      "forced": false,
+      "reason": "分层抽样：化学/HX-B02 板配额 1（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": true
+      }
+    },
+    {
+      "slot": 100,
+      "cardId": "SW-GN-022",
+      "name": "凋亡",
+      "subject": "未分科",
+      "boardId": "unassigned",
+      "sourceFile": "content/knowledge/unassigned.json",
+      "gaokaoLen": 187,
+      "forced": false,
+      "reason": "分层抽样：未分科/unassigned 板配额 1（seed=P206-100-pilot-v0.1，按 sha256 排序取前）",
+      "flags": {
+        "noKeyStepPhrase": false,
+        "noCommonPitfallPhrase": false,
+        "noQuote": false
+      }
+    }
+  ]
+}

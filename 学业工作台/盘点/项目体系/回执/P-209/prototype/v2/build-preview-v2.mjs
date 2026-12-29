@@ -1,7 +1,7 @@
 // P-209 第六棒 · 应试作战台 v2（融合 P-206 考法 825 条）离线单文件原型生成器
 // 用法：node build-preview-v2.mjs
 // 只读：六科九面样板数据 v0.1、P-208 stage-pack.example.v0.json、P-201 todayPlan.example.json、content/knowledge/exam-structured/*
-// 只写：本目录 index.html + report.json + quality-review-v42.json
+// 只写：本目录 index.html + report.json + quality-review-v43.json
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -89,7 +89,7 @@ const qualityStats = (() => {
 
 const qualityReview = buildQualityReview(records, levelOf);
 const qualityReviewHtml = renderQualityReview(qualityReview, escapeHtml);
-const qualityReviewFile = '回执/P-209/prototype/v2/quality-review-v42.json';
+const qualityReviewFile = '回执/P-209/prototype/v2/quality-review-v43.json';
 
 function daysBetween(a, b) {
   return Math.round((Date.UTC(...b.split('-').map((n, i) => i === 1 ? Number(n) - 1 : Number(n))) - Date.UTC(...a.split('-').map((n, i) => i === 1 ? Number(n) - 1 : Number(n)))) / 86400000);
@@ -565,10 +565,17 @@ body.p2-modal-open{overflow:hidden}
 .p2-gaptop button.is-on{background:#8a4b16;border-color:#ffc06b;color:#fff}
 .p2-chainprog{padding:5px 14px 8px;font-size:11.5px;color:#9fc4ff;background:#0b1b30;border-bottom:1px solid #17304f}
 .p2-chainprog.is-done{color:#8fe0a4}
+.p2-chainprog.is-pending{color:#ffd58a}
+.p2-drillbtn--resume{border-color:#8a5a2a;background:#2b1d0e;color:#ffe0b0}
 .p2-today3{margin:10px 14px 4px;padding:8px;border:1px solid #6d5320;border-radius:12px;background:linear-gradient(180deg,#1d2338,#111a2c)}
 .p2-todayhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .p2-todayhead b{display:block;font-size:13px;color:#ffd98a}
 .p2-todayhead span{display:block;font-size:10.5px;color:#8fa6c8;margin-top:2px}
+.p2-todayactions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.p2-todaymodes{display:inline-flex;gap:3px;padding:2px;border:1px solid #2c4468;border-radius:5px;background:#0b1729}
+.p2-todaymodes button{appearance:none;border:0;background:transparent;color:#9fb8d9;border-radius:2px;padding:3px 8px;font:inherit;font-size:10.5px;cursor:pointer}
+.p2-todaymodes button.is-on{background:#244a76;color:#eaf4ff}
+.p2-todaysubject{font-style:normal;font-size:10px;color:#7fb0e6;border:1px solid #2a4a70;border-radius:3px;padding:1px 4px}
 .p2-todaychain{appearance:none;border:1px solid #a8621c;background:#3a220d;color:#ffe1b5;border-radius:3px;padding:4px 10px;font:inherit;font-size:11px;cursor:pointer}
 .p2-todaylist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .p2-todayitem{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid #253a5c;border-radius:3px;background:#0b1729}
@@ -632,7 +639,7 @@ const js = `
   var curLv='全部';
   var talkPool=[];
   var missingRows=rows.filter(function(r){return r.getAttribute('data-has-missing')==='1';}).length;
-  var drillOn=false, drillChain=false, gapFilter=null, chainQueue=[], chainTotal=0, chainSummary='';
+  var drillOn=false, drillChain=false, gapFilter=null, chainQueue=[], chainTotal=0, chainMode='', chainSummary='', savedChain=null, todayMode='top3';
   var emptyDefault='没有匹配的记录，换个关键词或取消筛选。';
   function stuckCount(){var n=0; rows.forEach(function(r){if(marks[r.id]==='stuck') n++;}); return n;}
   function applyMethods(){
@@ -659,7 +666,7 @@ const js = `
   lvChips.forEach(function(c){c.addEventListener('click',function(){curLv=c.getAttribute('data-lvfilter');lvChips.forEach(function(x){x.classList.toggle('is-on',x===c);});applyMethods();});});
   document.querySelectorAll('[data-audit-open]').forEach(function(b){b.addEventListener('click',function(){
     var row=document.getElementById('m-'+b.getAttribute('data-audit-open')); if(!row) return;
-    if(drillOn){drillOn=false; drillChain=false; chainQueue=[]; chainTotal=0; syncDrillUI();}
+    if(drillOn){drillOn=false; stopChain(); syncDrillUI();}
     search.value=''; onlyMiss.checked=false; window.setFilter('全部'); row.open=true;
     try{row.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
   })});
@@ -674,11 +681,20 @@ const js = `
   showTask(); applyMethods();
   var STORE_KEY='p209-lecture-progress-v1';
   var GAP_KEY='p209-lecture-gaps-v1';
+  var CHAIN_KEY='p209-lecture-chain-v1';
+  var TODAY_KEY='p209-lecture-today-mode-v1';
   var marks={}, gaps={};
   try{var rawMarks=localStorage.getItem(STORE_KEY); if(rawMarks){var parsed=JSON.parse(rawMarks); if(parsed&&typeof parsed==='object') marks=parsed;}}catch(e){}
   try{var rawGaps=localStorage.getItem(GAP_KEY); if(rawGaps){var parsedGaps=JSON.parse(rawGaps); if(parsedGaps&&typeof parsedGaps==='object') gaps=parsedGaps;}}catch(e){}
+  try{var rawToday=localStorage.getItem(TODAY_KEY); if(rawToday==='top3'||rawToday==='bySubject') todayMode=rawToday;}catch(e){}
+  try{var rawChain=localStorage.getItem(CHAIN_KEY); if(rawChain){var parsedChain=JSON.parse(rawChain); if(parsedChain&&Array.isArray(parsedChain.ids)&&parsedChain.ids.length){var stillHere=parsedChain.ids.filter(function(id){return document.getElementById(id)&&marks[id]==='stuck';}); if(stillHere.length) savedChain={ids:parsedChain.ids,total:parsedChain.total||parsedChain.ids.length,mode:parsedChain.mode||'today'}; else localStorage.removeItem(CHAIN_KEY);}}}catch(e){}
   function saveMarks(){try{localStorage.setItem(STORE_KEY,JSON.stringify(marks));}catch(e){}}
   function saveGaps(){try{localStorage.setItem(GAP_KEY,JSON.stringify(gaps));}catch(e){}}
+  function saveTodayMode(){try{localStorage.setItem(TODAY_KEY,todayMode);}catch(e){}}
+  function savedPending(){if(!savedChain) return []; return savedChain.ids.map(function(id){return document.getElementById(id);}).filter(function(r){return r&&marks[r.id]==='stuck';});}
+  function saveChainSession(){try{if(drillChain&&chainQueue.length) localStorage.setItem(CHAIN_KEY,JSON.stringify({ids:chainQueue.map(function(r){return r.id;}),total:chainTotal,mode:chainMode})); else localStorage.removeItem(CHAIN_KEY);}catch(e){}}
+  function clearSavedChain(){savedChain=null; try{localStorage.removeItem(CHAIN_KEY);}catch(e){}}
+  function stopChain(){drillChain=false; chainQueue=[]; chainTotal=0; chainMode=''; clearSavedChain();}
   function gapLabelList(g){
     var lq=(g&&g.level&&LEVEL_QUIZ[g.level])||LEVEL_QUIZ['必掌握'];
     var names=((g&&g.missing)||[]).map(function(i){var txt=lq.rubric[i]||''; return txt.split('：')[0]||txt;}).filter(Boolean);
@@ -708,40 +724,77 @@ const js = `
     else list.sort(function(a,b){return ((gaps[b.id]&&gaps[b.id].at)||0)-((gaps[a.id]&&gaps[a.id].at)||0);});
     return list;
   }
+  function sortStuckBySubject(){
+    var sorted=sortStuck('today'); var seen={}, picks=[];
+    sorted.forEach(function(r){var s=r.getAttribute('data-msubject')||'未分科'; if(!seen[s]){seen[s]=1; picks.push(r);}});
+    return picks.slice(0,3);
+  }
   function renderToday3(stuck){
     var el=document.getElementById('p2-today3'); if(!el) return;
     if(!stuck.length){el.innerHTML=''; el.hidden=true; return;}
     el.hidden=false;
-    var top=sortStuck('today').slice(0,3);
-    var html='<div class="p2-todayhead"><div><b>今日先清 '+top.length+' 条</b><span>排序：必掌握优先 → 缺口多优先 → 最近卡住优先</span></div><button type="button" class="p2-todaychain" id="p2-today-chain">按序连讲这 '+top.length+' 条</button></div><ol class="p2-todaylist">';
+    var bySubject=todayMode==='bySubject';
+    var top=bySubject?sortStuckBySubject():sortStuck('today').slice(0,3);
+    var title=bySubject?'今日按科先清 '+top.length+' 科':'今日先清 '+top.length+' 条';
+    var subtitle=bySubject?'每科先清 1 条，再按：必掌握优先 → 缺口多优先 → 最近卡住优先':'排序：必掌握优先 → 缺口多优先 → 最近卡住优先';
+    var chainLabel=bySubject?'按科连讲这 '+top.length+' 条':'按序连讲这 '+top.length+' 条';
+    var modes='<div class="p2-todaymodes"><button type="button" data-today-mode="top3" class="'+(bySubject?'':'is-on')+'">全局 Top3</button><button type="button" data-today-mode="bySubject" class="'+(bySubject?'is-on':'')+'">按科各 1 条</button></div>';
+    var html='<div class="p2-todayhead"><div><b>'+title+'</b><span>'+subtitle+'</span></div><div class="p2-todayactions">'+modes+'<button type="button" class="p2-todaychain" id="p2-today-chain">'+chainLabel+'</button></div></div><ol class="p2-todaylist">';
     top.forEach(function(r,i){
       var nm=r.querySelector('.p2-mname'); var title=nm?nm.textContent:r.id;
-      var lv=r.getAttribute('data-level'); var names=rowGapNames(r);
-      html+='<li class="p2-todayitem"><span class="p2-todayrank">'+(i+1)+'</span><div class="p2-todayinfo"><b>'+escHtml(title)+'</b><span class="p2-lvbadge p2-lvbadge--'+(LV_CLS[lv]||'know')+'">'+escHtml(lv)+'</span><em>卡在：'+escHtml(names.join(' / '))+'</em></div><button type="button" class="p2-todayopen" data-today-open="'+r.id+'">先清</button></li>';
+      var lv=r.getAttribute('data-level'); var names=rowGapNames(r); var subj=r.getAttribute('data-msubject')||'';
+      html+='<li class="p2-todayitem"><span class="p2-todayrank">'+(i+1)+'</span><div class="p2-todayinfo"><span class="p2-todaysubject">'+escHtml(subj)+'</span><b>'+escHtml(title)+'</b><span class="p2-lvbadge p2-lvbadge--'+(LV_CLS[lv]||'know')+'">'+escHtml(lv)+'</span><em>卡在：'+escHtml(names.join(' / '))+'</em></div><button type="button" class="p2-todayopen" data-today-open="'+r.id+'">先清</button></li>';
     });
     html+='</ol>';
     el.innerHTML=html;
   }
   function beginChain(mode,limit){
-    var list=sortStuck(mode); if(limit) list=list.slice(0,limit);
-    if(!list.length){setDrillMsg(mode==='today'?'今日清单已清空。':'还没有卡点：先开讲一条并标记「还卡住」。'); return;}
-    drillChain=true; chainQueue=list; chainTotal=list.length; chainSummary='';
-    syncDrillUI(); showTalk(list[0]); setTalkTab('quiz');
+    var list;
+    if(mode==='bySubject') list=sortStuckBySubject();
+    else {list=sortStuck(mode); if(limit) list=list.slice(0,limit);}
+    if(!list.length){setDrillMsg((mode==='today'||mode==='bySubject')?'今日清单已清空。':'还没有卡点：先开讲一条并标记「还卡住」。'); return;}
+    drillChain=true; chainQueue=list; chainTotal=list.length; chainMode=mode; chainSummary=''; savedChain=null;
+    saveChainSession(); syncDrillUI(); showTalk(list[0]); setTalkTab('quiz');
+  }
+  function resumeChain(){
+    var list,total,mode;
+    if(drillChain){list=chainQueue.filter(function(r){return marks[r.id]==='stuck';}); total=chainTotal; mode=chainMode;}
+    else if(savedChain){list=savedPending(); total=savedChain.total; mode=savedChain.mode||'today';}
+    else return;
+    if(!list.length){
+      if(total){chainSummary='上次连讲完成：'+total+' / '+total+' 条卡点已清';}
+      stopChain(); updateGapsUI();
+      return;
+    }
+    drillChain=true; chainQueue=list; chainTotal=total; chainMode=mode; savedChain=null;
+    saveChainSession(); syncDrillUI(); showTalk(list[0]); setTalkTab('quiz');
   }
   function syncDrillUI(){
     var n=stuckCount();
     var sb=document.getElementById('p2-drill-start'); if(sb){sb.textContent=drillOn?'退出卡点训练':'只练卡点 '+n+' 条'; sb.classList.toggle('is-on',drillOn); sb.setAttribute('aria-pressed',drillOn?'true':'false'); sb.disabled=!drillOn&&n===0;}
     var cb=document.getElementById('p2-drill-chain'); if(cb) cb.disabled=n===0;
     var di=document.getElementById('p2-drillinfo'); if(di) di.textContent=n===0?'卡点训练：暂无卡点，先标记「还卡住」':(drillOn?'卡点训练中：当前只看还卡住的 '+n+' 条 · 点「重讲」逐条过':'卡点训练：'+n+' 条待练，可只练卡点或直接连讲');
+    var activeRem=drillChain?chainQueue.filter(function(r){return marks[r.id]==='stuck';}).length:0;
+    var svRem=savedChain?savedPending().length:0;
     var cp=document.getElementById('p2-chainprog');
     if(cp){
+      cp.classList.remove('is-done','is-pending');
       if(drillChain){
-        var rem=chainQueue.filter(function(r){return marks[r.id]==='stuck';}).length;
-        var done=Math.max(0,chainTotal-rem);
-        cp.textContent='连讲进度：已清 '+done+' / '+chainTotal+' 条 · 还剩 '+rem+' 条'+(rem===0?' · 点「下一条」收尾':'');
-        cp.classList.toggle('is-done',rem===0);
+        var done=Math.max(0,chainTotal-activeRem);
+        cp.textContent='连讲进度：已清 '+done+' / '+chainTotal+' 条 · 还剩 '+activeRem+' 条'+(activeRem===0?' · 点「下一条」收尾':'');
+        cp.classList.toggle('is-done',activeRem===0);
+      } else if(savedChain&&svRem>0){
+        var sd=Math.max(0,savedChain.total-svRem);
+        cp.textContent='上次连讲未完成：已清 '+sd+' / '+savedChain.total+' 条 · 还剩 '+svRem+' 条，可点「继续上次连讲」';
+        cp.classList.add('is-pending');
       } else if(chainSummary){cp.textContent=chainSummary; cp.classList.add('is-done');}
-      else {cp.textContent=n?('连讲进度：待清 '+n+' 条，可点「按序连讲」或「卡点连讲」'):'连讲进度：暂无卡点'; cp.classList.remove('is-done');}
+      else {cp.textContent=n?('连讲进度：待清 '+n+' 条，可点「按序连讲」或「卡点连讲」'):'连讲进度：暂无卡点';}
+    }
+    var rb=document.getElementById('p2-chain-resume');
+    if(rb){
+      if(drillChain){rb.hidden=false; rb.disabled=false; rb.textContent=activeRem===0?'收尾上次连讲（已清完）':'继续连讲（剩 '+activeRem+' 条）';}
+      else if(savedChain&&svRem>0){rb.hidden=false; rb.disabled=false; rb.textContent='继续上次连讲（剩 '+svRem+' 条）';}
+      else {rb.hidden=true; rb.disabled=true; rb.textContent='继续连讲';}
     }
   }
   function updateGapsUI(){
@@ -794,16 +847,18 @@ const js = `
   if(gapListEl) gapListEl.addEventListener('click',function(ev){
     var b=ev.target.closest('[data-gap-open]'); if(!b) return;
     var r=document.getElementById(b.getAttribute('data-gap-open')); if(!r) return;
-    drillChain=false; chainSummary=''; chainQueue=[]; chainTotal=0; syncDrillUI(); showTalk(r); setTalkTab('quiz');
+    chainSummary=''; stopChain(); syncDrillUI(); showTalk(r); setTalkTab('quiz');
   });
   var todayEl=document.getElementById('p2-today3');
   if(todayEl) todayEl.addEventListener('click',function(ev){
+    var mb=ev.target.closest('[data-today-mode]');
+    if(mb){todayMode=mb.getAttribute('data-today-mode')==='bySubject'?'bySubject':'top3'; saveTodayMode(); updateGapsUI(); return;}
     var b=ev.target.closest('[data-today-open]');
     if(b){
       var r=document.getElementById(b.getAttribute('data-today-open')); if(!r) return;
-      drillChain=false; chainSummary=''; chainQueue=[]; chainTotal=0; syncDrillUI(); showTalk(r); setTalkTab('quiz'); return;
+      chainSummary=''; stopChain(); syncDrillUI(); showTalk(r); setTalkTab('quiz'); return;
     }
-    if(ev.target.closest('#p2-today-chain')) beginChain('today',3);
+    if(ev.target.closest('#p2-today-chain')) beginChain(todayMode==='bySubject'?'bySubject':'today',3);
   });
   var gapTopEl=document.getElementById('p2-gaptop');
   if(gapTopEl) gapTopEl.addEventListener('click',function(ev){
@@ -815,12 +870,14 @@ const js = `
   var drillStartEl=document.getElementById('p2-drill-start');
   if(drillStartEl) drillStartEl.addEventListener('click',function(){
     if(!drillOn&&stuckCount()===0){setDrillMsg('还没有卡点：先开讲一条，在「我先讲」里点「还卡住，再看一遍」。'); return;}
-    drillOn=!drillOn; if(!drillOn){drillChain=false; chainQueue=[]; chainTotal=0; chainSummary='';}
+    drillOn=!drillOn; if(!drillOn){stopChain(); chainSummary='';}
     if(drillOn){search.value=''; onlyMiss.checked=false; window.setFilter('全部');}
     updateGapsUI();
   });
   var drillChainEl=document.getElementById('p2-drill-chain');
   if(drillChainEl) drillChainEl.addEventListener('click',function(){beginChain('recent',0);});
+  var chainResumeEl=document.getElementById('p2-chain-resume');
+  if(chainResumeEl) chainResumeEl.addEventListener('click',function(){resumeChain();});
   function setDrillMsg(t){var di=document.getElementById('p2-drillinfo'); if(di) di.textContent=t;}
   function updateProgress(){
     var ok=countMarks('ok'), stuck=countMarks('stuck');
@@ -899,7 +956,7 @@ const js = `
   function nextTalk(){
     if(drillChain){
       var list=chainQueue.filter(function(r){return marks[r.id]==='stuck';});
-      if(!list.length){var tot=chainTotal; drillChain=false; chainSummary='上次连讲完成：'+tot+' / '+tot+' 条卡点已清'; chainQueue=[]; chainTotal=0; updateGapsUI(); setTalkMsg('卡点已清空，退出卡点连讲。'); return;}
+      if(!list.length){var tot=chainTotal; chainSummary='上次连讲完成：'+tot+' / '+tot+' 条卡点已清'; stopChain(); updateGapsUI(); setTalkMsg('卡点已清空，退出卡点连讲。'); return;}
       var idx=list.indexOf(talkCur); var nxt=list[(idx+1)%list.length];
       showTalk(nxt); setTalkTab('quiz'); return;
     }
@@ -977,11 +1034,11 @@ const js = `
   });
   document.getElementById('p2-progress-reset').addEventListener('click',function(){
     if(!window.confirm('清空 825 条自测记录与卡点记录？')) return;
-    marks={}; gaps={}; drillOn=false; drillChain=false; gapFilter=null; chainQueue=[]; chainTotal=0; chainSummary=''; saveMarks(); saveGaps(); updateProgress();
+    marks={}; gaps={}; drillOn=false; gapFilter=null; chainSummary=''; stopChain(); saveTodayMode(); saveMarks(); saveGaps(); updateProgress();
   });
   function runSelftest(){
     function dfsText(id){var el=document.getElementById(id); return el?el.textContent:'';}
-    var old=JSON.stringify(marks), oldGaps=JSON.stringify(gaps); var ok=true; var dbg='start'; var target=document.getElementById('m-P206-EXAM-0267')||rows[0];
+    var old=JSON.stringify(marks), oldGaps=JSON.stringify(gaps), oldChain=localStorage.getItem(CHAIN_KEY), oldToday=localStorage.getItem(TODAY_KEY); var ok=true; var dbg='start'; var target=document.getElementById('m-P206-EXAM-0267')||rows[0];
     try{
       dbg='a1'; showTalk(target);
       dbg='a2'; ok=ok && !modal.hidden && document.querySelectorAll('#p2-talk-script p').length===7 && !!document.querySelector('#p2-talk-script .p2-elecoord');
@@ -1065,28 +1122,55 @@ const js = `
           var tBtns=tEl?[].slice.call(tEl.querySelectorAll('[data-today-open]')):[];
           ok=ok && !tEl.hidden && tBtns.length===2 && tBtns[0].getAttribute('data-today-open')===bestRow.id && tBtns[1].getAttribute('data-today-open')===midRow.id && tEl.textContent.indexOf('今日先清 2 条')!==-1 && dfsText('p2-chainprog').indexOf('待清 2 条')!==-1;
           if(!ok) throw new Error('at today-render');
+          dbg='today-subject-mode'; var byBtn=tEl.querySelector('[data-today-mode="bySubject"]'); if(!byBtn) throw new Error('no bySubject'); byBtn.click();
+          var tBtns2=[].slice.call(tEl.querySelectorAll('[data-today-open]'));
+          ok=ok && todayMode==='bySubject' && localStorage.getItem(TODAY_KEY)==='bySubject' && tEl.textContent.indexOf('今日按科先清 2 科')!==-1 && tBtns2.length===2 && tEl.textContent.indexOf('按科连讲这 2 条')!==-1 && tEl.textContent.indexOf('数学')!==-1 && tEl.textContent.indexOf('物理')!==-1 && !!tEl.querySelector('[data-today-mode="bySubject"].is-on');
+          if(!ok) throw new Error('at today-subject-mode');
+          var topBtn=tEl.querySelector('[data-today-mode="top3"]'); topBtn.click();
+          ok=ok && todayMode==='top3' && tEl.textContent.indexOf('今日先清 2 条')!==-1;
+          if(!ok) throw new Error('at today-subject-back');
           dbg='today-chain'; var tc=document.getElementById('p2-today-chain'); if(!tc) throw new Error('no today-chain'); tc.click();
-          dbg='today-chain-check'; ok=ok && drillChain && talkCur===bestRow && !document.getElementById('p2-talk-quiz').hidden && dfsText('p2-chainprog').indexOf('已清 0 / 2 条 · 还剩 2 条')!==-1;
+          dbg='today-chain-check'; ok=ok && drillChain && talkCur===bestRow && !document.getElementById('p2-talk-quiz').hidden && dfsText('p2-chainprog').indexOf('已清 0 / 2 条 · 还剩 2 条')!==-1 && !!localStorage.getItem(CHAIN_KEY);
           if(!ok) throw new Error('at today-chain-check');
           dbg='today-clear1'; var b1=document.querySelectorAll('#p2-rubric-items [data-rubric-item]'); b1[0].click(); b1[1].click(); b1[2].click(); document.getElementById('p2-mark-ok').click();
           ok=ok && marks[bestRow.id]==='ok' && dfsText('p2-chainprog').indexOf('已清 1 / 2 条 · 还剩 1 条')!==-1;
           if(!ok) throw new Error('at today-clear1');
-          dbg='today-next'; nextTalk(); ok=ok && talkCur===midRow && !document.getElementById('p2-talk-quiz').hidden;
-          if(!ok) throw new Error('at today-next');
+          dbg='today-reload';
+          var pc=JSON.parse(localStorage.getItem(CHAIN_KEY)||'null');
+          ok=ok && pc && pc.ids.length===2 && pc.total===2 && pc.mode==='today';
+          if(!ok) throw new Error('at today-reload-raw');
+          drillChain=false; chainQueue=[]; chainTotal=0; chainMode=''; savedChain=pc?{ids:pc.ids,total:pc.total,mode:pc.mode}:null;
+          closeTalk(); updateGapsUI();
+          var rb=document.getElementById('p2-chain-resume');
+          ok=ok && savedChain && !!rb && !rb.hidden && !rb.disabled && rb.textContent.indexOf('继续上次连讲（剩 1 条）')!==-1 && dfsText('p2-chainprog').indexOf('上次连讲未完成：已清 1 / 2 条 · 还剩 1 条')!==-1 && tEl.textContent.indexOf('今日先清 1 条')!==-1;
+          if(!ok) throw new Error('at today-resume-ui');
+          dbg='today-resume-open'; rb.click();
+          ok=ok && drillChain && !modal.hidden && talkCur===midRow && !document.getElementById('p2-talk-quiz').hidden && dfsText('p2-chainprog').indexOf('已清 1 / 2 条 · 还剩 1 条')!==-1 && !document.getElementById('p2-rubric-last').hidden && document.getElementById('p2-rubric-last').textContent.indexOf('上次卡在：')!==-1;
+          if(!ok) throw new Error('at today-resume-open');
           dbg='today-clear2'; var b2=document.querySelectorAll('#p2-rubric-items [data-rubric-item]'); b2[0].click(); b2[1].click(); b2[2].click(); document.getElementById('p2-mark-ok').click();
           ok=ok && marks[midRow.id]==='ok' && dfsText('p2-chainprog').indexOf('已清 2 / 2 条 · 还剩 0 条')!==-1;
           if(!ok) throw new Error('at today-clear2');
-          dbg='today-finish'; nextTalk(); ok=ok && !drillChain && dfsText('p2-chainprog').indexOf('上次连讲完成：2 / 2 条卡点已清')!==-1 && tEl.hidden;
+          dbg='today-finish'; closeTalk(); updateGapsUI(); rb=document.getElementById('p2-chain-resume');
+          ok=ok && !!rb && !rb.hidden && !rb.disabled && rb.textContent.indexOf('收尾上次连讲（已清完）')!==-1;
+          if(!ok) throw new Error('at today-finish-btn');
+          rb.click();
+          ok=ok && !drillChain && !savedChain && dfsText('p2-chainprog').indexOf('上次连讲完成：2 / 2 条卡点已清')!==-1 && tEl.hidden && !localStorage.getItem(CHAIN_KEY);
           if(!ok) throw new Error('at today-finish');
-          dbg='today-close'; closeTalk();
         } else {ok=false; dbg='no-today';}
       }
     }catch(e){ok=false; dbg='err:'+e.message;}
     document.documentElement.setAttribute('data-selftest-step',dbg);
     drillOn=false; drillChain=false; gapFilter=null; chainQueue=[]; chainTotal=0; chainSummary='';
+    drillOn=false; gapFilter=null; chainSummary=''; stopChain();
     if(modal){modal.hidden=true; document.body.classList.remove('p2-modal-open');}
-    try{ if(old==='{}'){localStorage.removeItem(STORE_KEY);marks={};} else {localStorage.setItem(STORE_KEY,old);marks=JSON.parse(old);} }catch(e){}
-    try{ if(oldGaps==='{}'){localStorage.removeItem(GAP_KEY);gaps={};} else {localStorage.setItem(GAP_KEY,oldGaps);gaps=JSON.parse(oldGaps);} }catch(e){}
+    try{
+      if(old==='{}'){localStorage.removeItem(STORE_KEY);marks={};} else {localStorage.setItem(STORE_KEY,old);marks=JSON.parse(old);}
+      if(oldGaps==='{}'){localStorage.removeItem(GAP_KEY);gaps={};} else {localStorage.setItem(GAP_KEY,oldGaps);gaps=JSON.parse(oldGaps);}
+      todayMode=(oldToday==='bySubject'||oldToday==='top3')?oldToday:'top3';
+      if(oldToday===null) localStorage.removeItem(TODAY_KEY); else localStorage.setItem(TODAY_KEY,oldToday);
+      if(oldChain===null) localStorage.removeItem(CHAIN_KEY); else localStorage.setItem(CHAIN_KEY,oldChain);
+    }catch(e){}
+    savedChain=null;
     updateProgress();
     document.documentElement.setAttribute('data-selftest',ok?'ok':'fail');
   }
@@ -1117,8 +1201,8 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>P-209 应试板块 · 六科作战台（考法 825 直击本质 v4.2）</title>
-<meta name="p209-version" content="p209-exam-fusion/v4.2">
+<title>P-209 应试板块 · 六科作战台（考法 825 直击本质 v4.3）</title>
+<meta name="p209-version" content="p209-exam-fusion/v4.3">
 <style>${e04Css}</style>
 <style>${cssPage}</style>
 </head>
@@ -1126,9 +1210,9 @@ const html = `<!doctype html>
 <div class="p2-top"><div class="p2-wrap">
   <header class="p2-head">
     <div>
-      <p class="p2-eyebrow">P-209 应试板块 · 第二十棒「今日先清」v4.2 · 离线单文件</p>
+      <p class="p2-eyebrow">P-209 应试板块 · 第二十一棒「连讲续接」v4.3 · 离线单文件</p>
       <h1 class="p2-title">应试 · 六科作战台 <span style="font-size:15px;font-weight:500;color:#5ad1e6;vertical-align:middle">考法 825 · 条条讲透 · 开口能讲</span></h1>
-      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「直击本质 v4.2」：原卡本义 825 条（逐字取 original.value 完整边界原句，含分号并列的多重边界整句）→ 名师本质句 825 条（全库 825/825 全覆盖；七科整科覆盖：语文 46/46、数学 76/76、英语 68/68、物理 363/363（必掌握 255/255）、化学 15/15、生物 251/251（必掌握 169/169）、未分科 6/6；编者据原卡提炼）→ 质量体检 825/825（去重 825、引号括号全配平、占位 0、33–129 字、中位 62 字、均值 64.9 字）→ 质量审校 124 条逐条通过（超 100 字长句 19 + 措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20：物理数值/公式 10 + 生物定义/过程 10 + 第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10 + 第四批扩面 20：物理电磁学公式/概念 10 + 数学公式/定理/定义 10 + 第五批扩面 20：生物概念/结构 10 + 语文阅读方法 10；0 缺陷）→ 按层级学：必掌握 572 / 掌握 149 / 了解 104 可一键筛选，每张卡写明「层级怎么用」→ 知识坐标 825（在哪儿 / 承上 / 启下 / 边界 / 层级）→ 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问 → 口述稿 825 条六段（收束段按层级讲清「这一条要学到什么程度」）/ 我先讲自测（按层级给 3 条达标线 + 3 条勾选 rubric，三条全勾才能点「我讲清楚了」；分层进度按 572/149/104 计数；「还卡住」把卡点细到具体 rubric 条目，写入本机「我的自测卡点」错因训练台：按 Top 卡点筛选、只练卡点、卡点连讲，重讲时显示上次卡在哪几条，并按「必掌握优先 → 缺口多优先 → 最近卡住优先」生成「今日先清 3 条」+ 连讲进度）；23 条字段编校 + 2 条引号修 + 4 条截断名修；不编题、不补写、不冒充应用已合入</p>
+      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「直击本质 v4.3」：原卡本义 825 条（逐字取 original.value 完整边界原句，含分号并列的多重边界整句）→ 名师本质句 825 条（全库 825/825 全覆盖；七科整科覆盖：语文 46/46、数学 76/76、英语 68/68、物理 363/363（必掌握 255/255）、化学 15/15、生物 251/251（必掌握 169/169）、未分科 6/6；编者据原卡提炼）→ 质量体检 825/825（去重 825、引号括号全配平、占位 0、33–129 字、中位 62 字、均值 64.9 字）→ 质量审校 144 条逐条通过（超 100 字长句 19 + 措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20：物理数值/公式 10 + 生物定义/过程 10 + 第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10 + 第四批扩面 20：物理电磁学公式/概念 10 + 数学公式/定理/定义 10 + 第五批扩面 20：生物概念/结构 10 + 语文阅读方法 10 + 第六批扩面 20：物理力学概念/规律 10 + 英语阅读方法/语篇 10；0 缺陷）→ 按层级学：必掌握 572 / 掌握 149 / 了解 104 可一键筛选，每张卡写明「层级怎么用」→ 知识坐标 825（在哪儿 / 承上 / 启下 / 边界 / 层级）→ 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问 → 口述稿 825 条六段（收束段按层级讲清「这一条要学到什么程度」）/ 我先讲自测（按层级给 3 条达标线 + 3 条勾选 rubric，三条全勾才能点「我讲清楚了」；分层进度按 572/149/104 计数；「还卡住」把卡点细到具体 rubric 条目，写入本机「我的自测卡点」错因训练台：按 Top 卡点筛选、只练卡点、卡点连讲、今日先清 3 条支持「全局 Top3 / 按科各 1 条」两种模式，连讲进度跨刷新续接，重讲时显示上次卡在哪几条）；23 条字段编校 + 2 条引号修 + 4 条截断名修；不编题、不补写、不冒充应用已合入</p>
     </div>
     <div class="p2-src">阶段包 <code>回执/P-208/stage-pack.example.v0.json</code><br>今日计划 <code>回执/P-201/todayPlan.example.json</code><br>考法方法 <code>content/knowledge/exam-structured/</code></div>
   </header>
@@ -1168,7 +1252,7 @@ const html = `<!doctype html>
     ${ninePanels}
   </section>
   <section class="p2-section" id="p2-sec-methods">
-    <div class="p2-sec-head"><div><h2>考法方法库 · 825 条 · 老师开讲</h2><p>三条路任选：① 在下方「老师即刻开讲」输入任意知识点；② 展开任一行看讲透卡＋口述稿；③ 点「开讲」后切「我先讲」抽认自测。每行下方仍保留 P-206 E04 六字段原卡依据。</p></div><span class="p2-tag">825/825 全库覆盖 · 质量体检 825/825 · 审校 124 条 0 缺陷 · 按层级：必掌握 572 / 掌握 149 / 了解 104 · 错因训练可存</span></div>
+    <div class="p2-sec-head"><div><h2>考法方法库 · 825 条 · 老师开讲</h2><p>三条路任选：① 在下方「老师即刻开讲」输入任意知识点；② 展开任一行看讲透卡＋口述稿；③ 点「开讲」后切「我先讲」抽认自测。每行下方仍保留 P-206 E04 六字段原卡依据。</p></div><span class="p2-tag">825/825 全库覆盖 · 质量体检 825/825 · 审校 144 条 0 缺陷 · 按层级：必掌握 572 / 掌握 149 / 了解 104 · 错因训练可存</span></div>
     ${coverageHtml}
     ${qualityReviewHtml}
     <div class="p2-talkbar" id="p2-talkbar">
@@ -1178,7 +1262,7 @@ const html = `<!doctype html>
     </div>
     <details class="p2-selfcheck" id="p2-selfcheck">
       <summary><b>我的自测卡点</b><span id="p2-gapstat" class="p2-gapstat">暂无卡点记录</span></summary>
-      <div class="p2-drillbar"><button type="button" class="p2-drillbtn" id="p2-drill-start" aria-pressed="false">只练卡点 0 条</button><button type="button" class="p2-drillbtn" id="p2-drill-chain">卡点连讲</button><span class="p2-drillinfo" id="p2-drillinfo">卡点训练：先标记「还卡住」</span><span class="p2-gaptop" id="p2-gaptop"></span></div>
+      <div class="p2-drillbar"><button type="button" class="p2-drillbtn" id="p2-drill-start" aria-pressed="false">只练卡点 0 条</button><button type="button" class="p2-drillbtn" id="p2-drill-chain">卡点连讲</button><button type="button" class="p2-drillbtn p2-drillbtn--resume" id="p2-chain-resume" hidden>继续连讲</button><span class="p2-drillinfo" id="p2-drillinfo">卡点训练：先标记「还卡住」</span><span class="p2-gaptop" id="p2-gaptop"></span></div>
       <div class="p2-chainprog" id="p2-chainprog">连讲进度：暂无卡点</div>
       <div class="p2-today3" id="p2-today3" hidden></div>
       <div class="p2-gaplist" id="p2-gaplist"><p class="p2-gapempty">先讲一条并标记「还卡住」，这里会记下卡在第几条 rubric，并可从卡点直接重讲。</p></div>
@@ -1193,7 +1277,7 @@ const html = `<!doctype html>
   </section>
   <footer class="p2-foot">
     <div>数据来源：<code>回执/P-209/六科九面样板数据-v0.1.json</code>（六科 54 面，有据 ${six.summary.filledFaces} / 缺口 ${six.summary.gapFaces}）· <code>回执/P-208/stage-pack.example.v0.json</code> · <code>回执/P-201/todayPlan.example.json</code> · <code>content/knowledge/exam-structured/</code>（825 条，P-206 正式首棒）。</div>
-    <div>边界：本页是 P-209 第二十棒「今日先清」v4.2 离线样板（原卡本义 825 条逐字取原卡 original.value 完整边界原句（540 条含分号的多重边界已整句还原，原 v3.3 截到分号前）；名师本质句 825 条为编者据原卡定位提炼，不冒充原文，全库 825/825 全覆盖（其中必掌握层 572/572 全覆盖），质量体检 825/825 全检：去重 825、引号括号全配平、无占位、长度 ${qualityStats.minLen}–${qualityStats.maxLen} 字（中位 ${qualityStats.medianLen} 字）；人工事实审校 124 条（超 100 字长句 19 + v3.6 新增措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20 + 第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10 + 第四批扩面 20：物理电磁学公式/概念 10 + 数学公式/定理/定义 10 + 第五批扩面 20：生物概念/结构 10 + 语文阅读方法 10）逐条通过、0 缺陷，其余 701 条为结构全检、未逐条专家复审；按层级学：必掌握 572 / 掌握 149 / 了解 104，可一键筛选，原卡层级为 必掌握/掌握/了解 三档；口述稿 825 条收束段按层级补「学到什么程度」，自测弹层按层级生成 3 条达标线 + 3 条 rubric，三条全勾才可标记已讲出，并带分层进度；标记「还卡住」会记录未勾的 rubric 条目，显示在「我的自测卡点」错因训练台，支持按 Top 卡点筛选、只练卡点、卡点连讲、今日先清 3 条（必掌握优先 → 缺口多优先 → 最近卡住优先）与连讲进度，重讲时显示上次卡在哪几条；知识坐标 825 条逐字取原卡 original.value；21 条误切/丢项 + 2 条引号不配 + 4 条截断名在展示层编校修并逐项核源（共 29 条记录，其中 4 条截断名另计），P-206/P-402 源文件未改待回填），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录与卡点只存本机浏览器，不上传。</div>
+    <div>边界：本页是 P-209 第二十一棒「连讲续接」v4.3 离线样板（原卡本义 825 条逐字取原卡 original.value 完整边界原句（540 条含分号的多重边界已整句还原，原 v3.3 截到分号前）；名师本质句 825 条为编者据原卡定位提炼，不冒充原文，全库 825/825 全覆盖（其中必掌握层 572/572 全覆盖），质量体检 825/825 全检：去重 825、引号括号全配平、无占位、长度 ${qualityStats.minLen}–${qualityStats.maxLen} 字（中位 ${qualityStats.medianLen} 字）；人工事实审校 144 条（超 100 字长句 19 + v3.6 新增措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20 + 第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10 + 第四批扩面 20：物理电磁学公式/概念 10 + 数学公式/定理/定义 10 + 第五批扩面 20：生物概念/结构 10 + 语文阅读方法 10 + 第六批扩面 20：物理力学概念/规律 10 + 英语阅读方法/语篇 10）逐条通过、0 缺陷，其余 681 条为结构全检、未逐条专家复审；按层级学：必掌握 572 / 掌握 149 / 了解 104，可一键筛选，原卡层级为 必掌握/掌握/了解 三档；口述稿 825 条收束段按层级补「学到什么程度」，自测弹层按层级生成 3 条达标线 + 3 条 rubric，三条全勾才可标记已讲出，并带分层进度；标记「还卡住」会记录未勾的 rubric 条目，显示在「我的自测卡点」错因训练台，支持按 Top 卡点筛选、只练卡点、卡点连讲、今日先清 3 条（全局 Top3 / 按科各 1 条两种模式，必掌握优先 → 缺口多优先 → 最近卡住优先）、连讲进度与跨刷新续接，重讲时显示上次卡在哪几条；知识坐标 825 条逐字取原卡 original.value；21 条误切/丢项 + 2 条引号不配 + 4 条截断名在展示层编校修并逐项核源（共 29 条记录，其中 4 条截断名另计），P-206/P-402 源文件未改待回填），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录与卡点只存本机浏览器，不上传。</div>
   </footer>
 </main>
 <div class="p2-modal" id="p2-modal" hidden>
@@ -1237,11 +1321,11 @@ const html = `<!doctype html>
 
 const out = path.join(HERE, 'index.html');
 fs.writeFileSync(out, html, 'utf8');
-fs.writeFileSync(path.join(HERE, 'quality-review-v42.json'), JSON.stringify(qualityReview, null, 2) + '\n', 'utf8');
+fs.writeFileSync(path.join(HERE, 'quality-review-v43.json'), JSON.stringify(qualityReview, null, 2) + '\n', 'utf8');
 const sha = crypto.createHash('sha256').update(html).digest('hex');
 const report = {
   generatedAt: '2026-12-29',
-  schema: 'p209-exam-fusion/v4.2',
+  schema: 'p209-exam-fusion/v4.3',
   file: '回执/P-209/prototype/v2/index.html',
   bytes: Buffer.byteLength(html),
   sha256: sha,
@@ -1258,7 +1342,7 @@ const report = {
   }
 };
 fs.writeFileSync(path.join(HERE, 'report.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
-console.log(`P-209 v4.2 preview written: bytes=${report.bytes} sha256=${sha} daysLeft=${daysLeft} methods=${records.length} missingRows=${missingRows} essence=${JSON.stringify(essenceStats)} lecture=${JSON.stringify(lectureStats)} curation=${JSON.stringify(curationStats)} coverage=${JSON.stringify(coverageStats)} quality=${JSON.stringify(qualityStats)} review=${JSON.stringify(qualityReview.summary)}`);
+console.log(`P-209 v4.3 preview written: bytes=${report.bytes} sha256=${sha} daysLeft=${daysLeft} methods=${records.length} missingRows=${missingRows} essence=${JSON.stringify(essenceStats)} lecture=${JSON.stringify(lectureStats)} curation=${JSON.stringify(curationStats)} coverage=${JSON.stringify(coverageStats)} quality=${JSON.stringify(qualityStats)} review=${JSON.stringify(qualityReview.summary)}`);
 const checks = {
   subjects6: (html.match(/class="p2-subject"/g) || []).length === 6,
   methodRows825: (html.match(/<details class="p2-mrow"/g) || []).length === 825,
@@ -1276,12 +1360,12 @@ const checks = {
   quality825: qualityStats.total === 825 && qualityStats.withCore === 825 && qualityStats.unique === 825 && qualityStats.duplicates === 0 && qualityStats.empty === 0 && qualityStats.placeholders === 0 && qualityStats.badEnd === 0 && qualityStats.unbalanced === 0 && qualityStats.minLen === 33 && qualityStats.maxLen === 129 && qualityStats.medianLen === 62 && html.includes('id="p2-qualbar"') && html.includes('data-qual-unique="825"') && html.includes('data-qual-placeholder="0"') && html.includes('data-qual-unbalanced="0"'),
   levelFilter825: coverageStats.byLevel['必掌握']?.total === 572 && coverageStats.byLevel['掌握']?.total === 149 && coverageStats.byLevel['了解']?.total === 104 && (html.match(/data-level="必掌握"/g) || []).length === 572 && (html.match(/data-level="掌握"/g) || []).length === 149 && (html.match(/data-level="了解"/g) || []).length === 104 && (html.match(/class="p2-lvchip( is-on)?"/g) || []).length === 4 && (html.match(/data-level-hint="/g) || []).length === 825,
   levelClosing825: lectureStats.withLevelClosing === 825 && lectureStats.closingByLevel['必掌握'] === 572 && lectureStats.closingByLevel['掌握'] === 149 && lectureStats.closingByLevel['了解'] === 104 && (html.match(/这一条在必掌握层：/g) || []).length === 572 && (html.match(/这一条在掌握层：/g) || []).length === 149 && (html.match(/这一条在了解层：/g) || []).length === 104,
-  qualityReview124: qualityReview.summary.priorityChecked === 34 && qualityReview.summary.long === 19 && qualityReview.summary.wordingVariant === 15 && qualityReview.summary.spotChecked === 10 && qualityReview.summary.secondBatch === 20 && qualityReview.summary.thirdBatch === 20 && qualityReview.summary.fourthBatch === 20 && qualityReview.summary.fifthBatch === 20 && qualityReview.summary.factChecked === 124 && qualityReview.summary.structuralOnly === 701 && qualityReview.summary.defects === 0 && qualityReview.schema === 'p209-quality-review/v5' && qualityReview.records.length === 825 && qualityReview.records.filter((x) => x.factReview === 'priority-checked').length === 34 && qualityReview.records.filter((x) => x.factReview === 'spot-checked').length === 10 && qualityReview.records.filter((x) => x.factReview === 'second-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'third-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'fourth-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'fifth-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'structural-only').length === 701 && (html.match(/data-audit-item="1"/g) || []).length === 124 && (html.match(/data-audit-kind="long"/g) || []).length === 19 && (html.match(/data-audit-kind="variant"/g) || []).length === 15 && (html.match(/data-audit-kind="spot"/g) || []).length === 10 && (html.match(/data-audit-kind="batch2"/g) || []).length === 20 && (html.match(/data-audit-kind="batch3"/g) || []).length === 20 && (html.match(/data-audit-kind="batch4"/g) || []).length === 20 && (html.match(/data-audit-kind="batch5"/g) || []).length === 20 && html.includes('id="p2-audit"') && html.includes('data-audit-fact="124"') && html.includes('data-audit-batch2="20"') && html.includes('data-audit-batch3="20"') && html.includes('data-audit-batch4="20"') && html.includes('data-audit-batch5="20"') && html.includes('data-audit-defects="0"') && html.includes('data-audit-open="P206-EXAM-0613"') && html.includes('人工事实审校 <strong>124</strong> 条') && html.includes('发现缺陷 <strong>0</strong>'),
+  qualityReview144: qualityReview.summary.priorityChecked === 34 && qualityReview.summary.long === 19 && qualityReview.summary.wordingVariant === 15 && qualityReview.summary.spotChecked === 10 && qualityReview.summary.secondBatch === 20 && qualityReview.summary.thirdBatch === 20 && qualityReview.summary.fourthBatch === 20 && qualityReview.summary.fifthBatch === 20 && qualityReview.summary.sixthBatch === 20 && qualityReview.summary.factChecked === 144 && qualityReview.summary.structuralOnly === 681 && qualityReview.summary.defects === 0 && qualityReview.schema === 'p209-quality-review/v6' && qualityReview.records.length === 825 && qualityReview.records.filter((x) => x.factReview === 'priority-checked').length === 34 && qualityReview.records.filter((x) => x.factReview === 'spot-checked').length === 10 && qualityReview.records.filter((x) => x.factReview === 'second-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'third-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'fourth-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'fifth-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'sixth-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'structural-only').length === 681 && (html.match(/data-audit-item="1"/g) || []).length === 144 && (html.match(/data-audit-kind="long"/g) || []).length === 19 && (html.match(/data-audit-kind="variant"/g) || []).length === 15 && (html.match(/data-audit-kind="spot"/g) || []).length === 10 && (html.match(/data-audit-kind="batch2"/g) || []).length === 20 && (html.match(/data-audit-kind="batch3"/g) || []).length === 20 && (html.match(/data-audit-kind="batch4"/g) || []).length === 20 && (html.match(/data-audit-kind="batch5"/g) || []).length === 20 && (html.match(/data-audit-kind="batch6"/g) || []).length === 20 && html.includes('id="p2-audit"') && html.includes('data-audit-fact="144"') && html.includes('data-audit-batch2="20"') && html.includes('data-audit-batch3="20"') && html.includes('data-audit-batch4="20"') && html.includes('data-audit-batch5="20"') && html.includes('data-audit-batch6="20"') && html.includes('data-audit-defects="0"') && html.includes('data-audit-open="P206-EXAM-0613"') && html.includes('人工事实审校 <strong>144</strong> 条') && html.includes('发现缺陷 <strong>0</strong>'),
   quizRubric3: Object.values(LEVEL_QUIZ).every((x) => x.line && x.prompts.length === 3 && x.rubric.length === 3) && html.includes('id="p2-quiz-goal"') && html.includes('id="p2-quiz-prompts"') && html.includes('id="p2-rubric"') && html.includes('id="p2-rubric-score"') && html.includes('id="p2-rubric-items"') && html.includes('id="p2-rubric-title"') && html.includes('id="p2-rubric-last"') && html.includes('var LEVEL_QUIZ=') && html.includes('三条都勾上，「我讲清楚了」才可点') && html.includes("lv+'层 · 达标 '"),
   selfCheckUi: html.includes('id="p2-selfcheck"') && html.includes('id="p2-gapstat"') && html.includes('id="p2-gaplist"') && html.includes('p209-lecture-gaps-v1') && html.includes('data-gap-open') && html.includes('上次卡在：') && html.includes('updateGapsUI') && html.includes('我的自测卡点'),
   gapDrillUi: html.includes('id="p2-drill-start"') && html.includes('id="p2-drill-chain"') && html.includes('id="p2-drillinfo"') && html.includes('id="p2-gaptop"') && html.includes('data-gap-filter') && html.includes('var drillOn=false') && html.includes('function syncDrillUI') && html.includes('drillChain=true') && html.includes('卡点训练中'),
-  today3Ui: html.includes('id="p2-today3"') && html.includes('id="p2-today-chain"') && html.includes('data-today-open') && html.includes('function sortStuck') && html.includes('今日先清 ') && html.includes('必掌握优先 → 缺口多优先 → 最近卡住优先') && html.includes('function renderToday3') && html.includes('beginChain(\'today\',3)'),
-  chainProgressUi: html.includes('id="p2-chainprog"') && html.includes('连讲进度：已清 ') && html.includes('上次连讲完成：') && html.includes('var drillOn=false, drillChain=false, gapFilter=null, chainQueue=[]') && html.includes('chainTotal=list.length'),
+  today3Ui: html.includes('id="p2-today3"') && html.includes('id="p2-today-chain"') && html.includes('data-today-open') && html.includes('data-today-mode="top3"') && html.includes('data-today-mode="bySubject"') && html.includes('function sortStuck') && html.includes('function sortStuckBySubject') && html.includes('今日先清 ') && html.includes('今日按科先清 ') && html.includes('按科各 1 条') && html.includes('必掌握优先 → 缺口多优先 → 最近卡住优先') && html.includes('function renderToday3') && html.includes('beginChain(todayMode===\'bySubject\'?\'bySubject\':\'today\',3)'),
+  chainProgressUi: html.includes('id="p2-chainprog"') && html.includes('id="p2-chain-resume"') && html.includes('连讲进度：已清 ') && html.includes('上次连讲未完成：已清 ') && html.includes('上次连讲完成：') && html.includes('var drillOn=false, drillChain=false, gapFilter=null') && html.includes('var CHAIN_KEY=\'p209-lecture-chain-v1\'') && html.includes('function saveChainSession') && html.includes('function resumeChain') && html.includes('chainTotal=list.length') && html.includes('继续上次连讲（剩 ') && html.includes('收尾上次连讲（已清完）'),
   talkLevelUi: html.includes('id="p2-talk-level"') && html.includes('id="p2-talk-levelhint"') && html.includes('id="p2-lvprogress"') && html.includes('分层进度：必掌握 0 / 572 · 掌握 0 / 149 · 了解 0 / 104') && html.includes('id="p2-quiz-goal"') && html.includes('id="p2-rubric"') && html.includes('id="p2-selfcheck"'),
   fieldFix: (html.match(/data-field-fix="1"/g) || []).length === 25 && curationStats.fieldFixed === 23 && curationStats.textFixed === 2 && curationStats.nameFixed === 4,
   talkUi: html.includes('id="p2-talkq"') && html.includes('id="p2-modal"') && html.includes('id="p2-talklist"') && (html.match(/<option value=/g) || []).length >= 400,

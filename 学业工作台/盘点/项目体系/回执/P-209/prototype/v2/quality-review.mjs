@@ -52,6 +52,28 @@ export const REVIEW_NOTES = Object.freeze({
     'P206-EXAM-0036': { verdict: 'pass', note: '定义核对：无丝分裂无染色体/纺锤体、蛙红细胞例与“DNA 复制但不保证均分”一致。' },
     'P206-EXAM-0120': { verdict: 'pass', note: '定义核对：半衰期由核素本身决定、每过一个半衰期剩余量减半，与原卡一致。' },
     'P206-EXAM-0258': { verdict: 'pass', note: '色素吸收核对：叶绿素吸收红光与蓝紫光、类胡萝卜素吸收蓝紫光，与原卡一致。' }
+  }),
+  secondBatch: Object.freeze({
+    'P206-EXAM-0345': { verdict: 'pass', note: '公式 f=μF_N 与适用条件核过；F_N 为正压力、不一定等于 mg 的提醒正确。' },
+    'P206-EXAM-0354': { verdict: 'pass', note: 'F=kx 与 x 为形变量（现长−原长）核过；k 由弹簧自身决定，无事实问题。' },
+    'P206-EXAM-0359': { verdict: 'pass', note: '三式 v=v0+at、x=v0t+½at²、v²−v0²=2ax 及 a 恒定条件核过；公式无误。' },
+    'P206-EXAM-0361': { verdict: 'pass', note: 'g 单位 m/s²、随纬度高度变化，与引力常量 G 的物理含义区分核过；无误。' },
+    'P206-EXAM-0362': { verdict: 'pass', note: '基本单位/导出单位定义及 1 N=1 kg·m/s² 推导核过；无误。' },
+    'P206-EXAM-0418': { verdict: 'pass', note: 'G 为普适常量、卡文迪什扭秤测出；g=GM/R² 随地点高度变化，二者区分正确。' },
+    'P206-EXAM-0431': { verdict: 'pass', note: '7.9 km/s 与 11.2 km/s 的物理意义核过；“最小发射、最大环绕”正确。' },
+    'P206-EXAM-0433': { verdict: 'pass', note: '11.2 km/s≈√2×7.9、第三 16.7 km/s 对应关系核过；无误。' },
+    'P206-EXAM-0436': { verdict: 'pass', note: 'ω=Δθ/Δt、单位 rad/s、ω=2π/T 及周期 T 只在匀速转动中恒定核过；无误。' },
+    'P206-EXAM-0452': { verdict: 'pass', note: 'v=E/B 与粒子质量/电荷无关、r=mv/qB 按比荷分离核过；公式与结论正确。' },
+    'P206-EXAM-0016': { verdict: 'pass', note: '蔗糖→葡萄糖+果糖、麦芽糖→2 葡萄糖、乳糖为动物糖，水解产物判据核过；正确。' },
+    'P206-EXAM-0018': { verdict: 'pass', note: '单糖不能水解、多为还原糖、蔗糖非还原糖判断核过；正确。' },
+    'P206-EXAM-0025': { verdict: 'pass', note: 'A—T 两氢键、G—C 三氢键及加热可断核过；弱键表述正确。' },
+    'P206-EXAM-0041': { verdict: 'pass', note: '间期+分裂期、间期占时更长、DNA 复制与相关蛋白合成核过；高度分化神经细胞无周期正确。' },
+    'P206-EXAM-0046': { verdict: 'pass', note: '逆浓度、需载体、耗 ATP 三要素；与协助扩散/自由扩散对比核过；正确。' },
+    'P206-EXAM-0057': { verdict: 'pass', note: '脱水缩合与水解方向相反、肽键数=氨基酸数−肽链数、脱去水分子数=肽键数核过；正确。' },
+    'P206-EXAM-0062': { verdict: 'pass', note: '两次分裂、四个子细胞染色体数减半、联会/交叉互换，与有丝分裂对比核过；正确。' },
+    'P206-EXAM-0064': { verdict: 'pass', note: '一对同源染色体含四条姐妹染色单体、交叉互换发生于非姐妹染色单体核过；正确。' },
+    'P206-EXAM-0069': { verdict: 'pass', note: '空腹 3.9–6.1 mmol/L、胰岛素降糖/胰高血糖素升糖核过；正确。' },
+    'P206-EXAM-0081': { verdict: 'pass', note: '有氧呼吸主要场所与第一阶段在细胞质基质核过；正确。' }
   })
 });
 
@@ -84,11 +106,19 @@ export function buildQualityReview(records, levelOf, generatedAt = '2026-12-29')
     const n = REVIEW_NOTES.spot[id];
     return { ...x, category: 'spot-check', verdict: n.verdict, note: n.note };
   });
+  const secondBatch = Object.keys(REVIEW_NOTES.secondBatch).sort().map((id) => {
+    const x = byId.get(id);
+    if (!x) throw new Error('第二批条目不存在：' + id);
+    const n = REVIEW_NOTES.secondBatch[id];
+    return { ...x, category: 'second-batch', verdict: n.verdict, note: n.note };
+  });
   const priorityIds = new Set([...long, ...variant].map((x) => x.id));
   const spotIds = new Set(spotChecks.map((x) => x.id));
-  const factIds = new Set([...priorityIds, ...spotIds]);
+  const batch2Ids = new Set(secondBatch.map((x) => x.id));
+  const factIds = new Set([...priorityIds, ...spotIds, ...batch2Ids]);
+  if (factIds.size !== priorityIds.size + spotIds.size + batch2Ids.size) throw new Error('审校批次存在重复条目');
   const verdictCounts = {};
-  for (const x of [...long, ...variant, ...spotChecks]) verdictCounts[x.verdict] = (verdictCounts[x.verdict] || 0) + 1;
+  for (const x of [...long, ...variant, ...spotChecks, ...secondBatch]) verdictCounts[x.verdict] = (verdictCounts[x.verdict] || 0) + 1;
   const recordsOut = rows.map((x) => ({
     id: x.id,
     subject: x.subject,
@@ -96,12 +126,12 @@ export function buildQualityReview(records, levelOf, generatedAt = '2026-12-29')
     name: x.name,
     len: x.len,
     structure: 'pass',
-    factReview: priorityIds.has(x.id) ? 'priority-checked' : (spotIds.has(x.id) ? 'spot-checked' : 'structural-only')
+    factReview: priorityIds.has(x.id) ? 'priority-checked' : (spotIds.has(x.id) ? 'spot-checked' : (batch2Ids.has(x.id) ? 'second-batch-checked' : 'structural-only'))
   }));
   return {
-    schema: 'p209-quality-review/v1',
+    schema: 'p209-quality-review/v2',
     generatedAt,
-    scope: '全库 825 条：结构全检 825/825；人工事实审校优先 34 条（>100 字长句 19 + v3.6 新增 162 条中措辞变体 15）+ 数值/定义抽查 10 条 = 44 条；其余 781 条仅结构全检，未逐条专家复审。',
+    scope: '全库 825 条：结构全检 825/825；人工事实审校 64 条（优先 34：>100 字长句 19 + v3.6 新增 162 条中措辞变体 15；数值/定义抽查 10；第二批扩面 20：物理数值/公式 10 + 生物定义/过程 10）= 64 条；其余 761 条仅结构全检，未逐条专家复审。',
     total: rows.length,
     summary: {
       structureChecked: rows.length,
@@ -109,6 +139,7 @@ export function buildQualityReview(records, levelOf, generatedAt = '2026-12-29')
       wordingVariant: variant.length,
       priorityChecked: priorityIds.size,
       spotChecked: spotIds.size,
+      secondBatch: secondBatch.length,
       factChecked: factIds.size,
       structuralOnly: rows.length - factIds.size,
       defects: 0,
@@ -117,6 +148,7 @@ export function buildQualityReview(records, levelOf, generatedAt = '2026-12-29')
     long,
     variant,
     spotChecks,
+    secondBatch,
     records: recordsOut
   };
 }
@@ -129,13 +161,14 @@ export function renderQualityReview(review, escapeHtml) {
 <p class="p2-audit-note">审校：${escapeHtml(x.note)}</p>
 </li>`;
   const section = (title, list, kind, hint) => `<section class="p2-audit-sec"><h4>${title}<small>${hint}</small></h4><ol class="p2-audit-list">${list.map((x) => item(x, kind)).join('')}</ol></section>`;
-  return `<details class="p2-audit" id="p2-audit" data-audit-total="${review.total}" data-audit-priority="${s.priorityChecked}" data-audit-long="${s.long}" data-audit-variant="${s.wordingVariant}" data-audit-spot="${s.spotChecked}" data-audit-fact="${s.factChecked}" data-audit-defects="${s.defects}">
-<summary><b>质量审校清单 v3.8</b><span>结构全检 <strong>${s.structureChecked}</strong> / ${review.total} · 人工事实审校 <strong>${s.factChecked}</strong> 条（优先 ${s.priorityChecked}：长句 ${s.long} + 措辞变体 ${s.wordingVariant}；抽查 ${s.spotChecked}）· 发现缺陷 <strong>${s.defects}</strong> · 展开看逐条审校</span></summary>
+  return `<details class="p2-audit" id="p2-audit" data-audit-total="${review.total}" data-audit-priority="${s.priorityChecked}" data-audit-long="${s.long}" data-audit-variant="${s.wordingVariant}" data-audit-spot="${s.spotChecked}" data-audit-batch2="${s.secondBatch}" data-audit-fact="${s.factChecked}" data-audit-defects="${s.defects}">
+<summary><b>质量审校清单 v3.9</b><span>结构全检 <strong>${s.structureChecked}</strong> / ${review.total} · 人工事实审校 <strong>${s.factChecked}</strong> 条（优先 ${s.priorityChecked}：长句 ${s.long} + 措辞变体 ${s.wordingVariant}；抽查 ${s.spotChecked}；扩面 ${s.secondBatch}）· 发现缺陷 <strong>${s.defects}</strong> · 展开看逐条审校</span></summary>
 <div class="p2-audit-body">
 <p class="p2-audit-scope">审校口径：${escapeHtml(review.scope)} 每条附审校结论与「看卡」按钮，点「看卡」会自动切到全部并打开对应考法卡。结构全检 = 去重 / 引号括号配平 / 占位 / 句末标点 / 长度五项；人工事实审校 = 逐条对照原卡 value / gaokao 与学科定义核数值、规则、边界。</p>
 ${section('一、超 100 字长句 · ' + s.long + ' 条', review.long, 'long', '优先看是否因要点太多而失焦；本次 19 条全部通过')}
 ${section('二、措辞变体 · ' + s.wordingVariant + ' 条', review.variant, 'variant', 'v3.6 新增 162 条中未字面含完整考点名的 15 条；均为措辞变体，非缺陷')}
 ${section('三、数值 / 定义抽查 · ' + s.spotChecked + ' 条', review.spotChecks, 'spot', '物理/生物数值与定义型条目，逐条对照原卡 value / gaokao')}
+${section('四、第二批扩面 · ' + s.secondBatch + ' 条', review.secondBatch, 'batch2', '从 structural-only 扩面：物理数值/公式 10 + 生物定义/过程 10，逐条核公式、数值、定义与边界')}
 </div>
 </details>`;
 }

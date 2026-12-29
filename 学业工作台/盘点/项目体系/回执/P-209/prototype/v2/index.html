@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>P-209 应试板块 · 六科作战台（考法 825 直击本质 v3.8）</title>
-<meta name="p209-version" content="p209-exam-fusion/v3.8">
+<title>P-209 应试板块 · 六科作战台（考法 825 直击本质 v3.9）</title>
+<meta name="p209-version" content="p209-exam-fusion/v3.9">
 <style>/* exam-method.css · P-206 E04 考法六字段分块渲染样式（独立样式，草案）
  * 令牌来源：应用/styles/bases.css（共享令牌 :where([data-base]) 第 16–27 行；ledger 昼 第 103–105 行：
  *   --bg:#f5f2e9 --panel:#fffdf7 --tx:#22303a --tx2:#5b6a72 --tx3:#657075 --line:#cfc9ba --acc:#2f5d62 --on:#ffffff）
@@ -616,6 +616,17 @@ body.p2-modal-open{overflow:hidden}
 .p2-quizhint{margin:0 0 4px;color:#5ad1e6;font-weight:700;font-size:13px}
 .p2-quizname{margin:0 0 8px;font-size:16px;font-weight:800}
 .p2-quizprompts{margin:0 0 12px 18px;font-size:13px;line-height:1.9;color:#dbe6fb}
+.p2-quizgoal{margin:0 0 8px;padding:5px 9px;border-left:2px solid #8a6430;background:rgba(240,195,126,.06);font-size:12px;line-height:1.65;color:#ffe7bd}
+.p2-rubric{margin:0 0 12px;padding:10px 12px;border:1px solid #8a6430;border-radius:12px;background:rgba(240,195,126,.06)}
+.p2-rubric-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:7px;font-size:12px}
+.p2-rubric-head b{color:#f0c37e}
+.p2-rubric-head span{color:#cfe0f7}
+.p2-rubric-head em{margin-left:auto;font-style:normal;color:#ffe7bd;font-variant-numeric:tabular-nums}
+.p2-rubric-items{display:flex;flex-direction:column;gap:5px}
+.p2-rubric-item{display:flex;gap:7px;align-items:flex-start;font-size:12.5px;line-height:1.6;color:#e8eefc;cursor:pointer}
+.p2-rubric-item input{flex:none;margin-top:3px;accent-color:#f0c37e}
+.p2-rubric-tip{margin:7px 0 0;font-size:10.5px;color:#93a6c8;line-height:1.6}
+.p2-markrow button:disabled{opacity:.45;cursor:not-allowed}
 .p2-quizcard .p2-btn--primary{appearance:none;border:1px solid #2c7a86;background:#164e5e;color:#e9fbff;border-radius:999px;padding:6px 14px;font:inherit;font-size:12.5px;cursor:pointer}
 .p2-markrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:12px;color:#93a6c8}
 .p2-foot{border-top:1px solid #1b2c4a;margin-top:20px;padding:16px 0 34px;color:#6e84a8;font-size:11.5px;line-height:1.85}
@@ -628,9 +639,9 @@ body.p2-modal-open{overflow:hidden}
 <div class="p2-top"><div class="p2-wrap">
   <header class="p2-head">
     <div>
-      <p class="p2-eyebrow">P-209 应试板块 · 第十六棒「质量审校」v3.8 · 离线单文件</p>
+      <p class="p2-eyebrow">P-209 应试板块 · 第十七棒「分层自测」v3.9 · 离线单文件</p>
       <h1 class="p2-title">应试 · 六科作战台 <span style="font-size:15px;font-weight:500;color:#5ad1e6;vertical-align:middle">考法 825 · 条条讲透 · 开口能讲</span></h1>
-      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「直击本质 v3.8」：原卡本义 825 条（逐字取 original.value 完整边界原句，含分号并列的多重边界整句）→ 名师本质句 825 条（全库 825/825 全覆盖；七科整科覆盖：语文 46/46、数学 76/76、英语 68/68、物理 363/363（必掌握 255/255）、化学 15/15、生物 251/251（必掌握 169/169）、未分科 6/6；编者据原卡提炼）→ 质量体检 825/825（去重 825、引号括号全配平、占位 0、33–129 字、中位 62 字、均值 64.9 字）→ 质量审校 44 条逐条通过（超 100 字长句 19 + 措辞变体 15 + 数值/定义抽查 10；0 缺陷）→ 按层级学：必掌握 572 / 掌握 149 / 了解 104 可一键筛选，每张卡写明「层级怎么用」→ 知识坐标 825（在哪儿 / 承上 / 启下 / 边界 / 层级）→ 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问 → 口述稿 825 条六段（收束段按层级讲清「这一条要学到什么程度」）/ 我先讲自测（弹层显示层级目标、分层进度按 572/149/104 计数）；23 条字段编校 + 2 条引号修 + 4 条截断名修；不编题、不补写、不冒充应用已合入</p>
+      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「直击本质 v3.9」：原卡本义 825 条（逐字取 original.value 完整边界原句，含分号并列的多重边界整句）→ 名师本质句 825 条（全库 825/825 全覆盖；七科整科覆盖：语文 46/46、数学 76/76、英语 68/68、物理 363/363（必掌握 255/255）、化学 15/15、生物 251/251（必掌握 169/169）、未分科 6/6；编者据原卡提炼）→ 质量体检 825/825（去重 825、引号括号全配平、占位 0、33–129 字、中位 62 字、均值 64.9 字）→ 质量审校 64 条逐条通过（超 100 字长句 19 + 措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20：物理数值/公式 10 + 生物定义/过程 10；0 缺陷）→ 按层级学：必掌握 572 / 掌握 149 / 了解 104 可一键筛选，每张卡写明「层级怎么用」→ 知识坐标 825（在哪儿 / 承上 / 启下 / 边界 / 层级）→ 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问 → 口述稿 825 条六段（收束段按层级讲清「这一条要学到什么程度」）/ 我先讲自测（按层级给 3 条达标线 + 3 条勾选 rubric，三条全勾才能点「我讲清楚了」；分层进度按 572/149/104 计数）；23 条字段编校 + 2 条引号修 + 4 条截断名修；不编题、不补写、不冒充应用已合入</p>
     </div>
     <div class="p2-src">阶段包 <code>回执/P-208/stage-pack.example.v0.json</code><br>今日计划 <code>回执/P-201/todayPlan.example.json</code><br>考法方法 <code>content/knowledge/exam-structured/</code></div>
   </header>
@@ -746,17 +757,17 @@ body.p2-modal-open{overflow:hidden}
 </section>
   </section>
   <section class="p2-section" id="p2-sec-methods">
-    <div class="p2-sec-head"><div><h2>考法方法库 · 825 条 · 老师开讲</h2><p>三条路任选：① 在下方「老师即刻开讲」输入任意知识点；② 展开任一行看讲透卡＋口述稿；③ 点「开讲」后切「我先讲」抽认自测。每行下方仍保留 P-206 E04 六字段原卡依据。</p></div><span class="p2-tag">825/825 全库覆盖 · 质量体检 825/825 · 审校 44 条 0 缺陷 · 按层级：必掌握 572 / 掌握 149 / 了解 104 · 自测分层可存</span></div>
+    <div class="p2-sec-head"><div><h2>考法方法库 · 825 条 · 老师开讲</h2><p>三条路任选：① 在下方「老师即刻开讲」输入任意知识点；② 展开任一行看讲透卡＋口述稿；③ 点「开讲」后切「我先讲」抽认自测。每行下方仍保留 P-206 E04 六字段原卡依据。</p></div><span class="p2-tag">825/825 全库覆盖 · 质量体检 825/825 · 审校 64 条 0 缺陷 · 按层级：必掌握 572 / 掌握 149 / 了解 104 · 自测分层可存</span></div>
     <div class="p2-coverbar" id="p2-coverbar" data-cover-total="825" data-cover-authored="825" data-must-total="572" data-must-authored="572">
       <div class="p2-coverbar-head"><b>名师本质句覆盖</b><span><strong>825</strong> / 825 条（100.0%）· 必掌握层 <strong>572 / 572</strong> 全覆盖 · 七科整科覆盖 · 全库无缺口</span></div>
       <div class="p2-coverbar-track"><i style="width:100.0%"></i></div>
       <div class="p2-coverchips"><span class="p2-coverchip is-full">语文 46/46 全覆盖</span><span class="p2-coverchip is-full">数学 76/76 全覆盖</span><span class="p2-coverchip is-full">英语 68/68 全覆盖</span><span class="p2-coverchip is-full">物理 363/363 全覆盖</span><span class="p2-coverchip is-full">化学 15/15 全覆盖</span><span class="p2-coverchip is-full">生物 251/251 全覆盖</span><span class="p2-coverchip is-full">未分科 6/6 全覆盖</span></div>
-      <div class="p2-coverbar-qual" id="p2-qualbar" data-qual-total="825" data-qual-unique="825" data-qual-placeholder="0" data-qual-unbalanced="0"><b>名师句质量体检</b><span>全检 <strong>825</strong> / 825 · 去重 <strong>825</strong> / 825 · 引号括号配平 <strong>825</strong> / 825 · 占位 <strong>0</strong> · 33–129 字（中位 62，均值 64.9）</span><span class="p2-qual-review">人工审校 <strong>44</strong> 条 · 缺陷 <strong>0</strong></span></div>
+      <div class="p2-coverbar-qual" id="p2-qualbar" data-qual-total="825" data-qual-unique="825" data-qual-placeholder="0" data-qual-unbalanced="0"><b>名师句质量体检</b><span>全检 <strong>825</strong> / 825 · 去重 <strong>825</strong> / 825 · 引号括号配平 <strong>825</strong> / 825 · 占位 <strong>0</strong> · 33–129 字（中位 62，均值 64.9）</span><span class="p2-qual-review">人工审校 <strong>64</strong> 条 · 缺陷 <strong>0</strong></span></div>
     </div>
-    <details class="p2-audit" id="p2-audit" data-audit-total="825" data-audit-priority="34" data-audit-long="19" data-audit-variant="15" data-audit-spot="10" data-audit-fact="44" data-audit-defects="0">
-<summary><b>质量审校清单 v3.8</b><span>结构全检 <strong>825</strong> / 825 · 人工事实审校 <strong>44</strong> 条（优先 34：长句 19 + 措辞变体 15；抽查 10）· 发现缺陷 <strong>0</strong> · 展开看逐条审校</span></summary>
+    <details class="p2-audit" id="p2-audit" data-audit-total="825" data-audit-priority="34" data-audit-long="19" data-audit-variant="15" data-audit-spot="10" data-audit-batch2="20" data-audit-fact="64" data-audit-defects="0">
+<summary><b>质量审校清单 v3.9</b><span>结构全检 <strong>825</strong> / 825 · 人工事实审校 <strong>64</strong> 条（优先 34：长句 19 + 措辞变体 15；抽查 10；扩面 20）· 发现缺陷 <strong>0</strong> · 展开看逐条审校</span></summary>
 <div class="p2-audit-body">
-<p class="p2-audit-scope">审校口径：全库 825 条：结构全检 825/825；人工事实审校优先 34 条（&gt;100 字长句 19 + v3.6 新增 162 条中措辞变体 15）+ 数值/定义抽查 10 条 = 44 条；其余 781 条仅结构全检，未逐条专家复审。 每条附审校结论与「看卡」按钮，点「看卡」会自动切到全部并打开对应考法卡。结构全检 = 去重 / 引号括号配平 / 占位 / 句末标点 / 长度五项；人工事实审校 = 逐条对照原卡 value / gaokao 与学科定义核数值、规则、边界。</p>
+<p class="p2-audit-scope">审校口径：全库 825 条：结构全检 825/825；人工事实审校 64 条（优先 34：&gt;100 字长句 19 + v3.6 新增 162 条中措辞变体 15；数值/定义抽查 10；第二批扩面 20：物理数值/公式 10 + 生物定义/过程 10）= 64 条；其余 761 条仅结构全检，未逐条专家复审。 每条附审校结论与「看卡」按钮，点「看卡」会自动切到全部并打开对应考法卡。结构全检 = 去重 / 引号括号配平 / 占位 / 句末标点 / 长度五项；人工事实审校 = 逐条对照原卡 value / gaokao 与学科定义核数值、规则、边界。</p>
 <section class="p2-audit-sec"><h4>一、超 100 字长句 · 19 条<small>优先看是否因要点太多而失焦；本次 19 条全部通过</small></h4><ol class="p2-audit-list"><li class="p2-audit-item" data-audit-item="1" data-audit-kind="long" data-audit-id="P206-EXAM-0817">
 <div class="p2-audit-row"><code>P206-EXAM-0817</code><b>高频搭配</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">129 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0817">看卡</button></div>
 <p class="p2-audit-core">高频搭配按词块记（be responsible for/make a difference/take…into account）：记准介词与宾语类型，完形按搭配对象排除，写作整块使用而不要逐词直译；介词记错或中式搭配（learn knowledge）会失分。</p>
@@ -935,6 +946,87 @@ body.p2-modal-open{overflow:hidden}
 <div class="p2-audit-row"><code>P206-EXAM-0700</code><b>里德伯常量</b><span class="p2-lvbadge p2-lvbadge--know">了解</span><span class="p2-audit-len">77 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0700">看卡</button></div>
 <p class="p2-audit-core">里德伯常量是巴耳末公式 1/λ=R(1/m²−1/n²) 中的普适常量 R≈1.10×10⁷ m⁻¹，有单位 m⁻¹；不是无量纲数，不同元素取值略有差异。</p>
 <p class="p2-audit-note">审校：数值核对：R≈1.10×10⁷ m⁻¹ 且有单位 m⁻¹；与原卡一致。</p>
+</li></ol></section>
+<section class="p2-audit-sec"><h4>四、第二批扩面 · 20 条<small>从 structural-only 扩面：物理数值/公式 10 + 生物定义/过程 10，逐条核公式、数值、定义与边界</small></h4><ol class="p2-audit-list"><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch2" data-audit-id="P206-EXAM-0016">
+<div class="p2-audit-row"><code>P206-EXAM-0016</code><b>二糖</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">72 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0016">看卡</button></div>
+<p class="p2-audit-core">二糖由两分子单糖脱水缩合而成，一般水解成单糖才能被吸收；蔗糖水解成葡萄糖和果糖，乳糖是动物糖，麦芽糖水解成两分子葡萄糖，判据是水解产物不是甜味。</p>
+<p class="p2-audit-note">审校：蔗糖→葡萄糖+果糖、麦芽糖→2 葡萄糖、乳糖为动物糖，水解产物判据核过；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch2" data-audit-id="P206-EXAM-0018">
+<div class="p2-audit-row"><code>P206-EXAM-0018</code><b>单糖</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">54 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0018">看卡</button></div>
+<p class="p2-audit-core">单糖是不能水解的最简单糖类（葡萄糖、果糖、核糖、脱氧核糖等），含游离醛基或酮基的多为还原糖；蔗糖不是还原糖。</p>
+<p class="p2-audit-note">审校：单糖不能水解、多为还原糖、蔗糖非还原糖判断核过；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch2" data-audit-id="P206-EXAM-0025">
+<div class="p2-audit-row"><code>P206-EXAM-0025</code><b>氢键</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">64 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0025">看卡</button></div>
+<p class="p2-audit-core">氢键是分子间弱的静电吸引，加热即可断裂；DNA双链间A—T是两个氢键、G—C是三个氢键，解旋和蛋白质变性的温度解释都靠弱键断裂。</p>
+<p class="p2-audit-note">审校：A—T 两氢键、G—C 三氢键及加热可断核过；弱键表述正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch2" data-audit-id="P206-EXAM-0041">
+<div class="p2-audit-row"><code>P206-EXAM-0041</code><b>细胞周期</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">56 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0041">看卡</button></div>
+<p class="p2-audit-core">细胞周期等于分裂间期加分裂期，间期占时更长，完成DNA复制和有关蛋白质合成；高度分化的神经细胞不再具有细胞周期。</p>
+<p class="p2-audit-note">审校：间期+分裂期、间期占时更长、DNA 复制与相关蛋白合成核过；高度分化神经细胞无周期正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch2" data-audit-id="P206-EXAM-0046">
+<div class="p2-audit-row"><code>P206-EXAM-0046</code><b>主动运输</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">56 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0046">看卡</button></div>
+<p class="p2-audit-core">主动运输逆浓度梯度进行，需要载体蛋白并消耗ATP；协助扩散顺浓度梯度、需载体但不耗能；自由扩散不需载体也不耗能。</p>
+<p class="p2-audit-note">审校：逆浓度、需载体、耗 ATP 三要素；与协助扩散/自由扩散对比核过；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch2" data-audit-id="P206-EXAM-0057">
+<div class="p2-audit-row"><code>P206-EXAM-0057</code><b>脱水缩合</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">64 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0057">看卡</button></div>
+<p class="p2-audit-core">脱水缩合形成化学键并释放水，水解断裂化学键并消耗水，二者方向相反、计量互逆；肽键数等于氨基酸数减肽链数，脱去水分子数等于肽键数。</p>
+<p class="p2-audit-note">审校：脱水缩合与水解方向相反、肽键数=氨基酸数−肽链数、脱去水分子数=肽键数核过；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch2" data-audit-id="P206-EXAM-0062">
+<div class="p2-audit-row"><code>P206-EXAM-0062</code><b>减数分裂</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">63 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0062">看卡</button></div>
+<p class="p2-audit-core">减数分裂连续两次分裂、产生四个染色体数减半的子细胞，有同源染色体联会和交叉互换；有丝分裂一次分裂产生两个染色体数相同的子细胞。</p>
+<p class="p2-audit-note">审校：两次分裂、四个子细胞染色体数减半、联会/交叉互换，与有丝分裂对比核过；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch2" data-audit-id="P206-EXAM-0064">
+<div class="p2-audit-row"><code>P206-EXAM-0064</code><b>四分体</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">58 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0064">看卡</button></div>
+<p class="p2-audit-core">四分体是联会后的一对同源染色体，含四条姐妹染色单体；一个四分体对应一对同源染色体，交叉互换发生在非姐妹染色单体之间。</p>
+<p class="p2-audit-note">审校：一对同源染色体含四条姐妹染色单体、交叉互换发生于非姐妹染色单体核过；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch2" data-audit-id="P206-EXAM-0069">
+<div class="p2-audit-row"><code>P206-EXAM-0069</code><b>血糖</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">54 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0069">看卡</button></div>
+<p class="p2-audit-core">血糖是血液中的葡萄糖，正常空腹约3.9到6.1 mmol/L；胰岛素降血糖、胰高血糖素升血糖，二者作用相反。</p>
+<p class="p2-audit-note">审校：空腹 3.9–6.1 mmol/L、胰岛素降糖/胰高血糖素升糖核过；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch2" data-audit-id="P206-EXAM-0081">
+<div class="p2-audit-row"><code>P206-EXAM-0081</code><b>线粒体</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">55 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0081">看卡</button></div>
+<p class="p2-audit-core">线粒体是有氧呼吸的主要场所，把有机物中的能量转变成细胞可利用的能量；有氧呼吸第一阶段在细胞质基质，不在线粒体。</p>
+<p class="p2-audit-note">审校：有氧呼吸主要场所与第一阶段在细胞质基质核过；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch2" data-audit-id="P206-EXAM-0345">
+<div class="p2-audit-row"><code>P206-EXAM-0345</code><b>动摩擦因数</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">67 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0345">看卡</button></div>
+<p class="p2-audit-core">动摩擦因数 μ 只由接触面材料和粗糙程度决定，对应已发生相对滑动的状态；滑动摩擦力 f=μF_N，F_N 是正压力，不一定等于 mg。</p>
+<p class="p2-audit-note">审校：公式 f=μF_N 与适用条件核过；F_N 为正压力、不一定等于 mg 的提醒正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch2" data-audit-id="P206-EXAM-0354">
+<div class="p2-audit-row"><code>P206-EXAM-0354</code><b>胡克定律</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">53 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0354">看卡</button></div>
+<p class="p2-audit-core">弹性限度内，弹簧弹力与伸长量x成正比：F=kx；x是形变量（现长−原长），不是弹簧总长，k由弹簧自身决定。</p>
+<p class="p2-audit-note">审校：F=kx 与 x 为形变量（现长−原长）核过；k 由弹簧自身决定，无事实问题。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch2" data-audit-id="P206-EXAM-0359">
+<div class="p2-audit-row"><code>P206-EXAM-0359</code><b>匀变速直线运动</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">71 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0359">看卡</button></div>
+<p class="p2-audit-core">匀变速直线运动的本质是加速度恒定（大小方向都不变）；核心公式 v=v0+at、x=v0t+½at²、v²−v0²=2ax，多过程先分段再求和。</p>
+<p class="p2-audit-note">审校：三式 v=v0+at、x=v0t+½at²、v²−v0²=2ax 及 a 恒定条件核过；公式无误。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch2" data-audit-id="P206-EXAM-0361">
+<div class="p2-audit-row"><code>P206-EXAM-0361</code><b>重力加速度</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">63 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0361">看卡</button></div>
+<p class="p2-audit-core">重力加速度 g 是地球附近物体自由下落的加速度，随纬度和高度变化、单位 m/s²；引力常量 G 是普适常量，两者物理含义不同。</p>
+<p class="p2-audit-note">审校：g 单位 m/s²、随纬度高度变化，与引力常量 G 的物理含义区分核过；无误。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch2" data-audit-id="P206-EXAM-0362">
+<div class="p2-audit-row"><code>P206-EXAM-0362</code><b>基本单位</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">67 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0362">看卡</button></div>
+<p class="p2-audit-core">基本单位是人为选定的、不能由其他单位导出的单位（m、kg、s 等）；导出单位由基本单位按物理关系组合，如 1 N=1 kg·m/s²。</p>
+<p class="p2-audit-note">审校：基本单位/导出单位定义及 1 N=1 kg·m/s² 推导核过；无误。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch2" data-audit-id="P206-EXAM-0418">
+<div class="p2-audit-row"><code>P206-EXAM-0418</code><b>引力常量</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">74 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0418">看卡</button></div>
+<p class="p2-audit-core">引力常量 G 是万有引力公式中的普适常数，卡文迪什扭秤测出；重力加速度 g=GM/R² 是地球表面重力产生的加速度，随地点和高度变，二者不是一回事。</p>
+<p class="p2-audit-note">审校：G 为普适常量、卡文迪什扭秤测出；g=GM/R² 随地点高度变化，二者区分正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch2" data-audit-id="P206-EXAM-0431">
+<div class="p2-audit-row"><code>P206-EXAM-0431</code><b>第一宇宙速度</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">76 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0431">看卡</button></div>
+<p class="p2-audit-core">第一宇宙速度是贴近地面环绕的最小发射速度（约 7.9 km/s，也是最大环绕速度）；第二宇宙速度 11.2 km/s 是挣脱地球引力束缚的最小发射速度。</p>
+<p class="p2-audit-note">审校：7.9 km/s 与 11.2 km/s 的物理意义核过；“最小发射、最大环绕”正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch2" data-audit-id="P206-EXAM-0433">
+<div class="p2-audit-row"><code>P206-EXAM-0433</code><b>第二宇宙速度</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">75 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0433">看卡</button></div>
+<p class="p2-audit-core">第二宇宙速度 11.2 km/s 是挣脱地球引力束缚所需的最小发射速度，约为第一宇宙速度的 √2 倍；脱离太阳系要用第三宇宙速度 16.7 km/s。</p>
+<p class="p2-audit-note">审校：11.2 km/s≈√2×7.9、第三 16.7 km/s 对应关系核过；无误。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch2" data-audit-id="P206-EXAM-0436">
+<div class="p2-audit-row"><code>P206-EXAM-0436</code><b>角速度</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">77 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0436">看卡</button></div>
+<p class="p2-audit-core">角速度 ω=Δθ/Δt，单位 rad/s，描述转动快慢；周期 T 是完成一周的时间，匀速圆周中 ω=2π/T；角速度可随时间变化，周期只在匀速转动中恒定。</p>
+<p class="p2-audit-note">审校：ω=Δθ/Δt、单位 rad/s、ω=2π/T 及周期 T 只在匀速转动中恒定核过；无误。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch2" data-audit-id="P206-EXAM-0452">
+<div class="p2-audit-row"><code>P206-EXAM-0452</code><b>速度选择器</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">66 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0452">看卡</button></div>
+<p class="p2-audit-core">速度选择器只让速度 v=E/B 的粒子通过，与粒子的质量和电荷量无关；质谱仪先选速度，再按半径 r=mv/qB 分离不同比荷的粒子。</p>
+<p class="p2-audit-note">审校：v=E/B 与粒子质量/电荷无关、r=mv/qB 按比荷分离核过；公式与结论正确。</p>
 </li></ol></section>
 </div>
 </details>
@@ -14977,7 +15069,7 @@ body.p2-modal-open{overflow:hidden}
   </section>
   <footer class="p2-foot">
     <div>数据来源：<code>回执/P-209/六科九面样板数据-v0.1.json</code>（六科 54 面，有据 52 / 缺口 2）· <code>回执/P-208/stage-pack.example.v0.json</code> · <code>回执/P-201/todayPlan.example.json</code> · <code>content/knowledge/exam-structured/</code>（825 条，P-206 正式首棒）。</div>
-    <div>边界：本页是 P-209 第十六棒「质量审校」v3.8 离线样板（原卡本义 825 条逐字取原卡 original.value 完整边界原句（540 条含分号的多重边界已整句还原，原 v3.3 截到分号前）；名师本质句 825 条为编者据原卡定位提炼，不冒充原文，全库 825/825 全覆盖（其中必掌握层 572/572 全覆盖），质量体检 825/825 全检：去重 825、引号括号全配平、无占位、长度 33–129 字（中位 62 字）；人工事实审校 44 条（超 100 字长句 19 + v3.6 新增措辞变体 15 + 数值/定义抽查 10）逐条通过、0 缺陷，其余 781 条为结构全检、未逐条专家复审；按层级学：必掌握 572 / 掌握 149 / 了解 104，可一键筛选，原卡层级为 必掌握/掌握/了解 三档；口述稿 825 条收束段按层级补「学到什么程度」，自测弹层带层级目标与分层进度；知识坐标 825 条逐字取原卡 original.value；21 条误切/丢项 + 2 条引号不配 + 4 条截断名在展示层编校修并逐项核源（共 29 条记录，其中 4 条截断名另计），P-206/P-402 源文件未改待回填），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录只存本机浏览器，不上传。</div>
+    <div>边界：本页是 P-209 第十七棒「分层自测」v3.9 离线样板（原卡本义 825 条逐字取原卡 original.value 完整边界原句（540 条含分号的多重边界已整句还原，原 v3.3 截到分号前）；名师本质句 825 条为编者据原卡定位提炼，不冒充原文，全库 825/825 全覆盖（其中必掌握层 572/572 全覆盖），质量体检 825/825 全检：去重 825、引号括号全配平、无占位、长度 33–129 字（中位 62 字）；人工事实审校 64 条（超 100 字长句 19 + v3.6 新增措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20）逐条通过、0 缺陷，其余 761 条为结构全检、未逐条专家复审；按层级学：必掌握 572 / 掌握 149 / 了解 104，可一键筛选，原卡层级为 必掌握/掌握/了解 三档；口述稿 825 条收束段按层级补「学到什么程度」，自测弹层按层级生成 3 条达标线 + 3 条 rubric，三条全勾才可标记已讲出，并带分层进度；知识坐标 825 条逐字取原卡 original.value；21 条误切/丢项 + 2 条引号不配 + 4 条截断名在展示层编校修并逐项核源（共 29 条记录，其中 4 条截断名另计），P-206/P-402 源文件未改待回填），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录只存本机浏览器，不上传。</div>
   </footer>
 </main>
 <div class="p2-modal" id="p2-modal" hidden>
@@ -14997,10 +15089,16 @@ body.p2-modal-open{overflow:hidden}
       <div class="p2-quizcard" id="p2-talk-quizcard">
         <p class="p2-quizhint">合上讲稿，先自己开口讲 30 秒，再对答案。</p>
         <p class="p2-quizname" id="p2-quiz-name"></p>
-        <ol class="p2-quizprompts"><li>本质抓什么？用一句话说清。</li><li>题面出现什么信号，要想到它？</li><li>破题分几步？最容易丢分的是哪几步？</li></ol>
-        <button type="button" id="p2-talk-reveal">看老师讲透</button>
+        <p class="p2-quizgoal" id="p2-quiz-goal"></p>
+        <ol class="p2-quizprompts" id="p2-quiz-prompts"><li>本质抓什么？用一句话说清。</li><li>题面出现什么信号，要想到它？</li><li>破题分几步？最容易丢分的是哪几步？</li></ol>
+        <button type="button" class="p2-btn--primary" id="p2-talk-reveal">看老师讲透</button>
       </div>
       <div id="p2-talk-answer" hidden>
+        <div class="p2-rubric" id="p2-rubric">
+          <div class="p2-rubric-head"><b>本层达标线</b><span id="p2-rubric-title"></span><em id="p2-rubric-score">0 / 3</em></div>
+          <div class="p2-rubric-items" id="p2-rubric-items"></div>
+          <p class="p2-rubric-tip" id="p2-rubric-tip">三条都勾上，「我讲清楚了」才可点；只勾到一部分就先点「还卡住，再看一遍」。</p>
+        </div>
         <div class="p2-talkscript" id="p2-talk-script2"></div>
         <div class="p2-markrow"><span>这一条你讲出来了吗？</span><button type="button" class="p2-btn--primary" id="p2-mark-ok">我讲清楚了</button><button type="button" id="p2-mark-stuck">还卡住，再看一遍</button><button type="button" class="p2-btn--ghost" id="p2-talk-next">下一条 →</button></div>
       </div>
@@ -15042,6 +15140,7 @@ body.p2-modal-open{overflow:hidden}
   });
   var rows=[].slice.call(document.querySelectorAll('.p2-mrow'));
   var LV_CLS={'必掌握':'must','掌握':'master','了解':'know'};
+  var LEVEL_QUIZ={"必掌握":{"line":"必掌握层达标：本质说清 + 步骤写全 + 易错点说准，三条都过才算讲出。","prompts":["本质抓什么？用一句话说清。","题面出现什么信号，要想到它？","破题分几步？每一步的关键和易错点是什么？"],"rubric":["本质说清：一句话点明「是什么、为什么」","步骤写全：能按破题主线说出全部步骤","易错说准：能指出至少一个易错点或母题信号"]},"掌握":{"line":"掌握层达标：讲清本质 + 认出信号 + 做对常规题，三条都过才算讲出。","prompts":["本质抓什么？用一句话说清。","题面出现什么信号，要想到它？","常规题按什么步骤做？哪一步最容易错？"],"rubric":["本质说清：一句话点明「是什么、为什么」","信号认出：说到题面关键词就能想到它","常规题做对：能说出完整常规步骤"]},"了解":{"line":"了解层达标：知道是什么 + 认得出 + 会和相邻概念辨析即可，不要求展开证明。","prompts":["它是什么？用一句话说清。","题面出现什么词时，要能认出它？","它和最容易混的相邻概念怎么区分？"],"rubric":["是什么：一句话说出定义或核心特征","认得出：看到题面关键词能认出它","会辨析：能说出与相邻概念的一条边界"]}};
   var chips=[].slice.call(document.querySelectorAll('.p2-mchip'));
   var lvChips=[].slice.call(document.querySelectorAll('.p2-lvchip'));
   var search=document.getElementById('p2-msearch');
@@ -15107,6 +15206,14 @@ body.p2-modal-open{overflow:hidden}
     }
     var tp=document.getElementById('p2-talk-progress'); if(tp) tp.textContent='已讲出 '+ok+' / '+rows.length;
   }
+  function rubricItems(){return [].slice.call(document.querySelectorAll('#p2-rubric-items [data-rubric-item]'));}
+  function updateRubric(){
+    var items=rubricItems(); var done=items.filter(function(x){return x.checked;}).length;
+    var scoreEl=document.getElementById('p2-rubric-score'); if(scoreEl) scoreEl.textContent=done+' / '+items.length+(items.length>0&&done===items.length?' · 达标':'');
+    var btn=document.getElementById('p2-mark-ok'); if(btn) btn.disabled=items.length>0&&done<items.length;
+    var tip=document.getElementById('p2-rubric-tip'); if(tip) tip.textContent=(items.length>0&&done===items.length)?'三条达标：可以点「我讲清楚了」，系统记为已讲出。':'三条都勾上，「我讲清楚了」才可点；只勾到一部分就先点「还卡住，再看一遍」。';
+  }
+  var rubricWrap=document.getElementById('p2-rubric-items'); if(rubricWrap) rubricWrap.addEventListener('change',updateRubric);
   function talkText(){
     return [].slice.call(document.querySelectorAll('#p2-talk-script p')).map(function(p){return p.textContent;}).join(String.fromCharCode(10));
   }
@@ -15136,6 +15243,12 @@ body.p2-modal-open{overflow:hidden}
     var hintSrc=row.querySelector('.p2-lvhint');
     if(hintEl) hintEl.innerHTML=hintSrc?hintSrc.innerHTML:'';
     document.getElementById('p2-quiz-name').textContent=row.getAttribute('data-msubject')+' · '+name;
+    var lv=row.getAttribute('data-level')||'必掌握'; var lq=LEVEL_QUIZ[lv]||LEVEL_QUIZ['必掌握'];
+    document.getElementById('p2-quiz-goal').textContent=lq.line;
+    document.getElementById('p2-quiz-prompts').innerHTML=lq.prompts.map(function(t){return '<li>'+t+'</li>';}).join('');
+    var rt=document.getElementById('p2-rubric-title'); if(rt) rt.textContent=lv+'层 · 达标 '+lq.rubric.length+' 条';
+    var ri=document.getElementById('p2-rubric-items'); if(ri) ri.innerHTML=lq.rubric.map(function(t,i){return '<label class="p2-rubric-item"><input type="checkbox" data-rubric-item="1" value="'+i+'"><span>'+t+'</span></label>';}).join('');
+    updateRubric();
     var srcEl=row.querySelector('.p2-essence');
     var src=srcEl?srcEl.getAttribute('data-path-source'):'steps';
     var badge=document.getElementById('p2-talk-source');
@@ -15187,7 +15300,7 @@ body.p2-modal-open{overflow:hidden}
   document.querySelectorAll('[data-talk-tab]').forEach(function(b){b.addEventListener('click',function(){var name=b.getAttribute('data-talk-tab'); if(name==='quiz'){document.getElementById('p2-talk-quizcard').hidden=false;document.getElementById('p2-talk-answer').hidden=true;} setTalkTab(name);});});
   document.getElementById('p2-talk-toquiz').addEventListener('click',function(){document.getElementById('p2-talk-quizcard').hidden=false;document.getElementById('p2-talk-answer').hidden=true;setTalkTab('quiz');});
   document.getElementById('p2-talk-reveal').addEventListener('click',function(){document.getElementById('p2-talk-quizcard').hidden=true;document.getElementById('p2-talk-answer').hidden=false;});
-  document.getElementById('p2-mark-ok').addEventListener('click',function(){if(!talkCur)return;marks[talkCur.id]='ok';saveMarks();updateProgress();setTalkMsg('记下了：这条你已讲清楚。点「下一条」继续。');});
+  document.getElementById('p2-mark-ok').addEventListener('click',function(){if(!talkCur||this.disabled)return;marks[talkCur.id]='ok';saveMarks();updateProgress();setTalkMsg('记下了：这条你已讲清楚。点「下一条」继续。');});
   document.getElementById('p2-mark-stuck').addEventListener('click',function(){if(!talkCur)return;marks[talkCur.id]='stuck';saveMarks();updateProgress();setTalkMsg('记下了：这条还卡住，下次优先再讲。');});
   document.getElementById('p2-talk-next').addEventListener('click',nextTalk);
   document.getElementById('p2-talk-read').addEventListener('click',function(){
@@ -15225,9 +15338,13 @@ body.p2-modal-open{overflow:hidden}
       ok=ok && !modal.hidden && document.querySelectorAll('#p2-talk-script p').length===7 && !!document.querySelector('#p2-talk-script .p2-elecoord');
       ok=ok && document.getElementById('p2-talk-level').textContent==='必掌握' && document.getElementById('p2-talk-levelhint').textContent.indexOf('必掌握层：必考核心')!==-1;
       ok=ok && document.querySelectorAll('#p2-talk-script p')[6].textContent.indexOf('必须会判断、会写步骤')!==-1;
+      ok=ok && document.getElementById('p2-quiz-goal').textContent.indexOf('步骤写全')!==-1 && document.querySelectorAll('#p2-quiz-prompts li').length===3;
+      ok=ok && document.querySelectorAll('#p2-rubric-items [data-rubric-item]').length===3 && document.getElementById('p2-mark-ok').disabled && document.getElementById('p2-rubric-title').textContent.indexOf('必掌握层')!==-1;
       setTalkTab('quiz');
       document.getElementById('p2-talk-reveal').click();
-      ok=ok && !document.getElementById('p2-talk-answer').hidden && document.getElementById('p2-talk-quizcard').hidden;
+      ok=ok && !document.getElementById('p2-talk-answer').hidden && document.getElementById('p2-talk-quizcard').hidden && document.getElementById('p2-mark-ok').disabled;
+      [].slice.call(document.querySelectorAll('#p2-rubric-items [data-rubric-item]')).forEach(function(b){b.click();});
+      ok=ok && !document.getElementById('p2-mark-ok').disabled && document.getElementById('p2-rubric-score').textContent.indexOf('3 / 3')!==-1;
       document.getElementById('p2-mark-ok').click();
       ok=ok && marks[target.id]==='ok' && progressEl.textContent.indexOf('已讲出 1')!==-1;
       ok=ok && document.getElementById('p2-lvprogress').textContent.indexOf('必掌握 1 / 572')!==-1;
@@ -15248,6 +15365,12 @@ body.p2-modal-open{overflow:hidden}
       talkQ.value='万有引力定律'; document.getElementById('p2-talkgo').click();
       ok=ok && !modal.hidden && document.getElementById('p2-talk-title').textContent==='万有引力定律' && document.querySelectorAll('#p2-talk-script p').length===7 && !!document.querySelector('#p2-talk-script .p2-elecoord');
       closeTalk();
+      var knowRow=document.getElementById('m-P206-EXAM-0444');
+      if(knowRow){
+        showTalk(knowRow);
+        ok=ok && document.getElementById('p2-quiz-goal').textContent.indexOf('不要求展开证明')!==-1 && document.querySelectorAll('#p2-rubric-items [data-rubric-item]').length===3 && document.getElementById('p2-mark-ok').disabled;
+        closeTalk();
+      } else ok=false;
       var ab=document.querySelector('[data-audit-open]');
       if(ab){ab.click(); var ar=document.getElementById('m-'+ab.getAttribute('data-audit-open')); ok=ok && !!ar && !ar.hidden && ar.open && stat.textContent.indexOf('显示 825 / 825')!==-1;}
       else ok=false;

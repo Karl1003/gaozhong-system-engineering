@@ -1,12 +1,12 @@
 // P-209 第六棒 · 应试作战台 v2（融合 P-206 考法 825 条）离线单文件原型生成器
 // 用法：node build-preview-v2.mjs
 // 只读：六科九面样板数据 v0.1、P-208 stage-pack.example.v0.json、P-201 todayPlan.example.json、content/knowledge/exam-structured/*
-// 只写：本目录 index.html + report.json + quality-review-v38.json
+// 只写：本目录 index.html + report.json + quality-review-v39.json
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { buildEssence, summarizeEssence, buildLectureScript, summarizeLectures, levelOf, LEVEL_ORDER, LEVEL_CLASS, LEVEL_HINT } from './essence.mjs';
+import { buildEssence, summarizeEssence, buildLectureScript, summarizeLectures, levelOf, LEVEL_ORDER, LEVEL_CLASS, LEVEL_HINT, LEVEL_QUIZ } from './essence.mjs';
 import { applyCuration, hasFieldFix, summarizeCuration, authorityCore } from './curation.mjs';
 import { buildQualityReview, renderQualityReview } from './quality-review.mjs';
 
@@ -89,7 +89,7 @@ const qualityStats = (() => {
 
 const qualityReview = buildQualityReview(records, levelOf);
 const qualityReviewHtml = renderQualityReview(qualityReview, escapeHtml);
-const qualityReviewFile = '回执/P-209/prototype/v2/quality-review-v38.json';
+const qualityReviewFile = '回执/P-209/prototype/v2/quality-review-v39.json';
 
 function daysBetween(a, b) {
   return Math.round((Date.UTC(...b.split('-').map((n, i) => i === 1 ? Number(n) - 1 : Number(n))) - Date.UTC(...a.split('-').map((n, i) => i === 1 ? Number(n) - 1 : Number(n)))) / 86400000);
@@ -529,6 +529,17 @@ body.p2-modal-open{overflow:hidden}
 .p2-quizhint{margin:0 0 4px;color:#5ad1e6;font-weight:700;font-size:13px}
 .p2-quizname{margin:0 0 8px;font-size:16px;font-weight:800}
 .p2-quizprompts{margin:0 0 12px 18px;font-size:13px;line-height:1.9;color:#dbe6fb}
+.p2-quizgoal{margin:0 0 8px;padding:5px 9px;border-left:2px solid #8a6430;background:rgba(240,195,126,.06);font-size:12px;line-height:1.65;color:#ffe7bd}
+.p2-rubric{margin:0 0 12px;padding:10px 12px;border:1px solid #8a6430;border-radius:12px;background:rgba(240,195,126,.06)}
+.p2-rubric-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:7px;font-size:12px}
+.p2-rubric-head b{color:#f0c37e}
+.p2-rubric-head span{color:#cfe0f7}
+.p2-rubric-head em{margin-left:auto;font-style:normal;color:#ffe7bd;font-variant-numeric:tabular-nums}
+.p2-rubric-items{display:flex;flex-direction:column;gap:5px}
+.p2-rubric-item{display:flex;gap:7px;align-items:flex-start;font-size:12.5px;line-height:1.6;color:#e8eefc;cursor:pointer}
+.p2-rubric-item input{flex:none;margin-top:3px;accent-color:#f0c37e}
+.p2-rubric-tip{margin:7px 0 0;font-size:10.5px;color:#93a6c8;line-height:1.6}
+.p2-markrow button:disabled{opacity:.45;cursor:not-allowed}
 .p2-quizcard .p2-btn--primary{appearance:none;border:1px solid #2c7a86;background:#164e5e;color:#e9fbff;border-radius:999px;padding:6px 14px;font:inherit;font-size:12.5px;cursor:pointer}
 .p2-markrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:12px;color:#93a6c8}
 .p2-foot{border-top:1px solid #1b2c4a;margin-top:20px;padding:16px 0 34px;color:#6e84a8;font-size:11.5px;line-height:1.85}
@@ -572,6 +583,7 @@ const js = `
   });
   var rows=[].slice.call(document.querySelectorAll('.p2-mrow'));
   var LV_CLS={'必掌握':'must','掌握':'master','了解':'know'};
+  var LEVEL_QUIZ=${JSON.stringify(LEVEL_QUIZ)};
   var chips=[].slice.call(document.querySelectorAll('.p2-mchip'));
   var lvChips=[].slice.call(document.querySelectorAll('.p2-lvchip'));
   var search=document.getElementById('p2-msearch');
@@ -637,6 +649,14 @@ const js = `
     }
     var tp=document.getElementById('p2-talk-progress'); if(tp) tp.textContent='已讲出 '+ok+' / '+rows.length;
   }
+  function rubricItems(){return [].slice.call(document.querySelectorAll('#p2-rubric-items [data-rubric-item]'));}
+  function updateRubric(){
+    var items=rubricItems(); var done=items.filter(function(x){return x.checked;}).length;
+    var scoreEl=document.getElementById('p2-rubric-score'); if(scoreEl) scoreEl.textContent=done+' / '+items.length+(items.length>0&&done===items.length?' · 达标':'');
+    var btn=document.getElementById('p2-mark-ok'); if(btn) btn.disabled=items.length>0&&done<items.length;
+    var tip=document.getElementById('p2-rubric-tip'); if(tip) tip.textContent=(items.length>0&&done===items.length)?'三条达标：可以点「我讲清楚了」，系统记为已讲出。':'三条都勾上，「我讲清楚了」才可点；只勾到一部分就先点「还卡住，再看一遍」。';
+  }
+  var rubricWrap=document.getElementById('p2-rubric-items'); if(rubricWrap) rubricWrap.addEventListener('change',updateRubric);
   function talkText(){
     return [].slice.call(document.querySelectorAll('#p2-talk-script p')).map(function(p){return p.textContent;}).join(String.fromCharCode(10));
   }
@@ -666,6 +686,12 @@ const js = `
     var hintSrc=row.querySelector('.p2-lvhint');
     if(hintEl) hintEl.innerHTML=hintSrc?hintSrc.innerHTML:'';
     document.getElementById('p2-quiz-name').textContent=row.getAttribute('data-msubject')+' · '+name;
+    var lv=row.getAttribute('data-level')||'必掌握'; var lq=LEVEL_QUIZ[lv]||LEVEL_QUIZ['必掌握'];
+    document.getElementById('p2-quiz-goal').textContent=lq.line;
+    document.getElementById('p2-quiz-prompts').innerHTML=lq.prompts.map(function(t){return '<li>'+t+'</li>';}).join('');
+    var rt=document.getElementById('p2-rubric-title'); if(rt) rt.textContent=lv+'层 · 达标 '+lq.rubric.length+' 条';
+    var ri=document.getElementById('p2-rubric-items'); if(ri) ri.innerHTML=lq.rubric.map(function(t,i){return '<label class="p2-rubric-item"><input type="checkbox" data-rubric-item="1" value="'+i+'"><span>'+t+'</span></label>';}).join('');
+    updateRubric();
     var srcEl=row.querySelector('.p2-essence');
     var src=srcEl?srcEl.getAttribute('data-path-source'):'steps';
     var badge=document.getElementById('p2-talk-source');
@@ -717,7 +743,7 @@ const js = `
   document.querySelectorAll('[data-talk-tab]').forEach(function(b){b.addEventListener('click',function(){var name=b.getAttribute('data-talk-tab'); if(name==='quiz'){document.getElementById('p2-talk-quizcard').hidden=false;document.getElementById('p2-talk-answer').hidden=true;} setTalkTab(name);});});
   document.getElementById('p2-talk-toquiz').addEventListener('click',function(){document.getElementById('p2-talk-quizcard').hidden=false;document.getElementById('p2-talk-answer').hidden=true;setTalkTab('quiz');});
   document.getElementById('p2-talk-reveal').addEventListener('click',function(){document.getElementById('p2-talk-quizcard').hidden=true;document.getElementById('p2-talk-answer').hidden=false;});
-  document.getElementById('p2-mark-ok').addEventListener('click',function(){if(!talkCur)return;marks[talkCur.id]='ok';saveMarks();updateProgress();setTalkMsg('记下了：这条你已讲清楚。点「下一条」继续。');});
+  document.getElementById('p2-mark-ok').addEventListener('click',function(){if(!talkCur||this.disabled)return;marks[talkCur.id]='ok';saveMarks();updateProgress();setTalkMsg('记下了：这条你已讲清楚。点「下一条」继续。');});
   document.getElementById('p2-mark-stuck').addEventListener('click',function(){if(!talkCur)return;marks[talkCur.id]='stuck';saveMarks();updateProgress();setTalkMsg('记下了：这条还卡住，下次优先再讲。');});
   document.getElementById('p2-talk-next').addEventListener('click',nextTalk);
   document.getElementById('p2-talk-read').addEventListener('click',function(){
@@ -755,9 +781,13 @@ const js = `
       ok=ok && !modal.hidden && document.querySelectorAll('#p2-talk-script p').length===7 && !!document.querySelector('#p2-talk-script .p2-elecoord');
       ok=ok && document.getElementById('p2-talk-level').textContent==='必掌握' && document.getElementById('p2-talk-levelhint').textContent.indexOf('必掌握层：必考核心')!==-1;
       ok=ok && document.querySelectorAll('#p2-talk-script p')[6].textContent.indexOf('必须会判断、会写步骤')!==-1;
+      ok=ok && document.getElementById('p2-quiz-goal').textContent.indexOf('步骤写全')!==-1 && document.querySelectorAll('#p2-quiz-prompts li').length===3;
+      ok=ok && document.querySelectorAll('#p2-rubric-items [data-rubric-item]').length===3 && document.getElementById('p2-mark-ok').disabled && document.getElementById('p2-rubric-title').textContent.indexOf('必掌握层')!==-1;
       setTalkTab('quiz');
       document.getElementById('p2-talk-reveal').click();
-      ok=ok && !document.getElementById('p2-talk-answer').hidden && document.getElementById('p2-talk-quizcard').hidden;
+      ok=ok && !document.getElementById('p2-talk-answer').hidden && document.getElementById('p2-talk-quizcard').hidden && document.getElementById('p2-mark-ok').disabled;
+      [].slice.call(document.querySelectorAll('#p2-rubric-items [data-rubric-item]')).forEach(function(b){b.click();});
+      ok=ok && !document.getElementById('p2-mark-ok').disabled && document.getElementById('p2-rubric-score').textContent.indexOf('3 / 3')!==-1;
       document.getElementById('p2-mark-ok').click();
       ok=ok && marks[target.id]==='ok' && progressEl.textContent.indexOf('已讲出 1')!==-1;
       ok=ok && document.getElementById('p2-lvprogress').textContent.indexOf('必掌握 1 / 572')!==-1;
@@ -778,6 +808,12 @@ const js = `
       talkQ.value='万有引力定律'; document.getElementById('p2-talkgo').click();
       ok=ok && !modal.hidden && document.getElementById('p2-talk-title').textContent==='万有引力定律' && document.querySelectorAll('#p2-talk-script p').length===7 && !!document.querySelector('#p2-talk-script .p2-elecoord');
       closeTalk();
+      var knowRow=document.getElementById('m-P206-EXAM-0444');
+      if(knowRow){
+        showTalk(knowRow);
+        ok=ok && document.getElementById('p2-quiz-goal').textContent.indexOf('不要求展开证明')!==-1 && document.querySelectorAll('#p2-rubric-items [data-rubric-item]').length===3 && document.getElementById('p2-mark-ok').disabled;
+        closeTalk();
+      } else ok=false;
       var ab=document.querySelector('[data-audit-open]');
       if(ab){ab.click(); var ar=document.getElementById('m-'+ab.getAttribute('data-audit-open')); ok=ok && !!ar && !ar.hidden && ar.open && stat.textContent.indexOf('显示 825 / 825')!==-1;}
       else ok=false;
@@ -813,8 +849,8 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>P-209 应试板块 · 六科作战台（考法 825 直击本质 v3.8）</title>
-<meta name="p209-version" content="p209-exam-fusion/v3.8">
+<title>P-209 应试板块 · 六科作战台（考法 825 直击本质 v3.9）</title>
+<meta name="p209-version" content="p209-exam-fusion/v3.9">
 <style>${e04Css}</style>
 <style>${cssPage}</style>
 </head>
@@ -822,9 +858,9 @@ const html = `<!doctype html>
 <div class="p2-top"><div class="p2-wrap">
   <header class="p2-head">
     <div>
-      <p class="p2-eyebrow">P-209 应试板块 · 第十六棒「质量审校」v3.8 · 离线单文件</p>
+      <p class="p2-eyebrow">P-209 应试板块 · 第十七棒「分层自测」v3.9 · 离线单文件</p>
       <h1 class="p2-title">应试 · 六科作战台 <span style="font-size:15px;font-weight:500;color:#5ad1e6;vertical-align:middle">考法 825 · 条条讲透 · 开口能讲</span></h1>
-      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「直击本质 v3.8」：原卡本义 825 条（逐字取 original.value 完整边界原句，含分号并列的多重边界整句）→ 名师本质句 825 条（全库 825/825 全覆盖；七科整科覆盖：语文 46/46、数学 76/76、英语 68/68、物理 363/363（必掌握 255/255）、化学 15/15、生物 251/251（必掌握 169/169）、未分科 6/6；编者据原卡提炼）→ 质量体检 825/825（去重 825、引号括号全配平、占位 0、33–129 字、中位 62 字、均值 64.9 字）→ 质量审校 44 条逐条通过（超 100 字长句 19 + 措辞变体 15 + 数值/定义抽查 10；0 缺陷）→ 按层级学：必掌握 572 / 掌握 149 / 了解 104 可一键筛选，每张卡写明「层级怎么用」→ 知识坐标 825（在哪儿 / 承上 / 启下 / 边界 / 层级）→ 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问 → 口述稿 825 条六段（收束段按层级讲清「这一条要学到什么程度」）/ 我先讲自测（弹层显示层级目标、分层进度按 572/149/104 计数）；23 条字段编校 + 2 条引号修 + 4 条截断名修；不编题、不补写、不冒充应用已合入</p>
+      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「直击本质 v3.9」：原卡本义 825 条（逐字取 original.value 完整边界原句，含分号并列的多重边界整句）→ 名师本质句 825 条（全库 825/825 全覆盖；七科整科覆盖：语文 46/46、数学 76/76、英语 68/68、物理 363/363（必掌握 255/255）、化学 15/15、生物 251/251（必掌握 169/169）、未分科 6/6；编者据原卡提炼）→ 质量体检 825/825（去重 825、引号括号全配平、占位 0、33–129 字、中位 62 字、均值 64.9 字）→ 质量审校 64 条逐条通过（超 100 字长句 19 + 措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20：物理数值/公式 10 + 生物定义/过程 10；0 缺陷）→ 按层级学：必掌握 572 / 掌握 149 / 了解 104 可一键筛选，每张卡写明「层级怎么用」→ 知识坐标 825（在哪儿 / 承上 / 启下 / 边界 / 层级）→ 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问 → 口述稿 825 条六段（收束段按层级讲清「这一条要学到什么程度」）/ 我先讲自测（按层级给 3 条达标线 + 3 条勾选 rubric，三条全勾才能点「我讲清楚了」；分层进度按 572/149/104 计数）；23 条字段编校 + 2 条引号修 + 4 条截断名修；不编题、不补写、不冒充应用已合入</p>
     </div>
     <div class="p2-src">阶段包 <code>回执/P-208/stage-pack.example.v0.json</code><br>今日计划 <code>回执/P-201/todayPlan.example.json</code><br>考法方法 <code>content/knowledge/exam-structured/</code></div>
   </header>
@@ -864,7 +900,7 @@ const html = `<!doctype html>
     ${ninePanels}
   </section>
   <section class="p2-section" id="p2-sec-methods">
-    <div class="p2-sec-head"><div><h2>考法方法库 · 825 条 · 老师开讲</h2><p>三条路任选：① 在下方「老师即刻开讲」输入任意知识点；② 展开任一行看讲透卡＋口述稿；③ 点「开讲」后切「我先讲」抽认自测。每行下方仍保留 P-206 E04 六字段原卡依据。</p></div><span class="p2-tag">825/825 全库覆盖 · 质量体检 825/825 · 审校 44 条 0 缺陷 · 按层级：必掌握 572 / 掌握 149 / 了解 104 · 自测分层可存</span></div>
+    <div class="p2-sec-head"><div><h2>考法方法库 · 825 条 · 老师开讲</h2><p>三条路任选：① 在下方「老师即刻开讲」输入任意知识点；② 展开任一行看讲透卡＋口述稿；③ 点「开讲」后切「我先讲」抽认自测。每行下方仍保留 P-206 E04 六字段原卡依据。</p></div><span class="p2-tag">825/825 全库覆盖 · 质量体检 825/825 · 审校 64 条 0 缺陷 · 按层级：必掌握 572 / 掌握 149 / 了解 104 · 自测分层可存</span></div>
     ${coverageHtml}
     ${qualityReviewHtml}
     <div class="p2-talkbar" id="p2-talkbar">
@@ -882,7 +918,7 @@ const html = `<!doctype html>
   </section>
   <footer class="p2-foot">
     <div>数据来源：<code>回执/P-209/六科九面样板数据-v0.1.json</code>（六科 54 面，有据 ${six.summary.filledFaces} / 缺口 ${six.summary.gapFaces}）· <code>回执/P-208/stage-pack.example.v0.json</code> · <code>回执/P-201/todayPlan.example.json</code> · <code>content/knowledge/exam-structured/</code>（825 条，P-206 正式首棒）。</div>
-    <div>边界：本页是 P-209 第十六棒「质量审校」v3.8 离线样板（原卡本义 825 条逐字取原卡 original.value 完整边界原句（540 条含分号的多重边界已整句还原，原 v3.3 截到分号前）；名师本质句 825 条为编者据原卡定位提炼，不冒充原文，全库 825/825 全覆盖（其中必掌握层 572/572 全覆盖），质量体检 825/825 全检：去重 825、引号括号全配平、无占位、长度 ${qualityStats.minLen}–${qualityStats.maxLen} 字（中位 ${qualityStats.medianLen} 字）；人工事实审校 44 条（超 100 字长句 19 + v3.6 新增措辞变体 15 + 数值/定义抽查 10）逐条通过、0 缺陷，其余 781 条为结构全检、未逐条专家复审；按层级学：必掌握 572 / 掌握 149 / 了解 104，可一键筛选，原卡层级为 必掌握/掌握/了解 三档；口述稿 825 条收束段按层级补「学到什么程度」，自测弹层带层级目标与分层进度；知识坐标 825 条逐字取原卡 original.value；21 条误切/丢项 + 2 条引号不配 + 4 条截断名在展示层编校修并逐项核源（共 29 条记录，其中 4 条截断名另计），P-206/P-402 源文件未改待回填），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录只存本机浏览器，不上传。</div>
+    <div>边界：本页是 P-209 第十七棒「分层自测」v3.9 离线样板（原卡本义 825 条逐字取原卡 original.value 完整边界原句（540 条含分号的多重边界已整句还原，原 v3.3 截到分号前）；名师本质句 825 条为编者据原卡定位提炼，不冒充原文，全库 825/825 全覆盖（其中必掌握层 572/572 全覆盖），质量体检 825/825 全检：去重 825、引号括号全配平、无占位、长度 ${qualityStats.minLen}–${qualityStats.maxLen} 字（中位 ${qualityStats.medianLen} 字）；人工事实审校 64 条（超 100 字长句 19 + v3.6 新增措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20）逐条通过、0 缺陷，其余 761 条为结构全检、未逐条专家复审；按层级学：必掌握 572 / 掌握 149 / 了解 104，可一键筛选，原卡层级为 必掌握/掌握/了解 三档；口述稿 825 条收束段按层级补「学到什么程度」，自测弹层按层级生成 3 条达标线 + 3 条 rubric，三条全勾才可标记已讲出，并带分层进度；知识坐标 825 条逐字取原卡 original.value；21 条误切/丢项 + 2 条引号不配 + 4 条截断名在展示层编校修并逐项核源（共 29 条记录，其中 4 条截断名另计），P-206/P-402 源文件未改待回填），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录只存本机浏览器，不上传。</div>
   </footer>
 </main>
 <div class="p2-modal" id="p2-modal" hidden>
@@ -902,10 +938,16 @@ const html = `<!doctype html>
       <div class="p2-quizcard" id="p2-talk-quizcard">
         <p class="p2-quizhint">合上讲稿，先自己开口讲 30 秒，再对答案。</p>
         <p class="p2-quizname" id="p2-quiz-name"></p>
-        <ol class="p2-quizprompts"><li>本质抓什么？用一句话说清。</li><li>题面出现什么信号，要想到它？</li><li>破题分几步？最容易丢分的是哪几步？</li></ol>
-        <button type="button" id="p2-talk-reveal">看老师讲透</button>
+        <p class="p2-quizgoal" id="p2-quiz-goal"></p>
+        <ol class="p2-quizprompts" id="p2-quiz-prompts"><li>本质抓什么？用一句话说清。</li><li>题面出现什么信号，要想到它？</li><li>破题分几步？最容易丢分的是哪几步？</li></ol>
+        <button type="button" class="p2-btn--primary" id="p2-talk-reveal">看老师讲透</button>
       </div>
       <div id="p2-talk-answer" hidden>
+        <div class="p2-rubric" id="p2-rubric">
+          <div class="p2-rubric-head"><b>本层达标线</b><span id="p2-rubric-title"></span><em id="p2-rubric-score">0 / 3</em></div>
+          <div class="p2-rubric-items" id="p2-rubric-items"></div>
+          <p class="p2-rubric-tip" id="p2-rubric-tip">三条都勾上，「我讲清楚了」才可点；只勾到一部分就先点「还卡住，再看一遍」。</p>
+        </div>
         <div class="p2-talkscript" id="p2-talk-script2"></div>
         <div class="p2-markrow"><span>这一条你讲出来了吗？</span><button type="button" class="p2-btn--primary" id="p2-mark-ok">我讲清楚了</button><button type="button" id="p2-mark-stuck">还卡住，再看一遍</button><button type="button" class="p2-btn--ghost" id="p2-talk-next">下一条 →</button></div>
       </div>
@@ -919,11 +961,11 @@ const html = `<!doctype html>
 
 const out = path.join(HERE, 'index.html');
 fs.writeFileSync(out, html, 'utf8');
-fs.writeFileSync(path.join(HERE, 'quality-review-v38.json'), JSON.stringify(qualityReview, null, 2) + '\n', 'utf8');
+fs.writeFileSync(path.join(HERE, 'quality-review-v39.json'), JSON.stringify(qualityReview, null, 2) + '\n', 'utf8');
 const sha = crypto.createHash('sha256').update(html).digest('hex');
 const report = {
   generatedAt: '2026-12-29',
-  schema: 'p209-exam-fusion/v3.8',
+  schema: 'p209-exam-fusion/v3.9',
   file: '回执/P-209/prototype/v2/index.html',
   bytes: Buffer.byteLength(html),
   sha256: sha,
@@ -940,7 +982,7 @@ const report = {
   }
 };
 fs.writeFileSync(path.join(HERE, 'report.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
-console.log(`P-209 v3.8 preview written: bytes=${report.bytes} sha256=${sha} daysLeft=${daysLeft} methods=${records.length} missingRows=${missingRows} essence=${JSON.stringify(essenceStats)} lecture=${JSON.stringify(lectureStats)} curation=${JSON.stringify(curationStats)} coverage=${JSON.stringify(coverageStats)} quality=${JSON.stringify(qualityStats)} review=${JSON.stringify(qualityReview.summary)}`);
+console.log(`P-209 v3.9 preview written: bytes=${report.bytes} sha256=${sha} daysLeft=${daysLeft} methods=${records.length} missingRows=${missingRows} essence=${JSON.stringify(essenceStats)} lecture=${JSON.stringify(lectureStats)} curation=${JSON.stringify(curationStats)} coverage=${JSON.stringify(coverageStats)} quality=${JSON.stringify(qualityStats)} review=${JSON.stringify(qualityReview.summary)}`);
 const checks = {
   subjects6: (html.match(/class="p2-subject"/g) || []).length === 6,
   methodRows825: (html.match(/<details class="p2-mrow"/g) || []).length === 825,
@@ -958,8 +1000,9 @@ const checks = {
   quality825: qualityStats.total === 825 && qualityStats.withCore === 825 && qualityStats.unique === 825 && qualityStats.duplicates === 0 && qualityStats.empty === 0 && qualityStats.placeholders === 0 && qualityStats.badEnd === 0 && qualityStats.unbalanced === 0 && qualityStats.minLen === 33 && qualityStats.maxLen === 129 && qualityStats.medianLen === 62 && html.includes('id="p2-qualbar"') && html.includes('data-qual-unique="825"') && html.includes('data-qual-placeholder="0"') && html.includes('data-qual-unbalanced="0"'),
   levelFilter825: coverageStats.byLevel['必掌握']?.total === 572 && coverageStats.byLevel['掌握']?.total === 149 && coverageStats.byLevel['了解']?.total === 104 && (html.match(/data-level="必掌握"/g) || []).length === 572 && (html.match(/data-level="掌握"/g) || []).length === 149 && (html.match(/data-level="了解"/g) || []).length === 104 && (html.match(/class="p2-lvchip( is-on)?"/g) || []).length === 4 && (html.match(/data-level-hint="/g) || []).length === 825,
   levelClosing825: lectureStats.withLevelClosing === 825 && lectureStats.closingByLevel['必掌握'] === 572 && lectureStats.closingByLevel['掌握'] === 149 && lectureStats.closingByLevel['了解'] === 104 && (html.match(/这一条在必掌握层：/g) || []).length === 572 && (html.match(/这一条在掌握层：/g) || []).length === 149 && (html.match(/这一条在了解层：/g) || []).length === 104,
-  qualityReview44: qualityReview.summary.priorityChecked === 34 && qualityReview.summary.long === 19 && qualityReview.summary.wordingVariant === 15 && qualityReview.summary.spotChecked === 10 && qualityReview.summary.factChecked === 44 && qualityReview.summary.defects === 0 && qualityReview.records.length === 825 && qualityReview.records.filter((x) => x.factReview === 'priority-checked').length === 34 && qualityReview.records.filter((x) => x.factReview === 'spot-checked').length === 10 && (html.match(/data-audit-item="1"/g) || []).length === 44 && (html.match(/data-audit-kind="long"/g) || []).length === 19 && (html.match(/data-audit-kind="variant"/g) || []).length === 15 && (html.match(/data-audit-kind="spot"/g) || []).length === 10 && html.includes('id="p2-audit"') && html.includes('data-audit-fact="44"') && html.includes('data-audit-defects="0"') && html.includes('data-audit-open="P206-EXAM-0817"'),
-  talkLevelUi: html.includes('id="p2-talk-level"') && html.includes('id="p2-talk-levelhint"') && html.includes('id="p2-lvprogress"') && html.includes('分层进度：必掌握 0 / 572 · 掌握 0 / 149 · 了解 0 / 104') && html.includes('id="p2-talk-levelhint"'),
+  qualityReview64: qualityReview.summary.priorityChecked === 34 && qualityReview.summary.long === 19 && qualityReview.summary.wordingVariant === 15 && qualityReview.summary.spotChecked === 10 && qualityReview.summary.secondBatch === 20 && qualityReview.summary.factChecked === 64 && qualityReview.summary.structuralOnly === 761 && qualityReview.summary.defects === 0 && qualityReview.records.length === 825 && qualityReview.records.filter((x) => x.factReview === 'priority-checked').length === 34 && qualityReview.records.filter((x) => x.factReview === 'spot-checked').length === 10 && qualityReview.records.filter((x) => x.factReview === 'second-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'structural-only').length === 761 && (html.match(/data-audit-item="1"/g) || []).length === 64 && (html.match(/data-audit-kind="long"/g) || []).length === 19 && (html.match(/data-audit-kind="variant"/g) || []).length === 15 && (html.match(/data-audit-kind="spot"/g) || []).length === 10 && (html.match(/data-audit-kind="batch2"/g) || []).length === 20 && html.includes('id="p2-audit"') && html.includes('data-audit-fact="64"') && html.includes('data-audit-batch2="20"') && html.includes('data-audit-defects="0"') && html.includes('data-audit-open="P206-EXAM-0817"') && html.includes('人工审校 <strong>64</strong> 条 · 缺陷 <strong>0</strong>'),
+  quizRubric3: Object.values(LEVEL_QUIZ).every((x) => x.line && x.prompts.length === 3 && x.rubric.length === 3) && html.includes('id="p2-quiz-goal"') && html.includes('id="p2-quiz-prompts"') && html.includes('id="p2-rubric"') && html.includes('id="p2-rubric-score"') && html.includes('id="p2-rubric-items"') && html.includes('id="p2-rubric-title"') && html.includes('var LEVEL_QUIZ=') && html.includes('三条都勾上，「我讲清楚了」才可点') && html.includes("lv+'层 · 达标 '"),
+  talkLevelUi: html.includes('id="p2-talk-level"') && html.includes('id="p2-talk-levelhint"') && html.includes('id="p2-lvprogress"') && html.includes('分层进度：必掌握 0 / 572 · 掌握 0 / 149 · 了解 0 / 104') && html.includes('id="p2-quiz-goal"') && html.includes('id="p2-rubric"'),
   fieldFix: (html.match(/data-field-fix="1"/g) || []).length === 25 && curationStats.fieldFixed === 23 && curationStats.textFixed === 2 && curationStats.nameFixed === 4,
   talkUi: html.includes('id="p2-talkq"') && html.includes('id="p2-modal"') && html.includes('id="p2-talklist"') && (html.match(/<option value=/g) || []).length >= 400,
   nineFaces54: (html.match(/class="p2-face( is-gap)?"/g) || []).length === 54,

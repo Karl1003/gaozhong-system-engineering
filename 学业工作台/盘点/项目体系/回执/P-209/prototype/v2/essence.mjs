@@ -97,12 +97,18 @@ export function buildCoordinate(r) {
 }
 
 function parseBoundaryClause(raw) {
-  const pieces = String(raw || '').split(/[。；;]/).map((s) => s.trim()).filter(Boolean);
-  for (const p of pieces) {
-    const m = p.match(/^(.{0,40}?)[=＝](.+)$/);
-    if (m && /^(与|和)|边界|差异|区别/.test(m[1]) && m[2].trim().length >= 6) return { raw: p, left: m[1].trim(), right: m[2].trim() };
-  }
-  return null;
+  const text = String(raw || '').trim();
+  const starts = text.match(/(?:与|和)[^。；;]{0,40}?(?:边界|差异|区别)\s*[=＝]/);
+  if (!starts || starts.index < 0) return null;
+  const rest = text.slice(starts.index);
+  const end = rest.indexOf('。');
+  const sentence = (end >= 0 ? rest.slice(0, end) : rest).trim();
+  const eq = sentence.search(/[=＝]/);
+  if (eq < 0) return null;
+  const left = sentence.slice(0, eq).trim();
+  const right = sentence.slice(eq + 1).trim();
+  if (right.length < 6) return null;
+  return { raw: sentence, left, right };
 }
 
 export function buildSourceMeaning(r) {
@@ -114,7 +120,7 @@ export function buildSourceMeaning(r) {
 }
 
 function spoken(s) {
-  return String(s || '').trim().replace(/\s*[=＝]\s*/, '：');
+  return String(s || '').trim().replace(/\s*[=＝]\s*/g, '：');
 }
 
 export function buildEssence(r) {

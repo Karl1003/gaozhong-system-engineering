@@ -3,15 +3,15 @@
   "projectId": "P-300",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "巧传成范-大项目 第三十八次接力（卡 3 许可一手核）",
-  "nextAction": "第三十八次：一手核 Falstad Circuit Simulator 许可——GitHub API repos/pfalstad/circuitjs1 → license.spdx_id = \"GPL-2.0\"，与第三方一致；卡 3 的「待一手核」已改为已核，结论不变（不并入代码，只借读图法与交互）。下一棒：① 第 2 批余下 three.js / ChemCollective / GeoGebra / axe-core / OpenStax；② 主线合入 实验索引 / 3D 样板 / labnotes / fulllab 入口候选，先修 phy-equilibrium F 最小值 读数 bug。",
+  "updatedBy": "巧传成范-大项目 第三十九次接力（卡 4 three.js MIT 一手核 + 卡 1 补核）",
+  "nextAction": "第三十九次：一手核 mrdoob/three.js → spdx_id MIT（写卡 4）；补核 3dmol/3Dmol.js → GitHub API 返回 NOASSERTION（LICENSE 自定义文本，官方文档写 BSD-3-Clause，LICENSE 原文待读）。下一棒：① 第 2 批余下 ChemCollective / GeoGebra / axe-core / OpenStax；② 主线合入 实验索引 / 3D 样板 / labnotes / fulllab 入口候选，先修 phy-equilibrium F 最小值 读数 bug。",
   "blockedBy": [],
   "focus": [
     "P-310",
     "P-301",
     "P-302"
   ],
-  "lastReceipt": "回执/P-300/20261229-第三十八次接力-卡3许可一手核.md",
+  "lastReceipt": "回执/P-300/20261229-第三十九次接力-卡4threejs与卡1补核.md",
   "workItems": [
     {
       "id": "P-300-E01",

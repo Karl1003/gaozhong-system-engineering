@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-29",
+  "scope": "只读汇总（P-403 P0 / P-402-P210 / P-405 移交单 / P-404 前置条件）",
+  "rows": [
+    {
+      "key": "P403-P0",
+      "ok": true,
+      "exit": 0,
+      "items": 3,
+      "summary": {},
+      "verdicts": [
+        "P0-1:现状唯一但无闸门（负例不会被拦）",
+        "P0-4:FAIL",
+        "P0-5:FAIL"
+      ]
+    },
+    {
+      "key": "P402-P210",
+      "ok": true,
+      "exit": 0,
+      "items": 8,
+      "summary": {},
+      "verdicts": [
+        "IF-02:两份 generated 同日、counts 逐项相等（同源双份现状成立）",
+        "IF-05:语英节级题型 0、挂题 0（与清单一致）",
+        "IF-13:1182 复核一致",
+        "IF-11:未含 quarantined（与清单一致）",
+        "IF-17:两处均 0 命中（学习 active 32 / 工厂 50 无该字段）",
+        "IF-21:P-210 状态已刷新为六科样板对账 → P-402 侧 Q9 需同步",
+        "IF-22:应用阶段包仅含 SX-4-4，未见 WL-3-4（P-210 所述 SX-4-4/WL-3-4 待核来源）",
+        "IF-23:仍为 v1.1（未见 v1.2）"
+      ]
+    },
+    {
+      "key": "P405-HANDOFF",
+      "ok": true,
+      "exit": 0,
+      "items": 21,
+      "summary": {
+        "total": 21,
+        "landed": 0,
+        "notLanded": 21,
+        "caseMax": 23,
+        "caseTitles": 23,
+        "patchesLines": 19,
+        "stateStatus": "待命",
+        "stateUpdatedBy": "init",
+        "stateLastReceipt": null,
+        "hasLianhenScript": false,
+        "selfcheckDuplicateBranch": true,
+        "auditNeed": "\"补在哪\", \"为什么\", \"何时转正或拆\", \"状态\"",
+        "dispatchHasOverride": true
+      },
+      "verdicts": [
+        "H-01:open",
+        "H-02:open",
+        "H-03:open",
+        "H-04:open",
+        "H-05:open",
+        "H-06:open",
+        "H-07:open",
+        "H-08:open",
+        "H-09:open",
+        "H-10:open",
+        "H-11:open",
+        "H-12:open",
+        "H-13:open",
+        "H-14:open",
+        "H-15:open",
+        "H-16:open",
+        "H-17:open",
+        "H-18:open",
+        "H-19:open",
+        "H-20:open",
+        "H-21:open"
+      ]
+    },
+    {
+      "key": "P404-PREREQ",
+      "ok": true,
+      "exit": 0,
+      "items": 5,
+      "summary": {
+        "gateCount": 28,
+        "checkAllHasContrast": true,
+        "checkAllHasStyleDiff": true
+      },
+      "verdicts": [
+        "item-9:脚本 PASS 且在门禁；P-100/P-103 书面确认未见 → 降 WARN 前置条件 1 未满足",
+        "item-13:口径矛盾成立：脚本在、check-all 调用、实跑 12/12 PASS；README 仍写「已撤回/未接入门禁」→ 先裁口径",
+        "item-3:第三轮已收口为「有事故记录（拦截到）」→ 移出降级候选；本轮仅确认锚点文件存在",
+        "item-15:脚本 PASS；性能项为观察/WARN 口径 → 无降级空间",
+        "item-17:体积超线已 WARN、exit 0 → 可并入第 15 项（配退候选）"
+      ]
+    }
+  ]
+}

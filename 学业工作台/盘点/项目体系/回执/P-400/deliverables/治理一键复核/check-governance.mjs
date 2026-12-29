@@ -1,0 +1,39 @@
+// 治理一键只读复核（P-400 第十九次接力）——只读汇总，不改任何文件。
+// 用法：node check-governance.mjs
+// 作用：依次运行 4 个只读子脚本（P-403 P0 / P-402-P210 / P-405 移交单 / P-404 前置条件），
+//       汇总为一张「治理复核总表」，输出 JSON 并落盘 result.json（仅写本目录）。
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, '../../../../../../'); // 学业工作台
+const sub = path.join(root, '盘点/项目体系/回执/P-400/subagents');
+
+const jobs = [
+  { key: 'P403-P0', script: path.join(sub, 'p403-p0-rerun/check-p0.mjs'), res: path.join(sub, 'p403-p0-rerun/result.json') },
+  { key: 'P402-P210', script: path.join(sub, 'p402-p210-pending/check-pending.mjs'), res: path.join(sub, 'p402-p210-pending/result.json') },
+  { key: 'P405-HANDOFF', script: path.join(sub, 'p405-handoff-check/check-handoff.mjs'), res: path.join(sub, 'p405-handoff-check/result.json') },
+  { key: 'P404-PREREQ', script: path.join(sub, 'p404-prereq-check/check-prereq.mjs'), res: path.join(sub, 'p404-prereq-check/result.json') },
+];
+
+const rows = [];
+for (const j of jobs) {
+  if (!fs.existsSync(j.script)) { rows.push({ key: j.key, ok: false, note: '脚本缺失' }); continue; }
+  const r = spawnSync(process.execPath, [j.script], { cwd: root, encoding: 'utf8', timeout: 180000 });
+  let data = null;
+  try { data = JSON.parse(fs.readFileSync(j.res, 'utf8')); } catch { /* ignore */ }
+  rows.push({
+    key: j.key,
+    ok: r.status === 0,
+    exit: r.status,
+    items: data ? (data.items || []).length : 0,
+    summary: data ? (data.summary || {}) : {},
+    verdicts: data ? (data.items || []).map((i) => `${i.id}:${i.verdict || (i.landed ? 'landed' : 'open')}`) : [],
+  });
+}
+
+const out = { date: '2026-12-29', scope: '只读汇总（P-403 P0 / P-402-P210 / P-405 移交单 / P-404 前置条件）', rows };
+console.log(JSON.stringify(out, null, 2));
+fs.writeFileSync(path.join(here, 'result.json'), JSON.stringify(out, null, 2));

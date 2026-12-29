@@ -3,15 +3,15 @@
   "projectId": "P-400",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "法依程式-大项目 第三十次接力",
-  "nextAction": "第三十次接力完成：human-store 自测 12 用例（selftest-human-store.mjs，12/12 exit 0）、受理包一页看（3 份可受理提案：闸门入 check-all、人的系统落位与录入器接入、减键与计划心理收录；各带受理方/改哪/验收命令）、方案与 README 补自测命令。下一棒：总装/主线受理 3 份提案；本体表/接口契约落产品；录入器入口与数据源拍板；12-30 起新卡（提案与 P-400 回执）按五步三刀声明写。",
+  "updatedBy": "法依程式-大项目 第三十一次接力",
+  "nextAction": "第三十一次接力完成：P-404 闸门落产品复核 4/4 通过（应用/scripts/check-se-declaration.mjs root=应用/scripts 上两级且只读不写 result.json；check-all.ps1 28 步含「系统工程声明」无「载荷」；gate-catalog 28 项含 se-declaration 无 payload；check-budget.mjs:64 载荷观察并入只 WARN）；产品闸门实跑 exit 0（total 38/新卡 0/fail 0/legacy 38 缺 33），反例 exit 1，正例/旧卡 exit 0。下一棒（按总装）：① 本体表与接口契约落产品（需主线写权，先出提案）；② 录入器 v0.2 产品落位与数据落盘位置定稿（已有提案 P-400-20261229-人的系统落位与录入器接入，待总装/主线拍板）；③ 12-30 起新卡按五步三刀 5 行声明写。",
   "blockedBy": [],
   "focus": [
     "P-402",
     "P-403",
     "P-405"
   ],
-  "lastReceipt": "回执/P-400/20261229-第三十次接力-human-store自测与受理包.md",
+  "lastReceipt": "回执/P-400/20261229-第三十一次接力-P404落产品复核回执.md",
   "workItems": [
     {
       "id": "P-400-E01",

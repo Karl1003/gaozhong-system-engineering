@@ -12,16 +12,27 @@ if (!Array.isArray(plan.items) || !plan.items.length) errors.push('items 为空'
 if (!plan.source || !plan.source.id || !plan.source.version) errors.push('source 缺 id/version');
 
 const validCodes = new Set(['R1', 'R2', 'R3', 'R4', 'R5']);
+const validSources = new Set(['dueQueue', 'slice', 'stage', 'self']);
+const validDeferredReasons = new Set(['CAPACITY', 'USER_DEFERRED', 'LOWER_PRIORITY']);
 let minutes = 0;
 const ids = new Set();
 for (const it of plan.items || []) {
   for (const k of ['unitId', 'taskId', 'title', 'reasonCode', 'minutes']) if (it[k] === undefined) errors.push(`item 缺 ${k}`);
   if (!validCodes.has(it.reasonCode)) errors.push(`reasonCode 非法: ${it.reasonCode}`);
+  if (it.source !== undefined && !validSources.has(it.source)) errors.push(`source 非法: ${it.source}`);
   if (ids.has(it.taskId)) errors.push(`taskId 重复: ${it.taskId}`);
   ids.add(it.taskId);
   minutes += Number(it.minutes) || 0;
 }
-if (minutes > Number(plan.capacityMin)) errors.push(`items 总分钟 ${minutes} 超过 capacityMin ${plan.capacityMin}`);
+if (minutes > Number(plan.capacityMin)) {
+  const singleOverflow = (plan.items || []).length === 1 && plan.items[0].reasonCode === 'R1' && plan.items[0].overflow === true;
+  if (!singleOverflow) errors.push(`items 总分钟 ${minutes} 超过 capacityMin ${plan.capacityMin}（仅单件 R1 可带 overflow:true 例外）`);
+}
+if ((plan.items || []).length > 1 && (plan.items || []).some(it => it.overflow === true)) errors.push('overflow:true 只能用于单件 R1 超容例外');
+for (const df of plan.deferred || []) {
+  if (!df.taskId) errors.push('deferred 缺 taskId');
+  if (!validDeferredReasons.has(df.deferredReason)) errors.push(`deferredReason 非法: ${df.deferredReason}`);
+}
 
 function project(plan) {
   const done = plan.items.filter(it => it.done === true).length;

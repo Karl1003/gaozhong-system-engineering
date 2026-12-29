@@ -3,11 +3,11 @@
   "projectId": "P-201",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "P-200 角色模拟 P-201（接口稿）",
-  "nextAction": "接口稿 v0 已交（回执/P-201/，check-today-plan PASS），待总装/主线审后改应用并补容量边界测试；本窗暂无可做项。",
+  "updatedBy": "P-200 第十六次接力（v0.1契约更新）",
+  "nextAction": "todayPlan 契约 v0.1 已更新（source可选、deferredReason三值、单件R1 overflow例外），check-today-plan PASS；下一棒：P-201/P-204/P-208 以 v0.1 对齐，应用层落字段归主线",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": "回执/P-201/20261229-P201接口稿-回执.md",
+  "lastReceipt": "回执/P-201/20261229-契约v0.1更新-回执.md",
   "workItems": [
     {
       "id": "P-201-E01",

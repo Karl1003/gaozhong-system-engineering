@@ -1,0 +1,580 @@
+{
+  "generatedAt": "2026-12-29",
+  "subject": {
+    "YW": {
+      "code": "YW",
+      "name": "语文",
+      "book": "必修上册",
+      "chapters": 9,
+      "sections": 43,
+      "nodes": 319,
+      "entries": 0,
+      "active": 0,
+      "needsRepair": 0,
+      "quarantined": 0,
+      "quiz": 23,
+      "gap": 104,
+      "gapAll": 116,
+      "open": 29,
+      "filled": 1,
+      "factoryActive": 0,
+      "priority": "P2"
+    },
+    "SX": {
+      "code": "SX",
+      "name": "数学",
+      "book": "必修第一册",
+      "chapters": 6,
+      "sections": 25,
+      "nodes": 205,
+      "entries": 672,
+      "active": 32,
+      "needsRepair": 628,
+      "quarantined": 12,
+      "quiz": 1074,
+      "gap": 86,
+      "gapAll": 122,
+      "open": 18,
+      "filled": 2,
+      "factoryActive": 16,
+      "priority": "P1"
+    },
+    "YY": {
+      "code": "YY",
+      "name": "英语",
+      "book": "必修第一册",
+      "chapters": 6,
+      "sections": 41,
+      "nodes": 270,
+      "entries": 0,
+      "active": 0,
+      "needsRepair": 0,
+      "quarantined": 0,
+      "quiz": 268,
+      "gap": 75,
+      "gapAll": 83,
+      "open": 19,
+      "filled": 0,
+      "factoryActive": 0,
+      "priority": "P2"
+    },
+    "WL": {
+      "code": "WL",
+      "name": "物理",
+      "book": "必修第一册",
+      "chapters": 4,
+      "sections": 19,
+      "nodes": 39,
+      "entries": 63,
+      "active": 0,
+      "needsRepair": 63,
+      "quarantined": 0,
+      "quiz": 307,
+      "gap": 26,
+      "gapAll": 28,
+      "open": 2,
+      "filled": 2,
+      "factoryActive": 14,
+      "priority": "P0"
+    },
+    "HX": {
+      "code": "HX",
+      "name": "化学",
+      "book": "必修第一册",
+      "chapters": 4,
+      "sections": 11,
+      "nodes": 81,
+      "entries": 72,
+      "active": 0,
+      "needsRepair": 72,
+      "quarantined": 0,
+      "quiz": 366,
+      "gap": 63,
+      "gapAll": 69,
+      "open": 12,
+      "filled": 3,
+      "factoryActive": 19,
+      "priority": "P0"
+    },
+    "SW": {
+      "code": "SW",
+      "name": "生物",
+      "book": "必修1",
+      "chapters": 6,
+      "sections": 19,
+      "nodes": 33,
+      "entries": 8,
+      "active": 0,
+      "needsRepair": 8,
+      "quarantined": 0,
+      "quiz": 34,
+      "gap": 44,
+      "gapAll": 48,
+      "open": 5,
+      "filled": 4,
+      "factoryActive": 1,
+      "priority": "P0"
+    }
+  },
+  "chapters": [
+    {
+      "sub": "SX",
+      "ch": "SX-C5",
+      "title": "第五章 三角函数",
+      "active": 1,
+      "needsRepair": 235,
+      "entries": 236
+    },
+    {
+      "sub": "SX",
+      "ch": "SX-C4",
+      "title": "第四章 指数函数与对数函数",
+      "active": 30,
+      "needsRepair": 114,
+      "entries": 156
+    },
+    {
+      "sub": "SX",
+      "ch": "SX-C1",
+      "title": "第一章 集合与常用逻辑用语",
+      "active": 0,
+      "needsRepair": 105,
+      "entries": 105
+    },
+    {
+      "sub": "SX",
+      "ch": "SX-C3",
+      "title": "第三章 函数的概念与性质",
+      "active": 1,
+      "needsRepair": 101,
+      "entries": 102
+    },
+    {
+      "sub": "SX",
+      "ch": "SX-C2",
+      "title": "第二章 一元二次函数、方程和不等式",
+      "active": 0,
+      "needsRepair": 73,
+      "entries": 73
+    },
+    {
+      "sub": "WL",
+      "ch": "WL-C3",
+      "title": "第三章 相互作用——力",
+      "active": 0,
+      "needsRepair": 22,
+      "entries": 22
+    },
+    {
+      "sub": "HX",
+      "ch": "HX-C4",
+      "title": "第四章 物质结构 元素周期律",
+      "active": 0,
+      "needsRepair": 21,
+      "entries": 21
+    },
+    {
+      "sub": "HX",
+      "ch": "HX-C2",
+      "title": "第二章 海水中的重要元素——钠和氯",
+      "active": 0,
+      "needsRepair": 18,
+      "entries": 18
+    },
+    {
+      "sub": "HX",
+      "ch": "HX-C3",
+      "title": "第三章 铁 金属材料",
+      "active": 0,
+      "needsRepair": 17,
+      "entries": 17
+    },
+    {
+      "sub": "HX",
+      "ch": "HX-C1",
+      "title": "第一章 物质及其变化",
+      "active": 0,
+      "needsRepair": 16,
+      "entries": 16
+    },
+    {
+      "sub": "WL",
+      "ch": "WL-C2",
+      "title": "第二章 匀变速直线运动的研究",
+      "active": 0,
+      "needsRepair": 14,
+      "entries": 14
+    },
+    {
+      "sub": "WL",
+      "ch": "WL-C4",
+      "title": "第四章 运动和力的关系",
+      "active": 0,
+      "needsRepair": 14,
+      "entries": 14
+    },
+    {
+      "sub": "WL",
+      "ch": "WL-C1",
+      "title": "第一章 运动的描述",
+      "active": 0,
+      "needsRepair": 13,
+      "entries": 13
+    },
+    {
+      "sub": "SW",
+      "ch": "SW-C1",
+      "title": "第1章 走近细胞",
+      "active": 0,
+      "needsRepair": 5,
+      "entries": 5
+    },
+    {
+      "sub": "SW",
+      "ch": "SW-C5",
+      "title": "第5章 细胞的能量供应和利用",
+      "active": 0,
+      "needsRepair": 3,
+      "entries": 3
+    }
+  ],
+  "topTypes": [
+    {
+      "id": "SX-5-4-T2",
+      "name": "单调区间、最值与对称性",
+      "count": 32
+    },
+    {
+      "id": "SX-5-2-T3",
+      "name": "同角三角函数基本关系",
+      "count": 25
+    },
+    {
+      "id": "SX-4-5-T3",
+      "name": "指数、对数模型与增长趋势比较",
+      "count": 24
+    },
+    {
+      "id": "SX-5-5-T1",
+      "name": "两角和差公式求值与化简",
+      "count": 22
+    },
+    {
+      "id": "SX-2-3-T1",
+      "name": "解一元二次不等式",
+      "count": 20
+    },
+    {
+      "id": "SX-5-1-T1",
+      "name": "任意角与终边相同的角",
+      "count": 20
+    },
+    {
+      "id": "SX-3-2-T3",
+      "name": "奇偶性与对称性",
+      "count": 19
+    },
+    {
+      "id": "SX-1-5-T1",
+      "name": "全称、存在量词命题真假判断",
+      "count": 18
+    },
+    {
+      "id": "SX-5-4-T1",
+      "name": "周期与五点法作图",
+      "count": 17
+    },
+    {
+      "id": "SX-3-2-T1",
+      "name": "单调性判断、证明与单调区间",
+      "count": 16
+    },
+    {
+      "id": "SX-5-5-T3",
+      "name": "辅助角、半角与恒等证明",
+      "count": 16
+    },
+    {
+      "id": "SX-4-3-T2",
+      "name": "对数运算法则与化简求值",
+      "count": 15
+    },
+    {
+      "id": "SX-4-5-T1",
+      "name": "零点定义与零点存在定理",
+      "count": 15
+    },
+    {
+      "id": "SX-5-5-T2",
+      "name": "二倍角与降幂公式",
+      "count": 15
+    },
+    {
+      "id": "SX-1-3-T1",
+      "name": "交集与并集运算",
+      "count": 14
+    },
+    {
+      "id": "SX-5-3-T1",
+      "name": "诱导公式化简求值",
+      "count": 14
+    },
+    {
+      "id": "SX-5-4-T3",
+      "name": "比较大小与解三角不等式",
+      "count": 14
+    },
+    {
+      "id": "SX-2-3-T2",
+      "name": "含参不等式与性质综合",
+      "count": 13
+    },
+    {
+      "id": "SX-5-2-T1",
+      "name": "任意角三角函数定义与求值",
+      "count": 13
+    },
+    {
+      "id": "SX-1-3-T2",
+      "name": "补集与全集运算",
+      "count": 12
+    },
+    {
+      "id": "SX-2-2-T1",
+      "name": "直接用基本不等式求最值",
+      "count": 12
+    },
+    {
+      "id": "SX-3-1-T1",
+      "name": "函数概念判断与同一个函数",
+      "count": 12
+    },
+    {
+      "id": "SX-3-1-T2",
+      "name": "定义域与值域",
+      "count": 12
+    },
+    {
+      "id": "SX-5-1-T3",
+      "name": "弧长公式与扇形面积",
+      "count": 10
+    },
+    {
+      "id": "SX-1-2-T1",
+      "name": "子集、真子集与集合相等判断",
+      "count": 9
+    }
+  ],
+  "topics": [
+    {
+      "subject": "SX",
+      "id": "SX-T-FX",
+      "title": "函数专题",
+      "gap": 28,
+      "gapAll": 57,
+      "open": 3,
+      "filled": 1,
+      "dims": 8
+    },
+    {
+      "subject": "WL",
+      "id": "WL-T-LX",
+      "title": "力学专题",
+      "gap": 26,
+      "gapAll": 28,
+      "open": 2,
+      "filled": 2,
+      "dims": 5
+    },
+    {
+      "subject": "HX",
+      "id": "HX-T-SY",
+      "title": "化学实验基础专题",
+      "gap": 23,
+      "gapAll": 25,
+      "open": 4,
+      "filled": 1,
+      "dims": 7
+    },
+    {
+      "subject": "SW",
+      "id": "SW-T-XB",
+      "title": "细胞生物学专题",
+      "gap": 23,
+      "gapAll": 25,
+      "open": 1,
+      "filled": 3,
+      "dims": 4
+    },
+    {
+      "subject": "YY",
+      "id": "YY-T-DX",
+      "title": "读后续写专题",
+      "gap": 23,
+      "gapAll": 25,
+      "open": 5,
+      "filled": 0,
+      "dims": 5
+    },
+    {
+      "subject": "SX",
+      "id": "SX-T-SJ",
+      "title": "三角函数与解三角形专题",
+      "gap": 22,
+      "gapAll": 25,
+      "open": 5,
+      "filled": 0,
+      "dims": 8
+    },
+    {
+      "subject": "HX",
+      "id": "HX-T-WJ",
+      "title": "无机化学专题",
+      "gap": 21,
+      "gapAll": 23,
+      "open": 3,
+      "filled": 1,
+      "dims": 5
+    },
+    {
+      "subject": "SW",
+      "id": "SW-T-DA",
+      "title": "代谢与能量专题",
+      "gap": 21,
+      "gapAll": 23,
+      "open": 4,
+      "filled": 1,
+      "dims": 6
+    },
+    {
+      "subject": "YW",
+      "id": "YW-T-XZ",
+      "title": "写作·议论文专题",
+      "gap": 20,
+      "gapAll": 22,
+      "open": 5,
+      "filled": 1,
+      "dims": 6
+    },
+    {
+      "subject": "HX",
+      "id": "HX-T-JG",
+      "title": "结构化学专题",
+      "gap": 19,
+      "gapAll": 21,
+      "open": 5,
+      "filled": 1,
+      "dims": 5
+    },
+    {
+      "subject": "SX",
+      "id": "SX-T-XL",
+      "title": "平面向量专题",
+      "gap": 19,
+      "gapAll": 21,
+      "open": 5,
+      "filled": 0,
+      "dims": 6
+    },
+    {
+      "subject": "YW",
+      "id": "YW-T-GD",
+      "title": "古代诗歌与默写专题",
+      "gap": 19,
+      "gapAll": 21,
+      "open": 5,
+      "filled": 0,
+      "dims": 6
+    },
+    {
+      "subject": "YW",
+      "id": "YW-T-WX",
+      "title": "文学类文本阅读专题",
+      "gap": 18,
+      "gapAll": 20,
+      "open": 5,
+      "filled": 0,
+      "dims": 6
+    },
+    {
+      "subject": "YY",
+      "id": "YY-T-YD",
+      "title": "阅读理解专题",
+      "gap": 18,
+      "gapAll": 20,
+      "open": 5,
+      "filled": 0,
+      "dims": 5
+    },
+    {
+      "subject": "YY",
+      "id": "YY-T-YY",
+      "title": "应用文写作专题",
+      "gap": 18,
+      "gapAll": 20,
+      "open": 4,
+      "filled": 0,
+      "dims": 5
+    },
+    {
+      "subject": "SX",
+      "id": "SX-T-BD",
+      "title": "不等式专题",
+      "gap": 17,
+      "gapAll": 19,
+      "open": 5,
+      "filled": 1,
+      "dims": 0
+    },
+    {
+      "subject": "YW",
+      "id": "YW-T-YU",
+      "title": "语言文字运用专题",
+      "gap": 17,
+      "gapAll": 19,
+      "open": 5,
+      "filled": 0,
+      "dims": 5
+    },
+    {
+      "subject": "YY",
+      "id": "YY-T-YF",
+      "title": "语法填空专题",
+      "gap": 16,
+      "gapAll": 18,
+      "open": 5,
+      "filled": 0,
+      "dims": 5
+    },
+    {
+      "subject": "YW",
+      "id": "YW-T-WY",
+      "title": "文言文阅读专题",
+      "gap": 15,
+      "gapAll": 17,
+      "open": 4,
+      "filled": 0,
+      "dims": 6
+    },
+    {
+      "subject": "YW",
+      "id": "YW-T-XX",
+      "title": "信息类文本阅读专题",
+      "gap": 15,
+      "gapAll": 17,
+      "open": 5,
+      "filled": 0,
+      "dims": 5
+    }
+  ],
+  "totals": {
+    "gap": 398,
+    "gapAll": 466,
+    "open": 97,
+    "filled": 12,
+    "repairQueue": 771,
+    "mapped": 815,
+    "unmapped": 75,
+    "quiz": 2072
+  }
+}

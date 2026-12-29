@@ -91,12 +91,18 @@ if (fs.existsSync(topicRoot)) {
   }
 }
 
-// 周增量基线：2026-12-21 提交 9387af27
-const BASE = { commit: '9387af27', date: '2026-12-21' };
-let baseQuiz = null, baseManifest = null;
+const snapshotDate = new Date().toISOString().slice(0, 10);
+// 周增量双窗口基线（总装 2026-12-29 拍板：自然周主口径，滚动 7 天并列参考）
+const BASE = { commit: '9387af27', date: '2026-12-21' }; // 归因基线（v0.1 沿用的 -198 归因）
+const BASE_NATURAL = { commit: '21ca94ed', date: '2026-12-28' }; // 周一 00:00 前最后提交
+const BASE_ROLLING = { commit: '3f23a8f9', date: '2026-12-21' }; // 2026-12-22 00:00 前最后提交
+let baseQuiz = null, baseManifest = null, baseBoardIndex = null, baseNaturalManifest = null, baseRollingManifest = null;
 try {
   baseQuiz = JSON.parse(execFileSync('git', ['show', `${BASE.commit}:学业工作台/content/quiz/manifest.json`], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }));
   baseManifest = JSON.parse(execFileSync('git', ['show', `${BASE.commit}:学业工作台/content/manifest.json`], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }));
+  baseBoardIndex = JSON.parse(execFileSync('git', ['show', `${BASE.commit}:学业工作台/content/indexes/board-index.json`], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }));
+  baseNaturalManifest = JSON.parse(execFileSync('git', ['show', `${BASE_NATURAL.commit}:学业工作台/content/manifest.json`], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }));
+  baseRollingManifest = JSON.parse(execFileSync('git', ['show', `${BASE_ROLLING.commit}:学业工作台/content/manifest.json`], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }));
 } catch (e) {
   // 基线不可得时保留 null，页面标待核
 }
@@ -116,9 +122,41 @@ const baseNeeds = qmap.counts.mapped - baseActive - byStatus.quarantined;
 const factoryCreated = (batch.createdAt || '').slice(0, 10);
 const factoryWeek = factoryCreated >= BASE.date ? batch.counts.active : 0;
 
+// 归因：9387af27 → 当前，逐板块对比 board-index count
+const currentBoardIndex = readJson('content/indexes/board-index.json');
+const attribution = [];
+if (baseBoardIndex) {
+  const bm = new Map((baseBoardIndex.boards || []).map((b) => [b.id, b.count]));
+  const cm = new Map((currentBoardIndex.boards || []).map((b) => [b.id, b.count]));
+  for (const id of new Set([...bm.keys(), ...cm.keys()])) {
+    const from = bm.get(id) || 0, to = cm.get(id) || 0;
+    if (from !== to) attribution.push({ id, from, to, delta: to - from });
+  }
+  attribution.sort((a, b) => a.delta - b.delta);
+}
+const attributionTotal = attribution.reduce((n, x) => n + x.delta, 0);
+const attributionGroups = {};
+for (const x of attribution) {
+  const sub = x.id.slice(0, 2);
+  attributionGroups[sub] = (attributionGroups[sub] || 0) + x.delta;
+}
+
+// 双窗口：自然周（周一 00:00 → 快照日）/ 滚动 7 天（2026-12-22 → 快照日）
+const naturalStart = '2026-12-28';
+const rollingStart = '2026-12-22';
+const statusUpdatedSince = (d) => Object.values(admission.statuses || {}).filter((s) => (s.statusUpdatedAt || '') >= d);
+const naturalUpdated = statusUpdatedSince(naturalStart);
+const rollingUpdated = statusUpdatedSince(rollingStart);
+const naturalQuiz = baseNaturalManifest ? baseNaturalManifest.counts.quiz : null;
+const naturalCardsInBoards = baseNaturalManifest ? baseNaturalManifest.counts.cardsInBoards : null;
+const naturalCardsTotal = baseNaturalManifest ? baseNaturalManifest.counts.cardsTotal : null;
+const rollingQuiz = baseRollingManifest ? baseRollingManifest.counts.quiz : null;
+const rollingCardsInBoards = baseRollingManifest ? baseRollingManifest.counts.cardsInBoards : null;
+const rollingCardsTotal = baseRollingManifest ? baseRollingManifest.counts.cardsTotal : null;
+
 const snapshot = {
   schema: 'shouzhong/content-health-snapshot/v1',
-  generatedAt: new Date().toISOString().slice(0, 10),
+  generatedAt: snapshotDate,
   baseline: { ...BASE, note: '周增量基线；基线不可得时对应项为 null/待核' },
   current: {
     learning: {
@@ -161,11 +199,46 @@ const snapshot = {
     cardsTotal: baseManifest ? { from: baseManifest.counts.cardsTotal, to: manifest.counts.cardsTotal, delta: manifest.counts.cardsTotal - baseManifest.counts.cardsTotal } : null,
     factoryActive: { from: 0, to: batch.counts.active, delta: factoryWeek, note: `工厂首批 ${factoryCreated}；基线无工厂账，不并入学习账` },
   },
+  weeklyWindows: {
+    naturalWeek: {
+      label: '自然周（周一 00:00 → 快照日）',
+      range: `${naturalStart} → ${snapshotDate}`,
+      baseline: { ...BASE_NATURAL, note: '周一 00:00 前最后提交；admission-status 在该提交不存在，学习账变化按 statusUpdatedAt 计' },
+      items: {
+        active: { from: currentActive - naturalUpdated.filter((s) => s.status === 'active').length, to: currentActive, delta: naturalUpdated.filter((s) => s.status === 'active').length, note: `本周 statusUpdatedAt≥${naturalStart} 的 active ${naturalUpdated.filter((s) => s.status === 'active').length} 条` },
+        needsRepair: { from: currentNeeds - naturalUpdated.filter((s) => s.status === 'needs-repair').length, to: currentNeeds, delta: naturalUpdated.filter((s) => s.status === 'needs-repair').length },
+        quarantined: { from: byStatus.quarantined - naturalUpdated.filter((s) => s.status === 'quarantined').length, to: byStatus.quarantined, delta: naturalUpdated.filter((s) => s.status === 'quarantined').length },
+        quiz: naturalQuiz === null ? null : { from: naturalQuiz, to: quiz.counts.total, delta: quiz.counts.total - naturalQuiz },
+        cardsInBoards: naturalCardsInBoards === null ? null : { from: naturalCardsInBoards, to: manifest.counts.cardsInBoards, delta: manifest.counts.cardsInBoards - naturalCardsInBoards },
+        cardsTotal: naturalCardsTotal === null ? null : { from: naturalCardsTotal, to: manifest.counts.cardsTotal, delta: manifest.counts.cardsTotal - naturalCardsTotal },
+      },
+    },
+    rolling7d: {
+      label: '滚动 7 天（2026-12-22 → 快照日）',
+      range: `${rollingStart} → ${snapshotDate}`,
+      baseline: { ...BASE_ROLLING, note: '2026-12-22 00:00 前最后提交；该提交无 content/learning/，学习账按 statusUpdatedAt 计' },
+      items: {
+        active: { from: null, to: currentActive, delta: null, note: `周内 statusUpdatedAt≥${rollingStart} 的 active ${rollingUpdated.filter((s) => s.status === 'active').length} 条（12-25 3 + 12-27 29）；基线账缺失` },
+        needsRepair: { from: null, to: currentNeeds, delta: null, note: `周内 statusUpdatedAt≥${rollingStart} 的 needs-repair ${rollingUpdated.filter((s) => s.status === 'needs-repair').length} 条；基线账缺失` },
+        quarantined: { from: null, to: byStatus.quarantined, delta: null },
+        quiz: rollingQuiz === null ? null : { from: rollingQuiz, to: quiz.counts.total, delta: quiz.counts.total - rollingQuiz, note: '含 textbook-b 入题库 +740' },
+        cardsInBoards: rollingCardsInBoards === null ? null : { from: rollingCardsInBoards, to: manifest.counts.cardsInBoards, delta: manifest.counts.cardsInBoards - rollingCardsInBoards, note: '含数学另册归档 -260 与 WL/SW/HX +62' },
+        cardsTotal: rollingCardsTotal === null ? null : { from: rollingCardsTotal, to: manifest.counts.cardsTotal, delta: manifest.counts.cardsTotal - rollingCardsTotal },
+      },
+    },
+  },
+  attribution: {
+    baseline: { ...BASE, note: '9387af27 → 当前，逐板块 board-index count 对比' },
+    total: attributionTotal,
+    groups: attributionGroups,
+    boards: attribution,
+  },
   notes: [
     '学习准入账与内容工厂账分列，禁止相加。',
     'repairQueue 只含 needs-repair；quarantined 单列。',
-    '周增量基线 commit 9387af27（2026-12-21）；工厂账为首批，不并入学习账。',
-    '卡片数存在多套口径，首版只显示 content/manifest 口径。',
+    '周增量双窗口：自然周（周一 00:00→快照日）为主口径，滚动 7 天并列参考；两栏各标口径，不混算。',
+    'cardsInBoards -198 归因基线为 9387af27（2026-12-21），仅用于归因，不等同周增量。',
+    '工厂账为首批 2026-12-27，不并入学习账；卡片数只显示 content/manifest 口径。',
   ],
 };
 
@@ -176,7 +249,7 @@ const tplPath = path.join(__dirname, 'dashboard.template.html');
 if (fs.existsSync(tplPath)) {
   const tpl = fs.readFileSync(tplPath, 'utf8');
   const html = tpl.replace('/*__SNAPSHOT__*/null', JSON.stringify(snapshot));
-  fs.writeFileSync(path.join(__dirname, '内容健康度看板-v0.1.html'), html, 'utf8');
+  fs.writeFileSync(path.join(__dirname, '内容健康度看板-v0.2.html'), html, 'utf8');
 }
 console.log(`OK ${jsonPath}`);
 console.log(`active=${currentActive} needs=${currentNeeds} quarantined=${byStatus.quarantined} quiz=${quiz.counts.total} gap=${gapQuiz}/${gapQuizAll} openSlots=${openSlots}`);

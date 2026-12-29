@@ -1,6 +1,6 @@
 {
   "schema": "shouzhong/content-health-snapshot/v1",
-  "generatedAt": "2026-12-28",
+  "generatedAt": "2026-12-29",
   "baseline": {
     "commit": "9387af27",
     "date": "2026-12-21",
@@ -191,10 +191,206 @@
       "note": "工厂首批 2026-12-27；基线无工厂账，不并入学习账"
     }
   },
+  "weeklyWindows": {
+    "naturalWeek": {
+      "label": "自然周（周一 00:00 → 快照日）",
+      "range": "2026-12-28 → 2026-12-29",
+      "baseline": {
+        "commit": "21ca94ed",
+        "date": "2026-12-28",
+        "note": "周一 00:00 前最后提交；admission-status 在该提交不存在，学习账变化按 statusUpdatedAt 计"
+      },
+      "items": {
+        "active": {
+          "from": 32,
+          "to": 32,
+          "delta": 0,
+          "note": "本周 statusUpdatedAt≥2026-12-28 的 active 0 条"
+        },
+        "needsRepair": {
+          "from": 771,
+          "to": 771,
+          "delta": 0
+        },
+        "quarantined": {
+          "from": 12,
+          "to": 12,
+          "delta": 0
+        },
+        "quiz": {
+          "from": 2072,
+          "to": 2072,
+          "delta": 0
+        },
+        "cardsInBoards": {
+          "from": 1670,
+          "to": 1670,
+          "delta": 0
+        },
+        "cardsTotal": {
+          "from": 1947,
+          "to": 1947,
+          "delta": 0
+        }
+      }
+    },
+    "rolling7d": {
+      "label": "滚动 7 天（2026-12-22 → 快照日）",
+      "range": "2026-12-22 → 2026-12-29",
+      "baseline": {
+        "commit": "3f23a8f9",
+        "date": "2026-12-21",
+        "note": "2026-12-22 00:00 前最后提交；该提交无 content/learning/，学习账按 statusUpdatedAt 计"
+      },
+      "items": {
+        "active": {
+          "from": null,
+          "to": 32,
+          "delta": null,
+          "note": "周内 statusUpdatedAt≥2026-12-22 的 active 32 条（12-25 3 + 12-27 29）；基线账缺失"
+        },
+        "needsRepair": {
+          "from": null,
+          "to": 771,
+          "delta": null,
+          "note": "周内 statusUpdatedAt≥2026-12-22 的 needs-repair 771 条；基线账缺失"
+        },
+        "quarantined": {
+          "from": null,
+          "to": 12,
+          "delta": null
+        },
+        "quiz": {
+          "from": 1332,
+          "to": 2072,
+          "delta": 740,
+          "note": "含 textbook-b 入题库 +740"
+        },
+        "cardsInBoards": {
+          "from": 1919,
+          "to": 1670,
+          "delta": -249,
+          "note": "含数学另册归档 -260 与 WL/SW/HX +62"
+        },
+        "cardsTotal": {
+          "from": 1935,
+          "to": 1947,
+          "delta": 12
+        }
+      }
+    }
+  },
+  "attribution": {
+    "baseline": {
+      "commit": "9387af27",
+      "date": "2026-12-21",
+      "note": "9387af27 → 当前，逐板块 board-index count 对比"
+    },
+    "total": -198,
+    "groups": {
+      "SX": -260,
+      "SW": 25,
+      "HX": 2,
+      "WL": 35
+    },
+    "boards": [
+      {
+        "id": "SX-B07",
+        "from": 57,
+        "to": 0,
+        "delta": -57
+      },
+      {
+        "id": "SX-B06",
+        "from": 50,
+        "to": 1,
+        "delta": -49
+      },
+      {
+        "id": "SX-B04",
+        "from": 85,
+        "to": 41,
+        "delta": -44
+      },
+      {
+        "id": "SX-B05",
+        "from": 42,
+        "to": 0,
+        "delta": -42
+      },
+      {
+        "id": "SX-B09",
+        "from": 26,
+        "to": 1,
+        "delta": -25
+      },
+      {
+        "id": "SX-B03",
+        "from": 20,
+        "to": 0,
+        "delta": -20
+      },
+      {
+        "id": "SX-B02",
+        "from": 76,
+        "to": 63,
+        "delta": -13
+      },
+      {
+        "id": "SX-B01",
+        "from": 71,
+        "to": 63,
+        "delta": -8
+      },
+      {
+        "id": "SX-B08",
+        "from": 33,
+        "to": 31,
+        "delta": -2
+      },
+      {
+        "id": "SW-B02",
+        "from": 36,
+        "to": 37,
+        "delta": 1
+      },
+      {
+        "id": "SW-B07",
+        "from": 33,
+        "to": 34,
+        "delta": 1
+      },
+      {
+        "id": "HX-B07",
+        "from": 13,
+        "to": 15,
+        "delta": 2
+      },
+      {
+        "id": "SW-B04",
+        "from": 83,
+        "to": 85,
+        "delta": 2
+      },
+      {
+        "id": "SW-B01",
+        "from": 120,
+        "to": 141,
+        "delta": 21
+      },
+      {
+        "id": "WL-B01",
+        "from": 154,
+        "to": 189,
+        "delta": 35
+      }
+    ]
+  },
   "notes": [
     "学习准入账与内容工厂账分列，禁止相加。",
     "repairQueue 只含 needs-repair；quarantined 单列。",
-    "周增量基线 commit 9387af27（2026-12-21）；工厂账为首批，不并入学习账。",
-    "卡片数存在多套口径，首版只显示 content/manifest 口径。"
+    "周增量双窗口：自然周（周一 00:00→快照日）为主口径，滚动 7 天并列参考；两栏各标口径，不混算。",
+    "cardsInBoards -198 归因基线为 9387af27（2026-12-21），仅用于归因，不等同周增量。",
+    "工厂账为首批 2026-12-27，不并入学习账；卡片数只显示 content/manifest 口径。"
   ]
 }

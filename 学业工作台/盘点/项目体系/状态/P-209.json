@@ -3,11 +3,11 @@
   "projectId": "P-209",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "P-200 第二十次接力（第四棒 v2 架构闸门适配草案）",
-  "nextAction": "第四棒 v2 架构闸门适配草案已交：exam.shell→view.exam（view/order21/staticRoute=false），其余 11 块→feature.exam.*，slice 改名 examSlice，预计并入后 68 模块/21 视图/15 静态视图；check-p209-v2-gate PASS（模块12、source未落文件12）。下一棒：P-300/主线落 应用/src/exam/* 12 文件+样式+契约+check-architecture 硬计数 68/21/15 与生成物重生成、#exam 路由与现役归并；P-300 接单前本窗不直改应用。",
+  "updatedBy": "P-200 第二十二次接力（P-209第五棒交接清单）",
+  "nextAction": "第五棒已交 P-300 合入交接清单（回执/P-209/handoff-to-p300/manifest.json：12 模块 + exam.css，verify-handoff PASS，targets existing=0）；待 P-300/主线接单落 应用/src/exam/* 12 文件、样式、契约、check-architecture 68/21/15 与生成物重生成、#exam 路由与现役归并；本窗不直改应用",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": "回执/P-209/20261229-P209第四棒-契约v2架构闸门适配草案.md",
+  "lastReceipt": "回执/P-209/20261229-P209第五棒-给P300合入交接清单.md",
   "workItems": [
     {
       "id": "P-209-E01",

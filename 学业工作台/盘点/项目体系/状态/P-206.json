@@ -4,7 +4,7 @@
   "status": "待启动",
   "updatedAt": "2026-12-27",
   "updatedBy": "init",
-  "nextAction": "首棒草案已由 P-200 子智能体备好（回执/P-200/subagents/P206首棒-100卡试点/：schema.v0.1 + 100卡抽样 + dry-run 100条 + check-pilot 9652/9652 PASS）；开窗后按 调度/P-206.md 验收并向 content 主控确认落点，再推 E04 前端分块渲染与 E05 回归",
+  "nextAction": "开窗后按 调度/P-206.md 验收并推进：schema.v0.1 + 100卡试点 + E04/E05 原型 + 825 全量预演均已备于 回执/P-200/subagents/（825 预演 33/33 PASS：原样 824/825，SX-GN-023 splitTop 半开区间 (0,1] 致 angles 空，配对括号后才计深度可修至 825/825；8 个 >120 字切片集中英语 YY-B02，抽取层按 ，； 重切后 0 超限；同时把修正落正式抽取器并向 content 主控确认落点）",
   "blockedBy": [],
   "focus": [],
   "lastReceipt": null,
@@ -46,5 +46,5 @@
       "status": "待启动"
     }
   ],
-  "notes": "2026-12-29 P-200 预研+100卡试点草案已落盘（未写 content/）。"
+  "notes": "2026-12-29 P-200 已完成预研+100卡试点(9652/9652)+E04/E05前端分块原型(384/384)+825全量预演(33/33)：原样 gatePass 824/825，修复模拟 825/825；未写 content/。"
 }

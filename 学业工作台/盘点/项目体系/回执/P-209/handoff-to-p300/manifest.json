@@ -1,0 +1,147 @@
+{
+  "schema": "shouzhong/p209/p300-handoff/v1",
+  "date": "2026-12-29",
+  "notes": "只读交接清单；不执行写入。target 为 P-300/主线合入目标路径。",
+  "modules": [
+    {
+      "id": "view.exam",
+      "protoId": "exam.shell",
+      "kind": "view",
+      "source": "盘点/项目体系/回执/P-209/prototype/modules/exam.shell.js",
+      "target": "应用/src/exam/exam.shell.js",
+      "bytes": 1721,
+      "sha256": "120130e85f5fc1e82bf9bc56e5fe99cdbeeed1c903a3a8ccb5894357fe12694f",
+      "targetExists": false
+    },
+    {
+      "id": "feature.exam.hero",
+      "protoId": "exam.hero",
+      "kind": "feature",
+      "source": "盘点/项目体系/回执/P-209/prototype/modules/exam.hero.js",
+      "target": "应用/src/exam/exam.hero.js",
+      "bytes": 3170,
+      "sha256": "4ca6df66970f7e75599fce6a46999d88c87bdaf6007d206c3902ed708a56e282",
+      "targetExists": false
+    },
+    {
+      "id": "feature.exam.map",
+      "protoId": "exam.map",
+      "kind": "feature",
+      "source": "盘点/项目体系/回执/P-209/prototype/modules/exam.map.js",
+      "target": "应用/src/exam/exam.map.js",
+      "bytes": 1231,
+      "sha256": "23af3597c3b41be260710749f9c903213c7ac650adffa5acc870fb88558fd7ab",
+      "targetExists": false
+    },
+    {
+      "id": "feature.exam.paper",
+      "protoId": "exam.paper",
+      "kind": "feature",
+      "source": "盘点/项目体系/回执/P-209/prototype/modules/exam.paper.js",
+      "target": "应用/src/exam/exam.paper.js",
+      "bytes": 3319,
+      "sha256": "08abe62f76fc2da97f2b6bfdde699c224551808244f2ac3c6549f9717e7582cb",
+      "targetExists": false
+    },
+    {
+      "id": "feature.exam.card",
+      "protoId": "exam.card",
+      "kind": "feature",
+      "source": "盘点/项目体系/回执/P-209/prototype/modules/exam.card.js",
+      "target": "应用/src/exam/exam.card.js",
+      "bytes": 5150,
+      "sha256": "6eea8f0598639e61993fc69dd065c9e811d3bde72811bf3b4765f024a8d60e6c",
+      "targetExists": false
+    },
+    {
+      "id": "feature.exam.diagnose",
+      "protoId": "exam.diagnose",
+      "kind": "feature",
+      "source": "盘点/项目体系/回执/P-209/prototype/modules/exam.diagnose.js",
+      "target": "应用/src/exam/exam.diagnose.js",
+      "bytes": 7850,
+      "sha256": "c30b0e88146b12359f56dbd5d47ce0f03b35792fe0863d69b3bb0dfc58d86b37",
+      "targetExists": false
+    },
+    {
+      "id": "feature.exam.hero.countdown",
+      "protoId": "exam.hero.countdown",
+      "kind": "feature",
+      "source": "盘点/项目体系/回执/P-209/prototype/modules/exam.hero.countdown.js",
+      "target": "应用/src/exam/exam.hero.countdown.js",
+      "bytes": 3486,
+      "sha256": "0fe37b316e957d2302c313ccb613a340f76c21ea9842d066339a14a77bca38af",
+      "targetExists": false
+    },
+    {
+      "id": "feature.exam.hero.next",
+      "protoId": "exam.hero.next",
+      "kind": "feature",
+      "source": "盘点/项目体系/回执/P-209/prototype/modules/exam.hero.next.js",
+      "target": "应用/src/exam/exam.hero.next.js",
+      "bytes": 3487,
+      "sha256": "e018feeb8d297e0ebb0782da593938deccb6854090f77a3fa8f7de6a64fc4d75",
+      "targetExists": false
+    },
+    {
+      "id": "feature.exam.map.subject",
+      "protoId": "exam.map.subject",
+      "kind": "feature",
+      "source": "盘点/项目体系/回执/P-209/prototype/modules/exam.map.subject.js",
+      "target": "应用/src/exam/exam.map.subject.js",
+      "bytes": 3832,
+      "sha256": "e415799dd67f63113c9d40f1639348ae57504d520a46bf2052afec303d24d9d4",
+      "targetExists": false
+    },
+    {
+      "id": "feature.exam.map.tree",
+      "protoId": "exam.map.tree",
+      "kind": "feature",
+      "source": "盘点/项目体系/回执/P-209/prototype/modules/exam.map.tree.js",
+      "target": "应用/src/exam/exam.map.tree.js",
+      "bytes": 3095,
+      "sha256": "7209e3e4b0d41ec7c526b343894de734061bc7a78e17f639db410ec51d7e8c1d",
+      "targetExists": false
+    },
+    {
+      "id": "feature.exam.card.nine",
+      "protoId": "exam.card.nine",
+      "kind": "feature",
+      "source": "盘点/项目体系/回执/P-209/prototype/modules/exam.card.nine.js",
+      "target": "应用/src/exam/exam.card.nine.js",
+      "bytes": 3611,
+      "sha256": "73d62b07347f9f0891907e6c6b35526fc5753ec2aed016d033de2a82b3750027",
+      "targetExists": false
+    },
+    {
+      "id": "feature.exam.entry",
+      "protoId": "exam.entry",
+      "kind": "feature",
+      "source": "盘点/项目体系/回执/P-209/prototype/modules/exam.entry.js",
+      "target": "应用/src/exam/exam.entry.js",
+      "bytes": 1530,
+      "sha256": "4c390787eaffd5af62dec5995db486417a04ca8fa00238a365dfe68f78e0dcda",
+      "targetExists": false
+    }
+  ],
+  "style": {
+    "source": "盘点/项目体系/回执/P-209/prototype/styles/exam.css",
+    "target": "应用/styles/exam.css",
+    "bytes": 12529,
+    "sha256": "d213ebe493ffd370ba533fbc6b2c67b7767880e4436e136f77fec4abd32c02e0",
+    "targetExists": false
+  },
+  "expectedAfterMerge": {
+    "modules": 68,
+    "views": 21,
+    "staticViews": 15,
+    "kinds": {
+      "view": 21,
+      "feature": 12,
+      "frame": 1,
+      "zone": 3,
+      "subtab": 9,
+      "tool": 22
+    }
+  }
+}

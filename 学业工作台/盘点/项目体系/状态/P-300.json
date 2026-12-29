@@ -3,15 +3,15 @@
   "projectId": "P-300",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "巧传成范-大项目 第四十三次接力（多试几次：GeoGebra / ChemCollective / 3Dmol LICENSE）",
-  "nextAction": "第四十三次：多试 3 个 GeoGebra 仓库名未找到官方仓库（许可未核）；GitHub 搜索 chemcollective 仅第三方（无官方仓库，只作产品参照）；3Dmol.js LICENSE 原文首句确认 BSD-3-Clause（回填卡 1）。下一棒：① 读 GeoGebra 官网许可条款；② 主线合入 实验索引 / 3D 样板 / labnotes / fulllab 入口候选，先修 phy-equilibrium F 最小值 读数 bug。",
+  "updatedBy": "巧传成范-大项目 第四十四次接力（更多关键词：8 仓库许可一手核）",
+  "nextAction": "第四十四次：一手 GitHub API 核 8 个仓库许可并写卡 8（批量核验表）：matter-js MIT、p5.js LGPL-2.1、playwright Apache-2.0、KaTeX MIT、jsPsych MIT、manim MIT、osbooks-organic-chemistry NOASSERTION；mafs-dev/mafs 404。下一棒：① 核 mafs 正确仓库名；② 主线合入 实验索引 / 3D 样板 / labnotes / fulllab 入口候选，先修 phy-equilibrium F 最小值 读数 bug。",
   "blockedBy": [],
   "focus": [
     "P-310",
     "P-301",
     "P-302"
   ],
-  "lastReceipt": "回执/P-300/20261229-第四十三次接力-多试几次-GeoGebra与ChemCollective.md",
+  "lastReceipt": "回执/P-300/20261229-第四十四次接力-批量许可核验表.md",
   "workItems": [
     {
       "id": "P-300-E01",

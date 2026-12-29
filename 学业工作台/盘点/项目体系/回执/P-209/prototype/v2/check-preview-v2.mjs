@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// P-209 第十五棒 · 六科作战台 v3.7「质量深化：原卡本义 825 + 名师本质句 825/825 全库覆盖 + 质量体检 825 + 层级筛选（必掌握 572 / 掌握 149 / 了解 104）」独立校验（只读；DOM 部分调用 Edge 无头）
+// P-209 第十六棒 · 六科作战台 v3.8「质量审校：事实层审校清单 44 条（长句 19 + 措辞变体 15 + 抽查 10）+ 口述稿分层收束 825 + 弹层层级目标/分层进度」独立校验（只读；DOM 部分调用 Edge 无头）
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { buildEssence, buildLectureScript, summarizeLectures, buildCoordinate, buildSourceMeaning } from './essence.mjs';
+import { buildEssence, buildLectureScript, summarizeLectures, buildCoordinate, buildSourceMeaning, levelOf, LEVEL_CLOSING } from './essence.mjs';
 import { applyCuration, effectiveName, authorityCore, hasFieldFix, FIELD_FIXES, TEXT_REPLACEMENTS, NAME_FIXES, AUTHORITY_CORES } from './curation.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -29,23 +29,12 @@ function check(name, fn) {
 }
 const sha256File = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
-function levelOf(r) {
-  const v = String(r.original?.value || '');
-  const explicit = v.match(/(?:掌握)?层级\s*[:：=＝]\s*(必掌握|次掌握|选掌握|掌握|了解|理解|熟悉|应用|拓展)/);
-  if (explicit) return explicit[1];
-  const re = /(?:^|[。；;])\s*(必掌握|次掌握|选掌握|掌握|了解|理解|熟悉|应用|拓展)(?:层)?\s*(?:——|—)/g;
-  let lv = '';
-  for (const m of v.matchAll(re)) lv = m[1];
-  if (lv) return lv;
-  const tail = v.match(/(必掌握|次掌握|选掌握|掌握|了解|理解|熟悉|应用|拓展)(?:层)?\s*[。.]?\s*$/);
-  return tail ? tail[1] : '未标';
-}
 
 check('report 与 index.html 一致（bytes/sha256/版本）', () => {
   assert.equal(Buffer.byteLength(html), report.bytes);
   assert.equal(sha256(html), report.sha256);
-  assert.equal(report.schema, 'p209-exam-fusion/v3.7');
-  assert.ok(html.includes('<meta name="p209-version" content="p209-exam-fusion/v3.7">'));
+  assert.equal(report.schema, 'p209-exam-fusion/v3.8');
+  assert.ok(html.includes('<meta name="p209-version" content="p209-exam-fusion/v3.8">'));
 });
 
 check('源哈希与当前源文件一致（防源改页未重建）', () => {
@@ -126,10 +115,11 @@ check('讲透层 825/825：本质句非空 + 破题主线非空（812 原卡步�
   assert.equal((html.match(/原卡未给示例：先用母题题干走一遍判断主线，不补写假例。/g) || []).length, 192);
 });
 
-check('质量深化 v3.7：原卡本义 825/825 + 名师本质句 825/825（全库完整）+ 质量体检 825/825（去重 825/配平 825/占位 0）+ 层级筛选 必掌握 572 / 掌握 149 / 了解 104', () => {
+check('质量深化 v3.8：原卡本义 825/825 + 名师本质句 825/825（全库完整）+ 质量体检 825/825（去重 825/配平 825/占位 0）+ 层级筛选 必掌握 572 / 掌握 149 / 了解 104 + 质量审校清单 44 条（长句 19 + 措辞变体 15 + 抽查 10，0 缺陷）', () => {
   const es = report.examMethods.essence;
   const cov = report.examMethods.coverage;
   const q = report.examMethods.quality;
+  const qr = report.examMethods.qualityReview;
   assert.equal(es.authored, 825);
   assert.equal(es.withSourceMeaning, 825);
   assert.equal(es.withCoord, 825);
@@ -191,6 +181,32 @@ check('质量深化 v3.7：原卡本义 825/825 + 名师本质句 825/825（全�
   assert.ok(html.includes('必掌握层 <strong>572 / 572</strong>') && html.includes('100.0%') && html.includes('七科整科覆盖') && html.includes('物理 363/363 全覆盖') && html.includes('生物 251/251 全覆盖'));
   assert.ok(html.includes('id="p2-qualbar"') && html.includes('data-qual-total="825"') && html.includes('data-qual-unique="825"') && html.includes('data-qual-placeholder="0"') && html.includes('data-qual-unbalanced="0"') && html.includes('全检 <strong>825</strong> / 825') && html.includes('33–129 字（中位 62，均值 64.9）'));
   assert.ok(html.includes('层级怎么用') && html.includes('必掌握层：必考核心') && html.includes('掌握层：常考题型') && html.includes('了解层：知道是什么'));
+  assert.equal(qr.schema, 'p209-quality-review/v1');
+  assert.equal(qr.summary.structureChecked, 825);
+  assert.equal(qr.summary.long, 19);
+  assert.equal(qr.summary.wordingVariant, 15);
+  assert.equal(qr.summary.priorityChecked, 34);
+  assert.equal(qr.summary.spotChecked, 10);
+  assert.equal(qr.summary.factChecked, 44);
+  assert.equal(qr.summary.structuralOnly, 781);
+  assert.equal(qr.summary.defects, 0);
+  assert.deepEqual(qr.summary.verdictCounts, { pass: 44 });
+  const reviewFile = JSON.parse(fs.readFileSync(J(HERE, 'quality-review-v38.json'), 'utf8'));
+  assert.deepEqual(reviewFile.summary, qr.summary);
+  assert.equal(reviewFile.records.length, 825);
+  assert.equal(reviewFile.long.length, 19);
+  assert.equal(reviewFile.variant.length, 15);
+  assert.equal(reviewFile.spotChecks.length, 10);
+  assert.equal(reviewFile.records.filter((x) => x.factReview === 'priority-checked').length, 34);
+  assert.equal(reviewFile.records.filter((x) => x.factReview === 'spot-checked').length, 10);
+  assert.equal(reviewFile.records.filter((x) => x.factReview === 'structural-only').length, 781);
+  assert.equal((html.match(/data-audit-item="1"/g) || []).length, 44);
+  assert.equal((html.match(/data-audit-kind="long"/g) || []).length, 19);
+  assert.equal((html.match(/data-audit-kind="variant"/g) || []).length, 15);
+  assert.equal((html.match(/data-audit-kind="spot"/g) || []).length, 10);
+  assert.equal((html.match(/data-audit-open="/g) || []).length, 44);
+  assert.ok(html.includes('id="p2-audit"') && html.includes('data-audit-priority="34"') && html.includes('data-audit-fact="44"') && html.includes('data-audit-defects="0"') && html.includes('data-audit-open="P206-EXAM-0817"'));
+  assert.ok(html.includes('人工审校 <strong>44</strong> 条 · 缺陷 <strong>0</strong>'));
   assert.equal((html.match(/data-field-fix="1"/g) || []).length, 25);
   assert.equal(report.examMethods.curation.fieldFixed, 23);
   assert.equal(report.examMethods.curation.textFixed, 2);
@@ -288,7 +304,7 @@ check('编校修逐条核源：23 条字段回填全部是原卡原文子串（�
   }
 });
 
-check('老师口述稿 825/825：每条六段（本质/识别/破题/易错/母题/收束），13 条整理主线显式说明，192 条缺例不补写', () => {
+check('老师口述稿 825/825：每条六段（本质/识别/破题/易错/母题/收束），收束段按层级补「学到什么程度」（必掌握 572 / 掌握 149 / 了解 104），13 条整理主线显式说明，192 条缺例不补写', () => {
   const ls = report.examMethods.lecture;
   assert.equal(ls.total, 825);
   assert.equal(ls.withScript, 825);
@@ -296,8 +312,13 @@ check('老师口述稿 825/825：每条六段（本质/识别/破题/易错/母�
   assert.equal(ls.curatedNote, 13);
   assert.equal(ls.exampleMissing, 192);
   assert.equal(ls.paragraphs6, 825);
+  assert.equal(ls.withLevelClosing, 825);
+  assert.deepEqual(ls.closingByLevel, { '必掌握': 572, '掌握': 149, '了解': 104 });
   assert.ok(ls.minChars >= 400, '口述稿最短不应过短');
-  assert.ok(ls.maxChars <= 1100, '口述稿最长不应超过 1100 字');
+  assert.ok(ls.maxChars <= 1100, '口述稿最长不应超过 1100 字（v3.8 实测 ' + ls.maxChars + '）');
+  assert.equal((html.match(/这一条在必掌握层：/g) || []).length, 572);
+  assert.equal((html.match(/这一条在掌握层：/g) || []).length, 149);
+  assert.equal((html.match(/这一条在了解层：/g) || []).length, 104);
   assert.equal((html.match(/<details class="p2-electure" data-lecture-block="1">/g) || []).length, 825);
   assert.equal((html.match(/data-lecture-block="1"/g) || []).length, 825);
   assert.equal((html.match(/class="p2-elec-body"/g) || []).length, 825);
@@ -319,6 +340,10 @@ check('口述稿逐条核源：825 条独立生成六段，含知识点名/全�
     assert.ok(l.text.includes(strip(e.mothers[0])), r.id + ' 口述稿漏母题');
     assert.ok(l.coord && l.coord.loc && l.coord.boundary, r.id + ' 口述稿缺知识坐标');
     if (e.core) assert.ok(l.text.includes(strip(e.core)), r.id + ' 口述稿漏名师本质句');
+    assert.equal(l.level, levelOf(r), r.id + ' 口述稿层级不一致');
+    assert.equal(l.levelClosing, true, r.id + ' 口述稿缺分层收束');
+    assert.ok(l.paragraphs[5].text.endsWith(LEVEL_CLOSING[l.level]), r.id + ' 收束段未按层级收束');
+    assert.ok(LEVEL_CLOSING[l.level].startsWith(`这一条在${l.level}层：`), r.id + ' 收束句未点明层级');
     if (e.pathSource === 'curated') assert.ok(l.text.includes('原卡缺解题步骤'), r.id + ' 整理主线未说明');
     if (e.exampleMissing) assert.ok(l.text.includes('不补写假例'), r.id + ' 缺例说明缺失');
     else assert.ok(l.text.includes('原卡给的示例片段'), r.id + ' 有例未带示例');
@@ -331,14 +356,15 @@ check('口述稿逐条核源：825 条独立生成六段，含知识点名/全�
   assert.ok(lenSum > 0);
 });
 
-check('老师开讲台 UI 静态齐备：输入/开讲/随机/进度/弹层/老师讲与我先讲两页/标记按钮/825 选项', () => {
-  for (const id of ['p2-talkq', 'p2-talklist', 'p2-talkgo', 'p2-talkrandom', 'p2-progress', 'p2-talkbar-msg', 'p2-progress-reset', 'p2-modal', 'p2-talk-title', 'p2-talk-subject', 'p2-talk-source', 'p2-talk-teach', 'p2-talk-script', 'p2-talk-read', 'p2-talk-stop', 'p2-talk-copy', 'p2-talk-toquiz', 'p2-talk-quiz', 'p2-talk-quizcard', 'p2-talk-reveal', 'p2-talk-answer', 'p2-talk-script2', 'p2-mark-ok', 'p2-mark-stuck', 'p2-talk-next']) {
+check('老师开讲台 UI 静态齐备：输入/开讲/随机/进度/分层进度/弹层/弹层层级目标/老师讲与我先讲两页/标记按钮/825 选项', () => {
+  for (const id of ['p2-talkq', 'p2-talklist', 'p2-talkgo', 'p2-talkrandom', 'p2-progress', 'p2-lvprogress', 'p2-talkbar-msg', 'p2-progress-reset', 'p2-modal', 'p2-talk-title', 'p2-talk-subject', 'p2-talk-level', 'p2-talk-levelhint', 'p2-talk-source', 'p2-talk-teach', 'p2-talk-script', 'p2-talk-read', 'p2-talk-stop', 'p2-talk-copy', 'p2-talk-toquiz', 'p2-talk-quiz', 'p2-talk-quizcard', 'p2-talk-reveal', 'p2-talk-answer', 'p2-talk-script2', 'p2-mark-ok', 'p2-mark-stuck', 'p2-talk-next']) {
     assert.ok(html.includes(`id="${id}"`), '缺 ' + id);
   }
   assert.equal((html.match(/data-talk-tab="/g) || []).length, 2);
   assert.ok(html.includes('id="p2-modal" hidden'), '弹层默认隐藏');
   assert.ok((html.match(/<option value="/g) || []).length >= 800, 'datalist 选项不足');
   assert.ok(html.includes('老师即刻开讲') && html.includes('我先讲 · 自测'));
+  assert.ok(html.includes('分层进度：必掌握 0 / 572 · 掌握 0 / 149 · 了解 0 / 104'));
 });
 
 check('作战台联动元素：今日计划 2 条、切科 tab、每科 看九面/刷本节考法 按钮、方法筛 chips', () => {
@@ -348,9 +374,10 @@ check('作战台联动元素：今日计划 2 条、切科 tab、每科 看九�
   assert.equal((html.match(/data-act="methods"/g) || []).length, 6);
   assert.equal((html.match(/class="p2-mchip( is-on)?"/g) || []).length, 8);
   assert.equal((html.match(/class="p2-lvchip( is-on)?"/g) || []).length, 4);
-  assert.ok(html.includes('id="p2-lvchips"') && html.includes('id="p2-qualbar"'));
+  assert.ok(html.includes('id="p2-lvchips"') && html.includes('id="p2-qualbar"') && html.includes('id="p2-audit"'));
   assert.ok(html.includes('id="p2-msearch"') && html.includes('id="p2-mmissonly"'));
   assert.ok(html.includes('id="p2-openall"') && html.includes('id="p2-random"'));
+  assert.equal((html.match(/data-audit-item="1"/g) || []).length, 44);
 });
 
 check('缺口不编造：WL 缺口面仅占位、不出现答案文本', () => {
@@ -396,7 +423,7 @@ if (hasEdge) {
 }
 
 if (hasEdge) {
-  check('Edge 无头自测模式（?selftest=1）：开讲→先讲→揭晓→标记已讲出→下一条→层级筛选（数学 了解 12 / 掌握 16 / 必掌握 48 → 全部层级+必掌握 572 → 全部层级 825 → 数学 76）→搜索「万有引力定律」→关闭，data-selftest=ok 且无未捕获错误', () => {
+  check('Edge 无头自测模式（?selftest=1）：开讲（弹层层级目标=必掌握+收束段分层）→先讲→揭晓→标记已讲出（分层进度 必掌握 1 / 572）→下一条→层级筛选（数学 了解 12 / 掌握 16 / 必掌握 48 → 全部层级+必掌握 572 → 全部层级 825 → 数学 76）→搜索「万有引力定律」→审校清单「看卡」自动切全部并打开→关闭，data-selftest=ok 且无未捕获错误', () => {
     const prof = path.join(process.env.TEMP || 'C:\\Windows\\Temp', 'p209-v2-edge');
     const url = 'file:///' + J(HERE, 'index.html').replace(/\\/g, '/') + '?selftest=1';
     const r = spawnSync(edge, ['--headless=new', '--disable-gpu', '--no-first-run', `--user-data-dir=${prof}`, '--enable-logging=stderr', '--v=0', '--virtual-time-budget=4000', '--dump-dom', url], { encoding: 'utf8', timeout: 60000, maxBuffer: 64 * 1024 * 1024 });
@@ -406,6 +433,7 @@ if (hasEdge) {
     assert.ok(!/CONSOLE:\d+\] "Uncaught/.test(errTxt), '控制台有未捕获错误');
     assert.ok(dom.includes('data-selftest="ok"'), '自测未通过：' + (dom.match(/data-selftest="[^"]*"/) || [''])[0]);
     assert.ok(dom.includes('id="p2-progress">自测记录：已讲出 0 · 还卡住 0 · 未讲 825'), '自测结束后进度应复位');
+    assert.ok(dom.includes('分层进度：必掌握 0 / 572 · 掌握 0 / 149 · 了解 0 / 104'), '自测结束后分层进度应复位');
     assert.ok(/id="p2-modal"[^>]*hidden/.test(dom), '自测结束弹层应关闭');
   });
 }
@@ -431,5 +459,5 @@ if (failures.length) {
   for (const f of failures) console.log('  - ' + f);
   process.exit(1);
 }
-console.log(`\ncheck-preview-v2: PASS（${passed} 项；825 讲透 + 825 原卡本义（540 条多重边界整句）+ 825 名师本质句（825/825 全库覆盖，必掌握 572/572）+ 质量体检 825/825 + 层级筛选 必掌握 572 / 掌握 149 / 了解 104 + 825 口述稿 / 812 原卡步骤 + 13 整理主线 / 54 面 / 2 缺口 / 218 占位 / ${report.bytes} B）`);
+console.log(`\ncheck-preview-v2: PASS（${passed} 项；825 讲透 + 825 原卡本义（540 条多重边界整句）+ 825 名师本质句（825/825 全库覆盖，必掌握 572/572）+ 质量体检 825/825 + 审校 44 条 0 缺陷（长句 19 + 措辞变体 15 + 抽查 10）+ 层级筛选 必掌握 572 / 掌握 149 / 了解 104 + 825 口述稿分层收束 + 825 六段 / 812 原卡步骤 + 13 整理主线 / 54 面 / 2 缺口 / 218 占位 / ${report.bytes} B）`);
 process.exit(0);

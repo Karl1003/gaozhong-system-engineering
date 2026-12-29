@@ -1,6 +1,31 @@
 // P-209 · 考法讲透层：v3.1 直击本质——知识坐标（原卡体系定位/边界）+ 名师本质句 + 原卡步骤主线
 import { applyCuration, effectiveName, authorityCore } from './curation.mjs';
 
+export const LEVEL_ORDER = Object.freeze(['必掌握', '掌握', '了解']);
+export const LEVEL_CLASS = Object.freeze({ '必掌握': 'must', '掌握': 'master', '了解': 'know' });
+export const LEVEL_HINT = Object.freeze({
+  '必掌握': '必掌握层：必考核心，必须会判断、会写步骤，丢分即伤总分。',
+  '掌握': '掌握层：常考题型，要能独立讲清并做对常规题。',
+  '了解': '了解层：知道是什么、认得出、会和相邻概念辨析即可，不要求展开证明。'
+});
+export const LEVEL_CLOSING = Object.freeze({
+  '必掌握': '这一条在必掌握层：必考核心，必须会判断、会写步骤，按破题主线一步一步落到纸上。',
+  '掌握': '这一条在掌握层：常考题型，能独立讲清并做对常规题，先吃透主线再练变式。',
+  '了解': '这一条在了解层：知道是什么、认得出、会和相邻概念辨析即可，不要求展开证明，记牢边界句。'
+});
+
+export function levelOf(r) {
+  const v = String(r.original?.value || '');
+  const explicit = v.match(/(?:掌握)?层级\s*[:：=＝]\s*(必掌握|次掌握|选掌握|掌握|了解|理解|熟悉|应用|拓展)/);
+  if (explicit) return explicit[1];
+  const re = /(?:^|[。；;])\s*(必掌握|次掌握|选掌握|掌握|了解|理解|熟悉|应用|拓展)(?:层)?\s*(?:——|—)/g;
+  let lv = '';
+  for (const m of v.matchAll(re)) lv = m[1];
+  if (lv) return lv;
+  const tail = v.match(/(必掌握|次掌握|选掌握|掌握|了解|理解|熟悉|应用|拓展)(?:层)?\s*[。.]?\s*$/);
+  return tail ? tail[1] : '未标';
+}
+
 export const CURATED_PATHS = Object.freeze({
   'P206-EXAM-0459': Object.freeze([
     '认模型：双星、卫星还是天体质量估算',
@@ -178,9 +203,11 @@ function joinClauses(arr, sep = '；') {
 export function buildLectureScript(r) {
   const e = buildEssence(r);
   const name = e.name || '';
+  const lv = levelOf(r);
+  const closing = LEVEL_CLOSING[lv] || '';
   if (!e.path.length) {
     const only = `这一条考法叫「${name}」。原卡缺解题步骤与可用判断主线，需要回源补讲，不能编造路径。`;
-    return { paragraphs: [{ label: '缺口', text: only }], text: `【缺口】${only}`, chars: [...only].length, pathSource: 'gap', exampleMissing: e.exampleMissing };
+    return { paragraphs: [{ label: '缺口', text: only }], text: `【缺口】${only}`, chars: [...only].length, pathSource: 'gap', exampleMissing: e.exampleMissing, level: lv, levelClosing: false };
   }
   const essenceBody = e.essence.replace(/^考「[^」]+」，?/u, '');
   const srcSpoken = spoken(e.sourceMeaning);
@@ -199,7 +226,7 @@ export function buildLectureScript(r) {
     { label: '破题怎么走', text: `破题怎么走？${e.path.length === 1 ? '只有一个动作' : `按顺序走这${CN_NUM[e.path.length] || e.path.length}步`}：${stepsText}${curatedTail}` },
     { label: '哪里会丢分', text: `哪里会丢分？${trapLead}：${joinClauses(e.traps)}做完回头对照一遍，别在这些地方丢分。` },
     { label: '母题怎么问', text: `母题怎么问？${joinClauses(e.mothers)}${examplesText}` },
-    { label: '收束', text: e.core ? `最后收束成一句：${e.core}` : (srcSpoken ? `最后收束成一句：${srcSpoken}` : `最后收束成一句：${e.essence}`) },
+    { label: '收束', text: (e.core ? `最后收束成一句：${e.core}` : (srcSpoken ? `最后收束成一句：${srcSpoken}` : `最后收束成一句：${e.essence}`)) + (closing ? ` ${closing}` : '') },
   ];
   const text = paragraphs.map((p) => `【${p.label}】${p.text}`).join('\n');
   const coord = e.coord;
@@ -211,16 +238,19 @@ export function buildLectureScript(r) {
     exampleMissing: e.exampleMissing,
     authored: Boolean(e.core),
     sourceMeaning: Boolean(e.sourceMeaning),
+    level: lv,
+    levelClosing: Boolean(closing),
     coord: { loc: coord.loc, prior: coord.prior, next: coord.next, boundary: coord.boundary, level: coord.level },
   };
 }
 
 export function summarizeLectures(records) {
   const lengths = [];
-  const stats = { total: records.length, withScript: 0, gap: 0, curatedNote: 0, exampleMissing: 0, authored: 0, withSourceMeaning: 0, withCoord: 0, coordBoundary: 0, minChars: null, maxChars: 0, maxCharsId: null, medianChars: 0, paragraphs6: 0 };
+  const stats = { total: records.length, withScript: 0, gap: 0, curatedNote: 0, exampleMissing: 0, authored: 0, withSourceMeaning: 0, withCoord: 0, coordBoundary: 0, minChars: null, maxChars: 0, maxCharsId: null, medianChars: 0, paragraphs6: 0, withLevelClosing: 0, closingByLevel: {} };
   for (const r of records) {
     const l = buildLectureScript(r);
     if (l.chars > 0) stats.withScript++;
+    if (l.levelClosing) { stats.withLevelClosing++; stats.closingByLevel[l.level] = (stats.closingByLevel[l.level] || 0) + 1; }
     if (l.pathSource === 'gap') stats.gap++;
     if (l.pathSource === 'curated') stats.curatedNote++;
     if (l.exampleMissing) stats.exampleMissing++;

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// P-209 第十九棒 · 六科作战台 v4.1「错因训练闭环：卡点按 Top 筛选 + 只练卡点 + 卡点连讲 + 事实审校扩面 104 条（第四批物理电磁学/数学 20 条）」独立校验（只读；DOM 部分调用 Edge 无头）
+// P-209 第二十棒 · 六科作战台 v4.2「今日先清：必掌握优先 → 缺口多优先 → 最近卡住优先 + 按序连讲 + 连讲进度显性化 + 事实审校扩面 124 条（第五批生物/语文 20 条）」独立校验（只读；DOM 部分调用 Edge 无头）
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -33,8 +33,8 @@ const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 check('report 与 index.html 一致（bytes/sha256/版本）', () => {
   assert.equal(Buffer.byteLength(html), report.bytes);
   assert.equal(sha256(html), report.sha256);
-  assert.equal(report.schema, 'p209-exam-fusion/v4.1');
-  assert.ok(html.includes('<meta name="p209-version" content="p209-exam-fusion/v4.1">'));
+  assert.equal(report.schema, 'p209-exam-fusion/v4.2');
+  assert.ok(html.includes('<meta name="p209-version" content="p209-exam-fusion/v4.2">'));
 });
 
 check('源哈希与当前源文件一致（防源改页未重建）', () => {
@@ -115,7 +115,7 @@ check('讲透层 825/825：本质句非空 + 破题主线非空（812 原卡步�
   assert.equal((html.match(/原卡未给示例：先用母题题干走一遍判断主线，不补写假例。/g) || []).length, 192);
 });
 
-check('质量深化 v4.1：原卡本义 825/825 + 名师本质句 825/825（全库完整）+ 质量体检 825/825（去重 825/配平 825/占位 0）+ 层级筛选 必掌握 572 / 掌握 149 / 了解 104 + 质量审校清单 104 条（长句 19 + 措辞变体 15 + 抽查 10 + 第二批 20 + 第三批 20 + 第四批 20，0 缺陷）', () => {
+check('质量深化 v4.2：原卡本义 825/825 + 名师本质句 825/825（全库完整）+ 质量体检 825/825（去重 825/配平 825/占位 0）+ 层级筛选 必掌握 572 / 掌握 149 / 了解 104 + 质量审校清单 124 条（长句 19 + 措辞变体 15 + 抽查 10 + 第二批 20 + 第三批 20 + 第四批 20 + 第五批 20，0 缺陷）', () => {
   const es = report.examMethods.essence;
   const cov = report.examMethods.coverage;
   const q = report.examMethods.quality;
@@ -181,7 +181,7 @@ check('质量深化 v4.1：原卡本义 825/825 + 名师本质句 825/825（全�
   assert.ok(html.includes('必掌握层 <strong>572 / 572</strong>') && html.includes('100.0%') && html.includes('七科整科覆盖') && html.includes('物理 363/363 全覆盖') && html.includes('生物 251/251 全覆盖'));
   assert.ok(html.includes('id="p2-qualbar"') && html.includes('data-qual-total="825"') && html.includes('data-qual-unique="825"') && html.includes('data-qual-placeholder="0"') && html.includes('data-qual-unbalanced="0"') && html.includes('全检 <strong>825</strong> / 825') && html.includes('33–129 字（中位 62，均值 64.9）'));
   assert.ok(html.includes('层级怎么用') && html.includes('必掌握层：必考核心') && html.includes('掌握层：常考题型') && html.includes('了解层：知道是什么'));
-  assert.equal(qr.schema, 'p209-quality-review/v4');
+  assert.equal(qr.schema, 'p209-quality-review/v5');
   assert.equal(qr.summary.structureChecked, 825);
   assert.equal(qr.summary.long, 19);
   assert.equal(qr.summary.wordingVariant, 15);
@@ -190,13 +190,14 @@ check('质量深化 v4.1：原卡本义 825/825 + 名师本质句 825/825（全�
   assert.equal(qr.summary.secondBatch, 20);
   assert.equal(qr.summary.thirdBatch, 20);
   assert.equal(qr.summary.fourthBatch, 20);
-  assert.equal(qr.summary.factChecked, 104);
-  assert.equal(qr.summary.structuralOnly, 721);
+  assert.equal(qr.summary.fifthBatch, 20);
+  assert.equal(qr.summary.factChecked, 124);
+  assert.equal(qr.summary.structuralOnly, 701);
   assert.equal(qr.summary.defects, 0);
-  assert.deepEqual(qr.summary.verdictCounts, { pass: 104 });
-  const reviewFile = JSON.parse(fs.readFileSync(J(HERE, 'quality-review-v41.json'), 'utf8'));
+  assert.deepEqual(qr.summary.verdictCounts, { pass: 124 });
+  const reviewFile = JSON.parse(fs.readFileSync(J(HERE, 'quality-review-v42.json'), 'utf8'));
   assert.deepEqual(reviewFile.summary, qr.summary);
-  assert.equal(reviewFile.schema, 'p209-quality-review/v4');
+  assert.equal(reviewFile.schema, 'p209-quality-review/v5');
   assert.equal(reviewFile.records.length, 825);
   assert.equal(reviewFile.long.length, 19);
   assert.equal(reviewFile.variant.length, 15);
@@ -204,30 +205,35 @@ check('质量深化 v4.1：原卡本义 825/825 + 名师本质句 825/825（全�
   assert.equal(reviewFile.secondBatch.length, 20);
   assert.equal(reviewFile.thirdBatch.length, 20);
   assert.equal(reviewFile.fourthBatch.length, 20);
+  assert.equal(reviewFile.fifthBatch.length, 20);
   assert.deepEqual(reviewFile.secondBatch.map((x) => x.id).sort(), ['P206-EXAM-0016', 'P206-EXAM-0018', 'P206-EXAM-0025', 'P206-EXAM-0041', 'P206-EXAM-0046', 'P206-EXAM-0057', 'P206-EXAM-0062', 'P206-EXAM-0064', 'P206-EXAM-0069', 'P206-EXAM-0081', 'P206-EXAM-0345', 'P206-EXAM-0354', 'P206-EXAM-0359', 'P206-EXAM-0361', 'P206-EXAM-0362', 'P206-EXAM-0418', 'P206-EXAM-0431', 'P206-EXAM-0433', 'P206-EXAM-0436', 'P206-EXAM-0452']);
   assert.deepEqual(reviewFile.thirdBatch.map((x) => x.id).sort(), ['P206-EXAM-0001', 'P206-EXAM-0002', 'P206-EXAM-0003', 'P206-EXAM-0005', 'P206-EXAM-0006', 'P206-EXAM-0007', 'P206-EXAM-0008', 'P206-EXAM-0010', 'P206-EXAM-0011', 'P206-EXAM-0015', 'P206-EXAM-0770', 'P206-EXAM-0772', 'P206-EXAM-0784', 'P206-EXAM-0786', 'P206-EXAM-0791', 'P206-EXAM-0794', 'P206-EXAM-0810', 'P206-EXAM-0811', 'P206-EXAM-0813', 'P206-EXAM-0816']);
   assert.deepEqual(reviewFile.fourthBatch.map((x) => x.id).sort(), ['P206-EXAM-0272', 'P206-EXAM-0284', 'P206-EXAM-0287', 'P206-EXAM-0293', 'P206-EXAM-0315', 'P206-EXAM-0323', 'P206-EXAM-0324', 'P206-EXAM-0333', 'P206-EXAM-0335', 'P206-EXAM-0341', 'P206-EXAM-0543', 'P206-EXAM-0554', 'P206-EXAM-0560', 'P206-EXAM-0561', 'P206-EXAM-0563', 'P206-EXAM-0565', 'P206-EXAM-0583', 'P206-EXAM-0601', 'P206-EXAM-0611', 'P206-EXAM-0613']);
+  assert.deepEqual(reviewFile.fifthBatch.map((x) => x.id).sort(), ['P206-EXAM-0020', 'P206-EXAM-0022', 'P206-EXAM-0023', 'P206-EXAM-0024', 'P206-EXAM-0026', 'P206-EXAM-0027', 'P206-EXAM-0028', 'P206-EXAM-0029', 'P206-EXAM-0032', 'P206-EXAM-0033', 'P206-EXAM-0707', 'P206-EXAM-0708', 'P206-EXAM-0709', 'P206-EXAM-0710', 'P206-EXAM-0711', 'P206-EXAM-0712', 'P206-EXAM-0713', 'P206-EXAM-0714', 'P206-EXAM-0715', 'P206-EXAM-0716']);
   assert.equal(reviewFile.secondBatch.every((x) => x.verdict === 'pass' && x.note), true);
   assert.equal(reviewFile.thirdBatch.every((x) => x.verdict === 'pass' && x.note), true);
   assert.equal(reviewFile.fourthBatch.every((x) => x.verdict === 'pass' && x.note), true);
-  assert.equal(new Set(reviewFile.records.filter((x) => x.factReview !== 'structural-only').map((x) => x.id)).size, 104);
+  assert.equal(reviewFile.fifthBatch.every((x) => x.verdict === 'pass' && x.note), true);
+  assert.equal(new Set(reviewFile.records.filter((x) => x.factReview !== 'structural-only').map((x) => x.id)).size, 124);
   assert.equal(reviewFile.records.filter((x) => x.factReview === 'priority-checked').length, 34);
   assert.equal(reviewFile.records.filter((x) => x.factReview === 'spot-checked').length, 10);
   assert.equal(reviewFile.records.filter((x) => x.factReview === 'second-batch-checked').length, 20);
   assert.equal(reviewFile.records.filter((x) => x.factReview === 'third-batch-checked').length, 20);
   assert.equal(reviewFile.records.filter((x) => x.factReview === 'fourth-batch-checked').length, 20);
-  assert.equal(reviewFile.records.filter((x) => x.factReview === 'structural-only').length, 721);
-  assert.equal((html.match(/data-audit-item="1"/g) || []).length, 104);
+  assert.equal(reviewFile.records.filter((x) => x.factReview === 'fifth-batch-checked').length, 20);
+  assert.equal(reviewFile.records.filter((x) => x.factReview === 'structural-only').length, 701);
+  assert.equal((html.match(/data-audit-item="1"/g) || []).length, 124);
   assert.equal((html.match(/data-audit-kind="long"/g) || []).length, 19);
   assert.equal((html.match(/data-audit-kind="variant"/g) || []).length, 15);
   assert.equal((html.match(/data-audit-kind="spot"/g) || []).length, 10);
   assert.equal((html.match(/data-audit-kind="batch2"/g) || []).length, 20);
   assert.equal((html.match(/data-audit-kind="batch3"/g) || []).length, 20);
   assert.equal((html.match(/data-audit-kind="batch4"/g) || []).length, 20);
-  assert.equal((html.match(/data-audit-open="/g) || []).length, 104);
-  assert.ok(html.includes('id="p2-audit"') && html.includes('data-audit-priority="34"') && html.includes('data-audit-fact="104"') && html.includes('data-audit-batch2="20"') && html.includes('data-audit-batch3="20"') && html.includes('data-audit-batch4="20"') && html.includes('data-audit-defects="0"') && html.includes('data-audit-open="P206-EXAM-0817"') && html.includes('data-audit-open="P206-EXAM-0452"') && html.includes('data-audit-open="P206-EXAM-0069"') && html.includes('data-audit-open="P206-EXAM-0015"') && html.includes('data-audit-open="P206-EXAM-0810"') && html.includes('data-audit-open="P206-EXAM-0613"') && html.includes('data-audit-open="P206-EXAM-0272"'));
-  assert.ok(html.includes('质量审校清单 v4.1') && html.includes('四、第二批扩面 · 20 条') && html.includes('五、第三批扩面 · 20 条') && html.includes('六、第四批扩面 · 20 条'));
-  assert.ok(html.includes('人工审校 <strong>104</strong> 条 · 缺陷 <strong>0</strong>'));
+  assert.equal((html.match(/data-audit-kind="batch5"/g) || []).length, 20);
+  assert.equal((html.match(/data-audit-open="/g) || []).length, 124);
+  assert.ok(html.includes('id="p2-audit"') && html.includes('data-audit-priority="34"') && html.includes('data-audit-fact="124"') && html.includes('data-audit-batch2="20"') && html.includes('data-audit-batch3="20"') && html.includes('data-audit-batch4="20"') && html.includes('data-audit-batch5="20"') && html.includes('data-audit-defects="0"') && html.includes('data-audit-open="P206-EXAM-0817"') && html.includes('data-audit-open="P206-EXAM-0452"') && html.includes('data-audit-open="P206-EXAM-0069"') && html.includes('data-audit-open="P206-EXAM-0015"') && html.includes('data-audit-open="P206-EXAM-0810"') && html.includes('data-audit-open="P206-EXAM-0613"') && html.includes('data-audit-open="P206-EXAM-0272"') && html.includes('data-audit-open="P206-EXAM-0020"') && html.includes('data-audit-open="P206-EXAM-0707"'));
+  assert.ok(html.includes('质量审校清单 v4.2') && html.includes('四、第二批扩面 · 20 条') && html.includes('五、第三批扩面 · 20 条') && html.includes('六、第四批扩面 · 20 条') && html.includes('七、第五批扩面 · 20 条'));
+  assert.ok(html.includes('人工事实审校 <strong>124</strong> 条') && html.includes('发现缺陷 <strong>0</strong>'));
   assert.equal((html.match(/data-field-fix="1"/g) || []).length, 25);
   assert.equal(report.examMethods.curation.fieldFixed, 23);
   assert.equal(report.examMethods.curation.textFixed, 2);
@@ -399,7 +405,7 @@ check('作战台联动元素：今日计划 2 条、切科 tab、每科 看九�
   assert.ok(html.includes('id="p2-lvchips"') && html.includes('id="p2-qualbar"') && html.includes('id="p2-audit"'));
   assert.ok(html.includes('id="p2-msearch"') && html.includes('id="p2-mmissonly"'));
   assert.ok(html.includes('id="p2-openall"') && html.includes('id="p2-random"'));
-  assert.equal((html.match(/data-audit-item="1"/g) || []).length, 104);
+  assert.equal((html.match(/data-audit-item="1"/g) || []).length, 124);
 });
 
 check('分层自测 rubric 三档齐备：必掌握/掌握/了解 各 3 条提问 + 3 条达标线，三条未全勾则「我讲清楚了」禁用，了解层不要求展开证明', () => {
@@ -415,7 +421,7 @@ check('分层自测 rubric 三档齐备：必掌握/掌握/了解 各 3 条提�
   assert.ok(html.includes('btn.disabled=items.length>0&&done<items.length'));
   assert.ok(html.includes("items.length>0&&done===items.length?' · 达标':''"));
   assert.ok(html.includes('data-rubric-item="1"'));
-  assert.ok(html.includes("document.getElementById('p2-mark-ok').addEventListener('click',function(){if(!talkCur||this.disabled)return;"));
+  assert.ok(html.includes("document.getElementById('p2-mark-ok').addEventListener('click',function(){") && html.includes('if(!talkCur||this.disabled)return;'));
   assert.ok(html.includes("lv+'层 · 达标 '+lq.rubric.length+' 条'"));
 });
 
@@ -435,7 +441,7 @@ check('自测卡点沉淀：还卡住记录未勾 rubric 条目与层级，写�
 
 check('错因训练闭环：卡点按 Top 卡点筛选（按卡点筛/看全部）、只练卡点（只显示还卡住的条目并同步统计）、卡点连讲（按卡点逐条过并自动切我先讲）', () => {
   assert.ok(html.includes('id="p2-drill-start"') && html.includes('id="p2-drill-chain"') && html.includes('id="p2-drillinfo"') && html.includes('id="p2-gaptop"'));
-  assert.ok(html.includes('var drillOn=false, drillChain=false, gapFilter=null'));
+  assert.ok(html.includes('var drillOn=false, drillChain=false, gapFilter=null, chainQueue=[]'));
   assert.ok(html.includes('function syncDrillUI()') && html.includes('function setDrillMsg(t)'));
   assert.ok(html.includes("'只练卡点 '+n+' 条'") && html.includes("'退出卡点训练'") && html.includes('卡点训练中'));
   assert.ok(html.includes('data-gap-filter=') && html.includes('data-gap-clear="1"') && html.includes('按卡点筛'));
@@ -443,6 +449,17 @@ check('错因训练闭环：卡点按 Top 卡点筛选（按卡点筛/看全部�
   assert.ok(html.includes('drillChain=true') && html.includes('drillChain=false') && html.includes("setTalkMsg('卡点已清空，退出卡点连讲。')"));
   assert.ok(html.includes('applyMethods();') && html.includes('ok=ok && !drillOn'));
   assert.ok(html.includes("错因训练台") || html.includes('卡点训练：'));
+});
+
+check('今日先清 3 条 + 连讲进度：按 必掌握→缺口数→最近卡住 排序、按序连讲只清这 3 条、连讲条显示已清 x / 总 y 与收尾结果', () => {
+  assert.ok(html.includes('id="p2-today3"') && html.includes('id="p2-today-chain"') && html.includes('id="p2-chainprog"'));
+  assert.ok(html.includes('function sortStuck(mode)') && html.includes('function gapSeverity(r)') && html.includes('function renderToday3(stuck)'));
+  assert.ok(html.includes('必掌握优先 → 缺口多优先 → 最近卡住优先'));
+  assert.ok(html.includes("今日先清 '+top.length+' 条</b>"));
+  assert.ok(html.includes("data-today-open=") && html.includes("beginChain('today',3)") && html.includes("beginChain('recent',0)"));
+  assert.ok(html.includes("连讲进度：已清 '") && html.includes('上次连讲完成：'));
+  assert.ok(html.includes("chainQueue.filter(function(r){return marks[r.id]==='stuck';})"));
+  assert.ok(html.includes('记下了：这批卡点已清空，点「下一条」收尾。'));
 });
 
 check('缺口不编造：WL 缺口面仅占位、不出现答案文本', () => {
@@ -488,10 +505,10 @@ if (hasEdge) {
 }
 
 if (hasEdge) {
-  check('Edge 无头自测模式（?selftest=1）：必掌握层先「还卡住」记 3 条卡点并提示→勾满 3/3 后已讲出 1 且卡点清除→下一条→层级筛选（数学 了解 12 / 掌握 16 / 必掌握 48 → 全部层级+必掌握 572 → 全部层级 825 → 数学 76）→搜索「万有引力定律」→了解层只勾 2/3 标「还卡住」记第 3 条卡点且列表可重讲→审校清单「看卡」自动切全部并打开→只练卡点（仅显示 1 条）→Top 卡点筛选「会辨析」→卡点连讲打开了解层自测并回显上次卡点→补勾+已讲出后卡点清零、显示 0 条且卡点连讲禁用→退出卡点训练回到 825 条→关闭，卡点清零复位，data-selftest=ok 且无未捕获错误', () => {
+  check('Edge 无头自测模式（?selftest=1）：必掌握层先「还卡住」记 3 条卡点并提示→勾满 3/3 后已讲出 1 且卡点清除→下一条→层级筛选（数学 了解 12 / 掌握 16 / 必掌握 48 → 全部层级+必掌握 572 → 全部层级 825 → 数学 76）→搜索「万有引力定律」→了解层只勾 2/3 标「还卡住」记第 3 条卡点且列表可重讲→审校清单「看卡」自动切全部并打开→只练卡点（仅显示 1 条）→Top 卡点筛选「会辨析」→卡点连讲打开了解层自测并回显上次卡点→补勾+已讲出后卡点清零、显示 0 条且卡点连讲禁用→退出卡点训练回到 825 条→今日先清 2 条（必掌握排在掌握前）→按序连讲打开第 1 条并显示已清 0/2→清第 1 条显示 1/2→下一条打开第 2 条→清第 2 条显示 2/2→下一条收尾显示「上次连讲完成：2 / 2 条卡点已清」→关闭，卡点清零复位，data-selftest=ok 且无未捕获错误', () => {
     const prof = path.join(process.env.TEMP || 'C:\\Windows\\Temp', 'p209-v2-edge');
     const url = 'file:///' + J(HERE, 'index.html').replace(/\\/g, '/') + '?selftest=1';
-    const r = spawnSync(edge, ['--headless=new', '--disable-gpu', '--no-first-run', `--user-data-dir=${prof}`, '--enable-logging=stderr', '--v=0', '--virtual-time-budget=4000', '--dump-dom', url], { encoding: 'utf8', timeout: 60000, maxBuffer: 64 * 1024 * 1024 });
+    const r = spawnSync(edge, ['--headless=new', '--disable-gpu', '--no-first-run', `--user-data-dir=${prof}`, '--enable-logging=stderr', '--v=0', '--virtual-time-budget=6000', '--dump-dom', url], { encoding: 'utf8', timeout: 60000, maxBuffer: 64 * 1024 * 1024 });
     assert.equal(r.status, 0, 'edge exit ' + r.status);
     const dom = r.stdout || '';
     const errTxt = r.stderr || '';
@@ -502,6 +519,8 @@ if (hasEdge) {
     assert.ok(dom.includes('class="p2-gapstat">暂无卡点记录<'), '自测结束后卡点应复位');
     assert.ok(/id="p2-gaplist"[^>]*><p class="p2-gapempty">/.test(dom), '自测结束后卡点列表应复位为空');
     assert.ok(dom.includes('id="p2-drill-start"') && dom.includes('只练卡点 0 条') && dom.includes('id="p2-drillinfo">卡点训练：暂无卡点'), '自测结束后卡点训练条应复位');
+    assert.ok(dom.includes('id="p2-chainprog">连讲进度：暂无卡点<'), '自测结束后连讲进度应复位');
+    assert.ok(/id="p2-today3"[^>]*hidden/.test(dom), '自测结束后今日先清卡应隐藏');
     assert.ok(dom.includes('id="p2-mstat">显示 825 / 825<'), '自测结束后应退出卡点训练回到全部 825 条');
     assert.ok(/id="p2-modal"[^>]*hidden/.test(dom), '自测结束弹层应关闭');
   });
@@ -528,5 +547,5 @@ if (failures.length) {
   for (const f of failures) console.log('  - ' + f);
   process.exit(1);
 }
-console.log(`\ncheck-preview-v2: PASS（${passed} 项；825 讲透 + 825 原卡本义（540 条多重边界整句）+ 825 名师本质句（825/825 全库覆盖，必掌握 572/572）+ 质量体检 825/825 + 审校 104 条 0 缺陷（长句 19 + 措辞变体 15 + 抽查 10 + 第二批 20 + 第三批 20 + 第四批 20）+ 层级筛选 必掌握 572 / 掌握 149 / 了解 104 + 825 口述稿分层收束 + 分层自测 3 条达标线×3 档 + 自测卡点 rubric 条目沉淀 + 错因训练闭环（Top 卡点筛选 / 只练卡点 / 卡点连讲）+ 825 六段 / 812 原卡步骤 + 13 整理主线 / 54 面 / 2 缺口 / 218 占位 / ${report.bytes} B）`);
+console.log(`\ncheck-preview-v2: PASS（${passed} 项；825 讲透 + 825 原卡本义（540 条多重边界整句）+ 825 名师本质句（825/825 全库覆盖，必掌握 572/572）+ 质量体检 825/825 + 审校 124 条 0 缺陷（长句 19 + 措辞变体 15 + 抽查 10 + 第二批 20 + 第三批 20 + 第四批 20 + 第五批 20）+ 层级筛选 必掌握 572 / 掌握 149 / 了解 104 + 825 口述稿分层收束 + 分层自测 3 条达标线×3 档 + 自测卡点 rubric 条目沉淀 + 错因训练闭环（Top 卡点筛选 / 只练卡点 / 卡点连讲 / 今日先清 3 条 / 连讲进度）+ 825 六段 / 812 原卡步骤 + 13 整理主线 / 54 面 / 2 缺口 / 218 占位 / ${report.bytes} B）`);
 process.exit(0);

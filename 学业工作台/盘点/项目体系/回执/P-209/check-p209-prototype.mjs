@@ -454,7 +454,7 @@ check('禁区基线为 v4（含 v0/v2/v3 留痕）：P-209 既有文件哈希一
   assert.equal(bad.length, 0, bad.join(' | '));
   if (notes.length) console.log('  INFO 应用/content 自 v4 观测：' + notes.join(' | '));
 });
-check('既有 P-209 回执文件逐文件哈希一致；回执目录只多出 handoff-to-p300/、prototype/、subagents/、第三至第十九棒白名单文件', () => {
+check('既有 P-209 回执文件逐文件哈希一致；回执目录只多出 handoff-to-p300/、prototype/、subagents/、第三至第二十棒白名单文件', () => {
   const base = baseline.p209Existing;
   const dir = J(__dirname);
   const allowedNewFiles = [
@@ -475,7 +475,8 @@ check('既有 P-209 回执文件逐文件哈希一致；回执目录只多出 ha
     '20261229-P209第十六棒-质量审校v3.8-事实层审校清单44条与口述稿分层收束.md',
     '20261229-P209第十七棒-分层自测v3.9-三层达标线rubric门禁与事实审校扩面64条.md',
     '20261229-P209第十八棒-错因沉淀v4.0-自测卡点rubric条目沉淀与事实审校扩面84条.md',
-    '20261229-P209第十九棒-错因训练v4.1-卡点筛选只练卡点连讲与事实审校扩面104条.md'
+    '20261229-P209第十九棒-错因训练v4.1-卡点筛选只练卡点连讲与事实审校扩面104条.md',
+    '20261229-P209第二十棒-今日先清v4.2-按序连讲连讲进度与事实审校扩面124条.md'
   ];
   const nowTop = fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isFile() && !allowedNewFiles.includes(e.name)).map((e) => e.name).sort();
   assert.deepEqual(nowTop, base.names, '既有文件列表变化');

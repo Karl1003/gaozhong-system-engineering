@@ -7,7 +7,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildEssence, summarizeEssence, buildLectureScript, summarizeLectures } from './essence.mjs';
-import { applyCuration, hasFieldFix, summarizeCuration } from './curation.mjs';
+import { applyCuration, hasFieldFix, summarizeCuration, authorityCore } from './curation.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const P209 = path.resolve(HERE, '../..');
@@ -39,6 +39,33 @@ const countBySubject = {};
 for (const r of records) countBySubject[r.subject || '未分科'] = (countBySubject[r.subject || '未分科'] || 0) + 1;
 const essenceStats = summarizeEssence(records);
 const lectureStats = summarizeLectures(records);
+
+function levelOf(r) {
+  const v = String(r.original?.value || '');
+  const explicit = v.match(/(?:掌握)?层级\s*[:：=＝]\s*(必掌握|次掌握|选掌握|掌握|了解|理解|熟悉|应用|拓展)/);
+  if (explicit) return explicit[1];
+  const re = /(?:^|[。；;])\s*(必掌握|次掌握|选掌握|掌握|了解|理解|熟悉|应用|拓展)(?:层)?\s*(?:——|—)/g;
+  let lv = '';
+  for (const m of v.matchAll(re)) lv = m[1];
+  if (lv) return lv;
+  const tail = v.match(/(必掌握|次掌握|选掌握|掌握|了解|理解|熟悉|应用|拓展)(?:层)?\s*[。.]?\s*$/);
+  return tail ? tail[1] : '未标';
+}
+const coverageStats = { total: records.length, authored: 0, mustTotal: 0, mustAuthored: 0, remaining: 0, bySubject: {} };
+for (const r of records) {
+  const s = r.subject || '未分科';
+  const lv = levelOf(r);
+  const authored = Boolean(authorityCore(r));
+  const b = (coverageStats.bySubject[s] ||= { total: 0, authored: 0, mustTotal: 0, mustAuthored: 0 });
+  b.total++;
+  if (authored) { coverageStats.authored++; b.authored++; }
+  if (lv === '必掌握') {
+    coverageStats.mustTotal++; b.mustTotal++;
+    if (authored) { coverageStats.mustAuthored++; b.mustAuthored++; }
+  }
+}
+coverageStats.remaining = coverageStats.total - coverageStats.authored;
+const coveragePct = coverageStats.authored / coverageStats.total * 100;
 
 function daysBetween(a, b) {
   return Math.round((Date.UTC(...b.split('-').map((n, i) => i === 1 ? Number(n) - 1 : Number(n))) - Date.UTC(...a.split('-').map((n, i) => i === 1 ? Number(n) - 1 : Number(n)))) / 86400000);
@@ -298,6 +325,18 @@ body{margin:0;background:#070d18;color:#e8eefc;font-family:"Microsoft YaHei","Pi
 .p2-mkpi strong{display:block;font-size:20px;line-height:1.15;color:#5ad1e6;font-variant-numeric:tabular-nums}
 .p2-mkpi span{font-size:10.5px;color:#8094b5}
 .p2-mtool{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.p2-coverbar{margin:0 0 12px;padding:11px 13px 10px;border:1px solid #8a6430;border-radius:12px;background:radial-gradient(120% 140% at 0% 0%,rgba(240,195,126,.13),transparent 60%),#0d1727}
+.p2-coverbar-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:7px}
+.p2-coverbar-head b{font-size:12.5px;color:#f0c37e;letter-spacing:.04em}
+.p2-coverbar-head span{font-size:12px;color:#b9cbe8}
+.p2-coverbar-head strong{color:#fff;font-size:14px}
+.p2-coverbar-track{height:6px;border-radius:999px;background:#0a1526;border:1px solid #29416c;overflow:hidden;margin-bottom:8px}
+.p2-coverbar-track i{display:block;height:100%;background:linear-gradient(90deg,#2c7a86,#5ad1e6 55%,#f0c37e)}
+.p2-coverchips{display:flex;flex-wrap:wrap;gap:5px}
+.p2-coverchip{font-size:11px;border:1px solid #2c7a86;border-radius:999px;padding:2px 9px;color:#cfeef5;background:rgba(90,209,230,.07);font-variant-numeric:tabular-nums}
+.p2-coverchip.is-full{color:#9fe0b4;border-color:#2f7a52;background:rgba(88,196,130,.1)}
+.p2-coverchip.is-must{color:#ffe7bd;border-color:#8a6430;background:rgba(240,195,126,.1)}
+.p2-coverchip em{font-style:normal;color:#f0c37e;margin-left:5px}
 .p2-msearch{flex:1 1 240px;min-width:190px;height:34px;border:1px solid #29416c;border-radius:999px;background:#0a1526;color:#e8eefc;padding:0 13px;font:inherit;font-size:12px;outline:none}
 .p2-msearch:focus{border-color:#5ad1e6}
 .p2-mchips{display:flex;flex-wrap:wrap;gap:5px}
@@ -639,13 +678,28 @@ const js = `
 })();
 `;
 
+const coverageHtml = (() => {
+  const order = ['语文', '数学', '英语', '物理', '化学', '生物', '未分科'];
+  const chips = order.map((s) => {
+    const b = coverageStats.bySubject[s] || { total: 0, authored: 0, mustTotal: 0, mustAuthored: 0 };
+    if (b.authored === b.total) return `<span class="p2-coverchip is-full">${s} ${b.authored}/${b.total} 全覆盖</span>`;
+    const must = b.mustTotal ? `<em>必掌握 ${b.mustAuthored}/${b.mustTotal}</em>` : '';
+    return `<span class="p2-coverchip is-must">${s} ${b.authored}/${b.total}${must}</span>`;
+  }).join('');
+  return `<div class="p2-coverbar" id="p2-coverbar" data-cover-total="${coverageStats.total}" data-cover-authored="${coverageStats.authored}" data-must-total="${coverageStats.mustTotal}" data-must-authored="${coverageStats.mustAuthored}">
+      <div class="p2-coverbar-head"><b>名师本质句覆盖</b><span><strong>${coverageStats.authored}</strong> / ${coverageStats.total} 条（${coveragePct.toFixed(1)}%）· 必掌握层 <strong>${coverageStats.mustAuthored} / ${coverageStats.mustTotal}</strong> 全覆盖 · 其余 ${coverageStats.remaining} 条掌握/了解/应用/拓展层由后续接力补齐</span></div>
+      <div class="p2-coverbar-track"><i style="width:${coveragePct.toFixed(1)}%"></i></div>
+      <div class="p2-coverchips">${chips}</div>
+    </div>`;
+})();
+
 const html = `<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>P-209 应试板块 · 六科作战台（考法 825 直击本质 v3.4）</title>
-<meta name="p209-version" content="p209-exam-fusion/v3.4">
+<title>P-209 应试板块 · 六科作战台（考法 825 直击本质 v3.5）</title>
+<meta name="p209-version" content="p209-exam-fusion/v3.5">
 <style>${e04Css}</style>
 <style>${cssPage}</style>
 </head>
@@ -653,9 +707,9 @@ const html = `<!doctype html>
 <div class="p2-top"><div class="p2-wrap">
   <header class="p2-head">
     <div>
-      <p class="p2-eyebrow">P-209 应试板块 · 第十二棒「直击本质」v3.4 · 离线单文件</p>
+      <p class="p2-eyebrow">P-209 应试板块 · 第十三棒「直击本质」v3.5 · 离线单文件</p>
       <h1 class="p2-title">应试 · 六科作战台 <span style="font-size:15px;font-weight:500;color:#5ad1e6;vertical-align:middle">考法 825 · 条条讲透 · 开口能讲</span></h1>
-      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「直击本质 v3.4」：原卡本义 825 条（逐字取 original.value 完整边界原句，含分号并列的多重边界整句）→ 名师本质句 353 条（语文 46/46、数学 76/76、英语 68/68、化学 15/15、未分科 6/6 五科整科全覆盖；物理 68/363、生物 74/251，编者提炼）→ 知识坐标 825（在哪儿 / 承上 / 启下 / 边界 / 层级）→ 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问 → 口述稿 / 我先讲自测；23 条字段编校 + 2 条引号修 + 4 条截断名修；不编题、不补写、不冒充应用已合入</p>
+      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「直击本质 v3.5」：原卡本义 825 条（逐字取 original.value 完整边界原句，含分号并列的多重边界整句）→ 名师本质句 663 条（必掌握层 572/572 全覆盖；语文 46/46、数学 76/76、英语 68/68、化学 15/15、未分科 6/6 五科整科全覆盖；物理 266/363（必掌握 255/255）、生物 186/251（必掌握 169/169），编者提炼）→ 知识坐标 825（在哪儿 / 承上 / 启下 / 边界 / 层级）→ 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问 → 口述稿 / 我先讲自测；23 条字段编校 + 2 条引号修 + 4 条截断名修；不编题、不补写、不冒充应用已合入</p>
     </div>
     <div class="p2-src">阶段包 <code>回执/P-208/stage-pack.example.v0.json</code><br>今日计划 <code>回执/P-201/todayPlan.example.json</code><br>考法方法 <code>content/knowledge/exam-structured/</code></div>
   </header>
@@ -695,7 +749,8 @@ const html = `<!doctype html>
     ${ninePanels}
   </section>
   <section class="p2-section" id="p2-sec-methods">
-    <div class="p2-sec-head"><div><h2>考法方法库 · 825 条 · 老师开讲</h2><p>三条路任选：① 在下方「老师即刻开讲」输入任意知识点；② 展开任一行看讲透卡＋口述稿；③ 点「开讲」后切「我先讲」抽认自测。每行下方仍保留 P-206 E04 六字段原卡依据。</p></div><span class="p2-tag">825/825 讲透 · 口述稿 825 · 自测可存</span></div>
+    <div class="p2-sec-head"><div><h2>考法方法库 · 825 条 · 老师开讲</h2><p>三条路任选：① 在下方「老师即刻开讲」输入任意知识点；② 展开任一行看讲透卡＋口述稿；③ 点「开讲」后切「我先讲」抽认自测。每行下方仍保留 P-206 E04 六字段原卡依据。</p></div><span class="p2-tag">825/825 讲透 · 名师本质句 663 · 必掌握 572/572 · 自测可存</span></div>
+    ${coverageHtml}
     <div class="p2-talkbar" id="p2-talkbar">
       <div class="p2-talkintro"><span class="p2-talkbadge">讲</span><div><b>老师即刻开讲</b><p>输入任意考法 / 知识点，点「开讲」：本质、识别、破题、易错、母题，一次讲透；还能合上讲稿自己先讲一遍。</p></div></div>
       <div class="p2-talkcontrols"><input id="p2-talkq" class="p2-talkq" type="search" list="p2-talklist" placeholder="输入知识点：交集运算 / 万有引力定律 / 氧化还原反应…" aria-label="输入考法开讲"><datalist id="p2-talklist">${talkOptions}</datalist><button type="button" class="p2-btn p2-btn--primary" id="p2-talkgo">开讲</button><button type="button" class="p2-btn" id="p2-talkrandom">随机开讲</button></div>
@@ -711,7 +766,7 @@ const html = `<!doctype html>
   </section>
   <footer class="p2-foot">
     <div>数据来源：<code>回执/P-209/六科九面样板数据-v0.1.json</code>（六科 54 面，有据 ${six.summary.filledFaces} / 缺口 ${six.summary.gapFaces}）· <code>回执/P-208/stage-pack.example.v0.json</code> · <code>回执/P-201/todayPlan.example.json</code> · <code>content/knowledge/exam-structured/</code>（825 条，P-206 正式首棒）。</div>
-    <div>边界：本页是 P-209 第十二棒「直击本质」v3.4 离线样板（原卡本义 825 条逐字取原卡 original.value 完整边界原句（540 条含分号的多重边界已整句还原，原 v3.3 截到分号前）；名师本质句 353 条为编者据原卡定位提炼，不冒充原文；知识坐标 825 条逐字取原卡 original.value；21 条误切/丢项 + 2 条引号不配 + 4 条截断名在展示层编校修并逐项核源（共 29 条记录，其中 4 条截断名另计），P-206/P-402 源文件未改待回填），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录只存本机浏览器，不上传。</div>
+    <div>边界：本页是 P-209 第十三棒「直击本质」v3.5 离线样板（原卡本义 825 条逐字取原卡 original.value 完整边界原句（540 条含分号的多重边界已整句还原，原 v3.3 截到分号前）；名师本质句 663 条为编者据原卡定位提炼，不冒充原文，其中必掌握层 572/572 全覆盖，物理/生物其余 162 条掌握、了解、应用、拓展层由后续接力补齐；知识坐标 825 条逐字取原卡 original.value；21 条误切/丢项 + 2 条引号不配 + 4 条截断名在展示层编校修并逐项核源（共 29 条记录，其中 4 条截断名另计），P-206/P-402 源文件未改待回填），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录只存本机浏览器，不上传。</div>
   </footer>
 </main>
 <div class="p2-modal" id="p2-modal" hidden>
@@ -750,7 +805,7 @@ fs.writeFileSync(out, html, 'utf8');
 const sha = crypto.createHash('sha256').update(html).digest('hex');
 const report = {
   generatedAt: '2026-12-29',
-  schema: 'p209-exam-fusion/v3.4',
+  schema: 'p209-exam-fusion/v3.5',
   file: '回执/P-209/prototype/v2/index.html',
   bytes: Buffer.byteLength(html),
   sha256: sha,
@@ -758,7 +813,7 @@ const report = {
   examDate,
   daysLeft,
   subjects: six.subjects.map((s) => ({ subject: s.subjectName, section: s.sectionId, filled: s.coverage.filled, gap: s.coverage.gap, methods: countBySubject[s.subjectName] || 0 })),
-  examMethods: { total: records.length, missingRows, missingPlaceholders: meta.stats.stepsMissing * 2 + meta.stats.examplesMissing, essence: essenceStats, lecture: lectureStats, curation: curationStats },
+  examMethods: { total: records.length, missingRows, missingPlaceholders: meta.stats.stepsMissing * 2 + meta.stats.examplesMissing, essence: essenceStats, lecture: lectureStats, curation: curationStats, coverage: coverageStats },
   sourceHashes: {
     six: crypto.createHash('sha256').update(fs.readFileSync(path.join(WS, '盘点/项目体系/回执/P-209/六科九面样板数据-v0.1.json'))).digest('hex'),
     stage: crypto.createHash('sha256').update(fs.readFileSync(path.join(WS, '盘点/项目体系/回执/P-208/stage-pack.example.v0.json'))).digest('hex'),
@@ -767,7 +822,7 @@ const report = {
   }
 };
 fs.writeFileSync(path.join(HERE, 'report.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
-console.log(`P-209 v3.4 preview written: bytes=${report.bytes} sha256=${sha} daysLeft=${daysLeft} methods=${records.length} missingRows=${missingRows} essence=${JSON.stringify(essenceStats)} lecture=${JSON.stringify(lectureStats)} curation=${JSON.stringify(curationStats)}`);
+console.log(`P-209 v3.5 preview written: bytes=${report.bytes} sha256=${sha} daysLeft=${daysLeft} methods=${records.length} missingRows=${missingRows} essence=${JSON.stringify(essenceStats)} lecture=${JSON.stringify(lectureStats)} curation=${JSON.stringify(curationStats)} coverage=${JSON.stringify(coverageStats)}`);
 const checks = {
   subjects6: (html.match(/class="p2-subject"/g) || []).length === 6,
   methodRows825: (html.match(/<details class="p2-mrow"/g) || []).length === 825,
@@ -779,8 +834,9 @@ const checks = {
   essenceBlocks825: essenceStats.withAngles === 825 && essenceStats.withTraps === 825 && essenceStats.withMothers === 825,
   lecture825: lectureStats.withScript === 825 && lectureStats.paragraphs6 === 825 && lectureStats.gap === 0 && (html.match(/data-lecture-block="1"/g) || []).length === 825,
   coord825: (html.match(/data-coord="1"/g) || []).length === 825 && essenceStats.coordBoundary === 825 && essenceStats.withCoord === 825,
-  sourceMeaning825: (html.match(/data-source-core="1"/g) || []).length === 825 && essenceStats.withSourceMeaning === 825 && (html.match(/class="p2-srcore"/g) || []).length === 472 && (html.match(/class="p2-srcquote"/g) || []).length === 353,
-  authored: (html.match(/data-author-core="1"/g) || []).length === 353 && essenceStats.authored === 353 && lectureStats.authored === 353,
+  sourceMeaning825: (html.match(/data-source-core="1"/g) || []).length === 825 && essenceStats.withSourceMeaning === 825 && (html.match(/class="p2-srcore"/g) || []).length === 162 && (html.match(/class="p2-srcquote"/g) || []).length === 663,
+  authored: (html.match(/data-author-core="1"/g) || []).length === 663 && essenceStats.authored === 663 && lectureStats.authored === 663,
+  mustMaster572: coverageStats.mustTotal === 572 && coverageStats.mustAuthored === 572 && coverageStats.authored === 663 && coverageStats.remaining === 162 && html.includes('data-must-authored="572"') && html.includes('data-cover-authored="663"'),
   fieldFix: (html.match(/data-field-fix="1"/g) || []).length === 25 && curationStats.fieldFixed === 23 && curationStats.textFixed === 2 && curationStats.nameFixed === 4,
   talkUi: html.includes('id="p2-talkq"') && html.includes('id="p2-modal"') && html.includes('id="p2-talklist"') && (html.match(/<option value=/g) || []).length >= 400,
   nineFaces54: (html.match(/class="p2-face( is-gap)?"/g) || []).length === 54,

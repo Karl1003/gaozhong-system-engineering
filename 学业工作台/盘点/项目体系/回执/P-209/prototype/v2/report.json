@@ -1,9 +1,9 @@
 {
   "generatedAt": "2026-12-29",
-  "schema": "p209-exam-fusion/v3.4",
+  "schema": "p209-exam-fusion/v3.5",
   "file": "回执/P-209/prototype/v2/index.html",
-  "bytes": 10738140,
-  "sha256": "b2f0a7f4e2935bc1257dcf44049c3804a14db915249f452306620435706be259",
+  "bytes": 10844773,
+  "sha256": "cc1f4517ee4b7cf91f6d918d11fd3fdee421288a3547a306abd7d0db6a8194a5",
   "baseDate": "2026-12-29",
   "examDate": "2027-01-25",
   "daysLeft": 27,
@@ -66,7 +66,7 @@
       "withTraps": 825,
       "withMothers": 825,
       "examplesMissing": 192,
-      "authored": 353,
+      "authored": 663,
       "withSourceMeaning": 825,
       "withCoord": 825,
       "coordBoundary": 825,
@@ -79,21 +79,72 @@
       "gap": 0,
       "curatedNote": 13,
       "exampleMissing": 192,
-      "authored": 353,
+      "authored": 663,
       "withSourceMeaning": 825,
       "withCoord": 825,
       "coordBoundary": 825,
       "minChars": 544,
       "maxChars": 1063,
       "maxCharsId": "P206-EXAM-0759",
-      "medianChars": 670,
+      "medianChars": 683,
       "paragraphs6": 825
     },
     "curation": {
       "fieldFixed": 23,
       "textFixed": 2,
       "nameFixed": 4,
-      "authored": 353
+      "authored": 663
+    },
+    "coverage": {
+      "total": 825,
+      "authored": 663,
+      "mustTotal": 572,
+      "mustAuthored": 572,
+      "remaining": 162,
+      "bySubject": {
+        "语文": {
+          "total": 46,
+          "authored": 46,
+          "mustTotal": 38,
+          "mustAuthored": 38
+        },
+        "数学": {
+          "total": 76,
+          "authored": 76,
+          "mustTotal": 48,
+          "mustAuthored": 48
+        },
+        "英语": {
+          "total": 68,
+          "authored": 68,
+          "mustTotal": 45,
+          "mustAuthored": 45
+        },
+        "物理": {
+          "total": 363,
+          "authored": 266,
+          "mustTotal": 255,
+          "mustAuthored": 255
+        },
+        "化学": {
+          "total": 15,
+          "authored": 15,
+          "mustTotal": 13,
+          "mustAuthored": 13
+        },
+        "生物": {
+          "total": 251,
+          "authored": 186,
+          "mustTotal": 169,
+          "mustAuthored": 169
+        },
+        "未分科": {
+          "total": 6,
+          "authored": 6,
+          "mustTotal": 4,
+          "mustAuthored": 4
+        }
+      }
     }
   },
   "sourceHashes": {

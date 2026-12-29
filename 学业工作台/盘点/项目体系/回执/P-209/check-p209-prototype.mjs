@@ -444,10 +444,14 @@ check('禁区基线为 v3（含 v0/v2 并发修改留痕），逐文件哈希：
   }
   assert.equal(bad.length, 0, bad.join(' | '));
 });
-check('既有 P-209 回执文件逐文件哈希一致；回执目录只多出 prototype/、subagents/、第三棒回执与 check-p209-prototype.mjs', () => {
+check('既有 P-209 回执文件逐文件哈希一致；回执目录只多出 prototype/、subagents/、第三棒与第四棒白名单文件', () => {
   const base = baseline.p209Existing;
   const dir = J(__dirname);
-  const allowedNewFiles = ['20261229-P209第三棒-应用层竖切草案.md', 'check-p209-prototype.mjs'];
+  const allowedNewFiles = [
+    '20261229-P209第三棒-应用层竖切草案.md', 'check-p209-prototype.mjs',
+    '20261229-P209第四棒-契约v2架构闸门适配草案.md', 'exam-modules-contract.v2-gate.draft.json',
+    'build-v2-gate-draft.mjs', 'check-p209-v2-gate.mjs'
+  ];
   const nowTop = fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isFile() && !allowedNewFiles.includes(e.name)).map((e) => e.name).sort();
   assert.deepEqual(nowTop, base.names, '既有文件列表变化');
   const unexpected = fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isFile() && !allowedNewFiles.includes(e.name) && !base.names.includes(e.name)).map((e) => e.name);

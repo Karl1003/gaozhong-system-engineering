@@ -1,0 +1,340 @@
+{
+  "schema": "shouzhong/exam-modules/v2-gate-draft",
+  "projectId": "P-209",
+  "date": "2026-12-29",
+  "targetContract": "workbench/module-contract/v2",
+  "mergePolicy": "仅草案，不改 应用/contracts/module-contract.json；合入归 P-300/主线",
+  "note": "按 v2 架构闸门重排：exam.shell→view.exam（view，order 21，staticRoute=false）；其余 11 块→feature.exam.*（feature）；原 slice 改名 examSlice 以避 stage-pack slice 同名；source 计划落 应用/src/exam/<protoId>.js，需 P-300 落文件后 check-architecture 才能真过。",
+  "entry": "#exam（拟挂：学情·状态·备考模式面板 #progress；学科页考试 tab #/subject/<code>/exam）",
+  "navRule": "不新增一级导航：入口挂 学情·状态·备考模式面板（#progress，默认折叠）与 学科页「考试」tab（#/subject/<code>/exam，subtab.exam）；原型 #exam 仅为待注册视图锚点",
+  "sliceRename": {
+    "from": "slice",
+    "to": "examSlice",
+    "reason": "避免与 stage-pack v0/v1 的 slice 字段同名冲突"
+  },
+  "gateDelta": {
+    "modules": {
+      "before": 56,
+      "after": 68,
+      "delta": 12
+    },
+    "views": {
+      "before": 20,
+      "after": 21,
+      "delta": 1
+    },
+    "staticViews": {
+      "before": 15,
+      "after": 15,
+      "delta": 0
+    },
+    "kindsBefore": {
+      "view": 20,
+      "frame": 1,
+      "zone": 3,
+      "subtab": 9,
+      "tool": 22,
+      "feature": 1
+    },
+    "kindsAfter": {
+      "view": 21,
+      "frame": 1,
+      "zone": 3,
+      "subtab": 9,
+      "tool": 22,
+      "feature": 12
+    },
+    "hardcodedCountsInCheckArchitecture": {
+      "modules": 56,
+      "views": 20,
+      "staticViews": 15,
+      "mustUpdateIn": "P-300/主线（本草案不改脚本）"
+    }
+  },
+  "preconditionsForP300": [
+    "在 应用/contracts/module-contract.json 追加 12 模块并保留 v2 必填字段",
+    "在 应用/src/exam/ 落 12 个源文件并新增 应用/styles/exam.css（或改用现有样式文件）",
+    "将 check-architecture.mjs 硬计数 56→68、20→21、15→15（staticViews 不变）同步更新并重生成 data/architecture.js、data/module-contract.js",
+    "裁定与现役 exam-mode.js / final-exam.js / subtab.exam / review-engine.js 归并；#exam 注册与非静态路由消费归 P-300"
+  ],
+  "modules": [
+    {
+      "id": "view.exam",
+      "kind": "view",
+      "name": "应试总装页",
+      "role": "只装配应试页布局与挂载各块，不写业务、不存数据",
+      "source": "应用/src/exam/exam.shell.js",
+      "style": "应用/styles/exam.css",
+      "data": "content/exam/*; content/indexes/exam-chain.v1.json",
+      "acceptance": [
+        "#exam 可直达；三带（Hero/六科同构/按需展开）均挂载",
+        "拿掉任意子块不白屏，空位有占位提示"
+      ],
+      "owner": "learning",
+      "layer": "S2",
+      "slot": "#exam / 主内容区",
+      "entry": "#exam",
+      "failState": "子块加载失败显示空态与返回入口，不白屏",
+      "retire": "从路由与入口摘除，旧深链回 #missing",
+      "version": "0.0.1",
+      "order": 21,
+      "staticRoute": false,
+      "title": "应试",
+      "styleSlot": "K1",
+      "route": "#exam",
+      "protoId": "exam.shell",
+      "examSlice": "P0",
+      "intakeStatus": "planned"
+    },
+    {
+      "id": "feature.exam.hero",
+      "kind": "feature",
+      "name": "应试顶带",
+      "role": "聚合倒计时、范围/权重与今天先做一件事",
+      "source": "应用/src/exam/exam.hero.js",
+      "style": "应用/styles/exam.css",
+      "data": "P-208 stage-pack; 回执/P-201/todayPlan-contract-v0.md",
+      "acceptance": [
+        "显示离考试还有几天、范围、今天先做哪题",
+        "主按钮开始与换一个均可操作"
+      ],
+      "owner": "learning",
+      "layer": "S3",
+      "slot": "#exam .exam-hero",
+      "entry": "#exam",
+      "failState": "无考试日时显示设置/返回入口",
+      "retire": "从 exam.shell 挂载表摘除，其余两带正常显示",
+      "version": "0.0.1",
+      "protoId": "exam.hero",
+      "examSlice": "P0",
+      "intakeStatus": "planned"
+    },
+    {
+      "id": "feature.exam.map",
+      "kind": "feature",
+      "name": "六科同构作战图",
+      "role": "六科同一组件展示学科→章→节→知识点→能力→题型，只换数据",
+      "source": "应用/src/exam/exam.map.js",
+      "style": "应用/styles/exam.css",
+      "data": "content/learning/section-labs.json; 应用/data/map.js; 学习证据",
+      "acceptance": [
+        "六科同组件、数据驱动；遮掉科名仍像原生",
+        "点开同一棵树可到节/知识点/题型"
+      ],
+      "owner": "learning",
+      "layer": "S3",
+      "slot": "#exam .exam-map",
+      "entry": "#exam",
+      "failState": "某科数据缺失显示该科空态，不影响其他科",
+      "retire": "从 exam.shell 挂载表摘除，Hero 与诊断仍可用",
+      "version": "0.0.1",
+      "protoId": "exam.map",
+      "examSlice": "P0",
+      "intakeStatus": "planned"
+    },
+    {
+      "id": "feature.exam.paper",
+      "kind": "feature",
+      "name": "练习入口",
+      "role": "按章/题型/难度抽题并进入练习，不判卷（交 P-203）",
+      "source": "应用/src/exam/exam.paper.js",
+      "style": "应用/styles/exam.css",
+      "data": "现有题库 content/quiz/*",
+      "acceptance": [
+        "按条件抽题可进入练习会话",
+        "不新建题库；不判答案"
+      ],
+      "owner": "learning",
+      "layer": "S3",
+      "slot": "#exam .exam-paper",
+      "entry": "#exam",
+      "failState": "无题可抽时显示缺题缺口与下一动作",
+      "retire": "从 exam.shell 挂载表摘除，其余块不塌",
+      "version": "0.0.1",
+      "protoId": "exam.paper",
+      "examSlice": "P0",
+      "intakeStatus": "planned"
+    },
+    {
+      "id": "feature.exam.card",
+      "kind": "feature",
+      "name": "一题九面解剖卡",
+      "role": "渲染同一 qid 的九面字段，折叠呈现，不改答案",
+      "source": "应用/src/exam/exam.card.js",
+      "style": "应用/styles/exam.css",
+      "data": "回执/P-209/qj-sx-fx-031-37-nine-faces.v0.json; content/exam/*",
+      "acceptance": [
+        "九面字段全部可展开",
+        "来源/状态可见；无来源标待核"
+      ],
+      "owner": "learning",
+      "layer": "S3",
+      "slot": "#exam .exam-card",
+      "entry": "#exam",
+      "failState": "字段缺失显示空态与来源链接",
+      "retire": "从 exam.shell 挂载表摘除，做题/回炉主链不塌",
+      "version": "0.0.1",
+      "protoId": "exam.card",
+      "examSlice": "P0",
+      "intakeStatus": "planned"
+    },
+    {
+      "id": "feature.exam.diagnose",
+      "kind": "feature",
+      "name": "诊断矩阵",
+      "role": "能力×学科、错因、缺题矩阵，读现有证据，不补题",
+      "source": "应用/src/exam/exam.diagnose.js",
+      "style": "应用/styles/exam.css",
+      "data": "P-203 证据; P-204 回炉; content/exam/tables.json",
+      "acceptance": [
+        "三矩阵可折叠展开",
+        "可按科目筛；点开可到错题/回炉"
+      ],
+      "owner": "learning",
+      "layer": "S3",
+      "slot": "#exam .exam-diagnose",
+      "entry": "#exam",
+      "failState": "证据为空显示空态与下一步",
+      "retire": "从 exam.shell 挂载表摘除，Hero 与地图仍可用",
+      "version": "0.0.1",
+      "protoId": "exam.diagnose",
+      "examSlice": "P0",
+      "intakeStatus": "planned"
+    },
+    {
+      "id": "feature.exam.hero.countdown",
+      "kind": "feature",
+      "name": "倒计时",
+      "role": "考试日→还剩几天（唯一源 P-208）",
+      "source": "应用/src/exam/exam.hero.countdown.js",
+      "style": "应用/styles/exam.css",
+      "data": "P-208 stage-pack 考试日",
+      "acceptance": [
+        "由 P-208 单一源读日期；无日期显示空态"
+      ],
+      "owner": "learning",
+      "layer": "S4",
+      "slot": "#exam .exam-hero [data-exam=countdown]",
+      "entry": "#exam",
+      "failState": "缺日期显示‘未设考试日’",
+      "retire": "hero 中移除本零件，hero 其余部分不塌",
+      "version": "0.0.1",
+      "protoId": "exam.hero.countdown",
+      "examSlice": "P0",
+      "intakeStatus": "planned"
+    },
+    {
+      "id": "feature.exam.hero.next",
+      "kind": "feature",
+      "name": "今日一件事",
+      "role": "按权重→薄弱→到期排今天先做哪题，可换一个/先不做",
+      "source": "应用/src/exam/exam.hero.next.js",
+      "style": "应用/styles/exam.css",
+      "data": "P-201 todayPlan; P-204 dueQueue",
+      "acceptance": [
+        "展示一条今天先做并给开始按钮",
+        "换一个可重新排序；先不做有退路"
+      ],
+      "owner": "learning",
+      "layer": "S4",
+      "slot": "#exam .exam-hero [data-exam=next]",
+      "entry": "#exam",
+      "failState": "无到期任务显示空态与去选章入口",
+      "retire": "hero 中移除本零件，hero 其余部分不塌",
+      "version": "0.0.1",
+      "protoId": "exam.hero.next",
+      "examSlice": "P0",
+      "intakeStatus": "planned"
+    },
+    {
+      "id": "feature.exam.map.subject",
+      "kind": "feature",
+      "name": "学科行",
+      "role": "一科一行（六科同组件，只换数据）",
+      "source": "应用/src/exam/exam.map.subject.js",
+      "style": "应用/styles/exam.css",
+      "data": "content/learning/section-labs.json; 学习证据",
+      "acceptance": [
+        "六科同组件渲染；每行含科名/权重/进度/最薄弱1项/去练"
+      ],
+      "owner": "learning",
+      "layer": "S4",
+      "slot": "#exam .exam-map [data-exam=subject]",
+      "entry": "#exam",
+      "failState": "单科缺数据显示该科空态",
+      "retire": "map 中移除单科行，其余五科仍显示",
+      "version": "0.0.1",
+      "protoId": "exam.map.subject",
+      "examSlice": "P0",
+      "intakeStatus": "planned"
+    },
+    {
+      "id": "feature.exam.map.tree",
+      "kind": "feature",
+      "name": "章节折叠树",
+      "role": "学科→章→节→知识点→能力→题型折叠树",
+      "source": "应用/src/exam/exam.map.tree.js",
+      "style": "应用/styles/exam.css",
+      "data": "content/learning/section-labs.json; 应用/data/map.js",
+      "acceptance": [
+        "节点可折叠展开",
+        "节/知识点可点开看对应题/学习节"
+      ],
+      "owner": "learning",
+      "layer": "S4",
+      "slot": "#exam .exam-map [data-exam=tree]",
+      "entry": "#exam",
+      "failState": "无子节点显示空态，不报错",
+      "retire": "map 中移除树零件，学科行与去练仍可用",
+      "version": "0.0.1",
+      "protoId": "exam.map.tree",
+      "examSlice": "P0",
+      "intakeStatus": "planned"
+    },
+    {
+      "id": "feature.exam.card.nine",
+      "kind": "feature",
+      "name": "九面字段渲染",
+      "role": "九面字段折叠渲染，不一堵墙",
+      "source": "应用/src/exam/exam.card.nine.js",
+      "style": "应用/styles/exam.css",
+      "data": "回执/P-209/qj-sx-fx-031-37-nine-faces.v0.json",
+      "acceptance": [
+        "九面逐面可折叠展开",
+        "空白 gap 字段显示缺口而非编造"
+      ],
+      "owner": "learning",
+      "layer": "S4",
+      "slot": "#exam .exam-card [data-exam=nine]",
+      "entry": "#exam",
+      "failState": "字段缺失显示空态与来源链接",
+      "retire": "card 中移除九面渲染，card.source 仍显示来源状态",
+      "version": "0.0.1",
+      "protoId": "exam.card.nine",
+      "examSlice": "P0",
+      "intakeStatus": "planned"
+    },
+    {
+      "id": "feature.exam.entry",
+      "kind": "feature",
+      "name": "应试入口注册",
+      "role": "注册入口到现有导航/命令面板，同一动作源",
+      "source": "应用/src/exam/exam.entry.js",
+      "style": "应用/styles/exam.css",
+      "data": "应用/config/capabilities.json（拟登记 exam 入口）",
+      "acceptance": [
+        "不新增一级导航；学情·周报「备考模式」/子导航「应试」可进 #exam"
+      ],
+      "owner": "learning",
+      "layer": "S2",
+      "slot": "学情·周报「备考模式」/ 解行相应子导航「应试」",
+      "entry": "#exam",
+      "failState": "入口不可用回退到 #knowledge 并在控制台留错",
+      "retire": "摘除入口注册，现有导航其余项正常",
+      "version": "0.0.1",
+      "protoId": "exam.entry",
+      "examSlice": "P0",
+      "intakeStatus": "planned"
+    }
+  ]
+}

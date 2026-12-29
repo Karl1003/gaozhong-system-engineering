@@ -3,11 +3,11 @@
   "projectId": "P-209",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "P-200 第十九次接力（第三棒集成复核）",
-  "nextAction": "第三棒应用层竖切静态原型已交并经 P-200 复核 PASS（check-p209-prototype 37 项、12 模块、六科卡 6、九面 54、缺口 2、gap 19；drop-sim 三件）；下一棒前置：契约过 v2 架构闸门（kind/view. 前缀/注册字段/56-20-15 计数/应用 src-exam 落文件/slice 同名消歧）与现役 exam-mode.js/subtab.exam/review-engine.js 归并（P-300/主线/总装裁定）；WL-3-4 两面 gap 补答案解析归 P-402/P-206；隔离区样板题准入归 P-400",
+  "updatedBy": "P-200 第二十次接力（第四棒 v2 架构闸门适配草案）",
+  "nextAction": "第四棒 v2 架构闸门适配草案已交：exam.shell→view.exam（view/order21/staticRoute=false），其余 11 块→feature.exam.*，slice 改名 examSlice，预计并入后 68 模块/21 视图/15 静态视图；check-p209-v2-gate PASS（模块12、source未落文件12）。下一棒：P-300/主线落 应用/src/exam/* 12 文件+样式+契约+check-architecture 硬计数 68/21/15 与生成物重生成、#exam 路由与现役归并；P-300 接单前本窗不直改应用。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": "回执/P-209/20261229-P209第三棒-应用层竖切草案.md",
+  "lastReceipt": "回执/P-209/20261229-P209第四棒-契约v2架构闸门适配草案.md",
   "workItems": [
     {
       "id": "P-209-E01",

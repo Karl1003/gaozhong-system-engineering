@@ -1,9 +1,9 @@
 {
   "generatedAt": "2026-12-29",
-  "schema": "p209-exam-fusion/v2",
+  "schema": "p209-exam-fusion/v2.1",
   "file": "回执/P-209/prototype/v2/index.html",
-  "bytes": 5504234,
-  "sha256": "d5956f54daa06059fea7a4cc5797ce8f20b8ab4180e639d99799e65aca2fff84",
+  "bytes": 7038552,
+  "sha256": "a8d31d6fed82189f78d60fc5301e794a971cee1d65b14b726bf7220ec71f97b5",
   "baseDate": "2026-12-29",
   "examDate": "2027-01-25",
   "daysLeft": 27,
@@ -54,7 +54,21 @@
   "examMethods": {
     "total": 825,
     "missingRows": 204,
-    "missingPlaceholders": 218
+    "missingPlaceholders": 218,
+    "essence": {
+      "total": 825,
+      "withEssence": 825,
+      "withPath": 825,
+      "fromSteps": 812,
+      "curatedFallback": 13,
+      "gap": 0,
+      "withAngles": 825,
+      "withTraps": 825,
+      "withMothers": 825,
+      "examplesMissing": 192,
+      "maxEssenceLength": 125,
+      "maxEssenceId": "P206-EXAM-0814"
+    }
   },
   "sourceHashes": {
     "six": "b133367fc0cbe8e6c228ecd4cae464a59c1cb6c06ad73af70ceae87cab28066b",

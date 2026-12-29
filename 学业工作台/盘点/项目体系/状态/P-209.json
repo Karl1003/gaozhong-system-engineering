@@ -3,11 +3,11 @@
   "projectId": "P-209",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "P-200 第三十二次接力（P-209 第六棒：六科作战台 v2 与考法 825 联动）",
-  "nextAction": "第六棒离线样板已交：回执/P-209/prototype/v2/index.html（5,504,234 B，六科同构卡 + 九面切科 + E04 考法 825 条深色联动），check-preview-v2 PASS 10/10、check-p209-prototype PASS 37/37（守卫基线 v4）；下一步随 handoff-to-p300 交 P-300/主线接单应用合入，E04 练题→错题→回炉真链待应用事件契约与合入后做点击走查；本窗不直改应用",
+  "updatedBy": "P-200 第三十三次接力（P-209 第七棒：考法 825 条老师讲透层 v2.1）",
+  "nextAction": "第七棒讲透版已交：回执/P-209/prototype/v2/index.html（7,038,552 B，sha256 a8d31d6f…，825/825 条考法「老师讲透」= 本质一句话 + 题面怎么认 + 破题怎么走 + 哪里会丢分 + 母题怎么问，812 条逐字原卡 steps + 13 条显式整理主线，192 条缺示例如实留缺），check-preview-v2 PASS 12/12、check-p209-prototype PASS 37/37；下一步随 handoff-to-p300 交 P-300/主线接单应用合入，E04 练题→错题→回炉真链待应用事件契约与合入后做点击走查；本窗不直改应用",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": "回执/P-209/20261229-P209第六棒-六科作战台与考法825联动样板.md",
+  "lastReceipt": "回执/P-209/20261229-P209第七棒-考法讲透层825全量.md",
   "workItems": [
     {
       "id": "P-209-E01",
@@ -40,5 +40,5 @@
       "status": "进行中"
     }
   ],
-  "notes": "第六棒：回执/P-209/prototype/v2/index.html（5,504,234 B sha256 d5956f54…；单文件离线，六科 54 面、WL 2 缺口如实留空，825 条考法六字段卡深色联动，默认数学 76/825）；校验 check-preview-v2 PASS 10/10、check-p209-prototype PASS 37/37；守卫基线升级 v4 并保留 v3 快照。P-209 仍待 P-300/主线接单应用合入。"
+  "notes": "第七棒：回执/P-209/prototype/v2/index.html 升 v2.1（7,038,552 B，sha256 a8d31d6fed82189f78d60fc5301e794a971cee1d65b14b726bf7220ec71f97b5），在 v2 六科作战台 + E04 六字段卡之上加「老师讲透」层：825/825 条含本质一句话、题面怎么认、破题怎么走、哪里会丢分、母题怎么问；812 条主线逐字取原卡 steps、13 条原卡缺 steps 用 CURATED_PATHS 整理并显式标注、192 条缺示例如实留缺、gap=0。新增 essence.mjs；check-preview-v2 PASS 12/12（含逐条核源 825 与 Edge DOM）、check-p209-prototype PASS 37/37。P-209 仍待 P-300/主线接单应用合入。"
 }

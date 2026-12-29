@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { buildEssence, summarizeEssence } from './essence.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const P209 = path.resolve(HERE, '../..');
@@ -33,6 +34,7 @@ if (records.length !== meta.totalRecords) throw new Error('records mismatch ' + 
 
 const countBySubject = {};
 for (const r of records) countBySubject[r.subject || '未分科'] = (countBySubject[r.subject || '未分科'] || 0) + 1;
+const essenceStats = summarizeEssence(records);
 
 function daysBetween(a, b) {
   return Math.round((Date.UTC(...b.split('-').map((n, i) => i === 1 ? Number(n) - 1 : Number(n))) - Date.UTC(...a.split('-').map((n, i) => i === 1 ? Number(n) - 1 : Number(n)))) / 86400000);
@@ -104,6 +106,34 @@ const ninePanels = six.subjects.map((s) => {
 
 const nineTabs = six.subjects.map((s) => `<button type="button" class="p2-tab${s.subject === 'SX' ? ' is-on' : ''}" data-nine-tab="${s.subject}">${escapeHtml(s.subjectName)} <span>${s.sectionId}</span></button>`).join('');
 
+function renderEssence(r) {
+  const e = buildEssence(r);
+  const pathHtml = e.path.map((s, i) => `<li><b>${i + 1}</b><span>${escapeHtml(s)}</span></li>`).join('');
+  const anglesHtml = e.angles.map((t) => `<li>${escapeHtml(t)}</li>`).join('');
+  const trapsHtml = e.traps.map((t) => `<li>${escapeHtml(t)}</li>`).join('');
+  const mothersHtml = e.mothers.map((t) => `<li>${escapeHtml(t)}</li>`).join('');
+  const examplesHtml = e.examples.length
+    ? `<p class="p2-esub">示例片段</p><ul>${e.examples.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>`
+    : `<p class="p2-egap">原卡未给示例：先用母题题干走一遍判断主线，不补写假例。</p>`;
+  const badge = e.pathSource === 'curated'
+    ? `<span class="p2-ebadge p2-ebadge--curated">判断主线 · 原卡缺步骤，据考察方向与易错点整理</span>`
+    : `<span class="p2-ebadge">破题主线 · 原卡解题步骤</span>`;
+  const note = e.pathSource === 'curated'
+    ? '由 P-206 原卡考察方向、易错点、母题重组；本页共 13 条原卡缺步骤，判断主线已显式标注为整理，不冒充原文。'
+    : '由 P-206 原卡六字段重组：本质句＝原卡步骤链压缩，题面/易错/母题均逐字取自原卡，不增造知识点。';
+  return `<section class="p2-essence" data-essence="1" data-path-source="${e.pathSource}">
+<header class="p2-ehead"><span class="p2-elabel">老师讲透</span>${badge}</header>
+<p class="p2-eliner"><span>本质一句话</span>${escapeHtml(e.essence)}</p>
+<div class="p2-egrid">
+<div class="p2-eblock"><h4>题面怎么认</h4><ul>${anglesHtml}</ul></div>
+<div class="p2-eblock"><h4>破题怎么走</h4><ol class="p2-osteps">${pathHtml}</ol></div>
+<div class="p2-eblock"><h4>哪里会丢分</h4><ul>${trapsHtml}</ul></div>
+<div class="p2-eblock"><h4>母题怎么问</h4><ul>${mothersHtml}</ul>${examplesHtml}</div>
+</div>
+<p class="p2-enote">${note}</p>
+</section>`;
+}
+
 const methodRows = [];
 let missingRows = 0;
 for (const r of records) {
@@ -115,8 +145,8 @@ for (const r of records) {
   const txt = [r.id, r.cardId, r.name, r.boardId, sName, r.original?.gaokao || ''].join(' ').toLowerCase();
   const cnt = (o) => (o || []).length;
   methodRows.push(`<details class="p2-mrow" id="m-${r.id}" data-msubject="${escapeHtml(sName)}" data-has-missing="${mc > 0 ? '1' : '0'}" data-search="${escapeHtml(txt)}">
-<summary class="p2-msum"><span class="p2-msubject">${escapeHtml(sName)}</span><span class="p2-mname">${escapeHtml(r.name)}</span><span class="p2-mmeta"><code>${escapeHtml(r.cardId)}</code><span>${escapeHtml(r.boardId)}</span></span><span class="p2-mcounts"><span>角 ${cnt(f.angles)}</span><span>步 ${cnt(f.steps)}</span><span>易 ${cnt(f.pitfalls)}</span><span>母 ${cnt(f.motherQuestions)}</span><span>例 ${cnt(f.examples)}</span>${mc ? `<span class="p2-mmiss">缺 ${mc}</span>` : ''}</span></summary>
-<div class="p2-mbody">${html}</div>
+<summary class="p2-msum"><span class="p2-msubject">${escapeHtml(sName)}</span><span class="p2-mname">${escapeHtml(r.name)}</span><span class="p2-mmeta"><code>${escapeHtml(r.cardId)}</code><span>${escapeHtml(r.boardId)}</span></span><span class="p2-mcounts"><span class="p2-epill">讲透</span><span>角 ${cnt(f.angles)}</span><span>步 ${cnt(f.steps)}</span><span>易 ${cnt(f.pitfalls)}</span><span>母 ${cnt(f.motherQuestions)}</span><span>例 ${cnt(f.examples)}</span>${mc ? `<span class="p2-mmiss">缺 ${mc}</span>` : ''}</span></summary>
+<div class="p2-mbody">${renderEssence(r)}${html}</div>
 </details>`);
 }
 
@@ -255,10 +285,29 @@ body{margin:0;background:#070d18;color:#e8eefc;font-family:"Microsoft YaHei","Pi
 .p2-mbody{padding:0 10px 10px;border-top:1px solid #1f3558}
 .p2-mbody .em-card{margin:10px auto 0}
 .p2-mempty{display:none;text-align:center;color:#8094b5;padding:28px 10px;font-size:13px}
+.p2-mcounts .p2-epill{border-color:#2c7a86;color:#5ad1e6;background:rgba(90,209,230,.08)}
+.p2-essence{border:1px solid #2c7a86;background:radial-gradient(110% 80% at 0% 0%,rgba(90,209,230,.13),transparent 55%),#0a1828;border-radius:12px;padding:12px;margin:10px auto 0}
+.p2-ehead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.p2-elabel{font-size:11px;font-weight:800;letter-spacing:.12em;color:#06131f;background:#5ad1e6;border-radius:999px;padding:2px 9px}
+.p2-ebadge{font-size:10.5px;color:#9edfea;border:1px solid #2c6a7a;border-radius:999px;padding:1px 8px}
+.p2-ebadge--curated{color:#f0c37e;border-color:#8a6430;background:rgba(240,195,126,.08)}
+.p2-eliner{margin:0 0 10px;font-size:15px;line-height:1.75;font-weight:700;color:#f2fbff;letter-spacing:.01em}
+.p2-eliner span{display:inline-block;font-size:10.5px;font-weight:700;color:#5ad1e6;border:1px solid #2c6a7a;border-radius:999px;padding:1px 7px;margin-right:7px;vertical-align:2px;letter-spacing:.06em}
+.p2-egrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.p2-eblock{background:#081321;border:1px solid #233a61;border-radius:10px;padding:10px}
+.p2-eblock h4{margin:0 0 6px;font-size:11.5px;color:#5ad1e6;letter-spacing:.05em;font-weight:700}
+.p2-eblock ul{margin:0;padding-left:16px;font-size:12px;line-height:1.7;color:#dbe6fb}
+.p2-eblock li{margin-bottom:3px}
+.p2-osteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.p2-osteps li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.65;color:#e8eefc}
+.p2-osteps b{flex:none;width:18px;height:18px;border-radius:50%;background:#164e5e;border:1px solid #2c7a86;color:#9edfea;font-size:10.5px;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
+.p2-esub{margin:7px 0 3px;font-size:10.5px;color:#6e84a8;letter-spacing:.04em}
+.p2-egap{margin:7px 0 0;font-size:11px;line-height:1.6;color:#8a7a66;border-top:1px dashed #3a3227;padding-top:6px}
+.p2-enote{margin:8px 0 0;font-size:10.5px;line-height:1.6;color:#6e84a8}
 .p2-foot{border-top:1px solid #1b2c4a;margin-top:20px;padding:16px 0 34px;color:#6e84a8;font-size:11.5px;line-height:1.85}
 .p2-foot code{color:#a9bcde;font-family:Consolas,monospace}
 @media (max-width:980px){.p2-hero{grid-template-columns:1fr}.p2-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.p2-face-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.p2-mkpis{grid-template-columns:repeat(3,minmax(0,1fr))}.p2-mmeta,.p2-mcounts{display:none}}
-@media (max-width:640px){.p2-subject-grid,.p2-face-grid{grid-template-columns:1fr}.p2-src{text-align:left}}
+@media (max-width:640px){.p2-subject-grid,.p2-face-grid,.p2-egrid{grid-template-columns:1fr}.p2-src{text-align:left}}
 `;
 
 const js = `
@@ -336,8 +385,8 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>P-209 应试板块 · 六科作战台（考法 825 联动样板）</title>
-<meta name="p209-version" content="p209-exam-fusion/v2">
+<title>P-209 应试板块 · 六科作战台（考法 825 讲透版）</title>
+<meta name="p209-version" content="p209-exam-fusion/v2.1">
 <style>${e04Css}</style>
 <style>${cssPage}</style>
 </head>
@@ -345,9 +394,9 @@ const html = `<!doctype html>
 <div class="p2-top"><div class="p2-wrap">
   <header class="p2-head">
     <div>
-      <p class="p2-eyebrow">P-209 应试板块 · 第六棒样板 · 离线单文件</p>
-      <h1 class="p2-title">应试 · 六科作战台</h1>
-      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条方法库 · 只读样板，不编题、不补写、不冒充应用已合入</p>
+      <p class="p2-eyebrow">P-209 应试板块 · 第七棒讲透版 · 离线单文件</p>
+      <h1 class="p2-title">应试 · 六科作战台 <span style="font-size:15px;font-weight:500;color:#5ad1e6;vertical-align:middle">考法 825 · 条条讲透</span></h1>
+      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「老师讲透」（本质一句话 → 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问）· 不编题、不补写、不冒充应用已合入</p>
     </div>
     <div class="p2-src">阶段包 <code>回执/P-208/stage-pack.example.v0.json</code><br>今日计划 <code>回执/P-201/todayPlan.example.json</code><br>考法方法 <code>content/knowledge/exam-structured/</code></div>
   </header>
@@ -387,18 +436,18 @@ const html = `<!doctype html>
     ${ninePanels}
   </section>
   <section class="p2-section" id="p2-sec-methods">
-    <div class="p2-sec-head"><div><h2>考法方法库 · 825 条</h2><p>来自 P-206 正式首棒旁挂数据（content/knowledge/exam-structured/）· 按六个字段拆开看，不出现长文墙</p></div><span class="p2-tag">六字段 · 单块阈值 120 字</span></div>
+    <div class="p2-sec-head"><div><h2>考法方法库 · 825 条 · 讲透版</h2><p>展开任一条先看「老师讲透」：本质一句话、识别信号、破题主线、易错点、母题；下面再挂 P-206 E04 六字段原卡依据</p></div><span class="p2-tag">825/825 讲透 · 单块阈值 120 字</span></div>
     <div class="p2-methods">
-      <div class="p2-mkpis"><div class="p2-mkpi"><strong>825</strong><span>全量记录</span></div><div class="p2-mkpi"><strong>${meta.stats.slices.total}</strong><span>结构切片</span></div><div class="p2-mkpi"><strong>${meta.stats.templateParts}</strong><span>模板段</span></div><div class="p2-mkpi"><strong>${meta.stats.maxSlice.length}</strong><span>最长单块（字）</span></div><div class="p2-mkpi"><strong>0</strong><span>超 120 字</span></div><div class="p2-mkpi"><strong>${meta.stats.stepsMissing * 2 + meta.stats.examplesMissing}</strong><span>缺失占位（步骤 13 / 模板 13 / 示例 192）</span></div></div>
+      <div class="p2-mkpis"><div class="p2-mkpi"><strong>825</strong><span>全量记录</span></div><div class="p2-mkpi"><strong>${essenceStats.withPath}/825</strong><span>本质讲透（原卡步骤 ${essenceStats.fromSteps} + 整理主线 ${essenceStats.curatedFallback}）</span></div><div class="p2-mkpi"><strong>${meta.stats.slices.total}</strong><span>结构切片（模板段 ${meta.stats.templateParts}）</span></div><div class="p2-mkpi"><strong>${meta.stats.maxSlice.length}</strong><span>最长单块（字）</span></div><div class="p2-mkpi"><strong>0</strong><span>超 120 字</span></div><div class="p2-mkpi"><strong>${meta.stats.stepsMissing * 2 + meta.stats.examplesMissing}</strong><span>缺失占位（步骤 13 / 模板 13 / 示例 192）</span></div></div>
       <div class="p2-mtool"><input id="p2-msearch" class="p2-msearch" type="search" placeholder="搜知识点、卡号、看板号或原文关键词…" aria-label="搜索考法"><div class="p2-mchips">${methodChips}</div><label class="p2-mcheck"><input id="p2-mmissonly" type="checkbox"><span id="p2-mmiss-label">仅看有缺口</span></label><span class="p2-mstat" id="p2-mstat"></span></div>
-      <div class="p2-mbar"><span>点一行展开六字段卡片 · 默认显示数学（与今日任务同科），可切六科或全部</span><span><button type="button" id="p2-openall">展开全部</button> <button type="button" id="p2-closeall">收起全部</button> <button type="button" id="p2-random">随机抽一条</button></span></div>
+      <div class="p2-mbar"><span>点一行展开「老师讲透」+ 六字段原卡依据 · 默认显示数学（与今日任务同科），可切六科或全部</span><span><button type="button" id="p2-openall">展开全部</button> <button type="button" id="p2-closeall">收起全部</button> <button type="button" id="p2-random">随机抽一条讲透</button></span></div>
       <div id="p2-mempty" class="p2-mempty">没有匹配的记录，换个关键词或取消筛选。</div>
       ${methodRows.join('\n')}
     </div>
   </section>
   <footer class="p2-foot">
     <div>数据来源：<code>回执/P-209/六科九面样板数据-v0.1.json</code>（六科 54 面，有据 ${six.summary.filledFaces} / 缺口 ${six.summary.gapFaces}）· <code>回执/P-208/stage-pack.example.v0.json</code> · <code>回执/P-201/todayPlan.example.json</code> · <code>content/knowledge/exam-structured/</code>（825 条，P-206 正式首棒）。</div>
-    <div>边界：本页是 P-209 第六棒离线样板，不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线。</div>
+    <div>边界：本页是 P-209 第七棒讲透版离线样板（讲透层由 P-206 原卡六字段重组，13 条原卡缺步骤用显式标注的整理主线），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线。</div>
   </footer>
 </main>
 <script>${js}</script>
@@ -411,7 +460,7 @@ fs.writeFileSync(out, html, 'utf8');
 const sha = crypto.createHash('sha256').update(html).digest('hex');
 const report = {
   generatedAt: '2026-12-29',
-  schema: 'p209-exam-fusion/v2',
+  schema: 'p209-exam-fusion/v2.1',
   file: '回执/P-209/prototype/v2/index.html',
   bytes: Buffer.byteLength(html),
   sha256: sha,
@@ -419,7 +468,7 @@ const report = {
   examDate,
   daysLeft,
   subjects: six.subjects.map((s) => ({ subject: s.subjectName, section: s.sectionId, filled: s.coverage.filled, gap: s.coverage.gap, methods: countBySubject[s.subjectName] || 0 })),
-  examMethods: { total: records.length, missingRows, missingPlaceholders: meta.stats.stepsMissing * 2 + meta.stats.examplesMissing },
+  examMethods: { total: records.length, missingRows, missingPlaceholders: meta.stats.stepsMissing * 2 + meta.stats.examplesMissing, essence: essenceStats },
   sourceHashes: {
     six: crypto.createHash('sha256').update(fs.readFileSync(path.join(WS, '盘点/项目体系/回执/P-209/六科九面样板数据-v0.1.json'))).digest('hex'),
     stage: crypto.createHash('sha256').update(fs.readFileSync(path.join(WS, '盘点/项目体系/回执/P-208/stage-pack.example.v0.json'))).digest('hex'),
@@ -428,12 +477,16 @@ const report = {
   }
 };
 fs.writeFileSync(path.join(HERE, 'report.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
-console.log(`P-209 v2 preview written: bytes=${report.bytes} sha256=${sha} daysLeft=${daysLeft} methods=${records.length} missingRows=${missingRows}`);
+console.log(`P-209 v2.1 preview written: bytes=${report.bytes} sha256=${sha} daysLeft=${daysLeft} methods=${records.length} missingRows=${missingRows} essence=${JSON.stringify(essenceStats)}`);
 const checks = {
   subjects6: (html.match(/class="p2-subject"/g) || []).length === 6,
   methodRows825: (html.match(/<details class="p2-mrow"/g) || []).length === 825,
   articles825: (html.match(/<article class="em-card/g) || []).length === 825,
   missingPlaceholders218: (html.match(/data-missing="1"/g) || []).length === 218,
+  essence825: (html.match(/data-essence="1"/g) || []).length === 825,
+  essencePath825: essenceStats.withPath === 825 && essenceStats.withEssence === 825 && essenceStats.gap === 0,
+  essenceCurated13: essenceStats.curatedFallback === 13 && essenceStats.fromSteps === 812 && (html.match(/data-path-source="curated"/g) || []).length === 13,
+  essenceBlocks825: essenceStats.withAngles === 825 && essenceStats.withTraps === 825 && essenceStats.withMothers === 825,
   nineFaces54: (html.match(/class="p2-face( is-gap)?"/g) || []).length === 54,
   gapFaces2: (html.match(/class="p2-face is-gap"/g) || []).length === 2,
   noExternal: !/https?:\/\//.test(cssPage) && !/src="http/.test(html)

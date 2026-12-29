@@ -6,6 +6,7 @@ import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { buildEssence } from './essence.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WB = path.resolve(HERE, '../../../../../..');
@@ -27,8 +28,8 @@ const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 check('report 与 index.html 一致（bytes/sha256/版本）', () => {
   assert.equal(Buffer.byteLength(html), report.bytes);
   assert.equal(sha256(html), report.sha256);
-  assert.equal(report.schema, 'p209-exam-fusion/v2');
-  assert.ok(html.includes('<meta name="p209-version" content="p209-exam-fusion/v2">'));
+  assert.equal(report.schema, 'p209-exam-fusion/v2.1');
+  assert.ok(html.includes('<meta name="p209-version" content="p209-exam-fusion/v2.1">'));
 });
 
 check('源哈希与当前源文件一致（防源改页未重建）', () => {
@@ -73,7 +74,7 @@ check('源统计与 meta 一致：7934 切片 / 1802 模板段 / 最长 118 / �
   assert.equal(meta.stats.stepsMissing, 13);
   assert.equal(meta.stats.examplesMissing, 192);
   assert.ok(html.includes('<strong>7934</strong>'));
-  assert.ok(html.includes('<strong>1802</strong>'));
+  assert.ok(html.includes('模板段 1802'));
   assert.ok(html.includes('<strong>118</strong>'));
   assert.ok(html.includes('<strong>218</strong>'));
 });
@@ -87,6 +88,49 @@ check('六科同构卡：学科齐全、节号齐全、每科最多缺口 1 条�
   const counts = report.subjects.map((s) => [s.subject, s.methods]);
   assert.deepEqual(counts, [['语文', 46], ['英语', 68], ['数学', 76], ['物理', 363], ['化学', 15], ['生物', 251]]);
   assert.equal(counts.reduce((a, b) => a + b[1], 0), 819);
+});
+
+check('讲透层 825/825：本质句非空 + 破题主线非空（812 原卡步骤 + 13 显式整理）+ 识别/易错/母题齐备', () => {
+  const es = report.examMethods.essence;
+  assert.equal(es.total, 825);
+  assert.equal(es.withEssence, 825);
+  assert.equal(es.withPath, 825);
+  assert.equal(es.fromSteps, 812);
+  assert.equal(es.curatedFallback, 13);
+  assert.equal(es.gap, 0);
+  assert.equal(es.withAngles, 825);
+  assert.equal(es.withTraps, 825);
+  assert.equal(es.withMothers, 825);
+  assert.equal(es.examplesMissing, 192);
+  assert.equal((html.match(/data-essence="1"/g) || []).length, 825);
+  assert.equal((html.match(/<span>本质一句话<\/span>/g) || []).length, 825);
+  assert.equal((html.match(/data-path-source="curated"/g) || []).length, 13);
+  assert.equal((html.match(/data-path-source="gap"/g) || []).length, 0);
+  assert.equal((html.match(/原卡未给示例：先用母题题干走一遍判断主线，不补写假例。/g) || []).length, 192);
+});
+
+check('讲透层逐条核源：825 条本质句含知识点名；812 条主线逐字等于原卡 steps；13 条整理主线显式标注且不冒充原文', () => {
+  const shards = ['YW', 'SX', 'YY', 'WL', 'HX', 'SW', 'unassigned'];
+  const recs = [];
+  for (const s of shards) recs.push(...JSON.parse(fs.readFileSync(J(WB, 'content/knowledge/exam-structured', s + '.json'), 'utf8')).records);
+  assert.equal(recs.length, 825);
+  let stepsN = 0, curatedN = 0;
+  for (const r of recs) {
+    const e = buildEssence(r);
+    assert.ok(e.essence.includes(`「${r.name}」`), r.id + ' 本质句缺知识点名');
+    assert.ok(e.path.length >= 1, r.id + ' 主线为空');
+    assert.ok(e.angles.length >= 1 && e.traps.length >= 1 && e.mothers.length >= 1, r.id + ' 讲透四块缺项');
+    if (e.pathSource === 'steps') {
+      stepsN++;
+      assert.deepEqual(e.path, r.fields.steps.map((x) => x.text), r.id + ' 主线未逐字取 steps');
+    } else if (e.pathSource === 'curated') {
+      curatedN++;
+      assert.equal((r.fields.steps || []).length, 0, r.id + ' 有步骤不应走整理兜底');
+      assert.ok(html.includes('data-path-source="curated"'), '页内缺整理标注');
+    } else throw new Error(r.id + ' 讲透主线缺口');
+  }
+  assert.equal(stepsN, 812);
+  assert.equal(curatedN, 13);
 });
 
 check('作战台联动元素：今日计划 2 条、切科 tab、每科 看九面/刷本节考法 按钮、方法筛 chips', () => {
@@ -146,5 +190,5 @@ if (failures.length) {
   for (const f of failures) console.log('  - ' + f);
   process.exit(1);
 }
-console.log(`\ncheck-preview-v2: PASS（${passed} 项；825 考法 / 54 面 / 2 缺口 / 218 占位 / 5,504,234 B）`);
+console.log(`\ncheck-preview-v2: PASS（${passed} 项；825 讲透 / 812 原卡步骤 + 13 整理主线 / 54 面 / 2 缺口 / 218 占位 / ${report.bytes} B）`);
 process.exit(0);

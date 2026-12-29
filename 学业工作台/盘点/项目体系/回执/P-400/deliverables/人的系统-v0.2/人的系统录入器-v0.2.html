@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人的系统 · 录入器 v0.2</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--tx:#1f2328;--tx2:#5b636e;--line:#e3ded4;--acc:#2f6f5e;--rose:#a33}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 "Noto Sans SC",system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:12px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}.pill{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--tx2)}
+main{max-width:980px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--tx2);margin:8px 0 3px}
+input,select,textarea{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;font:inherit;background:#fff}
+textarea{min-height:54px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:140px}
+button.primary{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 16px;cursor:pointer;margin-top:10px}
+button.ghost{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;margin:4px 6px 0 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+.muted{color:var(--tx2);font-size:13px}.small{font-size:12px}
+.tag{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12px;background:#eef3f1;color:var(--acc)}
+.tag.b{background:#f3efe6;color:#8a6a1f}.tag.c{background:#f6e9e9;color:var(--rose)}
+.hide{display:none}
+footer{max-width:980px;margin:0 auto;padding:0 16px 30px;color:var(--tx2);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <b>人的系统 · 录入器 v0.2</b>
+  <span class="pill" id="userPill">用户：u-main</span>
+  <span class="pill" id="devPill">设备：—</span>
+  <span class="pill">6 类 + 2 横切 · 数据只在本机</span>
+</header>
+<main>
+  <div class="tabs" id="tabs">
+    <button data-tab="entry" class="on">录入</button>
+    <button data-tab="list">记录</button>
+    <button data-tab="stats">统计</button>
+    <button data-tab="settings">设置 / 用户 / 导入导出</button>
+  </div>
+
+  <section id="tab-entry">
+    <div class="card">
+      <label for="type">类别（6 类）</label>
+      <select id="type">
+        <option value="state">① 状态 State（情绪/精力/压力/专注/动机/自我效能）</option>
+        <option value="change">② 变化 Change（之前→之后 + 触发 + 恢复）</option>
+        <option value="plan">③ 计划 Plan（目标/期限/if-then/承诺）</option>
+        <option value="method">④ 方法 Method（策略/时机/效果/失败条件）</option>
+        <option value="progress">⑤ 进度 Progress（科目/节/时长/证据）</option>
+        <option value="context">⑥ 情境 Context（场景/支持/规范压力/地点）</option>
+      </select>
+      <div id="fields"></div>
+      <div class="row" style="margin-top:10px">
+        <div><label>来源（横切 B 溯源）</label><select id="src"><option value="self">self 自记</option><option value="other">other 他人告知</option><option value="system">system 系统生成</option></select></div>
+        <div><label>可信度（横切 B）</label><select id="conf"><option value="A">A 直接观察/即时</option><option value="B">B 回忆/转述</option><option value="C">C 推测/补记</option></select></div>
+      </div>
+      <label>备注（可选）</label><input id="commonNote">
+      <button class="primary" id="saveBtn">保存这条记录</button>
+      <span id="saveMsg" class="muted small"></span>
+    </div>
+  </section>
+
+  <section id="tab-list" class="hide">
+    <div class="card">
+      <div class="row" style="align-items:center">
+        <div><label>类别筛选</label><select id="filterType"><option value="">全部</option></select></div>
+        <div><label>条数</label><span id="count" class="muted"></span></div>
+      </div>
+      <table id="listTable"><thead><tr><th>时间</th><th>类</th><th>内容</th><th>溯源</th><th></th></tr></thead><tbody></tbody></table>
+      <p class="muted small" id="emptyTip">还没有记录。</p>
+    </div>
+  </section>
+
+  <section id="tab-stats" class="hide"><div class="card" id="statsBox"></div></section>
+
+  <section id="tab-settings" class="hide">
+    <div class="card">
+      <h3 style="margin:0 0 6px">用户（横切 A 身份与隐私）</h3>
+      <p class="muted small">不同用户记录分开存放（键空间 <code>sz-human-v2:&lt;userId&gt;:records</code>），互不可见。现阶段默认只有 u-main。</p>
+      <div class="row">
+        <div><label>当前用户</label><select id="userSel"></select></div>
+        <div><label>新建用户（id）</label><input id="newUser" placeholder="例：u-main"></div>
+      </div>
+      <button class="ghost" id="switchUser">切换 / 创建</button>
+      <button class="ghost" id="exportBtn">导出当前用户 JSON</button>
+      <button class="ghost" id="importBtn">导入 JSON</button>
+      <input type="file" id="fileInput" accept="application/json" class="hide">
+      <button class="ghost" id="clearBtn" style="color:var(--rose)">清空当前用户记录</button>
+      <p class="muted small" id="settingsMsg"></p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 6px">边界</h3>
+      <ul class="small muted">
+        <li>数据只在本机浏览器 localStorage，不上传、不联网、不跨用户聚合。</li>
+        <li>不是心理治疗，不做诊断、不贴标签；持续两周以上情绪低落/失眠请拨 12356 或求助专业帮助。</li>
+        <li>工作流运行、闸门、回执属工程系统，不在本工具里。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>人的系统录入器 v0.2 · P-400 法依程式 · 2026-12-29 · 本机原型</footer>
+<script>
+(function(){
+  var P='sz-human-v2:';
+  function ls(k,v){ if(v===undefined){try{return localStorage.getItem(k)}catch(e){return null}} try{localStorage.setItem(k,v)}catch(e){} }
+  function jget(k,d){ try{var s=ls(k); return s?JSON.parse(s):d}catch(e){return d} }
+  function jset(k,v){ ls(k, JSON.stringify(v)) }
+  var device=ls(P+'device'); if(!device){ device='dev-'+Math.random().toString(36).slice(2,10); ls(P+'device',device); }
+  var users=jget(P+'users',null); if(!users){ users=[{id:'u-main',name:'主人',created:new Date().toISOString()}]; jset(P+'users',users); }
+  var curUser=ls(P+'current')||'u-main';
+  function recKey(u){ return P+u+':records'; }
+  function recs(u){ return jget(recKey(u),[]); }
+  function saveRecs(u,a){ jset(recKey(u),a); }
+  var $=function(id){return document.getElementById(id)};
+  var TYPE={state:'状态',change:'变化',plan:'计划',method:'方法',progress:'进度',context:'情境'};
+  var CONF={A:'A',B:'B',C:'C'};
+  var NUM={min:1,max:5,step:1};
+  var DEF={
+    state:[{id:'mood',l:'情绪 1（低）—5（好）',k:'num'},{id:'energy',l:'精力 1—5',k:'num'},{id:'stress',l:'压力 1—5',k:'num'},{id:'focus',l:'专注 1—5',k:'num'},
+      {id:'motivation',l:'动机',k:'sel',o:[['intrinsic','内在（想做）'],['extrinsic','外在（被推着）'],['none','没有']]},{id:'selfEfficacy',l:'自我效能 1—5',k:'num'},{id:'note',l:'一句话',k:'txt'}],
+    change:[{id:'what',l:'发生了什么',k:'txt'},{id:'from',l:'之前',k:'txt'},{id:'to',l:'之后',k:'txt'},{id:'trigger',l:'触发 / 原因',k:'txt'},{id:'recoverMin',l:'恢复到常态（分钟，可空）',k:'num',min:0,max:600}],
+    plan:[{id:'title',l:'目标',k:'txt'},{id:'kind',l:'目标类型',k:'sel',o:[['mastery','掌握目标（学会）'],['performance','表现目标（考好）']]},{id:'due',l:'期限',k:'date'},{id:'ifThen',l:'if-then（如果…就…）',k:'txt'},{id:'commitment',l:'承诺度 1—5',k:'num'},{id:'review',l:'复盘（完成后写）',k:'txt'}],
+    method:[{id:'name',l:'策略 / 方法名',k:'txt'},{id:'when',l:'什么时候用',k:'txt'},{id:'effect',l:'效果 1—5',k:'num'},{id:'fail',l:'失败条件 / 反例',k:'txt'}],
+    progress:[{id:'subject',l:'科目',k:'sel',o:[['语文','语文'],['数学','数学'],['英语','英语'],['物理','物理'],['化学','化学'],['生物','生物']]},{id:'section',l:'节 / 内容',k:'txt'},{id:'minutes',l:'时长（分钟）',k:'num',min:1,max:600},{id:'evidence',l:'证据类型',k:'sel',o:[['A','A 客观证据（做对题/复述）'],['B','B 自述/自评'],['C','C 印象']]},{id:'mastery',l:'掌握自评 1—5（不计掌握度）',k:'num'}],
+    context:[{id:'scene',l:'场景',k:'sel',o:[['school','学校'],['home','家'],['study','自习室/图书馆'],['other','其他']]},{id:'supportFamily',l:'家人支持 1—5',k:'num'},{id:'supportTeacher',l:'老师支持 1—5',k:'num'},{id:'supportPeer',l:'同伴支持 1—5',k:'num'},{id:'normPressure',l:'规范压力 1—5',k:'num'},{id:'place',l:'地点',k:'txt'},{id:'slot',l:'时段',k:'sel',o:[['morning','早'],['noon','午'],['afternoon','下午'],['evening','晚'],['night','夜']]}]
+  };
+  function fieldHtml(f){
+    if(f.k==='sel'){ return '<div><label>'+f.l+'</label><select data-f="'+f.id+'">'+f.o.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select></div>'; }
+    if(f.k==='num'){ return '<div><label>'+f.l+'</label><input type="number" data-f="'+f.id+'" value="3" min="'+(f.min!=null?f.min:1)+'" max="'+(f.max!=null?f.max:5)+'"></div>'; }
+    if(f.k==='date'){ return '<div><label>'+f.l+'</label><input type="date" data-f="'+f.id+'"></div>'; }
+    return '<div><label>'+f.l+'</label><input data-f="'+f.id+'" placeholder=""></div>';
+  }
+  function renderFields(){
+    var t=$('type').value; var fs=DEF[t]||[];
+    var rows=''; for(var i=0;i<fs.length;i++){ rows+=fieldHtml(fs[i]); if((i+1)%3===0) rows+='</div><div class="row">'; }
+    $('fields').innerHTML='<div class="row">'+rows+'</div>';
+  }
+  function readFields(){
+    var t=$('type').value; var d={}; var fs=DEF[t]||[];
+    fs.forEach(function(f){ var el=document.querySelector('[data-f="'+f.id+'"]'); if(!el)return; var v=el.value; d[f.id]= f.k==='num' ? (v===''?null:Number(v)) : v; });
+    return d;
+  }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}) }
+  function fmt(ts){ var d=new Date(ts); return d.toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}); }
+  function summary(r){
+    var d=r.data||{};
+    if(r.type==='state') return '情绪 '+d.mood+' 精力 '+d.energy+' 压力 '+d.stress+' 专注 '+d.focus+' 动机 '+d.motivation+' 效能 '+d.selfEfficacy+(d.note?' · '+d.note:'');
+    if(r.type==='change') return d.what+'：'+d.from+' → '+d.to+(d.trigger?'（'+d.trigger+'）':'')+(d.recoverMin?' · 恢复 '+d.recoverMin+' 分':'');
+    if(r.type==='plan') return d.title+'（'+d.kind+'，'+(d.due||'无期限')+'，承诺 '+d.commitment+'）'+(d.ifThen?' · '+d.ifThen:'');
+    if(r.type==='method') return d.name+' · 效果 '+d.effect+(d.when?' · '+d.when:'')+(d.fail?' · 失败条件：'+d.fail:'');
+    if(r.type==='progress') return d.subject+' · '+d.section+' · '+d.minutes+' 分钟 · 证据 '+d.evidence+' · 自评 '+d.mastery;
+    if(r.type==='context') return d.scene+' · 支持(家/师/伴) '+d.supportFamily+'/'+d.supportTeacher+'/'+d.supportPeer+' · 规范压力 '+d.normPressure+(d.place?' · '+d.place:'');
+    return '';
+  }
+  function renderHeader(){
+    $('userPill').textContent='用户：'+curUser; $('devPill').textContent='设备：'+device.slice(0,8);
+    var sel=$('userSel'); sel.innerHTML=''; users.forEach(function(u){ var o=document.createElement('option'); o.value=u.id; o.textContent=u.id+(u.name?'（'+u.name+'）':''); if(u.id===curUser)o.selected=true; sel.appendChild(o); });
+    var ft=$('filterType'); var cur=ft.value; ft.innerHTML='<option value="">全部</option>'+Object.keys(TYPE).map(function(k){return '<option value="'+k+'">'+TYPE[k]+'</option>'}).join(''); ft.value=cur;
+  }
+  function renderList(){
+    var all=recs(curUser); var f=$('filterType').value; var arr=f?all.filter(function(r){return r.type===f}):all;
+    var tb=$('listTable').querySelector('tbody'); tb.innerHTML='';
+    $('count').textContent=arr.length+' 条（共 '+all.length+' 条）'; $('emptyTip').classList.toggle('hide',arr.length>0);
+    arr.slice().reverse().forEach(function(r){
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td class="small">'+fmt(r.ts)+'</td><td><span class="tag">'+(TYPE[r.type]||r.type)+'</span></td><td>'+esc(summary(r))+(r.note?'<div class="muted small">备注：'+esc(r.note)+'</div>':'')+'</td><td><span class="tag '+(r.conf==='B'?'b':r.conf==='C'?'c':'')+'">'+esc(r.src||'self')+'/'+esc(r.conf||'A')+'</span></td><td><button class="ghost" data-del="'+r.id+'">删</button></td>';
+      tb.appendChild(tr);
+    });
+  }
+  function renderStats(){
+    var all=recs(curUser); var by={}; all.forEach(function(r){by[r.type]=(by[r.type]||0)+1});
+    var st=all.filter(function(r){return r.type==='state'});
+    var avg=function(a,k){ if(!a.length)return '—'; var s=0,n=0; a.forEach(function(r){var v=Number(r.data[k]); if(!isNaN(v)){s+=v;n++}}); return n?(s/n).toFixed(1):'—'; };
+    var days={}; all.forEach(function(r){var d=String(r.ts).slice(0,10); days[d]=(days[d]||0)+1});
+    var last7=Object.keys(days).sort().slice(-7).map(function(d){return d.slice(5)+'：'+days[d]}).join('　');
+    var pg=all.filter(function(r){return r.type==='progress'}); var mins=0; pg.forEach(function(r){mins+=Number(r.data.minutes||0)});
+    $('statsBox').innerHTML='<h3 style="margin:0 0 8px">'+esc(curUser)+' 的统计</h3>'+
+      '<p>总数 <b>'+all.length+'</b>　'+Object.keys(TYPE).map(function(k){return TYPE[k]+' '+(by[k]||0)}).join(' · ')+'</p>'+
+      '<p>状态均值：情绪 '+avg(st,'mood')+' / 精力 '+avg(st,'energy')+' / 压力 '+avg(st,'stress')+' / 专注 '+avg(st,'focus')+'（'+st.length+' 次）</p>'+
+      '<p>进度：'+pg.length+' 条，累计 '+mins+' 分钟</p><p class="muted small">最近记录日：'+(last7||'—')+'</p>';
+  }
+  function renderAll(){ renderHeader(); renderList(); renderStats(); }
+
+  $('type').onchange=renderFields;
+  $('saveBtn').onclick=function(){
+    var t=$('type').value; var d=readFields();
+    var arr=recs(curUser);
+    arr.push({id:'h-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6), ts:new Date().toISOString(), type:t, data:d, src:$('src').value, conf:$('conf').value, note:$('commonNote').value.trim(), device:device});
+    saveRecs(curUser,arr);
+    $('saveMsg').textContent='已保存（'+TYPE[t]+'）'; setTimeout(function(){$('saveMsg').textContent=''},2500);
+    $('commonNote').value=''; renderAll();
+  };
+  $('filterType').onchange=renderList;
+  $('listTable').addEventListener('click',function(e){ var id=e.target.getAttribute&&e.target.getAttribute('data-del'); if(!id)return; saveRecs(curUser,recs(curUser).filter(function(r){return r.id!==id})); renderAll(); });
+  $('switchUser').onclick=function(){
+    var v=$('newUser').value.trim();
+    if(v){ if(!users.some(function(u){return u.id===v})){ users.push({id:v,name:'',created:new Date().toISOString()}); jset(P+'users',users); } curUser=v; $('newUser').value=''; }
+    else curUser=$('userSel').value;
+    ls(P+'current',curUser); $('settingsMsg').textContent='当前用户：'+curUser+'（键：'+recKey(curUser)+'）'; renderAll();
+  };
+  $('exportBtn').onclick=function(){
+    var data={schema:'shouzhong/human-record/v0.2', userId:curUser, deviceId:device, exportedAt:new Date().toISOString(), records:recs(curUser)};
+    var b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}); var a=document.createElement('a');
+    a.href=URL.createObjectURL(b); a.download='human-'+curUser+'-'+new Date().toISOString().slice(0,10)+'.json'; a.click();
+    $('settingsMsg').textContent='已导出 '+recs(curUser).length+' 条';
+  };
+  $('importBtn').onclick=function(){ $('fileInput').click(); };
+  $('fileInput').onchange=function(e){
+    var f=e.target.files[0]; if(!f)return; var rd=new FileReader();
+    rd.onload=function(){ try{ var o=JSON.parse(rd.result); var arr=o.records||[]; var cur=recs(curUser); var ids={}; cur.forEach(function(r){ids[r.id]=1});
+      var add=0; arr.forEach(function(r){ if(!ids[r.id]){cur.push(r); add++;} }); saveRecs(curUser,cur); $('settingsMsg').textContent='导入 '+add+' 条（去重后）'; renderAll();
+    }catch(err){ $('settingsMsg').textContent='导入失败：'+err.message; } }; rd.readAsText(f);
+  };
+  $('clearBtn').onclick=function(){ if(!confirm('清空 '+curUser+' 的全部记录？（不影响其他用户）'))return; saveRecs(curUser,[]); $('settingsMsg').textContent='已清空'; renderAll(); };
+  var tabs=$('tabs').querySelectorAll('button');
+  Array.prototype.forEach.call(tabs,function(b){ b.onclick=function(){
+    Array.prototype.forEach.call(tabs,function(x){x.classList.remove('on')}); b.classList.add('on');
+    ['entry','list','stats','settings'].forEach(function(k){ $('tab-'+k).classList.toggle('hide', k!==b.getAttribute('data-tab')); });
+  }; });
+  renderFields(); renderAll();
+})();
+</script>
+</body>
+</html>

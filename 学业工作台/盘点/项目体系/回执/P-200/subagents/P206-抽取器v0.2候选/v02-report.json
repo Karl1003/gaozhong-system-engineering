@@ -1,0 +1,737 @@
+{
+  "schema": "shouzhong/p206/rehearsal-v02/v0.1",
+  "meta": {
+    "project": "P-206",
+    "title": "825 条 gsrc.gaokao 抽取器 v0.2 候选 全量只读复演报告",
+    "date": "2026-12-29",
+    "extractorVersion": "v0.2-candidate",
+    "schemaId": "shouzhong/p206/exam-method/v0.1",
+    "rules": [
+      "规则①：splitTop 仅当括号/引号在当前串内成对配平时计入深度（修 SX-GN-023 `(0,1]`）",
+      "规则②：抽取后 >120 字切片按顶层「，；」切、仍超再按顶层「、」切（每片原文逐字子串）；仍超 120 才标 longSlice:true，不硬截"
+    ],
+    "sourceFiles": 44,
+    "sourceHashesBefore": {
+      "content/knowledge/boards/HX-B01.json": {
+        "bytes": 276306,
+        "sha256": "cc560fec8b63ba09606b5e9d7e26a35a5d5b7e29aae75a7c39195d8be49830af"
+      },
+      "content/knowledge/boards/HX-B02.json": {
+        "bytes": 161588,
+        "sha256": "57560cf6660198d631b5921effad8db3ef0c553602f235dadb0f621606ef390e"
+      },
+      "content/knowledge/boards/HX-B03.json": {
+        "bytes": 86404,
+        "sha256": "7de0843badedc32446831086a4ada93b3418b12a01c110dec3efc6104ab1e477"
+      },
+      "content/knowledge/boards/HX-B04.json": {
+        "bytes": 43830,
+        "sha256": "d98b0cb7edf5570b2f6d269f36dd5f8345bed85bcb98d22a5fab0e75810f2907"
+      },
+      "content/knowledge/boards/HX-B05.json": {
+        "bytes": 139375,
+        "sha256": "99e8304335a33c58a95a8573f53d050d256d512ef92acf01f2176c3c3fbe1ba2"
+      },
+      "content/knowledge/boards/HX-B06.json": {
+        "bytes": 56293,
+        "sha256": "c055874ea3912849f7ae44d4f76a9c13c2a03fcadf20c6521b9a6cbfef0463a4"
+      },
+      "content/knowledge/boards/HX-B07.json": {
+        "bytes": 33604,
+        "sha256": "583fe5d8bb670681f19d9008a84ce1a4106fd8efc70a28d7f89c2e3546a2c078"
+      },
+      "content/knowledge/boards/SW-B01.json": {
+        "bytes": 380814,
+        "sha256": "b71671a205dd7a4a45d439cd1141e2f73e025d235895cf03e06165f11faabe03"
+      },
+      "content/knowledge/boards/SW-B02.json": {
+        "bytes": 105063,
+        "sha256": "d75529afc5108f662a4e5a73ddc6cb44690c8a5d097a8d9b23402c67011b645e"
+      },
+      "content/knowledge/boards/SW-B03.json": {
+        "bytes": 158847,
+        "sha256": "747abda54fb51b8d7f7607e1a35932f2a5e85b89e870960487b523b35b07fcaa"
+      },
+      "content/knowledge/boards/SW-B04.json": {
+        "bytes": 238042,
+        "sha256": "60b8e76539545ec3ee3eeec6af33bd0b6ef017af43c5cfa78ccbed4f2c6b5fd2"
+      },
+      "content/knowledge/boards/SW-B05.json": {
+        "bytes": 112691,
+        "sha256": "055eceb0636847a1492da99279ff5a7b6ac0be089d9c45e65e25dfba4ac94689"
+      },
+      "content/knowledge/boards/SW-B06.json": {
+        "bytes": 137904,
+        "sha256": "f71b20067fb7eff8e6ab09e17755b80165cd85e6b6df6f0fe0abd78bcc5d4b19"
+      },
+      "content/knowledge/boards/SW-B07.json": {
+        "bytes": 94149,
+        "sha256": "4919c4d3ea3a28a904e93629e053069be2f3693a518096ea4613263afd01c4df"
+      },
+      "content/knowledge/boards/SX-B01.json": {
+        "bytes": 151201,
+        "sha256": "c3d977447de98cf7d837cdc121facb7f9003c7e4ae1a83275251fb4194932c29"
+      },
+      "content/knowledge/boards/SX-B02.json": {
+        "bytes": 166562,
+        "sha256": "07fbed05558bf150eaf10fe1a222fa597c48ad518b633c932ae3fa5a68f2d37e"
+      },
+      "content/knowledge/boards/SX-B03.json": {
+        "bytes": 705,
+        "sha256": "d949144e2da86fbd408f833aff1bbd497796518f7eb3582483c20e7d2a0f2753"
+      },
+      "content/knowledge/boards/SX-B04.json": {
+        "bytes": 102665,
+        "sha256": "d60e3e6fc7e55aa9a9478e4daf7589f1c0fb03361b07bce4a4ce92b2537e3d36"
+      },
+      "content/knowledge/boards/SX-B05.json": {
+        "bytes": 696,
+        "sha256": "a7e572f854fe2b953537edd3c6fcd2cecebf6f413ef86b64d65049525a1f23b5"
+      },
+      "content/knowledge/boards/SX-B06.json": {
+        "bytes": 2893,
+        "sha256": "05c9151b243b1eac05f8a859b74e4a82b0a6655f10db2291e2ce60079bdefa4d"
+      },
+      "content/knowledge/boards/SX-B07.json": {
+        "bytes": 699,
+        "sha256": "960e9f8076ace773b20998aa664508f691e0b828bc84016ec88ea61b108b8f34"
+      },
+      "content/knowledge/boards/SX-B08.json": {
+        "bytes": 74924,
+        "sha256": "c9824e8b7541ad5cc5f8048889db957927e0f0a0a4e040034adb9c0f86c7b51d"
+      },
+      "content/knowledge/boards/SX-B09.json": {
+        "bytes": 4019,
+        "sha256": "81f8c78ac37a4d92395a212f5d8d5bc1a76509dca4dfca46e4860f4a9f586ca0"
+      },
+      "content/knowledge/boards/WL-B01.json": {
+        "bytes": 542648,
+        "sha256": "ff0b6ce55153fb650afe39f790cc44f18a00f4bdec7a37eb9a0c8f34aa30a2a8"
+      },
+      "content/knowledge/boards/WL-B02.json": {
+        "bytes": 191436,
+        "sha256": "b661b7a06d34b361d43bc21251bda204f962b7f553da068c7a446948bc8419d2"
+      },
+      "content/knowledge/boards/WL-B03.json": {
+        "bytes": 163463,
+        "sha256": "738d289d80e41cd2b86e2d72d3d570d5fdd5ddc21200f33517b6514ba088461f"
+      },
+      "content/knowledge/boards/WL-B04.json": {
+        "bytes": 448758,
+        "sha256": "60c4a1fb2863be5236dc489d73eca98a88659d0d9c7fb23da0f17b9c0097b608"
+      },
+      "content/knowledge/boards/WL-B05.json": {
+        "bytes": 47074,
+        "sha256": "128f03ec8592c6a7a5f656eeec0f218c5a175760479b77bf3cd63f68e79b7bd7"
+      },
+      "content/knowledge/boards/WL-B06.json": {
+        "bytes": 285137,
+        "sha256": "374e5f1c9f22c894b6aa027bb5b882c36a9caeb63a1fd8d30027da733402092a"
+      },
+      "content/knowledge/boards/YW-B01.json": {
+        "bytes": 11720,
+        "sha256": "37cfc9373db1e8fbf410d4d48e111a87d86502ddc343b64111e2633aef37c0ae"
+      },
+      "content/knowledge/boards/YW-B02.json": {
+        "bytes": 21222,
+        "sha256": "3f0e0e0472232335f4eda5407d825424e321fe612f676f822e80884112ceaeb7"
+      },
+      "content/knowledge/boards/YW-B03.json": {
+        "bytes": 16299,
+        "sha256": "3e5324d154c02f075eae2fb683f321a7d57d0c19b6cb7fd5e265fb933d90ca25"
+      },
+      "content/knowledge/boards/YW-B04.json": {
+        "bytes": 17930,
+        "sha256": "9714e0a5e00162ec30a1daa2ee950e4eeae96e32bfd3e9d60b3de8b31f4967fb"
+      },
+      "content/knowledge/boards/YW-B05.json": {
+        "bytes": 14177,
+        "sha256": "2b4c555de2a292dfab23f3f263ad86b7479ffa90b5611f12ba300174f10bb43b"
+      },
+      "content/knowledge/boards/YW-B06.json": {
+        "bytes": 14242,
+        "sha256": "a395860936a6b4d7d58ef47a7d40c8b54144e8d271a02f97867e90fb5f9befe1"
+      },
+      "content/knowledge/boards/YY-B01.json": {
+        "bytes": 16109,
+        "sha256": "5a98306b216a4d184dd384d931642ee83326bdd7c866def9ca73563af958f367"
+      },
+      "content/knowledge/boards/YY-B02.json": {
+        "bytes": 22621,
+        "sha256": "0ab6a629418ed949d1c5fff55028c2baff9f4fe708bd820d9436bcd1d2a594ae"
+      },
+      "content/knowledge/boards/YY-B03.json": {
+        "bytes": 11265,
+        "sha256": "467279117d2a5557cf6652328d3098253c72c959cfda1cc5fe792134f21a55f3"
+      },
+      "content/knowledge/boards/YY-B04.json": {
+        "bytes": 11016,
+        "sha256": "0911f67ac3d894b0c05b4b876b9a3592121b301cc02ab57a6dcd16e4c02aff27"
+      },
+      "content/knowledge/boards/YY-B05.json": {
+        "bytes": 18317,
+        "sha256": "a6bd3175d043130e729fb36cc34ecbefc46e1f8e6b811f74e06258773d8f0a8e"
+      },
+      "content/knowledge/boards/YY-B06.json": {
+        "bytes": 16297,
+        "sha256": "277b5763ad1de2dd4077b3fd55f69dc47519b658d3311f39fa574bfc7b70a816"
+      },
+      "content/knowledge/boards/YY-B07.json": {
+        "bytes": 16262,
+        "sha256": "13ddd154834bede0de5c9ff55a02e050c703dd2e36625b3e14de4038ef449c7b"
+      },
+      "content/knowledge/boards/YY-B08.json": {
+        "bytes": 26240,
+        "sha256": "f113e2e8058b6f82fd6016b3a1c26e0609a13292210b7464bf48b6e4709951ad"
+      },
+      "content/knowledge/unassigned.json": {
+        "bytes": 43816,
+        "sha256": "2582ea1d9ef976ace60310732830b9d7b68c1ab399e724063fff4b7706b620b4"
+      }
+    },
+    "sourceHashesAfter": {
+      "content/knowledge/boards/HX-B01.json": {
+        "bytes": 276306,
+        "sha256": "cc560fec8b63ba09606b5e9d7e26a35a5d5b7e29aae75a7c39195d8be49830af"
+      },
+      "content/knowledge/boards/HX-B02.json": {
+        "bytes": 161588,
+        "sha256": "57560cf6660198d631b5921effad8db3ef0c553602f235dadb0f621606ef390e"
+      },
+      "content/knowledge/boards/HX-B03.json": {
+        "bytes": 86404,
+        "sha256": "7de0843badedc32446831086a4ada93b3418b12a01c110dec3efc6104ab1e477"
+      },
+      "content/knowledge/boards/HX-B04.json": {
+        "bytes": 43830,
+        "sha256": "d98b0cb7edf5570b2f6d269f36dd5f8345bed85bcb98d22a5fab0e75810f2907"
+      },
+      "content/knowledge/boards/HX-B05.json": {
+        "bytes": 139375,
+        "sha256": "99e8304335a33c58a95a8573f53d050d256d512ef92acf01f2176c3c3fbe1ba2"
+      },
+      "content/knowledge/boards/HX-B06.json": {
+        "bytes": 56293,
+        "sha256": "c055874ea3912849f7ae44d4f76a9c13c2a03fcadf20c6521b9a6cbfef0463a4"
+      },
+      "content/knowledge/boards/HX-B07.json": {
+        "bytes": 33604,
+        "sha256": "583fe5d8bb670681f19d9008a84ce1a4106fd8efc70a28d7f89c2e3546a2c078"
+      },
+      "content/knowledge/boards/SW-B01.json": {
+        "bytes": 380814,
+        "sha256": "b71671a205dd7a4a45d439cd1141e2f73e025d235895cf03e06165f11faabe03"
+      },
+      "content/knowledge/boards/SW-B02.json": {
+        "bytes": 105063,
+        "sha256": "d75529afc5108f662a4e5a73ddc6cb44690c8a5d097a8d9b23402c67011b645e"
+      },
+      "content/knowledge/boards/SW-B03.json": {
+        "bytes": 158847,
+        "sha256": "747abda54fb51b8d7f7607e1a35932f2a5e85b89e870960487b523b35b07fcaa"
+      },
+      "content/knowledge/boards/SW-B04.json": {
+        "bytes": 238042,
+        "sha256": "60b8e76539545ec3ee3eeec6af33bd0b6ef017af43c5cfa78ccbed4f2c6b5fd2"
+      },
+      "content/knowledge/boards/SW-B05.json": {
+        "bytes": 112691,
+        "sha256": "055eceb0636847a1492da99279ff5a7b6ac0be089d9c45e65e25dfba4ac94689"
+      },
+      "content/knowledge/boards/SW-B06.json": {
+        "bytes": 137904,
+        "sha256": "f71b20067fb7eff8e6ab09e17755b80165cd85e6b6df6f0fe0abd78bcc5d4b19"
+      },
+      "content/knowledge/boards/SW-B07.json": {
+        "bytes": 94149,
+        "sha256": "4919c4d3ea3a28a904e93629e053069be2f3693a518096ea4613263afd01c4df"
+      },
+      "content/knowledge/boards/SX-B01.json": {
+        "bytes": 151201,
+        "sha256": "c3d977447de98cf7d837cdc121facb7f9003c7e4ae1a83275251fb4194932c29"
+      },
+      "content/knowledge/boards/SX-B02.json": {
+        "bytes": 166562,
+        "sha256": "07fbed05558bf150eaf10fe1a222fa597c48ad518b633c932ae3fa5a68f2d37e"
+      },
+      "content/knowledge/boards/SX-B03.json": {
+        "bytes": 705,
+        "sha256": "d949144e2da86fbd408f833aff1bbd497796518f7eb3582483c20e7d2a0f2753"
+      },
+      "content/knowledge/boards/SX-B04.json": {
+        "bytes": 102665,
+        "sha256": "d60e3e6fc7e55aa9a9478e4daf7589f1c0fb03361b07bce4a4ce92b2537e3d36"
+      },
+      "content/knowledge/boards/SX-B05.json": {
+        "bytes": 696,
+        "sha256": "a7e572f854fe2b953537edd3c6fcd2cecebf6f413ef86b64d65049525a1f23b5"
+      },
+      "content/knowledge/boards/SX-B06.json": {
+        "bytes": 2893,
+        "sha256": "05c9151b243b1eac05f8a859b74e4a82b0a6655f10db2291e2ce60079bdefa4d"
+      },
+      "content/knowledge/boards/SX-B07.json": {
+        "bytes": 699,
+        "sha256": "960e9f8076ace773b20998aa664508f691e0b828bc84016ec88ea61b108b8f34"
+      },
+      "content/knowledge/boards/SX-B08.json": {
+        "bytes": 74924,
+        "sha256": "c9824e8b7541ad5cc5f8048889db957927e0f0a0a4e040034adb9c0f86c7b51d"
+      },
+      "content/knowledge/boards/SX-B09.json": {
+        "bytes": 4019,
+        "sha256": "81f8c78ac37a4d92395a212f5d8d5bc1a76509dca4dfca46e4860f4a9f586ca0"
+      },
+      "content/knowledge/boards/WL-B01.json": {
+        "bytes": 542648,
+        "sha256": "ff0b6ce55153fb650afe39f790cc44f18a00f4bdec7a37eb9a0c8f34aa30a2a8"
+      },
+      "content/knowledge/boards/WL-B02.json": {
+        "bytes": 191436,
+        "sha256": "b661b7a06d34b361d43bc21251bda204f962b7f553da068c7a446948bc8419d2"
+      },
+      "content/knowledge/boards/WL-B03.json": {
+        "bytes": 163463,
+        "sha256": "738d289d80e41cd2b86e2d72d3d570d5fdd5ddc21200f33517b6514ba088461f"
+      },
+      "content/knowledge/boards/WL-B04.json": {
+        "bytes": 448758,
+        "sha256": "60c4a1fb2863be5236dc489d73eca98a88659d0d9c7fb23da0f17b9c0097b608"
+      },
+      "content/knowledge/boards/WL-B05.json": {
+        "bytes": 47074,
+        "sha256": "128f03ec8592c6a7a5f656eeec0f218c5a175760479b77bf3cd63f68e79b7bd7"
+      },
+      "content/knowledge/boards/WL-B06.json": {
+        "bytes": 285137,
+        "sha256": "374e5f1c9f22c894b6aa027bb5b882c36a9caeb63a1fd8d30027da733402092a"
+      },
+      "content/knowledge/boards/YW-B01.json": {
+        "bytes": 11720,
+        "sha256": "37cfc9373db1e8fbf410d4d48e111a87d86502ddc343b64111e2633aef37c0ae"
+      },
+      "content/knowledge/boards/YW-B02.json": {
+        "bytes": 21222,
+        "sha256": "3f0e0e0472232335f4eda5407d825424e321fe612f676f822e80884112ceaeb7"
+      },
+      "content/knowledge/boards/YW-B03.json": {
+        "bytes": 16299,
+        "sha256": "3e5324d154c02f075eae2fb683f321a7d57d0c19b6cb7fd5e265fb933d90ca25"
+      },
+      "content/knowledge/boards/YW-B04.json": {
+        "bytes": 17930,
+        "sha256": "9714e0a5e00162ec30a1daa2ee950e4eeae96e32bfd3e9d60b3de8b31f4967fb"
+      },
+      "content/knowledge/boards/YW-B05.json": {
+        "bytes": 14177,
+        "sha256": "2b4c555de2a292dfab23f3f263ad86b7479ffa90b5611f12ba300174f10bb43b"
+      },
+      "content/knowledge/boards/YW-B06.json": {
+        "bytes": 14242,
+        "sha256": "a395860936a6b4d7d58ef47a7d40c8b54144e8d271a02f97867e90fb5f9befe1"
+      },
+      "content/knowledge/boards/YY-B01.json": {
+        "bytes": 16109,
+        "sha256": "5a98306b216a4d184dd384d931642ee83326bdd7c866def9ca73563af958f367"
+      },
+      "content/knowledge/boards/YY-B02.json": {
+        "bytes": 22621,
+        "sha256": "0ab6a629418ed949d1c5fff55028c2baff9f4fe708bd820d9436bcd1d2a594ae"
+      },
+      "content/knowledge/boards/YY-B03.json": {
+        "bytes": 11265,
+        "sha256": "467279117d2a5557cf6652328d3098253c72c959cfda1cc5fe792134f21a55f3"
+      },
+      "content/knowledge/boards/YY-B04.json": {
+        "bytes": 11016,
+        "sha256": "0911f67ac3d894b0c05b4b876b9a3592121b301cc02ab57a6dcd16e4c02aff27"
+      },
+      "content/knowledge/boards/YY-B05.json": {
+        "bytes": 18317,
+        "sha256": "a6bd3175d043130e729fb36cc34ecbefc46e1f8e6b811f74e06258773d8f0a8e"
+      },
+      "content/knowledge/boards/YY-B06.json": {
+        "bytes": 16297,
+        "sha256": "277b5763ad1de2dd4077b3fd55f69dc47519b658d3311f39fa574bfc7b70a816"
+      },
+      "content/knowledge/boards/YY-B07.json": {
+        "bytes": 16262,
+        "sha256": "13ddd154834bede0de5c9ff55a02e050c703dd2e36625b3e14de4038ef449c7b"
+      },
+      "content/knowledge/boards/YY-B08.json": {
+        "bytes": 26240,
+        "sha256": "f113e2e8058b6f82fd6016b3a1c26e0609a13292210b7464bf48b6e4709951ad"
+      },
+      "content/knowledge/unassigned.json": {
+        "bytes": 43816,
+        "sha256": "2582ea1d9ef976ace60310732830b9d7b68c1ab399e724063fff4b7706b620b4"
+      }
+    },
+    "sourceHashesUnchanged": true,
+    "matchesPilotSnapshot": true,
+    "threshold": 120,
+    "v01Baseline": {
+      "gatePass": 824,
+      "gateFail": 1,
+      "over120SliceCount": 8,
+      "over120CardCount": 4,
+      "maxSliceLen": 134,
+      "templateAnomalies": 0,
+      "stats": {
+        "stepsMissing": 13,
+        "stepsSingle": 98,
+        "pitfallsMissing": 1,
+        "motherMissing": 0,
+        "examplesMissing": 193,
+        "noKeyStepPhrase": 13,
+        "noCommonPitfallPhrase": 30,
+        "noQuote": 335
+      }
+    },
+    "selfCheck": {
+      "pilotV02ItemsDiffVsV01": 0
+    }
+  },
+  "totals": {
+    "gaokaoOver150": 825,
+    "bySubject": {
+      "化学": 15,
+      "生物": 251,
+      "数学": 76,
+      "物理": 363,
+      "语文": 46,
+      "英语": 68,
+      "未分科": 6
+    },
+    "gatePass": 825,
+    "gateFail": 0,
+    "extractionFailures": 0,
+    "emptyWithoutReason": 0,
+    "stats": {
+      "stepsMissing": 13,
+      "stepsSingle": 98,
+      "pitfallsMissing": 0,
+      "motherMissing": 0,
+      "examplesMissing": 192,
+      "noKeyStepPhrase": 13,
+      "noCommonPitfallPhrase": 30,
+      "noQuote": 335,
+      "longSlice": 0
+    }
+  },
+  "slices": {
+    "totalSlices": 7934,
+    "fieldStats": {
+      "angles": {
+        "count": 1666,
+        "maxLen": 118,
+        "over120": 0
+      },
+      "steps": {
+        "count": 1802,
+        "maxLen": 89,
+        "over120": 0
+      },
+      "pitfalls": {
+        "count": 2640,
+        "maxLen": 71,
+        "over120": 0
+      },
+      "motherQuestions": {
+        "count": 884,
+        "maxLen": 118,
+        "over120": 0
+      },
+      "examples": {
+        "count": 942,
+        "maxLen": 81,
+        "over120": 0
+      }
+    },
+    "maxSlice": {
+      "cardId": "YY-B01-08",
+      "subject": "英语",
+      "field": "考察角度",
+      "fieldKey": "angles",
+      "length": 118,
+      "preview": "听力原文里 sit down／good job／black cat 类失爆与 would you／this year 类同化会让选项里的近音词集体走形，题干为 "
+    },
+    "threshold": 120,
+    "over120": {
+      "sliceCount": 0,
+      "cardCount": 0,
+      "byField": {
+        "angles": 0,
+        "steps": 0,
+        "pitfalls": 0,
+        "motherQuestions": 0,
+        "examples": 0
+      }
+    },
+    "resplit": {
+      "rule": "抽取层对 >120 字切片按顶层「，,；;」切分；仍 >120 再按顶层「、」切分；每片为原文逐字子串；仍超才标 longSlice:true（不硬截）",
+      "rawSlicesOver120": 8,
+      "cardCount": 4,
+      "afterMaxLen": 102,
+      "afterOver120": 0,
+      "items": [
+        {
+          "cardId": "YY-B02-01",
+          "subject": "英语",
+          "field": "angles",
+          "beforeLen": 133,
+          "beforePreview": "以阅读理解 A／B 篇为主、C／D 篇次之，题干含 according to the passage、what can ",
+          "after": [
+            {
+              "len": 21,
+              "longSlice": false
+            },
+            {
+              "len": 99,
+              "longSlice": false
+            },
+            {
+              "len": 11,
+              "longSlice": false
+            }
+          ],
+          "afterMaxLen": 99
+        },
+        {
+          "cardId": "YY-B02-01",
+          "subject": "英语",
+          "field": "motherQuestions",
+          "beforeLen": 133,
+          "beforePreview": "以阅读理解 A／B 篇为主、C／D 篇次之，题干含 according to the passage、what can ",
+          "after": [
+            {
+              "len": 21,
+              "longSlice": false
+            },
+            {
+              "len": 99,
+              "longSlice": false
+            },
+            {
+              "len": 11,
+              "longSlice": false
+            }
+          ],
+          "afterMaxLen": 99
+        },
+        {
+          "cardId": "YY-B02-06",
+          "subject": "英语",
+          "field": "angles",
+          "beforeLen": 127,
+          "beforePreview": "阅读理解说明文与议论文，题干为 how is the passage organized／what is the fun",
+          "after": [
+            {
+              "len": 11,
+              "longSlice": false
+            },
+            {
+              "len": 102,
+              "longSlice": false
+            },
+            {
+              "len": 12,
+              "longSlice": false
+            }
+          ],
+          "afterMaxLen": 102
+        },
+        {
+          "cardId": "YY-B02-06",
+          "subject": "英语",
+          "field": "motherQuestions",
+          "beforeLen": 127,
+          "beforePreview": "阅读理解说明文与议论文，题干为 how is the passage organized／what is the fun",
+          "after": [
+            {
+              "len": 11,
+              "longSlice": false
+            },
+            {
+              "len": 102,
+              "longSlice": false
+            },
+            {
+              "len": 12,
+              "longSlice": false
+            }
+          ],
+          "afterMaxLen": 102
+        },
+        {
+          "cardId": "YY-B02-07",
+          "subject": "英语",
+          "field": "angles",
+          "beforeLen": 134,
+          "beforePreview": "阅读理解 A 篇固定为应用文（活动通知、课程介绍、招聘启事、票务信息），题干多为 what is the price／w",
+          "after": [
+            {
+              "len": 35,
+              "longSlice": false
+            },
+            {
+              "len": 86,
+              "longSlice": false
+            },
+            {
+              "len": 11,
+              "longSlice": false
+            }
+          ],
+          "afterMaxLen": 86
+        },
+        {
+          "cardId": "YY-B02-07",
+          "subject": "英语",
+          "field": "motherQuestions",
+          "beforeLen": 134,
+          "beforePreview": "阅读理解 A 篇固定为应用文（活动通知、课程介绍、招聘启事、票务信息），题干多为 what is the price／w",
+          "after": [
+            {
+              "len": 35,
+              "longSlice": false
+            },
+            {
+              "len": 86,
+              "longSlice": false
+            },
+            {
+              "len": 11,
+              "longSlice": false
+            }
+          ],
+          "afterMaxLen": 86
+        },
+        {
+          "cardId": "YY-B02-10",
+          "subject": "英语",
+          "field": "angles",
+          "beforeLen": 124,
+          "beforePreview": "阅读理解 B 篇与部分完形材料为记叙文（人物成长、助人、家庭故事），题干为 what happened to X／how",
+          "after": [
+            {
+              "len": 33,
+              "longSlice": false
+            },
+            {
+              "len": 79,
+              "longSlice": false
+            },
+            {
+              "len": 10,
+              "longSlice": false
+            }
+          ],
+          "afterMaxLen": 79
+        },
+        {
+          "cardId": "YY-B02-10",
+          "subject": "英语",
+          "field": "motherQuestions",
+          "beforeLen": 124,
+          "beforePreview": "阅读理解 B 篇与部分完形材料为记叙文（人物成长、助人、家庭故事），题干为 what happened to X／how",
+          "after": [
+            {
+              "len": 33,
+              "longSlice": false
+            },
+            {
+              "len": 79,
+              "longSlice": false
+            },
+            {
+              "len": 10,
+              "longSlice": false
+            }
+          ],
+          "afterMaxLen": 79
+        }
+      ]
+    },
+    "longSlice": {
+      "count": 0,
+      "list": []
+    }
+  },
+  "templates": {
+    "histogram": {
+      "1": 98,
+      "2": 470,
+      "3": 214,
+      "4": 28,
+      "5": 2,
+      "null": 13
+    },
+    "anomalies": [],
+    "stepsHistogram": {
+      "0": 13,
+      "1": 98,
+      "2": 470,
+      "3": 214,
+      "4": 28,
+      "5": 2
+    }
+  },
+  "exceptions": {
+    "extractionFailures": [],
+    "gateFailures": [],
+    "emptyWithoutReason": [],
+    "templateAnomalies": [],
+    "longSliceSlices": [],
+    "missingFields": {
+      "steps": 13,
+      "pitfalls": 0,
+      "motherQuestions": 0,
+      "examples": 192,
+      "stepsIds": [
+        "SW-GN-313",
+        "SW-GN-315",
+        "SW-GN-319",
+        "SW-GN-321",
+        "SW-GN-102",
+        "SW-GN-138",
+        "SW-GN-193",
+        "SW-GN-211",
+        "SW-GN-318",
+        "SW-GN-233",
+        "SW-GN-234",
+        "SW-GN-270",
+        "WL-GN-416"
+      ],
+      "pitfallsIds": [],
+      "motherQuestionsIds": [],
+      "examplesIdsSample": [
+        "HX-GN-002",
+        "HX-GN-004",
+        "HX-GN-012",
+        "SW-GN-003",
+        "SW-GN-016",
+        "SW-GN-034",
+        "SW-GN-038",
+        "SW-GN-054",
+        "SW-GN-154",
+        "SW-GN-158",
+        "SW-GN-159",
+        "SW-GN-224",
+        "SW-GN-274",
+        "SW-GN-275",
+        "SW-GN-276",
+        "SW-GN-278",
+        "SW-GN-281",
+        "SW-GN-283",
+        "SW-GN-284",
+        "SW-GN-285"
+      ]
+    }
+  },
+  "verdict": {
+    "all825PassGate": true,
+    "canExpandToAll825": true,
+    "summary": "v0.2 候选 825/825 全过门禁：gateFail=0、超 120 切片=0、longSlice=0、模板异常=0、缺失字段均有 reason；最大切片 118 字（YY-B01-08）"
+  }
+}

@@ -1,13 +1,13 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-211",
-  "status": "待启动",
-  "updatedAt": "2026-12-28",
-  "updatedBy": "v0.4.0 项目规划",
-  "nextAction": "待父级调度：先核对 P-402 语文内容包中篇目/题型/必背清单与 P-207 入口，选 1 个必背/学习节样板；只做运行适配，不改内容源。",
+  "status": "进行中",
+  "updatedAt": "2026-12-29",
+  "updatedBy": "语文学习运行 首棒只读样板",
+  "nextAction": "首棒只读样板已交（回执/P-211/20261229-P211首棒-只读样板回执.md），校验 PASS；外部缺口待 P-402/P-401/P-205/P-208 等，暂无可做项。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": null,
+  "lastReceipt": "回执/P-211/20261229-P211首棒-只读样板回执.md",
   "workItems": [
     {
       "id": "P-211-E01",
@@ -34,5 +34,5 @@
       "status": "待启动"
     }
   ],
-  "notes": ""
+  "notes": "子智能体：角色模拟；只做运行适配/只读核对，未改应用/内容。"
 }

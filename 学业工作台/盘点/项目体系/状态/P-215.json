@@ -1,13 +1,13 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-215",
-  "status": "待启动",
-  "updatedAt": "2026-12-28",
-  "updatedBy": "v0.4.0 项目规划",
-  "nextAction": "待父级调度：先选化学必修一 1 个学习节与 1 个可用化学实验深链，核对 P-402/P-313 接口；只做运行适配。",
+  "status": "进行中",
+  "updatedAt": "2026-12-29",
+  "updatedBy": "化学学习运行 首棒只读样板",
+  "nextAction": "首棒只读样板已交（回执/P-215/20261229-P215首棒-只读样板回执.md），校验 PASS；外部缺口待 P-402/P-401/P-205/P-208 等，暂无可做项。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": null,
+  "lastReceipt": "回执/P-215/20261229-P215首棒-只读样板回执.md",
   "workItems": [
     {
       "id": "P-215-E01",
@@ -40,5 +40,5 @@
       "status": "待启动"
     }
   ],
-  "notes": ""
+  "notes": "子智能体：角色模拟；只做运行适配/只读核对，未改应用/内容。"
 }

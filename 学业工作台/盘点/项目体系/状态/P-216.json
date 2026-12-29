@@ -1,13 +1,13 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-216",
-  "status": "待启动",
-  "updatedAt": "2026-12-28",
-  "updatedBy": "v0.4.0 项目规划",
-  "nextAction": "待父级调度：先选生物必修一 1 个学习节与 1 个可用生物实验深链，核对 P-402/P-314 接口；只做运行适配。",
+  "status": "进行中",
+  "updatedAt": "2026-12-29",
+  "updatedBy": "生物学习运行 首棒只读样板",
+  "nextAction": "首棒只读样板已交（回执/P-216/20261229-P216首棒-只读样板回执.md），校验 PASS；外部缺口待 P-402/P-401/P-205/P-208 等，暂无可做项。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": null,
+  "lastReceipt": "回执/P-216/20261229-P216首棒-只读样板回执.md",
   "workItems": [
     {
       "id": "P-216-E01",
@@ -40,5 +40,5 @@
       "status": "待启动"
     }
   ],
-  "notes": ""
+  "notes": "子智能体：角色模拟；只做运行适配/只读核对，未改应用/内容。"
 }

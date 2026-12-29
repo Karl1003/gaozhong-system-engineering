@@ -50,12 +50,20 @@ for (const name of PAGES) {
       let label = '';
       try { label = (await b.getAttribute('aria-label')) || (await b.innerText()) || (await b.textContent()) || ''; label = label.trim().replace(/\s+/g, ' ').slice(0, 24); } catch (e) {}
       labels.push(label);
-      try { await b.click({ timeout: 1200 }); rec.clicked++; await page.waitForTimeout(60); }
-      catch (e) {
-        const msg = String(e).split('\n')[0].slice(0, 120);
-        const kind = /Timeout/i.test(msg) ? 'timeout' : /detached|not attached/i.test(msg) ? 'detached' : /not visible|outside of the viewport/i.test(msg) ? 'hidden' : 'other';
-        rec.errKinds[kind] = (rec.errKinds[kind] || 0) + 1;
-        rec.clickErrors.push(kind + ' | ' + label + ' :: ' + msg);
+      try {
+        await b.scrollIntoViewIfNeeded({ timeout: 600 }).catch(() => {});
+        await b.click({ timeout: 1200 }); rec.clicked++; await page.waitForTimeout(60);
+      } catch (e0) {
+        // 重试一次：Esc 关弹窗 + 遮挡层不拦截点击
+        await page.keyboard.press('Escape').catch(() => {});
+        await page.evaluate(() => { document.querySelectorAll('[class*=mask],[class*=overlay],[class*=modal]').forEach((m) => { if (m.style) m.style.pointerEvents = 'none'; }); }).catch(() => {});
+        try { await b.click({ timeout: 1200 }); rec.clicked++; rec.retried = (rec.retried || 0) + 1; await page.waitForTimeout(60); }
+        catch (e) {
+          const msg = String(e).split('\n')[0].slice(0, 120);
+          const kind = /Timeout/i.test(msg) ? 'timeout' : /detached|not attached/i.test(msg) ? 'detached' : /not visible|outside of the viewport/i.test(msg) ? 'hidden' : 'other';
+          rec.errKinds[kind] = (rec.errKinds[kind] || 0) + 1;
+          rec.clickErrors.push(kind + ' | ' + label + ' :: ' + msg);
+        }
       }
       // 弹窗/遮罩可能挡住后续按钮：按 Esc 尝试关闭
       await page.keyboard.press('Escape').catch(() => {});

@@ -1,13 +1,13 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-212",
-  "status": "待启动",
-  "updatedAt": "2026-12-28",
-  "updatedBy": "v0.4.0 项目规划",
-  "nextAction": "待父级调度：先选数学必修一 1 个学习节（优先已有关系索引的节），核对 P-402 内容与 P-303/P-315 可用深链；只做运行适配。",
+  "status": "进行中",
+  "updatedAt": "2026-12-29",
+  "updatedBy": "P-212 数学学习运行 首棒（运行样板 SX-4-4）",
+  "nextAction": "首棒运行样板已交（回执/P-212/20261229-P212首棒-回执.md），校验 PASS；等 P-402/P-401/P-203/P-303 等外部缺口，暂无可做项。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": null,
+  "lastReceipt": "回执/P-212/20261229-P212首棒-回执.md",
   "workItems": [
     {
       "id": "P-212-E01",
@@ -40,5 +40,5 @@
       "status": "待启动"
     }
   ],
-  "notes": ""
+  "notes": "子智能体：角色模拟；只做运行适配，未改应用/内容。"
 }

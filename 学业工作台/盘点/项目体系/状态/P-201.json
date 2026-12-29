@@ -1,13 +1,13 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-201",
-  "status": "待启动",
-  "updatedAt": "2026-12-27",
-  "updatedBy": "init",
-  "nextAction": "待父级调度：先读 6.1 今日/学情/总览三处账本与 FL-M3 证据，写同源数据契约和最小验收脚本。",
+  "status": "进行中",
+  "updatedAt": "2026-12-29",
+  "updatedBy": "P-200 角色模拟 P-201（接口稿）",
+  "nextAction": "接口稿 v0 已交（回执/P-201/，check-today-plan PASS），待总装/主线审后改应用并补容量边界测试；本窗暂无可做项。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": null,
+  "lastReceipt": "回执/P-201/20261229-P201接口稿-回执.md",
   "workItems": [
     {
       "id": "P-201-E01",
@@ -46,5 +46,5 @@
       "status": "待启动"
     }
   ],
-  "notes": ""
+  "notes": "子智能体：角色模拟。仅接口稿，未改应用。"
 }

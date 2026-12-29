@@ -1,0 +1,28 @@
+{
+  "schema": "workbench/today-plan/v0",
+  "date": "2026-12-27",
+  "capacityMin": 30,
+  "subjectName": "数学",
+  "sliceTitle": "4.4 对数函数",
+  "items": [
+    {
+      "unitId": "SX-4-4",
+      "taskId": "SX-4-4-read",
+      "title": "读课本 4.4 + 例题，说出定义域与图象要点",
+      "reasonCode": "R3",
+      "minutes": 10
+    },
+    {
+      "unitId": "SX-4-4",
+      "taskId": "SX-4-4-drill",
+      "title": "遮答案重做例题 + 基础题 5—8 道",
+      "reasonCode": "R3",
+      "minutes": 20
+    }
+  ],
+  "deferred": [],
+  "source": {
+    "id": "stage-2027-gaoyi-shang-final",
+    "version": "2026-12-25"
+  }
+}

@@ -1,13 +1,13 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-208",
-  "status": "待启动",
-  "updatedAt": "2026-12-27",
-  "updatedBy": "init",
-  "nextAction": "待父级调度：先列出现有考试日/阶段字段散落点，定阶段包 schema 与一处读取接口。",
+  "status": "进行中",
+  "updatedAt": "2026-12-29",
+  "updatedBy": "P-200 角色模拟 P-208（接口稿）",
+  "nextAction": "接口稿 v0 已交（回执/P-208/，check-stage-pack PASS），待总装/主线审后迁移应用与周表；本窗暂无可做项。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": null,
+  "lastReceipt": "回执/P-208/20261229-P208接口稿-回执.md",
   "workItems": [
     {
       "id": "P-208-E01",
@@ -40,5 +40,5 @@
       "status": "待启动"
     }
   ],
-  "notes": ""
+  "notes": "子智能体：角色模拟。仅接口稿，未改应用。"
 }

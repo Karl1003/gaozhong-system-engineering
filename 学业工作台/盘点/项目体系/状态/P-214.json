@@ -1,13 +1,13 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-214",
-  "status": "待启动",
-  "updatedAt": "2026-12-28",
-  "updatedBy": "v0.4.0 项目规划",
-  "nextAction": "待父级调度：先以“力的合成与分解”为首条样板，联合 P-205/P-312 核对可用深链与目标 id，再落 1 个物理学习节；只做运行适配。",
+  "status": "进行中",
+  "updatedAt": "2026-12-29",
+  "updatedBy": "P-214 物理学习运行 首棒（运行样板 WL-3-4）",
+  "nextAction": "首棒运行样板已交（回执/P-214/20261229-P214首棒-回执.md），校验 PASS；等 P-402/P-401/P-203/P-303 等外部缺口，暂无可做项。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": null,
+  "lastReceipt": "回执/P-214/20261229-P214首棒-回执.md",
   "workItems": [
     {
       "id": "P-214-E01",
@@ -40,5 +40,5 @@
       "status": "待启动"
     }
   ],
-  "notes": ""
+  "notes": "子智能体：角色模拟；只做运行适配，未改应用/内容。"
 }

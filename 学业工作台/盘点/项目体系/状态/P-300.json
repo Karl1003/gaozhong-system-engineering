@@ -3,15 +3,15 @@
   "projectId": "P-300",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "巧传成范-大项目 第二十五—二十六次接力（工具工作台 v3.1 深化 + 分子表示法 0D/2D/3D）",
-  "nextAction": "第二十五次：工具工作台 v3.1 深化交付（回执/P-300/交付/巧传成范-工具工作台-v3/：accept 30/30、v3.1 四张截图、LAB_BASE 跳转实测、钉住≤6、别名搜索、键盘、aria-live、行 6 列、480 断点归位、溢出 0）。第二十六次：分子表示法 0D/2D/3D 归位（回执/P-300/交付/分子表示法/：7 分子 × 七写法离线页、accept 20/20、3 张截图、candidate-patch-model-rep.json）。下一棒：① 总装→主线按 candidate-patch-merge.json 合入 v3.1；② 按 candidate-patch-model-rep.json 把 模型演示 切成 0D/2D/3D 并补齐最简式/分子式/结构简式；③ 按 实验室最终方案-v1 S3 继续运行态逐台抽测。",
+  "updatedBy": "巧传成范-大项目 第二十七次接力（任务拆解 + 4 并发子智能体）",
+  "nextAction": "第二十七次：任务拆解 11 包（W1—W11）+ 4 段派单提示词（回执/P-300/20261229-第二十七次接力-巧传成范任务拆解与派单.md）；新设 P-318 模型演示（状态/P-318.json，5 子包 W7.1—W7.5）；4 并发子智能体回稿：p312-315-runtime（写盘）、p318-model-audit / p313-314-gap / p316-317-lab（主对话代写）；主对话补核：缺 labNote 21 张（WL 11/HX 7/SW 3）、bio-exam 31 卡全带 mode、28/28 与 26/26 模式覆盖。下一棒：① 总装→主线合入 v3.1 与 candidate-patch-model-rep.json；② P-318 立 5 棒（W7.1 已交参考实现，W7.2—W7.5 待做）；③ 按 W3—W9 每棒 1 件可运行件 + accept + 运行态证据。",
   "blockedBy": [],
   "focus": [
     "P-310",
     "P-301",
     "P-302"
   ],
-  "lastReceipt": "回执/P-300/20261229-第二十五至二十六次接力-v3.1深化与分子表示法.md",
+  "lastReceipt": "回执/P-300/20261229-第二十七次接力-巧传成范任务拆解与派单.md",
   "workItems": [
     {
       "id": "P-300-E01",

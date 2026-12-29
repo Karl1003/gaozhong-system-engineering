@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-29",
+  "humanSystem": {
+    "records": 0,
+    "recordsFile": "工作台账/学习记录/记录.jsonl",
+    "recordsLines": 0,
+    "workflowRuns": 88,
+    "workflowOk": 67,
+    "workflowFail": 21,
+    "workflowBy": {
+      "toolchain-check": [
+        3,
+        0
+      ],
+      "release-check": [
+        3,
+        1
+      ],
+      "daily-checkin": [
+        4,
+        3
+      ],
+      "weekly-evolve": [
+        2,
+        0
+      ],
+      "skill-release": [
+        9,
+        0
+      ],
+      "workbench-capability-loop": [
+        7,
+        4
+      ],
+      "lab-delivery": [
+        25,
+        12
+      ],
+      "lab-check": [
+        2,
+        0
+      ],
+      "data-health": [
+        9,
+        0
+      ],
+      "transparency-report": [
+        1,
+        0
+      ],
+      "inbox-check": [
+        1,
+        0
+      ],
+      "lab-v3": [
+        1,
+        1
+      ]
+    },
+    "tasksOpen": 43,
+    "tasksClosed": 26
+  },
+  "engineeringSystem": {
+    "checkGovernance": "4 行 ok:true",
+    "P403_P0": "3 项 FAIL 未改",
+    "P405_handoff": "0/21",
+    "P404_gates": 28,
+    "fiveCriteria": "2 通过/3 部分/0 未通过"
+  }
+}

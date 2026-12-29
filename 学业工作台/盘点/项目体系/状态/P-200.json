@@ -3,8 +3,8 @@
   "projectId": "P-200",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "P-200 解行相应-大项目 第二十三次接力（P-206抽取器v0.2候选）",
-  "nextAction": "三窗新棒仍待发「接力」（P-203第六棒、P-204第五棒、P-205第七棒）；P-206 抽取器 v0.2 候选已完成（回执/P-200/subagents/P206-抽取器v0.2候选/，check-v02 100/100 PASS：825/825 门禁、超120=0、longSlice=0、pilot 100 与 v0.1 0 差异、44 源哈希一致），P-206 开窗后并入正式抽取器并复演；P-300 按 P-209 handoff-to-p300 接单合入",
+  "updatedBy": "P-200 解行相应-大项目 第二十四次接力（P-203候选实现E04/E05）",
+  "nextAction": "三窗新棒仍待对应窗发「接力」；P-203 第六棒前置候选实现已备好：回执/P-200/subagents/P203-E04E05候选实现/（objective-attempt.mjs + check-impl.mjs + findings.md，169/169 PASS，E04 19/19、E05 11/11；差异7条含 G6 门槛与 P-204 旧门槛统一、response string|string[]、envelope 扩展码），调度/P-203.md 已加前置提示；P-204 第五棒、P-205 第七棒待发；P-206 开窗落 v0.2 抽取器；P-300 按交接单合入",
   "blockedBy": [],
   "focus": [
     "P-205",
@@ -14,7 +14,7 @@
     "P-208",
     "P-210"
   ],
-  "lastReceipt": "回执/P-200/20261229-第二十三次接力-P206抽取器v02候选.md",
+  "lastReceipt": "回执/P-200/20261229-第二十四次接力-P203候选实现E04E05.md",
   "workItems": [
     {
       "id": "P-200-E01",

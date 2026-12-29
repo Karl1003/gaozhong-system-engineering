@@ -10,20 +10,21 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const LAB = path.resolve(here, '../../../../../../应用/zones/lab');
+const ROOT = path.resolve(here, '../../../../../../');
+const LAB = path.join(ROOT, '应用/zones/lab');
 const max = Number((process.argv[process.argv.indexOf('--max') + 1]) || 80);
 const PAGES = ['物理演示.html', '化学演示.html', '生物演示.html', '数学演示.html', '模型演示.html', '全真实验室.html', '实验目录.html', '分步演示.html'];
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 
 const server = http.createServer((req, res) => {
   const rel = decodeURIComponent(req.url.split('?')[0]);
-  const fp = path.join(LAB, rel);
-  if (!fp.startsWith(LAB) || !fs.existsSync(fp) || fs.statSync(fp).isDirectory()) { res.writeHead(404); res.end('404'); return; }
+  const fp = path.join(ROOT, rel);
+  if (!fp.startsWith(ROOT) || !fs.existsSync(fp) || fs.statSync(fp).isDirectory()) { res.writeHead(404); res.end('404'); return; }
   res.writeHead(200, { 'Content-Type': MIME[path.extname(fp)] || 'application/octet-stream' });
   fs.createReadStream(fp).pipe(res);
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
-const base = 'http://127.0.0.1:' + server.address().port + '/';
+const base = 'http://127.0.0.1:' + server.address().port + '/应用/zones/lab/';
 
 const browser = await chromium.launch();
 const report = { when: new Date().toISOString(), pages: [], totals: { pages: 0, buttons: 0, clicked: 0, clickErrors: 0, pageErrors: 0, consoleErrors: 0 } };

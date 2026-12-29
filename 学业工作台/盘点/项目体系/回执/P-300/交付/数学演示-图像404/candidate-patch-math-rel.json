@@ -1,0 +1,19 @@
+{
+  "schema": "shouzhong/candidate-patch/v1",
+  "project": "P-300 巧传成范（第三十三次接力 · 数学演示「图像」嵌入旧路径 404）",
+  "date": "2026-12-29",
+  "target": "应用/zones/lab/数学演示.html:1306-1307（rel / relDeploy）",
+  "owner": "P-300 → 总装 → 主线（P-315 数学演示）",
+  "why": "按钮巡检实测：数学演示 控制台错误 2 条、HTTP 404 2 条，URL 为 工具链/巧传成范/site/index.html 与 toolbox/index.html。源码：数学演示.html:1306 rel() → abs('../../../工具链/巧传成范/site/index.html?embed=1#graph')；:1307 relDeploy() → abs('../toolbox/index.html?embed=1#graph')。两者在现仓库均不存在（应用/zones/lab/../../../工具链/… 无此目录；应用/zones/toolbox 不存在）；本地 127.0.0.1 时先 HEAD 探测再回退 http://127.0.0.1:8090/?embed=1#graph（外部本地服务，未运行）→ 图像嵌入面板 404。",
+  "steps": [
+    "1 数学演示.html:1306：rel() 改为 abs('../../index.html?embed=1#graph')（应用/index.html 存在，实测 ls 通过；#graph 路由是否由 应用 支持请主线核，若不支持改用 #toolbox 或图像工具深链）",
+    "2 数学演示.html:1307：relDeploy() 同样改为 abs('../../index.html?embed=1#graph')，或删除该分支",
+    "3 数学演示.html:1315 注释同步；:1320-1325 的 8090 回退改为提示「请在应用内打开图像工具」而非 iframe 到不存在的本地服务",
+    "4 验收：node check-math-rel.draft.mjs → 当前 2 处旧路径存在；模拟替换后 0 处；再跑 回执/P-300/交付/按钮巡检/check-buttons.draft.mjs，数学演示 httpErrors 应为 0"
+  ],
+  "verify": [
+    "node 回执/P-300/交付/数学演示-图像404/check-math-rel.draft.mjs",
+    "node 回执/P-300/交付/按钮巡检/check-buttons.draft.mjs --max 60（数学演示 HTTP错误 0）"
+  ],
+  "rollback": "数学演示.html 单文件 2 处字符串回改"
+}

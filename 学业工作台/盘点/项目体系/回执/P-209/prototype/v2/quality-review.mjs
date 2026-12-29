@@ -74,6 +74,28 @@ export const REVIEW_NOTES = Object.freeze({
     'P206-EXAM-0064': { verdict: 'pass', note: '一对同源染色体含四条姐妹染色单体、交叉互换发生于非姐妹染色单体核过；正确。' },
     'P206-EXAM-0069': { verdict: 'pass', note: '空腹 3.9–6.1 mmol/L、胰岛素降糖/胰高血糖素升糖核过；正确。' },
     'P206-EXAM-0081': { verdict: 'pass', note: '有氧呼吸主要场所与第一阶段在细胞质基质核过；正确。' }
+  }),
+  thirdBatch: Object.freeze({
+    'P206-EXAM-0001': { verdict: 'pass', note: '分散系按分散质粒子直径分：溶液<1 nm、胶体1–100 nm、浊液>100 nm；丁达尔效应与滤纸/半透膜验证核过；正确。' },
+    'P206-EXAM-0002': { verdict: 'pass', note: '氧化还原本质电子转移、外观化合价升降；得失电子守恒配平核过；正确。' },
+    'P206-EXAM-0003': { verdict: 'pass', note: '电解质定义限化合物本身在水溶液或熔融态电离；单质/混合物/CO₂/SO₂反例核过；正确。' },
+    'P206-EXAM-0005': { verdict: 'pass', note: '离子方程式拆写规则（强酸强碱可溶盐拆，弱电解质/沉淀/气体/单质/氧化物不拆）与三守恒核过；正确。' },
+    'P206-EXAM-0006': { verdict: 'pass', note: '标准状况 0 ℃、101 kPa；仅该条件下气态物质用约 22.4 L·mol⁻¹ 核过；正确。' },
+    'P206-EXAM-0007': { verdict: 'pass', note: 'Vₘ=V/n 仅适用于气体、指定温压下为定值；同温同压 V∝n 核过；正确。' },
+    'P206-EXAM-0008': { verdict: 'pass', note: 'NA=1 mol 粒子数≈6.02×10²³ mol⁻¹；计算先转物质的量并核状态/可逆/电离水解/结构核过；正确。' },
+    'P206-EXAM-0010': { verdict: 'pass', note: '共价化合物只含共价键不含离子键；NaOH/Na₂O₂/NH₄Cl 属离子化合物的反例核过；正确。' },
+    'P206-EXAM-0011': { verdict: 'pass', note: '共价键共用电子对、饱和性方向性；极性键与分子极性看空间对称核过；正确。' },
+    'P206-EXAM-0015': { verdict: 'pass', note: '血糖单位换算：葡萄糖 180 g·mol⁻¹，1 mmol·L⁻¹=18 mg·dL⁻¹（1 dL=0.1 L）核过；正确。' },
+    'P206-EXAM-0770': { verdict: 'pass', note: '长难句先抓主谓宾/补主干，再逐层剥离定语、状语、非谓语与从句；拆句次序正确。' },
+    'P206-EXAM-0772': { verdict: 'pass', note: '七选五代词线索：this/that/it/they/such 回前文找单复数与语义匹配的先行对象，可跨段；规则正确。' },
+    'P206-EXAM-0784': { verdict: 'pass', note: '谓语时态判定先看是否已有谓语；in recent years 用现在完成时、主谓一致；规则核过。' },
+    'P206-EXAM-0786': { verdict: 'pass', note: '一句只能有一个谓语（并列除外），其余用非谓语；按主动/被动与先后选 doing/done/to do；规则正确。' },
+    'P206-EXAM-0791': { verdict: 'pass', note: '形副辨析：修饰名词用形容词、修饰动词/形容词/整句用副词；than 比较级、of/in 范围最高级；规则正确。' },
+    'P206-EXAM-0794': { verdict: 'pass', note: '应用文格式要素：书信称呼/结束语/署名，通知居中 Notice 与落款日期，演讲稿称呼/致谢；核对正确。' },
+    'P206-EXAM-0810': { verdict: 'pass', note: '强调句 It is/was…that 框架去掉后剩余完整句；强调人可用 who，时态与原句一致；规则正确。' },
+    'P206-EXAM-0811': { verdict: 'pass', note: '倒装把谓语一部分或全部提到主语前；还原正常语序再判时态/主谓一致/句意；规则正确。' },
+    'P206-EXAM-0813': { verdict: 'pass', note: '状语从句有连词与完整主谓；although 不与 but 连用；从句前置加逗号、主将从现；规则核过。' },
+    'P206-EXAM-0816': { verdict: 'pass', note: '一词多义按词性筛义项、逐一代入看搭配与逻辑再比对选项；方法正确。' }
   })
 });
 
@@ -112,13 +134,20 @@ export function buildQualityReview(records, levelOf, generatedAt = '2026-12-29')
     const n = REVIEW_NOTES.secondBatch[id];
     return { ...x, category: 'second-batch', verdict: n.verdict, note: n.note };
   });
+  const thirdBatch = Object.keys(REVIEW_NOTES.thirdBatch).sort().map((id) => {
+    const x = byId.get(id);
+    if (!x) throw new Error('第三批条目不存在：' + id);
+    const n = REVIEW_NOTES.thirdBatch[id];
+    return { ...x, category: 'third-batch', verdict: n.verdict, note: n.note };
+  });
   const priorityIds = new Set([...long, ...variant].map((x) => x.id));
   const spotIds = new Set(spotChecks.map((x) => x.id));
   const batch2Ids = new Set(secondBatch.map((x) => x.id));
-  const factIds = new Set([...priorityIds, ...spotIds, ...batch2Ids]);
-  if (factIds.size !== priorityIds.size + spotIds.size + batch2Ids.size) throw new Error('审校批次存在重复条目');
+  const batch3Ids = new Set(thirdBatch.map((x) => x.id));
+  const factIds = new Set([...priorityIds, ...spotIds, ...batch2Ids, ...batch3Ids]);
+  if (factIds.size !== priorityIds.size + spotIds.size + batch2Ids.size + batch3Ids.size) throw new Error('审校批次存在重复条目');
   const verdictCounts = {};
-  for (const x of [...long, ...variant, ...spotChecks, ...secondBatch]) verdictCounts[x.verdict] = (verdictCounts[x.verdict] || 0) + 1;
+  for (const x of [...long, ...variant, ...spotChecks, ...secondBatch, ...thirdBatch]) verdictCounts[x.verdict] = (verdictCounts[x.verdict] || 0) + 1;
   const recordsOut = rows.map((x) => ({
     id: x.id,
     subject: x.subject,
@@ -126,12 +155,12 @@ export function buildQualityReview(records, levelOf, generatedAt = '2026-12-29')
     name: x.name,
     len: x.len,
     structure: 'pass',
-    factReview: priorityIds.has(x.id) ? 'priority-checked' : (spotIds.has(x.id) ? 'spot-checked' : (batch2Ids.has(x.id) ? 'second-batch-checked' : 'structural-only'))
+    factReview: priorityIds.has(x.id) ? 'priority-checked' : (spotIds.has(x.id) ? 'spot-checked' : (batch2Ids.has(x.id) ? 'second-batch-checked' : (batch3Ids.has(x.id) ? 'third-batch-checked' : 'structural-only')))
   }));
   return {
-    schema: 'p209-quality-review/v2',
+    schema: 'p209-quality-review/v3',
     generatedAt,
-    scope: '全库 825 条：结构全检 825/825；人工事实审校 64 条（优先 34：>100 字长句 19 + v3.6 新增 162 条中措辞变体 15；数值/定义抽查 10；第二批扩面 20：物理数值/公式 10 + 生物定义/过程 10）= 64 条；其余 761 条仅结构全检，未逐条专家复审。',
+    scope: '全库 825 条：结构全检 825/825；人工事实审校 84 条（优先 34：>100 字长句 19 + v3.6 新增 162 条中措辞变体 15；数值/定义抽查 10；第二批扩面 20：物理数值/公式 10 + 生物定义/过程 10；第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10）= 84 条；其余 741 条仅结构全检，未逐条专家复审。',
     total: rows.length,
     summary: {
       structureChecked: rows.length,
@@ -140,6 +169,7 @@ export function buildQualityReview(records, levelOf, generatedAt = '2026-12-29')
       priorityChecked: priorityIds.size,
       spotChecked: spotIds.size,
       secondBatch: secondBatch.length,
+      thirdBatch: thirdBatch.length,
       factChecked: factIds.size,
       structuralOnly: rows.length - factIds.size,
       defects: 0,
@@ -149,6 +179,7 @@ export function buildQualityReview(records, levelOf, generatedAt = '2026-12-29')
     variant,
     spotChecks,
     secondBatch,
+    thirdBatch,
     records: recordsOut
   };
 }
@@ -161,14 +192,15 @@ export function renderQualityReview(review, escapeHtml) {
 <p class="p2-audit-note">审校：${escapeHtml(x.note)}</p>
 </li>`;
   const section = (title, list, kind, hint) => `<section class="p2-audit-sec"><h4>${title}<small>${hint}</small></h4><ol class="p2-audit-list">${list.map((x) => item(x, kind)).join('')}</ol></section>`;
-  return `<details class="p2-audit" id="p2-audit" data-audit-total="${review.total}" data-audit-priority="${s.priorityChecked}" data-audit-long="${s.long}" data-audit-variant="${s.wordingVariant}" data-audit-spot="${s.spotChecked}" data-audit-batch2="${s.secondBatch}" data-audit-fact="${s.factChecked}" data-audit-defects="${s.defects}">
-<summary><b>质量审校清单 v3.9</b><span>结构全检 <strong>${s.structureChecked}</strong> / ${review.total} · 人工事实审校 <strong>${s.factChecked}</strong> 条（优先 ${s.priorityChecked}：长句 ${s.long} + 措辞变体 ${s.wordingVariant}；抽查 ${s.spotChecked}；扩面 ${s.secondBatch}）· 发现缺陷 <strong>${s.defects}</strong> · 展开看逐条审校</span></summary>
+  return `<details class="p2-audit" id="p2-audit" data-audit-total="${review.total}" data-audit-priority="${s.priorityChecked}" data-audit-long="${s.long}" data-audit-variant="${s.wordingVariant}" data-audit-spot="${s.spotChecked}" data-audit-batch2="${s.secondBatch}" data-audit-batch3="${s.thirdBatch}" data-audit-fact="${s.factChecked}" data-audit-defects="${s.defects}">
+<summary><b>质量审校清单 v4.0</b><span>结构全检 <strong>${s.structureChecked}</strong> / ${review.total} · 人工事实审校 <strong>${s.factChecked}</strong> 条（优先 ${s.priorityChecked}：长句 ${s.long} + 措辞变体 ${s.wordingVariant}；抽查 ${s.spotChecked}；扩面 ${s.secondBatch}；第三批 ${s.thirdBatch}）· 发现缺陷 <strong>${s.defects}</strong> · 展开看逐条审校</span></summary>
 <div class="p2-audit-body">
 <p class="p2-audit-scope">审校口径：${escapeHtml(review.scope)} 每条附审校结论与「看卡」按钮，点「看卡」会自动切到全部并打开对应考法卡。结构全检 = 去重 / 引号括号配平 / 占位 / 句末标点 / 长度五项；人工事实审校 = 逐条对照原卡 value / gaokao 与学科定义核数值、规则、边界。</p>
 ${section('一、超 100 字长句 · ' + s.long + ' 条', review.long, 'long', '优先看是否因要点太多而失焦；本次 19 条全部通过')}
 ${section('二、措辞变体 · ' + s.wordingVariant + ' 条', review.variant, 'variant', 'v3.6 新增 162 条中未字面含完整考点名的 15 条；均为措辞变体，非缺陷')}
 ${section('三、数值 / 定义抽查 · ' + s.spotChecked + ' 条', review.spotChecks, 'spot', '物理/生物数值与定义型条目，逐条对照原卡 value / gaokao')}
 ${section('四、第二批扩面 · ' + s.secondBatch + ' 条', review.secondBatch, 'batch2', '从 structural-only 扩面：物理数值/公式 10 + 生物定义/过程 10，逐条核公式、数值、定义与边界')}
+${section('五、第三批扩面 · ' + s.thirdBatch + ' 条', review.thirdBatch, 'batch3', '从 structural-only 扩面：化学公式/定义 10 + 英语语法/方法 10，逐条核公式、规则、定义与边界')}
 </div>
 </details>`;
 }

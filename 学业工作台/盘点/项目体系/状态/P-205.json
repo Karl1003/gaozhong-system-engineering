@@ -1,50 +1,51 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-205",
-  "status": "待启动",
-  "updatedAt": "2026-12-27",
-  "updatedBy": "init",
-  "nextAction": "第一棒：先修 WL-3-4 的 resource #71/#72/#73 与配图/0 节点；建立 unitId→targetId 映射总表，并打通“力的合成和分解→力的合成/向量演示/对应模型”第一条链；每个链接校验目标存在。",
+  "status": "进行中",
+  "updatedAt": "2026-12-29",
+  "updatedBy": "P-200 第十四次接力（派棒）",
+  "nextAction": "第四棒已派：扩四科新学习节 YW-1-1/YY-0-2/HX-1-2/SW-1-2 映射草案",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": null,
+  "lastReceipt": "回执/P-205/20261228-第三棒-数据互联-回执.md",
   "workItems": [
     {
       "id": "P-205-E01",
       "name": "学习节—工具—实验/模型映射总表",
       "acceptance": "每个映射有 unitId、targetType、targetId、params、来源；可机检",
-      "status": "待启动"
+      "status": "待验收"
     },
     {
       "id": "P-205-E02",
       "name": "深链协议与目标存在性校验",
       "acceptance": "跳转前校验目标存在；禁止只打开泛总台",
-      "status": "待启动"
+      "status": "进行中"
     },
     {
       "id": "P-205-E03",
       "name": "力的合成和分解定点打通",
       "acceptance": "WL-3-4 点进对应力的合成/向量演示/模型，目标高亮或参数到位",
-      "status": "待启动"
+      "status": "进行中"
     },
     {
       "id": "P-205-E04",
       "name": "资源坏挂载修复与清理",
       "acceptance": "#71 错挂、#72/#73 指向不存在 WL-2-5 全部修正或降级",
-      "status": "待启动"
+      "status": "进行中"
     },
     {
       "id": "P-205-E05",
       "name": "无配套降级与返回学习节",
       "acceptance": "无配套明示；工具页可返回来源学习节",
-      "status": "待启动"
+      "status": "进行中"
     },
     {
       "id": "P-205-E06",
       "name": "地毯式跳转验收脚本",
       "acceptance": "自动遍历映射检查目标可达；三条真实点击链截图留证",
-      "status": "待启动"
+      "status": "进行中"
     }
   ],
-  "notes": ""
+  "notes": "第一棒（2026-12-28）：只读核对 + 候选补丁 C-01..C-10（未合入）+ 映射表 v0（13 条，WL-3-4/SX-4-4）+ 第一条链 + check-link-targets.mjs（v0）+ 接口需求 R-01..R-07 + Skill 草案 sz-learning-data-linkage。第二棒（2026-12-28）：映射表 v1（无配套口径统一 targetId=null+suggestedTargets、clickable/clickCondition/owner 每行必填、graph 标 status=reference/无 embed）+ 给-P212-P214-学习节links.json（运行卡 v1 links 导出）+ check-link-targets.mjs v1（硬校验+导出逐行一致+反例 4/4）+ R-01—R-07 只读复查（0 落地/6 未落地/R-04 部分；勘误返回路由 #lesson/<unitId>）+ E05-E06 判据与降级规则 + check-e05-e06.mjs（静态遍历 13 条，退出码 0；运行态点击/截图未做，不伪造）；Skill 草案更新。子智能体：角色模拟（map-v1 / r01-recheck / e05-e06 三个只读子任务）。第三棒（2026-12-28）：映射表 v1 扩 WL-3-1（12 条 links[13..24]；总数 25：可用 6 / 待修 14 / 待接 1 / 无配套 4 / 待核 0；scope.notCovered 清空；新增 exportFiles）+ 给-WL-3-1-links.json（运行卡 v1 links，1 张卡，summary 12，has_clickable）+ check-link-targets.mjs 双导出与 physics preset（data-physics-type=fx）硬校验 + negative-test 5/5（新增 WL-3-1 graph 反例）+ check-e05-e06.mjs 覆盖 25 条并输出三链全覆盖（静态 PASS，运行态点击/截图仍未做，不伪造）+ R01-R07-落地复查.md §6 第三棒补记（应用/content/巧传成范 12-28 18:00 后 0 代码改动，仅 capabilities.json/能力清单.md 20:30 重生成；0 落地/6 未落地/R-04 部分，同第二棒）+ 接口需求补注保留 + E05-E06 判据与降级规则.md 更新到 v1.1（第三棒覆盖变化）+ Skill 草案第三棒更新。子智能体：角色模拟（map-wl31 / r01-diff / validate-wl31 三个只读子任务）。",
+  "nextReceipt": "20261229-第四棒-四科新节回执.md"
 }

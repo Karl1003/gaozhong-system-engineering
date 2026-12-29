@@ -1,50 +1,57 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-204",
-  "status": "待启动",
-  "updatedAt": "2026-12-27",
-  "updatedBy": "init",
-  "nextAction": "第一棒：用注入日期/真实次日两种方式复现“自评后次日同一节两件、dueQueue 空”，写清规则缺口；先实现错题回炉最小路径。",
+  "status": "进行中",
+  "updatedAt": "2026-12-29",
+  "updatedBy": "P-200 第十四次接力（派棒）",
+  "nextAction": "第三棒已派：todayPlan对接说明、prepare-formal-ids干跑、G-04多单元fixture",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": null,
+  "lastReceipt": "回执/P-204/20261228-第二棒补记-P203-25道端到端.md",
   "workItems": [
     {
       "id": "P-204-E01",
       "name": "巩固引擎与 dueQueue",
       "acceptance": "过关后间隔 1/3/7/14 天；到期进 R1",
-      "status": "待启动"
+      "status": "进行中",
+      "evidence": "候选间隔 1/3/7/14 已验（C3f、E5d：12-28→12-29/01-01/01-08/01-22）；到期 R1 路径已验（C4a/C4b、E5e：12-31 R1_DUE_REVIEW）；现引擎首档跳过 +1 天（G-07，C3d/E5c：nextDue 12-31），合入补丁点见合入清单 M-01"
     },
     {
       "id": "P-204-E02",
       "name": "错题/低分回炉",
       "acceptance": "客观题答错降为需回炉，回炉通过再回已过关",
-      "status": "待启动"
+      "status": "进行中",
+      "evidence": "P-203 5 道小样端到端已验（E4a—E4e、E5a—E5e、E6b）：candidate-SX44-001 答错→12-28 R2 带 questionIds→回炉答对→已过关/PASS_OBJECTIVE passedAt=2026-12-28 clearedCount=1；再错重开 reopenedCount=1；补记再消费 P-203 20plus 25 道候选包（F1—F6b）：25 全对 25/25 过线、25 全错 R2 带全 25 题 minutes 20、错 1 题贯通→回炉通过→1/3/7/14→R1、复测再错 006 重开；候选未并入产品（合入清单 M-02）"
     },
     {
       "id": "P-204-E03",
       "name": "次日变化可见",
       "acceptance": "次日 todayPlan/周报至少一个数变化；无变化给原因",
-      "status": "待启动"
+      "status": "进行中",
+      "evidence": "12-28 无变化原因已给（自评不计/无客观证据/单 slice）；变化路径候选 S2/S3 + P-203 题号贯通（E4d/E5b）；真实次日待核（12-28+ 写入 0，学习数据最新 12-27 17:20:26）"
     },
     {
       "id": "P-204-E04",
       "name": "自评后的明确状态",
       "acceptance": "自评收口不制造假掌握；给出补客观题或回看路径",
-      "status": "待启动"
+      "status": "进行中",
+      "evidence": "候选 SX-4-4-objective-check（C1c、E3c、F6a：5 道/25 道自评→次日仅 1 件 R3）；未学/EVIDENCE_MISSING 口径确认（C1a、E3a、F6a）；E6a/F6b 自评清不掉回炉；现引擎仍重复同节两件（A9/B5/E4e），合入清单 M-03"
     },
     {
       "id": "P-204-E05",
       "name": "空 dueQueue 原因解释",
       "acceptance": "队列为空时能说清原因，不给假复习任务",
-      "status": "待启动"
+      "status": "进行中",
+      "evidence": "5 类空原因 + 3 类非空原因码（C5a—C5c、C2c、C4a、E3b/E5c/E5e）；产品读模型与文案补丁点见合入清单 M-05（dueQueueExplain + today-start.js:303）"
     },
     {
       "id": "P-204-E06",
       "name": "次日确认验收证据",
       "acceptance": "真实次日或受控注入对照结果落盘，不冒充真实次日",
-      "status": "待启动"
+      "status": "进行中",
+      "evidence": "注入复跑（8/8）+ 纯函数重放 + 受控次日（7/7）+ 第二棒 P-203 端到端（67/67）落盘；真实次日复查：D:\\Data\\ShouzhongZhitong 681 文件、12-28+ 写入 0 → 仍「待核：未取到真实次日证据」"
     }
   ],
-  "notes": ""
+  "notes": "第一棒：注入日期与受控次日复现「自评后次日同一节两件、dueQueue 空」；规则缺口 G-01—G-08；候选 relearn-path.mjs + check 47/47。第二棒（2026-12-28）：读 P-203 5 道小样做端到端（候选 adapter 增读 refs.evidenceMode；check 扩展 E 段 20 条 → 67/67 PASS；关键：candidate-SX44-001 答错→12-28 R2 带题号；回炉通过→已过关→候选 1/3/7/14；现产品仍 G-06/G-07，并发现 O-01 未过滤非 auto evidenceMode）；修 L0（复现记录 nextDay 字段）与 L1（SKILL sourceRefs 补全）；产出候选补丁合入清单 M-01—M-05+O-01；真实次日仍待核。第二棒补记（2026-12-28 晚）：消费 P-203 20plus 25 道候选包新增 F 段 13 条 → check 80/80 PASS（旧 47+E20 全保留），25 道全对过线/错 1 贯通/全错 R2 25 题/回炉通过→已过关→1/3/7/14→R1/复测再错重开/自评不进回炉；文档 §6、SKILL 80、合入清单依赖更新。未改产品/content/法/项目总表/他人状态。",
+  "nextReceipt": "20261229-第三棒补强-回执.md"
 }

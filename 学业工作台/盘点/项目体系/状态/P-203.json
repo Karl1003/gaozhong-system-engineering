@@ -1,12 +1,12 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-203",
-  "status": "待验收",
-  "updatedAt": "2026-12-28",
-  "updatedBy": "P-203 客观题证据 第二次接力（SX-4-4 客观题候选 20+ 第二棒）",
+  "status": "进行中",
+  "updatedAt": "2026-12-29",
+  "updatedBy": "P-200 第十四次接力（派棒）",
   "independentVerify": true,
   "independentReason": "命中 acceptancePolicy.independentTriggers 第 3 条：客观题答案正确性属自证循环，需验收线独立解 5/5 + 新增 20 道抽/全解",
-  "nextAction": "第二棒已交付待验收：SX-4-4 客观题候选 25 道（保留第一棒 5 道并逐字段不动 + 新增 20 道；choice 17 / fill 8；T1=3、T2=9、T3=5、T4=4、T5=4；全部 candidate-/evidenceMode=auto/待核）、L0 TEXTBOOK-SX-61 已核（人教A版必修第一册，课本 p140 / PDF p147，公式 v=½log₃(O/100)）、check-samples v2 1116/1116 PASS、check-p204-input 15/15 PASS、_子智能体台账与 HANDOFF 补齐、evidence-interface-suggestion §5.1 补 P-204 消费点与字段示例。待验收线独立解 5/5 与新增 20 道抽/全解；通过后由 P-401/主线把候选合入 active（E02 仍待合入），随后推进 E04 objective_attempt 写入与 E05 自评分离。P-204 现有 check-relearn-path E1 仍硬编码第一棒 5 道旧文件，消费 25 道需 P-204 侧适配（只建议）。",
+  "nextAction": "验收线第二棒 PASS（25/25，验收记录 2026-12-29 11:22）；第三棒已派：同源复用5组清单、验收后合入清单、E04/E05启动稿、L0/L1回应",
   "blockedBy": [],
   "focus": [],
   "lastReceipt": "回执/P-203/20261228-客观题候选20+第二棒.md",
@@ -48,5 +48,6 @@
       "status": "待启动"
     }
   ],
-  "notes": "第二棒交付（2026-12-28）：25 道候选（001—005 逐字段保留第一棒；006—025 新增），全部复核状态=待核；L0 TEXTBOOK-SX-61 原页已核（p140/p147）；check-samples v2 PASS 1116/1116；check-p204-input PASS 15/15；子智能体=角色模拟（expand-samples / recheck-answers / validate-l0，已补 _子智能体台账.md 与 HANDOFF）。未改 content/、应用/、法/、项目总表.json、P-204 或他人状态/回执；29 道 SX-4-4 active 教材题 kind=exercise 且 active 未改（active 自动可判题仍为 0）；9 道 needs-repair 未动；候选未合入 active（合入归 P-401/主线）。"
+  "notes": "第二棒交付（2026-12-28）：25 道候选（001—005 逐字段保留第一棒；006—025 新增），全部复核状态=待核；L0 TEXTBOOK-SX-61 原页已核（p140/p147）；check-samples v2 PASS 1116/1116；check-p204-input PASS 15/15；子智能体=角色模拟（expand-samples / recheck-answers / validate-l0，已补 _子智能体台账.md 与 HANDOFF）。未改 content/、应用/、法/、项目总表.json、P-204 或他人状态/回执；29 道 SX-4-4 active 教材题 kind=exercise 且 active 未改（active 自动可判题仍为 0）；9 道 needs-repair 未动；候选未合入 active（合入归 P-401/主线）。",
+  "nextReceipt": "2026-12-29-第三棒-验收后合入准备-回执.md"
 }

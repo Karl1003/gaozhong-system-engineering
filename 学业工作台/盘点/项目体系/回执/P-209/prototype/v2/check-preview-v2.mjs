@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-// P-209 第八棒 · 六科作战台 v3.0「老师开讲 / 口述稿 / 抽认自测」独立校验（只读；DOM 部分调用 Edge 无头）
+// P-209 第九棒 · 六科作战台 v3.1「直击本质：知识坐标 + 名师本质句 + 编校修」独立校验（只读；DOM 部分调用 Edge 无头）
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { buildEssence, buildLectureScript, summarizeLectures } from './essence.mjs';
+import { buildEssence, buildLectureScript, summarizeLectures, buildCoordinate } from './essence.mjs';
+import { applyCuration, effectiveName, authorityCore, hasFieldFix, FIELD_FIXES, TEXT_REPLACEMENTS, NAME_FIXES, AUTHORITY_CORES } from './curation.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WB = path.resolve(HERE, '../../../../../..');
@@ -15,6 +16,10 @@ const html = fs.readFileSync(J(HERE, 'index.html'), 'utf8');
 const report = JSON.parse(fs.readFileSync(J(HERE, 'report.json'), 'utf8'));
 const meta = JSON.parse(fs.readFileSync(J(WB, 'content/knowledge/exam-structured/meta.json'), 'utf8'));
 const six = JSON.parse(fs.readFileSync(J(WB, '盘点/项目体系/回执/P-209/六科九面样板数据-v0.1.json'), 'utf8'));
+const SHARDS = ['YW', 'SX', 'YY', 'WL', 'HX', 'SW', 'unassigned'];
+const rawRecords = [];
+for (const s of SHARDS) rawRecords.push(...JSON.parse(fs.readFileSync(J(WB, 'content/knowledge/exam-structured', s + '.json'), 'utf8')).records);
+const records = rawRecords.map(applyCuration);
 
 let passed = 0;
 const failures = [];
@@ -28,8 +33,8 @@ const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 check('report 与 index.html 一致（bytes/sha256/版本）', () => {
   assert.equal(Buffer.byteLength(html), report.bytes);
   assert.equal(sha256(html), report.sha256);
-  assert.equal(report.schema, 'p209-exam-fusion/v3.0');
-  assert.ok(html.includes('<meta name="p209-version" content="p209-exam-fusion/v3.0">'));
+  assert.equal(report.schema, 'p209-exam-fusion/v3.1');
+  assert.ok(html.includes('<meta name="p209-version" content="p209-exam-fusion/v3.1">'));
 });
 
 check('源哈希与当前源文件一致（防源改页未重建）', () => {
@@ -103,21 +108,48 @@ check('讲透层 825/825：本质句非空 + 破题主线非空（812 原卡步�
   assert.equal(es.withMothers, 825);
   assert.equal(es.examplesMissing, 192);
   assert.equal((html.match(/data-essence="1"/g) || []).length, 825);
-  assert.equal((html.match(/<span>本质一句话<\/span>/g) || []).length, 825);
+  assert.equal((html.match(/<span>本质一句话<\/span>/g) || []).length, 785);
   assert.equal((html.match(/data-path-source="curated"/g) || []).length, 13);
   assert.equal((html.match(/data-path-source="gap"/g) || []).length, 0);
   assert.equal((html.match(/原卡未给示例：先用母题题干走一遍判断主线，不补写假例。/g) || []).length, 192);
 });
 
-check('讲透层逐条核源：825 条本质句含知识点名；812 条主线逐字等于原卡 steps；13 条整理主线显式标注且不冒充原文', () => {
-  const shards = ['YW', 'SX', 'YY', 'WL', 'HX', 'SW', 'unassigned'];
-  const recs = [];
-  for (const s of shards) recs.push(...JSON.parse(fs.readFileSync(J(WB, 'content/knowledge/exam-structured', s + '.json'), 'utf8')).records);
-  assert.equal(recs.length, 825);
-  let stepsN = 0, curatedN = 0;
-  for (const r of recs) {
+check('直击本质 v3.1：825 条知识坐标 + 40 条名师本质句 + 25 条编校修，页面标记与数据逐项一致', () => {
+  const es = report.examMethods.essence;
+  assert.equal(es.authored, 40);
+  assert.equal(es.withCoord, 825);
+  assert.equal(es.coordBoundary, 825);
+  assert.equal(report.examMethods.lecture.authored, 40);
+  assert.equal((html.match(/data-coord="1"/g) || []).length, 825);
+  assert.equal((html.match(/data-author-core="1"/g) || []).length, 40);
+  assert.equal((html.match(/data-field-fix="1"/g) || []).length, 25);
+  assert.equal(report.examMethods.curation.fieldFixed, 23);
+  assert.equal(report.examMethods.curation.textFixed, 2);
+  assert.equal(report.examMethods.curation.nameFixed, 4);
+  assert.equal(report.examMethods.curation.authored, 40);
+  const coordCounts = { loc: 0, prior: 0, next: 0, boundary: 0, level: 0 };
+  for (const r of records) {
+    const c = buildCoordinate(r);
+    for (const k of Object.keys(coordCounts)) if (c[k]) coordCounts[k]++;
+    assert.ok(c.loc && c.prior && c.next && c.boundary && c.level, r.id + ' 知识坐标不全：' + JSON.stringify(c));
     const e = buildEssence(r);
-    assert.ok(e.essence.includes(`「${r.name}」`), r.id + ' 本质句缺知识点名');
+    assert.equal(e.name, effectiveName(r));
+    if (authorityCore(r)) assert.equal(e.core, authorityCore(r));
+  }
+  assert.deepEqual(coordCounts, { loc: 825, prior: 825, next: 825, boundary: 825, level: 825 });
+  assert.equal(Object.keys(FIELD_FIXES).length, 23);
+  assert.equal(Object.keys(TEXT_REPLACEMENTS).length, 2);
+  assert.equal(Object.keys(NAME_FIXES).length, 4);
+  assert.equal(Object.keys(AUTHORITY_CORES).length, 40);
+  assert.equal(records.filter((r) => hasFieldFix(r)).length, 25);
+});
+
+check('讲透层逐条核源：825 条本质句含知识点名；812 条主线逐字等于原卡 steps；13 条整理主线显式标注且不冒充原文', () => {
+  assert.equal(rawRecords.length, 825);
+  let stepsN = 0, curatedN = 0;
+  for (const r of records) {
+    const e = buildEssence(r);
+    assert.ok(e.essence.includes(`「${e.name}」`), r.id + ' 本质句缺知识点名');
     assert.ok(e.path.length >= 1, r.id + ' 主线为空');
     assert.ok(e.angles.length >= 1 && e.traps.length >= 1 && e.mothers.length >= 1, r.id + ' 讲透四块缺项');
     if (e.pathSource === 'steps') {
@@ -131,6 +163,47 @@ check('讲透层逐条核源：825 条本质句含知识点名；812 条主线�
   }
   assert.equal(stepsN, 812);
   assert.equal(curatedN, 13);
+});
+
+check('编校修逐条核源：23 条字段回填全部是原卡原文子串（名字修来源 original.value），2 条引号替换后字段零不配平', () => {
+  for (const id of Object.keys(FIELD_FIXES)) {
+    const raw = rawRecords.find((r) => r.id === id);
+    assert.ok(raw, '未知记录 ' + id);
+    const g = raw.original.gaokao || '';
+    for (const [field, arr] of Object.entries(FIELD_FIXES[id])) {
+      for (const text of arr) assert.ok(g.includes(text), `${id}.${field} 不是原卡原文子串：${text}`);
+    }
+  }
+  for (const [id, pairs] of Object.entries(TEXT_REPLACEMENTS)) {
+    const raw = rawRecords.find((r) => r.id === id);
+    assert.ok(raw, '未知记录 ' + id);
+    for (const [from] of pairs) assert.ok(raw.original.gaokao.includes(from), id + ' 原卡中找不到待修串：' + from);
+  }
+  for (const [id, name] of Object.entries(NAME_FIXES)) {
+    const raw = rawRecords.find((r) => r.id === id);
+    assert.ok(raw && raw.original.value.includes(name), id + ' 修后名字不在原卡 value：' + name);
+  }
+  const unbalanced = [];
+  const pairs = [['「', '」'], ['“', '”'], ['（', '）'], ['《', '》']];
+  for (const r of records) {
+    for (const k of ['angles', 'steps', 'pitfalls', 'motherQuestions', 'examples']) {
+      for (const x of r.fields[k] || []) {
+        for (const [a, b] of pairs) {
+          const ca = [...x.text].filter((c) => c === a).length;
+          const cb = [...x.text].filter((c) => c === b).length;
+          if (ca !== cb) unbalanced.push(`${r.id}.${k} ${a}${b}:${ca}/${cb} ${x.text.slice(0, 30)}`);
+        }
+      }
+    }
+  }
+  assert.deepEqual(unbalanced, []);
+  for (const r of records) {
+    for (const k of ['steps', 'pitfalls']) {
+      for (const x of r.fields[k] || []) {
+        assert.ok(!/在\s*\[a$|^b\]|把 cm$|^min$|^h 当 SI 单位$|把25 ℃$|^101 kPa的条件|把NaOH$|^Na₂O₂$|把速度$|^加速度当基本量$|把内能$|把热量$|把 L 与电流$|把入射角取为.*、$|把 Fe$|把蓝细菌$|直接取 x=0$/.test(x.text), `${r.id}.${k} 仍像残片：${x.text}`);
+      }
+    }
+  }
 });
 
 check('老师口述稿 825/825：每条六段（本质/识别/破题/易错/母题/收束），13 条整理主线显式说明，192 条缺例不补写', () => {
@@ -149,29 +222,28 @@ check('老师口述稿 825/825：每条六段（本质/识别/破题/易错/母�
 });
 
 check('口述稿逐条核源：825 条独立生成六段，含知识点名/全部步骤/首条信号/首条易错/首条母题；与报告统计逐项相等', () => {
-  const shards = ['YW', 'SX', 'YY', 'WL', 'HX', 'SW', 'unassigned'];
-  const recs = [];
-  for (const s of shards) recs.push(...JSON.parse(fs.readFileSync(J(WB, 'content/knowledge/exam-structured', s + '.json'), 'utf8')).records);
   const strip = (s) => String(s || '').trim().replace(/[。；;，,、\s]+$/u, '');
   let lenSum = 0;
-  for (const r of recs) {
+  for (const r of records) {
     const e = buildEssence(r);
     const l = buildLectureScript(r);
     assert.equal(l.paragraphs.length, 6, r.id + ' 口述稿非六段');
-    assert.ok(l.text.includes(`「${r.name}」`), r.id + ' 口述稿缺知识点名');
+    assert.ok(l.text.includes(`「${e.name}」`), r.id + ' 口述稿缺知识点名');
     for (const step of e.path) assert.ok(l.text.includes(strip(step)), r.id + ' 口述稿漏步骤：' + step);
     assert.ok(l.text.includes(strip(e.angles[0])), r.id + ' 口述稿漏识别信号');
     assert.ok(l.text.includes(strip(e.traps[0])), r.id + ' 口述稿漏易错点');
     assert.ok(l.text.includes(strip(e.mothers[0])), r.id + ' 口述稿漏母题');
+    assert.ok(l.coord && l.coord.loc && l.coord.boundary, r.id + ' 口述稿缺知识坐标');
+    if (e.core) assert.ok(l.text.includes(strip(e.core)), r.id + ' 口述稿漏名师本质句');
     if (e.pathSource === 'curated') assert.ok(l.text.includes('原卡缺解题步骤'), r.id + ' 整理主线未说明');
     if (e.exampleMissing) assert.ok(l.text.includes('不补写假例'), r.id + ' 缺例说明缺失');
     else assert.ok(l.text.includes('原卡给的示例片段'), r.id + ' 有例未带示例');
     assert.equal(l.chars, [...l.text].length);
     lenSum += l.chars;
   }
-  const ls = summarizeLectures(recs);
+  const ls = summarizeLectures(records);
   assert.deepEqual(report.examMethods.lecture, ls);
-  assert.equal(ls.total, recs.length);
+  assert.equal(ls.total, records.length);
   assert.ok(lenSum > 0);
 });
 

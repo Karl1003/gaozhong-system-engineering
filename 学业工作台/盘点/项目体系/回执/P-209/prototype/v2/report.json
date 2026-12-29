@@ -1,9 +1,9 @@
 {
   "generatedAt": "2026-12-29",
-  "schema": "p209-exam-fusion/v3.0",
+  "schema": "p209-exam-fusion/v3.1",
   "file": "回执/P-209/prototype/v2/index.html",
-  "bytes": 8654724,
-  "sha256": "1d0cdbb3f24be214e7045100993f743281373540b7dc964521296fd7606f3069",
+  "bytes": 10206445,
+  "sha256": "37288c1e217df86dd9a394577c9556afcb7c89df0b4c2eac920059e374e43b91",
   "baseDate": "2026-12-29",
   "examDate": "2027-01-25",
   "daysLeft": 27,
@@ -66,6 +66,9 @@
       "withTraps": 825,
       "withMothers": 825,
       "examplesMissing": 192,
+      "authored": 40,
+      "withCoord": 825,
+      "coordBoundary": 825,
       "maxEssenceLength": 125,
       "maxEssenceId": "P206-EXAM-0814"
     },
@@ -75,11 +78,20 @@
       "gap": 0,
       "curatedNote": 13,
       "exampleMissing": 192,
+      "authored": 40,
+      "withCoord": 825,
+      "coordBoundary": 825,
       "minChars": 433,
       "maxChars": 858,
       "maxCharsId": "P206-EXAM-0759",
-      "medianChars": 540,
+      "medianChars": 542,
       "paragraphs6": 825
+    },
+    "curation": {
+      "fieldFixed": 23,
+      "textFixed": 2,
+      "nameFixed": 4,
+      "authored": 40
     }
   },
   "sourceHashes": {

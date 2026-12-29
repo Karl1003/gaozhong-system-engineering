@@ -3,8 +3,8 @@
   "projectId": "P-200",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "P-200 解行相应-大项目 第三十四次接力（P-209 第八棒老师开讲：825 口述稿 + 抽认自测 v3.0）",
-  "nextAction": "P-209 第八棒老师开讲版已交：回执/P-209/prototype/v2/index.html（v3.0，8,654,724 B，sha256 1d0cdbb3…）：在 v2.1 老师讲透卡（825/825）上新增 825/825 六段「老师口述稿」（最短 433 / 中位 540 / 最长 858 字）、「老师即刻开讲」输入台（825 知识点 datalist，输入/模糊/随机/回车开讲）、「老师讲 / 我先讲·自测」弹层（三问→揭晓→我讲清楚了/还卡住→下一条；localStorage 本机进度，可清空；朗读/复制降级安全）、?selftest=1 自动自测钩子；check-preview-v2 PASS 16/16（含逐条核源 825 口述稿 + Edge 自测 data-selftest=ok）、check-p209-prototype PASS 37/37；子智能体 o_000Snt4uzJj 讲透质量审计已回交 18 件（findings/weak-20/sample-audit/HANDOFF）：核实 P-206 原卡顿号误切 17 条、丢项 7 处、引号不配 2 条、未分科名截断 4 条，本质句为模板+steps 拼接——下一棒先落检查补丁草案与 P-206 修复单并回派重生成；P-204 第六棒候选仍待回炉窗合入官方 P-204（官方零改动，v04 17/17、relearn 98/98、nextday NOT_READY）；下步：P-300/主线接 P-209 与 v3.0 样张、回炉窗采用 P-204 候选、P-206 待验收；relay-dispatch 已刷新/校验",
+  "updatedBy": "P-200 第三十五次接力（P-209 第九棒：直击本质 v3.1）",
+  "nextAction": "P-209 第九棒已交：回执/P-209/prototype/v2/index.html（v3.1，10,206,445 B，sha256 37288c1e…43b91）——825/825 知识坐标（original.value 拆五格）+ 40 条名师本质句 + 23 字段编校 + 2 引号 + 4 截断名（共 29 条，展示层逐条核源）；check-preview-v2 PASS 18/18，check-p209-prototype PASS 37/37 等全守卫 PASS。已发 P-206 修复单（回执/P-200/20261229-给P206修复单-原卡切片误切与丢项.md，29 条）；下一步：P-206 回填 29 条重生成 825→P-209 移除 curation 覆盖归零；P-300/主线接 v3.1 应用合入；P-204 候选待回炉窗合入；P-206 待验收。",
   "blockedBy": [],
   "focus": [
     "P-205",
@@ -16,7 +16,7 @@
     "P-209",
     "P-206"
   ],
-  "lastReceipt": "回执/P-200/20261229-第三十四次接力-P209老师开讲口述稿与抽认自测.md",
+  "lastReceipt": "回执/P-200/20261229-第三十五次接力-P209直击本质v3.1.md",
   "workItems": [
     {
       "id": "P-200-E01",

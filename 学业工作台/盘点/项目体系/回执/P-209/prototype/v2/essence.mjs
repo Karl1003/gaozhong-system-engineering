@@ -1,5 +1,6 @@
-// P-209 第七棒 · 考法讲透层：把 P-206 原卡六字段重组为「本质一句话 → 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问」
-// 原则：不增造知识点；步骤优先逐字取原卡 steps；仅 13 条原卡缺 steps，用显式标注的整理主线兜底。
+// P-209 · 考法讲透层：v3.1 直击本质——知识坐标（原卡体系定位/边界）+ 名师本质句 + 原卡步骤主线
+import { applyCuration, effectiveName, authorityCore } from './curation.mjs';
+
 export const CURATED_PATHS = Object.freeze({
   'P206-EXAM-0459': Object.freeze([
     '认模型：双星、卫星还是天体质量估算',
@@ -68,8 +69,37 @@ export const CURATED_PATHS = Object.freeze({
   ])
 });
 
+export function buildCoordinate(r) {
+  const raw = String(r.original?.value || '').trim();
+  const parts = [];
+  for (let piece of raw.split(/[。；]/)) {
+    piece = piece.trim();
+    if (!piece) continue;
+    const m = piece.match(/^(前置.*?)[，,]\s*(后继.*)$/);
+    if (m) parts.push(m[1], m[2]);
+    else parts.push(piece);
+  }
+  const out = { loc: '', prior: '', next: '', boundary: '', level: '', extra: '' };
+  for (const p of parts) {
+    if (/^前置/.test(p)) { out.prior = out.prior ? out.prior + '；' + p : p; continue; }
+    if (/^后继/.test(p)) { out.next = out.next ? out.next + '；' + p : p; continue; }
+    if (/^与.*边界[=＝]/.test(p)) { out.boundary = out.boundary ? out.boundary + '；' + p : p; continue; }
+    if (/^(必掌握|掌握|了解|选掌握|次掌握|理解|熟悉|应用|拓展)/.test(p) && out.loc) { out.level = out.level ? out.level + '；' + p : p; continue; }
+    if (!out.loc) { out.loc = p; continue; }
+    out.extra = out.extra ? out.extra + '；' + p : p;
+  }
+  if (out.extra) {
+    if (out.boundary) out.boundary += '；' + out.extra;
+    else if (/^(必掌握|掌握|了解|理解|熟悉|应用|拓展)/.test(out.extra)) out.level = out.level ? out.level + '；' + out.extra : out.extra;
+    else out.boundary = out.extra;
+  }
+  return { loc: out.loc, prior: out.prior, next: out.next, boundary: out.boundary, level: out.level, raw };
+}
+
 export function buildEssence(r) {
-  const f = r.fields || {};
+  const rr = applyCuration(r);
+  const f = rr.fields || {};
+  const name = effectiveName(rr);
   const steps = (f.steps || []).map((x) => x.text);
   const curated = CURATED_PATHS[r.id];
   const path = steps.length ? steps : (curated ? curated.slice() : []);
@@ -78,13 +108,19 @@ export function buildEssence(r) {
   const traps = (f.pitfalls || []).map((x) => x.text);
   const mothers = (f.motherQuestions || []).map((x) => x.text);
   const examples = (f.examples || []).map((x) => x.text);
+  const core = authorityCore(r);
   const essence = !path.length
-    ? `考「${r.name}」：原卡缺解题步骤与可用兜底，需要回源补讲，不能编造路径。`
+    ? `考「${name}」：原卡缺解题步骤与可用兜底，需要回源补讲，不能编造路径。`
     : path.length === 1
-      ? `考「${r.name}」，本质就抓这一个动作：${path[0]}。`
-      : `考「${r.name}」，本质就抓这条链：${path.join(' → ')}。`;
+      ? `考「${name}」，本质就抓这一个动作：${path[0]}。`
+      : `考「${name}」，本质就抓这条链：${path.join(' → ')}。`;
+  const oneLine = core || essence;
   return {
     essence,
+    oneLine,
+    core,
+    name,
+    coord: buildCoordinate(r),
     path,
     pathSource,
     angles,
@@ -110,7 +146,7 @@ function joinClauses(arr, sep = '；') {
 
 export function buildLectureScript(r) {
   const e = buildEssence(r);
-  const name = r.name || '';
+  const name = e.name || '';
   if (!e.path.length) {
     const only = `这一条考法叫「${name}」。原卡缺解题步骤与可用判断主线，需要回源补讲，不能编造路径。`;
     return { paragraphs: [{ label: '缺口', text: only }], text: `【缺口】${only}`, chars: [...only].length, pathSource: 'gap', exampleMissing: e.exampleMissing };
@@ -123,32 +159,38 @@ export function buildLectureScript(r) {
     ? `原卡给的示例片段：${joinClauses(e.examples)}`
     : '原卡没给示例，我不补写假例；你拿上面的母题题干，照着破题主线默走一遍。';
   const paragraphs = [
-    { label: '本质', text: `这一条考法叫「${name}」。先说本质：${essenceBody}` },
+    { label: '本质', text: e.core ? `这一条考法叫「${name}」。直击本质：${e.core}原卡的破题主线是：${essenceBody}` : `这一条考法叫「${name}」。先说本质：${essenceBody}` },
     { label: '题面怎么认', text: `题面怎么认？${joinClauses(e.angles)}看到这些信号，就往「${name}」上想。` },
     { label: '破题怎么走', text: `破题怎么走？${e.path.length === 1 ? '只有一个动作' : `按顺序走这${CN_NUM[e.path.length] || e.path.length}步`}：${stepsText}${curatedTail}` },
     { label: '哪里会丢分', text: `哪里会丢分？${trapLead}：${joinClauses(e.traps)}做完回头对照一遍，别在这些地方丢分。` },
     { label: '母题怎么问', text: `母题怎么问？${joinClauses(e.mothers)}${examplesText}` },
-    { label: '收束', text: `最后收束成一句：${e.essence}` },
+    { label: '收束', text: e.core ? `最后收束成一句：${e.core}` : `最后收束成一句：${e.essence}` },
   ];
   const text = paragraphs.map((p) => `【${p.label}】${p.text}`).join('\n');
+  const coord = e.coord;
   return {
     paragraphs,
     text,
     chars: [...text].length,
     pathSource: e.pathSource,
     exampleMissing: e.exampleMissing,
+    authored: Boolean(e.core),
+    coord: { loc: coord.loc, prior: coord.prior, next: coord.next, boundary: coord.boundary, level: coord.level },
   };
 }
 
 export function summarizeLectures(records) {
   const lengths = [];
-  const stats = { total: records.length, withScript: 0, gap: 0, curatedNote: 0, exampleMissing: 0, minChars: null, maxChars: 0, maxCharsId: null, medianChars: 0, paragraphs6: 0 };
+  const stats = { total: records.length, withScript: 0, gap: 0, curatedNote: 0, exampleMissing: 0, authored: 0, withCoord: 0, coordBoundary: 0, minChars: null, maxChars: 0, maxCharsId: null, medianChars: 0, paragraphs6: 0 };
   for (const r of records) {
     const l = buildLectureScript(r);
     if (l.chars > 0) stats.withScript++;
     if (l.pathSource === 'gap') stats.gap++;
     if (l.pathSource === 'curated') stats.curatedNote++;
     if (l.exampleMissing) stats.exampleMissing++;
+    if (l.authored) stats.authored++;
+    if (l.coord && l.coord.loc && l.coord.prior && l.coord.boundary) stats.withCoord++;
+    if (l.coord && l.coord.boundary) stats.coordBoundary++;
     if (l.paragraphs.length === 6) stats.paragraphs6++;
     lengths.push(l.chars);
     if (stats.minChars === null || l.chars < stats.minChars) stats.minChars = l.chars;
@@ -171,12 +213,18 @@ export function summarizeEssence(records) {
     withTraps: 0,
     withMothers: 0,
     examplesMissing: 0,
+    authored: 0,
+    withCoord: 0,
+    coordBoundary: 0,
     maxEssenceLength: 0,
     maxEssenceId: null
   };
   for (const r of records) {
     const e = buildEssence(r);
     if (e.essence && e.essence.trim()) stats.withEssence++;
+    if (e.core) stats.authored++;
+    if (e.coord.loc && e.coord.prior && e.coord.next) stats.withCoord++;
+    if (e.coord.boundary) stats.coordBoundary++;
     if (e.path.length) stats.withPath++;
     if (e.pathSource === 'steps') stats.fromSteps++;
     else if (e.pathSource === 'curated') stats.curatedFallback++;

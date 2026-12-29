@@ -7,6 +7,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildEssence, summarizeEssence, buildLectureScript, summarizeLectures } from './essence.mjs';
+import { applyCuration, hasFieldFix, summarizeCuration } from './curation.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const P209 = path.resolve(HERE, '../..');
@@ -25,12 +26,14 @@ const renderExamMethod = renderer.renderExamMethod;
 const escapeHtml = renderer.escapeHtml;
 
 const SUBJECT_CODES = [['YW', '语文'], ['SX', '数学'], ['YY', '英语'], ['WL', '物理'], ['HX', '化学'], ['SW', '生物'], ['unassigned', '未分科']];
-const records = [];
+const rawRecords = [];
 for (const [code] of SUBJECT_CODES) {
   const doc = JSON.parse(fs.readFileSync(path.join(WS, 'content/knowledge/exam-structured', code + '.json'), 'utf8'));
-  records.push(...doc.records);
+  rawRecords.push(...doc.records);
 }
-if (records.length !== meta.totalRecords) throw new Error('records mismatch ' + records.length);
+if (rawRecords.length !== meta.totalRecords) throw new Error('records mismatch ' + rawRecords.length);
+const records = rawRecords.map(applyCuration);
+const curationStats = summarizeCuration(rawRecords);
 
 const countBySubject = {};
 for (const r of records) countBySubject[r.subject || '未分科'] = (countBySubject[r.subject || '未分科'] || 0) + 1;
@@ -107,8 +110,21 @@ const ninePanels = six.subjects.map((s) => {
 
 const nineTabs = six.subjects.map((s) => `<button type="button" class="p2-tab${s.subject === 'SX' ? ' is-on' : ''}" data-nine-tab="${s.subject}">${escapeHtml(s.subjectName)} <span>${s.sectionId}</span></button>`).join('');
 
+function renderCoord(coord) {
+  const rows = [
+    ['loc', '在哪儿', coord.loc, ''],
+    ['prior', '承上', coord.prior, ''],
+    ['next', '启下', coord.next, ''],
+    ['level', '层级', coord.level, ''],
+    ['boundary', '边界', coord.boundary, ' p2-citem--wide']
+  ].filter(([, , text]) => text);
+  return `<div class="p2-coord" data-coord="1"><div class="p2-cchead"><span class="p2-clabel">知识坐标</span><span class="p2-chint">在体系里为什么考它 · 和谁划清边界</span></div><dl class="p2-cgrid">${rows.map(([key, label, text, cls]) => `<div class="p2-citem${cls}" data-ckey="${key}"><dt>${label}</dt><dd>${escapeHtml(text)}</dd></div>`).join('')}</dl></div>`;
+}
+
 function renderEssence(r) {
   const e = buildEssence(r);
+  const core = e.core;
+  const fixed = hasFieldFix(r);
   const pathHtml = e.path.map((s, i) => `<li><b>${i + 1}</b><span>${escapeHtml(s)}</span></li>`).join('');
   const anglesHtml = e.angles.map((t) => `<li>${escapeHtml(t)}</li>`).join('');
   const trapsHtml = e.traps.map((t) => `<li>${escapeHtml(t)}</li>`).join('');
@@ -119,14 +135,22 @@ function renderEssence(r) {
   const badge = e.pathSource === 'curated'
     ? `<span class="p2-ebadge p2-ebadge--curated">判断主线 · 原卡缺步骤，据考察方向与易错点整理</span>`
     : `<span class="p2-ebadge">破题主线 · 原卡解题步骤</span>`;
-  const note = e.pathSource === 'curated'
-    ? '由 P-206 原卡考察方向、易错点、母题重组；本页共 13 条原卡缺步骤，判断主线已显式标注为整理，不冒充原文。'
-    : '由 P-206 原卡六字段重组：本质句＝原卡步骤链压缩，题面/易错/母题均逐字取自原卡，不增造知识点。';
+  const fixBadge = fixed ? `<span class="p2-ebadge p2-ebadge--fix">编校修 · 已按原卡原文合并，P-206 待回填</span>` : '';
+  const note = [
+    e.pathSource === 'curated'
+      ? '由 P-206 原卡考察方向、易错点、母题重组；本页共 13 条原卡缺步骤，判断主线已显式标注为整理，不冒充原文。'
+      : '破题主线逐字取 P-206 原卡步骤，不增造知识点；标「名师本质句」的为编者据原卡定位提炼，不冒充原文。',
+    fixed ? '本页编校：该条原卡切片被顿号或括号误切，展示层按原卡原文合并，P-206/P-402 源文件未改。' : '',
+    '知识坐标逐字取原卡 original.value（定位 / 前置 / 后继 / 边界 / 层级），用于讲清“为什么考它、和谁划界”。'
+  ].filter(Boolean).join(' ');
   const lecture = buildLectureScript(r);
-  const lectureHtml = lecture.paragraphs.map((p) => `<p><b>${escapeHtml(p.label)}</b>${escapeHtml(p.text)}</p>`).join('');
-  return `<section class="p2-essence" data-essence="1" data-path-source="${e.pathSource}">
-<header class="p2-ehead"><span class="p2-elabel">老师讲透</span>${badge}<span class="p2-elen">口述稿 ${lecture.chars} 字</span></header>
-<p class="p2-eliner"><span>本质一句话</span>${escapeHtml(e.essence)}</p>
+  const coordHtml = renderCoord(e.coord);
+  const coordRow = [e.coord.loc, e.coord.prior, e.coord.next, e.coord.boundary, e.coord.level].filter(Boolean).join(' ');
+  const lectureHtml = `<p class="p2-elecoord"><b>知识坐标</b>${escapeHtml(coordRow)}</p>` + lecture.paragraphs.map((p) => `<p><b>${escapeHtml(p.label)}</b>${escapeHtml(p.text)}</p>`).join('');
+  return `<section class="p2-essence" data-essence="1" data-path-source="${e.pathSource}" data-authored="${core ? '1' : '0'}" data-field-fix="${fixed ? '1' : '0'}">
+<header class="p2-ehead"><span class="p2-elabel">老师讲透</span>${badge}${fixBadge}<span class="p2-elen">口述稿 ${lecture.chars} 字</span></header>
+${core ? `<div class="p2-acore" data-author-core="1"><span class="p2-abadge">名师本质句 · 编者提炼</span><p>${escapeHtml(core)}</p></div>` : `<p class="p2-eliner"><span>本质一句话</span>${escapeHtml(e.essence)}<em class="p2-epill">原卡步骤重组</em></p>`}
+${coordHtml}
 <div class="p2-egrid">
 <div class="p2-eblock"><h4>题面怎么认</h4><ul>${anglesHtml}</ul></div>
 <div class="p2-eblock"><h4>破题怎么走</h4><ol class="p2-osteps">${pathHtml}</ol></div>
@@ -317,6 +341,22 @@ body{margin:0;background:#070d18;color:#e8eefc;font-family:"Microsoft YaHei","Pi
 .p2-egap{margin:7px 0 0;font-size:11px;line-height:1.6;color:#8a7a66;border-top:1px dashed #3a3227;padding-top:6px}
 .p2-enote{margin:8px 0 0;font-size:10.5px;line-height:1.6;color:#6e84a8}
 .p2-elen{margin-left:auto;font-size:10.5px;color:#6e84a8}
+.p2-ebadge--fix{color:#9fe0b4;border-color:#2f7a52;background:rgba(88,196,130,.1)}
+.p2-acore{position:relative;margin:0 0 10px;padding:11px 12px 10px;border:1px solid #8a6430;border-radius:10px;background:radial-gradient(120% 140% at 0% 0%,rgba(240,195,126,.18),transparent 60%),#101a23}
+.p2-abadge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#1d1204;background:#f0c37e;border-radius:999px;padding:1px 8px;margin-bottom:5px}
+.p2-acore p{margin:0;font-size:15.5px;line-height:1.75;font-weight:800;color:#fff4df}
+.p2-epill{display:inline-block;margin-left:7px;font-size:10px;font-style:normal;font-weight:600;color:#7ea0c6;border:1px solid #2a4470;border-radius:999px;padding:1px 6px;vertical-align:2px;white-space:nowrap}
+.p2-coord{margin:0 0 10px;padding:10px 11px;border:1px solid #2a4470;border-radius:10px;background:linear-gradient(135deg,rgba(40,87,140,.26),rgba(10,24,40,.7))}
+.p2-cchead{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.p2-clabel{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#06131f;background:#8bb8e8;border-radius:999px;padding:1px 8px}
+.p2-chint{font-size:10.5px;color:#8ea6c8}
+.p2-cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0}
+.p2-citem{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border:1px solid #20385a;border-radius:8px;background:rgba(7,19,33,.62)}
+.p2-citem--wide{grid-column:1 / -1;border-color:#825f31;background:rgba(40,29,14,.52)}
+.p2-citem dt{flex:none;font-size:10.5px;font-weight:700;color:#8bb8e8;letter-spacing:.05em;line-height:1.65;white-space:nowrap}
+.p2-citem--wide dt{color:#f0c37e}
+.p2-citem dd{margin:0;font-size:12px;line-height:1.68;color:#dbe6fb}
+.p2-elecoord{margin:0 0 4px!important;padding:6px 8px;border-left:2px solid #8bb8e8;background:rgba(40,87,140,.16);border-radius:0 6px 6px 0;font-size:11.5px!important;color:#cfe0f7!important}
 .p2-electure{margin:9px 0 0;background:#081321;border:1px solid #233a61;border-radius:10px;padding:8px 10px}
 .p2-electure summary{cursor:pointer;font-size:12px;font-weight:700;color:#9edfea;list-style:none}
 .p2-electure summary::-webkit-details-marker{display:none}
@@ -373,7 +413,7 @@ body.p2-modal-open{overflow:hidden}
 .p2-foot{border-top:1px solid #1b2c4a;margin-top:20px;padding:16px 0 34px;color:#6e84a8;font-size:11.5px;line-height:1.85}
 .p2-foot code{color:#a9bcde;font-family:Consolas,monospace}
 @media (max-width:980px){.p2-hero{grid-template-columns:1fr}.p2-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.p2-face-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.p2-mkpis{grid-template-columns:repeat(3,minmax(0,1fr))}.p2-mmeta,.p2-mcounts{display:none}}
-@media (max-width:640px){.p2-subject-grid,.p2-face-grid,.p2-egrid{grid-template-columns:1fr}.p2-src{text-align:left}.p2-modal{padding:8px}.p2-modal-dialog{padding:12px;max-height:94vh}.p2-talkbar{padding:12px}}
+@media (max-width:640px){.p2-subject-grid,.p2-face-grid,.p2-egrid,.p2-cgrid{grid-template-columns:1fr}.p2-src{text-align:left}.p2-modal{padding:8px}.p2-modal-dialog{padding:12px;max-height:94vh}.p2-talkbar{padding:12px}}
 `;
 
 const js = `
@@ -569,7 +609,7 @@ const js = `
     var old=JSON.stringify(marks); var ok=true; var target=document.getElementById('m-P206-EXAM-0267')||rows[0];
     try{
       showTalk(target);
-      ok=ok && !modal.hidden && document.querySelectorAll('#p2-talk-script p').length===6;
+      ok=ok && !modal.hidden && document.querySelectorAll('#p2-talk-script p').length===7 && !!document.querySelector('#p2-talk-script .p2-elecoord');
       setTalkTab('quiz');
       document.getElementById('p2-talk-reveal').click();
       ok=ok && !document.getElementById('p2-talk-answer').hidden && document.getElementById('p2-talk-quizcard').hidden;
@@ -578,7 +618,7 @@ const js = `
       nextTalk(); ok=ok && talkCur!==target;
       closeTalk(); ok=ok && modal.hidden;
       talkQ.value='万有引力定律'; document.getElementById('p2-talkgo').click();
-      ok=ok && !modal.hidden && document.getElementById('p2-talk-title').textContent==='万有引力定律' && document.querySelectorAll('#p2-talk-script p').length===6;
+      ok=ok && !modal.hidden && document.getElementById('p2-talk-title').textContent==='万有引力定律' && document.querySelectorAll('#p2-talk-script p').length===7 && !!document.querySelector('#p2-talk-script .p2-elecoord');
       closeTalk();
     }catch(e){ok=false;}
     try{ if(old==='{}'){localStorage.removeItem(STORE_KEY);marks={};} else {localStorage.setItem(STORE_KEY,old);marks=JSON.parse(old);} }catch(e){}
@@ -595,8 +635,8 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>P-209 应试板块 · 六科作战台（考法 825 老师开讲版）</title>
-<meta name="p209-version" content="p209-exam-fusion/v3.0">
+<title>P-209 应试板块 · 六科作战台（考法 825 直击本质 v3.1）</title>
+<meta name="p209-version" content="p209-exam-fusion/v3.1">
 <style>${e04Css}</style>
 <style>${cssPage}</style>
 </head>
@@ -604,9 +644,9 @@ const html = `<!doctype html>
 <div class="p2-top"><div class="p2-wrap">
   <header class="p2-head">
     <div>
-      <p class="p2-eyebrow">P-209 应试板块 · 第八棒「老师开讲」版 · 离线单文件</p>
+      <p class="p2-eyebrow">P-209 应试板块 · 第九棒「直击本质」v3.1 · 离线单文件</p>
       <h1 class="p2-title">应试 · 六科作战台 <span style="font-size:15px;font-weight:500;color:#5ad1e6;vertical-align:middle">考法 825 · 条条讲透 · 开口能讲</span></h1>
-      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「老师讲透 / 口述稿 / 抽认自测」：本质一句话 → 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问；不编题、不补写、不冒充应用已合入</p>
+      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「直击本质 v3.1」：名师本质句 40 条 → 知识坐标 825（在哪儿 / 承上 / 启下 / 边界 / 层级）→ 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问 → 口述稿 / 我先讲自测；23 条字段编校 + 2 条引号修 + 4 条截断名修；不编题、不补写、不冒充应用已合入</p>
     </div>
     <div class="p2-src">阶段包 <code>回执/P-208/stage-pack.example.v0.json</code><br>今日计划 <code>回执/P-201/todayPlan.example.json</code><br>考法方法 <code>content/knowledge/exam-structured/</code></div>
   </header>
@@ -662,7 +702,7 @@ const html = `<!doctype html>
   </section>
   <footer class="p2-foot">
     <div>数据来源：<code>回执/P-209/六科九面样板数据-v0.1.json</code>（六科 54 面，有据 ${six.summary.filledFaces} / 缺口 ${six.summary.gapFaces}）· <code>回执/P-208/stage-pack.example.v0.json</code> · <code>回执/P-201/todayPlan.example.json</code> · <code>content/knowledge/exam-structured/</code>（825 条，P-206 正式首棒）。</div>
-    <div>边界：本页是 P-209 第八棒「老师开讲」离线样板（讲透层 / 口述稿均由 P-206 原卡六字段重组，13 条原卡缺步骤用显式标注的整理主线；192 条缺示例如实留缺），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录只存本机浏览器，不上传。</div>
+    <div>边界：本页是 P-209 第九棒「直击本质」v3.1 离线样板（名师本质句 40 条为编者据原卡定位提炼，不冒充原文；知识坐标 825 条逐字取原卡 original.value；21 条误切/丢项 + 2 条引号不配 + 4 条截断名在展示层编校修并逐项核源（共 29 条记录，其中 4 条截断名另计），P-206/P-402 源文件未改待回填），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录只存本机浏览器，不上传。</div>
   </footer>
 </main>
 <div class="p2-modal" id="p2-modal" hidden>
@@ -701,7 +741,7 @@ fs.writeFileSync(out, html, 'utf8');
 const sha = crypto.createHash('sha256').update(html).digest('hex');
 const report = {
   generatedAt: '2026-12-29',
-  schema: 'p209-exam-fusion/v3.0',
+  schema: 'p209-exam-fusion/v3.1',
   file: '回执/P-209/prototype/v2/index.html',
   bytes: Buffer.byteLength(html),
   sha256: sha,
@@ -709,7 +749,7 @@ const report = {
   examDate,
   daysLeft,
   subjects: six.subjects.map((s) => ({ subject: s.subjectName, section: s.sectionId, filled: s.coverage.filled, gap: s.coverage.gap, methods: countBySubject[s.subjectName] || 0 })),
-  examMethods: { total: records.length, missingRows, missingPlaceholders: meta.stats.stepsMissing * 2 + meta.stats.examplesMissing, essence: essenceStats, lecture: lectureStats },
+  examMethods: { total: records.length, missingRows, missingPlaceholders: meta.stats.stepsMissing * 2 + meta.stats.examplesMissing, essence: essenceStats, lecture: lectureStats, curation: curationStats },
   sourceHashes: {
     six: crypto.createHash('sha256').update(fs.readFileSync(path.join(WS, '盘点/项目体系/回执/P-209/六科九面样板数据-v0.1.json'))).digest('hex'),
     stage: crypto.createHash('sha256').update(fs.readFileSync(path.join(WS, '盘点/项目体系/回执/P-208/stage-pack.example.v0.json'))).digest('hex'),
@@ -718,7 +758,7 @@ const report = {
   }
 };
 fs.writeFileSync(path.join(HERE, 'report.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
-console.log(`P-209 v3.0 preview written: bytes=${report.bytes} sha256=${sha} daysLeft=${daysLeft} methods=${records.length} missingRows=${missingRows} essence=${JSON.stringify(essenceStats)} lecture=${JSON.stringify(lectureStats)}`);
+console.log(`P-209 v3.1 preview written: bytes=${report.bytes} sha256=${sha} daysLeft=${daysLeft} methods=${records.length} missingRows=${missingRows} essence=${JSON.stringify(essenceStats)} lecture=${JSON.stringify(lectureStats)} curation=${JSON.stringify(curationStats)}`);
 const checks = {
   subjects6: (html.match(/class="p2-subject"/g) || []).length === 6,
   methodRows825: (html.match(/<details class="p2-mrow"/g) || []).length === 825,
@@ -729,6 +769,9 @@ const checks = {
   essenceCurated13: essenceStats.curatedFallback === 13 && essenceStats.fromSteps === 812 && (html.match(/data-path-source="curated"/g) || []).length === 13,
   essenceBlocks825: essenceStats.withAngles === 825 && essenceStats.withTraps === 825 && essenceStats.withMothers === 825,
   lecture825: lectureStats.withScript === 825 && lectureStats.paragraphs6 === 825 && lectureStats.gap === 0 && (html.match(/data-lecture-block="1"/g) || []).length === 825,
+  coord825: (html.match(/data-coord="1"/g) || []).length === 825 && essenceStats.coordBoundary === 825 && essenceStats.withCoord === 825,
+  authored: (html.match(/data-author-core="1"/g) || []).length === 40 && essenceStats.authored === 40,
+  fieldFix: (html.match(/data-field-fix="1"/g) || []).length === 25 && curationStats.fieldFixed === 23 && curationStats.textFixed === 2 && curationStats.nameFixed === 4,
   talkUi: html.includes('id="p2-talkq"') && html.includes('id="p2-modal"') && html.includes('id="p2-talklist"') && (html.match(/<option value=/g) || []).length >= 400,
   nineFaces54: (html.match(/class="p2-face( is-gap)?"/g) || []).length === 54,
   gapFaces2: (html.match(/class="p2-face is-gap"/g) || []).length === 2,

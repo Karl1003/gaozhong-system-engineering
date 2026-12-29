@@ -3,15 +3,15 @@
   "projectId": "P-400",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "法依程式-大项目 第十七次接力",
-  "nextAction": "第十七次接力完成：P-404 第 9/13/3/15/17 项前置条件复核（check-style-diff PASS 在门禁、P-103 无书面确认；check-contrast 12/12 PASS 在门禁而 README 写已撤回 → 口径矛盾待裁；check-budget PASS policy=desktop-advisory；check-payload WARN exit 0 可并入第 15 项；gateCount 28）。下一棒：阶段验收自检与结项差距计划更新（第十八次接力）。",
+  "updatedBy": "法依程式-大项目 第十八次接力",
+  "nextAction": "第十八次接力完成：阶段复检（五判据维持 2 通过/3 部分/0 未通过；14 差距点关闭 0/开放 14；新增 4 条待核：IF-22、第 13 项口径矛盾、P-403 版本落后 3 处、P-405 0/21）。下一棒：治理一键只读复核脚本（第十九次接力）。",
   "blockedBy": [],
   "focus": [
     "P-402",
     "P-403",
     "P-405"
   ],
-  "lastReceipt": "回执/P-400/20261229-第十七次接力-P404前置条件复核.md",
+  "lastReceipt": "回执/P-400/20261229-第十八次接力-阶段复检与差距点复核.md",
   "workItems": [
     {
       "id": "P-400-E01",

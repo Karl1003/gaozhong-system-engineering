@@ -3,15 +3,15 @@
   "projectId": "P-300",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "巧传成范-大项目 第四十次接力（卡 5 axe-core 许可一手核）",
-  "nextAction": "第四十次：一手核 dequelabs/axe-core → spdx_id MPL-2.0，写卡 5（可接进按钮巡检做 axe.run 无障碍检查；仅 devDependency 不进产品）。下一棒：① 第 2 批余下 ChemCollective / GeoGebra / OpenStax；② 主线合入 实验索引 / 3D 样板 / labnotes / fulllab 入口候选，先修 phy-equilibrium F 最小值 读数 bug。",
+  "updatedBy": "巧传成范-大项目 第四十一次接力（卡 6 OpenStax 许可一手核）",
+  "nextAction": "第四十一次：一手核 openstax/osbooks-chemistry → spdx_id 未知，写卡 6（借章节结构与术语写法；内容仍以人教版课标为准）。下一棒：① 第 2 批余下 ChemCollective / GeoGebra；② 主线合入 实验索引 / 3D 样板 / labnotes / fulllab 入口候选，先修 phy-equilibrium F 最小值 读数 bug。",
   "blockedBy": [],
   "focus": [
     "P-310",
     "P-301",
     "P-302"
   ],
-  "lastReceipt": "回执/P-300/20261229-第四十次接力-卡5axe-core.md",
+  "lastReceipt": "回执/P-300/20261229-第四十一次接力-卡6openstax.md",
   "workItems": [
     {
       "id": "P-300-E01",

@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-29",
+  "items": [
+    {
+      "id": "IF-02",
+      "name": "结构源双份",
+      "contentGenerated": "2026-12-14",
+      "appProjectionGenerated": "2026-12-14",
+      "contentCounts": {
+        "subjects": 6,
+        "chapters": 35,
+        "sections": 158,
+        "nodes": 947
+      },
+      "appProjectionCounts": {
+        "subjects": 6,
+        "chapters": 35,
+        "sections": 158,
+        "nodes": 947
+      },
+      "countsEqual": true,
+      "verdict": "两份 generated 同日、counts 逐项相等（同源双份现状成立）"
+    },
+    {
+      "id": "IF-05",
+      "name": "语文/英语节级题型与题型入口",
+      "typesSections": 58,
+      "typesYWYY": 0,
+      "questionMapBySubject": {
+        "HX": 72,
+        "SW": 8,
+        "SX": 672,
+        "WL": 63
+      },
+      "questionMapYWYY": 0,
+      "quizBySubject": {
+        "HX": 366,
+        "SX": 1074,
+        "WL": 307,
+        "SW": 34,
+        "YY": 268,
+        "YW": 23
+      },
+      "verdict": "语英节级题型 0、挂题 0（与清单一致）"
+    },
+    {
+      "id": "IF-13",
+      "name": "静默漏扫 1182",
+      "parsed": [
+        {
+          "src": "gk2026-hb-YY",
+          "miss": 67,
+          "total": 67
+        },
+        {
+          "src": "gk2026-hb-YW",
+          "miss": 22,
+          "total": 22
+        },
+        {
+          "src": "gk2025-hb-YW",
+          "miss": 1,
+          "total": 1
+        },
+        {
+          "src": "guide-SX",
+          "miss": 201,
+          "total": 213
+        },
+        {
+          "src": "guide-WL",
+          "miss": 230,
+          "total": 230
+        },
+        {
+          "src": "guide-HX",
+          "miss": 275,
+          "total": 275
+        },
+        {
+          "src": "guide-YY",
+          "miss": 201,
+          "total": 201
+        },
+        {
+          "src": "textbook-b-SX",
+          "miss": 185,
+          "total": 740
+        }
+      ],
+      "sum": 1182,
+      "matches1182": true,
+      "verdict": "1182 复核一致"
+    },
+    {
+      "id": "IF-11",
+      "name": "运行卡 counts 缺 quarantined",
+      "freezeMentionsQuarantinedInCounts": false,
+      "verdict": "未含 quarantined（与清单一致）"
+    },
+    {
+      "id": "IF-17",
+      "name": "evidenceMode 契约",
+      "nodeCardEvidenceMode": 0,
+      "factoryEvidenceMode": 0,
+      "verdict": "两处均 0 命中（学习 active 32 / 工厂 50 无该字段）"
+    },
+    {
+      "id": "IF-21",
+      "name": "P-210 第二波状态",
+      "updatedAt": "2026-12-29",
+      "lastReceipt": "回执/P-210/20261229-P210-六科样板对账表.md",
+      "nextAction": "六科样板对账已交（六节 links=50 可用19/待修17/待接1/无配套13；九面54有据52/缺口2）；下一棒：WL-3-4 补答案/解析归P-402/P-401，待修归P-301/P-303/P-317/P-314，exam cha",
+      "verdict": "P-210 状态已刷新为六科样板对账 → P-402 侧 Q9 需同步"
+    },
+    {
+      "id": "IF-22",
+      "name": "阶段包 scope",
+      "hasSX44": true,
+      "hasWL34": false,
+      "stagePackIds": [
+        "'SX-4-4'",
+        "'SX-4-4-read'",
+        "'SX-4-4-drill'",
+        "'SX-4-4-min'",
+        "'SX-4-4-review'"
+      ],
+      "hasFourSubjects": [
+        {
+          "s": "YW",
+          "hit": false
+        },
+        {
+          "s": "YY",
+          "hit": false
+        },
+        {
+          "s": "HX",
+          "hit": false
+        },
+        {
+          "s": "SW",
+          "hit": false
+        }
+      ],
+      "verdict": "应用阶段包仅含 SX-4-4，未见 WL-3-4（P-210 所述 SX-4-4/WL-3-4 待核来源）"
+    },
+    {
+      "id": "IF-23",
+      "name": "接口冻结版本",
+      "title": "# 边界与接口冻结 · P-210 六科学习运行项目群（v1.1）",
+      "hasV12": false,
+      "verdict": "仍为 v1.1（未见 v1.2）"
+    }
+  ]
+}

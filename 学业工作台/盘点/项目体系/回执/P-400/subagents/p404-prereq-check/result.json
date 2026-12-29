@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-29",
+  "items": [
+    {
+      "id": "item-9",
+      "name": "风格差异 check-style-diff",
+      "inCheckAll": true,
+      "catalogPurpose": "六基底两两至少 3 项差异",
+      "run": {
+        "exit": 0,
+        "last": "check-style-diff：PASS",
+        "warn": false
+      },
+      "ownerConfirmInP103": false,
+      "verdict": "脚本 PASS 且在门禁；P-100/P-103 书面确认未见 → 降 WARN 前置条件 1 未满足"
+    },
+    {
+      "id": "item-13",
+      "name": "对比度 check-contrast",
+      "scriptExists": true,
+      "inCheckAll": true,
+      "run": {
+        "exit": 0,
+        "last": "check-contrast：12/12 PASS",
+        "warn": false
+      },
+      "catalogPurpose": "日/夜与各基底文字对比度 20 组达标",
+      "readmeSaysWithdrawn": true,
+      "readmeLine": "- 20 组对比度（10 基底 × 昼/夜）目前**没有接入正式门禁**：P0-2 的 `check-contrast.js` 已按用户要求撤回，仅留在 `交接/.../交付-P0-2/撤回/`。重新接入前，注册表与本文色值都只是设计值；不得声称 20/20 已通过。",
+      "verdict": "口径矛盾成立：脚本在、check-all 调用、实跑 12/12 PASS；README 仍写「已撤回/未接入门禁」→ 先裁口径"
+    },
+    {
+      "id": "item-3",
+      "name": "配置同步与缓存哈希",
+      "anchorExists": true,
+      "verdict": "第三轮已收口为「有事故记录（拦截到）」→ 移出降级候选；本轮仅确认锚点文件存在"
+    },
+    {
+      "id": "item-15",
+      "name": "首屏预算 check-budget",
+      "policy": "desktop-advisory",
+      "hasFirstScreen": true,
+      "run": {
+        "exit": 0,
+        "last": "check-budget：PASS",
+        "warn": false
+      },
+      "verdict": "脚本 PASS；性能项为观察/WARN 口径 → 无降级空间"
+    },
+    {
+      "id": "item-17",
+      "name": "载荷 check-payload",
+      "inCheckAll": true,
+      "catalogPurpose": "入口同步脚本体量仅作性能观察（超线 WARN）；结构闸门：入口脚本与受观察文件存在",
+      "run": {
+        "exit": 0,
+        "last": "check-payload：FAIL 0",
+        "warn": true
+      },
+      "verdict": "体积超线已 WARN、exit 0 → 可并入第 15 项（配退候选）"
+    }
+  ],
+  "summary": {
+    "gateCount": 28,
+    "checkAllHasContrast": true,
+    "checkAllHasStyleDiff": true
+  }
+}

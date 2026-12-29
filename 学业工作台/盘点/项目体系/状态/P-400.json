@@ -2,16 +2,16 @@
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-400",
   "status": "进行中",
-  "updatedAt": "2026-12-29",
-  "updatedBy": "法依程式-大项目 第三十六次接力",
-  "nextAction": "第三十六次接力完成（写窗冻结期）：减键候选补丁 candidate-patch-build-reduce-keys.json（7 targets：布局菜单默认不渲染、页面级 1 个 Aa、去逐表/决策表打开、下拉+打开表 2 个、去重复复制/状态按钮），7 锚点各命中 1 次，预演副本 4 文件 node --check 全过；预期 323→≈104。下一棒：写窗解除后按总装排期落 ① 本体表与接口契约（2 JSON + validate-ontology.mjs 并入 check-connect）② 人的系统入口补丁 ③ 减键候选补丁 ④ 计划/心理收录（先过 validate-plan-psych 与内容契约 + 总装受理）；12-30 起新卡按五步三刀 5 行声明写。",
+  "updatedAt": "2026-12-30",
+  "updatedBy": "法依程式-大项目 第三十七次接力",
+  "nextAction": "第三十七次接力完成（写窗冻结期）：人的系统周报脚本 human-weekly.mjs（只读聚合：状态均值+每日情绪/变化恢复/计划到期/方法效果/进度分钟与证据/情境支持；JSON+Markdown；3 用例实跑，默认本地日期 2026-12-30）；首张 20261230 新卡过闸（newCards 1 / pass 1 / fail 0）。下一棒：写窗解除后按总装排期落 ① 本体表与接口契约 ② 人的系统入口补丁 ③ 减键候选补丁 ④ 计划/心理收录（过 validate-plan-psych 与内容契约 + 总装受理）；周报接入学情·周报英雄位；12-30 起新卡继续按五步三刀 5 行声明写。",
   "blockedBy": [],
   "focus": [
     "P-402",
     "P-403",
     "P-405"
   ],
-  "lastReceipt": "回执/P-400/20261229-第三十六次接力-减键候选补丁与语法预演.md",
+  "lastReceipt": "回执/P-400/20261230-第三十七次接力-人的系统周报脚本.md",
   "workItems": [
     {
       "id": "P-400-E01",

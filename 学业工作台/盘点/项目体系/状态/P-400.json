@@ -3,15 +3,15 @@
   "projectId": "P-400",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "法依程式-大项目 第二十七次接力",
-  "nextAction": "第二十七次接力完成：系统工程闸门 v0.2（--since 2026-12-30，新卡缺行 exit 1、旧卡 legacy 只告警；实跑 total 33/新卡 0/fail 0/legacy 33 缺 32）；录入器 v0.2 浏览器实测 8 用例通过（u-main/u-test 键空间隔离成立，测后清空）；P-404 提案《系统工程闸门入 check-all 第 29 项、配退第 17 项载荷》。下一棒：主线受理 P-404 提案（闸门入 check-all + 配退）；本体表与接口契约落产品；录入器产品落位与数据落盘位置定稿；12-30 起新卡按五步三刀声明写。",
+  "updatedBy": "法依程式-大项目 第二十八次接力",
+  "nextAction": "第二十八次接力完成：人的系统落位与录入器接入方案（数据根建议 数据收集/人的系统/、users.json + <userId>/records.jsonl、隐私硬规则、迁移与产品入口）、落盘存储 human-store.mjs（10 用例实测：隔离/去重/拒非法 userId 与记录）、闸门 Skill 草案 sz-governance-se-gate（回执/P-400/skills/）、提案《人的系统落位与录入器接入》。下一棒：总装/主线拍板数据根与录入器入口；主线受理 P-404 闸门提案与 P-400 落位提案；Skill 草案验收后合入 .skills 并跑 skill-packager --validate；12-30 起新卡按五步三刀声明写。",
   "blockedBy": [],
   "focus": [
     "P-402",
     "P-403",
     "P-405"
   ],
-  "lastReceipt": "回执/P-400/20261229-第二十七次接力-系统工程闸门v0.2与录入器实测.md",
+  "lastReceipt": "回执/P-400/20261229-第二十八次接力-人的系统落位方案与闸门Skill.md",
   "workItems": [
     {
       "id": "P-400-E01",

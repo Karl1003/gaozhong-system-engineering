@@ -2,12 +2,12 @@
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-304",
   "status": "进行中",
-  "updatedAt": "2026-12-28",
-  "updatedBy": "巧传成范大窗（子智能体首棒，父级复核通过）",
-  "nextAction": "首棒已交并通过父级复核：回执/P-304/20261228-第一棒-工具回执-回执.md（回执事件 schema v1：event/sectionId/targetId/targetType/params/action/at；action 三态口径；最近使用键+≤8；返回 #lesson/<unitId>；点击≠掌握；P-302↔P-304 对齐表）。下一棒：① 定 timestamp/at 命名统一；② 定「完成」回调点；③ 待 R-01/R-02/R-07 接通后复核返回链。",
+  "updatedAt": "2026-12-29",
+  "updatedBy": "巧传成范大窗（P-304 第二棒：事件 schema v1.1 裁定落地）",
+  "nextAction": "第二棒已交：事件 schema v1.1（时间统一 at、reasonCode 必填与 P-302 同表、完成=LabNotebook.save 成功事件且不写掌握）。下一棒：P-301/主线在跳转层落 openTool(id,{view?,hash?,from?}) + 本地记录按 v1.1 写事件；运行态待浏览器。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": "回执/P-304/20261228-第一棒-工具回执-回执.md",
+  "lastReceipt": "回执/P-304/20261229-第二棒-事件schema-v1.1.md",
   "workItems": [
     {
       "id": "P-304-E01",

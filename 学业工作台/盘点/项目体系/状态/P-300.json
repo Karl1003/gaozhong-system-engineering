@@ -3,15 +3,15 @@
   "projectId": "P-300",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "巧传成范-大项目 第十一次接力（总装持续接力令：四首棒 + 待核 4 项核销 + P-316 + 现状盘点）",
-  "nextAction": "第十一次接力完成（总装持续接力令）：四首棒已发（P-313/314/315/317 调度+回执+子智能体，状态进行中）；待核 4 项销 3 留 1（103 卡权威文件=experiments-data.js、模型数 化11/生9、P-317 46卡/26入口；全真 hash 运行态留待浏览器）；P-316 第二棒 dist 缺口方案 A 补丁 10 行+断言脚本交总装合入；P-301/302/303/304 现状盘点 + P-304 裁定(at/reasonCode/完成回调点)。下一棒：① 总装合入 candidate-patch-plugin-pages.json；② 主线登记 lab-math + R-01/02/07 + R-04；③ 浏览器运行态（全真 hash/各科深链/外链巡检）；④ hashRoutes 全量键合并一单；⑤ 模块化样板交主线合入。",
+  "updatedBy": "巧传成范-大项目 第十二次接力（勘误 + hashRoutes 登记补丁 + P-304 第二棒）",
+  "nextAction": "第十二次接力完成：① 勘误（分步演示 hashRoutes 缺的是 8 个 href hash，不是 39 张 HX 卡）；② hashRoutes 覆盖率实测 + 候选补丁 candidate-patch-hashroutes-coverage.json（4 页 117 条 add）；③ P-304 第二棒 schema v1.1；④ 合入状态核查：总装/主线尚未合入任何候选补丁。下一棒：① 总装合入三份候选补丁（dist 10 行 / hashRoutes 117 条 / R-04）；② 主线登记 lab-math；③ 浏览器运行态回归；④ P-311 第二棒（重复实现逐行比对 + LabProblem/LabConst.get 门面草案，可只读推进）。",
   "blockedBy": [],
   "focus": [
     "P-310",
     "P-301",
     "P-302"
   ],
-  "lastReceipt": "回执/P-300/20261229-第十一次接力-四首棒与待核核销.md",
+  "lastReceipt": "回执/P-300/20261229-第十二次接力-勘误与登记补丁.md",
   "workItems": [
     {
       "id": "P-300-E01",

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>P-209 应试板块 · 六科作战台（考法 825 直击本质 v4.0）</title>
-<meta name="p209-version" content="p209-exam-fusion/v4.0">
+<title>P-209 应试板块 · 六科作战台（考法 825 直击本质 v4.1）</title>
+<meta name="p209-version" content="p209-exam-fusion/v4.1">
 <style>/* exam-method.css · P-206 E04 考法六字段分块渲染样式（独立样式，草案）
  * 令牌来源：应用/styles/bases.css（共享令牌 :where([data-base]) 第 16–27 行；ledger 昼 第 103–105 行：
  *   --bg:#f5f2e9 --panel:#fffdf7 --tx:#22303a --tx2:#5b6a72 --tx3:#657075 --line:#cfc9ba --acc:#2f5d62 --on:#ffffff）
@@ -641,6 +641,15 @@ body.p2-modal-open{overflow:hidden}
 .p2-gapinfo b{font-size:12.5px}
 .p2-gapinfo em{font-style:normal;color:#ffc9a3;font-size:11.5px}
 .p2-gapopen{appearance:none;border:1px solid #2c7a86;background:#164e5e;color:#e9fbff;border-radius:999px;padding:4px 10px;font:inherit;font-size:11.5px;cursor:pointer;white-space:nowrap}
+.p2-drillbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:4px 14px 10px;border-bottom:1px solid #1a3050}
+.p2-drillbtn{appearance:none;border:1px solid #2c7a86;background:#0d2a36;color:#dff8ff;border-radius:999px;padding:5px 12px;font:inherit;font-size:11.5px;cursor:pointer}
+.p2-drillbtn:disabled{opacity:.4;cursor:not-allowed}
+.p2-drillbtn.is-on{background:#1d6a7a;border-color:#5ad1e6;color:#fff}
+.p2-drillinfo{font-size:11.5px;color:#8fb0d6}
+.p2-gaptop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-left:auto}
+.p2-gaptoplab{font-size:10.5px;color:#6f87ad}
+.p2-gaptop button{appearance:none;border:1px solid #8a5a2a;background:#2b1d0e;color:#ffe0b0;border-radius:999px;padding:3px 9px;font:inherit;font-size:10.5px;cursor:pointer}
+.p2-gaptop button.is-on{background:#8a4b16;border-color:#ffc06b;color:#fff}
 .p2-markrow button:disabled{opacity:.45;cursor:not-allowed}
 .p2-quizcard .p2-btn--primary{appearance:none;border:1px solid #2c7a86;background:#164e5e;color:#e9fbff;border-radius:999px;padding:6px 14px;font:inherit;font-size:12.5px;cursor:pointer}
 .p2-markrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:12px;color:#93a6c8}
@@ -654,9 +663,9 @@ body.p2-modal-open{overflow:hidden}
 <div class="p2-top"><div class="p2-wrap">
   <header class="p2-head">
     <div>
-      <p class="p2-eyebrow">P-209 应试板块 · 第十八棒「错因沉淀」v4.0 · 离线单文件</p>
+      <p class="p2-eyebrow">P-209 应试板块 · 第十九棒「错因训练」v4.1 · 离线单文件</p>
       <h1 class="p2-title">应试 · 六科作战台 <span style="font-size:15px;font-weight:500;color:#5ad1e6;vertical-align:middle">考法 825 · 条条讲透 · 开口能讲</span></h1>
-      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「直击本质 v4.0」：原卡本义 825 条（逐字取 original.value 完整边界原句，含分号并列的多重边界整句）→ 名师本质句 825 条（全库 825/825 全覆盖；七科整科覆盖：语文 46/46、数学 76/76、英语 68/68、物理 363/363（必掌握 255/255）、化学 15/15、生物 251/251（必掌握 169/169）、未分科 6/6；编者据原卡提炼）→ 质量体检 825/825（去重 825、引号括号全配平、占位 0、33–129 字、中位 62 字、均值 64.9 字）→ 质量审校 84 条逐条通过（超 100 字长句 19 + 措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20：物理数值/公式 10 + 生物定义/过程 10 + 第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10；0 缺陷）→ 按层级学：必掌握 572 / 掌握 149 / 了解 104 可一键筛选，每张卡写明「层级怎么用」→ 知识坐标 825（在哪儿 / 承上 / 启下 / 边界 / 层级）→ 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问 → 口述稿 825 条六段（收束段按层级讲清「这一条要学到什么程度」）/ 我先讲自测（按层级给 3 条达标线 + 3 条勾选 rubric，三条全勾才能点「我讲清楚了」；分层进度按 572/149/104 计数；「还卡住」把卡点细到具体 rubric 条目，写入本机「我的自测卡点」列表可一键重讲）；23 条字段编校 + 2 条引号修 + 4 条截断名修；不编题、不补写、不冒充应用已合入</p>
+      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「直击本质 v4.1」：原卡本义 825 条（逐字取 original.value 完整边界原句，含分号并列的多重边界整句）→ 名师本质句 825 条（全库 825/825 全覆盖；七科整科覆盖：语文 46/46、数学 76/76、英语 68/68、物理 363/363（必掌握 255/255）、化学 15/15、生物 251/251（必掌握 169/169）、未分科 6/6；编者据原卡提炼）→ 质量体检 825/825（去重 825、引号括号全配平、占位 0、33–129 字、中位 62 字、均值 64.9 字）→ 质量审校 104 条逐条通过（超 100 字长句 19 + 措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20：物理数值/公式 10 + 生物定义/过程 10 + 第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10 + 第四批扩面 20：物理电磁学公式/概念 10 + 数学公式/定理/定义 10；0 缺陷）→ 按层级学：必掌握 572 / 掌握 149 / 了解 104 可一键筛选，每张卡写明「层级怎么用」→ 知识坐标 825（在哪儿 / 承上 / 启下 / 边界 / 层级）→ 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问 → 口述稿 825 条六段（收束段按层级讲清「这一条要学到什么程度」）/ 我先讲自测（按层级给 3 条达标线 + 3 条勾选 rubric，三条全勾才能点「我讲清楚了」；分层进度按 572/149/104 计数；「还卡住」把卡点细到具体 rubric 条目，写入本机「我的自测卡点」错因训练台：按 Top 卡点筛选、只练卡点、卡点连讲，重讲时显示上次卡在哪几条）；23 条字段编校 + 2 条引号修 + 4 条截断名修；不编题、不补写、不冒充应用已合入</p>
     </div>
     <div class="p2-src">阶段包 <code>回执/P-208/stage-pack.example.v0.json</code><br>今日计划 <code>回执/P-201/todayPlan.example.json</code><br>考法方法 <code>content/knowledge/exam-structured/</code></div>
   </header>
@@ -772,17 +781,17 @@ body.p2-modal-open{overflow:hidden}
 </section>
   </section>
   <section class="p2-section" id="p2-sec-methods">
-    <div class="p2-sec-head"><div><h2>考法方法库 · 825 条 · 老师开讲</h2><p>三条路任选：① 在下方「老师即刻开讲」输入任意知识点；② 展开任一行看讲透卡＋口述稿；③ 点「开讲」后切「我先讲」抽认自测。每行下方仍保留 P-206 E04 六字段原卡依据。</p></div><span class="p2-tag">825/825 全库覆盖 · 质量体检 825/825 · 审校 84 条 0 缺陷 · 按层级：必掌握 572 / 掌握 149 / 了解 104 · 自测分层可存</span></div>
+    <div class="p2-sec-head"><div><h2>考法方法库 · 825 条 · 老师开讲</h2><p>三条路任选：① 在下方「老师即刻开讲」输入任意知识点；② 展开任一行看讲透卡＋口述稿；③ 点「开讲」后切「我先讲」抽认自测。每行下方仍保留 P-206 E04 六字段原卡依据。</p></div><span class="p2-tag">825/825 全库覆盖 · 质量体检 825/825 · 审校 104 条 0 缺陷 · 按层级：必掌握 572 / 掌握 149 / 了解 104 · 错因训练可存</span></div>
     <div class="p2-coverbar" id="p2-coverbar" data-cover-total="825" data-cover-authored="825" data-must-total="572" data-must-authored="572">
       <div class="p2-coverbar-head"><b>名师本质句覆盖</b><span><strong>825</strong> / 825 条（100.0%）· 必掌握层 <strong>572 / 572</strong> 全覆盖 · 七科整科覆盖 · 全库无缺口</span></div>
       <div class="p2-coverbar-track"><i style="width:100.0%"></i></div>
       <div class="p2-coverchips"><span class="p2-coverchip is-full">语文 46/46 全覆盖</span><span class="p2-coverchip is-full">数学 76/76 全覆盖</span><span class="p2-coverchip is-full">英语 68/68 全覆盖</span><span class="p2-coverchip is-full">物理 363/363 全覆盖</span><span class="p2-coverchip is-full">化学 15/15 全覆盖</span><span class="p2-coverchip is-full">生物 251/251 全覆盖</span><span class="p2-coverchip is-full">未分科 6/6 全覆盖</span></div>
-      <div class="p2-coverbar-qual" id="p2-qualbar" data-qual-total="825" data-qual-unique="825" data-qual-placeholder="0" data-qual-unbalanced="0"><b>名师句质量体检</b><span>全检 <strong>825</strong> / 825 · 去重 <strong>825</strong> / 825 · 引号括号配平 <strong>825</strong> / 825 · 占位 <strong>0</strong> · 33–129 字（中位 62，均值 64.9）</span><span class="p2-qual-review">人工审校 <strong>84</strong> 条 · 缺陷 <strong>0</strong></span></div>
+      <div class="p2-coverbar-qual" id="p2-qualbar" data-qual-total="825" data-qual-unique="825" data-qual-placeholder="0" data-qual-unbalanced="0"><b>名师句质量体检</b><span>全检 <strong>825</strong> / 825 · 去重 <strong>825</strong> / 825 · 引号括号配平 <strong>825</strong> / 825 · 占位 <strong>0</strong> · 33–129 字（中位 62，均值 64.9）</span><span class="p2-qual-review">人工审校 <strong>104</strong> 条 · 缺陷 <strong>0</strong></span></div>
     </div>
-    <details class="p2-audit" id="p2-audit" data-audit-total="825" data-audit-priority="34" data-audit-long="19" data-audit-variant="15" data-audit-spot="10" data-audit-batch2="20" data-audit-batch3="20" data-audit-fact="84" data-audit-defects="0">
-<summary><b>质量审校清单 v4.0</b><span>结构全检 <strong>825</strong> / 825 · 人工事实审校 <strong>84</strong> 条（优先 34：长句 19 + 措辞变体 15；抽查 10；扩面 20；第三批 20）· 发现缺陷 <strong>0</strong> · 展开看逐条审校</span></summary>
+    <details class="p2-audit" id="p2-audit" data-audit-total="825" data-audit-priority="34" data-audit-long="19" data-audit-variant="15" data-audit-spot="10" data-audit-batch2="20" data-audit-batch3="20" data-audit-batch4="20" data-audit-fact="104" data-audit-defects="0">
+<summary><b>质量审校清单 v4.1</b><span>结构全检 <strong>825</strong> / 825 · 人工事实审校 <strong>104</strong> 条（优先 34：长句 19 + 措辞变体 15；抽查 10；扩面 20；第三批 20；第四批 20）· 发现缺陷 <strong>0</strong> · 展开看逐条审校</span></summary>
 <div class="p2-audit-body">
-<p class="p2-audit-scope">审校口径：全库 825 条：结构全检 825/825；人工事实审校 84 条（优先 34：&gt;100 字长句 19 + v3.6 新增 162 条中措辞变体 15；数值/定义抽查 10；第二批扩面 20：物理数值/公式 10 + 生物定义/过程 10；第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10）= 84 条；其余 741 条仅结构全检，未逐条专家复审。 每条附审校结论与「看卡」按钮，点「看卡」会自动切到全部并打开对应考法卡。结构全检 = 去重 / 引号括号配平 / 占位 / 句末标点 / 长度五项；人工事实审校 = 逐条对照原卡 value / gaokao 与学科定义核数值、规则、边界。</p>
+<p class="p2-audit-scope">审校口径：全库 825 条：结构全检 825/825；人工事实审校 104 条（优先 34：&gt;100 字长句 19 + v3.6 新增 162 条中措辞变体 15；数值/定义抽查 10；第二批扩面 20：物理数值/公式 10 + 生物定义/过程 10；第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10；第四批扩面 20：物理电磁学公式/概念 10 + 数学公式/定理/定义 10）= 104 条；其余 721 条仅结构全检，未逐条专家复审。 每条附审校结论与「看卡」按钮，点「看卡」会自动切到全部并打开对应考法卡。结构全检 = 去重 / 引号括号配平 / 占位 / 句末标点 / 长度五项；人工事实审校 = 逐条对照原卡 value / gaokao 与学科定义核数值、规则、边界。</p>
 <section class="p2-audit-sec"><h4>一、超 100 字长句 · 19 条<small>优先看是否因要点太多而失焦；本次 19 条全部通过</small></h4><ol class="p2-audit-list"><li class="p2-audit-item" data-audit-item="1" data-audit-kind="long" data-audit-id="P206-EXAM-0817">
 <div class="p2-audit-row"><code>P206-EXAM-0817</code><b>高频搭配</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">129 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0817">看卡</button></div>
 <p class="p2-audit-core">高频搭配按词块记（be responsible for/make a difference/take…into account）：记准介词与宾语类型，完形按搭配对象排除，写作整块使用而不要逐词直译；介词记错或中式搭配（learn knowledge）会失分。</p>
@@ -1124,6 +1133,87 @@ body.p2-modal-open{overflow:hidden}
 <p class="p2-audit-core">一词多义解决“认识这个词但义项选错”：按词性筛掉不成立的义项，把剩余义项逐一代入原句看搭配与逻辑，再与选项比对；只按最熟义项直译、忽略搭配对象，都会错。</p>
 <p class="p2-audit-note">审校：一词多义按词性筛义项、逐一代入看搭配与逻辑再比对选项；方法正确。</p>
 </li></ol></section>
+<section class="p2-audit-sec"><h4>六、第四批扩面 · 20 条<small>从 structural-only 扩面：物理电磁学公式/概念 10 + 数学公式/定理/定义 10，逐条核公式、条件与适用边界</small></h4><ol class="p2-audit-list"><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch4" data-audit-id="P206-EXAM-0272">
+<div class="p2-audit-row"><code>P206-EXAM-0272</code><b>空集</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">63 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0272">看卡</button></div>
+<p class="p2-audit-core">空集 ∅ 不含任何元素，是任何集合的子集；含参集合讨论子集关系时，必须先把 A=∅ 单列一种情形，∅ 与 {0} 不是一回事。</p>
+<p class="p2-audit-note">审校：空集 ∅ 不含任何元素、是任何集合的子集；含参子集讨论须先单列 A=∅；∅ 与 {0} 不同；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch4" data-audit-id="P206-EXAM-0284">
+<div class="p2-audit-row"><code>P206-EXAM-0284</code><b>偶函数</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">62 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0284">看卡</button></div>
+<p class="p2-audit-core">偶函数是定义域关于原点对称且 f(−x)=f(x) 的函数，图象关于 y 轴对称；判断先查定义域，再代 −x，两步缺一不可。</p>
+<p class="p2-audit-note">审校：偶函数定义域关于原点对称且 f(−x)=f(x)，图象关于 y 轴对称；判断先查定义域再代 −x；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch4" data-audit-id="P206-EXAM-0287">
+<div class="p2-audit-row"><code>P206-EXAM-0287</code><b>函数零点存在定理</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">80 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0287">看卡</button></div>
+<p class="p2-audit-core">零点存在定理：f(x)在[a,b]上连续且f(a)f(b)&lt;0，则(a,b)内至少有一个零点；它只保证存在，不保证唯一，也不能反推f(a)f(b)&gt;0时无零点。</p>
+<p class="p2-audit-note">审校：零点存在定理：f(x) 在 [a,b] 上连续且 f(a)f(b)&lt;0，则 (a,b) 内至少有一个零点；只保证存在不保证唯一；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch4" data-audit-id="P206-EXAM-0293">
+<div class="p2-audit-row"><code>P206-EXAM-0293</code><b>奇函数</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">70 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0293">看卡</button></div>
+<p class="p2-audit-core">奇函数是定义域关于原点对称且 f(−x)=−f(x) 的函数，图象关于原点对称；只有 0 在定义域内时才有 f(0)=0，先查定义域再验证。</p>
+<p class="p2-audit-note">审校：奇函数定义域关于原点对称且 f(−x)=−f(x)，图象关于原点对称；仅当 0 在定义域内时 f(0)=0；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch4" data-audit-id="P206-EXAM-0315">
+<div class="p2-audit-row"><code>P206-EXAM-0315</code><b>换底公式</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">60 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0315">看卡</button></div>
+<p class="p2-audit-core">换底公式 log_a b=log_c b/log_c a 只改底数、不改真数；比较不同底对数大小，先换成同一底再比真数。</p>
+<p class="p2-audit-note">审校：换底公式 log_a b=log_c b/log_c a 只改底数、不改真数；比较不同底对数先换同底；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch4" data-audit-id="P206-EXAM-0323">
+<div class="p2-audit-row"><code>P206-EXAM-0323</code><b>同角三角函数的基本关系式</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">68 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0323">看卡</button></div>
+<p class="p2-audit-core">同角三角函数基本关系式是 sin²α+cos²α=1 与 tanα=sinα/cosα；已知一个函数值求另一个，开方时必须由象限定符号。</p>
+<p class="p2-audit-note">审校：同角三角函数基本关系 sin²α+cos²α=1 与 tanα=sinα/cosα；已知一值求另一值开方须按象限定符号；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch4" data-audit-id="P206-EXAM-0324">
+<div class="p2-audit-row"><code>P206-EXAM-0324</code><b>弧度制</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">58 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0324">看卡</button></div>
+<p class="p2-audit-core">弧度制用弧长与半径之比量角，π rad=180°；弧长 l=|α|r、扇形面积 S=½lr 里的 α 必须用弧度数。</p>
+<p class="p2-audit-note">审校：弧度制用弧长与半径之比量角，π rad=180°；l=|α|r、S=½lr 中 α 必须用弧度数；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch4" data-audit-id="P206-EXAM-0333">
+<div class="p2-audit-row"><code>P206-EXAM-0333</code><b>诱导公式</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">56 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0333">看卡</button></div>
+<p class="p2-audit-core">诱导公式把任意角的三角函数化到锐角，口诀“奇变偶不变，符号看象限”；α 视为锐角判符号，k 的奇偶决定是否换名。</p>
+<p class="p2-audit-note">审校：诱导公式把任意角三角函数化到锐角，口诀「奇变偶不变，符号看象限」；k 奇偶决定是否换名、α 视为锐角判符号；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch4" data-audit-id="P206-EXAM-0335">
+<div class="p2-audit-row"><code>P206-EXAM-0335</code><b>倍角公式</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">76 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0335">看卡</button></div>
+<p class="p2-audit-core">倍角公式把 α 的函数值与 2α 联系起来：sin2α=2sinαcosα、cos2α=cos²α−sin²α；解题常通过平方、升幂降幂凑出二倍角结构。</p>
+<p class="p2-audit-note">审校：倍角公式 sin2α=2sinαcosα、cos2α=cos²α−sin²α，由和角公式令 β=α 推出；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch4" data-audit-id="P206-EXAM-0341">
+<div class="p2-audit-row"><code>P206-EXAM-0341</code><b>绝对值不等式</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">61 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0341">看卡</button></div>
+<p class="p2-audit-core">绝对值不等式用几何意义解：|x−a|&lt;b 表示到 a 的距离小于 b；b≤0 时必须先判断是空集还是全体，不能机械套公式。</p>
+<p class="p2-audit-note">审校：绝对值不等式用几何意义解：|x−a|&lt;b 表示到 a 的距离小于 b；b≤0 时先判空集或全集，不机械套公式；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch4" data-audit-id="P206-EXAM-0543">
+<div class="p2-audit-row"><code>P206-EXAM-0543</code><b>库仑定律</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">70 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0543">看卡</button></div>
+<p class="p2-audit-core">库仑定律 F=kq₁q₂/r² 描述真空中静止点电荷间作用，可吸可斥；万有引力只有吸引、与介质无关。距离近到不能视为点电荷时库仑定律不适用。</p>
+<p class="p2-audit-note">审校：库仑定律 F=kq₁q₂/r² 适用真空中静止点电荷，可吸可斥；与万有引力形式相似但介质影响与方向性质不同；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch4" data-audit-id="P206-EXAM-0554">
+<div class="p2-audit-row"><code>P206-EXAM-0554</code><b>点电荷</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">58 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0554">看卡</button></div>
+<p class="p2-audit-core">点电荷是忽略形状大小的带电体模型，电量可多可少；元电荷是最小电荷量 e，是电荷量的单位。点电荷是模型，元电荷是量值。</p>
+<p class="p2-audit-note">审校：点电荷是忽略形状大小的带电体模型、电量可多可少；元电荷是最小电荷量 e、是电荷量单位；模型与量值区分正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch4" data-audit-id="P206-EXAM-0560">
+<div class="p2-audit-row"><code>P206-EXAM-0560</code><b>电动势</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">68 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0560">看卡</button></div>
+<p class="p2-audit-core">电动势 E 由电源本身（非静电力做功本领）决定，与外电路无关；路端电压 U=E−Ir 随外电阻减小而减小，断路时路端电压近似等于电动势。</p>
+<p class="p2-audit-note">审校：电动势 E 由电源非静电力做功本领决定、与外电路无关；路端电压 U=E−Ir，断路时近似等于 E；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch4" data-audit-id="P206-EXAM-0561">
+<div class="p2-audit-row"><code>P206-EXAM-0561</code><b>电势差</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">70 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0561">看卡</button></div>
+<p class="p2-audit-core">电势差 U_AB=φ_A−φ_B 是两点电势之差，与零势点选取无关；电势 φ 是某点相对零势点的数值，随零势点改变。电场力做功由电势差决定。</p>
+<p class="p2-audit-note">审校：电势差 U_AB=φ_A−φ_B 与零势点无关；电势 φ 随零势点改变；电场力做功由电势差决定；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch4" data-audit-id="P206-EXAM-0563">
+<div class="p2-audit-row"><code>P206-EXAM-0563</code><b>电场强度</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">71 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0563">看卡</button></div>
+<p class="p2-audit-core">电场强度 E 是矢量，描述电场的力的性质；电势 φ 是标量，描述电场的能的性质。E=0 处 φ 不一定为 0，φ=0 处 E 也不一定为 0。</p>
+<p class="p2-audit-note">审校：电场强度 E 是矢量、描述力的性质；电势 φ 是标量、描述能的性质；E=0 处 φ 不一定为 0，φ=0 处 E 也不一定为 0；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch4" data-audit-id="P206-EXAM-0565">
+<div class="p2-audit-row"><code>P206-EXAM-0565</code><b>电容器的电容</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">65 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0565">看卡</button></div>
+<p class="p2-audit-core">电容 C=Q/U 是电容器本身的属性，由正对面积、板间距和电介质决定，与所带电荷量无关；相对介电常数 ε_r 是材料属性，无量纲。</p>
+<p class="p2-audit-note">审校：电容 C=Q/U 是电容器本身属性，由正对面积、板间距、电介质决定，与所带电荷量无关；相对介电常数 ε_r 无量纲；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch4" data-audit-id="P206-EXAM-0583">
+<div class="p2-audit-row"><code>P206-EXAM-0583</code><b>闭合电路的欧姆定律</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">70 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0583">看卡</button></div>
+<p class="p2-audit-core">闭合电路欧姆定律 I=E/(R+r)，E 为电动势、r 为内阻；部分电路欧姆定律 I=U/R 只适用于一段纯电阻导体。含电源回路必须用前者。</p>
+<p class="p2-audit-note">审校：闭合电路欧姆定律 I=E/(R+r)，含电动势 E 与内阻 r；部分电路 I=U/R 只适用于一段纯电阻；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch4" data-audit-id="P206-EXAM-0601">
+<div class="p2-audit-row"><code>P206-EXAM-0601</code><b>安培力</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">73 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0601">看卡</button></div>
+<p class="p2-audit-core">安培力是磁场对整段通电导线的作用力 F=BIL sinθ，方向用左手定则，L 是有效长度；洛伦兹力是磁场对单个运动电荷的力 f=qvB，永不做功。</p>
+<p class="p2-audit-note">审校：安培力 F=BIL sinθ，L 为有效长度，方向左手定则；洛伦兹力 f=qvB 作用于单个运动电荷且永不做功；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch4" data-audit-id="P206-EXAM-0611">
+<div class="p2-audit-row"><code>P206-EXAM-0611</code><b>法拉第电磁感应定律</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">64 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0611">看卡</button></div>
+<p class="p2-audit-core">法拉第电磁感应定律 E=nΔΦ/Δt 给出感应电动势的大小；楞次定律判断感应电流方向（阻碍磁通量变化）。一个管大小，一个管方向。</p>
+<p class="p2-audit-note">审校：法拉第电磁感应定律 E=nΔΦ/Δt 给感应电动势大小；楞次定律判感应电流方向（阻碍磁通量变化）；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch4" data-audit-id="P206-EXAM-0613">
+<div class="p2-audit-row"><code>P206-EXAM-0613</code><b>洛伦兹力</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">70 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0613">看卡</button></div>
+<p class="p2-audit-core">洛伦兹力是磁场对运动电荷的力 f=qvB（v⊥B 时），方向用左手定则（负电荷反），始终垂直于速度、只改变方向不做功；安培力是它的宏观表现。</p>
+<p class="p2-audit-note">审校：洛伦兹力 f=qvB（v⊥B），方向左手定则（负电荷反向），始终垂直速度不做功；安培力是其宏观表现；正确。</p>
+</li></ol></section>
 </div>
 </details>
     <div class="p2-talkbar" id="p2-talkbar">
@@ -1133,6 +1223,7 @@ body.p2-modal-open{overflow:hidden}
     </div>
     <details class="p2-selfcheck" id="p2-selfcheck">
       <summary><b>我的自测卡点</b><span id="p2-gapstat" class="p2-gapstat">暂无卡点记录</span></summary>
+      <div class="p2-drillbar"><button type="button" class="p2-drillbtn" id="p2-drill-start" aria-pressed="false">只练卡点 0 条</button><button type="button" class="p2-drillbtn" id="p2-drill-chain">卡点连讲</button><span class="p2-drillinfo" id="p2-drillinfo">卡点训练：先标记「还卡住」</span><span class="p2-gaptop" id="p2-gaptop"></span></div>
       <div class="p2-gaplist" id="p2-gaplist"><p class="p2-gapempty">先讲一条并标记「还卡住」，这里会记下卡在第几条 rubric，并可从卡点直接重讲。</p></div>
     </details>
     <div class="p2-methods">
@@ -15169,7 +15260,7 @@ body.p2-modal-open{overflow:hidden}
   </section>
   <footer class="p2-foot">
     <div>数据来源：<code>回执/P-209/六科九面样板数据-v0.1.json</code>（六科 54 面，有据 52 / 缺口 2）· <code>回执/P-208/stage-pack.example.v0.json</code> · <code>回执/P-201/todayPlan.example.json</code> · <code>content/knowledge/exam-structured/</code>（825 条，P-206 正式首棒）。</div>
-    <div>边界：本页是 P-209 第十八棒「错因沉淀」v4.0 离线样板（原卡本义 825 条逐字取原卡 original.value 完整边界原句（540 条含分号的多重边界已整句还原，原 v3.3 截到分号前）；名师本质句 825 条为编者据原卡定位提炼，不冒充原文，全库 825/825 全覆盖（其中必掌握层 572/572 全覆盖），质量体检 825/825 全检：去重 825、引号括号全配平、无占位、长度 33–129 字（中位 62 字）；人工事实审校 84 条（超 100 字长句 19 + v3.6 新增措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20 + 第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10）逐条通过、0 缺陷，其余 741 条为结构全检、未逐条专家复审；按层级学：必掌握 572 / 掌握 149 / 了解 104，可一键筛选，原卡层级为 必掌握/掌握/了解 三档；口述稿 825 条收束段按层级补「学到什么程度」，自测弹层按层级生成 3 条达标线 + 3 条 rubric，三条全勾才可标记已讲出，并带分层进度；标记「还卡住」会记录未勾的 rubric 条目，显示在「我的自测卡点」并可从卡点直接重讲；知识坐标 825 条逐字取原卡 original.value；21 条误切/丢项 + 2 条引号不配 + 4 条截断名在展示层编校修并逐项核源（共 29 条记录，其中 4 条截断名另计），P-206/P-402 源文件未改待回填），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录与卡点只存本机浏览器，不上传。</div>
+    <div>边界：本页是 P-209 第十九棒「错因训练」v4.1 离线样板（原卡本义 825 条逐字取原卡 original.value 完整边界原句（540 条含分号的多重边界已整句还原，原 v3.3 截到分号前）；名师本质句 825 条为编者据原卡定位提炼，不冒充原文，全库 825/825 全覆盖（其中必掌握层 572/572 全覆盖），质量体检 825/825 全检：去重 825、引号括号全配平、无占位、长度 33–129 字（中位 62 字）；人工事实审校 104 条（超 100 字长句 19 + v3.6 新增措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20 + 第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10 + 第四批扩面 20：物理电磁学公式/概念 10 + 数学公式/定理/定义 10）逐条通过、0 缺陷，其余 721 条为结构全检、未逐条专家复审；按层级学：必掌握 572 / 掌握 149 / 了解 104，可一键筛选，原卡层级为 必掌握/掌握/了解 三档；口述稿 825 条收束段按层级补「学到什么程度」，自测弹层按层级生成 3 条达标线 + 3 条 rubric，三条全勾才可标记已讲出，并带分层进度；标记「还卡住」会记录未勾的 rubric 条目，显示在「我的自测卡点」错因训练台，支持按 Top 卡点筛选、只练卡点、卡点连讲，重讲时显示上次卡在哪几条；知识坐标 825 条逐字取原卡 original.value；21 条误切/丢项 + 2 条引号不配 + 4 条截断名在展示层编校修并逐项核源（共 29 条记录，其中 4 条截断名另计），P-206/P-402 源文件未改待回填），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录与卡点只存本机浏览器，不上传。</div>
   </footer>
 </main>
 <div class="p2-modal" id="p2-modal" hidden>
@@ -15252,6 +15343,9 @@ body.p2-modal-open{overflow:hidden}
   var curLv='全部';
   var talkPool=[];
   var missingRows=rows.filter(function(r){return r.getAttribute('data-has-missing')==='1';}).length;
+  var drillOn=false, drillChain=false, gapFilter=null;
+  var emptyDefault='没有匹配的记录，换个关键词或取消筛选。';
+  function stuckCount(){var n=0; rows.forEach(function(r){if(marks[r.id]==='stuck') n++;}); return n;}
   function applyMethods(){
     var q=(search.value||'').trim().toLowerCase();
     var om=onlyMiss.checked; var shown=0;
@@ -15260,9 +15354,11 @@ body.p2-modal-open{overflow:hidden}
       var okQ=!q||r.getAttribute('data-search').indexOf(q)!==-1;
       var okM=!om||r.getAttribute('data-has-missing')==='1';
       var okL=curLv==='全部'||r.getAttribute('data-level')===curLv;
-      var ok=okS&&okQ&&okM&&okL; r.hidden=!ok; if(ok) shown++;
+      var okD=!drillOn||marks[r.id]==='stuck';
+      var ok=okS&&okQ&&okM&&okL&&okD; r.hidden=!ok; if(ok) shown++;
     });
-    stat.textContent='显示 '+shown+' / '+rows.length;
+    stat.textContent='显示 '+shown+' / '+rows.length+(drillOn?' · 卡点训练':'');
+    empty.textContent=drillOn?(stuckCount()?'卡点训练中：只显示还卡住的 '+stuckCount()+' 条。':'卡点已清空！点「退出卡点训练」回到全部。'):emptyDefault;
     empty.style.display=shown?'none':'block';
     talkPool=rows.filter(function(r){return !r.hidden;});
   }
@@ -15274,6 +15370,7 @@ body.p2-modal-open{overflow:hidden}
   lvChips.forEach(function(c){c.addEventListener('click',function(){curLv=c.getAttribute('data-lvfilter');lvChips.forEach(function(x){x.classList.toggle('is-on',x===c);});applyMethods();});});
   document.querySelectorAll('[data-audit-open]').forEach(function(b){b.addEventListener('click',function(){
     var row=document.getElementById('m-'+b.getAttribute('data-audit-open')); if(!row) return;
+    if(drillOn){drillOn=false; drillChain=false; syncDrillUI();}
     search.value=''; onlyMiss.checked=false; window.setFilter('全部'); row.open=true;
     try{row.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
   })});
@@ -15305,6 +15402,16 @@ body.p2-modal-open{overflow:hidden}
   var talkQ=document.getElementById('p2-talkq');
   var talkMsg=document.getElementById('p2-talkbar-msg');
   function countMarks(k){var n=0; rows.forEach(function(r){if(marks[r.id]===k)n++;});return n;}
+  function rowGapNames(r){
+    var g=gaps[r.id];
+    return (g&&g.level&&LEVEL_QUIZ[g.level])?gapLabelList(g):['未记具体条（重讲后细化）'];
+  }
+  function syncDrillUI(){
+    var n=stuckCount();
+    var sb=document.getElementById('p2-drill-start'); if(sb){sb.textContent=drillOn?'退出卡点训练':'只练卡点 '+n+' 条'; sb.classList.toggle('is-on',drillOn); sb.setAttribute('aria-pressed',drillOn?'true':'false'); sb.disabled=!drillOn&&n===0;}
+    var cb=document.getElementById('p2-drill-chain'); if(cb) cb.disabled=n===0;
+    var di=document.getElementById('p2-drillinfo'); if(di) di.textContent=n===0?'卡点训练：暂无卡点，先标记「还卡住」':(drillOn?'卡点训练中：当前只看还卡住的 '+n+' 条 · 点「重讲」逐条过':'卡点训练：'+n+' 条待练，可只练卡点或直接连讲');
+  }
   function updateGapsUI(){
     var stuck=rows.filter(function(r){return marks[r.id]==='stuck';});
     stuck.sort(function(a,b){var ga=gaps[a.id],gb=gaps[b.id]; return ((gb&&gb.at)||0)-((ga&&ga.at)||0);});
@@ -15314,18 +15421,31 @@ body.p2-modal-open{overflow:hidden}
       var names=(g&&g.level&&LEVEL_QUIZ[g.level])?gapLabelList(g):['未记具体条'];
       names.forEach(function(n){cnt[n]=(cnt[n]||0)+1;});
     });
-    var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]||a.localeCompare(b);}).slice(0,3).map(function(k){return k+' ×'+cnt[k];});
+    var topKeys=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]||a.localeCompare(b);}).slice(0,3);
+    var top=topKeys.map(function(k){return k+' ×'+cnt[k];});
+    if(gapFilter&&topKeys.indexOf(gapFilter)===-1) gapFilter=null;
     var statEl=document.getElementById('p2-gapstat');
     if(statEl) statEl.textContent=stuck.length?('还卡住 '+stuck.length+' 条 · 最多卡在：'+top.join(' · ')):'暂无卡点记录';
+    var topEl=document.getElementById('p2-gaptop');
+    if(topEl){
+      topEl.innerHTML=stuck.length?('<span class="p2-gaptoplab">按卡点筛</span>'+topKeys.map(function(k){return '<button type="button" class="'+(gapFilter===k?'is-on':'')+'" data-gap-filter="'+k.replace(/"/g,'&quot;')+'">'+k+' ×'+cnt[k]+'</button>';}).join('')+(gapFilter?'<button type="button" data-gap-clear="1">看全部</button>':'')):'';
+    }
+    syncDrillUI();
     var listEl=document.getElementById('p2-gaplist'); if(!listEl) return;
     listEl.innerHTML='';
     if(!stuck.length){
       var empty=document.createElement('p'); empty.className='p2-gapempty'; empty.textContent='先讲一条并标记「还卡住」，这里会记下卡在第几条 rubric，并可从卡点直接重讲。'; listEl.appendChild(empty);
+      applyMethods();
       return;
     }
-    stuck.forEach(function(r){
-      var g=gaps[r.id];
-      var names=(g&&g.level&&LEVEL_QUIZ[g.level])?gapLabelList(g):['未记具体条（重讲后细化）'];
+    var shownStuck=gapFilter?stuck.filter(function(r){return rowGapNames(r).indexOf(gapFilter)!==-1;}):stuck;
+    if(!shownStuck.length){
+      var fe=document.createElement('p'); fe.className='p2-gapempty'; fe.textContent='没有卡在「'+gapFilter+'」的条目了，点「看全部」或切换其他卡点。'; listEl.appendChild(fe);
+      applyMethods();
+      return;
+    }
+    shownStuck.forEach(function(r){
+      var names=rowGapNames(r);
       var nm=r.querySelector('.p2-mname'); var title=nm?nm.textContent:r.id;
       var item=document.createElement('div'); item.className='p2-gapitem';
       var info=document.createElement('div'); info.className='p2-gapinfo';
@@ -15335,13 +15455,36 @@ body.p2-modal-open{overflow:hidden}
       var btn=document.createElement('button'); btn.type='button'; btn.className='p2-gapopen'; btn.setAttribute('data-gap-open',r.id); btn.textContent='重讲';
       item.appendChild(info); item.appendChild(btn); listEl.appendChild(item);
     });
+    applyMethods();
   }
   var gapListEl=document.getElementById('p2-gaplist');
   if(gapListEl) gapListEl.addEventListener('click',function(ev){
     var b=ev.target.closest('[data-gap-open]'); if(!b) return;
     var r=document.getElementById(b.getAttribute('data-gap-open')); if(!r) return;
-    showTalk(r); setTalkTab('quiz');
+    drillChain=false; showTalk(r); setTalkTab('quiz');
   });
+  var gapTopEl=document.getElementById('p2-gaptop');
+  if(gapTopEl) gapTopEl.addEventListener('click',function(ev){
+    var b=ev.target.closest('button'); if(!b) return;
+    if(b.getAttribute('data-gap-clear')==='1') gapFilter=null;
+    else {var f=b.getAttribute('data-gap-filter'); gapFilter=gapFilter===f?null:f;}
+    updateGapsUI();
+  });
+  var drillStartEl=document.getElementById('p2-drill-start');
+  if(drillStartEl) drillStartEl.addEventListener('click',function(){
+    if(!drillOn&&stuckCount()===0){setDrillMsg('还没有卡点：先开讲一条，在「我先讲」里点「还卡住，再看一遍」。'); return;}
+    drillOn=!drillOn; if(!drillOn) drillChain=false;
+    if(drillOn){search.value=''; onlyMiss.checked=false; window.setFilter('全部');}
+    updateGapsUI();
+  });
+  var drillChainEl=document.getElementById('p2-drill-chain');
+  if(drillChainEl) drillChainEl.addEventListener('click',function(){
+    var list=rows.filter(function(r){return marks[r.id]==='stuck';});
+    list.sort(function(a,b){return ((gaps[b.id]&&gaps[b.id].at)||0)-((gaps[a.id]&&gaps[a.id].at)||0);});
+    if(!list.length){setDrillMsg('还没有卡点：先开讲一条并标记「还卡住」。'); return;}
+    drillChain=true; showTalk(list[0]); setTalkTab('quiz');
+  });
+  function setDrillMsg(t){var di=document.getElementById('p2-drillinfo'); if(di) di.textContent=t;}
   function updateProgress(){
     var ok=countMarks('ok'), stuck=countMarks('stuck');
     progressEl.textContent='自测记录：已讲出 '+ok+' · 还卡住 '+stuck+' · 未讲 '+(rows.length-ok-stuck);
@@ -15417,6 +15560,13 @@ body.p2-modal-open{overflow:hidden}
   }
   function setTalkMsg(t){document.getElementById('p2-talk-msg').textContent=t;}
   function nextTalk(){
+    if(drillChain){
+      var list=rows.filter(function(r){return marks[r.id]==='stuck';});
+      list.sort(function(a,b){return ((gaps[b.id]&&gaps[b.id].at)||0)-((gaps[a.id]&&gaps[a.id].at)||0);});
+      if(!list.length){drillChain=false; updateGapsUI(); setTalkMsg('卡点已清空，退出卡点连讲。'); return;}
+      var idx=list.indexOf(talkCur); var nxt=list[(idx+1)%list.length];
+      showTalk(nxt); setTalkTab('quiz'); return;
+    }
     if(!talkPool.length) return;
     var n=talkPool.length;
     for(var k=1;k<=n;k++){
@@ -15449,7 +15599,7 @@ body.p2-modal-open{overflow:hidden}
   document.querySelectorAll('[data-talk-tab]').forEach(function(b){b.addEventListener('click',function(){var name=b.getAttribute('data-talk-tab'); if(name==='quiz'){document.getElementById('p2-talk-quizcard').hidden=false;document.getElementById('p2-talk-answer').hidden=true;} setTalkTab(name);});});
   document.getElementById('p2-talk-toquiz').addEventListener('click',function(){document.getElementById('p2-talk-quizcard').hidden=false;document.getElementById('p2-talk-answer').hidden=true;setTalkTab('quiz');});
   document.getElementById('p2-talk-reveal').addEventListener('click',function(){document.getElementById('p2-talk-quizcard').hidden=true;document.getElementById('p2-talk-answer').hidden=false;});
-  document.getElementById('p2-mark-ok').addEventListener('click',function(){if(!talkCur||this.disabled)return;marks[talkCur.id]='ok';delete gaps[talkCur.id];saveMarks();saveGaps();updateProgress();setTalkMsg('记下了：这条你已讲清楚。点「下一条」继续。');});
+  document.getElementById('p2-mark-ok').addEventListener('click',function(){if(!talkCur||this.disabled)return;marks[talkCur.id]='ok';delete gaps[talkCur.id];saveMarks();saveGaps();updateProgress();setTalkMsg(drillChain?'记下了：这条已讲清楚。点「下一条」继续下一条卡点。':'记下了：这条你已讲清楚。点「下一条」继续。');});
   document.getElementById('p2-mark-stuck').addEventListener('click',function(){
     if(!talkCur)return;
     var missing=[]; rubricItems().forEach(function(x,i){if(!x.checked) missing.push(i);});
@@ -15487,55 +15637,84 @@ body.p2-modal-open{overflow:hidden}
     marks={}; gaps={}; saveMarks(); saveGaps(); updateProgress();
   });
   function runSelftest(){
-    var old=JSON.stringify(marks), oldGaps=JSON.stringify(gaps); var ok=true; var target=document.getElementById('m-P206-EXAM-0267')||rows[0];
+    function dfsText(id){var el=document.getElementById(id); return el?el.textContent:'';}
+    var old=JSON.stringify(marks), oldGaps=JSON.stringify(gaps); var ok=true; var dbg='start'; var target=document.getElementById('m-P206-EXAM-0267')||rows[0];
     try{
-      showTalk(target);
-      ok=ok && !modal.hidden && document.querySelectorAll('#p2-talk-script p').length===7 && !!document.querySelector('#p2-talk-script .p2-elecoord');
-      ok=ok && document.getElementById('p2-talk-level').textContent==='必掌握' && document.getElementById('p2-talk-levelhint').textContent.indexOf('必掌握层：必考核心')!==-1;
-      ok=ok && document.querySelectorAll('#p2-talk-script p')[6].textContent.indexOf('必须会判断、会写步骤')!==-1;
-      ok=ok && document.getElementById('p2-quiz-goal').textContent.indexOf('步骤写全')!==-1 && document.querySelectorAll('#p2-quiz-prompts li').length===3;
-      ok=ok && document.querySelectorAll('#p2-rubric-items [data-rubric-item]').length===3 && document.getElementById('p2-mark-ok').disabled && document.getElementById('p2-rubric-title').textContent.indexOf('必掌握层')!==-1;
-      setTalkTab('quiz');
+      dbg='a1'; showTalk(target);
+      dbg='a2'; ok=ok && !modal.hidden && document.querySelectorAll('#p2-talk-script p').length===7 && !!document.querySelector('#p2-talk-script .p2-elecoord');
+      dbg='a3'; ok=ok && document.getElementById('p2-talk-level').textContent==='必掌握' && document.getElementById('p2-talk-levelhint').textContent.indexOf('必掌握层：必考核心')!==-1;
+      dbg='a4'; ok=ok && document.querySelectorAll('#p2-talk-script p')[6].textContent.indexOf('必须会判断、会写步骤')!==-1;
+      dbg='a5'; ok=ok && document.getElementById('p2-quiz-goal').textContent.indexOf('步骤写全')!==-1 && document.querySelectorAll('#p2-quiz-prompts li').length===3;
+      dbg='a6'; ok=ok && document.querySelectorAll('#p2-rubric-items [data-rubric-item]').length===3 && document.getElementById('p2-mark-ok').disabled && document.getElementById('p2-rubric-title').textContent.indexOf('必掌握层')!==-1;
+      dbg='a7'; setTalkTab('quiz');
       document.getElementById('p2-talk-reveal').click();
-      ok=ok && !document.getElementById('p2-talk-answer').hidden && document.getElementById('p2-talk-quizcard').hidden && document.getElementById('p2-mark-ok').disabled;
-      document.getElementById('p2-mark-stuck').click();
-      ok=ok && marks[target.id]==='stuck' && gaps[target.id] && gaps[target.id].missing.length===3 && document.getElementById('p2-gapstat').textContent.indexOf('还卡住 1 条')!==-1 && document.getElementById('p2-gaplist').textContent.indexOf('本质说清')!==-1;
-      [].slice.call(document.querySelectorAll('#p2-rubric-items [data-rubric-item]')).forEach(function(b){b.click();});
-      ok=ok && !document.getElementById('p2-mark-ok').disabled && document.getElementById('p2-rubric-score').textContent.indexOf('3 / 3')!==-1;
-      document.getElementById('p2-mark-ok').click();
-      ok=ok && marks[target.id]==='ok' && !gaps[target.id] && progressEl.textContent.indexOf('已讲出 1')!==-1 && document.getElementById('p2-gapstat').textContent==='暂无卡点记录';
-      ok=ok && document.getElementById('p2-lvprogress').textContent.indexOf('必掌握 1 / 572')!==-1;
-      nextTalk(); ok=ok && talkCur!==target;
-      closeTalk(); ok=ok && modal.hidden;
-      document.querySelector('[data-lvfilter="了解"]').click();
+      dbg='a8'; ok=ok && !document.getElementById('p2-talk-answer').hidden && document.getElementById('p2-talk-quizcard').hidden && document.getElementById('p2-mark-ok').disabled;
+      dbg='a9'; document.getElementById('p2-mark-stuck').click();
+      dbg='a10'; ok=ok && marks[target.id]==='stuck' && gaps[target.id] && gaps[target.id].missing.length===3 && document.getElementById('p2-gapstat').textContent.indexOf('还卡住 1 条')!==-1 && document.getElementById('p2-gaplist').textContent.indexOf('本质说清')!==-1;
+      dbg='a11'; [].slice.call(document.querySelectorAll('#p2-rubric-items [data-rubric-item]')).forEach(function(b){b.click();});
+      dbg='a12'; ok=ok && !document.getElementById('p2-mark-ok').disabled && document.getElementById('p2-rubric-score').textContent.indexOf('3 / 3')!==-1;
+      dbg='a13'; document.getElementById('p2-mark-ok').click();
+      dbg='a14'; ok=ok && marks[target.id]==='ok' && !gaps[target.id] && progressEl.textContent.indexOf('已讲出 1')!==-1 && document.getElementById('p2-gapstat').textContent==='暂无卡点记录';
+      dbg='a15'; ok=ok && document.getElementById('p2-lvprogress').textContent.indexOf('必掌握 1 / 572')!==-1;
+      if(!ok) throw new Error('at a15');
+      dbg='a16'; nextTalk(); ok=ok && talkCur!==target;
+      dbg='a17'; closeTalk(); ok=ok && modal.hidden;
+      dbg='a18'; document.querySelector('[data-lvfilter="了解"]').click();
       ok=ok && rows.filter(function(r){return !r.hidden;}).length===12 && stat.textContent.indexOf('显示 12 / 825')!==-1;
-      document.querySelector('[data-lvfilter="掌握"]').click();
+      dbg='a19'; document.querySelector('[data-lvfilter="掌握"]').click();
       ok=ok && rows.filter(function(r){return !r.hidden;}).length===16 && stat.textContent.indexOf('显示 16 / 825')!==-1;
-      document.querySelector('[data-lvfilter="必掌握"]').click();
+      dbg='a20'; document.querySelector('[data-lvfilter="必掌握"]').click();
       ok=ok && rows.filter(function(r){return !r.hidden;}).length===48 && stat.textContent.indexOf('显示 48 / 825')!==-1;
-      document.querySelector('[data-mfilter="全部"]').click();
+      dbg='a21'; document.querySelector('[data-mfilter="全部"]').click();
       ok=ok && curLv==='必掌握' && rows.filter(function(r){return !r.hidden;}).length===572 && stat.textContent.indexOf('显示 572 / 825')!==-1;
-      document.querySelector('[data-lvfilter="全部"]').click();
+      dbg='a22'; document.querySelector('[data-lvfilter="全部"]').click();
       ok=ok && rows.filter(function(r){return !r.hidden;}).length===825 && stat.textContent.indexOf('显示 825 / 825')!==-1;
-      document.querySelector('[data-mfilter="数学"]').click();
+      dbg='a23'; document.querySelector('[data-mfilter="数学"]').click();
       ok=ok && rows.filter(function(r){return !r.hidden;}).length===76 && stat.textContent.indexOf('显示 76 / 825')!==-1;
-      talkQ.value='万有引力定律'; document.getElementById('p2-talkgo').click();
-      ok=ok && !modal.hidden && document.getElementById('p2-talk-title').textContent==='万有引力定律' && document.querySelectorAll('#p2-talk-script p').length===7 && !!document.querySelector('#p2-talk-script .p2-elecoord');
+      dbg='a24'; talkQ.value='万有引力定律'; document.getElementById('p2-talkgo').click();
+      dbg='a25'; ok=ok && !modal.hidden && document.getElementById('p2-talk-title').textContent==='万有引力定律' && document.querySelectorAll('#p2-talk-script p').length===7 && !!document.querySelector('#p2-talk-script .p2-elecoord');
+      if(!ok) throw new Error('at a25');
       closeTalk();
       var knowRow=document.getElementById('m-P206-EXAM-0444');
       if(knowRow){
-        showTalk(knowRow);
+        dbg='b1'; showTalk(knowRow);
         ok=ok && document.getElementById('p2-quiz-goal').textContent.indexOf('不要求展开证明')!==-1 && document.querySelectorAll('#p2-rubric-items [data-rubric-item]').length===3 && document.getElementById('p2-mark-ok').disabled;
         setTalkTab('quiz'); document.getElementById('p2-talk-reveal').click();
-        var kb=document.querySelectorAll('#p2-rubric-items [data-rubric-item]'); kb[0].click(); kb[1].click();
+        dbg='b2'; var kb=document.querySelectorAll('#p2-rubric-items [data-rubric-item]'); kb[0].click(); kb[1].click();
         document.getElementById('p2-mark-stuck').click();
-        ok=ok && marks[knowRow.id]==='stuck' && gaps[knowRow.id] && gaps[knowRow.id].missing.length===1 && gaps[knowRow.id].missing[0]===2 && document.getElementById('p2-gapstat').textContent.indexOf('会辨析')!==-1 && document.getElementById('p2-gaplist').querySelector('[data-gap-open="'+knowRow.id+'"]')!==null;
+        dbg='b3'; ok=ok && marks[knowRow.id]==='stuck' && gaps[knowRow.id] && gaps[knowRow.id].missing.length===1 && gaps[knowRow.id].missing[0]===2 && document.getElementById('p2-gapstat').textContent.indexOf('会辨析')!==-1 && document.getElementById('p2-gaplist').querySelector('[data-gap-open="'+knowRow.id+'"]')!==null;
+        if(!ok) throw new Error('at b3');
         closeTalk();
-      } else ok=false;
-      var ab=document.querySelector('[data-audit-open]');
+      } else {ok=false; dbg='no-know';}
+      dbg='c1'; var ab=document.querySelector('[data-audit-open]');
       if(ab){ab.click(); var ar=document.getElementById('m-'+ab.getAttribute('data-audit-open')); ok=ok && !!ar && !ar.hidden && ar.open && stat.textContent.indexOf('显示 825 / 825')!==-1;}
-      else ok=false;
-    }catch(e){ok=false;}
+      else {ok=false; dbg='no-ab';}
+      if(!ok) throw new Error('at c1');
+      var ds=document.getElementById('p2-drill-start'); var dc=document.getElementById('p2-drill-chain');
+      if(ds&&dc){
+        dbg='drill-pre'; ok=ok && !ds.disabled && dfsText('p2-gapstat').indexOf('还卡住 1 条')!==-1 && !!document.querySelector('#p2-gaptop [data-gap-filter="会辨析"]');
+        dbg='drill-on'; ds.click();
+        dbg='drill-on-check'; ok=ok && drillOn && ds.textContent==='退出卡点训练' && rows.filter(function(r){return !r.hidden;}).length===1 && stat.textContent.indexOf('显示 1 / 825 · 卡点训练')!==-1 && dfsText('p2-drillinfo').indexOf('卡点训练中')!==-1;
+        if(!ok) throw new Error('at drill-on-check');
+        dbg='filter'; document.querySelector('#p2-gaptop [data-gap-filter="会辨析"]').click();
+        dbg='filter-check'; ok=ok && gapFilter==='会辨析' && document.querySelectorAll('#p2-gaplist [data-gap-open]').length===1;
+        if(!ok) throw new Error('at filter-check');
+        dbg='chain'; dc.click();
+        dbg='chain-check'; ok=ok && drillChain && !modal.hidden && talkCur===knowRow && !document.getElementById('p2-talk-quiz').hidden && document.getElementById('p2-rubric-last').textContent.indexOf('上次卡在：')!==-1;
+        if(!ok) throw new Error('at chain-check');
+        dbg='chain-click'; var kb3=document.querySelectorAll('#p2-rubric-items [data-rubric-item]'); kb3[0].click(); kb3[1].click(); kb3[2].click();
+        dbg='ok-click'; document.getElementById('p2-mark-ok').click();
+        dbg='ok-check'; ok=ok && marks[knowRow.id]==='ok' && !gaps[knowRow.id] && rows.filter(function(r){return !r.hidden;}).length===0 && stat.textContent.indexOf('显示 0 / 825 · 卡点训练')!==-1 && document.getElementById('p2-mempty').textContent.indexOf('卡点已清空')!==-1 && dfsText('p2-drillinfo').indexOf('暂无卡点')!==-1 && dc.disabled;
+        if(!ok) throw new Error('at ok-check');
+        dbg='exit'; ds.click();
+        dbg='exit-check'; ok=ok && !drillOn && rows.filter(function(r){return !r.hidden;}).length===825 && stat.textContent.indexOf('显示 825 / 825')!==-1 && dfsText('p2-gapstat')==='暂无卡点记录';
+        if(!ok) throw new Error('at exit-check');
+        dbg='close'; closeTalk();
+      } else {ok=false; dbg='no-ds';}
+    }catch(e){ok=false; dbg='err:'+e.message;}
+    document.documentElement.setAttribute('data-selftest-step',dbg);
+    drillOn=false; drillChain=false; gapFilter=null;
+    if(modal){modal.hidden=true; document.body.classList.remove('p2-modal-open');}
     try{ if(old==='{}'){localStorage.removeItem(STORE_KEY);marks={};} else {localStorage.setItem(STORE_KEY,old);marks=JSON.parse(old);} }catch(e){}
     try{ if(oldGaps==='{}'){localStorage.removeItem(GAP_KEY);gaps={};} else {localStorage.setItem(GAP_KEY,oldGaps);gaps=JSON.parse(oldGaps);} }catch(e){}
     updateProgress();

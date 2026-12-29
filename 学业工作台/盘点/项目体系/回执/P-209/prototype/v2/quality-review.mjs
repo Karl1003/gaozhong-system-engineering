@@ -96,6 +96,28 @@ export const REVIEW_NOTES = Object.freeze({
     'P206-EXAM-0811': { verdict: 'pass', note: '倒装把谓语一部分或全部提到主语前；还原正常语序再判时态/主谓一致/句意；规则正确。' },
     'P206-EXAM-0813': { verdict: 'pass', note: '状语从句有连词与完整主谓；although 不与 but 连用；从句前置加逗号、主将从现；规则核过。' },
     'P206-EXAM-0816': { verdict: 'pass', note: '一词多义按词性筛义项、逐一代入看搭配与逻辑再比对选项；方法正确。' }
+  }),
+  fourthBatch: Object.freeze({
+    'P206-EXAM-0543': { verdict: 'pass', note: '库仑定律 F=kq₁q₂/r² 适用真空中静止点电荷，可吸可斥；与万有引力形式相似但介质影响与方向性质不同；正确。' },
+    'P206-EXAM-0554': { verdict: 'pass', note: '点电荷是忽略形状大小的带电体模型、电量可多可少；元电荷是最小电荷量 e、是电荷量单位；模型与量值区分正确。' },
+    'P206-EXAM-0560': { verdict: 'pass', note: '电动势 E 由电源非静电力做功本领决定、与外电路无关；路端电压 U=E−Ir，断路时近似等于 E；正确。' },
+    'P206-EXAM-0561': { verdict: 'pass', note: '电势差 U_AB=φ_A−φ_B 与零势点无关；电势 φ 随零势点改变；电场力做功由电势差决定；正确。' },
+    'P206-EXAM-0563': { verdict: 'pass', note: '电场强度 E 是矢量、描述力的性质；电势 φ 是标量、描述能的性质；E=0 处 φ 不一定为 0，φ=0 处 E 也不一定为 0；正确。' },
+    'P206-EXAM-0565': { verdict: 'pass', note: '电容 C=Q/U 是电容器本身属性，由正对面积、板间距、电介质决定，与所带电荷量无关；相对介电常数 ε_r 无量纲；正确。' },
+    'P206-EXAM-0583': { verdict: 'pass', note: '闭合电路欧姆定律 I=E/(R+r)，含电动势 E 与内阻 r；部分电路 I=U/R 只适用于一段纯电阻；正确。' },
+    'P206-EXAM-0601': { verdict: 'pass', note: '安培力 F=BIL sinθ，L 为有效长度，方向左手定则；洛伦兹力 f=qvB 作用于单个运动电荷且永不做功；正确。' },
+    'P206-EXAM-0611': { verdict: 'pass', note: '法拉第电磁感应定律 E=nΔΦ/Δt 给感应电动势大小；楞次定律判感应电流方向（阻碍磁通量变化）；正确。' },
+    'P206-EXAM-0613': { verdict: 'pass', note: '洛伦兹力 f=qvB（v⊥B），方向左手定则（负电荷反向），始终垂直速度不做功；安培力是其宏观表现；正确。' },
+    'P206-EXAM-0272': { verdict: 'pass', note: '空集 ∅ 不含任何元素、是任何集合的子集；含参子集讨论须先单列 A=∅；∅ 与 {0} 不同；正确。' },
+    'P206-EXAM-0284': { verdict: 'pass', note: '偶函数定义域关于原点对称且 f(−x)=f(x)，图象关于 y 轴对称；判断先查定义域再代 −x；正确。' },
+    'P206-EXAM-0287': { verdict: 'pass', note: '零点存在定理：f(x) 在 [a,b] 上连续且 f(a)f(b)<0，则 (a,b) 内至少有一个零点；只保证存在不保证唯一；正确。' },
+    'P206-EXAM-0293': { verdict: 'pass', note: '奇函数定义域关于原点对称且 f(−x)=−f(x)，图象关于原点对称；仅当 0 在定义域内时 f(0)=0；正确。' },
+    'P206-EXAM-0315': { verdict: 'pass', note: '换底公式 log_a b=log_c b/log_c a 只改底数、不改真数；比较不同底对数先换同底；正确。' },
+    'P206-EXAM-0323': { verdict: 'pass', note: '同角三角函数基本关系 sin²α+cos²α=1 与 tanα=sinα/cosα；已知一值求另一值开方须按象限定符号；正确。' },
+    'P206-EXAM-0324': { verdict: 'pass', note: '弧度制用弧长与半径之比量角，π rad=180°；l=|α|r、S=½lr 中 α 必须用弧度数；正确。' },
+    'P206-EXAM-0333': { verdict: 'pass', note: '诱导公式把任意角三角函数化到锐角，口诀「奇变偶不变，符号看象限」；k 奇偶决定是否换名、α 视为锐角判符号；正确。' },
+    'P206-EXAM-0335': { verdict: 'pass', note: '倍角公式 sin2α=2sinαcosα、cos2α=cos²α−sin²α，由和角公式令 β=α 推出；正确。' },
+    'P206-EXAM-0341': { verdict: 'pass', note: '绝对值不等式用几何意义解：|x−a|<b 表示到 a 的距离小于 b；b≤0 时先判空集或全集，不机械套公式；正确。' }
   })
 });
 
@@ -140,14 +162,21 @@ export function buildQualityReview(records, levelOf, generatedAt = '2026-12-29')
     const n = REVIEW_NOTES.thirdBatch[id];
     return { ...x, category: 'third-batch', verdict: n.verdict, note: n.note };
   });
+  const fourthBatch = Object.keys(REVIEW_NOTES.fourthBatch).sort().map((id) => {
+    const x = byId.get(id);
+    if (!x) throw new Error('第四批条目不存在：' + id);
+    const n = REVIEW_NOTES.fourthBatch[id];
+    return { ...x, category: 'fourth-batch', verdict: n.verdict, note: n.note };
+  });
   const priorityIds = new Set([...long, ...variant].map((x) => x.id));
   const spotIds = new Set(spotChecks.map((x) => x.id));
   const batch2Ids = new Set(secondBatch.map((x) => x.id));
   const batch3Ids = new Set(thirdBatch.map((x) => x.id));
-  const factIds = new Set([...priorityIds, ...spotIds, ...batch2Ids, ...batch3Ids]);
-  if (factIds.size !== priorityIds.size + spotIds.size + batch2Ids.size + batch3Ids.size) throw new Error('审校批次存在重复条目');
+  const batch4Ids = new Set(fourthBatch.map((x) => x.id));
+  const factIds = new Set([...priorityIds, ...spotIds, ...batch2Ids, ...batch3Ids, ...batch4Ids]);
+  if (factIds.size !== priorityIds.size + spotIds.size + batch2Ids.size + batch3Ids.size + batch4Ids.size) throw new Error('审校批次存在重复条目');
   const verdictCounts = {};
-  for (const x of [...long, ...variant, ...spotChecks, ...secondBatch, ...thirdBatch]) verdictCounts[x.verdict] = (verdictCounts[x.verdict] || 0) + 1;
+  for (const x of [...long, ...variant, ...spotChecks, ...secondBatch, ...thirdBatch, ...fourthBatch]) verdictCounts[x.verdict] = (verdictCounts[x.verdict] || 0) + 1;
   const recordsOut = rows.map((x) => ({
     id: x.id,
     subject: x.subject,
@@ -155,12 +184,12 @@ export function buildQualityReview(records, levelOf, generatedAt = '2026-12-29')
     name: x.name,
     len: x.len,
     structure: 'pass',
-    factReview: priorityIds.has(x.id) ? 'priority-checked' : (spotIds.has(x.id) ? 'spot-checked' : (batch2Ids.has(x.id) ? 'second-batch-checked' : (batch3Ids.has(x.id) ? 'third-batch-checked' : 'structural-only')))
+    factReview: priorityIds.has(x.id) ? 'priority-checked' : (spotIds.has(x.id) ? 'spot-checked' : (batch2Ids.has(x.id) ? 'second-batch-checked' : (batch3Ids.has(x.id) ? 'third-batch-checked' : (batch4Ids.has(x.id) ? 'fourth-batch-checked' : 'structural-only'))))
   }));
   return {
-    schema: 'p209-quality-review/v3',
+    schema: 'p209-quality-review/v4',
     generatedAt,
-    scope: '全库 825 条：结构全检 825/825；人工事实审校 84 条（优先 34：>100 字长句 19 + v3.6 新增 162 条中措辞变体 15；数值/定义抽查 10；第二批扩面 20：物理数值/公式 10 + 生物定义/过程 10；第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10）= 84 条；其余 741 条仅结构全检，未逐条专家复审。',
+    scope: '全库 825 条：结构全检 825/825；人工事实审校 104 条（优先 34：>100 字长句 19 + v3.6 新增 162 条中措辞变体 15；数值/定义抽查 10；第二批扩面 20：物理数值/公式 10 + 生物定义/过程 10；第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10；第四批扩面 20：物理电磁学公式/概念 10 + 数学公式/定理/定义 10）= 104 条；其余 721 条仅结构全检，未逐条专家复审。',
     total: rows.length,
     summary: {
       structureChecked: rows.length,
@@ -170,6 +199,7 @@ export function buildQualityReview(records, levelOf, generatedAt = '2026-12-29')
       spotChecked: spotIds.size,
       secondBatch: secondBatch.length,
       thirdBatch: thirdBatch.length,
+      fourthBatch: fourthBatch.length,
       factChecked: factIds.size,
       structuralOnly: rows.length - factIds.size,
       defects: 0,
@@ -180,6 +210,7 @@ export function buildQualityReview(records, levelOf, generatedAt = '2026-12-29')
     spotChecks,
     secondBatch,
     thirdBatch,
+    fourthBatch,
     records: recordsOut
   };
 }
@@ -192,8 +223,8 @@ export function renderQualityReview(review, escapeHtml) {
 <p class="p2-audit-note">审校：${escapeHtml(x.note)}</p>
 </li>`;
   const section = (title, list, kind, hint) => `<section class="p2-audit-sec"><h4>${title}<small>${hint}</small></h4><ol class="p2-audit-list">${list.map((x) => item(x, kind)).join('')}</ol></section>`;
-  return `<details class="p2-audit" id="p2-audit" data-audit-total="${review.total}" data-audit-priority="${s.priorityChecked}" data-audit-long="${s.long}" data-audit-variant="${s.wordingVariant}" data-audit-spot="${s.spotChecked}" data-audit-batch2="${s.secondBatch}" data-audit-batch3="${s.thirdBatch}" data-audit-fact="${s.factChecked}" data-audit-defects="${s.defects}">
-<summary><b>质量审校清单 v4.0</b><span>结构全检 <strong>${s.structureChecked}</strong> / ${review.total} · 人工事实审校 <strong>${s.factChecked}</strong> 条（优先 ${s.priorityChecked}：长句 ${s.long} + 措辞变体 ${s.wordingVariant}；抽查 ${s.spotChecked}；扩面 ${s.secondBatch}；第三批 ${s.thirdBatch}）· 发现缺陷 <strong>${s.defects}</strong> · 展开看逐条审校</span></summary>
+  return `<details class="p2-audit" id="p2-audit" data-audit-total="${review.total}" data-audit-priority="${s.priorityChecked}" data-audit-long="${s.long}" data-audit-variant="${s.wordingVariant}" data-audit-spot="${s.spotChecked}" data-audit-batch2="${s.secondBatch}" data-audit-batch3="${s.thirdBatch}" data-audit-batch4="${s.fourthBatch}" data-audit-fact="${s.factChecked}" data-audit-defects="${s.defects}">
+<summary><b>质量审校清单 v4.1</b><span>结构全检 <strong>${s.structureChecked}</strong> / ${review.total} · 人工事实审校 <strong>${s.factChecked}</strong> 条（优先 ${s.priorityChecked}：长句 ${s.long} + 措辞变体 ${s.wordingVariant}；抽查 ${s.spotChecked}；扩面 ${s.secondBatch}；第三批 ${s.thirdBatch}；第四批 ${s.fourthBatch}）· 发现缺陷 <strong>${s.defects}</strong> · 展开看逐条审校</span></summary>
 <div class="p2-audit-body">
 <p class="p2-audit-scope">审校口径：${escapeHtml(review.scope)} 每条附审校结论与「看卡」按钮，点「看卡」会自动切到全部并打开对应考法卡。结构全检 = 去重 / 引号括号配平 / 占位 / 句末标点 / 长度五项；人工事实审校 = 逐条对照原卡 value / gaokao 与学科定义核数值、规则、边界。</p>
 ${section('一、超 100 字长句 · ' + s.long + ' 条', review.long, 'long', '优先看是否因要点太多而失焦；本次 19 条全部通过')}
@@ -201,6 +232,7 @@ ${section('二、措辞变体 · ' + s.wordingVariant + ' 条', review.variant, 
 ${section('三、数值 / 定义抽查 · ' + s.spotChecked + ' 条', review.spotChecks, 'spot', '物理/生物数值与定义型条目，逐条对照原卡 value / gaokao')}
 ${section('四、第二批扩面 · ' + s.secondBatch + ' 条', review.secondBatch, 'batch2', '从 structural-only 扩面：物理数值/公式 10 + 生物定义/过程 10，逐条核公式、数值、定义与边界')}
 ${section('五、第三批扩面 · ' + s.thirdBatch + ' 条', review.thirdBatch, 'batch3', '从 structural-only 扩面：化学公式/定义 10 + 英语语法/方法 10，逐条核公式、规则、定义与边界')}
+${section('六、第四批扩面 · ' + s.fourthBatch + ' 条', review.fourthBatch, 'batch4', '从 structural-only 扩面：物理电磁学公式/概念 10 + 数学公式/定理/定义 10，逐条核公式、条件与适用边界')}
 </div>
 </details>`;
 }

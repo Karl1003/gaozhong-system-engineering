@@ -1,0 +1,86 @@
+{
+  "schema": "shouzhong/p204-nextday-ready/v1",
+  "at": "2026-12-29T08:29:27.032Z",
+  "root": "D:\\Data\\ShouzhongZhitong",
+  "rootExists": true,
+  "targetNextDay": "2026-12-28",
+  "previousDay": "2026-12-27",
+  "totalFiles": 874,
+  "latestWrite": {
+    "file": "Local Storage\\leveldb\\000094.log",
+    "day": "2026-12-29",
+    "mtime": "2026-12-29 16:28:49",
+    "mtimeIso": "2026-12-29T08:28:49.982Z"
+  },
+  "latestWriteDay": "2026-12-29",
+  "writesOnNextDay": 0,
+  "writesAfterNextDay": 526,
+  "afterNextDayByTopFolder": {
+    "Cache": 197,
+    "Code Cache": 232,
+    "DawnGraphiteCache": 1,
+    "DawnWebGPUCache": 1,
+    "(根目录文件)": 3,
+    "Extension State": 5,
+    "GPUCache": 2,
+    "GrShaderCache": 53,
+    "IndexedDB": 5,
+    "Local Storage": 9,
+    "logs": 1,
+    "Service Worker": 9,
+    "Session Storage": 5,
+    "ShaderCache": 1,
+    "WebStorage": 2
+  },
+  "recentDays": [
+    {
+      "day": "2026-12-23",
+      "files": 100
+    },
+    {
+      "day": "2026-12-24",
+      "files": 50
+    },
+    {
+      "day": "2026-12-25",
+      "files": 30
+    },
+    {
+      "day": "2026-12-27",
+      "files": 168
+    },
+    {
+      "day": "2026-12-29",
+      "files": 526
+    }
+  ],
+  "storageScan": {
+    "dirs": [
+      "Local Storage",
+      "IndexedDB",
+      "blob_storage"
+    ],
+    "files": 24,
+    "recentFiles": [],
+    "dateHitsNextDay": 0,
+    "keywordHits": {
+      "quiz_attempt": 0,
+      "relearn": 0,
+      "attempt": 0
+    },
+    "evidenceFilesNextDay": [],
+    "evidenceHitCountNextDay": 0
+  },
+  "ready": false,
+  "conclusion": "未就绪（待核：未取到真实次日学习证据）——不得用 12-29 启动缓存或注入/受控复现替代",
+  "reasons": [
+    "2026-12-28 当日写入文件数=0（无真实次日落盘动作）",
+    "存储层（Local Storage / IndexedDB / blob_storage）未见 2026-12-28 日期串与 quiz_attempt/relearn/attempt 同文件命中",
+    "2026-12-28 之后有 526 个文件写入（(根目录文件)×3、Cache×197、Code Cache×232、DawnGraphiteCache×1、DawnWebGPUCache×1、Extension State×5、GPUCache×2、GrShaderCache×53、IndexedDB×5、Local Storage×9、Service Worker×9、Session Storage×5、ShaderCache×1、WebStorage×2、logs×1）：属桌面端启动/界面缓存与当日存储，不当作 2026-12-28 学习次日证据"
+  ],
+  "checks": {
+    "A_filesWrittenOnNextDay": false,
+    "B_storageHasNextDayDateAndLearningKeyword": false,
+    "C_laterWritesAreNotEvidence": true
+  }
+}

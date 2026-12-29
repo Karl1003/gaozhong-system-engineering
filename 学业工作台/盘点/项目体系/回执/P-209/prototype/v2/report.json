@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-12-29",
+  "schema": "p209-exam-fusion/v2",
+  "file": "回执/P-209/prototype/v2/index.html",
+  "bytes": 5504234,
+  "sha256": "d5956f54daa06059fea7a4cc5797ce8f20b8ab4180e639d99799e65aca2fff84",
+  "baseDate": "2026-12-29",
+  "examDate": "2027-01-25",
+  "daysLeft": 27,
+  "subjects": [
+    {
+      "subject": "语文",
+      "section": "YW-1-1",
+      "filled": 9,
+      "gap": 0,
+      "methods": 46
+    },
+    {
+      "subject": "英语",
+      "section": "YY-0-2",
+      "filled": 9,
+      "gap": 0,
+      "methods": 68
+    },
+    {
+      "subject": "数学",
+      "section": "SX-4-4",
+      "filled": 9,
+      "gap": 0,
+      "methods": 76
+    },
+    {
+      "subject": "物理",
+      "section": "WL-3-4",
+      "filled": 7,
+      "gap": 2,
+      "methods": 363
+    },
+    {
+      "subject": "化学",
+      "section": "HX-1-2",
+      "filled": 9,
+      "gap": 0,
+      "methods": 15
+    },
+    {
+      "subject": "生物",
+      "section": "SW-1-2",
+      "filled": 9,
+      "gap": 0,
+      "methods": 251
+    }
+  ],
+  "examMethods": {
+    "total": 825,
+    "missingRows": 204,
+    "missingPlaceholders": 218
+  },
+  "sourceHashes": {
+    "six": "b133367fc0cbe8e6c228ecd4cae464a59c1cb6c06ad73af70ceae87cab28066b",
+    "stage": "35b35fe48c2c895d8ec104611f23f1a3aa0497dab387d49c10f41dc45d9883aa",
+    "today": "de1327a2c16e7ec72969e75d6c1833b5d50d9db84eed0eafbb61c5a0874b7702",
+    "p206Meta": "4cfbcdd03d401e80d8231492df25d681d5509158cad06bd38528240379932375"
+  }
+}

@@ -1,0 +1,974 @@
+{
+  "schema": "shouzhong/p204-check-relearn-path/v1",
+  "at": "2026-12-29T08:29:26.225Z",
+  "passed": 98,
+  "failed": 0,
+  "total": 98,
+  "realNextDay": {
+    "evidence": "待核：未取到真实次日证据",
+    "realMaxDay": "2026-12-29",
+    "realLatestWrite": "D:\\Data\\ShouzhongZhitong\\Local Storage\\leveldb\\000094.log @ 2026-12-29T08:28:49.981Z",
+    "realWriteOn1228": false
+  },
+  "keyObserved": {
+    "injectedNextDayItems": [
+      [
+        "SX-4-4-read",
+        "R3_NEXT_STEP"
+      ],
+      [
+        "SX-4-4-drill",
+        "R3_NEXT_STEP"
+      ]
+    ],
+    "injectedNextDaySection": {
+      "state": "在学",
+      "passed": 0,
+      "typePassed": 0,
+      "typeCount": 5
+    },
+    "injectedNextDayDue": [],
+    "pureReplay1228": {
+      "items": [
+        "SX-4-4-read:R3_NEXT_STEP",
+        "SX-4-4-drill:R3_NEXT_STEP"
+      ],
+      "judgement": "未学/EVIDENCE_MISSING",
+      "stats": {
+        "attempts": 0,
+        "selfCount": 1
+      }
+    },
+    "controlledNextDayItems": [
+      "SX-4-4-read:R3_NEXT_STEP",
+      "SX-4-4-drill:R3_NEXT_STEP"
+    ],
+    "relearnPassCurrentDue": "2026-12-31",
+    "candidateIntervalSchedule": [
+      {
+        "step": 1,
+        "intervalDays": 1,
+        "due": "2026-12-29"
+      },
+      {
+        "step": 2,
+        "intervalDays": 3,
+        "due": "2027-01-01"
+      },
+      {
+        "step": 3,
+        "intervalDays": 7,
+        "due": "2027-01-08"
+      },
+      {
+        "step": 4,
+        "intervalDays": 14,
+        "due": "2027-01-22"
+      }
+    ],
+    "currentScheduleAfterReviewPasses": "2027-01-07 → 2027-01-21 → stale",
+    "candidateRelearnPlanForWrong": {
+      "taskId": "SX-4-4-relearn",
+      "reasonCode": "R2_RELEARN",
+      "questionIds": [
+        "candidate-SX44-01"
+      ],
+      "title": "回炉：重做 1 道客观错题（自动判分）"
+    },
+    "currentScheduleForWrong": [
+      {
+        "taskId": "SX-4-4-read",
+        "title": "回炉：读课本 4.4 + 例题，说出定义域与图象要点",
+        "reasonCode": "R2_RELEARN"
+      },
+      {
+        "taskId": "SX-4-4-drill",
+        "title": "遮答案重做例题 + 基础题 5—8 道",
+        "reasonCode": "R3_NEXT_STEP"
+      }
+    ],
+    "selfOnlyCandidatePlan": [
+      {
+        "taskId": "SX-4-4-objective-check",
+        "title": "补 5 道客观题验证「4.4 对数函数」（自评不计掌握）",
+        "reasonCode": "R3_NEXT_STEP"
+      }
+    ],
+    "dueQueueReasons": {
+      "selfOnly": "DQ_EMPTY_SELF_ONLY",
+      "wrong": "DQ_HAS_RELEARN",
+      "passedWaiting": "DQ_EMPTY_WAITING_INTERVAL",
+      "due": "DQ_HAS_DUE_REVIEW",
+      "stale": "DQ_EMPTY_INTERVAL_COMPLETE",
+      "none": "DQ_EMPTY_NO_OBJECTIVE_EVIDENCE",
+      "partial": "DQ_EMPTY_NOT_PASSED_NO_PENDING"
+    }
+  },
+  "e2eP203": {
+    "samplePath": "回执/P-203/sx44-objective-samples.json",
+    "sampleIds": [
+      "candidate-SX44-001",
+      "candidate-SX44-002",
+      "candidate-SX44-003",
+      "candidate-SX44-004",
+      "candidate-SX44-005"
+    ],
+    "selfOnly": {
+      "judgement": "未学/EVIDENCE_MISSING",
+      "attempts": 0,
+      "selfCount": 5,
+      "dueReason": "DQ_EMPTY_SELF_ONLY",
+      "planItems": [
+        "SX-4-4-objective-check:R3_NEXT_STEP"
+      ]
+    },
+    "wrong5": {
+      "judgement": "需回炉/KEEP_RELEARN",
+      "pending": [
+        "candidate-SX44-001"
+      ],
+      "dueReason": "DQ_HAS_RELEARN",
+      "dueItems": [
+        {
+          "taskId": "SX-4-4-relearn",
+          "reasonCode": "R2_RELEARN",
+          "questionIds": [
+            "candidate-SX44-001"
+          ],
+          "title": "回炉：重做 1 道客观错题（自动判分）",
+          "minutes": 5
+        }
+      ],
+      "candidatePlanItems": [
+        {
+          "taskId": "SX-4-4-relearn",
+          "reasonCode": "R2_RELEARN",
+          "questionIds": [
+            "candidate-SX44-001"
+          ],
+          "title": "回炉：重做 1 道客观错题（自动判分）"
+        }
+      ],
+      "currentPlanItems": [
+        {
+          "taskId": "SX-4-4-read",
+          "reasonCode": "R2_RELEARN",
+          "title": "回炉：读课本 4.4 + 例题，说出定义域与图象要点"
+        },
+        {
+          "taskId": "SX-4-4-drill",
+          "reasonCode": "R3_NEXT_STEP",
+          "title": "遮答案重做例题 + 基础题 5—8 道"
+        }
+      ]
+    },
+    "passed": {
+      "judgement": "已过关/PASS_OBJECTIVE",
+      "passedAt": "2026-12-28",
+      "cleared": {
+        "qid": "candidate-SX44-001",
+        "state": "已过关",
+        "attempts": 2,
+        "okCount": 1,
+        "wrongCount": 1,
+        "clearedCount": 1,
+        "reopenedCount": 0,
+        "lastVerdict": "correct",
+        "lastMode": "relearn",
+        "lastDay": "2026-12-28",
+        "lastTs": 1798421400000
+      },
+      "dueReason": "DQ_EMPTY_WAITING_INTERVAL",
+      "nextDueCurrentEngine": "2026-12-31",
+      "currentEngineEntry": {
+        "unitId": "SX-4-4",
+        "due": "2026-12-31",
+        "kind": "due",
+        "times": 1,
+        "intervalIndex": 1,
+        "lastReviewedAt": "2026-12-28"
+      },
+      "candidateSchedule": [
+        {
+          "step": 1,
+          "intervalDays": 1,
+          "due": "2026-12-29"
+        },
+        {
+          "step": 2,
+          "intervalDays": 3,
+          "due": "2027-01-01"
+        },
+        {
+          "step": 3,
+          "intervalDays": 7,
+          "due": "2027-01-08"
+        },
+        {
+          "step": 4,
+          "intervalDays": 14,
+          "due": "2027-01-22"
+        }
+      ],
+      "dueOn20261231": [
+        "SX-4-4-review:R1_DUE_REVIEW"
+      ],
+      "dueOn20261231Reason": "DQ_HAS_DUE_REVIEW"
+    },
+    "reopen": {
+      "judgement": "需回炉/KEEP_RELEARN",
+      "reopened": 1,
+      "dueReason": "DQ_HAS_RELEARN",
+      "dueItems": [
+        {
+          "taskId": "SX-4-4-relearn",
+          "reasonCode": "R2_RELEARN",
+          "questionIds": [
+            "candidate-SX44-002"
+          ]
+        }
+      ]
+    }
+  },
+  "e2eP203v2": {
+    "samplePath": "回执/P-203/sx44-objective-samples-20plus.json",
+    "sampleIds": [
+      "candidate-SX44-001",
+      "candidate-SX44-002",
+      "candidate-SX44-003",
+      "candidate-SX44-004",
+      "candidate-SX44-005",
+      "candidate-SX44-006",
+      "candidate-SX44-007",
+      "candidate-SX44-008",
+      "candidate-SX44-009",
+      "candidate-SX44-010",
+      "candidate-SX44-011",
+      "candidate-SX44-012",
+      "candidate-SX44-013",
+      "candidate-SX44-014",
+      "candidate-SX44-015",
+      "candidate-SX44-016",
+      "candidate-SX44-017",
+      "candidate-SX44-018",
+      "candidate-SX44-019",
+      "candidate-SX44-020",
+      "candidate-SX44-021",
+      "candidate-SX44-022",
+      "candidate-SX44-023",
+      "candidate-SX44-024",
+      "candidate-SX44-025"
+    ],
+    "kinds": {
+      "choice": 17,
+      "fill": 8
+    },
+    "allRight": {
+      "judgement": "已过关/PASS_OBJECTIVE",
+      "passedAt": "2026-12-27",
+      "attempts": 25,
+      "correct": 25
+    },
+    "allWrong": {
+      "judgement": "需回炉/KEEP_RELEARN",
+      "pending": 25,
+      "taskId": "SX-4-4-relearn",
+      "questionIdCount": 25,
+      "minutes": 20,
+      "title": "回炉：重做 25 道客观错题（自动判分）",
+      "dueReason": "DQ_HAS_RELEARN"
+    },
+    "wrong1": {
+      "judgement": "需回炉/KEEP_RELEARN",
+      "pending": [
+        "candidate-SX44-001"
+      ],
+      "dueReason": "DQ_HAS_RELEARN",
+      "dueItems": [
+        {
+          "taskId": "SX-4-4-relearn",
+          "reasonCode": "R2_RELEARN",
+          "questionIds": [
+            "candidate-SX44-001"
+          ],
+          "minutes": 5,
+          "title": "回炉：重做 1 道客观错题（自动判分）"
+        }
+      ],
+      "candidatePlanItems": [
+        {
+          "taskId": "SX-4-4-relearn",
+          "reasonCode": "R2_RELEARN",
+          "questionIds": [
+            "candidate-SX44-001"
+          ]
+        }
+      ]
+    },
+    "passed": {
+      "judgement": "已过关/PASS_OBJECTIVE",
+      "passedAt": "2026-12-28",
+      "cleared": {
+        "qid": "candidate-SX44-001",
+        "state": "已过关",
+        "attempts": 2,
+        "okCount": 1,
+        "wrongCount": 1,
+        "clearedCount": 1,
+        "reopenedCount": 0,
+        "lastVerdict": "correct",
+        "lastMode": "relearn",
+        "lastDay": "2026-12-28",
+        "lastTs": 1798421400000
+      },
+      "dueReason": "DQ_EMPTY_WAITING_INTERVAL",
+      "nextDueCurrentEngine": "2026-12-31",
+      "currentEngineEntry": {
+        "unitId": "SX-4-4",
+        "due": "2026-12-31",
+        "kind": "due",
+        "times": 1,
+        "intervalIndex": 1,
+        "lastReviewedAt": "2026-12-28"
+      },
+      "candidateSchedule": [
+        {
+          "step": 1,
+          "intervalDays": 1,
+          "due": "2026-12-29"
+        },
+        {
+          "step": 2,
+          "intervalDays": 3,
+          "due": "2027-01-01"
+        },
+        {
+          "step": 3,
+          "intervalDays": 7,
+          "due": "2027-01-08"
+        },
+        {
+          "step": 4,
+          "intervalDays": 14,
+          "due": "2027-01-22"
+        }
+      ],
+      "dueOn20261231": [
+        "SX-4-4-review:R1_DUE_REVIEW"
+      ],
+      "dueOn20261231Reason": "DQ_HAS_DUE_REVIEW"
+    },
+    "reopen": {
+      "judgement": "需回炉/KEEP_RELEARN",
+      "reopened": 1,
+      "dueReason": "DQ_HAS_RELEARN",
+      "dueItems": [
+        {
+          "taskId": "SX-4-4-relearn",
+          "reasonCode": "R2_RELEARN",
+          "questionIds": [
+            "candidate-SX44-006"
+          ]
+        }
+      ]
+    },
+    "selfOnly": {
+      "judgement": "未学/EVIDENCE_MISSING",
+      "attempts": 0,
+      "selfCount": 25,
+      "dueReason": "DQ_EMPTY_SELF_ONLY",
+      "planItems": [
+        "SX-4-4-objective-check:R3_NEXT_STEP"
+      ]
+    },
+    "selfAfterWrong": {
+      "selfCount": 25,
+      "pending": 25,
+      "dueReason": "DQ_HAS_RELEARN"
+    }
+  },
+  "r4NewUnit": {
+    "packV01": "回执/P-208/stage-pack.example.v0.1.json",
+    "packV01Sha": "3000e3e71832e24e",
+    "singleSliceWaiting": {
+      "items": [],
+      "noNextReason": "NO_NEXT_UNIT_SINGLE_SLICE",
+      "nextUnitId": "",
+      "deferred": 0
+    },
+    "twoUnitWaiting": {
+      "judgement": "已过关/PASS_OBJECTIVE",
+      "dueReason": "DQ_EMPTY_WAITING_INTERVAL",
+      "nextDue": "2026-12-31",
+      "capacityMin": 25,
+      "items": [
+        {
+          "taskId": "SX-4-5-read",
+          "unitId": "SX-4-5",
+          "kind": "new-unit",
+          "reasonCode": "R4_NEW_UNIT",
+          "minutes": 10,
+          "source": "phasePack",
+          "title": "读课本 4.5 + 例题，说出零点与二分法要点（待 P-402 内容确认）"
+        }
+      ],
+      "nextUnitId": "SX-4-5",
+      "noNextReason": "",
+      "deferred": 0,
+      "packUnchanged": true
+    },
+    "wrong1On1228": {
+      "judgement": "需回炉/KEEP_RELEARN",
+      "items": [
+        "SX-4-4-relearn:R2_RELEARN"
+      ],
+      "nextUnitId": ""
+    },
+    "dueOn1231": {
+      "judgement": "已过关/PASS_OBJECTIVE",
+      "dueReason": "DQ_HAS_DUE_REVIEW",
+      "items": [
+        "SX-4-4-review:R1_DUE_REVIEW"
+      ],
+      "nextUnitId": ""
+    },
+    "staleOn20270215": {
+      "judgement": "已过关/STALE",
+      "items": [
+        "SX-4-4-review:R1_DUE_REVIEW:stale=true"
+      ],
+      "nextUnitId": ""
+    },
+    "toTodayPlan": {
+      "r4": [
+        {
+          "unitId": "SX-4-5",
+          "taskId": "SX-4-5-read",
+          "title": "读课本 4.5 + 例题，说出零点与二分法要点（待 P-402 内容确认）",
+          "reasonCode": "R4",
+          "minutes": 10,
+          "source": "phasePack"
+        }
+      ],
+      "r1": {
+        "unitId": "SX-4-4",
+        "taskId": "SX-4-4-review",
+        "title": "到期复习：4.4 对数函数",
+        "reasonCode": "R1",
+        "minutes": 5,
+        "source": "dueQueue"
+      }
+    },
+    "capacityDeferred": {
+      "capacityMin": 5,
+      "items": [],
+      "deferred": [
+        {
+          "taskId": "SX-4-5-read",
+          "unitId": "SX-4-5",
+          "reasonCode": "R4_NEW_UNIT",
+          "minutes": 10,
+          "source": "phasePack",
+          "deferredReason": "CAPACITY"
+        }
+      ],
+      "nextUnitId": "SX-4-5",
+      "noNextReason": ""
+    },
+    "hSegmentCount": 18,
+    "legacyPassed": 80,
+    "legacyTotal": 80
+  },
+  "results": [
+    {
+      "name": "A1 原始 6.1 证据 nextDayPreviewOnly=true / nextDayConfirmed=false",
+      "ok": true,
+      "detail": "第 5 步已用选择器注入 2026-12-28 做结构预览，未到真实次日；不得当作已确认的次日真用证据。"
+    },
+    {
+      "name": "A2 原始 6.1 证据 8 项检查全 PASS",
+      "ok": true,
+      "detail": "{\"step1_openToday\":true,\"step2_seeItems\":true,\"step3_enterLesson\":true,\"step3_enterPractice\":true,\"step4_doRecorded\":true,\"step4_finishBlock\":true,\"step4_todayUpdated\":true,\"step5_nextDayPreview\":true}"
+    },
+    {
+      "name": "A3 原始注入预览：次日仍是同节两件 R3_NEXT_STEP",
+      "ok": true,
+      "detail": "[[\"SX-4-4-read\",\"R3_NEXT_STEP\"],[\"SX-4-4-drill\",\"R3_NEXT_STEP\"]]"
+    },
+    {
+      "name": "A4 原始注入预览：section 状态=在学，due=[]",
+      "ok": true,
+      "detail": "{\"state\":\"在学\",\"passed\":0,\"typePassed\":0,\"typeCount\":5}"
+    },
+    {
+      "name": "A5 本目录 Electron 复跑（注入 2026-12-28）8 项 PASS",
+      "ok": true,
+      "detail": "at=2026-12-28T08:47:19.905Z"
+    },
+    {
+      "name": "A6 本目录复跑：次日 items 与原始证据一致",
+      "ok": true,
+      "detail": "[\"SX-4-4-read\",\"SX-4-4-drill\"]"
+    },
+    {
+      "name": "A7 本目录复跑：section=在学、due=[]、预览标记仍为 previewOnly",
+      "ok": true,
+      "detail": "第 5 步已用选择器注入 2026-12-28 做结构预览，未到真实次日；不得当作已确认的次日真用证据。"
+    },
+    {
+      "name": "A8 纯函数重放 12-27：两项 R3 + judgement=未学/EVIDENCE_MISSING + 自评 1 客观 0",
+      "ok": true,
+      "detail": "\"仅自评 1 条，不计过关；尚无客观作答\""
+    },
+    {
+      "name": "A9 纯函数重放 注入 12-28：与 12-27 完全同两件（次日不变）",
+      "ok": true,
+      "detail": "today=2026-12-28"
+    },
+    {
+      "name": "A10 纯函数重放 12-28：reviewQueue=[]（无 passedAt 未过关不入间隔队列）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A11 dueQueue=[]：12-27 实测 due 为空，且自评事件不产生任何 due/relearn 项",
+      "ok": true,
+      "detail": "objective attempts=0（自评被排除）"
+    },
+    {
+      "name": "B1 真实数据目录 D:\\Data\\ShouzhongZhitong 在 2026-12-28 无写入（无真实次日证据）",
+      "ok": true,
+      "detail": "最后写入：D:\\Data\\ShouzhongZhitong\\Local Storage\\leveldb\\000094.log @ 2026-12-29T08:28:49.981Z；realMaxDay=2026-12-29"
+    },
+    {
+      "name": "B2 真实次日证据结论=待核：未取到真实次日证据",
+      "ok": true,
+      "detail": "待核：未取到真实次日证据（真实数据最后写入 2026-12-29，非 2026-12-28）"
+    },
+    {
+      "name": "B3 confirm-five 用临时 profile 且在 finally 删除（注入结果不落真实数据）",
+      "ok": true,
+      "detail": "confirm-five-step.cjs:14,248"
+    },
+    {
+      "name": "B4 受控临时目录＋系统日 2026-12-28（不注入日期）复现 PASS",
+      "ok": true,
+      "detail": "rendererDay=2026-12-28；本文件是临时数据目录＋系统日 2026-12-28 的受控复现；不是用户真实数据"
+    },
+    {
+      "name": "B5 受控次日：仍同节两件 R3 / judgement=未学 仅自评 1 / section=在学",
+      "ok": true,
+      "detail": "{\"state\":\"未学\",\"reasonCode\":\"EVIDENCE_MISSING\",\"detail\":\"仅自评 1 条，不计过关；尚无客观作答\",\"attempts\":0,\"selfCount\":1,\"passedAt\":\"\"}"
+    },
+    {
+      "name": "B6 受控次日：dueQueue=[] 且 errorQueue=[]（自评不产生错题）",
+      "ok": true,
+      "detail": "due=0 errors=0"
+    },
+    {
+      "name": "C1a 自评不计掌握：attempts=0 selfCount=1，judgement=未学/EVIDENCE_MISSING",
+      "ok": true,
+      "detail": "仅自评 1 条，不计过关；尚无客观作答"
+    },
+    {
+      "name": "C1b 自评不进回炉：题目状态 total=0 pending=0，dueQueue 空且原因=DQ_EMPTY_SELF_ONLY",
+      "ok": true,
+      "detail": "DQ_EMPTY_SELF_ONLY / 只有自评，无客观作答（自评不计掌握），不产生到期或回炉任务"
+    },
+    {
+      "name": "C1c 自评后次日不再原地两件：候选只给 1 件补客观题（R3, SX-4-4-objective-check）",
+      "ok": true,
+      "detail": "[\"SX-4-4-objective-check\"]"
+    },
+    {
+      "name": "C1d 自评事件 isObjectiveAttempt=false（即使带布尔 correct 也排除 self）",
+      "ok": true,
+      "detail": "self 排除"
+    },
+    {
+      "name": "C1e G6 严格门槛（第六棒改写原宽门槛断言）：refs.evidenceMode=self/none 排除；refs.evidenceMode=auto+value.self=false 才通过；旧 value.evidenceMode=auto 须迁移；缺 evidenceMode 不计",
+      "ok": true,
+      "detail": "G6 strict; legacy value.evidenceMode=auto 仅经 migrateLegacyAttemptEvent→refs.evidenceMode=auto 后计入"
+    },
+    {
+      "name": "C2a 客观答错→单元降为需回炉（KEEP_RELEARN，0/1）",
+      "ok": true,
+      "detail": "客观作答 0/1（0%），错题待回炉 1 题"
+    },
+    {
+      "name": "C2b 题目状态=q 需回炉，pendingQuestionIds=[candidate-SX44-01]",
+      "ok": true,
+      "detail": "[\"candidate-SX44-01\"]"
+    },
+    {
+      "name": "C2c dueQueue 非空路径：1 项 R2_RELEARN（taskId=SX-4-4-relearn）原因码 DQ_HAS_RELEARN",
+      "ok": true,
+      "detail": "DQ_HAS_RELEARN / 有客观错题待回炉，进 nextDay todayPlan（R2_RELEARN）"
+    },
+    {
+      "name": "C2d 候选次日计划首项=R2 回炉客观错题，带 questionIds",
+      "ok": true,
+      "detail": "回炉：重做 1 道客观错题（自动判分）"
+    },
+    {
+      "name": "C2e 现 ScheduleEngine 的缺口证据：R2 落到 items[0]「读课本」而非回炉题",
+      "ok": true,
+      "detail": "当前 R2 标题=回炉：读课本 4.4 + 例题，说出定义域与图象要点"
+    },
+    {
+      "name": "C3a 19 对 1 错：未达回炉通过（pending=1，需回炉）",
+      "ok": true,
+      "detail": "客观作答 19/20（95%），错题待回炉 1 题"
+    },
+    {
+      "name": "C3b 回炉答对：pending=0，20/20 重回已过关，passedAt=2026-12-28（注：stats.relearnPassed=0 因最新判定已为对，通过题数由 C3c clearedCount 记）",
+      "ok": true,
+      "detail": "客观作答 20/20（100%） / passedAt=2026-12-28 / relearnPassed=0"
+    },
+    {
+      "name": "C3c 题目状态机：q20 需回炉→已过关（clearedCount=1）",
+      "ok": true,
+      "detail": "{\"qid\":\"cand-q20\",\"state\":\"已过关\",\"attempts\":2,\"okCount\":1,\"wrongCount\":1,\"clearedCount\":1,\"reopenedCount\":0,\"lastVerdict\":\"correct\",\"lastMode\":\"relearn\",\"lastDay\":\"2026-12-28\",\"lastTs\":1798421400000}"
+    },
+    {
+      "name": "C3d 现 ReviewEngine 观察：回炉通过当日 relearn 事件被当首档复测→due=2026-12-31（跳过 +1 天档）",
+      "ok": true,
+      "detail": "{\"unitId\":\"SX-4-4\",\"due\":\"2026-12-31\",\"kind\":\"due\",\"times\":1,\"intervalIndex\":1,\"lastReviewedAt\":\"2026-12-28\"}"
+    },
+    {
+      "name": "C3e 通过当天 dueQueue 空且原因=DQ_EMPTY_WAITING_INTERVAL（nextDue=2026-12-31）",
+      "ok": true,
+      "detail": "DQ_EMPTY_WAITING_INTERVAL / 已过关，下一档到期日未到（下一档：2026-12-31）"
+    },
+    {
+      "name": "C3f 候选间隔表 1/3/7/14：passDay 2026-12-28 → 到期 12-29 / 01-01 / 01-08 / 01-22",
+      "ok": true,
+      "detail": "[\"2026-12-29\",\"2027-01-01\",\"2027-01-08\",\"2027-01-22\"]"
+    },
+    {
+      "name": "C3g 现引擎连续复测对：12-31→due 01-07→due 01-21→stale（3/7/14 档）",
+      "ok": true,
+      "detail": "due=2027-01-07→2027-01-21；stale=1"
+    },
+    {
+      "name": "C4a 到期日 12-31：dueQueue 非空 R1_DUE_REVIEW（taskId=SX-4-4-review）原因码 DQ_HAS_DUE_REVIEW",
+      "ok": true,
+      "detail": "SX-4-4-review:R1_DUE_REVIEW"
+    },
+    {
+      "name": "C4b 候选次日计划在到期日给 R1 复测（不重复 read/drill）",
+      "ok": true,
+      "detail": "[\"SX-4-4-review\"]"
+    },
+    {
+      "name": "C4c 过关后复测答错→回炉重开（需回炉，q01 reopened=1）",
+      "ok": true,
+      "detail": "客观作答 19/20（95%），错题待回炉 1 题"
+    },
+    {
+      "name": "C4d 重开后 dueQueue 非空=R2_RELEARN 原因码 DQ_HAS_RELEARN",
+      "ok": true,
+      "detail": "DQ_HAS_RELEARN"
+    },
+    {
+      "name": "C5a 无任何证据：dueQueue 空原因=DQ_EMPTY_NO_OBJECTIVE_EVIDENCE",
+      "ok": true,
+      "detail": "DQ_EMPTY_NO_OBJECTIVE_EVIDENCE"
+    },
+    {
+      "name": "C5b 间隔走完进入 STALE：dueQueue 空原因=DQ_EMPTY_INTERVAL_COMPLETE（不给假任务）",
+      "ok": true,
+      "detail": "DQ_EMPTY_INTERVAL_COMPLETE"
+    },
+    {
+      "name": "C5c 证据积累中（1/20 全对、无错题）：dueQueue 空原因=DQ_EMPTY_NOT_PASSED_NO_PENDING",
+      "ok": true,
+      "detail": "DQ_EMPTY_NOT_PASSED_NO_PENDING"
+    },
+    {
+      "name": "C6a 阶段包只有 1 个 slice：无下一节可去（noNextReason=NO_NEXT_UNIT_SINGLE_SLICE）",
+      "ok": true,
+      "detail": "已过关未到期：已过关，下一档到期日未到（下一档：2026-12-31）（nextDue=2026-12-31） | 阶段包只有 1 个 slice（SX-4-4），没有下一节可去；下一节/下一单元待 P-208 提供"
+    },
+    {
+      "name": "C6b 现引擎已过关未到期无下一节：落到 R5_MIN_LOOP 兜底（空窗说明缺失）",
+      "ok": true,
+      "detail": "SX-4-4-min:R5_MIN_LOOP"
+    },
+    {
+      "name": "D1 finishBlock 收口后仍走旧选择器 nextActions，不走阶段包 todayPlan",
+      "ok": true,
+      "detail": "learning-session.js:210 「next = selectors().nextActions({ limit: 1 })[0] || null;」"
+    },
+    {
+      "name": "D2 WB.LS.query.dueQueue 只读旧卡片盒（xy-v2-card-review-v1），与掌握级 reviewQueue 不同源",
+      "ok": true,
+      "detail": "learning-selectors.js:323-337,433-444"
+    },
+    {
+      "name": "D3 SX-4-4 题库现状：29 active 主观教材题 + 9 needs-repair（无 objective 题）",
+      "ok": true,
+      "detail": "question-map.json SX-4-4 = 38"
+    },
+    {
+      "name": "D4 原始 6.1 实测「今日任务 0/0」与阶段包 2 件并存（P-201 账本不一致证据）",
+      "ok": true,
+      "detail": "hero 含「今日任务 0 / 0 件」+ plan.items=2"
+    },
+    {
+      "name": "E1 P-203 小样 5 道、全部 evidenceMode=auto、secId=SX-4-4、题号 candidate-SX44-001…005 齐",
+      "ok": true,
+      "detail": "4.4 对数函数 · 5 道自动可判客观题小样（候选）；ids=candidate-SX44-001,candidate-SX44-002,candidate-SX44-003,candidate-SX44-004,candidate-SX44-005"
+    },
+    {
+      "name": "E2a P-203 建议事件形（kind=quiz_attempt + refs.evidenceMode=auto + value.self=false）被候选 adapter 识别为客观作答 wrong",
+      "ok": true,
+      "detail": "refs.evidenceMode=auto result=wrong"
+    },
+    {
+      "name": "E2b 纵深防御：refs.evidenceMode=self 即使 value.self=false 且 correct=true 也排除出客观池",
+      "ok": true,
+      "detail": "refs.evidenceMode=self 被排除"
+    },
+    {
+      "name": "E2c 自评事件引用 P-203 题号：isObjectiveAttempt=false 且 objectiveAttempts=0",
+      "ok": true,
+      "detail": "self 不计客观"
+    },
+    {
+      "name": "E2d 附带发现 O1：现产品 StagePack.evidenceStats 未过滤 refs.evidenceMode=self（该事件被计 1 次客观作答）；候选 adapter 已排除（E2b）",
+      "ok": true,
+      "detail": "现产品 attempts=1，候选=排除"
+    },
+    {
+      "name": "E3a 5 道 P-203 题号全自评：attempts=0 selfCount=5，judgement=未学/EVIDENCE_MISSING，passedAt 空（不写已过关）",
+      "ok": true,
+      "detail": "仅自评 5 条，不计过关；尚无客观作答 / passedAt=\"\""
+    },
+    {
+      "name": "E3b 自评不进回炉：题级 total=0 pending=0，dueQueue 空且 reason=DQ_EMPTY_SELF_ONLY",
+      "ok": true,
+      "detail": "DQ_EMPTY_SELF_ONLY / 只有自评，无客观作答（自评不计掌握），不产生到期或回炉任务"
+    },
+    {
+      "name": "E3c 自评后次日候选计划只给 1 件补客观题（SX-4-4-objective-check R3），无 R2 回炉、无同节两件",
+      "ok": true,
+      "detail": "[\"SX-4-4-objective-check:R3_NEXT_STEP\"]"
+    },
+    {
+      "name": "E4a 5 道 auto 小样答错 1 题（001）：attempts=5 correct=4 pending=1 → 需回炉/KEEP_RELEARN",
+      "ok": true,
+      "detail": "客观作答 4/5（80%），错题待回炉 1 题"
+    },
+    {
+      "name": "E4b 题级状态：candidate-SX44-001 需回炉，其余 4 题已过关，pendingCount=1",
+      "ok": true,
+      "detail": "[\"candidate-SX44-001\"]"
+    },
+    {
+      "name": "E4c 12-28 dueQueue 非空：1 项 R2_RELEARN（SX-4-4-relearn），questionIds=[candidate-SX44-001]，reason=DQ_HAS_RELEARN",
+      "ok": true,
+      "detail": "DQ_HAS_RELEARN / [\"candidate-SX44-001\"]"
+    },
+    {
+      "name": "E4d 端到端贯通：12-28 候选次日计划首项=R2 回炉且 questionIds[0]=candidate-SX44-001，仅 1 件（无同节两件）",
+      "ok": true,
+      "detail": "回炉：重做 1 道客观错题（自动判分） | [\"candidate-SX44-001\"]"
+    },
+    {
+      "name": "E4e 现产品 StagePack.plan 仍把 R2 落到读课本（首项「回炉：读课本…」且无 questionIds）；候选接管证据（G-06）",
+      "ok": true,
+      "detail": "现产品首项=回炉：读课本 4.4 + 例题，说出定义域与图象要点"
+    },
+    {
+      "name": "E5a 20 题（P-203 5 道 + 15 夹具）答错 1 题：attempts=20 correct=19 pending=1 需回炉、passedAt 空；12-28 R2 仍带 candidate-SX44-001",
+      "ok": true,
+      "detail": "客观作答 19/20（95%），错题待回炉 1 题 / passedAt=\"\""
+    },
+    {
+      "name": "E5b 12-28 回炉 candidate-SX44-001 答对（mode=relearn）→ 20/20 已过关/PASS_OBJECTIVE，passedAt=2026-12-28，q001 clearedCount=1",
+      "ok": true,
+      "detail": "客观作答 20/20（100%） / passedAt=2026-12-28 / cleared=1"
+    },
+    {
+      "name": "E5c 回炉通过当日 dueQueue 空且 reason=DQ_EMPTY_WAITING_INTERVAL，nextDue=2026-12-31（现 ReviewEngine 首档跳过 +1 天，G-07 复现于 P-203 题号）",
+      "ok": true,
+      "detail": "DQ_EMPTY_WAITING_INTERVAL / nextDue=2026-12-31 / entry={\"unitId\":\"SX-4-4\",\"due\":\"2026-12-31\",\"kind\":\"due\",\"times\":1,\"intervalIndex\":1,\"lastReviewedAt\":\"2026-12-28\"}"
+    },
+    {
+      "name": "E5d 候选口径到期 1/3/7/14 天：passedAt=2026-12-28 → 12-29 / 01-01 / 01-08 / 01-22",
+      "ok": true,
+      "detail": "[\"2026-12-29\",\"2027-01-01\",\"2027-01-08\",\"2027-01-22\"]"
+    },
+    {
+      "name": "E5e 到期日 2026-12-31（现引擎口径）：dueQueue 给 R1_DUE_REVIEW（SX-4-4-review），reason=DQ_HAS_DUE_REVIEW；候选次日计划首项=R1",
+      "ok": true,
+      "detail": "DQ_HAS_DUE_REVIEW / [\"SX-4-4-review\"]"
+    },
+    {
+      "name": "E6a 回炉待办上追加自评 selfVerdict=pass：q001 仍待回炉、dueQueue 仍 R2 带 q001（自评清不掉回炉）",
+      "ok": true,
+      "detail": "selfCount=1 pending=[\"candidate-SX44-001\"]"
+    },
+    {
+      "name": "E6b 过关后复测再错（candidate-SX44-002, mode=review）→ 重开需回炉 reopened=1，dueQueue 给 R2 带 candidate-SX44-002",
+      "ok": true,
+      "detail": "客观作答 19/20（95%），错题待回炉 1 题 / reopened=1"
+    },
+    {
+      "name": "F1 P-203 20plus 候选包：schema v2、25 道 candidate-SX44-001…025、全部 evidenceMode=auto、secId=SX-4-4、T1—T5 全覆盖、001—005 与第一棒逐字段一致",
+      "ok": true,
+      "detail": "items=25；types={\"SX-4-4-T1\":3,\"SX-4-4-T2\":9,\"SX-4-4-T3\":5,\"SX-4-4-T4\":4,\"SX-4-4-T5\":4}"
+    },
+    {
+      "name": "F2 25 道 20plus 事件（含 refs.nodeIds 与 answerRuleVersion）全部被候选 adapter 识别：choice 17 / fill 8，qid 一一对应",
+      "ok": true,
+      "detail": "attempts=25；kinds={\"choice\":17,\"fill\":8}"
+    },
+    {
+      "name": "F3 25 道候选用 25 道候选题号全答对：attempts=25 correct=25 ratio=1 → 已过关/PASS_OBJECTIVE，passedAt=2026-12-27，题级 25/25 已过关",
+      "ok": true,
+      "detail": "客观作答 25/25（100%） / passedAt=2026-12-27"
+    },
+    {
+      "name": "F4a 25 道全答错：attempts=25 wrong=25 pending=25 → 需回炉/KEEP_RELEARN，题级 25 题全部需回炉",
+      "ok": true,
+      "detail": "客观作答 0/25（0%），错题待回炉 25 题"
+    },
+    {
+      "name": "F4b 25 道全错→12-28 dueQueue：1 项 SX-4-4-relearn（R2_RELEARN），questionIds=全 25 道，minutes=20，DQ_HAS_RELEARN",
+      "ok": true,
+      "detail": "questionIds=25，minutes=20，DQ_HAS_RELEARN"
+    },
+    {
+      "name": "F5a 25 道答错 1 题（candidate-SX44-001）：attempts=25 correct=24 ratio=96% pending=1 → 需回炉，passedAt 空，仅 q001 需回炉",
+      "ok": true,
+      "detail": "客观作答 24/25（96%），错题待回炉 1 题 / passedAt=\"\""
+    },
+    {
+      "name": "F5b 12-28 题号贯通（无夹具）：dueQueue 1 项 SX-4-4-relearn R2 带 [candidate-SX44-001] minutes=5 DQ_HAS_RELEARN；候选次日计划首项为同一任务，仅 1 件",
+      "ok": true,
+      "detail": "DQ_HAS_RELEARN / [\"candidate-SX44-001\"]"
+    },
+    {
+      "name": "F5c 12-28 回炉 q001 答对（mode=relearn）→ 25/25 已过关/PASS_OBJECTIVE，passedAt=2026-12-28，q001 clearedCount=1，pending=0",
+      "ok": true,
+      "detail": "客观作答 25/25（100%） / passedAt=2026-12-28 / cleared=1"
+    },
+    {
+      "name": "F5d 回炉通过当日 dueQueue 空且 reason=DQ_EMPTY_WAITING_INTERVAL，nextDue=2026-12-31（现引擎首档跳过 +1 天，G-07 于 25 道候选复现）；候选 1/3/7/14=12-29/01-01/01-08/01-22",
+      "ok": true,
+      "detail": "DQ_EMPTY_WAITING_INTERVAL / nextDue=2026-12-31 / entry={\"unitId\":\"SX-4-4\",\"due\":\"2026-12-31\",\"kind\":\"due\",\"times\":1,\"intervalIndex\":1,\"lastReviewedAt\":\"2026-12-28\"}"
+    },
+    {
+      "name": "F5e 12-31 到期日（现引擎口径）：dueQueue 1 项 SX-4-4-review R1_DUE_REVIEW，DQ_HAS_DUE_REVIEW；候选次日计划首项=R1",
+      "ok": true,
+      "detail": "DQ_HAS_DUE_REVIEW / [\"SX-4-4-review:R1_DUE_REVIEW\"]"
+    },
+    {
+      "name": "F5f 过关后 12-31 复测再错（candidate-SX44-006, mode=review）→ 需回炉、q006 reopenedCount=1，dueQueue R2 questionIds=[candidate-SX44-006]，DQ_HAS_RELEARN",
+      "ok": true,
+      "detail": "客观作答 24/25（96%），错题待回炉 1 题 / reopened=1"
+    },
+    {
+      "name": "F6a 25 道全自评：attempts=0 selfCount=25、未学/EVIDENCE_MISSING、passedAt 空、题级 total=0/pending=0、dueQueue DQ_EMPTY_SELF_ONLY、次日仅 1 件 objective-check（R3）",
+      "ok": true,
+      "detail": "仅自评 25 条，不计过关；尚无客观作答 / DQ_EMPTY_SELF_ONLY / [\"SX-4-4-objective-check:R3_NEXT_STEP\"]"
+    },
+    {
+      "name": "F6b 25 道全错后追加 25 条自评 pass：selfCount=25 但 pending 仍 25、dueQueue 仍 R2 全 25 题号（自评清不掉回炉）",
+      "ok": true,
+      "detail": "selfCount=25 pending=25 / DQ_HAS_RELEARN"
+    },
+    {
+      "name": "H1 单 slice 等待期：items=[]、noNextReason=NO_NEXT_UNIT_SINGLE_SLICE、nextUnitId=\"\"、deferred=[]",
+      "ok": true,
+      "detail": "items=[] / noNextReason=NO_NEXT_UNIT_SINGLE_SLICE / deferred=0"
+    },
+    {
+      "name": "H2 两单元等待期（P-208 v0.1 示例）：1 件 SX-4-5-read，kind=new-unit、R4_NEW_UNIT、minutes=10、source=phasePack、nextUnitId=SX-4-5、noNextReason=\"\"",
+      "ok": true,
+      "detail": "{\"items\":[{\"taskId\":\"SX-4-5-read\",\"unitId\":\"SX-4-5\",\"kind\":\"new-unit\",\"reasonCode\":\"R4_NEW_UNIT\",\"minutes\":10,\"source\":\"phasePack\",\"title\":\"读课本 4.5 + 例题，说出零点与二分法要点（待 P-402 内容确认）\"}],\"nextUnitId\":\"SX-4-5\",\"noNextReason\":\"\",\"dq\":\"DQ_EMPTY_WAITING_INTERVAL\",\"nextDue\":\"2026-12-31\"}"
+    },
+    {
+      "name": "H2b R4 无副作用：PACK2 未被改写、dueQueue 仍空且无 R4 条目（DQ_EMPTY_WAITING_INTERVAL）、题级 pending=0/25 已过关不变",
+      "ok": true,
+      "detail": "packSame=true / dq=DQ_EMPTY_WAITING_INTERVAL / pending=0"
+    },
+    {
+      "name": "H3 12-28 错 1 题（两单元）：只出 R2 回炉 SX-4-4-relearn（questionIds=[candidate-SX44-001]），不出 R4",
+      "ok": true,
+      "detail": "{\"items\":[\"SX-4-4-relearn:R2_RELEARN\"],\"nextUnitId\":\"\",\"deferred\":0}"
+    },
+    {
+      "name": "H4 12-31 到期（两单元）：只出 R1 到期复习 SX-4-4-review，不出 R4",
+      "ok": true,
+      "detail": "{\"items\":[\"SX-4-4-review:R1_DUE_REVIEW\"],\"dq\":\"DQ_HAS_DUE_REVIEW\",\"nextUnitId\":\"\"}"
+    },
+    {
+      "name": "H4b STALE（两单元）：仍优先 R1 到期监控 SX-4-4-review（stale=true），不出 R4",
+      "ok": true,
+      "detail": "{\"judgement\":\"已过关/STALE\",\"items\":[\"SX-4-4-review:R1_DUE_REVIEW:stale=true\"],\"nextUnitId\":\"\"}"
+    },
+    {
+      "name": "H5 两单元映射 todayPlan：R4 项 reasonCode=R4、source=phasePack、taskId=SX-4-5-read；R1 项 reasonCode=R1、source=dueQueue、taskId=SX-4-4-review；两者 taskId 不重复且同 taskId 去重",
+      "ok": true,
+      "detail": "{\"r4\":{\"unitId\":\"SX-4-5\",\"taskId\":\"SX-4-5-read\",\"title\":\"读课本 4.5 + 例题，说出零点与二分法要点（待 P-402 内容确认）\",\"reasonCode\":\"R4\",\"minutes\":10,\"source\":\"phasePack\"},\"r1\":{\"unitId\":\"SX-4-4\",\"taskId\":\"SX-4-4-review\",\"title\":\"到期复习：4.4 对数函数\",\"reasonCode\":\"R1\",\"minutes\":5,\"source\":\"dueQueue\"},\"combined\":[\"SX-4-4-review:R1:dueQueue\",\"SX-4-5-read:R4:phasePack\"]}"
+    },
+    {
+      "name": "H5b 容量不足（capacityMin=5 < R4 10min）：R4 进 deferred 标 deferredReason=CAPACITY、items=[]、无 overflow:true、nextUnitId 仍=SX-4-5",
+      "ok": true,
+      "detail": "{\"cap\":5,\"items\":[],\"deferred\":[{\"taskId\":\"SX-4-5-read\",\"deferredReason\":\"CAPACITY\"}],\"nextUnitId\":\"SX-4-5\"}"
+    },
+    {
+      "name": "H6 原 A—F 段 80/80 不回归（H 段前快照 80 条全部 PASS）",
+      "ok": true,
+      "detail": "legacy=80/80"
+    },
+    {
+      "name": "G1 P-203 G6 严格门槛：canonical quiz_attempt+refs.questionId+refs.evidenceMode=auto+value.self=false 通过；kind=objective_attempt/缺 mode/缺 qid/缺 self/self=true 全部拒绝",
+      "ok": true,
+      "detail": "G6 strict only; no wide fallback"
+    },
+    {
+      "name": "G2 旧 shape A（quiz_attempt + value.evidenceMode=auto + value.self=false + refs 无 mode）一次性迁移：accepted/migrated、归一后 refs.evidenceMode=auto 且通过 G6、原事件不被改写",
+      "ok": true,
+      "detail": "{\"shape\":\"legacy_quiz_attempt_value_evidenceMode\",\"reason\":null,\"origRefs\":{\"questionId\":\"g6-q2\",\"subject\":\"SX\",\"secId\":\"SX-4-4\",\"unitId\":\"SX-4-4\",\"typeId\":\"SX-4-4-T1\"}}"
+    },
+    {
+      "name": "G3 旧 shape B（kind=objective_attempt + 显式 evidenceMode=auto）迁移：归一为 quiz_attempt + refs.questionId + refs.evidenceMode=auto + value.self=false，且通过 G6；原事件不被改写",
+      "ok": true,
+      "detail": "{\"shape\":\"legacy_objective_attempt_kind\",\"eventKind\":\"quiz_attempt\"}"
+    },
+    {
+      "name": "G4 宽门槛记录不再默许：缺 evidenceMode（quiz_attempt/objective_attempt）、缺 self、self=true、refs.evidenceMode=self/none、缺 questionId、旧形状缺布尔判定 → 一律拒绝且 objectiveAttempts=0",
+      "ok": true,
+      "detail": "{\"noMode\":\"LEGACY_MISSING_EVIDENCE_MODE\",\"noSelf\":\"LEGACY_SELF_NOT_FALSE\",\"legacyBNoMode\":\"LEGACY_MISSING_EVIDENCE_MODE\",\"noVerdict\":\"LEGACY_MISSING_VERDICT\"}"
+    },
+    {
+      "name": "G5 兼容与计数：canonical G6 + 旧 shape A + 旧 shape B 混合 → objectiveAttempts 3 条（q1/q2/q3），宽门槛/自评不计；原旧 objEv 夹具仍由迁移层计入（89/89 基线不回退）",
+      "ok": true,
+      "detail": "[\"g6-q1:true\",\"g6-q2:false\",\"g6-q3:true\"]"
+    },
+    {
+      "name": "G6 空窗日 H1：toTodayPlan 输出 items=[]/deferred=[]/emptyState.reason=NO_NEXT_UNIT_SINGLE_SLICE（由 noNextReason 映射）、title/message 非空、nextStep 可选；合法枚举 3 项",
+      "ok": true,
+      "detail": "{\"noNextReason\":\"NO_NEXT_UNIT_SINGLE_SLICE\",\"emptyState\":{\"reason\":\"NO_NEXT_UNIT_SINGLE_SLICE\",\"title\":\"今天没有可推进的学习任务\",\"message\":\"当前阶段包只有这一节，下一节尚未就绪；今天不排任务，不算失败。\",\"nextStep\":\"可以自由回看当前节，下一节就绪后再继续。\"}}"
+    },
+    {
+      "name": "G7 全顺延日 H5b：toTodayPlan 保留 deferred 项 deferredReason=CAPACITY、不套/不泄漏 overflow:true，且不产 emptyState（deferred 非空）",
+      "ok": true,
+      "detail": "{\"h5CapToday\":{\"schema\":\"workbench/today-plan/v0\",\"date\":\"2026-12-28\",\"capacityMin\":5,\"subjectName\":\"数学\",\"sliceTitle\":\"4.4 对数函数\",\"items\":[],\"deferred\":[{\"unitId\":\"SX-4-5\",\"taskId\":\"SX-4-5-read\",\"title\":\"读课本 4.5 + 例题，说出零点与二分法要点（待 P-402 内容确认）\",\"reasonCode\":\"R4\",\"minutes\":10,\"source\":\"phasePack\",\"deferredReason\":\"CAPACITY\"}],\"source\":{\"id\":\"g1-final-2027\",\"version\":\"2026-12-29.0\"}},\"mappedDeferred\":[{\"unitId\":\"SX-4-5\",\"taskId\":\"SX-4-5-read\",\"title\":\"读课本 4.5 + 例题，说出零点与二分法要点（待 P-402 内容确认）\",\"reasonCode\":\"R4\",\"minutes\":10,\"source\":\"phasePack\",\"deferredReason\":\"CAPACITY\"}]}"
+    },
+    {
+      "name": "G8 overflow 语义：单件 R1 带 overflow:true 保留（唯一例外）；R4/R2 或 deferred 项带 overflow:true 不泄漏到 todayPlan 项；deferredReason 不丢失",
+      "ok": true,
+      "detail": "single R1 overflow kept only when not deferred; deferredReason preserved"
+    },
+    {
+      "name": "G9 空窗日 only：非空窗日（H2/H4/H5b）不产 emptyState；空窗日才产 emptyState；空窗日三处视图 total=0/pending=0/dueCount=0（不塞假任务、不记失败）",
+      "ok": true,
+      "detail": "emptyState only when items=[] && deferred=[]"
+    }
+  ]
+}

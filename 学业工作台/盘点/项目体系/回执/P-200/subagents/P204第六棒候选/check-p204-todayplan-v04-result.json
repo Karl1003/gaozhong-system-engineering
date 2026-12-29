@@ -1,0 +1,316 @@
+{
+  "schema": "shouzhong/p204-todayplan-v04/v1",
+  "at": "2026-12-29T08:29:26.528Z",
+  "passed": 17,
+  "failed": 0,
+  "total": 17,
+  "contract": {
+    "path": "回执/P-201/todayPlan-contract-v0.4.md",
+    "version": "v0.4",
+    "emptyStateDefined": true
+  },
+  "scenarios": {
+    "H1_emptyWindow": {
+      "items": 0,
+      "deferred": 0,
+      "noNextReason": "NO_NEXT_UNIT_SINGLE_SLICE",
+      "plan": {
+        "schema": "workbench/today-plan/v0",
+        "date": "2026-12-28",
+        "capacityMin": 25,
+        "subjectName": "数学",
+        "sliceTitle": "4.4 对数函数",
+        "items": [],
+        "deferred": [],
+        "source": {
+          "id": "g1-final-2027",
+          "version": "2026-12-27.5"
+        },
+        "emptyState": {
+          "reason": "NO_NEXT_UNIT_SINGLE_SLICE",
+          "title": "今天没有可推进的学习任务",
+          "message": "当前阶段包只有这一节，下一节尚未就绪；今天不排任务，不算失败。",
+          "nextStep": "可以自由回看当前节，下一节就绪后再继续。"
+        }
+      },
+      "validate": {
+        "errors": [],
+        "minutes": 0,
+        "count": 0,
+        "pending": 0,
+        "dueCount": 0,
+        "views": {
+          "total": 0,
+          "pending": 0,
+          "dueCount": 0
+        }
+      }
+    },
+    "H2_waitingR4": {
+      "mapped": [
+        {
+          "unitId": "SX-4-5",
+          "taskId": "SX-4-5-read",
+          "title": "读课本 4.5 + 例题，说出零点与二分法要点（待 P-402 内容确认）",
+          "reasonCode": "R4",
+          "minutes": 10,
+          "source": "phasePack"
+        }
+      ],
+      "validate": {
+        "errors": [],
+        "minutes": 10,
+        "count": 1,
+        "pending": 1,
+        "dueCount": 0,
+        "views": {
+          "total": 1,
+          "pending": 1,
+          "dueCount": 0
+        }
+      }
+    },
+    "H3_wrongR2": {
+      "mapped": [
+        {
+          "unitId": "SX-4-4",
+          "taskId": "SX-4-4-relearn",
+          "title": "回炉：重做 1 道客观错题（自动判分）",
+          "reasonCode": "R2",
+          "minutes": 5,
+          "source": "dueQueue"
+        }
+      ],
+      "validate": {
+        "errors": [],
+        "minutes": 5,
+        "count": 1,
+        "pending": 1,
+        "dueCount": 0,
+        "views": {
+          "total": 1,
+          "pending": 1,
+          "dueCount": 0
+        }
+      }
+    },
+    "H4_dueR1": {
+      "mapped": [
+        {
+          "unitId": "SX-4-4",
+          "taskId": "SX-4-4-review",
+          "title": "到期复习：4.4 对数函数",
+          "reasonCode": "R1",
+          "minutes": 5,
+          "source": "dueQueue"
+        }
+      ],
+      "validate": {
+        "errors": [],
+        "minutes": 5,
+        "count": 1,
+        "pending": 1,
+        "dueCount": 1,
+        "views": {
+          "total": 1,
+          "pending": 1,
+          "dueCount": 1
+        }
+      }
+    },
+    "H4b_stale": {
+      "mapped": [
+        {
+          "unitId": "SX-4-4",
+          "taskId": "SX-4-4-review",
+          "title": "到期复习：4.4 对数函数",
+          "reasonCode": "R1",
+          "minutes": 5,
+          "source": "dueQueue"
+        }
+      ],
+      "validate": {
+        "errors": [],
+        "minutes": 5,
+        "count": 1,
+        "pending": 1,
+        "dueCount": 1,
+        "views": {
+          "total": 1,
+          "pending": 1,
+          "dueCount": 1
+        }
+      }
+    },
+    "H5_mixed": {
+      "mapped": [
+        {
+          "unitId": "SX-4-4",
+          "taskId": "SX-4-4-review",
+          "title": "到期复习：4.4 对数函数",
+          "reasonCode": "R1",
+          "minutes": 5,
+          "source": "dueQueue"
+        },
+        {
+          "unitId": "SX-4-5",
+          "taskId": "SX-4-5-read",
+          "title": "读课本 4.5 + 例题，说出零点与二分法要点（待 P-402 内容确认）",
+          "reasonCode": "R4",
+          "minutes": 10,
+          "source": "phasePack"
+        }
+      ],
+      "validate": {
+        "errors": [],
+        "minutes": 15,
+        "count": 2,
+        "pending": 2,
+        "dueCount": 1,
+        "views": {
+          "total": 2,
+          "pending": 2,
+          "dueCount": 1
+        }
+      }
+    },
+    "H5b_capacityDeferred": {
+      "items": [],
+      "deferred": [
+        {
+          "unitId": "SX-4-5",
+          "taskId": "SX-4-5-read",
+          "title": "读课本 4.5 + 例题，说出零点与二分法要点（待 P-402 内容确认）",
+          "reasonCode": "R4",
+          "minutes": 10,
+          "source": "phasePack",
+          "deferredReason": "CAPACITY"
+        }
+      ],
+      "validate": {
+        "errors": [],
+        "minutes": 0,
+        "count": 0,
+        "pending": 0,
+        "dueCount": 0,
+        "views": {
+          "total": 0,
+          "pending": 0,
+          "dueCount": 0
+        }
+      }
+    },
+    "negatives": {
+      "emptyStateMissing": [
+        "空窗日缺少 emptyState"
+      ],
+      "emptyStateBogusReason": [
+        "emptyState.reason 非法: BOGUS_REASON"
+      ],
+      "emptyStateEmptyTitle": [
+        "emptyState 缺 title"
+      ],
+      "nonEmptyWithEmptyState": [
+        "非空窗日不得带 emptyState"
+      ],
+      "badOverflowR4": [
+        "items 总分钟 10 超过 capacityMin 5（仅单件 R1 可带 overflow:true 例外）"
+      ],
+      "badDeferredOverflow": [
+        "deferred 项不得带 overflow:true"
+      ],
+      "badDeferredReason": [
+        "items 为空（仅全顺延日允许：deferred 非空且全部 deferredReason=CAPACITY）",
+        "deferredReason 非法: BOGUS"
+      ]
+    }
+  },
+  "advisories": [],
+  "results": [
+    {
+      "name": "C1 v0.4 严格校验器已移除 allowEmptyItems 与旧「items 为空」规则；合法合取枚举 3 项；无 ADV-01、advisories 为空",
+      "ok": true,
+      "detail": "{\"emptyReasons\":[\"NO_NEXT_UNIT_SINGLE_SLICE\",\"ALL_DONE\",\"NO_ELIGIBLE_TASK\"]}"
+    },
+    {
+      "name": "C2 toTodayPlanItems（H2）：R4_NEW_UNIT→R4/phasePack/SX-4-5-read/10min/待 P-402；H4→R1/dueQueue；H3→R2/dueQueue",
+      "ok": true,
+      "detail": "{\"h2\":[{\"unitId\":\"SX-4-5\",\"taskId\":\"SX-4-5-read\",\"title\":\"读课本 4.5 + 例题，说出零点与二分法要点（待 P-402 内容确认）\",\"reasonCode\":\"R4\",\"minutes\":10,\"source\":\"phasePack\"}],\"h4\":[{\"unitId\":\"SX-4-4\",\"taskId\":\"SX-4-4-review\",\"title\":\"到期复习：4.4 对数函数\",\"reasonCode\":\"R1\",\"minutes\":5,\"source\":\"dueQueue\"}],\"h3\":[{\"unitId\":\"SX-4-4\",\"taskId\":\"SX-4-4-relearn\",\"title\":\"回炉：重做 1 道客观错题（自动判分）\",\"reasonCode\":\"R2\",\"minutes\":5,\"source\":\"dueQueue\"}]}"
+    },
+    {
+      "name": "C3 H5 混排同 taskId 去重为 2 件（R1 review + R4 read）；planH5 无 emptyState；validate 0 错 / 15min≤25 / total=2 / dueCount=1",
+      "ok": true,
+      "detail": "{\"items\":[\"SX-4-4-review:R1:dueQueue\",\"SX-4-5-read:R4:phasePack\"],\"v\":{\"errors\":[],\"minutes\":15,\"count\":2,\"pending\":2,\"dueCount\":1,\"views\":{\"total\":2,\"pending\":2,\"dueCount\":1}}}"
+    },
+    {
+      "name": "V1 H2：1 件 R4（10min/phasePack），validate 0 错，无 emptyState，三视图 total=1/pending=1/dueCount=0",
+      "ok": true,
+      "detail": "{\"errors\":[],\"minutes\":10,\"count\":1,\"pending\":1,\"dueCount\":0,\"views\":{\"total\":1,\"pending\":1,\"dueCount\":0}}"
+    },
+    {
+      "name": "V2 H4：1 件 R1（5min/dueQueue），validate 0 错，无 emptyState，total=1/dueCount=1",
+      "ok": true,
+      "detail": "{\"errors\":[],\"minutes\":5,\"count\":1,\"pending\":1,\"dueCount\":1,\"views\":{\"total\":1,\"pending\":1,\"dueCount\":1}}"
+    },
+    {
+      "name": "V3 H3：1 件 R2（SX-4-4-relearn/dueQueue），validate 0 错，total=1/dueCount=0",
+      "ok": true,
+      "detail": "{\"errors\":[],\"minutes\":5,\"count\":1,\"pending\":1,\"dueCount\":0,\"views\":{\"total\":1,\"pending\":1,\"dueCount\":0}}"
+    },
+    {
+      "name": "V4 H4b STALE：1 件 R1（stale 保留在 proposal，不出 R4），validate 0 错，total=1/dueCount=1",
+      "ok": true,
+      "detail": "{\"j\":{\"state\":\"已过关\",\"reasonCode\":\"STALE\",\"detail\":\"已过关 25 天未复测（>14 天），进到期复习监控\",\"passedAt\":\"2026-12-28\",\"stats\":{\"unitId\":\"SX-4-4\",\"attempts\":20,\"correct\":20,\"wrong\":0,\"ratio\":1,\"uniqueQuestions\":20,\"selfCount\":0,\"selfPassCount\":0,\"anonCount\":0,\"inactiveCount\":0,\"relearnPending\":0,\"relearnPassed\":0,\"passedAt\":\"2026-12-28\",\"lastEvidenceDay\":\"2027-01-21\",\"evidenceRefs\":[\"evt_v04_p04\",\"evt_v04_p05\",\"evt_v04_p06\",\"evt_v04_p07\",\"evt_v04_p08\",\"evt_v04_p09\",\"evt_v04_p10\",\"evt_v04_p11\",\"evt_v04_p12\",\"evt_v04_p13\",\"evt_v04_p14\",\"evt_v04_p15\",\"evt_v04_p16\",\"evt_v04_p17\",\"evt_v04_p18\",\"evt_v04_p19\",\"evt_v04_r20\",\"evt_v04_rv1\",\"evt_v04_rv2\",\"evt_v04_rv3\"]}},\"v\":{\"errors\":[],\"minutes\":5,\"count\":1,\"pending\":1,\"dueCount\":1,\"views\":{\"total\":1,\"pending\":1,\"dueCount\":1}}}"
+    },
+    {
+      "name": "V5 H5b 全顺延日严格通过（无 allowEmptyItems）：items=[]、deferred=[SX-4-5-read R4/phasePack/10min/CAPACITY]、无 overflow、无 emptyState、validate 0 错、三视图 0/0/0",
+      "ok": true,
+      "detail": "{\"r\":{\"errors\":[],\"minutes\":0,\"count\":0,\"pending\":0,\"dueCount\":0,\"views\":{\"total\":0,\"pending\":0,\"dueCount\":0}},\"deferred\":[{\"unitId\":\"SX-4-5\",\"taskId\":\"SX-4-5-read\",\"title\":\"读课本 4.5 + 例题，说出零点与二分法要点（待 P-402 内容确认）\",\"reasonCode\":\"R4\",\"minutes\":10,\"source\":\"phasePack\",\"deferredReason\":\"CAPACITY\"}]}"
+    },
+    {
+      "name": "V6 H1 空窗日（PACK 单 slice + f25Day2，items=[] && deferred=[]）：toTodayPlan 产出 emptyState.reason=NO_NEXT_UNIT_SINGLE_SLICE（=noNextReason 映射），title/message 非空，validate 0 错，三视图 0/0/0",
+      "ok": true,
+      "detail": "{\"h1\":{\"items\":0,\"deferred\":0,\"noNextReason\":\"NO_NEXT_UNIT_SINGLE_SLICE\"},\"emptyState\":{\"reason\":\"NO_NEXT_UNIT_SINGLE_SLICE\",\"title\":\"今天没有可推进的学习任务\",\"message\":\"当前阶段包只有这一节，下一节尚未就绪；今天不排任务，不算失败。\",\"nextStep\":\"可以自由回看当前节，下一节就绪后再继续。\"},\"v\":{\"errors\":[],\"minutes\":0,\"count\":0,\"pending\":0,\"dueCount\":0,\"views\":{\"total\":0,\"pending\":0,\"dueCount\":0}}}"
+    },
+    {
+      "name": "N1 空窗日缺 emptyState → 必报「空窗日缺少 emptyState」",
+      "ok": true,
+      "detail": "[\"空窗日缺少 emptyState\"]"
+    },
+    {
+      "name": "N2 空窗日 emptyState.reason 非法（BOGUS_REASON）→ 必报「emptyState.reason 非法」",
+      "ok": true,
+      "detail": "[\"emptyState.reason 非法: BOGUS_REASON\"]"
+    },
+    {
+      "name": "N3 空窗日 emptyState.title 空白 → 必报「emptyState 缺 title」；message 空白同理",
+      "ok": true,
+      "detail": "[\"emptyState 缺 title\"]"
+    },
+    {
+      "name": "N4 非空窗日（H2 有 1 件）带 emptyState → 必报「非空窗日不得带 emptyState」；H5b 全顺延日带 emptyState 同样报错",
+      "ok": true,
+      "detail": "[\"非空窗日不得带 emptyState\"]"
+    },
+    {
+      "name": "V7 空窗日其余两个合法枚举：noNextReason=ALL_DONE / NO_ELIGIBLE_TASK 分别映射 emptyState.reason 并通过 validate 0 错",
+      "ok": true,
+      "detail": "{\"allDone\":{\"reason\":\"ALL_DONE\",\"title\":\"当前阶段任务已全部完成\",\"message\":\"这一阶段的任务已经完成，下一阶段尚未开始；今天不排任务，不算失败。\",\"nextStep\":\"可以自由复习已学内容，等下一阶段就绪。\"},\"noEligible\":{\"reason\":\"NO_ELIGIBLE_TASK\",\"title\":\"今天暂时没有可排的学习任务\",\"message\":\"当前没有到期复习、错题回炉或可推进的下一节；今天不排任务，不算失败。\",\"nextStep\":\"可以自由回看已学内容，稍后再查看今日计划。\"}}"
+    },
+    {
+      "name": "N5 反向对照：R4 单件带 overflow:true 超容报错；deferred 带 overflow:true 报错；deferredReason 非法报错；全顺延日 deferred 非全 CAPACITY 报错",
+      "ok": true,
+      "detail": "{\"badOverflowR4\":[\"items 总分钟 10 超过 capacityMin 5（仅单件 R1 可带 overflow:true 例外）\"],\"badDeferredOverflow\":[\"deferred 项不得带 overflow:true\"],\"badDeferredReason\":[\"items 为空（仅全顺延日允许：deferred 非空且全部 deferredReason=CAPACITY）\",\"deferredReason 非法: BOGUS\"]}"
+    },
+    {
+      "name": "V8 例外正例：单件 R1 超容带 overflow:true 通过（total=1/pending=1/dueCount=1）；多件 items 带 overflow 报错",
+      "ok": true,
+      "detail": "{\"errors\":[],\"minutes\":10,\"count\":1,\"pending\":1,\"dueCount\":1,\"views\":{\"total\":1,\"pending\":1,\"dueCount\":1}}"
+    },
+    {
+      "name": "M1 toTodayPlanItems 保留 deferredReason=CAPACITY 且不泄漏 overflow:true；单件 R1 overflow 保留；R4/R2 带 overflow:true 被剥离",
+      "ok": true,
+      "detail": "{\"mappedDeferred\":[{\"unitId\":\"SX-4-5\",\"taskId\":\"SX-4-5-read\",\"title\":\"读课本 4.5 + 例题，说出零点与二分法要点（待 P-402 内容确认）\",\"reasonCode\":\"R4\",\"minutes\":10,\"source\":\"phasePack\",\"deferredReason\":\"CAPACITY\"}]}"
+    }
+  ]
+}

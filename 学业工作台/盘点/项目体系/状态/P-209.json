@@ -3,11 +3,11 @@
   "projectId": "P-209",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "P-200 第二十二次接力（P-209第五棒交接清单）",
-  "nextAction": "第五棒已交 P-300 合入交接清单（回执/P-209/handoff-to-p300/manifest.json：12 模块 + exam.css，verify-handoff PASS，targets existing=0）；待 P-300/主线接单落 应用/src/exam/* 12 文件、样式、契约、check-architecture 68/21/15 与生成物重生成、#exam 路由与现役归并；本窗不直改应用",
+  "updatedBy": "P-200 第三十二次接力（P-209 第六棒：六科作战台 v2 与考法 825 联动）",
+  "nextAction": "第六棒离线样板已交：回执/P-209/prototype/v2/index.html（5,504,234 B，六科同构卡 + 九面切科 + E04 考法 825 条深色联动），check-preview-v2 PASS 10/10、check-p209-prototype PASS 37/37（守卫基线 v4）；下一步随 handoff-to-p300 交 P-300/主线接单应用合入，E04 练题→错题→回炉真链待应用事件契约与合入后做点击走查；本窗不直改应用",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": "回执/P-209/20261229-P209第五棒-给P300合入交接清单.md",
+  "lastReceipt": "回执/P-209/20261229-P209第六棒-六科作战台与考法825联动样板.md",
   "workItems": [
     {
       "id": "P-209-E01",
@@ -31,7 +31,7 @@
       "id": "P-209-E04",
       "name": "应试练习/错题/组卷一条链",
       "acceptance": "从总装页→练题→错题→回炉一条路径走通；接 P-203/P-204，不重复建题库",
-      "status": "待启动"
+      "status": "进行中"
     },
     {
       "id": "P-209-E05",
@@ -40,5 +40,5 @@
       "status": "进行中"
     }
   ],
-  "notes": "第三棒静态原型：回执/P-209/prototype/index.html（12 模块全量构建，114313 B）；check-p209-prototype.mjs PASS 37 项；未改 应用/content/法/项目总表；契约 v2 闸门与现役归并为下一棒前置。"
+  "notes": "第六棒：回执/P-209/prototype/v2/index.html（5,504,234 B sha256 d5956f54…；单文件离线，六科 54 面、WL 2 缺口如实留空，825 条考法六字段卡深色联动，默认数学 76/825）；校验 check-preview-v2 PASS 10/10、check-p209-prototype PASS 37/37；守卫基线升级 v4 并保留 v3 快照。P-209 仍待 P-300/主线接单应用合入。"
 }

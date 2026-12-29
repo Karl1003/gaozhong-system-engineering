@@ -3,8 +3,8 @@
   "projectId": "P-200",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "P-200 解行相应-大项目 第三十一次接力（P-206 正式首棒落盘 + 825 总览）",
-  "nextAction": "P-206 正式首棒已落盘待验收：content/knowledge/exam-structured/ 9 文件 825 条（旁挂可回滚），check-exam-structured 60/60 PASS（重建逐字一致、44 源哈希未变、E04 渲染 825/825、超120=0、缺失占位 218），回执/P-206/e04/demo-825.html 全量交互总览经 Edge 无头实测通过；下步：P-206 验收/落点确认、应用接 E04（P-300/主线）、P-204 第六棒（v0.4+G6）待回、P-209 待接单；relay-dispatch 仍因并行线 状态/P-318.json 未登记报 projectId 非法（非本窗）",
+  "updatedBy": "P-200 解行相应-大项目 第三十二次接力（P-209 第六棒六科作战台 v2 + P-204 第六棒候选）",
+  "nextAction": "P-209 第六棒已交：回执/P-209/prototype/v2/index.html（5,504,234 B，六科九面 + 考法 825 条深色联动，check-preview-v2 PASS 10/10、check-p209-prototype PASS 37/37 守卫 v4）；P-204 第六棒候选由子智能体回交并复跑 PASS（v04 17/17、relearn 98/98、v02 兼容入口 17/17、nextday NOT_READY），仅写 subagents/P204第六棒候选/，官方 P-204 零改动待回炉窗合入；下步：P-300/主线接 P-209 与 v2 样张、回炉窗采用 P-204 候选、P-206 待验收；relay-dispatch 已刷新 PASS（50/249/46/0）",
   "blockedBy": [],
   "focus": [
     "P-205",
@@ -12,9 +12,11 @@
     "P-204",
     "P-201",
     "P-208",
-    "P-210"
+    "P-210",
+    "P-209",
+    "P-206"
   ],
-  "lastReceipt": "回执/P-200/20261229-第三十一次接力-P206正式首棒落盘与825总览.md",
+  "lastReceipt": "回执/P-200/20261229-第三十二次接力-P209第六棒六科作战台与P204第六棒候选.md",
   "workItems": [
     {
       "id": "P-200-E01",

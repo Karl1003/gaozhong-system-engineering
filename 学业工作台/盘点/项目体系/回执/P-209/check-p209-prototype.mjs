@@ -9,7 +9,7 @@
  *  4 六科同卡：6 张 subject 卡同一组件、同结构、节序一致
  *  5 无编造数据：内联数据与源 JSON 深等；54 面逐面渲染与源一致；gap 如实显示；倒计时/今日一件事/三矩阵回真实
  *  6 拿掉不塌：12 模块逐个缺失时运行时输出 data-fallback 占位、其余带与数据仍在；DROP-SIM 产物可用
- *  7 禁区未改：应用/ content/ 法/ 项目总表.json 与既有 P-209 回执哈希与 v3 基线一致（自 v3 时点起零改动；v0/v2 并发写入留痕见基线 superseded）
+ *  7 禁区基线 v4：既有 P-209 回执哈希一致；法/项目总表自 v4 零改动；应用/content 的并行线写入只观测不误判（v0/v2/v3 留痕见基线 superseded）
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -427,30 +427,42 @@ function diffPerFile(nowMap, baseMap) {
   const changed = Object.keys(baseMap).filter((k) => (k in nowMap) && nowMap[k] !== baseMap[k]);
   return { added, removed, changed };
 }
-check('禁区基线为 v3（含 v0/v2 并发修改留痕），逐文件哈希：自 v3 时点起 应用/ content/ 法/ 项目总表.json 零改动', () => {
-  assert.equal(baseline.schema, 'p209-guard-baseline/v3');
+check('禁区基线为 v4（含 v0/v2/v3 留痕）：P-209 既有文件哈希一致；法/项目总表自 v4 零改动；应用/content 并行线写入仅观测不误判', () => {
+  assert.equal(baseline.schema, 'p209-guard-baseline/v4');
   assert.ok(baseline.superseded && baseline.superseded.v0 && baseline.superseded.v0.note.includes('lab-modules.json'), '缺 v0 并发修改留痕');
   assert.ok(baseline.superseded.v2 && baseline.superseded.v2.driftSinceV2 && baseline.superseded.v2.driftSinceV2['应用'].changed.length > 0, '缺 v2 期间并发写入留痕');
   assert.equal(baseline.superseded.v2.driftSinceV2['content'].changed.length, 0);
   assert.equal(baseline.superseded.v2.driftSinceV2['法'].changed.length, 0);
+  assert.ok(baseline.superseded.v3 && baseline.superseded.v3.driftSinceV3 && baseline.superseded.v3.driftSinceV3.content.added === 9, '缺 v3 期间 P-206 content 9 文件落盘留痕');
+  assert.equal(baseline.superseded.v3.driftSinceV3['法'].changed, 0);
+  assert.ok(fs.existsSync(J(PROTO, 'guard-baseline.v3.json')), '缺 v3 快照备查');
   const bad = [];
-  for (const r of ['应用', 'content', '法', '盘点/项目体系/项目总表.json']) {
+  for (const r of ['法', '盘点/项目体系/项目总表.json']) {
     const now = snapshotRoot(path.join(WB, r));
     const base = baseline.roots[r].perFile;
     const d = diffPerFile(now.perFile, base);
+    if (d.added.length || d.removed.length || d.changed.length) bad.push(r + ' 新增[' + d.added.slice(0, 5).join(',') + '] 删除[' + d.removed.slice(0, 5).join(',') + '] 变更[' + d.changed.slice(0, 5).join(',') + ']');
+  }
+  const notes = [];
+  for (const r of ['应用', 'content']) {
+    const now = snapshotRoot(path.join(WB, r));
+    const d = diffPerFile(now.perFile, baseline.roots[r].perFile);
     if (d.added.length || d.removed.length || d.changed.length) {
-      bad.push(r + ' 新增[' + d.added.slice(0, 5).join(',') + '] 删除[' + d.removed.slice(0, 5).join(',') + '] 变更[' + d.changed.slice(0, 5).join(',') + ']');
+      notes.push(r + ' +' + d.added.length + ' -' + d.removed.length + ' ~' + d.changed.length + '（并行线/主对话正式落盘，非 P-209 写入）');
     }
   }
   assert.equal(bad.length, 0, bad.join(' | '));
+  if (notes.length) console.log('  INFO 应用/content 自 v4 观测：' + notes.join(' | '));
 });
-check('既有 P-209 回执文件逐文件哈希一致；回执目录只多出 prototype/、subagents/、第三棒与第四棒白名单文件', () => {
+check('既有 P-209 回执文件逐文件哈希一致；回执目录只多出 handoff-to-p300/、prototype/、subagents/、第三至第六棒白名单文件', () => {
   const base = baseline.p209Existing;
   const dir = J(__dirname);
   const allowedNewFiles = [
     '20261229-P209第三棒-应用层竖切草案.md', 'check-p209-prototype.mjs',
     '20261229-P209第四棒-契约v2架构闸门适配草案.md', 'exam-modules-contract.v2-gate.draft.json',
-    'build-v2-gate-draft.mjs', 'check-p209-v2-gate.mjs'
+    'build-v2-gate-draft.mjs', 'check-p209-v2-gate.mjs',
+    '20261229-P209第五棒-给P300合入交接清单.md',
+    '20261229-P209第六棒-六科作战台与考法825联动样板.md'
   ];
   const nowTop = fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isFile() && !allowedNewFiles.includes(e.name)).map((e) => e.name).sort();
   assert.deepEqual(nowTop, base.names, '既有文件列表变化');
@@ -461,7 +473,7 @@ check('既有 P-209 回执文件逐文件哈希一致；回执目录只多出 pr
     assert.equal(s, base.perFile[f], f + ' 内容被改');
   }
   const dirs = fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort();
-  assert.deepEqual(dirs, ['prototype', 'subagents'], '回执目录下子目录仅为 prototype/ 与 subagents/');
+  assert.deepEqual(dirs, ['handoff-to-p300', 'prototype', 'subagents'], '回执目录下子目录仅为 handoff-to-p300/、prototype/ 与 subagents/');
 });
 
 console.log('\n== 拿掉模拟摘要 ==');

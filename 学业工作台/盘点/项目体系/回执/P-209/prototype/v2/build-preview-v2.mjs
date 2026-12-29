@@ -644,8 +644,8 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>P-209 应试板块 · 六科作战台（考法 825 直击本质 v3.2）</title>
-<meta name="p209-version" content="p209-exam-fusion/v3.2">
+<title>P-209 应试板块 · 六科作战台（考法 825 直击本质 v3.3）</title>
+<meta name="p209-version" content="p209-exam-fusion/v3.3">
 <style>${e04Css}</style>
 <style>${cssPage}</style>
 </head>
@@ -653,9 +653,9 @@ const html = `<!doctype html>
 <div class="p2-top"><div class="p2-wrap">
   <header class="p2-head">
     <div>
-      <p class="p2-eyebrow">P-209 应试板块 · 第十棒「直击本质」v3.2 · 离线单文件</p>
+      <p class="p2-eyebrow">P-209 应试板块 · 第十一棒「直击本质」v3.3 · 离线单文件</p>
       <h1 class="p2-title">应试 · 六科作战台 <span style="font-size:15px;font-weight:500;color:#5ad1e6;vertical-align:middle">考法 825 · 条条讲透 · 开口能讲</span></h1>
-      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「直击本质 v3.2」：原卡本义 825 条（逐字取 original.value 边界原句）→ 名师本质句 119 条（数学 76/76、化学 15/15、未分科 6/6 全覆盖，编者提炼）→ 知识坐标 825（在哪儿 / 承上 / 启下 / 边界 / 层级）→ 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问 → 口述稿 / 我先讲自测；23 条字段编校 + 2 条引号修 + 4 条截断名修；不编题、不补写、不冒充应用已合入</p>
+      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「直击本质 v3.3」：原卡本义 825 条（逐字取 original.value 边界原句）→ 名师本质句 224 条（化学 15/15、数学 76/76、语文 46/46、英语 68/68、未分科 6/6 五科整科全覆盖，编者提炼）→ 知识坐标 825（在哪儿 / 承上 / 启下 / 边界 / 层级）→ 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问 → 口述稿 / 我先讲自测；23 条字段编校 + 2 条引号修 + 4 条截断名修；不编题、不补写、不冒充应用已合入</p>
     </div>
     <div class="p2-src">阶段包 <code>回执/P-208/stage-pack.example.v0.json</code><br>今日计划 <code>回执/P-201/todayPlan.example.json</code><br>考法方法 <code>content/knowledge/exam-structured/</code></div>
   </header>
@@ -711,7 +711,7 @@ const html = `<!doctype html>
   </section>
   <footer class="p2-foot">
     <div>数据来源：<code>回执/P-209/六科九面样板数据-v0.1.json</code>（六科 54 面，有据 ${six.summary.filledFaces} / 缺口 ${six.summary.gapFaces}）· <code>回执/P-208/stage-pack.example.v0.json</code> · <code>回执/P-201/todayPlan.example.json</code> · <code>content/knowledge/exam-structured/</code>（825 条，P-206 正式首棒）。</div>
-    <div>边界：本页是 P-209 第十棒「直击本质」v3.2 离线样板（原卡本义 825 条逐字取原卡 original.value 边界原句，换行/标点不改字；名师本质句 119 条为编者据原卡定位提炼，不冒充原文；知识坐标 825 条逐字取原卡 original.value；21 条误切/丢项 + 2 条引号不配 + 4 条截断名在展示层编校修并逐项核源（共 29 条记录，其中 4 条截断名另计），P-206/P-402 源文件未改待回填），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录只存本机浏览器，不上传。</div>
+    <div>边界：本页是 P-209 第十一棒「直击本质」v3.3 离线样板（原卡本义 825 条逐字取原卡 original.value 边界原句，换行/标点不改字；名师本质句 224 条为编者据原卡定位提炼，不冒充原文；知识坐标 825 条逐字取原卡 original.value；21 条误切/丢项 + 2 条引号不配 + 4 条截断名在展示层编校修并逐项核源（共 29 条记录，其中 4 条截断名另计），P-206/P-402 源文件未改待回填），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录只存本机浏览器，不上传。</div>
   </footer>
 </main>
 <div class="p2-modal" id="p2-modal" hidden>
@@ -750,7 +750,7 @@ fs.writeFileSync(out, html, 'utf8');
 const sha = crypto.createHash('sha256').update(html).digest('hex');
 const report = {
   generatedAt: '2026-12-29',
-  schema: 'p209-exam-fusion/v3.2',
+  schema: 'p209-exam-fusion/v3.3',
   file: '回执/P-209/prototype/v2/index.html',
   bytes: Buffer.byteLength(html),
   sha256: sha,
@@ -767,7 +767,7 @@ const report = {
   }
 };
 fs.writeFileSync(path.join(HERE, 'report.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
-console.log(`P-209 v3.2 preview written: bytes=${report.bytes} sha256=${sha} daysLeft=${daysLeft} methods=${records.length} missingRows=${missingRows} essence=${JSON.stringify(essenceStats)} lecture=${JSON.stringify(lectureStats)} curation=${JSON.stringify(curationStats)}`);
+console.log(`P-209 v3.3 preview written: bytes=${report.bytes} sha256=${sha} daysLeft=${daysLeft} methods=${records.length} missingRows=${missingRows} essence=${JSON.stringify(essenceStats)} lecture=${JSON.stringify(lectureStats)} curation=${JSON.stringify(curationStats)}`);
 const checks = {
   subjects6: (html.match(/class="p2-subject"/g) || []).length === 6,
   methodRows825: (html.match(/<details class="p2-mrow"/g) || []).length === 825,
@@ -779,8 +779,8 @@ const checks = {
   essenceBlocks825: essenceStats.withAngles === 825 && essenceStats.withTraps === 825 && essenceStats.withMothers === 825,
   lecture825: lectureStats.withScript === 825 && lectureStats.paragraphs6 === 825 && lectureStats.gap === 0 && (html.match(/data-lecture-block="1"/g) || []).length === 825,
   coord825: (html.match(/data-coord="1"/g) || []).length === 825 && essenceStats.coordBoundary === 825 && essenceStats.withCoord === 825,
-  sourceMeaning825: (html.match(/data-source-core="1"/g) || []).length === 825 && essenceStats.withSourceMeaning === 825 && (html.match(/class="p2-srcore"/g) || []).length === 706 && (html.match(/class="p2-srcquote"/g) || []).length === 119,
-  authored: (html.match(/data-author-core="1"/g) || []).length === 119 && essenceStats.authored === 119 && lectureStats.authored === 119,
+  sourceMeaning825: (html.match(/data-source-core="1"/g) || []).length === 825 && essenceStats.withSourceMeaning === 825 && (html.match(/class="p2-srcore"/g) || []).length === 601 && (html.match(/class="p2-srcquote"/g) || []).length === 224,
+  authored: (html.match(/data-author-core="1"/g) || []).length === 224 && essenceStats.authored === 224 && lectureStats.authored === 224,
   fieldFix: (html.match(/data-field-fix="1"/g) || []).length === 25 && curationStats.fieldFixed === 23 && curationStats.textFixed === 2 && curationStats.nameFixed === 4,
   talkUi: html.includes('id="p2-talkq"') && html.includes('id="p2-modal"') && html.includes('id="p2-talklist"') && (html.match(/<option value=/g) || []).length >= 400,
   nineFaces54: (html.match(/class="p2-face( is-gap)?"/g) || []).length === 54,

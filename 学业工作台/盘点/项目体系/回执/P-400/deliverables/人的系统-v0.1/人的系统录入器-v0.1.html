@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人的系统 · 录入器 v0.1</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--tx:#1f2328;--tx2:#5b636e;--line:#e3ded4;--acc:#2f6f5e;--warn:#a45a1f;--rose:#a33}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 "Noto Sans SC",system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:12px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}.pill{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--tx2)}
+main{max-width:980px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--tx2);margin:8px 0 3px}
+input,select,textarea{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;font:inherit;background:#fff}
+textarea{min-height:60px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:140px}
+button.primary{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 16px;cursor:pointer;margin-top:10px}
+button.ghost{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;margin:4px 6px 0 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+.muted{color:var(--tx2);font-size:13px}.small{font-size:12px}
+.tag{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12px;background:#eef3f1;color:var(--acc)}
+.hide{display:none}
+footer{max-width:980px;margin:0 auto;padding:0 16px 30px;color:var(--tx2);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <b>人的系统 · 录入器 v0.1</b>
+  <span class="pill" id="userPill">用户：u-main</span>
+  <span class="pill" id="devPill">设备：—</span>
+  <span class="pill">数据只在本机</span>
+</header>
+<main>
+  <div class="tabs" id="tabs">
+    <button data-tab="entry" class="on">录入</button>
+    <button data-tab="list">记录</button>
+    <button data-tab="stats">统计</button>
+    <button data-tab="settings">设置 / 用户 / 导入导出</button>
+  </div>
+
+  <section id="tab-entry">
+    <div class="card">
+      <label for="type">类型</label>
+      <select id="type">
+        <option value="mood">心理状态（情绪 / 精力 / 压力）</option>
+        <option value="plan">计划</option>
+        <option value="change">状态变化</option>
+        <option value="method">学习方法</option>
+        <option value="progress">学习进度</option>
+      </select>
+
+      <div id="f-mood" class="fields">
+        <div class="row">
+          <div><label>情绪 1（低）—5（好）</label><input type="number" id="mood" min="1" max="5" value="3"></div>
+          <div><label>精力 1—5</label><input type="number" id="energy" min="1" max="5" value="3"></div>
+          <div><label>压力 1—5</label><input type="number" id="stress" min="1" max="5" value="3"></div>
+        </div>
+        <label>一句话（可选）</label><textarea id="moodNote" placeholder="例：今天有点累，但做完了一道题"></textarea>
+      </div>
+
+      <div id="f-plan" class="fields hide">
+        <div class="row">
+          <div><label>计划标题</label><input id="planTitle" placeholder="例：本周补完函数三节"></div>
+          <div><label>期限</label><input type="date" id="planDue"></div>
+          <div><label>状态</label><select id="planStatus"><option value="todo">todo</option><option value="doing">doing</option><option value="done">done</option><option value="dropped">dropped</option></select></div>
+        </div>
+        <label>为什么值得做（可选）</label><input id="planWhy" placeholder="一句话">
+      </div>
+
+      <div id="f-change" class="fields hide">
+        <label>发生了什么</label><input id="chWhat" placeholder="例：下午状态突然变差">
+        <div class="row">
+          <div><label>之前</label><input id="chFrom" placeholder="例：专注"></div>
+          <div><label>之后</label><input id="chTo" placeholder="例：烦躁"></div>
+        </div>
+        <label>触发 / 原因（可选）</label><input id="chTrigger" placeholder="例：连续做了 2 小时">
+      </div>
+
+      <div id="f-method" class="fields hide">
+        <div class="row">
+          <div><label>方法名称</label><input id="meName" placeholder="例：先做一道会的"></div>
+          <div><label>效果 1—5</label><input type="number" id="meEffect" min="1" max="5" value="3"></div>
+        </div>
+        <label>什么时候用</label><input id="meWhen" placeholder="例：不想开始的时候">
+        <label>备注（可选）</label><input id="meNote">
+      </div>
+
+      <div id="f-progress" class="fields hide">
+        <div class="row">
+          <div><label>科目</label><select id="pgSubject"><option>语文</option><option>数学</option><option>英语</option><option>物理</option><option>化学</option><option>生物</option></select></div>
+          <div><label>节 / 内容</label><input id="pgSection" placeholder="例：SX-4-4 指数函数"></div>
+          <div><label>时长（分钟）</label><input type="number" id="pgMinutes" min="1" value="20"></div>
+          <div><label>掌握自评 1—5</label><input type="number" id="pgMastery" min="1" max="5" value="3"></div>
+        </div>
+        <p class="muted small">掌握自评只作参考，不计入掌握度。</p>
+      </div>
+
+      <label>备注（可选）</label><input id="commonNote">
+      <button class="primary" id="saveBtn">保存这条记录</button>
+      <span id="saveMsg" class="muted small"></span>
+    </div>
+  </section>
+
+  <section id="tab-list" class="hide">
+    <div class="card">
+      <div class="row" style="align-items:center">
+        <div><label>类型筛选</label><select id="filterType"><option value="">全部</option><option value="mood">心理状态</option><option value="plan">计划</option><option value="change">状态变化</option><option value="method">学习方法</option><option value="progress">学习进度</option></select></div>
+        <div><label>条数</label><span id="count" class="muted"></span></div>
+      </div>
+      <table id="listTable"><thead><tr><th>时间</th><th>类型</th><th>内容</th><th></th></tr></thead><tbody></tbody></table>
+      <p class="muted small" id="emptyTip">还没有记录。</p>
+    </div>
+  </section>
+
+  <section id="tab-stats" class="hide">
+    <div class="card" id="statsBox"></div>
+  </section>
+
+  <section id="tab-settings" class="hide">
+    <div class="card">
+      <h3 style="margin:0 0 6px">用户</h3>
+      <p class="muted small">不同用户的记录分开存放，互不可见（localStorage 键不同）。现阶段默认只有 u-main。</p>
+      <div class="row">
+        <div><label>当前用户</label><select id="userSel"></select></div>
+        <div><label>新建用户（id）</label><input id="newUser" placeholder="例：u-main"></div>
+      </div>
+      <button class="ghost" id="switchUser">切换 / 创建</button>
+      <button class="ghost" id="exportBtn">导出当前用户 JSON</button>
+      <button class="ghost" id="importBtn">导入 JSON</button>
+      <input type="file" id="fileInput" accept="application/json" class="hide">
+      <button class="ghost" id="clearBtn" style="color:var(--rose)">清空当前用户记录</button>
+      <p class="muted small" id="settingsMsg"></p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 6px">隐私与边界</h3>
+      <ul class="small muted">
+        <li>数据只存在本机浏览器 localStorage，不上传、不联网、不跨用户聚合。</li>
+        <li>导出文件由你自己保管；换设备用「导入 JSON」。</li>
+        <li>本工具不是心理治疗，不做诊断、不贴标签；持续两周以上情绪低落/失眠请拨 12356 或求助专业帮助。</li>
+        <li>工作流运行、闸门、回执属工程系统，不在本工具里。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>人的系统录入器 v0.1 · P-400 法依程式 · 2026-12-29 · 本机原型（未接入产品）</footer>
+<script>
+(function(){
+  var P='sz-human-v1:';
+  function ls(k,v){ if(v===undefined){ try{return localStorage.getItem(k)}catch(e){return null} } try{localStorage.setItem(k,v)}catch(e){} }
+  function jget(k,d){ try{var s=ls(k); return s?JSON.parse(s):d}catch(e){return d} }
+  function jset(k,v){ ls(k, JSON.stringify(v)) }
+  var device = ls(P+'device');
+  if(!device){ device='dev-'+Math.random().toString(36).slice(2,10); ls(P+'device',device); }
+  var users = jget(P+'users', null);
+  if(!users){ users=[{id:'u-main',name:'主人',created:new Date().toISOString()}]; jset(P+'users',users); }
+  var curUser = ls(P+'current') || 'u-main';
+  function recKey(u){ return P+u+':records'; }
+  function recs(u){ return jget(recKey(u), []); }
+  function saveRecs(u,arr){ jset(recKey(u), arr); }
+  var $=function(id){return document.getElementById(id)};
+  var TYPE={mood:'心理状态',plan:'计划',change:'状态变化',method:'学习方法',progress:'学习进度'};
+
+  function renderHeader(){
+    $('userPill').textContent='用户：'+curUser;
+    $('devPill').textContent='设备：'+device.slice(0,8);
+    var sel=$('userSel'); sel.innerHTML='';
+    users.forEach(function(u){ var o=document.createElement('option'); o.value=u.id; o.textContent=u.id+(u.name?'（'+u.name+'）':''); if(u.id===curUser)o.selected=true; sel.appendChild(o); });
+  }
+  function showFields(){
+    var t=$('type').value;
+    ['mood','plan','change','method','progress'].forEach(function(k){ $('f-'+k).classList.toggle('hide', k!==t); });
+  }
+  function fmt(ts){ var d=new Date(ts); return d.toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}); }
+  function summary(r){
+    var d=r.data||{};
+    if(r.type==='mood') return '情绪 '+d.mood+' / 精力 '+d.energy+' / 压力 '+d.stress+(d.note?' · '+d.note:'');
+    if(r.type==='plan') return d.title+'（'+d.status+(d.due?'，'+d.due:'')+'）'+(d.why?' · '+d.why:'');
+    if(r.type==='change') return d.what+'：'+d.from+' → '+d.to+(d.trigger?'（'+d.trigger+'）':'');
+    if(r.type==='method') return d.name+' · 效果 '+d.effect+(d.when?' · '+d.when:'');
+    if(r.type==='progress') return d.subject+' · '+d.section+' · '+d.minutes+' 分钟 · 自评 '+d.mastery;
+    return '';
+  }
+  function renderList(){
+    var all=recs(curUser); var f=$('filterType').value;
+    var arr=f?all.filter(function(r){return r.type===f}):all;
+    var tb=$('listTable').querySelector('tbody'); tb.innerHTML='';
+    $('count').textContent=arr.length+' 条（共 '+all.length+' 条）';
+    $('emptyTip').classList.toggle('hide', arr.length>0);
+    arr.slice().reverse().forEach(function(r){
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td class="small">'+fmt(r.ts)+'</td><td><span class="tag">'+(TYPE[r.type]||r.type)+'</span></td><td>'+esc(summary(r))+(r.note?'<div class="muted small">备注：'+esc(r.note)+'</div>':'')+'</td><td><button class="ghost" data-del="'+r.id+'">删</button></td>';
+      tb.appendChild(tr);
+    });
+  }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}) }
+  function renderStats(){
+    var all=recs(curUser); var byType={}; all.forEach(function(r){byType[r.type]=(byType[r.type]||0)+1});
+    var moods=all.filter(function(r){return r.type==='mood'});
+    var avg=function(a,k){ if(!a.length)return '—'; var s=0; a.forEach(function(r){s+=Number(r.data[k]||0)}); return (s/a.length).toFixed(1); };
+    var days={}; all.forEach(function(r){ var d=String(r.ts).slice(0,10); days[d]=(days[d]||0)+1; });
+    var last7=Object.keys(days).sort().slice(-7).map(function(d){return d.slice(5)+'：'+days[d]+' 条'}).join('　');
+    var prog=all.filter(function(r){return r.type==='progress'}); var mins=0; prog.forEach(function(r){mins+=Number(r.data.minutes||0)});
+    $('statsBox').innerHTML='<h3 style="margin:0 0 8px">'+esc(curUser)+' 的统计</h3>'+
+      '<p>记录总数：<b>'+all.length+'</b>　'+Object.keys(TYPE).map(function(k){return TYPE[k]+' '+(byType[k]||0)}).join(' · ')+'</p>'+
+      '<p>心理状态均值：情绪 '+avg(moods,'mood')+' / 精力 '+avg(moods,'energy')+' / 压力 '+avg(moods,'stress')+'（共 '+moods.length+' 次）</p>'+
+      '<p>学习进度：'+prog.length+' 条，累计 '+mins+' 分钟</p>'+
+      '<p class="muted small">最近记录日：'+(last7||'—')+'</p>';
+  }
+  function renderAll(){ renderHeader(); renderList(); renderStats(); }
+
+  $('type').onchange=showFields;
+  $('saveBtn').onclick=function(){
+    var t=$('type').value, d={};
+    if(t==='mood'){ d={mood:+$('mood').value||3, energy:+$('energy').value||3, stress:+$('stress').value||3, note:$('moodNote').value.trim()}; }
+    if(t==='plan'){ d={title:$('planTitle').value.trim()||'未命名计划', due:$('planDue').value, status:$('planStatus').value, why:$('planWhy').value.trim()}; }
+    if(t==='change'){ d={what:$('chWhat').value.trim()||'状态变化', from:$('chFrom').value.trim(), to:$('chTo').value.trim(), trigger:$('chTrigger').value.trim()}; }
+    if(t==='method'){ d={name:$('meName').value.trim()||'未命名方法', effect:+$('meEffect').value||3, when:$('meWhen').value.trim(), note:$('meNote').value.trim()}; }
+    if(t==='progress'){ d={subject:$('pgSubject').value, section:$('pgSection').value.trim()||'未填', minutes:+$('pgMinutes').value||0, mastery:+$('pgMastery').value||3}; }
+    var arr=recs(curUser);
+    arr.push({id:'h-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6), ts:new Date().toISOString(), type:t, data:d, note:$('commonNote').value.trim(), device:device});
+    saveRecs(curUser,arr);
+    $('saveMsg').textContent='已保存（'+TYPE[t]+'）';
+    setTimeout(function(){$('saveMsg').textContent=''},2500);
+    $('commonNote').value=''; $('moodNote').value='';
+    renderAll();
+  };
+  $('filterType').onchange=renderList;
+  $('listTable').addEventListener('click',function(e){
+    var id=e.target.getAttribute&&e.target.getAttribute('data-del'); if(!id)return;
+    saveRecs(curUser, recs(curUser).filter(function(r){return r.id!==id}));
+    renderAll();
+  });
+  $('switchUser').onclick=function(){
+    var v=$('newUser').value.trim();
+    if(v){ if(!users.some(function(u){return u.id===v})){ users.push({id:v,name:'',created:new Date().toISOString()}); jset(P+'users',users); } curUser=v; $('newUser').value=''; }
+    else curUser=$('userSel').value;
+    ls(P+'current',curUser); $('settingsMsg').textContent='当前用户：'+curUser+'（记录键：'+recKey(curUser)+'）';
+    renderAll();
+  };
+  $('exportBtn').onclick=function(){
+    var data={schema:'shouzhong/human-record/v0.1', userId:curUser, deviceId:device, exportedAt:new Date().toISOString(), records:recs(curUser)};
+    var b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='human-'+curUser+'-'+new Date().toISOString().slice(0,10)+'.json'; a.click();
+    $('settingsMsg').textContent='已导出 '+recs(curUser).length+' 条';
+  };
+  $('importBtn').onclick=function(){ $('fileInput').click(); };
+  $('fileInput').onchange=function(e){
+    var f=e.target.files[0]; if(!f)return;
+    var rd=new FileReader(); rd.onload=function(){
+      try{
+        var o=JSON.parse(rd.result); var arr=o.records||[];
+        var cur=recs(curUser); var ids={}; cur.forEach(function(r){ids[r.id]=1});
+        var add=0; arr.forEach(function(r){ if(!ids[r.id]){ cur.push(r); add++; } });
+        saveRecs(curUser,cur); $('settingsMsg').textContent='导入 '+add+' 条（去重后）'; renderAll();
+      }catch(err){ $('settingsMsg').textContent='导入失败：'+err.message; }
+    }; rd.readAsText(f);
+  };
+  $('clearBtn').onclick=function(){
+    if(!confirm('清空 '+curUser+' 的全部记录？（不影响其他用户）'))return;
+    saveRecs(curUser,[]); $('settingsMsg').textContent='已清空'; renderAll();
+  };
+  var tabs=$('tabs').querySelectorAll('button');
+  Array.prototype.forEach.call(tabs,function(b){
+    b.onclick=function(){
+      Array.prototype.forEach.call(tabs,function(x){x.classList.remove('on')}); b.classList.add('on');
+      ['entry','list','stats','settings'].forEach(function(k){ $('tab-'+k).classList.toggle('hide', k!==b.getAttribute('data-tab')); });
+    };
+  });
+  showFields(); renderAll();
+})();
+</script>
+</body>
+</html>

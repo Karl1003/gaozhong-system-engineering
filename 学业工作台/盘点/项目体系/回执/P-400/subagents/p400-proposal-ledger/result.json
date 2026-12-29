@@ -1,8 +1,8 @@
 {
   "date": "2026-12-29",
-  "total": 7,
-  "withSe": 3,
-  "actionable": 3,
+  "total": 8,
+  "withSe": 4,
+  "actionable": 4,
   "items": [
     {
       "file": "提案/P-100.md",
@@ -63,6 +63,19 @@
       "from": "",
       "to": "提出：法依程式-大项目（P-400）｜受理：总装（P-000）→ 主线（产品写权）+ P-406 正式窗口",
       "state": "",
+      "seHit": 5,
+      "seOk": true,
+      "hasCmd": true,
+      "hasOwner": true,
+      "ok": true
+    },
+    {
+      "file": "提案/P-400-20261229-本体表与接口契约落产品.md",
+      "date": "2026-12-29",
+      "title": "提案 · P-400 · 本体表与接口契约落产品（两份契约 + 校验函数并入对象连接，不加闸门）",
+      "from": "发单：P-400 法依程式 · 第三十二次接力 · 2026-12-29",
+      "to": "受理：主线（`应用/contracts/`、`应用/scripts/` 写权）→ P-404 验收",
+      "state": "状态：待主线受理（本窗只写草案与校验脚本，未改 `应用/`）",
       "seHit": 5,
       "seOk": true,
       "hasCmd": true,

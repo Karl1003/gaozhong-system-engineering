@@ -3,15 +3,15 @@
   "projectId": "P-400",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "法依程式-大项目 第三十二次接力",
-  "nextAction": "第三十二次接力完成：本体表+接口契约校验件 validate-ontology.mjs（10 项断言 ok:true；反例 exit 1）、提案《本体表与接口契约落产品》（主线三处：复制 2 份 JSON 到 应用/contracts/、脚本到 应用/scripts/、check-connect.mjs 末尾调用，不新增 check-all 步）、台账更新 8 份/可受理 4 份、受理包补第 4 份。下一棒：主线受理《本体表与接口契约落产品》；总装/主线拍板录入器 v0.2 产品落位与数据根（提案 P-400-20261229-人的系统落位与录入器接入）；减键与计划心理收录提案；12-30 起新卡按五步三刀 5 行声明写。",
+  "updatedBy": "法依程式-大项目 第三十三次接力",
+  "nextAction": "第三十三次接力完成（总装拍板执行）：数据根 E:\\高中系统工程\\数据收集\\人的系统\\ 已落位（users.json u-main + u-main/records.jsonl 空 + meta.json，check 全绿）、实施单-人的系统落位-20261229.md（目录树/入口文案/导入流程 6 步验收）、candidate-patch-human-entry.json（3 targets：today.js 锚点唯一、复制录入器、窄屏 CSS）、Skill 自验（name 一致、description 175 字符）。下一棒：主线落 candidate-patch-human-entry.json（应用/人的系统.html + today.js 一行 + CSS）；本体表与接口契约落产品提案待受理；Skill 合入 .skills 并跑 skill-packager --validate；减键与计划心理收录提案待受理。",
   "blockedBy": [],
   "focus": [
     "P-402",
     "P-403",
     "P-405"
   ],
-  "lastReceipt": "回执/P-400/20261229-第三十二次接力-本体表与接口契约校验与落产品提案.md",
+  "lastReceipt": "回执/P-400/20261229-第三十三次接力-人的系统数据根落位与入口候选补丁.md",
   "workItems": [
     {
       "id": "P-400-E01",

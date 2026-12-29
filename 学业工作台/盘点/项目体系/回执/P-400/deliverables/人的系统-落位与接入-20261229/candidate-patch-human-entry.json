@@ -1,0 +1,50 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "P-400-human-entry-20261229",
+  "from": "P-400 法依程式 · 第三十三次接力",
+  "date": "2026-12-29",
+  "status": "candidate（供主线落产品；本窗未改 应用/）",
+  "basis": "总装拍板（接力三）：入口挂「总览·今天」学习速记旁，仅一个小入口，不新增一级导航，窄屏可折叠进更多",
+  "dataRoot": "E:\\高中系统工程\\数据收集\\人的系统\\",
+  "targets": [
+    {
+      "id": "T1",
+      "op": "insert-before",
+      "file": "学业工作台/应用/src/modules/today.js",
+      "function": "quickNotesHtml",
+      "anchor": "<span class=\"qn-count\">${pending} 条待补录</span>",
+      "insert": "<a class=\"btn ghost small qn-human\" href=\"人的系统.html\" target=\"_blank\" rel=\"noopener\" title=\"人的系统录入器：状态/变化/计划/方法/进度/情境；数据只在本机\">人的系统</a>\n              ",
+      "why": "入口紧邻「学习速记」块头的「N 条待补录」，不新增一级导航、不动块顺序与主按钮"
+    },
+    {
+      "id": "T2",
+      "op": "copy",
+      "from": "学业工作台/盘点/项目体系/回执/P-400/deliverables/人的系统-v0.2/人的系统录入器-v0.2.html",
+      "to": "学业工作台/应用/人的系统.html",
+      "note": "单文件、零外部请求；localStorage 键 sz-human-v2:<userId>:records；主线可改放 应用/zones/human/，需同步 T1 的 href"
+    },
+    {
+      "id": "T3",
+      "op": "append-css",
+      "file": "学业工作台/应用/styles/app-inline.css",
+      "append": "@media (max-width: 720px){.qn-human{max-width:32px;overflow:hidden;white-space:nowrap;text-indent:-999px;position:relative}.qn-human::before{content:\"人\";text-indent:0;position:absolute;left:8px;top:0}}",
+      "why": "窄屏折叠成 1 字图标，不遮挡「记下」主按钮"
+    }
+  ],
+  "entryText": {
+    "label": "人的系统",
+    "title": "人的系统录入器：状态/变化/计划/方法/进度/情境；数据只在本机",
+    "aria": "打开人的系统录入器"
+  },
+  "acceptance": [
+    "总览·今天 → 学习速记块头可见「人的系统」按钮，点击新窗口打开录入器；一级导航数量不变",
+    "#build 页可点元素计数不受影响（新按钮在 #today，不在 #build）",
+    "窄屏（≤720px）按钮不遮挡「记下」按钮",
+    "录入器可保存 1 条 → 导出 JSON → human-store import → check ok"
+  ],
+  "acceptanceCommands": [
+    "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/人的系统-落位与接入-20261229/human-store.mjs \"E:\\高中系统工程\\数据收集\\人的系统\" check",
+    "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/人的系统-落位与接入-20261229/selftest-human-store.mjs"
+  ],
+  "rollback": "删 学业工作台/应用/人的系统.html，撤 T1 一行与 T3 一段 CSS"
+}

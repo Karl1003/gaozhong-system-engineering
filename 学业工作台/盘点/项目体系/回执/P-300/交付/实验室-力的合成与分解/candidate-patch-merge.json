@@ -1,0 +1,21 @@
+{
+  "schema": "shouzhong/candidate-patch/v1",
+  "project": "P-300 巧传成范（第十三次接力 · 实验室攻坚件 lab.forces.parallelogram）",
+  "date": "2026-12-29",
+  "target": "应用/zones/lab/",
+  "owner": "P-300 → 总装 → 主线",
+  "why": "WL-3-4（力的合成和分解）当前只有 #equilibrium（共点力动态平衡·拓展）与 #WL-06 分步演示，没有「力的合成」本体演示；本件补上平行四边形定则交互台（#parallelogram），并把 WL-3-4 的 lab-anchor 目标从待修变为可用。",
+  "steps": [
+    { "step": 1, "action": "copy", "from": "回执/P-300/交付/实验室-力的合成与分解/", "files": ["parallelogram-core.js", "parallelogram-view.js", "力的合成与分解.html"], "to": "应用/zones/lab/", "note": "页面改名/嵌入由主线定：可作为独立页 zones/lab/力的合成与分解.html，也可并入 物理演示.html 页签" },
+    { "step": 2, "action": "edit", "file": "应用/zones/lab/plugin.json", "detail": "hashRoutes['物理演示.html'] 追加 \"#parallelogram\"（现有 21 键）", "evidence": "plugin.json hashRoutes['物理演示.html']" },
+    { "step": 3, "action": "edit", "file": "应用/zones/lab/物理演示.html", "detail": "新增页签 data-phy=\"parallelogram\" 与容器 div；引入 parallelogram-core.js、parallelogram-view.js 并在页签激活时初始化（本件未改产品，接入代码由主线写）" },
+    { "step": 4, "action": "edit", "file": "应用/data/labs.js（经 scripts/sync-labs.mjs 生成）", "detail": "WL-06.lab.visual 文案区分「力的合成（平行四边形定则）」与「共点力动态平衡（拓展）」；新增 visual.href=物理演示.html#parallelogram" },
+    { "step": 5, "action": "update", "file": "回执/P-205/unitId-targetId-map.json", "detail": "WL-3-4 新增 lab-anchor 物理演示.html#parallelogram（params {hash:'#parallelogram'}，status 可用，clickable true，owner P-312/P-315）" }
+  ],
+  "verify": [
+    "node 回执/P-300/交付/实验室-力的合成与分解/accept.mjs",
+    "node 学业工作台/盘点/项目体系/relay-dispatch.mjs --check",
+    "浏览器打开 物理演示.html#parallelogram → R=5.00 N（F1=3,F2=4,θ=90°）"
+  ],
+  "rollback": "仅新增 3 个文件 + plugin.json 1 行 + 物理演示.html 页签 1 处；回滚为删除新增文件与还原 2 处编辑"
+}

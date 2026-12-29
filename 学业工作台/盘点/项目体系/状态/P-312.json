@@ -2,12 +2,12 @@
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-312",
   "status": "进行中",
-  "updatedAt": "2026-12-28",
-  "updatedBy": "巧传成范大窗（子智能体 p312-first，父级复核通过；回执主对话代写）",
-  "nextAction": "第一棒已交并通过父级复核：回执/P-312/20261228-第一棒-物理演示-回执.md（深链冻结表 v1 5 条、candidate-patch-R04.json）。下一棒：① 核 hash 解析实现（lab-boot/phy-equilibrium）与 WL-06 参数单位；② 回归 test-v3300.mjs（待主线/主对话跑）；③ 本体演示（#parallelogram）或按 模块化样板 接 #pendulum。",
+  "updatedAt": "2026-12-29",
+  "updatedBy": "巧传成范大窗（第十三次接力：攻坚件 #parallelogram 交 P-312/P-315）",
+  "nextAction": "第十三次接力交付：力的合成与分解本体演示 #parallelogram（回执/P-300/交付/实验室-力的合成与分解/，accept 26/26，浏览器实测 R=5.00 N、分解 7.32/5.18）；合入候选 candidate-patch-merge.json 5 步（含 hashRoutes 物理演示 += #parallelogram、labs.js WL-06 文案区分、P-205 映射表 WL-3-4 新增 lab-anchor）。下一棒：总装→主线合入后复跑物理演示#parallelogram 运行态；R-04 候选补丁仍待合入。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": "回执/P-312/20261228-第一棒-物理演示-回执.md",
+  "lastReceipt": "回执/P-300/20261229-第十三次接力-狂暴模式实验室攻坚.md",
   "workItems": [
     {
       "id": "P-312-E01",

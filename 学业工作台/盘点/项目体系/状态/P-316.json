@@ -3,11 +3,11 @@
   "projectId": "P-316",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "巧传成范大窗（P-316 第二棒：dist 缺口方案 + 全真 hash 待核）",
-  "nextAction": "第二棒已交：dist 缺口实测 6 条 + 方案 A（plugin.json 10 行去 dist/ 前缀）+ 候选补丁 candidate-patch-plugin-pages.json + 断言脚本（当前缺失 10/10，方案 A 后 0 缺失）；全真 hash 静态可解析、运行态待浏览器。下一棒：总装合入补丁；合入后复跑断言；浏览器实测 #chem/#bio/#phy。",
+  "updatedBy": "巧传成范大窗（第十三次接力：全真 hash 运行态销账）",
+  "nextAction": "全真 hash 运行态已销（Playwright：#chem→chem、#bio→bio、#phy→phy、回 #chem→chem）。dist 缺口方案 A 补丁 10 行（candidate-patch-plugin-pages.json）与断言脚本仍待总装合入；全真 15 分区 / PPE / 第一人称运行态回归可用托管浏览器做（下一棒）。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": "回执/P-316/20261229-第二棒-dist缺口与全真hash待核-回执.md",
+  "lastReceipt": "回执/P-300/20261229-第十三次接力-狂暴模式实验室攻坚.md",
   "workItems": [
     {
       "id": "P-316-E01",

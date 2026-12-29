@@ -96,6 +96,27 @@ export function buildCoordinate(r) {
   return { loc: out.loc, prior: out.prior, next: out.next, boundary: out.boundary, level: out.level, raw };
 }
 
+function parseBoundaryClause(raw) {
+  const pieces = String(raw || '').split(/[。；;]/).map((s) => s.trim()).filter(Boolean);
+  for (const p of pieces) {
+    const m = p.match(/^(.{0,40}?)[=＝](.+)$/);
+    if (m && /^(与|和)|边界|差异|区别/.test(m[1]) && m[2].trim().length >= 6) return { raw: p, left: m[1].trim(), right: m[2].trim() };
+  }
+  return null;
+}
+
+export function buildSourceMeaning(r) {
+  const raw = String(r.original?.value || '').trim();
+  const b = parseBoundaryClause(raw);
+  if (b) return { raw: b.raw, text: b.raw, left: b.left, right: b.right, source: 'boundary' };
+  const lead = raw.split(/[。；]/)[0]?.trim() || '';
+  return { raw: lead, text: lead, left: '', right: lead, source: lead ? 'lead' : 'gap' };
+}
+
+function spoken(s) {
+  return String(s || '').trim().replace(/\s*[=＝]\s*/, '：');
+}
+
 export function buildEssence(r) {
   const rr = applyCuration(r);
   const f = rr.fields || {};
@@ -109,18 +130,22 @@ export function buildEssence(r) {
   const mothers = (f.motherQuestions || []).map((x) => x.text);
   const examples = (f.examples || []).map((x) => x.text);
   const core = authorityCore(r);
+  const source = buildSourceMeaning(r);
   const essence = !path.length
     ? `考「${name}」：原卡缺解题步骤与可用兜底，需要回源补讲，不能编造路径。`
     : path.length === 1
       ? `考「${name}」，本质就抓这一个动作：${path[0]}。`
       : `考「${name}」，本质就抓这条链：${path.join(' → ')}。`;
-  const oneLine = core || essence;
+  const oneLine = core || source.text || essence;
   return {
     essence,
     oneLine,
     core,
     name,
     coord: buildCoordinate(r),
+    sourceMeaning: source.text,
+    sourceMeaningRaw: source.raw,
+    sourceMeaningSource: source.source,
     path,
     pathSource,
     angles,
@@ -152,19 +177,23 @@ export function buildLectureScript(r) {
     return { paragraphs: [{ label: '缺口', text: only }], text: `【缺口】${only}`, chars: [...only].length, pathSource: 'gap', exampleMissing: e.exampleMissing };
   }
   const essenceBody = e.essence.replace(/^考「[^」]+」，?/u, '');
+  const srcSpoken = spoken(e.sourceMeaning);
   const stepsText = e.path.map((s, i) => `第${CN_NUM[i + 1] || i + 1}步，${trimTail(s)}`).join('；') + '。';
   const curatedTail = e.pathSource === 'curated' ? '（说明：原卡缺解题步骤，这条主线是据原卡考察方向与易错点整理的，不冒充原文。）' : '';
   const trapLead = e.traps.length > 1 ? `主要有${CN_NUM[e.traps.length] || e.traps.length}个坑` : '最要防的是';
   const examplesText = e.examples.length
     ? `原卡给的示例片段：${joinClauses(e.examples)}`
     : '原卡没给示例，我不补写假例；你拿上面的母题题干，照着破题主线默走一遍。';
+  const essenceText = e.core
+    ? `这一条考法叫「${name}」。直击本质：${e.core}${srcSpoken ? `原卡怎么划边界：${srcSpoken}` : ''}原卡的破题主线是：${essenceBody}`
+    : `这一条考法叫「${name}」。先说本质：${srcSpoken ? `原卡用一句话划清它的边界——${srcSpoken}。落到做题上，` : ''}原卡的破题主线是：${essenceBody}`;
   const paragraphs = [
-    { label: '本质', text: e.core ? `这一条考法叫「${name}」。直击本质：${e.core}原卡的破题主线是：${essenceBody}` : `这一条考法叫「${name}」。先说本质：${essenceBody}` },
+    { label: '本质', text: essenceText },
     { label: '题面怎么认', text: `题面怎么认？${joinClauses(e.angles)}看到这些信号，就往「${name}」上想。` },
     { label: '破题怎么走', text: `破题怎么走？${e.path.length === 1 ? '只有一个动作' : `按顺序走这${CN_NUM[e.path.length] || e.path.length}步`}：${stepsText}${curatedTail}` },
     { label: '哪里会丢分', text: `哪里会丢分？${trapLead}：${joinClauses(e.traps)}做完回头对照一遍，别在这些地方丢分。` },
     { label: '母题怎么问', text: `母题怎么问？${joinClauses(e.mothers)}${examplesText}` },
-    { label: '收束', text: e.core ? `最后收束成一句：${e.core}` : `最后收束成一句：${e.essence}` },
+    { label: '收束', text: e.core ? `最后收束成一句：${e.core}` : (srcSpoken ? `最后收束成一句：${srcSpoken}` : `最后收束成一句：${e.essence}`) },
   ];
   const text = paragraphs.map((p) => `【${p.label}】${p.text}`).join('\n');
   const coord = e.coord;
@@ -175,13 +204,14 @@ export function buildLectureScript(r) {
     pathSource: e.pathSource,
     exampleMissing: e.exampleMissing,
     authored: Boolean(e.core),
+    sourceMeaning: Boolean(e.sourceMeaning),
     coord: { loc: coord.loc, prior: coord.prior, next: coord.next, boundary: coord.boundary, level: coord.level },
   };
 }
 
 export function summarizeLectures(records) {
   const lengths = [];
-  const stats = { total: records.length, withScript: 0, gap: 0, curatedNote: 0, exampleMissing: 0, authored: 0, withCoord: 0, coordBoundary: 0, minChars: null, maxChars: 0, maxCharsId: null, medianChars: 0, paragraphs6: 0 };
+  const stats = { total: records.length, withScript: 0, gap: 0, curatedNote: 0, exampleMissing: 0, authored: 0, withSourceMeaning: 0, withCoord: 0, coordBoundary: 0, minChars: null, maxChars: 0, maxCharsId: null, medianChars: 0, paragraphs6: 0 };
   for (const r of records) {
     const l = buildLectureScript(r);
     if (l.chars > 0) stats.withScript++;
@@ -189,6 +219,7 @@ export function summarizeLectures(records) {
     if (l.pathSource === 'curated') stats.curatedNote++;
     if (l.exampleMissing) stats.exampleMissing++;
     if (l.authored) stats.authored++;
+    if (l.sourceMeaning) stats.withSourceMeaning++;
     if (l.coord && l.coord.loc && l.coord.prior && l.coord.boundary) stats.withCoord++;
     if (l.coord && l.coord.boundary) stats.coordBoundary++;
     if (l.paragraphs.length === 6) stats.paragraphs6++;
@@ -214,6 +245,7 @@ export function summarizeEssence(records) {
     withMothers: 0,
     examplesMissing: 0,
     authored: 0,
+    withSourceMeaning: 0,
     withCoord: 0,
     coordBoundary: 0,
     maxEssenceLength: 0,
@@ -223,6 +255,7 @@ export function summarizeEssence(records) {
     const e = buildEssence(r);
     if (e.essence && e.essence.trim()) stats.withEssence++;
     if (e.core) stats.authored++;
+    if (e.sourceMeaning) stats.withSourceMeaning++;
     if (e.coord.loc && e.coord.prior && e.coord.next) stats.withCoord++;
     if (e.coord.boundary) stats.coordBoundary++;
     if (e.path.length) stats.withPath++;

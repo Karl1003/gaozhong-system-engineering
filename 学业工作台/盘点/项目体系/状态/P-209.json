@@ -3,11 +3,11 @@
   "projectId": "P-209",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "P-200 第三十五次接力（P-209 第九棒：直击本质 v3.1）",
-  "nextAction": "第九棒「直击本质 v3.1」已交：回执/P-209/prototype/v2/index.html（v3.1，10,206,445 B，sha256 37288c1e…43b91）——825/825 知识坐标（在哪儿/承上/启下/层级/边界，逐字取 original.value）+ 40 条名师本质句（编者提炼，六科高频与弱项）+ 25 条编校修徽标（23 字段+2 引号）+ 4 条截断名修，来源均为原卡原文子串并可复算；口述稿仍六段（min 433 / 中位 542 / max 858，开头带知识坐标）；check-preview-v2 PASS 18/18（含 Edge DOM 与 ?selftest=1）、check-p209-prototype PASS 37/37 等全守卫 PASS。P-206 修复单已发（回执/P-200/20261229-给P206修复单-原卡切片误切与丢项.md，29 条），待 P-206 回填后移除 P-209 curation 覆盖并令 data-field-fix 归零；P-300/主线应用合入仍待接单，本窗不直改应用。",
+  "updatedBy": "P-200 第三十六次接力（P-209 第十棒：直击本质 v3.2）",
+  "nextAction": "第十棒 v3.2 已交：回执/P-209/prototype/v2/index.html（10,530,784 B，sha256 07366896…f085d，schema p209-exam-fusion/v3.2）——原卡本义 825/825（逐字 original.value 边界原句）+ 名师本质句 119 条（数学 76/76、化学 15/15、未分科 6/6 整科全覆盖；物理 10、生物 3、语文 4、英语 5）+ 知识坐标 825 + 29 条编校修 + 口述稿 825 条（min 482 / 中位 634 / max 864，均含原卡本义）；check-preview-v2 PASS 18/18，P-209 全守卫 PASS。下一步：继续扩名师本质句（物理/生物/语文/英语必掌握优先）；等 P-206 回填 29 条后撤 curation 覆盖并令 data-field-fix 归零；P-300/主线接单未发生。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": "回执/P-209/20261229-P209第九棒-直击本质v3.1-知识坐标与名师本质句.md",
+  "lastReceipt": "回执/P-209/20261229-P209第十棒-直击本质v3.2-原卡本义全量封面.md",
   "workItems": [
     {
       "id": "P-209-E01",
@@ -40,5 +40,5 @@
       "status": "进行中"
     }
   ],
-  "notes": "第八棒：回执/P-209/prototype/v2/index.html 升 v3.0（8,654,724 B，sha256 1d0cdbb3f24be214e7045100993f743281373540b7dc964521296fd7606f3069）：在 v2.1 老师讲透卡（825/825）之上加 825/825 六段「老师口述稿」（buildLectureScript，最短 433 / 中位 540 / 最长 858 字，13 条整理主线显式说明、192 条缺例不补写）+「老师即刻开讲」输入台（825 条 datalist、模糊/随机开讲）+「老师讲 / 我先讲·自测」弹层（三问→揭晓→我讲清楚了/还卡住→下一条；localStorage 本机进度、可清空）+ ?selftest=1 自动自测钩子；check-preview-v2 PASS 16/16、check-p209-prototype PASS 37/37。P-209 仍待 P-300/主线接单应用合入。\n第九棒 v3.1（2026-12-29）：知识坐标 825/825 + 名师本质句 40 条 + 编校修 23 字段/2 引号/4 名字；新增 curation.mjs 176 行；check-preview-v2 PASS 18/18；报告 schema p209-exam-fusion/v3.1；P-206 修复单已落回执/P-200。"
+  "notes": "第八棒：回执/P-209/prototype/v2/index.html 升 v3.0（8,654,724 B，sha256 1d0cdbb3f24be214e7045100993f743281373540b7dc964521296fd7606f3069）：在 v2.1 老师讲透卡（825/825）之上加 825/825 六段「老师口述稿」（buildLectureScript，最短 433 / 中位 540 / 最长 858 字，13 条整理主线显式说明、192 条缺例不补写）+「老师即刻开讲」输入台（825 条 datalist、模糊/随机开讲）+「老师讲 / 我先讲·自测」弹层（三问→揭晓→我讲清楚了/还卡住→下一条；localStorage 本机进度、可清空）+ ?selftest=1 自动自测钩子；check-preview-v2 PASS 16/16、check-p209-prototype PASS 37/37。P-209 仍待 P-300/主线接单应用合入。\n第九棒 v3.1（2026-12-29）：知识坐标 825/825 + 名师本质句 40 条 + 编校修 23 字段/2 引号/4 名字；新增 curation.mjs 176 行；check-preview-v2 PASS 18/18；报告 schema p209-exam-fusion/v3.1；P-206 修复单已落回执/P-200。\n第十棒 v3.2（2026-12-29）：原卡本义 825/825 逐字边界原句；名师本质句 40→119（数学/化学/未分科全覆盖）；口述稿 825 条均带原卡本义；check-preview-v2 PASS 18/18。"
 }

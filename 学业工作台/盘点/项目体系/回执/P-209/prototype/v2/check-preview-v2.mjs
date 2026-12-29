@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// P-209 第九棒 · 六科作战台 v3.1「直击本质：知识坐标 + 名师本质句 + 编校修」独立校验（只读；DOM 部分调用 Edge 无头）
+// P-209 第十棒 · 六科作战台 v3.2「直击本质：原卡本义 825 + 名师本质句 119 + 知识坐标 + 编校修」独立校验（只读；DOM 部分调用 Edge 无头）
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { buildEssence, buildLectureScript, summarizeLectures, buildCoordinate } from './essence.mjs';
+import { buildEssence, buildLectureScript, summarizeLectures, buildCoordinate, buildSourceMeaning } from './essence.mjs';
 import { applyCuration, effectiveName, authorityCore, hasFieldFix, FIELD_FIXES, TEXT_REPLACEMENTS, NAME_FIXES, AUTHORITY_CORES } from './curation.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -33,8 +33,8 @@ const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 check('report 与 index.html 一致（bytes/sha256/版本）', () => {
   assert.equal(Buffer.byteLength(html), report.bytes);
   assert.equal(sha256(html), report.sha256);
-  assert.equal(report.schema, 'p209-exam-fusion/v3.1');
-  assert.ok(html.includes('<meta name="p209-version" content="p209-exam-fusion/v3.1">'));
+  assert.equal(report.schema, 'p209-exam-fusion/v3.2');
+  assert.ok(html.includes('<meta name="p209-version" content="p209-exam-fusion/v3.2">'));
 });
 
 check('源哈希与当前源文件一致（防源改页未重建）', () => {
@@ -107,26 +107,32 @@ check('讲透层 825/825：本质句非空 + 破题主线非空（812 原卡步�
   assert.equal(es.withTraps, 825);
   assert.equal(es.withMothers, 825);
   assert.equal(es.examplesMissing, 192);
+  assert.equal(es.withSourceMeaning, 825);
   assert.equal((html.match(/data-essence="1"/g) || []).length, 825);
-  assert.equal((html.match(/<span>本质一句话<\/span>/g) || []).length, 785);
+  assert.equal((html.match(/<span>本质一句话<\/span>/g) || []).length, 0);
   assert.equal((html.match(/data-path-source="curated"/g) || []).length, 13);
   assert.equal((html.match(/data-path-source="gap"/g) || []).length, 0);
   assert.equal((html.match(/原卡未给示例：先用母题题干走一遍判断主线，不补写假例。/g) || []).length, 192);
 });
 
-check('直击本质 v3.1：825 条知识坐标 + 40 条名师本质句 + 25 条编校修，页面标记与数据逐项一致', () => {
+check('直击本质 v3.2：原卡本义 825/825（逐字边界原句）+ 名师本质句 119 条（数学/化学/未分科全覆盖）+ 知识坐标 825 + 25 条编校修', () => {
   const es = report.examMethods.essence;
-  assert.equal(es.authored, 40);
+  assert.equal(es.authored, 119);
+  assert.equal(es.withSourceMeaning, 825);
   assert.equal(es.withCoord, 825);
   assert.equal(es.coordBoundary, 825);
-  assert.equal(report.examMethods.lecture.authored, 40);
+  assert.equal(report.examMethods.lecture.authored, 119);
+  assert.equal(report.examMethods.lecture.withSourceMeaning, 825);
+  assert.equal((html.match(/data-source-core="1"/g) || []).length, 825);
+  assert.equal((html.match(/class="p2-srcore"/g) || []).length, 706);
+  assert.equal((html.match(/class="p2-srcquote"/g) || []).length, 119);
   assert.equal((html.match(/data-coord="1"/g) || []).length, 825);
-  assert.equal((html.match(/data-author-core="1"/g) || []).length, 40);
+  assert.equal((html.match(/data-author-core="1"/g) || []).length, 119);
   assert.equal((html.match(/data-field-fix="1"/g) || []).length, 25);
   assert.equal(report.examMethods.curation.fieldFixed, 23);
   assert.equal(report.examMethods.curation.textFixed, 2);
   assert.equal(report.examMethods.curation.nameFixed, 4);
-  assert.equal(report.examMethods.curation.authored, 40);
+  assert.equal(report.examMethods.curation.authored, 119);
   const coordCounts = { loc: 0, prior: 0, next: 0, boundary: 0, level: 0 };
   for (const r of records) {
     const c = buildCoordinate(r);
@@ -135,13 +141,22 @@ check('直击本质 v3.1：825 条知识坐标 + 40 条名师本质句 + 25 条�
     const e = buildEssence(r);
     assert.equal(e.name, effectiveName(r));
     if (authorityCore(r)) assert.equal(e.core, authorityCore(r));
+    const sm = buildSourceMeaning(r);
+    assert.ok(sm.text && sm.source === 'boundary', r.id + ' 原卡本义缺口');
+    assert.ok(String(r.original?.value || '').includes(sm.text), r.id + ' 原卡本义不是 original.value 子串');
+    assert.ok(String(r.original?.value || '').includes(e.sourceMeaning), r.id + ' buildEssence 原卡本义不是原文子串');
+    assert.equal(sm.text, e.sourceMeaning);
   }
   assert.deepEqual(coordCounts, { loc: 825, prior: 825, next: 825, boundary: 825, level: 825 });
   assert.equal(Object.keys(FIELD_FIXES).length, 23);
   assert.equal(Object.keys(TEXT_REPLACEMENTS).length, 2);
   assert.equal(Object.keys(NAME_FIXES).length, 4);
-  assert.equal(Object.keys(AUTHORITY_CORES).length, 40);
+  assert.equal(Object.keys(AUTHORITY_CORES).length, 119);
   assert.equal(records.filter((r) => hasFieldFix(r)).length, 25);
+  for (const s of ['数学', '化学', '未分科']) {
+    const list = records.filter((r) => (r.subject || '未分科') === s);
+    assert.equal(list.filter((r) => authorityCore(r)).length, list.length, s + ' 名师本质句未全覆盖');
+  }
 });
 
 check('讲透层逐条核源：825 条本质句含知识点名；812 条主线逐字等于原卡 steps；13 条整理主线显式标注且不冒充原文', () => {
@@ -228,7 +243,9 @@ check('口述稿逐条核源：825 条独立生成六段，含知识点名/全�
     const e = buildEssence(r);
     const l = buildLectureScript(r);
     assert.equal(l.paragraphs.length, 6, r.id + ' 口述稿非六段');
+    assert.equal(l.sourceMeaning, true, r.id + ' 口述稿缺原卡本义标记');
     assert.ok(l.text.includes(`「${e.name}」`), r.id + ' 口述稿缺知识点名');
+    assert.ok(l.text.includes(e.sourceMeaning.replace(/\s*[=＝]\s*/, '：')), r.id + ' 口述稿漏原卡本义');
     for (const step of e.path) assert.ok(l.text.includes(strip(step)), r.id + ' 口述稿漏步骤：' + step);
     assert.ok(l.text.includes(strip(e.angles[0])), r.id + ' 口述稿漏识别信号');
     assert.ok(l.text.includes(strip(e.traps[0])), r.id + ' 口述稿漏易错点');
@@ -329,5 +346,5 @@ if (failures.length) {
   for (const f of failures) console.log('  - ' + f);
   process.exit(1);
 }
-console.log(`\ncheck-preview-v2: PASS（${passed} 项；825 讲透 + 825 口述稿 / 812 原卡步骤 + 13 整理主线 / 54 面 / 2 缺口 / 218 占位 / ${report.bytes} B）`);
+console.log(`\ncheck-preview-v2: PASS（${passed} 项；825 讲透 + 825 原卡本义 + 119 名师本质句 + 825 口述稿 / 812 原卡步骤 + 13 整理主线 / 54 面 / 2 缺口 / 218 占位 / ${report.bytes} B）`);
 process.exit(0);

@@ -454,7 +454,7 @@ check('禁区基线为 v4（含 v0/v2/v3 留痕）：P-209 既有文件哈希一
   assert.equal(bad.length, 0, bad.join(' | '));
   if (notes.length) console.log('  INFO 应用/content 自 v4 观测：' + notes.join(' | '));
 });
-check('既有 P-209 回执文件逐文件哈希一致；回执目录只多出 handoff-to-p300/、prototype/、subagents/、第三至第十三棒白名单文件', () => {
+check('既有 P-209 回执文件逐文件哈希一致；回执目录只多出 handoff-to-p300/、prototype/、subagents/、第三至第十四棒白名单文件', () => {
   const base = baseline.p209Existing;
   const dir = J(__dirname);
   const allowedNewFiles = [
@@ -469,7 +469,8 @@ check('既有 P-209 回执文件逐文件哈希一致；回执目录只多出 ha
 '20261229-P209第十棒-直击本质v3.2-原卡本义全量封面.md',
 '20261229-P209第十一棒-直击本质v3.3-语文英语名师本质句整科全覆盖.md',
 '20261229-P209第十二棒-直击本质v3.4-原卡本义完整边界与物理生物名师句扩容.md',
-'20261229-P209第十三棒-直击本质v3.5-必掌握572全覆盖与名师句663.md'
+'20261229-P209第十三棒-直击本质v3.5-必掌握572全覆盖与名师句663.md',
+    '20261229-P209第十四棒-直击本质v3.6-名师本质句825全库覆盖.md'
   ];
   const nowTop = fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isFile() && !allowedNewFiles.includes(e.name)).map((e) => e.name).sort();
   assert.deepEqual(nowTop, base.names, '既有文件列表变化');

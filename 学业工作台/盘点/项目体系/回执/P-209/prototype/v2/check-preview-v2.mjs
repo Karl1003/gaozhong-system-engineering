@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// P-209 第十三棒 · 六科作战台 v3.5「直击本质：原卡本义 825 + 名师本质句 663（必掌握 572/572 全覆盖）+ 知识坐标 + 编校修」独立校验（只读；DOM 部分调用 Edge 无头）
+// P-209 第十四棒 · 六科作战台 v3.6「直击本质：原卡本义 825 + 名师本质句 825/825（七科整科覆盖，必掌握层 572/572）+ 知识坐标 + 编校修」独立校验（只读；DOM 部分调用 Edge 无头）
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -44,8 +44,8 @@ function levelOf(r) {
 check('report 与 index.html 一致（bytes/sha256/版本）', () => {
   assert.equal(Buffer.byteLength(html), report.bytes);
   assert.equal(sha256(html), report.sha256);
-  assert.equal(report.schema, 'p209-exam-fusion/v3.5');
-  assert.ok(html.includes('<meta name="p209-version" content="p209-exam-fusion/v3.5">'));
+  assert.equal(report.schema, 'p209-exam-fusion/v3.6');
+  assert.ok(html.includes('<meta name="p209-version" content="p209-exam-fusion/v3.6">'));
 });
 
 check('源哈希与当前源文件一致（防源改页未重建）', () => {
@@ -126,43 +126,47 @@ check('讲透层 825/825：本质句非空 + 破题主线非空（812 原卡步�
   assert.equal((html.match(/原卡未给示例：先用母题题干走一遍判断主线，不补写假例。/g) || []).length, 192);
 });
 
-check('直击本质 v3.5：原卡本义 825/825（逐字边界原句）+ 名师本质句 663 条（必掌握层 569/569 全覆盖；物理 266/363、生物 186/251）+ 知识坐标 825 + 25 条编校修', () => {
+check('直击本质 v3.6：原卡本义 825/825（逐字边界原句）+ 名师本质句 825/825（七科整科覆盖，必掌握层 572/572）+ 知识坐标 825 + 25 条编校修', () => {
   const es = report.examMethods.essence;
   const cov = report.examMethods.coverage;
-  assert.equal(es.authored, 663);
+  assert.equal(es.authored, 825);
   assert.equal(es.withSourceMeaning, 825);
   assert.equal(es.withCoord, 825);
   assert.equal(es.coordBoundary, 825);
-  assert.equal(report.examMethods.lecture.authored, 663);
+  assert.equal(report.examMethods.lecture.authored, 825);
   assert.equal(report.examMethods.lecture.withSourceMeaning, 825);
   assert.equal(cov.total, 825);
-  assert.equal(cov.authored, 663);
-  assert.equal(cov.remaining, 162);
+  assert.equal(cov.authored, 825);
+  assert.equal(cov.remaining, 0);
   assert.equal(cov.mustTotal, 572);
   assert.equal(cov.mustAuthored, 572);
   const mustAll = records.filter((r) => levelOf(r) === '必掌握');
   assert.equal(mustAll.length, 572);
   assert.equal(mustAll.filter((r) => authorityCore(r)).length, 572);
   assert.equal(records.filter((r) => levelOf(r) === '未标').length, 0);
-  assert.equal(cov.bySubject['物理'].authored, 266);
+  assert.equal(records.filter((r) => !authorityCore(r)).length, 0);
+  assert.equal(cov.bySubject['物理'].authored, 363);
   assert.equal(cov.bySubject['物理'].mustAuthored, 255);
   assert.equal(cov.bySubject['物理'].mustTotal, 255);
-  assert.equal(cov.bySubject['生物'].authored, 186);
+  assert.equal(cov.bySubject['生物'].authored, 251);
   assert.equal(cov.bySubject['生物'].mustAuthored, 169);
   assert.equal(cov.bySubject['生物'].mustTotal, 169);
-  for (const s of ['语文', '数学', '英语', '化学', '未分科']) assert.equal(cov.bySubject[s].authored, cov.bySubject[s].total, s + ' 未整科全覆盖');
+  for (const [s, b] of Object.entries(cov.bySubject)) {
+    assert.equal(b.authored, b.total, s + ' 未整科全覆盖');
+    assert.equal(b.mustAuthored, b.mustTotal, s + ' 必掌握层未全覆盖');
+  }
   assert.equal((html.match(/data-source-core="1"/g) || []).length, 825);
-  assert.equal((html.match(/class="p2-srcore"/g) || []).length, 162);
-  assert.equal((html.match(/class="p2-srcquote"/g) || []).length, 663);
+  assert.equal((html.match(/class="p2-srcore"/g) || []).length, 0);
+  assert.equal((html.match(/class="p2-srcquote"/g) || []).length, 825);
   assert.equal((html.match(/data-coord="1"/g) || []).length, 825);
-  assert.equal((html.match(/data-author-core="1"/g) || []).length, 663);
-  assert.ok(html.includes('id="p2-coverbar"') && html.includes('data-must-authored="572"') && html.includes('data-must-total="572"') && html.includes('data-cover-authored="663"'));
-  assert.ok(html.includes('必掌握层 <strong>572 / 572</strong>') && html.includes('物理 266/363') && html.includes('生物 186/251'));
+  assert.equal((html.match(/data-author-core="1"/g) || []).length, 825);
+  assert.ok(html.includes('id="p2-coverbar"') && html.includes('data-must-authored="572"') && html.includes('data-must-total="572"') && html.includes('data-cover-authored="825"') && html.includes('data-cover-total="825"'));
+  assert.ok(html.includes('必掌握层 <strong>572 / 572</strong>') && html.includes('100.0%') && html.includes('七科整科覆盖') && html.includes('物理 363/363 全覆盖') && html.includes('生物 251/251 全覆盖'));
   assert.equal((html.match(/data-field-fix="1"/g) || []).length, 25);
   assert.equal(report.examMethods.curation.fieldFixed, 23);
   assert.equal(report.examMethods.curation.textFixed, 2);
   assert.equal(report.examMethods.curation.nameFixed, 4);
-  assert.equal(report.examMethods.curation.authored, 663);
+  assert.equal(report.examMethods.curation.authored, 825);
   const coordCounts = { loc: 0, prior: 0, next: 0, boundary: 0, level: 0 };
   for (const r of records) {
     const c = buildCoordinate(r);
@@ -181,14 +185,13 @@ check('直击本质 v3.5：原卡本义 825/825（逐字边界原句）+ 名师�
   assert.equal(Object.keys(FIELD_FIXES).length, 23);
   assert.equal(Object.keys(TEXT_REPLACEMENTS).length, 2);
   assert.equal(Object.keys(NAME_FIXES).length, 4);
-  assert.equal(Object.keys(AUTHORITY_CORES).length, 663);
+  assert.equal(Object.keys(AUTHORITY_CORES).length, 825);
   assert.equal(records.filter((r) => hasFieldFix(r)).length, 25);
-  for (const s of ['语文', '数学', '英语', '化学', '未分科']) {
+  for (const s of ['语文', '数学', '英语', '物理', '化学', '生物', '未分科']) {
     const list = records.filter((r) => (r.subject || '未分科') === s);
+    assert.ok(list.length > 0);
     assert.equal(list.filter((r) => authorityCore(r)).length, list.length, s + ' 名师本质句未全覆盖');
-  }
-  for (const s of ['物理', '生物']) {
-    const must = records.filter((r) => (r.subject || '未分科') === s && levelOf(r) === '必掌握');
+    const must = list.filter((r) => levelOf(r) === '必掌握');
     assert.ok(must.length > 0);
     assert.equal(must.filter((r) => authorityCore(r)).length, must.length, s + ' 必掌握层名师本质句未全覆盖');
   }
@@ -397,5 +400,5 @@ if (failures.length) {
   for (const f of failures) console.log('  - ' + f);
   process.exit(1);
 }
-console.log(`\ncheck-preview-v2: PASS（${passed} 项；825 讲透 + 825 原卡本义（540 条多重边界整句）+ 663 名师本质句（必掌握 572/572 全覆盖）+ 825 口述稿 / 812 原卡步骤 + 13 整理主线 / 54 面 / 2 缺口 / 218 占位 / ${report.bytes} B）`);
+console.log(`\ncheck-preview-v2: PASS（${passed} 项；825 讲透 + 825 原卡本义（540 条多重边界整句）+ 825 名师本质句（825/825 全库覆盖，必掌握 572/572）+ 825 口述稿 / 812 原卡步骤 + 13 整理主线 / 54 面 / 2 缺口 / 218 占位 / ${report.bytes} B）`);
 process.exit(0);

@@ -3,11 +3,11 @@
   "projectId": "P-201",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "P-200（v0.2契约对齐P-204）",
-  "nextAction": "todayPlan 契约 v0.2 已更新（source 增 phasePack、R4=阶段包任务含 R4_NEW_UNIT、明确 P-204 映射）；check-today-plan PASS（v0.1 示例 + phasePack 示例）。下一棒：P-204 按 v0.2 对齐；应用层落字段/三处视图贴片归主线",
+  "updatedBy": "P-200（v0.3 答复 P-204 第五棒 ADV-01 与 R2）",
+  "nextAction": "v0.3 已发布：全顺延日允许 items=[]+deferred 非空全 CAPACITY（ADV-01 关闭）；空窗日 items=[]&&deferred=[] 仍未定义待下版 noTaskReason；R2_RELEARN→R2+dueQueue 定稿；check-today-plan PASS（v0.1 示例、phasePack 示例、全顺延日示例）。下一棒：P-204 第六棒切 v0.3 严格口径复跑",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": "回执/P-201/20261229-P201契约v0.2-回执.md",
+  "lastReceipt": "回执/P-201/20261229-P201契约v0.3-答复P204-ADV01与R2.md",
   "workItems": [
     {
       "id": "P-201-E01",
@@ -46,5 +46,5 @@
       "status": "待启动"
     }
   ],
-  "notes": "子智能体：角色模拟。仅接口稿，未改应用。 已补应用补丁草案（回执/P-201/patch-draft-三处账本同源.md），待主线合入。 2026-12-29 P-200 更新 v0.2：回应 P-204 第四棒待确认 1（source 增 phasePack，R4 口径含新单元起步 R4_NEW_UNIT）。 2026-12-29 P-204 第五棒前置联调发现待确认：H1 单 slice 等待期输出 items=[]/deferred=[]/NO_NEXT_UNIT_SINGLE_SLICE，v0.2 未定义空计划形态，待 P-201 下一版确认。"
+  "notes": "子智能体：角色模拟。仅接口稿，未改应用。 已补应用补丁草案（回执/P-201/patch-draft-三处账本同源.md），待主线合入。 2026-12-29 P-200 更新 v0.2：回应 P-204 第四棒待确认 1（source 增 phasePack，R4 口径含新单元起步 R4_NEW_UNIT）。 2026-12-29 P-204 第五棒前置联调发现待确认：H1 单 slice 等待期输出 items=[]/deferred=[]/NO_NEXT_UNIT_SINGLE_SLICE，v0.2 未定义空计划形态，待 P-201 下一版确认。 2026-12-29 P-201 v0.3：关闭 ADV-01，全顺延日合法；R2 映射定稿不回 R1。"
 }

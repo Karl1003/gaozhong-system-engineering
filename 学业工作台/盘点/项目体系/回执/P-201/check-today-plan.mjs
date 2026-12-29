@@ -14,7 +14,13 @@ function validate(plan, label) {
   const req = ['date', 'capacityMin', 'subjectName', 'sliceTitle', 'items', 'deferred', 'source'];
   for (const k of req) if (plan[k] === undefined) errs.push(`缺字段 ${k}`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(plan.date))) errs.push('date 格式错');
-  if (!Array.isArray(plan.items) || !plan.items.length) errs.push('items 为空');
+  const itemsArr = Array.isArray(plan.items) ? plan.items : [];
+  const deferredArr = Array.isArray(plan.deferred) ? plan.deferred : [];
+  if (!Array.isArray(plan.items)) errs.push('items 非数组');
+  else if (!itemsArr.length) {
+    const allCap = deferredArr.length > 0 && deferredArr.every(d => d && d.deferredReason === 'CAPACITY');
+    if (!allCap) errs.push('items 为空（仅全顺延日允许：deferred 非空且全部 deferredReason=CAPACITY；空窗日 items=[]且deferred=[] 尚未定义）');
+  }
   if (!plan.source || !plan.source.id || !plan.source.version) errs.push('source 缺 id/version');
   let minutes = 0;
   const ids = new Set();
@@ -31,6 +37,7 @@ function validate(plan, label) {
     if (!singleOverflow) errs.push(`items 总分钟 ${minutes} 超过 capacityMin ${plan.capacityMin}（仅单件 R1 可带 overflow:true 例外）`);
   }
   if ((plan.items || []).length > 1 && (plan.items || []).some(it => it.overflow === true)) errs.push('overflow:true 只能用于单件 R1 超容例外');
+  if ((plan.deferred || []).some(df => df.overflow === true)) errs.push('deferred 项不得带 overflow:true');
   for (const df of plan.deferred || []) {
     if (!df.taskId) errs.push('deferred 缺 taskId');
     if (!validDeferredReasons.has(df.deferredReason)) errs.push(`deferredReason 非法: ${df.deferredReason}`);
@@ -66,9 +73,22 @@ const phasePackExample = {
 };
 const b = validate(phasePackExample, 'v0.2 phasePack示例');
 if (!validSources.has('phasePack')) errors.push('source 枚举缺 phasePack');
+const deferredOnlyExample = {
+  schema: 'workbench/today-plan/v0',
+  date: '2026-12-27',
+  capacityMin: 5,
+  subjectName: '数学',
+  sliceTitle: '4.4 对数函数',
+  items: [],
+  deferred: [
+    { unitId: 'SX-4-5', taskId: 'SX-4-5-read', title: '下一单元起步（待 P-402 内容确认）', reasonCode: 'R4', minutes: 10, source: 'phasePack', deferredReason: 'CAPACITY' }
+  ],
+  source: { id: 'stage-2027-gaoyi-shang-final', version: '2026-12-25' }
+};
+const c = validate(deferredOnlyExample, 'v0.3全顺延日示例');
 
 if (errors.length) {
   console.error('FAIL\n' + errors.join('\n'));
   process.exit(1);
 }
-console.log(`PASS todayPlan 三处同数：items=${a.count} minutes=${a.minutes}/${example.capacityMin}（v0.1示例）；phasePack 示例 items=${b.count} minutes=${b.minutes}/${phasePackExample.capacityMin}（R4/phasePack）`);
+console.log(`PASS todayPlan 三处同数：items=${a.count} minutes=${a.minutes}/${example.capacityMin}（v0.1示例）；phasePack 示例 items=${b.count} minutes=${b.minutes}/${phasePackExample.capacityMin}（R4/phasePack）；全顺延日示例 items=${c.count} deferred=1（R4/CAPACITY，无 overflow）`);

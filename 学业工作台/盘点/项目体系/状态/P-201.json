@@ -3,11 +3,11 @@
   "projectId": "P-201",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "P-200 第十六次接力（v0.1契约更新）",
-  "nextAction": "todayPlan 契约 v0.1 已更新（source可选、deferredReason三值、单件R1 overflow例外），check-today-plan PASS；下一棒：P-201/P-204/P-208 以 v0.1 对齐，应用层落字段归主线",
+  "updatedBy": "P-200（v0.2契约对齐P-204）",
+  "nextAction": "todayPlan 契约 v0.2 已更新（source 增 phasePack、R4=阶段包任务含 R4_NEW_UNIT、明确 P-204 映射）；check-today-plan PASS（v0.1 示例 + phasePack 示例）。下一棒：P-204 按 v0.2 对齐；应用层落字段/三处视图贴片归主线",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": "回执/P-201/20261229-契约v0.1更新-回执.md",
+  "lastReceipt": "回执/P-201/20261229-P201契约v0.2-回执.md",
   "workItems": [
     {
       "id": "P-201-E01",
@@ -46,5 +46,5 @@
       "status": "待启动"
     }
   ],
-  "notes": "子智能体：角色模拟。仅接口稿，未改应用。 已补应用补丁草案（回执/P-201/patch-draft-三处账本同源.md），待主线合入。"
+  "notes": "子智能体：角色模拟。仅接口稿，未改应用。 已补应用补丁草案（回执/P-201/patch-draft-三处账本同源.md），待主线合入。 2026-12-29 P-200 更新 v0.2：回应 P-204 第四棒待确认 1（source 增 phasePack，R4 口径含新单元起步 R4_NEW_UNIT）。"
 }

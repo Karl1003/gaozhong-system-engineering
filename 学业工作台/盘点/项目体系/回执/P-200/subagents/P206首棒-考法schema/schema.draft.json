@@ -1,0 +1,157 @@
+{
+  "schema": "shouzhong/p206/exam-method/v0.1",
+  "meta": {
+    "project": "P-206",
+    "title": "考法结构化 schema v0.1（首棒草案）",
+    "version": "0.1.0-draft",
+    "date": "2026-12-29",
+    "status": "draft",
+    "principle": "只拆不编 + 原文保留 + 新数据旁挂不改旧字段",
+    "appliesTo": "content/knowledge/boards/*.json 与 content/knowledge/unassigned.json 的 cards[].gsrc.gaokao（考法长文本）"
+  },
+  "sourceData": {
+    "examFieldPath": "cards[].gsrc.gaokao",
+    "relatedFields": {
+      "gsrc.value": "定位与边界说明（不用作考法结构化主源，保留作溯源）",
+      "gsrc.note": "考法口径来源备注",
+      "gsrc.src_type": "溯源类型",
+      "gsrc.src_name": "溯源名称"
+    },
+    "files": [
+      "content/knowledge/boards/<科目>-B<nn>.json（43 个 board 文件）",
+      "content/knowledge/unassigned.json（未挂板 16 卡）"
+    ],
+    "countingRule": "card.gsrc.gaokao 为 string，按 JS String.length > 150 计（含中文标点、空格）；不含 136 张无 gsrc 的卡",
+    "totals": {
+      "totalCards": 1686,
+      "boardsCards": 1670,
+      "unassignedCards": 16,
+      "cardsWithoutGsrc": 136,
+      "gaokaoOver150Total": 825,
+      "gaokaoOver150Boards": 819,
+      "gaokaoOver150Unassigned": 6,
+      "valueOver150Total": 795
+    }
+  },
+  "record": {
+    "description": "一条授权考法记录 = 一张知识卡（cardId）对应一条结构化考法；只读引用原卡，不改原卡",
+    "required": ["schema", "id", "cardId", "name", "subject", "boardId", "source", "original", "fields", "reviewStatus"],
+    "props": {
+      "schema": { "const": "shouzhong/p206/exam-method/v0.1" },
+      "id": { "type": "string", "note": "记录 id，如 P206-EXAM-0001 或 gold-01" },
+      "cardId": { "type": "string", "note": "知识卡 id，如 SX-GN-030" },
+      "name": { "type": "string", "note": "知识卡 disp_name" },
+      "subject": { "type": "string", "enum": ["语文", "数学", "英语", "物理", "化学", "生物"] },
+      "boardId": { "type": "string", "pattern": "^(YW|SX|YY|WL|HX|SW)-B\\d{2}$|^unassigned$" },
+      "source": {
+        "description": "来源溯源（回溯到原卡与原字段，保证可核、可回滚）",
+        "required": ["file", "cardId", "field", "anchor", "disp", "src_type", "src_name", "note"],
+        "props": {
+          "file": { "type": "string", "note": "相对 学业工作台/ 的源文件路径，如 content/knowledge/boards/SX-B01.json" },
+          "cardId": { "type": "string" },
+          "field": { "type": "string", "const": "gsrc.gaokao" },
+          "anchor": { "type": "string", "note": "原卡 anchor（如 SX-C-0030）" },
+          "disp": { "type": "string", "note": "原卡 disp（如 SX-JL-001）" },
+          "src_type": { "type": "string", "note": "原卡 gsrc.src_type 原文" },
+          "src_name": { "type": "string", "note": "原卡 gsrc.src_name 原文" },
+          "note": { "type": "string", "note": "原卡 gsrc.note 原文，可空串" }
+        }
+      },
+      "original": {
+        "description": "原文保留：原卡 gsrc 全量逐字副本，供回滚、复核与「无空造」比对；不改原文件",
+        "required": ["gaokao", "value", "note", "src_type", "src_name"],
+        "props": {
+          "gaokao": { "type": "string", "note": "原卡 gsrc.gaokao 全文，逐字一致" },
+          "value": { "type": "string", "note": "原卡 gsrc.value 全文，逐字一致" },
+          "note": { "type": "string", "note": "原卡 gsrc.note 原文" },
+          "src_type": { "type": "string", "note": "原卡 gsrc.src_type 原文" },
+          "src_name": { "type": "string", "note": "原卡 gsrc.src_name 原文" }
+        }
+      },
+      "fields": { "$ref": "#/fields/definition" },
+      "reviewStatus": { "type": "string", "enum": ["待核", "已核"], "default": "待核", "note": "首棒金样一律 待核；验收线复核后改" }
+    }
+  },
+  "fields": {
+    "labels": {
+      "angles": "考察角度",
+      "steps": "解题步骤",
+      "template": "模板",
+      "pitfalls": "易错",
+      "motherQuestions": "母题",
+      "examples": "示例"
+    },
+    "definition": {
+      "required": ["angles", "steps", "template", "pitfalls", "motherQuestions", "examples"],
+      "angles": {
+        "label": "考察角度",
+        "type": "array",
+        "minItems": 1,
+        "items": "slice",
+        "note": "原文关于「以什么为载体/设问/题型」的原文切片"
+      },
+      "steps": {
+        "label": "解题步骤",
+        "type": "array",
+        "minItems": 2,
+        "items": "slice",
+        "note": "原文「关键一步是……」按逗号/动作切出的有序步骤，顺序即执行顺序"
+      },
+      "template": {
+        "label": "模板",
+        "type": "object",
+        "required": ["text", "parts"],
+        "props": {
+          "text": { "type": "string", "note": "parts 以 ' → ' 连接，可扫读的一行模板" },
+          "parts": { "type": "array", "minItems": 1, "items": { "type": "string", "note": "必须是原文逐字子串" } }
+        }
+      },
+      "pitfalls": {
+        "label": "易错",
+        "type": "array",
+        "minItems": 1,
+        "items": "slice",
+        "note": "原文「常见易错是……」按顿号切出的原文切片"
+      },
+      "motherQuestions": {
+        "label": "母题",
+        "type": "array",
+        "minItems": 1,
+        "items": "slice",
+        "note": "原文引号「」内的代表性题干原句，或原文点名的典型设问；无引号时取原文逐字句"
+      },
+      "examples": {
+        "label": "示例",
+        "type": "array",
+        "minItems": 1,
+        "items": "slice",
+        "note": "原文列举的具体例题情境/例证/数据"
+      }
+    },
+    "slice": {
+      "description": "结构化切片：text 为可扫读呈现文本，evidence 为原文逐字依据",
+      "required": ["text", "evidence"],
+      "props": {
+        "text": { "type": "string", "minLength": 2, "note": "必须是原文语料（gaokao/value/note/src_name/src_type）的逐字子串；模板 parts 同" },
+        "evidence": { "type": "string", "note": "原文中包含该 text 的逐字片段（子串），校验脚本用它证明无空造" }
+      }
+    }
+  },
+  "validatorRules": [
+    "字段齐：record.required 与 fields.required 全部存在且类型正确、数组非空、steps ≥ 2",
+    "来源存在：source.file 存在；cardId 在该文件 cards[] 中；anchor/disp/src_type/src_name/note 与原卡一致；field 必须为 gsrc.gaokao",
+    "原文保留：original.{gaokao,value,note,src_type,src_name} 与原卡 gsrc 逐字相等；original.gaokao.length > 150",
+    "无空造：每个 slice.text 去掉空白归一后必须是原文语料归一子串；slice.evidence 同；template.parts 每项是原文子串且 template.text === parts.join(' → ')",
+    "原文语料范围 = original.gaokao + original.value + original.note + original.src_name + original.src_type（只允许引用原卡已有文字）",
+    "不改旧数据：校验脚本只读，不写任何文件；新结构写独立文件，旧 content 原字段保留"
+  ],
+  "migrationNotes": {
+    "writeTarget": "建议 P-206 后续迁移写 content/knowledge/exam-structured/<subject>.json 或旁挂字段，绝不覆盖原 gsrc 字段（可回滚）",
+    "pilot": "先 100 卡试点（E03），验证后再批迁移 825 条",
+    "knownGaps": [
+      "原文里不是每条都有独立「解题步骤」多步——部分条目只有「关键一步是…」一句，steps 会按原文逗号切出 1—2 段；schema 要求 ≥2 时可能导致少量条目无法达标，需要首棒确认「单步条目」处理口径",
+      "原始 gsrc.gaokao 没有「易错」的条目：若原文无「常见易错是」，pitfalls 只能留空数组——本草案要求 ≥1，需在首棒定容错（allowEmpty + reason）",
+      "母题：部分条目无引号题干（如英语语音类），本草案取原文逐字句，不另造母题"
+    ]
+  }
+}

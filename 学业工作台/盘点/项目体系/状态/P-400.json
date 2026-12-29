@@ -3,15 +3,15 @@
   "projectId": "P-400",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "法依程式-大项目 第三十四次接力",
-  "nextAction": "第三十四次接力完成：录入器 v0.2 补验 3 用例（导入导出件 2 条 plan/method、重复导入去重 0 条、清空只清当前用户 u-test 不受影响、导出→human-store import→check 往返 added 2→added 0→ok:true）；实测记录 8→11 用例；测后 localStorage 清空、正式数据根保持 0 条。下一棒：主线落 candidate-patch-human-entry.json（today.js 插入「人的系统」链接 + 复制 应用/人的系统.html + 窄屏 CSS）；本体表与接口契约落产品提案待受理；Skill 合入 .skills 并跑 skill-packager --validate；减键与计划心理收录提案待受理。",
+  "updatedBy": "法依程式-大项目 第三十五次接力",
+  "nextAction": "第三十五次接力完成（写窗冻结期，只做只读校验与草案细化）：计划/心理卡校验脚本 validate-plan-psych.mjs（12 项断言，正例 ok:true、3 反例 exit 1）、内容契约草案 content-contract-plan-psych.draft.json（落 content/learning/plan-cards.json 与 psych-cards.json）、修正 04 数据件 8 张心理卡 boundary 统一含 12356。下一棒：写窗解除后按总装排期落 ① 本体表与接口契约（2 JSON + validate-ontology.mjs 并入 check-connect）② 减键 + 计划/心理收录（先过本校验与内容契约 + 总装受理）③ candidate-patch-human-entry.json；12-30 起新卡按五步三刀 5 行声明写。",
   "blockedBy": [],
   "focus": [
     "P-402",
     "P-403",
     "P-405"
   ],
-  "lastReceipt": "回执/P-400/20261229-第三十四次接力-录入器v0.2导入清空与往返补验.md",
+  "lastReceipt": "回执/P-400/20261229-第三十五次接力-计划心理卡内容契约与校验.md",
   "workItems": [
     {
       "id": "P-400-E01",

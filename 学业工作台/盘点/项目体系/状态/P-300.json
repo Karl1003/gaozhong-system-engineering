@@ -3,15 +3,15 @@
   "projectId": "P-300",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "巧传成范-大项目 第三十七次接力（开源借鉴卡 v2：Falstad）",
-  "nextAction": "第三十七次：第 2 批检索 Falstad Circuit Simulator → 开源借鉴卡-v2.md（卡 3）：GPL-2.0（AlternativeTo + AUR 一致，官方仓库 LICENSE 待一手核）→ 不并入代码，只借「电压着色 + 电流小点流动」读图法与拖拽连线交互。下一棒：① 第 2 批余下 three.js / ChemCollective / GeoGebra / axe-core / OpenStax；② 主线合入 实验索引 / 3D 样板 / labnotes / fulllab 入口候选，先修 phy-equilibrium F 最小值 读数 bug。",
+  "updatedBy": "巧传成范-大项目 第三十八次接力（卡 3 许可一手核）",
+  "nextAction": "第三十八次：一手核 Falstad Circuit Simulator 许可——GitHub API repos/pfalstad/circuitjs1 → license.spdx_id = \"GPL-2.0\"，与第三方一致；卡 3 的「待一手核」已改为已核，结论不变（不并入代码，只借读图法与交互）。下一棒：① 第 2 批余下 three.js / ChemCollective / GeoGebra / axe-core / OpenStax；② 主线合入 实验索引 / 3D 样板 / labnotes / fulllab 入口候选，先修 phy-equilibrium F 最小值 读数 bug。",
   "blockedBy": [],
   "focus": [
     "P-310",
     "P-301",
     "P-302"
   ],
-  "lastReceipt": "回执/P-300/20261229-第三十七次接力-开源借鉴卡v2.md",
+  "lastReceipt": "回执/P-300/20261229-第三十八次接力-卡3许可一手核.md",
   "workItems": [
     {
       "id": "P-300-E01",

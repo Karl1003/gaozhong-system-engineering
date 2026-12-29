@@ -162,6 +162,28 @@ export const REVIEW_NOTES = Object.freeze({
     'P206-EXAM-0767': { verdict: 'pass', note: '说明文以呈现事实与机制为目标、少有立场；与议论文必有立场与反驳区分；C/D 篇题量最多，读法决定中段得分；正确。' },
     'P206-EXAM-0768': { verdict: 'pass', note: '议论文以说服为目标、必有立场与反驳结构；与说明文只呈现机制与事实区分；上承说明文、下接态度观点与论证线；正确。' },
     'P206-EXAM-0773': { verdict: 'pass', note: '词汇复现线索是七选五衔接手段，靠实词同义对应提供候选；与代词指代需语法匹配区分；须配逻辑验证；正确。' }
+  }),
+  seventhBatch: Object.freeze({
+    'P206-EXAM-0267': { verdict: 'pass', note: '交集是同时属于两个集合的元素组成的集合；并集把属性合并、补集限定在全集内讨论；判定看「同时」还是「或」；正确。' },
+    'P206-EXAM-0268': { verdict: 'pass', note: '列举法把有限个元素逐一写进大括号；元素多或无限时改概括共同特征用描述法；与描述法边界清楚；正确。' },
+    'P206-EXAM-0270': { verdict: 'pass', note: 'p 推出 q、q 推不出 p 时 p 是 q 的充分不必要条件；小范围推出大范围、大范围推不出小范围；与必要条件的推出方向相反；正确。' },
+    'P206-EXAM-0273': { verdict: 'pass', note: '等边三角形三边相等、三角均为 60°，是等腰三角形的特例；与等腰三角形（仅两边相等）的包含关系清楚；正确。' },
+    'P206-EXAM-0274': { verdict: 'pass', note: '自然数集含 0 与正整数，记作 N；正整数集 N* 或 N⁺ 不含 0，整数集 Z 含负整数；符号与包含关系正确。' },
+    'P206-EXAM-0275': { verdict: 'pass', note: '闭区间 [a,b] 两端都含，开区间 (a,b) 两端都不含，半开半闭区间只含一端；与不等式带等号的端点对应关系正确。' },
+    'P206-EXAM-0277': { verdict: 'pass', note: '图象法用图形直观刻画出函数变化趋势；读图须核定义域与端点空心/实心，不能只看局部；与列表法、解析法边界清楚；正确。' },
+    'P206-EXAM-0280': { verdict: 'pass', note: '解析法用等式表达自变量与因变量的对应关系，可刻画无限多个对应；列表法只列有限项；与图象法互补且边界正确。' },
+    'P206-EXAM-0282': { verdict: 'pass', note: '二分法在零点存在且连续的前提下，每次取中点把零点所在区间缩小一半；条件是区间端点函数值异号且连续；正确。' },
+    'P206-EXAM-0283': { verdict: 'pass', note: '值域是函数值 y 的全体，定义域是自变量 x 的允许取值；求值域先看定义域与单调性，不能只凭解析式外推；与定义域边界清楚；正确。' },
+    'P206-EXAM-0035': { verdict: 'pass', note: '饱和脂肪酸碳链不含双键、链直、熔点高、室温多固态；不饱和脂肪酸含双键、链弯曲、熔点低、室温多液态；判据是碳碳双键；正确。' },
+    'P206-EXAM-0037': { verdict: 'pass', note: '端粒是染色体末端的保护性结构，随分裂次数增加而缩短；端粒酶以自身 RNA 为模板延长端粒，是催化者不是结构；正确。' },
+    'P206-EXAM-0040': { verdict: 'pass', note: '细胞凋亡是基因编程的主动死亡，膜完整、形成凋亡小体被吞噬；坏死是病理性被动死亡，膜破裂并引发炎症；与坏死边界清楚；正确。' },
+    'P206-EXAM-0045': { verdict: 'pass', note: '赤道板是细胞中央的位置平面、只作参照不是真实结构；细胞板是植物细胞末期由高尔基体参与形成的真实结构；二者区分正确。' },
+    'P206-EXAM-0047': { verdict: 'pass', note: '二肽由两个氨基酸脱水缩合而成，只含一个肽键；多肽含多个肽键；二肽是肽链起点、不是蛋白质；与多肽边界正确。' },
+    'P206-EXAM-0051': { verdict: 'pass', note: '必需元素按含量分大量元素与微量元素，划分只看含量不看作用大小；微量元素含量少但生命活动不可缺少，Fe、B 等举例正确。' },
+    'P206-EXAM-0054': { verdict: 'pass', note: '细胞器是有特定形态结构并承担专门功能的亚细胞结构；细胞质基质是胶状液体、是代谢场所但不属于细胞器；边界正确。' },
+    'P206-EXAM-0056': { verdict: 'pass', note: '脱氧核苷酸与核糖核苷酸都由磷酸、五碳糖和碱基组成；区别在五碳糖（脱氧核糖/核糖）与碱基（T/U 互换）；正确。' },
+    'P206-EXAM-0059': { verdict: 'pass', note: '蓝细菌属原核生物，无核膜和叶绿体，但有藻蓝素与叶绿素、能光合作用；绿藻属真核、含叶绿体；分类归属与结构正确。' },
+    'P206-EXAM-0060': { verdict: 'pass', note: '转运蛋白包括通道蛋白与载体蛋白；通道蛋白形成亲水通道、不与被转运物结合，载体蛋白需结合并改变构象；协助扩散需转运蛋白但不耗能；正确。' }
   })
 });
 
@@ -224,6 +246,12 @@ export function buildQualityReview(records, levelOf, generatedAt = '2026-12-29')
     const n = REVIEW_NOTES.sixthBatch[id];
     return { ...x, category: 'sixth-batch', verdict: n.verdict, note: n.note };
   });
+  const seventhBatch = Object.keys(REVIEW_NOTES.seventhBatch).sort().map((id) => {
+    const x = byId.get(id);
+    if (!x) throw new Error('第七批条目不存在：' + id);
+    const n = REVIEW_NOTES.seventhBatch[id];
+    return { ...x, category: 'seventh-batch', verdict: n.verdict, note: n.note };
+  });
   const priorityIds = new Set([...long, ...variant].map((x) => x.id));
   const spotIds = new Set(spotChecks.map((x) => x.id));
   const batch2Ids = new Set(secondBatch.map((x) => x.id));
@@ -231,10 +259,11 @@ export function buildQualityReview(records, levelOf, generatedAt = '2026-12-29')
   const batch4Ids = new Set(fourthBatch.map((x) => x.id));
   const batch5Ids = new Set(fifthBatch.map((x) => x.id));
   const batch6Ids = new Set(sixthBatch.map((x) => x.id));
-  const factIds = new Set([...priorityIds, ...spotIds, ...batch2Ids, ...batch3Ids, ...batch4Ids, ...batch5Ids, ...batch6Ids]);
-  if (factIds.size !== priorityIds.size + spotIds.size + batch2Ids.size + batch3Ids.size + batch4Ids.size + batch5Ids.size + batch6Ids.size) throw new Error('审校批次存在重复条目');
+  const batch7Ids = new Set(seventhBatch.map((x) => x.id));
+  const factIds = new Set([...priorityIds, ...spotIds, ...batch2Ids, ...batch3Ids, ...batch4Ids, ...batch5Ids, ...batch6Ids, ...batch7Ids]);
+  if (factIds.size !== priorityIds.size + spotIds.size + batch2Ids.size + batch3Ids.size + batch4Ids.size + batch5Ids.size + batch6Ids.size + batch7Ids.size) throw new Error('审校批次存在重复条目');
   const verdictCounts = {};
-  for (const x of [...long, ...variant, ...spotChecks, ...secondBatch, ...thirdBatch, ...fourthBatch, ...fifthBatch, ...sixthBatch]) verdictCounts[x.verdict] = (verdictCounts[x.verdict] || 0) + 1;
+  for (const x of [...long, ...variant, ...spotChecks, ...secondBatch, ...thirdBatch, ...fourthBatch, ...fifthBatch, ...sixthBatch, ...seventhBatch]) verdictCounts[x.verdict] = (verdictCounts[x.verdict] || 0) + 1;
   const recordsOut = rows.map((x) => ({
     id: x.id,
     subject: x.subject,
@@ -242,12 +271,12 @@ export function buildQualityReview(records, levelOf, generatedAt = '2026-12-29')
     name: x.name,
     len: x.len,
     structure: 'pass',
-    factReview: priorityIds.has(x.id) ? 'priority-checked' : (spotIds.has(x.id) ? 'spot-checked' : (batch2Ids.has(x.id) ? 'second-batch-checked' : (batch3Ids.has(x.id) ? 'third-batch-checked' : (batch4Ids.has(x.id) ? 'fourth-batch-checked' : (batch5Ids.has(x.id) ? 'fifth-batch-checked' : (batch6Ids.has(x.id) ? 'sixth-batch-checked' : 'structural-only'))))))
+    factReview: priorityIds.has(x.id) ? 'priority-checked' : (spotIds.has(x.id) ? 'spot-checked' : (batch2Ids.has(x.id) ? 'second-batch-checked' : (batch3Ids.has(x.id) ? 'third-batch-checked' : (batch4Ids.has(x.id) ? 'fourth-batch-checked' : (batch5Ids.has(x.id) ? 'fifth-batch-checked' : (batch6Ids.has(x.id) ? 'sixth-batch-checked' : (batch7Ids.has(x.id) ? 'seventh-batch-checked' : 'structural-only')))))))
   }));
   return {
-    schema: 'p209-quality-review/v6',
+    schema: 'p209-quality-review/v7',
     generatedAt,
-    scope: '全库 825 条：结构全检 825/825；人工事实审校 144 条（优先 34：>100 字长句 19 + v3.6 新增 162 条中措辞变体 15；数值/定义抽查 10；第二批扩面 20：物理数值/公式 10 + 生物定义/过程 10；第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10；第四批扩面 20：物理电磁学公式/概念 10 + 数学公式/定理/定义 10；第五批扩面 20：生物概念/结构 10 + 语文阅读方法 10；第六批扩面 20：物理力学概念/规律 10 + 英语阅读方法/语篇 10）= 144 条；其余 681 条仅结构全检，未逐条专家复审。',
+    scope: '全库 825 条：结构全检 825/825；人工事实审校 164 条（优先 34：>100 字长句 19 + v3.6 新增 162 条中措辞变体 15；数值/定义抽查 10；第二批扩面 20：物理数值/公式 10 + 生物定义/过程 10；第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10；第四批扩面 20：物理电磁学公式/概念 10 + 数学公式/定理/定义 10；第五批扩面 20：生物概念/结构 10 + 语文阅读方法 10；第六批扩面 20：物理力学概念/规律 10 + 英语阅读方法/语篇 10；第七批扩面 20：数学集合/函数/区间 10 + 生物分子/细胞 10）= 164 条；其余 661 条仅结构全检，未逐条专家复审。',
     total: rows.length,
     summary: {
       structureChecked: rows.length,
@@ -260,6 +289,7 @@ export function buildQualityReview(records, levelOf, generatedAt = '2026-12-29')
       fourthBatch: fourthBatch.length,
       fifthBatch: fifthBatch.length,
       sixthBatch: sixthBatch.length,
+      seventhBatch: seventhBatch.length,
       factChecked: factIds.size,
       structuralOnly: rows.length - factIds.size,
       defects: 0,
@@ -273,6 +303,7 @@ export function buildQualityReview(records, levelOf, generatedAt = '2026-12-29')
     fourthBatch,
     fifthBatch,
     sixthBatch,
+    seventhBatch,
     records: recordsOut
   };
 }
@@ -285,8 +316,8 @@ export function renderQualityReview(review, escapeHtml) {
 <p class="p2-audit-note">审校：${escapeHtml(x.note)}</p>
 </li>`;
   const section = (title, list, kind, hint) => `<section class="p2-audit-sec"><h4>${title}<small>${hint}</small></h4><ol class="p2-audit-list">${list.map((x) => item(x, kind)).join('')}</ol></section>`;
-  return `<details class="p2-audit" id="p2-audit" data-audit-total="${review.total}" data-audit-priority="${s.priorityChecked}" data-audit-long="${s.long}" data-audit-variant="${s.wordingVariant}" data-audit-spot="${s.spotChecked}" data-audit-batch2="${s.secondBatch}" data-audit-batch3="${s.thirdBatch}" data-audit-batch4="${s.fourthBatch}" data-audit-batch5="${s.fifthBatch}" data-audit-batch6="${s.sixthBatch}" data-audit-fact="${s.factChecked}" data-audit-defects="${s.defects}">
-<summary><b>质量审校清单 v4.3</b><span>结构全检 <strong>${s.structureChecked}</strong> / ${review.total} · 人工事实审校 <strong>${s.factChecked}</strong> 条（优先 ${s.priorityChecked}：长句 ${s.long} + 措辞变体 ${s.wordingVariant}；抽查 ${s.spotChecked}；扩面 ${s.secondBatch}；第三批 ${s.thirdBatch}；第四批 ${s.fourthBatch}；第五批 ${s.fifthBatch}；第六批 ${s.sixthBatch}）· 发现缺陷 <strong>${s.defects}</strong> · 展开看逐条审校</span></summary>
+  return `<details class="p2-audit" id="p2-audit" data-audit-total="${review.total}" data-audit-priority="${s.priorityChecked}" data-audit-long="${s.long}" data-audit-variant="${s.wordingVariant}" data-audit-spot="${s.spotChecked}" data-audit-batch2="${s.secondBatch}" data-audit-batch3="${s.thirdBatch}" data-audit-batch4="${s.fourthBatch}" data-audit-batch5="${s.fifthBatch}" data-audit-batch6="${s.sixthBatch}" data-audit-batch7="${s.seventhBatch}" data-audit-fact="${s.factChecked}" data-audit-defects="${s.defects}">
+<summary><b>质量审校清单 v4.4</b><span>结构全检 <strong>${s.structureChecked}</strong> / ${review.total} · 人工事实审校 <strong>${s.factChecked}</strong> 条（优先 ${s.priorityChecked}：长句 ${s.long} + 措辞变体 ${s.wordingVariant}；抽查 ${s.spotChecked}；扩面 ${s.secondBatch}；第三批 ${s.thirdBatch}；第四批 ${s.fourthBatch}；第五批 ${s.fifthBatch}；第六批 ${s.sixthBatch}；第七批 ${s.seventhBatch}）· 发现缺陷 <strong>${s.defects}</strong> · 展开看逐条审校</span></summary>
 <div class="p2-audit-body">
 <p class="p2-audit-scope">审校口径：${escapeHtml(review.scope)} 每条附审校结论与「看卡」按钮，点「看卡」会自动切到全部并打开对应考法卡。结构全检 = 去重 / 引号括号配平 / 占位 / 句末标点 / 长度五项；人工事实审校 = 逐条对照原卡 value / gaokao 与学科定义核数值、规则、边界。</p>
 ${section('一、超 100 字长句 · ' + s.long + ' 条', review.long, 'long', '优先看是否因要点太多而失焦；本次 19 条全部通过')}
@@ -297,6 +328,7 @@ ${section('五、第三批扩面 · ' + s.thirdBatch + ' 条', review.thirdBatch
 ${section('六、第四批扩面 · ' + s.fourthBatch + ' 条', review.fourthBatch, 'batch4', '从 structural-only 扩面：物理电磁学公式/概念 10 + 数学公式/定理/定义 10，逐条核公式、条件与适用边界')}
 ${section('七、第五批扩面 · ' + s.fifthBatch + ' 条', review.fifthBatch, 'batch5', '从 structural-only 扩面：生物概念/结构 10 + 语文阅读方法 10，逐条核概念、结构、方法边界与适用条件')}
 ${section('八、第六批扩面 · ' + s.sixthBatch + ' 条', review.sixthBatch, 'batch6', '从 structural-only 扩面：物理力学概念/规律 10 + 英语阅读方法/语篇 10，逐条核定义、条件、边界与题型适用')}
+${section('九、第七批扩面 · ' + s.seventhBatch + ' 条', review.seventhBatch, 'batch7', '从 structural-only 扩面：数学集合/函数/区间 10 + 生物分子/细胞 10，逐条核定义、符号、条件与边界')}
 </div>
 </details>`;
 }

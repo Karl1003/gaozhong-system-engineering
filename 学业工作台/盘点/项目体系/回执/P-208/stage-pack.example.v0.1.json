@@ -1,0 +1,174 @@
+{
+  "schema": "workbench/stage-pack/v0.1",
+  "id": "g1-final-2027",
+  "name": "高一上期末",
+  "phase": "高一上期末",
+  "version": "2026-12-29.0",
+  "updatedAt": "2026-12-29",
+  "window": {
+    "start": "2026-12-27",
+    "end": "2027-01-29"
+  },
+  "examDate": {
+    "date": "2027-01-25",
+    "status": "estimating",
+    "estimated": true,
+    "expectedRange": [
+      "2027-01-19",
+      "2027-01-29"
+    ],
+    "note": "估算 · 待学校通知（官方只公布 01-30 放寒假）"
+  },
+  "scope": {
+    "sections": {
+      "SX": {
+        "core": [
+          "SX-4-4"
+        ],
+        "safe": [
+          "SX-4-5"
+        ]
+      },
+      "WL": {
+        "core": [
+          "WL-3-4"
+        ],
+        "safe": []
+      },
+      "HX": {
+        "core": [],
+        "safe": []
+      },
+      "SW": {
+        "core": [],
+        "safe": []
+      }
+    }
+  },
+  "passLine": {
+    "section": {
+      "minAttempts": 20,
+      "minRatio": 0.8,
+      "requireRelearnPass": true,
+      "relearnWindowHours": 48,
+      "objectiveOnly": true,
+      "text": "20 道基础题 ≥16（正确率 ≥80%）且错题回炉通过；自评不计"
+    },
+    "questionType": {
+      "requireRetell": true,
+      "requireTemplateRecite": true,
+      "objectiveOnly": true,
+      "text": "能复述思考角度 + 模板默出；自评不计"
+    },
+    "recitation": {
+      "maxWrongChars": 0,
+      "objectiveOnly": true,
+      "text": "默写零错字"
+    },
+    "wordlist": {
+      "modes": [
+        "listen",
+        "read",
+        "write"
+      ],
+      "allCorrect": true,
+      "objectiveOnly": true,
+      "text": "听 / 读 / 写全对"
+    }
+  },
+  "budget": {
+    "capacityMinPerDay": 25,
+    "minViableMin": 5,
+    "levels": [
+      5,
+      15,
+      25,
+      45,
+      90
+    ]
+  },
+  "weekPlan": [
+    {
+      "week": 1,
+      "start": "2026-12-27",
+      "end": "2027-01-02",
+      "units": [
+        "SX-4-4"
+      ],
+      "goal": "4.4 对数函数达到过关线",
+      "outputs": [
+        "读课本+例题",
+        "基础题 5—8 道",
+        "错因记录"
+      ]
+    }
+  ],
+  "tripwires": [
+    {
+      "id": "TW-01",
+      "signal": "activeStockUnderCore",
+      "op": "<",
+      "value": 30,
+      "forDays": 3,
+      "action": "REFILL_WEEK"
+    },
+    {
+      "id": "TW-02",
+      "signal": "dailyCapacityMin",
+      "op": "<",
+      "value": 15,
+      "forDays": 3,
+      "action": "MIN_LOOP_ONLY"
+    },
+    {
+      "id": "TW-03",
+      "signal": "passedRatioDelta",
+      "op": "==",
+      "value": 0,
+      "forDays": 28,
+      "action": "REVIEW_LOOP"
+    },
+    {
+      "id": "TW-04",
+      "signal": "repairQueueNet",
+      "op": ">",
+      "value": 0,
+      "forDays": 14,
+      "action": "STOP_NEW_REPAIR"
+    }
+  ],
+  "slice": {
+    "unitId": "SX-4-4",
+    "review": {
+      "title": "到期复习：4.4 对数函数",
+      "id": "SX-4-4-review",
+      "minutes": 5
+    },
+    "title": "4.4 对数函数",
+    "href": "#/lesson/SX-4-4"
+  },
+  "units": [
+    {
+      "unitId": "SX-4-4",
+      "state": "当前",
+      "title": "4.4 对数函数",
+      "order": 1
+    },
+    {
+      "unitId": "SX-4-5",
+      "state": "下一节",
+      "title": "4.5 函数的应用（二）",
+      "order": 2
+    }
+  ],
+  "nextUnit": {
+    "unitId": "SX-4-5",
+    "title": "4.5 函数的应用（二）",
+    "href": "#/lesson/SX-4-5",
+    "firstTask": {
+      "title": "读课本 4.5 + 例题，说出零点与二分法要点（待 P-402 内容确认）",
+      "taskId": "SX-4-5-read",
+      "minutes": 10
+    }
+  }
+}

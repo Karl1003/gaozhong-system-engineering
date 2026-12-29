@@ -3,17 +3,17 @@
   "projectId": "P-208",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "P-200 角色模拟 P-208（接口稿）",
-  "nextAction": "接口稿 v0 已交（回执/P-208/，check-stage-pack PASS），待总装/主线审后迁移应用与周表；本窗暂无可做项。",
+  "updatedBy": "P-200 第十七次接力（P-208 v0.1 契约更新）",
+  "nextAction": "阶段包契约 v0.1 已加 slice/units/nextUnit（G04 R4_NEW_UNIT 对接），check-stage-pack 与 check-stage-pack-v01 均 PASS；下一棒：P-204 按 v0.1 落 R4 候选分支与 H 段（合入归P-401/主线），应用层迁移归主线",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": "回执/P-208/20261229-P208接口稿-回执.md",
+  "lastReceipt": "回执/P-208/20261229-P208契约v0.1-更新回执.md",
   "workItems": [
     {
       "id": "P-208-E01",
       "name": "阶段包 schema 唯一源",
       "acceptance": "阶段窗口/范围/过关线/预算/周计划只存一份",
-      "status": "待启动"
+      "status": "进行中"
     },
     {
       "id": "P-208-E02",

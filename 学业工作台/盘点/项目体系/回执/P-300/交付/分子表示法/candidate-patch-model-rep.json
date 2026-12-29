@@ -1,0 +1,25 @@
+{
+  "schema": "shouzhong/candidate-patch/v1",
+  "project": "P-300 巧传成范（第二十六次接力 · 分子表示法 0D/2D/3D 归位）",
+  "date": "2026-12-29",
+  "target": "应用/zones/lab/模型演示.html（看模型）+ 应用/zones/lab/lab-app.js（REP_INFO / drawLewis / syncRepUI）",
+  "owner": "P-300 → 总装 → 主线",
+  "why": "用户指出「模型演示中的分子结构表示方法有问题，比如一个水，你给的那些表示方法不对」：要求 0D=最简式/分子式（不涉及结构）、2D=电子式/结构式/结构简式（涉及连接）、3D=球棍/空间填充（比例）（真实空间几何），每种都要有。现状：电子式被塞进 aria-label「三维表示法」的 5 个按钮里；0D 两个写法全缺；2D 缺结构简式；对照表 5 行同样缺。",
+  "reference": "回执/P-300/交付/分子表示法/分子表示法.html（参考实现，7 分子 × 三层七写法，accept 20/20）",
+  "steps": [
+    "1 模型演示.html：把 #modelRepSwitch 的 aria-label「三维表示法」改为「3D 表示法」，移出 data-rep=\"lewis\" 按钮（电子式属 2D，不得留在 3D 组）",
+    "2 模型演示.html：#modelProjBar 上方新增 0D 区 <div class=\"rep-switch\" id=\"modelZeroBar\"><span class=\"rep-label\">0D</span><span id=\"modelZeroText\"></span></div>，显示「最简式 X · 分子式 Y」",
+    "3 模型演示.html：#lewisStyleSwitch 的 aria-label 改为「2D 表示法」，并加第三个按钮 data-lewis=\"cond\"（结构简式）",
+    "4 模型演示.html：#repCompare 表头「四种三维表示法对照」→「七种表示法对照（0D / 2D / 3D）」，行改为 7 行：最简式、分子式、电子式、结构式、结构简式、球棍、空间填充（比例）；原 棍状/叠层 保留为 3D 补充行",
+    "5 lab-app.js 数据：为 models 各分子补 simplest 与 condensed —— h2o(H₂O / H—O—H)、co2(CO₂ / O=C=O)、ch4(CH₄ / CH₄)、nh3(NH₃ / NH₃)、c2h4(CH₂ / CH₂=CH₂)、c2h2(CH / CH≡CH)、c6h6(CH / C₆H₆)、so2(SO₂ / SO₂)、bf3(BF₃ / BF₃)",
+    "6 lab-app.js drawLewis：加 style==='cond' 分支（画布中央画 condensed 文本 + 小注「结构简式：省略单键，保留双键/三键与官能团」）；水注明「无可省略单键，与结构式同形，H₂O 是分子式不是结构简式」",
+    "7 lab-app.js syncRepUI：写 #modelZeroText；#modelRepSwitch 只切 ball/space/stick/overlay；#lewisStyleSwitch 切 dot/line/cond；快捷键 5 进 2D（电子式），6 进结构简式",
+    "8 验收：node 回执/P-300/交付/分子表示法/accept.mjs；浏览器打开 模型演示#model：默认水，0D 显示 最简式 H₂O · 分子式 H₂O；2D 三按钮 电子式/结构式/结构简式；3D 两按钮 球棍/空间填充；对照表 7 行；控制台 0 error"
+  ],
+  "verify": [
+    "node 回执/P-300/交付/分子表示法/accept.mjs  # 20 通过 0 失败",
+    "浏览器 1280×720 打开 模型演示#model：7 种写法逐个切一遍，截图与 交付/分子表示法/evidence/molrep-01-full.png 对照",
+    "水：0D H₂O/H₂O；2D 电子式 O 上 2 对孤对 + 2 对 O—H 共用对；3D 球棍 V 形 104.5°、空间填充 O 大 H 小"
+  ],
+  "rollback": "模型演示.html 只改标记与 aria；lab-app.js 只加数据字段与 drawLewis 一个分支；git 单文件回滚"
+}

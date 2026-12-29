@@ -1,28 +1,32 @@
 {
   "schema": "shouzhong/candidate-patch/v1",
-  "project": "P-300 巧传成范（第十五—二十四次接力 · 工具工作台布局 v3）",
+  "project": "P-300 巧传成范（第十五—二十五次接力 · 工具工作台布局 v3.1 深化）",
   "date": "2026-12-29",
   "target": "应用 #toolbox 视图（巧传成范 · 工具工作台）",
   "owner": "P-300 → 总装 → 主线",
-  "why": "用户反馈「巧传成范界面布局糟糕、实用性不够」。v3 把整墙卡片改为「搜索 + 常用 6 + 分组列表」，浅色、44px 触控、离线单文件；证据见 交付/巧传成范-工具工作台-v3/evidence/。",
+  "why": "用户反馈「巧传成范界面布局糟糕、实用性不够」，随后「再检查一下，深化一下」。v3.1 把整墙卡片改为「搜索 + 常用 6（可钉）+ 分组列表」，浅色、44px 触控、别名搜索、键盘可达、aria-live、离线单文件；证据见 交付/巧传成范-工具工作台-v3/evidence/（v3.1-01..04）。",
   "options": [
     { "id": "A", "label": "最小接入（iframe，不改 JS）", "steps": [
-      "1 复制 工具工作台.html → 应用/zones/toolbox/工具工作台.html",
+      "1 复制 工具工作台.html → 应用/zones/toolbox/工具工作台.html（注意：LAB_BASE 由 build.mjs 的常量注入，换位置后要改成从 zones/toolbox/ 到 zones/lab/ 的相对路径 ../../zones/lab/ 或 ../lab/ 后重建）",
       "2 应用/src/modules/toolbox.js 的 render：在 #toolGrid 处改为 <iframe src=\"zones/toolbox/工具工作台.html\">（保留原工具栏与搜索）",
       "3 在 toolbox.js 监听 window message 或 iframe 内 sz:open-tool → 调 openTool(id)",
       "4 验收：浏览器 #toolbox 截图与 v3 截图一致；21 工具逐个可开"
     ]},
     { "id": "B", "label": "正式迁移（推荐，改 render）", "steps": [
-      "1 把 page.template.html 的 CSS 进 应用/styles/module-toolbox.css（替换 #toolGrid 四列规则）",
-      "2 把 render() 的卡片墙改成 常用 ≤6 + chips + 列表（数据仍取 registry.json 21 条）",
-      "3 事件 sz:open-tool → 现有 openTool(id,{view?,hash?,from?})",
-      "4 删新手引导对 #toolbox 的遮挡（首屏不弹窗）",
-      "5 验收：accept.mjs 逻辑移植为 应用/scripts/check-toolbox-layout.mjs，浏览器截图对照"
+      "1 把 page.template.html 的 CSS 进 应用/styles/module-toolbox.css（替换 #toolGrid 四列规则；断点块 480 必须排在基础规则之后）",
+      "2 把 render() 的卡片墙改成 常用 ≤6 + chips + 列表（数据仍取 registry.json 21 条；列表行 6 列：36px 1.1fr 1.6fr auto auto auto）",
+      "3 状态：sz.toolbox.fav（钉住 ≤6）、sz.toolbox.recent（最近 6 条）；别名表 ALIAS 并入检索",
+      "4 事件 sz:open-tool → 现有 openTool(id,{view?,hash?,from?})；有 embed 的实验室工具走 LAB_BASE 跳 zones/lab",
+      "5 键盘：/ 聚焦、Enter 打开第一条、Esc 清空、↓ 进列表；#allCount/#srLive aria-live",
+      "6 删新手引导对 #toolbox 的遮挡（首屏不弹窗）",
+      "7 验收：accept.mjs 逻辑移植为 应用/scripts/check-toolbox-layout.mjs，浏览器截图对照（1280×720 + 390×844）"
     ]}
   ],
   "verify": [
     "node 回执/P-300/交付/巧传成范-工具工作台-v3/accept.mjs",
-    "浏览器 1280×720 打开 工具工作台.html：常用 6 / 全部 21 / 搜索滴定→1 / 按钮 44px"
+    "浏览器 1280×720 打开 工具工作台.html：常用 6 / 全部 21 / 搜索滴定→1 / 按钮 44px / 溢出 0",
+    "浏览器 390×844：两列常用、chips y≈635、横向溢出 0、<44px 按钮 0",
+    "钉住：6→取消→5→钉回→6→钉第 7 个被拒（toast「常用最多 6 个」）"
   ],
   "rollback": "方案 A 只新增 1 文件 + 改 1 处 render；方案 B 为 CSS/JS 改动，git 单文件回滚"
 }

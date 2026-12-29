@@ -3,55 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>巧传成范 · 工具箱（布局 v3）</title>
+<title>巧传成范 · 工具箱（布局 v3.1）</title>
 <style>
   :root{
     --bg:#f5f8fa; --card:#ffffff; --line:#dde5ec; --ink:#15212c; --muted:#526375; --accent:#0d6e8c; --accent-soft:#e6f3f8;
-    --lab:#0d6e8c; --learn:#7a4bb3; --calc:#0f7a52; --text:#a35a00; --eff:#b23a48; --ai:#3d5afe; --entry:#526375;
     --r:14px; --gap:14px; --tap:44px;
   }
   *{box-sizing:border-box}
   html,body{margin:0}
   body{background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
   button{font:inherit;color:inherit;cursor:pointer}
-  .top{display:flex;align-items:center;gap:12px;padding:14px 26px;background:var(--card);border-bottom:1px solid var(--line)}
+  .top{display:flex;align-items:center;gap:12px;padding:12px 26px;background:var(--card);border-bottom:1px solid var(--line)}
   .mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px}
   .top h1{font-size:19px;margin:0;letter-spacing:.2px}
   .top .sub{color:var(--muted);font-size:13px;margin-left:2px}
   .top .spacer{flex:1}
-  .top .pill{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
-  .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;padding:16px 26px 40px;max-width:1280px;margin:0 auto}
-  @media (max-width:980px){.wrap{grid-template-columns:1fr;padding:16px 14px 32px}}
-  .hero h2{font-size:26px;margin:2px 0 4px;letter-spacing:.2px}
-  .hero p{margin:0 0 10px;color:var(--muted)}
-  .search{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:0 14px;height:52px;box-shadow:0 1px 2px rgba(21,33,44,.04)}
+  .top .pill{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+  .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;padding:14px 26px 40px;max-width:1280px;margin:0 auto}
+  @media (max-width:980px){.wrap{grid-template-columns:minmax(0,1fr);padding:12px 14px 32px}}
+  .hero h2{font-size:23px;margin:0 0 2px;letter-spacing:.2px}
+  .hero p{margin:0 0 8px;color:var(--muted);font-size:14px}
+  .search{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:0 14px;height:50px;box-shadow:0 1px 2px rgba(21,33,44,.04)}
   .search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(13,110,140,.14)}
   .search svg{flex:none;color:var(--muted)}
-  .search input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:16px;height:100%}
+  .search input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:16px;height:100%;min-width:0}
   .search kbd{font:12px ui-monospace,monospace;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
-  .sec{margin-top:18px}
-  .sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+  .sec{margin-top:14px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
   .sec-head h3{font-size:17px;margin:0}
   .sec-head span{color:var(--muted);font-size:13px}
-  .fav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
-  @media (max-width:760px){.fav{grid-template-columns:1fr 1fr}}
-  @media (max-width:480px){.fav{grid-template-columns:1fr}}
-  .tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 12px 10px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .15s,box-shadow .15s;min-height:118px}
+  .fav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media (max-width:760px){.fav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px 10px;display:flex;flex-direction:column;gap:4px;transition:border-color .15s,transform .15s,box-shadow .15s;min-height:104px}
   .tile:hover,.tile:focus-within{border-color:var(--accent);box-shadow:0 6px 18px rgba(21,33,44,.08);transform:translateY(-1px)}
-  .tile .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:19px;background:var(--accent-soft);color:var(--accent)}
-  .tile h4{font-size:18px;margin:2px 0 0;line-height:1.3}
-  .tile p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tile .ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:18px;background:var(--accent-soft);color:var(--accent)}
+  .tile .head{display:flex;align-items:center;gap:10px;padding-right:40px}
+  .tile h4{font-size:16.5px;margin:0;line-height:1.3;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tile p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
   .tile .go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
   .tile .go small{color:var(--muted);font-size:12.5px}
+  .pin{position:absolute;right:2px;top:2px;width:var(--tap);height:var(--tap);border:0;background:none;border-radius:10px;color:var(--muted);font-size:18px;line-height:1}
+  .pin:hover{background:var(--accent-soft);color:var(--accent)}
+  .pin[aria-pressed=true]{color:var(--accent)}
   .btn{min-height:var(--tap);min-width:var(--tap);border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:0 16px;font-weight:600;font-size:14.5px}
   .btn:hover{filter:brightness(1.06)}
-  .btn.ghost{background:#fff;color:var(--accent)}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
   .chip{min-height:var(--tap);padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px}
   .chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
   .chip i{font-style:normal;color:var(--muted);margin-left:4px;font-weight:400}
   .list{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-  .row{display:grid;grid-template-columns:36px minmax(0,1.1fr) minmax(0,1.6fr) auto;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);min-height:60px}
+  .row{display:grid;grid-template-columns:36px minmax(0,1.1fr) minmax(0,1.6fr) auto auto auto;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);min-height:58px}
   .row:first-child{border-top:0}
   .row:hover{background:#f8fbfd}
   .row .ic{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:17px}
@@ -60,20 +61,36 @@
   .row .g{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}
   .row .open{min-height:var(--tap);min-width:var(--tap);border-radius:10px;border:1px solid var(--line);background:#fff;padding:0 14px;font-weight:600;color:var(--accent)}
   .row .open:hover{border-color:var(--accent);background:var(--accent-soft)}
-  @media (max-width:760px){.row{grid-template-columns:36px minmax(0,1fr) auto}.row .d,.row .g{display:none}}
-  .empty{padding:28px;text-align:center;color:var(--muted)}
+  .row .pin{position:static;width:var(--tap);height:var(--tap)}
+  @media (max-width:760px){.row{grid-template-columns:36px minmax(0,1fr) auto auto}.row .d,.row .g{display:none}}
+  .empty{padding:26px;text-align:center;color:var(--muted)}
+  .empty .try{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
   .aside{display:flex;flex-direction:column;gap:14px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
   .card h3{margin:0 0 8px;font-size:15px}
   .card ul{margin:0;padding:0;list-style:none}
-  .card li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .card li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:14px;align-items:center}
   .card li:last-child{border-bottom:0}
-  .card li button{border:0;background:none;color:var(--accent);font-weight:600;min-height:var(--tap);padding:0 4px}
+  .card li button{border:0;background:none;color:var(--accent);font-weight:600;min-height:var(--tap);min-width:var(--tap);padding:0 6px;margin-right:-6px}
   .card p{margin:0;color:var(--muted);font-size:13.5px}
-  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
   .toast.on{opacity:1}
   .foot{color:var(--muted);font-size:12.5px;padding:0 26px 26px;max-width:1280px;margin:0 auto}
   :focus-visible{outline:3px solid rgba(13,110,140,.45);outline-offset:2px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:480px){
+    .fav{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .tile{min-height:92px;padding:8px 10px}
+    .tile p{display:none}
+    .tile .head{gap:6px;padding-right:34px}
+    .tile h4{font-size:14.5px}
+    .tile .ic{width:28px;height:28px;font-size:15px}
+    .tile .btn{padding:0 10px;font-size:13.5px}
+    .tile .go small{font-size:11.5px}
+    .top{padding:10px 14px;gap:8px}
+    .top .sub{display:none}
+    .top .pill{padding:4px 10px;font-size:12px}
+  }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -89,23 +106,23 @@
   <div>
     <section class="hero">
       <h2>现在要用哪个工具？</h2>
-      <p>21 个工具按「你正在做的事」分好：常用 6 个在上，全部工具在下；搜一下，或点开就用。</p>
-      <label class="search" for="q">
+      <p>21 个工具按「你正在做的事」分好；常用 6 个可自己钉，搜一下或点开就用。</p>
+      <label class="search" for="q" role="search">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="搜工具：滴定、单摆、公式、番茄钟…" autocomplete="off" aria-label="搜索工具">
+        <input id="q" type="search" placeholder="搜工具：滴定、单摆、公式、番茄钟…" autocomplete="off" aria-label="搜索工具" aria-controls="list" aria-describedby="allCount">
         <kbd>/</kbd>
       </label>
     </section>
 
     <section class="sec" aria-labelledby="favTitle">
-      <div class="sec-head"><h3 id="favTitle">常用</h3><span>最多 6 个；点「打开」直接进入，最近用过的会自动排到前面</span></div>
+      <div class="sec-head"><h3 id="favTitle">常用</h3><span id="favHint">最多 6 个；点右上角 ☆ 钉住 / 取消，最近用过的在右侧</span></div>
       <div class="fav" id="fav"></div>
     </section>
 
     <section class="sec" aria-labelledby="allTitle">
-      <div class="sec-head"><h3 id="allTitle">全部工具</h3><span id="allCount"></span></div>
+      <div class="sec-head"><h3 id="allTitle">全部工具</h3><span id="allCount" aria-live="polite"></span></div>
       <div class="chips" id="chips" role="group" aria-label="按类筛选"></div>
-      <div class="list" id="list"></div>
+      <div class="list" id="list" role="list"></div>
     </section>
   </div>
 
@@ -117,101 +134,118 @@
       <li><span>生物演示（28 模式）</span><button data-open="lab-bio">打开</button></li>
       <li><span>实验目录（103 张卡）</span><button data-open="lab-catalog">打开</button></li>
     </ul></div>
-    <div class="card"><h3>小提示</h3><p>按 <kbd>/</kbd> 聚焦搜索；输入「滴定」「单摆」这类词直接筛；点卡片或行里的「打开」进入工具。工具结果可回学习节。</p></div>
+    <div class="card"><h3>小提示</h3><p>按 <kbd>/</kbd> 聚焦搜索，<kbd>Enter</kbd> 打开第一条结果，<kbd>Esc</kbd> 清空；点「打开」进入工具，点 ☆ 钉到常用。</p></div>
   </aside>
 </main>
-<div class="foot">布局 v3（2026-12-29）：浅色科学图版 · 首屏不是整墙 · 常用 ≤6 · 触控目标 ≥44px · 离线单文件。</div>
-<div class="toast" id="toast" role="status"></div>
+<div class="foot">布局 v3.1（2026-12-29 深化版）：浅色科学图版 · 首屏不是整墙 · 常用可钉 ≤6 · 触控 ≥44px · 对比 ≥5.4:1 · 离线单文件。</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr" id="srLive" aria-live="polite"></div>
 
 <script id="toolsData" type="application/json">{"schema":"shouzhong/toolbox-page/v1","date":"2026-12-29","total":21,"groups":[{"id":"lab","label":"实验与模型","count":5},{"id":"learning","label":"学习","count":3},{"id":"calculation","label":"计算","count":5},{"id":"text","label":"文本","count":2},{"id":"efficiency","label":"效率","count":4},{"id":"ai","label":"AI","count":1},{"id":"entry","label":"说明","count":1}],"tools":[{"id":"lab-catalog","title":"实验目录","group":"lab","groupLabel":"实验与模型","desc":"103 张实验卡目录 + 器材药品检索（物理 24 / 化学 40 / 生物 39），含专属","controls":0,"status":"active","embed":"zones/lab/实验目录.html"},{"id":"lab-phy","title":"物理演示","group":"lab","groupLabel":"实验与模型","desc":"斜面、弹簧、平抛、电路、单摆、共点力平衡、题图转模拟与 15 模式教材核心实验台","controls":0,"status":"active","embed":"zones/lab/物理演示.html"},{"id":"lab-chem","title":"化学演示","group":"lab","groupLabel":"实验与模型","desc":"溶液、制气、配制、滴定、天平、限量反应与 26 模式教材核心实验台","controls":0,"status":"active","embed":"zones/lab/化学演示.html"},{"id":"lab-bio","title":"生物演示","group":"lab","groupLabel":"实验与模型","desc":"显微镜、质壁分离、细胞呼吸、色素提取、跨膜运输、血型与 28 模式教材核心实验台","controls":0,"status":"active","embed":"zones/lab/生物演示.html"},{"id":"lab-model","title":"模型演示","group":"lab","groupLabel":"实验与模型","desc":"24 个模型（化学 11 / 物理 4 / 生物 9）、拼分子、16 个反应组合、元素周期表","controls":0,"status":"active","embed":"zones/lab/模型演示.html"},{"id":"todo","title":"待办清单","group":"efficiency","groupLabel":"效率","desc":"今天要做的事，勾掉一件算一件","controls":34,"status":"active","embed":""},{"id":"pomodoro","title":"番茄钟","group":"efficiency","groupLabel":"效率","desc":"25 分钟专注 + 5 分钟休息，计时可暂停","controls":17,"status":"active","embed":""},{"id":"calc","title":"计算器","group":"calculation","groupLabel":"计算","desc":"四则与常用函数，随手算","controls":68,"status":"active","embed":""},{"id":"unit","title":"单位换算","group":"calculation","groupLabel":"计算","desc":"长度、质量、时间、温度等单位互换","controls":2,"status":"active","embed":""},{"id":"formula","title":"公式库","group":"calculation","groupLabel":"计算","desc":"高中公式按学科检索，点开即看","controls":406,"status":"active","embed":""},{"id":"graph","title":"图像模型","group":"calculation","groupLabel":"计算","desc":"函数 / 物理 / 化学 / 生物四类图像，调参看变化","controls":109,"status":"reference","embed":""},{"id":"solve","title":"解题台","group":"learning","groupLabel":"学习","desc":"分步演算与验算，卡住时用","controls":7,"status":"active","embed":""},{"id":"words","title":"词句镜","group":"learning","groupLabel":"学习","desc":"英语词句卡片，随时翻","controls":85,"status":"active","embed":""},{"id":"chem","title":"反应类型","group":"learning","groupLabel":"学习","desc":"反应类型判断与 16 个反应组合","controls":34,"status":"active","embed":""},{"id":"password","title":"密码生成","group":"efficiency","groupLabel":"效率","desc":"生成强密码，本地不上传","controls":3,"status":"reference","embed":""},{"id":"text","title":"文本处理","group":"text","groupLabel":"文本","desc":"字数统计、去空格、大小写等文本处理","controls":9,"status":"active","embed":""},{"id":"ledger","title":"记账本","group":"efficiency","groupLabel":"效率","desc":"收支分类记账与月度汇总","controls":5,"status":"reference","embed":""},{"id":"convert","title":"格式处理","group":"text","groupLabel":"文本","desc":"JSON / CSV / 文本格式互转","controls":12,"status":"active","embed":""},{"id":"matrix","title":"权衡矩阵","group":"calculation","groupLabel":"计算","desc":"多方案多准则打分，做选择用","controls":11,"status":"reference","embed":""},{"id":"ai","title":"AI 工坊","group":"ai","groupLabel":"AI","desc":"AI 工坊：把任务交给助手","controls":14,"status":"active","embed":""},{"id":"guide","title":"使用说明","group":"entry","groupLabel":"说明","desc":"使用说明与快捷键","controls":14,"status":"active","embed":""}]}</script>
 <script>
 (function(){
   'use strict';
   var DATA = JSON.parse(document.getElementById('toolsData').textContent);
+  var LAB_BASE = '../../../../../../应用/zones/lab/';
   var $ = function(id){ return document.getElementById(id); };
   var ICON = { 'lab':'⚗', 'learning':'✎', 'calculation':'∑', 'text':'¶', 'efficiency':'⏱', 'ai':'✦', 'entry':'?' };
   var ICON_BY_ID = { todo:'☑', pomodoro:'⏱', calc:'±', unit:'⇄', formula:'∑', graph:'∿', solve:'✎', words:'文', chem:'⚗', password:'⚿', text:'¶', ledger:'¥', convert:'⇄', matrix:'⊞', ai:'✦', guide:'?', 'lab-catalog':'▤', 'lab-phy':'⚛', 'lab-chem':'⚗', 'lab-bio':'⚘', 'lab-model':'◈' };
-  var FAV_IDS = ['todo','pomodoro','formula','graph','words','calc'];
+  var ALIAS = { todo:'待办 清单 任务', pomodoro:'番茄 专注 计时', calc:'计算器 算 四则', unit:'单位 换算', formula:'公式 定理 公式库', graph:'函数 图像 曲线 物理图像', solve:'解题 演算 步骤', words:'单词 词句 英语 词汇', chem:'反应 方程式 类型', password:'密码 安全', text:'文本 字数 去空格', ledger:'记账 账本 收支', convert:'格式 JSON CSV 转换', matrix:'权衡 矩阵 决策 打分', ai:'AI 助手 工坊', guide:'说明 帮助 快捷键', 'lab-catalog':'实验卡 103 器材 药品', 'lab-phy':'物理 单摆 斜面 弹簧 平抛 电路 共点力 受力 题图', 'lab-chem':'化学 滴定 溶液 配制 制气 配平 限量 氯气 乙酸乙酯', 'lab-bio':'生物 显微镜 质壁 呼吸 色素 血型 跨膜 遗传', 'lab-model':'模型 分子 晶胞 周期表 对比 反应组合' };
+  var DEFAULT_FAV = ['todo','pomodoro','formula','graph','words','calc'];
   var state = { q:'', group:'all' };
+  var favs = DEFAULT_FAV.slice();
   var recent = [];
+  try { var f = JSON.parse(localStorage.getItem('sz.toolbox.fav') || 'null'); if (Array.isArray(f) && f.length) favs = f.slice(0,6); } catch(e){}
   try { recent = JSON.parse(localStorage.getItem('sz.toolbox.recent') || '[]') || []; } catch(e){ recent = []; }
 
   function byId(id){ for (var i=0;i<DATA.tools.length;i++) if (DATA.tools[i].id===id) return DATA.tools[i]; return null; }
+  function saveFav(){ try { localStorage.setItem('sz.toolbox.fav', JSON.stringify(favs)); } catch(e){} }
+  function toast(msg){ var t = $('toast'); t.textContent = msg; t.classList.add('on'); $('srLive').textContent = msg; setTimeout(function(){ t.classList.remove('on'); }, 1800); }
   function openTool(id){
     var t = byId(id); if (!t) return;
     recent = [id].concat(recent.filter(function(x){ return x!==id; })).slice(0,6);
     try { localStorage.setItem('sz.toolbox.recent', JSON.stringify(recent)); } catch(e){}
     renderRecent();
-    var url = '../应用/zones/' + (t.embed || '');
-    var toast = $('toast'); toast.textContent = '打开：' + t.title + '（' + (t.embed || '嵌入') + '）'; toast.classList.add('on');
-    setTimeout(function(){ toast.classList.remove('on'); }, 1600);
-    // 真实接入时由宿主执行：openTool(id,{view?,hash?,from?})
     document.dispatchEvent(new CustomEvent('sz:open-tool', { detail:{ id:t.id, embed:t.embed } }));
+    if (t.embed) { toast('打开：' + t.title); location.href = LAB_BASE + t.embed.replace(/^zones\/lab\//,''); return; }
+    toast('打开：' + t.title + '（由宿主 openTool 接管）');
+  }
+  function toggleFav(id){
+    var i = favs.indexOf(id);
+    if (i >= 0) { favs.splice(i,1); toast('已取消钉住：' + byId(id).title); }
+    else if (favs.length >= 6) { toast('常用最多 6 个：先取消一个再钉'); return; }
+    else { favs.push(id); toast('已钉到常用：' + byId(id).title); }
+    saveFav(); renderFav(); renderList();
   }
   function tile(t){
+    var on = favs.indexOf(t.id) >= 0;
     return '<article class="tile" data-id="'+t.id+'">' +
-      '<div class="ic" aria-hidden="true">'+(ICON_BY_ID[t.id]||ICON[t.group]||'•')+'</div>' +
-      '<h4>'+t.title+'</h4>' +
+      '<button class="pin" data-pin="'+t.id+'" aria-pressed="'+on+'" aria-label="'+(on?'取消钉住 ':'钉到常用 ')+t.title+'" title="'+(on?'取消钉住':'钉到常用')+'">'+(on?'★':'☆')+'</button>' +
+      '<div class="head"><div class="ic" aria-hidden="true">'+(ICON_BY_ID[t.id]||ICON[t.group]||'•')+'</div>' +
+      '<h4 title="'+t.title+'">'+t.title+'</h4></div>' +
       '<p>'+(t.desc || t.groupLabel)+'</p>' +
       '<div class="go"><small>'+t.groupLabel+'</small>' +
-      '<button class="btn" data-open="'+t.id+'">打开</button></div></article>';
+      '<button class="btn" data-open="'+t.id+'" aria-label="打开 '+t.title+'">打开</button></div></article>';
   }
   function renderFav(){
-    var favs = FAV_IDS.map(byId).filter(Boolean);
-    recent.forEach(function(id){ if (favs.length < 6 || true) { var t = byId(id); if (t && favs.indexOf(t) < 0) favs.unshift(t); } });
-    favs = favs.filter(function(t, i, a){ return a.indexOf(t) === i; }).slice(0, 6);
-    $('fav').innerHTML = favs.map(tile).join('');
+    var list = favs.map(byId).filter(Boolean);
+    $('fav').innerHTML = list.length ? list.map(tile).join('') : '<div class="empty">还没有常用工具：在下面列表点 ☆ 钉住（最多 6 个）。</div>';
+    $('favHint').textContent = '已钉 ' + list.length + '/6；点右上角 ☆ 钉住 / 取消，最近用过的在右侧';
   }
   function renderChips(){
     var chips = ['<button class="chip" data-group="all" aria-pressed="'+(state.group==='all')+'">全部<i>'+DATA.tools.length+'</i></button>'];
-    DATA.groups.forEach(function(g){
-      chips.push('<button class="chip" data-group="'+g.id+'" aria-pressed="'+(state.group===g.id)+'">'+g.label+'<i>'+g.count+'</i></button>');
-    });
+    DATA.groups.forEach(function(g){ chips.push('<button class="chip" data-group="'+g.id+'" aria-pressed="'+(state.group===g.id)+'">'+g.label+'<i>'+g.count+'</i></button>'); });
     $('chips').innerHTML = chips.join('');
   }
+  function hay(t){ return (t.title + ' ' + t.desc + ' ' + t.groupLabel + ' ' + t.id + ' ' + (ALIAS[t.id]||'')).toLowerCase(); }
   function match(t){
     if (state.group !== 'all' && t.group !== state.group) return false;
     if (!state.q) return true;
-    var hay = (t.title + ' ' + t.desc + ' ' + t.groupLabel + ' ' + t.id).toLowerCase();
-    return state.q.toLowerCase().split(/\s+/).every(function(w){ return hay.indexOf(w) >= 0; });
+    return state.q.toLowerCase().split(/\s+/).every(function(w){ return hay(t).indexOf(w) >= 0; });
   }
   function renderList(){
     var items = DATA.tools.filter(match);
     $('allCount').textContent = state.q ? ('找到 ' + items.length + ' 个（共 ' + DATA.tools.length + ' 个）') : ('共 ' + items.length + ' 个 · 两次点击内可达');
     if (!items.length) {
-      $('list').innerHTML = '<div class="empty">没有找到「' + state.q.replace(/[<>&]/g,'') + '」。换个词试试：滴定、单摆、公式、番茄钟、矩阵。</div>';
+      $('list').innerHTML = '<div class="empty">没有找到「' + state.q.replace(/[<>&]/g,'') + '」。<div class="try">' +
+        ['滴定','单摆','公式','番茄钟','矩阵'].map(function(w){ return '<button class="chip" data-try="'+w+'">'+w+'</button>'; }).join('') + '</div></div>';
+      if (state.q) { var lr = $('list').getBoundingClientRect(); if (lr.top > window.innerHeight - 180) $('list').scrollIntoView({ block:'nearest', behavior:'smooth' }); }
       return;
     }
     $('list').innerHTML = items.map(function(t){
-      return '<div class="row" data-id="'+t.id+'"><div class="ic" aria-hidden="true">'+(ICON_BY_ID[t.id]||ICON[t.group]||'•')+'</div>' +
+      var on = favs.indexOf(t.id) >= 0;
+      return '<div class="row" role="listitem" data-id="'+t.id+'"><div class="ic" aria-hidden="true">'+(ICON_BY_ID[t.id]||ICON[t.group]||'•')+'</div>' +
         '<b>'+t.title+'</b><span class="d">'+(t.desc || '')+'</span>' +
         '<span class="g">'+t.groupLabel+'</span>' +
-        '<button class="open" data-open="'+t.id+'">打开</button></div>';
+        '<button class="pin" data-pin="'+t.id+'" aria-pressed="'+on+'" aria-label="'+(on?'取消钉住 ':'钉到常用 ')+t.title+'" title="'+(on?'取消钉住':'钉到常用')+'">'+(on?'★':'☆')+'</button>' +
+        '<button class="open" data-open="'+t.id+'" aria-label="打开 '+t.title+'">打开</button></div>';
     }).join('');
   }
   function renderRecent(){
     if (!recent.length) return;
-    $('recent').innerHTML = recent.map(function(id){
-      var t = byId(id); if (!t) return '';
-      return '<li><span>'+t.title+'</span><button data-open="'+t.id+'">打开</button></li>';
-    }).join('');
+    $('recent').innerHTML = recent.map(function(id){ var t = byId(id); if (!t) return ''; return '<li><span>'+t.title+'</span><button data-open="'+t.id+'">打开</button></li>'; }).join('');
   }
   function renderAll(){ renderFav(); renderChips(); renderList(); renderRecent(); }
+  function firstOpen(){ var b = document.querySelector('#list .open'); if (b) b.click(); }
 
   document.addEventListener('click', function(e){
-    var o = e.target.closest('[data-open]');
-    if (o) { openTool(o.getAttribute('data-open')); return; }
-    var c = e.target.closest('[data-group]');
-    if (c) { state.group = c.getAttribute('data-group'); renderAll(); }
+    var o = e.target.closest('[data-open]'); if (o) { openTool(o.getAttribute('data-open')); return; }
+    var p = e.target.closest('[data-pin]'); if (p) { toggleFav(p.getAttribute('data-pin')); return; }
+    var c = e.target.closest('[data-group]'); if (c) { state.group = c.getAttribute('data-group'); renderAll(); return; }
+    var t = e.target.closest('[data-try]'); if (t) { var w = t.getAttribute('data-try'); $('q').value = w; state.q = w; renderList(); $('q').focus(); }
   });
   $('q').addEventListener('input', function(e){ state.q = e.target.value.trim(); renderList(); });
+  $('q').addEventListener('keydown', function(e){
+    if (e.key === 'Enter') { e.preventDefault(); firstOpen(); }
+    else if (e.key === 'Escape') { $('q').value = ''; state.q = ''; renderList(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); var b = document.querySelector('#list .open'); if (b) b.focus(); }
+  });
   document.addEventListener('keydown', function(e){
-    if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); }
-    if (e.key === 'Escape' && document.activeElement === $('q')) { $('q').value = ''; state.q = ''; renderList(); }
+    if (e.key === '/' && document.activeElement !== $('q') && !/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName)) { e.preventDefault(); $('q').focus(); }
   });
   $('totalPill').textContent = DATA.tools.length + ' 个工具';
   renderAll();
-  window.__toolbox = { data: DATA, state: state, openTool: openTool, recent: function(){ return recent.slice(); } };
+  window.__toolbox = { data: DATA, state: state, openTool: openTool, toggleFav: toggleFav, favs: function(){ return favs.slice(); }, recent: function(){ return recent.slice(); }, labBase: LAB_BASE };
 })();
 </script>
 </body>

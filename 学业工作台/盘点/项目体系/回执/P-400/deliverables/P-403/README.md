@@ -9,3 +9,4 @@
   - 第二轮复核（p403-verify）：39 项核对 PASS 37 / FAIL 2 / 待核 2；修正 schema 覆盖 37/146→45/146（18 种）、无 schema 109→101；owner 名单修正（module-ownership 无 owner 键、learning-evidence 有 openItems[].owner）；tri-bridge 为生成投影非等值；补记 `docs/架构总纲.md` 也停在 6.0.1-M5D178。现行计数口径 = content/manifest + status.json + src/data.js（1670/1947/2072），1881/1327 为陈旧孤儿值。
 - 边界：未改 `data/`、`contracts/`、产品、法、状态；不删表、不改大版本。
 - 待核：部分 check-* 脚本全文、迁移回滚方案；两套计数已判现行口径，修正 product-manifest 属有写权者。
+- C5 迁移回滚验收方案（2026-12-29，p403-migration）：`migrate-state.mjs` 现状、A1—A14「备份→迁移→回滚」命令/退出码/回滚判据（未实测）、10 字段迁移台账模板、11 项机检缺口可只读复跑分类。详见 `迁移回滚验收方案.md`。

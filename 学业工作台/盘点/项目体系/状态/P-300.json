@@ -3,15 +3,15 @@
   "projectId": "P-300",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "巧传成范-大项目 第十三次接力（狂暴模式：实验室攻坚件 力的合成与分解 + 全真 hash 运行态销账）",
-  "nextAction": "第十三次接力完成：① 攻坚件 lab.forces.parallelogram（回执/P-300/交付/实验室-力的合成与分解/，accept 26/26，浏览器实测 R=5.00 N，合入候选 5 步）；② 全真 hash 运行态销账（Playwright：#chem→#bio→#phy→#chem 全通）；③ 托管浏览器本窗可用（不再写待浏览器）；④ P-310 第三棒攻坚令（每棒 ≥1 可运行件 + accept + 运行态证据）。下一棒：① 总装→主线合入 candidate-patch-merge.json；② lab-math 登记 + 24 模块深链运行态；③ 化学 7 卡/生物 3 卡 labNote + 化学 #planar 记录本；④ model-svg 化/生图目录缺口；⑤ 外链 --check-online；⑥ 开源借鉴 1 件（许可核验）。",
+  "updatedBy": "巧传成范-大项目 第十四次接力（运行态实测 + 实验室最终方案 v1 + 缺陷定位）",
+  "nextAction": "第十四次接力完成：① 运行态实测 4 页 PASS（全真三区/PPE/引导任务/第一人称；数学 24 键与 #vector 参数；化学 #titration；物理 #equilibrium/#pendulum）；② 交付 回执/P-300/交付/实验室最终方案-v1.md（终态 5 条 + 攻坚序列 S0—S8 + 治理）；③ 定位缺陷：phy-equilibrium.js:450/93/57-60 F 最小值显示 0 sin 35°（应 5.74 N）、F/N 只给符号式。下一棒：S3 运行态逐台抽测（生物 6 台、实验目录 #exp-、分步演示 #WL-06、模型 #compare、数学 24 键）；S4 candidate-patch-phy-equilibrium.json（F_min=5.74 N accept）；S5 内容缺口；S6 model-svg 化/生图目录；S7 开源借鉴；S8 等总装合入后复验。",
   "blockedBy": [],
   "focus": [
     "P-310",
     "P-301",
     "P-302"
   ],
-  "lastReceipt": "回执/P-300/20261229-第十三次接力-狂暴模式实验室攻坚.md",
+  "lastReceipt": "回执/P-300/20261229-第十四次接力-全真运行态与最终方案.md",
   "workItems": [
     {
       "id": "P-300-E01",

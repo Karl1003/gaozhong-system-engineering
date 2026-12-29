@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-29",
+  "total": 7,
+  "withSe": 3,
+  "actionable": 3,
+  "items": [
+    {
+      "file": "提案/P-100.md",
+      "date": "",
+      "title": "提案 · P-100 守中致通总壳 · 第二棒实现需产品写权＋跨大项目接口落表",
+      "from": "",
+      "to": "",
+      "state": "",
+      "seHit": 0,
+      "seOk": false,
+      "hasCmd": false,
+      "hasOwner": true,
+      "ok": false
+    },
+    {
+      "file": "提案/P-200-20261229-P206迁移落点与P209接单.md",
+      "date": "2026-12-29",
+      "title": "提案 · P-200 解行相应 · P-206 考法结构化迁移落点与 P-209 应试板块接单",
+      "from": "",
+      "to": "",
+      "state": "",
+      "seHit": 0,
+      "seOk": false,
+      "hasCmd": false,
+      "hasOwner": true,
+      "ok": false
+    },
+    {
+      "file": "提案/P-200-20261229.md",
+      "date": "2026-12-29",
+      "title": "提案 · P-200 解行相应 · 等待项集中交总装裁定",
+      "from": "",
+      "to": "",
+      "state": "",
+      "seHit": 0,
+      "seOk": false,
+      "hasCmd": false,
+      "hasOwner": true,
+      "ok": false
+    },
+    {
+      "file": "提案/P-400-20261229-人的系统落位与录入器接入.md",
+      "date": "2026-12-29",
+      "title": "提案 · P-400 · 人的系统落位与录入器接入（数据根、隐私、迁移、产品入口）",
+      "from": "发单：P-400 法依程式 · 第二十八次接力 · 2026-12-29",
+      "to": "受理：总装（口径）/ 主线（产品与数据目录写权）",
+      "state": "状态：待受理（本窗只写方案与可跑脚本，未写 `数据收集/` 与 `应用/`）",
+      "seHit": 5,
+      "seOk": true,
+      "hasCmd": true,
+      "hasOwner": true,
+      "ok": true
+    },
+    {
+      "file": "提案/P-400-20261229-按键减键与计划心理收录.md",
+      "date": "2026-12-29",
+      "title": "提案 · 法依程式页减键 + 计划/心理学收录（P-400，2026-12-29）",
+      "from": "",
+      "to": "提出：法依程式-大项目（P-400）｜受理：总装（P-000）→ 主线（产品写权）+ P-406 正式窗口",
+      "state": "",
+      "seHit": 5,
+      "seOk": true,
+      "hasCmd": true,
+      "hasOwner": true,
+      "ok": true
+    },
+    {
+      "file": "提案/P-400-20261229.md",
+      "date": "2026-12-29",
+      "title": "提案 · P-400 法依程式（2026-12-29）",
+      "from": "",
+      "to": "",
+      "state": "",
+      "seHit": 0,
+      "seOk": false,
+      "hasCmd": false,
+      "hasOwner": true,
+      "ok": false
+    },
+    {
+      "file": "提案/P-404-20261229-系统工程闸门入check-all.md",
+      "date": "2026-12-29",
+      "title": "提案 · P-404 · 系统工程声明闸门入 check-all（第 29 项，配退第 17 项）",
+      "from": "发单：P-400 法依程式 · 第二十七次接力 · 2026-12-29",
+      "to": "受理：P-404 闸门与自动验收（提案）；主线落产品代码",
+      "state": "状态：待主线受理（本窗无产品写权，未改 `应用/`）",
+      "seHit": 5,
+      "seOk": true,
+      "hasCmd": true,
+      "hasOwner": true,
+      "ok": true
+    }
+  ]
+}

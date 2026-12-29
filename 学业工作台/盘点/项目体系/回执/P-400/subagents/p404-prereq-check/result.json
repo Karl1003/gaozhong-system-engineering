@@ -43,15 +43,15 @@
       "run": {
         "exit": 0,
         "last": "check-budget：PASS",
-        "warn": false
+        "warn": true
       },
       "verdict": "脚本 PASS；性能项为观察/WARN 口径 → 无降级空间"
     },
     {
       "id": "item-17",
       "name": "载荷 check-payload",
-      "inCheckAll": true,
-      "catalogPurpose": "入口同步脚本体量仅作性能观察（超线 WARN）；结构闸门：入口脚本与受观察文件存在",
+      "inCheckAll": false,
+      "catalogPurpose": null,
       "run": {
         "exit": 0,
         "last": "check-payload：FAIL 0",

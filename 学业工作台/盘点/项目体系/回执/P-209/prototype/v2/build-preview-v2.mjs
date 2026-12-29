@@ -51,14 +51,16 @@ function levelOf(r) {
   const tail = v.match(/(必掌握|次掌握|选掌握|掌握|了解|理解|熟悉|应用|拓展)(?:层)?\s*[。.]?\s*$/);
   return tail ? tail[1] : '未标';
 }
-const coverageStats = { total: records.length, authored: 0, mustTotal: 0, mustAuthored: 0, remaining: 0, bySubject: {} };
+const coverageStats = { total: records.length, authored: 0, mustTotal: 0, mustAuthored: 0, remaining: 0, bySubject: {}, byLevel: {} };
 for (const r of records) {
   const s = r.subject || '未分科';
   const lv = levelOf(r);
   const authored = Boolean(authorityCore(r));
   const b = (coverageStats.bySubject[s] ||= { total: 0, authored: 0, mustTotal: 0, mustAuthored: 0 });
+  const lb = (coverageStats.byLevel[lv] ||= { total: 0, authored: 0 });
   b.total++;
-  if (authored) { coverageStats.authored++; b.authored++; }
+  lb.total++;
+  if (authored) { coverageStats.authored++; b.authored++; lb.authored++; }
   if (lv === '必掌握') {
     coverageStats.mustTotal++; b.mustTotal++;
     if (authored) { coverageStats.mustAuthored++; b.mustAuthored++; }
@@ -66,6 +68,42 @@ for (const r of records) {
 }
 coverageStats.remaining = coverageStats.total - coverageStats.authored;
 const coveragePct = coverageStats.authored / coverageStats.total * 100;
+
+const qualityStats = (() => {
+  const cores = records.map((r) => authorityCore(r)).filter(Boolean);
+  const lens = cores.map((c) => [...c].length).sort((a, b) => a - b);
+  const at = (p) => lens[Math.min(lens.length - 1, Math.floor((lens.length - 1) * p))];
+  const pairs = [['「', '」'], ['“', '”'], ['（', '）'], ['《', '》']];
+  const unbalanced = cores.filter((c) => pairs.some(([a, b]) => [...c].filter((x) => x === a).length !== [...c].filter((x) => x === b).length)).length;
+  const placeholders = cores.filter((c) => /待补|TODO|undefined|null|占位/.test(c)).length;
+  const badEnd = cores.filter((c) => !/[。；;！!？?]$/.test(c)).length;
+  const unique = new Set(cores).size;
+  return {
+    total: records.length,
+    withCore: cores.length,
+    unique,
+    duplicates: cores.length - unique,
+    empty: records.length - cores.length,
+    minLen: lens[0],
+    p25Len: at(0.25),
+    medianLen: at(0.5),
+    p75Len: at(0.75),
+    maxLen: lens[lens.length - 1],
+    avgLen: Number((lens.reduce((a, b) => a + b, 0) / lens.length).toFixed(1)),
+    over100: lens.filter((n) => n > 100).length,
+    placeholders,
+    badEnd,
+    unbalanced
+  };
+})();
+
+const LEVEL_ORDER = ['必掌握', '掌握', '了解'];
+const LEVEL_CLASS = { '必掌握': 'must', '掌握': 'master', '了解': 'know' };
+const LEVEL_HINT = {
+  '必掌握': '必掌握层：必考核心，必须会判断、会写步骤，丢分即伤总分。',
+  '掌握': '掌握层：常考题型，要能独立讲清并做对常规题。',
+  '了解': '了解层：知道是什么、认得出、会和相邻概念辨析即可，不要求展开证明。'
+};
 
 function daysBetween(a, b) {
   return Math.round((Date.UTC(...b.split('-').map((n, i) => i === 1 ? Number(n) - 1 : Number(n))) - Date.UTC(...a.split('-').map((n, i) => i === 1 ? Number(n) - 1 : Number(n)))) / 86400000);
@@ -175,12 +213,15 @@ function renderEssence(r) {
   const coordRow = [e.coord.loc, e.coord.prior, e.coord.next, e.coord.boundary, e.coord.level].filter(Boolean).join(' ');
   const lectureHtml = `<p class="p2-elecoord"><b>知识坐标</b>${escapeHtml(coordRow)}</p>` + lecture.paragraphs.map((p) => `<p><b>${escapeHtml(p.label)}</b>${escapeHtml(p.text)}</p>`).join('');
   const sourceBadge = e.sourceMeaningSource === 'boundary' ? '原卡本义 · 边界原句' : '原卡本义 · 原卡首句';
+  const lv = levelOf(r);
+  const lvhint = `<p class="p2-lvhint" data-level-hint="${escapeHtml(lv)}"><b>层级怎么用</b>${escapeHtml(LEVEL_HINT[lv] || '按原卡层级标注使用。')}</p>`;
   const sourceHtml = core
     ? `<p class="p2-srcquote" data-source-core="1"><span>${sourceBadge}</span>${escapeHtml(e.sourceMeaning)}</p>`
     : `<div class="p2-srcore" data-source-core="1"><span class="p2-sbadge">${sourceBadge}</span><p>${escapeHtml(e.sourceMeaning)}</p></div>`;
   return `<section class="p2-essence" data-essence="1" data-path-source="${e.pathSource}" data-authored="${core ? '1' : '0'}" data-field-fix="${fixed ? '1' : '0'}">
 <header class="p2-ehead"><span class="p2-elabel">老师讲透</span>${badge}${fixBadge}<span class="p2-elen">口述稿 ${lecture.chars} 字</span></header>
 ${core ? `<div class="p2-acore" data-author-core="1"><span class="p2-abadge">名师本质句 · 编者提炼</span><p>${escapeHtml(core)}</p></div>${sourceHtml}` : sourceHtml}
+${lvhint}
 ${coordHtml}
 <div class="p2-egrid">
 <div class="p2-eblock"><h4>题面怎么认</h4><ul>${anglesHtml}</ul></div>
@@ -203,14 +244,18 @@ for (const r of records) {
   const html = renderExamMethod(r);
   const txt = [r.id, r.cardId, r.name, r.boardId, sName, r.original?.gaokao || ''].join(' ').toLowerCase();
   const cnt = (o) => (o || []).length;
-  methodRows.push(`<details class="p2-mrow" id="m-${r.id}" data-msubject="${escapeHtml(sName)}" data-has-missing="${mc > 0 ? '1' : '0'}" data-search="${escapeHtml(txt)}">
-<summary class="p2-msum"><span class="p2-msubject">${escapeHtml(sName)}</span><span class="p2-mname">${escapeHtml(r.name)}</span><span class="p2-mmeta"><code>${escapeHtml(r.cardId)}</code><span>${escapeHtml(r.boardId)}</span></span><span class="p2-mcounts"><span class="p2-epill">讲透</span><span>角 ${cnt(f.angles)}</span><span>步 ${cnt(f.steps)}</span><span>易 ${cnt(f.pitfalls)}</span><span>母 ${cnt(f.motherQuestions)}</span><span>例 ${cnt(f.examples)}</span>${mc ? `<span class="p2-mmiss">缺 ${mc}</span>` : ''}</span></summary>
+  const lv = levelOf(r);
+  const lvCls = LEVEL_CLASS[lv] || 'other';
+  methodRows.push(`<details class="p2-mrow" id="m-${r.id}" data-msubject="${escapeHtml(sName)}" data-level="${escapeHtml(lv)}" data-has-missing="${mc > 0 ? '1' : '0'}" data-search="${escapeHtml(txt)}">
+<summary class="p2-msum"><span class="p2-msubject">${escapeHtml(sName)}</span><span class="p2-lvbadge p2-lvbadge--${lvCls}">${escapeHtml(lv)}</span><span class="p2-mname">${escapeHtml(r.name)}</span><span class="p2-mmeta"><code>${escapeHtml(r.cardId)}</code><span>${escapeHtml(r.boardId)}</span></span><span class="p2-mcounts"><span class="p2-epill">讲透</span><span>角 ${cnt(f.angles)}</span><span>步 ${cnt(f.steps)}</span><span>易 ${cnt(f.pitfalls)}</span><span>母 ${cnt(f.motherQuestions)}</span><span>例 ${cnt(f.examples)}</span>${mc ? `<span class="p2-mmiss">缺 ${mc}</span>` : ''}</span></summary>
 <div class="p2-mbody">${renderEssence(r)}${html}</div>
 </details>`);
 }
 
 const methodChips = [['全部', records.length], ...SUBJECT_CODES.map(([, name]) => [name, countBySubject[name] || 0])]
   .map(([name, n]) => `<button type="button" class="p2-mchip${name === '数学' ? ' is-on' : ''}" data-mfilter="${name}">${name}<b>${n}</b></button>`).join('');
+const levelChips = [['全部', '全部层级', records.length], ...LEVEL_ORDER.map((lv) => [lv, lv, coverageStats.byLevel[lv]?.total || 0])]
+  .map(([val, label, n]) => `<button type="button" class="p2-lvchip${val === '全部' ? ' is-on' : ''}" data-lvfilter="${val}">${label}<b>${n}</b></button>`).join('');
 
 const talkSeen = new Set();
 const talkOptions = records.map((r) => {
@@ -337,6 +382,9 @@ body{margin:0;background:#070d18;color:#e8eefc;font-family:"Microsoft YaHei","Pi
 .p2-coverchip.is-full{color:#9fe0b4;border-color:#2f7a52;background:rgba(88,196,130,.1)}
 .p2-coverchip.is-must{color:#ffe7bd;border-color:#8a6430;background:rgba(240,195,126,.1)}
 .p2-coverchip em{font-style:normal;color:#f0c37e;margin-left:5px}
+.p2-coverbar-qual{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin-top:8px;padding-top:7px;border-top:1px dashed #29416c;font-size:11px;color:#93a6c8}
+.p2-coverbar-qual b{color:#5ad1e6;font-size:11px;letter-spacing:.03em}
+.p2-coverbar-qual strong{color:#e8eefc;font-variant-numeric:tabular-nums}
 .p2-msearch{flex:1 1 240px;min-width:190px;height:34px;border:1px solid #29416c;border-radius:999px;background:#0a1526;color:#e8eefc;padding:0 13px;font:inherit;font-size:12px;outline:none}
 .p2-msearch:focus{border-color:#5ad1e6}
 .p2-mchips{display:flex;flex-wrap:wrap;gap:5px}
@@ -344,6 +392,18 @@ body{margin:0;background:#070d18;color:#e8eefc;font-family:"Microsoft YaHei","Pi
 .p2-mchip b{margin-left:4px;color:#5ad1e6;font-variant-numeric:tabular-nums}
 .p2-mchip.is-on{background:#164e5e;border-color:#2c7a86;color:#fff}
 .p2-mchip.is-on b{color:#fff}
+.p2-lvchips{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.p2-lvlabel{font-size:11px;color:#6f86aa}
+.p2-lvchip{appearance:none;border:1px solid #4a3a24;background:#151320;color:#c8b590;border-radius:999px;padding:4px 9px;font:inherit;font-size:11.5px;cursor:pointer}
+.p2-lvchip b{margin-left:4px;color:#f0c37e;font-variant-numeric:tabular-nums}
+.p2-lvchip.is-on{background:#3a2f14;border-color:#8a6430;color:#fff}
+.p2-lvchip.is-on b{color:#ffe7bd}
+.p2-lvbadge{flex:none;font-size:10.5px;border-radius:999px;padding:1px 7px;border:1px solid #4a3a24;color:#e9cf9c;background:rgba(240,195,126,.1)}
+.p2-lvbadge--must{color:#ffe7bd;border-color:#8a6430;background:rgba(240,195,126,.16)}
+.p2-lvbadge--master{color:#bfe6ff;border-color:#2c5c86;background:rgba(90,170,230,.12)}
+.p2-lvbadge--know{color:#b8c7dc;border-color:#3d506c;background:rgba(140,160,190,.1)}
+.p2-lvhint{margin:6px 0 9px;font-size:11.5px;color:#a9bcde;border-left:2px solid #8a6430;padding:4px 9px;background:rgba(240,195,126,.05)}
+.p2-lvhint b{color:#f0c37e;margin-right:7px}
 .p2-mcheck{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#93a6c8;cursor:pointer}
 .p2-mstat{font-size:11.5px;color:#93a6c8;min-width:98px;text-align:right;font-variant-numeric:tabular-nums}
 .p2-mbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:11.5px;color:#8094b5}
@@ -499,11 +559,13 @@ const js = `
   });
   var rows=[].slice.call(document.querySelectorAll('.p2-mrow'));
   var chips=[].slice.call(document.querySelectorAll('.p2-mchip'));
+  var lvChips=[].slice.call(document.querySelectorAll('.p2-lvchip'));
   var search=document.getElementById('p2-msearch');
   var onlyMiss=document.getElementById('p2-mmissonly');
   var stat=document.getElementById('p2-mstat');
   var empty=document.getElementById('p2-mempty');
   var cur='数学';
+  var curLv='全部';
   var talkPool=[];
   var missingRows=rows.filter(function(r){return r.getAttribute('data-has-missing')==='1';}).length;
   function applyMethods(){
@@ -513,7 +575,8 @@ const js = `
       var okS=cur==='全部'||r.getAttribute('data-msubject')===cur;
       var okQ=!q||r.getAttribute('data-search').indexOf(q)!==-1;
       var okM=!om||r.getAttribute('data-has-missing')==='1';
-      var ok=okS&&okQ&&okM; r.hidden=!ok; if(ok) shown++;
+      var okL=curLv==='全部'||r.getAttribute('data-level')===curLv;
+      var ok=okS&&okQ&&okM&&okL; r.hidden=!ok; if(ok) shown++;
     });
     stat.textContent='显示 '+shown+' / '+rows.length;
     empty.style.display=shown?'none':'block';
@@ -521,9 +584,10 @@ const js = `
   }
   window.setFilter=function(name){
     if(!chips.some(function(c){return c.getAttribute('data-mfilter')===name;})) name='全部';
-    cur=name; chips.forEach(function(c){c.classList.toggle('is-on',c.getAttribute('data-mfilter')===name);}); applyMethods();
+    cur=name; curLv='全部'; lvChips.forEach(function(c){c.classList.toggle('is-on',c.getAttribute('data-lvfilter')==='全部');}); chips.forEach(function(c){c.classList.toggle('is-on',c.getAttribute('data-mfilter')===name);}); applyMethods();
   };
   chips.forEach(function(c){c.addEventListener('click',function(){cur=c.getAttribute('data-mfilter');chips.forEach(function(x){x.classList.toggle('is-on',x===c);});applyMethods();});});
+  lvChips.forEach(function(c){c.addEventListener('click',function(){curLv=c.getAttribute('data-lvfilter');lvChips.forEach(function(x){x.classList.toggle('is-on',x===c);});applyMethods();});});
   search.addEventListener('input',applyMethods); onlyMiss.addEventListener('change',applyMethods);
   document.getElementById('p2-openall').addEventListener('click',function(){rows.forEach(function(r){if(!r.hidden) r.open=true;});});
   document.getElementById('p2-closeall').addEventListener('click',function(){rows.forEach(function(r){r.open=false;});});
@@ -665,6 +729,18 @@ const js = `
       ok=ok && marks[target.id]==='ok' && progressEl.textContent.indexOf('已讲出 1')!==-1;
       nextTalk(); ok=ok && talkCur!==target;
       closeTalk(); ok=ok && modal.hidden;
+      document.querySelector('[data-lvfilter="了解"]').click();
+      ok=ok && rows.filter(function(r){return !r.hidden;}).length===12 && stat.textContent.indexOf('显示 12 / 825')!==-1;
+      document.querySelector('[data-lvfilter="掌握"]').click();
+      ok=ok && rows.filter(function(r){return !r.hidden;}).length===16 && stat.textContent.indexOf('显示 16 / 825')!==-1;
+      document.querySelector('[data-lvfilter="必掌握"]').click();
+      ok=ok && rows.filter(function(r){return !r.hidden;}).length===48 && stat.textContent.indexOf('显示 48 / 825')!==-1;
+      document.querySelector('[data-mfilter="全部"]').click();
+      ok=ok && curLv==='必掌握' && rows.filter(function(r){return !r.hidden;}).length===572 && stat.textContent.indexOf('显示 572 / 825')!==-1;
+      document.querySelector('[data-lvfilter="全部"]').click();
+      ok=ok && rows.filter(function(r){return !r.hidden;}).length===825 && stat.textContent.indexOf('显示 825 / 825')!==-1;
+      document.querySelector('[data-mfilter="数学"]').click();
+      ok=ok && rows.filter(function(r){return !r.hidden;}).length===76 && stat.textContent.indexOf('显示 76 / 825')!==-1;
       talkQ.value='万有引力定律'; document.getElementById('p2-talkgo').click();
       ok=ok && !modal.hidden && document.getElementById('p2-talk-title').textContent==='万有引力定律' && document.querySelectorAll('#p2-talk-script p').length===7 && !!document.querySelector('#p2-talk-script .p2-elecoord');
       closeTalk();
@@ -691,6 +767,7 @@ const coverageHtml = (() => {
       <div class="p2-coverbar-head"><b>名师本质句覆盖</b><span><strong>${coverageStats.authored}</strong> / ${coverageStats.total} 条（${coveragePct.toFixed(1)}%）· 必掌握层 <strong>${coverageStats.mustAuthored} / ${coverageStats.mustTotal}</strong> 全覆盖 · ${coverTail}</span></div>
       <div class="p2-coverbar-track"><i style="width:${coveragePct.toFixed(1)}%"></i></div>
       <div class="p2-coverchips">${chips}</div>
+      <div class="p2-coverbar-qual" id="p2-qualbar" data-qual-total="${qualityStats.total}" data-qual-unique="${qualityStats.unique}" data-qual-placeholder="${qualityStats.placeholders}" data-qual-unbalanced="${qualityStats.unbalanced}"><b>名师句质量体检</b><span>全检 <strong>${qualityStats.withCore}</strong> / ${qualityStats.total} · 去重 <strong>${qualityStats.unique}</strong> / ${qualityStats.total} · 引号括号配平 <strong>${qualityStats.total - qualityStats.unbalanced}</strong> / ${qualityStats.total} · 占位 <strong>${qualityStats.placeholders}</strong> · ${qualityStats.minLen}–${qualityStats.maxLen} 字（中位 ${qualityStats.medianLen}，均值 ${qualityStats.avgLen}）</span></div>
     </div>`;
 })();
 
@@ -699,8 +776,8 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>P-209 应试板块 · 六科作战台（考法 825 直击本质 v3.6）</title>
-<meta name="p209-version" content="p209-exam-fusion/v3.6">
+<title>P-209 应试板块 · 六科作战台（考法 825 直击本质 v3.7）</title>
+<meta name="p209-version" content="p209-exam-fusion/v3.7">
 <style>${e04Css}</style>
 <style>${cssPage}</style>
 </head>
@@ -708,9 +785,9 @@ const html = `<!doctype html>
 <div class="p2-top"><div class="p2-wrap">
   <header class="p2-head">
     <div>
-      <p class="p2-eyebrow">P-209 应试板块 · 第十四棒「直击本质」v3.6 · 离线单文件</p>
+      <p class="p2-eyebrow">P-209 应试板块 · 第十五棒「质量深化」v3.7 · 离线单文件</p>
       <h1 class="p2-title">应试 · 六科作战台 <span style="font-size:15px;font-weight:500;color:#5ad1e6;vertical-align:middle">考法 825 · 条条讲透 · 开口能讲</span></h1>
-      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「直击本质 v3.6」：原卡本义 825 条（逐字取 original.value 完整边界原句，含分号并列的多重边界整句）→ 名师本质句 825 条（全库 825/825 全覆盖；七科整科覆盖：语文 46/46、数学 76/76、英语 68/68、物理 363/363（必掌握 255/255）、化学 15/15、生物 251/251（必掌握 169/169）、未分科 6/6；编者据原卡提炼）→ 知识坐标 825（在哪儿 / 承上 / 启下 / 边界 / 层级）→ 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问 → 口述稿 / 我先讲自测；23 条字段编校 + 2 条引号修 + 4 条截断名修；不编题、不补写、不冒充应用已合入</p>
+      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「直击本质 v3.7」：原卡本义 825 条（逐字取 original.value 完整边界原句，含分号并列的多重边界整句）→ 名师本质句 825 条（全库 825/825 全覆盖；七科整科覆盖：语文 46/46、数学 76/76、英语 68/68、物理 363/363（必掌握 255/255）、化学 15/15、生物 251/251（必掌握 169/169）、未分科 6/6；编者据原卡提炼）→ 质量体检 825/825（去重 825、引号括号全配平、占位 0、33–129 字、中位 62 字）→ 按层级学：必掌握 572 / 掌握 149 / 了解 104 可一键筛选，每张卡写明「层级怎么用」→ 知识坐标 825（在哪儿 / 承上 / 启下 / 边界 / 层级）→ 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问 → 口述稿 / 我先讲自测；23 条字段编校 + 2 条引号修 + 4 条截断名修；不编题、不补写、不冒充应用已合入</p>
     </div>
     <div class="p2-src">阶段包 <code>回执/P-208/stage-pack.example.v0.json</code><br>今日计划 <code>回执/P-201/todayPlan.example.json</code><br>考法方法 <code>content/knowledge/exam-structured/</code></div>
   </header>
@@ -750,7 +827,7 @@ const html = `<!doctype html>
     ${ninePanels}
   </section>
   <section class="p2-section" id="p2-sec-methods">
-    <div class="p2-sec-head"><div><h2>考法方法库 · 825 条 · 老师开讲</h2><p>三条路任选：① 在下方「老师即刻开讲」输入任意知识点；② 展开任一行看讲透卡＋口述稿；③ 点「开讲」后切「我先讲」抽认自测。每行下方仍保留 P-206 E04 六字段原卡依据。</p></div><span class="p2-tag">825/825 全库覆盖 · 名师本质句 825 · 必掌握 572/572 · 自测可存</span></div>
+    <div class="p2-sec-head"><div><h2>考法方法库 · 825 条 · 老师开讲</h2><p>三条路任选：① 在下方「老师即刻开讲」输入任意知识点；② 展开任一行看讲透卡＋口述稿；③ 点「开讲」后切「我先讲」抽认自测。每行下方仍保留 P-206 E04 六字段原卡依据。</p></div><span class="p2-tag">825/825 全库覆盖 · 质量体检 825/825 · 按层级：必掌握 572 / 掌握 149 / 了解 104 · 自测可存</span></div>
     ${coverageHtml}
     <div class="p2-talkbar" id="p2-talkbar">
       <div class="p2-talkintro"><span class="p2-talkbadge">讲</span><div><b>老师即刻开讲</b><p>输入任意考法 / 知识点，点「开讲」：本质、识别、破题、易错、母题，一次讲透；还能合上讲稿自己先讲一遍。</p></div></div>
@@ -759,7 +836,7 @@ const html = `<!doctype html>
     </div>
     <div class="p2-methods">
       <div class="p2-mkpis"><div class="p2-mkpi"><strong>825</strong><span>全量记录</span></div><div class="p2-mkpi"><strong>${essenceStats.withPath}/825</strong><span>本质讲透（原卡步骤 ${essenceStats.fromSteps} + 整理主线 ${essenceStats.curatedFallback}）</span></div><div class="p2-mkpi"><strong>${meta.stats.slices.total}</strong><span>结构切片（模板段 ${meta.stats.templateParts}）</span></div><div class="p2-mkpi"><strong>${meta.stats.maxSlice.length}</strong><span>最长单块（字）</span></div><div class="p2-mkpi"><strong>0</strong><span>超 120 字</span></div><div class="p2-mkpi"><strong>${meta.stats.stepsMissing * 2 + meta.stats.examplesMissing}</strong><span>缺失占位（步骤 13 / 模板 13 / 示例 192）</span></div></div>
-      <div class="p2-mtool"><input id="p2-msearch" class="p2-msearch" type="search" placeholder="搜知识点、卡号、看板号或原文关键词…" aria-label="搜索考法"><div class="p2-mchips">${methodChips}</div><label class="p2-mcheck"><input id="p2-mmissonly" type="checkbox"><span id="p2-mmiss-label">仅看有缺口</span></label><span class="p2-mstat" id="p2-mstat"></span></div>
+      <div class="p2-mtool"><input id="p2-msearch" class="p2-msearch" type="search" placeholder="搜知识点、卡号、看板号或原文关键词…" aria-label="搜索考法"><div class="p2-mchips">${methodChips}</div><div class="p2-lvchips" id="p2-lvchips"><span class="p2-lvlabel">按层级</span>${levelChips}</div><label class="p2-mcheck"><input id="p2-mmissonly" type="checkbox"><span id="p2-mmiss-label">仅看有缺口</span></label><span class="p2-mstat" id="p2-mstat"></span></div>
       <div class="p2-mbar"><span>点一行展开「老师讲透」＋「老师口述稿」＋六字段原卡依据 · 默认显示数学（与今日任务同科），可切六科或全部</span><span><button type="button" id="p2-openall">展开全部</button> <button type="button" id="p2-closeall">收起全部</button> <button type="button" id="p2-random">随机抽一条</button></span></div>
       <div id="p2-mempty" class="p2-mempty">没有匹配的记录，换个关键词或取消筛选。</div>
       ${methodRows.join('\n')}
@@ -767,7 +844,7 @@ const html = `<!doctype html>
   </section>
   <footer class="p2-foot">
     <div>数据来源：<code>回执/P-209/六科九面样板数据-v0.1.json</code>（六科 54 面，有据 ${six.summary.filledFaces} / 缺口 ${six.summary.gapFaces}）· <code>回执/P-208/stage-pack.example.v0.json</code> · <code>回执/P-201/todayPlan.example.json</code> · <code>content/knowledge/exam-structured/</code>（825 条，P-206 正式首棒）。</div>
-    <div>边界：本页是 P-209 第十四棒「直击本质」v3.6 离线样板（原卡本义 825 条逐字取原卡 original.value 完整边界原句（540 条含分号的多重边界已整句还原，原 v3.3 截到分号前）；名师本质句 825 条为编者据原卡定位提炼，不冒充原文，全库 825/825 全覆盖（其中必掌握层 572/572 全覆盖）；知识坐标 825 条逐字取原卡 original.value；21 条误切/丢项 + 2 条引号不配 + 4 条截断名在展示层编校修并逐项核源（共 29 条记录，其中 4 条截断名另计），P-206/P-402 源文件未改待回填），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录只存本机浏览器，不上传。</div>
+    <div>边界：本页是 P-209 第十五棒「质量深化」v3.7 离线样板（原卡本义 825 条逐字取原卡 original.value 完整边界原句（540 条含分号的多重边界已整句还原，原 v3.3 截到分号前）；名师本质句 825 条为编者据原卡定位提炼，不冒充原文，全库 825/825 全覆盖（其中必掌握层 572/572 全覆盖），质量体检 825/825 全检：去重 825、引号括号全配平、无占位、长度 ${qualityStats.minLen}–${qualityStats.maxLen} 字（中位 ${qualityStats.medianLen} 字）；按层级学：必掌握 572 / 掌握 149 / 了解 104，可一键筛选，原卡层级为 必掌握/掌握/了解 三档；知识坐标 825 条逐字取原卡 original.value；21 条误切/丢项 + 2 条引号不配 + 4 条截断名在展示层编校修并逐项核源（共 29 条记录，其中 4 条截断名另计），P-206/P-402 源文件未改待回填），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录只存本机浏览器，不上传。</div>
   </footer>
 </main>
 <div class="p2-modal" id="p2-modal" hidden>
@@ -806,7 +883,7 @@ fs.writeFileSync(out, html, 'utf8');
 const sha = crypto.createHash('sha256').update(html).digest('hex');
 const report = {
   generatedAt: '2026-12-29',
-  schema: 'p209-exam-fusion/v3.6',
+  schema: 'p209-exam-fusion/v3.7',
   file: '回执/P-209/prototype/v2/index.html',
   bytes: Buffer.byteLength(html),
   sha256: sha,
@@ -814,7 +891,7 @@ const report = {
   examDate,
   daysLeft,
   subjects: six.subjects.map((s) => ({ subject: s.subjectName, section: s.sectionId, filled: s.coverage.filled, gap: s.coverage.gap, methods: countBySubject[s.subjectName] || 0 })),
-  examMethods: { total: records.length, missingRows, missingPlaceholders: meta.stats.stepsMissing * 2 + meta.stats.examplesMissing, essence: essenceStats, lecture: lectureStats, curation: curationStats, coverage: coverageStats },
+  examMethods: { total: records.length, missingRows, missingPlaceholders: meta.stats.stepsMissing * 2 + meta.stats.examplesMissing, essence: essenceStats, lecture: lectureStats, curation: curationStats, coverage: coverageStats, quality: qualityStats },
   sourceHashes: {
     six: crypto.createHash('sha256').update(fs.readFileSync(path.join(WS, '盘点/项目体系/回执/P-209/六科九面样板数据-v0.1.json'))).digest('hex'),
     stage: crypto.createHash('sha256').update(fs.readFileSync(path.join(WS, '盘点/项目体系/回执/P-208/stage-pack.example.v0.json'))).digest('hex'),
@@ -823,7 +900,7 @@ const report = {
   }
 };
 fs.writeFileSync(path.join(HERE, 'report.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
-console.log(`P-209 v3.6 preview written: bytes=${report.bytes} sha256=${sha} daysLeft=${daysLeft} methods=${records.length} missingRows=${missingRows} essence=${JSON.stringify(essenceStats)} lecture=${JSON.stringify(lectureStats)} curation=${JSON.stringify(curationStats)} coverage=${JSON.stringify(coverageStats)}`);
+console.log(`P-209 v3.7 preview written: bytes=${report.bytes} sha256=${sha} daysLeft=${daysLeft} methods=${records.length} missingRows=${missingRows} essence=${JSON.stringify(essenceStats)} lecture=${JSON.stringify(lectureStats)} curation=${JSON.stringify(curationStats)} coverage=${JSON.stringify(coverageStats)} quality=${JSON.stringify(qualityStats)}`);
 const checks = {
   subjects6: (html.match(/class="p2-subject"/g) || []).length === 6,
   methodRows825: (html.match(/<details class="p2-mrow"/g) || []).length === 825,
@@ -838,6 +915,8 @@ const checks = {
   sourceMeaning825: (html.match(/data-source-core="1"/g) || []).length === 825 && essenceStats.withSourceMeaning === 825 && (html.match(/class="p2-srcore"/g) || []).length === 0 && (html.match(/class="p2-srcquote"/g) || []).length === 825,
   authored: (html.match(/data-author-core="1"/g) || []).length === 825 && essenceStats.authored === 825 && lectureStats.authored === 825,
   coverageAll825: coverageStats.total === 825 && coverageStats.authored === 825 && coverageStats.mustTotal === 572 && coverageStats.mustAuthored === 572 && coverageStats.remaining === 0 && Object.values(coverageStats.bySubject).every((b) => b.authored === b.total && b.mustAuthored === b.mustTotal) && html.includes('data-cover-authored="825"') && html.includes('data-must-authored="572"') && html.includes('全库 825/825 全覆盖') && html.includes('100.0%'),
+  quality825: qualityStats.total === 825 && qualityStats.withCore === 825 && qualityStats.unique === 825 && qualityStats.duplicates === 0 && qualityStats.empty === 0 && qualityStats.placeholders === 0 && qualityStats.badEnd === 0 && qualityStats.unbalanced === 0 && qualityStats.minLen === 33 && qualityStats.maxLen === 129 && qualityStats.medianLen === 62 && html.includes('id="p2-qualbar"') && html.includes('data-qual-unique="825"') && html.includes('data-qual-placeholder="0"') && html.includes('data-qual-unbalanced="0"'),
+  levelFilter825: coverageStats.byLevel['必掌握']?.total === 572 && coverageStats.byLevel['掌握']?.total === 149 && coverageStats.byLevel['了解']?.total === 104 && (html.match(/data-level="必掌握"/g) || []).length === 572 && (html.match(/data-level="掌握"/g) || []).length === 149 && (html.match(/data-level="了解"/g) || []).length === 104 && (html.match(/class="p2-lvchip( is-on)?"/g) || []).length === 4 && (html.match(/data-level-hint="/g) || []).length === 825,
   fieldFix: (html.match(/data-field-fix="1"/g) || []).length === 25 && curationStats.fieldFixed === 23 && curationStats.textFixed === 2 && curationStats.nameFixed === 4,
   talkUi: html.includes('id="p2-talkq"') && html.includes('id="p2-modal"') && html.includes('id="p2-talklist"') && (html.match(/<option value=/g) || []).length >= 400,
   nineFaces54: (html.match(/class="p2-face( is-gap)?"/g) || []).length === 54,

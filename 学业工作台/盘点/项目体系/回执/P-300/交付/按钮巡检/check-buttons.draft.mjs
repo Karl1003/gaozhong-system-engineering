@@ -29,23 +29,33 @@ const browser = await chromium.launch();
 const report = { when: new Date().toISOString(), pages: [], totals: { pages: 0, buttons: 0, clicked: 0, clickErrors: 0, pageErrors: 0, consoleErrors: 0 } };
 for (const name of PAGES) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
-  const rec = { page: name, buttons: 0, clicked: 0, clickErrors: [], pageErrors: [], consoleErrors: [], labels: [] };
+  const rec = { page: name, buttons: 0, clicked: 0, clickErrors: [], errKinds: {}, pageErrors: [], consoleErrors: [], httpErrors: [], labels: [] };
   page.on('pageerror', (e) => rec.pageErrors.push(String(e).slice(0, 200)));
   page.on('console', (m) => { if (m.type() === 'error') rec.consoleErrors.push(m.text().slice(0, 200)); });
+  page.on('response', (r) => { if (r.status() >= 400) rec.httpErrors.push(r.status() + ' ' + r.url().replace(base, '')); });
   page.on('dialog', (d) => d.dismiss().catch(() => {}));
   try {
     await page.goto(base + name, { waitUntil: 'load', timeout: 20000 });
     await page.waitForTimeout(900);
-    const btns = await page.$$('button');
-    const vis = [];
-    for (const b of btns) { try { if (await b.isVisible()) vis.push(b); } catch (e) {} }
-    rec.buttons = vis.length;
+    const countVis = () => page.evaluate(() => Array.from(document.querySelectorAll('button')).filter((b) => b.getClientRects().length > 0).length);
+    const total = await countVis();
+    rec.buttons = total;
     const labels = [];
-    for (const b of vis.slice(0, max)) {
+    for (let i = 0; i < Math.min(total, max); i++) {
+      // 每次点击前重新查询（避免切页/弹窗后旧句柄失效）
+      const b = (await page.$$('button'))[i];
+      if (!b) continue;
+      try { if (!(await b.isVisible())) continue; } catch (e) { continue; }
       let label = '';
       try { label = (await b.getAttribute('aria-label')) || (await b.innerText()) || (await b.textContent()) || ''; label = label.trim().replace(/\s+/g, ' ').slice(0, 24); } catch (e) {}
       labels.push(label);
-      try { await b.click({ timeout: 1200 }); rec.clicked++; await page.waitForTimeout(60); } catch (e) { rec.clickErrors.push(label + ' :: ' + String(e).split('\n')[0].slice(0, 120)); }
+      try { await b.click({ timeout: 1200 }); rec.clicked++; await page.waitForTimeout(60); }
+      catch (e) {
+        const msg = String(e).split('\n')[0].slice(0, 120);
+        const kind = /Timeout/i.test(msg) ? 'timeout' : /detached|not attached/i.test(msg) ? 'detached' : /not visible|outside of the viewport/i.test(msg) ? 'hidden' : 'other';
+        rec.errKinds[kind] = (rec.errKinds[kind] || 0) + 1;
+        rec.clickErrors.push(kind + ' | ' + label + ' :: ' + msg);
+      }
       // 弹窗/遮罩可能挡住后续按钮：按 Esc 尝试关闭
       await page.keyboard.press('Escape').catch(() => {});
     }
@@ -57,7 +67,7 @@ for (const name of PAGES) {
   report.pages.push(rec);
   report.totals.pages++; report.totals.buttons += rec.buttons; report.totals.clicked += rec.clicked;
   report.totals.clickErrors += rec.clickErrors.length; report.totals.pageErrors += rec.pageErrors.length; report.totals.consoleErrors += rec.consoleErrors.length;
-  console.log(name + ' | 按钮 ' + rec.buttons + ' | 点击 ' + rec.clicked + ' | 点击异常 ' + rec.clickErrors.length + ' | 页面报错 ' + rec.pageErrors.length + ' | 控制台错误 ' + rec.consoleErrors.length);
+  console.log(name + ' | 按钮 ' + rec.buttons + ' | 点击 ' + rec.clicked + ' | 点击异常 ' + rec.clickErrors.length + ' ' + JSON.stringify(rec.errKinds) + ' | 页面报错 ' + rec.pageErrors.length + ' | 控制台错误 ' + rec.consoleErrors.length + ' | HTTP错误 ' + rec.httpErrors.length);
 }
 await browser.close();
 server.close();

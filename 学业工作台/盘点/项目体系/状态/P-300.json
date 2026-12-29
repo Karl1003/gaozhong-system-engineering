@@ -3,15 +3,15 @@
   "projectId": "P-300",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "巧传成范-大项目 第三十一次接力（按钮巡检草案 + 首轮实跑）",
-  "nextAction": "第三十一次：交付 回执/P-300/交付/按钮巡检/（check-buttons.draft.mjs：Playwright + 内置静态服务器，逐页逐个点可见按钮；首轮实跑 8 页：可见按钮 433、点击 120、点击异常 221（多为切页后旧句柄失效）、页面报错 0、控制台错误 2（数学演示）；report.json 存明细）。下一棒：① 修脚本：每次点击前重新查询按钮（避免旧句柄），把「点击异常」细分为 detached/hidden/timeout；② 复核 数学演示 2 条控制台错误；③ 主线合入 实验索引 与 3D 样板；④ 先修 phy-equilibrium F 最小值 读数 bug。",
+  "updatedBy": "巧传成范-大项目 第三十二次接力（按钮巡检修脚本 + 复跑 + 数学演示 404 定位）",
+  "nextAction": "第三十二次：修 check-buttons.draft.mjs（每次点击前重新查询、异常细分 timeout/detached/hidden/other、新增 httpErrors）并复跑 8 页：可见按钮 454、已点击 219、点击异常 25（全 timeout，首轮 221）、页面报错 0、控制台错误 2、HTTP≥400 2。定位数学演示 404：数学演示.html:1306 rel() → ../../../工具链/巧传成范/site/index.html?embed=1#graph；:1307 relDeploy() → ../toolbox/index.html?embed=1#graph（两路径不存在，图像 iframe 必 404；候选改 应用/index.html#graph）。下一棒：① 主线修 数学演示.html:1306-1307；② 脚本点击前 scrollIntoView + 关弹窗；③ 主线合入 实验索引 / 3D 样板 / labnotes / fulllab 入口候选。",
   "blockedBy": [],
   "focus": [
     "P-310",
     "P-301",
     "P-302"
   ],
-  "lastReceipt": "回执/P-300/20261229-第三十一次接力-按钮巡检首跑.md",
+  "lastReceipt": "回执/P-300/20261229-第三十二次接力-按钮巡检复跑与数学演示404.md",
   "workItems": [
     {
       "id": "P-300-E01",

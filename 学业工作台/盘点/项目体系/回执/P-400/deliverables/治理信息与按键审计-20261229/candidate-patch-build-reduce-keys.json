@@ -1,0 +1,102 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "P-400-build-reduce-keys-20261229",
+  "from": "P-400 法依程式 · 第三十六次接力",
+  "date": "2026-12-29",
+  "status": "candidate（写窗冻结中，未改 应用/；写窗解除后供授权窗口落产品）",
+  "basis": "总装裁决与排期（2026-12-29 接力6）保留减键指标： #build 可点元素 323→≤100、open-table ≤2、dash-btn 默认 0、tf-trigger 1",
+  "baseline": { "clickable": 323, "dashBtn": 90, "openTable": 74, "foldSummary": 70, "tfTrigger": 25, "copyCheckCmd": 2, "measuredAt": "2026-12-29 第二十一次接力（托管浏览器 #build 页 #view 内）" },
+  "targets": [
+    {
+      "id": "T1",
+      "op": "replace",
+      "file": "学业工作台/应用/src/dash-layout.js",
+      "function": "decoratePanel",
+      "anchor": "    if (!panel.querySelector(':scope > .px-tools')) {",
+      "replace": "    var toolsOn = (window.WB_DASH_TOOLS === true) || (function () { try { return localStorage.getItem('wb-dash-tools') === '1'; } catch (e) { return false; } })();\n    if (toolsOn && !panel.querySelector(':scope > .px-tools')) {",
+      "effect": "布局调试菜单（⋯ + 前移/后移/自适应/收起/重置本组）默认不渲染；开关 = localStorage['wb-dash-tools']='1' 或 window.WB_DASH_TOOLS=true",
+      "expect": "dash-btn 90 → 0（并连带去掉 18 个 ⋯ summary）"
+    },
+    {
+      "id": "T2",
+      "op": "insert-after",
+      "file": "学业工作台/应用/src/type-fit.js",
+      "function": "scan",
+      "anchor": "  function scan() {\n    var doc = document;",
+      "insert": "\n    if (window.WB_TYPEFIT_SINGLE === true) {\n      var root = document.querySelector('#view');\n      if (root && root.dataset.tfBound !== '1') tagScope(root, pageKey() + '.page', '本页');\n      reapplyPicked(doc);\n      return;\n    }",
+      "effect": "WB_TYPEFIT_SINGLE=true 时只给 #view 挂 1 个页面级 Aa，卡片级不再注入",
+      "expect": "tf-trigger 25 → 1",
+      "css": "@media (max-width: 720px){.tf-trigger-page{display:none}}"
+    },
+    {
+      "id": "T3",
+      "op": "replace",
+      "file": "学业工作台/应用/src/modules/build.js",
+      "function": "boardCard",
+      "anchor": "`<li data-dom=\"${esc(dom)}\"><b>${title}</b><button class=\"btn ghost small\" data-action=\"open-table\" data-dom=\"${esc(dom)}\">打开</button></li>`",
+      "replace": "`<li data-dom=\"${esc(dom)}\"><b>${title}</b></li>`",
+      "effect": "板块卡内不再逐表给「打开」按钮（li[data-dom] 保留，openBuildTable 仍可定位）",
+      "expect": "open-table −74"
+    },
+    {
+      "id": "T4",
+      "op": "replace",
+      "file": "学业工作台/应用/src/modules/build.js",
+      "function": "decisionRow",
+      "anchor": "<button class=\"btn ghost small\" data-action=\"open-table\" data-dom=\"${esc(t.domSectionId || '')}\">打开</button>",
+      "replace": "",
+      "effect": "决策表行不再给「打开」按钮",
+      "expect": "open-table −12"
+    },
+    {
+      "id": "T5",
+      "op": "insert-after",
+      "file": "学业工作台/应用/src/modules/build.js",
+      "function": "build（页面骨架）",
+      "anchor": "<div class=\"actions\"><button type=\"button\" class=\"btn ghost small\" data-nav=\"status\">系统状态</button>",
+      "insert": "<select class=\"btn ghost small\" data-build-table-select aria-label=\"选建设区参考表\" title=\"选一张参考表再点打开表\">${tables.map((t) => `<option value=\"${esc(t.domSectionId || '')}\">${esc((t.title || t.name || t.id || '').slice(0, 18))}</option>`).join('')}</select><button type=\"button\" class=\"btn ghost small\" data-action=\"open-table\" data-dom=\"\">打开表</button>",
+      "effect": "全页只留 1 个下拉 + 1 个「打开表」按钮（2 个可点元素）",
+      "expect": "open-table 合计 = 2（达标 ≤2）"
+    },
+    {
+      "id": "T6",
+      "op": "replace",
+      "file": "学业工作台/应用/src/actions.js",
+      "function": "action 分发",
+      "anchor": "  if (action === 'open-table') return openBuildTable(el.dataset.dom);",
+      "replace": "  if (action === 'open-table') return openBuildTable(el.dataset.dom || (document.querySelector('[data-build-table-select]') || {}).value);",
+      "effect": "「打开表」按钮读取下拉当前值",
+      "expect": "选表 → 打开表 → 定位并高亮对应 li[data-dom]"
+    },
+    {
+      "id": "T7",
+      "op": "replace",
+      "file": "学业工作台/应用/src/modules/build.js",
+      "function": "opsPanel（现在能做什么）",
+      "anchor": "<button type=\"button\" class=\"btn small\" data-action=\"copy-check-cmd\">复制全检命令</button>\n          <button type=\"button\" class=\"btn ghost small\" data-nav=\"status\">打开系统状态</button>",
+      "replace": "",
+      "effect": "页头已保留「复制全检命令」「系统状态」，去掉「现在能做什么」里的重复两个",
+      "expect": "copy-check-cmd 2 → 1；data-nav=status 2 → 1"
+    }
+  ],
+  "expectedAfter": {
+    "clickable": "323 − 90(dash-btn) − 18(⋯ summary) − 25(Aa) − 74(open-table) − 12(决策表 open-table) − 2(重复按钮) + 2(下拉+打开表) ≈ 104；再按需收敛折叠 summary（70 → 只留工程说明/方法库）可到 ≤100",
+    "openTable": 2,
+    "dashBtn": 0,
+    "tfTrigger": 1,
+    "copyCheckCmd": 1
+  },
+  "acceptance": [
+    "#build 页 #view 内可点元素 ≤100（托管浏览器实测计数）",
+    "open-table 按钮 ≤2；dash-btn = 0；tf-trigger = 1；copy-check-cmd = 1",
+    "window.__deadActions === 0（无死按钮）",
+    "选表 → 打开表 → 对应参考表被定位并高亮；板块卡内表名仍可读",
+    "localStorage['wb-dash-tools']='1' 后布局菜单恢复（前移/后移/自适应/收起/重置本组）"
+  ],
+  "acceptanceCommands": [
+    "node 学业工作台/应用/scripts/check-actions.mjs",
+    "node 学业工作台/应用/scripts/check-render.mjs",
+    "node 学业工作台/应用/scripts/check-all.ps1 -TrackedOnly"
+  ],
+  "rollback": "按 T1—T7 反向改回 7 处（或 git checkout 三个文件 src/modules/build.js、src/dash-layout.js、src/type-fit.js、src/actions.js）"
+}

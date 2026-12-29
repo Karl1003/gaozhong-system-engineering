@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "exam-nine-face/v0",
+  "kind": "question-nine-face",
+  "questionId": "QJ-SX-FX-031-37",
+  "subject": "SX",
+  "status": "example",
+  "sourceStatus": "样板：原题记录位于 content/quarantine/quiz/quiz.json（隔离区）；仅用于九面字段结构验证，不作为准入题；准入归 P-400",
+  "sourceRefs": [
+    "content/quarantine/quiz/quiz.json#QJ-SX-FX-031-37",
+    "content/exam/intents/X-INTENT-QJ-SX-FX-031-37.json",
+    "content/exam/paths/K-PATH-SX-0001.json",
+    "content/exam/skills/K-SK-SX-0001.json",
+    "content/exam/skills/K-SK-SX-0002.json"
+  ],
+  "faces": {
+    "核心考察": {
+      "text": "抽象函数定义域：已知 f(x+1) 的定义域，求 f(x) 的定义域；考“定义域是自变量 x 的取值范围”这一概念。",
+      "refs": ["content/exam/intents/X-INTENT-QJ-SX-FX-031-37.json", "content/exam/skills/K-SK-SX-0001.json"]
+    },
+    "考察方向": {
+      "text": "判断题（概念辨析 / 易错陷阱）；从“把内层 x+1 的取值范围误当 f 的自变量范围”切入，维度为“学科·辨界”。",
+      "refs": ["content/exam/intents/X-INTENT-QJ-SX-FX-031-37.json"]
+    },
+    "处理路径": {
+      "text": "① [0,2] 是 x 的范围；② x∈[0,2] ⇒ x+1∈[1,3]；③ 以 x+1 的范围作为 f 的自变量范围，得 f 的定义域 [1,3]；④ 端点 1、3 回代检查开闭。",
+      "refs": ["content/exam/paths/K-PATH-SX-0001.json", "content/exam/skills/K-SK-SX-0001.json", "content/exam/skills/K-SK-SX-0002.json"]
+    },
+    "核心判断依据": {
+      "text": "定义域永远指自变量 x 的范围；求出内层整体 g(x)=x+1 的范围后才是 f 的定义域；端点回代确认区间开闭。",
+      "refs": ["content/exam/skills/K-SK-SX-0001.json", "content/exam/skills/K-SK-SX-0002.json"]
+    },
+    "高中语境": {
+      "text": "人教A版必修第一册“函数概念”；高中常见表述“已知 f(x+1) 的定义域是 [a,b]，求 f(x) 的定义域”；属高考·避坑判断题。",
+      "refs": ["content/exam/skills/K-SK-SX-0001.json", "content/exam/intents/X-INTENT-QJ-SX-FX-031-37.json", "content/quarantine/quiz/quiz.json#QJ-SX-FX-031-37"]
+    },
+    "涉及概念": {
+      "text": "函数定义域、区间表示、抽象函数、复合函数内层取值范围、换元、端点检验。",
+      "refs": ["content/exam/skills/K-SK-SX-0001.json", "content/exam/paths/K-PATH-SX-0001.json"]
+    },
+    "备考提示": {
+      "text": "先写清“谁的范围”：给定的是 x 的范围，要求的是 f 的自变量范围；先算 x+1∈[1,3] 再作答；用端点回代检查开闭。",
+      "refs": ["content/exam/skills/K-SK-SX-0001.json", "content/exam/skills/K-SK-SX-0002.json"]
+    },
+    "主导因素": {
+      "text": "已知定义域的主体是 x 而非 x+1；内层表达式 x+1 在 [0,2] 上的取值范围决定 f 的定义域。",
+      "refs": ["content/exam/skills/K-SK-SX-0001.json", "content/quarantine/quiz/quiz.json#QJ-SX-FX-031-37"]
+    },
+    "影响因素": {
+      "text": "干扰因素：直接把 [0,2] 当作 f 的定义域；只做符号替换不追内层范围；忽略闭区间端点校验。",
+      "refs": ["content/exam/intents/X-INTENT-QJ-SX-FX-031-37.json", "content/exam/skills/K-SK-SX-0001.json"]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "shouzhong/project-state/v2",
+  "projectId": "P-209",
+  "status": "进行中",
+  "updatedAt": "2026-12-29",
+  "updatedBy": "P-200 解行相应-大项目 首棒直做",
+  "nextAction": "首棒已交（方案v0.1+数学九面样板+校验PASS）；下一棒：应用层竖切（归P-300/主线）与六科九面铺开；样板题在quarantine，准入归P-400",
+  "blockedBy": [],
+  "focus": [],
+  "lastReceipt": "回执/P-209/20261229-P209首棒-回执.md",
+  "workItems": [
+    {
+      "id": "P-209-E01",
+      "name": "应试统一数据模型与接口契约",
+      "acceptance": "学科→章节→知识点→能力→题型→题主轴与一题九面字段定稿；四问答答得出；与现有 content/exam、题库数据可对齐",
+      "status": "进行中"
+    },
+    {
+      "id": "P-209-E02",
+      "name": "应试总装页（六科同构作战图）",
+      "acceptance": "一个入口：倒计时＋六科最该补 1 件事＋今天先做；六科同一组件、数据驱动、遮掉科名仍像原生",
+      "status": "待启动"
+    },
+    {
+      "id": "P-209-E03",
+      "name": "题目九面解剖卡与能力矩阵",
+      "acceptance": "至少 1 道样板题九面字段齐全；能力矩阵可按科目筛；无编造内容",
+      "status": "进行中"
+    },
+    {
+      "id": "P-209-E04",
+      "name": "应试练习/错题/组卷一条链",
+      "acceptance": "从总装页→练题→错题→回炉一条路径走通；接 P-203/P-204，不重复建题库",
+      "status": "待启动"
+    },
+    {
+      "id": "P-209-E05",
+      "name": "小模块拆分与拿掉检验",
+      "acceptance": "每个小模块独立代码文件、登记契约；拿掉任一模块主链不塌；check-modules 五项原则 PASS",
+      "status": "待启动"
+    }
+  ],
+  "notes": "首棒样板：QJ-SX-FX-031-37（content/quarantine/quiz/quiz.json，隔离区，仅结构样板）；check-p209-first PASS；应用未改。"
+}

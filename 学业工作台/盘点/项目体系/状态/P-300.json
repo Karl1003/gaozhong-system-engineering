@@ -3,15 +3,15 @@
   "projectId": "P-300",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "巧传成范-大项目 第四十六次接力（卡 8 并入 mafs 行）",
-  "nextAction": "第四十六次：把 stevenpetryk/mafs（MIT）行并入开源借鉴卡 v2 卡 8。下一棒：① 补 Desmos/GeoGebra 官网条款；② 主线合入 实验索引 / 3D 样板 / labnotes / fulllab 入口候选，先修 phy-equilibrium F 最小值 读数 bug。",
+  "updatedBy": "巧传成范-大项目 第四十七次接力（平衡读数候选补丁入交付）",
+  "nextAction": "第四十七次：phy-equilibrium 候选补丁复制到 P-300 交付位并复跑校验 10/10。下一棒：① 补 Desmos/GeoGebra 官网条款；② 主线合入 实验索引 / 3D 样板 / labnotes / fulllab 入口候选。",
   "blockedBy": [],
   "focus": [
     "P-310",
     "P-301",
     "P-302"
   ],
-  "lastReceipt": "回执/P-300/20261229-第四十六次接力-卡8并入mafs.md",
+  "lastReceipt": "回执/P-300/20261229-第四十七次接力-平衡读数候选补丁入交付.md",
   "workItems": [
     {
       "id": "P-300-E01",

@@ -3,15 +3,15 @@
   "projectId": "P-300",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "巧传成范-大项目 第四十一次接力（卡 6 OpenStax 许可一手核）",
-  "nextAction": "第四十一次：一手核 openstax/osbooks-chemistry → spdx_id 未知，写卡 6（借章节结构与术语写法；内容仍以人教版课标为准）。下一棒：① 第 2 批余下 ChemCollective / GeoGebra；② 主线合入 实验索引 / 3D 样板 / labnotes / fulllab 入口候选，先修 phy-equilibrium F 最小值 读数 bug。",
+  "updatedBy": "巧传成范-大项目 第四十二次接力（卡 6 仓库更正：osbooks-chemistry-bundle）",
+  "nextAction": "第四十二次：多试 5 个候选仓库名 + 1 次 GitHub 搜索，确认 OpenStax 化学教材实际仓库为 openstax/osbooks-chemistry-bundle（API spdx_id=NOASSERTION）；取 LICENSE 开头写入卡 6 并标待确认；卡 6 仓库链接已更正。下一棒：① 读 LICENSE 全文确认许可；补 ChemCollective / GeoGebra；② 主线合入 实验索引 / 3D 样板 / labnotes / fulllab 入口候选，先修 phy-equilibrium F 最小值 读数 bug。",
   "blockedBy": [],
   "focus": [
     "P-310",
     "P-301",
     "P-302"
   ],
-  "lastReceipt": "回执/P-300/20261229-第四十一次接力-卡6openstax.md",
+  "lastReceipt": "回执/P-300/20261229-第四十二次接力-卡6仓库更正.md",
   "workItems": [
     {
       "id": "P-300-E01",

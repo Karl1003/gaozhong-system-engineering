@@ -8,3 +8,4 @@
   3. `MarkItDown`（microsoft/markitdown）：MIT；建议去向 P-401 内容准入 / 内容工厂 raw→drafted 对照候选。
 - 核验：2026-12-28 读取 GitHub 仓库页/API/Releases；主对话复核 3 仓库许可（MIT / Apache-2.0 / MIT）。
 - 边界：未下载、未安装、未改产品/内容/法/状态；EduGraph 数据许可原文与 SHA-256、ts-fsrs Node≥24 适配成本、MarkItDown OCR/Azure 边界待核。
+- 待核收口（2026-12-29，p407-pending）：ts-fsrs Node v24.15.0 满足；EduGraph 代码 Apache-2.0/数据 CC BY-SA 4.0 已核、tarball SHA 未本地重算；MarkItDown Azure 合规仍待核；试用需用户授权。详见 `待核收口.md`。

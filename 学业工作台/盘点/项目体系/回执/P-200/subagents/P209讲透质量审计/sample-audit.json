@@ -1,0 +1,936 @@
+{
+ "note": "人工核读样本（原文引用；覆盖语数英物化生未分科各 ≥4 条 + 全部 13 条 curated + 单步/两步/多步）",
+ "total": 43,
+ "tally": {
+  "基本可用": 18,
+  "透": 8,
+  "不够透": 6,
+  "透（整理主线）": 10,
+  "基本可用（易错仅 1 条）": 1
+ },
+ "samples": [
+  {
+   "id": "P206-EXAM-0719",
+   "subject": "语文",
+   "name": "散文／小说／戏剧文体差异",
+   "essenceLen": 111,
+   "stepCount": 4,
+   "pathSource": "steps",
+   "verdict": "基本可用·串链",
+   "note": "本质链前两步成立；但第 2 句冒号后的「散文抓…，小说抓…，戏剧抓…」三个并列分支被拆成第 3、4 步顺序箭头，读起来像三步依次做；母题与题面同文。",
+   "essence": "考「散文／小说／戏剧文体差异」，本质就抓这条链：按「虚构与写实、情节完整度、人物典型化程度、冲突呈现方式」四维判文体 → 按该文体的答题角度组织答案：散文抓形散神聚与情思 → 小说抓人物情节环境 → 戏剧抓冲突与台词动作。",
+   "steps": [
+    "按「虚构与写实、情节完整度、人物典型化程度、冲突呈现方式」四维判文体",
+    "按该文体的答题角度组织答案：散文抓形散神聚与情思",
+    "小说抓人物情节环境",
+    "戏剧抓冲突与台词动作"
+   ],
+   "trapsCount": 4,
+   "mothersCount": 1,
+   "examplesCount": 1,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0725",
+   "subject": "语文",
+   "name": "翻译(留删换调补)",
+   "essenceLen": 111,
+   "stepCount": 2,
+   "pathSource": "steps",
+   "verdict": "透",
+   "note": "「留—删—换—调—补」五字是可直接照做的检查表，破题链短而实；但母题照抄题面，第 1 步 66 字偏长。",
+   "essence": "考「翻译(留删换调补)」，本质就抓这条链：按「留（人名地名官职年号）—删（发语词、结构助词）—换（单音换双音、古今异义、通假）—调（宾前、定后、介后调序）—补（补主语宾语介词）」五字逐项过一遍 → 译完回读检查是否漏主语。",
+   "steps": [
+    "按「留（人名地名官职年号）—删（发语词、结构助词）—换（单音换双音、古今异义、通假）—调（宾前、定后、介后调序）—补（补主语宾语介词）」五字逐项过一遍",
+    "译完回读检查是否漏主语"
+   ],
+   "trapsCount": 5,
+   "mothersCount": 1,
+   "examplesCount": 1,
+   "anglesCount": 3,
+   "verifiedDefect": {
+    "field": "易错",
+    "pairs": [
+     "以今释古 + 只求通顺不落实采分点"
+    ],
+    "quoteBad": []
+   }
+  },
+  {
+   "id": "P206-EXAM-0707",
+   "subject": "语文",
+   "name": "论证方法",
+   "essenceLen": 83,
+   "stepCount": 3,
+   "pathSource": "steps",
+   "verdict": "透",
+   "note": "三步：认手法→「手法+所证观点+达到效果」三件套→效果词一一对应；易错 4 条点名「对比≠类比」，母题是两条真实题干。",
+   "essence": "考「论证方法」，本质就抓这条链：按举例、引用、对比、比喻、类比、因果、归谬逐类认手法 → 用「手法+所证观点+达到效果」三件套成套作答 → 效果词必须与手法一一对应。",
+   "steps": [
+    "按举例、引用、对比、比喻、类比、因果、归谬逐类认手法",
+    "用「手法+所证观点+达到效果」三件套成套作答",
+    "效果词必须与手法一一对应"
+   ],
+   "trapsCount": 4,
+   "mothersCount": 2,
+   "examplesCount": 2,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0748",
+   "subject": "语文",
+   "name": "成文思路",
+   "essenceLen": 107,
+   "stepCount": 2,
+   "pathSource": "steps",
+   "verdict": "基本可用·薄",
+   "note": "本质链是两个长括注句，可背性一般；缺示例、母题=题面、母题仅 1 条。",
+   "essence": "考「成文思路」，本质就抓这条链：按「开头破题（一句现象+一句问题+一句观点）—主体分层（每段首句放分论点、段中配例证与阐释、段末小结）—结尾收束（回扣观点、落到具体画面或行动）」推进 → 动笔前先给每段贴功能标签。",
+   "steps": [
+    "按「开头破题（一句现象+一句问题+一句观点）—主体分层（每段首句放分论点、段中配例证与阐释、段末小结）—结尾收束（回扣观点、落到具体画面或行动）」推进",
+    "动笔前先给每段贴功能标签"
+   ],
+   "trapsCount": 4,
+   "mothersCount": 1,
+   "examplesCount": 0,
+   "anglesCount": 2,
+   "verifiedDefect": {
+    "field": "易错",
+    "pairs": [
+     "开头大段复述材料 + 主体段落有例无析",
+     "主体段落有例无析 + 段与段之间无过渡",
+     "段与段之间无过渡 + 结尾空喊口号或另起新论点"
+    ],
+    "quoteBad": []
+   }
+  },
+  {
+   "id": "P206-EXAM-0305",
+   "subject": "数学",
+   "name": "边际消费倾向",
+   "essenceLen": 92,
+   "stepCount": 3,
+   "pathSource": "steps",
+   "verdict": "透",
+   "note": "用 ΔC/ΔY 算出 a、翻译成「收入每增加 1 个单位，消费增加 a 个单位」、a<1 的现实条件，三步可算；易错 3 条具体。",
+   "essence": "考「边际消费倾向」，本质就抓这条链：用平均变化率公式 ΔC/ΔY 算出 a → 把 a 翻译成「收入每增加 1 个单位，消费增加 a 个单位」的文字结论 → 注意 a<1 的现实条件。",
+   "steps": [
+    "用平均变化率公式 ΔC/ΔY 算出 a",
+    "把 a 翻译成「收入每增加 1 个单位，消费增加 a 个单位」的文字结论",
+    "注意 a<1 的现实条件"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 1,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0309",
+   "subject": "数学",
+   "name": "自变量",
+   "essenceLen": 78,
+   "stepCount": 2,
+   "pathSource": "steps",
+   "verdict": "基本可用",
+   "note": "定义域→翻译成不等式两步对路；母题仅「设…为 x」太淡，示例被顿号拆成「x∈A 的符号表述」半句。",
+   "essence": "考「自变量」，本质就抓这条链：明确定义域是自变量 x 的取值集合 → 把「f(x+1) 的定义域为 [0,2]」翻译成 0≤x≤2 而推得 1≤x+1≤3。",
+   "steps": [
+    "明确定义域是自变量 x 的取值集合",
+    "把「f(x+1) 的定义域为 [0,2]」翻译成 0≤x≤2 而推得 1≤x+1≤3"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 2,
+   "anglesCount": 2,
+   "verifiedDefect": {
+    "field": "示例",
+    "pairs": [
+     "x∈A 的符号表述 + 复合函数 f(x+1) 的定义域求解以及情境题「设…为 x」的设问为载体"
+    ],
+    "quoteBad": []
+   }
+  },
+  {
+   "id": "P206-EXAM-0282",
+   "subject": "数学",
+   "name": "二分法",
+   "essenceLen": 90,
+   "stepCount": 4,
+   "pathSource": "steps",
+   "verdict": "不够透·切分损坏",
+   "note": "步骤 1「验证 f(a)·f(b)<0 且图象在 [a」与步骤 2「b] 上连续不断」被顿号切成两条，本质句变成「在 [a → b] 上连续不断」，须回源修。",
+   "essence": "考「二分法」，本质就抓这条链：验证 f(a)·f(b)<0 且图象在 [a → b] 上连续不断 → 逐个计算中点函数值、保留含零点的那半个区间 → 按精确度比较区间长度是否达标。",
+   "steps": [
+    "验证 f(a)·f(b)<0 且图象在 [a",
+    "b] 上连续不断",
+    "逐个计算中点函数值、保留含零点的那半个区间",
+    "按精确度比较区间长度是否达标"
+   ],
+   "trapsCount": 4,
+   "mothersCount": 1,
+   "examplesCount": 2,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0333",
+   "subject": "数学",
+   "name": "诱导公式",
+   "essenceLen": 62,
+   "stepCount": 2,
+   "pathSource": "steps",
+   "verdict": "基本可用·薄",
+   "note": "第 2 步「即奇变偶不变、符号看象限」是口诀不是动作；缺示例，母题=题面。",
+   "essence": "考「诱导公式」，本质就抓这条链：看 k 的奇偶确定函数名是否改变、再把 α 视为锐角判定符号 → 即奇变偶不变、符号看象限。",
+   "steps": [
+    "看 k 的奇偶确定函数名是否改变、再把 α 视为锐角判定符号",
+    "即奇变偶不变、符号看象限"
+   ],
+   "trapsCount": 2,
+   "mothersCount": 1,
+   "examplesCount": 0,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0771",
+   "subject": "英语",
+   "name": "语境猜词四线索",
+   "essenceLen": 115,
+   "stepCount": 2,
+   "pathSource": "steps",
+   "verdict": "透",
+   "note": "线索词（that is／or、such as／for example、but／unlike）写进步骤，可当场用；示例字段只有一句「材料里的解释与举例句就是答案来源」，不算例。",
+   "essence": "考「语境猜词四线索」，本质就抓这条链：判断该词周围出现的是定义解释（that is／or）、举例（such as／for example）、对比转折（but／unlike）还是同义并列（and／or） → 按对应线索代入原句验证。",
+   "steps": [
+    "判断该词周围出现的是定义解释（that is／or）、举例（such as／for example）、对比转折（but／unlike）还是同义并列（and／or）",
+    "按对应线索代入原句验证"
+   ],
+   "trapsCount": 4,
+   "mothersCount": 1,
+   "examplesCount": 1,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0776",
+   "subject": "英语",
+   "name": "段首段中段尾定位差异",
+   "essenceLen": 83,
+   "stepCount": 2,
+   "pathSource": "steps",
+   "verdict": "基本可用",
+   "note": "段首/段中/段尾三分法清楚；缺示例，母题=题面。",
+   "essence": "考「段首段中段尾定位差异」，本质就抓这条链：按位置分类：段首找主题句或过渡句、段中找逻辑衔接句、段尾找总结句或承上启下句 → 分别用结构、逻辑、复现三类线索对应处理。",
+   "steps": [
+    "按位置分类：段首找主题句或过渡句、段中找逻辑衔接句、段尾找总结句或承上启下句",
+    "分别用结构、逻辑、复现三类线索对应处理"
+   ],
+   "trapsCount": 4,
+   "mothersCount": 1,
+   "examplesCount": 0,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0753",
+   "subject": "英语",
+   "name": "弱读与同化辨识",
+   "essenceLen": 92,
+   "stepCount": 3,
+   "pathSource": "steps",
+   "verdict": "透",
+   "note": "弱读例词（of 读 /əv/、a 读 /ə/、and 读 /ən/）与同化 /dʒ/ 都是原卡实词，能直接听懂；母题=题面。",
+   "essence": "考「弱读与同化辨识」，本质就抓这条链：记住高频虚词的弱读形式（of 读 /əv/、a 读 /ə/、and 读 /ən/） → 听时按语法位置把被弱化的虚词补回来 → 判断同化后的词形。",
+   "steps": [
+    "记住高频虚词的弱读形式（of 读 /əv/、a 读 /ə/、and 读 /ən/）",
+    "听时按语法位置把被弱化的虚词补回来",
+    "判断同化后的词形"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 1,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0752",
+   "subject": "英语",
+   "name": "语音解码",
+   "essenceLen": 107,
+   "stepCount": 3,
+   "pathSource": "steps",
+   "verdict": "基本可用",
+   "note": "第 2 步连读举例具体（not at all 听成 /nɒtætɔːl/、get up 听成 /ɡeˈtʌp/），但第 3 步「回选项比对」5 字过短、缺示例、母题=题面。",
+   "essence": "考「语音解码」，本质就抓这条链：按题干预判可能出现的关键词 → 听时把辅音尾与后词元音当整体音节链抓取（如 not at all 听成 /nɒtætɔːl/、get up 听成 /ɡeˈtʌp/） → 回选项比对。",
+   "steps": [
+    "按题干预判可能出现的关键词",
+    "听时把辅音尾与后词元音当整体音节链抓取（如 not at all 听成 /nɒtætɔːl/、get up 听成 /ɡeˈtʌp/）",
+    "回选项比对"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 0,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0596",
+   "subject": "物理",
+   "name": "变压器的效率",
+   "essenceLen": 93,
+   "stepCount": 4,
+   "pathSource": "steps",
+   "verdict": "透",
+   "note": "P₂=U₂I₂ 除以 P₁=U₁I₁ 得效率，理想 100% 实际 <1（铁芯涡流、漏磁、线圈电阻），公式链完整；易错点名「用 η=U₂/U₁ 算」。",
+   "essence": "考「变压器的效率」，本质就抓这条链：算副线圈输出功率 P₂=U₂I₂ → 除以输入功率 P₁=U₁I₁ 得效率 → 理想变压器取 100% → 实际因铁芯涡流、漏磁、线圈电阻而小于 1。",
+   "steps": [
+    "算副线圈输出功率 P₂=U₂I₂",
+    "除以输入功率 P₁=U₁I₁ 得效率",
+    "理想变压器取 100%",
+    "实际因铁芯涡流、漏磁、线圈电阻而小于 1"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 1,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0392",
+   "subject": "物理",
+   "name": "国际单位制",
+   "essenceLen": 56,
+   "stepCount": 1,
+   "pathSource": "steps",
+   "verdict": "不够透·易错损坏",
+   "note": "单步判 SI 基本单位；易错「把 cm」「min」「h 当 SI 单位」被顿号切碎且丢了 g，原卡是「把 cm、g、min、h 当 SI 单位」。",
+   "essence": "考「国际单位制」，本质就抓这一个动作：判该单位是否属 SI 的七个基本单位或其组合、再看是否使用了 SI 词头。",
+   "steps": [
+    "判该单位是否属 SI 的七个基本单位或其组合、再看是否使用了 SI 词头"
+   ],
+   "trapsCount": 5,
+   "mothersCount": 1,
+   "examplesCount": 1,
+   "anglesCount": 2,
+   "verifiedDefect": {
+    "field": "易错",
+    "pairs": [
+     "min + h 当 SI 单位"
+    ],
+    "quoteBad": []
+   }
+  },
+  {
+   "id": "P206-EXAM-0705",
+   "subject": "物理",
+   "name": "黑体辐射",
+   "essenceLen": 67,
+   "stepCount": 2,
+   "pathSource": "steps",
+   "verdict": "基本可用",
+   "note": "两步里第 2 步以「且」起头接上句，不是独立动作；母题=题面。",
+   "essence": "考「黑体辐射」，本质就抓这条链：读出两条规律：温度升高则各波长辐射强度均增大、峰值向短波方向移动 → 且该规律无法用经典电磁理论解释。",
+   "steps": [
+    "读出两条规律：温度升高则各波长辐射强度均增大、峰值向短波方向移动",
+    "且该规律无法用经典电磁理论解释"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 2,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0353",
+   "subject": "物理",
+   "name": "流线型",
+   "essenceLen": 53,
+   "stepCount": 3,
+   "pathSource": "steps",
+   "verdict": "基本可用",
+   "note": "三步简洁；第 3 步「不延伸讨论升力」是禁令不是动作。",
+   "essence": "考「流线型」，本质就抓这条链：按「头圆尾尖」判形状 → 把结论唯一落到减小流体阻力上 → 不延伸讨论升力。",
+   "steps": [
+    "按「头圆尾尖」判形状",
+    "把结论唯一落到减小流体阻力上",
+    "不延伸讨论升力"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 1,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0475",
+   "subject": "物理",
+   "name": "多普勒效应",
+   "essenceLen": 63,
+   "stepCount": 3,
+   "pathSource": "steps",
+   "verdict": "基本可用",
+   "note": "第 3 步「且波源频率与波速本身不变」是附注；母题=题面=示例。",
+   "essence": "考「多普勒效应」，本质就抓这条链：判断两者相互靠近还是远离 → 靠近时接收频率变大、远离时变小 → 且波源频率与波速本身不变。",
+   "steps": [
+    "判断两者相互靠近还是远离",
+    "靠近时接收频率变大、远离时变小",
+    "且波源频率与波速本身不变"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 2,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0459",
+   "subject": "物理",
+   "name": "万有引力定律",
+   "essenceLen": 90,
+   "stepCount": 3,
+   "pathSource": "curated",
+   "verdict": "透（整理主线）",
+   "note": "13 条 curated 之一：认模型→写 F=GMm/r²→核对 r 是质点间距还是球心距，主线成立；缺示例、母题=题面。",
+   "essence": "考「万有引力定律」，本质就抓这条链：认模型：双星、卫星还是天体质量估算 → 写 F=GMm/r² 并配合圆周运动方程求解 → 核对 r 是质点间距还是球心距，检查物体能否视为质点。",
+   "steps": [
+    "认模型：双星、卫星还是天体质量估算",
+    "写 F=GMm/r² 并配合圆周运动方程求解",
+    "核对 r 是质点间距还是球心距，检查物体能否视为质点"
+   ],
+   "trapsCount": 2,
+   "mothersCount": 1,
+   "examplesCount": 0,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0008",
+   "subject": "化学",
+   "name": "阿伏加德罗常数",
+   "essenceLen": 95,
+   "stepCount": 2,
+   "pathSource": "steps",
+   "verdict": "透",
+   "note": "三前提（物质状态、温压条件、是否电离或水解）+三条求 n 路线，易错 5 条（标准状况、可逆、弱电解质、胶体、Na₂O₂）都在点子上；母题是真题干。",
+   "essence": "考「阿伏加德罗常数」，本质就抓这条链：逐项核对三个前提（物质状态、所处温压条件、是否发生电离或水解等部分反应） → 用质量除以摩尔质量、体积除以气体摩尔体积、浓度乘体积求出物质的量后乘Nₐ。",
+   "steps": [
+    "逐项核对三个前提（物质状态、所处温压条件、是否发生电离或水解等部分反应）",
+    "用质量除以摩尔质量、体积除以气体摩尔体积、浓度乘体积求出物质的量后乘Nₐ"
+   ],
+   "trapsCount": 5,
+   "mothersCount": 1,
+   "examplesCount": 1,
+   "anglesCount": 2,
+   "verifiedDefect": {
+    "field": "易错",
+    "pairs": [
+     "忽视标准状况前提 + 把可逆反应按进行到底算转移电子"
+    ],
+    "quoteBad": []
+   }
+  },
+  {
+   "id": "P206-EXAM-0015",
+   "subject": "化学",
+   "name": "血糖",
+   "essenceLen": 83,
+   "stepCount": 2,
+   "pathSource": "steps",
+   "verdict": "基本可用",
+   "note": "180 g·mol⁻¹ 换算 + 与参考区间比较（1 mmol·L⁻¹ 对应 18 mg·dL⁻¹），两步具体；母题=题面。",
+   "essence": "考「血糖」，本质就抓这条链：用葡萄糖的摩尔质量180 g·mol⁻¹把质量浓度换算成物质的量浓度 → 与参考区间比较（1 mmol·L⁻¹对应18 mg·dL⁻¹）。",
+   "steps": [
+    "用葡萄糖的摩尔质量180 g·mol⁻¹把质量浓度换算成物质的量浓度",
+    "与参考区间比较（1 mmol·L⁻¹对应18 mg·dL⁻¹）"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 1,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0003",
+   "subject": "化学",
+   "name": "电解质",
+   "essenceLen": 64,
+   "stepCount": 3,
+   "pathSource": "steps",
+   "verdict": "不够透·易错损坏",
+   "note": "步骤三连干净；易错被顿号拆成「把盐酸」「氨水等混合物当电解质」「把Cl₂」「SO₂」「CO₂等自身不电离的物质当电解质」，原卡是 2 条。",
+   "essence": "考「电解质」，本质就抓这条链：看该物质是否为化合物 → 判它自身在水溶液或熔融状态下能否电离 → 两个条件同时满足才归入电解质。",
+   "steps": [
+    "看该物质是否为化合物",
+    "判它自身在水溶液或熔融状态下能否电离",
+    "两个条件同时满足才归入电解质"
+   ],
+   "trapsCount": 6,
+   "mothersCount": 1,
+   "examplesCount": 3,
+   "anglesCount": 2,
+   "verifiedDefect": {
+    "field": "易错",
+    "pairs": [
+     "把盐酸 + 氨水等混合物当电解质",
+     "把Cl₂ + SO₂",
+     "SO₂ + CO₂等自身不电离的物质当电解质"
+    ],
+    "quoteBad": []
+   }
+  },
+  {
+   "id": "P206-EXAM-0004",
+   "subject": "化学",
+   "name": "离子反应",
+   "essenceLen": 77,
+   "stepCount": 3,
+   "pathSource": "steps",
+   "verdict": "基本可用",
+   "note": "三步（判断哪些微粒真正减少→拆写规则→删旁观离子）对路；缺示例、母题=题面。",
+   "essence": "考「离子反应」，本质就抓这条链：判断体系中哪些微粒真正减少 → 按强电解质拆成离子、弱电解质与沉淀气体保留化学式的规则改写 → 删去未参加反应的旁观离子。",
+   "steps": [
+    "判断体系中哪些微粒真正减少",
+    "按强电解质拆成离子、弱电解质与沉淀气体保留化学式的规则改写",
+    "删去未参加反应的旁观离子"
+   ],
+   "trapsCount": 4,
+   "mothersCount": 1,
+   "examplesCount": 0,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0218",
+   "subject": "生物",
+   "name": "生态位",
+   "essenceLen": 89,
+   "stepCount": 3,
+   "pathSource": "curated",
+   "verdict": "透（整理主线）",
+   "note": "curated：先定内涵→读表/曲线判重叠或分化→用「重叠越强竞争越激烈、分化可共存」收口；母题仅「住在哪里」偏弱，易错三条更像结论不是错法。",
+   "essence": "考「生态位」，本质就抓这条链：先定生态位内涵：空间位置、占用资源及与其他物种的关系 → 读分布表或共培养曲线，判断生态位重叠或分化 → 用重叠越强竞争越激烈、分化可共存解释结果。",
+   "steps": [
+    "先定生态位内涵：空间位置、占用资源及与其他物种的关系",
+    "读分布表或共培养曲线，判断生态位重叠或分化",
+    "用重叠越强竞争越激烈、分化可共存解释结果"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 1,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0177",
+   "subject": "生物",
+   "name": "稳态",
+   "essenceLen": 49,
+   "stepCount": 1,
+   "pathSource": "steps",
+   "verdict": "基本可用·单步",
+   "note": "单步「抓住相对稳定而非绝对不变、依靠调节实现、各器官系统协调三个要点」是并列要点不是动作，本质句却写「本质就抓这一个动作」。",
+   "essence": "考「稳态」，本质就抓这一个动作：抓住相对稳定而非绝对不变、依靠调节实现、各器官系统协调这三个要点。",
+   "steps": [
+    "抓住相对稳定而非绝对不变、依靠调节实现、各器官系统协调这三个要点"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 1,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0156",
+   "subject": "生物",
+   "name": "反射",
+   "essenceLen": 56,
+   "stepCount": 2,
+   "pathSource": "steps",
+   "verdict": "基本可用",
+   "note": "反射弧两环节清楚；母题=题面。",
+   "essence": "考「反射」，本质就抓这条链：核对是否经中枢神经系统参与并具备完整反射弧 → 按感受器到效应器的顺序排查受损部位。",
+   "steps": [
+    "核对是否经中枢神经系统参与并具备完整反射弧",
+    "按感受器到效应器的顺序排查受损部位"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 1,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0021",
+   "subject": "生物",
+   "name": "多糖",
+   "essenceLen": 61,
+   "stepCount": 3,
+   "pathSource": "steps",
+   "verdict": "透",
+   "note": "两个维度二分类→落到具体物质名→回单体是否同为葡萄糖；母题是两条真问句。",
+   "essence": "考「多糖」，本质就抓这条链：按储存型与结构型、植物与动物两个维度做二分类 → 落到具体物质名 → 回到单体是否同为葡萄糖。",
+   "steps": [
+    "按储存型与结构型、植物与动物两个维度做二分类",
+    "落到具体物质名",
+    "回到单体是否同为葡萄糖"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 2,
+   "examplesCount": 3,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0084",
+   "subject": "生物",
+   "name": "高尔基体",
+   "essenceLen": 59,
+   "stepCount": 1,
+   "pathSource": "steps",
+   "verdict": "基本可用·薄",
+   "note": "单步；缺示例、母题=题面，知识点名「高尔基体」在正文一次未出现（全用「其」指代）。",
+   "essence": "考「高尔基体」，本质就抓这一个动作：定其对来自内质网的蛋白质进一步加工分类包装、再补出其在植物细胞中还参与细胞壁形成。",
+   "steps": [
+    "定其对来自内质网的蛋白质进一步加工分类包装、再补出其在植物细胞中还参与细胞壁形成"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 0,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0096",
+   "subject": "生物",
+   "name": "核酸",
+   "essenceLen": 81,
+   "stepCount": 3,
+   "pathSource": "curated",
+   "verdict": "透（整理主线）",
+   "note": "curated 三步：分 DNA/RNA→按五碳糖、碱基（T/U）、分布比对→甲基绿·吡罗红与盐酸作用解释；母题=题面。",
+   "essence": "考「核酸」，本质就抓这条链：先分 DNA 与 RNA 两类 → 按五碳糖、碱基（T/U）、分布与实验试剂逐项比对 → 用甲基绿·吡罗红染色与盐酸作用解释实验现象。",
+   "steps": [
+    "先分 DNA 与 RNA 两类",
+    "按五碳糖、碱基（T/U）、分布与实验试剂逐项比对",
+    "用甲基绿·吡罗红染色与盐酸作用解释实验现象"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 2,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0097",
+   "subject": "生物",
+   "name": "生物膜系统",
+   "essenceLen": 78,
+   "stepCount": 3,
+   "pathSource": "curated",
+   "verdict": "基本可用（易错仅 1 条）",
+   "note": "curated 主线好（限定细胞膜、细胞器膜、核膜→排细胞器顺序→膜面积变化检验）；哪里会丢分只有 1 条，母题=题面。",
+   "essence": "考「生物膜系统」，本质就抓这条链：先把范围限定为细胞膜、细胞器膜和核膜 → 按分泌蛋白的合成、加工、运输顺序排出细胞器 → 用标记实验的膜面积变化检验判断。",
+   "steps": [
+    "先把范围限定为细胞膜、细胞器膜和核膜",
+    "按分泌蛋白的合成、加工、运输顺序排出细胞器",
+    "用标记实验的膜面积变化检验判断"
+   ],
+   "trapsCount": 1,
+   "mothersCount": 1,
+   "examplesCount": 2,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0114",
+   "subject": "生物",
+   "name": "中心法则",
+   "essenceLen": 90,
+   "stepCount": 3,
+   "pathSource": "curated",
+   "verdict": "透（整理主线）",
+   "note": "curated 三步（画信息流→按模板/酶/产物配对→结合病毒类型或抑制剂定位）；示例是题面复制。",
+   "essence": "考「中心法则」，本质就抓这条链：先画完整信息流：DNA 复制、转录翻译，再加 RNA 复制与逆转录两条虚线 → 按模板、酶和产物逐项配对 → 结合病毒类型或抑制剂作用位点定位过程。",
+   "steps": [
+    "先画完整信息流：DNA 复制、转录翻译，再加 RNA 复制与逆转录两条虚线",
+    "按模板、酶和产物逐项配对",
+    "结合病毒类型或抑制剂作用位点定位过程"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 1,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0115",
+   "subject": "生物",
+   "name": "基因重组",
+   "essenceLen": 86,
+   "stepCount": 3,
+   "pathSource": "curated",
+   "verdict": "基本可用",
+   "note": "curated 主线好（认来源→判是否产生新基因/新基因型→排除受精随机结合）；示例被顿号切碎。",
+   "essence": "考「基因重组」，本质就抓这条链：先认来源：减数分裂后期自由组合、四分体交叉互换、转化或基因工程 → 判断题干是否产生新基因或新基因型 → 排除受精作用中雌雄配子的随机结合。",
+   "steps": [
+    "先认来源：减数分裂后期自由组合、四分体交叉互换、转化或基因工程",
+    "判断题干是否产生新基因或新基因型",
+    "排除受精作用中雌雄配子的随机结合"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 2,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0134",
+   "subject": "生物",
+   "name": "适应",
+   "essenceLen": 77,
+   "stepCount": 3,
+   "pathSource": "curated",
+   "verdict": "透（整理主线）",
+   "note": "curated 三步：认实例→「变异在前、自然选择在后、遗传积累」→再查相对性。",
+   "essence": "考「适应」，本质就抓这条链：先认实例：拟态、器官退化、抗药性上升等 → 按“变异在前、自然选择在后、遗传积累”解释形成过程 → 再检查适应是否具有相对性。",
+   "steps": [
+    "先认实例：拟态、器官退化、抗药性上升等",
+    "按“变异在前、自然选择在后、遗传积累”解释形成过程",
+    "再检查适应是否具有相对性"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 3,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0154",
+   "subject": "生物",
+   "name": "兴奋",
+   "essenceLen": 87,
+   "stepCount": 3,
+   "pathSource": "curated",
+   "verdict": "透（整理主线）",
+   "note": "curated 三步：读图→区分传导与感觉形成→递质只能由突触前膜释放；母题=示例=题面。",
+   "essence": "考「兴奋」，本质就抓这条链：先读图：膜电位曲线、突触示意图还是反射弧路径 → 区分兴奋的传导（膜电位/递质）与感觉形成（大脑皮层） → 用递质只能由突触前膜释放解释单向传递。",
+   "steps": [
+    "先读图：膜电位曲线、突触示意图还是反射弧路径",
+    "区分兴奋的传导（膜电位/递质）与感觉形成（大脑皮层）",
+    "用递质只能由突触前膜释放解释单向传递"
+   ],
+   "trapsCount": 2,
+   "mothersCount": 1,
+   "examplesCount": 1,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0196",
+   "subject": "生物",
+   "name": "生态工程",
+   "essenceLen": 88,
+   "stepCount": 3,
+   "pathSource": "curated",
+   "verdict": "透（整理主线）",
+   "note": "curated 三步：读流程/案例→四项原理对照措施→承载力评价。",
+   "essence": "考「生态工程」，本质就抓这条链：先读流程图或案例，明确要解决的环境与资源问题 → 按自生、循环、协调、整体四项原理对照具体措施 → 从社会—经济—自然复合系统与承载力评价方案。",
+   "steps": [
+    "先读流程图或案例，明确要解决的环境与资源问题",
+    "按自生、循环、协调、整体四项原理对照具体措施",
+    "从社会—经济—自然复合系统与承载力评价方案"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 2,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0208",
+   "subject": "生物",
+   "name": "生态系统的稳定性",
+   "essenceLen": 83,
+   "stepCount": 3,
+   "pathSource": "curated",
+   "verdict": "透（整理主线）",
+   "note": "curated 三步：分两类稳定性→按组分多少/营养结构复杂程度比较→查极端环境例外。",
+   "essence": "考「生态系统的稳定性」，本质就抓这条链：先分抵抗力稳定性还是恢复力稳定性 → 按组分多少与营养结构复杂程度比较高低 → 检查极端环境等例外，不把两类稳定性简单当反比。",
+   "steps": [
+    "先分抵抗力稳定性还是恢复力稳定性",
+    "按组分多少与营养结构复杂程度比较高低",
+    "检查极端环境等例外，不把两类稳定性简单当反比"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 1,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0222",
+   "subject": "生物",
+   "name": "灭菌",
+   "essenceLen": 79,
+   "stepCount": 3,
+   "pathSource": "curated",
+   "verdict": "透（整理主线）",
+   "note": "curated 三步：分灭菌/消毒边界→按对象选法（灼烧/高压蒸汽/干热）→双手只消毒。",
+   "essence": "考「灭菌」，本质就抓这条链：先区分灭菌与消毒的达标边界 → 按对象选法：接种环灼烧、培养基高压蒸汽、玻璃器皿干热 → 操作者双手只消毒，酒精棉球擦桌面属消毒。",
+   "steps": [
+    "先区分灭菌与消毒的达标边界",
+    "按对象选法：接种环灼烧、培养基高压蒸汽、玻璃器皿干热",
+    "操作者双手只消毒，酒精棉球擦桌面属消毒"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 1,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0223",
+   "subject": "生物",
+   "name": "消毒",
+   "essenceLen": 77,
+   "stepCount": 3,
+   "pathSource": "curated",
+   "verdict": "基本可用",
+   "note": "curated 三步成立；易错 2 条是定义复述不是错法；母题=题面。",
+   "essence": "考「消毒」，本质就抓这条链：先卡消毒定义：只杀一部分微生物，不要求杀灭芽孢孢子 → 对照器材与场景挑出消毒而非灭菌的操作 → 说明操作目的并指出遗漏步骤。",
+   "steps": [
+    "先卡消毒定义：只杀一部分微生物，不要求杀灭芽孢孢子",
+    "对照器材与场景挑出消毒而非灭菌的操作",
+    "说明操作目的并指出遗漏步骤"
+   ],
+   "trapsCount": 2,
+   "mothersCount": 1,
+   "examplesCount": 1,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0244",
+   "subject": "生物",
+   "name": "胚胎分割",
+   "essenceLen": 72,
+   "stepCount": 3,
+   "pathSource": "curated",
+   "verdict": "透（整理主线）",
+   "note": "curated 三步：选胚胎时期→内细胞团均等分割→同卵多胎遗传相同而表现可不同。",
+   "essence": "考「胚胎分割」，本质就抓这条链：先选胚胎时期：桑葚胚或囊胚 → 囊胚分割时把内细胞团均等分割 → 区分同卵多胎遗传物质相同与环境造成的表现差异。",
+   "steps": [
+    "先选胚胎时期：桑葚胚或囊胚",
+    "囊胚分割时把内细胞团均等分割",
+    "区分同卵多胎遗传物质相同与环境造成的表现差异"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 2,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0820",
+   "subject": "未分科",
+   "name": "脱水缩",
+   "essenceLen": 63,
+   "stepCount": 2,
+   "pathSource": "steps",
+   "verdict": "不够透·源卡名截断",
+   "note": "考点名「脱水缩」（源卡名截断，应为脱水缩合），本质句读成「考「脱水缩」」；步骤链本身成立。",
+   "essence": "考「脱水缩」，本质就抓这条链：按羧基与氨基结合生成一个肽键同时脱去一分子水写出反应式 → 按连接点数等于氨基酸数减肽链数落数。",
+   "steps": [
+    "按羧基与氨基结合生成一个肽键同时脱去一分子水写出反应式",
+    "按连接点数等于氨基酸数减肽链数落数"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 1,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0824",
+   "subject": "未分科",
+   "name": "自变",
+   "essenceLen": 45,
+   "stepCount": 1,
+   "pathSource": "steps",
+   "verdict": "不够透·源卡名截断",
+   "note": "考点名「自变」（源卡名截断），本质句「考「自变」…」；步骤为单步。",
+   "essence": "考「自变」，本质就抓这一个动作：确认其为人为控制的对实验对象进行处理的因素、各组取值不同。",
+   "steps": [
+    "确认其为人为控制的对实验对象进行处理的因素、各组取值不同"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 1,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0822",
+   "subject": "未分科",
+   "name": "氧化型",
+   "essenceLen": 50,
+   "stepCount": 1,
+   "pathSource": "steps",
+   "verdict": "不够透·源卡名截断",
+   "note": "考点名「氧化型」（源卡名截断）；单步、缺示例、母题=题面。",
+   "essence": "考「氧化型」，本质就抓这一个动作：确认氧化型辅酶Ⅰ接受电子与氢后转变为还原型、教材用[H]简化表示。",
+   "steps": [
+    "确认氧化型辅酶Ⅰ接受电子与氢后转变为还原型、教材用[H]简化表示"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 0,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0821",
+   "subject": "未分科",
+   "name": "凋亡",
+   "essenceLen": 58,
+   "stepCount": 2,
+   "pathSource": "steps",
+   "verdict": "基本可用",
+   "note": "本质判据（基因编程控制、内容物不泄漏）清楚；示例两段是题面残句；母题=题面。",
+   "essence": "考「凋亡」，本质就抓这条链：看该死亡是否由基因编程序控制、是否发生细胞内容物外泄引起炎症 → 两者都符合才判为凋亡。",
+   "steps": [
+    "看该死亡是否由基因编程序控制、是否发生细胞内容物外泄引起炎症",
+    "两者都符合才判为凋亡"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 2,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  },
+  {
+   "id": "P206-EXAM-0825",
+   "subject": "未分科",
+   "name": "惯性系",
+   "essenceLen": 63,
+   "stepCount": 2,
+   "pathSource": "steps",
+   "verdict": "基本可用",
+   "note": "两步判惯性系→决定是否改用相对速度或引入非惯性处理；母题=题面。",
+   "essence": "考「惯性系」，本质就抓这条链：判断所选参考系能否直接套用牛顿定律（能即惯性系） → 据此决定是否改用相对速度或引入非惯性处理。",
+   "steps": [
+    "判断所选参考系能否直接套用牛顿定律（能即惯性系）",
+    "据此决定是否改用相对速度或引入非惯性处理"
+   ],
+   "trapsCount": 3,
+   "mothersCount": 1,
+   "examplesCount": 1,
+   "anglesCount": 2,
+   "verifiedDefect": null
+  }
+ ]
+}

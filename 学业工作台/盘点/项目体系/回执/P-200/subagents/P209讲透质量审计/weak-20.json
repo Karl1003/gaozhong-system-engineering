@@ -1,0 +1,970 @@
+{
+ "note": "P-209 讲透质量审计子智能体只读草案 · 最弱 20 条（排名=自动弱点分+已核实的切分/引号/源卡名缺陷加权）",
+ "scoring": "基础分来自 audit-essence.mjs（过短/残句/缺示例/母题=题面/名不匹配等）；+8 顿号或括号误切（已对原卡原文核实）；+5 引号不配；+5 并列分支串成顺序步骤；+3 源卡名非名词/切分丢项。",
+ "total": 20,
+ "items": [
+  {
+   "rank": 1,
+   "id": "P206-EXAM-0594",
+   "cardId": "WL-GN-359",
+   "subject": "物理",
+   "name": "压阻效应",
+   "essenceLen": 69,
+   "stepCount": 2,
+   "pathSource": "steps",
+   "weakness": "易错「把压阻效应与热敏」「光敏效应混」被顿号切成残句；步骤 2「即压阻效应的本质是应力引起电阻变化」以「即」起头不是动作；母题与题面、示例三处同文；母题不是问句。",
+   "suggestion": "回 P-206 v0.2 抽取器：顿号切分感知括号/「与…」并列（含本条的「压阻效应与热敏、光敏效应混」）；「即……」这类判断句应并入前步或移入本质句；母题回填为真问句。",
+   "autoFlags": [
+    "templateMechanical",
+    "stepHasArrow",
+    "mothersNotQuestion",
+    "motherEqAngle",
+    "motherEqExample",
+    "nameVerbatim",
+    "essenceEqualsJoinOnly"
+   ],
+   "autoReasons": [
+    "步骤内已含→",
+    "母题非问句",
+    "母题与题面重复",
+    "母题与示例重复"
+   ],
+   "evidence": {
+    "essence": "考「压阻效应」，本质就抓这条链：抓住「受力→应变片形变→电阻率（或阻值）改变→电信号输出」这条链 → 即压阻效应的本质是应力引起电阻变化。",
+    "steps": [
+     "抓住「受力→应变片形变→电阻率（或阻值）改变→电信号输出」这条链",
+     "即压阻效应的本质是应力引起电阻变化"
+    ],
+    "traps": [
+     "把压阻效应与热敏",
+     "光敏效应混",
+     "认为形变只改长度不改变电阻率",
+     "把金属丝应变片与半导体压阻笼统等同"
+    ],
+    "mothers": [
+     "以「应变片测力的原理」「半导体应变片受压阻值变化」「力传感器在电子秤中的应用」为载体"
+    ],
+    "angles": [
+     "以「应变片测力的原理」「半导体应变片受压阻值变化」「力传感器在电子秤中的应用」为载体",
+     "题型为选择题第 2–4 题与情境应用题"
+    ],
+    "examples": [
+     "以「应变片测力的原理」「半导体应变片受压阻值变化」「力传感器在电子秤中的应用」为载体",
+     "题型为选择题第 2–4 题与情境应用题"
+    ]
+   }
+  },
+  {
+   "rank": 2,
+   "id": "P206-EXAM-0752",
+   "cardId": "YY-B01-01",
+   "subject": "英语",
+   "name": "语音解码",
+   "essenceLen": 107,
+   "stepCount": 3,
+   "pathSource": "steps",
+   "weakness": "步骤 3「回选项比对」5 字过短；缺示例；母题整段照抄题面（「在听力第一节 5 段短对话…选项为三选一」）；知识点名「语音解码」在正文不出现。",
+   "suggestion": "步骤 3 合并为「回选项/原文比对，排除同音干扰」；母题改为「what/where/how much 类信息题照原文怎么定位」；补 1 条 real 听例（原卡无则留缺）。",
+   "autoFlags": [
+    "templateMechanical",
+    "stepTooShort",
+    "stepDanglingTail",
+    "examplesMissing",
+    "mothersNotQuestion",
+    "motherEqAngle",
+    "nameOverlapLow",
+    "essenceEqualsJoinOnly"
+   ],
+   "autoReasons": [
+    "步骤过短<6字 x1",
+    "步骤尾字悬空",
+    "缺示例",
+    "母题非问句",
+    "母题与题面重复",
+    "知识点名在正文几乎不出现(重合0.25)",
+    "缺示例且母题仅1条"
+   ],
+   "evidence": {
+    "essence": "考「语音解码」，本质就抓这条链：按题干预判可能出现的关键词 → 听时把辅音尾与后词元音当整体音节链抓取（如 not at all 听成 /nɒtætɔːl/、get up 听成 /ɡeˈtʌp/） → 回选项比对。",
+    "steps": [
+     "按题干预判可能出现的关键词",
+     "听时把辅音尾与后词元音当整体音节链抓取（如 not at all 听成 /nɒtætɔːl/、get up 听成 /ɡeˈtʌp/）",
+     "回选项比对"
+    ],
+    "traps": [
+     "把连读后的音节当成新词",
+     "把失去爆破的 /t/／/d/ 当成漏读而丢掉动词时态",
+     "听到 like a 误记成 liker"
+    ],
+    "mothers": [
+     "在听力第一节 5 段短对话与第二节长对话的原文朗读里，词尾辅音与后词开头的元音会连成一条音节链，题干多为 what／where／how much 类具体信息设问，选项为三选一"
+    ],
+    "angles": [
+     "在听力第一节 5 段短对话与第二节长对话的原文朗读里，词尾辅音与后词开头的元音会连成一条音节链，题干多为 what／where／how much 类具体信息设问，选项为三选一",
+     "题型为听力选择题第 1—5 题与第 6—15 题"
+    ],
+    "examples": []
+   }
+  },
+  {
+   "rank": 3,
+   "id": "P206-EXAM-0759",
+   "cardId": "YY-B01-08",
+   "subject": "英语",
+   "name": "发音现象影响下的易混词辨音",
+   "essenceLen": 124,
+   "stepCount": 3,
+   "pathSource": "steps",
+   "weakness": "本质句 124 字超 120；步骤 1 把 4 组例词全塞进一句（56 字）；缺示例；母题=题面；知识点名在正文不出现。",
+   "suggestion": "把步骤 1 的例词列表移入「示例」字段，步骤改为「把选项里形近音近的词两两配对」；母题改写为真问句。",
+   "autoFlags": [
+    "templateMechanical",
+    "over120",
+    "stepTooShort",
+    "examplesMissing",
+    "mothersNotQuestion",
+    "motherEqAngle",
+    "nameOverlapLow",
+    "essenceEqualsJoinOnly"
+   ],
+   "autoReasons": [
+    "步骤过短<6字 x1",
+    "缺示例",
+    "母题非问句",
+    "母题与题面重复",
+    "知识点名在正文几乎不出现(重合0.25)",
+    "本质句124字>120",
+    "缺示例且母题仅1条"
+   ],
+   "evidence": {
+    "essence": "考「发音现象影响下的易混词辨音」，本质就抓这条链：把选项中形近音近的词配对（thirty／thirteen、abroad／aboard、adapt／adopt、altitude／attitude） → 听时按失爆与同化规则还原音形 → 用句意排除。",
+    "steps": [
+     "把选项中形近音近的词配对（thirty／thirteen、abroad／aboard、adapt／adopt、altitude／attitude）",
+     "听时按失爆与同化规则还原音形",
+     "用句意排除"
+    ],
+    "traps": [
+     "把失爆的 /t/ 当成没有这个音从而漏掉否定",
+     "把 thirteen 听成 thirty 导致数字题全错",
+     "把同化后的 /dʒ/ 当新词而放弃"
+    ],
+    "mothers": [
+     "听力原文里 sit down／good job／black cat 类失爆与 would you／this year 类同化会让选项里的近音词集体走形，题干为 what did the man say 类信息确认设问，选项给出形近音近词"
+    ],
+    "angles": [
+     "听力原文里 sit down／good job／black cat 类失爆与 would you／this year 类同化会让选项里的近音词集体走形，题干为 what did the man say 类信息确认设问，选项给出形近音近词",
+     "题型为听力第一节与第二节的细节题"
+    ],
+    "examples": []
+   }
+  },
+  {
+   "rank": 4,
+   "id": "P206-EXAM-0006",
+   "cardId": "HX-GN-006",
+   "subject": "化学",
+   "name": "标准状况",
+   "essenceLen": 79,
+   "stepCount": 3,
+   "pathSource": "steps",
+   "weakness": "易错被顿号拆成 7 条：「把25 ℃」「101 kPa的条件仍按22.4 L·mol⁻¹计算」「对水」「SO₃」「CCl₄」「乙醇等在此条件下非气态的物质按气体处理」；原卡是「把25 ℃、101 kPa的条件…」「对水、SO₃、CCl₄、苯、乙醇等…」，还丢了「苯」；母题=题面。",
+   "suggestion": "抽取器对「A、B、C等…」并列不能逐项切；把该条还原为 2 条完整易错；母题改为真问句。",
+   "autoFlags": [
+    "templateMechanical",
+    "motherEqAngle",
+    "nameVerbatim",
+    "essenceEqualsJoinOnly"
+   ],
+   "autoReasons": [
+    "母题与题面重复"
+   ],
+   "evidence": {
+    "essence": "考「标准状况」，本质就抓这条链：核对0 ℃与101 kPa两个限定是否同时成立 → 确认所算对象在该条件下确为气态 → 两步齐备才可代入体积与物质的量的换算。",
+    "steps": [
+     "核对0 ℃与101 kPa两个限定是否同时成立",
+     "确认所算对象在该条件下确为气态",
+     "两步齐备才可代入体积与物质的量的换算"
+    ],
+    "traps": [
+     "把25 ℃",
+     "101 kPa的条件仍按22.4 L·mol⁻¹计算",
+     "对水",
+     "SO₃",
+     "CCl₄",
+     "乙醇等在此条件下非气态的物质按气体处理",
+     "把气体的摩尔体积误用于溶液体积"
+    ],
+    "mothers": [
+     "以计算题题干条件括号中的「标准状况下」「常温常压下」、选择题对22.4 L·mol⁻¹能否使用的判断、混合气体体积与物质的量互换的填空为载体"
+    ],
+    "angles": [
+     "以计算题题干条件括号中的「标准状况下」「常温常压下」、选择题对22.4 L·mol⁻¹能否使用的判断、混合气体体积与物质的量互换的填空为载体",
+     "题型为选择题第2–5题与计算型填空题"
+    ],
+    "examples": [
+     "以计算题题干条件括号中的「标准状况下」「常温常压下」"
+    ]
+   }
+  },
+  {
+   "rank": 5,
+   "id": "P206-EXAM-0371",
+   "cardId": "WL-GN-039",
+   "subject": "物理",
+   "name": "力学",
+   "essenceLen": 69,
+   "stepCount": 2,
+   "pathSource": "steps",
+   "weakness": "易错「把热现象」「电磁现象的运动归入力学的机械运动」被顿号切开；母题=题面=示例三处同文；母题「高考不直接考查「力学」这一学科名称本身」不是问句。",
+   "suggestion": "还原易错为一条；该测点若高考不直接考，母题应写「学科情境题里怎么判某现象属不属于机械运动」；否则标为低频只作阅读。",
+   "autoFlags": [
+    "templateMechanical",
+    "mothersNotQuestion",
+    "motherEqAngle",
+    "motherEqExample",
+    "nameVerbatim",
+    "essenceEqualsJoinOnly"
+   ],
+   "autoReasons": [
+    "母题非问句",
+    "母题与题面重复",
+    "母题与示例重复"
+   ],
+   "evidence": {
+    "essence": "考「力学」，本质就抓这条链：抓住定义中的两个限定：研究对象是「物体的空间位置随时间的变化」即机械运动 → 力学则是研究这一运动规律的分支。",
+    "steps": [
+     "抓住定义中的两个限定：研究对象是「物体的空间位置随时间的变化」即机械运动",
+     "力学则是研究这一运动规律的分支"
+    ],
+    "traps": [
+     "把热现象",
+     "电磁现象的运动归入力学的机械运动",
+     "把力学等同于「力的计算」"
+    ],
+    "mothers": [
+     "高考不直接考查「力学」这一学科名称本身"
+    ],
+    "angles": [
+     "高考不直接考查「力学」这一学科名称本身",
+     "仅在试卷首题的学科情境表述与章首导语中出现，考查方式为对研究对象的识别判断（判断某现象是否属于机械运动或力学研究范畴）"
+    ],
+    "examples": [
+     "高考不直接考查「力学」这一学科名称本身",
+     "仅在试卷首题的学科情境表述与章首导语中出现"
+    ]
+   }
+  },
+  {
+   "rank": 6,
+   "id": "P206-EXAM-0392",
+   "cardId": "WL-GN-062",
+   "subject": "物理",
+   "name": "国际单位制",
+   "essenceLen": 56,
+   "stepCount": 1,
+   "pathSource": "steps",
+   "weakness": "易错「把 cm」「min」「h 当 SI 单位」被顿号切开且丢了「g」（原卡「把 cm、g、min、h 当 SI 单位」）；母题非问句（虽是真题干）；单步。",
+   "suggestion": "还原易错为一条；母题保留（「下列单位属于国际单位制单位的是」已是真题式）。",
+   "autoFlags": [
+    "templateMechanical",
+    "stepCount1",
+    "mothersNotQuestion",
+    "nameVerbatim",
+    "essenceEqualsJoinOnly"
+   ],
+   "autoReasons": [
+    "母题非问句",
+    "单步"
+   ],
+   "evidence": {
+    "essence": "考「国际单位制」，本质就抓这一个动作：判该单位是否属 SI 的七个基本单位或其组合、再看是否使用了 SI 词头。",
+    "steps": [
+     "判该单位是否属 SI 的七个基本单位或其组合、再看是否使用了 SI 词头"
+    ],
+    "traps": [
+     "把 cm",
+     "min",
+     "h 当 SI 单位",
+     "把「国际单位」与「国际单位制单位」混",
+     "在运算中途换单位导致数量级错误"
+    ],
+    "mothers": [
+     "下列单位属于国际单位制单位的是"
+    ],
+    "angles": [
+     "以「下列单位属于国际单位制单位的是」「由基本单位写出导出单位」「kg、s、m 与 cm、g、min 混编的选项」为载体",
+     "题型为选择题第 1–3 题与填空题"
+    ],
+    "examples": [
+     "以「下列单位属于国际单位制单位的是」「由基本单位写出导出单位」「kg、s、m 与 cm、g、min 混编的选项」为载体"
+    ]
+   }
+  },
+  {
+   "rank": 7,
+   "id": "P206-EXAM-0085",
+   "cardId": "SW-GN-302",
+   "subject": "生物",
+   "name": "原核生物",
+   "essenceLen": 48,
+   "stepCount": 2,
+   "pathSource": "steps",
+   "weakness": "易错「把蓝细菌」「细菌当真菌」被顿号切开；缺示例；母题=题面；知识点名「原核生物」在正文不出现（正文用「其」）。",
+   "suggestion": "还原易错为一条；母题改写为真问句；步骤补主语「原核生物」。",
+   "autoFlags": [
+    "templateMechanical",
+    "examplesMissing",
+    "motherEqAngle",
+    "nameVerbatim",
+    "essenceEqualsJoinOnly"
+   ],
+   "autoReasons": [
+    "缺示例",
+    "母题与题面重复",
+    "缺示例且母题仅1条"
+   ],
+   "evidence": {
+    "essence": "考「原核生物」，本质就抓这条链：确认其由原核细胞构成、无核膜包被的细胞核 → 据此判断类群归属。",
+    "steps": [
+     "确认其由原核细胞构成、无核膜包被的细胞核",
+     "据此判断类群归属"
+    ],
+    "traps": [
+     "把蓝细菌",
+     "细菌当真菌",
+     "认为原核生物都没有细胞壁",
+     "把拟核当作真正的细胞核"
+    ],
+    "mothers": [
+     "以细胞结构比较与类群归类为载体，常要求判断某生物属原核还是真核、列出原核细胞的结构特点，或说明其与真核生物在细胞核与细胞器上的差别"
+    ],
+    "angles": [
+     "以细胞结构比较与类群归类为载体，常要求判断某生物属原核还是真核、列出原核细胞的结构特点，或说明其与真核生物在细胞核与细胞器上的差别",
+     "题型为选择题第 1—4 题与填空题第一空"
+    ],
+    "examples": []
+   }
+  },
+  {
+   "rank": 8,
+   "id": "P206-EXAM-0756",
+   "cardId": "YY-B01-05",
+   "subject": "英语",
+   "name": "日常对话场景设问规律",
+   "essenceLen": 94,
+   "stepCount": 3,
+   "pathSource": "steps",
+   "weakness": "步骤 3「用选项反查」5 字过短；缺示例；母题=题面（一段场景描述，不是问句）；知识点名在正文不出现。",
+   "suggestion": "步骤 3 写成「用选项反查场景词，两项对不上就换场景库」；母题改为「where does the conversation take place 类题怎么凭场景词定位」。",
+   "autoFlags": [
+    "templateMechanical",
+    "stepTooShort",
+    "examplesMissing",
+    "mothersNotQuestion",
+    "motherEqAngle",
+    "nameOverlapLow",
+    "essenceEqualsJoinOnly"
+   ],
+   "autoReasons": [
+    "步骤过短<6字 x1",
+    "缺示例",
+    "母题非问句",
+    "母题与题面重复",
+    "知识点名在正文几乎不出现(重合0.4)",
+    "缺示例且母题仅1条"
+   ],
+   "evidence": {
+    "essence": "考「日常对话场景设问规律」，本质就抓这条链：由题干里的场景词预判场所词库（menu／bill／prescription／postage） → 听时抓一个场景标志词即可定位 → 用选项反查。",
+    "steps": [
+     "由题干里的场景词预判场所词库（menu／bill／prescription／postage）",
+     "听时抓一个场景标志词即可定位",
+     "用选项反查"
+    ],
+    "traps": [
+     "等听完整段才判断而错过只播一遍的信息",
+     "把 registration 与 scholarship 类校园词混到别的场景",
+     "只记一方的话而不分男女分工"
+    ],
+    "mothers": [
+     "听力第一节 5 段短对话集中在校园、餐馆、医院、车站、邮局五类场景，题干固定为 where does the conversation take place／what is the man going to do 类，选项为三选一"
+    ],
+    "angles": [
+     "听力第一节 5 段短对话集中在校园、餐馆、医院、车站、邮局五类场景，题干固定为 where does the conversation take place／what is the man going to do 类，选项为三选一",
+     "题型为听力第 1—5 题，每段只播一遍"
+    ],
+    "examples": []
+   }
+  },
+  {
+   "rank": 9,
+   "id": "P206-EXAM-0318",
+   "cardId": "SX-GN-063",
+   "subject": "数学",
+   "name": "五点法",
+   "essenceLen": 77,
+   "stepCount": 2,
+   "pathSource": "steps",
+   "weakness": "易错「直接取 x=0」「π/2 等标准值而忽略相位 φ 与系数 ω 导致整体错位」被顿号切开，后者单独读是残句（原卡「直接取 x=0、π/2 等标准值…」）；母题=题面。",
+   "suggestion": "还原易错为一条；母题改为真问句「用五点法作 y=Asin(ωx+φ) 简图时，五点怎么取才不错位」。",
+   "autoFlags": [
+    "templateMechanical",
+    "mothersNotQuestion",
+    "motherEqAngle",
+    "nameVerbatim",
+    "essenceEqualsJoinOnly"
+   ],
+   "autoReasons": [
+    "母题非问句",
+    "母题与题面重复"
+   ],
+   "evidence": {
+    "essence": "考「五点法」，本质就抓这条链：令 ωx+φ 依次等于 0、π/2、π、3π/2、2π 解出对应的 x → 算出 y 值（0、A、0、−A、0）后描点连线。",
+    "steps": [
+     "令 ωx+φ 依次等于 0、π/2、π、3π/2、2π 解出对应的 x",
+     "算出 y 值（0、A、0、−A、0）后描点连线"
+    ],
+    "traps": [
+     "直接取 x=0",
+     "π/2 等标准值而忽略相位 φ 与系数 ω 导致整体错位",
+     "五点取在一个周期内却多取或少取",
+     "连线时波峰波谷高度与 ±A 不符"
+    ],
+    "mothers": [
+     "以「用五点法作出 y=Asin(ωx+φ) 在一个周期内的简图」的解答题、以及由图读五点的选择题为载体"
+    ],
+    "angles": [
+     "以「用五点法作出 y=Asin(ωx+φ) 在一个周期内的简图」的解答题、以及由图读五点的选择题为载体",
+     "题型为解答题第（1）问、选择题第 8–12 题"
+    ],
+    "examples": [
+     "以「用五点法作出 y=Asin(ωx+φ) 在一个周期内的简图」的解答题",
+     "以及由图读五点的选择题为载体"
+    ]
+   }
+  },
+  {
+   "rank": 10,
+   "id": "P206-EXAM-0625",
+   "cardId": "WL-GN-397",
+   "subject": "物理",
+   "name": "自感系数",
+   "essenceLen": 73,
+   "stepCount": 3,
+   "pathSource": "steps",
+   "weakness": "易错「把 L 与电流」「电动势混」被顿号切开；步骤 3「单位 H」3 字残句；母题其实是好问句但与示例同文。",
+   "suggestion": "还原易错；步骤 3 并入步骤 1（「L 是…物理量，单位 H」）；示例补回原卡「亨利」原文。",
+   "autoFlags": [
+    "templateMechanical",
+    "stepTooShort",
+    "nameVerbatim",
+    "essenceEqualsJoinOnly"
+   ],
+   "autoReasons": [
+    "步骤过短<6字 x1"
+   ],
+   "evidence": {
+    "essence": "考「自感系数」，本质就抓这条链：认定自感系数 L 是描述线圈产生自感电动势本领的物理量 → 只由线圈自身结构（与是否通电无关）决定 → 单位 H。",
+    "steps": [
+     "认定自感系数 L 是描述线圈产生自感电动势本领的物理量",
+     "只由线圈自身结构（与是否通电无关）决定",
+     "单位 H"
+    ],
+    "traps": [
+     "把 L 与电流",
+     "电动势混",
+     "认为 L 随电流变",
+     "忽略加铁芯可使 L 大增"
+    ],
+    "mothers": [
+     "自感系数由什么决定（匝数、截面积、长度、铁芯）"
+    ],
+    "angles": [
+     "以「自感系数 L 的单位（亨利）与物理意义」「由 E=LΔI/Δt 比较两线圈」「自感系数由什么决定（匝数、截面积、长度、铁芯）」为载体",
+     "题型为选择题第 3–4 题与计算题"
+    ],
+    "examples": [
+     "以「自感系数 L 的单位（亨利）与物理意义」「由 E=LΔI/Δt 比较两线圈」「自感系数由什么决定（匝数、截面积、长度、铁芯）」为载体"
+    ]
+   }
+  },
+  {
+   "rank": 11,
+   "id": "P206-EXAM-0773",
+   "cardId": "YY-B03-02",
+   "subject": "英语",
+   "name": "词汇复现线索",
+   "essenceLen": 67,
+   "stepCount": 4,
+   "pathSource": "steps",
+   "weakness": "步骤 3「按复现类型配对」6 字偏短但可用；缺示例；母题=题面；4 步里「用逻辑验证」只有 5 字。",
+   "suggestion": "步骤 3/4 合并为「按原词/同义/反义/同范畴配对，再用逻辑验证」；母题改写为真问句。",
+   "autoFlags": [
+    "templateMechanical",
+    "stepTooShort",
+    "stepDanglingTail",
+    "examplesMissing",
+    "mothersNotQuestion",
+    "motherEqAngle",
+    "essenceEqualsJoinOnly"
+   ],
+   "autoReasons": [
+    "步骤过短<6字 x1",
+    "步骤尾字悬空",
+    "缺示例",
+    "母题非问句",
+    "母题与题面重复",
+    "缺示例且母题仅1条"
+   ],
+   "evidence": {
+    "essence": "考「词汇复现线索」，本质就抓这条链：扫七个选项圈出核心名词与动词 → 读文时标出空格前后的同类词 → 按复现类型配对 → 用逻辑验证。",
+    "steps": [
+     "扫七个选项圈出核心名词与动词",
+     "读文时标出空格前后的同类词",
+     "按复现类型配对",
+     "用逻辑验证"
+    ],
+    "traps": [
+     "见原词就选（原词复现往往是干扰项）",
+     "把同范畴词当同义词",
+     "只看空格前不看空格后",
+     "配对成功就不验证语义"
+    ],
+    "mothers": [
+     "七选五正确选项与空格前后常有原词、同义、反义或同范畴词复现，题干为第 37—39 空的中段设空"
+    ],
+    "angles": [
+     "七选五正确选项与空格前后常有原词、同义、反义或同范畴词复现，题干为第 37—39 空的中段设空",
+     "题型为七选五"
+    ],
+    "examples": []
+   }
+  },
+  {
+   "rank": 12,
+   "id": "P206-EXAM-0206",
+   "cardId": "SW-GN-209",
+   "subject": "生物",
+   "name": "生态系统一成不变",
+   "essenceLen": 60,
+   "stepCount": 2,
+   "pathSource": "steps",
+   "weakness": "考点名「生态系统一成不变」不是知识点名词（源卡名，考法实为「生态平衡不是绝对静止」）；缺示例；母题=题面。",
+   "suggestion": "考点名回 P-402 源卡修（改成「生态平衡（动态平衡）」）；本窗只登记不改源卡。",
+   "autoFlags": [
+    "templateMechanical",
+    "examplesMissing",
+    "motherEqAngle",
+    "nameOverlapLow",
+    "essenceEqualsJoinOnly"
+   ],
+   "autoReasons": [
+    "缺示例",
+    "母题与题面重复",
+    "知识点名在正文几乎不出现(重合0.375)",
+    "缺示例且母题仅1条"
+   ],
+   "evidence": {
+    "essence": "考「生态系统一成不变」，本质就抓这条链：确认生态平衡包含结构、功能与收支三个方面的相对稳定 → 据此否定绝对静止的表述。",
+    "steps": [
+     "确认生态平衡包含结构、功能与收支三个方面的相对稳定",
+     "据此否定绝对静止的表述"
+    ],
+    "traps": [
+     "把生态平衡理解为物种数量恒定",
+     "把短期波动当作失衡",
+     "忽略平衡可被外界干扰打破后重建"
+    ],
+    "mothers": [
+     "以生态平衡含义辨析与判断题选项为载体，常要求判断某说法是否正确、说明生态平衡的动态特征，或据收支平衡解释为何平衡不等于静止"
+    ],
+    "angles": [
+     "以生态平衡含义辨析与判断题选项为载体，常要求判断某说法是否正确、说明生态平衡的动态特征，或据收支平衡解释为何平衡不等于静止",
+     "题型为选择题第 1—3 题"
+    ],
+    "examples": []
+   }
+  },
+  {
+   "rank": 13,
+   "id": "P206-EXAM-0010",
+   "cardId": "HX-GN-011",
+   "subject": "化学",
+   "name": "共价化合物",
+   "essenceLen": 58,
+   "stepCount": 2,
+   "pathSource": "steps",
+   "weakness": "易错「把NaOH」「Na₂O₂」「NH₄Cl这类含共价键的离子化合物判成共价化合物」被顿号切开；步骤 2「只要含离子键就归入离子化合物」是判定规则不是动作；母题=题面（虽是真题式）。",
+   "suggestion": "还原易错为一条；母题保留；步骤 2 可改「含离子键→离子化合物，否则共价化合物」。",
+   "autoFlags": [
+    "templateMechanical",
+    "stepDanglingTail",
+    "mothersNotQuestion",
+    "nameVerbatim",
+    "essenceEqualsJoinOnly"
+   ],
+   "autoReasons": [
+    "步骤尾字悬空",
+    "母题非问句"
+   ],
+   "evidence": {
+    "essence": "考「共价化合物」，本质就抓这条链：逐个检查化合物内部微粒之间是否只存在共用电子对 → 只要含离子键就归入离子化合物。",
+    "steps": [
+     "逐个检查化合物内部微粒之间是否只存在共用电子对",
+     "只要含离子键就归入离子化合物"
+    ],
+    "traps": [
+     "把NaOH",
+     "Na₂O₂",
+     "NH₄Cl这类含共价键的离子化合物判成共价化合物",
+     "把AlCl₃当离子化合物",
+     "认为共价化合物在熔融状态下都能导电"
+    ],
+    "mothers": [
+     "下列物质中属于共价化合物的是"
+    ],
+    "angles": [
+     "以「下列物质中属于共价化合物的是」的选项判断、电子式与结构式的书写改正、熔融导电性实验的现象解释为载体",
+     "题型为选择题第1–3题与填空题中的电子式书写"
+    ],
+    "examples": [
+     "以「下列物质中属于共价化合物的是」的选项判断"
+    ]
+   }
+  },
+  {
+   "rank": 14,
+   "id": "P206-EXAM-0287",
+   "cardId": "SX-GN-007",
+   "subject": "数学",
+   "name": "函数零点存在定理",
+   "essenceLen": 81,
+   "stepCount": 4,
+   "pathSource": "steps",
+   "weakness": "步骤 1/2 被顿号切成「说明 f(x) 在 [a」「b] 上的图象连续不断」，本质句成「在 [a → b] 上连续不断」；母题=题面。",
+   "suggestion": "回 P-206 抽取器：区间方括号内顿号不得切；修后重生成 825 校验。",
+   "autoFlags": [
+    "templateMechanical",
+    "motherEqAngle",
+    "essenceEqualsJoinOnly"
+   ],
+   "autoReasons": [
+    "母题与题面重复"
+   ],
+   "evidence": {
+    "essence": "考「函数零点存在定理」，本质就抓这条链：说明 f(x) 在 [a → b] 上的图象连续不断 → 验证 f(a)·f(b)<0 → 需要确定零点个数时再补单调性。",
+    "steps": [
+     "说明 f(x) 在 [a",
+     "b] 上的图象连续不断",
+     "验证 f(a)·f(b)<0",
+     "需要确定零点个数时再补单调性"
+    ],
+    "traps": [
+     "把定理当成必要条件（认为 f(a)·f(b)>0 就没有零点）",
+     "忽略「连续不断」这一前提",
+     "把零点写成一个点坐标而不是一个数",
+     "由定理直接断定区间内恰有一个零点"
+    ],
+    "mothers": [
+     "以区间端点函数值乘积的符号、结合图象连续性的判断为载体，常设为「函数 f(x)=…的零点所在区间是」的选择题，或在解答题中作为确定初始区间的一步"
+    ],
+    "angles": [
+     "以区间端点函数值乘积的符号、结合图象连续性的判断为载体，常设为「函数 f(x)=…的零点所在区间是」的选择题，或在解答题中作为确定初始区间的一步",
+     "题型为选择题第 3–7 题、填空题"
+    ],
+    "examples": [
+     "结合图象连续性的判断为载体",
+     "常设为「函数 f(x)=…的零点所在区间是」的选择题"
+    ]
+   }
+  },
+  {
+   "rank": 15,
+   "id": "P206-EXAM-0023",
+   "cardId": "SW-GN-008",
+   "subject": "生物",
+   "name": "大量元素",
+   "essenceLen": 74,
+   "stepCount": 2,
+   "pathSource": "steps",
+   "weakness": "易错「把 Fe」「Zn 当大量元素（作用重要但含量极少）」被顿号切开；母题=题面（长描述）。",
+   "suggestion": "还原易错为一条；母题改为「C、Fe、Zn、Mg、Ca、B 里哪些属大量元素」。",
+   "autoFlags": [
+    "templateMechanical",
+    "motherEqAngle",
+    "nameVerbatim",
+    "essenceEqualsJoinOnly"
+   ],
+   "autoReasons": [
+    "母题与题面重复"
+   ],
+   "evidence": {
+    "essence": "考「大量元素」，本质就抓这条链：按含量以鲜重万分之一为界划档并锁定 C、H、O、N、P、S、K、Ca、Mg 九种 → 不能按作用大小或是否金属判断。",
+    "steps": [
+     "按含量以鲜重万分之一为界划档并锁定 C、H、O、N、P、S、K、Ca、Mg 九种",
+     "不能按作用大小或是否金属判断"
+    ],
+    "traps": [
+     "把 Fe",
+     "Zn 当大量元素（作用重要但含量极少）",
+     "把 Ca 与 B 的地位对调",
+     "把含量最多的元素 C 与含量最多的化合物水混为一谈"
+    ],
+    "mothers": [
+     "以选择题选项表述为载体，典型问法是给出 C、Fe、Zn、Mg、Ca、B 等元素列表要求划分大量元素与微量元素，也以填空要求写出细胞中含量最多的四种元素出现"
+    ],
+    "angles": [
+     "以选择题选项表述为载体，典型问法是给出 C、Fe、Zn、Mg、Ca、B 等元素列表要求划分大量元素与微量元素，也以填空要求写出细胞中含量最多的四种元素出现",
+     "题型为选择题第 1—2 题与填空题第一空"
+    ],
+    "examples": [
+     "以选择题选项表述为载体",
+     "B 等元素列表要求划分大量元素与微量元素"
+    ]
+   }
+  },
+  {
+   "rank": 16,
+   "id": "P206-EXAM-0679",
+   "cardId": "WL-GN-298",
+   "subject": "物理",
+   "name": "核子",
+   "essenceLen": 56,
+   "stepCount": 2,
+   "pathSource": "steps",
+   "weakness": "题面/母题/示例引号不配（「…」 «核力作用于相邻核子」），源句型为「以「A」「B」 «C」为载体」；母题非问句且=题面。",
+   "suggestion": "回 P-402/P-206 修引号（«» 改为「」）；母题改为真问句。",
+   "autoFlags": [
+    "templateMechanical",
+    "mothersNotQuestion",
+    "motherEqAngle",
+    "motherEqExample",
+    "nameVerbatim",
+    "essenceEqualsJoinOnly"
+   ],
+   "autoReasons": [
+    "母题非问句",
+    "母题与题面重复",
+    "母题与示例重复"
+   ],
+   "evidence": {
+    "essence": "考「核子」，本质就抓这条链：把质子与中子统称核子（质量数即核子数） → 由核子结合时质量亏损求结合能与比结合能。",
+    "steps": [
+     "把质子与中子统称核子（质量数即核子数）",
+     "由核子结合时质量亏损求结合能与比结合能"
+    ],
+    "traps": [
+     "把核子当电子",
+     "把核子数与质量数混为不同",
+     "认为核子间核力与电荷无关之外无差别（对称性要求质子中子数相近）"
+    ],
+    "mothers": [
+     "以「核子数与质量数的关系」「核子结合成核时释放能量（结合能）」 «核力作用于相邻核子」为载体"
+    ],
+    "angles": [
+     "以「核子数与质量数的关系」「核子结合成核时释放能量（结合能）」 «核力作用于相邻核子」为载体",
+     "题型为选择题第 2–4 题与计算题"
+    ],
+    "examples": [
+     "以「核子数与质量数的关系」「核子结合成核时释放能量（结合能）」 «核力作用于相邻核子」为载体"
+    ]
+   }
+  },
+  {
+   "rank": 17,
+   "id": "P206-EXAM-0804",
+   "cardId": "YY-B07-04",
+   "subject": "英语",
+   "name": "心理描写",
+   "essenceLen": 111,
+   "stepCount": 3,
+   "pathSource": "steps",
+   "weakness": "步骤 3「与动作交替」5 字残句；缺示例；母题=题面（「读后续写人物在冲突与解决处…」是场景说明）。",
+   "suggestion": "步骤 3 补全「心理描写与动作描写交替出现，每段心理不超过两三句」；母题改为「读后续写转折段怎么把情绪写出来」。",
+   "autoFlags": [
+    "templateMechanical",
+    "stepTooShort",
+    "examplesMissing",
+    "mothersNotQuestion",
+    "motherEqAngle",
+    "nameVerbatim",
+    "essenceEqualsJoinOnly"
+   ],
+   "autoReasons": [
+    "步骤过短<6字 x1",
+    "缺示例",
+    "母题非问句",
+    "母题与题面重复",
+    "缺示例且母题仅1条"
+   ],
+   "evidence": {
+    "essence": "考「心理描写」，本质就抓这条链：定该段的情绪词（relief／panic／gratitude） → 用内心独白、身体反应（heart racing、tears welling up）与比喻三种方式各写一句 → 与动作交替。",
+    "steps": [
+     "定该段的情绪词（relief／panic／gratitude）",
+     "用内心独白、身体反应（heart racing、tears welling up）与比喻三种方式各写一句",
+     "与动作交替"
+    ],
+    "traps": [
+     "全篇只写 happy／sad 抽象词",
+     "情绪与情节不匹配",
+     "心理描写全堆在结尾",
+     "用中文式比喻"
+    ],
+    "mothers": [
+     "读后续写人物在冲突与解决处必须有情绪变化，题干为写作第二节的转折段与结尾段"
+    ],
+    "angles": [
+     "读后续写人物在冲突与解决处必须有情绪变化，题干为写作第二节的转折段与结尾段",
+     "题型为读后续写"
+    ],
+    "examples": []
+   }
+  },
+  {
+   "rank": 18,
+   "id": "P206-EXAM-0790",
+   "cardId": "YY-B05-07",
+   "subject": "英语",
+   "name": "名词单复数与不可数名词",
+   "essenceLen": 91,
+   "stepCount": 3,
+   "pathSource": "steps",
+   "weakness": "步骤 2「判断可数性」6 字；缺示例；母题=题面（「语法填空有提示词的空给出名词…」）。",
+   "suggestion": "母题改为「语法填空第 56—65 空给名词提示词时，怎么决定加不加 -s」。",
+   "autoFlags": [
+    "templateMechanical",
+    "stepTooShort",
+    "examplesMissing",
+    "mothersNotQuestion",
+    "motherEqAngle",
+    "essenceEqualsJoinOnly"
+   ],
+   "autoReasons": [
+    "步骤过短<6字 x1",
+    "缺示例",
+    "母题非问句",
+    "母题与题面重复",
+    "缺示例且母题仅1条"
+   ],
+   "evidence": {
+    "essence": "考「名词单复数与不可数名词」，本质就抓这条链：看空前的限定词（a／an／the／many／much／a number of）与谓语单复数 → 判断可数性 → 按规则变复数或保持原形。",
+    "steps": [
+     "看空前的限定词（a／an／the／many／much／a number of）与谓语单复数",
+     "判断可数性",
+     "按规则变复数或保持原形"
+    ],
+    "traps": [
+     "可数名词单数裸用",
+     "不可数名词加 -s（advice／information）",
+     "不规则复数（child→children）拼错",
+     "名词作定语时不加 -s"
+    ],
+    "mothers": [
+     "语法填空有提示词的空给出名词，题干为第 56—65 空、常与冠词、数词或修饰语同现"
+    ],
+    "angles": [
+     "语法填空有提示词的空给出名词，题干为第 56—65 空、常与冠词、数词或修饰语同现",
+     "题型为语法填空"
+    ],
+    "examples": []
+   }
+  },
+  {
+   "rank": 19,
+   "id": "P206-EXAM-0354",
+   "cardId": "WL-GN-012",
+   "subject": "物理",
+   "name": "胡克定律",
+   "essenceLen": 74,
+   "stepCount": 2,
+   "pathSource": "steps",
+   "weakness": "示例被顿号切开并丢了中间项（原卡「以 F–x 图像…、弹簧串联与并联、弹簧测力计读数、加速度计情境为载体」，示例只留 2 段）；母题非问句且=题面。",
+   "suggestion": "示例按原卡一整条回填；母题改为真问句。",
+   "autoFlags": [
+    "templateMechanical",
+    "mothersNotQuestion",
+    "motherEqAngle",
+    "nameOverlapLow",
+    "essenceEqualsJoinOnly"
+   ],
+   "autoReasons": [
+    "母题非问句",
+    "母题与题面重复",
+    "知识点名在正文几乎不出现(重合0.25)"
+   ],
+   "evidence": {
+    "essence": "考「胡克定律」，本质就抓这条链：确认处于弹性限度内、把 x 取成伸长量（现长减原长）而非弹簧总长 → 由 F=kx 求弹力或由图像斜率反求劲度系数。",
+    "steps": [
+     "确认处于弹性限度内、把 x 取成伸长量（现长减原长）而非弹簧总长",
+     "由 F=kx 求弹力或由图像斜率反求劲度系数"
+    ],
+    "traps": [
+     "把 x 当作弹簧长度",
+     "把 k 与弹簧长度挂钩（k 由材料、匝数、线径决定）",
+     "图像斜率与截距读反",
+     "认为两弹簧串接后 k 变大（实际变小）"
+    ],
+    "mothers": [
+     "以 F–x 图像（过原点直线）、弹簧串联与并联、弹簧测力计读数、加速度计情境为载体"
+    ],
+    "angles": [
+     "以 F–x 图像（过原点直线）、弹簧串联与并联、弹簧测力计读数、加速度计情境为载体",
+     "题型为选择题第 3–5 题、实验题「探究弹簧弹力与形变量的关系」主干、解答题动力学中的弹力求解"
+    ],
+    "examples": [
+     "以 F–x 图像（过原点直线）",
+     "加速度计情境为载体",
+     "实验题「探究弹簧弹力与形变量的关系」主干"
+    ]
+   }
+  },
+  {
+   "rank": 20,
+   "id": "P206-EXAM-0003",
+   "cardId": "HX-GN-003",
+   "subject": "化学",
+   "name": "电解质",
+   "essenceLen": 64,
+   "stepCount": 3,
+   "pathSource": "steps",
+   "weakness": "易错被顿号切成「把盐酸」「氨水等混合物当电解质」「把Cl₂」「SO₂」「CO₂等自身不电离的物质当电解质」；原卡是 2 条（「把盐酸、氨水等混合物当电解质」「把Cl₂、SO₂、CO₂等自身不电离的物质当电解质」）；母题非问句。",
+   "suggestion": "还原为 2 条完整易错；母题保留原真题式。",
+   "autoFlags": [
+    "templateMechanical",
+    "mothersNotQuestion",
+    "nameVerbatim",
+    "essenceEqualsJoinOnly"
+   ],
+   "autoReasons": [
+    "母题非问句"
+   ],
+   "evidence": {
+    "essence": "考「电解质」，本质就抓这条链：看该物质是否为化合物 → 判它自身在水溶液或熔融状态下能否电离 → 两个条件同时满足才归入电解质。",
+    "steps": [
+     "看该物质是否为化合物",
+     "判它自身在水溶液或熔融状态下能否电离",
+     "两个条件同时满足才归入电解质"
+    ],
+    "traps": [
+     "把盐酸",
+     "氨水等混合物当电解质",
+     "把Cl₂",
+     "SO₂",
+     "CO₂等自身不电离的物质当电解质",
+     "认为电解质在任何状态下都导电"
+    ],
+    "mothers": [
+     "下列物质属于（或不属于）电解质"
+    ],
+    "angles": [
+     "以「下列物质属于（或不属于）电解质」的选项表述、导电性实验的装置图（干燥NaCl固体、熔融KNO₃、盐酸、蔗糖溶液对比灯泡亮度）以及电离方程式书写为载体",
+     "题型为选择题第1–3题，实验题中要求解释「固态不导电而熔融导电」的原因"
+    ],
+    "examples": [
+     "以「下列物质属于（或不属于）电解质」的选项表述",
+     "导电性实验的装置图（干燥NaCl固体、熔融KNO₃、盐酸、蔗糖溶液对比灯泡亮度）以及电离方程式书写为载体",
+     "实验题中要求解释「固态不导电而熔融导电」的原因"
+    ]
+   }
+  }
+ ]
+}

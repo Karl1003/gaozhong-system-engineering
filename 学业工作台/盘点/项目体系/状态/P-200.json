@@ -3,8 +3,8 @@
   "projectId": "P-200",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "P-200 解行相应-大项目 第三十次接力（P-206 E04 v0.2 适配验收）",
-  "nextAction": "P-206 E04 原型切 v0.2 适配复核 PASS（check-e04-v0.2 758/758，100/100 条，超120=0，空字段 27 走缺失态，逐字 1162 项 0 坏），已登记 调度/P-206.md；已续派 o_000SU71WiUp 做 825 全量内存渲染预演（进行中）；P-204 第六棒（v0.4+G6）待回；P-206 落点/开窗待总装裁定；P-209 待 P-300 接单；relay-dispatch 因并行线 状态/P-318.json 未登记暂报 projectId 非法（非本窗）",
+  "updatedBy": "P-200 解行相应-大项目 第三十一次接力（P-206 正式首棒落盘 + 825 总览）",
+  "nextAction": "P-206 正式首棒已落盘待验收：content/knowledge/exam-structured/ 9 文件 825 条（旁挂可回滚），check-exam-structured 60/60 PASS（重建逐字一致、44 源哈希未变、E04 渲染 825/825、超120=0、缺失占位 218），回执/P-206/e04/demo-825.html 全量交互总览经 Edge 无头实测通过；下步：P-206 验收/落点确认、应用接 E04（P-300/主线）、P-204 第六棒（v0.4+G6）待回、P-209 待接单；relay-dispatch 仍因并行线 状态/P-318.json 未登记报 projectId 非法（非本窗）",
   "blockedBy": [],
   "focus": [
     "P-205",
@@ -14,7 +14,7 @@
     "P-208",
     "P-210"
   ],
-  "lastReceipt": "回执/P-200/20261229-第三十次接力-P206E04v02适配验收.md",
+  "lastReceipt": "回执/P-200/20261229-第三十一次接力-P206正式首棒落盘与825总览.md",
   "workItems": [
     {
       "id": "P-200-E01",

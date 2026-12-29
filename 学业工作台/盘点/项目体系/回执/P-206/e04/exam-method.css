@@ -1,0 +1,343 @@
+/* exam-method.css · P-206 E04 考法六字段分块渲染样式（独立样式，草案）
+ * 令牌来源：应用/styles/bases.css（共享令牌 :where([data-base]) 第 16–27 行；ledger 昼 第 103–105 行：
+ *   --bg:#f5f2e9 --panel:#fffdf7 --tx:#22303a --tx2:#5b6a72 --tx3:#657075 --line:#cfc9ba --acc:#2f5d62 --on:#ffffff）
+ * 读不到宿主令牌时用内置回退值（仅作 fallback，不另立全局主题；不定义 --r/--bw/--font-body）。
+ * 字号依据：应用/docs/信息显示与排版规范.md 三（正文 15px/1.72–1.8；次级 13–13.5px/1.65；最小 12px；卡片标题 15–16px；卡片内边距 16–18px）。
+ * 同心圆角（硬规则：内圆角 = 外圆角 − 边距，边距含 border + padding）：
+ *   外层 .em-card：外圆角 --em-r-outer 28px，边框 1px + 内边距 17px = 边距 18px → 内层 .em-block 圆角 28 − 18 = 10px；
+ *   内层 .em-item：距 .em-block 外缘 = 边框 1px + 内边距 12px = 13px → 10 − 13 < 0 → 按公式取 0（不目测凑数）；
+ *   若宿主基底 --r 为 2px/0px（冷光/苏维埃波），把 --em-r-outer 设为 var(--r) 即整链归 0，公式仍成立。
+ */
+.em-scope {
+  --em-bg: var(--bg, #f5f2e9);
+  --em-panel: var(--panel, #fffdf7);
+  --em-mut: var(--mut, #e7e1cf);
+  --em-tx: var(--tx, #22303a);
+  --em-tx2: var(--tx2, #5b6a72);
+  --em-tx3: var(--tx3, #657075);
+  --em-line: var(--line, #cfc9ba);
+  --em-acc: var(--acc, #2f5d62);
+  --em-on: var(--on, #ffffff);
+  --em-fd: var(--fd, var(--f-sans, "Microsoft YaHei", "PingFang SC", sans-serif));
+  --em-fs-body: 15px;
+  --em-lh-body: 1.72;
+  --em-r-outer: 28px;
+  --em-bw: var(--bw, 1px);
+  --em-card-pad: 17px;
+  --em-block-bw: 1px;
+  --em-block-pad: 12px;
+  --em-r-inner: max(0px, calc(var(--em-r-outer) - var(--em-bw) - var(--em-card-pad)));
+  --em-r-item: max(0px, calc(var(--em-r-inner) - var(--em-block-bw) - var(--em-block-pad)));
+  color: var(--em-tx);
+  font-family: var(--em-fd);
+  font-size: var(--em-fs-body);
+  line-height: var(--em-lh-body);
+  box-sizing: border-box;
+}
+.em-scope *,
+.em-scope *::before,
+.em-scope *::after { box-sizing: border-box; }
+
+/* ---------- 卡外框（外圆角 28px） ---------- */
+.em-card {
+  max-width: 960px;
+  margin: 0 0 var(--sp4, 18px);
+  padding: var(--em-card-pad);
+  background: var(--em-panel);
+  color: var(--em-tx);
+  border: var(--em-bw) solid var(--em-line);
+  border-radius: var(--em-r-outer);
+  box-shadow: var(--shadow, none);
+  overflow-wrap: anywhere;
+}
+.em-card--demo { margin-inline: auto; }
+
+/* ---------- 卡头 ---------- */
+.em-head {
+  padding: var(--sp2, 8px) var(--sp3, 12px) var(--sp3, 12px);
+  border-bottom: 1px solid var(--em-line);
+}
+.em-head-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp2, 8px);
+  margin-bottom: var(--sp2, 8px);
+}
+.em-badge,
+.em-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.em-badge { border: 1px solid var(--em-line); color: var(--em-tx2); background: var(--em-bg); }
+.em-badge--subject { font-weight: 700; color: var(--em-tx); }
+.em-pill--pending { border: 1px solid var(--em-acc); color: var(--em-acc); background: transparent; font-weight: 700; }
+.em-pill--ok { border: 1px solid var(--em-line); color: var(--em-tx2); background: transparent; }
+.em-title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--em-tx);
+}
+.em-sub {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--em-tx3);
+}
+.em-sub code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 12px; color: var(--em-tx2); }
+
+/* ---------- 六字段网格 ---------- */
+.em-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp3, 12px);
+  padding-top: var(--sp3, 12px);
+}
+@media (min-width: 860px) {
+  .em-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .em-block[data-field="steps"],
+  .em-block[data-field="template"] { grid-column: span 1; }
+}
+
+/* ---------- 字段块（内圆角 10px） ---------- */
+.em-block {
+  min-width: 0;
+  padding: var(--em-block-pad);
+  background: var(--em-bg);
+  border: var(--em-block-bw) solid var(--em-line);
+  border-radius: var(--em-r-inner);
+}
+.em-block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp2, 8px);
+  margin-bottom: var(--sp2, 8px);
+}
+.em-label {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  font-weight: 700;
+  color: var(--em-tx);
+  letter-spacing: .02em;
+}
+.em-label::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 13px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  background: var(--em-acc);
+}
+.em-count {
+  flex: none;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--em-tx3);
+}
+
+/* ---------- 条目（内圆角按公式取 0） ---------- */
+.em-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.em-item {
+  position: relative;
+  margin: 0;
+  padding: 7px 10px 7px 12px;
+  background: var(--em-panel);
+  border: 1px solid var(--em-line);
+  border-left: 3px solid var(--em-acc);
+  border-radius: var(--em-r-item);
+  font-size: var(--em-fs-body);
+  line-height: var(--em-lh-body);
+  color: var(--em-tx);
+}
+.em-item-text { display: inline; }
+.em-list--steps { counter-reset: em-step; }
+.em-list--steps .em-item--step { padding-left: 38px; border-left-color: var(--em-acc); }
+.em-list--steps .em-item--step::before {
+  counter-increment: em-step;
+  content: counter(em-step);
+  position: absolute;
+  left: 8px;
+  top: 7px;
+  width: 22px;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--em-on);
+  background: var(--em-acc);
+  border-radius: 999px;
+}
+.em-list--pitfalls .em-item--pitfall { border-left-color: var(--em-acc); }
+.em-list--mother .em-item--mother {
+  background: var(--em-panel);
+  border-left: 3px double var(--em-acc);
+  font-style: normal;
+}
+.em-list--angles .em-item--angle { border-left-width: 3px; }
+
+/* ---------- 模板：步骤流（箭头由 CSS 生成，不改数据） ---------- */
+.em-flow {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 6px;
+}
+.em-flow-step {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: 100%;
+  margin: 0 16px 0 0;
+  padding: 6px 9px;
+  background: var(--em-panel);
+  border: 1px solid var(--em-line);
+  border-radius: var(--em-r-item);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--em-tx);
+}
+.em-flow-step:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  color: var(--em-tx3);
+}
+.em-flow-idx {
+  flex: none;
+  display: inline-block;
+  min-width: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--em-acc);
+}
+.em-flow-text { display: inline; }
+
+/* ---------- 空字段占位（*MissingReason，不显示空白） ---------- */
+.em-missing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px dashed var(--em-line);
+  border-radius: var(--em-r-item);
+  background: var(--em-mut);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--em-tx2);
+}
+.em-missing-tag {
+  flex: none;
+  padding: 1px 8px;
+  border: 1px solid var(--em-line);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--em-tx2);
+  background: var(--em-panel);
+}
+.em-missing-reason { display: inline; }
+
+/* ---------- 卡脚：来源只读折叠（不是六字段正文） ---------- */
+.em-foot {
+  margin-top: var(--sp3, 12px);
+  padding-top: var(--sp2, 8px);
+  border-top: 1px solid var(--em-line);
+}
+.em-source summary {
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--em-tx2);
+  padding: 4px 0;
+}
+.em-source summary:focus-visible { outline: 2px solid var(--em-acc); outline-offset: 2px; }
+.em-source-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 8px 0 0;
+}
+@media (min-width: 720px) {
+  .em-source-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.em-source-row { display: flex; gap: 6px; min-width: 0; font-size: 12px; line-height: 1.6; }
+.em-source-row dt { flex: none; color: var(--em-tx3); }
+.em-source-row dd { margin: 0; color: var(--em-tx2); overflow-wrap: anywhere; }
+.em-source-note { margin: 8px 0 0; font-size: 12px; line-height: 1.6; color: var(--em-tx3); }
+
+/* ---------- demo.html 页面外壳（仅静态预览用，可删） ---------- */
+.em-demo {
+  margin: 0;
+  background: var(--em-bg);
+  color: var(--em-tx);
+  font-family: var(--em-fd);
+  font-size: var(--em-fs-body);
+  line-height: var(--em-lh-body);
+  padding: 20px 12px 48px;
+}
+.em-demo-shell { max-width: 960px; margin: 0 auto; }
+.em-demo-head { margin: 0 auto 16px; max-width: 960px; }
+.em-demo-head h1 { margin: 0 0 6px; font-size: 20px; line-height: 1.4; color: var(--em-tx); }
+.em-demo-head p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--em-tx2); }
+.em-demo-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.em-demo-nav a {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--em-line);
+  border-radius: 999px;
+  background: var(--em-panel);
+  color: var(--em-tx2);
+  font-size: 12px;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.em-demo-nav a:hover { border-color: var(--em-acc); color: var(--em-acc); }
+.em-demo-nav a:focus-visible { outline: 2px solid var(--em-acc); outline-offset: 2px; }
+.em-demo-note {
+  max-width: 960px;
+  margin: 0 auto 18px;
+  padding: 10px 12px;
+  border: 1px solid var(--em-line);
+  border-radius: var(--em-r-inner);
+  background: var(--em-panel);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--em-tx2);
+}
+@media (max-width: 480px) {
+  .em-demo { padding: 12px 8px 32px; }
+  .em-card { padding: var(--em-card-pad); }
+  .em-head { padding: 6px 6px 10px; }
+  .em-block { --em-block-pad: 10px; padding: var(--em-block-pad); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .em-scope * { scroll-behavior: auto; }
+}

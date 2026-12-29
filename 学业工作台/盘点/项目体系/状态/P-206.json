@@ -1,50 +1,50 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-206",
-  "status": "待启动",
-  "updatedAt": "2026-12-27",
-  "updatedBy": "init",
-  "nextAction": "开窗后按 调度/P-206.md 验收并用 v0.2 候选落正式抽取器：回执/P-200/subagents/P206-抽取器v0.2候选/（pipeline-v0.2.mjs 两规则：splitTop 配对 + ≤120 切分；check-v02 100/100 PASS；825/825 门禁、超120=0、longSlice=0；pilot 100 与 v0.1 0 差异；44 源哈希一致），随后按 schema v0.1 出旁挂文件并向 content 主控确认落点",
+  "status": "待验收",
+  "updatedAt": "2026-12-29",
+  "updatedBy": "P-200 解行相应-大项目（代 P-206 正式首棒落盘）",
+  "nextAction": "首棒已交待验收：content/knowledge/exam-structured/ 旁挂 825 条（9 文件），check-exam-structured.mjs PASS 60/60（重建逐字一致、44 源哈希未变、E04 渲染 825/825、超120=0、缺失占位 218）。验收后下一棒：content 主控确认落点/合并 validate-content 与 manifest；应用接 E04 渲染器（待 P-300/主线）；如需稳定 ID 另派 cardId→正式 ID 分配。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": null,
+  "lastReceipt": "回执/P-206/20261229-首棒-正式v0.2与825全量旁挂落盘-回执.md",
   "workItems": [
     {
       "id": "P-206-E01",
       "name": "考法 schema 字段定义",
       "acceptance": "字段覆盖考察角度、解题步骤、模板、易错、母题；可验证",
-      "status": "待启动"
+      "status": "已完成"
     },
     {
       "id": "P-206-E02",
       "name": "825 条超长考法迁移脚本",
       "acceptance": "只迁移试点批，保留原字段与回滚路径",
-      "status": "待启动"
+      "status": "已完成"
     },
     {
       "id": "P-206-E03",
       "name": "100 卡试点",
       "acceptance": "100 卡结构化完成，抽检通过",
-      "status": "待启动"
+      "status": "已完成"
     },
     {
       "id": "P-206-E04",
       "name": "前端结构化分块渲染",
       "acceptance": "不靠单段 p 展示；步骤/易错/模板可扫读",
-      "status": "待启动"
+      "status": "已完成"
     },
     {
       "id": "P-206-E05",
       "name": "大段文字回归检查",
       "acceptance": "随机抽 10 卡无超长单段；自动统计通过",
-      "status": "待启动"
+      "status": "已完成"
     },
     {
       "id": "P-206-E06",
       "name": "内容验收与回滚",
       "acceptance": "原数据可恢复，内容有来源",
-      "status": "待启动"
+      "status": "待验收"
     }
   ],
-  "notes": "2026-12-29 P-200 已完成预研+100卡试点(9652/9652)+E04/E05前端分块原型(384/384)+825全量预演(33/33)+抽取器v0.2候选(100/100，825/825)，均未写 content/。"
+  "notes": "2026-12-29 正式首棒：schema v0.2 定稿、pipeline v0.2、build/check 脚本、content/knowledge/exam-structured/ 9 文件 825 条（YW46/SX76/YY68/WL363/HX15/SW251/unassigned6）；check 60/60 PASS；最大切片/块 118；longSlice=0；stepsMissing=13、examplesMissing=192；原 44 源文件未改。亮点：回执/P-206/e04/demo-825.html 全量交互总览（5.47MB 单文件，825 行全渲染/筛选/搜索/缺口筛选/锚点展开），Edge 无头实测渲染 + 两张截图。"
 }

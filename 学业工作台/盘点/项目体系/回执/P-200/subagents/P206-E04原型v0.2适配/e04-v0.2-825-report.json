@@ -1,0 +1,137 @@
+{
+  "schema": "p200/p206-e04-v0.2-825-report/v1",
+  "date": "2026-12-29",
+  "mode": "read-only in-memory 825 full population render rehearsal",
+  "inputs": {
+    "workspace": "E:\\高中系统工程\\学业工作台",
+    "rendererPath": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\P206-E04前端分块原型\\render-exam-method.js",
+    "rendererSha256": "7b0f3856b680909ae36f033e09bf4041042e8bf851c97c9520953b7079410e16",
+    "pipelinePath": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\P206-抽取器v0.2候选\\pipeline-v0.2.mjs",
+    "pipelineSha256": "540755bacbafd561ee600ccfdf4b4dc18bc38bf0bb531936af8b87e322e360c3",
+    "builderPath": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\P206正式第一棒候选包\\build-formal-candidate.mjs",
+    "builderSha256": "3f04b787bcba8f2fee1e82cfa1f1427f535b1003b405e551e87d6dea67b8a807",
+    "pilotBaselinePath": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\P206正式第一棒候选包\\pilot-100.v0.2.draft.json",
+    "pilotBaselineSha256": "cfacea8bb86608c76ff444fff485e07c0100a8da41c5afb0651a918bf78839f3",
+    "rendererSchema": "shouzhong/p206/exam-method/v0.1",
+    "pipelineExtractorVersion": "v0.2-candidate",
+    "threshold": 120
+  },
+  "records": {
+    "population": 825,
+    "built": 825,
+    "recordSchema": "shouzhong/p206/exam-method/v0.1",
+    "buildErrors": 0
+  },
+  "stats": {
+    "records": 825,
+    "renderSuccess": 825,
+    "renderErrors": 0,
+    "recordPass": 825,
+    "recordFail": 0,
+    "stepsMissing": 13,
+    "templateNull": 13,
+    "examplesMissing": 192,
+    "pitfallsMissing": 0,
+    "motherMissing": 0,
+    "anglesMissing": 0,
+    "stepsSingle": 98,
+    "noKeyStepPhrase": 13,
+    "noCommonPitfallPhrase": 30,
+    "noQuote": 335,
+    "longSliceCount": 0,
+    "templateAnomalies": 0,
+    "validateFieldsFails": 0,
+    "originalMismatch": 0,
+    "evidenceBad": 0,
+    "sliceRenderMissing": 0,
+    "missingPlaceholderErrors": 0
+  },
+  "missing": {
+    "placeholdersRendered": 218,
+    "byField": {
+      "angles": 0,
+      "steps": 13,
+      "template": 13,
+      "pitfalls": 0,
+      "motherQuestions": 0,
+      "examples": 192
+    },
+    "reasonPlaceholdersValid": 218,
+    "templateStepsMissingFallback": 13
+  },
+  "slices": {
+    "byField": {
+      "angles": 1666,
+      "steps": 1802,
+      "pitfalls": 2640,
+      "motherQuestions": 884,
+      "examples": 942
+    },
+    "total": 7934,
+    "maxSlice": {
+      "length": 118,
+      "id": "P206-EXAM-0759",
+      "cardId": "YY-B01-08",
+      "field": "angles"
+    },
+    "overThreshold": 0,
+    "templatePartsTotal": 1802,
+    "maxTemplatePart": {
+      "length": 89,
+      "id": "P206-EXAM-0814",
+      "cardId": "YY-B08-05",
+      "index": 0
+    },
+    "templatePartsOverThreshold": 0
+  },
+  "render": {
+    "fieldSectionsByField": {
+      "angles": 825,
+      "steps": 825,
+      "template": 825,
+      "pitfalls": 825,
+      "motherQuestions": 825,
+      "examples": 825
+    },
+    "fieldSectionsTotal": 4950,
+    "textBlocksTotal": 40343,
+    "textBlocksByField": {
+      "angles": 3316,
+      "steps": 3465,
+      "template": 5267,
+      "pitfalls": 4290,
+      "motherQuestions": 2534,
+      "examples": 2784
+    },
+    "maxTextBlock": {
+      "length": 118,
+      "id": "P206-EXAM-0759",
+      "fields": [
+        "angles",
+        "motherQuestions"
+      ],
+      "preview": "听力原文里 sit down／good job／black cat 类失爆与 would you／this year 类"
+    },
+    "overThresholdTextBlocks": 0,
+    "recordsOverThreshold": 0,
+    "htmlBytesTotal": 3815259
+  },
+  "sourceHashes": {
+    "count": 44,
+    "countAfter": 44,
+    "unchanged": true,
+    "sameCount": 44,
+    "matchedPilotBefore": 44,
+    "matchedPilotAfter": 44,
+    "aggregateBefore": "9033cbdfb4956573c0ebd52734a6fedda941a58986fe9276fb9d0fe6da9fb790",
+    "aggregateAfter": "9033cbdfb4956573c0ebd52734a6fedda941a58986fe9276fb9d0fe6da9fb790"
+  },
+  "checks": {
+    "pass": 9105,
+    "fail": 0,
+    "total": 9105,
+    "exitCode": 0,
+    "failures": []
+  },
+  "renderErrors": []
+}

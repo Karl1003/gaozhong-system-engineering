@@ -46,5 +46,5 @@
       "status": "待启动"
     }
   ],
-  "notes": "子智能体：角色模拟。仅接口稿，未改应用。 已补应用补丁草案（回执/P-201/patch-draft-三处账本同源.md），待主线合入。 2026-12-29 P-200 更新 v0.2：回应 P-204 第四棒待确认 1（source 增 phasePack，R4 口径含新单元起步 R4_NEW_UNIT）。"
+  "notes": "子智能体：角色模拟。仅接口稿，未改应用。 已补应用补丁草案（回执/P-201/patch-draft-三处账本同源.md），待主线合入。 2026-12-29 P-200 更新 v0.2：回应 P-204 第四棒待确认 1（source 增 phasePack，R4 口径含新单元起步 R4_NEW_UNIT）。 2026-12-29 P-204 第五棒前置联调发现待确认：H1 单 slice 等待期输出 items=[]/deferred=[]/NO_NEXT_UNIT_SINGLE_SLICE，v0.2 未定义空计划形态，待 P-201 下一版确认。"
 }

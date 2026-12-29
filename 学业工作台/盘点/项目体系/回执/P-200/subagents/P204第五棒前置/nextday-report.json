@@ -1,0 +1,459 @@
+{
+  "schema": "shouzhong/p204-nextday-readiness/v1",
+  "generatedAt": "2026-12-29T07:24:30.389Z",
+  "readOnly": true,
+  "root": "D:\\Data\\ShouzhongZhitong",
+  "rootExists": true,
+  "scanScope": {
+    "allFiles": "递归 stat 全部文件，按本地时区 mtime 归日",
+    "evidenceContentDirs": [
+      "Local Storage",
+      "IndexedDB",
+      "Session Storage",
+      "WebStorage",
+      "logs"
+    ],
+    "excludedFromEvidence": [
+      "Cache",
+      "Code Cache",
+      "GPUCache",
+      "GPUPersistentCache",
+      "GrShaderCache",
+      "ShaderCache",
+      "DawnGraphiteCache",
+      "DawnWebGPUCache",
+      "Service Worker",
+      "Extension State",
+      "Network",
+      "Dictionaries",
+      "tts-cache",
+      "Shared Dictionary",
+      "blob_storage"
+    ],
+    "evidenceTokens": [
+      "quiz_attempt",
+      "objective_attempt",
+      "relearn",
+      "attempt",
+      "duequeue",
+      "selfcount",
+      "错题回炉"
+    ],
+    "note": "12-29 应用启动产生的 Cache/Code Cache/GPUCache/ShaderCache/logs 等只计入写入文件数，不计为学习证据；学习证据只从 Local Storage/IndexedDB/Session Storage/WebStorage/logs 内容读取。"
+  },
+  "latestWrite": {
+    "date": "2026-12-29",
+    "mtime": "2026-12-29T15:19:34.390+08:00",
+    "file": "D:\\Data\\ShouzhongZhitong\\GrShaderCache\\data_1",
+    "rel": "GrShaderCache/data_1",
+    "size": 270336
+  },
+  "writesByDate": {
+    "2026-12-23": 100,
+    "2026-12-24": 60,
+    "2026-12-25": 30,
+    "2026-12-27": 175,
+    "2026-12-29": 422
+  },
+  "counts": {
+    "totalFiles": 787,
+    "on20261227": 175,
+    "on20261228": 0,
+    "on20261229": 422
+  },
+  "topLevelOn1229": [
+    {
+      "top": "Code Cache",
+      "count": 184,
+      "isStartupCacheOrLog": true
+    },
+    {
+      "top": "Cache",
+      "count": 163,
+      "isStartupCacheOrLog": true
+    },
+    {
+      "top": "GrShaderCache",
+      "count": 36,
+      "isStartupCacheOrLog": true
+    },
+    {
+      "top": "Local Storage",
+      "count": 7,
+      "isStartupCacheOrLog": false
+    },
+    {
+      "top": "Service Worker",
+      "count": 7,
+      "isStartupCacheOrLog": true
+    },
+    {
+      "top": "Session Storage",
+      "count": 5,
+      "isStartupCacheOrLog": false
+    },
+    {
+      "top": "Extension State",
+      "count": 5,
+      "isStartupCacheOrLog": true
+    },
+    {
+      "top": "IndexedDB",
+      "count": 4,
+      "isStartupCacheOrLog": false
+    },
+    {
+      "top": "(root)",
+      "count": 3,
+      "isStartupCacheOrLog": true
+    },
+    {
+      "top": "GPUCache",
+      "count": 2,
+      "isStartupCacheOrLog": true
+    },
+    {
+      "top": "WebStorage",
+      "count": 2,
+      "isStartupCacheOrLog": false
+    },
+    {
+      "top": "DawnGraphiteCache",
+      "count": 1,
+      "isStartupCacheOrLog": true
+    },
+    {
+      "top": "DawnWebGPUCache",
+      "count": 1,
+      "isStartupCacheOrLog": true
+    },
+    {
+      "top": "ShaderCache",
+      "count": 1,
+      "isStartupCacheOrLog": true
+    },
+    {
+      "top": "logs",
+      "count": 1,
+      "isStartupCacheOrLog": true
+    }
+  ],
+  "startupCacheOn1229": {
+    "files": 404,
+    "note": "12-29 写入的 Cache/Code Cache/GPUCache/ShaderCache/Service Worker/Extension State/logs/根状态文件属于应用启动缓存或运行时状态，不计为 12-28 学习证据；Local Storage 等存储文件也需内容含 attempt/relearn 才计学习证据。"
+  },
+  "storageScan": {
+    "scannedFiles": [
+      "Local Storage/leveldb/000088.log",
+      "window-state.json",
+      "Session Storage/000060.log",
+      "WebStorage/QuotaManager",
+      "WebStorage/QuotaManager-journal",
+      "IndexedDB/http_127.0.0.1_8772.indexeddb.leveldb/000010.log",
+      "IndexedDB/http_127.0.0.1_8772.indexeddb.leveldb/LOG",
+      "IndexedDB/http_127.0.0.1_8772.indexeddb.leveldb/CURRENT",
+      "IndexedDB/http_127.0.0.1_8772.indexeddb.leveldb/MANIFEST-000008",
+      "Session Storage/LOG",
+      "Session Storage/CURRENT",
+      "Session Storage/MANIFEST-000059",
+      "Local Storage/leveldb/LOG",
+      "Local Storage/leveldb/CURRENT",
+      "Local Storage/leveldb/MANIFEST-000086",
+      "Local Storage/leveldb/000087.ldb",
+      "logs/desktop.log",
+      "Session Storage/LOG.old",
+      "Local Storage/leveldb/LOG.old",
+      "Local Storage/leveldb/000085.ldb",
+      "IndexedDB/http_127.0.0.1_8772.indexeddb.leveldb/LOG.old",
+      "desktop-prefs.json",
+      "Session Storage/000005.ldb",
+      "legacy-migration.json",
+      "IndexedDB/http_127.0.0.1_8772.indexeddb.leveldb/LOCK",
+      "IndexedDB/http_127.0.0.1_8772.indexeddb.leveldb/000005.ldb",
+      "IndexedDB/http_127.0.0.1_8090.indexeddb.leveldb/LOG.old",
+      "IndexedDB/http_127.0.0.1_8090.indexeddb.leveldb/MANIFEST-000001",
+      "IndexedDB/http_127.0.0.1_8090.indexeddb.leveldb/LOG",
+      "IndexedDB/http_127.0.0.1_8090.indexeddb.leveldb/LOCK",
+      "IndexedDB/http_127.0.0.1_8090.indexeddb.leveldb/CURRENT",
+      "IndexedDB/http_127.0.0.1_8090.indexeddb.leveldb/000003.log",
+      "Local Storage/leveldb/000005.ldb"
+    ],
+    "files": [
+      {
+        "rel": "Local Storage/leveldb/000088.log",
+        "size": 24835,
+        "mtimeDate": "2026-12-29",
+        "dateHits": {
+          "2026-12-27": 3,
+          "2026-12-29": 8
+        },
+        "evidenceHits": {}
+      },
+      {
+        "rel": "window-state.json",
+        "size": 80,
+        "mtimeDate": "2026-12-29",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "Session Storage/000060.log",
+        "size": 19,
+        "mtimeDate": "2026-12-29",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "WebStorage/QuotaManager",
+        "size": 40960,
+        "mtimeDate": "2026-12-29",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "WebStorage/QuotaManager-journal",
+        "size": 0,
+        "mtimeDate": "2026-12-29",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "IndexedDB/http_127.0.0.1_8772.indexeddb.leveldb/000010.log",
+        "size": 19,
+        "mtimeDate": "2026-12-29",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "IndexedDB/http_127.0.0.1_8772.indexeddb.leveldb/LOG",
+        "size": 252,
+        "mtimeDate": "2026-12-29",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "IndexedDB/http_127.0.0.1_8772.indexeddb.leveldb/CURRENT",
+        "size": 16,
+        "mtimeDate": "2026-12-29",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "IndexedDB/http_127.0.0.1_8772.indexeddb.leveldb/MANIFEST-000008",
+        "size": 76,
+        "mtimeDate": "2026-12-29",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "Session Storage/LOG",
+        "size": 142,
+        "mtimeDate": "2026-12-29",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "Session Storage/CURRENT",
+        "size": 16,
+        "mtimeDate": "2026-12-29",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "Session Storage/MANIFEST-000059",
+        "size": 86,
+        "mtimeDate": "2026-12-29",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "Local Storage/leveldb/LOG",
+        "size": 260,
+        "mtimeDate": "2026-12-29",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "Local Storage/leveldb/CURRENT",
+        "size": 16,
+        "mtimeDate": "2026-12-29",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "Local Storage/leveldb/MANIFEST-000086",
+        "size": 353,
+        "mtimeDate": "2026-12-29",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "Local Storage/leveldb/000087.ldb",
+        "size": 2426,
+        "mtimeDate": "2026-12-29",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "logs/desktop.log",
+        "size": 472,
+        "mtimeDate": "2026-12-29",
+        "dateHits": {
+          "2026-12-27": 1,
+          "2026-12-29": 3
+        },
+        "evidenceHits": {}
+      },
+      {
+        "rel": "Session Storage/LOG.old",
+        "size": 142,
+        "mtimeDate": "2026-12-29",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "Local Storage/leveldb/LOG.old",
+        "size": 760,
+        "mtimeDate": "2026-12-29",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "Local Storage/leveldb/000085.ldb",
+        "size": 14673,
+        "mtimeDate": "2026-12-29",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "IndexedDB/http_127.0.0.1_8772.indexeddb.leveldb/LOG.old",
+        "size": 142,
+        "mtimeDate": "2026-12-27",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "desktop-prefs.json",
+        "size": 72,
+        "mtimeDate": "2026-12-23",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "Session Storage/000005.ldb",
+        "size": 120,
+        "mtimeDate": "2026-12-23",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "Session Storage/LOCK",
+        "size": 0,
+        "error": "EBUSY: resource busy or locked, read"
+      },
+      {
+        "rel": "Local Storage/leveldb/LOCK",
+        "size": 0,
+        "error": "EBUSY: resource busy or locked, read"
+      },
+      {
+        "rel": "legacy-migration.json",
+        "size": 193,
+        "mtimeDate": "2026-12-23",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "IndexedDB/http_127.0.0.1_8772.indexeddb.leveldb/LOCK",
+        "size": 0,
+        "mtimeDate": "2026-12-23",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "IndexedDB/http_127.0.0.1_8772.indexeddb.leveldb/000005.ldb",
+        "size": 846,
+        "mtimeDate": "2026-12-23",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "IndexedDB/http_127.0.0.1_8090.indexeddb.leveldb/LOG.old",
+        "size": 397,
+        "mtimeDate": "2026-12-23",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "IndexedDB/http_127.0.0.1_8090.indexeddb.leveldb/MANIFEST-000001",
+        "size": 23,
+        "mtimeDate": "2026-12-23",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "IndexedDB/http_127.0.0.1_8090.indexeddb.leveldb/LOG",
+        "size": 394,
+        "mtimeDate": "2026-12-23",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "IndexedDB/http_127.0.0.1_8090.indexeddb.leveldb/LOCK",
+        "size": 0,
+        "mtimeDate": "2026-12-23",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "IndexedDB/http_127.0.0.1_8090.indexeddb.leveldb/CURRENT",
+        "size": 16,
+        "mtimeDate": "2026-12-23",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "IndexedDB/http_127.0.0.1_8090.indexeddb.leveldb/000003.log",
+        "size": 1137,
+        "mtimeDate": "2026-12-23",
+        "dateHits": {},
+        "evidenceHits": {}
+      },
+      {
+        "rel": "Local Storage/leveldb/000005.ldb",
+        "size": 14988,
+        "mtimeDate": "2026-12-23",
+        "dateHits": {},
+        "evidenceHits": {}
+      }
+    ],
+    "dateHits": {
+      "2026-12-27": 4,
+      "2026-12-28": 0,
+      "2026-12-29": 11
+    },
+    "evidenceHits": {
+      "quiz_attempt": 0,
+      "objective_attempt": 0,
+      "relearn": 0,
+      "attempt": 0,
+      "duequeue": 0,
+      "selfcount": 0,
+      "错题回炉": 0
+    },
+    "attemptOrRelearnEvidence": false,
+    "filesWithEvidence": []
+  },
+  "readiness": {
+    "ready": false,
+    "conclusion": "未就绪：未取到 2026-12-28 真实学习证据",
+    "reasons": [
+      "2026-12-28 真实数据目录 0 个文件写入",
+      "Local Storage/IndexedDB/Session Storage/WebStorage/logs 内容中未检出 attempt/relearn/quiz_attempt/objective_attempt 等学习证据",
+      "存储内容中 2026-12-28 出现 0 次（仅见 2026-12-27/2026-12-29 字样）",
+      "2026-12-29 有 422 个写入文件，但属于应用启动缓存/运行时状态（不作为 12-28 学习证据）"
+    ],
+    "criteria": "ready = 存储内容存在 attempt/relearn 学习证据 且（12-28 有写入 或 存储内容含 2026-12-28）；12-29 启动缓存不计入。"
+  },
+  "latestWriteDate": "2026-12-29"
+}

@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-29",
+  "cwdNote": "read-only",
+  "items": [
+    {
+      "id": "P0-1",
+      "name": "64 表 id 唯一",
+      "tables": 64,
+      "uniqueIds": 64,
+      "duplicates": [],
+      "validateContentHasTableIdGate": false,
+      "verdict": "现状唯一但无闸门（负例不会被拦）"
+    },
+    {
+      "id": "P0-4",
+      "name": "engineering-ledger 版本落后",
+      "versionFile": "6.1.0-M5D179",
+      "ledgerVersion": "6.0.1-M5D178",
+      "ledgerGeneratedAt": "2026-12-26",
+      "docs": [
+        {
+          "file": "docs/架构总纲.md",
+          "found": "6.0.1-M5D178",
+          "matchesVersion": false
+        },
+        {
+          "file": "docs/目录总账.md",
+          "found": "5.0.0-M5D115",
+          "matchesVersion": false
+        }
+      ],
+      "verdict": "FAIL"
+    },
+    {
+      "id": "P0-5",
+      "name": "product-manifest 计数两套",
+      "manifestUpdated": "2026-12-27",
+      "manifestCounts": {
+        "cards": 1881,
+        "questions": 1327
+      },
+      "contentManifestCounts": {
+        "cardsInBoards": 1670,
+        "cardsTotal": 1947,
+        "quiz": 2072
+      },
+      "pairs": [
+        {
+          "name": "cards",
+          "manifest": 1881,
+          "content": 1670,
+          "equal": false
+        },
+        {
+          "name": "questions",
+          "manifest": 1327,
+          "content": 2072,
+          "equal": false
+        }
+      ],
+      "verdict": "FAIL"
+    }
+  ]
+}

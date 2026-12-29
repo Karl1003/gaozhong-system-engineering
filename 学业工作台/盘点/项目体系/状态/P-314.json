@@ -1,13 +1,13 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-314",
-  "status": "待命",
-  "updatedAt": "2026-12-27",
-  "updatedBy": "init",
-  "nextAction": "待命：等父级调度首棒或用户明确开窗；未开窗不开工。",
+  "status": "进行中",
+  "updatedAt": "2026-12-29",
+  "updatedBy": "巧传成范大窗（子智能体 p314-audit 首棒，父级复核通过）",
+  "nextAction": "首棒已交并通过父级复核：39 卡/28 模式/6 交互台/32 深链键静态全通、跨科错挂 0、node --check 8/8。下一棒：① 4 模式（bioenzyme/biophoto/biomitosis/biogenetics）补 @ 深链键；② 3 卡无 labNote（SW-13/16/35）；③ 浏览器运行态回归（需浏览器）。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": null,
+  "lastReceipt": "回执/P-314/20261229-第一棒-生物演示-回执.md",
   "workItems": [
     {
       "id": "P-314-E01",
@@ -40,5 +40,5 @@
       "status": "待启动"
     }
   ],
-  "notes": ""
+  "notes": "父级复核：回执/P-300/20261229-第十一次接力-四首棒与待核核销.md"
 }

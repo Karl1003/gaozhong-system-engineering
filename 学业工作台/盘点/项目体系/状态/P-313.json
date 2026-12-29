@@ -1,13 +1,13 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-313",
-  "status": "待命",
-  "updatedAt": "2026-12-27",
-  "updatedBy": "init",
-  "nextAction": "待命：等父级调度首棒或用户明确开窗；未开窗不开工。",
+  "status": "进行中",
+  "updatedAt": "2026-12-29",
+  "updatedBy": "巧传成范大窗（子智能体 p313-audit 首棒，父级复核通过）",
+  "nextAction": "首棒已交并通过父级复核：40 卡/26 模式/9 交互件/30 深链键静态全通、跨科错挂 0、node --check 9/9。下一棒：① 39 张卡 #HX-LAB-* 未登记分步演示 hashRoutes（候选补丁交主线，与 P-314/P-317 合并一单）；② 4 模式（hxfe/hxeq/hxcell/hxester）补 @ 深链键；③ 7 卡无 labNote、#planar 无记录本、model-reaction 无独立 hash；④ 浏览器运行态回归（需浏览器）。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": null,
+  "lastReceipt": "回执/P-313/20261229-第一棒-化学演示-回执.md",
   "workItems": [
     {
       "id": "P-313-E01",
@@ -40,5 +40,5 @@
       "status": "待启动"
     }
   ],
-  "notes": ""
+  "notes": "父级复核：回执/P-300/20261229-第十一次接力-四首棒与待核核销.md"
 }

@@ -1,13 +1,13 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-317",
-  "status": "待命",
-  "updatedAt": "2026-12-27",
-  "updatedBy": "init",
-  "nextAction": "待命：等父级调度首棒或用户明确开窗；未开窗不开工。",
+  "status": "进行中",
+  "updatedAt": "2026-12-29",
+  "updatedBy": "巧传成范大窗（子智能体 p317-audit 首棒，§4—§8 主对话代补，父级复核通过）",
+  "nextAction": "首棒已交并通过父级复核：103 卡三处计数一致、覆盖矩阵如实、WeduLab 46 卡/26 链接（6/8/8/4）link-only 无镜像、巡检脚本 dry-run 待检 28 条、双向联动静态 0 死链。下一棒：① 联网外链巡检（需网络授权）；② 6 条仅官网无卡映射（gas/immune/geo/conic/func/construct）与 2 条仅卡映射（sulfur/stem）缺口交总装定夺；③ 锚点运行态回归（需浏览器）。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": null,
+  "lastReceipt": "回执/P-317/20261229-第一棒-实验目录-回执.md",
   "workItems": [
     {
       "id": "P-317-E01",
@@ -34,5 +34,5 @@
       "status": "待启动"
     }
   ],
-  "notes": ""
+  "notes": "父级复核：回执/P-300/20261229-第十一次接力-四首棒与待核核销.md"
 }

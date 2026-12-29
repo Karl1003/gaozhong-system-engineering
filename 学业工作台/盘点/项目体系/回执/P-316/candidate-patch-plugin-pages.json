@@ -1,0 +1,70 @@
+{
+  "schema": "shouzhong/candidate-patch/v1",
+  "project": "P-316",
+  "target": "应用/zones/lab/plugin.json",
+  "date": "2026-12-29",
+  "reason": "plugin.json entry/pages 指向不存在的 dist/（dist 仅为开源包 pack.mjs 产物，源树无此目录；运行时用 registry.json embed）",
+  "owner": "P-316 → 总装合入",
+  "changes": [
+    {
+      "field": "entry",
+      "before": "dist/演示总台.html",
+      "after": "演示总台.html",
+      "evidence": "plugin.json"
+    },
+    {
+      "field": "pages.portal",
+      "before": "dist/演示总台.html",
+      "after": "演示总台.html",
+      "evidence": "plugin.json"
+    },
+    {
+      "field": "pages.demo",
+      "before": "dist/分步演示.html",
+      "after": "分步演示.html",
+      "evidence": "plugin.json"
+    },
+    {
+      "field": "pages.catalog",
+      "before": "dist/实验目录.html",
+      "after": "实验目录.html",
+      "evidence": "plugin.json"
+    },
+    {
+      "field": "pages.physics",
+      "before": "dist/物理演示.html",
+      "after": "物理演示.html",
+      "evidence": "plugin.json"
+    },
+    {
+      "field": "pages.chemistry",
+      "before": "dist/化学演示.html",
+      "after": "化学演示.html",
+      "evidence": "plugin.json"
+    },
+    {
+      "field": "pages.biology",
+      "before": "dist/生物演示.html",
+      "after": "生物演示.html",
+      "evidence": "plugin.json"
+    },
+    {
+      "field": "pages.math",
+      "before": "dist/数学演示.html",
+      "after": "数学演示.html",
+      "evidence": "plugin.json"
+    },
+    {
+      "field": "pages.models",
+      "before": "dist/模型演示.html",
+      "after": "模型演示.html",
+      "evidence": "plugin.json"
+    },
+    {
+      "field": "pages.fulllab",
+      "before": "dist/全真实验室.html",
+      "after": "全真实验室.html",
+      "evidence": "plugin.json"
+    }
+  ]
+}

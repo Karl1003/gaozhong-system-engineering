@@ -1,13 +1,13 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-315",
-  "status": "待命",
-  "updatedAt": "2026-12-27",
-  "updatedBy": "init",
-  "nextAction": "待命：等父级调度首棒或用户明确开窗；未开窗不开工。",
+  "status": "进行中",
+  "updatedAt": "2026-12-29",
+  "updatedBy": "巧传成范大窗（子智能体 p315-audit 实测，主对话代写落盘，父级复核通过）",
+  "nextAction": "首棒已交并通过父级复核：24 模块齐备、route 与 hashRoutes 24 键零差异、#vector 四参数 schema 已定（status 待接）。下一棒：① P-301/主线登记 lab-math（候选条目已交 回执/P-315/subagents/p315-audit/lab-math-registry-entry.json）；② 登记后可达性实测（需浏览器）；③ P-303 出 graphView/preset 白名单后冻结 preset 映射。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": null,
+  "lastReceipt": "回执/P-315/20261229-第一棒-数学演示-回执.md",
   "workItems": [
     {
       "id": "P-315-E01",
@@ -40,5 +40,5 @@
       "status": "待启动"
     }
   ],
-  "notes": ""
+  "notes": "父级复核：回执/P-300/20261229-第十一次接力-四首棒与待核核销.md；子智能体 p315-audit 预算耗尽未写盘，两文件主对话代写"
 }

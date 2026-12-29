@@ -1,0 +1,17 @@
+{
+  "id": "lab-math",
+  "title": "数学演示",
+  "group": "lab",
+  "status": "active",
+  "folds": 0,
+  "buttons": 0,
+  "tables": 0,
+  "route": "toolbox://tool/lab-math",
+  "embed": "zones/lab/数学演示.html",
+  "entry": "数学演示.html",
+  "desc": "24 个高中数学交互模块（函数、三角、向量、椭圆、数列、导数、概率统计、立体几何、复数、不等式等），支持滑块调参与 #hash 深链直达单模块",
+  "hashRoutes": [
+    "#func", "#trig", "#vector", "#ellipse", "#seq", "#deriv", "#prob", "#solid", "#stats", "#hyper", "#parabola", "#normal", "#regression", "#indep", "#triangle", "#binomial", "#perm", "#hypergeo", "#condprob", "#bayes", "#explog", "#complex", "#zero", "#ineq"
+  ],
+  "_draftNote": "P-315 首棒候选条目（只读盘点产出），未改 registry.json；字段名照抄现有条目（title/embed/route/group/status/folds/buttons/tables/desc），另附 entry 与 hashRoutes 供 P-301/主线登记时取用"
+}

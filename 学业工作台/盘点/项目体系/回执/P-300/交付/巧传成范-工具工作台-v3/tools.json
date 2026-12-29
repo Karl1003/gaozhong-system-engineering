@@ -1,0 +1,254 @@
+{
+ "schema": "shouzhong/toolbox-page/v1",
+ "date": "2026-12-29",
+ "total": 21,
+ "groups": [
+  {
+   "id": "lab",
+   "label": "实验与模型",
+   "count": 5
+  },
+  {
+   "id": "learning",
+   "label": "学习",
+   "count": 3
+  },
+  {
+   "id": "calculation",
+   "label": "计算",
+   "count": 5
+  },
+  {
+   "id": "text",
+   "label": "文本",
+   "count": 2
+  },
+  {
+   "id": "efficiency",
+   "label": "效率",
+   "count": 4
+  },
+  {
+   "id": "ai",
+   "label": "AI",
+   "count": 1
+  },
+  {
+   "id": "entry",
+   "label": "说明",
+   "count": 1
+  }
+ ],
+ "tools": [
+  {
+   "id": "lab-catalog",
+   "title": "实验目录",
+   "group": "lab",
+   "groupLabel": "实验与模型",
+   "desc": "103 张实验卡目录 + 器材药品检索（物理 24 / 化学 40 / 生物 39），含专属",
+   "controls": 0,
+   "status": "active",
+   "embed": "zones/lab/实验目录.html"
+  },
+  {
+   "id": "lab-phy",
+   "title": "物理演示",
+   "group": "lab",
+   "groupLabel": "实验与模型",
+   "desc": "斜面、弹簧、平抛、电路、单摆、共点力平衡、题图转模拟与 15 模式教材核心实验台",
+   "controls": 0,
+   "status": "active",
+   "embed": "zones/lab/物理演示.html"
+  },
+  {
+   "id": "lab-chem",
+   "title": "化学演示",
+   "group": "lab",
+   "groupLabel": "实验与模型",
+   "desc": "溶液、制气、配制、滴定、天平、限量反应与 26 模式教材核心实验台",
+   "controls": 0,
+   "status": "active",
+   "embed": "zones/lab/化学演示.html"
+  },
+  {
+   "id": "lab-bio",
+   "title": "生物演示",
+   "group": "lab",
+   "groupLabel": "实验与模型",
+   "desc": "显微镜、质壁分离、细胞呼吸、色素提取、跨膜运输、血型与 28 模式教材核心实验台",
+   "controls": 0,
+   "status": "active",
+   "embed": "zones/lab/生物演示.html"
+  },
+  {
+   "id": "lab-model",
+   "title": "模型演示",
+   "group": "lab",
+   "groupLabel": "实验与模型",
+   "desc": "24 个模型（化学 11 / 物理 4 / 生物 9）、拼分子、16 个反应组合、元素周期表",
+   "controls": 0,
+   "status": "active",
+   "embed": "zones/lab/模型演示.html"
+  },
+  {
+   "id": "todo",
+   "title": "待办清单",
+   "group": "efficiency",
+   "groupLabel": "效率",
+   "desc": "今天要做的事，勾掉一件算一件",
+   "controls": 34,
+   "status": "active",
+   "embed": ""
+  },
+  {
+   "id": "pomodoro",
+   "title": "番茄钟",
+   "group": "efficiency",
+   "groupLabel": "效率",
+   "desc": "25 分钟专注 + 5 分钟休息，计时可暂停",
+   "controls": 17,
+   "status": "active",
+   "embed": ""
+  },
+  {
+   "id": "calc",
+   "title": "计算器",
+   "group": "calculation",
+   "groupLabel": "计算",
+   "desc": "四则与常用函数，随手算",
+   "controls": 68,
+   "status": "active",
+   "embed": ""
+  },
+  {
+   "id": "unit",
+   "title": "单位换算",
+   "group": "calculation",
+   "groupLabel": "计算",
+   "desc": "长度、质量、时间、温度等单位互换",
+   "controls": 2,
+   "status": "active",
+   "embed": ""
+  },
+  {
+   "id": "formula",
+   "title": "公式库",
+   "group": "calculation",
+   "groupLabel": "计算",
+   "desc": "高中公式按学科检索，点开即看",
+   "controls": 406,
+   "status": "active",
+   "embed": ""
+  },
+  {
+   "id": "graph",
+   "title": "图像模型",
+   "group": "calculation",
+   "groupLabel": "计算",
+   "desc": "函数 / 物理 / 化学 / 生物四类图像，调参看变化",
+   "controls": 109,
+   "status": "reference",
+   "embed": ""
+  },
+  {
+   "id": "solve",
+   "title": "解题台",
+   "group": "learning",
+   "groupLabel": "学习",
+   "desc": "分步演算与验算，卡住时用",
+   "controls": 7,
+   "status": "active",
+   "embed": ""
+  },
+  {
+   "id": "words",
+   "title": "词句镜",
+   "group": "learning",
+   "groupLabel": "学习",
+   "desc": "英语词句卡片，随时翻",
+   "controls": 85,
+   "status": "active",
+   "embed": ""
+  },
+  {
+   "id": "chem",
+   "title": "反应类型",
+   "group": "learning",
+   "groupLabel": "学习",
+   "desc": "反应类型判断与 16 个反应组合",
+   "controls": 34,
+   "status": "active",
+   "embed": ""
+  },
+  {
+   "id": "password",
+   "title": "密码生成",
+   "group": "efficiency",
+   "groupLabel": "效率",
+   "desc": "生成强密码，本地不上传",
+   "controls": 3,
+   "status": "reference",
+   "embed": ""
+  },
+  {
+   "id": "text",
+   "title": "文本处理",
+   "group": "text",
+   "groupLabel": "文本",
+   "desc": "字数统计、去空格、大小写等文本处理",
+   "controls": 9,
+   "status": "active",
+   "embed": ""
+  },
+  {
+   "id": "ledger",
+   "title": "记账本",
+   "group": "efficiency",
+   "groupLabel": "效率",
+   "desc": "收支分类记账与月度汇总",
+   "controls": 5,
+   "status": "reference",
+   "embed": ""
+  },
+  {
+   "id": "convert",
+   "title": "格式处理",
+   "group": "text",
+   "groupLabel": "文本",
+   "desc": "JSON / CSV / 文本格式互转",
+   "controls": 12,
+   "status": "active",
+   "embed": ""
+  },
+  {
+   "id": "matrix",
+   "title": "权衡矩阵",
+   "group": "calculation",
+   "groupLabel": "计算",
+   "desc": "多方案多准则打分，做选择用",
+   "controls": 11,
+   "status": "reference",
+   "embed": ""
+  },
+  {
+   "id": "ai",
+   "title": "AI 工坊",
+   "group": "ai",
+   "groupLabel": "AI",
+   "desc": "AI 工坊：把任务交给助手",
+   "controls": 14,
+   "status": "active",
+   "embed": ""
+  },
+  {
+   "id": "guide",
+   "title": "使用说明",
+   "group": "entry",
+   "groupLabel": "说明",
+   "desc": "使用说明与快捷键",
+   "controls": 14,
+   "status": "active",
+   "embed": ""
+  }
+ ]
+}

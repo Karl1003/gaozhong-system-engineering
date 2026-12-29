@@ -2,12 +2,12 @@
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-301",
   "status": "进行中",
-  "updatedAt": "2026-12-28",
-  "updatedBy": "巧传成范大窗（父级集成复核通过，20261228）",
-  "nextAction": "第一棒通过父级集成复核（第六次接力）。下一棒：① E06 实机 1440/390 截图验收（归主线/FL-M4）；② R-01/R-02/R-07 交主线实现（openTool 扩参、chips data-from/data-hash、实验卡 ?from=）；③ R-06 方案 A（登记 lab-math，registry 21→22）待总装/主线；④ C 级待核逐条核。",
+  "updatedAt": "2026-12-29",
+  "updatedBy": "巧传成范大窗（第十五—二十四次接力：布局 v3 可运行件）",
+  "nextAction": "布局 v3 可运行件已交：回执/P-300/交付/巧传成范-工具工作台-v3/（工具工作台.html 离线单文件；常用 ≤6、分组列表、44px 触控、搜索/空态/最近使用；accept 18/18；浏览器实测）。下一棒：总装→主线合入（candidate-patch-merge.json 方案 A/B）；合入后复截图对照；R-01/02/07 仍归主线。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": "回执/P-301/20261228-第一棒-工具布局-回执.md",
+  "lastReceipt": "回执/P-300/20261229-第十五至二十四次接力-巧传成范界面重做.md",
   "workItems": [
     {
       "id": "P-301-E01",

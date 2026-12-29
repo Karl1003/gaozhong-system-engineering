@@ -1,0 +1,36 @@
+{
+  "schema": "shouzhong/candidate-patch/v1",
+  "project": "P-300 巧传成范（第二十九次接力 · 全真实验室入口 dist/ 缺口）",
+  "date": "2026-12-29",
+  "target": "应用/zones/lab/plugin.json",
+  "owner": "P-300 → 总装 → 主线（P-316）",
+  "why": "plugin.json 的 entry 与 pages 9 条全部写 dist/…（dist/演示总台.html 等），但 应用/zones/lab/dist/ 目录不存在 → 10 条 html 入口全断链；同文件 hashRoutes 的键却是不带 dist 前缀的「全真实验室.html」，两套口径打架。实测 check：当前断链 10 条，去前缀后 0 条。",
+  "findings": {
+    "dist_dir_exists": false,
+    "broken_html_entries": 10,
+    "pages": 9,
+    "dist_refs_total": 39,
+    "dist_refs_html": 9,
+    "dist_refs_jscss": 30,
+    "jscss_missing_after_strip": 0
+  },
+  "steps": [
+    "1 plugin.json:7  \"entry\": \"dist/演示总台.html\" → \"演示总台.html\"",
+    "2 plugin.json:9  portal: \"dist/演示总台.html\" → \"演示总台.html\"",
+    "3 plugin.json:10 demo: \"dist/分步演示.html\" → \"分步演示.html\"",
+    "4 plugin.json:11 catalog: \"dist/实验目录.html\" → \"实验目录.html\"",
+    "5 plugin.json:12 physics: \"dist/物理演示.html\" → \"物理演示.html\"",
+    "6 plugin.json:13 chemistry: \"dist/化学演示.html\" → \"化学演示.html\"",
+    "7 plugin.json:14 biology: \"dist/生物演示.html\" → \"生物演示.html\"",
+    "8 plugin.json:15 math: \"dist/数学演示.html\" → \"数学演示.html\"",
+    "9 plugin.json:16 models: \"dist/模型演示.html\" → \"模型演示.html\"",
+    "10 plugin.json:17 fulllab: \"dist/全真实验室.html\" → \"全真实验室.html\"（与 :196-200 hashRoutes 键、:1474/:1503 entry 口径一致）",
+    "11 （可选，同一口径）plugin.json 中 30 条 dist/…js|css 模块/样式引用：实测去前缀后 30 条全部能在 应用/zones/lab/ 找到同名文件（jscss_missing_after_strip=0）；是否一并改由主线定，不改也不影响 10 条 html 入口",
+    "12 验收：node 回执/P-300/交付/全真实验室-运行态复核/check-fulllab-entry.draft.mjs → 9/9；改后复跑应仍 9/9（第 1、2 节的「当前断链 10 条 / 全部带 dist 前缀」两条断言需主线按已合入状态改为 0）"
+  ],
+  "verify": [
+    "node 回执/P-300/交付/全真实验室-运行态复核/check-fulllab-entry.draft.mjs",
+    "浏览器打开 应用/zones/lab/演示总台.html，点「全真」应进 全真实验室.html（#chem），不再 404"
+  ],
+  "rollback": "plugin.json 单文件 10 处字符串回改（可选 30 处），git 可回滚"
+}

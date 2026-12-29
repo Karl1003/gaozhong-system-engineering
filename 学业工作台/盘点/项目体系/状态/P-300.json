@@ -3,15 +3,15 @@
   "projectId": "P-300",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "巧传成范-大项目 第二十八次接力（实验目录 labNote 补全 21 条）",
-  "nextAction": "第二十八次：交付 回执/P-300/交付/实验目录-labNote补全/（candidate-patch-labnotes.json 21 条：WL 11/HX 7/SW 3；check-labnotes.draft.mjs 11/11；README）。下一棒：① 总装→主线合入 labnotes 候选（合入后 check 的「缺 21」断言改为缺 0）；② 合入 v3.1 与 candidate-patch-model-rep.json；③ W8：出 plugin.json:17 去 dist 前缀候选补丁（行号见 subagents/20261229-p316-317-lab/audit.md）；④ W7.2—W7.5 模型演示各出一棒。",
+  "updatedBy": "巧传成范-大项目 第二十九次接力（全真实验室入口缺口 + 运行态复核）",
+  "nextAction": "第二十九次：全真实验室运行态实测（FullLab.state().rooms=chem/bio/phy；三区 hash 切换通；每区 5 分区；化学 24 器材·29 试剂、生物 24 器材·18 试剂、物理 36 器材；第一人称漫游 canvas 1280×720 非透明 230400px、FullLabFP 在位）+ 入口硬伤：plugin.json entry+pages 9 条全写 dist/ 而 dist/ 不存在 → 10 条 html 入口断链（39 条 dist 引用：html 9 + js/css 30）。交付 回执/P-300/交付/全真实验室-运行态复核/（candidate-patch-fulllab-entry.json、check-fulllab-entry.draft.mjs 9/9、运行态复核.md、2 张截图）。下一棒：① 总装→主线合入 fulllab 入口候选（10 处去 dist/ 前缀）；② 合入 labnotes 21 条与 candidate-patch-model-rep.json；③ 按 W3—W9 每棒修一台（先修 phy-equilibrium F 最小值 读数 bug）。",
   "blockedBy": [],
   "focus": [
     "P-310",
     "P-301",
     "P-302"
   ],
-  "lastReceipt": "回执/P-300/20261229-第二十八次接力-实验目录labNote补全.md",
+  "lastReceipt": "回执/P-300/20261229-第二十九次接力-全真实验室入口缺口与运行态复核.md",
   "workItems": [
     {
       "id": "P-300-E01",

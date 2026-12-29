@@ -3,11 +3,11 @@
   "projectId": "P-209",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "P-200 第十七次接力（第二棒收口）",
-  "nextAction": "六科九面数据铺开已交并校验收口（6科54面有据52/缺口2，仅WL-3-4两面gap；模块契约草案12件PASS）；下一棒：应用层竖切归P-300/主线，WL-3-4两面gap补答案/解析归P-402/P-206，隔离区样板题准入归P-400",
+  "updatedBy": "P-200 第十九次接力（第三棒集成复核）",
+  "nextAction": "第三棒应用层竖切静态原型已交并经 P-200 复核 PASS（check-p209-prototype 37 项、12 模块、六科卡 6、九面 54、缺口 2、gap 19；drop-sim 三件）；下一棒前置：契约过 v2 架构闸门（kind/view. 前缀/注册字段/56-20-15 计数/应用 src-exam 落文件/slice 同名消歧）与现役 exam-mode.js/subtab.exam/review-engine.js 归并（P-300/主线/总装裁定）；WL-3-4 两面 gap 补答案解析归 P-402/P-206；隔离区样板题准入归 P-400",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": "回执/P-209/20261229-P209第二棒-六科九面数据铺开.md",
+  "lastReceipt": "回执/P-209/20261229-P209第三棒-应用层竖切草案.md",
   "workItems": [
     {
       "id": "P-209-E01",
@@ -19,7 +19,7 @@
       "id": "P-209-E02",
       "name": "应试总装页（六科同构作战图）",
       "acceptance": "一个入口：倒计时＋六科最该补 1 件事＋今天先做；六科同一组件、数据驱动、遮掉科名仍像原生",
-      "status": "待启动"
+      "status": "进行中"
     },
     {
       "id": "P-209-E03",
@@ -37,8 +37,8 @@
       "id": "P-209-E05",
       "name": "小模块拆分与拿掉检验",
       "acceptance": "每个小模块独立代码文件、登记契约；拿掉任一模块主链不塌；check-modules 五项原则 PASS",
-      "status": "待启动"
+      "status": "进行中"
     }
   ],
-  "notes": "首棒样板：QJ-SX-FX-031-37（content/quarantine/quiz/quiz.json，隔离区，仅结构样板）；check-p209-first PASS；应用未改。"
+  "notes": "第三棒静态原型：回执/P-209/prototype/index.html（12 模块全量构建，114313 B）；check-p209-prototype.mjs PASS 37 项；未改 应用/content/法/项目总表；契约 v2 闸门与现役归并为下一棒前置。"
 }

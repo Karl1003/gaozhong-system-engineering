@@ -1,0 +1,215 @@
+/*
+ * P-209 应试板块第三棒 · 静态原型样式（离线自包含，无外链字体/图片）
+ * 圆角纪律（同心圆角硬规则）：外层 .exam-band 圆角 16px、padding 8px、border 1px → 内层卡（.exam-subject/.diag-box/.hero-cell/.exam-card/.exam-paper）圆角 8px = 16 − 8；
+ * 内层容器（.exam-hero/.exam-card/.exam-paper/.exam-diagnose）自身 padding 归 0，保证到边缘距离仍为 8，不再叠加成 12；
+ * 卡内再嵌元素不再叠加圆角（置 0），用分隔线区分层次；胶囊/按钮独立不参与同心圆角。
+ */
+:root {
+  --bg: #0b1220;
+  --bg-2: #101a2e;
+  --panel: #14213a;
+  --panel-2: #182946;
+  --line: #24395e;
+  --text: #e8eefc;
+  --muted: #93a6c8;
+  --accent: #5ad1e6;
+  --accent-2: #8fa8ff;
+  --ok: #4fd18b;
+  --warn: #ffb454;
+  --bad: #ff7b7b;
+  --radius-band: 16px;
+  --radius-card: 8px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: radial-gradient(1200px 600px at 20% -10%, #1a2c50 0%, var(--bg) 60%);
+  color: var(--text);
+  font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.exam-root { max-width: 1180px; margin: 0 auto; padding: 18px 16px 48px; }
+code {
+  font-family: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+  font-size: 12px;
+  background: #0c1628;
+  border: 1px solid var(--line);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #cfe3ff;
+  word-break: break-all;
+}
+.muted { color: var(--muted); }
+.link { color: var(--accent); text-decoration: none; border-bottom: 1px dashed var(--accent); cursor: pointer; }
+h1 { font-size: 22px; margin: 0 4px 0 0; letter-spacing: 1px; }
+h2 { font-size: 16px; margin: 0 10px 0 0; }
+.exam-shell { display: flex; flex-direction: column; gap: 12px; }
+
+/* 入口条：只挂现有导航，不渲染任何一级导航容器 */
+.exam-entry {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  padding: 10px 14px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 999px;
+}
+.entry-path { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; }
+.entry-crumb { color: var(--muted); }
+.entry-on { color: var(--accent); font-weight: 700; }
+.entry-sep, .entry-or { color: var(--line); }
+.entry-tag { font-size: 11px; color: var(--warn); border: 1px solid var(--warn); border-radius: 999px; padding: 0 8px; }
+.entry-sub { font-size: 11px; color: var(--muted); }
+.entry-note { font-size: 12px; color: var(--muted); }
+
+/* 三带 + 卡 + 练习：band 圆角 16 / padding 8 → 内层卡 8 */
+.exam-band {
+  background: rgba(16, 26, 46, 0.72);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-band);
+  padding: 8px;
+}
+.band-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; padding: 10px 8px 8px; }
+.band-kicker {
+  font-size: 11px; letter-spacing: 2px; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 999px; padding: 1px 9px;
+}
+.src-note { margin-left: auto; font-size: 12px; color: var(--muted); }
+
+/* 顶带（band padding 8 + 内层 padding 0 → 内层卡圆角 8 同心） */
+.exam-hero { padding: 0; }
+.hero-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; padding: 6px 4px 10px; }
+.hero-grid { display: grid; grid-template-columns: 1fr 1.35fr 1.2fr; gap: 8px; }
+.hero-cell { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 12px; min-width: 0; }
+.cell-label { font-size: 11px; letter-spacing: 1px; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; }
+.countdown { display: flex; flex-direction: column; gap: 4px; }
+.cd-main { font-size: 20px; }
+.cd-num { color: var(--accent); font-size: 30px; margin: 0 2px; }
+.cd-meta { font-size: 12px; color: var(--muted); }
+.cd-note { font-size: 12px; color: var(--warn); }
+.cd-src { font-size: 11px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 5px; margin-top: 4px; }
+.cd-empty { font-size: 18px; color: var(--warn); font-weight: 700; }
+.plan-scope { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.scope-item { background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: 12px; }
+.plan-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: #c8d6f0; }
+.plan-note { margin: 6px 0 0; font-size: 11.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 5px; }
+.next { display: flex; flex-direction: column; gap: 6px; }
+.next-title { font-size: 15px; font-weight: 700; }
+.next-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { display: inline-block; font-size: 11px; color: #cfe3ff; background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+.next-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.next-src { font-size: 11px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 5px; }
+.next-sub { font-size: 12.5px; color: var(--muted); }
+.btn {
+  font: inherit; font-size: 12.5px; cursor: pointer; color: var(--text);
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px;
+}
+.btn:hover:not([disabled]) { border-color: var(--accent); color: var(--accent); }
+.btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+.btn-primary { background: linear-gradient(135deg, #2b6f86, #35589c); border-color: #4d9fb8; color: #f2fbff; }
+.btn-ghost { background: transparent; }
+
+/* 中带：六科同构卡 */
+.map-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.exam-subject {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-card);
+  padding: 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0;
+}
+.exam-subject-empty { border-style: dashed; color: var(--warn); }
+.subj-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+.subj-title { display: flex; flex-direction: column; min-width: 0; }
+.subj-name { font-size: 16px; font-weight: 700; color: var(--accent); }
+.subj-sec { font-size: 12.5px; color: var(--text); }
+.badge { display: inline-block; font-size: 11px; border-radius: 999px; padding: 1px 8px; border: 1px solid; white-space: nowrap; }
+.badge-filled, .badge-question, .badge-mixed, .badge-section { color: var(--ok); border-color: var(--ok); }
+.badge-gap { color: var(--warn); border-color: var(--warn); }
+.badge-legacy { color: var(--accent-2); border-color: var(--accent-2); }
+.subj-book { font-size: 12px; color: var(--muted); }
+.subj-meta { margin: 0; display: flex; flex-direction: column; gap: 2px; }
+.meta-row { display: flex; gap: 8px; font-size: 12.5px; border-top: 1px dashed var(--line); padding-top: 3px; }
+.meta-row dt { flex: 0 0 108px; color: var(--muted); }
+.meta-row dd { margin: 0; flex: 1 1 auto; min-width: 0; word-break: break-word; }
+.subj-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+.tree { font-size: 12.5px; background: var(--bg-2); border: 1px solid var(--line); padding: 6px 8px; }
+.tree summary { cursor: pointer; color: var(--accent-2); }
+.tree-levels { margin: 6px 0 0; padding-left: 18px; }
+.tree-levels ol { margin: 3px 0 3px; padding-left: 18px; }
+.tree-key { display: inline-block; font-size: 11px; color: var(--accent); border: 1px solid var(--line); padding: 0 5px; margin-right: 4px; border-radius: 4px; }
+.type-list { margin: 3px 0 0; padding-left: 16px; }
+.tree-foot { margin-top: 5px; color: var(--muted); font-size: 11.5px; border-top: 1px dashed var(--line); padding-top: 4px; }
+
+/* 一题九面折叠卡 */
+.exam-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.card-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font: inherit; font-size: 12px; cursor: pointer; color: var(--text);
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px;
+}
+.chip-on { border-color: var(--accent); color: var(--accent); background: #12283a; font-weight: 700; }
+.card-source { background: var(--bg-2); border: 1px solid var(--line); padding: 8px 10px; display: flex; flex-direction: column; gap: 3px; }
+.cs-row { font-size: 12.5px; word-break: break-word; }
+.cs-key { display: inline-block; min-width: 74px; color: var(--muted); margin-right: 6px; }
+.nine { display: flex; flex-direction: column; gap: 4px; }
+.nine-head { font-size: 12px; color: var(--muted); padding: 2px 2px 4px; }
+.face { border: 1px solid var(--line); background: var(--bg-2); }
+.face summary { cursor: pointer; padding: 6px 10px; display: flex; align-items: center; gap: 8px; list-style: none; }
+.face summary::-webkit-details-marker { display: none; }
+.face summary::before { content: "▸"; color: var(--accent); font-size: 12px; }
+.face[open] summary::before { content: "▾"; }
+.face-idx { width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; background: var(--panel-2); color: var(--muted); font-size: 11px; flex: 0 0 20px; }
+.face-name { font-weight: 700; }
+.face-badge { margin-left: auto; font-size: 11px; }
+.face-body { padding: 6px 12px 10px 38px; border-top: 1px dashed var(--line); }
+.face-text { margin: 4px 0 6px; }
+.face-refs { margin: 0; font-size: 11.5px; }
+.face-gap { border-left: 3px solid var(--warn); padding-left: 10px; }
+.gap-title { margin: 4px 0 4px; color: var(--warn); font-weight: 700; }
+.gap-text { margin: 0 0 6px; }
+.card-legend { font-size: 11.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 6px; }
+
+/* 练习入口 */
+.exam-paper { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 10px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.paper-gap { color: var(--warn); }
+.foot-note { font-size: 12px; color: var(--muted); margin: 8px 2px 2px; }
+
+/* 底带：九面卡 + 练习 + 诊断（同一底带容器，内层不叠加 padding） */
+.exam-lower-band { display: flex; flex-direction: column; gap: 8px; }
+.exam-diagnose { padding: 0; }
+.diag-summary { font-size: 12.5px; color: var(--text); margin: 6px 0; }
+.diag-filter { margin-left: auto; font-size: 12px; color: var(--muted); }
+.diag-filter select { font: inherit; font-size: 12px; background: var(--bg-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; }
+.diag-box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-card); margin-top: 8px; }
+.diag-box > summary { cursor: pointer; padding: 9px 12px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.diag-body { padding: 4px 12px 12px; border-top: 1px dashed var(--line); }
+.diag-empty { color: var(--warn); margin: 8px 0; }
+.diag-note { color: var(--muted); font-size: 12px; margin: 8px 0; }
+.gap-detail { margin-top: 8px; font-size: 12.5px; }
+.gap-detail summary { cursor: pointer; color: var(--accent-2); }
+.gap-list { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+
+/* 占位 / 失败态（拿掉不塌） */
+.exam-fallback {
+  border: 1px dashed var(--warn); background: rgba(255, 180, 84, 0.08);
+  border-radius: var(--radius-card); padding: 12px 14px; color: #ffe2b8;
+}
+.fb-title { font-weight: 700; margin-bottom: 4px; }
+.fb-body { font-size: 12.5px; }
+.fb-state { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.exam-missing { padding: 40px 16px; text-align: center; color: var(--warn); }
+.exam-footer { font-size: 11.5px; color: var(--muted); text-align: center; padding: 6px; }
+.exam-toast {
+  position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+  background: #1d3557; color: #f2fbff; border: 1px solid var(--accent);
+  border-radius: 999px; padding: 7px 18px; font-size: 12.5px; max-width: 90vw; z-index: 50;
+}
+
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .map-grid { grid-template-columns: 1fr; }
+  .src-note { margin-left: 0; }
+  .face-body { padding-left: 14px; }
+}

@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-209 应试板块 · 应用层竖切静态原型（离线预览）</title>
+<meta name="p209-prototype" content="p209-exam-prototype/v0">
+<meta name="p209-contract" content="workbench/exam-module-contract-draft/v0">
+<meta name="p209-dropped" content="exam.hero.next">
+<style>
+/*
+ * P-209 应试板块第三棒 · 静态原型样式（离线自包含，无外链字体/图片）
+ * 圆角纪律（同心圆角硬规则）：外层 .exam-band 圆角 16px、padding 8px、border 1px → 内层卡（.exam-subject/.diag-box/.hero-cell/.exam-card/.exam-paper）圆角 8px = 16 − 8；
+ * 内层容器（.exam-hero/.exam-card/.exam-paper/.exam-diagnose）自身 padding 归 0，保证到边缘距离仍为 8，不再叠加成 12；
+ * 卡内再嵌元素不再叠加圆角（置 0），用分隔线区分层次；胶囊/按钮独立不参与同心圆角。
+ */
+:root {
+  --bg: #0b1220;
+  --bg-2: #101a2e;
+  --panel: #14213a;
+  --panel-2: #182946;
+  --line: #24395e;
+  --text: #e8eefc;
+  --muted: #93a6c8;
+  --accent: #5ad1e6;
+  --accent-2: #8fa8ff;
+  --ok: #4fd18b;
+  --warn: #ffb454;
+  --bad: #ff7b7b;
+  --radius-band: 16px;
+  --radius-card: 8px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: radial-gradient(1200px 600px at 20% -10%, #1a2c50 0%, var(--bg) 60%);
+  color: var(--text);
+  font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.exam-root { max-width: 1180px; margin: 0 auto; padding: 18px 16px 48px; }
+code {
+  font-family: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+  font-size: 12px;
+  background: #0c1628;
+  border: 1px solid var(--line);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #cfe3ff;
+  word-break: break-all;
+}
+.muted { color: var(--muted); }
+.link { color: var(--accent); text-decoration: none; border-bottom: 1px dashed var(--accent); cursor: pointer; }
+h1 { font-size: 22px; margin: 0 4px 0 0; letter-spacing: 1px; }
+h2 { font-size: 16px; margin: 0 10px 0 0; }
+.exam-shell { display: flex; flex-direction: column; gap: 12px; }
+
+/* 入口条：只挂现有导航，不渲染任何一级导航容器 */
+.exam-entry {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  padding: 10px 14px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 999px;
+}
+.entry-path { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; }
+.entry-crumb { color: var(--muted); }
+.entry-on { color: var(--accent); font-weight: 700; }
+.entry-sep, .entry-or { color: var(--line); }
+.entry-tag { font-size: 11px; color: var(--warn); border: 1px solid var(--warn); border-radius: 999px; padding: 0 8px; }
+.entry-sub { font-size: 11px; color: var(--muted); }
+.entry-note { font-size: 12px; color: var(--muted); }
+
+/* 三带 + 卡 + 练习：band 圆角 16 / padding 8 → 内层卡 8 */
+.exam-band {
+  background: rgba(16, 26, 46, 0.72);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-band);
+  padding: 8px;
+}
+.band-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; padding: 10px 8px 8px; }
+.band-kicker {
+  font-size: 11px; letter-spacing: 2px; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 999px; padding: 1px 9px;
+}
+.src-note { margin-left: auto; font-size: 12px; color: var(--muted); }
+
+/* 顶带（band padding 8 + 内层 padding 0 → 内层卡圆角 8 同心） */
+.exam-hero { padding: 0; }
+.hero-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; padding: 6px 4px 10px; }
+.hero-grid { display: grid; grid-template-columns: 1fr 1.35fr 1.2fr; gap: 8px; }
+.hero-cell { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 12px; min-width: 0; }
+.cell-label { font-size: 11px; letter-spacing: 1px; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; }
+.countdown { display: flex; flex-direction: column; gap: 4px; }
+.cd-main { font-size: 20px; }
+.cd-num { color: var(--accent); font-size: 30px; margin: 0 2px; }
+.cd-meta { font-size: 12px; color: var(--muted); }
+.cd-note { font-size: 12px; color: var(--warn); }
+.cd-src { font-size: 11px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 5px; margin-top: 4px; }
+.cd-empty { font-size: 18px; color: var(--warn); font-weight: 700; }
+.plan-scope { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.scope-item { background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: 12px; }
+.plan-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: #c8d6f0; }
+.plan-note { margin: 6px 0 0; font-size: 11.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 5px; }
+.next { display: flex; flex-direction: column; gap: 6px; }
+.next-title { font-size: 15px; font-weight: 700; }
+.next-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { display: inline-block; font-size: 11px; color: #cfe3ff; background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+.next-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.next-src { font-size: 11px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 5px; }
+.next-sub { font-size: 12.5px; color: var(--muted); }
+.btn {
+  font: inherit; font-size: 12.5px; cursor: pointer; color: var(--text);
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px;
+}
+.btn:hover:not([disabled]) { border-color: var(--accent); color: var(--accent); }
+.btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+.btn-primary { background: linear-gradient(135deg, #2b6f86, #35589c); border-color: #4d9fb8; color: #f2fbff; }
+.btn-ghost { background: transparent; }
+
+/* 中带：六科同构卡 */
+.map-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.exam-subject {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-card);
+  padding: 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0;
+}
+.exam-subject-empty { border-style: dashed; color: var(--warn); }
+.subj-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+.subj-title { display: flex; flex-direction: column; min-width: 0; }
+.subj-name { font-size: 16px; font-weight: 700; color: var(--accent); }
+.subj-sec { font-size: 12.5px; color: var(--text); }
+.badge { display: inline-block; font-size: 11px; border-radius: 999px; padding: 1px 8px; border: 1px solid; white-space: nowrap; }
+.badge-filled, .badge-question, .badge-mixed, .badge-section { color: var(--ok); border-color: var(--ok); }
+.badge-gap { color: var(--warn); border-color: var(--warn); }
+.badge-legacy { color: var(--accent-2); border-color: var(--accent-2); }
+.subj-book { font-size: 12px; color: var(--muted); }
+.subj-meta { margin: 0; display: flex; flex-direction: column; gap: 2px; }
+.meta-row { display: flex; gap: 8px; font-size: 12.5px; border-top: 1px dashed var(--line); padding-top: 3px; }
+.meta-row dt { flex: 0 0 108px; color: var(--muted); }
+.meta-row dd { margin: 0; flex: 1 1 auto; min-width: 0; word-break: break-word; }
+.subj-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+.tree { font-size: 12.5px; background: var(--bg-2); border: 1px solid var(--line); padding: 6px 8px; }
+.tree summary { cursor: pointer; color: var(--accent-2); }
+.tree-levels { margin: 6px 0 0; padding-left: 18px; }
+.tree-levels ol { margin: 3px 0 3px; padding-left: 18px; }
+.tree-key { display: inline-block; font-size: 11px; color: var(--accent); border: 1px solid var(--line); padding: 0 5px; margin-right: 4px; border-radius: 4px; }
+.type-list { margin: 3px 0 0; padding-left: 16px; }
+.tree-foot { margin-top: 5px; color: var(--muted); font-size: 11.5px; border-top: 1px dashed var(--line); padding-top: 4px; }
+
+/* 一题九面折叠卡 */
+.exam-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.card-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font: inherit; font-size: 12px; cursor: pointer; color: var(--text);
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px;
+}
+.chip-on { border-color: var(--accent); color: var(--accent); background: #12283a; font-weight: 700; }
+.card-source { background: var(--bg-2); border: 1px solid var(--line); padding: 8px 10px; display: flex; flex-direction: column; gap: 3px; }
+.cs-row { font-size: 12.5px; word-break: break-word; }
+.cs-key { display: inline-block; min-width: 74px; color: var(--muted); margin-right: 6px; }
+.nine { display: flex; flex-direction: column; gap: 4px; }
+.nine-head { font-size: 12px; color: var(--muted); padding: 2px 2px 4px; }
+.face { border: 1px solid var(--line); background: var(--bg-2); }
+.face summary { cursor: pointer; padding: 6px 10px; display: flex; align-items: center; gap: 8px; list-style: none; }
+.face summary::-webkit-details-marker { display: none; }
+.face summary::before { content: "▸"; color: var(--accent); font-size: 12px; }
+.face[open] summary::before { content: "▾"; }
+.face-idx { width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; background: var(--panel-2); color: var(--muted); font-size: 11px; flex: 0 0 20px; }
+.face-name { font-weight: 700; }
+.face-badge { margin-left: auto; font-size: 11px; }
+.face-body { padding: 6px 12px 10px 38px; border-top: 1px dashed var(--line); }
+.face-text { margin: 4px 0 6px; }
+.face-refs { margin: 0; font-size: 11.5px; }
+.face-gap { border-left: 3px solid var(--warn); padding-left: 10px; }
+.gap-title { margin: 4px 0 4px; color: var(--warn); font-weight: 700; }
+.gap-text { margin: 0 0 6px; }
+.card-legend { font-size: 11.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 6px; }
+
+/* 练习入口 */
+.exam-paper { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 10px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.paper-gap { color: var(--warn); }
+.foot-note { font-size: 12px; color: var(--muted); margin: 8px 2px 2px; }
+
+/* 底带：九面卡 + 练习 + 诊断（同一底带容器，内层不叠加 padding） */
+.exam-lower-band { display: flex; flex-direction: column; gap: 8px; }
+.exam-diagnose { padding: 0; }
+.diag-summary { font-size: 12.5px; color: var(--text); margin: 6px 0; }
+.diag-filter { margin-left: auto; font-size: 12px; color: var(--muted); }
+.diag-filter select { font: inherit; font-size: 12px; background: var(--bg-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; }
+.diag-box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-card); margin-top: 8px; }
+.diag-box > summary { cursor: pointer; padding: 9px 12px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.diag-body { padding: 4px 12px 12px; border-top: 1px dashed var(--line); }
+.diag-empty { color: var(--warn); margin: 8px 0; }
+.diag-note { color: var(--muted); font-size: 12px; margin: 8px 0; }
+.gap-detail { margin-top: 8px; font-size: 12.5px; }
+.gap-detail summary { cursor: pointer; color: var(--accent-2); }
+.gap-list { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+
+/* 占位 / 失败态（拿掉不塌） */
+.exam-fallback {
+  border: 1px dashed var(--warn); background: rgba(255, 180, 84, 0.08);
+  border-radius: var(--radius-card); padding: 12px 14px; color: #ffe2b8;
+}
+.fb-title { font-weight: 700; margin-bottom: 4px; }
+.fb-body { font-size: 12.5px; }
+.fb-state { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.exam-missing { padding: 40px 16px; text-align: center; color: var(--warn); }
+.exam-footer { font-size: 11.5px; color: var(--muted); text-align: center; padding: 6px; }
+.exam-toast {
+  position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+  background: #1d3557; color: #f2fbff; border: 1px solid var(--accent);
+  border-radius: 999px; padding: 7px 18px; font-size: 12.5px; max-width: 90vw; z-index: 50;
+}
+
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .map-grid { grid-template-columns: 1fr; }
+  .src-note { margin-left: 0; }
+  .face-body { padding-left: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="drop-banner" id="drop-sim-banner" data-dropped="exam.hero.next" style="margin:0 0 10px;padding:8px 14px;border:1px dashed #ffb454;border-radius:8px;color:#ffb454;background:rgba(255,180,84,.08);font:13px/1.6 sans-serif">拿掉检验（模拟）：本次构建不加载 [exam.hero.next]，由运行时替换为 data-fallback 占位；页面其余块应照常显示。</div><div id="exam-root" class="exam-root"><noscript>本原型需启用 JavaScript 才能在离线页内渲染；全部数据与模块已内联，无网络请求。</noscript></div>
+<script>
+window.__EXAM_META__ = {"schema":"p209-exam-prototype-meta/v0","builtAt":"2026-12-29T06:07:49.700Z","builder":"回执/P-209/prototype/build-preview.mjs","contract":"workbench/exam-module-contract-draft/v0","contractPath":"盘点/项目体系/回执/P-209/exam-modules-contract.draft.json","entry":"#exam","navRule":"不新增一级导航：入口挂 学情·周报「备考模式」/ 解行相应子导航「应试」","dropped":["exam.hero.next"],"modules":[{"id":"exam.shell","kind":"view","name":"应试总装页","role":"只装配应试页布局与挂载各块，不写业务、不存数据","source":"应用/src/exam/shell.js","style":"应用/styles/exam.css","data":"content/exam/*; content/indexes/exam-chain.v1.json","acceptance":["#exam 可直达；三带（Hero/六科同构/按需展开）均挂载","拿掉任意子块不白屏，空位有占位提示"],"owner":"learning","layer":"S2","slot":"#exam / 主内容区","entry":"#exam","failState":"子块加载失败显示空态与返回入口，不白屏","retire":"从路由与入口摘除，旧深链回 #missing","version":"0.0.1","slice":"P0","contractSource":"应用/src/exam/shell.js","protoFile":"modules/exam.shell.js"},{"id":"exam.hero","kind":"module","name":"应试顶带","role":"聚合倒计时、范围/权重与今天先做一件事","source":"应用/src/exam/hero.js","style":"应用/styles/exam.css","data":"P-208 stage-pack; 回执/P-201/todayPlan-contract-v0.md","acceptance":["显示离考试还有几天、范围、今天先做哪题","主按钮开始与换一个均可操作"],"owner":"learning","layer":"S3","slot":"#exam .exam-hero","entry":"#exam","failState":"无考试日时显示设置/返回入口","retire":"从 exam.shell 挂载表摘除，其余两带正常显示","version":"0.0.1","slice":"P0","contractSource":"应用/src/exam/hero.js","protoFile":"modules/exam.hero.js"},{"id":"exam.map","kind":"module","name":"六科同构作战图","role":"六科同一组件展示学科→章→节→知识点→能力→题型，只换数据","source":"应用/src/exam/map.js","style":"应用/styles/exam.css","data":"content/learning/section-labs.json; 应用/data/map.js; 学习证据","acceptance":["六科同组件、数据驱动；遮掉科名仍像原生","点开同一棵树可到节/知识点/题型"],"owner":"learning","layer":"S3","slot":"#exam .exam-map","entry":"#exam","failState":"某科数据缺失显示该科空态，不影响其他科","retire":"从 exam.shell 挂载表摘除，Hero 与诊断仍可用","version":"0.0.1","slice":"P0","contractSource":"应用/src/exam/map.js","protoFile":"modules/exam.map.js"},{"id":"exam.paper","kind":"module","name":"练习入口","role":"按章/题型/难度抽题并进入练习，不判卷（交 P-203）","source":"应用/src/exam/paper.js","style":"应用/styles/exam.css","data":"现有题库 content/quiz/*","acceptance":["按条件抽题可进入练习会话","不新建题库；不判答案"],"owner":"learning","layer":"S3","slot":"#exam .exam-paper","entry":"#exam","failState":"无题可抽时显示缺题缺口与下一动作","retire":"从 exam.shell 挂载表摘除，其余块不塌","version":"0.0.1","slice":"P0","contractSource":"应用/src/exam/paper.js","protoFile":"modules/exam.paper.js"},{"id":"exam.card","kind":"module","name":"一题九面解剖卡","role":"渲染同一 qid 的九面字段，折叠呈现，不改答案","source":"应用/src/exam/card.js","style":"应用/styles/exam.css","data":"回执/P-209/qj-sx-fx-031-37-nine-faces.v0.json; content/exam/*","acceptance":["九面字段全部可展开","来源/状态可见；无来源标待核"],"owner":"learning","layer":"S3","slot":"#exam .exam-card","entry":"#exam","failState":"字段缺失显示空态与来源链接","retire":"从 exam.shell 挂载表摘除，做题/回炉主链不塌","version":"0.0.1","slice":"P0","contractSource":"应用/src/exam/card.js","protoFile":"modules/exam.card.js"},{"id":"exam.diagnose","kind":"module","name":"诊断矩阵","role":"能力×学科、错因、缺题矩阵，读现有证据，不补题","source":"应用/src/exam/diagnose.js","style":"应用/styles/exam.css","data":"P-203 证据; P-204 回炉; content/exam/tables.json","acceptance":["三矩阵可折叠展开","可按科目筛；点开可到错题/回炉"],"owner":"learning","layer":"S3","slot":"#exam .exam-diagnose","entry":"#exam","failState":"证据为空显示空态与下一步","retire":"从 exam.shell 挂载表摘除，Hero 与地图仍可用","version":"0.0.1","slice":"P0","contractSource":"应用/src/exam/diagnose.js","protoFile":"modules/exam.diagnose.js"},{"id":"exam.hero.countdown","kind":"part","name":"倒计时","role":"考试日→还剩几天（唯一源 P-208）","source":"应用/src/exam/parts/countdown.js","style":"应用/styles/exam.css","data":"P-208 stage-pack 考试日","acceptance":["由 P-208 单一源读日期；无日期显示空态"],"owner":"learning","layer":"S4","slot":"#exam .exam-hero [data-exam=countdown]","entry":"#exam","failState":"缺日期显示‘未设考试日’","retire":"hero 中移除本零件，hero 其余部分不塌","version":"0.0.1","slice":"P0","contractSource":"应用/src/exam/parts/countdown.js","protoFile":"modules/exam.hero.countdown.js"},{"id":"exam.hero.next","kind":"part","name":"今日一件事","role":"按权重→薄弱→到期排今天先做哪题，可换一个/先不做","source":"应用/src/exam/parts/hero-next.js","style":"应用/styles/exam.css","data":"P-201 todayPlan; P-204 dueQueue","acceptance":["展示一条今天先做并给开始按钮","换一个可重新排序；先不做有退路"],"owner":"learning","layer":"S4","slot":"#exam .exam-hero [data-exam=next]","entry":"#exam","failState":"无到期任务显示空态与去选章入口","retire":"hero 中移除本零件，hero 其余部分不塌","version":"0.0.1","slice":"P0","contractSource":"应用/src/exam/parts/hero-next.js","protoFile":"modules/exam.hero.next.js"},{"id":"exam.map.subject","kind":"part","name":"学科行","role":"一科一行（六科同组件，只换数据）","source":"应用/src/exam/parts/map-subject.js","style":"应用/styles/exam.css","data":"content/learning/section-labs.json; 学习证据","acceptance":["六科同组件渲染；每行含科名/权重/进度/最薄弱1项/去练"],"owner":"learning","layer":"S4","slot":"#exam .exam-map [data-exam=subject]","entry":"#exam","failState":"单科缺数据显示该科空态","retire":"map 中移除单科行，其余五科仍显示","version":"0.0.1","slice":"P0","contractSource":"应用/src/exam/parts/map-subject.js","protoFile":"modules/exam.map.subject.js"},{"id":"exam.map.tree","kind":"part","name":"章节折叠树","role":"学科→章→节→知识点→能力→题型折叠树","source":"应用/src/exam/parts/map-tree.js","style":"应用/styles/exam.css","data":"content/learning/section-labs.json; 应用/data/map.js","acceptance":["节点可折叠展开","节/知识点可点开看对应题/学习节"],"owner":"learning","layer":"S4","slot":"#exam .exam-map [data-exam=tree]","entry":"#exam","failState":"无子节点显示空态，不报错","retire":"map 中移除树零件，学科行与去练仍可用","version":"0.0.1","slice":"P0","contractSource":"应用/src/exam/parts/map-tree.js","protoFile":"modules/exam.map.tree.js"},{"id":"exam.card.nine","kind":"part","name":"九面字段渲染","role":"九面字段折叠渲染，不一堵墙","source":"应用/src/exam/parts/card-nine.js","style":"应用/styles/exam.css","data":"回执/P-209/qj-sx-fx-031-37-nine-faces.v0.json","acceptance":["九面逐面可折叠展开","空白 gap 字段显示缺口而非编造"],"owner":"learning","layer":"S4","slot":"#exam .exam-card [data-exam=nine]","entry":"#exam","failState":"字段缺失显示空态与来源链接","retire":"card 中移除九面渲染，card.source 仍显示来源状态","version":"0.0.1","slice":"P0","contractSource":"应用/src/exam/parts/card-nine.js","protoFile":"modules/exam.card.nine.js"},{"id":"exam.entry","kind":"entry","name":"应试入口注册","role":"注册入口到现有导航/命令面板，同一动作源","source":"应用/src/exam/entry.js","style":"应用/styles/exam.css","data":"应用/config/capabilities.json（拟登记 exam 入口）","acceptance":["不新增一级导航；学情·周报「备考模式」/子导航「应试」可进 #exam"],"owner":"learning","layer":"S2","slot":"学情·周报「备考模式」/ 解行相应子导航「应试」","entry":"#exam","failState":"入口不可用回退到 #knowledge 并在控制台留错","retire":"摘除入口注册，现有导航其余项正常","version":"0.0.1","slice":"P0","contractSource":"应用/src/exam/entry.js","protoFile":"modules/exam.entry.js"}]};
+window.__EXAM_DATA__ = {"six":{"schemaVersion":"exam-nine-face/v0","schemaExt":"v0.1-ext","schemaExtNote":"schemaVersion 与首棒 qj-sx-fx-031-37-nine-faces.v0.json 保持 exam-nine-face/v0；本稿扩展字段：status、evidenceLevel、gap、questionIdKind、sectionStats、summary、gaps（不破坏九面 text/refs 结构）。","kind":"six-subject-nine-face-sample","relay":"P-209 第二棒 · 六科九面数据铺开","generatedAt":"2026-12-29","revisedAt":"2026-12-29（复核修正回写）","schemaRef":"回执/P-209/qj-sx-fx-031-37-nine-faces.v0.json","faceOrder":["核心考察","考察方向","处理路径","核心判断依据","高中语境","涉及概念","备考提示","主导因素","影响因素"],"statusLegend":{"filled":"该面有据可填：text 非空、refs 非空；evidenceLevel=question 表示取自该样板题本身（题干/答案/解析/meta，以及 question-map 对该题的归节、归型、level、status 挂接元数据），section 表示取自节级知识图/题型定义/节点卡/实验挂接，mixed 表示两者兼有","gap":"无据可填：text 为空字符串、refs 为空，gap 写明缺什么、归谁补","rule":"refs 只列该面 text 实际用到的源；同一节内如某字段既含题目来源又含节级字段，按兼有标 mixed，不虚标单源"},"summary":{"subjects":6,"sections":["YW-1-1","YY-0-2","SX-4-4","WL-3-4","HX-1-2","SW-1-2"],"filledFaces":52,"gapFaces":2,"bySection":{"YW-1-1":{"filled":9,"gap":0,"questionId":"deepen-KK.v1.json#items[57]"},"YY-0-2":{"filled":9,"gap":0,"questionId":"QJ-YY-YD-002-01"},"SX-4-4":{"filled":9,"gap":0,"questionId":"TEXTBOOK-SX-57"},"WL-3-4":{"filled":7,"gap":2,"questionId":"TEXTBOOK-WL-143"},"HX-1-2":{"filled":9,"gap":0,"questionId":"deepen-KK.v1.json#items[28]"},"SW-1-2":{"filled":9,"gap":0,"questionId":"deepen-KK.v1.json#items[40]"}}},"subjects":[{"sectionId":"YW-1-1","subject":"YW","subjectName":"语文","book":"语文·必修上册","chapter":"第一单元","sectionTitle":"沁园春·长沙","schemaVersion":"exam-nine-face/v0","kind":"question-nine-face","questionId":"deepen-KK.v1.json#items[57]","questionIdKind":"locator","questionTitle":"沁园春长沙名句默写","questionSource":"content/quarantine/quiz/deepen-KK.v1.json","questionStatus":"quarantine（隔离区自编题，未准入）","status":"draft","sourceStatus":"样板：deepen-KK.v1.json items[57]「沁园春长沙名句默写」，位于 content/quarantine/quiz（隔离区），meta 标“自编题”“已核”；question-map 无 YW-1-1 条目；仅作九面字段结构验证，不作为准入题；准入归 P-400","sourceRefs":["content/quarantine/quiz/deepen-KK.v1.json#沁园春长沙名句默写","content/knowledge/map.json#YW-1-1"],"sectionStats":{"sectionId":"YW-1-1","book":"语文·必修上册","chapter":"第一单元","sectionTitle":"沁园春·长沙","knowledgeMap":{"nodes":7,"errors":3},"questionMap":{"count":0,"byStatus":{},"byType":{}},"types":{"defined":false,"count":0,"names":[]},"nodeCardNodes":0,"labs":[],"examChain":{"intentForSample":false}},"coverage":{"filled":9,"gap":0},"faces":{"核心考察":{"status":"filled","evidenceLevel":"question","text":"《沁园春·长沙》名句默写：已知上句“鹰击长空”，补下句“______；万类霜天竞自由”；考教材原文原字的准确默写（“鱼翔浅底”）。","refs":["content/quarantine/quiz/deepen-KK.v1.json#沁园春长沙名句默写"]},"考察方向":{"status":"filled","evidenceLevel":"question","text":"选择题式默写（给上句填下句），从“近义动词（别字）辨析”切入：选项以“翔/跃/游”等易混动词设干扰；最常见错法把“翔”写成“游/跃”。","refs":["content/quarantine/quiz/deepen-KK.v1.json#沁园春长沙名句默写"]},"处理路径":{"status":"filled","evidenceLevel":"question","text":"① 回忆《沁园春·长沙》上阕写景名句原句；② 核对原字“翔”与“浅底”，排除别字项（B“跃”、C“鸟翔深底”、D“游”）。","refs":["content/quarantine/quiz/deepen-KK.v1.json#沁园春长沙名句默写"]},"核心判断依据":{"status":"filled","evidenceLevel":"question","text":"默写以教材原文为准，近义字不算对；原句为“鹰击长空，鱼翔浅底；万类霜天竞自由”，选项 A“鱼翔浅底”与原句一致。","refs":["content/quarantine/quiz/deepen-KK.v1.json#沁园春长沙名句默写"]},"高中语境":{"status":"filled","evidenceLevel":"question","text":"统编版语文必修上册 第一单元《沁园春·长沙》；meta 路径字段为「必修上册 / 第一单元 / 沁园春·长沙」；考点表述为「名句默写」（上阕写景名句）。","refs":["content/quarantine/quiz/deepen-KK.v1.json#沁园春长沙名句默写"]},"涉及概念":{"status":"filled","evidenceLevel":"section","text":"名句默写与易错字：节级节点列有“默写易错字：橘、舸、寥廓、苍茫、峥嵘；‘万类霜天竞自由’的‘竞’非‘竟’”，以及“上阕‘看’字领起的写景层次（远近、俯仰、动静）”“借景抒情、动静结合、意象铺排、设问言志”（节级知识图，非该题解析）。","refs":["content/knowledge/map.json#YW-1-1"]},"备考提示":{"status":"filled","evidenceLevel":"mixed","text":"按原文原字背默：该题最常见错法是把“翔”写成“游/跃”；节级易错另提醒“橘、舸、寥廓、苍茫、峥嵘”与“竞”非“竟”。","refs":["content/quarantine/quiz/deepen-KK.v1.json#沁园春长沙名句默写","content/knowledge/map.json#YW-1-1"]},"主导因素":{"status":"filled","evidenceLevel":"question","text":"题干已给上句“鹰击长空”，决定答案的是原句下句的原字“翔”“浅底”（“鱼翔浅底”），不是近义动词。","refs":["content/quarantine/quiz/deepen-KK.v1.json#沁园春长沙名句默写"]},"影响因素":{"status":"filled","evidenceLevel":"mixed","text":"干扰项：B“鱼跃浅底”（动词“跃”与原句不符）、C“鸟翔深底”（意象与字均错）、D“鱼游浅底”（动词“游”与原句不符）；另节级易错提醒“竞”非“竟”。","refs":["content/quarantine/quiz/deepen-KK.v1.json#沁园春长沙名句默写","content/knowledge/map.json#YW-1-1"]}},"gaps":[{"id":"YW-1-1-G01","kind":"no-question-map-entry","detail":"content/learning/question-map.json 的 bySection 无 YW-1-1，entries 命中 0 条 → 题目—节—题型挂接缺位。","returnTo":"P-402 / P-401 / P-206"},{"id":"YW-1-1-G02","kind":"no-types-definition","detail":"content/learning/types.json 无 YW-1-1 节（语文节无题型定义）。","returnTo":"P-206 / P-402"},{"id":"YW-1-1-G03","kind":"candidate-in-quarantine","detail":"样板题「沁园春长沙名句默写」仅见 content/quarantine/quiz/deepen-KK.v1.json items[57]（隔离区、自编题、meta 标“已核”），非准入题；无 exam-chain intent/path/skill 记录。","returnTo":"P-400（准入）/ P-206（考法结构化）"}]},{"sectionId":"YY-0-2","subject":"YY","subjectName":"英语","book":"英语·必修第一册","chapter":"WELCOME UNIT","sectionTitle":"Reading and Thinking","schemaVersion":"exam-nine-face/v0","kind":"question-nine-face","questionId":"QJ-YY-YD-002-01","questionIdKind":"bank-id","questionTitle":"First Impressions — Han Jing 第一天结束时的感受","questionSource":"content/quarantine/quiz/quiz.json","questionStatus":"quarantine（隔离区，未准入）","status":"draft","sourceStatus":"样板：content/quarantine/quiz/quiz.json 的 QJ-YY-YD-002-01（单选，YY-B02 阅读理解，高考·阅读，易）；src=英语必修第一册 PDF p.10（Welcome Unit Reading and Thinking）；question-map 无 YY-0-2 条目；仅作九面字段结构验证，准入归 P-400","sourceRefs":["content/quarantine/quiz/quiz.json#QJ-YY-YD-002-01","content/knowledge/map.json#YY-0-2"],"sectionStats":{"sectionId":"YY-0-2","book":"英语·必修第一册","chapter":"WELCOME UNIT","sectionTitle":"Reading and Thinking","knowledgeMap":{"nodes":7,"errors":4},"questionMap":{"count":0,"byStatus":{},"byType":{}},"types":{"defined":false,"count":0,"names":[]},"nodeCardNodes":0,"labs":[],"examChain":{"intentForSample":false}},"coverage":{"filled":9,"gap":0},"faces":{"核心考察":{"status":"filled","evidenceLevel":"question","text":"《First Impressions》阅读理解推断（inference）：根据语篇判断 Han Jing 在高中第一天结束时（by the end of her first senior high school day）的感受。","refs":["content/quarantine/quiz/quiz.json#QJ-YY-YD-002-01"]},"考察方向":{"status":"filled","evidenceLevel":"question","text":"单选阅读理解题（YY-B02 阅读理解，dim=高考·阅读，lv=易）：从“按时段追踪人物情感、取结尾状态”切入（exp: Step: track feelings at the timestamps and pick the closing state）。","refs":["content/quarantine/quiz/quiz.json#QJ-YY-YD-002-01"]},"处理路径":{"status":"filled","evidenceLevel":"mixed","text":"Step: track feelings at the timestamps and pick the closing state——按时间点梳理情感（7:00 a.m. / 12:30 p.m. / 5:32 p.m. / 10:29 p.m.，钟点取自节级知识图）；排除与结尾矛盾的选项（A、D 保留早期焦虑，B 反转“But I was wrong”），选结尾状态 C。","refs":["content/quarantine/quiz/quiz.json#QJ-YY-YD-002-01","content/knowledge/map.json#YY-0-2"]},"核心判断依据":{"status":"filled","evidenceLevel":"question","text":"Page 10 states she did not feel awkward or frightened at all, and she believed she would make new friends while missing junior high friends.（原文依据 p.10；干扰项与结尾矛盾）","refs":["content/quarantine/quiz/quiz.json#QJ-YY-YD-002-01"]},"高中语境":{"status":"filled","evidenceLevel":"mixed","text":"英语必修第一册 PDF p.10（Welcome Unit Reading and Thinking）——《First Impressions》；高考·阅读 单选，难度 易；节级为 YY-0-2「Reading and Thinking」（WELCOME UNIT）。","refs":["content/quarantine/quiz/quiz.json#QJ-YY-YD-002-01","content/knowledge/map.json#YY-0-2"]},"涉及概念":{"status":"filled","evidenceLevel":"section","text":"语篇：First Impressions（Han Jing's World）；情绪词 happy, anxious, excited, annoyed, frightened；词汇 senior high school, anxious, impression, concentrate on, experiment；节级易错：anxious 是“焦虑的”，impression 是“印象”，make a good first impression 是“留下好印象”。","refs":["content/knowledge/map.json#YY-0-2"]},"备考提示":{"status":"filled","evidenceLevel":"mixed","text":"推断必须贴文本，不靠标题（inference must follow the text, not the title）；按时间点追踪情感变化，区分开头焦虑与结尾状态；节级易错提醒“情感曲线按时间抓……不能混成一条直线”。","refs":["content/quarantine/quiz/quiz.json#QJ-YY-YD-002-01","content/knowledge/map.json#YY-0-2"]},"主导因素":{"status":"filled","evidenceLevel":"question","text":"题干问 by the end of her first senior high school day（结尾状态）；原文 p.10 的陈述（did not feel awkward or frightened at all；believed she would make new friends while missing junior high friends）决定答案。","refs":["content/quarantine/quiz/quiz.json#QJ-YY-YD-002-01"]},"影响因素":{"status":"filled","evidenceLevel":"question","text":"干扰项：A and D keep the early anxiety；B reverses “But I was wrong”；边界：early-morning anxiety is a starting state, not the final feeling；inference must follow the text, not the title。","refs":["content/quarantine/quiz/quiz.json#QJ-YY-YD-002-01"]}},"gaps":[{"id":"YY-0-2-G01","kind":"no-question-map-entry","detail":"content/learning/question-map.json 的 bySection 无 YY-0-2，entries 命中 0 条 → 题目—节—题型挂接缺位。","returnTo":"P-402 / P-401 / P-206"},{"id":"YY-0-2-G02","kind":"no-types-definition","detail":"content/learning/types.json 无 YY-0-2 节（英语节无题型定义）。","returnTo":"P-206 / P-402"},{"id":"YY-0-2-G03","kind":"candidate-in-quarantine","detail":"样板题 QJ-YY-YD-002-01 仅见 content/quarantine/quiz/quiz.json（隔离区）；src 英语必修第一册 PDF p.10（Welcome Unit Reading and Thinking）；无 exam-chain intent/path/skill 记录。","returnTo":"P-400（准入）/ P-206（考法结构化）"}]},{"sectionId":"SX-4-4","subject":"SX","subjectName":"数学","book":"数学·必修第一册","chapter":"第四章 指数函数与对数函数","sectionTitle":"4.4 对数函数","schemaVersion":"exam-nine-face/v0","kind":"question-nine-face","questionId":"TEXTBOOK-SX-57","questionIdKind":"bank-id","questionTitle":"4.4 对数函数 习题 第1题（求定义域）","questionSource":"content/quiz/banks/textbook-SX.json","questionStatus":"active（question-map TEXTBOOK-SX-57，2026-12-27 主线异源复核）","status":"draft","sourceStatus":"样板：TEXTBOOK-SX-57 位于 content/quiz/banks/textbook-SX.json（人教A版必修第一册 4.4 对数函数 习题 第1题），question-map 状态 active；仅作九面字段样板，不代改准入","sourceRefs":["content/quiz/banks/textbook-SX.json#TEXTBOOK-SX-57","content/learning/question-map.json#TEXTBOOK-SX-57","content/learning/types.json#SX-4-4-T2","content/learning/node-card.json#SX-4-4","content/knowledge/map.json#SX-4-4"],"sectionStats":{"sectionId":"SX-4-4","book":"数学·必修第一册","chapter":"第四章 指数函数与对数函数","sectionTitle":"4.4 对数函数","knowledgeMap":{"nodes":7,"errors":4},"questionMap":{"count":38,"byStatus":{"active":29,"needs-repair":9},"byType":{"SX-4-4-T1":2,"SX-4-4-T2":11,"SX-4-4-T3":9,"SX-4-4-T4":12,"SX-4-4-T5":4}},"types":{"defined":true,"count":5,"names":["SX-4-4-T1 对数函数定义与解析式","SX-4-4-T2 定义域值域与图象性质","SX-4-4-T3 比较大小与解对数方程不等式","SX-4-4-T4 反函数与图象对称","SX-4-4-T5 对数函数实际应用"]},"nodeCardNodes":7,"labs":[],"examChain":{"intentForSample":false}},"coverage":{"filled":9,"gap":0},"faces":{"核心考察":{"status":"filled","evidenceLevel":"question","text":"对数函数（根号复合）的定义域：求 y=√(log₂x) 与 y=√(log₀.₅(4x−3)) 的定义域；考“被开方数≥0、真数>0”及底数 0\u003ca\u003c1 时的单调性（题型 SX-4-4-T2）。","refs":["content/quiz/banks/textbook-SX.json#TEXTBOOK-SX-57","content/learning/types.json#SX-4-4-T2","content/learning/question-map.json#TEXTBOOK-SX-57"]},"考察方向":{"status":"filled","evidenceLevel":"mixed","text":"教材习题（人教A版必修第一册 4.4 对数函数 习题 第1题；题型 SX-4-4-T2「定义域值域与图象性质」）：从“求定义域”切入（关键词 定义域）；第(2)小题含底数 0.5∈(0,1) 的递减情形。","refs":["content/learning/types.json#SX-4-4-T2","content/learning/question-map.json#TEXTBOOK-SX-57","content/quiz/banks/textbook-SX.json#TEXTBOOK-SX-57"]},"处理路径":{"status":"filled","evidenceLevel":"question","text":"（1）需 log₂x≥0，即 x≥1，定义域［1，+∞）；（2）需 log₀.₅(4x−3)≥0 且 4x−3>0；由 y=log₀.₅u 递减，log₀.₅(4x−3)≥0=log₀.₅1，得 0\u003c4x−3≤1，即 3/4\u003cx≤1。","refs":["content/quiz/banks/textbook-SX.json#TEXTBOOK-SX-57"]},"核心判断依据":{"status":"filled","evidenceLevel":"mixed","text":"被开方数须非负：log₂x≥0 ⇔ x≥1；log₀.₅(4x−3)≥0 时因 y=log₀.₅u 递减（底数 0.5∈(0,1)）不等号反向，得 0\u003c4x−3≤1，同时真数 4x−3>0。节级易错同向：解对数不等式先保证真数大于 0，再按单调性化同底。","refs":["content/quiz/banks/textbook-SX.json#TEXTBOOK-SX-57","content/knowledge/map.json#SX-4-4"]},"高中语境":{"status":"filled","evidenceLevel":"question","text":"人教A版必修第一册 第四章 指数函数与对数函数 4.4 对数函数 习题 第1题（sourceRef）；question-map 归节 SX-4-4、题型 SX-4-4-T2，level A，status active（2026-12-27 主线异源复核）。","refs":["content/quiz/banks/textbook-SX.json#TEXTBOOK-SX-57","content/learning/question-map.json#TEXTBOOK-SX-57"]},"涉及概念":{"status":"filled","evidenceLevel":"section","text":"对数函数定义域 (0,+∞)、a>1 递增 / 0\u003ca\u003c1 递减、过定点 (1,0)（节级节点，节点卡 SX-C-1225）；前置 4.3 对数运算、4.2 指数函数；后续 4.5 对数增长模型、反函数一般认识（本节 T4 已含反函数入门节点）。","refs":["content/learning/node-card.json#SX-4-4","content/knowledge/map.json#SX-4-4","content/learning/types.json#SX-4-4-T2"]},"备考提示":{"status":"filled","evidenceLevel":"mixed","text":"节级提示：定义域是 (0,+∞)，图象只在 y 轴右侧；解对数不等式先保证真数大于 0，再按单调性化同底；本题第(2)小题底数为 0.5（0\u003ca\u003c1），单调递减、不等号反向。","refs":["content/knowledge/map.json#SX-4-4","content/quiz/banks/textbook-SX.json#TEXTBOOK-SX-57"]},"主导因素":{"status":"filled","evidenceLevel":"question","text":"被开方数非负（log₂x≥0 / log₀.₅(4x−3)≥0）与真数 4x−3>0；底数 0.5 使 y=log₀.₅u 递减，解不等式时不等号反向。","refs":["content/quiz/banks/textbook-SX.json#TEXTBOOK-SX-57"]},"影响因素":{"status":"filled","evidenceLevel":"mixed","text":"易错/干扰：忘记真数 4x−3>0（solution 条件＋节级易错）；底数 0\u003ca\u003c1 时单调递减却仍按递增方向解不等式（由解析“递减、不等号反向”反推）；忽略根号要求被开方数≥0（由解析“需 log₂x≥0”反推）。","refs":["content/quiz/banks/textbook-SX.json#TEXTBOOK-SX-57","content/knowledge/map.json#SX-4-4"]}},"gaps":[{"id":"SX-4-4-G01","kind":"no-exam-chain","detail":"样板题 TEXTBOOK-SX-57 在 content/exam/intents|paths|skills 无对应记录（现有唯一 exam-chain 记录属 QJ-SX-FX-031-37）；九面第 1—4 面由题干+解析+题型定义派生，“考察方向 dim / 技能 failureModes”等结构化字段缺位。","returnTo":"P-206"},{"id":"SX-4-4-G02","kind":"needs-repair-items","detail":"SX-4-4 的 38 条中 9 条 needs-repair（missing-answer、missing-solution），本样板题 TEXTBOOK-SX-57 为 29 条 active 之一。","returnTo":"P-402 / P-401"}]},{"sectionId":"WL-3-4","subject":"WL","subjectName":"物理","book":"物理·必修第一册","chapter":"第三章 相互作用——力","sectionTitle":"4 力的合成和分解","schemaVersion":"exam-nine-face/v0","kind":"question-nine-face","questionId":"TEXTBOOK-WL-143","questionIdKind":"bank-id","questionTitle":"4 力的合成和分解 教材习题（合力范围与极值）","questionSource":"content/quiz/banks/textbook-WL.json","questionStatus":"needs-repair（question-map TEXTBOOK-WL-143，missing-answer、missing-solution）","status":"draft","sourceStatus":"样板：TEXTBOOK-WL-143 位于 content/quiz/banks/textbook-WL.json（人教A版物理必修第一册 第三章 相互作用——力 4 力的合成和分解，OCR 摘录），question-map 状态 needs-repair（missing-answer、missing-solution）：无答案/解析，对应九面标 gap；不代改状态","sourceRefs":["content/quiz/banks/textbook-WL.json#TEXTBOOK-WL-143","content/learning/question-map.json#TEXTBOOK-WL-143","content/learning/types.json#WL-3-4-T1","content/knowledge/map.json#WL-3-4","content/learning/section-labs.json#WL-3-4"],"sectionStats":{"sectionId":"WL-3-4","book":"物理·必修第一册","chapter":"第三章 相互作用——力","sectionTitle":"4 力的合成和分解","knowledgeMap":{"nodes":0,"errors":4},"questionMap":{"count":7,"byStatus":{"needs-repair":7},"byType":{"WL-3-4-T1":1,"WL-3-4-T2":4,"WL-3-4-T3":2}},"types":{"defined":true,"count":3,"names":["WL-3-4-T1 合力与分力的范围","WL-3-4-T2 平行四边形定则作图与计算","WL-3-4-T3 斜面与正交分解"]},"nodeCardNodes":0,"labs":["WL-06"],"examChain":{"intentForSample":false}},"coverage":{"filled":7,"gap":2},"faces":{"核心考察":{"status":"filled","evidenceLevel":"question","text":"两个力的合力范围与极值：两个力 10 N 与 2 N，判断它们的合力能否等于 5 N、10 N、15 N，并求合力的最大值与最小值（题型 WL-3-4-T1「合力与分力的范围」）。","refs":["content/quiz/banks/textbook-WL.json#TEXTBOOK-WL-143","content/learning/types.json#WL-3-4-T1","content/learning/question-map.json#TEXTBOOK-WL-143"]},"考察方向":{"status":"filled","evidenceLevel":"mixed","text":"教材习题（题型 WL-3-4-T1「合力与分力的范围」）：从“两个分力的合力范围与极值”切入（关键词 合力/分力/最大值/最小值/范围）；未命中作图计算与斜面分解时归入本型（types.questionRule）。","refs":["content/learning/types.json#WL-3-4-T1","content/learning/question-map.json#TEXTBOOK-WL-143","content/quiz/banks/textbook-WL.json#TEXTBOOK-WL-143"]},"处理路径":{"status":"gap","evidenceLevel":null,"text":"","refs":[],"gap":"本题 TEXTBOOK-WL-143（以及 WL-3-4 七条教材题）在 question-map 为 needs-repair（missing-answer、missing-solution），题库 hasAnswer=false、hasSolution=false，无本题答案/解析可据 → 处理路径不能派生；隔离库另有同考点带解析候选（如 quiz.json QD-WL-LX-043-15），未准入未挂节，仅作 P-402 修复参照，不替代本题答案。"},"核心判断依据":{"status":"gap","evidenceLevel":null,"text":"","refs":[],"gap":"同上：本题（及 WL-3-4 七条教材题）无答案与解析，缺“核心判断依据”（第一眼该判断什么）的直接依据；节级易错虽给出合力范围 |F1−F2| ≤ F ≤ F1+F2，但未经该题解析确认，不代填。"},"高中语境":{"status":"filled","evidenceLevel":"question","text":"人教A版物理必修第一册 第三章 相互作用——力「4 力的合成和分解」教材习题（OCR 摘录，章节 第三章 相互作用--力）；question-map 归节 WL-3-4、题型 WL-3-4-T1。","refs":["content/quiz/banks/textbook-WL.json#TEXTBOOK-WL-143","content/learning/question-map.json#TEXTBOOK-WL-143","content/knowledge/map.json#WL-3-4"]},"涉及概念":{"status":"filled","evidenceLevel":"section","text":"合力、分力、合力范围（节级易错：|F1−F2| ≤ F ≤ F1+F2，两分力夹角越大合力越小）；题型 T1 关键词 合力/分力/最大值/最小值/范围；节内无知识点节点卡（node-card WL-3-4 nodes={}）。","refs":["content/knowledge/map.json#WL-3-4","content/learning/types.json#WL-3-4-T1","content/learning/node-card.json#WL-3-4"]},"备考提示":{"status":"filled","evidenceLevel":"section","text":"节级易错：合力不一定大于任一分力；两分力夹角越大合力越小，范围 |F1−F2| ≤ F ≤ F1+F2；力的合成不能直接把大小相加，必须按定则作图或计算；配套实验 WL-06「验证力的平行四边形定则」。","refs":["content/knowledge/map.json#WL-3-4","content/learning/section-labs.json#WL-3-4"]},"主导因素":{"status":"filled","evidenceLevel":"mixed","text":"题面给出两分力大小 10 N 与 2 N 及待判值 5 N、10 N、15 N；节级易错给出合力范围 |F1−F2| ≤ F ≤ F1+F2（具体结论待答案/解析修复后确认）。","refs":["content/quiz/banks/textbook-WL.json#TEXTBOOK-WL-143","content/knowledge/map.json#WL-3-4"]},"影响因素":{"status":"filled","evidenceLevel":"section","text":"易错/干扰（节级）：误以为合力一定大于任一分力；忽略“两分力夹角越大合力越小”；把力的合成当成大小直接相加。","refs":["content/knowledge/map.json#WL-3-4"]}},"gaps":[{"id":"WL-3-4-G01","kind":"no-answer-solution","detail":"WL-3-4 的 7 条教材题全部 needs-repair（missing-answer、missing-solution）；样板题 TEXTBOOK-WL-143 题库 hasAnswer=false、hasSolution=false → 「处理路径」「核心判断依据」两面标 gap。隔离库另有同考点带解析候选（quiz.json QD-WL-LX-043-15、WL-TK-018 等），未准入、未挂 question-map，只作 P-402 修复参照，不能代填本题。","returnTo":"P-402（修复）/ P-401（准入）"},{"id":"WL-3-4-G02","kind":"no-node-card","detail":"content/learning/node-card.json WL-3-4 nodes={}；content/knowledge/map.json WL-3-4 nodes=[] → 节内无知识点节点卡，涉及概念只能依节级 errors 与题型关键词（evidenceLevel=section）。","returnTo":"P-402 / P-206"},{"id":"WL-3-4-G03","kind":"no-exam-chain","detail":"无 content/exam/intents|paths|skills 记录。","returnTo":"P-206"}]},{"sectionId":"HX-1-2","subject":"HX","subjectName":"化学","book":"化学·必修第一册","chapter":"第一章 物质及其变化","sectionTitle":"第二节 离子反应","schemaVersion":"exam-nine-face/v0","kind":"question-nine-face","questionId":"deepen-KK.v1.json#items[28]","questionIdKind":"locator","questionTitle":"离子大量共存判断","questionSource":"content/quarantine/quiz/deepen-KK.v1.json","questionStatus":"quarantine（隔离区自编题，未准入）","status":"draft","sourceStatus":"样板：deepen-KK.v1.json items[28]「离子大量共存判断」，位于 content/quarantine/quiz（隔离区），meta 标“自编题”“已核”；question-map HX-1-2 的 9 条教材题全部 needs-repair；仅作九面字段结构验证，不作为准入题；准入归 P-400","sourceRefs":["content/quarantine/quiz/deepen-KK.v1.json#离子大量共存判断","content/learning/types.json#HX-1-2-T3","content/knowledge/map.json#HX-1-2","content/learning/node-card.json#HX-1-2"],"sectionStats":{"sectionId":"HX-1-2","book":"化学·必修第一册","chapter":"第一章 物质及其变化","sectionTitle":"第二节 离子反应","knowledgeMap":{"nodes":8,"errors":4},"questionMap":{"count":9,"byStatus":{"needs-repair":9},"byType":{"HX-1-2-T1":3,"HX-1-2-T2":1,"HX-1-2-T3":5}},"types":{"defined":true,"count":3,"names":["HX-1-2-T1 电解质与电离","HX-1-2-T2 离子方程式书写与正误","HX-1-2-T3 离子共存判断"]},"nodeCardNodes":8,"labs":["HX-LAB-1.2","HX-LAB-1.3"],"examChain":{"intentForSample":false}},"coverage":{"filled":9,"gap":0},"faces":{"核心考察":{"status":"filled","evidenceLevel":"question","text":"离子大量共存的判断：离子能否大量共存，依据是是否生成沉淀、气体、弱电解质或发生氧化还原反应；从四组离子中选出能大量共存的一组。","refs":["content/quarantine/quiz/deepen-KK.v1.json#离子大量共存判断","content/learning/types.json#HX-1-2-T3"]},"考察方向":{"status":"filled","evidenceLevel":"question","text":"单选题（据 A–D 四选项与单一答案判断；离子共存判断，题型 HX-1-2-T3）：给四组离子判断可共存；关键一步逐组查沉淀气体配对；最常见错法只看阳离子或只看阴离子。","refs":["content/quarantine/quiz/deepen-KK.v1.json#离子大量共存判断","content/learning/types.json#HX-1-2-T3"]},"处理路径":{"status":"filled","evidenceLevel":"question","text":"① 逐组检查是否生成沉淀、气体、弱电解质或发生氧化还原；② 有反应的组排除，留下无反应的一组。","refs":["content/quarantine/quiz/deepen-KK.v1.json#离子大量共存判断"]},"核心判断依据":{"status":"filled","evidenceLevel":"question","text":"有任一类反应发生即不能共存（边界）；逐组配对：A 中 Ag⁺ 与 Cl⁻ 生成 AgCl 沉淀；B 中 H⁺ 与 CO₃²⁻ 反应放出 CO₂；D 中 Ba²⁺ 与 SO₄²⁻ 生成 BaSO₄ 沉淀；C 组 K⁺、Na⁺、NO₃⁻、SO₄²⁻ 相互之间不生成沉淀、气体或弱电解质，可大量共存。","refs":["content/quarantine/quiz/deepen-KK.v1.json#离子大量共存判断"]},"高中语境":{"status":"filled","evidenceLevel":"question","text":"人教版化学必修第一册 第一章 物质及其变化 第二节 离子反应；meta 记“必修第一册 / 第一章 物质及其变化 / 第二节 离子反应……已核”；与 knowledge/map.json HX-1-2「第二节 离子反应」一致。","refs":["content/quarantine/quiz/deepen-KK.v1.json#离子大量共存判断","content/knowledge/map.json#HX-1-2"]},"涉及概念":{"status":"filled","evidenceLevel":"mixed","text":"离子共存判断；节内节点：电解质（HX-GN-003 等 4 张卡）、电离（HX-GN-205）、离子反应（HX-GN-004）、离子方程式（HX-GN-005）、离子共存判断（HX-C-0746）；该题上游“电解质与电离”、下游“离子方程式书写”（取自该题 meta）。","refs":["content/quarantine/quiz/deepen-KK.v1.json#离子大量共存判断","content/learning/node-card.json#HX-1-2","content/knowledge/map.json#HX-1-2"]},"备考提示":{"status":"filled","evidenceLevel":"mixed","text":"逐组检查是否生成沉淀、气体、弱电解质或发生氧化还原，不要只看阳离子或只看阴离子；节级易错：离子能否大量共存，看是否生成沉淀、气体、弱电解质（如水），或是否发生氧化还原反应。","refs":["content/quarantine/quiz/deepen-KK.v1.json#离子大量共存判断","content/knowledge/map.json#HX-1-2"]},"主导因素":{"status":"filled","evidenceLevel":"question","text":"组内任意两种离子之间是否发生反应（生成沉淀、气体、弱电解质或氧化还原反应）——有任一类反应发生即不能共存。","refs":["content/quarantine/quiz/deepen-KK.v1.json#离子大量共存判断"]},"影响因素":{"status":"filled","evidenceLevel":"question","text":"干扰因素：只看阳离子或只看阴离子（最常见错法）；具体配对 Ag⁺+Cl⁻→AgCl↓、H⁺+CO₃²⁻→CO₂↑、Ba²⁺+SO₄²⁻→BaSO₄↓。","refs":["content/quarantine/quiz/deepen-KK.v1.json#离子大量共存判断"]}},"gaps":[{"id":"HX-1-2-G01","kind":"candidate-in-quarantine","detail":"样板题「离子大量共存判断」仅见 content/quarantine/quiz/deepen-KK.v1.json items[28]（隔离区、自编题、meta 标“已核”），非准入题。","returnTo":"P-400 / P-401"},{"id":"HX-1-2-G02","kind":"needs-repair-items","detail":"question-map HX-1-2 的 9 条教材题全部 needs-repair（missing-answer、missing-solution）。","returnTo":"P-402 / P-401"},{"id":"HX-1-2-G03","kind":"no-exam-chain","detail":"无 content/exam/intents|paths|skills 记录。","returnTo":"P-206"},{"id":"HX-1-2-G04","kind":"empty-node-cards","detail":"node-card HX-1-2 中「电离方程式」「自由移动的离子」「原子守恒与电荷守恒」三节点无卡（[]）。","returnTo":"P-206 / P-402"}]},{"sectionId":"SW-1-2","subject":"SW","subjectName":"生物","book":"生物·必修1","chapter":"第1章 走近细胞","sectionTitle":"第2节 细胞的多样性和统一性","schemaVersion":"exam-nine-face/v0","kind":"question-nine-face","questionId":"deepen-KK.v1.json#items[40]","questionIdKind":"locator","questionTitle":"原核生物判断","questionSource":"content/quarantine/quiz/deepen-KK.v1.json","questionStatus":"quarantine（隔离区自编题，未准入）","status":"draft","sourceStatus":"样板：deepen-KK.v1.json items[40]「原核生物判断」，位于 content/quarantine/quiz（隔离区），meta 标“自编题”“已核”；question-map SW-1-2 的 5 条教材题全部 needs-repair；仅作九面字段结构验证，不作为准入题；准入归 P-400","sourceRefs":["content/quarantine/quiz/deepen-KK.v1.json#原核生物判断","content/learning/types.json#SW-1-2-T1","content/knowledge/map.json#SW-1-2","content/learning/node-card.json#SW-1-2"],"sectionStats":{"sectionId":"SW-1-2","book":"生物·必修1","chapter":"第1章 走近细胞","sectionTitle":"第2节 细胞的多样性和统一性","knowledgeMap":{"nodes":0,"errors":4},"questionMap":{"count":5,"byStatus":{"needs-repair":5},"byType":{"SW-1-2-T1":3,"SW-1-2-T2":1,"SW-1-2-T3":1}},"types":{"defined":true,"count":3,"names":["SW-1-2-T1 原核细胞与真核细胞的比较","SW-1-2-T2 细胞的多样性与统一性","SW-1-2-T3 显微镜观察与细胞结构辨析"]},"nodeCardNodes":0,"labs":["SW-01"],"examChain":{"intentForSample":false}},"coverage":{"filled":9,"gap":0},"faces":{"核心考察":{"status":"filled","evidenceLevel":"question","text":"原核生物的判断：以有无核膜包被的细胞核划分原核细胞与真核细胞；从酵母菌、蓝细菌、水稻、家兔中选出属于原核生物的一项。","refs":["content/quarantine/quiz/deepen-KK.v1.json#原核生物判断","content/learning/types.json#SW-1-2-T1"]},"考察方向":{"status":"filled","evidenceLevel":"question","text":"单选题（据选项与单一答案判断；原核细胞与真核细胞的比较，题型 SW-1-2-T1）：给生物类群判断原核生物；关键一步回忆常见原核真核类群；最常见错法把酵母菌当原核生物。","refs":["content/quarantine/quiz/deepen-KK.v1.json#原核生物判断","content/learning/types.json#SW-1-2-T1"]},"处理路径":{"status":"filled","evidenceLevel":"question","text":"① 回忆划分标准：有无核膜包被的细胞核；② 逐项判断类群，选出原核生物蓝细菌。","refs":["content/quarantine/quiz/deepen-KK.v1.json#原核生物判断"]},"核心判断依据":{"status":"filled","evidenceLevel":"question","text":"划分标准是有无核膜包被的细胞核：蓝细菌无以核膜包被的细胞核，属原核生物；酵母菌是真菌，水稻是植物，家兔是动物，三者都是真核生物（边界：真菌、植物、动物都是真核生物）。","refs":["content/quarantine/quiz/deepen-KK.v1.json#原核生物判断"]},"高中语境":{"status":"filled","evidenceLevel":"question","text":"人教版生物必修第一册 第1章 走近细胞 第2节 细胞的多样性和统一性；meta 记“必修1 / 第1章 走近细胞 / 第2节 细胞的多样性和统一性……已核”；与 knowledge/map.json SW-1-2 一致。","refs":["content/quarantine/quiz/deepen-KK.v1.json#原核生物判断","content/knowledge/map.json#SW-1-2"]},"涉及概念":{"status":"filled","evidenceLevel":"mixed","text":"原核细胞与真核细胞（有无核膜包被的细胞核）；节级易错：原核生物都是单细胞生物，但单细胞生物不一定是原核生物（如酵母菌、草履虫是真核生物）；细菌、蓝细菌、支原体等属于原核生物；原核细胞无成形细胞核、无染色体，DNA 环状裸露。","refs":["content/knowledge/map.json#SW-1-2","content/learning/types.json#SW-1-2-T1","content/quarantine/quiz/deepen-KK.v1.json#原核生物判断"]},"备考提示":{"status":"filled","evidenceLevel":"mixed","text":"先记划分标准（有无核膜包被的细胞核）再逐项判断类群；最常见错法把酵母菌当原核生物；节级易错：蓝细菌无叶绿体，但含藻蓝素和叶绿素，能进行光合作用。","refs":["content/quarantine/quiz/deepen-KK.v1.json#原核生物判断","content/knowledge/map.json#SW-1-2"]},"主导因素":{"status":"filled","evidenceLevel":"question","text":"关键是“有无核膜包被的细胞核”这一划分标准：蓝细菌无以核膜包被的细胞核（原核生物），其余三项都是真核生物。","refs":["content/quarantine/quiz/deepen-KK.v1.json#原核生物判断"]},"影响因素":{"status":"filled","evidenceLevel":"question","text":"干扰项：A 酵母菌（真菌，真核）、C 水稻（植物，真核）、D 家兔（动物，真核）；最常见错法把酵母菌当原核生物。","refs":["content/quarantine/quiz/deepen-KK.v1.json#原核生物判断"]}},"gaps":[{"id":"SW-1-2-G01","kind":"candidate-in-quarantine","detail":"样板题「原核生物判断」仅见 content/quarantine/quiz/deepen-KK.v1.json items[40]（隔离区、自编题、meta 标“已核”），非准入题。","returnTo":"P-400 / P-401"},{"id":"SW-1-2-G02","kind":"needs-repair-items","detail":"question-map SW-1-2 的 5 条教材题全部 needs-repair（missing-answer、missing-solution）。","returnTo":"P-402 / P-401"},{"id":"SW-1-2-G03","kind":"no-node-card","detail":"content/learning/node-card.json SW-1-2 nodes={}；content/knowledge/map.json SW-1-2 nodes=[]。","returnTo":"P-402 / P-206"},{"id":"SW-1-2-G04","kind":"no-exam-chain","detail":"无 content/exam/intents|paths|skills 记录。","returnTo":"P-206"}]}]},"stagePack":{"schema":"workbench/stage-pack/v0","id":"g1-final-2027","name":"高一上期末","phase":"高一上期末","version":"2026-12-29.0","updatedAt":"2026-12-29","window":{"start":"2026-12-27","end":"2027-01-29"},"examDate":{"date":"2027-01-25","status":"estimating","estimated":true,"expectedRange":["2027-01-19","2027-01-29"],"note":"估算 · 待学校通知（官方只公布 01-30 放寒假）"},"scope":{"sections":{"SX":{"core":["SX-4-4"],"safe":["SX-4-5"]},"WL":{"core":["WL-3-4"],"safe":[]},"HX":{"core":[],"safe":[]},"SW":{"core":[],"safe":[]}}},"passLine":{"section":{"minAttempts":20,"minRatio":0.8,"requireRelearnPass":true,"relearnWindowHours":48,"objectiveOnly":true,"text":"20 道基础题 ≥16（正确率 ≥80%）且错题回炉通过；自评不计"},"questionType":{"requireRetell":true,"requireTemplateRecite":true,"objectiveOnly":true,"text":"能复述思考角度 + 模板默出；自评不计"},"recitation":{"maxWrongChars":0,"objectiveOnly":true,"text":"默写零错字"},"wordlist":{"modes":["listen","read","write"],"allCorrect":true,"objectiveOnly":true,"text":"听 / 读 / 写全对"}},"budget":{"capacityMinPerDay":25,"minViableMin":5,"levels":[5,15,25,45,90]},"weekPlan":[{"week":1,"start":"2026-12-27","end":"2027-01-02","units":["SX-4-4"],"goal":"4.4 对数函数达到过关线","outputs":["读课本+例题","基础题 5—8 道","错因记录"]}],"tripwires":[{"id":"TW-01","signal":"activeStockUnderCore","op":"\u003c","value":30,"forDays":3,"action":"REFILL_WEEK"},{"id":"TW-02","signal":"dailyCapacityMin","op":"\u003c","value":15,"forDays":3,"action":"MIN_LOOP_ONLY"},{"id":"TW-03","signal":"passedRatioDelta","op":"==","value":0,"forDays":28,"action":"REVIEW_LOOP"},{"id":"TW-04","signal":"repairQueueNet","op":">","value":0,"forDays":14,"action":"STOP_NEW_REPAIR"}]},"todayPlan":{"schema":"workbench/today-plan/v0","date":"2026-12-27","capacityMin":30,"subjectName":"数学","sliceTitle":"4.4 对数函数","items":[{"unitId":"SX-4-4","taskId":"SX-4-4-read","title":"读课本 4.4 + 例题，说出定义域与图象要点","reasonCode":"R3","minutes":10},{"unitId":"SX-4-4","taskId":"SX-4-4-drill","title":"遮答案重做例题 + 基础题 5—8 道","reasonCode":"R3","minutes":20}],"deferred":[],"source":{"id":"stage-2027-gaoyi-shang-final","version":"2026-12-25"}},"firstSample":{"schemaVersion":"exam-nine-face/v0","kind":"question-nine-face","questionId":"QJ-SX-FX-031-37","subject":"SX","status":"example","sourceStatus":"样板：原题记录位于 content/quarantine/quiz/quiz.json（隔离区）；仅用于九面字段结构验证，不作为准入题；准入归 P-400","sourceRefs":["content/quarantine/quiz/quiz.json#QJ-SX-FX-031-37","content/exam/intents/X-INTENT-QJ-SX-FX-031-37.json","content/exam/paths/K-PATH-SX-0001.json","content/exam/skills/K-SK-SX-0001.json","content/exam/skills/K-SK-SX-0002.json"],"faces":{"核心考察":{"text":"抽象函数定义域：已知 f(x+1) 的定义域，求 f(x) 的定义域；考“定义域是自变量 x 的取值范围”这一概念。","refs":["content/exam/intents/X-INTENT-QJ-SX-FX-031-37.json","content/exam/skills/K-SK-SX-0001.json"]},"考察方向":{"text":"判断题（概念辨析 / 易错陷阱）；从“把内层 x+1 的取值范围误当 f 的自变量范围”切入，维度为“学科·辨界”。","refs":["content/exam/intents/X-INTENT-QJ-SX-FX-031-37.json"]},"处理路径":{"text":"① [0,2] 是 x 的范围；② x∈[0,2] ⇒ x+1∈[1,3]；③ 以 x+1 的范围作为 f 的自变量范围，得 f 的定义域 [1,3]；④ 端点 1、3 回代检查开闭。","refs":["content/exam/paths/K-PATH-SX-0001.json","content/exam/skills/K-SK-SX-0001.json","content/exam/skills/K-SK-SX-0002.json"]},"核心判断依据":{"text":"定义域永远指自变量 x 的范围；求出内层整体 g(x)=x+1 的范围后才是 f 的定义域；端点回代确认区间开闭。","refs":["content/exam/skills/K-SK-SX-0001.json","content/exam/skills/K-SK-SX-0002.json"]},"高中语境":{"text":"人教A版必修第一册“函数概念”；高中常见表述“已知 f(x+1) 的定义域是 [a,b]，求 f(x) 的定义域”；属高考·避坑判断题。","refs":["content/exam/skills/K-SK-SX-0001.json","content/exam/intents/X-INTENT-QJ-SX-FX-031-37.json","content/quarantine/quiz/quiz.json#QJ-SX-FX-031-37"]},"涉及概念":{"text":"函数定义域、区间表示、抽象函数、复合函数内层取值范围、换元、端点检验。","refs":["content/exam/skills/K-SK-SX-0001.json","content/exam/paths/K-PATH-SX-0001.json"]},"备考提示":{"text":"先写清“谁的范围”：给定的是 x 的范围，要求的是 f 的自变量范围；先算 x+1∈[1,3] 再作答；用端点回代检查开闭。","refs":["content/exam/skills/K-SK-SX-0001.json","content/exam/skills/K-SK-SX-0002.json"]},"主导因素":{"text":"已知定义域的主体是 x 而非 x+1；内层表达式 x+1 在 [0,2] 上的取值范围决定 f 的定义域。","refs":["content/exam/skills/K-SK-SX-0001.json","content/quarantine/quiz/quiz.json#QJ-SX-FX-031-37"]},"影响因素":{"text":"干扰因素：直接把 [0,2] 当作 f 的定义域；只做符号替换不追内层范围；忽略闭区间端点校验。","refs":["content/exam/intents/X-INTENT-QJ-SX-FX-031-37.json","content/exam/skills/K-SK-SX-0001.json"]}}},"sources":[{"id":"six","path":"盘点/项目体系/回执/P-209/六科九面样板数据-v0.1.json","note":"六科九面样板数据（第二棒修订版）","sha1_16":"e3e19e6a3c2373af","bytes":46968,"mtime":"2026-12-29T04:07:56.868Z"},{"id":"stagePack","path":"盘点/项目体系/回执/P-208/stage-pack.example.v0.json","note":"P-208 阶段包示例（考试日唯一源）","sha1_16":"fa56a3ad98647a3e","bytes":2243,"mtime":"2026-12-29T03:15:03.251Z"},{"id":"todayPlan","path":"盘点/项目体系/回执/P-201/todayPlan.example.json","note":"P-201 今日计划示例","sha1_16":"d7ccb01eb73292f7","bytes":642,"mtime":"2026-12-29T03:14:09.082Z"},{"id":"firstSample","path":"盘点/项目体系/回执/P-209/qj-sx-fx-031-37-nine-faces.v0.json","note":"首棒九面样板（无 status/evidenceLevel）","sha1_16":"891fa7362a641455","bytes":3300,"mtime":"2026-12-29T03:46:27.635Z"}]};
+</script>
+<script>
+/* ===== runtime ===== */
+/*
+ * P-209 应试板块第三棒 · 静态原型运行时（只读、无网络、纯字符串渲染）
+ * 约定：
+ *  - 每个模块文件独立注册到 ExamProto（一文件一 id），不互相 require；
+ *  - 父模块只通过 ctx.renderChild(id, payload) 调子模块，不直接调子模块函数；
+ *  - 任一模块缺失或渲染抛错 → 由运行时输出 data-fallback 占位，其余块照常显示（拿掉不塌）；
+ *  - 本文件可同时在浏览器与 Node vm 中运行，供 check-p209-prototype.mjs 做静态与拿掉检验。
+ */
+(function (root) {
+  'use strict';
+
+  var registry = {};
+  var order = [];
+
+  function meta() {
+    return (root.__EXAM_META__ && root.__EXAM_META__.modules) || [];
+  }
+
+  function metaOf(id) {
+    var list = meta();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === id) return list[i];
+    }
+    return null;
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function register(mod) {
+    if (!mod || !mod.id || typeof mod.render !== 'function') {
+      throw new Error('ExamProto.register: 缺少 id 或 render');
+    }
+    if (registry[mod.id]) {
+      throw new Error('ExamProto.register: 重复注册 ' + mod.id);
+    }
+    registry[mod.id] = mod;
+    order.push(mod.id);
+  }
+
+  function get(id) {
+    return registry[id] || null;
+  }
+
+  function has(id) {
+    return !!registry[id];
+  }
+
+  function list() {
+    return order.slice();
+  }
+
+  function fallbackHtml(id, reason, errText) {
+    var m = metaOf(id) || {};
+    var why = errText ? '渲染失败：' + errText : '模块未加载或不可用';
+    return '' +
+      '<div class="exam-fallback" data-fallback="' + esc(id) + '" role="status" data-reason="' + esc(reason) + '">' +
+      '<div class="fb-title">模块占位 · ' + esc(id) + (m.name ? '（' + esc(m.name) + '）' : '') + '</div>' +
+      '<div class="fb-body">' + esc(why) + '；已替换为占位，其余模块照常显示。</div>' +
+      '<div class="fb-state">失败态：' + esc(m.failState || '未登记 failState') + '</div>' +
+      '</div>';
+  }
+
+  var currentState = null;
+
+  function defaultState() {
+    var now = new Date();
+    var today = now.getFullYear() + '-' +
+      String(now.getMonth() + 1).padStart(2, '0') + '-' +
+      String(now.getDate()).padStart(2, '0');
+    return {
+      today: today,
+      cardSection: 'SX-4-4',
+      cardFirstSample: false,
+      nextIndex: 0,
+      nextDismissed: false,
+      diagSubject: 'all'
+    };
+  }
+
+  function withDefaults(state) {
+    var base = defaultState();
+    var out = {};
+    var k;
+    for (k in base) out[k] = base[k];
+    for (k in (state || {})) {
+      if (state[k] !== undefined && state[k] !== null) out[k] = state[k];
+    }
+    return out;
+  }
+
+  function renderModule(id, payload, state) {
+    var mod = registry[id];
+    if (!mod) {
+      return fallbackHtml(id, 'not-loaded');
+    }
+    var ctx = {
+      state: state,
+      data: payload,
+      esc: esc,
+      renderChild: function (childId, childPayload) {
+        return renderModule(childId, childPayload === undefined ? payload : childPayload, state);
+      },
+      meta: metaOf
+    };
+    try {
+      return mod.render(payload, ctx);
+    } catch (err) {
+      return fallbackHtml(id, 'render-error', String(err && err.message || err));
+    }
+  }
+
+  function renderPage(data, state) {
+    var st = withDefaults(state);
+    currentState = st;
+    if (!registry['exam.shell']) {
+      return '' +
+        '<div class="exam-missing" id="missing" data-fallback="exam.shell" role="alert">' +
+        '<h1>应试页不可用（exam.shell 未加载）</h1>' +
+        '<p>按契约：整页回退 #missing；现役返回入口：学情 › 状态 › 备考模式面板（#progress）/ 解行相应（#knowledge）；拟挂 #exam 未注册，归 P-300。</p>' +
+        '<div class="fb-state">失败态：子块加载失败显示空态与返回入口，不白屏 → #missing。</div>' +
+        '</div>';
+    }
+    return renderModule('exam.shell', data, st);
+  }
+
+  function daysBetween(fromYMD, toYMD) {
+    var a = Date.parse(String(fromYMD) + 'T00:00:00Z');
+    var b = Date.parse(String(toYMD) + 'T00:00:00Z');
+    if (isNaN(a) || isNaN(b)) return null;
+    return Math.round((b - a) / 86400000);
+  }
+
+  root.ExamProto = {
+    register: register,
+    get: get,
+    has: has,
+    list: list,
+    esc: esc,
+    renderModule: renderModule,
+    renderPage: renderPage,
+    fallbackHtml: fallbackHtml,
+    daysBetween: daysBetween,
+    withDefaults: withDefaults,
+    currentState: function () { return currentState; }
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+/* ===== module exam.shell ===== */
+/* exam.shell · 应试总装页（view）：只装配应试页布局与挂载各块，不写业务、不存数据 */
+(function (root) {
+  'use strict';
+  var EXAM = root.ExamProto;
+  EXAM.register({
+    id: 'exam.shell',
+    kind: 'view',
+    name: '应试总装页',
+    failState: '子块加载失败显示空态与返回入口，不白屏',
+    retire: '从路由与入口摘除，旧深链回 #missing',
+    render: function (data, ctx) {
+      function band(name, id, label) {
+        return '<section class="exam-band exam-band-' + name + '" id="band-' + name + '" data-band="' + name + '" aria-label="' + ctx.esc(label) + '">' +
+          ctx.renderChild(id) + '</section>';
+      }
+      return '' +
+        '<div class="exam-shell" id="exam" data-view="exam" data-module="exam.shell">' +
+          '<div class="shell-entry" data-slot="entry">' + ctx.renderChild('exam.entry') + '</div>' +
+          band('hero', 'exam.hero', '应试顶带') +
+          band('map', 'exam.map', '六科同构作战图') +
+          '<div class="exam-lower-band" data-lower-band="1" data-band-group="lower">' +
+            band('card', 'exam.card', '一题九面解剖卡') +
+            band('paper', 'exam.paper', '练习入口') +
+            band('diagnose', 'exam.diagnose', '诊断矩阵') +
+          '</div>' +
+          '<footer class="exam-footer" data-slot="footer">P-209 第三棒静态原型 · 离线只读预览 · 数据源单一（回执/P-208 · P-201 · P-209）· 未改 应用/ content/ 法/ 项目总表.json</footer>' +
+          '<div class="exam-toast" id="exam-toast" role="status" aria-live="polite" hidden></div>' +
+        '</div>';
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ===== module exam.hero ===== */
+/* exam.hero · 应试顶带：聚合倒计时、范围/过关线与今天先做一件事 */
+(function (root) {
+  'use strict';
+  var EXAM = root.ExamProto;
+  EXAM.register({
+    id: 'exam.hero',
+    kind: 'module',
+    name: '应试顶带',
+    failState: '无考试日时显示设置/返回入口',
+    retire: '从 exam.shell 挂载表摘除，其余两带正常显示',
+    render: function (data, ctx) {
+      var sp = (data && data.stagePack) || {};
+      var scope = (sp.scope && sp.scope.sections) || {};
+      var codes = Object.keys(scope);
+      var scopeText = codes.length
+        ? codes.map(function (code) {
+            var s = scope[code] || {};
+            var core = (s.core && s.core.length) ? s.core.join('、') : '待 P-208 补';
+            var safe = (s.safe && s.safe.length) ? s.safe.join('、') : '待 P-208 补';
+            return '<span class="scope-item"><b>' + ctx.esc(code) + '</b> 核心 ' + ctx.esc(core) + ' · 保险 ' + ctx.esc(safe) + '</span>';
+          }).join('')
+        : '<span class="muted">未设范围（P-208 stage-pack 无 scope）</span>';
+      var pass = (sp.passLine && sp.passLine.section) || null;
+      var budget = sp.budget || {};
+      var capacity = budget.capacityMinPerDay || budget.defaultMin;
+      var planBits = [];
+      if (sp.name) planBits.push('阶段：' + sp.name + (sp.phase && sp.phase !== sp.name ? '（' + sp.phase + '）' : ''));
+      if (sp.window && sp.window.start && sp.window.end) planBits.push('窗口：' + sp.window.start + ' → ' + sp.window.end);
+      if (pass && pass.text) planBits.push('过关线：' + pass.text);
+      if (capacity) planBits.push('每日容量：' + capacity + ' 分钟');
+      if (budget.minViableMin) planBits.push('最小可行：' + budget.minViableMin + ' 分钟');
+      return '' +
+        '<div class="exam-hero" data-module="exam.hero">' +
+          '<div class="hero-head"><span class="band-kicker">顶带 · HERO</span><h1>应试 · 备考模式</h1><span class="src-note">阶段包源：回执/P-208/stage-pack.example.v0.json（v' + ctx.esc(sp.version || '—') + '；已含现役 v1 defaultMin / window.examDate 只读适配）</span></div>' +
+          '<div class="hero-grid">' +
+            '<div class="hero-cell hero-cd">' + ctx.renderChild('exam.hero.countdown') + '</div>' +
+            '<div class="hero-cell hero-plan">' +
+              '<div class="cell-label">考试范围 / 过关线 / 预算</div>' +
+              '<div class="plan-scope">' + scopeText + '</div>' +
+              (planBits.length ? '<ul class="plan-list">' + planBits.map(function (x) { return '<li>' + ctx.esc(x) + '</li>'; }).join('') + '</ul>' : '<p class="muted">阶段包字段缺失，显示空态。</p>') +
+              '<p class="plan-note">口径：考试范围只来自 P-208 阶段包（示例仅列 SX/WL/HX/SW，HX/SW 待补，YW/YY 未列入）；六科卡表示九面样板覆盖，不代表 YW/YY 不考。</p>' +
+            '</div>' +
+            '<div class="hero-cell hero-next">' + ctx.renderChild('exam.hero.next') + '</div>' +
+          '</div>' +
+        '</div>';
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ===== module exam.map ===== */
+/* exam.map · 六科同构作战图（module）：六科同一组件，只换数据 */
+(function (root) {
+  'use strict';
+  var EXAM = root.ExamProto;
+  EXAM.register({
+    id: 'exam.map',
+    kind: 'module',
+    name: '六科同构作战图',
+    failState: '某科数据缺失显示该科空态，不影响其他科',
+    retire: '从 exam.shell 挂载表摘除，Hero 与诊断仍可用',
+    render: function (data, ctx) {
+      var six = (data && data.six) || {};
+      var subjects = six.subjects || [];
+      var cards = subjects.map(function (subj) {
+        return ctx.renderChild('exam.map.subject', { subject: subj, faceOrder: six.faceOrder || [] });
+      }).join('');
+      return '' +
+        '<div class="exam-map" data-module="exam.map">' +
+          '<div class="band-head"><span class="band-kicker">中带 · 六科同构</span><h2>六科同构卡 · 同一组件 × 六科数据</h2>' +
+            '<span class="src-note">数据源：回执/P-209/六科九面样板数据-v0.1.json（' + subjects.length + ' 节）</span></div>' +
+          '<div class="map-grid" data-count="' + subjects.length + '">' + cards + '</div>' +
+        '</div>';
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ===== module exam.paper ===== */
+/* exam.paper · 练习入口（module）：按节/题型看可抽题量并进入练习；不新建题库、不判卷（判分交 P-203） */
+(function (root) {
+  'use strict';
+  var EXAM = root.ExamProto;
+  EXAM.register({
+    id: 'exam.paper',
+    kind: 'module',
+    name: '练习入口',
+    failState: '无题可抽时显示缺题缺口与下一动作',
+    retire: '从 exam.shell 挂载表摘除，其余块不塌',
+    render: function (data, ctx) {
+      var six = (data && data.six) || {};
+      var subjects = (six.subjects || []).filter(Boolean);
+      var rows = subjects.map(function (s) {
+        var stats = s.sectionStats || {};
+        var qm = stats.questionMap || {};
+        var by = qm.byStatus || {};
+        var active = by.active || 0;
+        var nr = by['needs-repair'] || 0;
+        var count = (qm.count === null || qm.count === undefined) ? 0 : qm.count;
+        var typesCount = (stats.types && stats.types.count) ? stats.types.count : 0;
+        var status, action;
+        if (count === 0) {
+          status = '<span class="paper-gap">缺题：question-map 0 条（题—节未挂接）→ 下一动作：P-402 挂接 / P-206 题型定义</span>';
+          action = '<button type="button" class="btn" disabled>无题可抽</button>';
+        } else if (active === 0) {
+          status = '<span class="paper-gap">缺题：active 0 条，needs-repair ' + nr + ' 条 → 下一动作：P-402 修复答案/解析，P-401 准入</span>';
+          action = '<button type="button" class="btn" disabled>无题可抽</button>';
+        } else {
+          status = '<span>可抽 active ' + active + ' 条 <span class="muted">（needs-repair ' + nr + ' 条）</span></span>';
+          action = '<button type="button" class="btn btn-primary" data-action="draw-paper" data-section="' + ctx.esc(s.sectionId) + '">抽题去练</button>';
+        }
+        return '' +
+          '<tr data-paper-row="1" data-subj="' + ctx.esc(s.sectionId) + '">' +
+            '<td><b>' + ctx.esc(s.sectionId) + '</b> ' + ctx.esc(s.sectionTitle || '') + '</td>' +
+            '<td>' + typesCount + '</td>' +
+            '<td>' + active + '</td>' +
+            '<td>' + nr + '</td>' +
+            '<td>' + status + '</td>' +
+            '<td>' + action + '</td>' +
+          '</tr>';
+      }).join('');
+      return '' +
+        '<div class="exam-paper" data-module="exam.paper" data-stage="prototype">' +
+          '<div class="band-head"><span class="band-kicker">练习入口 · PAPER</span><h2>按节/题型进练习（不新建题库、不判答案）</h2><span class="src-note">数据源：六科九面样板数据 sectionStats.questionMap（content/learning/question-map.json 实测）· 样例态，非正式试卷结构</span></div>' +
+          '<div class="table-wrap"><table class="paper-table">' +
+            '<thead><tr><th>节</th><th>题型定义（个）</th><th>active</th><th>needs-repair</th><th>可抽/缺题状态</th><th>动作</th></tr></thead>' +
+            '<tbody>' + rows + '</tbody>' +
+          '</table></div>' +
+          '<p class="foot-note">按章/题型/难度抽题与判卷交 P-203；本原型不执行真实抽题，“抽题去练”只提示下一步，不伪造练习会话。</p>' +
+        '</div>';
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ===== module exam.card ===== */
+/* exam.card · 一题九面解剖卡容器（module）：来源/状态可见，九面由 exam.card.nine 折叠渲染 */
+(function (root) {
+  'use strict';
+  var EXAM = root.ExamProto;
+  EXAM.register({
+    id: 'exam.card',
+    kind: 'module',
+    name: '一题九面解剖卡',
+    failState: '字段缺失显示空态与来源链接',
+    retire: '从 exam.shell 挂载表摘除，做题/回炉主链不塌',
+    render: function (data, ctx) {
+      var six = (data && data.six) || {};
+      var subjects = six.subjects || [];
+      var st = ctx.state;
+      var showFirst = !!st.cardFirstSample && !!(data && data.firstSample);
+      var current = null;
+      for (var i = 0; i < subjects.length; i++) {
+        if (subjects[i].sectionId === st.cardSection) current = subjects[i];
+      }
+      if (!current && subjects.length) current = subjects[0];
+      var chips = subjects.map(function (s) {
+        var on = !showFirst && current && s.sectionId === current.sectionId;
+        return '<button type="button" class="chip' + (on ? ' chip-on' : '') + '" data-action="card-section" data-section="' + ctx.esc(s.sectionId) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          ctx.esc(s.subjectName || s.subject) + ' · ' + ctx.esc(s.sectionId) + '</button>';
+      }).join('');
+      if (data && data.firstSample) {
+        chips += '<button type="button" class="chip' + (showFirst ? ' chip-on' : '') + '" data-action="card-first" aria-pressed="' + (showFirst ? 'true' : 'false') + '">首棒样板 · ' + ctx.esc(data.firstSample.questionId) + '</button>';
+      }
+      var head, body;
+      if (showFirst) {
+        var fs = data.firstSample || {};
+        var refs = fs.sourceRefs || [];
+        head = '' +
+          '<div class="card-source">' +
+            '<div class="cs-row"><span class="cs-key">样板题</span><code>' + ctx.esc(fs.questionId || '—') + '</code> <span class="pill">' + ctx.esc(fs.status || 'example') + '</span></div>' +
+            '<div class="cs-row"><span class="cs-key">来源状态</span>' + ctx.esc(fs.sourceStatus || '未标来源（待核）') + '</div>' +
+            '<div class="cs-row"><span class="cs-key">sourceRefs</span>' + (refs.length ? refs.map(function (r) { return '<code>' + ctx.esc(r) + '</code>'; }).join('、') : '<span class="muted">无（来源待核）</span>') + '</div>' +
+            '<div class="cs-row"><span class="cs-key">字段说明</span>首棒样板只含九面 text/refs，无 status / evidenceLevel 标注 → 卡片如实标“样板”，不补造证据级别</div>' +
+          '</div>';
+        body = ctx.renderChild('exam.card.nine', { legacy: true, record: fs, faces: fs.faces || {}, faceOrder: Object.keys(fs.faces || {}) });
+      } else if (current) {
+        var refs2 = current.sourceRefs || [];
+        head = '' +
+          '<div class="card-source">' +
+            '<div class="cs-row"><span class="cs-key">样板题</span><code>' + ctx.esc(current.questionId || '—') + '</code> <span class="pill">' + ctx.esc(current.questionStatus || '—') + '</span> <span class="pill">' + ctx.esc(current.questionIdKind || '—') + '</span></div>' +
+            '<div class="cs-row"><span class="cs-key">节</span>' + ctx.esc(current.subjectName || current.subject) + ' · ' + ctx.esc(current.sectionId) + ' ' + ctx.esc(current.sectionTitle || '') + ' · ' + ctx.esc(current.book || '—') + '</div>' +
+            '<div class="cs-row"><span class="cs-key">来源状态</span>' + ctx.esc(current.sourceStatus || '未标来源（待核）') + '</div>' +
+            '<div class="cs-row"><span class="cs-key">sourceRefs</span>' + (refs2.length ? refs2.map(function (r) { return '<code>' + ctx.esc(r) + '</code>'; }).join('、') : '<span class="muted">无（来源待核）</span>') + '</div>' +
+          '</div>';
+        body = ctx.renderChild('exam.card.nine', { legacy: false, record: current, faces: current.faces || {}, faceOrder: six.faceOrder || [] });
+      } else {
+        head = '<div class="card-source"><span class="muted">九面样板数据缺失（空态）。</span></div>';
+        body = '<p class="muted">无样板记录可展示。</p>';
+      }
+      return '' +
+        '<div class="exam-card" data-module="exam.card">' +
+          '<div class="band-head"><span class="band-kicker">一题九面 · 解剖卡</span><h2>一题九面折叠卡（九面逐面展开，不铺一堵墙）</h2><span class="src-note">九面：核心考察 / 考察方向 / 处理路径 / 核心判断依据 / 高中语境 / 涉及概念 / 备考提示 / 主导因素 / 影响因素</span></div>' +
+          '<div class="card-chips" role="group" aria-label="选择题样">' + chips + '</div>' +
+          head +
+          '<div class="card-nine-slot">' + body + '</div>' +
+          '<div class="card-legend">图例：有据 · question＝取自样板题本身（题干/答案/解析/meta 及 question-map 挂接元数据）；mixed＝题+节兼有；section＝节级知识图/题型/节点卡；缺口＝无据不填（text 为空、refs 为空，写明归还谁）。</div>' +
+        '</div>';
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ===== module exam.diagnose ===== */
+/* exam.diagnose · 诊断矩阵（module）：能力 / 错因 / 缺题三矩阵折叠，读现有证据，不补题、不编造 */
+(function (root) {
+  'use strict';
+  var EXAM = root.ExamProto;
+  EXAM.register({
+    id: 'exam.diagnose',
+    kind: 'module',
+    name: '诊断矩阵',
+    failState: '证据为空显示空态与下一步',
+    retire: '从 exam.shell 挂载表摘除，Hero 与地图仍可用',
+    render: function (data, ctx) {
+      var six = (data && data.six) || {};
+      var subjects = (six.subjects || []).filter(Boolean);
+      var summary = six.summary || {};
+      var filter = ctx.state.diagSubject || 'all';
+      var shown = subjects.filter(function (s) { return filter === 'all' || s.sectionId === filter; });
+      var opts = '<option value="all"' + (filter === 'all' ? ' selected' : '') + '>全部六节</option>' + subjects.map(function (s) {
+        return '<option value="' + ctx.esc(s.sectionId) + '"' + (filter === s.sectionId ? ' selected' : '') + '>' + ctx.esc((s.subjectName || s.subject) + ' · ' + s.sectionId) + '</option>';
+      }).join('');
+
+      var chainOk = subjects.filter(function (s) { var c = (s.sectionStats || {}).examChain || {}; return !!c.intentForSample; }).length;
+      var gapTotal = subjects.reduce(function (a, s) { return a + ((s.gaps || []).length); }, 0);
+
+      var abilityRows = shown.map(function (s) {
+        var t = (s.sectionStats || {}).types || {};
+        var c = (s.sectionStats || {}).examChain || {};
+        return '<tr data-diag-row="ability" data-subj="' + ctx.esc(s.sectionId) + '"><td>' + ctx.esc(s.sectionId) + '</td><td>' + (t.defined ? (t.count || 0) : 0) + '（' + (t.defined ? '已定义' : '未定义') + '）</td><td>' + (c.intentForSample ? '已接入' : '未接入') + '</td></tr>';
+      }).join('');
+      var ability = '' +
+        '<details class="diag-box" data-diag="ability">' +
+          '<summary>能力矩阵 <span class="badge badge-gap">空态 · 证据未接入</span></summary>' +
+          '<div class="diag-body">' +
+            '<p class="diag-empty">能力维度证据未接入：P-203 作答证据与 P-206 能力枚举（理解/运算/推理/表达/建模/实验）均未落地 → 本矩阵不编造任何能力得分或掌握率。</p>' +
+            '<p class="diag-note">下一步：P-206 落能力枚举 + P-203 交作答结果后再填；当前只列可核的真实覆盖数据（题型定义 / exam-chain，六节样板题 ' + chainOk + '/' + subjects.length + ' 节接入 intent；全库 exam-chain 仅 1 条，属 QJ-SX-FX-031-37 他节；content/exam 的 format/contrast/tables 为考试事实层，归 subtab.exam）。</p>' +
+            '<div class="table-wrap"><table><thead><tr><th>节</th><th>题型定义</th><th>exam-chain</th></tr></thead><tbody>' + abilityRows + '</tbody></table></div>' +
+          '</div>' +
+        '</details>';
+
+      var errorRows = shown.map(function (s) {
+        var km = (s.sectionStats || {}).knowledgeMap || {};
+        return '<tr data-diag-row="error" data-subj="' + ctx.esc(s.sectionId) + '"><td>' + ctx.esc(s.sectionId) + '</td><td>' + (km.errors === undefined ? '—' : km.errors) + '</td><td class="muted">' + (km.nodes === undefined ? '—' : ('节点 ' + km.nodes)) + '</td><td class="muted">本矩阵未接 P-204 dueQueue 正式契约 / P-203 证据台账；现役本机回炉入口：#progress「错题回炉」卡（ls-quick error）、start-review、#practice「回炉」tab —— 合入时深链复用、不另造</td></tr>';
+      }).join('');
+      var error = '' +
+        '<details class="diag-box" data-diag="error">' +
+          '<summary>错因矩阵 <span class="badge badge-filled">节级易错条目（非作答错因）</span></summary>' +
+          '<div class="diag-body">' +
+            '<p class="diag-note">口径：只读 content/knowledge/map.json 的节级 errors 条数（教材/知识图侧易错），<b>不是</b>用户作答错因；本矩阵未接 P-204 dueQueue 正式队列（候选稿未合入）与 P-203 正式证据台账 → 不编造个人错因分布；现役本机回炉/复习链已有（#progress「错题回炉」ls-quick error、start-review、#practice「回炉」tab、review-engine），合入时复用既有动作/深链，不另造。</p>' +
+            '<div class="table-wrap"><table><thead><tr><th>节</th><th>节级易错条数</th><th>知识图节点（knowledge/map.json）</th><th>错题/回炉</th></tr></thead><tbody>' + errorRows + '</tbody></table></div>' +
+          '</div>' +
+        '</details>';
+
+      var gapRows = shown.map(function (s) {
+        var qm = (s.sectionStats || {}).questionMap || {};
+        var by = qm.byStatus || {};
+        var faces = s.faces || {};
+        var gapFaces = 0, k;
+        for (k in faces) if (faces[k] && faces[k].status === 'gap') gapFaces++;
+        var count = (qm.count === null || qm.count === undefined) ? 0 : qm.count;
+        return '<tr data-diag-row="gap" data-subj="' + ctx.esc(s.sectionId) + '"><td>' + ctx.esc(s.sectionId) + '</td><td>' + count + '</td><td>' + (by.active || 0) + '</td><td>' + (by['needs-repair'] || 0) + '</td><td>' + gapFaces + '</td><td>' + ((s.gaps || []).length) + '</td></tr>';
+      }).join('');
+      var gapList = shown.map(function (s) {
+        return (s.gaps || []).map(function (g) {
+          return '<li data-gap-id="' + ctx.esc(g.id) + '" data-subj="' + ctx.esc(s.sectionId) + '"><b>' + ctx.esc(g.id) + '</b> <span class="pill">' + ctx.esc(g.kind) + '</span> ' + ctx.esc(g.detail) + ' <span class="muted">→ 归还：' + ctx.esc(g.returnTo || '—') + '</span></li>';
+        }).join('');
+      }).join('');
+      var summaryText = '共 ' + gapTotal + ' 条缺口 · 九面有据 ' + (summary.filledFaces === undefined ? '—' : summary.filledFaces) + ' 面 / 缺口 ' + (summary.gapFaces === undefined ? '—' : summary.gapFaces) + ' 面 · 六科卡 ' + subjects.length + ' 张（合计 ' + (summary.filledFaces === undefined || summary.gapFaces === undefined ? '—' : (summary.filledFaces + summary.gapFaces)) + ' 面）';
+      var gap = '' +
+        '<details class="diag-box" data-diag="gap" open>' +
+          '<summary>缺题矩阵 <span class="badge badge-gap">' + ctx.esc(summaryText) + '</span></summary>' +
+          '<div class="diag-body">' +
+            '<p class="diag-note">口径：question-map 条数与 active / needs-repair 来自 content/learning/question-map.json 实测；九面缺口面与缺口条目来自 六科九面样板数据-v0.1.json 的 summary/gaps（无据不填，不补题）。</p>' +
+            '<p class="diag-summary" data-summary="1">汇总：' + ctx.esc(summaryText) + '</p>' +
+            '<div class="table-wrap"><table><thead><tr><th>节</th><th>question-map 条数</th><th>active</th><th>needs-repair</th><th>九面缺口面</th><th>缺口条目</th></tr></thead><tbody>' + gapRows + '</tbody></table></div>' +
+            '<details class="gap-detail"><summary>缺口明细（当前显示 ' + shown.length + ' 节）</summary><ul class="gap-list">' + (gapList || '<li class="muted">无缺口条目</li>') + '</ul></details>' +
+          '</div>' +
+        '</details>';
+
+      return '' +
+        '<div class="exam-diagnose" data-module="exam.diagnose">' +
+          '<div class="band-head"><span class="band-kicker">底带 · 诊断</span><h2>诊断矩阵（折叠）：能力 / 错因 / 缺题</h2>' +
+            '<label class="diag-filter">按科目筛 <select data-action="diag-filter" aria-label="按科目筛诊断矩阵">' + opts + '</select></label>' +
+          '</div>' +
+          ability + error + gap +
+          '<p class="foot-note">当前筛选：' + ctx.esc(filter === 'all' ? '全部六节' : filter) + ' · 证据为空时显示空态与下一步，不编造。</p>' +
+        '</div>';
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ===== module exam.hero.countdown ===== */
+/* exam.hero.countdown · 倒计时（part）：考试日读 P-208 阶段包；兼容 v0（examDate 对象）与现役 v1（window.examDate 字符串）只读适配 */
+(function (root) {
+  'use strict';
+  var EXAM = root.ExamProto;
+  function readExamDate(sp) {
+    var ed = sp && sp.examDate;
+    if (typeof ed === 'string' && ed) {
+      return {
+        date: ed,
+        status: sp.examDateStatus || '',
+        estimated: sp.examDateStatus === 'estimate' || sp.examDateStatus === 'estimating',
+        expectedRange: sp.expectedRange || (sp.window && sp.window.expectedRange),
+        note: sp.note || (sp.window && sp.window.note)
+      };
+    }
+    if (ed && typeof ed === 'object' && ed.date) return ed;
+    var w = sp && sp.window;
+    if (w && typeof w.examDate === 'string' && w.examDate) {
+      return {
+        date: w.examDate,
+        status: w.examDateStatus || '',
+        estimated: w.examDateStatus === 'estimate' || w.examDateStatus === 'estimating',
+        expectedRange: w.expectedRange,
+        note: w.note
+      };
+    }
+    return {};
+  }
+  EXAM.register({
+    id: 'exam.hero.countdown',
+    kind: 'part',
+    name: '倒计时',
+    failState: '缺日期显示‘未设考试日’',
+    retire: 'hero 中移除本零件，hero 其余部分不塌',
+    render: function (data, ctx) {
+      var sp = (data && data.stagePack) || {};
+      var ed = readExamDate(sp);
+      if (!ed.date) {
+        return '' +
+          '<div class="countdown countdown-empty" data-module="exam.hero.countdown" data-exam="countdown">' +
+            '<div class="cell-label">倒计时</div>' +
+            '<div class="cd-empty">未设考试日</div>' +
+            '<div class="cd-note">失败态占位：请到 P-208 阶段包设置考试日（唯一源），或返回学情 › 状态 › 备考模式面板（#progress）。</div>' +
+          '</div>';
+      }
+      var days = EXAM.daysBetween(ctx.state.today, ed.date);
+      var head;
+      if (days === null) head = '考试日格式无法解析';
+      else if (days > 0) head = '还有 <b class="cd-num">' + days + '</b> 天';
+      else if (days === 0) head = '就是<b class="cd-num">今天</b>';
+      else head = '已过 <b class="cd-num">' + Math.abs(days) + '</b> 天';
+      var statusText = (ed.status === 'estimating' || ed.status === 'estimate') ? '估算' : (ed.status || '未标状态');
+      var dupSuffix = (ed.estimated && !(ed.status === 'estimating' || ed.status === 'estimate')) ? '（估算）' : '';
+      var range = (ed.expectedRange && ed.expectedRange.length === 2) ? ed.expectedRange[0] + ' — ' + ed.expectedRange[1] : '—';
+      return '' +
+        '<div class="countdown" data-module="exam.hero.countdown" data-exam="countdown">' +
+          '<div class="cell-label">倒计时 · ' + ctx.esc(sp.name || '考试') + '</div>' +
+          '<div class="cd-main">' + head + '</div>' +
+          '<div class="cd-meta">考试日 <code>' + ctx.esc(ed.date) + '</code> · 状态 <b>' + ctx.esc(statusText) + '</b>' + dupSuffix + '</div>' +
+          '<div class="cd-meta">估算区间：' + ctx.esc(range) + '</div>' +
+          (ed.note ? '<div class="cd-note">' + ctx.esc(ed.note) + '</div>' : '') +
+          '<div class="cd-src">基准日：' + ctx.esc(ctx.state.today) + '（浏览器当日）· 源：P-208 stage-pack（示例 v0 examDate 对象；已兼容现役 v1 window.examDate 字符串）</div>' +
+        '</div>';
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ===== module exam.map.subject ===== */
+/* exam.map.subject · 学科行（part）：一科一卡，六科同组件只换数据 */
+(function (root) {
+  'use strict';
+  var EXAM = root.ExamProto;
+  EXAM.register({
+    id: 'exam.map.subject',
+    kind: 'part',
+    name: '学科行',
+    failState: '单科缺数据显示该科空态',
+    retire: 'map 中移除单科行，其余五科仍显示',
+    render: function (payload, ctx) {
+      var subj = payload && payload.subject;
+      if (!subj) {
+        return '<article class="exam-subject exam-subject-empty" data-module="exam.map.subject" data-empty="1">该科数据缺失（空态）：不影响其他科。<br><span class="muted">下一步：回 回执/P-209 六科九面样板数据 补齐该节。</span></article>';
+      }
+      var faces = subj.faces || {};
+      var filled = 0, gap = 0, k;
+      for (k in faces) {
+        if (faces[k] && faces[k].status === 'gap') gap++; else filled++;
+      }
+      var stats = subj.sectionStats || {};
+      var qm = stats.questionMap || {};
+      var byStatus = qm.byStatus || {};
+      var active = byStatus.active || 0;
+      var nr = byStatus['needs-repair'] || 0;
+      var hasCount = qm.count !== null && qm.count !== undefined;
+      var weak;
+      if (gap > 0) weak = '九面有 ' + gap + ' 面缺口（无答案/解析 → 待 P-402 修复）';
+      else if (hasCount && qm.count === 0) weak = 'question-map 0 条（题—节未挂接 → P-402/P-206）';
+      else if (nr > 0) weak = 'needs-repair ' + nr + ' / ' + qm.count + ' 条（待 P-402）';
+      else weak = '暂无显性缺口';
+      var statusBadge = (gap > 0) ? 'badge-gap' : 'badge-filled';
+      return '' +
+        '<article class="exam-subject" data-module="exam.map.subject" data-subject-card="1" data-section="' + ctx.esc(subj.sectionId) + '" data-subject="' + ctx.esc(subj.subject) + '">' +
+          '<header class="subj-head">' +
+            '<div class="subj-title"><span class="subj-name">' + ctx.esc(subj.subjectName || subj.subject) + '</span><span class="subj-sec">' + ctx.esc(subj.sectionId) + ' · ' + ctx.esc(subj.sectionTitle || '') + '</span></div>' +
+            '<div class="subj-badges"><span class="badge ' + statusBadge + '">九面 有据 ' + filled + ' / 缺口 ' + gap + '</span></div>' +
+          '</header>' +
+          '<div class="subj-book">' + ctx.esc(subj.book || '—') + ' · ' + ctx.esc(subj.chapter || '—') + '</div>' +
+          '<dl class="subj-meta">' +
+            '<div class="meta-row"><dt>权重</dt><dd class="muted">未接入（P-300 科目配置）</dd></div>' +
+            '<div class="meta-row"><dt>作答进度</dt><dd class="muted">未接入（P-203 正式证据台账；本机 quiz_attempt 事件已在产）</dd></div>' +
+            '<div class="meta-row"><dt>最薄弱信号（代理）</dt><dd>' + ctx.esc(weak) + '</dd></div>' +
+            '<div class="meta-row"><dt>样板题</dt><dd><code>' + ctx.esc(subj.questionId || '—') + '</code> <span class="pill">' + ctx.esc(subj.questionStatus || '—') + '</span></dd></div>' +
+            '<div class="meta-row"><dt>题量</dt><dd>' + (hasCount ? ('question-map ' + qm.count + ' 条（active ' + active + ' / needs-repair ' + nr + '）') : ctx.esc('—')) + '</dd></div>' +
+          '</dl>' +
+          '<div class="subj-actions">' +
+            '<button type="button" class="btn btn-primary" data-action="view-card" data-section="' + ctx.esc(subj.sectionId) + '">看九面卡</button>' +
+            '<button type="button" class="btn" data-action="practice-subject" data-section="' + ctx.esc(subj.sectionId) + '">去练</button>' +
+          '</div>' +
+          '<div class="subj-tree">' + ctx.renderChild('exam.map.tree', { subject: subj, faceOrder: payload.faceOrder || [] }) + '</div>' +
+        '</article>';
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ===== module exam.map.tree ===== */
+/* exam.map.tree · 章节折叠树（part）：书 → 章 → 节 → 题型 → 题 / 知识点，全部来自节级实测 */
+(function (root) {
+  'use strict';
+  var EXAM = root.ExamProto;
+  EXAM.register({
+    id: 'exam.map.tree',
+    kind: 'part',
+    name: '章节折叠树',
+    failState: '无子节点显示空态，不报错',
+    retire: 'map 中移除树零件，学科行与去练仍可用',
+    render: function (payload, ctx) {
+      var subj = payload && payload.subject;
+      if (!subj) {
+        return '<div class="tree tree-empty" data-module="exam.map.tree" data-exam="tree">无子节点（空态）</div>';
+      }
+      var stats = subj.sectionStats || {};
+      var types = stats.types || {};
+      var names = types.names || [];
+      var qm = stats.questionMap || {};
+      var byType = qm.byType || {};
+      var labs = stats.labs || [];
+      var chain = stats.examChain || {};
+      var typeHtml;
+      if (names.length) {
+        typeHtml = '<ul class="type-list">' + names.map(function (n) {
+          var code = String(n).split(' ')[0];
+          return '<li>' + ctx.esc(n) + ' <span class="muted">· 题 ' + (byType[code] || 0) + '</span></li>';
+        }).join('') + '</ul>';
+      } else {
+        typeHtml = '<span class="muted">未定义（types.json 无此节，待 P-206 / P-402）</span>';
+      }
+      return '' +
+        '<details class="tree" data-module="exam.map.tree" data-exam="tree">' +
+          '<summary>本节结构 · ' + ctx.esc(subj.sectionId) + '（书 → 章 → 节 → 题型 → 题；当前节单链，多章节树待接 应用/data/map.js）</summary>' +
+          '<ol class="tree-levels">' +
+            '<li><span class="tree-key">书</span> ' + ctx.esc(subj.book || '—') +
+              '<ol><li><span class="tree-key">章</span> ' + ctx.esc(subj.chapter || '—') +
+                '<ol><li><span class="tree-key">节</span> ' + ctx.esc(subj.sectionId + ' ' + (subj.sectionTitle || '')) +
+                  '<ol>' +
+                    '<li><span class="tree-key">题型</span> ' + typeHtml + '</li>' +
+                    '<li><span class="tree-key">知识点</span> 节点位 ' + (stats.nodeCardNodes || 0) + ' 个（node-card.json；空卡情况见缺口条目）；实验挂接 ' + (labs.length ? ctx.esc(labs.join('、')) : '无') + '</li>' +
+                    '<li><span class="tree-key">题</span> 样板题 <code>' + ctx.esc(subj.questionId || '—') + '</code>（' + ctx.esc(subj.questionStatus || '—') + '）；question-map ' + ((qm.count === null || qm.count === undefined) ? '—' : qm.count) + ' 条</li>' +
+                  '</ol>' +
+                '</li></ol>' +
+              '</li></ol>' +
+            '</li>' +
+          '</ol>' +
+          '<div class="tree-foot">exam-chain：' + (chain.intentForSample ? '已接入样板题 intent' : '未接入（待 P-206）') + ' · 节级易错 ' + ((stats.knowledgeMap && stats.knowledgeMap.errors !== undefined) ? stats.knowledgeMap.errors : '—') + ' 条</div>' +
+        '</details>';
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ===== module exam.card.nine ===== */
+/* exam.card.nine · 九面字段渲染（part）：逐面折叠；gap 字段显示缺口而非编造 */
+(function (root) {
+  'use strict';
+  var EXAM = root.ExamProto;
+  EXAM.register({
+    id: 'exam.card.nine',
+    kind: 'part',
+    name: '九面字段渲染',
+    failState: '字段缺失显示空态与来源链接',
+    retire: 'card 中移除九面渲染，card.source 仍显示来源状态',
+    render: function (payload, ctx) {
+      var p = payload || {};
+      var faces = p.faces || (p.record && p.record.faces) || {};
+      var order = (p.faceOrder && p.faceOrder.length) ? p.faceOrder : Object.keys(faces);
+      var legacy = !!p.legacy;
+      if (!Object.keys(faces).length) {
+        return '<div class="nine nine-empty" data-module="exam.card.nine" data-exam="nine"><p class="muted">九面字段缺失（空态）：无该题九面记录。下一步：查 回执/P-209 六科九面样板数据-v0.1.json 或九面样板。</p></div>';
+      }
+      var rows = order.map(function (name, idx) {
+        var f = faces[name];
+        if (!f) {
+          return '<details class="face face-missing" data-face="' + ctx.esc(name) + '" data-status="missing"><summary><span class="face-idx">' + (idx + 1) + '</span><span class="face-name">' + ctx.esc(name) + '</span><span class="face-badge badge-gap">字段缺失</span></summary><div class="face-body"><p class="muted">该面字段缺失（空态），不编造。</p></div></details>';
+        }
+        var status = legacy ? 'legacy' : (f.status || 'gap');
+        var level = legacy ? '样板' : (f.evidenceLevel || '—');
+        var badge;
+        if (status === 'gap') badge = '缺口 · 无据不填';
+        else if (status === 'legacy') badge = '样板 · 无 status/evidenceLevel';
+        else badge = '有据 · ' + level;
+        var body;
+        if (status === 'gap') {
+          body = '' +
+            '<div class="face-gap">' +
+              '<p class="gap-title">⚠ 缺口（status: gap；text 为空，refs 为空）</p>' +
+              '<p class="gap-text">' + ctx.esc(f.gap || '未写明缺口说明') + '</p>' +
+              '<p class="face-refs muted">refs：[]（无据不挂引用）</p>' +
+            '</div>';
+        } else {
+          var refs = f.refs || [];
+          body = '' +
+            '<p class="face-text">' + ctx.esc(f.text || '') + '</p>' +
+            '<p class="face-refs muted">refs（' + refs.length + '）：' + (refs.length ? refs.map(function (r) { return '<code>' + ctx.esc(r) + '</code>'; }).join('、') : '无') + '</p>';
+        }
+        return '' +
+          '<details class="face" data-face="' + ctx.esc(name) + '" data-status="' + ctx.esc(status) + '" data-evidence="' + ctx.esc(level) + '"' + (status === 'gap' ? ' open' : '') + '>' +
+            '<summary><span class="face-idx">' + (idx + 1) + '</span><span class="face-name">' + ctx.esc(name) + '</span><span class="face-badge badge-' + ctx.esc(status) + '">' + ctx.esc(badge) + '</span></summary>' +
+            '<div class="face-body">' + body + '</div>' +
+          '</details>';
+      }).join('');
+      var orderLabel = p.record && p.record.sectionId ? (p.record.sectionId + ' · ' + (p.record.questionId || '')) : ((p.record && p.record.questionId) || '');
+      return '<div class="nine" data-module="exam.card.nine" data-exam="nine" data-legacy="' + (legacy ? '1' : '0') + '" data-order="' + ctx.esc(order.join('|')) + '">' +
+        '<div class="nine-head">九面（' + order.length + ' 面）· ' + ctx.esc(orderLabel) + '</div>' +
+        rows + '</div>';
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ===== module exam.entry ===== */
+/* exam.entry · 应试入口注册（entry）：入口只做“拟挂现有导航位”的声明，不新增一级导航；真实注册与回退归 P-300 */
+(function (root) {
+  'use strict';
+  var EXAM = root.ExamProto;
+  EXAM.register({
+    id: 'exam.entry',
+    kind: 'entry',
+    name: '应试入口注册',
+    failState: '入口不可用回退到 #knowledge 并在控制台留错',
+    retire: '摘除入口注册，现有导航其余项正常',
+    render: function (data, ctx) {
+      return '' +
+        '<header class="exam-entry" data-module="exam.entry" data-entry="#exam" data-entry-status="planned">' +
+          '<div class="entry-path">' +
+            '<span class="entry-tag">拟挂入口（未注册）</span>' +
+            '<span class="entry-crumb">学情 › 状态 › 备考模式面板</span><span class="entry-sub">现役 #progress，默认折叠</span>' +
+            '<span class="entry-or">｜</span>' +
+            '<span class="entry-crumb">解行相应 › 节详情「查本节考法」→ 学科页「考试」tab</span><span class="entry-sub">现役 #/subject/&lt;code&gt;/exam · subtab.exam</span>' +
+          '</div>' +
+          '<div class="entry-note">本原型视图 <code>#exam</code> 仅为静态 DOM 锚点（未注册路由，访问需经 P-300 落地）；与现役 subtab.exam / exam-mode.js 的归并待总装裁定 · 不新增一级导航 · 入口注册与失败回退归 P-300</div>' +
+        '</header>';
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+/* ===== boot ===== */
+/*
+ * P-209 第三棒静态原型引导：只负责把 state 交给 ExamProto.renderPage 并绑定事件委托，
+ * 不含业务数据、不发网络请求、不引入任何外部资源。
+ */
+(function () {
+  'use strict';
+  var root = document.getElementById('exam-root');
+  if (!root || !window.ExamProto) return;
+  var data = window.__EXAM_DATA__ || {};
+  var EP = window.ExamProto;
+  var state = EP.withDefaults({ cardSection: 'SX-4-4' });
+
+  function render() {
+    root.innerHTML = EP.renderPage(data, state);
+  }
+
+  function toast(msg) {
+    var el = document.getElementById('exam-toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.hidden = true; }, 3400);
+  }
+
+  function scrollTo(sel) {
+    var el = document.querySelector(sel);
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  root.addEventListener('click', function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest('[data-action]') : null;
+    if (!btn) return;
+    var act = btn.getAttribute('data-action');
+    if (act === 'next-cycle') {
+      state.nextIndex = state.nextIndex + 1;
+      state.nextDismissed = false;
+      render();
+      toast('已换一个（按 P-201 todayPlan.items 顺序轮换）');
+    } else if (act === 'dismiss-next') {
+      state.nextDismissed = true;
+      render();
+    } else if (act === 'restore-next') {
+      state.nextDismissed = false;
+      render();
+    } else if (act === 'start-next') {
+      state.cardFirstSample = false;
+      state.cardSection = btn.getAttribute('data-unit') || state.cardSection;
+      render();
+      scrollTo('#band-card');
+      toast('原型：已定位到九面卡；真实练习会话与判卷交 P-203');
+    } else if (act === 'view-card') {
+      state.cardFirstSample = false;
+      state.cardSection = btn.getAttribute('data-section') || state.cardSection;
+      render();
+      scrollTo('#band-card');
+    } else if (act === 'practice-subject') {
+      render();
+      scrollTo('#band-paper');
+      toast('原型：去练只定位到练习入口（' + (btn.getAttribute('data-section') || '') + '）；抽题与判卷交 P-203');
+    } else if (act === 'draw-paper') {
+      toast('原型不执行真实抽题：按条件抽题与判卷交 P-203（不新建题库）');
+    } else if (act === 'card-section') {
+      state.cardFirstSample = false;
+      state.cardSection = btn.getAttribute('data-section') || state.cardSection;
+      render();
+      scrollTo('#band-card');
+    } else if (act === 'card-first') {
+      state.cardFirstSample = true;
+      render();
+      scrollTo('#band-card');
+    } else if (act === 'goto-map') {
+      ev.preventDefault();
+      scrollTo('#band-map');
+    }
+  });
+
+  root.addEventListener('change', function (ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest('[data-action="diag-filter"]') : null;
+    if (!el) return;
+    state.diagSubject = el.value;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实验索引 · 教材归属（册 / 章 / 节）</title>
+<style>
+  :root{--bg:#f5f8fa;--card:#fff;--line:#dde5ec;--ink:#15212c;--muted:#526375;--accent:#0d6e8c;--soft:#e6f3f8;--r:14px;--tap:44px}
+  *{box-sizing:border-box}html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+  button,select,input{font:inherit;color:inherit}
+  .top{display:flex;align-items:center;gap:12px;padding:12px 24px;background:var(--card);border-bottom:1px solid var(--line)}
+  .mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800}
+  .top h1{font-size:18px;margin:0}.top .sub{color:var(--muted);font-size:13px}.top .spacer{flex:1}
+  .top .pill{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
+  .wrap{max-width:1180px;margin:0 auto;padding:14px 24px 40px}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}
+  .chip{min-height:var(--tap);padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+  .chip[aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+  select,input[type=search]{min-height:var(--tap);border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 12px}
+  input[type=search]{flex:1;min-width:200px}
+  .count{color:var(--muted);font-size:13.5px;margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  th,td{padding:9px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}
+  th{background:#f8fbfd;font-size:13px;color:var(--muted);font-weight:600;border-top:0;white-space:nowrap}
+  td.b{white-space:nowrap;font-weight:600}
+  td.c{color:var(--muted);white-space:nowrap}
+  td.t{font-weight:600}
+  td.act{white-space:nowrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);min-width:var(--tap);padding:0 14px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:14px;margin-right:6px}
+  .btn.ghost{background:#fff;color:var(--accent)}
+  .badge{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;font-weight:400}
+  .empty{padding:26px;text-align:center;color:var(--muted)}
+  :focus-visible{outline:3px solid rgba(13,110,140,.45);outline-offset:2px}
+  @media (max-width:760px){.wrap{padding:12px 14px 32px}th.c,td.c{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="mark" aria-hidden="true">索</div>
+  <div><h1>实验索引 · 教材归属</h1><div class="sub">巧传成范 · P-300 · 每张卡标注：必修 / 选择性必修 · 第几章 · 第几节</div></div>
+  <div class="spacer"></div><span class="pill" id="pill">—</span>
+</header>
+<main class="wrap">
+  <div class="bar">
+    <button class="chip" data-s="all" aria-pressed="true">全部学科</button>
+    <button class="chip" data-s="WL" aria-pressed="false">物理</button>
+    <button class="chip" data-s="HX" aria-pressed="false">化学</button>
+    <button class="chip" data-s="SW" aria-pressed="false">生物</button>
+    <select id="book" aria-label="册"><option value="">全部册</option></select>
+    <select id="ch" aria-label="章"><option value="">全部章</option></select>
+    <input type="search" id="q" placeholder="搜实验名 / 章 / 节 / 编号" aria-label="搜索实验">
+  </div>
+  <p class="count" id="count"></p>
+  <table>
+    <thead><tr><th>册</th><th>章</th><th>节</th><th>实验</th><th class="c">类型</th><th>操作</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var S = { s:'all', book:'', ch:'', q:'' };
+  var $ = function(id){ return document.getElementById(id); };
+  var SB = { WL:'物理', HX:'化学', SW:'生物' };
+  function fillBook(){
+    var out = '<option value="">全部册</option>';
+    out += '<optgroup label="必修">' + D.need.map(function(b){ return '<option>'+b+'</option>'; }).join('') + '</optgroup>';
+    out += '<optgroup label="选择性必修">' + D.sel.map(function(b){ return '<option>'+b+'</option>'; }).join('') + '</optgroup>';
+    $('book').innerHTML = out;
+  }
+  function fillCh(){
+    var chs = []; D.rows.forEach(function(r){ if (r.ch && chs.indexOf(r.ch) < 0) chs.push(r.ch); });
+    $('ch').innerHTML = '<option value="">全部章</option>' + chs.map(function(c){ return '<option>'+c+'</option>'; }).join('');
+  }
+  function match(r){
+    if (S.s !== 'all' && r.s !== S.s) return false;
+    if (S.book && r.book !== S.book) return false;
+    if (S.ch && r.ch !== S.ch) return false;
+    if (S.q){ var h = (r.title+' '+r.ch+' '+r.sec+' '+r.id+' '+r.book+' '+SB[r.s]).toLowerCase(); if (h.indexOf(S.q.toLowerCase()) < 0) return false; }
+    return true;
+  }
+  function render(){
+    var list = D.rows.filter(match);
+    $('count').textContent = '显示 ' + list.length + ' / ' + D.rows.length + ' 个实验' + (S.book ? '（' + S.book + '）' : '') + (S.ch ? '（' + S.ch + '）' : '');
+    $('pill').textContent = D.rows.length + ' 个实验 · ' + D.books.length + ' 册';
+    if (!list.length){ $('tb').innerHTML = '<tr><td colspan="6" class="empty">没有匹配的实验，换个关键词或清空筛选。</td></tr>'; return; }
+    $('tb').innerHTML = list.map(function(r){
+      var kind = r.book.indexOf('必修') === 0 ? '必修' : '选择性必修';
+      return '<tr data-id="'+r.id+'">' +
+        '<td class="b">' + r.book.replace('选择性必修','选必') + '</td>' +
+        '<td class="c">' + r.ch + '</td>' +
+        '<td class="c">' + (r.sec || '—') + '</td>' +
+        '<td class="t">' + r.title + '<span class="badge">' + SB[r.s] + ' · ' + kind + '</span></td>' +
+        '<td class="c">' + r.type + '</td>' +
+        '<td class="act"><a class="btn ghost" href="' + r.card + '" target="_blank" rel="noopener">看卡片</a>' +
+        (r.href ? '<a class="btn" href="' + r.href + '" target="_blank" rel="noopener">去演示</a>' : '') + '</td></tr>';
+    }).join('');
+  }
+  document.addEventListener('click', function(e){
+    var c = e.target.closest('[data-s]'); if (!c) return;
+    S.s = c.getAttribute('data-s');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-s]'), function(x){ x.setAttribute('aria-pressed', x === c); });
+    render();
+  });
+  $('book').addEventListener('change', function(e){ S.book = e.target.value; render(); });
+  $('ch').addEventListener('change', function(e){ S.ch = e.target.value; render(); });
+  $('q').addEventListener('input', function(e){ S.q = e.target.value.trim(); render(); });
+  fillBook(); fillCh(); render();
+  window.__idx = { rows: D.rows, state: S, filter: match };
+})();
+</script>
+</body>
+</html>

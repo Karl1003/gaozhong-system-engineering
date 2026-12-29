@@ -454,7 +454,7 @@ check('禁区基线为 v4（含 v0/v2/v3 留痕）：P-209 既有文件哈希一
   assert.equal(bad.length, 0, bad.join(' | '));
   if (notes.length) console.log('  INFO 应用/content 自 v4 观测：' + notes.join(' | '));
 });
-check('既有 P-209 回执文件逐文件哈希一致；回执目录只多出 handoff-to-p300/、prototype/、subagents/、第三至第七棒白名单文件', () => {
+check('既有 P-209 回执文件逐文件哈希一致；回执目录只多出 handoff-to-p300/、prototype/、subagents/、第三至第八棒白名单文件', () => {
   const base = baseline.p209Existing;
   const dir = J(__dirname);
   const allowedNewFiles = [
@@ -463,7 +463,8 @@ check('既有 P-209 回执文件逐文件哈希一致；回执目录只多出 ha
     'build-v2-gate-draft.mjs', 'check-p209-v2-gate.mjs',
     '20261229-P209第五棒-给P300合入交接清单.md',
     '20261229-P209第六棒-六科作战台与考法825联动样板.md',
-    '20261229-P209第七棒-考法讲透层825全量.md'
+    '20261229-P209第七棒-考法讲透层825全量.md',
+    '20261229-P209第八棒-老师开讲口述稿与抽认自测.md'
   ];
   const nowTop = fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isFile() && !allowedNewFiles.includes(e.name)).map((e) => e.name).sort();
   assert.deepEqual(nowTop, base.names, '既有文件列表变化');

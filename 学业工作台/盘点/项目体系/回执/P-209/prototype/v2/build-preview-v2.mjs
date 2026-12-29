@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { buildEssence, summarizeEssence } from './essence.mjs';
+import { buildEssence, summarizeEssence, buildLectureScript, summarizeLectures } from './essence.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const P209 = path.resolve(HERE, '../..');
@@ -35,6 +35,7 @@ if (records.length !== meta.totalRecords) throw new Error('records mismatch ' + 
 const countBySubject = {};
 for (const r of records) countBySubject[r.subject || '未分科'] = (countBySubject[r.subject || '未分科'] || 0) + 1;
 const essenceStats = summarizeEssence(records);
+const lectureStats = summarizeLectures(records);
 
 function daysBetween(a, b) {
   return Math.round((Date.UTC(...b.split('-').map((n, i) => i === 1 ? Number(n) - 1 : Number(n))) - Date.UTC(...a.split('-').map((n, i) => i === 1 ? Number(n) - 1 : Number(n)))) / 86400000);
@@ -121,8 +122,10 @@ function renderEssence(r) {
   const note = e.pathSource === 'curated'
     ? '由 P-206 原卡考察方向、易错点、母题重组；本页共 13 条原卡缺步骤，判断主线已显式标注为整理，不冒充原文。'
     : '由 P-206 原卡六字段重组：本质句＝原卡步骤链压缩，题面/易错/母题均逐字取自原卡，不增造知识点。';
+  const lecture = buildLectureScript(r);
+  const lectureHtml = lecture.paragraphs.map((p) => `<p><b>${escapeHtml(p.label)}</b>${escapeHtml(p.text)}</p>`).join('');
   return `<section class="p2-essence" data-essence="1" data-path-source="${e.pathSource}">
-<header class="p2-ehead"><span class="p2-elabel">老师讲透</span>${badge}</header>
+<header class="p2-ehead"><span class="p2-elabel">老师讲透</span>${badge}<span class="p2-elen">口述稿 ${lecture.chars} 字</span></header>
 <p class="p2-eliner"><span>本质一句话</span>${escapeHtml(e.essence)}</p>
 <div class="p2-egrid">
 <div class="p2-eblock"><h4>题面怎么认</h4><ul>${anglesHtml}</ul></div>
@@ -130,6 +133,7 @@ function renderEssence(r) {
 <div class="p2-eblock"><h4>哪里会丢分</h4><ul>${trapsHtml}</ul></div>
 <div class="p2-eblock"><h4>母题怎么问</h4><ul>${mothersHtml}</ul>${examplesHtml}</div>
 </div>
+<details class="p2-electure" data-lecture-block="1"><summary>老师口述稿 <span>点开照着讲一遍 · ${lecture.chars} 字</span></summary><div class="p2-elec-body" data-lecture-source="${lecture.pathSource}">${lectureHtml}</div></details>
 <p class="p2-enote">${note}</p>
 </section>`;
 }
@@ -152,6 +156,14 @@ for (const r of records) {
 
 const methodChips = [['全部', records.length], ...SUBJECT_CODES.map(([, name]) => [name, countBySubject[name] || 0])]
   .map(([name, n]) => `<button type="button" class="p2-mchip${name === '数学' ? ' is-on' : ''}" data-mfilter="${name}">${name}<b>${n}</b></button>`).join('');
+
+const talkSeen = new Set();
+const talkOptions = records.map((r) => {
+  const key = (r.subject || '未分科') + '|' + r.name;
+  if (talkSeen.has(key)) return '';
+  talkSeen.add(key);
+  return `<option value="${escapeHtml(r.name)}" label="${escapeHtml((r.subject || '未分科') + ' · ' + r.name)}"></option>`;
+}).join('');
 
 const todayItems = (today.items || []).map((it, i) => `<div class="p2-task${i === 0 ? ' is-on' : ''}" data-task-index="${i}"><div class="p2-task-title">${escapeHtml(it.title)}</div><div class="p2-task-meta"><span class="p2-tag p2-tag--unit">${escapeHtml(it.unitId)}</span><span class="p2-tag">${escapeHtml(it.reasonCode)}</span><span class="p2-tag">${escapeHtml(String(it.minutes))} 分钟</span></div></div>`).join('');
 
@@ -304,10 +316,64 @@ body{margin:0;background:#070d18;color:#e8eefc;font-family:"Microsoft YaHei","Pi
 .p2-esub{margin:7px 0 3px;font-size:10.5px;color:#6e84a8;letter-spacing:.04em}
 .p2-egap{margin:7px 0 0;font-size:11px;line-height:1.6;color:#8a7a66;border-top:1px dashed #3a3227;padding-top:6px}
 .p2-enote{margin:8px 0 0;font-size:10.5px;line-height:1.6;color:#6e84a8}
+.p2-elen{margin-left:auto;font-size:10.5px;color:#6e84a8}
+.p2-electure{margin:9px 0 0;background:#081321;border:1px solid #233a61;border-radius:10px;padding:8px 10px}
+.p2-electure summary{cursor:pointer;font-size:12px;font-weight:700;color:#9edfea;list-style:none}
+.p2-electure summary::-webkit-details-marker{display:none}
+.p2-electure summary::before{content:"▸ ";color:#5ad1e6}
+.p2-electure[open] summary::before{content:"▾ "}
+.p2-electure summary span{font-weight:400;color:#6e84a8;font-size:11px;margin-left:6px}
+.p2-elec-body{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.p2-elec-body p{margin:0;font-size:12px;line-height:1.75;color:#dbe6fb}
+.p2-elec-body b{color:#5ad1e6;margin-right:6px}
+.p2-talkbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between;margin:0 0 12px;padding:14px 16px;border:1px solid #2c7a86;border-radius:16px;background:radial-gradient(120% 160% at 0% 0%,rgba(90,209,230,.22),transparent 55%),radial-gradient(90% 120% at 100% 100%,rgba(240,195,126,.12),transparent 50%),#0b1a2c}
+.p2-talkintro{display:flex;gap:10px;align-items:center;min-width:260px;flex:1 1 320px}
+.p2-talkbadge{flex:none;width:36px;height:36px;border-radius:50%;background:#5ad1e6;color:#06131f;font-weight:900;font-size:18px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(90,209,230,.12)}
+.p2-talkintro b{display:block;font-size:15px}
+.p2-talkintro p{margin:2px 0 0;font-size:11.5px;color:#93a6c8;line-height:1.55}
+.p2-talkcontrols{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:1 1 380px}
+.p2-talkq{flex:1 1 230px;min-width:200px;height:36px;border:1px solid #2c7a86;border-radius:999px;background:#071321;color:#e8eefc;padding:0 14px;font:inherit;font-size:12.5px;outline:none}
+.p2-talkq:focus{border-color:#5ad1e6;box-shadow:0 0 0 3px rgba(90,209,230,.12)}
+.p2-talkcontrols .p2-btn{appearance:none;border:1px solid #2a4470;background:#12223a;color:#dbe6fb;border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;cursor:pointer}
+.p2-talkcontrols .p2-btn--primary{background:#164e5e;border-color:#2c7a86;color:#e9fbff}
+.p2-talkmeta{flex:1 0 100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;border-top:1px dashed #233a61;padding-top:8px;font-size:11px;color:#8094b5}
+.p2-talkmeta button{appearance:none;border:1px solid #29416c;background:transparent;color:#6e84a8;border-radius:999px;padding:2px 9px;font:inherit;font-size:10.5px;cursor:pointer}
+.p2-talkerr{color:#f0b37e}
+body.p2-modal-open{overflow:hidden}
+.p2-modal[hidden]{display:none}
+.p2-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px}
+.p2-modal-backdrop{position:absolute;inset:0;background:rgba(2,7,15,.84);backdrop-filter:blur(3px)}
+.p2-modal-dialog{position:relative;width:min(880px,96vw);max-height:88vh;overflow:auto;background:radial-gradient(110% 70% at 0% 0%,rgba(90,209,230,.12),transparent 55%),#0b1729;border:1px solid #2c7a86;border-radius:18px;padding:18px;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+.p2-modal-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:6px}
+.p2-modal-head h3{margin:6px 0 0;font-size:21px;line-height:1.3}
+.p2-moda-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.p2-moda-tools{display:flex;align-items:center;gap:8px;flex:none}
+.p2-talkprog{font-size:11px;color:#93a6c8}
+.p2-xbtn{width:32px;height:32px;border-radius:50%;border:1px solid #2a4470;background:#12223a;color:#dbe6fb;font-size:20px;line-height:1;cursor:pointer}
+.p2-xbtn:hover{border-color:#5ad1e6}
+.p2-modal-tabs{display:flex;gap:6px;margin:10px 0 12px}
+.p2-modal-tabs button{appearance:none;border:1px solid #29416c;background:#0a1526;color:#93a6c8;border-radius:999px;padding:5px 14px;font:inherit;font-size:12px;cursor:pointer}
+.p2-modal-tabs button.is-on{background:#164e5e;border-color:#2c7a86;color:#fff}
+.p2-talkpane[hidden],.p2-quizcard[hidden],.p2-markrow [hidden]{display:none}
+.p2-talkscript{display:flex;flex-direction:column;gap:8px}
+.p2-talkscript p{margin:0;background:#081321;border:1px solid #233a61;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.8;color:#e8eefc}
+.p2-talkscript b{display:inline-block;color:#5ad1e6;font-size:11.5px;border:1px solid #2c6a7a;border-radius:999px;padding:0 8px;margin-right:8px;vertical-align:1px;white-space:nowrap}
+.p2-moda-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.p2-moda-actions button,.p2-markrow button{appearance:none;border:1px solid #2a4470;background:#12223a;color:#dbe6fb;border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;cursor:pointer}
+.p2-moda-actions button:hover,.p2-markrow button:hover{border-color:#4e8fa5}
+.p2-moda-actions .p2-btn--primary,.p2-markrow .p2-btn--primary{background:#164e5e;border-color:#2c7a86;color:#e9fbff}
+.p2-moda-actions .p2-btn--ghost,.p2-markrow .p2-btn--ghost{background:transparent;color:#93a6c8}
+.p2-talkmsg{font-size:11.5px;color:#7fe0a8}
+.p2-quizcard{background:#081321;border:1px dashed #2c6a7a;border-radius:12px;padding:14px}
+.p2-quizhint{margin:0 0 4px;color:#5ad1e6;font-weight:700;font-size:13px}
+.p2-quizname{margin:0 0 8px;font-size:16px;font-weight:800}
+.p2-quizprompts{margin:0 0 12px 18px;font-size:13px;line-height:1.9;color:#dbe6fb}
+.p2-quizcard .p2-btn--primary{appearance:none;border:1px solid #2c7a86;background:#164e5e;color:#e9fbff;border-radius:999px;padding:6px 14px;font:inherit;font-size:12.5px;cursor:pointer}
+.p2-markrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:12px;color:#93a6c8}
 .p2-foot{border-top:1px solid #1b2c4a;margin-top:20px;padding:16px 0 34px;color:#6e84a8;font-size:11.5px;line-height:1.85}
 .p2-foot code{color:#a9bcde;font-family:Consolas,monospace}
 @media (max-width:980px){.p2-hero{grid-template-columns:1fr}.p2-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.p2-face-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.p2-mkpis{grid-template-columns:repeat(3,minmax(0,1fr))}.p2-mmeta,.p2-mcounts{display:none}}
-@media (max-width:640px){.p2-subject-grid,.p2-face-grid,.p2-egrid{grid-template-columns:1fr}.p2-src{text-align:left}}
+@media (max-width:640px){.p2-subject-grid,.p2-face-grid,.p2-egrid{grid-template-columns:1fr}.p2-src{text-align:left}.p2-modal{padding:8px}.p2-modal-dialog{padding:12px;max-height:94vh}.p2-talkbar{padding:12px}}
 `;
 
 const js = `
@@ -350,6 +416,7 @@ const js = `
   var stat=document.getElementById('p2-mstat');
   var empty=document.getElementById('p2-mempty');
   var cur='数学';
+  var talkPool=[];
   var missingRows=rows.filter(function(r){return r.getAttribute('data-has-missing')==='1';}).length;
   function applyMethods(){
     var q=(search.value||'').trim().toLowerCase();
@@ -362,6 +429,7 @@ const js = `
     });
     stat.textContent='显示 '+shown+' / '+rows.length;
     empty.style.display=shown?'none':'block';
+    talkPool=rows.filter(function(r){return !r.hidden;});
   }
   window.setFilter=function(name){
     if(!chips.some(function(c){return c.getAttribute('data-mfilter')===name;})) name='全部';
@@ -377,6 +445,148 @@ const js = `
   });
   document.getElementById('p2-mmiss-label').textContent='仅看有缺口（'+missingRows+' 条）';
   showTask(); applyMethods();
+  var STORE_KEY='p209-lecture-progress-v1';
+  var marks={};
+  try{var rawMarks=localStorage.getItem(STORE_KEY); if(rawMarks){var parsed=JSON.parse(rawMarks); if(parsed&&typeof parsed==='object') marks=parsed;}}catch(e){}
+  function saveMarks(){try{localStorage.setItem(STORE_KEY,JSON.stringify(marks));}catch(e){}}
+  var modal=document.getElementById('p2-modal');
+  var progressEl=document.getElementById('p2-progress');
+  var talkCur=null, talkPos=0;
+  var talkQ=document.getElementById('p2-talkq');
+  var talkMsg=document.getElementById('p2-talkbar-msg');
+  function countMarks(k){var n=0; rows.forEach(function(r){if(marks[r.id]===k)n++;});return n;}
+  function updateProgress(){
+    var ok=countMarks('ok'), stuck=countMarks('stuck');
+    progressEl.textContent='自测记录：已讲出 '+ok+' · 还卡住 '+stuck+' · 未讲 '+(rows.length-ok-stuck);
+    var tp=document.getElementById('p2-talk-progress'); if(tp) tp.textContent='已讲出 '+ok+' / '+rows.length;
+  }
+  function talkText(){
+    return [].slice.call(document.querySelectorAll('#p2-talk-script p')).map(function(p){return p.textContent;}).join(String.fromCharCode(10));
+  }
+  function setTalkTab(name){
+    document.querySelectorAll('[data-talk-tab]').forEach(function(b){b.classList.toggle('is-on',b.getAttribute('data-talk-tab')===name);});
+    document.getElementById('p2-talk-teach').hidden=name!=='teach';
+    document.getElementById('p2-talk-quiz').hidden=name!=='quiz';
+  }
+  function showTalk(row){
+    if(!row) return;
+    talkCur=row;
+    var pool=rows.filter(function(r){return !r.hidden;});
+    talkPool=pool.indexOf(row)!==-1?pool:rows;
+    talkPos=talkPool.indexOf(row); if(talkPos<0) talkPos=0;
+    var body=row.querySelector('.p2-elec-body');
+    var html=body?body.innerHTML:'';
+    document.getElementById('p2-talk-script').innerHTML=html;
+    document.getElementById('p2-talk-script2').innerHTML=html;
+    var nm=row.querySelector('.p2-mname');
+    var name=nm?nm.textContent:'';
+    document.getElementById('p2-talk-title').textContent=name;
+    document.getElementById('p2-talk-subject').textContent=row.getAttribute('data-msubject');
+    document.getElementById('p2-quiz-name').textContent=row.getAttribute('data-msubject')+' · '+name;
+    var srcEl=row.querySelector('.p2-essence');
+    var src=srcEl?srcEl.getAttribute('data-path-source'):'steps';
+    var badge=document.getElementById('p2-talk-source');
+    badge.textContent=src==='curated'?'整理主线 · 原卡缺步骤':'原卡步骤 · 教师重组';
+    badge.className='p2-ebadge'+(src==='curated'?' p2-ebadge--curated':'');
+    document.getElementById('p2-talk-msg').textContent='';
+    document.getElementById('p2-talk-quizcard').hidden=false;
+    document.getElementById('p2-talk-answer').hidden=true;
+    setTalkTab('teach');
+    modal.hidden=false; document.body.classList.add('p2-modal-open');
+    try{document.getElementById('p2-talk-close').focus();}catch(e){}
+  }
+  function closeTalk(){
+    if(!modal||modal.hidden) return;
+    try{if(window.speechSynthesis) window.speechSynthesis.cancel();}catch(e){}
+    modal.hidden=true; document.body.classList.remove('p2-modal-open');
+  }
+  function setTalkMsg(t){document.getElementById('p2-talk-msg').textContent=t;}
+  function nextTalk(){
+    if(!talkPool.length) return;
+    var n=talkPool.length;
+    for(var k=1;k<=n;k++){
+      var cand=talkPool[(talkPos+k)%n];
+      if(cand!==talkCur && marks[cand.id]!=='ok'){showTalk(cand);return;}
+    }
+    showTalk(talkPool[(talkPos+1)%n]);
+  }
+  function findTalk(q){
+    var qq=q.trim(); if(!qq) return null;
+    var exact=rows.filter(function(r){var nm=r.querySelector('.p2-mname');return nm&&nm.textContent===qq;});
+    if(exact.length) return exact[0];
+    var low=qq.toLowerCase();
+    for(var i=0;i<rows.length;i++){if(rows[i].getAttribute('data-search').indexOf(low)!==-1) return rows[i];}
+    return null;
+  }
+  document.getElementById('p2-talkgo').addEventListener('click',function(){
+    var row=findTalk(talkQ.value||'');
+    if(!row){talkMsg.textContent='没找到「'+((talkQ.value||'').trim()||'空')+'」——换个知识点名、关键词，或点「随机开讲」。';return;}
+    talkMsg.textContent=''; showTalk(row);
+  });
+  talkQ.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();document.getElementById('p2-talkgo').click();}});
+  document.getElementById('p2-talkrandom').addEventListener('click',function(){
+    var pool=talkPool.length?talkPool:rows; if(!pool.length) return;
+    showTalk(pool[Math.floor(Math.random()*pool.length)]);
+  });
+  document.getElementById('p2-talk-close').addEventListener('click',closeTalk);
+  modal.addEventListener('click',function(ev){if(ev.target.closest('[data-talk-close]')) closeTalk();});
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!modal.hidden) closeTalk();});
+  document.querySelectorAll('[data-talk-tab]').forEach(function(b){b.addEventListener('click',function(){var name=b.getAttribute('data-talk-tab'); if(name==='quiz'){document.getElementById('p2-talk-quizcard').hidden=false;document.getElementById('p2-talk-answer').hidden=true;} setTalkTab(name);});});
+  document.getElementById('p2-talk-toquiz').addEventListener('click',function(){document.getElementById('p2-talk-quizcard').hidden=false;document.getElementById('p2-talk-answer').hidden=true;setTalkTab('quiz');});
+  document.getElementById('p2-talk-reveal').addEventListener('click',function(){document.getElementById('p2-talk-quizcard').hidden=true;document.getElementById('p2-talk-answer').hidden=false;});
+  document.getElementById('p2-mark-ok').addEventListener('click',function(){if(!talkCur)return;marks[talkCur.id]='ok';saveMarks();updateProgress();setTalkMsg('记下了：这条你已讲清楚。点「下一条」继续。');});
+  document.getElementById('p2-mark-stuck').addEventListener('click',function(){if(!talkCur)return;marks[talkCur.id]='stuck';saveMarks();updateProgress();setTalkMsg('记下了：这条还卡住，下次优先再讲。');});
+  document.getElementById('p2-talk-next').addEventListener('click',nextTalk);
+  document.getElementById('p2-talk-read').addEventListener('click',function(){
+    try{
+      if(!('speechSynthesis' in window)){setTalkMsg('当前浏览器不支持语音朗读，照着文字讲即可。');return;}
+      window.speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(talkText()); u.lang='zh-CN'; u.rate=0.95;
+      u.onend=function(){setTalkMsg('朗读结束。');};
+      window.speechSynthesis.speak(u); setTalkMsg('正在朗读…点「停止」可中断。');
+    }catch(e){setTalkMsg('朗读启动失败，照着文字讲即可。');}
+  });
+  document.getElementById('p2-talk-stop').addEventListener('click',function(){try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){} setTalkMsg('已停止朗读。');});
+  document.getElementById('p2-talk-copy').addEventListener('click',function(){
+    var text=talkText(); var msg=document.getElementById('p2-talk-msg');
+    function fallback(){
+      try{
+        var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select(); var ok=document.execCommand('copy'); document.body.removeChild(ta);
+        msg.textContent=ok?'已复制讲稿。':'复制失败：请手动选中讲稿文字复制。';
+      }catch(e){msg.textContent='复制失败：请手动选中讲稿文字复制。';}
+    }
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){msg.textContent='已复制讲稿。';},fallback);}
+      else fallback();
+    }catch(e){fallback();}
+  });
+  document.getElementById('p2-progress-reset').addEventListener('click',function(){
+    if(!window.confirm('清空 825 条自测记录？')) return;
+    marks={}; saveMarks(); updateProgress();
+  });
+  function runSelftest(){
+    var old=JSON.stringify(marks); var ok=true; var target=document.getElementById('m-P206-EXAM-0267')||rows[0];
+    try{
+      showTalk(target);
+      ok=ok && !modal.hidden && document.querySelectorAll('#p2-talk-script p').length===6;
+      setTalkTab('quiz');
+      document.getElementById('p2-talk-reveal').click();
+      ok=ok && !document.getElementById('p2-talk-answer').hidden && document.getElementById('p2-talk-quizcard').hidden;
+      document.getElementById('p2-mark-ok').click();
+      ok=ok && marks[target.id]==='ok' && progressEl.textContent.indexOf('已讲出 1')!==-1;
+      nextTalk(); ok=ok && talkCur!==target;
+      closeTalk(); ok=ok && modal.hidden;
+      talkQ.value='万有引力定律'; document.getElementById('p2-talkgo').click();
+      ok=ok && !modal.hidden && document.getElementById('p2-talk-title').textContent==='万有引力定律' && document.querySelectorAll('#p2-talk-script p').length===6;
+      closeTalk();
+    }catch(e){ok=false;}
+    try{ if(old==='{}'){localStorage.removeItem(STORE_KEY);marks={};} else {localStorage.setItem(STORE_KEY,old);marks=JSON.parse(old);} }catch(e){}
+    updateProgress();
+    document.documentElement.setAttribute('data-selftest',ok?'ok':'fail');
+  }
+  updateProgress();
+  if(location.search.indexOf('selftest=1')!==-1 || location.hash==='#selftest=1'){ setTimeout(runSelftest,30); }
 })();
 `;
 
@@ -385,8 +595,8 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>P-209 应试板块 · 六科作战台（考法 825 讲透版）</title>
-<meta name="p209-version" content="p209-exam-fusion/v2.1">
+<title>P-209 应试板块 · 六科作战台（考法 825 老师开讲版）</title>
+<meta name="p209-version" content="p209-exam-fusion/v3.0">
 <style>${e04Css}</style>
 <style>${cssPage}</style>
 </head>
@@ -394,9 +604,9 @@ const html = `<!doctype html>
 <div class="p2-top"><div class="p2-wrap">
   <header class="p2-head">
     <div>
-      <p class="p2-eyebrow">P-209 应试板块 · 第七棒讲透版 · 离线单文件</p>
-      <h1 class="p2-title">应试 · 六科作战台 <span style="font-size:15px;font-weight:500;color:#5ad1e6;vertical-align:middle">考法 825 · 条条讲透</span></h1>
-      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「老师讲透」（本质一句话 → 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问）· 不编题、不补写、不冒充应用已合入</p>
+      <p class="p2-eyebrow">P-209 应试板块 · 第八棒「老师开讲」版 · 离线单文件</p>
+      <h1 class="p2-title">应试 · 六科作战台 <span style="font-size:15px;font-weight:500;color:#5ad1e6;vertical-align:middle">考法 825 · 条条讲透 · 开口能讲</span></h1>
+      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「老师讲透 / 口述稿 / 抽认自测」：本质一句话 → 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问；不编题、不补写、不冒充应用已合入</p>
     </div>
     <div class="p2-src">阶段包 <code>回执/P-208/stage-pack.example.v0.json</code><br>今日计划 <code>回执/P-201/todayPlan.example.json</code><br>考法方法 <code>content/knowledge/exam-structured/</code></div>
   </header>
@@ -436,20 +646,51 @@ const html = `<!doctype html>
     ${ninePanels}
   </section>
   <section class="p2-section" id="p2-sec-methods">
-    <div class="p2-sec-head"><div><h2>考法方法库 · 825 条 · 讲透版</h2><p>展开任一条先看「老师讲透」：本质一句话、识别信号、破题主线、易错点、母题；下面再挂 P-206 E04 六字段原卡依据</p></div><span class="p2-tag">825/825 讲透 · 单块阈值 120 字</span></div>
+    <div class="p2-sec-head"><div><h2>考法方法库 · 825 条 · 老师开讲</h2><p>三条路任选：① 在下方「老师即刻开讲」输入任意知识点；② 展开任一行看讲透卡＋口述稿；③ 点「开讲」后切「我先讲」抽认自测。每行下方仍保留 P-206 E04 六字段原卡依据。</p></div><span class="p2-tag">825/825 讲透 · 口述稿 825 · 自测可存</span></div>
+    <div class="p2-talkbar" id="p2-talkbar">
+      <div class="p2-talkintro"><span class="p2-talkbadge">讲</span><div><b>老师即刻开讲</b><p>输入任意考法 / 知识点，点「开讲」：本质、识别、破题、易错、母题，一次讲透；还能合上讲稿自己先讲一遍。</p></div></div>
+      <div class="p2-talkcontrols"><input id="p2-talkq" class="p2-talkq" type="search" list="p2-talklist" placeholder="输入知识点：交集运算 / 万有引力定律 / 氧化还原反应…" aria-label="输入考法开讲"><datalist id="p2-talklist">${talkOptions}</datalist><button type="button" class="p2-btn p2-btn--primary" id="p2-talkgo">开讲</button><button type="button" class="p2-btn" id="p2-talkrandom">随机开讲</button></div>
+      <div class="p2-talkmeta"><span id="p2-progress">自测记录：已讲出 0 · 还卡住 0 · 未讲 825</span><span id="p2-talkbar-msg" class="p2-talkerr" role="status"></span><button type="button" id="p2-progress-reset">清空自测记录</button></div>
+    </div>
     <div class="p2-methods">
       <div class="p2-mkpis"><div class="p2-mkpi"><strong>825</strong><span>全量记录</span></div><div class="p2-mkpi"><strong>${essenceStats.withPath}/825</strong><span>本质讲透（原卡步骤 ${essenceStats.fromSteps} + 整理主线 ${essenceStats.curatedFallback}）</span></div><div class="p2-mkpi"><strong>${meta.stats.slices.total}</strong><span>结构切片（模板段 ${meta.stats.templateParts}）</span></div><div class="p2-mkpi"><strong>${meta.stats.maxSlice.length}</strong><span>最长单块（字）</span></div><div class="p2-mkpi"><strong>0</strong><span>超 120 字</span></div><div class="p2-mkpi"><strong>${meta.stats.stepsMissing * 2 + meta.stats.examplesMissing}</strong><span>缺失占位（步骤 13 / 模板 13 / 示例 192）</span></div></div>
       <div class="p2-mtool"><input id="p2-msearch" class="p2-msearch" type="search" placeholder="搜知识点、卡号、看板号或原文关键词…" aria-label="搜索考法"><div class="p2-mchips">${methodChips}</div><label class="p2-mcheck"><input id="p2-mmissonly" type="checkbox"><span id="p2-mmiss-label">仅看有缺口</span></label><span class="p2-mstat" id="p2-mstat"></span></div>
-      <div class="p2-mbar"><span>点一行展开「老师讲透」+ 六字段原卡依据 · 默认显示数学（与今日任务同科），可切六科或全部</span><span><button type="button" id="p2-openall">展开全部</button> <button type="button" id="p2-closeall">收起全部</button> <button type="button" id="p2-random">随机抽一条讲透</button></span></div>
+      <div class="p2-mbar"><span>点一行展开「老师讲透」＋「老师口述稿」＋六字段原卡依据 · 默认显示数学（与今日任务同科），可切六科或全部</span><span><button type="button" id="p2-openall">展开全部</button> <button type="button" id="p2-closeall">收起全部</button> <button type="button" id="p2-random">随机抽一条</button></span></div>
       <div id="p2-mempty" class="p2-mempty">没有匹配的记录，换个关键词或取消筛选。</div>
       ${methodRows.join('\n')}
     </div>
   </section>
   <footer class="p2-foot">
     <div>数据来源：<code>回执/P-209/六科九面样板数据-v0.1.json</code>（六科 54 面，有据 ${six.summary.filledFaces} / 缺口 ${six.summary.gapFaces}）· <code>回执/P-208/stage-pack.example.v0.json</code> · <code>回执/P-201/todayPlan.example.json</code> · <code>content/knowledge/exam-structured/</code>（825 条，P-206 正式首棒）。</div>
-    <div>边界：本页是 P-209 第七棒讲透版离线样板（讲透层由 P-206 原卡六字段重组，13 条原卡缺步骤用显式标注的整理主线），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线。</div>
+    <div>边界：本页是 P-209 第八棒「老师开讲」离线样板（讲透层 / 口述稿均由 P-206 原卡六字段重组，13 条原卡缺步骤用显式标注的整理主线；192 条缺示例如实留缺），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录只存本机浏览器，不上传。</div>
   </footer>
 </main>
+<div class="p2-modal" id="p2-modal" hidden>
+  <div class="p2-modal-backdrop" data-talk-close="1"></div>
+  <div class="p2-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="p2-talk-title">
+    <header class="p2-modal-head">
+      <div><div class="p2-moda-tags"><span id="p2-talk-subject" class="p2-msubject"></span><span id="p2-talk-source" class="p2-ebadge"></span></div><h3 id="p2-talk-title"></h3></div>
+      <div class="p2-moda-tools"><span id="p2-talk-progress" class="p2-talkprog"></span><button type="button" class="p2-xbtn" id="p2-talk-close" aria-label="关闭">×</button></div>
+    </header>
+    <div class="p2-modal-tabs"><button type="button" data-talk-tab="teach" class="is-on">老师讲</button><button type="button" data-talk-tab="quiz">我先讲 · 自测</button></div>
+    <div class="p2-talkpane" id="p2-talk-teach">
+      <div class="p2-talkscript" id="p2-talk-script"></div>
+      <div class="p2-moda-actions"><button type="button" id="p2-talk-read">朗读讲稿</button><button type="button" id="p2-talk-stop">停止朗读</button><button type="button" id="p2-talk-copy">复制讲稿</button><button type="button" class="p2-btn--primary" id="p2-talk-toquiz">我懂了，开始自测</button><span id="p2-talk-msg" class="p2-talkmsg" role="status"></span></div>
+    </div>
+    <div class="p2-talkpane" id="p2-talk-quiz" hidden>
+      <div class="p2-quizcard" id="p2-talk-quizcard">
+        <p class="p2-quizhint">合上讲稿，先自己开口讲 30 秒，再对答案。</p>
+        <p class="p2-quizname" id="p2-quiz-name"></p>
+        <ol class="p2-quizprompts"><li>本质抓什么？用一句话说清。</li><li>题面出现什么信号，要想到它？</li><li>破题分几步？最容易丢分的是哪几步？</li></ol>
+        <button type="button" id="p2-talk-reveal">看老师讲透</button>
+      </div>
+      <div id="p2-talk-answer" hidden>
+        <div class="p2-talkscript" id="p2-talk-script2"></div>
+        <div class="p2-markrow"><span>这一条你讲出来了吗？</span><button type="button" class="p2-btn--primary" id="p2-mark-ok">我讲清楚了</button><button type="button" id="p2-mark-stuck">还卡住，再看一遍</button><button type="button" class="p2-btn--ghost" id="p2-talk-next">下一条 →</button></div>
+      </div>
+    </div>
+  </div>
+</div>
 <script>${js}</script>
 </body>
 </html>
@@ -460,7 +701,7 @@ fs.writeFileSync(out, html, 'utf8');
 const sha = crypto.createHash('sha256').update(html).digest('hex');
 const report = {
   generatedAt: '2026-12-29',
-  schema: 'p209-exam-fusion/v2.1',
+  schema: 'p209-exam-fusion/v3.0',
   file: '回执/P-209/prototype/v2/index.html',
   bytes: Buffer.byteLength(html),
   sha256: sha,
@@ -468,7 +709,7 @@ const report = {
   examDate,
   daysLeft,
   subjects: six.subjects.map((s) => ({ subject: s.subjectName, section: s.sectionId, filled: s.coverage.filled, gap: s.coverage.gap, methods: countBySubject[s.subjectName] || 0 })),
-  examMethods: { total: records.length, missingRows, missingPlaceholders: meta.stats.stepsMissing * 2 + meta.stats.examplesMissing, essence: essenceStats },
+  examMethods: { total: records.length, missingRows, missingPlaceholders: meta.stats.stepsMissing * 2 + meta.stats.examplesMissing, essence: essenceStats, lecture: lectureStats },
   sourceHashes: {
     six: crypto.createHash('sha256').update(fs.readFileSync(path.join(WS, '盘点/项目体系/回执/P-209/六科九面样板数据-v0.1.json'))).digest('hex'),
     stage: crypto.createHash('sha256').update(fs.readFileSync(path.join(WS, '盘点/项目体系/回执/P-208/stage-pack.example.v0.json'))).digest('hex'),
@@ -477,7 +718,7 @@ const report = {
   }
 };
 fs.writeFileSync(path.join(HERE, 'report.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
-console.log(`P-209 v2.1 preview written: bytes=${report.bytes} sha256=${sha} daysLeft=${daysLeft} methods=${records.length} missingRows=${missingRows} essence=${JSON.stringify(essenceStats)}`);
+console.log(`P-209 v3.0 preview written: bytes=${report.bytes} sha256=${sha} daysLeft=${daysLeft} methods=${records.length} missingRows=${missingRows} essence=${JSON.stringify(essenceStats)} lecture=${JSON.stringify(lectureStats)}`);
 const checks = {
   subjects6: (html.match(/class="p2-subject"/g) || []).length === 6,
   methodRows825: (html.match(/<details class="p2-mrow"/g) || []).length === 825,
@@ -487,6 +728,8 @@ const checks = {
   essencePath825: essenceStats.withPath === 825 && essenceStats.withEssence === 825 && essenceStats.gap === 0,
   essenceCurated13: essenceStats.curatedFallback === 13 && essenceStats.fromSteps === 812 && (html.match(/data-path-source="curated"/g) || []).length === 13,
   essenceBlocks825: essenceStats.withAngles === 825 && essenceStats.withTraps === 825 && essenceStats.withMothers === 825,
+  lecture825: lectureStats.withScript === 825 && lectureStats.paragraphs6 === 825 && lectureStats.gap === 0 && (html.match(/data-lecture-block="1"/g) || []).length === 825,
+  talkUi: html.includes('id="p2-talkq"') && html.includes('id="p2-modal"') && html.includes('id="p2-talklist"') && (html.match(/<option value=/g) || []).length >= 400,
   nineFaces54: (html.match(/class="p2-face( is-gap)?"/g) || []).length === 54,
   gapFaces2: (html.match(/class="p2-face is-gap"/g) || []).length === 2,
   noExternal: !/https?:\/\//.test(cssPage) && !/src="http/.test(html)

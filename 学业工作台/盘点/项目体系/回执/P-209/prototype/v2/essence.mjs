@@ -97,6 +97,68 @@ export function buildEssence(r) {
   };
 }
 
+const CN_NUM = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
+
+function trimTail(s) {
+  return String(s || '').trim().replace(/[。；;，,、\s]+$/u, '');
+}
+
+function joinClauses(arr, sep = '；') {
+  const list = (arr || []).map(trimTail).filter(Boolean);
+  return list.length ? list.join(sep) + '。' : '';
+}
+
+export function buildLectureScript(r) {
+  const e = buildEssence(r);
+  const name = r.name || '';
+  if (!e.path.length) {
+    const only = `这一条考法叫「${name}」。原卡缺解题步骤与可用判断主线，需要回源补讲，不能编造路径。`;
+    return { paragraphs: [{ label: '缺口', text: only }], text: `【缺口】${only}`, chars: [...only].length, pathSource: 'gap', exampleMissing: e.exampleMissing };
+  }
+  const essenceBody = e.essence.replace(/^考「[^」]+」，?/u, '');
+  const stepsText = e.path.map((s, i) => `第${CN_NUM[i + 1] || i + 1}步，${trimTail(s)}`).join('；') + '。';
+  const curatedTail = e.pathSource === 'curated' ? '（说明：原卡缺解题步骤，这条主线是据原卡考察方向与易错点整理的，不冒充原文。）' : '';
+  const trapLead = e.traps.length > 1 ? `主要有${CN_NUM[e.traps.length] || e.traps.length}个坑` : '最要防的是';
+  const examplesText = e.examples.length
+    ? `原卡给的示例片段：${joinClauses(e.examples)}`
+    : '原卡没给示例，我不补写假例；你拿上面的母题题干，照着破题主线默走一遍。';
+  const paragraphs = [
+    { label: '本质', text: `这一条考法叫「${name}」。先说本质：${essenceBody}` },
+    { label: '题面怎么认', text: `题面怎么认？${joinClauses(e.angles)}看到这些信号，就往「${name}」上想。` },
+    { label: '破题怎么走', text: `破题怎么走？${e.path.length === 1 ? '只有一个动作' : `按顺序走这${CN_NUM[e.path.length] || e.path.length}步`}：${stepsText}${curatedTail}` },
+    { label: '哪里会丢分', text: `哪里会丢分？${trapLead}：${joinClauses(e.traps)}做完回头对照一遍，别在这些地方丢分。` },
+    { label: '母题怎么问', text: `母题怎么问？${joinClauses(e.mothers)}${examplesText}` },
+    { label: '收束', text: `最后收束成一句：${e.essence}` },
+  ];
+  const text = paragraphs.map((p) => `【${p.label}】${p.text}`).join('\n');
+  return {
+    paragraphs,
+    text,
+    chars: [...text].length,
+    pathSource: e.pathSource,
+    exampleMissing: e.exampleMissing,
+  };
+}
+
+export function summarizeLectures(records) {
+  const lengths = [];
+  const stats = { total: records.length, withScript: 0, gap: 0, curatedNote: 0, exampleMissing: 0, minChars: null, maxChars: 0, maxCharsId: null, medianChars: 0, paragraphs6: 0 };
+  for (const r of records) {
+    const l = buildLectureScript(r);
+    if (l.chars > 0) stats.withScript++;
+    if (l.pathSource === 'gap') stats.gap++;
+    if (l.pathSource === 'curated') stats.curatedNote++;
+    if (l.exampleMissing) stats.exampleMissing++;
+    if (l.paragraphs.length === 6) stats.paragraphs6++;
+    lengths.push(l.chars);
+    if (stats.minChars === null || l.chars < stats.minChars) stats.minChars = l.chars;
+    if (l.chars > stats.maxChars) { stats.maxChars = l.chars; stats.maxCharsId = r.id; }
+  }
+  lengths.sort((a, b) => a - b);
+  stats.medianChars = lengths.length ? lengths[Math.floor(lengths.length / 2)] : 0;
+  return stats;
+}
+
 export function summarizeEssence(records) {
   const stats = {
     total: records.length,

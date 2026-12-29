@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// P-209 第六棒 · 六科作战台 v2 独立校验（只读；DOM 部分调用 Edge 无头）
+// P-209 第八棒 · 六科作战台 v3.0「老师开讲 / 口述稿 / 抽认自测」独立校验（只读；DOM 部分调用 Edge 无头）
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { buildEssence } from './essence.mjs';
+import { buildEssence, buildLectureScript, summarizeLectures } from './essence.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WB = path.resolve(HERE, '../../../../../..');
@@ -28,8 +28,8 @@ const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 check('report 与 index.html 一致（bytes/sha256/版本）', () => {
   assert.equal(Buffer.byteLength(html), report.bytes);
   assert.equal(sha256(html), report.sha256);
-  assert.equal(report.schema, 'p209-exam-fusion/v2.1');
-  assert.ok(html.includes('<meta name="p209-version" content="p209-exam-fusion/v2.1">'));
+  assert.equal(report.schema, 'p209-exam-fusion/v3.0');
+  assert.ok(html.includes('<meta name="p209-version" content="p209-exam-fusion/v3.0">'));
 });
 
 check('源哈希与当前源文件一致（防源改页未重建）', () => {
@@ -133,6 +133,58 @@ check('讲透层逐条核源：825 条本质句含知识点名；812 条主线�
   assert.equal(curatedN, 13);
 });
 
+check('老师口述稿 825/825：每条六段（本质/识别/破题/易错/母题/收束），13 条整理主线显式说明，192 条缺例不补写', () => {
+  const ls = report.examMethods.lecture;
+  assert.equal(ls.total, 825);
+  assert.equal(ls.withScript, 825);
+  assert.equal(ls.gap, 0);
+  assert.equal(ls.curatedNote, 13);
+  assert.equal(ls.exampleMissing, 192);
+  assert.equal(ls.paragraphs6, 825);
+  assert.ok(ls.minChars >= 400, '口述稿最短不应过短');
+  assert.ok(ls.maxChars <= 1000, '口述稿最长不应超过 1000 字');
+  assert.equal((html.match(/<details class="p2-electure" data-lecture-block="1">/g) || []).length, 825);
+  assert.equal((html.match(/data-lecture-block="1"/g) || []).length, 825);
+  assert.equal((html.match(/class="p2-elec-body"/g) || []).length, 825);
+});
+
+check('口述稿逐条核源：825 条独立生成六段，含知识点名/全部步骤/首条信号/首条易错/首条母题；与报告统计逐项相等', () => {
+  const shards = ['YW', 'SX', 'YY', 'WL', 'HX', 'SW', 'unassigned'];
+  const recs = [];
+  for (const s of shards) recs.push(...JSON.parse(fs.readFileSync(J(WB, 'content/knowledge/exam-structured', s + '.json'), 'utf8')).records);
+  const strip = (s) => String(s || '').trim().replace(/[。；;，,、\s]+$/u, '');
+  let lenSum = 0;
+  for (const r of recs) {
+    const e = buildEssence(r);
+    const l = buildLectureScript(r);
+    assert.equal(l.paragraphs.length, 6, r.id + ' 口述稿非六段');
+    assert.ok(l.text.includes(`「${r.name}」`), r.id + ' 口述稿缺知识点名');
+    for (const step of e.path) assert.ok(l.text.includes(strip(step)), r.id + ' 口述稿漏步骤：' + step);
+    assert.ok(l.text.includes(strip(e.angles[0])), r.id + ' 口述稿漏识别信号');
+    assert.ok(l.text.includes(strip(e.traps[0])), r.id + ' 口述稿漏易错点');
+    assert.ok(l.text.includes(strip(e.mothers[0])), r.id + ' 口述稿漏母题');
+    if (e.pathSource === 'curated') assert.ok(l.text.includes('原卡缺解题步骤'), r.id + ' 整理主线未说明');
+    if (e.exampleMissing) assert.ok(l.text.includes('不补写假例'), r.id + ' 缺例说明缺失');
+    else assert.ok(l.text.includes('原卡给的示例片段'), r.id + ' 有例未带示例');
+    assert.equal(l.chars, [...l.text].length);
+    lenSum += l.chars;
+  }
+  const ls = summarizeLectures(recs);
+  assert.deepEqual(report.examMethods.lecture, ls);
+  assert.equal(ls.total, recs.length);
+  assert.ok(lenSum > 0);
+});
+
+check('老师开讲台 UI 静态齐备：输入/开讲/随机/进度/弹层/老师讲与我先讲两页/标记按钮/825 选项', () => {
+  for (const id of ['p2-talkq', 'p2-talklist', 'p2-talkgo', 'p2-talkrandom', 'p2-progress', 'p2-talkbar-msg', 'p2-progress-reset', 'p2-modal', 'p2-talk-title', 'p2-talk-subject', 'p2-talk-source', 'p2-talk-teach', 'p2-talk-script', 'p2-talk-read', 'p2-talk-stop', 'p2-talk-copy', 'p2-talk-toquiz', 'p2-talk-quiz', 'p2-talk-quizcard', 'p2-talk-reveal', 'p2-talk-answer', 'p2-talk-script2', 'p2-mark-ok', 'p2-mark-stuck', 'p2-talk-next']) {
+    assert.ok(html.includes(`id="${id}"`), '缺 ' + id);
+  }
+  assert.equal((html.match(/data-talk-tab="/g) || []).length, 2);
+  assert.ok(html.includes('id="p2-modal" hidden'), '弹层默认隐藏');
+  assert.ok((html.match(/<option value="/g) || []).length >= 800, 'datalist 选项不足');
+  assert.ok(html.includes('老师即刻开讲') && html.includes('我先讲 · 自测'));
+});
+
 check('作战台联动元素：今日计划 2 条、切科 tab、每科 看九面/刷本节考法 按钮、方法筛 chips', () => {
   assert.equal((html.match(/class="p2-task( is-on)?"/g) || []).length, 2);
   assert.equal((html.match(/data-nine-tab="/g) || []).length, 6);
@@ -185,10 +237,25 @@ if (hasEdge) {
   console.log('  SKIP Edge DOM（未找到 Edge）');
 }
 
+if (hasEdge) {
+  check('Edge 无头自测模式（?selftest=1）：开讲→先讲→揭晓→标记已讲出→下一条→搜索「万有引力定律」→关闭，data-selftest=ok 且无未捕获错误', () => {
+    const prof = path.join(process.env.TEMP || 'C:\\Windows\\Temp', 'p209-v2-edge');
+    const url = 'file:///' + J(HERE, 'index.html').replace(/\\/g, '/') + '?selftest=1';
+    const r = spawnSync(edge, ['--headless=new', '--disable-gpu', '--no-first-run', `--user-data-dir=${prof}`, '--enable-logging=stderr', '--v=0', '--virtual-time-budget=4000', '--dump-dom', url], { encoding: 'utf8', timeout: 60000, maxBuffer: 64 * 1024 * 1024 });
+    assert.equal(r.status, 0, 'edge exit ' + r.status);
+    const dom = r.stdout || '';
+    const errTxt = r.stderr || '';
+    assert.ok(!/CONSOLE:\d+\] "Uncaught/.test(errTxt), '控制台有未捕获错误');
+    assert.ok(dom.includes('data-selftest="ok"'), '自测未通过：' + (dom.match(/data-selftest="[^"]*"/) || [''])[0]);
+    assert.ok(dom.includes('id="p2-progress">自测记录：已讲出 0 · 还卡住 0 · 未讲 825'), '自测结束后进度应复位');
+    assert.ok(/id="p2-modal"[^>]*hidden/.test(dom), '自测结束弹层应关闭');
+  });
+}
+
 if (failures.length) {
   console.log(`\ncheck-preview-v2: FAIL（通过 ${passed}，失败 ${failures.length}）`);
   for (const f of failures) console.log('  - ' + f);
   process.exit(1);
 }
-console.log(`\ncheck-preview-v2: PASS（${passed} 项；825 讲透 / 812 原卡步骤 + 13 整理主线 / 54 面 / 2 缺口 / 218 占位 / ${report.bytes} B）`);
+console.log(`\ncheck-preview-v2: PASS（${passed} 项；825 讲透 + 825 口述稿 / 812 原卡步骤 + 13 整理主线 / 54 面 / 2 缺口 / 218 占位 / ${report.bytes} B）`);
 process.exit(0);

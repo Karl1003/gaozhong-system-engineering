@@ -3,8 +3,8 @@
   "projectId": "P-200",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "P-200 解行相应-大项目 第三十三次接力（P-209 第七棒考法 825 条老师讲透层 v2.1）",
-  "nextAction": "P-209 第七棒讲透版已交：回执/P-209/prototype/v2/index.html（v2.1，7,038,552 B，sha256 a8d31d6f…，825/825 条考法「老师讲透」= 本质一句话/题面怎么认/破题怎么走/哪里会丢分/母题怎么问；812 条逐字原卡 steps + 13 条显式整理主线 + 192 条缺示例如实留缺 + gap=0），check-preview-v2 PASS 12/12（含逐条核源 825 + Edge DOM）、check-p209-prototype PASS 37/37；P-204 第六棒候选仍待回炉窗合入官方 P-204（官方零改动，v04 17/17、relearn 98/98、nextday NOT_READY）；下步：P-300/主线接 P-209 与 v2.1 样张、回炉窗采用 P-204 候选、P-206 待验收；relay-dispatch 已刷新/校验",
+  "updatedBy": "P-200 解行相应-大项目 第三十四次接力（P-209 第八棒老师开讲：825 口述稿 + 抽认自测 v3.0）",
+  "nextAction": "P-209 第八棒老师开讲版已交：回执/P-209/prototype/v2/index.html（v3.0，8,654,724 B，sha256 1d0cdbb3…）：在 v2.1 老师讲透卡（825/825）上新增 825/825 六段「老师口述稿」（最短 433 / 中位 540 / 最长 858 字）、「老师即刻开讲」输入台（825 知识点 datalist，输入/模糊/随机/回车开讲）、「老师讲 / 我先讲·自测」弹层（三问→揭晓→我讲清楚了/还卡住→下一条；localStorage 本机进度，可清空；朗读/复制降级安全）、?selftest=1 自动自测钩子；check-preview-v2 PASS 16/16（含逐条核源 825 口述稿 + Edge 自测 data-selftest=ok）、check-p209-prototype PASS 37/37；子智能体 o_000Snt4uzJj 讲透质量审计草案即将回交，下一棒据审计做弱项修补；P-204 第六棒候选仍待回炉窗合入官方 P-204（官方零改动，v04 17/17、relearn 98/98、nextday NOT_READY）；下步：P-300/主线接 P-209 与 v3.0 样张、回炉窗采用 P-204 候选、P-206 待验收；relay-dispatch 已刷新/校验",
   "blockedBy": [],
   "focus": [
     "P-205",
@@ -16,7 +16,7 @@
     "P-209",
     "P-206"
   ],
-  "lastReceipt": "回执/P-200/20261229-第三十三次接力-P209考法讲透层825全量.md",
+  "lastReceipt": "回执/P-200/20261229-第三十四次接力-P209老师开讲口述稿与抽认自测.md",
   "workItems": [
     {
       "id": "P-200-E01",

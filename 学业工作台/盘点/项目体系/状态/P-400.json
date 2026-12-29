@@ -3,15 +3,15 @@
   "projectId": "P-400",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "法依程式-大项目 第三十三次接力",
-  "nextAction": "第三十三次接力完成（总装拍板执行）：数据根 E:\\高中系统工程\\数据收集\\人的系统\\ 已落位（users.json u-main + u-main/records.jsonl 空 + meta.json，check 全绿）、实施单-人的系统落位-20261229.md（目录树/入口文案/导入流程 6 步验收）、candidate-patch-human-entry.json（3 targets：today.js 锚点唯一、复制录入器、窄屏 CSS）、Skill 自验（name 一致、description 175 字符）。下一棒：主线落 candidate-patch-human-entry.json（应用/人的系统.html + today.js 一行 + CSS）；本体表与接口契约落产品提案待受理；Skill 合入 .skills 并跑 skill-packager --validate；减键与计划心理收录提案待受理。",
+  "updatedBy": "法依程式-大项目 第三十四次接力",
+  "nextAction": "第三十四次接力完成：录入器 v0.2 补验 3 用例（导入导出件 2 条 plan/method、重复导入去重 0 条、清空只清当前用户 u-test 不受影响、导出→human-store import→check 往返 added 2→added 0→ok:true）；实测记录 8→11 用例；测后 localStorage 清空、正式数据根保持 0 条。下一棒：主线落 candidate-patch-human-entry.json（today.js 插入「人的系统」链接 + 复制 应用/人的系统.html + 窄屏 CSS）；本体表与接口契约落产品提案待受理；Skill 合入 .skills 并跑 skill-packager --validate；减键与计划心理收录提案待受理。",
   "blockedBy": [],
   "focus": [
     "P-402",
     "P-403",
     "P-405"
   ],
-  "lastReceipt": "回执/P-400/20261229-第三十三次接力-人的系统数据根落位与入口候选补丁.md",
+  "lastReceipt": "回执/P-400/20261229-第三十四次接力-录入器v0.2导入清空与往返补验.md",
   "workItems": [
     {
       "id": "P-400-E01",

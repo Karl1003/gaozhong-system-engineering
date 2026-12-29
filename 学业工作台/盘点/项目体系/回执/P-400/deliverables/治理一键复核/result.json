@@ -97,15 +97,16 @@
       "key": "SE-GATE",
       "ok": true,
       "exit": 0,
-      "items": 40,
+      "items": 43,
       "summary": {
-        "total": 40,
+        "total": 43,
         "newCards": 0,
         "fail": 0,
-        "legacy": 40,
-        "legacyMissing": 33
+        "legacy": 43,
+        "legacyMissing": 34
       },
       "verdicts": [
+        "提案\\P-100-写窗冲突.md:legacy/missing",
         "提案\\P-100.md:legacy/missing",
         "提案\\P-200-20261229-P206迁移落点与P209接单.md:legacy/missing",
         "提案\\P-200-20261229.md:legacy/missing",
@@ -122,7 +123,9 @@
         "回执\\P-400\\20261228-第四次接力-集成复核.md:legacy/missing",
         "回执\\P-400\\20261228-首次接力统筹.md:legacy/missing",
         "回执\\P-400\\20261229-第三十一次接力-P404落产品复核回执.md:legacy/ok",
+        "回执\\P-400\\20261229-第三十三次接力-人的系统数据根落位与入口候选补丁.md:legacy/ok",
         "回执\\P-400\\20261229-第三十二次接力-本体表与接口契约校验与落产品提案.md:legacy/ok",
+        "回执\\P-400\\20261229-第三十四次接力-录入器v0.2导入清空与往返补验.md:legacy/ok",
         "回执\\P-400\\20261229-第三十次接力-human-store自测与受理包.md:legacy/ok",
         "回执\\P-400\\20261229-第九次接力-E04独立复算与v0.2.md:legacy/missing",
         "回执\\P-400\\20261229-第二十一次接力-按键审计与治理信息参照.md:legacy/missing",
@@ -152,9 +155,10 @@
       "key": "PROPOSAL-LEDGER",
       "ok": true,
       "exit": 0,
-      "items": 8,
+      "items": 9,
       "summary": {},
       "verdicts": [
+        "提案/P-100-写窗冲突.md:open",
         "提案/P-100.md:open",
         "提案/P-200-20261229-P206迁移落点与P209接单.md:open",
         "提案/P-200-20261229.md:open",

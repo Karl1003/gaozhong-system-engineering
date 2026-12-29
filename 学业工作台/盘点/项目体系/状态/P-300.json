@@ -3,15 +3,15 @@
   "projectId": "P-300",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "巧传成范-大项目 第四十二次接力（卡 6 仓库更正：osbooks-chemistry-bundle）",
-  "nextAction": "第四十二次：多试 5 个候选仓库名 + 1 次 GitHub 搜索，确认 OpenStax 化学教材实际仓库为 openstax/osbooks-chemistry-bundle（API spdx_id=NOASSERTION）；取 LICENSE 开头写入卡 6 并标待确认；卡 6 仓库链接已更正。下一棒：① 读 LICENSE 全文确认许可；补 ChemCollective / GeoGebra；② 主线合入 实验索引 / 3D 样板 / labnotes / fulllab 入口候选，先修 phy-equilibrium F 最小值 读数 bug。",
+  "updatedBy": "巧传成范-大项目 第四十三次接力（多试几次：GeoGebra / ChemCollective / 3Dmol LICENSE）",
+  "nextAction": "第四十三次：多试 3 个 GeoGebra 仓库名未找到官方仓库（许可未核）；GitHub 搜索 chemcollective 仅第三方（无官方仓库，只作产品参照）；3Dmol.js LICENSE 原文首句确认 BSD-3-Clause（回填卡 1）。下一棒：① 读 GeoGebra 官网许可条款；② 主线合入 实验索引 / 3D 样板 / labnotes / fulllab 入口候选，先修 phy-equilibrium F 最小值 读数 bug。",
   "blockedBy": [],
   "focus": [
     "P-310",
     "P-301",
     "P-302"
   ],
-  "lastReceipt": "回执/P-300/20261229-第四十二次接力-卡6仓库更正.md",
+  "lastReceipt": "回执/P-300/20261229-第四十三次接力-多试几次-GeoGebra与ChemCollective.md",
   "workItems": [
     {
       "id": "P-300-E01",

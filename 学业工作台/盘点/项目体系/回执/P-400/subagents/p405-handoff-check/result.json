@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-29",
+  "items": [
+    {
+      "id": "H-01",
+      "title": "决策台账字段模板",
+      "landed": false,
+      "evidence": "决策台账含「字段模板」=false"
+    },
+    {
+      "id": "H-02",
+      "title": "模板生效日",
+      "landed": false,
+      "evidence": "含生效日=false"
+    },
+    {
+      "id": "H-03",
+      "title": "旧条目不回改 vs T-02 裁定",
+      "landed": false,
+      "evidence": "未见 owner 裁定句"
+    },
+    {
+      "id": "H-04",
+      "title": "案例 24—29 补登",
+      "landed": false,
+      "evidence": "案例最大编号=23"
+    },
+    {
+      "id": "H-05",
+      "title": "状态块例数同步",
+      "landed": false,
+      "evidence": "状态块仍「5 组 23 例」=true"
+    },
+    {
+      "id": "H-06",
+      "title": "登记表补记（案例数）",
+      "landed": false,
+      "evidence": "登记表补记止于十=true"
+    },
+    {
+      "id": "H-07",
+      "title": "决策台账回填案例编号",
+      "landed": false,
+      "evidence": "决策台账含「案例编号」=false"
+    },
+    {
+      "id": "H-08",
+      "title": "裁定台账方案 A/B",
+      "landed": false,
+      "evidence": "裁定台账头部未见 H1 注记"
+    },
+    {
+      "id": "H-09",
+      "title": "H1 裁定单/台账行",
+      "landed": false,
+      "evidence": "裁定台账行数=2（R-20261208-001,R-20261208-002）"
+    },
+    {
+      "id": "H-10",
+      "title": "登记表补记（裁定单）",
+      "landed": false,
+      "evidence": "未见新补记"
+    },
+    {
+      "id": "H-11",
+      "title": "补丁登记加「谁清理」列",
+      "landed": false,
+      "evidence": "表头含「谁清理」=false"
+    },
+    {
+      "id": "H-12",
+      "title": "补丁/待修瑕疵类别口径",
+      "landed": false,
+      "evidence": "补丁登记含「类别」=false"
+    },
+    {
+      "id": "H-13",
+      "title": "补丁候选行/重复条件",
+      "landed": false,
+      "evidence": "补丁登记含 P-02=false"
+    },
+    {
+      "id": "H-14",
+      "title": "首复审审计 _need 4→5",
+      "landed": false,
+      "evidence": "_need 含「谁清理」=false"
+    },
+    {
+      "id": "H-15",
+      "title": "状态/P-405.json status/updatedBy",
+      "landed": false,
+      "evidence": "status=待命 updatedBy=init"
+    },
+    {
+      "id": "H-16",
+      "title": "workItems E01—E04 回写",
+      "landed": false,
+      "evidence": "workItems=待启动/待启动/待启动/待启动"
+    },
+    {
+      "id": "H-17",
+      "title": "lastReceipt",
+      "landed": false,
+      "evidence": "lastReceipt=null"
+    },
+    {
+      "id": "H-18",
+      "title": "回执/P-405/ 目录",
+      "landed": false,
+      "evidence": "存在=false"
+    },
+    {
+      "id": "H-19",
+      "title": "留痕检查.mjs",
+      "landed": false,
+      "evidence": "存在=false"
+    },
+    {
+      "id": "H-20",
+      "title": "退出码统一口径",
+      "landed": false,
+      "evidence": "未见统一口径注释"
+    },
+    {
+      "id": "H-21",
+      "title": "总装闸门登记提案",
+      "landed": false,
+      "evidence": "未见总装提案落痕（本轮只读未查提案目录全量）"
+    }
+  ],
+  "summary": {
+    "total": 21,
+    "landed": 0,
+    "notLanded": 21,
+    "caseMax": 23,
+    "caseTitles": 23,
+    "patchesLines": 19,
+    "stateStatus": "待命",
+    "stateUpdatedBy": "init",
+    "stateLastReceipt": null,
+    "hasLianhenScript": false,
+    "selfcheckDuplicateBranch": true,
+    "auditNeed": "\"补在哪\", \"为什么\", \"何时转正或拆\", \"状态\"",
+    "dispatchHasOverride": true
+  }
+}

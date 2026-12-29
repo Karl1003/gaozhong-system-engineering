@@ -1,0 +1,1040 @@
+{
+  "schemaVersion": "exam-nine-face/v0",
+  "schemaExt": "v0.1-ext",
+  "schemaExtNote": "schemaVersion 与首棒 qj-sx-fx-031-37-nine-faces.v0.json 保持 exam-nine-face/v0；本稿扩展字段：status、evidenceLevel、gap、questionIdKind、sectionStats、summary、gaps（不破坏九面 text/refs 结构）。",
+  "kind": "six-subject-nine-face-sample",
+  "relay": "P-209 第二棒 · 六科九面数据铺开",
+  "generatedAt": "2026-12-29",
+  "revisedAt": "2026-12-29（复核修正回写）",
+  "schemaRef": "回执/P-209/qj-sx-fx-031-37-nine-faces.v0.json",
+  "faceOrder": [
+    "核心考察",
+    "考察方向",
+    "处理路径",
+    "核心判断依据",
+    "高中语境",
+    "涉及概念",
+    "备考提示",
+    "主导因素",
+    "影响因素"
+  ],
+  "statusLegend": {
+    "filled": "该面有据可填：text 非空、refs 非空；evidenceLevel=question 表示取自该样板题本身（题干/答案/解析/meta，以及 question-map 对该题的归节、归型、level、status 挂接元数据），section 表示取自节级知识图/题型定义/节点卡/实验挂接，mixed 表示两者兼有",
+    "gap": "无据可填：text 为空字符串、refs 为空，gap 写明缺什么、归谁补",
+    "rule": "refs 只列该面 text 实际用到的源；同一节内如某字段既含题目来源又含节级字段，按兼有标 mixed，不虚标单源"
+  },
+  "summary": {
+    "subjects": 6,
+    "sections": [
+      "YW-1-1",
+      "YY-0-2",
+      "SX-4-4",
+      "WL-3-4",
+      "HX-1-2",
+      "SW-1-2"
+    ],
+    "filledFaces": 52,
+    "gapFaces": 2,
+    "bySection": {
+      "YW-1-1": {
+        "filled": 9,
+        "gap": 0,
+        "questionId": "deepen-KK.v1.json#items[57]"
+      },
+      "YY-0-2": {
+        "filled": 9,
+        "gap": 0,
+        "questionId": "QJ-YY-YD-002-01"
+      },
+      "SX-4-4": {
+        "filled": 9,
+        "gap": 0,
+        "questionId": "TEXTBOOK-SX-57"
+      },
+      "WL-3-4": {
+        "filled": 7,
+        "gap": 2,
+        "questionId": "TEXTBOOK-WL-143"
+      },
+      "HX-1-2": {
+        "filled": 9,
+        "gap": 0,
+        "questionId": "deepen-KK.v1.json#items[28]"
+      },
+      "SW-1-2": {
+        "filled": 9,
+        "gap": 0,
+        "questionId": "deepen-KK.v1.json#items[40]"
+      }
+    }
+  },
+  "subjects": [
+    {
+      "sectionId": "YW-1-1",
+      "subject": "YW",
+      "subjectName": "语文",
+      "book": "语文·必修上册",
+      "chapter": "第一单元",
+      "sectionTitle": "沁园春·长沙",
+      "schemaVersion": "exam-nine-face/v0",
+      "kind": "question-nine-face",
+      "questionId": "deepen-KK.v1.json#items[57]",
+      "questionIdKind": "locator",
+      "questionTitle": "沁园春长沙名句默写",
+      "questionSource": "content/quarantine/quiz/deepen-KK.v1.json",
+      "questionStatus": "quarantine（隔离区自编题，未准入）",
+      "status": "draft",
+      "sourceStatus": "样板：deepen-KK.v1.json items[57]「沁园春长沙名句默写」，位于 content/quarantine/quiz（隔离区），meta 标“自编题”“已核”；question-map 无 YW-1-1 条目；仅作九面字段结构验证，不作为准入题；准入归 P-400",
+      "sourceRefs": [
+        "content/quarantine/quiz/deepen-KK.v1.json#沁园春长沙名句默写",
+        "content/knowledge/map.json#YW-1-1"
+      ],
+      "sectionStats": {
+        "sectionId": "YW-1-1",
+        "book": "语文·必修上册",
+        "chapter": "第一单元",
+        "sectionTitle": "沁园春·长沙",
+        "knowledgeMap": {
+          "nodes": 7,
+          "errors": 3
+        },
+        "questionMap": {
+          "count": 0,
+          "byStatus": {},
+          "byType": {}
+        },
+        "types": {
+          "defined": false,
+          "count": 0,
+          "names": []
+        },
+        "nodeCardNodes": 0,
+        "labs": [],
+        "examChain": {
+          "intentForSample": false
+        }
+      },
+      "coverage": {
+        "filled": 9,
+        "gap": 0
+      },
+      "faces": {
+        "核心考察": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "《沁园春·长沙》名句默写：已知上句“鹰击长空”，补下句“______；万类霜天竞自由”；考教材原文原字的准确默写（“鱼翔浅底”）。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#沁园春长沙名句默写"
+          ]
+        },
+        "考察方向": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "选择题式默写（给上句填下句），从“近义动词（别字）辨析”切入：选项以“翔/跃/游”等易混动词设干扰；最常见错法把“翔”写成“游/跃”。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#沁园春长沙名句默写"
+          ]
+        },
+        "处理路径": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "① 回忆《沁园春·长沙》上阕写景名句原句；② 核对原字“翔”与“浅底”，排除别字项（B“跃”、C“鸟翔深底”、D“游”）。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#沁园春长沙名句默写"
+          ]
+        },
+        "核心判断依据": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "默写以教材原文为准，近义字不算对；原句为“鹰击长空，鱼翔浅底；万类霜天竞自由”，选项 A“鱼翔浅底”与原句一致。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#沁园春长沙名句默写"
+          ]
+        },
+        "高中语境": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "统编版语文必修上册 第一单元《沁园春·长沙》；meta 路径字段为「必修上册 / 第一单元 / 沁园春·长沙」；考点表述为「名句默写」（上阕写景名句）。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#沁园春长沙名句默写"
+          ]
+        },
+        "涉及概念": {
+          "status": "filled",
+          "evidenceLevel": "section",
+          "text": "名句默写与易错字：节级节点列有“默写易错字：橘、舸、寥廓、苍茫、峥嵘；‘万类霜天竞自由’的‘竞’非‘竟’”，以及“上阕‘看’字领起的写景层次（远近、俯仰、动静）”“借景抒情、动静结合、意象铺排、设问言志”（节级知识图，非该题解析）。",
+          "refs": [
+            "content/knowledge/map.json#YW-1-1"
+          ]
+        },
+        "备考提示": {
+          "status": "filled",
+          "evidenceLevel": "mixed",
+          "text": "按原文原字背默：该题最常见错法是把“翔”写成“游/跃”；节级易错另提醒“橘、舸、寥廓、苍茫、峥嵘”与“竞”非“竟”。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#沁园春长沙名句默写",
+            "content/knowledge/map.json#YW-1-1"
+          ]
+        },
+        "主导因素": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "题干已给上句“鹰击长空”，决定答案的是原句下句的原字“翔”“浅底”（“鱼翔浅底”），不是近义动词。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#沁园春长沙名句默写"
+          ]
+        },
+        "影响因素": {
+          "status": "filled",
+          "evidenceLevel": "mixed",
+          "text": "干扰项：B“鱼跃浅底”（动词“跃”与原句不符）、C“鸟翔深底”（意象与字均错）、D“鱼游浅底”（动词“游”与原句不符）；另节级易错提醒“竞”非“竟”。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#沁园春长沙名句默写",
+            "content/knowledge/map.json#YW-1-1"
+          ]
+        }
+      },
+      "gaps": [
+        {
+          "id": "YW-1-1-G01",
+          "kind": "no-question-map-entry",
+          "detail": "content/learning/question-map.json 的 bySection 无 YW-1-1，entries 命中 0 条 → 题目—节—题型挂接缺位。",
+          "returnTo": "P-402 / P-401 / P-206"
+        },
+        {
+          "id": "YW-1-1-G02",
+          "kind": "no-types-definition",
+          "detail": "content/learning/types.json 无 YW-1-1 节（语文节无题型定义）。",
+          "returnTo": "P-206 / P-402"
+        },
+        {
+          "id": "YW-1-1-G03",
+          "kind": "candidate-in-quarantine",
+          "detail": "样板题「沁园春长沙名句默写」仅见 content/quarantine/quiz/deepen-KK.v1.json items[57]（隔离区、自编题、meta 标“已核”），非准入题；无 exam-chain intent/path/skill 记录。",
+          "returnTo": "P-400（准入）/ P-206（考法结构化）"
+        }
+      ]
+    },
+    {
+      "sectionId": "YY-0-2",
+      "subject": "YY",
+      "subjectName": "英语",
+      "book": "英语·必修第一册",
+      "chapter": "WELCOME UNIT",
+      "sectionTitle": "Reading and Thinking",
+      "schemaVersion": "exam-nine-face/v0",
+      "kind": "question-nine-face",
+      "questionId": "QJ-YY-YD-002-01",
+      "questionIdKind": "bank-id",
+      "questionTitle": "First Impressions — Han Jing 第一天结束时的感受",
+      "questionSource": "content/quarantine/quiz/quiz.json",
+      "questionStatus": "quarantine（隔离区，未准入）",
+      "status": "draft",
+      "sourceStatus": "样板：content/quarantine/quiz/quiz.json 的 QJ-YY-YD-002-01（单选，YY-B02 阅读理解，高考·阅读，易）；src=英语必修第一册 PDF p.10（Welcome Unit Reading and Thinking）；question-map 无 YY-0-2 条目；仅作九面字段结构验证，准入归 P-400",
+      "sourceRefs": [
+        "content/quarantine/quiz/quiz.json#QJ-YY-YD-002-01",
+        "content/knowledge/map.json#YY-0-2"
+      ],
+      "sectionStats": {
+        "sectionId": "YY-0-2",
+        "book": "英语·必修第一册",
+        "chapter": "WELCOME UNIT",
+        "sectionTitle": "Reading and Thinking",
+        "knowledgeMap": {
+          "nodes": 7,
+          "errors": 4
+        },
+        "questionMap": {
+          "count": 0,
+          "byStatus": {},
+          "byType": {}
+        },
+        "types": {
+          "defined": false,
+          "count": 0,
+          "names": []
+        },
+        "nodeCardNodes": 0,
+        "labs": [],
+        "examChain": {
+          "intentForSample": false
+        }
+      },
+      "coverage": {
+        "filled": 9,
+        "gap": 0
+      },
+      "faces": {
+        "核心考察": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "《First Impressions》阅读理解推断（inference）：根据语篇判断 Han Jing 在高中第一天结束时（by the end of her first senior high school day）的感受。",
+          "refs": [
+            "content/quarantine/quiz/quiz.json#QJ-YY-YD-002-01"
+          ]
+        },
+        "考察方向": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "单选阅读理解题（YY-B02 阅读理解，dim=高考·阅读，lv=易）：从“按时段追踪人物情感、取结尾状态”切入（exp: Step: track feelings at the timestamps and pick the closing state）。",
+          "refs": [
+            "content/quarantine/quiz/quiz.json#QJ-YY-YD-002-01"
+          ]
+        },
+        "处理路径": {
+          "status": "filled",
+          "evidenceLevel": "mixed",
+          "text": "Step: track feelings at the timestamps and pick the closing state——按时间点梳理情感（7:00 a.m. / 12:30 p.m. / 5:32 p.m. / 10:29 p.m.，钟点取自节级知识图）；排除与结尾矛盾的选项（A、D 保留早期焦虑，B 反转“But I was wrong”），选结尾状态 C。",
+          "refs": [
+            "content/quarantine/quiz/quiz.json#QJ-YY-YD-002-01",
+            "content/knowledge/map.json#YY-0-2"
+          ]
+        },
+        "核心判断依据": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "Page 10 states she did not feel awkward or frightened at all, and she believed she would make new friends while missing junior high friends.（原文依据 p.10；干扰项与结尾矛盾）",
+          "refs": [
+            "content/quarantine/quiz/quiz.json#QJ-YY-YD-002-01"
+          ]
+        },
+        "高中语境": {
+          "status": "filled",
+          "evidenceLevel": "mixed",
+          "text": "英语必修第一册 PDF p.10（Welcome Unit Reading and Thinking）——《First Impressions》；高考·阅读 单选，难度 易；节级为 YY-0-2「Reading and Thinking」（WELCOME UNIT）。",
+          "refs": [
+            "content/quarantine/quiz/quiz.json#QJ-YY-YD-002-01",
+            "content/knowledge/map.json#YY-0-2"
+          ]
+        },
+        "涉及概念": {
+          "status": "filled",
+          "evidenceLevel": "section",
+          "text": "语篇：First Impressions（Han Jing's World）；情绪词 happy, anxious, excited, annoyed, frightened；词汇 senior high school, anxious, impression, concentrate on, experiment；节级易错：anxious 是“焦虑的”，impression 是“印象”，make a good first impression 是“留下好印象”。",
+          "refs": [
+            "content/knowledge/map.json#YY-0-2"
+          ]
+        },
+        "备考提示": {
+          "status": "filled",
+          "evidenceLevel": "mixed",
+          "text": "推断必须贴文本，不靠标题（inference must follow the text, not the title）；按时间点追踪情感变化，区分开头焦虑与结尾状态；节级易错提醒“情感曲线按时间抓……不能混成一条直线”。",
+          "refs": [
+            "content/quarantine/quiz/quiz.json#QJ-YY-YD-002-01",
+            "content/knowledge/map.json#YY-0-2"
+          ]
+        },
+        "主导因素": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "题干问 by the end of her first senior high school day（结尾状态）；原文 p.10 的陈述（did not feel awkward or frightened at all；believed she would make new friends while missing junior high friends）决定答案。",
+          "refs": [
+            "content/quarantine/quiz/quiz.json#QJ-YY-YD-002-01"
+          ]
+        },
+        "影响因素": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "干扰项：A and D keep the early anxiety；B reverses “But I was wrong”；边界：early-morning anxiety is a starting state, not the final feeling；inference must follow the text, not the title。",
+          "refs": [
+            "content/quarantine/quiz/quiz.json#QJ-YY-YD-002-01"
+          ]
+        }
+      },
+      "gaps": [
+        {
+          "id": "YY-0-2-G01",
+          "kind": "no-question-map-entry",
+          "detail": "content/learning/question-map.json 的 bySection 无 YY-0-2，entries 命中 0 条 → 题目—节—题型挂接缺位。",
+          "returnTo": "P-402 / P-401 / P-206"
+        },
+        {
+          "id": "YY-0-2-G02",
+          "kind": "no-types-definition",
+          "detail": "content/learning/types.json 无 YY-0-2 节（英语节无题型定义）。",
+          "returnTo": "P-206 / P-402"
+        },
+        {
+          "id": "YY-0-2-G03",
+          "kind": "candidate-in-quarantine",
+          "detail": "样板题 QJ-YY-YD-002-01 仅见 content/quarantine/quiz/quiz.json（隔离区）；src 英语必修第一册 PDF p.10（Welcome Unit Reading and Thinking）；无 exam-chain intent/path/skill 记录。",
+          "returnTo": "P-400（准入）/ P-206（考法结构化）"
+        }
+      ]
+    },
+    {
+      "sectionId": "SX-4-4",
+      "subject": "SX",
+      "subjectName": "数学",
+      "book": "数学·必修第一册",
+      "chapter": "第四章 指数函数与对数函数",
+      "sectionTitle": "4.4 对数函数",
+      "schemaVersion": "exam-nine-face/v0",
+      "kind": "question-nine-face",
+      "questionId": "TEXTBOOK-SX-57",
+      "questionIdKind": "bank-id",
+      "questionTitle": "4.4 对数函数 习题 第1题（求定义域）",
+      "questionSource": "content/quiz/banks/textbook-SX.json",
+      "questionStatus": "active（question-map TEXTBOOK-SX-57，2026-12-27 主线异源复核）",
+      "status": "draft",
+      "sourceStatus": "样板：TEXTBOOK-SX-57 位于 content/quiz/banks/textbook-SX.json（人教A版必修第一册 4.4 对数函数 习题 第1题），question-map 状态 active；仅作九面字段样板，不代改准入",
+      "sourceRefs": [
+        "content/quiz/banks/textbook-SX.json#TEXTBOOK-SX-57",
+        "content/learning/question-map.json#TEXTBOOK-SX-57",
+        "content/learning/types.json#SX-4-4-T2",
+        "content/learning/node-card.json#SX-4-4",
+        "content/knowledge/map.json#SX-4-4"
+      ],
+      "sectionStats": {
+        "sectionId": "SX-4-4",
+        "book": "数学·必修第一册",
+        "chapter": "第四章 指数函数与对数函数",
+        "sectionTitle": "4.4 对数函数",
+        "knowledgeMap": {
+          "nodes": 7,
+          "errors": 4
+        },
+        "questionMap": {
+          "count": 38,
+          "byStatus": {
+            "active": 29,
+            "needs-repair": 9
+          },
+          "byType": {
+            "SX-4-4-T1": 2,
+            "SX-4-4-T2": 11,
+            "SX-4-4-T3": 9,
+            "SX-4-4-T4": 12,
+            "SX-4-4-T5": 4
+          }
+        },
+        "types": {
+          "defined": true,
+          "count": 5,
+          "names": [
+            "SX-4-4-T1 对数函数定义与解析式",
+            "SX-4-4-T2 定义域值域与图象性质",
+            "SX-4-4-T3 比较大小与解对数方程不等式",
+            "SX-4-4-T4 反函数与图象对称",
+            "SX-4-4-T5 对数函数实际应用"
+          ]
+        },
+        "nodeCardNodes": 7,
+        "labs": [],
+        "examChain": {
+          "intentForSample": false
+        }
+      },
+      "coverage": {
+        "filled": 9,
+        "gap": 0
+      },
+      "faces": {
+        "核心考察": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "对数函数（根号复合）的定义域：求 y=√(log₂x) 与 y=√(log₀.₅(4x−3)) 的定义域；考“被开方数≥0、真数>0”及底数 0<a<1 时的单调性（题型 SX-4-4-T2）。",
+          "refs": [
+            "content/quiz/banks/textbook-SX.json#TEXTBOOK-SX-57",
+            "content/learning/types.json#SX-4-4-T2",
+            "content/learning/question-map.json#TEXTBOOK-SX-57"
+          ]
+        },
+        "考察方向": {
+          "status": "filled",
+          "evidenceLevel": "mixed",
+          "text": "教材习题（人教A版必修第一册 4.4 对数函数 习题 第1题；题型 SX-4-4-T2「定义域值域与图象性质」）：从“求定义域”切入（关键词 定义域）；第(2)小题含底数 0.5∈(0,1) 的递减情形。",
+          "refs": [
+            "content/learning/types.json#SX-4-4-T2",
+            "content/learning/question-map.json#TEXTBOOK-SX-57",
+            "content/quiz/banks/textbook-SX.json#TEXTBOOK-SX-57"
+          ]
+        },
+        "处理路径": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "（1）需 log₂x≥0，即 x≥1，定义域［1，+∞）；（2）需 log₀.₅(4x−3)≥0 且 4x−3>0；由 y=log₀.₅u 递减，log₀.₅(4x−3)≥0=log₀.₅1，得 0<4x−3≤1，即 3/4<x≤1。",
+          "refs": [
+            "content/quiz/banks/textbook-SX.json#TEXTBOOK-SX-57"
+          ]
+        },
+        "核心判断依据": {
+          "status": "filled",
+          "evidenceLevel": "mixed",
+          "text": "被开方数须非负：log₂x≥0 ⇔ x≥1；log₀.₅(4x−3)≥0 时因 y=log₀.₅u 递减（底数 0.5∈(0,1)）不等号反向，得 0<4x−3≤1，同时真数 4x−3>0。节级易错同向：解对数不等式先保证真数大于 0，再按单调性化同底。",
+          "refs": [
+            "content/quiz/banks/textbook-SX.json#TEXTBOOK-SX-57",
+            "content/knowledge/map.json#SX-4-4"
+          ]
+        },
+        "高中语境": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "人教A版必修第一册 第四章 指数函数与对数函数 4.4 对数函数 习题 第1题（sourceRef）；question-map 归节 SX-4-4、题型 SX-4-4-T2，level A，status active（2026-12-27 主线异源复核）。",
+          "refs": [
+            "content/quiz/banks/textbook-SX.json#TEXTBOOK-SX-57",
+            "content/learning/question-map.json#TEXTBOOK-SX-57"
+          ]
+        },
+        "涉及概念": {
+          "status": "filled",
+          "evidenceLevel": "section",
+          "text": "对数函数定义域 (0,+∞)、a>1 递增 / 0<a<1 递减、过定点 (1,0)（节级节点，节点卡 SX-C-1225）；前置 4.3 对数运算、4.2 指数函数；后续 4.5 对数增长模型、反函数一般认识（本节 T4 已含反函数入门节点）。",
+          "refs": [
+            "content/learning/node-card.json#SX-4-4",
+            "content/knowledge/map.json#SX-4-4",
+            "content/learning/types.json#SX-4-4-T2"
+          ]
+        },
+        "备考提示": {
+          "status": "filled",
+          "evidenceLevel": "mixed",
+          "text": "节级提示：定义域是 (0,+∞)，图象只在 y 轴右侧；解对数不等式先保证真数大于 0，再按单调性化同底；本题第(2)小题底数为 0.5（0<a<1），单调递减、不等号反向。",
+          "refs": [
+            "content/knowledge/map.json#SX-4-4",
+            "content/quiz/banks/textbook-SX.json#TEXTBOOK-SX-57"
+          ]
+        },
+        "主导因素": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "被开方数非负（log₂x≥0 / log₀.₅(4x−3)≥0）与真数 4x−3>0；底数 0.5 使 y=log₀.₅u 递减，解不等式时不等号反向。",
+          "refs": [
+            "content/quiz/banks/textbook-SX.json#TEXTBOOK-SX-57"
+          ]
+        },
+        "影响因素": {
+          "status": "filled",
+          "evidenceLevel": "mixed",
+          "text": "易错/干扰：忘记真数 4x−3>0（solution 条件＋节级易错）；底数 0<a<1 时单调递减却仍按递增方向解不等式（由解析“递减、不等号反向”反推）；忽略根号要求被开方数≥0（由解析“需 log₂x≥0”反推）。",
+          "refs": [
+            "content/quiz/banks/textbook-SX.json#TEXTBOOK-SX-57",
+            "content/knowledge/map.json#SX-4-4"
+          ]
+        }
+      },
+      "gaps": [
+        {
+          "id": "SX-4-4-G01",
+          "kind": "no-exam-chain",
+          "detail": "样板题 TEXTBOOK-SX-57 在 content/exam/intents|paths|skills 无对应记录（现有唯一 exam-chain 记录属 QJ-SX-FX-031-37）；九面第 1—4 面由题干+解析+题型定义派生，“考察方向 dim / 技能 failureModes”等结构化字段缺位。",
+          "returnTo": "P-206"
+        },
+        {
+          "id": "SX-4-4-G02",
+          "kind": "needs-repair-items",
+          "detail": "SX-4-4 的 38 条中 9 条 needs-repair（missing-answer、missing-solution），本样板题 TEXTBOOK-SX-57 为 29 条 active 之一。",
+          "returnTo": "P-402 / P-401"
+        }
+      ]
+    },
+    {
+      "sectionId": "WL-3-4",
+      "subject": "WL",
+      "subjectName": "物理",
+      "book": "物理·必修第一册",
+      "chapter": "第三章 相互作用——力",
+      "sectionTitle": "4 力的合成和分解",
+      "schemaVersion": "exam-nine-face/v0",
+      "kind": "question-nine-face",
+      "questionId": "TEXTBOOK-WL-143",
+      "questionIdKind": "bank-id",
+      "questionTitle": "4 力的合成和分解 教材习题（合力范围与极值）",
+      "questionSource": "content/quiz/banks/textbook-WL.json",
+      "questionStatus": "needs-repair（question-map TEXTBOOK-WL-143，missing-answer、missing-solution）",
+      "status": "draft",
+      "sourceStatus": "样板：TEXTBOOK-WL-143 位于 content/quiz/banks/textbook-WL.json（人教A版物理必修第一册 第三章 相互作用——力 4 力的合成和分解，OCR 摘录），question-map 状态 needs-repair（missing-answer、missing-solution）：无答案/解析，对应九面标 gap；不代改状态",
+      "sourceRefs": [
+        "content/quiz/banks/textbook-WL.json#TEXTBOOK-WL-143",
+        "content/learning/question-map.json#TEXTBOOK-WL-143",
+        "content/learning/types.json#WL-3-4-T1",
+        "content/knowledge/map.json#WL-3-4",
+        "content/learning/section-labs.json#WL-3-4"
+      ],
+      "sectionStats": {
+        "sectionId": "WL-3-4",
+        "book": "物理·必修第一册",
+        "chapter": "第三章 相互作用——力",
+        "sectionTitle": "4 力的合成和分解",
+        "knowledgeMap": {
+          "nodes": 0,
+          "errors": 4
+        },
+        "questionMap": {
+          "count": 7,
+          "byStatus": {
+            "needs-repair": 7
+          },
+          "byType": {
+            "WL-3-4-T1": 1,
+            "WL-3-4-T2": 4,
+            "WL-3-4-T3": 2
+          }
+        },
+        "types": {
+          "defined": true,
+          "count": 3,
+          "names": [
+            "WL-3-4-T1 合力与分力的范围",
+            "WL-3-4-T2 平行四边形定则作图与计算",
+            "WL-3-4-T3 斜面与正交分解"
+          ]
+        },
+        "nodeCardNodes": 0,
+        "labs": [
+          "WL-06"
+        ],
+        "examChain": {
+          "intentForSample": false
+        }
+      },
+      "coverage": {
+        "filled": 7,
+        "gap": 2
+      },
+      "faces": {
+        "核心考察": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "两个力的合力范围与极值：两个力 10 N 与 2 N，判断它们的合力能否等于 5 N、10 N、15 N，并求合力的最大值与最小值（题型 WL-3-4-T1「合力与分力的范围」）。",
+          "refs": [
+            "content/quiz/banks/textbook-WL.json#TEXTBOOK-WL-143",
+            "content/learning/types.json#WL-3-4-T1",
+            "content/learning/question-map.json#TEXTBOOK-WL-143"
+          ]
+        },
+        "考察方向": {
+          "status": "filled",
+          "evidenceLevel": "mixed",
+          "text": "教材习题（题型 WL-3-4-T1「合力与分力的范围」）：从“两个分力的合力范围与极值”切入（关键词 合力/分力/最大值/最小值/范围）；未命中作图计算与斜面分解时归入本型（types.questionRule）。",
+          "refs": [
+            "content/learning/types.json#WL-3-4-T1",
+            "content/learning/question-map.json#TEXTBOOK-WL-143",
+            "content/quiz/banks/textbook-WL.json#TEXTBOOK-WL-143"
+          ]
+        },
+        "处理路径": {
+          "status": "gap",
+          "evidenceLevel": null,
+          "text": "",
+          "refs": [],
+          "gap": "本题 TEXTBOOK-WL-143（以及 WL-3-4 七条教材题）在 question-map 为 needs-repair（missing-answer、missing-solution），题库 hasAnswer=false、hasSolution=false，无本题答案/解析可据 → 处理路径不能派生；隔离库另有同考点带解析候选（如 quiz.json QD-WL-LX-043-15），未准入未挂节，仅作 P-402 修复参照，不替代本题答案。"
+        },
+        "核心判断依据": {
+          "status": "gap",
+          "evidenceLevel": null,
+          "text": "",
+          "refs": [],
+          "gap": "同上：本题（及 WL-3-4 七条教材题）无答案与解析，缺“核心判断依据”（第一眼该判断什么）的直接依据；节级易错虽给出合力范围 |F1−F2| ≤ F ≤ F1+F2，但未经该题解析确认，不代填。"
+        },
+        "高中语境": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "人教A版物理必修第一册 第三章 相互作用——力「4 力的合成和分解」教材习题（OCR 摘录，章节 第三章 相互作用--力）；question-map 归节 WL-3-4、题型 WL-3-4-T1。",
+          "refs": [
+            "content/quiz/banks/textbook-WL.json#TEXTBOOK-WL-143",
+            "content/learning/question-map.json#TEXTBOOK-WL-143",
+            "content/knowledge/map.json#WL-3-4"
+          ]
+        },
+        "涉及概念": {
+          "status": "filled",
+          "evidenceLevel": "section",
+          "text": "合力、分力、合力范围（节级易错：|F1−F2| ≤ F ≤ F1+F2，两分力夹角越大合力越小）；题型 T1 关键词 合力/分力/最大值/最小值/范围；节内无知识点节点卡（node-card WL-3-4 nodes={}）。",
+          "refs": [
+            "content/knowledge/map.json#WL-3-4",
+            "content/learning/types.json#WL-3-4-T1",
+            "content/learning/node-card.json#WL-3-4"
+          ]
+        },
+        "备考提示": {
+          "status": "filled",
+          "evidenceLevel": "section",
+          "text": "节级易错：合力不一定大于任一分力；两分力夹角越大合力越小，范围 |F1−F2| ≤ F ≤ F1+F2；力的合成不能直接把大小相加，必须按定则作图或计算；配套实验 WL-06「验证力的平行四边形定则」。",
+          "refs": [
+            "content/knowledge/map.json#WL-3-4",
+            "content/learning/section-labs.json#WL-3-4"
+          ]
+        },
+        "主导因素": {
+          "status": "filled",
+          "evidenceLevel": "mixed",
+          "text": "题面给出两分力大小 10 N 与 2 N 及待判值 5 N、10 N、15 N；节级易错给出合力范围 |F1−F2| ≤ F ≤ F1+F2（具体结论待答案/解析修复后确认）。",
+          "refs": [
+            "content/quiz/banks/textbook-WL.json#TEXTBOOK-WL-143",
+            "content/knowledge/map.json#WL-3-4"
+          ]
+        },
+        "影响因素": {
+          "status": "filled",
+          "evidenceLevel": "section",
+          "text": "易错/干扰（节级）：误以为合力一定大于任一分力；忽略“两分力夹角越大合力越小”；把力的合成当成大小直接相加。",
+          "refs": [
+            "content/knowledge/map.json#WL-3-4"
+          ]
+        }
+      },
+      "gaps": [
+        {
+          "id": "WL-3-4-G01",
+          "kind": "no-answer-solution",
+          "detail": "WL-3-4 的 7 条教材题全部 needs-repair（missing-answer、missing-solution）；样板题 TEXTBOOK-WL-143 题库 hasAnswer=false、hasSolution=false → 「处理路径」「核心判断依据」两面标 gap。隔离库另有同考点带解析候选（quiz.json QD-WL-LX-043-15、WL-TK-018 等），未准入、未挂 question-map，只作 P-402 修复参照，不能代填本题。",
+          "returnTo": "P-402（修复）/ P-401（准入）"
+        },
+        {
+          "id": "WL-3-4-G02",
+          "kind": "no-node-card",
+          "detail": "content/learning/node-card.json WL-3-4 nodes={}；content/knowledge/map.json WL-3-4 nodes=[] → 节内无知识点节点卡，涉及概念只能依节级 errors 与题型关键词（evidenceLevel=section）。",
+          "returnTo": "P-402 / P-206"
+        },
+        {
+          "id": "WL-3-4-G03",
+          "kind": "no-exam-chain",
+          "detail": "无 content/exam/intents|paths|skills 记录。",
+          "returnTo": "P-206"
+        }
+      ]
+    },
+    {
+      "sectionId": "HX-1-2",
+      "subject": "HX",
+      "subjectName": "化学",
+      "book": "化学·必修第一册",
+      "chapter": "第一章 物质及其变化",
+      "sectionTitle": "第二节 离子反应",
+      "schemaVersion": "exam-nine-face/v0",
+      "kind": "question-nine-face",
+      "questionId": "deepen-KK.v1.json#items[28]",
+      "questionIdKind": "locator",
+      "questionTitle": "离子大量共存判断",
+      "questionSource": "content/quarantine/quiz/deepen-KK.v1.json",
+      "questionStatus": "quarantine（隔离区自编题，未准入）",
+      "status": "draft",
+      "sourceStatus": "样板：deepen-KK.v1.json items[28]「离子大量共存判断」，位于 content/quarantine/quiz（隔离区），meta 标“自编题”“已核”；question-map HX-1-2 的 9 条教材题全部 needs-repair；仅作九面字段结构验证，不作为准入题；准入归 P-400",
+      "sourceRefs": [
+        "content/quarantine/quiz/deepen-KK.v1.json#离子大量共存判断",
+        "content/learning/types.json#HX-1-2-T3",
+        "content/knowledge/map.json#HX-1-2",
+        "content/learning/node-card.json#HX-1-2"
+      ],
+      "sectionStats": {
+        "sectionId": "HX-1-2",
+        "book": "化学·必修第一册",
+        "chapter": "第一章 物质及其变化",
+        "sectionTitle": "第二节 离子反应",
+        "knowledgeMap": {
+          "nodes": 8,
+          "errors": 4
+        },
+        "questionMap": {
+          "count": 9,
+          "byStatus": {
+            "needs-repair": 9
+          },
+          "byType": {
+            "HX-1-2-T1": 3,
+            "HX-1-2-T2": 1,
+            "HX-1-2-T3": 5
+          }
+        },
+        "types": {
+          "defined": true,
+          "count": 3,
+          "names": [
+            "HX-1-2-T1 电解质与电离",
+            "HX-1-2-T2 离子方程式书写与正误",
+            "HX-1-2-T3 离子共存判断"
+          ]
+        },
+        "nodeCardNodes": 8,
+        "labs": [
+          "HX-LAB-1.2",
+          "HX-LAB-1.3"
+        ],
+        "examChain": {
+          "intentForSample": false
+        }
+      },
+      "coverage": {
+        "filled": 9,
+        "gap": 0
+      },
+      "faces": {
+        "核心考察": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "离子大量共存的判断：离子能否大量共存，依据是是否生成沉淀、气体、弱电解质或发生氧化还原反应；从四组离子中选出能大量共存的一组。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#离子大量共存判断",
+            "content/learning/types.json#HX-1-2-T3"
+          ]
+        },
+        "考察方向": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "单选题（据 A–D 四选项与单一答案判断；离子共存判断，题型 HX-1-2-T3）：给四组离子判断可共存；关键一步逐组查沉淀气体配对；最常见错法只看阳离子或只看阴离子。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#离子大量共存判断",
+            "content/learning/types.json#HX-1-2-T3"
+          ]
+        },
+        "处理路径": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "① 逐组检查是否生成沉淀、气体、弱电解质或发生氧化还原；② 有反应的组排除，留下无反应的一组。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#离子大量共存判断"
+          ]
+        },
+        "核心判断依据": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "有任一类反应发生即不能共存（边界）；逐组配对：A 中 Ag⁺ 与 Cl⁻ 生成 AgCl 沉淀；B 中 H⁺ 与 CO₃²⁻ 反应放出 CO₂；D 中 Ba²⁺ 与 SO₄²⁻ 生成 BaSO₄ 沉淀；C 组 K⁺、Na⁺、NO₃⁻、SO₄²⁻ 相互之间不生成沉淀、气体或弱电解质，可大量共存。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#离子大量共存判断"
+          ]
+        },
+        "高中语境": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "人教版化学必修第一册 第一章 物质及其变化 第二节 离子反应；meta 记“必修第一册 / 第一章 物质及其变化 / 第二节 离子反应……已核”；与 knowledge/map.json HX-1-2「第二节 离子反应」一致。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#离子大量共存判断",
+            "content/knowledge/map.json#HX-1-2"
+          ]
+        },
+        "涉及概念": {
+          "status": "filled",
+          "evidenceLevel": "mixed",
+          "text": "离子共存判断；节内节点：电解质（HX-GN-003 等 4 张卡）、电离（HX-GN-205）、离子反应（HX-GN-004）、离子方程式（HX-GN-005）、离子共存判断（HX-C-0746）；该题上游“电解质与电离”、下游“离子方程式书写”（取自该题 meta）。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#离子大量共存判断",
+            "content/learning/node-card.json#HX-1-2",
+            "content/knowledge/map.json#HX-1-2"
+          ]
+        },
+        "备考提示": {
+          "status": "filled",
+          "evidenceLevel": "mixed",
+          "text": "逐组检查是否生成沉淀、气体、弱电解质或发生氧化还原，不要只看阳离子或只看阴离子；节级易错：离子能否大量共存，看是否生成沉淀、气体、弱电解质（如水），或是否发生氧化还原反应。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#离子大量共存判断",
+            "content/knowledge/map.json#HX-1-2"
+          ]
+        },
+        "主导因素": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "组内任意两种离子之间是否发生反应（生成沉淀、气体、弱电解质或氧化还原反应）——有任一类反应发生即不能共存。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#离子大量共存判断"
+          ]
+        },
+        "影响因素": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "干扰因素：只看阳离子或只看阴离子（最常见错法）；具体配对 Ag⁺+Cl⁻→AgCl↓、H⁺+CO₃²⁻→CO₂↑、Ba²⁺+SO₄²⁻→BaSO₄↓。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#离子大量共存判断"
+          ]
+        }
+      },
+      "gaps": [
+        {
+          "id": "HX-1-2-G01",
+          "kind": "candidate-in-quarantine",
+          "detail": "样板题「离子大量共存判断」仅见 content/quarantine/quiz/deepen-KK.v1.json items[28]（隔离区、自编题、meta 标“已核”），非准入题。",
+          "returnTo": "P-400 / P-401"
+        },
+        {
+          "id": "HX-1-2-G02",
+          "kind": "needs-repair-items",
+          "detail": "question-map HX-1-2 的 9 条教材题全部 needs-repair（missing-answer、missing-solution）。",
+          "returnTo": "P-402 / P-401"
+        },
+        {
+          "id": "HX-1-2-G03",
+          "kind": "no-exam-chain",
+          "detail": "无 content/exam/intents|paths|skills 记录。",
+          "returnTo": "P-206"
+        },
+        {
+          "id": "HX-1-2-G04",
+          "kind": "empty-node-cards",
+          "detail": "node-card HX-1-2 中「电离方程式」「自由移动的离子」「原子守恒与电荷守恒」三节点无卡（[]）。",
+          "returnTo": "P-206 / P-402"
+        }
+      ]
+    },
+    {
+      "sectionId": "SW-1-2",
+      "subject": "SW",
+      "subjectName": "生物",
+      "book": "生物·必修1",
+      "chapter": "第1章 走近细胞",
+      "sectionTitle": "第2节 细胞的多样性和统一性",
+      "schemaVersion": "exam-nine-face/v0",
+      "kind": "question-nine-face",
+      "questionId": "deepen-KK.v1.json#items[40]",
+      "questionIdKind": "locator",
+      "questionTitle": "原核生物判断",
+      "questionSource": "content/quarantine/quiz/deepen-KK.v1.json",
+      "questionStatus": "quarantine（隔离区自编题，未准入）",
+      "status": "draft",
+      "sourceStatus": "样板：deepen-KK.v1.json items[40]「原核生物判断」，位于 content/quarantine/quiz（隔离区），meta 标“自编题”“已核”；question-map SW-1-2 的 5 条教材题全部 needs-repair；仅作九面字段结构验证，不作为准入题；准入归 P-400",
+      "sourceRefs": [
+        "content/quarantine/quiz/deepen-KK.v1.json#原核生物判断",
+        "content/learning/types.json#SW-1-2-T1",
+        "content/knowledge/map.json#SW-1-2",
+        "content/learning/node-card.json#SW-1-2"
+      ],
+      "sectionStats": {
+        "sectionId": "SW-1-2",
+        "book": "生物·必修1",
+        "chapter": "第1章 走近细胞",
+        "sectionTitle": "第2节 细胞的多样性和统一性",
+        "knowledgeMap": {
+          "nodes": 0,
+          "errors": 4
+        },
+        "questionMap": {
+          "count": 5,
+          "byStatus": {
+            "needs-repair": 5
+          },
+          "byType": {
+            "SW-1-2-T1": 3,
+            "SW-1-2-T2": 1,
+            "SW-1-2-T3": 1
+          }
+        },
+        "types": {
+          "defined": true,
+          "count": 3,
+          "names": [
+            "SW-1-2-T1 原核细胞与真核细胞的比较",
+            "SW-1-2-T2 细胞的多样性与统一性",
+            "SW-1-2-T3 显微镜观察与细胞结构辨析"
+          ]
+        },
+        "nodeCardNodes": 0,
+        "labs": [
+          "SW-01"
+        ],
+        "examChain": {
+          "intentForSample": false
+        }
+      },
+      "coverage": {
+        "filled": 9,
+        "gap": 0
+      },
+      "faces": {
+        "核心考察": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "原核生物的判断：以有无核膜包被的细胞核划分原核细胞与真核细胞；从酵母菌、蓝细菌、水稻、家兔中选出属于原核生物的一项。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#原核生物判断",
+            "content/learning/types.json#SW-1-2-T1"
+          ]
+        },
+        "考察方向": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "单选题（据选项与单一答案判断；原核细胞与真核细胞的比较，题型 SW-1-2-T1）：给生物类群判断原核生物；关键一步回忆常见原核真核类群；最常见错法把酵母菌当原核生物。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#原核生物判断",
+            "content/learning/types.json#SW-1-2-T1"
+          ]
+        },
+        "处理路径": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "① 回忆划分标准：有无核膜包被的细胞核；② 逐项判断类群，选出原核生物蓝细菌。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#原核生物判断"
+          ]
+        },
+        "核心判断依据": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "划分标准是有无核膜包被的细胞核：蓝细菌无以核膜包被的细胞核，属原核生物；酵母菌是真菌，水稻是植物，家兔是动物，三者都是真核生物（边界：真菌、植物、动物都是真核生物）。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#原核生物判断"
+          ]
+        },
+        "高中语境": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "人教版生物必修第一册 第1章 走近细胞 第2节 细胞的多样性和统一性；meta 记“必修1 / 第1章 走近细胞 / 第2节 细胞的多样性和统一性……已核”；与 knowledge/map.json SW-1-2 一致。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#原核生物判断",
+            "content/knowledge/map.json#SW-1-2"
+          ]
+        },
+        "涉及概念": {
+          "status": "filled",
+          "evidenceLevel": "mixed",
+          "text": "原核细胞与真核细胞（有无核膜包被的细胞核）；节级易错：原核生物都是单细胞生物，但单细胞生物不一定是原核生物（如酵母菌、草履虫是真核生物）；细菌、蓝细菌、支原体等属于原核生物；原核细胞无成形细胞核、无染色体，DNA 环状裸露。",
+          "refs": [
+            "content/knowledge/map.json#SW-1-2",
+            "content/learning/types.json#SW-1-2-T1",
+            "content/quarantine/quiz/deepen-KK.v1.json#原核生物判断"
+          ]
+        },
+        "备考提示": {
+          "status": "filled",
+          "evidenceLevel": "mixed",
+          "text": "先记划分标准（有无核膜包被的细胞核）再逐项判断类群；最常见错法把酵母菌当原核生物；节级易错：蓝细菌无叶绿体，但含藻蓝素和叶绿素，能进行光合作用。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#原核生物判断",
+            "content/knowledge/map.json#SW-1-2"
+          ]
+        },
+        "主导因素": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "关键是“有无核膜包被的细胞核”这一划分标准：蓝细菌无以核膜包被的细胞核（原核生物），其余三项都是真核生物。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#原核生物判断"
+          ]
+        },
+        "影响因素": {
+          "status": "filled",
+          "evidenceLevel": "question",
+          "text": "干扰项：A 酵母菌（真菌，真核）、C 水稻（植物，真核）、D 家兔（动物，真核）；最常见错法把酵母菌当原核生物。",
+          "refs": [
+            "content/quarantine/quiz/deepen-KK.v1.json#原核生物判断"
+          ]
+        }
+      },
+      "gaps": [
+        {
+          "id": "SW-1-2-G01",
+          "kind": "candidate-in-quarantine",
+          "detail": "样板题「原核生物判断」仅见 content/quarantine/quiz/deepen-KK.v1.json items[40]（隔离区、自编题、meta 标“已核”），非准入题。",
+          "returnTo": "P-400 / P-401"
+        },
+        {
+          "id": "SW-1-2-G02",
+          "kind": "needs-repair-items",
+          "detail": "question-map SW-1-2 的 5 条教材题全部 needs-repair（missing-answer、missing-solution）。",
+          "returnTo": "P-402 / P-401"
+        },
+        {
+          "id": "SW-1-2-G03",
+          "kind": "no-node-card",
+          "detail": "content/learning/node-card.json SW-1-2 nodes={}；content/knowledge/map.json SW-1-2 nodes=[]。",
+          "returnTo": "P-402 / P-206"
+        },
+        {
+          "id": "SW-1-2-G04",
+          "kind": "no-exam-chain",
+          "detail": "无 content/exam/intents|paths|skills 记录。",
+          "returnTo": "P-206"
+        }
+      ]
+    }
+  ]
+}

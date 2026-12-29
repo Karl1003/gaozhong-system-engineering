@@ -3,13 +3,13 @@
   "projectId": "P-203",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "P-200 第十四次接力（派棒）",
+  "updatedBy": "P-200 第十七次接力（第三棒复核PASS并派第四棒）",
   "independentVerify": true,
   "independentReason": "命中 acceptancePolicy.independentTriggers 第 3 条：客观题答案正确性属自证循环，需验收线独立解 5/5 + 新增 20 道抽/全解",
-  "nextAction": "验收线第二棒 PASS（25/25，验收记录 2026-12-29 11:22）；第三棒已派：同源复用5组清单、验收后合入清单、E04/E05启动稿、L0/L1回应",
+  "nextAction": "P-200集成复核PASS（第三棒：合入清单/同源清单/E04-E05接口示例，L0/L1五条回应）；第四棒已派：E04/E05验收向量+check-e04-e05-vectors脚本，024原页可选核对；发「接力」执行",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": "回执/P-203/20261228-客观题候选20+第二棒.md",
+  "lastReceipt": "回执/P-203/20261229-第三棒-验收后合入准备-回执.md",
   "workItems": [
     {
       "id": "P-203-E01",
@@ -48,6 +48,5 @@
       "status": "待启动"
     }
   ],
-  "notes": "第二棒交付（2026-12-28）：25 道候选（001—005 逐字段保留第一棒；006—025 新增），全部复核状态=待核；L0 TEXTBOOK-SX-61 原页已核（p140/p147）；check-samples v2 PASS 1116/1116；check-p204-input PASS 15/15；子智能体=角色模拟（expand-samples / recheck-answers / validate-l0，已补 _子智能体台账.md 与 HANDOFF）。未改 content/、应用/、法/、项目总表.json、P-204 或他人状态/回执；29 道 SX-4-4 active 教材题 kind=exercise 且 active 未改（active 自动可判题仍为 0）；9 道 needs-repair 未动；候选未合入 active（合入归 P-401/主线）。",
-  "nextReceipt": "2026-12-29-第三棒-验收后合入准备-回执.md"
+  "notes": "第一棒（2026-12-28）：5 道 SX-4-4 小样候选，check 232/232。第二棒（2026-12-28）：25 道候选（001—005 逐字段保留第一棒；006—025 新增；choice 17/fill 8；T1=3/T2=9/T3=5/T4=4/T5=4；来源 19 个 active 原题；写时 reviewStatus=待核，候选 JSON 未改）；L0 TEXTBOOK-SX-61 已核（课本 p140 / PDF p147）；check-samples v2 1116/1116、check-p204-input 15/15；子智能体=角色模拟（expand-samples/recheck-answers/validate-l0）。验收线 2026-12-29 11:22 补记第二棒 PASS（独立解 25/25，P-204 F 段 F1—F6b 80/80 消费 25 道，L0 关闭）。第三棒（2026-12-29）：交付 同源复用-处理清单.md（5 组同源 11 道全部保留独立题条，14 单来源）、第三棒-验收后合入清单.md（22+3 落点、正式号映射建议、字段/计数/重建/回滚/归属，候选不执行）、objective-attempt-接口示例.md（quiz_attempt 字段映射、5 类事件示例、E05 隔离 11 检查点）；逐条回应 L0/L1 五条（005 加 L0 指针不改候选；024 保持待核；P-204 已消费 25 道口径写入 20plus 说明/接口建议/Skill v3/HANDOFF/本状态；合入后回归归 P-401/主线；两份 HANDOFF 去重修复）；live 文档加 2026-12-29 口径更正，历史回执不改；未改 content/、应用/、法/、项目总表.json、P-204/P-205；候选未合入 active。"
 }

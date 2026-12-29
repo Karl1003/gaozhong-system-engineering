@@ -3,11 +3,11 @@
   "projectId": "P-205",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "P-200 第十四次接力（派棒）",
-  "nextAction": "第四棒已派：扩四科新学习节 YW-1-1/YY-0-2/HX-1-2/SW-1-2 映射草案",
+  "updatedBy": "P-200 第十七次接力（第四棒复核PASS并派第五棒）",
+  "nextAction": "P-200集成复核PASS（第四棒：四科37条草案/4卡导出/校验PASS）；资源行口径裁定「匹配即列」；第五棒已派：v1.1合并版草案（v1 25+四节37）与合并导出/校验；发「接力」执行",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": "回执/P-205/20261228-第三棒-数据互联-回执.md",
+  "lastReceipt": "回执/P-205/20261229-第四棒-四科新节回执.md",
   "workItems": [
     {
       "id": "P-205-E01",
@@ -46,6 +46,6 @@
       "status": "进行中"
     }
   ],
-  "notes": "第一棒（2026-12-28）：只读核对 + 候选补丁 C-01..C-10（未合入）+ 映射表 v0（13 条，WL-3-4/SX-4-4）+ 第一条链 + check-link-targets.mjs（v0）+ 接口需求 R-01..R-07 + Skill 草案 sz-learning-data-linkage。第二棒（2026-12-28）：映射表 v1（无配套口径统一 targetId=null+suggestedTargets、clickable/clickCondition/owner 每行必填、graph 标 status=reference/无 embed）+ 给-P212-P214-学习节links.json（运行卡 v1 links 导出）+ check-link-targets.mjs v1（硬校验+导出逐行一致+反例 4/4）+ R-01—R-07 只读复查（0 落地/6 未落地/R-04 部分；勘误返回路由 #lesson/<unitId>）+ E05-E06 判据与降级规则 + check-e05-e06.mjs（静态遍历 13 条，退出码 0；运行态点击/截图未做，不伪造）；Skill 草案更新。子智能体：角色模拟（map-v1 / r01-recheck / e05-e06 三个只读子任务）。第三棒（2026-12-28）：映射表 v1 扩 WL-3-1（12 条 links[13..24]；总数 25：可用 6 / 待修 14 / 待接 1 / 无配套 4 / 待核 0；scope.notCovered 清空；新增 exportFiles）+ 给-WL-3-1-links.json（运行卡 v1 links，1 张卡，summary 12，has_clickable）+ check-link-targets.mjs 双导出与 physics preset（data-physics-type=fx）硬校验 + negative-test 5/5（新增 WL-3-1 graph 反例）+ check-e05-e06.mjs 覆盖 25 条并输出三链全覆盖（静态 PASS，运行态点击/截图仍未做，不伪造）+ R01-R07-落地复查.md §6 第三棒补记（应用/content/巧传成范 12-28 18:00 后 0 代码改动，仅 capabilities.json/能力清单.md 20:30 重生成；0 落地/6 未落地/R-04 部分，同第二棒）+ 接口需求补注保留 + E05-E06 判据与降级规则.md 更新到 v1.1（第三棒覆盖变化）+ Skill 草案第三棒更新。子智能体：角色模拟（map-wl31 / r01-diff / validate-wl31 三个只读子任务）。",
-  "nextReceipt": "20261229-第四棒-四科新节回执.md"
+  "notes": "第一棒（2026-12-28）：只读核对 + 候选补丁 C-01..C-10（未合入）+ 映射表 v0（13 条，WL-3-4/SX-4-4）+ 第一条链 + check-link-targets.mjs（v0）+ 接口需求 R-01..R-07 + Skill 草案 sz-learning-data-linkage。第二棒（2026-12-28）：映射表 v1（无配套口径统一 targetId=null+suggestedTargets、clickable/clickCondition/owner 每行必填、graph 标 status=reference/无 embed）+ 给-P212-P214-学习节links.json（运行卡 v1 links 导出）+ check-link-targets.mjs v1（硬校验+导出逐行一致+反例 4/4）+ R-01—R-07 只读复查（0 落地/6 未落地/R-04 部分；勘误返回路由 #lesson/<unitId>）+ E05-E06 判据与降级规则 + check-e05-e06.mjs（静态遍历 13 条，退出码 0；运行态点击/截图未做，不伪造）；Skill 草案更新。子智能体：角色模拟（map-v1 / r01-recheck / e05-e06 三个只读子任务）。第三棒（2026-12-28）：映射表 v1 扩 WL-3-1（12 条 links[13..24]；总数 25：可用 6 / 待修 14 / 待接 1 / 无配套 4 / 待核 0；scope.notCovered 清空；新增 exportFiles）+ 给-WL-3-1-links.json（运行卡 v1 links，1 张卡，summary 12，has_clickable）+ check-link-targets.mjs 双导出与 physics preset（data-physics-type=fx）硬校验 + negative-test 5/5（新增 WL-3-1 graph 反例）+ check-e05-e06.mjs 覆盖 25 条并输出三链全覆盖（静态 PASS，运行态点击/截图仍未做，不伪造）+ R01-R07-落地复查.md §6 第三棒补记（应用/content/巧传成范 12-28 18:00 后 0 代码改动，仅 capabilities.json/能力清单.md 20:30 重生成；0 落地/6 未落地/R-04 部分，同第二棒）+ 接口需求补注保留 + E05-E06 判据与降级规则.md 更新到 v1.1（第三棒覆盖变化）+ Skill 草案第三棒更新。子智能体：角色模拟（map-wl31 / r01-diff / validate-wl31 三个只读子任务）。第四棒（2026-12-29）：四科新学习节只读核对 → 四科新节-候选映射.md + 四科新节-unitId-targetId-map.v1.1-draft.json（37 条：YW-1-1 4〔可用 1：resource #1 站内检索外链；无配套 3〕/ YY-0-2 4〔全无配套，no_pairing〕/ HX-1-2 16〔可用 9：lab HX-LAB-1.2、HX-LAB-1.3 + 分步演示 #HX-LAB-1.2/#HX-LAB-1.3 + 实验目录 #exp-HX-LAB-1.2/#exp-HX-LAB-1.3 + model nacl + resource #22/#84；待修 6：化学演示 #chem-exam@hxion、lab-chem、lab-catalog×2、lab-model、graph chemistry/ionic；无配套 1：formula〕/ SW-1-2 13〔可用 6：lab SW-01 + 分步演示 #SW-01 + 实验目录 #exp-SW-01 + model compare-cell + resource #27/#95；待修 5：生物演示 #microscope、model prokcell、lab-bio、lab-catalog、lab-model；无配套 2：graph、formula〕；合计可用 16 / 待修 11 / 待接 0 / 无配套 10）+ 给-四科新节-links.draft.json（schema shouzhong/learning-run-card-links/v1，sourceMapVersion=v1.1-draft，4 张卡 P-211/P-213/P-215/P-216）+ check-four-subjects-links.mjs（只读，exit 0；反例 negative-four 5/5）+ 现有三脚本复跑 PASS（check-link-targets 25 条/3 卡/2 导出；check-e05-e06 静态 25 条；negative-test 5/5）+ relay-dispatch --check PASS；未覆盖现行 v1 映射与两份正式导出，未改产品；运行态点击/截图未做（不伪造）；同源发现 v1 未纳入 SX-4-4 两条匹配资源（#51/#199）待合入口径统一。子智能体：角色模拟（map-four / validate-four 两个只读子任务）。",
+  "nextReceipt": ""
 }

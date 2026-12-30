@@ -1,0 +1,14 @@
+{
+  "title": "全真实验室 · 按 hash 打开对应实验区（#化学 / #生物 / #物理，或 #room=化学）",
+  "target": "学业工作台/应用/zones/lab/全真实验室.html",
+  "evidence": "双开契约：全真实验室无 hash 深链；页面有 化学/生物/物理 三个实验区按钮",
+  "steps": [
+    {
+      "op": "append_before_body_end",
+      "text": "<script>(function(){function openRoom(){var h=decodeURIComponent((location.hash||'').replace(/^#/,'')).replace(/^room=/,'');if(!h)return;var bs=[].slice.call(document.querySelectorAll('button'));var hit=bs.filter(function(b){var t=(b.textContent||'').trim();return t===h||t.indexOf(h+' ')===0||t.indexOf(h)===0&&t.length<=12;});if(hit.length)hit[0].click();}window.addEventListener('hashchange',openRoom);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',openRoom);else setTimeout(openRoom,300);})();</script>"
+    }
+  ],
+  "risk": "低：只监听 hash，按实验区名匹配按钮后点击；未匹配不动作",
+  "verify": "node check-fulllab-hash.mjs → PASS（无 hash 监听、三实验区按钮文本存在、脚本可解析）",
+  "rollback": "删除追加脚本"
+}

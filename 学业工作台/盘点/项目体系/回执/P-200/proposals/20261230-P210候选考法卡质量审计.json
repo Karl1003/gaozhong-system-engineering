@@ -1,0 +1,269 @@
+{
+  "schema": "shouzhong/p200/p210-candidate-card-quality-audit/v0.1",
+  "date": "2026-12-30",
+  "status": "只读派生审计（不改 exam-structured / 不把待核卡当已审）",
+  "sourceMetaSha256": null,
+  "population": {
+    "total": 825,
+    "review": {
+      "待核": 825
+    },
+    "examplesMissing": 192,
+    "flags": {
+      "noKeyStepPhrase": 13,
+      "noCommonPitfallPhrase": 30,
+      "noQuote": 335
+    }
+  },
+  "summary": {
+    "candidates": 12,
+    "reviewPending": 12,
+    "examplesMissing": 6,
+    "primaryExamplesMissing": 3,
+    "noQuote": 7,
+    "noCommonPitfallPhrase": 2,
+    "noKeyStepPhrase": 0
+  },
+  "sections": [
+    {
+      "sectionId": "YW-1-1",
+      "subject": "语文",
+      "primaryExamId": "P206-EXAM-0737",
+      "primaryExamplesMissing": false,
+      "candidates": [
+        {
+          "role": "primary",
+          "examId": "P206-EXAM-0737",
+          "cardId": "YW-B04-09",
+          "name": "情境化名句默写",
+          "reviewStatus": "待核",
+          "steps": 3,
+          "pitfalls": 5,
+          "examples": 3,
+          "examplesMissing": false,
+          "flags": {
+            "noKeyStepPhrase": false,
+            "noCommonPitfallPhrase": false,
+            "noQuote": false
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "YY-0-2",
+      "subject": "英语",
+      "primaryExamId": "P206-EXAM-0762",
+      "primaryExamplesMissing": true,
+      "candidates": [
+        {
+          "role": "primary",
+          "examId": "P206-EXAM-0762",
+          "cardId": "YY-B02-03",
+          "name": "推理判断题",
+          "reviewStatus": "待核",
+          "steps": 3,
+          "pitfalls": 4,
+          "examples": 0,
+          "examplesMissing": true,
+          "flags": {
+            "noKeyStepPhrase": false,
+            "noCommonPitfallPhrase": false,
+            "noQuote": true
+          }
+        },
+        {
+          "role": "secondary",
+          "examId": "P206-EXAM-0760",
+          "cardId": "YY-B02-01",
+          "name": "细节理解题",
+          "reviewStatus": "待核",
+          "steps": 3,
+          "pitfalls": 4,
+          "examples": 0,
+          "examplesMissing": true,
+          "flags": {
+            "noKeyStepPhrase": false,
+            "noCommonPitfallPhrase": false,
+            "noQuote": true
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "SX-4-4",
+      "subject": "数学",
+      "primaryExamId": "P206-EXAM-0294",
+      "primaryExamplesMissing": false,
+      "candidates": [
+        {
+          "role": "primary",
+          "examId": "P206-EXAM-0294",
+          "cardId": "SX-GN-015",
+          "name": "定义域",
+          "reviewStatus": "待核",
+          "steps": 2,
+          "pitfalls": 3,
+          "examples": 1,
+          "examplesMissing": false,
+          "flags": {
+            "noKeyStepPhrase": false,
+            "noCommonPitfallPhrase": false,
+            "noQuote": false
+          }
+        },
+        {
+          "role": "secondary",
+          "examId": "P206-EXAM-0311",
+          "cardId": "SX-GN-115",
+          "name": "常用对数",
+          "reviewStatus": "待核",
+          "steps": 2,
+          "pitfalls": 2,
+          "examples": 0,
+          "examplesMissing": true,
+          "flags": {
+            "noKeyStepPhrase": false,
+            "noCommonPitfallPhrase": true,
+            "noQuote": true
+          }
+        },
+        {
+          "role": "secondary",
+          "examId": "P206-EXAM-0317",
+          "cardId": "SX-GN-125",
+          "name": "自然对数",
+          "reviewStatus": "待核",
+          "steps": 2,
+          "pitfalls": 2,
+          "examples": 0,
+          "examplesMissing": true,
+          "flags": {
+            "noKeyStepPhrase": false,
+            "noCommonPitfallPhrase": true,
+            "noQuote": true
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "WL-3-4",
+      "subject": "物理",
+      "primaryExamId": "P206-EXAM-0380",
+      "primaryExamplesMissing": false,
+      "candidates": [
+        {
+          "role": "primary",
+          "examId": "P206-EXAM-0380",
+          "cardId": "WL-GN-049",
+          "name": "力的合成",
+          "reviewStatus": "待核",
+          "steps": 2,
+          "pitfalls": 3,
+          "examples": 1,
+          "examplesMissing": false,
+          "flags": {
+            "noKeyStepPhrase": false,
+            "noCommonPitfallPhrase": false,
+            "noQuote": true
+          }
+        },
+        {
+          "role": "secondary",
+          "examId": "P206-EXAM-0344",
+          "cardId": "WL-GN-002",
+          "name": "共点力",
+          "reviewStatus": "待核",
+          "steps": 2,
+          "pitfalls": 3,
+          "examples": 2,
+          "examplesMissing": false,
+          "flags": {
+            "noKeyStepPhrase": false,
+            "noCommonPitfallPhrase": false,
+            "noQuote": false
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "HX-1-2",
+      "subject": "化学",
+      "primaryExamId": "P206-EXAM-0004",
+      "primaryExamplesMissing": true,
+      "candidates": [
+        {
+          "role": "primary",
+          "examId": "P206-EXAM-0004",
+          "cardId": "HX-GN-004",
+          "name": "离子反应",
+          "reviewStatus": "待核",
+          "steps": 3,
+          "pitfalls": 4,
+          "examples": 0,
+          "examplesMissing": true,
+          "flags": {
+            "noKeyStepPhrase": false,
+            "noCommonPitfallPhrase": false,
+            "noQuote": true
+          }
+        },
+        {
+          "role": "secondary",
+          "examId": "P206-EXAM-0005",
+          "cardId": "HX-GN-005",
+          "name": "离子方程式",
+          "reviewStatus": "待核",
+          "steps": 3,
+          "pitfalls": 4,
+          "examples": 2,
+          "examplesMissing": false,
+          "flags": {
+            "noKeyStepPhrase": false,
+            "noCommonPitfallPhrase": false,
+            "noQuote": false
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "SW-1-2",
+      "subject": "生物",
+      "primaryExamId": "P206-EXAM-0085",
+      "primaryExamplesMissing": true,
+      "candidates": [
+        {
+          "role": "primary",
+          "examId": "P206-EXAM-0085",
+          "cardId": "SW-GN-302",
+          "name": "原核生物",
+          "reviewStatus": "待核",
+          "steps": 2,
+          "pitfalls": 3,
+          "examples": 0,
+          "examplesMissing": true,
+          "flags": {
+            "noKeyStepPhrase": false,
+            "noCommonPitfallPhrase": false,
+            "noQuote": true
+          }
+        },
+        {
+          "role": "secondary",
+          "examId": "P206-EXAM-0059",
+          "cardId": "SW-GN-057",
+          "name": "蓝细菌",
+          "reviewStatus": "待核",
+          "steps": 2,
+          "pitfalls": 3,
+          "examples": 3,
+          "examplesMissing": false,
+          "flags": {
+            "noKeyStepPhrase": false,
+            "noCommonPitfallPhrase": false,
+            "noQuote": false
+          }
+        }
+      ]
+    }
+  ]
+}

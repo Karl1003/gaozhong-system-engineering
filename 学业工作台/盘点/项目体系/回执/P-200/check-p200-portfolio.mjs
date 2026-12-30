@@ -126,6 +126,18 @@ if (fs.existsSync(path.join(root, '回执/P-200/adoption-pack-dryrun-20261230/dr
   if ((dr.checks || []).length !== 14 || (dr.checks || []).some((c) => !c.ok)) errors.push('采纳包演练检查不是 14/14 PASS');
 }
 
+for (const rel of [
+  '回执/P-200/proposals/20261230-P210候选考法卡质量审计.json',
+  '回执/P-200/proposals/20261230-P210候选考法卡质量审计.md',
+  '回执/P-200/proposals/20261230-P210解冻后放行清单.md',
+  '回执/P-200/check-p210-candidate-card-quality-audit.mjs'
+]) if (!fs.existsSync(path.join(root, rel))) errors.push(`缺 P-210 质量审计/放行清单 ${rel}`);
+if (fs.existsSync(path.join(root, '回执/P-200/proposals/20261230-P210候选考法卡质量审计.json'))) {
+  const qa = json('回执/P-200/proposals/20261230-P210候选考法卡质量审计.json');
+  if (qa.schema !== 'shouzhong/p200/p210-candidate-card-quality-audit/v0.1' || qa.summary?.candidates !== 12) errors.push('P-210 质量审计 schema/候选数不符');
+  if (qa.summary?.reviewPending !== 12 || qa.summary?.examplesMissing !== 6 || qa.summary?.primaryExamplesMissing !== 3) errors.push(`P-210 质量审计汇总不符 ${JSON.stringify(qa.summary)}`);
+}
+
 if (errors.length) { console.error('FAIL:', errors.join(' ; ')); process.exit(1); }
 console.log(`check-p200-portfolio: PASS 六节52（21/17/1/13）·九面52/2·六科样板6/6·E01—E05五行·P-206草案29条·P-206源级方案20处/4规则`);
 console.log(`六科回执: ${subjReceipts.join(' | ')}`);

@@ -1,0 +1,166 @@
+{
+  "generatedAt": "2026-12-30T13:22:54.484Z",
+  "app": "E:\\高中系统工程\\学业工作台\\应用",
+  "results": [
+    {
+      "width": 1440,
+      "assertions": {
+        "countsShown": true,
+        "sameSource": true,
+        "singleTitle": true,
+        "noOverflow": true,
+        "inViewport": true,
+        "pinHasTotal": true
+      },
+      "shot": "i04-progress-1440.png",
+      "state": {
+        "vw": 1440,
+        "route": "#progress",
+        "text": "全库 1947 张知识卡（板块内 1670）· 题库 2072 道 · 43 板块",
+        "titles": 1,
+        "counts": {
+          "cards": 1670,
+          "cardsTotal": 1947,
+          "quiz": 2072,
+          "boards": 43
+        },
+        "pgCounts": {
+          "x": 206,
+          "y": 438,
+          "w": 567,
+          "h": 25,
+          "inView": true
+        },
+        "overflowX": false,
+        "scrollW": 1430
+      },
+      "pin": {
+        "hits": 5,
+        "metaTexts": [
+          "43 板块 · 1,670 张知识卡（全库 1,947）· 题库 2,072 道"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "width": 1180,
+      "assertions": {
+        "countsShown": true,
+        "sameSource": true,
+        "singleTitle": true,
+        "noOverflow": true,
+        "inViewport": true,
+        "pinHasTotal": true
+      },
+      "shot": "i04-progress-1180.png",
+      "state": {
+        "vw": 1180,
+        "route": "#progress",
+        "text": "全库 1947 张知识卡（板块内 1670）· 题库 2072 道 · 43 板块",
+        "titles": 1,
+        "counts": {
+          "cards": 1670,
+          "cardsTotal": 1947,
+          "quiz": 2072,
+          "boards": 43
+        },
+        "pgCounts": {
+          "x": 203,
+          "y": 437,
+          "w": 567,
+          "h": 25,
+          "inView": true
+        },
+        "overflowX": false,
+        "scrollW": 1170
+      },
+      "pin": {
+        "hits": 5,
+        "metaTexts": [
+          "43 板块 · 1,670 张知识卡（全库 1,947）· 题库 2,072 道"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "width": 960,
+      "assertions": {
+        "countsShown": true,
+        "sameSource": true,
+        "singleTitle": true,
+        "noOverflow": true,
+        "inViewport": true,
+        "pinHasTotal": true
+      },
+      "shot": "i04-progress-960.png",
+      "state": {
+        "vw": 960,
+        "route": "#progress",
+        "text": "全库 1947 张知识卡（板块内 1670）· 题库 2072 道 · 43 板块",
+        "titles": 1,
+        "counts": {
+          "cards": 1670,
+          "cardsTotal": 1947,
+          "quiz": 2072,
+          "boards": 43
+        },
+        "pgCounts": {
+          "x": 202,
+          "y": 438,
+          "w": 567,
+          "h": 25,
+          "inView": true
+        },
+        "overflowX": false,
+        "scrollW": 950
+      },
+      "pin": {
+        "hits": 5,
+        "metaTexts": [
+          "43 板块 · 1,670 张知识卡（全库 1,947）· 题库 2,072 道"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "width": 390,
+      "assertions": {
+        "countsShown": true,
+        "sameSource": true,
+        "singleTitle": true,
+        "noOverflow": true,
+        "inViewport": true,
+        "pinHasTotal": true
+      },
+      "shot": "i04-progress-390.png",
+      "state": {
+        "vw": 390,
+        "route": "#progress",
+        "text": "全库 1947 张知识卡（板块内 1670）· 题库 2072 道 · 43 板块",
+        "titles": 1,
+        "counts": {
+          "cards": 1670,
+          "cardsTotal": 1947,
+          "quiz": 2072,
+          "boards": 43
+        },
+        "pgCounts": {
+          "x": 37,
+          "y": 425,
+          "w": 319,
+          "h": 50,
+          "inView": true
+        },
+        "overflowX": false,
+        "scrollW": 390
+      },
+      "pin": {
+        "hits": 5,
+        "metaTexts": [
+          "43 板块 · 1,670 张知识卡（全库 1,947）· 题库 2,072 道"
+        ]
+      },
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,2846 @@
+{
+  "generatedAt": "2026-12-30T13:20:47.342Z",
+  "app": "E:\\高中系统工程\\学业工作台\\应用",
+  "viewport": [
+    1440,
+    1000
+  ],
+  "combos": [
+    {
+      "combo": "轨道控制-日",
+      "base": "coldlight",
+      "theme": "day",
+      "assertions": {
+        "baseApplied": true,
+        "aaInView": true,
+        "noOverflowX": true,
+        "noAutoplay": true,
+        "railDragSaved": true,
+        "topDragSaved": true,
+        "railPersistAfterReload": true,
+        "topPersistAfterReload": true,
+        "aaInViewAfterReload": true,
+        "noOverflowAfterReload": true,
+        "noAutoplayAfterReload": true,
+        "rightDragSaved": true,
+        "rightPersistAfterReload": true,
+        "bgmBeforeSilent": true,
+        "bgmClick1Playing": true,
+        "bgmClick2Paused": true,
+        "bgmClick3Resumed": true
+      },
+      "shots": [
+        "i02-coldlight-day-1440x1000.png",
+        "i02-coldlight-day-1440x1000-playing.png"
+      ],
+      "steps": [
+        {
+          "step": "A-cold",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#today",
+            "htmlBase": "coldlight",
+            "htmlTheme": "day",
+            "aa": {
+              "x": 1163,
+              "y": 17,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": false,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 156,
+            "topH": 50,
+            "rightW": 0,
+            "rightVisible": false,
+            "railResizer": {
+              "x": 157,
+              "y": 39,
+              "w": 8,
+              "h": 942,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 184,
+              "y": 54,
+              "w": 1235,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "coldlight",
+              "theme": "day",
+              "bgm": false,
+              "rightRail": false
+            }
+          }
+        },
+        {
+          "step": "B-rail-drag",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#today",
+            "htmlBase": "coldlight",
+            "htmlTheme": "day",
+            "aa": {
+              "x": 1163,
+              "y": 17,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": true,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 50,
+            "rightW": 0,
+            "rightVisible": false,
+            "railResizer": {
+              "x": 205,
+              "y": 39,
+              "w": 8,
+              "h": 942,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 232,
+              "y": 54,
+              "w": 1187,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "coldlight",
+              "theme": "day",
+              "bgm": false,
+              "rightRail": false
+            }
+          },
+          "saved": "204"
+        },
+        {
+          "step": "B-topbar-drag",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#today",
+            "htmlBase": "coldlight",
+            "htmlTheme": "day",
+            "aa": {
+              "x": 1163,
+              "y": 25,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": true,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 66,
+            "rightW": 0,
+            "rightVisible": false,
+            "railResizer": {
+              "x": 205,
+              "y": 39,
+              "w": 8,
+              "h": 942,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 232,
+              "y": 70,
+              "w": 1187,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "coldlight",
+              "theme": "day",
+              "bgm": false,
+              "rightRail": false
+            }
+          },
+          "saved": "66"
+        },
+        {
+          "step": "B-reload",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#today",
+            "htmlBase": "coldlight",
+            "htmlTheme": "day",
+            "aa": {
+              "x": 1163,
+              "y": 25,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": false,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 66,
+            "rightW": 0,
+            "rightVisible": false,
+            "railResizer": {
+              "x": 205,
+              "y": 39,
+              "w": 8,
+              "h": 942,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 232,
+              "y": 70,
+              "w": 1187,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "coldlight",
+              "theme": "day",
+              "bgm": false,
+              "rightRail": false
+            }
+          }
+        },
+        {
+          "step": "C-right-drag",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "coldlight",
+            "htmlTheme": "day",
+            "aa": {
+              "x": 649,
+              "y": 61,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": true,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 132,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 211,
+              "y": 39,
+              "w": 8,
+              "h": 942,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 238,
+              "y": 136,
+              "w": 668,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 924,
+              "y": 19,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "coldlight",
+              "theme": "day",
+              "bgm": false,
+              "rightRail": true
+            }
+          },
+          "saved": "491",
+          "dragY": 139
+        },
+        {
+          "step": "C-reload",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "coldlight",
+            "htmlTheme": "day",
+            "aa": {
+              "x": 649,
+              "y": 61,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": false,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 132,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 211,
+              "y": 39,
+              "w": 8,
+              "h": 942,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 238,
+              "y": 136,
+              "w": 668,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 924,
+              "y": 19,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "coldlight",
+              "theme": "day",
+              "bgm": false,
+              "rightRail": true
+            }
+          }
+        },
+        {
+          "step": "D-bgm-before",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "coldlight",
+            "htmlTheme": "day",
+            "aa": {
+              "x": 649,
+              "y": 61,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": false,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 132,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 211,
+              "y": 39,
+              "w": 8,
+              "h": 942,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 238,
+              "y": 136,
+              "w": 668,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 924,
+              "y": 19,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "coldlight",
+              "theme": "day",
+              "bgm": false,
+              "rightRail": true
+            }
+          },
+          "btnRect": {
+            "x": 541.46875,
+            "y": 79
+          }
+        },
+        {
+          "step": "D-bgm-click1",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "coldlight",
+            "htmlTheme": "day",
+            "aa": {
+              "x": 649,
+              "y": 61,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": true,
+              "paused": false,
+              "bgm": true,
+              "track": "classical-nutcracker",
+              "gesture": true,
+              "time": 1.85
+            },
+            "soundPlaying": true,
+            "bgmPressed": "true",
+            "railW": 204,
+            "topH": 132,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 211,
+              "y": 39,
+              "w": 8,
+              "h": 942,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 238,
+              "y": 136,
+              "w": 668,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 924,
+              "y": 19,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "coldlight",
+              "theme": "day",
+              "bgm": true,
+              "rightRail": true
+            }
+          }
+        },
+        {
+          "step": "D-bgm-click2",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "coldlight",
+            "htmlTheme": "day",
+            "aa": {
+              "x": 649,
+              "y": 61,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": true,
+              "bgm": true,
+              "track": "classical-nutcracker",
+              "gesture": true,
+              "time": 1.85
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 132,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 211,
+              "y": 39,
+              "w": 8,
+              "h": 942,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 238,
+              "y": 136,
+              "w": 668,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 924,
+              "y": 19,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "coldlight",
+              "theme": "day",
+              "bgm": true,
+              "rightRail": true
+            }
+          }
+        },
+        {
+          "step": "D-bgm-click3",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "coldlight",
+            "htmlTheme": "day",
+            "aa": {
+              "x": 649,
+              "y": 61,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": true,
+              "paused": false,
+              "bgm": true,
+              "track": "classical-nutcracker",
+              "gesture": true,
+              "time": 3.38
+            },
+            "soundPlaying": true,
+            "bgmPressed": "true",
+            "railW": 204,
+            "topH": 132,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 211,
+              "y": 39,
+              "w": 8,
+              "h": 942,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 238,
+              "y": 136,
+              "w": 668,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 924,
+              "y": 19,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "coldlight",
+              "theme": "day",
+              "bgm": true,
+              "rightRail": true
+            }
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "combo": "轨道控制-夜",
+      "base": "coldlight",
+      "theme": "night",
+      "assertions": {
+        "baseApplied": true,
+        "aaInView": true,
+        "noOverflowX": true,
+        "noAutoplay": true,
+        "railDragSaved": true,
+        "topDragSaved": true,
+        "railPersistAfterReload": true,
+        "topPersistAfterReload": true,
+        "aaInViewAfterReload": true,
+        "noOverflowAfterReload": true,
+        "noAutoplayAfterReload": true,
+        "rightDragSaved": true,
+        "rightPersistAfterReload": true,
+        "bgmBeforeSilent": true,
+        "bgmClick1Playing": true,
+        "bgmClick2Paused": true,
+        "bgmClick3Resumed": true
+      },
+      "shots": [
+        "i02-coldlight-night-1440x1000.png",
+        "i02-coldlight-night-1440x1000-playing.png"
+      ],
+      "steps": [
+        {
+          "step": "A-cold",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#today",
+            "htmlBase": "coldlight",
+            "htmlTheme": "night",
+            "aa": {
+              "x": 1163,
+              "y": 17,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": false,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 156,
+            "topH": 50,
+            "rightW": 0,
+            "rightVisible": false,
+            "railResizer": {
+              "x": 157,
+              "y": 39,
+              "w": 8,
+              "h": 942,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 184,
+              "y": 54,
+              "w": 1235,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "coldlight",
+              "theme": "night",
+              "bgm": false,
+              "rightRail": false
+            }
+          }
+        },
+        {
+          "step": "B-rail-drag",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#today",
+            "htmlBase": "coldlight",
+            "htmlTheme": "night",
+            "aa": {
+              "x": 1163,
+              "y": 17,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": true,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 50,
+            "rightW": 0,
+            "rightVisible": false,
+            "railResizer": {
+              "x": 205,
+              "y": 39,
+              "w": 8,
+              "h": 942,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 232,
+              "y": 54,
+              "w": 1187,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "coldlight",
+              "theme": "night",
+              "bgm": false,
+              "rightRail": false
+            }
+          },
+          "saved": "204"
+        },
+        {
+          "step": "B-topbar-drag",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#today",
+            "htmlBase": "coldlight",
+            "htmlTheme": "night",
+            "aa": {
+              "x": 1163,
+              "y": 25,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": true,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 66,
+            "rightW": 0,
+            "rightVisible": false,
+            "railResizer": {
+              "x": 205,
+              "y": 39,
+              "w": 8,
+              "h": 942,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 232,
+              "y": 70,
+              "w": 1187,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "coldlight",
+              "theme": "night",
+              "bgm": false,
+              "rightRail": false
+            }
+          },
+          "saved": "66"
+        },
+        {
+          "step": "B-reload",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#today",
+            "htmlBase": "coldlight",
+            "htmlTheme": "night",
+            "aa": {
+              "x": 1163,
+              "y": 25,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": false,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 66,
+            "rightW": 0,
+            "rightVisible": false,
+            "railResizer": {
+              "x": 205,
+              "y": 39,
+              "w": 8,
+              "h": 942,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 232,
+              "y": 70,
+              "w": 1187,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "coldlight",
+              "theme": "night",
+              "bgm": false,
+              "rightRail": false
+            }
+          }
+        },
+        {
+          "step": "C-right-drag",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "coldlight",
+            "htmlTheme": "night",
+            "aa": {
+              "x": 649,
+              "y": 61,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": true,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 132,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 211,
+              "y": 39,
+              "w": 8,
+              "h": 942,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 238,
+              "y": 136,
+              "w": 668,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 924,
+              "y": 19,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "coldlight",
+              "theme": "night",
+              "bgm": false,
+              "rightRail": true
+            }
+          },
+          "saved": "491",
+          "dragY": 139
+        },
+        {
+          "step": "C-reload",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "coldlight",
+            "htmlTheme": "night",
+            "aa": {
+              "x": 649,
+              "y": 61,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": false,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 132,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 211,
+              "y": 39,
+              "w": 8,
+              "h": 942,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 238,
+              "y": 136,
+              "w": 668,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 924,
+              "y": 19,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "coldlight",
+              "theme": "night",
+              "bgm": false,
+              "rightRail": true
+            }
+          }
+        },
+        {
+          "step": "D-bgm-before",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "coldlight",
+            "htmlTheme": "night",
+            "aa": {
+              "x": 649,
+              "y": 61,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": false,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 132,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 211,
+              "y": 39,
+              "w": 8,
+              "h": 942,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 238,
+              "y": 136,
+              "w": 668,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 924,
+              "y": 19,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "coldlight",
+              "theme": "night",
+              "bgm": false,
+              "rightRail": true
+            }
+          },
+          "btnRect": {
+            "x": 541.46875,
+            "y": 79
+          }
+        },
+        {
+          "step": "D-bgm-click1",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "coldlight",
+            "htmlTheme": "night",
+            "aa": {
+              "x": 649,
+              "y": 61,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": true,
+              "paused": false,
+              "bgm": true,
+              "track": "classical-nutcracker",
+              "gesture": true,
+              "time": 2.11
+            },
+            "soundPlaying": true,
+            "bgmPressed": "true",
+            "railW": 204,
+            "topH": 132,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 211,
+              "y": 39,
+              "w": 8,
+              "h": 942,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 238,
+              "y": 136,
+              "w": 668,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 924,
+              "y": 19,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "coldlight",
+              "theme": "night",
+              "bgm": true,
+              "rightRail": true
+            }
+          }
+        },
+        {
+          "step": "D-bgm-click2",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "coldlight",
+            "htmlTheme": "night",
+            "aa": {
+              "x": 649,
+              "y": 61,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": true,
+              "bgm": true,
+              "track": "classical-nutcracker",
+              "gesture": true,
+              "time": 2.11
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 132,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 211,
+              "y": 39,
+              "w": 8,
+              "h": 942,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 238,
+              "y": 136,
+              "w": 668,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 924,
+              "y": 19,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "coldlight",
+              "theme": "night",
+              "bgm": true,
+              "rightRail": true
+            }
+          }
+        },
+        {
+          "step": "D-bgm-click3",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "coldlight",
+            "htmlTheme": "night",
+            "aa": {
+              "x": 649,
+              "y": 61,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": true,
+              "paused": false,
+              "bgm": true,
+              "track": "classical-nutcracker",
+              "gesture": true,
+              "time": 3.64
+            },
+            "soundPlaying": true,
+            "bgmPressed": "true",
+            "railW": 204,
+            "topH": 132,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 211,
+              "y": 39,
+              "w": 8,
+              "h": 942,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 238,
+              "y": 136,
+              "w": 668,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 924,
+              "y": 19,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "coldlight",
+              "theme": "night",
+              "bgm": true,
+              "rightRail": true
+            }
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "combo": "苏维埃波-日",
+      "base": "soviet",
+      "theme": "day",
+      "assertions": {
+        "baseApplied": true,
+        "aaInView": true,
+        "noOverflowX": true,
+        "noAutoplay": true,
+        "railDragSaved": true,
+        "topDragSaved": true,
+        "railPersistAfterReload": true,
+        "topPersistAfterReload": true,
+        "aaInViewAfterReload": true,
+        "noOverflowAfterReload": true,
+        "noAutoplayAfterReload": true,
+        "rightDragSaved": true,
+        "rightPersistAfterReload": true,
+        "bgmBeforeSilent": true,
+        "bgmClick1Playing": true,
+        "bgmClick2Paused": true,
+        "bgmClick3Resumed": true
+      },
+      "shots": [
+        "i02-soviet-day-1440x1000.png",
+        "i02-soviet-day-1440x1000-playing.png"
+      ],
+      "steps": [
+        {
+          "step": "A-cold",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#today",
+            "htmlBase": "soviet",
+            "htmlTheme": "day",
+            "aa": {
+              "x": 1162,
+              "y": 28,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": false,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 156,
+            "topH": 60,
+            "rightW": 0,
+            "rightVisible": false,
+            "railResizer": {
+              "x": 156,
+              "y": 32,
+              "w": 8,
+              "h": 938,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 178,
+              "y": 67,
+              "w": 1240,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "soviet",
+              "theme": "day",
+              "bgm": false,
+              "rightRail": false
+            }
+          }
+        },
+        {
+          "step": "B-rail-drag",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#today",
+            "htmlBase": "soviet",
+            "htmlTheme": "day",
+            "aa": {
+              "x": 1162,
+              "y": 28,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": true,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 60,
+            "rightW": 0,
+            "rightVisible": false,
+            "railResizer": {
+              "x": 204,
+              "y": 32,
+              "w": 8,
+              "h": 938,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 226,
+              "y": 67,
+              "w": 1192,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "soviet",
+              "theme": "day",
+              "bgm": false,
+              "rightRail": false
+            }
+          },
+          "saved": "204"
+        },
+        {
+          "step": "B-topbar-drag",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#today",
+            "htmlBase": "soviet",
+            "htmlTheme": "day",
+            "aa": {
+              "x": 1162,
+              "y": 36,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": true,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 76,
+            "rightW": 0,
+            "rightVisible": false,
+            "railResizer": {
+              "x": 204,
+              "y": 32,
+              "w": 8,
+              "h": 938,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 226,
+              "y": 83,
+              "w": 1192,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "soviet",
+              "theme": "day",
+              "bgm": false,
+              "rightRail": false
+            }
+          },
+          "saved": "76"
+        },
+        {
+          "step": "B-reload",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#today",
+            "htmlBase": "soviet",
+            "htmlTheme": "day",
+            "aa": {
+              "x": 1162,
+              "y": 36,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": false,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 76,
+            "rightW": 0,
+            "rightVisible": false,
+            "railResizer": {
+              "x": 204,
+              "y": 32,
+              "w": 8,
+              "h": 938,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 226,
+              "y": 83,
+              "w": 1192,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "soviet",
+              "theme": "day",
+              "bgm": false,
+              "rightRail": false
+            }
+          }
+        },
+        {
+          "step": "C-right-drag",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "soviet",
+            "htmlTheme": "day",
+            "aa": {
+              "x": 648,
+              "y": 69,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": true,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 137,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 210,
+              "y": 32,
+              "w": 8,
+              "h": 938,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 239,
+              "y": 144,
+              "w": 666,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 925,
+              "y": 20,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "soviet",
+              "theme": "day",
+              "bgm": false,
+              "rightRail": true
+            }
+          },
+          "saved": "491",
+          "dragY": 140
+        },
+        {
+          "step": "C-reload",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "soviet",
+            "htmlTheme": "day",
+            "aa": {
+              "x": 648,
+              "y": 69,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": false,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 137,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 210,
+              "y": 32,
+              "w": 8,
+              "h": 938,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 239,
+              "y": 144,
+              "w": 666,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 925,
+              "y": 20,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "soviet",
+              "theme": "day",
+              "bgm": false,
+              "rightRail": true
+            }
+          }
+        },
+        {
+          "step": "D-bgm-before",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "soviet",
+            "htmlTheme": "day",
+            "aa": {
+              "x": 648,
+              "y": 69,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": false,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 137,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 210,
+              "y": 32,
+              "w": 8,
+              "h": 938,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 239,
+              "y": 144,
+              "w": 666,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 925,
+              "y": 20,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "soviet",
+              "theme": "day",
+              "bgm": false,
+              "rightRail": true
+            }
+          },
+          "btnRect": {
+            "x": 540.46875,
+            "y": 87
+          }
+        },
+        {
+          "step": "D-bgm-click1",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "soviet",
+            "htmlTheme": "day",
+            "aa": {
+              "x": 648,
+              "y": 69,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": true,
+              "paused": false,
+              "bgm": true,
+              "track": "soviet-stalingrad",
+              "gesture": true,
+              "time": 0.33
+            },
+            "soundPlaying": true,
+            "bgmPressed": "true",
+            "railW": 204,
+            "topH": 137,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 210,
+              "y": 32,
+              "w": 8,
+              "h": 938,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 239,
+              "y": 144,
+              "w": 666,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 925,
+              "y": 20,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "soviet",
+              "theme": "day",
+              "bgm": true,
+              "rightRail": true
+            }
+          }
+        },
+        {
+          "step": "D-bgm-click2",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "soviet",
+            "htmlTheme": "day",
+            "aa": {
+              "x": 648,
+              "y": 69,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": true,
+              "bgm": true,
+              "track": "soviet-stalingrad",
+              "gesture": true,
+              "time": 0.33
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 137,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 210,
+              "y": 32,
+              "w": 8,
+              "h": 938,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 239,
+              "y": 144,
+              "w": 666,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 925,
+              "y": 20,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "soviet",
+              "theme": "day",
+              "bgm": true,
+              "rightRail": true
+            }
+          }
+        },
+        {
+          "step": "D-bgm-click3",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "soviet",
+            "htmlTheme": "day",
+            "aa": {
+              "x": 648,
+              "y": 69,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": true,
+              "paused": false,
+              "bgm": true,
+              "track": "soviet-stalingrad",
+              "gesture": true,
+              "time": 1.79
+            },
+            "soundPlaying": true,
+            "bgmPressed": "true",
+            "railW": 204,
+            "topH": 137,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 210,
+              "y": 32,
+              "w": 8,
+              "h": 938,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 239,
+              "y": 144,
+              "w": 666,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 925,
+              "y": 20,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "soviet",
+              "theme": "day",
+              "bgm": true,
+              "rightRail": true
+            }
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "combo": "苏维埃波-夜",
+      "base": "soviet",
+      "theme": "night",
+      "assertions": {
+        "baseApplied": true,
+        "aaInView": true,
+        "noOverflowX": true,
+        "noAutoplay": true,
+        "railDragSaved": true,
+        "topDragSaved": true,
+        "railPersistAfterReload": true,
+        "topPersistAfterReload": true,
+        "aaInViewAfterReload": true,
+        "noOverflowAfterReload": true,
+        "noAutoplayAfterReload": true,
+        "rightDragSaved": true,
+        "rightPersistAfterReload": true,
+        "bgmBeforeSilent": true,
+        "bgmClick1Playing": true,
+        "bgmClick2Paused": true,
+        "bgmClick3Resumed": true
+      },
+      "shots": [
+        "i02-soviet-night-1440x1000.png",
+        "i02-soviet-night-1440x1000-playing.png"
+      ],
+      "steps": [
+        {
+          "step": "A-cold",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#today",
+            "htmlBase": "soviet",
+            "htmlTheme": "night",
+            "aa": {
+              "x": 1162,
+              "y": 28,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": false,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 156,
+            "topH": 60,
+            "rightW": 0,
+            "rightVisible": false,
+            "railResizer": {
+              "x": 156,
+              "y": 32,
+              "w": 8,
+              "h": 938,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 178,
+              "y": 67,
+              "w": 1240,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "soviet",
+              "theme": "night",
+              "bgm": false,
+              "rightRail": false
+            }
+          }
+        },
+        {
+          "step": "B-rail-drag",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#today",
+            "htmlBase": "soviet",
+            "htmlTheme": "night",
+            "aa": {
+              "x": 1162,
+              "y": 28,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": true,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 60,
+            "rightW": 0,
+            "rightVisible": false,
+            "railResizer": {
+              "x": 204,
+              "y": 32,
+              "w": 8,
+              "h": 938,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 226,
+              "y": 67,
+              "w": 1192,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "soviet",
+              "theme": "night",
+              "bgm": false,
+              "rightRail": false
+            }
+          },
+          "saved": "204"
+        },
+        {
+          "step": "B-topbar-drag",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#today",
+            "htmlBase": "soviet",
+            "htmlTheme": "night",
+            "aa": {
+              "x": 1162,
+              "y": 36,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": true,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 76,
+            "rightW": 0,
+            "rightVisible": false,
+            "railResizer": {
+              "x": 204,
+              "y": 32,
+              "w": 8,
+              "h": 938,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 226,
+              "y": 83,
+              "w": 1192,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "soviet",
+              "theme": "night",
+              "bgm": false,
+              "rightRail": false
+            }
+          },
+          "saved": "76"
+        },
+        {
+          "step": "B-reload",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#today",
+            "htmlBase": "soviet",
+            "htmlTheme": "night",
+            "aa": {
+              "x": 1162,
+              "y": 36,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": false,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 76,
+            "rightW": 0,
+            "rightVisible": false,
+            "railResizer": {
+              "x": 204,
+              "y": 32,
+              "w": 8,
+              "h": 938,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 226,
+              "y": 83,
+              "w": 1192,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "soviet",
+              "theme": "night",
+              "bgm": false,
+              "rightRail": false
+            }
+          }
+        },
+        {
+          "step": "C-right-drag",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "soviet",
+            "htmlTheme": "night",
+            "aa": {
+              "x": 648,
+              "y": 69,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": true,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 137,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 210,
+              "y": 32,
+              "w": 8,
+              "h": 938,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 239,
+              "y": 144,
+              "w": 666,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 925,
+              "y": 20,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "soviet",
+              "theme": "night",
+              "bgm": false,
+              "rightRail": true
+            }
+          },
+          "saved": "491",
+          "dragY": 140
+        },
+        {
+          "step": "C-reload",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "soviet",
+            "htmlTheme": "night",
+            "aa": {
+              "x": 648,
+              "y": 69,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": false,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 137,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 210,
+              "y": 32,
+              "w": 8,
+              "h": 938,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 239,
+              "y": 144,
+              "w": 666,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 925,
+              "y": 20,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "soviet",
+              "theme": "night",
+              "bgm": false,
+              "rightRail": true
+            }
+          }
+        },
+        {
+          "step": "D-bgm-before",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "soviet",
+            "htmlTheme": "night",
+            "aa": {
+              "x": 648,
+              "y": 69,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": false,
+              "bgm": false,
+              "track": null,
+              "gesture": false,
+              "time": 0
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 137,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 210,
+              "y": 32,
+              "w": 8,
+              "h": 938,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 239,
+              "y": 144,
+              "w": 666,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 925,
+              "y": 20,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "soviet",
+              "theme": "night",
+              "bgm": false,
+              "rightRail": true
+            }
+          },
+          "btnRect": {
+            "x": 540.46875,
+            "y": 87
+          }
+        },
+        {
+          "step": "D-bgm-click1",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "soviet",
+            "htmlTheme": "night",
+            "aa": {
+              "x": 648,
+              "y": 69,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": true,
+              "paused": false,
+              "bgm": true,
+              "track": "soviet-stalingrad",
+              "gesture": true,
+              "time": 0.33
+            },
+            "soundPlaying": true,
+            "bgmPressed": "true",
+            "railW": 204,
+            "topH": 137,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 210,
+              "y": 32,
+              "w": 8,
+              "h": 938,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 239,
+              "y": 144,
+              "w": 666,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 925,
+              "y": 20,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "soviet",
+              "theme": "night",
+              "bgm": true,
+              "rightRail": true
+            }
+          }
+        },
+        {
+          "step": "D-bgm-click2",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "soviet",
+            "htmlTheme": "night",
+            "aa": {
+              "x": 648,
+              "y": 69,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": false,
+              "paused": true,
+              "bgm": true,
+              "track": "soviet-stalingrad",
+              "gesture": true,
+              "time": 0.33
+            },
+            "soundPlaying": false,
+            "bgmPressed": "false",
+            "railW": 204,
+            "topH": 137,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 210,
+              "y": 32,
+              "w": 8,
+              "h": 938,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 239,
+              "y": 144,
+              "w": 666,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 925,
+              "y": 20,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "soviet",
+              "theme": "night",
+              "bgm": true,
+              "rightRail": true
+            }
+          }
+        },
+        {
+          "step": "D-bgm-click3",
+          "state": {
+            "vw": 1440,
+            "vh": 1000,
+            "route": "#progress",
+            "htmlBase": "soviet",
+            "htmlTheme": "night",
+            "aa": {
+              "x": 648,
+              "y": 69,
+              "w": 36,
+              "h": 36,
+              "display": "flex",
+              "vis": "visible"
+            },
+            "aaInView": true,
+            "overflowX": false,
+            "scrollW": 1430,
+            "audioCount": 0,
+            "audioPlaying": 0,
+            "wbSound": {
+              "playing": true,
+              "paused": false,
+              "bgm": true,
+              "track": "soviet-stalingrad",
+              "gesture": true,
+              "time": 1.78
+            },
+            "soundPlaying": true,
+            "bgmPressed": "true",
+            "railW": 204,
+            "topH": 137,
+            "rightW": 491,
+            "rightVisible": true,
+            "railResizer": {
+              "x": 210,
+              "y": 32,
+              "w": 8,
+              "h": 938,
+              "display": "block",
+              "vis": "visible"
+            },
+            "topResizer": {
+              "x": 239,
+              "y": 144,
+              "w": 666,
+              "h": 10,
+              "display": "block",
+              "vis": "visible"
+            },
+            "rightResizer": {
+              "x": 925,
+              "y": 20,
+              "w": 12,
+              "h": 623,
+              "display": "block",
+              "vis": "visible"
+            },
+            "settings": {
+              "base": "soviet",
+              "theme": "night",
+              "bgm": true,
+              "rightRail": true
+            }
+          }
+        }
+      ],
+      "pass": true
+    }
+  ]
+}

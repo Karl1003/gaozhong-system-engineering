@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>二维建模 · 串并联电路图样板 v1</title>
+<style>body{margin:0;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:#f6f7fb;color:#1c2333}
+header{padding:16px 24px;background:#fff;border-bottom:1px solid #cfd6e4}h1{margin:0;font-size:21px}
+main{display:grid;gap:16px;padding:16px 24px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:#fff;border:1px solid #cfd6e4;border-radius:12px;padding:14px}h2{margin:0 0 8px;font-size:17px}
+canvas{width:100%;height:280px;display:block}.note{font-size:13px;color:#5a6478;margin:6px 0 0}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ctl label{display:flex;gap:4px;align-items:center}
+input{min-height:44px;width:80px;font-size:15px}button{min-height:44px;padding:0 14px;border:1px solid #2f6fed;background:#2f6fed;color:#fff;border-radius:8px;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #cfd6e4;padding:4px 6px;text-align:center}</style></head><body>
+<header><h1>二维建模 · 串联/并联电路（样板 v1）</h1></header>
+<main>
+<section class="card"><h2>串联：R₁ 与 R₂ 串接</h2><canvas id="c1" width="640" height="420"></canvas>
+<p class="note">I=U/(R₁+R₂)；各电阻分压 U₁=I·R₁、U₂=I·R₂。</p></section>
+<section class="card"><h2>并联：R₁ 与 R₂ 并接</h2><canvas id="c2" width="640" height="420"></canvas>
+<p class="note">1/R=1/R₁+1/R₂；各支路电流 I₁=U/R₁、I₂=U/R₂。</p></section>
+<section class="card"><h2>参数与读数</h2>
+<div class="ctl"><label>U<input id="U" type="number" value="6" min="1" max="36" step="1"></label><label>R₁<input id="R1" type="number" value="4" min="1" max="100" step="1"></label><label>R₂<input id="R2" type="number" value="6" min="1" max="100" step="1"></label><button id="go">重算</button></div>
+<table id="tb"></table></section>
+</main>
+<script>
+function calc(U,R1,R2){const s=R1+R2,I=U/s,p=R1*R2/s;return {U,R1,R2,ser:{R:s,I,U1:I*R1,U2:I*R2},par:{R:p,I1:U/R1,I2:U/R2,It:U/R1+U/R2}};}
+function draw(cv,mode,d){const g=cv.getContext('2d'),W=cv.width,H=cv.height;g.clearRect(0,0,W,H);g.strokeStyle='#1c2333';g.lineWidth=3;
+ const L=80,T=90,R=W-80,B=H-90;
+ g.strokeRect(L,T,R-L,B-T);
+ // 电池（左侧）
+ g.fillStyle='#fff';g.fillRect(L-6,T+70,12,40);g.strokeStyle='#d9480f';g.beginPath();g.moveTo(L-16,T+80);g.lineTo(L+16,T+80);g.moveTo(L-8,T+100);g.lineTo(L+8,T+100);g.stroke();
+ function res(x,y,lab){g.fillStyle='#fff';g.fillRect(x,y-14,90,28);g.strokeStyle='#1c2333';g.strokeRect(x,y-14,90,28);g.fillStyle='#1c2333';g.font='15px sans-serif';g.fillText(lab,x+28,y+6);}
+ if(mode==='ser'){res(200,T-14,'R₁');res(360,T-14,'R₂');g.font='15px sans-serif';g.fillStyle='#2f6fed';g.fillText('I='+d.ser.I.toFixed(3)+' A',260,B+40);g.fillText('U₁='+d.ser.U1.toFixed(2)+' V',200,T-40);g.fillText('U₂='+d.ser.U2.toFixed(2)+' V',360,T-40);}
+ else{g.beginPath();g.moveTo(L,T);g.lineTo(300,T);g.lineTo(300,T+80);g.moveTo(R,T);g.lineTo(340,T);g.lineTo(340,T+80);g.moveTo(300,T+80);g.lineTo(340,T+80);g.stroke();
+  res(200,T-14,'R₁');res(380,T-14,'R₂');g.font='15px sans-serif';g.fillStyle='#2f6fed';g.fillText('I₁='+d.par.I1.toFixed(3)+' A',200,T-40);g.fillText('I₂='+d.par.I2.toFixed(3)+' A',380,T-40);g.fillText('I总='+d.par.It.toFixed(3)+' A',260,B+40);}
+ g.fillStyle='#5a6478';g.font='15px sans-serif';g.fillText('U='+d.U+' V',L-40,T+60);
+}
+function render(){const U=+document.getElementById('U').value||6,R1=+document.getElementById('R1').value||4,R2=+document.getElementById('R2').value||6;const d=calc(U,R1,R2);
+ draw(document.getElementById('c1'),'ser',d);draw(document.getElementById('c2'),'par',d);
+ document.getElementById('tb').innerHTML='<tr><th>量</th><th>串联</th><th>并联</th></tr>'+
+ '<tr><td>总电阻/Ω</td><td>'+d.ser.R+'</td><td>'+d.par.R.toFixed(3)+'</td></tr>'+
+ '<tr><td>电流/A</td><td>'+d.ser.I.toFixed(3)+'</td><td>'+d.par.It.toFixed(3)+'</td></tr>'+
+ '<tr><td>分压/分流</td><td>U₁='+d.ser.U1.toFixed(2)+', U₂='+d.ser.U2.toFixed(2)+'</td><td>I₁='+d.par.I1.toFixed(3)+', I₂='+d.par.I2.toFixed(3)+'</td></tr>';
+ window.__ckt=d;}
+document.getElementById('go').onclick=render;['U','R1','R2'].forEach(id=>document.getElementById(id).oninput=render);render();
+</script></body></html>

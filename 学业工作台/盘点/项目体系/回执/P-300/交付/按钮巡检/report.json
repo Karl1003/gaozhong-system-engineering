@@ -1,25 +1,26 @@
 {
- "when": "2026-12-29T10:54:46.063Z",
+ "when": "2026-12-30T03:46:41.684Z",
  "pages": [
   {
    "page": "物理演示.html",
    "buttons": 33,
-   "clicked": 18,
+   "clicked": 21,
    "clickErrors": [
     "timeout | 题图转模拟 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded.",
     "timeout | 教材核心实验台 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded.",
     "timeout | 运动与电磁图像 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded.",
-    "timeout | 标准流程 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded."
+    "timeout | 标准流程 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded.",
+    "timeout | 关闭 E c :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded."
    ],
    "errKinds": {
-    "timeout": 4
+    "timeout": 5
    },
    "pageErrors": [],
    "consoleErrors": [],
    "httpErrors": [],
    "labels": [
     "切换设计基底，当前：轨道控制",
-    "搜索 Ctrl K",
+    "搜索\nCtrl K",
     "实验记录本 0",
     "斜面小车",
     "探究弹簧形变",
@@ -39,26 +40,31 @@
     "考点落点",
     "易错提醒",
     "科学依据",
-    "标准流程"
+    "标准流程",
+    "收起",
+    "保存到记录本",
+    "⋯ 工具",
+    "关闭 E c"
    ]
   },
   {
    "page": "化学演示.html",
    "buttons": 34,
-   "clicked": 26,
+   "clicked": 20,
    "clickErrors": [
     "timeout | 教材核心实验台 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded.",
-    "timeout | 标准流程 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded."
+    "timeout | 标准流程 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded.",
+    "timeout | 关闭 E c :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded."
    ],
    "errKinds": {
-    "timeout": 2
+    "timeout": 3
    },
    "pageErrors": [],
    "consoleErrors": [],
    "httpErrors": [],
    "labels": [
     "切换设计基底，当前：轨道控制",
-    "搜索 Ctrl K",
+    "搜索\nCtrl K",
     "实验记录本 0",
     "溶液混合演示",
     "制取 CO₂",
@@ -78,33 +84,32 @@
     "易错提醒",
     "科学依据",
     "标准流程",
-    "注入历史 CSV bug",
-    "下载 CSV",
-    "收起",
-    "恢复干净 CSV",
-    "注入历史 CSV bug",
-    "下载 CSV",
-    "恢复干净 CSV"
+    "⋯ 工具",
+    "关闭 E c"
    ]
   },
   {
    "page": "生物演示.html",
    "buttons": 43,
-   "clicked": 18,
+   "clicked": 20,
    "clickErrors": [
     "timeout | 酶活性曲线 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded.",
     "timeout | 教材核心实验台 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded.",
-    "timeout | 标准流程 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded."
+    "timeout | 标准流程 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded.",
+    "timeout | 保存到记录本 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded.",
+    "timeout | 导出操作 CSV :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded.",
+    "timeout | 重置实验 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded.",
+    "timeout | 关闭 E c :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded."
    ],
    "errKinds": {
-    "timeout": 3
+    "timeout": 7
    },
    "pageErrors": [],
    "consoleErrors": [],
    "httpErrors": [],
    "labels": [
     "切换设计基底，当前：轨道控制",
-    "搜索 Ctrl K",
+    "搜索\nCtrl K",
     "实验记录本 0",
     "高倍显微镜",
     "质壁分离与复原",
@@ -123,13 +128,19 @@
     "考点落点",
     "易错提醒",
     "科学依据",
-    "标准流程"
+    "标准流程",
+    "收起",
+    "保存到记录本",
+    "导出操作 CSV",
+    "重置实验",
+    "⋯ 工具",
+    "关闭 E c"
    ]
   },
   {
    "page": "数学演示.html",
    "buttons": 42,
-   "clicked": 22,
+   "clicked": 29,
    "clickErrors": [
     "timeout | 导数与单调性 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded.",
     "timeout | 二项分布与概率 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded.",
@@ -148,11 +159,11 @@
     "Failed to load resource: the server responded with a status of 404 (Not Found)"
    ],
    "httpErrors": [
-    "404 http://127.0.0.1:54612/%E5%BA%94%E7%94%A8/zones/toolbox/index.html?embed=1"
+    "404 http://127.0.0.1:53817/%E5%BA%94%E7%94%A8/zones/toolbox/index.html?embed=1"
    ],
    "labels": [
     "切换设计基底，当前：轨道控制",
-    "搜索 Ctrl K",
+    "搜索\nCtrl K",
     "实验记录本 0",
     "函数图像与变换",
     "单位圆与三角函数",
@@ -180,7 +191,14 @@
     "基本不等式与均值链",
     "‹ 上一个",
     "下一个 ›",
-    "轮播"
+    "轮播",
+    "自动演示",
+    "重置",
+    "导出 CSV",
+    "保存到记录本",
+    "导出精确值 CSV",
+    "记到精确值记录本",
+    "清空记录"
    ]
   },
   {
@@ -199,7 +217,7 @@
    "httpErrors": [],
    "labels": [
     "切换设计基底，当前：轨道控制",
-    "搜索 Ctrl K",
+    "搜索\nCtrl K",
     "实验记录本 0",
     "保存到记录本",
     "复位视角",
@@ -213,11 +231,11 @@
   {
    "page": "全真实验室.html",
    "buttons": 84,
-   "clicked": 57,
+   "clicked": 19,
    "clickErrors": [
     "timeout | 第一人称漫游 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded.",
     "timeout | 保存到记录本 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded.",
-    "timeout | 物理 物理实验区 · 36 器材 · 5 分区 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded."
+    "timeout | 物理\n物理实验区 · 36 器材 · 5 分区 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded."
    ],
    "errKinds": {
     "timeout": 3
@@ -227,65 +245,27 @@
    "httpErrors": [],
    "labels": [
     "切换设计基底，当前：轨道控制",
-    "搜索 Ctrl K",
+    "搜索\nCtrl K",
     "实验记录本 0",
     "第一人称漫游",
     "保存到记录本",
-    "化学 化学实验区 · 24 器材 · 29 项试",
-    "生物 生物实验区 · 24 器材 · 18 项试",
-    "物理 物理实验区 · 36 器材 · 5 分区",
-    "准备与制片台 制片台",
-    "显微镜站 显微镜",
-    "无菌培养区 生物安全柜",
-    "洗消与灭菌区 高压灭菌锅",
-    "安全应急区 应急站",
+    "化学\n化学实验区 · 24 器材 · 29 项试",
+    "生物\n生物实验区 · 24 器材 · 18 项试",
+    "物理\n物理实验区 · 36 器材 · 5 分区",
+    "安全应急区\n应急站",
     "护目镜 · 未穿戴",
     "实验服 · 未穿戴",
     "手套 · 未穿戴",
-    "光学显微镜 4× / 10× / 40×",
-    "载玻片 25×75 mm",
-    "盖玻片 18×18 mm",
-    "滴管 10 mL",
-    "培养皿 90 mm",
-    "接种环 镍铬丝",
-    "试管 18×150 mm",
-    "锥形瓶 150 mL",
-    "烧杯 250 mL",
-    "酒精灯 150 mL",
-    "镊子 不锈钢",
-    "生物安全柜 Ⅱ 级 A2",
-    "超净工作台 水平层流",
-    "高压蒸汽灭菌锅 121 ℃ / 0.1 MPa",
-    "恒温培养箱 室温–60 ℃",
-    "恒温水浴锅 室温–100 ℃",
-    "离心机 4000 r/min",
-    "电子天平 0.01 g",
-    "量筒 100 mL",
-    "移液器 100–1000 μL",
-    "解剖刀 不锈钢刀片",
-    "废弃物桶 生物安全两用",
-    "玻璃棒 φ6×200 mm",
-    "温度计 0–100 ℃",
+    "试管\n18×150 mm",
+    "量筒\n100 mL",
+    "酒精灯\n150 mL",
+    "电子天平\n0.01 g",
+    "温度计\n0–100 ℃",
+    "玻璃棒\nφ6×200 mm",
     "移出选中",
     "清空台面",
-    "制片",
-    "镜检观察",
-    "接种培养",
-    "废弃物处置",
     "清洗 / 复位",
-    "记录到本子",
-    "洋葱鳞片叶 Allium cepa · 植物样品",
-    "口腔上皮 Human cheek cell · ",
-    "菠菜叶 Spinacia oleracea · ",
-    "酵母菌液 Saccharomyces · 微生物",
-    "洋葱根尖 Allium cepa root ti",
-    "伊乐藻叶 Elodea canadensis ·",
-    "草履虫培养液 Paramecium caudat",
-    "大肠杆菌菌液 Escherichia coli ",
-    "蒸馏水 H₂O · 装片",
-    "碘液 I₂–KI · 染色",
-    "亚甲蓝染液 C₁₆H₁₈ClN₃S · 染色",
-    "醋酸洋红染液 C₂₂H₂₀N₃O₁₀ · 染色"
+    "记录到本子"
    ]
   },
   {
@@ -299,7 +279,7 @@
    "httpErrors": [],
    "labels": [
     "切换设计基底，当前：轨道控制",
-    "搜索 Ctrl K",
+    "搜索\nCtrl K",
     "实验记录本 0",
     "全部学科 103",
     "物理 24",
@@ -316,87 +296,41 @@
   {
    "page": "分步演示.html",
    "buttons": 128,
-   "clicked": 57,
+   "clicked": 15,
    "clickErrors": [
-    "timeout | 随机一个 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded.",
-    "timeout | 收起 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded.",
-    "timeout | ‹ 上一步 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded."
+    "timeout | 随机一个 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded."
    ],
    "errKinds": {
-    "timeout": 3
+    "timeout": 1
    },
    "pageErrors": [],
    "consoleErrors": [],
    "httpErrors": [],
    "labels": [
     "切换设计基底，当前：轨道控制",
-    "搜索 Ctrl K",
+    "搜索\nCtrl K",
     "实验记录本 0",
     "随机一个",
     "全部 103",
     "物理",
     "化学",
     "生物",
-    "SW-01 使用高倍显微镜观察几种细胞 生物 ·",
-    "SW-02 检测生物组织中的糖类、脂肪和蛋白质 ",
-    "SW-06 用高倍显微镜观察叶绿体和细胞质的流动",
-    "SW-07 尝试制作真核细胞的三维结构模型 生物",
-    "SW-08 探究植物细胞的吸水和失水 生物 · ",
-    "SW-09 比较过氧化氢在不同条件下的分解 生物",
-    "SW-37 淀粉酶对淀粉和蔗糖的水解作用 生物 ",
-    "SW-38 影响酶活性的条件 生物 · 必修1 ",
-    "SW-10 探究酵母菌细胞呼吸的方式 生物 · ",
-    "SW-11 绿叶中色素的提取和分离 生物 · 必",
-    "SW-39 探究环境因素对光合作用强度的影响 生",
-    "SW-12 观察根尖分生区组织细胞的有丝分裂 生",
-    "SW-03 观察 DNA 和 RNA 在细胞中的",
-    "SW-04 检测细胞中的无机盐与水分（拓展） 生",
-    "SW-05 体验制备细胞膜的方法（旧教材拓展） ",
-    "SW-13 性状分离比的模拟实验 生物 · 必修",
-    "SW-14 观察蝗虫精母细胞减数分裂装片 生物 ",
-    "SW-15 建立减数分裂中染色体变化的模型 生物",
-    "SW-16 制作 DNA 双螺旋结构模型 生物 ",
-    "SW-17 低温诱导植物细胞染色体数目的变化 生",
-    "SW-18 调查人群中的遗传病 生物 · 必修2",
-    "SW-19 探究自然选择对种群基因频率变化的影响",
-    "SW-20 探究抗生素对细菌的选择作用 生物 ·",
-    "SW-21 模拟生物体维持 pH 的稳定 生物 ",
-    "SW-22 探索植物生长调节剂的应用 生物 · ",
-    "SW-23 调查草地中某种双子叶植物的种群密度 ",
-    "SW-24 培养液中酵母菌种群数量的变化 生物 ",
-    "SW-25 研究土壤中小动物类群的丰富度 生物 ",
-    "SW-26 调查当地某个生态系统中的能量流动 生",
-    "SW-27 探究土壤微生物的分解作用 生物 · ",
-    "SW-28 设计制作生态缸，观察其稳定性 生物 ",
-    "SW-29 调查当地的环境状况，提出保护环境的建",
-    "SW-30 搜集保护生物多样性的实例 生物 · ",
-    "SW-31 制作传统发酵食品 生物 · 选择性必",
-    "SW-32 酵母菌的纯培养 生物 · 选择性必修",
-    "SW-33 土壤中分解尿素的细菌的分离与计数 生",
-    "SW-34 菊花的组织培养 生物 · 选择性必修",
-    "SW-35 DNA 的粗提取与鉴定 生物 · 选",
-    "SW-36 DNA 片段的扩增及电泳鉴定 生物 ",
-    "收起",
-    "控制变量",
-    "对比",
-    "模型",
-    "数形结合",
-    "误差",
-    "↺ 重置",
-    "‹ 上一步",
-    "⏸ 暂停",
-    "下一步 ›",
-    "⌕ 细节放大",
-    "01 步骤 1",
-    "02 步骤 2"
+    "SW-01\n使用高倍显微镜观察几种细胞\n生物 ·",
+    "SW-02\n检测生物组织中的糖类、脂肪和蛋白质\n",
+    "SW-06\n用高倍显微镜观察叶绿体和细胞质的流动",
+    "SW-07\n尝试制作真核细胞的三维结构模型\n生物",
+    "SW-08\n探究植物细胞的吸水和失水\n生物 · ",
+    "SW-09\n比较过氧化氢在不同条件下的分解\n生物",
+    "SW-37\n淀粉酶对淀粉和蔗糖的水解作用\n生物 ",
+    "SW-38\n影响酶活性的条件\n生物 · 必修1 "
    ]
   }
  ],
  "totals": {
   "pages": 8,
   "buttons": 454,
-  "clicked": 219,
-  "clickErrors": 25,
+  "clicked": 145,
+  "clickErrors": 29,
   "pageErrors": 0,
   "consoleErrors": 1
  }

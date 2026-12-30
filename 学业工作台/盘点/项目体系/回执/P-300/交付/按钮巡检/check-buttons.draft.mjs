@@ -42,30 +42,30 @@ for (const name of PAGES) {
     const total = await countVis();
     rec.buttons = total;
     const labels = [];
-    for (let i = 0; i < Math.min(total, max); i++) {
-      // 每次点击前重新查询（避免切页/弹窗后旧句柄失效）
-      const b = (await page.$$('button'))[i];
+    const LABEL = "(b) => ((b.getAttribute('aria-label') || b.innerText || b.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 24))";
+    const all = await page.evaluate((LABEL) => { const f = eval(LABEL); return Array.from(document.querySelectorAll('button')).filter((b) => b.getClientRects().length > 0).map(f); }, LABEL);
+    for (const label of all.slice(0, max)) {
+      const find = () => page.evaluateHandle(([LB, lb]) => { const f = eval(LB); return Array.from(document.querySelectorAll('button')).find((x) => x.getClientRects().length > 0 && f(x) === lb); }, [LABEL, label]).then((h) => h.asElement());
+      let b = await find();
       if (!b) continue;
       try { if (!(await b.isVisible())) continue; } catch (e) { continue; }
-      let label = '';
-      try { label = (await b.getAttribute('aria-label')) || (await b.innerText()) || (await b.textContent()) || ''; label = label.trim().replace(/\s+/g, ' ').slice(0, 24); } catch (e) {}
       labels.push(label);
       try {
         await b.scrollIntoViewIfNeeded({ timeout: 600 }).catch(() => {});
         await b.click({ timeout: 1200 }); rec.clicked++; await page.waitForTimeout(60);
       } catch (e0) {
-        // 重试一次：Esc 关弹窗 + 遮挡层不拦截点击
         await page.keyboard.press('Escape').catch(() => {});
         await page.evaluate(() => { document.querySelectorAll('[class*=mask],[class*=overlay],[class*=modal]').forEach((m) => { if (m.style) m.style.pointerEvents = 'none'; }); }).catch(() => {});
+        b = await find();
+        if (!b) { rec.gone = (rec.gone || 0) + 1; continue; }
         try { await b.click({ timeout: 1200 }); rec.clicked++; rec.retried = (rec.retried || 0) + 1; await page.waitForTimeout(60); }
         catch (e) {
           const msg = String(e).split('\n')[0].slice(0, 120);
-          const kind = /Timeout/i.test(msg) ? 'timeout' : /detached|not attached/i.test(msg) ? 'detached' : /not visible|outside of the viewport/i.test(msg) ? 'hidden' : 'other';
+          const kind = /Timeout/i.test(msg) ? 'timeout' : /detached|not attached|gone/i.test(msg) ? 'detached' : /not visible|outside of the viewport/i.test(msg) ? 'hidden' : 'other';
           rec.errKinds[kind] = (rec.errKinds[kind] || 0) + 1;
           rec.clickErrors.push(kind + ' | ' + label + ' :: ' + msg);
         }
       }
-      // 弹窗/遮罩可能挡住后续按钮：按 Esc 尝试关闭
       await page.keyboard.press('Escape').catch(() => {});
     }
     rec.labels = labels;

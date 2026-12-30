@@ -3,15 +3,15 @@
   "projectId": "P-300",
   "status": "进行中",
   "updatedAt": "2026-12-29",
-  "updatedBy": "巧传成范-大项目 连续制作（elementFromPoint 定位）",
-  "nextAction": "连续制作：可见类 timeout 经 elementFromPoint 证实无遮挡，归因为巡检句柄/状态依赖；下一步：巡检改为按标签重查后再点，并补查全真「物理实验区」标签。",
+  "updatedBy": "巧传成范-大项目 连续制作（巡检按标签重查 + 2D 电路图）",
+  "nextAction": "连续制作：巡检改按标签重查后仍 29 timeout（gone=0）→ 非句柄失效，疑似遮挡；2D 电路图 accept PASS。下一步：点击前 elementFromPoint 记 topmost。",
   "blockedBy": [],
   "focus": [
     "P-310",
     "P-301",
     "P-302"
   ],
-  "lastReceipt": "回执/P-300/20261230-连续制作-可见类timeout定位为巡检句柄失效.md",
+  "lastReceipt": "回执/P-300/20261230-连续制作-巡检改按标签重查与2D电路图.md",
   "workItems": [
     {
       "id": "P-300-E01",

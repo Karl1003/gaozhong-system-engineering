@@ -1,0 +1,77 @@
+{
+  "page": "模型演示.html#kit",
+  "checks": {
+    "moduleReady": true,
+    "initialLegendHidden": true,
+    "backToSingle": true,
+    "nonLatticeHidesLegend": true,
+    "noOverflow1440": true,
+    "noOverflow390": true,
+    "naclLegendOk": true,
+    "superStatsOk": true,
+    "csclLegendOk": true,
+    "overlayDrawn": true,
+    "boxToggleWorks": true,
+    "nonLatticeClears": true,
+    "narrowLegendOk": true
+  },
+  "states": {
+    "naclSingle": {
+      "hidden": false,
+      "text": "NaCl 晶胞 · 图例面心立方（NaCl 型） · 配位数 6 : 6 · 每个晶胞均摊 4 个 NaCl隐藏单胞框Na⁺球半径 1.15（示意）离子半径参考 1.02 Å（CN 6）Cl⁻球半径 0.8（示意）离子半径参考 1.81 Å（CN 6）配位数：Na⁺ 周围有 6 个 Cl⁻；Cl⁻ 周围有 6 个 Na⁺，配位数 6 : 6。均摊：每个晶胞均摊 4 个 NaCl。单胞：点「超胞 2×2×2」观察晶胞如何在三维重复；青色虚线框为单胞边界。注：球半径取模型元素库相对半径，仅作大小示意；离子半径参考值（Å",
+      "atoms": "27",
+      "status": "晶胞 · NaCl",
+      "canvas": true,
+      "overlayPixels": 589
+    },
+    "naclSuper": {
+      "text": "NaCl 晶胞 · 图例面心立方（NaCl 型） · 配位数 6 : 6 · 每个晶胞均摊 4 个 NaCl隐藏单胞框Na⁺球半径 1.15（示意）离子半径参考 1.02 Å（CN 6）Cl⁻球半径 0.8（示意）离子半径参考 1.81 Å（CN 6）配位数：Na⁺ 周围有 6 个 Cl⁻；Cl⁻ 周围有 6 个 Na⁺，配位数 6 : 6。均摊：每个晶胞均摊 4 个 NaCl。超胞：2×2×2 超胞：5×5×5 格点 · 125 离子（Na⁺ 62 / Cl⁻ 63）· 300 根最近邻球棍 · 均摊 8 个 NaCl。青色框只标出中央 1 个晶胞，其余为三维重复。注：球半径取模型元素库相对半径，仅作大小示意；离子半径参考值（Å）",
+      "atoms": "125",
+      "bonds": "300",
+      "status": "超胞 · NaCl",
+      "btn": "返回晶胞",
+      "boxBtn": "隐藏单胞框",
+      "boxPressed": "true",
+      "overlayPixels": 446
+    },
+    "boxOff": {
+      "text": "显示单胞框",
+      "pressed": "false",
+      "overlayPixels": 0
+    },
+    "boxOn": {
+      "text": "隐藏单胞框",
+      "pressed": "true",
+      "overlayPixels": 446
+    },
+    "csclSingle": {
+      "text": "CsCl 晶胞 · 图例体心立方（CsCl 型） · 配位数 8 : 8 · 每个晶胞均摊 1 个 CsCl隐藏单胞框Cs⁺球半径 1.45（示意）离子半径参考 1.67 Å（CN 8）Cl⁻球半径 0.8（示意）离子半径参考 1.81 Å（CN 8）配位数：体心 Cl⁻ 周围有 8 个 Cs⁺；每个 Cs⁺ 周围有 8 个 Cl⁻，配位数 8 : 8。均摊：每个晶胞均摊 1 个 CsCl。单胞：点「超胞 2×2×2」观察晶胞如何在三维重复；青色虚线框为单胞边界。注：球半径取模型元素库相对半径，仅作大小示意；离子半径参考值（Å）用于理解真实离子大小关系，",
+      "atoms": "9",
+      "status": "晶胞 · CsCl",
+      "overlayPixels": 512
+    },
+    "csclSuper": {
+      "text": "CsCl 晶胞 · 图例体心立方（CsCl 型） · 配位数 8 : 8 · 每个晶胞均摊 1 个 CsCl隐藏单胞框Cs⁺球半径 1.45（示意）离子半径参考 1.67 Å（CN 8）Cl⁻球半径 0.8（示意）离子半径参考 1.81 Å（CN 8）配位数：体心 Cl⁻ 周围有 8 个 Cs⁺；每个 Cs⁺ 周围有 8 个 Cl⁻，配位数 8 : 8。均摊：每个晶胞均摊 1 个 CsCl。超胞：2×2×2 超胞：3×3×3 Cs⁺ 顶点 + 8 个体心 Cl⁻ · 35 离子（Cs⁺ 27 / Cl⁻ 8）· 64 根球棍 · 均摊 8 个 CsCl。青色框只标出中央 1 个晶胞，其余为三维重复。注：球半径取模型元素库相对半径，仅",
+      "atoms": "35",
+      "bonds": "64",
+      "status": "超胞 · CsCl",
+      "overlayPixels": 367
+    },
+    "nonLatticePixels": 0
+  },
+  "layout": {
+    "narrow": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "legendW": 320,
+      "legendH": 345,
+      "legendHidden": false
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

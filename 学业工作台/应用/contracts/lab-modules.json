@@ -31,7 +31,8 @@
     "lab-units": "scripts/check-lab-units.cjs",
     "lab-shuli": "scripts/check-shuli-lab.cjs",
     "lab-shuli-adv": "scripts/check-shuli-adv.cjs",
-    "lab-chem-electrochem": "scripts/check-chem-electrochem.cjs"
+    "lab-chem-electrochem": "scripts/check-chem-electrochem.cjs",
+    "lab-model-kit-lattice": "scripts/check-model-kit-lattice.cjs"
   },
   "tokenSources": [
     "lab-bases.css",
@@ -2147,6 +2148,18 @@
       "source": "model-kit.js",
       "style": "model-kit.css",
       "suite": "lab-model-kit",
+      "pages": [
+        "模型演示.html"
+      ]
+    },
+    {
+      "id": "model-kit-lattice",
+      "title": "晶胞图例与超胞单胞高亮（NaCl/CsCl 离子半径、配位数、均摊与单胞框）",
+      "api": "ModelKitLatticeOverlay",
+      "kind": "support",
+      "source": "model-kit-lattice-overlay.js",
+      "style": "model-kit-lattice.css",
+      "suite": "lab-model-kit-lattice",
       "pages": [
         "模型演示.html"
       ]

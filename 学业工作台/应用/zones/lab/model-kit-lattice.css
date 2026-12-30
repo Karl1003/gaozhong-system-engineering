@@ -1,0 +1,26 @@
+.mk-lattice-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;display:block}
+#mkLatticeLegend{margin-top:10px;padding:10px 12px;border:1px solid var(--sci-line,#2a3a4b);background:var(--sci-paper,rgba(12,22,34,.4));border-radius:var(--r-soft,10px);font-size:12px;line-height:1.65;color:inherit}
+#mkLatticeLegend[hidden]{display:none!important}
+#mkLatticeLegend .mkl-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-bottom:7px}
+#mkLatticeLegend .mkl-head>b{font-size:13px;color:var(--text,#e6edf3);white-space:nowrap}
+#mkLatticeLegend .mkl-head>span{font-size:11.5px;color:var(--muted,#8fb0b8);flex:1 1 180px}
+#mkLatticeLegend .mkl-btn{border:1px solid var(--sci-line,#2a3a4b);background:transparent;color:inherit;font:inherit;font-size:11px;padding:3px 8px;border-radius:999px;cursor:pointer;white-space:nowrap}
+#mkLatticeLegend .mkl-btn:hover{border-color:var(--sci-accent,#4aa8ff)}
+#mkLatticeLegend .mkl-btn[aria-pressed="true"]{border-color:var(--sci-accent,#4aa8ff);color:var(--sci-accent,#4aa8ff)}
+#mkLatticeLegend .mkl-ions{display:flex;flex-wrap:wrap;gap:7px 16px;margin-bottom:7px}
+#mkLatticeLegend .mkl-ion{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 6px;min-width:0}
+#mkLatticeLegend .mkl-swatch{display:inline-block;width:14px;height:14px;border-radius:50%;box-shadow:inset -2px -2px 3px rgba(0,0,0,.35);flex:none}
+#mkLatticeLegend .mkl-ion b{font-size:12.5px;color:var(--text,#e6edf3)}
+#mkLatticeLegend .mkl-ion small{font-size:11px;color:var(--muted,#8fb0b8)}
+#mkLatticeLegend .mkl-notes p{margin:4px 0;font-size:11.5px;line-height:1.7;color:var(--muted,#8fb0b8)}
+#mkLatticeLegend .mkl-notes b{color:var(--text,#e6edf3)}
+#mkLatticeLegend .mkl-notes .mkl-super{color:var(--text,#e6edf3);background:rgba(74,168,255,.08);border-left:2px solid var(--sci-accent,#4aa8ff);padding:4px 7px}
+#mkLatticeLegend .mkl-fine{font-size:10.5px!important;opacity:.88}
+@media (max-width:520px){
+  #mkLatticeLegend{padding:8px 9px}
+  #mkLatticeLegend .mkl-head>b{font-size:12.5px}
+  #mkLatticeLegend .mkl-head>span{flex-basis:100%;order:3}
+  #mkLatticeLegend .mkl-ions{flex-direction:column;gap:5px}
+  #mkLatticeLegend .mkl-ion{width:100%}
+  #mkLatticeLegend .mkl-btn{font-size:10.5px;padding:2px 7px}
+}

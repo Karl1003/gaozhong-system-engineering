@@ -1,0 +1,45 @@
+{
+  "page": "物理演示.html",
+  "checks": {
+    "kernelLoaded": true,
+    "tabExists": true,
+    "panelsMountedBeforeClick": 2,
+    "tabActive": true,
+    "panelVisible": true,
+    "otherPanelsHidden": true,
+    "panelsMounted": 2,
+    "savedKeys": [
+      "wb-lab-slice-wl-momentum-conservation-v1",
+      "wb-lab-slice-wl-pendulum-g-v1"
+    ]
+  },
+  "steps": {
+    "momentum": {
+      "verdict": "stick-ok",
+      "pass": true,
+      "observations": 2,
+      "rows": 2
+    },
+    "pendulum": {
+      "verdict": "g-measured",
+      "pass": true,
+      "observations": 2,
+      "rows": 2
+    }
+  },
+  "afterReload": {
+    "momObs": 2,
+    "momClosure": "stick-ok",
+    "momM1": 0.3,
+    "pendObs": 2,
+    "pendClosure": "g-measured",
+    "pendL": 0.8,
+    "momRows": 2,
+    "pendRows": 2
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  }
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN" data-base="coldlight" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全真实验室 · 真 3D 内核演示（fulllab-3d）</title>
+<link rel="stylesheet" href="../../../../../学业工作台/应用/zones/lab/lab-bases.css">
+<link rel="stylesheet" href="../../../../../学业工作台/应用/zones/lab/full-lab-fp.css">
+<link rel="stylesheet" href="../../../../../学业工作台/应用/zones/lab/full-lab-fp-bench.css">
+<link rel="stylesheet" href="fulllab-3d-fp.css">
+<style>
+  body{margin:0;min-height:100vh;background:#0b1a22;color:#e6f1f3;font-family:"Microsoft YaHei",system-ui,sans-serif}
+  .demo{max-width:960px;margin:0 auto;padding:28px 20px 40px}
+  .demo h1{font-size:22px;margin:0 0 6px;letter-spacing:.02em}
+  .demo .k{color:#40c4be;font-family:Consolas,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+  .demo p{color:#9db3ba;font-size:13px;line-height:1.7}
+  .demo .row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
+  .demo button{font-family:inherit;cursor:pointer;border:1px solid #466e7c;background:#102531;color:#e6f1f3;border-radius:10px;padding:10px 16px;font-size:14px}
+  .demo button:hover{border-color:#40c4be;background:#16303c}
+  .demo table{border-collapse:collapse;font-size:12.5px;color:#c8d8dd;margin-top:6px}
+  .demo td,.demo th{border:1px solid #23404d;padding:4px 10px;text-align:left}
+  .demo th{color:#40c4be;font-weight:600}
+  .demo code{font-family:Consolas,monospace;color:#ffd27a}
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="k">P-316 · 工作包 A · fulllab-3d v1.0.0</div>
+  <h1>全真实验室 · 真 3D 内核演示</h1>
+  <p>无第三方库、无 WebGL、无构建：纯 JS 软件光栅化（透视投影 + 背面剔除 + 画家算法 + 方向光/点光源/雾）渲染三科 19 工位；移动碰撞、准星拾取、物理模型驱动的设备形态与读数、实验便签与设备批注。坐标与常量沿用工程单一源（FullLabFPData / FullLabData / FullLabPhysics）。</p>
+  <div class="row">
+    <button id="openChem">进入 化学 3D 实验区</button>
+    <button id="openBio">进入 生物 3D 实验区</button>
+    <button id="openPhy">进入 物理 3D 实验区</button>
+  </div>
+  <table id="keys"><thead><tr><th>按键</th><th>作用</th></tr></thead><tbody></tbody></table>
+  <p style="margin-top:14px">性能：进入后按 <code>T</code> 显示 FPS / 帧耗时 / 面数；<code>FullLabFP3D.bench(60)</code> 同步测 60 帧渲染耗时；<code>FullLabFP3D.state()</code> 返回与帮助面板同步的 helpOpen / notesOpen / annotOpen / fps 等字段。</p>
+</main>
+<script src="../../../../../学业工作台/应用/zones/lab/full-lab-fp-data.js"></script>
+<script src="../../../../../学业工作台/应用/zones/lab/full-lab-fp-art.js"></script>
+<script src="../../../../../学业工作台/应用/zones/lab/full-lab-fp-sprites.js"></script>
+<script src="../../../../../学业工作台/应用/zones/lab/full-lab-fp-views.js"></script>
+<script src="../../../../../学业工作台/应用/zones/lab/full-lab-data.js"></script>
+<script src="../../../../../学业工作台/应用/zones/lab/full-lab-physics.js"></script>
+<script src="../../../../../学业工作台/应用/zones/lab/full-lab-fp-views.js"></script>
+<script src="../../../../../学业工作台/应用/zones/lab/full-lab-fp-stations.js"></script>
+<script src="../../../../../学业工作台/应用/zones/lab/3d/lab-3d-core.js"></script>
+<script src="../../../../../学业工作台/应用/zones/lab/3d/lab-3d-mechanics.js"></script>
+<script src="../../../../../学业工作台/应用/zones/lab/3d/lab-3d-slice-link.js"></script>
+<script src="../../../../../学业工作台/应用/zones/lab/full-lab-fp-bench.js"></script>
+<script src="fulllab-3d-core.js"></script>
+<script src="fulllab-3d-physics.js"></script>
+<script src="fulllab-3d-notes.js"></script>
+<script src="fulllab-3d-world.js"></script>
+<script src="fulllab-3d-fp.js"></script>
+<script>
+(function(){
+  var tb=document.querySelector('#keys tbody');
+  tb.innerHTML=(window.FullLabFP3D?FullLabFP3D.KEYS:[]).map(function(k){return '<tr><td><code>'+k.keys.join(' / ')+'</code></td><td>'+k.act+'</td></tr>';}).join('');
+  function open(s){ if(!window.FullLabFP3D){ document.body.insertAdjacentHTML('beforeend','<p style="color:#ff8a80">FullLabFP3D 未加载：请通过 http 服务打开（脚本以相对路径引用应用目录）。</p>'); return; } FullLabFP3D.open(s); }
+  document.getElementById('openChem').addEventListener('click',function(){open('chem');});
+  document.getElementById('openBio').addEventListener('click',function(){open('bio');});
+  document.getElementById('openPhy').addEventListener('click',function(){open('phy');});
+  if(/auto=1/.test(location.search)) setTimeout(function(){ open(new URLSearchParams(location.search).get('sub')||'chem'); },300);
+})();
+</script>
+</body>
+</html>

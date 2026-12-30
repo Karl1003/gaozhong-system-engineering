@@ -1,0 +1,671 @@
+{
+  "schema": "shouzhong/p200/p209-method-cards-matrix/v0.1",
+  "generatedAt": "2026-12-30T23:04:04+08:00",
+  "title": "2026-12-30 P-200 × P-209 方法卡回顾投影总桥（v7/v9/v10/v13/v14，149 卡）",
+  "boundary": "只读汇总：五版方法卡均缺 P-401 正式题关系，真实 relearn 原子 E_QUESTION_RELATION；fixture 单条关系只验证形状，不是正式映射；不写 P-201/P-203/P-204/P-209，不改正式 v2-split",
+  "projector": {
+    "path": "回执/P-200/p209-v7-review-bridge/project-p209-v7-review.mjs",
+    "bytes": 5917,
+    "sha256": "92c0fcdc28133761661af84e32c59ac0a65da562ee5d64a068fd5a9dc5d619b7"
+  },
+  "summary": {
+    "versions": 5,
+    "cards": 149,
+    "questions": 149,
+    "toolChoices": 596,
+    "draft": 149,
+    "verified": 0,
+    "reviewObjects": 111,
+    "runtimeAssertions": 170,
+    "fixtureProjected": 5,
+    "missingRelationBlocked": 5,
+    "allPassedEmptyQueue": 5,
+    "packBindingsMatch": 5,
+    "p206SourceRefs": 0,
+    "versionsWithoutP206Refs": 5,
+    "p206NameExact": 1,
+    "p206NameSubstring": 5,
+    "p206NameConfirmed": 0
+  },
+  "versions": [
+    {
+      "version": "v7",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "label": "v7 数学 19 题五步方法卡",
+      "dir": "回执/P-209/隔离试跑/v7-做题方法论",
+      "packSchema": "p209/method-pack/v0.5",
+      "cardSchema": "p209/method-card/v0.2",
+      "cards": 19,
+      "questions": 19,
+      "cardIdRange": "M-SX-01..M-SX-19",
+      "distinctToolNames": 19,
+      "methodLibraries": [],
+      "sourceRefKinds": {
+        "question-bank": 19,
+        "question-source": 19
+      },
+      "p206SourceRefs": 0,
+      "p206Source": {
+        "path": "../../content/knowledge/exam-structured/SX.json",
+        "bytes": 372592,
+        "sha256": "0c0ef7256e553031bd5fd0530e9955b2dcb74fc2533eac0d5f7bbbac6d5b705e"
+      },
+      "p206NameOverlap": {
+        "basis": "name-only-literal; unconfirmed; not a method mapping",
+        "p206Cards": 76,
+        "p206DistinctNames": 76,
+        "exactCount": 0,
+        "substringCount": 3,
+        "exactMatches": [],
+        "substringCandidates": [
+          {
+            "p209ToolName": "随机变量建模 + 独立事件概率 + 条件概率定义",
+            "p206Name": "变量"
+          },
+          {
+            "p209ToolName": "偶函数条件定候选＋单调性筛选",
+            "p206Name": "偶函数"
+          },
+          {
+            "p209ToolName": "偶函数条件定候选＋单调性筛选",
+            "p206Name": "函数"
+          }
+        ]
+      },
+      "toolChoices": 76,
+      "draft": 19,
+      "verified": 0,
+      "reviewObjects": 0,
+      "reviewObjectDraft": 0,
+      "reviewKey": "p209-v7-review-v1",
+      "progressKey": "p209-v7-method-progress-v1",
+      "metricsKey": null,
+      "buildChecks": 12,
+      "buildChecksAllTrue": true,
+      "reportHashesMatchLive": true,
+      "runtimeVerdict": "P209_V7_METHOD_RUNTIME_PASS",
+      "runtimeAssertions": 29,
+      "runtimePassed": 29,
+      "runtimeFailed": 0,
+      "steps": 6,
+      "screenshots": 5,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "packCardsEqualDataCards": false,
+      "packCardBindingsMatchData": true,
+      "probeVerdict": "BLOCKED_ON_P401_RELATIONS_PROJECTOR_SHAPE_OK",
+      "missingRelation": {
+        "ok": false,
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 1 道题的 P-401 正式题关系：GK2026-SX-01",
+        "missingQuestionIds": [
+          "GK2026-SX-01"
+        ]
+      },
+      "allPassed": {
+        "status": "EMPTY_QUEUE",
+        "tasks": 0,
+        "passedSkipped": 2
+      },
+      "fixtureSingleRelation": {
+        "fixtureOnly": true,
+        "status": "PROJECTED",
+        "tasks": 1,
+        "p204TaskId": "FIXTURE-SX-UNIT-relearn",
+        "p204Due": "2026-12-30",
+        "p204Minutes": 5,
+        "p201ItemSource": "dueQueue",
+        "p201ReasonCode": "R2",
+        "droppedForP203": [
+          "errorType",
+          "thought",
+          "rule",
+          "nextAction",
+          "status",
+          "at"
+        ]
+      },
+      "runtimes": {
+        "index": {
+          "path": "回执/P-209/隔离试跑/v7-做题方法论/index.html",
+          "bytes": 99882,
+          "sha256": "90cf1b375d70ee06fa94d1662a23b13a2a9592f65a7f0ee26baa3fa28aea69be"
+        },
+        "app": {
+          "path": "回执/P-209/隔离试跑/v7-做题方法论/app.js",
+          "bytes": 12905,
+          "sha256": "dae24c65e476ca717fc7548dccaaf33d5bc325b1f70fdc332a38028e610d1603"
+        },
+        "cards": {
+          "path": "回执/P-209/隔离试跑/v7-做题方法论/data/method-cards-math.json",
+          "bytes": 50001,
+          "sha256": "8b4a3b04f7becf41c2b1b951b7e8ee712a55adf035d0c65f94a388cf936623e3"
+        },
+        "report": {
+          "path": "回执/P-209/隔离试跑/v7-做题方法论/build-report.json",
+          "bytes": 884,
+          "sha256": "e56723fbaf2f94d88e090e0fec947796f472f1a7a75eb5327150b7615f404746"
+        },
+        "evidence": {
+          "path": "回执/P-209/隔离试跑/v7-做题方法论/evidence/runtime-evidence.json",
+          "bytes": 18469,
+          "sha256": "c02449e23ce447d3614535005aced28c9a6c0a0d28953cfee6290239285f7b46"
+        },
+        "projector": {
+          "path": "回执/P-200/p209-v7-review-bridge/project-p209-v7-review.mjs",
+          "bytes": 5917,
+          "sha256": "92c0fcdc28133761661af84e32c59ac0a65da562ee5d64a068fd5a9dc5d619b7"
+        }
+      },
+      "probeSha256": null
+    },
+    {
+      "version": "v9",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "label": "v9 化学 19 题五步方法卡",
+      "dir": "回执/P-209/隔离试跑/v9-化学19题方法卡",
+      "packSchema": "p209/method-pack/v0.5",
+      "cardSchema": "p209/method-card/v0.2",
+      "cards": 19,
+      "questions": 19,
+      "cardIdRange": "M-HX-01..M-HX-19",
+      "distinctToolNames": 15,
+      "methodLibraries": [],
+      "sourceRefKinds": {
+        "question-bank": 19,
+        "question-source": 19
+      },
+      "p206SourceRefs": 0,
+      "p206Source": {
+        "path": "../../content/knowledge/exam-structured/HX.json",
+        "bytes": 81945,
+        "sha256": "87f7a7c0637695c38cd4ae6793124ab553c046cb70ae7c201bd77b4ecc98a15b"
+      },
+      "p206NameOverlap": {
+        "basis": "name-only-literal; unconfirmed; not a method mapping",
+        "p206Cards": 15,
+        "p206DistinctNames": 15,
+        "exactCount": 0,
+        "substringCount": 0,
+        "exactMatches": [],
+        "substringCandidates": []
+      },
+      "toolChoices": 76,
+      "draft": 19,
+      "verified": 0,
+      "reviewObjects": 0,
+      "reviewObjectDraft": 0,
+      "reviewKey": "p209-v9-chem-review-v1",
+      "progressKey": "p209-v9-chem-progress-v1",
+      "metricsKey": null,
+      "buildChecks": 14,
+      "buildChecksAllTrue": true,
+      "reportHashesMatchLive": true,
+      "runtimeVerdict": "P209_V9_CHEM_METHOD_RUNTIME_PASS",
+      "runtimeAssertions": 30,
+      "runtimePassed": 30,
+      "runtimeFailed": 0,
+      "steps": 6,
+      "screenshots": 6,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "packCardsEqualDataCards": true,
+      "packCardBindingsMatchData": true,
+      "probeVerdict": "BLOCKED_ON_P401_RELATIONS_PROJECTOR_SHAPE_OK",
+      "missingRelation": {
+        "ok": false,
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 1 道题的 P-401 正式题关系：GK2026-HX-01",
+        "missingQuestionIds": [
+          "GK2026-HX-01"
+        ]
+      },
+      "allPassed": {
+        "status": "EMPTY_QUEUE",
+        "tasks": 0,
+        "passedSkipped": 2
+      },
+      "fixtureSingleRelation": {
+        "fixtureOnly": true,
+        "status": "PROJECTED",
+        "tasks": 1,
+        "p204TaskId": "FIXTURE-HX-UNIT-relearn",
+        "p204Due": "2026-12-30",
+        "p204Minutes": 5,
+        "p201ItemSource": "dueQueue",
+        "p201ReasonCode": "R2",
+        "droppedForP203": [
+          "errorType",
+          "thought",
+          "rule",
+          "nextAction",
+          "status",
+          "at"
+        ]
+      },
+      "runtimes": {
+        "index": {
+          "path": "回执/P-209/隔离试跑/v9-化学19题方法卡/index.html",
+          "bytes": 93861,
+          "sha256": "22e9fc38e9df33afd31ee444a65a21ff81f2603579fa85b3ba74dede4fd4574c"
+        },
+        "app": {
+          "path": "回执/P-209/隔离试跑/v9-化学19题方法卡/app.js",
+          "bytes": 12908,
+          "sha256": "136606a7de5165b61b22a9bb98384ada87b90e336a0bc90826df4b3f884f4b48"
+        },
+        "cards": {
+          "path": "回执/P-209/隔离试跑/v9-化学19题方法卡/data/method-cards-chem.json",
+          "bytes": 43761,
+          "sha256": "fd4b2014dc96c086614c639bda485ef7cb99e01b44fa3891caf2a7878ff061d5"
+        },
+        "report": {
+          "path": "回执/P-209/隔离试跑/v9-化学19题方法卡/build-report.json",
+          "bytes": 944,
+          "sha256": "565c4a0cee013de81f034ab3454df7df384aef3cf7fe78bbbf1d41c2c16a7855"
+        },
+        "evidence": {
+          "path": "回执/P-209/隔离试跑/v9-化学19题方法卡/evidence/runtime-evidence.json",
+          "bytes": 19588,
+          "sha256": "54b0c6238bc636955a7cf8361683f490d8a242412282cdc01274ec290dc98e4d"
+        },
+        "projector": {
+          "path": "回执/P-200/p209-v7-review-bridge/project-p209-v7-review.mjs",
+          "bytes": 5917,
+          "sha256": "92c0fcdc28133761661af84e32c59ac0a65da562ee5d64a068fd5a9dc5d619b7"
+        }
+      },
+      "probeSha256": null
+    },
+    {
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "label": "v10 生物 22 题五步方法卡",
+      "dir": "回执/P-209/隔离试跑/v10-生物22题方法卡",
+      "packSchema": "p209/method-pack/v0.5",
+      "cardSchema": "p209/method-card/v0.2",
+      "cards": 22,
+      "questions": 22,
+      "cardIdRange": "M-SW-01..M-SW-22",
+      "distinctToolNames": 20,
+      "methodLibraries": [
+        "self-authored-bio-v0.1"
+      ],
+      "sourceRefKinds": {
+        "question-bank": 22,
+        "question-source": 22
+      },
+      "p206SourceRefs": 0,
+      "p206Source": {
+        "path": "../../content/knowledge/exam-structured/SW.json",
+        "bytes": 1230624,
+        "sha256": "4e218fc88e1a0819a17059e891a6f32bc2667558592d286cb507c27826c6cbac"
+      },
+      "p206NameOverlap": {
+        "basis": "name-only-literal; unconfirmed; not a method mapping",
+        "p206Cards": 251,
+        "p206DistinctNames": 251,
+        "exactCount": 0,
+        "substringCount": 2,
+        "exactMatches": [],
+        "substringCandidates": [
+          {
+            "p209ToolName": "变量区分法",
+            "p206Name": "变量"
+          },
+          {
+            "p209ToolName": "生态位概念法",
+            "p206Name": "生态位"
+          }
+        ]
+      },
+      "toolChoices": 88,
+      "draft": 22,
+      "verified": 0,
+      "reviewObjects": 22,
+      "reviewObjectDraft": 22,
+      "reviewKey": "p209-v10-bio-review-v1",
+      "progressKey": "p209-v10-bio-progress-v1",
+      "metricsKey": "p209-v10-bio-metrics-v1",
+      "buildChecks": 17,
+      "buildChecksAllTrue": true,
+      "reportHashesMatchLive": true,
+      "runtimeVerdict": "P209_V10_BIO_METHOD_RUNTIME_PASS",
+      "runtimeAssertions": 34,
+      "runtimePassed": 34,
+      "runtimeFailed": 0,
+      "steps": 6,
+      "screenshots": 8,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "packCardsEqualDataCards": true,
+      "packCardBindingsMatchData": true,
+      "probeVerdict": "BLOCKED_ON_P401_RELATIONS_PROJECTOR_SHAPE_OK",
+      "missingRelation": {
+        "ok": false,
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 1 道题的 P-401 正式题关系：GK2026-SW-01",
+        "missingQuestionIds": [
+          "GK2026-SW-01"
+        ]
+      },
+      "allPassed": {
+        "status": "EMPTY_QUEUE",
+        "tasks": 0,
+        "passedSkipped": 2
+      },
+      "fixtureSingleRelation": {
+        "fixtureOnly": true,
+        "status": "PROJECTED",
+        "tasks": 1,
+        "p204TaskId": "FIXTURE-SW-UNIT-relearn",
+        "p204Due": "2026-12-30",
+        "p204Minutes": 5,
+        "p201ItemSource": "dueQueue",
+        "p201ReasonCode": "R2",
+        "droppedForP203": [
+          "errorType",
+          "thought",
+          "rule",
+          "nextAction",
+          "status",
+          "at"
+        ]
+      },
+      "runtimes": {
+        "index": {
+          "path": "回执/P-209/隔离试跑/v10-生物22题方法卡/index.html",
+          "bytes": 111051,
+          "sha256": "a06104bf3ded175dc816324490e74799185dccf28edfc91c886c8e445617e075"
+        },
+        "app": {
+          "path": "回执/P-209/隔离试跑/v10-生物22题方法卡/app.js",
+          "bytes": 15628,
+          "sha256": "460cf71de655aa2a9df38bbf01968137a1235b584c0009296fd7ebe385710af3"
+        },
+        "cards": {
+          "path": "回执/P-209/隔离试跑/v10-生物22题方法卡/data/method-cards-bio.json",
+          "bytes": 65227,
+          "sha256": "742fcf1bf12868e355eadc3b58e0fde1061b3d029677b88b20113584a4fb4975"
+        },
+        "report": {
+          "path": "回执/P-209/隔离试跑/v10-生物22题方法卡/build-report.json",
+          "bytes": 1143,
+          "sha256": "4d17a9c8e5e48d6d3cbe60664a7e9c5abdd2d376d59de21b2ab84ccb0e75ad5f"
+        },
+        "evidence": {
+          "path": "回执/P-209/隔离试跑/v10-生物22题方法卡/evidence/runtime-evidence.json",
+          "bytes": 24050,
+          "sha256": "ad730cd44fc1f1adc5341271d7485183f7cde34520046ed22a946825ad34babf"
+        },
+        "projector": {
+          "path": "回执/P-200/p209-v7-review-bridge/project-p209-v7-review.mjs",
+          "bytes": 5917,
+          "sha256": "92c0fcdc28133761661af84e32c59ac0a65da562ee5d64a068fd5a9dc5d619b7"
+        }
+      },
+      "probeSha256": null
+    },
+    {
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "label": "v13 语文 22 题五步方法卡",
+      "dir": "回执/P-209/隔离试跑/v13-语文22题方法卡",
+      "packSchema": "p209/method-pack-yw/v0.1",
+      "cardSchema": "p209/method-pack-yw/v0.1",
+      "cards": 22,
+      "questions": 22,
+      "cardIdRange": "M-YW-01..M-YW-22",
+      "distinctToolNames": 22,
+      "methodLibraries": [
+        "self-authored-yw-v0.1"
+      ],
+      "sourceRefKinds": {
+        "question-bank": 22,
+        "question-source": 22
+      },
+      "p206SourceRefs": 0,
+      "p206Source": {
+        "path": "../../content/knowledge/exam-structured/YW.json",
+        "bytes": 254942,
+        "sha256": "1382a1ed2a15932bb4320ebc9160db2e30af45533f301786369d0e0402afa4b7"
+      },
+      "p206NameOverlap": {
+        "basis": "name-only-literal; unconfirmed; not a method mapping",
+        "p206Cards": 46,
+        "p206DistinctNames": 46,
+        "exactCount": 0,
+        "substringCount": 0,
+        "exactMatches": [],
+        "substringCandidates": []
+      },
+      "toolChoices": 88,
+      "draft": 22,
+      "verified": 0,
+      "reviewObjects": 22,
+      "reviewObjectDraft": 22,
+      "reviewKey": "p209-v13-yw-review-v1",
+      "progressKey": "p209-v13-yw-progress-v1",
+      "metricsKey": "p209-v13-yw-metrics-v1",
+      "buildChecks": 18,
+      "buildChecksAllTrue": true,
+      "reportHashesMatchLive": true,
+      "runtimeVerdict": "P209_V13_YW_METHOD_RUNTIME_PASS",
+      "runtimeAssertions": 36,
+      "runtimePassed": 36,
+      "runtimeFailed": 0,
+      "steps": 6,
+      "screenshots": 7,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "packCardsEqualDataCards": true,
+      "packCardBindingsMatchData": true,
+      "probeVerdict": "BLOCKED_ON_P401_RELATIONS_PROJECTOR_SHAPE_OK",
+      "missingRelation": {
+        "ok": false,
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 1 道题的 P-401 正式题关系：GK2026-YW-01",
+        "missingQuestionIds": [
+          "GK2026-YW-01"
+        ]
+      },
+      "allPassed": {
+        "status": "EMPTY_QUEUE",
+        "tasks": 0,
+        "passedSkipped": 2
+      },
+      "fixtureSingleRelation": {
+        "fixtureOnly": true,
+        "status": "PROJECTED",
+        "tasks": 1,
+        "p204TaskId": "FIXTURE-YW-UNIT-relearn",
+        "p204Due": "2026-12-30",
+        "p204Minutes": 5,
+        "p201ItemSource": "dueQueue",
+        "p201ReasonCode": "R2",
+        "droppedForP203": [
+          "errorType",
+          "thought",
+          "rule",
+          "nextAction",
+          "status",
+          "at"
+        ]
+      },
+      "runtimes": {
+        "index": {
+          "path": "回执/P-209/隔离试跑/v13-语文22题方法卡/index.html",
+          "bytes": 190522,
+          "sha256": "ba6e068e69604a0fd89e2152691ab627b26fcf89d13f07a2e82469f671ff4d76"
+        },
+        "app": {
+          "path": "回执/P-209/隔离试跑/v13-语文22题方法卡/app.js",
+          "bytes": 15960,
+          "sha256": "9f6d2771f105323bee7770fbf18e9203b7a969418fd8c860bdc14ca08589220a"
+        },
+        "cards": {
+          "path": "回执/P-209/隔离试跑/v13-语文22题方法卡/data/method-cards-yw.json",
+          "bytes": 72658,
+          "sha256": "58ca1d9c966846ed68e8a84981b8fc86208c3fea00f66808ce58fda878903416"
+        },
+        "report": {
+          "path": "回执/P-209/隔离试跑/v13-语文22题方法卡/build-report.json",
+          "bytes": 1206,
+          "sha256": "29c86873ef6f08f5e5b48911ddeec28df6b9ecc2250f0430688437e37ed2fc52"
+        },
+        "evidence": {
+          "path": "回执/P-209/隔离试跑/v13-语文22题方法卡/evidence/runtime-evidence.json",
+          "bytes": 21984,
+          "sha256": "e5aac9d2bf21c36b56829c3780124a579c5035d444cfad173eab30438b7da2e4"
+        },
+        "projector": {
+          "path": "回执/P-200/p209-v7-review-bridge/project-p209-v7-review.mjs",
+          "bytes": 5917,
+          "sha256": "92c0fcdc28133761661af84e32c59ac0a65da562ee5d64a068fd5a9dc5d619b7"
+        }
+      },
+      "probeSha256": "f59985d0477c569fb6b0dfed2f3f65177cffd60fbf7b709ee369fea205eb341e"
+    },
+    {
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "label": "v14 英语 67 题五步方法卡",
+      "dir": "回执/P-209/隔离试跑/v14-英语67题方法卡",
+      "packSchema": "p209/method-pack-yy/v0.1",
+      "cardSchema": "p209/method-cards-yy/v0.1",
+      "cards": 67,
+      "questions": 67,
+      "cardIdRange": "M-YY-01..M-YY-67",
+      "distinctToolNames": 44,
+      "methodLibraries": [
+        "self-authored-en-v0.1"
+      ],
+      "sourceRefKinds": {
+        "question-bank": 67,
+        "question-source": 67
+      },
+      "p206SourceRefs": 0,
+      "p206Source": {
+        "path": "../../content/knowledge/exam-structured/YY.json",
+        "bytes": 324621,
+        "sha256": "cad5b36e95094f8ae2c9f4f890789eefd079b43584bc283d9ec81919e0611e47"
+      },
+      "p206NameOverlap": {
+        "basis": "name-only-literal; unconfirmed; not a method mapping",
+        "p206Cards": 68,
+        "p206DistinctNames": 68,
+        "exactCount": 1,
+        "substringCount": 0,
+        "exactMatches": [
+          {
+            "p209ToolName": "推理判断题",
+            "p206Name": "推理判断题"
+          }
+        ],
+        "substringCandidates": []
+      },
+      "toolChoices": 268,
+      "draft": 67,
+      "verified": 0,
+      "reviewObjects": 67,
+      "reviewObjectDraft": 67,
+      "reviewKey": "p209-v14-yy-review-v1",
+      "progressKey": "p209-v14-yy-progress-v1",
+      "metricsKey": "p209-v14-yy-metrics-v1",
+      "buildChecks": 26,
+      "buildChecksAllTrue": true,
+      "reportHashesMatchLive": true,
+      "runtimeVerdict": "P209_V14_YY_METHOD_RUNTIME_PASS",
+      "runtimeAssertions": 41,
+      "runtimePassed": 41,
+      "runtimeFailed": 0,
+      "steps": 6,
+      "screenshots": 9,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "packCardsEqualDataCards": true,
+      "packCardBindingsMatchData": true,
+      "probeVerdict": "BLOCKED_ON_P401_RELATIONS_PROJECTOR_SHAPE_OK",
+      "missingRelation": {
+        "ok": false,
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 1 道题的 P-401 正式题关系：GK2026-YY-01",
+        "missingQuestionIds": [
+          "GK2026-YY-01"
+        ]
+      },
+      "allPassed": {
+        "status": "EMPTY_QUEUE",
+        "tasks": 0,
+        "passedSkipped": 2
+      },
+      "fixtureSingleRelation": {
+        "fixtureOnly": true,
+        "status": "PROJECTED",
+        "tasks": 1,
+        "p204TaskId": "FIXTURE-YY-UNIT-relearn",
+        "p204Due": "2026-12-30",
+        "p204Minutes": 5,
+        "p201ItemSource": "dueQueue",
+        "p201ReasonCode": "R2",
+        "droppedForP203": [
+          "errorType",
+          "thought",
+          "rule",
+          "nextAction",
+          "status",
+          "at"
+        ]
+      },
+      "runtimes": {
+        "index": {
+          "path": "回执/P-209/隔离试跑/v14-英语67题方法卡/index.html",
+          "bytes": 324963,
+          "sha256": "6505efb41fac91d1a84f5033205b00a6c936514f06a968f6e1037a54f2efeec0"
+        },
+        "app": {
+          "path": "回执/P-209/隔离试跑/v14-英语67题方法卡/app.js",
+          "bytes": 16192,
+          "sha256": "c02bc9761b4717d79818dcb8331b07e3233752c7c2e3af97e7981894b63f05da"
+        },
+        "cards": {
+          "path": "回执/P-209/隔离试跑/v14-英语67题方法卡/data/method-cards-yy.json",
+          "bytes": 209329,
+          "sha256": "765731c2311dcdaa2c4efdfd12c04888fa25dba368c078eed4675454bc47d4a7"
+        },
+        "report": {
+          "path": "回执/P-209/隔离试跑/v14-英语67题方法卡/build-report.json",
+          "bytes": 1949,
+          "sha256": "ab518d744de1bcc4c8607dea89078ff6125faf43b738cdca8961c166e275f0df"
+        },
+        "evidence": {
+          "path": "回执/P-209/隔离试跑/v14-英语67题方法卡/evidence/runtime-evidence.json",
+          "bytes": 62169,
+          "sha256": "d4167dc41fa1b10a6ccd1ceac30f4a38d0659b52cac333d5a5cc786727cff907"
+        },
+        "projector": {
+          "path": "回执/P-200/p209-v7-review-bridge/project-p209-v7-review.mjs",
+          "bytes": 5917,
+          "sha256": "92c0fcdc28133761661af84e32c59ac0a65da562ee5d64a068fd5a9dc5d619b7"
+        }
+      },
+      "probeSha256": "5edcde8125f0a491474a1522ec19ce59f0c5a3eb11c26aec6d4308e8129584f1"
+    }
+  ],
+  "findings": [
+    "五版方法卡共 149 卡 / 596 工具选项 / 149 道对应真题：v7 数学 19 + v9 化学 19 + v10 生物 22 + v13 语文 22 + v14 英语 67",
+    "全部 draft=149 / verified=0；review 对象仅 v10/v13/v14（111 卡），但 status 均为 draft，不能反推 verified 或教师审定",
+    "五版与 v7 投影器同构：cardId→questionId 绑定 5/5 与 data 卡一致（v7 嵌入顺序与 data 文件不同但绑定一致）；reviewKey 各自独立（p209-v7-review-v1 / p209-v9-chem-review-v1 / p209-v10-bio-review-v1 / p209-v13-yw-review-v1 / p209-v14-yy-review-v1）",
+    "真实记录均无 P-401 正式题关系：缺关系探针 5/5 返回 E_QUESTION_RELATION；全 passed 5/5 返回 EMPTY_QUEUE",
+    "fixture 单条关系 5/5 可生成 P-204 relearn + P-201 dueQueue；只验证形状，不得当正式题关系或 P-209 验收",
+    "v13 语文 22 卡（P209_V13_YW_METHOD_RUNTIME_PASS 36/36 断言、18 项构建检查）与 v14 英语 67 卡（P209_V14_YY_METHOD_RUNTIME_PASS 41/41 断言、26 项构建检查）已纳入只读回顾投影桥",
+    "五版 sourceRefs 均只指向 question-bank / question-source，P-206 方法卡引用合计 0（5/5 版为零）；方法名是 P-209 自拟草案，不能反推已挂载 P-206 方法卡或已确认",
+    "与 P-206 仅按名称做低置信字面审计：精确同名 1 对（v14 英语「推理判断题」）、字面包含候选 5 对（v7 数学 3 + v10 生物 2，含“函数/变量”类泛词）；全部 confirmed=false，不是方法映射或 P-206 复审",
+    "方法卡回顾记录不是 quiz_attempt，不送 P-203；进度/首点计时/错题工具等埋点只留本地 localStorage，不送 P-203/P-204"
+  ]
+}

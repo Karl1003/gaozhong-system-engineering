@@ -1,7 +1,7 @@
 {
-  "schema": "shouzhong/p200/topic-interop-console/v0.6",
-  "generatedAt": "2026-12-30T22:46:30+08:00",
-  "title": "2026-12-30 P-200 专题数据信息能力互通能力查询台（v0.6，P-209 扫描时 live state 快照）",
+  "schema": "shouzhong/p200/topic-interop-console/v0.7",
+  "generatedAt": "2026-12-30T23:04:12+08:00",
+  "title": "2026-12-30 P-200 专题数据信息能力互通能力查询台（v0.7，P-209 扫描时 live state 快照）",
   "boundary": "只读汇总：不写 P-201—P-210 正式状态/回执/产品/content/应用；P-209 为独立应试专项只读协作",
   "baseMatrix": {
     "path": "回执/P-200/topic-interop-matrix/20261230-P200专题数据信息能力互通矩阵.json",
@@ -109,7 +109,7 @@
     "sixSubjectsReady": 0,
     "sixSubjectsTotal": 6,
     "sharedKeysTotal": 10,
-    "gapsTotal": 69,
+    "gapsTotal": 71,
     "liveStatesMissing": [],
     "liveStateReceiptMissing": [],
     "p209StateUpdatedAt": "2026-12-30T22:48:00+08:00",
@@ -707,14 +707,14 @@
         "needs-repair"
       ],
       "producers": [
-        "P-209 方法卡 schema p209/method-card/v0.2"
+        "P-209 方法卡 schema p209/method-card/v0.2 及 v13/v14 pack-yw/pack-yy v0.1"
       ],
       "consumers": [
-        "P-209 v7 方法卡",
-        "P-200 p209-method-supply 只读形状检查"
+        "P-209 v7/v9/v10/v13/v14 方法卡",
+        "P-200 p209-method-cards-bridge 只读投影桥"
       ],
-      "constraint": "当前 19 张数学方法卡全 draft、verified=0；P-200 不替 P-209 改状态",
-      "evidence": "回执/P-209/隔离试跑/v7-做题方法论/data/method-cards-math.json"
+      "constraint": "五版 149 卡全 draft、verified=0；v10/v13/v14 的 review 对象 status=draft 不等于 verified；P-200 不替 P-209 改状态",
+      "evidence": "回执/P-200/p209-method-cards-bridge/20261230-P200-P209方法卡回顾投影总桥.json"
     }
   ],
   "buses": [
@@ -1484,15 +1484,15 @@
     "q3": "answered",
     "q4": "closed",
     "q5": "closed",
-    "q6": "open（仅剩 ④ 最小补丁包；22:15 v12 回执未写补丁代码，正式 v2-split 接入仍 0 题）",
+    "q6": "open（仅剩 ④ 最小补丁包；v13/v14 方法卡回执未写补丁代码，正式 v2-split 接入仍 0 题）",
     "q7": "open（可选 CSV）",
     "q8": "open（draft→verified 复核计划）",
     "methodCards": {
-      "total": 60,
-      "draft": 60,
+      "total": 149,
+      "draft": 149,
       "verified": 0,
-      "schema": "p209/method-card/v0.2",
-      "shapeConforming": "60/60",
+      "schema": "p209/method-card/v0.2（v13 pack-yw/v0.1、v14 pack-yy/v0.1）",
+      "shapeConforming": "149/149",
       "math": {
         "total": 19,
         "draft": 19,
@@ -1512,6 +1512,22 @@
         "schema": "p209/method-card/v0.2",
         "toolChoices": 88,
         "reviewObjectCards": 22
+      },
+      "chinese": {
+        "total": 22,
+        "draft": 22,
+        "verified": 0,
+        "schema": "p209/method-pack-yw/v0.1",
+        "toolChoices": 88,
+        "reviewObjectCards": 22
+      },
+      "english": {
+        "total": 67,
+        "draft": 67,
+        "verified": 0,
+        "schema": "p209/method-cards-yy/v0.1",
+        "toolChoices": 268,
+        "reviewObjectCards": 67
       }
     },
     "v7": {
@@ -1823,6 +1839,126 @@
         }
       }
     },
+    "v13": {
+      "verdict": "P209_V13_YW_METHOD_RUNTIME_PASS",
+      "scope": "P-209 隔离试跑 v13 语文 22 题五步方法卡（独立 localStorage 键，21 题带原文材料，含逐卡 review 对象与首点/计时埋点）",
+      "packSchema": "p209/method-pack-yw/v0.1",
+      "cards": 22,
+      "toolChoices": 88,
+      "cardSchema": "p209/method-pack-yw/v0.1",
+      "draft": 22,
+      "verified": 0,
+      "reviewObjectCards": 22,
+      "reviewObjectDraft": 22,
+      "buildChecks": 18,
+      "buildChecksAllTrue": true,
+      "assertions": 36,
+      "passed": 36,
+      "failed": 0,
+      "stepsRun": 6,
+      "screenshots": 7,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "progressKey": "p209-v13-yw-progress-v1",
+      "reviewKey": "p209-v13-yw-review-v1",
+      "metricsKey": "p209-v13-yw-metrics-v1",
+      "autoGradingLoop": false,
+      "mergedIntoSplit": false,
+      "p200AdapterProjectionDone": false,
+      "sourceFiles": {
+        "index": {
+          "path": "回执/P-209/隔离试跑/v13-语文22题方法卡/index.html",
+          "exists": true,
+          "bytes": 190522,
+          "sha256": "ba6e068e69604a0fd89e2152691ab627b26fcf89d13f07a2e82469f671ff4d76"
+        },
+        "app": {
+          "path": "回执/P-209/隔离试跑/v13-语文22题方法卡/app.js",
+          "exists": true,
+          "bytes": 15960,
+          "sha256": "9f6d2771f105323bee7770fbf18e9203b7a969418fd8c860bdc14ca08589220a"
+        },
+        "cards": {
+          "path": "回执/P-209/隔离试跑/v13-语文22题方法卡/data/method-cards-yw.json",
+          "exists": true,
+          "bytes": 72658,
+          "sha256": "58ca1d9c966846ed68e8a84981b8fc86208c3fea00f66808ce58fda878903416"
+        },
+        "report": {
+          "path": "回执/P-209/隔离试跑/v13-语文22题方法卡/build-report.json",
+          "exists": true,
+          "bytes": 1206,
+          "sha256": "29c86873ef6f08f5e5b48911ddeec28df6b9ecc2250f0430688437e37ed2fc52"
+        },
+        "runtimeEvidence": {
+          "path": "回执/P-209/隔离试跑/v13-语文22题方法卡/evidence/runtime-evidence.json",
+          "exists": true,
+          "bytes": 21984,
+          "sha256": "e5aac9d2bf21c36b56829c3780124a579c5035d444cfad173eab30438b7da2e4"
+        }
+      }
+    },
+    "v14": {
+      "verdict": "P209_V14_YY_METHOD_RUNTIME_PASS",
+      "scope": "P-209 隔离试跑 v14 英语 67 题五步方法卡（独立 localStorage 键，65 题带阅读/录音原文，听力 1—20 无音频仅听后复盘，含逐卡 review 对象与首点/计时埋点）",
+      "packSchema": "p209/method-pack-yy/v0.1",
+      "cards": 67,
+      "toolChoices": 268,
+      "cardSchema": "p209/method-cards-yy/v0.1",
+      "draft": 67,
+      "verified": 0,
+      "reviewObjectCards": 67,
+      "reviewObjectDraft": 67,
+      "buildChecks": 26,
+      "buildChecksAllTrue": true,
+      "assertions": 41,
+      "passed": 41,
+      "failed": 0,
+      "stepsRun": 6,
+      "screenshots": 9,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "progressKey": "p209-v14-yy-progress-v1",
+      "reviewKey": "p209-v14-yy-review-v1",
+      "metricsKey": "p209-v14-yy-metrics-v1",
+      "audioCount": 20,
+      "audioHonestNotice": true,
+      "autoGradingLoop": false,
+      "mergedIntoSplit": false,
+      "p200AdapterProjectionDone": false,
+      "sourceFiles": {
+        "index": {
+          "path": "回执/P-209/隔离试跑/v14-英语67题方法卡/index.html",
+          "exists": true,
+          "bytes": 324963,
+          "sha256": "6505efb41fac91d1a84f5033205b00a6c936514f06a968f6e1037a54f2efeec0"
+        },
+        "app": {
+          "path": "回执/P-209/隔离试跑/v14-英语67题方法卡/app.js",
+          "exists": true,
+          "bytes": 16192,
+          "sha256": "c02bc9761b4717d79818dcb8331b07e3233752c7c2e3af97e7981894b63f05da"
+        },
+        "cards": {
+          "path": "回执/P-209/隔离试跑/v14-英语67题方法卡/data/method-cards-yy.json",
+          "exists": true,
+          "bytes": 209329,
+          "sha256": "765731c2311dcdaa2c4efdfd12c04888fa25dba368c078eed4675454bc47d4a7"
+        },
+        "report": {
+          "path": "回执/P-209/隔离试跑/v14-英语67题方法卡/build-report.json",
+          "exists": true,
+          "bytes": 1949,
+          "sha256": "ab518d744de1bcc4c8607dea89078ff6125faf43b738cdca8961c166e275f0df"
+        },
+        "runtimeEvidence": {
+          "path": "回执/P-209/隔离试跑/v14-英语67题方法卡/evidence/runtime-evidence.json",
+          "exists": true,
+          "bytes": 62169,
+          "sha256": "d4167dc41fa1b10a6ccd1ceac30f4a38d0659b52cac333d5a5cc786727cff907"
+        }
+      }
+    },
     "v8Adapter": {
       "evidencePath": "回执/P-209/隔离试跑/v8-数学19题整卷/evidence/p200-adapter-check.json",
       "schema": "p209/v8-p200-adapter-check/v0.1",
@@ -1880,6 +2016,17 @@
       "v12MethodCardsEmbedded": true,
       "v12SubjectiveSelfOnly": true,
       "v12NoP200Projection": true,
+      "v13ChineseMethodReceipt": true,
+      "v13MethodCards22": true,
+      "v13Assertions36": true,
+      "v13BuildChecks18": true,
+      "v13NoP200Projection": true,
+      "v14EnglishMethodReceipt": true,
+      "v14Assertions41": true,
+      "v14BuildChecks26": true,
+      "v14ToolChoices268": true,
+      "v14AudioHonest": true,
+      "v14NoP200Projection": true,
       "multiPartialFixed": true,
       "multiPartialRule": true,
       "fiveStep": true,
@@ -1887,8 +2034,6 @@
       "fifthStepPage": true,
       "remaining140Cards": true,
       "remainingSubjects": [
-        "英语 67",
-        "语文 22",
         "物理 14（答案待核且缺第 7 题）"
       ],
       "noPatchCode": true
@@ -2442,6 +2587,16 @@
       "topic": "P-209",
       "scope": "v12-exam-bridge",
       "text": "22:15 v12 化学 19 题整卷闭环（隔离）：P209_V12_CHEM_EXAM_PASS 52/52 断言、15/15 构建检查、15 单选自动判 45 分（42/45、错题 GK2026-HX-01）+ 4 解答逐问自评 55 分（16 partial/17 full/18 unrated/19 partial）、MathJax/mhchem；P-200 提取器可出 15 条客观草约与 4 条主观自评（仅本地）；但无 P-401 正式题关系 → 15/15 客观草约 E_QUESTION_RELATION（fixture 单条仅 1/15 可适配）；passed 回炉任务由适配器 E_REVIEW_STATUS 与提取器 heldReviewTasks 双层守住（held=1/可行动=0）；v12 未合入 v2-split；P-200 安全投影 CLI 实测 live verdict=BLOCKED_ON_P401_RELATIONS"
+    },
+    {
+      "topic": "P-209",
+      "scope": "v13-method-bridge",
+      "text": "22:25 历史 v13 语文 22 题五步方法卡（隔离）：P209_V13_YW_METHOD_RUNTIME_PASS 36/36 断言、6 步/7 截图、18 项构建检查、22 卡/88 工具选项、review 对象 22/22 但 status=draft；无 P-401 正式题关系 → P-200 方法卡投影桥实测缺关系 E_QUESTION_RELATION、全 passed EMPTY_QUEUE、fixture 单条形状可投影；未接入整卷限时/自动判分、未合入 v2-split"
+    },
+    {
+      "topic": "P-209",
+      "scope": "v14-method-bridge",
+      "text": "22:48 历史 v14 英语 67 题五步方法卡（隔离）：P209_V14_YY_METHOD_RUNTIME_PASS 41/41 断言、6 步/9 截图、26 项构建检查、67 卡/268 工具选项、review 对象 67/67 但 status=draft；听力 1—20 无音频仅录音原文复盘；无 P-401 正式题关系 → P-200 方法卡投影桥实测缺关系 E_QUESTION_RELATION、全 passed EMPTY_QUEUE、fixture 单条形状可投影；未接入整卷判分、未合入 v2-split"
     }
   ],
   "lookupExamples": [

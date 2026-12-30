@@ -1,8 +1,8 @@
 {
   "date": "2026-12-30",
-  "total": 9,
-  "withSe": 4,
-  "actionable": 4,
+  "total": 10,
+  "withSe": 5,
+  "actionable": 5,
   "items": [
     {
       "file": "提案/P-100-写窗冲突.md",
@@ -107,6 +107,19 @@
       "hasCmd": false,
       "hasOwner": true,
       "ok": false
+    },
+    {
+      "file": "提案/P-400-20261230-P406预交件与Skill受理.md",
+      "date": "2026-12-30",
+      "title": "提案 · P-400 · P-406 第一棒预交件与 Skill 受理（迷茫入口 6 件 + 人的系统联调 + Skill 合入）",
+      "from": "发单：P-400 法依程式 · 第四十四次接力 · 2026-12-30",
+      "to": "受理：总装（P-000）受理 P-406 第一棒预交件 → 主线（`content/learning/`、`应用/` 写权）+ P-406 正式窗口（`回执/P-406/`、`状态/P-406.json`）",
+      "state": "状态：待受理（P-400 写窗冻结，只写 `回执/P-400/`；未写 `应用/`、`content/`、`回执/P-406/`、`状态/P-406.json`、`.skills/`）",
+      "seHit": 5,
+      "seOk": true,
+      "hasCmd": true,
+      "hasOwner": true,
+      "ok": true
     },
     {
       "file": "提案/P-404-20261229-系统工程闸门入check-all.md",

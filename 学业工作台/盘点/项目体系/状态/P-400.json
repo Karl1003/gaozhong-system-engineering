@@ -3,15 +3,15 @@
   "projectId": "P-400",
   "status": "进行中",
   "updatedAt": "2026-12-30",
-  "updatedBy": "法依程式-大项目 第四十三次接力",
-  "nextAction": "第四十三次接力完成：迷茫入口可点原型（build-misconception-entry.mjs 读 02/05/心理卡 → 07-迷茫入口-原型.html 20,559 字节，自包含）；托管浏览器 9 用例全过（修 F 兜底文案与 fallback 清 psych）；validate-entry-prototype 10 项 PASS；check-human 7/7 并网；调度/P-406 预交节加原型。下一棒：写窗解除后落页面与 content/learning；C-02/C-03 真实案例；Skill 总装受理后合入 .skills 并跑 skill-packager --validate；本体表/接口契约、人的系统入口补丁、减键补丁待落产品。",
+  "updatedBy": "法依程式-大项目 第四十四次接力",
+  "nextAction": "第四十四次接力完成：新提案「P-406 预交件与 Skill 受理」（5/5 五步三刀，请求总装受理 6 件预交件 → 写窗解除后落 content/learning 与「迷茫时」卡 → Skill 合入 .skills）；台账重生成 10 份（可受理 5）；受理包 v2（5 份一页看 + 最新实测数）；check-ledger 10/5/5、check-se-declaration total 53 / 新卡 8 / fail 0、check-governance 7 行 ok。下一棒：等总装受理；C-02/C-03 真实案例；Skill 合入后跑 skill-packager --validate。",
   "blockedBy": [],
   "focus": [
     "P-402",
     "P-403",
     "P-405"
   ],
-  "lastReceipt": "回执/P-400/20261230-第四十三次接力-迷茫入口原型与浏览器实测.md",
+  "lastReceipt": "回执/P-400/20261230-第四十四次接力-提案受理与受理包v2.md",
   "workItems": [
     {
       "id": "P-400-E01",

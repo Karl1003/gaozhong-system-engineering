@@ -33,9 +33,9 @@ const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 check('report 与 index.html 一致（bytes/sha256/版本）', () => {
   assert.equal(Buffer.byteLength(html), report.bytes);
   assert.equal(sha256(html), report.sha256);
-  assert.equal(report.schema, 'p209-exam-fusion/v4.9');
-  assert.equal(report.version, 'v4.9');
-  assert.ok(html.includes('<meta name="p209-version" content="p209-exam-fusion/v4.9">'));
+  assert.equal(report.schema, 'p209-exam-fusion/v5.0');
+  assert.equal(report.version, 'v5.0');
+  assert.ok(html.includes('<meta name="p209-version" content="p209-exam-fusion/v5.0">'));
 });
 
 check('源哈希与当前源文件一致（防源改页未重建）', () => {
@@ -460,7 +460,7 @@ check('分层自测 rubric 三档齐备：必掌握/掌握/了解 各 3 条提�
   assert.ok(html.includes('btn.disabled=items.length>0&&done<items.length'));
   assert.ok(html.includes("items.length>0&&done===items.length?' · 达标':''"));
   assert.ok(html.includes('data-rubric-item="1"'));
-  assert.ok(html.includes("document.getElementById('p2-mark-ok').addEventListener('click',function(){") && html.includes('if(!talkCur||this.disabled)return;'));
+  assert.ok(html.includes("document.getElementById('p2-mark-ok').addEventListener('click',function(){markPassed('good');})") && html.includes("document.getElementById('p2-mark-hard').addEventListener('click',function(){markPassed('hard');})") && html.includes('if(btn&&btn.disabled) return;'));
   assert.ok(html.includes("lv+'层 · 达标 '+lq.rubric.length+' 条'"));
 });
 
@@ -469,7 +469,8 @@ check('自测卡点沉淀：还卡住记录未勾 rubric 条目与层级，写�
   assert.ok(html.includes('function gapLabelList(g)') && html.includes("txt.split('：')[0]"));
   assert.ok(html.includes('function updateGapsUI()') && html.includes('最多卡在：'));
   assert.ok(html.includes("gaps[talkCur.id]={level:talkCur.getAttribute('data-level')||'必掌握',missing:missing,at:Date.now()}"));
-  assert.ok(html.includes('delete gaps[talkCur.id]'));
+  assert.ok(html.includes('delete gaps[row.id]'));
+  assert.ok(html.includes("marks[row.id]='ok'; delete gaps[row.id];"));
   assert.ok(html.includes("miss.textContent='卡在：'+names.join(' / ')"));
   assert.ok(html.includes("btn.setAttribute('data-gap-open',r.id)") && html.includes('showTalk(r); setTalkTab(\'quiz\');'));
   assert.ok(html.includes("lastEl.textContent=(lastGap&&lastGap.level)?('上次卡在：'+gapLabelList(lastGap).join(' / ')):'';"));
@@ -540,13 +541,13 @@ check('今日先清双模式 + 补位续接：全局 Top3 / 按科各 1 条可�
 
 check('今日战报与学习档案备份 v4.8：今日已清流水按本地日期记今日/近 7 天并列出条目，展示近 7 天柱状条（点任意一天柱展开当天已清明细、再点收起；键盘 ← → / Home / End 切天、Esc 收起）＋可折叠明细＋复制今日小结＋复制 Markdown 小结，标「还卡住」撤回；导出备份合成自测记录/卡点/双会话队列/今日流水，导入合并逐项校验后恢复并刷新界面', () => {
   assert.ok(html.includes('id="p2-todaylog"') && html.includes('今日已清 0 条 · 近 7 天 0 条') && html.includes('清掉一条会记在这里，明天从 0 开始。'));
-  assert.ok(html.includes("LOG_KEY='p209-lecture-cleared-v1'") && html.includes('function saveLog()') && html.includes('function dateKey(d)') && html.includes('function todayKey()') && html.includes('function todayCleared()') && html.includes('function pruneLog()') && html.includes('function recordCleared(r)') && html.includes('function unrecordCleared(id)') && html.includes('function last7Cleared()') && html.includes('function renderTodayLog()'));
-  assert.ok(html.includes("recordCleared(talkCur);") && html.includes("unrecordCleared(talkCur.id);") && html.includes('renderTodayLog();'));
+  assert.ok(html.includes("LOG_KEY='p209-lecture-cleared-v1'") && html.includes('function saveLog()') && html.includes('function dateKey(d)') && html.includes('function todayKey()') && html.includes('function todayCleared()') && html.includes('function pruneLog()') && html.includes('function recordCleared(r,grade)') && html.includes('function unrecordCleared(id)') && html.includes('function last7Cleared()') && html.includes('function renderTodayLog()'));
+  assert.ok(html.includes('function recordCleared(r,grade)') && html.includes("recordCleared(row,grade==='hard'?'hard':'good')") && html.includes("unrecordCleared(talkCur.id);") && html.includes('renderTodayLog();'));
   assert.ok(html.includes('data-today-cleared') && html.includes('data-week-cleared') && html.includes('p2-todaylogchip') && html.includes('今日战报'));
   assert.ok(html.includes('id="p2-week"') && html.includes('id="p2-weekhist"') && html.includes('id="p2-weekday"') && html.includes('id="p2-weekhint"') && html.includes('id="p2-todaylog-copy"') && html.includes('id="p2-todaylog-md"') && html.includes('id="p2-todaylog-text"') && html.includes('function weekDays()') && html.includes('function buildTodaySummary()') && html.includes('function buildTodaySummaryMarkdown()') && html.includes('function copyTodaySummary()') && html.includes('function copyTodayMarkdown()') && html.includes('近 7 天战报明细') && html.includes('复制今日小结') && html.includes('复制 Markdown 小结') && html.includes('下一步先清：') && html.includes('p2-weekcol') && html.includes('data-week-picked') && html.includes('weekPick=(weekPick===k)?\'\':k') && html.includes('这天没有清题记录。') && html.includes('点这看当天明细') && html.includes('### 近 7 天每日已清') && html.includes('### 下一步先清') && html.includes('### 卡点按科'));
   assert.ok(html.includes('id="p2-backupbar"') && html.includes('id="p2-backup-export"') && html.includes('id="p2-backup-import"') && html.includes('id="p2-backup-file"') && html.includes('id="p2-backup-msg"') && html.includes('id="p2-backup-text"'));
   assert.ok(html.includes('function buildBackup()') && html.includes('function applyBackup(obj)') && html.includes('function setBackupMsg(t,cls)'));
-  assert.ok(html.includes("app:'p209-exam-fusion',version:'4.9'") && html.includes('sessions:{version:2,sessions:sessOut}') && html.includes('clearedLog:clearedLog'));
+  assert.ok(html.includes("app:'p209-exam-fusion',version:'5.0'") && html.includes('sessions:{version:2,sessions:sessOut}') && html.includes('clearedLog:clearedLog'));
   assert.ok(html.includes('已导入合并：自测记录 ') && html.includes('连讲会话 ') && html.includes('今日流水 ') && html.includes('导入失败：不是有效的 P-209 备份 JSON'));
   assert.ok(html.includes("a.download='p209-backup-'+todayKey().replace(/-/g,'')+'.json'") && html.includes('FileReader') && html.includes('readAsText(f,\'utf-8\')'));
   assert.ok(html.includes("clearedLog={version:1,days:{}}") && html.includes('saveLog(); updateProgress();'));
@@ -624,6 +625,53 @@ check('v4.9 开源消化：借鉴清单与 Skill 草案落盘（来源/许可证
   assert.ok(html.includes('function buildTodaySummaryMarkdown()') && html.includes('cleared_today: ') && html.includes('cleared_week: '));
 });
 
+check('v5.0 回炉闭环与三档评分：到期弹层提示「今天回炉」；「我讲清楚了」按达标 1/3/7 天更新下次到期并实时刷新今日回炉数；新增「讲得磕绊，明天再练」按 +1 天次日复练，流水 grade 字段进备份/战报/Markdown', () => {
+  assert.deepEqual(report.review.grades, ['good', 'hard']);
+  assert.deepEqual(report.review.ladder, [1, 3, 7]);
+  assert.equal(report.review.hardIntervalDays, 1);
+  assert.ok(html.includes('id="p2-mark-hard"') && html.includes('class="p2-markhard">讲得磕绊，明天再练') && html.includes('id="p2-review-banner"'));
+  assert.ok(html.includes('function markPassed(grade)') && html.includes('function reviewBanner(row,after)') && html.includes('function clearedHistory()'));
+  assert.ok(html.includes("recordCleared(row,grade==='hard'?'hard':'good')") && html.includes("grade:grade==='hard'?'hard':'good'"));
+  assert.ok(html.includes("var iv=hardLast?1:(n<=1?1:(n===2?3:7));") && html.includes("h.lastGrade==='hard'"));
+  assert.ok(html.includes('回炉通过：这条你已讲清楚，下次回炉 +') && html.includes('讲出来了但还有点磕绊，按 +1 天明天再巩固一遍'));
+  assert.ok(html.includes("info.kind==='scheduled'&&info.isDue") && html.includes('<b>今天回炉</b>'));
+  assert.ok(html.includes("app:'p209-exam-fusion',version:'5.0'") && html.includes("grade:(x.grade==='hard'?'hard':'good')"));
+  assert.ok(html.includes('function clearedLabel(x)') && html.includes('（磕绊）') && html.includes('磕绊次日 +1 天复练'));
+  assert.ok(html.includes('id="p2-rubric-tip"') && html.includes('三条都勾上，「我讲清楚了」才可点'));
+  assert.ok(html.includes("var hbtn=document.getElementById('p2-mark-hard'); if(hbtn) hbtn.disabled=items.length>0&&done<items.length;"));
+});
+
+check('v5.0 薄弱板块全景：总览薄弱板块支持 Top 5 / Top 10 / 全部 36 组（含未分科）切换，默认 Top 5，全部视角显示零卡板块并保留点击筛选', () => {
+  assert.deepEqual(report.boardPanorama.ranges, ['5', '10', 'all']);
+  assert.equal(report.boardPanorama.allGroups, 36);
+  assert.equal(report.boardPanorama.default, '5');
+  assert.ok(html.includes('id="p2-ov-boardtop"') && html.includes('data-ov-boardtop="5"') && html.includes('data-ov-boardtop="10"') && html.includes('data-ov-boardtop="all"') && html.includes('全部 36 组'));
+  assert.ok(html.includes('id="p2-ov-boardsum"') && html.includes('function renderOverview()'));
+  assert.ok(html.includes('boardTop===0?allBoards') && html.includes('withStuck.slice(0,10)') && html.includes("boardEl.classList.toggle('is-all',boardTop===0)"));
+  assert.ok(html.includes('is-zero') && html.includes("ev.target.closest('[data-ov-boardtop]')"));
+});
+
+check('v5.0 筛选记忆：全库「科 + 层级 + 板块 + 搜索 + 仅看缺口」写入本机键 p209-lecture-view-v1，刷新恢复；无记忆仍默认数学 76 条；自测结束清理恢复', () => {
+  assert.deepEqual(report.filterMemory.fields, ['cur', 'curLv', 'curBoard', 'search', 'onlyMiss']);
+  assert.ok(html.includes("VIEW_KEY='p209-lecture-view-v1'") && html.includes('function saveViewState()') && html.includes('function restoreViewState()'));
+  assert.ok(html.includes('localStorage.setItem(VIEW_KEY,JSON.stringify({cur:cur,curLv:curLv,curBoard:curBoard,search:search.value||\'\',onlyMiss:!!onlyMiss.checked}))'));
+  assert.ok(html.includes('try{restoreViewState();}catch(e){}') && html.includes('oldView'));
+  assert.ok(html.includes("search.addEventListener('input',function(){applyMethods(); saveViewState();})"));
+  assert.ok(html.includes('window.setFilter=function(name)') && html.includes('saveViewState();'));
+});
+
+check('v5.0 经验 Skill 与一键工作流落盘：p209-exam-workbench-evolution 含 SKILL.md / references/workflow.md / references/pitfalls.md / scripts/round-gate.mjs，report.workflow 指向同一门禁', () => {
+  assert.equal(report.workflow.skill, 'p209-exam-workbench-evolution');
+  const skillDir = J(HERE, '../../skills/p209-exam-workbench-evolution');
+  const skill = fs.readFileSync(J(skillDir, 'SKILL.md'), 'utf8');
+  assert.ok(skill.startsWith('---\nname: p209-exam-workbench-evolution\ndescription:'));
+  assert.ok(fs.existsSync(J(skillDir, 'references/workflow.md')));
+  assert.ok(fs.existsSync(J(skillDir, 'references/pitfalls.md')));
+  const gate = fs.readFileSync(J(skillDir, 'scripts/round-gate.mjs'), 'utf8');
+  assert.ok(gate.includes('build-preview-v2.mjs') && gate.includes('check-preview-v2.mjs') && gate.includes('check-p209-prototype.mjs') && gate.includes('relay-dispatch.mjs'));
+  assert.ok(html.includes('p209-exam-workbench-evolution') && html.includes('round-gate.mjs'));
+});
+
 check('离线自包含：无外链脚本/样式/字体/图片，无 fetch/XHR/import，无 http(s)', () => {
   assert.ok(!/<script[^>]+src\s*=/.test(html));
   assert.ok(!/<link[^>]+href\s*=/.test(html));
@@ -652,7 +700,7 @@ if (hasEdge) {
 }
 
 if (hasEdge) {
-  check('Edge 无头自测模式（?selftest=1）v4.9：必掌握层先「还卡住」记 3 条卡点并提示→勾满 3/3 后已讲出 1 且卡点清除、今日战报显示「今日已清 1 条」与交集运算→下一条→层级筛选（数学 了解 12 / 掌握 16 / 必掌握 48 → 全部层级+必掌握 572 → 全部层级 825 → 数学 76）→搜索「万有引力定律」→了解层只勾 2/3 标「还卡住」记第 3 条卡点且列表可重讲、按科看卡点切到物理后统计与提示同步、切回全部→审校清单「看卡」自动切全部并打开→只练卡点（仅显示 1 条）→Top 卡点筛选「会辨析」→卡点连讲打开了解层自测并回显上次卡点→补勾+已讲出后卡点清零、显示 0 条且卡点连讲禁用→退出卡点训练回到 825 条→今日先清 3 条（4 条卡点按 必掌握/缺口/最近 排序取前 3，重标卡点后今日战报回 0 条）→按科看卡点数学 2 条/物理 2 条筛选正确→切「按科各 1 条」显示「今日按科先清 2 科」（数学/物理各 1）→切回全局 Top3→按序连讲打开第 1 条并显示已清 0/3→清第 1 条显示 1/4、新补位徽章＋「自动补位 1 条：火箭的质量比」提示且第 4 条自动并入队列、今日战报 1 条→启动按科连讲并验证两套会话并存→模拟刷新后按科显示「按科清单未完成：已清 0 / 2 条」与「继续按科清单（剩 2 条）」→切回全局显示「今日清单未完成：已清 1 / 4 条」与「继续今日清单（剩 3 条）」→点继续打开补位后第 1 条并回显上次卡点→依次清 3 条到 4/4、今日战报 4 条→关闭弹层点「收尾上次连讲（已清完）」显示「上次连讲完成：4 / 4 条卡点已清」并清除续接键→校验 7 天柱状条（今日高亮 4 条、roving tabindex 只在今日柱）与可折叠明细、buildTodaySummary 含今日 4 条/近 7 天 4 条/卡点已清空、buildTodaySummaryMarkdown 含标题/今日已清/近 7 天表格/今天行/收工句、复制 Markdown 按钮存在→点今日柱展开当天已清 4 条明细（含交集运算与「（今天）」、柱高亮 aria-pressed）再点收起→键盘 ← 到昨天零条提示并回焦、→ 回今天、Home 到 7 天前、End 回今天、Esc 收起回焦今日柱→导出备份快照校验 4 条 ok＋4 条今日流水（version 4.9）→清空状态后 7 天柱状条归零、粘贴备份点「导入合并」恢复 4 条 ok、进度已讲出 4、今日战报 4 条与成功提示→重标数学 2 条/物理 1 条：选数学出现「清空数学卡点」、点一下弹两步确认栏、取消保留 2 条、再确认清空数学 2 条且物理 1 条卡点/已讲出 1/今日战报 1 条保留、清空回执出现并在切到物理后清除→回全部出现「清空全部卡点」、点一下弹确认栏（文案含已讲出、自测记录与今日战报保留）、取消保留、再确认清空全部 1 条且已讲出 1/今日战报 1 条保留、回执与无卡点状态、按钮消失→v4.9 五区键盘切区（→ 今日/End 审校/Home 总览/← 环回审校并回焦）→历史 2 天清题按 1/3/7 天间隔到期为今天（回炉 1 条），点回炉打开弹层显示「集合、逻辑与数系」「同板块 14 条」「今天回炉」并切我先讲→点同板块切到全库数学 SX-B01 筛选 14 条→清板块筛选回数学 76 条→总览薄弱板块显示 WL-B02 振动与波「卡 1 / 36」，点入物理 WL-B02 显示 36 条→回总览点数学科卡回数学 76 条→Markdown 含 YAML frontmatter type/date/tags/review_due 与任务清单→卡点清零、筛选与五区复位，data-selftest=ok 且无未捕获错误', () => {
+  check('Edge 无头自测模式（?selftest=1）v5.0：必掌握层先「还卡住」记 3 条卡点并提示→勾满 3/3 后已讲出 1 且卡点清除、今日战报显示「今日已清 1 条」与交集运算→下一条→层级筛选（数学 了解 12 / 掌握 16 / 必掌握 48 → 全部层级+必掌握 572 → 全部层级 825 → 数学 76）→搜索「万有引力定律」→了解层只勾 2/3 标「还卡住」记第 3 条卡点且列表可重讲、按科看卡点切到物理后统计与提示同步、切回全部→审校清单「看卡」自动切全部并打开→只练卡点（仅显示 1 条）→Top 卡点筛选「会辨析」→卡点连讲打开了解层自测并回显上次卡点→补勾+已讲出后卡点清零、显示 0 条且卡点连讲禁用→退出卡点训练回到 825 条→今日先清 3 条（4 条卡点按 必掌握/缺口/最近 排序取前 3，重标卡点后今日战报回 0 条）→按科看卡点数学 2 条/物理 2 条筛选正确→切「按科各 1 条」显示「今日按科先清 2 科」（数学/物理各 1）→切回全局 Top3→按序连讲打开第 1 条并显示已清 0/3→清第 1 条显示 1/4、新补位徽章＋「自动补位 1 条：火箭的质量比」提示且第 4 条自动并入队列、今日战报 1 条→启动按科连讲并验证两套会话并存→模拟刷新后按科显示「按科清单未完成：已清 0 / 2 条」与「继续按科清单（剩 2 条）」→切回全局显示「今日清单未完成：已清 1 / 4 条」与「继续今日清单（剩 3 条）」→点继续打开补位后第 1 条并回显上次卡点→依次清 3 条到 4/4、今日战报 4 条→关闭弹层点「收尾上次连讲（已清完）」显示「上次连讲完成：4 / 4 条卡点已清」并清除续接键→校验 7 天柱状条（今日高亮 4 条、roving tabindex 只在今日柱）与可折叠明细、buildTodaySummary 含今日 4 条/近 7 天 4 条/卡点已清空、buildTodaySummaryMarkdown 含标题/今日已清/近 7 天表格/今天行/收工句、复制 Markdown 按钮存在→点今日柱展开当天已清 4 条明细（含交集运算与「（今天）」、柱高亮 aria-pressed）再点收起→键盘 ← 到昨天零条提示并回焦、→ 回今天、Home 到 7 天前、End 回今天、Esc 收起回焦今日柱→导出备份快照校验 4 条 ok＋4 条今日流水（version 5.0）→清空状态后 7 天柱状条归零、粘贴备份点「导入合并」恢复 4 条 ok、进度已讲出 4、今日战报 4 条与成功提示→重标数学 2 条/物理 1 条：选数学出现「清空数学卡点」、点一下弹两步确认栏、取消保留 2 条、再确认清空数学 2 条且物理 1 条卡点/已讲出 1/今日战报 1 条保留、清空回执出现并在切到物理后清除→回全部出现「清空全部卡点」、点一下弹确认栏（文案含已讲出、自测记录与今日战报保留）、取消保留、再确认清空全部 1 条且已讲出 1/今日战报 1 条保留、回执与无卡点状态、按钮消失→v4.9 五区键盘切区（→ 今日/End 审校/Home 总览/← 环回审校并回焦）→历史 2 天清题按 1/3/7 天间隔到期为今天（回炉 1 条），点回炉打开弹层显示「集合、逻辑与数系」「同板块 14 条」「今天回炉」并切我先讲→点同板块切到全库数学 SX-B01 筛选 14 条→清板块筛选回数学 76 条→总览薄弱板块显示 WL-B02 振动与波「卡 1 / 36」，点入物理 WL-B02 显示 36 条→回总览点数学科卡回数学 76 条→Markdown 含 YAML frontmatter type/date/tags/review_due 与任务清单→卡点清零、筛选与五区复位，data-selftest=ok 且无未捕获错误', () => {
     const prof = path.join(process.env.TEMP || 'C:\\Windows\\Temp', 'p209-v2-edge');
     const url = 'file:///' + J(HERE, 'index.html').replace(/\\/g, '/') + '?selftest=1';
     const r = spawnSync(edge, ['--headless=new', '--disable-gpu', '--no-first-run', `--user-data-dir=${prof}`, '--enable-logging=stderr', '--v=0', '--virtual-time-budget=9000', '--dump-dom', url], { encoding: 'utf8', timeout: 60000, maxBuffer: 64 * 1024 * 1024 });
@@ -682,8 +730,11 @@ if (hasEdge) {
     assert.ok(/id="p2-zone-overview"[^>]*data-zone-panel="overview">/.test(dom) && !/id="p2-zone-overview"[^>]*\bhidden/.test(dom), '自测结束后应回到总览并展开');
     assert.ok(/id="p2-zone-today"[^>]*\bhidden/.test(dom) && /id="p2-zone-learn"[^>]*\bhidden/.test(dom) && /id="p2-zone-all"[^>]*\bhidden/.test(dom) && /id="p2-zone-audit"[^>]*\bhidden/.test(dom), '自测结束后其余四区应收起');
     assert.ok(dom.includes('id="p2-ov-ok">0<') && dom.includes('id="p2-ov-stuck">0<') && dom.includes('id="p2-ov-today">0<') && dom.includes('id="p2-ov-due">0<'), '自测结束后总览四数应归零');
-    assert.ok(dom.includes('id="p2-ov-boards"><p class="p2-ovempty">还没有卡点'), '自测结束后薄弱板块应为空状态');
+    assert.ok(/<div id="p2-ov-boards"( class="")?><p class="p2-ovempty">还没有卡点/.test(dom), '自测结束后薄弱板块应为空状态');
     assert.ok(/id="p2-btfilter-clear"[^>]*\bhidden/.test(dom), '自测结束后板块筛选应复位');
+    assert.ok(dom.includes('data-ov-boardtop="5" aria-pressed="true"') && dom.includes('data-ov-boardtop="all" aria-pressed="false"'), '自测结束后薄弱板块范围应复默认 Top 5');
+    assert.ok(dom.includes('id="p2-ov-boardsum">Top 5 · 有卡点 0 / 36 组'), '自测结束后薄弱板块统计应复位');
+    assert.ok(!dom.includes('data-selftest-step="err:'), '自测不应出现异常步骤');
   });
 }
 

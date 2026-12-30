@@ -1,0 +1,10 @@
+import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';import { fileURLToPath } from 'node:url';
+const here=path.dirname(fileURLToPath(import.meta.url));const LAB=path.resolve(here,'../../../../../../应用/zones/lab');
+const t=fs.readFileSync(path.join(LAB,'分步演示.html'),'utf8');const p=JSON.parse(fs.readFileSync(path.join(here,'candidate-patch-steps-hash.json'),'utf8'));
+const out=[];const ok=(c,m)=>out.push((c?'✓ ':'✗ ')+m);
+ok(!t.includes('hashchange'),'当前页面无 hashchange 监听');
+ok(t.includes('experiments-data.js'),'页面加载 experiments-data.js');
+const sb={window:{}};vm.createContext(sb);vm.runInContext(fs.readFileSync(path.join(LAB,'experiments-data.js'),'utf8'),sb);
+const ids=sb.window.LAB_CATALOG.labs.map(l=>l.id);ok(ids.includes('SW-01')&&ids.includes('WL-09'),'示例 id SW-01 / WL-09 存在（共 '+ids.length+'）');
+const js=p.steps[0].text.split('<script>')[1].split('</script>')[0];let parsed=true;try{new Function(js);}catch(e){parsed=false;}ok(parsed,'插入脚本可解析');
+console.log(out.join('\n'));process.exit(out.some(x=>x.startsWith('✗'))?1:0);

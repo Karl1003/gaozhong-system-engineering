@@ -1,0 +1,14 @@
+{
+  "title": "分步演示 · 按实验 id 深链（#SW-01 / #WL-09 / #HX-LAB-6 等）",
+  "target": "学业工作台/应用/zones/lab/分步演示.html",
+  "evidence": "双开契约：分步演示无 hash 深链；页面加载 experiments-data.js 后由 JS 渲染实验按钮，文本以实验 id 开头",
+  "steps": [
+    {
+      "op": "append_before_body_end",
+      "text": "<script>(function(){function openExp(){var h=decodeURIComponent((location.hash||'').replace(/^#/,'')).replace(/^exp=/,'');if(!h)return;var bs=[].slice.call(document.querySelectorAll('button,a'));var hit=bs.filter(function(b){var t=(b.textContent||'').trim();return t===h||t.indexOf(h+' ')===0||t.indexOf(h+'·')===0||t.indexOf(h)==0&&t.length<=14;});if(hit.length)hit[0].click();}window.addEventListener('hashchange',openExp);setTimeout(openExp,500);})();</script>"
+    }
+  ],
+  "risk": "低：只按 hash 匹配按钮文本后点击；未匹配不动作",
+  "verify": "node check-steps-hash.mjs → PASS（页面无 hash 监听、加载 experiments-data、脚本可解析、id 存在）",
+  "rollback": "删除追加脚本"
+}

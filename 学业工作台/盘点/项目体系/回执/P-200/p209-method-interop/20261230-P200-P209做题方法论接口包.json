@@ -105,15 +105,15 @@
     {
       "path": "回执/P-209/隔离试跑/v6-真实闭环/questions.json",
       "role": "P-209 隔离样板 v6 题目数据（只读探针，快照）",
-      "bytes": 20197,
-      "sha256": "a72eea8c6e3bf2b815588f15125751b14085a4009ffe42ce08c15c553f80c989",
+      "bytes": 20198,
+      "sha256": "cadebae3a42b29a10fd6dcf6a0408af7bf37fcab5c8609636ed5e1d799058ed6",
       "note": "构建时快照；P-209 正在推进，实时文件可能已变，本项不作硬 pin"
     },
     {
       "path": "回执/P-209/隔离试跑/v6-真实闭环/README.md",
       "role": "P-209 隔离样板说明（接口草约，快照）",
-      "bytes": 8312,
-      "sha256": "fa54a1a032bd73f872e745f35df941eeaa4fadb77b058f8ee885c40422b20b9a",
+      "bytes": 11018,
+      "sha256": "946362ed3ac66d1abde4a74a6232d23f89beceed7aabbacc3908f2207133329d",
       "note": "构建时快照；P-209 正在推进，实时文件可能已变，本项不作硬 pin"
     },
     {

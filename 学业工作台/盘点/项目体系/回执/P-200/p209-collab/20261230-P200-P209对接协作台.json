@@ -1,8 +1,8 @@
 {
-  "schema": "shouzhong/p200/p209-collab/v0.1",
+  "schema": "shouzhong/p200/p209-collab/v0.2",
   "date": "2026-12-30",
-  "title": "2026-12-30 P-200 ↔ P-209 对接协作台（P-200 侧）",
-  "observationWindow": "2026-12-30 20:21–20:32（Asia/Shanghai）",
+  "title": "2026-12-30 P-200 ↔ P-209 对接协作台（P-200 侧 · v0.2）",
+  "observationWindow": "2026-12-30 20:21 起（v7 为 20:50 构建时快照；P-209 21:00 补落新回执并与状态对齐；构建时快照；Asia/Shanghai）",
   "boundary": {
     "p209Write": false,
     "p200WriteOnly": "回执/P-200/p209-collab/",
@@ -11,22 +11,22 @@
   },
   "p209Snapshot": {
     "state": {
-      "updatedAt": "2026-12-30T20:08:51+08:00",
-      "updatedBy": "应试专项（P-209 独立按需专项 · 首棒）",
+      "updatedAt": "2026-12-30T21:00:21+08:00",
+      "updatedBy": "应试专项（P-209 独立按需专项 · 数学19题全量方法卡、19题整卷样板与构建确定性修复）",
       "status": "进行中",
-      "lastReceipt": "回执/P-209/20261230-应试专项首棒-质量真相与数学真实闭环.md",
-      "nextAction": "下一棒：把数学 19 题整卷接入隔离样板，并出可合入 v2-split 的最小补丁包（4 个独立模块 + 总览/今日区 1 张今日应试卡，不新增一级导航），复跑 build/verify 与正式基线守卫；再按 化学→生物→英语→语文→物理（先补答案）顺序复制；正式合入前不覆盖 v2-split。",
+      "lastReceipt": "回执/P-209/20261230-应试专项冲刺-数学19题全量方法卡与确定性修复.md",
+      "nextAction": "下一棒：①按总装 20:28 ④ 出可合入 v2-split 的最小补丁包（4 独立模块 + 总览/今日 1 张「今日应试」卡，不新增一级导航），只写补丁包与合入说明，未验收不覆盖 v2-split、不改应用/content；②方法卡扩科：先化学 19 题（答案已齐）再生物/英语/语文，物理先核 14 题答案（缺第7题）并与 P-401 对账；已有题可用化后再上网找题；③v8 19题整卷可补 P-200 适配器投影（当前 v6 已 12/12）；④GitHub 可达后补推本地提交并回读 origin/main。",
       "source": {
         "path": "状态/P-209.json",
-        "bytes": 22031,
-        "sha256": "40c74a3cbae9ae694a86206dc0e8df10bf1364d03fcaca3b01fd6d14a75d1611"
+        "bytes": 26323,
+        "sha256": "e3f166394c71eb25d228e9f7d79a64eaf516e2b19590831b6cc5d17f1b1db10e"
       }
     },
     "dispatch": {
       "source": {
         "path": "调度/P-209.md",
-        "bytes": 8662,
-        "sha256": "2f3717666c60e6392e7d9fe4cf353809af85564f00bb4e2d1744180586f50b6b"
+        "bytes": 9921,
+        "sha256": "fc0d286a5286ac7a0fcacbe0a449bac80258b8270088a3473d9b041a5ebcb222"
       },
       "interfaceRuling": {
         "hasInterfaceRuling": true,
@@ -44,6 +44,152 @@
       "status": "in_progress",
       "directionSummary": "先把已有试卷题目转化好，之后再上网找题；重点转向做题方法论：先看什么判据、用什么工具或方法、怎么想怎么答（思维方法也属于做题工具）。",
       "notFormalReceipt": true
+    },
+    "latestReceipt": {
+      "fallbackReadPath": "回执/P-209/20261230-应试专项冲刺-已有题目转化与方法论样板.md",
+      "oldReceipt": {
+        "path": "回执/P-209/20261230-应试专项冲刺-已有题目转化与方法论样板.md",
+        "bytes": 18004,
+        "sha256": "7962e4f78a7d6bd858a8849d8c8ca8b9f94faabe8f27a505d802dce850bed59e"
+      },
+      "stateDeclaredPath": "回执/P-209/20261230-应试专项冲刺-数学19题全量方法卡与确定性修复.md",
+      "stateDeclaredExists": true,
+      "stateDeclaredReceipt": {
+        "path": "回执/P-209/20261230-应试专项冲刺-数学19题全量方法卡与确定性修复.md",
+        "bytes": 7483,
+        "sha256": "4391bf1539e8396630b7927c3a7f2b5af27122dc8cef0f2b1eb9a01acb876ea7",
+        "mtimeObservedCst": "2026-12-30 21:00:15",
+        "title": "P-209 应试专项冲刺回执 · 数学 19 题全量方法卡、19 题整卷样板与构建确定性修复",
+        "v7Cards19": true,
+        "v8FullPaperPass": true,
+        "v8Details": {
+          "questions": true,
+          "fullScore150": true,
+          "objective73": true,
+          "subjective77": true
+        },
+        "determinismFix": true,
+        "draftOnly": true,
+        "indicatesNoFormalMerge": true,
+        "minimalPatchPending": true
+      },
+      "stateDeclaredUpdatedAt": "2026-12-30T21:00:21+08:00",
+      "oldReceiptUpdatedAtObservation": "2026-12-30 20:51:43 文件 mtime（构建时观察）",
+      "title": "P-209 冲刺回执 · 已有试卷题目统一转化 + 做题方法论总纲 v0.1 + v7 方法教练样板",
+      "firstRoundNineCardV7Pass": true,
+      "hasSecondRound19CardAddendum": true,
+      "indicatesNoFormalMerge": true,
+      "commitMentioned": "64fe5a3b",
+      "note": "状态文件 2026-12-30 21:00:15 前后已对齐（缺失回执已补齐）：lastReceipt 指向的「回执/P-209/20261230-应试专项冲刺-数学19题全量方法卡与确定性修复.md」已于 2026-12-30 21:00:15 补落（7483 B），state updatedAt=2026-12-30T21:00:21+08:00；回执自报 v8 19题整卷 P209_V8_FULLPAPER_PASS 34 断言、v7 19/19 卡 schema v0.2 全 draft、构建确定性修复；P-200 只读记录，不作 P-209 验收。"
+    },
+    "adapterWorkObservation": {
+      "observedAt": "2026-12-30 20:53（构建时；Asia/Shanghai）",
+      "path": "回执/P-209/隔离试跑/v6-真实闭环/p200-adapter-check.mjs",
+      "exists": true,
+      "source": {
+        "path": "回执/P-209/隔离试跑/v6-真实闭环/p200-adapter-check.mjs",
+        "bytes": 7582,
+        "sha256": "d6c816a1afd1eefcb2945835765a3dbfa1d0ae88ada22468232c8159db1fd9c8"
+      },
+      "importsP200Adapter": true,
+      "usesValidateP203Event": true,
+      "usesAdaptAttemptToP203": true,
+      "mentionsFixtureRelations": true,
+      "mentionsEQuestionRelationRejected": true,
+      "resultReceipt": "回执/P-209/20261230-P209-P200对接回传-Q1-Q4与适配器自检.md",
+      "note": "P-209 在隔离 v6 目录写 p200-adapter-check.mjs 并直接 import P-200 参考适配器；20:55:08 已在回传文件 Q1 段给出实跑结果 12/12 PASS、evidence 落盘。P-200 只读记录，不是 P-200 验收。"
+    },
+    "p209ReplyToP200": {
+      "exists": true,
+      "source": {
+        "path": "回执/P-209/20261230-P209-P200对接回传-Q1-Q4与适配器自检.md",
+        "bytes": 12906,
+        "sha256": "c513fd9b977f05e9f3078cff57f3c276c37b8a5a4e2a619bd6d006675244ea03"
+      },
+      "path": "回执/P-209/20261230-P209-P200对接回传-Q1-Q4与适配器自检.md",
+      "title": "P-209 → P-200 对接回传：Q1—Q4 与适配器自检（2026-12-30）",
+      "observedAt": "2026-12-30 20:55:08（文件 mtime，构建时观察）",
+      "boundaryRespected": true,
+      "q1": {
+        "status": "closed",
+        "command": "node p200-adapter-check.mjs",
+        "exitCode": 0,
+        "verdict": "P209_V6_P200_ADAPTER_PASS",
+        "passed": 12,
+        "total": 12,
+        "adapterSelftest": "PASS 28/28",
+        "fixtureQuestionIds": [
+          "GK2026-SX-03",
+          "GK2026-SX-04",
+          "GK2026-SX-05"
+        ],
+        "rejectedCount": 5,
+        "rejectedCode": "E_QUESTION_RELATION",
+        "rejectedQuestionIds": [
+          "GK2026-SX-01",
+          "GK2026-SX-02",
+          "GK2026-SX-06",
+          "GK2026-SX-09",
+          "GK2026-SX-12"
+        ],
+        "evidencePath": "回执/P-209/隔离试跑/v6-真实闭环/evidence/p200-adapter-check.json",
+        "evidence": {
+          "verdict": "P209_V6_P200_ADAPTER_PASS",
+          "passed": 12,
+          "total": 12,
+          "adaptedCount": 3,
+          "rejectedCount": 5
+        },
+        "noFormalStorage": true,
+        "fixtureBoundary": true
+      },
+      "q2": {
+        "status": "answered",
+        "planGiven": true,
+        "statusVocabulary": [
+          "pending-deep-card",
+          "needs-answer-verification",
+          "method-card-drafted",
+          "method-card-reviewed",
+          "method-card-repair"
+        ],
+        "currentCounts": {
+          "pending-deep-card": 140,
+          "needs-answer-verification": 14,
+          "method-card-drafted": 19,
+          "method-card-reviewed": 0,
+          "method-card-repair": 0
+        },
+        "draftedIsNotVerified": true,
+        "methodNameRule": "有方法卡时 methodName = 方法卡正确工具的 tool.name；无卡时保持空并标 pending-deep-card / needs-answer-verification；禁止用 283 导引方法名或 P-206 819 卡名种子子串自动填充",
+        "needsP401FormalRelations": true
+      },
+      "q3": {
+        "status": "answered",
+        "fullCsvNeeded": false,
+        "optionalCandidateCsvCount": 20,
+        "noAutomaticMerge": true
+      },
+      "q4": {
+        "status": "closed",
+        "schema": "p209/method-card/v0.2",
+        "formalDraftConfirmed": true,
+        "adoptedFields": [
+          "reviewStatus",
+          "sourceRefs"
+        ],
+        "reviewStatusEnum": [
+          "draft",
+          "verified",
+          "needs-repair"
+        ],
+        "draftedCount": 19,
+        "verifiedCount": 0,
+        "shortMaxLength": 8,
+        "buildChecks": 11,
+        "v7IndexSha256": "f37d098650a92d286308b9998036455c8a9871463d65d14bbc5f663b2d53da22",
+        "runtimeVerdict": "P209_V7_METHOD_RUNTIME_PASS 18/18"
+      }
     },
     "questionConversion": {
       "sourceFiles": [
@@ -151,36 +297,37 @@
         "pending-deep-card": 168
       }
     },
-    "v7Methodology": {
-      "snapshotNote": "快照；P-209 正在推进，实时文件可能已变，不作硬 pin",
-      "sourceFiles": [
-        {
-          "path": "回执/P-209/隔离试跑/v7-做题方法论/data/method-cards-math.json",
-          "bytes": 14965,
-          "sha256": "c3e67595d26c4bf6ea7757ffa6e55cb1a842a8c5e4b1a9348247bda42271e9c4"
-        },
-        {
-          "path": "回执/P-209/隔离试跑/v7-做题方法论/build-report.json",
-          "bytes": 782,
-          "sha256": "3e24cd93e6fc4335b761d0fe59bd835f98cc0fa24b3cfd9f3cb9cdb09192a471"
-        }
+    "methodologyMaster": {
+      "source": {
+        "path": "回执/P-209/20261230-做题方法论总纲-v0.1.md",
+        "bytes": 21779,
+        "sha256": "918815e4940ba93ed7b1c666a32c8700a0304023e57b5bac530976b027bca804"
+      },
+      "title": "P-209 做题方法论总纲 v0.1（2026-12-30）",
+      "version": "v0.1",
+      "status": "试跑",
+      "schemaMentioned": "p209/method-card/v0.2",
+      "adoptsReviewStatusAndSourceRefs": true,
+      "gates": [
+        "判据",
+        "工具",
+        "思考",
+        "作答"
       ],
-      "schema": "p209/method-card/v0.1",
-      "title": "2026 湖北高考数学 A 级 · 9 题方法卡（试跑）",
-      "cardCount": 9,
-      "questionIds": [
-        "GK2026-SX-01",
-        "GK2026-SX-02",
-        "GK2026-SX-03",
-        "GK2026-SX-04",
-        "GK2026-SX-05",
-        "GK2026-SX-06",
-        "GK2026-SX-09",
-        "GK2026-SX-12",
-        "GK2026-SX-17"
+      "sections": [
+        "0. 一句话",
+        "1. 为什么做题方法论是 P-209 的主问题",
+        "2. 四关详细规则",
+        "3. 六科判据 / 工具 / 答法总表（v0.1）",
+        "4. 信号 → 工具决策树",
+        "5. 方法卡数据规范（v0.1）",
+        "6. 怎么验证「方法论真的有效」",
+        "7. 六科扩展顺序（下一批）",
+        "8. 证据与产物",
+        "9. 开源借鉴卡",
+        "10. 状态块"
       ],
-      "totalToolChoices": 36,
-      "cardFields": [
+      "methodCardFields": [
         "id",
         "questionId",
         "short",
@@ -191,8 +338,129 @@
         "answer",
         "pitfalls"
       ],
+      "constraints": {
+        "firstLookMinItems": 3,
+        "toolChoicesCount": 4,
+        "toolChoicesCorrectCount": 1,
+        "thinkingMinSteps": 3,
+        "pitfallsMinItems": 2,
+        "answerParts": [
+          "form",
+          "check"
+        ]
+      },
+      "coverage": {
+        "deepCards": 19,
+        "examQuestions": 168,
+        "deepCardGap": 149,
+        "initialDeclaredDeepCards": 9,
+        "liveV7DeepCards": 19,
+        "liveV7DeepCardGap": 149,
+        "subjectsWithDeepCards": [
+          "数学"
+        ],
+        "noGuideMethodSubjects": [
+          "语文",
+          "生物"
+        ],
+        "note": "总纲 v0.1 文本 20:55 更新为「已扩至 19/19 数学方法卡并升 schema v0.2」；其余 149 道真题只有题面/答案入账、没有深卡；六科扩展顺序为数学收尾→物理→化学/生物→语文/英语→找题前置。构建时 v7 数据快照 19 张（全数学；2026 湖北高考数学 A 级 · 19 题方法卡（试跑 v0.4）），以 v7Methodology 快照为准。"
+      },
+      "schemaAdditionsRecommendedByP200": [
+        {
+          "field": "reviewStatus",
+          "suggestion": "待核 | 已核（与 P-206 的 reviewStatus 词表对齐）",
+          "why": "v0.1 schema 目前无审核状态字段；P-206 素材与候选映射全部为待核，方法卡若无来源状态会被误读成已核。"
+        },
+        {
+          "field": "sourceRefs",
+          "suggestion": "数组，每项含 type（p206-card / exam-chain / p209-guide-method / p209-question / human-authored）、id、sourceAnchor、reviewStatus",
+          "why": "保证 firstLook/thinking/pitfalls 等字段能回溯到具体 P-206 卡或人工撰写，防止候选素材被当作已确认题级映射。"
+        }
+      ],
+      "p200SuggestedFieldsAdoptedByP209": true,
+      "p200SuggestedFieldsAdoptionNote": "P-200 于 20:37 建议 reviewStatus/sourceRefs；P-209 20:55 回传 Q4 确认采纳并写入 schema p209/method-card/v0.2（19 张 draft；sourceRefs 38 条）。只记时间先后，不宣称因果，不替代 P-209 契约。"
+    },
+    "conversionLedger": {
+      "source": {
+        "path": "回执/P-209/20261230-已有试卷题目转化总账.md",
+        "bytes": 7919,
+        "sha256": "41eb91a8c083f3062e9b80ef98906314e950b5be8f63a7dd8b5bd328e0f5b448"
+      },
+      "title": "P-209 已有试卷题目转化总账（2026-12-30）",
+      "observedAt": "2026-12-30 20:36（Asia/Shanghai）",
+      "keyFacts": {
+        "unifiedQuestions": 2738,
+        "examPaper": 168,
+        "contentCanAutoGrade": 130,
+        "contentCanPractice": 1051,
+        "cLevelUsable": 0,
+        "cLevelProvisionalCandidates": 26,
+        "methodToolNames": 283,
+        "noGuideMethodSubjects": [
+          "语文",
+          "生物"
+        ],
+        "cLevelRepairNote": "C 级 666 条需原 PDF 重 OCR/重切才可用；仓库当前没有 C 级原 PDF，B 级 34 卷结构化文件未找到。"
+      }
+    },
+    "v7Methodology": {
+      "snapshotNote": "快照；P-209 正在推进，实时文件可能已变，不作硬 pin",
+      "sourceFiles": [
+        {
+          "path": "回执/P-209/隔离试跑/v7-做题方法论/data/method-cards-math.json",
+          "bytes": 49771,
+          "sha256": "bf676391c8336547348a32fa8968e7ff170fd98048fc017fd476b1ef40c6885c"
+        },
+        {
+          "path": "回执/P-209/隔离试跑/v7-做题方法论/build-report.json",
+          "bytes": 852,
+          "sha256": "c428db9b04b22c044d98d87bb9da990598e6666baeee9533e6a3f175485df613"
+        },
+        {
+          "path": "回执/P-209/隔离试跑/v7-做题方法论/evidence/runtime-evidence.json",
+          "bytes": 11081,
+          "sha256": "a8b53c4f0e9265644da3bdf77ddd3c13f36596125129c56c4ebb37cc5e5dca93"
+        }
+      ],
+      "schema": "p209/method-card/v0.2",
+      "title": "2026 湖北高考数学 A 级 · 19 题方法卡（试跑 v0.4）",
+      "cardCount": 19,
+      "questionIds": [
+        "GK2026-SX-01",
+        "GK2026-SX-02",
+        "GK2026-SX-03",
+        "GK2026-SX-04",
+        "GK2026-SX-05",
+        "GK2026-SX-06",
+        "GK2026-SX-09",
+        "GK2026-SX-12",
+        "GK2026-SX-17",
+        "GK2026-SX-07",
+        "GK2026-SX-08",
+        "GK2026-SX-10",
+        "GK2026-SX-11",
+        "GK2026-SX-13",
+        "GK2026-SX-14",
+        "GK2026-SX-16",
+        "GK2026-SX-15",
+        "GK2026-SX-18",
+        "GK2026-SX-19"
+      ],
+      "totalToolChoices": 76,
+      "cardFields": [
+        "id",
+        "questionId",
+        "short",
+        "firstLook",
+        "tool",
+        "toolChoices",
+        "thinking",
+        "answer",
+        "pitfalls",
+        "reviewStatus",
+        "sourceRefs"
+      ],
       "buildChecks": {
-        "questionCount": true,
         "cardCount": true,
         "uniqueQuestionIds": true,
         "allQuestionsExist": true,
@@ -200,17 +468,61 @@
         "eachHasFirstLook": true,
         "eachHasThinking": true,
         "eachHasAnswer": true,
-        "eachHasPitfalls": true
+        "eachHasPitfalls": true,
+        "eachShortAtMost8": true,
+        "eachHasReviewStatus": true,
+        "eachHasSourceRefs": true
+      },
+      "buildReportSummary": {
+        "ok": true,
+        "questions": 19,
+        "cards": 19,
+        "toolChoices": 76,
+        "allChecksTrue": true
+      },
+      "runtimeEvidence": {
+        "verdict": "P209_V7_METHOD_RUNTIME_PASS",
+        "totalAssertions": 18,
+        "passed": 18,
+        "failed": 0,
+        "finishedAt": "2026-12-30T12:54:19.722Z",
+        "allPass": true
+      },
+      "p200ShapeCheck": {
+        "note": "P-200 按总纲 v0.1 §5 + v7 schema v0.2 字段做的只读形状检查；不是 P-209 验收，不改 P-209 文件",
+        "schema": "p209/method-card/v0.2",
+        "fields": [
+          "id",
+          "questionId",
+          "short",
+          "firstLook",
+          "tool",
+          "toolChoices",
+          "thinking",
+          "answer",
+          "pitfalls",
+          "reviewStatus",
+          "sourceRefs"
+        ],
+        "reviewStatusCounts": {
+          "draft": 19
+        },
+        "sourceRefsTotal": 38,
+        "totalCards": 19,
+        "fullyConformingCards": 19,
+        "cardsWithWarnings": 0,
+        "cardsWithHardErrors": 0,
+        "warningSummary": []
       },
       "fieldMapping": [
         {
           "v7Field": "firstLook[]（先看什么判据/条件/出口）",
-          "p200Available": "P-206 angles（考察角度）+ pitfalls（易错）；exam-chain preconditions + X-INTENT.traps",
+          "p200Available": "P-206 angles（考察角度）+ pitfalls（易错）；exam-chain preconditions + X-INTENT.traps；本包四关对照表给出候选素材边界",
           "gap": "P-206 为知识卡级、全待核；v7 逐题的“出口/选项特征”是 P-209 自有，不可由 P-206 直接生成"
         },
         {
           "v7Field": "tool{name,family} + toolChoices[]（选什么工具/干扰项反馈）",
-          "p200Available": "P-206 steps/template；exam-chain skillType/ K-PATH.skills[]；P-209 方法工具库 283 方法名",
+          "p200Available": "P-206 steps/template；exam-chain skillType/ K-PATH.skills[]；P-209 方法工具库 283 方法名；P-200 六科卡名候选种子 819 条（待核）",
           "gap": "P-206 无“四个工具择一 + 每个干扰项反馈”；P-209 283 方法名与 P-206 仅 2 同名/18 子串候选；需 P-209 逐题写"
         },
         {
@@ -220,7 +532,7 @@
         },
         {
           "v7Field": "answer{form,check}（怎么答/怎么验）",
-          "p200Available": "P-209 自身 answer/solution；P-206 motherQuestions/examples 仅作参考",
+          "p200Available": "P-209 自身 answer/solution；P-206 motherQuestions/examples 仅作参考；本包按 kind 对齐作答形态候选",
           "gap": "P-206 无逐题作答形式/检验式；主观题评分细则仍缺"
         },
         {
@@ -230,8 +542,8 @@
         },
         {
           "v7Field": "questionId（题级挂载）",
-          "p200Available": "P-206 cardId/boardId（知识卡级）；exam-chain X-INTENT.questionId 仅 1 个示例",
-          "gap": "P-206→真题题级映射 0 确认；P-401 题关系未给；v7 9 卡按 questionId 自建，方向正确但不可外推覆盖 163 题"
+          "p200Available": "P-206 cardId/boardId（知识卡级）；exam-chain X-INTENT.questionId 仅 1 个示例；本包 168 题 knowledge 子串候选 42 题/69 链接/0 确认",
+          "gap": "P-206→真题题级映射 0 确认；P-401 题关系未给；v7 构建时快照 19 张卡按 questionId 自建，方向正确，但不可外推为覆盖其余 149 题"
         }
       ]
     },
@@ -540,122 +852,237 @@
       "examItems": 168,
       "examNoKnowledge": 0,
       "itemsWithAnyNameSubstringCandidate": 42,
+      "candidateLinks": 69,
+      "lowPrecisionRiskLinks": 53,
+      "higherPrecisionLinks": 16,
       "acceptedMappings": 0,
-      "samples": [
-        {
-          "id": "GK2025-SW-20",
-          "subjectCode": "SW",
-          "knowledge": "mRNA 疫苗与体液免疫",
-          "candidates": [
-            {
-              "cardId": "SW-GN-130",
-              "name": "体液"
-            },
-            {
-              "cardId": "SW-GN-131",
-              "name": "体液免疫"
-            }
-          ],
-          "accepted": false
+      "note": "用 168 道 exam-paper 题的 knowledge 字段与同科 P-206 知识卡名做子串探针；只作候选提示，不是题级方法挂载。详细逐题候选见 p209-method-supply。"
+    }
+  },
+  "p200MethodSupplySnapshot": {
+    "source": {
+      "path": "回执/P-200/p209-method-supply/20261230-P200-P209方法卡素材供给包.json",
+      "bytes": 340282,
+      "sha256": "d0ff2ce6ea4140989970b0726fab7e0edf3b20c6b4f37da252866f97394a097e"
+    },
+    "md": "回执/P-200/p209-method-supply/20261230-P200-P209方法卡素材供给包.md",
+    "lookup": "回执/P-200/p209-method-supply/lookup-p200-p209-method-supply.mjs",
+    "check": "回执/P-200/p209-method-supply/check-p200-p209-method-supply.mjs",
+    "result": "checker PASS 60/60（v7 schema v0.2：19/19 完全符合、0 告警、0 硬错误；reviewStatus=draft 19、sourceRefs 38）",
+    "summary": {
+      "examQuestions": 168,
+      "examBySubject": {
+        "SX": 19,
+        "WL": 14,
+        "HX": 19,
+        "SW": 26,
+        "YW": 23,
+        "YY": 67
+      },
+      "examWithCandidate": 42,
+      "examWithoutCandidate": 126,
+      "candidateLinks": 69,
+      "multiCandidateQuestions": 17,
+      "distinctCandidateCards": 52,
+      "lowPrecisionRiskLinks": 53,
+      "higherPrecisionLinks": 16,
+      "acceptedMappings": 0,
+      "p206CardsTotal": 825,
+      "p206ReviewStatus": {
+        "待核": 825
+      },
+      "p206CardNameSeeds": 819,
+      "p206CardNameSeedsBySubject": {
+        "SX": 76,
+        "WL": 363,
+        "HX": 15,
+        "SW": 251,
+        "YW": 46,
+        "YY": 68
+      },
+      "p209DeepCardsTotal": 19,
+      "deepCardsBySubject": {
+        "SX": 19,
+        "WL": 0,
+        "HX": 0,
+        "SW": 0,
+        "YW": 0,
+        "YY": 0
+      },
+      "v7ShapeFullyConforming": 19,
+      "v7ShapeWarnings": 0,
+      "v7ShapeHardErrors": 0,
+      "methodLibraryTotal": 283,
+      "methodLibraryBySubject": {
+        "HX": 72,
+        "SX": 72,
+        "WL": 72,
+        "YY": 67
+      }
+    },
+    "subjectBoard": [
+      {
+        "subjectCode": "SX",
+        "subject": "数学",
+        "examQuestions": 19,
+        "kinds": {
+          "choice": 8,
+          "multi": 3,
+          "fill": 3,
+          "subjective": 5
         },
-        {
-          "id": "GK2025-SW-21",
-          "subjectCode": "SW",
-          "knowledge": "群落物种组成、种群增长与生态系统稳定性",
-          "candidates": [
-            {
-              "cardId": "SW-GN-112",
-              "name": "种群"
-            },
-            {
-              "cardId": "SW-GN-208",
-              "name": "生态系统"
-            }
-          ],
-          "accepted": false
+        "p206Cards": 76,
+        "p206UniqueNames": 76,
+        "guideMethodNames": 72,
+        "deepCards": 19,
+        "deepCardGap": 0,
+        "candidateHitQuestions": 8,
+        "candidateLinkCount": 9,
+        "distinctCandidateCards": 3,
+        "lowPrecisionRiskLinks": 9,
+        "noCandidateQuestions": 11,
+        "candidateCoverage": "8/19",
+        "note": "P-206 76 卡、knowledge 命中 8/19 题；v7 快照 19 张深卡，余 0 题待补；工具四选一与干扰反馈 P-206 不供。"
+      },
+      {
+        "subjectCode": "WL",
+        "subject": "物理",
+        "examQuestions": 14,
+        "kinds": {
+          "choice": 7,
+          "multi": 2,
+          "subjective": 5
         },
-        {
-          "id": "GK2025-SW-22",
-          "subjectCode": "SW",
-          "knowledge": "基因表达调控与植物激素调节",
-          "candidates": [
-            {
-              "cardId": "SW-GN-155",
-              "name": "植物激素"
-            }
-          ],
-          "accepted": false
+        "p206Cards": 363,
+        "p206UniqueNames": 363,
+        "guideMethodNames": 72,
+        "deepCards": 0,
+        "deepCardGap": 14,
+        "candidateHitQuestions": 13,
+        "candidateLinkCount": 31,
+        "distinctCandidateCards": 27,
+        "lowPrecisionRiskLinks": 26,
+        "noCandidateQuestions": 1,
+        "candidateCoverage": "13/14",
+        "note": "P-206 363 卡（六科最多）、命中 13/14 题（31 条候选）；但 14 题答案 pending-verification 且无深卡，须先核答案再写卡。"
+      },
+      {
+        "subjectCode": "HX",
+        "subject": "化学",
+        "examQuestions": 19,
+        "kinds": {
+          "choice": 15,
+          "fill": 4
         },
-        {
-          "id": "GK2026-HX-03",
-          "subjectCode": "HX",
-          "knowledge": "化学用语（核素符号、加聚方程式、电子式、离子方程式）",
-          "candidates": [
-            {
-              "cardId": "HX-GN-005",
-              "name": "离子方程式"
-            }
-          ],
-          "accepted": false
+        "p206Cards": 15,
+        "p206UniqueNames": 15,
+        "guideMethodNames": 72,
+        "deepCards": 0,
+        "deepCardGap": 19,
+        "candidateHitQuestions": 2,
+        "candidateLinkCount": 2,
+        "distinctCandidateCards": 2,
+        "lowPrecisionRiskLinks": 0,
+        "noCandidateQuestions": 17,
+        "candidateCoverage": "2/19",
+        "note": "P-206 仅 15 卡、命中 2/19 题（2 条候选）；导引方法名 72，但 P-206 考法内容供给缺口大。"
+      },
+      {
+        "subjectCode": "SW",
+        "subject": "生物",
+        "examQuestions": 26,
+        "kinds": {
+          "fill": 8,
+          "choice": 18
         },
-        {
-          "id": "GK2026-HX-07",
-          "subjectCode": "HX",
-          "knowledge": "超分子与分子间作用力",
-          "candidates": [
-            {
-              "cardId": "HX-GN-013",
-              "name": "分子间作用力"
-            }
-          ],
-          "accepted": false
+        "p206Cards": 251,
+        "p206UniqueNames": 251,
+        "guideMethodNames": 0,
+        "deepCards": 0,
+        "deepCardGap": 26,
+        "candidateHitQuestions": 19,
+        "candidateLinkCount": 27,
+        "distinctCandidateCards": 20,
+        "lowPrecisionRiskLinks": 18,
+        "noCandidateQuestions": 7,
+        "candidateCoverage": "19/26",
+        "note": "P-206 251 卡、命中 19/26 题（27 条候选）；无导引方法名，可把 P-206 卡名当候选种子（全部待核）。"
+      },
+      {
+        "subjectCode": "YW",
+        "subject": "语文",
+        "examQuestions": 23,
+        "kinds": {
+          "fill": 2,
+          "choice": 9,
+          "subjective": 12
         },
-        {
-          "id": "GK2026-SW-01",
-          "subjectCode": "SW",
-          "knowledge": "生态工程与绿色低碳生产（十五五规划要求）",
-          "candidates": [
-            {
-              "cardId": "SW-GN-193",
-              "name": "生态工程"
-            }
-          ],
-          "accepted": false
+        "p206Cards": 46,
+        "p206UniqueNames": 46,
+        "guideMethodNames": 0,
+        "deepCards": 0,
+        "deepCardGap": 23,
+        "candidateHitQuestions": 0,
+        "candidateLinkCount": 0,
+        "distinctCandidateCards": 0,
+        "lowPrecisionRiskLinks": 0,
+        "noCandidateQuestions": 23,
+        "candidateCoverage": "0/23",
+        "note": "P-206 46 卡、knowledge 子串命中 0/23 题（卡名偏方法/文体，knowledge 是内容主题）；无导引方法名，46 卡名可当候选种子（待核）。"
+      },
+      {
+        "subjectCode": "YY",
+        "subject": "英语",
+        "examQuestions": 67,
+        "kinds": {
+          "choice": 50,
+          "subjective": 7,
+          "fill": 10
         },
-        {
-          "id": "GK2026-SW-02",
-          "subjectCode": "SW",
-          "knowledge": "细胞间信息交流（信号分子与膜受体）",
-          "candidates": [
-            {
-              "cardId": "SW-GN-027",
-              "name": "细胞"
-            }
-          ],
-          "accepted": false
-        },
-        {
-          "id": "GK2026-SW-03",
-          "subjectCode": "SW",
-          "knowledge": "类器官（干细胞分化与培养条件）",
-          "candidates": [
-            {
-              "cardId": "SW-GN-027",
-              "name": "细胞"
-            },
-            {
-              "cardId": "SW-GN-038",
-              "name": "器官"
-            },
-            {
-              "cardId": "SW-GN-048",
-              "name": "细胞分化"
-            }
-          ],
-          "accepted": false
-        }
+        "p206Cards": 68,
+        "p206UniqueNames": 68,
+        "guideMethodNames": 67,
+        "deepCards": 0,
+        "deepCardGap": 67,
+        "candidateHitQuestions": 0,
+        "candidateLinkCount": 0,
+        "distinctCandidateCards": 0,
+        "lowPrecisionRiskLinks": 0,
+        "noCandidateQuestions": 67,
+        "candidateCoverage": "0/67",
+        "note": "P-206 68 卡、knowledge 子串命中 0/67 题（卡名偏方法，knowledge 是语篇主题）；导引方法名 67；需按总纲五类模板卡铺开。"
+      }
+    ],
+    "v7ShapeCheck": {
+      "source": {
+        "path": "回执/P-209/隔离试跑/v7-做题方法论/data/method-cards-math.json",
+        "bytes": 49771,
+        "sha256": "bf676391c8336547348a32fa8968e7ff170fd98048fc017fd476b1ef40c6885c"
+      },
+      "title": "2026 湖北高考数学 A 级 · 19 题方法卡（试跑 v0.4）",
+      "schema": "p209/method-card/v0.2",
+      "fields": [
+        "id",
+        "questionId",
+        "short",
+        "firstLook",
+        "tool",
+        "toolChoices",
+        "thinking",
+        "answer",
+        "pitfalls",
+        "reviewStatus",
+        "sourceRefs"
       ],
-      "note": "用 168 道 exam-paper 题的 knowledge 字段与同科 P-206 知识卡名做子串探针；只作候选提示，不是题级方法挂载。"
+      "reviewStatusCounts": {
+        "draft": 19
+      },
+      "sourceRefsTotal": 38,
+      "totalCards": 19,
+      "fullyConformingCards": 19,
+      "cardsWithWarnings": 0,
+      "cardsWithHardErrors": 0,
+      "warningSummary": []
     }
   },
   "p200Ready": [
@@ -665,7 +1092,7 @@
       "md": "回执/P-200/p209-interface-response/20261230-P200-P209接口需求应答单.md",
       "json": "回执/P-200/p209-interface-response/20261230-P200-P209接口需求应答单.json",
       "check": "回执/P-200/p209-interface-response/check-p200-p209-interface-response.mjs",
-      "result": "checker PASS 85/85",
+      "result": "checker 81/85（P-209 README/源 pin 与历史 lastReceipt 快照失配，非新回归）",
       "purpose": "逐字段应答 P-209→P-203 事件与 P-209→P-204 回炉草约（A-01—A-07、B-01—B-06）"
     },
     {
@@ -675,7 +1102,7 @@
       "adapter": "回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs",
       "selftest": "回执/P-200/p209-interface-adapter/selftest-p209-adapter.mjs",
       "check": "回执/P-200/p209-interface-adapter/check-p200-p209-adapter.mjs",
-      "result": "selftest PASS 28/28；checker PASS 41/41",
+      "result": "selftest PASS 28/28；checker 39/41（应答单源 pin 与历史 lastReceipt 快照失配，非新回归）",
       "purpose": "adaptAttemptToP203 / validateP203Event / groupWrongQuestionsByUnit / toP204RelearnTask / toP201TodayPlanItem / projectP209ReviewTask"
     },
     {
@@ -687,68 +1114,116 @@
       "check": "回执/P-200/p209-method-interop/check-p200-p209-method-interop.mjs",
       "result": "checker PASS 34/34",
       "purpose": "P-206 825 方法卡（angles/steps/template/pitfalls/motherQuestions/examples，全待核）+ exam-chain 示例 schema（2 技能/1 路径/1 意图）+ 9 题探针 0 确认映射"
+    },
+    {
+      "id": "R4",
+      "name": "方法卡素材候选供给包（新增）",
+      "md": "回执/P-200/p209-method-supply/20261230-P200-P209方法卡素材供给包.md",
+      "json": "回执/P-200/p209-method-supply/20261230-P200-P209方法卡素材供给包.json",
+      "lookup": "回执/P-200/p209-method-supply/lookup-p200-p209-method-supply.mjs",
+      "check": "回执/P-200/p209-method-supply/check-p200-p209-method-supply.mjs",
+      "result": "checker PASS 60/60（v7 schema v0.2：19/19 完全符合、0 告警、0 硬错误；reviewStatus=draft 19、sourceRefs 38）",
+      "purpose": "168 道 exam-paper 逐题 P-206 候选素材（42 题有候选、69 链接/52 卡/0 确认；低精度 53、较长名 16）+ 六科供给板 + 819 卡名种子 + 四关对照 + 建议 reviewStatus/sourceRefs 溯源字段"
     }
   ],
   "p209NextActions": [
     {
       "id": "N1",
       "priority": 1,
-      "action": "先修构建确定性并复验（总装 20:28 插记第一件）",
-      "detail": "隔离试跑 v6 的 build.mjs 不把 new Date() 写进嵌入数据；连续 build 两次核对 index.html/questions.json 哈希一致，重跑 verify.mjs 后更新回执哈希。P-200 不写 P-209 文件。"
+      "action": "数学 19 题深卡已落成 schema `p209/method-card/v0.2`（19/19，76 工具选项，11 项 build checks 全 true、运行态 18/18 PASS）；P-209 20:55 回传 Q4 确认 19 张均 reviewStatus=draft、verified=0，Q2 给出题级挂载计划；下一步由 P-209 复核/推进物理先核 14 题答案→化学→生物→英语→语文",
+      "detail": "P-200 R4 按总纲 §5 + v0.2 字段做只读形状检查（不是验收）：19/19 张完全符合、硬字段错误 0、short 告警 0 张；reviewStatus=draft 19、sourceRefs 38 条。P-209 回传 Q2：methodName=方法卡正确 tool.name，禁止用 283 导引方法名或 P-206 819 卡名子串自动填充；其余 149 题无深卡。数学候选链接 9 条全待核、多为基础概念卡，不能直接当本题工具四选一。"
     },
     {
       "id": "N2",
       "priority": 2,
-      "action": "按 P-200 协议改接口草约并用适配器自检",
-      "detail": "复制/调用 p209-interface-adapter/adapter-p209-interface.mjs：顶层 evidenceMode→refs.evidenceMode=auto，at→ts，补信封 id/sessionId/value.mode/result，题关系由 context.questionRelations 注入；reviewTask 只留本地 UI 层，经 projectP209ReviewTask 按 unitId 拆 P-204 任务 + P-201 投影。"
+      "action": "物理先核 14 题答案与第 7 题题干，再写深卡；化学/生物/英语/语文按题型分批",
+      "detail": "物理 14 题 pending-verification、第 7 题缺、无深卡；P-206 363 卡、13/14 题有候选（31 链接，26 条低精度风险）——先核答案，候选不能代替人工。化学 P-206 仅 15 卡（2/19 题候选），供给缺口大；语文/生物先建方法工具名（可参考 P-200 819 卡名种子中语文 46/生物 251，但概念词不等于工具）。"
     },
     {
       "id": "N3",
       "priority": 3,
-      "action": "题目转化与方法论层并行推进时，用方法接口包做交叉参考但不并表",
-      "detail": "P-209 已有 2738 条归一化题目、283 个方法名（导引例题，4 科），并于 20:32 产出 v7 做题方法论隔离样板（9 张方法卡，schema p209/method-card/v0.1，每卡 firstLook/tool/toolChoices/thinking/answer/pitfalls）；168 道 exam-paper 的 methodName 均空、methodologyStatus 均 pending-deep-card。P-206 方法卡 825（全待核）与其仅 2 个同名、18 个子串候选；只能作为参考/候选，须保留 reviewStatus=待核与来源，题级挂载需 P-401 或 P-209 自建人工标注。"
+      "action": "C 级 666 条/B 级 34 卷/物理缺图源核；已有题可用化后再上网找题",
+      "detail": "C 级可用 0、26 条仅复核队列，需原 PDF 重 OCR/重切；B 级 34 卷结构化文件未找到；物理第 7 题/缺图需源核。P-200 不代写 P-209，不把候选当成品。"
     },
     {
       "id": "N4",
       "priority": 4,
-      "action": "整卷接入后出最小补丁包（4 模块 + 今日应试卡）并按科复制",
-      "detail": "数学 19 题补齐主观自评细则；正式合入前不覆盖 v2-split、不改应用/content；化学→生物→英语→语文→物理（先核答案）顺序不变；825 条知识卡不计入六科真题覆盖。"
+      "action": "接口裁决剩余：v2-split 最小补丁包（构建确定性、适配器自检、数学 19 题整卷隔离样板均已回传）",
+      "detail": "20:28 裁决四项：①构建确定性——P-209 21:00 回执称 v6/v7 去掉 new Date，generatedAt 固定，连续两次构建哈希一致；②适配器自检 Q1 20:55 回传 12/12 PASS；③数学 19 题整卷 v8 隔离样板 21:00 回传：19/19 题、150 分、客观 73 / 主观 77、P209_V8_FULLPAPER_PASS 34 断言、4 截图，尚未并入正式 v2-split；④可合入 v2-split 最小补丁包仍未做（回执 §四 自述）。正式 v2-split 0 行/0 题。P-200 只读记录、不做 P-209 验收、不写 v2-split。"
+    },
+    {
+      "id": "N5",
+      "priority": 5,
+      "action": "消费 P-200 R4 方法卡素材供给包时按候选边界使用",
+      "detail": "先按题号查 p209-method-supply：有候选可看对应的 P-206 angles/steps/pitfalls 作素材；无候选（126 题）禁用邻近卡硬配；四个工具选项与干扰反馈须 P-209 自写；若采用 P-206 素材建议加 reviewStatus/sourceRefs 溯源。"
     }
   ],
   "requestsFromP200ToP209": [
     {
       "id": "Q1",
-      "request": "回传隔离样板接适配器的自检结果：命令、exit code、通过数、适配字段、被拒原因（如有）",
-      "where": "P-209 回执/README 第四节或新回执，P-200 只读消费"
+      "status": "closed",
+      "request": "隔离样板接 P-200 适配器自检结果：P-209 20:55 回传已闭合——node p200-adapter-check.mjs exit 0、P209_V6_P200_ADAPTER_PASS 12/12、P-200 selftest 28/28；3 条 fixture 题关系适配、5 题 E_QUESTION_RELATION 拒绝、evidence json 落盘、未写正式存储",
+      "where": "已回：`回执/P-209/20261230-P209-P200对接回传-Q1-Q4与适配器自检.md` §Q1；P-200 只读消费"
     },
     {
       "id": "Q2",
-      "request": "回传 168 道 exam-paper 题的题级方法挂载计划：methodologyStatus 由 pending-deep-card 如何推进、methodName 打算如何取值、需要 P-200/P-206/P-401 提供什么",
-      "where": "P-209 回执或题库转化报告"
+      "status": "answered",
+      "request": "题级方法挂载计划：P-209 20:55 回传已给 5 个状态词表（pending-deep-card 140 / needs-answer-verification 14 / method-card-drafted 19 / method-card-reviewed 0 / method-card-repair 0）；methodName=方法卡正确 tool.name、禁止 283/819 子串自动填充；需 P-401 正式题关系（fixture 不够）与 P-200 在 P-203 E04/E05 登记后回传适配器版本",
+      "where": "已回：`回执/P-209/20261230-P209-P200对接回传-Q1-Q4与适配器自检.md` §Q2；P-200 只读消费"
     },
     {
       "id": "Q3",
-      "request": "确认 283 个 methodName 与 P-206 825 方法卡的对账口径：是否要 P-200 出逐条候选表（当前 2 同名/18 子串候选，全待核）",
-      "where": "P-209 回执；若需要，P-200 在下一次对接中生成独立候选表（不写 P-209）"
+      "status": "answered",
+      "request": "283 方法名 vs P-206 825 卡对账口径：P-209 20:55 答复不需要全量 819 CSV/283×825 矩阵；可选导出 20 条同名/子串候选对账 CSV（不阻塞）；283 仅作 L1 种子不直接挂题、P-206 仅候选 accepted:false/待核",
+      "where": "已回：`回执/P-209/20261230-P209-P200对接回传-Q1-Q4与适配器自检.md` §Q3；P-200 下一次可按需导出 20 条候选 CSV"
     },
     {
       "id": "Q4",
-      "request": "确认 v7 的 p209/method-card/v0.1 是否作为做题方法论正式草案，并回传字段定稿/缺口（firstLook/tool/toolChoices/thinking/answer/pitfalls）；P-200 据此出 P-206 字段交叉填表建议并更新接口应答/适配器/矩阵 R12 证据",
-      "where": "P-209 回执；P-200 不替 P-209 定正式契约"
+      "status": "closed",
+      "request": "方法卡 schema v0.1→v0.2：P-209 20:55 回传已定稿为正式草案 `p209/method-card/v0.2`，采纳 P-200 建议的 reviewStatus/sourceRefs，6 张短名统一缩到 ≤8 字（19/19）；19 张均为 draft、verified=0；后续只做兼容性增补",
+      "where": "已回：`回执/P-209/20261230-P209-P200对接回传-Q1-Q4与适配器自检.md` §Q4；P-200 不替 P-209 定正式契约"
+    },
+    {
+      "id": "Q5",
+      "status": "closed",
+      "request": "状态回执补齐：P-209 已补落 `回执/P-209/20261230-应试专项冲刺-数学19题全量方法卡与确定性修复.md`（7483 B，mtime 2026-12-30 21:00:15 CST），state updatedAt=2026-12-30T21:00:21+08:00 对齐；回执自报 v8 数学19题整卷隔离样板 P209_V8_FULLPAPER_PASS 34 断言、v7 19/19 深卡 schema v0.2 全 draft、构建确定性修复；P-200 已只读复核（不验收）",
+      "where": "已回：`回执/P-209/20261230-应试专项冲刺-数学19题全量方法卡与确定性修复.md`；P-200 只读消费"
+    },
+    {
+      "id": "Q6",
+      "status": "open",
+      "request": "20:28 接口裁决剩余项：③ 数学 19 题整卷已由 v8 隔离样板回传（P209_V8_FULLPAPER_PASS 34 断言、v8 21:00 回执；未并入正式 v2-split）；④ 可合入 v2-split 的最小补丁包（4 独立模块 + 总览/今日 1 张今日应试卡，不新增一级导航）仍待 P-209 下一棒；正式 v2-split 仍 0 行/0 题",
+      "where": "已回 ③：`回执/P-209/20261230-应试专项冲刺-数学19题全量方法卡与确定性修复.md` §一/§四；④仍 open"
+    },
+    {
+      "id": "Q7",
+      "status": "open",
+      "request": "Q3 可选事项确认：20 条同名/子串候选对账 CSV 是否需要 P-200 下一次导出？不回复则 P-200 不导出（不阻塞）",
+      "where": "P-209 回执；可选"
+    },
+    {
+      "id": "Q8",
+      "status": "open",
+      "request": "19 张数学方法卡目前全部 reviewStatus=draft、verified=0；请回传独立复核计划/状态（何时从 draft 进 verified）。在此之前 P-200 矩阵 R12 保持 handoff-index-ready，不把 19/19 深卡说成已打通",
+      "where": "P-209 回执 / 方法卡 reviewStatus"
     }
   ],
   "p200Commitments": [
     "P-200 每次接力先只读应试专项会话与 P-209 最新状态/回执/题库转化目录，再更新本协作台快照。",
-    "P-209 回传适配器自检或方法论 schema 后，P-200 更新 p209-interface-response / p209-interface-adapter / p209-method-interop 并在本目录回记。",
+    "P-209 回传适配器自检或方法论 schema 后，P-200 更新 p209-interface-response / p209-interface-adapter / p209-method-interop / p209-method-supply 并在本目录回记。",
     "P-200 不写 P-209 状态/回执/产品，不做 P-209 验收；正式端到端 0/2 与矩阵 R12 仍按实证记录，不因协作台文件升级为 ready。",
-    "P-200 的 825 方法卡全为待核、9 题探针 0 确认映射、168 题探针只证伪：不替 P-401 造题级映射，不把 P-206 当六科真题覆盖。"
+    "P-200 的 825 方法卡全为待核、9 题探针 0 确认映射、168 题探针只证伪：不替 P-401 造题级映射，不把 P-206 当六科真题覆盖。",
+    "P-200 R4 供给包的 69 条候选链接全部 accepted:false，不写回 P-209 方法卡或 methodologyStatus。"
   ],
   "openGaps": [
     "P-203 E04/E05 未实施，refs.evidenceMode/refs.taskId/refs.nodeIds/value.gradedBy/value.answerRuleVersion/value.response 待 P-401/主线登记",
     "P-204 relearn-path 候选未合入应用主线；真实次日回炉未取到",
-    "P-401 题级关系/题级方法映射未给；P-206 知识卡与 P-209 真题之间 verified mapping = 0",
-    "P-209 正式 v2-split 合入真题 0 行/0 题；隔离样板 v6 9 题；数学 19 题整卷与最小补丁包待 P-209 下一棒",
-    "P-209 题库转化 2738 条中 C 级 666 条可用 0、暂定候选 26；exam-paper 168 条 methodName 全空、methodologyStatus 全 pending-deep-card",
-    "P-209 方法库 283 条仅覆盖化学/数学/物理/英语，语文/生物待补"
+    "P-401 题级关系/题级方法映射未给；P-206 知识卡与 P-209 真题之间 verified mapping = 0；P-209 Q1 的 3 条题关系仅 fixture、5 题仍 E_QUESTION_RELATION 拒绝",
+    "P-209 21:00 回执已回传 v8 数学 19 题整卷隔离样板（P209_V8_FULLPAPER_PASS 34 断言、19 题/150 分/客观 73/主观 77）；v2-split 最小补丁包仍待 P-209 下一棒；正式 v2-split 合入真题 0 行/0 题；隔离样板 v6 9 题、v7 19 张方法卡 schema v0.2（19/19 形状完全符合，但全为 draft、verified=0）",
+    "P-209 题库转化 2738 条中 C 级 666 条可用 0、暂定候选 26；exam-paper 168 条 methodName 全空、methodologyStatus 仍 pending-deep-card；已有深卡 19/168（全数学），其余 149 道无深卡（物理 14 需先核答案）；P-209 回传 Q2 的状态词表/挂载规则尚未回写题库转化数据",
+    "P-209 方法库 283 条仅覆盖化学/数学/物理/英语，语文/生物待补；P-206 六科卡名种子 819 条全待核且多为概念名；Q3 已答不并表，可选 20 条候选对账 CSV 尚未导出",
+    "P-200 R4 候选：42/168 题有候选、69 链接/52 卡，但 53 条为 ≤3 字低精度风险、较长名仅 16 条，已确认 0；不能自动挂卡",
+    "P-209 回传 Q1/Q4 closed、Q2/Q3 answered（20261230-P209-P200对接回传-Q1-Q4与适配器自检.md）；Q5 状态回执缺失 closed（21:00 补落新回执并对齐）；Q6 的 ③数学 19 题整卷隔离样板 已由 v8 回传（P209_V8_FULLPAPER_PASS 34 断言），④v2-split 最小补丁包仍 open",
+    "P-209 状态指向回执已于 21:00 补齐：`回执/P-209/20261230-应试专项冲刺-数学19题全量方法卡与确定性修复.md`（7483 B，mtime 2026-12-30 21:00:15 CST），state updatedAt=2026-12-30T21:00:21+08:00 对齐；旧 20:42 回执 20:51:43 的「第二轮更正」段保留为历史；21:00 Q5 closed"
   ]
 }

@@ -1,0 +1,901 @@
+2026-12-30 21:03 P-200 P209 方法供给与 Q1—Q4 回传实跑输出（Asia/Shanghai）
+cwd: E:\高中系统工程
+
+=== node check-p200-p209-method-supply.mjs ===
+PASS 产物存在 build-p200-p209-method-supply.mjs | 回执/P-200/p209-method-supply/build-p200-p209-method-supply.mjs
+PASS 产物存在 lookup-p200-p209-method-supply.mjs | 回执/P-200/p209-method-supply/lookup-p200-p209-method-supply.mjs
+PASS 产物存在 20261230-P200-P209方法卡素材供给包.json | 回执/P-200/p209-method-supply/20261230-P200-P209方法卡素材供给包.json
+PASS 产物存在 20261230-P200-P209方法卡素材供给包.md | 回执/P-200/p209-method-supply/20261230-P200-P209方法卡素材供给包.md
+PASS schema/date 固定 | shouzhong/p200/p209-method-supply/v0.1 2026-12-30
+PASS 边界：不写 P-209、候选层、已确认映射 0
+PASS 观察窗含 2026-12-30 20:36 起 | 2026-12-30 20:36 起；v7 方法卡为构建时快照（P-209 仍在扩充，实时文件可能已变）
+PASS 总题数 168 且六科分布正确 | {"SX":19,"WL":14,"HX":19,"SW":26,"YW":23,"YY":67}
+PASS 候选口径：42 有候选 / 126 无候选 / 69 链接 / 52 不同卡 / 17 多候选 / 0 确认 | 42/126/69/52/17
+PASS 低精度风险 53 条、较长名 16 条 | 53/16
+PASS P-206 825 卡且全待核；六科卡名种子 819 | {"rs":{"待核":825},"seeds":{"SX":76,"WL":363,"HX":15,"SW":251,"YW":46,"YY":68}}
+PASS 深卡全数学（快照任一非零张数）；方法库 283（HX72/SX72/WL72/YY67） | 19
+PASS v7 形状摘要与对象一致（硬错误 0） | 19/0/0
+PASS v7 形状检查对象：卡数一致 / 范围非验收 / 每卡有结论 | 19/19
+PASS v7 schema v0.2：19 张全部完全符合、0 告警、0 硬错误 | p209/method-card/v0.2 19/19
+PASS v7 溯源字段：reviewStatus=draft 19；sourceRefs 共 38 条（每卡 2） | {"rs":{"draft":19},"refs":38}
+PASS v7 形状检查不替代 P-209 验收
+PASS 六科供给板 6 行 | SX,WL,HX,SW,YW,YY
+PASS 供给板：P-206 卡数 76/363/15/251/46/68
+PASS 供给板：深卡/缺口（数学=快照总卡数/补足19，其余 0/n） | 19/0
+PASS 供给板：导引方法名（数学72/物理72/化学72/英语67/语文0/生物0）
+PASS 供给板：候选命中（数学8/物理13/化学2/生物19/语文0/英语0）
+PASS questionSupplies 168 条且全 pending-deep-card | 168
+PASS 逐题候选计数与 summary 一致（69 链接 / 42 题 / 17 多候选） | 69/42/17
+PASS 所有候选链接 accepted=false 且 reviewStatus=待核
+PASS 语文/英语 0 候选；生物 19/26 命中 27 链接
+PASS 无候选题带 noCandidateNote，有候选题为 null
+PASS 候选卡 52 张、全待核、字段齐 | 52
+PASS 候选链接的 cardId 都存在于候选卡表
+PASS 卡名种子六科、全部 accepted:false、无未分科
+PASS 四关对照 4 行 + 每关填 P-209
+PASS schema 增补建议 2 项（reviewStatus/sourceRefs）
+PASS 源快照 6 个文件 + 总纲 v0.1 四关 + 总账
+PASS 使用顺序 >=5 条、待确认问题 >=4 条 | 6/5
+PASS MD 含关键口径「42/168」
+PASS MD 含关键口径「69 条候选链接」
+PASS MD 含关键口径「52 张不同 P-206 卡」
+PASS MD 含关键口径「126 题无候选」
+PASS MD 含关键口径「19 张」
+PASS MD 含关键口径「819 条」
+PASS MD 含关键口径「53 条」
+PASS MD 含关键口径「16 条」
+PASS MD 含关键口径「19/19 张完全符合」
+PASS MD 含关键口径「19 张完全符合」
+PASS MD 含关键口径「schema」
+PASS MD 含关键口径「p209/method-card/v0.2」
+PASS MD 含关键口径「硬字段错误 0」
+PASS MD 含关键口径「--shape」
+PASS MD 含关键口径「accepted:false」
+PASS MD 含关键口径「不是题级方法挂载」
+PASS MD 含关键口径「不是 P-209 正式方法卡」
+PASS MD 含关键口径「reviewStatus」
+PASS MD 含关键口径「sourceRefs」
+PASS MD 含关键口径「语文/生物无导引方法名」
+PASS lookup --stats 可用 | exit 0
+PASS lookup --question GK2026-SX-03 返回候选卡 | 1
+PASS lookup --subject 生物 可用（19/26 命中）
+PASS lookup --card SW-GN-130 可用 | 1
+PASS lookup --names 语文 --limit 5 可用
+PASS lookup --shape 可用（与 JSON 一致） | 19/19
+RESULT PASS 60/60
+EXIT=0
+
+=== node check-p200-p209-collab.mjs ===
+PASS 产物存在 build-p200-p209-collab.mjs | 回执/P-200/p209-collab/build-p200-p209-collab.mjs
+PASS 产物存在 20261230-P200-P209对接协作台.json | 回执/P-200/p209-collab/20261230-P200-P209对接协作台.json
+PASS 产物存在 20261230-P200-P209对接协作台.md | 回执/P-200/p209-collab/20261230-P200-P209对接协作台.md
+PASS 协作台 schema v0.2 / date 固定 | shouzhong/p200/p209-collab/v0.2 2026-12-30
+PASS 观察窗 20:21 起（v7 20:50 构建时快照） | 2026-12-30 20:21 起（v7 为 20:50 构建时快照；P-209 21:00 补落新回执并与状态对齐；构建时快照；Asia/Shanghai）
+PASS 边界：不写 P-209、无直接发消息工具、共享文件握手
+PASS P-209 状态快照 21:00:21、new lastReceipt、nextAction 非空 | 2026-12-30T21:00:21+08:00
+PASS 状态回执已补齐：声明新回执存在、21:00 落盘、v8/19卡/确定性/draft/未并入/补丁待做 | 回执/P-209/20261230-应试专项冲刺-数学19题全量方法卡与确定性修复.md
+PASS P-209 正在写 p200-adapter-check.mjs：import P-200 适配器、3 fixture、5 题拒绝、回执已给 | d6c816a1afd1
+PASS P-209 20:55 回传 Q1—Q4 存在且守边界 | c513fd9b977f
+PASS Q1 已闭合：适配器自检 12/12 PASS + evidence 12/12 + 5 题拒绝 | {"verdict":"P209_V6_P200_ADAPTER_PASS","passed":12,"total":12,"adaptedCount":3,"rejectedCount":5}
+PASS Q2 answered：5 状态词表（140/14/19/0/0）+ 有卡≠已核 + 需 P-401 | {"pending-deep-card":140,"needs-answer-verification":14,"method-card-drafted":19,"method-card-reviewed":0,"method-card-repair":0}
+PASS Q3 answered：不要全量 CSV，可选 20 条候选 CSV，不自动并表
+PASS Q4 closed：schema v0.2 正式草案，采纳 reviewStatus/sourceRefs，19 draft/0 verified | "p209/method-card/v0.2"
+PASS 调度快照含 20:28 接口裁决与 4 步顺序
+PASS 会话观察标注非正式回执
+PASS 旧冲刺回执：首轮 v7 9 卡 PASS、未合入正式、20:51:43 追加第二轮更正段 | 回执/P-209/20261230-应试专项冲刺-已有题目转化与方法论样板.md
+PASS 题库转化快照：2738 条与分库计数 | {"exam-paper":168,"method-example":919,"textbook-exercise":985,"c-level-paper":666}
+PASS 题库转化快照：判分/练习/C 级口径 | {"allNormalized":2738,"contentBanks":2072,"cLevelRaw":666,"examPaperItems":168,"methodExamples":919,"textbookExercises":985,"cLevelUsable":0,"cLevelProvisionalCandidates":26,"contentCanAutoGrade":130,"contentCanPractice":1051,"contentFigureMentioned":361,"cLevelFigureMentioned":153}
+PASS 方法工具库 283 条（四科）且语文/生物待补 | {"HX":72,"SX":72,"WL":72,"YY":67}
+PASS 168 道 exam-paper 的 methodName 全空、methodologyStatus 全 pending-deep-card | {"pending-deep-card":168}
+PASS 总纲 v0.1 快照：标题、版本、试跑、四关、9 字段 | P-209 做题方法论总纲 v0.1（2026-12-30）
+PASS 总纲字段约束：firstLook≥3 / toolChoices 4选1 / thinking≥3 / pitfalls≥2
+PASS 总纲覆盖（20:55 文本）：深卡 19/168，缺 149；schema v0.2；无导引方法名 语文/生物 | {"deepCards":19,"examQuestions":168,"deepCardGap":149,"initialDeclaredDeepCards":9,"liveV7DeepCards":19,"liveV7DeepCardGap":149,"subjectsWithDeepCards":["数学"],"noGuideMethodSubjects":["语文","生物"],"note":"总纲 v0.1 文本 20:55 更新为「已扩至 19/19 数学方法卡并升 schema v0.2」；其余 149 道真题只有题面/答案入账、没有深卡；六科扩展顺序为数学收尾→物理→化学/生物→语文/英语→找题前置。构建时 v7 数据快照 19 张（全数学；2026 湖北高考数学 A 级 · 19 题方法卡（试跑 v0.4）），以 v7Methodology 快照为准。"}
+PASS v7 实时快照 19 张（全数学；其余 149 道无深卡） | 19/149
+PASS P-200 建议两项字段已被 P-209 v0.2 采纳（只记时间先后）
+PASS P-200 建议的 schema 增补 2 项 reviewStatus/sourceRefs
+PASS 转化总账快照：2738/168/130/1051/C级0/候选26 | {"unifiedQuestions":2738,"examPaper":168,"contentCanAutoGrade":130,"contentCanPractice":1051,"cLevelUsable":0,"cLevelProvisionalCandidates":26,"methodToolNames":283,"noGuideMethodSubjects":["语文","生物"],"cLevelRepairNote":"C 级 666 条需原 PDF 重 OCR/重切才可用；仓库当前没有 C 级原 PDF，B 级 34 卷结构化文件未找到。"}
+PASS 方法对账：283 vs 825，同名 2、子串候选 18、已确认 0 | 2/18
+PASS 同名项为数学「分析法」「解析法」
+PASS 子串候选全部 accepted=false
+PASS 168 题 knowledge 探针：42 有候选 / 69 链接 / 52 卡 / 53 低精度 / 16 较长名 / 0 确认 | 42/69/53/16
+PASS v7 做题方法论快照：schema v0.2、19 卡、76 工具反馈、build 19/76 全 true | p209/method-card/v0.2 19 cards 76 choices
+PASS v7 运行态 evidence：P209_V7_METHOD_RUNTIME_PASS 18/18、0 失败 | {"verdict":"P209_V7_METHOD_RUNTIME_PASS","totalAssertions":18,"passed":18,"failed":0,"finishedAt":"2026-12-30T12:54:19.722Z","allPass":true}
+PASS v7 卡片字段含 firstLook/tool/toolChoices/thinking/answer/pitfalls | id,questionId,short,firstLook,tool,toolChoices,thinking,answer,pitfalls,reviewStatus,sourceRefs
+PASS v7 build checks 11 项全 true 且字段映射 6 行 | 11
+PASS v7 P-200 只读形状检查：19/19 完全符合、0 告警、0 硬错误、schema v0.2 | 19/19
+PASS P-200 对接包 4 个且结果计数正确 | checker 81/85（P-209 README/源 pin 与历史 lastReceipt 快照失配，非新回归） | selftest PASS 28/28；checker 39/41（应答单源 pin 与历史 lastReceipt 快照失配，非新回归） | checker PASS 34/34 | checker PASS 60/60（v7 schema v0.2：19/19 完全符合、0 告警、0 硬错误；reviewStatus=draft 19、sourceRefs 38）
+PASS P-200 对接包路径全部存在 | 15/15
+PASS 适配器目录有给 P-209 的下一站对接条
+PASS R4 供给包快照与供给包 JSON 一致（168/42/69/52/53/16） | 42/69/52
+PASS R4 供给包六科供给板 6 行
+PASS R4 与供给包 v7 形状检查一致（19/19/0/0，v0.2） | 19/19
+PASS P-209 下一步顺序 5 条且覆盖数学19题/物理/C级/待回传/供给包
+PASS 向 P-209 提 8 个回执问题 Q1—Q8，状态 closed/answered/answered/closed/closed 后接 Q6—Q8 open | Q1:closed,Q2:answered,Q3:answered,Q4:closed,Q5:closed,Q6:open,Q7:open,Q8:open
+PASS P-200 对接承诺 >=5 条且保留 0/2、R12、待核、候选 false
+PASS 未闭合缺口 >=8 条 | 9
+PASS 协作台 MD 含关键口径「v0.2」
+PASS 协作台 MD 含关键口径「21:00:21」
+PASS 协作台 MD 含关键口径「状态回执对齐」
+PASS 协作台 MD 含关键口径「21:00 现役冲刺回执」
+PASS 协作台 MD 含关键口径「P209_V8_FULLPAPER_PASS」
+PASS 协作台 MD 含关键口径「v8 数学 19 题整卷」
+PASS 协作台 MD 含关键口径「p200-adapter-check.mjs」
+PASS 协作台 MD 含关键口径「P-209 → P-200 回传」
+PASS 协作台 MD 含关键口径「12/12」
+PASS 协作台 MD 含关键口径「Q1 closed」
+PASS 协作台 MD 含关键口径「Q2 answered」
+PASS 协作台 MD 含关键口径「Q3 answered」
+PASS 协作台 MD 含关键口径「Q4 closed」
+PASS 协作台 MD 含关键口径「Q5 closed」
+PASS 协作台 MD 含关键口径「p209/method-card/v0.2」
+PASS 协作台 MD 含关键口径「做题方法论总纲 v0.1」
+PASS 协作台 MD 含关键口径「试跑」
+PASS 协作台 MD 含关键口径「19/168」
+PASS 协作台 MD 含关键口径「其余 149 道无深卡」
+PASS 协作台 MD 含关键口径「19 张」
+PASS 协作台 MD 含关键口径「19/19 张完全符合」
+PASS 协作台 MD 含关键口径「--shape」
+PASS 协作台 MD 含关键口径「20:50 构建时快照」
+PASS 协作台 MD 含关键口径「42/168」
+PASS 协作台 MD 含关键口径「69 条链接」
+PASS 协作台 MD 含关键口径「52 张不同卡」
+PASS 协作台 MD 含关键口径「53 条」
+PASS 协作台 MD 含关键口径「16 条」
+PASS 协作台 MD 含关键口径「819 条」
+PASS 协作台 MD 含关键口径「数学 19 题深卡」
+PASS 协作台 MD 含关键口径「物理先核 14 题」
+PASS 协作台 MD 含关键口径「C 级 666」
+PASS 协作台 MD 含关键口径「Q1（closed）」
+PASS 协作台 MD 含关键口径「Q2（answered）」
+PASS 协作台 MD 含关键口径「Q3（answered）」
+PASS 协作台 MD 含关键口径「Q4（closed）」
+PASS 协作台 MD 含关键口径「R4 方法卡素材供给包」
+PASS 协作台 MD 含关键口径「p209-method-supply」
+PASS 协作台 MD 含关键口径「reviewStatus」
+PASS 协作台 MD 含关键口径「sourceRefs」
+PASS 协作台 MD 含关键口径「不是 P-209 正式状态/验收」
+RESULT PASS 88/88
+EXIT=0
+
+=== node check-p200-p209-method-interop.mjs ===
+PASS 产物存在 build-p200-p209-method-interop.mjs | 回执/P-200/p209-method-interop/build-p200-p209-method-interop.mjs
+PASS 产物存在 lookup-p200-p209-method.mjs | 回执/P-200/p209-method-interop/lookup-p200-p209-method.mjs
+PASS 产物存在 20261230-P200-P209做题方法论接口包.json | 回执/P-200/p209-method-interop/20261230-P200-P209做题方法论接口包.json
+PASS 产物存在 20261230-P200-P209做题方法论接口说明.md | 回执/P-200/p209-method-interop/20261230-P200-P209做题方法论接口说明.md
+PASS 接口包 schema 固定 | shouzhong/p200/p209-method-interop/v0.1
+PASS 接口包日期固定 | 2026-12-30
+PASS 边界：不写 P-209、不改 content/应用
+PASS P-206 方法卡总数 825 且与 meta 一致 | 825
+PASS P-206 分科计数正确 | {"语文":46,"数学":76,"英语":68,"物理":363,"化学":15,"生物":251,"未分科":6}
+PASS P-206 字段覆盖计数正确 | {"angles":825,"steps":812,"template":812,"pitfalls":825,"motherQuestions":825,"examples":633}
+PASS P-206 缺失原因计数正确（steps 13、examples 192） | {"stepsMissingReason":13,"pitfallsMissingReason":0,"motherQuestionsMissingReason":0,"examplesMissingReason":192}
+PASS P-206 审核状态全为待核 | {"待核":825}
+PASS exam-chain 仅 2 技能/1 路径/1 意图示例 | {"skills":2,"paths":1,"intents":1}
+PASS exam-chain 示例题号唯一且为 QJ-SX-FX-031-37 | QJ-SX-FX-031-37
+PASS exam-chain 全为 example 状态 | {"example":4}
+PASS 需求映射 5 条且含判据/工具/挂载
+PASS 方法论条目草案存在且标注非正式契约
+PASS 样例 SX-GN-030 交集运算字段完整 | SX-GN-030
+PASS 题级探针 9 题、已确认映射 0、候选均未接受 | hitQuestions=2
+PASS 题级探针保留候选但不硬配
+PASS 内容源 pin 全部存在且哈希一致（不硬 pin  P-209 活文件） | 14/14
+PASS P-209 探针快照已登记且不参与硬 pin
+PASS 重建 JSON 字节与落盘一致（确定性） | bytes=1367229
+PASS 重建 MD 字节与落盘一致（确定性） | bytes=8510
+PASS 说明含关键口径「825 条知识卡」
+PASS 说明含关键口径「reviewStatus 全为 `待核`」
+PASS 说明含关键口径「已确认题级映射 **0** 个」
+PASS 说明含关键口径「不是正式题级映射」
+PASS 说明含关键口径「SX-GN-030」
+PASS 说明含关键口径「交集运算」
+PASS lookup --stats exit 0 且 825 | exit=0
+PASS lookup --cardId SX-GN-030 exit 0 且命中交集运算/步骤/待核 | exit=0
+PASS lookup --question GK2026-SX-03 输出 accepted=false 且候选未确认 | exit=0
+PASS lookup 关键词查询命中交集运算 | exit=0
+RESULT PASS 34/34
+EXIT=0
+
+=== node selftest-p209-adapter.mjs ===
+PASS 适配输出 kind=quiz_attempt
+PASS 适配输出信封六键齐全且顺序固定
+PASS 顶层 at 映射为信封 ts
+PASS 顶层 evidenceMode 迁入 refs.evidenceMode=auto 且顶层不再保留
+PASS refs 派生字段来自 P-401 题关系（subject/secId/typeId/level/unitId）
+PASS value 补齐 mode/self/correct/result 且一致
+PASS value 带 gradedBy/response/answerRuleVersion
+PASS 未登记 examId/score/maxScore 留在 localOnly，不进 canonical 事件体
+PASS 适配结果通过 validateP203Event
+PASS 旧 P-209 草约直接过校验会被拒绝并指出缺字段/错位
+PASS 校验器拒绝 correct/result 矛盾
+PASS 校验器拒绝 evidenceMode 非 auto
+PASS 适配器拒绝缺题关系（不伪造 secId/typeId）
+PASS 适配器拒绝 value.self=true
+PASS 适配器拒绝 evidenceMode=self 自评事件
+PASS 适配器拒绝非 quiz_attempt kind
+PASS 适配器拒绝缺 id/sessionId 上下文
+PASS 适配器拒绝非法时间 at
+PASS 整卷错题按 unitId 分组并去重（2 单元 3 题）
+PASS P-204 relearnTask 字段与 P-204 候选一致（1 题）
+PASS P-204 minutes 公式 min(20, n×3) 与空题返 null
+PASS P-201 todayPlan 投影为 R2 + dueQueue 且只含契约字段
+PASS P-201 投影拒绝非 R2_RELEARN
+PASS P-209 整卷 reviewTask 投影为 2 个单元任务，不泄漏本地字段
+PASS P-209 本地 reviewTask 缺题关系时拒绝而不是生成错误 taskId
+PASS P-209 本地 reviewTask reasonCode 非 R2_RELEARN 时拒绝
+PASS AdapterError 带错误码
+PASS schema 声明固定
+RESULT PASS 28/28
+EXIT=0
+
+=== node check-p200-p209-adapter.mjs ===
+PASS 产物存在 adapter-p209-interface.mjs | 回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs
+PASS 产物存在 selftest-p209-adapter.mjs | 回执/P-200/p209-interface-adapter/selftest-p209-adapter.mjs
+PASS 产物存在 selftest-report.json | 回执/P-200/p209-interface-adapter/selftest-report.json
+PASS 产物存在 P209接口适配说明.md | 回执/P-200/p209-interface-adapter/P209接口适配说明.md
+PASS 自检报告 schema 正确 | shouzhong/p200/p209-adapter-selftest/v0.1
+PASS 自检报告 PASS 28/28 | 28/28
+PASS 自检报告标注 fixture-only 与边界
+PASS 自检脚本现跑 exit 0 | exit=0
+PASS 自检脚本现跑 RESULT PASS 28/28 | RESULT PASS 28/28
+PASS 适配器 SCHEMA 固定 | shouzhong/p200/p209-adapter-reference/v0.1
+PASS 适配输出信封六键 | id,ts,kind,refs,value,sessionId
+PASS 适配输出 refs.evidenceMode=auto 且无顶层 evidenceMode/at
+PASS 适配输出 refs 五字段来自题关系
+PASS 适配输出 value result 自动补全且一致
+PASS 适配输出未登记字段只在 localOnly
+PASS 适配输出通过 validateP203Event
+PASS 旧草约直接校验被拒且列出缺字段/错位
+PASS validateP203Event 拒绝 correct/result 矛盾
+PASS validateP203Event 拒绝 evidenceMode 非 auto
+PASS 缺题关系拒绝 E_QUESTION_RELATION
+PASS self=true 拒绝 E_SELF_FALSE
+PASS evidenceMode=self 拒绝 E_SELF_EVENT_NOT_SUPPORTED
+PASS kind=objective_attempt 拒绝 E_KIND
+PASS 整卷错题按单元分组去重 | [{"unitId":"SX-4-4","questionIds":["GK2026-SX-03"]},{"unitId":"SX-4-5","questionIds":["GK2026-SX-04"]}]
+PASS P-204 参考任务字段/标题/minutes/source 正确 | SX-4-4-relearn
+PASS P-204 minutes 上限 20、空题 null
+PASS P-201 投影 R2/dueQueue 且字段精确 | {"unitId":"SX-4-4","taskId":"SX-4-4-relearn","title":"回炉：重做 1 道客观错题（自动判分）","reasonCode":"R2","minutes":5,"source":"dueQueue"}
+PASS 本地整卷 reviewTask 拆 2 单元且本地字段只留 localOnly | tasks=2
+PASS 本地 reviewTask 缺题关系拒绝
+PASS 本地 reviewTask 非 R2_RELEARN 拒绝
+FAIL 应答单 10 个源文件 pin 未变 | 9/10
+PASS 应答单与适配器口径一致（14 必填/缺 8，12 字段/缺 8）
+PASS 适配说明写明参考性质/边界/fixture-only
+PASS 适配说明含 API/错误码/运行命令
+PASS 适配说明含 28/28
+PASS 矩阵 R12 仍 handoff-index-ready / ready=false | handoff-index-ready/false
+FAIL P-200 状态 lastReceipt 指向本轮适配回执 | 回执/P-200/20261230-21点P209方法供给与Q1Q4回传回执.md
+PASS P-200 状态 nextAction 登记 P209 接口适配
+PASS P-200 状态 notes 追加适配记录
+PASS 本轮适配回执存在且含关键结论 | 回执/P-200/20261230-20点P209接口适配回执.md
+PASS 本轮适配实跑输出已生成 | 回执/P-200/20261230-20点P209接口适配自检实跑输出.txt
+
+RESULT FAIL 39/41
+FAILED: 应答单 10 个源文件 pin 未变 | P-200 状态 lastReceipt 指向本轮适配回执
+EXIT=1
+
+=== node check-p200-p209-interface-response.mjs ===
+PASS JSON 产物存在 | 回执/P-200/p209-interface-response/20261230-P200-P209接口需求应答单.json
+PASS Markdown 产物存在 | 回执/P-200/p209-interface-response/20261230-P200-P209接口需求应答单.md
+PASS schema 正确 | shouzhong/p200/p209-interface-response/v0.1
+PASS 标题含 P-200→P-209 接口需求应答 | 2026-12-30 P-200→P-209 接口需求应答单（首棒草约对齐：P-203 证据事件 + P-204 回炉任务）
+PASS generatedAt 为 +08:00 ISO 时间 | 2026-12-30T20:18:14+08:00
+PASS 所有权声明保留 P-209 独立/不写/不验收边界 | P-209 自 2026-12-30 19:40 起为独立按需应试专项，由应试专项窗口负责；P-200 只读其 20:0
+PASS 边界声明只读且不写上游
+PASS 源文件 pin 共 10 项且 ID 唯一 | 10
+FAIL 源文件未变 S01 README.md | fa54a1a032bd
+PASS 源文件未变 S02 20261230-六科应试覆盖与缺口账.md | 83e01550e695
+PASS 源文件未变 S03 20261230-应试专项首棒-质量真相与数学真实闭环.md | e533a67d504b
+PASS 源文件未变 S04 evidence-interface-suggestion.md | e7ffcbda85bf
+PASS 源文件未变 S05 objective-attempt-接口示例.md | 01f7527f90fc
+PASS 源文件未变 S06 relearn-path.mjs | 78d65831673e
+PASS 源文件未变 S07 todayPlan-contract-v0.3.md | 6661e207db4f
+PASS 源文件未变 S08 todayPlan-contract-v0.4.md | 8d06522977c4
+PASS 源文件未变 S09 learning-evidence.json | 0e89a855e5fd
+PASS 源文件未变 S10 20261230-P200专题数据信息能力互通矩阵.json | 3b532f2debbb
+FAIL 所有源文件指纹与当前一致
+PASS 源口径仍存在 README.md :: evidenceMode:'auto'
+FAIL 源口径仍存在 README.md :: refs:{questionId, examId}
+PASS 源口径仍存在 README.md :: source:'p209-v6-exam'
+PASS 源口径仍存在 objective-attempt-接口示例.md :: refs.evidenceMode==='auto'
+PASS 源口径仍存在 relearn-path.mjs :: unitId + '-relearn'
+PASS 源口径仍存在 relearn-path.mjs :: source: 'relearn'
+PASS 源口径仍存在 relearn-path.mjs :: it.reasonCode === 'R2_RELE
+PASS 源口径仍存在 todayPlan-contract-v0.3.md :: R2_RELEARN → reasonCode:'R
+PASS 源口径仍存在 relearn-path.mjs :: source = dueTask ? 'dueQue
+PASS 源口径仍存在 learning-evidence.json :: kind='quiz_attempt'
+PASS 源口径仍存在 learning-evidence.json :: "value.result"
+PASS P-209 提问摘要含两条接口草约
+PASS P-209 事件草约原文记录 evidenceMode/at/examId
+PASS P-209 回炉草约原文记录 source/status
+PASS P-209 状态写明正式 v2-split 合入 0 行
+PASS 应答 2 条且顺序 A/B | A,B
+PASS A 方向 P-209→P-203 | P-209 → P-203
+PASS B 方向 P-209→P-204→P-201 | P-209 → P-204 → P-201
+PASS A/B 结论均为不可直接接线
+PASS A/B 对齐项非空 | 4/4
+PASS A 必做修正含 A-01—A-07 且编号唯一 | A-01,A-02,A-03,A-04,A-05,A-06,A-07
+PASS B 必做修正含 B-01—B-06 且编号唯一 | B-01,B-02,B-03,B-04,B-05,B-06
+PASS 事件草约命中 kind/refs.questionId/value.self/value.correct | kind,refs,value,refs.questionId,value.self,value.correct
+PASS 事件缺 8 个契约必填字段 | id,ts,sessionId,refs.subject,refs.secId,refs.typeId,value.mode,value.result
+PASS G6 门槛字段 refs.evidenceMode 缺失 | refs.evidenceMode
+PASS 事件错位 2 项 evidenceMode@topLevel/at@topLevel | evidenceMode@topLevel,at@topLevel
+PASS 事件未登记扩展 3 项 examId/score/maxScore | refs.examId,value.score,value.maxScore
+PASS 事件语义纠偏 3 项（objective_attempt 非 kind 等）
+PASS 事件草约 ready=false | false
+PASS A canonicalSpec 信封六键与 G6 门槛
+PASS A 待登记字段 6 项 | refs.evidenceMode,refs.taskId,refs.nodeIds,value.gradedBy,value.answerRuleVersion,value.response
+PASS A adapter 模板含信封/refs.evidenceMode/value.result/mode
+PASS A adapter 模板标注占位符不伪造
+PASS 回炉草约命中 taskId/reasonCode/questionIds/source | taskId,reasonCode,questionIds,source
+PASS 回炉缺 8 个 P-204 字段 | unitId,kind,reasonLabel,title,shortTitle,minutes,due,href
+PASS 回炉不一致 6 项 | source,taskId,reasonCode,questionIds,dueDate,status/passedAt/nextDue
+PASS 所有不一致项含 P-204 与 P-201 两列
+PASS 回炉本地未登记字段 5 项 | dueDate,status,passedAt,nextDue,id
+PASS 回炉草约 ready=false | false
+PASS B P-204 规范 taskId=<unitId>-relearn 且 source=relearn
+PASS B P-201 投影 reasonCode=R2 且 source=dueQueue
+PASS B 接线步骤 5 步含问卷事件与 R2 投影
+PASS 其他专题边界覆盖 P-201/P-205/P-206/P-208/P-210 | P-206,P-208,P-201,P-205,P-210
+PASS 每条边界有事实与结论
+PASS P-206 边界写明 825 知识卡 vs 163 真题、不混账
+PASS P-201 边界写明不得直接写 todayPlan 与 PENDING 0/2
+PASS 分工覆盖 P-209/P-203/P-204/P-200 四组 | P-209（独立,P-203 / ,P-204,P-200
+PASS summary 应答 2 条/修正 13 条 | 2/13
+PASS summary 事件必填 14 命中 6 缺 8、门槛缺 1 | 6/14 missing=8
+PASS summary 回炉字段 12 命中 4 缺 8 | 4/12 missing=8
+PASS summary 两个草约 ready=false、正式端到端 0/2 | e2e=0/2
+PASS summary 标注矩阵 R12 且未改 ready | R12/handoff-index-ready/false
+PASS summary 边界 5 条且对齐项 8 条 | 5/8
+PASS MD 含 0/A/B/C/D/E 五段
+PASS MD 含 8/14 与 8/12 审计数字
+PASS MD 含 A-01—A-07 与 B-01—B-06
+PASS MD 含 P-209 独立/边界声明与 0/2
+PASS MD 含 10 条源文件 SHA 指纹 | 10
+PASS MD 无 undefined 输出
+PASS 矩阵 R12 仍为 handoff-index-ready 且 ready=false | handoff-index-ready/false
+FAIL P-200 状态 lastReceipt 指向本轮应答回执 | 回执/P-200/20261230-21点P209方法供给与Q1Q4回传回执.md
+PASS P-200 状态 nextAction 登记 P209 接口应答
+PASS P-200 状态 notes 追加本接记录
+PASS P-200 状态 focus 未塞入 P-209 | P-205,P-203,P-204,P-201,P-208,P-210,P-206
+PASS 本轮回执存在且含关键结论 | 回执/P-200/20261230-20点P209接口应答回执.md
+PASS 验收实跑输出已生成（由本轮命令落盘） | 回执/P-200/20261230-20点P209接口应答验收实跑输出.txt
+
+RESULT FAIL 81/85
+FAILED: 源文件未变 S01 README.md | 所有源文件指纹与当前一致 | 源口径仍存在 README.md :: refs:{questionId, examId} | P-200 状态 lastReceipt 指向本轮应答回执
+EXIT=1
+
+=== node check-p200-topic-interop-matrix.mjs ===
+PASS 产物存在 回执/P-200/topic-interop-matrix/20261230-P200专题数据信息能力互通矩阵.json
+PASS 产物存在 回执/P-200/topic-interop-matrix/20261230-P200专题数据信息能力互通矩阵.md
+PASS schema 正确
+PASS 所有权声明保留 P-209 移交边界 | P-209 已按总装 2026-12-30 19:40 插记划归独立按需专项对话「应试专项」统筹；P-200 仅保留 P
+PASS 边界声明只读
+PASS 专题集合 8 个（7 直属/统筹 + P-209 外部） | P-201,P-203,P-204,P-205,P-206,P-208,P-209,P-210
+PASS 统计口径正确 | 7+1
+PASS 专题 P-201 状态文件存在 | 状态/P-201.json
+PASS 专题 P-201 关键产物存在 | 3 项
+PASS 专题 P-201 能力/依赖/缺口非空
+PASS 专题 P-203 状态文件存在 | 状态/P-203.json
+PASS 专题 P-203 关键产物存在 | 3 项
+PASS 专题 P-203 能力/依赖/缺口非空
+PASS 专题 P-204 状态文件存在 | 状态/P-204.json
+PASS 专题 P-204 关键产物存在 | 2 项
+PASS 专题 P-204 能力/依赖/缺口非空
+PASS 专题 P-205 状态文件存在 | 状态/P-205.json
+PASS 专题 P-205 关键产物存在 | 3 项
+PASS 专题 P-205 能力/依赖/缺口非空
+PASS 专题 P-206 状态文件存在 | 状态/P-206.json
+PASS 专题 P-206 关键产物存在 | 3 项
+PASS 专题 P-206 能力/依赖/缺口非空
+PASS 专题 P-208 状态文件存在 | 状态/P-208.json
+PASS 专题 P-208 关键产物存在 | 3 项
+PASS 专题 P-208 能力/依赖/缺口非空
+PASS 专题 P-210 状态文件存在 | 状态/P-210.json
+PASS 专题 P-210 关键产物存在 | 3 项
+PASS 专题 P-210 能力/依赖/缺口非空
+PASS 专题 P-209 状态文件存在 | 状态/P-209.json
+PASS 专题 P-209 关键产物存在 | 2 项
+PASS 专题 P-209 能力/依赖/缺口非空
+PASS P-209 标为外部专题且不归本窗 | 外部专题：2026-12-30 19:40 总装插记后由独立「应试专项」统筹；P-200 不写不验收
+PASS P-209 接口索引 4 owner / 25 文件
+PASS 总线 6 条且编号 B1—B6 | B1,B2,B3,B4,B5,B6
+PASS 总线证据/阻塞/下一步非空
+PASS 路由 13 条且编号唯一 | R01,R02,R03,R04,R05,R06,R07,R08,R09,R10,R11,R12,R13
+PASS 路由端点均在专题/外部协作方清单内
+PASS 端到端 Ready 0/13 如实记录 | recorded=0 live=0
+PASS 路由阶段计数与汇总一致 | {"contract-sample":2,"candidate":2,"partial":1,"consumer-pending":1,"provider-ready":1,"proposal-only":1,"blocked":2,"pending-adoption":2,"handoff-index-ready":1}
+PASS 路由证据与阻塞非空
+PASS P-209 路由 handoff 不计入端到端 Ready
+PASS P-205 实算全量 64=24/25/1/14 | {"available":24,"repair":25,"waiting":1,"none":14,"total":64}
+PASS P-205 实算六节子集 52=21/17/1/13 | {"available":21,"repair":17,"waiting":1,"none":13,"total":52}
+PASS 矩阵 P-205 全量计数一致
+PASS 矩阵 P-205 六节子集计数一致
+PASS P-206 manifest 825/7896/1796 | 825/7896/1796
+PASS P-206 六科 819 + unassigned 6 = 825
+PASS 矩阵 P-206 计数一致 | {"totalRecords":825,"slices":7896,"templateParts":1796,"textBlocks":40293,"missingPlaceholders":218}
+PASS P-203 候选 25 道一致 | candidate-pending-review items=25
+PASS P-204 回炉结果 89/89 且真实次日未取到 | 待核：未取到真实次日证据
+PASS P-204 todayPlan v0.2 联调 11/11
+PASS P-208 scope 覆盖 SX/WL | SX,WL
+PASS P-208 slice/units/nextUnit 正确
+PASS 六科放行板 6 行
+PASS 六科实算 READY 0/6
+PASS 六科 P-211 行存在 | P-211
+PASS 六科 P-211 节/科对应 | 语文 YW-1-1
+PASS 六科 P-211 P-205 计数一致 | {"total":4,"available":1,"repair":0,"waiting":0,"none":3}
+PASS 六科 P-211 P-208 scope 一致
+PASS 六科 P-211 今日链/证据/题卡一致
+PASS 六科 P-212 行存在 | P-212
+PASS 六科 P-212 节/科对应 | 数学 SX-4-4
+PASS 六科 P-212 P-205 计数一致 | {"total":5,"available":2,"repair":2,"waiting":1,"none":0}
+PASS 六科 P-212 P-208 scope 一致
+PASS 六科 P-212 今日链/证据/题卡一致
+PASS 六科 P-213 行存在 | P-213
+PASS 六科 P-213 节/科对应 | 英语 YY-0-2
+PASS 六科 P-213 P-205 计数一致 | {"total":4,"available":0,"repair":0,"waiting":0,"none":4}
+PASS 六科 P-213 P-208 scope 一致
+PASS 六科 P-213 今日链/证据/题卡一致
+PASS 六科 P-214 行存在 | P-214
+PASS 六科 P-214 节/科对应 | 物理 WL-3-4
+PASS 六科 P-214 P-205 计数一致 | {"total":10,"available":3,"repair":4,"waiting":0,"none":3}
+PASS 六科 P-214 P-208 scope 一致
+PASS 六科 P-214 今日链/证据/题卡一致
+PASS 六科 P-215 行存在 | P-215
+PASS 六科 P-215 节/科对应 | 化学 HX-1-2
+PASS 六科 P-215 P-205 计数一致 | {"total":16,"available":9,"repair":6,"waiting":0,"none":1}
+PASS 六科 P-215 P-208 scope 一致
+PASS 六科 P-215 今日链/证据/题卡一致
+PASS 六科 P-216 行存在 | P-216
+PASS 六科 P-216 节/科对应 | 生物 SW-1-2
+PASS 六科 P-216 P-205 计数一致 | {"total":13,"available":6,"repair":5,"waiting":0,"none":2}
+PASS 六科 P-216 P-208 scope 一致
+PASS 六科 P-216 今日链/证据/题卡一致
+PASS 六科年级映射 P-211—P-216 无缺 | P-211,P-212,P-213,P-214,P-215,P-216
+PASS P-209 索引 4 owner / 25 文件 / 0 缺失 | 25
+PASS 探针 P-201-check live exit 0 且已登记 | live=0 recorded=0
+PASS 探针 P-205-check live exit 0 且已登记 | live=0 recorded=0
+PASS 探针 P-206-check live exit 0 且已登记 | live=0 recorded=0
+PASS 探针 P-206 文本块=40293 | live=40293
+PASS 探针 P-208-check live exit 0 且已登记 | live=0 recorded=0
+PASS 探针 P-200-P209-interface-check live exit 0 且已登记 | live=0 recorded=0
+PASS 矩阵 probes 全部 exit 0 | P-201-check:0,P-205-check:0,P-206-check:0,P-208-check:0,P-200-P209-interface-check:0
+PASS 优先级动作 I-01—I-08
+PASS Markdown 含关键章节与口径
+
+check-p200-topic-interop-matrix: PASS 96/96
+EXIT=0
+
+=== node check-p200-portfolio.mjs ===
+check-p200-portfolio: PASS 六节52（21/17/1/13）·九面52/2·六科样板6/6·E01—E05五行·P-206草案29条·P-206源级方案20处/4规则
+六科回执: P-211:回执/P-211/20261229-P211首棒-只读样板回执.md | P-212:回执/P-212/20261229-P212首棒-回执.md | P-213:回执/P-213/20261229-P213首棒-只读样板回执.md | P-214:回执/P-214/20261229-P214首棒-回执.md | P-215:回执/P-215/20261229-P215首棒-只读样板回执.md | P-216:回执/P-216/20261229-P216首棒-只读样板回执.md
+EXIT=0
+
+=== node lookup --shape ===
+{
+  "source": {
+    "path": "回执/P-209/隔离试跑/v7-做题方法论/data/method-cards-math.json",
+    "bytes": 49771,
+    "sha256": "bf676391c8336547348a32fa8968e7ff170fd98048fc017fd476b1ef40c6885c"
+  },
+  "title": "2026 湖北高考数学 A 级 · 19 题方法卡（试跑 v0.4）",
+  "schema": "p209/method-card/v0.2",
+  "fields": [
+    "id",
+    "questionId",
+    "short",
+    "firstLook",
+    "tool",
+    "toolChoices",
+    "thinking",
+    "answer",
+    "pitfalls",
+    "reviewStatus",
+    "sourceRefs"
+  ],
+  "standard": "P-209《做题方法论总纲 v0.1》§5 方法卡数据规范 + P-209 v7 schema v0.2 新增字段（reviewStatus/sourceRefs）",
+  "scope": "只读检查 P-209 v7 方法卡（构建时快照）的字段形状与约束；不是 P-209 验收，不改 P-209 文件。",
+  "reviewStatusCounts": {
+    "draft": 19
+  },
+  "sourceRefsTotal": 38,
+  "totalCards": 19,
+  "fullyConformingCards": 19,
+  "cardsWithHardErrors": 0,
+  "cardsWithWarnings": 0,
+  "warningSummary": [],
+  "cards": [
+    {
+      "cardId": "M-SX-01",
+      "questionId": "GK2026-SX-01",
+      "short": "统计·中位数",
+      "shortLength": 6,
+      "fullyConforming": true,
+      "hardErrors": 0,
+      "warnings": 0,
+      "issues": []
+    },
+    {
+      "cardId": "M-SX-02",
+      "questionId": "GK2026-SX-02",
+      "short": "向量·基本定理",
+      "shortLength": 7,
+      "fullyConforming": true,
+      "hardErrors": 0,
+      "warnings": 0,
+      "issues": []
+    },
+    {
+      "cardId": "M-SX-03",
+      "questionId": "GK2026-SX-03",
+      "short": "集合·三角函数值",
+      "shortLength": 8,
+      "fullyConforming": true,
+      "hardErrors": 0,
+      "warnings": 0,
+      "issues": []
+    },
+    {
+      "cardId": "M-SX-04",
+      "questionId": "GK2026-SX-04",
+      "short": "导数·切线方程",
+      "shortLength": 7,
+      "fullyConforming": true,
+      "hardErrors": 0,
+      "warnings": 0,
+      "issues": []
+    },
+    {
+      "cardId": "M-SX-05",
+      "questionId": "GK2026-SX-05",
+      "short": "抛物线·焦点距离",
+      "shortLength": 8,
+      "fullyConforming": true,
+      "hardErrors": 0,
+      "warnings": 0,
+      "issues": []
+    },
+    {
+      "cardId": "M-SX-06",
+      "questionId": "GK2026-SX-06",
+      "short": "函数最值·含参",
+      "shortLength": 7,
+      "fullyConforming": true,
+      "hardErrors": 0,
+      "warnings": 0,
+      "issues": []
+    },
+    {
+      "cardId": "M-SX-09",
+      "questionId": "GK2026-SX-09",
+      "short": "复数·多选逐项",
+      "shortLength": 7,
+      "fullyConforming": true,
+      "hardErrors": 0,
+      "warnings": 0,
+      "issues": []
+    },
+    {
+      "cardId": "M-SX-12",
+      "questionId": "GK2026-SX-12",
+      "short": "双曲线·离心率",
+      "shortLength": 7,
+      "fullyConforming": true,
+      "hardErrors": 0,
+      "warnings": 0,
+      "issues": []
+    },
+    {
+      "cardId": "M-SX-17",
+      "questionId": "GK2026-SX-17",
+      "short": "概率·投球分布列",
+      "shortLength": 8,
+      "fullyConforming": true,
+      "hardErrors": 0,
+      "warnings": 0,
+      "issues": []
+    },
+    {
+      "cardId": "M-SX-07",
+      "questionId": "GK2026-SX-07",
+      "short": "数列·分组与奇偶",
+      "shortLength": 8,
+      "fullyConforming": true,
+      "hardErrors": 0,
+      "warnings": 0,
+      "issues": []
+    },
+    {
+      "cardId": "M-SX-08",
+      "questionId": "GK2026-SX-08",
+      "short": "期望·对称配对",
+      "shortLength": 7,
+      "fullyConforming": true,
+      "hardErrors": 0,
+      "warnings": 0,
+      "issues": []
+    },
+    {
+      "cardId": "M-SX-10",
+      "questionId": "GK2026-SX-10",
+      "short": "空间·二面角降维",
+      "shortLength": 8,
+      "fullyConforming": true,
+      "hardErrors": 0,
+      "warnings": 0,
+      "issues": []
+    },
+    {
+      "cardId": "M-SX-11",
+      "questionId": "GK2026-SX-11",
+      "short": "圆·弦长与最值",
+      "shortLength": 7,
+      "fullyConforming": true,
+      "hardErrors": 0,
+      "warnings": 0,
+      "issues": []
+    },
+    {
+      "cardId": "M-SX-13",
+      "questionId": "GK2026-SX-13",
+      "short": "三角·偶函数单调",
+      "shortLength": 8,
+      "fullyConforming": true,
+      "hardErrors": 0,
+      "warnings": 0,
+      "issues": []
+    },
+    {
+      "cardId": "M-SX-14",
+      "questionId": "GK2026-SX-14",
+      "short": "数列·三项分块",
+      "shortLength": 7,
+      "fullyConforming": true,
+      "hardErrors": 0,
+      "warnings": 0,
+      "issues": []
+    },
+    {
+      "cardId": "M-SX-16",
+      "questionId": "GK2026-SX-16",
+      "short": "解三角形·建系",
+      "shortLength": 7,
+      "fullyConforming": true,
+      "hardErrors": 0,
+      "warnings": 0,
+      "issues": []
+    },
+    {
+      "cardId": "M-SX-15",
+      "questionId": "GK2026-SX-15",
+      "short": "立几·线面角",
+      "shortLength": 6,
+      "fullyConforming": true,
+      "hardErrors": 0,
+      "warnings": 0,
+      "issues": []
+    },
+    {
+      "cardId": "M-SX-18",
+      "questionId": "GK2026-SX-18",
+      "short": "椭圆·面积比夹角",
+      "shortLength": 8,
+      "fullyConforming": true,
+      "hardErrors": 0,
+      "warnings": 0,
+      "issues": []
+    },
+    {
+      "cardId": "M-SX-19",
+      "questionId": "GK2026-SX-19",
+      "short": "函数·集合反证",
+      "shortLength": 7,
+      "fullyConforming": true,
+      "hardErrors": 0,
+      "warnings": 0,
+      "issues": []
+    }
+  ],
+  "note": "形状检查只覆盖总纲 §5 的字段/数量约束，不判断方法内容对错、不替代 P-209 的 build/verify 与验收。"
+}
+EXIT=0
+
+=== node lookup --stats ===
+{
+  "schema": "shouzhong/p200/p209-method-supply/v0.1",
+  "date": "2026-12-30",
+  "boundary": {
+    "p209Write": false,
+    "p200WriteOnly": "回执/P-200/p209-method-supply/",
+    "acceptedMappings": 0,
+    "candidateOnly": true,
+    "note": "只读 P-209 题库转化/v7/总纲/总账；本包所有 P-206 候选链接、子串命中、卡名种子均为候选（accepted:false，reviewStatus=待核），不是题级方法挂载、不是 P-209 正式方法卡、不是验收。"
+  },
+  "summary": {
+    "examQuestions": 168,
+    "examBySubject": {
+      "SX": 19,
+      "WL": 14,
+      "HX": 19,
+      "SW": 26,
+      "YW": 23,
+      "YY": 67
+    },
+    "examWithCandidate": 42,
+    "examWithoutCandidate": 126,
+    "candidateLinks": 69,
+    "multiCandidateQuestions": 17,
+    "distinctCandidateCards": 52,
+    "lowPrecisionRiskLinks": 53,
+    "higherPrecisionLinks": 16,
+    "acceptedMappings": 0,
+    "p206CardsTotal": 825,
+    "p206ReviewStatus": {
+      "待核": 825
+    },
+    "p206CardNameSeeds": 819,
+    "p206CardNameSeedsBySubject": {
+      "SX": 76,
+      "WL": 363,
+      "HX": 15,
+      "SW": 251,
+      "YW": 46,
+      "YY": 68
+    },
+    "p209DeepCardsTotal": 19,
+    "deepCardsBySubject": {
+      "SX": 19,
+      "WL": 0,
+      "HX": 0,
+      "SW": 0,
+      "YW": 0,
+      "YY": 0
+    },
+    "v7ShapeFullyConforming": 19,
+    "v7ShapeWarnings": 0,
+    "v7ShapeHardErrors": 0,
+    "methodLibraryTotal": 283,
+    "methodLibraryBySubject": {
+      "HX": 72,
+      "SX": 72,
+      "WL": 72,
+      "YY": 67
+    }
+  },
+  "subjectBoard": [
+    {
+      "subjectCode": "SX",
+      "subject": "数学",
+      "examQuestions": 19,
+      "kinds": {
+        "choice": 8,
+        "multi": 3,
+        "fill": 3,
+        "subjective": 5
+      },
+      "p206Cards": 76,
+      "p206UniqueNames": 76,
+      "guideMethodNames": 72,
+      "deepCards": 19,
+      "deepCardGap": 0,
+      "candidateHitQuestions": 8,
+      "candidateLinkCount": 9,
+      "distinctCandidateCards": 3,
+      "lowPrecisionRiskLinks": 9,
+      "noCandidateQuestions": 11,
+      "candidateCoverage": "8/19",
+      "note": "P-206 76 卡、knowledge 命中 8/19 题；v7 快照 19 张深卡，余 0 题待补；工具四选一与干扰反馈 P-206 不供。"
+    },
+    {
+      "subjectCode": "WL",
+      "subject": "物理",
+      "examQuestions": 14,
+      "kinds": {
+        "choice": 7,
+        "multi": 2,
+        "subjective": 5
+      },
+      "p206Cards": 363,
+      "p206UniqueNames": 363,
+      "guideMethodNames": 72,
+      "deepCards": 0,
+      "deepCardGap": 14,
+      "candidateHitQuestions": 13,
+      "candidateLinkCount": 31,
+      "distinctCandidateCards": 27,
+      "lowPrecisionRiskLinks": 26,
+      "noCandidateQuestions": 1,
+      "candidateCoverage": "13/14",
+      "note": "P-206 363 卡（六科最多）、命中 13/14 题（31 条候选）；但 14 题答案 pending-verification 且无深卡，须先核答案再写卡。"
+    },
+    {
+      "subjectCode": "HX",
+      "subject": "化学",
+      "examQuestions": 19,
+      "kinds": {
+        "choice": 15,
+        "fill": 4
+      },
+      "p206Cards": 15,
+      "p206UniqueNames": 15,
+      "guideMethodNames": 72,
+      "deepCards": 0,
+      "deepCardGap": 19,
+      "candidateHitQuestions": 2,
+      "candidateLinkCount": 2,
+      "distinctCandidateCards": 2,
+      "lowPrecisionRiskLinks": 0,
+      "noCandidateQuestions": 17,
+      "candidateCoverage": "2/19",
+      "note": "P-206 仅 15 卡、命中 2/19 题（2 条候选）；导引方法名 72，但 P-206 考法内容供给缺口大。"
+    },
+    {
+      "subjectCode": "SW",
+      "subject": "生物",
+      "examQuestions": 26,
+      "kinds": {
+        "fill": 8,
+        "choice": 18
+      },
+      "p206Cards": 251,
+      "p206UniqueNames": 251,
+      "guideMethodNames": 0,
+      "deepCards": 0,
+      "deepCardGap": 26,
+      "candidateHitQuestions": 19,
+      "candidateLinkCount": 27,
+      "distinctCandidateCards": 20,
+      "lowPrecisionRiskLinks": 18,
+      "noCandidateQuestions": 7,
+      "candidateCoverage": "19/26",
+      "note": "P-206 251 卡、命中 19/26 题（27 条候选）；无导引方法名，可把 P-206 卡名当候选种子（全部待核）。"
+    },
+    {
+      "subjectCode": "YW",
+      "subject": "语文",
+      "examQuestions": 23,
+      "kinds": {
+        "fill": 2,
+        "choice": 9,
+        "subjective": 12
+      },
+      "p206Cards": 46,
+      "p206UniqueNames": 46,
+      "guideMethodNames": 0,
+      "deepCards": 0,
+      "deepCardGap": 23,
+      "candidateHitQuestions": 0,
+      "candidateLinkCount": 0,
+      "distinctCandidateCards": 0,
+      "lowPrecisionRiskLinks": 0,
+      "noCandidateQuestions": 23,
+      "candidateCoverage": "0/23",
+      "note": "P-206 46 卡、knowledge 子串命中 0/23 题（卡名偏方法/文体，knowledge 是内容主题）；无导引方法名，46 卡名可当候选种子（待核）。"
+    },
+    {
+      "subjectCode": "YY",
+      "subject": "英语",
+      "examQuestions": 67,
+      "kinds": {
+        "choice": 50,
+        "subjective": 7,
+        "fill": 10
+      },
+      "p206Cards": 68,
+      "p206UniqueNames": 68,
+      "guideMethodNames": 67,
+      "deepCards": 0,
+      "deepCardGap": 67,
+      "candidateHitQuestions": 0,
+      "candidateLinkCount": 0,
+      "distinctCandidateCards": 0,
+      "lowPrecisionRiskLinks": 0,
+      "noCandidateQuestions": 67,
+      "candidateCoverage": "0/67",
+      "note": "P-206 68 卡、knowledge 子串命中 0/67 题（卡名偏方法，knowledge 是语篇主题）；导引方法名 67；需按总纲五类模板卡铺开。"
+    }
+  ]
+}
+EXIT=0
+
+

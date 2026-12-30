@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+const h=fs.readFileSync(new URL('./1D曲线.html',import.meta.url),'utf8');
+const fails=[];
+for(const s of ['化学','物理','生物'])if(!h.includes(s))fails.push('缺学科 '+s);
+const D=eval('('+h.match(/const DATA=(\{[\s\S]*?\});/)[1]+')');
+const C=D.chem; if(C.fwd[2]!==C.rev[2])fails.push('chem 未在 t=2 相交');
+if(!(C.fwd[0]>C.fwd[4]))fails.push('chem 正反应应下降');
+const P=D.phy; const sl=[];for(let i=1;i<P.y.length;i++)sl.push((P.y[i]-P.y[i-1])/(P.x[i]-P.x[i-1]));
+if(sl.some(v=>Math.abs(v-3)>1e-9))fails.push('phy 斜率应为 3');
+const B=D.bio;for(let i=1;i<B.y.length;i++)if(B.y[i]<=B.y[i-1])fails.push('bio 应单调递增');
+if(!h.includes('<canvas'))fails.push('缺 canvas');
+console.log(`1D 三科曲线 校验：${fails.length?fails.join(';'):'PASS'}（chem ${C.x.length}点 / phy ${P.x.length}点 / bio ${B.x.length}点）`);
+process.exit(fails.length?1:0);

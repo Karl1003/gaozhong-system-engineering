@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一维建模 · 三科曲线样板 v1</title>
+<style>
+:root{--bg:#f6f7fb;--fg:#1c2333;--mute:#5a6478;--line:#cfd6e4;--acc:#2f6fed}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--fg)}
+header{padding:20px 24px;background:#fff;border-bottom:1px solid var(--line)}
+h1{margin:0 0 4px;font-size:22px}header p{margin:0;color:var(--mute);font-size:14px}
+main{display:grid;gap:16px;padding:16px 24px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h2{margin:0 0 8px;font-size:17px}.tag{display:inline-block;font-size:12px;color:var(--acc);border:1px solid var(--acc);border-radius:6px;padding:0 6px;margin-left:6px}
+canvas{width:100%;height:200px;display:block}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px}td,th{border:1px solid var(--line);padding:3px 6px;text-align:center}
+</style></head><body>
+<header><h1>一维建模 · 三科曲线样板 v1</h1>
+<p>维度轴 1D：一个自变量 → 一条曲线。每张图一个学科，数据来自高中课标常考曲线（示意，非真题）。</p></header>
+<main>
+<section class="card"><h2>化学 · 化学平衡<span class="tag">1D</span></h2>
+<canvas id="chem" width="600" height="400"></canvas>
+<p class="note">N₂+3H₂⇌2NH₃：v(正) 随 t 下降、v(逆) 上升，在 t=2 时相等 → 平衡。</p></section>
+<section class="card"><h2>物理 · 匀加速 v—t<span class="tag">1D</span></h2>
+<canvas id="phy" width="600" height="400"></canvas>
+<p class="note">v=v₀+at（v₀=2 m/s，a=3 m/s²）：直线，斜率=a。</p></section>
+<section class="card"><h2>生物 · 种群增长 S 型<span class="tag">1D</span></h2>
+<canvas id="bio" width="600" height="400"></canvas>
+<p class="note">Logistic：N(t)=K/(1+e^(−r(t−t₀)))，K=100，r=0.8。</p></section>
+<section class="card"><h2>数据表（机检用）<span class="tag">1D</span></h2>
+<table><tr><th>曲线</th><th>点数</th><th>首→末</th><th>特征</th></tr>
+<tr><td>chem</td><td>5</td><td>2→1</td><td>两线在 t=2 相等</td></tr>
+<tr><td>phy</td><td>6</td><td>2→17</td><td>斜率恒 3</td></tr>
+<tr><td>bio</td><td>9</td><td>10→99.9</td><td>单调递增、中段最陡</td></tr></table>
+<p class="note">本页所有曲线由下方 <code>DATA</code> 生成，改数据即改图。</p></section>
+</main>
+<script>
+const DATA={
+ chem:{x:[0,1,2,3,4],fwd:[3,2.2,1.5,1.5,1.5],rev:[0,0.8,1.5,1.5,1.5],xmax:4,ymax:3.5,yl:'v',xl:'t'},
+ phy:{x:[0,1,2,3,4,5],y:[2,5,8,11,14,17],xmax:5,ymax:20,yl:'v / m·s⁻¹',xl:'t / s'},
+ bio:{x:[0,1,2,3,4,5,6,7,8],y:[10,10.9,11.8,14.7,50,85.3,98.2,99.8,99.9],xmax:8,ymax:100,yl:'N',xl:'t'}
+};
+function axes(c,xmax,ymax,xl,yl){
+ const g=c.getContext('2d'),W=c.width,H=c.height,m=46;
+ g.clearRect(0,0,W,H);g.strokeStyle='#cfd6e4';g.lineWidth=1;
+ for(let i=0;i<=4;i++){const y=H-m-(H-2*m)*i/4;g.beginPath();g.moveTo(m,y);g.lineTo(W-m,y);g.stroke();
+  g.fillStyle='#5a6478';g.font='14px sans-serif';g.fillText((ymax*i/4).toFixed(ymax<10?1:0),4,y+5);}
+ g.strokeStyle='#1c2333';g.lineWidth=2;g.beginPath();g.moveTo(m,H-m);g.lineTo(W-10,H-m);g.moveTo(m,H-m);g.lineTo(m,10);g.stroke();
+ g.font='14px sans-serif';g.fillStyle='#5a6478';g.fillText(xl,W-60,H-10);g.fillText(yl,m+6,20);
+ return {g,m,W,H};
+}
+function plot(c,xs,ys,xmax,ymax,color,xl,yl){
+ const {g,m,W,H}=axes(c,xmax,ymax,xl,yl);g.strokeStyle=color;g.lineWidth=3;g.beginPath();
+ xs.forEach((x,i)=>{const px=m+(W-2*m)*x/xmax,py=H-m-(H-2*m)*ys[i]/ymax;i?g.lineTo(px,py):g.moveTo(px,py);});
+ g.stroke();g.fillStyle=color;xs.forEach((x,i)=>{const px=m+(W-2*m)*x/xmax,py=H-m-(H-2*m)*ys[i]/ymax;g.beginPath();g.arc(px,py,4,0,7);g.fill();});
+}
+const C=DATA.chem;plot(document.getElementById('chem'),C.x,C.fwd,C.xmax,C.ymax,'#2f6fed',C.xl,C.yl);
+plot(document.getElementById('chem'),C.x,C.rev,C.xmax,C.ymax,'#d9480f',C.xl,C.yl);
+const P=DATA.phy;plot(document.getElementById('phy'),P.x,P.y,P.xmax,P.ymax,'#2f6fed',P.xl,P.yl);
+const B=DATA.bio;plot(document.getElementById('bio'),B.x,B.y,B.xmax,B.ymax,'#2f9e44',B.xl,B.yl);
+</script></body></html>

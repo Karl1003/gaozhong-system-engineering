@@ -1,0 +1,67 @@
+{
+  "page": "物理演示.html",
+  "checks": {
+    "kernelLoaded": true,
+    "tabExists": true,
+    "panelsMountedBeforeClick": 4,
+    "tabActive": true,
+    "panelVisible": true,
+    "otherPanelsHidden": true,
+    "panelsMounted": 4,
+    "savedKeys": [
+      "wb-lab-slice-wl-capacitor-v1",
+      "wb-lab-slice-wl-emf-internal-v1",
+      "wb-lab-slice-wl-multimeter-v1",
+      "wb-lab-slice-wl-resistivity-v1"
+    ]
+  },
+  "steps": {
+    "capacitor": {
+      "verdict": "c-proportional-to-dielectric",
+      "pass": true,
+      "observations": 2,
+      "rows": 2
+    },
+    "resistivity": {
+      "verdict": "resistivity-ok",
+      "pass": true,
+      "observations": 2,
+      "rows": 2
+    },
+    "multimeter": {
+      "verdict": "range-suitable",
+      "pass": true,
+      "observations": 2,
+      "rows": 2
+    },
+    "emf": {
+      "verdict": "emf-internal-ok",
+      "pass": true,
+      "observations": 2,
+      "rows": 2
+    }
+  },
+  "afterReload": {
+    "capObs": 2,
+    "capClosure": "c-proportional-to-dielectric",
+    "capDiel": "glass",
+    "resObs": 2,
+    "resClosure": "resistivity-ok",
+    "resL": 0.4,
+    "metObs": 2,
+    "metClosure": "range-suitable",
+    "metZeroed": true,
+    "emfObs": 2,
+    "emfClosure": "emf-internal-ok",
+    "emfR": 10,
+    "capRows": 2,
+    "resRows": 2,
+    "metRows": 2,
+    "emfRows": 2
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  }
+}

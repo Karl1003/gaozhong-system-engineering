@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "generatedAt": "2026-12-30T00:00:00+08:00",
+  "checks": {
+    "cardCount": true,
+    "uniqueQuestionIds": true,
+    "allQuestionsExist": true,
+    "eachHasFourTools": true,
+    "eachHasFirstLook": true,
+    "eachHasThinking": true,
+    "eachHasAnswer": true,
+    "eachHasPitfalls": true,
+    "eachShortAtMost8": true,
+    "eachHasReviewStatus": true,
+    "eachHasReviewObject": true,
+    "eachHasSourceRefs": true,
+    "allQuestionsHaveAnswers": true,
+    "hasFifthStepReview": true,
+    "hasMhchem": true,
+    "splitOptionStemRepaired": true,
+    "figureDependentFlagged": true
+  },
+  "questions": 22,
+  "cards": 22,
+  "toolChoices": 88,
+  "repairedIds": [
+    "GK2026-SW-14",
+    "GK2026-SW-17"
+  ],
+  "figureDependentCount": 7,
+  "hashes": {
+    "indexHtml": "a06104bf3ded175dc816324490e74799185dccf28edfc91c886c8e445617e075",
+    "cards": "742fcf1bf12868e355eadc3b58e0fde1061b3d029677b88b20113584a4fb4975",
+    "questions": "34c9b2994a10f125204e65fa46be39445ff082e3738df81a8915c585d87a22e8",
+    "vendor": "a4354ff94fd868aea0cc6eaaa79a57fda0588646fc46ee3700a349ee0a11cbe6"
+  },
+  "sizes": {
+    "indexHtml": 111051
+  }
+}

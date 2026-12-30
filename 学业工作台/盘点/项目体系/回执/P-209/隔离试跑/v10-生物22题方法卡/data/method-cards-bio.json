@@ -1,0 +1,1600 @@
+{
+  "schema": "p209/method-card/v0.2",
+  "subjectCode": "SW",
+  "title": "2026 湖北高考生物 A 级 · 22 题方法卡（试跑 v0.1）",
+  "baseDate": "2026-12-30",
+  "examDate": "2027-01-25",
+  "cards": [
+    {
+      "id": "M-SW-01",
+      "questionId": "GK2026-SW-01",
+      "short": "绿色生产·选非",
+      "firstLook": [
+        "设问选“不相符”，也就是找不符合绿色低碳的一项",
+        "四选项都是生产生活做法，逐项看资源利用、污染与碳排放",
+        "出口单选，先圈出最直接破坏环境的一项"
+      ],
+      "tool": {
+        "name": "分类判据法",
+        "family": "知识工具"
+      },
+      "toolChoices": [
+        {
+          "name": "分类判据法",
+          "correct": true,
+          "feedback": "对：把每项按“资源化/减污/增碳”分类，再对照绿色生产要求挑不相符项。"
+        },
+        {
+          "name": "调控链推断法",
+          "correct": false,
+          "feedback": "不对：本题没有基因—激素调控链，不需要顺链推导。"
+        },
+        {
+          "name": "读图对照法",
+          "correct": false,
+          "feedback": "不对：本题无图表数据，只有文字做法。"
+        },
+        {
+          "name": "实验思路法",
+          "correct": false,
+          "feedback": "不对：本题不是设计对照实验。"
+        }
+      ],
+      "thinking": [
+        "A 露天焚烧生活垃圾→产生有毒有害气体、烟尘与碳排放，违背绿色低碳",
+        "B 粪便发酵产沼气→废弃物资源化，并减少化石能源消耗，符合",
+        "C 生物防治控害→减少化学农药，符合绿色生产",
+        "D 桑基鱼塘模式→物质循环、能量多级利用，符合",
+        "题干要“不相符”，所以选 A"
+      ],
+      "answer": {
+        "form": "选择 A（不相符项）",
+        "check": "回看设问是不是“不相符”；A 是否唯一同时增加污染与碳排放的做法。"
+      },
+      "pitfalls": [
+        "把“不相符”看成“相符”，误选 B/C/D",
+        "把生态农业 D 误当不符合绿色低碳",
+        "认为沼气生产仍属高污染而排除 B"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-SW.json",
+          "itemId": "GK2026-SW-01"
+        },
+        {
+          "kind": "question-source",
+          "ref": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html"
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewedAt": null,
+        "methodLibrary": "self-authored-bio-v0.1",
+        "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+      },
+      "methodLibrary": "self-authored-bio-v0.1"
+    },
+    {
+      "id": "M-SW-02",
+      "questionId": "GK2026-SW-02",
+      "short": "信息传递·辨同",
+      "firstLook": [
+        "题干原型＝神经递质与突触后膜受体特异性结合",
+        "抓三个特征：信号分子、靶细胞膜受体、细胞间信息传递",
+        "设问要“最相似”，逐项匹配本质而非只看结合"
+      ],
+      "tool": {
+        "name": "模型匹配法",
+        "family": "思维工具"
+      },
+      "toolChoices": [
+        {
+          "name": "模型匹配法",
+          "correct": true,
+          "feedback": "对：把题干抽象成“信号分子—膜受体—跨细胞信息传递”模型，再逐项匹配。"
+        },
+        {
+          "name": "分类判据法",
+          "correct": false,
+          "feedback": "不对：只按物质化学本质分类，抓不住膜受体和跨细胞信息交流。"
+        },
+        {
+          "name": "读图对照法",
+          "correct": false,
+          "feedback": "不对：本题无图。"
+        },
+        {
+          "name": "实验思路法",
+          "correct": false,
+          "feedback": "不对：本题不是实验设计。"
+        }
+      ],
+      "thinking": [
+        "A 酶与底物结合：细胞内催化反应，不涉及细胞间信息传递与膜受体",
+        "B 抗原与抗体结合：免疫结合，不是信号分子与膜受体的信息传递",
+        "C 胰岛素与靶细胞膜上受体结合：信号分子＋膜受体＋跨细胞，三点全匹配",
+        "D mRNA 与核糖体结合：细胞内翻译过程，不是跨细胞信息交流",
+        "所以选 C"
+      ],
+      "answer": {
+        "form": "选择 C",
+        "check": "回查 C 是否同时满足：信号分子、靶细胞膜受体、细胞间信息传递。"
+      },
+      "pitfalls": [
+        "把酶—底物结合误当受体结合",
+        "把抗原—抗体结合误当细胞间信息传递",
+        "忽略“细胞间”限定而选 D"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-SW.json",
+          "itemId": "GK2026-SW-02"
+        },
+        {
+          "kind": "question-source",
+          "ref": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html"
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewedAt": null,
+        "methodLibrary": "self-authored-bio-v0.1",
+        "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+      },
+      "methodLibrary": "self-authored-bio-v0.1"
+    },
+    {
+      "id": "M-SW-03",
+      "questionId": "GK2026-SW-03",
+      "short": "类器官·推断",
+      "firstLook": [
+        "题干给类器官定义：干细胞体外分化、模拟真实器官部分结构与功能",
+        "四选项分别考离子分布、器官互作、定向分化、功能检测",
+        "设问选“错误”，要逐项核概念边界"
+      ],
+      "tool": {
+        "name": "概念边界法",
+        "family": "知识工具"
+      },
+      "toolChoices": [
+        {
+          "name": "概念边界法",
+          "correct": true,
+          "feedback": "对：用“动物细胞胞内高钾”和“结构—功能相适应”逐项划边界。"
+        },
+        {
+          "name": "调控链推断法",
+          "correct": false,
+          "feedback": "不对：本题没有多级调控链需要推。"
+        },
+        {
+          "name": "分离比分析法",
+          "correct": false,
+          "feedback": "不对：本题没有遗传分离比。"
+        },
+        {
+          "name": "读图对照法",
+          "correct": false,
+          "feedback": "不对：本题无图表。"
+        }
+      ],
+      "thinking": [
+        "A 动物细胞内钾离子浓度远高于细胞外基质；A 说基质高于胞内，说反了→错误",
+        "B 多种类器官可分别模拟不同器官，为研究器官间相互作用提供材料→正确",
+        "C 胰岛素由胰岛 B 细胞分泌，诱导更多干细胞向 B 细胞定向分化可增加分泌→正确",
+        "D 肾的核心功能之一是调节水盐平衡，检测该能力可初步判断培育是否成功→正确",
+        "选错误项，所以选 A"
+      ],
+      "answer": {
+        "form": "选择 A",
+        "check": "确认 A 把“胞内高钾、胞外低钾”说反；其余三项是否符合类器官的“部分结构与功能模拟”。"
+      },
+      "pitfalls": [
+        "把细胞内外钾离子浓度记反",
+        "把类器官“模拟部分结构功能”误读为完全等同真实器官",
+        "看到“更多分化”就误判 C 绝对化"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-SW.json",
+          "itemId": "GK2026-SW-03"
+        },
+        {
+          "kind": "question-source",
+          "ref": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html"
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewedAt": null,
+        "methodLibrary": "self-authored-bio-v0.1",
+        "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+      },
+      "methodLibrary": "self-authored-bio-v0.1"
+    },
+    {
+      "id": "M-SW-04",
+      "questionId": "GK2026-SW-04",
+      "short": "光合固碳·选非",
+      "firstLook": [
+        "主题：衣藻、蓝细菌等光合微生物固碳并制清洁燃料",
+        "抓选项关键词：光能转化效率与暗反应、优化 CO₂/温度、碳循环、规模化",
+        "设问选“错误”"
+      ],
+      "tool": {
+        "name": "因果链分析法",
+        "family": "思维工具"
+      },
+      "toolChoices": [
+        {
+          "name": "因果链分析法",
+          "correct": true,
+          "feedback": "对：按“光反应产 ATP/NADPH→暗反应消耗→反作用光反应”顺链判断。"
+        },
+        {
+          "name": "分离比分析法",
+          "correct": false,
+          "feedback": "不对：本题没有遗传比例。"
+        },
+        {
+          "name": "酶切图谱法",
+          "correct": false,
+          "feedback": "不对：本题没有基因工程酶切。"
+        },
+        {
+          "name": "图像识读法",
+          "correct": false,
+          "feedback": "不对：本题无图。"
+        }
+      ],
+      "thinking": [
+        "A 光反应与暗反应相互联系：暗反应受阻→ATP/NADPH 积累→反过来抑制光反应，光能转化效率与暗反应有关→A 错误",
+        "B CO₂ 是暗反应原料，温度影响酶活性，优化条件可提高衣藻固碳效率→正确",
+        "C 蓝细菌是自养生产者，固定 CO₂ 进入生物群落，促进碳循环与生态稳定→正确",
+        "D 蓝细菌与衣藻生长快、适应性强，是规模化生产生物柴油的基础→正确",
+        "选错误项，所以选 A"
+      ],
+      "answer": {
+        "form": "选择 A",
+        "check": "回查：光反应产物 ATP/NADPH 是否被暗反应消耗；暗反应受阻是否会反馈抑制光反应。"
+      },
+      "pitfalls": [
+        "把光反应和暗反应当成彼此独立",
+        "忽略暗反应受阻会通过产物积累抑制光反应",
+        "把蓝细菌误当分解者"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-SW.json",
+          "itemId": "GK2026-SW-04"
+        },
+        {
+          "kind": "question-source",
+          "ref": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html"
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewedAt": null,
+        "methodLibrary": "self-authored-bio-v0.1",
+        "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+      },
+      "methodLibrary": "self-authored-bio-v0.1"
+    },
+    {
+      "id": "M-SW-05",
+      "questionId": "GK2026-SW-05",
+      "short": "信号链·推断",
+      "firstLook": [
+        "材料链：线粒体 DNA 释放到细胞质→作信号分子→促 cGAMP 合成→诱导抗病毒蛋白基因表达",
+        "继续追踪：表达产物分泌到胞外→与邻近细胞膜受体结合→启动邻近细胞合成抑制病毒蛋白",
+        "四选项考跨膜、胞外 DNA 信号、细胞间交流、表达水平恒定"
+      ],
+      "tool": {
+        "name": "信息流追踪法",
+        "family": "思维工具"
+      },
+      "toolChoices": [
+        {
+          "name": "信息流追踪法",
+          "correct": true,
+          "feedback": "对：沿“DNA→cGAMP→基因表达→分泌→邻近细胞膜受体”逐环追踪物质与信息流。"
+        },
+        {
+          "name": "分离比分析法",
+          "correct": false,
+          "feedback": "不对：本题没有遗传分离比。"
+        },
+        {
+          "name": "酶切图谱法",
+          "correct": false,
+          "feedback": "不对：本题没有限制酶切图谱。"
+        },
+        {
+          "name": "表格读图法",
+          "correct": false,
+          "feedback": "不对：本题没有数据表。"
+        }
+      ],
+      "thinking": [
+        "A cGAMP 带负电，不能自由扩散通过磷脂双分子层→正确",
+        "B 线粒体 DNA 在细胞质可作信号分子，推导入胞外源 DNA 也可能具信号功能→正确",
+        "C 表达产物分泌后与邻近细胞膜受体结合，涉及细胞间信息交流→正确",
+        "D 线粒体 DNA 作信号会促进 cGAMP 合成，进而诱导抗病毒蛋白基因表达，表达水平不会恒定不变→错误",
+        "选错误项，所以选 D"
+      ],
+      "answer": {
+        "form": "选择 D",
+        "check": "回看 D：“表达水平恒定不变”是否与“诱导基因表达”矛盾。"
+      },
+      "pitfalls": [
+        "认为带电荷小分子可自由扩散跨膜",
+        "忽略分泌产物作用于邻近细胞属于细胞间信息交流",
+        "把信号分子误认为只在胞内起作用"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-SW.json",
+          "itemId": "GK2026-SW-05"
+        },
+        {
+          "kind": "question-source",
+          "ref": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html"
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewedAt": null,
+        "methodLibrary": "self-authored-bio-v0.1",
+        "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+      },
+      "methodLibrary": "self-authored-bio-v0.1"
+    },
+    {
+      "id": "M-SW-06",
+      "questionId": "GK2026-SW-06",
+      "short": "免疫细胞·辨析",
+      "firstLook": [
+        "题干：单核细胞入组织后才分化成巨噬细胞，巨噬细胞靠胞吞消灭胞外病原体",
+        "四选项考：胞吞消化与凋亡、内环境因子、全能性、抗体产生",
+        "设问选“正确”"
+      ],
+      "tool": {
+        "name": "概念边界法",
+        "family": "知识工具"
+      },
+      "toolChoices": [
+        {
+          "name": "概念边界法",
+          "correct": true,
+          "feedback": "对：逐项核对“凋亡/内环境/全能性/抗体产生细胞”的概念边界。"
+        },
+        {
+          "name": "调控链推断法",
+          "correct": false,
+          "feedback": "不对：本题没有多级基因调控链。"
+        },
+        {
+          "name": "表格读图法",
+          "correct": false,
+          "feedback": "不对：本题无数据表。"
+        },
+        {
+          "name": "实验思路法",
+          "correct": false,
+          "feedback": "不对：本题不是实验设计。"
+        }
+      ],
+      "thinking": [
+        "A 巨噬细胞胞吞病原体后靠溶酶体水解酶消化，不涉及细胞凋亡→错误",
+        "B 组织液属于内环境，其中的信号分子/细胞因子可参与单核细胞分化→正确",
+        "C 分化程度越低全能性越高，干细胞全能性应强于巨噬细胞→错误",
+        "D 抗体由浆细胞合成分泌，巨噬细胞不能产生抗体→错误",
+        "选正确项，所以选 B"
+      ],
+      "answer": {
+        "form": "选择 B",
+        "check": "回查：胞吞消化≠凋亡；抗体只由浆细胞产生；全能性与分化程度反向。"
+      },
+      "pitfalls": [
+        "把胞吞后的溶酶体消化误当细胞凋亡",
+        "误认为巨噬细胞能分泌抗体",
+        "把全能性高低与分化程度高低同向记忆"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-SW.json",
+          "itemId": "GK2026-SW-06"
+        },
+        {
+          "kind": "question-source",
+          "ref": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html"
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewedAt": null,
+        "methodLibrary": "self-authored-bio-v0.1",
+        "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+      },
+      "methodLibrary": "self-authored-bio-v0.1"
+    },
+    {
+      "id": "M-SW-07",
+      "questionId": "GK2026-SW-07",
+      "short": "酶促表格·判断",
+      "firstLook": [
+        "表格：底物浓度 6.3×10⁻⁶→1.0×10⁻²，反应速率 15→56→60→75→75",
+        "前提：实验在最适温度下测得",
+        "四选项考稀释酶液、改 37℃、加酶量、底物过高是否抑制"
+      ],
+      "tool": {
+        "name": "表格读图法",
+        "family": "知识工具"
+      },
+      "toolChoices": [
+        {
+          "name": "表格读图法",
+          "correct": true,
+          "feedback": "对：先看自变量、因变量与平台段，再判断各选项改变的条件落在哪一段。"
+        },
+        {
+          "name": "分离比分析法",
+          "correct": false,
+          "feedback": "不对：本题没有遗传分离比。"
+        },
+        {
+          "name": "酶切图谱法",
+          "correct": false,
+          "feedback": "不对：本题没有酶切位点图谱。"
+        },
+        {
+          "name": "图像识读法",
+          "correct": false,
+          "feedback": "不对：本题是数据表，不是结构图像。"
+        }
+      ],
+      "thinking": [
+        "由表：底物浓度升到 1.0×10⁻³、1.0×10⁻² 时速率均 75，已达平台；说明此时底物充足，限制因素转为酶浓度/酶量",
+        "A 1 号底物浓度低，稀释 10 倍使酶浓度下降→速率下降→正确",
+        "B 实验在最适温度下进行，改 37℃ 偏离最适温度→酶活性降低→速率下降→正确",
+        "C 4 号底物已充足，多加 1 倍酶量→速率升高→正确",
+        "D 底物从 1.0×10⁻³ 到 1.0×10⁻² 速率保持 75 未下降，不能说明底物过高不利→错误",
+        "选错误项，所以选 D"
+      ],
+      "answer": {
+        "form": "选择 D",
+        "check": "回查：平台段是“速率不再升高”，不是“速率下降”；4 号限制因素是否为酶量。"
+      },
+      "pitfalls": [
+        "把“速率不再升高”误读成“底物过高抑制”",
+        "忽略题干“最适温度”而以为 37℃ 更好",
+        "在 4 号底物充足时仍把底物浓度当限制因素"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-SW.json",
+          "itemId": "GK2026-SW-07"
+        },
+        {
+          "kind": "question-source",
+          "ref": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html"
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewedAt": null,
+        "methodLibrary": "self-authored-bio-v0.1",
+        "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+      },
+      "methodLibrary": "self-authored-bio-v0.1"
+    },
+    {
+      "id": "M-SW-08",
+      "questionId": "GK2026-SW-08",
+      "short": "调控链·推导",
+      "firstLook": [
+        "调控链：ARF2A —| MYB73 —| ACO1→乙烯→促进果实成熟",
+        "条件：敲除 ARF2A 基因",
+        "四选项考 MYB73/ACO1 升降与成熟提前/延迟"
+      ],
+      "tool": {
+        "name": "调控链推断法",
+        "family": "模型工具"
+      },
+      "toolChoices": [
+        {
+          "name": "调控链推断法",
+          "correct": true,
+          "feedback": "对：从敲除 ARF2A 解除抑制开始，沿两个“抑制”节点顺链推导。"
+        },
+        {
+          "name": "表格读图法",
+          "correct": false,
+          "feedback": "不对：本题没有数据表。"
+        },
+        {
+          "name": "酶切图谱法",
+          "correct": false,
+          "feedback": "不对：本题不是酶切构建。"
+        },
+        {
+          "name": "分离比分析法",
+          "correct": false,
+          "feedback": "不对：本题没有遗传比例。"
+        }
+      ],
+      "thinking": [
+        "敲除 ARF2A→解除 ARF2A 对 MYB73 转录的抑制→MYB73 表达上升",
+        "MYB73 上升→加强对 ACO1 表达的抑制→ACO1 表达下降",
+        "ACO1 下降→乙烯合成减少；乙烯促进成熟→果实成熟延迟",
+        "对应选项 B：MYB73 上升、ACO1 下降、成熟延迟"
+      ],
+      "answer": {
+        "form": "选择 B",
+        "check": "回查两处抑制：ARF2A 抑制 MYB73，MYB73 抑制 ACO1；两个“负负”要顺链算清。"
+      },
+      "pitfalls": [
+        "把敲除抑制因子误当作靶基因也下降",
+        "链条中两个抑制符号叠加时算反",
+        "忘记乙烯促进果实成熟"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-SW.json",
+          "itemId": "GK2026-SW-08"
+        },
+        {
+          "kind": "question-source",
+          "ref": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html"
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewedAt": null,
+        "methodLibrary": "self-authored-bio-v0.1",
+        "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+      },
+      "methodLibrary": "self-authored-bio-v0.1"
+    },
+    {
+      "id": "M-SW-09",
+      "questionId": "GK2026-SW-09",
+      "short": "NIPT·选非",
+      "firstLook": [
+        "题干：NIPT 抽孕妇血，对胎儿游离 DNA 测序，筛查染色体非整倍体、微缺失综合征",
+        "四选项考 13 三体、能否筛“各类遗传病”、安全性、富集胎儿 DNA",
+        "设问选“错误”，注意绝对词"
+      ],
+      "tool": {
+        "name": "限定词排除法",
+        "family": "思维工具"
+      },
+      "toolChoices": [
+        {
+          "name": "限定词排除法",
+          "correct": true,
+          "feedback": "对：抓“各类遗传病”这类全称绝对词，再对照 NIPT 的筛查范围排除。"
+        },
+        {
+          "name": "调控链推断法",
+          "correct": false,
+          "feedback": "不对：本题不涉及多级调控链。"
+        },
+        {
+          "name": "图像识读法",
+          "correct": false,
+          "feedback": "不对：本题无图。"
+        },
+        {
+          "name": "实验思路法",
+          "correct": false,
+          "feedback": "不对：本题不是实验设计。"
+        }
+      ],
+      "thinking": [
+        "A 13 三体综合征是 13 号染色体多一条的染色体非整倍体病，NIPT 可筛查→正确",
+        "B “各类遗传病”过于绝对；NIPT 主要筛查染色体异常，不能覆盖单基因、多基因等所有遗传病→错误",
+        "C NIPT 仅抽外周血，属无创；羊水穿刺有创、有风险→正确",
+        "D 富集胎儿游离 DNA 可降低母源 DNA 占比，减少干扰→正确",
+        "选错误项，所以选 B"
+      ],
+      "answer": {
+        "form": "选择 B",
+        "check": "确认 B 的“各类”是否把筛查范围无限扩大；NIPT 不是所有遗传病的通用确诊手段。"
+      },
+      "pitfalls": [
+        "没抓“各类”这个绝对词",
+        "误以为 NIPT 可筛查所有单基因遗传病",
+        "把羊水检查误当无创检查"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-SW.json",
+          "itemId": "GK2026-SW-09"
+        },
+        {
+          "kind": "question-source",
+          "ref": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html"
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewedAt": null,
+        "methodLibrary": "self-authored-bio-v0.1",
+        "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+      },
+      "methodLibrary": "self-authored-bio-v0.1"
+    },
+    {
+      "id": "M-SW-10",
+      "questionId": "GK2026-SW-10",
+      "short": "柱形图·对照",
+      "firstLook": [
+        "图依赖：题干给出两幅柱形图的文字摘要（最大净光合速率、光饱和点；三群落×三季）",
+        "先找准图例、纵轴指标与三群落高低顺序，再逐项对照",
+        "设问选“错误”，注意 D 考“移栽后光照变化”"
+      ],
+      "tool": {
+        "name": "读图对照法",
+        "family": "知识工具"
+      },
+      "toolChoices": [
+        {
+          "name": "读图对照法",
+          "correct": true,
+          "feedback": "对：先读纵轴与图例，再按“马尾松＞常绿阔叶林＞疏灌草丛”的光饱和点/净光合关系对照选项。"
+        },
+        {
+          "name": "酶切图谱法",
+          "correct": false,
+          "feedback": "不对：本题没有酶切位点。"
+        },
+        {
+          "name": "分离比分析法",
+          "correct": false,
+          "feedback": "不对：本题没有遗传比例。"
+        },
+        {
+          "name": "信息流追踪法",
+          "correct": false,
+          "feedback": "不对：本题不是信号通路追踪。"
+        }
+      ],
+      "thinking": [
+        "由图摘要：马尾松群落芒萁最大净光合与光饱和点最高→A 最适宜在马尾松林下生长，正确",
+        "B 不同群落光饱和点有差异，说明不同生境下芒萁生理状态不同→正确",
+        "C 疏灌草丛处演替初期，环境阻力小，演替速度快于顶极群落常绿阔叶林→正确",
+        "D 疏灌草丛芒萁适应较强光，移栽到常绿阔叶林林下弱光环境，净光合下降，不利于生物量积累→错误",
+        "选错误项，所以选 D"
+      ],
+      "answer": {
+        "form": "选择 D",
+        "check": "用图确认夏季三群落净光合/光饱和点高低；移栽题要转换到“林下光照变弱”。"
+      },
+      "pitfalls": [
+        "不看图例把三群落高低顺序记反",
+        "把演替初期误认为演替慢",
+        "忽略常绿阔叶林林下光照弱这一环境变化"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-SW.json",
+          "itemId": "GK2026-SW-10"
+        },
+        {
+          "kind": "question-source",
+          "ref": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html"
+        }
+      ],
+      "figureDependent": true,
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewedAt": null,
+        "methodLibrary": "self-authored-bio-v0.1",
+        "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+      },
+      "methodLibrary": "self-authored-bio-v0.1"
+    },
+    {
+      "id": "M-SW-11",
+      "questionId": "GK2026-SW-11",
+      "short": "抗衰老·选非",
+      "firstLook": [
+        "材料：改造人胚胎干细胞 FOXO3 基因→提高 FOXO3 蛋白稳定性→制 SRCs→输入老年食蟹猴→降低衰老标志物",
+        "四选项考：基因表达水平、SRCs 来源、衰老细胞特征、动物实验参考价值",
+        "设问选“错误”，注意“蛋白稳定性”与“表达水平”的区别"
+      ],
+      "tool": {
+        "name": "变量区分法",
+        "family": "思维工具"
+      },
+      "toolChoices": [
+        {
+          "name": "变量区分法",
+          "correct": true,
+          "feedback": "对：区分“蛋白稳定性提高（降解减慢）”与“基因表达水平提高（转录翻译增多）”两个变量。"
+        },
+        {
+          "name": "读图对照法",
+          "correct": false,
+          "feedback": "不对：本题无图表。"
+        },
+        {
+          "name": "分离比分析法",
+          "correct": false,
+          "feedback": "不对：本题没有遗传比例。"
+        },
+        {
+          "name": "表格读图法",
+          "correct": false,
+          "feedback": "不对：本题无数据表。"
+        }
+      ],
+      "thinking": [
+        "A 题干是提高 FOXO3 蛋白稳定性（降低降解速率），并未提高基因表达水平→A 错误",
+        "B SRCs 由经基因改造的人胚胎干细胞分化成成体细胞→正确",
+        "C 衰老细胞核体积增大、染色质收缩染色加深，可据此判断衰老状态→正确",
+        "D 食蟹猴与人类亲缘关系近，实验结果对人类抗衰老研究有重要参考价值→正确",
+        "选错误项，所以选 A"
+      ],
+      "answer": {
+        "form": "选择 A",
+        "check": "回查 A：题干说的是“蛋白稳定性”，不是“基因表达水平”。"
+      },
+      "pitfalls": [
+        "把蛋白稳定性提高等同于基因表达量提高",
+        "把 SRCs 误当直接取自成体猴细胞",
+        "认为动物实验结果对人类毫无参考价值"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-SW.json",
+          "itemId": "GK2026-SW-11"
+        },
+        {
+          "kind": "question-source",
+          "ref": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html"
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewedAt": null,
+        "methodLibrary": "self-authored-bio-v0.1",
+        "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+      },
+      "methodLibrary": "self-authored-bio-v0.1"
+    },
+    {
+      "id": "M-SW-12",
+      "questionId": "GK2026-SW-12",
+      "short": "免疫治疗·选非",
+      "firstLook": [
+        "材料：患者肿瘤新抗原基因→导入益生菌→肠道表达新抗原→激活特异性免疫→精准杀伤肿瘤",
+        "四选项考：益生菌安全性、个体化新抗原筛选、体内长期存活/免疫监视、树突状细胞呈递",
+        "设问选“错误”"
+      ],
+      "tool": {
+        "name": "概念边界法",
+        "family": "知识工具"
+      },
+      "toolChoices": [
+        {
+          "name": "概念边界法",
+          "correct": true,
+          "feedback": "对：逐项核对“外来工程菌会被免疫清除”“免疫监视是免疫系统功能”两个边界。"
+        },
+        {
+          "name": "读图对照法",
+          "correct": false,
+          "feedback": "不对：本题无图。"
+        },
+        {
+          "name": "酶切图谱法",
+          "correct": false,
+          "feedback": "不对：本题不考酶切构建。"
+        },
+        {
+          "name": "分离比分析法",
+          "correct": false,
+          "feedback": "不对：本题没有遗传分离比。"
+        }
+      ],
+      "thinking": [
+        "A 益生菌对人体有益、天然安全性较高，适合作为受体菌→正确",
+        "B 不同患者肿瘤新抗原不同，个体化治疗需针对患者筛选特定新抗原→正确",
+        "C 工程菌是外来异物，会被免疫系统识别清除，不能长期存活；免疫监视是人体免疫系统功能，不是工程菌功能→错误",
+        "D 树突状细胞摄取加工新抗原，呈递给辅助性 T 细胞，激活特异性免疫→正确",
+        "选错误项，所以选 C"
+      ],
+      "answer": {
+        "form": "选择 C",
+        "check": "回查 C 两处错误：工程菌能否长期存活；免疫监视的主体是谁。"
+      },
+      "pitfalls": [
+        "把治疗用工程菌当成可永久定植的正常菌群",
+        "混淆免疫监视主体，把人体免疫功能安到工程菌上",
+        "以为抗原只能呈递给 B 细胞"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-SW.json",
+          "itemId": "GK2026-SW-12"
+        },
+        {
+          "kind": "question-source",
+          "ref": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html"
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewedAt": null,
+        "methodLibrary": "self-authored-bio-v0.1",
+        "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+      },
+      "methodLibrary": "self-authored-bio-v0.1"
+    },
+    {
+      "id": "M-SW-13",
+      "questionId": "GK2026-SW-13",
+      "short": "寄生生态·选非",
+      "firstLook": [
+        "材料：菟丝子寄生于大豆→根系富集固氮菌与病原菌→大豆积累黄酮（抑制菟丝子与镰刀菌）; 施氮肥或接根瘤菌可缓解寄生抑制",
+        "四选项考系统性防御、氮需求、微生物群落与入侵、生态位分化/种间竞争",
+        "设问选“错误”，先锁定种间关系是寄生还是竞争"
+      ],
+      "tool": {
+        "name": "生态位概念法",
+        "family": "知识工具"
+      },
+      "toolChoices": [
+        {
+          "name": "生态位概念法",
+          "correct": true,
+          "feedback": "对：先判菟丝子与大豆是寄生不是竞争，再核对生态位分化说法是否成立。"
+        },
+        {
+          "name": "调控链推断法",
+          "correct": false,
+          "feedback": "不对：本题不是基因—激素调控链。"
+        },
+        {
+          "name": "读图对照法",
+          "correct": false,
+          "feedback": "不对：本题无图表。"
+        },
+        {
+          "name": "分离比分析法",
+          "correct": false,
+          "feedback": "不对：本题没有遗传比例。"
+        }
+      ],
+      "thinking": [
+        "A 寄生诱导黄酮积累并富集固氮有益菌，属大豆系统性防御反应→正确",
+        "B 施氮肥、接根瘤菌能缓解寄生对生长的抑制，说明寄生驱使大豆提升氮需求→正确",
+        "C 寄生改变根系微生物群落结构并富集潜在病原菌，可能造成病原微生物入侵→正确",
+        "D 菟丝子与大豆是寄生关系，不是种间竞争；黄酮积累是防御，与生态位分化无关→错误",
+        "选错误项，所以选 D"
+      ],
+      "answer": {
+        "form": "选择 D",
+        "check": "回查 D：二者种间关系是寄生不是竞争；黄酮是防御物质，不能推出生态位分化。"
+      },
+      "pitfalls": [
+        "看到“生态位”就默认存在竞争",
+        "把菟丝子与大豆的寄生关系误判为竞争",
+        "认为黄酮积累只是有利无害、忽略其防御属性"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-SW.json",
+          "itemId": "GK2026-SW-13"
+        },
+        {
+          "kind": "question-source",
+          "ref": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html"
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewedAt": null,
+        "methodLibrary": "self-authored-bio-v0.1",
+        "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+      },
+      "methodLibrary": "self-authored-bio-v0.1"
+    },
+    {
+      "id": "M-SW-14",
+      "questionId": "GK2026-SW-14",
+      "short": "易位图像·判断",
+      "firstLook": [
+        "图依赖：2 号染色体 A-B 与 6 号 C-D 移接，形成 A-D 与 C-B；①②③为不同分裂时期染色体状态",
+        "关键图像特征：①呈十字形联会，②③为不同染色体组合",
+        "设问选“错误”，重点区分有丝分裂与减数分裂联会"
+      ],
+      "tool": {
+        "name": "图像识读法",
+        "family": "知识工具"
+      },
+      "toolChoices": [
+        {
+          "name": "图像识读法",
+          "correct": true,
+          "feedback": "对：先认图中的“十字形联会”属于减数分裂同源配对，再逐项判断①②③。"
+        },
+        {
+          "name": "表格读图法",
+          "correct": false,
+          "feedback": "不对：本题是结构示意图，不是数据表。"
+        },
+        {
+          "name": "分离比分析法",
+          "correct": false,
+          "feedback": "不对：本题没有杂交分离比。"
+        },
+        {
+          "name": "酶切图谱法",
+          "correct": false,
+          "feedback": "不对：本题不是基因工程酶切。"
+        }
+      ],
+      "thinking": [
+        "A 染色体移接属于染色体结构变异中的易位，是可遗传变异来源之一→正确",
+        "B 移接后减数分裂中非同源染色体自由组合，可产生缺失部分基因的生殖细胞→正确",
+        "C ①中十字形结构是联会配对，联会是减数第一次分裂前期特有，有丝分裂不发生→C 错误",
+        "D 减数分裂可产生含②（正常 2/6 组合）或③（易位 2/6 组合）的配子→正确",
+        "选错误项，所以选 C"
+      ],
+      "answer": {
+        "form": "选择 C",
+        "check": "回查①：十字形联会只出现在减数分裂前期，不能代表有丝分裂。"
+      },
+      "pitfalls": [
+        "把联会十字形当成有丝分裂中期的染色体",
+        "把染色体移接误当基因突变",
+        "误认为移接后一定不能产生可育配子"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-SW.json",
+          "itemId": "GK2026-SW-14"
+        },
+        {
+          "kind": "question-source",
+          "ref": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html"
+        }
+      ],
+      "figureDependent": true,
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewedAt": null,
+        "methodLibrary": "self-authored-bio-v0.1",
+        "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+      },
+      "methodLibrary": "self-authored-bio-v0.1"
+    },
+    {
+      "id": "M-SW-15",
+      "questionId": "GK2026-SW-15",
+      "short": "嫁接实验·对照",
+      "firstLook": [
+        "图/表依赖：接穗（WT/突变体）×砧木（WT/突变体）四组；砧木接种 TMV；测接穗 NHP 与 SAR",
+        "对照逻辑：看接穗 NHP 来源是自身合成还是砧木运输",
+        "四选项考添 NHP、运输、反向接种、未接种 TMV 情形；设问选“错误”"
+      ],
+      "tool": {
+        "name": "对照实验法",
+        "family": "知识工具"
+      },
+      "toolChoices": [
+        {
+          "name": "对照实验法",
+          "correct": true,
+          "feedback": "对：按第 1—4 组接穗/砧木基因型与 NHP、SAR 结果做对照，逐项检验因果。"
+        },
+        {
+          "name": "酶切图谱法",
+          "correct": false,
+          "feedback": "不对：本题没有酶切位点。"
+        },
+        {
+          "name": "分离比分析法",
+          "correct": false,
+          "feedback": "不对：本题没有遗传比例。"
+        },
+        {
+          "name": "图像识读法",
+          "correct": false,
+          "feedback": "不对：本题主要靠对照表逻辑，不是结构图识读。"
+        }
+      ],
+      "thinking": [
+        "四组结果：1 WT/WT（接穗有 NHP、建 SAR）；2 mut/mut（无、未建）；3 WT/mut（无、未建）；4 mut/WT（有、建立）",
+        "第 3 组 WT 接穗本身能建 SAR，但缺 NHP；补 NHP 后能建→A 正确",
+        "第 4 组突变体接穗自身不能合成 NHP，却出现 NHP 并建 SAR→砧木 NHP 可运到接穗诱导 SAR→B 正确",
+        "第 4 组接穗是突变体，接 TMV 也不能合成 NHP，不能诱导砧木建立 SAR→C 正确",
+        "D 野生型砧木不接种 TMV 就不会被侵染产生 NHP，接穗无 NHP 不能建 SAR→D 错误",
+        "选错误项，所以选 D"
+      ],
+      "answer": {
+        "form": "选择 D",
+        "check": "回查 D：SAR 的触发需要病原体侵染；野生型砧木不接种 TMV 不会产生可移动 NHP 信号。"
+      },
+      "pitfalls": [
+        "忽略第 3/4 组显示 NHP 可由砧木运输到接穗",
+        "认为野生型不接种也能组成型产生 NHP",
+        "把突变体接穗当成完全不能建立 SAR（第 4 组可建立）"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-SW.json",
+          "itemId": "GK2026-SW-15"
+        },
+        {
+          "kind": "question-source",
+          "ref": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html"
+        }
+      ],
+      "figureDependent": true,
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewedAt": null,
+        "methodLibrary": "self-authored-bio-v0.1",
+        "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+      },
+      "methodLibrary": "self-authored-bio-v0.1"
+    },
+    {
+      "id": "M-SW-16",
+      "questionId": "GK2026-SW-16",
+      "short": "脑机接口·判断",
+      "firstLook": [
+        "材料：BCI 建立脑—机信息通道；患者脑控机械臂、上肢肌力提升",
+        "四选项考隐私保护、S 区/W 区、电信号解析难点、神经胶质细胞",
+        "设问选“正确”"
+      ],
+      "tool": {
+        "name": "功能定位法",
+        "family": "知识工具"
+      },
+      "toolChoices": [
+        {
+          "name": "功能定位法",
+          "correct": true,
+          "feedback": "对：把脑功能精确落到分区（S 区说话、W 区书写），并定位 BCI 的信号采集来源。"
+        },
+        {
+          "name": "分离比分析法",
+          "correct": false,
+          "feedback": "不对：本题没有遗传比例。"
+        },
+        {
+          "name": "酶切图谱法",
+          "correct": false,
+          "feedback": "不对：本题没有酶切。"
+        },
+        {
+          "name": "表格读图法",
+          "correct": false,
+          "feedback": "不对：本题无数据表。"
+        }
+      ],
+      "thinking": [
+        "A 脑电信号包含健康与思维隐私，必须保密→错误",
+        "B 写字由书写性语言中枢 W 区控制，S 区控制说话→错误",
+        "C 精准识别、解析大脑发出的特异性电信号是 BCI 帮助恢复运动功能的核心难点→正确",
+        "D 神经电信号由神经元产生和传导，神经胶质细胞主要支持营养保护→错误",
+        "选正确项，所以选 C"
+      ],
+      "answer": {
+        "form": "选择 C",
+        "check": "回查语言中枢：S 区管说话、W 区管写字；电信号主要来自神经元。"
+      },
+      "pitfalls": [
+        "把 S 区误当书写中枢（W 区）",
+        "认为胶质细胞数量多就主要产生电信号",
+        "忽略脑电数据隐私风险"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-SW.json",
+          "itemId": "GK2026-SW-16"
+        },
+        {
+          "kind": "question-source",
+          "ref": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html"
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewedAt": null,
+        "methodLibrary": "self-authored-bio-v0.1",
+        "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+      },
+      "methodLibrary": "self-authored-bio-v0.1"
+    },
+    {
+      "id": "M-SW-17",
+      "questionId": "GK2026-SW-17",
+      "short": "分离比·分析",
+      "firstLook": [
+        "材料：纯合亲本 AAYYRR×aayyrr→F1 自交；按 A/a 基因型分三组统计 Y/y 与 R/r 分离比",
+        "表中 Y/y 三组均 3∶1；R/r 三组分别为 24∶1、21∶4、9∶16",
+        "四选项考总圆皱比、aa 黄色占比、A-Y 是否独立、A-R 是否自由组合"
+      ],
+      "tool": {
+        "name": "分离比分析法",
+        "family": "模型工具"
+      },
+      "toolChoices": [
+        {
+          "name": "分离比分析法",
+          "correct": true,
+          "feedback": "对：按 AA∶Aa∶aa=1∶2∶1 加权计算总圆皱比，并用三组 R/r 比偏离 3∶1 判断连锁。"
+        },
+        {
+          "name": "酶切图谱法",
+          "correct": false,
+          "feedback": "不对：本题没有酶切。"
+        },
+        {
+          "name": "读图对照法",
+          "correct": false,
+          "feedback": "不对：本题是数据表，不是柱形图。"
+        },
+        {
+          "name": "信息流追踪法",
+          "correct": false,
+          "feedback": "不对：本题不是信号通路。"
+        }
+      ],
+      "thinking": [
+        "Y/y 在 AA、Aa、aa 三组均 3∶1，与 A/a 无关→A/a 与 Y/y 位于两对同源染色体上，独立分配→C 正确",
+        "R/r 在三组分别为 24∶1、21∶4、9∶16，差异极大，均偏离 3∶1→A/a 与 R/r 连锁，不遵循自由组合→D 错误",
+        "总圆粒比 = 1/4×24/25 + 1/2×21/25 + 1/4×9/25 = 75/100 = 3/4，总圆∶皱 = 3∶1，不是 18∶7→A 错误",
+        "aa 占 1/4，黄色占 3/4→aa 黄色种子占 1/4×3/4 = 3/16，不是 1/8→B 错误",
+        "选正确项，所以选 C"
+      ],
+      "answer": {
+        "form": "选择 C",
+        "check": "回查加权：总圆粒 = 1/4×24/25 + 1/2×21/25 + 1/4×9/25；aa 黄色占比 = 1/4×3/4。"
+      },
+      "pitfalls": [
+        "只看 AA 组 24∶1 就误推总比例为 3∶1",
+        "计算总圆皱比时漏掉 1∶2∶1 的权重",
+        "忽略 R/r 三组比例差异大，误判 A-R 遵循自由组合"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-SW.json",
+          "itemId": "GK2026-SW-17"
+        },
+        {
+          "kind": "question-source",
+          "ref": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html"
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewedAt": null,
+        "methodLibrary": "self-authored-bio-v0.1",
+        "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+      },
+      "methodLibrary": "self-authored-bio-v0.1"
+    },
+    {
+      "id": "M-SW-18",
+      "questionId": "GK2026-SW-18",
+      "short": "引物酶切·判断",
+      "firstLook": [
+        "图依赖：基因 A 线状（标 F1、XhoⅠ、AgeⅠ、F2 与转录方向）；质粒 P 环状（ScaⅠ、PvuⅠ在 Amp^R 内、启动子、ori、XhoⅠ、AccⅠ、XbaⅠ、HindⅢ）",
+        "构建目标：目的基因正向插入、转录方向与启动子一致、不破坏目的基因与抗性标记",
+        "四选项考 F1/F2 的 5' 端应带哪种酶切位点"
+      ],
+      "tool": {
+        "name": "酶切图谱法",
+        "family": "知识工具"
+      },
+      "toolChoices": [
+        {
+          "name": "酶切图谱法",
+          "correct": true,
+          "feedback": "对：先排除位于目的基因内部和抗性基因内部的酶，再按启动子—转录方向匹配引物端位点。"
+        },
+        {
+          "name": "分离比分析法",
+          "correct": false,
+          "feedback": "不对：本题没有遗传分离比。"
+        },
+        {
+          "name": "表格读图法",
+          "correct": false,
+          "feedback": "不对：本题是酶切图谱，不是数据表。"
+        },
+        {
+          "name": "信息流追踪法",
+          "correct": false,
+          "feedback": "不对：本题不是细胞信号追踪。"
+        }
+      ],
+      "thinking": [
+        "基因 A 内部有 XhoⅠ 位点→不能用 XhoⅠ 切目的基因，否则破坏基因 A→A 错",
+        "PvuⅠ、ScaⅠ位于质粒 Amp^R 抗性基因内→选用会破坏标记基因，影响筛选→D 错",
+        "为正向插入并使转录方向与启动子一致：F1（下游端）5' 端带 HindⅢ，F2（上游端）5' 端带 XbaⅠ→B 正确",
+        "C 的 AccⅠ/HindⅢ 位点组合方向相反，会导致反向连接或方向不符→C 错",
+        "选正确项，所以选 B"
+      ],
+      "answer": {
+        "form": "选择 B",
+        "check": "回查三件事：目的基因内部 XhoⅠ不能切；Amp^R 内 PvuⅠ/ScaⅠ不能切；引物 5' 端位点要与启动子—转录方向对应。"
+      },
+      "pitfalls": [
+        "忽略 XhoⅠ 位于目的基因内部",
+        "只看质粒上酶切位点齐全，不看启动子与转录方向",
+        "没注意 PvuⅠ/ScaⅠ会破坏 Amp^R 标记基因"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-SW.json",
+          "itemId": "GK2026-SW-18"
+        },
+        {
+          "kind": "question-source",
+          "ref": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html"
+        }
+      ],
+      "figureDependent": true,
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewedAt": null,
+        "methodLibrary": "self-authored-bio-v0.1",
+        "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+      },
+      "methodLibrary": "self-authored-bio-v0.1"
+    },
+    {
+      "id": "M-SW-19",
+      "questionId": "GK2026-SW-19",
+      "short": "基因定位·交集",
+      "firstLook": [
+        "图依赖：实验一图 1 电泳（A、C、F 有 L 基因条带）；图 2 融合细胞含人染色体表；实验二图 3 荧光探针（同一条染色体两个信号点）",
+        "五问：融合诱导剂、含 L 基因细胞、基因定位、观察时期与双信号原因、表观遗传",
+        "定位题用“阳性株共有、阴性株共有缺”的交集法"
+      ],
+      "tool": {
+        "name": "交集定位法",
+        "family": "模型工具"
+      },
+      "toolChoices": [
+        {
+          "name": "交集定位法",
+          "correct": true,
+          "feedback": "对：把图 1 阳性细胞 A/C/F 与图 2 染色体表取交集，找出阳性组共有而阴性组均缺的染色体。"
+        },
+        {
+          "name": "分离比分析法",
+          "correct": false,
+          "feedback": "不对：本题没有遗传比例。"
+        },
+        {
+          "name": "调控链推断法",
+          "correct": false,
+          "feedback": "不对：本题不是基因调控链。"
+        },
+        {
+          "name": "表格读图法",
+          "correct": false,
+          "feedback": "不对：本题需电泳图＋染色体表＋荧光图三图交叉，不只是读表。"
+        }
+      ],
+      "thinking": [
+        "(1) 诱导人细胞与鼠细胞融合的化学试剂：聚乙二醇（PEG）",
+        "(2) 图 1 中与“人细胞”条带位置对应、有 L 基因条带的是 A、C、F",
+        "(3) A、C、F 均含人 2 号染色体，B、D、E 均不含人 2 号染色体→L 基因定位在人 2 号染色体",
+        "(4) 观察染色体形态数目最清晰选有丝分裂中期；每条染色体出现两个信号点：DNA 复制后每条染色体含两条姐妹染色单体，各结合探针",
+        "(5) 基因甲基化修饰增加、表达降低而 DNA 序列未变→表观遗传"
+      ],
+      "answer": {
+        "form": "(1) 聚乙二醇（PEG）；(2) A、C、F；(3) 2；(4) ①中 ②有丝分裂中期每条染色体含两条染色单体，分别与探针结合；(5) 表观遗传",
+        "check": "第(3)问逐一核：阳性组 A/C/F 是否都有 2 号；阴性组 B/D/E 是否都没有 2 号；其他染色体是否有同样对应。"
+      },
+      "pitfalls": [
+        "诱导剂写灭活病毒（题问化学试剂，应写 PEG）",
+        "双信号解释成“两条同源染色体”或“基因扩增”",
+        "把表观遗传写成基因突变/染色体变异"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-SW.json",
+          "itemId": "GK2026-SW-19"
+        },
+        {
+          "kind": "question-source",
+          "ref": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html"
+        }
+      ],
+      "figureDependent": true,
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewedAt": null,
+        "methodLibrary": "self-authored-bio-v0.1",
+        "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+      },
+      "methodLibrary": "self-authored-bio-v0.1"
+    },
+    {
+      "id": "M-SW-20",
+      "questionId": "GK2026-SW-20",
+      "short": "种群生态·作答",
+      "firstLook": [
+        "材料：黑背鸥由啄食鲸尸变为主动攻击活体南露脊鲸（尤其幼崽）；鲸出生率降约 8%、生殖间隔 3→2 年、改变游泳呼吸姿势、头部厚鲸胝保护",
+        "四问：捕食的生态学意义、密度制约判断与原因、生态位是否改变及原因、保护措施",
+        "作答按问分点，判断词先写，再给一句材料依据"
+      ],
+      "tool": {
+        "name": "材料对应法",
+        "family": "思维工具"
+      },
+      "toolChoices": [
+        {
+          "name": "材料对应法",
+          "correct": true,
+          "feedback": "对：每问先定概念（捕食意义/密度制约/生态位/就地保护），再回材料找对应事实作答。"
+        },
+        {
+          "name": "酶切图谱法",
+          "correct": false,
+          "feedback": "不对：本题没有酶切。"
+        },
+        {
+          "name": "分离比分析法",
+          "correct": false,
+          "feedback": "不对：本题没有遗传比例。"
+        },
+        {
+          "name": "信息流追踪法",
+          "correct": false,
+          "feedback": "不对：本题不是细胞信号通路。"
+        }
+      ],
+      "thinking": [
+        "(1) 捕食的生态学意义：调节黑背鸥与南露脊鲸两个种群的数量，促进二者协同进化，维持生态系统稳定",
+        "(2) 黑背鸥以南露脊鲸幼崽为食，食物属于密度制约因素→填“密度制约”；原因：黑背鸥对南露脊鲸的捕食/种群增长与南露脊鲸种群数量有关",
+        "(3) 生态位包括资源、空间、行为与种间关系；南露脊鲸改变生殖周期与游泳呼吸行为，且与黑背鸥由食尸关系变为被主动攻击→生态位发生改变",
+        "(4) 保护濒危物种切实可行：建立自然保护区（就地保护，保护栖息环境、提高环境容纳量）"
+      ],
+      "answer": {
+        "form": "(1) 调节两个种群数量、促进协同进化、维持生态系统稳定；(2) ①密度制约 ②捕食强度/食物资源随南露脊鲸种群数量变化；(3) ①发生改变 ②生殖周期与游泳呼吸行为改变，且与黑背鸥的种间关系改变；(4) 建立自然保护区",
+        "check": "第(2)问填“密度制约”；第(3)问先写“发生改变”，原因须同时有行为改变与种间关系改变；第(4)问写就地保护。"
+      },
+      "pitfalls": [
+        "把食物因素误判为非密度制约",
+        "生态位只想到空间位置，漏行为与种间关系",
+        "保护措施写“大量捕杀黑背鸥”等不可行或违背保护原则的做法"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-SW.json",
+          "itemId": "GK2026-SW-20"
+        },
+        {
+          "kind": "question-source",
+          "ref": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html"
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewedAt": null,
+        "methodLibrary": "self-authored-bio-v0.1",
+        "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+      },
+      "methodLibrary": "self-authored-bio-v0.1"
+    },
+    {
+      "id": "M-SW-21",
+      "questionId": "GK2026-SW-21",
+      "short": "实验设计·验证",
+      "firstLook": [
+        "图依赖：Ubl 敲除得 ubl；A/B 图测 Ubl 与 UblΔ 对蛋白 J、T 的催化效率；C/D 图测 4℃ 下 WT、ubl、UblΔ 存活率与磷含量",
+        "四问：低温下突变体磷含量变化及原因、J 含量与耐寒性的相关性及实验思路、基因与性状关系、农业意义",
+        "实验设计题按“分组—变量处理—对照—相同条件—观测指标”作答"
+      ],
+      "tool": {
+        "name": "实验思路法",
+        "family": "模型工具"
+      },
+      "toolChoices": [
+        {
+          "name": "实验思路法",
+          "correct": true,
+          "feedback": "对：先由 C/D 图推相关方向，再按单一变量与对照原则写出三组实验思路。"
+        },
+        {
+          "name": "分离比分析法",
+          "correct": false,
+          "feedback": "不对：本题没有杂交分离比。"
+        },
+        {
+          "name": "酶切图谱法",
+          "correct": false,
+          "feedback": "不对：本题是柱形图，不是酶切图谱。"
+        },
+        {
+          "name": "读图对照法",
+          "correct": false,
+          "feedback": "不对：虽然要读图，但第(2)问核心是设计验证实验，实验思路法更贴合。"
+        }
+      ],
+      "thinking": [
+        "(1) 图 D：4℃ 下 ubl 磷含量高于 WT→升高；原因：ubl 的 Ubl 功能缺失，不能泛素化降解磷转运蛋白 T，T 积累，促进玉米对磷的吸收",
+        "(2) Ubl 缺失→蛋白 J 不能被降解而积累；图 C 中 ubl 存活率最低→蛋白 J 含量与耐寒性呈负相关；验证：生理状态相同的 WT 均分三组，分别过表达 J、敲除 J、不作处理（对照），4℃ 培养后比较三组存活率",
+        "(3) Ubl 是泛素连接酶，通过催化靶蛋白降解影响低温响应与磷吸收→基因通过控制酶的合成控制代谢过程，进而控制生物体性状",
+        "(4) 农业意义：可扩大玉米种植区域（北方/高海拔低温地区），降低低温冻害减产，提高低温地区产量"
+      ],
+      "answer": {
+        "form": "(1) 升高；ubl 的 Ubl 功能缺失，不能降解磷转运蛋白 T，T 含量高，促进磷吸收；(2) 负相关；将生理状态相同的 WT 均分三组，分别过表达 J、敲除 J、不做处理（对照），4℃ 培养一段时间后统计比较存活率；(3) 基因通过控制酶的合成控制代谢过程，进而控制生物体性状；(4) 扩大种植区域、降低低温减产（一点即可）",
+        "check": "(2) 必须有对照、只改变 J 含量、4℃ 低温培养、观测存活率；相关方向与图 C 对照（ubl 存活率最低、J 积累最多）。"
+      },
+      "pitfalls": [
+        "把蛋白 J 含量与耐寒性误判为正相关",
+        "实验思路缺对照组或缺少观测指标（存活率）",
+        "第(3)问答成“基因直接控制蛋白质结构”，漏“酶→代谢→性状”"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-SW.json",
+          "itemId": "GK2026-SW-21"
+        },
+        {
+          "kind": "question-source",
+          "ref": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html"
+        }
+      ],
+      "figureDependent": true,
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewedAt": null,
+        "methodLibrary": "self-authored-bio-v0.1",
+        "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+      },
+      "methodLibrary": "self-authored-bio-v0.1"
+    },
+    {
+      "id": "M-SW-22",
+      "questionId": "GK2026-SW-22",
+      "short": "碱基编辑·匹配",
+      "firstLook": [
+        "图依赖：CaMKⅡδ 第 281/282 位 Met 与过度活化有关；ABE 在向导 RNA 引导下使位点①② A→G，Met→Val；图 1 给 sgRNA1/6 配对区，图 2 给两向导对①②的编辑效率",
+        "五问：化学本质、心肌特异性启动子目的、sgRNA1 序列、选 sgRNA 及理由、镰状细胞贫血机理与靶细胞",
+        "先抓目标“同时改①②两个位点”，再对照图 2 效率匹配向导"
+      ],
+      "tool": {
+        "name": "条件匹配法",
+        "family": "模型工具"
+      },
+      "toolChoices": [
+        {
+          "name": "条件匹配法",
+          "correct": true,
+          "feedback": "对：把“同时编辑位点①②”作为硬条件，对照图 2 两向导效率选 sgRNA6，并按 RNA 碱基互补配序列。"
+        },
+        {
+          "name": "分离比分析法",
+          "correct": false,
+          "feedback": "不对：本题没有遗传分离比。"
+        },
+        {
+          "name": "表格读图法",
+          "correct": false,
+          "feedback": "不对：本题是多图＋序列配对，不只是表格读数。"
+        },
+        {
+          "name": "信息流追踪法",
+          "correct": false,
+          "feedback": "不对：本题不是细胞信号通路追踪。"
+        }
+      ],
+      "thinking": [
+        "(1) CaMKⅡδ 是蛋白激酶，化学本质为蛋白质",
+        "(2) 心肌特异性启动子驱动 ABE 仅在心肌细胞表达，避免编辑其他组织细胞产生副作用",
+        "(3) sgRNA 与 DNA 模板链互补且 RNA 含 U 不含 T：5'-GUCUGUGCAUCAUGGAAGC-3'→C",
+        "(4) 图 2：sgRNA1 只对位点①高效、位点②极低；sgRNA6 对位点①和②均高效→要同时编辑 281、282 两个 Met，选 sgRNA6",
+        "(5) 镰状细胞贫血：控制血红蛋白合成的基因发生基因突变（碱基对替换）→血红蛋白结构异常；导入造血干细胞，因其可分化为红细胞"
+      ],
+      "answer": {
+        "form": "(1) 蛋白质；(2) 使 ABE 仅在心肌细胞表达，避免影响其他细胞正常功能；(3) C；(4) sgRNA6；理由：sgRNA6 对位点①②均有较高编辑效率，可同时使两个 Met 变为 Val，而 sgRNA1 对位点②编辑效率极低；(5) ①控制血红蛋白合成的基因发生基因突变 ②造血干细胞",
+        "check": "(3) 确认 RNA 序列含 U 不含 T； (4) 理由必须对应图 2 两位点效率与“需同时编辑①②”；(5) 靶细胞是造血干细胞而非成熟红细胞。"
+      },
+      "pitfalls": [
+        "sgRNA 序列选成含 T 的 DNA 序列",
+        "只选对位点①高效的 sgRNA1，忽略位点②",
+        "镰状细胞贫血答成染色体变异",
+        "靶细胞写成成熟红细胞（无细胞核，难以编辑）"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-SW.json",
+          "itemId": "GK2026-SW-22"
+        },
+        {
+          "kind": "question-source",
+          "ref": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html"
+        }
+      ],
+      "figureDependent": true,
+      "review": {
+        "status": "draft",
+        "reviewer": null,
+        "reviewedAt": null,
+        "methodLibrary": "self-authored-bio-v0.1",
+        "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+      },
+      "methodLibrary": "self-authored-bio-v0.1"
+    }
+  ]
+}

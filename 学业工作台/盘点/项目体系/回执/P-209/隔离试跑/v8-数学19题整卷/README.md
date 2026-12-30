@@ -23,6 +23,17 @@ node verify.mjs
 - 验收脚本设计（2026-12-30 第三轮改按多选部分给分口径）：19 题全部作答；第 3 题故意选错（A，标准答案 C）得 0/5；第 10 题多选只选 B（标准答案 BC）得部分分 **3/6**；第 9 题 ACD、第 11 题 BCD 全对；其余填空全对 → 客观自动判 **65 / 73**、未全对 2 题（03 错题 + 10 部分得分）；主观自评刻意设为 完整 3 / 部分会 1 / 不会 1；第 3 题错因「概念不清」、第 10 题错因「漏选（部分得分）」→ 生成 `2026-12-31` 回炉任务（`R2_RELEARN`，含 `GK2026-SX-03`、`GK2026-SX-10`）→ 刷新恢复 → 回炉答 C 与 BC 通过，下次复习 `2027-01-02`。
 - 运行证据：`evidence/runtime-evidence.json`（20,091 B，sha256 `173bd354572c2ff6af1063c10475248fb7280d08f8751749b7bfd3ccc3d093f8`）。
 
+### 2.1 P-200 适配器投影自检（第五轮补）
+
+```powershell
+node p200-adapter-check.mjs
+```
+
+- 结果：**`P209_V8_P200_ADAPTER_PASS` 14/14**，证据 `evidence/p200-adapter-check.json`。
+- 与 v6 同口径：fixture-only 3 条占位题关系（`GK2026-SX-03/04/05`，非 P-401 正式题关系）；3 题适配事件信封六键齐全、`refs.evidenceMode=auto`、`value.self=false`，未登记 `examId/score/maxScore` 只进 `localOnly`；其余 11 道客观题全部以 `E_QUESTION_RELATION` 拒绝，不伪造题关系。
+- v8 特有点：运行时错题为 `GK2026-SX-03`（0/5）与 `GK2026-SX-10`（部分得分 3/6，来自 `partialPill`）；`localOnly.score` 记 Q10=3。全量错题 `[03,10]` 投影时，因 Q10 尚无 fixture 题关系，适配器按规则以 `E_QUESTION_RELATION` 拒绝（不补假映射）；仅 Q3 的 fixture 投影得到 1 个 P-204 单元任务 `SX-4-4-relearn`，P-201 项 `reasonCode=R2/source=dueQueue`，本地 `source=p209-v8-exam` 只留 `localOnly`。
+- 边界：fixture-only，不代表 P-401 正式题关系已就绪；正式接入仍需 P-401 题关系表全量。
+
 ## 三、文件哈希（2026-12-30 最终构建）
 
 | 文件 | 字节 | SHA-256 |

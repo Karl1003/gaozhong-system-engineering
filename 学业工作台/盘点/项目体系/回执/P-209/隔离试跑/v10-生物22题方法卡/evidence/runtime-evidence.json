@@ -1,0 +1,876 @@
+{
+  "schema": "p209/v10-bio-runtime-evidence/v0.1",
+  "startedAt": "2026-12-30T13:51:01.742Z",
+  "finishedAt": "2026-12-30T13:51:13.752Z",
+  "edgeVersion": "Microsoft Edge 157.0.4341.42",
+  "url": "file:///E:/%E9%AB%98%E4%B8%AD%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E7%9B%98%E7%82%B9/%E9%A1%B9%E7%9B%AE%E4%BD%93%E7%B3%BB/%E5%9B%9E%E6%89%A7/P-209/%E9%9A%94%E7%A6%BB%E8%AF%95%E8%B7%91/v10-%E7%94%9F%E7%89%A922%E9%A2%98%E6%96%B9%E6%B3%95%E5%8D%A1/index.html",
+  "totalAssertions": 34,
+  "passed": 34,
+  "failed": 0,
+  "pageErrors": [],
+  "consoleErrors": [],
+  "steps": [
+    {
+      "at": "2026-12-30T13:51:04.869Z",
+      "step": "open",
+      "questionId": "GK2026-SW-01",
+      "cardCount": 22
+    },
+    {
+      "at": "2026-12-30T13:51:04.964Z",
+      "step": "reveal-look",
+      "selector": "#btnRevealLook",
+      "lookCount": 3
+    },
+    {
+      "at": "2026-12-30T13:51:05.447Z",
+      "step": "pick-tool",
+      "wrongFeedback": "✗ 不对：本题没有基因—激素调控链，不需要顺链推导。",
+      "rightFeedback": "✓ 对：把每项按“资源化/减污/增碳”分类，再对照绿色生产要求挑不相符项。"
+    },
+    {
+      "at": "2026-12-30T13:51:06.008Z",
+      "step": "full-card",
+      "lookCount": 3,
+      "thinkCount": 5,
+      "answerLength": 124
+    },
+    {
+      "at": "2026-12-30T13:51:07.519Z",
+      "step": "review-calibration",
+      "errorOptions": 9,
+      "relearnQueue": "待回炉 1 题01 绿色生产·选非概念不清",
+      "passedQueue": "暂无回炉题"
+    },
+    {
+      "at": "2026-12-30T13:51:11.945Z",
+      "step": "switch-all-cards",
+      "count": 22
+    }
+  ],
+  "assertions": [
+    {
+      "name": "页面标题为生物做题方法论教练",
+      "ok": true,
+      "observed": "生物做题方法论教练"
+    },
+    {
+      "name": "侧栏显示 22 张题卡",
+      "ok": true,
+      "observed": 22
+    },
+    {
+      "name": "初始显示第 1 题 GK2026-SW-01",
+      "ok": true,
+      "observed": "GK2026-SW-01"
+    },
+    {
+      "name": "进度条显示 5 个环节",
+      "ok": true,
+      "observed": 5
+    },
+    {
+      "name": "未选工具前思考步锁定且按钮禁用",
+      "ok": true,
+      "observed": {
+        "title": "生物做题方法论教练",
+        "cardCount": 22,
+        "questionId": "GK2026-SW-01",
+        "progressSegs": 5,
+        "thinkLocked": true,
+        "thinkDisabled": true,
+        "lookHidden": true,
+        "reviewLocked": true,
+        "reviewDisabled": true,
+        "queueText": "暂无回炉题"
+      }
+    },
+    {
+      "name": "未展开作答前回顾步锁定且按钮禁用",
+      "ok": true,
+      "observed": {
+        "title": "生物做题方法论教练",
+        "cardCount": 22,
+        "questionId": "GK2026-SW-01",
+        "progressSegs": 5,
+        "thinkLocked": true,
+        "thinkDisabled": true,
+        "lookHidden": true,
+        "reviewLocked": true,
+        "reviewDisabled": true,
+        "queueText": "暂无回炉题"
+      }
+    },
+    {
+      "name": "初始判据列表收起",
+      "ok": true,
+      "observed": true
+    },
+    {
+      "name": "初始回炉队列为空",
+      "ok": true,
+      "observed": "暂无回炉题"
+    },
+    {
+      "name": "展开判据后显示至少 3 条判据",
+      "ok": true,
+      "observed": 3
+    },
+    {
+      "name": "选错工具显示 ✗ 及原因",
+      "ok": true,
+      "observed": "✗ 不对：本题没有基因—激素调控链，不需要顺链推导。"
+    },
+    {
+      "name": "选错工具不解除思考锁定",
+      "ok": true,
+      "observed": {
+        "locked": true,
+        "disabled": true
+      }
+    },
+    {
+      "name": "选对工具显示 ✓ 及原因",
+      "ok": true,
+      "observed": "✓ 对：把每项按“资源化/减污/增碳”分类，再对照绿色生产要求挑不相符项。"
+    },
+    {
+      "name": "选对工具解锁思考步",
+      "ok": true,
+      "observed": {
+        "locked": false,
+        "disabled": false,
+        "progress": [
+          "M-SW-01"
+        ]
+      }
+    },
+    {
+      "name": "选对工具后进度写入 localStorage",
+      "ok": true,
+      "observed": [
+        "M-SW-01"
+      ]
+    },
+    {
+      "name": "首点埋点记录首点选错、2 次尝试与 1 个错选工具",
+      "ok": true,
+      "observed": {
+        "firstToolMs": 534,
+        "firstToolCorrect": false,
+        "firstToolName": "调控链推断法",
+        "wrongTools": [
+          "调控链推断法"
+        ],
+        "attempts": 2,
+        "lastAt": "2026-12-30T13:51:05.353Z"
+      }
+    },
+    {
+      "name": "展开思考链显示至少 3 步",
+      "ok": true,
+      "observed": 5
+    },
+    {
+      "name": "展开作答规范显示答案形态/检查点/易错点",
+      "ok": true,
+      "observed": "答案形态：选择 A（不相符项）\n      检查点：回看设问是不是“不相符”；A 是否唯一同时增加污染与碳排放的做法。\n      易错点：把“不相符”看成“相符”，误选 B/C/D把生态农业 D 误当不符合绿色低碳认为沼气生产仍属高污染而"
+    },
+    {
+      "name": "作答展开后回顾/校准步解锁",
+      "ok": true,
+      "observed": {
+        "locked": false,
+        "disabled": false
+      }
+    },
+    {
+      "name": "回顾/校准展示场内检查 4 条",
+      "ok": true,
+      "observed": {
+        "visible": true,
+        "checkCount": 4,
+        "optionCount": 9,
+        "checkText": "\n      对齐问法：选择 A（不相符项）\n      检查点：回看设问是不是“不相符”；A 是否唯一同时增加污染与碳排放的做法。\n      易错点：把“不相符”看成“相符”，误选 B/C/D；把生态农业 D 误当不符合绿色低碳；认为沼气生产仍属高污染而排除 B\n      通用检查：回代 / 范围 / 单位 / 取等条件 / 题号对齐。"
+      }
+    },
+    {
+      "name": "场后校准含错因 8 类（含无错与工具选错）",
+      "ok": true,
+      "observed": 9
+    },
+    {
+      "name": "保存需回炉记录并显示反馈",
+      "ok": true,
+      "observed": "已保存：需回炉（概念不清）。已加入侧栏回炉队列，明天先复测。"
+    },
+    {
+      "name": "回炉队列显示 1 题且题卡带 ↻ 标记",
+      "ok": true,
+      "observed": {
+        "queue": "待回炉 1 题01 绿色生产·选非概念不清",
+        "cardClass": "cardBtn active done relearn"
+      }
+    },
+    {
+      "name": "复测遮住答案并锁定后续步骤，保留回炉记录",
+      "ok": true,
+      "observed": {
+        "lookHidden": true,
+        "toolCorrect": 0,
+        "thinkLocked": true,
+        "answerHidden": true,
+        "reviewLocked": true,
+        "storedStatus": "relearn"
+      }
+    },
+    {
+      "name": "复测保存为回顾通过",
+      "ok": true,
+      "observed": "已保存：回顾通过 ✓ 不再留在回炉队列。"
+    },
+    {
+      "name": "通过后移出回炉队列并带 ★ 标记",
+      "ok": true,
+      "observed": {
+        "queue": "暂无回炉题",
+        "cardClass": "cardBtn active done mastered"
+      }
+    },
+    {
+      "name": "22 张题卡均可切换并绑定正确题目",
+      "ok": true,
+      "observed": [
+        {
+          "idx": 0,
+          "qid": "GK2026-SW-01",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true,
+          "reviewLocked": true
+        },
+        {
+          "idx": 1,
+          "qid": "GK2026-SW-02",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true,
+          "reviewLocked": true
+        },
+        {
+          "idx": 2,
+          "qid": "GK2026-SW-03",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true,
+          "reviewLocked": true
+        },
+        {
+          "idx": 3,
+          "qid": "GK2026-SW-04",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true,
+          "reviewLocked": true
+        },
+        {
+          "idx": 4,
+          "qid": "GK2026-SW-05",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true,
+          "reviewLocked": true
+        },
+        {
+          "idx": 5,
+          "qid": "GK2026-SW-06",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true,
+          "reviewLocked": true
+        },
+        {
+          "idx": 6,
+          "qid": "GK2026-SW-07",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true,
+          "reviewLocked": true
+        },
+        {
+          "idx": 7,
+          "qid": "GK2026-SW-08",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true,
+          "reviewLocked": true
+        },
+        {
+          "idx": 8,
+          "qid": "GK2026-SW-09",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true,
+          "reviewLocked": true
+        },
+        {
+          "idx": 9,
+          "qid": "GK2026-SW-10",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true,
+          "reviewLocked": true
+        },
+        {
+          "idx": 10,
+          "qid": "GK2026-SW-11",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true,
+          "reviewLocked": true
+        },
+        {
+          "idx": 11,
+          "qid": "GK2026-SW-12",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true,
+          "reviewLocked": true
+        },
+        {
+          "idx": 12,
+          "qid": "GK2026-SW-13",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true,
+          "reviewLocked": true
+        },
+        {
+          "idx": 13,
+          "qid": "GK2026-SW-14",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true,
+          "reviewLocked": true
+        },
+        {
+          "idx": 14,
+          "qid": "GK2026-SW-15",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true,
+          "reviewLocked": true
+        },
+        {
+          "idx": 15,
+          "qid": "GK2026-SW-16",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true,
+          "reviewLocked": true
+        },
+        {
+          "idx": 16,
+          "qid": "GK2026-SW-17",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true,
+          "reviewLocked": true
+        },
+        {
+          "idx": 17,
+          "qid": "GK2026-SW-18",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true,
+          "reviewLocked": true
+        },
+        {
+          "idx": 18,
+          "qid": "GK2026-SW-19",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true,
+          "reviewLocked": true
+        },
+        {
+          "idx": 19,
+          "qid": "GK2026-SW-20",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true,
+          "reviewLocked": true
+        },
+        {
+          "idx": 20,
+          "qid": "GK2026-SW-21",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true,
+          "reviewLocked": true
+        },
+        {
+          "idx": 21,
+          "qid": "GK2026-SW-22",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true,
+          "reviewLocked": true
+        }
+      ]
+    },
+    {
+      "name": "第 7 题数据表渲染为 HTML 表格且无原始分隔行",
+      "ok": true,
+      "observed": {
+        "rows": 3,
+        "rawPipe": false
+      }
+    },
+    {
+      "name": "第 14 题题干错位已修复且显示图依赖提示",
+      "ok": true,
+      "observed": {
+        "stem": "如图所示，某二倍体细胞中的一条 2 号染色体的 B 区段与 6 号染色体的 D 区段发生移接。①②③表示该细胞分裂不同时期的染色体状态。（见图：上部为移接过程——移接前 2 号染色体为 A-B，6 号染色体为 C-D；移接后 2 号染色体为 A-D，6 号染色体为 C-B。下部为三种染色体状态：①呈十字形联会配对结构（两对同源染色体交叉联会）；②为一条含D 区段的染色体（无同源染色体配对）；③为一条含 A、B 区段的染色体）下列叙述错误的是（　　）A. 染色体移接是生物变异的来源之一B. 染色体移接可产生基因缺失的生殖细胞C. ①代表该细胞有丝分裂时 2 号和 6 号染色体状态D. 该细胞减数分裂后可产生含有②或③所示染色体的配子",
+        "optA": "A. 染色体移接是生物变异的来源之一",
+        "figChip": "图依赖·以原卷图为准"
+      }
+    },
+    {
+      "name": "第 22 题显示图依赖提示且图表文字保留",
+      "ok": true,
+      "observed": {
+        "figChip": "图依赖·以原卷图为准",
+        "hasSub": true
+      }
+    },
+    {
+      "name": "刷新后完成标记保留 1 张",
+      "ok": true,
+      "observed": {
+        "done": 1,
+        "mastered": 1,
+        "stored": [
+          "M-SW-01"
+        ],
+        "review": {
+          "M-SW-01": {
+            "errorType": "无错（回顾通过）",
+            "thought": "复测时先圈“不相符”，再按绿色低碳判据排除",
+            "rule": "选非题：先看设问正反，再按绿色低碳判据逐项排除",
+            "nextAction": "先圈设问正反，再逐项判污染与碳排放",
+            "status": "passed",
+            "at": "2026-12-30"
+          }
+        },
+        "metrics": {
+          "M-SW-01": {
+            "firstToolMs": 534,
+            "firstToolCorrect": false,
+            "firstToolName": "调控链推断法",
+            "wrongTools": [
+              "调控链推断法"
+            ],
+            "attempts": 3,
+            "lastAt": "2026-12-30T13:51:06.707Z"
+          }
+        },
+        "summary": "已记录 1 题首点：首点选对 0 题，首点选错 1 题；平均首点用时 1 秒",
+        "queue": "暂无回炉题"
+      }
+    },
+    {
+      "name": "刷新后回顾通过记录保留且回炉队列为空",
+      "ok": true,
+      "observed": {
+        "mastered": 1,
+        "review": {
+          "errorType": "无错（回顾通过）",
+          "thought": "复测时先圈“不相符”，再按绿色低碳判据排除",
+          "rule": "选非题：先看设问正反，再按绿色低碳判据逐项排除",
+          "nextAction": "先圈设问正反，再逐项判污染与碳排放",
+          "status": "passed",
+          "at": "2026-12-30"
+        },
+        "queue": "暂无回炉题"
+      }
+    },
+    {
+      "name": "刷新后首点/计时记录保留且摘要正确",
+      "ok": true,
+      "observed": {
+        "metric": {
+          "firstToolMs": 534,
+          "firstToolCorrect": false,
+          "firstToolName": "调控链推断法",
+          "wrongTools": [
+            "调控链推断法"
+          ],
+          "attempts": 3,
+          "lastAt": "2026-12-30T13:51:06.707Z"
+        },
+        "summary": "已记录 1 题首点：首点选对 0 题，首点选错 1 题；平均首点用时 1 秒"
+      }
+    },
+    {
+      "name": "页面无异常",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "无 error 控制台日志",
+      "ok": true,
+      "observed": []
+    }
+  ],
+  "dom": {
+    "initial": {
+      "title": "生物做题方法论教练",
+      "cardCount": 22,
+      "questionId": "GK2026-SW-01",
+      "progressSegs": 5,
+      "thinkLocked": true,
+      "thinkDisabled": true,
+      "lookHidden": true,
+      "reviewLocked": true,
+      "reviewDisabled": true,
+      "queueText": "暂无回炉题"
+    },
+    "review": {
+      "revPanel": {
+        "visible": true,
+        "checkCount": 4,
+        "optionCount": 9,
+        "checkText": "\n      对齐问法：选择 A（不相符项）\n      检查点：回看设问是不是“不相符”；A 是否唯一同时增加污染与碳排放的做法。\n      易错点：把“不相符”看成“相符”，误选 B/C/D；把生态农业 D 误当不符合绿色低碳；认为沼气生产仍属高污染而排除 B\n      通用检查：回代 / 范围 / 单位 / 取等条件 / 题号对齐。"
+      },
+      "savedRelearn": {
+        "feedback": "已保存：需回炉（概念不清）。已加入侧栏回炉队列，明天先复测。",
+        "stored": {
+          "M-SW-01": {
+            "errorType": "概念不清",
+            "thought": "把“露天焚烧”当成一般处理方式，没先按绿色低碳要求逐项判污染与碳排放",
+            "rule": "选非题先圈“不相符”，再按绿色低碳/资源化逐项分类",
+            "nextAction": "先圈设问正反，再按绿色低碳判据逐项排除",
+            "status": "relearn",
+            "at": "2026-12-30"
+          }
+        },
+        "queue": "待回炉 1 题01 绿色生产·选非概念不清",
+        "queueBtns": 1,
+        "cardClass": "cardBtn active done relearn"
+      },
+      "afterRetest": {
+        "lookHidden": true,
+        "toolCorrect": 0,
+        "thinkLocked": true,
+        "answerHidden": true,
+        "reviewLocked": true,
+        "storedStatus": "relearn"
+      },
+      "savedPass": {
+        "feedback": "已保存：回顾通过 ✓ 不再留在回炉队列。",
+        "stored": {
+          "M-SW-01": {
+            "errorType": "无错（回顾通过）",
+            "thought": "复测时先圈“不相符”，再按绿色低碳判据排除",
+            "rule": "选非题：先看设问正反，再按绿色低碳判据逐项排除",
+            "nextAction": "先圈设问正反，再逐项判污染与碳排放",
+            "status": "passed",
+            "at": "2026-12-30"
+          }
+        },
+        "queue": "暂无回炉题",
+        "queueBtns": 0,
+        "cardClass": "cardBtn active done mastered"
+      }
+    }
+  },
+  "switchResults": [
+    {
+      "idx": 0,
+      "qid": "GK2026-SW-01",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true
+    },
+    {
+      "idx": 1,
+      "qid": "GK2026-SW-02",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true
+    },
+    {
+      "idx": 2,
+      "qid": "GK2026-SW-03",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true
+    },
+    {
+      "idx": 3,
+      "qid": "GK2026-SW-04",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true
+    },
+    {
+      "idx": 4,
+      "qid": "GK2026-SW-05",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true
+    },
+    {
+      "idx": 5,
+      "qid": "GK2026-SW-06",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true
+    },
+    {
+      "idx": 6,
+      "qid": "GK2026-SW-07",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true
+    },
+    {
+      "idx": 7,
+      "qid": "GK2026-SW-08",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true
+    },
+    {
+      "idx": 8,
+      "qid": "GK2026-SW-09",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true
+    },
+    {
+      "idx": 9,
+      "qid": "GK2026-SW-10",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true
+    },
+    {
+      "idx": 10,
+      "qid": "GK2026-SW-11",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true
+    },
+    {
+      "idx": 11,
+      "qid": "GK2026-SW-12",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true
+    },
+    {
+      "idx": 12,
+      "qid": "GK2026-SW-13",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true
+    },
+    {
+      "idx": 13,
+      "qid": "GK2026-SW-14",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true
+    },
+    {
+      "idx": 14,
+      "qid": "GK2026-SW-15",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true
+    },
+    {
+      "idx": 15,
+      "qid": "GK2026-SW-16",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true
+    },
+    {
+      "idx": 16,
+      "qid": "GK2026-SW-17",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true
+    },
+    {
+      "idx": 17,
+      "qid": "GK2026-SW-18",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true
+    },
+    {
+      "idx": 18,
+      "qid": "GK2026-SW-19",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true
+    },
+    {
+      "idx": 19,
+      "qid": "GK2026-SW-20",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true
+    },
+    {
+      "idx": 20,
+      "qid": "GK2026-SW-21",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true
+    },
+    {
+      "idx": 21,
+      "qid": "GK2026-SW-22",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true
+    }
+  ],
+  "afterReload": {
+    "done": 1,
+    "mastered": 1,
+    "stored": [
+      "M-SW-01"
+    ],
+    "review": {
+      "M-SW-01": {
+        "errorType": "无错（回顾通过）",
+        "thought": "复测时先圈“不相符”，再按绿色低碳判据排除",
+        "rule": "选非题：先看设问正反，再按绿色低碳判据逐项排除",
+        "nextAction": "先圈设问正反，再逐项判污染与碳排放",
+        "status": "passed",
+        "at": "2026-12-30"
+      }
+    },
+    "metrics": {
+      "M-SW-01": {
+        "firstToolMs": 534,
+        "firstToolCorrect": false,
+        "firstToolName": "调控链推断法",
+        "wrongTools": [
+          "调控链推断法"
+        ],
+        "attempts": 3,
+        "lastAt": "2026-12-30T13:51:06.707Z"
+      }
+    },
+    "summary": "已记录 1 题首点：首点选对 0 题，首点选错 1 题；平均首点用时 1 秒",
+    "queue": "暂无回炉题"
+  },
+  "screenshots": [
+    {
+      "file": "evidence/v10-bio-tool-wrong.png",
+      "bytes": 129996
+    },
+    {
+      "file": "evidence/v10-bio-method-pass.png",
+      "bytes": 133465
+    },
+    {
+      "file": "evidence/v10-bio-review-relearn.png",
+      "bytes": 133982
+    },
+    {
+      "file": "evidence/v10-bio-review-passed.png",
+      "bytes": 130551
+    },
+    {
+      "file": "evidence/v10-bio-last-card.png",
+      "bytes": 122087
+    },
+    {
+      "file": "evidence/v10-bio-table-q7.png",
+      "bytes": 126830
+    },
+    {
+      "file": "evidence/v10-bio-figure-q14.png",
+      "bytes": 139617
+    },
+    {
+      "file": "evidence/v10-bio-figure-q22.png",
+      "bytes": 161946
+    }
+  ],
+  "verdict": "P209_V10_BIO_METHOD_RUNTIME_PASS"
+}

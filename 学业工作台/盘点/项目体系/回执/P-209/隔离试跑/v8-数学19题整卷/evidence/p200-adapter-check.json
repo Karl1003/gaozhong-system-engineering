@@ -1,0 +1,540 @@
+{
+  "schema": "p209/v8-p200-adapter-check/v0.1",
+  "generatedAt": "2026-12-30T21:45:00+08:00",
+  "adapterSchemaPath": "回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs",
+  "fixtureNotice": "fixture-only：fixtureRelations 沿用 P-200 参考适配器自检占位（仅 GK2026-SX-03/04/05），不是 P-401 正式题关系；未给关系的题一律要求拒绝，不伪造。Q10 部分得分 3/6 来自 v8 运行态故事线 partialPill，仅记 localOnly.score，不进 canonical。",
+  "source": {
+    "questions": "v8-数学19题整卷/questions.json",
+    "runtime": "v8-数学19题整卷/evidence/runtime-evidence.json"
+  },
+  "objectiveCount": 14,
+  "wrongIds": [
+    "GK2026-SX-03",
+    "GK2026-SX-10"
+  ],
+  "partialPill": "部分正确 +3 / 6 分",
+  "adapted": [
+    {
+      "questionId": "GK2026-SX-03",
+      "correct": false,
+      "score": 0,
+      "event": {
+        "id": "evt_v8_0003",
+        "ts": "2026-12-30T21:45:00+08:00",
+        "kind": "quiz_attempt",
+        "refs": {
+          "questionId": "GK2026-SX-03",
+          "subject": "SX",
+          "secId": "SX-4-4",
+          "typeId": "SX-4-4-T1",
+          "level": "A",
+          "unitId": "SX-4-4",
+          "evidenceMode": "auto"
+        },
+        "value": {
+          "mode": "practice",
+          "self": false,
+          "correct": false,
+          "result": "wrong",
+          "gradedBy": "auto",
+          "answerRuleVersion": "single-exact-v1",
+          "response": "C"
+        },
+        "sessionId": "sess_p209_v8_20261230"
+      },
+      "localOnly": {
+        "examId": "GK2026-SX",
+        "score": 0,
+        "maxScore": 5,
+        "at": "2026-12-30T21:45:00+08:00"
+      },
+      "droppedUnregistered": [
+        "refs.examId",
+        "value.score",
+        "value.maxScore"
+      ],
+      "pendingRegistrationUsed": [
+        "refs.evidenceMode",
+        "value.gradedBy"
+      ]
+    },
+    {
+      "questionId": "GK2026-SX-04",
+      "correct": true,
+      "score": 5,
+      "event": {
+        "id": "evt_v8_0004",
+        "ts": "2026-12-30T21:45:00+08:00",
+        "kind": "quiz_attempt",
+        "refs": {
+          "questionId": "GK2026-SX-04",
+          "subject": "SX",
+          "secId": "SX-4-5",
+          "typeId": "SX-4-5-T1",
+          "level": "A",
+          "unitId": "SX-4-5",
+          "evidenceMode": "auto"
+        },
+        "value": {
+          "mode": "practice",
+          "self": false,
+          "correct": true,
+          "result": "correct",
+          "gradedBy": "auto",
+          "answerRuleVersion": "single-exact-v1",
+          "response": "D"
+        },
+        "sessionId": "sess_p209_v8_20261230"
+      },
+      "localOnly": {
+        "examId": "GK2026-SX",
+        "score": 5,
+        "maxScore": 5,
+        "at": "2026-12-30T21:45:00+08:00"
+      },
+      "droppedUnregistered": [
+        "refs.examId",
+        "value.score",
+        "value.maxScore"
+      ],
+      "pendingRegistrationUsed": [
+        "refs.evidenceMode",
+        "value.gradedBy"
+      ]
+    },
+    {
+      "questionId": "GK2026-SX-05",
+      "correct": true,
+      "score": 5,
+      "event": {
+        "id": "evt_v8_0005",
+        "ts": "2026-12-30T21:45:00+08:00",
+        "kind": "quiz_attempt",
+        "refs": {
+          "questionId": "GK2026-SX-05",
+          "subject": "SX",
+          "secId": "SX-4-5",
+          "typeId": "SX-4-5-T2",
+          "level": "B",
+          "unitId": "SX-4-5",
+          "evidenceMode": "auto"
+        },
+        "value": {
+          "mode": "practice",
+          "self": false,
+          "correct": true,
+          "result": "correct",
+          "gradedBy": "auto",
+          "answerRuleVersion": "single-exact-v1",
+          "response": "D"
+        },
+        "sessionId": "sess_p209_v8_20261230"
+      },
+      "localOnly": {
+        "examId": "GK2026-SX",
+        "score": 5,
+        "maxScore": 5,
+        "at": "2026-12-30T21:45:00+08:00"
+      },
+      "droppedUnregistered": [
+        "refs.examId",
+        "value.score",
+        "value.maxScore"
+      ],
+      "pendingRegistrationUsed": [
+        "refs.evidenceMode",
+        "value.gradedBy"
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "questionId": "GK2026-SX-01",
+      "expected": "E_QUESTION_RELATION",
+      "observed": "E_QUESTION_RELATION"
+    },
+    {
+      "questionId": "GK2026-SX-02",
+      "expected": "E_QUESTION_RELATION",
+      "observed": "E_QUESTION_RELATION"
+    },
+    {
+      "questionId": "GK2026-SX-06",
+      "expected": "E_QUESTION_RELATION",
+      "observed": "E_QUESTION_RELATION"
+    },
+    {
+      "questionId": "GK2026-SX-07",
+      "expected": "E_QUESTION_RELATION",
+      "observed": "E_QUESTION_RELATION"
+    },
+    {
+      "questionId": "GK2026-SX-08",
+      "expected": "E_QUESTION_RELATION",
+      "observed": "E_QUESTION_RELATION"
+    },
+    {
+      "questionId": "GK2026-SX-09",
+      "expected": "E_QUESTION_RELATION",
+      "observed": "E_QUESTION_RELATION"
+    },
+    {
+      "questionId": "GK2026-SX-10",
+      "expected": "E_QUESTION_RELATION",
+      "observed": "E_QUESTION_RELATION"
+    },
+    {
+      "questionId": "GK2026-SX-11",
+      "expected": "E_QUESTION_RELATION",
+      "observed": "E_QUESTION_RELATION"
+    },
+    {
+      "questionId": "GK2026-SX-12",
+      "expected": "E_QUESTION_RELATION",
+      "observed": "E_QUESTION_RELATION"
+    },
+    {
+      "questionId": "GK2026-SX-13",
+      "expected": "E_QUESTION_RELATION",
+      "observed": "E_QUESTION_RELATION"
+    },
+    {
+      "questionId": "GK2026-SX-14",
+      "expected": "E_QUESTION_RELATION",
+      "observed": "E_QUESTION_RELATION"
+    }
+  ],
+  "fullProjectionRejected": "E_QUESTION_RELATION",
+  "reviewProjection": {
+    "tasks": [
+      {
+        "p204Task": {
+          "taskId": "SX-4-4-relearn",
+          "unitId": "SX-4-4",
+          "kind": "relearn",
+          "reasonCode": "R2_RELEARN",
+          "reasonLabel": "错题回炉",
+          "title": "回炉：重做 1 道客观错题（自动判分）",
+          "shortTitle": "错题回炉",
+          "minutes": 5,
+          "questionIds": [
+            "GK2026-SX-03"
+          ],
+          "source": "relearn",
+          "due": "2026-12-31",
+          "href": "index.html#relearn"
+        },
+        "p201Item": {
+          "unitId": "SX-4-4",
+          "taskId": "SX-4-4-relearn",
+          "title": "回炉：重做 1 道客观错题（自动判分）",
+          "reasonCode": "R2",
+          "minutes": 5,
+          "source": "dueQueue"
+        }
+      }
+    ],
+    "localOnly": {
+      "id": "p209-v8-review-fixture-q3-2026-12-31",
+      "taskId": null,
+      "dueDate": "2026-12-31",
+      "status": "pending",
+      "passedAt": null,
+      "nextDue": null,
+      "source": "p209-v8-exam"
+    },
+    "contractNotes": {
+      "dueDate": "P-204 relearnTask 的 due 取任务出现当天 today；本地 dueDate 仅 UI 显示",
+      "status": "P-204 不接收外部 status 写入；状态由客观证据/判定派生",
+      "nextDue": "由 ReviewEngine 计算，本地 nextDue 不外写",
+      "source": "P-204 用 relearn，P-201 投影用 dueQueue；p209-v6-exam 仅留本地层"
+    }
+  },
+  "assertions": [
+    {
+      "label": "v8 客观题共 14 题",
+      "ok": true,
+      "observed": 14
+    },
+    {
+      "label": "v8 运行时错题读自 evidence：GK2026-SX-03 与 GK2026-SX-10",
+      "ok": true,
+      "observed": [
+        "GK2026-SX-03",
+        "GK2026-SX-10"
+      ]
+    },
+    {
+      "label": "v8 Q10 部分得分与运行时 partialPill 一致（+3 / 6）",
+      "ok": true,
+      "observed": "部分正确 +3 / 6 分"
+    },
+    {
+      "label": "3 条 fixture 题关系全部适配并通过 validateP203Event",
+      "ok": true,
+      "observed": [
+        {
+          "id": "GK2026-SX-03",
+          "valid": true,
+          "errors": []
+        },
+        {
+          "id": "GK2026-SX-04",
+          "valid": true,
+          "errors": []
+        },
+        {
+          "id": "GK2026-SX-05",
+          "valid": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "label": "3 条适配事件信封六键齐全且无顶层 evidenceMode/at",
+      "ok": true,
+      "observed": [
+        [
+          "id",
+          "ts",
+          "kind",
+          "refs",
+          "value",
+          "sessionId"
+        ],
+        [
+          "id",
+          "ts",
+          "kind",
+          "refs",
+          "value",
+          "sessionId"
+        ],
+        [
+          "id",
+          "ts",
+          "kind",
+          "refs",
+          "value",
+          "sessionId"
+        ]
+      ]
+    },
+    {
+      "label": "3 条适配事件 refs.evidenceMode=auto 且 refs 含 subject/secId/typeId/level/unitId",
+      "ok": true,
+      "observed": [
+        {
+          "questionId": "GK2026-SX-03",
+          "subject": "SX",
+          "secId": "SX-4-4",
+          "typeId": "SX-4-4-T1",
+          "level": "A",
+          "unitId": "SX-4-4",
+          "evidenceMode": "auto"
+        },
+        {
+          "questionId": "GK2026-SX-04",
+          "subject": "SX",
+          "secId": "SX-4-5",
+          "typeId": "SX-4-5-T1",
+          "level": "A",
+          "unitId": "SX-4-5",
+          "evidenceMode": "auto"
+        },
+        {
+          "questionId": "GK2026-SX-05",
+          "subject": "SX",
+          "secId": "SX-4-5",
+          "typeId": "SX-4-5-T2",
+          "level": "B",
+          "unitId": "SX-4-5",
+          "evidenceMode": "auto"
+        }
+      ]
+    },
+    {
+      "label": "3 条适配事件 value.mode=practice/self=false/result 与 correct 一致",
+      "ok": true,
+      "observed": [
+        {
+          "mode": "practice",
+          "self": false,
+          "correct": false,
+          "result": "wrong",
+          "gradedBy": "auto",
+          "answerRuleVersion": "single-exact-v1",
+          "response": "C"
+        },
+        {
+          "mode": "practice",
+          "self": false,
+          "correct": true,
+          "result": "correct",
+          "gradedBy": "auto",
+          "answerRuleVersion": "single-exact-v1",
+          "response": "D"
+        },
+        {
+          "mode": "practice",
+          "self": false,
+          "correct": true,
+          "result": "correct",
+          "gradedBy": "auto",
+          "answerRuleVersion": "single-exact-v1",
+          "response": "D"
+        }
+      ]
+    },
+    {
+      "label": "未登记 examId/score/maxScore 仅进 localOnly，不进 canonical 事件体",
+      "ok": true,
+      "observed": [
+        {
+          "id": "GK2026-SX-03",
+          "localOnly": {
+            "examId": "GK2026-SX",
+            "score": 0,
+            "maxScore": 5,
+            "at": "2026-12-30T21:45:00+08:00"
+          }
+        },
+        {
+          "id": "GK2026-SX-04",
+          "localOnly": {
+            "examId": "GK2026-SX",
+            "score": 5,
+            "maxScore": 5,
+            "at": "2026-12-30T21:45:00+08:00"
+          }
+        },
+        {
+          "id": "GK2026-SX-05",
+          "localOnly": {
+            "examId": "GK2026-SX",
+            "score": 5,
+            "maxScore": 5,
+            "at": "2026-12-30T21:45:00+08:00"
+          }
+        }
+      ]
+    },
+    {
+      "label": "无 P-401 正式题关系的 11 题全部以 E_QUESTION_RELATION 拒绝，不伪造字段",
+      "ok": true,
+      "observed": [
+        {
+          "questionId": "GK2026-SX-01",
+          "expected": "E_QUESTION_RELATION",
+          "observed": "E_QUESTION_RELATION"
+        },
+        {
+          "questionId": "GK2026-SX-02",
+          "expected": "E_QUESTION_RELATION",
+          "observed": "E_QUESTION_RELATION"
+        },
+        {
+          "questionId": "GK2026-SX-06",
+          "expected": "E_QUESTION_RELATION",
+          "observed": "E_QUESTION_RELATION"
+        },
+        {
+          "questionId": "GK2026-SX-07",
+          "expected": "E_QUESTION_RELATION",
+          "observed": "E_QUESTION_RELATION"
+        },
+        {
+          "questionId": "GK2026-SX-08",
+          "expected": "E_QUESTION_RELATION",
+          "observed": "E_QUESTION_RELATION"
+        },
+        {
+          "questionId": "GK2026-SX-09",
+          "expected": "E_QUESTION_RELATION",
+          "observed": "E_QUESTION_RELATION"
+        },
+        {
+          "questionId": "GK2026-SX-10",
+          "expected": "E_QUESTION_RELATION",
+          "observed": "E_QUESTION_RELATION"
+        },
+        {
+          "questionId": "GK2026-SX-11",
+          "expected": "E_QUESTION_RELATION",
+          "observed": "E_QUESTION_RELATION"
+        },
+        {
+          "questionId": "GK2026-SX-12",
+          "expected": "E_QUESTION_RELATION",
+          "observed": "E_QUESTION_RELATION"
+        },
+        {
+          "questionId": "GK2026-SX-13",
+          "expected": "E_QUESTION_RELATION",
+          "observed": "E_QUESTION_RELATION"
+        },
+        {
+          "questionId": "GK2026-SX-14",
+          "expected": "E_QUESTION_RELATION",
+          "observed": "E_QUESTION_RELATION"
+        }
+      ]
+    },
+    {
+      "label": "v8 全量错题[03,10]投影以 E_QUESTION_RELATION 拒绝（Q10 尚无 fixture 题关系，不伪造）",
+      "ok": true,
+      "observed": "E_QUESTION_RELATION"
+    },
+    {
+      "label": "v8 单题 fixture 投影（仅 Q3）为 1 个 P-204 单元任务 SX-4-4-relearn",
+      "ok": true,
+      "observed": [
+        "SX-4-4-relearn"
+      ]
+    },
+    {
+      "label": "P-201 投影 reasonCode=R2/source=dueQueue 且不带本地字段",
+      "ok": true,
+      "observed": {
+        "unitId": "SX-4-4",
+        "taskId": "SX-4-4-relearn",
+        "title": "回炉：重做 1 道客观错题（自动判分）",
+        "reasonCode": "R2",
+        "minutes": 5,
+        "source": "dueQueue"
+      }
+    },
+    {
+      "label": "本地 source=p209-v8-exam 只留 localOnly，不泄漏到 P-204/P-201",
+      "ok": true,
+      "observed": {
+        "local": "p209-v8-exam",
+        "p204": "relearn",
+        "p201": "dueQueue"
+      }
+    },
+    {
+      "label": "P-204 任务 status/nextDue/dueDate 不外写；due=today",
+      "ok": true,
+      "observed": {
+        "taskId": "SX-4-4-relearn",
+        "unitId": "SX-4-4",
+        "kind": "relearn",
+        "reasonCode": "R2_RELEARN",
+        "reasonLabel": "错题回炉",
+        "title": "回炉：重做 1 道客观错题（自动判分）",
+        "shortTitle": "错题回炉",
+        "minutes": 5,
+        "questionIds": [
+          "GK2026-SX-03"
+        ],
+        "source": "relearn",
+        "due": "2026-12-31",
+        "href": "index.html#relearn"
+      }
+    }
+  ],
+  "passed": 14,
+  "total": 14,
+  "verdict": "P209_V8_P200_ADAPTER_PASS"
+}

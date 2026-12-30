@@ -2,9 +2,9 @@
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-000",
   "status": "进行中",
-  "updatedAt": "2026-12-30T23:05:00+08:00",
-  "updatedBy": "主线（实验室接力 9：凸透镜成像交互实验与全真光学平台互通）",
-  "nextAction": "主线本职＝实验室演示与模型演示（全真核心除外）：接力 8 完成数据桥 v1.6.0 统计按学科分组 + 最近模型直达 + 非模型来源单列说明（check-lab-data-bridge 20/20、smoke-bridge-v16 9/9）。本接力 9 完成队列①物理交互实验深化：新增旁挂模块 PhyLens v1.0.0（phy-lens.js 379 行 + phy-lens.css，不改 phy-basics 主体仅 3 行页签接线）：物理页新增「凸透镜成像」页签 #lens，含 Canvas 三条特殊光线、F/2F 标记、物体箭头可左右拖动、u/f/h 滑块、自动演示、复位、五条成像规律速查表高亮当前行、实时便签 90ms 同步；覆盖 u>2f 照相机 / u=2f 等大实像 / f<u<2f 投影仪 / u=f 不成像 / u<f 放大镜虚像，像距超 ±60 cm 标出界；保存写 LabNotebook + LabDataBridge.record3D(source=phy-lens, subject=phy, stationId=optics) 并回链全真光学平台 #station-optics。LabDataBridge v1.7.0 登记 phy-lens 来源（凸透镜成像/#e879f9）；LabUnits v1.3.0 回填 phy-cmp-image 深链→#lens（43 条）与 phy-lens 配方 linkTab=lens；契约 support 60 / runtime 176。check-phy-lens 11/11；check-lab-data-bridge 21/21；check-lab-units 77/0；Edge 冒烟 smoke-phy-lens 17/17 pass=true（五区状态、真实鼠标拖动物体、自动演示、保存→记录本+数据桥、点击去全真→来源下拉出现「凸透镜成像」并按光学平台统计、390 无溢出、三空）；回归 smart-model-bridge / electrochem-bridge / compare-links / bio-compare 全 pass=true；八页体检 overflow=[] dirty=[]（既有移动端 model-chip/fl-subject/fl-zone 裁切非本轮）；契约 PASS（104/60/18/176/5）；六闸门全 PASS。下一棒：① P-400 既有回执声明告警（他人范围，待 P-400 窗口处理）；② 物理其他实验（电磁感应/变压器等）与全真记录联动逐项接入；③ 凸透镜可选深化：光屏位置手动拖动找清晰像；④ 每轮留回执。",
+  "updatedAt": "2026-12-30T23:22:00+08:00",
+  "updatedBy": "主线（实验室接力 10：凸透镜光屏对焦与多组测量）",
+  "nextAction": "主线本职＝实验室演示与模型演示（全真核心除外）。接力 9 完成 PhyLens v1.0.0 凸透镜五区成像交互实验 + 数据桥 v1.7.0 phy-lens 来源 + LabUnits v1.3.0 43 深链/配方 linkTab；接力 10 深化 PhyLens v1.1.0（491 行）：新增 screenStatus 四态纯函数（清晰/模糊含移动方向与距离/接不到虚像/不成像/超 60cm 光具座）、光屏位置滑块 5–60cm 默认 15、一键移光屏到清晰位置、画布右侧可拖光屏（左侧拖物体/右侧拖光屏）、自动演示随像距对焦、测量记录表（次数/u/f/v/像高/性质 + 组数）与 CSV 导出（LabTools.downloadCsv）；物理页增光屏控件/状态行/测量记录卡，样式 lens-trial-table；check-phy-lens 12/12；smoke-phy-lens 20/20 pass=true（含 screenFocus/screenDrag/trialTable 新三检查、原 17 项五区/拖物体/演示/保存→全真光学平台/390/三空全过，截图 lens-screen-records.png）；check-lab-contract PASS 104/60/18/176/5；check-lab-data-bridge 21/21；check-lab-units 77/0；五道通用闸门 PASS；八页体检 overflow=[] dirty=[]（既有 model-chip/fl-subject/fl-zone 非本轮）。下一棒：① P-400 既有回执声明告警（他人范围，待 P-400 窗口）；② 物理其他实验（电磁感应/变压器等）与全真记录联动逐项接入；③ 可选：测量表删除行/累计统计、物理电学交互与全真电学记录联动；④ 每轮留回执。",
   "blockedBy": [],
   "focus": [
     "P-100",
@@ -13,7 +13,7 @@
     "P-400",
     "P-500"
   ],
-  "lastReceipt": "回执/P-000/20261230-主线实验室接力9-凸透镜成像交互实验.md",
+  "lastReceipt": "回执/P-000/20261230-主线实验室接力10-光屏对焦与多组测量.md",
   "workItems": [
     {
       "id": "P-000-E01",

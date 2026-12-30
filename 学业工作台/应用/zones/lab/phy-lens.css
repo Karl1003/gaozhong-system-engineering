@@ -6,6 +6,14 @@
 #phy-lens .lens-rule-table tr.on td:first-child{box-shadow:inset 3px 0 0 #4f9cf9}
 #phy-lens .lens-rule-card .table-wrap{overflow-x:auto}
 #phy-lens #lensSaveMsg{min-height:18px}
+#phy-lens .lens-trials-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px}
+#phy-lens .lens-trials-head h3{margin:0}
+#phy-lens .lens-trials .table-wrap{overflow-x:auto}
+#phy-lens .lens-trial-table{width:100%;border-collapse:collapse}
+#phy-lens .lens-trial-table td,#phy-lens .lens-trial-table th{padding:4px 6px;font-size:12px;white-space:nowrap;border-bottom:1px solid rgba(139,155,176,.18)}
+#phy-lens .lens-trial-table th{color:var(--sci-muted,#8b9bb0);font-weight:600;text-align:left}
+#phy-lens .lens-trial-table td.note{white-space:normal}
+#phy-lens #lensScreenStatus{min-height:18px}
 @media (max-width:640px){
   #phy-lens .lens-canvas-wrap canvas{height:330px}
   #phy-lens .lens-metrics .metric b{font-size:14px}

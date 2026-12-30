@@ -6,11 +6,14 @@ const M = require(path.join(LAB, 'phy-lens.js'));
 let pass = 0;
 function test(name, fn) { try { const info = fn(); pass++; console.log('PASS  ' + name + '  · ' + info); } catch (e) { console.error('FAIL  ' + name + '  · ' + e.message); process.exitCode = 1; } }
 
-test('v1.0 版本与默认参数', () => {
-  assert.strictEqual(M.VERSION, '1.0.0');
-  assert.deepStrictEqual(M.DEFAULT, { u: 30, f: 10, h: 6 });
+test('v1.1 版本与默认参数', () => {
+  assert.strictEqual(M.VERSION, '1.1.0');
+  assert.deepStrictEqual(M.DEFAULT, { u: 30, f: 10, h: 6, screen: 15 });
   assert.strictEqual(M.RANGE.half, 60);
-  return '1.0.0 · u30/f10/h6';
+  assert.strictEqual(M.RANGE.screenMin, 5);
+  assert.strictEqual(M.RANGE.screenMax, 60);
+  assert.strictEqual(typeof M.screenStatus, 'function');
+  return '1.1.0 · u30/f10/h6/screen15';
 });
 
 test('u>2f：照相机，倒立缩小实像', () => {
@@ -104,6 +107,33 @@ test('不同焦距 f 下规律一致（f=5/15）', () => {
   return 'f=5→u12相机/u7.5投影/u3放大；f=15→u10放大';
 });
 
+test('光屏对焦判定：清晰 / 模糊偏移 / 虚像与不成像接不到 / 超视野', () => {
+  const r = M.calc(30, 10, 6);
+  const clear = M.screenStatus(r, 15);
+  assert.strictEqual(clear.status, 'clear');
+  assert.strictEqual(clear.ok, true);
+  assert(clear.label.includes('像清晰'));
+  assert.strictEqual(M.screenStatus(r, 15.5).ok, true);
+  assert.strictEqual(M.screenStatus(r, 16.5).status, 'blur');
+  const blur = M.screenStatus(r, 25);
+  assert.strictEqual(blur.status, 'blur');
+  assert.strictEqual(blur.ok, false);
+  assert(blur.label.includes('向左移动光屏 10.0 cm'));
+  const blurL = M.screenStatus(r, 10);
+  assert(blurL.label.includes('向右移动光屏 5.0 cm'));
+  const virt = M.screenStatus(M.calc(6, 10, 6), 15);
+  assert.strictEqual(virt.status, 'none');
+  assert(virt.label.includes('光屏接不到虚像'));
+  const noImg = M.screenStatus(M.calc(10, 10, 6), 15);
+  assert.strictEqual(noImg.status, 'none');
+  assert(noImg.label.includes('光屏接不到像'));
+  const far = M.screenStatus(M.calc(10.5, 10, 6), 60);
+  assert.strictEqual(far.status, 'blur');
+  assert(far.label.includes('超出 60 cm 光具座'));
+  assert.strictEqual(M.screenStatus(null, 15).status, 'none');
+  return 'clear/blur/none/超视野 全通过';
+});
+
 test('记录体：写入记录本 + 全真数据桥（phy-lens / phy / optics）', () => {
   const rec = M.recordOf(M.calc(30, 10, 6));
   assert.strictEqual(rec.lab, '物理');
@@ -122,6 +152,11 @@ test('物理页接线：页签/容器/控件/深链/脚本顺序', () => {
   assert(html.includes('data-phy="lens"') && html.includes('id="phy-lens"'));
   assert(html.includes('id="lensCanvas"') && html.includes('id="lensDemo"') && html.includes('id="lensSave"'));
   assert(html.includes('id="lensU"') && html.includes('id="lensF"') && html.includes('id="lensH"'));
+  assert(html.includes('id="lensScreen"') && html.includes('id="lensScreenVal"') && html.includes('id="lensScreenStatus"'));
+  assert(html.includes('id="lensFocusScreen"') && html.includes('id="lensRecord"') && html.includes('id="lensCsv"'));
+  assert(html.includes('id="lensRows"') && html.includes('id="lensCount"') && html.includes('id="lensTrials"') === false);
+  assert(html.includes('class="card soft lens-trials"'));
+  assert(html.includes('min="5" max="60" step="0.5" value="15"'));
   assert(html.includes('href="全真实验室.html#station-optics"'));
   assert(html.includes('href="phy-lens.css"'));
   assert(html.indexOf('src="phy-lens.js"') > 0 && html.indexOf('src="phy-lens.js"') < html.indexOf('src="phy-basics.js"'));

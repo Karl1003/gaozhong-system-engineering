@@ -4,9 +4,9 @@
   var $=T.$||function(s,r){return (r||document).querySelector(s)};
   var $$=T.$$||function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   var fitCanvas=T.fitCanvas;
-  var VERSION='1.0.0';
-  var DEFAULT={u:30,f:10,h:6};
-  var RANGE={uMin:2,uMax:50,fMin:5,fMax:15,hMin:3,hMax:10,half:60};
+  var VERSION='1.1.0';
+  var DEFAULT={u:30,f:10,h:6,screen:15};
+  var RANGE={uMin:2,uMax:50,fMin:5,fMax:15,hMin:3,hMax:10,screenMin:5,screenMax:60,half:60};
   var ROW_APPS={'u>2f':'照相机（u > 2f）','u=2f':'等大实像 · 测焦距（u = 2f）','f<u<2f':'投影仪 / 幻灯机（f < u < 2f）','u=f':'不成像（u = f）','u<f':'放大镜（u < f）'};
   var ROW_SHORT={'u>2f':'照相机','u=2f':'测焦距','f<u<2f':'投影仪','u=f':'探照灯','u<f':'放大镜'};
 
@@ -53,6 +53,16 @@
     if(r.noImage) return 'u = f → 1/v = 0，v → ∞（不成像）';
     return '1/f = 1/u + 1/v　（f = '+r.f.toFixed(1)+' cm，u = '+r.u.toFixed(1)+' cm → v = '+r.v.toFixed(1)+' cm）';
   }
+  function screenStatus(r,pos){
+    pos=Number(pos);
+    if(!r) return {status:'none',ok:false,diff:Infinity,label:'—'};
+    if(r.noImage) return {status:'none',ok:false,diff:Infinity,label:'u = f，折射光平行射出，光屏接不到像'};
+    if(!r.real) return {status:'none',ok:false,diff:Infinity,label:'虚像与物同侧，光屏接不到虚像（需从透镜另一侧观察）'};
+    if(r.absV>RANGE.half) return {status:'blur',ok:false,diff:r.absV-pos,label:'像距 '+r.v.toFixed(1)+' cm 超出 60 cm 光具座，光屏无法承接'};
+    var diff=Math.abs(pos-r.v);
+    if(diff<=0.6) return {status:'clear',ok:true,diff:diff,label:'光屏在 v = '+r.v.toFixed(1)+' cm 处，像清晰'};
+    return {status:'blur',ok:false,diff:diff,label:'光屏上是模糊光斑，'+(pos<r.v?'向右':'向左')+'移动光屏 '+diff.toFixed(1)+' cm 到 v = '+r.v.toFixed(1)+' cm 处'};
+  }
   function recordOf(r){
     var experiment='凸透镜成像 · u='+r.u.toFixed(1)+' cm / f='+r.f.toFixed(1)+' cm';
     var summary=r.noImage
@@ -66,13 +76,13 @@
     };
   }
 
-  var api={VERSION:VERSION,DEFAULT:DEFAULT,RANGE:RANGE,classify:classify,calc:calc,conclusionText:conclusionText,captionText:captionText,formulaText:formulaText,recordOf:recordOf,state:{u:DEFAULT.u,f:DEFAULT.f,h:DEFAULT.h,demo:false,visible:false,result:null}};
+  var api={VERSION:VERSION,DEFAULT:DEFAULT,RANGE:RANGE,classify:classify,calc:calc,screenStatus:screenStatus,conclusionText:conclusionText,captionText:captionText,formulaText:formulaText,recordOf:recordOf,state:{u:DEFAULT.u,f:DEFAULT.f,h:DEFAULT.h,screen:DEFAULT.screen,demo:false,visible:false,result:null,screenState:null,trials:[]}};
   if(typeof module!=='undefined'&&module.exports){ module.exports=api; }
   if(typeof window==='undefined'||typeof document==='undefined') return;
 
   var state=api.state;
   var els=null, geom={lensX:0,axisY:0,scale:1,w:0,h:0};
-  var dragging=false;
+  var dragging=false, dragMode='';
   var demoU=0,demoLast=0,demoRaf=0,noteTimer=0;
 
   function isVisible(){
@@ -88,7 +98,9 @@
       mu:$('#lensMu'), mv:$('#lensMv'), mhi:$('#lensMhi'), mnature:$('#lensMnature'),
       app:$('#lensApp'), row:$('#lensRow'), conclusion:$('#lensConclusion'),
       formula:$('#lensFormula'), caption:$('#lensCaption'), warn:$('#lensWarn'),
-      saveMsg:$('#lensSaveMsg'), demo:$('#lensDemo'), reset:$('#lensReset'), save:$('#lensSave'), full:$('#lensFullLink')
+      saveMsg:$('#lensSaveMsg'), demo:$('#lensDemo'), reset:$('#lensReset'), save:$('#lensSave'), full:$('#lensFullLink'),
+      screen:$('#lensScreen'), screenVal:$('#lensScreenVal'), screenStatus:$('#lensScreenStatus'), focusScreen:$('#lensFocusScreen'),
+      record:$('#lensRecord'), csv:$('#lensCsv'), rows:$('#lensRows'), count:$('#lensCount')
     };
   }
   function updateUi(){
@@ -98,6 +110,10 @@
     els.uVal.textContent=state.u.toFixed(1)+' cm';
     els.fVal.textContent=state.f.toFixed(1)+' cm';
     els.hVal.textContent=state.h.toFixed(1)+' cm';
+    if(els.screenVal) els.screenVal.textContent=state.screen.toFixed(1)+' cm';
+    var ss=screenStatus(r,state.screen);
+    state.screenState=ss; api.state.screenState=ss;
+    if(els.screenStatus) els.screenStatus.textContent=ss.label;
     els.mu.textContent=state.u.toFixed(1)+' cm';
     if(r.noImage){
       els.mv.textContent='∞（不成像）';
@@ -114,7 +130,7 @@
     els.caption.textContent=captionText(r);
     var rows=$$('#phy-lens [data-lens-row]');
     rows.forEach(function(tr){ tr.classList.toggle('on',tr.getAttribute('data-lens-row')===r.row); });
-    if(els.warn) els.warn.textContent='可以直接在光路图上左右拖动左侧绿色物体改变物距；三条特殊光线相交于像点。'+(r.real&&r.absV>RANGE.half?' 当前像距超出 60 cm 视野，图中在右边缘标出像的位置。':(r.noImage?' 当前 u = f，折射光平行射出，不成像。':''));
+    if(els.warn) els.warn.textContent='可以直接在光路图上左右拖动左侧绿色物体改变物距、拖动右侧光屏找清晰像；三条特殊光线相交于像点。'+(r.real&&r.absV>RANGE.half?' 当前像距超出 60 cm 视野，图中在右边缘标出像的位置。':(r.noImage?' 当前 u = f，折射光平行射出，不成像。':''));
     if(window.LabPageNotes&&window.LabPageNotes.sync){ clearTimeout(noteTimer); noteTimer=setTimeout(window.LabPageNotes.sync,90); }
     draw();
   }
@@ -123,7 +139,54 @@
     els.u.value=String(state.u);
     els.f.value=String(state.f);
     els.h.value=String(state.h);
+    if(els.screen) els.screen.value=String(state.screen);
     updateUi();
+  }
+  function renderTrials(){
+    if(!els||!els.rows) return;
+    if(els.count) els.count.textContent=state.trials.length+' 组';
+    if(!state.trials.length){
+      els.rows.innerHTML='<tr><td colspan="6" class="note">调好物距与光屏后点击“记录一组数据”</td></tr>';
+      return;
+    }
+    els.rows.innerHTML=state.trials.map(function(t,i){
+      return '<tr><td>'+(i+1)+'</td><td>'+t.u.toFixed(1)+'</td><td>'+t.f.toFixed(1)+'</td><td>'+(t.v==null?'∞':t.v.toFixed(1))+'</td><td>'+(t.hi==null?'—':t.hi.toFixed(1))+'</td><td>'+t.nature+'</td></tr>';
+    }).join('');
+  }
+  function addTrial(){
+    var r=calc(state.u,state.f,state.h);
+    if(!r||!els) return null;
+    var ss=screenStatus(r,state.screen);
+    var row={u:Math.round(r.u*10)/10,f:Math.round(r.f*10)/10,v:r.noImage?null:Math.round(r.v*10)/10,hi:r.noImage?null:Math.round(r.hi*10)/10,nature:r.nature,screen:ss.status};
+    state.trials.push(row); api.state.trials=state.trials;
+    renderTrials();
+    if(els.saveMsg) els.saveMsg.textContent='已记录第 '+state.trials.length+' 组：u='+row.u.toFixed(1)+' cm，f='+row.f.toFixed(1)+' cm，'+(row.v==null?'不成像':'v='+row.v.toFixed(1)+' cm')+'，'+row.nature+'。';
+    return row;
+  }
+  function exportCsv(){
+    if(!els) return '';
+    if(!state.trials.length){ if(els.saveMsg) els.saveMsg.textContent='暂无测量数据：先点击“记录一组数据”。'; return ''; }
+    var lines=['次数,u/cm,f/cm,v/cm,像高/cm,像的性质,光屏'];
+    state.trials.forEach(function(t,i){
+      lines.push([i+1,t.u.toFixed(1),t.f.toFixed(1),t.v==null?'Infinity':t.v.toFixed(1),t.hi==null?'':t.hi.toFixed(1),t.nature,t.screen].join(','));
+    });
+    if(T&&T.downloadCsv) T.downloadCsv('凸透镜成像-测量数据.csv',lines);
+    if(els.saveMsg) els.saveMsg.textContent='已导出 '+state.trials.length+' 组测量数据（凸透镜成像-测量数据.csv）。';
+    return lines.join('\n');
+  }
+  function focusScreen(){
+    if(!els) return false;
+    var r=calc(state.u,state.f,state.h);
+    if(!r||r.noImage||!r.real||r.absV>RANGE.half-0.5){
+      if(els.saveMsg) els.saveMsg.textContent=r&&r.noImage?'u = f 时折射光平行射出，光屏接不到像。':(!r||!r.real?'虚像与物同侧，光屏接不到虚像。':'像距超出 60 cm 光具座，光屏无法承接。');
+      return false;
+    }
+    var target=Math.max(RANGE.screenMin,Math.min(RANGE.screenMax,Math.round(r.v*2)/2));
+    state.screen=target;
+    if(els.screen) els.screen.value=String(target);
+    updateUi();
+    if(els.saveMsg) els.saveMsg.textContent='已把光屏移到 '+target.toFixed(1)+' cm 处，像清晰。';
+    return true;
   }
   function arrowHead(ctx,x,y,fx,fy,size,color){
     var ang=Math.atan2(y-fy,x-fx);
@@ -211,6 +274,21 @@
       seg(0,y3,edge,y3,ray3,1.8);
     }
 
+    var scPos=state.screen, sx=X(scPos), ss=screenStatus(r,scPos);
+    var screenTop=axisY-0.28*H, screenBot=axisY+0.28*H;
+    ctx.fillStyle=ss.status==='clear'?'rgba(78,203,143,.18)':'rgba(159,216,255,.10)';
+    ctx.fillRect(sx-3,screenTop,6,screenBot-screenTop);
+    ctx.strokeStyle=ss.status==='clear'?'#4ecb8f':(ss.status==='blur'?'#e0a84f':'#7d8ea3'); ctx.lineWidth=1.4;
+    ctx.beginPath(); ctx.moveTo(sx,screenTop); ctx.lineTo(sx,screenBot); ctx.stroke();
+    ctx.fillStyle='#9fd8ff'; ctx.font='10px "Microsoft YaHei"'; ctx.textAlign='center';
+    ctx.fillText(narrow?('光屏 '+scPos.toFixed(1)):('光屏 '+scPos.toFixed(1)+' cm'),Math.max(margin+24,Math.min(W-margin-24,sx)),screenTop-4);
+    ctx.fillStyle=ss.ok?'#4ecb8f':(ss.status==='blur'?'#e0a84f':'#8b9bb0'); ctx.font='bold 11px "Microsoft YaHei"';
+    ctx.fillText(ss.ok?'✓ 清晰':(ss.status==='blur'?'✗ 模糊':'✗ 接不到像'),Math.max(margin+24,Math.min(W-margin-24,sx)),screenTop+14);
+    if(ss.status==='blur'&&ss.diff<120){
+      ctx.strokeStyle='rgba(224,168,79,.65)'; ctx.lineWidth=1.2; ctx.setLineDash([3,3]);
+      ctx.beginPath(); ctx.ellipse(sx,axisY,Math.min(18,Math.max(4,ss.diff*scale*0.25)),Math.min(14,Math.max(3,ss.diff*scale*0.12)),0,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+    }
+
     if(r.noImage){
       ctx.fillStyle='#e0a84f'; ctx.font='bold 13px "Microsoft YaHei"'; ctx.textAlign='center';
       ctx.fillText('折射光线平行射出 · 不成像（像距 ∞）',W*0.72,axisY-48);
@@ -219,9 +297,6 @@
       if(r.real){
         var xv=X(v);
         if(v<=half-0.5){
-          ctx.fillStyle='rgba(159,216,255,.10)'; ctx.fillRect(xv-3,axisY-0.28*H,6,0.56*H);
-          ctx.fillStyle='#9fd8ff'; ctx.font='10px "Microsoft YaHei"'; ctx.textAlign='center';
-          ctx.fillText('光屏',xv,axisY-0.28*H-4);
           ctx.strokeStyle='#ffb86b'; ctx.lineWidth=3;
           ctx.beginPath(); ctx.moveTo(xv,axisY); ctx.lineTo(xv,Y(-hi)); ctx.stroke();
           arrowHead(ctx,xv,Y(-hi),xv,axisY,9,'#ffb86b');
@@ -280,6 +355,13 @@
     if(demoRaf){ cancelAnimationFrame(demoRaf); demoRaf=0; }
     if(els&&els.demo) els.demo.textContent='▶ 自动演示';
   }
+  function followScreenOnDemo(){
+    var r=calc(state.u,state.f,state.h);
+    if(r&&r.real&&!r.noImage&&r.absV<=RANGE.half-0.5){
+      state.screen=Math.max(RANGE.screenMin,Math.min(RANGE.screenMax,Math.round(r.v*2)/2));
+      if(els.screen) els.screen.value=String(state.screen);
+    }
+  }
   function demoStep(ts){
     if(!state.demo) return;
     if(!demoLast) demoLast=ts;
@@ -289,12 +371,14 @@
     if(demoU<=stopU){
       state.u=Math.round(stopU*2)/2;
       els.u.value=String(state.u);
+      followScreenOnDemo();
       updateUi();
       stopDemo();
       return;
     }
     state.u=Math.max(RANGE.uMin,Math.min(RANGE.uMax,demoU));
     els.u.value=String(Math.round(state.u*2)/2);
+    followScreenOnDemo();
     updateUi();
     demoRaf=requestAnimationFrame(demoStep);
   }
@@ -307,14 +391,15 @@
     demoU=Math.min(RANGE.uMax,state.f*5);
     state.u=demoU;
     els.u.value=String(Math.round(state.u*2)/2);
+    followScreenOnDemo();
     updateUi();
     demoRaf=requestAnimationFrame(demoStep);
   }
   function resetAll(){
     stopDemo();
-    state.u=DEFAULT.u; state.f=DEFAULT.f; state.h=DEFAULT.h;
+    state.u=DEFAULT.u; state.f=DEFAULT.f; state.h=DEFAULT.h; state.screen=DEFAULT.screen;
     syncFromState();
-    if(els&&els.saveMsg) els.saveMsg.textContent='已复位到 f = 10.0 cm、u = 30.0 cm、h = 6.0 cm。';
+    if(els&&els.saveMsg) els.saveMsg.textContent='已复位到 f = 10.0 cm、u = 30.0 cm、h = 6.0 cm、光屏 15.0 cm。';
   }
   function saveRecord(){
     if(!els) return null;
@@ -331,6 +416,17 @@
     }catch(e){ bridgeOk=false; }
     if(els.saveMsg) els.saveMsg.textContent='已保存：'+rec.summary+'。'+(bridgeOk?'已写入实验记录本与全真数据桥（来源「凸透镜成像」· 学科物理 · 光学平台工位）。':'已写入实验记录本。');
     return {record:rec,bridgeOk:bridgeOk};
+  }
+  function setScreenFromClient(clientX){
+    if(!els||!els.canvas||!geom.scale) return;
+    var rect=els.canvas.getBoundingClientRect();
+    if(!rect.width) return;
+    var px=(clientX-rect.left)/rect.width*geom.w;
+    var cm=(px-geom.lensX)/geom.scale;
+    cm=Math.max(RANGE.screenMin,Math.min(RANGE.screenMax,Math.round(cm*2)/2));
+    if(cm!==state.screen){
+      state.screen=cm; if(els.screen) els.screen.value=String(cm); updateUi();
+    }
   }
   function setUFromClient(clientX){
     if(!els||!els.canvas||!geom.scale) return;
@@ -349,6 +445,10 @@
     els.u.addEventListener('input',function(){ stopDemo(); state.u=parseFloat(els.u.value); updateUi(); });
     els.f.addEventListener('input',function(){ stopDemo(); state.f=parseFloat(els.f.value); updateUi(); });
     els.h.addEventListener('input',function(){ stopDemo(); state.h=parseFloat(els.h.value); updateUi(); });
+    if(els.screen) els.screen.addEventListener('input',function(){ stopDemo(); state.screen=parseFloat(els.screen.value); updateUi(); });
+    if(els.focusScreen) els.focusScreen.addEventListener('click',focusScreen);
+    if(els.record) els.record.addEventListener('click',addTrial);
+    if(els.csv) els.csv.addEventListener('click',exportCsv);
     els.demo.addEventListener('click',startDemo);
     els.reset.addEventListener('click',resetAll);
     els.save.addEventListener('click',saveRecord);
@@ -356,15 +456,22 @@
       if(e.button!==undefined&&e.button!==0) return;
       dragging=true; stopDemo();
       try{ els.canvas.setPointerCapture(e.pointerId); }catch(err){ /* ignore */ }
-      setUFromClient(e.clientX);
+      var rect=els.canvas.getBoundingClientRect();
+      var px=rect.width?(e.clientX-rect.left)/rect.width*geom.w:0;
+      dragMode=geom.lensX&&px>geom.lensX+14?'screen':'object';
+      if(dragMode==='screen') setScreenFromClient(e.clientX); else setUFromClient(e.clientX);
       e.preventDefault();
     });
-    els.canvas.addEventListener('pointermove',function(e){ if(!dragging) return; setUFromClient(e.clientX); });
+    els.canvas.addEventListener('pointermove',function(e){
+      if(!dragging) return;
+      if(dragMode==='screen') setScreenFromClient(e.clientX); else setUFromClient(e.clientX);
+    });
     ['pointerup','pointercancel'].forEach(function(evt){
-      els.canvas.addEventListener(evt,function(){ dragging=false; });
+      els.canvas.addEventListener(evt,function(){ dragging=false; dragMode=''; });
     });
     window.addEventListener('resize',function(){ if(isVisible()) draw(); });
     syncFromState();
+    renderTrials();
   }
 
   api.onShow=function(){ state.visible=true; api.state.visible=true; updateUi(); };
@@ -374,6 +481,9 @@
   api.startDemo=startDemo;
   api.stopDemo=stopDemo;
   api.resetAll=resetAll;
+  api.addTrial=addTrial;
+  api.focusScreen=focusScreen;
+  api.exportCsv=exportCsv;
   api.isVisible=isVisible;
   window.PhyLens=api;
   bind();

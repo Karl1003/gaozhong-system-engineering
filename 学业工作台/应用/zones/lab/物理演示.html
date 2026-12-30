@@ -509,13 +509,29 @@
             <a class="btn small" id="lensFullLink" href="全真实验室.html#station-optics">去全真实验室看记录</a>
           </div>
           <p class="note" id="lensSaveMsg" style="margin:8px 0 0" role="status">保存后记录同时写入实验记录本与全真数据桥（来源「凸透镜成像」· 光学平台工位）。</p>
+          <div class="card soft lens-trials" style="margin-top:12px">
+            <div class="lens-trials-head"><h3>测量记录</h3><span class="pill" id="lensCount">0 组</span></div>
+            <div class="table-wrap">
+              <table class="lens-trial-table">
+                <thead><tr><th>次数</th><th>u/cm</th><th>f/cm</th><th>v/cm</th><th>像高/cm</th><th>像的性质</th></tr></thead>
+                <tbody id="lensRows"><tr><td colspan="6" class="note">调好物距与光屏后点击“记录一组数据”</td></tr></tbody>
+              </table>
+            </div>
+            <div class="lens-actions" style="margin-top:8px">
+              <button class="btn small" id="lensRecord">记录一组数据</button>
+              <button class="btn small" id="lensCsv">导出 CSV</button>
+            </div>
+          </div>
         </div>
         <div class="card">
           <div class="card-head"><h2>实验条件</h2><span class="pill" id="lensApp">照相机（u &gt; 2f）</span></div>
           <div class="control"><label><span>物距 u（物体到凸透镜的距离）</span><b id="lensUVal">30.0 cm</b></label><input type="range" id="lensU" min="2" max="50" step="0.5" value="30" aria-label="物距 u"></div>
           <div class="control"><label><span>焦距 f（凸透镜）</span><b id="lensFVal">10.0 cm</b></label><input type="range" id="lensF" min="5" max="15" step="1" value="10" aria-label="焦距 f"></div>
           <div class="control"><label><span>物体高度 h（可调）</span><b id="lensHVal">6.0 cm</b></label><input type="range" id="lensH" min="3" max="10" step="0.5" value="6" aria-label="物体高度 h"></div>
-          <p class="note" id="lensWarn" style="margin:0 0 8px">可以直接在光路图上左右拖动左侧绿色物体改变物距；三条特殊光线相交于像点。</p>
+          <div class="control"><label><span>光屏位置（到透镜的距离）</span><b id="lensScreenVal">15.0 cm</b></label><input type="range" id="lensScreen" min="5" max="60" step="0.5" value="15" aria-label="光屏位置"></div>
+          <div class="lens-actions" style="margin:0 0 6px"><button class="btn small" id="lensFocusScreen">移光屏到清晰位置</button></div>
+          <p class="note" id="lensScreenStatus" style="margin:0 0 8px" role="status">光屏在 v = 15.0 cm 处，像清晰</p>
+          <p class="note" id="lensWarn" style="margin:0 0 8px">可以直接在光路图上左右拖动左侧绿色物体改变物距、拖动右侧光屏找清晰像；三条特殊光线相交于像点。</p>
           <div class="card soft lens-rule-card" style="margin-top:6px">
             <h3>凸透镜成像规律速查</h3>
             <div class="table-wrap">

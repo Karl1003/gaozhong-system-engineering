@@ -77,7 +77,7 @@ const report = { checks: {}, cases: {}, drag: {}, save: {}, fullLab: {}, layout:
 await goto('#lens');
 await evaluate(`localStorage.removeItem('wb-lab-3d-records-v1'); 1`);
 await goto('#lens');
-report.checks.pageReady = await evaluate(`!!(window.PhyLens && window.PhyLens.VERSION==='1.0.0' && document.querySelector('.subtab[data-phy="lens"]').classList.contains('on') && document.getElementById('phy-lens').style.display!=='none' && document.getElementById('lensCanvas').width>200)`);
+report.checks.pageReady = await evaluate(`!!(window.PhyLens && window.PhyLens.VERSION==='1.1.0' && document.querySelector('.subtab[data-phy="lens"]').classList.contains('on') && document.getElementById('phy-lens').style.display!=='none' && document.getElementById('lensCanvas').width>200)`);
 report.canvasPixels = await evaluate(`(function(){ var c=document.getElementById('lensCanvas'); var d=c.getContext('2d').getImageData(0,0,c.width,c.height).data; var n=0; for(var i=3;i<d.length;i+=4){ if(d[i]>20) n++; } return { painted:n, total:d.length/4, ok:n>2000 }; })()`);
 report.checks.canvasPixels = report.canvasPixels.ok === true;
 report.cases.u30 = await setLens({ u: 30, f: 10, h: 6 });
@@ -128,6 +128,42 @@ report.cases.demoStop = await evaluate(`({ demo:window.PhyLens.state.demo, text:
 
 await evaluate(`document.getElementById('lensReset').click(); 1`);
 await sleep(150);
+report.screen = await evaluate(`(function(){
+  function snap(){ var s=window.PhyLens.state; return { screen:s.screen, status:s.screenState?s.screenState.status:'', ok:!!(s.screenState&&s.screenState.ok), text:document.getElementById('lensScreenStatus').textContent, val:document.getElementById('lensScreenVal').textContent }; }
+  var init=snap();
+  var sl=document.getElementById('lensScreen'); sl.value='25'; sl.dispatchEvent(new Event('input',{bubbles:true}));
+  var blur=snap();
+  document.getElementById('lensFocusScreen').click();
+  var focused=snap();
+  return { init:init, blur:blur, focused:focused };
+})()`);
+await evaluate(`window.PhyLens.resetAll(); 1`);
+report.dragScreen = await (async () => {
+  await evaluate(`(function(){ var c=document.getElementById('lensCanvas'); c.scrollIntoView({block:'center'}); return 1; })()`);
+  await sleep(300);
+  const rect = await evaluate(`(function(){ var r=document.getElementById('lensCanvas').getBoundingClientRect(); return {left:r.left,top:r.top,width:r.width,height:r.height}; })()`);
+  const margin = rect.width < 420 ? 12 : 20;
+  const scale = (rect.width / 2 - margin) / 60;
+  const x = rect.left + rect.width / 2 + 25 * scale;
+  const y = rect.top + rect.height * 0.56;
+  await send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 });
+  await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 });
+  await sleep(250);
+  const after = await evaluate(`({ screen:window.PhyLens.state.screen, status:window.PhyLens.state.screenState.status, text:document.getElementById('lensScreenStatus').textContent })`);
+  return { after, target: 25 };
+})();
+report.trials = await evaluate(`(function(){
+  document.getElementById('lensRecord').click();
+  var u=document.getElementById('lensU'); u.value='15'; u.dispatchEvent(new Event('input',{bubbles:true}));
+  document.getElementById('lensRecord').click();
+  var rows=Array.from(document.querySelectorAll('#lensRows tr')).map(function(tr){ return tr.textContent.replace(/\\s+/g,' ').trim(); });
+  return { n:window.PhyLens.state.trials.length, count:document.getElementById('lensCount').textContent, rows:rows, msg:document.getElementById('lensSaveMsg').textContent };
+})()`);
+await evaluate(`document.getElementById('phy-lens').scrollIntoView({block:'start'}); 1`);
+await sleep(300);
+await shotTo('lens-screen-records.png');
+await evaluate(`document.getElementById('lensReset').click(); 1`);
+await sleep(150);
 await evaluate(`document.getElementById('lensSave').click(); 1`);
 await sleep(500);
 report.save = await evaluate(`(function(){
@@ -149,6 +185,9 @@ report.checks.resetCase = report.cases.reset.u === 30 && report.cases.reset.f ==
 report.checks.demo = report.cases.demoStart.demo === true && report.cases.demoStart.text.includes('暂停') && report.cases.demoStart.u > 30 && report.cases.demoStop.demo === false && report.cases.demoStop.text.includes('自动演示');
 report.checks.saveBridge = report.save.records === 1 && report.save.source === 'phy-lens' && report.save.subject === 'phy' && report.save.stationId === 'optics' && report.save.experiment.includes('凸透镜成像') && report.save.summary.includes('倒立缩小实像') && report.save.nbCount >= 1 && report.save.note.includes('全真数据桥') && report.save.note.includes('凸透镜成像');
 report.checks.fullLink = report.save.fullHref === '全真实验室.html#station-optics';
+report.checks.screenFocus = report.screen.init.screen === 15 && report.screen.init.status === 'clear' && report.screen.init.text.includes('像清晰') && report.screen.blur.screen === 25 && report.screen.blur.status === 'blur' && report.screen.blur.ok === false && report.screen.blur.text.includes('模糊光斑') && report.screen.blur.text.includes('向左移动光屏 10.0 cm') && report.screen.focused.screen === 15 && report.screen.focused.status === 'clear' && report.screen.focused.text.includes('像清晰');
+report.checks.screenDrag = Math.abs(report.dragScreen.after.screen - 25) <= 0.5 && report.dragScreen.after.status === 'blur';
+report.checks.trialTable = report.trials.n === 2 && report.trials.count === '2 组' && report.trials.rows.length === 2 && report.trials.rows[0].includes('30.0') && report.trials.rows[0].includes('15.0') && report.trials.rows[0].includes('倒立缩小实像') && report.trials.rows[1].includes('15.0') && report.trials.rows[1].includes('30.0') && report.trials.rows[1].includes('倒立放大实像');
 
 await evaluate(`document.getElementById('lensFullLink').click(); 1`);
 await waitFor(`location.hash==='#station-optics'`, 15000);
@@ -178,7 +217,7 @@ await shotTo('lens-390.png');
 
 report.errors = { exceptions: events.exceptions.slice(), consoleErrors: events.consoleErrors.slice(), logErrors: events.logErrors.slice() };
 report.checks.noErrors = events.exceptions.length === 0 && events.consoleErrors.length === 0 && events.logErrors.length === 0;
-const all = ['pageReady', 'canvasPixels', 'defaultCase', 'projectorCase', 'liveNoteSync', 'noImageCase', 'magnifierCase', 'equalCase', 'f15Case', 'dragChanged', 'resetCase', 'demo', 'saveBridge', 'fullLink', 'fullLabConsumed', 'mobileNoOverflow', 'noErrors'];
+const all = ['pageReady', 'canvasPixels', 'defaultCase', 'projectorCase', 'liveNoteSync', 'noImageCase', 'magnifierCase', 'equalCase', 'f15Case', 'dragChanged', 'resetCase', 'demo', 'screenFocus', 'screenDrag', 'trialTable', 'saveBridge', 'fullLink', 'fullLabConsumed', 'mobileNoOverflow', 'noErrors'];
 report.checksPassed = all.filter((k) => report.checks[k] === true).length;
 report.checksFailed = all.filter((k) => report.checks[k] !== true);
 report.pass = report.checksFailed.length === 0;

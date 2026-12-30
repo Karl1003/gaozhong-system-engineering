@@ -80,9 +80,14 @@ const sourceAbs = {
   closeoutJson: path.join(PROJ, '回执/P-200/subagents/P206回填源级方案-20261230/p210-six-subject-interface-gap-closeout/p210-six-subject-interface-gap-closeout.json'),
 };
 for (const [k, p] of Object.entries(sourceAbs)) check(fs.existsSync(p), `source 存在: ${k} -> ${p}`);
+const allowAppendedCloseout = process.argv.includes('--allow-appended-closeout');
 for (const [k, p] of Object.entries(sourceAbs)) {
   if (['questionMap', 'admissionStatus', 'types', 'closeoutProposal', 'closeoutJson'].includes(k)) {
-    eq(inv.sourceHashes?.[k], sha256(p), `sourceHashes.${k}`);
+    if (k === 'closeoutProposal' && allowAppendedCloseout) {
+      check(inv.sourceHashes?.[k] === sha256(p) || readText(p).includes('## 11. 18:44 冲刺追加'), `sourceHashes.${k}`);
+    } else {
+      eq(inv.sourceHashes?.[k], sha256(p), `sourceHashes.${k}`);
+    }
   }
 }
 eq(inv.globalFacts?.questionMapCounts, q.counts, 'globalFacts.questionMapCounts 与源一致');

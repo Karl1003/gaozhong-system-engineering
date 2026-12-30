@@ -1,0 +1,170 @@
+{
+  "schema": "p200/p210-six-subject-today-chain-rehearsal/v1",
+  "generatedAt": "2026-12-30T11:35:33.400Z",
+  "verdict": "PASS",
+  "failures": [],
+  "scopeNote": "隔离副本仅用于证明六科可在 P-208 补丁态 + P-201 官方 validate() 下同时生成有效 todayPlan；不是 owner 正式落盘，不关闭任何 TODAY 格，真实 P-208/P-201 未改。",
+  "baseline": {
+    "p208": {
+      "exit": 0,
+      "stdout": "PASS stage-pack v0.1：slice=SX-4-4，units=2，nextUnit=SX-4-5（firstTask=SX-4-5-read），v0 旧例兼容",
+      "stderr": ""
+    },
+    "p201": {
+      "exit": 0,
+      "stdout": "PASS todayPlan 三处同数：items=2 minutes=30/30（v0.1示例）；phasePack 示例 items=1 minutes=10/25（R4/phasePack）；全顺延日示例 items=0 deferred=1（R4/CAPACITY，无 overflow）；空窗日示例 items=0 deferred=0 emptyState=NO_NEXT_UNIT_SINGLE_SLICE；反向对照 4 项均报错",
+      "stderr": ""
+    }
+  },
+  "tempChecks": {
+    "p208": {
+      "exit": 0,
+      "stdout": "PASS stage-pack v0.1：slice=SX-4-4，units=2，nextUnit=SX-4-5（firstTask=SX-4-5-read），v0 旧例兼容",
+      "stderr": ""
+    },
+    "p201": {
+      "exit": 0,
+      "stdout": "P201_NEW_SAMPLES_VALIDATED=6\nPASS todayPlan 三处同数：items=2 minutes=30/30（v0.1示例）；phasePack 示例 items=1 minutes=10/25（R4/phasePack）；全顺延日示例 items=0 deferred=1（R4/CAPACITY，无 overflow）；空窗日示例 items=0 deferred=0 emptyState=NO_NEXT_UNIT_SINGLE_SLICE；反向对照 4 项均报错",
+      "stderr": ""
+    },
+    "p201ValidatedCount": 6,
+    "p201OriginalExampleUnchanged": true,
+    "sixPlans": [
+      {
+        "sectionId": "YW-1-1",
+        "file": "todayPlan.YW-1-1.example.json",
+        "sha256": "402824eae3a8941812e882c8e0fb614a3a176c47e79367d480db3d6b09c26e9d",
+        "date": "2026-12-30",
+        "source": {
+          "id": "g1-final-2027",
+          "version": "2026-12-29.0"
+        },
+        "items": [
+          {
+            "taskId": "YW-1-1-read",
+            "minutes": 10
+          },
+          {
+            "taskId": "YW-1-1-drill",
+            "minutes": 20
+          }
+        ]
+      },
+      {
+        "sectionId": "YY-0-2",
+        "file": "todayPlan.YY-0-2.example.json",
+        "sha256": "664cf1c7a13b1bdfb02fbc66c56b9c189bec19f7d44caac0c6d32396ac9289e8",
+        "date": "2026-12-30",
+        "source": {
+          "id": "g1-final-2027",
+          "version": "2026-12-29.0"
+        },
+        "items": [
+          {
+            "taskId": "YY-0-2-read",
+            "minutes": 10
+          },
+          {
+            "taskId": "YY-0-2-drill",
+            "minutes": 20
+          }
+        ]
+      },
+      {
+        "sectionId": "WL-3-4",
+        "file": "todayPlan.WL-3-4.example.json",
+        "sha256": "30d7a582575ab2b0297941f2dd7d50deb7a724faf66708607dc5d71b938efcac",
+        "date": "2026-12-30",
+        "source": {
+          "id": "g1-final-2027",
+          "version": "2026-12-29.0"
+        },
+        "items": [
+          {
+            "taskId": "WL-3-4-read",
+            "minutes": 10
+          },
+          {
+            "taskId": "WL-3-4-drill",
+            "minutes": 20
+          }
+        ]
+      },
+      {
+        "sectionId": "HX-1-2",
+        "file": "todayPlan.HX-1-2.example.json",
+        "sha256": "753c7b0d1f60f1830b2e9fbac94fd3ec70476c6c9495a2f8298f99031bd47879",
+        "date": "2026-12-30",
+        "source": {
+          "id": "g1-final-2027",
+          "version": "2026-12-29.0"
+        },
+        "items": [
+          {
+            "taskId": "HX-1-2-read",
+            "minutes": 10
+          },
+          {
+            "taskId": "HX-1-2-drill",
+            "minutes": 20
+          }
+        ]
+      },
+      {
+        "sectionId": "SW-1-2",
+        "file": "todayPlan.SW-1-2.example.json",
+        "sha256": "5099df82312a9f032f844e6486bd9375e1728777b59fb8496e5d2a7f25f57c10",
+        "date": "2026-12-30",
+        "source": {
+          "id": "g1-final-2027",
+          "version": "2026-12-29.0"
+        },
+        "items": [
+          {
+            "taskId": "SW-1-2-read",
+            "minutes": 10
+          },
+          {
+            "taskId": "SW-1-2-drill",
+            "minutes": 20
+          }
+        ]
+      },
+      {
+        "sectionId": "SX-4-4",
+        "file": "todayPlan.SX-4-4.example.json",
+        "sha256": "59fbbb0f29136d64f7988e4465204980acb30dd48104124b92352c27b3d679b5",
+        "date": "2026-12-30",
+        "source": {
+          "id": "g1-final-2027",
+          "version": "2026-12-29.0"
+        },
+        "items": [
+          {
+            "taskId": "SX-4-4-read",
+            "minutes": 10
+          },
+          {
+            "taskId": "SX-4-4-drill",
+            "minutes": 20
+          }
+        ]
+      }
+    ]
+  },
+  "hashes": {
+    "before": {
+      "p208Tree": "85e8e9891fe820cde18faf661d84020c4b4765ddc5e7dcbaa07e6b3c8e492aa5",
+      "p201Tree": "8599a91565054f3092ab0e6d508f55a4ae6bfa8705275c6ab7783d59c83f81a3",
+      "p208Target": "3000e3e71832e24e0acf5f7fbe39a8d12c053a992d3ab3fcb48644721b8e02cf",
+      "p201Example": "de1327a2c16e7ec72969e75d6c1833b5d50d9db84eed0eafbb61c5a0874b7702"
+    },
+    "after": {
+      "p208Tree": "85e8e9891fe820cde18faf661d84020c4b4765ddc5e7dcbaa07e6b3c8e492aa5",
+      "p201Tree": "8599a91565054f3092ab0e6d508f55a4ae6bfa8705275c6ab7783d59c83f81a3",
+      "p208Target": "3000e3e71832e24e0acf5f7fbe39a8d12c053a992d3ab3fcb48644721b8e02cf",
+      "p201Example": "de1327a2c16e7ec72969e75d6c1833b5d50d9db84eed0eafbb61c5a0874b7702"
+    },
+    "unchanged": true
+  }
+}

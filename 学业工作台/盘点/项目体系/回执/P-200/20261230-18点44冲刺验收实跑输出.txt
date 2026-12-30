@@ -1,0 +1,15 @@
+ - [exit 0] 16:52 场历史闸门: check-p200-sprint3-20261230: PASS 16:52 冲刺交付齐全、只读校验全 exit 0、状态与基线一致
+ - [exit 0] 17:58 场历史闸门（含 17:58 总闸门）: check-p200-sprint4-20261230: PASS 17:58 冲刺交付齐全、两套新闸门实跑符合预期、只读校验全过、基线未变
+ - [exit 0] P-200 组合只读巡检: 六科回执: P-211:回执/P-211/20261229-P211首棒-只读样板回执.md | P-212:回执/P-212/20261229-P212首棒-回执.md | P-213:回执/P-213/20261229-P213首棒-只读样板回执.md | P-214:回执/P-214/20261229-P214首棒-回执.md | P-215:回执/P-215/20261229-P215首棒-只读样板回执.md | P-216:回执/P-216/20261229-P21
+ - [exit 0] P-209 v2-split 只读哈希基线: check-v2split-readonly-hash: PASS files=45 aggregate=b90c97c9a42862de55082afab8c052a06064889a6aaa774c6a136d6b36db0a31 newestMtime=2026-12-30T03:38:04.000Z
+ - [exit 2] 六科落卡总验收闸门 live（待落卡）:  - 只读哈希前后未变=true
+ - [exit 0] 六科落卡总验收闸门隔离自测:  - receipt-placeholder: {"name":"receipt-placeholder","verdict":"PENDING","accepted":5,"first":"RECEIPT_INVALID"}
+ - [exit 0] 六科今日链全量隔离演练:  - SX-4-4: SX-4-4-read 10min | SX-4-4-drill 20min | source=g1-final-2027@2026-12-29.0
+ - [exit 0] 30 条修复工单内容自检:  - md sha256=f65f5292c2ce25c6a85663c0ad08e65ee7220b91db14db2fc6e0d1b60937e27a
+ - [exit 2] 30 条修复进度检测 live:  - PENDING TEXTBOOK-SW-242 [SW-1-2] needs-repair :: answer 未补齐或 answerSource 缺失；solution 未补齐；question-map status=needs-repair 未转 active
+ - [exit 0] 六节题卡映射契约提案校验: check-p210-question-card-contract-proposal: PASS 6 节 / 12 examId / 主挂 6/6 / status 全 proposed / 直接命中 0（只提案，不落盘）
+ - [exit 0] 六科落卡安全工具 live --check:  - 汇总：6 科｜已落卡 0｜待落卡 6｜部分 0｜冲突 0｜退出码 0
+ - [exit 0] 六科落卡安全工具隔离自测:  - 真实状态哈希前后未变=true｜真实回执目录哈希未变=true｜派工包树哈希未变=true
+ - [exit 2] 五科今日链采用状态检测（仍 PENDING）:    · P-208: weekPlan[0].units 未含 HX-1-2
+ - [exit 2] 六科落卡验收闸门 live（仍 PENDING）:  - 真实文件哈希：states/receipts/dispatch 前后未变=true（live-snapshot.json 已刷新至本子目录，不写真实状态/回执/派工包）
+check-p200-sprint5-20261230: PASS 18:44 冲刺交付齐全、两套新闸门实跑符合预期、只读校验全过、基线未变

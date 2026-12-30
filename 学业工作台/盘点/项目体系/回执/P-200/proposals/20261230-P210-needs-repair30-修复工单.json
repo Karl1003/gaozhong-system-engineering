@@ -1,0 +1,2691 @@
+{
+  "schema": "shouzhong/p200/p210-needs-repair-workorder/v1",
+  "generatedAt": "2026-12-30T11:01:23.053Z",
+  "title": "P-210 六科 needs-repair 30 条修复工单（只读派工，不改 content）",
+  "status": "只读工单，待 P-402/P-401 修复；不关闭任何格",
+  "boundary": "本工单只读 content/learning/question-map.json 与 content/quiz/banks/*.json 生成；只写 P-200 proposals；不改 content、状态、回执、应用或六科文件。",
+  "sources": {
+    "questionMap": {
+      "path": "content/learning/question-map.json",
+      "sha256": "ee3decb7a09c19968d52a92967acfefacce3ad53ebea13f511bd5c6e1c31153e"
+    },
+    "banks": [
+      {
+        "file": "content/quiz/banks/gk2025-hb-SW.json",
+        "sha256": "942afef19fd3c932d76e3a08ec288c470945907fbd37971f30b665ad78de8197",
+        "items": 4
+      },
+      {
+        "file": "content/quiz/banks/gk2025-hb-YW.json",
+        "sha256": "5cf42728916b8a69b7aee627bae42ae7701520a4e38af3dffbb44e04dbb1e48d",
+        "items": 1
+      },
+      {
+        "file": "content/quiz/banks/gk2026-hb-HX.json",
+        "sha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb",
+        "items": 19
+      },
+      {
+        "file": "content/quiz/banks/gk2026-hb-SW.json",
+        "sha256": "34c9b2994a10f125204e65fa46be39445ff082e3738df81a8915c585d87a22e8",
+        "items": 22
+      },
+      {
+        "file": "content/quiz/banks/gk2026-hb-SX.json",
+        "sha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89",
+        "items": 19
+      },
+      {
+        "file": "content/quiz/banks/gk2026-hb-WL.json",
+        "sha256": "f507f08c7af2a5cf7f271773af7997ebffcef27ee435993aa2b45156c07978a8",
+        "items": 14
+      },
+      {
+        "file": "content/quiz/banks/gk2026-hb-YW.json",
+        "sha256": "d6698b3402a06a240904d13689564c65d74ad8617a078245e6ebd7a1179e8e65",
+        "items": 22
+      },
+      {
+        "file": "content/quiz/banks/gk2026-hb-YY.json",
+        "sha256": "d3ddc1cf8baf9e57e36f7f41af33653e63e95b62609d189a64d7d387cd269107",
+        "items": 67
+      },
+      {
+        "file": "content/quiz/banks/guide-HX.json",
+        "sha256": "d247aa64a3d6159424e0820961d7f561911671da7f89a9774b288217e8eb446a",
+        "items": 275
+      },
+      {
+        "file": "content/quiz/banks/guide-SX.json",
+        "sha256": "c44337a8d4bcb6b443346fc1113b086c630461b62c0b4fb631e001b09b47318d",
+        "items": 213
+      },
+      {
+        "file": "content/quiz/banks/guide-WL.json",
+        "sha256": "f1e6657e08f637eb11a42a53a463605a4633f4ef9af8a34eb9a0ff61ce79eedb",
+        "items": 230
+      },
+      {
+        "file": "content/quiz/banks/guide-YY.json",
+        "sha256": "1ec8055fa386616daaf9c9a40e2111de33c2c7230ef55b31892f44565934e52a",
+        "items": 201
+      },
+      {
+        "file": "content/quiz/banks/textbook-HX.json",
+        "sha256": "2ccdcda2fafe6b6fa5a26e79e36e86b3744552e028ec4b1d794b8e84fde5a565",
+        "items": 72
+      },
+      {
+        "file": "content/quiz/banks/textbook-SW.json",
+        "sha256": "e5676ce003d8bcbc483e6fad6644f82aa138188d02a1575c27a73d6e6790c299",
+        "items": 8
+      },
+      {
+        "file": "content/quiz/banks/textbook-SX.json",
+        "sha256": "fd7cb3c228f36a1b38ffc790adc83c848abc20b5048a51663cae319140d70247",
+        "items": 102
+      },
+      {
+        "file": "content/quiz/banks/textbook-WL.json",
+        "sha256": "53d7dbc7461b7ca02bceb4d7e5ff2c61d21848c57decf2594e4c82d4546ed96b",
+        "items": 63
+      },
+      {
+        "file": "content/quiz/banks/textbook-b-SX.json",
+        "sha256": "7da978d1abc3ba4c5cdf9a310f8af6c02e3d0972b866842baf86715e92d4a204",
+        "items": 740
+      }
+    ]
+  },
+  "summary": {
+    "totalNeedsRepair": 30,
+    "sectionsWithRepair": 4,
+    "bySection": [
+      {
+        "sectionId": "YW-1-1",
+        "projectId": "P-211",
+        "subjectName": "语文",
+        "total": 0,
+        "active": 0,
+        "needsRepair": 0,
+        "quarantined": 0
+      },
+      {
+        "sectionId": "YY-0-2",
+        "projectId": "P-213",
+        "subjectName": "英语",
+        "total": 0,
+        "active": 0,
+        "needsRepair": 0,
+        "quarantined": 0
+      },
+      {
+        "sectionId": "SX-4-4",
+        "projectId": "P-212",
+        "subjectName": "数学",
+        "total": 38,
+        "active": 29,
+        "needsRepair": 9,
+        "quarantined": 0
+      },
+      {
+        "sectionId": "WL-3-4",
+        "projectId": "P-214",
+        "subjectName": "物理",
+        "total": 7,
+        "active": 0,
+        "needsRepair": 7,
+        "quarantined": 0
+      },
+      {
+        "sectionId": "HX-1-2",
+        "projectId": "P-215",
+        "subjectName": "化学",
+        "total": 9,
+        "active": 0,
+        "needsRepair": 9,
+        "quarantined": 0
+      },
+      {
+        "sectionId": "SW-1-2",
+        "projectId": "P-216",
+        "subjectName": "生物",
+        "total": 5,
+        "active": 0,
+        "needsRepair": 5,
+        "quarantined": 0
+      }
+    ],
+    "allDefects": [
+      "missing-answer",
+      "missing-solution"
+    ],
+    "locatorGapEntries": 23,
+    "missingSourceRefEntries": 23,
+    "ocrTrueEntries": 30,
+    "sourcePathExistsEntries": 30,
+    "sourceLineMatchedEntries": 28,
+    "locatorMissingHistogram": {
+      "sourceRef": 23,
+      "page": 23,
+      "qNo": 23,
+      "block": 23,
+      "edition": 23,
+      "volume": 23
+    }
+  },
+  "entries": [
+    {
+      "id": "TEXTBOOK-B-SX-413",
+      "subject": "SX",
+      "subjectName": "数学",
+      "projectId": "P-212",
+      "sectionId": "SX-4-4",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "SX-4-4",
+        "typeId": "SX-4-4-T2",
+        "level": "A",
+        "knowledge": "4.2 对数与对数函数",
+        "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「定义域」分流）；题型「定义域值域与图象性质」（关键词 定义域）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-b-SX.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-B-SX-413",
+        "source": "textbook-b",
+        "kind": "exercise",
+        "type": "教材习题（人教B版）",
+        "edition": "人教B版",
+        "volume": "必修第二册",
+        "chapter": "第四章 指数函数对数函数与幂函数",
+        "section": "4.2 对数与对数函数",
+        "block": "练习A",
+        "qNo": 2,
+        "page": "PDF p28",
+        "sourceRef": "人教B版必修第二册 第四章 指数函数对数函数与幂函数 4.2 对数与对数函数 练习A 第2题",
+        "sourceFile": "电子书域\\电子书库-AI阅读版-MD-2026-11-30\\books\\高中教材\\数学B版\\数学B版必修第二册.md",
+        "stem": "写出函数y=log3x与y=log13x的定义域、值域、单调性，并在同一平面直角坐标系内作出它们的图象．",
+        "note": "人教B版教材原题，由 AI 阅读版电子书 OCR 摘录；符号、公式与图形可能缺失或失真，请对照课本原题核对，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（人教B版 · OCR 摘录）",
+        "n": 413,
+        "sourcePath": "学业工作台/料/电子书域/电子书库-AI阅读版-MD-2026-11-30/books/高中教材/数学B版/数学B版必修第二册.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 1006,
+        "sourceMatchText": "并在同一平面直角坐标系内作出它们的图象",
+        "locatorMissing": [],
+        "hasSourceRef": true,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-B-SX-413 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-B-SX-429",
+      "subject": "SX",
+      "subjectName": "数学",
+      "projectId": "P-212",
+      "sectionId": "SX-4-4",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "SX-4-4",
+        "typeId": "SX-4-4-T2",
+        "level": "A",
+        "knowledge": "4.2 对数与对数函数",
+        "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「定义域」分流）；题型「定义域值域与图象性质」（关键词 定义域）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-b-SX.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-B-SX-429",
+        "source": "textbook-b",
+        "kind": "exercise",
+        "type": "教材习题（人教B版）",
+        "edition": "人教B版",
+        "volume": "必修第二册",
+        "chapter": "第四章 指数函数对数函数与幂函数",
+        "section": "4.2 对数与对数函数",
+        "block": "习题A",
+        "qNo": 7,
+        "page": "PDF p29",
+        "sourceRef": "人教B版必修第二册 第四章 指数函数对数函数与幂函数 4.2 对数与对数函数 习题A 第7题",
+        "sourceFile": "电子书域\\电子书库-AI阅读版-MD-2026-11-30\\books\\高中教材\\数学B版\\数学B版必修第二册.md",
+        "stem": "求下列函数的定义域：（1）y=lg√x；（2）y=ln（x-1）2；（3）y=1-log12√x；（4）y=log12x√-1．",
+        "note": "人教B版教材原题，由 AI 阅读版电子书 OCR 摘录；符号、公式与图形可能缺失或失真，请对照课本原题核对，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（人教B版 · OCR 摘录）",
+        "n": 429,
+        "sourcePath": "学业工作台/料/电子书域/电子书库-AI阅读版-MD-2026-11-30/books/高中教材/数学B版/数学B版必修第二册.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 527,
+        "sourceMatchText": "求下列函数的定义域",
+        "locatorMissing": [],
+        "hasSourceRef": true,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-B-SX-429 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-B-SX-434",
+      "subject": "SX",
+      "subjectName": "数学",
+      "projectId": "P-212",
+      "sectionId": "SX-4-4",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "SX-4-4",
+        "typeId": "SX-4-4-T2",
+        "level": "A",
+        "knowledge": "4.2 对数与对数函数",
+        "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「定义域」分流）；题型「定义域值域与图象性质」（关键词 定义域）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-b-SX.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-B-SX-434",
+        "source": "textbook-b",
+        "kind": "exercise",
+        "type": "教材习题（人教B版）",
+        "edition": "人教B版",
+        "volume": "必修第二册",
+        "chapter": "第四章 指数函数对数函数与幂函数",
+        "section": "4.2 对数与对数函数",
+        "block": "习题B",
+        "qNo": 5,
+        "page": "PDF p30",
+        "sourceRef": "人教B版必修第二册 第四章 指数函数对数函数与幂函数 4.2 对数与对数函数 习题B 第5题",
+        "sourceFile": "电子书域\\电子书库-AI阅读版-MD-2026-11-30\\books\\高中教材\\数学B版\\数学B版必修第二册.md",
+        "stem": "求下列函数的定义域：（1）y=log2x+log2（3-x）；（2）y=8log2√x；（3）y=log0．5（4x-3√）；（4）y=x2-x√+1+log2（3x）．",
+        "note": "人教B版教材原题，由 AI 阅读版电子书 OCR 摘录；符号、公式与图形可能缺失或失真，请对照课本原题核对，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（人教B版 · OCR 摘录）",
+        "n": 434,
+        "sourcePath": "学业工作台/料/电子书域/电子书库-AI阅读版-MD-2026-11-30/books/高中教材/数学B版/数学B版必修第二册.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 527,
+        "sourceMatchText": "求下列函数的定义域",
+        "locatorMissing": [],
+        "hasSourceRef": true,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-B-SX-434 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-SX-60",
+      "subject": "SX",
+      "subjectName": "数学",
+      "projectId": "P-212",
+      "sectionId": "SX-4-4",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "SX-4-4",
+        "typeId": "SX-4-4-T2",
+        "level": "A",
+        "knowledge": "4.4 对数函数",
+        "reason": "textbook「4.4 对数函数」→ SX-4-4（节标题直接命中）；题型「定义域值域与图象性质」（关键词 图象）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-SX.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-SX-60",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第四章 指数函数与对数函数",
+        "section": "4.4 对数函数",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\数学\\数学-必修第一册（人教A版）\\04-第四章 指数函数与对数函数\\05-4.4 对数函数\\02-例题与习题.md",
+        "stem": "函数$y=log2x,y=log5x,y=lgx$的图象如图所示, y\n(1)试说明哪个函数对应于哪个图象,并解释为什么; 3\n(2)以已有图象为基础,在同一直角坐标系中画出$y=log^{1}_{2}x,^{2}$\n$y=log^{1}_{5}x,y=log_{1}^{1}_{0}x$的图象;\n(3)从 (2)的图中你发现了什么?",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 60,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/数学/数学-必修第一册（人教A版）/04-第四章 指数函数与对数函数/05-4.4 对数函数/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 21,
+        "sourceMatchText": "试说明哪个函数对应于哪个图象",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-SX-60 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-B-SX-421",
+      "subject": "SX",
+      "subjectName": "数学",
+      "projectId": "P-212",
+      "sectionId": "SX-4-4",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "SX-4-4",
+        "typeId": "SX-4-4-T3",
+        "level": "A",
+        "knowledge": "4.2 对数与对数函数",
+        "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「图象」分流）；题型「比较大小与解对数方程不等式」（关键词 解集）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-b-SX.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-B-SX-421",
+        "source": "textbook-b",
+        "kind": "exercise",
+        "type": "教材习题（人教B版）",
+        "edition": "人教B版",
+        "volume": "必修第二册",
+        "chapter": "第四章 指数函数对数函数与幂函数",
+        "section": "4.2 对数与对数函数",
+        "block": "练习B",
+        "qNo": 5,
+        "page": "PDF p28",
+        "sourceRef": "人教B版必修第二册 第四章 指数函数对数函数与幂函数 4.2 对数与对数函数 练习B 第5题",
+        "sourceFile": "电子书域\\电子书库-AI阅读版-MD-2026-11-30\\books\\高中教材\\数学B版\\数学B版必修第二册.md",
+        "stem": "利用对数函数的性质与图象求下列方程或不等式的解集：（1）log2x=x-1；（2）log13x>-32（x-1）．",
+        "note": "人教B版教材原题，由 AI 阅读版电子书 OCR 摘录；符号、公式与图形可能缺失或失真，请对照课本原题核对，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（人教B版 · OCR 摘录）",
+        "n": 421,
+        "sourcePath": "学业工作台/料/电子书域/电子书库-AI阅读版-MD-2026-11-30/books/高中教材/数学B版/数学B版必修第二册.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 1048,
+        "sourceMatchText": "利用对数函数的性质与图象求下列方程或不等式的解集",
+        "locatorMissing": [],
+        "hasSourceRef": true,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-B-SX-421 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-B-SX-435",
+      "subject": "SX",
+      "subjectName": "数学",
+      "projectId": "P-212",
+      "sectionId": "SX-4-4",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "SX-4-4",
+        "typeId": "SX-4-4-T3",
+        "level": "A",
+        "knowledge": "4.2 对数与对数函数",
+        "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「比较」分流）；题型「比较大小与解对数方程不等式」（关键词 比较）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-b-SX.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-B-SX-435",
+        "source": "textbook-b",
+        "kind": "exercise",
+        "type": "教材习题（人教B版）",
+        "edition": "人教B版",
+        "volume": "必修第二册",
+        "chapter": "第四章 指数函数对数函数与幂函数",
+        "section": "4.2 对数与对数函数",
+        "block": "习题B",
+        "qNo": 6,
+        "page": "PDF p30",
+        "sourceRef": "人教B版必修第二册 第四章 指数函数对数函数与幂函数 4.2 对数与对数函数 习题B 第6题",
+        "sourceFile": "电子书域\\电子书库-AI阅读版-MD-2026-11-30\\books\\高中教材\\数学B版\\数学B版必修第二册.md",
+        "stem": "已知0<m<n，比较logm7，logn7的大小．",
+        "note": "人教B版教材原题，由 AI 阅读版电子书 OCR 摘录；符号、公式与图形可能缺失或失真，请对照课本原题核对，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（人教B版 · OCR 摘录）",
+        "n": 435,
+        "sourcePath": "学业工作台/料/电子书域/电子书库-AI阅读版-MD-2026-11-30/books/高中教材/数学B版/数学B版必修第二册.md",
+        "sourcePathExists": true,
+        "sourceLineHint": null,
+        "sourceMatchText": null,
+        "locatorMissing": [],
+        "hasSourceRef": true,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-B-SX-435 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-B-SX-438",
+      "subject": "SX",
+      "subjectName": "数学",
+      "projectId": "P-212",
+      "sectionId": "SX-4-4",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "SX-4-4",
+        "typeId": "SX-4-4-T3",
+        "level": "A",
+        "knowledge": "4.2 对数与对数函数",
+        "reason": "textbook-b「4.2 对数与对数函数」→ SX-4-4（B 版合节，按关键词「比较」分流）；题型「比较大小与解对数方程不等式」（关键词 比较）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-b-SX.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-B-SX-438",
+        "source": "textbook-b",
+        "kind": "exercise",
+        "type": "教材习题（人教B版）",
+        "edition": "人教B版",
+        "volume": "必修第二册",
+        "chapter": "第四章 指数函数对数函数与幂函数",
+        "section": "4.2 对数与对数函数",
+        "block": "习题C",
+        "qNo": 2,
+        "page": "PDF p30",
+        "sourceRef": "人教B版必修第二册 第四章 指数函数对数函数与幂函数 4.2 对数与对数函数 习题C 第2题",
+        "sourceFile": "电子书域\\电子书库-AI阅读版-MD-2026-11-30\\books\\高中教材\\数学B版\\数学B版必修第二册.md",
+        "stem": "设f（x）=logax，其中a>0且a≠1，比较f（x1）+f（x2）与f（x1+x22）的大小，并证明．",
+        "note": "人教B版教材原题，由 AI 阅读版电子书 OCR 摘录；符号、公式与图形可能缺失或失真，请对照课本原题核对，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（人教B版 · OCR 摘录）",
+        "n": 438,
+        "sourcePath": "学业工作台/料/电子书域/电子书库-AI阅读版-MD-2026-11-30/books/高中教材/数学B版/数学B版必修第二册.md",
+        "sourcePathExists": true,
+        "sourceLineHint": null,
+        "sourceMatchText": null,
+        "locatorMissing": [],
+        "hasSourceRef": true,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-B-SX-438 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-B-SX-446",
+      "subject": "SX",
+      "subjectName": "数学",
+      "projectId": "P-212",
+      "sectionId": "SX-4-4",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "SX-4-4",
+        "typeId": "SX-4-4-T4",
+        "level": "A",
+        "knowledge": "4.3 指数函数与对数函数的关系",
+        "reason": "textbook-b「4.3 指数函数与对数函数的关系」→ SX-4-4（节标题直接命中）；题型「反函数与图象对称」（关键词 反函数）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-b-SX.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-B-SX-446",
+        "source": "textbook-b",
+        "kind": "exercise",
+        "type": "教材习题（人教B版）",
+        "edition": "人教B版",
+        "volume": "必修第二册",
+        "chapter": "第四章 指数函数对数函数与幂函数",
+        "section": "4.3 指数函数与对数函数的关系",
+        "block": "习题B",
+        "qNo": 3,
+        "page": "PDF p33",
+        "sourceRef": "人教B版必修第二册 第四章 指数函数对数函数与幂函数 4.3 指数函数与对数函数的关系 习题B 第3题",
+        "sourceFile": "电子书域\\电子书库-AI阅读版-MD-2026-11-30\\books\\高中教材\\数学B版\\数学B版必修第二册.md",
+        "stem": "判断下列函数是否存在反函数：（1）y=1x+2-1；（2）y=x2+2x．",
+        "note": "人教B版教材原题，由 AI 阅读版电子书 OCR 摘录；符号、公式与图形可能缺失或失真，请对照课本原题核对，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（人教B版 · OCR 摘录）",
+        "n": 446,
+        "sourcePath": "学业工作台/料/电子书域/电子书库-AI阅读版-MD-2026-11-30/books/高中教材/数学B版/数学B版必修第二册.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 1187,
+        "sourceMatchText": "判断下列函数是否存在反函数",
+        "locatorMissing": [],
+        "hasSourceRef": true,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-B-SX-446 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-SX-62",
+      "subject": "SX",
+      "subjectName": "数学",
+      "projectId": "P-212",
+      "sectionId": "SX-4-4",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "SX-4-4",
+        "typeId": "SX-4-4-T5",
+        "level": "A",
+        "knowledge": "4.4 对数函数",
+        "reason": "textbook「4.4 对数函数」→ SX-4-4（节标题直接命中）；题型「对数函数实际应用」（关键词 药物）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-SX.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-SX-62",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第四章 指数函数与对数函数",
+        "section": "4.4 对数函数",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\数学\\数学-必修第一册（人教A版）\\04-第四章 指数函数与对数函数\\05-4.4 对数函数\\02-例题与习题.md",
+        "stem": "在2$h$内将某种药物注射进患者的血液中.在注射期间,血液中的药物含量呈线性增加;停止注\n射后,血液中的药物含量呈指数衰减.能反映血液中药物含量$Q$随时间$狋$变化的图象是 ( ).\n($A$) ($B$) ($C$) ($D$)\nᤂၹ",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 62,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/数学/数学-必修第一册（人教A版）/04-第四章 指数函数与对数函数/05-4.4 对数函数/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 31,
+        "sourceMatchText": "内将某种药物注射进患者的血液中",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-SX-62 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-WL-143",
+      "subject": "WL",
+      "subjectName": "物理",
+      "projectId": "P-214",
+      "sectionId": "WL-3-4",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "WL-3-4",
+        "typeId": "WL-3-4-T1",
+        "level": "A",
+        "knowledge": "力的合成和分解",
+        "reason": "textbook「力的合成和分解」→ WL-3-4（节标题直接命中）；题型「合力与分力的范围」（关键词 合力）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-WL.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-WL-143",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第三章 相互作用--力",
+        "section": "力的合成和分解",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\物理\\物理-必修第一册\\04-第三章 相互作用--力\\05-力的合成和分解\\02-例题与习题.md",
+        "stem": "有两个力, 一个是 10 N, 一个是 2 N,\n它们的合力有可能等于 5 N、10 N、15 N 吗?\n合力的最大值是多少?最小值是多少?",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 41,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/物理/物理-必修第一册/04-第三章 相互作用--力/05-力的合成和分解/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 11,
+        "sourceMatchText": "它们的合力有可能等于",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-WL-143 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-WL-144",
+      "subject": "WL",
+      "subjectName": "物理",
+      "projectId": "P-214",
+      "sectionId": "WL-3-4",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "WL-3-4",
+        "typeId": "WL-3-4-T2",
+        "level": "A",
+        "knowledge": "力的合成和分解",
+        "reason": "textbook「力的合成和分解」→ WL-3-4（节标题直接命中）；题型「平行四边形定则作图与计算」（关键词 方向）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-WL.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-WL-144",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第三章 相互作用--力",
+        "section": "力的合成和分解",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\物理\\物理-必修第一册\\04-第三章 相互作用--力\\05-力的合成和分解\\02-例题与习题.md",
+        "stem": "有两个力, 它们的合力为 0。 现把其中\n一个向东的 6 N 的力改为向南(大小不变),它\n们合力的大小、方向如何?",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 42,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/物理/物理-必修第一册/04-第三章 相互作用--力/05-力的合成和分解/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 13,
+        "sourceMatchText": "它们的合力为",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-WL-144 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-WL-145",
+      "subject": "WL",
+      "subjectName": "物理",
+      "projectId": "P-214",
+      "sectionId": "WL-3-4",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "WL-3-4",
+        "typeId": "WL-3-4-T2",
+        "level": "A",
+        "knowledge": "力的合成和分解",
+        "reason": "textbook「力的合成和分解」→ WL-3-4（节标题直接命中）；题型「平行四边形定则作图与计算」（关键词 作图）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-WL.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-WL-145",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第三章 相互作用--力",
+        "section": "力的合成和分解",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\物理\\物理-必修第一册\\04-第三章 相互作用--力\\05-力的合成和分解\\02-例题与习题.md",
+        "stem": "两个力互成 30°角,大小分别是 90 N 和\n120 N。通过作图求出合力的大小和方向。如果\n这两个力的大小不变,两个力之间的夹角变为\n150°,通过作图求出合力的大小和方向。",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 43,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/物理/物理-必修第一册/04-第三章 相互作用--力/05-力的合成和分解/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 17,
+        "sourceMatchText": "通过作图求出合力的大小和方向",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-WL-145 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-WL-146",
+      "subject": "WL",
+      "subjectName": "物理",
+      "projectId": "P-214",
+      "sectionId": "WL-3-4",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "WL-3-4",
+        "typeId": "WL-3-4-T2",
+        "level": "A",
+        "knowledge": "力的合成和分解",
+        "reason": "textbook「力的合成和分解」→ WL-3-4（节标题直接命中）；题型「平行四边形定则作图与计算」（关键词 分解）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-WL.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-WL-146",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第三章 相互作用--力",
+        "section": "力的合成和分解",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\物理\\物理-必修第一册\\04-第三章 相互作用--力\\05-力的合成和分解\\02-例题与习题.md",
+        "stem": "一个竖直向下的 180 N 的力分解为两\n个分力, 一个分力在水平方向上并等于 240 N\n(图 3.4-9),求另一个分力的大小和方向。\n240 N\n180 N\n图 3.4-9",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 44,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/物理/物理-必修第一册/04-第三章 相互作用--力/05-力的合成和分解/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 21,
+        "sourceMatchText": "一个分力在水平方向上并等于",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-WL-146 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-WL-147",
+      "subject": "WL",
+      "subjectName": "物理",
+      "projectId": "P-214",
+      "sectionId": "WL-3-4",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "WL-3-4",
+        "typeId": "WL-3-4-T2",
+        "level": "A",
+        "knowledge": "力的合成和分解",
+        "reason": "textbook「力的合成和分解」→ WL-3-4（节标题直接命中）；题型「平行四边形定则作图与计算」（关键词 夹角）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-WL.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-WL-147",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第三章 相互作用--力",
+        "section": "力的合成和分解",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\物理\\物理-必修第一册\\04-第三章 相互作用--力\\05-力的合成和分解\\02-例题与习题.md",
+        "stem": "两个力$F_{1}$和$F_{2}$之间的夹角为$\\theta$,其合力\n为$F$。请判断以下说法是否正确,并简述理由。\n(1)合力$F$总比力$F_{1}$和$F_{2}$中的任何一个都大。\n(2)若力$F_{1}$和$F_{2}$大小不变$,\\theta$角越小,则合\n力$F$就越大。\n$$C$$\n图 3.4-8 人的位移\n(3) 若夹角$\\theta$不变, 力$F_{1}$大小不变$,F_{2}$增\n大,则合力$F$一定增大。",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 45,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/物理/物理-必修第一册/04-第三章 相互作用--力/05-力的合成和分解/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 27,
+        "sourceMatchText": "请判断以下说法是否正确",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-WL-147 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-WL-148",
+      "subject": "WL",
+      "subjectName": "物理",
+      "projectId": "P-214",
+      "sectionId": "WL-3-4",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "WL-3-4",
+        "typeId": "WL-3-4-T3",
+        "level": "A",
+        "knowledge": "力的合成和分解",
+        "reason": "textbook「力的合成和分解」→ WL-3-4（节标题直接命中）；题型「斜面与正交分解」（关键词 斜面）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-WL.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-WL-148",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第三章 相互作用--力",
+        "section": "力的合成和分解",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\物理\\物理-必修第一册\\04-第三章 相互作用--力\\05-力的合成和分解\\02-例题与习题.md",
+        "stem": "如图 3.4-10,倾角为 15°的斜面上放着\n一个木箱,用 100 N 的拉力$F$斜向上拉着木箱,\n$F$与水平方向成 45°角。分别以平行于斜面和垂\n直于斜面的方向为$x$轴和$y$轴建立直角坐标系,\n把$F$分解为沿着两个坐标轴的分力。试在图中\n作出分力$F_{x}$和$F_{y}$,并计算它们的大小。\n$$F$$\n°\n图 3.4-10",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 46,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/物理/物理-必修第一册/04-第三章 相互作用--力/05-力的合成和分解/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 39,
+        "sourceMatchText": "分解为沿着两个坐标轴的分力",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-WL-148 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-WL-149",
+      "subject": "WL",
+      "subjectName": "物理",
+      "projectId": "P-214",
+      "sectionId": "WL-3-4",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "WL-3-4",
+        "typeId": "WL-3-4-T3",
+        "level": "A",
+        "knowledge": "力的合成和分解",
+        "reason": "textbook「力的合成和分解」→ WL-3-4（节标题直接命中）；题型「斜面与正交分解」（关键词 斜面）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-WL.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-WL-149",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第三章 相互作用--力",
+        "section": "力的合成和分解",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\物理\\物理-必修第一册\\04-第三章 相互作用--力\\05-力的合成和分解\\02-例题与习题.md",
+        "stem": "如图 3.4-11, 把一个物体放在倾角为$\\theta$\n的斜面上, 物体受重力$G$( 物体还受到其他力\n的作用, 图中没有画出 )。 现在需要沿平行于\n斜面方向和垂直于斜面方向对物体的运动分别\n进行研究,把重力$G$沿平行于斜面和垂直于斜\n面方向分解,求两个分力的大小。\n$$O$$\n$$G$$\n图 3.4-11",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 47,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/物理/物理-必修第一册/04-第三章 相互作用--力/05-力的合成和分解/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 47,
+        "sourceMatchText": "斜面方向和垂直于斜面方向对物体的运动分别",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-WL-149 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-HX-167",
+      "subject": "HX",
+      "subjectName": "化学",
+      "projectId": "P-215",
+      "sectionId": "HX-1-2",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "HX-1-2",
+        "typeId": "HX-1-2-T1",
+        "level": "A",
+        "knowledge": "第二节 离子反应",
+        "reason": "textbook「第二节 离子反应」→ HX-1-2（节标题直接命中）；题型「电解质与电离」（关键词 电解质）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-HX.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-HX-167",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第一章 物质及其变化",
+        "section": "第二节 离子反应",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\化学\\化学-必修第一册\\02-第一章 物质及其变化\\03-第二节 离子反应\\02-例题与习题.md",
+        "stem": "在 里或 下能够导电的化合物叫做电解质。电解质溶液之所以能够导电,是由\n于电解质在溶液中发生了 ,产生了。",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 2,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/化学/化学-必修第一册/02-第一章 物质及其变化/03-第二节 离子反应/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 10,
+        "sourceMatchText": "下能够导电的化合物叫做电解质",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-HX-167 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-HX-168",
+      "subject": "HX",
+      "subjectName": "化学",
+      "projectId": "P-215",
+      "sectionId": "HX-1-2",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "HX-1-2",
+        "typeId": "HX-1-2-T1",
+        "level": "A",
+        "knowledge": "第二节 离子反应",
+        "reason": "textbook「第二节 离子反应」→ HX-1-2（节标题直接命中）；题型「电解质与电离」（关键词 电解质）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-HX.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-HX-168",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第一章 物质及其变化",
+        "section": "第二节 离子反应",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\化学\\化学-必修第一册\\02-第一章 物质及其变化\\03-第二节 离子反应\\02-例题与习题.md",
+        "stem": "下列叙述中,正确的是( )。\nA. KNO$_{3}$固体不导电,所以 KNO$_{3}$不是电解质\nB. 铜丝、石墨均能导电,所以它们都是电解质\nC. 熔融的 MgCl$_{2}$能导电,所以 MgCl$_{2}$是电解质\nD. NaCl 溶于水,在通电条件下才能发生电离",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 3,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/化学/化学-必修第一册/02-第一章 物质及其变化/03-第二节 离子反应/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 16,
+        "sourceMatchText": "在通电条件下才能发生电离",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-HX-168 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-HX-171",
+      "subject": "HX",
+      "subjectName": "化学",
+      "projectId": "P-215",
+      "sectionId": "HX-1-2",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "HX-1-2",
+        "typeId": "HX-1-2-T1",
+        "level": "A",
+        "knowledge": "第二节 离子反应",
+        "reason": "textbook「第二节 离子反应」→ HX-1-2（节标题直接命中）；题型「电解质与电离」（关键词 电离）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-HX.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-HX-171",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第一章 物质及其变化",
+        "section": "第二节 离子反应",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\化学\\化学-必修第一册\\02-第一章 物质及其变化\\03-第二节 离子反应\\02-例题与习题.md",
+        "stem": "写出下列物质的电离方程式。\n(1)HNO$_{3}$(2)KOH (3)Fe$_{2}$(SO$_{4}$)$_{3}$(4)NH$_{4}$NO$_{3}$",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 6,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/化学/化学-必修第一册/02-第一章 物质及其变化/03-第二节 离子反应/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 27,
+        "sourceMatchText": "写出下列物质的电离方程式",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-HX-171 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-HX-181",
+      "subject": "HX",
+      "subjectName": "化学",
+      "projectId": "P-215",
+      "sectionId": "HX-1-2",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "HX-1-2",
+        "typeId": "HX-1-2-T2",
+        "level": "A",
+        "knowledge": "第三节 氧化还原反应",
+        "reason": "人工覆盖：离子方程式正误（误标氧化还原反应）；题型「离子方程式书写与正误」",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-HX.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-HX-181",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第一章 物质及其变化",
+        "section": "第三节 氧化还原反应",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\化学\\化学-必修第一册\\02-第一章 物质及其变化\\04-第三节 氧化还原反应\\02-例题与习题.md",
+        "stem": "下列离子方程式中,正确的是( )。\nA. 将稀硫酸滴在铁片上:2Fe + 6H$^{+}$= 2Fe$^{3}$$^{+}$+ 3H$_{2}$↑\nB. 将碳酸氢钠溶液与稀盐酸混合:HCO$^{-}$$_{3}$+ H$^{+}$= H$_{2}$O + CO$_{2}$↑\n复复习习与与提提高高 3311",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 16,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/化学/化学-必修第一册/02-第一章 物质及其变化/04-第三节 氧化还原反应/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 85,
+        "sourceMatchText": "将碳酸氢钠溶液与稀盐酸混合",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-HX-181 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-HX-169",
+      "subject": "HX",
+      "subjectName": "化学",
+      "projectId": "P-215",
+      "sectionId": "HX-1-2",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "HX-1-2",
+        "typeId": "HX-1-2-T3",
+        "level": "A",
+        "knowledge": "第二节 离子反应",
+        "reason": "textbook「第二节 离子反应」→ HX-1-2（节标题直接命中）；题型「离子共存判断」（关键词 离子）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-HX.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-HX-169",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第一章 物质及其变化",
+        "section": "第二节 离子反应",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\化学\\化学-必修第一册\\02-第一章 物质及其变化\\03-第二节 离子反应\\02-例题与习题.md",
+        "stem": "下列离子方程式中,正确的是( )。\nA. 将稀硫酸滴在铜片上:Cu + 2H$^{+}$= Cu$^{2}$$^{+}$+ H$_{2}$↑\nB. 将氧化镁与稀盐酸混合:MgO + 2H$^{+}$= Mg$^{2}$$^{+}$+ H$_{2}$O\nC. 将铜片插入硝酸银溶液中:Cu + Ag$^{+}$= Cu$^{2}$$^{+}$+ Ag\nD. 将稀盐酸滴在石灰石上:CaCO$_{3}$+ 2H$^{+}$= Ca$^{2}$$^{+}$+ H$_{2}$CO$_{3}$",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 4,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/化学/化学-必修第一册/02-第一章 物质及其变化/03-第二节 离子反应/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 20,
+        "sourceMatchText": "将铜片插入硝酸银溶液中",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-HX-169 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-HX-170",
+      "subject": "HX",
+      "subjectName": "化学",
+      "projectId": "P-215",
+      "sectionId": "HX-1-2",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "HX-1-2",
+        "typeId": "HX-1-2-T3",
+        "level": "A",
+        "knowledge": "第二节 离子反应",
+        "reason": "textbook「第二节 离子反应」→ HX-1-2（节标题直接命中）；题型「离子共存判断」（关键词 共存）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-HX.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-HX-170",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第一章 物质及其变化",
+        "section": "第二节 离子反应",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\化学\\化学-必修第一册\\02-第一章 物质及其变化\\03-第二节 离子反应\\02-例题与习题.md",
+        "stem": "下列各组中的离子,能在溶液中大量共存的是( )。\nA. K$^{+}$、H$^{+}$、SO$^{2}$$_{4}$$^{-}$、OH$^{-}$\nB. Na$^{+}$、Ca$^{2}$$^{+}$、CO$^{2}$$_{3}$$^{-}$、NO$^{-}$$_{3}$\nC. Na$^{+}$、H$^{+}$、Cl$^{-}$、CO$^{2}$$_{3}$$^{-}$\nD. Na$^{+}$、K$^{+}$、Cl$^{-}$、SO$^{2}$$_{4}$$^{-}$",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 5,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/化学/化学-必修第一册/02-第一章 物质及其变化/03-第二节 离子反应/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 22,
+        "sourceMatchText": "能在溶液中大量共存的是",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-HX-170 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-HX-172",
+      "subject": "HX",
+      "subjectName": "化学",
+      "projectId": "P-215",
+      "sectionId": "HX-1-2",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "HX-1-2",
+        "typeId": "HX-1-2-T3",
+        "level": "A",
+        "knowledge": "第二节 离子反应",
+        "reason": "textbook「第二节 离子反应」→ HX-1-2（节标题直接命中）；题型「离子共存判断」（关键词 离子）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-HX.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-HX-172",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第一章 物质及其变化",
+        "section": "第二节 离子反应",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\化学\\化学-必修第一册\\02-第一章 物质及其变化\\03-第二节 离子反应\\02-例题与习题.md",
+        "stem": "对于下面 4 组物质,能发生反应的,写出有关反应的化学方程式;属于离子反应的,写出离子方程\n式;不能发生反应的,说明原因。\n(1)硫酸钠溶液与氯化钡溶液\n(2)铝片与硫酸铜溶液\n(3)稀盐酸与碳酸钠溶液\n(4)硝酸钠溶液与氯化钾溶液",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 7,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/化学/化学-必修第一册/02-第一章 物质及其变化/03-第二节 离子反应/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 29,
+        "sourceMatchText": "写出有关反应的化学方程式",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-HX-172 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-HX-173",
+      "subject": "HX",
+      "subjectName": "化学",
+      "projectId": "P-215",
+      "sectionId": "HX-1-2",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "HX-1-2",
+        "typeId": "HX-1-2-T3",
+        "level": "A",
+        "knowledge": "第二节 离子反应",
+        "reason": "textbook「第二节 离子反应」→ HX-1-2（节标题直接命中）；题型「离子共存判断」（关键词 离子）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-HX.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-HX-173",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第一章 物质及其变化",
+        "section": "第二节 离子反应",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\化学\\化学-必修第一册\\02-第一章 物质及其变化\\03-第二节 离子反应\\02-例题与习题.md",
+        "stem": "写出与下列离子方程式相对应的一个化学方程式。\n(1)Cu$^{2}$$^{+}$+ 2OH$^{-}$= Cu(OH)$_{2}$↓\n(2)H$^{+}$+ OH$^{-}$= H$_{2}$O\n(3)2H$^{+}$+ CO$^{2}$$_{3}$$^{-}$= H$_{2}$O + CO$_{2}$↑\n(4)Cu$^{2}$$^{+}$+ Fe = Fe$^{2}$$^{+}$+ Cu",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 8,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/化学/化学-必修第一册/02-第一章 物质及其变化/03-第二节 离子反应/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 35,
+        "sourceMatchText": "写出与下列离子方程式相对应的一个化学方程式",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-HX-173 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-HX-174",
+      "subject": "HX",
+      "subjectName": "化学",
+      "projectId": "P-215",
+      "sectionId": "HX-1-2",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "HX-1-2",
+        "typeId": "HX-1-2-T3",
+        "level": "A",
+        "knowledge": "第二节 离子反应",
+        "reason": "textbook「第二节 离子反应」→ HX-1-2（节标题直接命中）；题型「离子共存判断」（关键词 离子）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-HX.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-HX-174",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第一章 物质及其变化",
+        "section": "第二节 离子反应",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\化学\\化学-必修第一册\\02-第一章 物质及其变化\\03-第二节 离子反应\\02-例题与习题.md",
+        "stem": "从稀盐酸、Ba(OH)$_{2}$溶液、Zn 和 CuSO$_{4}$溶液中选出适当的物质,写出实现下列要求的反应的离子方程式。\n(1)实验室制取 H$_{2}$的反应。\n(2)金属与盐的置换反应。\n(3)酸与碱的中和反应。\n(4)生成沉淀的复分解反应。\n20 第一章 物质及其变化",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 9,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/化学/化学-必修第一册/02-第一章 物质及其变化/03-第二节 离子反应/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 40,
+        "sourceMatchText": "写出实现下列要求的反应的离子方程式",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-HX-174 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-SW-238",
+      "subject": "SW",
+      "subjectName": "生物",
+      "projectId": "P-216",
+      "sectionId": "SW-1-2",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "SW-1-2",
+        "typeId": "SW-1-2-T1",
+        "level": "A",
+        "knowledge": "第2节 细胞的多样性和统一性",
+        "reason": "textbook「第2节 细胞的多样性和统一性」→ SW-1-2（节标题直接命中）；题型「原核细胞与真核细胞的比较」（关键词 原核）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-SW.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-SW-238",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第1章 走近细胞",
+        "section": "第2节 细胞的多样性和统一性",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\生物\\生物学-必修1-分子与细胞\\01-第1章 走近细胞\\03-第2节 细胞的多样性和统一性\\02-例题与习题.md",
+        "stem": "基于对原核生物和真核生物的理解,判\n断下列表述是否正确。\n(1)真菌和细菌是原核生物。                     ( )\n(2)原核生物中既有自养生物,又有异养生\n物。                                                                        ( )\n(3)原核生物是单细胞生物,真核生物既有\n单细胞生物也有多细胞生物。                              ( )",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 1,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/生物/生物学-必修1-分子与细胞/01-第1章 走近细胞/03-第2节 细胞的多样性和统一性/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 10,
+        "sourceMatchText": "基于对原核生物和真核生物的理解",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-SW-238 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-SW-239",
+      "subject": "SW",
+      "subjectName": "生物",
+      "projectId": "P-216",
+      "sectionId": "SW-1-2",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "SW-1-2",
+        "typeId": "SW-1-2-T1",
+        "level": "A",
+        "knowledge": "第2节 细胞的多样性和统一性",
+        "reason": "textbook「第2节 细胞的多样性和统一性」→ SW-1-2（节标题直接命中）；题型「原核细胞与真核细胞的比较」（关键词 细菌）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-SW.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-SW-239",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第1章 走近细胞",
+        "section": "第2节 细胞的多样性和统一性",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\生物\\生物学-必修1-分子与细胞\\01-第1章 走近细胞\\03-第2节 细胞的多样性和统一性\\02-例题与习题.md",
+        "stem": "草履虫、衣藻、变形虫和细菌都是单细\n胞生物。尽管它们的大小和形状各不相同,但它\n们都有相似的结构,即都具有                             ( )\nA.细胞膜、细胞质、细胞核、液泡\nB.细胞壁、细胞膜、细胞质、细胞核\nC.细胞膜、细胞质、细胞核、染色体\nD.细胞膜、细胞质、储存遗传物质的场所",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 2,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/生物/生物学-必修1-分子与细胞/01-第1章 走近细胞/03-第2节 细胞的多样性和统一性/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 18,
+        "sourceMatchText": "尽管它们的大小和形状各不相同",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-SW-239 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-SW-240",
+      "subject": "SW",
+      "subjectName": "生物",
+      "projectId": "P-216",
+      "sectionId": "SW-1-2",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "SW-1-2",
+        "typeId": "SW-1-2-T1",
+        "level": "A",
+        "knowledge": "第2节 细胞的多样性和统一性",
+        "reason": "textbook「第2节 细胞的多样性和统一性」→ SW-1-2（节标题直接命中）；题型「原核细胞与真核细胞的比较」（关键词 细菌）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-SW.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-SW-240",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第1章 走近细胞",
+        "section": "第2节 细胞的多样性和统一性",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\生物\\生物学-必修1-分子与细胞\\01-第1章 走近细胞\\03-第2节 细胞的多样性和统一性\\02-例题与习题.md",
+        "stem": "根瘤菌(属于细菌)与豆科植物共生形成\n根瘤。在对根瘤菌进行分离时,如何根据细胞的\n形态结构特点,来区分根瘤菌细胞与植物细胞?",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 3,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/生物/生物学-必修1-分子与细胞/01-第1章 走近细胞/03-第2节 细胞的多样性和统一性/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 26,
+        "sourceMatchText": "来区分根瘤菌细胞与植物细胞",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-SW-240 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-SW-241",
+      "subject": "SW",
+      "subjectName": "生物",
+      "projectId": "P-216",
+      "sectionId": "SW-1-2",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "SW-1-2",
+        "typeId": "SW-1-2-T2",
+        "level": "A",
+        "knowledge": "第2节 细胞的多样性和统一性",
+        "reason": "textbook「第2节 细胞的多样性和统一性」→ SW-1-2（节标题直接命中）；题型「细胞的多样性与统一性」（关键词 多样）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-SW.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-SW-241",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第1章 走近细胞",
+        "section": "第2节 细胞的多样性和统一性",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\生物\\生物学-必修1-分子与细胞\\01-第1章 走近细胞\\03-第2节 细胞的多样性和统一性\\02-例题与习题.md",
+        "stem": "细胞虽然形态多种多样,但是基本结构具\n有高度的统一性。细胞为什么会有统一性?细胞\n的多样性又是怎样产生的?",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 4,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/生物/生物学-必修1-分子与细胞/01-第1章 走近细胞/03-第2节 细胞的多样性和统一性/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 29,
+        "sourceMatchText": "的多样性又是怎样产生的",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-SW-241 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-SW-242",
+      "subject": "SW",
+      "subjectName": "生物",
+      "projectId": "P-216",
+      "sectionId": "SW-1-2",
+      "questionMap": {
+        "status": "needs-repair",
+        "secId": "SW-1-2",
+        "typeId": "SW-1-2-T3",
+        "level": "A",
+        "knowledge": "第2节 细胞的多样性和统一性",
+        "reason": "textbook「第2节 细胞的多样性和统一性」→ SW-1-2（节标题直接命中）；题型「显微镜观察与细胞结构辨析」（关键词 据图）",
+        "statusReason": "按 Q4=A 四项口径不可学：missing-answer、missing-solution；保留题源不删，待 A-05/A-06/A-08 按证据修复或隔离",
+        "statusDefects": [
+          "missing-answer",
+          "missing-solution"
+        ],
+        "statusUpdatedAt": "2026-12-25"
+      },
+      "bank": {
+        "file": "content/quiz/banks/textbook-SW.json",
+        "found": true,
+        "duplicateMatches": 1,
+        "id": "TEXTBOOK-SW-242",
+        "source": "textbook",
+        "kind": "exercise",
+        "type": "教材习题",
+        "edition": null,
+        "volume": null,
+        "chapter": "第1章 走近细胞",
+        "section": "第2节 细胞的多样性和统一性",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceFile": "01-按教材\\生物\\生物学-必修1-分子与细胞\\01-第1章 走近细胞\\03-第2节 细胞的多样性和统一性\\02-例题与习题.md",
+        "stem": "支原体肺炎是一种常见的传染病,其病\n原体是一种称为肺炎支原体的单细胞生物(见下\n图),请据图分析回答。\n(1)支原体与动物细胞的结构有什么区别?\n(2)支原体与细菌的细胞结构有什么区别?\n(3)支原体是真核生物还是原核生物?\n我国科学家合成的酿\n酒酵母染色体模型",
+        "note": "教材原题按 OCR 摘录，公式、图形与顺序可能不全；请对照课本，答案以课本或教师为准。",
+        "ocr": true,
+        "quality": "教材原题（OCR 摘录）",
+        "n": 5,
+        "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/生物/生物学-必修1-分子与细胞/01-第1章 走近细胞/03-第2节 细胞的多样性和统一性/02-例题与习题.md",
+        "sourcePathExists": true,
+        "sourceLineHint": 31,
+        "sourceMatchText": "原体是一种称为肺炎支原体的单细胞生物",
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "hasSourceRef": false,
+        "hasAnswer": false,
+        "hasSolution": false
+      },
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      },
+      "suggestedAcceptance": [
+        "node 回执/P-402/check-p210-needs-repair.mjs（若 owner 尚无脚本，则使用本工单 check）",
+        "question-map TEXTBOOK-SW-242 status 仍 needs-repair 直至 answer/solution 复核完成；不得提前写 active"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "schema": "p200/p210-six-subject-acceptance/v1",
+  "generatedAt": "2026-12-30T11:35:31.583Z",
+  "root": "E:/高中系统工程/学业工作台/盘点/项目体系",
+  "summary": {
+    "accepted": 0,
+    "pending": 6,
+    "conflicts": 0,
+    "total": 6
+  },
+  "verdict": "PENDING",
+  "rows": [
+    {
+      "projectId": "P-211",
+      "sectionId": "YW-1-1",
+      "subjectName": "语文",
+      "verdict": "PENDING_LANDING",
+      "card": {
+        "status": "PENDING_CARD",
+        "ok": false,
+        "appended": false,
+        "srcSha": null,
+        "dstSha": null
+      },
+      "state": {
+        "status": "STATE_MISMATCH",
+        "ok": false,
+        "updatedAt": "2026-12-29",
+        "workItems": [
+          {
+            "id": "P-211-E01",
+            "status": "待启动"
+          },
+          {
+            "id": "P-211-E04",
+            "status": "待启动"
+          }
+        ]
+      },
+      "receipt": {
+        "status": "PENDING_RECEIPT",
+        "ok": false,
+        "path": null,
+        "size": 0
+      },
+      "errors": [
+        "目标运行卡未落盘",
+        "updatedAt=2026-12-29 != 2026-12-30",
+        "nextAction 未含 YW-1-1-学习节运行卡.md",
+        "nextAction 未含 P-210 验收",
+        "P-211-E01.status=待启动 != 进行中",
+        "P-211-E04.status=待启动 != 进行中",
+        "落卡回执未落盘"
+      ]
+    },
+    {
+      "projectId": "P-213",
+      "sectionId": "YY-0-2",
+      "subjectName": "英语",
+      "verdict": "PENDING_LANDING",
+      "card": {
+        "status": "PENDING_CARD",
+        "ok": false,
+        "appended": false,
+        "srcSha": null,
+        "dstSha": null
+      },
+      "state": {
+        "status": "STATE_MISMATCH",
+        "ok": false,
+        "updatedAt": "2026-12-29",
+        "workItems": [
+          {
+            "id": "P-213-E01",
+            "status": "待启动"
+          },
+          {
+            "id": "P-213-E04",
+            "status": "待启动"
+          }
+        ]
+      },
+      "receipt": {
+        "status": "PENDING_RECEIPT",
+        "ok": false,
+        "path": null,
+        "size": 0
+      },
+      "errors": [
+        "目标运行卡未落盘",
+        "updatedAt=2026-12-29 != 2026-12-30",
+        "nextAction 未含 YY-0-2-学习节运行卡.md",
+        "nextAction 未含 P-210 验收",
+        "P-213-E01.status=待启动 != 进行中",
+        "P-213-E04.status=待启动 != 进行中",
+        "落卡回执未落盘"
+      ]
+    },
+    {
+      "projectId": "P-212",
+      "sectionId": "SX-4-4",
+      "subjectName": "数学",
+      "verdict": "PENDING_LANDING",
+      "card": {
+        "status": "PENDING_CARD",
+        "ok": false,
+        "appended": false,
+        "srcSha": null,
+        "dstSha": null
+      },
+      "state": {
+        "status": "STATE_MISMATCH",
+        "ok": false,
+        "updatedAt": "2026-12-29",
+        "workItems": [
+          {
+            "id": "P-212-E01",
+            "status": "待启动"
+          },
+          {
+            "id": "P-212-E05",
+            "status": "待启动"
+          }
+        ]
+      },
+      "receipt": {
+        "status": "PENDING_RECEIPT",
+        "ok": false,
+        "path": null,
+        "size": 0
+      },
+      "errors": [
+        "目标运行卡未落盘",
+        "updatedAt=2026-12-29 != 2026-12-30",
+        "nextAction 未含 SX-4-4-学习节运行卡.md",
+        "nextAction 未含 P-210 验收",
+        "P-212-E01.status=待启动 != 进行中",
+        "P-212-E05.status=待启动 != 进行中",
+        "落卡回执未落盘"
+      ]
+    },
+    {
+      "projectId": "P-214",
+      "sectionId": "WL-3-4",
+      "subjectName": "物理",
+      "verdict": "PENDING_LANDING",
+      "card": {
+        "status": "PENDING_CARD",
+        "ok": false,
+        "appended": false,
+        "srcSha": null,
+        "dstSha": null
+      },
+      "state": {
+        "status": "STATE_MISMATCH",
+        "ok": false,
+        "updatedAt": "2026-12-29",
+        "workItems": [
+          {
+            "id": "P-214-E01",
+            "status": "待启动"
+          },
+          {
+            "id": "P-214-E05",
+            "status": "待启动"
+          }
+        ]
+      },
+      "receipt": {
+        "status": "PENDING_RECEIPT",
+        "ok": false,
+        "path": null,
+        "size": 0
+      },
+      "errors": [
+        "目标运行卡未落盘",
+        "updatedAt=2026-12-29 != 2026-12-30",
+        "nextAction 未含 WL-3-4-学习节运行卡.md",
+        "nextAction 未含 P-210 验收",
+        "P-214-E01.status=待启动 != 进行中",
+        "P-214-E05.status=待启动 != 进行中",
+        "落卡回执未落盘"
+      ]
+    },
+    {
+      "projectId": "P-215",
+      "sectionId": "HX-1-2",
+      "subjectName": "化学",
+      "verdict": "PENDING_LANDING",
+      "card": {
+        "status": "PENDING_CARD",
+        "ok": false,
+        "appended": false,
+        "srcSha": null,
+        "dstSha": null
+      },
+      "state": {
+        "status": "STATE_MISMATCH",
+        "ok": false,
+        "updatedAt": "2026-12-29",
+        "workItems": [
+          {
+            "id": "P-215-E01",
+            "status": "待启动"
+          },
+          {
+            "id": "P-215-E05",
+            "status": "待启动"
+          }
+        ]
+      },
+      "receipt": {
+        "status": "PENDING_RECEIPT",
+        "ok": false,
+        "path": null,
+        "size": 0
+      },
+      "errors": [
+        "目标运行卡未落盘",
+        "updatedAt=2026-12-29 != 2026-12-30",
+        "nextAction 未含 HX-1-2-学习节运行卡.md",
+        "nextAction 未含 P-210 验收",
+        "P-215-E01.status=待启动 != 进行中",
+        "P-215-E05.status=待启动 != 进行中",
+        "落卡回执未落盘"
+      ]
+    },
+    {
+      "projectId": "P-216",
+      "sectionId": "SW-1-2",
+      "subjectName": "生物",
+      "verdict": "PENDING_LANDING",
+      "card": {
+        "status": "PENDING_CARD",
+        "ok": false,
+        "appended": false,
+        "srcSha": null,
+        "dstSha": null
+      },
+      "state": {
+        "status": "STATE_MISMATCH",
+        "ok": false,
+        "updatedAt": "2026-12-29",
+        "workItems": [
+          {
+            "id": "P-216-E01",
+            "status": "待启动"
+          },
+          {
+            "id": "P-216-E05",
+            "status": "待启动"
+          }
+        ]
+      },
+      "receipt": {
+        "status": "PENDING_RECEIPT",
+        "ok": false,
+        "path": null,
+        "size": 0
+      },
+      "errors": [
+        "目标运行卡未落盘",
+        "updatedAt=2026-12-29 != 2026-12-30",
+        "nextAction 未含 SW-1-2-学习节运行卡.md",
+        "nextAction 未含 P-210 验收",
+        "P-216-E01.status=待启动 != 进行中",
+        "P-216-E05.status=待启动 != 进行中",
+        "落卡回执未落盘"
+      ]
+    }
+  ],
+  "stateTreeUnchanged": true,
+  "dispatchDir": "回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230"
+}

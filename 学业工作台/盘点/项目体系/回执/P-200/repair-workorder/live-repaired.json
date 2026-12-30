@@ -1,0 +1,527 @@
+{
+  "schema": "p200/p210-needs-repair-repaired-check/v1",
+  "generatedAt": "2026-12-30T10:53:34.537Z",
+  "verdict": "PENDING",
+  "summary": {
+    "total": 30,
+    "fixed": 0,
+    "pending": 30,
+    "locatorComplete": 7
+  },
+  "sourceHashes": {
+    "questionMap": "ee3decb7a09c19968d52a92967acfefacce3ad53ebea13f511bd5c6e1c31153e",
+    "workorder": "8b8eea091e3bf688135697b8663845ddd7b367d59423b8a5664efd60a4e3270e"
+  },
+  "rows": [
+    {
+      "id": "TEXTBOOK-B-SX-413",
+      "sectionId": "SX-4-4",
+      "projectId": "P-212",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-b-SX.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": true,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-B-SX-429",
+      "sectionId": "SX-4-4",
+      "projectId": "P-212",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-b-SX.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": true,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-B-SX-434",
+      "sectionId": "SX-4-4",
+      "projectId": "P-212",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-b-SX.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": true,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-SX-60",
+      "sectionId": "SX-4-4",
+      "projectId": "P-212",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-SX.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-B-SX-421",
+      "sectionId": "SX-4-4",
+      "projectId": "P-212",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-b-SX.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": true,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-B-SX-435",
+      "sectionId": "SX-4-4",
+      "projectId": "P-212",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-b-SX.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": true,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-B-SX-438",
+      "sectionId": "SX-4-4",
+      "projectId": "P-212",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-b-SX.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": true,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-B-SX-446",
+      "sectionId": "SX-4-4",
+      "projectId": "P-212",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-b-SX.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": true,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-SX-62",
+      "sectionId": "SX-4-4",
+      "projectId": "P-212",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-SX.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-WL-143",
+      "sectionId": "WL-3-4",
+      "projectId": "P-214",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-WL.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-WL-144",
+      "sectionId": "WL-3-4",
+      "projectId": "P-214",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-WL.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-WL-145",
+      "sectionId": "WL-3-4",
+      "projectId": "P-214",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-WL.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-WL-146",
+      "sectionId": "WL-3-4",
+      "projectId": "P-214",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-WL.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-WL-147",
+      "sectionId": "WL-3-4",
+      "projectId": "P-214",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-WL.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-WL-148",
+      "sectionId": "WL-3-4",
+      "projectId": "P-214",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-WL.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-WL-149",
+      "sectionId": "WL-3-4",
+      "projectId": "P-214",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-WL.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-HX-167",
+      "sectionId": "HX-1-2",
+      "projectId": "P-215",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-HX.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-HX-168",
+      "sectionId": "HX-1-2",
+      "projectId": "P-215",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-HX.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-HX-171",
+      "sectionId": "HX-1-2",
+      "projectId": "P-215",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-HX.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-HX-181",
+      "sectionId": "HX-1-2",
+      "projectId": "P-215",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-HX.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-HX-169",
+      "sectionId": "HX-1-2",
+      "projectId": "P-215",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-HX.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-HX-170",
+      "sectionId": "HX-1-2",
+      "projectId": "P-215",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-HX.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-HX-172",
+      "sectionId": "HX-1-2",
+      "projectId": "P-215",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-HX.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-HX-173",
+      "sectionId": "HX-1-2",
+      "projectId": "P-215",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-HX.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-HX-174",
+      "sectionId": "HX-1-2",
+      "projectId": "P-215",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-HX.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-SW-238",
+      "sectionId": "SW-1-2",
+      "projectId": "P-216",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-SW.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-SW-239",
+      "sectionId": "SW-1-2",
+      "projectId": "P-216",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-SW.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-SW-240",
+      "sectionId": "SW-1-2",
+      "projectId": "P-216",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-SW.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-SW-241",
+      "sectionId": "SW-1-2",
+      "projectId": "P-216",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-SW.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    },
+    {
+      "id": "TEXTBOOK-SW-242",
+      "sectionId": "SW-1-2",
+      "projectId": "P-216",
+      "questionMapStatus": "needs-repair",
+      "bankFile": "content/quiz/banks/textbook-SW.json",
+      "answerOk": false,
+      "solutionOk": false,
+      "activeOk": false,
+      "locatorComplete": false,
+      "fixed": false,
+      "errors": [
+        "answer 未补齐或 answerSource 缺失",
+        "solution 未补齐",
+        "question-map status=needs-repair 未转 active"
+      ]
+    }
+  ]
+}

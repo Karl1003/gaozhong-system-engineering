@@ -1,0 +1,548 @@
+{
+  "schema": "shouzhong/p200/p209-v52-patch-apply-selftest/v1",
+  "generatedAt": "2026-12-30T11:25:38.329Z",
+  "verdict": "PASS",
+  "exitCode": 0,
+  "workDir": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate\\selftest-work",
+  "inputs": {
+    "official": "E:\\高中系统工程\\项目空间\\00-总装\\外援任务\\20261230-第二批\\KimiK3.1Pro-P209-v5.2\\回件",
+    "candidate": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate\\回件",
+    "formalV2": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\prototype\\v2-split"
+  },
+  "before": {
+    "official": {
+      "files": 123,
+      "bytes": 35531560,
+      "aggregate": "fbc80f6c60e97c3f9d86337f30888da595bbf63ec956ad0005282e4013d6bc2c"
+    },
+    "candidate": {
+      "files": 123,
+      "bytes": 35529530,
+      "aggregate": "83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668"
+    },
+    "formalV2": {
+      "files": 45,
+      "bytes": 12568114,
+      "aggregate": "b90c97c9a42862de55082afab8c052a06064889a6aaa774c6a136d6b36db0a31"
+    }
+  },
+  "after": {
+    "official": {
+      "files": 123,
+      "bytes": 35531560,
+      "aggregate": "fbc80f6c60e97c3f9d86337f30888da595bbf63ec956ad0005282e4013d6bc2c"
+    },
+    "candidate": {
+      "files": 123,
+      "bytes": 35529530,
+      "aggregate": "83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668"
+    },
+    "formalV2": {
+      "files": 45,
+      "bytes": 12568114,
+      "aggregate": "b90c97c9a42862de55082afab8c052a06064889a6aaa774c6a136d6b36db0a31"
+    }
+  },
+  "runs": {
+    "officialFirst": {
+      "command": [
+        "--input=<official>",
+        "--out=E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate\\selftest-work\\out-official",
+        "--report=E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate\\selftest-work\\run1-report.json"
+      ],
+      "exitCode": 0,
+      "tail": [
+        "p209-v52-content-patch-apply: PASS",
+        " input=E:\\高中系统工程\\项目空间\\00-总装\\外援任务\\20261230-第二批\\KimiK3.1Pro-P209-v5.2\\回件",
+        " inputAggregate=fbc80f6c60e97c3f9d86337f30888da595bbf63ec956ad0005282e4013d6bc2c files=123 bytes=35531560 unchanged=true",
+        " output=E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate\\selftest-work\\out-official",
+        " patch=applied checkSha=bc176f8d73b3b3845e88dc7b2fb72c4c771a094a0fcefbba29f9ee9284d8482e v2Aggregate=1f4d6ffca062c7f71fc1cc1cca41893b57338e39a2362b0d13fc912f19f70962 files=46",
+        " zip=P209-v5.2-拆分工程.zip sha256=81fe24eb348e57fb05b9c1e85beb8002e571224f9b1dd67ea188b28465e27bb6 size=1289578 entries=46 entriesMatch=true",
+        " verify=PASS exit=0 oldContent(build=0,check=0) officialContent(build=0,check=0) reasons=0",
+        " outputAggregate=83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668 files=123",
+        " report=E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate\\selftest-work\\run1-report.json",
+        " exit=0"
+      ],
+      "verdict": "PASS",
+      "patch": {
+        "file": "工作区/P209-原型与校验包/工作台/盘点/项目体系/回执/P-209/prototype/v2-split/check-preview-v2.mjs",
+        "action": "applied",
+        "beforeSha256": "30e7ca5bc08844eaaa491ea8b359d0b4bb6bf7611d80fd54c419dc8716d938bd",
+        "afterSha256": "bc176f8d73b3b3845e88dc7b2fb72c4c771a094a0fcefbba29f9ee9284d8482e",
+        "expectedOfficialSha256": "30e7ca5bc08844eaaa491ea8b359d0b4bb6bf7611d80fd54c419dc8716d938bd",
+        "expectedPatchedSha256": "bc176f8d73b3b3845e88dc7b2fb72c4c771a094a0fcefbba29f9ee9284d8482e",
+        "hitsBefore": {
+          "oldBlock": 1,
+          "oldRepl": 1,
+          "newBlock": 0,
+          "newRepl": 0
+        },
+        "hitsAfter": {
+          "oldBlock": 0,
+          "oldRepl": 0,
+          "newBlock": 1,
+          "newRepl": 1
+        },
+        "changedByThisRun": true,
+        "normalizedMtimeUtc": "2026-12-30T10:02:27.238Z"
+      },
+      "zip": {
+        "path": "P209-v5.2-拆分工程.zip",
+        "size": 1289578,
+        "sha256": "81fe24eb348e57fb05b9c1e85beb8002e571224f9b1dd67ea188b28465e27bb6",
+        "entryCount": 46,
+        "namesMatchOfficialStructure": true,
+        "entriesAllMatchV2Split": true,
+        "mismatch": [],
+        "excludedPatterns": [
+          "node_modules",
+          "__MACOSX",
+          ".git",
+          ".svn",
+          ".DS_Store",
+          "Thumbs.db",
+          "*.tmp",
+          "*.temp",
+          "*.bak",
+          "*.swp",
+          "*~"
+        ]
+      },
+      "verify": {
+        "verdict": "PASS",
+        "exitCode": 0,
+        "reasons": [],
+        "attempts": [
+          {
+            "attempt": 1,
+            "exitCode": 0,
+            "verdict": "PASS",
+            "reasons": [],
+            "error": null,
+            "stdoutTail": [
+              "p209-v52-isolated-acceptance: PASS",
+              "formal v2-split=b90c97c9a42862de55082afab8c052a06064889a6aaa774c6a136d6b36db0a31 (45 files, baseline=true)",
+              "return v2-split=1f4d6ffca062c7f71fc1cc1cca41893b57338e39a2362b0d13fc912f19f70962 files=46 bytes=12978360 newest=2026-12-30T10:02:27.238Z",
+              "diff: changed=25 added=1 removed=0",
+              "delivery: zip=1 note=1 qrV52=1",
+              "bundled: build=0 check=0 version=v5.2 bytes=11648100",
+              "bundled check tail:   PASS DOM 自测模式（?selftest=1；Edge/备用 Chromium 由上方渲染器行标明）v5.2（含 future-click / board-keyboard / backup-view-option）：必掌握层先「还卡住」记 3 条卡点并提示→勾满 3/3 后已讲出 1 且卡点清除、今日战报显示「今日已清 1 条」与交集运算→下一条→层级筛选（数学 了解 12 / 掌握 16 / 必掌握 48 → 全部层级+必掌握 572 → 全部层级 825 → 数学 76）→搜索「万有引力定律」→了解层只勾 2/3 标「还卡住」记第 3 条卡点且列表可重讲、按科看卡点切到物理后统计与提示同步、切回全部→审校清单「看卡」自动切全部并打开→只练卡点（仅显示 1 条）→Top 卡点筛选「会辨析」→卡点连讲打开了解层自测并回显上次卡点→补勾+已讲出后卡点清零、显示 0 条且卡点连讲禁用→退出卡点训练回到 825 条→今日先清 3 条（4 条卡点按 必掌握/缺口/最近 排序取前 3，重标卡点后今日战报回 0 条）→按科看卡点数学 2 条/物理 2 条筛选正确→切「按科各 1 条」显示「今日按科先清 2 科」（数学/物理各 1）→切回全局 Top3→按序连讲打开第 1 条并显示已清 0/3→清第 1 条显示 1/4、新补位徽章＋「自动补位 1 条：火箭的质量比」提示且第 4 条自",
+              "currentContent: build=0 check=0 version=v5.2 bytes=11647438",
+              "current check tail:   PASS DOM 渲染（Edge 优先、Edge 零输出时 Electron 备用并如实打印）：无控制台错误，默认筛选数学=76 可见/749 隐藏，备注「仅看有缺口（204 条）」 |     渲染器：Edge |   PASS DOM 自测模式（?selftest=1；Edge/备用 Chromium 由上方渲染器行标明）v5.2（含 future-click / board-keyboard / backup-view-option）：必掌握层先「还卡住」记 3 条卡点并提示→勾满 3/3 后已讲出 1 且卡点清除、今日战报显示「今日已清 1 条」与交集运算→下一条→层级筛选（数学 了解 12 / 掌握 16 / 必掌握 48 → 全部层级+必掌握 572 → 全部层级 825 → 数学 76）→搜索「万有引力定律」→了解层只勾 2/3 标「还卡住」记第 3 条卡点且列表可重讲、按科看卡点切到物理后统计与提示同步、切回全部→审校清单「看卡」自动切全部并打开→只练卡点（仅显示 1 条）→Top 卡点筛选「会辨析」→卡点连讲打开了解层自测并回显上次卡点→补勾+已讲出后卡点清零、显示 0 条且卡点连讲禁用→退出卡点训练回到 825 条→今日先清 3 条（4 条卡点按 必掌握/缺口/最近 排序取前 3，重标卡点后今日战报回 0 条）→按科看卡点数学 2 条/物理 2 条筛选正确→切「按科各 1 条」显示「今日按科先清 2 科」（数学/物理各 1）→切回全局 Top3→按序连讲打开第 1 条并显示已清 0/3→清第 1 条显示 1/4、新补位徽章＋「自动补位 1 条：火箭的质量比」提示且第 4 条自动并入队列、今日战报 1 条→启动按科连讲并验证两套会话并存→模拟刷新后按科显示「按科清单未完成：已清 0 / 2 条」与「继续按科清单（剩 2 条）」→切回全局显示「今日清单未",
+              "features: A_futureClickable=true A_futureModeRule=true B_keyboard=true B_focusReturn=true C_includeViewOption=true C_noViewBehavior=true D_factChecked264=true D_structuralOnly561=true D_defects0=true D_twelfthBatch20=true D_summaryTwelfth20=true D_schemaV12=true",
+              "qrV52: schema=p209-quality-review/v12 factChecked=264 structuralOnly=561 defects=0 twelfthBatch=20 v48=true",
+              "skillSync: files=4 mentionV52=4"
+            ]
+          }
+        ],
+        "retried": false,
+        "oldContentExit": [
+          0,
+          0
+        ],
+        "officialContentExit": [
+          0,
+          0
+        ]
+      },
+      "output": {
+        "hash": {
+          "files": 123,
+          "bytes": 35529530,
+          "aggregate": "83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668"
+        },
+        "expectedHash": {
+          "files": 123,
+          "bytes": 35529530,
+          "aggregate": "83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668"
+        },
+        "v2Split": {
+          "files": 46,
+          "bytes": 12978360,
+          "aggregate": "1f4d6ffca062c7f71fc1cc1cca41893b57338e39a2362b0d13fc912f19f70962"
+        },
+        "checkSha256": "bc176f8d73b3b3845e88dc7b2fb72c4c771a094a0fcefbba29f9ee9284d8482e",
+        "zipSha256": "81fe24eb348e57fb05b9c1e85beb8002e571224f9b1dd67ea188b28465e27bb6"
+      },
+      "inputUnchanged": true
+    },
+    "officialSecond": {
+      "command": [
+        "--input=<official>",
+        "--out=E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate\\selftest-work\\out-official",
+        "--report=E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate\\selftest-work\\run2-report.json"
+      ],
+      "exitCode": 0,
+      "tail": [
+        "p209-v52-content-patch-apply: PASS",
+        " input=E:\\高中系统工程\\项目空间\\00-总装\\外援任务\\20261230-第二批\\KimiK3.1Pro-P209-v5.2\\回件",
+        " inputAggregate=fbc80f6c60e97c3f9d86337f30888da595bbf63ec956ad0005282e4013d6bc2c files=123 bytes=35531560 unchanged=true",
+        " output=E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate\\selftest-work\\out-official",
+        " patch=skipped-already-patched checkSha=bc176f8d73b3b3845e88dc7b2fb72c4c771a094a0fcefbba29f9ee9284d8482e v2Aggregate=1f4d6ffca062c7f71fc1cc1cca41893b57338e39a2362b0d13fc912f19f70962 files=46",
+        " zip=P209-v5.2-拆分工程.zip sha256=81fe24eb348e57fb05b9c1e85beb8002e571224f9b1dd67ea188b28465e27bb6 size=1289578 entries=46 entriesMatch=true",
+        " verify=PASS exit=0 oldContent(build=0,check=0) officialContent(build=0,check=0) reasons=0",
+        " outputAggregate=83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668 files=123",
+        " report=E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate\\selftest-work\\run2-report.json",
+        " exit=0"
+      ],
+      "verdict": "PASS",
+      "patch": {
+        "file": "工作区/P209-原型与校验包/工作台/盘点/项目体系/回执/P-209/prototype/v2-split/check-preview-v2.mjs",
+        "action": "skipped-already-patched",
+        "beforeSha256": "bc176f8d73b3b3845e88dc7b2fb72c4c771a094a0fcefbba29f9ee9284d8482e",
+        "afterSha256": "bc176f8d73b3b3845e88dc7b2fb72c4c771a094a0fcefbba29f9ee9284d8482e",
+        "expectedOfficialSha256": "30e7ca5bc08844eaaa491ea8b359d0b4bb6bf7611d80fd54c419dc8716d938bd",
+        "expectedPatchedSha256": "bc176f8d73b3b3845e88dc7b2fb72c4c771a094a0fcefbba29f9ee9284d8482e",
+        "hitsBefore": {
+          "oldBlock": 0,
+          "oldRepl": 0,
+          "newBlock": 1,
+          "newRepl": 1
+        },
+        "hitsAfter": {
+          "oldBlock": 0,
+          "oldRepl": 0,
+          "newBlock": 1,
+          "newRepl": 1
+        },
+        "changedByThisRun": false,
+        "normalizedMtimeUtc": "2026-12-30T10:02:27.238Z"
+      },
+      "zip": {
+        "path": "P209-v5.2-拆分工程.zip",
+        "size": 1289578,
+        "sha256": "81fe24eb348e57fb05b9c1e85beb8002e571224f9b1dd67ea188b28465e27bb6",
+        "entryCount": 46,
+        "namesMatchOfficialStructure": true,
+        "entriesAllMatchV2Split": true,
+        "mismatch": [],
+        "excludedPatterns": [
+          "node_modules",
+          "__MACOSX",
+          ".git",
+          ".svn",
+          ".DS_Store",
+          "Thumbs.db",
+          "*.tmp",
+          "*.temp",
+          "*.bak",
+          "*.swp",
+          "*~"
+        ]
+      },
+      "verify": {
+        "verdict": "PASS",
+        "exitCode": 0,
+        "reasons": [],
+        "attempts": [
+          {
+            "attempt": 1,
+            "exitCode": 0,
+            "verdict": "PASS",
+            "reasons": [],
+            "error": null,
+            "stdoutTail": [
+              "p209-v52-isolated-acceptance: PASS",
+              "formal v2-split=b90c97c9a42862de55082afab8c052a06064889a6aaa774c6a136d6b36db0a31 (45 files, baseline=true)",
+              "return v2-split=1f4d6ffca062c7f71fc1cc1cca41893b57338e39a2362b0d13fc912f19f70962 files=46 bytes=12978360 newest=2026-12-30T10:02:27.238Z",
+              "diff: changed=25 added=1 removed=0",
+              "delivery: zip=1 note=1 qrV52=1",
+              "bundled: build=0 check=0 version=v5.2 bytes=11648100",
+              "bundled check tail:   PASS DOM 自测模式（?selftest=1；Edge/备用 Chromium 由上方渲染器行标明）v5.2（含 future-click / board-keyboard / backup-view-option）：必掌握层先「还卡住」记 3 条卡点并提示→勾满 3/3 后已讲出 1 且卡点清除、今日战报显示「今日已清 1 条」与交集运算→下一条→层级筛选（数学 了解 12 / 掌握 16 / 必掌握 48 → 全部层级+必掌握 572 → 全部层级 825 → 数学 76）→搜索「万有引力定律」→了解层只勾 2/3 标「还卡住」记第 3 条卡点且列表可重讲、按科看卡点切到物理后统计与提示同步、切回全部→审校清单「看卡」自动切全部并打开→只练卡点（仅显示 1 条）→Top 卡点筛选「会辨析」→卡点连讲打开了解层自测并回显上次卡点→补勾+已讲出后卡点清零、显示 0 条且卡点连讲禁用→退出卡点训练回到 825 条→今日先清 3 条（4 条卡点按 必掌握/缺口/最近 排序取前 3，重标卡点后今日战报回 0 条）→按科看卡点数学 2 条/物理 2 条筛选正确→切「按科各 1 条」显示「今日按科先清 2 科」（数学/物理各 1）→切回全局 Top3→按序连讲打开第 1 条并显示已清 0/3→清第 1 条显示 1/4、新补位徽章＋「自动补位 1 条：火箭的质量比」提示且第 4 条自",
+              "currentContent: build=0 check=0 version=v5.2 bytes=11647438",
+              "current check tail:   PASS DOM 渲染（Edge 优先、Edge 零输出时 Electron 备用并如实打印）：无控制台错误，默认筛选数学=76 可见/749 隐藏，备注「仅看有缺口（204 条）」 |     渲染器：Electron Chromium（Edge 零输出后的备用） |   PASS DOM 自测模式（?selftest=1；Edge/备用 Chromium 由上方渲染器行标明）v5.2（含 future-click / board-keyboard / backup-view-option）：必掌握层先「还卡住」记 3 条卡点并提示→勾满 3/3 后已讲出 1 且卡点清除、今日战报显示「今日已清 1 条」与交集运算→下一条→层级筛选（数学 了解 12 / 掌握 16 / 必掌握 48 → 全部层级+必掌握 572 → 全部层级 825 → 数学 76）→搜索「万有引力定律」→了解层只勾 2/3 标「还卡住」记第 3 条卡点且列表可重讲、按科看卡点切到物理后统计与提示同步、切回全部→审校清单「看卡」自动切全部并打开→只练卡点（仅显示 1 条）→Top 卡点筛选「会辨析」→卡点连讲打开了解层自测并回显上次卡点→补勾+已讲出后卡点清零、显示 0 条且卡点连讲禁用→退出卡点训练回到 825 条→今日先清 3 条（4 条卡点按 必掌握/缺口/最近 排序取前 3，重标卡点后今日战报回 0 条）→按科看卡点数学 2 条/物理 2 条筛选正确→切「按科各 1 条」显示「今日按科先清 2 科」（数学/物理各 1）→切回全局 Top3→按序连讲打开第 1 条并显示已清 0/3→清第 1 条显示 1/4、新补位徽章＋「自动补位 1 条：火箭的质量比」提示且第 4 条自动并入队列、今日战报 1 条→启动按科连讲并验证两套会话并存→模拟刷新后按科显示「按科清单未完成：已清 0 / 2 条」与「",
+              "features: A_futureClickable=true A_futureModeRule=true B_keyboard=true B_focusReturn=true C_includeViewOption=true C_noViewBehavior=true D_factChecked264=true D_structuralOnly561=true D_defects0=true D_twelfthBatch20=true D_summaryTwelfth20=true D_schemaV12=true",
+              "qrV52: schema=p209-quality-review/v12 factChecked=264 structuralOnly=561 defects=0 twelfthBatch=20 v48=true",
+              "skillSync: files=4 mentionV52=4"
+            ]
+          }
+        ],
+        "retried": false
+      },
+      "output": {
+        "hash": {
+          "files": 123,
+          "bytes": 35529530,
+          "aggregate": "83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668"
+        },
+        "expectedHash": {
+          "files": 123,
+          "bytes": 35529530,
+          "aggregate": "83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668"
+        },
+        "v2Split": {
+          "files": 46,
+          "bytes": 12978360,
+          "aggregate": "1f4d6ffca062c7f71fc1cc1cca41893b57338e39a2362b0d13fc912f19f70962"
+        },
+        "checkSha256": "bc176f8d73b3b3845e88dc7b2fb72c4c771a094a0fcefbba29f9ee9284d8482e",
+        "zipSha256": "81fe24eb348e57fb05b9c1e85beb8002e571224f9b1dd67ea188b28465e27bb6"
+      },
+      "inputUnchanged": true
+    },
+    "candidateInput": {
+      "command": [
+        "--input=<candidate>",
+        "--out=E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate\\selftest-work\\out-candidate",
+        "--report=E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate\\selftest-work\\run3-report.json"
+      ],
+      "exitCode": 0,
+      "tail": [
+        "p209-v52-content-patch-apply: PASS",
+        " input=E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate\\回件",
+        " inputAggregate=83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668 files=123 bytes=35529530 unchanged=true",
+        " output=E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate\\selftest-work\\out-candidate",
+        " patch=skipped-already-patched checkSha=bc176f8d73b3b3845e88dc7b2fb72c4c771a094a0fcefbba29f9ee9284d8482e v2Aggregate=1f4d6ffca062c7f71fc1cc1cca41893b57338e39a2362b0d13fc912f19f70962 files=46",
+        " zip=P209-v5.2-拆分工程.zip sha256=81fe24eb348e57fb05b9c1e85beb8002e571224f9b1dd67ea188b28465e27bb6 size=1289578 entries=46 entriesMatch=true",
+        " verify=PASS exit=0 oldContent(build=0,check=0) officialContent(build=0,check=0) reasons=0",
+        " outputAggregate=83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668 files=123",
+        " report=E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate\\selftest-work\\run3-report.json",
+        " exit=0"
+      ],
+      "verdict": "PASS",
+      "patch": {
+        "file": "工作区/P209-原型与校验包/工作台/盘点/项目体系/回执/P-209/prototype/v2-split/check-preview-v2.mjs",
+        "action": "skipped-already-patched",
+        "beforeSha256": "bc176f8d73b3b3845e88dc7b2fb72c4c771a094a0fcefbba29f9ee9284d8482e",
+        "afterSha256": "bc176f8d73b3b3845e88dc7b2fb72c4c771a094a0fcefbba29f9ee9284d8482e",
+        "expectedOfficialSha256": "30e7ca5bc08844eaaa491ea8b359d0b4bb6bf7611d80fd54c419dc8716d938bd",
+        "expectedPatchedSha256": "bc176f8d73b3b3845e88dc7b2fb72c4c771a094a0fcefbba29f9ee9284d8482e",
+        "hitsBefore": {
+          "oldBlock": 0,
+          "oldRepl": 0,
+          "newBlock": 1,
+          "newRepl": 1
+        },
+        "hitsAfter": {
+          "oldBlock": 0,
+          "oldRepl": 0,
+          "newBlock": 1,
+          "newRepl": 1
+        },
+        "changedByThisRun": false,
+        "normalizedMtimeUtc": "2026-12-30T10:02:27.238Z"
+      },
+      "zip": {
+        "path": "P209-v5.2-拆分工程.zip",
+        "size": 1289578,
+        "sha256": "81fe24eb348e57fb05b9c1e85beb8002e571224f9b1dd67ea188b28465e27bb6",
+        "entryCount": 46,
+        "namesMatchOfficialStructure": true,
+        "entriesAllMatchV2Split": true,
+        "mismatch": [],
+        "excludedPatterns": [
+          "node_modules",
+          "__MACOSX",
+          ".git",
+          ".svn",
+          ".DS_Store",
+          "Thumbs.db",
+          "*.tmp",
+          "*.temp",
+          "*.bak",
+          "*.swp",
+          "*~"
+        ]
+      },
+      "verify": {
+        "verdict": "PASS",
+        "exitCode": 0,
+        "reasons": [],
+        "attempts": [
+          {
+            "attempt": 1,
+            "exitCode": 0,
+            "verdict": "PASS",
+            "reasons": [],
+            "error": null,
+            "stdoutTail": [
+              "p209-v52-isolated-acceptance: PASS",
+              "formal v2-split=b90c97c9a42862de55082afab8c052a06064889a6aaa774c6a136d6b36db0a31 (45 files, baseline=true)",
+              "return v2-split=1f4d6ffca062c7f71fc1cc1cca41893b57338e39a2362b0d13fc912f19f70962 files=46 bytes=12978360 newest=2026-12-30T10:02:27.238Z",
+              "diff: changed=25 added=1 removed=0",
+              "delivery: zip=1 note=1 qrV52=1",
+              "bundled: build=0 check=0 version=v5.2 bytes=11648100",
+              "bundled check tail:   PASS DOM 自测模式（?selftest=1；Edge/备用 Chromium 由上方渲染器行标明）v5.2（含 future-click / board-keyboard / backup-view-option）：必掌握层先「还卡住」记 3 条卡点并提示→勾满 3/3 后已讲出 1 且卡点清除、今日战报显示「今日已清 1 条」与交集运算→下一条→层级筛选（数学 了解 12 / 掌握 16 / 必掌握 48 → 全部层级+必掌握 572 → 全部层级 825 → 数学 76）→搜索「万有引力定律」→了解层只勾 2/3 标「还卡住」记第 3 条卡点且列表可重讲、按科看卡点切到物理后统计与提示同步、切回全部→审校清单「看卡」自动切全部并打开→只练卡点（仅显示 1 条）→Top 卡点筛选「会辨析」→卡点连讲打开了解层自测并回显上次卡点→补勾+已讲出后卡点清零、显示 0 条且卡点连讲禁用→退出卡点训练回到 825 条→今日先清 3 条（4 条卡点按 必掌握/缺口/最近 排序取前 3，重标卡点后今日战报回 0 条）→按科看卡点数学 2 条/物理 2 条筛选正确→切「按科各 1 条」显示「今日按科先清 2 科」（数学/物理各 1）→切回全局 Top3→按序连讲打开第 1 条并显示已清 0/3→清第 1 条显示 1/4、新补位徽章＋「自动补位 1 条：火箭的质量比」提示且第 4 条自",
+              "currentContent: build=0 check=0 version=v5.2 bytes=11647438",
+              "current check tail:   PASS DOM 渲染（Edge 优先、Edge 零输出时 Electron 备用并如实打印）：无控制台错误，默认筛选数学=76 可见/749 隐藏，备注「仅看有缺口（204 条）」 |     渲染器：Edge |   PASS DOM 自测模式（?selftest=1；Edge/备用 Chromium 由上方渲染器行标明）v5.2（含 future-click / board-keyboard / backup-view-option）：必掌握层先「还卡住」记 3 条卡点并提示→勾满 3/3 后已讲出 1 且卡点清除、今日战报显示「今日已清 1 条」与交集运算→下一条→层级筛选（数学 了解 12 / 掌握 16 / 必掌握 48 → 全部层级+必掌握 572 → 全部层级 825 → 数学 76）→搜索「万有引力定律」→了解层只勾 2/3 标「还卡住」记第 3 条卡点且列表可重讲、按科看卡点切到物理后统计与提示同步、切回全部→审校清单「看卡」自动切全部并打开→只练卡点（仅显示 1 条）→Top 卡点筛选「会辨析」→卡点连讲打开了解层自测并回显上次卡点→补勾+已讲出后卡点清零、显示 0 条且卡点连讲禁用→退出卡点训练回到 825 条→今日先清 3 条（4 条卡点按 必掌握/缺口/最近 排序取前 3，重标卡点后今日战报回 0 条）→按科看卡点数学 2 条/物理 2 条筛选正确→切「按科各 1 条」显示「今日按科先清 2 科」（数学/物理各 1）→切回全局 Top3→按序连讲打开第 1 条并显示已清 0/3→清第 1 条显示 1/4、新补位徽章＋「自动补位 1 条：火箭的质量比」提示且第 4 条自动并入队列、今日战报 1 条→启动按科连讲并验证两套会话并存→模拟刷新后按科显示「按科清单未完成：已清 0 / 2 条」与「继续按科清单（剩 2 条）」→切回全局显示「今日清单未",
+              "features: A_futureClickable=true A_futureModeRule=true B_keyboard=true B_focusReturn=true C_includeViewOption=true C_noViewBehavior=true D_factChecked264=true D_structuralOnly561=true D_defects0=true D_twelfthBatch20=true D_summaryTwelfth20=true D_schemaV12=true",
+              "qrV52: schema=p209-quality-review/v12 factChecked=264 structuralOnly=561 defects=0 twelfthBatch=20 v48=true",
+              "skillSync: files=4 mentionV52=4"
+            ]
+          }
+        ],
+        "retried": false
+      },
+      "output": {
+        "hash": {
+          "files": 123,
+          "bytes": 35529530,
+          "aggregate": "83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668"
+        },
+        "expectedHash": {
+          "files": 123,
+          "bytes": 35529530,
+          "aggregate": "83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668"
+        },
+        "v2Split": {
+          "files": 46,
+          "bytes": 12978360,
+          "aggregate": "1f4d6ffca062c7f71fc1cc1cca41893b57338e39a2362b0d13fc912f19f70962"
+        },
+        "checkSha256": "bc176f8d73b3b3845e88dc7b2fb72c4c771a094a0fcefbba29f9ee9284d8482e",
+        "zipSha256": "81fe24eb348e57fb05b9c1e85beb8002e571224f9b1dd67ea188b28465e27bb6"
+      },
+      "inputUnchanged": true
+    }
+  },
+  "rollbackTest": {
+    "command": [
+      "--input=<bad-anchor-copy>",
+      "--out=E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate\\selftest-work\\out-official",
+      "--report=E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate\\selftest-work\\rollback-report.json",
+      "--force"
+    ],
+    "exitCode": 1,
+    "verdict": "FAIL",
+    "error": "Error: 补丁锚点状态异常（要求 OLD 各 1 或 NEW 各 1）: {\"oldBlock\":0,\"oldRepl\":1,\"newBlock\":0,\"newRepl\":0}",
+    "rollback": {
+      "staging": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate\\selftest-work\\out-official.staging-686c59ac-d0a7-497e-b50a-18868f655922",
+      "backup": "",
+      "hadExistingOut": true,
+      "restored": true,
+      "stagingCleaned": true
+    },
+    "outputUnchangedBeforeAfter": true,
+    "outputHashBefore": {
+      "files": 123,
+      "bytes": 35529530,
+      "aggregate": "83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668"
+    },
+    "outputHashAfter": {
+      "files": 123,
+      "bytes": 35529530,
+      "aggregate": "83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668"
+    },
+    "badInputUnchanged": true,
+    "stagingLeftovers": [],
+    "stdoutTail": [
+      "p209-v52-content-patch-apply: FAIL",
+      "补丁锚点状态异常（要求 OLD 各 1 或 NEW 各 1）: {\"oldBlock\":0,\"oldRepl\":1,\"newBlock\":0,\"newRepl\":0}",
+      " inputUnchanged=true outputDir=E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate\\selftest-work\\out-official",
+      " report=E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate\\selftest-work\\rollback-report.json"
+    ]
+  },
+  "tempCleanup": {
+    "prefixes": [
+      "p209-v52-verify-",
+      "p209-v52-apply-"
+    ],
+    "before": {
+      "verify": 0,
+      "apply": 0
+    },
+    "after": {
+      "verify": 0,
+      "apply": 0
+    },
+    "workDirCleaned": true,
+    "stagingLeftovers": []
+  },
+  "checks": [
+    {
+      "name": "官方回件输入哈希为既定 123 文件基线",
+      "ok": true,
+      "detail": "{\"files\":123,\"bytes\":35531560,\"aggregate\":\"fbc80f6c60e97c3f9d86337f30888da595bbf63ec956ad0005282e4013d6bc2c\"}"
+    },
+    {
+      "name": "已存候选回件哈希为既定 123 文件基线",
+      "ok": true,
+      "detail": "{\"files\":123,\"bytes\":35529530,\"aggregate\":\"83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668\"}"
+    },
+    {
+      "name": "正式 v2-split 哈希为既定 45 文件基线",
+      "ok": true,
+      "detail": "{\"files\":45,\"bytes\":12568114,\"aggregate\":\"b90c97c9a42862de55082afab8c052a06064889a6aaa774c6a136d6b36db0a31\"}"
+    },
+    {
+      "name": "Run1 官方输入 exit 0 / PASS / patch=applied",
+      "ok": true,
+      "detail": "{\"exit\":0,\"verdict\":\"PASS\",\"action\":\"applied\",\"tail\":[\"p209-v52-content-patch-apply: PASS\",\" input=E:\\\\高中系统工程\\\\项目空间\\\\00-总装\\\\外援任务\\\\20261230-第二批\\\\KimiK3.1Pro-P209-v5.2\\\\回件\",\" inputAggregate=fbc80f6c60e97c3f9d86337f30888da595bbf63ec956ad0005282e4013d6bc2c files=123 bytes=35531560 unchanged=true\",\" output=E:\\\\高中系统工程\\\\学业工作台\\\\盘点\\\\项目体系\\\\回执\\\\P-200\\\\subagents\\\\复核-P210六科首棒-20261230\\\\p209-v52-prepatch-candidate\\\\selftest-work\\\\out-official\",\" patch=applied checkSha=bc176f8d73b3b3845e88dc7b2fb72c4c771a094a0fcefbba29f9ee9284d8482e v2Aggregate=1f4d6ffca062c7f71fc1cc1cca41893b57338e39a2362b0d13fc912f19f70962 files=46\",\" zip=P209-v5.2-拆分工程.zip sha256=81fe24eb348e57fb05b9c1e85beb8002e571224f9b1dd67ea188b28465e27bb6 size=1289578 entries=46 entriesMatch=true\",\" verify=PASS exit=0 oldContent(build=0,check=0) officialContent(build=0,check=0) reasons=0\",\" outputAggregate=83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668 files=123\",\" report=E:\\\\高中系统工程\\\\学业工作台\\\\盘点\\\\项目体系\\\\回执\\\\P-200\\\\subagents\\\\复核-P210六科首棒-20261230\\\\p209-v52-prepatch-candidate\\\\selftest-work\\\\run1-report.json\",\" exit=0\"]}"
+    },
+    {
+      "name": "Run1 输出回件聚合=既定候选 83f005… / v2=1f4d6f… / check=bc176f… / zip=81fe24…",
+      "ok": true,
+      "detail": "{\"output\":{\"files\":123,\"bytes\":35529530,\"aggregate\":\"83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668\"},\"v2\":{\"files\":46,\"bytes\":12978360,\"aggregate\":\"1f4d6ffca062c7f71fc1cc1cca41893b57338e39a2362b0d13fc912f19f70962\"},\"check\":\"bc176f8d73b3b3845e88dc7b2fb72c4c771a094a0fcefbba29f9ee9284d8482e\",\"zip\":\"81fe24eb348e57fb05b9c1e85beb8002e571224f9b1dd67ea188b28465e27bb6\"}"
+    },
+    {
+      "name": "Run1 verify PASS 且旧/正式 content 两套 build/check 均 exit 0",
+      "ok": true,
+      "detail": "{\"attempts\":[{\"attempt\":1,\"exit\":0,\"verdict\":\"PASS\",\"reasons\":[]}]}"
+    },
+    {
+      "name": "Run1 输入回件哈希未变",
+      "ok": true,
+      "detail": "{\"files\":123,\"bytes\":35531560,\"aggregate\":\"fbc80f6c60e97c3f9d86337f30888da595bbf63ec956ad0005282e4013d6bc2c\"}"
+    },
+    {
+      "name": "Run2 同一输出目录 exit 0 / PASS / patch=skipped-already-patched（不重复替换）",
+      "ok": true,
+      "detail": "{\"exit\":0,\"verdict\":\"PASS\",\"action\":\"skipped-already-patched\",\"tail\":[\"p209-v52-content-patch-apply: PASS\",\" input=E:\\\\高中系统工程\\\\项目空间\\\\00-总装\\\\外援任务\\\\20261230-第二批\\\\KimiK3.1Pro-P209-v5.2\\\\回件\",\" inputAggregate=fbc80f6c60e97c3f9d86337f30888da595bbf63ec956ad0005282e4013d6bc2c files=123 bytes=35531560 unchanged=true\",\" output=E:\\\\高中系统工程\\\\学业工作台\\\\盘点\\\\项目体系\\\\回执\\\\P-200\\\\subagents\\\\复核-P210六科首棒-20261230\\\\p209-v52-prepatch-candidate\\\\selftest-work\\\\out-official\",\" patch=skipped-already-patched checkSha=bc176f8d73b3b3845e88dc7b2fb72c4c771a094a0fcefbba29f9ee9284d8482e v2Aggregate=1f4d6ffca062c7f71fc1cc1cca41893b57338e39a2362b0d13fc912f19f70962 files=46\",\" zip=P209-v5.2-拆分工程.zip sha256=81fe24eb348e57fb05b9c1e85beb8002e571224f9b1dd67ea188b28465e27bb6 size=1289578 entries=46 entriesMatch=true\",\" verify=PASS exit=0 oldContent(build=0,check=0) officialContent(build=0,check=0) reasons=0\",\" outputAggregate=83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668 files=123\",\" report=E:\\\\高中系统工程\\\\学业工作台\\\\盘点\\\\项目体系\\\\回执\\\\P-200\\\\subagents\\\\复核-P210六科首棒-20261230\\\\p209-v52-prepatch-candidate\\\\selftest-work\\\\run2-report.json\",\" exit=0\"]}"
+    },
+    {
+      "name": "Run2 输出聚合/zip 哈希与 Run1 相同且 verify PASS",
+      "ok": true,
+      "detail": "{\"outputSame\":true,\"zipSame\":true}"
+    },
+    {
+      "name": "Run3 已存候选回件输入 exit 0 / PASS / patch=skipped-already-patched",
+      "ok": true,
+      "detail": "{\"exit\":0,\"verdict\":\"PASS\",\"action\":\"skipped-already-patched\",\"tail\":[\"p209-v52-content-patch-apply: PASS\",\" input=E:\\\\高中系统工程\\\\学业工作台\\\\盘点\\\\项目体系\\\\回执\\\\P-200\\\\subagents\\\\复核-P210六科首棒-20261230\\\\p209-v52-prepatch-candidate\\\\回件\",\" inputAggregate=83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668 files=123 bytes=35529530 unchanged=true\",\" output=E:\\\\高中系统工程\\\\学业工作台\\\\盘点\\\\项目体系\\\\回执\\\\P-200\\\\subagents\\\\复核-P210六科首棒-20261230\\\\p209-v52-prepatch-candidate\\\\selftest-work\\\\out-candidate\",\" patch=skipped-already-patched checkSha=bc176f8d73b3b3845e88dc7b2fb72c4c771a094a0fcefbba29f9ee9284d8482e v2Aggregate=1f4d6ffca062c7f71fc1cc1cca41893b57338e39a2362b0d13fc912f19f70962 files=46\",\" zip=P209-v5.2-拆分工程.zip sha256=81fe24eb348e57fb05b9c1e85beb8002e571224f9b1dd67ea188b28465e27bb6 size=1289578 entries=46 entriesMatch=true\",\" verify=PASS exit=0 oldContent(build=0,check=0) officialContent(build=0,check=0) reasons=0\",\" outputAggregate=83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668 files=123\",\" report=E:\\\\高中系统工程\\\\学业工作台\\\\盘点\\\\项目体系\\\\回执\\\\P-200\\\\subagents\\\\复核-P210六科首棒-20261230\\\\p209-v52-prepatch-candidate\\\\selftest-work\\\\run3-report.json\",\" exit=0\"]}"
+    },
+    {
+      "name": "Run3 输出与既定候选回件/zip 哈希一致且 verify PASS",
+      "ok": true,
+      "detail": "{\"output\":{\"files\":123,\"bytes\":35529530,\"aggregate\":\"83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668\"},\"zip\":\"81fe24eb348e57fb05b9c1e85beb8002e571224f9b1dd67ea188b28465e27bb6\"}"
+    },
+    {
+      "name": "Run3 候选回件输入哈希未变",
+      "ok": true,
+      "detail": "{\"files\":123,\"bytes\":35529530,\"aggregate\":\"83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668\"}"
+    },
+    {
+      "name": "失败回滚测试：坏锚点 copy 应用失败（exit 1 / FAIL）",
+      "ok": true,
+      "detail": "{\"exit\":1,\"verdict\":\"FAIL\",\"error\":\"Error: 补丁锚点状态异常（要求 OLD 各 1 或 NEW 各 1）: {\\\"oldBlock\\\":0,\\\"oldRepl\\\":1,\\\"newBlock\\\":0,\\\"newRepl\\\":0}\"}"
+    },
+    {
+      "name": "失败回滚测试：既有输出目录哈希未变、staging 已清理、无 staging 残留",
+      "ok": true,
+      "detail": "{\"outputSame\":true,\"rollback\":{\"staging\":\"E:\\\\高中系统工程\\\\学业工作台\\\\盘点\\\\项目体系\\\\回执\\\\P-200\\\\subagents\\\\复核-P210六科首棒-20261230\\\\p209-v52-prepatch-candidate\\\\selftest-work\\\\out-official.staging-686c59ac-d0a7-497e-b50a-18868f655922\",\"backup\":\"\",\"hadExistingOut\":true,\"restored\":true,\"stagingCleaned\":true},\"stagingLeftovers\":[]}"
+    },
+    {
+      "name": "官方回件目录前后哈希零变化",
+      "ok": true,
+      "detail": "{\"files\":123,\"bytes\":35531560,\"aggregate\":\"fbc80f6c60e97c3f9d86337f30888da595bbf63ec956ad0005282e4013d6bc2c\"}"
+    },
+    {
+      "name": "已存候选回件目录前后哈希零变化",
+      "ok": true,
+      "detail": "{\"files\":123,\"bytes\":35529530,\"aggregate\":\"83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668\"}"
+    },
+    {
+      "name": "正式 v2-split 前后哈希零变化",
+      "ok": true,
+      "detail": "{\"files\":45,\"bytes\":12568114,\"aggregate\":\"b90c97c9a42862de55082afab8c052a06064889a6aaa774c6a136d6b36db0a31\"}"
+    },
+    {
+      "name": "自测工作目录已清理",
+      "ok": true,
+      "detail": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate\\selftest-work"
+    },
+    {
+      "name": "verify/apply 临时目录无新增残留",
+      "ok": true,
+      "detail": "{\"prefixes\":[\"p209-v52-verify-\",\"p209-v52-apply-\"],\"before\":{\"verify\":0,\"apply\":0},\"after\":{\"verify\":0,\"apply\":0},\"workDirCleaned\":true,\"stagingLeftovers\":[]}"
+    }
+  ]
+}

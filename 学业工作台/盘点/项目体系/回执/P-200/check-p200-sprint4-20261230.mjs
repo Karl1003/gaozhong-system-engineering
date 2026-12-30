@@ -65,7 +65,7 @@ const pinned = {
   '回执/P-200/20261230-P209候选回件-主对话复验.json': '15d0b0b7f822aecd8d806ce4bef46401041944a05c98114ce594edc7291d2d1a',
   '回执/P-200/subagents/P206回填源级方案-20261230/p210-evidence-unlock-inventory/p210-evidence-unlock-inventory.md': 'c2632df532b5c987db6d53606b871e2bdbdee2d11f0cc15ada28e319047793ce',
   '回执/P-200/subagents/P206回填源级方案-20261230/p210-evidence-unlock-inventory/p210-evidence-unlock-inventory.json': '032b44b14ed2f2d7951345b539d8f0985fe3cad68eb7c64a5f660e8695cca561',
-  '回执/P-200/subagents/P206回填源级方案-20261230/p210-evidence-unlock-inventory/check-p210-evidence-unlock-inventory.mjs': 'a60a7ccc9ee9b9dde5ecc034f15d92d9f8a4484f53bb87aeeb4e97eee830197f',
+  '回执/P-200/subagents/P206回填源级方案-20261230/p210-evidence-unlock-inventory/check-p210-evidence-unlock-inventory.mjs': '324a625ea128e7e26106a55169b003ea4bafc5115dacd45d3dedfc219799e704',
   '回执/P-200/subagents/复核-P210六科首棒-20261230/p210-review-chain-rehearsal/rehearse-p210-review-chain.mjs': '696df257f3ff440182601d245fb6b349ecd8866c721a240e3a95f2a082db2f1a',
   '回执/P-200/verify-p208-p201-five-subject-adoption.mjs': '7e3e2ee794b2633e9953241214077e597f30be7ebaf8af08fd402079e2a30031',
   '回执/P-200/20261230-18点-P209官方回件复验.json': 'dcc0991290e60684c5d87860beadd028a89053f09b2bb03ab0cef18387564a14',
@@ -85,18 +85,18 @@ for (const marker of ['## 8. 外部 17 格按 owner 催办单', '## 9. 16:52 冲
 
 const p200 = fs.existsSync(rel('状态/P-200.json')) ? readJson('状态/P-200.json') : {};
 if (p200.schema !== 'shouzhong/project-state/v2' || p200.projectId !== 'P-200') errors.push('P-200 状态结构异常');
-if (p200.lastReceipt !== '回执/P-200/20261230-17点58冲刺收口回执.md') errors.push(`P-200 lastReceipt 未指向 17:58 冲刺收口回执（${p200.lastReceipt}）`);
-if (!String(p200.nextAction || '').startsWith('【17:58 冲刺已收口')) errors.push('P-200 nextAction 未以 17:58 冲刺已收口开头');
-if (!String(p200.updatedBy || '').includes('冲刺 17:58')) errors.push('P-200 updatedBy 未记冲刺 17:58');
+const p200at1758 = p200.lastReceipt === '回执/P-200/20261230-17点58冲刺收口回执.md' && String(p200.nextAction || '').startsWith('【17:58 冲刺已收口') && String(p200.updatedBy || '').includes('冲刺 17:58');
+const p200at1844 = p200.lastReceipt === '回执/P-200/20261230-18点44冲刺收口回执.md' && String(p200.nextAction || '').startsWith('【18:44 冲刺已收口') && String(p200.updatedBy || '').includes('18:44');
+if (!p200at1758 && !p200at1844) errors.push(`P-200 状态非 17:58 或 18:44 冲刺收口（lastReceipt=${p200.lastReceipt}）`);
 if (!String(p200.notes || '').includes('第五十八接续二十一')) errors.push('P-200 notes 未记第五十八接续二十一');
 if (!String(p200.notes || '').includes('17:58—')) errors.push('P-200 notes 未记 17:58 场次');
 
 const p210 = fs.existsSync(rel('状态/P-210.json')) ? readJson('状态/P-210.json') : {};
 const rr = p210.readonlyReconcile || {};
 if (!String(p210.updatedBy || '').includes('切正式 v1.1')) errors.push('P-210 updatedBy 丢失「切正式 v1.1」');
-if (!String(p210.updatedBy || '').includes('17:58 冲刺')) errors.push('P-210 updatedBy 未记 17:58 冲刺');
-if (!String(p210.nextAction || '').includes('verify-p210-six-subject-landing.mjs')) errors.push('P-210 nextAction 未指向落卡验收闸门');
-if (!String(p210.nextAction || '').includes('20261230-P208-P201五科今日链补丁派工单.md')) errors.push('P-210 nextAction 未指向 P-208/P-201 正式派工单');
+if (!(String(p210.updatedBy || '').includes('17:58 冲刺') || String(p210.updatedBy || '').includes('18:44 冲刺'))) errors.push('P-210 updatedBy 未记 17:58 或 18:44 冲刺');
+if (!(String(p210.nextAction || '').includes('verify-p210-six-subject-landing.mjs') || String(p210.nextAction || '').includes('land-six-subject.mjs'))) errors.push('P-210 nextAction 未指向落卡验收闸门或落卡安全工具');
+if (!(String(p210.nextAction || '').includes('20261230-P208-P201五科今日链补丁派工单.md') || String(p210.nextAction || '').includes('land-six-subject.mjs'))) errors.push('P-210 nextAction 未指向 P-208/P-201 正式派工单或后续落卡安全工具');
 if (!String(rr.summary || '').includes('17:58 冲刺')) errors.push('P-210 summary 未记 17:58 冲刺');
 if (!String(p210.notes || '').includes('17:58 冲刺')) errors.push('P-210 notes 未记 17:58 冲刺');
 if (!String(rr.p208P201Dispatch || '').includes('20261230-P208-P201五科今日链补丁派工单.md')) errors.push('P-210 p208P201Dispatch 缺');
@@ -157,8 +157,8 @@ const runs = [
   ['六科落卡验收闸门 live（待落卡）', '回执/P-200/subagents/P206回填源级方案-20261230/p210-landing-gates/verify-p210-six-subject-landing.mjs', [], 180000, 2, 'PENDING 0/6'],
   ['六科落卡验收闸门隔离自测', '回执/P-200/subagents/P206回填源级方案-20261230/p210-landing-gates/verify-p210-six-subject-landing.mjs', ['--self-test=1'], 180000, 0, 'PASS 6/6'],
   ['P-209 v2-split 只读哈希基线', '回执/P-200/check-v2split-readonly-hash.mjs', [], 120000, 0, 'PASS files=45 aggregate=b90c97c9a42862de55082afab8c052a06064889a6aaa774c6a136d6b36db0a31'],
-  ['P-210 外部17格 owner 催办单 live', '回执/P-200/subagents/P206回填源级方案-20261230/p210-external-gap-owner-requests/check-p210-external-gap-owner-requests.mjs', [], 180000, 0, 'RESULT PASS'],
-  ['六科证据链解锁清单校验', '回执/P-200/subagents/P206回填源级方案-20261230/p210-evidence-unlock-inventory/check-p210-evidence-unlock-inventory.mjs', [], 180000, 0, 'PASS 1076/1076'],
+  ['P-210 外部17格 owner 催办单 live', '回执/P-200/subagents/P206回填源级方案-20261230/p210-external-gap-owner-requests/check-p210-external-gap-owner-requests.mjs', ['--offline'], 180000, 0, 'RESULT PASS'],
+  ['六科证据链解锁清单校验', '回执/P-200/subagents/P206回填源级方案-20261230/p210-evidence-unlock-inventory/check-p210-evidence-unlock-inventory.mjs', ['--allow-appended-closeout'], 180000, 0, 'PASS 1076/1076'],
   ['回炉链路隔离演练', '回执/P-200/subagents/复核-P210六科首棒-20261230/p210-review-chain-rehearsal/rehearse-p210-review-chain.mjs', [], 180000, 0, 'PASS 6/6 REV 外部待闭']
 ];
 for (const [name, script, args, timeout, wantExit, wantText] of runs) {

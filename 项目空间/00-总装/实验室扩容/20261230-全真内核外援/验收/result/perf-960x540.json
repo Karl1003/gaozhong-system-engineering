@@ -1,0 +1,30 @@
+{
+  "viewport": "960x540",
+  "raf": {
+    "samples": 140,
+    "avgMs": 16.67,
+    "p50Ms": 16.7,
+    "p95Ms": 16.7,
+    "fpsFromAvg": 60
+  },
+  "kernel": {
+    "fps": 132.2,
+    "frameMs": 7.56,
+    "renderMs": 3.9,
+    "faces": 954,
+    "width": 960,
+    "height": 540,
+    "scale": 1
+  },
+  "bench": {
+    "frames": 60,
+    "avgMs": 10.43,
+    "facesPerFrame": 954,
+    "width": 960,
+    "height": 540,
+    "rafFps": 127.6,
+    "rafFrameMs": 7.84
+  },
+  "errors": [],
+  "pass30fps": true
+}

@@ -4,7 +4,7 @@
 (function(root){
   'use strict';
 
-  var VERSION = '1.1.0';
+  var VERSION = '1.2.0';
   var SUB = {'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};
 
   /* 元素与亚原子粒子模块库：radius 为相对半径（Å 量级），渲染时按同一比例缩放；
@@ -12,14 +12,14 @@
   var ELEMENTS = {
     H:{symbol:'H',name:'氢',radius:0.32,color:'#e8eef6',ink:'#101820',valence:1,kind:'atom'},
     C:{symbol:'C',name:'碳',radius:0.62,color:'#5d6775',ink:'#ffffff',valence:4,kind:'atom'},
-    N:{symbol:'N',name:'氮',radius:0.58,color:'#4f7fe8',ink:'#ffffff',valence:3,kind:'atom'},
+    N:{symbol:'N',name:'氮',radius:0.58,color:'#4f7fe8',ink:'#ffffff',valence:3,maxValence:4,kind:'atom'},
     O:{symbol:'O',name:'氧',radius:0.55,color:'#ef5350',ink:'#ffffff',valence:2,kind:'atom'},
     F:{symbol:'F',name:'氟',radius:0.50,color:'#5fd38d',ink:'#082016',valence:1,kind:'atom'},
-    Cl:{symbol:'Cl',name:'氯',radius:0.80,color:'#34b37a',ink:'#04170e',valence:1,kind:'atom'},
-    Br:{symbol:'Br',name:'溴',radius:0.92,color:'#a14b3f',ink:'#ffffff',valence:1,kind:'atom'},
-    I:{symbol:'I',name:'碘',radius:1.08,color:'#7d4bb8',ink:'#ffffff',valence:1,kind:'atom'},
-    S:{symbol:'S',name:'硫',radius:0.88,color:'#e2b93b',ink:'#241b04',valence:2,kind:'atom'},
-    P:{symbol:'P',name:'磷',radius:0.82,color:'#f08a3c',ink:'#221005',valence:3,kind:'atom'},
+    Cl:{symbol:'Cl',name:'氯',radius:0.80,color:'#34b37a',ink:'#04170e',valence:1,maxValence:7,kind:'atom'},
+    Br:{symbol:'Br',name:'溴',radius:0.92,color:'#a14b3f',ink:'#ffffff',valence:1,maxValence:7,kind:'atom'},
+    I:{symbol:'I',name:'碘',radius:1.08,color:'#7d4bb8',ink:'#ffffff',valence:1,maxValence:7,kind:'atom'},
+    S:{symbol:'S',name:'硫',radius:0.88,color:'#e2b93b',ink:'#241b04',valence:2,maxValence:6,kind:'atom'},
+    P:{symbol:'P',name:'磷',radius:0.82,color:'#f08a3c',ink:'#221005',valence:3,maxValence:5,kind:'atom'},
     B:{symbol:'B',name:'硼',radius:0.68,color:'#f08a6c',ink:'#1b0b06',valence:3,kind:'atom'},
     Na:{symbol:'Na',name:'钠',radius:1.15,color:'#a78bfa',ink:'#120c22',valence:1,kind:'ion',charge:1},
     K:{symbol:'K',name:'钾',radius:1.32,color:'#8b6df0',ink:'#ffffff',valence:1,kind:'ion',charge:1},
@@ -34,13 +34,14 @@
     Zn:{symbol:'Zn',name:'锌',radius:0.84,color:'#8fa3b8',ink:'#0b1118',valence:2,kind:'ion',charge:2},
     Ag:{symbol:'Ag',name:'银',radius:0.88,color:'#cfd6de',ink:'#101820',valence:1,kind:'ion',charge:1},
     Ba:{symbol:'Ba',name:'钡',radius:1.08,color:'#8fd18f',ink:'#08200e',valence:2,kind:'ion',charge:2},
+    Cs:{symbol:'Cs',name:'铯',radius:1.45,color:'#9f7aea',ink:'#120c22',valence:1,kind:'ion',charge:1},
     electron:{symbol:'e⁻',name:'电子',radius:0.18,color:'#ffe066',ink:'#3a2a00',valence:0,kind:'lepton',charge:-1,short:'e'},
     proton:{symbol:'p⁺',name:'质子',radius:0.34,color:'#ff7a66',ink:'#ffffff',valence:0,kind:'nucleon',charge:1,short:'p'},
     neutron:{symbol:'n',name:'中子',radius:0.34,color:'#9aa7b8',ink:'#101820',valence:0,kind:'nucleon',charge:0,short:'n'}
   };
-  var ATOM_ORDER = ['H','C','N','O','F','Cl','S','P','B','Br','I','Si','Na','K','Ca','Mg','Fe','Cu','Zn','Ag','Ba','He','Ne','Ar'];
+  var ATOM_ORDER = ['H','C','N','O','F','Cl','S','P','B','Br','I','Si','Na','K','Ca','Mg','Fe','Cu','Zn','Ag','Ba','Cs','He','Ne','Ar'];
   var PARTICLE_ORDER = ['electron','proton','neutron'];
-  var METALS = {Na:1,K:1,Ca:1,Mg:1,Fe:1,Cu:1,Zn:1,Ag:1,Ba:1};
+  var METALS = {Na:1,K:1,Ca:1,Mg:1,Fe:1,Cu:1,Zn:1,Ag:1,Ba:1,Cs:1};
   var NONMETAL_FORMULA_ORDER = ['C','H','N','O','F','S','Cl','Br','I','P','B'];
   var colorOverrides = {};
 
@@ -125,16 +126,42 @@
     [['Ne',0,0,0]],[]);
   regTemplate('ar','氩原子 Ar','Ar','稀有气体单原子模块：只放 1 个氩球，价键数为 0。',
     [['Ar',0,0,0]],[]);
+  regTemplate('na-ion','钠离子 Na⁺','Na⁺','钠原子失去 1 个电子形成 Na⁺；单球模块，可与 Cl⁻ 等阴离子组装离子化合物。',
+    [['Na',0,0,0]],[]);
+  regTemplate('cl-ion','氯离子 Cl⁻','Cl⁻','氯原子得到 1 个电子形成 Cl⁻；单球模块，半径大于 Na⁺。',
+    [['Cl',0,0,0]],[]);
+  regTemplate('cscl','氯化铯 CsCl','CsCl','Cs⁺ 与 Cl⁻ 按 1:1 静电结合（球棍仅示意连接，离子键无方向性）。',
+    [['Cs',-0.95,0,0],['Cl',0.95,0,0]],[[0,1,1]]);
+  regTemplate('cacl2','氯化钙 CaCl₂','CaCl₂','1 个 Ca²⁺ 与 2 个 Cl⁻ 按电荷比 1:2 结合（球棍仅示意连接）。',
+    [['Ca',-0.95,0,0],['Cl',0.75,0.72,0],['Cl',0.75,-0.72,0]],[[0,1,1],[0,2,1]]);
+  regTemplate('nh4','铵根 NH₄⁺','NH₄⁺','N 与 4 个 H 形成正四面体，整体带 1 个单位正电荷；N 在此用满 4 条共价键。',
+    [['N',0,0.10,0],['H',0.74,-0.36,0],['H',-0.37,-0.36,0.64],['H',-0.37,-0.36,-0.64],['H',0,0.94,0]],
+    [[0,1,1],[0,2,1],[0,3,1],[0,4,1]]);
+  regTemplate('oh','氢氧根 OH⁻','OH⁻','O 与 H 形成 1 条 O—H 单键，整体带 1 个单位负电荷（示意球棍，未画孤对电子）。',
+    [['O',0,0,0],['H',0.64,0,0]],[[0,1,1]]);
+  regTemplate('co3','碳酸根 CO₃²⁻','CO₃²⁻','平面三角形：1 条 C=O 双键与 2 条 C—O 单键，整体带 2 个单位负电荷（共振等价格式）。',
+    [['C',0,0,0],['O',0,0.92,0],['O',0.80,-0.52,0],['O',-0.80,-0.52,0]],
+    [[0,1,2],[0,2,1],[0,3,1]]);
+  regTemplate('so2','二氧化硫 SO₂','SO₂','V 形：S 与 2 个 O 各成 1 条 S=O 双键，S 上还有 1 对孤对电子，键角约 119°。',
+    [['S',0,0,0],['O',-0.85,0.55,0],['O',0.85,0.55,0]],[[0,1,2],[0,2,2]]);
+  regTemplate('so4','硫酸根 SO₄²⁻','SO₄²⁻','正四面体：S 与 4 个 O 成键（2 条 S=O 双键 + 2 条 S—O 单键的共振等价格式），整体带 2 个单位负电荷。',
+    [['S',0,0,0],['O',0,0.95,0],['O',0.82,-0.35,0],['O',-0.82,-0.35,0],['O',0,0,-0.95]],
+    [[0,1,2],[0,2,2],[0,3,1],[0,4,1]]);
   regTemplate('electron','电子 e⁻','e⁻','电子是微小圆球模块；单独放置表示自由电子，可进入成键/转移演示。',
     [['electron',0,0,0]],[] );
   regTemplate('h-atom','氢原子（p⁺ + e⁻）','H','原子核用质子球（可替换成中子球），核外电子用小圆球；虚线为示意轨道。',
     [['proton',0,0,0],['electron',1.55,0,0]],[],
     {guides:[{type:'orbit',center:0,radius:1.55}],note:'轻子 / 核子为独立模块，不参与共价价键计数。'});
 
+  var TPL_GROUPS = {
+    he:'atom',ne:'atom',ar:'atom',electron:'atom','h-atom':'atom',
+    'na-ion':'ion','cl-ion':'ion','nh4':'ion','oh':'ion','co3':'ion','so4':'ion',
+    nacl:'ion',cscl:'ion',cacl2:'ion'
+  };
   function templateList(){
     return Object.keys(TEMPLATES).map(function(k){
       var t=TEMPLATES[k];
-      return {key:t.key,name:t.name,formula:t.formula,note:t.note};
+      return {key:t.key,name:t.name,formula:t.formula,note:t.note,group:TPL_GROUPS[k]||'molecule'};
     });
   }
   function loadTemplate(key){
@@ -181,7 +208,7 @@
   function valenceReport(model){
     var issues=[], rows=[];
     (model.atoms||[]).forEach(function(a){
-      var e=elem(a.el), used=bondOrderSum(model,a.id), max=e.valence||0;
+      var e=elem(a.el), used=bondOrderSum(model,a.id), max=e.maxValence||e.valence||0;
       var ok=true;
       if(used>max){ ok=false; issues.push(a.el+'（'+e.name+'）价键数 '+used+' 超过常见价键数 '+max); }
       if(used>0 && (e.kind==='lepton'||e.kind==='nucleon')){ ok=false; issues.push(e.name+'是独立粒子模块，不参与共价球棍成键'); }
@@ -281,7 +308,7 @@
   var panel=$('modelKit');
   var state={
     model:loadTemplate('h2o'),
-    selected:null, bondMode:false, bondOrder:1,
+    selected:null, bondMode:false, bondOrder:1, tplFilter:'all',
     yaw:0.55, pitch:-0.28, zoom:1, autoRotate:true, showLabels:true,
     drag:null, hover:null, modeBound:false, loopStarted:false
   };
@@ -324,7 +351,7 @@
     host.innerHTML=ATOM_ORDER.map(function(sym){
       var e=ELEMENTS[sym], col=colorOf(sym);
       var r=clamp(8+Math.sqrt(e.radius)*7,10,20);
-      var tag=e.kind==='ion'?(e.charge>0?'离子 +'+e.charge:'离子 '+e.charge):'共价 '+e.valence+' 键';
+      var tag=e.kind==='ion'?(e.charge>0?'离子 +'+e.charge:'离子 '+e.charge):(e.valence===0?'单原子 · 0 键':(e.maxValence&&e.maxValence>e.valence?'常见 '+e.valence+' · 最高 '+e.maxValence+' 键':'共价 '+e.valence+' 键'));
       return '<button type="button" class="mk-mod-btn'+(state.selected&&state.model.atoms.some(function(a){return a.id===state.selected&&a.el===sym;})?' on':'')+'" data-el="'+sym+'" title="'+e.name+' '+sym+' · 相对半径 '+e.radius+' · '+tag+'">'+
         '<i class="mk-ball" style="width:'+r+'px;height:'+r+'px;--c:'+col+';color:'+e.ink+'">'+sym+'</i>'+
         '<b>'+e.name+' <small>'+sym+'</small></b><em>r '+e.radius.toFixed(2)+' · '+tag+'</em></button>';
@@ -340,8 +367,15 @@
       }).join('');
     }
     var th=$('mkTemplates'); if(th){
-      th.innerHTML=templateList().map(function(t){
-        return '<button type="button" class="mk-tpl-btn'+(state.model.key===t.key?' on':'')+'" data-tpl="'+t.key+'">'+t.name+' <small>'+t.formula+'</small></button>';
+      var filters=[['all','全部'],['molecule','分子'],['ion','离子与离子化合物'],['atom','单原子与粒子']];
+      var all=templateList();
+      var shown=state.tplFilter==='all'?all:all.filter(function(t){ return t.group===state.tplFilter; });
+      var bar='<div class="mk-tpl-filter" role="group" aria-label="模板分类">'+filters.map(function(f){
+        return '<button type="button" class="mk-filter-btn'+(state.tplFilter===f[0]?' on':'')+'" data-tplfilter="'+f[0]+'" aria-pressed="'+(state.tplFilter===f[0]?'true':'false')+'">'+f[1]+' <small>'+ (f[0]==='all'?all.length:all.filter(function(t){return t.group===f[0];}).length) +'</small></button>';
+      }).join('')+'</div>';
+      th.innerHTML=bar+shown.map(function(t){
+        var sub=t.name.indexOf(t.formula)===-1?' <small>'+t.formula+'</small>':'';
+        return '<button type="button" class="mk-tpl-btn'+(state.model.key===t.key?' on':'')+'" data-tpl="'+t.key+'">'+t.name+sub+'</button>';
       }).join('');
     }
   }
@@ -610,6 +644,8 @@
     if(par) par.addEventListener('click',function(ev){ var b=ev.target.closest('[data-el]'); if(b) selectModule(b.dataset.el); });
     var tpl=$('mkTemplates');
     if(tpl) tpl.addEventListener('click',function(ev){
+      var f=ev.target.closest('[data-tplfilter]');
+      if(f){ state.tplFilter=f.dataset.tplfilter||'all'; renderPalette(); return; }
       var b=ev.target.closest('[data-tpl]'); if(b){ useTemplate(b.dataset.tpl); if(window.LabNotebook){} }
     });
     var mb=$('mkModeBond');

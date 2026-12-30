@@ -53,6 +53,11 @@
   font-size:9px;font-weight:700;line-height:1;flex:none;
 }
 .kit-templates{display:flex;flex-wrap:wrap;gap:6px}
+.mk-tpl-filter{display:flex;flex-wrap:wrap;gap:5px;width:100%;margin-bottom:2px}
+.mk-filter-btn{border:1px dashed var(--sci-line,#2a3a4b);background:transparent;color:inherit;font:inherit;font-size:11px;padding:3px 8px;cursor:pointer;border-radius:999px}
+.mk-filter-btn small{color:var(--muted);font-weight:400}
+.mk-filter-btn:hover{border-color:var(--sci-accent,#4aa8ff)}
+.mk-filter-btn.on{border-style:solid;border-color:var(--sci-accent,#4aa8ff);background:rgba(74,168,255,.14);font-weight:700}
 .mk-tpl-btn{
   border:1px solid var(--sci-line,#2a3a4b);background:var(--sci-paper,rgba(12,22,34,.4));
   color:inherit;font:inherit;font-size:12px;padding:6px 9px;cursor:pointer;

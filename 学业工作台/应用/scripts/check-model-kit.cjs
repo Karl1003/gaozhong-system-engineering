@@ -9,10 +9,11 @@ function ok(cond, msg) {
 }
 function near(a, b, eps = 1e-6) { return Math.abs(a - b) <= eps; }
 
-ok(kit.version === '1.1.0', '版本 1.1.0');
-ok(Object.keys(kit.ELEMENTS).length >= 27, '模块库至少 27 个元素/粒子');
-ok(['H', 'C', 'N', 'O', 'F', 'Cl', 'S', 'Na', 'Si', 'He', 'Ne', 'Ar', 'Zn', 'Ag', 'Ba', 'electron', 'proton', 'neutron'].every(k => !!kit.ELEMENTS[k]), '关键模块齐全');
+ok(kit.version === '1.2.0', '版本 1.2.0');
+ok(Object.keys(kit.ELEMENTS).length >= 28, '模块库至少 28 个元素/粒子');
+ok(['H', 'C', 'N', 'O', 'F', 'Cl', 'S', 'Na', 'Si', 'He', 'Ne', 'Ar', 'Zn', 'Ag', 'Ba', 'Cs', 'electron', 'proton', 'neutron'].every(k => !!kit.ELEMENTS[k]), '关键模块齐全');
 ok(kit.ELEMENTS.He.valence === 0 && kit.ELEMENTS.Si.valence === 4 && kit.ELEMENTS.Zn.kind === 'ion', '稀有气体零价键、硅四价键、金属离子类型正确');
+ok(kit.ELEMENTS.N.maxValence === 4 && kit.ELEMENTS.S.maxValence === 6 && kit.ELEMENTS.P.maxValence === 5, '最高价键数支持 N 4 / S 6 / P 5');
 ok(kit.ELEMENTS.electron.kind === 'lepton' && kit.ELEMENTS.electron.radius < kit.ELEMENTS.C.radius, '电子是小圆球（半径小于碳球）');
 ok(kit.ELEMENTS.C.radius > kit.ELEMENTS.H.radius && kit.ELEMENTS.Na.radius > kit.ELEMENTS.Cl.radius, '球体半径按元素比例变化');
 ok(kit.ELEMENTS.C.valence === 4 && kit.ELEMENTS.O.valence === 2 && kit.ELEMENTS.H.valence === 1, '常见价键数正确');
@@ -24,7 +25,10 @@ kit.resetColors();
 ok(kit.colorOf('O') === kit.ELEMENTS.O.color && kit.colorOf('H') === kit.ELEMENTS.H.color, 'resetColors 恢复默认色');
 
 const names = kit.templateList().map(t => t.key);
-ok(['h2o', 'co2', 'ch4', 'nh3', 'hcl', 'h2o2', 'c2h6o', 'c2h4o2', 'c2h4', 'c2h2', 'c6h6', 'o2', 'n2', 'nacl', 'he', 'ne', 'ar', 'electron', 'h-atom'].every(k => names.includes(k)), '模板库覆盖常见分子、稀有气体与电子模型');
+ok(['h2o', 'co2', 'ch4', 'nh3', 'hcl', 'h2o2', 'c2h6o', 'c2h4o2', 'c2h4', 'c2h2', 'c6h6', 'o2', 'n2', 'nacl', 'cscl', 'cacl2', 'nh4', 'oh', 'co3', 'so2', 'so4', 'na-ion', 'cl-ion', 'he', 'ne', 'ar', 'electron', 'h-atom'].every(k => names.includes(k)), '模板库覆盖常见分子、离子、稀有气体与电子模型');
+const tplList = kit.templateList();
+ok(tplList.length === 29, '模板总数 29');
+ok(tplList.filter(t => t.group === 'molecule').length === 15 && tplList.filter(t => t.group === 'ion').length === 9 && tplList.filter(t => t.group === 'atom').length === 5, '模板分类：分子 15 / 离子与离子化合物 9 / 单原子与粒子 5');
 
 let allTplOk = true;
 names.forEach(k => {
@@ -49,6 +53,14 @@ const acoh = kit.loadTemplate('c2h4o2');
 ok(acoh.atoms.length === 8 && acoh.bonds.length === 7 && kit.formulaOf(acoh) === 'C₂H₄O₂' && kit.valenceReport(acoh).ok, '乙酸模板 8 球 7 棍、含 C=O 双键');
 const he = kit.loadTemplate('he');
 ok(he.atoms.length === 1 && he.atoms[0].el === 'He' && kit.valenceReport(he).ok, '氦原子单球模板可独立使用');
+const nh4 = kit.loadTemplate('nh4');
+ok(nh4.atoms.length === 5 && nh4.bonds.length === 4 && kit.valenceReport(nh4).ok && kit.formulaOf(nh4) === 'NH₄', '铵根模板 5 球 4 棍，N 用满 4 条键');
+const so4 = kit.loadTemplate('so4');
+ok(so4.atoms.length === 5 && so4.bonds.length === 4 && kit.valenceReport(so4).ok && kit.formulaOf(so4) === 'SO₄', '硫酸根模板 5 球 4 棍，S 最高价键数放行');
+const cscl = kit.loadTemplate('cscl');
+ok(cscl.atoms.length === 2 && kit.formulaOf(cscl) === 'CsCl' && kit.valenceReport(cscl).ok, '氯化铯离子对模板通过');
+const cacl2 = kit.loadTemplate('cacl2');
+ok(cacl2.atoms.length === 3 && cacl2.bonds.length === 2 && kit.formulaOf(cacl2) === 'CaCl₂', '氯化钙 1:2 离子对模板通过');
 const electronTpl = kit.loadTemplate('electron');
 ok(electronTpl.atoms.length === 1 && electronTpl.atoms[0].el === 'electron' && kit.valenceReport(electronTpl).ok, '电子模板独立可用且通过自检');
 

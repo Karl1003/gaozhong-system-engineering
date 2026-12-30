@@ -66,6 +66,25 @@ await evaluate(`document.getElementById('modelTabKit').click(); 1`);
 await sleep(400);
 report.checks.kitVisible = await evaluate(`document.getElementById('modelKit').style.display !== 'none'`);
 report.checks.templateButtons = await evaluate(`document.querySelectorAll('#mkTemplates [data-tpl]').length`);
+report.checks.filterButtons = await evaluate(`document.querySelectorAll('#mkTemplates [data-tplfilter]').length`);
+await evaluate(`(document.querySelector('#mkTemplates [data-tplfilter="ion"]')||{click:function(){}}).click(); 1`);
+await sleep(300);
+report.checks.ionTemplateButtons = await evaluate(`document.querySelectorAll('#mkTemplates [data-tpl]').length`);
+report.checks.ionHasCscl = await evaluate(`!!document.querySelector('#mkTemplates [data-tpl="cscl"]') && !document.querySelector('#mkTemplates [data-tpl="h2o"]')`);
+await evaluate(`(document.querySelector('#mkTemplates [data-tpl="cscl"]')||{click:function(){}}).click(); 1`);
+await sleep(350);
+report.kitIon = await evaluate(`(function(){
+  return { formula: (document.getElementById('mkFormula')||{}).textContent||'', atoms: (document.getElementById('mkAtoms')||{}).textContent||'',
+    bonds: (document.getElementById('mkBonds')||{}).textContent||'', status: (document.getElementById('mkStatus')||{}).textContent||'' };
+})()`);
+await sleep(250);
+await evaluate(`document.getElementById('mkTemplates').scrollIntoView({block:'center'}); 1`);
+await sleep(300);
+let shot = await send('Page.captureScreenshot', { format: 'png' });
+fs.writeFileSync(path.join(OUT, 'model-kit-cscl.png'), Buffer.from(shot.data, 'base64'));
+await evaluate(`(document.querySelector('#mkTemplates [data-tplfilter="all"]')||{click:function(){}}).click(); 1`);
+await sleep(300);
+report.checks.templateButtonsAfterFilter = await evaluate(`document.querySelectorAll('#mkTemplates [data-tpl]').length`);
 await evaluate(`(document.querySelector('#mkTemplates [data-tpl="h2o2"]')||{click:function(){}}).click(); 1`);
 await sleep(350);
 report.kit = await evaluate(`(function(){
@@ -84,7 +103,7 @@ report.checks.barAfterSave = await evaluate(`(document.querySelector('[data-ldb=
 await sleep(300);
 let metrics = await send('Page.getLayoutMetrics');
 let cs = metrics.cssContentSize || metrics.contentSize;
-let shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: Math.min(1440, Math.ceil(cs.width)), height: Math.ceil(cs.height), scale: 1 } });
+shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: Math.min(1440, Math.ceil(cs.width)), height: Math.ceil(cs.height), scale: 1 } });
 fs.writeFileSync(path.join(OUT, 'model-kit-h2o2.png'), Buffer.from(shot.data, 'base64'));
 
 await nav('全真实验室.html');
@@ -113,7 +132,7 @@ report.afterReload = await evaluate(`(function(){
 report.checks.allBars = Object.values(report.pages).every((x) => x.bar) && report.checks.modelBar && report.afterReload.bar;
 report.checks.noOverflow = Object.values(report.pages).every((x) => !x.overflowX);
 report.errors = { exceptions: events.exceptions.slice(), consoleErrors: events.consoleErrors.slice(), logErrors: events.logErrors.slice() };
-report.pass = !!(report.checks.modelBar && report.kit.atoms === '4' && report.kit.bonds === '3' && report.checks.records.count >= 1 && report.checks.records.first.source === 'model-kit' && report.pages.fulllab.hasModelKit && report.checks.allBars && report.checks.noOverflow && events.exceptions.length === 0 && events.consoleErrors.length === 0 && events.logErrors.length === 0);
+report.pass = !!(report.checks.modelBar && report.checks.templateButtons === 29 && report.checks.filterButtons === 4 && report.checks.ionTemplateButtons === 9 && report.checks.ionHasCscl && report.kitIon.formula === 'CsCl' && report.kitIon.atoms === '2' && report.kitIon.bonds === '1' && report.checks.templateButtonsAfterFilter === 29 && report.kit.atoms === '4' && report.kit.bonds === '3' && report.checks.records.count >= 1 && report.checks.records.first.source === 'model-kit' && report.pages.fulllab.hasModelKit && report.checks.allBars && report.checks.noOverflow && events.exceptions.length === 0 && events.consoleErrors.length === 0 && events.logErrors.length === 0);
 fs.writeFileSync(path.join(OUT, 'smart-model-bridge-smoke.json'), JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report, null, 2));
 ws.close(); edge.kill();

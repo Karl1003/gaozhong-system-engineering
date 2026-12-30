@@ -4,12 +4,16 @@
     "modelBar": true,
     "modelBarText": "模型演示记录 0 条 · 切片已做 0/25（通过 0）· 全真 3D 记录 0 条 · 还没有模型演示记录（在粒子积木/拼分子/单位组装/数理深潜保存后会写入）",
     "kitVisible": true,
-    "templateButtons": 20,
+    "templateButtons": 29,
+    "filterButtons": 4,
+    "ionTemplateButtons": 9,
+    "ionHasCscl": true,
+    "templateButtonsAfterFilter": 29,
     "status": "已保存并记入全真实验室",
     "records": {
       "count": 1,
       "first": {
-        "time": "2026-12-30T13:39:56.064Z",
+        "time": "2026-12-30T13:48:46.908Z",
         "source": "model-kit",
         "subject": "chem",
         "stationId": "bench",
@@ -62,6 +66,12 @@
     "exceptions": [],
     "consoleErrors": [],
     "logErrors": []
+  },
+  "kitIon": {
+    "formula": "CsCl",
+    "atoms": "2",
+    "bonds": "1",
+    "status": "模块 · 氯化铯 CsCl"
   },
   "pass": true
 }

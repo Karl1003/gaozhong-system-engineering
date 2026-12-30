@@ -12,6 +12,8 @@
 | `recommend.mjs` | 分型推荐函数（规则）：`node recommend.mjs --selftest` 7/7；输入答案或 state 记录 → `{class, card, psych, reason, fallback}`（无答案且精力正常 → 引导自查） |
 | `validate-cross-links.mjs` | 02 表 ↔ 05 方法卡 ↔ 04 心理卡 交叉校验（5 项）；可传 3 个路径做反例 |
 | `08-案例台账.md` | C-01（回放/模拟）+ 待收集 C-02/C-03 + 真实走卡率 |
+| `09-案例收集模板与缺口-20261230.md` | 缺口表 + 走卡记录卡 10 字段 + 用户三种给法 + 走卡率定义 |
+| `validate-case-ledger.mjs` | 案例台账校验 12 项（主表只 C-01、标回放、待收集齐、模板 10 字段、不编造） |
 | `07-迷茫入口-原型.html` | 可点原型（自包含）：精力可选 + 18 问 + 看建议 → 方法卡（步骤/坑/回退/recordHint）+ 心理卡 + 热线栏 |
 | `build-misconception-entry.mjs` | 原型生成器：读 02 / 05 / 心理卡数据 → 写 `07-迷茫入口-原型.html` |
 | `validate-entry-prototype.mjs` | 原型静态校验 10 项（6×3 问 / 卡一致 / pitfalls / 心理卡 13 / 热线 / 无外链） |

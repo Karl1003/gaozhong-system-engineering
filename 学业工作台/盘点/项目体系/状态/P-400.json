@@ -3,15 +3,15 @@
   "projectId": "P-400",
   "status": "进行中",
   "updatedAt": "2026-12-30",
-  "updatedBy": "法依程式-大项目 第四十七次接力",
-  "nextAction": "第四十七次接力完成：Skill 草案自验器（基线 pack-skills --validate PASS 40 / FAIL 0；2 份草案 21/21 PASS；描述预算 5501/8000），修订 sz-governance-se-gate（成熟度→试跑、补产品位）与 sz-human-misconception-triage（补实测数与验收命令），并入一键复核第 9 行（SKILL-DRAFT 2）。下一棒：C-02/C-03 案例缺口与收集模板；等总装受理提案 5 → 合入 .skills 并跑 pack-skills --validate（预期 PASS 42）。",
+  "updatedBy": "法依程式-大项目 第四十八次接力",
+  "nextAction": "第四十八次接力完成：09 案例收集模板与缺口（缺口表 + 走卡记录卡 10 字段 + 用户三种给法 + 走卡率定义）；08 台账 C-01 标「回放（模拟）」；validate-case-ledger 12 项 PASS；check-human 8/8 并入一键复核（HUMAN-VALIDATORS 8）。下一棒：多设备合并（同 userId 不同设备）human-merge + 录入器 v0.3 集成迷茫入口；C-02/C-03 待用户真实记录；等总装受理提案 5。",
   "blockedBy": [],
   "focus": [
     "P-402",
     "P-403",
     "P-405"
   ],
-  "lastReceipt": "回执/P-400/20261230-第四十七次接力-Skill草案自验.md",
+  "lastReceipt": "回执/P-400/20261230-第四十八次接力-案例收集模板与缺口.md",
   "workItems": [
     {
       "id": "P-400-E01",

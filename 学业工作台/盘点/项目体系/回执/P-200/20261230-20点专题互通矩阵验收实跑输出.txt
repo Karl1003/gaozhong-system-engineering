@@ -1,0 +1,29 @@
+PASS 矩阵 checker | exit=0 check-p200-topic-interop-matrix: PASS 96/96
+PASS 产物存在 回执/P-200/topic-interop-matrix/20261230-P200专题数据信息能力互通矩阵.json
+PASS 产物存在 回执/P-200/topic-interop-matrix/20261230-P200专题数据信息能力互通矩阵.md
+PASS 产物存在 回执/P-200/topic-interop-matrix/build-p200-topic-interop-matrix.mjs
+PASS 产物存在 回执/P-200/topic-interop-matrix/check-p200-topic-interop-matrix.mjs
+PASS 产物存在 回执/P-200/20261230-20点专题互通矩阵回执.md
+PASS 矩阵目录仅 4 个交付文件 | 20261230-P200专题数据信息能力互通矩阵.json, 20261230-P200专题数据信息能力互通矩阵.md, build-p200-topic-interop-matrix.mjs, check-p200-topic-interop-matrix.mjs
+PASS 源哈希未变 回执/P-205/unitId-targetId-map.v1.1.json | a12edbd44d692feb…
+PASS 源哈希未变 content/knowledge/exam-structured/meta.json | 65c5cb7630c66079…
+PASS 源哈希未变 回执/P-203/sx44-objective-samples-20plus.json | 5b02e90f45c6dbcd…
+PASS 源哈希未变 回执/P-204/check-relearn-path-result.json | 25e9734d08d1641e…
+PASS 源哈希未变 回执/P-208/stage-pack.example.v0.1.json | 3000e3e71832e24e…
+PASS 源哈希未变 回执/P-201/check-today-plan.mjs | 7956c583b1ec4ecb…
+PASS 源哈希未变 回执/P-200/p200-p209-interface-index/20261230-P200-P209接口协作索引.json | 738a2b530e317c1a…
+PASS 矩阵 8 专题/6 总线/13 路由/6 科 | {"t":8,"b":6,"r":13,"s":6}
+PASS 矩阵端到端 Ready 0/13、六科 Ready 0/6 | routes=0/13
+PASS 矩阵 P-205/P-206/P-204 关键数
+PASS P-200 状态 20:06 已登记 | 2026-12-30T20:06:00+08:00
+PASS P-200 nextAction 含矩阵
+PASS P-200 notes 追加第五十八接续二十四
+PASS P-200 focus 不含 P-209 | P-205,P-203,P-204,P-201,P-208,P-210,P-206
+PASS P-210 登记 topicInteropMatrix | 回执/P-200/topic-interop-matrix/20261230-P200专题数据信息能力互通矩阵.json
+PASS P-210 登记路径存在 receipt | 回执/P-200/20261230-20点专题互通矩阵回执.md
+PASS P-210 登记路径存在 json | 回执/P-200/topic-interop-matrix/20261230-P200专题数据信息能力互通矩阵.json
+PASS P-210 登记路径存在 markdown | 回执/P-200/topic-interop-matrix/20261230-P200专题数据信息能力互通矩阵.md
+PASS P-210 登记路径存在 check | 回执/P-200/topic-interop-matrix/check-p200-topic-interop-matrix.mjs
+PASS P-210 notes 追加第五十八接续二十四
+
+check-p200-interop-closeout-20261230: PASS 27/27

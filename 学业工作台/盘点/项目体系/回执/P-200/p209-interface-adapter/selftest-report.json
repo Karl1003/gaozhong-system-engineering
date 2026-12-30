@@ -1,0 +1,123 @@
+{
+  "schema": "shouzhong/p200/p209-adapter-selftest/v0.1",
+  "adapterSchema": "shouzhong/p200/p209-adapter-reference/v0.1",
+  "result": "PASS",
+  "passed": 28,
+  "total": 28,
+  "assertions": [
+    {
+      "label": "适配输出 kind=quiz_attempt",
+      "ok": true
+    },
+    {
+      "label": "适配输出信封六键齐全且顺序固定",
+      "ok": true
+    },
+    {
+      "label": "顶层 at 映射为信封 ts",
+      "ok": true
+    },
+    {
+      "label": "顶层 evidenceMode 迁入 refs.evidenceMode=auto 且顶层不再保留",
+      "ok": true
+    },
+    {
+      "label": "refs 派生字段来自 P-401 题关系（subject/secId/typeId/level/unitId）",
+      "ok": true
+    },
+    {
+      "label": "value 补齐 mode/self/correct/result 且一致",
+      "ok": true
+    },
+    {
+      "label": "value 带 gradedBy/response/answerRuleVersion",
+      "ok": true
+    },
+    {
+      "label": "未登记 examId/score/maxScore 留在 localOnly，不进 canonical 事件体",
+      "ok": true
+    },
+    {
+      "label": "适配结果通过 validateP203Event",
+      "ok": true
+    },
+    {
+      "label": "旧 P-209 草约直接过校验会被拒绝并指出缺字段/错位",
+      "ok": true
+    },
+    {
+      "label": "校验器拒绝 correct/result 矛盾",
+      "ok": true
+    },
+    {
+      "label": "校验器拒绝 evidenceMode 非 auto",
+      "ok": true
+    },
+    {
+      "label": "适配器拒绝缺题关系（不伪造 secId/typeId）",
+      "ok": true
+    },
+    {
+      "label": "适配器拒绝 value.self=true",
+      "ok": true
+    },
+    {
+      "label": "适配器拒绝 evidenceMode=self 自评事件",
+      "ok": true
+    },
+    {
+      "label": "适配器拒绝非 quiz_attempt kind",
+      "ok": true
+    },
+    {
+      "label": "适配器拒绝缺 id/sessionId 上下文",
+      "ok": true
+    },
+    {
+      "label": "适配器拒绝非法时间 at",
+      "ok": true
+    },
+    {
+      "label": "整卷错题按 unitId 分组并去重（2 单元 3 题）",
+      "ok": true
+    },
+    {
+      "label": "P-204 relearnTask 字段与 P-204 候选一致（1 题）",
+      "ok": true
+    },
+    {
+      "label": "P-204 minutes 公式 min(20, n×3) 与空题返 null",
+      "ok": true
+    },
+    {
+      "label": "P-201 todayPlan 投影为 R2 + dueQueue 且只含契约字段",
+      "ok": true
+    },
+    {
+      "label": "P-201 投影拒绝非 R2_RELEARN",
+      "ok": true
+    },
+    {
+      "label": "P-209 整卷 reviewTask 投影为 2 个单元任务，不泄漏本地字段",
+      "ok": true
+    },
+    {
+      "label": "P-209 本地 reviewTask 缺题关系时拒绝而不是生成错误 taskId",
+      "ok": true
+    },
+    {
+      "label": "P-209 本地 reviewTask reasonCode 非 R2_RELEARN 时拒绝",
+      "ok": true
+    },
+    {
+      "label": "AdapterError 带错误码",
+      "ok": true
+    },
+    {
+      "label": "schema 声明固定",
+      "ok": true
+    }
+  ],
+  "fixtureNotice": "fixture-only：fixtureRelations 的 GK2026-SX-* → secId/typeId/level/unitId 仅用于隔离自检，不是 P-401 正式题关系；正式运行必须由 P-401 题关系表注入。",
+  "boundary": "P-200 侧参考适配器自检；不写 P-209/P-203/P-204/P-201，不改 content/应用/契约。"
+}

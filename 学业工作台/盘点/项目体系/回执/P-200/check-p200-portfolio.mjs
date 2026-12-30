@@ -93,6 +93,17 @@ if (fs.existsSync(path.join(root, p206dir, 'plan.json'))) {
   if (plan.rebuildImpact?.statsAfter?.stepsSingle !== 99 || plan.rebuildImpact?.statsAfter?.textBlockTotal !== 40293) errors.push('P-206 源级方案重建后统计基线不符（stepsSingle 99 / textBlockTotal 40293）');
 }
 
+for (const rel of [
+  '回执/P-200/proposals/20261230-P210题卡映射建议-草案.json',
+  '回执/P-200/proposals/20261230-P210六节样板题到考法卡映射建议-草案.md',
+  '回执/P-200/check-p210-question-card-map.mjs'
+]) if (!fs.existsSync(path.join(root, rel))) errors.push(`缺 P-210 题卡映射建议文件 ${rel}`);
+if (fs.existsSync(path.join(root, '回执/P-200/proposals/20261230-P210题卡映射建议-草案.json'))) {
+  const qmap = json('回执/P-200/proposals/20261230-P210题卡映射建议-草案.json');
+  if (qmap.schema !== 'shouzhong/p200/p210-question-card-map-proposal/v0.1' || (qmap.sections || []).length !== 6) errors.push('P-210 题卡映射建议 schema/节数不符');
+  if ((qmap.sections || []).some((s) => s.directHitNow !== false)) errors.push('P-210 题卡映射建议不得声称直接命中');
+}
+
 if (errors.length) { console.error('FAIL:', errors.join(' ; ')); process.exit(1); }
 console.log(`check-p200-portfolio: PASS 六节52（21/17/1/13）·九面52/2·六科样板6/6·E01—E05五行·P-206草案29条·P-206源级方案20处/4规则`);
 console.log(`六科回执: ${subjReceipts.join(' | ')}`);

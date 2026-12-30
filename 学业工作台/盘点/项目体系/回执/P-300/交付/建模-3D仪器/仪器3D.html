@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三维建模 · 常用玻璃仪器 3D 样板 v1</title>
+<style>body{margin:0;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:#f6f7fb;color:#1c2333}
+header{padding:16px 24px;background:#fff;border-bottom:1px solid #cfd6e4}h1{margin:0;font-size:21px}
+main{padding:16px 24px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:#fff;border:1px solid #cfd6e4;border-radius:12px;padding:14px}h2{margin:0 0 6px;font-size:17px}
+canvas{width:100%;height:340px;display:block;background:#fff;touch-action:none}
+button{min-height:44px;padding:0 12px;border:1px solid #2f6fed;background:#fff;color:#2f6fed;border-radius:8px;font-size:15px;margin:0 6px 6px 0}button.on{background:#2f6fed;color:#fff}
+.note{font-size:13px;color:#5a6478}</style></head><body>
+<header><h1>三维建模 · 常用玻璃仪器（3D 样板 v1）</h1></header>
+<main>
+<section class="card"><h2>可旋转仪器</h2><div id="btns"></div><canvas id="c" width="700" height="560"></canvas>
+<p class="note">拖拽旋转；圆柱用上下椭圆 + 侧边线画，带水面与刻度。</p></section>
+<section class="card"><h2>量程与读数</h2><table id="tb" border="1" cellpadding="4" style="border-collapse:collapse;width:100%;font-size:14px"></table>
+<p class="note">体积 V=πr²h；accept.mjs 机检读数。</p></section>
+</main>
+<script>
+const INST={
+ beaker:{name:'烧杯',r:0.45,h:1.0,cap:100,unit:'mL',use:'溶解、稀释、加热（垫石棉网）'},
+ cylinder:{name:'量筒',r:0.18,h:1.6,cap:50,unit:'mL',use:'量取液体体积，读数平视凹液面最低处'},
+ tube:{name:'试管',r:0.14,h:1.4,cap:20,unit:'mL',use:'少量试剂反应，液体不超过 1/3'},
+ flask:{name:'锥形瓶',r:0.5,h:1.1,cap:150,unit:'mL',use:'滴定、振荡反应'}
+};
+let cur='beaker',rot=0.5,fill=0.5;
+const btns=document.getElementById('btns');
+for(const k in INST){const b=document.createElement('button');b.textContent=INST[k].name;b.className=k===cur?'on':'';b.onclick=()=>{cur=k;[...btns.children].forEach(c=>c.className='');b.className='on';draw();};btns.appendChild(b);}
+function P(x,y,z){const a=Math.atan2(0.35,1)+rot;const X=x*Math.cos(a)-z*Math.sin(a),Z=x*Math.sin(a)+z*Math.cos(a);const k=1/(1+Z*0.25);return{x:350+X*230*k,y:470-y*230*k};}
+function ell(g,cy,rx,ry,col){g.beginPath();g.ellipse(350,cy,rx,ry,0,0,7);g.fillStyle=col;g.fill();g.strokeStyle='#495057';g.lineWidth=2;g.stroke();}
+function draw(){const o=INST[cur],cv=document.getElementById('c'),g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);
+ const rx=o.r*230,ry=o.r*230*0.28,top=470-o.h*230,bot=470;
+ g.fillStyle='rgba(200,230,255,0.35)';g.fillRect(350-rx,top,rx*2,bot-top);g.strokeStyle='#495057';g.lineWidth=2;g.beginPath();g.moveTo(350-rx,top);g.lineTo(350-rx,bot);g.moveTo(350+rx,top);g.lineTo(350+rx,bot);g.stroke();
+ const wy=bot-fill*(bot-top);ell(g,wy,rx,ry,'rgba(47,111,237,0.35)');ell(g,top,rx,ry,'rgba(255,255,255,0.9)');ell(g,bot,rx,ry,'rgba(200,230,255,0.35)');
+ g.strokeStyle='#495057';g.lineWidth=1;for(let i=1;i<=4;i++){const y=bot-(bot-top)*i/5;g.beginPath();g.moveTo(350+rx-14,y);g.lineTo(350+rx,y);g.stroke();g.fillStyle='#5a6478';g.font='13px sans-serif';g.fillText(Math.round(o.cap*i/5),350+rx+6,y+4);}
+ g.fillStyle='#1c2333';g.font='16px sans-serif';g.fillText(o.name+' · 容积 '+o.cap+' '+o.unit,14,28);
+ const V=Math.PI*o.r*o.r*o.h;document.getElementById('tb').innerHTML='<tr><th>仪器</th><th>容积</th><th>用途</th></tr>'+Object.values(INST).map(x=>'<tr><td>'+x.name+'</td><td>'+x.cap+' '+x.unit+'</td><td>'+x.use+'</td></tr>').join('')+'<tr><td>'+o.name+' 几何体积</td><td colspan="2">'+V.toFixed(3)+' 单位³</td></tr>';
+ window.__inst={INST,cur,V};}
+let drag=false,lx=0;const cv=document.getElementById('c');
+cv.onpointerdown=e=>{drag=true;lx=e.clientX;};window.onpointerup=()=>drag=false;
+cv.onpointermove=e=>{if(!drag)return;rot+=(e.clientX-lx)*0.01;lx=e.clientX;draw();};
+draw();
+</script></body></html>

@@ -1,12 +1,12 @@
 ---
 name: lab-vertical-slice
-version: 0.5.4
+version: 0.5.5
 maturity: 可交接
 status: installed-可交接
 description: 在实验室统一内核（lab-kernel v1）上新增/改造一条可计算、可操作、可观测、可恢复、只发 B 类仿真证据的实验垂直切片，也覆盖数理深潜/数理进阶等跨页支持模块。覆盖契约要点、GLM-5.4 七步流水线、页面挂载与三层验证、坑清单。适用于新增物理/化学等实验切片、接实验室宿主、复制到新学科。触发词：垂直切片、实验切片、lab-kernel、切片、力学实验、WL、数理深潜、数理进阶。
 ---
 
-# LAB 垂直切片（v0.5.4 · 内核 v1 + GLM-5.4 工作法 · 可交接）
+# LAB 垂直切片（v0.5.5 · 内核 v1 + GLM-5.4 工作法 · 可交接）
 
 ## 何时使用
 
@@ -60,6 +60,7 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 6. **验收三层**：① `node --check` 全 js；② 套件 `scripts/check-lab-<模块>.cjs` 覆盖数据/反例/自由模式/页面接线字符串（含脚本顺序与脚本引用）；③ 契约机检 PASS；④ 真实 Edge 冒烟覆盖四页打开/切换/组装/对比/记录互通/刷新恢复与三空。
 7. **数理深潜样板（2026-12-30，单文件 800 行上限实测）**：一个跨页模块拆三层——`shuli-lab.js`（纯数据/求值 API，Node `require` + 浏览器 `window.ShuliLab`）、`shuli-lab-draw.js`（画布绘制 `ShuliLabDraw`，只接收 `{root, family, p, pair, progress, hoverX}` / `{root, motion, t, summary}`，不碰 DOM、不读闭包 state）、`shuli-lab-view.js`（状态/DOM/事件/存储/动效，≤800 行）。页面按 `shuli-lab.js → shuli-lab-draw.js → shuli-lab-view.js` 顺序引入；`contracts/lab-modules.json` 的 `support` 三条各挂一个 `source` + 共用 `suite`。跨页记忆用同源 `localStorage`（`wb-shuli-v1`），全真记录写 `LabDataBridge.record3D({source:'shuli-lab', subject, stationId, experiment, summary})`。
 8. **数理进阶扩展模式（2026-12-30，在既有模块上继续深入而不撑炸视图）**：原模型 `shuli-lab.js` 升 v1.1.0 增纯函数（函数变换工坊 `TRANSFORM_* / normalizeTransform / transformBase / transformEval / transformFormula / transformInfo / transformCurve`、追及相遇 `PURSUIT_* / pursuitState / pursuitSeries / pursuitMeetTimes / pursuitSummary`），既有 7 族与运动 API 保持兼容；新增视图与绘制另起文件 `shuli-lab-adv-draw.js`（`ShuliLabAdvDraw`）+ `shuli-lab-adv.js`（`ShuliLabAdvView`，独立 `#sl-adv-root`、`#mathTabAdv`/`#phyTabAdv`、`#shuli-adv` 深链、`wb-shuli-adv-v1`、source=`shuli-adv`），不往原 795 行视图里加。激活时显式调 `ShuliLabView.deactivate()` 让位，标签互斥；新增套件 `check-shuli-adv.cjs` 并同步把旧套件里的版本断言从 1.0.0 改为 1.1.0；`support` 只登记新视图与绘制两条（模型沿用原 `shuli-lab` 条目），契约数字同步 support 57 / runtime 169。
+9. **交互实验模块样板（PhyLens v1.1.0 / PhyEM v1.0.0，2026-12-30—31）**：独立学科实验演示用「纯函数模型 + 单文件 UI + 独立 CSS + 页面面板」四件套，不改切片内核：① JS 顶部暴露 `window.PhyEM` 且 `module.exports=api`，纯函数（`calc / instantAt / recordOf / csvOf`）= 全部测试点，`if(typeof window==='undefined'||typeof document==='undefined') return;` 之后才是 DOM；② CSS 只作用域 `#phy-em`，canvas 高 390（≤640px 330），不依赖主题文字令牌时显式写深底浅字（`select` 的 `color/background/option` 要写死并加 `color-scheme:dark`，否则浅色主题下黑字压深底）；③ 页面加 subtab、隐藏面板、`<link>`、`<script>` 在 `phy-basics.js` 前，控制器加 display 切换 + onHide/onShow 三行；④ `LabDataBridge` 加 `SOURCE_LABELS/COLORS/TERMINAL_SOURCE_LABELS` 并升版本（不计入 `MODEL_SOURCES`），`LabUnits` 可同时加 3 个单位 + 1 个配方 + `linkTab` 指向新页签；⑤ 套件断言写死页面控件 id/script 顺序/契约条目，真实 Edge 冒烟覆盖初始、运行/暂停、拖拽、四模式、测量表/CSV、保存入全真桥（`source/stationId`）、窄屏无溢出与三空。
 
 ## 坑清单（实测，勿再踩）
 
@@ -95,6 +96,9 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 - 生物页「记入全真实验室记录」要求先组装成功：冒烟必须先点 `[data-lu-action="auto"]`（或手动配齐）再点 `[data-lu-action="record3d"]`，否则只得到「当前组合还没有组装成功」提示，`wb-lab-3d-records-v1` 仍为 0 条。
 - 对比卡「遮住答案自测」用宿主 class `lu-quiz-on` 同时模糊右列 `.lu-b-side`/表格第 3 列与结论 `.lu-cmp-verdict`；重渲染后 `renderHost` 要重新 `el.classList.toggle('lu-quiz-on', !!state.quiz[subjectId])`，否则切换对比主题后自测态丢失。
 - 生物对比默认卡片渲染在 `lab-units-view.js` 的 `.lu-bio-cards`，右列包在 `.lu-b-side` 内；改结构时保留 `lu-bio-cards`/`lu-bio-card` 类名，单测按这两个类名和 `lu-quiz-on` 断言。
+- 显式写死 `#phy-em .em-select` 的深底色/浅字色与 `option` 配色：不要用 `var(--text)` 赌页面主题，浅色基底（苏维埃波）下该变量是深色，会让深底下拉框文字看不见。
+- 多条接力并行时，`contracts/lab-modules.json`、`lab-data-bridge.js`、`物理演示.html` 常同时含他线改动：不要 `git add` 整文件后直接提交；用 `git show HEAD:<path>` 重建「HEAD + 本线 hunk」写入临时文件再 `git hash-object -w` + `git update-index --cacheinfo` 只提交本线，工作区保留他线改动原样。
+- 给 `LabUnits` 新增物理单位/配方时，同步 `check-lab-units.cjs` 的写死数量（如物理 19/6→22/7）、版本断言和 `LabUnitsView` 的版本字符串；新增 `LabDataBridge` 来源时同步版本断言（如 1.7.0→1.8.0）并断言新来源不计入 `MODEL_SOURCES`。
 
 ## 硬验收（可机检）
 

@@ -2,7 +2,7 @@
   "schema": "workbench/lab-module-contract/v3",
   "version": "1.0.0",
   "owner": "main线（单写者）",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "status": "active",
   "versionSource": "zones/lab/plugin.json",
   "acceptance": "scripts/check-lab-contract.mjs",
@@ -33,7 +33,8 @@
     "lab-shuli-adv": "scripts/check-shuli-adv.cjs",
     "lab-chem-electrochem": "scripts/check-chem-electrochem.cjs",
     "lab-model-kit-lattice": "scripts/check-model-kit-lattice.cjs",
-    "lab-phy-lens": "scripts/check-phy-lens.cjs"
+    "lab-phy-lens": "scripts/check-phy-lens.cjs",
+    "lab-phy-em": "scripts/check-phy-em.cjs"
   },
   "tokenSources": [
     "lab-bases.css",
@@ -2283,6 +2284,18 @@
       "source": "phy-lens.js",
       "style": "phy-lens.css",
       "suite": "lab-phy-lens",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-em",
+      "title": "电磁感应交互实验（条形磁铁 N/S、螺线管匝数与速度可调、插入/拔出/往复/静止、灵敏电流计指针、e–t 图像、记录本与全真电学平台互通）",
+      "api": "PhyEM",
+      "kind": "support",
+      "source": "phy-em.js",
+      "style": "phy-em.css",
+      "suite": "lab-phy-em",
       "pages": [
         "物理演示.html"
       ]

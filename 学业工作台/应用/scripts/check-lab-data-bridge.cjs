@@ -83,7 +83,7 @@ test('v1.2 模型记录：modelRecords 只统计模型来源，snapshot 增加 r
   B.record3D({ source: 'model-builder', subject: 'chem', stationId: 'bench', experiment: '拼分子 · 甲烷', summary: '成功拼出 CH₄' }, M);
   B.record3D({ source: 'shuli-lab', subject: 'SX', stationId: '', experiment: '数理深潜 · 指数函数', summary: 'A=2' }, M);
   const sn = B.snapshot(M);
-  assert.strictEqual(sn.version, '1.7.0'); assert.strictEqual(sn.records3D, 4); assert.strictEqual(sn.recordsModel, 3);
+  assert.strictEqual(sn.version, '1.8.0'); assert.strictEqual(sn.records3D, 4); assert.strictEqual(sn.recordsModel, 3);
   assert.deepStrictEqual(sn.recordsBySubject, { phy: 1, chem: 2, SX: 1 });
   assert.deepStrictEqual(sn.modelBySubject, { chem: 2, SX: 1 });
   assert.deepStrictEqual(sn.bySource, { '3d-core': 1, 'model-kit': 1, 'model-builder': 1, 'shuli-lab': 1 });
@@ -202,6 +202,23 @@ test('v1.4 来源分色统计图：recordChartHtml 输出条宽/计数/学科汇
   assert(B.recordChartHtml([]).includes('暂无记录'));
   assert(B.modelBarHtml(M).includes('data-ldb="model-chart-wrap"')); assert(B.modelBarHtml(M).includes('data-ldb="record-chart"'));
   return 'modelBySubject + bars + subject summary';
+});
+test('v1.8 电磁感应记录：source=phy-em 有中文标签/配色/电学工位，且不计入模型来源', () => {
+  const E = mem();
+  B.record3D({ source: 'phy-em', subject: 'phy', stationId: 'elec', experiment: '电磁感应 · 插入', summary: 'N=200 匝；v=0.60 m/s；E峰=1.18 V；感应电流：逆时针（从磁铁侧看）' }, E);
+  const sn = B.snapshot(E);
+  assert.strictEqual(B.SOURCE_LABELS['phy-em'], '电磁感应');
+  assert.strictEqual(B.SOURCE_COLORS['phy-em'], '#38bdf8');
+  assert.strictEqual(B.sourceLabel('phy-em'), '电磁感应');
+  assert.strictEqual(sn.records3D, 1); assert.strictEqual(sn.recordsModel, 0); assert.strictEqual(sn.bySource['phy-em'], 1);
+  assert.strictEqual(B.filterRecords(B.records3D(E), { source: 'phy-em', station: 'elec' }).length, 1);
+  assert.strictEqual(B.filterRecords(B.records3D(E), { source: 'all', station: 'elec' }).length, 1);
+  assert.strictEqual(B.stationDeepLink('elec'), '全真实验室.html#station-elec');
+  const html = B.recordChartHtml(B.records3D(E), { title: '全部记录', withSubject: true });
+  assert.ok(html.includes('电磁感应'));
+  const mh = B.modelBarHtml(E);
+  assert.ok(mh.includes('非模型来源记录 1 条（电磁感应）'));
+  return 'label/color/elec station/model-excluded ok';
 });
 console.log('\n' + (fails ? 'FAIL ' + fails : 'ALL PASS') + ' · ' + results.length + ' 项');
 process.exit(fails ? 1 : 0);

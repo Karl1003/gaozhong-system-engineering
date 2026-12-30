@@ -1,0 +1,139 @@
+{
+  "page": "物理演示.html#em",
+  "checks": {
+    "hasPhyEM": true,
+    "version": "1.0.0",
+    "tabOn": true,
+    "panelShown": "block",
+    "ruleRows": 6,
+    "canvasBox": {
+      "w": 766,
+      "h": 390,
+      "bw": 725,
+      "bh": 390
+    },
+    "initial": {
+      "caseText": "插入",
+      "mEmf": "1.18 V",
+      "mDir": "逆时针（从磁铁侧看）",
+      "conclusion": "磁铁插入时，穿过线圈的磁通量增大；由楞次定律“增反”可知感应电流磁场阻碍原磁通量变化，感应电流为逆时针（从磁铁侧看）；E峰 = N·|ΔΦ/Δt| = 1.18 V；匝数越多、速度越大，峰值越大。",
+      "formula": "E峰 = N·|ΔΦ/Δt| ≈ N·|dΦ/dx|max·v = 200 × 0.0098 × 0.60 = 1.18 V",
+      "activeRow": "N-in"
+    },
+    "csvLines": [
+      "次数,磁极,运动,匝数N,速度m/s,峰值电动势V,感应电流方向",
+      "1,S极,拔出,400,1.20,4.71,逆时针（从磁铁侧看）",
+      "2,N极,插入,200,0.60,1.18,逆时针（从磁铁侧看）"
+    ]
+  },
+  "run": {
+    "mid": {
+      "playing": true,
+      "t": 0.33329166666666665,
+      "dir": "逆时针（从磁铁侧看）",
+      "runLabel": "⏸ 暂停"
+    },
+    "paused": {
+      "playing": false,
+      "runLabel": "▶ 继续运动"
+    },
+    "afterReset": {
+      "mode": "in",
+      "pole": "N",
+      "turns": 200,
+      "speed": 0.6,
+      "t": 0
+    }
+  },
+  "drag": {
+    "t": 0.568885843241653,
+    "playing": false,
+    "flux": "0.21 mWb"
+  },
+  "modes": {
+    "outS": {
+      "mode": "out",
+      "pole": "S",
+      "playing": true,
+      "turnsVal": "400 匝",
+      "speedVal": "1.20 m/s",
+      "mEmf": "4.71 V",
+      "mDir": "逆时针（从磁铁侧看）",
+      "caseText": "拔出",
+      "activeRow": "S-out"
+    },
+    "rest": {
+      "mode": "rest",
+      "playing": false,
+      "mDir": "无感应电流",
+      "caseText": "静止",
+      "conclusion": "磁铁静止在线圈旁时，穿过线圈的磁通量 Φ 不变，E = 0，灵敏电流计指针不偏转；只有磁通量发生变化才产生感应电动势。",
+      "activeRow": "rest"
+    },
+    "osc": {
+      "mode": "osc",
+      "playing": true,
+      "t": 0.19230769230769237,
+      "mDir": "周期性反向（交流）",
+      "conclusion": "磁铁往复摆动，穿过线圈的磁通量周期性增大、减小，感应电动势和感应电流方向周期性反向，形成交流电；E峰 = N·|ΔΦ/Δt| = 1.18 V；匝数越多、速度越大，峰值越大。",
+      "formula": "e = N·|dΦ/dt| 周期反向　E峰 = N·|dΦ/dx|max·v = 200 × 0.0098 × 0.60 = 1.18 V"
+    }
+  },
+  "trials": {
+    "count": "2 组",
+    "rowCount": 2,
+    "rows": [
+      [
+        "1",
+        "S 极",
+        "拔出",
+        "400",
+        "1.20",
+        "4.71",
+        "逆时针（从磁铁侧看）"
+      ],
+      [
+        "2",
+        "N 极",
+        "插入",
+        "200",
+        "0.60",
+        "1.18",
+        "逆时针（从磁铁侧看）"
+      ]
+    ],
+    "stateTrials": 2
+  },
+  "bridge": {
+    "msg": "已保存：N=200 匝；v=0.60 m/s；E峰=1.18 V；感应电流：逆时针（从磁铁侧看）。已写入实验记录本与全真数据桥（来源「电磁感应」· 学科物理 · 电学平台工位）。",
+    "count": 1,
+    "last": {
+      "source": "phy-em",
+      "subject": "phy",
+      "stationId": "elec",
+      "experiment": "电磁感应 · 插入",
+      "summary": "N=200 匝；v=0.60 m/s；E峰=1.18 V；感应电流：逆时针（从磁铁侧看）"
+    },
+    "snap": {
+      "records3D": 1,
+      "recordsModel": 0,
+      "bySource": {
+        "phy-em": 1
+      }
+    },
+    "nonModelNote": true
+  },
+  "narrow": {
+    "panelOverflow": true,
+    "docOverflow": true,
+    "canvasW": 558,
+    "canvasH": 330,
+    "caseText": "插入"
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

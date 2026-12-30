@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="phy-pendulum.css">
 <link rel="stylesheet" href="phy-equilibrium.css">
 <link rel="stylesheet" href="phy-lens.css">
+<link rel="stylesheet" href="phy-em.css">
 <link rel="stylesheet" href="lab-bases.css">
 <link rel="stylesheet" href="lab-info.css">
 <link rel="stylesheet" href="lab-v2.css">
@@ -59,6 +60,7 @@
         <button class="subtab" data-phy="pendulum" role="tab" aria-selected="false">单摆测重力加速度</button>
         <button class="subtab" data-phy="equilibrium" role="tab" aria-selected="false">共点力动态平衡</button>
         <button class="subtab" data-phy="lens" role="tab" aria-selected="false">凸透镜成像</button>
+        <button class="subtab" data-phy="em" role="tab" aria-selected="false">电磁感应</button>
         <button class="subtab" data-phy="problem" role="tab" aria-selected="false">题图转模拟</button>
         <button class="subtab" data-phy="phy-exam" role="tab" aria-selected="false">教材核心实验台</button>
         <button class="subtab" data-phy="graph" role="tab" aria-selected="false">运动与电磁图像</button>
@@ -557,6 +559,93 @@
       </div>
       <p class="footer-note">说明：按薄透镜近轴近似计算；物距 u &gt; 0，实像在透镜另一侧（v &gt; 0，倒立），虚像与物同侧（v &lt; 0，正立）；光路图中超出 ±60 cm 视野的像会标注出界，实际实验应调节光具座共轴等高并移动光屏找最清晰的像。</p>
     </div>
+    <div id="phy-em" style="display:none">
+      <div class="workflow" id="emFlow" aria-label="电磁感应实验流程">
+        <span class="flow-step on"><b>1</b>螺线管与电流计连成闭合回路</span>
+        <span class="flow-step"><b>2</b>选磁极朝向与运动方式</span>
+        <span class="flow-step"><b>3</b>插入或拔出条形磁铁</span>
+        <span class="flow-step"><b>4</b>观察指针偏转与峰值电动势</span>
+        <span class="flow-step"><b>5</b>记数据·用楞次定律判方向</span>
+      </div>
+      <div class="apparatus-bar" aria-label="电磁感应实验器材">
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="8" y="6" width="24" height="12" rx="2"/><path d="M20 6 L20 18"/><path d="M14 12 L14 12.1 M26 12 L26 12.1"/></svg><b>条形磁铁</b>·N/S 极</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M8 5 C4 8 4 16 8 19 M15 5 C11 8 11 16 15 19 M22 5 C18 8 18 16 22 19 M29 5 C25 8 25 16 29 19"/><path d="M4 12 L36 12"/></svg><b>螺线管</b>·N 匝可调</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="8"/><path d="M20 12 L15 7"/><circle cx="20" cy="12" r="1.6"/></svg><b>灵敏电流计</b>·G</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M6 8 C12 8 12 16 18 16 L30 16"/><path d="M6 16 C12 16 12 8 18 8 L30 8"/></svg><b>导线</b>·闭合回路</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="canvas-wrap em-canvas-wrap">
+            <canvas id="emCanvas" aria-label="电磁感应实验装置：可左右拖动条形磁铁，观察灵敏电流计指针偏转与 e–t 图像"></canvas>
+            <div class="legend">
+              <span><i class="dot" style="background:#ef6a6a"></i>N 极</span>
+              <span><i class="dot" style="background:#4f9cf9"></i>S 极</span>
+              <span><i class="dot" style="background:#f2c14e"></i>螺线管</span>
+              <span><i class="dot" style="background:#e879f9"></i>电流计指针</span>
+              <span><i class="dot" style="background:#8cc4ff"></i>感应电流</span>
+            </div>
+          </div>
+          <p class="sci-figcaption"><b>图 1 · 电磁感应实验装置</b><span id="emCaption">—</span></p>
+          <div class="metrics em-metrics" style="margin-top:12px">
+            <div class="metric"><span>峰值电动势 E峰</span><b id="emMEmf">1.18 V</b></div>
+            <div class="metric"><span>当前磁通量 Φ</span><b id="emMFlux">0.38 mWb</b></div>
+            <div class="metric"><span>磁铁速度 v</span><b id="emMSpeed">0.60 m/s</b></div>
+            <div class="metric"><span>感应电流方向</span><b id="emMDir" style="font-size:13px">逆时针（从磁铁侧看）</b></div>
+          </div>
+          <div class="em-actions">
+            <button class="btn primary" id="emRun">▶ 开始运动</button>
+            <button class="btn" id="emReset">复位</button>
+            <button class="btn small" id="emSave">保存到记录本</button>
+            <a class="btn small" id="emFullLink" href="全真实验室.html#station-elec">去全真实验室看记录</a>
+          </div>
+          <p class="note" id="emSaveMsg" role="status">保存后记录同时写入实验记录本与全真数据桥（来源「电磁感应」· 电学平台工位）。</p>
+          <div class="card soft em-trials">
+            <div class="em-trials-head"><h3>测量记录</h3><span class="pill" id="emCount">0 组</span></div>
+            <div class="table-wrap">
+              <table class="em-trial-table">
+                <thead><tr><th>次数</th><th>磁极</th><th>运动</th><th>匝数 N</th><th>速度 m/s</th><th>峰值 E / V</th><th>感应电流方向</th></tr></thead>
+                <tbody id="emRows"><tr><td colspan="7" class="note">选好磁极与运动方式后点击“记录一组数据”，可对比不同匝数、速度下的峰值电动势。</td></tr></tbody>
+              </table>
+            </div>
+            <div class="em-actions" style="margin-top:8px">
+              <button class="btn small" id="emRecord">记录一组数据</button>
+              <button class="btn small" id="emCsv">导出 CSV</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>实验条件</h2><span class="pill" id="emCase">插入</span></div>
+          <div class="control"><label><span>磁极朝向（面对线圈的一端）</span></label><select id="emPole" class="em-select" aria-label="磁极朝向"><option value="N">N 极朝向线圈</option><option value="S">S 极朝向线圈</option></select></div>
+          <div class="control"><label><span>磁铁运动方式</span></label><select id="emMode" class="em-select" aria-label="磁铁运动方式"><option value="in">插入（靠近线圈）</option><option value="out">拔出（远离线圈）</option><option value="osc">往复摆动（交流）</option><option value="rest">静止（磁通量不变）</option></select></div>
+          <div class="control"><label><span>线圈匝数 N</span><b id="emTurnsVal">200 匝</b></label><input type="range" id="emTurns" min="50" max="400" step="50" value="200" aria-label="线圈匝数 N"></div>
+          <div class="control"><label><span>磁铁速度 v</span><b id="emSpeedVal">0.60 m/s</b></label><input type="range" id="emSpeed" min="0.2" max="1.5" step="0.1" value="0.6" aria-label="磁铁速度 v"></div>
+          <p class="note" id="emWarn" role="status">直接在装置图上左右拖动磁铁可手动观察指针偏转；灵敏电流计指针偏转方向表示感应电流方向，偏转幅度反映电动势大小。</p>
+          <div class="card soft em-rule-card">
+            <h3>感应电流方向速查（楞次定律：增反减同）</h3>
+            <div class="table-wrap">
+              <table class="em-rule-table">
+                <thead><tr><th>磁极与运动</th><th>感应电流方向（磁铁侧看）</th><th>电流计指针</th></tr></thead>
+                <tbody>
+                  <tr data-em-row="N-in"><td>N 极插入</td><td>逆时针</td><td>左偏</td></tr>
+                  <tr data-em-row="N-out"><td>N 极拔出</td><td>顺时针</td><td>右偏</td></tr>
+                  <tr data-em-row="S-in"><td>S 极插入</td><td>顺时针</td><td>右偏</td></tr>
+                  <tr data-em-row="S-out"><td>S 极拔出</td><td>逆时针</td><td>左偏</td></tr>
+                  <tr data-em-row="osc"><td>往复摆动</td><td>周期性反向（交流）</td><td>左右往复摆动</td></tr>
+                  <tr data-em-row="rest"><td>磁铁静止</td><td>无感应电流</td><td>不偏转</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note" style="margin:8px 0 0">口诀：增反减同——磁通量增大时感应电流磁场反向，减小时同向；插入/拔出、翻转磁极都会改变电流方向。</p>
+          </div>
+          <div class="card soft" style="margin-top:10px">
+            <h3>规律与考点</h3>
+            <p class="note" id="emFormula" style="margin:0 0 6px">E = N·|ΔΦ/Δt|　（磁通量变化产生感应电动势）</p>
+            <p class="note" id="emConclusion" style="margin:0">—</p>
+          </div>
+        </div>
+      </div>
+      <p class="footer-note">说明：磁通量按 Φ = Φ₀e^-(x/W)² 随磁铁位置变化建模；峰值电动势取 N·|dΦ/dx|max·v，方向按楞次定律判断（从磁铁侧看线圈）。用于理解“磁通量变化产生感应电动势”的定性规律与读写练习，不替代真实实验测量。</p>
+    </div>
     <div id="phy-pendulum" style="display:none">
       <div class="workflow" id="pendFlow" aria-label="单摆测量重力加速度实验流程">
         <span class="flow-step on"><b>1</b>组装单摆·测摆长 L</span>
@@ -831,6 +920,7 @@
 <script src="lab-exact.js"></script>
 <script src="demo-interact.js"></script>
 <script src="phy-lens.js"></script>
+<script src="phy-em.js"></script>
 <script src="phy-basics.js"></script>
 <script src="lab-boot.js"></script>
 <script src="phy-projectile.js"></script>

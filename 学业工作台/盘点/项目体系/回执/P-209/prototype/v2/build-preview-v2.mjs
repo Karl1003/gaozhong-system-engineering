@@ -1,7 +1,7 @@
-// P-209 第二十四棒 · 应试作战台 v4.6（融合 P-206 考法 825 条）离线单文件原型生成器
+// P-209 第二十五棒 · 应试作战台 v4.7（融合 P-206 考法 825 条）离线单文件原型生成器
 // 用法：node build-preview-v2.mjs
 // 只读：六科九面样板数据 v0.1、P-208 stage-pack.example.v0.json、P-201 todayPlan.example.json、content/knowledge/exam-structured/*
-// 只写：本目录 index.html + report.json + quality-review-v46.json
+// 只写：本目录 index.html + report.json + quality-review-v47.json
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -89,7 +89,7 @@ const qualityStats = (() => {
 
 const qualityReview = buildQualityReview(records, levelOf);
 const qualityReviewHtml = renderQualityReview(qualityReview, escapeHtml);
-const qualityReviewFile = '回执/P-209/prototype/v2/quality-review-v46.json';
+const qualityReviewFile = '回执/P-209/prototype/v2/quality-review-v47.json';
 
 function daysBetween(a, b) {
   return Math.round((Date.UTC(...b.split('-').map((n, i) => i === 1 ? Number(n) - 1 : Number(n))) - Date.UTC(...a.split('-').map((n, i) => i === 1 ? Number(n) - 1 : Number(n)))) / 86400000);
@@ -567,6 +567,14 @@ body.p2-modal-open{overflow:hidden}
 .p2-gapsubjlab{font-size:10.5px;color:#6f87ad}
 .p2-gapsubj button{appearance:none;border:1px solid #2c5a86;background:#0f2438;color:#c9e2ff;border-radius:999px;padding:3px 9px;font:inherit;font-size:10.5px;cursor:pointer}
 .p2-gapsubj button.is-on{background:#1d5a76;border-color:#5ad1e6;color:#fff}
+.p2-gapsubj button.p2-gapclear{margin-left:auto;border-color:#8a4b2a;background:#2b150e;color:#ffd0bd}
+.p2-gapsubj button.p2-gapclear.is-armed{border-color:#ff9b7a;background:#4a1e12;color:#fff}
+.p2-gapconfirm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 14px 8px;padding:5px 8px;border:1px solid #8a5a2a;border-radius:3px;background:#22150c;color:#ffd9b8;font-size:11px;line-height:1.6}
+.p2-gapconfirm[hidden]{display:none}
+.p2-gapconfirm button{appearance:none;border:1px solid #2c5a86;background:#0f2c45;color:#d8ecff;border-radius:2px;padding:3px 9px;font:inherit;font-size:10.5px;cursor:pointer}
+.p2-gapconfirm button[data-gap-clear-yes]{border-color:#a4482e;background:#4a1c10;color:#ffe3d8}
+.p2-gapmsg{margin:0 14px 8px;font-size:11px;color:#8fe0a4;line-height:1.6}
+.p2-gapmsg[hidden]{display:none}
 .p2-chainprog{padding:5px 14px 8px;font-size:11.5px;color:#9fc4ff;background:#0b1b30;border-bottom:1px solid #17304f}
 .p2-chainprog.is-done{color:#8fe0a4}
 .p2-chainprog.is-pending{color:#ffd58a}
@@ -600,7 +608,14 @@ body.p2-modal-open{overflow:hidden}
 .p2-todaylogmsg{font-size:10.5px;color:#8fb0d6}
 .p2-todaylogmsg.is-ok{color:#8fe0a4}
 .p2-week{flex:1 0 100%;display:flex;gap:5px;align-items:flex-end;padding:5px 0 2px;border-top:1px dashed #1a3050}
-.p2-weekcol{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.p2-weekcol{appearance:none;background:transparent;border:0;padding:2px 0 0;font:inherit;color:inherit;cursor:pointer;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:3px}
+.p2-weekcol:hover{background:rgba(90,209,230,.08)}
+.p2-weekcol.is-on{box-shadow:inset 0 0 0 1px #5ad1e6;background:rgba(90,209,230,.10)}
+.p2-weekday{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 8px;border:1px solid #2a4a70;border-radius:3px;background:#0c1e34;font-size:11px;color:#b8cdea;line-height:1.6}
+.p2-weekday[hidden]{display:none}
+.p2-weekday b{color:#ffd58a;font-size:11px}
+.p2-weekday span{color:#8fe0a4;font-size:10.5px}
+.p2-weekday em{font-style:normal;color:#a9c0e0;font-size:10.5px}
 .p2-weekcol b{font-size:10px;color:#8fe0a4;line-height:1}
 .p2-weekcol i{display:block;width:100%;max-width:28px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#5ad1e6,#2a6f8a)}
 .p2-weekcol.is-today i{background:linear-gradient(180deg,#ffd58a,#c47a2c)}
@@ -680,6 +695,7 @@ const js = `
   var talkPool=[];
   var missingRows=rows.filter(function(r){return r.getAttribute('data-has-missing')==='1';}).length;
   var drillOn=false, drillChain=false, gapFilter=null, chainQueue=[], chainTotal=0, chainMode='', chainSummary='', filledIds={}, todayNotice='', todayMode='top3', gapSubject=null;
+  var clearConfirm='', weekPick='';
   var emptyDefault='没有匹配的记录，换个关键词或取消筛选。';
   function stuckCount(subj){var n=0; rows.forEach(function(r){if(marks[r.id]==='stuck' && (!subj||r.getAttribute('data-msubject')===subj)) n++;}); return n;}
   function applyMethods(){
@@ -832,19 +848,29 @@ const js = `
     var body=list.length?list.slice(0,8).map(function(x){return '<span class="p2-todaylogchip">'+escHtml((x.subject?x.subject+' · ':'')+x.name)+'</span>';}).join('')+(list.length>8?'<em>等 '+list.length+' 条</em>':''):'<em>清掉一条会记在这里，明天从 0 开始。</em>';
     var tools='<span class="p2-todaylogtools"><button type="button" class="p2-todaylogcopy" id="p2-todaylog-copy">复制今日小结</button><span class="p2-todaylogmsg" id="p2-todaylog-msg" role="status"></span></span>';
     var wd=weekDays(), max=1; wd.forEach(function(d){if(d.count>max) max=d.count;});
+    var pickKey=weekPick; if(!wd.some(function(d){return d.key===pickKey;})){pickKey=''; weekPick='';}
     var bars=wd.map(function(d){
       var h=d.count?Math.max(4,Math.round(d.count/max*26)):2;
-      return '<div class="p2-weekcol'+(d.today?' is-today':'')+(d.count?'':' is-zero')+'" data-week-day="'+d.key+'" data-week-count="'+d.count+'"><b>'+d.count+'</b><i style="height:'+h+'px"></i><span>'+d.label+'</span></div>';
+      return '<button type="button" class="p2-weekcol'+(d.today?' is-today':'')+(d.count?'':' is-zero')+(d.key===pickKey?' is-on':'')+'" data-week-day="'+d.key+'" data-week-count="'+d.count+'" aria-pressed="'+(d.key===pickKey?'true':'false')+'" title="点这看当天明细"><b>'+d.count+'</b><i style="height:'+h+'px"></i><span>'+d.label+'</span></button>';
     }).join('');
+    var picked=null; wd.forEach(function(d){if(d.key===pickKey) picked=d;});
+    var dayHtml='<div class="p2-weekday" id="p2-weekday" hidden></div>';
+    if(picked){
+      var pn=picked.entries.slice(0,10).map(function(x){return (x.subject?x.subject+' · ':'')+x.name;}).join('；');
+      if(picked.entries.length>10) pn+=' 等 '+picked.entries.length+' 条';
+      dayHtml='<div class="p2-weekday" id="p2-weekday" data-week-picked="'+picked.key+'"><b>'+picked.key+' '+picked.wd+(picked.today?'（今天）':'')+'</b><span>已清 '+picked.count+' 条</span>'+(picked.count?'<em>'+escHtml(pn)+'</em>':'<em>这天没有清题记录。</em>')+'</div>';
+    }
     var histRows=wd.slice().reverse().map(function(d){
       var nm=d.entries.length?d.entries.map(function(x){return (x.subject?x.subject+' · ':'')+x.name;}).join('；'):'';
       return '<li'+(d.today?' class="is-today"':'')+'><b>'+d.key+' '+d.wd+'</b><span>'+d.count+' 条</span>'+(nm?'<em>'+escHtml(nm)+'</em>':'')+'</li>';
     }).join('');
-    el.innerHTML=head+body+tools+'<div class="p2-week" id="p2-week" data-week-max="'+max+'">'+bars+'</div><details class="p2-weekhist" id="p2-weekhist"><summary>近 7 天战报明细（点开看每天清的条目）</summary><ul>'+histRows+'</ul></details>';
+    el.innerHTML=head+body+tools+'<div class="p2-week" id="p2-week" data-week-max="'+max+'">'+bars+'</div>'+dayHtml+'<details class="p2-weekhist" id="p2-weekhist"><summary>近 7 天战报明细（点开看每天清的条目）</summary><ul>'+histRows+'</ul></details>';
   }
   var todayLogEl=document.getElementById('p2-todaylog');
   if(todayLogEl) todayLogEl.addEventListener('click',function(ev){
-    var b=ev.target.closest('#p2-todaylog-copy'); if(!b) return; copyTodaySummary();
+    var b=ev.target.closest('#p2-todaylog-copy'); if(b){copyTodaySummary(); return;}
+    var wb=ev.target.closest('[data-week-day]'); if(!wb) return;
+    var k=wb.getAttribute('data-week-day'); weekPick=(weekPick===k)?'':k; renderTodayLog();
   });
   function buildBackup(){
     var sessOut={};
@@ -852,7 +878,7 @@ const js = `
       var s=savedSessions[k];
       if(s&&s.ids&&pendingOf(s).length) sessOut[k]={ids:s.ids.slice(),total:s.total,mode:s.mode};
     });
-    return {app:'p209-exam-fusion',version:'4.6',exportedAt:new Date().toISOString(),todayMode:todayMode,marks:marks,gaps:gaps,sessions:{version:2,sessions:sessOut},clearedLog:clearedLog};
+    return {app:'p209-exam-fusion',version:'4.7',exportedAt:new Date().toISOString(),todayMode:todayMode,marks:marks,gaps:gaps,sessions:{version:2,sessions:sessOut},clearedLog:clearedLog};
   }
   function applyBackup(obj){
     if(!obj||typeof obj!=='object'||Array.isArray(obj)) throw new Error('备份顶层不是对象');
@@ -894,7 +920,7 @@ const js = `
       });
       pruneLog(); saveLog();
     }
-    saveMarks(); saveGaps(); updateProgress();
+    saveMarks(); saveGaps(); weekPick=''; clearConfirm=''; gapSubject=null; updateProgress();
     return res;
   }
   function setBackupMsg(t,cls){
@@ -1047,14 +1073,35 @@ const js = `
     ['语文','数学','英语','物理','化学','生物','未分科'].forEach(function(s){
       if(cnt[s]) html+='<button type="button" class="'+(gapSubject===s?'is-on':'')+'" data-gap-subject="'+s+'">'+s+' '+cnt[s]+'</button>';
     });
+    if(gapSubject) html+='<button type="button" class="p2-gapclear'+(clearConfirm===gapSubject?' is-armed':'')+'" data-gap-clear-subject="'+gapSubject+'">清空'+gapSubject+'卡点</button>';
     return html;
   }
+  function setGapMsg(t){var el=document.getElementById('p2-gapmsg'); if(!el) return; el.textContent=t||''; el.hidden=!t;}
+  function clearGapMsg(){setGapMsg('');}
+  function clearSubjectStuck(subj){
+    var ids=[];
+    rows.forEach(function(r){
+      if((r.getAttribute('data-msubject')||'未分科')===subj && marks[r.id]==='stuck'){delete marks[r.id]; delete gaps[r.id]; ids.push(r.id);}
+    });
+    if(!ids.length){clearConfirm=''; updateGapsUI(); return 0;}
+    if(drillChain){chainSummary=''; stopChain();}
+    gapFilter=null; gapSubject=null; clearConfirm=''; if(stuckCount()===0) drillOn=false;
+    saveMarks(); saveGaps(); updateProgress();
+    setGapMsg('已清空「'+subj+'」'+ids.length+' 条卡点；其他记录与今日战报不变。');
+    return ids.length;
+  }
   function updateGapsUI(){
+    clearGapMsg();
     var allStuck=rows.filter(function(r){return marks[r.id]==='stuck';});
     allStuck.sort(function(a,b){var ga=gaps[a.id],gb=gaps[b.id]; return ((gb&&gb.at)||0)-((ga&&ga.at)||0);});
-    if(gapSubject&&!allStuck.some(function(r){return (r.getAttribute('data-msubject')||'未分科')===gapSubject;})) gapSubject=null;
+    if(gapSubject&&!allStuck.some(function(r){return (r.getAttribute('data-msubject')||'未分科')===gapSubject;})){gapSubject=null; clearConfirm='';}
     var stuck=gapSubject?allStuck.filter(function(r){return (r.getAttribute('data-msubject')||'未分科')===gapSubject;}):allStuck;
     var subjEl=document.getElementById('p2-gapsubj'); if(subjEl) subjEl.innerHTML=gapSubjectChips(allStuck);
+    var cfEl=document.getElementById('p2-gapconfirm');
+    if(cfEl){
+      var cfh=(gapSubject&&clearConfirm===gapSubject&&stuck.length)?('<span>确认清空「'+gapSubject+'」'+stuck.length+' 条卡点？只清该科「还卡住」标记，已讲出与今日战报保留。</span><button type="button" data-gap-clear-yes="1">确认清空</button><button type="button" data-gap-clear-no="1">取消</button>'):'';
+      cfEl.innerHTML=cfh; cfEl.hidden=!cfh;
+    }
     var cnt={};
     stuck.forEach(function(r){
       var g=gaps[r.id];
@@ -1124,9 +1171,16 @@ const js = `
   });
   var gapSubjEl=document.getElementById('p2-gapsubj');
   if(gapSubjEl) gapSubjEl.addEventListener('click',function(ev){
+    var cb=ev.target.closest('[data-gap-clear-subject]');
+    if(cb){var cs=cb.getAttribute('data-gap-clear-subject'); clearConfirm=clearConfirm===cs?'':cs; updateGapsUI(); return;}
     var b=ev.target.closest('[data-gap-subject]'); if(!b) return;
-    var s=b.getAttribute('data-gap-subject'); gapSubject=(!s||gapSubject===s)?null:s;
+    var s=b.getAttribute('data-gap-subject'); gapSubject=(!s||gapSubject===s)?null:s; clearConfirm='';
     updateGapsUI();
+  });
+  var gapConfirmEl=document.getElementById('p2-gapconfirm');
+  if(gapConfirmEl) gapConfirmEl.addEventListener('click',function(ev){
+    if(ev.target.closest('[data-gap-clear-yes]')){var cs=gapSubject; if(cs) clearSubjectStuck(cs); return;}
+    if(ev.target.closest('[data-gap-clear-no]')){clearConfirm=''; updateGapsUI();}
   });
   var drillStartEl=document.getElementById('p2-drill-start');
   if(drillStartEl) drillStartEl.addEventListener('click',function(){
@@ -1315,7 +1369,7 @@ const js = `
   });
   document.getElementById('p2-progress-reset').addEventListener('click',function(){
     if(!window.confirm('清空 825 条自测记录、卡点记录与今日已清流水？')) return;
-    marks={}; gaps={}; clearedLog={version:1,days:{}}; drillOn=false; gapFilter=null; gapSubject=null; chainSummary=''; filledIds={}; todayNotice=''; stopChain(true); saveTodayMode(); saveMarks(); saveGaps(); saveLog(); updateProgress();
+    marks={}; gaps={}; clearedLog={version:1,days:{}}; drillOn=false; gapFilter=null; gapSubject=null; clearConfirm=''; weekPick=''; chainSummary=''; filledIds={}; todayNotice=''; stopChain(true); saveTodayMode(); saveMarks(); saveGaps(); saveLog(); updateProgress();
   });
   var backupExportEl=document.getElementById('p2-backup-export');
   if(backupExportEl) backupExportEl.addEventListener('click',function(){
@@ -1514,10 +1568,16 @@ const js = `
           if(!ok) throw new Error('at today-finish');
           dbg='backup-roundtrip';
           var bk=buildBackup(), sm=buildTodaySummary();
-          ok=ok && bk.app==='p209-exam-fusion' && bk.version==='4.6' && bk.marks[bestRow.id]==='ok' && bk.marks[extraRow.id]==='ok' && bk.marks[midRow.id]==='ok' && bk.marks[knowRow.id]==='ok' && bk.clearedLog.days[todayKey()] && bk.clearedLog.days[todayKey()].length===4 && bk.sessions && bk.sessions.sessions && Object.keys(bk.sessions.sessions).length===0;
+          ok=ok && bk.app==='p209-exam-fusion' && bk.version==='4.7' && bk.marks[bestRow.id]==='ok' && bk.marks[extraRow.id]==='ok' && bk.marks[midRow.id]==='ok' && bk.marks[knowRow.id]==='ok' && bk.clearedLog.days[todayKey()] && bk.clearedLog.days[todayKey()].length===4 && bk.sessions && bk.sessions.sessions && Object.keys(bk.sessions.sessions).length===0;
           if(!ok) throw new Error('at backup-snapshot');
           ok=ok && sm.indexOf('今日已清 4 条')!==-1 && sm.indexOf('交集运算')!==-1 && sm.indexOf('近 7 天共清 4 条')!==-1 && sm.indexOf('当前还卡住 0 条')!==-1 && sm.indexOf('卡点已清空')!==-1 && document.querySelectorAll('#p2-week .p2-weekcol').length===7 && document.querySelectorAll('#p2-week .p2-weekcol.is-today').length===1 && dfsText('p2-weekhist').indexOf(todayKey())!==-1 && !!document.getElementById('p2-todaylog-copy') && document.getElementById('p2-todaylog-text').hidden;
           if(!ok) throw new Error('at week-summary');
+          dbg='week-pick'; document.querySelector('#p2-week [data-week-day="'+todayKey()+'"]').click();
+          ok=ok && weekPick===todayKey() && !document.getElementById('p2-weekday').hidden && dfsText('p2-weekday').indexOf('已清 4 条')!==-1 && dfsText('p2-weekday').indexOf('交集运算')!==-1 && dfsText('p2-weekday').indexOf('（今天）')!==-1 && document.querySelectorAll('#p2-week .p2-weekcol.is-on').length===1 && document.querySelector('#p2-week .p2-weekcol.is-on').getAttribute('aria-pressed')==='true';
+          if(!ok) throw new Error('at week-pick');
+          document.querySelector('#p2-week [data-week-day="'+todayKey()+'"]').click();
+          ok=ok && weekPick==='' && document.getElementById('p2-weekday').hidden && document.querySelectorAll('#p2-week .p2-weekcol.is-on').length===0;
+          if(!ok) throw new Error('at week-pick-off');
           marks={}; gaps={}; clearedLog={version:1,days:{}}; savedSessions={}; saveMarks(); saveGaps(); saveLog(); saveChainSessions(); updateProgress();
           ok=ok && marks[bestRow.id]!=='ok' && todayCleared().length===0 && dfsText('p2-todaylog').indexOf('今日已清 0 条')!==-1 && document.querySelectorAll('#p2-week .p2-weekcol').length===7 && document.querySelector('#p2-week .p2-weekcol.is-today b').textContent==='0';
           if(!ok) throw new Error('at backup-wipe');
@@ -1525,11 +1585,34 @@ const js = `
           bta.value=JSON.stringify(bk); document.getElementById('p2-backup-import').click();
           ok=ok && marks[bestRow.id]==='ok' && marks[extraRow.id]==='ok' && marks[midRow.id]==='ok' && marks[knowRow.id]==='ok' && todayCleared().length===4 && dfsText('p2-backup-msg').indexOf('已导入合并')!==-1 && dfsText('p2-backup-msg').indexOf('今日流水 4 条')!==-1 && dfsText('p2-todaylog').indexOf('今日已清 4 条')!==-1 && dfsText('p2-todaylog').indexOf('近 7 天 4 条')!==-1 && dfsText('p2-progress').indexOf('已讲出 4')!==-1;
           if(!ok) throw new Error('at backup-import '+dfsText('p2-backup-msg'));
+          dbg='clear-subject-prep';
+          [bestRow, extraRow, midRow].forEach(function(rr){showTalk(rr); setTalkTab('quiz'); document.getElementById('p2-talk-reveal').click(); document.getElementById('p2-mark-stuck').click(); closeTalk();});
+          ok=ok && marks[bestRow.id]==='stuck' && marks[extraRow.id]==='stuck' && marks[midRow.id]==='stuck' && marks[knowRow.id]==='ok' && stuckCount('数学')===2 && stuckCount('物理')===1 && todayCleared().length===1;
+          if(!ok) throw new Error('at clear-subject-prep '+marks[bestRow.id]+marks[extraRow.id]+marks[midRow.id]+marks[knowRow.id]+' '+todayCleared().length);
+          dbg='clear-subject-arm'; document.querySelector('#p2-gapsubj [data-gap-subject="数学"]').click();
+          ok=ok && gapSubject==='数学' && document.querySelectorAll('#p2-gaplist [data-gap-open]').length===2 && document.getElementById('p2-gapconfirm').hidden && !!document.querySelector('#p2-gapsubj [data-gap-clear-subject="数学"]');
+          if(!ok) throw new Error('at clear-subject-filter');
+          document.querySelector('#p2-gapsubj [data-gap-clear-subject="数学"]').click();
+          ok=ok && clearConfirm==='数学' && gapSubject==='数学' && !document.getElementById('p2-gapconfirm').hidden && dfsText('p2-gapconfirm').indexOf('确认清空「数学」2 条卡点')!==-1 && dfsText('p2-gapconfirm').indexOf('已讲出与今日战报保留')!==-1 && document.querySelector('#p2-gapsubj [data-gap-clear-subject="数学"]').classList.contains('is-armed');
+          if(!ok) throw new Error('at clear-subject-arm');
+          document.querySelector('#p2-gapconfirm [data-gap-clear-no]').click();
+          ok=ok && clearConfirm==='' && document.getElementById('p2-gapconfirm').hidden && gapSubject==='数学' && stuckCount('数学')===2;
+          if(!ok) throw new Error('at clear-subject-cancel');
+          document.querySelector('#p2-gapsubj [data-gap-clear-subject="数学"]').click();
+          document.querySelector('#p2-gapconfirm [data-gap-clear-yes]').click();
+          ok=ok && gapSubject===null && clearConfirm==='' && marks[bestRow.id]===undefined && marks[extraRow.id]===undefined && marks[midRow.id]==='stuck' && gaps[bestRow.id]===undefined && gaps[extraRow.id]===undefined && stuckCount()===1 && stuckCount('数学')===0 && dfsText('p2-gapstat').indexOf('还卡住 1 条')!==-1 && dfsText('p2-gapmsg').indexOf('已清空「数学」2 条卡点')!==-1 && !document.getElementById('p2-gapmsg').hidden && dfsText('p2-progress').indexOf('已讲出 1 · 还卡住 1')!==-1 && todayCleared().length===1 && !document.querySelector('#p2-gapsubj [data-gap-clear-subject]') && document.getElementById('p2-gapconfirm').hidden;
+          if(!ok) throw new Error('at clear-subject-done '+dfsText('p2-gapstat')+' | '+dfsText('p2-progress')+' | '+todayCleared().length);
+          document.querySelector('#p2-gapsubj [data-gap-subject="物理"]').click();
+          ok=ok && dfsText('p2-gapstat').indexOf('还卡住 1 条（物理）')!==-1 && !!document.querySelector('#p2-gapsubj [data-gap-clear-subject="物理"]') && document.getElementById('p2-gapmsg').hidden;
+          if(!ok) throw new Error('at clear-subject-msg-clear');
+          document.querySelector('#p2-gapsubj [data-gap-subject=""]').click();
+          ok=ok && gapSubject===null && dfsText('p2-gapstat').indexOf('还卡住 1 条')!==-1;
+          if(!ok) throw new Error('at clear-subject-back');
         } else {ok=false; dbg='no-today';}
       }
     }catch(e){ok=false; dbg='err:'+e.message;}
     document.documentElement.setAttribute('data-selftest-step',dbg);
-    drillOn=false; drillChain=false; gapFilter=null; gapSubject=null; chainQueue=[]; chainTotal=0; chainMode=''; chainSummary=''; filledIds={}; todayNotice=''; savedSessions={};
+    drillOn=false; drillChain=false; gapFilter=null; gapSubject=null; clearConfirm=''; weekPick=''; chainQueue=[]; chainTotal=0; chainMode=''; chainSummary=''; filledIds={}; todayNotice=''; savedSessions={};
     if(modal){modal.hidden=true; document.body.classList.remove('p2-modal-open');}
     try{
       if(old==='{}'){localStorage.removeItem(STORE_KEY);marks={};} else {localStorage.setItem(STORE_KEY,old);marks=JSON.parse(old);}
@@ -1573,8 +1656,8 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>P-209 应试板块 · 六科作战台（考法 825 直击本质 v4.6）</title>
-<meta name="p209-version" content="p209-exam-fusion/v4.6">
+<title>P-209 应试板块 · 六科作战台（考法 825 直击本质 v4.7）</title>
+<meta name="p209-version" content="p209-exam-fusion/v4.7">
 <style>${e04Css}</style>
 <style>${cssPage}</style>
 </head>
@@ -1582,9 +1665,9 @@ const html = `<!doctype html>
 <div class="p2-top"><div class="p2-wrap">
   <header class="p2-head">
     <div>
-      <p class="p2-eyebrow">P-209 应试板块 · 第二十四棒「周战报·按科卡点」v4.6 · 离线单文件</p>
+      <p class="p2-eyebrow">P-209 应试板块 · 第二十五棒「单科清卡·点柱看日」v4.7 · 离线单文件</p>
       <h1 class="p2-title">应试 · 六科作战台 <span style="font-size:15px;font-weight:500;color:#5ad1e6;vertical-align:middle">考法 825 · 条条讲透 · 开口能讲</span></h1>
-      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「直击本质 v4.6」：原卡本义 825 条（逐字取 original.value 完整边界原句，含分号并列的多重边界整句）→ 名师本质句 825 条（全库 825/825 全覆盖；七科整科覆盖：语文 46/46、数学 76/76、英语 68/68、物理 363/363（必掌握 255/255）、化学 15/15、生物 251/251（必掌握 169/169）、未分科 6/6；编者据原卡提炼）→ 质量体检 825/825（去重 825、引号括号全配平、占位 0、33–129 字、中位 62 字、均值 64.9 字）→ 质量审校 204 条逐条通过（超 100 字长句 19 + 措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20 + 第三批扩面 20 + 第四批扩面 20 + 第五批扩面 20 + 第六批扩面 20 + 第七批扩面 20 + 第八批扩面 20 + 第九批扩面 20：数学三角函数/对数 10 + 物理力与圆周运动 10；0 缺陷）→ 按层级学：必掌握 572 / 掌握 149 / 了解 104 可一键筛选，每张卡写明「层级怎么用」→ 知识坐标 825（在哪儿 / 承上 / 启下 / 边界 / 层级）→ 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问 → 口述稿 825 条六段（收束段按层级讲清「这一条要学到什么程度」）/ 我先讲自测（按层级给 3 条达标线 + 3 条勾选 rubric，三条全勾才能点「我讲清楚了」；分层进度按 572/149/104 计数；「还卡住」把卡点细到具体 rubric 条目，写入本机「我的自测卡点」错因训练台：可按科看卡点（全部 / 语文 / 数学 / 英语 / 物理 / 化学 / 生物），按 Top 卡点筛选、只练卡点（按当前科限定）、卡点连讲（按当前科限定）、今日先清 3 条支持「全局 Top3 / 按科各 1 条」两种模式，清掉一条后自动从剩余卡点补位并在清单标「新补位」＋显示补位提示，新补位条目自动并入正在进行的连讲队列；今日清单与按科清单各自独立保存连讲队列，刷新后按当前模式分别续接，互不覆盖，重讲时显示上次卡在哪几条）；今日战报按本地日期记「今日已清 N 条 · 近 7 天 M 条」，展示近 7 天逐日柱状条与可折叠明细（保留 30 天流水），一键「复制今日小结」生成可粘贴的纯文本战报（标卡点即撤回该条）；学习档案可一键导出 JSON 备份（自测记录/卡点/连讲会话/今日流水）并可粘贴或选文件「导入合并」恢复；23 条字段编校 + 2 条引号修 + 4 条截断名修；不编题、不补写、不冒充应用已合入</p>
+      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「直击本质 v4.7」：原卡本义 825 条（逐字取 original.value 完整边界原句，含分号并列的多重边界整句）→ 名师本质句 825 条（全库 825/825 全覆盖；七科整科覆盖：语文 46/46、数学 76/76、英语 68/68、物理 363/363（必掌握 255/255）、化学 15/15、生物 251/251（必掌握 169/169）、未分科 6/6；编者据原卡提炼）→ 质量体检 825/825（去重 825、引号括号全配平、占位 0、33–129 字、中位 62 字、均值 64.9 字）→ 质量审校 224 条逐条通过（超 100 字长句 19 + 措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20 + 第三批扩面 20 + 第四批扩面 20 + 第五批扩面 20 + 第六批扩面 20 + 第七批扩面 20 + 第八批扩面 20 + 第九批扩面 20：数学三角函数/对数 10 + 物理力与圆周运动 10 + 第十批扩面 20：语文古诗文/语用/写作 10 + 英语听力/七选五/完形/写作 10；0 缺陷）→ 按层级学：必掌握 572 / 掌握 149 / 了解 104 可一键筛选，每张卡写明「层级怎么用」→ 知识坐标 825（在哪儿 / 承上 / 启下 / 边界 / 层级）→ 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问 → 口述稿 825 条六段（收束段按层级讲清「这一条要学到什么程度」）/ 我先讲自测（按层级给 3 条达标线 + 3 条勾选 rubric，三条全勾才能点「我讲清楚了」；分层进度按 572/149/104 计数；「还卡住」把卡点细到具体 rubric 条目，写入本机「我的自测卡点」错因训练台：可按科看卡点（全部 / 语文 / 数学 / 英语 / 物理 / 化学 / 生物），按 Top 卡点筛选、只练卡点（按当前科限定）、卡点连讲（按当前科限定）、选科后两步确认「清空该科卡点」（只清该科还卡住标记，已讲出与今日战报保留）、今日先清 3 条支持「全局 Top3 / 按科各 1 条」两种模式，清掉一条后自动从剩余卡点补位并在清单标「新补位」＋显示补位提示，新补位条目自动并入正在进行的连讲队列；今日清单与按科清单各自独立保存连讲队列，刷新后按当前模式分别续接，互不覆盖，重讲时显示上次卡在哪几条）；今日战报按本地日期记「今日已清 N 条 · 近 7 天 M 条」，展示近 7 天逐日柱状条（点任意一天柱，柱下展开当天已清明细）与可折叠明细（保留 30 天流水），一键「复制今日小结」生成可粘贴的纯文本战报（标卡点即撤回该条）；学习档案可一键导出 JSON 备份（自测记录/卡点/连讲会话/今日流水）并可粘贴或选文件「导入合并」恢复；23 条字段编校 + 2 条引号修 + 4 条截断名修；不编题、不补写、不冒充应用已合入</p>
     </div>
     <div class="p2-src">阶段包 <code>回执/P-208/stage-pack.example.v0.json</code><br>今日计划 <code>回执/P-201/todayPlan.example.json</code><br>考法方法 <code>content/knowledge/exam-structured/</code></div>
   </header>
@@ -1624,7 +1707,7 @@ const html = `<!doctype html>
     ${ninePanels}
   </section>
   <section class="p2-section" id="p2-sec-methods">
-    <div class="p2-sec-head"><div><h2>考法方法库 · 825 条 · 老师开讲</h2><p>三条路任选：① 在下方「老师即刻开讲」输入任意知识点；② 展开任一行看讲透卡＋口述稿；③ 点「开讲」后切「我先讲」抽认自测。每行下方仍保留 P-206 E04 六字段原卡依据。</p></div><span class="p2-tag">825/825 全库覆盖 · 质量体检 825/825 · 审校 204 条 0 缺陷 · 按层级：必掌握 572 / 掌握 149 / 了解 104 · 近 7 天柱状战报/复制小结/备份可存</span></div>
+    <div class="p2-sec-head"><div><h2>考法方法库 · 825 条 · 老师开讲</h2><p>三条路任选：① 在下方「老师即刻开讲」输入任意知识点；② 展开任一行看讲透卡＋口述稿；③ 点「开讲」后切「我先讲」抽认自测。每行下方仍保留 P-206 E04 六字段原卡依据。</p></div><span class="p2-tag">825/825 全库覆盖 · 质量体检 825/825 · 审校 224 条 0 缺陷 · 按层级：必掌握 572 / 掌握 149 / 了解 104 · 点柱看当天/单科清卡/复制小结/备份可存</span></div>
     ${coverageHtml}
     ${qualityReviewHtml}
     <div class="p2-talkbar" id="p2-talkbar">
@@ -1636,6 +1719,8 @@ const html = `<!doctype html>
       <summary><b>我的自测卡点</b><span id="p2-gapstat" class="p2-gapstat">暂无卡点记录</span></summary>
       <div class="p2-drillbar"><button type="button" class="p2-drillbtn" id="p2-drill-start" aria-pressed="false">只练卡点 0 条</button><button type="button" class="p2-drillbtn" id="p2-drill-chain">卡点连讲</button><button type="button" class="p2-drillbtn p2-drillbtn--resume" id="p2-chain-resume" hidden>继续连讲</button><span class="p2-drillinfo" id="p2-drillinfo">卡点训练：先标记「还卡住」</span><span class="p2-gaptop" id="p2-gaptop"></span></div>
       <div class="p2-gapsubj" id="p2-gapsubj"></div>
+      <div class="p2-gapconfirm" id="p2-gapconfirm" hidden></div>
+      <div class="p2-gapmsg" id="p2-gapmsg" role="status" hidden></div>
       <div class="p2-chainprog" id="p2-chainprog">连讲进度：暂无卡点</div>
       <div class="p2-todaylog" id="p2-todaylog" data-today-cleared="0" data-week-cleared="0"><b>今日战报</b><span>今日已清 0 条 · 近 7 天 0 条</span><em>清掉一条会记在这里，明天从 0 开始。</em></div>
       <textarea class="p2-backuptext p2-todaylogtext" id="p2-todaylog-text" hidden aria-label="今日小结文本" placeholder="复制受限时，今日小结会出现在这里，可手动复制。"></textarea>
@@ -1659,7 +1744,7 @@ const html = `<!doctype html>
   </section>
   <footer class="p2-foot">
     <div>数据来源：<code>回执/P-209/六科九面样板数据-v0.1.json</code>（六科 54 面，有据 ${six.summary.filledFaces} / 缺口 ${six.summary.gapFaces}）· <code>回执/P-208/stage-pack.example.v0.json</code> · <code>回执/P-201/todayPlan.example.json</code> · <code>content/knowledge/exam-structured/</code>（825 条，P-206 正式首棒）。</div>
-    <div>边界：本页是 P-209 第二十四棒「周战报·按科卡点」v4.6 离线样板（原卡本义 825 条逐字取原卡 original.value 完整边界原句（540 条含分号的多重边界已整句还原，原 v3.3 截到分号前）；名师本质句 825 条为编者据原卡定位提炼，不冒充原文，全库 825/825 全覆盖（其中必掌握层 572/572 全覆盖），质量体检 825/825 全检：去重 825、引号括号全配平、无占位、长度 ${qualityStats.minLen}–${qualityStats.maxLen} 字（中位 ${qualityStats.medianLen} 字）；人工事实审校 204 条（超 100 字长句 19 + v3.6 新增措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20 + 第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10 + 第四批扩面 20：物理电磁学公式/概念 10 + 数学公式/定理/定义 10 + 第五批扩面 20：生物概念/结构 10 + 语文阅读方法 10 + 第六批扩面 20：物理力学概念/规律 10 + 英语阅读方法/语篇 10 + 第七批扩面 20：数学集合/函数/区间 10 + 生物分子/细胞 10 + 第八批扩面 20：数学函数/不等式 10 + 语文阅读与写作 10 + 第九批扩面 20：数学三角函数/对数 10 + 物理力与圆周运动 10）逐条通过、0 缺陷，其余 621 条为结构全检、未逐条专家复审；按层级学：必掌握 572 / 掌握 149 / 了解 104，可一键筛选，原卡层级为 必掌握/掌握/了解 三档；口述稿 825 条收束段按层级补「学到什么程度」，自测弹层按层级生成 3 条达标线 + 3 条 rubric，三条全勾才可标记已讲出，并带分层进度；标记「还卡住」会记录未勾的 rubric 条目，显示在「我的自测卡点」错因训练台，支持按科看卡点（全部 / 语文 / 数学 / 英语 / 物理 / 化学 / 生物，只练卡点与卡点连讲按当前科限定）、按 Top 卡点筛选、只练卡点、卡点连讲、今日先清 3 条（全局 Top3 / 按科各 1 条两种模式，必掌握优先 → 缺口多优先 → 最近卡住优先），清掉一条后自动从剩余卡点补位并标「新补位」＋提示补位条目，新补位条目自动并入正在进行的连讲队列，今日清单与按科清单各自独立保存连讲队列、刷新后按当前模式分别续接互不覆盖，重讲时显示上次卡在哪几条；今日战报按本地日期记「今日已清 N 条 · 近 7 天 M 条」并列出今日已清条目，展示近 7 天逐日柱状条与可折叠明细（保留 30 天流水），一键「复制今日小结」生成可粘贴的纯文本战报，标「还卡住」会撤回该条；备份与恢复把自测记录、卡点、双会话队列、今日流水合成一份 JSON，可下载或复制文本框，并粘贴或选文件「导入合并」，只在本机读写、不上传；知识坐标 825 条逐字取原卡 original.value；21 条误切/丢项 + 2 条引号不配 + 4 条截断名在展示层编校修并逐项核源（共 29 条记录，其中 4 条截断名另计），P-206/P-402 源文件未改待回填），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录与卡点只存本机浏览器，不上传。</div>
+    <div>边界：本页是 P-209 第二十五棒「单科清卡·点柱看日」v4.7 离线样板（原卡本义 825 条逐字取原卡 original.value 完整边界原句（540 条含分号的多重边界已整句还原，原 v3.3 截到分号前）；名师本质句 825 条为编者据原卡定位提炼，不冒充原文，全库 825/825 全覆盖（其中必掌握层 572/572 全覆盖），质量体检 825/825 全检：去重 825、引号括号全配平、无占位、长度 ${qualityStats.minLen}–${qualityStats.maxLen} 字（中位 ${qualityStats.medianLen} 字）；人工事实审校 224 条（超 100 字长句 19 + v3.6 新增措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20 + 第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10 + 第四批扩面 20：物理电磁学公式/概念 10 + 数学公式/定理/定义 10 + 第五批扩面 20：生物概念/结构 10 + 语文阅读方法 10 + 第六批扩面 20：物理力学概念/规律 10 + 英语阅读方法/语篇 10 + 第七批扩面 20：数学集合/函数/区间 10 + 生物分子/细胞 10 + 第八批扩面 20：数学函数/不等式 10 + 语文阅读与写作 10 + 第九批扩面 20：数学三角函数/对数 10 + 物理力与圆周运动 10 + 第十批扩面 20：语文古诗文/语用/写作 10 + 英语听力/七选五/完形/写作 10）逐条通过、0 缺陷，其余 601 条为结构全检、未逐条专家复审；按层级学：必掌握 572 / 掌握 149 / 了解 104，可一键筛选，原卡层级为 必掌握/掌握/了解 三档；口述稿 825 条收束段按层级补「学到什么程度」，自测弹层按层级生成 3 条达标线 + 3 条 rubric，三条全勾才可标记已讲出，并带分层进度；标记「还卡住」会记录未勾的 rubric 条目，显示在「我的自测卡点」错因训练台，支持按科看卡点（全部 / 语文 / 数学 / 英语 / 物理 / 化学 / 生物，只练卡点与卡点连讲按当前科限定，选科后两步确认清空该科卡点）、按 Top 卡点筛选、只练卡点、卡点连讲、今日先清 3 条（全局 Top3 / 按科各 1 条两种模式，必掌握优先 → 缺口多优先 → 最近卡住优先），清掉一条后自动从剩余卡点补位并标「新补位」＋提示补位条目，新补位条目自动并入正在进行的连讲队列，今日清单与按科清单各自独立保存连讲队列、刷新后按当前模式分别续接互不覆盖，重讲时显示上次卡在哪几条；今日战报按本地日期记「今日已清 N 条 · 近 7 天 M 条」并列出今日已清条目，展示近 7 天逐日柱状条（点任意一天柱，柱下展开当天已清明细）与可折叠明细（保留 30 天流水），一键「复制今日小结」生成可粘贴的纯文本战报，标「还卡住」会撤回该条；备份与恢复把自测记录、卡点、双会话队列、今日流水合成一份 JSON，可下载或复制文本框，并粘贴或选文件「导入合并」，只在本机读写、不上传；知识坐标 825 条逐字取原卡 original.value；21 条误切/丢项 + 2 条引号不配 + 4 条截断名在展示层编校修并逐项核源（共 29 条记录，其中 4 条截断名另计），P-206/P-402 源文件未改待回填），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录与卡点只存本机浏览器，不上传。</div>
   </footer>
 </main>
 <div class="p2-modal" id="p2-modal" hidden>
@@ -1703,11 +1788,11 @@ const html = `<!doctype html>
 
 const out = path.join(HERE, 'index.html');
 fs.writeFileSync(out, html, 'utf8');
-fs.writeFileSync(path.join(HERE, 'quality-review-v46.json'), JSON.stringify(qualityReview, null, 2) + '\n', 'utf8');
+fs.writeFileSync(path.join(HERE, 'quality-review-v47.json'), JSON.stringify(qualityReview, null, 2) + '\n', 'utf8');
 const sha = crypto.createHash('sha256').update(html).digest('hex');
 const report = {
   generatedAt: '2026-12-30',
-  schema: 'p209-exam-fusion/v4.6',
+  schema: 'p209-exam-fusion/v4.7',
   file: '回执/P-209/prototype/v2/index.html',
   bytes: Buffer.byteLength(html),
   sha256: sha,
@@ -1724,7 +1809,7 @@ const report = {
   }
 };
 fs.writeFileSync(path.join(HERE, 'report.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
-console.log(`P-209 v4.6 preview written: bytes=${report.bytes} sha256=${sha} daysLeft=${daysLeft} methods=${records.length} missingRows=${missingRows} essence=${JSON.stringify(essenceStats)} lecture=${JSON.stringify(lectureStats)} curation=${JSON.stringify(curationStats)} coverage=${JSON.stringify(coverageStats)} quality=${JSON.stringify(qualityStats)} review=${JSON.stringify(qualityReview.summary)}`);
+console.log(`P-209 v4.7 preview written: bytes=${report.bytes} sha256=${sha} daysLeft=${daysLeft} methods=${records.length} missingRows=${missingRows} essence=${JSON.stringify(essenceStats)} lecture=${JSON.stringify(lectureStats)} curation=${JSON.stringify(curationStats)} coverage=${JSON.stringify(coverageStats)} quality=${JSON.stringify(qualityStats)} review=${JSON.stringify(qualityReview.summary)}`);
 const checks = {
   subjects6: (html.match(/class="p2-subject"/g) || []).length === 6,
   methodRows825: (html.match(/<details class="p2-mrow"/g) || []).length === 825,
@@ -1742,7 +1827,7 @@ const checks = {
   quality825: qualityStats.total === 825 && qualityStats.withCore === 825 && qualityStats.unique === 825 && qualityStats.duplicates === 0 && qualityStats.empty === 0 && qualityStats.placeholders === 0 && qualityStats.badEnd === 0 && qualityStats.unbalanced === 0 && qualityStats.minLen === 33 && qualityStats.maxLen === 129 && qualityStats.medianLen === 62 && html.includes('id="p2-qualbar"') && html.includes('data-qual-unique="825"') && html.includes('data-qual-placeholder="0"') && html.includes('data-qual-unbalanced="0"'),
   levelFilter825: coverageStats.byLevel['必掌握']?.total === 572 && coverageStats.byLevel['掌握']?.total === 149 && coverageStats.byLevel['了解']?.total === 104 && (html.match(/data-level="必掌握"/g) || []).length === 572 && (html.match(/data-level="掌握"/g) || []).length === 149 && (html.match(/data-level="了解"/g) || []).length === 104 && (html.match(/class="p2-lvchip( is-on)?"/g) || []).length === 4 && (html.match(/data-level-hint="/g) || []).length === 825,
   levelClosing825: lectureStats.withLevelClosing === 825 && lectureStats.closingByLevel['必掌握'] === 572 && lectureStats.closingByLevel['掌握'] === 149 && lectureStats.closingByLevel['了解'] === 104 && (html.match(/这一条在必掌握层：/g) || []).length === 572 && (html.match(/这一条在掌握层：/g) || []).length === 149 && (html.match(/这一条在了解层：/g) || []).length === 104,
-  qualityReview204: qualityReview.summary.priorityChecked === 34 && qualityReview.summary.long === 19 && qualityReview.summary.wordingVariant === 15 && qualityReview.summary.spotChecked === 10 && qualityReview.summary.secondBatch === 20 && qualityReview.summary.thirdBatch === 20 && qualityReview.summary.fourthBatch === 20 && qualityReview.summary.fifthBatch === 20 && qualityReview.summary.sixthBatch === 20 && qualityReview.summary.seventhBatch === 20 && qualityReview.summary.eighthBatch === 20 && qualityReview.summary.ninthBatch === 20 && qualityReview.summary.factChecked === 204 && qualityReview.summary.structuralOnly === 621 && qualityReview.summary.defects === 0 && qualityReview.schema === 'p209-quality-review/v9' && qualityReview.records.length === 825 && qualityReview.records.filter((x) => x.factReview === 'priority-checked').length === 34 && qualityReview.records.filter((x) => x.factReview === 'spot-checked').length === 10 && qualityReview.records.filter((x) => x.factReview === 'second-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'third-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'fourth-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'fifth-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'sixth-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'seventh-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'eighth-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'ninth-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'structural-only').length === 621 && (html.match(/data-audit-item="1"/g) || []).length === 204 && (html.match(/data-audit-kind="long"/g) || []).length === 19 && (html.match(/data-audit-kind="variant"/g) || []).length === 15 && (html.match(/data-audit-kind="spot"/g) || []).length === 10 && (html.match(/data-audit-kind="batch2"/g) || []).length === 20 && (html.match(/data-audit-kind="batch3"/g) || []).length === 20 && (html.match(/data-audit-kind="batch4"/g) || []).length === 20 && (html.match(/data-audit-kind="batch5"/g) || []).length === 20 && (html.match(/data-audit-kind="batch6"/g) || []).length === 20 && (html.match(/data-audit-kind="batch7"/g) || []).length === 20 && (html.match(/data-audit-kind="batch8"/g) || []).length === 20 && (html.match(/data-audit-kind="batch9"/g) || []).length === 20 && html.includes('id="p2-audit"') && html.includes('data-audit-fact="204"') && html.includes('data-audit-batch2="20"') && html.includes('data-audit-batch3="20"') && html.includes('data-audit-batch4="20"') && html.includes('data-audit-batch5="20"') && html.includes('data-audit-batch6="20"') && html.includes('data-audit-batch7="20"') && html.includes('data-audit-batch8="20"') && html.includes('data-audit-batch9="20"') && html.includes('data-audit-defects="0"') && html.includes('data-audit-open="P206-EXAM-0613"') && html.includes('data-audit-open="P206-EXAM-0267"') && html.includes('data-audit-open="P206-EXAM-0035"') && html.includes('data-audit-open="P206-EXAM-0285"') && html.includes('data-audit-open="P206-EXAM-0724"') && html.includes('data-audit-open="P206-EXAM-0310"') && html.includes('data-audit-open="P206-EXAM-0368"') && html.includes('人工事实审校 <strong>204</strong> 条') && html.includes('发现缺陷 <strong>0</strong>'),
+  qualityReview224: qualityReview.summary.priorityChecked === 34 && qualityReview.summary.long === 19 && qualityReview.summary.wordingVariant === 15 && qualityReview.summary.spotChecked === 10 && qualityReview.summary.secondBatch === 20 && qualityReview.summary.thirdBatch === 20 && qualityReview.summary.fourthBatch === 20 && qualityReview.summary.fifthBatch === 20 && qualityReview.summary.sixthBatch === 20 && qualityReview.summary.seventhBatch === 20 && qualityReview.summary.eighthBatch === 20 && qualityReview.summary.ninthBatch === 20 && qualityReview.summary.tenthBatch === 20 && qualityReview.summary.factChecked === 224 && qualityReview.summary.structuralOnly === 601 && qualityReview.summary.defects === 0 && qualityReview.schema === 'p209-quality-review/v10' && qualityReview.records.length === 825 && qualityReview.records.filter((x) => x.factReview === 'priority-checked').length === 34 && qualityReview.records.filter((x) => x.factReview === 'spot-checked').length === 10 && qualityReview.records.filter((x) => x.factReview === 'second-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'third-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'fourth-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'fifth-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'sixth-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'seventh-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'eighth-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'ninth-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'tenth-batch-checked').length === 20 && qualityReview.records.filter((x) => x.factReview === 'structural-only').length === 601 && (html.match(/data-audit-item="1"/g) || []).length === 224 && (html.match(/data-audit-kind="long"/g) || []).length === 19 && (html.match(/data-audit-kind="variant"/g) || []).length === 15 && (html.match(/data-audit-kind="spot"/g) || []).length === 10 && (html.match(/data-audit-kind="batch2"/g) || []).length === 20 && (html.match(/data-audit-kind="batch3"/g) || []).length === 20 && (html.match(/data-audit-kind="batch4"/g) || []).length === 20 && (html.match(/data-audit-kind="batch5"/g) || []).length === 20 && (html.match(/data-audit-kind="batch6"/g) || []).length === 20 && (html.match(/data-audit-kind="batch7"/g) || []).length === 20 && (html.match(/data-audit-kind="batch8"/g) || []).length === 20 && (html.match(/data-audit-kind="batch9"/g) || []).length === 20 && (html.match(/data-audit-kind="batch10"/g) || []).length === 20 && html.includes('id="p2-audit"') && html.includes('data-audit-fact="224"') && html.includes('data-audit-batch2="20"') && html.includes('data-audit-batch3="20"') && html.includes('data-audit-batch4="20"') && html.includes('data-audit-batch5="20"') && html.includes('data-audit-batch6="20"') && html.includes('data-audit-batch7="20"') && html.includes('data-audit-batch8="20"') && html.includes('data-audit-batch9="20"') && html.includes('data-audit-batch10="20"') && html.includes('data-audit-defects="0"') && html.includes('data-audit-open="P206-EXAM-0368"') && html.includes('data-audit-open="P206-EXAM-0722"') && html.includes('data-audit-open="P206-EXAM-0803"') && html.includes('人工事实审校 <strong>224</strong> 条') && html.includes('发现缺陷 <strong>0</strong>'),
   quizRubric3: Object.values(LEVEL_QUIZ).every((x) => x.line && x.prompts.length === 3 && x.rubric.length === 3) && html.includes('id="p2-quiz-goal"') && html.includes('id="p2-quiz-prompts"') && html.includes('id="p2-rubric"') && html.includes('id="p2-rubric-score"') && html.includes('id="p2-rubric-items"') && html.includes('id="p2-rubric-title"') && html.includes('id="p2-rubric-last"') && html.includes('var LEVEL_QUIZ=') && html.includes('三条都勾上，「我讲清楚了」才可点') && html.includes("lv+'层 · 达标 '"),
   selfCheckUi: html.includes('id="p2-selfcheck"') && html.includes('id="p2-gapstat"') && html.includes('id="p2-gaplist"') && html.includes('p209-lecture-gaps-v1') && html.includes('data-gap-open') && html.includes('上次卡在：') && html.includes('updateGapsUI') && html.includes('我的自测卡点'),
   gapDrillUi: html.includes('id="p2-drill-start"') && html.includes('id="p2-drill-chain"') && html.includes('id="p2-drillinfo"') && html.includes('id="p2-gaptop"') && html.includes('data-gap-filter') && html.includes('var drillOn=false') && html.includes('function syncDrillUI') && html.includes('drillChain=true') && html.includes('卡点训练中'),
@@ -1755,8 +1840,9 @@ const checks = {
   gapFaces2: (html.match(/class="p2-face is-gap"/g) || []).length === 2,
   todayLogUi: html.includes('id="p2-todaylog"') && html.includes('今日战报') && html.includes('近 7 天 ') && html.includes("LOG_KEY='p209-lecture-cleared-v1'") && html.includes('function recordCleared') && html.includes('function unrecordCleared') && html.includes('function renderTodayLog') && html.includes('今日已清 0 条 · 近 7 天 0 条'),
   backupUi: html.includes('id="p2-backup-export"') && html.includes('id="p2-backup-import"') && html.includes('id="p2-backup-file"') && html.includes('id="p2-backup-text"') && html.includes('function buildBackup') && html.includes('function applyBackup') && html.includes('已导入合并'),
-  weekLogUi: html.includes('id="p2-week"') && html.includes('id="p2-weekhist"') && html.includes('id="p2-todaylog-copy"') && html.includes('id="p2-todaylog-text"') && html.includes('function weekDays()') && html.includes('function buildTodaySummary()') && html.includes('function copyTodaySummary()') && html.includes('近 7 天战报明细') && html.includes('复制今日小结') && html.includes('p2-weekcol') && html.includes('下一步先清：'),
+  weekLogUi: html.includes('id="p2-week"') && html.includes('id="p2-weekhist"') && html.includes('id="p2-weekday"') && html.includes('id="p2-todaylog-copy"') && html.includes('id="p2-todaylog-text"') && html.includes('function weekDays()') && html.includes('function buildTodaySummary()') && html.includes('function copyTodaySummary()') && html.includes('近 7 天战报明细') && html.includes('复制今日小结') && html.includes('p2-weekcol') && html.includes('下一步先清：') && html.includes('data-week-picked') && html.includes('var clearConfirm=\'\', weekPick=\'\'') && html.includes('weekPick=(weekPick===k)?\'\':k'),
   gapSubjectUi: html.includes('id="p2-gapsubj"') && html.includes('data-gap-subject') && html.includes('function gapSubjectChips(allStuck)') && html.includes('var drillOn=false, drillChain=false, gapFilter=null') && html.includes('gapSubject=null') && html.includes('按科看卡点') && html.includes('卡点训练中：当前只看') && html.includes('mode===\'recent\'&&gapSubject'),
+  gapClearUi: html.includes('id="p2-gapconfirm"') && html.includes('id="p2-gapmsg"') && html.includes('function clearSubjectStuck(subj)') && html.includes('data-gap-clear-subject') && html.includes('data-gap-clear-yes') && html.includes('data-gap-clear-no') && html.includes('确认清空') && html.includes('已讲出与今日战报保留') && html.includes('已清空「'),
   noExternal: !/https?:\/\//.test(cssPage) && !/src="http/.test(html)
 };
 console.log('checks', JSON.stringify(checks));

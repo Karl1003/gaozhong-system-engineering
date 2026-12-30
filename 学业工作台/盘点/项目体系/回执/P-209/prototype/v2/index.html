@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>P-209 应试板块 · 六科作战台（考法 825 直击本质 v4.6）</title>
-<meta name="p209-version" content="p209-exam-fusion/v4.6">
+<title>P-209 应试板块 · 六科作战台（考法 825 直击本质 v4.7）</title>
+<meta name="p209-version" content="p209-exam-fusion/v4.7">
 <style>/* exam-method.css · P-206 E04 考法六字段分块渲染样式（独立样式，草案）
  * 令牌来源：应用/styles/bases.css（共享令牌 :where([data-base]) 第 16–27 行；ledger 昼 第 103–105 行：
  *   --bg:#f5f2e9 --panel:#fffdf7 --tx:#22303a --tx2:#5b6a72 --tx3:#657075 --line:#cfc9ba --acc:#2f5d62 --on:#ffffff）
@@ -654,6 +654,14 @@ body.p2-modal-open{overflow:hidden}
 .p2-gapsubjlab{font-size:10.5px;color:#6f87ad}
 .p2-gapsubj button{appearance:none;border:1px solid #2c5a86;background:#0f2438;color:#c9e2ff;border-radius:999px;padding:3px 9px;font:inherit;font-size:10.5px;cursor:pointer}
 .p2-gapsubj button.is-on{background:#1d5a76;border-color:#5ad1e6;color:#fff}
+.p2-gapsubj button.p2-gapclear{margin-left:auto;border-color:#8a4b2a;background:#2b150e;color:#ffd0bd}
+.p2-gapsubj button.p2-gapclear.is-armed{border-color:#ff9b7a;background:#4a1e12;color:#fff}
+.p2-gapconfirm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 14px 8px;padding:5px 8px;border:1px solid #8a5a2a;border-radius:3px;background:#22150c;color:#ffd9b8;font-size:11px;line-height:1.6}
+.p2-gapconfirm[hidden]{display:none}
+.p2-gapconfirm button{appearance:none;border:1px solid #2c5a86;background:#0f2c45;color:#d8ecff;border-radius:2px;padding:3px 9px;font:inherit;font-size:10.5px;cursor:pointer}
+.p2-gapconfirm button[data-gap-clear-yes]{border-color:#a4482e;background:#4a1c10;color:#ffe3d8}
+.p2-gapmsg{margin:0 14px 8px;font-size:11px;color:#8fe0a4;line-height:1.6}
+.p2-gapmsg[hidden]{display:none}
 .p2-chainprog{padding:5px 14px 8px;font-size:11.5px;color:#9fc4ff;background:#0b1b30;border-bottom:1px solid #17304f}
 .p2-chainprog.is-done{color:#8fe0a4}
 .p2-chainprog.is-pending{color:#ffd58a}
@@ -687,7 +695,14 @@ body.p2-modal-open{overflow:hidden}
 .p2-todaylogmsg{font-size:10.5px;color:#8fb0d6}
 .p2-todaylogmsg.is-ok{color:#8fe0a4}
 .p2-week{flex:1 0 100%;display:flex;gap:5px;align-items:flex-end;padding:5px 0 2px;border-top:1px dashed #1a3050}
-.p2-weekcol{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.p2-weekcol{appearance:none;background:transparent;border:0;padding:2px 0 0;font:inherit;color:inherit;cursor:pointer;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:3px}
+.p2-weekcol:hover{background:rgba(90,209,230,.08)}
+.p2-weekcol.is-on{box-shadow:inset 0 0 0 1px #5ad1e6;background:rgba(90,209,230,.10)}
+.p2-weekday{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 8px;border:1px solid #2a4a70;border-radius:3px;background:#0c1e34;font-size:11px;color:#b8cdea;line-height:1.6}
+.p2-weekday[hidden]{display:none}
+.p2-weekday b{color:#ffd58a;font-size:11px}
+.p2-weekday span{color:#8fe0a4;font-size:10.5px}
+.p2-weekday em{font-style:normal;color:#a9c0e0;font-size:10.5px}
 .p2-weekcol b{font-size:10px;color:#8fe0a4;line-height:1}
 .p2-weekcol i{display:block;width:100%;max-width:28px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#5ad1e6,#2a6f8a)}
 .p2-weekcol.is-today i{background:linear-gradient(180deg,#ffd58a,#c47a2c)}
@@ -724,9 +739,9 @@ body.p2-modal-open{overflow:hidden}
 <div class="p2-top"><div class="p2-wrap">
   <header class="p2-head">
     <div>
-      <p class="p2-eyebrow">P-209 应试板块 · 第二十四棒「周战报·按科卡点」v4.6 · 离线单文件</p>
+      <p class="p2-eyebrow">P-209 应试板块 · 第二十五棒「单科清卡·点柱看日」v4.7 · 离线单文件</p>
       <h1 class="p2-title">应试 · 六科作战台 <span style="font-size:15px;font-weight:500;color:#5ad1e6;vertical-align:middle">考法 825 · 条条讲透 · 开口能讲</span></h1>
-      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「直击本质 v4.6」：原卡本义 825 条（逐字取 original.value 完整边界原句，含分号并列的多重边界整句）→ 名师本质句 825 条（全库 825/825 全覆盖；七科整科覆盖：语文 46/46、数学 76/76、英语 68/68、物理 363/363（必掌握 255/255）、化学 15/15、生物 251/251（必掌握 169/169）、未分科 6/6；编者据原卡提炼）→ 质量体检 825/825（去重 825、引号括号全配平、占位 0、33–129 字、中位 62 字、均值 64.9 字）→ 质量审校 204 条逐条通过（超 100 字长句 19 + 措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20 + 第三批扩面 20 + 第四批扩面 20 + 第五批扩面 20 + 第六批扩面 20 + 第七批扩面 20 + 第八批扩面 20 + 第九批扩面 20：数学三角函数/对数 10 + 物理力与圆周运动 10；0 缺陷）→ 按层级学：必掌握 572 / 掌握 149 / 了解 104 可一键筛选，每张卡写明「层级怎么用」→ 知识坐标 825（在哪儿 / 承上 / 启下 / 边界 / 层级）→ 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问 → 口述稿 825 条六段（收束段按层级讲清「这一条要学到什么程度」）/ 我先讲自测（按层级给 3 条达标线 + 3 条勾选 rubric，三条全勾才能点「我讲清楚了」；分层进度按 572/149/104 计数；「还卡住」把卡点细到具体 rubric 条目，写入本机「我的自测卡点」错因训练台：可按科看卡点（全部 / 语文 / 数学 / 英语 / 物理 / 化学 / 生物），按 Top 卡点筛选、只练卡点（按当前科限定）、卡点连讲（按当前科限定）、今日先清 3 条支持「全局 Top3 / 按科各 1 条」两种模式，清掉一条后自动从剩余卡点补位并在清单标「新补位」＋显示补位提示，新补位条目自动并入正在进行的连讲队列；今日清单与按科清单各自独立保存连讲队列，刷新后按当前模式分别续接，互不覆盖，重讲时显示上次卡在哪几条）；今日战报按本地日期记「今日已清 N 条 · 近 7 天 M 条」，展示近 7 天逐日柱状条与可折叠明细（保留 30 天流水），一键「复制今日小结」生成可粘贴的纯文本战报（标卡点即撤回该条）；学习档案可一键导出 JSON 备份（自测记录/卡点/连讲会话/今日流水）并可粘贴或选文件「导入合并」恢复；23 条字段编校 + 2 条引号修 + 4 条截断名修；不编题、不补写、不冒充应用已合入</p>
+      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「直击本质 v4.7」：原卡本义 825 条（逐字取 original.value 完整边界原句，含分号并列的多重边界整句）→ 名师本质句 825 条（全库 825/825 全覆盖；七科整科覆盖：语文 46/46、数学 76/76、英语 68/68、物理 363/363（必掌握 255/255）、化学 15/15、生物 251/251（必掌握 169/169）、未分科 6/6；编者据原卡提炼）→ 质量体检 825/825（去重 825、引号括号全配平、占位 0、33–129 字、中位 62 字、均值 64.9 字）→ 质量审校 224 条逐条通过（超 100 字长句 19 + 措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20 + 第三批扩面 20 + 第四批扩面 20 + 第五批扩面 20 + 第六批扩面 20 + 第七批扩面 20 + 第八批扩面 20 + 第九批扩面 20：数学三角函数/对数 10 + 物理力与圆周运动 10 + 第十批扩面 20：语文古诗文/语用/写作 10 + 英语听力/七选五/完形/写作 10；0 缺陷）→ 按层级学：必掌握 572 / 掌握 149 / 了解 104 可一键筛选，每张卡写明「层级怎么用」→ 知识坐标 825（在哪儿 / 承上 / 启下 / 边界 / 层级）→ 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问 → 口述稿 825 条六段（收束段按层级讲清「这一条要学到什么程度」）/ 我先讲自测（按层级给 3 条达标线 + 3 条勾选 rubric，三条全勾才能点「我讲清楚了」；分层进度按 572/149/104 计数；「还卡住」把卡点细到具体 rubric 条目，写入本机「我的自测卡点」错因训练台：可按科看卡点（全部 / 语文 / 数学 / 英语 / 物理 / 化学 / 生物），按 Top 卡点筛选、只练卡点（按当前科限定）、卡点连讲（按当前科限定）、选科后两步确认「清空该科卡点」（只清该科还卡住标记，已讲出与今日战报保留）、今日先清 3 条支持「全局 Top3 / 按科各 1 条」两种模式，清掉一条后自动从剩余卡点补位并在清单标「新补位」＋显示补位提示，新补位条目自动并入正在进行的连讲队列；今日清单与按科清单各自独立保存连讲队列，刷新后按当前模式分别续接，互不覆盖，重讲时显示上次卡在哪几条）；今日战报按本地日期记「今日已清 N 条 · 近 7 天 M 条」，展示近 7 天逐日柱状条（点任意一天柱，柱下展开当天已清明细）与可折叠明细（保留 30 天流水），一键「复制今日小结」生成可粘贴的纯文本战报（标卡点即撤回该条）；学习档案可一键导出 JSON 备份（自测记录/卡点/连讲会话/今日流水）并可粘贴或选文件「导入合并」恢复；23 条字段编校 + 2 条引号修 + 4 条截断名修；不编题、不补写、不冒充应用已合入</p>
     </div>
     <div class="p2-src">阶段包 <code>回执/P-208/stage-pack.example.v0.json</code><br>今日计划 <code>回执/P-201/todayPlan.example.json</code><br>考法方法 <code>content/knowledge/exam-structured/</code></div>
   </header>
@@ -842,17 +857,17 @@ body.p2-modal-open{overflow:hidden}
 </section>
   </section>
   <section class="p2-section" id="p2-sec-methods">
-    <div class="p2-sec-head"><div><h2>考法方法库 · 825 条 · 老师开讲</h2><p>三条路任选：① 在下方「老师即刻开讲」输入任意知识点；② 展开任一行看讲透卡＋口述稿；③ 点「开讲」后切「我先讲」抽认自测。每行下方仍保留 P-206 E04 六字段原卡依据。</p></div><span class="p2-tag">825/825 全库覆盖 · 质量体检 825/825 · 审校 204 条 0 缺陷 · 按层级：必掌握 572 / 掌握 149 / 了解 104 · 近 7 天柱状战报/复制小结/备份可存</span></div>
+    <div class="p2-sec-head"><div><h2>考法方法库 · 825 条 · 老师开讲</h2><p>三条路任选：① 在下方「老师即刻开讲」输入任意知识点；② 展开任一行看讲透卡＋口述稿；③ 点「开讲」后切「我先讲」抽认自测。每行下方仍保留 P-206 E04 六字段原卡依据。</p></div><span class="p2-tag">825/825 全库覆盖 · 质量体检 825/825 · 审校 224 条 0 缺陷 · 按层级：必掌握 572 / 掌握 149 / 了解 104 · 点柱看当天/单科清卡/复制小结/备份可存</span></div>
     <div class="p2-coverbar" id="p2-coverbar" data-cover-total="825" data-cover-authored="825" data-must-total="572" data-must-authored="572">
       <div class="p2-coverbar-head"><b>名师本质句覆盖</b><span><strong>825</strong> / 825 条（100.0%）· 必掌握层 <strong>572 / 572</strong> 全覆盖 · 七科整科覆盖 · 全库无缺口</span></div>
       <div class="p2-coverbar-track"><i style="width:100.0%"></i></div>
       <div class="p2-coverchips"><span class="p2-coverchip is-full">语文 46/46 全覆盖</span><span class="p2-coverchip is-full">数学 76/76 全覆盖</span><span class="p2-coverchip is-full">英语 68/68 全覆盖</span><span class="p2-coverchip is-full">物理 363/363 全覆盖</span><span class="p2-coverchip is-full">化学 15/15 全覆盖</span><span class="p2-coverchip is-full">生物 251/251 全覆盖</span><span class="p2-coverchip is-full">未分科 6/6 全覆盖</span></div>
-      <div class="p2-coverbar-qual" id="p2-qualbar" data-qual-total="825" data-qual-unique="825" data-qual-placeholder="0" data-qual-unbalanced="0"><b>名师句质量体检</b><span>全检 <strong>825</strong> / 825 · 去重 <strong>825</strong> / 825 · 引号括号配平 <strong>825</strong> / 825 · 占位 <strong>0</strong> · 33–129 字（中位 62，均值 64.9）</span><span class="p2-qual-review">人工审校 <strong>204</strong> 条 · 缺陷 <strong>0</strong></span></div>
+      <div class="p2-coverbar-qual" id="p2-qualbar" data-qual-total="825" data-qual-unique="825" data-qual-placeholder="0" data-qual-unbalanced="0"><b>名师句质量体检</b><span>全检 <strong>825</strong> / 825 · 去重 <strong>825</strong> / 825 · 引号括号配平 <strong>825</strong> / 825 · 占位 <strong>0</strong> · 33–129 字（中位 62，均值 64.9）</span><span class="p2-qual-review">人工审校 <strong>224</strong> 条 · 缺陷 <strong>0</strong></span></div>
     </div>
-    <details class="p2-audit" id="p2-audit" data-audit-total="825" data-audit-priority="34" data-audit-long="19" data-audit-variant="15" data-audit-spot="10" data-audit-batch2="20" data-audit-batch3="20" data-audit-batch4="20" data-audit-batch5="20" data-audit-batch6="20" data-audit-batch7="20" data-audit-batch8="20" data-audit-batch9="20" data-audit-fact="204" data-audit-defects="0">
-<summary><b>质量审校清单 v4.6</b><span>结构全检 <strong>825</strong> / 825 · 人工事实审校 <strong>204</strong> 条（优先 34：长句 19 + 措辞变体 15；抽查 10；扩面 20；第三批 20；第四批 20；第五批 20；第六批 20；第七批 20；第八批 20；第九批 20）· 发现缺陷 <strong>0</strong> · 展开看逐条审校</span></summary>
+    <details class="p2-audit" id="p2-audit" data-audit-total="825" data-audit-priority="34" data-audit-long="19" data-audit-variant="15" data-audit-spot="10" data-audit-batch2="20" data-audit-batch3="20" data-audit-batch4="20" data-audit-batch5="20" data-audit-batch6="20" data-audit-batch7="20" data-audit-batch8="20" data-audit-batch9="20" data-audit-batch10="20" data-audit-fact="224" data-audit-defects="0">
+<summary><b>质量审校清单 v4.7</b><span>结构全检 <strong>825</strong> / 825 · 人工事实审校 <strong>224</strong> 条（优先 34：长句 19 + 措辞变体 15；抽查 10；扩面 20；第三批 20；第四批 20；第五批 20；第六批 20；第七批 20；第八批 20；第九批 20；第十批 20）· 发现缺陷 <strong>0</strong> · 展开看逐条审校</span></summary>
 <div class="p2-audit-body">
-<p class="p2-audit-scope">审校口径：全库 825 条：结构全检 825/825；人工事实审校 204 条（优先 34：&gt;100 字长句 19 + v3.6 新增 162 条中措辞变体 15；数值/定义抽查 10；第二批扩面 20：物理数值/公式 10 + 生物定义/过程 10；第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10；第四批扩面 20：物理电磁学公式/概念 10 + 数学公式/定理/定义 10；第五批扩面 20：生物概念/结构 10 + 语文阅读方法 10；第六批扩面 20：物理力学概念/规律 10 + 英语阅读方法/语篇 10；第七批扩面 20：数学集合/函数/区间 10 + 生物分子/细胞 10；第八批扩面 20：数学函数/不等式 10 + 语文阅读与写作 10；第九批扩面 20：数学三角函数/对数 10 + 物理力与圆周运动 10）= 204 条；其余 621 条仅结构全检，未逐条专家复审。 每条附审校结论与「看卡」按钮，点「看卡」会自动切到全部并打开对应考法卡。结构全检 = 去重 / 引号括号配平 / 占位 / 句末标点 / 长度五项；人工事实审校 = 逐条对照原卡 value / gaokao 与学科定义核数值、规则、边界。</p>
+<p class="p2-audit-scope">审校口径：全库 825 条：结构全检 825/825；人工事实审校 224 条（优先 34：&gt;100 字长句 19 + v3.6 新增 162 条中措辞变体 15；数值/定义抽查 10；第二批扩面 20：物理数值/公式 10 + 生物定义/过程 10；第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10；第四批扩面 20：物理电磁学公式/概念 10 + 数学公式/定理/定义 10；第五批扩面 20：生物概念/结构 10 + 语文阅读方法 10；第六批扩面 20：物理力学概念/规律 10 + 英语阅读方法/语篇 10；第七批扩面 20：数学集合/函数/区间 10 + 生物分子/细胞 10；第八批扩面 20：数学函数/不等式 10 + 语文阅读与写作 10；第九批扩面 20：数学三角函数/对数 10 + 物理力与圆周运动 10；第十批扩面 20：语文古诗文/语用/写作 10 + 英语听力/七选五/完形/写作 10）= 224 条；其余 601 条仅结构全检，未逐条专家复审。 每条附审校结论与「看卡」按钮，点「看卡」会自动切到全部并打开对应考法卡。结构全检 = 去重 / 引号括号配平 / 占位 / 句末标点 / 长度五项；人工事实审校 = 逐条对照原卡 value / gaokao 与学科定义核数值、规则、边界。</p>
 <section class="p2-audit-sec"><h4>一、超 100 字长句 · 19 条<small>优先看是否因要点太多而失焦；本次 19 条全部通过</small></h4><ol class="p2-audit-list"><li class="p2-audit-item" data-audit-item="1" data-audit-kind="long" data-audit-id="P206-EXAM-0817">
 <div class="p2-audit-row"><code>P206-EXAM-0817</code><b>高频搭配</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">129 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0817">看卡</button></div>
 <p class="p2-audit-core">高频搭配按词块记（be responsible for/make a difference/take…into account）：记准介词与宾语类型，完形按搭配对象排除，写作整块使用而不要逐词直译；介词记错或中式搭配（learn knowledge）会失分。</p>
@@ -1680,6 +1695,87 @@ body.p2-modal-open{overflow:hidden}
 <p class="p2-audit-core">机械能守恒只在只有重力或弹力做功时成立，只比较初末机械能；有摩擦等其他力做功时用动能定理或能量守恒。</p>
 <p class="p2-audit-note">审校：机械能守恒只在只有重力或弹力做功时成立，只比较初末机械能；有摩擦等其他力做功时用动能定理或能量守恒；正确。</p>
 </li></ol></section>
+<section class="p2-audit-sec"><h4>十二、第十批扩面 · 20 条<small>从 structural-only 扩面：语文古诗文/语用/写作 10 + 英语听力/七选五/完形/写作 10，逐条核概念、规则、文体与适用边界</small></h4><ol class="p2-audit-list"><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch10" data-audit-id="P206-EXAM-0722">
+<div class="p2-audit-row"><code>P206-EXAM-0722</code><b>虚词用法</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">97 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0722">看卡</button></div>
+<p class="p2-audit-core">文言虚词题比的是同异：把每组两个句子分别标词性与语法位置（介词/连词/代词/助词），再回文验证句意；看词形不看结构、用现代语感套用，最容易把“之”的取消句子独立性与代词、“而”的转折与修饰混判。</p>
+<p class="p2-audit-note">审校：虚词不取实在义项而看语法功能；以、其、之、而、于、乃、则按词性与所处位置判结构义；「之」取消句子独立性作助词，「而」表转折与表修饰分清；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch10" data-audit-id="P206-EXAM-0723">
+<div class="p2-audit-row"><code>P206-EXAM-0723</code><b>词类活用</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">93 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0723">看卡</button></div>
+<p class="p2-audit-core">词类活用是词在句中临时改变词性：名作动、形作名、使动、意动各有语法标志；看它所处的句法位置与所带成分定类型，翻译时必须把活用义显式译出；使动是“使它怎样”，意动是“认为它怎样”，不能混。</p>
+<p class="p2-audit-note">审校：看语法位置与所带成分判名作动、动作名、形作名、使动、意动、名作状；使动是「使之然」、意动是「认为它然」，翻译须把活用义显性译出；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch10" data-audit-id="P206-EXAM-0729">
+<div class="p2-audit-row"><code>P206-EXAM-0729</code><b>意象把握</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">86 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0729">看卡</button></div>
+<p class="p2-audit-core">意象是单个物象在诗中承载的固定含义加语境微调：月雁双鲤多寄思乡，柳酒长亭多关送别，菊梅松竹多标品格；先圈全诗物象、按类归组，再结合具体诗句校正，不能把固定义硬套成唯一答案。</p>
+<p class="p2-audit-note">审校：意象是承载特定文化含义与情感的单个物象；月雁柳菊梅松等先按思乡、抒怀、送别归类，再结合具体诗句语境微调，并据此区别于意象群构成的意境；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch10" data-audit-id="P206-EXAM-0730">
+<div class="p2-audit-row"><code>P206-EXAM-0730</code><b>意境分析</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">85 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0730">看卡</button></div>
+<p class="p2-audit-core">意境是意象群合成的画面与氛围：按“找意象—描画面—点氛围—析情感”四步作答；画面忠实原诗可适度想象，氛围词必须与景物色调和情感一致，不能只列意象不描画面或氛围与情感相反。</p>
+<p class="p2-audit-note">审校：按找意象—描画面—点氛围—析情感作答；氛围词须与景物色调及情感一致，画面忠实原诗并适度想象，不是只罗列意象；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch10" data-audit-id="P206-EXAM-0731">
+<div class="p2-audit-row"><code>P206-EXAM-0731</code><b>情感主旨</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">88 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0731">看卡</button></div>
+<p class="p2-audit-core">诗歌情感主旨按“标题、作者、序注、诗眼、意象”四看一品定位：看题材、知背景、看诗眼抓情绪落点、用意象核实；作答用“情感词＋依据诗句”成对出现，不能无据拔高或只答单一情感漏变化。</p>
+<p class="p2-audit-note">审校：按看标题、作者、序注、诗眼、品意象定位情感，答情感须配诗句依据；注意情感变化，不拔高、不把典故中人物的情感当诗人情感；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch10" data-audit-id="P206-EXAM-0734">
+<div class="p2-audit-row"><code>P206-EXAM-0734</code><b>表现手法：用典</b><span class="p2-lvbadge p2-lvbadge--master">掌握</span><span class="p2-audit-len">85 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0734">看卡</button></div>
+<p class="p2-audit-core">用典先认典故（人名、地名、前代诗句化用），再用一句话还原典故本事，最后指明诗人是自比、反用还是讽今并落到自身处境与情感；只讲典故不回到诗人，或把反用当正用，都是半截答案。</p>
+<p class="p2-audit-note">审校：先认典故（人名、地名、化用诗句）并还原本事，再辨自比、反用还是讽今，最后落到诗人处境与情感；不能只释典故不落诗人；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch10" data-audit-id="P206-EXAM-0738">
+<div class="p2-audit-row"><code>P206-EXAM-0738</code><b>成语辨析</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">80 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0738">看卡</button></div>
+<p class="p2-audit-core">成语辨析先读语段定语义场与适用对象，再比成语的侧重点、对象、感情色彩，最后代回原句读一遍验搭配；只望文生义、只看近义不看对象，或忽略褒贬与上下句搭配，都会选错。</p>
+<p class="p2-audit-note">审校：先读语段定语义场、适用对象与感情色彩，再比对成语侧重并代入原句验搭配；防望文生义、只看近义与褒贬误用；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch10" data-audit-id="P206-EXAM-0740">
+<div class="p2-audit-row"><code>P206-EXAM-0740</code><b>语句衔接</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">74 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0740">看卡</button></div>
+<p class="p2-audit-core">语句衔接看空位前后的话题、句式与主语：分号表并列、冒号表解释，代词回指和关联词是粘合剂；先看整段话题再选句，不能只看单句通顺，更不能用递进硬接并列。</p>
+<p class="p2-audit-note">审校：看空位前后话题词、句式、指代与关联词；段首总起、段中过渡各有约束，排除话题跳脱与主语不一致的选项，再用代词回指验证；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch10" data-audit-id="P206-EXAM-0742">
+<div class="p2-audit-row"><code>P206-EXAM-0742</code><b>语段压缩</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">83 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0742">看卡</button></div>
+<p class="p2-audit-core">语段压缩是删修饰、留主干、保要点：先分层找主干句，再按“对象＋事件＋结果”或“被定义项＋本质特征”写；压缩过窄会漏点、过宽等于没压，下定义不能漏属概念，字数必须达标。</p>
+<p class="p2-audit-note">审校：先分层找主干，按「对象+事件+结果」或「属概念+种差」压缩，再按字数删修饰并核对要点；防压缩过窄、过宽或下定义漏属概念；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch10" data-audit-id="P206-EXAM-0746">
+<div class="p2-audit-row"><code>P206-EXAM-0746</code><b>审题方法</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">88 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0746">看卡</button></div>
+<p class="p2-audit-core">审题方法抓材料内涵：圈出反复出现与带评价色彩的词，辨清词间是并列、因果、条件还是对立统一，把关系写成一句可论证的判断句作中心论点；只抓一个词、复述材料或立意超出材料，都不成立。</p>
+<p class="p2-audit-note">审校：按抓关键词→辨关系（并列、因果、条件、对立统一）→写一句可论证的判断句作中心论点；不把材料复述当立意，不丢关键词；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch10" data-audit-id="P206-EXAM-0755">
+<div class="p2-audit-row"><code>P206-EXAM-0755</code><b>听力推理判断</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">92 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0755">看卡</button></div>
+<p class="p2-audit-core">听力推理判断题答案不在原文字面，要抓 but、actually、I&#39;d love to 等转折或委婉之后的半句，按身份与场景补出言外之意；听到什么选什么、把委婉拒绝当同意是最常见错法。</p>
+<p class="p2-audit-note">审校：推理题答案常需对 but、actually、委婉表达（如 I&#39;d love to…but）做一步语用推理；排除只复述字面或把委婉拒绝听成同意的选项；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch10" data-audit-id="P206-EXAM-0756">
+<div class="p2-audit-row"><code>P206-EXAM-0756</code><b>日常对话场景设问规律</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">82 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0756">看卡</button></div>
+<p class="p2-audit-core">短对话场景题考场所与即时行动，材料集中在校园、餐馆、医院、车站、邮局五类：由题干场景词预判词库，听时抓一个场景标志词定位，不要等整段听完，也别把校园词混进其他场景。</p>
+<p class="p2-audit-note">审校：听力第一节 5 段短对话每段只播一遍，场景多为校园、餐馆、医院、车站、邮局；抓场景标志词判场所与即时行动，须先读题预判；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch10" data-audit-id="P206-EXAM-0757">
+<div class="p2-audit-row"><code>P206-EXAM-0757</code><b>独白场景设问规律</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">71 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0757">看卡</button></div>
+<p class="p2-audit-core">独白场景题考主旨、说话人身份与结论：抓首句和末句的主题句，用 5W1H 补全，第二遍只核对未定的两题；把细节当主旨或把首句当唯一主旨，容易错。</p>
+<p class="p2-audit-note">审校：第二节末段独白多为新闻、科普、校园通知，问主旨、身份或结论；抓首句与末句主题句并用 5W1H 补全，不能把细节当主旨；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch10" data-audit-id="P206-EXAM-0774">
+<div class="p2-audit-row"><code>P206-EXAM-0774</code><b>逻辑连接线索</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">85 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0774">看卡</button></div>
+<p class="p2-audit-core">七选五逻辑连接看空格前后的因果、转折、递进、举例或并列关系：先判关系，再找带对应连接词或语义方向的选项，回读整段确认；只按连接词表面匹配而不看方向、忽略段首总起，都会错。</p>
+<p class="p2-audit-note">审校：依据 however、therefore、for example、besides、instead 等判断空格与上下句的转折、因果、递进、举例或并列关系，并回读确认语义方向与主语一致；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch10" data-audit-id="P206-EXAM-0775">
+<div class="p2-audit-row"><code>P206-EXAM-0775</code><b>结构呼应线索</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">77 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0775">看卡</button></div>
+<p class="p2-audit-core">七选五结构呼应看段与全文的位置功能：先通读各段首句排出总分或并列、递进骨架，再判空是主题句、过渡句还是总结句，并核句式一致；骨架未定就先选细节句容易全错。</p>
+<p class="p2-audit-note">审校：七选五常为总分或总分总，段首空多为主题句、段尾空多为结论句；先读各段首句定全文骨架，再按位置功能与句式一致选；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch10" data-audit-id="P206-EXAM-0776">
+<div class="p2-audit-row"><code>P206-EXAM-0776</code><b>段首段中段尾定位差异</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">75 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0776">看卡</button></div>
+<p class="p2-audit-core">七选五位置决定线索：段首找主题句或过渡句、段中找逻辑衔接句、段尾找总结句或承上启下句，分别用结构、逻辑、复现线索处理；用同一套办法套三种位置必然失分。</p>
+<p class="p2-audit-note">审校：段首找主题或过渡句，段中找逻辑衔接句，段尾找总结或承上启下句；按位置选结构、逻辑、复现三类线索，不能一套办法通吃；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch10" data-audit-id="P206-EXAM-0781">
+<div class="p2-audit-row"><code>P206-EXAM-0781</code><b>完形词汇辨析</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">85 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0781">看卡</button></div>
+<p class="p2-audit-core">完形词汇辨析比的是四个选项之间的差异：按搭配与词性分组，回原文找所需意义方向与搭配对象，用固定搭配排除；只按中文近义选、不看及物/不及物、混淆形近词或忽略感情色彩都易错。</p>
+<p class="p2-audit-note">审校：先按词性与搭配给四个选项分组，再找空格需要的语义方向与搭配对象，用固定搭配排除；兼顾及物与不及物、感情色彩，防近义与形近词混淆；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch10" data-audit-id="P206-EXAM-0795">
+<div class="p2-audit-row"><code>P206-EXAM-0795</code><b>应用文任务点全覆盖</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">83 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0795">看卡</button></div>
+<p class="p2-audit-core">应用文先保任务点一个不漏：把题干要点逐条编号成提纲，每条配具体信息（时间、地点、理由），成文后逐条回勾；漏隐含要点、把两个要点合成一句或加无关结尾，都会被判覆盖不足。</p>
+<p class="p2-audit-note">审校：题干要点逐条编号成提纲，每条配具体信息，成文后逐条回勾；防漏隐含要点、合并要点或写无关内容；任务点覆盖是应用文主要分档依据；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch10" data-audit-id="P206-EXAM-0799">
+<div class="p2-audit-row"><code>P206-EXAM-0799</code><b>演讲稿类应用文</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">99 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0799">看卡</button></div>
+<p class="p2-audit-core">演讲稿类应用文面向在场听众：写称呼（如 Good morning everyone），用背景或设问引入主题，主体按两到三个论点配例子展开，结尾呼吁或致谢；漏称呼致谢、通篇书面语、论点无例，都会失分。</p>
+<p class="p2-audit-note">审校：演讲稿面向在场听众：有称呼问候、背景或设问引入、两到三个论点配例、呼吁或致谢收尾；不能通篇书面语、漏称呼与致谢；正确。</p>
+</li><li class="p2-audit-item" data-audit-item="1" data-audit-kind="batch10" data-audit-id="P206-EXAM-0803">
+<div class="p2-audit-row"><code>P206-EXAM-0803</code><b>读后续写情节推进</b><span class="p2-lvbadge p2-lvbadge--must">必掌握</span><span class="p2-audit-len">87 字</span><span class="p2-audit-pass">✓ 通过</span><button type="button" class="p2-audit-open" data-audit-open="P206-EXAM-0803">看卡</button></div>
+<p class="p2-audit-core">读后续写先读原文找人物、冲突、伏笔与情感走向，再由两段首句反推各段情节任务：第一段推进冲突，第二段解决并升华；每段写三到四个动作节点，别脱离原文、段间断层或第一段就写完结局。</p>
+<p class="p2-audit-note">审校：读原文找出人物、冲突、伏笔与情感走向，由两段首句反推各段情节任务（第一段推进冲突、第二段解决并升华），每段写三四个动作节点；防脱离原文或首段写结局；正确。</p>
+</li></ol></section>
 </div>
 </details>
     <div class="p2-talkbar" id="p2-talkbar">
@@ -1691,6 +1787,8 @@ body.p2-modal-open{overflow:hidden}
       <summary><b>我的自测卡点</b><span id="p2-gapstat" class="p2-gapstat">暂无卡点记录</span></summary>
       <div class="p2-drillbar"><button type="button" class="p2-drillbtn" id="p2-drill-start" aria-pressed="false">只练卡点 0 条</button><button type="button" class="p2-drillbtn" id="p2-drill-chain">卡点连讲</button><button type="button" class="p2-drillbtn p2-drillbtn--resume" id="p2-chain-resume" hidden>继续连讲</button><span class="p2-drillinfo" id="p2-drillinfo">卡点训练：先标记「还卡住」</span><span class="p2-gaptop" id="p2-gaptop"></span></div>
       <div class="p2-gapsubj" id="p2-gapsubj"></div>
+      <div class="p2-gapconfirm" id="p2-gapconfirm" hidden></div>
+      <div class="p2-gapmsg" id="p2-gapmsg" role="status" hidden></div>
       <div class="p2-chainprog" id="p2-chainprog">连讲进度：暂无卡点</div>
       <div class="p2-todaylog" id="p2-todaylog" data-today-cleared="0" data-week-cleared="0"><b>今日战报</b><span>今日已清 0 条 · 近 7 天 0 条</span><em>清掉一条会记在这里，明天从 0 开始。</em></div>
       <textarea class="p2-backuptext p2-todaylogtext" id="p2-todaylog-text" hidden aria-label="今日小结文本" placeholder="复制受限时，今日小结会出现在这里，可手动复制。"></textarea>
@@ -15738,7 +15836,7 @@ body.p2-modal-open{overflow:hidden}
   </section>
   <footer class="p2-foot">
     <div>数据来源：<code>回执/P-209/六科九面样板数据-v0.1.json</code>（六科 54 面，有据 52 / 缺口 2）· <code>回执/P-208/stage-pack.example.v0.json</code> · <code>回执/P-201/todayPlan.example.json</code> · <code>content/knowledge/exam-structured/</code>（825 条，P-206 正式首棒）。</div>
-    <div>边界：本页是 P-209 第二十四棒「周战报·按科卡点」v4.6 离线样板（原卡本义 825 条逐字取原卡 original.value 完整边界原句（540 条含分号的多重边界已整句还原，原 v3.3 截到分号前）；名师本质句 825 条为编者据原卡定位提炼，不冒充原文，全库 825/825 全覆盖（其中必掌握层 572/572 全覆盖），质量体检 825/825 全检：去重 825、引号括号全配平、无占位、长度 33–129 字（中位 62 字）；人工事实审校 204 条（超 100 字长句 19 + v3.6 新增措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20 + 第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10 + 第四批扩面 20：物理电磁学公式/概念 10 + 数学公式/定理/定义 10 + 第五批扩面 20：生物概念/结构 10 + 语文阅读方法 10 + 第六批扩面 20：物理力学概念/规律 10 + 英语阅读方法/语篇 10 + 第七批扩面 20：数学集合/函数/区间 10 + 生物分子/细胞 10 + 第八批扩面 20：数学函数/不等式 10 + 语文阅读与写作 10 + 第九批扩面 20：数学三角函数/对数 10 + 物理力与圆周运动 10）逐条通过、0 缺陷，其余 621 条为结构全检、未逐条专家复审；按层级学：必掌握 572 / 掌握 149 / 了解 104，可一键筛选，原卡层级为 必掌握/掌握/了解 三档；口述稿 825 条收束段按层级补「学到什么程度」，自测弹层按层级生成 3 条达标线 + 3 条 rubric，三条全勾才可标记已讲出，并带分层进度；标记「还卡住」会记录未勾的 rubric 条目，显示在「我的自测卡点」错因训练台，支持按科看卡点（全部 / 语文 / 数学 / 英语 / 物理 / 化学 / 生物，只练卡点与卡点连讲按当前科限定）、按 Top 卡点筛选、只练卡点、卡点连讲、今日先清 3 条（全局 Top3 / 按科各 1 条两种模式，必掌握优先 → 缺口多优先 → 最近卡住优先），清掉一条后自动从剩余卡点补位并标「新补位」＋提示补位条目，新补位条目自动并入正在进行的连讲队列，今日清单与按科清单各自独立保存连讲队列、刷新后按当前模式分别续接互不覆盖，重讲时显示上次卡在哪几条；今日战报按本地日期记「今日已清 N 条 · 近 7 天 M 条」并列出今日已清条目，展示近 7 天逐日柱状条与可折叠明细（保留 30 天流水），一键「复制今日小结」生成可粘贴的纯文本战报，标「还卡住」会撤回该条；备份与恢复把自测记录、卡点、双会话队列、今日流水合成一份 JSON，可下载或复制文本框，并粘贴或选文件「导入合并」，只在本机读写、不上传；知识坐标 825 条逐字取原卡 original.value；21 条误切/丢项 + 2 条引号不配 + 4 条截断名在展示层编校修并逐项核源（共 29 条记录，其中 4 条截断名另计），P-206/P-402 源文件未改待回填），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录与卡点只存本机浏览器，不上传。</div>
+    <div>边界：本页是 P-209 第二十五棒「单科清卡·点柱看日」v4.7 离线样板（原卡本义 825 条逐字取原卡 original.value 完整边界原句（540 条含分号的多重边界已整句还原，原 v3.3 截到分号前）；名师本质句 825 条为编者据原卡定位提炼，不冒充原文，全库 825/825 全覆盖（其中必掌握层 572/572 全覆盖），质量体检 825/825 全检：去重 825、引号括号全配平、无占位、长度 33–129 字（中位 62 字）；人工事实审校 224 条（超 100 字长句 19 + v3.6 新增措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20 + 第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10 + 第四批扩面 20：物理电磁学公式/概念 10 + 数学公式/定理/定义 10 + 第五批扩面 20：生物概念/结构 10 + 语文阅读方法 10 + 第六批扩面 20：物理力学概念/规律 10 + 英语阅读方法/语篇 10 + 第七批扩面 20：数学集合/函数/区间 10 + 生物分子/细胞 10 + 第八批扩面 20：数学函数/不等式 10 + 语文阅读与写作 10 + 第九批扩面 20：数学三角函数/对数 10 + 物理力与圆周运动 10 + 第十批扩面 20：语文古诗文/语用/写作 10 + 英语听力/七选五/完形/写作 10）逐条通过、0 缺陷，其余 601 条为结构全检、未逐条专家复审；按层级学：必掌握 572 / 掌握 149 / 了解 104，可一键筛选，原卡层级为 必掌握/掌握/了解 三档；口述稿 825 条收束段按层级补「学到什么程度」，自测弹层按层级生成 3 条达标线 + 3 条 rubric，三条全勾才可标记已讲出，并带分层进度；标记「还卡住」会记录未勾的 rubric 条目，显示在「我的自测卡点」错因训练台，支持按科看卡点（全部 / 语文 / 数学 / 英语 / 物理 / 化学 / 生物，只练卡点与卡点连讲按当前科限定，选科后两步确认清空该科卡点）、按 Top 卡点筛选、只练卡点、卡点连讲、今日先清 3 条（全局 Top3 / 按科各 1 条两种模式，必掌握优先 → 缺口多优先 → 最近卡住优先），清掉一条后自动从剩余卡点补位并标「新补位」＋提示补位条目，新补位条目自动并入正在进行的连讲队列，今日清单与按科清单各自独立保存连讲队列、刷新后按当前模式分别续接互不覆盖，重讲时显示上次卡在哪几条；今日战报按本地日期记「今日已清 N 条 · 近 7 天 M 条」并列出今日已清条目，展示近 7 天逐日柱状条（点任意一天柱，柱下展开当天已清明细）与可折叠明细（保留 30 天流水），一键「复制今日小结」生成可粘贴的纯文本战报，标「还卡住」会撤回该条；备份与恢复把自测记录、卡点、双会话队列、今日流水合成一份 JSON，可下载或复制文本框，并粘贴或选文件「导入合并」，只在本机读写、不上传；知识坐标 825 条逐字取原卡 original.value；21 条误切/丢项 + 2 条引号不配 + 4 条截断名在展示层编校修并逐项核源（共 29 条记录，其中 4 条截断名另计），P-206/P-402 源文件未改待回填），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录与卡点只存本机浏览器，不上传。</div>
   </footer>
 </main>
 <div class="p2-modal" id="p2-modal" hidden>
@@ -15822,6 +15920,7 @@ body.p2-modal-open{overflow:hidden}
   var talkPool=[];
   var missingRows=rows.filter(function(r){return r.getAttribute('data-has-missing')==='1';}).length;
   var drillOn=false, drillChain=false, gapFilter=null, chainQueue=[], chainTotal=0, chainMode='', chainSummary='', filledIds={}, todayNotice='', todayMode='top3', gapSubject=null;
+  var clearConfirm='', weekPick='';
   var emptyDefault='没有匹配的记录，换个关键词或取消筛选。';
   function stuckCount(subj){var n=0; rows.forEach(function(r){if(marks[r.id]==='stuck' && (!subj||r.getAttribute('data-msubject')===subj)) n++;}); return n;}
   function applyMethods(){
@@ -15974,19 +16073,29 @@ body.p2-modal-open{overflow:hidden}
     var body=list.length?list.slice(0,8).map(function(x){return '<span class="p2-todaylogchip">'+escHtml((x.subject?x.subject+' · ':'')+x.name)+'</span>';}).join('')+(list.length>8?'<em>等 '+list.length+' 条</em>':''):'<em>清掉一条会记在这里，明天从 0 开始。</em>';
     var tools='<span class="p2-todaylogtools"><button type="button" class="p2-todaylogcopy" id="p2-todaylog-copy">复制今日小结</button><span class="p2-todaylogmsg" id="p2-todaylog-msg" role="status"></span></span>';
     var wd=weekDays(), max=1; wd.forEach(function(d){if(d.count>max) max=d.count;});
+    var pickKey=weekPick; if(!wd.some(function(d){return d.key===pickKey;})){pickKey=''; weekPick='';}
     var bars=wd.map(function(d){
       var h=d.count?Math.max(4,Math.round(d.count/max*26)):2;
-      return '<div class="p2-weekcol'+(d.today?' is-today':'')+(d.count?'':' is-zero')+'" data-week-day="'+d.key+'" data-week-count="'+d.count+'"><b>'+d.count+'</b><i style="height:'+h+'px"></i><span>'+d.label+'</span></div>';
+      return '<button type="button" class="p2-weekcol'+(d.today?' is-today':'')+(d.count?'':' is-zero')+(d.key===pickKey?' is-on':'')+'" data-week-day="'+d.key+'" data-week-count="'+d.count+'" aria-pressed="'+(d.key===pickKey?'true':'false')+'" title="点这看当天明细"><b>'+d.count+'</b><i style="height:'+h+'px"></i><span>'+d.label+'</span></button>';
     }).join('');
+    var picked=null; wd.forEach(function(d){if(d.key===pickKey) picked=d;});
+    var dayHtml='<div class="p2-weekday" id="p2-weekday" hidden></div>';
+    if(picked){
+      var pn=picked.entries.slice(0,10).map(function(x){return (x.subject?x.subject+' · ':'')+x.name;}).join('；');
+      if(picked.entries.length>10) pn+=' 等 '+picked.entries.length+' 条';
+      dayHtml='<div class="p2-weekday" id="p2-weekday" data-week-picked="'+picked.key+'"><b>'+picked.key+' '+picked.wd+(picked.today?'（今天）':'')+'</b><span>已清 '+picked.count+' 条</span>'+(picked.count?'<em>'+escHtml(pn)+'</em>':'<em>这天没有清题记录。</em>')+'</div>';
+    }
     var histRows=wd.slice().reverse().map(function(d){
       var nm=d.entries.length?d.entries.map(function(x){return (x.subject?x.subject+' · ':'')+x.name;}).join('；'):'';
       return '<li'+(d.today?' class="is-today"':'')+'><b>'+d.key+' '+d.wd+'</b><span>'+d.count+' 条</span>'+(nm?'<em>'+escHtml(nm)+'</em>':'')+'</li>';
     }).join('');
-    el.innerHTML=head+body+tools+'<div class="p2-week" id="p2-week" data-week-max="'+max+'">'+bars+'</div><details class="p2-weekhist" id="p2-weekhist"><summary>近 7 天战报明细（点开看每天清的条目）</summary><ul>'+histRows+'</ul></details>';
+    el.innerHTML=head+body+tools+'<div class="p2-week" id="p2-week" data-week-max="'+max+'">'+bars+'</div>'+dayHtml+'<details class="p2-weekhist" id="p2-weekhist"><summary>近 7 天战报明细（点开看每天清的条目）</summary><ul>'+histRows+'</ul></details>';
   }
   var todayLogEl=document.getElementById('p2-todaylog');
   if(todayLogEl) todayLogEl.addEventListener('click',function(ev){
-    var b=ev.target.closest('#p2-todaylog-copy'); if(!b) return; copyTodaySummary();
+    var b=ev.target.closest('#p2-todaylog-copy'); if(b){copyTodaySummary(); return;}
+    var wb=ev.target.closest('[data-week-day]'); if(!wb) return;
+    var k=wb.getAttribute('data-week-day'); weekPick=(weekPick===k)?'':k; renderTodayLog();
   });
   function buildBackup(){
     var sessOut={};
@@ -15994,7 +16103,7 @@ body.p2-modal-open{overflow:hidden}
       var s=savedSessions[k];
       if(s&&s.ids&&pendingOf(s).length) sessOut[k]={ids:s.ids.slice(),total:s.total,mode:s.mode};
     });
-    return {app:'p209-exam-fusion',version:'4.6',exportedAt:new Date().toISOString(),todayMode:todayMode,marks:marks,gaps:gaps,sessions:{version:2,sessions:sessOut},clearedLog:clearedLog};
+    return {app:'p209-exam-fusion',version:'4.7',exportedAt:new Date().toISOString(),todayMode:todayMode,marks:marks,gaps:gaps,sessions:{version:2,sessions:sessOut},clearedLog:clearedLog};
   }
   function applyBackup(obj){
     if(!obj||typeof obj!=='object'||Array.isArray(obj)) throw new Error('备份顶层不是对象');
@@ -16036,7 +16145,7 @@ body.p2-modal-open{overflow:hidden}
       });
       pruneLog(); saveLog();
     }
-    saveMarks(); saveGaps(); updateProgress();
+    saveMarks(); saveGaps(); weekPick=''; clearConfirm=''; gapSubject=null; updateProgress();
     return res;
   }
   function setBackupMsg(t,cls){
@@ -16189,14 +16298,35 @@ body.p2-modal-open{overflow:hidden}
     ['语文','数学','英语','物理','化学','生物','未分科'].forEach(function(s){
       if(cnt[s]) html+='<button type="button" class="'+(gapSubject===s?'is-on':'')+'" data-gap-subject="'+s+'">'+s+' '+cnt[s]+'</button>';
     });
+    if(gapSubject) html+='<button type="button" class="p2-gapclear'+(clearConfirm===gapSubject?' is-armed':'')+'" data-gap-clear-subject="'+gapSubject+'">清空'+gapSubject+'卡点</button>';
     return html;
   }
+  function setGapMsg(t){var el=document.getElementById('p2-gapmsg'); if(!el) return; el.textContent=t||''; el.hidden=!t;}
+  function clearGapMsg(){setGapMsg('');}
+  function clearSubjectStuck(subj){
+    var ids=[];
+    rows.forEach(function(r){
+      if((r.getAttribute('data-msubject')||'未分科')===subj && marks[r.id]==='stuck'){delete marks[r.id]; delete gaps[r.id]; ids.push(r.id);}
+    });
+    if(!ids.length){clearConfirm=''; updateGapsUI(); return 0;}
+    if(drillChain){chainSummary=''; stopChain();}
+    gapFilter=null; gapSubject=null; clearConfirm=''; if(stuckCount()===0) drillOn=false;
+    saveMarks(); saveGaps(); updateProgress();
+    setGapMsg('已清空「'+subj+'」'+ids.length+' 条卡点；其他记录与今日战报不变。');
+    return ids.length;
+  }
   function updateGapsUI(){
+    clearGapMsg();
     var allStuck=rows.filter(function(r){return marks[r.id]==='stuck';});
     allStuck.sort(function(a,b){var ga=gaps[a.id],gb=gaps[b.id]; return ((gb&&gb.at)||0)-((ga&&ga.at)||0);});
-    if(gapSubject&&!allStuck.some(function(r){return (r.getAttribute('data-msubject')||'未分科')===gapSubject;})) gapSubject=null;
+    if(gapSubject&&!allStuck.some(function(r){return (r.getAttribute('data-msubject')||'未分科')===gapSubject;})){gapSubject=null; clearConfirm='';}
     var stuck=gapSubject?allStuck.filter(function(r){return (r.getAttribute('data-msubject')||'未分科')===gapSubject;}):allStuck;
     var subjEl=document.getElementById('p2-gapsubj'); if(subjEl) subjEl.innerHTML=gapSubjectChips(allStuck);
+    var cfEl=document.getElementById('p2-gapconfirm');
+    if(cfEl){
+      var cfh=(gapSubject&&clearConfirm===gapSubject&&stuck.length)?('<span>确认清空「'+gapSubject+'」'+stuck.length+' 条卡点？只清该科「还卡住」标记，已讲出与今日战报保留。</span><button type="button" data-gap-clear-yes="1">确认清空</button><button type="button" data-gap-clear-no="1">取消</button>'):'';
+      cfEl.innerHTML=cfh; cfEl.hidden=!cfh;
+    }
     var cnt={};
     stuck.forEach(function(r){
       var g=gaps[r.id];
@@ -16266,9 +16396,16 @@ body.p2-modal-open{overflow:hidden}
   });
   var gapSubjEl=document.getElementById('p2-gapsubj');
   if(gapSubjEl) gapSubjEl.addEventListener('click',function(ev){
+    var cb=ev.target.closest('[data-gap-clear-subject]');
+    if(cb){var cs=cb.getAttribute('data-gap-clear-subject'); clearConfirm=clearConfirm===cs?'':cs; updateGapsUI(); return;}
     var b=ev.target.closest('[data-gap-subject]'); if(!b) return;
-    var s=b.getAttribute('data-gap-subject'); gapSubject=(!s||gapSubject===s)?null:s;
+    var s=b.getAttribute('data-gap-subject'); gapSubject=(!s||gapSubject===s)?null:s; clearConfirm='';
     updateGapsUI();
+  });
+  var gapConfirmEl=document.getElementById('p2-gapconfirm');
+  if(gapConfirmEl) gapConfirmEl.addEventListener('click',function(ev){
+    if(ev.target.closest('[data-gap-clear-yes]')){var cs=gapSubject; if(cs) clearSubjectStuck(cs); return;}
+    if(ev.target.closest('[data-gap-clear-no]')){clearConfirm=''; updateGapsUI();}
   });
   var drillStartEl=document.getElementById('p2-drill-start');
   if(drillStartEl) drillStartEl.addEventListener('click',function(){
@@ -16457,7 +16594,7 @@ body.p2-modal-open{overflow:hidden}
   });
   document.getElementById('p2-progress-reset').addEventListener('click',function(){
     if(!window.confirm('清空 825 条自测记录、卡点记录与今日已清流水？')) return;
-    marks={}; gaps={}; clearedLog={version:1,days:{}}; drillOn=false; gapFilter=null; gapSubject=null; chainSummary=''; filledIds={}; todayNotice=''; stopChain(true); saveTodayMode(); saveMarks(); saveGaps(); saveLog(); updateProgress();
+    marks={}; gaps={}; clearedLog={version:1,days:{}}; drillOn=false; gapFilter=null; gapSubject=null; clearConfirm=''; weekPick=''; chainSummary=''; filledIds={}; todayNotice=''; stopChain(true); saveTodayMode(); saveMarks(); saveGaps(); saveLog(); updateProgress();
   });
   var backupExportEl=document.getElementById('p2-backup-export');
   if(backupExportEl) backupExportEl.addEventListener('click',function(){
@@ -16656,10 +16793,16 @@ body.p2-modal-open{overflow:hidden}
           if(!ok) throw new Error('at today-finish');
           dbg='backup-roundtrip';
           var bk=buildBackup(), sm=buildTodaySummary();
-          ok=ok && bk.app==='p209-exam-fusion' && bk.version==='4.6' && bk.marks[bestRow.id]==='ok' && bk.marks[extraRow.id]==='ok' && bk.marks[midRow.id]==='ok' && bk.marks[knowRow.id]==='ok' && bk.clearedLog.days[todayKey()] && bk.clearedLog.days[todayKey()].length===4 && bk.sessions && bk.sessions.sessions && Object.keys(bk.sessions.sessions).length===0;
+          ok=ok && bk.app==='p209-exam-fusion' && bk.version==='4.7' && bk.marks[bestRow.id]==='ok' && bk.marks[extraRow.id]==='ok' && bk.marks[midRow.id]==='ok' && bk.marks[knowRow.id]==='ok' && bk.clearedLog.days[todayKey()] && bk.clearedLog.days[todayKey()].length===4 && bk.sessions && bk.sessions.sessions && Object.keys(bk.sessions.sessions).length===0;
           if(!ok) throw new Error('at backup-snapshot');
           ok=ok && sm.indexOf('今日已清 4 条')!==-1 && sm.indexOf('交集运算')!==-1 && sm.indexOf('近 7 天共清 4 条')!==-1 && sm.indexOf('当前还卡住 0 条')!==-1 && sm.indexOf('卡点已清空')!==-1 && document.querySelectorAll('#p2-week .p2-weekcol').length===7 && document.querySelectorAll('#p2-week .p2-weekcol.is-today').length===1 && dfsText('p2-weekhist').indexOf(todayKey())!==-1 && !!document.getElementById('p2-todaylog-copy') && document.getElementById('p2-todaylog-text').hidden;
           if(!ok) throw new Error('at week-summary');
+          dbg='week-pick'; document.querySelector('#p2-week [data-week-day="'+todayKey()+'"]').click();
+          ok=ok && weekPick===todayKey() && !document.getElementById('p2-weekday').hidden && dfsText('p2-weekday').indexOf('已清 4 条')!==-1 && dfsText('p2-weekday').indexOf('交集运算')!==-1 && dfsText('p2-weekday').indexOf('（今天）')!==-1 && document.querySelectorAll('#p2-week .p2-weekcol.is-on').length===1 && document.querySelector('#p2-week .p2-weekcol.is-on').getAttribute('aria-pressed')==='true';
+          if(!ok) throw new Error('at week-pick');
+          document.querySelector('#p2-week [data-week-day="'+todayKey()+'"]').click();
+          ok=ok && weekPick==='' && document.getElementById('p2-weekday').hidden && document.querySelectorAll('#p2-week .p2-weekcol.is-on').length===0;
+          if(!ok) throw new Error('at week-pick-off');
           marks={}; gaps={}; clearedLog={version:1,days:{}}; savedSessions={}; saveMarks(); saveGaps(); saveLog(); saveChainSessions(); updateProgress();
           ok=ok && marks[bestRow.id]!=='ok' && todayCleared().length===0 && dfsText('p2-todaylog').indexOf('今日已清 0 条')!==-1 && document.querySelectorAll('#p2-week .p2-weekcol').length===7 && document.querySelector('#p2-week .p2-weekcol.is-today b').textContent==='0';
           if(!ok) throw new Error('at backup-wipe');
@@ -16667,11 +16810,34 @@ body.p2-modal-open{overflow:hidden}
           bta.value=JSON.stringify(bk); document.getElementById('p2-backup-import').click();
           ok=ok && marks[bestRow.id]==='ok' && marks[extraRow.id]==='ok' && marks[midRow.id]==='ok' && marks[knowRow.id]==='ok' && todayCleared().length===4 && dfsText('p2-backup-msg').indexOf('已导入合并')!==-1 && dfsText('p2-backup-msg').indexOf('今日流水 4 条')!==-1 && dfsText('p2-todaylog').indexOf('今日已清 4 条')!==-1 && dfsText('p2-todaylog').indexOf('近 7 天 4 条')!==-1 && dfsText('p2-progress').indexOf('已讲出 4')!==-1;
           if(!ok) throw new Error('at backup-import '+dfsText('p2-backup-msg'));
+          dbg='clear-subject-prep';
+          [bestRow, extraRow, midRow].forEach(function(rr){showTalk(rr); setTalkTab('quiz'); document.getElementById('p2-talk-reveal').click(); document.getElementById('p2-mark-stuck').click(); closeTalk();});
+          ok=ok && marks[bestRow.id]==='stuck' && marks[extraRow.id]==='stuck' && marks[midRow.id]==='stuck' && marks[knowRow.id]==='ok' && stuckCount('数学')===2 && stuckCount('物理')===1 && todayCleared().length===1;
+          if(!ok) throw new Error('at clear-subject-prep '+marks[bestRow.id]+marks[extraRow.id]+marks[midRow.id]+marks[knowRow.id]+' '+todayCleared().length);
+          dbg='clear-subject-arm'; document.querySelector('#p2-gapsubj [data-gap-subject="数学"]').click();
+          ok=ok && gapSubject==='数学' && document.querySelectorAll('#p2-gaplist [data-gap-open]').length===2 && document.getElementById('p2-gapconfirm').hidden && !!document.querySelector('#p2-gapsubj [data-gap-clear-subject="数学"]');
+          if(!ok) throw new Error('at clear-subject-filter');
+          document.querySelector('#p2-gapsubj [data-gap-clear-subject="数学"]').click();
+          ok=ok && clearConfirm==='数学' && gapSubject==='数学' && !document.getElementById('p2-gapconfirm').hidden && dfsText('p2-gapconfirm').indexOf('确认清空「数学」2 条卡点')!==-1 && dfsText('p2-gapconfirm').indexOf('已讲出与今日战报保留')!==-1 && document.querySelector('#p2-gapsubj [data-gap-clear-subject="数学"]').classList.contains('is-armed');
+          if(!ok) throw new Error('at clear-subject-arm');
+          document.querySelector('#p2-gapconfirm [data-gap-clear-no]').click();
+          ok=ok && clearConfirm==='' && document.getElementById('p2-gapconfirm').hidden && gapSubject==='数学' && stuckCount('数学')===2;
+          if(!ok) throw new Error('at clear-subject-cancel');
+          document.querySelector('#p2-gapsubj [data-gap-clear-subject="数学"]').click();
+          document.querySelector('#p2-gapconfirm [data-gap-clear-yes]').click();
+          ok=ok && gapSubject===null && clearConfirm==='' && marks[bestRow.id]===undefined && marks[extraRow.id]===undefined && marks[midRow.id]==='stuck' && gaps[bestRow.id]===undefined && gaps[extraRow.id]===undefined && stuckCount()===1 && stuckCount('数学')===0 && dfsText('p2-gapstat').indexOf('还卡住 1 条')!==-1 && dfsText('p2-gapmsg').indexOf('已清空「数学」2 条卡点')!==-1 && !document.getElementById('p2-gapmsg').hidden && dfsText('p2-progress').indexOf('已讲出 1 · 还卡住 1')!==-1 && todayCleared().length===1 && !document.querySelector('#p2-gapsubj [data-gap-clear-subject]') && document.getElementById('p2-gapconfirm').hidden;
+          if(!ok) throw new Error('at clear-subject-done '+dfsText('p2-gapstat')+' | '+dfsText('p2-progress')+' | '+todayCleared().length);
+          document.querySelector('#p2-gapsubj [data-gap-subject="物理"]').click();
+          ok=ok && dfsText('p2-gapstat').indexOf('还卡住 1 条（物理）')!==-1 && !!document.querySelector('#p2-gapsubj [data-gap-clear-subject="物理"]') && document.getElementById('p2-gapmsg').hidden;
+          if(!ok) throw new Error('at clear-subject-msg-clear');
+          document.querySelector('#p2-gapsubj [data-gap-subject=""]').click();
+          ok=ok && gapSubject===null && dfsText('p2-gapstat').indexOf('还卡住 1 条')!==-1;
+          if(!ok) throw new Error('at clear-subject-back');
         } else {ok=false; dbg='no-today';}
       }
     }catch(e){ok=false; dbg='err:'+e.message;}
     document.documentElement.setAttribute('data-selftest-step',dbg);
-    drillOn=false; drillChain=false; gapFilter=null; gapSubject=null; chainQueue=[]; chainTotal=0; chainMode=''; chainSummary=''; filledIds={}; todayNotice=''; savedSessions={};
+    drillOn=false; drillChain=false; gapFilter=null; gapSubject=null; clearConfirm=''; weekPick=''; chainQueue=[]; chainTotal=0; chainMode=''; chainSummary=''; filledIds={}; todayNotice=''; savedSessions={};
     if(modal){modal.hidden=true; document.body.classList.remove('p2-modal-open');}
     try{
       if(old==='{}'){localStorage.removeItem(STORE_KEY);marks={};} else {localStorage.setItem(STORE_KEY,old);marks=JSON.parse(old);}

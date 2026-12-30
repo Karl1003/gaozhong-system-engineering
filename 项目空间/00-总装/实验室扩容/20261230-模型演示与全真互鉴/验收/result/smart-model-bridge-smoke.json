@@ -1,0 +1,67 @@
+{
+  "page": "模型演示.html",
+  "checks": {
+    "modelBar": true,
+    "modelBarText": "模型演示记录 0 条 · 切片已做 0/25（通过 0）· 全真 3D 记录 0 条 · 还没有模型演示记录（在粒子积木/拼分子/单位组装/数理深潜保存后会写入）",
+    "kitVisible": true,
+    "templateButtons": 20,
+    "status": "已保存并记入全真实验室",
+    "records": {
+      "count": 1,
+      "first": {
+        "time": "2026-12-30T13:39:56.064Z",
+        "source": "model-kit",
+        "subject": "chem",
+        "stationId": "bench",
+        "experiment": "粒子积木 · 过氧化氢 H₂O₂",
+        "summary": "过氧化氢 H₂O₂（H₂O₂）：4 个模块、3 条球棍；价键自检通过"
+      }
+    },
+    "barAfterSave": "模型演示记录 1 条 · 切片已做 0/25（通过 0）· 全真 3D 记录 1 条 · 最近模型记录：粒子积木 · 过氧化氢 H₂O₂",
+    "allBars": true,
+    "noOverflow": true
+  },
+  "kit": {
+    "formula": "H₂O₂",
+    "atoms": "4",
+    "bonds": "3",
+    "valence": "✓ 价键自检通过：4 个模块、3 条连接，所有原子的成键数都在常见价键数内。 H—O—O—H 书页形结构；O 为 −1 价，O—O 键是过氧化氢易分解的关键。",
+    "note": "拖动空白旋转 · 滚轮缩放 · 拖动原子移动 · 选中原子后点模块库可替换元素（只改颜色与半径）。"
+  },
+  "pages": {
+    "fulllab": {
+      "bar": true,
+      "text": "数据互通：切片已做 0/25（闭环通过 0）· 累计观测 0 · 全真 3D 实验记录 1 条 · 最近全真记录：粒子积木 · 过氧化氢 H₂O₂",
+      "recordCount": 1,
+      "hasModelKit": true
+    },
+    "数学演示.html": {
+      "bar": true,
+      "text": "模型演示记录 1 条 · 切片已做 0/25（通过 0）· 全真 3D 记录 1 条 · 最近模型记录：粒子积木 · 过氧化氢 H₂O₂",
+      "overflowX": false
+    },
+    "化学演示.html": {
+      "bar": true,
+      "text": "模型演示记录 1 条 · 切片已做 1/25（通过 0）· 全真 3D 记录 1 条 · 最近模型记录：粒子积木 · 过氧化氢 H₂O₂",
+      "overflowX": false
+    },
+    "生物演示.html": {
+      "bar": true,
+      "text": "模型演示记录 1 条 · 切片已做 2/25（通过 0）· 全真 3D 记录 1 条 · 最近模型记录：粒子积木 · 过氧化氢 H₂O₂",
+      "overflowX": false
+    }
+  },
+  "afterReload": {
+    "bar": true,
+    "text": "模型演示记录 1 条 · 切片已做 2/25（通过 0）· 全真 3D 记录 1 条 · 最近模型记录：粒子积木 · 过氧化氢 H₂O₂",
+    "recordCount": 1,
+    "latestSource": "model-kit",
+    "latestExperiment": "粒子积木 · 过氧化氢 H₂O₂"
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

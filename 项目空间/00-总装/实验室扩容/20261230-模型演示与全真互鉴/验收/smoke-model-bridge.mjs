@@ -1,0 +1,121 @@
+/* smoke-model-bridge.mjs — 模型演示 ↔ 全真实验室数据互鉴真实 Edge 冒烟
+ * 用法：node smoke-model-bridge.mjs <zones/lab 目录> <输出目录>
+ */
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import os from 'node:os';
+
+const LAB = path.resolve(process.argv[2]);
+const APP = path.resolve(LAB, '..', '..');
+const OUT = path.resolve(process.argv[3]);
+const EDGE = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].find((p) => fs.existsSync(p));
+if (!EDGE) { console.error('msedge.exe not found'); process.exit(2); }
+fs.mkdirSync(OUT, { recursive: true });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml' };
+const server = http.createServer((req, res) => {
+  try {
+    const u = new URL(req.url, 'http://127.0.0.1');
+    if (u.pathname === '/favicon.ico') { res.writeHead(204); res.end(); return; }
+    if (u.pathname === '/api/site') { res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' }); res.end('{}'); return; }
+    const rel = decodeURIComponent(u.pathname.replace(/^\/+/, ''));
+    const fp = rel.startsWith('zones/toolbox/')
+      ? path.join(APP, 'desktop', 'build', 'web-runtime', rel)
+      : path.join(APP, rel);
+    if (!fp.startsWith(APP)) { res.writeHead(403); res.end(); return; }
+    const data = fs.readFileSync(fp);
+    res.writeHead(200, { 'content-type': MIME[path.extname(fp).toLowerCase()] || 'application/octet-stream' });
+    res.end(data);
+  } catch { try { if (!res.headersSent) res.writeHead(404); res.end('not found'); } catch { /* ignore */ } }
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const BASE = 'http://127.0.0.1:' + server.address().port;
+const PORT = 9300 + Math.floor(Math.random() * 500);
+const PROFILE = path.join(os.tmpdir(), 'edge-model-bridge-' + Date.now());
+const edge = spawn(EDGE, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--remote-debugging-port=' + PORT, '--user-data-dir=' + PROFILE, '--window-size=1440,1100', 'about:blank'], { stdio: 'ignore' });
+let wsUrl = null;
+for (let i = 0; i < 60 && !wsUrl; i++) { await sleep(250); try { const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json(); wsUrl = list.find((t) => t.type === 'page')?.webSocketDebuggerUrl; } catch { /* wait */ } }
+if (!wsUrl) { edge.kill(); server.close(); console.error('CDP not reachable'); process.exit(2); }
+const ws = new WebSocket(wsUrl);
+await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+let seq = 0; const pending = new Map(); const events = { exceptions: [], consoleErrors: [], logErrors: [] };
+ws.onmessage = (ev) => {
+  const m = JSON.parse(ev.data);
+  if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); return; }
+  if (m.method === 'Runtime.exceptionThrown') events.exceptions.push(m.params.exceptionDetails.text + ' ' + (m.params.exceptionDetails.exception?.description || ''));
+  if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') events.consoleErrors.push(m.params.args.map((a) => a.value || a.description || '').join(' '));
+  if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error') events.logErrors.push((m.params.entry.url || '') + ' ' + m.params.entry.text);
+};
+const send = (method, params = {}) => new Promise((resolve, reject) => { const id = ++seq; pending.set(id, (m) => (m.error ? reject(new Error(method + ' → ' + JSON.stringify(m.error))) : resolve(m.result))); ws.send(JSON.stringify({ id, method, params })); });
+const evaluate = async (expression) => { const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error('evaluate 失败：' + (r.exceptionDetails.exception?.description || r.exceptionDetails.text)); return r.result.value; };
+const nav = async (page) => {
+  await send('Page.navigate', { url: BASE + '/zones/lab/' + encodeURIComponent(page) });
+  for (let i = 0; i < 80; i++) { await sleep(200); try { if (await evaluate('document.readyState') === 'complete') break; } catch { /* wait */ } }
+  await sleep(900);
+};
+await send('Runtime.enable'); await send('Log.enable'); await send('Page.enable');
+
+const report = { page: '模型演示.html', checks: {}, kit: {}, pages: {}, afterReload: {}, errors: {} };
+
+await nav('模型演示.html');
+report.checks.modelBar = await evaluate(`!!document.querySelector('[data-ldb="model-bar"]')`);
+report.checks.modelBarText = await evaluate(`(document.querySelector('[data-ldb="model-text"]')||{}).textContent||''`);
+await evaluate(`document.getElementById('modelTabKit').click(); 1`);
+await sleep(400);
+report.checks.kitVisible = await evaluate(`document.getElementById('modelKit').style.display !== 'none'`);
+report.checks.templateButtons = await evaluate(`document.querySelectorAll('#mkTemplates [data-tpl]').length`);
+await evaluate(`(document.querySelector('#mkTemplates [data-tpl="h2o2"]')||{click:function(){}}).click(); 1`);
+await sleep(350);
+report.kit = await evaluate(`(function(){
+  return { formula: (document.getElementById('mkFormula')||{}).textContent||'', atoms: (document.getElementById('mkAtoms')||{}).textContent||'',
+    bonds: (document.getElementById('mkBonds')||{}).textContent||'', valence: (document.getElementById('mkValence')||{}).textContent||'',
+    note: (document.getElementById('mkHint')||{}).textContent||'' };
+})()`);
+await evaluate(`document.getElementById('mkSave').click(); 1`);
+await sleep(500);
+report.checks.status = await evaluate(`(document.getElementById('mkStatus')||{}).textContent||''`);
+report.checks.records = await evaluate(`(function(){
+  try { var a = JSON.parse(localStorage.getItem('wb-lab-3d-records-v1') || '[]'); return { count:a.length, first:a[0]||null }; } catch(e){ return { count:-1, error:String(e) }; }
+})()`);
+report.checks.barAfterSave = await evaluate(`(document.querySelector('[data-ldb="model-text"]')||{}).textContent||''`);
+
+await sleep(300);
+let metrics = await send('Page.getLayoutMetrics');
+let cs = metrics.cssContentSize || metrics.contentSize;
+let shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: Math.min(1440, Math.ceil(cs.width)), height: Math.ceil(cs.height), scale: 1 } });
+fs.writeFileSync(path.join(OUT, 'model-kit-h2o2.png'), Buffer.from(shot.data, 'base64'));
+
+await nav('全真实验室.html');
+report.pages.fulllab = await evaluate(`(function(){
+  var t = document.querySelector('[data-ldb="fulllab-text"]');
+  var recs = (function(){ try { return JSON.parse(localStorage.getItem('wb-lab-3d-records-v1') || '[]'); } catch(e){ return []; } })();
+  return { bar: !!document.querySelector('[data-ldb="fulllab-bar"]'), text: t ? t.textContent : '', recordCount: recs.length,
+    hasModelKit: recs.some(function(r){ return r.source === 'model-kit'; }) };
+})()`);
+
+for (const p of ['数学演示.html', '化学演示.html', '生物演示.html']) {
+  await nav(p);
+  report.pages[p] = await evaluate(`(function(){
+    var t = document.querySelector('[data-ldb="model-text"]');
+    return { bar: !!document.querySelector('[data-ldb="model-bar"]'), text: t ? t.textContent : '', overflowX: document.documentElement.scrollWidth > window.innerWidth + 1 };
+  })()`);
+}
+
+await nav('模型演示.html');
+report.afterReload = await evaluate(`(function(){
+  var recs = (function(){ try { return JSON.parse(localStorage.getItem('wb-lab-3d-records-v1') || '[]'); } catch(e){ return []; } })();
+  var t = document.querySelector('[data-ldb="model-text"]');
+  return { bar: !!document.querySelector('[data-ldb="model-bar"]'), text: t ? t.textContent : '', recordCount: recs.length,
+    latestSource: recs[0] && recs[0].source, latestExperiment: recs[0] && recs[0].experiment };
+})()`);
+report.checks.allBars = Object.values(report.pages).every((x) => x.bar) && report.checks.modelBar && report.afterReload.bar;
+report.checks.noOverflow = Object.values(report.pages).every((x) => !x.overflowX);
+report.errors = { exceptions: events.exceptions.slice(), consoleErrors: events.consoleErrors.slice(), logErrors: events.logErrors.slice() };
+report.pass = !!(report.checks.modelBar && report.kit.atoms === '4' && report.kit.bonds === '3' && report.checks.records.count >= 1 && report.checks.records.first.source === 'model-kit' && report.pages.fulllab.hasModelKit && report.checks.allBars && report.checks.noOverflow && events.exceptions.length === 0 && events.consoleErrors.length === 0 && events.logErrors.length === 0);
+fs.writeFileSync(path.join(OUT, 'smart-model-bridge-smoke.json'), JSON.stringify(report, null, 2));
+console.log(JSON.stringify(report, null, 2));
+ws.close(); edge.kill();
+try { server.close(); } catch { /* ignore */ }
+setTimeout(() => { try { fs.rmSync(PROFILE, { recursive: true, force: true }); } catch { /* locked */ } }, 1500);

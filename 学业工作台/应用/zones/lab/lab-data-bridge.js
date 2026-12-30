@@ -8,10 +8,12 @@
   else root.LabDataBridge = factory();
 })(typeof window !== 'undefined' ? window : this, function () {
   'use strict';
-  var VERSION = '1.3.0';
+  var VERSION = '1.4.0';
   var RECORDS_KEY = 'wb-lab-3d-records-v1';
   var MODEL_SOURCES = ['model-kit', 'model-builder', 'lab-units', 'shuli-lab', 'shuli-adv'];
   var SOURCE_LABELS = { 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶', 'full-lab-fp': '全真第一人称', 'fulllab': '全真3D', '3d-core': '3D 内核' };
+  var SOURCE_COLORS = { 'model-kit': '#4aa8ff', 'model-builder': '#35c2a0', 'lab-units': '#f0b35a', 'shuli-lab': '#a98bff', 'shuli-adv': '#ff8a8a', 'full-lab-fp': '#7fe0d0', 'fulllab': '#5fd38d', '3d-core': '#9fb6c9' };
+  var SUBJECT_LABELS = { chem: '化学', phy: '物理', bio: '生物', SX: '数学', WL: '物理', HX: '化学', SW: '生物' };
   var MODEL_LINKS = [
     { id: 'model-kit', label: '粒子积木 · 3D 球棍', href: '模型演示.html#kit' },
     { id: 'model-builder', label: '拼分子', href: '模型演示.html#build' },
@@ -110,6 +112,31 @@
     return records3D(storage).filter(function (r) { return MODEL_SOURCES.indexOf(r.source) >= 0; });
   }
   function sourceLabel(source) { return SOURCE_LABELS[source] || source || '未知来源'; }
+  function subjectLabel(subject) { return SUBJECT_LABELS[subject] || subject || '未分科'; }
+  function countBy(recs, field) {
+    var out = {};
+    (recs || []).forEach(function (r) { var k = r[field] || 'unknown'; out[k] = (out[k] || 0) + 1; });
+    return out;
+  }
+  function recordChartHtml(recs, opts) {
+    var o = opts || {}, list = recs || [];
+    if (!list.length) return '<div data-ldb="record-chart" style="font-size:11.5px;color:#8fb0b8;margin:4px 0">暂无记录可统计</div>';
+    var counts = countBy(list, 'source'), keys = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    var total = list.length;
+    var rows = keys.map(function (k) {
+      var pct = Math.round(counts[k] / total * 100), col = SOURCE_COLORS[k] || '#7fb6c9';
+      return '<div data-ldb-chart-row="' + esc(k) + '" data-count="' + counts[k] + '" style="display:flex;align-items:center;gap:6px;margin:2px 0">' +
+        '<span style="width:76px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(sourceLabel(k)) + '</span>' +
+        '<span style="flex:1;min-width:70px;height:8px;background:rgba(120,180,200,.16);border-radius:4px;overflow:hidden"><i style="display:block;height:8px;width:' + pct + '%;background:' + col + ';border-radius:4px"></i></span>' +
+        '<b style="width:24px;text-align:right">' + counts[k] + '</b></div>';
+    }).join('');
+    var subj = ''; if (o.withSubject) {
+      var sc = countBy(list, 'subject');
+      subj = '<div data-ldb-subject-summary style="margin-top:3px;color:#8fb0b8">学科分布：' + Object.keys(sc).map(function (k) { return subjectLabel(k) + ' ' + sc[k]; }).join(' · ') + '</div>';
+    }
+    return '<div data-ldb="record-chart" data-total="' + total + '" style="font-size:11.5px;margin:4px 0 6px">' +
+      '<div style="color:#8fb0b8;margin-bottom:2px">' + (o.title ? esc(o.title) + ' · ' : '') + '来源分布（共 ' + total + ' 条）</div>' + rows + subj + '</div>';
+  }
   function filterRecords(recs, opts) {
     var o = opts || {}, src = o.source || 'all', st = o.station || 'all';
     return (recs || []).filter(function (r) {
@@ -122,6 +149,7 @@
   function snapshot(storage) {
     var items = summarize(storage), recs = records3D(storage), mrecs = modelRecords(storage), bySubject = {}, byStation = {}, bySource = {};
     recs.forEach(function (r) { var k = r.source || 'unknown'; bySource[k] = (bySource[k] || 0) + 1; });
+    var recordsBySubject = countBy(recs, 'subject'), modelBySubject = countBy(mrecs, 'subject');
     items.forEach(function (it) {
       bySubject[it.subject] = bySubject[it.subject] || { total: 0, done: 0, passed: 0 };
       bySubject[it.subject].total++; if (it.status === 'done') { bySubject[it.subject].done++; if (it.pass === true) bySubject[it.subject].passed++; }
@@ -131,6 +159,7 @@
     var done = items.filter(function (x) { return x.status === 'done'; });
     return { version: VERSION, key: 'wb-lab-slice-*-v1', total: items.length, done: done.length, passed: done.filter(function (x) { return x.pass === true; }).length,
       observations: done.reduce(function (a, x) { return a + x.observations; }, 0), records3D: recs.length, recordsModel: mrecs.length, bySource: bySource,
+      recordsBySubject: recordsBySubject, modelBySubject: modelBySubject,
       bySubject: bySubject, byStation: byStation, items: items, latestRecord3D: recs[0] || null, latestModelRecord: mrecs[0] || null };
   }
   function stationDigest(storage, stationId) {
@@ -263,6 +292,7 @@
       '<ul style="margin:8px 0 4px;padding-left:18px;font-size:12.5px;line-height:1.8">' + rows + '</ul>' +
       '<details data-ldb="fulllab-slices" style="font-size:12px;color:#5f7f86;margin:4px 0"><summary style="cursor:pointer">全部切片清单（' + sn.done + '/' + sn.total + ' 已做，点条目直达）</summary><ul style="margin:4px 0;padding-left:18px;columns:2;column-gap:18px">' + sliceHtml + '</ul></details>' +
       '<details data-ldb="fulllab-records" style="font-size:12px;color:#5f7f86"><summary style="cursor:pointer">全真 3D 工位记录（<span data-ldb-rec-total>' + recs.length + '</span> 条）</summary>' +
+      '<div data-ldb="fulllab-chart-wrap" style="margin-top:6px">' + recordChartHtml(recs, { title: '全部记录', withSubject: true }) + '</div>' +
       '<div data-ldb-rec-filters style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0">' +
       '<label>来源 <select data-ldb-filter-source>' + optionsHtml(sourcePairs, flt.source) + '</select></label>' +
       '<label>工位 <select data-ldb-filter-station>' + optionsHtml(stationPairs, flt.station) + '</select></label>' +
@@ -296,6 +326,7 @@
       '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><strong style="color:var(--accent,#0a7a72)">模型演示 ↔ 全真实验室 · 数据互鉴</strong>' +
       '<span data-ldb="model-text" style="flex:1;min-width:220px">' + esc(modelBarText(sn)) + '</span>' +
       '<button type="button" class="btn small" data-ldb="refresh">刷新</button><a class="btn small" href="全真实验室.html" style="text-decoration:none">去全真实验室</a><a class="btn small" href="模型演示.html" style="text-decoration:none">打开模型演示</a></div>' +
+      '<div data-ldb="model-chart-wrap" style="margin-top:6px">' + recordChartHtml(mrecs, { title: '模型记录', withSubject: true }) + '</div>' +
       '<div style="margin-top:4px;font-size:12px;color:#5f7f86;display:flex;gap:8px;flex-wrap:wrap">' +
       '<details data-ldb="model-records" style="flex:1;min-width:240px"><summary style="cursor:pointer">模型演示记录（' + mrecs.length + ' 条' + (srcCounts ? '：' + esc(srcCounts) : '') + '；来自粒子积木/拼分子/单位组装/数理）</summary><ul style="margin:4px 0;padding-left:18px">' + recordRows(mrecs, 8, true) + '</ul></details>' +
       '<details data-ldb="model-3d-records" style="flex:1;min-width:220px"><summary style="cursor:pointer">全真 3D 实验记录（' + recs.length + ' 条）</summary><ul style="margin:4px 0;padding-left:18px">' + recordRows(recs, 5, true) + '</ul></details></div>' +
@@ -441,7 +472,7 @@
     renderTerminal();
     TERM.lastFocus = TERM.doc.activeElement;
     TERM.shell.classList.add('open'); TERM.shell.setAttribute('aria-hidden', 'false'); TERM.open = true;
-    var closeBtn = TERM.shell.querySelector('[data-flterm-action="close"]');
+    var closeBtn = TERM.shell.querySelector('.flterm-close');
     if (closeBtn && closeBtn.focus) { try { closeBtn.focus(); } catch (e) { /* ignore */ } }
   }
   function closeTerminal() {
@@ -476,6 +507,7 @@
     });
     if (typeof window !== 'undefined') {
       window.addEventListener('ldb:changed', function () { if (TERM.open) renderTerminal(); });
+      window.addEventListener('storage', function () { if (TERM.open) renderTerminal(); });
       doc.addEventListener('keydown', function (e) {
         if (e.key !== 'Escape' || !TERM.open) return;
         if (doc.querySelector('.f3d-overlay.open') || doc.querySelector('.fp-overlay.open')) return;
@@ -535,5 +567,5 @@
     else setTimeout(function () { mount(); }, 0);
     window.addEventListener('storage', function () { mount(); });
   }
-  return { VERSION: VERSION, RECORDS_KEY: RECORDS_KEY, MODEL_SOURCES: MODEL_SOURCES, MODEL_LINKS: MODEL_LINKS, SOURCE_LABELS: SOURCE_LABELS, SLICES: SLICES, STATION_NAMES: STATION_NAMES, STATION_SUBJECT: STATION_SUBJECT, SLICE_TAB: SLICE_TAB, TAB_LABELS: TAB_LABELS, readOne: readOne, summarize: summarize, records3D: records3D, modelRecords: modelRecords, record3D: record3D, sourceLabel: sourceLabel, filterRecords: filterRecords, stationDeepLink: stationDeepLink, snapshot: snapshot, stationDigest: stationDigest, linkGroups: linkGroups, stationPanelHtml: stationPanelHtml, mountStationPanel: mountStationPanel, open3DStation: open3DStation, mount: mount, barText: barText, modelBarText: modelBarText, modelBarHtml: modelBarHtml, renderModelBar: renderModelBar, TERMINAL_VERSION: TERMINAL_VERSION, TERMINAL_LINKS: TERMINAL_LINKS, terminalContext: terminalContext, terminalData: terminalData, terminalHtml: terminalHtml, mountTerminal: mountTerminal, openTerminal: openTerminal, closeTerminal: closeTerminal };
+  return { VERSION: VERSION, RECORDS_KEY: RECORDS_KEY, MODEL_SOURCES: MODEL_SOURCES, MODEL_LINKS: MODEL_LINKS, SOURCE_LABELS: SOURCE_LABELS, SOURCE_COLORS: SOURCE_COLORS, SUBJECT_LABELS: SUBJECT_LABELS, SLICES: SLICES, STATION_NAMES: STATION_NAMES, STATION_SUBJECT: STATION_SUBJECT, SLICE_TAB: SLICE_TAB, TAB_LABELS: TAB_LABELS, readOne: readOne, summarize: summarize, records3D: records3D, modelRecords: modelRecords, record3D: record3D, sourceLabel: sourceLabel, subjectLabel: subjectLabel, countBy: countBy, recordChartHtml: recordChartHtml, filterRecords: filterRecords, stationDeepLink: stationDeepLink, snapshot: snapshot, stationDigest: stationDigest, linkGroups: linkGroups, stationPanelHtml: stationPanelHtml, mountStationPanel: mountStationPanel, open3DStation: open3DStation, mount: mount, barText: barText, modelBarText: modelBarText, modelBarHtml: modelBarHtml, renderModelBar: renderModelBar, TERMINAL_VERSION: TERMINAL_VERSION, TERMINAL_LINKS: TERMINAL_LINKS, terminalContext: terminalContext, terminalData: terminalData, terminalHtml: terminalHtml, mountTerminal: mountTerminal, openTerminal: openTerminal, closeTerminal: closeTerminal };
 });

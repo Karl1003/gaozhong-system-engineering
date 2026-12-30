@@ -1,10 +1,10 @@
 {
-  "time": "2026-12-30T14:23:46.478Z",
-  "page": "http://127.0.0.1:61174/学业工作台/应用/zones/lab/全真实验室.html",
+  "time": "2026-12-30T14:51:06.442Z",
+  "page": "http://127.0.0.1:64002/学业工作台/应用/zones/lab/全真实验室.html",
   "checks": {
     "全真漫游可打开（化学）": {
       "pass": true,
-      "detail": "{\"open\":true,\"subject\":\"chem\",\"renderer\":\"canvas2d-software\",\"x\":7.5,\"y\":8.95,\"z\":8.95,\"ang\":-1.5708,\"pitch\":0,\"zone\":\"实验区走道\",\"target\":null,\"device\":null,\"stationOpen\":null,\"terminal\":{\"x\":5.6,\"z\":10.76,\"range\":3.6},\"nearView\":false,\"done\":[],\"memory\":{},\"helpOpen\":false,\"mapHidden\":false,\"notesOpen\":false,\"annotOpen\":false,\"overhead\":false,\"paused\":false,\"labelsOn\":true,\"perfHud\":false,\"touch\":false,\"ppe\":{},\"fps\":52.9,\"frameMs\":18.92,\"renderMs\":11.3,\"faces\":1569,\"width\":1280,\"height\":760,\"scale\":1,\"frames\":2,\"stations\":6,\"labelStats\":{\"total\":7,\"drawn\":7,\"overlaps\":0,\"safeHits\":0,\"droppedOverlap\":0,\"droppedSafe\":0,\"shifted\":0}}"
+      "detail": "{\"open\":true,\"subject\":\"chem\",\"renderer\":\"canvas2d-software\",\"x\":7.5,\"y\":8.95,\"z\":8.95,\"ang\":-1.5708,\"pitch\":0,\"zone\":\"实验区走道\",\"target\":null,\"device\":null,\"stationOpen\":null,\"terminal\":{\"x\":5.6,\"z\":10.76,\"range\":3.6},\"nearView\":false,\"done\":[],\"memory\":{},\"helpOpen\":false,\"mapHidden\":false,\"notesOpen\":false,\"annotOpen\":false,\"overhead\":false,\"paused\":false,\"labelsOn\":true,\"perfHud\":false,\"touch\":false,\"ppe\":{},\"fps\":49.6,\"frameMs\":20.16,\"renderMs\":10.5,\"faces\":1822,\"width\":1280,\"height\":760,\"scale\":1,\"frames\":2,\"stations\":6,\"labelStats\":{\"total\":7,\"drawn\":7,\"overlaps\":0,\"safeHits\":0,\"droppedOverlap\":0,\"droppedSafe\":0,\"shifted\":0}}"
     },
     "准星对准入口壁挂终端：target=terminal，提示“电子终端”，终端位置登记": {
       "pass": true,
@@ -100,9 +100,9 @@
         "perfHud": false,
         "touch": false,
         "ppe": {},
-        "fps": 238.8,
-        "frameMs": 4.19,
-        "renderMs": 1.1,
+        "fps": 208.3,
+        "frameMs": 4.8,
+        "renderMs": 0.9,
         "faces": 46,
         "width": 1280,
         "height": 760,
@@ -136,7 +136,7 @@
         "scroll": false,
         "doc": false
       },
-      "current": "当前工位化学分析区化学 · 工位 bench · 本工位切片 1/1 · 3D 记录 0 条",
+      "current": "当前工位岛式中央实验台化学 · 工位 bench · 本工位切片 1/1 · 3D 记录 0 条",
       "readout": {
         "badge": "实时",
         "status": "实时读数 · 只读",

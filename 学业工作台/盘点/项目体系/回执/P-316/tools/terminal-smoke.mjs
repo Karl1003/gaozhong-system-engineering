@@ -150,7 +150,7 @@ const chem = await collect();
 report.states.chem = chem;
 await shot('terminal-chem');
 check('默认打开且 aria-hidden=false', chem.open && chem.ariaHidden === 'false');
-check('当前工位=化学分析区 bench（由页面学科解析）', /当前工位\s*化学分析区/.test(chem.current) && /工位 bench/.test(chem.current) && /本工位切片 1\/1/.test(chem.current) && /3D 记录 4 条/.test(chem.current), chem.current);
+check('当前工位=岛式中央实验台 bench（由页面学科解析）', /当前工位\s*岛式中央实验台/.test(chem.current) && /工位 bench/.test(chem.current) && /本工位切片 1\/1/.test(chem.current) && /3D 记录 4 条/.test(chem.current), chem.current);
 check('全局统计 4/25 已做、3 通过、9 观测、5 条 3D 记录', /切片已做\s*4\/25/.test(chem.stats) && /闭环通过\s*3/.test(chem.stats) && /累计观测\s*9/.test(chem.stats) && /3D 记录\s*5/.test(chem.stats), chem.stats);
 check('本工位切片 1 行、进度 100、HX 已通过', chem.sliceCount === 1 && chem.progress === '100' && chem.sliceRows.some((r) => /HX/.test(r) && /titration-ok · 通过/.test(r)), chem.sliceRows.join(' | '));
 check('最近 3 条记录=chem-rec-4/3/2 倒序，排除 chem-rec-1 与 mech-rec-1', chem.recCount === 3 && /chem-rec-4/.test(chem.recs[0]) && /chem-rec-3/.test(chem.recs[1]) && /chem-rec-2/.test(chem.recs[2]) && !chem.recs.join(' ').includes('chem-rec-1') && !chem.recs.join(' ').includes('mech-rec-1'), chem.recs.join(' | '));
@@ -189,7 +189,7 @@ check('点遮罩关闭终端', await evaluate(`!document.getElementById('flTermi
 await evaluate(`document.getElementById('flTerminalOpen').click(); true`);
 await sleep(180);
 const refreshed = await collect();
-check('重开后当前工位回到页面学科默认（化学分析区）', /当前工位\s*化学分析区/.test(refreshed.current), refreshed.current);
+check('重开后当前工位回到页面学科默认（岛式中央实验台）', /当前工位\s*岛式中央实验台/.test(refreshed.current), refreshed.current);
 await evaluate(`document.querySelector('#flTerminal [data-flterm-action="refresh"]').click(); true`);
 await sleep(120);
 check('刷新按钮保持打开且数据不变', await evaluate(`document.getElementById('flTerminal').classList.contains('open') && document.querySelectorAll('#flTerminal [data-flterm-rec="1"]').length===3`));
@@ -200,8 +200,8 @@ await evaluate(`(function(){ if (FullLab.state().subject !== 'bio') FullLab.swit
 await sleep(250);
 const bio = await collect();
 report.states.bio = bio;
-check('页面切生物后打开终端自动认到生物显微区', /当前工位\s*生物显微区/.test(bio.current) && bio.sliceCount === 1 && bio.stBtns.length === 1, JSON.stringify({ current: bio.current, cnt: bio.sliceCount }));
-check('生物显微区无记录回退全库且切片链接=生物演示.html', bio.recCount === 3 && /当前工位暂无 · 全库 5 条/.test(bio.recordTag) && bio.sliceLinks.some((l) => l.href === '生物演示.html'), JSON.stringify({ tag: bio.recordTag, links: bio.sliceLinks }));
+check('页面切生物后打开终端自动认到显微镜室', /当前工位\s*显微镜室/.test(bio.current) && bio.sliceCount === 1 && bio.stBtns.length === 1, JSON.stringify({ current: bio.current, cnt: bio.sliceCount }));
+check('显微镜室无记录回退全库且切片链接=生物演示.html', bio.recCount === 3 && /当前工位暂无 · 全库 5 条/.test(bio.recordTag) && bio.sliceLinks.some((l) => l.href === '生物演示.html'), JSON.stringify({ tag: bio.recordTag, links: bio.sliceLinks }));
 
 await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
 await sleep(300);

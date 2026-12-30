@@ -1,0 +1,1050 @@
+{
+  "time": "2026-12-30T14:51:23.766Z",
+  "page": "http://127.0.0.1:60810/学业工作台/应用/zones/lab/全真实验室.html",
+  "checks": {
+    "全真 3D 漫游打开（化学）· 安全引导入口在场": {
+      "pass": true,
+      "detail": "{\"v3d\":\"1.3.0\",\"vcur\":\"1.3.0\",\"btn\":true}"
+    },
+    "三科 19 站覆盖 15 类真实分区（通用设施共享，化学6/生物6/物理7）": {
+      "pass": true,
+      "detail": "{\"total\":19,\"counts\":[6,6,7],\"kinds\":[\"bench\",\"culture\",\"elec\",\"hood\",\"instrument\",\"mech\",\"micro\",\"modern\",\"optics\",\"ppe\",\"prep\",\"safety\",\"store\",\"thermal\",\"wash\"]}"
+    },
+    "化学 bench 新增电化学实验角 + 恒温水浴（原电池/电镀槽/水浴锅）": {
+      "pass": true,
+      "detail": "{\"devices\":[\"beakerA\",\"beakerB\",\"flask\",\"rod\",\"burner\",\"electro\",\"plating\",\"waterbath\"],\"noteDevices\":[\"beakerA\",\"beakerB\",\"flask\",\"rod\",\"burner\",\"electro\",\"plating\",\"waterbath\"]}"
+    },
+    "化学通风柜新增酯化/回流装置（圆底烧瓶 + 冷凝管 + 接收烧杯）": {
+      "pass": true,
+      "detail": "{\"devices\":[\"bottle\",\"sash\",\"gauge\",\"fan\",\"ester\"],\"names\":[\"玻璃视窗\",\"排风开关\",\"面风速表\",\"试剂瓶\",\"酯化/回流装置（圆底烧瓶 + 冷凝管）\"]}"
+    },
+    "生物准备室新增 PCR 仪与水平电泳槽/稳压电源（分子生物学角）": {
+      "pass": true,
+      "detail": "{\"devices\":[\"slide\",\"dropper\",\"forceps\",\"lamp\",\"pcr\",\"electro\"],\"names\":[\"载玻片与盖玻片\",\"染色滴瓶\",\"镊子与解剖针\",\"台灯\",\"PCR 仪（基因扩增仪）\",\"水平电泳槽与稳压电源\"]}"
+    },
+    "数据桥六工位显示名改为真实实验室场所名（不含“3D 工位/××台”旧口径）": {
+      "pass": true,
+      "detail": "{\"mech\":\"力学实验区（气垫导轨）\",\"elec\":\"电磁学实验区（直流电路）\",\"optics\":\"光学平台（双缝/干涉/偏振）\",\"thermal\":\"热学实验区（量热器）\",\"bench\":\"岛式中央实验台（化学混合）\",\"micro\":\"显微镜室（镜检）\"}"
+    },
+    "安全引导初始态（化学）：4 步全部待完成，0/4，不可跳过判定": {
+      "pass": true,
+      "detail": "{\"subject\":\"chem\",\"subjectLabel\":\"化学\",\"steps\":[{\"id\":\"ppe\",\"title\":\"穿戴本区个人防护\",\"desc\":\"真实实验室准入：按本区要求穿戴护目镜、实验服、手套；点顶部防护按钮或按 C 一键穿戴。\",\"ok\":false,\"note\":\"待完成 · 还缺 护目镜、实验服、手套\",\"go\":\"ppe\",\"goLabel\":\"去入口缓冲区\"},{\"id\":\"waste\",\"title\":\"完成 1 次危废分类\",\"desc\":\"在试剂库（危废暂存区）读出废液名称，投入正确的分类收集桶。\",\"ok\":false,\"note\":\"待完成 · 尚未答对\",\"go\":\"store\",\"goLabel\":\"去试剂库\"},{\"id\":\"safety\",\"title\":\"完成本区安全情景处置\",\"desc\":\"在应急站选择本区真实情景的正确处置方式（先保护人，再处理试剂）。\",\"ok\":false,\"note\":\"待完成 · 尚未作答\",\"go\":\"safety\",\"goLabel\":\"去应急站\"},{\"id\":\"record\",\"title\":\"完成 1 次操作并记入记录本\",\"desc\":\"在任一工位完成一次真实操作并点击「记入记录本」（如危废分类、应急处置或主工位实验）。\",\"ok\":false,\"note\":\"待完成 · 记录本仍为空\",\"go\":\"bench\",\"goLabel\":\"去主工位\"}],\"done\":0,\"total\":4,\"complete\":false}"
+    },
+    "点顶栏「安全引导」打开面板：显示 4 步判定卡、进度 0%、无横向溢出": {
+      "pass": true,
+      "detail": "{\"open\":true,\"aria\":\"false\",\"btnOn\":true,\"sub\":\"化学实验区 · 已完成 0 / 4 · 按顺序完成以下 4 步，全部完成即本次准入通过\",\"steps\":[{\"step\":\"ppe\",\"done\":false,\"text\":\"1 1 · 穿戴本区个人防护 真实实验室准入：按本区要求穿戴护目镜、实验服、手套；点顶部防护按钮或按 C 一键穿戴。 待完成 · 还缺 护目镜、实验服、手套 去入口缓冲区\"},{\"step\":\"waste\",\"done\":false,\"text\":\"2 2 · 完成 1 次危废分类 在试剂库（危废暂存区）读出废液名称，投入正确的分类收集桶。 待完成 · 尚未答对 去试剂库\"},{\"step\":\"safety\",\"done\":false,\"text\":\"3 3 · 完成本区安全情景处置 在应急站选择本区真实情景的正确处置方式（先保护人，再处理试剂）。 待完成 · 尚未作答 去应急站\"},{\"step\":\"record\",\"done\":false,\"text\":\"4 4 · 完成 1 次操作并记入记录本 在任一工位完成一次真实操作并点击「记入记录本」（如危废分类、应急处置或主工位实验）。 待完成 · 记录本仍为空 去主工位\"}],\"prog\":\"0%\",\"docOverflow\":false}"
+    },
+    "引导第 1 步跳转到入口缓冲区（ppe 站）：面板打开并显示防护穿戴": {
+      "pass": true,
+      "detail": "{\"open\":\"ppe\",\"title\":\"入口缓冲区\",\"panelOpen\":true,\"body\":\"点击切换个人防护装备；穿戴状态与本页 2.5D 台面同步，进入各功能区会自动核验。 护目镜 · 未穿戴 实验服 · 未穿戴 手套 · 未穿戴 进入实验区前先穿实验服、戴护目镜与手套；离开前按医疗废物/普通垃圾桶分类脱下。\"}"
+    },
+    "穿戴前：PPE 步骤未完成，提示缺少所需防护": {
+      "pass": true,
+      "detail": "{\"id\":\"ppe\",\"title\":\"穿戴本区个人防护\",\"desc\":\"真实实验室准入：按本区要求穿戴护目镜、实验服、手套；点顶部防护按钮或按 C 一键穿戴。\",\"ok\":false,\"note\":\"待完成 · 还缺 护目镜、实验服、手套\",\"go\":\"ppe\",\"goLabel\":\"去入口缓冲区\"}"
+    },
+    "穿戴门禁可判定：逐项点顶部防护按钮后 PPE 步骤完成（真实状态驱动）": {
+      "pass": true,
+      "detail": "{\"clicks\":[\"goggles\",\"coat\",\"gloves\"],\"task\":{\"id\":\"ppe\",\"title\":\"穿戴本区个人防护\",\"desc\":\"真实实验室准入：按本区要求穿戴护目镜、实验服、手套；点顶部防护按钮或按 C 一键穿戴。\",\"ok\":true,\"note\":\"已完成 · 防护齐全\",\"go\":\"ppe\",\"goLabel\":\"去入口缓冲区\"},\"ppe\":{\"goggles\":true,\"coat\":true,\"gloves\":true}}"
+    },
+    "危废分类可判定：在试剂库选择正确收集桶后 fixed=1，任务第 2 步完成，出现记录按钮": {
+      "pass": true,
+      "detail": "{\"before\":{\"station\":\"store\",\"idx\":0,\"caseName\":\"含 Cu²⁺ 的蓝色废液\",\"answer\":\"heavy\",\"title\":\"试剂库\"},\"after\":{\"station\":\"store\",\"fixed\":1,\"ok\":true,\"body\":\"下一步提示 先判断该废液的主要危险性：含重金属、有毒、强氧化性或有机成分优先于一般酸碱；再点对应分类。 核对危险废物类别：按主要危险性优先，重金属、含毒、氧化性、有机优先于一般酸碱。已正确分类 1 条。 待分类：含 Cu²⁺ 的蓝色废液 含重金属废液 一般无机废液 酸性废液 有机废液 下一条 记入记录本 试剂存放规则 酸与碱分开、氧化剂与还原剂分开、易燃品远离热源；见光易分解的硝酸银避光保存；所有容器标签清楚。\",\"hasRec\":true,\"task\":{\"id\":\"waste\",\"title\":\"完成 1 次危废分类\",\"desc\":\"在试剂库（危废暂存区）读出废液名称，投入正确的分类收集桶。\",\"ok\":true,\"note\":\"已完成 · 已答对 1 题\",\"go\":\"store\",\"goLabel\":\"去试剂库\"}}}"
+    },
+    "安全情景可判定：应急站选择正确处置后显示“处置正确”，任务第 3 步完成": {
+      "pass": true,
+      "detail": "{\"before\":{\"station\":\"safety\",\"title\":\"应急冲淋站\",\"q\":\"浓硫酸少量溅到前臂皮肤，最先应该怎么做？\",\"correctIndex\":0,\"body\":\"下一步提示 先看情境中的危险来源，再按「先保护人、再处理试剂」的原则选择处置方式。 浓硫酸少量溅到前臂皮肤，最先应该怎么做？ 立即用大量流动清水冲洗至少 15 分钟，脱去污染衣物并报告 立刻用 NaOH 稀溶液中和 用干布擦干后继续实验 应急设施位置 洗眼器与应急喷淋位于安全应急区；灭火器、急救箱与吸附材料在出口附近；紧急情况先保护人并立即报告。\"},\"after\":{\"choice\":0,\"body\":\"下一步提示 先看情境中的危险来源，再按「先保护人、再处理试剂」的原则选择处置方式。 浓硫酸少量溅到前臂皮肤，最先应该怎么做？ 立即用大量流动清水冲洗至少 15 分钟，脱去污染衣物并报告 立刻用 NaOH 稀溶液中和 用干布擦干后继续实验 处置正确 先大量清水稀释并冲走酸液，再脱去污染衣物；不要直接涂抹碱液中和。 记入记录本 应急设施位置 洗眼器与应急喷淋位于安全应急区；灭火器、急救箱与吸附材料在出口附近；紧急情况先保护人并立即报告。\",\"hasRec\":true,\"task\":{\"id\":\"safety\",\"title\":\"完成本区安全情景处置\",\"desc\":\"在应急站选择本区真实情景的正确处置方式（先保护人，再处理试剂）。\",\"ok\":true,\"note\":\"已完成 · 应急情景处置正确\",\"go\":\"safety\",\"goLabel\":\"去应急站\"},\"done\":[]}}"
+    },
+    "记录本可判定：点「记入记录本」后 done 含 safety，任务第 4 步完成，4/4 已通过": {
+      "pass": true,
+      "detail": "{\"done\":[\"safety\"],\"task\":{\"subject\":\"chem\",\"subjectLabel\":\"化学\",\"steps\":[{\"id\":\"ppe\",\"title\":\"穿戴本区个人防护\",\"desc\":\"真实实验室准入：按本区要求穿戴护目镜、实验服、手套；点顶部防护按钮或按 C 一键穿戴。\",\"ok\":true,\"note\":\"已完成 · 防护齐全\",\"go\":\"ppe\",\"goLabel\":\"去入口缓冲区\"},{\"id\":\"waste\",\"title\":\"完成 1 次危废分类\",\"desc\":\"在试剂库（危废暂存区）读出废液名称，投入正确的分类收集桶。\",\"ok\":true,\"note\":\"已完成 · 已答对 1 题\",\"go\":\"store\",\"goLabel\":\"去试剂库\"},{\"id\":\"safety\",\"title\":\"完成本区安全情景处置\",\"desc\":\"在应急站选择本区真实情景的正确处置方式（先保护人，再处理试剂）。\",\"ok\":true,\"note\":\"已完成 · 应急情景处置正确\",\"go\":\"safety\",\"goLabel\":\"去应急站\"},{\"id\":\"record\",\"title\":\"完成 1 次操作并记入记录本\",\"desc\":\"在任一工位完成一次真实操作并点击「记入记录本」（如危废分类、应急处置或主工位实验）。\",\"ok\":true,\"note\":\"已完成 · 已记录 1 条\",\"go\":\"bench\",\"goLabel\":\"去主工位\"}],\"done\":4,\"total\":4,\"complete\":true}}"
+    },
+    "安全引导完成态：4/4 已通过，四步全部 ✓，进度 100%，无横向溢出": {
+      "pass": true,
+      "detail": "{\"open\":true,\"sub\":\"化学实验区 · 已完成 4 / 4 · 引导任务已通过，可开始实验\",\"done\":4,\"steps\":[{\"step\":\"ppe\",\"done\":true,\"note\":\"已完成 · 防护齐全\"},{\"step\":\"waste\",\"done\":true,\"note\":\"已完成 · 已答对 1 题\"},{\"step\":\"safety\",\"done\":true,\"note\":\"已完成 · 应急情景处置正确\"},{\"step\":\"record\",\"done\":true,\"note\":\"已完成 · 已记录 1 条\"}],\"prog\":\"100%\",\"bodyOverflow\":false}"
+    },
+    "Esc 分层：只关闭安全引导面板，3D 漫游保持打开（不再连带退出）": {
+      "pass": true,
+      "detail": "{\"open3d\":true,\"taskOpen\":false,\"panelOn\":false,\"btnOn\":false}"
+    },
+    "E01 三科 19 站逐站进入：全部门板可打开、标题与正文非空、0 失配": {
+      "pass": true,
+      "detail": "{\"count\":19,\"missing\":[],\"titles\":[\"chem.ppe=入口缓冲区\",\"chem.bench=岛式中央实验台\",\"chem.hood=通风柜\",\"chem.instrument=定量分析室\",\"chem.store=试剂库\",\"chem.safety=应急冲淋站\",\"bio.ppe=入口缓冲区\",\"bio.prep=生物准备室\",\"bio.micro=显微镜室\",\"bio.culture=无菌操作区\",\"bio.wash=洗消间\",\"bio.safety=应急冲淋站\",\"phy.ppe=入口缓冲区\",\"phy.mech=力学实验区\",\"phy.elec=电磁学实验区\",\"phy.optics=光学平台\",\"phy.thermal=热学实验区\",\"phy.modern=近代物理实验区\",\"phy.safety=用电应急站\"]}"
+    },
+    "新增器材站点实拍：化学中央实验台 / 通风柜 / 生物准备室 3 张": {
+      "pass": true,
+      "detail": "[\"equip-chem-bench\",\"equip-chem-hood\",\"equip-bio-prep\"]"
+    },
+    "新增器材近景实拍：原电池、电镀槽、恒温水浴锅、酯化/回流装置、PCR 仪、水平电泳槽 6 张": {
+      "pass": true,
+      "detail": "[{\"name\":\"device-chem-bench-electro\",\"target\":\"bench\"},{\"name\":\"device-chem-bench-plating\",\"target\":\"bench\"},{\"name\":\"device-chem-bench-waterbath\",\"target\":\"bench\"},{\"name\":\"device-chem-hood-ester\",\"target\":null},{\"name\":\"device-bio-prep-pcr\",\"target\":null},{\"name\":\"device-bio-prep-electro\",\"target\":null}]"
+    },
+    "跨学科切换（化学→生物）时安全引导自动更新为生物区 4 步判定（不悬空/不残留化学状态）": {
+      "pass": true,
+      "detail": "{\"subject\":\"bio\",\"open\":true,\"taskOpen\":true,\"panelOn\":true,\"sub\":\"生物实验区 · 已完成 1 / 4 · 按顺序完成以下 4 步，全部完成即本次准入通过\",\"subjectState\":\"bio\",\"total\":4}"
+    },
+    "收尾回到化学区：3D 仍打开、无残留面板、本区 6 站（全馆 19 站已巡检）、无横向溢出": {
+      "pass": true,
+      "detail": "{\"open\":true,\"subject\":\"chem\",\"stationOpen\":null,\"taskOpen\":false,\"ppe\":{\"goggles\":true,\"coat\":true,\"gloves\":true},\"done\":[\"safety\"],\"stations\":6,\"overflow\":false}"
+    },
+    "全程零 JS 错误 / 零未捕获异常": {
+      "pass": true,
+      "detail": "[]"
+    }
+  },
+  "states": {
+    "sceneInfo": {
+      "stations": {
+        "chem": [
+          {
+            "id": "ppe",
+            "kind": "ppe",
+            "name": "入口缓冲区",
+            "venue": "教学实验室入口缓冲区",
+            "devices": [
+              "mirror",
+              "goggles",
+              "coat",
+              "gloves"
+            ]
+          },
+          {
+            "id": "bench",
+            "kind": "bench",
+            "name": "岛式中央实验台",
+            "venue": "高校基础化学实验室 · 岛式中央实验台：深色环氧树脂台面与挡水边，配容量瓶/滴定台/过滤漏斗/球棍模型等通用器材角",
+            "devices": [
+              "beakerA",
+              "beakerB",
+              "flask",
+              "rod",
+              "burner",
+              "electro",
+              "plating",
+              "waterbath"
+            ]
+          },
+          {
+            "id": "hood",
+            "kind": "hood",
+            "name": "通风柜",
+            "venue": "化学实验室通风柜：玻璃视窗 + 顶部排风管接至吊顶，柜内设制气/尾气吸收装置，挥发或有毒反应只在柜内做。",
+            "devices": [
+              "bottle",
+              "sash",
+              "gauge",
+              "fan",
+              "ester"
+            ]
+          },
+          {
+            "id": "instrument",
+            "kind": "instrument",
+            "name": "定量分析室",
+            "venue": "公共仪器平台 · 定量分析室：天平台、pH 计与双管滴定台分区，负责溶液配制、中和滴定与精密称量。",
+            "devices": [
+              "balance",
+              "phmeter",
+              "buffer",
+              "bottle"
+            ]
+          },
+          {
+            "id": "store",
+            "kind": "store",
+            "name": "试剂库",
+            "venue": "试剂库 / 危化品暂存间：易燃黄、可燃红、腐蚀蓝白、毒害灰白四色危化柜，配试剂架与分类废液桶。",
+            "devices": [
+              "shelf",
+              "barrels",
+              "label"
+            ]
+          },
+          {
+            "id": "safety",
+            "kind": "safety",
+            "name": "应急冲淋站",
+            "venue": "实验室应急冲淋洗眼站",
+            "devices": [
+              "eyewash",
+              "shower",
+              "extinguisher",
+              "aid"
+            ]
+          }
+        ],
+        "bio": [
+          {
+            "id": "ppe",
+            "kind": "ppe",
+            "name": "入口缓冲区",
+            "venue": "教学实验室入口缓冲区",
+            "devices": [
+              "mirror",
+              "goggles",
+              "coat",
+              "gloves"
+            ]
+          },
+          {
+            "id": "prep",
+            "kind": "prep",
+            "name": "生物准备室",
+            "venue": "生物实验室 · 生物准备室：标本制备、试剂配制与提取操作台，配水浴锅、研钵、层析缸与制片染色盘。",
+            "devices": [
+              "slide",
+              "dropper",
+              "forceps",
+              "lamp",
+              "pcr",
+              "electro"
+            ]
+          },
+          {
+            "id": "micro",
+            "kind": "micro",
+            "name": "显微镜室",
+            "venue": "生物实验室 · 显微镜室：暗色防振台垫 + 显微镜 + 玻片盒/镜头纸/香柏油瓶 + 血细胞计数板，弱光观察、先低倍后高倍。",
+            "devices": [
+              "scope",
+              "turret",
+              "slide",
+              "light"
+            ]
+          },
+          {
+            "id": "culture",
+            "kind": "culture",
+            "name": "无菌操作区",
+            "venue": "微生物/细胞无菌操作区（BSL-2）：生物安全柜（前格栅回风 + 顶部 HEPA/排风管）配培养锥形瓶与 37 ℃ 培养箱。",
+            "devices": [
+              "cabinet",
+              "incubator",
+              "burner",
+              "loop",
+              "plates"
+            ]
+          },
+          {
+            "id": "wash",
+            "kind": "wash",
+            "name": "洗消间",
+            "venue": "洗消间：高压蒸汽灭菌锅 + 不锈钢水槽 + 器皿沥干架 + 橙红锐器盒；培养基/玻璃器皿先灭菌再整理。",
+            "devices": [
+              "autoclave",
+              "gauge",
+              "sink",
+              "sharps"
+            ]
+          },
+          {
+            "id": "safety",
+            "kind": "safety",
+            "name": "应急冲淋站",
+            "venue": "生物实验室应急冲淋洗眼站",
+            "devices": [
+              "eyewash",
+              "shower",
+              "extinguisher",
+              "aid"
+            ]
+          }
+        ],
+        "phy": [
+          {
+            "id": "ppe",
+            "kind": "ppe",
+            "name": "入口缓冲区",
+            "venue": "教学实验室入口缓冲区",
+            "devices": [
+              "mirror",
+              "goggles",
+              "coat",
+              "gloves"
+            ]
+          },
+          {
+            "id": "mech",
+            "kind": "mech",
+            "name": "力学实验区",
+            "venue": "高校物理实验中心 · 力学实验区：气垫导轨实验桌 + 后侧仪器挂板（打点计时器/弹簧/单摆/平抛斜槽/向心力演示器）。",
+            "devices": [
+              "track",
+              "cart",
+              "gate",
+              "ruler"
+            ]
+          },
+          {
+            "id": "elec",
+            "kind": "elec",
+            "name": "电磁学实验区",
+            "venue": "电磁学实验区：防静电台垫 + 台后仪器挡板与电源条，配直流电路、感应线圈/磁铁、变压器、多用电表与传感器实验板。",
+            "devices": [
+              "supply",
+              "ammeter",
+              "voltmeter",
+              "resistor",
+              "rheostat",
+              "switch"
+            ]
+          },
+          {
+            "id": "optics",
+            "kind": "optics",
+            "name": "光学平台",
+            "venue": "光学实验区 · 光学隔振平台：黑色阳极氧化面包板（M6 孔阵）+ 隔振支腿，配光具座、激光器、双缝片、偏振片、玻璃砖量角盘与滤光片盒。",
+            "devices": [
+              "bench",
+              "laser",
+              "slit",
+              "screen",
+              "polar"
+            ]
+          },
+          {
+            "id": "thermal",
+            "kind": "thermal",
+            "name": "热学实验区",
+            "venue": "热学与分子动理论实验区：量热器 + 温度计 + 加热器 + 气体注射器/压力表 + 油膜实验水盘。",
+            "devices": [
+              "calorimeter",
+              "thermometer",
+              "heater",
+              "stirrer"
+            ]
+          },
+          {
+            "id": "modern",
+            "kind": "modern",
+            "name": "近代物理实验区",
+            "venue": "近代物理实验室 · 光电效应区：遮光暗箱（背板/顶板/侧板吸光）+ 光电管 + 单色光源 + 微电流计/电压表 + 示波器。",
+            "devices": [
+              "source",
+              "tube",
+              "voltmeter",
+              "galvanometer"
+            ]
+          },
+          {
+            "id": "safety",
+            "kind": "safety",
+            "name": "用电应急站",
+            "venue": "物理实验室用电应急站",
+            "devices": [
+              "eyewash",
+              "shower",
+              "extinguisher",
+              "aid"
+            ]
+          }
+        ]
+      },
+      "bridge": {
+        "mech": "力学实验区（气垫导轨）",
+        "elec": "电磁学实验区（直流电路）",
+        "optics": "光学平台（双缝/干涉/偏振）",
+        "thermal": "热学实验区（量热器）",
+        "bench": "岛式中央实验台（化学混合）",
+        "micro": "显微镜室（镜检）"
+      },
+      "notes": {
+        "bench": {
+          "venue": "高校基础化学实验室 · 岛式中央实验台：深色环氧树脂台面 + 前后挡水边，烧杯/锥形瓶/试管架/铁架台/洗瓶常驻，并设容量瓶/滴定台/过滤漏斗/球棍模型通用器材角；台面左右另设电化学实验角（Zn–Cu 原电池与电镀槽）及恒温水浴锅。",
+          "devices": [
+            "beakerA",
+            "beakerB",
+            "flask",
+            "rod",
+            "burner",
+            "electro",
+            "plating",
+            "waterbath"
+          ],
+          "names": [
+            "烧杯 A",
+            "烧杯 B",
+            "锥形瓶（混合瓶）",
+            "玻璃棒",
+            "酒精灯",
+            "原电池装置（Zn–Cu–稀硫酸）",
+            "电镀槽（CuSO₄ 电镀）",
+            "恒温水浴锅"
+          ]
+        },
+        "hood": {
+          "venue": "化学实验室通风柜：玻璃视窗 + 顶部排风管接至吊顶，柜内设制气/尾气吸收装置与酯化/回流装置（圆底烧瓶 + 斜置冷凝管 + 饱和 Na₂CO₃ 吸收），面风速 0.4–0.8 m/s；挥发性或有毒反应只在柜内做。",
+          "devices": [
+            "sash",
+            "fan",
+            "gauge",
+            "bottle",
+            "ester"
+          ],
+          "names": [
+            "玻璃视窗",
+            "排风开关",
+            "面风速表",
+            "试剂瓶",
+            "酯化/回流装置（圆底烧瓶 + 冷凝管）"
+          ]
+        },
+        "prep": {
+          "venue": "生物实验室 · 生物准备室：制片染色区配载玻片/盖玻片盒、碘液与亚甲基蓝滴瓶、染色盘、镊子解剖针和侧光灯；通用操作区配恒温水浴锅、研钵、层析缸与洋葱根尖培养皿；分子生物学角配 PCR 仪与水平电泳槽/稳压电源（DNA 提取、扩增与鉴定）。",
+          "devices": [
+            "slide",
+            "dropper",
+            "forceps",
+            "lamp",
+            "pcr",
+            "electro"
+          ],
+          "names": [
+            "载玻片与盖玻片",
+            "染色滴瓶",
+            "镊子与解剖针",
+            "台灯",
+            "PCR 仪（基因扩增仪）",
+            "水平电泳槽与稳压电源"
+          ]
+        }
+      }
+    },
+    "taskInitial": {
+      "subject": "chem",
+      "subjectLabel": "化学",
+      "steps": [
+        {
+          "id": "ppe",
+          "title": "穿戴本区个人防护",
+          "desc": "真实实验室准入：按本区要求穿戴护目镜、实验服、手套；点顶部防护按钮或按 C 一键穿戴。",
+          "ok": false,
+          "note": "待完成 · 还缺 护目镜、实验服、手套",
+          "go": "ppe",
+          "goLabel": "去入口缓冲区"
+        },
+        {
+          "id": "waste",
+          "title": "完成 1 次危废分类",
+          "desc": "在试剂库（危废暂存区）读出废液名称，投入正确的分类收集桶。",
+          "ok": false,
+          "note": "待完成 · 尚未答对",
+          "go": "store",
+          "goLabel": "去试剂库"
+        },
+        {
+          "id": "safety",
+          "title": "完成本区安全情景处置",
+          "desc": "在应急站选择本区真实情景的正确处置方式（先保护人，再处理试剂）。",
+          "ok": false,
+          "note": "待完成 · 尚未作答",
+          "go": "safety",
+          "goLabel": "去应急站"
+        },
+        {
+          "id": "record",
+          "title": "完成 1 次操作并记入记录本",
+          "desc": "在任一工位完成一次真实操作并点击「记入记录本」（如危废分类、应急处置或主工位实验）。",
+          "ok": false,
+          "note": "待完成 · 记录本仍为空",
+          "go": "bench",
+          "goLabel": "去主工位"
+        }
+      ],
+      "done": 0,
+      "total": 4,
+      "complete": false
+    },
+    "final": {
+      "open": true,
+      "subject": "chem",
+      "stationOpen": null,
+      "taskOpen": false,
+      "ppe": {
+        "goggles": true,
+        "coat": true,
+        "gloves": true
+      },
+      "done": [
+        "safety"
+      ],
+      "stations": 6,
+      "overflow": false
+    }
+  },
+  "stationSweep": {
+    "opened": [
+      {
+        "subject": "chem",
+        "id": "ppe",
+        "kind": "ppe",
+        "name": "入口缓冲区",
+        "title": "入口缓冲区",
+        "bodyLen": 110,
+        "panelOpen": true
+      },
+      {
+        "subject": "chem",
+        "id": "bench",
+        "kind": "bench",
+        "name": "岛式中央实验台",
+        "title": "岛式中央实验台",
+        "bodyLen": 1403,
+        "panelOpen": true
+      },
+      {
+        "subject": "chem",
+        "id": "hood",
+        "kind": "hood",
+        "name": "通风柜",
+        "title": "通风柜",
+        "bodyLen": 1407,
+        "panelOpen": true
+      },
+      {
+        "subject": "chem",
+        "id": "instrument",
+        "kind": "instrument",
+        "name": "定量分析室",
+        "title": "定量分析室",
+        "bodyLen": 447,
+        "panelOpen": true
+      },
+      {
+        "subject": "chem",
+        "id": "store",
+        "kind": "store",
+        "name": "试剂库",
+        "title": "试剂库",
+        "bodyLen": 207,
+        "panelOpen": true
+      },
+      {
+        "subject": "chem",
+        "id": "safety",
+        "kind": "safety",
+        "name": "应急冲淋站",
+        "title": "应急冲淋站",
+        "bodyLen": 219,
+        "panelOpen": true
+      },
+      {
+        "subject": "bio",
+        "id": "ppe",
+        "kind": "ppe",
+        "name": "入口缓冲区",
+        "title": "入口缓冲区",
+        "bodyLen": 110,
+        "panelOpen": true
+      },
+      {
+        "subject": "bio",
+        "id": "prep",
+        "kind": "prep",
+        "name": "生物准备室",
+        "title": "生物准备室",
+        "bodyLen": 156,
+        "panelOpen": true
+      },
+      {
+        "subject": "bio",
+        "id": "micro",
+        "kind": "micro",
+        "name": "显微镜室",
+        "title": "显微镜室",
+        "bodyLen": 215,
+        "panelOpen": true
+      },
+      {
+        "subject": "bio",
+        "id": "culture",
+        "kind": "culture",
+        "name": "无菌操作区",
+        "title": "无菌操作区",
+        "bodyLen": 164,
+        "panelOpen": true
+      },
+      {
+        "subject": "bio",
+        "id": "wash",
+        "kind": "wash",
+        "name": "洗消间",
+        "title": "洗消间",
+        "bodyLen": 123,
+        "panelOpen": true
+      },
+      {
+        "subject": "bio",
+        "id": "safety",
+        "kind": "safety",
+        "name": "应急冲淋站",
+        "title": "应急冲淋站",
+        "bodyLen": 174,
+        "panelOpen": true
+      },
+      {
+        "subject": "phy",
+        "id": "ppe",
+        "kind": "ppe",
+        "name": "入口缓冲区",
+        "title": "入口缓冲区",
+        "bodyLen": 101,
+        "panelOpen": true
+      },
+      {
+        "subject": "phy",
+        "id": "mech",
+        "kind": "mech",
+        "name": "力学实验区",
+        "title": "力学实验区",
+        "bodyLen": 261,
+        "panelOpen": true
+      },
+      {
+        "subject": "phy",
+        "id": "elec",
+        "kind": "elec",
+        "name": "电磁学实验区",
+        "title": "电磁学实验区",
+        "bodyLen": 191,
+        "panelOpen": true
+      },
+      {
+        "subject": "phy",
+        "id": "optics",
+        "kind": "optics",
+        "name": "光学平台",
+        "title": "光学平台",
+        "bodyLen": 204,
+        "panelOpen": true
+      },
+      {
+        "subject": "phy",
+        "id": "thermal",
+        "kind": "thermal",
+        "name": "热学实验区",
+        "title": "热学实验区",
+        "bodyLen": 244,
+        "panelOpen": true
+      },
+      {
+        "subject": "phy",
+        "id": "modern",
+        "kind": "modern",
+        "name": "近代物理实验区",
+        "title": "近代物理实验区",
+        "bodyLen": 230,
+        "panelOpen": true
+      },
+      {
+        "subject": "phy",
+        "id": "safety",
+        "kind": "safety",
+        "name": "用电应急站",
+        "title": "用电应急站",
+        "bodyLen": 166,
+        "panelOpen": true
+      }
+    ],
+    "missing": [],
+    "ppeGates": [],
+    "shots": [
+      "equip-chem-bench",
+      "equip-chem-hood",
+      "equip-bio-prep"
+    ]
+  },
+  "errors": [],
+  "fail": [],
+  "closeups": [
+    {
+      "name": "device-chem-bench-electro",
+      "state": {
+        "open": true,
+        "subject": "chem",
+        "renderer": "canvas2d-software",
+        "x": 6.78,
+        "y": 5.62,
+        "z": 5.62,
+        "ang": -1.6457,
+        "pitch": -0.4424,
+        "zone": "岛式中央实验台",
+        "target": "bench",
+        "device": null,
+        "stationOpen": null,
+        "terminal": {
+          "x": 5.6,
+          "z": 10.76,
+          "range": 3.6
+        },
+        "nearView": false,
+        "done": [
+          "safety"
+        ],
+        "memory": {
+          "store": {
+            "idx": 0,
+            "fixed": 1,
+            "choice": "heavy",
+            "ok": true
+          },
+          "safety": {
+            "choice": 0
+          }
+        },
+        "helpOpen": false,
+        "mapHidden": false,
+        "notesOpen": false,
+        "annotOpen": false,
+        "overhead": false,
+        "paused": false,
+        "labelsOn": true,
+        "perfHud": false,
+        "touch": false,
+        "ppe": {
+          "goggles": true,
+          "coat": true,
+          "gloves": true
+        },
+        "fps": 110.3,
+        "frameMs": 9.07,
+        "renderMs": 4.5,
+        "faces": 754,
+        "width": 1280,
+        "height": 760,
+        "scale": 1,
+        "frames": 440,
+        "stations": 6,
+        "labelStats": {
+          "total": 0,
+          "drawn": 0,
+          "overlaps": 0,
+          "safeHits": 0,
+          "droppedOverlap": 0,
+          "droppedSafe": 0,
+          "shifted": 0
+        }
+      },
+      "target": "bench"
+    },
+    {
+      "name": "device-chem-bench-plating",
+      "state": {
+        "open": true,
+        "subject": "chem",
+        "renderer": "canvas2d-software",
+        "x": 6.81,
+        "y": 5.91,
+        "z": 5.91,
+        "ang": -1.6705,
+        "pitch": -0.6962,
+        "zone": "岛式中央实验台",
+        "target": "bench",
+        "device": null,
+        "stationOpen": null,
+        "terminal": {
+          "x": 5.6,
+          "z": 10.76,
+          "range": 3.6
+        },
+        "nearView": false,
+        "done": [
+          "safety"
+        ],
+        "memory": {
+          "store": {
+            "idx": 0,
+            "fixed": 1,
+            "choice": "heavy",
+            "ok": true
+          },
+          "safety": {
+            "choice": 0
+          }
+        },
+        "helpOpen": false,
+        "mapHidden": false,
+        "notesOpen": false,
+        "annotOpen": false,
+        "overhead": false,
+        "paused": false,
+        "labelsOn": true,
+        "perfHud": false,
+        "touch": false,
+        "ppe": {
+          "goggles": true,
+          "coat": true,
+          "gloves": true
+        },
+        "fps": 173.8,
+        "frameMs": 5.75,
+        "renderMs": 4.2,
+        "faces": 599,
+        "width": 1280,
+        "height": 760,
+        "scale": 1,
+        "frames": 476,
+        "stations": 6,
+        "labelStats": {
+          "total": 1,
+          "drawn": 0,
+          "overlaps": 0,
+          "safeHits": 1,
+          "droppedOverlap": 0,
+          "droppedSafe": 1,
+          "shifted": 0
+        }
+      },
+      "target": "bench"
+    },
+    {
+      "name": "device-chem-bench-waterbath",
+      "state": {
+        "open": true,
+        "subject": "chem",
+        "renderer": "canvas2d-software",
+        "x": 8.24,
+        "y": 5.66,
+        "z": 5.66,
+        "ang": -1.2827,
+        "pitch": -0.8791,
+        "zone": "岛式中央实验台",
+        "target": "bench",
+        "device": null,
+        "stationOpen": null,
+        "terminal": {
+          "x": 5.6,
+          "z": 10.76,
+          "range": 3.6
+        },
+        "nearView": false,
+        "done": [
+          "safety"
+        ],
+        "memory": {
+          "store": {
+            "idx": 0,
+            "fixed": 1,
+            "choice": "heavy",
+            "ok": true
+          },
+          "safety": {
+            "choice": 0
+          }
+        },
+        "helpOpen": false,
+        "mapHidden": false,
+        "notesOpen": false,
+        "annotOpen": false,
+        "overhead": false,
+        "paused": false,
+        "labelsOn": true,
+        "perfHud": false,
+        "touch": false,
+        "ppe": {
+          "goggles": true,
+          "coat": true,
+          "gloves": true
+        },
+        "fps": 240.9,
+        "frameMs": 4.15,
+        "renderMs": 1.5,
+        "faces": 254,
+        "width": 1280,
+        "height": 760,
+        "scale": 1,
+        "frames": 511,
+        "stations": 6,
+        "labelStats": {
+          "total": 0,
+          "drawn": 0,
+          "overlaps": 0,
+          "safeHits": 0,
+          "droppedOverlap": 0,
+          "droppedSafe": 0,
+          "shifted": 0
+        }
+      },
+      "target": "bench"
+    },
+    {
+      "name": "device-chem-hood-ester",
+      "state": {
+        "open": true,
+        "subject": "chem",
+        "renderer": "canvas2d-software",
+        "x": 3.72,
+        "y": 2.9,
+        "z": 2.9,
+        "ang": -1.3668,
+        "pitch": -0.1804,
+        "zone": "通风柜",
+        "target": null,
+        "device": null,
+        "stationOpen": null,
+        "terminal": {
+          "x": 5.6,
+          "z": 10.76,
+          "range": 3.6
+        },
+        "nearView": false,
+        "done": [
+          "safety"
+        ],
+        "memory": {
+          "store": {
+            "idx": 0,
+            "fixed": 1,
+            "choice": "heavy",
+            "ok": true
+          },
+          "safety": {
+            "choice": 0
+          }
+        },
+        "helpOpen": false,
+        "mapHidden": false,
+        "notesOpen": false,
+        "annotOpen": false,
+        "overhead": false,
+        "paused": false,
+        "labelsOn": true,
+        "perfHud": false,
+        "touch": false,
+        "ppe": {
+          "goggles": true,
+          "coat": true,
+          "gloves": true
+        },
+        "fps": 227.8,
+        "frameMs": 4.39,
+        "renderMs": 3.3,
+        "faces": 438,
+        "width": 1280,
+        "height": 760,
+        "scale": 1,
+        "frames": 545,
+        "stations": 6,
+        "labelStats": {
+          "total": 0,
+          "drawn": 0,
+          "overlaps": 0,
+          "safeHits": 0,
+          "droppedOverlap": 0,
+          "droppedSafe": 0,
+          "shifted": 0
+        }
+      },
+      "target": null
+    },
+    {
+      "name": "device-bio-prep-pcr",
+      "state": {
+        "open": true,
+        "subject": "bio",
+        "renderer": "canvas2d-software",
+        "x": 3.12,
+        "y": 4.77,
+        "z": 4.77,
+        "ang": -1.5005,
+        "pitch": -0.4683,
+        "zone": "生物准备室",
+        "target": null,
+        "device": null,
+        "stationOpen": null,
+        "terminal": {
+          "x": 5.6,
+          "z": 10.76,
+          "range": 3.6
+        },
+        "nearView": false,
+        "done": [],
+        "memory": {},
+        "helpOpen": false,
+        "mapHidden": false,
+        "notesOpen": false,
+        "annotOpen": false,
+        "overhead": false,
+        "paused": false,
+        "labelsOn": true,
+        "perfHud": false,
+        "touch": false,
+        "ppe": {},
+        "fps": 136.4,
+        "frameMs": 7.33,
+        "renderMs": 3,
+        "faces": 518,
+        "width": 1280,
+        "height": 760,
+        "scale": 1,
+        "frames": 577,
+        "stations": 6,
+        "labelStats": {
+          "total": 2,
+          "drawn": 1,
+          "overlaps": 0,
+          "safeHits": 1,
+          "droppedOverlap": 0,
+          "droppedSafe": 1,
+          "shifted": 0
+        }
+      },
+      "target": null
+    },
+    {
+      "name": "device-bio-prep-electro",
+      "state": {
+        "open": true,
+        "subject": "bio",
+        "renderer": "canvas2d-software",
+        "x": 2.16,
+        "y": 4.94,
+        "z": 4.94,
+        "ang": -1.7578,
+        "pitch": -0.4882,
+        "zone": "生物准备室",
+        "target": null,
+        "device": null,
+        "stationOpen": null,
+        "terminal": {
+          "x": 5.6,
+          "z": 10.76,
+          "range": 3.6
+        },
+        "nearView": false,
+        "done": [],
+        "memory": {},
+        "helpOpen": false,
+        "mapHidden": false,
+        "notesOpen": false,
+        "annotOpen": false,
+        "overhead": false,
+        "paused": false,
+        "labelsOn": true,
+        "perfHud": false,
+        "touch": false,
+        "ppe": {},
+        "fps": 196.2,
+        "frameMs": 5.1,
+        "renderMs": 2.5,
+        "faces": 501,
+        "width": 1280,
+        "height": 760,
+        "scale": 1,
+        "frames": 612,
+        "stations": 6,
+        "labelStats": {
+          "total": 2,
+          "drawn": 1,
+          "overlaps": 0,
+          "safeHits": 1,
+          "droppedOverlap": 0,
+          "droppedSafe": 1,
+          "shifted": 0
+        }
+      },
+      "target": null
+    }
+  ],
+  "jsErrorCount": 0,
+  "pass": true
+}

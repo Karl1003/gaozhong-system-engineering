@@ -52,8 +52,9 @@ test('工位解析：三科默认工位、合法切换、非法回退、3D 打�
   assert.strictEqual(B.terminalContext({ subject: 'chem', stationId: 'mech' }).stationId, 'bench');
   assert.strictEqual(B.terminalContext({ state3d: { open: true, subject: 'phy', stationOpen: 'elec' } }).stationId, 'elec');
   assert.strictEqual(B.terminalContext({ state3d: { open: true, subject: 'phy', target: { id: 'optics' } } }).stationId, 'optics');
-  assert.strictEqual(B.terminalContext({ subject: 'bio' }).stationLabel, '生物显微区');
-  Object.values({ mech: '力学实验区', elec: '电磁学实验区', optics: '光学实验区', thermal: '热学实验区', bench: '化学分析区', micro: '生物显微区' }).forEach((v) => assert(!/台/.test(v), v));
+  assert.strictEqual(B.terminalContext({ subject: 'bio' }).stationLabel, '显微镜室');
+  assert.strictEqual(B.terminalContext({ subject: 'chem' }).stationLabel, '岛式中央实验台');
+  Object.values({ mech: '力学实验区', elec: '电磁学实验区', optics: '光学平台', thermal: '热学实验区', bench: '岛式中央实验台', micro: '显微镜室' }).forEach((v) => assert(!/3D 工位|化学分析区|生物显微区|光学实验区/.test(v), v));
   return 'chem/bench bio/micro phy/mech + 3D override';
 });
 
@@ -69,7 +70,7 @@ test('空存储：显示当前工位、未做切片、无 3D 记录、P2 未接�
   assert.strictEqual(d.recentScope, 'none');
   assert.strictEqual(d.station.progress, 0);
   const html = B.terminalHtml(S, { subject: 'chem' });
-  assert(html.includes('data-flterm="current-station"') && html.includes('化学分析区'));
+  assert(html.includes('data-flterm="current-station"') && html.includes('岛式中央实验台'));
   assert(html.includes('未做') && html.includes('当前工位暂无切片') === false);
   assert(html.includes('还没有 3D 工位记录'));
   assert.strictEqual(d.readouts.status, 'not-connected');

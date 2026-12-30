@@ -1,0 +1,546 @@
+{
+  "schema": "shouzhong/p206/backfill-draft/v0.2",
+  "draftKind": "P-200 freeze-period draft, not applied",
+  "date": "2026-12-30",
+  "source": "回执/P-209/prototype/v2/curation.mjs (FIELD_FIXES 23 + TEXT_REPLACEMENTS 2 + NAME_FIXES 4)",
+  "counts": {
+    "total": 29,
+    "fieldFix": 23,
+    "textReplacement": 2,
+    "nameFix": 4
+  },
+  "items": [
+    {
+      "id": "P206-EXAM-0282",
+      "kind": "FIELD_FIX",
+      "name": "二分法",
+      "subject": "数学",
+      "boardId": "SX-B02",
+      "sourceFile": "content/knowledge/boards/SX-B02.json",
+      "cardId": "SX-GN-002",
+      "fields": {
+        "steps": {
+          "old": "验证 f(a)·f(b)<0 且图象在 [a / b] 上连续不断 / 逐个计算中点函数值、保留含零点的那半个区间 / 按精确度比较区间长度是否达标",
+          "next": [
+            "验证 f(a)·f(b)<0 且图象在 [a,b] 上连续不断",
+            "逐个计算中点函数值、保留含零点的那半个区间",
+            "按精确度比较区间长度是否达标"
+          ]
+        },
+        "examples": {
+          "old": "以给定区间与端点函数值符号的表格或数值为载体 / 多出现在「用二分法求方程近似解」的选择题与填空题中",
+          "next": [
+            "以给定区间与端点函数值符号的表格或数值为载体，多出现在「用二分法求方程近似解」的选择题与填空题中"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0287",
+      "kind": "FIELD_FIX",
+      "name": "函数零点存在定理",
+      "subject": "数学",
+      "boardId": "SX-B02",
+      "sourceFile": "content/knowledge/boards/SX-B02.json",
+      "cardId": "SX-GN-007",
+      "fields": {
+        "steps": {
+          "old": "说明 f(x) 在 [a / b] 上的图象连续不断 / 验证 f(a)·f(b)<0 / 需要确定零点个数时再补单调性",
+          "next": [
+            "说明 f(x) 在 [a,b] 上的图象连续不断",
+            "验证 f(a)·f(b)<0",
+            "需要确定零点个数时再补单调性"
+          ]
+        },
+        "examples": {
+          "old": "结合图象连续性的判断为载体 / 常设为「函数 f(x)=…的零点所在区间是」的选择题",
+          "next": [
+            "以区间端点函数值乘积的符号、结合图象连续性的判断为载体，常设为「函数 f(x)=…的零点所在区间是」的选择题，或在解答题中作为确定初始区间的一步"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0328",
+      "kind": "FIELD_FIX",
+      "name": "正弦函数",
+      "subject": "数学",
+      "boardId": "SX-B04",
+      "sourceFile": "content/knowledge/boards/SX-B04.json",
+      "cardId": "SX-GN-074",
+      "fields": {
+        "steps": {
+          "old": "把问题化到 [0 / 2π] 的一个周期内求解 / 用 2kπ 推广到全体实数 / 写成一串区间",
+          "next": [
+            "把问题化到 [0,2π] 的一个周期内求解",
+            "用 2kπ 推广到全体实数",
+            "写成一串区间"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0392",
+      "kind": "FIELD_FIX",
+      "name": "国际单位制",
+      "subject": "物理",
+      "boardId": "WL-B01",
+      "sourceFile": "content/knowledge/boards/WL-B01.json",
+      "cardId": "WL-GN-062",
+      "fields": {
+        "pitfalls": {
+          "old": "把 cm / min / h 当 SI 单位 / 把「国际单位」与「国际单位制单位」混 / 在运算中途换单位导致数量级错误",
+          "next": [
+            "把 cm、g、min、h 当 SI 单位",
+            "把「国际单位」与「国际单位制单位」混",
+            "在运算中途换单位导致数量级错误"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0006",
+      "kind": "FIELD_FIX",
+      "name": "标准状况",
+      "subject": "化学",
+      "boardId": "HX-B01",
+      "sourceFile": "content/knowledge/boards/HX-B01.json",
+      "cardId": "HX-GN-006",
+      "fields": {
+        "pitfalls": {
+          "old": "把25 ℃ / 101 kPa的条件仍按22.4 L·mol⁻¹计算 / 对水 / SO₃ / CCl₄ / 乙醇等在此条件下非气态的物质按气体处理 / 把气体的摩尔体积误用于溶液体积",
+          "next": [
+            "把25 ℃、101 kPa的条件仍按22.4 L·mol⁻¹计算",
+            "对水、SO₃、CCl₄、苯、乙醇等在此条件下非气态的物质按气体处理",
+            "把气体的摩尔体积误用于溶液体积"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0003",
+      "kind": "FIELD_FIX",
+      "name": "电解质",
+      "subject": "化学",
+      "boardId": "HX-B01",
+      "sourceFile": "content/knowledge/boards/HX-B01.json",
+      "cardId": "HX-GN-003",
+      "fields": {
+        "pitfalls": {
+          "old": "把盐酸 / 氨水等混合物当电解质 / 把Cl₂ / SO₂ / CO₂等自身不电离的物质当电解质 / 认为电解质在任何状态下都导电",
+          "next": [
+            "把盐酸、氨水等混合物当电解质",
+            "把Cl₂、SO₂、CO₂等自身不电离的物质当电解质",
+            "认为电解质在任何状态下都导电"
+          ]
+        },
+        "examples": {
+          "old": "以「下列物质属于（或不属于）电解质」的选项表述 / 导电性实验的装置图（干燥NaCl固体、熔融KNO₃、盐酸、蔗糖溶液对比灯泡亮度）以及电离方程式书写为载体 / 实验题中要求解释「固态不导电而熔融导电」的原因",
+          "next": [
+            "以「下列物质属于（或不属于）电解质」的选项表述、导电性实验的装置图（干燥NaCl固体、熔融KNO₃、盐酸、蔗糖溶液对比灯泡亮度）以及电离方程式书写为载体",
+            "实验题中要求解释「固态不导电而熔融导电」的原因"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0010",
+      "kind": "FIELD_FIX",
+      "name": "共价化合物",
+      "subject": "化学",
+      "boardId": "HX-B02",
+      "sourceFile": "content/knowledge/boards/HX-B02.json",
+      "cardId": "HX-GN-011",
+      "fields": {
+        "pitfalls": {
+          "old": "把NaOH / Na₂O₂ / NH₄Cl这类含共价键的离子化合物判成共价化合物 / 把AlCl₃当离子化合物 / 认为共价化合物在熔融状态下都能导电",
+          "next": [
+            "把NaOH、Na₂O₂、NH₄Cl这类含共价键的离子化合物判成共价化合物",
+            "把AlCl₃当离子化合物",
+            "认为共价化合物在熔融状态下都能导电"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0363",
+      "kind": "FIELD_FIX",
+      "name": "基本量",
+      "subject": "物理",
+      "boardId": "WL-B01",
+      "sourceFile": "content/knowledge/boards/WL-B01.json",
+      "cardId": "WL-GN-027",
+      "fields": {
+        "pitfalls": {
+          "old": "把速度 / 加速度当基本量 / 把基本量与基本单位混为一谈 / 误以为国际单位制下基本量只有三个（实为七个）",
+          "next": [
+            "把速度、加速度当基本量",
+            "把基本量与基本单位混为一谈",
+            "误以为国际单位制下基本量只有三个（实为七个）"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0371",
+      "kind": "FIELD_FIX",
+      "name": "力学",
+      "subject": "物理",
+      "boardId": "WL-B01",
+      "sourceFile": "content/knowledge/boards/WL-B01.json",
+      "cardId": "WL-GN-039",
+      "fields": {
+        "pitfalls": {
+          "old": "把热现象 / 电磁现象的运动归入力学的机械运动 / 把力学等同于「力的计算」",
+          "next": [
+            "把热现象、电磁现象的运动归入力学的机械运动",
+            "把力学等同于「力的计算」"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0426",
+      "kind": "FIELD_FIX",
+      "name": "机械能",
+      "subject": "物理",
+      "boardId": "WL-B01",
+      "sourceFile": "content/knowledge/boards/WL-B01.json",
+      "cardId": "WL-GN-176",
+      "fields": {
+        "pitfalls": {
+          "old": "把内能 / 电能算入机械能 / 忘记弹性势能而漏项 / 认为机械能一定守恒",
+          "next": [
+            "把内能、电能算入机械能",
+            "忘记弹性势能而漏项",
+            "认为机械能一定守恒"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0523",
+      "kind": "FIELD_FIX",
+      "name": "系统的状态参量",
+      "subject": "物理",
+      "boardId": "WL-B03",
+      "sourceFile": "content/knowledge/boards/WL-B03.json",
+      "cardId": "WL-GN-330",
+      "fields": {
+        "pitfalls": {
+          "old": "把热量 / 功当状态参量 / 认为一个参量即可确定状态 / 把状态参量与过程量混",
+          "next": [
+            "把热量、功当状态参量",
+            "认为一个参量即可确定状态",
+            "把状态参量与过程量混"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0625",
+      "kind": "FIELD_FIX",
+      "name": "自感系数",
+      "subject": "物理",
+      "boardId": "WL-B04",
+      "sourceFile": "content/knowledge/boards/WL-B04.json",
+      "cardId": "WL-GN-397",
+      "fields": {
+        "pitfalls": {
+          "old": "把 L 与电流 / 电动势混 / 认为 L 随电流变 / 忽略加铁芯可使 L 大增",
+          "next": [
+            "把 L 与电流、电动势混",
+            "认为 L 随电流变",
+            "忽略加铁芯可使 L 大增"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0464",
+      "kind": "FIELD_FIX",
+      "name": "入射角",
+      "subject": "物理",
+      "boardId": "WL-B02",
+      "sourceFile": "content/knowledge/boards/WL-B02.json",
+      "cardId": "WL-GN-203",
+      "fields": {
+        "pitfalls": {
+          "old": "把入射角取为入射线与界面的夹角 / 法线画错导致整体角度偏移 / 入射角与反射角 / 折射角混读",
+          "next": [
+            "把入射角取为入射线与界面的夹角",
+            "法线画错导致整体角度偏移",
+            "入射角与反射角、折射角混读"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0594",
+      "kind": "FIELD_FIX",
+      "name": "压阻效应",
+      "subject": "物理",
+      "boardId": "WL-B04",
+      "sourceFile": "content/knowledge/boards/WL-B04.json",
+      "cardId": "WL-GN-359",
+      "fields": {
+        "steps": {
+          "old": "抓住「受力→应变片形变→电阻率（或阻值）改变→电信号输出」这条链 / 即压阻效应的本质是应力引起电阻变化",
+          "next": [
+            "抓住「受力→应变片形变→电阻率（或阻值）改变→电信号输出」这条链，即压阻效应的本质是应力引起电阻变化"
+          ]
+        },
+        "pitfalls": {
+          "old": "把压阻效应与热敏 / 光敏效应混 / 认为形变只改长度不改变电阻率 / 把金属丝应变片与半导体压阻笼统等同",
+          "next": [
+            "把压阻效应与热敏、光敏效应混",
+            "认为形变只改长度不改变电阻率",
+            "把金属丝应变片与半导体压阻笼统等同"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0023",
+      "kind": "FIELD_FIX",
+      "name": "大量元素",
+      "subject": "生物",
+      "boardId": "SW-B01",
+      "sourceFile": "content/knowledge/boards/SW-B01.json",
+      "cardId": "SW-GN-008",
+      "fields": {
+        "pitfalls": {
+          "old": "把 Fe / Zn 当大量元素（作用重要但含量极少） / 把 Ca 与 B 的地位对调 / 把含量最多的元素 C 与含量最多的化合物水混为一谈",
+          "next": [
+            "把 Fe、Zn 当大量元素（作用重要但含量极少）",
+            "把 Ca 与 B 的地位对调",
+            "把含量最多的元素 C 与含量最多的化合物水混为一谈"
+          ]
+        },
+        "examples": {
+          "old": "以选择题选项表述为载体 / B 等元素列表要求划分大量元素与微量元素",
+          "next": [
+            "以选择题选项表述为载体，典型问法是给出 C、Fe、Zn、Mg、Ca、B 等元素列表要求划分大量元素与微量元素，也以填空要求写出细胞中含量最多的四种元素出现"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0085",
+      "kind": "FIELD_FIX",
+      "name": "原核生物",
+      "subject": "生物",
+      "boardId": "SW-B01",
+      "sourceFile": "content/knowledge/boards/SW-B01.json",
+      "cardId": "SW-GN-302",
+      "fields": {
+        "pitfalls": {
+          "old": "把蓝细菌 / 细菌当真菌 / 认为原核生物都没有细胞壁 / 把拟核当作真正的细胞核",
+          "next": [
+            "把蓝细菌、细菌当真菌",
+            "认为原核生物都没有细胞壁",
+            "把拟核当作真正的细胞核"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0318",
+      "kind": "FIELD_FIX",
+      "name": "五点法",
+      "subject": "数学",
+      "boardId": "SX-B04",
+      "sourceFile": "content/knowledge/boards/SX-B04.json",
+      "cardId": "SX-GN-063",
+      "fields": {
+        "pitfalls": {
+          "old": "直接取 x=0 / π/2 等标准值而忽略相位 φ 与系数 ω 导致整体错位 / 五点取在一个周期内却多取或少取 / 连线时波峰波谷高度与 ±A 不符",
+          "next": [
+            "直接取 x=0、π/2 等标准值而忽略相位 φ 与系数 ω 导致整体错位",
+            "五点取在一个周期内却多取或少取",
+            "连线时波峰波谷高度与 ±A 不符"
+          ]
+        },
+        "examples": {
+          "old": "以「用五点法作出 y=Asin(ωx+φ) 在一个周期内的简图」的解答题 / 以及由图读五点的选择题为载体",
+          "next": [
+            "以「用五点法作出 y=Asin(ωx+φ) 在一个周期内的简图」的解答题、以及由图读五点的选择题为载体"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0298",
+      "kind": "FIELD_FIX",
+      "name": "收入增加",
+      "subject": "数学",
+      "boardId": "SX-B02",
+      "sourceFile": "content/knowledge/boards/SX-B02.json",
+      "cardId": "SX-GN-019",
+      "fields": {
+        "examples": {
+          "old": "作为函数建模与统计题的情境量出现——题干给出收入 / 投资的时间序列数据",
+          "next": [
+            "作为函数建模与统计题的情境量出现——题干给出收入、消费、投资的时间序列数据，要求在解答题中写出函数关系式、求平均变化率或作简单预测"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0354",
+      "kind": "FIELD_FIX",
+      "name": "胡克定律",
+      "subject": "物理",
+      "boardId": "WL-B01",
+      "sourceFile": "content/knowledge/boards/WL-B01.json",
+      "cardId": "WL-GN-012",
+      "fields": {
+        "examples": {
+          "old": "以 F–x 图像（过原点直线） / 加速度计情境为载体 / 实验题「探究弹簧弹力与形变量的关系」主干",
+          "next": [
+            "以 F–x 图像（过原点直线）、弹簧串联与并联、弹簧测力计读数、加速度计情境为载体"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0359",
+      "kind": "FIELD_FIX",
+      "name": "匀变速直线运动",
+      "subject": "物理",
+      "boardId": "WL-B01",
+      "sourceFile": "content/knowledge/boards/WL-B01.json",
+      "cardId": "WL-GN-017",
+      "fields": {
+        "examples": {
+          "old": "以 v-t 图像（倾斜直线） / 追及相遇情境为载体",
+          "next": [
+            "以 v-t 图像（倾斜直线）、先加速后匀速再减速的多过程、追及相遇情境为载体"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0361",
+      "kind": "FIELD_FIX",
+      "name": "重力加速度",
+      "subject": "物理",
+      "boardId": "WL-B01",
+      "sourceFile": "content/knowledge/boards/WL-B01.json",
+      "cardId": "WL-GN-020",
+      "fields": {
+        "examples": {
+          "old": "以打点计时器或光电门测 g 的数据表 / 天体表面 g 的题干为载体",
+          "next": [
+            "以打点计时器或光电门测 g 的数据表、g 随高度与纬度变化、天体表面 g 的题干为载体"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0380",
+      "kind": "FIELD_FIX",
+      "name": "力的合成",
+      "subject": "物理",
+      "boardId": "WL-B01",
+      "sourceFile": "content/knowledge/boards/WL-B01.json",
+      "cardId": "WL-GN-049",
+      "fields": {
+        "examples": {
+          "old": "以两力（或三力）合成的作图与计算题 / 多个力依次合成的矢量图为载体",
+          "next": [
+            "以两力（或三力）合成的作图与计算题、给出夹角求合力大小、多个力依次合成的矢量图为载体"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0719",
+      "kind": "FIELD_FIX",
+      "name": "散文／小说／戏剧文体差异",
+      "subject": "语文",
+      "boardId": "YW-B02",
+      "sourceFile": "content/knowledge/boards/YW-B02.json",
+      "cardId": "YW-B02-09",
+      "fields": {
+        "steps": {
+          "old": "按「虚构与写实、情节完整度、人物典型化程度、冲突呈现方式」四维判文体 / 按该文体的答题角度组织答案：散文抓形散神聚与情思 / 小说抓人物情节环境 / 戏剧抓冲突与台词动作",
+          "next": [
+            "按「虚构与写实、情节完整度、人物典型化程度、冲突呈现方式」四维判文体",
+            "按该文体的答题角度组织答案：散文抓形散神聚与情思，小说抓人物情节环境，戏剧抓冲突与台词动作"
+          ]
+        }
+      }
+    },
+    {
+      "id": "P206-EXAM-0580",
+      "kind": "TEXT_REPLACEMENT",
+      "name": "负载",
+      "subject": "物理",
+      "boardId": "WL-B04",
+      "sourceFile": "content/knowledge/boards/WL-B04.json",
+      "cardId": "WL-GN-134",
+      "pairs": [
+        [
+          "「负载增大」指电阻减小还是增大」",
+          "「负载增大」指电阻减小还是增大"
+        ]
+      ]
+    },
+    {
+      "id": "P206-EXAM-0679",
+      "kind": "TEXT_REPLACEMENT",
+      "name": "核子",
+      "subject": "物理",
+      "boardId": "WL-B06",
+      "sourceFile": "content/knowledge/boards/WL-B06.json",
+      "cardId": "WL-GN-298",
+      "pairs": [
+        [
+          "«核力作用于相邻核子」",
+          "「核力作用于相邻核子」"
+        ]
+      ]
+    },
+    {
+      "id": "P206-EXAM-0820",
+      "kind": "NAME_FIX",
+      "name": "脱水缩",
+      "subject": "未分科",
+      "boardId": "unassigned",
+      "sourceFile": "content/knowledge/unassigned.json",
+      "cardId": "SW-GN-018",
+      "next": "脱水缩合"
+    },
+    {
+      "id": "P206-EXAM-0822",
+      "kind": "NAME_FIX",
+      "name": "氧化型",
+      "subject": "未分科",
+      "boardId": "unassigned",
+      "sourceFile": "content/knowledge/unassigned.json",
+      "cardId": "SW-GN-294",
+      "next": "氧化型辅酶Ⅰ"
+    },
+    {
+      "id": "P206-EXAM-0823",
+      "kind": "NAME_FIX",
+      "name": "类囊",
+      "subject": "未分科",
+      "boardId": "unassigned",
+      "sourceFile": "content/knowledge/unassigned.json",
+      "cardId": "SW-GN-298",
+      "next": "类囊体"
+    },
+    {
+      "id": "P206-EXAM-0824",
+      "kind": "NAME_FIX",
+      "name": "自变",
+      "subject": "未分科",
+      "boardId": "unassigned",
+      "sourceFile": "content/knowledge/unassigned.json",
+      "cardId": "SW-GN-301",
+      "next": "自变量"
+    }
+  ]
+}

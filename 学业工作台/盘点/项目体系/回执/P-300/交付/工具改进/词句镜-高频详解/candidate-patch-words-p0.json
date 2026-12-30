@@ -1,0 +1,14 @@
+{
+  "title": "词句镜 · 高频词详解补录 P0（20 词）",
+  "targets": ["学业工作台/工具链/巧传成范/site/moju-english-details-p0.js（新增）", "学业工作台/工具链/巧传成范/site/lazy-tools.js（改 1 行）"],
+  "evidence": "缺口表 v1：详解 1,756 / 词条 3,846（45.7%），2,090 词无详解",
+  "steps": [
+    { "op": "add_file", "path": "学业工作台/工具链/巧传成范/site/moju-english-details-p0.js", "from": "回执/P-300/交付/工具改进/词句镜-高频详解/moju-english-details-p0.js" },
+    { "op": "replace", "file": "学业工作台/工具链/巧传成范/site/lazy-tools.js",
+      "find": "scripts: ['moju-english-data.js', 'moju-vocab-cards.js', 'modules/words.js'],",
+      "replace": "scripts: ['moju-english-data.js', 'moju-english-details-p0.js', 'moju-vocab-cards.js', 'modules/words.js']," }
+  ],
+  "risk": "低：只向 details 追加 20 个缺失词（按词去重），不改已有 1,756 条",
+  "verify": "node check-words-p0.mjs → 6/6（1756→1776，20 词 8 字段非空，均在词表内）",
+  "rollback": "删除 moju-english-details-p0.js 并还原 lazy-tools.js 那一行"
+}

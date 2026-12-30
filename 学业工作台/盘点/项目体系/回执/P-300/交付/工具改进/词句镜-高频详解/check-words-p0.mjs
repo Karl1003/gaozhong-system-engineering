@@ -1,0 +1,14 @@
+import fs from 'node:fs';import vm from 'node:vm';import path from 'node:path';import { fileURLToPath } from 'node:url';
+const here=path.dirname(fileURLToPath(import.meta.url));const SITE=path.resolve(here,'../../../../../../../工具链/巧传成范/site');
+const sb={window:{}};vm.createContext(sb);vm.runInContext(fs.readFileSync(path.join(SITE,'moju-english-data.js'),'utf8'),sb);const D=sb.window.MOJU_ENGLISH_DATA;
+const before=Object.keys(D.details).length;
+vm.runInContext(fs.readFileSync(path.join(here,'moju-english-details-p0.js'),'utf8'),sb);
+const after=Object.keys(D.details).length;const out=[];const ok=(c,m)=>out.push((c?'✓ ':'✗ ')+m);
+ok(before===1756,'加载前详解 1756（实测 '+before+'）');ok(after===1776,'加载后详解 1776（实测 '+after+'）');
+const words=sb.window.MOJU_ENGLISH_DETAILS_P0.words;ok(words.length===20,'补录 20 词（实测 '+words.length+'）');
+const bad=words.filter(w=>{const d=D.details[w];return !(Array.isArray(d)&&d.length===8&&d.every(x=>String(x).trim()));});
+ok(bad.length===0,'每词 8 字段非空（不合格 '+bad.join(',')+'）');
+ok(words.every(w=>w in D.words),'补录词均在词表内');
+const lazy=fs.readFileSync(path.join(SITE,'lazy-tools.js'),'utf8');
+ok(!lazy.includes('moju-english-details-p0.js'),'当前未加载（补丁未合入）');
+console.log(out.join('\n'));process.exit(out.some(x=>x.startsWith('✗'))?1:0);

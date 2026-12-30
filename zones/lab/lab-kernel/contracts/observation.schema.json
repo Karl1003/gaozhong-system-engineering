@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lab/observation/v2",
+  "title": "有效观测（与运行时状态快照、引擎版本强绑定）",
+  "type": "object",
+  "required": ["schema", "id", "at", "engineVersion", "runStatus", "diagnostics", "snapshot", "metrics"],
+  "properties": {
+    "schema": { "const": "lab/observation/v2" },
+    "id": { "type": "string" },
+    "at": { "type": "integer" },
+    "engineVersion": { "type": "string" },
+    "runStatus": { "const": "ok" },
+    "diagnostics": { "type": "array", "items": { "type": "object" } },
+    "residual": { "type": ["number", "null"] },
+    "snapshot": { "type": "object", "required": ["definitionId", "engineVersion", "state"], "properties": { "definitionId": { "type": "string" }, "engineVersion": { "type": "string" }, "state": { "type": "object" } } },
+    "metrics": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["id", "value", "unit"], "properties": { "id": { "type": "string" }, "value": { "type": "number" }, "unit": { "type": "string" } } } }
+  }
+}

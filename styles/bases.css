@@ -1,0 +1,633 @@
+/* ============================================================
+   bases.css — 守中致通·学业工作台 · 基底样式库
+   版本：A1.0 / 2026-12-08
+   ------------------------------------------------------------
+   用法
+   <html data-base="coldlight" data-theme="night" data-inc="micro kinetic">
+   任意子树可覆盖（这就是「模块级换肤」）：
+   <section class="ui-scope" data-base="paper" data-theme="day">
+   ------------------------------------------------------------
+   十条基底（顺序即默认优先级，主力=默认值，不限制选择）
+  现役：冷光 / 苏维埃波；旧纸/玻璃/台账/牛皮仅兼容旧值，AI 原生与自定义强调色已移除
+   coldlight 冷光·合 / soviet / glass(暂留) / ledger / kraft(暂留)
+   每条都有 day / night 两套令牌，令牌名固定，禁止别名。
+   ============================================================ */
+
+:where([data-base]) {
+  --f-sans: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --f-serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --f-mono: "JetBrains Mono", Consolas, "Cascadia Mono", monospace;
+  --fs: 16px; --lh: 1.72;
+  --sp1: 4px; --sp2: 8px; --sp3: 12px; --sp4: 18px; --sp5: 26px; --sp6: 38px;
+  --dur1: 140ms; --dur2: 260ms; --dur3: 420ms;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  background: var(--bg);
+  color: var(--tx);
+  font: var(--fs)/var(--lh) var(--f-sans);
+}
+
+/* ---------- 1. 纸·合（电子墨水 + 数据墨水 合并） ---------- */
+[data-base="paper"][data-theme="day"] {
+  --bg:#f1ebdb; --panel:#f8f3e5; --tx:#141414; --tx2:#363636; --tx3:#4b4b4b;
+  --line:#8d897c; --acc:#232323; --acc2:#4a4a4a; --on:#f7f5ec;
+  --r:2px; --bw:1px; --shadow:none;
+  --grid:0; --halo:0; --fd:var(--f-serif); --mut:#e7e1cf;
+}
+[data-base="paper"][data-theme="night"] {
+  --bg:#111111; --panel:#191919; --tx:#f2f2f2; --tx2:#cfcfcf; --tx3:#adadad;
+  --line:#3a3a3a; --acc:#e6e6e6; --acc2:#bdbdbd; --on:#111111;
+  --r:2px; --bw:1px; --shadow:none;
+  --grid:0; --halo:0; --fd:var(--f-serif); --mut:#1d1d1d;
+}
+
+/* ---------- 6. 冷光·合（极光 + HUD + 工程蓝图 + 维度层叠） ---------- */
+[data-base="coldlight"][data-theme="day"] {
+  --bg:#d6e1e3; --panel:#e9f0f1; --tx:#0e242b; --tx2:#32525b; --tx3:#3f5c63;
+  --line:#aec4c9; --acc:#0a6e68; --acc2:#1f5f9c; --on:#f7fbfb;
+  --acc3:#2b6f95; --acc4:#ad7a33;
+  --r:2px; --bw:1px; --shadow:0 8px 22px rgba(15,45,52,.20);
+  --grid:.30; --halo:.20; --fd:var(--f-sans); --mut:#c9d7d9;
+  --hue:176; --depth:.35; --eye-veil:rgba(198,210,212,.16);
+}
+[data-base="coldlight"][data-theme="night"] {
+  --bg:#02060b; --panel:#061018; --tx:#e7f6f4; --tx2:#92aeaf; --tx3:#6d898d;
+  --line:#132b35; --acc:#3df2d4; --acc2:#6fb4ff; --on:#021310;
+  --acc3:#5b9bd5; --acc4:#e0b070;
+  --r:2px; --bw:1px; --shadow:0 12px 30px rgba(0,0,0,.55);
+  --grid:.50; --halo:.46; --fd:var(--f-sans); --mut:#0a141b;
+  --hue:172; --depth:.7; --eye-veil:rgba(2,8,12,.11);
+}
+
+/* ---------- 7. 苏维埃波（构成主义海报） ---------- */
+[data-base="soviet"][data-theme="day"] {
+  --bg:#e5dac3; --panel:#ede3cd; --tx:#261d15; --tx2:#4d4336; --tx3:#5c5244;
+  --line:#2a2018; --acc:#a93426; --acc2:#261d15; --on:#f2e8d2;
+  --r:0px; --bw:2px; --shadow:none;
+  --grid:0; --halo:0; --fd:var(--f-sans); --mut:#dacbb0;
+  --eye-veil:rgba(188,174,148,.17);
+  --blue:var(--acc); --teal:var(--acc2); --amber:var(--acc); --violet:var(--tx); --rose:var(--acc);
+  --blue-weak:color-mix(in srgb, var(--acc) 10%, transparent); --blue-line:color-mix(in srgb, var(--acc) 30%, transparent);
+  --amber-weak:color-mix(in srgb, var(--acc) 10%, transparent); --amber-line:color-mix(in srgb, var(--acc) 30%, transparent);
+  --rose-weak:color-mix(in srgb, var(--acc) 10%, transparent); --violet-weak:transparent;
+}
+[data-base="soviet"][data-theme="night"] {
+  --bg:#14110f; --panel:#1d1916; --tx:#e8dfcc; --tx2:#c2b59f; --tx3:#a19582;
+  --line:#4a4035; --acc:#c93628; --acc2:#e8dcc6; --on:#f7f0dd;
+  --r:0px; --bw:2px; --shadow:none;
+  --grid:0; --halo:0; --fd:var(--f-sans); --mut:#2a231b;
+  --eye-veil:rgba(12,9,7,.11);
+  --blue:var(--acc); --teal:var(--acc2); --amber:var(--acc); --violet:var(--tx); --rose:var(--acc);
+  --blue-weak:color-mix(in srgb, var(--acc) 16%, transparent); --blue-line:color-mix(in srgb, var(--acc) 40%, transparent);
+  --amber-weak:color-mix(in srgb, var(--acc) 16%, transparent); --amber-line:color-mix(in srgb, var(--acc) 40%, transparent);
+  --rose-weak:color-mix(in srgb, var(--acc) 16%, transparent); --violet-weak:transparent;
+}
+
+/* ---------- 8. 玻璃拟态（暂留） ---------- */
+[data-base="glass"][data-theme="day"] {
+  --bg:#eaf0f7; --panel:#ffffff; --tx:#14202e; --tx2:#5a6b7c; --tx3:#616e79;
+  --line:#dbe3ec; --acc:#338de0; --acc2:#8f7bff; --on:#ffffff;
+  --r:16px; --bw:1px; --shadow:0 6px 24px rgba(40,70,110,.10);
+  --grid:0; --halo:.3; --fd:var(--f-sans); --mut:#f2f7fd;
+  --glass:.62; --blur:14px;
+}
+[data-base="glass"][data-theme="night"] {
+  --bg:#0e1620; --panel:#16212d; --tx:#e8f2ff; --tx2:#a6b8c9; --tx3:#7b8d9e;
+  --line:#2a3a4c; --acc:#6cc4ff; --acc2:#b9a7ff; --on:#081018;
+  --r:16px; --bw:1px; --shadow:0 8px 30px rgba(0,0,0,.34);
+  --grid:0; --halo:.36; --fd:var(--f-sans); --mut:#1b2733;
+  --glass:.42; --blur:16px;
+}
+
+/* ---------- 9. 工程台账 ---------- */
+[data-base="ledger"][data-theme="day"] {
+  --bg:#f5f2e9; --panel:#fffdf7; --tx:#22303a; --tx2:#5b6a72; --tx3:#657075;
+  --line:#cfc9ba; --acc:#2f5d62; --acc2:#a9773c; --on:#ffffff;
+  --r:2px; --bw:1px; --shadow:none;
+  --grid:0; --halo:0; --fd:var(--f-sans); --mut:#eae4d6;
+}
+[data-base="ledger"][data-theme="night"] {
+  --bg:#12181a; --panel:#182025; --tx:#e6eef0; --tx2:#a8b6bc; --tx3:#7d8b92;
+  --line:#2b383e; --acc:#7fbcbf; --acc2:#d8a86a; --on:#0c1214;
+  --r:2px; --bw:1px; --shadow:none;
+  --grid:0; --halo:0; --fd:var(--f-sans); --mut:#1d262a;
+}
+
+/* ---------- 10. 档案牛皮（暂留） ---------- */
+[data-base="kraft"][data-theme="day"] {
+  --bg:#e8dcc6; --panel:#f3ead6; --tx:#2b2118; --tx2:#6b5b45; --tx3:#6c604d;
+  --line:#cbb994; --acc:#8c3f2b; --acc2:#3f5a4a; --on:#f7f0dd;
+  --r:4px; --bw:1px; --shadow:0 1px 2px rgba(70,50,20,.10);
+  --grid:0; --halo:0; --fd:var(--f-serif); --mut:#ded0b4;
+}
+[data-base="kraft"][data-theme="night"] {
+  --bg:#17130f; --panel:#1e1914; --tx:#efe6d6; --tx2:#bbaa90; --tx3:#8e816b;
+  --line:#3a2f24; --acc:#d4795c; --acc2:#7f9c8a; --on:#171009;
+  --r:4px; --bw:1px; --shadow:0 4px 18px rgba(0,0,0,.30);
+  --grid:0; --halo:0; --fd:var(--f-serif); --mut:#271f18;
+}
+
+/* 基底字族：一套基底一套正文字体。标题字族走 config/fonts.css 的 --font-display，
+   不在这里顶掉，避免全局标题字体设置与分场景角色失效。 */
+[data-base="coldlight"] { --font-body: 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif; }
+[data-base="paper"]     { --font-body: 'Songti SC', SimSun, 'Microsoft YaHei', serif; }
+[data-base="soviet"]    { --font-body: SimHei, 'Microsoft YaHei', sans-serif; }
+[data-base="glass"]     { --font-body: 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif; }
+[data-base="ledger"]    { --font-body: Consolas, 'Microsoft YaHei', monospace; }
+[data-base="kraft"]     { --font-body: KaiTi, 'Kaiti SC', 'Microsoft YaHei', serif; }
+
+html[data-base] body,
+html[data-base] .card,
+html[data-base] .ui-card { font-family: var(--font-body); }
+
+/* ============================================================
+   组件层：与基底无关，只读令牌。业务页一律复用 .ui-*
+   ============================================================ */
+.ui-scope, .ui-page { background: var(--bg); color: var(--tx); }
+
+.ui-card {
+  background: var(--panel); border: var(--bw) solid var(--line);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: var(--sp4);
+}
+.ui-card--flat { box-shadow: none; }
+.ui-card--hair { border-width: 1px; }
+
+.ui-h1 { font: 600 calc(var(--fs) * 1.6)/1.28 var(--fd); margin: 0 0 var(--sp2); letter-spacing: -.01em; }
+.ui-h2 { font: 600 calc(var(--fs) * 1.18)/1.35 var(--fd); margin: 0 0 var(--sp2); }
+.ui-sub { color: var(--tx2); font-size: calc(var(--fs) * .82); margin: 0 0 var(--sp3); }
+.ui-meta { color: var(--tx3); font: calc(var(--fs) * .7)/1.6 var(--f-mono); letter-spacing: .04em; }
+
+.ui-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: calc(var(--fs) * .84)/1 var(--f-sans); color: var(--tx);
+  background: transparent; border: var(--bw) solid var(--line);
+  border-radius: calc(var(--r) * .5); padding: 7px 12px; cursor: pointer;
+  transition: transform var(--dur1) var(--ease), background var(--dur1) linear, border-color var(--dur1) linear;
+}
+.ui-btn--pri { background: var(--acc); border-color: var(--acc); color: var(--on); font-weight: 600; }
+.ui-btn--ghost { border-color: transparent; color: var(--tx2); }
+.ui-btn:focus-visible { outline: 2px solid var(--acc2); outline-offset: 2px; }
+
+.ui-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font: calc(var(--fs) * .68)/1 var(--f-mono); color: var(--tx2);
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 8px;
+}
+.ui-kbd { font: calc(var(--fs) * .7)/1 var(--f-mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 2px 5px; }
+
+.ui-table { width: 100%; border-collapse: collapse; font-size: calc(var(--fs) * .8); }
+.ui-table th {
+  text-align: left; font: 600 calc(var(--fs) * .66)/1.9 var(--f-mono);
+  color: var(--tx2); letter-spacing: .06em; border-bottom: var(--bw) solid var(--line); padding: 2px 6px;
+}
+.ui-table td { padding: 4px 6px; border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.ui-table td.n, .ui-table th.n { text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+
+.ui-rule { height: 1px; background: var(--line); border: 0; margin: var(--sp4) 0; }
+
+/* 基底签名：冷光＝深空底 + 青白细线网格 + 四角刻度 + 扫描线 + 等宽读数 + 边框微光。
+   网格铺在 body::before 上（html::before 会被 body 的实底盖住）；卡片是半透明玻璃，不是白纸。 */
+html[data-base="coldlight"] body {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--acc) 10%, transparent) 0, transparent 42%),
+    linear-gradient(180deg, color-mix(in srgb, var(--acc2) 8%, transparent) 0, transparent 55%),
+    linear-gradient(180deg, var(--bg), #03070a 94%);
+  background-attachment: fixed;
+}
+
+/* 网格：40px 细线 + 200px 主网格；强度随 --grid */
+html[data-base="coldlight"] body::before {
+  content: ""; display: block; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--acc) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--acc) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in srgb, var(--acc) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--acc) 9%, transparent) 1px, transparent 1px);
+  background-size: 200px 200px, 200px 200px, 40px 40px, 40px 40px;
+  opacity: calc(.28 + var(--grid) * .6);
+  mask-image: linear-gradient(180deg, #000 0 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0 92%, transparent 100%);
+}
+html[data-base="coldlight"] body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: linear-gradient(105deg, transparent 0 42%, color-mix(in srgb, var(--acc2) 10%, transparent) 50%, transparent 58%);
+  opacity: .7;
+}
+html[data-base="coldlight"] .app { position: relative; z-index: 1; background: transparent; }
+
+/* 静态扫描线：固定一道横线，任何一帧截图都能看到（动的那条在 .page::after） */
+
+/* 冷边：深空底上的直线边廓冷光，收敛不刺眼 */
+[data-base="coldlight"]::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 10%, transparent) 0, transparent 16%);
+  opacity: calc(var(--halo) * .55);
+}
+html[data-base="coldlight"]::after { position: fixed; }
+
+/* 四角刻度：每个角两笔，内缩 10px */
+[data-base="coldlight"] .page { position: relative; }
+[data-base="coldlight"] .page::before {
+  content: ""; position: absolute; inset: 8px; pointer-events: none; z-index: 2;
+  background-image:
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc)),
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc)),
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc)),
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc));
+  background-size: 18px 1px, 1px 18px, 18px 1px, 1px 18px, 18px 1px, 1px 18px, 18px 1px, 1px 18px;
+  background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom;
+  background-repeat: no-repeat;
+  opacity: .85;
+}
+
+/* 扫描线已撤：一条会动的青白带横掠正文，压字、抢焦点，用户判它别扭 */
+
+/* 玻璃面板：半透明 + 背透 + 边框微光；字仍压在深底上，对比不掉 */
+html[data-base="coldlight"] .card,
+html[data-base="coldlight"] .ui-card {
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: color-mix(in srgb, var(--acc) 30%, var(--line));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--acc) 12%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--acc) 8%, transparent),
+    0 10px 24px rgba(0, 0, 0, calc(var(--depth) * .30));
+}
+html[data-base="coldlight"] .page-head h1 {
+  text-shadow: 0 0 26px color-mix(in srgb, var(--acc) 32%, transparent);
+}
+html[data-base="coldlight"] .card::after {
+  content: ""; position: absolute; inset: -1px; pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--acc) 18%, transparent); border-radius: inherit;
+}
+html[data-base="coldlight"] .rail,
+html[data-base="coldlight"] .topbar {
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: var(--r);
+}
+html[data-base="coldlight"] .nav button,
+html[data-base="coldlight"] .search,
+html[data-base="coldlight"] .search-pop,
+html[data-base="coldlight"] .theme-btn { border-radius: var(--r); }
+html[data-base="coldlight"] .brand-mark {
+  border-radius: var(--r);
+  background: linear-gradient(135deg, var(--acc), var(--acc2));
+}
+html[data-base="coldlight"] .hero::after,
+html[data-base="coldlight"] .overview-hero::after,
+html[data-base="coldlight"] .periodic-hero::before,
+html[data-base="coldlight"] .periodic-hero::after {
+  border-radius: 0;
+  filter: none;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--acc2) 18%, transparent) 0, transparent 58%);
+}
+html[data-base="coldlight"] .hero,
+html[data-base="coldlight"] .overview-hero,
+html[data-base="coldlight"] .periodic-hero {
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  border-color: color-mix(in srgb, var(--acc) 30%, var(--line));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc) 14%, transparent), 0 10px 24px rgba(0, 0, 0, calc(var(--depth, .5) * .3));
+}
+html[data-base="coldlight"] .hero::before,
+html[data-base="coldlight"] .overview-hero::before,
+html[data-base="coldlight"] .periodic-hero::before {
+  content: ""; position: absolute; inset: 10px; pointer-events: none;
+  background-image:
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc)),
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc)),
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc)),
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc));
+  background-size: 16px 1px, 1px 16px, 16px 1px, 1px 16px, 16px 1px, 1px 16px, 16px 1px, 1px 16px;
+  background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom;
+  background-repeat: no-repeat; opacity: .9;
+}
+
+/* 等宽读数：编号、计数、页头眉题、表内数字 */
+html[data-base="coldlight"] .pill,
+html[data-base="coldlight"] .kicker,
+html[data-base="coldlight"] .page-head .sub,
+html[data-base="coldlight"] .own-count,
+html[data-base="coldlight"] .count b,
+html[data-base="coldlight"] .nav .count,
+html[data-base="coldlight"] table td.n,
+html[data-base="coldlight"] table th.n {
+  font-family: var(--f-mono); font-variant-numeric: tabular-nums; letter-spacing: .05em;
+}
+html[data-base="coldlight"] .page-head h1,
+html[data-base="coldlight"] .section-title h2 { letter-spacing: .06em; }
+html[data-base="coldlight"] .pill,
+html[data-base="coldlight"] .chip,
+html[data-base="coldlight"] .btn,
+html[data-base="coldlight"] .fold-hint,
+html[data-base="coldlight"] .task .tag,
+html[data-base="coldlight"] .kind-tabs button,
+html[data-base="coldlight"] .subject-tabs button,
+html[data-base="coldlight"] .group-tabs button,
+html[data-base="coldlight"] .logic-branch,
+html[data-base="coldlight"] .logic-tag,
+html[data-base="coldlight"] .ct-ladder span,
+html[data-base="coldlight"] .ct-mol { border-radius: var(--r); }
+html[data-base="coldlight"] .progress,
+html[data-base="coldlight"] .progress i { border-radius: 0; }
+html[data-base="coldlight"] .hero,
+html[data-base="coldlight"] .overview-hero,
+html[data-base="coldlight"] .periodic-hero,
+html[data-base="coldlight"] .periodic-stat,
+html[data-base="coldlight"] .pg-metric,
+html[data-base="coldlight"] .stat,
+html[data-base="coldlight"] .task,
+html[data-base="coldlight"] .flow .step,
+html[data-base="coldlight"] .tool-group,
+html[data-base="coldlight"] .method-card,
+html[data-base="coldlight"] .board-card,
+html[data-base="coldlight"] .tool-card,
+html[data-base="coldlight"] .ct-cat,
+html[data-base="coldlight"] .ct-el,
+html[data-base="coldlight"] .ans-card,
+html[data-base="coldlight"] .bibei-bar,
+html[data-base="coldlight"] .bibei-voice,
+html[data-base="coldlight"] .wb-figure,
+html[data-base="coldlight"] .brief-judge,
+html[data-base="coldlight"] .sec-card,
+html[data-base="coldlight"] .dash-block,
+html[data-base="coldlight"] .rec-card,
+html[data-base="coldlight"] .wb-fab,
+html[data-base="coldlight"] #wb-export-panel,
+html[data-base="coldlight"] select,
+html[data-base="coldlight"] input { border-radius: var(--r); }
+html[data-base="coldlight"] .check,
+html[data-base="coldlight"] .ct-dot { border-radius: 2px; }
+html[data-base="coldlight"] .brand-ver,
+html[data-base="coldlight"] .search-pop .type,
+html[data-base="coldlight"] .ct-eq,
+html[data-base="coldlight"] .ans-block > span,
+html[data-base="coldlight"] .ans-ans { border-radius: var(--r); }
+html[data-base="coldlight"] :is(.subtable-frame,.tb-book,.subject-subtable-card,.flow .step,.chain-view,.face-sides>div,.face-dim,.build-tri-card,.build-human-item,.pr-source,.pr-toolbar,.pr-passage,.pr-opt,.pr-step,.pr-answer,.pr-result,.pr-side-card,.rec-card,.dash-mini,.tp-chain li,.tp-dossier,.tp-dimcard,.tp-matrix-wrap,.tp-item,.tp-edge,.tp-deep-sec,.logic-step,.logic-chain,.logic-level,.logic-panel,.logic-card-node,.pg-sug,.pg-empty,.pg-rmetrics>div,.pg-steps>div,.tool-group,.tool-embed,.kn-browse,.kn-node,.logic-entry,.logic-card,.tri-overview,.tri-rail) { border-radius: var(--r); }
+html[data-base="coldlight"] :is(.pr-tag,.pr-chip,.tp-chain-n,.tp-slot,.tp-tool-dot,.logic-branch,.logic-tag,.pg-badge,.pg-rsubs span,.fold-hint,.status-dot) { border-radius: 2px; }
+html[data-base="coldlight"] :is(.progress,.pg-meter,.pg-taskbar,.progress i,.pg-meter i) { border-radius: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-base="coldlight"] .page::after { animation: none; top: 30%; }
+}
+[data-base="coldlight"] .ui-card { position: relative; z-index: 1; }
+
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(45% 32% at 12% 8%, color-mix(in srgb, var(--acc) 30%, transparent), transparent 70%),
+    radial-gradient(40% 30% at 88% 22%, color-mix(in srgb, var(--acc2) 24%, transparent), transparent 70%);
+  opacity: var(--halo);
+}
+
+[data-base="glass"] .ui-card {
+  background: color-mix(in srgb, var(--panel) calc(var(--glass) * 100%), transparent);
+  backdrop-filter: blur(var(--blur)) saturate(1.2);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(1.2);
+}
+
+[data-base="soviet"] .ui-card { border-width: var(--bw); }
+[data-base="soviet"] .ui-h1,
+[data-base="soviet"] .ui-h2 { text-transform: none; letter-spacing: .01em; }
+[data-base="soviet"] .ui-btn--pri { border-radius: 0; }
+
+/* ---------- 配方落地：形状、线宽、层次区分，颜色令牌不动 ---------- */
+
+/* 纸：装订线分阅读顺序，铅字排版定字族，水墨晕染留在标题边缘 */
+[data-base="paper"] .page-head { border-left: 3px solid var(--line); padding-left: 12px; }
+[data-base="paper"] .section-title { border-left: 3px solid var(--line); padding-left: 10px; }
+[data-base="paper"] .page-head h1,
+[data-base="paper"] .section-title h2 { font-family: var(--f-serif); letter-spacing: .02em; }
+[data-base="paper"] .pill { border-radius: 2px; }
+[data-base="paper"] .card,
+[data-base="paper"] .ui-card { border-width: var(--bw); box-shadow: var(--shadow); }
+
+/* 自然：柔光圆角贯穿面板，亚克力分层留间距，背景层让位前景 */
+[data-base="glass"] .card,
+[data-base="glass"] .ui-card {
+  border-radius: var(--r);
+  border-color: color-mix(in srgb, var(--line) 70%, transparent);
+  box-shadow: var(--shadow);
+}
+[data-base="glass"] .pill { border-radius: 999px; }
+[data-base="glass"] .section-title { margin-bottom: 10px; }
+
+/* 台账：账本格线对齐数字位，印章色标落眉标，复写纸分层用叠边表达 */
+[data-base="ledger"] .card,
+[data-base="ledger"] .ui-card {
+  box-shadow: 4px 4px 0 -2px color-mix(in srgb, var(--tx) 10%, transparent);
+}
+[data-base="ledger"] .page-head h1,
+[data-base="ledger"] .section-title h2 { font-family: var(--f-sans); letter-spacing: .01em; }
+[data-base="ledger"] table th,
+[data-base="ledger"] .ui-table th { border-bottom: 2px solid var(--line); }
+[data-base="ledger"] table td,
+[data-base="ledger"] .ui-table td { border-bottom-style: dotted; }
+[data-base="ledger"] table td.n,
+[data-base="ledger"] table th.n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+[data-base="ledger"] .pill { border-radius: 2px; font-family: var(--f-mono); letter-spacing: .04em; }
+
+/* 牛皮：手绘线勾边卡片标题，橡皮章印记直角落角，便签叠层压角 */
+[data-base="kraft"] .card,
+[data-base="kraft"] .ui-card {
+  border: var(--bw) solid var(--line);
+  box-shadow: var(--shadow);
+  background-image: repeating-linear-gradient(0deg, rgba(120,90,50,.045) 0 1px, transparent 1px 3px);
+}
+[data-base="kraft"] .section-title h2 { font-family: var(--f-serif); }
+[data-base="kraft"] .pill { border-radius: 0; }
+
+/* ---------- 2026-12-16 基底质感强化 ---------- */
+/* 冷光：HUD 角标、双层蓝图网格、边界读数 */
+html[data-base="coldlight"] body::before {
+  opacity: calc(.22 + var(--grid) * .55);
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--acc) 30%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--acc) 30%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in srgb, var(--acc) 12%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--acc) 12%, transparent) 1px, transparent 1px);
+}
+html[data-base="coldlight"] .card::after {
+  border: 1px solid color-mix(in srgb, var(--acc) 22%, transparent);
+  background-image:
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc)),
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc)),
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc)),
+    linear-gradient(var(--acc), var(--acc)), linear-gradient(var(--acc), var(--acc));
+  background-size: 12px 1px, 1px 12px, 12px 1px, 1px 12px, 12px 1px, 1px 12px, 12px 1px, 1px 12px;
+  background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom;
+  background-repeat: no-repeat;
+  opacity: .72;
+}
+html[data-base="coldlight"] .page-head { border-bottom: 1px solid color-mix(in srgb, var(--acc) 24%, transparent); padding-bottom: 10px; }
+html[data-base="coldlight"] .page-head h1 { text-shadow: 0 0 18px color-mix(in srgb, var(--acc) 30%, transparent); }
+
+/* ---------- 2026-12-19 冷光机械细节：HUD 框角 / 标尺刻度 / 切角 / 读数条 ---------- */
+html[data-base="coldlight"] { --cut: 6px; }
+html[data-base="coldlight"] ::selection { background: color-mix(in srgb, var(--acc) 42%, transparent); color: var(--tx); }
+html[data-base="coldlight"] ::-webkit-scrollbar { width: 10px; height: 10px; }
+html[data-base="coldlight"] ::-webkit-scrollbar-track { background: color-mix(in srgb, var(--bg) 84%, #000); }
+html[data-base="coldlight"] ::-webkit-scrollbar-thumb {
+  border: 2px solid transparent; background-clip: padding-box; border-radius: 0;
+  background-color: color-mix(in srgb, var(--acc) 42%, var(--line));
+}
+
+/* 视口四角 HUD 框角 */
+html[data-base="coldlight"] .app::before,
+html[data-base="coldlight"] .app::after {
+  content: ""; position: fixed; width: 28px; height: 28px; pointer-events: none; z-index: 4;
+  border: 0 solid color-mix(in srgb, var(--acc) 58%, transparent); opacity: .75;
+}
+html[data-base="coldlight"] .app::before { left: 7px; top: 7px; border-left-width: 2px; border-top-width: 2px; }
+html[data-base="coldlight"] .app::after { right: 7px; bottom: 7px; border-right-width: 2px; border-bottom-width: 2px; }
+
+/* 侧栏：顶轨条 / 右缘刻度尺 / 品牌框 / 底部按钮 */
+html[data-base="coldlight"] .rail { border-top: 2px solid color-mix(in srgb, var(--acc) 58%, var(--line)); }
+html[data-base="coldlight"] .rail::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, var(--acc) 0 38%, transparent 38%); opacity: .9;
+}
+html[data-base="coldlight"] .rail::after {
+  content: ""; position: absolute; right: 4px; top: 14px; bottom: 14px; width: 5px; pointer-events: none;
+  background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--acc) 60%, transparent) 0 1px, transparent 1px 10px);
+  opacity: .42;
+}
+html[data-base="coldlight"] .brand { border-bottom: 1px solid color-mix(in srgb, var(--acc) 26%, var(--line)); }
+html[data-base="coldlight"] .brand-mark {
+  width: 42px; height: 42px; padding: 6px; box-sizing: border-box;
+  border-radius: var(--r);
+  background: color-mix(in srgb, var(--acc) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc) 72%, transparent), 0 0 16px color-mix(in srgb, var(--acc) 20%, transparent);
+  color: var(--acc);
+}
+html[data-base="coldlight"] .brand-mark .mark-pin { fill: var(--acc2); }
+html[data-base="coldlight"] .brand:hover .brand-mark { filter: none; transform: none; }
+html[data-base="coldlight"] .rail-foot { border-radius: var(--r); border-color: color-mix(in srgb, var(--acc) 24%, var(--line)); }
+
+/* 顶栏：下缘刻度带 + 搜索框左入轨线 + 方按钮切角 */
+html[data-base="coldlight"] .topbar {
+  border-bottom: 1px solid color-mix(in srgb, var(--acc) 30%, var(--line));
+  border-radius: 0;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--acc) 10%, transparent);
+}
+html[data-base="coldlight"] .topbar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 5px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--acc) 62%, transparent) 0 1px, transparent 1px 14px);
+  -webkit-mask-image: linear-gradient(90deg, #000 0 38%, transparent 88%);
+  mask-image: linear-gradient(90deg, #000 0 38%, transparent 88%);
+  opacity: .75;
+}
+html[data-base="coldlight"] .search {
+  border-color: color-mix(in srgb, var(--acc) 36%, var(--line));
+  background-image: linear-gradient(90deg, var(--acc) 0 2px, transparent 2px);
+  background-repeat: no-repeat;
+}
+html[data-base="coldlight"] .search:focus-within {
+  border-color: var(--acc);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc) 34%, transparent), 0 0 18px color-mix(in srgb, var(--acc) 18%, transparent);
+}
+html[data-base="coldlight"] .search kbd { border-radius: 2px; border-color: color-mix(in srgb, var(--acc) 30%, var(--line)); font-family: var(--f-mono); }
+html[data-base="coldlight"] .theme-btn {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+  border-color: color-mix(in srgb, var(--acc) 30%, var(--line));
+  background: color-mix(in srgb, var(--panel) 90%, var(--acc) 10%);
+}
+
+/* 按钮切角：右下 6px 斜切，机械按键感 */
+html[data-base="coldlight"] .btn {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+  letter-spacing: .05em;
+}
+html[data-base="coldlight"] .btn.ghost { --cut: 5px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%); }
+
+/* 工程黑体：标题与眉题走无衬线工程体，数字读数走等宽 */
+html[data-base="coldlight"] .crumb b,
+html[data-base="coldlight"] .overview-copy h1,
+html[data-base="coldlight"] .page-head h1,
+html[data-base="coldlight"] .section-title h2,
+html[data-base="coldlight"] .brand b,
+html[data-base="coldlight"] .method-of-day .big {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+html[data-base="coldlight"] .overview-stat > b {
+  font-family: var(--f-mono), var(--font-body);
+  letter-spacing: .02em;
+}
+
+/* 标题标记：斜切块，与切角方向一致 */
+html[data-base="coldlight"] .section-title h2::before {
+  width: 8px; height: 8px; margin-right: 9px; border-radius: 0;
+  background: var(--acc);
+  transform: skewX(-18deg);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--acc) 45%, transparent);
+}
+
+/* 总览：英雄区下缘刻度轨 + 读数块刻度足标 */
+html[data-base="coldlight"] .overview-hero::after {
+  left: 24px; right: 24px; top: auto; bottom: 2px; width: auto; height: 5px;
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--acc) 55%, transparent) 0 1px, transparent 1px 12px);
+  -webkit-mask-image: linear-gradient(90deg, #000 0 58%, transparent 96%);
+  mask-image: linear-gradient(90deg, #000 0 58%, transparent 96%);
+  opacity: .55; border-radius: 0;
+}
+html[data-base="coldlight"] .overview-stats { position: relative; }
+html[data-base="coldlight"] .overview-stats::after {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--acc) 60%, transparent) 0 1px, transparent 1px 8px);
+  opacity: .5;
+}
+@media (max-width: 760px) {
+  html[data-base="coldlight"] .rail::after { display: none; }
+  html[data-base="coldlight"] .topbar::after { opacity: .5; }
+  html[data-base="coldlight"] .overview-hero::after { left: 16px; right: 16px; }
+}
+
+/* 纸：宣纸纤维与水墨晕染（配套 increments.css 第 21 节） */
+html[data-base="paper"] .page-head::after {
+  content: ""; position: absolute; left: 0; bottom: 6px; width: 120px; height: 2px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--tx) 42%, transparent), transparent);
+}
+html[data-base="paper"] .page-head { position: relative; }
+
+/* 牛皮：暖棕纸底、纤维油墨、手绘虚线、便签叠层 */
+html[data-base="kraft"] body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(62% 42% at 12% 0%, rgba(120, 82, 42, .18), transparent 70%),
+    radial-gradient(50% 32% at 92% 8%, rgba(96, 64, 32, .14), transparent 72%),
+    repeating-linear-gradient(92deg, rgba(92, 64, 32, .075) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(2deg, rgba(92, 64, 32, .05) 0 1px, transparent 1px 13px);
+}
+html[data-base="kraft"] .card,
+html[data-base="kraft"] .ui-card {
+  background-color: var(--panel);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(112, 82, 42, .07) 0 1px, transparent 1px 4px),
+    radial-gradient(circle at 88% 12%, rgba(140, 63, 43, .07) 0 1px, transparent 2px);
+  background-size: auto, 47px 41px;
+  border: 1px solid var(--line);
+  box-shadow: 2px 3px 0 rgba(90, 60, 30, .13);
+}
+html[data-base="kraft"] .rail,
+html[data-base="kraft"] .topbar {
+  background-color: color-mix(in srgb, var(--panel) 90%, #b99b6e);
+  background-image: repeating-linear-gradient(0deg, rgba(112, 82, 42, .05) 0 1px, transparent 1px 4px);
+}
+html[data-base="kraft"] .page-head {
+  border-bottom: 2px dashed color-mix(in srgb, var(--acc) 55%, transparent);
+  background-image: radial-gradient(58% 150% at 0 50%, rgba(140, 63, 43, .1), transparent 66%);
+}
+html[data-base="kraft"] .section-title h2 {
+  text-decoration: underline double color-mix(in srgb, var(--acc) 42%, transparent);
+  text-underline-offset: 4px;
+}
+html[data-base="kraft"] .pill { background: color-mix(in srgb, var(--acc) 10%, transparent); border-color: color-mix(in srgb, var(--acc) 42%, var(--line)); }
+
+/* 低对比兜底：任何基底在 4.5 以下时，正文强制回落到 tx */
+@media (prefers-contrast: more) {
+  [data-base] { --tx2: var(--tx); --tx3: var(--tx2); }
+}
+

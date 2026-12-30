@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" font-size="13" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="800" height="480" fill="#ffffff"/>
+  <text x="400" y="28" font-size="16" fill="#2b2b2b" font-weight="bold" text-anchor="middle">超重与失重：电梯中的受力（重力 G 不变，视重即支持力 N）</text>
+
+  <!-- 列标题 -->
+  <text x="150" y="62" font-size="14" fill="#2f8f6b" font-weight="bold" text-anchor="middle">加速上升 · 超重</text>
+  <text x="400" y="62" font-size="14" fill="#3b6ea5" font-weight="bold" text-anchor="middle">匀速运动 · 平衡</text>
+  <text x="650" y="62" font-size="14" fill="#8a6bb5" font-weight="bold" text-anchor="middle">加速下降 · 失重</text>
+
+  <!-- 电梯厢体 -->
+  <g fill="none" stroke="#2b2b2b" stroke-width="1.8">
+    <rect x="90" y="90" width="120" height="200"/>
+    <rect x="340" y="90" width="120" height="200"/>
+    <rect x="590" y="90" width="120" height="200"/>
+  </g>
+
+  <!-- 第 1 列：超重 -->
+  <circle cx="150" cy="176" r="9" fill="#dbe7f3" stroke="#3b6ea5" stroke-width="1.6"/>
+  <line x1="150" y1="185" x2="150" y2="225" stroke="#3b6ea5" stroke-width="1.8"/>
+  <line x1="150" y1="220" x2="150" y2="155" stroke="#2f8f6b" stroke-width="2.6"/>
+  <polygon points="150,155 146,163 154,163" fill="#2f8f6b"/>
+  <text x="160" y="162" font-size="13" fill="#2f8f6b" font-weight="bold">N</text>
+  <line x1="150" y1="220" x2="150" y2="268" stroke="#b0553f" stroke-width="2.6"/>
+  <polygon points="150,268 146,260 154,260" fill="#b0553f"/>
+  <text x="160" y="262" font-size="13" fill="#b0553f" font-weight="bold">G</text>
+  <text x="150" y="312" font-size="12" fill="#2b2b2b" text-anchor="middle">N &gt; G，N − G = ma</text>
+
+  <!-- 第 2 列：匀速 -->
+  <circle cx="400" cy="176" r="9" fill="#dbe7f3" stroke="#3b6ea5" stroke-width="1.6"/>
+  <line x1="400" y1="185" x2="400" y2="225" stroke="#3b6ea5" stroke-width="1.8"/>
+  <line x1="400" y1="220" x2="400" y2="170" stroke="#2f8f6b" stroke-width="2.6"/>
+  <polygon points="400,170 396,178 404,178" fill="#2f8f6b"/>
+  <text x="410" y="177" font-size="13" fill="#2f8f6b" font-weight="bold">N</text>
+  <line x1="400" y1="220" x2="400" y2="268" stroke="#b0553f" stroke-width="2.6"/>
+  <polygon points="400,268 396,260 404,260" fill="#b0553f"/>
+  <text x="410" y="262" font-size="13" fill="#b0553f" font-weight="bold">G</text>
+  <text x="400" y="312" font-size="12" fill="#2b2b2b" text-anchor="middle">a = 0，N = G</text>
+
+  <!-- 第 3 列：失重 -->
+  <circle cx="650" cy="176" r="9" fill="#dbe7f3" stroke="#3b6ea5" stroke-width="1.6"/>
+  <line x1="650" y1="185" x2="650" y2="225" stroke="#3b6ea5" stroke-width="1.8"/>
+  <line x1="650" y1="220" x2="650" y2="185" stroke="#2f8f6b" stroke-width="2.6"/>
+  <polygon points="650,185 646,193 654,193" fill="#2f8f6b"/>
+  <text x="660" y="192" font-size="13" fill="#2f8f6b" font-weight="bold">N</text>
+  <line x1="650" y1="220" x2="650" y2="275" stroke="#b0553f" stroke-width="2.6"/>
+  <polygon points="650,275 646,267 654,267" fill="#b0553f"/>
+  <text x="660" y="270" font-size="13" fill="#b0553f" font-weight="bold">G</text>
+  <text x="650" y="312" font-size="12" fill="#2b2b2b" text-anchor="middle">N &lt; G，G − N = ma</text>
+
+  <!-- 结论 -->
+  <g font-size="12" fill="#2b2b2b">
+    <text x="60" y="356">超重：加速度向上（上升加速或下降减速），支持力 N 大于重力 G；失重：加速度向下，支持力 N 小于重力 G。</text>
+    <text x="60" y="380">超重、失重与速度方向无关，只由加速度方向决定；人的重力 G 始终没有改变。</text>
+    <text x="60" y="404">当 a = g 且方向向下时 N = 0，为完全失重（如自由下落的电梯、在轨航天器内部）。</text>
+  </g>
+  <text x="780" y="470" font-size="10" fill="#9a9a9a" text-anchor="end">VF-P19 自绘素材 · 离线可用 · 浏览器直接打开可缩放</text>
+</svg>

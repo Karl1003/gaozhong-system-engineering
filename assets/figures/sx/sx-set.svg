@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" version="1.1"><title>集合与韦恩图</title><desc>两个相交圆表示集合 A 与 B，重叠部分即交集 A∩B。</desc>
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 360 
+L 576 360 
+L 576 0 
+L 0 0 
+z
+" style="fill: #eef3f8"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 229.547368 283.926316 
+C 256.631584 283.926316 282.610146 273.165643 301.761579 254.01421 
+C 320.913011 234.862778 331.673684 208.884216 331.673684 181.8 
+C 331.673684 154.715784 320.913011 128.737222 301.761579 109.58579 
+C 282.610146 90.434357 256.631584 79.673684 229.547368 79.673684 
+C 202.463153 79.673684 176.48459 90.434357 157.333158 109.58579 
+C 138.181726 128.737222 127.421053 154.715784 127.421053 181.8 
+C 127.421053 208.884216 138.181726 234.862778 157.333158 254.01421 
+C 176.48459 273.165643 202.463153 283.926316 229.547368 283.926316 
+z
+" clip-path="url(#pb26183fe3f)" style="fill: #0e7c9b; opacity: 0.18; stroke: #0e7c9b; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 360.852632 283.926316 
+C 387.936847 283.926316 413.91541 273.165643 433.066842 254.01421 
+C 452.218274 234.862778 462.978947 208.884216 462.978947 181.8 
+C 462.978947 154.715784 452.218274 128.737222 433.066842 109.58579 
+C 413.91541 90.434357 387.936847 79.673684 360.852632 79.673684 
+C 333.768416 79.673684 307.789854 90.434357 288.638421 109.58579 
+C 269.486989 128.737222 258.726316 154.715784 258.726316 181.8 
+C 258.726316 208.884216 269.486989 234.862778 288.638421 254.01421 
+C 307.789854 273.165643 333.768416 283.926316 360.852632 283.926316 
+z
+" clip-path="url(#pb26183fe3f)" style="fill: #b4543a; opacity: 0.16; stroke: #b4543a; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei', 'SimHei', sans-serif; text-anchor: start; fill: #1f3b4d" x="182.131579" y="127.089474" transform="rotate(-0 182.131579 127.089474)">集合 A = {1, 2, 3}</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei', 'SimHei', sans-serif; text-anchor: start; fill: #1f3b4d" x="320.731579" y="127.089474" transform="rotate(-0 320.731579 127.089474)">集合 B = {3, 4, 5}</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei', 'SimHei', sans-serif; text-anchor: start; fill: #5a6f7e" x="167.542105" y="207.331579" transform="rotate(-0 167.542105 207.331579)">A 独有 {1, 2}</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei', 'SimHei', sans-serif; text-anchor: start; fill: #5a6f7e" x="371.794737" y="207.331579" transform="rotate(-0 371.794737 207.331579)">B 独有 {4, 5}</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei', 'SimHei', sans-serif; text-anchor: middle; fill: #1f3b4d" x="295.2" y="207.331579" transform="rotate(-0 295.2 207.331579)">交集 {3}</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei', 'SimHei', sans-serif; text-anchor: middle; fill: #5a6f7e" x="295.2" y="287.573684" transform="rotate(-0 295.2 287.573684)">A∩B 区域面积 ≈ 1.490（两圆半径 1.4，圆心距 1.8）</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pb26183fe3f">
+   <rect x="90.947368" y="43.2" width="408.505263" height="277.2"/>
+  </clipPath>
+ </defs>
+</svg>

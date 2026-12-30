@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="lab-theme-boot.js"></script>
+<title>模型 · 化学 · 物理 · 生物微观模型</title>
+<link rel="stylesheet" href="lab-shell.css">
+<link rel="stylesheet" href="model-builder.css">
+<link rel="stylesheet" href="model-kit.css">
+<link rel="stylesheet" href="lab-units.css">
+<link rel="stylesheet" href="periodic.css">
+<link rel="stylesheet" href="model-compare.css">
+<link rel="stylesheet" href="lab-bases.css">
+<link rel="stylesheet" href="lab-v2.css">
+<link rel="stylesheet" href="lab-sci.css">
+<link rel="stylesheet" href="lab-live-notes.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><i></i><span>高中虚拟演示</span></div>
+    <nav class="tabs" aria-label="演示导航">
+      <a class="tab" href="演示总台.html">总台</a>
+      <a class="tab" href="分步演示.html">分步演示</a>
+      <a class="tab" href="物理演示.html">物理演示</a>
+      <a class="tab" href="化学演示.html">化学演示</a>
+      <a class="tab" href="生物演示.html">生物演示</a>
+      <a class="tab" href="数学演示.html">数学演示</a>
+            <a class="tab on" href="模型演示.html">模型</a>
+      <a class="tab" href="实验目录.html">实验目录</a>
+      <a class="tab" href="全真实验室.html">全真</a>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn small" id="nbToggle">实验记录本 <span id="nbCount">0</span></button>
+  </div>
+</header>
+<main>
+
+  <section class="view on" id="view-model">
+    <div class="page-head">
+      <div>
+        <div class="kicker">模型 · 化学 · 物理 · 生物</div>
+        <h1>微观粒子、晶体、生物结构与场模型</h1>
+        <p class="sub">转一转、切表示法：分子、晶体、电场、细胞同页切换；拼分子、反应组合、周期表各有独立工具。</p>
+      </div>
+      <div class="row" id="modelHeadActions"><button class="btn small" id="modelSave">保存到记录本</button><button class="btn" id="modelReset">复位视角</button></div>
+    </div>
+    <div class="subtabs" id="modelTabs" role="tablist" aria-label="模型模式">
+      <button class="subtab on" id="modelTabView" role="tab" aria-selected="true">看模型</button>
+      <button class="subtab" id="modelTabBuild" role="tab" aria-selected="false">拼分子</button>
+      <button class="subtab" id="modelTabKit" role="tab" aria-selected="false">粒子积木</button>
+      <button class="subtab" id="modelTabUnits" role="tab" aria-selected="false">单位组装</button>
+      <button class="subtab" id="modelTabReaction" role="tab" aria-selected="false">反应组合</button>
+      <button class="subtab" id="modelTabPeriodic" role="tab" aria-selected="false">元素周期表</button>
+      <button class="subtab" id="modelTabCompare" role="tab" aria-selected="false">多维对比</button>
+    </div>
+    <div id="modelView">
+    <div class="model-topbar">
+      <div class="model-summary" id="modelSummary" aria-live="polite"></div>
+      <form class="model-lookup" id="modelLookupForm" role="search">
+        <label for="modelLookupInput">直达</label>
+        <input id="modelLookupInput" type="text" placeholder="SMILES / 化学式 / 名称，如 O=C=O、甲烷" title="支持 SMILES、化学式、中英文名；本地结构表收录 11 个化学模型，未命中不猜测结构" autocomplete="off" spellcheck="false" aria-describedby="modelLookupMsg">
+        <button class="btn small" id="modelLookupBtn" type="submit">查结构</button>
+      </form>
+    </div>
+    <p class="note" id="modelLookupMsg" role="status"></p>
+    <div class="model-groups" id="modelGroups" role="tablist" aria-label="模型分组">
+      <button class="model-chip on" data-group="all">全部</button>
+      <button class="model-chip" data-group="chem">化学 · 分子与晶体</button>
+      <button class="model-chip" data-group="phys">物理 · 电场与气体动理论</button>
+      <button class="model-chip" data-group="bio">生物 · 微观结构</button>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="model-bar" id="modelChips"></div>
+        <div class="canvas-wrap">
+          <canvas id="modelCanvas" aria-label="分子、晶体、生物、2.5D 电场或气体分子动理论模型"></canvas>
+          <div class="legend" id="modelLegend"></div>
+        </div>
+        <div class="model-bar" id="modelZeroBar" style="margin-top:12px">
+          <div class="rep-switch" role="group" aria-label="0D 表示法">
+            <span class="rep-label">0D</span>
+            <span id="modelZeroText" class="note" style="margin:0"></span>
+          </div>
+        </div>
+        <div class="model-bar" id="modelProjBar" style="margin-top:8px">
+          <div class="rep-switch" id="modelRepSwitch" role="group" aria-label="3D 表示法">
+            <span class="rep-label">3D</span>
+            <button class="btn small rep-btn primary on" data-rep="ball" aria-pressed="true" title="球棍模型 Ball-and-stick：看连接顺序与键角（快捷键 1）">球棍</button>
+            <button class="btn small rep-btn" data-rep="space" aria-pressed="false" title="比例模型 Space-filling：看原子相对大小与占位（快捷键 2）">比例</button>
+            <button class="btn small rep-btn" data-rep="stick" aria-pressed="false" title="棍状模型 Stick：看共价键骨架（快捷键 3）">棍状</button>
+            <button class="btn small rep-btn" data-rep="overlay" aria-pressed="false" title="叠层模型 Overlay：半透明比例模型 + 内部球棍（快捷键 4）">叠层</button>
+          </div>
+          <div class="rep-switch lewis-style" id="lewisStyleSwitch" role="group" aria-label="2D 表示法">
+            <span class="rep-label">2D</span>
+            <button class="btn small primary on" data-lewis="dot" aria-pressed="true" title="电子式（Lewis 点式）：用黄点表示最外层电子">电子式</button>
+            <button class="btn small" data-lewis="line" aria-pressed="false" title="结构式：用短线表示共价键（双键 2 条、三键 3 条）">结构式</button>
+            <button class="btn small" data-lewis="cond" aria-pressed="false" title="结构简式：省略单键，保留双键、三键与官能团">结构简式</button>
+          </div>
+          <button class="btn small" id="modelAngle">显示键角/键长</button>
+          <button class="btn small" id="modelLone">显示孤对电子</button>
+          <button class="btn small" id="modelPolar">显示电荷偏移</button>
+          <button class="btn small" id="modelSpin">自动旋转</button>
+          <span class="spacer"></span>
+          <label class="note" style="display:flex;align-items:center;gap:7px">缩放
+            <input type="range" id="modelZoom" min="0.55" max="1.9" value="1" step="0.01" aria-label="模型缩放比例" style="width:110px">
+          </label>
+        <p class="note" id="modelCanvasHint" style="margin:8px 0 0">滚轮缩放 · 拖动旋转 · 双击复位 · 1–4 切 3D 表示法 · 5–7 切 2D（电子式 / 结构式 / 结构简式）</p>
+        </div>
+        <div class="model-bar scope-bar" id="modelScopeBar" hidden>
+          <div class="rep-switch scope-switch" id="modelScopeSwitch" role="group" aria-label="细胞观察方式">
+            <span class="rep-label">观察</span>
+            <button class="btn small rep-btn primary on" data-scope="schema" aria-pressed="true" title="彩色结构示意：看各部分空间关系（快捷键 V 切换）">示意</button>
+            <button class="btn small rep-btn" data-scope="light" aria-pressed="false" title="光镜明场视野：看真实显微结构（快捷键 V 切换）">光镜</button>
+            <button class="btn small rep-btn" data-scope="tem" aria-pressed="false" title="透射电镜亚显微结构：看细胞器超微细节（快捷键 V 切换）">电镜 · 亚显微</button>
+          </div>
+          <div class="rep-switch" id="modelProkVariant" role="group" aria-label="原核生物类型" hidden>
+            <span class="rep-label">类型</span>
+            <button class="btn small rep-btn primary on" data-prok="bacteria" aria-pressed="true" title="细菌：有细胞壁，部分有荚膜和鞭毛">细菌</button>
+            <button class="btn small rep-btn" data-prok="cyano" aria-pressed="false" title="蓝细菌：无叶绿体，含光合片层与光合色素">蓝细菌</button>
+            <button class="btn small rep-btn" data-prok="myco" aria-pressed="false" title="支原体：无细胞壁，最外层为细胞膜">支原体</button>
+          </div>
+          <button class="btn small" id="modelScopeZoom" aria-pressed="false" title="切换视野放大；也可在画布上滚轮缩放、双指捏合">放大视野</button>
+          <span class="note scope-hint" id="modelScopeHint">光镜与电镜为教学模拟视野；点选结构看说明，滚轮缩放，拖动平移</span>
+        </div>
+        <div class="note scope-note" id="modelScopeNote" hidden></div>
+        <div class="note scope-pick" id="modelScopePick" hidden></div>
+        <div class="model-bar crystal-bar" id="crystalBar" hidden>
+          <span class="rep-label">晶体</span>
+          <button class="btn small primary on" id="naclCellToggle" aria-pressed="true" title="显示或隐藏晶胞边界：立方体，边长 a ≈ 564 pm">晶胞框</button>
+          <button class="btn small" id="naclOctaToggle" aria-pressed="false" title="以体心 Cl⁻ 为中心显示 6 配位正八面体（周围 6 个最近 Na⁺）">八面体配位</button>
+          <span class="note" id="crystalBarTip">点击晶格中的离子看均摊法与八面体配位</span>
+        </div>
+        <div class="model-params" id="modelParams" hidden></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2 id="modelTitle">水分子 H₂O</h2><span class="pill" id="modelKind">共价分子</span></div>
+        <p class="model-en" id="modelEn"></p>
+        <p class="note" id="modelNote"></p>
+        <div class="kv" id="modelInfo"></div>
+        <details class="lab-more model-more" id="modelMore">
+          <summary>观察要点 · 表示法讲堂 · 术语 · 键型图例</summary>
+          <div class="lab-more-body">
+            <div class="card soft">
+              <h3>观察要点</h3>
+              <p class="note" id="modelWatch" style="margin:0"></p>
+            </div>
+        <div class="card soft basis-card" id="modelBasisCard" style="margin-top:12px" hidden></div>
+        <div class="card soft crystal-card" id="crystalCard" hidden>
+          <div class="card-head" style="margin-bottom:6px"><h3 style="margin:0">晶体解析</h3><span class="pill" id="crystalPill">NaCl · 面心立方</span></div>
+          <div class="crystal-stats" id="crystalStats">
+            <div><b>6 : 6</b><span>配位数 Na⁺ : Cl⁻</span></div>
+            <div><b>4 : 4</b><span>晶胞内 Na⁺ : Cl⁻</span></div>
+            <div><b>282 pm</b><span>最近 Na⁺—Cl⁻</span></div>
+            <div><b>564 pm</b><span>晶胞边长 a</span></div>
+          </div>
+          <p class="crystal-pick" id="crystalPickInfo">点击晶格中的任意离子，查看它在晶胞中的位置（顶点 / 棱心 / 面心 / 体心）、被几个晶胞共用、对本晶胞贡献多少（均摊法）。</p>
+          <p class="note crystal-formula" id="crystalFormula">均摊法：顶点 ×1/8 · 棱心 ×1/4 · 面心 ×1/2 · 体心 ×1 → Na⁺ = 8×1/8 + 6×1/2 = 4；Cl⁻ = 12×1/4 + 1 = 4；最简比 1 : 1 → 化学式 NaCl。<br>八面体配位：以体心 Cl⁻ 为中心，6 个最近 Na⁺ 位于正八面体六个顶点；反之每个 Na⁺ 也被 6 个 Cl⁻ 包围。</p>
+        </div>
+        <div class="card soft rep-explain" id="repExplainCard" style="margin-top:12px">
+          <div class="card-head" style="margin-bottom:6px"><h3 style="margin:0">表示法讲堂</h3><span class="pill" id="repExplainTitle">球棍模型</span></div>
+          <p class="note" id="repExplainText" style="margin:0"></p>
+          <div class="rep-focus-limit">
+            <div><b>看什么</b><span id="repFocus"></span></div>
+            <div><b>局限 / 易错</b><span id="repLimit"></span></div>
+          </div>
+          <div class="rep-table" id="repCompare" role="table" aria-label="七种表示法对照（0D / 2D / 3D）">
+            <div class="rep-row rep-head" role="row"><span>表示法</span><span>突出</span><span>局限</span></div>
+            <div class="rep-row" data-rep="zero" role="row"><b>最简式 · 0D</b><span>原子个数最简整数比（实验式）</span><span>不涉及分子结构与真实原子数；如乙烯最简式 CH₂ ≠ 分子式 C₂H₄</span></div>
+            <div class="rep-row" data-rep="zero" role="row"><b>分子式 · 0D</b><span>一个分子里实际含有的原子数</span><span>不表示连接顺序、键角与空间构型</span></div>
+            <div class="rep-row" data-rep="lewis" role="row"><b>电子式 · 2D</b><span>最外层电子、共用电子对与孤对</span><span>不表示键角与空间构型</span></div>
+            <div class="rep-row" data-rep="lewis" role="row"><b>结构式 · 2D</b><span>用短线表示共价键（双键 2 条、三键 3 条）</span><span>不标孤对，不表示空间构型</span></div>
+            <div class="rep-row" data-rep="lewis" role="row"><b>结构简式 · 2D</b><span>省略单键，保留双键、三键与官能团</span><span>不表示真实空间几何；H₂O 等无可省略单键时与结构式同形</span></div>
+            <div class="rep-row" data-rep="ball" role="row"><b>球棍 Ball-and-stick · 3D</b><span>连接顺序、键角、构型</span><span>球大小非真实半径</span></div>
+            <div class="rep-row" data-rep="space" role="row"><b>比例 Space-filling · 3D</b><span>原子相对大小、占位外形</span><span>遮挡键与键角</span></div>
+            <div class="rep-row" data-rep="stick" role="row"><b>棍状 Stick（3D 补充）</b><span>共价键骨架、环与支链</span><span>不表示原子体积</span></div>
+            <div class="rep-row" data-rep="overlay" role="row"><b>叠层 Overlay（3D 补充）</b><span>占位与内部骨架对应</span><span>半透明仅为示意</span></div>
+          </div>
+          <p class="note rep-more" id="repMore" style="margin:8px 0 0">口诀：<b>0D 看式（最简式 / 分子式）→ 2D 看连接（电子式 / 结构式 / 结构简式）→ 3D 看空间（球棍 / 空间填充）</b>；每层回答的问题不同，不能互相替代。</p>
+        </div>
+        <div class="card soft" style="margin-top:12px">
+              <h3>学术术语 · Bilingual Terms</h3>
+              <div class="term-grid" id="modelTerms"></div>
+            </div>
+            <div class="card soft" style="margin-top:12px">
+              <h3>键型图例</h3>
+              <p class="note" id="modelBondNote" style="margin:0"><i class="dot" style="background:var(--muted)"></i>共价键（原子间共用电子对）&nbsp;&nbsp;<i class="dot" style="background:var(--amber)"></i>离子键（阴阳离子间静电作用，示意为虚线感）</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+    </div>
+
+    <div id="modelBuild" style="display:none">
+      <div class="workflow" id="buildFlow" aria-label="拼分子流程">
+        <span class="flow-step on"><b>1</b>选目标物质</span>
+        <span class="flow-step"><b>2</b>从托盘加原子</span>
+        <span class="flow-step"><b>3</b>匹配化学式组成</span>
+        <span class="flow-step"><b>4</b>查看三维模型</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="card-head"><h2>分子拼装瓶</h2><span class="pill" id="buildStatus">拼装中</span></div>
+          <div class="apparatus" id="buildArt"><canvas id="buildCanvas" aria-label="拼分子工作台"></canvas></div>
+          <div class="builder-readout">
+            <div class="metric"><span>当前组成</span><b id="buildFormula">—</b></div>
+            <div class="metric"><span>原子总数</span><b id="buildTotal">0</b></div>
+            <div class="metric"><span>目标物质</span><b id="buildTargetShort" style="font-size:15px">—</b></div>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn small" id="buildUndo">撤销上一个</button>
+            <button class="btn small" id="buildClear">清空托盘</button>
+            <button class="btn small" id="buildSave" disabled>保存到记录本</button>
+            <button class="btn primary" id="buildView3D" disabled>查看三维模型 →</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>原子托盘</h2><span class="pill">点击原子加入</span></div>
+          <div class="atom-palette" id="atomPalette"></div>
+          <div class="card soft" style="margin-top:12px">
+            <h3>价键自检 · Valence check</h3>
+            <p class="note" id="buildValence" style="margin:0" aria-live="polite"></p>
+          </div>
+          <div class="card soft" style="margin-top:12px">
+            <h3>当前目标</h3>
+            <p id="buildTarget" style="margin:0"></p>
+            <p class="note" id="buildHint" style="margin:6px 0 0"></p>
+            <div id="buildTargets" class="model-bar" style="margin-top:10px"></div>
+          </div>
+          <div class="card soft" style="margin-top:12px">
+            <h3>拼分子规则</h3>
+            <p class="note" style="margin:0">点选原子加入托盘，组成种类和个数全对即匹配；超出目标组成或无成键位的原子会被拒绝并提示改法。</p>
+          </div>
+        </div>
+      </div>
+      <p class="footer-note">覆盖 10 种高中高频物质；匹配成功后可一键跳到三维模型。</p>
+    </div>
+
+    <div id="modelKit" style="display:none">
+      <div class="workflow" aria-label="粒子积木流程">
+        <span class="flow-step on"><b>1</b>选球体 / 粒子模块</span>
+        <span class="flow-step on"><b>2</b>拼接球棍或换元素</span>
+        <span class="flow-step on"><b>3</b>3D 查看与价键自检</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="card-head"><h2>模块化 3D 积木台</h2><span class="pill" id="mkStatus">就绪</span></div>
+          <div class="kit-canvas-wrap"><canvas id="mkCanvas" aria-label="模块化粒子球棍三维拼装台"></canvas></div>
+          <div class="row kit-toolbar">
+            <button class="btn small" id="mkModeBond" aria-pressed="false">成键模式</button>
+            <span class="kit-seg" id="mkBondOrders" role="group" aria-label="球棍键级">
+              <span class="kit-seg-label">键级</span>
+              <button type="button" data-order="1" aria-pressed="true">单键</button>
+              <button type="button" data-order="2" aria-pressed="false">双键</button>
+              <button type="button" data-order="3" aria-pressed="false">三键</button>
+            </span>
+            <button class="btn small" id="mkAutoRotate" aria-pressed="true">自动旋转</button>
+            <button class="btn small" id="mkLabels" aria-pressed="true">显示符号</button>
+            <button class="btn small" id="mkDelete">删除选中球</button>
+            <button class="btn small" id="mkClear">清空</button>
+          </div>
+          <div class="builder-readout">
+            <div class="metric"><span>组成</span><b id="mkFormula">—</b></div>
+            <div class="metric"><span>模块数</span><b id="mkAtoms">0</b></div>
+            <div class="metric"><span>球棍数</span><b id="mkBonds">0</b></div>
+            <div class="metric"><span>选中</span><b id="mkSelected">未选中</b></div>
+          </div>
+          <p class="note" id="mkHint" style="margin:10px 0 0"></p>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>构成模块库</h2><span class="pill">球体 + 球棍</span></div>
+          <div class="kit-section-title"><span>原子 / 离子球</span><small>点击加入；选中某球后点击可替换元素（只改颜色与半径）</small></div>
+          <div class="kit-palette" id="mkPalette"></div>
+          <div class="kit-section-title"><span>亚原子粒子</span><small>电子 = 小圆球；质子 / 中子 = 核子球</small></div>
+          <div class="kit-palette kit-particles" id="mkParticles"></div>
+          <div class="kit-section-title"><span>一键载入模板</span><small>同一套球 / 球棍模块，可载入后继续改</small></div>
+          <div class="kit-templates" id="mkTemplates"></div>
+          <div class="card soft" style="margin-top:12px">
+            <h3>价键自检 · Valence check</h3>
+            <p class="note" id="mkValence" style="margin:0" aria-live="polite"></p>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn small" id="mkSave">保存到记录本</button>
+            <button class="btn small" id="mkResetView">复位视角</button>
+          </div>
+        </div>
+      </div>
+      <p class="footer-note">同一套球体与球棍模块：换元素只换颜色与半径；电子用小圆球表示；可自由拼接、载入模板后继续改。</p>
+    </div>
+
+    <div id="modelReaction" style="display:none">
+      <div class="workflow" id="reactionFlow" aria-label="反应组合流程">
+        <span class="flow-step on"><b>1</b>选择反应</span>
+        <span class="flow-step"><b>2</b>观察反应物粒子</span>
+        <span class="flow-step"><b>3</b>断键与成键</span>
+        <span class="flow-step"><b>4</b>生成物与反应本质</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="card-head"><h2>反应组合 · 微观过程</h2><span class="pill" id="rxState">待演示</span></div>
+          <div class="model-bar" id="rxChips"></div>
+          <div class="canvas-wrap">
+            <canvas id="rxCanvas" aria-label="反应前后粒子、电荷偏移与电子转移示意图"></canvas>
+          </div>
+          <div class="legend rx-legend" id="rxLegend"></div>
+          <div class="model-bar rx-ctrl" style="margin-top:12px">
+            <button class="btn primary" id="rxDemo" aria-pressed="false">▶ 播放反应过程</button>
+            <button class="btn small" id="rxReset">复位</button>
+            <button class="btn small" id="rxQuiz" aria-pressed="false">隐藏标注 · 自测</button>
+            <span class="spacer"></span>
+            <label class="note rx-slider">进程
+              <input type="range" id="rxProgress" min="0" max="100" step="1" value="0" aria-label="反应进程百分比"><output id="rxProgressOut">0%</output>
+            </label>
+            <label class="note" style="display:flex;align-items:center;gap:5px">速度
+              <select id="rxSpeed" aria-label="反应动画速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+            </label>
+            <label class="note" style="display:flex;align-items:center;gap:7px">关键节点
+              <input type="range" id="rxStep" min="0" max="3" value="0" step="1" aria-label="反应阶段进度">
+            </label>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2 id="rxTitle">氢气燃烧生成水</h2><span class="pill" id="rxType">化合反应</span></div>
+          <div class="kv" id="rxInfo"></div>
+          <div class="card soft" style="margin-top:14px">
+            <h3>反应本质 · Reaction Essence</h3>
+            <p class="note" id="rxEssence" style="margin:0"></p>
+          </div>
+          <div class="card soft" style="margin-top:12px">
+            <h3>氧化还原 · 电子转移</h3>
+            <div id="rxRedox"></div>
+          </div>
+          <div class="card soft" style="margin-top:12px">
+            <h3>电荷偏移 · Charge polarization</h3>
+            <p class="note" id="rxCharge" style="margin:0"></p>
+          </div>
+          <div class="card soft" style="margin-top:12px">
+            <h3>曲线考点 · Graph Reading</h3>
+            <p class="note" id="rxGraph" style="margin:0"></p>
+          </div>
+          <div class="card soft" style="margin-top:12px">
+            <h3>学术术语 · Bilingual Terms</h3>
+            <div class="term-grid" id="rxTerms"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  <div id="modelPeriodic" style="display:none">
+      <div class="pt-toolbar">
+        <label class="pt-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input id="ptSearch" placeholder="搜索元素 / 符号 / 原子序数 / 化合价 / 化合物 / 反应" aria-label="搜索元素、符号、化合价与化合物" autocomplete="off"></label>
+        <button class="btn small" id="ptFocus" aria-pressed="false">只看高中重点</button>
+        <span class="pt-count" id="ptCount">118 / 118</span>
+      </div>
+      <div class="model-bar pt-cats" id="ptCats" role="tablist" aria-label="元素分类"></div>
+      <div class="pt-legend" id="ptLegend"></div>
+      <div class="pt-layout">
+        <div class="card pt-grid-card">
+          <div class="pt-grid-wrap"><div class="pt-grid" id="ptGrid"></div></div>
+          <p class="note pt-hint">点任意元素看原子结构、电子排布与常考化合物；黄点 = 高中重点元素。</p>
+        </div>
+        <aside class="card pt-detail" id="ptDetail" aria-live="polite"></aside>
+      </div>
+    </div>
+  <div id="modelCompare" style="display:none">
+      <div class="mc-toolbar">
+        <div class="mc-topics" id="mcTopics" role="tablist" aria-label="对比主题"></div>
+        <div class="mc-actions">
+          <button type="button" class="btn small" id="mcDiff" aria-pressed="false">只看差异</button>
+          <button type="button" class="btn small" id="mcBlind" aria-pressed="false">遮住答案·自测</button>
+          <button type="button" class="btn small" id="mcSave">保存到记录本</button>
+          <span class="mc-links" id="mcLinks"></span>
+        </div>
+      </div>
+      <p class="note" id="mcLead" style="margin:0"></p>
+      <div class="mc-layout">
+        <div class="card mc-visual">
+          <div class="mc-visual-head"><h2 id="mcModelTitle"></h2><span class="pill" id="mcModelKind"></span></div>
+          <div class="mc-canvas" id="mcModel"></div>
+          <div class="mc-legend" id="mcLegend"></div>
+        </div>
+        <div class="card mc-panel">
+          <div class="mc-panel-head"><h2 id="mcTitle"></h2><span class="note" id="mcCount"></span></div>
+          <div class="mc-table-wrap"><table class="mc-table" id="mcTable"></table></div>
+        </div>
+      </div>
+      <div class="mc-relations" id="mcRelations" hidden></div>
+      <div class="card mc-check" id="mcCheck"></div>
+      <div class="card mc-terms" id="mcTerms" hidden></div>
+    </div>
+    <div id="modelUnits" style="display:none">
+      <div id="model-units-host" data-lab-units=""></div>
+    </div>
+  </section>
+</main>
+  <aside class="nb-drawer" id="nbDrawer" aria-label="实验记录本">
+    <div class="card-head"><h2 style="margin:0">实验记录本</h2><button class="btn small" id="nbClose">关闭</button></div>
+    <p class="note" style="margin-top:0">记录保存在本机浏览器；可导出 CSV，不自动写入工作台台账。</p>
+    <div class="table-wrap" style="max-height:280px">
+      <table><thead><tr><th>时间</th><th>模块</th><th>实验</th><th>记录摘要</th></tr></thead><tbody id="nbList"><tr><td colspan="4" class="note">还没有保存的实验记录</td></tr></tbody></table>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn small" id="nbExport">导出记录本 CSV</button><button class="btn small" id="nbClear">清空记录本</button></div>
+  </aside>
+<script src="lab-manifest.js"></script>
+<script src="lab-v2.js"></script>
+<script src="lab-sci.js"></script>
+<script src="lab-scope.js"></script>
+<script src="lab-basis.js"></script>
+<script src="lab-tools.js"></script>
+<script src="lab-notebook.js"></script>
+<script src="lab-base.js"></script>
+<script src="lab-palette.js"></script>
+<script src="lab-app.js"></script>
+<script src="lab-exact.js"></script>
+<script src="lab-boot.js"></script>
+<script src="periodic-data.js"></script>
+<script src="periodic.js"></script>
+<script src="reaction-data.js"></script>
+<script src="model-reaction.js"></script>
+<script src="model-builder.js"></script>
+<script src="model-kit.js"></script>
+<script src="lab-data-bridge.js"></script>
+<script src="lab-units.js"></script>
+<script src="lab-units-view.js"></script>
+<script src="model-compare-data.js"></script>
+<script src="model-compare.js"></script>
+<script src="lab-method-data.js"></script>
+<script src="lab-live-notes.js"></script>
+<script src="lab-page-notes.js"></script>
+
+</body>
+</html>

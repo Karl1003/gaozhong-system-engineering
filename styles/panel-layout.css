@@ -1,0 +1,24 @@
+/* 全站通用小面板布局：(.wb-px) 整块空白处拖动排序，悬浮 ⋯ 菜单提供前移/后移/大小/收起/重置 */
+.wb-px { position: relative; cursor: grab; }
+.wb-px :is(p, li, pre, code, h1, h2, h3, h4, h5, h6, td, th, blockquote, span, b, strong, em, small, i, time) { cursor: text; }
+.wb-px :is(button, a, input, textarea, select, label, summary, [role="button"]) { cursor: pointer; }
+.wb-px.is-dragging { opacity: .55; outline: 1px dashed var(--teal-line, var(--line2)); outline-offset: 3px; z-index: 30; }
+.wb-px.is-dragging * { cursor: grabbing !important; user-select: none; }
+.wb-px:has(> .px-tools .px-menu[open]) { overflow: visible !important; z-index: 35; }
+.wb-px > :is(.section-title, .knx-card-head, .knx-side-head, .pg-sub-head, .status-kpi-head, .build-tri-head, .sd-ch-head, .pr-side-title, .top) { padding-right: 30px; }
+.px-tools { position: absolute; top: 6px; right: 6px; z-index: 22; opacity: 0; transition: opacity .16s ease; }
+.wb-px:hover > .px-tools, .wb-px:focus-within > .px-tools, .wb-px > .px-tools:has(.px-menu[open]) { opacity: 1; }
+.px-tools .dash-menu > summary { background: var(--panel2); color: var(--tx2); border-color: var(--line); }
+.px-tools .dash-menu > summary:hover, .px-tools .dash-menu[open] > summary { color: var(--tx); border-color: var(--line2); }
+.px-pop { min-width: 112px; }
+.px-pop .dash-btn { color: var(--tx2); opacity: 1; }
+.px-pop .dash-btn:hover { color: var(--tx); }
+.px-mini { display: none; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 9px; min-height: 38px; border: 1px dashed var(--line2); border-radius: var(--r, 10px); background: var(--panel2); }
+.px-mini b { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 600; color: var(--tx); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wb-px.is-px-collapsed { align-self: start; grid-column: auto !important; flex: 0 1 auto !important; }
+.wb-px.is-px-collapsed > :not(.px-mini) { display: none !important; }
+.wb-px.is-px-collapsed > .px-mini { display: flex; }
+.wb-px.is-px-collapsed > .px-mini button { cursor: pointer; }
+html[data-base="coldlight"] .wb-px { border-radius: var(--r, 12px); }
+html[data-base="soviet"] .wb-px.is-dragging { outline-style: solid; outline-width: 2px; }
+@media (prefers-reduced-motion: reduce) { .px-tools { transition: none; } }

@@ -1,0 +1,61 @@
+/* 守中致通 · 学业工作台 · 运行时主题令牌（唯一源）
+   改主应用日间/夜间颜色、字体、圆角，只改这里。
+   config/theme.css 由 index.html 直接加载；不要再把 :root 令牌写回 index.html。
+   工具箱另有一套局部令牌，内嵌时由 syncToolFrame() 映射到本文件的计算值。 */
+:root{
+  --bg:#0a1116; --bg2:#0e1a21;
+  --panel:#0f1a20; --panel2:#13232b;
+  --line:rgba(180,214,230,.12); --line2:rgba(180,214,230,.22);
+  --tx:#e8f4f2; --tx2:#9fb8b5; --tx3:#7b9391;
+  --blue:#8fa8ff; --blue-weak:rgba(127,196,183,.10); --blue-line:rgba(127,196,183,.28);
+  --teal:#7fc4b7; --teal-weak:rgba(127,196,183,.10); --teal-line:rgba(127,196,183,.26);
+  --amber:#d6a566; --amber-weak:rgba(214,165,102,.10); --amber-line:rgba(214,165,102,.30);
+  --violet:#b1a1c9; --violet-weak:rgba(177,161,201,.10); --violet-line:rgba(177,161,201,.26);
+  --rose:#e08a72; --rose-weak:rgba(221,138,114,.10); --rose-line:rgba(224,138,114,.28);
+  --clay:#d97757; --clay-strong:#e08a68; --clay-weak:rgba(217,119,87,.08);
+  --cobalt:#8fa8ff;
+  --deepseek:#8fa8ff; --deepseek-weak:rgba(143,168,255,.075); --deepseek-line:rgba(143,168,255,.24);
+  --duo:linear-gradient(100deg,var(--clay),var(--deepseek));
+  --lime:#c9e77a; --lime-ink:#182007;
+  --sand:#122029; --paper:#0a1116; --ink:#e8f4f2;
+  --grid:rgba(150,200,215,.08); --grid-strong:rgba(150,200,215,.14);
+  --warn:var(--amber); --brand:#a9c6c2; --brand-pin:#e0a878;
+  --amber-ink:#e9c894; --clay-ink:#e08a68;
+  --display:var(--font-display),"Songti SC","STSong","SimSun",serif;
+  --body:var(--font-body),"Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+  --mono:var(--font-mono),"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  --radius:12px; --shadow:0 28px 70px rgba(0,0,0,.38);
+}
+
+body[data-theme="dark"]{
+  --bg:#0f1715; --bg2:#14201c;
+  --panel:#182722; --panel2:#1e2f29;
+  --line:rgba(238,245,240,.14); --line2:rgba(238,245,240,.23);
+  --tx:#f5faf7; --tx2:#cbd9d2; --tx3:#a7b9b0;
+  --blue:var(--deepseek); --cobalt:var(--deepseek);
+  --teal:#9ed6ca;
+  --violet:#91a49d;
+  --rose:#dd8a72;
+}
+
+body[data-theme="light"]{
+  --bg:#eef3f8; --bg2:#e7eff6;
+  --panel:#ffffff; --panel2:#f5f9fc;
+  --line:#cfdbe6; --line2:#b7c8d8;
+  --tx:#14212b; --tx2:#4a5f6e; --tx3:#61707b;
+  --blue:#2f5fd0; --blue-weak:rgba(47,95,208,.08); --blue-line:rgba(47,95,208,.24);
+  --teal:#0e7c9b; --teal-weak:rgba(14,124,155,.08); --teal-line:rgba(14,124,155,.24);
+  --amber:#b9853f; --amber-weak:rgba(185,133,63,.08); --amber-line:rgba(185,133,63,.24);
+  --violet:#5b5f9e; --violet-weak:rgba(91,95,158,.08); --violet-line:rgba(91,95,158,.24);
+  --rose:#b5483f; --rose-weak:rgba(181,72,63,.08); --rose-line:rgba(181,72,63,.24);
+  --clay:#c96442; --clay-strong:#b95838; --clay-weak:rgba(201,100,66,.07);
+  --cobalt:#4d6bfe;
+  --deepseek:#4d6bfe; --deepseek-weak:rgba(77,107,254,.07); --deepseek-line:rgba(77,107,254,.22);
+  --duo:linear-gradient(135deg,var(--deepseek),var(--amber));
+  --lime:#c8e86b; --lime-ink:#1c2408;
+  --sand:#e8e6dc; --paper:#faf9f5; --ink:#141413;
+  --grid:rgba(20,20,19,.072); --grid-strong:rgba(20,20,19,.12);
+  --warn:var(--amber); --brand:#2F5D62; --brand-pin:#A9773C;
+  --amber-ink:#8a5f1e; --clay-ink:#b95838;
+  --shadow:0 20px 50px rgba(50,40,30,.08);
+}

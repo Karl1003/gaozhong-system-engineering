@@ -1,0 +1,191 @@
+/* ============================================================
+   守中致通 · 界面重做 —— 设计令牌
+   两套基底 × 日/夜。所有颜色都在这里定稿，正文对比度 ≥4.5:1 已用脚本预检。
+   ============================================================ */
+
+:root {
+  /* 字号（rem，随「Aa」档位缩放：14.5 / 16 / 17.5px） */
+  --t-micro: 0.75rem;      /* 12px 标签 */
+  --t-meta: 0.8125rem;     /* 13px 次要 */
+  --t-body: 0.9375rem;     /* 15px 正文 */
+  --t-lead: 1rem;          /* 16px 强调正文 */
+  --t-h3: 1.125rem;        /* 18px 小标题 */
+  --t-h2: 1.375rem;        /* 22px 区块标题 */
+  --t-h1: 1.75rem;         /* 28px 页面标题 */
+  --t-hero: 2.75rem;       /* 44px 英雄标题 */
+  --t-mega: 3.5rem;        /* 56px 海报标题 */
+
+  --font-sans: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC",
+    "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace;
+  --font-num: "Arial Black", "Segoe UI Black", "Helvetica Neue", Arial, sans-serif;
+
+  --rail-w: 340px;
+  --rail-min: 280px;
+  --rail-max: 480px;
+  --main-min: 560px;
+
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-hard: cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+/* ---------------- 轨道控制 ORBITAL CONTROL · 日 ---------------- */
+html[data-base="orbital"] {
+  --bg: #E8EDEF;
+  --bg-2: #F5F8F9;
+  --bg-3: #FFFFFF;
+  --bg-sunk: #DDE5E8;
+  --ink: #0B161A;
+  --ink-2: #33434A;
+  --ink-3: #4E5F66;
+  --line: #C2CFD4;
+  --line-2: #94A9B0;
+  --signal: #0A6A66;
+  --signal-ink: #064B48;
+  --signal-soft: #D6EBE8;
+  --on-signal: #FFFFFF;
+  --warn: #8A5300;
+  --alert: #A8241C;
+  --ok: #1A6536;
+  --focus: #0A6A66;
+
+  --subj-1: #B3541E; /* 语文 */
+  --subj-2: #1F5FA8; /* 数学 */
+  --subj-3: #0A6A66; /* 英语 */
+  --subj-4: #6A3FA0; /* 物理 */
+  --subj-5: #8A5300; /* 化学 */
+  --subj-6: #1A6536; /* 生物 */
+
+  --shadow: 0 1px 0 rgba(11, 22, 26, 0.04), 0 10px 26px -18px rgba(11, 22, 26, 0.35);
+  --shadow-pop: 0 18px 40px -18px rgba(11, 22, 26, 0.45), 0 0 0 1px var(--line);
+  --glow: 0 0 0 1px var(--line);
+
+  --r-out: 12px;   /* 面板外圆角 */
+  --r-in: 0px;     /* 12 − 1(边框) − 18(内边距) < 0 → 内层块取 0 */
+  --r-cell: 3px;   /* 读数条：12 − 1 − 8 = 3 */
+  --r-ctl: 2px;    /* 按钮/徽标，不嵌套 */
+  --pad: 18px;
+
+  --topbar-h: 52px;
+  --nav-w: 224px;
+  --cut: 16px;     /* 切角尺寸 */
+}
+
+/* ---------------- 轨道控制 · 夜 ---------------- */
+html[data-base="orbital"][data-theme="night"] {
+  --bg: #071013;
+  --bg-2: #0D1A1F;
+  --bg-3: #13262D;
+  --bg-sunk: #050C0E;
+  --ink: #E9F3F4;
+  --ink-2: #AFC4C9;
+  --ink-3: #7F989F;
+  --line: #1D353E;
+  --line-2: #2C4B56;
+  --signal: #5FE0CE;
+  --signal-ink: #5FE0CE;
+  --signal-soft: #0E2B2C;
+  --on-signal: #071013;
+  --warn: #F0B45A;
+  --alert: #FF8A7A;
+  --ok: #6FD39A;
+  --focus: #5FE0CE;
+
+  --subj-1: #E08A4A;
+  --subj-2: #6FA8E8;
+  --subj-3: #5FE0CE;
+  --subj-4: #B08AE8;
+  --subj-5: #E8B45A;
+  --subj-6: #6FD39A;
+
+  --shadow: 0 0 0 1px var(--line), 0 14px 30px -20px rgba(0, 0, 0, 0.8);
+  --shadow-pop: 0 22px 46px -20px rgba(0, 0, 0, 0.9), 0 0 0 1px var(--line-2);
+  --glow: 0 0 0 1px var(--line), 0 0 26px -10px rgba(95, 224, 206, 0.28);
+}
+
+/* ---------------- 苏维埃波 SOVIET WAVE · 日 ---------------- */
+html[data-base="soviet"] {
+  --bg: #EBE1CC;
+  --bg-2: #F7F0E0;
+  --bg-3: #FBF6EA;
+  --bg-sunk: #DFD2B8;
+  --ink: #17120F;
+  --ink-2: #3A2F29;
+  --ink-3: #5B4B41;
+  --line: #17120F;      /* 硬边 = 黑 */
+  --line-2: #B9A98D;    /* 细线 */
+  --signal: #A61B15;    /* 主色 = 红 */
+  --signal-ink: #A61B15;
+  --signal-soft: #F1D9CF;
+  --on-signal: #F7F0E0;
+  --warn: #8A5300;
+  --alert: #A61B15;
+  --ok: #1A6536;
+  --focus: #17120F;
+
+  --red: #A61B15;
+  --red-deep: #7C110D;
+  --red-ink: #A61B15;   /* 纸面上的红字 */
+  --on-red: #F7F0E0;
+  --gold: #E2A92C;      /* 只作黑/红底上的文字或大号展示 */
+  --gold-ink: #7E5508;  /* 纸面上的金字（已压暗到 ≥4.5:1） */
+  --on-gold: #17120F;
+  --black: #17120F;
+  --on-black: #F7F0E0;
+  --on-black-2: #C9BBA6; /* 黑底上的次要文字 */
+
+  --shadow: 4px 4px 0 var(--ink);
+  --shadow-pop: 8px 8px 0 var(--ink);
+  --glow: none;
+
+  --r-out: 0px;
+  --r-in: 0px;
+  --r-cell: 0px;
+  --r-ctl: 0px;
+  --pad: 20px;
+
+  --topbar-h: 60px;
+  --nav-w: 236px;
+}
+
+/* ---------------- 苏维埃波 · 夜 ---------------- */
+html[data-base="soviet"][data-theme="night"] {
+  --bg: #120F0E;
+  --bg-2: #1B1615;
+  --bg-3: #241D1B;
+  --bg-sunk: #0B0908;
+  --ink: #F0E7D5;
+  --ink-2: #CBBDA8;
+  --ink-3: #A3917E;
+  --line: #F0E7D5;
+  --line-2: #4A3D36;
+  --signal: #C22A21;
+  --signal-ink: #EA5A45;
+  --signal-soft: #2A1513;
+  --on-signal: #F7F0E0;
+  --warn: #E0A93A;
+  --alert: #EA5A45;
+  --ok: #7BC48F;
+  --focus: #F0E7D5;
+
+  --red: #C22A21;
+  --red-deep: #8E1A14;
+  --red-ink: #EA5A45;
+  --on-red: #F7F0E0;
+  --gold: #E2A92C;
+  --gold-ink: #E2A92C;
+  --on-gold: #120F0E;
+  --black: #0B0908;
+  --on-black: #F0E7D5;
+  --on-black-2: #CBBDA8;
+
+  --shadow: 4px 4px 0 var(--red);
+  --shadow-pop: 8px 8px 0 var(--red);
+}
+
+/* 导航折叠 / 英文大小写 */
+html.nav-collapsed { --nav-w: 60px; }
+html.case-upper [lang="en"], html.case-upper .en { text-transform: uppercase; }

@@ -1,0 +1,295 @@
+/* 守中致通 · 自托管字体分片（离线可用，总量与来源见 fonts-catalog.json）
+   契约：
+   - 三个可切换变量 --font-body / --font-display / --font-mono，默认值在 :root。
+   - 主线 settings.js 把档位 id 写到 <html>：
+       <html data-font-body="noto-sans-sc" data-font-display="noto-serif-sc" data-font-mono="jetbrains-mono">
+   - 选择器钩子：html[data-font-body="<id>"] / data-font-display / data-font-mono / data-font-reading / data-font-ui / data-font-data / data-font-accent，
+     与本文件各档位一一对应；settings 只写 id，不拼族名。
+   - theme.css 的 --body / --display / --mono 引用本文件变量，系统栈留最后兜底。
+   - 分片命名不带版本号；新增档位先在 fonts-catalog.json 登记，再补 @font-face。 */
+
+/* ---------- Noto Sans SC（思源黑体 · 正文默认） ---------- */
+@font-face {
+  font-family: "Noto Sans SC";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/noto-sans-sc-common.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF, U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Noto Sans SC";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/noto-sans-sc-ext.woff2") format("woff2");
+  unicode-range: U+2E80-2EFF, U+3400-4DBF, U+F900-FAFF;
+}
+
+/* ---------- Noto Serif SC（思源宋体 · 标题默认） ---------- */
+@font-face {
+  font-family: "Noto Serif SC";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/noto-serif-sc-common.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF, U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Noto Serif SC";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/noto-serif-sc-ext.woff2") format("woff2");
+  unicode-range: U+2E80-2EFF, U+3400-4DBF, U+F900-FAFF;
+}
+
+/* ---------- LXGW WenKai（霞鹜文楷 · 纸感阅读 / 楷体标题） ---------- */
+@font-face {
+  font-family: "LXGW WenKai";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/lxgw-wenkai-common.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF, U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "LXGW WenKai";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/lxgw-wenkai-ext.woff2") format("woff2");
+  unicode-range: U+2E80-2EFF, U+3400-4DBF, U+F900-FAFF;
+}
+
+/* ---------- LXGW Neo XiHei（霞鹜新晰黑 · 现代中文界面 / 密集阅读） ---------- */
+@font-face {
+  font-family: "LXGW Neo XiHei";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/lxgw-neoxihei-common.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF, U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+/* ---------- Smiley Sans（得意黑 · 倾斜窄体大字 / 海报口号） ---------- */
+@font-face {
+  font-family: "Smiley Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/smiley-sans-common.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF, U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+/* ---------- Inter（西文无衬线） ---------- */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF;
+}
+
+/* ---------- IBM Plex Sans（西文无衬线备选） ---------- */
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/ibm-plex-sans-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF;
+}
+
+/* ---------- JetBrains Mono（等宽默认） ---------- */
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF;
+}
+
+/* ---------- IBM Plex Mono（等宽备选） ---------- */
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/ibm-plex-mono-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF;
+}
+
+/* ---------- Newsreader（西文阅读衬线） ---------- */
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/newsreader-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF;
+}
+
+/* ---------- Space Grotesk（冷光机械几何无衬线） ---------- */
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/space-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF;
+}
+
+/* ---------- Manrope（圆润界面无衬线） ---------- */
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/manrope-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF;
+}
+
+/* ---------- Oswald（窄体标题 / 主题口号） ---------- */
+@font-face {
+  font-family: "Oswald";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/oswald-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF;
+}
+
+/* ---------- Source Serif 4（西文阅读衬线） ---------- */
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/source-serif-4-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF;
+}
+
+/* ---------- Playfair Display（高对比编辑衬线 · 英文标题 / 周报） ---------- */
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/playfair-display-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF;
+}
+
+/* ---------- Cormorant Garamond（古典人文衬线 · 英文引文 / 诗歌） ---------- */
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/cormorant-garamond-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF;
+}
+
+/* ---------- Bebas Neue（窄体大写 · 横幅 / 大数字 / 主题口号） ---------- */
+@font-face {
+  font-family: "Bebas Neue";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/bebas-neue-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF;
+}
+
+/* ---------- DM Sans（亲和几何无衬线 · 英文正文 / 工具说明） ---------- */
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/dm-sans-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF;
+}
+
+/* ---------- Fira Code（带连字的代码等宽） ---------- */
+@font-face {
+  font-family: "Fira Code";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/fira-code-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF;
+}
+
+/* ---------- Libre Baskerville（英文长文阅读衬线） ---------- */
+@font-face {
+  font-family: "Libre Baskerville";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/libre-baskerville-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+2000-206F, U+20A0-20BF, U+2100-214F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+2B00-2BFF;
+}
+
+/* ---------- 档位变量与选择器钩子 ---------- */
+:root {
+  --font-body: "DM Sans", "Noto Sans SC";
+  --font-display: "Playfair Display", "Noto Serif SC";
+  --font-mono: "JetBrains Mono";
+  --font-reading: "Libre Baskerville", "Noto Serif SC";
+  --font-ui: "Inter", "LXGW Neo XiHei", "Noto Sans SC";
+  --font-data: "JetBrains Mono";
+  --font-accent: "Cormorant Garamond", "LXGW WenKai";
+}
+
+/* body 档：--font-body */
+html[data-font-body="lxgw-wenkai"] { --font-body: "LXGW WenKai"; }
+html[data-font-body="lxgw-neoxihei"] { --font-body: "LXGW Neo XiHei", "Noto Sans SC"; }
+html[data-font-body="inter"] { --font-body: "Inter", "LXGW Neo XiHei", "Noto Sans SC"; }
+html[data-font-body="ibm-plex-sans"] { --font-body: "IBM Plex Sans", "LXGW Neo XiHei", "Noto Sans SC"; }
+
+/* display 档：--font-display */
+html[data-font-display="smiley-sans"] { --font-display: "Smiley Sans", "LXGW Neo XiHei", "Noto Sans SC"; }
+html[data-font-display="newsreader"] { --font-display: "Newsreader", "Noto Serif SC"; }
+html[data-font-display="playfair-display"] { --font-display: "Playfair Display", "Noto Serif SC"; }
+html[data-font-display="lxgw-wenkai"] { --font-display: "LXGW WenKai"; }
+html[data-font-display="inter"] { --font-display: "Inter", "Noto Serif SC"; }
+html[data-font-display="space-grotesk"] { --font-display: "Space Grotesk", "Noto Serif SC"; }
+html[data-font-display="oswald"] { --font-display: "Oswald", "LXGW Neo XiHei", "Noto Sans SC"; }
+
+/* mono 档：--font-mono */
+html[data-font-mono="fira-code"] { --font-mono: "Fira Code"; }
+html[data-font-mono="ibm-plex-mono"] { --font-mono: "IBM Plex Mono"; }
+html[data-font-mono="space-grotesk"] { --font-mono: "Space Grotesk", "Noto Sans SC"; }
+
+/* reading 档：--font-reading（长文 / 古诗文 / 阅读区） */
+html[data-font-reading="source-serif-4"] { --font-reading: "Source Serif 4", "Noto Serif SC"; }
+html[data-font-reading="libre-baskerville"] { --font-reading: "Libre Baskerville", "Noto Serif SC"; }
+html[data-font-reading="newsreader"] { --font-reading: "Newsreader", "Noto Serif SC"; }
+html[data-font-reading="lxgw-wenkai"] { --font-reading: "LXGW WenKai"; }
+html[data-font-reading="lxgw-neoxihei"] { --font-reading: "LXGW Neo XiHei", "Noto Sans SC"; }
+html[data-font-reading="noto-sans-sc"] { --font-reading: "Noto Sans SC"; }
+
+/* ui 档：--font-ui（导航 / 标签 / 按钮；中文默认新晰黑） */
+html[data-font-ui="manrope"] { --font-ui: "Manrope", "LXGW Neo XiHei", "Noto Sans SC"; }
+html[data-font-ui="dm-sans"] { --font-ui: "DM Sans", "LXGW Neo XiHei", "Noto Sans SC"; }
+html[data-font-ui="ibm-plex-sans"] { --font-ui: "IBM Plex Sans", "LXGW Neo XiHei", "Noto Sans SC"; }
+html[data-font-ui="lxgw-neoxihei"] { --font-ui: "LXGW Neo XiHei", "Noto Sans SC"; }
+html[data-font-ui="noto-sans-sc"] { --font-ui: "Noto Sans SC"; }
+
+/* data 档：--font-data（统计数字 / 编号 / 表格） */
+html[data-font-data="space-grotesk"] { --font-data: "Space Grotesk", "Noto Sans SC"; }
+html[data-font-data="ibm-plex-mono"] { --font-data: "IBM Plex Mono", "Noto Sans SC"; }
+html[data-font-data="inter"] { --font-data: "Inter", "LXGW Neo XiHei", "Noto Sans SC"; }
+html[data-font-data="fira-code"] { --font-data: "Fira Code", "Noto Sans SC"; }
+html[data-font-data="bebas-neue"] { --font-data: "Bebas Neue", "Oswald", "Noto Sans SC"; }
+
+/* accent 档：--font-accent（引文 / 眉标 / 主题口号；西文与中文配对） */
+html[data-font-accent="lxgw-wenkai"] { --font-accent: "Cormorant Garamond", "LXGW WenKai"; }
+html[data-font-accent="noto-serif-sc"] { --font-accent: "Playfair Display", "Noto Serif SC"; }
+html[data-font-accent="smiley-sans"] { --font-accent: "Smiley Sans", "Oswald", "Noto Sans SC"; }
+html[data-font-accent="cormorant-garamond"] { --font-accent: "Cormorant Garamond", "LXGW WenKai"; }
+html[data-font-accent="bebas-neue"] { --font-accent: "Bebas Neue", "Oswald", "Noto Sans SC"; }
+html[data-font-accent="oswald"] { --font-accent: "Oswald", "LXGW Neo XiHei", "Noto Sans SC"; }
+html[data-font-accent="space-grotesk"] { --font-accent: "Space Grotesk", "LXGW Neo XiHei", "Noto Sans SC"; }

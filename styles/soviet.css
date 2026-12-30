@@ -1,0 +1,3448 @@
+/* ============================================================
+   soviet.css — 苏维埃波（构成主义）
+   全局层：[data-base="soviet"] 全站构成主义；.wb-soviet 为今日任务/方法局部皮肤，保留。
+   设计：红黑米白、45° 斜切色块、粗横线分隔、超大编号压角、硬边直角。
+   ============================================================ */
+
+/* 块面：硬边直角，红黑米白底 */
+[data-base="soviet"] .card,
+[data-base="soviet"] .panel,
+[data-base="soviet"] .method-card {
+  position: relative; overflow: hidden;
+  background: var(--panel); color: var(--tx);
+  border: var(--bw) solid var(--line); border-radius: 0; box-shadow: none;
+}
+
+/* 标题区：页头斜切红块，卡片标题只用红色竖杠，避免长段正文压红底 */
+[data-base="soviet"] .page-head,
+[data-base="soviet"] .section-title { position: relative; isolation: isolate; }
+[data-base="soviet"] .page-head::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--acc);
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+  pointer-events: none;
+}
+[data-base="soviet"] .section-title::before {
+  content: ""; position: absolute; inset: 0 auto auto 0; width: 6px; z-index: -1;
+  background: var(--acc);
+  pointer-events: none;
+}
+[data-base="soviet"] .page-head::after {
+  content: ""; position: absolute; right: 22px; top: 50%; width: 128px; height: 128px;
+  transform: translateY(-50%); z-index: -1;
+  background: var(--on);
+  -webkit-mask: var(--sv-m-emblem) center / contain no-repeat;
+  mask: var(--sv-m-emblem) center / contain no-repeat;
+  opacity: .2; pointer-events: none;
+}
+[data-base="soviet"] .hero,
+[data-base="soviet"] .overview-hero,
+[data-base="soviet"] .periodic-hero {
+  border: var(--bw) solid var(--line);
+  background: var(--panel);
+}
+[data-base="soviet"] .overview-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--tx) 10%, transparent) 0 2px, transparent 2px 18px);
+  opacity: .12; pointer-events: none;
+}
+[data-base="soviet"] .overview-hero::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 96px; height: 96px;
+  background: linear-gradient(135deg, transparent 49%, var(--acc) 50%);
+  border-radius: 0 !important; opacity: .85; pointer-events: none;
+}
+[data-base="soviet"] .overview-copy,
+[data-base="soviet"] .overview-stats { position: relative; z-index: 1; }
+[data-base="soviet"] .overview-stat { border: var(--bw) solid var(--line); background: var(--panel); }
+[data-base="soviet"] .page-head h1,
+[data-base="soviet"] .page-head .kicker,
+[data-base="soviet"] .page-head .sub { color: var(--on); }
+[data-base="soviet"] .section-title h2 {
+  font-weight: 800; letter-spacing: .06em; line-height: 1.15; color: var(--tx);
+}
+[data-base="soviet"] .section-title p { color: var(--tx2); }
+[data-base="soviet"] .section-title h2::before {
+  color: var(--acc); font-family: var(--mono, var(--f-mono, ui-monospace, monospace));
+}
+[data-base="soviet"] .section-title h2::after {
+  content: ""; display: inline-block; width: 11px; height: 11px; margin-left: 10px;
+  background: var(--acc);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+/* 编号与眉标：等宽字族压角 */
+[data-base="soviet"] .page-head .kicker,
+[data-base="soviet"] .section-title p {
+  font-family: var(--mono, var(--f-mono, ui-monospace, monospace));
+  letter-spacing: .1em;
+}
+
+/* 列表：粗横线分隔，块面内部不再套卡片 */
+[data-base="soviet"] .task,
+[data-base="soviet"] .steps div,
+[data-base="soviet"] table td { border-bottom: 2px solid var(--line); }
+[data-base="soviet"] .task { background: transparent; border-left: 0; border-right: 0; border-top: 0; border-radius: 0; }
+
+/* 对角线几何块：卡片右下红三角 */
+[data-base="soviet"] .card::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 56px; height: 56px;
+  background: linear-gradient(135deg, transparent 49%, var(--acc) 50%);
+  opacity: .85; pointer-events: none;
+}
+
+/* 按钮与标签：直角硬边，实心块面 */
+[data-base="soviet"] .btn { border-radius: 0; border: 2px solid var(--line); box-shadow: none; }
+[data-base="soviet"] .btn:not(.ghost) { background: var(--tx); color: var(--on); border-color: var(--tx); }
+[data-base="soviet"] .pill { border: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--tx2); }
+
+/* 硬切：状态切换直接到位 */
+[data-base="soviet"] .card,
+[data-base="soviet"] .btn,
+[data-base="soviet"] .pill { transition: none; }
+
+/* 海报网格：标题、编号、列表对齐到同一栅格；粗排版压角 */
+[data-base="soviet"] .section-title { gap: 14px; padding-left: 12px; }
+[data-base="soviet"] table th,
+[data-base="soviet"] table td { padding-left: 10px; }
+[data-base="soviet"] .pill { letter-spacing: .1em; }
+
+.wb-soviet {
+  --sv-paper: #efe6d2;
+  --sv-ink: #241f1a;
+  --sv-cream: #f7f0dd;
+  --sv-red: #b23a2b;
+  --sv-blue: #2b4a6f;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--sv-ink) !important;
+  border-radius: 0 !important;
+  background: var(--sv-paper) !important;
+  color: var(--sv-ink) !important;
+  box-shadow: none !important;
+}
+
+/* 纸面卡片在昼夜都保持同一张“海报纸”，文字颜色跟随 --sv-ink，避免夜间主题令牌把字洗白 */
+/* 顶部红色横杠 + 右下红色切角；都在卡片内部，不越界 */
+.wb-soviet::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 84px;
+  height: 6px;
+  border: 0;
+  border-radius: 0;
+  background: var(--sv-red);
+  box-shadow: none;
+  pointer-events: none;
+}
+.wb-soviet::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, transparent 49%, var(--sv-red) 50%);
+  opacity: .88;
+  pointer-events: none;
+}
+
+/* ---------- 今日任务：纸面构成 ---------- */
+.wb-soviet.today-panel {
+  padding: 16px 18px 18px;
+}
+.wb-soviet .section-title {
+  border-bottom: 2px solid var(--sv-ink);
+  padding-bottom: 9px;
+  margin-bottom: 11px;
+}
+.wb-soviet .section-title h2 {
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+.wb-soviet .section-title p {
+  color: color-mix(in srgb, var(--sv-ink) 64%, transparent) !important;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  letter-spacing: .08em;
+}
+.wb-soviet.today-panel .section-title p,
+.wb-soviet.today-panel .progress-meta {
+  color: color-mix(in srgb, var(--sv-ink) 68%, transparent) !important;
+}
+.wb-soviet.today-panel .task-main b,
+.wb-soviet.today-panel .empty b {
+  color: var(--sv-ink) !important;
+}
+.wb-soviet.today-panel .task-main span,
+.wb-soviet.today-panel .empty,
+.wb-soviet.today-panel .empty span,
+.wb-soviet.today-panel .task-add .footnote {
+  color: color-mix(in srgb, var(--sv-ink) 66%, transparent) !important;
+}
+.wb-soviet.today-panel .task .del {
+  color: color-mix(in srgb, var(--sv-ink) 52%, transparent);
+}
+.wb-soviet .progress {
+  height: 7px;
+  margin-top: 9px;
+  border: 2px solid var(--sv-ink);
+  border-radius: 0;
+  background: transparent;
+  overflow: hidden;
+}
+.wb-soviet .progress i {
+  display: block;
+  height: 100%;
+  border-radius: 0;
+  background: var(--sv-red) !important;
+}
+.wb-soviet .progress-meta {
+  color: color-mix(in srgb, var(--sv-ink) 72%, transparent);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  letter-spacing: .06em;
+}
+.wb-soviet .task {
+  border: 1px solid color-mix(in srgb, var(--sv-ink) 72%, transparent);
+  border-radius: 0;
+  background: transparent;
+}
+.wb-soviet .task:hover {
+  border-color: var(--sv-red);
+  background: color-mix(in srgb, var(--sv-red) 8%, transparent) !important;
+}
+.wb-soviet .task .check {
+  border: 2px solid var(--sv-ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--sv-ink);
+}
+.wb-soviet .task.done .check {
+  border-color: var(--sv-red);
+  background: var(--sv-red);
+  color: #fff;
+}
+.wb-soviet .task .tag {
+  border: 1px solid color-mix(in srgb, var(--sv-ink) 58%, transparent);
+  border-radius: 0;
+  color: color-mix(in srgb, var(--sv-ink) 78%, transparent);
+  font-family: var(--mono, ui-monospace, monospace);
+  letter-spacing: .04em;
+}
+.wb-soviet .task-main b {
+  letter-spacing: .02em;
+}
+.wb-soviet .empty {
+  border: 1px dashed color-mix(in srgb, var(--sv-ink) 58%, transparent);
+  border-radius: 0;
+  background: transparent;
+}
+.wb-soviet .task-add {
+  border-top: 2px solid var(--sv-ink);
+  margin-top: 10px;
+  padding-top: 9px;
+}
+.wb-soviet .task-add .footnote {
+  color: color-mix(in srgb, var(--sv-ink) 58%, transparent);
+  font-family: var(--mono, ui-monospace, monospace);
+}
+
+/* ---------- 今日方法：黑场构成 ---------- */
+.wb-soviet.method-of-day {
+  background: #171410 !important;
+  border-color: #171410 !important;
+  color: #f7f0dd !important;
+  padding: 15px 17px 18px;
+}
+body[data-theme="dark"] .wb-soviet.method-of-day {
+  background: #0d0b09 !important;
+  border-color: #3a332a !important;
+}
+.wb-soviet.method-of-day::before {
+  width: 100%;
+  height: 5px;
+  background: var(--sv-red);
+}
+.wb-soviet.method-of-day::after {
+  width: 78px;
+  height: 78px;
+  opacity: .95;
+}
+.wb-soviet.method-of-day .top {
+  padding-top: 4px;
+}
+.wb-soviet.method-of-day .pill {
+  border: 1px solid rgba(247, 240, 221, .32);
+  border-radius: 0;
+  background: transparent;
+  color: rgba(247, 240, 221, .76);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9px;
+  letter-spacing: .08em;
+}
+.wb-soviet.method-of-day .pill:first-child {
+  border-color: var(--sv-red);
+  background: var(--sv-red);
+  color: #fff;
+}
+.wb-soviet.method-of-day .big {
+  color: #fffdf8 !important;
+  border-left: 7px solid var(--sv-red);
+  padding-left: 10px;
+  line-height: 1.25;
+  letter-spacing: .03em;
+}
+.wb-soviet.method-of-day .footnote {
+  color: rgba(247, 240, 221, .62) !important;
+}
+.wb-soviet.method-of-day .steps {
+  color: rgba(247, 240, 221, .78) !important;
+}
+.wb-soviet.method-of-day .steps div {
+  border-top-color: rgba(247, 240, 221, .16);
+}
+.wb-soviet.method-of-day .steps i {
+  color: var(--sv-red) !important;
+  font-size: 9px;
+  letter-spacing: .04em;
+}
+.wb-soviet.method-of-day .btn {
+  border: 1px solid var(--sv-red);
+  border-radius: 0;
+  background: var(--sv-red);
+  color: #fff;
+  box-shadow: none;
+}
+.wb-soviet.method-of-day .btn:hover {
+  background: #9c2018;
+  border-color: #9c2018;
+  color: #fff;
+}
+.wb-soviet.method-of-day .btn.ghost {
+  border-color: rgba(247, 240, 221, .28);
+  background: transparent;
+  color: rgba(247, 240, 221, .78);
+}
+.wb-soviet.method-of-day .btn.ghost:hover {
+  border-color: rgba(247, 240, 221, .5);
+  background: rgba(247, 240, 221, .08);
+  color: #fff;
+}
+
+/* ---------- 通用按钮与编号 ---------- */
+.wb-soviet.today-panel .btn {
+  border: 2px solid var(--sv-ink);
+  border-radius: 0;
+  background: var(--sv-ink);
+  color: var(--sv-cream);
+  box-shadow: none;
+}
+.wb-soviet.today-panel .btn:hover {
+  border-color: var(--sv-red);
+  background: var(--sv-red);
+  color: #fff;
+}
+.wb-soviet.today-panel .btn.ghost {
+  background: transparent;
+  color: var(--sv-ink);
+}
+.wb-soviet.today-panel .btn.ghost:hover {
+  border-color: var(--sv-red);
+  background: var(--sv-red);
+  color: #fff;
+}
+.page.overview .today-panel.wb-soviet .section-title h2::before,
+.page.overview .method-of-day.wb-soviet .big::before {
+  color: var(--sv-red) !important;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+/* ---------- 海报硬边：全局直角基线；圆弧母题必须在装饰伪元素上显式写 50% !important ---------- */
+[data-base="soviet"] *,
+[data-base="soviet"] *::before,
+[data-base="soviet"] *::after { border-radius: 0 !important; }
+
+html[data-base="soviet"] body {
+  --blue:var(--acc); --teal:var(--acc2); --amber:var(--acc); --violet:var(--tx); --rose:var(--acc);
+  --blue-weak:color-mix(in srgb, var(--acc) 10%, transparent); --blue-line:color-mix(in srgb, var(--acc) 30%, transparent);
+  --amber-weak:color-mix(in srgb, var(--acc) 10%, transparent); --amber-line:color-mix(in srgb, var(--acc) 30%, transparent);
+  --rose-weak:color-mix(in srgb, var(--acc) 10%, transparent); --violet-weak:transparent;
+  background-color: var(--bg);
+  background-image:
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--tx) 5%, transparent) 0 1px, transparent 1px 24px),
+    linear-gradient(90deg, color-mix(in srgb, var(--acc) 9%, transparent) 0 8px, transparent 8px);
+}
+html[data-base="soviet"] body::before { background-image: none; mask-image: none; -webkit-mask-image: none; }
+html[data-base="soviet"][data-theme="night"] body { background-image: none; }
+[data-base="soviet"] .hero::after,
+[data-base="soviet"] .periodic-hero::after {
+  width: 84px; height: 84px; border-radius: 0 !important;
+  background: linear-gradient(135deg, transparent 49%, var(--acc) 50%);
+  filter: none;
+}
+
+[data-base="soviet"] .page-head,
+[data-base="soviet"] .page-head::before { border-radius: 0 !important; }
+[data-base="soviet"] .page-head::before {
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%);
+  border-right: 6px solid var(--tx);
+  background-image:
+    repeating-linear-gradient(115deg, color-mix(in srgb, var(--on) 6%, transparent) 0 2px, transparent 2px 16px),
+    linear-gradient(180deg, var(--acc), var(--acc));
+}
+[data-base="soviet"] .section-title::before {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+  inset: 2px auto auto 0;
+  width: 12px; height: 19px;
+  background: var(--acc);
+  border-right: 0;
+}
+[data-base="soviet"] .page-head .actions .pill {
+  color: var(--on); border-color: var(--on); background: transparent;
+}
+[data-base="soviet"] .page-head .actions .pill:hover {
+  background: var(--on); color: var(--acc); border-color: var(--on);
+}
+/* 红底对比闸门（2026-12-19）：红块上的字一律米白（昼 5.79:1 / 夜 4.57:1），不再出现墨色字或墨色描边；
+   页头右侧留出斜切宽度，按钮与标签不再压到斜边外变成米白字落米白底 */
+html[data-base="soviet"] .page-head { padding: 11px max(28px, 4.8%) 13px 22px; }
+html[data-base="soviet"] body .page-head .actions .btn { background: var(--on); color: var(--acc); border-color: var(--on); }
+html[data-base="soviet"] body .page-head .actions .btn.ghost { background: transparent; color: var(--on); border-color: var(--on); }
+html[data-base="soviet"] body .page-head .actions .btn:hover { background: var(--tx); color: var(--on); border-color: var(--tx); }
+html[data-base="soviet"] body .page-head .actions .btn.ghost:hover { background: var(--on); color: var(--acc); border-color: var(--on); }
+html[data-base="soviet"] body .page-head .actions .pill,
+html[data-base="soviet"] body .page-head .actions .pill.teal,
+html[data-base="soviet"] body .page-head .actions .pill.blue,
+html[data-base="soviet"] body .page-head .actions .pill.amber,
+html[data-base="soviet"] body .page-head .actions .pill.violet,
+html[data-base="soviet"] body .page-head .actions .pill.rose {
+  background: transparent; border-color: var(--on); color: var(--on);
+}
+[data-base="soviet"] .card::after { width: 36px; height: 36px; }
+
+[data-base="soviet"] .pill.teal,
+[data-base="soviet"] .pill.blue,
+[data-base="soviet"] .pill.amber,
+[data-base="soviet"] .pill.violet {
+  border-color: var(--tx); color: var(--tx); background: transparent;
+}
+[data-base="soviet"] .pill.teal { background: var(--acc); border-color: var(--acc); color: var(--on); }
+html[data-base="soviet"] body .pill.blue,
+html[data-base="soviet"] body .pill.teal,
+html[data-base="soviet"] body .pill.amber,
+html[data-base="soviet"] body .pill.violet,
+html[data-base="soviet"] body .pill.rose {
+  background: transparent; border-color: var(--tx); color: var(--tx); border-radius: 0 !important;
+}
+html[data-base="soviet"] body .pill.teal { background: var(--acc); border-color: var(--acc); color: var(--on); }
+html[data-base="soviet"] body a { color: var(--acc2); }
+html[data-base="soviet"] body .btn.primary { background: var(--acc); border-color: var(--acc); color: var(--on); }
+html[data-base="soviet"] body .btn.ghost { background: transparent; border-color: var(--tx); color: var(--tx); }
+[data-base="soviet"] a { color: var(--acc2); }
+[data-base="soviet"] .btn.primary,
+[data-base="soviet"] .btn:not(.ghost) { background: var(--acc); border-color: var(--acc); color: var(--on); }
+[data-base="soviet"] .btn.ghost { background: transparent; color: var(--tx); border-color: var(--tx); }
+[data-base="soviet"] .nav .rail-main.active,
+[data-base="soviet"] .nav button.active { background: var(--acc); color: var(--on); }
+[data-base="soviet"] .kn-sec.on { border-left-color: var(--acc); background: color-mix(in srgb, var(--acc) 14%, transparent); }
+
+/* ---------- 今日页顺序：任务/方法提到快捷总览之前 ---------- */
+/* DOM 已按“今日任务/今日方法 → 总览快捷”排列，这里不再用 order 改视觉顺序 */
+/* 三位一体链回路暂不在前端展示；保留注入代码，便于以后恢复 */
+.page.overview > .chain-view, .page.overview .chain-view { display: none !important; }
+
+/* 移动端保持直角与厚边，不另起一套 */
+@media (max-width: 760px) {
+  .wb-soviet.today-panel,
+  .wb-soviet.method-of-day { padding: 12px 14px 16px; }
+  .wb-soviet::after { width: 48px; height: 48px; }
+  .wb-soviet.method-of-day .big { font-size: 21px; }
+}
+
+/* ============================================================
+   2026-12-19 苏维埃波母题库与海报构图强化
+   母题：锤镰 / 麦穗环（含星）/ 齿轮 / 红旗 / 火炬 / 星标
+   只做二维硬边；弧线只在装饰伪元素上用 50% !important（本文件未再用弧线，全走 SVG 母题）。
+   ============================================================ */
+[data-base="soviet"] {
+  --sv-m-hs: url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 64 64%22%3E%3Cpath fill-rule%3D%22nonzero%22 d%3D%22M6.6 22.8A27 27 0 1 1 8.6 45.5L15.5 41.5A19 19 0 1 0 14.1 25.5Z M14.2 50.2L17.8 53.8L47.8 23.8L44.2 20.2Z M43.1 10.1L56 23L50.9 28L38 15Z%22%2F%3E%3C%2Fsvg%3E");
+  --sv-m-gear: url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 64 64%22%3E%3Cpath fill-rule%3D%22evenodd%22 d%3D%22M54.3 28.9L59.9 29.8L59.9 34.2L54.3 35.1L52.9 40.4L57.3 44L55 47.9L49.7 45.9L45.9 49.7L47.9 55L44 57.3L40.4 52.9L35.1 54.3L34.2 59.9L29.8 59.9L28.9 54.3L23.6 52.9L20 57.3L16.1 55L18.1 49.7L14.3 45.9L9 47.9L6.7 44L11.1 40.4L9.7 35.1L4.1 34.2L4.1 29.8L9.7 28.9L11.1 23.6L6.7 20L9 16.1L14.3 18.1L18.1 14.3L16.1 9L20 6.7L23.6 11.1L28.9 9.7L29.8 4.1L34.2 4.1L35.1 9.7L40.4 11.1L44 6.7L47.9 9L45.9 14.3L49.7 18.1L55 16.1L57.3 20L52.9 23.6ZM22 32A10 10 0 1 0 42 32A10 10 0 1 0 22 32Z%22%2F%3E%3C%2Fsvg%3E");
+  --sv-m-flag: url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 64 64%22%3E%3Cpath d%3D%22M10 6H14V58H10Z M14 9C24 4 30 15 47 9V32C30 38 24 27 14 32Z%22%2F%3E%3C%2Fsvg%3E");
+  --sv-m-torch: url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 64 64%22%3E%3Cpath fill-rule%3D%22evenodd%22 d%3D%22M32 4C40 14 44 20 40 28C38 33 35 35 32 38C29 35 26 33 24 28C20 20 24 14 32 4Z M32 17C35.5 22 36.5 26 35 29.5C34 31.5 33 32.5 32 33.5C31 32.5 30 31.5 29 29.5C27.5 26 28.5 22 32 17Z M22 32H42L38.5 40H25.5Z M29.2 42H34.8L33.4 60H30.6Z%22%2F%3E%3C%2Fsvg%3E");
+  --sv-m-star: url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 64 64%22%3E%3Cpath d%3D%22M32 5L38.8 23.7L58.6 24.3L42.9 36.6L48.5 55.7L32 44.5L15.5 55.7L21.1 36.6L5.4 24.3L25.2 23.7Z%22%2F%3E%3C%2Fsvg%3E");
+  --sv-m-emblem: url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 64 64%22%3E%3Cg%3E%3Cpath d%3D%22M37 58.5L39.5 57.8L42 56.8L44.4 55.6L46.6 54.1L48.6 52.4L50.4 50.4L52 48.3L53.3 46L54.4 43.6L55.2 41.1L55.7 38.5L56 35.8L55.9 33.2L55.6 30.6L55 28L54 25.5L52.9 23.1L51.4 20.9L49.7 18.8L47.9 17L45.8 15.3L43.5 13.9L41.1 12.8L38.6 11.9%22 fill%3D%22none%22 stroke%3D%22%23000%22 stroke-width%3D%221.4%22%2F%3E%3Cellipse cx%3D%2237%22 cy%3D%2258.5%22 rx%3D%221.5%22 ry%3D%223.4%22 transform%3D%22rotate(168 37 58.5)%22%2F%3E%3Cellipse cx%3D%2243.6%22 cy%3D%2256%22 rx%3D%221.5%22 ry%3D%223.4%22 transform%3D%22rotate(151.1 43.6 56)%22%2F%3E%3Cellipse cx%3D%2249.2%22 cy%3D%2251.7%22 rx%3D%221.5%22 ry%3D%223.4%22 transform%3D%22rotate(134.2 49.2 51.7)%22%2F%3E%3Cellipse cx%3D%2253.3%22 cy%3D%2246%22 rx%3D%221.5%22 ry%3D%223.4%22 transform%3D%22rotate(117.3 53.3 46)%22%2F%3E%3Cellipse cx%3D%2255.6%22 cy%3D%2239.4%22 rx%3D%221.5%22 ry%3D%223.4%22 transform%3D%22rotate(100.4 55.6 39.4)%22%2F%3E%3Cellipse cx%3D%2255.8%22 cy%3D%2232.3%22 rx%3D%221.5%22 ry%3D%223.4%22 transform%3D%22rotate(83.6 55.8 32.3)%22%2F%3E%3Cellipse cx%3D%2254%22 cy%3D%2225.5%22 rx%3D%221.5%22 ry%3D%223.4%22 transform%3D%22rotate(66.7 54 25.5)%22%2F%3E%3Cellipse cx%3D%2250.3%22 cy%3D%2219.5%22 rx%3D%221.5%22 ry%3D%223.4%22 transform%3D%22rotate(49.8 50.3 19.5)%22%2F%3E%3Cellipse cx%3D%2245%22 cy%3D%2214.8%22 rx%3D%221.5%22 ry%3D%223.4%22 transform%3D%22rotate(32.9 45 14.8)%22%2F%3E%3Cellipse cx%3D%2238.6%22 cy%3D%2211.9%22 rx%3D%221.5%22 ry%3D%223.4%22 transform%3D%22rotate(16 38.6 11.9)%22%2F%3E%3Cpath d%3D%22M37 11.5L39.5 12.2L42 13.2L44.4 14.4L46.6 15.9L48.6 17.6L50.4 19.6L52 21.7L53.3 24L54.4 26.4L55.2 28.9L55.7 31.5L56 34.2L55.9 36.8L55.6 39.4L55 42L54 44.5L52.9 46.9L51.4 49.1L49.7 51.2L47.9 53L45.8 54.7L43.5 56.1L41.1 57.2L38.6 58.1%22 fill%3D%22none%22 stroke%3D%22%23000%22 stroke-width%3D%221.4%22%2F%3E%3Cellipse cx%3D%2237%22 cy%3D%2211.5%22 rx%3D%221.5%22 ry%3D%223.4%22 transform%3D%22rotate(-12 37 11.5)%22%2F%3E%3Cellipse cx%3D%2243.6%22 cy%3D%2214%22 rx%3D%221.5%22 ry%3D%223.4%22 transform%3D%22rotate(-28.9 43.6 14)%22%2F%3E%3Cellipse cx%3D%2249.2%22 cy%3D%2218.3%22 rx%3D%221.5%22 ry%3D%223.4%22 transform%3D%22rotate(-45.8 49.2 18.3)%22%2F%3E%3Cellipse cx%3D%2253.3%22 cy%3D%2224%22 rx%3D%221.5%22 ry%3D%223.4%22 transform%3D%22rotate(-62.7 53.3 24)%22%2F%3E%3Cellipse cx%3D%2255.6%22 cy%3D%2230.6%22 rx%3D%221.5%22 ry%3D%223.4%22 transform%3D%22rotate(-79.6 55.6 30.6)%22%2F%3E%3Cellipse cx%3D%2255.8%22 cy%3D%2237.7%22 rx%3D%221.5%22 ry%3D%223.4%22 transform%3D%22rotate(-96.4 55.8 37.7)%22%2F%3E%3Cellipse cx%3D%2254%22 cy%3D%2244.5%22 rx%3D%221.5%22 ry%3D%223.4%22 transform%3D%22rotate(-113.3 54 44.5)%22%2F%3E%3Cellipse cx%3D%2250.3%22 cy%3D%2250.5%22 rx%3D%221.5%22 ry%3D%223.4%22 transform%3D%22rotate(-130.2 50.3 50.5)%22%2F%3E%3Cellipse cx%3D%2245%22 cy%3D%2255.2%22 rx%3D%221.5%22 ry%3D%223.4%22 transform%3D%22rotate(-147.1 45 55.2)%22%2F%3E%3Cellipse cx%3D%2238.6%22 cy%3D%2258.1%22 rx%3D%221.5%22 ry%3D%223.4%22 transform%3D%22rotate(-164 38.6 58.1)%22%2F%3E%3Cpath d%3D%22M32 5L33.9 10.3L39.6 10.5L35.1 14L36.7 19.5L32 16.3L27.3 19.5L28.9 14L24.4 10.5L30.1 10.3Z%22%2F%3E%3C%2Fg%3E%3Cpath transform%3D%22translate(32 35) scale(.56) translate(-32 -32)%22 d%3D%22M6.6 22.8A27 27 0 1 1 8.6 45.5L15.5 41.5A19 19 0 1 0 14.1 25.5Z M14.2 50.2L17.8 53.8L47.8 23.8L44.2 20.2Z M43.1 10.1L56 23L50.9 28L38 15Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* 粗排版：标题与眉题走黑体 grotesk（SimHei），不走宋体 */
+html[data-base="soviet"] .crumb b,
+html[data-base="soviet"] .overview-copy h1,
+html[data-base="soviet"] .page-head h1,
+html[data-base="soviet"] .section-title h2,
+html[data-base="soviet"] .brand b,
+html[data-base="soviet"] .method-of-day .big {
+  font-family: var(--font-body);
+  font-weight: 900;
+  letter-spacing: .04em;
+}
+
+/* 通用母题基类：<span class="sv-motif sv-motif--hs"></span>，颜色跟 currentColor */
+.sv-motif {
+  display: inline-block; width: 18px; height: 18px; flex: none; vertical-align: middle;
+  background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat;
+}
+.sv-motif--hs { -webkit-mask-image: var(--sv-m-hs); mask-image: var(--sv-m-hs); }
+.sv-motif--emblem { -webkit-mask-image: var(--sv-m-emblem); mask-image: var(--sv-m-emblem); }
+.sv-motif--gear { -webkit-mask-image: var(--sv-m-gear); mask-image: var(--sv-m-gear); }
+.sv-motif--flag { -webkit-mask-image: var(--sv-m-flag); mask-image: var(--sv-m-flag); }
+.sv-motif--torch { -webkit-mask-image: var(--sv-m-torch); mask-image: var(--sv-m-torch); }
+.sv-motif--star { -webkit-mask-image: var(--sv-m-star); mask-image: var(--sv-m-star); }
+
+/* 侧栏：红色版头 + 锤镰徽记取代几何标；底部齿轮水印 */
+html[data-base="soviet"] .rail {
+  border-top: 6px solid var(--acc);
+  background: var(--panel); box-shadow: none;
+}
+html[data-base="soviet"] .brand { border-bottom: 2px solid var(--line); }
+html[data-base="soviet"] .brand-mark { display: none; }
+html[data-base="soviet"] .brand::before {
+  content: ""; flex: none; width: 42px; height: 42px;
+  background: var(--acc);
+  -webkit-mask: var(--sv-m-hs) center / contain no-repeat;
+  mask: var(--sv-m-hs) center / contain no-repeat;
+}
+html[data-base="soviet"] .rail::after {
+  content: ""; position: absolute; right: 10px; bottom: 52px; width: 96px; height: 96px;
+  background: var(--tx);
+  -webkit-mask: var(--sv-m-gear) center / contain no-repeat;
+  mask: var(--sv-m-gear) center / contain no-repeat;
+  opacity: .06; pointer-events: none;
+}
+html[data-base="soviet"] .topbar { background: var(--bg); border-bottom: 2px solid var(--line); }
+html[data-base="soviet"] .topbar::after {
+  content: ""; position: absolute; left: 4px; bottom: -2px; width: 96px; height: 5px;
+  background: var(--acc); pointer-events: none;
+}
+html[data-base="soviet"] .search { border-width: 2px; background: var(--panel); }
+html[data-base="soviet"] .search kbd { border: 1px solid var(--line); background: transparent; }
+html[data-base="soviet"] .theme-btn { border-width: 2px; background: var(--panel); }
+
+/* 总览英雄区：海报双线框 + 斜向放射纹 + 红黑切角 + 读数块硬阴影 */
+html[data-base="soviet"] .overview-hero {
+  box-shadow:
+    inset 0 0 0 5px var(--panel),
+    inset 0 0 0 6px color-mix(in srgb, var(--tx) 46%, transparent);
+}
+html[data-base="soviet"] .overview-hero::before {
+  background:
+    repeating-linear-gradient(115deg, color-mix(in srgb, var(--acc) 16%, transparent) 0 3px, transparent 3px 26px),
+    linear-gradient(90deg, transparent 34%, color-mix(in srgb, var(--acc) 8%, transparent) 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 52%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 52%);
+  opacity: .9;
+}
+html[data-base="soviet"] .overview-hero::after {
+  width: 148px; height: 148px; right: 0; bottom: 0;
+  background:
+    linear-gradient(135deg, transparent 49%, var(--acc) 50%) right bottom / 136px 136px no-repeat,
+    linear-gradient(135deg, transparent 49%, var(--tx) 50%) right bottom / 146px 146px no-repeat;
+  opacity: 1;
+}
+html[data-base="soviet"] .overview-copy .kicker::before {
+  width: 12px; height: 12px; border-radius: 0; background: var(--acc);
+  -webkit-mask: var(--sv-m-star) center / contain no-repeat;
+  mask: var(--sv-m-star) center / contain no-repeat;
+}
+html[data-base="soviet"] .overview-stats {
+  border: var(--bw) solid var(--line);
+  border-radius: 0;
+  background: var(--panel);
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--tx) 16%, transparent);
+}
+html[data-base="soviet"] .overview-stat {
+  border: 0; border-bottom: 2px solid var(--line); border-radius: 0; background: transparent;
+}
+html[data-base="soviet"] .overview-stat:last-child { border-bottom: 0; }
+
+/* 今日方法黑场：全局黑场构成（不依赖 .wb-soviet 皮肤类），右下红锤镰 */
+html[data-base="soviet"] .method-of-day {
+  background: #171410; border-color: #171410; color: #f7f0dd;
+  box-shadow: inset 0 0 0 2px #171410, inset 0 0 0 3px rgba(247, 240, 221, .22) !important;
+}
+html[data-base="soviet"][data-theme="night"] .method-of-day {
+  background: #0d0b09; border-color: #3a332a;
+  box-shadow: inset 0 0 0 2px #0d0b09, inset 0 0 0 3px rgba(247, 240, 221, .18) !important;
+}
+html[data-base="soviet"] .method-of-day::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 5px;
+  background: var(--acc); pointer-events: none;
+}
+html[data-base="soviet"] .method-of-day::after {
+  width: 90px; height: 90px; right: 0; bottom: 0; left: auto; top: auto; opacity: .92;
+  background: var(--acc);
+  -webkit-mask: var(--sv-m-hs) center / contain no-repeat;
+  mask: var(--sv-m-hs) center / contain no-repeat;
+}
+html[data-base="soviet"] .method-of-day .top { padding-top: 4px; }
+html[data-base="soviet"] .method-of-day .pill {
+  border: 1px solid rgba(247, 240, 221, .32); border-radius: 0; background: transparent;
+  color: rgba(247, 240, 221, .80); font-family: var(--f-mono, ui-monospace, monospace);
+  font-size: 9px; letter-spacing: .08em;
+}
+html[data-base="soviet"] .method-of-day .pill:first-child {
+  border-color: var(--acc); background: var(--acc); color: var(--on);
+}
+html[data-base="soviet"] .method-of-day .big {
+  color: #fffdf8; border-left: 7px solid var(--acc); padding-left: 10px;
+  line-height: 1.25; letter-spacing: .03em;
+}
+html[data-base="soviet"] .method-of-day .footnote { color: rgba(247, 240, 221, .68) !important; }
+html[data-base="soviet"] .method-of-day .steps { color: rgba(247, 240, 221, .82) !important; }
+html[data-base="soviet"] .method-of-day .steps div {
+  border-top: 1px solid rgba(247, 240, 221, .16); padding-top: 5px;
+}
+html[data-base="soviet"] .method-of-day .steps i {
+  color: #ef6a55; font-family: var(--f-mono, ui-monospace, monospace);
+  font-size: 9px; letter-spacing: .04em;
+}
+html[data-base="soviet"] .method-of-day .btn {
+  border: 1px solid var(--acc); border-radius: 0; background: var(--acc); color: var(--on); box-shadow: none;
+}
+html[data-base="soviet"] .method-of-day .btn:hover { background: #9c2018; border-color: #9c2018; color: #fff; }
+html[data-base="soviet"] .method-of-day .btn.ghost {
+  border-color: rgba(247, 240, 221, .28); background: transparent; color: rgba(247, 240, 221, .82);
+}
+html[data-base="soviet"] .method-of-day .btn.ghost:hover {
+  border-color: rgba(247, 240, 221, .55); background: rgba(247, 240, 221, .08); color: #fff;
+}
+/* 旧皮肤类（.wb-soviet）保留：右下换红色锤镰，不用通用三角 */
+html[data-base="soviet"] .wb-soviet.method-of-day::after {
+  width: 92px; height: 92px; opacity: .92;
+  background: var(--sv-red);
+  -webkit-mask: var(--sv-m-hs) center / contain no-repeat;
+  mask: var(--sv-m-hs) center / contain no-repeat;
+}
+html[data-base="soviet"] .wb-soviet.today-panel::after {
+  width: 52px; height: 52px; opacity: .88;
+}
+html[data-base="soviet"] .wb-soviet.method-of-day {
+  box-shadow: inset 0 0 0 2px #171410, inset 0 0 0 3px rgba(247, 240, 221, .22) !important;
+}
+html[data-base="soviet"][data-theme="night"] .wb-soviet.method-of-day {
+  box-shadow: inset 0 0 0 2px #0d0b09, inset 0 0 0 3px rgba(247, 240, 221, .18) !important;
+}
+
+/* 苏维埃波维持严格二维：关掉视差平面、光标聚光与 translateZ 弹跳 */
+html[data-base="soviet"] .wb-depth,
+html[data-base="soviet"] .wb-plane { display: none !important; }
+html[data-base="soviet"] .card::before,
+html[data-base="soviet"] .overview-stat::before,
+html[data-base="soviet"] .pin-tile::before { display: none; }
+html[data-base="soviet"] body .page { perspective: none !important; }
+html[data-base="soviet"] body .card,
+html[data-base="soviet"] body .btn,
+html[data-base="soviet"] body .task,
+html[data-base="soviet"] body .pill { transition: none !important; }
+html[data-base="soviet"] body .card:hover,
+html[data-base="soviet"] body .card.hover:hover,
+html[data-base="soviet"] body .pin-tile:hover,
+html[data-base="soviet"] body .method-card:hover,
+html[data-base="soviet"] body .tool-card:hover,
+html[data-base="soviet"] body .board-card:hover,
+html[data-base="soviet"] body .task:hover,
+html[data-base="soviet"] body .btn:hover,
+html[data-base="soviet"] body .overview-hero,
+html[data-base="soviet"] body .overview-copy,
+html[data-base="soviet"] body .overview-stats,
+html[data-base="soviet"] body .overview-grid > *,
+html[data-base="soviet"] body .section-title,
+html[data-base="soviet"] body .shortcut-dock,
+html[data-base="soviet"] body .today-panel,
+html[data-base="soviet"] body .method-of-day { transform: none !important; translate: none !important; }
+html[data-base="soviet"] body .card:hover,
+html[data-base="soviet"] body .card.hover:hover { transform: translate(-2px, -2px) !important; box-shadow: 4px 4px 0 var(--tx) !important; }
+html[data-base="soviet"] body .method-of-day:hover,
+html[data-base="soviet"] body .today-panel:hover { transform: translate(-2px, -2px) !important; box-shadow: 4px 4px 0 var(--tx) !important; }
+html[data-base="soviet"] body .wb-soviet.today-panel:hover { box-shadow: 4px 4px 0 var(--sv-ink) !important; }
+
+/* 卡片墙间距：硬阴影外扩时不被栅格裁掉 */
+html[data-base="soviet"] .overview-grid { padding-right: 4px; padding-bottom: 4px; }
+
+/* 窄屏：母题退到眉标与小尺寸，避免压住正文 */
+@media (max-width: 760px) {
+  html[data-base="soviet"] .page-head::after { width: 84px; height: 84px; opacity: .14; right: 10px; }
+  html[data-base="soviet"] .rail::after { width: 64px; height: 64px; opacity: .05; }
+  html[data-base="soviet"] .overview-hero::after { width: 96px; height: 96px; }
+  html[data-base="soviet"] .overview-hero {
+    box-shadow: inset 0 0 0 4px var(--panel), inset 0 0 0 5px color-mix(in srgb, var(--tx) 46%, transparent);
+  }
+  html[data-base="soviet"] .overview-stats { box-shadow: 4px 4px 0 color-mix(in srgb, var(--tx) 16%, transparent); }
+  html[data-base="soviet"] .wb-soviet.method-of-day::after { width: 64px; height: 64px; }
+}
+
+/* ============================================================
+   2026-12-19 苏维埃波·二维构成主义深化（色块拼接层次 / 正确母题库 / 2D 视差）
+   母题来源：Wikimedia Commons 公共领域矢量（详见 收件箱/20261219-符号与音频素材整理/符号清单.md）
+   - 锤子与镰刀：苏联式（斜置锤头 + 弯镰，非斧头）
+   - 苏联国徽：麦穗环 + 地球 + 锤镰 + 上升太阳 + 顶星（1956 版）
+   - 中共党徽：标准锤头镰刀（Danghui）
+   严格二维：无 perspective / 无 translateZ；层次只靠硬边色块的叠压与错位。
+   ============================================================ */
+html[data-base="soviet"] {
+  --sv-gold: #f4c84a;
+  --sv-m-hs: url("../assets/symbols/soviet-hs.png");
+  --sv-m-emblem: url("../assets/symbols/soviet-emblem-seal.png");
+  --sv-m-cpc: url("../assets/symbols/cpc-danghui.png");
+  --sv-m-gear: url("../assets/symbols/soviet-gear.png");
+}
+.sv-motif--cpc { -webkit-mask-image: var(--sv-m-cpc); mask-image: var(--sv-m-cpc); }
+
+/* 1. 纸面底色与两层 2D 背景色块（随指针做平面错位，不做 Z 轴） */
+html[data-base="soviet"] body { position: relative; background-color: var(--bg); }
+html[data-base="soviet"] body::before {
+  content: ""; display: block; position: fixed; inset: -3%; z-index: 0; pointer-events: none;
+  background:
+    /* 右侧红色竖切条 */
+    linear-gradient(180deg, color-mix(in srgb, var(--acc) 92%, #000) 0 100%) right 0 top 0 / 14px 64% no-repeat,
+    /* 右上红色斜切楔块 */
+    linear-gradient(135deg, transparent 0 58%, color-mix(in srgb, var(--acc) 88%, #000) 58% 100%) right 0 top 0 / 190px 250px no-repeat,
+    /* 左下黑色斜切楔块 */
+    linear-gradient(45deg, var(--tx) 0 30%, transparent 30%) left 0 bottom 0 / 150px 210px no-repeat,
+    /* 左下红色粗横条 */
+    linear-gradient(var(--acc), var(--acc)) left 0 bottom 260px / 38% 16px no-repeat,
+    /* 细横线底纹 */
+    repeating-linear-gradient(180deg, transparent 0 47px, color-mix(in srgb, var(--tx) 5%, transparent) 47px 48px);
+  opacity: .95;
+  transition: transform .2s ease-out;
+}
+html[data-base="soviet"] body::after {
+  content: ""; display: block; position: fixed; right: 6px; top: 124px; width: 240px; height: 190px;
+  z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--tx) 72%, transparent) 1.6px, transparent 2px) 0 0 / 10px 10px,
+    linear-gradient(135deg, transparent 0 50%, color-mix(in srgb, var(--acc) 85%, #000) 50% 100%);
+  -webkit-mask-image: linear-gradient(225deg, #000 0 42%, transparent 78%);
+  mask-image: linear-gradient(225deg, #000 0 42%, transparent 78%);
+  opacity: .55;
+  transition: transform .24s ease-out;
+}
+html[data-base="soviet"] body.wb-parallax::before { transform: translate(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -12px)); }
+html[data-base="soviet"] body.wb-parallax::after { transform: translate(calc(var(--px, 0) * 18px), calc(var(--py, 0) * 14px)); }
+html[data-base="soviet"] .app { position: relative; z-index: 1; background: transparent; }
+/* 右下角巨型五角星水印（2D 色块，随指针轻移） */
+html[data-base="soviet"] .app::before {
+  content: ""; position: fixed; left: -86px; bottom: -110px; width: 360px; height: 360px; z-index: 0; pointer-events: none;
+  background: var(--acc);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  opacity: .09;
+  transition: transform .24s ease-out;
+}
+html[data-base="soviet"] .app::after {
+  content: ""; position: fixed; right: 18px; top: 66px; width: 120px; height: 10px; z-index: 0; pointer-events: none;
+  background: var(--tx);
+  box-shadow: 0 16px 0 -4px var(--acc);
+  opacity: .85;
+}
+html[data-base="soviet"] body.wb-parallax .app::before { transform: translate(calc(var(--px, 0) * 20px), calc(var(--py, 0) * 16px)) rotate(-8deg); }
+html[data-base="soviet"] body.wb-parallax .app::after { transform: translate(calc(var(--px, 0) * -12px), calc(var(--py, 0) * -8px)); }
+
+/* 2. 底板：硬边大板 + 黑色错位投影，色块从纸缝里露出 */
+html[data-base="soviet"] .page {
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  border: var(--bw) solid var(--line);
+  border-radius: 0;
+  box-shadow: 9px 9px 0 var(--tx), inset 0 0 0 1px color-mix(in srgb, var(--bg) 70%, transparent);
+  margin-right: 10px;
+}
+html[data-base="soviet"] .page::after {
+  content: ""; position: absolute; right: 0; top: 0; width: 46px; height: 46px; pointer-events: none;
+  background: linear-gradient(225deg, var(--acc) 0 50%, transparent 50%);
+  opacity: .9;
+}
+
+/* 3. 页头：红块压黑边 + 斜切投影 + 正确国徽水印 + 斜向排线 */
+html[data-base="soviet"] .page-head { padding: 12px 34px 14px 26px; }
+html[data-base="soviet"] .page-head::before {
+  background:
+    repeating-linear-gradient(120deg, transparent 0 20px, rgba(247, 240, 221, .07) 20px 22px),
+    linear-gradient(180deg, color-mix(in srgb, var(--acc) 88%, #000) 0 5px, transparent 5px),
+    var(--acc);
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%);
+  filter: drop-shadow(7px 6px 0 var(--tx));
+}
+html[data-base="soviet"] .page-head::after {
+  background: var(--on);
+  -webkit-mask: var(--sv-m-emblem) center / contain no-repeat;
+  mask: var(--sv-m-emblem) center / contain no-repeat;
+  opacity: .26; right: 30px; width: 118px; height: 118px;
+}
+
+/* 4. 总览英雄区：三层色块拼贴（红竖条 / 红斜楔 / 黑梁）+ 双线内框 */
+html[data-base="soviet"] .overview-hero {
+  background:
+    linear-gradient(90deg, var(--tx) 0 8px, var(--acc) 8px 16px, transparent 16px 100%),
+    linear-gradient(112deg, transparent 0 62%, color-mix(in srgb, var(--acc) 93%, #000) 62% 66%, transparent 66% 100%) right 0 top 0 / 46% 100% no-repeat,
+    linear-gradient(112deg, transparent 0 74%, color-mix(in srgb, var(--tx) 90%, transparent) 74% 100%) right 0 bottom 0 / 34% 78% no-repeat,
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--tx) 7%, transparent) 0 1px, transparent 1px 24px),
+    var(--panel);
+  border: var(--bw) solid var(--line);
+  box-shadow: 8px 8px 0 var(--tx), inset 0 0 0 5px var(--panel), inset 0 0 0 6px color-mix(in srgb, var(--tx) 44%, transparent) !important;
+}
+html[data-base="soviet"] .overview-hero::before {
+  background:
+    repeating-linear-gradient(115deg, color-mix(in srgb, var(--acc) 18%, transparent) 0 3px, transparent 3px 26px),
+    linear-gradient(90deg, transparent 34%, color-mix(in srgb, var(--acc) 8%, transparent) 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 52%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 52%);
+  opacity: .85;
+}
+html[data-base="soviet"] .hero::after,
+html[data-base="soviet"] .overview-hero::after {
+  width: 168px; height: 168px; right: 0; bottom: 0;
+  background:
+    linear-gradient(135deg, transparent 49%, var(--acc) 50%) right bottom / 140px 140px no-repeat,
+    linear-gradient(135deg, transparent 49%, var(--tx) 50%) right bottom / 154px 154px no-repeat;
+  opacity: 1;
+}
+html[data-base="soviet"] .overview-stats {
+  border: var(--bw) solid var(--line);
+  background: var(--panel);
+  box-shadow: 7px 7px 0 var(--acc);
+}
+html[data-base="soviet"] .overview-stat {
+  border-left: 6px solid transparent;
+  border-image: none;
+  position: relative;
+}
+html[data-base="soviet"] .overview-stat::before {
+  content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 4px; background: var(--acc);
+  display: block !important; opacity: .95; box-shadow: none !important; background-image: none !important;
+}
+html[data-base="soviet"] .overview-copy .kicker { color: var(--acc); font-weight: 800; }
+html[data-base="soviet"] .overview-copy h1 { letter-spacing: .02em; }
+
+/* 5. 卡片：海报纸块 + 黑色硬投影；悬停错位抬起；交替色块压角 */
+html[data-base="soviet"] .card,
+html[data-base="soviet"] .today-panel,
+html[data-base="soviet"] .shortcut-dock,
+html[data-base="soviet"] .method-of-day,
+html[data-base="soviet"] .section-card,
+html[data-base="soviet"] .tool-card,
+html[data-base="soviet"] .method-card,
+html[data-base="soviet"] .board-card {
+  background: var(--panel);
+  border: var(--bw) solid var(--line);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--tx) 88%, transparent);
+  transition: transform .14s cubic-bezier(.2, .9, .2, 1), box-shadow .14s cubic-bezier(.2, .9, .2, 1) !important;
+}
+html[data-base="soviet"] .overview-grid > *:nth-child(2n) {
+  box-shadow: 4px 4px 0 var(--acc);
+}
+html[data-base="soviet"] .card::after {
+  width: 58px; height: 58px; opacity: .92;
+  background: linear-gradient(135deg, transparent 46%, var(--acc) 46%);
+}
+html[data-base="soviet"] .card::before {
+  content: ""; display: block !important; position: absolute; left: 0; top: 0; width: 72px; height: 6px;
+  background: var(--acc); box-shadow: none !important; opacity: 1; border-radius: 0;
+}
+html[data-base="soviet"] body .card:hover,
+html[data-base="soviet"] body .card.hover:hover,
+html[data-base="soviet"] body .today-panel:hover,
+html[data-base="soviet"] body .tool-card:hover,
+html[data-base="soviet"] body .method-card:hover,
+html[data-base="soviet"] body .board-card:hover,
+html[data-base="soviet"] body .shortcut-dock:hover {
+  transform: translate(-3px, -3px) !important;
+  box-shadow: 7px 7px 0 var(--tx) !important;
+}
+html[data-base="soviet"] body .overview-grid > *:nth-child(2n):hover {
+  box-shadow: 7px 7px 0 var(--acc) !important;
+}
+html[data-base="soviet"] body .card:active { transform: translate(0, 0) !important; box-shadow: 2px 2px 0 var(--tx) !important; }
+
+/* 6. 标题：黑底米白字铭牌 + 红色错位硬影 */
+html[data-base="soviet"] .section-title h2 {
+  display: inline-block;
+  background: var(--tx);
+  color: var(--panel);
+  padding: 3px 14px 4px 10px;
+  margin-left: 2px;
+  box-shadow: 4px 4px 0 var(--acc);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  letter-spacing: .09em;
+}
+html[data-base="soviet"] .section-title h2::before { color: var(--acc); margin-right: 8px; }
+html[data-base="soviet"] .section-title h2::after {
+  background: var(--panel);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  margin-left: 10px;
+}
+html[data-base="soviet"] .section-title p { color: var(--tx2); }
+
+/* 7. 按钮 / 标签：红色实心块 + 黑色硬影；悬停错位；按下回落 */
+html[data-base="soviet"] .btn {
+  border: 2px solid var(--tx);
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--tx);
+  box-shadow: 3px 3px 0 var(--tx);
+  font-weight: 700;
+  letter-spacing: .06em;
+  transition: transform .12s cubic-bezier(.2, .9, .2, 1), box-shadow .12s cubic-bezier(.2, .9, .2, 1), background .12s linear !important;
+}
+html[data-base="soviet"] body .btn:hover { transform: translate(-2px, -1px); box-shadow: 5px 4px 0 var(--tx); }
+html[data-base="soviet"] body .btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--tx); }
+html[data-base="soviet"] .btn:not(.ghost),
+html[data-base="soviet"] body .btn.primary,
+html[data-base="soviet"] .btn.pri {
+  background: var(--acc); color: var(--on); border-color: var(--tx);
+}
+html[data-base="soviet"] body .btn:not(.ghost):hover { background: #9c2018; color: #fff; }
+html[data-base="soviet"] .btn.ghost { background: var(--panel); color: var(--tx); border-color: var(--tx); }
+html[data-base="soviet"] .pill {
+  border: 1px solid var(--tx);
+  background: var(--panel);
+  color: var(--tx);
+  box-shadow: 2px 2px 0 var(--tx);
+  font-family: var(--f-mono, ui-monospace, monospace);
+  letter-spacing: .08em;
+}
+html[data-base="soviet"] body .pill.teal { background: var(--acc); color: var(--on); border-color: var(--tx); }
+
+/* 8. 侧栏与顶栏：红色版头块 + 锤镰徽；双线 + 错位黑边 */
+html[data-base="soviet"] .rail {
+  border: var(--bw) solid var(--line);
+  border-top: 8px solid var(--acc);
+  background: var(--panel);
+  box-shadow: 5px 5px 0 var(--tx);
+}
+html[data-base="soviet"] .brand::before {
+  background: var(--acc);
+  -webkit-mask: var(--sv-m-hs) center / contain no-repeat;
+  mask: var(--sv-m-hs) center / contain no-repeat;
+}
+html[data-base="soviet"] .rail::after {
+  background: var(--tx);
+  -webkit-mask: var(--sv-m-gear) center / contain no-repeat;
+  mask: var(--sv-m-gear) center / contain no-repeat;
+  opacity: .07;
+}
+html[data-base="soviet"] .nav button.active {
+  background: var(--acc); color: var(--on); border: 2px solid var(--tx);
+  box-shadow: 3px 3px 0 var(--tx);
+}
+html[data-base="soviet"] .nav button {
+  transition: transform .12s ease, box-shadow .12s ease, background .12s linear;
+}
+html[data-base="soviet"] .nav button:hover { transform: translate(-1px, -1px); }
+html[data-base="soviet"] .topbar {
+  background: var(--panel); border-bottom: 2px solid var(--line);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--tx) 14%, transparent);
+}
+html[data-base="soviet"] .search { box-shadow: 3px 3px 0 var(--tx); border: 2px solid var(--tx); }
+html[data-base="soviet"] .search:focus-within { box-shadow: 4px 4px 0 var(--acc); }
+
+/* 9. 今日方法黑场：红竖条 + 锤镰准确徽记 + 右下星标 */
+html[data-base="soviet"] .method-of-day {
+  background: #171410; color: #f7f0dd; border: 2px solid #171410;
+  box-shadow: 5px 5px 0 var(--acc) !important;
+  border-image: none;
+}
+html[data-base="soviet"] .method-of-day::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; height: auto;
+  background: var(--acc); box-shadow: none !important; background-image: none !important;
+}
+html[data-base="soviet"] .method-of-day::after {
+  width: 96px; height: 96px; right: 6px; bottom: 4px; left: auto; top: auto; opacity: .95;
+  background: var(--acc);
+  background-image: none !important;
+  -webkit-mask: var(--sv-m-hs) center / contain no-repeat;
+  mask: var(--sv-m-hs) center / contain no-repeat;
+  clip-path: none;
+}
+html[data-base="soviet"] .method-of-day .btn { box-shadow: 3px 3px 0 #f7f0dd; }
+html[data-base="soviet"] .method-of-day .btn:hover { background: #9c2018; border-color: #9c2018; color: #fff; box-shadow: 5px 4px 0 #f7f0dd; }
+
+/* 10. 列表 / 表格：粗横线 + 表头红条 */
+html[data-base="soviet"] table th {
+  background: var(--tx); color: var(--panel); border-bottom: 2px solid var(--tx); padding: 4px 10px;
+}
+html[data-base="soviet"] table tr:hover td { background: color-mix(in srgb, var(--acc) 10%, transparent); }
+html[data-base="soviet"] .task { border-bottom: 2px solid var(--line); }
+html[data-base="soviet"] .task:hover { background: color-mix(in srgb, var(--acc) 8%, transparent); }
+
+/* 11. 光标：苏维埃波保持硬边方块准星（2D，不旋转 3D） */
+html[data-base="soviet"] .ui-cursor {
+  position: fixed; left: -99px; top: -99px; z-index: 9997; width: 0; height: 0; pointer-events: none;
+  opacity: 0; transition: opacity .12s linear;
+}
+html[data-base="soviet"] .ui-cursor.on { opacity: 1; }
+html[data-base="soviet"] .ui-cursor::before {
+  content: ""; position: absolute; left: -11px; top: -11px; width: 22px; height: 22px;
+  border: 2px solid var(--acc); background: transparent; box-shadow: 3px 3px 0 color-mix(in srgb, var(--tx) 70%, transparent);
+  transition: width .12s steps(2, end), height .12s steps(2, end), left .12s steps(2, end), top .12s steps(2, end);
+}
+html[data-base="soviet"] .ui-cursor::after {
+  content: ""; position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; background: var(--tx);
+}
+html[data-base="soviet"] .ui-cursor.grow::before { left: -16px; top: -16px; width: 32px; height: 32px; border-color: var(--acc); }
+html[data-base="soviet"] #cursorFx { mix-blend-mode: multiply; opacity: .8; }
+html[data-base="soviet"] #cursorFx .cur-ring {
+  border-radius: 0; border-color: var(--acc); transform-style: flat;
+}
+
+/* 12. 移动端收拢装饰层，避免遮挡正文 */
+@media (max-width: 760px) {
+  html[data-base="soviet"] body::before { inset: 0; }
+  html[data-base="soviet"] body::after { display: none; }
+  html[data-base="soviet"] .app::before { width: 200px; height: 200px; left: -70px; bottom: -70px; }
+  html[data-base="soviet"] .app::after { display: none; }
+  html[data-base="soviet"] .page { margin-right: 0; box-shadow: 5px 5px 0 var(--tx); }
+  html[data-base="soviet"] .page-head { padding: 10px 20px 12px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-base="soviet"] body::before,
+  html[data-base="soviet"] body::after,
+  html[data-base="soviet"] .app::before,
+  html[data-base="soviet"] .app::after { transform: none !important; transition: none !important; }
+  html[data-base="soviet"] body .card:hover,
+  html[data-base="soviet"] .btn:hover { transform: none !important; }
+}
+
+/* ============================================================
+   2026-12-19 苏维埃波·修订（按验收意见）
+   ① 总览英雄区右下三角复位，不再因全局 inset:-12% 跑到左上压住眉标；
+   ② 左上角品牌徽：红底金黄锤子镰刀（苏联海报式配色），不再用单色红锤镰；
+   ③ 齿轮母题：参考美共 CPUSA 的“左半圆齿轮齿 + 右半月弧 + 中央锤子”造型重绘 PNG。
+   ============================================================ */
+html[data-base="soviet"] .overview-hero::after {
+  inset: auto 0 0 auto;
+  left: auto; top: auto; right: 0; bottom: 0;
+  width: 168px; height: 168px;
+  z-index: 0;
+}
+html[data-base="soviet"] .hero::after {
+  left: auto; top: auto;
+}
+@media (min-width: 761px) {
+  html[data-base="soviet"] .overview-hero { padding-left: 30px; }
+}
+html[data-base="soviet"] .brand {
+  position: relative;
+  gap: 12px;
+}
+html[data-base="soviet"] .brand::before {
+  content: ""; flex: none; width: 46px; height: 46px;
+  background: url("../assets/symbols/soviet-logo.png") center / contain no-repeat;
+  -webkit-mask: none; mask: none;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--tx);
+}
+html[data-base="soviet"] .rail::after {
+  right: 8px; bottom: 48px; width: 108px; height: 108px;
+  background: var(--tx);
+  -webkit-mask: url("../assets/symbols/soviet-gear.png") center / contain no-repeat;
+  mask: url("../assets/symbols/soviet-gear.png") center / contain no-repeat;
+  opacity: .07;
+}
+html[data-base="soviet"] .sv-motif--gear,
+html[data-base="soviet"] .sv-motif--gear::before {
+  -webkit-mask-image: url("../assets/symbols/soviet-gear.png");
+  mask-image: url("../assets/symbols/soviet-gear.png");
+}
+
+/* ============================================================
+   2026-12-19 苏维埃波·三色丰富与红旗/麦穗/五角星落位
+   - 在红、黑、米白之外，把金黄作为结构性第三色（块面/边条/星标/阴影），不用于浅底小字；
+   - 红旗：总览眉标内嵌 + 品牌徽旁可选；麦穗五角星：总览读数台左侧徽章；
+   - 严格保持二维，不引入 perspective / translateZ。
+   ============================================================ */
+html[data-base="soviet"] {
+  --sv-gold: #f4c84a;
+  --sv-gold-deep: #c9952c;
+  --sv-red-deep: #8c1a12;
+}
+
+/* 背景：左侧金条 + 左下金斜楔衬底 + 红金双横条 */
+html[data-base="soviet"] body::before {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--acc) 92%, #000) 0 100%) right 0 top 0 / 14px 64% no-repeat,
+    linear-gradient(135deg, transparent 0 58%, color-mix(in srgb, var(--acc) 88%, #000) 58% 100%) right 0 top 0 / 190px 250px no-repeat,
+    linear-gradient(45deg, var(--tx) 0 30%, transparent 30%) left 0 bottom 0 / 150px 210px no-repeat,
+    linear-gradient(45deg, var(--sv-gold) 0 34%, transparent 34%) left 0 bottom 0 / 178px 238px no-repeat,
+    linear-gradient(135deg, transparent 0 58%, var(--sv-gold) 58% 66%, transparent 66%) right 0 bottom 0 / 120px 160px no-repeat,
+    linear-gradient(var(--acc), var(--acc)) left 0 bottom 260px / 38% 16px no-repeat,
+    linear-gradient(var(--sv-gold-deep), var(--sv-gold-deep)) left 0 bottom 244px / 26% 7px no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 47px, color-mix(in srgb, var(--tx) 5%, transparent) 47px 48px);
+}
+html[data-base="soviet"] .app::before {
+  opacity: .12;
+  filter: drop-shadow(20px 20px 0 color-mix(in srgb, var(--sv-gold) 38%, transparent));
+}
+html[data-base="soviet"] .app::after {
+  box-shadow: 0 14px 0 -3px var(--acc), 0 27px 0 -5px var(--sv-gold);
+}
+
+/* 外框与顶栏：金边错位 + 红金双下划线 */
+html[data-base="soviet"] .page {
+  margin-right: 15px;
+  box-shadow: 9px 9px 0 var(--tx), 14px 14px 0 var(--sv-gold), inset 0 0 0 1px color-mix(in srgb, var(--bg) 70%, transparent);
+}
+html[data-base="soviet"] .topbar {
+  box-shadow: 0 4px 0 var(--sv-gold), 0 6px 0 var(--acc);
+}
+html[data-base="soviet"] .rail {
+  box-shadow: 5px 5px 0 var(--tx), inset 0 4px 0 var(--sv-gold);
+}
+html[data-base="soviet"] .nav button.active {
+  box-shadow: 3px 3px 0 var(--tx), inset 5px 0 0 var(--sv-gold);
+}
+
+/* 总览英雄区：红竖条旁加金线；斜切红块上压金边；右三层三角（红/金/黑） */
+html[data-base="soviet"] .overview-hero {
+  background:
+    linear-gradient(90deg, var(--tx) 0 8px, var(--acc) 8px 16px, var(--sv-gold) 16px 18px, transparent 18px 100%),
+    linear-gradient(112deg, transparent 0 61.5%, var(--sv-gold) 61.5% 62%, transparent 62% 62.5%, color-mix(in srgb, var(--acc) 93%, #000) 62.5% 66%, transparent 66% 100%) right 0 top 0 / 46% 100% no-repeat,
+    linear-gradient(112deg, transparent 0 70%, var(--sv-gold) 70% 71.2%, transparent 71.2% 74%, color-mix(in srgb, var(--tx) 90%, transparent) 74% 100%) right 0 bottom 0 / 44% 100% no-repeat,
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--tx) 7%, transparent) 0 1px, transparent 1px 24px),
+    var(--panel);
+}
+html[data-base="soviet"] .overview-hero::before {
+  background:
+    repeating-linear-gradient(115deg, color-mix(in srgb, var(--acc) 18%, transparent) 0 3px, transparent 3px 26px),
+    repeating-linear-gradient(70deg, color-mix(in srgb, var(--sv-gold) 24%, transparent) 0 2px, transparent 2px 44px),
+    linear-gradient(90deg, transparent 34%, color-mix(in srgb, var(--acc) 8%, transparent) 100%);
+}
+html[data-base="soviet"] .overview-hero::after {
+  width: 168px; height: 168px; right: 0; bottom: 0;
+  background:
+    linear-gradient(135deg, transparent 49%, var(--acc) 50%) right bottom / 126px 126px no-repeat,
+    linear-gradient(135deg, transparent 49%, var(--sv-gold) 50%) right bottom / 140px 140px no-repeat,
+    linear-gradient(135deg, transparent 49%, var(--tx) 50%) right bottom / 156px 156px no-repeat;
+  opacity: 1;
+}
+
+/* 眉标：金星 + 行尾小红旗 */
+html[data-base="soviet"] .overview-copy .kicker::before {
+  width: 14px; height: 14px;
+  background: var(--sv-gold);
+  filter: drop-shadow(1px 1px 0 var(--tx));
+}
+/* 读数台：左侧麦穗五角星徽章；金红双硬影；四格左条红金相间 */
+html[data-base="soviet"] .overview-stats {
+  overflow: visible;
+  box-shadow: 6px 6px 0 var(--acc), 10px 10px 0 var(--sv-gold-deep);
+}
+html[data-base="soviet"] .overview-stats::before {
+  content: ""; position: absolute; left: -158px; top: 50%; width: 142px; height: 124px;
+  transform: translateY(-50%); z-index: 0; pointer-events: none;
+  background: url("../assets/symbols/soviet-cap-badge.svg") center / contain no-repeat;
+  filter: drop-shadow(4px 4px 0 color-mix(in srgb, var(--tx) 88%, transparent));
+}
+html[data-base="soviet"] .overview-stat:nth-child(2)::before,
+html[data-base="soviet"] .overview-stat:nth-child(4)::before {
+  background: var(--sv-gold);
+  box-shadow: inset -1px 0 0 var(--tx), inset 1px 0 0 var(--tx) !important;
+}
+
+/* 分区标题：黑铭牌底边压金线，左右星标改金黄 */
+html[data-base="soviet"] .section-title h2 {
+  border-bottom: 3px solid var(--sv-gold);
+  padding-bottom: 2px;
+  box-shadow: 4px 4px 0 var(--acc), 7px 7px 0 color-mix(in srgb, var(--sv-gold-deep) 72%, transparent);
+}
+html[data-base="soviet"] .section-title h2::before { color: var(--sv-gold); }
+html[data-base="soviet"] .section-title h2::after {
+  background: var(--sv-gold);
+  box-shadow: 1px 1px 0 var(--acc);
+}
+
+/* dash 条头：红/金双色块 + 黑框 + 硬影，整块像构成主义标签条 */
+html[data-base="soviet"] .dash-head {
+  background: linear-gradient(90deg, var(--acc) 0 8px, var(--sv-gold) 8px 22px, var(--panel) 22px 100%);
+  border: 2px solid var(--tx);
+  border-right: 0;
+  padding: 3px 10px 3px 28px;
+  box-shadow: 3px 3px 0 var(--tx);
+  margin-bottom: 10px;
+  color: var(--tx);
+}
+html[data-base="soviet"] .dash-head button {
+  border-color: var(--tx) !important;
+  background: var(--panel) !important;
+  color: var(--tx) !important;
+}
+html[data-base="soviet"] .dash-head button:hover {
+  background: var(--sv-gold) !important;
+}
+html[data-base="soviet"] .dash-bar {
+  border-left: 6px solid var(--sv-gold);
+  padding-left: 10px;
+}
+
+/* 卡片：顶沿红+金双色条；部分卡片三色硬影与金三角压角 */
+html[data-base="soviet"] .card::before {
+  width: 88px;
+  background: linear-gradient(90deg, var(--acc) 0 72px, var(--sv-gold) 72px 100%);
+}
+html[data-base="soviet"] .dash > .dash-block:nth-child(2) .card,
+html[data-base="soviet"] .dash > .dash-block:nth-child(4) .card {
+  box-shadow: 4px 4px 0 var(--sv-gold-deep), 6px 6px 0 var(--tx);
+}
+html[data-base="soviet"] .dash > .dash-block:nth-child(2) .card::after,
+html[data-base="soviet"] .dash > .dash-block:nth-child(4) .card::after {
+  background: linear-gradient(135deg, transparent 44%, var(--tx) 44% 47%, var(--sv-gold) 47%);
+}
+
+/* 按钮：红块底部嵌金条 */
+html[data-base="soviet"] .btn:not(.ghost),
+html[data-base="soviet"] body .btn.primary,
+html[data-base="soviet"] .btn.pri {
+  box-shadow: 3px 3px 0 var(--tx), inset 0 -3px 0 var(--sv-gold);
+}
+html[data-base="soviet"] body .btn:not(.ghost):hover {
+  box-shadow: 5px 4px 0 var(--tx), inset 0 -3px 0 var(--sv-gold);
+}
+html[data-base="soviet"] .method-of-day .btn:not(.ghost) {
+  box-shadow: 3px 3px 0 #f7f0dd, inset 0 -3px 0 var(--sv-gold);
+}
+html[data-base="soviet"] .method-of-day .btn:not(.ghost):hover {
+  box-shadow: 5px 4px 0 #f7f0dd, inset 0 -3px 0 var(--sv-gold);
+}
+
+/* 今日方法：金边第二层硬影 + 金色锤镰 + 金色步骤号 */
+html[data-base="soviet"] .method-of-day {
+  box-shadow: 5px 5px 0 var(--acc), 9px 9px 0 var(--sv-gold-deep) !important;
+}
+html[data-base="soviet"] .method-of-day::after,
+html[data-base="soviet"] .wb-soviet.method-of-day::after {
+  background: var(--sv-gold);
+}
+html[data-base="soviet"] .method-of-day .steps i { color: var(--sv-gold); }
+
+/* 页头红块：斜切金刃；表头金底线 */
+html[data-base="soviet"] .page-head::before {
+  background:
+    repeating-linear-gradient(120deg, transparent 0 20px, rgba(247, 240, 221, .07) 20px 22px),
+    linear-gradient(120deg, transparent 0 64%, var(--sv-gold) 64% 67%, transparent 67% 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--acc) 88%, #000) 0 5px, transparent 5px),
+    var(--acc);
+}
+html[data-base="soviet"] table th { border-bottom-color: var(--sv-gold); }
+
+@media (max-width: 1200px) {
+  html[data-base="soviet"] .overview-stats::before { display: none; }
+}
+@media (max-width: 760px) {
+  html[data-base="soviet"] .page { margin-right: 0; box-shadow: 5px 5px 0 var(--tx); }
+  html[data-base="soviet"] .overview-hero { padding-left: 30px; }
+  html[data-base="soviet"] .dash-head { padding-left: 26px; }
+}
+
+/* ============================================================
+   2026-12-19 苏维埃波 · 第八轮：规范几何、零重叠、金红黑米白四色统一
+   规则：
+   ① 所有色块只用三种规范形：长方形、平行四边形、矩形尾部三角缺口；不再出现直角梯形。
+   ② 装饰不得压字、压按钮、压读数：三角形压角、徽章水印、斜向色带全部撤掉。
+   ③ 红＝主块；黑＝结构/文字/硬影；米白＝纸面；金黄＝徽记、边条、第二层硬影。
+   ④ 五角星统一用十面体（10 个四边形拼合）SVG；飘带只出现在保留空位里。
+   ============================================================ */
+html[data-base="soviet"] {
+  --sv-paper: var(--panel);
+  --sv-ink: var(--tx);
+  --sv-red: var(--acc);
+  --sv-red-deep: #7f1812;
+  --sv-gold: #e3b341;
+  --sv-gold-hi: #f9dd86;
+  --sv-gold-deep: #9a6c12;
+  --sv-cream: #f7f0dd;
+  --sv-star: url("../assets/symbols/soviet-star-faceted.svg");
+  --sv-ribbon: url("../assets/symbols/soviet-ribbon.svg");
+}
+html[data-base="soviet"][data-theme="night"] {
+  --sv-gold: #e8bc4c;
+  --sv-gold-hi: #fbe49a;
+  --sv-gold-deep: #b0821e;
+}
+
+/* 0. 纸面：只留细横线稿纸，去掉斜楔、圆点阵、巨型星水印 */
+html[data-base="soviet"] body {
+  background-color: var(--bg) !important;
+  background-image: repeating-linear-gradient(180deg, transparent 0 31px, color-mix(in srgb, var(--tx) 5%, transparent) 31px 32px) !important;
+  background-attachment: fixed;
+}
+html[data-base="soviet"] body::before,
+html[data-base="soviet"] body::after,
+html[data-base="soviet"] .app::before,
+html[data-base="soviet"] .app::after { display: none !important; content: none !important; }
+
+/* 1. 底板：米白实底 + 黑硬影 + 金第二层硬影 */
+html[data-base="soviet"] .page {
+  position: relative;
+  background: var(--bg) !important;
+  border: 2px solid var(--tx);
+  border-radius: 0 !important;
+  margin-right: 18px;
+  box-shadow: 8px 8px 0 var(--tx), 12px 12px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .page::before { display: none !important; content: none !important; }
+html[data-base="soviet"] .page::after { display: none !important; content: none !important; }
+
+/* 2. 页头：红色长方形 + 尾部三角缺口（唯一斜边），纯色无斜带、无水印、无压字 */
+html[data-base="soviet"] .page-head,
+html[data-base="soviet"] .page-head.pg-head {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  min-height: 62px;
+  margin: 0 0 18px;
+  padding: 12px 56px 14px 26px;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  color: var(--sv-cream);
+}
+html[data-base="soviet"] .page-head::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--sv-gold-deep) 0 6px, var(--acc) 6px 100%) !important;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 50%, 100% 100%, 0 100%);
+  border: 0 !important;
+  filter: none !important;
+  opacity: 1 !important;
+  pointer-events: none;
+}
+html[data-base="soviet"] .page-head::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  left: 0;
+  right: 10px;
+  bottom: -7px;
+  width: auto;
+  height: 4px;
+  z-index: -2;
+  transform: none !important;
+  background: var(--tx) !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  opacity: 1 !important;
+  border: 0 !important;
+  pointer-events: none;
+}
+html[data-base="soviet"] .page-head > div:first-child { flex: 1 1 380px; min-width: 0; }
+html[data-base="soviet"] .page-head .kicker,
+html[data-base="soviet"] .page-head h1,
+html[data-base="soviet"] .page-head .sub { color: var(--sv-cream) !important; text-shadow: none !important; }
+html[data-base="soviet"] .page-head .sub { max-width: 74ch; }
+html[data-base="soviet"] .page-head .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-right: 4px;
+}
+html[data-base="soviet"] body .page-head .actions .btn {
+  background: var(--sv-cream) !important;
+  color: var(--sv-red-deep) !important;
+  border: 2px solid var(--tx) !important;
+  box-shadow: 3px 3px 0 var(--tx) !important;
+}
+html[data-base="soviet"] body .page-head .actions .btn.ghost {
+  background: transparent !important;
+  color: var(--sv-cream) !important;
+  border-color: var(--sv-cream) !important;
+  box-shadow: 3px 3px 0 var(--tx) !important;
+}
+html[data-base="soviet"] body .page-head .actions .btn:hover {
+  background: var(--sv-gold) !important;
+  color: var(--tx) !important;
+  border-color: var(--tx) !important;
+}
+html[data-base="soviet"] body .page-head .actions .pill,
+html[data-base="soviet"] body .page-head .actions .pill.teal,
+html[data-base="soviet"] body .page-head .actions .pill.amb,
+html[data-base="soviet"] body .page-head .actions .pill.amber,
+html[data-base="soviet"] body .page-head .actions .pill.blue,
+html[data-base="soviet"] body .page-head .actions .pill.violet,
+html[data-base="soviet"] body .page-head .actions .pill.rose {
+  background: transparent !important;
+  color: var(--sv-cream) !important;
+  border: 1px solid var(--sv-cream) !important;
+  box-shadow: none !important;
+}
+
+/* 3. 总览英雄区：纯色纸面 + 左侧三色立条 + 底部飘带（保留空位）；无斜切、无叠字、无水印 */
+html[data-base="soviet"] .overview-hero {
+  position: relative;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+  gap: 22px;
+  padding: 18px 22px 38px 32px;
+  border: 2px solid var(--tx);
+  border-radius: 0 !important;
+  background:
+    linear-gradient(90deg, var(--tx) 0 6px, var(--acc) 6px 16px, var(--sv-gold) 16px 20px, transparent 20px),
+    var(--panel) !important;
+  box-shadow: 8px 8px 0 var(--tx), 12px 12px 0 var(--sv-gold) !important;
+  filter: none !important;
+}
+html[data-base="soviet"] .overview-hero::before { display: none !important; content: none !important; }
+html[data-base="soviet"] .overview-hero::after,
+html[data-base="soviet"] .hero::after,
+html[data-base="soviet"] .periodic-hero::after {
+  content: none !important;
+  display: none !important;
+}
+html[data-base="soviet"] .overview-hero::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  left: 32px;
+  bottom: 10px;
+  top: auto;
+  right: auto;
+  width: 196px;
+  height: 24px;
+  z-index: 1;
+  background: var(--sv-ribbon) left center / contain no-repeat !important;
+  border: 0 !important;
+  clip-path: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+  pointer-events: none;
+}
+html[data-base="soviet"] .hero,
+html[data-base="soviet"] .periodic-hero {
+  background: var(--panel) !important;
+  border: 2px solid var(--tx);
+  border-radius: 0 !important;
+  box-shadow: 6px 6px 0 var(--tx), 10px 10px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .hero::before,
+html[data-base="soviet"] .periodic-hero::before { display: none !important; content: none !important; }
+html[data-base="soviet"] .overview-hero .hero-ghost,
+html[data-base="soviet"] .overview-hero .hero-flow,
+html[data-base="soviet"] .overview-hero .wb-depth { display: none !important; }
+html[data-base="soviet"] .overview-copy { position: relative; z-index: 1; min-width: 0; }
+html[data-base="soviet"] .overview-copy h1 {
+  margin: 10px 0 8px;
+  color: var(--tx) !important;
+  font-size: clamp(36px, 3.7vw, 54px);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: .02em;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html[data-base="soviet"] .overview-copy p { color: var(--tx2); }
+html[data-base="soviet"] .overview-copy .kicker {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 4px 20px 4px 10px;
+  background: var(--tx) !important;
+  color: var(--panel) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%);
+  font-weight: 800;
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+html[data-base="soviet"] .overview-copy .kicker::before {
+  content: "" !important;
+  display: inline-block !important;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: 0 8px 0 0;
+  background: var(--sv-star) center / contain no-repeat !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  border-radius: 0 !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+html[data-base="soviet"] .overview-actions { margin-top: 12px; }
+html[data-base="soviet"] .overview-stats {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 2px !important;
+  padding: 2px !important;
+  overflow: hidden;
+  border: 2px solid var(--tx) !important;
+  border-radius: 0 !important;
+  background: var(--tx) !important;
+  box-shadow: 6px 6px 0 var(--acc), 10px 10px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .overview-stats::before,
+html[data-base="soviet"] .overview-stats::after { display: none !important; content: none !important; }
+html[data-base="soviet"] .overview-stat {
+  position: relative;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--panel) !important;
+  box-shadow: inset 5px 0 0 var(--acc) !important;
+}
+html[data-base="soviet"] .overview-stat:nth-child(2n) { box-shadow: inset 5px 0 0 var(--sv-gold) !important; }
+html[data-base="soviet"] .overview-stat::before,
+html[data-base="soviet"] .overview-stat::after { display: none !important; content: none !important; }
+html[data-base="soviet"] .overview-stat > span { color: var(--tx2) !important; }
+html[data-base="soviet"] .overview-stat > b { color: var(--tx) !important; }
+html[data-base="soviet"] .overview-stat > small { color: var(--tx2) !important; }
+
+/* 4. 分区标题：墨色长方形铭牌 + 尾部三角缺口 + 十面体金星；不再用红书签压角 */
+html[data-base="soviet"] .section-title {
+  position: relative;
+  gap: 12px;
+  padding-left: 0;
+  isolation: isolate;
+}
+html[data-base="soviet"] .section-title::before { display: none !important; content: none !important; }
+html[data-base="soviet"] .section-title h2 {
+  display: inline-block;
+  margin-left: 0;
+  padding: 4px 24px 5px 13px;
+  color: var(--sv-cream) !important;
+  background: linear-gradient(180deg, #1b1511 0 calc(100% - 3px), var(--sv-gold) calc(100% - 3px) 100%) !important;
+  border: 0 !important;
+  border-left: 6px solid var(--acc) !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 var(--acc) !important;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%);
+  letter-spacing: .08em;
+}
+html[data-base="soviet"] .section-title h2::before { color: var(--sv-gold) !important; margin-right: 6px; }
+html[data-base="soviet"] .section-title h2::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 9px;
+  vertical-align: -2px;
+  background: var(--sv-star) center / contain no-repeat !important;
+  clip-path: none !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] .section-title p { color: var(--tx2); }
+
+/* 5. 卡片：统一四色体系；撤掉全部右下三角压角（不再盖字） */
+html[data-base="soviet"] .card,
+html[data-base="soviet"] .today-panel,
+html[data-base="soviet"] .shortcut-dock,
+html[data-base="soviet"] .method-of-day,
+html[data-base="soviet"] .section-card,
+html[data-base="soviet"] .tool-card,
+html[data-base="soviet"] .method-card,
+html[data-base="soviet"] .board-card,
+html[data-base="soviet"] .rec-card,
+html[data-base="soviet"] .stat {
+  position: relative;
+  background: var(--panel);
+  border: 2px solid var(--tx);
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 var(--tx);
+}
+html[data-base="soviet"] .card::after,
+html[data-base="soviet"] .today-panel::after,
+html[data-base="soviet"] .shortcut-dock::after,
+html[data-base="soviet"] .method-of-day::after,
+html[data-base="soviet"] .section-card::after,
+html[data-base="soviet"] .tool-card::after,
+html[data-base="soviet"] .method-card::after,
+html[data-base="soviet"] .board-card::after,
+html[data-base="soviet"] .rec-card::after,
+html[data-base="soviet"] .stat::after,
+html[data-base="soviet"] .wb-soviet::after { display: none !important; content: none !important; }
+html[data-base="soviet"] .card::before,
+html[data-base="soviet"] .wb-soviet::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 76px;
+  height: 5px;
+  opacity: 1 !important;
+  background: linear-gradient(90deg, var(--acc) 0 60px, var(--sv-gold) 60px 100%) !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] .overview-grid > *:nth-child(2n),
+html[data-base="soviet"] .dash > .dash-block:nth-child(2) .card,
+html[data-base="soviet"] .dash > .dash-block:nth-child(4) .card { box-shadow: 4px 4px 0 var(--sv-gold); }
+html[data-base="soviet"] body .card:hover,
+html[data-base="soviet"] body .card.hover:hover,
+html[data-base="soviet"] body .today-panel:hover,
+html[data-base="soviet"] body .tool-card:hover,
+html[data-base="soviet"] body .method-card:hover,
+html[data-base="soviet"] body .board-card:hover,
+html[data-base="soviet"] body .shortcut-dock:hover,
+html[data-base="soviet"] body .pg-metric:hover,
+html[data-base="soviet"] body .pg-panel:hover {
+  transform: translate(-2px, -2px) !important;
+  box-shadow: 6px 6px 0 var(--tx) !important;
+}
+html[data-base="soviet"] body .card:active { transform: translate(0, 0) !important; box-shadow: 2px 2px 0 var(--tx) !important; }
+
+/* 6. 日常方法黑场：去掉右下锤镰压字，只留顶红条与纯黑块面 */
+html[data-base="soviet"] .method-of-day,
+html[data-base="soviet"] .wb-soviet.method-of-day {
+  background: #17130f !important;
+  color: var(--sv-cream) !important;
+  border: 2px solid #17130f !important;
+  box-shadow: 4px 4px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .method-of-day::before,
+html[data-base="soviet"] .wb-soviet.method-of-day::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  left: 0; top: 0; right: 0; bottom: auto;
+  width: 100%; height: 5px;
+  background: linear-gradient(90deg, var(--acc) 0 72%, var(--sv-gold) 72% 100%) !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] .method-of-day .btn,
+html[data-base="soviet"] .wb-soviet.method-of-day .btn { box-shadow: none !important; }
+html[data-base="soviet"] .method-of-day .btn.ghost { background: transparent !important; }
+html[data-base="soviet"] .wb-soviet {
+  background: var(--panel) !important;
+  color: var(--tx) !important;
+  border: 2px solid var(--tx) !important;
+  box-shadow: 4px 4px 0 var(--tx) !important;
+}
+
+/* 7. 承载梁：纯黑条 + 金左条 + 金尾标，去掉斜纹底 */
+html[data-base="soviet"] .dash-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 4px 12px;
+  background: #17130f !important;
+  background-image: none !important;
+  color: var(--sv-cream) !important;
+  border: 0 !important;
+  border-left: 6px solid var(--sv-gold) !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 var(--tx) !important;
+}
+html[data-base="soviet"] .dash-bar .dash-hint { color: var(--sv-cream) !important; }
+html[data-base="soviet"] .dash-bar::after { color: var(--sv-gold) !important; border: 0 !important; text-shadow: none !important; }
+html[data-base="soviet"] .dash-bar .btn {
+  background: var(--sv-cream) !important;
+  color: #17130f !important;
+  border: 2px solid var(--tx) !important;
+  box-shadow: 2px 2px 0 var(--acc) !important;
+}
+
+/* 8. 按钮：纯色红块 + 墨边 + 金底线；去掉斜向玻璃高光 */
+html[data-base="soviet"] .btn {
+  border: 2px solid var(--tx) !important;
+  border-radius: 0 !important;
+  background: var(--panel) !important;
+  color: var(--tx) !important;
+  box-shadow: 3px 3px 0 var(--tx) !important;
+  text-shadow: none !important;
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+html[data-base="soviet"] .btn::after,
+html[data-base="soviet"] .btn::before { background-image: none !important; }
+html[data-base="soviet"] body .btn:hover { transform: translate(-2px, -1px) !important; box-shadow: 5px 4px 0 var(--tx) !important; background: var(--sv-gold-hi) !important; color: var(--tx) !important; }
+html[data-base="soviet"] body .btn:active { transform: translate(1px, 1px) !important; box-shadow: 1px 1px 0 var(--tx) !important; }
+html[data-base="soviet"] .btn:not(.ghost),
+html[data-base="soviet"] body .btn.primary,
+html[data-base="soviet"] .btn.pri {
+  background: linear-gradient(180deg, var(--acc) 0 calc(100% - 4px), var(--sv-gold) calc(100% - 4px) 100%) !important;
+  color: var(--sv-cream) !important;
+  border-color: var(--tx) !important;
+  box-shadow: 3px 3px 0 var(--tx) !important;
+}
+html[data-base="soviet"] body .btn:not(.ghost):hover { background: #9c2018 !important; color: #fff !important; box-shadow: 5px 4px 0 var(--tx) !important; }
+html[data-base="soviet"] .btn.ghost { background: var(--panel) !important; color: var(--tx) !important; }
+html[data-base="soviet"] .btn.ghost:hover { background: var(--sv-gold-hi) !important; }
+html[data-base="soviet"] .pill {
+  border: 1px solid var(--tx) !important;
+  border-radius: 0 !important;
+  background: var(--panel) !important;
+  color: var(--tx) !important;
+  box-shadow: 2px 2px 0 var(--tx) !important;
+}
+html[data-base="soviet"] body .pill.teal { background: var(--acc) !important; color: var(--sv-cream) !important; border-color: var(--tx) !important; }
+html[data-base="soviet"] body .pill.amber { background: var(--sv-gold) !important; color: #17130f !important; }
+
+/* 9. 侧栏 / 顶栏：红顶条 + 金内线 + 墨框硬影；品牌名后缀十面体星 */
+html[data-base="soviet"] .rail {
+  background: var(--panel) !important;
+  border: 2px solid var(--tx) !important;
+  border-top: 8px solid var(--acc) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 4px 0 var(--sv-gold), 5px 5px 0 var(--tx) !important;
+}
+html[data-base="soviet"] .rail::after { display: none !important; content: none !important; }
+html[data-base="soviet"] .brand { border-bottom: 2px solid var(--tx); }
+html[data-base="soviet"] .brand::before { box-shadow: 3px 3px 0 var(--tx); }
+html[data-base="soviet"] .brand b { display: inline-flex; align-items: center; gap: 7px; }
+html[data-base="soviet"] .brand b::after {
+  content: "";
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  flex: none;
+  background: var(--sv-star) center / contain no-repeat;
+}
+html[data-base="soviet"] .nav button.active {
+  background: var(--acc) !important;
+  color: var(--sv-cream) !important;
+  border: 2px solid var(--tx) !important;
+  box-shadow: 3px 3px 0 var(--tx), inset 5px 0 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .topbar {
+  background: var(--panel) !important;
+  border-bottom: 2px solid var(--tx) !important;
+  box-shadow: 0 4px 0 var(--sv-gold), 0 7px 0 var(--acc) !important;
+}
+html[data-base="soviet"] .topbar::after { display: none !important; content: none !important; }
+html[data-base="soviet"] .search { background: var(--panel) !important; border: 2px solid var(--tx) !important; box-shadow: 3px 3px 0 var(--tx) !important; }
+html[data-base="soviet"] .search:focus-within { box-shadow: 4px 4px 0 var(--acc) !important; }
+
+/* 10. 表格 / 列表：表头墨底米白字，细横线 */
+html[data-base="soviet"] table th { background: #17130f !important; color: var(--sv-cream) !important; border-bottom: 3px solid var(--sv-gold) !important; }
+html[data-base="soviet"] .task { border-bottom: 2px solid var(--tx); }
+html[data-base="soviet"] .task:hover { background: color-mix(in srgb, var(--sv-gold) 18%, transparent); }
+
+/* 11. 其它页面内件：去掉三角压角与斜向高光 */
+html[data-base="soviet"] .pg-metric::after,
+html[data-base="soviet"] .pg-panel::after,
+html[data-base="soviet"] .pg-sub::after,
+html[data-base="soviet"] .pg-report::after,
+html[data-base="soviet"] .pg-foot::after,
+html[data-base="soviet"] .tool-tile::after,
+html[data-base="soviet"] .tool-tile::before,
+html[data-base="soviet"] .tri-rail::after,
+html[data-base="soviet"] .tri-zone-card::after,
+html[data-base="soviet"] .rec-method::after,
+html[data-base="soviet"] .kn-card::after,
+html[data-base="soviet"] .kn-node::after { display: none !important; content: none !important; }
+html[data-base="soviet"] .tri-rail,
+html[data-base="soviet"] .tri-zone-card,
+html[data-base="soviet"] .rec-method {
+  background: var(--panel) !important;
+  border: 2px solid var(--tx) !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 var(--tx) !important;
+}
+html[data-base="soviet"] .tool-tile { border-radius: 0 !important; box-shadow: 3px 3px 0 var(--tx) !important; }
+
+/* 12. 窄屏：收紧页头与英雄区留白，保留缺口与飘带 */
+@media (max-width: 1100px) {
+  html[data-base="soviet"] .overview-hero { grid-template-columns: 1fr !important; gap: 16px; padding: 16px 18px 36px 28px; }
+  html[data-base="soviet"] .overview-stats { align-self: stretch; }
+}
+@media (max-width: 760px) {
+  html[data-base="soviet"] .page { margin-right: 0; box-shadow: 5px 5px 0 var(--tx), 8px 8px 0 var(--sv-gold) !important; }
+  html[data-base="soviet"] .page-head,
+  html[data-base="soviet"] .page-head.pg-head { padding: 10px 38px 12px 18px; }
+  html[data-base="soviet"] .page-head::before { clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%); }
+  html[data-base="soviet"] .overview-hero { padding: 14px 14px 32px 24px; }
+  html[data-base="soviet"] .overview-hero::after { left: 24px; width: 150px; height: 20px; bottom: 8px; }
+  html[data-base="soviet"] .overview-copy h1 { font-size: 30px; }
+  html[data-base="soviet"] .overview-copy .kicker { white-space: normal; }
+}
+
+/* 第八轮补丁：页头下划线撤掉；SVG 结构图节点改直角并用四色令牌 */
+html[data-base="soviet"] .page-head::after { display: none !important; content: none !important; }
+html[data-base="soviet"] svg rect { rx: 0 !important; ry: 0 !important; }
+html[data-base="soviet"] .map-box {
+  fill: var(--panel) !important;
+  stroke: var(--tx) !important;
+  rx: 0 !important;
+  ry: 0 !important;
+}
+html[data-base="soviet"] .map-box--root {
+  fill: var(--sv-gold) !important;
+  stroke: var(--tx) !important;
+}
+html[data-base="soviet"] .map-link { stroke: var(--tx) !important; }
+/* ============================================================
+   2026-12-19 苏维埃波 · 第九轮：红金主色重构
+   红＝页面主块/侧栏/标题铭牌/主按钮/读数；金＝边框/第二主色/激活态/星徽/硬影
+   ============================================================ */
+html[data-base="soviet"] {
+  --sv-red-id: #b2261b;
+  --sv-red-night: #c93628;
+}
+
+/* 1. 底板：米白纸面 + 红主影 + 金第二层硬影 */
+html[data-base="soviet"] .page {
+  border: 2px solid var(--tx) !important;
+  box-shadow: 8px 8px 0 var(--acc), 12px 12px 0 var(--sv-gold) !important;
+}
+
+/* 2. 页头：红块金边，缺口尾缘也镶金；操作按钮改金底墨字 */
+html[data-base="soviet"] .page-head::before {
+  background: linear-gradient(90deg, var(--sv-gold) 0 6px, var(--acc) 6px calc(100% - 5px), var(--sv-gold) calc(100% - 5px) 100%) !important;
+}
+html[data-base="soviet"] body .page-head .actions .btn {
+  background: var(--sv-gold) !important;
+  color: #17130f !important;
+  border: 2px solid var(--tx) !important;
+  box-shadow: 3px 3px 0 var(--tx) !important;
+}
+html[data-base="soviet"] body .page-head .actions .btn:hover {
+  background: var(--sv-cream) !important;
+  color: var(--acc) !important;
+  border-color: var(--tx) !important;
+}
+html[data-base="soviet"] body .page-head .actions .btn.ghost {
+  background: transparent !important;
+  color: var(--sv-gold-hi) !important;
+  border-color: var(--sv-gold) !important;
+  box-shadow: 3px 3px 0 var(--tx) !important;
+}
+html[data-base="soviet"] body .page-head .actions .btn.ghost:hover {
+  background: var(--sv-gold) !important;
+  color: #17130f !important;
+}
+
+/* 3. 侧栏：深红指挥栏 + 金色框线，激活项为金底墨字 */
+html[data-base="soviet"] .rail {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 47px, color-mix(in srgb, var(--sv-gold) 15%, transparent) 47px 48px),
+    linear-gradient(180deg, #991c13 0%, #73120c 100%) !important;
+  border: 2px solid var(--tx) !important;
+  border-top: 8px solid var(--sv-gold) !important;
+  color: var(--sv-cream) !important;
+  box-shadow: inset 0 0 0 2px var(--sv-gold), 5px 5px 0 var(--tx) !important;
+}
+html[data-base="soviet"] .rail .theme-btn {
+  background: rgba(23, 19, 15, .26) !important;
+  border: 2px solid var(--sv-gold) !important;
+  color: var(--sv-gold-hi) !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] .brand {
+  background: transparent !important;
+  border-bottom: 2px solid var(--sv-gold) !important;
+  color: var(--sv-cream) !important;
+}
+html[data-base="soviet"] .brand::before {
+  box-shadow: 0 0 0 2px var(--sv-gold), 3px 3px 0 var(--tx) !important;
+}
+html[data-base="soviet"] .brand b,
+html[data-base="soviet"] .brand span { color: var(--sv-cream) !important; }
+html[data-base="soviet"] .brand b::after {
+  content: "";
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  flex: none;
+  background: var(--sv-star) center / contain no-repeat;
+}
+html[data-base="soviet"] .rail .rail-group-head,
+html[data-base="soviet"] .rail .rail-group-head b { color: var(--sv-cream) !important; }
+html[data-base="soviet"] .rail .rail-group-kicker { color: var(--sv-gold-hi) !important; letter-spacing: .1em; }
+html[data-base="soviet"] .rail .rail-main,
+html[data-base="soviet"] .rail .rail-caret {
+  background: transparent !important;
+  color: var(--sv-cream) !important;
+  border: 2px solid transparent !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] .rail .rail-main .ico { color: var(--sv-gold) !important; }
+html[data-base="soviet"] .rail .rail-main .count {
+  color: var(--sv-gold-hi) !important;
+  border: 1px solid var(--sv-gold) !important;
+  background: rgba(23, 19, 15, .24) !important;
+}
+html[data-base="soviet"] .rail .rail-main:hover,
+html[data-base="soviet"] .rail .rail-caret:hover {
+  background: rgba(247, 240, 221, .14) !important;
+  border-color: var(--sv-gold) !important;
+  color: #ffffff !important;
+}
+html[data-base="soviet"] .rail .rail-main.active {
+  background: var(--sv-gold) !important;
+  color: #17130f !important;
+  border: 2px solid var(--tx) !important;
+  border-left: 5px solid var(--tx) !important;
+  box-shadow: 3px 3px 0 var(--tx), inset 0 -4px 0 var(--sv-gold-hi) !important;
+  font-weight: 800;
+}
+html[data-base="soviet"] .rail .rail-main.active .ico { color: #17130f !important; }
+html[data-base="soviet"] .rail .rail-main.active .count {
+  color: #17130f !important;
+  border-color: rgba(23, 19, 15, .55) !important;
+  background: rgba(255, 255, 255, .28) !important;
+}
+html[data-base="soviet"] .rail .rail-sub button {
+  color: var(--sv-cream) !important;
+  background: rgba(23, 19, 15, .20) !important;
+  border: 1px solid color-mix(in srgb, var(--sv-gold) 55%, transparent) !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] .rail .rail-sub button:hover {
+  background: var(--sv-gold) !important;
+  color: #17130f !important;
+  border-color: var(--tx) !important;
+}
+html[data-base="soviet"] .rail .rail-sys button {
+  background: rgba(23, 19, 15, .22) !important;
+  border: 2px solid var(--sv-gold) !important;
+  color: var(--sv-cream) !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] .rail .rail-sys button:hover {
+  background: var(--sv-gold) !important;
+  color: #17130f !important;
+}
+html[data-base="soviet"] .rail .rail-sys button b { color: inherit !important; }
+html[data-base="soviet"] .rail .rail-foot {
+  background: transparent !important;
+  border-color: var(--sv-gold) !important;
+  color: var(--sv-gold-hi) !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] .rail .rail-foot b { color: var(--sv-cream) !important; }
+html[data-base="soviet"] .rail .rail-foot span { color: var(--sv-gold-hi) !important; }
+
+/* 4. 顶栏：红下沿 + 金中沿 + 墨外线 */
+html[data-base="soviet"] .topbar {
+  background: var(--panel) !important;
+  border-bottom: 3px solid var(--acc) !important;
+  box-shadow: 0 3px 0 var(--sv-gold), 0 6px 0 var(--tx) !important;
+}
+html[data-base="soviet"] .topbar .crumb span { color: var(--acc) !important; font-weight: 700; }
+html[data-base="soviet"] .topbar .crumb b { color: var(--tx) !important; }
+html[data-base="soviet"] .topbar .theme-btn {
+  background: var(--panel) !important;
+  border: 2px solid var(--tx) !important;
+  color: var(--acc) !important;
+  box-shadow: 2px 2px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .topbar .theme-btn:hover {
+  background: var(--sv-gold) !important;
+  color: #17130f !important;
+}
+html[data-base="soviet"] .search {
+  background: var(--panel) !important;
+  border: 2px solid var(--tx) !important;
+  box-shadow: 3px 3px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .search:focus-within {
+  box-shadow: 4px 4px 0 var(--acc) !important;
+  border-color: var(--acc) !important;
+}
+
+/* 5. 英雄区：红金立条、红大标题金字影、金眉标、金格读数台 */
+html[data-base="soviet"] .overview-hero {
+  background:
+    linear-gradient(90deg, var(--sv-gold) 0 6px, var(--acc) 6px 16px, var(--tx) 16px 20px, transparent 20px),
+    var(--panel) !important;
+  box-shadow: 8px 8px 0 var(--acc), 12px 12px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .hero,
+html[data-base="soviet"] .periodic-hero {
+  box-shadow: 6px 6px 0 var(--acc), 10px 10px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .overview-copy h1 {
+  color: var(--acc) !important;
+  text-shadow: 3px 3px 0 var(--sv-gold) !important;
+  -webkit-text-stroke: 0 !important;
+}
+html[data-base="soviet"] .overview-copy .kicker {
+  background: var(--sv-gold) !important;
+  color: #17130f !important;
+  border-bottom: 2px solid var(--tx) !important;
+}
+html[data-base="soviet"] .overview-copy .kicker::before {
+  filter: brightness(0) saturate(100%) !important;
+}
+html[data-base="soviet"] .overview-stats {
+  background: var(--sv-gold) !important;
+  border: 2px solid var(--tx) !important;
+  box-shadow: 6px 6px 0 var(--acc), 10px 10px 0 var(--sv-gold-deep) !important;
+}
+html[data-base="soviet"] .overview-stat {
+  background: var(--panel) !important;
+  box-shadow: inset 5px 0 0 var(--acc) !important;
+}
+html[data-base="soviet"] .overview-stat:nth-child(2n) {
+  box-shadow: inset 5px 0 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .overview-stat > span { color: var(--tx2) !important; font-weight: 700; }
+html[data-base="soviet"] .overview-stat > b { color: var(--acc) !important; }
+html[data-base="soviet"] .overview-stat > b.stat-text { color: var(--tx) !important; }
+
+/* 6. 分区标题：红底金底边金字星，取代黑底 */
+html[data-base="soviet"] .section-title h2 {
+  background: linear-gradient(180deg, var(--acc) 0 calc(100% - 4px), var(--sv-gold) calc(100% - 4px) 100%) !important;
+  color: var(--sv-cream) !important;
+  border-left: 6px solid var(--sv-gold) !important;
+  box-shadow: 4px 4px 0 var(--tx) !important;
+}
+html[data-base="soviet"] .section-title h2::before { color: var(--sv-gold) !important; }
+html[data-base="soviet"] .section-title h2::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 9px;
+  vertical-align: -2px;
+  background: var(--sv-star) center / contain no-repeat !important;
+}
+
+/* 7. 卡片：金内框 + 金/红硬影，头顶红金条 */
+html[data-base="soviet"] .card,
+html[data-base="soviet"] .today-panel,
+html[data-base="soviet"] .shortcut-dock,
+html[data-base="soviet"] .section-card,
+html[data-base="soviet"] .tool-card,
+html[data-base="soviet"] .method-card,
+html[data-base="soviet"] .board-card,
+html[data-base="soviet"] .rec-card,
+html[data-base="soviet"] .stat {
+  border: 2px solid var(--tx) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sv-gold) 58%, transparent), 4px 4px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .overview-grid > *:nth-child(2n),
+html[data-base="soviet"] .dash > .dash-block:nth-child(2) .card,
+html[data-base="soviet"] .dash > .dash-block:nth-child(4) .card {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sv-gold) 58%, transparent), 4px 4px 0 var(--acc) !important;
+}
+html[data-base="soviet"] body .card:hover,
+html[data-base="soviet"] body .card.hover:hover,
+html[data-base="soviet"] body .today-panel:hover,
+html[data-base="soviet"] body .tool-card:hover,
+html[data-base="soviet"] body .method-card:hover,
+html[data-base="soviet"] body .board-card:hover,
+html[data-base="soviet"] body .shortcut-dock:hover,
+html[data-base="soviet"] body .pg-metric:hover,
+html[data-base="soviet"] body .pg-panel:hover {
+  box-shadow: inset 0 0 0 1px var(--sv-gold), 6px 6px 0 var(--acc) !important;
+}
+
+/* 8. 学情指标卡、分区面板、内件：红金双影而非黑硬影 */
+html[data-base="soviet"] .pg-metric,
+html[data-base="soviet"] .pg-panel {
+  border: 2px solid var(--tx) !important;
+  box-shadow: 3px 3px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .pg-metric:first-child {
+  box-shadow: inset 0 0 0 1px var(--sv-gold), 4px 4px 0 var(--acc) !important;
+}
+html[data-base="soviet"] .tri-rail,
+html[data-base="soviet"] .tri-zone-card,
+html[data-base="soviet"] .rec-method {
+  box-shadow: 4px 4px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .tool-tile { box-shadow: 3px 3px 0 var(--sv-gold) !important; }
+
+/* 9. 今日方法卡：深红金边主视觉块，取代纯黑 */
+html[data-base="soviet"] .method-of-day,
+html[data-base="soviet"] .wb-soviet.method-of-day {
+  background: linear-gradient(180deg, #8e1a12 0%, #6d120c 100%) !important;
+  color: var(--sv-cream) !important;
+  border: 2px solid var(--sv-gold) !important;
+  box-shadow: 4px 4px 0 var(--sv-gold), 7px 7px 0 var(--tx) !important;
+}
+html[data-base="soviet"] .method-of-day::before,
+html[data-base="soviet"] .wb-soviet.method-of-day::before {
+  background: var(--sv-gold) !important;
+}
+html[data-base="soviet"] .method-of-day .btn:not(.ghost) {
+  background: var(--sv-gold) !important;
+  color: #17130f !important;
+  border-color: var(--tx) !important;
+  box-shadow: 2px 2px 0 var(--tx) !important;
+}
+html[data-base="soviet"] .method-of-day .btn.ghost {
+  border-color: var(--sv-gold) !important;
+  color: var(--sv-gold-hi) !important;
+}
+html[data-base="soviet"] .method-of-day h3,
+html[data-base="soviet"] .method-of-day strong { color: var(--sv-cream) !important; }
+
+/* 10. 承载梁：深红横带 + 金左条 + 金字标语，取代黑条 */
+html[data-base="soviet"] .dash-bar {
+  background: var(--sv-red-deep) !important;
+  color: var(--sv-cream) !important;
+  border-left: 6px solid var(--sv-gold) !important;
+  box-shadow: 4px 4px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .dash-bar .dash-hint { color: var(--sv-cream) !important; }
+html[data-base="soviet"] .dash-bar::after { color: var(--sv-gold-hi) !important; }
+html[data-base="soviet"] .dash-bar .btn {
+  background: var(--sv-gold) !important;
+  color: #17130f !important;
+  border: 2px solid var(--tx) !important;
+  box-shadow: 2px 2px 0 var(--tx) !important;
+}
+
+/* 11. 按钮：红主块金底条；金色是第二主色，不是点缀 */
+html[data-base="soviet"] .btn:not(.ghost),
+html[data-base="soviet"] body .btn.primary,
+html[data-base="soviet"] .btn.pri {
+  background: linear-gradient(180deg, var(--acc) 0 calc(100% - 4px), var(--sv-gold) calc(100% - 4px) 100%) !important;
+  color: var(--sv-cream) !important;
+  border-color: var(--tx) !important;
+  box-shadow: 3px 3px 0 var(--tx) !important;
+}
+html[data-base="soviet"] body .btn:not(.ghost):hover {
+  background: var(--sv-gold) !important;
+  color: #17130f !important;
+  box-shadow: 4px 4px 0 var(--acc) !important;
+}
+html[data-base="soviet"] .btn.ghost {
+  background: var(--panel) !important;
+  color: var(--acc) !important;
+  border-color: var(--tx) !important;
+  box-shadow: 3px 3px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .btn.ghost:hover {
+  background: var(--sv-gold) !important;
+  color: #17130f !important;
+}
+html[data-base="soviet"] .pill {
+  background: var(--panel) !important;
+  color: var(--tx) !important;
+  border: 1px solid var(--tx) !important;
+  box-shadow: 2px 2px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] body .pill.teal { background: var(--acc) !important; color: var(--sv-cream) !important; }
+html[data-base="soviet"] body .pill.amber { background: var(--sv-gold) !important; color: #17130f !important; }
+
+/* 12. 表头：红底金线米白字 */
+html[data-base="soviet"] table th {
+  background: var(--acc) !important;
+  color: var(--sv-cream) !important;
+  border-bottom: 3px solid var(--sv-gold) !important;
+}
+
+/* 13. 窄屏底板硬影同步为红金 */
+@media (max-width: 760px) {
+  html[data-base="soviet"] .page {
+    box-shadow: 5px 5px 0 var(--acc), 8px 8px 0 var(--sv-gold) !important;
+  }
+}
+/* ============================================================
+   第十轮：苏维埃波 v10 · 四色协调 / 规范肩章 / 全组件基底化
+   红为主、金为双主色、黑次之、米白不可缺；两维平面、零裁切三角
+   ============================================================ */
+html[data-base="soviet"] .rail {
+  background:
+    linear-gradient(90deg, var(--acc) 0 5px, transparent 5px) left top / 100% 100% no-repeat,
+    linear-gradient(180deg, var(--sv-cream) 0%, var(--sv-cream) 100%) !important;
+  border: 2px solid #241f1a !important;
+  border-top: 4px solid var(--sv-gold) !important;
+  color: #241f1a !important;
+  box-shadow: inset 0 0 0 2px var(--sv-gold), 5px 5px 0 #241f1a !important;
+}
+html[data-base="soviet"] .rail .brand {
+  margin: -18px -14px 0 !important;
+  padding: 16px 14px 14px !important;
+  background: var(--acc) !important;
+  border: 0 !important;
+  border-bottom: 3px solid #241f1a !important;
+  box-shadow: inset 0 -3px 0 var(--sv-gold), inset 0 0 0 2px color-mix(in srgb, var(--sv-gold) 45%, transparent) !important;
+  color: var(--sv-cream) !important;
+}
+html[data-base="soviet"] .rail .brand b { color: var(--sv-cream) !important; }
+html[data-base="soviet"] .rail .brand span { color: var(--sv-gold-hi) !important; }
+html[data-base="soviet"] .rail .brand::before {
+  box-shadow: 0 0 0 2px var(--sv-gold), 3px 3px 0 #241f1a !important;
+}
+html[data-base="soviet"] .rail .brand b::after { filter: drop-shadow(1px 1px 0 #241f1a); }
+html[data-base="soviet"] .rail .rail-group-head {
+  background: #241f1a !important;
+  border-left: 4px solid var(--sv-gold) !important;
+  box-shadow: 2px 2px 0 var(--sv-gold) !important;
+  padding: 6px 8px !important;
+  margin-bottom: 4px !important;
+  color: var(--sv-cream) !important;
+}
+html[data-base="soviet"] .rail .rail-group-head b { color: var(--sv-cream) !important; }
+html[data-base="soviet"] .rail .rail-group-kicker { color: var(--sv-gold-hi) !important; }
+html[data-base="soviet"] .rail .rail-main,
+html[data-base="soviet"] .rail .rail-caret {
+  background: transparent !important;
+  color: #241f1a !important;
+  border: 2px solid transparent !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] .rail .rail-main .ico { color: var(--acc) !important; }
+html[data-base="soviet"] .rail .rail-main .count {
+  color: #241f1a !important;
+  border: 1px solid #241f1a !important;
+  background: var(--sv-gold) !important;
+  font-weight: 700;
+}
+html[data-base="soviet"] .rail .rail-main:hover,
+html[data-base="soviet"] .rail .rail-caret:hover {
+  background: color-mix(in srgb, var(--sv-gold) 44%, var(--sv-cream)) !important;
+  border-color: #241f1a !important;
+  color: #241f1a !important;
+  box-shadow: 2px 2px 0 #241f1a !important;
+}
+html[data-base="soviet"] .rail .rail-main.active {
+  background: var(--acc) !important;
+  color: var(--sv-cream) !important;
+  border: 2px solid #241f1a !important;
+  border-left: 5px solid var(--sv-gold) !important;
+  box-shadow: 3px 3px 0 #241f1a, inset 0 -4px 0 var(--sv-gold) !important;
+  font-weight: 800;
+}
+html[data-base="soviet"] .rail .rail-main.active .ico { color: var(--sv-gold-hi) !important; }
+html[data-base="soviet"] .rail .rail-main.active .count {
+  color: #241f1a !important;
+  border-color: #241f1a !important;
+  background: var(--sv-gold) !important;
+}
+html[data-base="soviet"] .rail .rail-sub button {
+  color: #241f1a !important;
+  background: var(--sv-cream) !important;
+  border: 1px solid #241f1a !important;
+  box-shadow: 2px 2px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .rail .rail-sub button:hover {
+  background: var(--sv-gold) !important;
+  color: #241f1a !important;
+}
+html[data-base="soviet"] .rail .rail-sys button {
+  background: #241f1a !important;
+  border: 2px solid var(--sv-gold) !important;
+  color: var(--sv-cream) !important;
+  box-shadow: 2px 2px 0 var(--sv-gold-deep) !important;
+}
+html[data-base="soviet"] .rail .rail-sys button .ico { color: var(--sv-gold-hi) !important; }
+html[data-base="soviet"] .rail .rail-sys button:hover {
+  background: var(--acc) !important;
+  color: var(--sv-cream) !important;
+}
+html[data-base="soviet"] .rail .rail-foot {
+  margin: auto -14px -18px !important;
+  width: calc(100% + 28px) !important;
+  background: #241f1a !important;
+  border-top: 3px solid var(--sv-gold) !important;
+  box-shadow: inset 0 3px 0 var(--acc) !important;
+  color: var(--sv-cream) !important;
+  padding: 10px 14px 10px !important;
+}
+html[data-base="soviet"] .rail .rail-foot b { color: var(--sv-gold-hi) !important; }
+html[data-base="soviet"] .rail .rail-foot span { color: var(--sv-gold) !important; }
+
+/* 眉标尾部不再挂旗 */
+html[data-base="soviet"] .overview-copy .kicker::after { content: none !important; display: none !important; }
+
+/* 分区标题：勋章肩章牌 —— 红珐琅面、金内框、金双竖条、尾部金条与十面体星，全直角不切三角 */
+html[data-base="soviet"] .section-title h2 {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin-left: 0 !important;
+  padding: 5px 11px 6px 22px !important;
+  color: var(--sv-cream) !important;
+  background:
+    linear-gradient(90deg, transparent 0 11px, var(--sv-gold) 11px 13px, transparent 13px 17px, var(--sv-gold) 17px 19px, transparent 19px),
+    linear-gradient(90deg, var(--acc) 0 calc(100% - 9px), #241f1a calc(100% - 9px) calc(100% - 7px), var(--sv-gold) calc(100% - 7px) 100%) !important;
+  border: 2px solid #241f1a !important;
+  border-left: 2px solid #241f1a !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 2px var(--sv-gold), inset 0 -5px 0 var(--sv-gold), 4px 4px 0 #241f1a !important;
+  clip-path: none !important;
+  letter-spacing: .08em;
+  vertical-align: middle;
+}
+html[data-base="soviet"] .section-title h2::before { content: none !important; display: none !important; }
+html[data-base="soviet"] .section-title h2::after {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin-left: 9px;
+  vertical-align: -2px;
+  background: var(--sv-star) center / contain no-repeat !important;
+  clip-path: none !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  box-shadow: none !important;
+  filter: drop-shadow(1px 1px 0 #241f1a);
+}
+
+/* 全组件：直角与蓝本细节统一 */
+html[data-base="soviet"] :is(.main, .topbar, .rail, .wb-set) :is(button, input, select, textarea, .pill, .chip, .own-chip, .card, .task, .plan-row, .rec-plan, .plan-empty, .qn-tag, .qn-kind, .qn-empty, .qn-file-pending, .qn-file-skip, .qn-att, .qn-thumb, .qn-file-ico, .qn-file-text pre, .tri-rail, .tri-zone-card, .rec-method, .tool-tile, .face-quote, .face-sides > div, .face-dim, .build-tri-card, .build-human-item, .logic-card, .logic-chain-node, .logic-l4, .logic-method, .logic-dir, .logic-panel-index, .kn-browse, .kn-node, .kn-study, .kn-map, .kn-judge, .kn-card, .kn-brief, .kn-board-link, .kn-res, .kn-subj, .kn-sec, .kn-method-tip, .kn-figs-more, .wb-brief-figs, .lab-fig-more, .sv-figs, .pr-opt-key, .pr-select select, .tp-sym, .tp-more, .tp-cell, .tp-gapbox, .tp-toolbox, .tp-gloss, .tp-deep-gloss, .plan-form input, .plan-form select, .pg-day i, .pg-day i b, .pg-steps i, .subtable-stats span, .tb-sections button, .spine-nodes button, .dash-btn, .dash-grip, .rec-dots i, .task .del, .plan-row .check) {
+  border-radius: 0 !important;
+}
+html[data-base="soviet"] :is(.quick button, .tri-zone-card, .rec-method, .tool-tile, .face-quote, .build-tri-card, .logic-card, .logic-chain-node, .task, .plan-row, .rec-plan, .kn-study, .kn-map, .kn-judge, .kn-card, .kn-briefs .kn-brief, .kn-board-link, .kn-ext a.kn-res, .kn-browse, .kn-node, .qn-empty) {
+  background: var(--panel) !important;
+  border: 2px solid var(--tx) !important;
+  color: var(--tx) !important;
+  box-shadow: 3px 3px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] :is(.quick button, .kn-board-link, .kn-ext a.kn-res, .kn-study):hover {
+  background: var(--sv-gold) !important;
+  color: #241f1a !important;
+  border-color: #241f1a !important;
+}
+html[data-base="soviet"] .kn-sec { border-left: 5px solid var(--acc) !important; }
+html[data-base="soviet"] .kn-judge { border-left: 5px solid var(--acc) !important; background: color-mix(in srgb, var(--sv-gold) 18%, var(--panel)) !important; }
+html[data-base="soviet"] .kn-subj.on { background: var(--acc) !important; color: var(--sv-cream) !important; border-color: #241f1a !important; box-shadow: 2px 2px 0 var(--sv-gold) !important; }
+html[data-base="soviet"] .quick button { padding: 7px 9px; font-weight: 700; }
+html[data-base="soviet"] .pill, html[data-base="soviet"] .chip {
+  background: var(--panel) !important; color: var(--tx) !important; border: 1px solid var(--tx) !important; box-shadow: 2px 2px 0 var(--sv-gold) !important;
+}
+
+/* 设置弹窗：米白海报纸 + 红头黑栏 + 金硬影 */
+html[data-base="soviet"] .wb-set__scrim { background: rgba(23, 19, 15, .78) !important; backdrop-filter: none !important; }
+html[data-base="soviet"] .wb-set__sheet {
+  background: var(--sv-cream) !important;
+  color: #241f1a !important;
+  border: 3px solid #241f1a !important;
+  border-radius: 0 !important;
+  box-shadow: 8px 8px 0 var(--acc), 12px 12px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .wb-set__head {
+  background: var(--acc) !important;
+  border-bottom: 3px solid #241f1a !important;
+  box-shadow: inset 0 -3px 0 var(--sv-gold), 0 3px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .wb-set__title .k { color: var(--sv-gold-hi) !important; font-weight: 700; letter-spacing: .2em; }
+html[data-base="soviet"] .wb-set__title h2 { color: var(--sv-cream) !important; font-weight: 800; letter-spacing: .06em; }
+html[data-base="soviet"] .wb-set__meta { color: var(--sv-cream) !important; }
+html[data-base="soviet"] .wb-set__x {
+  background: transparent !important;
+  border: 2px solid var(--sv-gold) !important;
+  color: var(--sv-cream) !important;
+  box-shadow: 2px 2px 0 #241f1a !important;
+}
+html[data-base="soviet"] .wb-set__x:hover { background: var(--sv-gold) !important; color: #241f1a !important; }
+html[data-base="soviet"] .wb-set__nav {
+  background: #241f1a !important;
+  border-right: 3px solid #241f1a !important;
+  box-shadow: inset -3px 0 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .wb-set__nav button {
+  color: var(--sv-cream) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] .wb-set__nav button i { color: var(--sv-gold) !important; opacity: 1; }
+html[data-base="soviet"] .wb-set__nav button:hover {
+  background: color-mix(in srgb, var(--sv-gold) 22%, transparent) !important;
+  border-color: var(--sv-gold) !important;
+  color: #ffffff !important;
+}
+html[data-base="soviet"] .wb-set__nav button.on {
+  background: var(--acc) !important;
+  color: var(--sv-cream) !important;
+  border-color: var(--sv-gold) !important;
+  box-shadow: inset 4px 0 0 var(--sv-gold), inset 0 -3px 0 var(--sv-gold) !important;
+  font-weight: 800;
+}
+html[data-base="soviet"] .wb-set__panes { background: var(--sv-cream) !important; }
+html[data-base="soviet"] .wb-pane h3 {
+  display: inline-block;
+  margin: 0 0 5px !important;
+  padding: 3px 11px !important;
+  background: var(--acc) !important;
+  color: var(--sv-cream) !important;
+  border: 2px solid #241f1a !important;
+  box-shadow: 3px 3px 0 var(--sv-gold) !important;
+  font-weight: 800 !important;
+  letter-spacing: .06em;
+}
+html[data-base="soviet"] .wb-pane .d { color: color-mix(in srgb, #241f1a 72%, var(--sv-cream)) !important; }
+html[data-base="soviet"] .wb-row { border-top: 1px dashed color-mix(in srgb, #241f1a 32%, transparent) !important; }
+html[data-base="soviet"] .wb-row > label { color: #241f1a !important; font-weight: 700; }
+html[data-base="soviet"] .wb-row > label span { color: color-mix(in srgb, #241f1a 68%, var(--sv-cream)) !important; }
+html[data-base="soviet"] .wb-row select,
+html[data-base="soviet"] .wb-row input[type="text"],
+html[data-base="soviet"] .wb-row input[type="number"] {
+  background: var(--sv-cream) !important;
+  color: #241f1a !important;
+  border: 2px solid #241f1a !important;
+  box-shadow: 2px 2px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .wb-row select:focus,
+html[data-base="soviet"] .wb-row input[type="text"]:focus,
+html[data-base="soviet"] .wb-row input[type="number"]:focus {
+  outline: none !important;
+  border-color: var(--acc) !important;
+  box-shadow: 2px 2px 0 var(--sv-gold), 0 0 0 2px color-mix(in srgb, var(--acc) 25%, transparent) !important;
+}
+html[data-base="soviet"] .wb-row select option { background: var(--sv-cream) !important; color: #241f1a !important; }
+html[data-base="soviet"] .wb-row input[type="range"] { accent-color: var(--acc) !important; }
+html[data-base="soviet"] .wb-seg {
+  background: var(--sv-cream) !important;
+  border: 2px solid #241f1a !important;
+  box-shadow: 2px 2px 0 var(--sv-gold) !important;
+  padding: 2px !important;
+}
+html[data-base="soviet"] .wb-seg button { color: #241f1a !important; border: 0 !important; }
+html[data-base="soviet"] .wb-seg button:hover:not(.on) { background: color-mix(in srgb, var(--sv-gold) 40%, transparent) !important; color: #241f1a !important; }
+html[data-base="soviet"] .wb-seg button.on {
+  background: var(--acc) !important;
+  color: var(--sv-cream) !important;
+  box-shadow: inset 0 -3px 0 var(--sv-gold) !important;
+  font-weight: 800;
+}
+html[data-base="soviet"] .wb-sw i {
+  border-radius: 0 !important;
+  border: 2px solid #241f1a !important;
+  background: color-mix(in srgb, #241f1a 10%, var(--sv-cream)) !important;
+}
+html[data-base="soviet"] .wb-sw i::after {
+  border-radius: 0 !important;
+  top: 2px !important;
+  left: 2px !important;
+  width: 14px !important;
+  height: 14px !important;
+  background: #241f1a !important;
+}
+html[data-base="soviet"] .wb-sw input:checked + i { background: var(--acc) !important; border-color: #241f1a !important; }
+html[data-base="soviet"] .wb-sw input:checked + i::after { left: 22px !important; background: var(--sv-gold) !important; box-shadow: 0 0 0 1px #241f1a; }
+html[data-base="soviet"] .wb-base {
+  background: var(--sv-cream) !important;
+  color: #241f1a !important;
+  border: 2px solid #241f1a !important;
+  box-shadow: 2px 2px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .wb-base b { border-radius: 0 !important; }
+html[data-base="soviet"] .wb-base span { color: #241f1a !important; }
+html[data-base="soviet"] .wb-base small { color: color-mix(in srgb, #241f1a 68%, var(--sv-cream)) !important; }
+html[data-base="soviet"] .wb-base:hover { transform: none !important; border-color: var(--acc) !important; }
+html[data-base="soviet"] .wb-base.on {
+  background: var(--acc) !important;
+  color: var(--sv-cream) !important;
+  border-color: #241f1a !important;
+  box-shadow: inset 0 0 0 2px var(--sv-gold), 3px 3px 0 #241f1a !important;
+}
+html[data-base="soviet"] .wb-base.on span { color: var(--sv-cream) !important; }
+html[data-base="soviet"] .wb-base.on small { color: var(--sv-gold-hi) !important; }
+html[data-base="soviet"] .wb-base.on::after {
+  border-radius: 0 !important;
+  background: var(--sv-gold) !important;
+  box-shadow: 0 0 0 2px #241f1a !important;
+}
+html[data-base="soviet"] .wb-base-doc {
+  background: var(--sv-cream) !important;
+  color: #241f1a !important;
+  border: 2px solid #241f1a !important;
+  box-shadow: 3px 3px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .wb-base-doc b { color: var(--acc) !important; }
+html[data-base="soviet"] .wb-base-doc p { color: color-mix(in srgb, #241f1a 82%, var(--sv-cream)) !important; }
+html[data-base="soviet"] .wb-base-archived { color: var(--acc) !important; font-weight: 700; }
+html[data-base="soviet"] .wb-recipe { color: #241f1a !important; }
+html[data-base="soviet"] .wb-recipe th {
+  background: var(--acc) !important;
+  color: var(--sv-cream) !important;
+  border-bottom: 3px solid var(--sv-gold) !important;
+}
+html[data-base="soviet"] .wb-recipe td { color: #241f1a !important; border-bottom: 1px solid color-mix(in srgb, #241f1a 24%, transparent) !important; }
+html[data-base="soviet"] .wb-recipe tfoot td { background: var(--sv-gold) !important; color: #241f1a !important; font-weight: 800; border-bottom: 0 !important; }
+html[data-base="soviet"] .wb-note {
+  background: var(--sv-cream) !important;
+  color: #241f1a !important;
+  border: 2px solid #241f1a !important;
+  border-left: 6px solid var(--acc) !important;
+  box-shadow: 2px 2px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .wb-sound-group {
+  display: inline-block;
+  margin: 16px 0 4px !important;
+  padding: 2px 9px !important;
+  background: #241f1a !important;
+  color: var(--sv-gold-hi) !important;
+  border-left: 4px solid var(--acc) !important;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+html[data-base="soviet"] .wb-kv dt { color: color-mix(in srgb, #241f1a 68%, var(--sv-cream)) !important; }
+html[data-base="soviet"] .wb-kv dd { color: #241f1a !important; }
+html[data-base="soviet"] .wb-btn {
+  background: var(--sv-cream) !important;
+  color: #241f1a !important;
+  border: 2px solid #241f1a !important;
+  box-shadow: 2px 2px 0 var(--sv-gold) !important;
+  font-weight: 700;
+}
+html[data-base="soviet"] .wb-btn:hover { background: var(--sv-gold) !important; color: #241f1a !important; }
+html[data-base="soviet"] .wb-btn--pri {
+  background: var(--acc) !important;
+  color: var(--sv-cream) !important;
+  border-color: #241f1a !important;
+  box-shadow: 2px 2px 0 var(--sv-gold), inset 0 -3px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .wb-btn--danger { color: var(--acc) !important; border-color: var(--acc) !important; }
+html[data-base="soviet"] .wb-set__foot {
+  background: #241f1a !important;
+  border-top: 3px solid var(--sv-gold) !important;
+  box-shadow: inset 0 3px 0 var(--acc) !important;
+}
+html[data-base="soviet"] .wb-set__foot .wb-btn {
+  background: transparent !important;
+  color: var(--sv-cream) !important;
+  border-color: var(--sv-gold) !important;
+  box-shadow: 2px 2px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .wb-set__foot .wb-btn:hover { background: var(--sv-gold) !important; color: #241f1a !important; }
+html[data-base="soviet"] .wb-set__foot .wb-btn--pri {
+  background: var(--acc) !important;
+  color: var(--sv-cream) !important;
+  border-color: var(--sv-gold) !important;
+  box-shadow: 2px 2px 0 var(--sv-gold), inset 0 -3px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .wb-set__foot .wb-btn--pri:hover { background: var(--sv-gold) !important; color: #241f1a !important; }
+html[data-base="soviet"] .wb-dirty { color: var(--sv-cream) !important; }
+html[data-base="soviet"] .wb-dirty::before { border-radius: 0 !important; background: var(--sv-gold) !important; }
+html[data-base="soviet"] .wb-dirty.on { color: var(--sv-gold-hi) !important; }
+html[data-base="soviet"] .wb-dirty.on::before { background: var(--sv-gold) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--sv-gold) 24%, transparent) !important; }
+html[data-base="soviet"] .wb-set__hint { color: var(--sv-gold) !important; }
+
+/* 搜索浮层、抽屉、吐司、助手与导出面板：全部落苏维埃波 */
+html[data-base="soviet"] .search-pop {
+  background: var(--sv-cream) !important;
+  color: #241f1a !important;
+  border: 2px solid #241f1a !important;
+  box-shadow: 5px 5px 0 var(--sv-gold), 8px 8px 0 #241f1a !important;
+  border-top: 6px solid var(--acc) !important;
+}
+html[data-base="soviet"] .search-pop .hit { border-bottom: 1px dashed color-mix(in srgb, #241f1a 30%, transparent) !important; color: #241f1a !important; }
+html[data-base="soviet"] .search-pop .hit:hover,
+html[data-base="soviet"] .search-pop .hit.sel { background: var(--acc) !important; color: var(--sv-cream) !important; }
+html[data-base="soviet"] .search-pop .hit b { color: inherit !important; }
+html[data-base="soviet"] .search-pop .hit .meta { color: color-mix(in srgb, #241f1a 68%, var(--sv-cream)) !important; }
+html[data-base="soviet"] .search-pop .hit:hover .meta,
+html[data-base="soviet"] .search-pop .hit.sel .meta { color: var(--sv-gold-hi) !important; }
+html[data-base="soviet"] .search-pop .type {
+  color: #241f1a !important;
+  border: 1px solid #241f1a !important;
+  background: var(--sv-gold) !important;
+  font-weight: 700;
+}
+html[data-base="soviet"] .drawer { background: rgba(23, 19, 15, .78) !important; backdrop-filter: none !important; }
+html[data-base="soviet"] .drawer-panel {
+  background: var(--sv-cream) !important;
+  color: #241f1a !important;
+  border-left: 4px solid #241f1a !important;
+  box-shadow: -6px 0 0 var(--acc), -10px 0 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .drawer-panel h2 { color: #241f1a !important; }
+html[data-base="soviet"] .drawer-panel h3 {
+  color: var(--acc) !important;
+  border-bottom: 2px solid var(--sv-gold);
+  padding-bottom: 3px;
+  font-weight: 800;
+}
+html[data-base="soviet"] .drawer-panel p,
+html[data-base="soviet"] .drawer-panel li { color: color-mix(in srgb, #241f1a 84%, var(--sv-cream)) !important; }
+html[data-base="soviet"] .drawer-panel .close {
+  background: var(--sv-cream) !important;
+  color: #241f1a !important;
+  border: 2px solid #241f1a !important;
+  box-shadow: 2px 2px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .drawer-panel .close:hover { background: var(--acc) !important; color: var(--sv-cream) !important; }
+html[data-base="soviet"] .drawer-panel .hit-card {
+  background: var(--sv-cream) !important;
+  color: #241f1a !important;
+  border: 2px solid #241f1a !important;
+  border-left: 6px solid var(--acc) !important;
+  box-shadow: 3px 3px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .drawer-panel .hit-card b { color: #241f1a !important; }
+html[data-base="soviet"] .drawer-panel .hit-card small { color: color-mix(in srgb, #241f1a 68%, var(--sv-cream)) !important; }
+html[data-base="soviet"] .drawer-panel .field > span { color: color-mix(in srgb, #241f1a 74%, var(--sv-cream)) !important; font-weight: 700; }
+html[data-base="soviet"] .drawer-panel .field input,
+html[data-base="soviet"] .drawer-panel .field select,
+html[data-base="soviet"] .drawer-panel .field textarea {
+  background: var(--sv-cream) !important;
+  color: #241f1a !important;
+  border: 2px solid #241f1a !important;
+  box-shadow: 2px 2px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .drawer-panel .field input:focus,
+html[data-base="soviet"] .drawer-panel .field select:focus,
+html[data-base="soviet"] .drawer-panel .field textarea:focus {
+  border-color: var(--acc) !important;
+  box-shadow: 2px 2px 0 var(--sv-gold), 0 0 0 2px color-mix(in srgb, var(--acc) 25%, transparent) !important;
+}
+html[data-base="soviet"] .drawer-panel .field option { background: var(--sv-cream) !important; color: #241f1a !important; }
+html[data-base="soviet"] .toast {
+  background: var(--acc) !important;
+  color: var(--sv-cream) !important;
+  border: 2px solid #241f1a !important;
+  box-shadow: 4px 4px 0 var(--sv-gold) !important;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+html[data-base="soviet"] #wbAssist,
+html[data-base="soviet"] #wb-export-panel {
+  background: var(--panel) !important;
+  color: var(--tx) !important;
+  border: 2px solid #241f1a !important;
+  box-shadow: 5px 5px 0 var(--acc), 8px 8px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] #wbAssist .wa-head,
+html[data-base="soviet"] #wb-export-panel .xp-head { border-bottom: 2px solid var(--sv-gold) !important; }
+html[data-base="soviet"] #wbAssist .wa-in input,
+html[data-base="soviet"] #wbAssist textarea {
+  background: var(--panel) !important;
+  color: var(--tx) !important;
+  border: 2px solid var(--sv-gold) !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] #wbAssist .wa-in button,
+html[data-base="soviet"] #wbAssist .wa-btn,
+html[data-base="soviet"] #wbAssist .wa-chips button {
+  background: var(--panel) !important;
+  color: var(--tx) !important;
+  border: 2px solid var(--tx) !important;
+  box-shadow: 2px 2px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] #wbAssist .wa-in button:hover,
+html[data-base="soviet"] #wbAssist .wa-btn:hover,
+html[data-base="soviet"] #wbAssist .wa-chips button:hover { background: var(--sv-gold) !important; color: #241f1a !important; }
+html[data-base="soviet"] #wbAssist .wa-in button.wa-go { background: var(--acc) !important; color: var(--sv-cream) !important; border-color: #241f1a !important; }
+html[data-base="soviet"] #wbAssist .wa-row { border: 1px solid transparent !important; }
+html[data-base="soviet"] #wbAssist .wa-row:hover { background: color-mix(in srgb, var(--sv-gold) 24%, transparent) !important; border-color: var(--sv-gold) !important; }
+html[data-base="soviet"] #wb-export-panel .xp-ctx {
+  background: var(--panel) !important;
+  color: var(--tx) !important;
+  border: 2px solid var(--tx) !important;
+  box-shadow: 2px 2px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] #wb-export-panel .xp-x { color: var(--tx) !important; }
+html[data-base="soviet"] #wb-export-panel .xp-ctx button { background: var(--acc) !important; color: var(--sv-cream) !important; border: 1px solid #241f1a !important; }
+
+/* 第十轮补丁：折叠链路、三位一体、架构/工程/人机面板统一进基底 */
+html[data-base="soviet"] :is(.v5-zone-loop.tri-fold, .tri-overview, .tri-fold-body, .v5-loop-steps, .build-arch-whole, .build-arch-integration, .v5-loop-step, .build-human-item, .face-dim, .face-sides > div, .own-chip, .logic-lv, .tri-fold-ico) {
+  border-radius: 0 !important;
+}
+html[data-base="soviet"] .v5-zone-loop.tri-fold {
+  background: var(--panel) !important;
+  border: 2px solid var(--tx) !important;
+  box-shadow: 5px 5px 0 var(--sv-gold) !important;
+  color: var(--tx) !important;
+}
+html[data-base="soviet"] .v5-zone-loop.tri-fold > summary {
+  background: var(--sv-gold) !important;
+  color: #241f1a !important;
+  border-bottom: 2px solid #241f1a !important;
+  font-weight: 700;
+}
+html[data-base="soviet"] .v5-zone-loop.tri-fold > summary :is(b, span, .tri-fold-sub, .tri-fold-hint) { color: #241f1a !important; }
+html[data-base="soviet"] .tri-fold-ico {
+  background: var(--acc) !important;
+  color: var(--sv-cream) !important;
+  border: 1px solid #241f1a !important;
+}
+html[data-base="soviet"] .tri-overview {
+  background: var(--panel) !important;
+  border: 2px solid var(--tx) !important;
+  box-shadow: none !important;
+  color: var(--tx) !important;
+}
+html[data-base="soviet"] .tri-overview .tri-ov-head { border-bottom: 2px solid var(--tx) !important; padding-bottom: 5px; }
+html[data-base="soviet"] .tri-zone-card { border-top: 4px solid var(--acc) !important; }
+html[data-base="soviet"] :is(.build-arch-whole, .build-arch-integration) {
+  background: var(--panel) !important;
+  border: 2px solid var(--tx) !important;
+  box-shadow: 4px 4px 0 var(--sv-gold) !important;
+  color: var(--tx) !important;
+}
+html[data-base="soviet"] .build-arch-whole { border-left: 6px solid var(--acc) !important; }
+html[data-base="soviet"] .build-arch-integration { border-top: 4px solid var(--sv-gold) !important; }
+html[data-base="soviet"] :is(.v5-loop-step, .build-human-item, .face-dim) {
+  background: var(--panel) !important;
+  border: 1px solid var(--tx) !important;
+  box-shadow: 2px 2px 0 var(--sv-gold) !important;
+  color: var(--tx) !important;
+}
+html[data-base="soviet"] .v5-loop-step { border-left: 4px solid var(--acc) !important; }
+html[data-base="soviet"] .face-dim { border-left: 4px solid var(--sv-gold) !important; background: color-mix(in srgb, var(--sv-gold) 12%, var(--panel)) !important; }
+html[data-base="soviet"] :is(.own-chip, .own-chip.sm, .logic-lv) {
+  background: var(--panel) !important;
+  color: var(--tx) !important;
+  border: 1px solid var(--tx) !important;
+  box-shadow: 2px 2px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .logic-lv { font-weight: 700; }
+
+/* 第十轮补丁：空态与面板菜单统一基底 */
+html[data-base="soviet"] :is(.empty, .dash-menu-pop) {
+  border-radius: 0 !important;
+  background: var(--panel) !important;
+  color: var(--tx) !important;
+  border: 2px solid var(--tx) !important;
+  box-shadow: 3px 3px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] .empty { border-style: dashed !important; }
+html[data-base="soviet"] .dash-menu-pop button { border: 1px solid var(--tx) !important; background: var(--panel) !important; color: var(--tx) !important; }
+html[data-base="soviet"] .dash-menu-pop button:hover { background: var(--sv-gold) !important; color: #241f1a !important; }
+
+/* ============================================================
+   第十一轮：苏维埃波 v11 · 平面构成主义海报
+   去掉三层错位投影与边缘侧视层叠，回归二维海报：平涂块面 + 硬边 + 斜向条带 + 粗排版
+   红为主、金为双主色、黑次之、米白常在
+   ============================================================ */
+html[data-base="soviet"] body .page {
+  margin-right: 0 !important;
+  border: 2px solid var(--tx) !important;
+  background: var(--panel) !important;
+  box-shadow: none !important;
+}
+
+/* 全站平面化：面板不再叠多层错位影，靠边框、色块与构成条带分层 */
+html[data-base="soviet"] body :is(.page, .overview-hero, .hero, .periodic-hero, .overview-stats, .card, .today-panel, .shortcut-dock, .section-card, .tool-card, .method-card, .board-card, .rec-card, .stat, .wb-soviet, .method-of-day, .pg-metric, .pg-panel, .tri-rail, .tri-zone-card, .rec-method, .tool-tile, .face-quote, .face-sides > div, .face-dim, .build-tri-card, .build-human-item, .logic-card, .logic-chain-node, .logic-lv, .own-chip, .kn-study, .kn-map, .kn-judge, .kn-card, .kn-brief, .kn-board-link, .kn-res, .kn-browse, .kn-node, .qn-empty, .task, .plan-row, .rec-plan, .v5-zone-loop.tri-fold, .tri-overview, .build-arch-whole, .build-arch-integration, .v5-loop-step, .empty, .dash-menu-pop) {
+  box-shadow: none !important;
+}
+html[data-base="soviet"] body :is(.card, .card.hover, .today-panel, .tool-card, .method-card, .board-card, .shortcut-dock, .pg-metric, .pg-panel, .tri-zone-card, .rec-method, .tool-tile, .kn-card, .kn-study, .kn-board-link):hover {
+  transform: none !important;
+  box-shadow: none !important;
+  border-color: var(--acc) !important;
+}
+html[data-base="soviet"] body .card:active {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* 页头：红底 + 尾部三角缺口保持，去掉底部黑偏移层，增加低对比斜向构成条带 */
+html[data-base="soviet"] body .page-head::before {
+  background:
+    repeating-linear-gradient(135deg, transparent 0 22px, color-mix(in srgb, var(--sv-gold) 16%, transparent) 22px 26px),
+    linear-gradient(90deg, var(--sv-gold-deep) 0 6px, var(--acc) 6px 100%) !important;
+}
+html[data-base="soviet"] body .page-head::after { content: none !important; display: none !important; }
+html[data-base="soviet"] body .page-head .actions .btn { box-shadow: 2px 2px 0 var(--tx) !important; }
+html[data-base="soviet"] body .page-head .actions .btn.ghost { box-shadow: 2px 2px 0 var(--tx) !important; }
+
+/* 总览英雄区：左三色立条 + 右上平行斜条短带 + 底部飘带；单层平涂无外投影 */
+html[data-base="soviet"] body .overview-hero {
+  background:
+    repeating-linear-gradient(135deg, var(--acc) 0 12px, var(--sv-gold) 12px 24px, #241f1a 24px 30px) right 0 top 0 / 168px 9px no-repeat,
+    linear-gradient(90deg, var(--tx) 0 6px, var(--acc) 6px 16px, var(--sv-gold) 16px 20px, transparent 20px),
+    repeating-linear-gradient(135deg, transparent 0 24px, color-mix(in srgb, var(--acc) 6%, transparent) 24px 26px),
+    var(--panel) !important;
+  border: 2px solid var(--tx) !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] body .hero,
+html[data-base="soviet"] body .periodic-hero {
+  border: 2px solid var(--tx) !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] body .overview-stats {
+  background: var(--sv-gold) !important;
+  border: 2px solid var(--tx) !important;
+  box-shadow: none !important;
+}
+
+/* 侧栏：米白纸面 + 红牌头 + 墨组条 + 金边红激活项；去掉外侧偏移影 */
+html[data-base="soviet"] body .rail {
+  box-shadow: inset 0 0 0 2px var(--sv-gold) !important;
+}
+html[data-base="soviet"] body .rail .rail-group-head { box-shadow: none !important; }
+html[data-base="soviet"] body .rail .rail-main:hover,
+html[data-base="soviet"] body .rail .rail-caret:hover { box-shadow: none !important; }
+html[data-base="soviet"] body .rail .rail-main.active { box-shadow: inset 0 -4px 0 var(--sv-gold) !important; }
+html[data-base="soviet"] body .rail .rail-sys button,
+html[data-base="soviet"] body .rail .rail-sub button { box-shadow: none !important; }
+
+/* 分区标题肩章：保留勋章结构与十面体星，去掉外偏移影，改平贴红牌 */
+html[data-base="soviet"] body .section-title h2 {
+  box-shadow: inset 0 0 0 2px var(--sv-gold), inset 0 -5px 0 var(--sv-gold) !important;
+}
+
+/* 承载梁：深红横带 + 金左条 + 平行斜纹，取消右下偏移影 */
+html[data-base="soviet"] body .dash-bar {
+  background:
+    repeating-linear-gradient(135deg, transparent 0 16px, color-mix(in srgb, var(--sv-gold) 16%, transparent) 16px 20px),
+    var(--sv-red-deep) !important;
+  border: 2px solid #241f1a !important;
+  border-left: 8px solid var(--sv-gold) !important;
+  box-shadow: none !important;
+}
+
+/* 按钮与标签：平涂色块 + 单一墨色印刷偏移，取消渐变底与多色影 */
+html[data-base="soviet"] body .btn:not(.ghost),
+html[data-base="soviet"] body .btn.primary,
+html[data-base="soviet"] .btn.pri {
+  background: var(--acc) !important;
+  color: var(--sv-cream) !important;
+  border: 2px solid var(--tx) !important;
+  box-shadow: 2px 2px 0 var(--tx) !important;
+}
+html[data-base="soviet"] body .btn:not(.ghost):hover {
+  background: var(--sv-gold) !important;
+  color: #17130f !important;
+  box-shadow: 2px 2px 0 var(--tx) !important;
+}
+html[data-base="soviet"] body .btn.ghost {
+  background: var(--panel) !important;
+  color: var(--acc) !important;
+  border: 2px solid var(--tx) !important;
+  box-shadow: 2px 2px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] body .pill,
+html[data-base="soviet"] body .chip {
+  box-shadow: none !important;
+}
+
+/* 今日方法卡：深红金边平涂，去掉双影 */
+html[data-base="soviet"] body .method-of-day,
+html[data-base="soviet"] body .wb-soviet.method-of-day {
+  box-shadow: none !important;
+}
+
+/* 全组件：取消残余偏移影，保留边框/左条/顶条区分 */
+html[data-base="soviet"] body :is(.quick button, .tri-zone-card, .rec-method, .tool-tile, .face-quote, .build-tri-card, .logic-card, .logic-chain-node, .task, .plan-row, .rec-plan, .kn-study, .kn-map, .kn-judge, .kn-card, .kn-briefs .kn-brief, .kn-board-link, .kn-ext a.kn-res, .kn-browse, .kn-node, .qn-empty, .pg-metric, .pg-panel, .tri-rail, .tri-zone-card, .tri-overview, .v5-zone-loop.tri-fold, .build-arch-whole, .build-arch-integration, .v5-loop-step, .build-human-item, .face-dim, .own-chip, .own-chip.sm, .logic-lv, .empty, .dash-menu-pop, .v5-zone-loop.tri-fold, .build-arch-whole, .build-arch-integration) {
+  box-shadow: none !important;
+}
+html[data-base="soviet"] body :is(.quick button, .kn-board-link, .kn-ext a.kn-res, .kn-study, .tool-tile, .tri-zone-card, .rec-method, .logic-card, .task, .plan-row, .rec-plan):hover {
+  background: var(--sv-gold) !important;
+  color: #241f1a !important;
+  border-color: #241f1a !important;
+}
+
+/* 设置弹窗：米白纸面 + 红头黑栏；删三层投影，改单层粗框直接压在海报网格上 */
+html[data-base="soviet"] body .wb-set__sheet {
+  border: 3px solid #241f1a !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] body .wb-pane h3 {
+  background: var(--acc) !important;
+  color: var(--sv-cream) !important;
+  border: 2px solid #241f1a !important;
+  border-left: 6px solid var(--sv-gold) !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] body :is(.wb-base, .wb-base-doc, .wb-note, .wb-seg, .wb-set__nav button.on, .wb-set__x) {
+  box-shadow: none !important;
+}
+html[data-base="soviet"] body .wb-base.on {
+  box-shadow: inset 0 0 0 2px var(--sv-gold) !important;
+}
+html[data-base="soviet"] body .wb-btn,
+html[data-base="soviet"] body .wb-row select,
+html[data-base="soviet"] body .wb-row input[type="text"],
+html[data-base="soviet"] body .wb-row input[type="number"] {
+  box-shadow: 2px 2px 0 var(--sv-gold) !important;
+}
+html[data-base="soviet"] body .wb-btn--pri { box-shadow: 2px 2px 0 var(--sv-gold) !important; }
+html[data-base="soviet"] body .wb-set__foot .wb-btn--pri { box-shadow: 2px 2px 0 var(--sv-gold) !important; }
+
+/* 浮层：搜索、抽屉、吐司、助手/导出；去掉多层偏移与叠色影 */
+html[data-base="soviet"] body .search-pop {
+  border: 2px solid #241f1a !important;
+  border-top: 6px solid var(--acc) !important;
+  border-left: 6px solid var(--sv-gold) !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] body .drawer-panel {
+  border-left: 8px solid var(--acc) !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] body .drawer-panel .hit-card,
+html[data-base="soviet"] body .drawer-panel .close,
+html[data-base="soviet"] body .drawer-panel .field input,
+html[data-base="soviet"] body .drawer-panel .field select,
+html[data-base="soviet"] body .drawer-panel .field textarea {
+  box-shadow: none !important;
+}
+html[data-base="soviet"] body .toast {
+  border: 2px solid #241f1a !important;
+  box-shadow: 2px 2px 0 #241f1a !important;
+}
+html[data-base="soviet"] body #wbAssist,
+html[data-base="soviet"] body #wb-export-panel {
+  border: 2px solid #241f1a !important;
+  border-top: 6px solid var(--acc) !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] body #wbAssist .wa-in button,
+html[data-base="soviet"] body #wbAssist .wa-btn,
+html[data-base="soviet"] body #wbAssist .wa-chips button,
+html[data-base="soviet"] body #wb-export-panel .xp-ctx {
+  box-shadow: none !important;
+}
+
+/* 夜间文字保护层：极细同色描边 + 背景色微晕，肉眼不可见但压住噪点与描边干扰 */
+html[data-base="soviet"][data-theme="night"] .main {
+  text-shadow: 0 0 0.55px currentColor, 0 0 1.4px rgba(0, 0, 0, .78);
+}
+html[data-base="soviet"][data-theme="night"] :is(.rail, .wb-set__sheet, .search-pop, .drawer-panel) {
+  text-shadow: 0 0 0.45px currentColor;
+}
+html[data-base="soviet"][data-theme="night"] :is(.page-head, .dash-bar, .method-of-day, .toast, .wb-set__head, .wb-set__nav, .wb-set__foot, .wb-pane h3, .wb-btn--pri, .wb-seg button.on, .overview-copy .kicker, .section-title h2) {
+  text-shadow: 0 0 0.55px currentColor, 0 0 1.3px rgba(36, 31, 26, .72);
+}
+html[data-base="soviet"][data-theme="night"] .overview-copy h1 {
+  text-shadow: 0 0 0.5px currentColor, 3px 3px 0 var(--sv-gold) !important;
+}
+
+/* 夜间幽灵按钮：红字在深底对比不足，改亮金边金字（保持红金主色关系） */
+html[data-base="soviet"][data-theme="night"] body .btn.ghost {
+  color: var(--sv-gold-hi) !important;
+  border-color: var(--sv-gold) !important;
+}
+html[data-base="soviet"][data-theme="night"] body .btn.ghost:hover {
+  background: var(--sv-gold) !important;
+  color: #17130f !important;
+}
+
+/* ============================================================
+   第十一轮补丁二：苏维埃波侧栏回归红主色，但用斜纹与三色边线打破大面积平铺
+   红仍占主导；墨色组条、金边激活牌、黑底系统区把整栏切成段落
+   ============================================================ */
+html[data-base="soviet"] body .rail {
+  background:
+    linear-gradient(90deg, var(--sv-gold) 0 4px, var(--sv-cream) 4px 6px, #241f1a 6px 8px, transparent 8px calc(100% - 2px), var(--sv-gold) calc(100% - 2px) 100%) left top / 100% 100% no-repeat,
+    repeating-linear-gradient(135deg, transparent 0 30px, rgba(244, 200, 74, .12) 30px 33px, transparent 33px 35px, rgba(36, 31, 26, .18) 35px 38px, transparent 38px 40px),
+    linear-gradient(180deg, #9d1c13 0%, #7c140d 100%) !important;
+  border: 2px solid #241f1a !important;
+  border-top: 4px solid var(--sv-gold) !important;
+  color: var(--sv-cream) !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] body .rail .brand {
+  background: #c62b1e !important;
+  border-bottom: 3px solid #241f1a !important;
+  box-shadow: inset 0 -3px 0 var(--sv-gold), inset 0 0 0 2px color-mix(in srgb, var(--sv-gold) 45%, transparent) !important;
+  color: var(--sv-cream) !important;
+}
+html[data-base="soviet"] body .rail .rail-main,
+html[data-base="soviet"] body .rail .rail-caret {
+  background: transparent !important;
+  color: var(--sv-cream) !important;
+  border: 2px solid transparent !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] body .rail .rail-main .ico { color: var(--sv-gold-hi) !important; }
+html[data-base="soviet"] body .rail .rail-main .count {
+  background: var(--sv-gold) !important;
+  color: #241f1a !important;
+  border: 1px solid #241f1a !important;
+}
+html[data-base="soviet"] body .rail .rail-main:hover,
+html[data-base="soviet"] body .rail .rail-caret:hover {
+  background: color-mix(in srgb, var(--sv-gold) 24%, transparent) !important;
+  border-color: var(--sv-gold) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] body .rail .rail-main.active {
+  background: var(--sv-gold) !important;
+  color: #241f1a !important;
+  border: 2px solid #241f1a !important;
+  border-left: 5px solid #241f1a !important;
+  box-shadow: inset 0 -4px 0 var(--acc) !important;
+  font-weight: 800;
+}
+html[data-base="soviet"] body .rail .rail-main.active .ico { color: var(--acc) !important; }
+html[data-base="soviet"] body .rail .rail-main.active .count {
+  background: var(--acc) !important;
+  color: var(--sv-cream) !important;
+  border-color: #241f1a !important;
+}
+html[data-base="soviet"] body .rail .rail-sub button {
+  background: #241f1a !important;
+  color: var(--sv-cream) !important;
+  border: 1px solid var(--sv-gold) !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] body .rail .rail-sub button:hover {
+  background: var(--sv-gold) !important;
+  color: #241f1a !important;
+  border-color: #241f1a !important;
+}
+html[data-base="soviet"][data-theme="night"] body .rail {
+  text-shadow: 0 0 0.45px currentColor, 0 0 1.2px rgba(36, 31, 26, .6);
+}
+
+/* 第十一轮补丁三：取消总览大标题的红字金投影叠字，改单色平涂；侧栏去掉满幅斜纹，改局部斜向构成带 */
+html[data-base="soviet"][data-theme="day"] .overview-copy h1 {
+  color: var(--acc) !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+}
+html[data-base="soviet"][data-theme="night"] .overview-copy h1 {
+  color: var(--sv-cream) !important;
+  text-shadow: 0 0 0.5px currentColor, 0 0 1.2px rgba(0, 0, 0, .72) !important;
+  -webkit-text-stroke: 0 !important;
+}
+html[data-base="soviet"] body .rail {
+  background:
+    linear-gradient(90deg, var(--sv-gold) 0 4px, var(--sv-cream) 4px 6px, #241f1a 6px 8px, transparent 8px calc(100% - 2px), var(--sv-gold) calc(100% - 2px) 100%) left top / 100% 100% no-repeat,
+    linear-gradient(135deg, transparent 0 62%, rgba(244, 200, 74, .22) 62% 66%, transparent 66% 67%, rgba(36, 31, 26, .34) 67% 71%, transparent 71% 100%) right top / 100% 100% no-repeat,
+    linear-gradient(135deg, transparent 0 20%, rgba(244, 200, 74, .14) 20% 23.5%, transparent 23.5% 100%) left top / 100% 100% no-repeat,
+    linear-gradient(180deg, #9d1c13 0%, #7c140d 100%) !important;
+}
+
+/* 第十一轮补丁四：昼间地面板回浅色，收紧侧栏—主区缝隙，顶栏与底板左边对齐 */
+html[data-base="soviet"][data-theme="day"] body {
+  --bg: #efe6d2;
+  --panel: #f7f0dd;
+  --tx: #1c1613;
+  --tx2: #4f463b;
+  --tx3: #5f564a;
+  --line: #1c1613;
+  --acc: #b2261b;
+  --acc2: #1c1613;
+  --on: #f7f0dd;
+  background: #efe6d2 !important;
+  background-image: none !important;
+  color: #1c1613 !important;
+}
+html[data-base="soviet"][data-theme="night"] body {
+  --bg: #14110f;
+  --panel: #1d1916;
+  --tx: #f0e8d8;
+  --tx2: #c2b59f;
+  --tx3: #a19582;
+  --line: #4a4035;
+  --acc: #c93628;
+  --acc2: #e8dcc6;
+  --on: #f7f0dd;
+  background: #14110f !important;
+  background-image: none !important;
+  color: #f0e8d8 !important;
+}
+html[data-base="soviet"] .app {
+  column-gap: 10px !important;
+}
+html[data-base="soviet"] .main > .topbar {
+  margin-top: 4px !important;
+}
+html[data-base="soviet"] .main > .page {
+  margin: 8px 0 0 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* 补丁四修正：总览页的 .page 位于 #view 内，改用后代选择器统一顶栏与底板左缘 */
+html[data-base="soviet"] .main .page {
+  margin: 8px 0 0 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* 第十一轮补丁六：苏维埃波正文与小字对比度再抬一档，表单控件强制跟随基底明暗 */
+html[data-base="soviet"][data-theme="day"] .app {
+  --tx2: #332c25 !important;
+  --tx3: #4e463c !important;
+  --line2: #1c1613 !important;
+  color-scheme: light;
+}
+html[data-base="soviet"][data-theme="night"] .app {
+  --tx2: #d6c9b3 !important;
+  --tx3: #b9ad9a !important;
+  color-scheme: dark;
+}
+html[data-base="soviet"][data-theme="day"] .app .qn-card .qn-input,
+html[data-base="soviet"][data-theme="day"] .app .qn-card .qn-select {
+  background: #f7f0dd !important;
+  color: #1c1613 !important;
+  border: 2px solid #241f1a !important;
+}
+html[data-base="soviet"][data-theme="day"] .app .qn-card .qn-input::placeholder {
+  color: #574e43 !important;
+  opacity: 1 !important;
+}
+html[data-base="soviet"][data-theme="day"] .app .qn-card .qn-select option {
+  background: #f7f0dd !important;
+  color: #1c1613 !important;
+}
+html[data-base="soviet"][data-theme="day"] .app .qn-card .qn-field,
+html[data-base="soviet"][data-theme="day"] .app .qn-card .qn-hint,
+html[data-base="soviet"][data-theme="day"] .app .qn-card .qn-count {
+  color: #453d34 !important;
+}
+html[data-base="soviet"][data-theme="night"] .app .qn-card .qn-input,
+html[data-base="soviet"][data-theme="night"] .app .qn-card .qn-select {
+  background: #1d1916 !important;
+  color: #f0e8d8 !important;
+  border: 2px solid #6b5f50 !important;
+}
+html[data-base="soviet"][data-theme="night"] .app .qn-card .qn-input::placeholder {
+  color: #c2b59f !important;
+  opacity: 1 !important;
+}
+html[data-base="soviet"][data-theme="night"] .app .qn-card .qn-select option {
+  background: #1d1916 !important;
+  color: #f0e8d8 !important;
+}
+html[data-base="soviet"][data-theme="night"] .app .qn-card .qn-field,
+html[data-base="soviet"][data-theme="night"] .app .qn-card .qn-hint,
+html[data-base="soviet"][data-theme="night"] .app .qn-card .qn-count {
+  color: #c9bcA6 !important;
+}
+
+/* ============================================================
+   补丁七：夜间设置弹窗、搜索浮层与抽屉改用暗纸面，不再与昼间同色
+   昼间仍是米白海报纸；夜间用墨纸底 + 米白字 + 金线框，红色保持主强调
+   ============================================================ */
+html[data-base="soviet"][data-theme="night"] .wb-set__sheet {
+  background: #1b1714 !important;
+  color: #f0e8d8 !important;
+  border: 3px solid var(--sv-gold) !important;
+  box-shadow: 8px 8px 0 var(--acc), 12px 12px 0 #0b0907 !important;
+}
+html[data-base="soviet"][data-theme="night"] .wb-set__head { background: #a51e15 !important; }
+html[data-base="soviet"][data-theme="night"] .wb-set__panes { background: #1b1714 !important; }
+html[data-base="soviet"][data-theme="night"] .wb-pane .d { color: #c9bca6 !important; }
+html[data-base="soviet"][data-theme="night"] .wb-row { border-top-color: rgba(240, 232, 216, .24) !important; }
+html[data-base="soviet"][data-theme="night"] .wb-row > label { color: #f0e8d8 !important; }
+html[data-base="soviet"][data-theme="night"] .wb-row > label span { color: #c9bca6 !important; }
+html[data-base="soviet"][data-theme="night"] .wb-row select,
+html[data-base="soviet"][data-theme="night"] .wb-row input[type="text"],
+html[data-base="soviet"][data-theme="night"] .wb-row input[type="number"] {
+  background: #241f1a !important;
+  color: #f0e8d8 !important;
+  border: 2px solid #8a7a63 !important;
+  box-shadow: 2px 2px 0 #8a7a63 !important;
+}
+html[data-base="soviet"][data-theme="night"] .wb-row select::placeholder,
+html[data-base="soviet"][data-theme="night"] .wb-row input::placeholder { color: #b9ad9a !important; opacity: 1 !important; }
+html[data-base="soviet"][data-theme="night"] .wb-row select option { background: #241f1a !important; color: #f0e8d8 !important; }
+html[data-base="soviet"][data-theme="night"] .wb-row select:focus,
+html[data-base="soviet"][data-theme="night"] .wb-row input[type="text"]:focus,
+html[data-base="soviet"][data-theme="night"] .wb-row input[type="number"]:focus {
+  border-color: var(--sv-gold) !important;
+  box-shadow: 2px 2px 0 var(--sv-gold), 0 0 0 2px rgba(244, 200, 74, .24) !important;
+}
+html[data-base="soviet"][data-theme="night"] .wb-seg {
+  background: #241f1a !important;
+  border-color: #8a7a63 !important;
+  box-shadow: 2px 2px 0 #8a7a63 !important;
+}
+html[data-base="soviet"][data-theme="night"] .wb-seg button { color: #f0e8d8 !important; }
+html[data-base="soviet"][data-theme="night"] .wb-seg button:hover:not(.on) {
+  background: rgba(244, 200, 74, .18) !important;
+  color: #f9dd86 !important;
+}
+html[data-base="soviet"][data-theme="night"] .wb-sw i {
+  background: #2c2620 !important;
+  border-color: #8a7a63 !important;
+}
+html[data-base="soviet"][data-theme="night"] .wb-sw i::after { background: #d7cab5 !important; }
+html[data-base="soviet"][data-theme="night"] .wb-sw input:checked + i { background: var(--acc) !important; border-color: var(--sv-gold) !important; }
+html[data-base="soviet"][data-theme="night"] .wb-sw input:checked + i::after { background: var(--sv-gold-hi) !important; box-shadow: 0 0 0 1px #241f1a; }
+html[data-base="soviet"][data-theme="night"] .wb-base {
+  background: #241f1a !important;
+  color: #f0e8d8 !important;
+  border-color: #8a7a63 !important;
+  box-shadow: 2px 2px 0 #0f0c0a !important;
+}
+html[data-base="soviet"][data-theme="night"] .wb-base span { color: #f0e8d8 !important; }
+html[data-base="soviet"][data-theme="night"] .wb-base small { color: #c9bca6 !important; }
+html[data-base="soviet"][data-theme="night"] .wb-base:hover { border-color: var(--sv-gold) !important; }
+html[data-base="soviet"][data-theme="night"] .wb-base.on {
+  background: var(--acc) !important;
+  color: #f7f0dd !important;
+  border-color: #241f1a !important;
+  box-shadow: inset 0 0 0 2px var(--sv-gold), 3px 3px 0 #0b0907 !important;
+}
+html[data-base="soviet"][data-theme="night"] .wb-base.on span { color: #f7f0dd !important; }
+html[data-base="soviet"][data-theme="night"] .wb-base.on small { color: var(--sv-gold-hi) !important; }
+html[data-base="soviet"][data-theme="night"] .wb-base-doc {
+  background: #241f1a !important;
+  color: #f0e8d8 !important;
+  border-color: #8a7a63 !important;
+  box-shadow: 3px 3px 0 #0f0c0a !important;
+}
+html[data-base="soviet"][data-theme="night"] .wb-base-doc b { color: var(--sv-gold-hi) !important; }
+html[data-base="soviet"][data-theme="night"] .wb-base-doc p { color: #d2c5b0 !important; }
+html[data-base="soviet"][data-theme="night"] .wb-base-archived { color: var(--sv-gold-hi) !important; }
+html[data-base="soviet"][data-theme="night"] .wb-recipe { color: #f0e8d8 !important; }
+html[data-base="soviet"][data-theme="night"] .wb-recipe td {
+  color: #f0e8d8 !important;
+  border-bottom-color: rgba(240, 232, 216, .22) !important;
+}
+html[data-base="soviet"][data-theme="night"] .wb-recipe tfoot td { color: #241f1a !important; }
+html[data-base="soviet"][data-theme="night"] .wb-note {
+  background: #241f1a !important;
+  color: #f0e8d8 !important;
+  border-color: #8a7a63 !important;
+  border-left-color: var(--acc) !important;
+  box-shadow: 2px 2px 0 #0f0c0a !important;
+}
+html[data-base="soviet"][data-theme="night"] .wb-kv dt { color: #c9bca6 !important; }
+html[data-base="soviet"][data-theme="night"] .wb-kv dd { color: #f0e8d8 !important; }
+html[data-base="soviet"][data-theme="night"] .wb-btn {
+  background: #241f1a !important;
+  color: #f0e8d8 !important;
+  border-color: #8a7a63 !important;
+  box-shadow: 2px 2px 0 #0f0c0a !important;
+}
+html[data-base="soviet"][data-theme="night"] .wb-btn:hover { background: var(--sv-gold) !important; color: #241f1a !important; }
+html[data-base="soviet"][data-theme="night"] .wb-btn--pri { background: var(--acc) !important; color: #f7f0dd !important; border-color: var(--sv-gold) !important; }
+html[data-base="soviet"][data-theme="night"] .wb-set__foot .wb-btn--pri { box-shadow: 2px 2px 0 var(--sv-gold), inset 0 -3px 0 var(--sv-gold) !important; }
+html[data-base="soviet"][data-theme="night"] .wb-set__hint { color: var(--sv-gold-hi) !important; }
+html[data-base="soviet"][data-theme="night"] .search-pop {
+  background: #1b1714 !important;
+  color: #f0e8d8 !important;
+  border: 2px solid var(--sv-gold) !important;
+  border-top: 6px solid var(--acc) !important;
+  border-left: 6px solid var(--sv-gold) !important;
+  box-shadow: 5px 5px 0 var(--acc), 8px 8px 0 #0b0907 !important;
+}
+html[data-base="soviet"][data-theme="night"] .search-pop .hit {
+  color: #f0e8d8 !important;
+  border-bottom-color: rgba(240, 232, 216, .24) !important;
+}
+html[data-base="soviet"][data-theme="night"] .search-pop .hit:hover,
+html[data-base="soviet"][data-theme="night"] .search-pop .hit.sel { background: var(--acc) !important; color: #f7f0dd !important; }
+html[data-base="soviet"][data-theme="night"] .search-pop .hit .meta { color: #c9bca6 !important; }
+html[data-base="soviet"][data-theme="night"] .search-pop .hit:hover .meta,
+html[data-base="soviet"][data-theme="night"] .search-pop .hit.sel .meta { color: var(--sv-gold-hi) !important; }
+html[data-base="soviet"][data-theme="night"] .search-pop .type { color: #241f1a !important; border-color: #241f1a !important; background: var(--sv-gold) !important; }
+html[data-base="soviet"][data-theme="night"] .drawer-panel {
+  background: #1b1714 !important;
+  color: #f0e8d8 !important;
+  border-left: 8px solid var(--acc) !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"][data-theme="night"] .drawer-panel h2 { color: #f0e8d8 !important; }
+html[data-base="soviet"][data-theme="night"] .drawer-panel h3 { color: var(--sv-gold-hi) !important; border-bottom-color: var(--sv-gold); }
+html[data-base="soviet"][data-theme="night"] .drawer-panel p,
+html[data-base="soviet"][data-theme="night"] .drawer-panel li { color: #d8ccb8 !important; }
+html[data-base="soviet"][data-theme="night"] .drawer-panel .close {
+  background: #241f1a !important;
+  color: #f0e8d8 !important;
+  border-color: #8a7a63 !important;
+}
+html[data-base="soviet"][data-theme="night"] .drawer-panel .close:hover { background: var(--acc) !important; color: #f7f0dd !important; }
+html[data-base="soviet"][data-theme="night"] .drawer-panel .hit-card {
+  background: #241f1a !important;
+  color: #f0e8d8 !important;
+  border-color: #8a7a63 !important;
+  border-left-color: var(--acc) !important;
+}
+html[data-base="soviet"][data-theme="night"] .drawer-panel .hit-card b { color: #f0e8d8 !important; }
+html[data-base="soviet"][data-theme="night"] .drawer-panel .hit-card small { color: #c9bca6 !important; }
+html[data-base="soviet"][data-theme="night"] .drawer-panel .field > span { color: #c9bca6 !important; }
+html[data-base="soviet"][data-theme="night"] .drawer-panel .field input,
+html[data-base="soviet"][data-theme="night"] .drawer-panel .field select,
+html[data-base="soviet"][data-theme="night"] .drawer-panel .field textarea {
+  background: #241f1a !important;
+  color: #f0e8d8 !important;
+  border-color: #8a7a63 !important;
+}
+
+/* 勋章加强：红珐琅牌面加斜向切光，尾部星标改为墨底勋章托 + 金边，星体更具立体感 */
+html[data-base="soviet"] .section-title h2 {
+  padding-left: 42px !important;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, .15) 0 20px, transparent 20px calc(100% - 22px), rgba(0, 0, 0, .16) calc(100% - 22px)) ,
+    linear-gradient(90deg, #241f1a 0 2px, #b32218 2px 12px, #f4c84a 12px 20px, #241f1a 20px 25px, #fff4dd 25px 31px, #f4c84a 31px 33px, transparent 33px 38px),
+    linear-gradient(90deg, var(--acc) 0 calc(100% - 9px), #241f1a calc(100% - 9px) calc(100% - 7px), var(--sv-gold) calc(100% - 7px) 100%) !important;
+}
+html[data-base="soviet"] .section-title h2::after {
+  width: 23px;
+  height: 23px;
+  margin-left: 10px;
+  vertical-align: -3px;
+  background:
+    var(--sv-star) center / 16px 16px no-repeat,
+    linear-gradient(135deg, #2f2721 0 50%, #17120f 50%) !important;
+  clip-path: polygon(50% 0, 90% 22%, 100% 50%, 90% 78%, 50% 100%, 10% 78%, 0 50%, 10% 22%);
+  filter: drop-shadow(0 0 0.8px var(--sv-gold)) !important;
+}
+
+/* 苏维埃波 v13：红金荣誉英雄区——去红黄黑警示条/德旗配色，以红旗放射光、金麦穗勋章、金星眉标与无重影金字立“荣誉·前进·昂扬” */
+html[data-base="soviet"] body .overview-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 420px) !important;
+  padding: 20px 24px 18px 34px !important;
+  background:
+    radial-gradient(rgba(36, 31, 26, .13) .6px, transparent .85px),
+    repeating-linear-gradient(0deg, rgba(255, 244, 221, .045) 0 1px, transparent 1px 3px),
+    repeating-conic-gradient(from -8deg at 74% 46%, rgba(244, 200, 74, .20) 0 1.1deg, transparent 1.1deg 15deg),
+    repeating-conic-gradient(from -4deg at 74% 46%, rgba(125, 18, 12, .62) 0 6.4deg, transparent 6.4deg 15deg),
+    linear-gradient(118deg, transparent 0 61%, rgba(255, 240, 206, .10) 61% 62.4%, transparent 62.4% 100%),
+    linear-gradient(180deg, #b32218 0%, #a11a13 100%) !important;
+  background-size: 4px 4px, auto, auto, auto, auto, auto !important;
+  border: 2px solid #241f1a !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 244, 221, .26), inset 0 0 0 4px rgba(36, 31, 26, .22), 8px 8px 0 #f4c84a, 12px 12px 0 #241f1a !important;
+}
+html[data-base="soviet"][data-theme="night"] body .overview-hero {
+  background:
+    radial-gradient(rgba(0, 0, 0, .26) .6px, transparent .85px),
+    repeating-linear-gradient(0deg, rgba(255, 244, 221, .035) 0 1px, transparent 1px 3px),
+    repeating-conic-gradient(from -8deg at 74% 46%, rgba(244, 200, 74, .14) 0 1.1deg, transparent 1.1deg 15deg),
+    repeating-conic-gradient(from -4deg at 74% 46%, rgba(38, 6, 5, .70) 0 6.4deg, transparent 6.4deg 15deg),
+    linear-gradient(118deg, transparent 0 61%, rgba(255, 240, 206, .06) 61% 62.4%, transparent 62.4% 100%),
+    linear-gradient(180deg, #842018 0%, #5c0f0b 100%) !important;
+  background-size: 4px 4px, auto, auto, auto, auto, auto !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 224, 138, .22), inset 0 0 0 4px rgba(0, 0, 0, .30), 8px 8px 0 #c79a2e, 12px 12px 0 #0d0a08 !important;
+}
+html[data-base="soviet"] body .overview-hero::after { display: none !important; content: none !important; }
+html[data-base="soviet"] body .overview-copy {
+  position: relative !important;
+  padding-right: 210px !important;
+}
+html[data-base="soviet"] body .overview-copy::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 184px;
+  height: 168px;
+  transform: translateY(-50%);
+  background: url("../assets/symbols/soviet-cap-badge.svg") center / contain no-repeat;
+  filter: drop-shadow(3px 3px 0 #4a0907);
+  pointer-events: none;
+  z-index: 2;
+}
+html[data-base="soviet"] body .overview-copy .kicker {
+  background: #f4c84a !important;
+  color: #241f1a !important;
+  border: 2px solid #241f1a !important;
+  box-shadow: 3px 3px 0 #241f1a !important;
+  clip-path: none !important;
+  text-shadow: none !important;
+}
+html[data-base="soviet"] body .overview-copy .kicker::before {
+  filter: brightness(0) saturate(100%) !important;
+}
+html[data-base="soviet"] body .overview-copy .kicker::after {
+  filter: none !important;
+}
+html[data-base="soviet"][data-theme] body .overview-copy h1 {
+  color: #ffd86b !important;
+  -webkit-text-fill-color: #ffd86b !important;
+  background: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  font-size: clamp(38px, 3.9vw, 56px) !important;
+  font-weight: 900 !important;
+  line-height: 1.08 !important;
+}
+html[data-base="soviet"][data-theme="night"] body .overview-copy h1 {
+  color: #ffe7a3 !important;
+  -webkit-text-fill-color: #ffe7a3 !important;
+}
+html[data-base="soviet"] body .overview-copy h1::after {
+  width: 212px !important;
+  height: 14px !important;
+  margin-top: 12px !important;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .1) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, #b32218 0 34%, #f4c84a 34% 68%, #241f1a 68% 84%, #fff4dd 84% 100%) !important;
+  border: 2px solid #241f1a !important;
+  box-sizing: border-box !important;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .24), inset 0 -2px 0 rgba(0, 0, 0, .24), 3px 3px 0 rgba(36, 31, 26, .55) !important;
+  transform: none !important;
+}
+html[data-base="soviet"] body .overview-copy p {
+  color: #fff1d6 !important;
+  text-shadow: none !important;
+  font-weight: 500 !important;
+}
+html[data-base="soviet"] body .overview-hero .overview-actions .btn:first-child {
+  background: #f4c84a !important;
+  color: #241f1a !important;
+  border: 2px solid #241f1a !important;
+  box-shadow: 4px 4px 0 #241f1a, inset 0 -4px 0 #b32218 !important;
+  text-shadow: none !important;
+}
+html[data-base="soviet"] body .overview-hero .overview-actions .btn:first-child:hover {
+  background: #fff4dd !important;
+  color: #241f1a !important;
+}
+html[data-base="soviet"] body .overview-hero .overview-actions .btn.ghost {
+  background: transparent !important;
+  color: #fff4dd !important;
+  border: 2px solid #f4c84a !important;
+  box-shadow: 3px 3px 0 #241f1a !important;
+  text-shadow: none !important;
+}
+html[data-base="soviet"] body .overview-hero .overview-actions .btn.ghost:hover {
+  background: #f4c84a !important;
+  color: #241f1a !important;
+}
+html[data-base="soviet"] body .overview-stats {
+  padding: 15px 2px 2px !important;
+  background: #241f1a !important;
+  border: 2px solid #241f1a !important;
+  box-shadow: 6px 6px 0 #241f1a !important;
+}
+html[data-base="soviet"] body .overview-stats::before {
+  display: block !important;
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 0 !important;
+  width: auto !important;
+  height: 13px !important;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .1) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, #b32218 0 34%, #f4c84a 34% 68%, #241f1a 68% 84%, #fff4dd 84% 100%) !important;
+  border-bottom: 2px solid #f4c84a !important;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .22), inset 0 -2px 0 rgba(0, 0, 0, .25) !important;
+  box-sizing: border-box !important;
+  z-index: 3;
+  pointer-events: none;
+}
+html[data-base="soviet"] body :is(.main, .rail, .wb-set, .search-pop, .drawer, .toast, #wbAssist, #wb-export-panel),
+html[data-base="soviet"] body :is(.main, .rail, .wb-set, .search-pop, .drawer, .toast, #wbAssist, #wb-export-panel) * {
+  text-shadow: none !important;
+}
+@media (max-width: 1400px) {
+  html[data-base="soviet"] body .overview-copy { padding-right: 192px !important; }
+  html[data-base="soviet"] body .overview-copy::after { width: 172px !important; height: 157px !important; }
+}
+@media (max-width: 1320px) {
+  html[data-base="soviet"] body .overview-copy { padding-right: 0 !important; }
+  html[data-base="soviet"] body .overview-copy::after { display: none !important; content: none !important; }
+}
+@media (max-width: 980px) {
+  html[data-base="soviet"] body .overview-hero { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 760px) {
+  html[data-base="soviet"] body .overview-hero { padding: 14px 14px 14px 24px !important; }
+}
+
+/* v19 双基底复查：选中学科卡文字改浅色高对比；夜间红色小字与图标提亮，红色面底不变 */
+html[data-base="soviet"][data-theme] .kn-subj.on .kn-subj-main { color: #fff8e8 !important; }
+html[data-base="soviet"][data-theme] .kn-subj.on .kn-subj-main em { color: #fff8e8 !important; opacity: .85; }
+html[data-base="soviet"][data-theme] .kn-subj.on .kn-subj-go { color: #fff0c8 !important; }
+html[data-base="soviet"][data-theme] .kn-subj.on .kn-subj-go:hover { background: rgba(255, 248, 232, .16) !important; }
+html[data-base="soviet"][data-theme="night"] :is(.crumbKicker, .page-head .kicker, .subject-head-lead .kicker) { color: #ff8a74 !important; }
+html[data-base="soviet"][data-theme="night"] .topbar .theme-btn { color: #f4c84a !important; }
+html[data-base="soviet"][data-theme="night"] #wbDock .wb-dock-btn:not(.wb-dock-ask) .dock-ico { color: #f4c84a !important; }
+html[data-base="soviet"][data-theme="night"] .kn-ch.on .kn-ch-head,
+html[data-base="soviet"][data-theme="night"] .kn-ch[open] .kn-ch-head { color: #ff8a74 !important; }
+html[data-base="soviet"][data-theme="night"] .kn-ch[open] .kn-ch-head::before { color: #ff8a74 !important; }
+html[data-base="soviet"][data-theme="night"] .kn-step.is-x i,
+html[data-base="soviet"][data-theme="night"] .kn-step.is-x2 i { color: #ff8a74 !important; }
+html[data-base="soviet"][data-theme="night"] .wb-set .wb-seg button.on { color: #fff8e8 !important; }
+
+html[data-base="soviet"][data-theme="night"] .tp-subject-foot b { color: #ff8a74 !important; }

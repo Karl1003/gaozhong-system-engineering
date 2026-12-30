@@ -1,0 +1,581 @@
+{
+  "schema": "state-keys/v1",
+  "schemaVersion": 1,
+  "product": "守中致通",
+  "updated": "2026-12-29",
+  "rule": "新增记忆键先登记本文件；新键名用 sz-<层>-<名称>-v<主版本>；旧 xy-* 作为兼容别名保留，读取时先新后旧。",
+  "layers": {
+    "session": "现场：上次所在页面、筛选、展开状态",
+    "prefs": "偏好：主题、字号、动效、默认视图",
+    "assets": "资产：任务、收藏、必背记录、复习进度、方法使用记录"
+  },
+  "keys": [
+    {
+      "key": "xy-v2-tasks-v1",
+      "layer": "assets",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "今日任务、排序、绑定板块与知识卡、完成状态",
+      "clearable": true,
+      "note": "清空后今日回到空态"
+    },
+    {
+      "key": "xy-v2-overview-pins-v1",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "总览固定项与顺序",
+      "clearable": true,
+      "note": "空态为默认顺序"
+    },
+    {
+      "key": "xy-knowledge-routes-v2",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "43 板块默认路由：旧库或影子页",
+      "clearable": true,
+      "note": "空态为配置默认"
+    },
+    {
+      "key": "xy-knowledge-route-v1",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "string",
+      "content": "旧版路由开关，兼容读取",
+      "clearable": false,
+      "note": "只读兼容，不再写入"
+    },
+    {
+      "key": "xy-method-usage-v1",
+      "layer": "assets",
+      "owner": "X-PRACTICE",
+      "format": "json",
+      "content": "方法卡使用次数与最近使用",
+      "clearable": true,
+      "note": "影响方法推荐顺序"
+    },
+    {
+      "key": "xy-v2-card-review-v1",
+      "layer": "assets",
+      "owner": "X-PRACTICE",
+      "format": "json",
+      "content": "卡片复习进度与最近复习记录",
+      "clearable": true,
+      "note": "清空会丢失卡片复习进度"
+    },
+    {
+      "key": "wb-recite-v1",
+      "layer": "assets",
+      "owner": "X-PRACTICE",
+      "format": "json",
+      "content": "必背篇目已背标记与背诵记录",
+      "clearable": true,
+      "note": "清空后必背回到未标记"
+    },
+    {
+      "key": "xy-last-context",
+      "layer": "session",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "上次打开的入口、标题、视图、时间",
+      "clearable": true,
+      "note": "外部预览入口记录；内页返回与继续上次由 sz-session-last-route-v1 承担"
+    },
+    {
+      "key": "sz-session-last-route-v1",
+      "layer": "session",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "上次停留的内页路由（含标题）与各路由滚动位置",
+      "clearable": true,
+      "note": "由 src/router.js 维护；总览「继续上次」与返回定位读取，清空后回到各页顶部"
+    },
+    {
+      "key": "xy-theme",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "string",
+      "content": "工作台主题：light 或 dark",
+      "clearable": true,
+      "note": "与 dsh-theme 同步写入"
+    },
+    {
+      "key": "dsh-theme",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "string",
+      "content": "主题兼容键，供旧页面读取",
+      "clearable": false,
+      "note": "跟随 xy-theme"
+    },
+    {
+      "key": "jst-theme",
+      "layer": "prefs",
+      "owner": "B-BUILD",
+      "format": "string",
+      "content": "建设区主题：light 或 dark",
+      "clearable": true,
+      "note": "建设区独立页面使用，2.2 起与主主题对齐"
+    },
+    {
+      "key": "wb-settings-v1",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "外观、阅读、动效、声音、布局、字体等设置总表",
+      "clearable": true,
+      "note": "设置页唯一主键；声音页含 voice/voiceEn/voiceTemplate/voiceEnTemplate/voiceRate/duckOthers/sfx/sfxKit/sfxLevel/sfxEvents/bgm/bgmPick/bgmTrack/bgmLevel/bgmDuck；清空后回到默认设置"
+    },
+    {
+      "key": "sz-prefs-assist-memory-v1",
+      "layer": "assets",
+      "owner": "X-ASSIST",
+      "format": "json",
+      "content": "问一问改写稿确认后保存的长期记忆约定",
+      "clearable": true,
+      "note": "由 src/assistant.js 维护；设置 → 通用 → 助手记忆可查看删除，清空后回到空列表"
+    },
+    {
+      "key": "wb-voice-v1",
+      "layer": "prefs",
+      "owner": "X-PRACTICE",
+      "format": "string",
+      "content": "旧朗读音色名称（wb-settings-v1.voice 的镜像；朗读功能 2026-12-27 已下掉，仅存档兼容）",
+      "clearable": true,
+      "note": "朗读功能 2026-12-27 已下掉：不再有界面或朗读引擎读取；仅保留设置总表镜像以防旧本地配置损坏"
+    },
+    {
+      "key": "wb-voice-en-v1",
+      "layer": "prefs",
+      "owner": "X-PRACTICE",
+      "format": "string",
+      "content": "旧英语必背朗读音色偏好（朗读功能 2026-12-27 已下掉）",
+      "clearable": true,
+      "note": "朗读功能 2026-12-27 已下掉：仅存档兼容，不再读取"
+    },
+    {
+      "key": "wb-voice-tpl-v1",
+      "layer": "prefs",
+      "owner": "X-PRACTICE",
+      "format": "string",
+      "content": "中文声音模板 ID（wb-settings-v1.voiceTemplate 的镜像）",
+      "clearable": true,
+      "note": "朗读功能 2026-12-27 已下掉：仅存档兼容（xiaoxiao / yunxi / xiaoyi / yunjian / yunxia），不再读取"
+    },
+    {
+      "key": "wb-voice-en-tpl-v1",
+      "layer": "prefs",
+      "owner": "X-PRACTICE",
+      "format": "string",
+      "content": "英语声音模板 ID（wb-settings-v1.voiceEnTemplate 的镜像）",
+      "clearable": true,
+      "note": "朗读功能 2026-12-27 已下掉：仅存档兼容（ava / andrew / jenny / guy），不再读取"
+    },
+    {
+      "key": "wb-voice-rate-v1",
+      "layer": "prefs",
+      "owner": "X-PRACTICE",
+      "format": "string",
+      "content": "旧朗读语速倍率（wb-settings-v1.voiceRate 的镜像；朗读功能 2026-12-27 已下掉）",
+      "clearable": true,
+      "note": "朗读功能 2026-12-27 已下掉：仅存档兼容，不再读取"
+    },
+    {
+      "key": "wb-sec-open",
+      "layer": "session",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "板块与章节展开状态",
+      "clearable": true,
+      "note": "空态全部收起"
+    },
+    {
+      "key": "wb-rail-nodes",
+      "layer": "session",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "侧栏导航节点收起状态",
+      "clearable": true,
+      "note": "空态为默认展开"
+    },
+    {
+      "key": "sz-prefs-rail-w-v1",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "number",
+      "content": "左侧栏宽度（px）",
+      "clearable": true,
+      "note": "空态 176；范围 176–320，双击复位"
+    },
+    {
+      "key": "wb-fold-titles",
+      "layer": "session",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "标题折叠状态",
+      "clearable": true,
+      "note": "空态不折叠"
+    },
+    {
+      "key": "wb-reading-panels",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "阅读面板字号、行距、字宽、对比度",
+      "clearable": true,
+      "note": "空态继承全局阅读设置"
+    },
+    {
+      "key": "wb-dash-today-order",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "今日页模块顺序",
+      "clearable": true,
+      "note": "空态为默认顺序"
+    },
+    {
+      "key": "wb-dash-today-hidden",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "今日页收起成条的模块列表",
+      "clearable": true,
+      "note": "空态全部展开"
+    },
+    {
+      "key": "wb-today-panel-migrated",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "flag",
+      "content": "旧设置页 showDock/showMethod/showStatus 是否已迁移到今日页收起列表",
+      "clearable": true,
+      "note": "一次性迁移标记；清除后会按旧设置重新迁移"
+    },
+    {
+      "key": "wb-dash-skin",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "今日页模块版式/皮肤",
+      "clearable": true,
+      "note": "空态跟随全局基底"
+    },
+    {
+      "key": "wb-dash-today-size-v1",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "今日页模块尺寸（自适应/窄/半宽/整行）",
+      "clearable": true,
+      "note": "空态为自适应"
+    },
+    {
+      "key": "wb-cursor-fx",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "string",
+      "content": "光标动效开关（0=关）",
+      "clearable": true,
+      "note": "空态跟随设置页动效总开关"
+    },
+    {
+      "key": "sz-prefs-kn-nav-w-v1",
+      "layer": "prefs",
+      "owner": "X-KNOWLEDGE",
+      "format": "number",
+      "content": "解行相应「学科·章·节」左栏宽度（px）",
+      "clearable": true,
+      "note": "空态 340；范围 320–760，双击分隔条复位"
+    },
+    {
+      "key": "sz-prefs-kn-browse-fold-v1",
+      "layer": "prefs",
+      "owner": "X-KNOWLEDGE",
+      "format": "string",
+      "content": "解行相应「学科·章·节」目录是否收起",
+      "clearable": true,
+      "note": "1=收起只留学科行；0/空=展开章节"
+    },
+    {
+      "key": "cf-style-config",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "旧外观槽位配置",
+      "clearable": true,
+      "note": "兼容保留；当前外观以 wb-settings-v1 为准"
+    },
+    {
+      "key": "wb-quick-notes-v1",
+      "layer": "assets",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "总览页「学习速记」：用户随手记的学习卡点、错题、要点、待办、复盘与附件元数据",
+      "clearable": true,
+      "note": "唯一不可再生的学习记录，清空前应复制给 AI 或导出 JSON；附件文件本体放在 IndexedDB wb-quick-files"
+    },
+    {
+      "key": "wb-day-plan-v1",
+      "layer": "assets",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "总览页「今日课表」：自己排的学习时段、学科、内容与完成状态",
+      "clearable": true,
+      "note": "清空后今日课表回到空态"
+    },
+    {
+      "key": "sz-assets-study-report-v1",
+      "layer": "assets",
+      "owner": "X-PRACTICE",
+      "format": "json",
+      "content": "学情页导入的学习周报：study-report.mjs 导出的三指标、六科分布与本周 v2 记录摘要",
+      "clearable": true,
+      "note": "由 #progress「导入周报 JSON」写入；清空只移除页面回显，不改工作台账学习记录"
+    },
+    {
+      "key": "wb-practice-v2",
+      "layer": "assets",
+      "owner": "X-PRACTICE",
+      "format": "json",
+      "content": "真实题库练习记录：已作答题目状态（会/待巩固/看过）与上次所选来源、学科、方法、题号",
+      "clearable": true,
+      "note": "清空后练习回到首题未作答状态；不影响题库内容与学习台账"
+    },
+    {
+      "key": "wb-panel-layout-v1",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "通用面板分组布局：各组面板顺序、收起状态与大小",
+      "clearable": true,
+      "note": "由 src/dash-layout.js 读取；清空后各面板组回到默认顺序与展开"
+    },
+    {
+      "key": "wb-rail-hidden-v1",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "string",
+      "content": "左侧导航栏是否整体收起（1=收起，0/空=展开）",
+      "clearable": true,
+      "note": "壳层偏好，仅影响左栏显隐，可由顶部 « 钮、左缘展开条或 Alt+S 切换"
+    },
+    {
+      "key": "wb-topbar-fold-v1",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "string",
+      "content": "顶栏是否收起（1=收起，0/空=展开）",
+      "clearable": true,
+      "note": "壳层偏好，仅影响顶栏显隐，可由右上角恢复钮或 Alt+T 切换"
+    },
+    {
+      "key": "wb-parts-kit-v1",
+      "layer": "assets",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "取用器「我的零件架」：取走或克隆的模块零件描述与副本",
+      "clearable": true,
+      "note": "本机零件清单，不修改运行时模块；清空后可从模块库重新取件"
+    },
+    {
+      "key": "wb-parts-shells-v1",
+      "layer": "assets",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "取用器生成的壳子：按零件架保存的模块装配清单与壳副本",
+      "clearable": true,
+      "note": "每份壳子可下载为 JSON；清空只移除本机历史壳，不删除模块库"
+    },
+    {
+      "key": "wb-learn-pos-v1",
+      "layer": "assets",
+      "owner": "X-PRACTICE",
+      "format": "json",
+      "content": "六科当前在学章节、小节、最后打开学科与最近更新时间",
+      "clearable": true,
+      "note": "解行相应、学情六科卡与继续学习入口的唯一进度源；空态用默认当前进度（数/生第4章、物/化第3章、语/英第4/5单元）"
+    },
+    {
+      "key": "wb-week-plan-v1",
+      "layer": "assets",
+      "owner": "X-PRACTICE",
+      "format": "json",
+      "content": "每周课表模板：按星期一到星期日保存每天时段、学科、内容、类型与要点",
+      "clearable": true,
+      "note": "首次为空时预置终版「课表·一周通用」；学情页上传课表识别后可覆盖，总览今日课表按周课表排入"
+    },
+    {
+      "key": "wb-class-log-v1",
+      "layer": "assets",
+      "owner": "X-PRACTICE",
+      "format": "json",
+      "content": "已上课堂与打卡记录：日期、学科、章节、小节、来源文件、字数与摘要",
+      "clearable": true,
+      "note": "学情页上传课堂转写确认或直接输入打卡后写入，并同步更新 wb-learn-pos-v1 对应学科进度"
+    },
+    {
+      "key": "wb-timetable-seed-v1",
+      "layer": "session",
+      "owner": "X-PRACTICE",
+      "format": "string",
+      "content": "终版一周通用课表已写入每周课表的种子版本号",
+      "clearable": true,
+      "note": "版本一致时不再覆盖用户上传或修改后的每周课表"
+    },
+    {
+      "key": "wb-week-autoplan-v1",
+      "layer": "session",
+      "owner": "X-PRACTICE",
+      "format": "json",
+      "content": "按周课表自动排入今日课表的日期标记",
+      "clearable": true,
+      "note": "同一天只自动排一次，避免用户清空今日课表后又被自动加回"
+    },
+    {
+      "key": "sz-learn-events-v1",
+      "layer": "assets",
+      "owner": "X-LEARN",
+      "format": "json",
+      "content": "学习运行事件流水（append-only，最多 6000 条）",
+      "clearable": true,
+      "note": "学习运行唯一事实源：课时步骤、卡片回忆、答题、速记、预习与课次收口事件"
+    },
+    {
+      "key": "sz-learn-blocks-v1",
+      "layer": "assets",
+      "owner": "X-LEARN",
+      "format": "json",
+      "content": "学习块列表（预习、课次、复习、背记等）",
+      "clearable": true,
+      "note": "每个学习块含目标、分钟、步骤与收口状态；损坏自动备份"
+    },
+    {
+      "key": "sz-learn-session-v1",
+      "layer": "session",
+      "owner": "X-LEARN",
+      "format": "json",
+      "content": "当前活跃学习块与会话",
+      "clearable": true,
+      "note": "指向当前进行中的学习块，收口后清空"
+    },
+    {
+      "key": "sz-learn-prefs-v1",
+      "layer": "prefs",
+      "owner": "X-LEARN",
+      "format": "json",
+      "content": "学习运行偏好：可用时长、精力、模式、轮换、学情页签与学科",
+      "clearable": true,
+      "note": "总览启动台与学情决策台直接读取；清空回到默认 25 分钟中精力"
+    },
+    {
+      "key": "sz-learn-metrics-v1",
+      "layer": "session",
+      "owner": "X-LEARN",
+      "format": "json",
+      "content": "本机学习指标样本：定向时间、启动点击数、首屏决策数、备课包打开点击数、恢复检查与页面耗时",
+      "clearable": true,
+      "note": "仅本机自我观察、不上传；可在指标报告里关闭或清空；不参与排名与验收打分"
+    },
+    {
+      "key": "sz-learn-projection-v1",
+      "layer": "session",
+      "owner": "X-LEARN",
+      "format": "json",
+      "content": "学习运行事件摘要投影",
+      "clearable": true,
+      "note": "由事件重建的轻量投影，只读缓存，清空后可按事件重算"
+    },
+    {
+      "key": "sz-learn-corrupt-v1",
+      "layer": "session",
+      "owner": "X-LEARN",
+      "format": "json",
+      "content": "损坏状态备份",
+      "clearable": true,
+      "note": "当 localStorage JSON 损坏时保存原文，供排查，清空不影响学习记录"
+    },
+    {
+      "key": "sz-prefs-onboarding-v1",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "新手引导是否已看过、跳过或完成（首次自动弹出一次；设置里可随时重看）",
+      "clearable": true,
+      "note": "清空后下次打开会再次自动弹出新手引导；重看不改 seen"
+    },
+    {
+      "key": "sz-prefs-type-local-v1",
+      "layer": "prefs",
+      "owner": "type-fit",
+      "format": "json",
+      "content": "就地字体调节：按作用域记住字族、字号缩放、字重、行距",
+      "clearable": true,
+      "note": "空对象＝全部作用域用默认；只改当前区域"
+    },
+    {
+      "key": "wb-final-exam-check-v1",
+      "layer": "assets",
+      "owner": "X-SHELL",
+      "format": "json",
+      "content": "总览「期末作战台」今日六科打勾：按日期记已完成的学科代码",
+      "clearable": true,
+      "note": "由 src/final-exam.js 维护；只记本机打勾，不改 00 总纲与学习记录；清空后今天回到未打勾"
+    },
+    {
+      "key": "sz-assist-audit-v1",
+      "layer": "assets",
+      "owner": "X-ASSIST",
+      "format": "json",
+      "content": "助手动作预览/确认/撤回/审计记录（独立于学习事件账本）",
+      "clearable": true,
+      "note": "由 src/assistant-actions.js 维护，上限 2000 条；清空不影响 sz-learn-events-v1"
+    },
+    {
+      "key": "sz-prefs-right-w-v1",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "number",
+      "content": "右侧栏宽度（px）",
+      "clearable": true,
+      "note": "空态黄金比例默认宽；范围 280–640，双击复位"
+    },
+    {
+      "key": "sz-prefs-topbar-h-v1",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "number",
+      "content": "顶栏高度（px）",
+      "clearable": true,
+      "note": "空态默认；范围 48–112，双击复位"
+    },
+    {
+      "key": "wb-dash-tools",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "flag",
+      "content": "建设板块「工具」面板开关（Q4 减键 T1：decoratePanel 读写，默认关）",
+      "clearable": true,
+      "note": "Q4 减键补丁引入的开关；清除后回到默认关"
+    },
+    {
+      "key": "wb-lab-base-v1",
+      "layer": "prefs",
+      "owner": "P-310",
+      "format": "string",
+      "content": "实验室基底（soviet/coldlight）；settings.js 写入、lab-v2.js 读取",
+      "clearable": true,
+      "note": "P-310 实验室（项目群）归属；与 P-501 ADR-005 实验室归巧传成范一致"
+    },
+    {
+      "key": "wb-lab-theme-v1",
+      "layer": "prefs",
+      "owner": "P-310",
+      "format": "string",
+      "content": "实验室主题（night/day）；settings.js 写入、lab-v2.js 读取",
+      "clearable": true,
+      "note": "P-310 实验室（项目群）归属；与 P-501 ADR-005 实验室归巧传成范一致"
+    }
+  ]
+}

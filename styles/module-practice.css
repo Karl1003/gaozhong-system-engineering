@@ -1,0 +1,115 @@
+/* module-practice.css — 真实题库练习视图（按模块作用域，读题优先，无配图） */
+[data-wb-module="practice"] .pr-page{max-width:1180px;display:grid;gap:14px}
+[data-wb-module="practice"] .pr-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+[data-wb-module="practice"] .pr-head h1{margin:4px 0 6px;font-family:var(--display);font-size:clamp(26px,3.2vw,38px);line-height:1.15;letter-spacing:-.02em}
+[data-wb-module="practice"] .pr-head .sub{max-width:680px;color:var(--tx2);font-size:13px;line-height:1.75}
+[data-wb-module="practice"] .pr-sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;container-type:inline-size}
+@container (min-width:910px){[data-wb-module="practice"] .pr-sources>.pr-source:last-child:nth-child(4n+1){grid-column:1/-1}}
+@container (min-width:680px) and (max-width:909.9px){[data-wb-module="practice"] .pr-sources>.pr-source:last-child:nth-child(3n+1){grid-column:1/-1}}
+@container (min-width:450px) and (max-width:679.9px){[data-wb-module="practice"] .pr-sources>.pr-source:last-child:nth-child(2n+1){grid-column:1/-1}}
+[data-wb-module="practice"] .pr-source{display:grid;gap:5px;text-align:left;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--tx);font:inherit;cursor:pointer;transition:border-color .18s ease,background-color .18s ease,transform .18s ease}
+[data-wb-module="practice"] .pr-source:hover{border-color:var(--line2);transform:translateY(-1px)}
+[data-wb-module="practice"] .pr-source.is-on{border-color:var(--deepseek-line);background:var(--deepseek-weak)}
+[data-wb-module="practice"] .pr-source-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+[data-wb-module="practice"] .pr-source-top b{font-size:13px;line-height:1.4}
+[data-wb-module="practice"] .pr-source-meta{color:var(--tx3);font-size:11px;line-height:1.55}
+[data-wb-module="practice"] .pr-tag{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--tx2);font-size:10.5px;white-space:nowrap}
+[data-wb-module="practice"] .pr-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02)}
+[data-wb-module="practice"] .pr-chips{display:flex;gap:5px;flex-wrap:wrap}
+[data-wb-module="practice"] .pr-chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:transparent;color:var(--tx2);font:inherit;font-size:12px;cursor:pointer;transition:border-color .16s ease,color .16s ease,background-color .16s ease}
+[data-wb-module="practice"] .pr-chip:hover{border-color:var(--line2);color:var(--tx)}
+[data-wb-module="practice"] .pr-chip.is-on{border-color:var(--deepseek-line);background:var(--deepseek-weak);color:var(--tx)}
+[data-wb-module="practice"] .pr-select{display:flex;align-items:center;gap:6px;color:var(--tx3);font-size:11px}
+[data-wb-module="practice"] .pr-select select{max-width:250px;border:1px solid var(--line);border-radius:9px;padding:5px 8px;background:var(--panel);color:var(--tx);font:inherit;font-size:12px}
+[data-wb-module="practice"] .pr-progress{margin-left:auto;display:flex;gap:14px;color:var(--tx3);font-size:11px;flex-wrap:wrap}
+[data-wb-module="practice"] .pr-layout{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:14px;align-items:start}
+[data-wb-module="practice"] .pr-main{display:flex;flex-direction:column;min-width:0;align-self:stretch}
+[data-wb-module="practice"] .pr-question{padding:20px 22px;display:flex;flex-direction:column;gap:14px;flex:1 1 auto}
+[data-wb-module="practice"] .pr-question > .pr-actions{margin-top:auto}
+[data-wb-module="practice"] .pr-question > .pr-actions ~ .pr-actions{margin-top:0}
+[data-wb-module="practice"] .pr-question.pr-q-fill > .pr-stem{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+[data-wb-module="practice"] .pr-question.pr-q-fill:has(> .pr-answer) > .pr-stem{flex:0 1 auto;display:block}
+[data-wb-module="practice"] .pr-q-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+[data-wb-module="practice"] .pr-q-meta{display:flex;gap:6px;flex-wrap:wrap}
+[data-wb-module="practice"] .pr-q-num{color:var(--tx3);font-family:var(--mono);font-size:11px;letter-spacing:.03em}
+[data-wb-module="practice"] .pr-stem{font-size:16px;line-height:1.9;color:var(--tx)}
+[data-wb-module="practice"] .pr-stem p{margin:0}
+[data-wb-module="practice"] .pr-blank{display:inline-block;min-width:7.5em;max-width:min(100%,24rem);margin:0 3px;padding:1px 8px;border:0;border-bottom:2px solid var(--deepseek-line);border-radius:6px 6px 0 0;background:color-mix(in srgb,var(--panel2) 82%,transparent);color:var(--tx);font:inherit;font-size:.93em;line-height:1.55;vertical-align:baseline;transition:border-color .16s ease,background-color .16s ease}
+[data-wb-module="practice"] .pr-blank::placeholder{color:var(--tx3);opacity:.75}
+[data-wb-module="practice"] .pr-blank:focus{outline:2px solid var(--teal-line);outline-offset:1px;border-bottom-color:var(--teal);background:var(--panel)}
+[data-wb-module="practice"] .pr-blank:disabled{opacity:.88;cursor:default}
+[data-wb-module="practice"] .pr-fill-single{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+[data-wb-module="practice"] .pr-fill-single .pr-blank{min-width:12em;font-size:.95em}
+[data-wb-module="practice"] .pr-rich p{margin:0 0 8px}
+[data-wb-module="practice"] .pr-rich p:last-child{margin-bottom:0}
+[data-wb-module="practice"] .pr-passage{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.02);font-size:14px;line-height:1.85;max-height:340px;overflow:auto}
+[data-wb-module="practice"] .pr-passage summary{cursor:pointer;color:var(--tx2);font-size:12px;margin-bottom:8px;user-select:none}
+[data-wb-module="practice"] .pr-options{display:grid;gap:8px}
+[data-wb-module="practice"] .pr-opt{display:flex;align-items:flex-start;gap:10px;text-align:left;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--tx);font:inherit;font-size:14px;line-height:1.7;cursor:pointer;transition:border-color .18s ease,background-color .18s ease,transform .18s ease}
+[data-wb-module="practice"] .pr-opt:hover{border-color:var(--line2);transform:translateY(-1px)}
+[data-wb-module="practice"] .pr-opt.is-picked{border-color:var(--deepseek-line);background:var(--deepseek-weak)}
+[data-wb-module="practice"] .pr-opt.is-locked{cursor:default;opacity:.78}
+[data-wb-module="practice"] .pr-opt.is-locked:hover{transform:none}
+[data-wb-module="practice"] .pr-opt-key{flex:0 0 26px;height:26px;border-radius:8px;border:1px solid var(--line2);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--tx2);background:var(--panel)}
+[data-wb-module="practice"] .pr-opt.is-picked .pr-opt-key{border-color:var(--deepseek-line);color:var(--tx)}
+[data-wb-module="practice"] .pr-opt-text p{margin:0}
+[data-wb-module="practice"] .pr-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+[data-wb-module="practice"] .pr-hint{color:var(--tx3);font-size:11.5px}
+[data-wb-module="practice"] .pr-steps{display:grid;gap:9px}
+[data-wb-module="practice"] .pr-step{display:grid;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.018)}
+[data-wb-module="practice"] .pr-step .btn{justify-self:start}
+[data-wb-module="practice"] .pr-answer{display:grid;gap:6px;padding:13px 14px;border:1px solid var(--teal-line);border-radius:12px;background:rgba(79,118,104,.08)}
+[data-wb-module="practice"] .pr-answer-label{color:var(--teal);font-size:11px;font-weight:700;letter-spacing:.06em}
+[data-wb-module="practice"] .pr-result{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 13px;border:1px solid var(--line);border-radius:12px;font-size:13px}
+[data-wb-module="practice"] .pr-result.is-right{border-color:var(--teal-line);background:rgba(79,118,104,.10)}
+[data-wb-module="practice"] .pr-result.is-wrong{border-color:var(--rose-line);background:rgba(169,93,93,.10)}
+[data-wb-module="practice"] .pr-result b{font-size:14px}
+[data-wb-module="practice"] .pr-result span{color:var(--tx2)}
+[data-wb-module="practice"] .pr-note{margin:0;color:var(--tx3);font-size:11.5px;line-height:1.7}
+[data-wb-module="practice"] .pr-side{display:grid;gap:10px;align-self:start;min-width:0}
+[data-wb-module="practice"] .pr-side-card{padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+[data-wb-module="practice"] .pr-side-title{margin-bottom:8px;color:var(--tx3);font-size:11px;letter-spacing:.08em}
+[data-wb-module="practice"] .pr-meta-row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:12px}
+[data-wb-module="practice"] .pr-meta-row:last-child{border-bottom:0}
+[data-wb-module="practice"] .pr-meta-row span{color:var(--tx3);flex:none}
+[data-wb-module="practice"] .pr-meta-row b{font-weight:500;color:var(--tx2);text-align:right;word-break:break-word}
+[data-wb-module="practice"] .pr-nav-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;color:var(--tx2);font-family:var(--mono);font-size:11px}
+[data-wb-module="practice"] .pr-loading{padding:30px 20px;text-align:center;color:var(--tx2);font-size:13px}
+[data-wb-module="practice"] .katex{font-size:1.05em}
+[data-wb-module="practice"] .katex-display{margin:8px 0;overflow-x:auto;overflow-y:hidden}
+@media(max-width:860px){
+  [data-wb-module="practice"] .pr-sources{grid-template-columns:1fr}
+  [data-wb-module="practice"] .pr-layout{grid-template-columns:1fr}
+  [data-wb-module="practice"] .pr-side{grid-template-columns:1fr 1fr}
+  [data-wb-module="practice"] .pr-progress{margin-left:0}
+  [data-wb-module="practice"] .pr-question{padding:16px}
+}
+@media(max-width:560px){
+  [data-wb-module="practice"] .pr-side{grid-template-columns:1fr}
+  [data-wb-module="practice"] .pr-stem{font-size:15px;line-height:1.85}
+}
+@media(prefers-reduced-motion:reduce){
+  [data-wb-module="practice"] .pr-source,[data-wb-module="practice"] .pr-opt,[data-wb-module="practice"] .pr-chip{transition:none}
+}
+/* P3：四模式 tab、跟课练/回炉头部、错因标签 */
+[data-wb-module="practice"] .pr-modes{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:4px}
+[data-wb-module="practice"] .pr-mode{border:0;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;padding:7px 14px;background:transparent;color:var(--tx2);font:inherit;font-size:13px;cursor:pointer;transition:color .16s ease,border-color .16s ease,background-color .16s ease}
+[data-wb-module="practice"] .pr-mode:hover{color:var(--tx);background:var(--panel2)}
+[data-wb-module="practice"] .pr-mode.is-on{color:var(--tx);border-bottom-color:var(--deepseek-line);font-weight:650;background:var(--deepseek-weak)}
+[data-wb-module="practice"] .pr-follow-head{display:grid;gap:10px;padding:14px 16px}
+[data-wb-module="practice"] .pr-follow-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+[data-wb-module="practice"] .pr-follow-top>div{display:grid;gap:4px;min-width:0}
+[data-wb-module="practice"] .pr-follow-top b{font-size:16px;line-height:1.35}
+[data-wb-module="practice"] .pr-type-chips{margin-top:2px}
+[data-wb-module="practice"] .pr-empty-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+[data-wb-module="practice"] .pr-errtags{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 10px;border:1px dashed var(--rose-line);border-radius:10px;font-size:12px;color:var(--tx3)}
+[data-wb-module="practice"] .pr-errtags .chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:transparent;color:var(--tx2);font:inherit;font-size:11.5px;cursor:pointer}
+[data-wb-module="practice"] .pr-errtags .chip:hover{border-color:var(--rose-line);color:var(--tx)}
+[data-wb-module="practice"] .pr-errtags .chip.on{border-color:var(--rose-line);background:var(--rose-weak,rgba(169,93,93,.10));color:var(--tx)}
+[data-wb-module="practice"] .pr-errtags b{color:var(--rose);font-weight:650}
+[data-wb-module="practice"] .pr-source-summary{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 4px 0;font-size:11.5px;color:var(--tx3);line-height:1.6}
+[data-wb-module="practice"] .pr-source-summary-item b{color:var(--tx2);font-weight:600}
+@media(max-width:560px){
+  [data-wb-module="practice"] .pr-mode{padding:6px 10px;font-size:12px}
+  [data-wb-module="practice"] .pr-follow-top{display:grid}
+}

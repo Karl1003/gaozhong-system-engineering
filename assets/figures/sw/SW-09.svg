@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="-apple-system,'Microsoft YaHei',sans-serif">
+<title>比较过氧化氢在不同条件下的分解</title>
+<desc>加酶试管气泡最多，木条复燃最猛</desc>
+<rect width="800" height="500" fill="#eef3f8"/>
+<text x="28" y="38" font-size="18" font-weight="700" fill="#14212b">比较过氧化氢在不同条件下的分解</text>
+<text x="28" y="60" font-size="12" fill="#5a6f7e">生物 · 第5章 酶</text>
+<rect x="500" y="96" width="272" height="196" rx="10" fill="#ffffff" stroke="#cfdbe6"/>
+<text x="516" y="122" font-size="14" font-weight="700" fill="#0e7c9b">现象</text>
+<text x="516" y="148" font-size="12" fill="#1f3b4d">加酶试管气泡最多，木条复燃最</text>
+<text x="516" y="168" font-size="12" fill="#1f3b4d">猛</text>
+
+<path d="M84 150 L84 262 A 16 11 0 0 0 116 262 L116 150" fill="#ffffff" stroke="#1f3b4d" stroke-width="1.5"/>
+<path d="M86 250 L86 260 A 14 9 0 0 0 114 260 L114 250 Z" fill="#9ec9d8" opacity="0.8"/>
+<circle cx="92" cy="256" r="2.4" fill="#ffffff"/>
+<text x="100" y="316" font-size="12" text-anchor="middle" fill="#1f3b4d">常温</text>
+
+<path d="M179 150 L179 262 A 16 11 0 0 0 211 262 L211 150" fill="#ffffff" stroke="#1f3b4d" stroke-width="1.5"/>
+<path d="M181 245 L181 260 A 14 9 0 0 0 209 260 L209 245 Z" fill="#9ec9d8" opacity="0.8"/>
+<circle cx="187" cy="255" r="2.4" fill="#ffffff"/><circle cx="195" cy="255" r="2.4" fill="#ffffff"/><circle cx="203" cy="255" r="2.4" fill="#ffffff"/>
+<text x="195" y="316" font-size="12" text-anchor="middle" fill="#1f3b4d">加热</text>
+
+<path d="M274 150 L274 262 A 16 11 0 0 0 306 262 L306 150" fill="#ffffff" stroke="#1f3b4d" stroke-width="1.5"/>
+<path d="M276 235 L276 260 A 14 9 0 0 0 304 260 L304 235 Z" fill="#9ec9d8" opacity="0.8"/>
+<circle cx="282" cy="245" r="2.4" fill="#ffffff"/><circle cx="290" cy="245" r="2.4" fill="#ffffff"/><circle cx="298" cy="245" r="2.4" fill="#ffffff"/><circle cx="282" cy="256" r="2.4" fill="#ffffff"/><circle cx="290" cy="256" r="2.4" fill="#ffffff"/>
+<text x="290" y="316" font-size="12" text-anchor="middle" fill="#1f3b4d">FeCl₃</text>
+
+<path d="M369 150 L369 262 A 16 11 0 0 0 401 262 L401 150" fill="#ffffff" stroke="#1f3b4d" stroke-width="1.5"/>
+<path d="M371 220 L371 260 A 14 9 0 0 0 399 260 L399 220 Z" fill="#9ec9d8" opacity="0.8"/>
+<circle cx="377" cy="230" r="2.4" fill="#ffffff"/><circle cx="385" cy="230" r="2.4" fill="#ffffff"/><circle cx="393" cy="230" r="2.4" fill="#ffffff"/><circle cx="377" cy="244" r="2.4" fill="#ffffff"/><circle cx="385" cy="244" r="2.4" fill="#ffffff"/><circle cx="393" cy="244" r="2.4" fill="#ffffff"/><circle cx="377" cy="256" r="2.4" fill="#ffffff"/>
+<text x="385" y="316" font-size="12" text-anchor="middle" fill="#1f3b4d">肝脏研磨液（酶）</text>
+<line x1="385" y1="150" x2="400" y2="118" stroke="#b4543a" stroke-width="1.5"/>
+<polygon points="400,118 394,124 402,126" fill="#b4543a"/>
+<text x="230" y="136" font-size="12" text-anchor="middle" fill="#5a6f7e">各管 2 mL H₂O₂，比较气泡速率</text>
+<rect x="28" y="408" width="744" height="64" rx="10" fill="#ffffff" stroke="#cfdbe6"/>
+<text x="28" y="400" font-size="12" fill="#5a6f7e">本实验器材</text>
+<g transform="translate(62,420) scale(1.4166666666666667)" fill="none" stroke="#1f3b4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+  <path d="M14.5 2v17.5c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5V2" />
+  <path d="M8.5 2h7" />
+  <path d="M14.5 16h-5" />
+
+</g><text x="79" y="470" font-size="12" fill="#1f3b4d">试管</text>
+<g transform="translate(232,420) scale(1.4166666666666667)" fill="none" stroke="#1f3b4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+  <path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" />
+
+</g><text x="249" y="470" font-size="12" fill="#1f3b4d">酒精灯</text>
+<g transform="translate(402,420) scale(1.4166666666666667)" fill="none" stroke="#1f3b4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+  <path d="m12 9-8.414 8.414A2 2 0 0 0 3 18.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 3.828 21h1.344a2 2 0 0 0 1.414-.586L15 12" />
+  <path d="m18 9 .4.4a1 1 0 1 1-3 3l-3.8-3.8a1 1 0 1 1 3-3l.4.4 3.4-3.4a1 1 0 1 1 3 3z" />
+  <path d="m2 22 .414-.414" />
+
+</g><text x="419" y="470" font-size="12" fill="#1f3b4d">滴管</text>
+</svg>

@@ -1,0 +1,353 @@
+{
+  "schema": "workbench/workflow-registry/v1",
+  "updated": "2026-12-23",
+  "note": "工作流 = 有序 skill 链。step 只引用 skills.json 的 id，可声明 skipOn（workflow 名）与 failFast。运行记录写 学业工作台/工作台账/工作流运行.jsonl，反馈报告由同一脚本生成。",
+  "workflows": [
+    {
+      "id": "workbench-capability-loop",
+      "name": "能力包闭环",
+      "description": "技能校验 → 全量闸门 → 视觉专项 → 互连专项 → 自进化扫描；改工作台后按这条链走。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "check.skills"
+        },
+        {
+          "skill": "gate.all"
+        },
+        {
+          "skill": "workbench.fx"
+        },
+        {
+          "skill": "workbench.bridge"
+        },
+        {
+          "skill": "workbench.evolve"
+        }
+      ]
+    },
+    {
+      "id": "release-check",
+      "name": "发版前检查",
+      "description": "先刷新能力注册表，再跑主要闸门；任一 FAIL 即停。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "registry.capabilities"
+        },
+        {
+          "skill": "gate.contract"
+        },
+        {
+          "skill": "gate.paths"
+        },
+        {
+          "skill": "gate.actions"
+        },
+        {
+          "skill": "gate.data"
+        },
+        {
+          "skill": "gate.library"
+        },
+        {
+          "skill": "gate.export"
+        },
+        {
+          "skill": "gate.topics"
+        }
+      ]
+    },
+    {
+      "id": "toolchain-check",
+      "name": "工具箱回归",
+      "description": "课程表时间解析与库同步两项；改工具箱后先跑这条。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "gate.schedule"
+        },
+        {
+          "skill": "gate.library"
+        }
+      ]
+    },
+    {
+      "id": "content-intake",
+      "name": "内容接入检查",
+      "description": "新卡片或新专题接入后跑：能力注册表、契约、库同步。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "registry.capabilities"
+        },
+        {
+          "skill": "gate.contract"
+        },
+        {
+          "skill": "gate.topics"
+        },
+        {
+          "skill": "gate.library"
+        }
+      ]
+    },
+    {
+      "id": "daily-checkin",
+      "name": "每日打卡检查",
+      "description": "每天一次的最小闭环：能力注册表、模块清单、契约、课程表、库同步。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "registry.capabilities"
+        },
+        {
+          "skill": "check.modules",
+          "optional": true
+        },
+        {
+          "skill": "gate.actions"
+        },
+        {
+          "skill": "gate.data"
+        },
+        {
+          "skill": "gate.contract"
+        },
+        {
+          "skill": "gate.schedule"
+        },
+        {
+          "skill": "gate.library"
+        }
+      ]
+    },
+    {
+      "id": "weekly-evolve",
+      "name": "每周自进化复盘",
+      "description": "刷新能力注册表 → 全量闸门 → 技能校验 → 自进化扫描（生成反馈 JSON 与提案）→ 技能打包快照；只提案不自动改规则。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "registry.capabilities"
+        },
+        {
+          "skill": "gate.all"
+        },
+        {
+          "skill": "check.skills"
+        },
+        {
+          "skill": "workbench.evolve"
+        },
+        {
+          "skill": "skills.pack"
+        }
+      ]
+    },
+    {
+      "id": "skill-release",
+      "name": "技能校验与打包",
+      "description": "技能格式校验 → 打包主题包与全量包 → 刷新自进化扫描；改 Skill 后走这条。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "check.skills"
+        },
+        {
+          "skill": "skills.pack"
+        },
+        {
+          "skill": "workbench.evolve"
+        }
+      ]
+    },
+    {
+      "id": "web-publish",
+      "name": "网页版出包检查",
+      "description": "重建网页版属手动步骤；出包后跑脱敏与卫生两道闸门。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "build.config"
+        },
+        {
+          "skill": "build.web"
+        },
+        {
+          "skill": "release.sanitize"
+        },
+        {
+          "skill": "release.hygiene"
+        }
+      ]
+    },
+    {
+      "id": "outsource-first",
+      "name": "外包优先分流",
+      "description": "开工先判外包：可判定、边界清楚、只读回稿的活优先外包；百度搭子可频繁外包，其他模型能外包就外包；外包不了或涉主线产品代码由主线执行。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "outsource.route"
+        }
+      ]
+    },
+    {
+      "id": "lab-delivery",
+      "name": "实验室交付闭环",
+      "description": "清单+打包 → 最新回归源码 → 最新回归 dist → 静态契约校验；改实验室后走这条。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "lab.build"
+        },
+        {
+          "skill": "lab.regress.source"
+        },
+        {
+          "skill": "lab.regress.dist"
+        },
+        {
+          "skill": "lab.verify"
+        }
+      ]
+    },
+    {
+      "id": "lab-check",
+      "name": "实验室快速巡检",
+      "description": "只跑静态契约与主线漂移报告，不重建、不跑浏览器回归。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "lab.verify"
+        }
+      ]
+    },
+    {
+      "id": "lab-sync",
+      "name": "实验室同步主线",
+      "description": "受保护的手动同步：默认遇主线集成差异即停；确认覆盖需显式 --allow-manual 并确认无集成改动。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "lab.sync"
+        }
+      ]
+    },
+    {
+      "id": "data-health",
+      "name": "数据体检与接入回归",
+      "description": "只读体检数据区 → 收件箱状态机巡检 → 实验卡派生一致 → 知识包候选试跑 → 内容源校验；每一步都留运行记录并刷新透明度看板。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "audit.data"
+        },
+        {
+          "skill": "inbox.check"
+        },
+        {
+          "skill": "gate.labs"
+        },
+        {
+          "skill": "intake.knowledge"
+        },
+        {
+          "skill": "gate.content"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-intake",
+      "name": "课堂知识包接入预演",
+      "description": "知识包试跑与候选 staging → 内容源校验 → 刷新数据体检；不写 content/。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "intake.knowledge"
+        },
+        {
+          "skill": "gate.content"
+        },
+        {
+          "skill": "audit.data"
+        }
+      ]
+    },
+    {
+      "id": "transparency-report",
+      "name": "刷新透明度看板",
+      "description": "只读重算工作流透明度 HTML / Markdown，不跑业务闸门。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "report.transparency"
+        }
+      ]
+    },
+    {
+      "id": "inbox-check",
+      "name": "收件箱状态机巡检",
+      "description": "按《状态机与淘汰规则》校验收件箱 54 目录的 manifest 与 5 态，出超期/大件 WARN 并写盘点/收件箱状态.json；不改目录内容。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "inbox.check"
+        }
+      ]
+    },
+    {
+      "id": "lab-v3",
+      "name": "实验室 V3 全链路",
+      "description": "覆盖审计 → 开源侦察报告 → 吸收与 Skill 绑定闸门 → 构建 → 源码回归 → dist 回归 → 静态契约与五项原则 → 证据汇总；每一步对应明确项目 Skill，失败按 lab-v3-stages.json 的 onFailure 改进。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "lab.v3.audit"
+        },
+        {
+          "skill": "lab.v3.scout"
+        },
+        {
+          "skill": "lab.v3.gate"
+        },
+        {
+          "skill": "lab.build"
+        },
+        {
+          "skill": "lab.regress.source"
+        },
+        {
+          "skill": "lab.regress.dist"
+        },
+        {
+          "skill": "lab.verify"
+        },
+        {
+          "skill": "lab.v3.evidence"
+        }
+      ]
+    },
+    {
+      "id": "ui-interaction-loop",
+      "name": "界面交互整改闭环",
+      "description": "界面合并、就地偏好、自动轮播与对比度适配等交互改造：可用性检查 → 视觉交互专项 → 全量闸门 → 自进化扫描。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "workbench.usability"
+        },
+        {
+          "skill": "workbench.fx"
+        },
+        {
+          "skill": "gate.all"
+        },
+        {
+          "skill": "workbench.evolve"
+        }
+      ]
+    }
+  ]
+}

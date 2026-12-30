@@ -1,0 +1,85 @@
+/* 总览 · 这一步做什么：与英雄区同一视觉语言的建议舞台（翻页轮播 + 细轨控制条） */
+.hero-carousel{position:relative;max-width:680px;margin:2px 0 0;min-width:0}
+.hero-stage{display:grid;align-items:start;overflow:hidden;perspective:1200px;transition:height .38s cubic-bezier(.22,.8,.24,1)}
+.hero-slide{grid-area:1/1;min-width:0;opacity:0;visibility:hidden;transform:translateX(30px) rotateY(-8deg);transform-origin:left center;transition:opacity .26s ease,transform .54s cubic-bezier(.22,.8,.24,1),visibility .54s;pointer-events:none;backface-visibility:hidden;will-change:opacity,transform}
+.hero-slide.is-active{opacity:1;visibility:visible;transform:none;pointer-events:auto;z-index:2}
+.hero-slide.is-leaving{opacity:0;visibility:visible;transform:translateX(-30px) rotateY(8deg);transform-origin:right center;pointer-events:none;z-index:1}
+.hero-slide.is-leaving-back{opacity:0;visibility:visible;transform:translateX(30px) rotateY(-8deg);transform-origin:left center;pointer-events:none;z-index:1}
+.hero-slide-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:1px 0 3px}
+.hero-slide-kicker{font-size:11px;letter-spacing:.06em;color:var(--tx2);font-weight:650}
+.hero-carousel .lp-hero-step{display:block;min-height:0;margin:0 0 3px}
+.hero-carousel .lp-hero-step b.hero-slide-title{display:block;font-family:var(--display);font-size:clamp(22px,2.1vw,30px);line-height:1.28;letter-spacing:.004em;font-weight:600;color:var(--tx);text-wrap:balance}
+.hero-carousel .lp-hero-reason{margin:0 0 7px;max-width:640px;font-size:13px;line-height:1.68;color:var(--tx2)}
+.hero-slide-method{margin:1px 0 6px}
+.hero-method{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:0;border:0;background:transparent;color:var(--acc);font:inherit;font-size:12px;cursor:pointer;text-align:left}
+.hero-method span{flex:none;padding:1px 7px;border:1px solid color-mix(in srgb,var(--acc) 38%,var(--line));border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.03em}
+.hero-method b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:750;text-decoration:underline;text-decoration-style:dashed;text-decoration-color:color-mix(in srgb,var(--acc) 45%,transparent);text-underline-offset:3px}
+.hero-method:hover b{text-decoration-style:solid}
+.hero-method:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.hero-carousel .overview-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:1px}
+/* 细轨控制条：像仪表刻度一样贴在英雄区底部，而不是堆一排圆点 */
+.hero-reel{display:grid;grid-template-columns:auto auto minmax(56px,1fr) auto;align-items:center;gap:10px;margin-top:11px;padding-top:8px;border-top:1px solid var(--line)}
+.hero-count{display:inline-flex;align-items:baseline;gap:4px;font-family:var(--mono,monospace);font-size:11px;color:var(--tx2);letter-spacing:.04em;white-space:nowrap}
+.hero-count b{font-size:16px;line-height:1;color:var(--acc);font-weight:750}
+.hero-count i{font-style:normal;color:var(--tx2);font-size:10px}
+.hero-reel-nav{display:flex;align-items:center;gap:6px;min-width:0}
+.hero-ctrl{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;padding:0;border:1px solid var(--line);border-radius:50%;background:color-mix(in srgb,var(--panel) 46%,transparent);color:var(--tx2);font:700 13px/1 var(--mono,monospace);cursor:pointer;transition:transform .18s ease,border-color .18s ease,color .18s ease}
+.hero-ctrl:hover{border-color:var(--acc);color:var(--tx);transform:translateY(-1px)}
+.hero-ctrl:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hero-ticks{display:flex;align-items:center;gap:4px;min-width:0;overflow:hidden}
+.hero-tick{flex:none;width:9px;height:3px;padding:0;border:0;border-radius:99px;background:color-mix(in srgb,var(--tx2) 26%,transparent);cursor:pointer;transition:width .24s ease,background .24s ease}
+.hero-tick:hover{background:color-mix(in srgb,var(--acc) 58%,transparent)}
+.hero-tick.on{width:20px;background:var(--acc)}
+.hero-tick:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.hero-progress{display:block;height:2px;min-width:38px;border-radius:99px;background:color-mix(in srgb,var(--tx2) 15%,transparent);overflow:hidden}
+.hero-progress i{display:block;width:0;height:100%;border-radius:99px;background:var(--acc)}
+.hero-carousel.is-playing .hero-progress i{animation:heroBar 20s linear forwards}
+.hero-carousel.is-paused .hero-progress i{width:0}
+.hero-pause{font-size:9px;letter-spacing:-1px}
+@keyframes heroBar{from{width:0}to{width:100%}}
+/* 今日页偏好：落在英雄区右上角的小齿轮，不占偏好行 */
+.overview-topline{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:relative;z-index:8}
+.overview-topline .kicker{flex:1 1 auto;min-width:0}
+.today-pref{position:relative;flex:none}
+.today-pref summary{list-style:none;display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line));border-radius:99px;background:color-mix(in srgb,var(--panel) 42%,transparent);color:var(--tx2);font-size:11px;font-weight:650;cursor:pointer;user-select:none;transition:color .18s ease,border-color .18s ease}
+.today-pref summary::-webkit-details-marker{display:none}
+.today-pref summary::before{content:"⚙";font-size:10px;color:var(--acc)}
+.today-pref summary:hover{color:var(--tx);border-color:var(--acc)}
+.today-pref[open] summary{color:var(--tx);border-color:var(--acc)}
+.today-pref-panel{position:absolute;z-index:20;top:calc(100% + 6px);right:0;left:auto;width:min(430px,86vw);padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 12px 30px rgba(0,0,0,.2);display:grid;gap:9px;text-align:left}
+.tp-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.tp-row>b{min-width:94px;font-size:12px;color:var(--tx)}
+.tp-chips{display:flex;gap:5px;flex-wrap:wrap}
+.tp-chip{padding:4px 9px;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--tx2);font-size:12px;font-weight:700;cursor:pointer}
+.tp-chip.on{border-color:var(--acc);background:var(--acc);color:var(--bg)}
+.tp-note{font-size:11px;line-height:1.55;color:var(--tx2)}
+@media (max-width:720px){
+  .hero-ticks{gap:3px}
+  .hero-tick{width:6px}
+  .hero-tick.on{width:14px}
+  .hero-reel{grid-template-columns:auto minmax(0,1fr) auto}
+  .hero-reel-nav{order:1}
+  .hero-progress{grid-column:1 / -1;order:3}
+  .hero-pause{grid-column:3;grid-row:1}
+}
+/* 苏维埃波：红底海报上的控制轨用奶油白 + 金，避免深墨字压在红底上看不清 */
+html[data-base="soviet"] .overview-hero .hero-slide-kicker{color:var(--sv-cream,var(--tx))}
+html[data-base="soviet"] .overview-hero .hero-reel{border-top-color:color-mix(in srgb,var(--sv-cream) 38%,transparent)}
+html[data-base="soviet"] .overview-hero .hero-count,
+html[data-base="soviet"] .overview-hero .hero-count i{color:var(--sv-cream,var(--tx))}
+html[data-base="soviet"] .overview-hero .hero-count b{color:var(--sv-gold,var(--acc))}
+html[data-base="soviet"] .overview-hero .hero-ctrl{border-color:color-mix(in srgb,var(--sv-cream) 58%,transparent);background:color-mix(in srgb,var(--sv-ink) 26%,transparent);color:var(--sv-cream,var(--tx))}
+html[data-base="soviet"] .overview-hero .hero-ctrl:hover{border-color:var(--sv-gold,var(--acc));color:var(--sv-gold,var(--acc))}
+html[data-base="soviet"] .overview-hero .hero-tick{background:color-mix(in srgb,var(--sv-cream) 46%,transparent)}
+html[data-base="soviet"] .overview-hero .hero-tick.on{background:var(--sv-gold,var(--acc))}
+html[data-base="soviet"] .overview-hero .hero-progress{background:color-mix(in srgb,var(--sv-cream) 30%,transparent)}
+html[data-base="soviet"] .overview-hero .hero-progress i{background:var(--sv-gold,var(--acc))}
+html[data-base="soviet"] .overview-hero .hero-method{color:var(--sv-gold,var(--acc))}
+html[data-base="soviet"] .overview-hero .hero-method span{border-color:color-mix(in srgb,var(--sv-gold,var(--acc)) 62%,transparent)}
+@media (prefers-reduced-motion:reduce){
+  .hero-slide{transition:none;transform:none}
+  .hero-slide.is-leaving,.hero-slide.is-leaving-back{transform:none}
+  .hero-stage{transition:none}
+  .hero-carousel.is-playing .hero-progress i{animation:none;width:100%}
+  .hero-ctrl,.hero-tick,.today-pref summary{transition:none}
+}

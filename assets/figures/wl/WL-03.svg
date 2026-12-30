@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<title>测自由落体加速度</title>
+<desc>相邻间距差近似相等</desc>
+<rect width="800" height="500" fill="#eef3f8"/>
+<text x="32" y="42" font-size="18" font-weight="600" fill="#14212b" font-family="-apple-system,'Microsoft YaHei',sans-serif">测自由落体加速度</text>
+<text x="32" y="66" font-size="12" fill="#5a6f7e" font-family="-apple-system,'Microsoft YaHei',sans-serif">物理 · 第二章 自由落体运动</text>
+<rect x="560" y="28" width="208" height="172" fill="#ffffff" stroke="#cfdbe6" rx="6"/>
+<text x="576" y="52" font-size="13" font-weight="600" fill="#0e7c9b" font-family="-apple-system,'Microsoft YaHei',sans-serif">现象</text>
+<text x="576" y="76" font-size="12" fill="#1f3b4d" font-family="-apple-system,'Microsoft YaHei',sans-serif">相邻间距差近似相等</text>
+<g class="apparatus-icon" transform="translate(158,118) scale(2.6666666666666665)">
+  <g stroke="#1f3b4d" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<line x1="10" x2="14" y1="2" y2="2" />
+  <line x1="12" x2="15" y1="14" y2="11" />
+  <circle cx="12" cy="14" r="8" />
+  </g>
+</g>
+<g stroke="#0e7c9b" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="230" y1="150" x2="258" y2="150"/>
+  <polyline points="252,146 258,150 252,154"/>
+</g>
+<g class="apparatus-icon" transform="translate(268,118) scale(2.6666666666666665)">
+  <g stroke="#1f3b4d" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" />
+  <path d="m14.5 12.5 2-2" />
+  <path d="m11.5 9.5 2-2" />
+  <path d="m8.5 6.5 2-2" />
+  <path d="m17.5 15.5 2-2" />
+  </g>
+</g>
+<g stroke="#0e7c9b" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="340" y1="150" x2="368" y2="150"/>
+  <polyline points="362,146 368,150 362,154"/>
+</g>
+<g class="apparatus-icon" transform="translate(378,118) scale(2.6666666666666665)">
+  <g stroke="#1f3b4d" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+    <line x1="3" y1="21" x2="21" y2="21"/>
+    <line x1="6" y1="4" x2="6" y2="21"/>
+    <line x1="6" y1="8" x2="13" y2="8"/>
+    <line x1="6" y1="14" x2="12" y2="14"/>
+    <circle cx="13" cy="8" r="1.2"/>
+  </g>
+</g>
+<text x="60" y="216" font-size="12" fill="#1f3b4d" font-family="-apple-system,'Microsoft YaHei',sans-serif">1. 重锤连纸带，竖直穿过计时器</text>
+<text x="60" y="233" font-size="12" fill="#1f3b4d" font-family="-apple-system,'Microsoft YaHei',sans-serif">2. 通电后释放重锤</text>
+<text x="60" y="250" font-size="12" fill="#1f3b4d" font-family="-apple-system,'Microsoft YaHei',sans-serif">3. 取前几个清晰点，量相邻间距</text>
+<g class="gear-icon" transform="translate(292,384) scale(2)">
+  <g stroke="#1f3b4d" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<line x1="10" x2="14" y1="2" y2="2" />
+  <line x1="12" x2="15" y1="14" y2="11" />
+  <circle cx="12" cy="14" r="8" />
+  </g>
+</g>
+<text x="316" y="452" font-size="12" fill="#1f3b4d" text-anchor="middle" font-family="-apple-system,'Microsoft YaHei',sans-serif">打点计时器</text>
+<g class="gear-icon" transform="translate(376,384) scale(2)">
+  <g stroke="#1f3b4d" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" />
+  <path d="m14.5 12.5 2-2" />
+  <path d="m11.5 9.5 2-2" />
+  <path d="m8.5 6.5 2-2" />
+  <path d="m17.5 15.5 2-2" />
+  </g>
+</g>
+<text x="400" y="452" font-size="12" fill="#1f3b4d" text-anchor="middle" font-family="-apple-system,'Microsoft YaHei',sans-serif">刻度尺</text>
+<g class="gear-icon" transform="translate(460,384) scale(2)">
+  <g stroke="#1f3b4d" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+    <line x1="3" y1="21" x2="21" y2="21"/>
+    <line x1="6" y1="4" x2="6" y2="21"/>
+    <line x1="6" y1="8" x2="13" y2="8"/>
+    <line x1="6" y1="14" x2="12" y2="14"/>
+    <circle cx="13" cy="8" r="1.2"/>
+  </g>
+</g>
+<text x="484" y="452" font-size="12" fill="#1f3b4d" text-anchor="middle" font-family="-apple-system,'Microsoft YaHei',sans-serif">铁架台</text>
+</svg>

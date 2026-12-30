@@ -1,0 +1,21 @@
+/* lab-kernel-panel.css — 通用闭环面板样式；全部类名以 lk- 前缀隔离，不触碰宿主页面既有样式 */
+.lk-panel{margin-top:14px;padding:12px 14px;border:1px solid rgba(127,154,190,.45);border-radius:10px;background:rgba(127,154,190,.08);font-size:13px;line-height:1.55}
+.lk-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.lk-badge{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,196,86,.18);border:1px solid rgba(255,196,86,.55)}
+.lk-count{margin-left:auto;opacity:.8}
+.lk-step{margin:0 0 8px}
+.lk-controls,.lk-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.lk-grow{flex:1 1 240px}
+.lk-panel button{font:inherit;padding:5px 10px;border-radius:6px;border:1px solid rgba(127,154,190,.6);background:rgba(255,255,255,.06);color:inherit;cursor:pointer}
+.lk-panel button:disabled{opacity:.45;cursor:not-allowed}
+.lk-panel .lk-primary{border-color:rgba(86,180,233,.8);background:rgba(86,180,233,.18)}
+.lk-panel input,.lk-panel select,.lk-panel textarea{font:inherit;padding:4px 6px;border-radius:6px;border:1px solid rgba(127,154,190,.6);background:rgba(255,255,255,.06);color:inherit;min-width:0}
+.lk-panel textarea{width:100%;box-sizing:border-box}
+.lk-feedback,.lk-status,.lk-closure,.lk-message{margin:4px 0}
+.lk-message[data-tone="bad"]{color:#ffb4b4}
+.lk-message[data-tone="ok"]:empty{display:none}
+.lk-table-wrap{overflow-x:auto;margin:6px 0}
+.lk-table{border-collapse:collapse;width:100%}
+.lk-table th,.lk-table td{border:1px solid rgba(127,154,190,.4);padding:3px 8px;text-align:left;white-space:nowrap}
+.lk-empty{opacity:.7;white-space:normal}
+.lk-evidence{opacity:.85;margin-bottom:0}

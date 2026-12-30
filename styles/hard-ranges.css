@@ -1,0 +1,81 @@
+/* ============================================================
+   守中致通 · 界面硬性范围（v1）
+   只做“看得见、读得清、不被截断”的底线约束，不覆盖双基底配色与配乐。
+   硬性范围见：项目空间/00-总装/守中致通-界面硬性范围-v1.md
+   ============================================================ */
+:root{
+  --szt-body-min:14px; --szt-body-max:16px;
+  --szt-meta-min:11px; --szt-h1-min:26px; --szt-h1-max:34px;
+  --szt-line-min:1.45; --szt-line-max:1.8;
+  --szt-contrast-body:4.5; --szt-contrast-large:3.0;
+  --szt-lum-delta-body:0.45; --szt-lum-delta-large:0.30;
+  --szt-control-min:32px; --szt-tap-min:44px; --szt-gap-min:6px; --szt-gap-max:16px;
+}
+
+/* 1) 所有可点区域、筛选项、页签必须自动换行，不允许把按钮挤出/截断 */
+.subject-page .subject-tabs,
+.subject-page .secbar,
+.subject-head-acts,
+.labkit-quick-row,
+.tb-chips,
+.tool-embed-head .actions,
+.sh-actions{ flex-wrap:wrap !important; overflow:visible !important; }
+.subject-page .subject-tabs button,
+.subject-tab-new,
+.labkit-quick-row .lab-quick,
+.lab-quick-new,
+.sh-actions .btn{ min-height:var(--szt-control-min); }
+
+/* 2) 学科页签：主按钮「本页打开」+ 独立 ↗「新窗口打开」，两种选择同时可见 */
+.subject-tab-pair{ display:inline-flex; align-items:stretch; gap:0; }
+.subject-tab-pair > button{ border-top-right-radius:0 !important; border-bottom-right-radius:0 !important; }
+.subject-tab-pair > .subject-tab-new{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:30px; padding:0 7px; margin-left:-1px;
+  border:1px solid var(--line); border-top-left-radius:0; border-bottom-left-radius:0;
+  border-top-right-radius:999px; border-bottom-right-radius:999px;
+  background:var(--panel); color:var(--tx2); text-decoration:none;
+  font-size:12px; line-height:1; font-family:var(--mono);
+}
+.subject-tab-pair > .subject-tab-new:hover{ color:var(--tx); border-color:var(--blue-line); background:var(--blue-weak); }
+
+/* 3) 学科目录首页：目录在学科之下，必背/作文/阅读/专题/板块/模型各有卡 */
+.subject-home{ display:grid; gap:12px; }
+.sh-lead{ padding:16px 18px; background:var(--panel); color:var(--tx); border:1px solid var(--line); }
+.sh-lead h2{ margin:4px 0 6px; font-size:clamp(20px,1.5vw,26px); line-height:1.3; color:var(--tx); }
+.sh-lead-p{ margin:0; max-width:72ch; color:var(--tx2); font-size:14px; line-height:1.7; }
+.subject-home-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; }
+.sh-card{ display:flex; flex-direction:column; gap:8px; min-height:168px; padding:15px 16px; background:var(--panel); color:var(--tx); border:1px solid var(--line); }
+.sh-card-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.sh-card-head .pill{ font-size:11.5px; }
+.sh-card h2{ margin:0; font-size:18px; line-height:1.35; color:var(--tx); }
+.sh-desc{ flex:1; margin:0; color:var(--tx2); font-size:13.5px; line-height:1.7; }
+.sh-actions{ display:flex; gap:6px; margin-top:4px; }
+.sh-card-model{ border-color:var(--teal-line); }
+[data-theme="dark"] .sh-card,
+[data-theme="dark"] .sh-lead{ background:var(--panel); color:var(--tx); }
+
+/* 4) 巧传成范：默认先看常用，不一次摊开全部工具卡 */
+.tool-grid.is-preview .tool-card[data-common="0"]{ display:none !important; }
+.tool-grid .tool-card.is-filtered{ display:none !important; }
+.tool-list-hint{ margin:0 0 10px; color:var(--tx2); font-size:12.5px; line-height:1.65; }
+.tool-list-card .section-title{ flex-wrap:wrap; gap:8px; }
+.tool-list-card .section-title #toolShowAll{ margin-left:auto; }
+
+/* 5) 实验室：工作台入口每个带 ↗，独立新窗口；内嵌总台顶栏在 lab-shell.css 已改为换行 */
+.labkit-quick-row{ align-items:center; }
+.lab-quick-new{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:30px; padding:0 7px; margin-left:-3px;
+  border:1px solid var(--line); border-radius:999px;
+  background:var(--panel); color:var(--tx2); text-decoration:none; font-size:12px; line-height:1;
+}
+.lab-quick-new:hover{ color:var(--tx); border-color:var(--teal-line); background:var(--teal-weak); }
+
+/* 6) 外框输入控件底线：任何主题下字与底不得同色 */
+.page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea){
+  background:var(--panel) !important;
+  color:var(--tx) !important;
+  border-color:var(--line) !important;
+}
+.page :is(input, textarea)::placeholder{ color:var(--tx2) !important; opacity:1 !important; }

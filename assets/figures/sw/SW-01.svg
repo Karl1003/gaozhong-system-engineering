@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="-apple-system,'Microsoft YaHei',sans-serif">
+<title>用高倍显微镜观察多种细胞</title>
+<desc>细胞形态多样，但都有细胞膜与细胞质</desc>
+<rect width="800" height="500" fill="#eef3f8"/>
+<text x="28" y="38" font-size="18" font-weight="700" fill="#14212b">用高倍显微镜观察多种细胞</text>
+<text x="28" y="60" font-size="12" fill="#5a6f7e">生物 · 第1章 走近细胞</text>
+<rect x="500" y="96" width="272" height="196" rx="10" fill="#ffffff" stroke="#cfdbe6"/>
+<text x="516" y="122" font-size="14" font-weight="700" fill="#0e7c9b">现象</text>
+<text x="516" y="148" font-size="12" fill="#1f3b4d">细胞形态多样，但都有细胞膜与</text>
+<text x="516" y="168" font-size="12" fill="#1f3b4d">细胞质</text>
+<circle cx="270" cy="250" r="132" fill="#f7fafc" stroke="#cfdbe6" stroke-width="2"/>
+<ellipse cx="215" cy="220" rx="40" ry="32" fill="#dceaf0" stroke="#1f3b4d" stroke-width="1.5"/>
+<circle cx="215" cy="220" r="9" fill="#0e7c9b"/>
+<path d="M300 190 q28 -10 40 12 q10 26 -14 38 q-26 12 -42 -8 q-12 -24 16 -42 z" fill="#dceaf0" stroke="#1f3b4d" stroke-width="1.5"/>
+<circle cx="318" cy="212" r="8" fill="#0e7c9b"/>
+<ellipse cx="270" cy="300" rx="46" ry="19" fill="#dceaf0" stroke="#1f3b4d" stroke-width="1.5"/>
+<circle cx="270" cy="300" r="8" fill="#0e7c9b"/>
+<line x1="150" y1="180" x2="195" y2="205" stroke="#5a6f7e" stroke-width="1"/>
+<text x="92" y="178" font-size="12" fill="#1f3b4d">细胞膜</text>
+<line x1="150" y1="252" x2="190" y2="232" stroke="#5a6f7e" stroke-width="1"/>
+<text x="92" y="256" font-size="12" fill="#1f3b4d">细胞质</text>
+<line x1="378" y1="170" x2="326" y2="206" stroke="#5a6f7e" stroke-width="1"/>
+<text x="382" y="168" font-size="12" fill="#1f3b4d">细胞核</text>
+<rect x="28" y="408" width="744" height="64" rx="10" fill="#ffffff" stroke="#cfdbe6"/>
+<text x="28" y="400" font-size="12" fill="#5a6f7e">本实验器材</text>
+<g transform="translate(62,420) scale(1.4166666666666667)" fill="none" stroke="#1f3b4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+  <path d="M6 18h8" />
+  <path d="M3 22h18" />
+  <path d="M14 22a7 7 0 1 0 0-14h-1" />
+  <path d="M9 14h2" />
+  <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" />
+  <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" />
+
+</g><text x="79" y="470" font-size="12" fill="#1f3b4d">显微镜</text>
+<g transform="translate(232,420) scale(1.4166666666666667)" fill="none" stroke="#1f3b4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+
+</g><text x="249" y="470" font-size="12" fill="#1f3b4d">载玻片</text>
+<g transform="translate(402,420) scale(1.4166666666666667)" fill="none" stroke="#1f3b4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+  <path d="m12 9-8.414 8.414A2 2 0 0 0 3 18.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 3.828 21h1.344a2 2 0 0 0 1.414-.586L15 12" />
+  <path d="m18 9 .4.4a1 1 0 1 1-3 3l-3.8-3.8a1 1 0 1 1 3-3l.4.4 3.4-3.4a1 1 0 1 1 3 3z" />
+  <path d="m2 22 .414-.414" />
+
+</g><text x="419" y="470" font-size="12" fill="#1f3b4d">滴管</text>
+</svg>

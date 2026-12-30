@@ -1,0 +1,229 @@
+/* contrast.css — 双基底高对比收口
+   只修正实际界面里被透明度、叠加色、红底/深底吞掉的文字与控件；
+   不改变冷光 / 苏维埃的版式、几何与主色相，也不改 theme.css / bases.css 的令牌源头。 */
+
+/* 1. 已完成任务与已结束课表行：不再整卡降透明度，保留删除线/时间顺序，用次级文字色表达状态 */
+.task.done,
+[data-wb-module="today"] .task.done,
+.plan-row.is-past,
+[data-wb-module="today"] .plan-row.is-past {
+  opacity: 1 !important;
+}
+html body .task.done :is(.task-main, .task-main b, small, .plan-time, .pill, .btn.ghost.small, button.check, button.del),
+html body .plan-row.is-past :is(.plan-main, .plan-main b, .plan-time, small, .pill, .btn.ghost.small, button.check, button.del) {
+  opacity: 1 !important;
+}
+html body .task.done :is(.task-main, .task-main b, small, .plan-time, button.check, button.del),
+html body .plan-row.is-past :is(.plan-main, .plan-main b, .plan-time, small, button.check, button.del) {
+  color: var(--tx2) !important;
+}
+html[data-base="coldlight"] body .task.done :is(.task-main, .task-main b, small, .plan-time, button.check, button.del),
+html[data-base="coldlight"] body .plan-row.is-past :is(.plan-main, .plan-main b, .plan-time, small, button.check, button.del) {
+  color: #254750 !important;
+}
+html[data-base="coldlight"][data-theme="night"] body .task.done :is(.task-main, .task-main b, small, .plan-time, button.check, button.del),
+html[data-base="coldlight"][data-theme="night"] body .plan-row.is-past :is(.plan-main, .plan-main b, .plan-time, small, button.check, button.del) {
+  color: #b9d0d2 !important;
+}
+html[data-base="soviet"] body .task.done :is(.task-main, .task-main b, small, .plan-time, button.check, button.del),
+html[data-base="soviet"] body .plan-row.is-past :is(.plan-main, .plan-main b, .plan-time, small, button.check, button.del) {
+  color: #4d4336 !important;
+}
+html[data-base="soviet"][data-theme="night"] body .task.done :is(.task-main, .task-main b, small, .plan-time, button.check, button.del),
+html[data-base="soviet"][data-theme="night"] body .plan-row.is-past :is(.plan-main, .plan-main b, .plan-time, small, button.check, button.del) {
+  color: #d3c5ae !important;
+}
+
+/* 2. 冷光：深色轨道上的非激活图标、折叠箭头与系统按钮图标 */
+html[data-base="coldlight"] .rail .nav button:not(.active) .ico,
+html[data-base="coldlight"] .rail .rail-caret,
+html[data-base="coldlight"] .rail .rail-sys button .ico {
+  color: var(--cl-bright-soft, #62e0d0) !important;
+}
+html[data-base="coldlight"] .rail .rail-main.active .ico {
+  background: #031417 !important;
+  color: #e6fffa !important;
+  text-shadow: none !important;
+}
+
+/* 3. 冷光昼间：主操作键改为深青实底白字，避免渐变底部吞字；选中时长改为深青底白字 */
+html[data-base="coldlight"][data-theme="day"] .overview-actions .btn:first-child,
+html[data-base="coldlight"][data-theme="day"] body .btn.primary:not(.ghost),
+html[data-base="coldlight"][data-theme="day"] .lp-go {
+  background: linear-gradient(180deg, #0c6b64 0%, #07534e 58%, #053e3a 100%) !important;
+  border-color: #053e3a !important;
+  color: #f7fffd !important;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .45) !important;
+}
+html[data-base="coldlight"][data-theme="day"] .overview-actions .btn:first-child:hover,
+html[data-base="coldlight"][data-theme="day"] body .btn.primary:not(.ghost):hover,
+html[data-base="coldlight"][data-theme="day"] .lp-go:hover {
+  background: linear-gradient(180deg, #0e766e 0%, #08605a 60%, #064843 100%) !important;
+  color: #ffffff !important;
+}
+html[data-base="coldlight"][data-theme="day"] .lp-mini.on {
+  background: #07544f !important;
+  border-color: #07544f !important;
+  color: #f7fffd !important;
+  font-weight: 700 !important;
+}
+html[data-base="coldlight"][data-theme="day"] #wbAssistBtn,
+html[data-base="coldlight"][data-theme="day"] #wbDock .wb-dock-btn.wb-dock-ask {
+  background: #07544f !important;
+  border-color: #8ef2e4 !important;
+  color: #f7fffd !important;
+}
+html[data-base="coldlight"][data-theme="day"] #wbDock .wb-dock-btn.wb-dock-ask .dock-ico {
+  color: #f7fffd !important;
+}
+
+/* 4. 英雄区偏好标签：次级文字抬一档 */
+.overview-copy .lp-hero-prefs > span {
+  color: var(--tx2);
+  font-weight: 700;
+}
+
+/* 5. 苏维埃昼间：收紧用作文字/边框的红墨；--sv-red 一并收深，避免 --sv-red 文案停在浅底 4.2:1 */
+html[data-base="soviet"][data-theme="day"] body,
+html[data-base="soviet"][data-theme="day"] .app {
+  --acc: #7e1f16 !important;
+  --sv-red: #7e1f16 !important;
+}
+
+/* 6. 苏维埃英雄区：红底仍用红旗、金穗、放射光，只把字与时长按钮抬成可读的米白/金 */
+html[data-base="soviet"] body .overview-hero .lp-hero-step b {
+  color: #fff4dd !important;
+  text-shadow: 0 1px 0 rgba(36, 31, 26, .55) !important;
+}
+html[data-base="soviet"] body .overview-hero .lp-hero-reason {
+  color: #fff1d6 !important;
+}
+html[data-base="soviet"] body .overview-hero .lp-hero-prefs {
+  border-top-color: rgba(255, 244, 221, .48) !important;
+}
+html[data-base="soviet"] body .overview-hero .lp-hero-prefs > span {
+  color: #ffe7a3 !important;
+}
+html[data-base="soviet"] body .overview-hero .lp-mini {
+  background: #f7f0dd !important;
+  border: 1px solid #241f1a !important;
+  color: #241f1a !important;
+  font-weight: 700 !important;
+}
+html[data-base="soviet"] body .overview-hero .lp-mini:hover {
+  background: #fff8e6 !important;
+  border-color: #17130f !important;
+  color: #17130f !important;
+}
+html[data-base="soviet"] body .overview-hero .lp-mini.on {
+  background: #f4c84a !important;
+  border: 1px solid #17130f !important;
+  color: #17130f !important;
+  box-shadow: 2px 2px 0 #17130f !important;
+}
+
+/* 7. 苏维埃夜间：深底上的红字读数与眉题改用亮珊瑚红；激活导航金底再提亮一档 */
+html[data-base="soviet"][data-theme="night"] body .overview-stat > b {
+  color: #ff8f79 !important;
+}
+html[data-base="soviet"][data-theme="night"] body :is(.crumbKicker, #crumbKicker, .page-head .kicker) {
+  color: #ff9a86 !important;
+}
+html[data-base="soviet"][data-theme="night"] .rail .rail-main.active {
+  background: #d9b15e !important;
+  color: #120d08 !important;
+}
+html[data-base="soviet"][data-theme="night"] .rail .rail-main.active .ico,
+html[data-base="soviet"][data-theme="night"] .rail .rail-main.active .count {
+  color: #120d08 !important;
+}
+
+/* 8. 冷光昼间：外壳底色原为中间调青灰 #698690，深墨字与浅字都达不到 4.5:1；
+   把昼间工作区底色提亮为冷钢 #a8c0c7，同时把文字用深青收深，轨道/顶栏仍保持深色冷光外壳 */
+html[data-base="coldlight"][data-theme="day"] body,
+html[data-base="coldlight"][data-theme="day"] .app {
+  --bg: #a8c0c7 !important;
+  --acc: #06443f !important;
+  --tx2: #223a41 !important;
+}
+html[data-base="coldlight"][data-theme="day"] body {
+  background-color: #a8c0c7 !important;
+}
+/* 冷光昼间的非总览页同样铺在浅冷钢底上，保留细网格但不再用中间调青灰底 */
+html[data-base="coldlight"][data-theme="day"] #view .page:not(.overview-page) {
+  background:
+    linear-gradient(90deg, rgba(15, 43, 50, .16) 0 2px, transparent 2px),
+    repeating-linear-gradient(transparent 0 10px, rgba(16, 44, 51, .045) 10px 11px),
+    linear-gradient(180deg, #b6ccd2 0%, #a8c0c7 100%) !important;
+}
+html[data-base="coldlight"][data-theme="day"] #view :is(em.pg-badge.warn) {
+  color: #5c3500 !important;
+}
+html[data-base="coldlight"][data-theme="day"] .knowledge-page .tri-fold-ico {
+  color: #06443f !important;
+}
+html[data-base="coldlight"][data-theme="day"] .topic-page :is(.tp-subject-foot, .tp-subject-foot span, .tp-mini-more, em) {
+  color: #1a3138 !important;
+}
+html[data-base="coldlight"][data-theme="day"] .toolbox-page i {
+  color: #223a41 !important;
+}
+html[data-base="coldlight"][data-theme="day"] .status-page b[style] {
+  color: #122f36 !important;
+}
+html[data-base="coldlight"][data-theme="day"] .status-page .status-ledger-row b {
+  color: #083a63 !important;
+}
+
+/* 9. 冷光夜间小控件：页签选中态与知识页卡头再提亮一档 */
+html[data-base="coldlight"][data-theme="night"] #view button.pg-tab.on {
+  color: #8ef2e4 !important;
+}
+html[data-base="coldlight"][data-theme="night"] .knowledge-page .kicker,
+html[data-base="coldlight"][data-theme="night"] .knx-card .kicker {
+  color: #c8ece8 !important;
+}
+
+/* 10. 苏维埃昼间小标签：深红底上的红字再收深半档 */
+html[data-base="soviet"][data-theme="day"] #view :is(button.pg-tab.on, em.pg-badge.warn) {
+  color: #5c130d !important;
+}
+
+/* 11. 苏维埃夜间：深底上的红字操作与读数统一换成亮珊瑚色 */
+html[data-base="soviet"][data-theme="night"] #view :is(button.pg-tab.on, em.pg-badge.warn) {
+  color: #ffb4a2 !important;
+}
+html[data-base="soviet"][data-theme="night"] #view .page > .kicker,
+html[data-base="soviet"][data-theme="night"] #view .build-page .build-bar-lead .kicker {
+  color: #ff9a86 !important;
+}
+html[data-base="soviet"][data-theme="night"] .knowledge-page :is(em, i),
+html[data-base="soviet"][data-theme="night"] .knx-card :is(em, i),
+html[data-base="soviet"][data-theme="night"] .knx-side-card :is(em, i) {
+  color: #ffb4a2 !important;
+}
+html[data-base="soviet"][data-theme="night"] .status-page b,
+html[data-base="soviet"][data-theme="night"] [data-wb-module="status"] b {
+  color: #ffb4a2 !important;
+}
+
+/* 12. 基底专属字形微调：冷光小标签偏高对比紧凑等宽感，苏维埃小标签偏厚实铅印感 */
+html[data-base="coldlight"] #view :is(.page-head .kicker, .pg-tab-note, .pr-source-summary-item, .knx-morelink) {
+  letter-spacing: .02em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+html[data-base="soviet"] #view :is(.page-head .kicker, .pg-tab-note, .pr-source-summary-item, .knx-morelink) {
+  letter-spacing: .01em;
+  font-weight: 700;
+}
+
+/* 13. 连接按钮只留图标：去掉“连接”两字后保持方形点击区与清晰图标 */
+#connectBtn {
+  min-width: 34px;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  justify-content: center;
+  font-size: 15px;
+  line-height: 1;
+}

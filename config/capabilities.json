@@ -1,0 +1,1128 @@
+{
+  "schema": "workbench/capability-registry/v1",
+  "generated": "2026-12-30",
+  "version": "6.2.1-M5D181",
+  "counts": {
+    "modules": 20,
+    "zones": 3,
+    "tools": 21,
+    "toolButtons": 799,
+    "toolTables": 4,
+    "styles": 32,
+    "skins": 0,
+    "sharedApis": 8,
+    "skills": 41,
+    "projectSkills": 40,
+    "workflows": 18
+  },
+  "content": {
+    "boards": 43,
+    "sections": 52,
+    "cards": 1670,
+    "quiz": 2072,
+    "quizQuarantined": 1123,
+    "tables": 64,
+    "elements": 118,
+    "methods": 18,
+    "logicPanels": 7
+  },
+  "modules": [
+    {
+      "id": "board",
+      "title": "板块",
+      "route": "#board",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "0.1.0"
+    },
+    {
+      "id": "knowledge",
+      "title": "解行相应",
+      "route": "#knowledge",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
+    },
+    {
+      "id": "figures",
+      "title": "配图库",
+      "route": "#figures",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
+    },
+    {
+      "id": "topic",
+      "title": "专题",
+      "route": "#topic",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "0.1.0"
+    },
+    {
+      "id": "card",
+      "title": "知识卡",
+      "route": "#card/<id>",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.1.0"
+    },
+    {
+      "id": "periodic",
+      "title": "元素周期表",
+      "route": "#periodic",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
+    },
+    {
+      "id": "toolbox",
+      "title": "巧传成范",
+      "route": "#toolbox",
+      "kind": "view",
+      "styleSlot": "K2",
+      "version": "0.2.0"
+    },
+    {
+      "id": "labkit",
+      "title": "实验目录与交互台",
+      "route": "#labkit",
+      "kind": "view",
+      "styleSlot": "K2",
+      "version": "1.0.0"
+    },
+    {
+      "id": "build",
+      "title": "法依程式",
+      "route": "#build",
+      "kind": "view",
+      "styleSlot": "K2",
+      "version": "1.1.0"
+    },
+    {
+      "id": "practice",
+      "title": "真实题库",
+      "route": "#practice",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "0.1.0"
+    },
+    {
+      "id": "methods",
+      "title": "方法",
+      "route": "#methods",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
+    },
+    {
+      "id": "status",
+      "title": "状态",
+      "route": "#status",
+      "kind": "view",
+      "styleSlot": "K2",
+      "version": "1.0.0"
+    },
+    {
+      "id": "today",
+      "title": "今天",
+      "route": "#today",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.2.0"
+    },
+    {
+      "id": "lesson",
+      "title": "学习会话",
+      "route": "#lesson/<sec>",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
+    },
+    {
+      "id": "progress",
+      "title": "学情",
+      "route": "#progress",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "4.13.0"
+    },
+    {
+      "id": "subject",
+      "title": "学科",
+      "route": "#subject/<code>",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
+    },
+    {
+      "id": "subview",
+      "title": "学科视图",
+      "route": "#subject/<code>/<view>",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
+    },
+    {
+      "id": "lab",
+      "title": "实验与背诵",
+      "route": "#lab/<id>",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
+    },
+    {
+      "id": "map",
+      "title": "图",
+      "route": "#map",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
+    },
+    {
+      "id": "missing",
+      "title": "找不到",
+      "route": "#missing",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
+    }
+  ],
+  "zones": [
+    {
+      "id": "zone.knowledge",
+      "name": "解行相应",
+      "role": "学什么",
+      "entry": "源/知识库/index.html",
+      "acceptance": [
+        "43 板块、1,901 卡、616 术语可检索",
+        "八台入口可打开，无旧档案路径",
+        "不复制工具箱或建设区业务"
+      ]
+    },
+    {
+      "id": "zone.toolbox",
+      "name": "巧传成范",
+      "role": "怎么做",
+      "entry": "工具链/巧传成范/site/index.html",
+      "acceptance": [
+        "?embed=1 隐藏工具箱顶栏/标签栏/页脚",
+        "选工具后只显示当前面板",
+        "格式转换 HTTP 8090 API 可用"
+      ]
+    },
+    {
+      "id": "zone.build",
+      "name": "法依程式",
+      "role": "怎么建",
+      "entry": "源/建设区/建设区.html",
+      "acceptance": [
+        "3 tab × 3 面板可达",
+        "64 表与正文可读",
+        "不复制知识库正文或工具运行"
+      ]
+    }
+  ],
+  "frame": [
+    {
+      "id": "workbench.shell",
+      "name": "守中致通总装面",
+      "entry": "应用/index.html"
+    }
+  ],
+  "tools": [
+    {
+      "id": "lab-catalog",
+      "title": "实验目录",
+      "group": "lab",
+      "route": "toolbox://tool/lab-catalog",
+      "buttons": 0,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "lab-phy",
+      "title": "物理演示",
+      "group": "lab",
+      "route": "toolbox://tool/lab-phy",
+      "buttons": 0,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "lab-chem",
+      "title": "化学演示",
+      "group": "lab",
+      "route": "toolbox://tool/lab-chem",
+      "buttons": 0,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "lab-bio",
+      "title": "生物演示",
+      "group": "lab",
+      "route": "toolbox://tool/lab-bio",
+      "buttons": 0,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "lab-model",
+      "title": "模型演示",
+      "group": "lab",
+      "route": "toolbox://tool/lab-model",
+      "buttons": 0,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "todo",
+      "title": "待办清单",
+      "group": "efficiency",
+      "route": "toolbox://tool/todo",
+      "buttons": 29,
+      "tables": 1,
+      "folds": 4
+    },
+    {
+      "id": "pomodoro",
+      "title": "番茄钟",
+      "group": "efficiency",
+      "route": "toolbox://tool/pomodoro",
+      "buttons": 17,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "calc",
+      "title": "计算器",
+      "group": "calculation",
+      "route": "toolbox://tool/calc",
+      "buttons": 68,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "unit",
+      "title": "单位换算",
+      "group": "calculation",
+      "route": "toolbox://tool/unit",
+      "buttons": 2,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "formula",
+      "title": "公式库",
+      "group": "calculation",
+      "route": "toolbox://tool/formula",
+      "buttons": 404,
+      "tables": 0,
+      "folds": 2
+    },
+    {
+      "id": "graph",
+      "title": "图像模型",
+      "group": "calculation",
+      "route": "toolbox://tool/graph",
+      "buttons": 107,
+      "tables": 2,
+      "folds": 0
+    },
+    {
+      "id": "solve",
+      "title": "解题台",
+      "group": "learning",
+      "route": "toolbox://tool/solve",
+      "buttons": 7,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "words",
+      "title": "词句镜",
+      "group": "learning",
+      "route": "toolbox://tool/words",
+      "buttons": 81,
+      "tables": 0,
+      "folds": 4
+    },
+    {
+      "id": "chem",
+      "title": "反应类型",
+      "group": "learning",
+      "route": "toolbox://tool/chem",
+      "buttons": 30,
+      "tables": 0,
+      "folds": 4
+    },
+    {
+      "id": "password",
+      "title": "密码生成",
+      "group": "efficiency",
+      "route": "toolbox://tool/password",
+      "buttons": 3,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "text",
+      "title": "文本处理",
+      "group": "text",
+      "route": "toolbox://tool/text",
+      "buttons": 9,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "ledger",
+      "title": "记账本",
+      "group": "efficiency",
+      "route": "toolbox://tool/ledger",
+      "buttons": 5,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "convert",
+      "title": "格式处理",
+      "group": "text",
+      "route": "toolbox://tool/convert",
+      "buttons": 12,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "matrix",
+      "title": "权衡矩阵",
+      "group": "calculation",
+      "route": "toolbox://tool/matrix",
+      "buttons": 10,
+      "tables": 1,
+      "folds": 0
+    },
+    {
+      "id": "ai",
+      "title": "AI 工坊",
+      "group": "ai",
+      "route": "toolbox://tool/ai",
+      "buttons": 14,
+      "tables": 0,
+      "folds": 0
+    },
+    {
+      "id": "guide",
+      "title": "使用说明",
+      "group": "entry",
+      "route": "toolbox://tool/guide",
+      "buttons": 1,
+      "tables": 0,
+      "folds": 13
+    }
+  ],
+  "skins": [],
+  "styles": [
+    "app-inline.css",
+    "archive.css",
+    "bases.css",
+    "contrast.css",
+    "depth.css",
+    "golden-layout.css",
+    "hard-ranges.css",
+    "increments.css",
+    "learning.css",
+    "m5d114.css",
+    "mobile-app.css",
+    "module-board.css",
+    "module-build.css",
+    "module-knowledge.css",
+    "module-labkit.css",
+    "module-methods.css",
+    "module-practice.css",
+    "module-progress.css",
+    "module-status.css",
+    "module-today.css",
+    "module-toolbox.css",
+    "module-topic.css",
+    "onboarding.css",
+    "panel-layout.css",
+    "read.css",
+    "readability.css",
+    "settings.css",
+    "soviet.css",
+    "text-clarity.css",
+    "today-cycle.css",
+    "type-fit.css",
+    "typography-pass.css"
+  ],
+  "shared": [
+    {
+      "id": "settings",
+      "call": "window.WBSettings.set({ railIcon, rightRail, theme, ... })",
+      "use": "侧栏密度、右栏、主题；任何视图都可调用，自动写 localStorage 并广播"
+    },
+    {
+      "id": "route",
+      "call": "location.hash = \"#board\" / \"#knowledge\" / \"#toolbox\"",
+      "use": "模块间跳转只走路由，不互相 import"
+    },
+    {
+      "id": "mount",
+      "call": "模块 manifest 声明 { id, route, kind, styleSlot }，由 router 挂载 mount(host, ctx)",
+      "use": "新模块只需注册清单并实现 mount/unmount，即可被任意入口复用"
+    },
+    {
+      "id": "fold",
+      "call": "标题点击 → .is-folded + localStorage[\"wb-fold-titles\"]",
+      "use": "所有卡片通用折叠，无需各自实现"
+    },
+    {
+      "id": "skin",
+      "call": "块级 data-skin + localStorage[\"wb-dash-skin\"]",
+      "use": "每块面板自选皮肤，新增皮肤只改 SKINS 与 increments.css"
+    },
+    {
+      "id": "tool",
+      "call": "toolbox://tool/<id> → #toolbox 内嵌 iframe",
+      "use": "21 个工具统一入口，不在各页复制实现"
+    },
+    {
+      "id": "cursor",
+      "call": "#cursorFx 画布，localStorage[\"wb-cursor-fx\"]=\"0\" 关闭",
+      "use": "全局光标特效，视图无需关心"
+    },
+    {
+      "id": "esc",
+      "call": "ctx.helpers.esc(text)",
+      "use": "所有模块统一转义，禁止手拼 innerHTML 未转义"
+    }
+  ],
+  "skills": [
+    {
+      "id": "gate.contract",
+      "name": "模块契约闸门",
+      "kind": "gate",
+      "accept": "输出「结果：PASS … / FAIL 0」"
+    },
+    {
+      "id": "gate.paths",
+      "name": "盘符与退场路径闸门",
+      "kind": "gate",
+      "accept": "FAIL 0（WARN 允许）"
+    },
+    {
+      "id": "gate.actions",
+      "name": "动作与计数闸门",
+      "kind": "gate",
+      "accept": "FAIL 0（页面发出的每个 data-action 都有处理；未接动作不得静默）"
+    },
+    {
+      "id": "gate.data",
+      "name": "数据计数闸门",
+      "kind": "gate",
+      "accept": "输出「检查通过」，五项计数与台账一致"
+    },
+    {
+      "id": "gate.library",
+      "name": "库同步闸门",
+      "kind": "gate",
+      "accept": "PASS 且 FAIL 0"
+    },
+    {
+      "id": "gate.export",
+      "name": "导出 UI 闸门",
+      "kind": "gate",
+      "accept": "导出 UI 检查 PASS；导出模型无 quiz 字段，真实题库只练不导出，自产题隔离"
+    },
+    {
+      "id": "gate.schedule",
+      "name": "课程表时间解析闸门",
+      "kind": "gate",
+      "accept": "全部 PASS"
+    },
+    {
+      "id": "registry.capabilities",
+      "name": "生成能力注册表",
+      "kind": "generate",
+      "accept": "config/capabilities.json 与 docs/能力清单.md 更新"
+    },
+    {
+      "id": "build.config",
+      "name": "生成配置产物",
+      "kind": "build",
+      "accept": "workbench.js 与入口版本同步"
+    },
+    {
+      "id": "build.web",
+      "name": "生成网页版",
+      "kind": "build",
+      "accept": "网页版生成且隐私门禁通过"
+    },
+    {
+      "id": "build.data",
+      "name": "构建数据核心",
+      "kind": "build",
+      "accept": "src/data.js 重生成且无报错"
+    },
+    {
+      "id": "build.subview",
+      "name": "构建学科视图",
+      "kind": "build",
+      "accept": "data/subview 全部重生成"
+    },
+    {
+      "id": "check.modules",
+      "name": "模块清单闸门",
+      "kind": "gate",
+      "accept": "模块注册与文件一致"
+    },
+    {
+      "id": "gate.all",
+      "name": "全量闸门",
+      "kind": "gate",
+      "accept": "全量闸门顺序执行，末行 FAIL 0"
+    },
+    {
+      "id": "workbench.fx",
+      "name": "视觉与交互专项",
+      "kind": "gate",
+      "accept": "视觉与交互专项 FAIL 0"
+    },
+    {
+      "id": "workbench.bridge",
+      "name": "内容互连专项",
+      "kind": "gate",
+      "accept": "内容互连专项 FAIL 0"
+    },
+    {
+      "id": "workbench.usability",
+      "name": "界面实用性与人性化专项",
+      "kind": "gate",
+      "accept": "输出「check-usability：FAIL 0」"
+    },
+    {
+      "id": "workbench.evolve",
+      "name": "自进化扫描",
+      "kind": "generate",
+      "accept": "写入 工作台账/进化扫描.json 与待审提案；五项原则 Skill 齐全"
+    },
+    {
+      "id": "workbench.evolve.apply",
+      "name": "受控应用 Skill 变更",
+      "kind": "method",
+      "accept": "列出待审提案；应用/回滚必须带 --id 且留备份与变更记录"
+    },
+    {
+      "id": "check.skills",
+      "name": "项目技能校验",
+      "kind": "gate",
+      "accept": "技能校验与分包定义均 PASS / FAIL 0"
+    },
+    {
+      "id": "skills.pack",
+      "name": "技能打包",
+      "kind": "generate",
+      "accept": "打包完成 PASS / FAIL 0，生成 zip 与 manifest.json"
+    },
+    {
+      "id": "academic.terms",
+      "name": "学术术语与简写台账",
+      "kind": "method",
+      "accept": "生成候选术语台账；条目保留本地来源行号，待审包与隔离区不得写成已验证结论"
+    },
+    {
+      "id": "release.sanitize",
+      "name": "发布脱敏",
+      "kind": "gate",
+      "accept": "盘符路径清零"
+    },
+    {
+      "id": "release.hygiene",
+      "name": "发布卫生闸门",
+      "kind": "gate",
+      "accept": "隐私、垃圾文件、断链全 PASS"
+    },
+    {
+      "id": "outsource.route",
+      "name": "外包优先分流",
+      "kind": "method",
+      "accept": "输出外包优先分流结论；AGENTS.md 与 waibao-dispatch 技能均含百度搭子规则"
+    },
+    {
+      "id": "gate.topics",
+      "name": "专题源闸门",
+      "kind": "gate",
+      "accept": "输出 check-topics：FAIL 0"
+    },
+    {
+      "id": "lab.build",
+      "name": "实验室清单与打包",
+      "kind": "build",
+      "accept": "build PASS；manifest 刷新、dist 重建且 missing refs none"
+    },
+    {
+      "id": "lab.regress.source",
+      "name": "实验室最新回归（源码）",
+      "kind": "gate",
+      "accept": "regress PASS 且最新版本测试 N/N PASS"
+    },
+    {
+      "id": "lab.regress.dist",
+      "name": "实验室最新回归（dist）",
+      "kind": "gate",
+      "accept": "regress PASS 且最新版本测试 N/N PASS"
+    },
+    {
+      "id": "lab.verify",
+      "name": "实验室静态契约与主线漂移",
+      "kind": "gate",
+      "accept": "verify PASS；核心闸门 FAIL 0；主线集成漂移仅 WARN"
+    },
+    {
+      "id": "lab.sync",
+      "name": "实验室同步主线（受保护）",
+      "kind": "generate",
+      "accept": "sync PASS；主线与 dist 全文件一致；有集成差异时默认拒绝覆盖"
+    },
+    {
+      "id": "audit.data",
+      "name": "全工作台数据体检",
+      "kind": "gate",
+      "accept": "生成盘点/数据体检.json 与数据体检报告.md，收件箱、重复文件、知识包、发现项均有输出"
+    },
+    {
+      "id": "gate.content",
+      "name": "内容源校验闸门",
+      "kind": "gate",
+      "accept": "输出 errors 0 / warnings 0"
+    },
+    {
+      "id": "gate.labs",
+      "name": "实验卡派生一致闸门",
+      "kind": "gate",
+      "accept": "PASS labs.js 与 zones/lab 必修一子集一致"
+    },
+    {
+      "id": "intake.knowledge",
+      "name": "课堂知识包试跑与候选 staging",
+      "kind": "generate",
+      "accept": "输出 check PASS；概念 id/标题与方法 id 冲突均为 0"
+    },
+    {
+      "id": "report.transparency",
+      "name": "生成工作流透明度看板",
+      "kind": "generate",
+      "accept": "生成盘点/工作流透明度.html 与工作流透明度.md"
+    },
+    {
+      "id": "inbox.check",
+      "name": "收件箱状态机与淘汰巡检",
+      "kind": "gate",
+      "accept": "收件箱目录全部具备 manifest 且 status 属 5 态，FAIL 0；超期与大件仅 WARN"
+    },
+    {
+      "id": "lab.v3.audit",
+      "name": "实验室 V3 覆盖审计",
+      "kind": "gate",
+      "accept": "audit PASS；docs/lab-v3-coverage.json 与 .md 由目录/契约派生"
+    },
+    {
+      "id": "lab.v3.scout",
+      "name": "实验室开源侦察报告",
+      "kind": "gate",
+      "accept": "scout PASS；关键词 ≥30、结果非空、许可分级齐全"
+    },
+    {
+      "id": "lab.v3.gate",
+      "name": "实验室 V3 吸收与 Skill 绑定闸门",
+      "kind": "gate",
+      "accept": "gate PASS；每一步有 Skill、吸收决策字段齐全、已吸收项落位存在"
+    },
+    {
+      "id": "lab.v3.evidence",
+      "name": "实验室 V3 证据汇总",
+      "kind": "generate",
+      "accept": "evidence PASS；docs/lab-v3-status.md 生成"
+    }
+  ],
+  "projectSkills": [
+    {
+      "id": "academic-terms",
+      "name": "academic-terms",
+      "description": "高中六科学术语、英文对照、标准缩写、化学式与单位符号的本地查询与候选台账：区分规范术语、学科缩写、化学式、单位符号、英语词表和个人速记；记笔记、整理概念卡或核对学科表达时使用。不负责符号乱码修复、下标规范化和 OCR 脚注处理。"
+    },
+    {
+      "id": "ai-workflow-engineering",
+      "name": "ai-workflow-engineering",
+      "description": "用于长任务、上下文变长、提示词不稳、模型选型、harness 设计与外包协作。用户说「上下文太长」「提示词工程」「harness」「换个模型」「外包」「让 agent 自动跑」时使用；先读本 Skill，再按其中的上下文分层与验证闭环执行。"
+    },
+    {
+      "id": "bilibili-course-notes",
+      "name": "bilibili-course-notes",
+      "description": "在 B 站上指定课程：采集视频元数据、字幕或音频，转写并按转写纠错检查表逐项校对；用 course2md 对本地视频自动截图并与语稿逐段对齐（本地离线、无需 LLM），按时间点手动抽帧（make_frames.py）作兜底，输出含转写纠错表…"
+    },
+    {
+      "id": "dev-quality-kit",
+      "name": "dev-quality-kit",
+      "description": "守中致通本地开发验证工具箱（截图、视觉回归、可访问性扫描、Schema 校验）。当需要验证页面改动、对比 UI 前后差异、检查可访问性/对比度、校验内容包或模块契约时使用。"
+    },
+    {
+      "id": "engineering-playbook",
+      "name": "engineering-playbook",
+      "description": "高中系统工程的工程经验与交付手册：把真实故障、构建闸门、接口契约、提交推送和复盘沉淀成可复用规则。用户说工程经验、工作经验、交付经验、怎么改代码、怎么验收、怎么避免返工、把经验做成规则时使用；动工前也可先读。"
+    },
+    {
+      "id": "gaozhong-system-workbench",
+      "name": "gaozhong-system-workbench",
+      "description": ""
+    },
+    {
+      "id": "gongkai-hexian",
+      "name": "开工合宪",
+      "description": "每轮开工前跑法治三件套并给出是否可开工的结论。用户说开工、开始干、接着做、合宪自检、跑三件套、法治检查时使用；也可在改完法条或执行器后自检。"
+    },
+    {
+      "id": "lab-automation",
+      "name": "lab-automation",
+      "description": "高中虚拟实验室的自动化交付与巡检：用 lab-workflow.mjs 和 lab-delivery 工作流完成构建、打包、契约校验、最新回归与主线同步保护，减少手工复读和 token 消耗。用于实验室改完后的验证、打包、同步、巡检或新增版…"
+    },
+    {
+      "id": "lab-experiment-design",
+      "name": "lab-experiment-design",
+      "description": "把外部参考与教材实验转为可落地的内容规范：任务链、错误后果、连续过程、自由搭建即时读数、题型方法卡，以及“已吸收/仅登记/不吸收”的落位与验收。用于新增实验台、改写实验卡、把观察到的交互范式沉淀为内容。"
+    },
+    {
+      "id": "lab-source-scout",
+      "name": "lab-source-scout",
+      "description": "实验室开源侦察：按学科关键词矩阵在 GitHub 检索交互实验、模拟器、可视化库与教学平台，核验许可证、去重、评估可借鉴点和我方落位，输出可复查的候选结果。用于扩大参考源、判断能否吸收或只登记。"
+    },
+    {
+      "id": "lab-v3-workflow",
+      "name": "lab-v3-workflow",
+      "description": "高中虚拟实验室 V3 总工作流。把教材缺口审计、开源侦察、许可判定、吸收设计、模块化实现、内容和回归串成可执行链路；每一步绑定明确 Skill、脚本和失败改进路径。用于新增实验、吸收外部项目、升级实验室版本或排查工作流失败。"
+    },
+    {
+      "id": "lab-vertical-slice",
+      "name": "lab-vertical-slice",
+      "description": "把已有实验卡／器材／模型接成可计算、可操作、可观测、可恢复、只发 B 类仿真活动证据的垂直切片；覆盖先预测后观测、会话恢复、宿主幂等回执与 Flash 交接。用于新增探究闭环实验、接实验室宿主或复制到新学科切片。"
+    },
+    {
+      "id": "legislation-drafting",
+      "name": "legislation-drafting",
+      "description": ""
+    },
+    {
+      "id": "platform-library-lookup",
+      "name": "platform-library-lookup",
+      "description": "跨平台资源检索：一条命令在 数据收集\\技能库（914 个技能索引）与 豆包/搭子/千问/Qoder/Trae CN/WorkBuddy/Tabbit/马维斯 平台资源库的工作台、包、映射、实现原理、平台文档与架构模板中按关键词查找可用技能与…"
+    },
+    {
+      "id": "platform-resource-archivist",
+      "name": "platform-resource-archivist",
+      "description": "智能体平台资源深挖归档：把一个 AI 办公/智能体平台（豆包工作、千问办公、百度搭子、Qoder、Trae CN、WorkBuddy 等）的客户端安装包、运行时包、技能、插件、工作台目录、官方文档、公开报道与源码，采集成分层、可校验、可交接…"
+    },
+    {
+      "id": "platform-skill-craft",
+      "name": "platform-skill-craft",
+      "description": "经验转化为 skill 的编写与跨平台适配规范：把一次任务经验或多平台资源库里的做法沉淀成项目 Skill（什么该做成 skill、SKILL.md 写法、脚本/参考件放置、校验打包、名册登记、豆包/千问/搭子/Qoder/Trae/Wor…"
+    },
+    {
+      "id": "platform-skill-router",
+      "name": "platform-skill-router",
+      "description": "高中系统工程能力总目录（找技能/找插件/找工作流）：统一索引 414 条能力——项目技能 39、平台技能 263、产品工作流 18、产品命令 41、插件 27、工作台 26；按中文大白话、英文 ID、别名或工程阶段检索，返回稳定 ID、用途…"
+    },
+    {
+      "id": "platform-workbench-blueprint",
+      "name": "platform-workbench-blueprint",
+      "description": "跨平台工作台与智能体搭建蓝图：吸收豆包工作、千问办公、百度搭子、Qoder、Trae CN、WorkBuddy 六个平台，以及 Claude Code、Codex、马维斯（Marvis）的外部智能体模式，在新建或改造工作台（新场景、新模块、…"
+    },
+    {
+      "id": "principle-engineering",
+      "name": "principle-engineering",
+      "description": "五项原则之「工程化（含可执行单一源）」：单一版本、可重复构建、全量闸门、留痕交接，功能/规则/关键状态落成可机检单一源，本地数据可迁移可恢复可诊断；发版、改构建闸门或同步状态文档时使用。"
+    },
+    {
+      "id": "principle-integration",
+      "name": "principle-integration",
+      "description": "五项原则之「一体化（集成＋统一）」：把模块接成同一条用户路径、同一动作源，同时遵循同一套界面语法，让新模块像工作台原生部分；新增入口、样式或设置时使用。"
+    },
+    {
+      "id": "principle-modularity",
+      "name": "principle-modularity",
+      "description": "五项原则之「模块化（含小型化）」：一模块一责任一所有者一接口，独立数据/视图/验收/替换，并用认知预算约束体量——一块一主问题、一屏可定位、拿掉不塌；新增或拆模块时使用。"
+    },
+    {
+      "id": "principle-practicality",
+      "name": "principle-practicality",
+      "description": "五项原则之「实用性」：以真实使用为最终裁决，检查通用骨架、动态内容、可解释可选择、可访问性、零思考起步、闭环与退路；当评估一项改动是否让用户此时此地的学习更省力时使用。"
+    },
+    {
+      "id": "principle-systematic",
+      "name": "principle-systematic",
+      "description": "五项原则之「体系化」：检查总体—分系统—模块—数据—契约的层级、四线接口、验证矩阵与 ADR 决策留痕，确保变化有处安放；当新增模块、改路径、改数据源或补验收时使用。"
+    },
+    {
+      "id": "project-memory-keeper",
+      "name": "project-memory-keeper",
+      "description": ""
+    },
+    {
+      "id": "prompt-engineering",
+      "name": "prompt-engineering",
+      "description": "写、改、发提示词时使用：用户要提示词、派单、给百度搭子/商汤/其他外援/子智能体/各线写任务书、调整提示词给出方式时，先读本 Skill。产出可直接复制的单段提示词、对话与模式分配，并按系统工程与逻辑验收。"
+    },
+    {
+      "id": "resource-preset",
+      "name": "resource-preset",
+      "description": "外部资源库入库与接入预设：扫描资源目录（manifest 或 SKILL.md 包），逐包出报告、分类评级、识别平台绑定，并按当前工程任务生成可执行的「接入预设」（直接改造/借鉴/仅参考/跳过、落点、步骤、风险），输出到资源目录 _整理/。…"
+    },
+    {
+      "id": "skill-packager",
+      "name": "skill-packager",
+      "description": "校验并打包高中系统工程的项目 Skill：检查 frontmatter、目录结构与脚本语法，按主题包或全量包生成 zip 包与校验 manifest。用户说打包 skill、技能校验、导出技能包、同步技能、skill 打包、技能清单时使用。"
+    },
+    {
+      "id": "study-backfill",
+      "name": "study-backfill",
+      "description": "学习补录：用户在学习过程中发来零散学习信息（错题、疑问、要点、待办、复盘）时，转换为结构化学习记录并写入台账；也处理用户粘贴的「学习速记」文本或导出 JSON。用户说「记一下」「补录」「今天学到」「这题错了」「这里不会」「帮我记进工作台」等…"
+    },
+    {
+      "id": "textbook-figures",
+      "name": "textbook-figures",
+      "description": ""
+    },
+    {
+      "id": "textbook-symbols",
+      "name": "textbook-symbols",
+      "description": "学科教材 Markdown 的符号统一与 OCR/扫描页质量复核（单一入口）：数学公式乱码与全角、物理量下标（v0→v₀）、化学式下标（FeCl3→FeCl₃、Fe(OH)3→Fe(OH)₃）、语文角标注释（短歌行^a→[^p65a] 标准…"
+    },
+    {
+      "id": "topic-build",
+      "name": "topic-build",
+      "description": "给学业工作台的内容线派「学科专题」：从板块、真实卡片/方法/工具 id 出发，按 topic.schema.json v2 产出专题草案、缺口与工具边，再由主线并库并跑 check-topics。用户说做某板块专题、继续下一批专题、补专题缺…"
+    },
+    {
+      "id": "waibao-dispatch",
+      "name": "外包派单",
+      "description": "把一件活派给本机之外的模型或平台（百度搭子 DuMate、GLM/Z Code、Kimi、Deepseek、Trae、Qoder、Copilot、网页版大模型等）时使用；默认能外包就外包，百度搭子可频繁派单。用户说外包、派单、交给XX做、让…"
+    },
+    {
+      "id": "workbench-bridge",
+      "name": "workbench-bridge",
+      "description": "学业工作台的内容互连与导入：地图四层到板块、公式/工具到解行相应、课表 Excel/CSV 导入、跨源 iframe 导航消息。当用户说「图要能跳板块」「公式库要和知识库连起来」「课表怎么导进来」「把外链内化」「板块和工具怎么互通」或改 m…"
+    },
+    {
+      "id": "workbench-content",
+      "name": "workbench-content",
+      "description": "用于学业工作台内容源仓的增删改、概念卡清理、板块与章节互连、卡片与工具互连、计数与哈希校准。触发词包括 content、概念卡、板块源、章节边、link-overrides、validate-content、build-data、conte…"
+    },
+    {
+      "id": "workbench-evolve",
+      "name": "workbench-evolve",
+      "description": "学业工作台的自我进化循环：收工复盘、每周批次规划、问题聚类、指标对比、反馈扫描、提案与受控 Skill 升级/回滚。当用户说「复盘」「下一步做什么」「自进化」「把经验做成能力」「这周该改什么」「别再重复踩坑」，或一轮交付完成后要决定下一批改…"
+    },
+    {
+      "id": "workbench-fx",
+      "name": "workbench-fx",
+      "description": "学业工作台的视觉与交互层改动：三维视差、光标特效、昼夜主题同步、工具悬浮窗、动效降级。当用户说「不够科幻」「层深不够」「光标没有动效」「视差看不出来」「巧传成范不跟昼夜」「独立窗口怎么跳浏览器了」「悬浮窗」或要改 depth.css / c…"
+    },
+    {
+      "id": "workbench-layout",
+      "name": "workbench-layout",
+      "description": "学业工作台前端布局与 X/Y/Z 层深核查：三栏栅格、侧栏/右栏吸顶、断点防溢出、z-index 分层、冷光核三维纵深与苏维埃波二维海报边界。当用户说布局、三轴、X 轴 Y 轴 Z 轴、面板层深、侧栏/右栏、吸顶、栅格错位、卡片重叠、冷光三…"
+    },
+    {
+      "id": "workbench-usability",
+      "name": "workbench-usability",
+      "description": "学业工作台界面实用性与人性化设计规程。改板块页、列表页、详情页、工具栏或任何新页面前先读本 Skill，按「首屏三问、一屏一主操作、列表自足、缺数据不铺占位、状态可见、渐进披露、操作可恢复、可访问」落源，改后跑 scripts/check-…"
+    },
+    {
+      "id": "workflow-automation",
+      "name": "workflow-automation",
+      "description": "维护学业工作台的 skill 注册表、工作流与自动运行入口：新增/修改工作流、执行一条命令链、读取运行日志与反馈报告、按条件自动触发。用户说工作流、自动化、run-workflow、定时任务、批量执行、日常收工、全量巡检时使用。"
+    },
+    {
+      "id": "workspace-upkeep",
+      "name": "workspace-upkeep",
+      "description": "清理工程废案废料、归档旧件、压缩更新上下文并收尾验收：先盘点候选与引用，再判定保留/归档/删除，同步版本、现状文档、台账与清理记录，最后跑构建和闸门。用户说清理文件、压缩上下文、更新工程现状、收工整理、清理废料、归档旧版时使用。"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "workbench-capability-loop",
+      "name": "能力包闭环",
+      "steps": [
+        "check.skills",
+        "gate.all",
+        "workbench.fx",
+        "workbench.bridge",
+        "workbench.evolve"
+      ]
+    },
+    {
+      "id": "release-check",
+      "name": "发版前检查",
+      "steps": [
+        "registry.capabilities",
+        "gate.contract",
+        "gate.paths",
+        "gate.actions",
+        "gate.data",
+        "gate.library",
+        "gate.export",
+        "gate.topics"
+      ]
+    },
+    {
+      "id": "toolchain-check",
+      "name": "工具箱回归",
+      "steps": [
+        "gate.schedule",
+        "gate.library"
+      ]
+    },
+    {
+      "id": "content-intake",
+      "name": "内容接入检查",
+      "steps": [
+        "registry.capabilities",
+        "gate.contract",
+        "gate.topics",
+        "gate.library"
+      ]
+    },
+    {
+      "id": "daily-checkin",
+      "name": "每日打卡检查",
+      "steps": [
+        "registry.capabilities",
+        "check.modules",
+        "gate.actions",
+        "gate.data",
+        "gate.contract",
+        "gate.schedule",
+        "gate.library"
+      ]
+    },
+    {
+      "id": "weekly-evolve",
+      "name": "每周自进化复盘",
+      "steps": [
+        "registry.capabilities",
+        "gate.all",
+        "check.skills",
+        "workbench.evolve",
+        "skills.pack"
+      ]
+    },
+    {
+      "id": "skill-release",
+      "name": "技能校验与打包",
+      "steps": [
+        "check.skills",
+        "skills.pack",
+        "workbench.evolve"
+      ]
+    },
+    {
+      "id": "web-publish",
+      "name": "网页版出包检查",
+      "steps": [
+        "build.config",
+        "build.web",
+        "release.sanitize",
+        "release.hygiene"
+      ]
+    },
+    {
+      "id": "outsource-first",
+      "name": "外包优先分流",
+      "steps": [
+        "outsource.route"
+      ]
+    },
+    {
+      "id": "lab-delivery",
+      "name": "实验室交付闭环",
+      "steps": [
+        "lab.build",
+        "lab.regress.source",
+        "lab.regress.dist",
+        "lab.verify"
+      ]
+    },
+    {
+      "id": "lab-check",
+      "name": "实验室快速巡检",
+      "steps": [
+        "lab.verify"
+      ]
+    },
+    {
+      "id": "lab-sync",
+      "name": "实验室同步主线",
+      "steps": [
+        "lab.sync"
+      ]
+    },
+    {
+      "id": "data-health",
+      "name": "数据体检与接入回归",
+      "steps": [
+        "audit.data",
+        "inbox.check",
+        "gate.labs",
+        "intake.knowledge",
+        "gate.content"
+      ]
+    },
+    {
+      "id": "knowledge-intake",
+      "name": "课堂知识包接入预演",
+      "steps": [
+        "intake.knowledge",
+        "gate.content",
+        "audit.data"
+      ]
+    },
+    {
+      "id": "transparency-report",
+      "name": "刷新透明度看板",
+      "steps": [
+        "report.transparency"
+      ]
+    },
+    {
+      "id": "inbox-check",
+      "name": "收件箱状态机巡检",
+      "steps": [
+        "inbox.check"
+      ]
+    },
+    {
+      "id": "lab-v3",
+      "name": "实验室 V3 全链路",
+      "steps": [
+        "lab.v3.audit",
+        "lab.v3.scout",
+        "lab.v3.gate",
+        "lab.build",
+        "lab.regress.source",
+        "lab.regress.dist",
+        "lab.verify",
+        "lab.v3.evidence"
+      ]
+    },
+    {
+      "id": "ui-interaction-loop",
+      "name": "界面交互整改闭环",
+      "steps": [
+        "workbench.usability",
+        "workbench.fx",
+        "gate.all",
+        "workbench.evolve"
+      ]
+    }
+  ]
+}

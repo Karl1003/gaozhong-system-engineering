@@ -1,0 +1,12 @@
+.pend-select{width:100%;background:var(--panel3);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit;font-size:12px}
+.pend-select:focus-visible{outline:0;box-shadow:var(--focus)}
+#pendWarn.hot{color:var(--sci-amber);border-left:2px solid var(--sci-amber);padding-left:7px}
+#pendWarn.over{color:var(--sci-vermilion);border-left:2px solid var(--sci-vermilion);padding-left:7px}
+#pendGErr.good,#pendSmallErr.good{color:var(--sci-green)}
+#pendGErr.warn,#pendSmallErr.warn{color:var(--sci-vermilion)}
+#pendRows td,#pendRows th{white-space:nowrap}
+#pendRows tr.cur td{background:rgba(63,182,168,.10)}
+#pendKv{margin-top:8px}
+@media(max-width:640px){
+  #phy-pendulum .row .btn{flex:1 1 auto}
+}

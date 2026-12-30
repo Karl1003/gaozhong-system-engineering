@@ -1,0 +1,25 @@
+#bloodArt{height:500px;min-height:0;padding:0;overflow:hidden;position:relative}
+#bloodCanvas{display:block;width:100%;height:100%;position:relative;z-index:1}
+.blood-case{background:var(--panel3);border:1px solid var(--line-soft);border-radius:var(--r-soft);padding:10px 12px}
+.blood-case-title{font-weight:700;font-size:13.5px;color:var(--text)}
+.blood-stock{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted)}
+.blood-stock-chip{border:1px solid var(--line);background:var(--panel3);border-radius:var(--r-chip);padding:2px 8px;color:var(--text)}
+.blood-case-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.blood-case-btns .btn{flex:1 1 110px;justify-content:center;font-size:12.5px;padding:6px 8px}
+.blood-case-btns .btn.on{border-color:color-mix(in srgb,var(--acc) 65%,var(--line));background:color-mix(in srgb,var(--acc) 12%,var(--panel2));color:var(--text)}
+.blood-row{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px}
+.blood-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.blood-row label,.blood-opts label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.blood-row label.off{opacity:.45}
+.blood-row select,.blood-opts select{width:100%;min-width:0}
+.blood-actions .btn{flex:1 1 120px;justify-content:center}
+#bloodConsequence{margin:10px 0 0;padding:9px 11px;border:1px solid var(--line-soft);border-radius:var(--r-soft);background:var(--panel3);color:var(--text);font-size:12.5px;line-height:1.65}
+#bio-blood .metrics .metric b{font-size:13.5px;line-height:1.4}
+@media (max-width:860px){
+  #bloodArt{height:440px}
+  .blood-opts{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  #bloodArt{height:360px}
+  .blood-row,.blood-opts{grid-template-columns:1fr}
+}

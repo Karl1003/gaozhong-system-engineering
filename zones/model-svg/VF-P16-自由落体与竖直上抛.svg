@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" font-size="13" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="800" height="480" fill="#ffffff"/>
+  <text x="400" y="28" font-size="16" fill="#2b2b2b" font-weight="bold" text-anchor="middle">自由落体与竖直上抛对比（向上为正方向，加速度 g 竖直向下）</text>
+
+  <!-- 左面板：自由落体 -->
+  <text x="210" y="62" font-size="14" fill="#3b6ea5" font-weight="bold" text-anchor="middle">自由落体运动</text>
+  <line x1="180" y1="100" x2="180" y2="320" stroke="#2b2b2b" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <rect x="166" y="108" width="28" height="28" fill="#dbe7f3" stroke="#3b6ea5" stroke-width="1.8"/>
+  <rect x="166" y="282" width="28" height="28" fill="#dbe7f3" stroke="#3b6ea5" stroke-width="1.8"/>
+  <line x1="180" y1="140" x2="180" y2="190" stroke="#b0553f" stroke-width="2.2"/>
+  <polygon points="180,190 176,182 184,182" fill="#b0553f"/>
+  <line x1="180" y1="282" x2="180" y2="240" stroke="#b0553f" stroke-width="2.2"/>
+  <polygon points="180,240 176,248 184,248" fill="#b0553f"/>
+  <line x1="120" y1="110" x2="120" y2="180" stroke="#2f8f6b" stroke-width="2"/>
+  <polygon points="120,180 116,172 124,172" fill="#2f8f6b"/>
+  <text x="104" y="106" font-size="12" fill="#2f8f6b">g</text>
+  <g font-size="12" fill="#2b2b2b">
+    <text x="230" y="130">初速度 v₀ = 0</text>
+    <text x="230" y="158">速度 v = gt（方向向下）</text>
+    <text x="230" y="186">下落高度 h = ½gt²</text>
+    <text x="230" y="214">加速度恒为 g，竖直向下</text>
+  </g>
+
+  <!-- 右面板：竖直上抛 -->
+  <text x="590" y="62" font-size="14" fill="#3b6ea5" font-weight="bold" text-anchor="middle">竖直上抛运动</text>
+  <line x1="580" y1="120" x2="580" y2="320" stroke="#2b2b2b" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <circle cx="580" cy="140" r="12" fill="#dbe7f3" stroke="#3b6ea5" stroke-width="1.8"/>
+  <rect x="566" y="282" width="28" height="28" fill="#dbe7f3" stroke="#3b6ea5" stroke-width="1.8"/>
+  <line x1="580" y1="282" x2="580" y2="230" stroke="#b0553f" stroke-width="2.2"/>
+  <polygon points="580,230 576,238 584,238" fill="#b0553f"/>
+  <line x1="640" y1="150" x2="640" y2="210" stroke="#8a6bb5" stroke-width="2.2"/>
+  <polygon points="640,210 636,202 644,202" fill="#8a6bb5"/>
+  <line x1="520" y1="130" x2="520" y2="190" stroke="#2f8f6b" stroke-width="2"/>
+  <polygon points="520,190 516,182 524,182" fill="#2f8f6b"/>
+  <text x="504" y="126" font-size="12" fill="#2f8f6b">g</text>
+  <g font-size="12" fill="#2b2b2b">
+    <text x="660" y="132">最高点 v = 0</text>
+    <text x="660" y="160">速度 v = v₀ − gt</text>
+    <text x="660" y="188">最大高度 H = v₀² / 2g</text>
+    <text x="660" y="216">上升、下降对称：同一位置速率相等</text>
+  </g>
+
+  <!-- 底部对比 -->
+  <g font-size="12" fill="#2b2b2b">
+    <text x="60" y="386">相同点：两者加速度都是重力加速度 g，方向竖直向下；空气阻力不计时，轨迹都在同一直线上。</text>
+    <text x="60" y="410">不同点：自由落体初速度为零，向下匀加速；竖直上抛初速度向上，先匀减速到最高点，再自由下落。</text>
+    <text x="60" y="434">全过程公式（向上为正）：v = v₀ − gt，位移 y = v₀t − ½gt²；落到抛出点以下时 y 取负值。</text>
+  </g>
+  <text x="780" y="470" font-size="10" fill="#9a9a9a" text-anchor="end">VF-P16 自绘素材 · 离线可用 · 浏览器直接打开可缩放</text>
+</svg>

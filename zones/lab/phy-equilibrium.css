@@ -1,0 +1,12 @@
+.eq-modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.eq-mode{border:1px solid var(--line);background:var(--panel3);color:var(--muted);border-radius:var(--r-chip);padding:5px 10px;font-size:12px;cursor:pointer}
+.eq-mode.on{border-color:var(--v2-accent-line,var(--acc));background:var(--v2-accent-soft,color-mix(in srgb,var(--acc) 12%,var(--panel3)));color:var(--acc)}
+.eq-mode:focus-visible{outline:0;box-shadow:var(--focus)}
+.eq-formula{font-family:var(--mono);font-size:12.5px;line-height:1.75;color:var(--text);background:var(--panel3);border:1px solid var(--line-soft);border-radius:var(--r-inner,8px);padding:8px 10px;margin:0 0 8px}
+#eqWarn.hot{color:var(--sci-amber);border-left:2px solid var(--sci-amber);padding-left:7px}
+#eqWarn.over{color:var(--sci-vermilion);border-left:2px solid var(--sci-vermilion);padding-left:7px}
+.eq-metrics .metric b{font-variant-numeric:tabular-nums}
+@media(max-width:640px){
+  #phy-equilibrium .row .btn{flex:1 1 auto}
+  .eq-mode{flex:1 1 auto}
+}

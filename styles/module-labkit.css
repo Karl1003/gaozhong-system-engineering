@@ -1,0 +1,17 @@
+/* V5 · 实验室与模型接入（巧传成范） */
+[data-wb-module="labkit"] .lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0 16px}
+[data-wb-module="labkit"] .lab-entry{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:14px 15px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);color:var(--tx);text-align:left;font:inherit;cursor:pointer;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+[data-wb-module="labkit"] .lab-entry:hover{border-color:var(--teal);transform:translateY(-1px);box-shadow:0 12px 26px rgba(0,0,0,.16)}
+[data-wb-module="labkit"] .lab-entry b{font-family:var(--display);font-size:17px;letter-spacing:.02em}
+[data-wb-module="labkit"] .lab-entry p{font-size:12px;line-height:1.65;color:var(--tx2);margin:0}
+[data-wb-module="labkit"] .lab-entry-go{margin-top:auto;font-size:11px;color:var(--teal)}
+[data-wb-module="labkit"] .lab-embed{margin-top:8px}
+[data-wb-module="labkit"] .lab-note{margin:10px 2px 0;font-size:11.5px;line-height:1.7;color:var(--tx3)}
+[data-wb-module="labkit"] .lab-note code{font-size:11px;padding:1px 5px;border:1px solid var(--line);border-radius:5px;background:var(--panel2)}
+[data-wb-module="toolbox"] .lab-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;margin:14px 0;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(135deg,var(--panel2),var(--panel))}
+[data-wb-module="toolbox"] .lab-banner h2{margin:4px 0 4px;font-family:var(--display);font-size:20px;letter-spacing:.02em}
+[data-wb-module="toolbox"] .lab-banner p{margin:0;font-size:12.5px;line-height:1.7;color:var(--tx2)}
+[data-wb-module="toolbox"] .lab-banner .actions{flex:0 0 auto}
+html[data-base="soviet"] .lab-banner{box-shadow:6px 6px 0 var(--line)}
+html[data-base="soviet"] [data-wb-module="labkit"] .lab-entry{box-shadow:4px 4px 0 var(--line)}
+@media (max-width:980px){[data-wb-module="toolbox"] .lab-banner{flex-direction:column;align-items:flex-start}}

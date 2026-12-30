@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<title>探究加速度与力、质量的关系</title>
+<desc>a-F 过原点直线；a-1/m 也过原点直线</desc>
+<rect width="800" height="500" fill="#eef3f8"/>
+<text x="32" y="42" font-size="18" font-weight="600" fill="#14212b" font-family="-apple-system,'Microsoft YaHei',sans-serif">探究加速度与力、质量的关系</text>
+<text x="32" y="66" font-size="12" fill="#5a6f7e" font-family="-apple-system,'Microsoft YaHei',sans-serif">物理 · 第四章 牛顿第二定律</text>
+<rect x="560" y="28" width="208" height="172" fill="#ffffff" stroke="#cfdbe6" rx="6"/>
+<text x="576" y="52" font-size="13" font-weight="600" fill="#0e7c9b" font-family="-apple-system,'Microsoft YaHei',sans-serif">现象</text>
+<text x="576" y="76" font-size="12" fill="#1f3b4d" font-family="-apple-system,'Microsoft YaHei',sans-serif">a-F 过原点直线；a-1/m </text>
+<text x="576" y="96" font-size="12" fill="#1f3b4d" font-family="-apple-system,'Microsoft YaHei',sans-serif">也过原点直线</text>
+<g class="apparatus-icon" transform="translate(103,118) scale(2.6666666666666665)">
+  <g stroke="#1f3b4d" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+  <path d="m3.3 7 8.7 5 8.7-5" />
+  <path d="M12 22V12" />
+  </g>
+</g>
+<g stroke="#0e7c9b" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="175" y1="150" x2="203" y2="150"/>
+  <polyline points="197,146 203,150 197,154"/>
+</g>
+<g class="apparatus-icon" transform="translate(213,118) scale(2.6666666666666665)">
+  <g stroke="#1f3b4d" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+    <rect x="2" y="10" width="20" height="8" rx="1"/>
+    <line x1="2" y1="14" x2="22" y2="14"/>
+    <line x1="6" y1="18" x2="6" y2="21"/>
+    <line x1="18" y1="18" x2="18" y2="21"/>
+  </g>
+</g>
+<g stroke="#0e7c9b" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="285" y1="150" x2="313" y2="150"/>
+  <polyline points="307,146 313,150 307,154"/>
+</g>
+<g class="apparatus-icon" transform="translate(323,118) scale(2.6666666666666665)">
+  <g stroke="#1f3b4d" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<line x1="10" x2="14" y1="2" y2="2" />
+  <line x1="12" x2="15" y1="14" y2="11" />
+  <circle cx="12" cy="14" r="8" />
+  </g>
+</g>
+<g stroke="#0e7c9b" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="395" y1="150" x2="423" y2="150"/>
+  <polyline points="417,146 423,150 417,154"/>
+</g>
+<g class="apparatus-icon" transform="translate(433,118) scale(2.6666666666666665)">
+  <g stroke="#1f3b4d" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="5" r="3" />
+  <path d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z" />
+  </g>
+</g>
+<text x="60" y="216" font-size="12" fill="#1f3b4d" font-family="-apple-system,'Microsoft YaHei',sans-serif">1. 平衡摩擦</text>
+<text x="60" y="233" font-size="12" fill="#1f3b4d" font-family="-apple-system,'Microsoft YaHei',sans-serif">2. 保持小车质量不变，改砂桶质量测 </text>
+<text x="60" y="250" font-size="12" fill="#1f3b4d" font-family="-apple-system,'Microsoft YaHei',sans-serif">　　a</text>
+<text x="60" y="267" font-size="12" fill="#1f3b4d" font-family="-apple-system,'Microsoft YaHei',sans-serif">3. 保持拉力不变，往小车加砝码测 a</text>
+<g class="gear-icon" transform="translate(250,384) scale(2)">
+  <g stroke="#1f3b4d" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+  <path d="m3.3 7 8.7 5 8.7-5" />
+  <path d="M12 22V12" />
+  </g>
+</g>
+<text x="274" y="452" font-size="12" fill="#1f3b4d" text-anchor="middle" font-family="-apple-system,'Microsoft YaHei',sans-serif">小车</text>
+<g class="gear-icon" transform="translate(334,384) scale(2)">
+  <g stroke="#1f3b4d" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+    <rect x="2" y="10" width="20" height="8" rx="1"/>
+    <line x1="2" y1="14" x2="22" y2="14"/>
+    <line x1="6" y1="18" x2="6" y2="21"/>
+    <line x1="18" y1="18" x2="18" y2="21"/>
+  </g>
+</g>
+<text x="358" y="452" font-size="12" fill="#1f3b4d" text-anchor="middle" font-family="-apple-system,'Microsoft YaHei',sans-serif">轨道</text>
+<g class="gear-icon" transform="translate(418,384) scale(2)">
+  <g stroke="#1f3b4d" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<line x1="10" x2="14" y1="2" y2="2" />
+  <line x1="12" x2="15" y1="14" y2="11" />
+  <circle cx="12" cy="14" r="8" />
+  </g>
+</g>
+<text x="442" y="452" font-size="12" fill="#1f3b4d" text-anchor="middle" font-family="-apple-system,'Microsoft YaHei',sans-serif">打点计时器</text>
+<g class="gear-icon" transform="translate(502,384) scale(2)">
+  <g stroke="#1f3b4d" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="5" r="3" />
+  <path d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z" />
+  </g>
+</g>
+<text x="526" y="452" font-size="12" fill="#1f3b4d" text-anchor="middle" font-family="-apple-system,'Microsoft YaHei',sans-serif">砝码</text>
+</svg>

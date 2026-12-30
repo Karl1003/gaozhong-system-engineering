@@ -123,9 +123,9 @@
       "statusPath": "状态/P-400.json",
       "status": "进行中",
       "updatedAt": "2026-12-30",
-      "lastReceiptPath": "回执/P-400/20261230-第六十三次接力-冲刺续-合入验收单.md",
+      "lastReceiptPath": "回执/P-400/20261230-第六十四次接力-冲刺续-合入演练.md",
       "lastReceiptStatus": "存在",
-      "nextActionBrief": "第六十三次接力完成：出「合入验收单-20261230.md」（25 份补丁按合入顺序一页列出：改动文件、重跑生成器、验收命令、回滚点；文末 11 条总检命令 + 5 条顺序约束）。下一棒：main 线照单合入 25 份补丁；总装裁 M3；Q6 待受理；C-02/C-03 待用户。"
+      "nextActionBrief": "第六十四次接力完成：出「演练报告-合入25份-20261230.md」——真实工作区镜像实跑：25/25 补丁命中、18 生成器 exit 0、data 146/146、12 项检查 8 过 4 不过（3 项与基线同、1 项镜像缺 site）。合入须知：合入后必须重跑 build-status、build-engineering-status、build-architecture（M5 升版后生成物漂移）。下一棒：main 线照合入验收单合入 25 份；总装裁 M3；Q6 待受理；C-02/C-03 待用户。"
     },
     "P-401": {
       "projectId": "P-401",

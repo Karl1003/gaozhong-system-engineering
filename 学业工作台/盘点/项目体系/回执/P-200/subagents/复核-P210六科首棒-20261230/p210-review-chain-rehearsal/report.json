@@ -1,0 +1,745 @@
+{
+  "schema": "shouzhong/p210-review-chain-rehearsal/report/v1",
+  "generatedAt": "2026-12-30T10:42:43.122Z",
+  "simulated": true,
+  "simulatedFlag": "simulated:true",
+  "verdict": "PASS",
+  "exitCode": 0,
+  "boundary": "只在 %TEMP% 隔离副本执行；只写本演练目录；不改正式 P-201/P-203/P-204 状态回执、content、应用、D 盘。",
+  "rerunCommand": "node \"E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p210-review-chain-rehearsal\\rehearse-p210-review-chain.mjs\"",
+  "temp": {
+    "base": "D:\\Temp",
+    "ephemeral": true,
+    "cleaned": true,
+    "note": "临时目录在结束后递归清理；报告不保留临时绝对路径。"
+  },
+  "inputs": {
+    "copies": [
+      {
+        "path": "回执/P-200/subagents/P203-E04E05候选实现/objective-attempt.mjs",
+        "sha256": "cbee110e40aa8eba8c07e2f737dcfd1abd5284d47544f9e8f7ecc1e770f6b0a8",
+        "bytes": 21825,
+        "tempShaMatch": true
+      },
+      {
+        "path": "回执/P-200/subagents/P204第六棒候选/relearn-path.mjs",
+        "sha256": "ac338ccaecd7f0c4827c09d5c52094c311d160ccac443517bf5d4d67690ad035",
+        "bytes": 27251,
+        "tempShaMatch": true
+      },
+      {
+        "path": "回执/P-203/sx44-objective-samples-20plus.json",
+        "sha256": "5b02e90f45c6dbcd9817a42ab345c6a6e29d76a2779abf7bbb1319cf8f99af16",
+        "bytes": 112614,
+        "tempShaMatch": true
+      },
+      {
+        "path": "回执/P-201/check-today-plan.mjs",
+        "sha256": "7956c583b1ec4ecb66a7767c294f1b2f86c1985bc90367b86495fd74a89ece41",
+        "bytes": 8039,
+        "tempShaMatch": true
+      },
+      {
+        "path": "回执/P-201/todayPlan.example.json",
+        "sha256": "de1327a2c16e7ec72969e75d6c1833b5d50d9db84eed0eafbb61c5a0874b7702",
+        "bytes": 642,
+        "tempShaMatch": true
+      },
+      {
+        "path": "回执/P-208/stage-pack.example.v0.1.json",
+        "sha256": "3000e3e71832e24e0acf5f7fbe39a8d12c053a992d3ab3fcb48644721b8e02cf",
+        "bytes": 3721,
+        "tempShaMatch": true
+      },
+      {
+        "path": "应用/data/stage-pack.js",
+        "sha256": "6cad68add91edd4fa820f2f6bce67fc256b5a9704d0fcb00e6b720daa9e19ef3",
+        "bytes": 9861,
+        "tempShaMatch": true
+      },
+      {
+        "path": "应用/src/review-engine.js",
+        "sha256": "7e872a994226b7eecffa57e0798975cd95a0930221e325e72b79ef8782c7c88e",
+        "bytes": 7114,
+        "tempShaMatch": true
+      },
+      {
+        "path": "应用/src/schedule-engine.js",
+        "sha256": "d790677ff5cb4a806bab744816e2bc49bc83d61a9236d93074de15b5feb1fb5f",
+        "bytes": 11684,
+        "tempShaMatch": true
+      },
+      {
+        "path": "应用/src/stage-pack.js",
+        "sha256": "e8638da9a2ad181783a3fa87ee35fa66e73ba81df5185fded5b1f4f92feac410",
+        "bytes": 19437,
+        "tempShaMatch": true
+      }
+    ],
+    "sampleSummary": {
+      "path": "回执/P-203/sx44-objective-samples-20plus.json",
+      "sha256": "5b02e90f45c6dbcd9817a42ab345c6a6e29d76a2779abf7bbb1319cf8f99af16",
+      "total": 25,
+      "candidateMarked": 25,
+      "reviewStatusPending": 25,
+      "activeMarked": 0,
+      "status": "candidate-pending-review",
+      "reviewStatus": "待核",
+      "sourceNote": "25 道均为候选、待核，active=0，未准入正式题库"
+    },
+    "p208Pack": {
+      "path": "回执/P-208/stage-pack.example.v0.1.json",
+      "sha256": "3000e3e71832e24e0acf5f7fbe39a8d12c053a992d3ab3fcb48644721b8e02cf",
+      "id": "g1-final-2027",
+      "version": "2026-12-29.0",
+      "sliceUnitId": "SX-4-4"
+    }
+  },
+  "chain": {
+    "simulated": true,
+    "fixture": {
+      "simulated": true,
+      "nonEvidence": true,
+      "questionId": "candidate-SX44-001",
+      "questionKind": "choice",
+      "wrongResponse": "A",
+      "correctAnswer": "B",
+      "eventTs": "2026-12-30T20:15:00+08:00",
+      "eventId": "sim-p210-rehearsal-sx44-wrong-001",
+      "sessionId": "sim-p210-rehearsal-session-20261230",
+      "sourceStatus": "candidate-pending-review",
+      "sourceReviewStatus": "待核"
+    },
+    "step1_objectiveAttempt": {
+      "simulated": true,
+      "grade": {
+        "outcome": "graded",
+        "correct": false,
+        "result": "wrong",
+        "ruleVersion": "single-choice-v1",
+        "normalized": "A"
+      },
+      "derived": {
+        "outcome": "event",
+        "valid": true,
+        "derivedClass": "objective_attempt",
+        "reason": null
+      },
+      "event": {
+        "id": "sim-p210-rehearsal-sx44-wrong-001",
+        "ts": "2026-12-30T20:15:00+08:00",
+        "kind": "quiz_attempt",
+        "refs": {
+          "questionId": "candidate-SX44-001",
+          "subject": "SX",
+          "source": "simulated-fixture",
+          "secId": "SX-4-4",
+          "typeId": "SX-4-4-T1",
+          "level": "A",
+          "unitId": "SX-4-4",
+          "taskId": "SX-4-4-objective-simulated",
+          "evidenceMode": "auto",
+          "nodeIds": [
+            "y=logₐx 定义"
+          ],
+          "title": "[SIMULATED] candidate-SX44-001",
+          "errorTag": "错因未标"
+        },
+        "value": {
+          "mode": "practice",
+          "self": false,
+          "correct": false,
+          "result": "wrong",
+          "gradedBy": "auto",
+          "answerRuleVersion": "single-choice-v1",
+          "response": "A"
+        },
+        "sessionId": "sim-p210-rehearsal-session-20261230"
+      },
+      "appendResult": {
+        "ok": true,
+        "derivedClass": "objective_attempt",
+        "error": null
+      },
+      "storeCounts": {
+        "events": 1,
+        "objectiveAttempts": 1,
+        "objectiveCorrectQuestions": 0,
+        "selfCount": 0,
+        "pendingQuestionIds": [],
+        "dueQueue": []
+      },
+      "classification": {
+        "derivedClass": "objective_attempt",
+        "isSelfAttempt": false,
+        "isObjectiveAttempt": true
+      }
+    },
+    "step2_p204Relearn": {
+      "simulated": true,
+      "questionStates": {
+        "unitId": "SX-4-4",
+        "total": 1,
+        "pending": [
+          "candidate-SX44-001"
+        ],
+        "pendingCount": 1,
+        "passedCount": 0,
+        "itemState": {
+          "qid": "candidate-SX44-001",
+          "state": "需回炉",
+          "attempts": 1,
+          "okCount": 0,
+          "wrongCount": 1,
+          "clearedCount": 0,
+          "reopenedCount": 0,
+          "lastVerdict": "wrong",
+          "lastMode": "practice",
+          "lastDay": "2026-12-30",
+          "lastTs": 1798632900000
+        }
+      },
+      "dueQueue": {
+        "reasonCode": "DQ_HAS_RELEARN",
+        "reasonText": "有客观错题待回炉，进 nextDay todayPlan（R2_RELEARN）",
+        "pendingQuestionIds": [
+          "candidate-SX44-001"
+        ],
+        "items": [
+          {
+            "taskId": "SX-4-4-relearn",
+            "unitId": "SX-4-4",
+            "kind": "relearn",
+            "reasonCode": "R2_RELEARN",
+            "reasonLabel": "错题回炉",
+            "title": "回炉：重做 1 道客观错题（自动判分）",
+            "minutes": 5,
+            "questionIds": [
+              "candidate-SX44-001"
+            ],
+            "source": "relearn",
+            "due": "2026-12-31"
+          }
+        ]
+      },
+      "judgement": {
+        "state": "需回炉",
+        "reasonCode": "KEEP_RELEARN",
+        "detail": "客观作答 0/1（0%），错题待回炉 1 题",
+        "stats": {
+          "unitId": "SX-4-4",
+          "attempts": 1,
+          "correct": 0,
+          "wrong": 1,
+          "ratio": 0,
+          "uniqueQuestions": 1,
+          "selfCount": 0,
+          "selfPassCount": 0,
+          "anonCount": 0,
+          "inactiveCount": 0,
+          "relearnPending": 1,
+          "relearnPassed": 0,
+          "passedAt": "",
+          "lastEvidenceDay": "2026-12-30",
+          "evidenceRefs": [
+            "sim-p210-rehearsal-sx44-wrong-001"
+          ]
+        }
+      },
+      "proposalItems": [
+        {
+          "taskId": "SX-4-4-relearn",
+          "unitId": "SX-4-4",
+          "kind": "relearn",
+          "reasonCode": "R2_RELEARN",
+          "reasonLabel": "错题回炉",
+          "title": "回炉：重做 1 道客观错题（自动判分）",
+          "minutes": 5,
+          "questionIds": [
+            "candidate-SX44-001"
+          ],
+          "source": "relearn",
+          "due": "2026-12-31"
+        }
+      ]
+    },
+    "step3_nextDayTodayPlan": {
+      "simulated": true,
+      "plan": {
+        "schema": "workbench/today-plan/v0",
+        "date": "2026-12-31",
+        "capacityMin": 25,
+        "subjectName": "数学",
+        "sliceTitle": "4.4 对数函数",
+        "items": [
+          {
+            "unitId": "SX-4-4",
+            "taskId": "SX-4-4-relearn",
+            "title": "回炉：重做 1 道客观错题（自动判分）",
+            "reasonCode": "R2",
+            "minutes": 5,
+            "source": "dueQueue"
+          }
+        ],
+        "deferred": [],
+        "source": {
+          "id": "g1-final-2027",
+          "version": "2026-12-29.0"
+        }
+      },
+      "planPathInTempOnly": "todayPlan-2026-12-31.json"
+    },
+    "step4_p201Validate": {
+      "simulated": true,
+      "validateSource": "回执/P-201/check-today-plan.mjs#validate（复制到 %TEMP% 后加载同一官方函数）",
+      "validateSourceSha256": "7956c583b1ec4ecb66a7767c294f1b2f86c1985bc90367b86495fd74a89ece41",
+      "result": {
+        "minutes": 5,
+        "count": 1,
+        "errors": []
+      },
+      "passed": true
+    }
+  },
+  "simulatedVsReal": {
+    "simulated": [
+      "SX-4-4 候选样本 candidate-SX44-001 的模拟错误作答与模拟 objective_attempt",
+      "P-204 候选 relearn/dueQueue 对模拟事件的规则输出（R2_RELEARN → todayPlan R2）",
+      "2026-12-31 次日 todayPlan 对象仅由模拟 fixture 在临时副本生成"
+    ],
+    "real": [
+      "候选样本文件现状：25 道均为 candidate-、reviewStatus=待核、active=0，未准入正式题库",
+      "正式 question-map 事实：SX-4-4 无 active 客观题；其余五科 0 active 或全 needs-repair",
+      "P-203/P-204 候选仍未合入主线；真实答题 attempt=0；真实次日检查为 NOT_READY",
+      "本轮前后真实文件哈希不变；未写正式 P-201/P-203/P-204 状态/回执、content、应用、D 盘"
+    ],
+    "warning": "本轮为隔离演练，不等于正式落盘，不得写成“真实次日已复现”或“六科回炉已通”。"
+  },
+  "sixSubjectRev": {
+    "stillExternalPending": "6/6",
+    "statusLabel": "外部待闭",
+    "cells": [
+      {
+        "projectId": "P-211",
+        "subject": "YW",
+        "sectionId": "YW-1-1",
+        "status": "外部待闭",
+        "evidence": {
+          "questionMap": {
+            "total": 0,
+            "active": 0,
+            "needsRepair": 0
+          },
+          "activeObjective": 0
+        },
+        "reasons": [
+          "YW-1-1 question-map 0 条，无 active 客观题；样例题 deepen-KK.v1.json#items[57] 仅在隔离区、未准入。",
+          "无真实答题 attempt 进入 dueQueue；P-203 objective-attempt 与 P-204 relearn-path 均为归档候选、未合主线。",
+          "真实次日仍 NOT_READY（归档检查 targetNextDay=2026-12-28，ready=false）。"
+        ]
+      },
+      {
+        "projectId": "P-212",
+        "subject": "SX",
+        "sectionId": "SX-4-4",
+        "status": "外部待闭",
+        "evidence": {
+          "questionMap": {
+            "total": 38,
+            "active": 29,
+            "needsRepair": 9
+          },
+          "activeObjective": 0,
+          "candidateObjectiveSamples": 25,
+          "candidateActive": 0
+        },
+        "reasons": [
+          "SX-4-4 无 active 客观题：question-map 38 条中 active 29 全为教材主观题，另有 9 条 needs-repair。",
+          "P-203 的 25 道 SX-4-4 客观题仅候选（candidate- 前缀、status=candidate-pending-review、reviewStatus=待核），active=0，未合入正式题库。",
+          "无真实答错 attempt 进入 dueQueue；P-203 objective-attempt 与 P-204 relearn-path 候选未合入主线。",
+          "真实次日仍 NOT_READY（归档检查 targetNextDay=2026-12-28，ready=false）；本轮模拟不能替代真实次日证据。"
+        ]
+      },
+      {
+        "projectId": "P-213",
+        "subject": "YY",
+        "sectionId": "YY-0-2",
+        "status": "外部待闭",
+        "evidence": {
+          "questionMap": {
+            "total": 0,
+            "active": 0,
+            "needsRepair": 0
+          },
+          "activeObjective": 0
+        },
+        "reasons": [
+          "YY-0-2 question-map 0 条，无 active 客观题；样例题仅在隔离区、未准入。",
+          "无真实答题 attempt 进入 dueQueue；P-203 objective-attempt 与 P-204 relearn-path 候选未合主线。",
+          "真实次日仍 NOT_READY（归档检查 targetNextDay=2026-12-28，ready=false）。"
+        ]
+      },
+      {
+        "projectId": "P-214",
+        "subject": "WL",
+        "sectionId": "WL-3-4",
+        "status": "外部待闭",
+        "evidence": {
+          "questionMap": {
+            "total": 7,
+            "active": 0,
+            "needsRepair": 7
+          },
+          "activeObjective": 0
+        },
+        "reasons": [
+          "WL-3-4 question-map 7 条全为 needs-repair（无 active 客观题）；样例题 TEXTBOOK-WL-143 缺答案/解析（missing-answer、missing-solution）。",
+          "无真实答题 attempt 进入 dueQueue；P-203 objective-attempt 与 P-204 relearn-path 候选未合主线。",
+          "真实次日仍 NOT_READY（归档检查 targetNextDay=2026-12-28，ready=false）。"
+        ]
+      },
+      {
+        "projectId": "P-215",
+        "subject": "HX",
+        "sectionId": "HX-1-2",
+        "status": "外部待闭",
+        "evidence": {
+          "questionMap": {
+            "total": 9,
+            "active": 0,
+            "needsRepair": 9
+          },
+          "activeObjective": 0
+        },
+        "reasons": [
+          "HX-1-2 question-map 9 条全为 needs-repair（无 active 客观题）；样例题 deepen-KK.v1.json#items[28] 在隔离区。",
+          "无真实答题 attempt 进入 dueQueue；P-203 objective-attempt 与 P-204 relearn-path 候选未合主线。",
+          "真实次日仍 NOT_READY（归档检查 targetNextDay=2026-12-28，ready=false）。"
+        ]
+      },
+      {
+        "projectId": "P-216",
+        "subject": "SW",
+        "sectionId": "SW-1-2",
+        "status": "外部待闭",
+        "evidence": {
+          "questionMap": {
+            "total": 5,
+            "active": 0,
+            "needsRepair": 5
+          },
+          "activeObjective": 0
+        },
+        "reasons": [
+          "SW-1-2 question-map 5 条全为 needs-repair（无 active 客观题）；样例题 deepen-KK.v1.json#items[40] 在隔离区。",
+          "无真实答题 attempt 进入 dueQueue；P-203 objective-attempt 与 P-204 relearn-path 候选未合主线。",
+          "真实次日仍 NOT_READY（归档检查 targetNextDay=2026-12-28，ready=false）。"
+        ]
+      }
+    ],
+    "realNextDaySnapshot": {
+      "path": "盘点/项目体系/回执/P-200/subagents/P204第六棒候选/check-nextday-ready-result.json",
+      "at": "2026-12-29T08:29:27.032Z",
+      "targetNextDay": "2026-12-28",
+      "previousDay": "2026-12-27",
+      "ready": false,
+      "conclusion": "未就绪（待核：未取到真实次日学习证据）——不得用 12-29 启动缓存或注入/受控复现替代",
+      "writesOnNextDay": 0,
+      "evidenceHitCountNextDay": 0,
+      "note": "归档只读结果快照；本轮未重跑 D 盘扫描，也未写 D 盘。"
+    },
+    "sharedConclusion": "六科 REV 格仍 6/6 外部待闭：无 active 客观题与真实答错 attempt；P-203/P-204 候选未合主线；真实次日仍 NOT_READY。"
+  },
+  "realStateBeforeAfter": {
+    "unchanged": true,
+    "targets": [
+      {
+        "key": "state:P-201",
+        "path": "盘点/项目体系/状态/P-201.json",
+        "kind": "file",
+        "files": 1,
+        "bytes": 2477,
+        "before": "05176d9b71b75c878182133e3fba22fa30934db6df59883c9b3958576ff9808d",
+        "after": "05176d9b71b75c878182133e3fba22fa30934db6df59883c9b3958576ff9808d",
+        "unchanged": true
+      },
+      {
+        "key": "state:P-203",
+        "path": "盘点/项目体系/状态/P-203.json",
+        "kind": "file",
+        "files": 1,
+        "bytes": 7531,
+        "before": "d410015f651c3602efd1741f3e6a4a6d236404dff4be3e542a2553f4e92efd50",
+        "after": "d410015f651c3602efd1741f3e6a4a6d236404dff4be3e542a2553f4e92efd50",
+        "unchanged": true
+      },
+      {
+        "key": "state:P-204",
+        "path": "盘点/项目体系/状态/P-204.json",
+        "kind": "file",
+        "files": 1,
+        "bytes": 10200,
+        "before": "9cdc363459686b2b6baad50f6fa0182a85ecae81448d73af8de33e0517a99c80",
+        "after": "9cdc363459686b2b6baad50f6fa0182a85ecae81448d73af8de33e0517a99c80",
+        "unchanged": true
+      },
+      {
+        "key": "state:P-208",
+        "path": "盘点/项目体系/状态/P-208.json",
+        "kind": "file",
+        "files": 1,
+        "bytes": 1713,
+        "before": "b0da4a4033651f79bf05512dc2f92b52574e869fabd38498d00ec0035924f69d",
+        "after": "b0da4a4033651f79bf05512dc2f92b52574e869fabd38498d00ec0035924f69d",
+        "unchanged": true
+      },
+      {
+        "key": "state:P-210",
+        "path": "盘点/项目体系/状态/P-210.json",
+        "kind": "file",
+        "files": 1,
+        "bytes": 11514,
+        "before": "b4e0230969d0307450b3c27396cf1fb8f9b778fc9c1735038f7b3fed1d52d33e",
+        "after": "b4e0230969d0307450b3c27396cf1fb8f9b778fc9c1735038f7b3fed1d52d33e",
+        "unchanged": true
+      },
+      {
+        "key": "receipts:P-201",
+        "path": "盘点/项目体系/回执/P-201",
+        "kind": "directory",
+        "files": 16,
+        "bytes": 45437,
+        "before": "3267fc3a545b9547fbccc9c6206b6859c992ddb231a7af0c0558c4b28b2408d2",
+        "after": "3267fc3a545b9547fbccc9c6206b6859c992ddb231a7af0c0558c4b28b2408d2",
+        "unchanged": true
+      },
+      {
+        "key": "receipts:P-203",
+        "path": "盘点/项目体系/回执/P-203",
+        "kind": "directory",
+        "files": 43,
+        "bytes": 772273,
+        "before": "587146612b6bfe342a4ae90ca404c5b3853213c0fb6baa920df45cd7d52fe663",
+        "after": "587146612b6bfe342a4ae90ca404c5b3853213c0fb6baa920df45cd7d52fe663",
+        "unchanged": true
+      },
+      {
+        "key": "receipts:P-204",
+        "path": "盘点/项目体系/回执/P-204",
+        "kind": "directory",
+        "files": 55,
+        "bytes": 5045949,
+        "before": "6b584ad03269f78a3d50aaf9ccf6d427a3e493f35efed39f26a6b7d631a3994c",
+        "after": "6b584ad03269f78a3d50aaf9ccf6d427a3e493f35efed39f26a6b7d631a3994c",
+        "unchanged": true
+      },
+      {
+        "key": "receipts:P-208-example-pack",
+        "path": "盘点/项目体系/回执/P-208/stage-pack.example.v0.1.json",
+        "kind": "file",
+        "files": 1,
+        "bytes": 3721,
+        "before": "3000e3e71832e24e0acf5f7fbe39a8d12c053a992d3ab3fcb48644721b8e02cf",
+        "after": "3000e3e71832e24e0acf5f7fbe39a8d12c053a992d3ab3fcb48644721b8e02cf",
+        "unchanged": true
+      },
+      {
+        "key": "candidate:P203-E04E05",
+        "path": "盘点/项目体系/回执/P-200/subagents/P203-E04E05候选实现",
+        "kind": "directory",
+        "files": 3,
+        "bytes": 72990,
+        "before": "8e07b807bb3b05a04856e3b645196c4b60611cd78d712a511b13a2d63ef79fb3",
+        "after": "8e07b807bb3b05a04856e3b645196c4b60611cd78d712a511b13a2d63ef79fb3",
+        "unchanged": true
+      },
+      {
+        "key": "candidate:P204",
+        "path": "盘点/项目体系/回执/P-200/subagents/P204第六棒候选",
+        "kind": "directory",
+        "files": 11,
+        "bytes": 214034,
+        "before": "2b2c18441b86d13804d1b361677bb31fadb30a11772e6af87d2e4f84b3a11bdb",
+        "after": "2b2c18441b86d13804d1b361677bb31fadb30a11772e6af87d2e4f84b3a11bdb",
+        "unchanged": true
+      },
+      {
+        "key": "proposal:P210-gap-closeout",
+        "path": "盘点/项目体系/回执/P-200/proposals/20261230-P210六科接口缺口关闭清单.md",
+        "kind": "file",
+        "files": 1,
+        "bytes": 16793,
+        "before": "bb654a324b363df679b91b487c8294786344daaffbba253d291647d7d31c5426",
+        "after": "bb654a324b363df679b91b487c8294786344daaffbba253d291647d7d31c5426",
+        "unchanged": true
+      },
+      {
+        "key": "app:stage-pack-data",
+        "path": "应用/data/stage-pack.js",
+        "kind": "file",
+        "files": 1,
+        "bytes": 9861,
+        "before": "6cad68add91edd4fa820f2f6bce67fc256b5a9704d0fcb00e6b720daa9e19ef3",
+        "after": "6cad68add91edd4fa820f2f6bce67fc256b5a9704d0fcb00e6b720daa9e19ef3",
+        "unchanged": true
+      },
+      {
+        "key": "app:review-engine",
+        "path": "应用/src/review-engine.js",
+        "kind": "file",
+        "files": 1,
+        "bytes": 7114,
+        "before": "7e872a994226b7eecffa57e0798975cd95a0930221e325e72b79ef8782c7c88e",
+        "after": "7e872a994226b7eecffa57e0798975cd95a0930221e325e72b79ef8782c7c88e",
+        "unchanged": true
+      },
+      {
+        "key": "app:schedule-engine",
+        "path": "应用/src/schedule-engine.js",
+        "kind": "file",
+        "files": 1,
+        "bytes": 11684,
+        "before": "d790677ff5cb4a806bab744816e2bc49bc83d61a9236d93074de15b5feb1fb5f",
+        "after": "d790677ff5cb4a806bab744816e2bc49bc83d61a9236d93074de15b5feb1fb5f",
+        "unchanged": true
+      },
+      {
+        "key": "app:stage-pack",
+        "path": "应用/src/stage-pack.js",
+        "kind": "file",
+        "files": 1,
+        "bytes": 19437,
+        "before": "e8638da9a2ad181783a3fa87ee35fa66e73ba81df5185fded5b1f4f92feac410",
+        "after": "e8638da9a2ad181783a3fa87ee35fa66e73ba81df5185fded5b1f4f92feac410",
+        "unchanged": true
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "临时副本与真实输入一致: 回执/P-200/subagents/P203-E04E05候选实现/objective-attempt.mjs",
+      "ok": true,
+      "detail": "cbee110e40aa8eba8c07e2f737dcfd1abd5284d47544f9e8f7ecc1e770f6b0a8"
+    },
+    {
+      "name": "临时副本与真实输入一致: 回执/P-200/subagents/P204第六棒候选/relearn-path.mjs",
+      "ok": true,
+      "detail": "ac338ccaecd7f0c4827c09d5c52094c311d160ccac443517bf5d4d67690ad035"
+    },
+    {
+      "name": "临时副本与真实输入一致: 回执/P-203/sx44-objective-samples-20plus.json",
+      "ok": true,
+      "detail": "5b02e90f45c6dbcd9817a42ab345c6a6e29d76a2779abf7bbb1319cf8f99af16"
+    },
+    {
+      "name": "临时副本与真实输入一致: 回执/P-201/check-today-plan.mjs",
+      "ok": true,
+      "detail": "7956c583b1ec4ecb66a7767c294f1b2f86c1985bc90367b86495fd74a89ece41"
+    },
+    {
+      "name": "临时副本与真实输入一致: 回执/P-201/todayPlan.example.json",
+      "ok": true,
+      "detail": "de1327a2c16e7ec72969e75d6c1833b5d50d9db84eed0eafbb61c5a0874b7702"
+    },
+    {
+      "name": "临时副本与真实输入一致: 回执/P-208/stage-pack.example.v0.1.json",
+      "ok": true,
+      "detail": "3000e3e71832e24e0acf5f7fbe39a8d12c053a992d3ab3fcb48644721b8e02cf"
+    },
+    {
+      "name": "临时副本与真实输入一致: 应用/data/stage-pack.js",
+      "ok": true,
+      "detail": "6cad68add91edd4fa820f2f6bce67fc256b5a9704d0fcb00e6b720daa9e19ef3"
+    },
+    {
+      "name": "临时副本与真实输入一致: 应用/src/review-engine.js",
+      "ok": true,
+      "detail": "7e872a994226b7eecffa57e0798975cd95a0930221e325e72b79ef8782c7c88e"
+    },
+    {
+      "name": "临时副本与真实输入一致: 应用/src/schedule-engine.js",
+      "ok": true,
+      "detail": "d790677ff5cb4a806bab744816e2bc49bc83d61a9236d93074de15b5feb1fb5f"
+    },
+    {
+      "name": "临时副本与真实输入一致: 应用/src/stage-pack.js",
+      "ok": true,
+      "detail": "e8638da9a2ad181783a3fa87ee35fa66e73ba81df5185fded5b1f4f92feac410"
+    },
+    {
+      "name": "应用引擎只读加载成功: WB.StagePack/ReviewEngine 与阶段包可用",
+      "ok": true,
+      "detail": "g1-final-2027"
+    },
+    {
+      "name": "SX-4-4 候选样本 25 道、全部 candidate-、reviewStatus 待核、无 active 标记",
+      "ok": true,
+      "detail": "{\"total\":25,\"candidateMarked\":25,\"pendingReview\":25,\"activeMarked\":0,\"status\":\"candidate-pending-review\",\"reviewStatus\":\"待核\"}"
+    },
+    {
+      "name": "模拟错误作答被 P-203 候选判为 wrong",
+      "ok": true,
+      "detail": "{\"outcome\":\"graded\",\"mode\":\"auto\",\"kind\":\"choice\",\"correct\":false,\"result\":\"wrong\",\"ruleVersion\":\"single-choice-v1\",\"normalized\":\"A\"}"
+    },
+    {
+      "name": "模拟 fixture 显式 simulated:true",
+      "ok": true,
+      "detail": "D:\\Temp\\p210-review-chain-rehearsal-4KNDtk\\work\\simulated-sx44-fixture.json"
+    },
+    {
+      "name": "P-203 deriveEvidenceEvent 生成 objective_attempt 且 correct=false/result=wrong",
+      "ok": true,
+      "detail": "{\"outcome\":\"event\",\"derivedClass\":\"objective_attempt\",\"reason\":null}"
+    },
+    {
+      "name": "P-203 appendQuizAttempt 写入成功且不改 pending/dueQueue",
+      "ok": true,
+      "detail": "{\"ok\":true,\"derivedClass\":\"objective_attempt\",\"error\":null}"
+    },
+    {
+      "name": "P-203 只读分类为 objective_attempt",
+      "ok": true,
+      "detail": "{\"derivedClass\":\"objective_attempt\",\"isSelfAttempt\":false,\"isObjectiveAttempt\":true}"
+    },
+    {
+      "name": "P-204 questionStates 识别 1 道待回炉错题",
+      "ok": true,
+      "detail": "{\"total\":1,\"pending\":[\"candidate-SX44-001\"],\"state\":\"需回炉\"}"
+    },
+    {
+      "name": "P-204 dueQueue 为 DQ_HAS_RELEARN 且含 R2_RELEARN 任务",
+      "ok": true,
+      "detail": "{\"items\":[{\"taskId\":\"SX-4-4-relearn\",\"unitId\":\"SX-4-4\",\"kind\":\"relearn\",\"reasonCode\":\"R2_RELEARN\",\"reasonLabel\":\"错题回炉\",\"title\":\"回炉：重做 1 道客观错题（自动判分）\",\"shortTitle\":\"错题回炉\",\"minutes\":5,\"questionIds\":[\"candidate-SX44-001\"],\"source\":\"relearn\",\"due\":\"2026-12-31\",\"href\":\"#/lesson/SX-4-4\"}],\"reasonCode\":\"DQ_HAS_RELEARN\",\"reasonText\":\"有客观错题待回炉，进 nextDay todayPlan（R2_RELEARN）\",\"nextDue\":\"\",\"pendingQuestionIds\":[\"candidate-SX44-001\"]}"
+    },
+    {
+      "name": "P-204 proposal 以 R2_RELEARN 进入次日 items（judgement=需回炉）",
+      "ok": true,
+      "detail": "{\"judgement\":{\"state\":\"需回炉\",\"reasonCode\":\"KEEP_RELEARN\",\"detail\":\"客观作答 0/1（0%），错题待回炉 1 题\"},\"items\":[{\"taskId\":\"SX-4-4-relearn\",\"reasonCode\":\"R2_RELEARN\",\"minutes\":5,\"questionIds\":[\"candidate-SX44-001\"]}]}"
+    },
+    {
+      "name": "P-204 toTodayPlan 生成 2026-12-31 次日 todayPlan（R2/dueQueue）",
+      "ok": true,
+      "detail": "{\"schema\":\"workbench/today-plan/v0\",\"date\":\"2026-12-31\",\"capacityMin\":25,\"subjectName\":\"数学\",\"sliceTitle\":\"4.4 对数函数\",\"items\":[{\"unitId\":\"SX-4-4\",\"taskId\":\"SX-4-4-relearn\",\"title\":\"回炉：重做 1 道客观错题（自动判分）\",\"reasonCode\":\"R2\",\"minutes\":5,\"source\":\"dueQueue\"}],\"deferred\":[],\"source\":{\"id\":\"g1-final-2027\",\"version\":\"2026-12-29.0\"}}"
+    },
+    {
+      "name": "P-201 官方 validate() 校验通过（errors=0, items=1, minutes=5）",
+      "ok": true,
+      "detail": "{\"minutes\":5,\"count\":1,\"errors\":[]}"
+    },
+    {
+      "name": "归档真实次日检查结果仍为 NOT_READY",
+      "ok": true,
+      "detail": "{\"path\":\"盘点/项目体系/回执/P-200/subagents/P204第六棒候选/check-nextday-ready-result.json\",\"at\":\"2026-12-29T08:29:27.032Z\",\"targetNextDay\":\"2026-12-28\",\"previousDay\":\"2026-12-27\",\"ready\":false,\"conclusion\":\"未就绪（待核：未取到真实次日学习证据）——不得用 12-29 启动缓存或注入/受控复现替代\",\"writesOnNextDay\":0,\"evidenceHitCountNextDay\":0,\"note\":\"归档只读结果快照；本轮未重跑 D 盘扫描，也未写 D 盘。\"}"
+    },
+    {
+      "name": "临时副本已清理",
+      "ok": true,
+      "detail": "%TEMP% 隔离目录"
+    },
+    {
+      "name": "真实状态/回执/输入/应用文件前后哈希零变化",
+      "ok": true,
+      "detail": "all unchanged"
+    }
+  ]
+}

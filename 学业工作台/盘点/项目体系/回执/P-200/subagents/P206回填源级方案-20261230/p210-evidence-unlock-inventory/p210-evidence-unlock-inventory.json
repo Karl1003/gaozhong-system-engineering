@@ -1,0 +1,1081 @@
+{
+  "schema": "shouzhong/p200/p210-evidence-unlock-inventory/v1",
+  "date": "2026-12-30",
+  "title": "P-210 六科证据链解锁清单（只读）",
+  "nature": "只读清单；不关闭任何格",
+  "boundary": "只读 question-map / admission-status / types / quiz banks / P-200 关闭清单提案；只写本子目录；不改 content、状态、回执、应用。",
+  "closure": {
+    "readonlyInventory": true,
+    "closesAnyCell": false,
+    "closedCells": [],
+    "note": "只读清单，不关闭任何格；六科证据/回炉仍为外部待闭，owner 动作全部标待核/待闭，不得把本清单写成已闭或 exam chain 已通。"
+  },
+  "pathRoots": {
+    "workspace": "学业工作台",
+    "projectSystem": "盘点/项目体系"
+  },
+  "sources": {
+    "questionMap": "content/learning/question-map.json",
+    "admissionStatus": "content/learning/admission-status.json",
+    "types": "content/learning/types.json",
+    "quizBanksDir": "content/quiz/banks/",
+    "closeoutProposal": "回执/P-200/proposals/20261230-P210六科接口缺口关闭清单.md",
+    "closeoutJson": "回执/P-200/subagents/P206回填源级方案-20261230/p210-six-subject-interface-gap-closeout/p210-six-subject-interface-gap-closeout.json"
+  },
+  "sourceHashes": {
+    "questionMap": "ee3decb7a09c19968d52a92967acfefacce3ad53ebea13f511bd5c6e1c31153e",
+    "admissionStatus": "75394570581f3e7bc725da930c44a6b2bebd59d97e3e39d9c7a655eadbb95d8e",
+    "types": "f37fa37dfe9f924e36c5d88faf11c629da237ad22ff8bf17f26c8b5587190ffe",
+    "closeoutProposal": "bb654a324b363df679b91b487c8294786344daaffbba253d291647d7d31c5426",
+    "closeoutJson": "b26803ffe5f942fa0635a913afbda1b9943f176550dc59fcb39462bc3c71ca1b"
+  },
+  "globalFacts": {
+    "questionMapCounts": {
+      "mapped": 815,
+      "byLevel": {
+        "A": 800,
+        "B": 12,
+        "C": 3
+      },
+      "byStatus": {
+        "active": 32,
+        "needs-repair": 771,
+        "quarantined": 12,
+        "unmarked": 0
+      },
+      "unmapped": 75,
+      "bySection": {
+        "HX-1-1": 3,
+        "HX-1-2": 9,
+        "HX-1-3": 4,
+        "HX-2-1": 6,
+        "HX-2-2": 8,
+        "HX-2-3": 4,
+        "HX-3-1": 17,
+        "HX-3-2": 0,
+        "HX-4-1": 11,
+        "HX-4-2": 10,
+        "HX-4-3": 0,
+        "SW-1-2": 5,
+        "SW-5-1": 1,
+        "SW-5-4": 2,
+        "SX-1-1": 14,
+        "SX-1-2": 16,
+        "SX-1-3": 32,
+        "SX-1-4": 13,
+        "SX-1-5": 30,
+        "SX-2-1": 14,
+        "SX-2-2": 22,
+        "SX-2-3": 37,
+        "SX-3-1": 33,
+        "SX-3-2": 43,
+        "SX-3-3": 16,
+        "SX-3-4": 10,
+        "SX-4-1": 20,
+        "SX-4-2": 23,
+        "SX-4-3": 31,
+        "SX-4-4": 38,
+        "SX-4-5": 44,
+        "SX-5-1": 34,
+        "SX-5-2": 47,
+        "SX-5-3": 17,
+        "SX-5-4": 64,
+        "SX-5-5": 53,
+        "SX-5-6": 15,
+        "SX-5-7": 6,
+        "SX-6-1": 0,
+        "WL-1-1": 3,
+        "WL-1-2": 4,
+        "WL-1-3": 1,
+        "WL-1-4": 5,
+        "WL-2-1": 2,
+        "WL-2-2": 4,
+        "WL-2-3": 6,
+        "WL-2-4": 2,
+        "WL-3-1": 5,
+        "WL-3-2": 4,
+        "WL-3-3": 4,
+        "WL-3-4": 7,
+        "WL-3-5": 2,
+        "WL-4-1": 3,
+        "WL-4-2": 2,
+        "WL-4-3": 3,
+        "WL-4-4": 1,
+        "WL-4-5": 5,
+        "WL-4-6": 0
+      }
+    },
+    "admissionStatusCounts": {
+      "total": 815,
+      "byStatus": {
+        "active": 32,
+        "needs-repair": 771,
+        "quarantined": 12
+      },
+      "active": 32,
+      "needsRepair": 771,
+      "quarantined": 12
+    },
+    "entriesCount": 815,
+    "unmappedBySubject": {
+      "HX": 19,
+      "SW": 26,
+      "SX": 16,
+      "WL": 14
+    },
+    "questionCardMapPath": "content/knowledge/exam-structured/question-card-map.json",
+    "questionCardMapExists": false,
+    "examChainConclusion": "六科 exam chain 0/6 未通；无 questionId 映射；12 条候选全部待核；本清单不写成已通。",
+    "objectiveMetricNote": "可判客观题 active = 目标节 question-map active 条目中 banks item.kind ∈ {choice, multi} 的题目；question-map 本身无 kind 字段，SX-4-4 以既有 closeout 结论 + banks kind=exercise 交叉核对记 0，kind 口径标待核。"
+  },
+  "summary": {
+    "sections": 6,
+    "totalQuestions": 59,
+    "active": 29,
+    "needsRepair": 30,
+    "quarantined": 0,
+    "activeObjective": 0,
+    "activeNonObjective": 29,
+    "closedCells": 0,
+    "allCellsClosed": false
+  },
+  "subjects": [
+    {
+      "projectId": "P-211",
+      "sectionId": "YW-1-1",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "sectionTitle": "沁园春·长沙",
+      "book": "必修上册",
+      "questionMap": {
+        "source": "content/learning/question-map.json",
+        "secIdKeyPresentInCountsBySection": false,
+        "total": 0,
+        "active": 0,
+        "needsRepair": 0,
+        "quarantined": 0,
+        "statusCounts": {
+          "active": 0,
+          "needs-repair": 0,
+          "quarantined": 0
+        },
+        "activeIds": [],
+        "needsRepairIds": [],
+        "quarantinedIds": [],
+        "needsRepairDefects": [],
+        "needsRepairBankEvidence": [],
+        "admissionStatusConsistent": true,
+        "admissionMismatchCount": 0
+      },
+      "objectiveActive": {
+        "count": 0,
+        "activeTotal": 0,
+        "nonObjectiveActiveCount": 0,
+        "objectiveEligibleKinds": [
+          "choice",
+          "multi"
+        ],
+        "mapHasKindField": false,
+        "bankKinds": [],
+        "closeoutFact": "YW-1-1 question-map 0 条、无 active 客观题；样例题在隔离区未准入；P-203 objective-attempt 接口为候选层未合主线；examChain 0/6 无 questionId 映射。",
+        "reviewStatus": "无 active 条目，无需 kind 判定（question-map 计数 active=0 → active 客观=0）"
+      },
+      "typesDefined": false,
+      "typesCount": 0,
+      "sample": {
+        "questionId": "deepen-KK.v1.json#items[57]",
+        "title": "沁园春长沙名句默写",
+        "status": "quarantine",
+        "source": "content/quarantine/quiz/deepen-KK.v1.json",
+        "index": 57
+      },
+      "closeoutGaps": [
+        {
+          "id": "YW-1-1-G01",
+          "kind": "no-question-map-entry",
+          "owner": "P-402 / P-401 / P-206"
+        },
+        {
+          "id": "YW-1-1-G02",
+          "kind": "no-types-definition",
+          "owner": "P-206 / P-402"
+        },
+        {
+          "id": "YW-1-1-G03",
+          "kind": "candidate-in-quarantine",
+          "owner": "P-400 / P-401 / P-206"
+        }
+      ],
+      "examChain": {
+        "status": "外部待闭（未通）",
+        "confirmed": false,
+        "usableAfterBackfill": false,
+        "directHitNow": false,
+        "questionIdMapping": false,
+        "primary": "P206-EXAM-0737",
+        "candidates": [
+          "P206-EXAM-0737"
+        ],
+        "reviewStatus": "待核",
+        "questionCardMapPath": "content/knowledge/exam-structured/question-card-map.json",
+        "questionCardMapExists": false,
+        "note": "无 questionId 映射，候选仅为建议；不得写成已通；无 questionId 映射，本清单不写成已通"
+      },
+      "unlockPath": {
+        "repairOrAdmit": {
+          "owner": "P-400 / P-402 / P-401",
+          "request": "P-400 先裁定隔离样例题 deepen-KK.v1.json#items[57]（沁园春长沙名句默写）准入；P-402/P-401 将其挂入 question-map（status=active、结构化字段齐全）并补 YW-1-1 题型定义（types.json 当前无本节）；当前 needs-repair 0 条可修、question-map 条目 0。",
+          "missing": "无 needs-repair 条目；缺口为 question-map 0 条/无 active、types.json 无 YW-1-1、样例题在隔离区未准入",
+          "nodeCardNote": "无独立节点卡缺口记录（types.json 无 YW-1-1 本节定义）",
+          "acceptance": "node 回执/P-210/check-four-subjects.mjs；node 回执/P-200/check-p210-question-card-map.mjs",
+          "status": "待核（外部 owner 动作，未关闭）"
+        },
+        "objectiveAdmission": {
+          "owner": "P-400 / P-401 / P-402",
+          "request": "准入/补齐 YW-1-1 至少 1 道可判客观题并写入 question-map active（当前 0 条；隔离样例题待准入）；P-401/主线合入 objective_attempt 写入并回传真实 attempt。",
+          "acceptance": "question-map YW-1-1 active 客观≥1；node 回执/P-210/check-four-subjects.mjs；node 回执/P-203/check-samples.mjs",
+          "status": "待核（外部 owner 动作，未关闭）"
+        },
+        "questionCardMap": {
+          "owner": "P-206 / P-300 / P-401",
+          "request": "在 content/knowledge/exam-structured/question-card-map.json 登记 YW-1-1 的题级 questionId 映射（当前文件不存在）；候选主卡 P206-EXAM-0737（reviewStatus=待核；候选 P206-EXAM-0737）；P-401/主线合入 exam-chain 消费；无 questionId 映射前 exam chain 0/6 未通，不得写成已通。",
+          "primaryCandidate": "P206-EXAM-0737",
+          "candidates": [
+            "P206-EXAM-0737"
+          ],
+          "acceptance": "question-card-map.json 存在且该 questionId 有 confirmed primaryExamId；node 回执/P-200/check-p210-question-card-map.mjs",
+          "status": "待核（题卡映射未确认）"
+        },
+        "runtimeAttempt": {
+          "owner": "P-401 / 主线",
+          "request": "主线合入 P-203 objective-attempt 写入与 E04 判分，接收真实答题/答错 attempt 证据；当前无真实 attempt，不得写成已通。",
+          "acceptance": "应用主线可回读真实 objective_attempt 记录；无真实 attempt 前证据/回炉仍外部待闭",
+          "status": "待核（主线运行态未合入）"
+        },
+        "relearnDependency": {
+          "owner": "P-201 / P-204",
+          "request": "待本学科出现≥1道 active 客观题且 P-401/主线回传真实答错 attempt 后，P-204 dueQueue/回炉映射到 P-201 todayPlan 并过 v0.4；当前 active 客观=0、真实 attempt 未写入、exam chain 0/6 未通，回炉仍外部待闭。",
+          "acceptance": "node 回执/P-201/check-today-plan.mjs（v0.4）+ P-204 次日真实回炉回执（尚待 owner）",
+          "status": "待闭（外部依赖，未关闭）"
+        }
+      },
+      "closureEffect": "不关闭任何格；仅供 owner 解锁排程，所有动作仍待核/待闭"
+    },
+    {
+      "projectId": "P-213",
+      "sectionId": "YY-0-2",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "sectionTitle": "Reading and Thinking",
+      "book": "必修第一册",
+      "questionMap": {
+        "source": "content/learning/question-map.json",
+        "secIdKeyPresentInCountsBySection": false,
+        "total": 0,
+        "active": 0,
+        "needsRepair": 0,
+        "quarantined": 0,
+        "statusCounts": {
+          "active": 0,
+          "needs-repair": 0,
+          "quarantined": 0
+        },
+        "activeIds": [],
+        "needsRepairIds": [],
+        "quarantinedIds": [],
+        "needsRepairDefects": [],
+        "needsRepairBankEvidence": [],
+        "admissionStatusConsistent": true,
+        "admissionMismatchCount": 0
+      },
+      "objectiveActive": {
+        "count": 0,
+        "activeTotal": 0,
+        "nonObjectiveActiveCount": 0,
+        "objectiveEligibleKinds": [
+          "choice",
+          "multi"
+        ],
+        "mapHasKindField": false,
+        "bankKinds": [],
+        "closeoutFact": "YY-0-2 question-map 0 条、无 active 客观题；样例题在隔离区；examChain 0/6 无 questionId 映射；P-203 objective-attempt 未合主线。",
+        "reviewStatus": "无 active 条目，无需 kind 判定（question-map 计数 active=0 → active 客观=0）"
+      },
+      "typesDefined": false,
+      "typesCount": 0,
+      "sample": {
+        "questionId": "QJ-YY-YD-002-01",
+        "title": "First Impressions — Han Jing 第一天结束时的感受",
+        "status": "quarantine",
+        "source": "content/quarantine/quiz/quiz.json"
+      },
+      "closeoutGaps": [
+        {
+          "id": "YY-0-2-G01",
+          "kind": "no-question-map-entry",
+          "owner": "P-402 / P-401 / P-206"
+        },
+        {
+          "id": "YY-0-2-G02",
+          "kind": "no-types-definition",
+          "owner": "P-206 / P-402"
+        },
+        {
+          "id": "YY-0-2-G03",
+          "kind": "candidate-in-quarantine",
+          "owner": "P-400 / P-401 / P-206"
+        }
+      ],
+      "examChain": {
+        "status": "外部待闭（未通）",
+        "confirmed": false,
+        "usableAfterBackfill": false,
+        "directHitNow": false,
+        "questionIdMapping": false,
+        "primary": "P206-EXAM-0762",
+        "candidates": [
+          "P206-EXAM-0762",
+          "P206-EXAM-0760"
+        ],
+        "reviewStatus": "待核",
+        "questionCardMapPath": "content/knowledge/exam-structured/question-card-map.json",
+        "questionCardMapExists": false,
+        "note": "无 questionId 映射；候选 2 条均 weak，primary 缺 examples；reviewStatus=待核；不得写成已通；无 questionId 映射，本清单不写成已通"
+      },
+      "unlockPath": {
+        "repairOrAdmit": {
+          "owner": "P-400 / P-402 / P-401",
+          "request": "P-400 先裁定隔离样例题 QJ-YY-YD-002-01（First Impressions — Han Jing 第一天结束时的感受）准入；P-402/P-401 将其挂入 question-map（status=active、结构化字段齐全）并补 YY-0-2 题型定义（types.json 当前无本节）；当前 needs-repair 0 条可修、question-map 条目 0。",
+          "missing": "无 needs-repair 条目；缺口为 question-map 0 条/无 active、types.json 无 YY-0-2、样例题在隔离区未准入",
+          "nodeCardNote": "无独立节点卡缺口记录（types.json 无 YY-0-2 本节定义）",
+          "acceptance": "node 回执/P-210/check-four-subjects.mjs；node 回执/P-200/check-p210-question-card-map.mjs",
+          "status": "待核（外部 owner 动作，未关闭）"
+        },
+        "objectiveAdmission": {
+          "owner": "P-400 / P-401 / P-402",
+          "request": "准入/补齐 YY-0-2 至少 1 道可判客观题（当前 0 条；隔离样例题待准入）；P-401/主线合入 objective_attempt 并回传真实 attempt。",
+          "acceptance": "question-map YY-0-2 active 客观≥1；node 回执/P-210/check-four-subjects.mjs；node 回执/P-203/check-samples.mjs",
+          "status": "待核（外部 owner 动作，未关闭）"
+        },
+        "questionCardMap": {
+          "owner": "P-206 / P-300 / P-401",
+          "request": "在 content/knowledge/exam-structured/question-card-map.json 登记 YY-0-2 的题级 questionId 映射（当前文件不存在）；候选主卡 P206-EXAM-0762（reviewStatus=待核；候选 P206-EXAM-0762、P206-EXAM-0760）；P-401/主线合入 exam-chain 消费；无 questionId 映射前 exam chain 0/6 未通，不得写成已通。",
+          "primaryCandidate": "P206-EXAM-0762",
+          "candidates": [
+            "P206-EXAM-0762",
+            "P206-EXAM-0760"
+          ],
+          "acceptance": "question-card-map.json 存在且该 questionId 有 confirmed primaryExamId；node 回执/P-200/check-p210-question-card-map.mjs",
+          "status": "待核（题卡映射未确认）"
+        },
+        "runtimeAttempt": {
+          "owner": "P-401 / 主线",
+          "request": "主线合入 P-203 objective-attempt 写入与 E04 判分，接收真实答题/答错 attempt 证据；当前无真实 attempt，不得写成已通。",
+          "acceptance": "应用主线可回读真实 objective_attempt 记录；无真实 attempt 前证据/回炉仍外部待闭",
+          "status": "待核（主线运行态未合入）"
+        },
+        "relearnDependency": {
+          "owner": "P-201 / P-204",
+          "request": "待本学科出现≥1道 active 客观题且 P-401/主线回传真实答错 attempt 后，P-204 dueQueue/回炉映射到 P-201 todayPlan 并过 v0.4；当前 active 客观=0、真实 attempt 未写入、exam chain 0/6 未通，回炉仍外部待闭。",
+          "acceptance": "node 回执/P-201/check-today-plan.mjs（v0.4）+ P-204 次日真实回炉回执（尚待 owner）",
+          "status": "待闭（外部依赖，未关闭）"
+        }
+      },
+      "closureEffect": "不关闭任何格；仅供 owner 解锁排程，所有动作仍待核/待闭"
+    },
+    {
+      "projectId": "P-212",
+      "sectionId": "SX-4-4",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "sectionTitle": "4.4 对数函数",
+      "book": "必修第一册",
+      "questionMap": {
+        "source": "content/learning/question-map.json",
+        "secIdKeyPresentInCountsBySection": true,
+        "total": 38,
+        "active": 29,
+        "needsRepair": 9,
+        "quarantined": 0,
+        "statusCounts": {
+          "active": 29,
+          "needs-repair": 9,
+          "quarantined": 0
+        },
+        "activeIds": [
+          "TEXTBOOK-B-SX-411",
+          "TEXTBOOK-B-SX-412",
+          "TEXTBOOK-B-SX-414",
+          "TEXTBOOK-B-SX-415",
+          "TEXTBOOK-B-SX-416",
+          "TEXTBOOK-B-SX-417",
+          "TEXTBOOK-B-SX-418",
+          "TEXTBOOK-B-SX-419",
+          "TEXTBOOK-B-SX-420",
+          "TEXTBOOK-B-SX-422",
+          "TEXTBOOK-B-SX-436",
+          "TEXTBOOK-B-SX-437",
+          "TEXTBOOK-B-SX-439",
+          "TEXTBOOK-B-SX-440",
+          "TEXTBOOK-B-SX-441",
+          "TEXTBOOK-B-SX-442",
+          "TEXTBOOK-B-SX-443",
+          "TEXTBOOK-B-SX-444",
+          "TEXTBOOK-B-SX-445",
+          "TEXTBOOK-B-SX-447",
+          "TEXTBOOK-B-SX-448",
+          "TEXTBOOK-B-SX-449",
+          "TEXTBOOK-B-SX-450",
+          "TEXTBOOK-B-SX-451",
+          "TEXTBOOK-SX-57",
+          "TEXTBOOK-SX-58",
+          "TEXTBOOK-SX-59",
+          "TEXTBOOK-SX-61",
+          "TEXTBOOK-SX-63"
+        ],
+        "needsRepairIds": [
+          "TEXTBOOK-B-SX-413",
+          "TEXTBOOK-B-SX-421",
+          "TEXTBOOK-B-SX-429",
+          "TEXTBOOK-B-SX-434",
+          "TEXTBOOK-B-SX-435",
+          "TEXTBOOK-B-SX-438",
+          "TEXTBOOK-B-SX-446",
+          "TEXTBOOK-SX-60",
+          "TEXTBOOK-SX-62"
+        ],
+        "quarantinedIds": [],
+        "needsRepairDefects": [
+          {
+            "defectKey": "missing-answer+missing-solution",
+            "defects": [
+              "missing-answer",
+              "missing-solution"
+            ],
+            "count": 9,
+            "questionIds": [
+              "TEXTBOOK-B-SX-413",
+              "TEXTBOOK-B-SX-421",
+              "TEXTBOOK-B-SX-429",
+              "TEXTBOOK-B-SX-434",
+              "TEXTBOOK-B-SX-435",
+              "TEXTBOOK-B-SX-438",
+              "TEXTBOOK-B-SX-446",
+              "TEXTBOOK-SX-60",
+              "TEXTBOOK-SX-62"
+            ]
+          }
+        ],
+        "needsRepairBankEvidence": [
+          {
+            "kind": "exercise",
+            "type": "教材习题",
+            "hasAnswer": false,
+            "hasSolution": false,
+            "count": 2
+          },
+          {
+            "kind": "exercise",
+            "type": "教材习题（人教B版）",
+            "hasAnswer": false,
+            "hasSolution": false,
+            "count": 7
+          }
+        ],
+        "admissionStatusConsistent": true,
+        "admissionMismatchCount": 0
+      },
+      "objectiveActive": {
+        "count": 0,
+        "activeTotal": 29,
+        "nonObjectiveActiveCount": 29,
+        "objectiveEligibleKinds": [
+          "choice",
+          "multi"
+        ],
+        "mapHasKindField": false,
+        "bankKinds": [
+          {
+            "kind": "exercise",
+            "type": "教材习题",
+            "hasAnswer": true,
+            "hasSolution": true,
+            "count": 5
+          },
+          {
+            "kind": "exercise",
+            "type": "教材习题（人教B版）",
+            "hasAnswer": true,
+            "hasSolution": true,
+            "count": 24
+          }
+        ],
+        "closeoutFact": "SX-4-4 有 38 条 question-map（active 29 全为教材主观题，needs-repair 9），无 auto 客观样本；P-203 25 道客观候选尚未合入 active；examChain 无 questionId 映射，TEXTBOOK-SX-57 仍无 exam-chain 记录。",
+        "reviewStatus": "待核（question-map 本身无 kind 字段；已引既有 closeout 结论：SX-4-4 active 29 全为教材主观题；banks 交叉核对 item.kind=exercise/教材习题，非 choice/multi 客观题 → 按既有口径 active 客观=0；若改“教材习题内可判客观子问”口径需另核）"
+      },
+      "typesDefined": true,
+      "typesCount": 5,
+      "sample": {
+        "questionId": "TEXTBOOK-SX-57",
+        "title": "4.4 对数函数 习题 第1题（求定义域）",
+        "status": "active",
+        "source": "content/quiz/banks/textbook-SX.json",
+        "questionMapStatus": "active"
+      },
+      "closeoutGaps": [
+        {
+          "id": "SX-4-4-G01",
+          "kind": "no-exam-chain",
+          "owner": "P-206"
+        },
+        {
+          "id": "SX-4-4-G02",
+          "kind": "needs-repair-items",
+          "owner": "P-402 / P-401"
+        }
+      ],
+      "examChain": {
+        "status": "外部待闭（未通）",
+        "confirmed": false,
+        "usableAfterBackfill": false,
+        "directHitNow": false,
+        "questionIdMapping": false,
+        "primary": "P206-EXAM-0294",
+        "candidates": [
+          "P206-EXAM-0294",
+          "P206-EXAM-0311",
+          "P206-EXAM-0317"
+        ],
+        "reviewStatus": "待核",
+        "questionCardMapPath": "content/knowledge/exam-structured/question-card-map.json",
+        "questionCardMapExists": false,
+        "note": "TEXTBOOK-SX-57 为 active 且无 exam-chain intent/path/skill 记录；无 questionId 映射；候选 3 条仅建议；不得写成已通；无 questionId 映射，本清单不写成已通"
+      },
+      "unlockPath": {
+        "repairOrAdmit": {
+          "owner": "P-402 / P-401",
+          "request": "P-402 修复 SX-4-4 的 9 条 needs-repair（均缺 missing-answer + missing-solution：答案与解析；题号见本清单）；P-401 复核准入后 question-map status 转 active。",
+          "missing": "missing-answer、missing-solution（9 条，缺答案与解析）",
+          "nodeCardNote": "无节点卡缺口记录；active 29 条均为教材习题（exercise），非可判客观题",
+          "acceptance": "9 条 needs-repair 转 active 且 hasAnswer/hasSolution 齐全；node 回执/P-210/check-four-subjects.mjs",
+          "status": "待核（外部 owner 动作，未关闭）"
+        },
+        "objectiveAdmission": {
+          "owner": "P-401 / 主线 / P-203",
+          "request": "按 P-203 归档候选回执/P-203/sx44-objective-samples-20plus.json（25 道：choice 17 / fill 8；status=candidate-pending-review、reviewStatus=待核）合入 SX-4-4 active 并写 question-map；或补足可判客观题使 active 客观≥1。",
+          "acceptance": "node 回执/P-203/check-samples.mjs；node 回执/P-210/check-four-subjects.mjs",
+          "status": "待核（外部 owner 动作，未关闭）"
+        },
+        "questionCardMap": {
+          "owner": "P-206 / P-300 / P-401",
+          "request": "在 content/knowledge/exam-structured/question-card-map.json 登记 SX-4-4 的题级 questionId 映射（当前文件不存在）；候选主卡 P206-EXAM-0294（reviewStatus=待核；候选 P206-EXAM-0294、P206-EXAM-0311、P206-EXAM-0317）；P-401/主线合入 exam-chain 消费；无 questionId 映射前 exam chain 0/6 未通，不得写成已通。",
+          "primaryCandidate": "P206-EXAM-0294",
+          "candidates": [
+            "P206-EXAM-0294",
+            "P206-EXAM-0311",
+            "P206-EXAM-0317"
+          ],
+          "acceptance": "question-card-map.json 存在且该 questionId 有 confirmed primaryExamId；node 回执/P-200/check-p210-question-card-map.mjs",
+          "status": "待核（题卡映射未确认）"
+        },
+        "runtimeAttempt": {
+          "owner": "P-401 / 主线",
+          "request": "主线合入 P-203 objective-attempt 写入与 E04 判分，接收真实答题/答错 attempt 证据；当前无真实 attempt，不得写成已通。",
+          "acceptance": "应用主线可回读真实 objective_attempt 记录；无真实 attempt 前证据/回炉仍外部待闭",
+          "status": "待核（主线运行态未合入）"
+        },
+        "relearnDependency": {
+          "owner": "P-201 / P-204",
+          "request": "待本学科出现≥1道 active 客观题且 P-401/主线回传真实答错 attempt 后，P-204 dueQueue/回炉映射到 P-201 todayPlan 并过 v0.4；当前 active 客观=0、真实 attempt 未写入、exam chain 0/6 未通，回炉仍外部待闭。",
+          "acceptance": "node 回执/P-201/check-today-plan.mjs（v0.4）+ P-204 次日真实回炉回执（尚待 owner）",
+          "status": "待闭（外部依赖，未关闭）"
+        }
+      },
+      "closureEffect": "不关闭任何格；仅供 owner 解锁排程，所有动作仍待核/待闭"
+    },
+    {
+      "projectId": "P-214",
+      "sectionId": "WL-3-4",
+      "subjectCode": "WL",
+      "subjectName": "物理",
+      "sectionTitle": "4 力的合成和分解",
+      "book": "必修第一册",
+      "questionMap": {
+        "source": "content/learning/question-map.json",
+        "secIdKeyPresentInCountsBySection": true,
+        "total": 7,
+        "active": 0,
+        "needsRepair": 7,
+        "quarantined": 0,
+        "statusCounts": {
+          "active": 0,
+          "needs-repair": 7,
+          "quarantined": 0
+        },
+        "activeIds": [],
+        "needsRepairIds": [
+          "TEXTBOOK-WL-143",
+          "TEXTBOOK-WL-144",
+          "TEXTBOOK-WL-145",
+          "TEXTBOOK-WL-146",
+          "TEXTBOOK-WL-147",
+          "TEXTBOOK-WL-148",
+          "TEXTBOOK-WL-149"
+        ],
+        "quarantinedIds": [],
+        "needsRepairDefects": [
+          {
+            "defectKey": "missing-answer+missing-solution",
+            "defects": [
+              "missing-answer",
+              "missing-solution"
+            ],
+            "count": 7,
+            "questionIds": [
+              "TEXTBOOK-WL-143",
+              "TEXTBOOK-WL-144",
+              "TEXTBOOK-WL-145",
+              "TEXTBOOK-WL-146",
+              "TEXTBOOK-WL-147",
+              "TEXTBOOK-WL-148",
+              "TEXTBOOK-WL-149"
+            ]
+          }
+        ],
+        "needsRepairBankEvidence": [
+          {
+            "kind": "exercise",
+            "type": "教材习题",
+            "hasAnswer": false,
+            "hasSolution": false,
+            "count": 7
+          }
+        ],
+        "admissionStatusConsistent": true,
+        "admissionMismatchCount": 0
+      },
+      "objectiveActive": {
+        "count": 0,
+        "activeTotal": 0,
+        "nonObjectiveActiveCount": 0,
+        "objectiveEligibleKinds": [
+          "choice",
+          "multi"
+        ],
+        "mapHasKindField": false,
+        "bankKinds": [],
+        "closeoutFact": "WL-3-4 7 条 question-map 全部 needs-repair，无 active 客观题；样例题缺答案/解析；无节点卡；examChain 无 questionId 映射。",
+        "reviewStatus": "无 active 条目，无需 kind 判定（question-map 计数 active=0 → active 客观=0）"
+      },
+      "typesDefined": true,
+      "typesCount": 3,
+      "sample": {
+        "questionId": "TEXTBOOK-WL-143",
+        "title": "4 力的合成和分解 教材习题（合力范围与极值）",
+        "status": "needs-repair",
+        "source": "content/quiz/banks/textbook-WL.json",
+        "defects": [
+          "missing-answer",
+          "missing-solution"
+        ]
+      },
+      "closeoutGaps": [
+        {
+          "id": "WL-3-4-G01",
+          "kind": "no-answer-solution",
+          "owner": "P-402 / P-401"
+        },
+        {
+          "id": "WL-3-4-G02",
+          "kind": "no-node-card",
+          "owner": "P-402 / P-206"
+        },
+        {
+          "id": "WL-3-4-G03",
+          "kind": "no-exam-chain",
+          "owner": "P-206"
+        }
+      ],
+      "examChain": {
+        "status": "外部待闭（未通）",
+        "confirmed": false,
+        "usableAfterBackfill": false,
+        "directHitNow": false,
+        "questionIdMapping": false,
+        "primary": "P206-EXAM-0380",
+        "candidates": [
+          "P206-EXAM-0380",
+          "P206-EXAM-0344"
+        ],
+        "reviewStatus": "待核",
+        "questionCardMapPath": "content/knowledge/exam-structured/question-card-map.json",
+        "questionCardMapExists": false,
+        "note": "无 questionId 映射；样例题 needs-repair 且无 exam-chain 记录；候选 2 条待核；不得写成已通；无 questionId 映射，本清单不写成已通"
+      },
+      "unlockPath": {
+        "repairOrAdmit": {
+          "owner": "P-402 / P-401",
+          "request": "P-402 修复 WL-3-4 的 7 条 needs-repair（均缺 missing-answer + missing-solution：答案与解析，先 TEXTBOOK-WL-143）；补 WL-3-4 节点卡（当前无节点卡）；P-401 复核后转 active。",
+          "missing": "missing-answer、missing-solution（7 条，缺答案与解析）+ WL-3-4 无节点卡",
+          "nodeCardNote": "WL-3-4 无节点卡（closeout gaps WL-3-4-G02，owner P-402 / P-206）",
+          "acceptance": "node 回执/P-214/check-physics-sample.mjs；node 回执/P-210/check-four-subjects.mjs",
+          "status": "待核（外部 owner 动作，未关闭）"
+        },
+        "objectiveAdmission": {
+          "owner": "P-402 / P-401",
+          "request": "修复 7 条 needs-repair 转 active≥1 或补物理可判客观题；P-401/主线合入 objective_attempt 并回传真实 attempt。",
+          "acceptance": "question-map WL-3-4 active 客观≥1；node 回执/P-214/check-physics-sample.mjs；node 回执/P-210/check-four-subjects.mjs",
+          "status": "待核（外部 owner 动作，未关闭）"
+        },
+        "questionCardMap": {
+          "owner": "P-206 / P-300 / P-401",
+          "request": "在 content/knowledge/exam-structured/question-card-map.json 登记 WL-3-4 的题级 questionId 映射（当前文件不存在）；候选主卡 P206-EXAM-0380（reviewStatus=待核；候选 P206-EXAM-0380、P206-EXAM-0344）；P-401/主线合入 exam-chain 消费；无 questionId 映射前 exam chain 0/6 未通，不得写成已通。",
+          "primaryCandidate": "P206-EXAM-0380",
+          "candidates": [
+            "P206-EXAM-0380",
+            "P206-EXAM-0344"
+          ],
+          "acceptance": "question-card-map.json 存在且该 questionId 有 confirmed primaryExamId；node 回执/P-200/check-p210-question-card-map.mjs",
+          "status": "待核（题卡映射未确认）"
+        },
+        "runtimeAttempt": {
+          "owner": "P-401 / 主线",
+          "request": "主线合入 P-203 objective-attempt 写入与 E04 判分，接收真实答题/答错 attempt 证据；当前无真实 attempt，不得写成已通。",
+          "acceptance": "应用主线可回读真实 objective_attempt 记录；无真实 attempt 前证据/回炉仍外部待闭",
+          "status": "待核（主线运行态未合入）"
+        },
+        "relearnDependency": {
+          "owner": "P-201 / P-204",
+          "request": "待本学科出现≥1道 active 客观题且 P-401/主线回传真实答错 attempt 后，P-204 dueQueue/回炉映射到 P-201 todayPlan 并过 v0.4；当前 active 客观=0、真实 attempt 未写入、exam chain 0/6 未通，回炉仍外部待闭。",
+          "acceptance": "node 回执/P-201/check-today-plan.mjs（v0.4）+ P-204 次日真实回炉回执（尚待 owner）",
+          "status": "待闭（外部依赖，未关闭）"
+        }
+      },
+      "closureEffect": "不关闭任何格；仅供 owner 解锁排程，所有动作仍待核/待闭"
+    },
+    {
+      "projectId": "P-215",
+      "sectionId": "HX-1-2",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "sectionTitle": "第二节 离子反应",
+      "book": "必修第一册",
+      "questionMap": {
+        "source": "content/learning/question-map.json",
+        "secIdKeyPresentInCountsBySection": true,
+        "total": 9,
+        "active": 0,
+        "needsRepair": 9,
+        "quarantined": 0,
+        "statusCounts": {
+          "active": 0,
+          "needs-repair": 9,
+          "quarantined": 0
+        },
+        "activeIds": [],
+        "needsRepairIds": [
+          "TEXTBOOK-HX-167",
+          "TEXTBOOK-HX-168",
+          "TEXTBOOK-HX-169",
+          "TEXTBOOK-HX-170",
+          "TEXTBOOK-HX-171",
+          "TEXTBOOK-HX-172",
+          "TEXTBOOK-HX-173",
+          "TEXTBOOK-HX-174",
+          "TEXTBOOK-HX-181"
+        ],
+        "quarantinedIds": [],
+        "needsRepairDefects": [
+          {
+            "defectKey": "missing-answer+missing-solution",
+            "defects": [
+              "missing-answer",
+              "missing-solution"
+            ],
+            "count": 9,
+            "questionIds": [
+              "TEXTBOOK-HX-167",
+              "TEXTBOOK-HX-168",
+              "TEXTBOOK-HX-169",
+              "TEXTBOOK-HX-170",
+              "TEXTBOOK-HX-171",
+              "TEXTBOOK-HX-172",
+              "TEXTBOOK-HX-173",
+              "TEXTBOOK-HX-174",
+              "TEXTBOOK-HX-181"
+            ]
+          }
+        ],
+        "needsRepairBankEvidence": [
+          {
+            "kind": "exercise",
+            "type": "教材习题",
+            "hasAnswer": false,
+            "hasSolution": false,
+            "count": 9
+          }
+        ],
+        "admissionStatusConsistent": true,
+        "admissionMismatchCount": 0
+      },
+      "objectiveActive": {
+        "count": 0,
+        "activeTotal": 0,
+        "nonObjectiveActiveCount": 0,
+        "objectiveEligibleKinds": [
+          "choice",
+          "multi"
+        ],
+        "mapHasKindField": false,
+        "bankKinds": [],
+        "closeoutFact": "HX-1-2 question-map 9 条全 needs-repair，无 active 客观题；样例题在隔离区；空节点卡 3 个；examChain 无 questionId 映射。",
+        "reviewStatus": "无 active 条目，无需 kind 判定（question-map 计数 active=0 → active 客观=0）"
+      },
+      "typesDefined": true,
+      "typesCount": 3,
+      "sample": {
+        "questionId": "deepen-KK.v1.json#items[28]",
+        "title": "离子大量共存判断",
+        "status": "quarantine",
+        "source": "content/quarantine/quiz/deepen-KK.v1.json",
+        "index": 28
+      },
+      "closeoutGaps": [
+        {
+          "id": "HX-1-2-G01",
+          "kind": "candidate-in-quarantine",
+          "owner": "P-400 / P-401"
+        },
+        {
+          "id": "HX-1-2-G02",
+          "kind": "needs-repair-items",
+          "owner": "P-402 / P-401"
+        },
+        {
+          "id": "HX-1-2-G03",
+          "kind": "no-exam-chain",
+          "owner": "P-206"
+        },
+        {
+          "id": "HX-1-2-G04",
+          "kind": "empty-node-cards",
+          "owner": "P-206 / P-402"
+        }
+      ],
+      "examChain": {
+        "status": "外部待闭（未通）",
+        "confirmed": false,
+        "usableAfterBackfill": false,
+        "directHitNow": false,
+        "questionIdMapping": false,
+        "primary": "P206-EXAM-0004",
+        "candidates": [
+          "P206-EXAM-0004",
+          "P206-EXAM-0005"
+        ],
+        "reviewStatus": "待核",
+        "questionCardMapPath": "content/knowledge/exam-structured/question-card-map.json",
+        "questionCardMapExists": false,
+        "note": "无 questionId 映射；样例题在隔离区；primary 缺 examples；reviewStatus=待核；不得写成已通；无 questionId 映射，本清单不写成已通"
+      },
+      "unlockPath": {
+        "repairOrAdmit": {
+          "owner": "P-400 / P-402 / P-401",
+          "request": "P-400 裁定隔离样例题 deepen-KK.v1.json#items[28]（离子大量共存判断）准入，或由 P-402 修复 9 条 needs-repair（均缺 missing-answer + missing-solution）；并补 HX-1-2 三张空节点卡（电离方程式、自由移动的离子、原子守恒与电荷守恒）；P-401 复核转 active。",
+          "missing": "missing-answer、missing-solution（9 条，缺答案与解析）或隔离样例题待准入；三张空节点卡",
+          "nodeCardNote": "HX-1-2 三张空节点卡：电离方程式、自由移动的离子、原子守恒与电荷守恒（closeout HX-1-2-G04）",
+          "acceptance": "node 回执/P-210/check-four-subjects.mjs；node 回执/P-200/check-p210-question-card-map.mjs",
+          "status": "待核（外部 owner 动作，未关闭）"
+        },
+        "objectiveAdmission": {
+          "owner": "P-400 / P-402 / P-401",
+          "request": "准入隔离样例题或修复 9 条 needs-repair，使 HX-1-2 question-map active 客观≥1；P-401/主线合入 objective_attempt 并回传真实 attempt。",
+          "acceptance": "question-map HX-1-2 active 客观≥1；node 回执/P-210/check-four-subjects.mjs",
+          "status": "待核（外部 owner 动作，未关闭）"
+        },
+        "questionCardMap": {
+          "owner": "P-206 / P-300 / P-401",
+          "request": "在 content/knowledge/exam-structured/question-card-map.json 登记 HX-1-2 的题级 questionId 映射（当前文件不存在）；候选主卡 P206-EXAM-0004（reviewStatus=待核；候选 P206-EXAM-0004、P206-EXAM-0005）；P-401/主线合入 exam-chain 消费；无 questionId 映射前 exam chain 0/6 未通，不得写成已通。",
+          "primaryCandidate": "P206-EXAM-0004",
+          "candidates": [
+            "P206-EXAM-0004",
+            "P206-EXAM-0005"
+          ],
+          "acceptance": "question-card-map.json 存在且该 questionId 有 confirmed primaryExamId；node 回执/P-200/check-p210-question-card-map.mjs",
+          "status": "待核（题卡映射未确认）"
+        },
+        "runtimeAttempt": {
+          "owner": "P-401 / 主线",
+          "request": "主线合入 P-203 objective-attempt 写入与 E04 判分，接收真实答题/答错 attempt 证据；当前无真实 attempt，不得写成已通。",
+          "acceptance": "应用主线可回读真实 objective_attempt 记录；无真实 attempt 前证据/回炉仍外部待闭",
+          "status": "待核（主线运行态未合入）"
+        },
+        "relearnDependency": {
+          "owner": "P-201 / P-204",
+          "request": "待本学科出现≥1道 active 客观题且 P-401/主线回传真实答错 attempt 后，P-204 dueQueue/回炉映射到 P-201 todayPlan 并过 v0.4；当前 active 客观=0、真实 attempt 未写入、exam chain 0/6 未通，回炉仍外部待闭。",
+          "acceptance": "node 回执/P-201/check-today-plan.mjs（v0.4）+ P-204 次日真实回炉回执（尚待 owner）",
+          "status": "待闭（外部依赖，未关闭）"
+        }
+      },
+      "closureEffect": "不关闭任何格；仅供 owner 解锁排程，所有动作仍待核/待闭"
+    },
+    {
+      "projectId": "P-216",
+      "sectionId": "SW-1-2",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "sectionTitle": "第2节 细胞的多样性和统一性",
+      "book": "必修1",
+      "questionMap": {
+        "source": "content/learning/question-map.json",
+        "secIdKeyPresentInCountsBySection": true,
+        "total": 5,
+        "active": 0,
+        "needsRepair": 5,
+        "quarantined": 0,
+        "statusCounts": {
+          "active": 0,
+          "needs-repair": 5,
+          "quarantined": 0
+        },
+        "activeIds": [],
+        "needsRepairIds": [
+          "TEXTBOOK-SW-238",
+          "TEXTBOOK-SW-239",
+          "TEXTBOOK-SW-240",
+          "TEXTBOOK-SW-241",
+          "TEXTBOOK-SW-242"
+        ],
+        "quarantinedIds": [],
+        "needsRepairDefects": [
+          {
+            "defectKey": "missing-answer+missing-solution",
+            "defects": [
+              "missing-answer",
+              "missing-solution"
+            ],
+            "count": 5,
+            "questionIds": [
+              "TEXTBOOK-SW-238",
+              "TEXTBOOK-SW-239",
+              "TEXTBOOK-SW-240",
+              "TEXTBOOK-SW-241",
+              "TEXTBOOK-SW-242"
+            ]
+          }
+        ],
+        "needsRepairBankEvidence": [
+          {
+            "kind": "exercise",
+            "type": "教材习题",
+            "hasAnswer": false,
+            "hasSolution": false,
+            "count": 5
+          }
+        ],
+        "admissionStatusConsistent": true,
+        "admissionMismatchCount": 0
+      },
+      "objectiveActive": {
+        "count": 0,
+        "activeTotal": 0,
+        "nonObjectiveActiveCount": 0,
+        "objectiveEligibleKinds": [
+          "choice",
+          "multi"
+        ],
+        "mapHasKindField": false,
+        "bankKinds": [],
+        "closeoutFact": "SW-1-2 question-map 5 条全 needs-repair，无 active 客观题；样例题在隔离区；无节点卡；examChain 无 questionId 映射。",
+        "reviewStatus": "无 active 条目，无需 kind 判定（question-map 计数 active=0 → active 客观=0）"
+      },
+      "typesDefined": true,
+      "typesCount": 3,
+      "sample": {
+        "questionId": "deepen-KK.v1.json#items[40]",
+        "title": "原核生物判断",
+        "status": "quarantine",
+        "source": "content/quarantine/quiz/deepen-KK.v1.json",
+        "index": 40
+      },
+      "closeoutGaps": [
+        {
+          "id": "SW-1-2-G01",
+          "kind": "candidate-in-quarantine",
+          "owner": "P-400 / P-401"
+        },
+        {
+          "id": "SW-1-2-G02",
+          "kind": "needs-repair-items",
+          "owner": "P-402 / P-401"
+        },
+        {
+          "id": "SW-1-2-G03",
+          "kind": "no-node-card",
+          "owner": "P-402 / P-206"
+        },
+        {
+          "id": "SW-1-2-G04",
+          "kind": "no-exam-chain",
+          "owner": "P-206"
+        }
+      ],
+      "examChain": {
+        "status": "外部待闭（未通）",
+        "confirmed": false,
+        "usableAfterBackfill": false,
+        "directHitNow": false,
+        "questionIdMapping": false,
+        "primary": "P206-EXAM-0085",
+        "candidates": [
+          "P206-EXAM-0085",
+          "P206-EXAM-0059"
+        ],
+        "reviewStatus": "待核",
+        "questionCardMapPath": "content/knowledge/exam-structured/question-card-map.json",
+        "questionCardMapExists": false,
+        "note": "无 questionId 映射；样例题在隔离区；primary 缺 examples；reviewStatus=待核；不得写成已通；无 questionId 映射，本清单不写成已通"
+      },
+      "unlockPath": {
+        "repairOrAdmit": {
+          "owner": "P-400 / P-402 / P-401",
+          "request": "P-400 裁定隔离样例题 deepen-KK.v1.json#items[40]（原核生物判断）准入，或由 P-402 修复 5 条 needs-repair（均缺 missing-answer + missing-solution）；并补 SW-1-2 节点卡（当前无节点卡）；P-401 复核转 active。",
+          "missing": "missing-answer、missing-solution（5 条，缺答案与解析）或隔离样例题待准入；SW-1-2 无节点卡",
+          "nodeCardNote": "SW-1-2 无节点卡（closeout SW-1-2-G03，owner P-402 / P-206）",
+          "acceptance": "node 回执/P-210/check-four-subjects.mjs；node 回执/P-200/check-p210-question-card-map.mjs",
+          "status": "待核（外部 owner 动作，未关闭）"
+        },
+        "objectiveAdmission": {
+          "owner": "P-400 / P-402 / P-401",
+          "request": "准入隔离样例题或修复 5 条 needs-repair，使 SW-1-2 question-map active 客观≥1；P-401/主线合入 objective_attempt 并回传真实 attempt。",
+          "acceptance": "question-map SW-1-2 active 客观≥1；node 回执/P-210/check-four-subjects.mjs",
+          "status": "待核（外部 owner 动作，未关闭）"
+        },
+        "questionCardMap": {
+          "owner": "P-206 / P-300 / P-401",
+          "request": "在 content/knowledge/exam-structured/question-card-map.json 登记 SW-1-2 的题级 questionId 映射（当前文件不存在）；候选主卡 P206-EXAM-0085（reviewStatus=待核；候选 P206-EXAM-0085、P206-EXAM-0059）；P-401/主线合入 exam-chain 消费；无 questionId 映射前 exam chain 0/6 未通，不得写成已通。",
+          "primaryCandidate": "P206-EXAM-0085",
+          "candidates": [
+            "P206-EXAM-0085",
+            "P206-EXAM-0059"
+          ],
+          "acceptance": "question-card-map.json 存在且该 questionId 有 confirmed primaryExamId；node 回执/P-200/check-p210-question-card-map.mjs",
+          "status": "待核（题卡映射未确认）"
+        },
+        "runtimeAttempt": {
+          "owner": "P-401 / 主线",
+          "request": "主线合入 P-203 objective-attempt 写入与 E04 判分，接收真实答题/答错 attempt 证据；当前无真实 attempt，不得写成已通。",
+          "acceptance": "应用主线可回读真实 objective_attempt 记录；无真实 attempt 前证据/回炉仍外部待闭",
+          "status": "待核（主线运行态未合入）"
+        },
+        "relearnDependency": {
+          "owner": "P-201 / P-204",
+          "request": "待本学科出现≥1道 active 客观题且 P-401/主线回传真实答错 attempt 后，P-204 dueQueue/回炉映射到 P-201 todayPlan 并过 v0.4；当前 active 客观=0、真实 attempt 未写入、exam chain 0/6 未通，回炉仍外部待闭。",
+          "acceptance": "node 回执/P-201/check-today-plan.mjs（v0.4）+ P-204 次日真实回炉回执（尚待 owner）",
+          "status": "待闭（外部依赖，未关闭）"
+        }
+      },
+      "closureEffect": "不关闭任何格；仅供 owner 解锁排程，所有动作仍待核/待闭"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema": "shouzhong/p200/p208-p201-five-subject-adoption-status/v0.1",
+  "generatedAt": "2026-12-30T10:17:35.994Z",
+  "patchDraft": "回执/P-200/subagents/P206回填源级方案-20261230/p210-today-five-subject-patch/p210-today-five-subject-patch.json",
+  "patchDraftSha256": "4b6ed1c5939a86b9f18befcf701b4cae806b0ad45834d05d781d47eaef87f0fc",
+  "p208": {
+    "adopted": false,
+    "checkExit": 0,
+    "missing": [
+      "scope.sections.YW.core 未含 YW-1-1",
+      "scope.sections.YY.core 未含 YY-0-2",
+      "scope.sections.HX.core 未含 HX-1-2",
+      "scope.sections.SW.core 未含 SW-1-2",
+      "weekPlan[0].units 未含 YW-1-1",
+      "weekPlan[0].units 未含 YY-0-2",
+      "weekPlan[0].units 未含 WL-3-4",
+      "weekPlan[0].units 未含 HX-1-2",
+      "weekPlan[0].units 未含 SW-1-2"
+    ],
+    "state": {
+      "scopeSections": {
+        "SX": {
+          "core": [
+            "SX-4-4"
+          ],
+          "safe": [
+            "SX-4-5"
+          ]
+        },
+        "WL": {
+          "core": [
+            "WL-3-4"
+          ],
+          "safe": []
+        },
+        "HX": {
+          "core": [],
+          "safe": []
+        },
+        "SW": {
+          "core": [],
+          "safe": []
+        }
+      },
+      "weekPlan0Units": [
+        "SX-4-4"
+      ],
+      "slice": "SX-4-4",
+      "nextUnit": "SX-4-5"
+    }
+  },
+  "p201": {
+    "adopted": false,
+    "checkExit": 0,
+    "found": {},
+    "missing": [
+      "P-201 未找到 YW-1-1 的 adoptedPlan 样例（date=2026-12-30/capacityMin=30/2 items/R3/slice/source=g1-final-2027@2026-12-29.0）",
+      "P-201 未找到 YY-0-2 的 adoptedPlan 样例（date=2026-12-30/capacityMin=30/2 items/R3/slice/source=g1-final-2027@2026-12-29.0）",
+      "P-201 未找到 SX-4-4 的 adoptedPlan 样例（date=2026-12-30/capacityMin=30/2 items/R3/slice/source=g1-final-2027@2026-12-29.0）",
+      "P-201 未找到 WL-3-4 的 adoptedPlan 样例（date=2026-12-30/capacityMin=30/2 items/R3/slice/source=g1-final-2027@2026-12-29.0）",
+      "P-201 未找到 HX-1-2 的 adoptedPlan 样例（date=2026-12-30/capacityMin=30/2 items/R3/slice/source=g1-final-2027@2026-12-29.0）",
+      "P-201 未找到 SW-1-2 的 adoptedPlan 样例（date=2026-12-30/capacityMin=30/2 items/R3/slice/source=g1-final-2027@2026-12-29.0）"
+    ],
+    "scannedFiles": 1
+  },
+  "verdict": "PENDING",
+  "reasons": [
+    "P-208: scope.sections.YW.core 未含 YW-1-1",
+    "P-208: scope.sections.YY.core 未含 YY-0-2",
+    "P-208: scope.sections.HX.core 未含 HX-1-2",
+    "P-208: scope.sections.SW.core 未含 SW-1-2",
+    "P-208: weekPlan[0].units 未含 YW-1-1",
+    "P-208: weekPlan[0].units 未含 YY-0-2",
+    "P-208: weekPlan[0].units 未含 WL-3-4",
+    "P-208: weekPlan[0].units 未含 HX-1-2",
+    "P-208: weekPlan[0].units 未含 SW-1-2",
+    "P-201: P-201 未找到 YW-1-1 的 adoptedPlan 样例（date=2026-12-30/capacityMin=30/2 items/R3/slice/source=g1-final-2027@2026-12-29.0）",
+    "P-201: P-201 未找到 YY-0-2 的 adoptedPlan 样例（date=2026-12-30/capacityMin=30/2 items/R3/slice/source=g1-final-2027@2026-12-29.0）",
+    "P-201: P-201 未找到 SX-4-4 的 adoptedPlan 样例（date=2026-12-30/capacityMin=30/2 items/R3/slice/source=g1-final-2027@2026-12-29.0）",
+    "P-201: P-201 未找到 WL-3-4 的 adoptedPlan 样例（date=2026-12-30/capacityMin=30/2 items/R3/slice/source=g1-final-2027@2026-12-29.0）",
+    "P-201: P-201 未找到 HX-1-2 的 adoptedPlan 样例（date=2026-12-30/capacityMin=30/2 items/R3/slice/source=g1-final-2027@2026-12-29.0）",
+    "P-201: P-201 未找到 SW-1-2 的 adoptedPlan 样例（date=2026-12-30/capacityMin=30/2 items/R3/slice/source=g1-final-2027@2026-12-29.0）"
+  ],
+  "totals": {
+    "adoptedOwners": 0,
+    "totalOwners": 2,
+    "closedTODAYCells": 0,
+    "allTODAYCellsClosed": false
+  }
+}

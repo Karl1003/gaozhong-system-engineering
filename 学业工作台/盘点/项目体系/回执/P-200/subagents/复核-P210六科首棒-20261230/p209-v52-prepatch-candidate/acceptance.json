@@ -1,0 +1,618 @@
+{
+  "schema": "shouzhong/p200/p209-v52-isolated-acceptance/v0.1",
+  "generatedAt": "2026-12-30T10:02:34.423Z",
+  "returnDir": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate\\回件",
+  "formalBefore": {
+    "files": 45,
+    "bytes": 12568114,
+    "aggregate": "b90c97c9a42862de55082afab8c052a06064889a6aaa774c6a136d6b36db0a31",
+    "newest": "2026-12-30T03:38:04.000Z",
+    "matchesBaseline": true
+  },
+  "delivery": {
+    "zip": 1,
+    "deliveryNote": 1,
+    "qualityReviewV52": 1
+  },
+  "returnV2": {
+    "files": 46,
+    "bytes": 12978360,
+    "aggregate": "1f4d6ffca062c7f71fc1cc1cca41893b57338e39a2362b0d13fc912f19f70962",
+    "newest": "2026-12-30T10:02:27.238Z",
+    "rows": [
+      {
+        "path": "build-preview-v2.mjs",
+        "size": 290,
+        "sha256": "97eb236a6b8fcdeaf2d04c82c0020b008d97c040c4529944dfa31c0431681240"
+      },
+      {
+        "path": "check-preview-v2.mjs",
+        "size": 89628,
+        "sha256": "bc176f8d73b3b3845e88dc7b2fb72c4c771a094a0fcefbba29f9ee9284d8482e"
+      },
+      {
+        "path": "curation.mjs",
+        "size": 178687,
+        "sha256": "2ff1acb3d6b194c178156a34441db2b98023b7f051e51577548e7d5ccd77dc94"
+      },
+      {
+        "path": "essence.mjs",
+        "size": 16514,
+        "sha256": "e0aa8f19cbfd4d91f462a4d42a8f3888677fbb29246ffdf9b2b45a570e12efe6"
+      },
+      {
+        "path": "index.html",
+        "size": 11648100,
+        "sha256": "f8547d7c83f675a21efcbfcd21d192bf7798c929a2aa9c57a8758c1b6097c684"
+      },
+      {
+        "path": "quality-review-v48.json",
+        "size": 318388,
+        "sha256": "21b9577a3e2aece5aaff98e203ccfe3fd5fd868f8fccbe103941b4a24931efbe"
+      },
+      {
+        "path": "quality-review-v52.json",
+        "size": 330491,
+        "sha256": "74971ff0ea80b4f351ae7350bce744fe33f6451ebe6569fe0df8a2e1510b7ab9"
+      },
+      {
+        "path": "quality-review.mjs",
+        "size": 70061,
+        "sha256": "022d1bbbdb6e167bf94aca52f3d2f79167f97f596ba133b0c5eaead3e5767bb3"
+      },
+      {
+        "path": "report.json",
+        "size": 11107,
+        "sha256": "a65b54be920c788b36f01f74b4b8fd75c87fb10bf8bc56c7fd8685d262127980"
+      },
+      {
+        "path": "skill/p209-split-maintain/SKILL.md",
+        "size": 4402,
+        "sha256": "256faba02a5303b2e5d903a404d3583e31fc0ef17f4778888ca7b4abfe938ea2"
+      },
+      {
+        "path": "skill/p209-split-maintain/pitfalls.md",
+        "size": 4386,
+        "sha256": "05cda245ca9bab28c81433b8666c2343705b60c769b98b9f4340ee518e336a63"
+      },
+      {
+        "path": "skill/p209-split-maintain/scripts/重建并校验.mjs",
+        "size": 4424,
+        "sha256": "4b79de0e536d8fac1b50faaf4790b48a2da2eec0d7c49f2a46651f2324bf8b02"
+      },
+      {
+        "path": "skill/p209-split-maintain/workflow.md",
+        "size": 5060,
+        "sha256": "b324bf32fe2384adb8c9d24de7b2efc6ef31600c4c2c437be19d5b2c19f8f522"
+      },
+      {
+        "path": "拆分映射表.md",
+        "size": 13949,
+        "sha256": "18fd8ee86eafa16a10160739a505fae7e2c89d46c7fc8d93f31f91f56025c2ed"
+      },
+      {
+        "path": "源码/内容/九面.mjs",
+        "size": 4553,
+        "sha256": "57ec5f92b9b04914f746a7a8983fa157aa6a384f82a79a9240e04b50e4db1f8b"
+      },
+      {
+        "path": "源码/内容/考法.mjs",
+        "size": 7714,
+        "sha256": "83817888ed500b1519662bb76b7feca12a8b65e180e87c32347d1e458b7c80ee"
+      },
+      {
+        "path": "源码/内容/覆盖.mjs",
+        "size": 2518,
+        "sha256": "9b3bbb467e13d44e8071cb5380c49d803075b954680a109f193c9e399e058dd4"
+      },
+      {
+        "path": "源码/内容/计划.mjs",
+        "size": 1376,
+        "sha256": "dae0b408dc2861d49f87c934be4c52ca6c9b95279dfe8605c4644f825e8c51e9"
+      },
+      {
+        "path": "源码/报告/内部检查.mjs",
+        "size": 18714,
+        "sha256": "a2a581d4670991dee08433c3048a615b5c285be04f9ed0ca618a83454e51c9b0"
+      },
+      {
+        "path": "源码/报告/写出.mjs",
+        "size": 1267,
+        "sha256": "018ee57f4ce4f9aa1e5c8854e003594f84a4238d3c737716dfa4e42f1c28c934"
+      },
+      {
+        "path": "源码/报告/报告.mjs",
+        "size": 5672,
+        "sha256": "dec7a62f47556810b73281e6558083b337c96a953dbaa009edcca5d1bb7ce6ca"
+      },
+      {
+        "path": "源码/数据/统计.mjs",
+        "size": 2479,
+        "sha256": "76f9b52e9125f6bc1b822b5ff34d124f5025ebcc70726dc5e6835eca7a8c46d3"
+      },
+      {
+        "path": "源码/数据/读取.mjs",
+        "size": 3269,
+        "sha256": "c7ae94613d9081b680d1051cb0cf6e0473836ea970a6eaf6eb5f4eb0a3f9ce22"
+      },
+      {
+        "path": "源码/样式/页面.mjs",
+        "size": 45761,
+        "sha256": "e05414f3257cc5abf5485bc5437c97e0c67a6381ea9b28bbf5d9832b52440b36"
+      },
+      {
+        "path": "源码/模板/作战台.mjs",
+        "size": 21239,
+        "sha256": "ee40d12f777859e59f6e101b142e846a16a73763f780877a786949d26e74028d"
+      },
+      {
+        "path": "源码/模板/弹层.mjs",
+        "size": 3429,
+        "sha256": "a03af45745b6f02aee804e3d02eac34dc07ca653e7066b59f2475bf3f4971da1"
+      },
+      {
+        "path": "源码/模板/文档.mjs",
+        "size": 269,
+        "sha256": "6f4cd4c501b165f94ff5c10d5b3c05081e63f144ce0d126328a74ff2cfade380"
+      },
+      {
+        "path": "源码/模板/页头.mjs",
+        "size": 7672,
+        "sha256": "2cb24b3a474a5a51265f40cf315ce7746eaf688b828c555ce5177c564891b27e"
+      },
+      {
+        "path": "源码/浏览器/会话.mjs",
+        "size": 1360,
+        "sha256": "ceac31e8c925efd3bd22d866eeaf0db812e6a47af6c71d61d23158d8bf7ecb16"
+      },
+      {
+        "path": "源码/浏览器/分区事件.mjs",
+        "size": 4405,
+        "sha256": "ed86deb4d796564dd023384623e1a25fcdd5727ca6f0d33473b4d5a538ce1cae"
+      },
+      {
+        "path": "源码/浏览器/卡点.mjs",
+        "size": 17690,
+        "sha256": "7cdc261ffee82ef86137566075136c33f11f8a825147873ebbdf9696047c246b"
+      },
+      {
+        "path": "源码/浏览器/回炉.mjs",
+        "size": 12930,
+        "sha256": "b8d6542df73cfea7ed84378ba0056269d44088a961bb521f759f26f74fa856dc"
+      },
+      {
+        "path": "源码/浏览器/备份.mjs",
+        "size": 3546,
+        "sha256": "bf8b886bc28dea8f5b7523e32b3a79850f9e0283902a48dae5f0f152cea908ea"
+      },
+      {
+        "path": "源码/浏览器/备份事件.mjs",
+        "size": 3069,
+        "sha256": "5e7df8d465474560bc31460ca50007be46e64f0fa9b0d7fc40129133c91bc404"
+      },
+      {
+        "path": "源码/浏览器/外壳.mjs",
+        "size": 2490,
+        "sha256": "219d15eaea4a5ebb5bbd16daae93e33e441f9b7865ae6d55afd928f11efb7a55"
+      },
+      {
+        "path": "源码/浏览器/存储.mjs",
+        "size": 4164,
+        "sha256": "ccf2a6ad04043ec145fa17cf2c306ad8e190a83f6836ed6be23dda1777bd6dc0"
+      },
+      {
+        "path": "源码/浏览器/学习操作.mjs",
+        "size": 6133,
+        "sha256": "4e3cf656676fdb91057a04dcb245266578f5b737146d7f791aadd895729fd7de"
+      },
+      {
+        "path": "源码/浏览器/战报.mjs",
+        "size": 10061,
+        "sha256": "9ad616233f6560264d0343af3049b85830114f18465841e43883032b44742dc2"
+      },
+      {
+        "path": "源码/浏览器/筛选.mjs",
+        "size": 7811,
+        "sha256": "35bc1515d1bc3ddf6dcf67e484012c464b17d8f7c8c3fadd4ab54da2b825e795"
+      },
+      {
+        "path": "源码/浏览器/组合.mjs",
+        "size": 1015,
+        "sha256": "97b8f243cc9e84f36442a3f309526e3837ca45357d9c646b964acf505e0c4e31"
+      },
+      {
+        "path": "源码/浏览器/自测.mjs",
+        "size": 57338,
+        "sha256": "c8182e07f866a7fcd25558280f4beec8677687e126b21a9b6658fd9ac94f0833"
+      },
+      {
+        "path": "源码/浏览器/讲弹层.mjs",
+        "size": 7231,
+        "sha256": "0eaf223f8bfcf5c2c5bacd938def0fbf1a265e48ce85f2e7b6559bd78c6f9a5a"
+      },
+      {
+        "path": "源码/浏览器/运行时.mjs",
+        "size": 2274,
+        "sha256": "c8d721d597e955cd22d92188ab481dec8fe87ee325f987c377ec5839d7bc5dcc"
+      },
+      {
+        "path": "源码/编排.mjs",
+        "size": 1817,
+        "sha256": "da2c791ba09ee238ba10d2bf974c82be794ae0a288997cc694e2edb49c6f0b1d"
+      },
+      {
+        "path": "源码/路径.mjs",
+        "size": 248,
+        "sha256": "d857f629fcfab23a76562213e0041ed317f57f828cf24c98c42d05f7f9fc4873"
+      },
+      {
+        "path": "验证日志.md",
+        "size": 13359,
+        "sha256": "1c1528a110b1a659c1cd86d4a863dcfec5efcf24ad478e7381a1ed7502e0922a"
+      }
+    ]
+  },
+  "diffVsFormal": {
+    "changed": [
+      "check-preview-v2.mjs",
+      "curation.mjs",
+      "index.html",
+      "quality-review.mjs",
+      "report.json",
+      "skill/p209-split-maintain/SKILL.md",
+      "skill/p209-split-maintain/pitfalls.md",
+      "skill/p209-split-maintain/scripts/重建并校验.mjs",
+      "skill/p209-split-maintain/workflow.md",
+      "拆分映射表.md",
+      "源码/报告/内部检查.mjs",
+      "源码/报告/写出.mjs",
+      "源码/报告/报告.mjs",
+      "源码/样式/页面.mjs",
+      "源码/模板/作战台.mjs",
+      "源码/模板/页头.mjs",
+      "源码/浏览器/分区事件.mjs",
+      "源码/浏览器/回炉.mjs",
+      "源码/浏览器/备份.mjs",
+      "源码/浏览器/备份事件.mjs",
+      "源码/浏览器/学习操作.mjs",
+      "源码/浏览器/自测.mjs",
+      "源码/浏览器/讲弹层.mjs",
+      "源码/浏览器/运行时.mjs",
+      "验证日志.md"
+    ],
+    "added": [
+      "quality-review-v52.json"
+    ],
+    "removed": []
+  },
+  "runs": {
+    "bundled": {
+      "build": {
+        "script": "build-preview-v2.mjs",
+        "exit": 0,
+        "error": null,
+        "tail": [
+          "P-209 v5.2 preview written: bytes=11648100 sha256=f8547d7c83f675a21efcbfcd21d192bf7798c929a2aa9c57a8758c1b6097c684 daysLeft=26 methods=825 boards=35 missingRows=204 essence={\"total\":825,\"withEssence\":825,\"withPath\":825,\"fromSteps\":812,\"curatedFallback\":13,\"gap\":0,\"withAngles\":825,\"withTraps\":825,\"withMothers\":825,\"examplesMissing\":192,\"authored\":825,\"withSourceMeaning\":825,\"withCoord\":825,\"coordBoundary\":825,\"maxEssenceLength\":125,\"maxEssenceId\":\"P206-EXAM-0814\"} lecture={\"total\":825,\"withScript\":825,\"gap\":0,\"curatedNote\":13,\"exampleMissing\":192,\"authored\":825,\"withSourceMeaning\":825,\"withCoord\":825,\"coordBoundary\":825,\"minChars\":617,\"maxChars\":1099,\"maxCharsId\":\"P206-EXAM-0759\",\"medianChars\":734,\"paragraphs6\":825,\"withLevelClosing\":825,\"closingByLevel\":{\"必掌握\":572,\"掌握\":149,\"了解\":104}} curation={\"fieldFixed\":23,\"textFixed\":2,\"nameFixed\":4,\"authored\":825} coverage={\"total\":825,\"authored\":825,\"mustTotal\":572,\"mustAuthored\":572,\"remaining\":0,\"bySubject\":{\"语文\":{\"total\":46,\"authored\":46,\"mustTotal\":38,\"mustAuthored\":38},\"数学\":{\"total\":76,\"authored\":76,\"mustTotal\":48,\"mustAuthored\":48},\"英语\":{\"total\":68,\"authored\":68,\"mustTotal\":45,\"mustAuthored\":45},\"物理\":{\"total\":363,\"authored\":363,\"mustTotal\":255,\"mustAuthored\":255},\"化学\":{\"total\":15,\"authored\":15,\"mustTotal\":13,\"mustAuthored\":13},\"生物\":{\"total\":251,\"authored\":251,\"mustTotal\":169,\"mustAuthored\":169},\"未分科\":{\"total\":6,\"authored\":6,\"mustTotal\":4,\"mustAuthored\":4}},\"byLevel\":{\"必掌握\":{\"total\":572,\"authored\":572},\"掌握\":{\"total\":149,\"authored\":149},\"了解\":{\"total\":104,\"authored\":104}}} quality={\"total\":825,\"withCore\":825,\"unique\":825,\"duplicates\":0,\"empty\":0,\"minLen\":33,\"p25Len\":56,\"medianLen\":62,\"p75Len\":71,\"maxLen\":129,\"avgLen\":64.9,\"over100\":19,\"placeholders\":0,\"badEnd\":0,\"unbalanced\":0} review={\"structureChecked\":825,\"long\":19,\"wordingVariant\":15,\"priorityChecked\":34,\"spotChecked\":10,\"secondBatch\":20,\"thirdBatch\":20,\"fourthBatch\":20,\"fifthBatch\":20,\"sixthBatch\":20,\"seventhBatch\":20,\"eighthBatch\":20,\"ninthBatch\":20,\"tenthBatch\":20,\"eleventhBatch\":20,\"twelfthBatch\":20,\"factChecked\":264,\"structuralOnly\":561,\"defects\":0,\"verdictCounts\":{\"pass\":264}}",
+          "checks {\"subjects6\":true,\"methodRows825\":true,\"articles825\":true,\"missingPlaceholders218\":true,\"essence825\":true,\"essencePath825\":true,\"essenceCurated13\":true,\"essenceBlocks825\":true,\"lecture825\":true,\"coord825\":true,\"sourceMeaning825\":true,\"authored\":true,\"coverageAll825\":true,\"quality825\":true,\"levelFilter825\":true,\"levelClosing825\":true,\"qualityReview264\":true,\"quizRubric3\":true,\"selfCheckUi\":true,\"gapDrillUi\":true,\"today3Ui\":true,\"chainProgressUi\":true,\"talkLevelUi\":true,\"fieldFix\":true,\"talkUi\":true,\"nineFaces54\":true,\"gapFaces2\":true,\"todayLogUi\":true,\"backupUi\":true,\"weekLogUi\":true,\"weekKeyUi\":true,\"gapSubjectUi\":true,\"gapClearUi\":true,\"zoneLayout\":true,\"dataLink\":true,\"borrowDigest\":true,\"v50Review\":true,\"v50BoardTop\":true,\"v50ViewMemory\":true,\"v51ReviewFlow\":true,\"v51BoardSubject\":true,\"v51BackupView\":true,\"v52FutureClick\":true,\"v52BoardKeyboard\":true,\"v52BackupOption\":true,\"v52QualityReview\":true,\"noExternal\":true}"
+        ],
+        "bytes": "11648100",
+        "sha256": "f8547d7c83f675a21efcbfcd21d192bf7798c929a2aa9c57a8758c1b6097c684",
+        "checks": {
+          "subjects6": true,
+          "methodRows825": true,
+          "articles825": true,
+          "missingPlaceholders218": true,
+          "essence825": true,
+          "essencePath825": true,
+          "essenceCurated13": true,
+          "essenceBlocks825": true,
+          "lecture825": true,
+          "coord825": true,
+          "sourceMeaning825": true,
+          "authored": true,
+          "coverageAll825": true,
+          "quality825": true,
+          "levelFilter825": true,
+          "levelClosing825": true,
+          "qualityReview264": true,
+          "quizRubric3": true,
+          "selfCheckUi": true,
+          "gapDrillUi": true,
+          "today3Ui": true,
+          "chainProgressUi": true,
+          "talkLevelUi": true,
+          "fieldFix": true,
+          "talkUi": true,
+          "nineFaces54": true,
+          "gapFaces2": true,
+          "todayLogUi": true,
+          "backupUi": true,
+          "weekLogUi": true,
+          "weekKeyUi": true,
+          "gapSubjectUi": true,
+          "gapClearUi": true,
+          "zoneLayout": true,
+          "dataLink": true,
+          "borrowDigest": true,
+          "v50Review": true,
+          "v50BoardTop": true,
+          "v50ViewMemory": true,
+          "v51ReviewFlow": true,
+          "v51BoardSubject": true,
+          "v51BackupView": true,
+          "v52FutureClick": true,
+          "v52BoardKeyboard": true,
+          "v52BackupOption": true,
+          "v52QualityReview": true,
+          "noExternal": true
+        },
+        "checksFalse": []
+      },
+      "report": {
+        "version": "v5.2",
+        "schema": "p209-exam-fusion/v5.2",
+        "review": {
+          "grades": [
+            "good",
+            "hard"
+          ],
+          "gradeField": "clearedLog.days[date][i].grade",
+          "ladder": [
+            1,
+            3,
+            7
+          ],
+          "hardIntervalDays": 1,
+          "dueRule": "latestGrade=hard → +1 天；否则按达标日数 1 / 3 / 7 天",
+          "flow": "今日回炉到期 → 弹层提示 → 我讲清楚了 / 讲得磕绊，明天再练 → 更新下次到期并实时刷新今日回炉数",
+          "flowCounts": "今日战报与 Markdown 战报每条追加「已清 N 次 / 达标 N 次」；总览回炉队列追加「未来 7 天」预告，昨天磕绊今天自动回到到期队列（磕绊复练）",
+          "flowRule": "clearedLabel 从 clearedHistory 取 days.length / goodDays.length；reviewModel.future 按 daysUntil 升序；hard 最后档 +1 天",
+          "futureClickable": true,
+          "futureModeRule": "提前自测按今天重排，不覆盖原排期字段；只写 clearedLog 一处"
+        },
+        "boardPanoramaKeys": [
+          "ranges",
+          "allGroups",
+          "default",
+          "subjectFilter",
+          "keyboard",
+          "focusReturn",
+          "note"
+        ],
+        "filterMemoryKeys": [
+          "key",
+          "fields",
+          "restore",
+          "backup"
+        ],
+        "qualityReview": null
+      },
+      "check": {
+        "script": "check-preview-v2.mjs",
+        "exit": 0,
+        "error": null,
+        "tail": [
+          "  PASS v5.1 筛选随备份迁移：buildBackup 带 view（version 1，含 boardSubj），applyBackup 校验后恢复并计入 res.view，导入提示「筛选记忆 已恢复」",
+          "  PASS v5.1 迭代沉淀：开源借鉴清单 v2 记录 v5.0 Skill 门禁实测与 v5.1 新对照（Anki 预告/过滤、APG aria-pressed、备份带视图），两份 Skill 副本一致",
+          "  PASS v5.2 未来预告直达回炉：button/aria-label/提前练入口、future 模式 banner、good/hard 从今天重排且只写 clearedLog",
+          "  PASS v5.2 薄弱板块键盘：按科 toolbar roving tabindex、唯一 aria-pressed、回焦与全部 36 组 region 滚动",
+          "  PASS v5.2 备份筛选可选：默认含 view、可取消且整键不出现、导入保留当前筛选并提示未包含、兼容旧备份",
+          "  PASS v5.2 质量事实审校 244→264：第十二批 20 条逐条有源、有结论、有 note，5 条修正复审后落盘",
+          "  PASS v5.2 维护 Skill 与一键门禁同步：模块落点、v5.2 口径、v12/264 审校与可执行重建脚本",
+          "  PASS 离线自包含：无外链脚本/样式/字体/图片，无 fetch/XHR/import，无 http(s)",
+          "    渲染器：Edge",
+          "  PASS DOM 渲染（Edge 优先、Edge 零输出时 Electron 备用并如实打印）：无控制台错误，默认筛选数学=76 可见/749 隐藏，备注「仅看有缺口（204 条）」",
+          "    渲染器：Edge",
+          "  PASS DOM 自测模式（?selftest=1；Edge/备用 Chromium 由上方渲染器行标明）v5.2（含 future-click / board-keyboard / backup-view-option）：必掌握层先「还卡住」记 3 条卡点并提示→勾满 3/3 后已讲出 1 且卡点清除、今日战报显示「今日已清 1 条」与交集运算→下一条→层级筛选（数学 了解 12 / 掌握 16 / 必掌握 48 → 全部层级+必掌握 572 → 全部层级 825 → 数学 76）→搜索「万有引力定律」→了解层只勾 2/3 标「还卡住」记第 3 条卡点且列表可重讲、按科看卡点切到物理后统计与提示同步、切回全部→审校清单「看卡」自动切全部并打开→只练卡点（仅显示 1 条）→Top 卡点筛选「会辨析」→卡点连讲打开了解层自测并回显上次卡点→补勾+已讲出后卡点清零、显示 0 条且卡点连讲禁用→退出卡点训练回到 825 条→今日先清 3 条（4 条卡点按 必掌握/缺口/最近 排序取前 3，重标卡点后今日战报回 0 条）→按科看卡点数学 2 条/物理 2 条筛选正确→切「按科各 1 条」显示「今日按科先清 2 科」（数学/物理各 1）→切回全局 Top3→按序连讲打开第 1 条并显示已清 0/3→清第 1 条显示 1/4、新补位徽章＋「自动补位 1 条：火箭的质量比」提示且第 4 条自动并入队列、今日战报 1 条→启动按科连讲并验证两套会话并存→模拟刷新后按科显示「按科清单未完成：已清 0 / 2 条」与「继续按科清单（剩 2 条）」→切回全局显示「今日清单未完成：已清 1 / 4 条」与「继续今日清单（剩 3 条）」→点继续打开补位后第 1 条并回显上次卡点→依次清 3 条到 4/4、今日战报 4 条→关闭弹层点「收尾上次连讲（已清完）」显示「上次连讲完成：4 / 4 条卡点已清」并清除续接键→校验 7 天柱状条（今日高亮 4 条、roving tabindex 只在今日柱）与可折叠明细、buildTodaySummary 含今日 4 条/近 7 天 4 条/卡点已清空、buildTodaySummaryMarkdown 含标题/今日已清/近 7 天表格/今天行/收工句、复制 Markdown 按钮存在→点今日柱展开当天已清 4 条明细（含交集运算与「（今天）」、柱高亮 aria-pressed）再点收起→键盘 ← 到昨天零条提示并回焦、→ 回今天、Home 到 7 天前、End 回今天、Esc 收起回焦今日柱→导出备份快照校验 4 条 ok＋4 条今日流水（version 5.1，带 view 筛选记忆）→清空状态后 7 天柱状条归零、粘贴备份点「导入合并」恢复 4 条 ok、进度已讲出 4、今日战报 4 条与成功提示（筛选记忆随备份恢复）→重标数学 2 条/物理 1 条：选数学出现「清空数学卡点」、点一下弹两步确认栏、取消保留 2 条、再确认清空数学 2 条且物理 1 条卡点/已讲出 1/今日战报 1 条保留、清空回执出现并在切到物理后清除→回全部出现「清空全部卡点」、点一下弹确认栏（文案含已讲出、自测记录与今日战报保留）、取消保留、再确认清空全部 1 条且已讲出 1/今日战报 1 条保留、回执与无卡点状态、按钮消失→v4.9 五区键盘切区（→ 今日/End 审校/Home 总览/← 环回审校并回焦）→历史 2 天清题按 1/3/7 天间隔到期为今天（回炉 1 条），点回炉打开弹层显示「集合、逻辑与数系」「同板块 14 条」「今天回炉」并切我先讲→点同板块切到全库数学 SX-B01 筛选 14 条→清板块筛选回数学 76 条→总览薄弱板块显示 WL-B02 振动与波「卡 1 / 36」，切到全部 36 组后按物理过滤仅显示物理板块、再切回全部，点入物理 WL-B02 显示 36 条→回总览点数学科卡回数学 76 条→Markdown 含 YAML frontmatter type/date/tags/review_due 与任务清单→卡点清零、筛选与五区复位，data-selftest=ok 且无未捕获错误",
+          "  PASS 原卡本义完整边界（v3.4）：540 条含分号的多重边界整句保留，不再截到分号前；提取文本逐条为 original.value 子串且止于句号",
+          "check-preview-v2: PASS（44 项；825 讲透 + 825 原卡本义（540 条多重边界整句）+ 825 名师本质句（825/825 全库覆盖，必掌握 572/572）+ 质量体检 825/825 + 审校 264 条 0 缺陷（长句 19 + 措辞变体 15 + 抽查 10 + 第二批 20 + 第三批 20 + 第四批 20 + 第五批 20 + 第六批 20 + 第七批 20 + 第八批 20 + 第九批 20 + 第十批 20 + 第十一批 20 + 第十二批 20，化学 15/15 全审）+ 层级筛选 必掌握 572 / 掌握 149 / 了解 104 + 825 口述稿分层收束 + 分层自测 3 条达标线×3 档 + 自测卡点 rubric 条目沉淀 + 错因训练闭环（按科看卡点只练/连讲按科限定 / 单科与全部两步确认清卡 / Top 卡点筛选 / 只练卡点 / 卡点连讲 / 今日先清 3 条双模式：全局 Top3 与按科各 1 条 / 清空自动补位徽章＋提示＋并入连讲 / 今日清单与按科清单双会话跨刷新续接 / 近 7 天柱状战报点柱看当天明细＋键盘 ← → / Home / End 切天与 Esc 收起＋折叠明细＋复制今日小结＋复制 Markdown 小结＋今日已清 / 学习档案导出备份＋导入合并恢复）+ 五区分层信息布局（APG Tabs 键盘切区 / 默认总览 / 其余四区 hidden）+ 36 板块数据互联（825 行带 boardId 与板块名 / 薄弱板块 Top5 / 全库板块筛选 / 弹层同板块联动 / 1·3·7 天回炉队列）+ 开源消化（FSRS / APG Tabs / Shneiderman / Obsidian Daily Note / Anthropic Skills / 高考公开数据集线索；Markdown YAML frontmatter）+ 825 六段 / 812 原卡步骤 + 13 整理主线 / 54 面 / 2 缺口 / 218 占位 / 11648100 B）"
+        ],
+        "bytes": null,
+        "sha256": null,
+        "checks": null,
+        "checksFalse": null
+      }
+    },
+    "currentContent": {
+      "build": {
+        "script": "build-preview-v2.mjs",
+        "exit": 0,
+        "error": null,
+        "tail": [
+          "P-209 v5.2 preview written: bytes=11647438 sha256=c72caff94d4be92f9fb715e80392947c3a61b34dfd768f51ff7265cddac30ebd daysLeft=26 methods=825 boards=35 missingRows=204 essence={\"total\":825,\"withEssence\":825,\"withPath\":825,\"fromSteps\":812,\"curatedFallback\":13,\"gap\":0,\"withAngles\":825,\"withTraps\":825,\"withMothers\":825,\"examplesMissing\":192,\"authored\":825,\"withSourceMeaning\":825,\"withCoord\":825,\"coordBoundary\":825,\"maxEssenceLength\":125,\"maxEssenceId\":\"P206-EXAM-0814\"} lecture={\"total\":825,\"withScript\":825,\"gap\":0,\"curatedNote\":13,\"exampleMissing\":192,\"authored\":825,\"withSourceMeaning\":825,\"withCoord\":825,\"coordBoundary\":825,\"minChars\":617,\"maxChars\":1099,\"maxCharsId\":\"P206-EXAM-0759\",\"medianChars\":734,\"paragraphs6\":825,\"withLevelClosing\":825,\"closingByLevel\":{\"必掌握\":572,\"掌握\":149,\"了解\":104}} curation={\"fieldFixed\":23,\"textFixed\":2,\"nameFixed\":4,\"authored\":825} coverage={\"total\":825,\"authored\":825,\"mustTotal\":572,\"mustAuthored\":572,\"remaining\":0,\"bySubject\":{\"语文\":{\"total\":46,\"authored\":46,\"mustTotal\":38,\"mustAuthored\":38},\"数学\":{\"total\":76,\"authored\":76,\"mustTotal\":48,\"mustAuthored\":48},\"英语\":{\"total\":68,\"authored\":68,\"mustTotal\":45,\"mustAuthored\":45},\"物理\":{\"total\":363,\"authored\":363,\"mustTotal\":255,\"mustAuthored\":255},\"化学\":{\"total\":15,\"authored\":15,\"mustTotal\":13,\"mustAuthored\":13},\"生物\":{\"total\":251,\"authored\":251,\"mustTotal\":169,\"mustAuthored\":169},\"未分科\":{\"total\":6,\"authored\":6,\"mustTotal\":4,\"mustAuthored\":4}},\"byLevel\":{\"必掌握\":{\"total\":572,\"authored\":572},\"掌握\":{\"total\":149,\"authored\":149},\"了解\":{\"total\":104,\"authored\":104}}} quality={\"total\":825,\"withCore\":825,\"unique\":825,\"duplicates\":0,\"empty\":0,\"minLen\":33,\"p25Len\":56,\"medianLen\":62,\"p75Len\":71,\"maxLen\":129,\"avgLen\":64.9,\"over100\":19,\"placeholders\":0,\"badEnd\":0,\"unbalanced\":0} review={\"structureChecked\":825,\"long\":19,\"wordingVariant\":15,\"priorityChecked\":34,\"spotChecked\":10,\"secondBatch\":20,\"thirdBatch\":20,\"fourthBatch\":20,\"fifthBatch\":20,\"sixthBatch\":20,\"seventhBatch\":20,\"eighthBatch\":20,\"ninthBatch\":20,\"tenthBatch\":20,\"eleventhBatch\":20,\"twelfthBatch\":20,\"factChecked\":264,\"structuralOnly\":561,\"defects\":0,\"verdictCounts\":{\"pass\":264}}",
+          "checks {\"subjects6\":true,\"methodRows825\":true,\"articles825\":true,\"missingPlaceholders218\":true,\"essence825\":true,\"essencePath825\":true,\"essenceCurated13\":true,\"essenceBlocks825\":true,\"lecture825\":true,\"coord825\":true,\"sourceMeaning825\":true,\"authored\":true,\"coverageAll825\":true,\"quality825\":true,\"levelFilter825\":true,\"levelClosing825\":true,\"qualityReview264\":true,\"quizRubric3\":true,\"selfCheckUi\":true,\"gapDrillUi\":true,\"today3Ui\":true,\"chainProgressUi\":true,\"talkLevelUi\":true,\"fieldFix\":true,\"talkUi\":true,\"nineFaces54\":true,\"gapFaces2\":true,\"todayLogUi\":true,\"backupUi\":true,\"weekLogUi\":true,\"weekKeyUi\":true,\"gapSubjectUi\":true,\"gapClearUi\":true,\"zoneLayout\":true,\"dataLink\":true,\"borrowDigest\":true,\"v50Review\":true,\"v50BoardTop\":true,\"v50ViewMemory\":true,\"v51ReviewFlow\":true,\"v51BoardSubject\":true,\"v51BackupView\":true,\"v52FutureClick\":true,\"v52BoardKeyboard\":true,\"v52BackupOption\":true,\"v52QualityReview\":true,\"noExternal\":true}"
+        ],
+        "bytes": "11647438",
+        "sha256": "c72caff94d4be92f9fb715e80392947c3a61b34dfd768f51ff7265cddac30ebd",
+        "checks": {
+          "subjects6": true,
+          "methodRows825": true,
+          "articles825": true,
+          "missingPlaceholders218": true,
+          "essence825": true,
+          "essencePath825": true,
+          "essenceCurated13": true,
+          "essenceBlocks825": true,
+          "lecture825": true,
+          "coord825": true,
+          "sourceMeaning825": true,
+          "authored": true,
+          "coverageAll825": true,
+          "quality825": true,
+          "levelFilter825": true,
+          "levelClosing825": true,
+          "qualityReview264": true,
+          "quizRubric3": true,
+          "selfCheckUi": true,
+          "gapDrillUi": true,
+          "today3Ui": true,
+          "chainProgressUi": true,
+          "talkLevelUi": true,
+          "fieldFix": true,
+          "talkUi": true,
+          "nineFaces54": true,
+          "gapFaces2": true,
+          "todayLogUi": true,
+          "backupUi": true,
+          "weekLogUi": true,
+          "weekKeyUi": true,
+          "gapSubjectUi": true,
+          "gapClearUi": true,
+          "zoneLayout": true,
+          "dataLink": true,
+          "borrowDigest": true,
+          "v50Review": true,
+          "v50BoardTop": true,
+          "v50ViewMemory": true,
+          "v51ReviewFlow": true,
+          "v51BoardSubject": true,
+          "v51BackupView": true,
+          "v52FutureClick": true,
+          "v52BoardKeyboard": true,
+          "v52BackupOption": true,
+          "v52QualityReview": true,
+          "noExternal": true
+        },
+        "checksFalse": []
+      },
+      "report": {
+        "version": "v5.2",
+        "schema": "p209-exam-fusion/v5.2",
+        "review": {
+          "grades": [
+            "good",
+            "hard"
+          ],
+          "gradeField": "clearedLog.days[date][i].grade",
+          "ladder": [
+            1,
+            3,
+            7
+          ],
+          "hardIntervalDays": 1,
+          "dueRule": "latestGrade=hard → +1 天；否则按达标日数 1 / 3 / 7 天",
+          "flow": "今日回炉到期 → 弹层提示 → 我讲清楚了 / 讲得磕绊，明天再练 → 更新下次到期并实时刷新今日回炉数",
+          "flowCounts": "今日战报与 Markdown 战报每条追加「已清 N 次 / 达标 N 次」；总览回炉队列追加「未来 7 天」预告，昨天磕绊今天自动回到到期队列（磕绊复练）",
+          "flowRule": "clearedLabel 从 clearedHistory 取 days.length / goodDays.length；reviewModel.future 按 daysUntil 升序；hard 最后档 +1 天",
+          "futureClickable": true,
+          "futureModeRule": "提前自测按今天重排，不覆盖原排期字段；只写 clearedLog 一处"
+        },
+        "boardPanoramaKeys": [
+          "ranges",
+          "allGroups",
+          "default",
+          "subjectFilter",
+          "keyboard",
+          "focusReturn",
+          "note"
+        ],
+        "filterMemoryKeys": [
+          "key",
+          "fields",
+          "restore",
+          "backup"
+        ],
+        "qualityReview": null
+      },
+      "check": {
+        "script": "check-preview-v2.mjs",
+        "exit": 0,
+        "error": null,
+        "tail": [
+          "  PASS v5.1 筛选随备份迁移：buildBackup 带 view（version 1，含 boardSubj），applyBackup 校验后恢复并计入 res.view，导入提示「筛选记忆 已恢复」",
+          "  PASS v5.1 迭代沉淀：开源借鉴清单 v2 记录 v5.0 Skill 门禁实测与 v5.1 新对照（Anki 预告/过滤、APG aria-pressed、备份带视图），两份 Skill 副本一致",
+          "  PASS v5.2 未来预告直达回炉：button/aria-label/提前练入口、future 模式 banner、good/hard 从今天重排且只写 clearedLog",
+          "  PASS v5.2 薄弱板块键盘：按科 toolbar roving tabindex、唯一 aria-pressed、回焦与全部 36 组 region 滚动",
+          "  PASS v5.2 备份筛选可选：默认含 view、可取消且整键不出现、导入保留当前筛选并提示未包含、兼容旧备份",
+          "  PASS v5.2 质量事实审校 244→264：第十二批 20 条逐条有源、有结论、有 note，5 条修正复审后落盘",
+          "  PASS v5.2 维护 Skill 与一键门禁同步：模块落点、v5.2 口径、v12/264 审校与可执行重建脚本",
+          "  PASS 离线自包含：无外链脚本/样式/字体/图片，无 fetch/XHR/import，无 http(s)",
+          "    渲染器：Edge",
+          "  PASS DOM 渲染（Edge 优先、Edge 零输出时 Electron 备用并如实打印）：无控制台错误，默认筛选数学=76 可见/749 隐藏，备注「仅看有缺口（204 条）」",
+          "    渲染器：Edge",
+          "  PASS DOM 自测模式（?selftest=1；Edge/备用 Chromium 由上方渲染器行标明）v5.2（含 future-click / board-keyboard / backup-view-option）：必掌握层先「还卡住」记 3 条卡点并提示→勾满 3/3 后已讲出 1 且卡点清除、今日战报显示「今日已清 1 条」与交集运算→下一条→层级筛选（数学 了解 12 / 掌握 16 / 必掌握 48 → 全部层级+必掌握 572 → 全部层级 825 → 数学 76）→搜索「万有引力定律」→了解层只勾 2/3 标「还卡住」记第 3 条卡点且列表可重讲、按科看卡点切到物理后统计与提示同步、切回全部→审校清单「看卡」自动切全部并打开→只练卡点（仅显示 1 条）→Top 卡点筛选「会辨析」→卡点连讲打开了解层自测并回显上次卡点→补勾+已讲出后卡点清零、显示 0 条且卡点连讲禁用→退出卡点训练回到 825 条→今日先清 3 条（4 条卡点按 必掌握/缺口/最近 排序取前 3，重标卡点后今日战报回 0 条）→按科看卡点数学 2 条/物理 2 条筛选正确→切「按科各 1 条」显示「今日按科先清 2 科」（数学/物理各 1）→切回全局 Top3→按序连讲打开第 1 条并显示已清 0/3→清第 1 条显示 1/4、新补位徽章＋「自动补位 1 条：火箭的质量比」提示且第 4 条自动并入队列、今日战报 1 条→启动按科连讲并验证两套会话并存→模拟刷新后按科显示「按科清单未完成：已清 0 / 2 条」与「继续按科清单（剩 2 条）」→切回全局显示「今日清单未完成：已清 1 / 4 条」与「继续今日清单（剩 3 条）」→点继续打开补位后第 1 条并回显上次卡点→依次清 3 条到 4/4、今日战报 4 条→关闭弹层点「收尾上次连讲（已清完）」显示「上次连讲完成：4 / 4 条卡点已清」并清除续接键→校验 7 天柱状条（今日高亮 4 条、roving tabindex 只在今日柱）与可折叠明细、buildTodaySummary 含今日 4 条/近 7 天 4 条/卡点已清空、buildTodaySummaryMarkdown 含标题/今日已清/近 7 天表格/今天行/收工句、复制 Markdown 按钮存在→点今日柱展开当天已清 4 条明细（含交集运算与「（今天）」、柱高亮 aria-pressed）再点收起→键盘 ← 到昨天零条提示并回焦、→ 回今天、Home 到 7 天前、End 回今天、Esc 收起回焦今日柱→导出备份快照校验 4 条 ok＋4 条今日流水（version 5.1，带 view 筛选记忆）→清空状态后 7 天柱状条归零、粘贴备份点「导入合并」恢复 4 条 ok、进度已讲出 4、今日战报 4 条与成功提示（筛选记忆随备份恢复）→重标数学 2 条/物理 1 条：选数学出现「清空数学卡点」、点一下弹两步确认栏、取消保留 2 条、再确认清空数学 2 条且物理 1 条卡点/已讲出 1/今日战报 1 条保留、清空回执出现并在切到物理后清除→回全部出现「清空全部卡点」、点一下弹确认栏（文案含已讲出、自测记录与今日战报保留）、取消保留、再确认清空全部 1 条且已讲出 1/今日战报 1 条保留、回执与无卡点状态、按钮消失→v4.9 五区键盘切区（→ 今日/End 审校/Home 总览/← 环回审校并回焦）→历史 2 天清题按 1/3/7 天间隔到期为今天（回炉 1 条），点回炉打开弹层显示「集合、逻辑与数系」「同板块 14 条」「今天回炉」并切我先讲→点同板块切到全库数学 SX-B01 筛选 14 条→清板块筛选回数学 76 条→总览薄弱板块显示 WL-B02 振动与波「卡 1 / 36」，切到全部 36 组后按物理过滤仅显示物理板块、再切回全部，点入物理 WL-B02 显示 36 条→回总览点数学科卡回数学 76 条→Markdown 含 YAML frontmatter type/date/tags/review_due 与任务清单→卡点清零、筛选与五区复位，data-selftest=ok 且无未捕获错误",
+          "  PASS 原卡本义完整边界（v3.4）：540 条含分号的多重边界整句保留，不再截到分号前；提取文本逐条为 original.value 子串且止于句号",
+          "check-preview-v2: PASS（44 项；825 讲透 + 825 原卡本义（540 条多重边界整句）+ 825 名师本质句（825/825 全库覆盖，必掌握 572/572）+ 质量体检 825/825 + 审校 264 条 0 缺陷（长句 19 + 措辞变体 15 + 抽查 10 + 第二批 20 + 第三批 20 + 第四批 20 + 第五批 20 + 第六批 20 + 第七批 20 + 第八批 20 + 第九批 20 + 第十批 20 + 第十一批 20 + 第十二批 20，化学 15/15 全审）+ 层级筛选 必掌握 572 / 掌握 149 / 了解 104 + 825 口述稿分层收束 + 分层自测 3 条达标线×3 档 + 自测卡点 rubric 条目沉淀 + 错因训练闭环（按科看卡点只练/连讲按科限定 / 单科与全部两步确认清卡 / Top 卡点筛选 / 只练卡点 / 卡点连讲 / 今日先清 3 条双模式：全局 Top3 与按科各 1 条 / 清空自动补位徽章＋提示＋并入连讲 / 今日清单与按科清单双会话跨刷新续接 / 近 7 天柱状战报点柱看当天明细＋键盘 ← → / Home / End 切天与 Esc 收起＋折叠明细＋复制今日小结＋复制 Markdown 小结＋今日已清 / 学习档案导出备份＋导入合并恢复）+ 五区分层信息布局（APG Tabs 键盘切区 / 默认总览 / 其余四区 hidden）+ 36 板块数据互联（825 行带 boardId 与板块名 / 薄弱板块 Top5 / 全库板块筛选 / 弹层同板块联动 / 1·3·7 天回炉队列）+ 开源消化（FSRS / APG Tabs / Shneiderman / Obsidian Daily Note / Anthropic Skills / 高考公开数据集线索；Markdown YAML frontmatter）+ 825 六段 / 812 原卡步骤 + 13 整理主线 / 54 面 / 2 缺口 / 218 占位 / 11647438 B）"
+        ],
+        "bytes": null,
+        "sha256": null,
+        "checks": null,
+        "checksFalse": null
+      }
+    }
+  },
+  "verdict": "PASS",
+  "reasons": [],
+  "generatedQrV52": true,
+  "qualityReviewV52": {
+    "schema": "p209-quality-review/v12",
+    "summary": {
+      "structureChecked": 825,
+      "long": 19,
+      "wordingVariant": 15,
+      "priorityChecked": 34,
+      "spotChecked": 10,
+      "secondBatch": 20,
+      "thirdBatch": 20,
+      "fourthBatch": 20,
+      "fifthBatch": 20,
+      "sixthBatch": 20,
+      "seventhBatch": 20,
+      "eighthBatch": 20,
+      "ninthBatch": 20,
+      "tenthBatch": 20,
+      "eleventhBatch": 20,
+      "twelfthBatch": 20,
+      "factChecked": 264,
+      "structuralOnly": 561,
+      "defects": 0,
+      "verdictCounts": {
+        "pass": 264
+      }
+    },
+    "twelfthBatch": 20,
+    "scopeStillSays244": false,
+    "v48StillExists": true
+  },
+  "skillSync": {
+    "fileCount": 4,
+    "mentionV52Count": 4,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "mentionsV52": true
+      },
+      {
+        "path": "pitfalls.md",
+        "mentionsV52": true
+      },
+      {
+        "path": "scripts/重建并校验.mjs",
+        "mentionsV52": true
+      },
+      {
+        "path": "workflow.md",
+        "mentionsV52": true
+      }
+    ]
+  },
+  "featureEvidence": {
+    "A_futureClickable": true,
+    "A_futureModeRule": true,
+    "B_keyboard": true,
+    "B_focusReturn": true,
+    "C_includeViewOption": true,
+    "C_noViewBehavior": true,
+    "D_factChecked264": true,
+    "D_structuralOnly561": true,
+    "D_defects0": true,
+    "D_twelfthBatch20": true,
+    "D_summaryTwelfth20": true,
+    "D_schemaV12": true
+  },
+  "formalAfter": {
+    "files": 45,
+    "bytes": 12568114,
+    "aggregate": "b90c97c9a42862de55082afab8c052a06064889a6aaa774c6a136d6b36db0a31"
+  }
+}

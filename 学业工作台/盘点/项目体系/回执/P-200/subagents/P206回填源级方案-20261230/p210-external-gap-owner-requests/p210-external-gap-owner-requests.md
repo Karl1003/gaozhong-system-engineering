@@ -35,7 +35,7 @@
 | owner | 状态 | updatedAt | 最近回执 | 回执状态 |
 |---|---|---|---|---|
 | P-208 | 进行中 | 2026-12-29 | `回执/P-208/20261229-P208契约v0.1-更新回执.md` | 存在 |
-| P-400 | 进行中 | 2026-12-30 | `回执/P-400/20261230-第六十三次接力-冲刺续-合入验收单.md` | 存在 |
+| P-400 | 进行中 | 2026-12-30 | `回执/P-400/20261230-第六十四次接力-冲刺续-合入演练.md` | 存在 |
 | P-402 | 待命 | 2026-12-28 | — | 待核 |
 | P-401 | 待启动 | 2026-12-27 | — | 待核 |
 | P-201 | 进行中 | 2026-12-29 | `回执/P-201/20261229-P201契约v0.4-空窗日emptyState.md` | 存在 |
@@ -269,3 +269,19 @@
 - **exam chain 0/6 未通**：`content/knowledge/exam-structured/` 825 条记录无 questionId/sectionId 映射字段，无 `question-card-map.json`，12 条题卡候选全部 `reviewStatus=待核`（YW 0737；YY 0762/0760；SX 0294/0311/0317；WL 0380/0344；HX 0004/0005；SW 0085/0059）；无映射不得写成已通。
 - **回炉真实次日未取到**：`node 回执/P-204/check-nextday-ready.mjs` 历史为 NOT_READY；P-204 relearn-path 未合应用、P-201 v0.4 emptyState 与 P-204 候选映射未对齐。
 - **无回执目录**：`回执/P-401`、`回执/P-402`、`回执/P-202` 均不存在；引用其“已有回执”均按待核处理。
+---
+
+## 六、17:58 证据细目附表（只读，不改变 17/17 待核）
+
+- **来源**：`回执/P-200/subagents/P206回填源级方案-20261230/p210-evidence-unlock-inventory/p210-evidence-unlock-inventory.md`（机读 `回执/P-200/subagents/P206回填源级方案-20261230/p210-evidence-unlock-inventory/p210-evidence-unlock-inventory.json`；校验 `check-p210-evidence-unlock-inventory.mjs` → PASS 1076/1076）。
+- **总量**：六节挂题合计 59 = active 29 / needs-repair 30 / quarantined 0；**active 客观题 = 0**；未关闭任何格。
+- **P-402 / P-400 / P-401（证据与题库）精确题号**：
+  - WL-3-4（P-214，物理）：7 题 needs-repair，全部缺 `missing-answer+missing-solution`：`TEXTBOOK-WL-143`–`TEXTBOOK-WL-149`。
+  - HX-1-2（P-215，化学）：9 题 needs-repair，全部缺 `missing-answer+missing-solution`：`TEXTBOOK-HX-167`、`TEXTBOOK-HX-168`、`TEXTBOOK-HX-169`、`TEXTBOOK-HX-170`、`TEXTBOOK-HX-171`、`TEXTBOOK-HX-172`、`TEXTBOOK-HX-173`、`TEXTBOOK-HX-174`、`TEXTBOOK-HX-181`。
+  - SW-1-2（P-216，生物）：5 题 needs-repair，全部缺 `missing-answer+missing-solution`：`TEXTBOOK-SW-238`–`TEXTBOOK-SW-242`。
+  - SX-4-4（P-212，数学）：38 挂题 = active 29（全 `kind=exercise`，非客观题，active 客观=0）+ needs-repair 9（缺 `missing-answer+missing-solution`：`TEXTBOOK-B-SX-413`、`TEXTBOOK-B-SX-421`、`TEXTBOOK-B-SX-429`、`TEXTBOOK-B-SX-434`、`TEXTBOOK-B-SX-435`、`TEXTBOOK-B-SX-438`、`TEXTBOOK-B-SX-446`、`TEXTBOOK-SX-60`、`TEXTBOOK-SX-62`）。
+  - YW-1-1（P-211，语文）：question-map 0 条，needs-repair 0；隔离样例题 `deepen-KK.v1.json#items[57]` 待 P-400 裁定准入。
+  - YY-0-2（P-213，英语）：question-map 0 条，needs-repair 0；隔离样例题 `QJ-YY-YD-002-01` 待 P-400 裁定准入。
+  - SX 候选客观题 25 道（P-203 `candidate-` 前缀，status=candidate-pending-review、reviewStatus=待核）待 P-401/主线准入，不计入 active。
+- **回炉链路（P-201 / P-204 / 主线）**：`回执/P-200/subagents/复核-P210六科首棒-20261230/p210-review-chain-rehearsal/REPORT.md`（simulated:true；仅隔离副本演练，exit 0 / PASS 25/25）；六科 REV 6/6 仍外部待闭，真实次日 NOT_READY 未变。
+- **边界**：本附表只把证据清单的精确题号回填到 owner 催办上下文，不关闭任何格；17/17 仍待核，需各 owner 回执后由 P-210 逐格复核。

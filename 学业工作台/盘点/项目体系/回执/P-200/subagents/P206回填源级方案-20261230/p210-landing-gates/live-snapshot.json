@@ -1,0 +1,838 @@
+{
+  "generatedAt": "2026-12-30T10:42:40.712Z",
+  "mode": "live",
+  "projectSystem": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系",
+  "dispatchDir": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\six-subject-dispatch-20261230",
+  "boundary": "只读真实状态/回执/派工包；只写本子目录（live-snapshot.json）或在 %TEMP% 隔离副本自测并清理；不改任何官方状态/回执/content/应用/冻结快照。",
+  "summary": {
+    "verdict": "PENDING",
+    "exitCode": 2,
+    "passed": 0,
+    "pending": 6,
+    "conflictSubjects": 0,
+    "total": 6,
+    "globalConflicts": 0,
+    "failedChecks": []
+  },
+  "packCheck": {
+    "exitCode": 0,
+    "pass6of6": true,
+    "firstLine": "check-dispatch-pack: PASS 六科派工包 6/6",
+    "targetLine": " - 目标路径表 6/6 有效（尚未落盘 6｜已落盘同文 0｜冲突 0）；正式文件未被本包修改（本脚本只读）",
+    "statePatchLine": " - 状态补丁 6 科×4 块（nextAction/updatedAt/E01+E04或E05）：待应用 24 / 已应用 0 / 冲突 0；模拟应用后 JSON 合法、updatedAt=2026-12-30、E01 与缺口项=进行中",
+    "targetsPending": 6,
+    "targetsLanded": 0,
+    "targetsConflict": 0,
+    "patchPending": 24,
+    "patchApplied": 0,
+    "patchConflict": 0,
+    "error": null
+  },
+  "globalConflicts": [],
+  "subjects": [
+    {
+      "sectionId": "YW-1-1",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "projectId": "P-211",
+      "targetPath": "回执/P-211/YW-1-1-学习节运行卡.md",
+      "statePath": "状态/P-211.json",
+      "receiptPath": "回执/P-211/YW-1-1-学习节运行卡落卡回执.md",
+      "status": "PENDING",
+      "card": {
+        "source": "cards/YW-1-1-学习节运行卡.md",
+        "sourceSha256": "39d33b32db03f92033939024b72d2f2897262f9620c6a704117f4e5ca72cdea9",
+        "targetPath": "回执/P-211/YW-1-1-学习节运行卡.md",
+        "exists": false,
+        "sha256": null,
+        "sameAsSource": false,
+        "ok": false
+      },
+      "state": {
+        "path": "状态/P-211.json",
+        "exists": true,
+        "sha256": "2873c914b0478ebcd922afabc5067d719008b7df46dbb1fecd8c87871ec77d4b",
+        "blocks": [
+          {
+            "role": "nextAction",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          },
+          {
+            "role": "updatedAt",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          },
+          {
+            "role": "E01",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          },
+          {
+            "role": "gap",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          }
+        ],
+        "appliedCount": 0,
+        "pendingCount": 4,
+        "conflictCount": 0,
+        "stateFieldsOk": true,
+        "current": {
+          "projectId": "P-211",
+          "project": null,
+          "status": "进行中",
+          "updatedAt": "2026-12-29",
+          "nextAction": "首棒只读样板已交（回执/P-211/20261229-P211首棒-只读样板回执.md），校验 PASS；外部缺口待 P-402/P-401/P-205/P-208 等，暂无可做项。",
+          "workItems": [
+            {
+              "id": "P-211-E01",
+              "name": "语文篇目/题型/必背学习入口映射",
+              "status": "待启动"
+            },
+            {
+              "id": "P-211-E02",
+              "name": "语文必背背诵证据接入",
+              "status": "待启动"
+            },
+            {
+              "id": "P-211-E03",
+              "name": "语文首个学习节/必背样板试跑",
+              "status": "待启动"
+            },
+            {
+              "id": "P-211-E04",
+              "name": "语文学习运行缺口清单",
+              "status": "待启动"
+            }
+          ]
+        },
+        "matchesDryrunAfter": false
+      },
+      "receipt": {
+        "path": "回执/P-211/YW-1-1-学习节运行卡落卡回执.md",
+        "templatePath": "receipt-templates/P-211-YW-1-1-回执模板.md",
+        "exists": false,
+        "ok": false,
+        "missing": [
+          "落卡回执缺失: 回执/P-211/YW-1-1-学习节运行卡落卡回执.md"
+        ],
+        "sha256": null
+      },
+      "pending": [
+        "目标运行卡缺失: 回执/P-211/YW-1-1-学习节运行卡.md",
+        "状态补丁待应用 4 块（0/4）: 状态/P-211.json",
+        "落卡回执缺失: 回执/P-211/YW-1-1-学习节运行卡落卡回执.md"
+      ],
+      "conflicts": [],
+      "evidenceGaps": [
+        "目标运行卡缺失: 回执/P-211/YW-1-1-学习节运行卡.md",
+        "状态补丁待应用 4 块（0/4）: 状态/P-211.json",
+        "落卡回执缺失: 回执/P-211/YW-1-1-学习节运行卡落卡回执.md"
+      ]
+    },
+    {
+      "sectionId": "YY-0-2",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "projectId": "P-213",
+      "targetPath": "回执/P-213/YY-0-2-学习节运行卡.md",
+      "statePath": "状态/P-213.json",
+      "receiptPath": "回执/P-213/YY-0-2-学习节运行卡落卡回执.md",
+      "status": "PENDING",
+      "card": {
+        "source": "cards/YY-0-2-学习节运行卡.md",
+        "sourceSha256": "90687b857fab61d53dba3c87519f2ea93d149572d4c995aa637c2f116603fecd",
+        "targetPath": "回执/P-213/YY-0-2-学习节运行卡.md",
+        "exists": false,
+        "sha256": null,
+        "sameAsSource": false,
+        "ok": false
+      },
+      "state": {
+        "path": "状态/P-213.json",
+        "exists": true,
+        "sha256": "366703ee6b3d6f9619168667e0edc5101e4b95f34e3ec4244ba577eb56871bb0",
+        "blocks": [
+          {
+            "role": "nextAction",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          },
+          {
+            "role": "updatedAt",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          },
+          {
+            "role": "E01",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          },
+          {
+            "role": "gap",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          }
+        ],
+        "appliedCount": 0,
+        "pendingCount": 4,
+        "conflictCount": 0,
+        "stateFieldsOk": true,
+        "current": {
+          "projectId": "P-213",
+          "project": null,
+          "status": "进行中",
+          "updatedAt": "2026-12-29",
+          "nextAction": "首棒只读样板已交（回执/P-213/20261229-P213首棒-只读样板回执.md），校验 PASS；外部缺口待 P-402/P-401/P-205/P-208 等，暂无可做项。",
+          "workItems": [
+            {
+              "id": "P-213-E01",
+              "name": "英语题型/词汇/阅读写作入口映射",
+              "status": "待启动"
+            },
+            {
+              "id": "P-213-E02",
+              "name": "英语必背/词汇证据接入",
+              "status": "待启动"
+            },
+            {
+              "id": "P-213-E03",
+              "name": "英语首个学习节样板试跑",
+              "status": "待启动"
+            },
+            {
+              "id": "P-213-E04",
+              "name": "英语学习运行缺口清单",
+              "status": "待启动"
+            }
+          ]
+        },
+        "matchesDryrunAfter": false
+      },
+      "receipt": {
+        "path": "回执/P-213/YY-0-2-学习节运行卡落卡回执.md",
+        "templatePath": "receipt-templates/P-213-YY-0-2-回执模板.md",
+        "exists": false,
+        "ok": false,
+        "missing": [
+          "落卡回执缺失: 回执/P-213/YY-0-2-学习节运行卡落卡回执.md"
+        ],
+        "sha256": null
+      },
+      "pending": [
+        "目标运行卡缺失: 回执/P-213/YY-0-2-学习节运行卡.md",
+        "状态补丁待应用 4 块（0/4）: 状态/P-213.json",
+        "落卡回执缺失: 回执/P-213/YY-0-2-学习节运行卡落卡回执.md"
+      ],
+      "conflicts": [],
+      "evidenceGaps": [
+        "目标运行卡缺失: 回执/P-213/YY-0-2-学习节运行卡.md",
+        "状态补丁待应用 4 块（0/4）: 状态/P-213.json",
+        "落卡回执缺失: 回执/P-213/YY-0-2-学习节运行卡落卡回执.md"
+      ]
+    },
+    {
+      "sectionId": "SX-4-4",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "projectId": "P-212",
+      "targetPath": "回执/P-212/SX-4-4-学习节运行卡.md",
+      "statePath": "状态/P-212.json",
+      "receiptPath": "回执/P-212/SX-4-4-学习节运行卡落卡回执.md",
+      "status": "PENDING",
+      "card": {
+        "source": "cards/SX-4-4-学习节运行卡.md",
+        "sourceSha256": "a5fd7ec5bfec5a96e64381deb3354f12efbb8650a55146641536f9df236f37c6",
+        "targetPath": "回执/P-212/SX-4-4-学习节运行卡.md",
+        "exists": false,
+        "sha256": null,
+        "sameAsSource": false,
+        "ok": false
+      },
+      "state": {
+        "path": "状态/P-212.json",
+        "exists": true,
+        "sha256": "8c98b05228fd0ae9399749df0a20a6e515fb023fe599633d03581f84fa79db33",
+        "blocks": [
+          {
+            "role": "nextAction",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          },
+          {
+            "role": "updatedAt",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          },
+          {
+            "role": "E01",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          },
+          {
+            "role": "gap",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          }
+        ],
+        "appliedCount": 0,
+        "pendingCount": 4,
+        "conflictCount": 0,
+        "stateFieldsOk": true,
+        "current": {
+          "projectId": "P-212",
+          "project": null,
+          "status": "进行中",
+          "updatedAt": "2026-12-29",
+          "nextAction": "首棒运行样板已交（回执/P-212/20261229-P212首棒-回执.md），校验 PASS；等 P-402/P-401/P-203/P-303 等外部缺口，暂无可做项。",
+          "workItems": [
+            {
+              "id": "P-212-E01",
+              "name": "数学书→单元→节学习节映射",
+              "status": "待启动"
+            },
+            {
+              "id": "P-212-E02",
+              "name": "数学题型/考法与真题挂接",
+              "status": "待启动"
+            },
+            {
+              "id": "P-212-E03",
+              "name": "数学客观题证据与回炉",
+              "status": "待启动"
+            },
+            {
+              "id": "P-212-E04",
+              "name": "数学图像/数形工具深链",
+              "status": "待启动"
+            },
+            {
+              "id": "P-212-E05",
+              "name": "数学学习运行缺口清单",
+              "status": "待启动"
+            }
+          ]
+        },
+        "matchesDryrunAfter": false
+      },
+      "receipt": {
+        "path": "回执/P-212/SX-4-4-学习节运行卡落卡回执.md",
+        "templatePath": "receipt-templates/P-212-SX-4-4-回执模板.md",
+        "exists": false,
+        "ok": false,
+        "missing": [
+          "落卡回执缺失: 回执/P-212/SX-4-4-学习节运行卡落卡回执.md"
+        ],
+        "sha256": null
+      },
+      "pending": [
+        "目标运行卡缺失: 回执/P-212/SX-4-4-学习节运行卡.md",
+        "状态补丁待应用 4 块（0/4）: 状态/P-212.json",
+        "落卡回执缺失: 回执/P-212/SX-4-4-学习节运行卡落卡回执.md"
+      ],
+      "conflicts": [],
+      "evidenceGaps": [
+        "目标运行卡缺失: 回执/P-212/SX-4-4-学习节运行卡.md",
+        "状态补丁待应用 4 块（0/4）: 状态/P-212.json",
+        "落卡回执缺失: 回执/P-212/SX-4-4-学习节运行卡落卡回执.md"
+      ]
+    },
+    {
+      "sectionId": "WL-3-4",
+      "subjectCode": "WL",
+      "subjectName": "物理",
+      "projectId": "P-214",
+      "targetPath": "回执/P-214/WL-3-4-学习节运行卡.md",
+      "statePath": "状态/P-214.json",
+      "receiptPath": "回执/P-214/WL-3-4-学习节运行卡落卡回执.md",
+      "status": "PENDING",
+      "card": {
+        "source": "cards/WL-3-4-学习节运行卡.md",
+        "sourceSha256": "678ed5f85fb61487ee2ace58735e625b24dc9e18d1d49e8f7a53299dfc4984cd",
+        "targetPath": "回执/P-214/WL-3-4-学习节运行卡.md",
+        "exists": false,
+        "sha256": null,
+        "sameAsSource": false,
+        "ok": false
+      },
+      "state": {
+        "path": "状态/P-214.json",
+        "exists": true,
+        "sha256": "2cb4fb8ecc05ec1f33c6aa696c6a916e30f9894dc4919b4dc8be981a1ed37f64",
+        "blocks": [
+          {
+            "role": "nextAction",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          },
+          {
+            "role": "updatedAt",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          },
+          {
+            "role": "E01",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          },
+          {
+            "role": "gap",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          }
+        ],
+        "appliedCount": 0,
+        "pendingCount": 4,
+        "conflictCount": 0,
+        "stateFieldsOk": true,
+        "current": {
+          "projectId": "P-214",
+          "project": null,
+          "status": "进行中",
+          "updatedAt": "2026-12-29",
+          "nextAction": "首棒运行样板已交（回执/P-214/20261229-P214首棒-回执.md），校验 PASS；等 P-402/P-401/P-203/P-303 等外部缺口，暂无可做项。",
+          "workItems": [
+            {
+              "id": "P-214-E01",
+              "name": "物理书→单元→节学习节映射",
+              "status": "待启动"
+            },
+            {
+              "id": "P-214-E02",
+              "name": "物理题型/考法与实验挂接",
+              "status": "待启动"
+            },
+            {
+              "id": "P-214-E03",
+              "name": "物理客观题证据与回炉",
+              "status": "待启动"
+            },
+            {
+              "id": "P-214-E04",
+              "name": "物理实验/模型深链验收",
+              "status": "待启动"
+            },
+            {
+              "id": "P-214-E05",
+              "name": "物理学习运行缺口清单",
+              "status": "待启动"
+            }
+          ]
+        },
+        "matchesDryrunAfter": false
+      },
+      "receipt": {
+        "path": "回执/P-214/WL-3-4-学习节运行卡落卡回执.md",
+        "templatePath": "receipt-templates/P-214-WL-3-4-回执模板.md",
+        "exists": false,
+        "ok": false,
+        "missing": [
+          "落卡回执缺失: 回执/P-214/WL-3-4-学习节运行卡落卡回执.md"
+        ],
+        "sha256": null
+      },
+      "pending": [
+        "目标运行卡缺失: 回执/P-214/WL-3-4-学习节运行卡.md",
+        "状态补丁待应用 4 块（0/4）: 状态/P-214.json",
+        "落卡回执缺失: 回执/P-214/WL-3-4-学习节运行卡落卡回执.md"
+      ],
+      "conflicts": [],
+      "evidenceGaps": [
+        "目标运行卡缺失: 回执/P-214/WL-3-4-学习节运行卡.md",
+        "状态补丁待应用 4 块（0/4）: 状态/P-214.json",
+        "落卡回执缺失: 回执/P-214/WL-3-4-学习节运行卡落卡回执.md"
+      ]
+    },
+    {
+      "sectionId": "HX-1-2",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "projectId": "P-215",
+      "targetPath": "回执/P-215/HX-1-2-学习节运行卡.md",
+      "statePath": "状态/P-215.json",
+      "receiptPath": "回执/P-215/HX-1-2-学习节运行卡落卡回执.md",
+      "status": "PENDING",
+      "card": {
+        "source": "cards/HX-1-2-学习节运行卡.md",
+        "sourceSha256": "fe17e7892a491f2fbd2e7ea401456b60cb87bbb6d9e372ffcad977eddb476e24",
+        "targetPath": "回执/P-215/HX-1-2-学习节运行卡.md",
+        "exists": false,
+        "sha256": null,
+        "sameAsSource": false,
+        "ok": false
+      },
+      "state": {
+        "path": "状态/P-215.json",
+        "exists": true,
+        "sha256": "e1ed46ff8e35f05adc9f4c3727409380528046bf49da6b91e2195e17982b9647",
+        "blocks": [
+          {
+            "role": "nextAction",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          },
+          {
+            "role": "updatedAt",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          },
+          {
+            "role": "E01",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          },
+          {
+            "role": "gap",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          }
+        ],
+        "appliedCount": 0,
+        "pendingCount": 4,
+        "conflictCount": 0,
+        "stateFieldsOk": true,
+        "current": {
+          "projectId": "P-215",
+          "project": null,
+          "status": "进行中",
+          "updatedAt": "2026-12-29",
+          "nextAction": "首棒只读样板已交（回执/P-215/20261229-P215首棒-只读样板回执.md），校验 PASS；外部缺口待 P-402/P-401/P-205/P-208 等，暂无可做项。",
+          "workItems": [
+            {
+              "id": "P-215-E01",
+              "name": "化学书→单元→节学习节映射",
+              "status": "待启动"
+            },
+            {
+              "id": "P-215-E02",
+              "name": "化学题型/考法与实验挂接",
+              "status": "待启动"
+            },
+            {
+              "id": "P-215-E03",
+              "name": "化学客观题证据与回炉",
+              "status": "待启动"
+            },
+            {
+              "id": "P-215-E04",
+              "name": "化学实验/模型深链验收",
+              "status": "待启动"
+            },
+            {
+              "id": "P-215-E05",
+              "name": "化学学习运行缺口清单",
+              "status": "待启动"
+            }
+          ]
+        },
+        "matchesDryrunAfter": false
+      },
+      "receipt": {
+        "path": "回执/P-215/HX-1-2-学习节运行卡落卡回执.md",
+        "templatePath": "receipt-templates/P-215-HX-1-2-回执模板.md",
+        "exists": false,
+        "ok": false,
+        "missing": [
+          "落卡回执缺失: 回执/P-215/HX-1-2-学习节运行卡落卡回执.md"
+        ],
+        "sha256": null
+      },
+      "pending": [
+        "目标运行卡缺失: 回执/P-215/HX-1-2-学习节运行卡.md",
+        "状态补丁待应用 4 块（0/4）: 状态/P-215.json",
+        "落卡回执缺失: 回执/P-215/HX-1-2-学习节运行卡落卡回执.md"
+      ],
+      "conflicts": [],
+      "evidenceGaps": [
+        "目标运行卡缺失: 回执/P-215/HX-1-2-学习节运行卡.md",
+        "状态补丁待应用 4 块（0/4）: 状态/P-215.json",
+        "落卡回执缺失: 回执/P-215/HX-1-2-学习节运行卡落卡回执.md"
+      ]
+    },
+    {
+      "sectionId": "SW-1-2",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "projectId": "P-216",
+      "targetPath": "回执/P-216/SW-1-2-学习节运行卡.md",
+      "statePath": "状态/P-216.json",
+      "receiptPath": "回执/P-216/SW-1-2-学习节运行卡落卡回执.md",
+      "status": "PENDING",
+      "card": {
+        "source": "cards/SW-1-2-学习节运行卡.md",
+        "sourceSha256": "d44edc567732d021dfaed43c68c615fe3a8381038a81b7f4123f1b0c94f12941",
+        "targetPath": "回执/P-216/SW-1-2-学习节运行卡.md",
+        "exists": false,
+        "sha256": null,
+        "sameAsSource": false,
+        "ok": false
+      },
+      "state": {
+        "path": "状态/P-216.json",
+        "exists": true,
+        "sha256": "3fdf67ad10ffa829ae7a65ef463c846a7644d7c4ce3d1d553368d56ebb2f0524",
+        "blocks": [
+          {
+            "role": "nextAction",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          },
+          {
+            "role": "updatedAt",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          },
+          {
+            "role": "E01",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          },
+          {
+            "role": "gap",
+            "applied": false,
+            "occOld": 1,
+            "occNew": 0
+          }
+        ],
+        "appliedCount": 0,
+        "pendingCount": 4,
+        "conflictCount": 0,
+        "stateFieldsOk": true,
+        "current": {
+          "projectId": "P-216",
+          "project": null,
+          "status": "进行中",
+          "updatedAt": "2026-12-29",
+          "nextAction": "首棒只读样板已交（回执/P-216/20261229-P216首棒-只读样板回执.md），校验 PASS；外部缺口待 P-402/P-401/P-205/P-208 等，暂无可做项。",
+          "workItems": [
+            {
+              "id": "P-216-E01",
+              "name": "生物书→单元→节学习节映射",
+              "status": "待启动"
+            },
+            {
+              "id": "P-216-E02",
+              "name": "生物题型/考法与实验挂接",
+              "status": "待启动"
+            },
+            {
+              "id": "P-216-E03",
+              "name": "生物客观题证据与回炉",
+              "status": "待启动"
+            },
+            {
+              "id": "P-216-E04",
+              "name": "生物实验/模型深链验收",
+              "status": "待启动"
+            },
+            {
+              "id": "P-216-E05",
+              "name": "生物学习运行缺口清单",
+              "status": "待启动"
+            }
+          ]
+        },
+        "matchesDryrunAfter": false
+      },
+      "receipt": {
+        "path": "回执/P-216/SW-1-2-学习节运行卡落卡回执.md",
+        "templatePath": "receipt-templates/P-216-SW-1-2-回执模板.md",
+        "exists": false,
+        "ok": false,
+        "missing": [
+          "落卡回执缺失: 回执/P-216/SW-1-2-学习节运行卡落卡回执.md"
+        ],
+        "sha256": null
+      },
+      "pending": [
+        "目标运行卡缺失: 回执/P-216/SW-1-2-学习节运行卡.md",
+        "状态补丁待应用 4 块（0/4）: 状态/P-216.json",
+        "落卡回执缺失: 回执/P-216/SW-1-2-学习节运行卡落卡回执.md"
+      ],
+      "conflicts": [],
+      "evidenceGaps": [
+        "目标运行卡缺失: 回执/P-216/SW-1-2-学习节运行卡.md",
+        "状态补丁待应用 4 块（0/4）: 状态/P-216.json",
+        "落卡回执缺失: 回执/P-216/SW-1-2-学习节运行卡落卡回执.md"
+      ]
+    }
+  ],
+  "realFilesUnchanged": true,
+  "realHashesBefore": {
+    "states": {
+      "P-211": {
+        "path": "状态/P-211.json",
+        "size": 1486,
+        "sha256": "2873c914b0478ebcd922afabc5067d719008b7df46dbb1fecd8c87871ec77d4b"
+      },
+      "P-213": {
+        "path": "状态/P-213.json",
+        "size": 1425,
+        "sha256": "366703ee6b3d6f9619168667e0edc5101e4b95f34e3ec4244ba577eb56871bb0"
+      },
+      "P-212": {
+        "path": "状态/P-212.json",
+        "size": 1597,
+        "sha256": "8c98b05228fd0ae9399749df0a20a6e515fb023fe599633d03581f84fa79db33"
+      },
+      "P-214": {
+        "path": "状态/P-214.json",
+        "size": 1609,
+        "sha256": "2cb4fb8ecc05ec1f33c6aa696c6a916e30f9894dc4919b4dc8be981a1ed37f64"
+      },
+      "P-215": {
+        "path": "状态/P-215.json",
+        "size": 1602,
+        "sha256": "e1ed46ff8e35f05adc9f4c3727409380528046bf49da6b91e2195e17982b9647"
+      },
+      "P-216": {
+        "path": "状态/P-216.json",
+        "size": 1602,
+        "sha256": "3fdf67ad10ffa829ae7a65ef463c846a7644d7c4ce3d1d553368d56ebb2f0524"
+      }
+    },
+    "receipts": {
+      "P-211": {
+        "path": "回执/P-211",
+        "exists": true,
+        "fileCount": 1,
+        "treeSha256": "cad32080c48d0b48cc46d32c2acf7b0adaefa877692b2bc9ee80cfb05d11b71b"
+      },
+      "P-213": {
+        "path": "回执/P-213",
+        "exists": true,
+        "fileCount": 1,
+        "treeSha256": "4916a7ddc6a40a97597a093c43e98dbbc690101978318facc096eef892b37583"
+      },
+      "P-212": {
+        "path": "回执/P-212",
+        "exists": true,
+        "fileCount": 4,
+        "treeSha256": "b86e460dbcc9a00b841e00826a418a2e0f090de7d879fe75a8fc2b393c80a7f7"
+      },
+      "P-214": {
+        "path": "回执/P-214",
+        "exists": true,
+        "fileCount": 4,
+        "treeSha256": "b0efbf8fdeebbc63c8fa65d3f40579c02a1b9f47610e99e403534cb333a42d84"
+      },
+      "P-215": {
+        "path": "回执/P-215",
+        "exists": true,
+        "fileCount": 1,
+        "treeSha256": "b2b0204e80e0aac54f395ef419ec93b9d60be2267678b25f23c02e786907404f"
+      },
+      "P-216": {
+        "path": "回执/P-216",
+        "exists": true,
+        "fileCount": 1,
+        "treeSha256": "e780af67762eda923f5e266460694e5a5d15d7e0a9e402c710e2744800114612"
+      }
+    },
+    "stateCombinedSha256": "5245596b55dbbfd4d510854fbcdc2d84c6c189ed8a54b5becbe3009f44a97a39",
+    "receiptCombinedTreeSha256": "01d58a4619a69e361bbbf63e280d3d6c81b20ea0def07d511a240c99abf54a93",
+    "dispatchTreeSha256": "e6814913ee0f9f8a615fca523e1a1a0d97288729afdda65f78a4c0c91c520311",
+    "dispatchFileCount": 29
+  },
+  "realHashesAfter": {
+    "states": {
+      "P-211": {
+        "path": "状态/P-211.json",
+        "size": 1486,
+        "sha256": "2873c914b0478ebcd922afabc5067d719008b7df46dbb1fecd8c87871ec77d4b"
+      },
+      "P-213": {
+        "path": "状态/P-213.json",
+        "size": 1425,
+        "sha256": "366703ee6b3d6f9619168667e0edc5101e4b95f34e3ec4244ba577eb56871bb0"
+      },
+      "P-212": {
+        "path": "状态/P-212.json",
+        "size": 1597,
+        "sha256": "8c98b05228fd0ae9399749df0a20a6e515fb023fe599633d03581f84fa79db33"
+      },
+      "P-214": {
+        "path": "状态/P-214.json",
+        "size": 1609,
+        "sha256": "2cb4fb8ecc05ec1f33c6aa696c6a916e30f9894dc4919b4dc8be981a1ed37f64"
+      },
+      "P-215": {
+        "path": "状态/P-215.json",
+        "size": 1602,
+        "sha256": "e1ed46ff8e35f05adc9f4c3727409380528046bf49da6b91e2195e17982b9647"
+      },
+      "P-216": {
+        "path": "状态/P-216.json",
+        "size": 1602,
+        "sha256": "3fdf67ad10ffa829ae7a65ef463c846a7644d7c4ce3d1d553368d56ebb2f0524"
+      }
+    },
+    "receipts": {
+      "P-211": {
+        "path": "回执/P-211",
+        "exists": true,
+        "fileCount": 1,
+        "treeSha256": "cad32080c48d0b48cc46d32c2acf7b0adaefa877692b2bc9ee80cfb05d11b71b"
+      },
+      "P-213": {
+        "path": "回执/P-213",
+        "exists": true,
+        "fileCount": 1,
+        "treeSha256": "4916a7ddc6a40a97597a093c43e98dbbc690101978318facc096eef892b37583"
+      },
+      "P-212": {
+        "path": "回执/P-212",
+        "exists": true,
+        "fileCount": 4,
+        "treeSha256": "b86e460dbcc9a00b841e00826a418a2e0f090de7d879fe75a8fc2b393c80a7f7"
+      },
+      "P-214": {
+        "path": "回执/P-214",
+        "exists": true,
+        "fileCount": 4,
+        "treeSha256": "b0efbf8fdeebbc63c8fa65d3f40579c02a1b9f47610e99e403534cb333a42d84"
+      },
+      "P-215": {
+        "path": "回执/P-215",
+        "exists": true,
+        "fileCount": 1,
+        "treeSha256": "b2b0204e80e0aac54f395ef419ec93b9d60be2267678b25f23c02e786907404f"
+      },
+      "P-216": {
+        "path": "回执/P-216",
+        "exists": true,
+        "fileCount": 1,
+        "treeSha256": "e780af67762eda923f5e266460694e5a5d15d7e0a9e402c710e2744800114612"
+      }
+    },
+    "stateCombinedSha256": "5245596b55dbbfd4d510854fbcdc2d84c6c189ed8a54b5becbe3009f44a97a39",
+    "receiptCombinedTreeSha256": "01d58a4619a69e361bbbf63e280d3d6c81b20ea0def07d511a240c99abf54a93",
+    "dispatchTreeSha256": "e6814913ee0f9f8a615fca523e1a1a0d97288729afdda65f78a4c0c91c520311",
+    "dispatchFileCount": 29
+  },
+  "liveSnapshotBoundary": "本快照仅记录当前真实只读事实；0/6 落卡时不得写成已落卡。"
+}

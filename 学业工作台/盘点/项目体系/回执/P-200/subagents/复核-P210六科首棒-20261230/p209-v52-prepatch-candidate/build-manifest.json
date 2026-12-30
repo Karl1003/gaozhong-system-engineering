@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-12-30T10:02:26.138Z",
+  "officialReturn": "E:\\高中系统工程\\项目空间\\00-总装\\外援任务\\20261230-第二批\\KimiK3.1Pro-P209-v5.2\\回件",
+  "candidateReturn": {
+    "files": 123,
+    "bytes": 35529530,
+    "aggregate": "83f005676432d056848678de5a8274160ef1770cd1c15c20fbca261a2256f668"
+  },
+  "candidateRoot": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\subagents\\复核-P210六科首棒-20261230\\p209-v52-prepatch-candidate",
+  "officialReturnHash": {
+    "files": 123,
+    "bytes": 35531560,
+    "aggregate": "fbc80f6c60e97c3f9d86337f30888da595bbf63ec956ad0005282e4013d6bc2c"
+  },
+  "copiedReturnHashBeforePatch": {
+    "files": 123,
+    "bytes": 35531560,
+    "aggregate": "fbc80f6c60e97c3f9d86337f30888da595bbf63ec956ad0005282e4013d6bc2c"
+  },
+  "patch": {
+    "targets": [
+      {
+        "file": "check-preview-v2.mjs",
+        "beforeSha256": "30e7ca5bc08844eaaa491ea8b359d0b4bb6bf7611d80fd54c419dc8716d938bd",
+        "afterSha256": "bc176f8d73b3b3845e88dc7b2fb72c4c771a094a0fcefbba29f9ee9284d8482e"
+      }
+    ],
+    "anchorHits": {
+      "oldBlock": 1,
+      "oldRepl": 1
+    },
+    "exactMatchPriorSimulation": true,
+    "onlyPatchedFile": "check-preview-v2.mjs"
+  },
+  "candidateZip": {
+    "path": "P209-v5.2-拆分工程.zip",
+    "size": 1289578,
+    "sha256": "81fe24eb348e57fb05b9c1e85beb8002e571224f9b1dd67ea188b28465e27bb6",
+    "entryCount": 46,
+    "namesMatchOfficialStructure": true,
+    "entriesAllMatchCandidateV2": true,
+    "zipMatch": true,
+    "mismatch": []
+  },
+  "candidateV2": {
+    "files": 46,
+    "bytes": 12978360,
+    "aggregate": "1f4d6ffca062c7f71fc1cc1cca41893b57338e39a2362b0d13fc912f19f70962"
+  },
+  "candidateV2MatchesPriorSimulation": true,
+  "diffCandidateV2VsOfficial": {
+    "official": {
+      "files": 46,
+      "bytes": 12978137,
+      "aggregate": "910d85d8c82e12a57fad796aac2fc546685bcdf52aba38e184b21143c8b0c251"
+    },
+    "changed": [
+      "check-preview-v2.mjs"
+    ],
+    "added": [],
+    "removed": []
+  }
+}

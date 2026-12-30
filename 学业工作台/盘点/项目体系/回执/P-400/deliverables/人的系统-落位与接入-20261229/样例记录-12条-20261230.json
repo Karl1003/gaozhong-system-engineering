@@ -1,0 +1,191 @@
+{
+  "schema": "shouzhong/human-record/v0.2",
+  "userId": "u-main",
+  "deviceId": "demo",
+  "exportedAt": "2026-12-30",
+  "records": [
+    {
+      "id": "s-01",
+      "ts": "2026-12-28T22:00:00+08:00",
+      "type": "state",
+      "data": {
+        "mood": 3,
+        "energy": 2,
+        "stress": 3,
+        "focus": 3,
+        "selfEfficacy": 3
+      },
+      "src": "self",
+      "conf": "A",
+      "note": "期末周第1天",
+      "device": "demo"
+    },
+    {
+      "id": "s-02",
+      "ts": "2026-12-29T22:30:00+08:00",
+      "type": "state",
+      "data": {
+        "mood": 2,
+        "energy": 1,
+        "stress": 4,
+        "focus": 2,
+        "selfEfficacy": 2
+      },
+      "src": "self",
+      "conf": "A",
+      "note": "很累",
+      "device": "demo"
+    },
+    {
+      "id": "s-03",
+      "ts": "2026-12-30T07:30:00+08:00",
+      "type": "state",
+      "data": {
+        "mood": 2,
+        "energy": 1,
+        "stress": 4,
+        "focus": 2,
+        "selfEfficacy": 2
+      },
+      "src": "self",
+      "conf": "A",
+      "note": "起不来",
+      "device": "demo"
+    },
+    {
+      "id": "p-01",
+      "ts": "2026-12-29T09:00:00+08:00",
+      "type": "plan",
+      "data": {
+        "title": "数学错题 3 道",
+        "due": "2026-12-31",
+        "kind": "day",
+        "level": "day"
+      },
+      "src": "self",
+      "conf": "A",
+      "note": "",
+      "device": "demo"
+    },
+    {
+      "id": "p-02",
+      "ts": "2026-12-29T09:00:00+08:00",
+      "type": "plan",
+      "data": {
+        "title": "物理卷子 1 套",
+        "due": "2026-12-31",
+        "kind": "day",
+        "level": "day"
+      },
+      "src": "self",
+      "conf": "A",
+      "note": "",
+      "device": "demo"
+    },
+    {
+      "id": "p-03",
+      "ts": "2026-12-29T09:00:00+08:00",
+      "type": "plan",
+      "data": {
+        "title": "英语单词 20 个",
+        "due": "2026-12-31",
+        "kind": "day",
+        "level": "day"
+      },
+      "src": "self",
+      "conf": "A",
+      "note": "",
+      "device": "demo"
+    },
+    {
+      "id": "p-04",
+      "ts": "2026-12-30T08:00:00+08:00",
+      "type": "plan",
+      "data": {
+        "title": "语文默写 1 篇",
+        "due": "2026-12-30",
+        "kind": "day",
+        "level": "day"
+      },
+      "src": "self",
+      "conf": "A",
+      "note": "",
+      "device": "demo"
+    },
+    {
+      "id": "m-01",
+      "ts": "2026-12-28T10:00:00+08:00",
+      "type": "method",
+      "data": {
+        "name": "20 分钟恢复 + 任务缩小",
+        "when": "很累",
+        "effect": 4,
+        "fail": ""
+      },
+      "src": "self",
+      "conf": "A",
+      "note": "",
+      "device": "demo"
+    },
+    {
+      "id": "m-02",
+      "ts": "2026-12-29T10:00:00+08:00",
+      "type": "method",
+      "data": {
+        "name": "最小下一步",
+        "when": "说不清今天做什么",
+        "effect": 2,
+        "fail": "if-then 没写时间地点"
+      },
+      "src": "self",
+      "conf": "A",
+      "note": "",
+      "device": "demo"
+    },
+    {
+      "id": "m-03",
+      "ts": "2026-12-30T09:00:00+08:00",
+      "type": "method",
+      "data": {
+        "name": "三格收纳",
+        "when": "事太多",
+        "effect": 2,
+        "fail": "今天格留了 3 件"
+      },
+      "src": "self",
+      "conf": "A",
+      "note": "",
+      "device": "demo"
+    },
+    {
+      "id": "c-01",
+      "ts": "2026-12-30T09:30:00+08:00",
+      "type": "change",
+      "data": {
+        "trigger": "疲惫",
+        "before": "坐不住",
+        "after": "走 20 分钟后做了 1 道题",
+        "recoverMin": 20
+      },
+      "src": "self",
+      "conf": "A",
+      "note": "",
+      "device": "demo"
+    },
+    {
+      "id": "g-01",
+      "ts": "2026-12-30T10:00:00+08:00",
+      "type": "progress",
+      "data": {
+        "subject": "数学",
+        "minutes": 35,
+        "evidence": "B",
+        "note": "错题 1 道"
+      },
+      "src": "self",
+      "conf": "A",
+      "note": "",
+      "device": "demo"
+    }
+  ]
+}

@@ -28,8 +28,9 @@ function loadRecords() {
   return o.records;
 }
 const all = loadRecords();
-const end = new Date(asof + 'T23:59:59.999Z').getTime();
-const start = end - days * 86400000;
+// 窗口：含 asof 当天，共 days 天（本地日期字符串按 UTC 零点对齐，避免少算一天）
+const end = Date.parse(asof) + 86400000 - 1;
+const start = Date.parse(asof) - (days - 1) * 86400000;
 const inWin = all.filter((r) => { const t = Date.parse(r.ts); return t >= start && t <= end; });
 const num = (v) => (typeof v === 'number' && !isNaN(v) ? v : null);
 const avg = (arr) => { const xs = arr.filter((x) => x !== null); return xs.length ? +(xs.reduce((a, b) => a + b, 0) / xs.length).toFixed(2) : null; };

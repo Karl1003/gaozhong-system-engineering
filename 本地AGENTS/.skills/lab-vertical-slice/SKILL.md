@@ -1,12 +1,12 @@
 ---
 name: lab-vertical-slice
-version: 0.3.0
+version: 0.4.0
 maturity: 可交接
 status: installed-可交接
 description: 在实验室统一内核（lab-kernel v1）上新增/改造一条可计算、可操作、可观测、可恢复、只发 B 类仿真证据的实验垂直切片。覆盖契约要点、GLM-5.4 七步流水线、页面挂载与三层验证、坑清单。适用于新增物理/化学等实验切片、接实验室宿主、复制到新学科。触发词：垂直切片、实验切片、lab-kernel、切片、力学实验、WL。
 ---
 
-# LAB 垂直切片（v0.3.0 · 内核 v1 + GLM-5.4 工作法 · 可交接）
+# LAB 垂直切片（v0.4.0 · 内核 v1 + GLM-5.4 工作法 · 可交接）
 
 ## 何时使用
 
@@ -18,7 +18,7 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 - 参考切片：`slices/ohm-law.js`（电学）、`slices/chem-titration.js`（化学）、`slices/wl-tape-speed.js`（WL-01 纸带测速度）、`slices/wl-cart-acceleration.js`（WL-02 小车速度随时间变化）、`slices/wl-free-fall.js`（WL-03 自由落体测 g）、`slices/wl-spring-hooke.js`（WL-04 胡克定律）、`slices/wl-friction.js`（WL-05 滑动摩擦力）、`slices/wl-force-composition.js`（WL-06 力的合成）、`slices/wl-newton-second.js`（WL-07 牛顿第二定律）、`slices/wl-overweight.js`（WL-08 超重与失重）、`slices/wl-projectile.js`（WL-09 平抛运动特点）、`slices/wl-centripetal.js`（WL-10 向心力表达式）、`slices/wl-mechanical-energy.js`（WL-11 验证机械能守恒）、`slices/wl-momentum-conservation.js`（WL-16 验证动量守恒）、`slices/wl-pendulum-g.js`（WL-17 用单摆测 g）、`slices/wl-sensor-control.js`（WL-22 传感器与自动控制）、`slices/wl-gas-law.js`（WL-24 气体定律与 p–V 图）。3D 器材视窗（P-316）：`3d/lab-3d-core.js` + `3d/lab-3d-mechanics.js`（9 器材）+ `3d/lab-3d-slice-link.js`（切片只读联动，9 器材全部映射）+ `3d/全真3D实验台.html`。
 - 页面挂载样板：`slices/wl-kinematics-app.js` + `物理演示.html` 的 subtab `wl-kinematics`（host `#wl-tape-host` / `#wl-cart-host`）+ `phy-basics.js` 一行 toggle。
 - 契约：`契约 contracts/lab-modules.json` 的 `suites.lab-mechanics → scripts/check-lab-mechanics.cjs`，`modules` 每条切片登记 `api / source / page / pages / suite`。
-- 测试：`slices/test-mechanics.cjs`（76 项）、`test-mechanics-b2.cjs`（74 项）、`test-mechanics-b3.cjs`（72 项）、`test-mechanics-b4.cjs`（76 项）、`test-mechanics-b5.cjs`（64 项，WL-16/17）、`test-electro-b6.cjs`（135 项，WL-12—15 电学 4 切片）、`test-optics-b7.cjs`（174 项，WL-18—21 光学/电磁 4 切片）、`test-thermal-b8.cjs`（93 项，WL-22 传感器与自动控制 / WL-24 气体定律与 p–V 图 2 切片）、`3d/test-3d.cjs`（55 项）；契约机检 `scripts/check-lab-contract.mjs`（2026-12-30 B8 + 数据互通桥 + 模型/数学/单位模块后 PASS：modules 103 / support 52 / pages 18 / runtime 163 / legacy 5）；互通桥离线测试 `scripts/check-lab-data-bridge.cjs`（13 项，`zones/lab/lab-data-bridge.js` v1.1：25 条切片键按 6 工位汇总 + 切片直达链接 + 3D 实验记录 200 条 + 两页状态条/清单 + 工位面板只读互鉴块 + `open3DStation` 进 3D 工位）；真实 Edge 冒烟在 `项目空间/00-总装/实验室扩容/20261230-力学切片第一/二/三/四/五批/验收/`、`…/20261230-电学切片第六批/验收/`、`…/20261230-光学电磁切片第七批/验收/`、`…/20261230-热学传感切片第八批/验收/` 与 `…/20261230-3D全真视窗/验收/`。
+- 测试：`slices/test-mechanics.cjs`（76 项）、`test-mechanics-b2.cjs`（74 项）、`test-mechanics-b3.cjs`（72 项）、`test-mechanics-b4.cjs`（76 项）、`test-mechanics-b5.cjs`（64 项，WL-16/17）、`test-electro-b6.cjs`（135 项，WL-12—15 电学 4 切片）、`test-optics-b7.cjs`（174 项，WL-18—21 光学/电磁 4 切片）、`test-thermal-b8.cjs`（93 项，WL-22 传感器与自动控制 / WL-24 气体定律与 p–V 图 2 切片）、`3d/test-3d.cjs`（55 项）、`scripts/check-shuli-lab.cjs`（63 项，`zones/lab/shuli-lab.js` + `shuli-lab-draw.js` + `shuli-lab-view.js` 数理深潜：7 族函数动态参数 + 运动 x–t/v–t 联动 + 数理互译 + 记录本/全真桥）；契约机检 `scripts/check-lab-contract.mjs`（2026-12-30 数理深潜后 PASS：modules 103 / support 55 / pages 18 / runtime 167 / legacy 5）；互通桥离线测试 `scripts/check-lab-data-bridge.cjs`（13 项，`zones/lab/lab-data-bridge.js` v1.1：25 条切片键按 6 工位汇总 + 切片直达链接 + 3D 实验记录 200 条 + 两页状态条/清单 + 工位面板只读互鉴块 + `open3DStation` 进 3D 工位）；真实 Edge 冒烟在 `项目空间/00-总装/实验室扩容/20261230-力学切片第一/二/三/四/五批/验收/`、`…/20261230-电学切片第六批/验收/`、`…/20261230-光学电磁切片第七批/验收/`、`…/20261230-热学传感切片第八批/验收/`、`…/20261230-数理深潜/验收/` 与 `…/20261230-3D全真视窗/验收/`。
 - 可交接证据（2026-12-30 升 v0.3.0）：同一流水线连续 8 批稳定通过——B1（WL-01—03，76）、B2（WL-04—05，74，委派子智能体）、B3（WL-06—08，72）、B4（WL-09—11，76）、B5（WL-16—17，64）、B6（WL-12—15 电学 4 切片，135，委派子智能体）、B7（WL-18—21 光学/电磁 4 切片，174，委派子智能体）、B8（WL-22 传感器与自动控制 / WL-24 气体定律与 p–V 图，93，WL 目录收尾），每批均含 node --check + 套件测试 + 契约机检 + 真实 Edge 冒烟三空。WL 目录 24 张卡已全部有切片或既有实验台覆盖；后续批次的验收命令：`node scripts/check-lab-<suite>.cjs` + `node scripts/check-lab-contract.mjs` + 冒烟脚本三空。
 - 切片族规矩（三批实测后固化）：每个切片都要有「未操作闸门」（`pulled/chosen/set` 之类布尔，run 时 status 非 ok 且 observationEligible=false）；每个读数取值来自 `state` 的可枚举档位（枚举集合外抛错，非整数抛错）；closure 给「不同结论码」而非只给 pass/fail（如 same-direction/right-angle/opposite-direction/parallelogram、balanced/overweight/weightless、hooke-ok/beyond-elastic-limit）。
 - 边界：全部切片仍为 `contentStatus: demo-not-curriculum` 演示 Unit；`evidence {grade:'B',kind:'simulation',masteryEligible:false}` 不能写成已掌握或 A 类。
@@ -57,6 +57,7 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 4. **契约登记**：`support` 每条只能挂一个 `source` + 可选 `style/data`；多文件模块拆成多条 support（`lab-units` / `lab-units-view` / `lab-units-embed`）共用一个 `suite` 即可；新增顶层 js/css 会进 `runtime` 计数，必须同步登记。
 5. **数据互通**：只读 `LabDataBridge.snapshot()`，写只走 `LabDataBridge.record3D()`；不伪造切片键；冒烟在 A 页写入后到 B 页读同一 `localStorage` 键验证跨页可见。
 6. **验收三层**：① `node --check` 全 js；② 套件 `scripts/check-lab-<模块>.cjs` 覆盖数据/反例/自由模式/页面接线字符串（含脚本顺序与脚本引用）；③ 契约机检 PASS；④ 真实 Edge 冒烟覆盖四页打开/切换/组装/对比/记录互通/刷新恢复与三空。
+7. **数理深潜样板（2026-12-30，单文件 800 行上限实测）**：一个跨页模块拆三层——`shuli-lab.js`（纯数据/求值 API，Node `require` + 浏览器 `window.ShuliLab`）、`shuli-lab-draw.js`（画布绘制 `ShuliLabDraw`，只接收 `{root, family, p, pair, progress, hoverX}` / `{root, motion, t, summary}`，不碰 DOM、不读闭包 state）、`shuli-lab-view.js`（状态/DOM/事件/存储/动效，≤800 行）。页面按 `shuli-lab.js → shuli-lab-draw.js → shuli-lab-view.js` 顺序引入；`contracts/lab-modules.json` 的 `support` 三条各挂一个 `source` + 共用 `suite`。跨页记忆用同源 `localStorage`（`wb-shuli-v1`），全真记录写 `LabDataBridge.record3D({source:'shuli-lab', subject, stationId, experiment, summary})`。
 
 ## 坑清单（实测，勿再踩）
 
@@ -69,6 +70,12 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 - `contract` 机检：`runtime` 只数 `zones/lab` 顶层 html/js/css（`slices/`、`lab-kernel/` 不计入）；`legacy` 行数是棘轮（逐字节比对，非必要不改）；`modules` 的 `js` 条目 `api` 名必须出现在源文件里。
 - 冒烟脚本：直接调 `kernel.*` 不会 `save`，要显式 `k.save()`；`favicon.ico` 服务返回 204 免得 `logErrors` 误报。
 - 冒烟里 `complete()` 后要 `k.save()` 再 `refresh()`，否则刷新后 `closure` 丢失（真实 UI 由面板控件自动保存，不受影响）。
+- 画布配色必须取舞台令牌（`--stage-text/--stage-muted/--stage-line/--stage-panel/--stage-panel2/--stage-acc*`），不能取页面令牌（`--text/--muted/--panel*`）：舞台底 `--stage-bg` 在两套基底里都是暗色，苏维埃波（浅色页面）用页面令牌会得到深字压暗底、几乎读不出。
+- 共享视图超 800 行会被 `check-lab-contract` 拒绝：把绘制函数整体迁到 `*-draw.js` 时连带 `colors/withAlpha/num/clamp/EPS` 一起迁，视图只留包装调用；迁移后逐条检查残留的 `state.`、`$(`、`document.`（绘制层应为零）。
+- 横向滚动的标签条在窄卡片里会把第 7 个标签裁掉（且截图上不易发现）；7 族函数标签改用 4 列网格换行（≤680px 两列），并给 `b/small` 加 `text-overflow:ellipsis`。
+- `LabDataBridge.records3D()` 新记录 `unshift` 在数组**头部**：冒烟断言最新记录要取 `recs[0]`，不是 `recs[length-1]`。
+- 冒烟捕获的 `Runtime.exceptionThrown` 会因 rAF 重复堆积同一异常：先修根因（如绘制层缺 `EPS`）再看三空，不要只看 pass 字段。
+- 读数/公式字符串用 `formatNumber` 会去掉尾零（`9.00 m` → `9 m`）：冒烟断言按实际格式写，别按手算小数位写。
 - 物理口径：打点计时器 50 Hz → 相邻点 `T=0.02 s`；计数间隔 n 个点 → `T₀ = n×T`；`v_中间时刻 = 平均速度` 仅对匀变速成立（closure 判据据此）。
 
 ## 硬验收（可机检）

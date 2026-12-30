@@ -1,0 +1,179 @@
+{
+  "checks": {
+    "mathLoaded": {
+      "api": true,
+      "draw": true,
+      "view": true,
+      "root": true,
+      "tab": true,
+      "bridge": true,
+      "notebook": true,
+      "mathFamily": true
+    },
+    "mathOpen": {
+      "tabOn": true,
+      "rootOn": true,
+      "active": "true",
+      "otherVisible": 0,
+      "famTabs": 7,
+      "curFam": "linear",
+      "formula": "y = x",
+      "props": 6,
+      "fnCanvasW": 567,
+      "fnCanvasH": 354,
+      "mvCanvasW": 527,
+      "mvCanvasH": 410,
+      "tags": "一次函数初中 · 八年级下册y = kx + b（k ≠ 0）",
+      "hash": "#shuli",
+      "bridge": "数据互通桥 v1.1.0：切片完成 0/25 · 观测 0 条 · 全真 3D 记录 0 条"
+    },
+    "mathQuadratic": {
+      "fam": "quadratic",
+      "formula": "y = x²",
+      "std": "一般式：y = x²",
+      "props": 6,
+      "controls": 3,
+      "pairHidden": true
+    },
+    "mathQuadraticDegenerate": {
+      "a": 0,
+      "warning": "a = 0 时不是二次函数（图象退化为常值直线）；二次函数必须 a ≠ 0。",
+      "warnHidden": false
+    },
+    "mathExpBeforePair": {
+      "fam": "exponential",
+      "pairWrapHidden": false,
+      "formula": "y = 2^x"
+    },
+    "mathExpPair": {
+      "pair": true,
+      "tags": "指数函数高中 · 必修第一册y = a^x（a > 0，a ≠ 1）+ 对数函数",
+      "formula": "y = 2^x",
+      "props": "定义域R（全体实数） | 值域(0, +∞) | 定点(0, 1)（无论 a 取何值都过此点） | 单调性在 R 上单调递增（a > 1） | 渐近线y = 0（x 轴） | 反函数y = log_a x（与对数函数关于 y = x 对称）"
+    },
+    "mathAnim": {
+      "pressed": "动态描绘 ↻"
+    },
+    "mvDecelPreset": {
+      "v0": 6,
+      "a": -2,
+      "tMax": 4,
+      "xt": "二次函数",
+      "vt": "一次函数",
+      "turnTime": 3,
+      "xFormula": "x(t) = 6t - t²",
+      "vFormula": "v(t) = 6 - 2t",
+      "xf": "x(t) = 6t - t²　（二次函数）",
+      "vf": "v(t) = 6 - 2t　（一次函数）",
+      "props": 5
+    },
+    "mvTime3": {
+      "t": 3,
+      "mt": "3 s",
+      "mx": "9 m",
+      "mv": "0 m/s",
+      "mk": "匀变速直线运动 · 二次函数 · 1 条时间轴",
+      "timeLbl": "3 s"
+    },
+    "mvPlay": {
+      "playing": true,
+      "t": 3.465948,
+      "btn": "❚❚ 暂停"
+    },
+    "mvUniform": {
+      "v0": 4,
+      "a": 0,
+      "xt": "一次函数（正比例）",
+      "vt": "常值函数",
+      "xf": "x(t) = 4t　（一次函数（正比例））"
+    },
+    "focusMath": {
+      "focus": "math",
+      "physDisplay": "none",
+      "mathDisplay": "flex",
+      "pressed": "true",
+      "cols": "1204px"
+    },
+    "focusAll": {
+      "focus": "all",
+      "physDisplay": "flex",
+      "cols": "630.688px 559.297px"
+    },
+    "saveNotebook": "已保存到实验记录本：指数函数 + 匀速直线运动",
+    "saveFull": {
+      "before": 0,
+      "after": 1,
+      "msg": "已写入全真实验室记录（累计 3D 记录 1 条）：指数函数 × 匀速直线运动",
+      "source": "shuli-lab",
+      "subject": "SX",
+      "experiment": "数理深潜 · 指数函数 × 匀速直线运动",
+      "bridge": "数据互通桥 v1.1.0：切片完成 0/25 · 观测 0 条 · 全真 3D 记录 1 条 · 最近：数理深潜 · 指数函数 × 匀速直线运动（数理深潜：指数函数 y = 2^x（高中 · 必修第一册）；运动 x(t) = 4t）",
+      "stored": true
+    },
+    "mathAway": {
+      "rootOn": false,
+      "tabOn": false,
+      "trigOn": true
+    },
+    "mathBack": {
+      "rootOn": true,
+      "tabOn": true,
+      "trigOn": false,
+      "hash": "#shuli"
+    },
+    "savedStateRaw": "{\"family\":\"exponential\",\"params\":{\"linear\":{\"k\":1,\"b\":0},\"quadratic\":{\"a\":1,\"h\":0,\"k\":0},\"inverse\":{\"k\":2},\"power\":{\"alpha\":2},\"exponential\":{\"a\":2},\"logarithmic\":{\"a\":2},\"trigonometric\":{\"A\":1,\"omega\":1,\"phi\":0}},\"motion\":{\"v0\":4,\"a\":0,\"tMax\":4},\"focus\":\"all\",\"pair\":true,\"v\":\"1.0.0\"}",
+    "mathRestore": {
+      "active": true,
+      "family": "exponential",
+      "pair": true,
+      "formula": "y = 2^x",
+      "tabsTag": "指数函数高中 · 必修第一册y = a^x（a > 0，a ≠ 1）+ 对数函数"
+    },
+    "phyLoaded": {
+      "api": true,
+      "draw": true,
+      "view": true,
+      "root": true,
+      "tab": true,
+      "bridge": true
+    },
+    "phyOpen": {
+      "tabOn": true,
+      "active": "true",
+      "display": "block",
+      "othersVisible": 0,
+      "otherIds": [],
+      "famTabs": 7,
+      "formula": "y = 2^x",
+      "mvCanvasW": 527,
+      "hash": "#shuli"
+    },
+    "phyAccel": {
+      "fam": "exponential",
+      "v0": 0,
+      "a": 2,
+      "xt": "二次函数",
+      "xf": "x(t) = t²　（二次函数）"
+    },
+    "phySaveFull": {
+      "count": 2,
+      "msg": "已写入全真实验室记录（累计 3D 记录 2 条）：指数函数 × 匀变速直线运动",
+      "source": "shuli-lab",
+      "subject": "WL",
+      "stationId": "mech",
+      "experiment": "数理深潜 · 指数函数 × 匀变速直线运动"
+    },
+    "phyAway": {
+      "active": "false",
+      "tabOn": false,
+      "disp": "none",
+      "kinOn": true
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

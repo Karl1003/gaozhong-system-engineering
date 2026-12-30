@@ -218,7 +218,7 @@
       "gap": "#6",
       "priority": "P1",
       "kind": "口径",
-      "status": "口径已定-断言待写",
+      "status": "已出补丁-待合入",
       "riskLevel": "低",
       "risk": "口径已裁（总装清账 §2.4：tool.console 归工具壳）；加断言可能暴露其他工具不一致",
       "rollbackPoint": "git revert；断言先告警后报错",
@@ -233,7 +233,8 @@
       "dependsOn": [],
       "acceptanceCommand": "node scripts/check-refs.mjs",
       "patchFile": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M8-checkrefs-tools.json",
-      "patchCheck": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/validate-all-patches.mjs"
+      "patchCheck": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/validate-all-patches.mjs",
+      "note": "候选补丁 batch2/candidate-patch-M8-checkrefs-tools.json（check-refs 加契约 tool.*→DATA.tools 断言，例外 tool.console）；镜像实跑 PASS 行已打印"
     },
     {
       "order": 10,

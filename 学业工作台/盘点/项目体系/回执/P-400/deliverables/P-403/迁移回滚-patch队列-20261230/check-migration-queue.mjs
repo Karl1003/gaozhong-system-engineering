@@ -28,7 +28,7 @@ ck('每项都写了回滚点（含 revert / 临时目录 / 删除 之一）', it
 ck('机检缺口 #0—#11 全部被覆盖', Array.from({ length: 12 }, (_, i) => '#' + i).every((g) => items.some((it) => it.gap === g || it.gap.startsWith(g + '（'))));
 ck('dependsOn 只引用本队列 id 且不自环', items.every((it) => (it.dependsOn || []).every((d) => d !== it.id && byId[d])));
 const st = new Set(['待办', '已出补丁-待合入', '口径已定-断言待写', '已完成', '口径提案已出', '调查与分批已出']);
-ck('status 取值合法；已出补丁 12 项（M0/M1/M2/M4/M5/M6/M7/M9/M10/M11/M13/M14）', items.every((i) => st.has(i.status)) && ['M0','M1','M2','M4','M5','M6','M7','M9','M10','M11','M13','M14'].every((id) => byId[id].status === '已出补丁-待合入') && items.filter((i) => i.status === '已出补丁-待合入').length === 12, items.filter((i) => i.status === '已出补丁-待合入').map((i) => i.id).join(','));
+ck('status 取值合法；已出补丁 13 项（M0/M1/M2/M4/M5/M6/M7/M8/M9/M10/M11/M13/M14）', items.every((i) => st.has(i.status)) && ['M0','M1','M2','M4','M5','M6','M7','M8','M9','M10','M11','M13','M14'].every((id) => byId[id].status === '已出补丁-待合入') && items.filter((i) => i.status === '已出补丁-待合入').length === 13, items.filter((i) => i.status === '已出补丁-待合入').map((i) => i.id).join(','));
 
 // —— 实时事实复测 ——
 const table = JSON.parse(rd(path.join(PS, '项目总表.json')));

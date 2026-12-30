@@ -1,0 +1,53 @@
+{
+  "schema": "p209-v6-build-report/v1",
+  "generatedAt": "2026-12-30T12:01:14.051Z",
+  "baseDate": "2026-12-30",
+  "examDate": "2027-01-25",
+  "daysLeft": 26,
+  "sourceAudit": {
+    "sourceHtmlFile": "2026高考湖北新高考I卷-数学-打印版.html",
+    "sourceHtmlSha256": "a2cc2077e5c4f4a03336d8cc12383198c69cf01549bbed04834550f7c39e049b",
+    "manifestSha256": "a2cc2077e5c4f4a03336d8cc12383198c69cf01549bbed04834550f7c39e049b",
+    "match": true
+  },
+  "selectedIds": [
+    "GK2026-SX-01",
+    "GK2026-SX-02",
+    "GK2026-SX-03",
+    "GK2026-SX-04",
+    "GK2026-SX-05",
+    "GK2026-SX-06",
+    "GK2026-SX-09",
+    "GK2026-SX-12",
+    "GK2026-SX-17"
+  ],
+  "questionCount": 9,
+  "objectiveCount": 8,
+  "subjectiveCount": 1,
+  "objectiveScore": 41,
+  "subjectiveScore": 15,
+  "totalScore": 56,
+  "checks": {
+    "sourceHtmlShaMatch": true,
+    "allFromGk2026HbMath": true,
+    "allHaveVerifiedAnswerAndSolution": true,
+    "noPendingCaveats": true,
+    "atLeastOneObjective": true,
+    "atLeastOneSubjectiveSelfEval": true,
+    "noFigureOnlyQuestions": true
+  },
+  "files": {
+    "questions.json": {
+      "bytes": 20197,
+      "sha256": "5d4b814d260ee79f914dc860657052851a906ecb340d2b1419da5c8352b0206f"
+    },
+    "index.html": {
+      "bytes": 24991,
+      "sha256": "8b432e906d3d95fdec460adc50502c388c4c6b5ace3d36c8521e4b70abddef20"
+    },
+    "vendor/tex-svg.js": {
+      "bytes": 2108580,
+      "sha256": "d4295dc33744836935c1399feece5159577b34c5c8ffb9f1c6324cd82e03a882"
+    }
+  }
+}

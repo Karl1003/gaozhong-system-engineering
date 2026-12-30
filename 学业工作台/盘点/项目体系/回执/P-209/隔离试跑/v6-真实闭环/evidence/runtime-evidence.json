@@ -1,0 +1,473 @@
+{
+  "schema": "p209-v6-runtime-evidence/v1",
+  "generatedAt": "2026-12-30T12:04:20.481Z",
+  "startedAt": "2026-12-30T12:04:12.329Z",
+  "browser": "Microsoft Edge 157.0.4341.42（headless=new，CDP 驱动真实点击与刷新）",
+  "url": "file:///E:/%E9%AB%98%E4%B8%AD%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E7%9B%98%E7%82%B9/%E9%A1%B9%E7%9B%AE%E4%BD%93%E7%B3%BB/%E5%9B%9E%E6%89%A7/P-209/%E9%9A%94%E7%A6%BB%E8%AF%95%E8%B7%91/v6-%E7%9C%9F%E5%AE%9E%E9%97%AD%E7%8E%AF/index.html",
+  "baseDate": "2026-12-30",
+  "examDate": "2027-01-25",
+  "steps": [
+    {
+      "at": "2026-12-30T12:04:15.234Z",
+      "step": "open-entry",
+      "view": "entry",
+      "daysLeft": "26"
+    },
+    {
+      "at": "2026-12-30T12:04:15.493Z",
+      "step": "click-enter",
+      "selector": "#cta-enter",
+      "viewAfter": "exam",
+      "questionCards": 9
+    },
+    {
+      "at": "2026-12-30T12:04:17.174Z",
+      "step": "start-timer",
+      "selector": "#btn-start",
+      "timerState": "计时中",
+      "timerText": "29:59"
+    },
+    {
+      "at": "2026-12-30T12:04:18.593Z",
+      "step": "click-submit",
+      "selector": "#btn-submit",
+      "viewAfter": "result",
+      "score": "36 / 41",
+      "wrongCount": "1",
+      "subjective": "部分会（自评）"
+    },
+    {
+      "at": "2026-12-30T12:04:18.669Z",
+      "step": "click-make-review",
+      "selector": "#btn-make-review",
+      "reviewTask": {
+        "dueDate": "2026-12-31",
+        "reasonCode": "R2_RELEARN",
+        "questionIds": [
+          "GK2026-SX-03"
+        ],
+        "status": "pending",
+        "message": "已生成 2026-12-31 回炉任务：1 题（原因码 R2_RELEARN）。"
+      }
+    },
+    {
+      "at": "2026-12-30T12:04:19.250Z",
+      "step": "reload-entry",
+      "view": "entry",
+      "weakest": "最该补：集合运算与三角函数求值",
+      "reviewSummary": "2026-12-31 数学回炉：1 题（集合运算与三角函数求值），原因码 R2_RELEARN。"
+    },
+    {
+      "at": "2026-12-30T12:04:20.117Z",
+      "step": "submit-review",
+      "selector": "#btn-submit-review",
+      "status": "passed",
+      "nextDue": "2027-01-02"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "入口页显示倒计时 26 天",
+      "ok": true,
+      "observed": "26"
+    },
+    {
+      "name": "首次进入诚实显示尚未诊断",
+      "ok": true,
+      "observed": "尚未诊断"
+    },
+    {
+      "name": "入口页显示今天先做题组",
+      "ok": true,
+      "observed": "先做 2026 湖北高考数学真题组（9 题）"
+    },
+    {
+      "name": "作答视图渲染 9 道真实题",
+      "ok": true,
+      "observed": 9
+    },
+    {
+      "name": "初始倒计时为 30:00",
+      "ok": true,
+      "observed": "30:00"
+    },
+    {
+      "name": "计时器进入计时中",
+      "ok": true,
+      "observed": "计时中"
+    },
+    {
+      "name": "计时 1.2 秒后倒计时文本下降",
+      "ok": true,
+      "observed": "29:59"
+    },
+    {
+      "name": "9 题全部作答",
+      "ok": true,
+      "observed": "已作答 9 / 9"
+    },
+    {
+      "name": "提交后进入判分结果视图",
+      "ok": true,
+      "observed": "result"
+    },
+    {
+      "name": "客观题自动判分 36 / 41",
+      "ok": true,
+      "observed": "36 / 41"
+    },
+    {
+      "name": "客观错题计数为 1",
+      "ok": true,
+      "observed": "1"
+    },
+    {
+      "name": "主观题显示自评部分会且不自动判分",
+      "ok": true,
+      "observed": "部分会（自评）"
+    },
+    {
+      "name": "诊断指向最弱知识点集合运算与三角函数求值",
+      "ok": true,
+      "observed": "最该补：集合运算与三角函数求值 —— 客观错题 1 题中失分最高：失 5 分（GK2026-SX-03）。"
+    },
+    {
+      "name": "错题归档列出 GK2026-SX-03",
+      "ok": true,
+      "observed": [
+        "GK2026-SX-03"
+      ]
+    },
+    {
+      "name": "逐题判分列出 9 题",
+      "ok": true,
+      "observed": 9
+    },
+    {
+      "name": "错因写入本地状态",
+      "ok": true,
+      "observed": {
+        "GK2026-SX-03": "概念不清"
+      }
+    },
+    {
+      "name": "生成 2026-12-31 回炉任务",
+      "ok": true,
+      "observed": "2026-12-31"
+    },
+    {
+      "name": "回炉原因码为 R2_RELEARN",
+      "ok": true,
+      "observed": "R2_RELEARN"
+    },
+    {
+      "name": "回炉任务只包含客观错题 GK2026-SX-03",
+      "ok": true,
+      "observed": [
+        "GK2026-SX-03"
+      ]
+    },
+    {
+      "name": "刷新后回到入口视图",
+      "ok": true,
+      "observed": "entry"
+    },
+    {
+      "name": "刷新后恢复最该补知识点",
+      "ok": true,
+      "observed": "最该补：集合运算与三角函数求值"
+    },
+    {
+      "name": "刷新后恢复上次判分摘要 36/41",
+      "ok": true,
+      "observed": "上次判分：客观 36/41，错 1 题；最该补：集合运算与三角函数求值；今日先做：先重做 GK2026-SX-03 集合运算与三角函数求值（第 3 题，5 分）"
+    },
+    {
+      "name": "刷新后恢复待回炉任务 2026-12-31 1 题",
+      "ok": true,
+      "observed": "2026-12-31 数学回炉：1 题（集合运算与三角函数求值），原因码 R2_RELEARN。"
+    },
+    {
+      "name": "刷新后显示开始回炉入口",
+      "ok": true,
+      "observed": true
+    },
+    {
+      "name": "刷新后判分结果保持 36/41",
+      "ok": true,
+      "observed": "36 / 41"
+    },
+    {
+      "name": "回炉视图只显示 1 道错题",
+      "ok": true,
+      "observed": [
+        "GK2026-SX-03"
+      ]
+    },
+    {
+      "name": "回炉答对后状态 passed",
+      "ok": true,
+      "observed": "passed"
+    },
+    {
+      "name": "回炉通过后下次复习 2027-01-02",
+      "ok": true,
+      "observed": "2027-01-02"
+    },
+    {
+      "name": "回炉判分留下 1 次尝试",
+      "ok": true,
+      "observed": 1
+    },
+    {
+      "name": "入口显示回炉已通过",
+      "ok": true,
+      "observed": "已通过"
+    },
+    {
+      "name": "入口显示下次复习 2027-01-02",
+      "ok": true,
+      "observed": "2026-12-31 数学回炉已通过：1 题全部正确；下次复习 2027-01-02（+3 天）。"
+    }
+  ],
+  "dom": {
+    "initialEntry": {
+      "view": "entry",
+      "daysLeft": "26",
+      "weakest": "尚未诊断",
+      "first": "先做 2026 湖北高考数学真题组（9 题）",
+      "cta": "进入今日 9 题（2026 湖北高考数学真题）",
+      "source": "题源与四核\n      来源：2026 年湖北高考（新高考 I 卷）数学 · A 级原卷打印版 · 原卷页码与知识点逐题保留。\n      四核：来源可核（原卷 HTML SHA-256 与 manifest 一致）· 题干逐字取自题库 · 答案取自原卷解析版 · 解析逐字保留（不编题、不编解析、不改写）。\n      边界：本页只读取 content/quiz/banks/gk2026-hb-SX.json，不修改 content /"
+    },
+    "exam": {
+      "title": "2026 年湖北高考（新高考 I 卷）数学 · 真题组",
+      "timerInitial": "30:00",
+      "questionCount": 9
+    },
+    "result": {
+      "view": "result",
+      "score": "36 / 41",
+      "wrongCount": "1",
+      "subjective": "部分会（自评）",
+      "weakest": "最该补：集合运算与三角函数求值 —— 客观错题 1 题中失分最高：失 5 分（GK2026-SX-03）。",
+      "next": "今天先做：先重做 GK2026-SX-03 集合运算与三角函数求值（第 3 题，5 分）",
+      "wrongItems": [
+        "GK2026-SX-03"
+      ],
+      "detailCount": 9
+    },
+    "reviewCreated": {
+      "dueDate": "2026-12-31",
+      "reasonCode": "R2_RELEARN",
+      "questionIds": [
+        "GK2026-SX-03"
+      ],
+      "status": "pending",
+      "message": "已生成 2026-12-31 回炉任务：1 题（原因码 R2_RELEARN）。"
+    },
+    "reloadEntry": {
+      "view": "entry",
+      "weakest": "最该补：集合运算与三角函数求值",
+      "first": "先重做 GK2026-SX-03 集合运算与三角函数求值（第 3 题，5 分）",
+      "lastVisible": true,
+      "lastText": "上次判分：客观 36/41，错 1 题；最该补：集合运算与三角函数求值；今日先做：先重做 GK2026-SX-03 集合运算与三角函数求值（第 3 题，5 分）",
+      "reviewTag": "待回炉",
+      "reviewSummary": "2026-12-31 数学回炉：1 题（集合运算与三角函数求值），原因码 R2_RELEARN。",
+      "startReviewVisible": true
+    },
+    "review": {
+      "view": "review",
+      "title": "2026-12-31 数学回炉 / 次日复测（R2_RELEARN）",
+      "questionIds": [
+        "GK2026-SX-03"
+      ]
+    },
+    "reviewResult": {
+      "status": "passed",
+      "nextDue": "2027-01-02",
+      "passedAt": "2026-12-30",
+      "attempts": 1,
+      "feedback": "回炉通过全部 1 题正确。已从 R2_RELEARN 转回巩固，下次复习 2027-01-02（+3 天）。GK2026-SX-03 集合运算与三角函数求值：正确（你的作答：C；标准答案：C）"
+    },
+    "entryAfterReview": {
+      "reviewTag": "已通过",
+      "reviewSummary": "2026-12-31 数学回炉已通过：1 题全部正确；下次复习 2027-01-02（+3 天）。",
+      "weakest": "最该补：集合运算与三角函数求值"
+    }
+  },
+  "finalState": {
+    "version": 1,
+    "baseDate": "2026-12-30",
+    "attempt": {
+      "submittedAt": "2026-12-30T12:04:17.906Z",
+      "elapsedSeconds": 2,
+      "autoSubmitted": false,
+      "answers": {
+        "GK2026-SX-01": "B",
+        "GK2026-SX-02": "A",
+        "GK2026-SX-03": "A",
+        "GK2026-SX-04": "D",
+        "GK2026-SX-05": "D",
+        "GK2026-SX-06": "B",
+        "GK2026-SX-09": "ACD",
+        "GK2026-SX-12": "√66/6",
+        "GK2026-SX-17": {
+          "text": "第(1)问分布列；第(2)问写出 P(X>k)=(1-p)^k 并做条件概率证明。",
+          "selfRating": "partial"
+        }
+      },
+      "results": [
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 5,
+          "id": "GK2026-SX-01",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "A",
+          "correctAnswer": "A",
+          "points": 5,
+          "id": "GK2026-SX-02",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": false,
+          "yours": "A",
+          "correctAnswer": "C",
+          "points": 0,
+          "id": "GK2026-SX-03",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "D",
+          "correctAnswer": "D",
+          "points": 5,
+          "id": "GK2026-SX-04",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "D",
+          "correctAnswer": "D",
+          "points": 5,
+          "id": "GK2026-SX-05",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 5,
+          "id": "GK2026-SX-06",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "ACD",
+          "correctAnswer": "ACD",
+          "points": 6,
+          "id": "GK2026-SX-09",
+          "kind": "multi"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "√66/6",
+          "correctAnswer": "$\\dfrac{\\sqrt{66}}{6}$",
+          "points": 5,
+          "id": "GK2026-SX-12",
+          "kind": "fill"
+        },
+        {
+          "auto": false,
+          "correct": null,
+          "yours": "第(1)问分布列；第(2)问写出 P(X>k)=(1-p)^k 并做条件概率证明。",
+          "correctAnswer": "(1) 分布列：$P(X=1)=\\dfrac{1}{3}$，$P(X=2)=\\dfrac{2}{9}$，$P(X=3)=\\dfrac{4}{27}$，$P(X=4)=\\dfrac{8}{27}$\n(2)(i) $P(X>k)=(1-p)^k$；(ii) 证明见解析",
+          "points": null,
+          "selfRating": "partial",
+          "selfLabel": "部分会（自评）",
+          "id": "GK2026-SX-17",
+          "kind": "subjective"
+        }
+      ],
+      "objectiveScore": 36,
+      "objectiveMax": 41,
+      "wrongIds": [
+        "GK2026-SX-03"
+      ],
+      "subjectiveSelf": "partial",
+      "diagnosis": {
+        "weakestKnowledge": "集合运算与三角函数求值",
+        "weakestDetail": "客观错题 1 题中失分最高：失 5 分（GK2026-SX-03）。",
+        "nextQuestionId": "GK2026-SX-03",
+        "nextText": "先重做 GK2026-SX-03 集合运算与三角函数求值（第 3 题，5 分）"
+      }
+    },
+    "errorTypes": {
+      "GK2026-SX-03": "概念不清"
+    },
+    "reviewTask": {
+      "id": "p209-v6-review-2026-12-31",
+      "dueDate": "2026-12-31",
+      "questionIds": [
+        "GK2026-SX-03"
+      ],
+      "reasonCode": "R2_RELEARN",
+      "source": "p209-v6-exam",
+      "status": "passed",
+      "createdAt": "2026-12-30T12:04:18.598Z",
+      "reviewAttempts": [
+        {
+          "at": "2026-12-30T12:04:20.036Z",
+          "answers": {
+            "GK2026-SX-03": "C"
+          },
+          "results": [
+            {
+              "auto": true,
+              "correct": true,
+              "yours": "C",
+              "correctAnswer": "C",
+              "points": 5,
+              "id": "GK2026-SX-03"
+            }
+          ],
+          "allCorrect": true
+        }
+      ],
+      "passedAt": "2026-12-30",
+      "nextDue": "2027-01-02"
+    }
+  },
+  "screenshots": [
+    {
+      "file": "evidence/exam.png",
+      "bytes": 145425
+    },
+    {
+      "file": "evidence/result.png",
+      "bytes": 150436
+    },
+    {
+      "file": "evidence/entry-after-reload.png",
+      "bytes": 204189
+    },
+    {
+      "file": "evidence/entry-after-review-passed.png",
+      "bytes": 207320
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": []
+}

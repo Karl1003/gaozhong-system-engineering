@@ -1,0 +1,195 @@
+{
+  "title": "工具工作台 → A 分组模板 映射 patch",
+  "template": "默认常用 8（lab-catalog/lab-phy/lab-chem/lab-bio/lab-model/todo/calc/graph）+ 分类筛选（实验与模型/效率/计算/学习/文本/AI/说明）+ 展开全部 21",
+  "total": 21,
+  "groups": [
+    "实验与模型",
+    "效率",
+    "计算",
+    "学习",
+    "文本",
+    "AI",
+    "说明"
+  ],
+  "common": [
+    "lab-catalog",
+    "lab-phy",
+    "lab-chem",
+    "lab-bio",
+    "lab-model",
+    "todo",
+    "calc",
+    "graph"
+  ],
+  "tools": [
+    {
+      "id": "lab-catalog",
+      "title": "实验目录",
+      "group": "lab",
+      "groupLabel": "实验与模型",
+      "embed": "zones/lab/实验目录.html",
+      "exists": true
+    },
+    {
+      "id": "lab-phy",
+      "title": "物理演示",
+      "group": "lab",
+      "groupLabel": "实验与模型",
+      "embed": "zones/lab/物理演示.html",
+      "exists": true
+    },
+    {
+      "id": "lab-chem",
+      "title": "化学演示",
+      "group": "lab",
+      "groupLabel": "实验与模型",
+      "embed": "zones/lab/化学演示.html",
+      "exists": true
+    },
+    {
+      "id": "lab-bio",
+      "title": "生物演示",
+      "group": "lab",
+      "groupLabel": "实验与模型",
+      "embed": "zones/lab/生物演示.html",
+      "exists": true
+    },
+    {
+      "id": "lab-model",
+      "title": "模型演示",
+      "group": "lab",
+      "groupLabel": "实验与模型",
+      "embed": "zones/lab/模型演示.html",
+      "exists": true
+    },
+    {
+      "id": "todo",
+      "title": "待办清单",
+      "group": "efficiency",
+      "groupLabel": "效率",
+      "embed": "",
+      "exists": true
+    },
+    {
+      "id": "pomodoro",
+      "title": "番茄钟",
+      "group": "efficiency",
+      "groupLabel": "效率",
+      "embed": "",
+      "exists": true
+    },
+    {
+      "id": "calc",
+      "title": "计算器",
+      "group": "calculation",
+      "groupLabel": "计算",
+      "embed": "",
+      "exists": true
+    },
+    {
+      "id": "unit",
+      "title": "单位换算",
+      "group": "calculation",
+      "groupLabel": "计算",
+      "embed": "",
+      "exists": true
+    },
+    {
+      "id": "formula",
+      "title": "公式库",
+      "group": "calculation",
+      "groupLabel": "计算",
+      "embed": "",
+      "exists": true
+    },
+    {
+      "id": "graph",
+      "title": "图像模型",
+      "group": "calculation",
+      "groupLabel": "计算",
+      "embed": "",
+      "exists": true
+    },
+    {
+      "id": "solve",
+      "title": "解题台",
+      "group": "learning",
+      "groupLabel": "学习",
+      "embed": "",
+      "exists": true
+    },
+    {
+      "id": "words",
+      "title": "词句镜",
+      "group": "learning",
+      "groupLabel": "学习",
+      "embed": "",
+      "exists": true
+    },
+    {
+      "id": "chem",
+      "title": "反应类型",
+      "group": "learning",
+      "groupLabel": "学习",
+      "embed": "",
+      "exists": true
+    },
+    {
+      "id": "password",
+      "title": "密码生成",
+      "group": "efficiency",
+      "groupLabel": "效率",
+      "embed": "",
+      "exists": true
+    },
+    {
+      "id": "text",
+      "title": "文本处理",
+      "group": "text",
+      "groupLabel": "文本",
+      "embed": "",
+      "exists": true
+    },
+    {
+      "id": "ledger",
+      "title": "记账本",
+      "group": "efficiency",
+      "groupLabel": "效率",
+      "embed": "",
+      "exists": true
+    },
+    {
+      "id": "convert",
+      "title": "格式处理",
+      "group": "text",
+      "groupLabel": "文本",
+      "embed": "",
+      "exists": true
+    },
+    {
+      "id": "matrix",
+      "title": "权衡矩阵",
+      "group": "calculation",
+      "groupLabel": "计算",
+      "embed": "",
+      "exists": true
+    },
+    {
+      "id": "ai",
+      "title": "AI 工坊",
+      "group": "ai",
+      "groupLabel": "AI",
+      "embed": "",
+      "exists": true
+    },
+    {
+      "id": "guide",
+      "title": "使用说明",
+      "group": "entry",
+      "groupLabel": "说明",
+      "embed": "",
+      "exists": true
+    }
+  ],
+  "missing": []
+}

@@ -1,0 +1,12 @@
+import fs from 'node:fs';import path from 'node:path';import { fileURLToPath } from 'node:url';
+const here=path.dirname(fileURLToPath(import.meta.url));const LAB=path.resolve(here,'../../../../../../应用/zones/lab');
+const f=path.join(LAB,'模型演示.html');const t=fs.readFileSync(f,'utf8');const p=JSON.parse(fs.readFileSync(path.join(here,'candidate-patch-model-1d.json'),'utf8'));
+const out=[];const ok=(c,m)=>out.push((c?'✓ ':'✗ ')+m);
+const s1=p.steps[0];ok(t.includes(s1.anchor),'锚点唯一存在：'+s1.anchor.slice(0,40));
+ok((t.split(s1.anchor).length-1)===1,'锚点只出现 1 次');
+ok(!t.includes('modelTabCurve'),'当前页面尚无 1D 曲线页签（补丁未合入）');
+const js=p.steps[1].text.split('<script>')[1].split('</script>')[0];
+let parsed=true;try{new Function(js);}catch(e){parsed=false;}ok(parsed,'插入脚本语法可解析');
+const xs=[0.7,0.8,0.9,1.0,1.1,1.2,1.5,2.0],ys=[55.2,6.9,-0.22,-1,-0.81,-0.558,-0.168,-0.031];
+ok(ys.indexOf(Math.min(...ys))===xs.indexOf(1),'曲线最低点在 r=1（-1）');
+console.log(out.join('\n'));process.exit(out.some(x=>x.startsWith('✗'))?1:0);

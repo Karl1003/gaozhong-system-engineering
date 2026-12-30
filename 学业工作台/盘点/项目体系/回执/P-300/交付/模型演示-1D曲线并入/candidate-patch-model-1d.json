@@ -1,0 +1,19 @@
+{
+  "title": "模型演示 · 并入 1D 曲线（H₂ 势能曲线）",
+  "target": "学业工作台/应用/zones/lab/模型演示.html",
+  "evidence": "队列 #4：1D 曲线并回模型演示页；当前模型演示只有 看模型/拼分子/反应组合/多维对比 四个页签",
+  "steps": [
+    {
+      "op": "insert_before",
+      "anchor": "<button class=\"subtab\" id=\"modelTabCompare\"",
+      "text": "<button class=\"subtab\" id=\"modelTabCurve\" role=\"tab\" aria-selected=\"false\">1D 曲线</button>\n        "
+    },
+    {
+      "op": "append_before_body_end",
+      "text": "<section id=\"curvePanel\" hidden style=\"margin-top:16px\">\n  <h3>1D 曲线 · H₂ 势能曲线（E(r)=(r₀/r)¹²−2(r₀/r)⁶，r₀=1）</h3>\n  <canvas id=\"curveCanvas\" width=\"640\" height=\"360\" style=\"width:100%;height:auto;background:#fff\"></canvas>\n  <p class=\"note\">r=r₀ 处能量最低；r&lt;r₀ 排斥陡升。数据与 建模-1D曲线 一致。</p>\n</section>\n<script>(function(){var b=document.getElementById('modelTabCurve');if(!b)return;b.addEventListener('click',function(){var p=document.getElementById('curvePanel');if(!p)return;p.hidden=!p.hidden;b.setAttribute('aria-selected',p.hidden?'false':'true');if(p.hidden)return;var c=document.getElementById('curveCanvas');if(!c)return;var g=c.getContext('2d'),xs=[0.7,0.8,0.9,1.0,1.1,1.2,1.5,2.0],ys=[55.2,6.9,-0.22,-1,-0.81,-0.558,-0.168,-0.031],W=c.width,H=c.height,m=44;g.clearRect(0,0,W,H);g.strokeStyle='#1c2333';g.lineWidth=2;g.beginPath();g.moveTo(m,H-m);g.lineTo(W-10,H-m);g.moveTo(m,H-m);g.lineTo(m,10);g.stroke();g.strokeStyle='#7048e8';g.lineWidth=3;g.beginPath();xs.forEach(function(x,i){var px=m+(W-2*m)*(x-0.6)/1.5,py=H-m-(H-2*m)*(ys[i]+2)/60;i?g.lineTo(px,py):g.moveTo(px,py);});g.stroke();});})();</script>"
+    }
+  ],
+  "risk": "低：只新增一个页签按钮与独立面板，不改动原有四页签逻辑",
+  "verify": "node check-model-1d.mjs → PASS（锚点唯一、插入脚本可解析、曲线最低点在 r=1）",
+  "rollback": "删除新增的 modelTabCurve 按钮、curvePanel 段与追加脚本"
+}

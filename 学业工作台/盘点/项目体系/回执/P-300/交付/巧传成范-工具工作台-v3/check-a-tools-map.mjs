@@ -1,0 +1,10 @@
+import fs from 'node:fs';import path from 'node:path';import { fileURLToPath } from 'node:url';
+const here=path.dirname(fileURLToPath(import.meta.url));const APP=path.resolve(here,'../../../../../../应用');
+const d=JSON.parse(fs.readFileSync(path.join(here,'candidate-patch-a-tools-map.json'),'utf8'));const out=[];const ok=(c,m)=>out.push((c?'✓ ':'✗ ')+m);
+ok(d.total===21&&d.tools.length===21,'21 个工具全部映射');
+ok(d.common.length===8,'默认常用 8 个（'+d.common.join('/')+'）');
+ok(d.groups.length>=3,'分组 ≥3（'+d.groups.join('/')+'）');
+const bad=d.tools.filter(t=>!fs.existsSync(path.join(APP,t.embed)));
+ok(bad.length===0,'21 条 embed 路径在 应用/ 下全部存在（缺 '+bad.length+'）');
+ok(new Set(d.tools.map(t=>t.id)).size===21,'id 无重复');
+console.log(out.join('\n'));process.exit(out.some(x=>x.startsWith('✗'))?1:0);

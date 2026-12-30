@@ -33,3 +33,14 @@
 - 101 文件分属 10+ 生成器，单份 candidate-patch 需逐文件锚点（101+ 处），且改生成器后要重跑全部生成物、过 `check-generated`（16 项哈希一致门）；与批次 1/2/3 的低风险项不在同一量级。
 - 按冲刺令「按低风险顺序」原则，M12 排在 A/B/C/D 四批，等 main 线在写窗期排期。
 - 队列状态：M12 维持「待办」，note 已写实测与分批。
+
+## 4. 第六十次接力补记：A/B 两批已出候选补丁（镜像实跑）
+
+| 批 | 补丁 | 改哪个生成器 | 镜像实跑（`%SCRATCH%/p57/m`） |
+| --- | --- | --- | --- |
+| A | `写窗工单-20261230/batch5/candidate-patch-M12A-card-content-meta.json` | `scripts/build-data.mjs`（cardContentModule 输出体前置 1 行 `window.__DATA_META__`） | 套补丁后重跑 build-data：card-content **44/44** 带 `__DATA_META__`（schema workbench/card-content/v1，version 1.0.0） |
+| B | `写窗工单-20261230/batch5/candidate-patch-M12B-subview-meta.json` | `scripts/build-subview.mjs`（31 文件）+ `scripts/build-textbook.mjs`（6 个 textbook-*） | 套补丁后重跑两个生成器：subview **37/37** 带 `__DATA_META__`（schema workbench/subview/v1） |
+
+- 设计：只多挂一个 `window.__DATA_META__` 全局表，**不改** `__CARD_CONTENT__` / `__SUBVIEW__` 既有结构，消费方零改动。
+- 套补丁后必须重跑对应生成器（不重跑 → `check-generated` 会报差 44 / 37 个）；回滚＝revert 后重跑。
+- C 批（根目录 20 文件）与 D 批（闸门断言）仍未做。

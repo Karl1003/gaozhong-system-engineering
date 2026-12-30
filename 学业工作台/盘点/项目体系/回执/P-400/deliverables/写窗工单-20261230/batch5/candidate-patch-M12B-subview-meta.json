@@ -1,0 +1,36 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "M12B",
+  "from": "法依程式-大项目 冲刺 20261230（P-400）· build-batch5-patches.mjs",
+  "date": "2026-12-30",
+  "status": "候选（未改应用；写权在 main 线）",
+  "basis": "总装冲刺令 15:10「清队后自查补交剩余写窗工单」：M12 调查分批的 A 批（card-content 44）与 B 批（subview 37）",
+  "owner": "main线（单写者）",
+  "title": "subview 生成器输出头加 __DATA_META__（build-subview.mjs + build-textbook.mjs）",
+  "why": "M12 调查：subview 37 文件 0 含 schema/version；37 = build-subview 31（deepen/exam/map/teach/method/model/experiment/grammar/guwen/vocab/writing）+ build-textbook 6（textbook-*）",
+  "targets": [
+    {
+      "id": "T1",
+      "op": "replace",
+      "file": "学业工作台/应用/scripts/build-subview.mjs",
+      "anchor": "  const body = `window.__SUBVIEW__ = window.__SUBVIEW__ || {};\\nwindow.__SUBVIEW__[${JSON.stringify(id)}] = ${JSON.stringify(payload)};\\n`;\r\n",
+      "replace": "  const body = `window.__DATA_META__ = window.__DATA_META__ || {};\\nwindow.__DATA_META__[\"subview/${id}\"] = {\"schema\":\"workbench/subview/v1\",\"version\":\"1.0.0\"};\\nwindow.__SUBVIEW__ = window.__SUBVIEW__ || {};\\nwindow.__SUBVIEW__[${JSON.stringify(id)}] = ${JSON.stringify(payload)};\\n`;\r\n",
+      "why": "build-subview：subview 模块体最前面多写一行 __DATA_META__（不改 __SUBVIEW__ 结构）"
+    },
+    {
+      "id": "T2",
+      "op": "replace",
+      "file": "学业工作台/应用/scripts/build-textbook.mjs",
+      "anchor": "  fs.writeFileSync(rel, `window.__SUBVIEW__=window.__SUBVIEW__||{};window.__SUBVIEW__[${JSON.stringify('textbook-' + code)}]=${JSON.stringify(data)};\\n`);\n",
+      "replace": "  fs.writeFileSync(rel, `window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__[\"subview/textbook-${code}\"]={\"schema\":\"workbench/subview/v1\",\"version\":\"1.0.0\"};window.__SUBVIEW__=window.__SUBVIEW__||{};window.__SUBVIEW__[${JSON.stringify('textbook-' + code)}]=${JSON.stringify(data)};\\n`);\n",
+      "why": "build-textbook：textbook-*.js 同一行前置 __DATA_META__（不改 __SUBVIEW__ 结构）"
+    }
+  ],
+  "acceptanceCommands": [
+    "node 学业工作台/应用/scripts/build-subview.mjs",
+    "node 学业工作台/应用/scripts/build-textbook.mjs 学业工作台/应用",
+    "node 学业工作台/应用/scripts/check-generated.mjs"
+  ],
+  "rollback": "git revert 该提交并重跑 build-subview.mjs 与 build-textbook.mjs",
+  "note": "套补丁后必须重跑 build-subview.mjs（31 个 subview）与 build-textbook.mjs（6 个 textbook-*）；不重跑则 check-generated 会差 37 个"
+}

@@ -3,15 +3,15 @@
   "projectId": "P-400",
   "status": "进行中",
   "updatedAt": "2026-12-30",
-  "updatedBy": "法依程式-大项目 第五十九次接力（冲刺）",
-  "nextAction": "第五十九次接力（冲刺）完成：M0 迁移回滚 A1—A14 实跑 17/17 + 台账首行 MIG-20261230-01；M1/M2/M4/M5 候选补丁（batch3）；M3 口径提案；M12 调查分批；Q5 数据件补丁；候选补丁共 20 份（validate-all-patches 5/5）。下一棒：main 线按写窗工单批次 1→4 合入；总装裁 M3；M12 按 A/B/C/D 分批；C-02/C-03 待用户。",
+  "updatedBy": "法依程式-大项目 第六十次接力（冲刺续）",
+  "nextAction": "第六十次接力完成：M12-A（build-data.mjs，card-content 44/44 带 __DATA_META__）与 M12-B（build-subview.mjs 31 + build-textbook.mjs 6，subview 37/37）候选补丁；迁移队列 15 项已出补丁 14（仅 M3 口径提案）；候选补丁共 22 份（validate-all-patches 5/5）。下一棒：main 线按写窗工单合入 22 份（M12A/M12B 合入后重跑 3 个生成器）；M12-C 根目录 20 文件与 D 闸门另开批次；总装裁 M3；Q6 待受理；C-02/C-03 待用户。",
   "blockedBy": [],
   "focus": [
     "P-402",
     "P-403",
     "P-405"
   ],
-  "lastReceipt": "回执/P-400/20261230-第五十九次接力-冲刺-M0M1M2M4M5补丁与M12调查.md",
+  "lastReceipt": "回执/P-400/20261230-第六十次接力-冲刺续-M12生成器补丁.md",
   "workItems": [
     {
       "id": "P-400-E01",

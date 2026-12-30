@@ -315,7 +315,7 @@
       "gap": "#11",
       "priority": "P1",
       "kind": "数据",
-      "status": "调查与分批已出",
+      "status": "已出补丁-待合入",
       "riskLevel": "中",
       "risk": "改生成器输出头影响 81 个文件（44 card-content + 37 subview），需全量校验；旧格式兼容口径未定",
       "rollbackPoint": "git revert + 重跑生成器；只读复跑统计后再改",
@@ -329,7 +329,12 @@
       "owner": "main线",
       "dependsOn": [],
       "acceptanceCommand": "统计 schema 覆盖数上升；check-all FAIL 0",
-      "note": "调查见 M12-data-schema调查-20261230.md：146 文件=143 js+3 json；含 schema/version 45；缺 101（card-content 44、subview 37、根目录 20）；分 A/B/C/D 四批，本轮不出补丁"
+      "note": "A/B 两批已出补丁：M12A build-data.mjs（card-content 44，镜像重跑后 44/44 带 __DATA_META__）；M12B build-subview.mjs（31）+ build-textbook.mjs（6），镜像重跑后 subview 37/37 带 __DATA_META__。C 批（根目录 20 文件）未出；D 批闸门待 A/B/C 合入后再加",
+      "patchFile": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch5/candidate-patch-M12A-card-content-meta.json",
+      "patchFiles": [
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch5/candidate-patch-M12A-card-content-meta.json",
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch5/candidate-patch-M12B-subview-meta.json"
+      ]
     },
     {
       "order": 14,

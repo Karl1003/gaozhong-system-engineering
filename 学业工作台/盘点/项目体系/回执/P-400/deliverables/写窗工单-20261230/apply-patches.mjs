@@ -8,19 +8,20 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 let root = here;
 while (!fs.existsSync(path.join(root, '学业工作台', '应用'))) root = path.dirname(root);
 const mirror = path.resolve(process.argv[2] || '');
-if (!mirror || mirror === path.join(root, '学业工作台') || !fs.existsSync(path.join(mirror, 'app'))) {
+const APPNAME = fs.existsSync(path.join(mirror, '应用')) ? '应用' : 'app';
+if (!mirror || mirror === path.join(root, '学业工作台') || !(fs.existsSync(path.join(mirror, 'app')) || fs.existsSync(path.join(mirror, '应用')))) {
   console.error(JSON.stringify({ ok: false, why: '镜像根目录必须是含 app/ 的临时目录（如 scratch/p57），拒绝写真实目录' }));
   process.exit(1);
 }
 const wo = JSON.parse(fs.readFileSync(path.join(here, 'work-order-20261230.json'), 'utf8'));
 const patchOf = {};
 for (const it of wo.items) if (it.patchRef) patchOf[it.source] = it.patchRef;
-for (const d of ['batch1', 'batch2', 'batch3', 'batch4']) for (const f of fs.readdirSync(path.join(here, d)).filter((x) => x.startsWith('candidate-patch'))) {
+for (const d of ['batch1', 'batch2', 'batch3', 'batch4', 'batch5']) for (const f of fs.readdirSync(path.join(here, d)).filter((x) => x.startsWith('candidate-patch'))) {
   const p = JSON.parse(fs.readFileSync(path.join(here, d, f), 'utf8'));
   if (!patchOf[p.id]) patchOf[p.id] = path.relative(root, path.join(here, d, f)).split(path.sep).join('/');
 }
 const mapPath = (rel) => {
-  if (rel.startsWith('学业工作台/应用/')) return path.join(mirror, 'app', rel.slice('学业工作台/应用/'.length));
+  if (rel.startsWith('学业工作台/应用/')) return path.join(mirror, APPNAME, rel.slice('学业工作台/应用/'.length));
   if (rel.startsWith('学业工作台/content/')) return path.join(mirror, 'content', rel.slice('学业工作台/content/'.length));
   return path.join(mirror, rel.replace(/^学业工作台\//, ''));
 };

@@ -1,0 +1,27 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "M12A",
+  "from": "法依程式-大项目 冲刺 20261230（P-400）· build-batch5-patches.mjs",
+  "date": "2026-12-30",
+  "status": "候选（未改应用；写权在 main 线）",
+  "basis": "总装冲刺令 15:10「清队后自查补交剩余写窗工单」：M12 调查分批的 A 批（card-content 44）与 B 批（subview 37）",
+  "owner": "main线（单写者）",
+  "title": "build-data.mjs：card-content 每个文件加 __DATA_META__（schema workbench/card-content/v1 + version 1.0.0）",
+  "why": "M12 调查：card-content 44 文件 0 含 schema/version；不改既有 __CARD_CONTENT__ 结构，只多挂一个 __DATA_META__ 全局表",
+  "targets": [
+    {
+      "id": "T1",
+      "op": "replace",
+      "file": "学业工作台/应用/scripts/build-data.mjs",
+      "anchor": "  const body = 'window.__CARD_CONTENT__ = window.__CARD_CONTENT__ || {};\\n' +\r\n    `window.__CARD_CONTENT__[${JSON.stringify(boardId)}] = ${stable(cards, null)};\\n`;\r\n",
+      "replace": "  const body = 'window.__CARD_CONTENT__ = window.__CARD_CONTENT__ || {};\\n' +\r\n    'window.__DATA_META__ = window.__DATA_META__ || {};\\n' +\r\n    `window.__DATA_META__[\"card-content/${boardId}\"] = {\"schema\":\"workbench/card-content/v1\",\"version\":\"1.0.0\"};\\n` +\r\n    `window.__CARD_CONTENT__[${JSON.stringify(boardId)}] = ${stable(cards, null)};\\n`;\r\n",
+      "why": "在 card-content 模块体最前面多写一行 __DATA_META__（不改 __CARD_CONTENT__ 结构，消费方零改动）"
+    }
+  ],
+  "acceptanceCommands": [
+    "node 学业工作台/应用/scripts/build-data.mjs",
+    "node 学业工作台/应用/scripts/check-generated.mjs"
+  ],
+  "rollback": "git revert 该提交并重跑 node scripts/build-data.mjs（生成物回到无 meta 版本）；或只 revert 生成器",
+  "note": "套补丁后必须重跑 build-data.mjs（44 个 card-content 生成物会多 1 行 meta；不重跑则 check-generated 的「data（data.js / card-content）」行会差 44 个）"
+}

@@ -117,6 +117,14 @@
       "acceptance": 2
     },
     {
+      "id": "M12",
+      "patchId": "M12A",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch5/candidate-patch-M12A-card-content-meta.json",
+      "targets": 1,
+      "copy": 0,
+      "acceptance": 2
+    },
+    {
       "id": "M1",
       "patchId": "M1",
       "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch3/candidate-patch-M1-migrate-backup-rollback.json",
@@ -163,18 +171,26 @@
       "targets": 1,
       "copy": 0,
       "acceptance": 1
+    },
+    {
+      "id": "M12B",
+      "patchId": "M12B",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch5/candidate-patch-M12B-subview-meta.json",
+      "targets": 2,
+      "copy": 0,
+      "acceptance": 3
     }
   ],
   "checks": [
     {
-      "name": "候选补丁共 20 份：JSON 可解析、schema/字段齐、锚点唯一、复制源存在",
+      "name": "候选补丁共 22 份：JSON 可解析、schema/字段齐、锚点唯一、复制源存在",
       "ok": true,
       "detail": ""
     },
     {
       "name": "补丁编号无重复（按队列编号）",
       "ok": true,
-      "detail": "Q0b,Q0,Q1,Q7,M9,M10,M11,M13,M14,M8,M2,M0,M4,M5,M1,Q3,Q4,Q2,Q4b,Q5"
+      "detail": "Q0b,Q0,Q1,Q7,M9,M10,M11,M13,M14,M8,M2,M0,M4,M5,M12,M1,Q3,Q4,Q2,Q4b,Q5,M12B"
     },
     {
       "name": "每份补丁都有回滚点与验收命令",

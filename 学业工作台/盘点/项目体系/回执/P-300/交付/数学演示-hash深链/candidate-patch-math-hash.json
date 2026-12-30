@@ -1,0 +1,14 @@
+{
+  "title": "数学演示 · 按 hash 深链打开对应专题（#<专题名> 或 #topic=<专题名>）",
+  "target": "学业工作台/应用/zones/lab/数学演示.html",
+  "evidence": "双开契约：数学演示、全真实验室、分步演示无 hash 深链；数学演示只在 1326 行读 hash 判 #func",
+  "steps": [
+    {
+      "op": "append_before_body_end",
+      "text": "<script>(function(){function openFromHash(){var h=decodeURIComponent((location.hash||'').replace(/^#/,'')).replace(/^topic=/,'');if(!h||h==='func')return;var bs=[].slice.call(document.querySelectorAll('button'));var hit=bs.filter(function(b){var t=(b.textContent||'').trim();return b.id===h||t===h||t.indexOf(h)===0;});if(hit.length){hit[0].click();}}window.addEventListener('hashchange',openFromHash);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',openFromHash);else setTimeout(openFromHash,300);})();</script>"
+    }
+  ],
+  "risk": "低：只监听 hash，按专题名匹配按钮后点击；未匹配则不动作",
+  "verify": "node check-math-hash.mjs → PASS（脚本可解析、当前无 hash 监听、专题名按钮存在）",
+  "rollback": "删除追加的这段脚本"
+}

@@ -1,42 +1,49 @@
 {
   "schema": "p209/v7-method-runtime-evidence/v0.1",
-  "startedAt": "2026-12-30T13:11:15.310Z",
-  "finishedAt": "2026-12-30T13:11:23.812Z",
+  "startedAt": "2026-12-30T13:19:44.728Z",
+  "finishedAt": "2026-12-30T13:19:57.574Z",
   "edgeVersion": "Microsoft Edge 157.0.4341.42",
   "url": "file:///E:/%E9%AB%98%E4%B8%AD%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E7%9B%98%E7%82%B9/%E9%A1%B9%E7%9B%AE%E4%BD%93%E7%B3%BB/%E5%9B%9E%E6%89%A7/P-209/%E9%9A%94%E7%A6%BB%E8%AF%95%E8%B7%91/v7-%E5%81%9A%E9%A2%98%E6%96%B9%E6%B3%95%E8%AE%BA/index.html",
-  "totalAssertions": 18,
-  "passed": 18,
+  "totalAssertions": 29,
+  "passed": 29,
   "failed": 0,
   "pageErrors": [],
   "consoleErrors": [],
   "steps": [
     {
-      "at": "2026-12-30T13:11:18.182Z",
+      "at": "2026-12-30T13:19:48.508Z",
       "step": "open",
       "questionId": "GK2026-SX-01",
       "cardCount": 19
     },
     {
-      "at": "2026-12-30T13:11:18.281Z",
+      "at": "2026-12-30T13:19:48.592Z",
       "step": "reveal-look",
       "selector": "#btnRevealLook",
       "lookCount": 4
     },
     {
-      "at": "2026-12-30T13:11:18.746Z",
+      "at": "2026-12-30T13:19:49.055Z",
       "step": "pick-tool",
       "wrongFeedback": "✗ 不对：问的是中位数；用平均数会得到 7，是典型混淆项。",
       "rightFeedback": "✓ 对：中位数的定义就是排序后取中间位置，5 个数据取第 3 个。"
     },
     {
-      "at": "2026-12-30T13:11:19.305Z",
+      "at": "2026-12-30T13:19:49.644Z",
       "step": "full-card",
       "lookCount": 4,
       "thinkCount": 3,
       "answerLength": 83
     },
     {
-      "at": "2026-12-30T13:11:23.386Z",
+      "at": "2026-12-30T13:19:52.291Z",
+      "step": "review-calibration",
+      "errorOptions": 9,
+      "relearnQueue": "待回炉 1 题01 统计·中位数工具选错",
+      "passedQueue": "暂无回炉题"
+    },
+    {
+      "at": "2026-12-30T13:19:57.138Z",
       "step": "switch-all-cards",
       "count": 19
     }
@@ -58,9 +65,9 @@
       "observed": "GK2026-SX-01"
     },
     {
-      "name": "进度条显示 4 个环节",
+      "name": "进度条显示 5 个环节",
       "ok": true,
-      "observed": 4
+      "observed": 5
     },
     {
       "name": "未选工具前思考步锁定且按钮禁用",
@@ -69,16 +76,40 @@
         "title": "做题方法论教练",
         "cardCount": 19,
         "questionId": "GK2026-SX-01",
-        "progressSegs": 4,
+        "progressSegs": 5,
         "thinkLocked": true,
         "thinkDisabled": true,
-        "lookHidden": true
+        "lookHidden": true,
+        "reviewLocked": true,
+        "reviewDisabled": true,
+        "queueText": "暂无回炉题"
+      }
+    },
+    {
+      "name": "未展开作答前回顾步锁定且按钮禁用",
+      "ok": true,
+      "observed": {
+        "title": "做题方法论教练",
+        "cardCount": 19,
+        "questionId": "GK2026-SX-01",
+        "progressSegs": 5,
+        "thinkLocked": true,
+        "thinkDisabled": true,
+        "lookHidden": true,
+        "reviewLocked": true,
+        "reviewDisabled": true,
+        "queueText": "暂无回炉题"
       }
     },
     {
       "name": "初始判据列表收起",
       "ok": true,
       "observed": true
+    },
+    {
+      "name": "初始回炉队列为空",
+      "ok": true,
+      "observed": "暂无回炉题"
     },
     {
       "name": "展开判据后显示至少 3 条判据",
@@ -132,6 +163,67 @@
       "observed": "答案形态：选择 B\n      检查点：检查数据是否排序；奇数个取第 (n+1)/2 个。\n      易错点：不排序直接取原顺序中间把中位数当平均数（7）选项看串行"
     },
     {
+      "name": "作答展开后回顾/校准步解锁",
+      "ok": true,
+      "observed": {
+        "locked": false,
+        "disabled": false
+      }
+    },
+    {
+      "name": "回顾/校准展示场内检查 4 条",
+      "ok": true,
+      "observed": {
+        "visible": true,
+        "checkCount": 4,
+        "optionCount": 9,
+        "checkText": "\n      对齐问法：选择 B\n      检查点：检查数据是否排序；奇数个取第 (n+1)/2 个。\n      易错点：不排序直接取原顺序中间；把中位数当平均数（7）；选项看串行\n      通用检查：回代 / 范围 / 单位 / 取等条件 / 题号对齐。"
+      }
+    },
+    {
+      "name": "场后校准含错因 8 类（含无错与工具选错）",
+      "ok": true,
+      "observed": 9
+    },
+    {
+      "name": "保存需回炉记录并显示反馈",
+      "ok": true,
+      "observed": "已保存：需回炉（工具选错）。已加入侧栏回炉队列，明天先复测。"
+    },
+    {
+      "name": "回炉队列显示 1 题且题卡带 ↻ 标记",
+      "ok": true,
+      "observed": {
+        "queue": "待回炉 1 题01 统计·中位数工具选错",
+        "cardClass": "cardBtn active done relearn"
+      }
+    },
+    {
+      "name": "复测遮住答案并锁定后续步骤，保留回炉记录",
+      "ok": true,
+      "observed": {
+        "lookHidden": true,
+        "toolCorrect": 0,
+        "thinkLocked": true,
+        "answerHidden": true,
+        "reviewLocked": true,
+        "storedStatus": "relearn"
+      }
+    },
+    {
+      "name": "复测保存为回顾通过",
+      "ok": true,
+      "observed": "已保存：回顾通过 ✓ 不再留在回炉队列。"
+    },
+    {
+      "name": "通过后移出回炉队列并带 ★ 标记",
+      "ok": true,
+      "observed": {
+        "queue": "暂无回炉题",
+        "cardClass": "cardBtn active done mastered"
+      }
+    },
+    {
       "name": "19 张题卡均可切换并绑定正确题目",
       "ok": true,
       "observed": [
@@ -141,7 +233,8 @@
           "active": 1,
           "tools": 4,
           "lookHidden": true,
-          "thinkLocked": true
+          "thinkLocked": true,
+          "reviewLocked": true
         },
         {
           "idx": 1,
@@ -149,7 +242,8 @@
           "active": 1,
           "tools": 4,
           "lookHidden": true,
-          "thinkLocked": true
+          "thinkLocked": true,
+          "reviewLocked": true
         },
         {
           "idx": 2,
@@ -157,7 +251,8 @@
           "active": 1,
           "tools": 4,
           "lookHidden": true,
-          "thinkLocked": true
+          "thinkLocked": true,
+          "reviewLocked": true
         },
         {
           "idx": 3,
@@ -165,7 +260,8 @@
           "active": 1,
           "tools": 4,
           "lookHidden": true,
-          "thinkLocked": true
+          "thinkLocked": true,
+          "reviewLocked": true
         },
         {
           "idx": 4,
@@ -173,7 +269,8 @@
           "active": 1,
           "tools": 4,
           "lookHidden": true,
-          "thinkLocked": true
+          "thinkLocked": true,
+          "reviewLocked": true
         },
         {
           "idx": 5,
@@ -181,7 +278,8 @@
           "active": 1,
           "tools": 4,
           "lookHidden": true,
-          "thinkLocked": true
+          "thinkLocked": true,
+          "reviewLocked": true
         },
         {
           "idx": 6,
@@ -189,7 +287,8 @@
           "active": 1,
           "tools": 4,
           "lookHidden": true,
-          "thinkLocked": true
+          "thinkLocked": true,
+          "reviewLocked": true
         },
         {
           "idx": 7,
@@ -197,7 +296,8 @@
           "active": 1,
           "tools": 4,
           "lookHidden": true,
-          "thinkLocked": true
+          "thinkLocked": true,
+          "reviewLocked": true
         },
         {
           "idx": 8,
@@ -205,7 +305,8 @@
           "active": 1,
           "tools": 4,
           "lookHidden": true,
-          "thinkLocked": true
+          "thinkLocked": true,
+          "reviewLocked": true
         },
         {
           "idx": 9,
@@ -213,7 +314,8 @@
           "active": 1,
           "tools": 4,
           "lookHidden": true,
-          "thinkLocked": true
+          "thinkLocked": true,
+          "reviewLocked": true
         },
         {
           "idx": 10,
@@ -221,7 +323,8 @@
           "active": 1,
           "tools": 4,
           "lookHidden": true,
-          "thinkLocked": true
+          "thinkLocked": true,
+          "reviewLocked": true
         },
         {
           "idx": 11,
@@ -229,7 +332,8 @@
           "active": 1,
           "tools": 4,
           "lookHidden": true,
-          "thinkLocked": true
+          "thinkLocked": true,
+          "reviewLocked": true
         },
         {
           "idx": 12,
@@ -237,7 +341,8 @@
           "active": 1,
           "tools": 4,
           "lookHidden": true,
-          "thinkLocked": true
+          "thinkLocked": true,
+          "reviewLocked": true
         },
         {
           "idx": 13,
@@ -245,7 +350,8 @@
           "active": 1,
           "tools": 4,
           "lookHidden": true,
-          "thinkLocked": true
+          "thinkLocked": true,
+          "reviewLocked": true
         },
         {
           "idx": 14,
@@ -253,7 +359,8 @@
           "active": 1,
           "tools": 4,
           "lookHidden": true,
-          "thinkLocked": true
+          "thinkLocked": true,
+          "reviewLocked": true
         },
         {
           "idx": 15,
@@ -261,7 +368,8 @@
           "active": 1,
           "tools": 4,
           "lookHidden": true,
-          "thinkLocked": true
+          "thinkLocked": true,
+          "reviewLocked": true
         },
         {
           "idx": 16,
@@ -269,7 +377,8 @@
           "active": 1,
           "tools": 4,
           "lookHidden": true,
-          "thinkLocked": true
+          "thinkLocked": true,
+          "reviewLocked": true
         },
         {
           "idx": 17,
@@ -277,7 +386,8 @@
           "active": 1,
           "tools": 4,
           "lookHidden": true,
-          "thinkLocked": true
+          "thinkLocked": true,
+          "reviewLocked": true
         },
         {
           "idx": 18,
@@ -285,7 +395,8 @@
           "active": 1,
           "tools": 4,
           "lookHidden": true,
-          "thinkLocked": true
+          "thinkLocked": true,
+          "reviewLocked": true
         }
       ]
     },
@@ -294,9 +405,37 @@
       "ok": true,
       "observed": {
         "done": 1,
+        "mastered": 1,
         "stored": [
           "M-SX-01"
-        ]
+        ],
+        "review": {
+          "M-SX-01": {
+            "errorType": "无错（回顾通过）",
+            "thought": "复测时先排序再取中位",
+            "rule": "中位数 = 排序后第 (n+1)/2 个",
+            "nextAction": "先写统计量定义再计算",
+            "status": "passed",
+            "at": "2026-12-30"
+          }
+        },
+        "queue": "暂无回炉题"
+      }
+    },
+    {
+      "name": "刷新后回顾通过记录保留且回炉队列为空",
+      "ok": true,
+      "observed": {
+        "mastered": 1,
+        "review": {
+          "errorType": "无错（回顾通过）",
+          "thought": "复测时先排序再取中位",
+          "rule": "中位数 = 排序后第 (n+1)/2 个",
+          "nextAction": "先写统计量定义再计算",
+          "status": "passed",
+          "at": "2026-12-30"
+        },
+        "queue": "暂无回炉题"
       }
     },
     {
@@ -315,10 +454,61 @@
       "title": "做题方法论教练",
       "cardCount": 19,
       "questionId": "GK2026-SX-01",
-      "progressSegs": 4,
+      "progressSegs": 5,
       "thinkLocked": true,
       "thinkDisabled": true,
-      "lookHidden": true
+      "lookHidden": true,
+      "reviewLocked": true,
+      "reviewDisabled": true,
+      "queueText": "暂无回炉题"
+    },
+    "review": {
+      "revPanel": {
+        "visible": true,
+        "checkCount": 4,
+        "optionCount": 9,
+        "checkText": "\n      对齐问法：选择 B\n      检查点：检查数据是否排序；奇数个取第 (n+1)/2 个。\n      易错点：不排序直接取原顺序中间；把中位数当平均数（7）；选项看串行\n      通用检查：回代 / 范围 / 单位 / 取等条件 / 题号对齐。"
+      },
+      "savedRelearn": {
+        "feedback": "已保存：需回炉（工具选错）。已加入侧栏回炉队列，明天先复测。",
+        "stored": {
+          "M-SX-01": {
+            "errorType": "工具选错",
+            "thought": "当时没先排序，把原序第 3 个数当成了中位数",
+            "rule": "中位数先排序再看位置",
+            "nextAction": "先圈出统计量名称并写定义",
+            "status": "relearn",
+            "at": "2026-12-30"
+          }
+        },
+        "queue": "待回炉 1 题01 统计·中位数工具选错",
+        "queueBtns": 1,
+        "cardClass": "cardBtn active done relearn"
+      },
+      "afterRetest": {
+        "lookHidden": true,
+        "toolCorrect": 0,
+        "thinkLocked": true,
+        "answerHidden": true,
+        "reviewLocked": true,
+        "storedStatus": "relearn"
+      },
+      "savedPass": {
+        "feedback": "已保存：回顾通过 ✓ 不再留在回炉队列。",
+        "stored": {
+          "M-SX-01": {
+            "errorType": "无错（回顾通过）",
+            "thought": "复测时先排序再取中位",
+            "rule": "中位数 = 排序后第 (n+1)/2 个",
+            "nextAction": "先写统计量定义再计算",
+            "status": "passed",
+            "at": "2026-12-30"
+          }
+        },
+        "queue": "暂无回炉题",
+        "queueBtns": 0,
+        "cardClass": "cardBtn active done mastered"
+      }
     }
   },
   "switchResults": [
@@ -328,7 +518,8 @@
       "active": 1,
       "tools": 4,
       "lookHidden": true,
-      "thinkLocked": true
+      "thinkLocked": true,
+      "reviewLocked": true
     },
     {
       "idx": 1,
@@ -336,7 +527,8 @@
       "active": 1,
       "tools": 4,
       "lookHidden": true,
-      "thinkLocked": true
+      "thinkLocked": true,
+      "reviewLocked": true
     },
     {
       "idx": 2,
@@ -344,7 +536,8 @@
       "active": 1,
       "tools": 4,
       "lookHidden": true,
-      "thinkLocked": true
+      "thinkLocked": true,
+      "reviewLocked": true
     },
     {
       "idx": 3,
@@ -352,7 +545,8 @@
       "active": 1,
       "tools": 4,
       "lookHidden": true,
-      "thinkLocked": true
+      "thinkLocked": true,
+      "reviewLocked": true
     },
     {
       "idx": 4,
@@ -360,7 +554,8 @@
       "active": 1,
       "tools": 4,
       "lookHidden": true,
-      "thinkLocked": true
+      "thinkLocked": true,
+      "reviewLocked": true
     },
     {
       "idx": 5,
@@ -368,7 +563,8 @@
       "active": 1,
       "tools": 4,
       "lookHidden": true,
-      "thinkLocked": true
+      "thinkLocked": true,
+      "reviewLocked": true
     },
     {
       "idx": 6,
@@ -376,7 +572,8 @@
       "active": 1,
       "tools": 4,
       "lookHidden": true,
-      "thinkLocked": true
+      "thinkLocked": true,
+      "reviewLocked": true
     },
     {
       "idx": 7,
@@ -384,7 +581,8 @@
       "active": 1,
       "tools": 4,
       "lookHidden": true,
-      "thinkLocked": true
+      "thinkLocked": true,
+      "reviewLocked": true
     },
     {
       "idx": 8,
@@ -392,7 +590,8 @@
       "active": 1,
       "tools": 4,
       "lookHidden": true,
-      "thinkLocked": true
+      "thinkLocked": true,
+      "reviewLocked": true
     },
     {
       "idx": 9,
@@ -400,7 +599,8 @@
       "active": 1,
       "tools": 4,
       "lookHidden": true,
-      "thinkLocked": true
+      "thinkLocked": true,
+      "reviewLocked": true
     },
     {
       "idx": 10,
@@ -408,7 +608,8 @@
       "active": 1,
       "tools": 4,
       "lookHidden": true,
-      "thinkLocked": true
+      "thinkLocked": true,
+      "reviewLocked": true
     },
     {
       "idx": 11,
@@ -416,7 +617,8 @@
       "active": 1,
       "tools": 4,
       "lookHidden": true,
-      "thinkLocked": true
+      "thinkLocked": true,
+      "reviewLocked": true
     },
     {
       "idx": 12,
@@ -424,7 +626,8 @@
       "active": 1,
       "tools": 4,
       "lookHidden": true,
-      "thinkLocked": true
+      "thinkLocked": true,
+      "reviewLocked": true
     },
     {
       "idx": 13,
@@ -432,7 +635,8 @@
       "active": 1,
       "tools": 4,
       "lookHidden": true,
-      "thinkLocked": true
+      "thinkLocked": true,
+      "reviewLocked": true
     },
     {
       "idx": 14,
@@ -440,7 +644,8 @@
       "active": 1,
       "tools": 4,
       "lookHidden": true,
-      "thinkLocked": true
+      "thinkLocked": true,
+      "reviewLocked": true
     },
     {
       "idx": 15,
@@ -448,7 +653,8 @@
       "active": 1,
       "tools": 4,
       "lookHidden": true,
-      "thinkLocked": true
+      "thinkLocked": true,
+      "reviewLocked": true
     },
     {
       "idx": 16,
@@ -456,7 +662,8 @@
       "active": 1,
       "tools": 4,
       "lookHidden": true,
-      "thinkLocked": true
+      "thinkLocked": true,
+      "reviewLocked": true
     },
     {
       "idx": 17,
@@ -464,7 +671,8 @@
       "active": 1,
       "tools": 4,
       "lookHidden": true,
-      "thinkLocked": true
+      "thinkLocked": true,
+      "reviewLocked": true
     },
     {
       "idx": 18,
@@ -472,27 +680,48 @@
       "active": 1,
       "tools": 4,
       "lookHidden": true,
-      "thinkLocked": true
+      "thinkLocked": true,
+      "reviewLocked": true
     }
   ],
   "afterReload": {
     "done": 1,
+    "mastered": 1,
     "stored": [
       "M-SX-01"
-    ]
+    ],
+    "review": {
+      "M-SX-01": {
+        "errorType": "无错（回顾通过）",
+        "thought": "复测时先排序再取中位",
+        "rule": "中位数 = 排序后第 (n+1)/2 个",
+        "nextAction": "先写统计量定义再计算",
+        "status": "passed",
+        "at": "2026-12-30"
+      }
+    },
+    "queue": "暂无回炉题"
   },
   "screenshots": [
     {
       "file": "evidence/v7-tool-wrong.png",
-      "bytes": 112872
+      "bytes": 114012
     },
     {
       "file": "evidence/v7-method-pass.png",
-      "bytes": 113970
+      "bytes": 115988
+    },
+    {
+      "file": "evidence/v7-review-relearn.png",
+      "bytes": 120411
+    },
+    {
+      "file": "evidence/v7-review-passed.png",
+      "bytes": 119046
     },
     {
       "file": "evidence/v7-last-card.png",
-      "bytes": 154746
+      "bytes": 150005
     }
   ],
   "verdict": "P209_V7_METHOD_RUNTIME_PASS"

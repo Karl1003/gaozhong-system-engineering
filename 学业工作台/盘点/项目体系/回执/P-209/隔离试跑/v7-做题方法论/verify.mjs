@@ -10,6 +10,7 @@ const INDEX_URL = pathToFileURL(path.join(HERE, 'index.html')).href;
 const EVIDENCE_DIR = path.join(HERE, 'evidence');
 fs.mkdirSync(EVIDENCE_DIR, { recursive: true });
 const PROGRESS_KEY = 'p209-v7-method-progress-v1';
+const REVIEW_KEY = 'p209-v7-review-v1';
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
 class CDP {
@@ -116,7 +117,7 @@ async function main() {
   try {
     await send('Page.navigate', { url: INDEX_URL });
     await waitFor(`document.readyState === 'complete' && document.querySelectorAll('#cardList .cardBtn').length === 19`, 15000, 'v7 方法卡加载');
-    await evalJS(`localStorage.removeItem(${JSON.stringify(PROGRESS_KEY)}); location.reload(); true`).catch(() => {});
+    await evalJS(`localStorage.removeItem(${JSON.stringify(PROGRESS_KEY)}); localStorage.removeItem(${JSON.stringify(REVIEW_KEY)}); location.reload(); true`).catch(() => {});
     await waitFor(`document.readyState === 'complete' && document.querySelectorAll('#cardList .cardBtn').length === 19`, 15000, '清空进度后加载');
     await sleep(400);
 
@@ -128,13 +129,18 @@ async function main() {
       thinkLocked: await evalJS(`document.getElementById('stepThink').classList.contains('locked')`),
       thinkDisabled: await evalJS(`document.getElementById('btnRevealThink').disabled`),
       lookHidden: await evalJS(`document.getElementById('lookList').classList.contains('hidden')`),
+      reviewLocked: await evalJS(`document.getElementById('stepReview').classList.contains('locked')`),
+      reviewDisabled: await evalJS(`document.getElementById('btnRevealReview').disabled`),
+      queueText: await text('#reviewQueue'),
     };
     addAssert('页面标题为做题方法论教练', dom.initial.title.includes('做题方法论教练'), dom.initial.title);
     addAssert('侧栏显示 19 张题卡', dom.initial.cardCount === 19, dom.initial.cardCount);
     addAssert('初始显示第 1 题 GK2026-SX-01', dom.initial.questionId === 'GK2026-SX-01', dom.initial.questionId);
-    addAssert('进度条显示 4 个环节', dom.initial.progressSegs === 4, dom.initial.progressSegs);
+    addAssert('进度条显示 5 个环节', dom.initial.progressSegs === 5, dom.initial.progressSegs);
     addAssert('未选工具前思考步锁定且按钮禁用', dom.initial.thinkLocked && dom.initial.thinkDisabled, dom.initial);
+    addAssert('未展开作答前回顾步锁定且按钮禁用', dom.initial.reviewLocked && dom.initial.reviewDisabled, dom.initial);
     addAssert('初始判据列表收起', dom.initial.lookHidden, dom.initial.lookHidden);
+    addAssert('初始回炉队列为空', dom.initial.queueText.includes('暂无回炉题'), dom.initial.queueText);
     addStep('open', { questionId: dom.initial.questionId, cardCount: dom.initial.cardCount });
 
     await click('#btnRevealLook', '展开判据');
@@ -170,15 +176,50 @@ async function main() {
     const shotPass = await screenshot('v7-method-pass.png');
     addStep('full-card', { lookCount, thinkCount, answerLength: answerText.length });
 
+    // 第五步：回顾 / 校准 → 需回炉 → 复测 → 回顾通过 → 移出队列
+    const revBefore = await evalJS(`({ locked: document.getElementById('stepReview').classList.contains('locked'), disabled: document.getElementById('btnRevealReview').disabled })`);
+    addAssert('作答展开后回顾/校准步解锁', !revBefore.locked && !revBefore.disabled, revBefore);
+    await click('#btnRevealReview', '展开回顾校准');
+    const revPanel = await evalJS(`({ visible: !document.getElementById('reviewBox').classList.contains('hidden'), checkCount: document.querySelectorAll('#reviewCheckList li').length, optionCount: document.querySelectorAll('#reviewErrorType option').length, checkText: document.getElementById('reviewCheckList').textContent })`);
+    addAssert('回顾/校准展示场内检查 4 条', revPanel.visible && revPanel.checkCount === 4 && revPanel.checkText.includes('检查点') && revPanel.checkText.includes('通用检查'), revPanel);
+    addAssert('场后校准含错因 8 类（含无错与工具选错）', revPanel.optionCount >= 8, revPanel.optionCount);
+    await evalJS(`(() => { const sel = document.getElementById('reviewErrorType'); sel.value = '工具选错'; sel.dispatchEvent(new Event('change', { bubbles: true })); document.getElementById('reviewThought').value = '当时没先排序，把原序第 3 个数当成了中位数'; document.getElementById('reviewRule').value = '中位数先排序再看位置'; document.getElementById('reviewNext').value = '先圈出统计量名称并写定义'; return true; })()`);
+    await click('#btnSaveReview', '保存需回炉记录');
+    const savedRelearn = await evalJS(`({ feedback: document.getElementById('reviewFeedback').textContent, stored: JSON.parse(localStorage.getItem(${JSON.stringify(REVIEW_KEY)}) || '{}'), queue: document.getElementById('reviewQueue').textContent, queueBtns: document.querySelectorAll('#reviewQueue .queueBtn').length, cardClass: document.querySelector('#cardList .cardBtn[data-card="M-SX-01"]').className })`);
+    addAssert('保存需回炉记录并显示反馈', savedRelearn.feedback.includes('需回炉') && savedRelearn.stored['M-SX-01']?.status === 'relearn' && savedRelearn.stored['M-SX-01'].errorType === '工具选错', savedRelearn.feedback);
+    addAssert('回炉队列显示 1 题且题卡带 ↻ 标记', savedRelearn.queue.includes('待回炉 1 题') && savedRelearn.queueBtns === 1 && savedRelearn.cardClass.includes('relearn'), { queue: savedRelearn.queue, cardClass: savedRelearn.cardClass });
+    await evalJS(`document.getElementById('stepReview').scrollIntoView({ block: 'start' }); true`);
+    await sleep(250);
+    const shotReviewRelearn = await screenshot('v7-review-relearn.png');
+
+    await click('#btnRetest', '遮住重做复测');
+    const afterRetest = await evalJS(`({ lookHidden: document.getElementById('lookList').classList.contains('hidden'), toolCorrect: document.querySelectorAll('#toolGrid .toolBtn.correct').length, thinkLocked: document.getElementById('stepThink').classList.contains('locked'), answerHidden: document.getElementById('answerBox').classList.contains('hidden'), reviewLocked: document.getElementById('stepReview').classList.contains('locked'), storedStatus: JSON.parse(localStorage.getItem(${JSON.stringify(REVIEW_KEY)}) || '{}')['M-SX-01']?.status })`);
+    addAssert('复测遮住答案并锁定后续步骤，保留回炉记录', afterRetest.lookHidden && afterRetest.toolCorrect === 0 && afterRetest.thinkLocked && afterRetest.answerHidden && afterRetest.reviewLocked && afterRetest.storedStatus === 'relearn', afterRetest);
+    await click('#btnRevealLook', '复测展开判据');
+    await click('#toolGrid .toolBtn[data-correct="1"]', '复测选对工具');
+    await click('#btnRevealThink', '复测展开思考');
+    await click('#btnRevealAnswer', '复测展开作答');
+    await click('#btnRevealReview', '复测展开回顾');
+    await evalJS(`(() => { const sel = document.getElementById('reviewErrorType'); sel.value = '无错（回顾通过）'; document.getElementById('reviewThought').value = '复测时先排序再取中位'; document.getElementById('reviewRule').value = '中位数 = 排序后第 (n+1)/2 个'; document.getElementById('reviewNext').value = '先写统计量定义再计算'; return true; })()`);
+    await click('#btnSaveReview', '保存回顾通过');
+    const savedPass = await evalJS(`({ feedback: document.getElementById('reviewFeedback').textContent, stored: JSON.parse(localStorage.getItem(${JSON.stringify(REVIEW_KEY)}) || '{}'), queue: document.getElementById('reviewQueue').textContent, queueBtns: document.querySelectorAll('#reviewQueue .queueBtn').length, cardClass: document.querySelector('#cardList .cardBtn[data-card="M-SX-01"]').className })`);
+    addAssert('复测保存为回顾通过', savedPass.feedback.includes('回顾通过') && savedPass.stored['M-SX-01'].status === 'passed', savedPass.feedback);
+    addAssert('通过后移出回炉队列并带 ★ 标记', savedPass.queue.includes('暂无回炉题') && savedPass.queueBtns === 0 && savedPass.cardClass.includes('mastered'), { queue: savedPass.queue, cardClass: savedPass.cardClass });
+    await evalJS(`document.getElementById('stepReview').scrollIntoView({ block: 'start' }); true`);
+    await sleep(250);
+    const shotReviewPassed = await screenshot('v7-review-passed.png');
+    dom.review = { revPanel, savedRelearn, afterRetest, savedPass };
+    addStep('review-calibration', { errorOptions: revPanel.optionCount, relearnQueue: savedRelearn.queue, passedQueue: savedPass.queue });
+
     // 切换 19 张卡，确认每题都绑定正确题目且四步状态归零
     const switchResults = [];
     for (let i = 0; i < 19; i++) {
       await click(`#cardList .cardBtn:nth-child(${i + 1})`, `切到第 ${i + 1} 题`);
       await sleep(80);
-      const r = await evalJS(`({ idx: ${i}, qid: document.getElementById('questionCard').dataset.questionId, active: document.querySelectorAll('#cardList .cardBtn.active').length, tools: document.querySelectorAll('#toolGrid .toolBtn').length, lookHidden: document.getElementById('lookList').classList.contains('hidden'), thinkLocked: document.getElementById('stepThink').classList.contains('locked') })`);
+      const r = await evalJS(`({ idx: ${i}, qid: document.getElementById('questionCard').dataset.questionId, active: document.querySelectorAll('#cardList .cardBtn.active').length, tools: document.querySelectorAll('#toolGrid .toolBtn').length, lookHidden: document.getElementById('lookList').classList.contains('hidden'), thinkLocked: document.getElementById('stepThink').classList.contains('locked'), reviewLocked: document.getElementById('stepReview').classList.contains('locked') })`);
       switchResults.push(r);
     }
-    addAssert('19 张题卡均可切换并绑定正确题目', switchResults.every(r => r.active === 1 && r.tools === 4 && r.lookHidden && r.thinkLocked) && switchResults.map(r => r.qid).join(',') === 'GK2026-SX-01,GK2026-SX-02,GK2026-SX-03,GK2026-SX-04,GK2026-SX-05,GK2026-SX-06,GK2026-SX-07,GK2026-SX-08,GK2026-SX-09,GK2026-SX-10,GK2026-SX-11,GK2026-SX-12,GK2026-SX-13,GK2026-SX-14,GK2026-SX-15,GK2026-SX-16,GK2026-SX-17,GK2026-SX-18,GK2026-SX-19', switchResults);
+    addAssert('19 张题卡均可切换并绑定正确题目', switchResults.every(r => r.active === 1 && r.tools === 4 && r.lookHidden && r.thinkLocked && r.reviewLocked) && switchResults.map(r => r.qid).join(',') === 'GK2026-SX-01,GK2026-SX-02,GK2026-SX-03,GK2026-SX-04,GK2026-SX-05,GK2026-SX-06,GK2026-SX-07,GK2026-SX-08,GK2026-SX-09,GK2026-SX-10,GK2026-SX-11,GK2026-SX-12,GK2026-SX-13,GK2026-SX-14,GK2026-SX-15,GK2026-SX-16,GK2026-SX-17,GK2026-SX-18,GK2026-SX-19', switchResults);
     await evalJS(`(async () => { if (window.MathJax && MathJax.startup && MathJax.startup.promise) await MathJax.startup.promise; return true; })()`);
     await sleep(250);
     const shotLast = await screenshot('v7-last-card.png');
@@ -188,8 +229,9 @@ async function main() {
     await send('Page.reload');
     await waitFor(`document.readyState === 'complete' && document.querySelectorAll('#cardList .cardBtn').length === 19`, 12000, '刷新后加载');
     await sleep(250);
-    const afterReload = await evalJS(`({ done: document.querySelectorAll('#cardList .cardBtn.done').length, stored: JSON.parse(localStorage.getItem(${JSON.stringify(PROGRESS_KEY)}) || '[]') })`);
+    const afterReload = await evalJS(`({ done: document.querySelectorAll('#cardList .cardBtn.done').length, mastered: document.querySelectorAll('#cardList .cardBtn.mastered').length, stored: JSON.parse(localStorage.getItem(${JSON.stringify(PROGRESS_KEY)}) || '[]'), review: JSON.parse(localStorage.getItem(${JSON.stringify(REVIEW_KEY)}) || '{}'), queue: document.getElementById('reviewQueue').textContent })`);
     addAssert('刷新后完成标记保留 1 张', afterReload.done === 1 && afterReload.stored.includes('M-SX-01'), afterReload);
+    addAssert('刷新后回顾通过记录保留且回炉队列为空', afterReload.mastered === 1 && afterReload.review['M-SX-01']?.status === 'passed' && afterReload.queue.includes('暂无回炉题'), { mastered: afterReload.mastered, review: afterReload.review['M-SX-01'], queue: afterReload.queue });
 
     addAssert('页面无异常', pageErrors.length === 0, pageErrors);
     addAssert('无 error 控制台日志', consoleErrors.length === 0, consoleErrors);
@@ -199,7 +241,7 @@ async function main() {
       startedAt, finishedAt: new Date().toISOString(), edgeVersion: edgeVer, url: INDEX_URL,
       totalAssertions: assertions.length, passed: assertions.filter(a => a.ok).length, failed: 0,
       pageErrors, consoleErrors, steps, assertions, dom, switchResults, afterReload,
-      screenshots: [shotWrong, shotPass, shotLast],
+      screenshots: [shotWrong, shotPass, shotReviewRelearn, shotReviewPassed, shotLast],
       verdict: 'P209_V7_METHOD_RUNTIME_PASS',
     };
     fs.writeFileSync(path.join(EVIDENCE_DIR, 'runtime-evidence.json'), JSON.stringify(evidence, null, 2) + '\n', 'utf8');

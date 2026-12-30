@@ -21,6 +21,7 @@ const cards = read(CARDS_PATH);
 const qById = Object.fromEntries(qpack.questions.map(q => [q.id, q]));
 for (const it of bank.items) if (!qById[it.id]) qById[it.id] = it;
 const cardsSorted = [...cards.cards].sort((a, b) => a.questionId.localeCompare(b.questionId));
+let html = fs.readFileSync(TEMPLATE, 'utf8');
 
 const checks = {
   cardCount: cardsSorted.length === 19,
@@ -34,10 +35,11 @@ const checks = {
   eachShortAtMost8: cardsSorted.every(c => [...c.short].length <= 8),
   eachHasReviewStatus: cardsSorted.every(c => ['draft', 'verified', 'needs-repair'].includes(c.reviewStatus)),
   eachHasSourceRefs: cardsSorted.every(c => Array.isArray(c.sourceRefs) && c.sourceRefs.length >= 1),
+  hasFifthStepReview: html.includes('id="stepReview"') && html.includes('id="reviewErrorType"') && html.includes('id="reviewQueue"') && html.includes('id="btnRetest"'),
 };
 
 const pack = {
-  schema: 'p209/method-pack/v0.4',
+  schema: 'p209/method-pack/v0.5',
   generatedAt: cards.baseDate + 'T00:00:00+08:00',
   title: cards.title,
   baseDate: cards.baseDate,
@@ -53,7 +55,6 @@ if (!checks.allQuestionsExist || !checks.cardCount || !checks.uniqueQuestionIds 
 fs.mkdirSync(path.dirname(VENDOR_DST), { recursive: true });
 if (!fs.existsSync(VENDOR_DST)) fs.copyFileSync(VENDOR_SRC, VENDOR_DST);
 
-let html = fs.readFileSync(TEMPLATE, 'utf8');
 html = html.replace('/*__PACK__*/null', JSON.stringify(pack));
 fs.writeFileSync(OUT, html, 'utf8');
 

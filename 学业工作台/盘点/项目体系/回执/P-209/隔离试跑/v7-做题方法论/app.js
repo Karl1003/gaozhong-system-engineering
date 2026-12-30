@@ -5,6 +5,7 @@
     return;
   }
   const PROGRESS_KEY = 'p209-v7-method-progress-v1';
+  const REVIEW_KEY = 'p209-v7-review-v1';
   const state = {
     idx: 0,
     lookRevealed: false,
@@ -12,7 +13,12 @@
     toolCorrect: false,
     thinkRevealed: false,
     answerRevealed: false,
+    reviewRevealed: false,
+    reviewMsg: null,
+    reviewMsgType: '',
+    reviewFormCard: null,
     completed: loadCompleted(),
+    reviews: loadReviews(),
   };
 
   const $ = (id) => document.getElementById(id);
@@ -30,6 +36,17 @@
   function saveCompleted() {
     try { localStorage.setItem(PROGRESS_KEY, JSON.stringify([...state.completed])); } catch (e) {}
   }
+  function loadReviews() {
+    try { const v = JSON.parse(localStorage.getItem(REVIEW_KEY) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; }
+  }
+  function saveReviews() {
+    try { localStorage.setItem(REVIEW_KEY, JSON.stringify(state.reviews)); } catch (e) {}
+  }
+  function reviewStatus(c) { return state.reviews[c.id]?.status || ''; }
+  function reviewLabel(rec) {
+    if (!rec) return '';
+    return rec.status === 'passed' ? '回顾通过' : `需回炉（${rec.errorType}）`;
+  }
 
   function card() { return PACK.cards[state.idx]; }
   function question(c) { return PACK.questions[c.questionId]; }
@@ -41,13 +58,35 @@
     PACK.cards.forEach((c, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'cardBtn' + (i === state.idx ? ' active' : '') + (state.completed.has(c.id) ? ' done' : '');
+      const rs = reviewStatus(c);
+      b.className = 'cardBtn' + (i === state.idx ? ' active' : '') + (state.completed.has(c.id) ? ' done' : '') + (rs === 'relearn' ? ' relearn' : '') + (rs === 'passed' ? ' mastered' : '');
       b.setAttribute('role', 'option');
       b.setAttribute('aria-selected', i === state.idx ? 'true' : 'false');
       b.dataset.card = c.id;
+      b.dataset.review = rs;
       b.innerHTML = `<span class="cardNo">${String(i + 1).padStart(2, '0')}</span><span class="cardShort">${esc(c.short)}</span>`;
       b.addEventListener('click', () => { state.idx = i; resetStep(); renderAll(); });
       wrap.appendChild(b);
+    });
+    renderReviewQueue();
+  }
+
+  function renderReviewQueue() {
+    const box = $('reviewQueue');
+    const queue = PACK.cards.filter(c => reviewStatus(c) === 'relearn');
+    if (!queue.length) {
+      box.innerHTML = '<p class="empty">暂无回炉题</p>';
+      return;
+    }
+    box.innerHTML = `<p class="queueCount">待回炉 ${queue.length} 题</p>` + queue.map(c => {
+      const i = PACK.cards.findIndex(x => x.id === c.id);
+      return `<button type="button" class="queueBtn" data-jump="${esc(c.id)}"><span>${String(i + 1).padStart(2, '0')} ${esc(c.short)}</span><em>${esc(state.reviews[c.id].errorType)}</em></button>`;
+    }).join('');
+    box.querySelectorAll('[data-jump]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = PACK.cards.findIndex(x => x.id === btn.dataset.jump);
+        if (idx >= 0) { state.idx = idx; resetStep(); renderAll(); window.scrollTo(0, 0); }
+      });
     });
   }
 
@@ -57,6 +96,10 @@
     state.toolCorrect = false;
     state.thinkRevealed = false;
     state.answerRevealed = false;
+    state.reviewRevealed = false;
+    state.reviewMsg = null;
+    state.reviewMsgType = '';
+    state.reviewFormCard = null;
   }
 
   function renderQuestion() {
@@ -75,6 +118,35 @@
       </div>
       <div class="qStem"><p>${nl2br(q.stem || '')}</p>${opts}</div>`;
     typeset(el);
+  }
+
+  function fillReviewForm(c) {
+    const rec = state.reviews[c.id] || null;
+    $('reviewErrorType').value = rec ? rec.errorType : '';
+    $('reviewThought').value = rec ? rec.thought || '' : '';
+    $('reviewRule').value = rec ? rec.rule || '' : '';
+    $('reviewNext').value = rec ? rec.nextAction || '' : '';
+    state.reviewFormCard = c.id;
+  }
+
+  function renderReviewFeedback() {
+    const c = card();
+    const fb = $('reviewFeedback');
+    if (state.reviewMsg) {
+      fb.className = 'feedback ' + (state.reviewMsgType || 'ok');
+      fb.textContent = state.reviewMsg;
+      fb.classList.remove('hidden');
+      return;
+    }
+    const rec = state.reviews[c.id];
+    if (rec) {
+      fb.className = 'feedback ' + (rec.status === 'passed' ? 'ok' : 'bad');
+      fb.textContent = `上次回顾（${rec.at || ''}）：${reviewLabel(rec)}`;
+      fb.classList.remove('hidden');
+    } else {
+      fb.className = 'feedback hidden';
+      fb.textContent = '';
+    }
   }
 
   function renderSteps() {
@@ -141,16 +213,61 @@
     $('stepAnswer').classList.toggle('unlocked', state.thinkRevealed);
     $('stepAnswer').classList.toggle('done', state.answerRevealed);
 
+    // step 5
+    const revBtn = $('btnRevealReview');
+    const revBox = $('reviewBox');
+    revBtn.disabled = !state.answerRevealed || state.reviewRevealed;
+    revBtn.textContent = state.reviewRevealed ? '已展开回顾 / 校准' : '开始回顾 / 校准';
+    revBox.classList.toggle('hidden', !state.reviewRevealed);
+    $('stepReview').classList.toggle('locked', !state.answerRevealed);
+    $('stepReview').classList.toggle('unlocked', state.answerRevealed);
+    $('stepReview').classList.toggle('done', state.reviewRevealed);
+    if (state.reviewFormCard !== c.id) fillReviewForm(c);
+    $('reviewCheckList').innerHTML = `
+      <li><strong>对齐问法：</strong>${esc(c.answer.form)}</li>
+      <li><strong>检查点：</strong>${esc(c.answer.check)}</li>
+      <li><strong>易错点：</strong>${esc(c.pitfalls.join('；'))}</li>
+      <li><strong>通用检查：</strong>回代 / 范围 / 单位 / 取等条件 / 题号对齐。</li>`;
+    renderReviewFeedback();
+
     // progress
     const segs = [
       ['① 判据', state.lookRevealed],
       ['② 工具', state.toolCorrect],
       ['③ 思考', state.thinkRevealed],
       ['④ 作答', state.answerRevealed],
+      ['⑤ 回顾', state.reviewRevealed],
     ];
-    const activeIdx = !state.lookRevealed ? 0 : !state.toolCorrect ? 1 : !state.thinkRevealed ? 2 : 3;
+    const activeIdx = !state.lookRevealed ? 0 : !state.toolCorrect ? 1 : !state.thinkRevealed ? 2 : !state.answerRevealed ? 3 : 4;
     $('progressBar').innerHTML = segs.map(([label, done], i) =>
       `<span class="seg ${done ? 'done' : ''} ${i === activeIdx && !done ? 'active' : ''}">${label}${done ? ' ✓' : ''}</span>`).join('');
+  }
+
+  function saveReview() {
+    const c = card();
+    const errorType = $('reviewErrorType').value;
+    if (!errorType) {
+      state.reviewMsg = '请先选择第 1 问：这次错在哪类（无错也要选“无错（回顾通过）”）。';
+      state.reviewMsgType = 'bad';
+      renderReviewFeedback();
+      return;
+    }
+    const status = errorType === '无错（回顾通过）' ? 'passed' : 'relearn';
+    state.reviews[c.id] = {
+      errorType,
+      thought: $('reviewThought').value.trim(),
+      rule: $('reviewRule').value.trim(),
+      nextAction: $('reviewNext').value.trim(),
+      status,
+      at: new Date().toISOString().slice(0, 10),
+    };
+    saveReviews();
+    state.reviewMsg = status === 'passed'
+      ? '已保存：回顾通过 ✓ 不再留在回炉队列。'
+      : `已保存：需回炉（${errorType}）。已加入侧栏回炉队列，明天先复测。`;
+    state.reviewMsgType = status === 'passed' ? 'ok' : 'bad';
+    renderSidebar();
+    renderSteps();
   }
 
   function pickTool(i) {
@@ -190,6 +307,17 @@
     state.answerRevealed = true;
     renderSteps();
     typeset($('stepAnswer'));
+  });
+  $('btnRevealReview').addEventListener('click', () => {
+    if (!state.answerRevealed) return;
+    state.reviewRevealed = true;
+    renderSteps();
+  });
+  $('btnSaveReview').addEventListener('click', saveReview);
+  $('btnRetest').addEventListener('click', () => {
+    resetStep();
+    renderAll();
+    window.scrollTo(0, 0);
   });
 
   renderAll();

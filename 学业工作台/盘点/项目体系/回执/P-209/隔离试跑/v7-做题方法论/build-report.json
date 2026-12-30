@@ -12,18 +12,19 @@
     "eachHasPitfalls": true,
     "eachShortAtMost8": true,
     "eachHasReviewStatus": true,
-    "eachHasSourceRefs": true
+    "eachHasSourceRefs": true,
+    "hasFifthStepReview": true
   },
   "questions": 19,
   "cards": 19,
   "toolChoices": 76,
   "hashes": {
-    "indexHtml": "59133eff233ad386ce8fc9965873e8162c97ce5dec46336c3803af68fae365b7",
+    "indexHtml": "90cf1b375d70ee06fa94d1662a23b13a2a9592f65a7f0ee26baa3fa28aea69be",
     "cards": "8b4a3b04f7becf41c2b1b951b7e8ee712a55adf035d0c65f94a388cf936623e3",
     "questions": "db1a942ffea453c129ebaaa1d79f9b7aa1afa9133a7394fa0b636a75d5132ec2",
     "vendor": "d4295dc33744836935c1399feece5159577b34c5c8ffb9f1c6324cd82e03a882"
   },
   "sizes": {
-    "indexHtml": 97289
+    "indexHtml": 99882
   }
 }

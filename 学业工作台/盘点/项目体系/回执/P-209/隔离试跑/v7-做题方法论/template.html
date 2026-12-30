@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>P-209 做题方法论教练（隔离试跑 v0.4）</title>
+<title>P-209 做题方法论教练（隔离试跑 v0.5）</title>
 <link rel="stylesheet" href="styles.css">
 <script>
   window.MathJax = {
@@ -19,12 +19,12 @@
     <span class="logo">P-209</span>
     <div>
       <h1>做题方法论教练</h1>
-      <p class="sub">先看判据 → 再选工具 → 怎么想 → 怎么答</p>
+      <p class="sub">五步：判据 → 选工具 → 怎么想 → 怎么答 → 回顾/校准</p>
     </div>
   </div>
   <div class="meta">
-    <span class="pill" id="packMeta">2026 湖北高考数学 · 9 题</span>
-    <span class="pill subtle">隔离试跑 v0.4 · 不直接给答案</span>
+    <span class="pill" id="packMeta">2026 湖北高考数学 · 19 题</span>
+    <span class="pill subtle">隔离试跑 v0.5 · 不直接给答案</span>
     <a class="link" href="../v6-真实闭环/index.html">去 v6 限时作答</a>
   </div>
 </header>
@@ -38,13 +38,18 @@
     <p class="hint">先自己看题：这道题第一步看什么？再用工具选择检验判断。</p>
     <div id="cardList" class="cardList" role="listbox" aria-label="方法卡列表"></div>
     <div class="sideNote">
-      <strong>四问纪律</strong>
+      <strong>五问纪律</strong>
       <ol>
-        <li>先看判据：问法、条件、限制、出口</li>
-        <li>选工具：说得出为什么用它、为什么不用别的</li>
-        <li>怎么想：每一步写得出中间产物</li>
-        <li>怎么答：按答案形态和步骤分作答</li>
+        <li>判读：问法、条件、限制、出口</li>
+        <li>选路：说得出为什么用它、为什么不用别的</li>
+        <li>执行：每一步写得出中间产物</li>
+        <li>作答：按答案形态和得分点写</li>
+        <li>回顾/校准：场内检查 + 场后四问</li>
       </ol>
+    </div>
+    <div class="sideNote reviewQueueBox">
+      <strong>回炉队列</strong>
+      <div id="reviewQueue" class="reviewQueue"><p class="empty">暂无回炉题</p></div>
     </div>
   </aside>
 
@@ -83,11 +88,54 @@
       </div>
       <div class="answerBox hidden" id="answerBox"></div>
     </section>
+    <section class="step locked" id="stepReview">
+      <div class="stepHead">
+        <span class="stepNo">⑤</span>
+        <div><h2>回顾 / 校准</h2><p>交卷前查场内，训练后做 exam wrapper 四问；错因不写笼统“粗心”。</p></div>
+        <button class="btn ghost" id="btnRevealReview" disabled>开始回顾 / 校准</button>
+      </div>
+      <div class="reviewBox hidden" id="reviewBox">
+        <div class="reviewCheck">
+          <h3>场内回顾（交卷前）</h3>
+          <ul id="reviewCheckList"></ul>
+        </div>
+        <div class="reviewForm">
+          <h3>场后校准（exam wrapper 四问）</h3>
+          <label>1. 这次错在哪类？
+            <select id="reviewErrorType">
+              <option value="">请选择……</option>
+              <option value="无错（回顾通过）">无错（回顾通过）</option>
+              <option value="概念不清">概念不清</option>
+              <option value="计算失误">计算失误</option>
+              <option value="审题偏差">审题偏差</option>
+              <option value="方法不会">方法不会</option>
+              <option value="工具选错">工具选错</option>
+              <option value="漏选（部分得分）">漏选（部分得分）</option>
+              <option value="未作答">未作答</option>
+            </select>
+          </label>
+          <label>2. 当时我是怎么想的？错在哪一步？
+            <textarea id="reviewThought" rows="2" placeholder="写出错误路径的第一步，不只写“粗心”"></textarea>
+          </label>
+          <label>3. 正确路径的关键判据 / 第一步是什么？
+            <textarea id="reviewRule" rows="2" placeholder="下次靠什么信号认出这条路？"></textarea>
+          </label>
+          <label>4. 下次遇到同类题先做什么具体动作？
+            <textarea id="reviewNext" rows="2" placeholder="写成一个可检查的动作"></textarea>
+          </label>
+          <div class="reviewActions">
+            <button class="btn" id="btnSaveReview">保存回顾记录</button>
+            <button class="btn ghost" id="btnRetest">遮住重做（复测）</button>
+          </div>
+          <p class="feedback hidden" id="reviewFeedback"></p>
+        </div>
+      </div>
+    </section>
   </section>
 </main>
 <footer class="foot">
   <span>P-209 应试专项 · 隔离试跑 v7 · 只读引用 2026 湖北高考数学 A 级题</span>
-  <span>方法论：判据 → 工具 → 思考 → 作答；方法也是一种做题工具。</span>
+  <span>方法论五步：判读 → 选路 → 执行 → 作答 → 回顾/校准；方法也是一种做题工具。</span>
 </footer>
 <script>window.__METHOD_PACK__ = /*__PACK__*/null;</script>
 <script src="app.js"></script>

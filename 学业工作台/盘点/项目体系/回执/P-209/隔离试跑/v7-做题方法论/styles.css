@@ -147,6 +147,29 @@ body {
 .ansPit { background: #fbf0ec; border-color: #f0d4ca; }
 .ansPit ul { margin: 4px 0 0; padding-left: 20px; }
 .ansPit li { margin: 2px 0; }
+.cardBtn.relearn::after { content: "↻"; margin-left: auto; color: var(--bad); font-weight: 700; }
+.cardBtn.mastered::after { content: "★"; margin-left: auto; color: var(--teal); font-weight: 700; }
+.reviewQueueBox .empty { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+.reviewQueueBox .queueCount { margin: 6px 0; color: var(--bad); font-size: 12px; font-weight: 700; }
+.queueBtn {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
+  margin: 4px 0; padding: 6px 8px; border: 1px solid #e0b0a8; border-radius: 8px;
+  background: var(--bad-soft); color: var(--ink); cursor: pointer; font: inherit; font-size: 12px; text-align: left;
+}
+.queueBtn em { color: var(--bad); font-style: normal; font-size: 11px; }
+.reviewBox { margin-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px; }
+.reviewCheck, .reviewForm { border-radius: 10px; padding: 12px 14px; background: #f8f4eb; border: 1px solid #ece4d7; }
+.reviewCheck h3, .reviewForm h3 { margin: 0 0 8px; font-size: 14px; color: var(--teal); }
+.reviewCheck ul { margin: 0; padding-left: 20px; font-size: 13px; }
+.reviewCheck li { margin: 5px 0; }
+.reviewForm { display: grid; gap: 8px; }
+.reviewForm label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.reviewForm select, .reviewForm textarea {
+  width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px;
+  font: inherit; font-size: 13px; color: var(--ink); background: #fffdf8; resize: vertical;
+}
+.reviewForm select:focus, .reviewForm textarea:focus { outline: 2px solid #e6b99f; outline-offset: 1px; }
+.reviewActions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
 .foot {
   display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   max-width: 1320px; margin: 0 auto; padding: 8px 24px 28px; color: var(--muted); font-size: 12px;
@@ -154,6 +177,6 @@ body {
 @media (max-width: 900px) {
   .layout { grid-template-columns: 1fr; }
   .sidebar { position: static; max-height: none; }
-  .qOptions, .toolGrid { grid-template-columns: 1fr; }
+  .qOptions, .toolGrid, .reviewBox { grid-template-columns: 1fr; }
   .top { position: static; }
 }

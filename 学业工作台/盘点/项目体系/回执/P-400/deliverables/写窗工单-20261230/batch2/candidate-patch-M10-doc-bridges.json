@@ -1,0 +1,25 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "M10",
+  "from": "法依程式-大项目 长跑批次 20261230（P-400）· build-batch2-patches.mjs",
+  "date": "2026-12-30",
+  "status": "候选（未改应用/content；写权在 main 线）",
+  "basis": "总装长跑批次令 14:55 第 3 条：批次 2 低风险治理脚本与总表口径 patch 文件（M10）",
+  "owner": "main线（单写者）",
+  "title": "对象连接总表:79 改一句（check-bridges 属技能分包，未入 check-all）",
+  "why": "机检缺口 #8：文档称 check-bridges 已入 check-all，实测应用 scripts/ 无该文件",
+  "targets": [
+    {
+      "id": "T1",
+      "op": "replace",
+      "file": "学业工作台/应用/docs/对象连接总表.md",
+      "anchor": "；已加入 `scripts/check-all.ps1`；真实浏览器可用",
+      "replace": "（`scripts/check-bridges.mjs` 属技能分包，未入 `scripts/check-all.ps1`；实读该文件不存在于应用 scripts/）；真实浏览器可用",
+      "why": "只改这一句，不改实现"
+    }
+  ],
+  "acceptanceCommands": [
+    "node -e \"const s=require('fs').readFileSync('学业工作台/应用/docs/对象连接总表.md','utf8');console.log(s.includes('属技能分包')?\"PASS\":\"FAIL\")\""
+  ],
+  "rollback": "git revert 该句"
+}

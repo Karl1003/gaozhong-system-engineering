@@ -48,6 +48,7 @@
       ],
       "rollback": "git revert 合入提交（每份只插 1—2 行，可逐文件回退）",
       "owner": "main线（单写者，应用/contracts/*.json）",
+      "note": null,
       "dependsOn": [],
       "id": "W01",
       "order": 1
@@ -73,6 +74,7 @@
       ],
       "rollback": "git revert 合入提交；或把 counts 块恢复为 1881/1881/1327（OLD_BLOCK 在补丁 JSON 内）",
       "owner": "main线（单写者，应用/contracts/product-manifest.json）",
+      "note": null,
       "dependsOn": [],
       "id": "W02",
       "order": 2
@@ -101,6 +103,7 @@
       ],
       "rollback": "git revert 合入提交；或删 3 个新文件 + 还原 check-connect.mjs 末尾调用",
       "owner": "主线（应用/contracts、应用/scripts）→ P-404 验收",
+      "note": "总装清账裁决（2026-12-30）附加条件：两份 JSON 已补 version=0.2 与 owner；落盘前须保留这两字段（validate-ontology 14 项含 4 项 version/owner 断言）",
       "dependsOn": [],
       "id": "W03",
       "order": 3
@@ -126,9 +129,35 @@
       ],
       "rollback": "删两文件（content 新增，无引用前不影响构建）",
       "owner": "主线（content/learning）→ 内容契约校验",
+      "note": "数据只认一套：plan-cards 3 + psych-cards 13 + method-cards 6（Q5）；旧 8 张心理卡版作废，不单落；psych-cards 含 12356 与安全边界",
       "dependsOn": [],
       "id": "W04",
       "order": 4
+    },
+    {
+      "batch": 1,
+      "batchLabel": "低风险·契约与校验（纯插入/复制，不动界面行为）",
+      "source": "Q7",
+      "sourceTitle": "内容健康度看板入口（E04 v0.2：法依程式页顶栏 1 个链接 + 看板 HTML 落应用根）",
+      "riskLevel": "低",
+      "targets": [
+        "学业工作台/应用/src/modules/build.js",
+        "学业工作台/应用/内容健康度看板.html"
+      ],
+      "patchRef": "学业工作台/盘点/项目体系/回执/P-400/deliverables/P-400-E04/candidate-patch-health-dashboard-entry.json",
+      "patchKind": "candidate-patch",
+      "acceptanceCommands": [
+        "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/validate-all-patches.mjs"
+      ],
+      "acceptanceNote": [
+        "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/validate-all-patches.mjs → 12 份补丁锚点唯一、顺序套用全部命中"
+      ],
+      "rollback": "git revert 合入提交；或删 build.js 插入的 1 个 <a> 与 应用/内容健康度看板.html",
+      "owner": "main线（单写者，应用/src/modules/build.js、应用/内容健康度看板.html）",
+      "note": null,
+      "dependsOn": [],
+      "id": "W05",
+      "order": 5
     },
     {
       "batch": 2,
@@ -139,17 +168,18 @@
       "targets": [
         "学业工作台/应用/scripts/check-architecture.mjs"
       ],
-      "patchRef": null,
-      "patchKind": "manual",
+      "patchRef": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M9-arch-slots-owner.json",
+      "patchKind": "candidate-patch",
       "acceptanceCommands": [
         "node scripts/check-architecture.mjs"
       ],
       "acceptanceNote": null,
       "rollback": "git revert 该行",
       "owner": "main线",
+      "note": null,
       "dependsOn": [],
-      "id": "W05",
-      "order": 5
+      "id": "W06",
+      "order": 6
     },
     {
       "batch": 2,
@@ -160,17 +190,18 @@
       "targets": [
         "学业工作台/应用/docs/对象连接总表.md"
       ],
-      "patchRef": null,
-      "patchKind": "manual",
+      "patchRef": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M10-doc-bridges.json",
+      "patchKind": "candidate-patch",
       "acceptanceCommands": [
         "读回该行；check-paths 若含文档引用断言则同步"
       ],
       "acceptanceNote": null,
       "rollback": "git revert 该句",
       "owner": "main线",
+      "note": null,
       "dependsOn": [],
-      "id": "W06",
-      "order": 6
+      "id": "W07",
+      "order": 7
     },
     {
       "batch": 2,
@@ -181,17 +212,18 @@
       "targets": [
         "学业工作台/应用/contracts/gate-catalog.json"
       ],
-      "patchRef": null,
-      "patchKind": "manual",
+      "patchRef": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M11-gate-catalog.json",
+      "patchKind": "candidate-patch",
       "acceptanceCommands": [
         "统计含占位/无 cwd 条目 = 0"
       ],
       "acceptanceNote": null,
       "rollback": "git revert 该契约提交",
       "owner": "main线",
+      "note": null,
       "dependsOn": [],
-      "id": "W07",
-      "order": 7
+      "id": "W08",
+      "order": 8
     },
     {
       "batch": 2,
@@ -202,17 +234,18 @@
       "targets": [
         "学业工作台/content/build/tables.json"
       ],
-      "patchRef": null,
-      "patchKind": "manual",
+      "patchRef": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M13-tables-meta.json",
+      "patchKind": "candidate-patch",
       "acceptanceCommands": [
         "统计三字段非空数"
       ],
       "acceptanceNote": null,
       "rollback": "git revert 数据提交",
       "owner": "主对话/用户（口径）+ main线（数据）",
+      "note": null,
       "dependsOn": [],
-      "id": "W08",
-      "order": 8
+      "id": "W09",
+      "order": 9
     },
     {
       "batch": 2,
@@ -223,19 +256,20 @@
       "targets": [
         "学业工作台/应用/scripts/check-connect.mjs"
       ],
-      "patchRef": null,
-      "patchKind": "manual",
+      "patchRef": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M14-connect-six-subjects.json",
+      "patchKind": "candidate-patch",
       "acceptanceCommands": [
         "node scripts/check-connect.mjs"
       ],
       "acceptanceNote": null,
       "rollback": "git revert；回归基线＝check-connect 现有 PASS 行",
       "owner": "main线",
+      "note": null,
       "dependsOn": [
         "Q1"
       ],
-      "id": "W09",
-      "order": 9
+      "id": "W10",
+      "order": 10
     },
     {
       "batch": 2,
@@ -246,17 +280,18 @@
       "targets": [
         "学业工作台/应用/scripts/check-refs.mjs"
       ],
-      "patchRef": null,
-      "patchKind": "manual",
+      "patchRef": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M8-checkrefs-tools.json",
+      "patchKind": "candidate-patch",
       "acceptanceCommands": [
         "node scripts/check-refs.mjs"
       ],
       "acceptanceNote": null,
       "rollback": "git revert；断言先告警后报错",
       "owner": "main线",
+      "note": null,
       "dependsOn": [],
-      "id": "W10",
-      "order": 10
+      "id": "W11",
+      "order": 11
     },
     {
       "batch": 3,
@@ -277,9 +312,10 @@
       "acceptanceNote": null,
       "rollback": "git revert 改动提交后重跑 node relay-dispatch.mjs && node build-mindmap.mjs && node relay-dispatch.mjs --check（PASS 即回到改动前生成物）；只加断言不改值风险更低，可先做",
       "owner": "总装（项目总表）/ main线（生成器）",
+      "note": null,
       "dependsOn": [],
-      "id": "W11",
-      "order": 11
+      "id": "W12",
+      "order": 12
     },
     {
       "batch": 3,
@@ -298,11 +334,12 @@
       "acceptanceNote": null,
       "rollback": "只改口径文字：revert 该行；若补值：git revert 总表改动并重跑 relay-dispatch --check",
       "owner": "总装",
+      "note": null,
       "dependsOn": [
         "M2"
       ],
-      "id": "W12",
-      "order": 12
+      "id": "W13",
+      "order": 13
     },
     {
       "batch": 3,
@@ -322,9 +359,10 @@
       "acceptanceNote": null,
       "rollback": "只在 %TEMP%/p403-migrate-* 临时目录跑样例（A1—A14），不写用户数据；若必须动真实状态：先 Copy 备份并记 SHA256，回滚＝复制回原并比对哈希（A4 判据）；新增台账文件可整文件删除",
       "owner": "main线（应用写权）",
+      "note": null,
       "dependsOn": [],
-      "id": "W13",
-      "order": 13
+      "id": "W14",
+      "order": 14
     },
     {
       "batch": 3,
@@ -343,9 +381,10 @@
       "acceptanceNote": null,
       "rollback": "git revert 该提交；回归基线＝validate-content 现行退出码与 check-all 28 项",
       "owner": "main线",
+      "note": null,
       "dependsOn": [],
-      "id": "W14",
-      "order": 14
+      "id": "W15",
+      "order": 15
     },
     {
       "batch": 3,
@@ -364,9 +403,10 @@
       "acceptanceNote": null,
       "rollback": "git revert 该提交；重跑 node scripts/check-generated.mjs 与 check-architecture",
       "owner": "main线",
+      "note": null,
       "dependsOn": [],
-      "id": "W15",
-      "order": 15
+      "id": "W16",
+      "order": 16
     },
     {
       "batch": 3,
@@ -385,9 +425,10 @@
       "acceptanceNote": null,
       "rollback": "git revert + 重跑生成器；只读复跑统计后再改",
       "owner": "main线",
+      "note": null,
       "dependsOn": [],
-      "id": "W16",
-      "order": 16
+      "id": "W17",
+      "order": 17
     },
     {
       "batch": 3,
@@ -406,11 +447,12 @@
       "acceptanceNote": null,
       "rollback": "git revert 该提交；回归基线＝node scripts/check-state.mjs（7 项 FAIL 0）与 check-all 28 项",
       "owner": "main线",
+      "note": null,
       "dependsOn": [
         "M0"
       ],
-      "id": "W17",
-      "order": 17
+      "id": "W18",
+      "order": 18
     },
     {
       "batch": 4,
@@ -437,11 +479,12 @@
       ],
       "rollback": "git revert 合入提交；或删 应用/人的系统.html + 还原 today.js 与 app-inline.css",
       "owner": "主线（应用/src/modules/today.js、应用/人的系统.html、styles/app-inline.css）",
+      "note": null,
       "dependsOn": [
         "Q1"
       ],
-      "id": "W18",
-      "order": 18
+      "id": "W19",
+      "order": 19
     },
     {
       "batch": 4,
@@ -467,9 +510,12 @@
       ],
       "rollback": "git revert 合入提交（7 处均为单行锚点替换，可逐处回退）",
       "owner": "主线（应用/src）",
-      "dependsOn": [],
-      "id": "W19",
-      "order": 19
+      "note": "实跑发现（第五十八次接力·镜像）：Q4 单独合入 → check-state FAIL 1（未登记 1：wb-dash-tools）；须同批合入 Q4b（登记该键）",
+      "dependsOn": [
+        "Q7"
+      ],
+      "id": "W20",
+      "order": 20
     }
   ],
   "waiting": [
@@ -495,10 +541,10 @@
       ],
       "rollback": "删 content/learning/method-cards.json + 撤回卡片（不影响既有页面）",
       "owner": "总装受理 → 主线（content/learning + 法依程式页内卡片）",
+      "note": "待受理（提案 5）——未入批次，等总装受理",
       "dependsOn": [
         "Q2"
-      ],
-      "note": "待受理（提案 5）——未入批次，等总装受理"
+      ]
     },
     {
       "source": "Q6",
@@ -519,10 +565,10 @@
       ],
       "rollback": "删「信号与建议」段（无数据写入）",
       "owner": "总装受理 → 主线（学情·周报）",
+      "note": "待受理（提案 5）——未入批次，等总装受理",
       "dependsOn": [
         "Q3"
-      ],
-      "note": "待受理（提案 5）——未入批次，等总装受理"
+      ]
     }
   ],
   "unqueued": [

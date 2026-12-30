@@ -97,10 +97,10 @@
       "key": "SE-GATE",
       "ok": true,
       "exit": 0,
-      "items": 67,
+      "items": 68,
       "summary": {
-        "total": 67,
-        "newCards": 23,
+        "total": 68,
+        "newCards": 24,
         "fail": 0,
         "legacy": 44,
         "legacyMissing": 33
@@ -160,6 +160,7 @@
         "回执\\P-400\\20261230-第五十三次接力-正式回执落盘.md:new/ok",
         "回执\\P-400\\20261230-第五十二次接力-落实总装清账裁决.md:new/ok",
         "回执\\P-400\\20261230-第五十五次接力-Q1补丁与P406正式回执.md:new/ok",
+        "回执\\P-400\\20261230-第五十八次接力-长跑批次-低冲突patch实交付.md:new/ok",
         "回执\\P-400\\20261230-第五十六次接力-P403迁移回滚patch队列.md:new/ok",
         "回执\\P-400\\20261230-第五十四次接力-低冲突队列patch.md:new/ok",
         "回执\\P-400\\20261230-第五十次接力-录入器v0.3集成迷茫自查.md:new/ok",
@@ -216,14 +217,15 @@
       "key": "PATCH-QUEUE",
       "ok": true,
       "exit": 0,
-      "items": 8,
+      "items": 9,
       "summary": {
         "total": 15
       },
       "verdicts": [
-        "Q0:open",
         "Q0b:open",
+        "Q0:open",
         "Q1:open",
+        "Q7:open",
         "Q2:open",
         "Q3:open",
         "Q4:open",

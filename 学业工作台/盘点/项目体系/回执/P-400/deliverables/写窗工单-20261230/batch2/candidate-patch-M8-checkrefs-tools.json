@@ -1,0 +1,25 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "M8",
+  "from": "法依程式-大项目 长跑批次 20261230（P-400）· build-batch2-patches.mjs",
+  "date": "2026-12-30",
+  "status": "候选（未改应用/content；写权在 main 线）",
+  "basis": "总装长跑批次令 14:55 第 3 条：批次 2 低风险治理脚本与总表口径 patch 文件（M8）",
+  "owner": "main线（单写者）",
+  "title": "check-refs 加「契约 tool.* → DATA.tools」断言（tool.console 例外）",
+  "why": "机检缺口 #6：契约 22 工具 vs DATA 21，差 tool.console；口径已裁（归工具壳），缺断言",
+  "targets": [
+    {
+      "id": "T1",
+      "op": "insert-before",
+      "file": "学业工作台/应用/scripts/check-refs.mjs",
+      "anchor": "const labels = { tools: '工具 id',",
+      "insert": "// 契约 module-contract tool.* → DATA.tools（M8；清账裁决 §2.4：tool.console 归工具壳，列例外）\n{\n  const mcFile = path.join(APP, 'contracts', 'module-contract.json');\n  if (fs.existsSync(mcFile)) {\n    const mc = readJson(mcFile);\n    const EXEMPT = new Set(['tool.console']);\n    const missing = (mc.modules || []).filter((m) => String(m.id || '').startsWith('tool.') && !EXEMPT.has(m.id)).map((m) => String(m.id).slice(5)).filter((id) => !toolIds.has(id));\n    for (const id of missing) add('tools', 'module-contract.modules', 'tool.' + id);\n    if (!missing.length) console.log('PASS 契约 tool.* 模块均能在 DATA.tools 找到（例外 tool.console 归工具壳）');\n  }\n}\n",
+      "why": "在输出统计之前把契约 tool.* 映射到 DATA.tools；缺一个即计悬空 → exit 1"
+    }
+  ],
+  "acceptanceCommands": [
+    "node 学业工作台/应用/scripts/check-refs.mjs"
+  ],
+  "rollback": "git revert 该提交；或删插入的 12 行块"
+}

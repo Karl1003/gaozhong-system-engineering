@@ -19,7 +19,7 @@ const mi = Object.fromEntries(m.items.map((i) => [i.id, i]));
 const COVER = { M6: 'Q0', M7: 'Q0b+Q1' };
 const DEP = { M6: 'Q0', M7: 'Q1' }; // 迁移队列 dependsOn 映射到 Q 编号
 const DEDUP = Object.keys(COVER);
-const Q_ORDER = ['Q0b', 'Q0', 'Q1', 'Q2'];           // 低风险·契约与校验
+const Q_ORDER = ['Q0b', 'Q0', 'Q1', 'Q2', 'Q7'];           // 低风险·契约与校验（Q7＝E04 看板入口）
 const M_LOW = ['M9', 'M10', 'M11', 'M13', 'M14', 'M8'];
 const M_MID = ['M2', 'M3', 'M0', 'M4', 'M5', 'M12', 'M1']; // M3 依赖 M2（总表口径先裁），排 M2 之后
 const Q_MID = ['Q3', 'Q4'];
@@ -36,6 +36,7 @@ const mk = (src, it, extra = {}) => ({
   acceptanceNote: it.acceptance && it.acceptance.length ? it.acceptance.map((a) => (a.expect ? `${a.cmd} → ${a.expect}` : a.cmd)) : null,
   rollback: it.rollback || it.rollbackPoint,
   owner: it.owner || it['受理方'] || 'main线',
+  note: it.note || null,
   dependsOn: (it.dependsOn || []).map((d) => (DEP[d] ? DEP[d] : d)),
 });
 

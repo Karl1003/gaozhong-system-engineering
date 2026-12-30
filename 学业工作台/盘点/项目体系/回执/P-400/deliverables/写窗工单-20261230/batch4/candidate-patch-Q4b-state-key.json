@@ -1,0 +1,28 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "Q4b",
+  "from": "法依程式-大项目 长跑批次 20261230（P-400）· 第五十八次接力",
+  "date": "2026-12-30",
+  "status": "候选（未改应用；写权在 main 线）",
+  "basis": "长跑批次实跑发现：Q4 减键补丁 T1 在 dash-layout.js 引入 localStorage 键 wb-dash-tools，未登记 → check-state FAIL 1（未登记 1：wb-dash-tools）",
+  "owner": "main线（单写者）",
+  "title": "Q4 配套：state-keys.json 登记 wb-dash-tools",
+  "why": "Q4 单独合入会让 check-state 从 FAIL 0 变 FAIL 1；本补丁补登记，Q4 与本件同批合入",
+  "targets": [
+    {
+      "id": "T1",
+      "op": "replace",
+      "file": "学业工作台/应用/config/state-keys.json",
+      "anchor": "    }\r\n  ]\r\n}\n",
+      "replace": "    },\r\n    {\r\n      \"key\": \"wb-dash-tools\",\r\n      \"layer\": \"prefs\",\r\n      \"owner\": \"X-SHELL\",\r\n      \"format\": \"flag\",\r\n      \"content\": \"建设板块「工具」面板开关（Q4 减键 T1：decoratePanel 读写，默认关）\",\r\n      \"clearable\": true,\r\n      \"note\": \"Q4 减键补丁引入的开关；清除后回到默认关\"\r\n    }\r\n  ]\r\n}\n",
+      "why": "在 keys 数组末尾追加 1 条（layer prefs / format flag / clearable true）"
+    }
+  ],
+  "acceptanceCommands": [
+    "node 学业工作台/应用/scripts/check-state.mjs"
+  ],
+  "rollback": "git revert 合入提交；或删 wb-dash-tools 这一条登记（须与 Q4 一起回退）",
+  "dependsOn": [
+    "Q4"
+  ]
+}

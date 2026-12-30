@@ -1,0 +1,530 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "M13",
+  "from": "法依程式-大项目 长跑批次 20261230（P-400）· build-batch2-patches.mjs",
+  "date": "2026-12-30",
+  "status": "候选（未改应用/content；写权在 main 线）",
+  "basis": "总装长跑批次令 14:55 第 3 条：批次 2 低风险治理脚本与总表口径 patch 文件（M13）",
+  "owner": "main线（单写者）",
+  "title": "64 表补 owner/version（verifiedAt 未核 → null）",
+  "why": "机检缺口 #2：64 表 owner/version/verifiedAt 0/64；E01 口径待用户裁，故 verifiedAt 不填日期只填 null",
+  "targets": [
+    {
+      "id": "T1",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B0-S00-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B0-S00-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T2",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B0-S00-T02\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B0-S00-T02 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T3",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B1-S01-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B1-S01-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T4",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B1-S03-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B1-S03-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T5",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B1-S05-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B1-S05-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T6",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B1-S05-T02\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B1-S05-T02 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T7",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B1-S06-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B1-S06-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T8",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B1-S06-T02\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B1-S06-T02 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T9",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B1-S07-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B1-S07-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T10",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B1-S07-T02\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B1-S07-T02 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T11",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B1-S07-T03\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B1-S07-T03 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T12",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B1-S07-T04\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B1-S07-T04 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T13",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B1-S07-T05\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B1-S07-T05 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T14",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B1-S08-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B1-S08-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T15",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B1-S08-T02\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B1-S08-T02 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T16",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B1-S09-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B1-S09-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T17",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B1-S10-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B1-S10-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T18",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B1-S11-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B1-S11-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T19",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B1-S11-T02\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B1-S11-T02 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T20",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B1-S11-T03\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B1-S11-T03 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T21",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B1-S11-T04\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B1-S11-T04 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T22",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B1-S12-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B1-S12-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T23",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B2-S01-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B2-S01-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T24",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B2-S01-T02\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B2-S01-T02 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T25",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B2-S02-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B2-S02-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T26",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B2-S04-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B2-S04-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T27",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B2-S04-T02\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B2-S04-T02 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T28",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B2-S06-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B2-S06-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T29",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B2-S06-T02\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B2-S06-T02 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T30",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B2-S07-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B2-S07-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T31",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B4-S02-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B4-S02-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T32",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B4-S03-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B4-S03-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T33",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B4-S04-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B4-S04-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T34",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B4-S05-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B4-S05-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T35",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B4-S06-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B4-S06-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T36",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B4-S07-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B4-S07-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T37",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B4-S07-T02\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B4-S07-T02 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T38",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B4-S08-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B4-S08-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T39",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B4-S08-T02\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B4-S08-T02 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T40",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B4-S09-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B4-S09-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T41",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B4-S09-T02\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B4-S09-T02 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T42",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B4-S09-T03\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B4-S09-T03 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T43",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B4-S10-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B4-S10-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T44",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B5-S02-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B5-S02-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T45",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B5-S03-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B5-S03-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T46",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B5-S04-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B5-S04-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T47",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B5-S05-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B5-S05-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T48",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B5-S06-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B5-S06-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T49",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B5-S07-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B5-S07-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T50",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B5-S08-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B5-S08-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T51",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B6-S03-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B6-S03-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T52",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B6-S04-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B6-S04-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T53",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B6-S05-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B6-S05-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T54",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B6-S06-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B6-S06-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T55",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B7-S01-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B7-S01-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T56",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B7-S02-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B7-S02-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T57",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B7-S03-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B7-S03-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T58",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B7-S06-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B7-S06-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T59",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B7-S07-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B7-S07-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T60",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B7-S08-T01\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B7-S08-T01 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T61",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B7-S08-T02\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B7-S08-T02 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T62",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B7-S08-T03\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B7-S08-T03 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T63",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B7-S08-T04\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B7-S08-T04 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    },
+    {
+      "id": "T64",
+      "op": "insert-after",
+      "file": "学业工作台/content/build/tables.json",
+      "anchor": "      \"id\": \"B7-S08-T05\",\n",
+      "insert": "      \"owner\": \"main线（单写者）\",\n      \"version\": \"1.0.0\",\n      \"verifiedAt\": null,\n",
+      "why": "B7-S08-T05 补 owner/version；verifiedAt 未核 → null（不编造日期）"
+    }
+  ],
+  "acceptanceCommands": [
+    "node -e \"const t=JSON.parse(require('fs').readFileSync('学业工作台/content/build/tables.json','utf8')).tables;console.log(t.length, t.filter(x=>x.owner).length, t.filter(x=>x.version).length, t.filter(x=>'verifiedAt' in x).length)\""
+  ],
+  "rollback": "git revert 该数据提交；或删 64×3 行",
+  "note": "verifiedAt=null 表示未核；E01 判据口径（参考层 64 表 or 运行数据域）仍待用户裁定，裁完再决定是否填日期或改判据"
+}

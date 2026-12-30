@@ -27,8 +27,14 @@
       "rollbackPoint": "只在 %TEMP%/p403-migrate-* 临时目录跑样例（A1—A14），不写用户数据；若必须动真实状态：先 Copy 备份并记 SHA256，回滚＝复制回原并比对哈希（A4 判据）；新增台账文件可整文件删除",
       "action": "按 迁移回滚验收方案.md §2.1 跑 A1—A14；台账首行 MIG-20261230-01 落 应用/docs/迁移台账.md + 同名 .jsonl（10 字段：migrationId/date/script/scriptVersion/input/output/backupPath/checks/rollbackResult/executor）",
       "targets": [
-        { "file": "学业工作台/应用/docs/迁移台账.md", "op": "create" },
-        { "file": "学业工作台/应用/docs/迁移台账.jsonl", "op": "create" }
+        {
+          "file": "学业工作台/应用/docs/迁移台账.md",
+          "op": "create"
+        },
+        {
+          "file": "学业工作台/应用/docs/迁移台账.jsonl",
+          "op": "create"
+        }
       ],
       "owner": "main线（应用写权）",
       "dependsOn": [],
@@ -46,9 +52,16 @@
       "risk": "改脚本会影响 check-state.mjs 7 项基线（含「旧键迁移可重复执行」）与 check-all；须保持无参数退 1、裸 --help 退 1、--in x --help 退 0 的现有行为；旧键必须保留（learning-evidence.json storage.localStoragePolicy：显式、可回滚、不删旧键）",
       "rollbackPoint": "git revert 该提交；回归基线＝node scripts/check-state.mjs（7 项 FAIL 0）与 check-all 28 项",
       "action": "在现有 CLI 上加 --backup <路径>（迁移前复制 + 记 SHA256）与 --rollback <备份>（比对哈希后还原），不改默认路径行为；等 M0 结论后再定是否做",
-      "targets": [{ "file": "学业工作台/应用/scripts/migrate-state.mjs", "op": "modify" }],
+      "targets": [
+        {
+          "file": "学业工作台/应用/scripts/migrate-state.mjs",
+          "op": "modify"
+        }
+      ],
       "owner": "main线",
-      "dependsOn": ["M0"],
+      "dependsOn": [
+        "M0"
+      ],
       "acceptanceCommand": "node scripts/check-state.mjs（7 项 FAIL 0）；临时目录 --backup/--rollback 往返哈希一致"
     },
     {
@@ -64,9 +77,18 @@
       "rollbackPoint": "git revert 改动提交后重跑 node relay-dispatch.mjs && node build-mindmap.mjs && node relay-dispatch.mjs --check（PASS 即回到改动前生成物）；只加断言不改值风险更低，可先做",
       "action": "二选一：A（低风险，先做）relay-dispatch.mjs 加断言「总表 status ≠ 状态文件 status → 报错或告警」，并在总表说明 status 为「立项初始状态」；build-mindmap.mjs L38/L48 改用 state?.status || p.status；B 把 39 处 status 同步为状态文件值（由总装执行，P-400 不改 项目总表.json）",
       "targets": [
-        { "file": "学业工作台/盘点/项目体系/relay-dispatch.mjs", "op": "modify" },
-        { "file": "学业工作台/盘点/项目体系/build-mindmap.mjs", "op": "modify" },
-        { "file": "学业工作台/盘点/项目体系/项目总表.json", "op": "modify（仅总装）" }
+        {
+          "file": "学业工作台/盘点/项目体系/relay-dispatch.mjs",
+          "op": "modify"
+        },
+        {
+          "file": "学业工作台/盘点/项目体系/build-mindmap.mjs",
+          "op": "modify"
+        },
+        {
+          "file": "学业工作台/盘点/项目体系/项目总表.json",
+          "op": "modify（仅总装）"
+        }
       ],
       "owner": "总装（项目总表）/ main线（生成器）",
       "dependsOn": [],
@@ -84,9 +106,16 @@
       "risk": "dependsOn 50/50 为空数组、interfaces 4/50 为空（P-000/P-100/P-300/P-500）；P-210 interfaces 含「P-201—P-208 公共学习引擎」不是项目号；relay-dispatch 不校验这两字段；直接补依赖值需真实依赖判断，模型编造风险高",
       "rollbackPoint": "只改口径文字：revert 该行；若补值：git revert 总表改动并重跑 relay-dispatch --check",
       "action": "先定口径：dependsOn 必填还是可空（可空则记「无」）；interfaces 格式定为项目号列表；P-210 那条改为 P-201…P-208 或文字说明字段",
-      "targets": [{ "file": "学业工作台/盘点/项目体系/项目总表.json", "op": "modify（仅总装）" }],
+      "targets": [
+        {
+          "file": "学业工作台/盘点/项目体系/项目总表.json",
+          "op": "modify（仅总装）"
+        }
+      ],
       "owner": "总装",
-      "dependsOn": ["M2"],
+      "dependsOn": [
+        "M2"
+      ],
       "acceptanceCommand": "check-migration-queue.mjs F3 行实时复测"
     },
     {
@@ -101,7 +130,12 @@
       "risk": "改 validate-content.mjs 循环加 seen 唯一断言，可能让现存重复 id 立刻 FAIL（先只读复跑统计再改）",
       "rollbackPoint": "git revert 该提交；回归基线＝validate-content 现行退出码与 check-all 28 项",
       "action": "validate-content 循环加 seen 唯一断言（或 check-refs 加唯一断言）；先在只读复跑确认 64/64 唯一再合入",
-      "targets": [{ "file": "学业工作台/content/scripts/validate-content.mjs", "op": "modify" }],
+      "targets": [
+        {
+          "file": "学业工作台/content/scripts/validate-content.mjs",
+          "op": "modify"
+        }
+      ],
       "owner": "main线",
       "dependsOn": [],
       "acceptanceCommand": "node 学业工作台/content/scripts/validate-content.mjs；反例（人为重复 id）exit 1"
@@ -118,7 +152,12 @@
       "risk": "engineering-ledger.json 无生成器，只能手改；check-generated 有「三份文档版本同步」门 → 改后不同步 docs 会 FAIL",
       "rollbackPoint": "git revert 该提交；重跑 node scripts/check-generated.mjs 与 check-architecture",
       "action": "改 contracts/engineering-ledger.json version/generatedAt 为 6.1.0-M5D179；同步架构总纲、目录总账两份 docs；可选加版本断言",
-      "targets": [{ "file": "学业工作台/应用/contracts/engineering-ledger.json", "op": "modify" }],
+      "targets": [
+        {
+          "file": "学业工作台/应用/contracts/engineering-ledger.json",
+          "op": "modify"
+        }
+      ],
       "owner": "main线",
       "dependsOn": [],
       "acceptanceCommand": "node scripts/check-generated.mjs；node scripts/check-architecture.mjs"
@@ -135,7 +174,12 @@
       "risk": "product-manifest 是契约源；cards 语义（boards 内 vs 全量）曾两套并存，合入后 src/app.js 读 visibleCards 别名需保留",
       "rollbackPoint": "git revert 合入提交；补丁自带 validate-lowrisk-patches.mjs 可复核",
       "action": "套 回执/P-400/deliverables/低冲突队列-20261230/candidate-patch-product-manifest-counts.json（1 处 replace）",
-      "targets": [{ "file": "学业工作台/应用/contracts/product-manifest.json", "op": "replace" }],
+      "targets": [
+        {
+          "file": "学业工作台/应用/contracts/product-manifest.json",
+          "op": "replace"
+        }
+      ],
       "owner": "main线",
       "dependsOn": [],
       "acceptanceCommand": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/validate-lowrisk-patches.mjs（10/10）"
@@ -152,7 +196,12 @@
       "risk": "version 基线 1.0.0 为待主人确认值；3 份已有 version 保留原值不覆盖；本体契约落产品位去 .draft 后缀",
       "rollbackPoint": "git revert 合入提交；每份契约只插 1—2 行，可逐文件回退",
       "action": "套 candidate-patch-contracts-version-owner.json（14 处 insert-after-schema）；套 Q1：candidate-patch-q1-check-connect.json（2 契约复制 + validate-ontology.mjs 复制 + check-connect 并入）",
-      "targets": [{ "file": "学业工作台/应用/contracts/*.json", "op": "insert-after-schema" }],
+      "targets": [
+        {
+          "file": "学业工作台/应用/contracts/*.json",
+          "op": "insert-after-schema"
+        }
+      ],
       "owner": "main线",
       "dependsOn": [],
       "acceptanceCommand": "validate-lowrisk-patches.mjs；validate-q1-patch.mjs（19/19）"
@@ -169,10 +218,17 @@
       "risk": "口径已裁（总装清账 §2.4：tool.console 归工具壳）；加断言可能暴露其他工具不一致",
       "rollbackPoint": "git revert；断言先告警后报错",
       "action": "check-refs 加「契约 tool→DATA.tools」断言（按已裁口径）",
-      "targets": [{ "file": "学业工作台/应用/scripts/check-refs.mjs", "op": "modify" }],
+      "targets": [
+        {
+          "file": "学业工作台/应用/scripts/check-refs.mjs",
+          "op": "modify"
+        }
+      ],
       "owner": "main线",
       "dependsOn": [],
-      "acceptanceCommand": "node scripts/check-refs.mjs"
+      "acceptanceCommand": "node scripts/check-refs.mjs",
+      "patchFile": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M8-checkrefs-tools.json",
+      "patchCheck": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/validate-all-patches.mjs"
     },
     {
       "order": 10,
@@ -186,10 +242,17 @@
       "risk": "一行断言；16 组 owner 若不在 module-contract owners 集合内会立刻 FAIL（先只读复跑）",
       "rollbackPoint": "git revert 该行",
       "action": "check-architecture.mjs L75 后加 owners.includes(g.owner) 断言",
-      "targets": [{ "file": "学业工作台/应用/scripts/check-architecture.mjs", "op": "modify" }],
+      "targets": [
+        {
+          "file": "学业工作台/应用/scripts/check-architecture.mjs",
+          "op": "modify"
+        }
+      ],
       "owner": "main线",
       "dependsOn": [],
-      "acceptanceCommand": "node scripts/check-architecture.mjs"
+      "acceptanceCommand": "node scripts/check-architecture.mjs",
+      "patchFile": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M9-arch-slots-owner.json",
+      "patchCheck": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/validate-all-patches.mjs"
     },
     {
       "order": 11,
@@ -203,10 +266,17 @@
       "risk": "只改文档一句，不改实现；若改为「入列」需按一退一进",
       "rollbackPoint": "git revert 该句",
       "action": "docs/对象连接总表.md:79 注明 check-bridges 属技能分包、未入 check-all",
-      "targets": [{ "file": "学业工作台/应用/docs/对象连接总表.md", "op": "modify" }],
+      "targets": [
+        {
+          "file": "学业工作台/应用/docs/对象连接总表.md",
+          "op": "modify"
+        }
+      ],
       "owner": "main线",
       "dependsOn": [],
-      "acceptanceCommand": "读回该行；check-paths 若含文档引用断言则同步"
+      "acceptanceCommand": "读回该行；check-paths 若含文档引用断言则同步",
+      "patchFile": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M10-doc-bridges.json",
+      "patchCheck": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/validate-all-patches.mjs"
     },
     {
       "order": 12,
@@ -220,10 +290,17 @@
       "risk": "补 cwd 后按 catalog 复跑才不误失败；实测 28 项键只有 id/name/cmd/purpose（原文档称「第 28 项缺 cwd」，实为 28/28 无该字段）",
       "rollbackPoint": "git revert 该契约提交",
       "action": "展开占位；为 28 门补 cwd（库同步工程根，其余应用）",
-      "targets": [{ "file": "学业工作台/应用/contracts/gate-catalog.json", "op": "modify" }],
+      "targets": [
+        {
+          "file": "学业工作台/应用/contracts/gate-catalog.json",
+          "op": "modify"
+        }
+      ],
       "owner": "main线",
       "dependsOn": [],
-      "acceptanceCommand": "统计含占位/无 cwd 条目 = 0"
+      "acceptanceCommand": "统计含占位/无 cwd 条目 = 0",
+      "patchFile": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M11-gate-catalog.json",
+      "patchCheck": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/validate-all-patches.mjs"
     },
     {
       "order": 13,
@@ -237,7 +314,12 @@
       "risk": "改生成器输出头影响 81 个文件（44 card-content + 37 subview），需全量校验；旧格式兼容口径未定",
       "rollbackPoint": "git revert + 重跑生成器；只读复跑统计后再改",
       "action": "先只读复跑统计 146 文件 schema 覆盖；生成器输出头加 schema/version；余 20 分批",
-      "targets": [{ "file": "学业工作台/应用/data/*.json", "op": "modify（生成器）" }],
+      "targets": [
+        {
+          "file": "学业工作台/应用/data/*.json",
+          "op": "modify（生成器）"
+        }
+      ],
       "owner": "main线",
       "dependsOn": [],
       "acceptanceCommand": "统计 schema 覆盖数上升；check-all FAIL 0"
@@ -254,10 +336,17 @@
       "risk": "E01 判据口径有争议（参考层 64 表 or 运行数据域）；未裁前补字段可能白做",
       "rollbackPoint": "git revert 数据提交",
       "action": "先裁 E01 措辞，再决定补字段或改判据",
-      "targets": [{ "file": "学业工作台/content/build/tables.json", "op": "modify" }],
+      "targets": [
+        {
+          "file": "学业工作台/content/build/tables.json",
+          "op": "modify"
+        }
+      ],
       "owner": "主对话/用户（口径）+ main线（数据）",
       "dependsOn": [],
-      "acceptanceCommand": "统计三字段非空数"
+      "acceptanceCommand": "统计三字段非空数",
+      "patchFile": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M13-tables-meta.json",
+      "patchCheck": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/validate-all-patches.mjs"
     },
     {
       "order": 15,
@@ -271,10 +360,19 @@
       "risk": "扩样本后可能暴露其他四科连接缺失；Q1 已并入 validate-ontology，需与 Q1 合入顺序协调（先 Q1 后本项，或同提交）",
       "rollbackPoint": "git revert；回归基线＝check-connect 现有 PASS 行",
       "action": "check-connect.mjs L36—58 扩为六科循环样本",
-      "targets": [{ "file": "学业工作台/应用/scripts/check-connect.mjs", "op": "modify" }],
+      "targets": [
+        {
+          "file": "学业工作台/应用/scripts/check-connect.mjs",
+          "op": "modify"
+        }
+      ],
       "owner": "main线",
-      "dependsOn": ["M7"],
-      "acceptanceCommand": "node scripts/check-connect.mjs"
+      "dependsOn": [
+        "M7"
+      ],
+      "acceptanceCommand": "node scripts/check-connect.mjs",
+      "patchFile": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M14-connect-six-subjects.json",
+      "patchCheck": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/validate-all-patches.mjs"
     }
   ],
   "summary": {
@@ -282,8 +380,14 @@
     "P0": 5,
     "P1": 9,
     "P2": 1,
-    "alreadyPatched": ["M6", "M7"],
-    "newFindings": ["M2", "M3"],
+    "alreadyPatched": [
+      "M6",
+      "M7"
+    ],
+    "newFindings": [
+      "M2",
+      "M3"
+    ],
     "measuredFacts": {
       "projects": 50,
       "elements": 249,
@@ -292,7 +396,10 @@
       "interfacesEmpty": 4,
       "ledgerVersion": "6.0.1-M5D178",
       "appVersion": "6.1.0-M5D179",
-      "pmCounts": { "cards": 1881, "questions": 1327 },
+      "pmCounts": {
+        "cards": 1881,
+        "questions": 1327
+      },
       "contracts": 14,
       "contractsNoVersion": 11,
       "contractsNoOwner": 14,

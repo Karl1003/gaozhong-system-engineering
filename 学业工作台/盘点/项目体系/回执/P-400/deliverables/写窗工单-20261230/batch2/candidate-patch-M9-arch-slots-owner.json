@@ -1,0 +1,25 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "M9",
+  "from": "法依程式-大项目 长跑批次 20261230（P-400）· build-batch2-patches.mjs",
+  "date": "2026-12-30",
+  "status": "候选（未改应用/content；写权在 main 线）",
+  "basis": "总装长跑批次令 14:55 第 3 条：批次 2 低风险治理脚本与总表口径 patch 文件（M9）",
+  "owner": "main线（单写者）",
+  "title": "panel-slots owner 合法性断言",
+  "why": "机检缺口 #7：check-architecture:75 只查非空；实测 16 组中 8 组 owner 为 view.* 模块 id，故合法集＝owners ∪ 模块 id",
+  "targets": [
+    {
+      "id": "T1",
+      "op": "insert-after",
+      "file": "学业工作台/应用/scripts/check-architecture.mjs",
+      "anchor": "check(new Set(slotKeys).size === slotKeys.length && (slots.groups || []).every((g) => g.sel && g.item && g.owner), '槽位 key 唯一且字段齐全', '槽位 key 重复或缺 sel/item/owner');\n",
+      "insert": "const ownerSet = new Set([...owners, ...((mc && mc.modules) || []).map((m) => m.id)]);\ncheck((slots.groups || []).every((g) => ownerSet.has(g.owner)), '槽位 owner 合法（属 module-contract owners 或模块 id）', '非法 owner：' + (slots.groups || []).filter((g) => !ownerSet.has(g.owner)).map((g) => g.key + ':' + g.owner).join(', '));\n",
+      "why": "紧跟槽位字段齐全断言之后加合法性断言"
+    }
+  ],
+  "acceptanceCommands": [
+    "node 学业工作台/应用/scripts/check-architecture.mjs"
+  ],
+  "rollback": "git revert 该提交；或删插入的 2 行"
+}

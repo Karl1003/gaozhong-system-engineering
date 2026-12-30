@@ -1,0 +1,28 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "M14",
+  "from": "法依程式-大项目 长跑批次 20261230（P-400）· build-batch2-patches.mjs",
+  "date": "2026-12-30",
+  "status": "候选（未改应用/content；写权在 main 线）",
+  "basis": "总装长跑批次令 14:55 第 3 条：批次 2 低风险治理脚本与总表口径 patch 文件（M14）",
+  "owner": "main线（单写者）",
+  "title": "check-connect 固定样本（仅 HX/WL）→ 六科 + 逻辑与思维循环样本",
+  "why": "机检缺口 #9：其他科连接错误会漏检；先 Q1 合入再套本补丁（同文件）",
+  "targets": [
+    {
+      "id": "T1",
+      "op": "insert-after",
+      "file": "学业工作台/应用/scripts/check-connect.mjs",
+      "anchor": "const keys = (g) => g.items.map((x) => x.id || x.href || x.action);\n",
+      "insert": "// 六科 + 逻辑与思维：全学科交叉样本（M14；原样本只测 HX/WL）\nfor (const code of Object.keys(SUBJECT_CODE)) {\n  const gs = connect.groups('#/subject/' + code);\n  ok(gs.length >= 5, `学科 ${code} 全局连接分组不足（${gs.length}）`);\n  ok(gs.some((g) => g.id === 'labs') && gs.some((g) => g.id === 'context-objects') && gs.some((g) => g.id === 'panels'), `学科 ${code} 缺少 labs/context-objects/panels 分组`);\n  ok(groupOf('#/subject/' + code, 'labs').items.length >= 3, `学科 ${code} 本科连接不足 3 条`);\n  ok(groupOf('#/subject/' + code, 'context-objects').items.some((x) => x.href === '#figures/' + code), `学科 ${code} 缺少本科配图库连接`);\n  ok(groupOf('#/subject/' + code, 'context-objects').items.some((x) => x.href === '#map/' + code), `学科 ${code} 缺少本科逻辑地图连接`);\n}\n",
+      "why": "在 WB.connect 暴露断言之后追加全学科循环"
+    }
+  ],
+  "acceptanceCommands": [
+    "node 学业工作台/应用/scripts/check-connect.mjs"
+  ],
+  "rollback": "git revert 该提交；或删插入的 11 行",
+  "dependsOn": [
+    "Q1"
+  ]
+}

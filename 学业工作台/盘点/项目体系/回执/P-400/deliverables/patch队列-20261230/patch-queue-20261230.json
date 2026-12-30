@@ -6,43 +6,10 @@
   "boundary": "本窗只出队列与校验，不改 应用/ 与 content/；未收到总装合入工单前不落产品",
   "items": [
     {
-      "id": "Q0",
-      "title": "product-manifest 计数修正 1670/1947/2072",
-      "status": "已受理-待写窗",
-      "order": 1,
-      "risk": "低",
-      "dependsOn": [],
-      "受理方": "main线（单写者，应用/contracts/product-manifest.json）",
-      "targets": [
-        {
-          "op": "replace",
-          "file": "学业工作台/应用/contracts/product-manifest.json",
-          "note": "products[knowledge].counts：cardsInBoards=1670、cardsTotal=1947、cards=1670、visibleCards=1670、questions=2072"
-        }
-      ],
-      "sources": [
-        "学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/candidate-patch-product-manifest-counts.json",
-        "学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/validate-lowrisk-patches.mjs"
-      ],
-      "acceptance": [
-        {
-          "cmd": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/validate-lowrisk-patches.mjs",
-          "expect": "{\"ok\":true,\"passed\":10,\"total\":10}"
-        },
-        {
-          "cmd": "node 学业工作台/应用/scripts/check-numbers.mjs",
-          "expect": "exit 0"
-        }
-      ],
-      "rollback": "git revert 合入提交；或把 counts 块恢复为 1881/1881/1327（OLD_BLOCK 在补丁 JSON 内）",
-      "patchFile": "学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/candidate-patch-product-manifest-counts.json",
-      "patchCheck": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/validate-lowrisk-patches.mjs"
-    },
-    {
       "id": "Q0b",
       "title": "14 份契约补 version/owner（缺 version 11 + 缺 owner 14）",
       "status": "已受理-待写窗",
-      "order": 2,
+      "order": 1,
       "risk": "低",
       "dependsOn": [],
       "受理方": "main线（单写者，应用/contracts/*.json）",
@@ -73,6 +40,39 @@
       ],
       "rollback": "git revert 合入提交（每份只插 1—2 行，可逐文件回退）",
       "patchFile": "学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/candidate-patch-contracts-version-owner.json",
+      "patchCheck": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/validate-lowrisk-patches.mjs"
+    },
+    {
+      "id": "Q0",
+      "title": "product-manifest 计数修正 1670/1947/2072",
+      "status": "已受理-待写窗",
+      "order": 2,
+      "risk": "低",
+      "dependsOn": [],
+      "受理方": "main线（单写者，应用/contracts/product-manifest.json）",
+      "targets": [
+        {
+          "op": "replace",
+          "file": "学业工作台/应用/contracts/product-manifest.json",
+          "note": "products[knowledge].counts：cardsInBoards=1670、cardsTotal=1947、cards=1670、visibleCards=1670、questions=2072"
+        }
+      ],
+      "sources": [
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/candidate-patch-product-manifest-counts.json",
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/validate-lowrisk-patches.mjs"
+      ],
+      "acceptance": [
+        {
+          "cmd": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/validate-lowrisk-patches.mjs",
+          "expect": "{\"ok\":true,\"passed\":10,\"total\":10}"
+        },
+        {
+          "cmd": "node 学业工作台/应用/scripts/check-numbers.mjs",
+          "expect": "exit 0"
+        }
+      ],
+      "rollback": "git revert 合入提交；或把 counts 块恢复为 1881/1881/1327（OLD_BLOCK 在补丁 JSON 内）",
+      "patchFile": "学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/candidate-patch-product-manifest-counts.json",
       "patchCheck": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/validate-lowrisk-patches.mjs"
     },
     {
@@ -127,10 +127,42 @@
       "anchorNote": "check-connect.mjs 2 处插入（import spawnSync；if (fail.length) 之前调 validate-ontology）+ 3 件复制；已实读锚点各唯一 1 次"
     },
     {
+      "id": "Q7",
+      "title": "内容健康度看板入口（E04 v0.2：法依程式页顶栏 1 个链接 + 看板 HTML 落应用根）",
+      "status": "已受理-待写窗",
+      "order": 4,
+      "risk": "低",
+      "dependsOn": [],
+      "受理方": "main线（单写者，应用/src/modules/build.js、应用/内容健康度看板.html）",
+      "targets": [
+        {
+          "op": "insert-after",
+          "file": "学业工作台/应用/src/modules/build.js",
+          "note": "锚点：<a ... href=\"全景图.html\" ...>工程面貌总图 ↗</a> 之后插 1 个链接"
+        },
+        {
+          "op": "copy",
+          "file": "学业工作台/应用/内容健康度看板.html",
+          "from": "学业工作台/盘点/项目体系/回执/P-400/deliverables/P-400-E04/内容健康度看板-v0.2.html"
+        }
+      ],
+      "sources": [
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/P-400-E04/candidate-patch-health-dashboard-entry.json"
+      ],
+      "patchFile": "学业工作台/盘点/项目体系/回执/P-400/deliverables/P-400-E04/candidate-patch-health-dashboard-entry.json",
+      "acceptance": [
+        {
+          "cmd": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/validate-all-patches.mjs",
+          "expect": "12 份补丁锚点唯一、顺序套用全部命中"
+        }
+      ],
+      "rollback": "git revert 合入提交；或删 build.js 插入的 1 个 <a> 与 应用/内容健康度看板.html"
+    },
+    {
       "id": "Q2",
       "title": "计划卡 3 张 + 心理卡 13 张落 content/learning",
       "status": "已受理-待写窗",
-      "order": 4,
+      "order": 5,
       "risk": "低",
       "dependsOn": [],
       "受理方": "主线（content/learning）→ 内容契约校验",
@@ -170,7 +202,7 @@
       "id": "Q3",
       "title": "人的系统入口（候选补丁 3 targets）",
       "status": "已受理-待写窗",
-      "order": 5,
+      "order": 6,
       "risk": "中",
       "dependsOn": [
         "Q1"
@@ -218,9 +250,11 @@
       "id": "Q4",
       "title": "减键补丁 7 处（#build 可点元素 323→≤100）",
       "status": "已受理-待写窗",
-      "order": 6,
+      "order": 7,
       "risk": "中",
-      "dependsOn": [],
+      "dependsOn": [
+        "Q7"
+      ],
       "受理方": "主线（应用/src）",
       "targets": [
         {
@@ -257,13 +291,15 @@
           "expect": "exit 0；8 行 ok"
         }
       ],
-      "rollback": "git revert 合入提交（7 处均为单行锚点替换，可逐处回退）"
+      "rollback": "git revert 合入提交（7 处均为单行锚点替换，可逐处回退）",
+      "companionPatch": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch4/candidate-patch-Q4b-state-key.json",
+      "note": "实跑发现（第五十八次接力·镜像）：Q4 单独合入 → check-state FAIL 1（未登记 1：wb-dash-tools）；须同批合入 Q4b（登记该键）"
     },
     {
       "id": "Q5",
       "title": "P-406 方法卡 6 张 + 「迷茫时」卡落产品",
       "status": "待受理（提案 5）",
-      "order": 7,
+      "order": 8,
       "risk": "中",
       "dependsOn": [
         "Q2"
@@ -307,7 +343,7 @@
       "id": "Q6",
       "title": "人的系统周报/信号位（学情·周报顶部）",
       "status": "待受理（提案 5）",
-      "order": 8,
+      "order": 9,
       "risk": "低",
       "dependsOn": [
         "Q3"

@@ -1,0 +1,44 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "Q2",
+  "from": "法依程式-大项目 长跑批次 20261230（P-400）· 第五十八次接力",
+  "date": "2026-12-30",
+  "status": "候选（未改 content；写权在 main 线）",
+  "basis": "总装长跑批次令 14:55 第 2 条：批次 1 低风险契约与校验 patch 文件（Q2 计划卡 3 张 + 心理卡 13 张落 content/learning）",
+  "owner": "main线（单写者）",
+  "title": "计划卡 3 张 + 心理卡 13 张 + 内容契约落 content/learning",
+  "why": "Q2 原为队列 targets（create/copy），无独立补丁文件；本件把它落成可执行 patch 文件，源件与目标路径逐条写明",
+  "targets": [
+    {
+      "id": "T1",
+      "op": "create",
+      "file": "学业工作台/content/learning/plan-cards.json",
+      "from": "学业工作台/盘点/项目体系/回执/P-400/deliverables/治理信息与按键审计-20261229/04-计划卡与心理卡数据.json#planCards",
+      "why": "取 planCards 对象（schema/generatedAt/source/cards 3 张）原样写入"
+    },
+    {
+      "id": "T2",
+      "op": "create",
+      "file": "学业工作台/content/learning/psych-cards.json",
+      "from": "学业工作台/盘点/项目体系/回执/P-400/deliverables/治理信息与按键审计-20261229/04-计划卡与心理卡数据.json#psychCards",
+      "why": "取 psychCards 对象（cards 13 张 + boundary/boundaryRev/sourceRev）原样写入"
+    },
+    {
+      "id": "T3",
+      "op": "copy",
+      "file": "学业工作台/content/learning/content-contract-plan-psych.json",
+      "from": "学业工作台/盘点/项目体系/回执/P-400/deliverables/计划心理卡-内容契约-20261229/content-contract-plan-psych.draft.json",
+      "why": "内容契约草案去 .draft 后缀落位"
+    }
+  ],
+  "expectedAfter": {
+    "content/learning/plan-cards.json": "cards 长度 3",
+    "content/learning/psych-cards.json": "cards 长度 13",
+    "content/learning/content-contract-plan-psych.json": "与草案同字节"
+  },
+  "acceptanceCommands": [
+    "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/计划心理卡-内容契约-20261229/validate-plan-psych.mjs",
+    "node -e \"const p=require('./学业工作台/content/learning/plan-cards.json'),y=require('./学业工作台/content/learning/psych-cards.json');console.log(p.cards.length,y.cards.length)\""
+  ],
+  "rollback": "git revert 合入提交；或删 content/learning 下 3 个新文件"
+}

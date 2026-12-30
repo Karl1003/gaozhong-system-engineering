@@ -1,0 +1,249 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "M11",
+  "from": "法依程式-大项目 长跑批次 20261230（P-400）· build-batch2-patches.mjs",
+  "date": "2026-12-30",
+  "status": "候选（未改应用/content；写权在 main 线）",
+  "basis": "总装长跑批次令 14:55 第 3 条：批次 2 低风险治理脚本与总表口径 patch 文件（M11）",
+  "owner": "main线（单写者）",
+  "title": "gate-catalog 28 门补 cwd + 展开「临时目录」占位",
+  "why": "机检缺口 #10：按 catalog 复跑会失败；实测 28/28 无 cwd 字段、1 项 cmd 含占位",
+  "targets": [
+    {
+      "id": "T1",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"generated\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 1 门 cwd"
+    },
+    {
+      "id": "T2",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"config\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 2 门 cwd"
+    },
+    {
+      "id": "T3",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"architecture\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 3 门 cwd"
+    },
+    {
+      "id": "T4",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"contract\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 4 门 cwd"
+    },
+    {
+      "id": "T5",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"paths\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 5 门 cwd"
+    },
+    {
+      "id": "T6",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"numbers\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 6 门 cwd"
+    },
+    {
+      "id": "T7",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"render\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 7 门 cwd"
+    },
+    {
+      "id": "T8",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"bases\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 8 门 cwd"
+    },
+    {
+      "id": "T9",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"style-diff\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 9 门 cwd"
+    },
+    {
+      "id": "T10",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"motion\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 10 门 cwd"
+    },
+    {
+      "id": "T11",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"subview\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 11 门 cwd"
+    },
+    {
+      "id": "T12",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"actions\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 12 门 cwd"
+    },
+    {
+      "id": "T13",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"contrast\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 13 门 cwd"
+    },
+    {
+      "id": "T14",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"modules\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 14 门 cwd"
+    },
+    {
+      "id": "T15",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"budget\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 15 门 cwd"
+    },
+    {
+      "id": "T16",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"refs\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 16 门 cwd"
+    },
+    {
+      "id": "T17",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"state\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 17 门 cwd"
+    },
+    {
+      "id": "T18",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"content\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 18 门 cwd"
+    },
+    {
+      "id": "T19",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"policy\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 19 门 cwd"
+    },
+    {
+      "id": "T20",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"sound\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 20 门 cwd"
+    },
+    {
+      "id": "T21",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"library\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 21 门 cwd"
+    },
+    {
+      "id": "T22",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"learning\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 22 门 cwd"
+    },
+    {
+      "id": "T23",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"learning-loop\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 23 门 cwd"
+    },
+    {
+      "id": "T24",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"relations\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 24 门 cwd"
+    },
+    {
+      "id": "T25",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"topics\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 25 门 cwd"
+    },
+    {
+      "id": "T26",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"connect\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 26 门 cwd"
+    },
+    {
+      "id": "T27",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"export-ui\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 27 门 cwd"
+    },
+    {
+      "id": "T28",
+      "op": "insert-after",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "\"id\": \"se-declaration\",\r\n",
+      "insert": "      \"cwd\": \"学业工作台/应用\",\r\n",
+      "why": "第 28 门 cwd"
+    },
+    {
+      "id": "T29",
+      "op": "replace",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "--out <临时目录>/shouzhong-d05-verify",
+      "replace": "--out %TEMP%/shouzhong-d05-verify",
+      "why": "展开占位（与 check-all.ps1 第 28 项 $env:TEMP 口径一致）"
+    }
+  ],
+  "acceptanceCommands": [
+    "node -e \"const g=JSON.parse(require('fs').readFileSync('学业工作台/应用/contracts/gate-catalog.json','utf8')).gates;console.log(g.length, g.filter(x=>!x.cwd).length, g.filter(x=>JSON.stringify(x).includes('<临时目录>')).length)\""
+  ],
+  "rollback": "git revert 该契约提交；或删 28 行 cwd 并还原占位"
+}

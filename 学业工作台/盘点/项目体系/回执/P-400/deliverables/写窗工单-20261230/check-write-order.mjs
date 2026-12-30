@@ -16,7 +16,7 @@ const bySrc = Object.fromEntries(items.map((i) => [i.source, i]));
 
 // —— 结构 ——
 ck('schema/id/from/date/basis 齐', w.schema === 'shouzhong/write-window-order/v0.1' && w.id === 'P-400-WO-20261230' && w.from && w.date && w.basis);
-ck('items 19 项、order 1..19、id W01..W19', items.length === 19 && items.every((it, i) => it.order === i + 1 && it.id === 'W' + String(i + 1).padStart(2, '0')));
+ck('items 20 项、order 1..20、id W01..W20', items.length === 20 && items.every((it, i) => it.order === i + 1 && it.id === 'W' + String(i + 1).padStart(2, '0')));
 ck('每项都有 riskLevel/targets/acceptanceCommands/rollback/owner', items.every((it) => ['低', '中'].includes(it.riskLevel) && it.targets.length > 0 && it.acceptanceCommands.length > 0 && it.rollback && it.owner));
 const batches = items.map((i) => i.batch);
 ck('批次沿 order 不降且 1—4 齐全', batches.every((b, i) => i === 0 || b >= batches[i - 1]) && [1, 2, 3, 4].every((b) => batches.includes(b)), JSON.stringify(batches));
@@ -26,8 +26,8 @@ const overlap = [];
 for (const a of items) for (const b of items) if (a.order < b.order && a.targets.some((f) => b.targets.includes(f)) && !b.dependsOn.includes(a.source)) overlap.push(`${a.source}→${b.source}`);
 ck('同文件的两项：后者必须在 dependsOn 里声明前者', overlap.length === 0, overlap.join(' '));
 const cover = new Set([...items.map((i) => i.source), ...w.waiting.map((i) => i.source), ...w.deduped.map((d) => d.migration)]);
-const need = ['Q0b', 'Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', ...Array.from({ length: 15 }, (_, i) => 'M' + i)];
-ck('两份队列 8 个 Q + 15 个 M 全部被工单/待受理/去重覆盖', need.every((s) => cover.has(s)) && need.filter((s) => !cover.has(s)).length === 0, need.filter((s) => !cover.has(s)).join(','));
+const need = ['Q0b', 'Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', ...Array.from({ length: 15 }, (_, i) => 'M' + i)];
+ck('两份队列 9 个 Q + 15 个 M 全部被工单/待受理/去重覆盖', need.every((s) => cover.has(s)) && need.filter((s) => !cover.has(s)).length === 0, need.filter((s) => !cover.has(s)).join(','));
 ck('去重恰为 M6→Q0、M7→Q0b+Q1；Q5/Q6 仅在待受理', w.deduped.map((d) => d.migration + ':' + d.coveredBy).join() === 'M6:Q0,M7:Q0b+Q1' && w.waiting.map((i) => i.source).join() === 'Q5,Q6' && !bySrc.Q5 && !bySrc.Q6);
 ck('Q2 无单独补丁文件但标了 queue-targets', bySrc.Q2.patchRef === null && /queue-targets/.test(bySrc.Q2.patchKind || ''));
 ck('每项有 patchRef 或 patchKind', items.every((it) => it.patchRef || it.patchKind));
@@ -46,7 +46,7 @@ for (const it of items.filter((i) => i.patchRef)) {
     if (t.anchor) { const n = rd(f).split(t.anchor).length - 1; if (n !== 1) fileHits.push(`${it.source} 锚点命中 ${n} 次：${t.file}`); }
   }
 }
-ck('5 份候选补丁：schema 合规、锚点唯一、复制源存在', fileHits.length === 0, fileHits.join(' | '));
+ck('工单引用的候选补丁：schema 合规、锚点唯一、复制源存在', fileHits.length === 0, fileHits.join(' | '));
 const q2 = JSON.parse(rd(path.join(root, '学业工作台/盘点/项目体系/回执/P-400/deliverables/patch队列-20261230/patch-queue-20261230.json'))).items.find((i) => i.id === 'Q2');
 const q2ok = q2.targets.every((t) => fs.existsSync(path.join(root, String(t.from || '').split('#')[0])));
 ck('Q2 的 3 个 from 源件存在（含 #planCards/#psychCards 片段）', q2.targets.length === 3 && q2ok);
